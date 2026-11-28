@@ -1,0 +1,70 @@
+{
+ "rate": 1.23,
+ "lines": [
+  [
+   {
+    "word": "IN",
+    "t": 0.073,
+    "col": null
+   },
+   {
+    "word": "MEDIEVAL",
+    "t": 0.163,
+    "col": "#e8c063"
+   },
+   {
+    "word": "EUROPE,",
+    "t": 0.504,
+    "col": "#e8c063"
+   }
+  ],
+  [
+   {
+    "word": "EVERYONE",
+    "t": 0.914,
+    "col": null
+   },
+   {
+    "word": "HAD",
+    "t": 1.385,
+    "col": null
+   },
+   {
+    "word": "ONE",
+    "t": 1.548,
+    "col": null
+   }
+  ],
+  [
+   {
+    "word": "FINAL",
+    "t": 1.833,
+    "col": "#e8504a"
+   },
+   {
+    "word": "DANCE...",
+    "t": 2.239,
+    "col": "#e8504a"
+   }
+  ]
+ ],
+ "title": [
+  {
+   "word": "The",
+   "t": 2.8
+  },
+  {
+   "word": "Dance",
+   "t": 2.954
+  },
+  {
+   "word": "of",
+   "t": 3.328
+  },
+  {
+   "word": "Death",
+   "t": 3.531
+  }
+ ],
+ "narration_end": 4.04
+}
