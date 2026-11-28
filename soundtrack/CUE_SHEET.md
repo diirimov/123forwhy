@@ -39,12 +39,12 @@
 | 36.36 | 21 | | **Drop-out: the bells alone play the hook in C Phrygian.** Woodblocks plus a long rattle. |
 | 38.18 | 22 | | Everything slams back on D7, with a tom fill. |
 | 40.00 | 23 | | **7/8 stumble bar** (2+2+3). Organ stabs and a harpsichord run up the scale. |
-| 41.82 | 24 | **E: climax** | **Biggest impact.** The hook moves to the organ, the harpsichord plays the toccata underneath, the oboe lament comes in an octave up, and bells hit every bar. |
-| 43.64 | 25 | | Climax continues. Woodblock fill. |
-| 45.45 | 26 | | Phrygian slip at full force. Toms. |
-| 47.27 | 27 | | Dominant. Rattle. |
-| 49.09 | 28 | | Hook in G minor on the organ. Riser starts. |
-| 50.91 | 29 | | Climbing cadence to the top: G–B♭–A–C♯–E (highest point of the track). |
+| 41.59 | 24 | **E: climax** | **Biggest impact.** The hook moves to the organ, the harpsichord plays the toccata underneath, the oboe lament comes in an octave up, and bells hit every bar. |
+| 43.41 | 25 | | Climax continues. Woodblock fill. |
+| 45.23 | 26 | | Phrygian slip at full force. Toms. |
+| 47.05 | 27 | | Dominant. Rattle. |
+| 48.86 | 28 | | Hook in G minor on the organ. Riser starts. |
+| 50.68 | 29 | | Climbing cadence to the top: G–B♭–A–C♯–E (highest point of the track). |
 | 52.50 | 30 | **F: the twist** | **Sudden D MAJOR ("false salvation").** Recorder and dulcimer play the hook in major. 3-3-2 kick groove, no clap. |
 | 54.32 | 31 | | B minor. Castanets. |
 | 56.14 | 32 | | G major, the brightest moment. |
