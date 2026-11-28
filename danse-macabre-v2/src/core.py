@@ -3,6 +3,18 @@ import json, math, os
 import numpy as np
 import skia
 
+_skia_op_raw = skia.Op
+
+
+def _safe_op(a, b, op):
+    try:
+        return _skia_op_raw(a, b, op)
+    except RuntimeError:
+        return None
+
+
+skia.Op = _safe_op
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 1080, 1920, 60
 NFRAMES = 3600
