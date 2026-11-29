@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="src/core.js"></script><script src="src/rig.js"></script>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+ctx.fillStyle='#1d1820';ctx.fillRect(0,0,1080,1920);
+const L={x:-0.7,warm:'#ffc27a',rim:'#ffd8a0',k:1};
+const ex=[{},{browIn:1,lidL:1.35,lidR:1.35,mouthOpen:0.5,mouthWide:0.8,pupil:0.7},{lookY:-0.95,lidL:0.8,lidR:0.8,smile:0.4,head:0.22,glow:0.6},{browL:0.9,browR:-0.3,yaw:0.45,head:-0.12,lookX:0.7,mouthOpen:0.12}];
+['jeanne','grandier','sophie','marthe','agnes'].forEach((k,ri)=>ex.forEach((e,ci)=>{
+  const s=1.9, ch=CAST[k];
+  ctx.save(); ctx.beginPath(); ctx.rect(ci*270,ri*384,270,384); ctx.clip();
+  // place so the face centre lands mid-cell: head centre ≈ y -655*h*s above feet
+  drawChar(ctx,ch,P(Object.assign({x:135+ci*270,y:ri*384+215+748*ch.h*s,s,light:L,pray:true},e)));
+  ctx.restore();
+}));
+</script></body></html>
