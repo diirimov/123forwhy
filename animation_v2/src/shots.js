@@ -628,13 +628,15 @@ shot(BAR(27), BAR(28), (ctx, lt, t, d) => {
     if (lt < half) {
         const ch = townsperson(55), fp = faceAt(ch, 540, 880, 2.4);
         bg(ctx, '#0b0507'); glow(ctx, 300, 700, 900, '#ff6a20', 0.45); bokehL(ctx, t, 14, 91, '#ff8a30', 0.35);
-        fig(ctx, ch, tt => P(Object.assign({ x: fp.x, y: fp.y, s: 2.4, light: LF(-0.8, 1.2), yaw: -0.2, pray: false, armL: { ik: [-30, -60] }, armR: { ik: [30, -60] }, handL: { curl: [0.3, 0.3, 0.3, 0.4, 0.4] } }, EX.grief)), t);
+        fig(ctx, ch, tt => P(Object.assign({ x: fp.x, y: fp.y, s: 2.4, light: LF(-0.8, 1.2), yaw: -0.2, head: 0.06 * Math.sin(tt * 2), pray: true }, EX.grief)), t);
     } else {
         const cam = { x: 0, y: 0, z: lerp(1.0, 1.15, (lt - half) / half) };
         withCam(ctx, cam, 1, () => {
             stoneWall(ctx, -300, -300, 1700, 2600, 0.2);
             ctx.fillStyle = '#120806'; ctx.fillRect(170, 520, 740, 1000); glow(ctx, 540, 1100, 700, '#ff6a20', 0.4);
+            ctx.save(); ctx.beginPath(); ctx.rect(170, 520, 740, 990); ctx.clip();
             ['claire', 'jeanne', 'sophie'].forEach((k, i) => fig(ctx, C(k), tt => P(Object.assign({ x: 330 + i * 210, y: 1950 - (i === 1 ? 40 : 0), s: i === 1 ? 1.05 : 0.9, light: LF(0, 1.2), pray: true }, i === 1 ? { lidL: 0.8, lidR: 0.8, smile: 0.08 * span(tt, BAR(27) + half, BAR(28)) } : EX.fear)), t));
+            ctx.restore();
             ctx.fillStyle = '#1b1411'; ctx.fillRect(130, 1500, 820, 130); ctx.fillRect(130, 470, 820, 60);
         });
     }
@@ -644,7 +646,7 @@ shot(BAR(28), BAR(29), (ctx, lt, t, d) => {
     const p = easeIn(lt / d, 1.8);
     const cam = { x: 0, y: lerp(0, -1400, p), z: lerp(1.0, 1.1, p) };
     withCam(ctx, cam, 0.5, () => nightSky(ctx, t, { mx: 540, my: -700, mr: 110, top: '#05040a', mid: '#1a0c14', bot: '#5a1a0c' }));
-    withCam(ctx, cam, 1, () => { smoke(ctx, 540, 1200, 700, 2600, t, 1, '#1d1216', 11); fire(ctx, 540, 1800, 900, 1700, t, 1.1, 10); stake(ctx, 540, 1850, 1.6, t); embers(ctx, 540, 1700, 1000, 3200, t, 1, 140, 12); });
+    withCam(ctx, cam, 1, () => { smoke(ctx, 540, 1200, 700, 2600, t, 1, '#1d1216', 11); fire(ctx, 540, 1800, 900, 1700, t, 1.1, 10); stake(ctx, 540, 1850, 1.6, t); fig(ctx, Object.assign({}, C('grandier'), { costume: 'chemise' }), tt => P({ x: 540, y: 1660, s: 1.0, sil: '#030102', light: LF(0, 1.3), pitch: -0.45, head: 0.05 * Math.sin(tt * 1.5), pray: false, armL: { ik: [-20, 30] }, armR: { ik: [20, 30] } }), t); fire(ctx, 540, 1900, 760, 820, t + 3, 1.0, 13); embers(ctx, 540, 1700, 1000, 3200, t, 1, 140, 12); });
     flash(ctx, easeIn(span(lt, d - 0.3, d), 2), '255,236,210');
 }, { grade: 'rgba(110,40,30,0.25)' });
 
@@ -754,7 +756,9 @@ shot(BAR(35), 99, (ctx, lt, t, d) => {
 
 // ---------------------------------------------------------------- CAPTIONS (Inter, bold, outlined; ≤ 2 lines)
 const CAPS = [
-    { t0: BAR(3) + 0.05, t1: BAR(6) - 0.2, lines: ['It began with', 'terrifying visions.'], hl: ['terrifying'] },
+    { t0: 0.12, t1: 3.02, lines: ['In 1632, an entire', 'convent of nuns'], hl: ['1632,'] },
+    { t0: 3.1, t1: 5.15, lines: ['claimed to be possessed', 'by demons.'], hl: ['demons.'] },
+    { t0: BAR(3) + 0.25, t1: BAR(6) - 0.2, lines: ['It began with', 'terrifying visions.'], hl: ['terrifying'] },
     { t0: BAR(6) + 0.15, t1: BAR(10) - 0.2, lines: ['Soon, other nuns began', 'acting strangely.'], hl: ['strangely.'] },
     { t0: BAR(10) + 0.2, t1: BAR(14) - 0.2, lines: ['The Church called it', 'demonic possession.'], hl: ['demonic', 'possession.'] },
     { t0: BAR(14) + 0.15, t1: BAR(18) - 0.2, lines: ['People came to watch', 'the exorcisms.'], hl: ['exorcisms.'] },

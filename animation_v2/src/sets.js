@@ -150,49 +150,94 @@ function crowdPerson(ctx, x, y, s, k, t, o = {}) {
     ctx.restore();
 }
 
-// ------------------------------------------------------------ 5. TOWN STREET (half-timbered perspective)
+// ------------------------------------------------------------ 5. TOWN STREET (half-timbered houses in perspective, church at the end)
 function setStreet(ctx, t, o = {}) {
-    const dusk = o.dusk ?? 0, day = o.day ?? 0, vx = o.vx ?? 540, vy = o.vy ?? 900;
-    const sky = ctx.createLinearGradient(0, -400, 0, vy);
-    if (day > 0) { sky.addColorStop(0, '#6a7a9a'); sky.addColorStop(1, '#e8c8a8'); }
-    else { sky.addColorStop(0, '#1a1830'); sky.addColorStop(1, dusk ? '#c86a3a' : '#4a3a58'); }
-    ctx.fillStyle = sky; ctx.fillRect(-600, -600, 2300, vy + 700);
-    fogLayer(ctx, t, 300, 200, day ? '#f0e0d0' : '#8a7a9a', 0.35, 10, 3, 1.4);
-    // church spire at the end of the street
-    ctx.fillStyle = day ? '#5a5260' : '#120e18'; ctx.fillRect(vx - 40, vy - 520, 80, 520); ctx.beginPath(); ctx.moveTo(vx - 52, vy - 520); ctx.lineTo(vx, vy - 760); ctx.lineTo(vx + 52, vy - 520); ctx.fill();
-    // houses on both sides, receding
+    const dusk = o.dusk ?? 0, day = o.day ?? 0, vx = o.vx ?? 540, vy = o.vy ?? 880;
+    const P3 = (z, wx, wy) => [vx + wx * z, vy + wy * z];          // world (wx, wy) at depth factor z -> screen; ground is wy = 900
+    // sky
+    const sky = ctx.createLinearGradient(0, -400, 0, vy + 300);
+    if (day) { sky.addColorStop(0, '#6f7fa0'); sky.addColorStop(0.7, '#d8b8a8'); sky.addColorStop(1, '#f0d0b0'); }
+    else if (dusk) { sky.addColorStop(0, '#1c1a34'); sky.addColorStop(0.6, '#7a3a3a'); sky.addColorStop(1, '#d8743a'); }
+    else { sky.addColorStop(0, '#0a0c1c'); sky.addColorStop(1, '#2a2440'); }
+    ctx.fillStyle = sky; ctx.fillRect(-700, -700, 2500, vy + 1100);
+    fogLayer(ctx, t, 260, 220, day ? '#fff0e0' : '#9a8aa8', 0.3, 10, 3, 1.4);
+    const wallBase = day ? ['#cdb898', '#d9c6a2', '#c2a888', '#d6c0a8'] : dusk ? ['#5a4436', '#6a5040', '#4e3c30', '#5e4a3c'] : ['#2e2830', '#36303a', '#2a2430', '#3a3236'];
+    const timber = day ? '#3a2416' : '#160c08', roofC = day ? '#4a3a3e' : '#140e12';
+    const winLit = !day;
+    // ---- the church closing the street
+    const zc = 0.32;
+    const cw = 330, cx0 = vx - cw * zc, cx1 = vx + cw * zc, cg = vy + 900 * zc;
+    ctx.fillStyle = day ? '#a89c94' : dusk ? '#3a2c2c' : '#1c1820';
+    ctx.fillRect(cx0, cg - 1300 * zc, cx1 - cx0, 1300 * zc);
+    ctx.beginPath(); ctx.moveTo(cx0 - 20 * zc, cg - 1300 * zc); ctx.lineTo(vx, cg - 1700 * zc); ctx.lineTo(cx1 + 20 * zc, cg - 1300 * zc); ctx.fill();
+    // tower
+    ctx.fillRect(vx - 110 * zc, cg - 2500 * zc, 220 * zc, 1300 * zc);
+    ctx.fillStyle = day ? '#6a6070' : '#100c12'; ctx.beginPath(); ctx.moveTo(vx - 130 * zc, cg - 2500 * zc); ctx.lineTo(vx, cg - 3300 * zc); ctx.lineTo(vx + 130 * zc, cg - 2500 * zc); ctx.fill();
+    ctx.fillRect(vx - 4, cg - 3500 * zc, 8, 220 * zc); ctx.fillRect(vx - 40 * zc, cg - 3440 * zc, 80 * zc, 8);
+    // belfry + rose + portal
+    ctx.fillStyle = winLit ? '#ffb35c' : '#2a2430'; const bw = 70 * zc; ctx.fillRect(vx - bw / 2, cg - 2300 * zc, bw, 160 * zc);
+    ctx.fillStyle = winLit ? col('#ffb35c', 0.9) : '#3a3448'; ellipse(ctx, vx, cg - 1000 * zc, 110 * zc, 110 * zc); ctx.fill();
+    if (winLit) glow(ctx, vx, cg - 1000 * zc, 300 * zc, '#ff9a40', 0.5);
+    ctx.fillStyle = day ? '#4a3a2e' : '#0c0808'; ctx.beginPath(); ctx.moveTo(vx - 100 * zc, cg); ctx.lineTo(vx - 100 * zc, cg - 300 * zc); ctx.quadraticCurveTo(vx, cg - 440 * zc, vx + 100 * zc, cg - 300 * zc); ctx.lineTo(vx + 100 * zc, cg); ctx.fill();
+    if (winLit) glow(ctx, vx, cg - 150 * zc, 200 * zc, '#ff9a40', 0.35);
+    // ---- receding house rows
     const r = rngFrom(81);
-    for (let side of [-1, 1]) {
-        for (let k = 9; k >= 0; k--) {
-            const z0 = 1 / (0.16 + k * 0.28), z1 = 1 / (0.16 + (k + 1) * 0.28);
-            const xo0 = vx + side * 520 * z0, xo1 = vx + side * 520 * z1;     // street edge (near/far)
-            const h0 = 1500 * z0, h1 = 1500 * z1 * (0.9 + r() * 0.3);
-            const base0 = vy + 900 * z0, base1 = vy + 900 * z1;
-            const wall = mix(day ? '#b8a080' : '#3a2e2a', day ? '#d8c4a0' : '#4e3e34', r());
-            ctx.fillStyle = col(mix(wall, '#000000', clamp(k / 11) * 0.6));
-            ctx.beginPath(); ctx.moveTo(xo0, base0); ctx.lineTo(xo0, base0 - h0); ctx.lineTo(xo1, base1 - h1); ctx.lineTo(xo1, base1); ctx.closePath(); ctx.fill();
-            // timber frame
-            ctx.strokeStyle = col(mix('#1a0e08', '#000', k / 12)); ctx.lineWidth = Math.max(1, 14 * z0);
-            ctx.beginPath(); ctx.moveTo(xo0, base0 - h0 * 0.5); ctx.lineTo(xo1, base1 - h1 * 0.5); ctx.moveTo(xo0, base0 - h0 * 0.8); ctx.lineTo(xo1, base1 - h1 * 0.8);
-            ctx.moveTo(xo0, base0 - h0 * 0.5); ctx.lineTo(xo1, base1 - h1 * 0.8); ctx.stroke();
-            // gable roof
-            ctx.fillStyle = col(mix('#1a1214', '#000', k / 12));
-            ctx.beginPath(); ctx.moveTo(xo0 + side * 30 * z0, base0 - h0); ctx.lineTo((xo0 + xo1) / 2, base0 - h0 - 260 * z0); ctx.lineTo(xo1, base1 - h1); ctx.closePath(); ctx.fill();
-            // lit window
-            if (r() < 0.6 && !day) {
-                const wxm = lerp(xo0, xo1, 0.5), wym = lerp(base0 - h0 * 0.65, base1 - h1 * 0.65, 0.5), ww = 70 * (z0 + z1) / 2;
-                const f = 0.7 + 0.3 * fbm(t * 2 + k * 3 + side, k);
-                ctx.fillStyle = col('#ffb35c', 0.8 * f); ctx.fillRect(wxm - ww / 2, wym - ww * 0.7, ww, ww * 1.3);
-                glow(ctx, wxm, wym, ww * 2.4, '#ff9a40', 0.3 * f);
-            }
+    const houses = [];
+    for (const side of [-1, 1]) {
+        let d = 0;
+        while (d < 9) {
+            const len = 1.0 + r() * 0.9;
+            houses.push({ side, d0: d, d1: d + len, hw: 1500 + r() * 900, c: wallBase[Math.floor(r() * 4)], seed: Math.floor(r() * 1e6) });
+            d += len;
         }
     }
-    // cobbled street
-    const fg = ctx.createLinearGradient(0, vy, 0, 2200); fg.addColorStop(0, day ? '#8a7a6a' : '#2a221e'); fg.addColorStop(1, day ? '#3a3028' : '#0a0706');
-    ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(vx - 300, vy + 160); ctx.lineTo(vx + 300, vy + 160); ctx.lineTo(2400, 2600); ctx.lineTo(-1300, 2600); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 2;
-    for (let j = 0; j < 22; j++) { const u = j / 22, y = vy + 160 + Math.pow(u, 2) * 2000; ctx.beginPath(); ctx.moveTo(-1300, y); ctx.lineTo(2400, y); ctx.stroke(); }
-    if (dusk) glow(ctx, vx, vy + 300, 900, '#ff6a2a', 0.25 * dusk);
+    const zOf = d => 1 / (0.18 + d * 0.33);
+    houses.sort((A, B) => B.d0 - A.d0).forEach(hs => {
+        const za = zOf(hs.d0), zb = Math.max(zOf(hs.d1), zc * 1.02), sd = hs.side;
+        const xA = vx + sd * 560 * za, xB = vx + sd * 560 * zb;
+        const gA = vy + 900 * za, gB = vy + 900 * zb, tA = gA - hs.hw * za, tB = gB - hs.hw * zb;
+        const L = (u, v) => [lerp(xA, xB, u), lerp(lerp(gA, tA, v), lerp(gB, tB, v), u)];     // u along the street, v up the wall
+        const quad = (u0, v0, u1, v1) => { const p = [L(u0, v0), L(u1, v0), L(u1, v1), L(u0, v1)]; ctx.beginPath(); ctx.moveTo(...p[0]); p.slice(1).forEach(q => ctx.lineTo(...q)); ctx.closePath(); };
+        const fog = clamp((hs.d0 - 1) / 9) * 0.55;
+        // jettied upper storey: wall quad
+        quad(0, 0, 1, 1); ctx.fillStyle = col(mix(hs.c, day ? '#e8dcd0' : '#0a0810', fog)); ctx.fill();
+        // light falloff along the wall
+        const g = ctx.createLinearGradient(xA, 0, xB, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${0.25 + fog * 0.3})`); ctx.fillStyle = g; quad(0, 0, 1, 1); ctx.fill();
+        // timber frame (posts, beams, braces in each panel)
+        ctx.strokeStyle = col(mix(timber, day ? '#e8dcd0' : '#0a0810', fog)); ctx.lineCap = 'butt';
+        const lwz = Math.max(1.2, 16 * (za + zb) / 2);
+        ctx.lineWidth = lwz;
+        const posts = [0, 0.25, 0.5, 0.75, 1], beams = [0, 0.36, 0.40, 0.70, 1];
+        posts.forEach(u => { ctx.beginPath(); ctx.moveTo(...L(u, 0)); ctx.lineTo(...L(u, 1)); ctx.stroke(); });
+        beams.forEach(v => { ctx.beginPath(); ctx.moveTo(...L(0, v)); ctx.lineTo(...L(1, v)); ctx.stroke(); });
+        ctx.lineWidth = lwz * 0.7;
+        [0, 0.75].forEach(u => { ctx.beginPath(); ctx.moveTo(...L(u, 0.40)); ctx.lineTo(...L(u + 0.25, 0.70)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(...L(u + 0.25, 0.40)); ctx.lineTo(...L(u, 0.70)); ctx.stroke(); });
+        // windows (two storeys) and a door
+        const rr = rngFrom(hs.seed);
+        [[0.47, 0.64], [0.76, 0.94]].forEach(([v0, v1], fl) => [[0.3, 0.45], [0.55, 0.7]].forEach(([u0, u1], wi) => {
+            const lit = winLit && rr() < 0.65, f = 0.75 + 0.25 * fbm(t * 2 + hs.seed % 97 + wi + fl * 3, wi);
+            quad(u0, v0, u1, v1); ctx.fillStyle = lit ? col('#ffb35c', 0.9 * f) : col(mix(day ? '#4a5468' : '#141220', '#000', 0.2)); ctx.fill();
+            ctx.strokeStyle = col(timber); ctx.lineWidth = lwz * 0.5; ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(...L((u0 + u1) / 2, v0)); ctx.lineTo(...L((u0 + u1) / 2, v1)); ctx.moveTo(...L(u0, (v0 + v1) / 2)); ctx.lineTo(...L(u1, (v0 + v1) / 2)); ctx.stroke();
+            if (lit) { const c = L((u0 + u1) / 2, (v0 + v1) / 2); glow(ctx, c[0], c[1], 90 * (za + zb) / 2, '#ff9a40', 0.35 * f); }
+        }));
+        quad(0.08, 0, 0.2, 0.3); ctx.fillStyle = col(mix('#2a1a10', '#000', fog)); ctx.fill(); ctx.strokeStyle = col(timber); ctx.lineWidth = lwz * 0.5; ctx.stroke();
+        // roof: slab rising away from the street
+        const rA = [xA + sd * 420 * za, tA - 300 * za], rB = [xB + sd * 420 * zb, tB - 300 * zb];
+        ctx.fillStyle = col(mix(roofC, day ? '#d8ccc8' : '#0a0810', fog));
+        ctx.beginPath(); ctx.moveTo(xA - sd * 30 * za, tA + 6); ctx.lineTo(xB - sd * 30 * zb, tB + 6); ctx.lineTo(rB[0], rB[1]); ctx.lineTo(rA[0], rA[1]); ctx.closePath(); ctx.fill();
+        // chimney
+        if (rr() < 0.5) { const c = L(0.6, 1); ctx.fillRect(c[0] + sd * 120 * za, c[1] - 260 * za, 50 * za, 200 * za); }
+        // wall-foot shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.25)'; quad(0, 0, 1, 0.05); ctx.fill();
+    });
+    // cobbled street with a gutter
+    const fg = ctx.createLinearGradient(0, vy + 900 * zc, 0, 2200); fg.addColorStop(0, day ? '#9a8a78' : dusk ? '#3a2c26' : '#201a18'); fg.addColorStop(1, day ? '#40342a' : '#0a0706');
+    ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(vx - 560 * zc, vy + 900 * zc); ctx.lineTo(vx + 560 * zc, vy + 900 * zc); ctx.lineTo(vx + 560 * 6, vy + 900 * 6); ctx.lineTo(vx - 560 * 6, vy + 900 * 6); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 2;
+    for (let j = 0; j < 30; j++) { const z = zc * Math.pow(1.13, j); const y = vy + 900 * z; ctx.beginPath(); ctx.moveTo(vx - 560 * z, y); ctx.lineTo(vx + 560 * z, y); ctx.stroke(); }
+    for (let i = -6; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(vx + i * 560 / 6 * zc, vy + 900 * zc); ctx.lineTo(vx + i * 560, vy + 900 * 6); ctx.stroke(); }
+    if (dusk) glow(ctx, vx, vy + 200, 900, '#ff6a2a', 0.22 * dusk);
 }
 
 // ------------------------------------------------------------ 6. COURTROOM (panelled hall, fleur-de-lis, cold daylight)
