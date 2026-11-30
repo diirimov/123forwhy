@@ -111,3 +111,13 @@ cd source
 python3 render.py .. [--stems] [--fresh]    # about 2 minutes; needs the VCSL samples (see follow_the_piper/source/samples.py)
 python3 qa.py .. [reference.wav]            # QA (stem checks need --stems)
 ```
+
+## Full version (stand-alone track)
+
+`PIED_PIPER_FULL_VERSION.wav` (2:25, 48 kHz / 24-bit, −14.0 LUFS, −2.1 dBTP) and `PIED_PIPER_FULL_VERSION.json` (sections, beats).
+
+This is the same song as the film cue, with the same themes, instruments, mix and master. It is arranged as a regular release instead of a film edit. There are no full-band silences or cut-outs: every section flows into the next through rolls, risers and fills. It has a real intro and ending and does not loop.
+
+Form: intro 4 · verse 8 · stranger 8 · build 1 · drop 1 8 · verse 2 8 · celebration 4 · betrayal 8 · night 2 · drop 2 8 · climax 8 · last chorus 8 · outro 4 · final hit 1 (80 bars at 136 BPM).
+
+Build: `cd source && python3 render_full.py ..` (`song_full.py` = the arrangement).
