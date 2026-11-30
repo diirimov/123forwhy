@@ -15,12 +15,14 @@ const [outC, outX] = FX.canvas();
 function renderFrame(f) {
   const t = f / FPS;
   const shot = TL.shotAt(t);
+  sceneC.width = W; sceneC.height = H;
   sceneX.setTransform(1, 0, 0, 1, 0, 0); sceneX.globalAlpha = 1; sceneX.globalCompositeOperation = 'source-over'; sceneX.filter = 'none';
-  sceneX.fillStyle = '#0d0820'; sceneX.fillRect(0, 0, W, H);
+  sceneX.beginPath(); sceneX.fillStyle = '#0d0820'; sceneX.fillRect(0, 0, W, H);
   let res = {};
   if (shot.fn) { sceneX.save(); res = shot.fn(sceneX, t) || {}; sceneX.restore(); }
   else { sceneX.fillStyle = '#fff'; sceneX.font = '900 60px Nunito'; sceneX.fillText('TODO ' + shot.name, 80, 900); }
-  outX.setTransform(1, 0, 0, 1, 0, 0); outX.globalCompositeOperation = 'copy'; outX.fillStyle = '#000'; outX.fillRect(0, 0, W, H); outX.globalCompositeOperation = 'source-over';
+  outC.width = W; outC.height = H;
+  outX.setTransform(1, 0, 0, 1, 0, 0); outX.beginPath(); outX.globalCompositeOperation = 'copy'; outX.fillStyle = '#000'; outX.fillRect(0, 0, W, H); outX.globalCompositeOperation = 'source-over';
   FX.post(outX, sceneC, res.grade, f);
   if (res.overlay) res.overlay(outX, t);
   for (const [txt, a, b, o] of TL.CAPS) FX.caption(outX, txt, t, a, b, o || {});

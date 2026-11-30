@@ -7,7 +7,7 @@ const { W, H, clamp, lerp, ease, mulberry, rgba, glowDot } = C;
 
 // reusable offscreen layers
 const LAYERS = {};
-function layer(name) { if (!LAYERS[name]) LAYERS[name] = FX.canvas(); const [c, x] = LAYERS[name]; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, W, H); return LAYERS[name]; }
+function layer(name) { if (!LAYERS[name]) LAYERS[name] = FX.canvas(); const [c, x] = LAYERS[name]; c.width = W; c.height = H; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.beginPath(); x.clearRect(0, 0, W, H); return LAYERS[name]; }
 function composite(ctx, cnv, filter = 'none', alpha = 1, op = 'source-over') { ctx.save(); ctx.globalAlpha = alpha; ctx.globalCompositeOperation = op; ctx.filter = filter; ctx.drawImage(cnv, 0, 0); ctx.restore(); }
 
 // natural blinking: returns 0..1 blink amount. Blinks at deterministic pseudo-random times (~every 2.6-4.2s)

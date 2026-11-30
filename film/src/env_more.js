@@ -271,7 +271,7 @@ function cup(ctx, x, y, s, t, o = {}) {
 // soft blurred background helper: draw fn into a small canvas, blur, upscale
 const [smallC, smallX] = FX.canvas(W / 4, H / 4);
 function blurred(ctx, fn, blurPx = 6, a = 1) {
-  smallX.save(); smallX.setTransform(0.25, 0, 0, 0.25, 0, 0); smallX.clearRect(0, 0, W, H); fn(smallX); smallX.restore();
+  smallC.width = W / 4; smallC.height = H / 4; smallX.beginPath(); smallX.save(); smallX.setTransform(0.25, 0, 0, 0.25, 0, 0); smallX.clearRect(0, 0, W, H); fn(smallX); smallX.restore();
   ctx.save(); ctx.globalAlpha = a; ctx.filter = `blur(${blurPx}px)`; ctx.drawImage(smallC, 0, 0, W, H); ctx.filter = 'none'; ctx.restore();
 }
 

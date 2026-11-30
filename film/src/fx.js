@@ -44,6 +44,7 @@ function post(dst, src, grade, frame) {
   dst.drawImage(src, 0, 0);
   dst.filter = 'none';
   if (g.bloom > 0) {
+    bloomC.width = W / 4; bloomC2.width = W / 4;
     bloomX.globalCompositeOperation = 'copy'; bloomX.filter = 'brightness(0.95) contrast(1.6)'; bloomX.drawImage(src, 0, 0, W / 4, H / 4); bloomX.filter = 'none';
     bloomX2.globalCompositeOperation = 'copy'; bloomX2.filter = 'blur(14px)'; bloomX2.drawImage(bloomC, 0, 0); bloomX2.filter = 'none';
     dst.globalCompositeOperation = 'screen'; dst.globalAlpha = g.bloom; dst.drawImage(bloomC2, 0, 0, W, H);
