@@ -1,0 +1,1968 @@
+{
+ "title": "Imagine You Fell in Love",
+ "fps": 60,
+ "frames": 3600,
+ "resolution": "1080x1920",
+ "bpm": 132,
+ "beat_frames": 27.2727,
+ "shots": [
+  {
+   "index": 1,
+   "name": "s1a first sight (wide, slow-mo)",
+   "start": {
+    "time": 0,
+    "frame": 0
+   },
+   "end": {
+    "time": 1.8182,
+    "frame": 109
+   },
+   "frames": 109
+  },
+  {
+   "index": 2,
+   "name": "s1b her (close-up)",
+   "start": {
+    "time": 1.8182,
+    "frame": 109
+   },
+   "end": {
+    "time": 2.7273,
+    "frame": 164
+   },
+   "frames": 55
+  },
+  {
+   "index": 3,
+   "name": "s1c his eye -> dive",
+   "start": {
+    "time": 2.7273,
+    "frame": 164
+   },
+   "end": {
+    "time": 3.6364,
+    "frame": 218
+   },
+   "frames": 54
+  },
+  {
+   "index": 4,
+   "name": "s2 brain reward system",
+   "start": {
+    "time": 3.6364,
+    "frame": 218
+   },
+   "end": {
+    "time": 6.3636,
+    "frame": 382
+   },
+   "frames": 164
+  },
+  {
+   "index": 5,
+   "name": "s3 euphoria",
+   "start": {
+    "time": 6.3636,
+    "frame": 382
+   },
+   "end": {
+    "time": 9.0909,
+    "frame": 545
+   },
+   "frames": 163
+  },
+  {
+   "index": 6,
+   "name": "s4 heart",
+   "start": {
+    "time": 9.0909,
+    "frame": 545
+   },
+   "end": {
+    "time": 12.2727,
+    "frame": 736
+   },
+   "frames": 191
+  },
+  {
+   "index": 7,
+   "name": "s5 nervous excitement",
+   "start": {
+    "time": 12.2727,
+    "frame": 736
+   },
+   "end": {
+    "time": 14.5455,
+    "frame": 873
+   },
+   "frames": 137
+  },
+  {
+   "index": 8,
+   "name": "s6 butterflies / gut-brain",
+   "start": {
+    "time": 14.5455,
+    "frame": 873
+   },
+   "end": {
+    "time": 18.1818,
+    "frame": 1091
+   },
+   "frames": 218
+  },
+  {
+   "index": 9,
+   "name": "s7 hello",
+   "start": {
+    "time": 18.1818,
+    "frame": 1091
+   },
+   "end": {
+    "time": 21.8182,
+    "frame": 1309
+   },
+   "frames": 218
+  },
+  {
+   "index": 10,
+   "name": "s8 constant thoughts",
+   "start": {
+    "time": 21.8182,
+    "frame": 1309
+   },
+   "end": {
+    "time": 24.5455,
+    "frame": 1473
+   },
+   "frames": 164
+  },
+  {
+   "index": 11,
+   "name": "s9 sleepless",
+   "start": {
+    "time": 24.5455,
+    "frame": 1473
+   },
+   "end": {
+    "time": 27.2727,
+    "frame": 1636
+   },
+   "frames": 163
+  },
+  {
+   "index": 12,
+   "name": "s10 the message",
+   "start": {
+    "time": 27.2727,
+    "frame": 1636
+   },
+   "end": {
+    "time": 30,
+    "frame": 1800
+   },
+   "frames": 164
+  },
+  {
+   "index": 13,
+   "name": "s11 waiting",
+   "start": {
+    "time": 30,
+    "frame": 1800
+   },
+   "end": {
+    "time": 32.7273,
+    "frame": 1964
+   },
+   "frames": 164
+  },
+  {
+   "index": 14,
+   "name": "s12 the reply",
+   "start": {
+    "time": 32.7273,
+    "frame": 1964
+   },
+   "end": {
+    "time": 36.3636,
+    "frame": 2182
+   },
+   "frames": 218
+  },
+  {
+   "index": 15,
+   "name": "s13 her side",
+   "start": {
+    "time": 36.3636,
+    "frame": 2182
+   },
+   "end": {
+    "time": 39.5455,
+    "frame": 2373
+   },
+   "frames": 191
+  },
+  {
+   "index": 16,
+   "name": "s14 two hearts",
+   "start": {
+    "time": 39.5455,
+    "frame": 2373
+   },
+   "end": {
+    "time": 41.8182,
+    "frame": 2509
+   },
+   "frames": 136
+  },
+  {
+   "index": 17,
+   "name": "s15 first date",
+   "start": {
+    "time": 41.8182,
+    "frame": 2509
+   },
+   "end": {
+    "time": 44.5455,
+    "frame": 2673
+   },
+   "frames": 164
+  },
+  {
+   "index": 18,
+   "name": "s16 holding hands / oxytocin",
+   "start": {
+    "time": 44.5455,
+    "frame": 2673
+   },
+   "end": {
+    "time": 47.2727,
+    "frame": 2836
+   },
+   "frames": 163
+  },
+  {
+   "index": 19,
+   "name": "s17 deeper bond",
+   "start": {
+    "time": 47.2727,
+    "frame": 2836
+   },
+   "end": {
+    "time": 49.0909,
+    "frame": 2945
+   },
+   "frames": 109
+  },
+  {
+   "index": 20,
+   "name": "s18 confession",
+   "start": {
+    "time": 49.0909,
+    "frame": 2945
+   },
+   "end": {
+    "time": 50.9091,
+    "frame": 3055
+   },
+   "frames": 110
+  },
+  {
+   "index": 21,
+   "name": "s19 mutual + embrace",
+   "start": {
+    "time": 50.9091,
+    "frame": 3055
+   },
+   "end": {
+    "time": 54.5455,
+    "frame": 3273
+   },
+   "frames": 218
+  },
+  {
+   "index": 22,
+   "name": "s20 couple montage",
+   "start": {
+    "time": 54.5455,
+    "frame": 3273
+   },
+   "end": {
+    "time": 58.1818,
+    "frame": 3491
+   },
+   "frames": 218
+  },
+  {
+   "index": 23,
+   "name": "s21 final kiss",
+   "start": {
+    "time": 58.1818,
+    "frame": 3491
+   },
+   "end": {
+    "time": 60,
+    "frame": 3600
+   },
+   "frames": 109
+  }
+ ],
+ "captions": [
+  {
+   "text": "Imagine you fell in love.",
+   "in": {
+    "time": 0.2,
+    "frame": 12
+   },
+   "out": {
+    "time": 3.65,
+    "frame": 219
+   }
+  },
+  {
+   "text": "Your brain's reward system activates.",
+   "in": {
+    "time": 3.6864,
+    "frame": 221
+   },
+   "out": {
+    "time": 6.4364,
+    "frame": 386
+   }
+  },
+  {
+   "text": "Dopamine makes you want to see her again.",
+   "in": {
+    "time": 6.4236,
+    "frame": 385
+   },
+   "out": {
+    "time": 9.1409,
+    "frame": 548
+   }
+  },
+  {
+   "text": "Your heart starts racing.",
+   "in": {
+    "time": 9.5409,
+    "frame": 572
+   },
+   "out": {
+    "time": 12.3455,
+    "frame": 741
+   }
+  },
+  {
+   "text": "Your body enters a state of excitement.",
+   "in": {
+    "time": 12.3127,
+    "frame": 739
+   },
+   "out": {
+    "time": 14.6455,
+    "frame": 879
+   }
+  },
+  {
+   "text": "Even your stomach feels different.",
+   "in": {
+    "time": 14.5955,
+    "frame": 876
+   },
+   "out": {
+    "time": 18.1818,
+    "frame": 1091
+   }
+  },
+  {
+   "text": "You finally say hello.",
+   "in": {
+    "time": 18.2318,
+    "frame": 1094
+   },
+   "out": {
+    "time": 21.8682,
+    "frame": 1312
+   }
+  },
+  {
+   "text": "Your mind keeps returning to her.",
+   "in": {
+    "time": 21.8682,
+    "frame": 1312
+   },
+   "out": {
+    "time": 24.6455,
+    "frame": 1479
+   }
+  },
+  {
+   "text": "You might even lose sleep.",
+   "in": {
+    "time": 24.5955,
+    "frame": 1476
+   },
+   "out": {
+    "time": 27.3727,
+    "frame": 1642
+   }
+  },
+  {
+   "text": "Even one message feels terrifying.",
+   "in": {
+    "time": 27.3227,
+    "frame": 1639
+   },
+   "out": {
+    "time": 30.15,
+    "frame": 1809
+   }
+  },
+  {
+   "text": "What if she doesn't feel the same?",
+   "in": {
+    "time": 30.05,
+    "frame": 1803
+   },
+   "out": {
+    "time": 32.5227,
+    "frame": 1951
+   }
+  },
+  {
+   "text": "One message changes everything.",
+   "in": {
+    "time": 32.8273,
+    "frame": 1970
+   },
+   "out": {
+    "time": 36.4636,
+    "frame": 2188
+   }
+  },
+  {
+   "text": "But you weren't the only one.",
+   "in": {
+    "time": 36.4436,
+    "frame": 2187
+   },
+   "out": {
+    "time": 39.6955,
+    "frame": 2382
+   }
+  },
+  {
+   "text": "She feels it too.",
+   "in": {
+    "time": 39.5955,
+    "frame": 2376
+   },
+   "out": {
+    "time": 41.9682,
+    "frame": 2518
+   }
+  },
+  {
+   "text": "Attraction becomes connection.",
+   "in": {
+    "time": 41.8782,
+    "frame": 2513
+   },
+   "out": {
+    "time": 44.6955,
+    "frame": 2682
+   }
+  },
+  {
+   "text": "Touch can release oxytocin.",
+   "in": {
+    "time": 44.5955,
+    "frame": 2676
+   },
+   "out": {
+    "time": 47.4227,
+    "frame": 2845
+   }
+  },
+  {
+   "text": "Helping you build a deeper bond.",
+   "in": {
+    "time": 47.3227,
+    "frame": 2839
+   },
+   "out": {
+    "time": 49.2909,
+    "frame": 2957
+   }
+  },
+  {
+   "text": "And that's how your love story begins.",
+   "in": {
+    "time": 58.2818,
+    "frame": 3497
+   },
+   "out": {
+    "time": 60,
+    "frame": 3600
+   }
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Leo",
+   "line": "Hi! I'm Leo.",
+   "time": 18.8818,
+   "frame": 1133
+  },
+  {
+   "who": "Mia",
+   "line": "I'm Mia :)",
+   "time": 19.6818,
+   "frame": 1181
+  },
+  {
+   "who": "Leo",
+   "line": "Can I get your number?",
+   "time": 20.4318,
+   "frame": 1226
+  },
+  {
+   "who": "Leo (text)",
+   "line": "Hi Mia :) it's Leo from today",
+   "time": 29.7727,
+   "frame": 1786
+  },
+  {
+   "who": "Mia (text)",
+   "line": "Hey! I was hoping you’d text me :)",
+   "time": 32.7273,
+   "frame": 1964
+  },
+  {
+   "who": "Leo",
+   "line": "I really like you.",
+   "time": 49.5409,
+   "frame": 2972
+  },
+  {
+   "who": "Mia",
+   "line": "I like you too.",
+   "time": 50.9091,
+   "frame": 3055
+  },
+  {
+   "who": "Leo",
+   "line": "Will you be my girlfriend?",
+   "time": 52.7273,
+   "frame": 3164
+  },
+  {
+   "who": "Mia",
+   "line": "Yes!",
+   "time": 53.6364,
+   "frame": 3218
+  }
+ ],
+ "synced_events": [
+  {
+   "time": 0,
+   "frame": 0,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 0.2,
+   "frame": 12,
+   "what": "Narration starts: “Imagine you fell in love.” (Kokoro bm_george)"
+  },
+  {
+   "time": 0.9091,
+   "frame": 55,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 0.95,
+   "frame": 57,
+   "what": "Eye contact: crowd slows to 13% speed, colour drains, she stays lit"
+  },
+  {
+   "time": 1.8182,
+   "frame": 109,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 2.7273,
+   "frame": 164,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 2.7273,
+   "frame": 164,
+   "what": "Heartbeat hit: pupils dilate, camera dives into his eye"
+  },
+  {
+   "time": 3.6364,
+   "frame": 218,
+   "what": "Drop + crash: white flash, neuron fly-through, brain reveal"
+  },
+  {
+   "time": 4.3182,
+   "frame": 259,
+   "what": "Melody note → dopamine pulse fires VTA → nucleus accumbens"
+  },
+  {
+   "time": 4.5455,
+   "frame": 273,
+   "what": "Melody note → dopamine pulse fires VTA → nucleus accumbens"
+  },
+  {
+   "time": 4.7727,
+   "frame": 286,
+   "what": "Melody note → dopamine pulse fires VTA → nucleus accumbens"
+  },
+  {
+   "time": 4.8864,
+   "frame": 293,
+   "what": "Melody note → dopamine pulse fires VTA → nucleus accumbens"
+  },
+  {
+   "time": 5.2273,
+   "frame": 314,
+   "what": "Melody note → dopamine pulse fires VTA → nucleus accumbens"
+  },
+  {
+   "time": 5.4545,
+   "frame": 327,
+   "what": "Melody note → dopamine pulse fires VTA → nucleus accumbens"
+  },
+  {
+   "time": 6.1364,
+   "frame": 368,
+   "what": "Melody note → dopamine pulse fires VTA → nucleus accumbens"
+  },
+  {
+   "time": 6.3636,
+   "frame": 382,
+   "what": "Melody note → dopamine pulse fires VTA → nucleus accumbens"
+  },
+  {
+   "time": 6.8182,
+   "frame": 409,
+   "what": "Kick → flowers bloom on facades"
+  },
+  {
+   "time": 7.2727,
+   "frame": 436,
+   "what": "Kick → flowers bloom on facades"
+  },
+  {
+   "time": 7.7273,
+   "frame": 464,
+   "what": "Kick → flowers bloom on facades"
+  },
+  {
+   "time": 8.1818,
+   "frame": 491,
+   "what": "Kick → flowers bloom on facades"
+  },
+  {
+   "time": 8.6364,
+   "frame": 518,
+   "what": "Kick → flowers bloom on facades"
+  },
+  {
+   "time": 9.0909,
+   "frame": 545,
+   "what": "Kick → flowers bloom on facades"
+  },
+  {
+   "time": 9.5455,
+   "frame": 573,
+   "what": "Kick → heart contraction + shock ring + ECG spike"
+  },
+  {
+   "time": 10,
+   "frame": 600,
+   "what": "Kick → heart contraction + shock ring + ECG spike"
+  },
+  {
+   "time": 10.4545,
+   "frame": 627,
+   "what": "Kick → heart contraction + shock ring + ECG spike"
+  },
+  {
+   "time": 10.9091,
+   "frame": 655,
+   "what": "Kick → heart contraction + shock ring + ECG spike"
+  },
+  {
+   "time": 11.3636,
+   "frame": 682,
+   "what": "Kick → heart contraction + shock ring + ECG spike"
+  },
+  {
+   "time": 11.8182,
+   "frame": 709,
+   "what": "Kick → heart contraction + shock ring + ECG spike"
+  },
+  {
+   "time": 12.2727,
+   "frame": 736,
+   "what": "Kick → heart contraction + shock ring + ECG spike"
+  },
+  {
+   "time": 14.0909,
+   "frame": 845,
+   "what": "Tom fill → transition accent"
+  },
+  {
+   "time": 15.6818,
+   "frame": 941,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 15.7955,
+   "frame": 948,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 16.0227,
+   "frame": 961,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 16.1364,
+   "frame": 968,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 16.3636,
+   "frame": 982,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 16.7045,
+   "frame": 1002,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 17.0455,
+   "frame": 1023,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 17.2727,
+   "frame": 1036,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 17.7273,
+   "frame": 1064,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 17.9545,
+   "frame": 1077,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 18.1818,
+   "frame": 1091,
+   "what": "Melody note → a butterfly emerges from gut–brain signals"
+  },
+  {
+   "time": 26.8182,
+   "frame": 1609,
+   "what": "Tom fill → transition accent"
+  },
+  {
+   "time": 27.2727,
+   "frame": 1636,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 27.4053,
+   "frame": 1644,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 27.4886,
+   "frame": 1649,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 27.572,
+   "frame": 1654,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 27.7273,
+   "frame": 1664,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 27.8598,
+   "frame": 1672,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 27.9432,
+   "frame": 1677,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 28.0265,
+   "frame": 1682,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 28.1818,
+   "frame": 1691,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 28.3144,
+   "frame": 1699,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 28.3977,
+   "frame": 1704,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 28.4811,
+   "frame": 1709,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 28.6364,
+   "frame": 1718,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 28.7689,
+   "frame": 1726,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 28.8523,
+   "frame": 1731,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 28.9356,
+   "frame": 1736,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 29.0909,
+   "frame": 1745,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 29.2235,
+   "frame": 1753,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 29.3068,
+   "frame": 1758,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 29.3902,
+   "frame": 1763,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 29.5455,
+   "frame": 1773,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 29.678,
+   "frame": 1781,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 29.7614,
+   "frame": 1786,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 29.7727,
+   "frame": 1786,
+   "what": "Message sent (send button pressed on the beat)"
+  },
+  {
+   "time": 29.8447,
+   "frame": 1791,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 30,
+   "frame": 1800,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 30.1326,
+   "frame": 1808,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 30.2159,
+   "frame": 1813,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 30.2992,
+   "frame": 1818,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 30.4545,
+   "frame": 1827,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 30.5871,
+   "frame": 1835,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 30.6705,
+   "frame": 1840,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 30.7538,
+   "frame": 1845,
+   "what": "Typing click in music → keystroke on phone"
+  },
+  {
+   "time": 30.9091,
+   "frame": 1855,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 31.3636,
+   "frame": 1882,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 31.8182,
+   "frame": 1909,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  },
+  {
+   "time": 32.2727,
+   "frame": 1936,
+   "what": "Chime 1 → phone lights up, “typing…” dots"
+  },
+  {
+   "time": 32.5,
+   "frame": 1950,
+   "what": "Chime 2 → notification banner drops in"
+  },
+  {
+   "time": 32.7273,
+   "frame": 1964,
+   "what": "Drop: reply bubble pops, room turns cool → warm"
+  },
+  {
+   "time": 41.3636,
+   "frame": 2482,
+   "what": "Tom fill → transition accent"
+  },
+  {
+   "time": 41.8182,
+   "frame": 2509,
+   "what": "Date montage cut (every 2 beats)"
+  },
+  {
+   "time": 42.7273,
+   "frame": 2564,
+   "what": "Date montage cut (every 2 beats)"
+  },
+  {
+   "time": 43.6364,
+   "frame": 2618,
+   "what": "Date montage cut (every 2 beats)"
+  },
+  {
+   "time": 45.6745,
+   "frame": 2740,
+   "what": "Hands brush on the kick"
+  },
+  {
+   "time": 49.0909,
+   "frame": 2945,
+   "what": "Snare roll + ascending run → confession, slow push-in on her reaction"
+  },
+  {
+   "time": 50.9091,
+   "frame": 3055,
+   "what": "Key change + impact → “I like you too.” golden flare"
+  },
+  {
+   "time": 53.6364,
+   "frame": 3218,
+   "what": "“Yes!” heart burst"
+  },
+  {
+   "time": 54.5455,
+   "frame": 3273,
+   "what": "Couple montage cut (every 2 beats)"
+  },
+  {
+   "time": 55.4545,
+   "frame": 3327,
+   "what": "Couple montage cut (every 2 beats)"
+  },
+  {
+   "time": 56.3636,
+   "frame": 3382,
+   "what": "Couple montage cut (every 2 beats)"
+  },
+  {
+   "time": 57.2727,
+   "frame": 3436,
+   "what": "Couple montage cut (every 2 beats)"
+  },
+  {
+   "time": 58.1818,
+   "frame": 3491,
+   "what": "Final cadence → the kiss, heart pop"
+  },
+  {
+   "time": 59.0909,
+   "frame": 3545,
+   "what": "Heartbeat in music → heartbeat flush / pupil dilation / heart glow"
+  }
+ ],
+ "beats": [
+  {
+   "bar": 1,
+   "beat": 1,
+   "downbeat": true,
+   "time": 0,
+   "frame": 0
+  },
+  {
+   "bar": 1,
+   "beat": 2,
+   "downbeat": false,
+   "time": 0.4545,
+   "frame": 27
+  },
+  {
+   "bar": 1,
+   "beat": 3,
+   "downbeat": false,
+   "time": 0.9091,
+   "frame": 55
+  },
+  {
+   "bar": 1,
+   "beat": 4,
+   "downbeat": false,
+   "time": 1.3636,
+   "frame": 82
+  },
+  {
+   "bar": 2,
+   "beat": 1,
+   "downbeat": true,
+   "time": 1.8182,
+   "frame": 109
+  },
+  {
+   "bar": 2,
+   "beat": 2,
+   "downbeat": false,
+   "time": 2.2727,
+   "frame": 136
+  },
+  {
+   "bar": 2,
+   "beat": 3,
+   "downbeat": false,
+   "time": 2.7273,
+   "frame": 164
+  },
+  {
+   "bar": 2,
+   "beat": 4,
+   "downbeat": false,
+   "time": 3.1818,
+   "frame": 191
+  },
+  {
+   "bar": 3,
+   "beat": 1,
+   "downbeat": true,
+   "time": 3.6364,
+   "frame": 218
+  },
+  {
+   "bar": 3,
+   "beat": 2,
+   "downbeat": false,
+   "time": 4.0909,
+   "frame": 245
+  },
+  {
+   "bar": 3,
+   "beat": 3,
+   "downbeat": false,
+   "time": 4.5455,
+   "frame": 273
+  },
+  {
+   "bar": 3,
+   "beat": 4,
+   "downbeat": false,
+   "time": 5,
+   "frame": 300
+  },
+  {
+   "bar": 4,
+   "beat": 1,
+   "downbeat": true,
+   "time": 5.4545,
+   "frame": 327
+  },
+  {
+   "bar": 4,
+   "beat": 2,
+   "downbeat": false,
+   "time": 5.9091,
+   "frame": 355
+  },
+  {
+   "bar": 4,
+   "beat": 3,
+   "downbeat": false,
+   "time": 6.3636,
+   "frame": 382
+  },
+  {
+   "bar": 4,
+   "beat": 4,
+   "downbeat": false,
+   "time": 6.8182,
+   "frame": 409
+  },
+  {
+   "bar": 5,
+   "beat": 1,
+   "downbeat": true,
+   "time": 7.2727,
+   "frame": 436
+  },
+  {
+   "bar": 5,
+   "beat": 2,
+   "downbeat": false,
+   "time": 7.7273,
+   "frame": 464
+  },
+  {
+   "bar": 5,
+   "beat": 3,
+   "downbeat": false,
+   "time": 8.1818,
+   "frame": 491
+  },
+  {
+   "bar": 5,
+   "beat": 4,
+   "downbeat": false,
+   "time": 8.6364,
+   "frame": 518
+  },
+  {
+   "bar": 6,
+   "beat": 1,
+   "downbeat": true,
+   "time": 9.0909,
+   "frame": 545
+  },
+  {
+   "bar": 6,
+   "beat": 2,
+   "downbeat": false,
+   "time": 9.5455,
+   "frame": 573
+  },
+  {
+   "bar": 6,
+   "beat": 3,
+   "downbeat": false,
+   "time": 10,
+   "frame": 600
+  },
+  {
+   "bar": 6,
+   "beat": 4,
+   "downbeat": false,
+   "time": 10.4545,
+   "frame": 627
+  },
+  {
+   "bar": 7,
+   "beat": 1,
+   "downbeat": true,
+   "time": 10.9091,
+   "frame": 655
+  },
+  {
+   "bar": 7,
+   "beat": 2,
+   "downbeat": false,
+   "time": 11.3636,
+   "frame": 682
+  },
+  {
+   "bar": 7,
+   "beat": 3,
+   "downbeat": false,
+   "time": 11.8182,
+   "frame": 709
+  },
+  {
+   "bar": 7,
+   "beat": 4,
+   "downbeat": false,
+   "time": 12.2727,
+   "frame": 736
+  },
+  {
+   "bar": 8,
+   "beat": 1,
+   "downbeat": true,
+   "time": 12.7273,
+   "frame": 764
+  },
+  {
+   "bar": 8,
+   "beat": 2,
+   "downbeat": false,
+   "time": 13.1818,
+   "frame": 791
+  },
+  {
+   "bar": 8,
+   "beat": 3,
+   "downbeat": false,
+   "time": 13.6364,
+   "frame": 818
+  },
+  {
+   "bar": 8,
+   "beat": 4,
+   "downbeat": false,
+   "time": 14.0909,
+   "frame": 845
+  },
+  {
+   "bar": 9,
+   "beat": 1,
+   "downbeat": true,
+   "time": 14.5455,
+   "frame": 873
+  },
+  {
+   "bar": 9,
+   "beat": 2,
+   "downbeat": false,
+   "time": 15,
+   "frame": 900
+  },
+  {
+   "bar": 9,
+   "beat": 3,
+   "downbeat": false,
+   "time": 15.4545,
+   "frame": 927
+  },
+  {
+   "bar": 9,
+   "beat": 4,
+   "downbeat": false,
+   "time": 15.9091,
+   "frame": 955
+  },
+  {
+   "bar": 10,
+   "beat": 1,
+   "downbeat": true,
+   "time": 16.3636,
+   "frame": 982
+  },
+  {
+   "bar": 10,
+   "beat": 2,
+   "downbeat": false,
+   "time": 16.8182,
+   "frame": 1009
+  },
+  {
+   "bar": 10,
+   "beat": 3,
+   "downbeat": false,
+   "time": 17.2727,
+   "frame": 1036
+  },
+  {
+   "bar": 10,
+   "beat": 4,
+   "downbeat": false,
+   "time": 17.7273,
+   "frame": 1064
+  },
+  {
+   "bar": 11,
+   "beat": 1,
+   "downbeat": true,
+   "time": 18.1818,
+   "frame": 1091
+  },
+  {
+   "bar": 11,
+   "beat": 2,
+   "downbeat": false,
+   "time": 18.6364,
+   "frame": 1118
+  },
+  {
+   "bar": 11,
+   "beat": 3,
+   "downbeat": false,
+   "time": 19.0909,
+   "frame": 1145
+  },
+  {
+   "bar": 11,
+   "beat": 4,
+   "downbeat": false,
+   "time": 19.5455,
+   "frame": 1173
+  },
+  {
+   "bar": 12,
+   "beat": 1,
+   "downbeat": true,
+   "time": 20,
+   "frame": 1200
+  },
+  {
+   "bar": 12,
+   "beat": 2,
+   "downbeat": false,
+   "time": 20.4545,
+   "frame": 1227
+  },
+  {
+   "bar": 12,
+   "beat": 3,
+   "downbeat": false,
+   "time": 20.9091,
+   "frame": 1255
+  },
+  {
+   "bar": 12,
+   "beat": 4,
+   "downbeat": false,
+   "time": 21.3636,
+   "frame": 1282
+  },
+  {
+   "bar": 13,
+   "beat": 1,
+   "downbeat": true,
+   "time": 21.8182,
+   "frame": 1309
+  },
+  {
+   "bar": 13,
+   "beat": 2,
+   "downbeat": false,
+   "time": 22.2727,
+   "frame": 1336
+  },
+  {
+   "bar": 13,
+   "beat": 3,
+   "downbeat": false,
+   "time": 22.7273,
+   "frame": 1364
+  },
+  {
+   "bar": 13,
+   "beat": 4,
+   "downbeat": false,
+   "time": 23.1818,
+   "frame": 1391
+  },
+  {
+   "bar": 14,
+   "beat": 1,
+   "downbeat": true,
+   "time": 23.6364,
+   "frame": 1418
+  },
+  {
+   "bar": 14,
+   "beat": 2,
+   "downbeat": false,
+   "time": 24.0909,
+   "frame": 1445
+  },
+  {
+   "bar": 14,
+   "beat": 3,
+   "downbeat": false,
+   "time": 24.5455,
+   "frame": 1473
+  },
+  {
+   "bar": 14,
+   "beat": 4,
+   "downbeat": false,
+   "time": 25,
+   "frame": 1500
+  },
+  {
+   "bar": 15,
+   "beat": 1,
+   "downbeat": true,
+   "time": 25.4545,
+   "frame": 1527
+  },
+  {
+   "bar": 15,
+   "beat": 2,
+   "downbeat": false,
+   "time": 25.9091,
+   "frame": 1555
+  },
+  {
+   "bar": 15,
+   "beat": 3,
+   "downbeat": false,
+   "time": 26.3636,
+   "frame": 1582
+  },
+  {
+   "bar": 15,
+   "beat": 4,
+   "downbeat": false,
+   "time": 26.8182,
+   "frame": 1609
+  },
+  {
+   "bar": 16,
+   "beat": 1,
+   "downbeat": true,
+   "time": 27.2727,
+   "frame": 1636
+  },
+  {
+   "bar": 16,
+   "beat": 2,
+   "downbeat": false,
+   "time": 27.7273,
+   "frame": 1664
+  },
+  {
+   "bar": 16,
+   "beat": 3,
+   "downbeat": false,
+   "time": 28.1818,
+   "frame": 1691
+  },
+  {
+   "bar": 16,
+   "beat": 4,
+   "downbeat": false,
+   "time": 28.6364,
+   "frame": 1718
+  },
+  {
+   "bar": 17,
+   "beat": 1,
+   "downbeat": true,
+   "time": 29.0909,
+   "frame": 1745
+  },
+  {
+   "bar": 17,
+   "beat": 2,
+   "downbeat": false,
+   "time": 29.5455,
+   "frame": 1773
+  },
+  {
+   "bar": 17,
+   "beat": 3,
+   "downbeat": false,
+   "time": 30,
+   "frame": 1800
+  },
+  {
+   "bar": 17,
+   "beat": 4,
+   "downbeat": false,
+   "time": 30.4545,
+   "frame": 1827
+  },
+  {
+   "bar": 18,
+   "beat": 1,
+   "downbeat": true,
+   "time": 30.9091,
+   "frame": 1855
+  },
+  {
+   "bar": 18,
+   "beat": 2,
+   "downbeat": false,
+   "time": 31.3636,
+   "frame": 1882
+  },
+  {
+   "bar": 18,
+   "beat": 3,
+   "downbeat": false,
+   "time": 31.8182,
+   "frame": 1909
+  },
+  {
+   "bar": 18,
+   "beat": 4,
+   "downbeat": false,
+   "time": 32.2727,
+   "frame": 1936
+  },
+  {
+   "bar": 19,
+   "beat": 1,
+   "downbeat": true,
+   "time": 32.7273,
+   "frame": 1964
+  },
+  {
+   "bar": 19,
+   "beat": 2,
+   "downbeat": false,
+   "time": 33.1818,
+   "frame": 1991
+  },
+  {
+   "bar": 19,
+   "beat": 3,
+   "downbeat": false,
+   "time": 33.6364,
+   "frame": 2018
+  },
+  {
+   "bar": 19,
+   "beat": 4,
+   "downbeat": false,
+   "time": 34.0909,
+   "frame": 2045
+  },
+  {
+   "bar": 20,
+   "beat": 1,
+   "downbeat": true,
+   "time": 34.5455,
+   "frame": 2073
+  },
+  {
+   "bar": 20,
+   "beat": 2,
+   "downbeat": false,
+   "time": 35,
+   "frame": 2100
+  },
+  {
+   "bar": 20,
+   "beat": 3,
+   "downbeat": false,
+   "time": 35.4545,
+   "frame": 2127
+  },
+  {
+   "bar": 20,
+   "beat": 4,
+   "downbeat": false,
+   "time": 35.9091,
+   "frame": 2155
+  },
+  {
+   "bar": 21,
+   "beat": 1,
+   "downbeat": true,
+   "time": 36.3636,
+   "frame": 2182
+  },
+  {
+   "bar": 21,
+   "beat": 2,
+   "downbeat": false,
+   "time": 36.8182,
+   "frame": 2209
+  },
+  {
+   "bar": 21,
+   "beat": 3,
+   "downbeat": false,
+   "time": 37.2727,
+   "frame": 2236
+  },
+  {
+   "bar": 21,
+   "beat": 4,
+   "downbeat": false,
+   "time": 37.7273,
+   "frame": 2264
+  },
+  {
+   "bar": 22,
+   "beat": 1,
+   "downbeat": true,
+   "time": 38.1818,
+   "frame": 2291
+  },
+  {
+   "bar": 22,
+   "beat": 2,
+   "downbeat": false,
+   "time": 38.6364,
+   "frame": 2318
+  },
+  {
+   "bar": 22,
+   "beat": 3,
+   "downbeat": false,
+   "time": 39.0909,
+   "frame": 2345
+  },
+  {
+   "bar": 22,
+   "beat": 4,
+   "downbeat": false,
+   "time": 39.5455,
+   "frame": 2373
+  },
+  {
+   "bar": 23,
+   "beat": 1,
+   "downbeat": true,
+   "time": 40,
+   "frame": 2400
+  },
+  {
+   "bar": 23,
+   "beat": 2,
+   "downbeat": false,
+   "time": 40.4545,
+   "frame": 2427
+  },
+  {
+   "bar": 23,
+   "beat": 3,
+   "downbeat": false,
+   "time": 40.9091,
+   "frame": 2455
+  },
+  {
+   "bar": 23,
+   "beat": 4,
+   "downbeat": false,
+   "time": 41.3636,
+   "frame": 2482
+  },
+  {
+   "bar": 24,
+   "beat": 1,
+   "downbeat": true,
+   "time": 41.8182,
+   "frame": 2509
+  },
+  {
+   "bar": 24,
+   "beat": 2,
+   "downbeat": false,
+   "time": 42.2727,
+   "frame": 2536
+  },
+  {
+   "bar": 24,
+   "beat": 3,
+   "downbeat": false,
+   "time": 42.7273,
+   "frame": 2564
+  },
+  {
+   "bar": 24,
+   "beat": 4,
+   "downbeat": false,
+   "time": 43.1818,
+   "frame": 2591
+  },
+  {
+   "bar": 25,
+   "beat": 1,
+   "downbeat": true,
+   "time": 43.6364,
+   "frame": 2618
+  },
+  {
+   "bar": 25,
+   "beat": 2,
+   "downbeat": false,
+   "time": 44.0909,
+   "frame": 2645
+  },
+  {
+   "bar": 25,
+   "beat": 3,
+   "downbeat": false,
+   "time": 44.5455,
+   "frame": 2673
+  },
+  {
+   "bar": 25,
+   "beat": 4,
+   "downbeat": false,
+   "time": 45,
+   "frame": 2700
+  },
+  {
+   "bar": 26,
+   "beat": 1,
+   "downbeat": true,
+   "time": 45.4545,
+   "frame": 2727
+  },
+  {
+   "bar": 26,
+   "beat": 2,
+   "downbeat": false,
+   "time": 45.9091,
+   "frame": 2755
+  },
+  {
+   "bar": 26,
+   "beat": 3,
+   "downbeat": false,
+   "time": 46.3636,
+   "frame": 2782
+  },
+  {
+   "bar": 26,
+   "beat": 4,
+   "downbeat": false,
+   "time": 46.8182,
+   "frame": 2809
+  },
+  {
+   "bar": 27,
+   "beat": 1,
+   "downbeat": true,
+   "time": 47.2727,
+   "frame": 2836
+  },
+  {
+   "bar": 27,
+   "beat": 2,
+   "downbeat": false,
+   "time": 47.7273,
+   "frame": 2864
+  },
+  {
+   "bar": 27,
+   "beat": 3,
+   "downbeat": false,
+   "time": 48.1818,
+   "frame": 2891
+  },
+  {
+   "bar": 27,
+   "beat": 4,
+   "downbeat": false,
+   "time": 48.6364,
+   "frame": 2918
+  },
+  {
+   "bar": 28,
+   "beat": 1,
+   "downbeat": true,
+   "time": 49.0909,
+   "frame": 2945
+  },
+  {
+   "bar": 28,
+   "beat": 2,
+   "downbeat": false,
+   "time": 49.5455,
+   "frame": 2973
+  },
+  {
+   "bar": 28,
+   "beat": 3,
+   "downbeat": false,
+   "time": 50,
+   "frame": 3000
+  },
+  {
+   "bar": 28,
+   "beat": 4,
+   "downbeat": false,
+   "time": 50.4545,
+   "frame": 3027
+  },
+  {
+   "bar": 29,
+   "beat": 1,
+   "downbeat": true,
+   "time": 50.9091,
+   "frame": 3055
+  },
+  {
+   "bar": 29,
+   "beat": 2,
+   "downbeat": false,
+   "time": 51.3636,
+   "frame": 3082
+  },
+  {
+   "bar": 29,
+   "beat": 3,
+   "downbeat": false,
+   "time": 51.8182,
+   "frame": 3109
+  },
+  {
+   "bar": 29,
+   "beat": 4,
+   "downbeat": false,
+   "time": 52.2727,
+   "frame": 3136
+  },
+  {
+   "bar": 30,
+   "beat": 1,
+   "downbeat": true,
+   "time": 52.7273,
+   "frame": 3164
+  },
+  {
+   "bar": 30,
+   "beat": 2,
+   "downbeat": false,
+   "time": 53.1818,
+   "frame": 3191
+  },
+  {
+   "bar": 30,
+   "beat": 3,
+   "downbeat": false,
+   "time": 53.6364,
+   "frame": 3218
+  },
+  {
+   "bar": 30,
+   "beat": 4,
+   "downbeat": false,
+   "time": 54.0909,
+   "frame": 3245
+  },
+  {
+   "bar": 31,
+   "beat": 1,
+   "downbeat": true,
+   "time": 54.5455,
+   "frame": 3273
+  },
+  {
+   "bar": 31,
+   "beat": 2,
+   "downbeat": false,
+   "time": 55,
+   "frame": 3300
+  },
+  {
+   "bar": 31,
+   "beat": 3,
+   "downbeat": false,
+   "time": 55.4545,
+   "frame": 3327
+  },
+  {
+   "bar": 31,
+   "beat": 4,
+   "downbeat": false,
+   "time": 55.9091,
+   "frame": 3355
+  },
+  {
+   "bar": 32,
+   "beat": 1,
+   "downbeat": true,
+   "time": 56.3636,
+   "frame": 3382
+  },
+  {
+   "bar": 32,
+   "beat": 2,
+   "downbeat": false,
+   "time": 56.8182,
+   "frame": 3409
+  },
+  {
+   "bar": 32,
+   "beat": 3,
+   "downbeat": false,
+   "time": 57.2727,
+   "frame": 3436
+  },
+  {
+   "bar": 32,
+   "beat": 4,
+   "downbeat": false,
+   "time": 57.7273,
+   "frame": 3464
+  },
+  {
+   "bar": 33,
+   "beat": 1,
+   "downbeat": true,
+   "time": 58.1818,
+   "frame": 3491
+  },
+  {
+   "bar": 33,
+   "beat": 2,
+   "downbeat": false,
+   "time": 58.6364,
+   "frame": 3518
+  },
+  {
+   "bar": 33,
+   "beat": 3,
+   "downbeat": false,
+   "time": 59.0909,
+   "frame": 3545
+  },
+  {
+   "bar": 33,
+   "beat": 4,
+   "downbeat": false,
+   "time": 59.5455,
+   "frame": 3573
+  }
+ ]
+}
