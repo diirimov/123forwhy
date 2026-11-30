@@ -332,16 +332,22 @@ function s20(ctx, t) {
     // sharing an ice cream
     M.blurred(ctx, (c) => { E.drawStreet(c, { t, tc: t, cam: { z: 500, f: 1100, hy: 900 }, pal: E.PAL.golden, bloom: 1, lightsOn: 0.4 }); }, 7);
     const bite = ease.inOut(inv(0.15, 0.45, st)) * (1 - ease.inOut(inv(0.6, 0.85, st)));
-    K.mia(ctx, { x: 760, y: 1150, s: 2.3, t, yaw: -0.5, wind: 0.5, exp: { smile: 0.9, squint: 0.3, blush: 0.6, eyeX: -0.7, open: 0.2 }, arms: { L: { a1: -1.2, a2: -0.9, ha: -0.3, hp: { curl: [0.6, 0.8, 0.85, 0.9, 0.9] } }, R: {} } });
-    K.leo(ctx, { x: 320 + bite * 60, y: 1150, s: 2.35, t, yaw: 0.55, tilt: -0.05 * bite, exp: { smile: lerp(0.8, 0.3, bite), open: 0.35 * bite, eyeX: 0.7, blush: 0.5, squint: 0.3 } });
-    // cone
-    const cx = 520 + bite * 10, cy = 820;
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.4);
-    ctx.fillStyle = '#e0a060'; ctx.beginPath(); ctx.moveTo(-50, 0); ctx.lineTo(50, 0); ctx.lineTo(0, 170); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#8a5030'; ctx.lineWidth = 3; ctx.stroke();
-    for (let k = -3; k < 4; k++) { ctx.beginPath(); ctx.moveTo(k * 15 - 20, 10); ctx.lineTo(k * 15 + 25, 110); ctx.stroke(); }
-    for (const [x, y, c] of [[-22, -25, '#ffb0c8'], [24, -28, '#fff0d8'], [0, -62, '#ffb0c8']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 40, 0, 6.283); ctx.fill(); ctx.strokeStyle = 'rgba(120,40,70,0.5)'; ctx.stroke(); }
-    ctx.fillStyle = '#ff5d6a'; ctx.beginPath(); ctx.arc(0, -105, 12, 0, 6.283); ctx.fill();
+    K.leo(ctx, { x: 320 + bite * 50, y: 1150, s: 2.35, t, yaw: 0.55, tilt: -0.06 * bite, exp: { smile: lerp(0.8, 0.3, bite), open: 0.35 * bite, eyeX: 0.7, blush: 0.5, squint: 0.3 } });
+    const MS = 2.3, MX = 760, MY = 1150;
+    const arm = K.mia(ctx, { x: MX, y: MY, s: MS, t, yaw: -0.5, wind: 0.5, exp: { smile: 0.9, squint: 0.3, blush: 0.6, eyeX: -0.7, open: 0.2 }, arms: { L: { a1: lerp(-0.55, -0.85, bite), a2: lerp(-1.2, -1.3, bite), hand: false }, R: {} } });
+    // cone held in her hand (drawn in her hand's frame), fist wrapped around it
+    const w = arm.AL.w0, dir = arm.AL.a1 + arm.AL.a2;
+    const wx = MX + w[0] * MS, wy = MY + w[1] * MS;
+    const hx = wx + Math.sin(dir) * 34, hy = wy + Math.cos(dir) * 34;
+    ctx.save(); ctx.translate(hx, hy - 10); ctx.rotate(-0.25); ctx.scale(0.85, 0.85);
+    ctx.fillStyle = '#e0a060'; ctx.beginPath(); ctx.moveTo(-50, -120); ctx.lineTo(50, -120); ctx.lineTo(0, 60); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#8a5030'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.save(); ctx.clip(); for (let k = -4; k < 5; k++) { ctx.beginPath(); ctx.moveTo(k * 18 - 30, -130); ctx.lineTo(k * 18 + 40, 60); ctx.moveTo(k * 18 + 30, -130); ctx.lineTo(k * 18 - 40, 60); ctx.stroke(); } ctx.restore();
+    const bitten = clamp((st - 0.45) / 0.1);
+    for (const [x, y, c] of [[-24, -145, '#ffb0c8'], [24, -148, '#fff0d8'], [0, -182, '#ffb0c8']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 40, 0, 6.283); ctx.fill(); ctx.strokeStyle = 'rgba(120,40,70,0.5)'; ctx.lineWidth = 3; ctx.stroke(); }
+    if (bitten > 0) { ctx.fillStyle = '#fff0d8'; ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(-38, -190, 26 * bitten, 0, 6.283); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; }
+    if (bitten < 1) { ctx.fillStyle = '#ff5d6a'; ctx.beginPath(); ctx.arc(0, -225, 12, 0, 6.283); ctx.fill(); }
     ctx.restore();
+    CH.drawHand(ctx, CH.MIA, wx, wy, dir, 40 * MS, 1, { curl: [0.7, 0.95, 1.0, 1.0, 1.0], spread: 0 });
   } else {
     // watching the sunset together (from behind), her head on his shoulder
     M.riverside(ctx, t, { hy: 1150, sunY: 1000 });

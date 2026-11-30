@@ -72,7 +72,7 @@ function s8(ctx, t) {
     // a "show" (mountains) dissolving into her face
     ctx.globalAlpha = 1 - morph; ctx.fillStyle = '#2a2a5a'; ctx.beginPath(); ctx.moveTo(-395, 215); ctx.lineTo(-150, -40); ctx.lineTo(60, 140); ctx.lineTo(240, -80); ctx.lineTo(395, 215); ctx.fill();
     ctx.globalAlpha = morph; const pg = ctx.createRadialGradient(0, 0, 10, 0, 0, 500); pg.addColorStop(0, '#ffc0b0'); pg.addColorStop(1, '#ff7eb3'); ctx.fillStyle = pg; ctx.fillRect(-395, -235, 790, 450);
-    ctx.translate(0, 40); ctx.scale(1.7, 1.7); CH.drawHead(ctx, CH.MIA, { yaw: 0.1, t, exp: { smile: 0.85, squint: 0.3, blush: 0.5, eyeX: 0.1 }, wind: 0.4 });
+    CH.drawCharacter(ctx, CH.MIA, { x: 0, y: 70, s: 1.25, t, yaw: 0.1, tilt: 0.05 * Math.sin(t * 2), wind: 0.4, exp: { smile: 0.85, squint: 0.3, blush: 0.5, eyeX: 0.1, blink: K.blink(t, 34) }, arms: { L: {}, R: { a1: 0.25, a2: 2.6 + Math.sin(t * 14) * 0.2, ha: 3.1, hp: { curl: [0.1, 0.05, 0.05, 0.08, 0.1], spread: 0.6 } } }, light: { side: 1, col: '#ffe0b0', rim: 0.8 } });
     ctx.restore();
     ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(-395, -235, 790, 450);
     for (let y = -235; y < 215; y += 6) { ctx.fillStyle = 'rgba(0,0,0,0.06)'; ctx.fillRect(-395, y, 790, 2); }
@@ -163,21 +163,21 @@ function s10(ctx, t) {
   const hb = C.pulse(EV.heart, t, 0.1);
   const sc = 1 + 0.012 * hb;
   ctx.save(); ctx.translate(540, 760); ctx.scale(sc, sc); ctx.rotate(-0.03 + Math.sin(t * 1.3) * 0.01); ctx.translate(-540, -760);
-  // fingers behind the phone (left/right edges)
-  ctx.fillStyle = CH.LEO.skin; ctx.strokeStyle = CH.LEO.line; ctx.lineWidth = 5;
-  for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { C.rrect(ctx, 540 + sd * 290 - 50, 640 + k * 100, 100, 74, 37); ctx.fill(); ctx.stroke(); }
   M.phone(ctx, 540, 760, 560, {
     t, contact: 'Mia ♡', status: sent ? 'online' : 'last seen today', keyboard: !sent,
     messages: sent ? [{ me: true, text: DRAFT2, t0: SEND_T, status: t > SEND_T + 0.35 ? 'Delivered' : '' }] : [],
     typing: sent ? '' : ty.txt, sendPress: sendK,
     keyHit: { key: (ty.txt.slice(-1) || 'a').toLowerCase(), v: C.pulse(CLICKS, t, 0.06) },
   });
-  // thumb
-  const kx = 540 + Math.sin(CLICKS.filter((c) => c <= t).length * 2.4) * 150, ky = 1150 + Math.cos(CLICKS.filter((c) => c <= t).length * 1.7) * 50;
-  const tx = sent || t > SEND_T - 0.25 ? 800 : kx, tyy = sent || t > SEND_T - 0.25 ? 1000 : ky;
-  const press = sent ? 0 : C.pulse(CLICKS, t, 0.06);
-  ctx.fillStyle = CH.LEO.skin; ctx.beginPath(); C.ribbon(ctx, [[1080, 1700], [980, 1450], [tx + 30, tyy + 60 - press * 10], [tx, tyy - press * 8]], (u) => 90 - 25 * u, 0); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,240,235,0.6)'; ellipse(ctx, tx, tyy - press * 8, 26, 18, 0.5); ctx.fill();
+  // tap ripple on each keystroke (no hands: clean screen insert)
+  const nC = CLICKS.filter((c) => c <= t).length;
+  const lastKey = (ty.txt.slice(-1) || 'a').toLowerCase();
+  const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+  let kp = null;
+  rows.forEach((row, ri) => { const i = row.indexOf(lastKey); if (i >= 0) { const k = 516 / 400, kw = 34 * k, gap = 5 * k, rw = row.length * (kw + gap), x0 = (516 - rw) / 2; kp = [540 - 258 + x0 + i * (kw + gap) + kw / 2, 760 - 574 * 0.95 + 1090 * 1 - 300 * k + 18 * k + ri * 62 * k + 26 * k]; } });
+  const rp = C.since(CLICKS, t);
+  if (kp && !sent && rp < 0.25) { ctx.save(); ctx.strokeStyle = rgba('#ff7eb3', 0.8 * (1 - rp / 0.25)); ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(kp[0], kp[1], 18 + rp * 160, 0, 6.283); ctx.stroke(); ctx.restore(); }
+  if (sendK > 0) { ctx.save(); ctx.strokeStyle = rgba('#ff7eb3', sendK); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(540 + 258 - 52 * 516 / 400, 760 + 545 - 45 * 516 / 400, 30 + (1 - sendK) * 60, 0, 6.283); ctx.stroke(); ctx.restore(); }
   ctx.restore();
   if (sent) { const k = t - SEND_T; ctx.save(); ctx.globalAlpha = clamp(1 - k * 2); ctx.strokeStyle = '#ff9ad5'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(540, 700, 100 + k * 900, 0, 6.283); ctx.stroke(); ctx.restore(); }
   return { grade: { vig: 0.55, bloom: 0.45, tint: ['#7a7aff', 0.1, 'soft-light'] } };
@@ -198,13 +198,16 @@ function s11(ctx, t) {
   ctx.fillStyle = '#2a3a6a'; rrect(ctx, -40, 980, 1160, 1000, 60); ctx.fill(); // bed
   ctx.fillStyle = '#c8d0f0'; rrect(ctx, -60, 420, 1000, 620, 200); ctx.fill(); // pillow
   const dart = C.pulse(EV.heart, t, 0.18);
-  ctx.save(); ctx.translate(470, 700); ctx.rotate(-1.25); ctx.scale(3.4, 3.4);
-  CH.drawHead(ctx, CH.LEO, { yaw: 0.15, t, exp: { smile: lerp(0.55, -0.3, unc) + 0.9 * lit, worry: lerp(0, 1, unc) * (1 - lit), eyeY: lerp(0.4, 0.2, unc), eyeX: -0.6 + dart * 0.5 * unc, pupil: lerp(1.2, 1.0, unc) + 0.5 * lit, blush: 0.3 + 0.4 * lit, brow: lit * 0.9, blink: K.blink(t, 51) * (1 - lit), open: 0.25 * clamp((t - ch2) / 0.1) }, light: { side: -1, col: mixc('#a8c8ff', '#ff9ad5', lit), rim: 1 } });
+  ctx.save(); ctx.translate(430, 700); ctx.rotate(-1.25);
+  CH.drawCharacter(ctx, CH.LEO, { x: 0, y: 70.8 * 2.7, s: 2.7, yaw: 0.15, breathe: 1, t, legs: false, arms: { L: {}, R: {} }, exp: { smile: lerp(0.55, -0.3, unc) + 0.9 * lit, worry: lerp(0, 1, unc) * (1 - lit), eyeY: lerp(0.4, 0.2, unc), eyeX: -0.6 + dart * 0.5 * unc, pupil: lerp(1.2, 1.0, unc) + 0.5 * lit, blush: 0.3 + 0.4 * lit, brow: lit * 0.9, blink: K.blink(t, 51) * (1 - lit), open: 0.25 * clamp((t - ch2) / 0.1) }, light: { side: -1, col: mixc('#a8c8ff', '#ff9ad5', lit), rim: 1 } });
   ctx.restore();
   ctx.save(); ctx.translate(0, 0);
   ctx.restore();
   // blanket over shoulder
-  ctx.fillStyle = '#4a5a9a'; ctx.beginPath(); ctx.moveTo(-40, 1030); ctx.bezierCurveTo(300, 950, 700, 1020, 1120, 960); ctx.lineTo(1120, 2000); ctx.lineTo(-40, 2000); ctx.fill();
+  const bgr = ctx.createLinearGradient(0, 760, 0, 1500); bgr.addColorStop(0, '#5a6aaa'); bgr.addColorStop(1, '#3a4a88');
+  ctx.fillStyle = bgr; ctx.beginPath(); ctx.moveTo(-40, 1060); ctx.bezierCurveTo(250, 1010, 520, 960, 640, 850); ctx.bezierCurveTo(760, 740, 900, 760, 1120, 740); ctx.lineTo(1120, 2000); ctx.lineTo(-40, 2000); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 8; ctx.stroke();
+  ctx.strokeStyle = 'rgba(20,30,70,0.35)'; ctx.lineWidth = 4; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(620 + k * 90, 900); ctx.quadraticCurveTo(660 + k * 90, 1300, 600 + k * 100, 1900); ctx.stroke(); }
   // phone lying in the foreground, screen toward us
   const rlsc = 1 + 0.02 * C.pulse(EV.kick, t, 0.1);
   M.phone(ctx, 600, 1180, 360 * rlsc, {

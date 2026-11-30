@@ -547,7 +547,7 @@ function drawCharacter(ctx, ch, p) {
   const legs = p.legs === false ? null : (p.legs || { walk: 0.25, stride: 0 });
   // walk cycle bob
   let bob = 0, swayX = 0;
-  if (legs && legs.walk !== undefined) { const ph = legs.walk * Math.PI * 2; bob = -Math.abs(Math.cos(ph)) * 7 * (legs.stride ?? 1); swayX = Math.sin(ph) * 3; }
+  if (legs && legs.walk !== undefined) { const ph = legs.walk * Math.PI * 2; bob = -Math.abs(Math.cos(ph)) * 7 * (legs.stride ?? 1); swayX = Math.sin(ph) * 3 * (legs.stride ?? 1); }
   ctx.translate(swayX, bob);
   const shW = (ch.male ? 70 : 54) * (1 - Math.abs(by) * 0.18), shY = 24 - breathe * 1.2;
   const sh = { L: [-shW + by * 8, shY], R: [shW + by * 8, shY] };
