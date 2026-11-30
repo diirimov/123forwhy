@@ -190,41 +190,39 @@ function s11(ctx, t) {
   const pal = M.ROOM.cool;
   const push = 1 + 0.08 * ease.in(inv(0.9, 2.3, lt));
   ctx.save(); ctx.translate(540, 900); ctx.scale(push, push); ctx.translate(-540, -900);
-  M.roomBack(ctx, pal, t, { px: 30 });
-  K.fade(ctx, 0.35, '#0a1030');
-  // Leo lying on his side behind the phone, face toward camera
+  // top-down view of the bed (same framing as the sleepless shot), cool night light
+  const sg = ctx.createLinearGradient(0, 0, W, H); sg.addColorStop(0, rgba(mixc('#3a5a9a', '#ff9ad5', lit * 0.5))); sg.addColorStop(1, rgba(mixc('#1a2450', '#8a4a8a', lit * 0.5)));
+  ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 3; for (let k = 0; k < 14; k++) { ctx.beginPath(); ctx.moveTo(-100, k * 150); ctx.bezierCurveTo(300, k * 150 + 60, 700, k * 150 - 50, 1200, k * 150 + 30); ctx.stroke(); }
   const unc = ease.inOut(inv(0.3, 1.4, lt));
-  const hope = 1 - unc;
-  ctx.fillStyle = '#2a3a6a'; rrect(ctx, -40, 980, 1160, 1000, 60); ctx.fill(); // bed
-  ctx.fillStyle = '#c8d0f0'; rrect(ctx, -60, 420, 1000, 620, 200); ctx.fill(); // pillow
   const dart = C.pulse(EV.heart, t, 0.18);
-  ctx.save(); ctx.translate(430, 700); ctx.rotate(-1.25);
-  CH.drawCharacter(ctx, CH.LEO, { x: 0, y: 70.8 * 2.7, s: 2.7, yaw: 0.15, breathe: 1, t, legs: false, arms: { L: {}, R: {} }, exp: { smile: lerp(0.55, -0.3, unc) + 0.9 * lit, worry: lerp(0, 1, unc) * (1 - lit), eyeY: lerp(0.4, 0.2, unc), eyeX: -0.6 + dart * 0.5 * unc, pupil: lerp(1.2, 1.0, unc) + 0.5 * lit, blush: 0.3 + 0.4 * lit, brow: lit * 0.9, blink: K.blink(t, 51) * (1 - lit), open: 0.25 * clamp((t - ch2) / 0.1) }, light: { side: -1, col: mixc('#a8c8ff', '#ff9ad5', lit), rim: 1 } });
-  ctx.restore();
-  ctx.save(); ctx.translate(0, 0);
-  ctx.restore();
-  // blanket over shoulder
-  const bgr = ctx.createLinearGradient(0, 760, 0, 1500); bgr.addColorStop(0, '#5a6aaa'); bgr.addColorStop(1, '#3a4a88');
-  ctx.fillStyle = bgr; ctx.beginPath(); ctx.moveTo(-40, 1060); ctx.bezierCurveTo(250, 1010, 520, 960, 640, 850); ctx.bezierCurveTo(760, 740, 900, 760, 1120, 740); ctx.lineTo(1120, 2000); ctx.lineTo(-40, 2000); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 8; ctx.stroke();
-  ctx.strokeStyle = 'rgba(20,30,70,0.35)'; ctx.lineWidth = 4; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(620 + k * 90, 900); ctx.quadraticCurveTo(660 + k * 90, 1300, 600 + k * 100, 1900); ctx.stroke(); }
+  ctx.fillStyle = '#c8d0f0'; rrect(ctx, 210, 230, 660, 380, 120); ctx.fill(); ctx.fillStyle = 'rgba(60,70,140,0.25)'; rrect(ctx, 240, 500, 600, 90, 50); ctx.fill(); // pillow
+  K.leo(ctx, { x: 540, y: 600, s: 2.25, t, yaw: 0.05, tilt: 0.02, breathe: 2, breathRate: 5, legs: false, arms: { L: { hidden: true }, R: { hidden: true } },
+    exp: { smile: lerp(0.55, -0.3, unc) + 0.9 * lit, worry: lerp(0, 1, unc) * (1 - lit), eyeY: lerp(0.6, 0.75, unc) * (1 - lit), eyeX: (-0.2 + dart * 0.4 * unc) * (1 - lit), pupil: lerp(1.2, 1.0, unc) + 0.5 * lit, blush: 0.3 + 0.4 * lit, brow: lit * 0.9, blink: K.blink(t, 51) * (1 - lit), open: 0.25 * clamp((t - ch2) / 0.1) },
+    light: { side: 1, col: mixc('#a8c8ff', '#ff9ad5', lit), rim: 0.9 } });
+  // blanket pulled up to his chest (covers the whole body)
+  const breath = Math.sin(t * 5) * 6;
+  const bk = ctx.createLinearGradient(0, 760, 0, H); bk.addColorStop(0, rgba(mixc('#6a7ad0', '#c08ad0', lit * 0.5))); bk.addColorStop(1, rgba(mixc('#3a4aa0', '#7a4a9a', lit * 0.5)));
+  ctx.fillStyle = bk; ctx.beginPath(); ctx.moveTo(-50, 830 + breath); ctx.bezierCurveTo(300, 770 + breath, 780, 790 + breath, 1130, 820 + breath); ctx.lineTo(1130, H + 50); ctx.lineTo(-50, H + 50); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 8; ctx.stroke();
+  ctx.strokeStyle = 'rgba(20,20,70,0.3)'; ctx.lineWidth = 4; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(100 + k * 200, 900); ctx.quadraticCurveTo(160 + k * 200, 1400, 80 + k * 210, 1900); ctx.stroke(); }
   // phone lying in the foreground, screen toward us
   const rlsc = 1 + 0.02 * C.pulse(EV.kick, t, 0.1);
-  M.phone(ctx, 600, 1180, 360 * rlsc, {
+  M.phone(ctx, 560, 1120, 330 * rlsc, {
     t, contact: 'Mia ♡', status: t > ch1 ? 'typing…' : 'last seen today', dots: t > ch1 && t < ch2 + 0.25, dark: lit < 0.5,
     messages: [{ me: true, text: DRAFT2, t0: -1, status: 'Delivered' }], glow: lit * 0.6,
     banner: t > ch2 ? { k: (t - ch2) / 0.25, title: 'Mia ♡', text: 'Hey! I was hoping you’d…' } : null, rot: -0.08,
   });
-  if (lit > 0) { glowDot(ctx, 600, 1180, 900, '#ff9ad5', 0.5 * lit); }
+  if (lit > 0) { glowDot(ctx, 560, 1120, 900, '#ff9ad5', 0.5 * lit); }
   ctx.restore();
   // uncertainty visualisation: amygdala + racing heart (top inset)
   const vis = ease.out(inv(0.6, 1.0, lt)) * (1 - lit);
   if (vis > 0) {
     ctx.save(); ctx.globalAlpha = vis;
     const hb = C.pulse(EV.heart, t, 0.12);
-    B.brain(ctx, 330, 330, 0.36, { t, base: '#7fa8ff', rim: '#7fe3ff', glow: { amyg: 0.6 + 0.4 * hb }, colors: { amyg: '#7fe3ff' } });
-    B.heart(ctx, 820, 330, 0.28, { t, beat: hb });
-    FX.label(ctx, 'Amygdala', 70, 560, 330 + B.REG.amyg[0] * 0.36, 330 + B.REG.amyg[1] * 0.36, t, t0 + 0.7, '#7fe3ff', { sub: 'uncertainty → stress response', size: 34 });
+    B.brain(ctx, 190, 200, 0.26, { t, base: '#7fa8ff', rim: '#7fe3ff', glow: { amyg: 0.6 + 0.4 * hb }, colors: { amyg: '#7fe3ff' } });
+    B.heart(ctx, 920, 200, 0.2, { t, beat: hb });
+    FX.label(ctx, 'Amygdala', 40, 400, 190 + B.REG.amyg[0] * 0.26, 200 + B.REG.amyg[1] * 0.26, t, t0 + 0.7, '#7fe3ff', { sub: 'uncertainty → stress response', size: 34 });
     ctx.restore();
   }
   // snare roll tension: subtle cool vignette pulse
