@@ -8,7 +8,7 @@ const { clamp, lerp, spline, ribbon, rgba, mixc, shade, ellipse, quad, bez, nois
 const LEO = {
   name: 'Leo', skin: '#e8b08a', skinShade: '#b8735e', skinLight: '#ffd9bd', blush: '#ff6f7d',
   hair: '#2a1b2e', hairMid: '#3d2a45', hairHi: '#7a6aa8', iris: '#7a4a2a', irisDark: '#3a1e12', irisLight: '#c98a4a',
-  brow: '#2a1b2e', line: '#3a2030', lash: 2.6, browW: 7.2, chinW: 12, jawW: 31, eyeW: 15, eyeH: 10.5, lashes: 0,
+  brow: '#2f2236', line: '#3a2030', lash: 2.8, browW: 5.2, chinW: 10, jawW: 29, eyeW: 17.5, eyeH: 13.4, lashes: 0,
   top: '#2d3f6e', topShade: '#1c2950', topLight: '#4a62a0', lining: '#f39a4a', shirt: '#f4ebde', shirtShade: '#cdbfae',
   pants: '#3a3550', pantsShade: '#262238', shoe: '#f3eee8', shoeShade: '#c9bfb6', sole: '#d86a4a',
   coatLen: 200, male: true, freckles: false, hairStyle: 'leo',
@@ -16,7 +16,7 @@ const LEO = {
 const MIA = {
   name: 'Mia', skin: '#f6cdb2', skinShade: '#d99486', skinLight: '#fff0e3', blush: '#ff7f95',
   hair: '#a8432e', hairMid: '#c75a38', hairHi: '#ffb070', iris: '#4f8a5a', irisDark: '#1f3d2a', irisLight: '#a8d88a',
-  brow: '#7a3424', line: '#4a2430', lash: 3.2, browW: 4.6, chinW: 7, jawW: 28.5, eyeW: 16, eyeH: 11.5, lashes: 3,
+  brow: '#8a3c28', line: '#4a2430', lash: 3.3, browW: 4.0, chinW: 6.5, jawW: 27, eyeW: 19, eyeH: 15.6, lashes: 3,
   top: '#f27d8e', topShade: '#c4506a', topLight: '#ffb0b8', lining: '#fff3ea', shirt: '#fff6ef', shirtShade: '#e8d6cc',
   pants: '#4b4370', pantsShade: '#322b52', shoe: '#8a4a32', shoeShade: '#5e2e1e', sole: '#3a2018',
   coatLen: 290, male: false, freckles: true, hairStyle: 'mia', clip: '#ffd36a',
@@ -45,7 +45,7 @@ function headSlices(ch) {
     if (y < 8) { const yy = (y + 6) / 53; w = 41 * Math.sqrt(Math.max(0, 1 - yy * yy)); d = 46 * Math.sqrt(Math.max(0, 1 - yy * yy * 0.9)); c = 0; }
     else {
       const u = (y - 8) / 44; const k = Math.pow(clamp(u), 2.4);
-      w = lerp(39.6, ch.chinW, k) * (1 - 0.0 * u); if (u > 0.55) w = Math.min(w, lerp(ch.jawW, ch.chinW, (u - 0.55) / 0.45));
+      const kk = Math.pow(clamp(u), 2.1); w = 39.6 * (1 - kk) + ch.chinW * kk; if (u > 0.92) w *= 1 - (u - 0.92) * 4;
       d = lerp(46, 22, Math.pow(clamp(u), 1.5)); c = 10 * Math.pow(clamp(u), 1.3);
       if (u > 1) w = 0;
     }
@@ -96,7 +96,7 @@ function drawEye(ctx, ch, x, y, fx, side, e, px) {
   shape(ctx); ctx.fillStyle = '#fffaf5'; ctx.fill();
   ctx.save(); shape(ctx); ctx.clip();
   // iris
-  const r = eh * 0.6 * Math.min(1, 0.55 + 0.45 * fx);
+  const r = eh * 0.68 * Math.min(1, 0.55 + 0.45 * fx);
   const gx = e.eyeX * ch.eyeW * 0.22 * Math.min(1, fx + 0.2) + side * 0.0, gy = e.eyeY * eh * 0.18 + eh * 0.02;
   let g = ctx.createRadialGradient(gx, gy + r * 0.25, r * 0.1, gx, gy, r);
   g.addColorStop(0, rgba(ch.irisLight)); g.addColorStop(0.55, rgba(ch.iris)); g.addColorStop(1, rgba(ch.irisDark));
@@ -115,7 +115,7 @@ function drawEye(ctx, ch, x, y, fx, side, e, px) {
   ctx.fillStyle = g; ctx.fillRect(-ew, up - 2, ew * 2, eh * 1.2);
   // catchlights
   ctx.fillStyle = 'rgba(255,255,255,0.95)';
-  ellipse(ctx, gx - r * 0.32, gy - r * 0.36, r * 0.27 * fx + 0.6, r * 0.24); ctx.fill();
+  ellipse(ctx, gx - r * 0.3, gy - r * 0.34, r * 0.32 * fx + 0.6, r * 0.29); ctx.fill();
   ellipse(ctx, gx + r * 0.32, gy + r * 0.3, r * 0.11 * fx + 0.3, r * 0.1); ctx.fill();
   if (e.sparkle) { ctx.globalAlpha = e.sparkle; ellipse(ctx, gx + r * 0.1, gy - r * 0.05, r * 0.13, r * 0.13); ctx.fill(); ctx.globalAlpha = 1; }
   ctx.restore();
@@ -192,7 +192,7 @@ function drawMouth(ctx, ch, x, y, fx, e, tm) {
 // (3) layered clumps (fringe / framing strands) with sway, (4) gloss bands.
 function domePts(ch, P, t, wind) {
   const leo = ch.hairStyle === 'leo';
-  const rx = leo ? 47 : 48, ry = leo ? 62 : 60, rz = leo ? 50 : 50, cy = leo ? -12 : -9;
+  const rx = leo ? 45 : 47, ry = leo ? 58 : 59, rz = leo ? 49 : 50, cy = leo ? -10 : -9;
   const pts = [];
   const N = 40;
   for (let k = 0; k <= N; k++) {
@@ -200,7 +200,7 @@ function domePts(ch, P, t, wind) {
     const sx = Math.cos(th), sy = Math.sin(th);
     const hw = Math.sqrt((rx * P.ca) ** 2 + (rz * P.sa) ** 2);
     let bump = 0;
-    if (leo) bump = 2.6 * Math.max(0, Math.sin(k * 1.7 + 0.5)) + (u > 0.25 && u < 0.7 ? 6 * Math.sin((u - 0.25) / 0.45 * Math.PI) : 0);
+    if (leo) bump = 1.0 * Math.max(0, Math.sin(k * 1.7 + 0.5)) + (u > 0.25 && u < 0.7 ? 5 * Math.sin((u - 0.25) / 0.45 * Math.PI) : 0);
     else bump = 1.2 * Math.sin(k * 0.9);
     const r = (1 + bump / 60) * (1 - 0.1 * Math.pow(Math.max(0, sy + 0.2), 2));
     const x = sx * hw * r + (leo ? 2 : 0) * P.sa, y = cy + sy * ry * r;
@@ -290,7 +290,7 @@ function drawHairFront(ctx, ch, P, t, wind, sway, light) {
   // soft shadow the hair casts on the forehead
   ctx.save(); capPath(); ctx.clip();
   // inner strand texture
-  ctx.strokeStyle = rgba(shade(ch.hair, -0.4), 0.55); ctx.lineWidth = 1.3;
+  ctx.strokeStyle = rgba(shade(ch.hair, -0.4), 0.28); ctx.lineWidth = 1.1;
   for (let i = 0; i < 9; i++) {
     const a0 = P(-30 + i * 7.5, -66, 10), a1 = P(-36 + i * 9 + (leo ? 12 : -10), -34, 44);
     ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.quadraticCurveTo((a0[0] + a1[0]) / 2 + (leo ? 6 : -6), (a0[1] + a1[1]) / 2 - 4, a1[0], a1[1]); ctx.stroke();
@@ -298,7 +298,7 @@ function drawHairFront(ctx, ch, P, t, wind, sway, light) {
   // gloss band (light side)
   const gl = P(light.side * 12, -52, 34);
   const gg = ctx.createRadialGradient(gl[0], gl[1], 2, gl[0], gl[1], 30);
-  gg.addColorStop(0, rgba(ch.hairHi, 0.55)); gg.addColorStop(1, rgba(ch.hairHi, 0));
+  gg.addColorStop(0, rgba(ch.hairHi, 0.4)); gg.addColorStop(1, rgba(ch.hairHi, 0));
   ctx.save(); ctx.translate(gl[0], gl[1]); ctx.scale(1.6, 0.55); ctx.translate(-gl[0], -gl[1]); ctx.fillStyle = gg; ctx.fillRect(gl[0] - 40, gl[1] - 40, 80, 80); ctx.restore();
   ctx.restore();
   capPath(); ctx.strokeStyle = ch.line; ctx.lineWidth = 2.2; ctx.stroke();
@@ -319,7 +319,7 @@ function drawHairFront(ctx, ch, P, t, wind, sway, light) {
       const pa = P(...a), pb = P(...b), pc = P(c[0] + sw * 0.6, c[1], c[2]), pd = P(d[0] + sw, d[1], d[2]);
       const pts = bez([pa[0], pa[1]], [pb[0], pb[1]], [pc[0], pc[1]], [pd[0], pd[1]], 12);
       lock(ctx, pts, w, hairGrad(ctx, ch, -66, -14), ch.line, 1.8);
-      ctx.strokeStyle = rgba(ch.hairHi, 0.5); ctx.lineWidth = 2.2; ctx.beginPath();
+      ctx.strokeStyle = rgba(ch.hairHi, 0.22); ctx.lineWidth = 1.6; ctx.beginPath();
       for (let k = 2; k < 6; k++) { const p = pts[k]; k === 2 ? ctx.moveTo(p[0], p[1] - 2) : ctx.lineTo(p[0], p[1] - 2); } ctx.stroke();
     });
     // sideburns
@@ -342,7 +342,7 @@ function drawHairFront(ctx, ch, P, t, wind, sway, light) {
     const pa = P(...a), pb = P(...b), pc = P(c[0] + sw * 0.6, c[1], c[2]), pd = P(d[0] + sw, d[1], d[2]);
     const pts = bez([pa[0], pa[1]], [pb[0], pb[1]], [pc[0], pc[1]], [pd[0], pd[1]], 12);
     lock(ctx, pts, w, hairGrad(ctx, ch, -66, -10), ch.line, 1.6);
-    ctx.strokeStyle = rgba(ch.hairHi, 0.6); ctx.lineWidth = 2.4; ctx.beginPath();
+    ctx.strokeStyle = rgba(ch.hairHi, 0.38); ctx.lineWidth = 2; ctx.beginPath();
     for (let k = 2; k < 6; k++) { const p = pts[k]; k === 2 ? ctx.moveTo(p[0], p[1] - 2) : ctx.lineTo(p[0], p[1] - 2); } ctx.stroke();
   });
   // face-framing wavy strands following the jaw
@@ -354,11 +354,9 @@ function drawHairFront(ctx, ch, P, t, wind, sway, light) {
       const v = k / 14;
       const jaw = P(sd * (38 - 8 * Math.sin(v * 2.2)), -14 + v * 64, 24 - v * 8);
       const sw = (sway * 34 + Math.sin(t * 2 + sd) * wind * 12) * v * v;
-      pts.push([jaw[0] + sd * (2 + 9 * Math.sin(v * 2.6)) + Math.sin(v * 8 + t * 1.2) * 3.5 * v + sw, r0[1] + v * 140]);
+      pts.push([jaw[0] + sd * (2 + 7 * Math.sin(v * 2.6)) - sd * 8 * v * v + Math.sin(v * 6.5 + t * 1.2) * 4 * v + sw, r0[1] + v * 92]);
     }
-    lock(ctx, pts, 13, hairGrad(ctx, ch, -30, 120), ch.line, 1.6);
-    ctx.strokeStyle = rgba(ch.hairHi, 0.45); ctx.lineWidth = 2.2; ctx.beginPath();
-    for (let k = 1; k < 8; k++) { const p = pts[k]; k === 1 ? ctx.moveTo(p[0] - sd * 3, p[1]) : ctx.lineTo(p[0] - sd * 3, p[1]); } ctx.stroke();
+    lock(ctx, pts, 11, hairGrad(ctx, ch, -30, 120), ch.line, 1.4);
   }
   // golden hair clip (her signature accessory)
   const cp = P(30, -48, 32);
@@ -445,31 +443,30 @@ function drawHead(ctx, ch, p) {
   }
   ctx.restore();
   // outline
-  facePath(); ctx.lineWidth = 2.3; ctx.strokeStyle = ch.line; ctx.stroke();
-  // nose
+  facePath(); ctx.lineWidth = 1.8; ctx.strokeStyle = rgba(mixc(ch.line, ch.skinShade, 0.3)); ctx.stroke();
+  // nose: small soft tip + shadow (no long bridge line)
   {
-    const tip = P(0, 20, 45), br = P(0, 10, 43);
-    const sd = Math.sign(P.a) || 1;
-    ctx.strokeStyle = rgba(ch.line, 0.8); ctx.lineWidth = 1.8; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(tip[0] - 4 * (1 - Math.abs(P.sa)), tip[1] + 0.5); ctx.quadraticCurveTo(tip[0] + 1, tip[1] + 2.4, tip[0] + 3.5 * (1 - 0.5 * Math.abs(P.sa)), tip[1] + 0.2); ctx.stroke();
-    if (Math.abs(P.a) > 0.3) { ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(br[0] - sd * 2, br[1] - 2); ctx.quadraticCurveTo(tip[0] + sd * 3, tip[1] - 6, tip[0] + sd * 2.5, tip[1] - 1); ctx.stroke(); ctx.globalAlpha = 1; }
-    ctx.fillStyle = rgba(ch.skinShade, 0.35); ellipse(ctx, tip[0] - ls * 1.5, tip[1] + 3.5, 4.5, 1.6); ctx.fill();
-    ctx.fillStyle = rgba('#ffffff', 0.45); ellipse(ctx, tip[0] - ls * 1.2, tip[1] - 2.5, 1.6, 1.2); ctx.fill();
+    const tip = P(0, 21, 45);
+    const sd = Math.sign(P.a) || -ls;
+    ctx.fillStyle = rgba(ch.skinShade, 0.32); ellipse(ctx, tip[0] + sd * 2.2, tip[1] + 1.5, 3.6, 2.4); ctx.fill();
+    ctx.strokeStyle = rgba(mixc(ch.line, ch.skinShade, 0.45), 0.85); ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(tip[0] + sd * 3.4, tip[1] - 1.6); ctx.quadraticCurveTo(tip[0] + sd * 4.2, tip[1] + 2.6, tip[0] + sd * 0.6, tip[1] + 3.0); ctx.stroke();
+    ctx.fillStyle = rgba('#ffffff', 0.5); ellipse(ctx, tip[0] - sd * 1.2, tip[1] - 1.8, 1.5, 1.1); ctx.fill();
   }
   // mouth
   {
-    const m = P(0, 34.5, 36);
+    const m = P(0, 32.5, 37);
     const fx = clamp(0.5 + 0.5 * Math.cos(P.a));
     drawMouth(ctx, ch, m[0], m[1], fx, e, t);
   }
   // eyes + brows
   for (const sd of [-1, 1]) {
-    const ep = P(sd * 17, 4, 33);
+    const ep = P(sd * 18, 8, 33);
     const th = Math.atan2(sd * 17, 33);
     const fx = clamp(Math.cos(th + P.a) / Math.cos(th));
     const ee = Object.assign({}, e, { eyeX: e.eyeX + P.sa * 0.6 });
     drawEye(ctx, ch, ep[0], ep[1], fx, sd, ee);
-    const bp = P(sd * 17, 4, 35);
+    const bp = P(sd * 18, 6.5, 35);
     drawBrow(ctx, ch, bp[0], bp[1], fx, sd, e);
   }
   // sweat drop
@@ -501,44 +498,37 @@ function limb(ctx, pts, widths, fill, line, lw = 2.2) {
 // hand: wrist at (x,y), angle = direction the hand points (0 = down), s = size, side = +1 right hand / -1 left
 // pose: {curl:[thumb,index,middle,ring,pinky] 0..1, spread, back:bool}
 function drawHand(ctx, ch, x, y, ang, s, side, pose = {}, line = true) {
-  const curl = pose.curl || [0.2, 0.15, 0.2, 0.25, 0.3], spread = pose.spread ?? 0.25;
+  const curl = pose.curl || [0.25, 0.18, 0.22, 0.27, 0.32], spread = pose.spread ?? 0.06;
   ctx.save(); ctx.translate(x, y); ctx.rotate(-ang); ctx.scale(side * s / 40, s / 40);
-  const skin = ch.skin, lc = ch.line;
-  // fingers (index..pinky) from knuckle line
-  const kn = [[-9, 26], [-3, 28], [3, 27.5], [8.5, 25]];
-  const lens = [17, 19, 17.5, 13.5], wid = [6.4, 6.6, 6.2, 5.4];
-  const fingerPts = [];
+  const skin = ch.skin, lc = ch.line, lw = 2.0 * 40 / s;
+  const kn = [[-8.5, 25], [-2.8, 27], [2.8, 26.5], [8, 24]];
+  const lens = [16, 18, 17, 13.5], wid = [6.2, 6.5, 6.1, 5.3];
+  const fingers = [];
   for (let i = 0; i < 4; i++) {
     let a = (i - 1.5) * spread * 0.35;
     const pts = [kn[i]]; let px = kn[i][0], py = kn[i][1];
-    const c = curl[i + 1];
-    const segs = [0.45, 0.32, 0.23];
-    for (let k = 0; k < 3; k++) {
-      a += c * (k === 0 ? 0.9 : 1.25);
-      px += Math.sin(a) * lens[i] * segs[k] * -1; py += Math.cos(a) * lens[i] * segs[k];
-      pts.push([px, py]);
-    }
-    fingerPts.push(pts);
+    const c = curl[i + 1], segs = [0.46, 0.31, 0.23];
+    for (let k = 0; k < 3; k++) { a += c * (k === 0 ? 0.8 : 1.1); px -= Math.sin(a) * lens[i] * segs[k]; py += Math.cos(a) * lens[i] * segs[k]; pts.push([px, py]); }
+    fingers.push([pts, wid[i]]);
   }
-  const drawFinger = (pts, w) => {
+  const tc = curl[0], ta = -0.85 + tc * 1.0;
+  const t0 = [-9.5, 7], t1 = [t0[0] - Math.cos(ta) * 8.5, t0[1] + Math.sin(ta) * 8.5 + 6], t2 = [t1[0] - Math.cos(ta - tc * 0.8) * 6.5 + tc * 4, t1[1] + 6.5];
+  const thumb = [[t0, t1, t2], 7.0];
+  const fingerPath = (pts, w) => {
     const P = [];
     for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < 4; k++) { const v = k / 4; P.push([lerp(pts[i][0], pts[i + 1][0], v), lerp(pts[i][1], pts[i + 1][1], v)]); }
     P.push(pts[pts.length - 1]);
-    ctx.fillStyle = skin; ribbon(ctx, P, (u) => w * (1 - 0.18 * u), 0); ctx.fill();
-    if (line) { ctx.strokeStyle = lc; ctx.lineWidth = 1.6 * 40 / s * 0.9; ctx.stroke(); }
-    const tp = pts[pts.length - 1]; ellipse(ctx, tp[0], tp[1], w * 0.42, w * 0.42); ctx.fill();
+    ribbon(ctx, P, (u) => w * (1 - 0.15 * u), 0);
   };
-  // back fingers first (pinky..index) when curled appear behind palm
-  for (let i = 3; i >= 0; i--) drawFinger(fingerPts[i], wid[i]);
-  // palm
-  ctx.beginPath(); spline(ctx, [[-10, 0], [-12, 12], [-11, 25], [0, 30], [10, 27], [12, 14], [9, 0]], true, 0.5);
-  ctx.fillStyle = skin; ctx.fill(); if (line) { ctx.strokeStyle = lc; ctx.lineWidth = 1.6 * 40 / s * 0.9; ctx.stroke(); }
-  ctx.globalAlpha = 0.25; ctx.fillStyle = ch.skinShade; ellipse(ctx, 4, 16, 6, 10); ctx.fill(); ctx.globalAlpha = 1;
-  // thumb
-  const tc = curl[0];
-  const ta = -0.9 + tc * 1.1;
-  const t0 = [-10, 8], t1 = [t0[0] - Math.cos(ta) * 9 + 0, t0[1] + Math.sin(-ta) * -9 + 6], t2 = [t1[0] - Math.cos(ta - tc * 0.8) * 7 + tc * 4, t1[1] + 7];
-  drawFinger([t0, t1, t2], 7.2);
+  const palmPath = () => { ctx.beginPath(); spline(ctx, [[-9.5, -1], [-11.5, 11], [-10.5, 24], [0, 28.5], [10, 25.5], [11.5, 13], [9, -1]], true, 0.5); };
+  const all = (fn) => { for (const [pts, w] of fingers) { ctx.beginPath(); fingerPath(pts, w); fn(); } ctx.beginPath(); fingerPath(...thumb); fn(); palmPath(); fn(); };
+  // pass 1: thick outline of every part (only the outer silhouette survives pass 2)
+  if (line) { ctx.strokeStyle = lc; ctx.lineWidth = lw * 2; ctx.lineJoin = 'round'; all(() => ctx.stroke()); }
+  ctx.fillStyle = skin; all(() => ctx.fill());
+  // soft shading + finger separations
+  ctx.globalAlpha = 0.28; ctx.fillStyle = ch.skinShade; ellipse(ctx, 3, 17, 7, 9); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = rgba(ch.skinShade, 0.9); ctx.lineWidth = lw * 0.7; ctx.lineCap = 'round';
+  for (let i = 0; i < 3; i++) { const p = fingers[i][0], q = fingers[i + 1][0]; ctx.beginPath(); ctx.moveTo((p[0][0] + q[0][0]) / 2, (p[0][1] + q[0][1]) / 2 + 1); ctx.lineTo((p[1][0] + q[1][0]) / 2, (p[1][1] + q[1][1]) / 2); ctx.stroke(); }
   ctx.restore();
 }
 
@@ -554,7 +544,7 @@ function drawCharacter(ctx, ch, p) {
   const breathe = Math.sin(t * (p.breathRate || 1.6)) * (p.breathe ?? 1);
   const light = p.light || { side: -1, col: '#ffd7a8', rim: 0.6 };
   const ls = light.side;
-  const legs = p.legs;
+  const legs = p.legs === false ? null : (p.legs || { walk: 0.25, stride: 0 });
   // walk cycle bob
   let bob = 0, swayX = 0;
   if (legs && legs.walk !== undefined) { const ph = legs.walk * Math.PI * 2; bob = -Math.abs(Math.cos(ph)) * 7 * (legs.stride ?? 1); swayX = Math.sin(ph) * 3; }
@@ -573,9 +563,8 @@ function drawCharacter(ctx, ch, p) {
   const arm = (side) => {
     const a = (p.arms && p.arms[side]) || {};
     const sgn = side === 'L' ? -1 : 1;
-    const pocket = a.a1 === undefined && a.a2 === undefined && a.hand === undefined;
-    if (pocket) { a.hand = false; }
-    const a1 = a.a1 ?? sgn * 0.16, a2 = a.a2 ?? -sgn * 0.42;
+    const pocket = false;
+    const a1 = a.a1 ?? sgn * 0.13, a2 = a.a2 ?? -sgn * 0.1;
     const L1 = ch.male ? 96 : 86, L2 = (ch.male ? 86 : 80) * (pocket ? 0.72 : 1);
     const s0 = sh[side];
     const e0 = [s0[0] + Math.sin(a1) * L1, s0[1] + Math.cos(a1) * L1 * (a.fs1 ?? 1)];
@@ -585,13 +574,24 @@ function drawCharacter(ctx, ch, p) {
   const drawArm = (A, sleeveCol) => {
     const { s0, e0, w0, a, sgn } = A;
     const wsc = ch.male ? 1 : 0.88;
-    limb(ctx, [s0, e0, w0], [44 * wsc, 33 * wsc, 25 * wsc], sleeveCol, ch.line, 2.3);
+    const sIn = [s0[0] - sgn * 10, s0[1] + 12];
+    const parts = () => {
+      const P2 = [];
+      const pts = [sIn, e0, w0];
+      for (let i = 0; i < 2; i++) for (let k = 0; k < 6; k++) { const v = k / 6; P2.push([lerp(pts[i][0], pts[i + 1][0], v), lerp(pts[i][1], pts[i + 1][1], v)]); }
+      P2.push(w0);
+      const W3 = [42 * wsc, 32 * wsc, 24 * wsc];
+      ribbon(ctx, P2, (u) => u < 0.5 ? lerp(W3[0], W3[1], u * 2) : lerp(W3[1], W3[2], (u - 0.5) * 2), 0);
+    };
+    ctx.strokeStyle = ch.line; ctx.lineWidth = 4.4; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.arc(sIn[0], sIn[1], 21 * wsc, 0, 6.283); ctx.stroke(); parts(); ctx.stroke();
+    ctx.fillStyle = sleeveCol; ctx.beginPath(); ctx.arc(sIn[0], sIn[1], 21 * wsc, 0, 6.283); ctx.fill(); parts(); ctx.fill();
     // sleeve fold
     ctx.strokeStyle = rgba(ch.topShade, 0.8); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(e0[0] - 8, e0[1] - 4); ctx.quadraticCurveTo(e0[0], e0[1] + 3, e0[0] + 8, e0[1] - 3); ctx.stroke();
     // cuff
     const dir = Math.atan2(w0[0] - e0[0], w0[1] - e0[1]);
     ctx.save(); ctx.translate(w0[0], w0[1]); ctx.rotate(-dir); C.rrect(ctx, -12 * wsc, -8, 24 * wsc, 9, 3); ctx.fillStyle = ch.male ? ch.lining : ch.topShade; ctx.fill(); ctx.strokeStyle = ch.line; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
-    if (a.hand !== false) drawHand(ctx, ch, w0[0] + Math.sin(dir) * 2, w0[1] + Math.cos(dir) * 2, dir + (a.ha || 0), ch.male ? 56 : 48, a.hs ?? -sgn, a.hp || { curl: [0.35, 0.5, 0.6, 0.65, 0.7], spread: 0.1 });
+    if (a.hand !== false) drawHand(ctx, ch, w0[0] + Math.sin(dir) * 2, w0[1] + Math.cos(dir) * 2, dir + (a.ha || 0), ch.male ? 46 : 40, a.hs ?? (a.a1 === undefined ? sgn : -sgn), a.hp || {});
   };
   const AL = arm('L'), AR = arm('R');
   if (p.arms && p.arms.L && p.arms.L.back) drawArm(AL, ch.topShade);
