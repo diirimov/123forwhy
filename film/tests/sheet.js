@@ -1,0 +1,10 @@
+const {Canvas}=require('skia-canvas');const CH=require('../src/char');const fs=require('fs');
+const c=new Canvas(1800,1400),x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,0,1400);g.addColorStop(0,'#3a2c5c');g.addColorStop(1,'#f4a6a0');x.fillStyle=g;x.fillRect(0,0,1800,1400);
+const exps=[{},{smile:0.9,squint:0.3,blush:0.4},{open:0.5,smile:0.6,blush:0.3},{worry:1,smile:-0.3,eyeX:0.6},{pupil:1.5,brow:0.8,open:0.25,smile:0.2,blush:0.7},{blink:1,smile:0.8}];
+const yaws=[0,0.5,-0.6,0.9,0.2,-0.3];
+exps.forEach((e,i)=>{x.save();x.translate(150+i*290,280);x.scale(2.1,2.1);CH.drawHead(x,CH.LEO,{yaw:yaws[i],exp:e,t:i});x.restore();
+ x.save();x.translate(150+i*290,640);x.scale(2.1,2.1);CH.drawHead(x,CH.MIA,{yaw:-yaws[i],exp:e,t:i});x.restore();});
+CH.drawCharacter(x,CH.LEO,{x:500,y:900,s:0.65,yaw:0.3,t:1,legs:{walk:0.2},arms:{L:{a1:-0.25,a2:-0.3},R:{a1:0.2,a2:0.6,hp:{curl:[0.6,0.7,0.8,0.8,0.8]}}},exp:{smile:0.5}});
+CH.drawCharacter(x,CH.MIA,{x:1200,y:900,s:0.65,yaw:-0.3,t:1,legs:{walk:0.7},arms:{L:{a1:-0.2,a2:-0.6},R:{a1:0.15,a2:0.2}},exp:{smile:0.7,blush:0.5}});
+fs.writeFileSync(process.argv[2],c.toBufferSync('png'));

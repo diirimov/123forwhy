@@ -1,0 +1,13 @@
+const FX=require('../src/fx');const B=require('../src/bio');const C=require('../src/core');const fs=require('fs');
+const [c,x]=FX.canvas(2160,1920);
+x.fillStyle='#0d0820';x.fillRect(0,0,2160,1920);
+B.neuronField(x,1,0.3,['#c9a2ff','#ff7eb3'],14);
+B.brain(x,540,500,0.95,{t:1,glow:{vta:1,nacc:0.8,pfc:0.5},colors:{vta:'#ffc861',nacc:'#ff7eb3',pfc:'#c9a2ff'},paths:[{from:'vta',to:'nacc',pulses:[0.4],col:'#ffc861'},{from:'vta',to:'pfc',c1:[0,-40],c2:[250,-200],pulses:[0.7],col:'#ffad7a'}]});
+B.heart(x,540,1380,0.9,{beat:0.3});
+B.ecg(x,60,1850,960,80,2,[0.5,1,1.45,1.9]);
+B.nervousBody(x,1400,450,0.9,{signal:0.5,adrenal:1,heartBeat:1});
+B.gut(x,1650,1300,0.8,{mesh:0.8});
+FX.butterfly(x,1300,1600,60,1,'#c9a2ff');
+B.molecule(x,1900,1700,1.5,0,'#ffc861');
+FX.label(x,'Dopamine',260,900,540+B.REG.vta[0]*0.95,500+B.REG.vta[1]*0.95,1,0,'#ffc861',{sub:'reward & motivation'});
+fs.writeFileSync(process.argv[2],c.toBufferSync('png'));
