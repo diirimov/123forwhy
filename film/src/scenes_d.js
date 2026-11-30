@@ -276,7 +276,7 @@ function s19(ctx, t) {
     K.mia(ctx, { x: 560, y: 1120, s: 2.6, t, yaw: -0.3, wind: 1, exp: { smile: 0.95, squint: 0.35, blush: 1, eyeX: -0.5, pupil: 1.6, sparkle: 1, open: K.talk(t, t0 + 0.05, t0 + 0.55, 0.35) }, light: { side: -1, col: '#ffd090', rim: 1.3 } });
     ctx.restore();
     FX.bubble(ctx, 'I like you too.', 540, 420, 560, 640, t, t0 + 0.02, t0 + 0.68, { size: 58, col: '#fff0f6' });
-    FX.flare(ctx, 720, 520, 260, '#ffd890', Math.exp(-lt / 0.4));
+    FX.flare(ctx, 720, 520, 200, '#ffd890', 0.6 * Math.exp(-lt / 0.4));
   } else if (sect === 1 || sect === 3) {
     const k = sect === 1 ? lt - 0.7 : lt - 6 * BEAT;
     ctx.save(); const zz = 1.05 + 0.05 * Math.sin(t); ctx.translate(540, 1000); ctx.scale(zz, zz); ctx.rotate(orbit * 0.03); ctx.translate(-540, -1000);
@@ -295,7 +295,7 @@ function s19(ctx, t) {
     K.leo(ctx, { x: 330, y: 1150, s: 2.45, t, yaw: 0.6, tilt: 0.04, exp: { smile: 0.5, worry: 0.3, blush: 1, eyeX: 0.8, pupil: 1.5, open: K.talk(t, t0 + 4 * BEAT + 0.05, t0 + 6 * BEAT - 0.2, 0.4) }, light: { side: 1, col: '#ffc890', rim: 1.2 } });
     FX.bubble(ctx, 'Will you be my girlfriend?', 420, 440, 330, 680, t, t0 + 4 * BEAT + 0.02, t0 + 6 * BEAT - 0.04, { size: 50 });
   }
-  K.flash(ctx, Math.exp(-lt / 0.16) * 0.9, '#fff2e0');
+  K.flash(ctx, Math.exp(-lt / 0.12) * 0.45, '#fff2e0');
   if (sect === 3) K.flash(ctx, Math.exp(-(lt - 6 * BEAT) / 0.14) * 0.6, '#ffe0ee');
   return { grade: { vig: 0.4, bloom: 0.7, sat: 1.15, tint: ['#ff9a70', 0.18, 'soft-light'] } };
 }

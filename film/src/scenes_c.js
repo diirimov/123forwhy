@@ -245,7 +245,7 @@ function s12(ctx, t) {
     M.phone(ctx, 540, 720, 600, { t, contact: 'Mia ♡', status: 'online', messages: [{ me: true, text: DRAFT2, t0: -1, status: 'Read' }, { me: false, text: 'Hey! I was hoping you’d text me :)', t0: t0 }], glow: 0.15 * Math.exp(-lt / 0.3) });
     ctx.restore();
     K.heartsUp(ctx, 540, 900, t, 13, 14, '#ff7eb3', 700, clamp(lt * 3));
-    K.flash(ctx, Math.exp(-lt / 0.14) * 0.8, '#fff0f4');
+    K.flash(ctx, Math.exp(-lt / 0.12) * 0.55, '#fff0f4');
     return { grade: { vig: 0.4, bloom: 0.7, sat: 1.15 } };
   }
   // Leo celebrates; room has turned warm pink/gold

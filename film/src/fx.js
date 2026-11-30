@@ -39,6 +39,7 @@ const [bloomC, bloomX] = canvas(W / 4, H / 4);
 const [bloomC2, bloomX2] = canvas(W / 4, H / 4);
 function post(dst, src, grade, frame) {
   const g = Object.assign({ sat: 1, bright: 1, contrast: 1, vig: 0.45, bloom: 0.35, grain: 0.055 }, grade || {});
+  g.contrast *= 1.07; g.bloom *= 0.8;
   dst.save();
   dst.filter = `saturate(${g.sat.toFixed(3)}) brightness(${g.bright.toFixed(3)}) contrast(${g.contrast.toFixed(3)})`;
   dst.drawImage(src, 0, 0);
