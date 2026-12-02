@@ -108,24 +108,25 @@ const s33 = { id: 'timeline', t0: b(30),
 };
 // ---------------------------------------------------------------- 34  it vanished: the ink crumbles into dust; one drop on the blank page
 const VAN0 = b(32, 12), STOP = b(33, 12);
+let FROZEN = null;
 const s34 = { id: 'vanish', t0: b(32) + 1e-4 + .5,
   draw(g, t, lt) {
     const d = clamp((t - (b(33) - .4)) / (STOP - b(33) + .3));        // dissolve on the squeezed hook
     parchment(g);
     if (d < 1) {
-      const cv = PO.off(), c2 = cv.getContext('2d'); c2.setTransform(1, 0, 0, 1, 0, 0); c2.clearRect(0, 0, W, H);
-      timelineScene(c2, Math.min(t, b(32) + .5));
-      const T = 36;
+      if (!FROZEN) { FROZEN = require('@napi-rs/canvas').createCanvas(W, H); timelineScene(FROZEN.getContext('2d'), b(32) + .5); }
+      const T = 90;
       for (let y = 0; y < H; y += T) for (let x = 0; x < W; x += T) {
         const th = hash(x * .37 + y * .11) * .7 + (1 - y / H) * .3;          // the top crumbles first
         const u = clamp((d - th * .7) / .3);
         if (u >= 1) continue;
         const dx = u * u * (300 + 400 * hash(x + y)), dy = -u * u * (200 + 300 * hash(x * 3 + y));
         g.globalAlpha = 1 - u;
-        g.drawImage(cv, x, y, T, T, x + dx, y + dy, T * (1 - u * .5), T * (1 - u * .5));
+        g.drawImage(FROZEN, x, y, T, T, x + dx, y + dy, T * (1 - u * .5), T * (1 - u * .5));
+        // fine ink dust peeling off the crumbling tile
+        if (u > 0) for (let k = 0; k < 3; k++) { const hx = hash(x * 7 + y * 3 + k); K.ellipse(g, x + hx * T + dx * 1.4, y + hash(y + k * 9) * T + dy * 1.6, 4 + 3 * hx, 4 + 3 * hx, { fill: '#5a3a20', lw: 0, alpha: .6 * (1 - u) }); }
       }
       g.globalAlpha = 1;
-      PO.release(cv);
     }
     // the drop on the blank page in the stop
     if (t > STOP - .05) {
