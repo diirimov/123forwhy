@@ -1,5 +1,5 @@
 """
-DSP plumbing (filters, envelopes, IR reverb, dynamics): filters, envelopes, reverbs, saturation, dynamics.
+DSP plumbing: filters, envelopes, IR reverb, dynamics.
 
 Everything is float64 numpy at 48 kHz. Stereo signals are shaped (n, 2).
 """

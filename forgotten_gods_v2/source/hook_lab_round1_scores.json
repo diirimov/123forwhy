@@ -1,0 +1,54 @@
+[
+ {
+  "name": "C1_serpent_pluck",
+  "tempo": 129.2,
+  "pulse_clarity": 0.279,
+  "bass_syncopation": 1.0,
+  "bass_notes_per_bar": 8.0,
+  "lead_notes_per_bar": 9.0,
+  "lead_pitch_classes": 7,
+  "lead_repetition": 0.75,
+  "lead_bass_interplay": 0.69,
+  "low_punch_db": 7.3,
+  "limiter_gr": -1.33
+ },
+ {
+  "name": "C2_acid_oracle",
+  "tempo": 129.2,
+  "pulse_clarity": 0.274,
+  "bass_syncopation": 0.83,
+  "bass_notes_per_bar": 12.0,
+  "lead_notes_per_bar": 1.5,
+  "lead_pitch_classes": 3,
+  "lead_repetition": 1.0,
+  "lead_bass_interplay": 0.88,
+  "low_punch_db": 6.9,
+  "limiter_gr": -0.95
+ },
+ {
+  "name": "C3_sync_prophet",
+  "tempo": 129.2,
+  "pulse_clarity": 0.277,
+  "bass_syncopation": 0.8,
+  "bass_notes_per_bar": 10.0,
+  "lead_notes_per_bar": 4.0,
+  "lead_pitch_classes": 6,
+  "lead_repetition": 1.0,
+  "lead_bass_interplay": 0.73,
+  "low_punch_db": 7.2,
+  "limiter_gr": -0.82
+ },
+ {
+  "name": "C4_bell_bounce",
+  "tempo": 129.2,
+  "pulse_clarity": 0.264,
+  "bass_syncopation": 0.86,
+  "bass_notes_per_bar": 7.0,
+  "lead_notes_per_bar": 4.5,
+  "lead_pitch_classes": 5,
+  "lead_repetition": 1.0,
+  "lead_bass_interplay": 0.47,
+  "low_punch_db": 7.4,
+  "limiter_gr": -0.95
+ }
+]
