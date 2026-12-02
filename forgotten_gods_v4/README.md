@@ -62,3 +62,23 @@ python3 preview.py ..
 | A, bronze bell house | 128 BPM | the bell hook described above | **chosen** |
 | B, aulos maqsum | 122 BPM | double-reed lead in hijaz over a maqsum groove | rejected: too close to the "pipe over drone" sound |
 | C, bronze funk | 130 BPM | broken tamborzão kick with a repeated-note bell riff | rejected: the pulse is ambiguous for dancing |
+
+---
+
+# Full-length film version (approved and locked)
+
+After the preview was approved, the song was extended to the film's length. It uses only the preview's material: the same melody, bassline, tempo, instruments and levels.
+
+| File | Format |
+|---|---|
+| `FORGOTTEN_GODS_V4_FULL.wav` | 48 kHz / 24-bit, 61.55 s (32 bars at 128 BPM plus the tail), −10.5 LUFS, −1.1 dBTP |
+| `FORGOTTEN_GODS_V4_EVENTS.json` | measured beat map: the start time of every bar and every note event (bell, reed, bass, kick, clap, hats, sistrum, darbuka, rolls, crashes, tag, button) |
+
+The song is built from two blocks: **A** is preview bars 1–4, and **B** is preview bars 5–8. The block order is A B B A B A B B. Every block ends on the preview's stop-time darbuka roll, except the last, which ends on the tag and the unison button at 59.06 s. The section map is in the docstring of `source/full_song.py`.
+
+Rebuild:
+
+```bash
+cd source
+python3 full_song.py ..
+```

@@ -1,0 +1,976 @@
+{
+ "shots": [
+  {
+   "a": 0,
+   "b": 1.17
+  },
+  {
+   "a": 1.17,
+   "b": 2.34
+  },
+  {
+   "a": 2.34,
+   "b": 3.75
+  },
+  {
+   "a": 3.75,
+   "b": 7.5
+  },
+  {
+   "a": 7.5,
+   "b": 11.25
+  },
+  {
+   "a": 11.25,
+   "b": 13.125
+  },
+  {
+   "a": 13.125,
+   "b": 15
+  },
+  {
+   "a": 15,
+   "b": 16.875
+  },
+  {
+   "a": 16.875,
+   "b": 17.3438
+  },
+  {
+   "a": 17.3438,
+   "b": 17.8125
+  },
+  {
+   "a": 17.8125,
+   "b": 18.2813
+  },
+  {
+   "a": 18.2813,
+   "b": 18.75
+  },
+  {
+   "a": 18.75,
+   "b": 22.5
+  },
+  {
+   "a": 22.5,
+   "b": 25.3125
+  },
+  {
+   "a": 25.3125,
+   "b": 26.25
+  },
+  {
+   "a": 26.25,
+   "b": 28.125
+  },
+  {
+   "a": 28.125,
+   "b": 30
+  },
+  {
+   "a": 30,
+   "b": 33.75
+  },
+  {
+   "a": 33.75,
+   "b": 37.5
+  },
+  {
+   "a": 37.5,
+   "b": 41.25
+  },
+  {
+   "a": 41.25,
+   "b": 45
+  },
+  {
+   "a": 45,
+   "b": 48.75
+  },
+  {
+   "a": 48.75,
+   "b": 52.5
+  },
+  {
+   "a": 52.5,
+   "b": 62
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.19,
+   "t1": 3.6,
+   "text": "Three ancient religions, / almost lost to history."
+  },
+  {
+   "t0": 7.75,
+   "t1": 11.1,
+   "text": "Her priests, the Galli, / danced through the streets."
+  },
+  {
+   "t0": 11.4,
+   "t1": 14.8,
+   "text": "Cybele, the Great Mother, / came to Rome from Anatolia."
+  },
+  {
+   "t0": 15.15,
+   "t1": 18.55,
+   "text": "Drums, cymbals and pipes / drove the crowd into ecstasy."
+  },
+  {
+   "t0": 18.9,
+   "t1": 21.9,
+   "text": "On the “Day of Blood”, the Galli / mourned Attis in a frenzy of grief."
+  },
+  {
+   "t0": 24.712,
+   "t1": 26.15,
+   "text": "Members called themselves / “those united by the handshake”."
+  },
+  {
+   "t0": 26.4,
+   "t1": 29.85,
+   "text": "They met in secret / underground temples built like caves."
+  },
+  {
+   "t0": 30.15,
+   "t1": 31.775,
+   "text": "They shared sacred meals…"
+  },
+  {
+   "t0": 31.925,
+   "t1": 33.65,
+   "text": "…and rose through seven / grades of initiation."
+  },
+  {
+   "t0": 34.15,
+   "t1": 35.525,
+   "text": "At its heart: the god Mithras / slaying a sacred bull."
+  },
+  {
+   "t0": 35.675,
+   "t1": 37.131,
+   "text": "Its rituals were never written down."
+  },
+  {
+   "t0": 39.425,
+   "t1": 41.15,
+   "text": "The prophet Mani taught that the world / is a battle between Light and Darkness."
+  },
+  {
+   "t0": 41.4,
+   "t1": 43.025,
+   "text": "In his teaching, a hero of Light / went down to fight the Darkness…"
+  },
+  {
+   "t0": 43.175,
+   "t1": 44.9,
+   "text": "…was devoured, and sparks of Light / were trapped in the world."
+  },
+  {
+   "t0": 45.15,
+   "t1": 46.775,
+   "text": "Light was hidden in plants, in food… / even in people."
+  },
+  {
+   "t0": 46.925,
+   "t1": 48.65,
+   "text": "Holy “Elect” ate fruit / to set the Light free."
+  },
+  {
+   "t0": 48.9,
+   "t1": 50.525,
+   "text": "Its missionaries carried it / from Roman Africa to China."
+  },
+  {
+   "t0": 50.675,
+   "t1": 52.181,
+   "text": "It survived for over 1,000 years… / then vanished."
+  },
+  {
+   "t0": 52.65,
+   "t1": 56.15,
+   "text": "Today, only fragments remain."
+  },
+  {
+   "t0": 56.3,
+   "t1": 58.075,
+   "text": "But once, they danced, feasted / and prayed to forgotten gods."
+  }
+ ],
+ "titles": [
+  {
+   "t0": 3.85,
+   "t1": 6.35,
+   "main": [
+    "THE CULT",
+    "OF CYBELE"
+   ],
+   "sub": "ROME · 204 BC – 4TH CENTURY AD"
+  },
+  {
+   "t0": 22.6,
+   "t1": 24.9,
+   "main": "MITHRAISM",
+   "sub": "A SECRET CULT · 1ST – 4TH CENTURY AD"
+  },
+  {
+   "t0": 37.6,
+   "t1": 39.9,
+   "main": "MANICHAEISM",
+   "sub": "PERSIA · 3RD CENTURY AD"
+  },
+  {
+   "t0": 59.112,
+   "t1": 61.55,
+   "main": [
+    "ONCE WORSHIPPED.",
+    "NOW ALMOST",
+    "FORGOTTEN."
+   ],
+   "sub": ""
+  }
+ ],
+ "narration": {
+  "t0": 0.15,
+  "text": "Three ancient religions, almost lost to history.",
+  "voice": "Kokoro bm_george (en-GB), speed 1.0"
+ },
+ "music": {
+  "bpm": 128,
+  "bar": 1.875,
+  "swing": 0.53,
+  "duration": 61.55,
+  "sections": [
+   {
+    "name": "opening",
+    "a": 0,
+    "b": 3.75
+   },
+   {
+    "name": "cybele",
+    "a": 3.75,
+    "b": 22.5
+   },
+   {
+    "name": "mithras",
+    "a": 22.5,
+    "b": 37.5
+   },
+   {
+    "name": "mani",
+    "a": 37.5,
+    "b": 52.5
+   },
+   {
+    "name": "ending",
+    "a": 52.5,
+    "b": 61.55
+   }
+  ],
+  "blocks": [
+   {
+    "kind": "A",
+    "bar": 0,
+    "end": "roll",
+    "t": 0
+   },
+   {
+    "kind": "B",
+    "bar": 4,
+    "end": "roll",
+    "t": 7.5
+   },
+   {
+    "kind": "B",
+    "bar": 8,
+    "end": "roll",
+    "t": 15
+   },
+   {
+    "kind": "A",
+    "bar": 12,
+    "end": "roll",
+    "t": 22.5
+   },
+   {
+    "kind": "B",
+    "bar": 16,
+    "end": "roll",
+    "t": 30
+   },
+   {
+    "kind": "A",
+    "bar": 20,
+    "end": "roll",
+    "t": 37.5
+   },
+   {
+    "kind": "B",
+    "bar": 24,
+    "end": "roll",
+    "t": 45
+   },
+   {
+    "kind": "B",
+    "bar": 28,
+    "end": "button",
+    "t": 52.5
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "t": 0.87,
+   "sound": "whoosh",
+   "dur": 0.45,
+   "gain": 0.5,
+   "pan": -0.3
+  },
+  {
+   "t": 2.04,
+   "sound": "whoosh",
+   "dur": 0.45,
+   "gain": 0.5,
+   "pan": 0.3
+  },
+  {
+   "t": 2.65,
+   "sound": "swell",
+   "dur": 1.2,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "t": 3.75,
+   "sound": "street_bed",
+   "dur": 4.05,
+   "gain": 0.55,
+   "pan": 0
+  },
+  {
+   "t": 3.75,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.35,
+   "pan": 0.1
+  },
+  {
+   "t": 4.2188,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.35,
+   "pan": 0.1
+  },
+  {
+   "t": 4.6875,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.35,
+   "pan": 0.1
+  },
+  {
+   "t": 5.1562,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.35,
+   "pan": 0.1
+  },
+  {
+   "t": 5.625,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.35,
+   "pan": 0.1
+  },
+  {
+   "t": 6.0938,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.35,
+   "pan": 0.1
+  },
+  {
+   "t": 6.5625,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.35,
+   "pan": 0.1
+  },
+  {
+   "t": 7.5,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 7.82,
+   "sound": "thud",
+   "dur": 0.5,
+   "gain": 0.7,
+   "pan": -0.1
+  },
+  {
+   "t": 7.95,
+   "sound": "thud",
+   "dur": 0.5,
+   "gain": 0.5,
+   "pan": -0.2
+  },
+  {
+   "t": 7.9688,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 7.9688,
+   "sound": "cymbal",
+   "dur": 1,
+   "gain": 0.22,
+   "pan": 0.24
+  },
+  {
+   "t": 8.12,
+   "sound": "thud",
+   "dur": 0.5,
+   "gain": 0.4,
+   "pan": -0.1
+  },
+  {
+   "t": 8.26,
+   "sound": "thud",
+   "dur": 0.5,
+   "gain": 0.32,
+   "pan": 0
+  },
+  {
+   "t": 8.37,
+   "sound": "thud",
+   "dur": 0.5,
+   "gain": 0.256,
+   "pan": 0.1
+  },
+  {
+   "t": 8.4375,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 8.9062,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 8.9062,
+   "sound": "cymbal",
+   "dur": 1,
+   "gain": 0.22,
+   "pan": -0.26
+  },
+  {
+   "t": 9.375,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 9.8438,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 9.8438,
+   "sound": "cymbal",
+   "dur": 1,
+   "gain": 0.22,
+   "pan": 0.23
+  },
+  {
+   "t": 10.3125,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 10.7812,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 10.7812,
+   "sound": "cymbal",
+   "dur": 1,
+   "gain": 0.22,
+   "pan": -0.4
+  },
+  {
+   "t": 10.85,
+   "sound": "cloth",
+   "dur": 0.6,
+   "gain": 0.4,
+   "pan": 0
+  },
+  {
+   "t": 13.5938,
+   "sound": "cymbal",
+   "dur": 1,
+   "gain": 0.22,
+   "pan": 0.47
+  },
+  {
+   "t": 15,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 15.4688,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 15.4688,
+   "sound": "cymbal",
+   "dur": 1,
+   "gain": 0.22,
+   "pan": 0.33
+  },
+  {
+   "t": 15.9375,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 16.4062,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 16.4062,
+   "sound": "cymbal",
+   "dur": 1,
+   "gain": 0.22,
+   "pan": 0.37
+  },
+  {
+   "t": 17.3438,
+   "sound": "cymbal",
+   "dur": 1,
+   "gain": 0.22,
+   "pan": -0.44
+  },
+  {
+   "t": 18.2812,
+   "sound": "cymbal",
+   "dur": 1,
+   "gain": 0.22,
+   "pan": -0.34
+  },
+  {
+   "t": 18.75,
+   "sound": "gong",
+   "dur": 4,
+   "gain": 0.42,
+   "pan": 0
+  },
+  {
+   "t": 18.75,
+   "sound": "boom",
+   "dur": 2.4,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "t": 22.02,
+   "sound": "cloth",
+   "dur": 0.7,
+   "gain": 0.7,
+   "pan": 0
+  },
+  {
+   "t": 22.5,
+   "sound": "wind",
+   "dur": 2.475,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 22.5,
+   "sound": "fire_bed",
+   "dur": 1.875,
+   "gain": 0.5,
+   "pan": 0.4
+  },
+  {
+   "t": 22.5,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.4,
+   "pan": -0.1
+  },
+  {
+   "t": 22.9688,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.4,
+   "pan": -0.1
+  },
+  {
+   "t": 23.4375,
+   "sound": "footsteps_crowd",
+   "dur": 0.35,
+   "gain": 0.4,
+   "pan": -0.1
+  },
+  {
+   "t": 24.1406,
+   "sound": "knock",
+   "dur": 0.18,
+   "gain": 0.8,
+   "pan": 0.25
+  },
+  {
+   "t": 24.2648,
+   "sound": "knock",
+   "dur": 0.18,
+   "gain": 0.7,
+   "pan": 0.25
+  },
+  {
+   "t": 24.525,
+   "sound": "stone_grind",
+   "dur": 0.7,
+   "gain": 0.35,
+   "pan": 0.25
+  },
+  {
+   "t": 25.375,
+   "sound": "cloth",
+   "dur": 0.25,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 26.25,
+   "sound": "thud",
+   "dur": 0.5,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "t": 26.25,
+   "sound": "footsteps_crowd",
+   "dur": 0.05,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "t": 26.25,
+   "sound": "underground_tone",
+   "dur": 11.25,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 26.7188,
+   "sound": "thud",
+   "dur": 0.5,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "t": 26.7188,
+   "sound": "cloth",
+   "dur": 0.05,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "t": 27.1875,
+   "sound": "thud",
+   "dur": 0.5,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "t": 27.1875,
+   "sound": "footsteps_crowd",
+   "dur": 0.05,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "t": 27.6562,
+   "sound": "thud",
+   "dur": 0.5,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "t": 27.6562,
+   "sound": "cloth",
+   "dur": 0.05,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "t": 28.125,
+   "sound": "fire_bed",
+   "dur": 9.375,
+   "gain": 0.45,
+   "pan": -0.3
+  },
+  {
+   "t": 30.02,
+   "sound": "clink",
+   "dur": 0.9,
+   "gain": 0.25,
+   "pan": -0.4
+  },
+  {
+   "t": 30.09,
+   "sound": "clink",
+   "dur": 0.9,
+   "gain": 0.25,
+   "pan": 0
+  },
+  {
+   "t": 30.16,
+   "sound": "clink",
+   "dur": 0.9,
+   "gain": 0.25,
+   "pan": 0.4
+  },
+  {
+   "t": 31.875,
+   "sound": "shimmer",
+   "dur": 1.8,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "t": 33.95,
+   "sound": "cloth",
+   "dur": 0.9,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "t": 34.35,
+   "sound": "gong",
+   "dur": 4,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "t": 37.0312,
+   "sound": "snuff",
+   "dur": 0.4,
+   "gain": 0.5,
+   "pan": -0.5
+  },
+  {
+   "t": 37.1555,
+   "sound": "snuff",
+   "dur": 0.4,
+   "gain": 0.5,
+   "pan": -0.17
+  },
+  {
+   "t": 37.2656,
+   "sound": "snuff",
+   "dur": 0.4,
+   "gain": 0.5,
+   "pan": 0.17
+  },
+  {
+   "t": 37.3,
+   "sound": "swell",
+   "dur": 2.4,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 37.3898,
+   "sound": "snuff",
+   "dur": 0.4,
+   "gain": 0.5,
+   "pan": 0.5
+  },
+  {
+   "t": 39.375,
+   "sound": "shimmer",
+   "dur": 1.6,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "t": 41.25,
+   "sound": "underground_tone",
+   "dur": 1.875,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "t": 41.65,
+   "sound": "dark_whoosh",
+   "dur": 1.4,
+   "gain": 0.6,
+   "pan": 0
+  },
+  {
+   "t": 43.125,
+   "sound": "collision",
+   "dur": 1.2,
+   "gain": 0.4,
+   "pan": 0
+  },
+  {
+   "t": 43.125,
+   "sound": "shimmer",
+   "dur": 2,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "t": 45,
+   "sound": "shimmer",
+   "dur": 1.6,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "t": 46.875,
+   "sound": "bell",
+   "dur": 2,
+   "gain": 0.18,
+   "pan": -0.4
+  },
+  {
+   "t": 47.345,
+   "sound": "bell",
+   "dur": 2,
+   "gain": 0.18,
+   "pan": 0
+  },
+  {
+   "t": 47.815,
+   "sound": "bell",
+   "dur": 2,
+   "gain": 0.18,
+   "pan": 0.4
+  },
+  {
+   "t": 48.75,
+   "sound": "wind",
+   "dur": 3.75,
+   "gain": 0.4,
+   "pan": 0
+  },
+  {
+   "t": 48.75,
+   "sound": "bell",
+   "dur": 0.8,
+   "gain": 0.12,
+   "pan": -0.04
+  },
+  {
+   "t": 49.2188,
+   "sound": "bell",
+   "dur": 0.8,
+   "gain": 0.12,
+   "pan": -0.09
+  },
+  {
+   "t": 49.6875,
+   "sound": "bell",
+   "dur": 0.8,
+   "gain": 0.12,
+   "pan": 0.19
+  },
+  {
+   "t": 50.1562,
+   "sound": "bell",
+   "dur": 0.8,
+   "gain": 0.12,
+   "pan": 0.11
+  },
+  {
+   "t": 52.0312,
+   "sound": "snuff",
+   "dur": 0.4,
+   "gain": 0.45,
+   "pan": -0.5
+  },
+  {
+   "t": 52.1555,
+   "sound": "snuff",
+   "dur": 0.4,
+   "gain": 0.45,
+   "pan": -0.17
+  },
+  {
+   "t": 52.2656,
+   "sound": "snuff",
+   "dur": 0.4,
+   "gain": 0.45,
+   "pan": 0.17
+  },
+  {
+   "t": 52.3898,
+   "sound": "snuff",
+   "dur": 0.4,
+   "gain": 0.45,
+   "pan": 0.5
+  },
+  {
+   "t": 52.5,
+   "sound": "underground_tone",
+   "dur": 7.062,
+   "gain": 0.3,
+   "pan": 0
+  },
+  {
+   "t": 59.0625,
+   "sound": "crack",
+   "dur": 1.6,
+   "gain": 0.4,
+   "pan": 0
+  },
+  {
+   "t": 59.0625,
+   "sound": "boom",
+   "dur": 2.4,
+   "gain": 0.55,
+   "pan": 0
+  },
+  {
+   "t": 59.1425,
+   "sound": "debris",
+   "dur": 1.8,
+   "gain": 0.35,
+   "pan": 0
+  }
+ ]
+}
