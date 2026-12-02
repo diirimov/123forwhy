@@ -14,7 +14,7 @@ The film is built so it can be watched without sound.
 
 | File | What it is |
 |---|---|
-| `FORGOTTEN_RELIGIONS_V2.mp4` | 1080×1920, 60 fps, H.264 High 4.2 (CRF 19, max 10 Mb/s), AAC 320 kb/s, 48 kHz, faststart |
+| `FORGOTTEN_RELIGIONS_V2.mp4` | 1080×1920, 60 fps, 61.55 s, 3693 frames, H.264 High 4.2 (CRF 19, max 10 Mb/s), AAC 320 kb/s, 48 kHz, faststart. Its audio is the final mix at −2 dB, to keep the peak after AAC encoding at −1.3 dBFS (−12.3 LUFS). |
 | `FORGOTTEN_RELIGIONS_V2_FINAL_MIX.wav` | the film mix, 48 kHz / 24-bit: the music untouched, plus the narration and the SFX stem, true peak −1.2 dBTP |
 | `FORGOTTEN_RELIGIONS_V2_SFX_STEM.wav` | scene sound effects only (93 cues), about 12 LU under the music, stem ceiling −8 dBFS |
 | `FORGOTTEN_RELIGIONS_V2_BEATMAP.json` | the film beat map: music sections and blocks, all 24 shots, captions, titles, the narration line and the SFX cue list |
