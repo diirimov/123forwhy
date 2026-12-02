@@ -226,3 +226,29 @@ def whoosh(dur=0.5, vel=1.0, up=True):
     z /= np.abs(z).max() + 1e-9
     env = (u ** 2) if up else np.exp(-u * 5)
     return z * env[:, None] * vel * 0.5
+
+
+def bull_roarer(dur=2.5, vel=1.0, f0=150.0, rot=2.6, seed=0, rise=True):
+    """the bull-roarer: a wooden slat whirled on a cord (used in ancient mystery rites). Its pitch and
+    loudness pulse with every rotation; it rises as the player spins it faster. Stereo."""
+    r = np.random.default_rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    speed = (0.6 + 0.4 * t / dur) if rise else np.ones(n)
+    phase = 2 * np.pi * np.cumsum(rot * speed) / SR
+    fc = f0 * speed * (1 + 0.35 * np.sin(phase))
+    out = np.zeros((n, 2))
+    for c in range(2):
+        src = r.standard_normal(n)
+        y = D.tv_lp(src, fc * 2.2, 6.0) - D.tv_lp(src, fc * 0.6, 0.7)
+        hum = np.sin(2 * np.pi * np.cumsum(fc) / SR) * 0.6
+        am = 0.55 + 0.45 * np.sin(phase + (0.6 if c else 0.0)) ** 2        # doppler sweep across the stereo field
+        out[:, c] = (y / (np.abs(y).max() + 1e-9) + hum * 0.5) * am
+    env = np.clip(t / (dur * 0.6), 0, 1) ** (1.6 if rise else 0.5) * np.clip((dur - t) / 0.08, 0, 1)
+    return out * env[:, None] * vel * 0.45
+
+
+def clink(midi=93, vel=1.0):
+    """forge clink: a short, bright, unsagging bronze strike (the smith-god's hammer)"""
+    x = bronze(midi, 0.3, vel, sag=0.0)[:int(0.22 * SR)]
+    return x * np.exp(-np.arange(len(x)) / (0.05 * SR))

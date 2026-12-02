@@ -1,3 +1,93 @@
+# FORGOTTEN GODS: the full song (developed from the V3 "Dark Ritual Bounce" prototype)
+
+| | |
+|---|---|
+| `FORGOTTEN_GODS_FINAL.wav` | 48 kHz / 24-bit stereo, **64.01 s** (final hit at 62.86 s + ring-out), **−9.8 LUFS**, **−1.1 dBTP** (ffmpeg EBU R128), max limiter gain reduction 3.5 dB at 4 brief moments |
+| `FORGOTTEN_GODS_FINAL.mp3` | 320 kbps copy |
+| `FORGOTTEN_GODS_BEATMAP.json` | the sync map (below) |
+| `source/song.py` | the full song (score + mix); `ritual.py` holds the instruments |
+
+The prototype's identity is kept exactly: **126 BPM**, 16ths swung 57 %, the **jaw harp** in the harmonic series of A as the lead character, temple-block answers, bronze god hits, rubber bass, heavy/light tribal kick, rattles, clacks, snaps, hand drums, and the same mix chain.
+
+## What was developed
+
+- **A more memorable hook.** It's now a 4-bar phrase, A – B – A – **C**. Hook A opens with an expressive bend (h6 sliding to h8, "BWAAANG"). The new tag **C** goes "DING . DING-DIIING", the bass climbs A-C-D-E, then comes the signature **"bo-OING"** (h4 → h8 → h16). Every phrase ends on that boing (6 times in the song), so it becomes the song's sound logo.
+- **Call and response.** The bass answers the jaw in every gap:
+  - after A, a "BOOM-ba" on the 3;
+  - after B, a different two-note answer;
+  - before every boing, a 4-note climb;
+  - in the finale, a second octave-up answer as well.
+- **Three religions, one identity:**
+  - **Cybele** (3.8 s): ecstatic. The hook in its home register, then an octave of harmonics higher, with frenzied 16th hand drums and double rattles.
+  - **Mithras** (19.0 s): the cave of the bull. The jaw drops to its low harmonics with tight chokes, and the kick breaks into the "bull" pattern. It adds forge clinks on every off-beat, a **bull-roarer** (the whirled slat of ancient mystery rites), a **four-hit stop-time "sacrifice"**, and a cave silence before the light.
+  - **Manichaeism** (34.3 s): light against dark. Each bar splits into LIGHT on beats 1–2 (high jaw, high temple blocks, bright bronze) and DARK on beats 3–4 (low bass run, low toms, low jaw). From 41.9 s they trade **every beat**.
+- **The finale** (49.5 s) is the most energetic part: the full hook twice, the densest groove, double bass answers, block runs, god hits, stop-time hits, and the last boing into the final hit.
+- **Accents and variations.** A ranked accent at most 1.9 s apart (85 in total), and a new musical cue at most 5.2 s apart (37 in total). Five freezes are each under half a bar; there's no breakdown.
+
+## Beat map (`FORGOTTEN_GODS_BEATMAP.json`)
+
+- `beats`: all 135 beats, each with time, bar, beat, `weight` (heavy on 1/3, light on 2/4) and section.
+- `sixteenths`: all 529 swung 16th positions (the exact swung times).
+- `downbeats`: every bar line.
+- `sections`: the five sections.
+- `cues`: 37 entries, each with a music description and a suggested animation.
+- `accents`: 85 entries, ranked by strength (3 = god hit / freeze / boing, 2 = stop hit / fill, 1 = answers / blocks / light / dark).
+- `freezes`: the windows where the band stops.
+- `events`: time lists for 25 event types: heavy/light kicks, clacks, snaps, every jaw note, bass notes and answers, toms, blocks, god hits, boings, stop hits, triplet fills, bull-roarer, forge clinks, light, dark, and each hook-phrase start.
+- `notes`: 393 notes. Jaw-harp notes carry harmonic, Hz and articulation (pluck / legato / sweep / choke); bass notes carry MIDI.
+- `legend`: what each event is for in the animation.
+
+## Cue sheet
+
+| Time (s) | Bar | Music | Animation idea |
+|---|---|---|---|
+| 0.00 | 1 | god hit + jaw harp 'BWAAANG' (hook A) | statue appears; first head turn |
+| 0.95 | 1 | bass answers 'BOOM-ba' | crowd bounce |
+| 1.90 | 2 | the jaw talks high (hook B) | face change: eyebrows up |
+| 3.81 | 3 | CYBELE: god hit; full groove, rattles | Cybele on her lion chariot; crowd starts dancing |
+| 4.76 | 3 | temple blocks 'tok-tok' | two jerky head turns |
+| 5.71 | 4 | hook B | priests twirl |
+| 9.52 | 6 | TAG: 'DING . DING-DIIING' then the bass climbs A-C-D-E | four-step climb |
+| 10.95 | 6 | signature 'bo-OING' (band drops out under it) | everyone jumps; camera bump |
+| 11.43 | 7 | the jaw jumps higher; hand drums go frenzied 16ths; double rattles | wild spinning dance, hair flying |
+| 14.76 | 8 | temple-block run 'ta-ka-ta-ka' | comic four-step shuffle |
+| 15.24 | 9 | STOP-TIME: band hits with the jaw on 1, 1a, 2& | three synchronized ritual poses |
+| 18.10 | 10 | triplet tom fill + bull-roarer rises | camera pulls down into the earth |
+| 19.05 | 11 | MITHRAS: low god hit; jaw drops to its low harmonics; the kick breaks into the 'bull' pattern | dark cave, torchlight; initiates crouch |
+| 19.29 | 11 | forge clinks on every offbeat (the smith's hammer) | hammer swings on each clink |
+| 20.95 | 12 | low hook B: secretive, choked | eyes glinting in the dark |
+| 26.19 | 14 | the signature bo-OING, deep in the cave | torches flare |
+| 26.67 | 15 | STOP-TIME SACRIFICE: four unison hits (1, 1a, 2&, 3e) | Mithras raises the knife: four freeze-frames |
+| 28.10 | 15 | the jaw rises out of the hits | the bull rears |
+| 28.57 | 16 | low hook B | initiates stomp in a circle |
+| 30.48 | 17 | low hook A; clinks + toms | camera circles the altar |
+| 33.33 | 18 | the cave goes silent: only the bass climb, the bull-roarer and the bo-OING | light breaks through the roof |
+| 34.29 | 19 | MANICHAEISM: bright god hit; LIGHT (beats 1-2) vs DARK (beats 3-4) | screen splits: gold light vs black shadow |
+| 36.19 | 20 | light answers again, higher | angels of light shimmer |
+| 39.05 | 21 | dark answers: bass run + low jaw | shadow demons lurch |
+| 40.00 | 22 | light flickers higher (blocks 84-88-91) | light beams sweep the crowd |
+| 41.90 | 23 | the battle speeds up: light and dark trade EVERY BEAT | rapid cuts between light and dark |
+| 45.71 | 25 | bright god hit: the light flares mid-battle | a giant figure of light rises |
+| 48.57 | 26 | triplet tom fill + bull-roarer: into the finale | camera rockets up through the temple roof |
+| 49.52 | 27 | FINALE: god hit; the full hook with everything | all three cults dance together; gods tower behind |
+| 52.86 | 28 | temple-block run | synchronized shuffle |
+| 53.33 | 29 | hook A again, bass now answers twice | whole civilization in lockstep |
+| 56.67 | 30 | bo-OING (freeze) | everyone freezes mid-air |
+| 57.14 | 31 | the hook an octave of harmonics higher; god hit | giant statues raise their arms |
+| 59.05 | 32 | STOP-TIME: three unison hits, then back in | three final ritual poses |
+| 60.95 | 33 | last tag: 'DING . DING-DIIING', bass climb... | crowd crouches |
+| 62.38 | 33 | ...final bo-OING alone | everyone leaps |
+| 62.86 | 34 | FINAL HIT: bronze + kick + sub; jaw falls h16 -> h8 | title card / gods vanish |
+
+## Rebuild
+
+```bash
+pip install numpy scipy soundfile librosa pyloudnorm numba
+cd source && python3 song.py .. --stems        # about 45 s, deterministic
+```
+
+---
+
 # FORGOTTEN GODS V3: "Dark Ritual Bounce" (15-second hook prototype)
 
 This is for approval of the groove, melody, sound design and animation potential before the full song is built.

@@ -11,6 +11,7 @@ BPM = 130.0
 BEAT = 60.0 / BPM
 S16 = BEAT / 4
 BAR = 4 * BEAT
+LAST_GAIN = None
 PERC_SWING = 0.535          # only hats / shakers / toks swing; kick, bass and lead stay on the grid
 
 
@@ -111,6 +112,8 @@ def master(x, target=-10.0, ceil=-1.0):
         gain += target - lu
         if abs(target - lu) < 0.02:
             break
+    global LAST_GAIN
+    LAST_GAIN = g
     tp = D.true_peak_db(y)
     if tp > ceil + 0.03:
         y *= D.db(ceil - tp)
