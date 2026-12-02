@@ -54,46 +54,52 @@ const s08 = { id: 'chills_ecu', t0: b(7),
   flash: (t, lt) => .45 * C.decay(lt, 12),
 };
 
-// ---------------------------------------------------------------- 09  medium: he hugs himself, knees knocking; Anne turns; the street bends
+// ---------------------------------------------------------------- 09  3/4: whole-body shivering, knees knock on the 16ths and give way; he loses his
+// balance on the downbeat, Anne catches his arm on the clap
 const s09 = { id: 'chills_medium', t0: b(7, 8),
   draw(g, t, lt) {
-    const tilt = tween(t, b(8) - .1, b(8) + .25, 0, -.06, ease.back);
+    const stumble = b(8), catchT = b(8, 4);
+    const tilt = tween(t, stumble - .05, stumble + .3, 0, -.05, ease.back);
     g.save(); g.translate(W / 2, H / 2); g.rotate(tilt); g.translate(-W / 2, -H / 2);
-    PO.warp(g, g2 => streetLayer(g2, t, 'day', { hy: 920, cy: 280, f: 1250 }), 16 + 10 * clamp((t - b(8)) / 1), t, { blur: 6, freq: .01, speed: 3 });
-    const V = new Wd.View({ cx: 0, cy: 280, cz: 0, f: 1350, hy: 1000 });
-    const shiver = (tt) => noise(tt * 35) * 8;
-    // Thomas: arms wrapped around himself, knees knocking on the 16ths, head shaking
-    ST.actor(g, V, TH, -60, 700, tt => {
+    PO.warp(g, g2 => streetLayer(g2, t, 'day', { hy: 920, cy: 280, f: 1250, cx: lerp(-60, 60, lt / 1.8) }), 12 + 14 * clamp((t - stumble) / 1), t, { blur: 7, freq: .01, speed: 3 });
+    const V = new Wd.View({ cx: lerp(-40, 40, lt / 1.8), cy: 260, cz: 0, f: 1450, hy: 1020 });
+    const st = ease.o3(clamp((t - stumble) / .35)), rec = ease.io(clamp((t - catchT) / .4));
+    ST.actor(g, V, TH, -40 + 80 * st - 30 * rec, 660, tt => {
       const k = s16(tt) % 2;
-      return R.merge(R.idle(tt, { seed: 3 }), { yaw: .25, lean: .22, sway: shiver(tt), bob: -18,
-        arms: { l: { hand: [-26, 128, 46], pole: [1, 0, 1] }, r: { hand: [30, 122, 50], pole: [-1, 0, 1] } },
-        knees: { l: k ? -.4 : .1, r: k ? -.4 : .1 }, legs: { l: [16, 13, 8], r: [-16, 13, -4] },
-        head: { roll: noise(tt * 30) * .06, pitch: .18, yaw: .15 + noise(tt * 20) * .05 },
-        face: { eyes: 'wide', mouth: 'grin', brow: 'worry', look: [.2, .3] }, hands: { l: 'grip', r: 'grip' } });
+      const sst = ease.o3(clamp((tt - stumble) / .35)), rr = ease.io(clamp((tt - catchT) / .4));
+      return R.merge(R.idle(tt, { seed: 3 }), { yaw: .55 - .3 * sst, lean: .22 + .1 * sst, side: -.25 * sst * (1 - rr), sway: 30 * sst * (1 - rr),
+        arms: sst > .3 && rr < .5 ? { l: { swing: .9, out: 1.1, elbow: .4 }, r: { hand: [30, 122, 50], pole: [-1, 0, 1] } } : { l: { hand: [-26, 128, 46], pole: [1, 0, 1] }, r: { hand: [30, 122, 50], pole: [-1, 0, 1] } },
+        hands: sst > .3 && rr < .5 ? { l: 'claw', r: 'grip' } : { l: 'grip', r: 'grip' },
+        knees: { l: k ? -.5 : .15, r: k ? -.5 : .15 }, legs: sst > .1 ? { l: [40 + 40 * sst, 13, 10], r: [-20, 13, -10] } : { l: [16, 13, 8], r: [-16, 13, -4] },
+        tremble: 1, breath: 3.2, buckle: .25 + .3 * clamp((tt - b(7, 8)) / 1.6), pale: .6,
+        head: { pitch: .18, yaw: .2 - .3 * sst }, face: { eyes: sst > .3 && rr < .5 ? 'wide' : 'half', mouth: 'grin', chatter: s16(tt) % 2 ? .12 : .03, brow: 'worry', pale: .7, look: [.3, .3] } });
     }, t, { occlude: false });
-    // Anne turns to him on the snare and reaches for his shoulder
-    const turn = ease.back(clamp((t - b(8, 4)) / .25));
-    ST.actor(g, V, AN, 270, 860, tt => R.merge(R.idle(tt, { B: AN.B, seed: 4 }), { yaw: lerp(.5, -.9, turn), head: { yaw: -.2 * turn },
-      arms: turn > .3 ? { r: { hand: [lerp(-10, -150, turn), 140, 70] } } : undefined, face: { eyes: turn > .5 ? 'wide' : 'open', mouth: turn > .5 ? 'o' : 'smile', brow: turn > .5 ? 'worry' : 'neutral' } }), t, { occlude: false });
-    breath(g, ...V.p(-40, 470, 690).slice(0, 2), t, .8);
+    // Anne: turns on the snare, lunges and catches his arm on the clap
+    ST.actor(g, V, AN, 300 - 80 * ease.o3(clamp((t - catchT + .25) / .25)), 820, tt => {
+      const turn = ease.back(clamp((tt - b(7, 12)) / .25)), lunge = ease.o3(clamp((tt - catchT + .25) / .25));
+      return R.merge(R.idle(tt, { B: AN.B, seed: 4 }), { yaw: lerp(.5, -.9, turn), lean: .25 * lunge, head: { yaw: -.25 * turn, pitch: .1 },
+        arms: turn > .3 ? { r: { hand: [lerp(-10, -190, lunge), 130, lerp(60, 110, lunge)] }, l: { hand: [lerp(0, -150, lunge), 110, lerp(50, 80, lunge)] } } : undefined,
+        hands: { r: lunge > .5 ? 'grip' : 'open', l: lunge > .5 ? 'grip' : 'open' }, breath: 1.2,
+        face: { eyes: turn > .5 ? 'wide' : 'open', mouth: turn > .5 ? (lunge > .5 ? 'gasp' : 'o') : 'smile', brow: turn > .5 ? 'worry' : 'neutral' } });
+    }, t, { occlude: false });
+    breath(g, ...V.p(-20 + 80 * st, 470, 650).slice(0, 2), t, .8);
     g.restore();
   },
   grade: () => ({ mood: 'cold' }), finish: () => ({ vig: .72 }),
 };
 
-// ---------------------------------------------------------------- 10  15.11: HEAT. The world flips red. He tears at his collar
+// ---------------------------------------------------------------- 10  15.11: HEAT. The world flips red; he claws at his collar, panting
 const s10 = { id: 'heat_flip', t0: HEAT,
   draw(g, t, lt) {
     const sunR = 66 + 120 * ease.o(clamp(lt / .5)) + 10 * C.kickPulse(t);
     PO.warp(g, g2 => streetLayer(g2, t, 'heat', { sunR, sunX: 620, sunY: 330, hy: 900, f: 1200 }), 7, t * 3, { blur: 4, freq: .05, speed: 9, step: 6 });
-    const V = new Wd.View({ cx: 0, cy: 290, cz: 0, f: 1400, hy: 1020 });
-    ST.actor(g, V, THW, 0, 640, tt => {
+    const V = new Wd.View({ cx: 0, cy: 260, cz: 0, f: 1600, hy: 1060 });
+    ST.actor(g, V, THW, 0, 620, tt => {
       const tug = Math.max(0, Math.sin(TAU * (tt - HEAT) / BEAT));
-      return R.merge(R.idle(tt, { seed: 3 }), { yaw: -.15, lean: -.05, head: { pitch: -.25, roll: .06 * Math.sin(tt * 5) },
-        arms: { l: { hand: [-8, 150 + 6 * tug, 40] }, r: { hand: [26, 146 - 8 * tug, 42] } }, hands: { l: 'grip', r: 'grip' },
+      return R.merge(R.idle(tt, { seed: 3 }), { yaw: -.25, lean: -.08, head: { pitch: -.3, roll: .08 * Math.sin(tt * 5), yaw: -.2 },
+        arms: { l: { hand: [-8 + 6 * tug, 150 + 8 * tug, 40] }, r: { hand: [26, 146 - 10 * tug, 42] } }, hands: { l: 'claw', r: 'grip' }, tremble: .5, breath: 3.8,
         face: { eyes: 'half', mouth: 'gasp', brow: 'worry', sweat: 1, flush: 2 } });
     }, t, { occlude: false });
-    // heat haze rising
     g.save(); g.globalCompositeOperation = 'soft-light'; const hg = g.createLinearGradient(0, H, 0, 0); hg.addColorStop(0, 'rgba(255,90,30,.5)'); hg.addColorStop(1, 'rgba(255,200,80,.2)'); g.fillStyle = hg; g.fillRect(0, 0, W, H); g.restore();
   },
   grade: () => ({ mood: 'heat' }), finish: () => ({ vig: .7 }),
@@ -125,22 +131,20 @@ const s11 = { id: 'fever_ecu', t0: b(9),
   grade: () => ({ mood: 'heat' }), finish: () => ({ vig: .78 }),
 };
 
-// ---------------------------------------------------------------- 12a  the cup of water (Anne offers it), shirt soaked, drips on the kicks
+// ---------------------------------------------------------------- 12a  profile two-shot: Anne holds the cup out; his hand shakes violently toward it
 const s12 = { id: 'cup_offer', t0: b(10),
   draw(g, t, lt) {
     PO.warp(g, g2 => streetLayer(g2, t, 'heat', { sunR: 160, sunX: 860, sunY: 250, mode: 'normal', hy: 930, f: 1250 }), 5, t * 3, { blur: 7, freq: .05, speed: 9, step: 6 });
-    const V = new Wd.View({ cx: 0, cy: 280, cz: 0, f: 1450, hy: 1030 });
-    // a water butt and bench (tavern corner)
-    const [bx, by, bs] = V.p(-470, 0, 760); g.save(); g.translate(bx, by); g.scale(bs * 1.5, bs * 1.5); E.barrel(g, 0, 0, 1.4, { lw: 4 }); g.restore();
-    const reach = ease.io(clamp((t - b(10, 6)) / .6));
-    ST.actor(g, V, THW, -150, 700, tt => R.merge(R.idle(tt, { seed: 3 }), { yaw: .5, lean: .25, sway: noise(tt * 30) * 5, bob: -10,
-      arms: { r: { hand: [lerp(20, 30, reach), lerp(40, 130, reach) + noise(tt * 40) * 8, lerp(30, 170, reach)] }, l: { swing: .1, out: .2, elbow: .5 } },
-      head: { pitch: .15, yaw: .2 }, face: { eyes: 'half', mouth: 'o', brow: 'worry', sweat: 1, look: [.5, .2] } }), t, { occlude: false });
-    ST.actor(g, V, AN, 200, 760, tt => R.merge(R.idle(tt, { B: AN.B, seed: 4 }), { yaw: -.7, lean: .1,
-      arms: { l: { hand: [-40, 140, 150] } }, face: { eyes: 'wide', mouth: 'frown', brow: 'worry', look: [-.4, 0] },
-      prop: { z: 120, draw: (g2, J, pr, lw) => { const h = pr(J.wrl); SE.cup(g2, h[0] - 6, h[1] + 22, .45, { lw, water: 1 }); } } }), t, { occlude: false });
-    // drips from his chin on the kicks
-    for (const k of EV.kick.filter(k => k > t - .6 && k <= t + HIT)) { const a = t - k; const [cx, cy] = V.p(-120, 455, 690); PT.drop(g, { x: cx + 6, y: cy + a * a * 2200 + a * 200, r: 9, trail: 0 }, 3); }
+    const V = new Wd.View({ cx: 0, cy: 270, cz: 0, f: 1550, hy: 1040 });
+    const reach = ease.io(clamp((t - b(10, 2)) / 1.1));
+    ST.actor(g, V, THW, -190, 700, tt => R.merge(R.idle(tt, { seed: 3 }), { yaw: Math.PI / 2 - .15, lean: .3, bob: -14,
+      arms: { r: { hand: [lerp(-20, 10, reach), lerp(60, 150, reach), lerp(40, 190, reach)] }, l: { hand: [10, 130, 30] } }, hands: { r: 'claw', l: 'grip' },
+      tremble: 1, breath: 3.5, head: { pitch: .1 }, face: { eyes: 'half', mouth: 'gasp', brow: 'worry', sweat: 1, look: [.6, .1] } }), t, { occlude: false });
+    ST.actor(g, V, AN, 200, 720, tt => R.merge(R.idle(tt, { B: AN.B, seed: 4 }), { yaw: -Math.PI / 2 + .2, lean: .18,
+      arms: { l: { hand: [-10, 150, 150] }, r: { hand: [10, 145, 150] } }, hands: { l: 'grip', r: 'grip' }, breath: 1.6,
+      face: { eyes: 'wide', mouth: 'talk', brow: 'worry', look: [-.6, 0] },
+      prop: { z: 120, draw: (g2, J, pr, lw) => { const h = pr(J.wrl), h2 = pr(J.wrr); SE.cup(g2, (h[0] + h2[0]) / 2, (h[1] + h2[1]) / 2 + 6, .42, { lw, water: 1 }); } } }), t, { occlude: false });
+    for (const k of EV.kick.filter(k => k > t - .6 && k <= t + HIT)) { const a = t - k; const [cx, cy] = V.p(-150, 455, 690); PT.drop(g, { x: cx + 6, y: cy + a * a * 2200 + a * 200, r: 9, trail: 0 }, 3); }
   },
   grade: () => ({ mood: 'heat' }), finish: () => ({ vig: .7 }),
 };
@@ -164,27 +168,29 @@ const s12b = { id: 'cup_knock', t0: b(10, 8),
   flash: (t, lt) => .35 * C.decay(t - b(10, 12), 14) * (t > b(10, 12) ? 1 : 0),
 };
 
-// ---------------------------------------------------------------- 13  the shaking hook: he staggers to a post; the whole street trembles; the crowd turns
+// ---------------------------------------------------------------- 13  high angle: his legs give out on the beats, he drops to one knee; Anne kneels and holds him
 const s13 = { id: 'stagger', t0: b(11),
   draw(g, t, lt) {
-    const tr = 1 + .6 * Math.abs(Math.sin(t * 30));
-    const V = new Wd.View({ cx: lerp(-40, 40, lt / 1.8) + noise(t * 30) * 4 * tr, cy: 300, cz: 0, f: 1200, hy: 960 + noise(t * 27) * 3 * tr });
-    PO.warp(g, g2 => { MK.backdrop(g2, V, t, 'day', { sunR: 190, sunX: 540, sunY: 280 }); const items = MK.marketItems(t, { seed: 23, z0: 1300, skip: p => p.z < 1100 });
-      // the crowd turns to look, one per clap
-      Wd.drawItems(g2, V, items); }, 6, t * 3, { blur: 2, freq: .05, speed: 9, step: 6 });
-    // a post of a stall in the foreground; he leans on it, sliding down on the beats
-    const sl = ease.io(clamp(lt / 1.6));
-    ST.actor(g, V, THW, -40, 720, tt => R.merge(R.idle(tt, { seed: 3 }), { yaw: -.6, lean: .35, side: .15, bob: -30 * sl, sway: noise(tt * 30) * 6,
-      arms: { l: { hand: [80, 170, 30] }, r: { hand: [0, 120, 40] } }, hands: { l: 'grip' }, head: { pitch: .3, roll: .15 },
-      face: { eyes: 'half', mouth: 'gasp', brow: 'worry', sweat: 1 } }), t, { occlude: false });
-    const [px, py, ps] = V.p(-200, 0, 700);
-    K.shape(g, [[px - 20 * ps, py], [px + 20 * ps, py], [px + 20 * ps, py - 900 * ps], [px - 20 * ps, py - 900 * ps]], { fill: '#5a3b26', lw: 5, smooth: false });
-    ST.actor(g, V, AN, 220, 860, tt => R.merge(R.idle(tt, { B: AN.B, seed: 4 }), { yaw: -.8, lean: .2, arms: { l: { hand: [-60, 150, 120] }, r: { hand: [-40, 130, 100] } },
-      face: { eyes: 'wide', mouth: 'o', brow: 'worry' } }), t, { occlude: false });
-    // sweat drops from him on the claps
-    for (const k of EV.clap.filter(k => k > t - .7 && k <= t + HIT)) { const a = t - k; const [cx, cy] = V.p(-30, 450, 700); PT.drop(g, { x: cx, y: cy + a * a * 2000 + a * 150, r: 10, trail: 0 }, 3); }
+    const drop = b(11, 8);
+    const V = new Wd.View({ cx: lerp(-40, 40, lt / 1.8), cy: 600, cz: 230, f: 1000, hy: 520 });
+    PO.warp(g, g2 => { MK.backdrop(g2, V, t, 'day', { sun: false }); Wd.drawItems(g2, V, MK.marketItems(t, { seed: 23, z0: 1300, skip: p => p.z < 1100 })); }, 6, t * 3, { blur: 2, freq: .05, speed: 9, step: 6 });
+    const d = ease.o3(clamp((t - drop) / .3));
+    ST.actor(g, V, THW, -40, 760, tt => {
+      const dd = ease.o3(clamp((tt - drop) / .3));
+      const P = R.merge(R.idle(tt, { seed: 3 }), { yaw: .35, lean: .3 + .2 * dd, tremble: 1, breath: 3.5, buckle: lerp(.35, 0, dd),
+        head: { pitch: .35, roll: .12 }, face: { eyes: 'half', mouth: 'gasp', brow: 'worry', sweat: 1 }, arms: { l: { hand: [60, 80 - 60 * dd, 70] }, r: { hand: [-30, 120, 40] } }, hands: { l: 'open', r: 'grip' } });
+      if (dd > 0) { P.bob = -120 * dd; P.legs = { l: [30, 13, lerp(10, 80, dd)], r: [-30, 13 + 50 * dd, lerp(0, -40, dd)] }; P.knees = { l: .1, r: .1 }; P.toe = { r: 1 - dd }; }
+      return P;
+    }, t, { occlude: false });
+    ST.actor(g, V, AN, 200, 820, tt => {
+      const kk = ease.io(clamp((tt - drop - .1) / .4));
+      return R.merge(R.idle(tt, { B: AN.B, seed: 4 }), { yaw: -.9, lean: .25 + .2 * kk, bob: -70 * kk, arms: { l: { hand: [-120, 120 - 40 * kk, 90] }, r: { hand: [-80, 150, 60] } }, hands: { l: 'grip', r: 'open' },
+        head: { pitch: .3, yaw: -.2 }, breath: 2, face: { eyes: 'wide', mouth: kk > .5 ? 'talk' : 'gasp', brow: 'worry' } });
+    }, t, { occlude: false });
+    if (t > drop) { const a = t - drop; const [px, py] = V.p(-40, 0, 760); if (a < .5) for (let i = 0; i < 8; i++) K.ellipse(g, px + (hash(i) - .5) * 200 * (1 + a * 3), py - a * 120 * hash(i * 3), 20 + a * 80, 10 + a * 30, { fill: `rgba(210,190,160,${.5 * (1 - a * 2)})`, lw: 0 }); }
+    for (const k of EV.clap.filter(k => k > t - .7 && k <= t + HIT)) { const a = t - k; const [cx, cy] = V.p(-30, 440 - 110 * d, 760); PT.drop(g, { x: cx, y: cy + a * a * 2000 + a * 150, r: 10, trail: 0 }, 3); }
   },
-  grade: () => ({ mood: 'heat' }), finish: () => ({ vig: .72 }),
+  grade: () => ({ mood: 'heat' }), finish: () => ({ vig: .74 }),
 };
 
 module.exports = [s08, s09, s10, s11, s12, s12b, s13];

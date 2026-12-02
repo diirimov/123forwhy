@@ -170,15 +170,30 @@ const s27 = { id: 'last_breath', t0: b(25),
 // ---------------------------------------------------------------- 28  the trill: his hand slips out of hers and falls to the sheet
 const s28 = { id: 'hand_slips', t0: b(26),
   draw(g, t, lt) {
-    g.fillStyle = '#e9dcc0'; g.fillRect(0, 0, W, H);
-    g.save(); g.globalAlpha = .5; g.drawImage(PO.paper(), 0, 0); g.restore();
-    for (let i = 0; i < 6; i++) K.line(g, [[0, 260 + i * 270], [W, 300 + i * 270 + Math.sin(i * 2) * 50]], 4, 'rgba(150,120,90,.45)', 1);
-    const fall = ease.i(clamp((lt - .2) / .55));
-    PT.handCU(g, 570, lerp(1330, 1460, fall), 2.2, Math.PI - .2 + fall * .2, { curl: [.5, .6, .65, .7, .75], sleeve: '#2f5240', cuffCol: '#f3ece0', skin: '#f0c7a4' });
-    PT.handCU(g, lerp(500, 430, fall), lerp(560, 820, fall), 2.2, .05 + fall * .5, { curl: [.1, .15, .12, .18, .22].map(c => c * (1 - fall) + .05), spread: .1 + fall * .15, sleeve: '#efe6d2', cuffCol: '#efe6d2', pale: .85 });
-    g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,120,50,.55)'; g.fillRect(0, 0, W, H); g.restore();
+    if (lt < .45) {
+      g.fillStyle = '#e9dcc0'; g.fillRect(0, 0, W, H);
+      g.save(); g.globalAlpha = .5; g.drawImage(PO.paper(), 0, 0); g.restore();
+      for (let i = 0; i < 6; i++) K.line(g, [[0, 260 + i * 270], [W, 300 + i * 270 + Math.sin(i * 2) * 50]], 4, 'rgba(150,120,90,.45)', 1);
+      const fall = ease.i(clamp((lt - .05) / .4));
+      PT.handCU(g, 570, lerp(1330, 1460, fall), 2.2, Math.PI - .2 + fall * .2, { curl: [.5, .6, .65, .7, .75], sleeve: '#2f5240', cuffCol: '#f3ece0', skin: '#f0c7a4' });
+      PT.handCU(g, lerp(500, 430, fall), lerp(560, 820, fall), 2.2, .05 + fall * .5, { curl: [.1, .15, .12, .18, .22].map(c => c * (1 - fall) + .05), spread: .1 + fall * .15, sleeve: '#efe6d2', cuffCol: '#efe6d2', pale: .85 });
+      g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,120,50,.55)'; g.fillRect(0, 0, W, H); g.restore();
+      return;
+    }
+    // her grief: she presses his limp hand to her cheek and sobs
+    const u = lt - .45;
+    bedroom(g, t);
+    g.fillStyle = 'rgba(40,10,10,.35)'; g.fillRect(0, 0, W, H);
+    const sob = Math.max(0, Math.sin(TAU * u * 3.2)), shake = noise(t * 24) * 5;
+    const push = 1 + .06 * u;
+    g.save(); g.translate(W / 2, 820); g.scale(push, push); g.translate(-W / 2, -820);
+    PT.portrait(g, 'anne', W / 2 + shake, 800 + sob * 8, .86, { browIn: 1.25, browOut: -.2, lid: .55 + .2 * sob, open: .3 + .25 * sob, wide: -.5, tear: .4 + u, wet: .3, gaze: [0, .3], roll: -.08 });
+    PT.handCU(g, W / 2 - 300, 1180, 1.5, -2.3, { curl: [.05, .08, .06, .1, .12], spread: .15, sleeve: '#efe6d2', cuffCol: '#efe6d2', pale: .85 });
+    PT.handCU(g, W / 2 - 140, 1400, 1.5, -2.6, { curl: [.5, .6, .65, .7, .72], sleeve: '#2f5240', cuffCol: '#f3ece0', skin: '#f0c7a4' });
+    g.restore();
+    g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,110,50,.5)'; g.fillRect(0, 0, W, H); g.restore();
   },
-  grade: () => ({ mood: 'sunset', amt: .7 }), finish: () => ({ vig: .8 }),
+  grade: () => ({ mood: 'sunset', amt: .7 }), finish: () => ({ vig: .82 }),
 };
 // ---------------------------------------------------------------- 29  STOP (47.11-48.00): open hand on the sheet -> the apple on the cobbles at sunset
 const s29 = { id: 'hand_to_apple', t0: b(26, 8),

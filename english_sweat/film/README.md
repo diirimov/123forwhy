@@ -1,5 +1,14 @@
 # THE ENGLISH SWEAT: animated short
 
+**V2 (`THE_ENGLISH_SWEAT_V2_FINAL_1080P60.mp4`)**: a quality overhaul on the same story, soundtrack, narration and ending.
+
+- **New character renderer (`src/body.js`, `src/head.js`).** Organic tapered limbs with thigh and calf mass, knees and elbows. Tudor costume cut: puffed and slashed doublet sleeves, shirt frills, pleated bases, open gowns with fur facings, and women's bodices with partlets and long skirts that swing with follow-through. Every hand is the detailed close-up hand, scaled. Heads come from the portrait engine, so faces match the close-ups, with drawn front, 3/4, profile and back views, automatic blinks and eye saccades. Acting channels drive whole-body trembling, rapid breathing and buckling knees.
+- **New hook.** It opens on an extreme close-up of an eye and snaps back to the mirror. On each heartbeat the flesh burns away (anticipated on the "lub", with an ember edge and cold light) to show an anatomical skull, more each time, while the mirror cracks. On "death" the whole face is a skull with its jaw dropping and chattering, then it heals and we rush into his eye. The modern ending pushes into the modern man's eye with the same framing, so the loop is seamless.
+- **The illness is acted, not just graded.** Chattering teeth, shivering that grows until he loses his balance (Anne catches him), clawing at his collar, panting, violently shaking hands reaching for the cup, and his legs giving way until he drops to one knee.
+- **The heart.** Atria and ventricles contract separately with a twist, blood flows through the vessels, and it gets a glow, a rim light and out-of-focus ribs in front.
+- **The relationship.** They dance together in the market (a jig on the beats, claps on the claps, a spin under his arm); Anne notices his smile die; she catches him, offers water, pleads, shakes him awake, and finally grieves, sobbing with his hand against her cheek.
+- **More dance with the music.** Market dancers on the beats, and varied angles: low-angle orbit, profile two-shot, high angle, foreground layers.
+
 | | |
 |---|---|
 | `THE_ENGLISH_SWEAT_FINAL_1080P60.mp4` | the film: 1080×1920 (9:16), 60 fps, H.264 High, AAC 320 kbps, 64.0 s (3,840 frames), English |

@@ -18,41 +18,68 @@ const { barT: b, clamp, lerp, ease, tween, W, H, TAU, noise, hash, BEAT, BAR, S1
 const TH = CAST.thomas, AN = CAST.anne;
 const kick = MK.kickHit;
 
-// ---------------------------------------------------------------- 02  DROP: Cheapside wide (title)
+// ---------------------------------------------------------------- 02  DROP: Cheapside wide (title); the market dances
+const jigPose = (ch, phase0 = 0, o = {}) => tt => {
+  const bt = (tt - phase0) / BEAT, ph = ((bt % 1) + 1) % 1, n = Math.floor(bt);
+  return R.merge(R.jig(ph, n, { B: ch.B, amt: o.amt ?? .9, handsUp: o.handsUp }), { yaw: o.yaw ?? 0, face: { eyes: (n % 2) ? 'half' : 'open', mouth: 'laugh' }, hands: { l: 'open', r: 'open' } });
+};
 const s02 = { id: 'market_wide', t0: b(2), mood: 'day',
   draw(g, t, lt) {
     const u = ease.io(clamp(lt / 1.7));
     const punch = 1 + .04 * C.decay(lt, 5);
-    const V = new Wd.View({ cx: lerp(-60, 40, u), cy: lerp(460, 290, ease.o3(clamp(lt / 1.4))), cz: -100, f: 1150 * punch, hy: lerp(820, 900, u) });
+    const V = new Wd.View({ cx: lerp(-60, 40, u), cy: lerp(430, 260, ease.o3(clamp(lt / 1.4))), cz: -100, f: 1400 * punch, hy: lerp(820, 940, u) });
     MK.backdrop(g, V, t, 'day');
-    const items = MK.marketItems(t, { seed: 23 });
-    // Thomas & Anne arrive arm in arm, walking toward us on the kicks
-    const v = 80 / (2 * BEAT), z = 2100 - v * lt;
-    items.push({ z, draw: (g2, V2) => ST.actor(g2, V2, TH, -70, z, ST.walker(TH.B, { stride: 80, t0: b(2), face: { eyes: 'open', mouth: 'smile' }, head: { yaw: .35 } }), t) });
-    items.push({ z: z + 10, draw: (g2, V2) => ST.actor(g2, V2, AN, 70, z + 10, ST.walker(AN.B, { stride: 80, t0: b(2), face: { eyes: 'open', mouth: 'laugh' }, head: { yaw: -.3 } }), t) });
+    const items = MK.marketItems(t, { seed: 23, dance: true, skip: p => Math.abs(p.x) < 260 && p.z < 1700 });
+    // Thomas & Anne dance in, hand in hand, hopping on the beats
+    const z = 1150 - 120 * u;
+    items.push({ z, draw: (g2, V2) => ST.actor(g2, V2, TH, -90, z, tt => R.merge(jigPose(TH, 0, { yaw: .5 })(tt), { arms: { l: { hand: [60, 120, 40] } }, hands: { l: 'grip' } }), t) });
+    items.push({ z: z + 10, draw: (g2, V2) => ST.actor(g2, V2, AN, 90, z + 10, tt => R.merge(jigPose(AN, BEAT / 2, { yaw: -.5, amt: .6 })(tt), { arms: { r: { hand: [-60, 120, 40] } }, hands: { r: 'grip' } }), t) });
     Wd.drawItems(g, V, items);
-    // soft foreground: out-of-focus barrels and a crate (depth)
     PO.blurred(g, 9, g2 => { g2.save(); g2.translate(70, 1960); g2.scale(2.1, 2.1); E.barrel(g2, 0, 0, 1.4, { lw: 4 }); E.crate(g2, 120, 0, 140, 110, { lw: 4 }); g2.restore();
       g2.save(); g2.translate(1010, 1990); g2.scale(2.1, 2.1); E.sack(g2, 0, 0, 1.6, { lw: 4 }); g2.restore(); });
   },
   flash: (t, lt) => .6 * C.decay(lt, 10),
 };
 
-// ---------------------------------------------------------------- 03  Thomas & Anne walk through the market (tracking)
-const s03 = { id: 'walk_together', t0: b(3), mood: 'day',
+// ---------------------------------------------------------------- 03  their dance: low angle, claps on the claps, she spins under his arm
+const s03 = { id: 'dance_together', t0: b(3), mood: 'day',
   draw(g, t, lt) {
-    const v = 84 / (2 * BEAT);
-    const cz = 600 - v * lt;
-    const V = new Wd.View({ cx: lerp(-20, 20, lt / 1.8), cy: 270, cz, f: 1250, hy: 1040 });
-    MK.backdrop(g, V, t, 'day', { sunX: 220, sunY: 300, ps: .62, pauls: .62 });
-    const items = MK.marketItems(t, { seed: 23, musX: -620, musZ: 1500, skip: p => p.z < cz + 1050 });
-    const z = cz + 700;
-    const look = tween(t, b(3, 6), b(3, 8), .55, .15);
-    items.push({ z, draw: (g2, V2) => ST.actor(g2, V2, TH, -105, z, ST.walker(TH.B, { stride: 84, t0: b(3), arm: .35,
-      face: tt => ({ eyes: 'open', mouth: tt < b(3, 9) ? 'laugh' : 'smile', look: [.5, 0] }), head: tt => ({ yaw: lerp(.55, .2, clamp((tt - b(3, 8)) / .3)) }) }), t) });
-    items.push({ z: z + 20, draw: (g2, V2) => ST.actor(g2, V2, AN, 105, z + 20, ST.walker(AN.B, { stride: 84, t0: b(3), arm: .3,
-      face: tt => ({ eyes: lastEvent(EV.clap, tt + HIT) < .25 ? 'half' : 'open', mouth: 'laugh', look: [-.5, 0] }), head: tt => ({ yaw: -.45 + .1 * Math.sin(tt * 3), roll: .08 * C.springHit(lastEvent(EV.clap, tt + HIT), 2.5, 5) }) }), t) });
+    const orbit = ease.io(clamp(lt / 1.78));
+    const V = new Wd.View({ cx: lerp(-170, 170, orbit), cy: 210, cz: 0, f: 1300, hy: 1130 });
+    MK.backdrop(g, V, t, 'day', { sunX: lerp(300, 160, orbit), sunY: 280, ps: .7, pauls: .55 });
+    const items = MK.marketItems(t, { seed: 23, dance: true, musX: -620, musZ: 1600, skip: p => p.z < 1250 });
+    const spin0 = b(3, 8), spin1 = b(3, 14), pose = b(3, 15);
+    const sp = ease.io(clamp((t - spin0) / (spin1 - spin0)));
+    const clapAt = EV.clap.filter(c => c >= b(3) - .05 && c < spin0);
+    // Thomas: jig facing her, claps on the claps, then lifts his hand for her spin
+    items.push({ z: 700, draw: (g2, V2) => ST.actor(g2, V2, TH, -120, 700, tt => {
+      const P = jigPose(TH, 0, { yaw: .75, amt: .7 })(tt);
+      const lc = lastEvent(clapAt, tt + HIT), c = lc < .3 ? C.springHit(lc, 3, 8) : 0;
+      if (tt < spin0 - .1) { P.arms = { l: { hand: [-6 + 10 * c, 150, 60 - 12 * Math.max(0, c)] }, r: { hand: [10 - 10 * c, 150, 60 - 12 * Math.max(0, c)] } }; P.hands = { l: 'open', r: 'open' }; }
+      else { const up = ease.back(clamp((tt - spin0 + .1) / .2)); P.arms = { l: { hand: [lerp(-6, 40, up), lerp(150, 290, up), lerp(60, 90, up)] }, r: { swing: .3, out: .3, elbow: .8 } }; P.hands = { l: 'grip' }; P.head = { yaw: -.2, pitch: -.15 }; }
+      P.face = { eyes: lc < .2 ? 'half' : 'open', mouth: 'laugh', look: [.5, -.2] };
+      return P;
+    }, t) });
+    // Anne: claps back, then spins under his raised hand; her skirt flares with the turn
+    items.push({ z: 760, draw: (g2, V2) => ST.actor(g2, V2, AN, 130, 760, tt => {
+      const s = ease.io(clamp((tt - spin0) / (spin1 - spin0)));
+      const P = tt < spin0 ? jigPose(AN, BEAT / 2, { yaw: -.75, amt: .55 })(tt) : R.merge(R.idle(tt, { B: AN.B }), { bob: -6 * Math.sin(Math.PI * s), legs: { l: [24, 13 + 10 * Math.sin(s * 12), 0], r: [-24, 13 + 10 * Math.cos(s * 12), 0] } });
+      P.yaw = tt < spin0 ? -.75 : -.75 + TAU * s;
+      P.flare = .55 * Math.sin(Math.PI * s);
+      const lc = lastEvent(clapAt, tt + HIT), c = lc < .3 ? C.springHit(lc, 3, 8) : 0;
+      if (tt < spin0 - .05) { P.arms = { l: { hand: [-8 + 10 * c, 140, 55] }, r: { hand: [8 - 10 * c, 140, 55] } }; P.hands = { l: 'open', r: 'open' }; }
+      else { P.arms = { r: { hand: [-30, 290, 30] }, l: { swing: .4, out: .9 * Math.sin(Math.PI * s) + .2, elbow: .4 } }; P.hands = { r: 'grip', l: 'open' }; }
+      if (tt > pose) { const pp = ease.back(clamp((tt - pose) / .15)); P.arms = { r: { hand: [-40, 220, 50] }, l: { swing: .3, out: 1.1 * pp, elbow: .2 } }; P.head = { roll: -.15 * pp, yaw: -.3 }; }
+      P.face = { eyes: 'half', mouth: 'laugh', look: [-.5, -.2] };
+      return P;
+    }, t) });
     Wd.drawItems(g, V, items);
+    // foreground depth: bunting rushing past the lens and a dancer crossing in front (out of focus)
+    PO.blurred(g, 12, g2 => {
+      E.bunting(g2, -100, 60 + 30 * Math.sin(t), W + 100, 120, 90, t * 1.5, {});
+      const dx = lerp(-400, W + 400, clamp((t - b(3, 1)) / .85));
+      if (t > b(3, 1) && t < b(3, 1) + .85) PS.drawPerson(g2, CAST.townsfolk(77), R.merge(ST.walker(CAST.townsfolk(77).B, { stride: 110 })(t), { yaw: Math.PI / 2 }), { x: dx, y: 2300, s: 3.6, lw: 8, t, shadow: false });
+    });
   },
 };
 
@@ -125,6 +152,20 @@ const s05 = { id: 'smile_shiver', t0: b(5),
   grade: (t) => ({ mood: 'day', mood2: 'cold', mix: .35 * clamp((t - b(5, 12)) / 1.2) }),
 };
 
+
+// ---------------------------------------------------------------- 05b  reverse: Anne sees his smile die (her concern begins)
+const s05b = { id: 'anne_notices', t0: b(5, 14),
+  draw(g, t, lt) {
+    PO.blurred(g, 14, g2 => { const V = new Wd.View({ cx: 0, cy: 300, cz: 0, f: 1150, hy: 860 }); MK.backdrop(g2, V, t, 'day', { sunX: 820, sunY: 240 }); Wd.drawItems(g2, V, MK.marketItems(t, { seed: 31, z0: 1400, dance: true })); });
+    const u = ease.o(clamp(lt / .25));
+    const push = 1 + .04 * lt;
+    g.save(); g.translate(W / 2, 860); g.scale(push, push); g.translate(-W / 2, -860);
+    PT.portrait(g, 'anne', W / 2 - 40, 820, .74, { wide: lerp(.7, -.2, u), open: lerp(.25, .18, u), browIn: lerp(0, .8, u), lid: lerp(.8, 1.15, u), gaze: [.45, .05], blink: lt > .3 && lt < .4 ? Math.sin(Math.PI * (lt - .3) / .1) : 0 });
+    g.restore();
+  },
+  grade: (t) => ({ mood: 'day', mood2: 'cold', mix: .25 }),
+};
+
 // ---------------------------------------------------------------- 06  the apple falls (lands on the clap), rolls; the snare builds
 const s06 = { id: 'apple_falls', t0: b(6),
   draw(g, t, lt) {
@@ -174,4 +215,4 @@ const s07 = { id: 'hand_tremble', t0: b(6, 12),
   finish: () => ({ vig: .85 }),
 };
 
-module.exports = [s02, s03, s04, s05, s06, s07];
+module.exports = [s02, s03, s04, s05, s05b, s06, s07];

@@ -155,7 +155,10 @@ const s35 = { id: 'modern_mirror', t0: b(33, 16) - 1e-4,
     bathroom(g, t);
     const cx = W / 2, cy = 800;
     const push = 1 + .07 * ease.io(clamp(lt / 3.5));
-    g.save(); g.translate(cx, cy); g.scale(push, push); g.translate(-cx, -cy);
+    // the last beat: push into his eye, matching the opening close-up exactly (then dissolve into frame 0)
+    const into = ease.i3(clamp((t - (C.DUR - .85)) / .85));
+    const z = lerp(push, 3.3, into), fx = lerp(cx, HK.EYE[0], into), fy = lerp(cy - 60, HK.EYE[1], into);
+    g.save(); g.translate(W / 2, 860); g.rotate(.03 * into); g.scale(z, z); g.translate(-fx, -fy + 60);
     SE.modernMirror(g, { x: 70, y: 70, w: 940, h: 1440, fog: .05 }, (g2) => {
       g2.fillStyle = '#d6dde0'; g2.fillRect(70, 70, 940, 1440);
       g2.strokeStyle = 'rgba(150,160,166,.6)'; g2.lineWidth = 3; for (let y = 70; y < 1510; y += 80) { g2.beginPath(); g2.moveTo(70, y); g2.lineTo(1010, y); g2.stroke(); }

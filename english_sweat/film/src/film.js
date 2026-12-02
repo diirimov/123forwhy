@@ -25,7 +25,7 @@ const CAPS = [
   { text: 'Dead before sunset.', t0: b(25) + .12, t1: b(26, 8) - .05, hl: ['Dead'] },
   { text: 'Not even royalty was safe.', t0: b(29) + .12, t1: b(30) + .3, hl: ['royalty'] },
   { text: 'Then, mysteriously, it vanished.', t0: b(32) + .12, t1: b(33, 5), hl: ['vanished'] },
-  { text: 'Its exact cause remains unknown.', t0: b(33, 6), t1: b(34, 9), hl: ['unknown'] },
+  { text: 'Its exact cause remains unknown.', t0: b(33, 6), t1: b(34, 8) - .1, hl: ['unknown'] },
 ];
 const NARR = { words: NAR.words.map(w => ({ w: w.w, t: w.t })), groups: [[0, 1], [2, 3, 4, 5, 6], [7, 8, 9, 10]], t1: NAR.end + .25, y: 1420, hl: new Set(['1528', 'death']) };
 

@@ -8,21 +8,21 @@ const SKIN = ['#e8b48c', '#efc4a0', '#dba37c', '#e2ad86', '#f0c9a8', '#cf9670'];
 const CAST = {
   // the protagonist: a young London journeyman. Chestnut 1520s bob, green eyes, black flat cap, russet doublet
   thomas: makeChar({ name: 'thomas', outfit: 'tunic', top: '#7a3b24', sleeve: '#8f4a2b', legs: '#3a3340', shoe: '#2a1d14', hat: 'flatcap', hatCol: '#1e1b22',
-    hair: 'bob', hairCol: '#6b3a1f', brow: '#4a2a16', iris: '#4f7a4a', skin: '#e9bb93', blush: .25, lacing: false, belt: '#3b2416', pouch: true, seed: 3 }),
+    hair: 'bob', hairCol: '#6b3a1f', brow: '#4a2a16', iris: '#4f7a4a', skin: '#e9bb93', skinSh: '#c78b68', blush: .25, lacing: false, belt: '#3b2416', pouch: true, seed: 3, portrait: 'thomas' }),
   // his companion: dark-green gown, English gable hood
   anne: makeChar({ name: 'anne', body: 'woman', outfit: 'dress', top: '#2f5240', skirt: '#2f5240', sleeve: '#3c6450', bodice: '#2f5240', legs: '#2f5240',
-    hat: 'gable', hair: 'none', iris: '#6a4426', skin: '#f0c7a4', blush: .4, lacing: false, belt: '#c99a3e', pouch: false, seed: 4 }),
+    hat: 'gable', hair: 'none', iris: '#6a4426', skin: '#f0c7a4', skinSh: '#cf957a', blush: .4, lacing: false, belt: '#c99a3e', pouch: false, seed: 4, portrait: 'anne', cuffCol: '#c99a3e' }),
   // physicians in long gowns and black coifs (no beaked masks: those belong to 17th-century plague doctors)
   docOld: makeChar({ name: 'docOld', outfit: 'robe', top: '#1f1c22', skirt: '#1f1c22', sleeve: '#1f1c22', bodice: '#2a2530', legs: '#1f1c22',
     hat: 'physcap', hair: 'bald', hairCol: '#cfc8bb', beard: '#d6d0c4', brow: '#bdb6aa', iris: '#4a4a56', cape: true, capeCol: '#2a2226', capeLin: '#6e2a2a',
-    fur: '#7a5a3e', capeLen: .06, skin: '#e4b08e', lacing: false, belt: null, seed: 21, k: .98 }),
+    fur: '#7a5a3e', capeLen: .06, skin: '#e4b08e', lacing: false, belt: null, seed: 21, k: .98, beardStyle: 'full', age: .6 }),
   docYoung: makeChar({ name: 'docYoung', outfit: 'robe', top: '#4e1f2a', skirt: '#4e1f2a', sleeve: '#4e1f2a', bodice: '#3a1820', legs: '#2a1d22',
     hat: 'physcap', hair: 'short', hairCol: '#2f2018', beard: '#2f2018', iris: '#3a2a1a', cape: true, capeCol: '#1f1c22', capeLin: '#4e1f2a', fur: '#3a2a20',
     capeLen: .06, skin: '#dca37e', lacing: false, belt: null, seed: 22, k: 1.03 }),
   // King Henry VIII in 1528 (aged 37): red-gold beard, black bonnet with white plume, crimson and gold, fur-collared gown
   henry: makeChar({ name: 'henry', body: 'king', outfit: 'tunic', top: '#9c2a2a', bodice: '#c99a3e', sleeve: '#b0302a', legs: '#e9dcc0', shoe: '#1e1b22',
     hat: 'flatcap', hatCol: '#1e1b22', feather: '#f4efe4', jewel: '#e2b34a', hair: 'short', hairCol: '#c47a3a', beard: '#c47a3a', brow: '#a8602a', iris: '#4f6d86',
-    chain: true, cape: true, capeCol: '#3a1f2a', capeLin: '#c99a3e', fur: '#cdbb94', capeLen: .45, lacing: false, belt: '#c99a3e', pouch: false, skin: '#ebb995', seed: 30, k: 1.05 }),
+    chain: true, cape: true, capeCol: '#3a1f2a', capeLin: '#c99a3e', fur: '#cdbb94', capeLen: .45, lacing: false, belt: '#c99a3e', pouch: false, skin: '#ebb995', seed: 30, k: 1.05, beardStyle: 'full' }),
   // the apple seller
   appleWife: makeChar({ name: 'appleWife', body: 'woman', outfit: 'dress', top: '#8a5a3c', skirt: '#6e4b33', sleeve: '#a98f63', apron: '#e8dcbf', hat: 'coif', hatCol2: '#8a5a3c',
     iris: '#4a3020', skin: '#dba37c', blush: .5, seed: 41, k: 1.02, dims: { hipW: 24 } }),

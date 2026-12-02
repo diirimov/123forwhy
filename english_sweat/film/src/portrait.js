@@ -7,6 +7,7 @@ const C = require('./core');
 const K = require('./ink');
 const { clamp, lerp, TAU, noise, hash } = C;
 const { INK } = K;
+let STRANDS_OFF = false;
 
 const ID = {
   thomas: { skin: '#e9bb93', skinSh: '#c78b68', lip: '#b8695a', iris: '#4f7a4a', brow: '#4a2a16', hair: '#6b3a1f', hairHi: '#93552e',
@@ -33,12 +34,14 @@ function facePts(D, e) {
 // ---------------------------------------------------------------- main
 function portrait(g, id, x, y, s, ex = {}) {
   const D = typeof id === 'string' ? ID[id] : id; const e = P(ex);
-  const lw = 7 / s * (s > .6 ? 1 : .9);
+  const lw = (e.lwPx ?? 7 * (s > .6 ? 1 : .9)) / s;
+  e.small = s < .2; STRANDS_OFF = e.small;
   g.save(); g.translate(x, y); g.rotate(e.roll); g.scale(s, s);
   const F = facePts(D, e);
   const fx = e.yaw * 95;           // feature shift with yaw
-  neckAndCollar(g, D, e, lw);
+  if (e.bust !== false) neckAndCollar(g, D, e, lw);
   backHair(g, D, e, lw);
+  hatBack(g, D, e, lw);
   ears(g, D, e, lw);
   // ---- skin
   const skinCol = K.cmix(K.cmix(D.skin, '#e48a6c', e.flush * .35), '#b7c3cf', e.pale * .45);
@@ -56,7 +59,7 @@ function portrait(g, id, x, y, s, ex = {}) {
     soft(g2, fx * .6, -330, 260, 120, '#fff1de', .22);                   // forehead light
     if (e.flush) soft(g2, fx, 120, 380, 300, '#d9563f', e.flush * .22);
     if (e.pale) soft(g2, fx, 0, 420, 500, '#7d93b0', e.pale * .3);
-    if (D.stubble) stubble(g2, D, e, fx);
+    if (D.stubble && !e.small) stubble(g2, D, e, fx);
     if (D.age) { K.line(g2, [[fx - 205, 170], [fx - 178, 250], [fx - 150, 300]], 3.2, INK, .22 * D.age * 2); K.line(g2, [[fx + 205, 170], [fx + 178, 250], [fx + 150, 300]], 3.2, INK, .22 * D.age * 2); }
     if (e.wet) { for (const [hx, hy, rr] of [[-210, -300, 90], [190, -330, 80], [-235, 120, 70], [240, 90, 75], [fx + 30, 60, 40], [0, 430, 70]]) soft(g2, hx + fx, hy, rr, rr * .55, '#fffaf0', .42 * e.wet); }
   } });
@@ -65,10 +68,13 @@ function portrait(g, id, x, y, s, ex = {}) {
   nose(g, D, e, lw, fx);
   mouth(g, D, e, lw, fx);
   K.shape(g, F, { fill: null, lw, tension: .5 });
+  reveal(g, D, e, lw, F);
+  if (D.beard) beard(g, D, e, lw, fx);
   frontHair(g, D, e, lw);
+  hatFront(g, D, e, lw);
   if (e.tear) tear(g, e, fx, lw);
   for (const d of e.sweat) drop(g, d, lw);
-  if (e.skull > 0) { g.save(); g.globalAlpha *= e.skull; skull(g, D, e, lw); g.restore(); }
+  if (e.skull > 0) { g.save(); g.globalAlpha *= e.skull; K.shape(g, facePts(D, e), { fill: '#120806', lw: 0, tension: .5 }); skull(g, D, e, lw); g.restore(); }
   g.restore();
 }
 
@@ -128,7 +134,7 @@ function eyes(g, D, e, lw, fx) {
     // lid line (thick ink), lashes, crease, lower lid
     const lidPts = [[ex - side * a - side * 2, ey + 4], [lerp(ex - side * a, ex, .5), lidY - 4 * Math.min(1, open)], [ex + side * a * .3, lidY - 2], [ex + side * a + side * 4, ey - 6 + (lidY - (ey - up)) * .25]];
     K.line(g, lidPts, lw * 1.55, INK);
-    for (let k = 0; k < 3; k++) { const p = lidPts[3]; K.line(g, [[p[0] - side * k * 12, p[1] + 2 + k * 2], [p[0] + side * (14 - k * 3), p[1] - 10 - k * 4]], lw * .7, INK, .9); }
+    if (!e.small) for (let k = 0; k < 3; k++) { const p = lidPts[3]; K.line(g, [[p[0] - side * k * 12, p[1] + 2 + k * 2], [p[0] + side * (14 - k * 3), p[1] - 10 - k * 4]], lw * .7, INK, .9); }
     if (open > .2) K.line(g, [[ex - side * a * .8, ey - up - 16], [ex + side * a * .1, ey - up - 26 - (open > 1 ? 10 : 0)], [ex + side * a * .95, ey - up - 10]], lw * .55, INK, .45);
     K.line(g, [[ex - side * a * .85, ey + lo * .85], [ex + side * a * .2, ey + lo + 2], [ex + side * a * .95, ey + 2]], lw * .5, INK, .45);
     if (e.pale > .3 || e.lidLow < -.5) K.line(g, [[ex - side * a * .6, ey + lo + 16], [ex + side * a * .1, ey + lo + 24], [ex + side * a * .7, ey + lo + 14]], lw * .45, '#6a4a6a', .35);
@@ -189,7 +195,7 @@ function mouth(g, D, e, lw, fx) {
 }
 
 function ears(g, D, e, lw) {
-  if (D.hairStyle === 'bob' || D.hairStyle === 'gable') return;
+  if (D.hairStyle === 'bob' || D.hairStyle === 'gable' || ['coif', 'hood', 'physcap', 'gable'].includes(D.hat)) return;
   for (const side of [-1, 1]) {
     const x = side * 352 + e.yaw * 60;
     K.shape(g, [[x, -70], [x + side * 46, -90], [x + side * 58, -20], [x + side * 40, 80], [x + side * 8, 125], [x - side * 4, 60]], { fill: D.skin, lw, tension: .5,
@@ -215,7 +221,9 @@ function frontHair(g, D, e, lw) {
     const H = [[-425, 285], [-448, 40], [-432, -300], [-330, -525], [-120, -608], [120, -608], [330, -525], [432, -300], [448, 40], [425, 285],
       [392, 305], [352, 240], [338, -10], [330, -225], [295, -292], [150, -305], [0, -292], [-150, -306], [-295, -292], [-330, -225], [-338, -10], [-352, 240], [-392, 305]];
     K.shape(g, H.map(([x, y]) => [x + fx * .4, y]), { fill: D.hair, lw, tension: .38, inner: g2 => { strands(g2, -440, 440, -610, -290, D); strands(g2, -450, -330, -300, 300, D, true); strands(g2, 330, 450, -300, 300, D, true); soft(g2, -380, 100, 90, 260, '#2a1408', .35); soft(g2, 380, 100, 90, 260, '#2a1408', .45); } });
-  } else if (D.hairStyle === 'crop') {
+  } else if (D.hairStyle === 'bald') {
+    for (const sd of [-1, 1]) K.shape(g, [[sd * 300, -260], [sd * 350, -230], [sd * 365, 40], [sd * 335, 90], [sd * 330, -120]].map(([x, y]) => [x + fx * .3, y]), { fill: D.hair, lw: lw * .8, tension: .45 });
+  } else if (D.hairStyle === 'crop' || D.hairStyle === 'short') {
     K.shape(g, [[-360, -170], [-375, -400], [-230, -560], [20, -585], [250, -545], [375, -400], [362, -170], [330, -300], [180, -400], [0, -415], [-160, -395], [-320, -300]], { fill: D.hair, lw, tension: .45, inner: g2 => strands(g2, -380, 380, -600, -280, D) });
   } else if (D.hairStyle === 'gable') {
     // auburn hair, centre-parted, framing the forehead under the gable
@@ -228,6 +236,7 @@ function frontHair(g, D, e, lw) {
   }
 }
 function strands(g, x0, x1, y0, y1, D, vertical) {
+  if (STRANDS_OFF) return;
   g.save();
   g.strokeStyle = K.rgba(INK, .32); g.lineWidth = 3.2;
   for (let i = 0; i < 16; i++) { const x = lerp(x0, x1, (i + .5) / 16); g.beginPath(); g.moveTo(x, y0); g.quadraticCurveTo(x + (vertical ? 8 : 30) * Math.sin(i), (y0 + y1) / 2, x + (vertical ? -6 : 10), y1); g.stroke(); }
@@ -253,6 +262,44 @@ function neckAndCollar(g, D, e, lw) {
   }
 }
 
+
+// ---------------------------------------------------------------- beards and Tudor hats (front / 3-4 view)
+function beard(g, D, e, lw, fx) {
+  const full = D.beardStyle !== 'short';
+  const jaw = full ? [[-330, 40], [-320, 200], [-250, 360], [-120, 500], [0, 560], [120, 500], [250, 360], [320, 200], [330, 40], [300, 150], [220, 280], [140, 320], [80, 300], [0, 330], [-80, 300], [-140, 320], [-220, 280], [-300, 150]]
+    : [[-300, 200], [-220, 380], [-100, 480], [0, 510], [100, 480], [220, 380], [300, 200], [220, 300], [80, 330], [0, 340], [-80, 330], [-220, 300]];
+  K.shape(g, jaw.map(([x, y]) => [x * (1 - .15 * e.yaw * Math.sign(x)) + fx * .8, y]), { fill: D.beard, lw, tension: .45, inner: g2 => strands(g2, -300, 300, 250, 540, { hairHi: K.shade(D.beard, .3) }, true) });
+  // moustache
+  K.shape(g, [[fx - 120, 248], [fx - 40, 222], [fx, 232], [fx + 40, 222], [fx + 120, 248], [fx + 60, 262], [fx, 250], [fx - 60, 262]], { fill: D.beard, lw: lw * .7, tension: .45 });
+}
+function hatBack(g, D, e, lw) {
+  const fx = e.yaw * 50;
+  if (D.hat === 'hood' || D.hat === 'coif') K.shape(g, [[-440, 420], [-470, -200], [-300, -600], [0, -680], [300, -600], [470, -200], [440, 420]].map(([x, y]) => [x + fx * .2, y]), { fill: D.hat === 'hood' ? D.hatCol : '#e9e0cc', lw, tension: .4 });
+  if (D.hat === 'physcap') K.shape(g, [[-400, 300], [-420, -250], [-260, -580], [0, -640], [260, -580], [420, -250], [400, 300]].map(([x, y]) => [x + fx * .2, y]), { fill: '#1d1a20', lw, tension: .4 });
+}
+function hatFront(g, D, e, lw) {
+  const fx = e.yaw * 70, h = D.hat;
+  if (h === 'flatcap') {
+    g.save(); g.translate(fx * .6, 0); g.rotate(-.06 + e.yaw * .1);
+    K.shape(g, [[-470, -330], [-520, -430], [-330, -600], [60, -650], [420, -590], [540, -450], [480, -330], [0, -380]], { fill: D.hatCol || '#1e1b22', lw, tension: .5,
+      inner: g2 => { soft(g2, -150, -520, 260, 80, '#ffffff', .12); g2.strokeStyle = K.rgba('#ffffff', .18); g2.lineWidth = lw * .6; g2.beginPath(); g2.moveTo(-460, -350); g2.quadraticCurveTo(0, -410, 470, -350); g2.stroke(); } });
+    if (D.feather) K.shape(g, [[230, -560], [520, -820], [760, -880], [660, -740], [330, -540]], { fill: D.feather, lw: lw * .8, tension: .6 });
+    if (D.jewel) K.ellipse(g, 260, -540, 34, 34, { fill: D.jewel, lw: lw * .7 });
+    g.restore();
+  } else if (h === 'coif' || h === 'hood') {
+    const col = h === 'coif' ? '#efe6d2' : D.hatCol;
+    K.shape(g, [[-400, 320], [-420, -230], [-250, -520], [fx * .4, -585], [250, -520], [420, -230], [400, 320], [330, 330], [345, -170], [220, -380], [fx * .4, -420], [-220, -380], [-345, -170], [-330, 330]].map(([x, y]) => [x + fx * .3, y]), { fill: col, lw, tension: .4,
+      inner: g2 => { g2.strokeStyle = K.rgba(INK, .25); g2.lineWidth = lw * .5; for (let i = -3; i <= 3; i++) { g2.beginPath(); g2.moveTo(i * 90, -560); g2.lineTo(i * 140, -300); g2.stroke(); } } });
+    if (h === 'coif') { K.line(g, [[-330, 300], [-150, 470], [0, 520]], lw * .8, '#d8ccb4', 1); K.line(g, [[330, 300], [150, 470], [0, 520]], lw * .8, '#d8ccb4', 1); }
+  } else if (h === 'physcap') {
+    K.shape(g, [[-390, 260], [-410, -230], [-250, -540], [fx * .4, -600], [250, -540], [410, -230], [390, 260], [330, 250], [345, -170], [220, -400], [fx * .4, -440], [-220, -400], [-345, -170], [-330, 250]].map(([x, y]) => [x + fx * .3, y]), { fill: '#1d1a20', lw, tension: .4 });
+    K.shape(g, [[-360, -470], [-340, -700], [fx * .4, -770], [340, -700], [360, -470], [fx * .4, -520]].map(([x, y]) => [x + fx * .3, y]), { fill: '#25212a', lw, tension: .45 });
+  } else if (h === 'straw') {
+    K.shape(g, [[-620, -330], [620, -330], [380, -420], [300, -620], [-300, -620], [-380, -420]].map(([x, y]) => [x + fx * .5, y]), { fill: '#cfae63', lw, tension: .4 });
+    K.line(g, [[-360, -430 ], [360, -430]].map(([x, y]) => [x + fx * .5, y]), lw * 1.8, '#8a5a2b', 1, false);
+  }
+}
+
 // ---------------------------------------------------------------- sweat, tears, skull
 // d: {x, y, r, trail (length above the drop), a}
 function drop(g, d, lw) {
@@ -270,25 +317,71 @@ function tear(g, e, fx, lw) {
   for (const side of [-1, 1]) { const x = side * 150 + fx + side * 40, y = 0 + e.tear * 260; if (e.tear > .02) drop(g, { x, y, r: 15, trail: e.tear * 240 }, lw); }
 }
 function skull(g, D, e, lw) {
-  const bone = '#efe3c8', boneSh = '#c9b590', dark = '#1a0f0c';
-  // cranium + cheekbones + upper jaw, filling the face outline
-  const S = [[0, -520], [250, -480], [360, -300], [372, -80], [340, 60], [300, 150], [250, 230], [170, 270], [0, 280], [-170, 270], [-250, 230], [-300, 150], [-340, 60], [-372, -80], [-360, -300], [-250, -480]];
-  K.shape(g, S, { fill: bone, lw, tension: .5, inner: g2 => { soft(g2, 200, 0, 300, 450, boneSh, .55); soft(g2, -120, -300, 200, 140, '#fffaf0', .4); } });
-  // mandible
-  K.shape(g, [[-260, 230], [-230, 400], [-110, 490], [0, 505], [110, 490], [230, 400], [260, 230], [180, 300], [0, 330], [-180, 300]], { fill: bone, lw, tension: .45, inner: g2 => soft(g2, 140, 400, 200, 120, boneSh, .5) });
-  // sockets
-  for (const side of [-1, 1]) {
-    K.shape(g, [[side * 60, -60], [side * 110, -125], [side * 220, -120], [side * 268, -40], [side * 230, 40], [side * 130, 52], [side * 70, 10]], { fill: dark, lw, tension: .5 });
-    K.ellipse(g, side * 165 + e.gaze[0] * 20, -30, 10, 10, { fill: 'rgba(255,220,180,.5)', lw: 0 });
-    K.line(g, [[side * 260, 110], [side * 330, 70]], lw * .6, INK, .5);
+  // an anatomical skull in the studio's ink: cranium with temporal hollows, brow ridge, deep orbits, nasal aperture,
+  // zygomatic arches, maxilla with individual teeth, a hinged mandible (e.jaw 0..1 opens it)
+  const bone = '#efe3c8', boneSh = '#c4ad86', boneDk = '#8a7350', dark = '#160c0a';
+  const jaw = e.jaw || 0;
+  const S = [[0, -525], [245, -485], [352, -320], [372, -110], [352, 10], [332, 80], [300, 150], [262, 222], [182, 258], [0, 268], [-182, 258], [-262, 222], [-300, 150], [-332, 80], [-352, 10], [-372, -110], [-352, -320], [-245, -485]];
+  K.shape(g, S, { fill: bone, lw, tension: .5, inner: g2 => {
+    soft(g2, 230, -40, 260, 420, boneSh, .6); soft(g2, -130, -330, 230, 160, '#fffaf0', .5);
+    for (const sd of [-1, 1]) { soft(g2, sd * 320, -150, 70, 170, boneDk, .45); soft(g2, sd * 230, 150, 90, 60, boneDk, .4); }   // temporal fossae, under the cheekbones
+    g2.strokeStyle = K.rgba(INK, .35); g2.lineWidth = lw * .45;
+    for (const sd of [-1, 1]) { g2.beginPath(); g2.moveTo(sd * 300, -330); g2.quadraticCurveTo(sd * 360, -120, sd * 300, 40); g2.stroke(); }  // temporal lines
+    g2.beginPath(); g2.moveTo(-40, -520); g2.quadraticCurveTo(-60, -430, -30, -360); g2.stroke();                                          // coronal suture hint
+  } });
+  // mandible (hinged at the temporomandibular joint)
+  g.save(); g.translate(0, 120); g.rotate(-jaw * .1); g.translate(0, jaw * 120 - 120);
+  K.shape(g, [[-292, 140], [-262, 330], [-150, 470], [0, 505], [150, 470], [262, 330], [292, 140], [250, 150], [210, 300], [120, 360], [0, 372], [-120, 360], [-210, 300], [-250, 150]], { fill: bone, lw, tension: .45, inner: g2 => { soft(g2, 150, 400, 220, 120, boneSh, .6); soft(g2, -60, 470, 80, 30, '#fffaf0', .5); } });
+  // lower teeth
+  K.shape(g, [[-140, 268], [140, 268], [128, 318], [-128, 318]], { fill: '#f3ead6', lw: lw * .7, tension: .3, inner: g2 => { g2.strokeStyle = K.rgba(INK, .65); g2.lineWidth = lw * .45; for (let i = -5; i <= 5; i++) { g2.beginPath(); g2.moveTo(i * 24, 268); g2.lineTo(i * 23, 318); g2.stroke(); } } });
+  g.restore();
+  // mouth darkness between the jaws when open
+  if (jaw > .05) K.ellipse(g, 0, 300 + jaw * 60, 150, 20 + jaw * 60, { fill: dark, lw: 0 });
+  // upper teeth
+  K.shape(g, [[-152, 232], [152, 232], [142, 296], [-142, 296]], { fill: '#f6eedd', lw: lw * .7, tension: .3, inner: g2 => { g2.strokeStyle = K.rgba(INK, .65); g2.lineWidth = lw * .45; for (let i = -5; i <= 5; i++) { g2.beginPath(); g2.moveTo(i * 26, 232); g2.lineTo(i * 25, 296); g2.stroke(); } soft(g2, 0, 290, 140, 14, boneDk, .5); } });
+  // cheekbones / zygomatic arches
+  for (const sd of [-1, 1]) K.shape(g, [[sd * 120, 70], [sd * 250, 50], [sd * 340, 0], [sd * 352, 50], [sd * 270, 110], [sd * 150, 130]], { fill: bone, lw: lw * .7, tension: .5, inner: g2 => soft(g2, sd * 250, 110, 90, 30, boneSh, .6) });
+  // orbits: deep, shaded, with the brow ridge above
+  for (const sd of [-1, 1]) {
+    K.shape(g, [[sd * 52, -50], [sd * 92, -132], [sd * 230, -140], [sd * 290, -50], [sd * 252, 52], [sd * 140, 70], [sd * 70, 20]], { fill: dark, lw, tension: .5, inner: g2 => { const gr = g2.createRadialGradient(sd * 170, -30, 10, sd * 170, -30, 140); gr.addColorStop(0, '#000'); gr.addColorStop(1, '#3a2418'); g2.fillStyle = gr; g2.fillRect(sd * 170 - 160, -180, 320, 280); } });
+    K.line(g, [[sd * 60, -150], [sd * 170, -175], [sd * 300, -130]], lw * 1.1, INK, .7);
+    if (e.ember !== false) { K.ellipse(g, sd * 170 + (e.gaze ? e.gaze[0] * 18 : 0), -30, 12, 12, { fill: 'rgba(255,190,120,.85)', lw: 0 }); K.glow(g, sd * 170, -30, 60, '#ff9a50', .5); }
   }
-  // nasal cavity
-  K.shape(g, [[0, 60], [42, 140], [26, 190], [0, 175], [-26, 190], [-42, 140]], { fill: dark, lw: lw * .8, tension: .4 });
-  // teeth
-  K.shape(g, [[-150, 250], [150, 250], [140, 330], [-140, 330]], { fill: '#f6eedd', lw: lw * .8, tension: .3, inner: g2 => { g2.strokeStyle = K.rgba(INK, .6); g2.lineWidth = 4; for (let i = -5; i <= 5; i++) { g2.beginPath(); g2.moveTo(i * 26, 250); g2.lineTo(i * 26, 330); g2.stroke(); } g2.beginPath(); g2.moveTo(-150, 292); g2.lineTo(150, 292); g2.stroke(); } });
-  // cracks
-  K.line(g, [[90, -500], [60, -420], [100, -350], [70, -300]], lw * .5, INK, .5);
-  K.line(g, [[-300, -330], [-250, -300], [-270, -250]], lw * .5, INK, .45);
+  // nasal aperture
+  K.shape(g, [[0, 60], [48, 150], [34, 205], [0, 186], [-34, 205], [-48, 150]], { fill: dark, lw: lw * .8, tension: .4 });
+  K.line(g, [[0, 70], [0, 180]], lw * .5, '#3a2418', .8);
+  // hairline cracks
+  K.line(g, [[95, -505], [62, -425], [102, -352], [72, -298], [90, -250]], lw * .5, INK, .55);
+  K.line(g, [[-300, -330], [-252, -300], [-272, -250], [-240, -210]], lw * .5, INK, .5);
+}
+// burn-away reveal: the skull shows through a noisy, growing hole in the flesh with an ember edge.
+// rv: {x, y, r, t}  (portrait units)
+function revealPath(g, rv) {
+  g.beginPath();
+  const n = 72;
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * TAU;
+    const rr = rv.r * (1 + .28 * noise(Math.cos(a) * 2.3 + rv.t * 1.7 + 11) + .16 * noise(Math.sin(a) * 5.1 - rv.t * 2.3 + 3) + .06 * Math.sin(a * 9 + rv.t * 6));
+    const x = rv.x + Math.cos(a) * rr, y = rv.y + Math.sin(a) * rr * 1.08;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.closePath();
+}
+function reveal(g, D, e, lw, F) {
+  const rv = e.reveal; if (!rv || rv.r <= 1) return;
+  g.save();
+  g.beginPath(); K.smooth(g, F, true, .5); g.clip();
+  revealPath(g, rv); g.save(); g.clip();
+  g.fillStyle = '#120806'; g.fillRect(-700, -800, 1400, 1600);
+  skull(g, D, e, lw);
+  // cold light inside the hole
+  const gr = g.createRadialGradient(rv.x, rv.y, 0, rv.x, rv.y, rv.r * 1.3); gr.addColorStop(0, 'rgba(150,190,255,.0)'); gr.addColorStop(1, 'rgba(120,150,220,.28)'); g.fillStyle = gr; g.fillRect(-600, -700, 1200, 1400);
+  g.restore();
+  // charred, glowing edge
+  revealPath(g, rv); g.lineWidth = lw * 5; g.strokeStyle = 'rgba(40,12,4,.75)'; g.stroke();
+  revealPath(g, rv); g.lineWidth = lw * 2.2; g.strokeStyle = 'rgba(255,140,50,.9)'; g.stroke();
+  revealPath(g, { ...rv, r: rv.r * 1.04 }); g.lineWidth = lw * 1.0; g.strokeStyle = 'rgba(255,230,160,.8)'; g.stroke();
+  g.restore();
 }
 
 
@@ -298,7 +391,7 @@ function handCU(g, x, y, s, rot, o = {}) {
   const skin = K.cmix(o.skin || '#e9bb93', '#b7c3cf', (o.pale || 0) * .45), sh = o.skinSh || '#c78b68';
   const curl = o.curl || [.15, .1, .12, .18, .25], spread = o.spread ?? .1;
   const lw = (o.lw ?? 6) / s;
-  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); if (o.mirror) g.scale(-1, 1);
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); if (o.mirror) g.scale(-1, 1); if (o.sx) g.scale(o.sx, 1);
   // back-of-hand view. Curl foreshortens a finger toward the viewer (it gets shorter, knuckles show)
   const F = [[-45, 104, 31], [-14, 116, 32], [17, 108, 30], [45, 86, 26]];
   const drawFinger = (bx, by, L, wd, c, ang, thumb) => {

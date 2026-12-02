@@ -40,7 +40,9 @@ function plate(g, t, o = {}) {
   g.save(); g.strokeStyle = 'rgba(70,40,25,.35)'; g.lineWidth = 6;
   for (let i = 0; i < 6; i++) for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(HX, HY - 260 + i * 95, 330 - i * 8, 130, 0, sd > 0 ? -Math.PI * .45 : Math.PI * .55, sd > 0 ? Math.PI * .45 : Math.PI * 1.45); g.stroke(); }
   g.fillStyle = 'rgba(70,40,25,.18)'; g.fillRect(HX - 24, HY - 360, 48, 600); g.restore();
-  heart(g, HX, HY, 1 + .1 * beatEnv(t), t, o);
+  heart(g, HX, HY, 1, t, o);
+  // foreground ribs, out of focus, drifting (depth)
+  PO.blurred(g, 7, g2 => { g2.strokeStyle = 'rgba(236,220,190,.7)'; g2.lineWidth = 30; g2.lineCap = 'round'; const dx = 30 * Math.sin(t * .6); for (let i = 0; i < 4; i++) for (const sd of [-1, 1]) { g2.beginPath(); g2.arc(HX + dx + sd * 80, HY - 420 + i * 230, 560, sd < 0 ? Math.PI * .78 : Math.PI * .02, sd < 0 ? Math.PI * .98 : Math.PI * .22); g2.stroke(); } });
   // labels
   const lab = (x, y, tx, sub, lx, ly) => { K.line(g, [[lx, ly], [x - 10, y - 12]], 2.5, 'rgba(90,42,26,.7)', 1, false); g.fillStyle = '#4a2214'; g.font = 'italic 60px "IM FELL English"'; g.fillText(tx, x, y); g.font = 'italic 44px "IM FELL English"'; g.fillStyle = 'rgba(150,50,40,.95)'; g.fillText(sub, x, y + 48); };
   lab(700, 440, 'Arteries', 'pounding', 600, 500); lab(700, 1110, 'Heart', o.sub || 'racing', 610, 1000);
@@ -48,20 +50,37 @@ function plate(g, t, o = {}) {
   pulseLine(g, t, o);
 }
 function heart(g, x, y, s, t, o = {}) {
+  // contraction: atria squeeze just before the beat, ventricles squeeze + twist on it
+  const v = o.still ? 0 : beatEnv(t), a = o.still ? 0 : beatEnv(t + .09);
   g.save(); g.translate(x, y); g.scale(s, s);
   const lw = 6 / s;
-  // great vessels behind
-  K.shape(g, [[-20, -150], [-10, -300], [40, -360], [130, -360], [190, -300], [175, -275], [125, -320], [70, -315], [40, -260], [50, -150]], { fill: '#c8433a', lw, tension: .45 });   // aorta arch
-  K.shape(g, [[-120, -140], [-130, -330], [-80, -335], [-70, -140]], { fill: '#4a6aa0', lw, tension: .3 });                                                           // vena cava
-  K.shape(g, [[40, -120], [120, -250], [200, -240], [210, -210], [140, -200], [90, -110]], { fill: '#6e86b8', lw, tension: .4 });                                    // pulmonary artery
-  // the heart
+  // glow behind, pulsing with the beat
+  K.glow(g, 0, 60, 520 + 120 * v, '#ff3a20', .25 + .45 * v, 'source-over');
+  // great vessels (behind), with blood racing through them
+  const flow = (P, col, speed, n) => { for (let k = 0; k < n; k++) { const u = ((t * speed + k / n) % 1 + 1) % 1; const seg = u * (P.length - 1), i0 = Math.floor(seg), f = seg - i0; const p0 = P[i0], p1 = P[Math.min(P.length - 1, i0 + 1)]; K.ellipse(g, lerp(p0[0], p1[0], f), lerp(p0[1], p1[1], f), 9, 9, { fill: col, lw: 0, alpha: .7 }); } };
+  const aorta = [[10, -140], [-10, -290], [40, -350], [130, -355], [190, -300], [185, -200]];
+  K.shape(g, [[-20, -150], [-10, -300], [40, -362], [130, -362], [195, -300], [178, -272], [125, -322], [70, -318], [40, -262], [50, -150]], { fill: '#c8433a', lw, tension: .45, inner: g2 => { PT.soft(g2, 80, -330, 120, 30, '#ffd0c0', .45); } });
+  K.shape(g, [[-120, -140], [-130, -330], [-80, -336], [-70, -140]], { fill: '#4a6aa0', lw, tension: .3, inner: g2 => PT.soft(g2, -110, -250, 14, 80, '#c0d0ff', .4) });
+  K.shape(g, [[40, -120], [120, -250], [200, -240], [210, -210], [140, -200], [90, -110]], { fill: '#6e86b8', lw, tension: .4 });
+  const sp = t > b(13) && t < b(13, 12) ? 2.6 : 1.1;
+  flow(aorta, '#ff9a8a', sp, 6); flow([[-100, -330], [-100, -150]], '#a8c0ff', sp * .8, 4);
+  // atria (top lobes)
+  for (const sd of [-1, 1]) { g.save(); g.translate(sd * 120, -130); g.scale(1 - .22 * a, 1 - .22 * a);
+    K.shape(g, [[-80, 20], [-60, -60], [0, -85], [60, -60], [80, 20], [0, 50]], { fill: sd < 0 ? '#9a3a4a' : '#a8443a', lw, tension: .5, inner: g2 => PT.soft(g2, -20, -40, 50, 30, '#ffd8c8', .35) }); g.restore(); }
+  // ventricles: squeeze + twist
+  g.save(); g.rotate(-.06 * v); g.scale(1 - .1 * v, 1 - .07 * v);
   const P = [[-160, -120], [-60, -170], [60, -175], [170, -110], [215, 20], [170, 170], [60, 300], [10, 350], [-60, 300], [-170, 160], [-215, 10]];
   K.shape(g, P, { fill: o.col || '#b8352c', lw, tension: .5, inner: g2 => {
-    PT.soft(g2, 70, 60, 200, 260, '#6a1010', .55); PT.soft(g2, -90, -60, 110, 90, '#ffd8c8', .4);
-    g2.strokeStyle = 'rgba(80,10,10,.6)'; g2.lineWidth = 5; g2.beginPath(); g2.moveTo(-20, -160); g2.bezierCurveTo(30, -20, -10, 150, 20, 330); g2.stroke();   // interventricular groove
-    g2.strokeStyle = 'rgba(230,200,120,.5)'; g2.lineWidth = 7; g2.beginPath(); g2.moveTo(-180, -40); g2.bezierCurveTo(-60, -10, 80, -50, 200, -10); g2.stroke();
-    g2.strokeStyle = 'rgba(232,192,112,.85)'; g2.lineWidth = 5; const br = (x0, y0, a, L, d) => { if (d > 3) return; const x1 = x0 + Math.sin(a) * L, y1 = y0 + Math.cos(a) * L; g2.lineWidth = 6 - d * 1.4; g2.beginPath(); g2.moveTo(x0, y0); g2.quadraticCurveTo((x0 + x1) / 2 + 12, (y0 + y1) / 2, x1, y1); g2.stroke(); br(x1, y1, a - .45, L * .7, d + 1); br(x1, y1, a + .4, L * .65, d + 1); }; br(-120, -40, .25, 110, 0); br(110, -20, -.2, 100, 0);
+    // form: deep shadow side, rim light, a wet specular highlight
+    PT.soft(g2, 110, 90, 220, 300, '#4a0808', .7); PT.soft(g2, -120, -40, 120, 100, '#ffd8c8', .45 + .2 * v);
+    g2.strokeStyle = 'rgba(255,220,200,.6)'; g2.lineWidth = 9; g2.beginPath(); g2.moveTo(-200, -20); g2.quadraticCurveTo(-190, 150, -70, 290); g2.stroke();
+    K.ellipse(g2, -110, -90, 34, 18, { fill: 'rgba(255,255,255,.55)', lw: 0 }, -.5);
+    g2.strokeStyle = 'rgba(80,10,10,.6)'; g2.lineWidth = 6; g2.beginPath(); g2.moveTo(-20, -160); g2.bezierCurveTo(30 + 20 * v, -20, -10, 150, 20, 330); g2.stroke();
+    g2.strokeStyle = 'rgba(232,192,112,.85)';
+    const br = (x0, y0, an, L, dd) => { if (dd > 3) return; const x1 = x0 + Math.sin(an) * L, y1 = y0 + Math.cos(an) * L; g2.lineWidth = 6 - dd * 1.4; g2.beginPath(); g2.moveTo(x0, y0); g2.quadraticCurveTo((x0 + x1) / 2 + 12, (y0 + y1) / 2, x1, y1); g2.stroke(); br(x1, y1, an - .45, L * .7, dd + 1); br(x1, y1, an + .4, L * .65, dd + 1); };
+    br(-120, -40, .25, 110, 0); br(110, -20, -.2, 100, 0);
   } });
+  g.restore();
   g.restore();
 }
 function pulseLine(g, t, o) {

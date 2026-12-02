@@ -51,6 +51,14 @@ function personItem(p, t, o) {
       if (k === 3) P.arms = { ...P.arms, l: { hand: [10, 100, 30] } };                                // hand to chest
       return P;
     };
+  } else if (o.dance && (p.kind === 'chat' || p.kind === 'buyer') && p.i % 2 === 0) {
+    // dancers: the studio's knees-out squat dance or a jig, locked to the beat, each with its own lag
+    const jig = p.i % 4 === 0;
+    poseFn = tt => {
+      const bt = (tt - p.ph * .05) / BEAT, ph = ((bt % 1) + 1) % 1, n = Math.floor(bt);
+      const D = jig ? R.jig(ph, n, { B: p.ch.B, amt: .8, handsUp: p.r > .6 }) : R.squatDance(ph, n, { B: p.ch.B, amt: .75 });
+      return R.merge(D, { yaw: p.yaw0 * .6 + .25 * Math.sin(bt * Math.PI / 2), face: { eyes: 'open', mouth: p.r < .5 ? 'laugh' : 'smile' }, hands: { l: 'open', r: 'open' } });
+    };
   } else {
     // standing townsfolk: chat, gesture on claps, glance around, buyers lean to stalls
     poseFn = tt => {

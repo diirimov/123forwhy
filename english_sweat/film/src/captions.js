@@ -56,8 +56,8 @@ function narration(g, t, o) {
   const size = o.size || 60;
   o.groups.forEach((grp, gi) => {
     const ta = o.words[grp[0]].t - .12, tb = gi + 1 < o.groups.length ? o.words[o.groups[gi + 1][0]].t - .12 : o.t1;
-    if (t < ta || t > tb + .2) return;
-    const out = gi + 1 < o.groups.length ? clamp((t - tb) / .08) : clamp((t - tb) / .3);
+    if (t < ta || t > tb + (gi + 1 < o.groups.length ? 0 : .3)) return;
+    const out = gi + 1 < o.groups.length ? clamp((t - (tb - .09)) / .08) : clamp((t - tb) / .3);
     const inn = clamp((t - ta) / .15);
     g.save(); g.font = `800 ${size}px Inter`; g.textAlign = 'left';
     const lines = wrap(g, grp.map(i => ({ text: o.words[i].w, i })), o.maxW || 840);

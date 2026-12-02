@@ -11,7 +11,8 @@ const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const tzz = J => R.proj(J, J.chest)[2];
 
 // ---------------------------------------------------------------- character presets
-function makeChar(o) {
+function makeChar(o) { const ch = makeChar0(o); ch.D = identity(ch, o); return ch; }
+function makeChar0(o) {
   const body = o.body || 'adult';
   const B = { ...R.BODY[body], ...(o.dims || {}) };
   return {
@@ -25,8 +26,24 @@ function makeChar(o) {
     hat: o.hat || 'coif', hatCol: o.hatCol || PAL.coif, hatCol2: o.hatCol2 || PAL.red, hair: o.hair || 'none', hairCol: o.hairCol || '#6b3f22',
     brow: o.brow || o.hairCol || '#5a3420', eyeR: o.eyeR ?? 1, faceW: o.faceW ?? 1, chin: o.chin ?? 1, nose: o.nose || 'button',
     blush: o.blush ?? .35, beard: o.beard || null, hem: o.hem, cape: o.cape || null, capeLen: o.capeLen, seed: o.seed || 1,
-    iris: o.iris || '#5a3a24', capeCol: o.capeCol || '#2a2226', capeLin: o.capeLin || '#7a5a3a', fur: o.fur || null, feather: o.feather || null, jewel: o.jewel || null, sweat: 0, sleevePuff: o.sleevePuff || 0,
+    iris: o.iris || '#5a3a24', cuffCol: o.cuffCol, D: null, capeCol: o.capeCol || '#2a2226', capeLin: o.capeLin || '#7a5a3a', fur: o.fur || null, feather: o.feather || null, jewel: o.jewel || null, sweat: 0, sleevePuff: o.sleevePuff || 0,
   };
+}
+
+// portrait identity for the head renderer
+function identity(ch, o) {
+  const PT = require('./portrait');
+  if (o.D) return o.D;
+  const base = o.portrait ? PT.ID[o.portrait] : null;
+  const female = ch.body === 'woman' || ch.outfit === 'dress';
+  const hs = ch.hat === 'gable' ? 'gable' : ({ bob: 'bob', short: 'short', bald: 'bald', long: 'bob', bowl: 'bob', braids: 'none', piper: 'bob', none: 'none' })[ch.hair] || 'none';
+  const r = C.rng(ch.seed * 31 + 7);
+  const D = { skin: ch.skin, skinSh: ch.skinSh || K.shade(ch.skin, -.18), lip: K.cmix(ch.skin, '#a04a40', .45), iris: ch.iris, brow: ch.brow, hair: ch.hairCol, hairHi: K.shade(ch.hairCol, .3),
+    hairStyle: hs, hat: ['flatcap', 'coif', 'hood', 'physcap', 'straw', 'gable'].includes(ch.hat) ? ch.hat : null, hatCol: ch.hatCol, feather: ch.feather, jewel: ch.jewel,
+    beard: ch.beard, beardStyle: o.beardStyle || 'short', jawW: female ? 236 + r() * 14 : 255 + r() * 30, chin: female ? .85 : .95 + r() * .15, nose: .85 + r() * .3, noseW: .85 + r() * .3,
+    browW: female ? .8 : 1 + r() * .15, stubble: 0, age: o.age || 0, female };
+  if (base) Object.assign(D, base, { hat: D.hat, hatCol: D.hatCol, feather: D.feather, jewel: D.jewel, hairStyle: ch.hat === 'gable' ? 'gable' : base.hairStyle });
+  return D;
 }
 
 // ---------------------------------------------------------------- main draw
@@ -515,4 +532,5 @@ function drawCloak(g, ch, J, JA, JB, o, lw, pr, F) {
   }
 }
 
-module.exports = { makeChar, drawPerson, drawHand, wrap };
+const drawPersonV1 = drawPerson;
+module.exports = { makeChar, drawPerson: (...a) => require('./body').drawPerson(...a), drawPersonV1, drawHand, wrap };
