@@ -16,11 +16,11 @@ const HK = require('./a_hook');
 const { barT: b, clamp, lerp, ease, tween, W, H, TAU, noise, hash, BEAT, BAR, S16, EV, HIT, lastEvent } = C;
 
 const YEARS = [
-  { y: '1485', t: b(30), place: 'Bosworth · London', note: 'arrives with the new Tudor king' },
-  { y: '1508', t: b(30, 8), place: 'London', note: 'returns' },
-  { y: '1517', t: b(31), place: 'Oxford · Cambridge', note: 'the scholars fall' },
-  { y: '1528', t: b(31, 8), place: 'London · the Court', note: 'the King flees from house to house' },
-  { y: '1551', t: b(32), place: 'Shrewsbury', note: 'the last great outbreak' },
+  { y: '1485', t: b(30), place: 'Bosworth · London', note: 'arrives with the new Tudor king', big: 'The first outbreak' },
+  { y: '1508', t: b(30, 8), place: 'London', note: 'returns', big: 'It strikes London again' },
+  { y: '1517', t: b(31), place: 'Oxford · Cambridge', note: 'the scholars fall', big: 'Oxford and Cambridge fall sick' },
+  { y: '1528', t: b(31, 8), place: 'London · the Court', note: 'the King flees from house to house', big: 'The King flees London' },
+  { y: '1551', t: b(32), place: 'Shrewsbury', note: 'the last great outbreak', big: 'The last outbreak' },
 ];
 const ENG = [[.55, 0], [.62, .1], [.68, .22], [.78, .38], [.82, .5], [.98, .52], [.95, .62], [.9, .72], [1, .78], [.95, .82], [.75, .86], [.6, .87], [.45, .88], [.3, .9], [.05, .98], [.15, .86], [.38, .74], [.25, .72], [.05, .66], [.2, .55], [.15, .42], [.38, .42], [.38, .33], [.32, .2], [.38, .08]];
 const PLACES = { London: [.84, .74], Oxford: [.64, .68], Cambridge: [.8, .6], Shrewsbury: [.42, .56], Bosworth: [.63, .55] };
@@ -83,23 +83,27 @@ function timelineScene(g, t) {
   parchment(g);
   let k = 0; YEARS.forEach((Y, i) => { if (t >= Y.t - HIT) k = i; });
   const Y = YEARS[k], a = t - Y.t;
-  // the ribbon of years
-  K.line(g, [[110, 470], [970, 470]], 5, '#5a3a20', 1, false);
-  YEARS.forEach((YY, i) => { const x = 140 + i * 200, on = t >= YY.t - HIT; K.ellipse(g, x, 470, on ? 16 : 10, on ? 16 : 10, { fill: on ? '#9a2a20' : '#d8c4a0', lw: 4, ink: '#5a3a20' }); g.fillStyle = on ? '#5a2a1a' : 'rgba(90,58,32,.5)'; g.font = '700 34px Cinzel'; g.textAlign = 'center'; g.fillText(YY.y, x, 530); });
+  const inn = ease.o3(clamp(a / .16));
+  // header: which outbreak this is
+  g.save(); g.globalAlpha = clamp(a / .08);
+  K.outlinedText(g, `OUTBREAK ${k + 1} OF 5`, W / 2, 140, { font: '700 58px Cinzel', fill: '#5a2a1a', lw: 2, ink: '#2a140a', base: 'middle' });
+  g.restore();
   // the big stamped year
-  const sl = ease.o3(clamp(a / .14)), sc = lerp(1.7, 1, sl);
+  const sc = lerp(1.6, 1, inn);
   g.save(); g.translate(W / 2, 330); g.scale(sc, sc); g.globalAlpha = clamp(a / .06);
-  K.outlinedText(g, Y.y, 0, 0, { font: '700 200px Cinzel', fill: '#7a1f18', lw: 14, ink: '#2a140a', shadow: 6, base: 'middle' });
+  K.outlinedText(g, Y.y, 0, 0, { font: '700 230px Cinzel', fill: '#7a1f18', lw: 14, ink: '#2a140a', shadow: 6, base: 'middle' });
   g.restore();
-  // ink splats on the stamp
-  if (a < .5) for (let i = 0; i < 8; i++) { const ang = hash(i * 7 + k) * TAU, d = 170 + a * 500 * hash(i * 3 + k); K.ellipse(g, W / 2 + Math.cos(ang) * d, 330 + Math.sin(ang) * d * .5, 9 * (1 - a * 2), 9 * (1 - a * 2), { fill: '#7a1f18', lw: 0 }); }
-  vignette(g, k, t, W / 2, 920, 900, 700);
-  const lab = clamp((t - (b(30) + .35)) / .2) * (1 - clamp((t - (b(32) + .02)) / .18));       // labels give way to the captions
-  g.save(); g.globalAlpha = lab;
-  g.fillStyle = '#3a2414'; g.textAlign = 'center'; g.font = '700 44px Cinzel'; g.fillText(Y.place, W / 2, 1345);
-  g.font = 'italic 40px "IM FELL English"'; g.fillStyle = '#6a3a20'; g.fillText(Y.note, W / 2, 1395);
+  if (a < .5) for (let i = 0; i < 8; i++) { const ang = hash(i * 7 + k) * TAU, d = 190 + a * 500 * hash(i * 3 + k); K.ellipse(g, W / 2 + Math.cos(ang) * d, 330 + Math.sin(ang) * d * .5, 9 * (1 - a * 2), 9 * (1 - a * 2), { fill: '#7a1f18', lw: 0 }); }
+  // the scene: slides in from the right on each new outbreak
+  g.save(); g.translate(lerp(260, 0, inn) * (k > 0 ? 1 : 0), 0); g.globalAlpha = k > 0 ? clamp(a / .1) : 1;
+  vignette(g, k, t, W / 2, 1000, 960, 880);
   g.restore();
-  map(g, 760, 1470, 260, 360, t);
+  // one big, readable line
+  g.save(); g.globalAlpha = clamp((a - .05) / .1); g.translate(0, lerp(30, 0, inn));
+  K.outlinedText(g, Y.big, W / 2, 1560, { font: '800 66px Inter', fill: '#fff4e0', lw: 7, ink: '#2a140a', base: 'middle' });
+  g.restore();
+  // five big beads: the outbreaks so far
+  YEARS.forEach((YY, i) => { const x = 220 + i * 160, on = i <= k; K.ellipse(g, x, 1730, on ? 30 : 20, on ? 30 : 20, { fill: on ? '#9a2a20' : '#d8c4a0', lw: 5, ink: '#5a3a20' }); });
 }
 const s33 = { id: 'timeline', t0: b(30),
   draw(g, t, lt) { timelineScene(g, t); },

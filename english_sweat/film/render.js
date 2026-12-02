@@ -55,7 +55,7 @@ async function range(f0, f1, out) {
     fs.writeFileSync(path.join(dir, 'list.txt'), parts.map(p => `file '${p}'`).join('\n'));
     const silent = path.join(dir, 'silent.mp4');
     spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'), '-c', 'copy', silent], { stdio: 'inherit' });
-    const final = path.join(__dirname, 'THE_ENGLISH_SWEAT_V2_FINAL_1080P60.mp4');
+    const final = path.join(__dirname, 'THE_ENGLISH_SWEAT_V3_FINAL_1080P60.mp4');
     // delivery encode: high-quality H.264 (grain-friendly), capped so the file stays under GitHub's 100 MB limit
     spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-i', path.join(__dirname, 'audio/FILM_MIX.wav'),
       '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '10.5M', '-bufsize', '21M', '-tune', 'grain',

@@ -23,7 +23,7 @@ const CAPS = [
   { text: 'Doctors feared letting patients fall asleep.', t0: b(20) + .12, t1: b(22) - .25, hl: ['asleep'] },
   { text: 'Healthy at sunrise.', t0: b(23) + .14, t1: b(24, 14), hl: ['sunrise'] },
   { text: 'Dead before sunset.', t0: b(25) + .12, t1: b(26, 8) - .05, hl: ['Dead'] },
-  { text: 'Not even royalty was safe.', t0: b(29) + .12, t1: b(30) + .3, hl: ['royalty'] },
+  { text: 'Not even royalty was safe.', t0: b(29) + .12, t1: b(30) - .32, hl: ['royalty'] },
   { text: 'Then, mysteriously, it vanished.', t0: b(32) + .12, t1: b(33, 5), hl: ['vanished'] },
   { text: 'Its exact cause remains unknown.', t0: b(33, 6), t1: b(34, 8) - .1, hl: ['unknown'] },
 ];

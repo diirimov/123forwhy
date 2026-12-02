@@ -1,5 +1,15 @@
 # THE ENGLISH SWEAT: animated short
 
+**V3 (`THE_ENGLISH_SWEAT_V3_FINAL_1080P60.mp4`)**: fixes from the V2 review.
+
+- Women's gable hoods in profile and from behind are drawn as a full hood (lappets, gold border, veil), not an empty outline.
+- The fever scene's hands: one hand at the collar, the other wiping the brow.
+- "Their bodies grew weaker": a clear group of sick townsfolk (one collapses, one slumps by a barrel, one wipes his brow, one fans herself), then Thomas, seen over Anne's shoulder.
+- The physicians' patient lies on a bed (frame, headboard, mattress, bolster) instead of floating; the pestle flying between the arguing scholars is gone.
+- The bells: a proper bell profile on a headstock and wheel, with a lagging clapper.
+- The court: Henry VIII sweats and mops his brow on the throne, a courtier collapses at his feet, the King leaps up and recoils with a handkerchief to his mouth, and the courtiers shrink back.
+- The timeline: each outbreak gets a full screen with "OUTBREAK n OF 5", a large year, a large scene and one large line ("The King flees London"), plus five progress beads. The small labels and the map are gone.
+
 **V2 (`THE_ENGLISH_SWEAT_V2_FINAL_1080P60.mp4`)**: a quality overhaul on the same story, soundtrack, narration and ending.
 
 - **New character renderer (`src/body.js`, `src/head.js`).** Organic tapered limbs with thigh and calf mass, knees and elbows. Tudor costume cut: puffed and slashed doublet sleeves, shirt frills, pleated bases, open gowns with fur facings, and women's bodices with partlets and long skirts that swing with follow-through. Every hand is the detailed close-up hand, scaled. Heads come from the portrait engine, so faces match the close-ups, with drawn front, 3/4, profile and back views, automatic blinks and eye saccades. Acting channels drive whole-body trembling, rapid breathing and buckling knees.
@@ -11,7 +21,7 @@
 
 | | |
 |---|---|
-| `THE_ENGLISH_SWEAT_FINAL_1080P60.mp4` | the film: 1080×1920 (9:16), 60 fps, H.264 High, AAC 320 kbps, 64.0 s (3,840 frames), English |
+| `THE_ENGLISH_SWEAT_V3_FINAL_1080P60.mp4` | the film (latest): 1080×1920 (9:16), 60 fps, H.264 High, AAC 320 kbps, 64.0 s (3,840 frames), English |
 | `audio/THE_ENGLISH_SWEAT_FINAL.wav` | the approved soundtrack, unchanged (sha1 `a3e8d40a…`, identical to `../THE_ENGLISH_SWEAT_FINAL.wav`) |
 | `audio/FILM_MIX.wav` | soundtrack + opening narration (see Audio) |
 | `BEAT_MAP.md`, `data/beatmap.json` | beat map measured from the waveform: grid, events, sections, stops, cues, 60 fps band envelopes |

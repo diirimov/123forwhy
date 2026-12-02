@@ -67,7 +67,7 @@ function profile(g, D, x, y, s, fd, e, lw) {
   // back hair / headwear behind
   if (D.hairStyle === 'bob') K.shape(g, [[-390, 300], [-410, 0], [-360, -340], [-180, -545], [60, -580], [260, -490], [330, -330], [300, -260], [150, -330], [-20, -300], [-120, -180], [-150, 200], [-220, 330]], { fill: K.shade(D.hair, -.12), lw, tension: .4 });
   if (D.hat === 'hood' || D.hat === 'coif' || D.hat === 'physcap') K.shape(g, [[-420, 420], [-440, -120], [-330, -500], [-60, -640], [230, -560], [330, -380], [280, -330], [200, 300], [100, 420]], { fill: D.hat === 'coif' ? '#efe6d2' : D.hat === 'physcap' ? '#1d1a20' : D.hatCol, lw, tension: .4 });
-  if (D.hat === 'gable' || D.hairStyle === 'gable') K.shape(g, [[-480, 620], [-470, -150], [-360, -560], [-80, -760], [250, -560], [360, -300], [300, 200], [200, 620]], { fill: '#1e1a22', lw, tension: .3 });
+  if (D.hat === 'gable' || D.hairStyle === 'gable') K.shape(g, [[-480, 640], [-470, -150], [-360, -560], [-80, -760], [120, -680], [0, 300], [-40, 640]], { fill: '#1e1a22', lw, tension: .3 });
   // head
   K.shape(g, PROF, { fill: skin, lw, tension: .45, inner: g2 => {
     soft(g2, -120, 0, 260, 400, D.skinSh, .45); soft(g2, 230, 150, 90, 70, '#e2876c', .22 + (e.flush || 0) * .4); soft(g2, 120, -330, 200, 100, '#fff1de', .2);
@@ -105,7 +105,14 @@ function profile(g, D, x, y, s, fd, e, lw) {
     if (D.feather) K.shape(g, [[-100, -560], [-420, -780], [-640, -800], [-520, -690], [-160, -520]], { fill: D.feather, lw: lw * .8, tension: .6 }); g.restore(); }
   if (D.hat === 'coif' || D.hat === 'hood' || D.hat === 'physcap') K.shape(g, [[-330, 300], [-360, -150], [-270, -470], [-40, -600], [220, -530], [330, -340], [280, -300], [190, -440], [-20, -480], [-200, -380], [-260, -150], [-240, 250]], { fill: D.hat === 'coif' ? '#efe6d2' : D.hat === 'physcap' ? '#1d1a20' : D.hatCol, lw, tension: .4 });
   if (D.hat === 'physcap') K.shape(g, [[-330, -420], [-300, -680], [40, -740], [330, -620], [320, -440]], { fill: '#25212a', lw, tension: .45 });
-  if (D.hat === 'gable' || D.hairStyle === 'gable') { K.line(g, [[200, 300], [330, -260], [80, -620]], lw * 4, '#c99a3e', 1, false); K.line(g, [[200, 300], [330, -260], [80, -620]], lw * 1.6, '#efe6d2', 1, false); }
+  if (D.hat === 'gable' || D.hairStyle === 'gable') {
+    // English gable hood seen from the side: dark hood over the crown and back, its stiff front edge running down behind the eye
+    K.shape(g, [[255, -330], [318, -300], [300, -360], [240, -420]], { fill: D.hair, lw: lw * .6, tension: .4 });
+    const E = [[150, -640], [300, -430], [200, -360], [120, -120], [115, 120], [140, 360]];
+    K.shape(g, [[-470, 640], [-470, -150], [-360, -560], [-80, -780], ...E, [60, 640]], { fill: '#1e1a22', lw, tension: .35, inner: g2 => { g2.strokeStyle = K.rgba('#5a5068', .5); g2.lineWidth = lw * .5; for (const x of [-300, -150, 0]) { g2.beginPath(); g2.moveTo(x, -500); g2.lineTo(x * 1.1, 640); g2.stroke(); } } });
+    K.line(g, E, lw * 1.5, '#c99a3e', 1, true);
+    K.line(g, E.map(([x, y]) => [x + 18, y + 6]), lw * .8, '#efe6d2', 1, true);
+  }
   if (D.hat === 'straw') K.shape(g, [[-560, -330], [600, -330], [380, -420], [260, -610], [-280, -610], [-380, -420]], { fill: '#cfae63', lw, tension: .4 });
   for (const d of (e.sweat || [])) PT.drop(g, { ...d, x: 150 + d.x * .3 }, lw);
   g.restore();
@@ -117,7 +124,8 @@ function back(g, D, x, y, s, e, lw) {
   K.ellipse(g, 0, 20, 340, 500, { fill: K.cmix(D.skin, D.skinSh, .4), lw });
   const hc = D.hat === 'coif' ? '#efe6d2' : D.hat === 'physcap' ? '#1d1a20' : D.hat === 'hood' ? D.hatCol : (D.hat === 'gable' || D.hairStyle === 'gable') ? '#1e1a22' : D.hair;
   const long = D.hairStyle === 'bob' || D.hat === 'hood' || D.hat === 'gable' || D.hairStyle === 'gable';
-  K.shape(g, [[-380, long ? 320 : 60], [-400, -260], [-240, -540], [0, -600], [240, -540], [400, -260], [380, long ? 320 : 60], [0, long ? 380 : 140]], { fill: hc, lw, tension: .4, inner: g2 => { g2.strokeStyle = K.rgba(INK, .25); g2.lineWidth = lw * .5; for (let i = -4; i <= 4; i++) { g2.beginPath(); g2.moveTo(i * 30, -580); g2.quadraticCurveTo(i * 90, -100, i * 80, 340); g2.stroke(); } } });
+  const gab = D.hat === 'gable' || D.hairStyle === 'gable';
+  K.shape(g, [[gab ? -430 : -380, gab ? 660 : long ? 320 : 60], [-400, -260], [-240, -540], [0, -600], [240, -540], [400, -260], [gab ? 430 : 380, gab ? 660 : long ? 320 : 60], [0, gab ? 700 : long ? 380 : 140]], { fill: hc, lw, tension: .4, inner: g2 => { g2.strokeStyle = K.rgba(INK, .25); g2.lineWidth = lw * .5; for (let i = -4; i <= 4; i++) { g2.beginPath(); g2.moveTo(i * 30, -580); g2.quadraticCurveTo(i * 90, -100, i * 80, 340); g2.stroke(); } } });
   if (D.hat === 'flatcap') K.shape(g, [[-480, -360], [-500, -460], [-280, -620], [100, -650], [420, -580], [510, -440], [440, -350]], { fill: D.hatCol || '#1e1b22', lw, tension: .5 });
   g.restore();
 }

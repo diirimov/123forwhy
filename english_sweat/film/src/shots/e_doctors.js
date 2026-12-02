@@ -57,9 +57,13 @@ function chamber(g, t, o = {}) {
   for (let i = 0; i < 9; i++) K.line(g, [[0, 1220 + i * 80 + i * i * 6], [W, 1220 + i * 80 + i * i * 6]], 3, '#3a2418', .6, false);
   K.line(g, [[0, 1220], [W, 1220]], 6, '#3a2418', 1, false);
 }
-function bench(g, x, y, w, o = {}) {   // examination table
-  K.shape(g, [[x, y], [x + w, y], [x + w, y + 34], [x, y + 34]], { fill: '#7a5232', lw: 5, smooth: false });
-  for (const lx of [x + 30, x + w - 50]) K.shape(g, [[lx, y + 34], [lx + 22, y + 34], [lx + 22, y + 240], [lx, y + 240]], { fill: '#5a3b26', lw: 5, smooth: false });
+function bench(g, x, y, w, o = {}) {   // a low wooden bed: frame, legs, straw mattress, linen, bolster pillow at the head (right)
+  const fr = '#6b4428';
+  for (const lx of [x + 6, x + w - 40]) K.shape(g, [[lx, y + 40], [lx + 34, y + 40], [lx + 30, y + 250], [lx + 4, y + 250]], { fill: '#4e3220', lw: 5, smooth: false });
+  K.shape(g, [[x + w - 30, y - 150], [x + w + 20, y - 150], [x + w + 20, y + 250], [x + w - 10, y + 250]], { fill: fr, lw: 5, smooth: false });   // headboard
+  K.shape(g, [[x - 20, y + 20], [x + w + 20, y + 20], [x + w + 20, y + 70], [x - 20, y + 70]], { fill: fr, lw: 5, smooth: false, inner: g2 => { g2.strokeStyle = 'rgba(30,15,5,.4)'; g2.lineWidth = 3; g2.beginPath(); g2.moveTo(x - 20, y + 45); g2.lineTo(x + w + 20, y + 45); g2.stroke(); } });
+  K.shape(g, [[x - 10, y - 30], [x + w + 10, y - 30], [x + w + 14, y + 24], [x - 14, y + 24]], { fill: '#d8c8a0', lw: 5, tension: .25, inner: g2 => PT.soft(g2, x + w / 2, y + 10, w * .6, 20, '#8a7a5a', .4) });
+  K.shape(g, [[x + w - 190, y - 30], [x + w - 10, y - 40], [x + w + 6, y - 90], [x + w - 170, y - 100]], { fill: '#efe6d2', lw: 5, tension: .45 });   // bolster
 }
 function candle(g, x, y, t, s = 1) {
   K.shape(g, [[x - 14 * s, y], [x + 14 * s, y], [x + 14 * s, y + 110 * s], [x - 14 * s, y + 110 * s]], { fill: '#efe6d2', lw: 4, smooth: false });
@@ -106,7 +110,7 @@ const s18b = { id: 'uroscopy', t0: b(16, 8),
     bench(g, 160, 1000, 760);
     // Thomas lying on the table (the figure rotated about his feet)
     const breath = Math.sin(t * 5) * 3;
-    g.save(); g.translate(150, 1000 - 10); g.rotate(Math.PI / 2);
+    g.save(); g.translate(150, 1000 - 52); g.rotate(Math.PI / 2);
     PS.drawPerson(g, THW, R.merge(R.idle(t, { seed: 3, shift: 0 }), { yaw: 0, bob: breath, arms: { l: { swing: .05, out: .05, elbow: .1 }, r: { swing: .3, out: .5, elbow: .2 } },
       head: { roll: 0, pitch: 0, yaw: .5 }, face: { eyes: 'half', mouth: 'o', brow: 'worry', sweat: 1 } }), { x: 0, y: 0, s: 1.15, lw: 4.2, t, shadow: false });
     g.restore();
@@ -148,13 +152,6 @@ const s19 = { id: 'shadows', t0: b(17),
     } });
     actorAt(g, DO, 330, 1500, 1.7, argue(DO, 1), t);
     actorAt(g, DY, 750, 1500, 1.7, argue(DY, -1), t);
-    // the mortar and pestle in front, pounding on the kicks
-    const k = kick(t, 9);
-    g.save(); g.translate(540, 1480);
-    K.shape(g, [[-90, -40], [90, -40], [70, 60], [-70, 60]], { fill: '#8a8070', lw: 6, tension: .4 });
-    K.shape(g, [[-20, -40 - 160 * (1 - k)], [20, -40 - 160 * (1 - k)], [30, -60 - 30 - 160 * (1 - k)], [-10, -60 - 260 - 160 * (1 - k)], [-30, -60 - 250 - 160 * (1 - k)]], { fill: '#6b6458', lw: 6, tension: .3 });
-    if (k > .6) for (let i = 0; i < 6; i++) K.ellipse(g, (hash(i + Math.floor(t * 4)) - .5) * 160, -60 - 60 * hash(i * 3), 6, 6, { fill: '#7a9a4a', lw: 0 });
-    g.restore();
     candle(g, 100, 1240, t, 1.2);
   },
   grade: () => ({ mood: 'candle' }), finish: () => ({ vig: .74 }),
@@ -199,7 +196,7 @@ const s20 = { id: 'herbal', t0: b(18),
       // blankets over him, Anne lays a cool cloth on his brow; physicians step back
       chamber(g, t);
       bench(g, 160, 1000, 760);
-      g.save(); g.translate(150, 990); g.rotate(Math.PI / 2);
+      g.save(); g.translate(150, 1000 - 52); g.rotate(Math.PI / 2);
       PS.drawPerson(g, THW, R.merge(R.idle(t, { seed: 3 }), { yaw: 0, head: { yaw: .5 }, face: { eyes: 'sleepy', mouth: 'closed', brow: 'worry', sweat: 1 } }), { x: 0, y: 0, s: 1.15, lw: 4.2, t, shadow: false });
       g.restore();
       const cover = ease.o(clamp((lt - flipTo - .25) / .4));

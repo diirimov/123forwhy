@@ -131,39 +131,76 @@ const s15 = { id: 'heart_race', t0: b(13),
   },
   grade: () => ({ mood: 'plate' }), finish: () => ({ vig: .6, paper: .3 }),
 };
-// ---------------------------------------------------------------- 16  MATCH CUT: the heart becomes the burning sun; tilt down to a street of the sick
+// ---------------------------------------------------------------- the sick: a clear tableau of four townsfolk, each with one readable action
+const SICK = [
+  { ch: CAST.townsfolk(201, { woman: false }), x: -190, z: 1000, kind: 'collapse' },
+  { ch: CAST.townsfolk(202, { woman: true }), x: 250, z: 1060, kind: 'sit' },
+  { ch: CAST.townsfolk(203, { woman: false }), x: 70, z: 1420, kind: 'wipe' },
+  { ch: CAST.townsfolk(204, { woman: true }), x: -140, z: 1650, kind: 'fan' },
+];
+function sickPose(p, collapseT) {
+  return tt => {
+    const sw = Math.sin(tt * 2.2 + p.x) * .05;
+    const P = R.merge(R.idle(tt, { B: p.ch.B, seed: p.x }), { yaw: p.x > 0 ? -.5 : .5, lean: .25 + sw, head: { pitch: .25 }, tremble: .5, breath: 2.6,
+      face: { eyes: 'half', mouth: 'gasp', brow: 'worry', sweat: 1, flush: 1.5 } });
+    if (p.kind === 'collapse') {   // clutches his chest and falls to his knees on the clap
+      const d = ease.o3(clamp((tt - collapseT) / .3));
+      P.arms = { l: { hand: [10, 120, 40] }, r: { hand: [-20, 125, 44] } }; P.hands = { l: 'claw', r: 'claw' };
+      P.bob = -125 * d; P.lean = .3 + .25 * d; P.legs = { l: [30, 13, lerp(10, 90, d)], r: [-30, 13, lerp(0, 70, d)] }; P.knees = { l: .1, r: .1 };
+      P.face = { eyes: d > .5 ? 'wide' : 'half', mouth: 'gasp', brow: 'worry', sweat: 1, flush: 1.5 };
+    } else if (p.kind === 'sit') {  // slumped down against a barrel
+      P.bob = -150; P.lean = -.1; P.legs = { l: [34, 13, 160], r: [-34, 13, 150] }; P.knees = { l: .3, r: .3 }; P.arms = { l: { swing: .2, out: .5, elbow: .3 }, r: { hand: [-10, 150, 40] } }; P.hands = { r: 'open' }; P.head = { pitch: -.25, roll: .25 };
+    } else if (p.kind === 'wipe') {  // wipes his brow with his sleeve, swaying
+      P.arms = { r: { hand: [40, 236, 42] }, l: { swing: .1, out: .2, elbow: .4 } }; P.hands = { r: 'open' }; P.wrist = { r: -.6 };
+    } else if (p.kind === 'fan') {   // fans herself with her hand, fast, on the 8ths
+      const f = Math.sin(TAU * tt / (BEAT / 2));
+      P.arms = { r: { hand: [30 + 20 * f, 200, 70] }, l: { hand: [-10, 130, 40] } }; P.hands = { r: 'open', l: 'grip' }; P.wrist = { r: .4 * f };
+    }
+    return P;
+  };
+}
+function sickItems(t, collapseT) {
+  const items = [];
+  const [bx, bz] = [380, 1120];
+  items.push(Wd.propItem(bx, bz, (g2, s) => E.barrel(g2, 0, 0, 1.7, { lw: 4.5 / s })));
+  for (const p of SICK) items.push({ z: p.z, draw: (g2, V2) => ST.actor(g2, V2, p.ch, p.x, p.z, sickPose(p, collapseT), t, { occlude: false }) });
+  return items;
+}
+const COLLAPSE = b(14, 4);      // 25.33 clap
+// ---------------------------------------------------------------- 16  MATCH CUT: the heart becomes the burning sun; tilt down to the sick
 const s16 = { id: 'sun_sick_street', t0: b(14),
   draw(g, t, lt) {
-    const tilt = ease.io(clamp((lt - .25) / .9));
-    const V = new Wd.View({ cx: 0, cy: 300, cz: 0, f: 1250, hy: lerp(2350, 1000, tilt) });
+    const tilt = ease.io(clamp((lt - .2) / .7));
+    const V = new Wd.View({ cx: 0, cy: 290, cz: 200, f: 1300, hy: lerp(2350, 1050, tilt) });
     const sunY = V.hy - 1490;
     MK.backdrop(g, V, t, 'day', { sunX: HX, sunY: sunY, sunR: lerp(210, 120, tilt) + 14 * beatEnv(t), ps: .95 });
-    const items = MK.marketItems(t, { seed: 23, z0: 1300, mode: 'sick', musicians: false });
+    const items = MK.marketItems(t, { seed: 23, z0: 1300, mode: 'empty', bunting: false, horse: false });
+    items.push(...sickItems(t, COLLAPSE));
     Wd.drawItems(g, V, items);
-    // the match: the heart's outline dissolving into the sun
     if (lt < .3) { g.save(); g.globalAlpha = 1 - lt / .3; plateHeartOnly(g, t, sunY); g.restore(); }
   },
   grade: () => ({ mood: 'heat' }), finish: () => ({ vig: .7 }),
   flash: (t, lt) => .5 * C.decay(lt, 10),
 };
 function plateHeartOnly(g, t, y) { heart(g, HX, y + 40, .7, t); }
-// ---------------------------------------------------------------- 17  he is not alone: his head snaps to each sick neighbour on the claps
+// ---------------------------------------------------------------- 17  over his shoulder: he is not alone. His head snaps to each of them on the claps,
+// then he turns to us, horrified
 const s17 = { id: 'not_alone', t0: b(15),
   draw(g, t, lt) {
-    const V = new Wd.View({ cx: lerp(30, -30, lt / 1.8), cy: 300, cz: 0, f: 1300, hy: 1000 });
+    const V = new Wd.View({ cx: lerp(30, -30, lt / 1.8), cy: 440, cz: 200, f: 1300, hy: 1000 });
     MK.backdrop(g, V, t, 'day', { sunX: 880, sunR: 150 });
-    const items = MK.marketItems(t, { seed: 23, z0: 1300, mode: 'sick', musicians: false, skip: p => p.z < 1000 });
+    const items = MK.marketItems(t, { seed: 23, z0: 1300, mode: 'empty', bunting: false, horse: false });
+    items.push(...sickItems(t, COLLAPSE));
     Wd.drawItems(g, V, items);
     const claps = EV.clap.filter(c => c >= b(15) - .05 && c < b(16));
     let k = 0; for (const c of claps) if (c <= t + HIT) k++;
-    const dirs = [0, -.9, .8, -.5, .9];
-    const tgt = dirs[k % dirs.length], prev = dirs[(k + dirs.length - 1) % dirs.length];
-    const dc = lastEvent(claps, t + HIT);
-    const hy = lerp(prev, tgt, ease.back(clamp(dc / .12)));
-    ST.actor(g, V, THW, -60, 640, tt => R.merge(R.idle(tt, { seed: 3 }), { yaw: .1, lean: .2, sway: noise(tt * 20) * 4, head: { yaw: hy, pitch: .05 },
-      arms: { r: { hand: [40, 120, 70] } }, face: { eyes: 'wide', mouth: 'o', brow: 'worry', sweat: 1, look: [hy * 1.1, 0] } }), t, { occlude: false });
-    ST.actor(g, V, AN, 160, 700, tt => R.merge(R.idle(tt, { B: AN.B, seed: 4 }), { yaw: -.6, lean: .15, arms: { l: { hand: [-120, 150, 90] }, r: { hand: [-90, 120, 60] } },
-      head: { yaw: hy * .6 }, face: { eyes: 'wide', mouth: 'frown', brow: 'worry' } }), t, { occlude: false });
+    const dirs = [.0, .55, -.55, .3];
+    const turn = ease.back(clamp((t - b(15, 12)) / .25));
+    const hy = lerp(dirs[k % dirs.length], Math.PI - .3, turn);
+    // Thomas from behind, big in the foreground (over-the-shoulder); Anne beside him
+    ST.actor(g, V, THW, -130, 560, tt => R.merge(R.idle(tt, { seed: 3 }), { yaw: Math.PI + .25, lean: .15, tremble: .4, breath: 2.5, head: { yaw: hy, pitch: .05 },
+      arms: { r: { hand: [-40, 110, 60] } }, face: { eyes: 'wide', mouth: 'gasp', brow: 'worry', sweat: 1 } }), t, { occlude: false });
+    ST.actor(g, V, AN, 150, 680, tt => R.merge(R.idle(tt, { B: AN.B, seed: 4 }), { yaw: Math.PI - .4, head: { yaw: -.4 + .3 * turn }, arms: { l: { hand: [-120, 140, 40] } }, hands: { l: 'grip' } }), t, { occlude: false });
   },
   grade: () => ({ mood: 'heat' }), finish: () => ({ vig: .7 }),
 };

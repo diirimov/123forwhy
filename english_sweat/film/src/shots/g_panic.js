@@ -19,37 +19,50 @@ const { barT: b, clamp, lerp, ease, tween, W, H, TAU, noise, hash, BEAT, BAR, S1
 const kick = MK.kickHit;
 const draw = (g, ch, x, y, s, poseFn, t, o = {}) => PS.drawPerson(g, ch, poseFn(t), { x, y, s, lw: 4.2, t, lagA: poseFn(t - .07), lagB: poseFn(t - .16), ...o });
 
-// ---------------------------------------------------------------- bells
-function bell(g, x, y, s, ang, o = {}) {
-  g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
+// ---------------------------------------------------------------- bells: a proper church bell (crown, shoulder, waist, sound-bow, lip) hung from a
+// headstock on a beam, with its wheel and rope; a smaller bell behind. They swing on the beat and do not overlap.
+function bellShape(g, s, lw, col) {
+  const P = [[-55, 0], [-95, 30], [-110, 90], [-104, 160], [-112, 220], [-140, 275], [-168, 305], [-160, 318], [160, 318], [168, 305], [140, 275], [112, 220], [104, 160], [110, 90], [95, 30], [55, 0]];
+  K.shape(g, P, { fill: col, lw, tension: .45, inner: g2 => {
+    const gr = g2.createLinearGradient(-170, 0, 170, 0); gr.addColorStop(0, 'rgba(60,30,5,.55)'); gr.addColorStop(.3, 'rgba(255,230,160,.35)'); gr.addColorStop(.45, 'rgba(255,240,200,.15)'); gr.addColorStop(1, 'rgba(40,20,5,.65)');
+    g2.fillStyle = gr; g2.fillRect(-180, 0, 360, 330);
+    g2.strokeStyle = 'rgba(50,25,5,.55)'; g2.lineWidth = lw * .6; for (const yy of [60, 250, 268]) { g2.beginPath(); g2.moveTo(-200, yy); g2.lineTo(200, yy); g2.stroke(); }
+    g2.font = 'italic 26px "IM FELL English"'; g2.fillStyle = 'rgba(60,30,8,.6)'; g2.textAlign = 'center'; g2.fillText('+ AVE MARIA +', 0, 245);
+  } });
+  K.ellipse(g, 0, 312, 160, 16, { fill: '#2a1608', lw });
+}
+function bellRig(g, x, y, s, ang, o = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s);
   const lw = 6 / s;
-  K.shape(g, [[-30, -10], [30, -10], [30, 30], [-30, 30]], { fill: '#4a2e1c', lw, smooth: false });           // yoke
-  K.shape(g, [[-70, 30], [70, 30], [100, 120], [120, 260], [170, 330], [-170, 330], [-120, 260], [-100, 120]], { fill: '#a8782e', lw, tension: .3,
-    inner: g2 => { PT.soft(g2, 70, 180, 90, 200, '#3a2008', .6); PT.soft(g2, -60, 120, 40, 120, '#ffe0a0', .6); g2.strokeStyle = 'rgba(40,20,5,.5)'; g2.lineWidth = 5; for (const yy of [80, 280, 300]) { g2.beginPath(); g2.moveTo(-200, yy); g2.lineTo(200, yy); g2.stroke(); } } });
-  K.ellipse(g, 0, 330, 170, 22, { fill: '#5a3a14', lw });
-  // clapper lags the swing
-  g.rotate(-(o.lag || 0));
-  K.line(g, [[0, 60], [0, 300]], lw * 2.2, '#3a2418', 1, false); K.ellipse(g, 0, 310, 22, 22, { fill: '#3a2418', lw });
+  // wheel (behind), turning with the bell
+  g.save(); g.rotate(ang); K.ellipse(g, 0, 0, 230, 230, { fill: null, lw: lw * 3, ink: '#5a3a22' }); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; K.line(g, [[0, 0], [Math.cos(a) * 225, Math.sin(a) * 225]], lw * 1.4, '#5a3a22', 1, false); } g.restore();
+  // headstock + bell
+  g.save(); g.rotate(ang);
+  K.shape(g, [[-150, -30], [150, -30], [150, 20], [-150, 20]], { fill: '#6b4428', lw, smooth: false });
+  g.translate(0, 20); bellShape(g, s, lw, o.col || '#b0832e');
+  g.rotate(-ang * .35);   // the clapper lags the swing
+  K.line(g, [[0, 30], [0, 270]], lw * 2.4, '#2a1608', 1, false); K.ellipse(g, 0, 282, 22, 26, { fill: '#2a1608', lw });
+  g.restore();
+  K.ellipse(g, 0, 0, 16, 16, { fill: '#3a2418', lw });
   g.restore();
 }
 const s30 = { id: 'bells', t0: b(27),
   draw(g, t, lt) {
-    // belfry interior: stone, beams, the sky through the louvres
+    // belfry: stone walls, louvred openings with the sunset beyond, a great oak beam
     g.fillStyle = '#6e5e50'; g.fillRect(0, 0, W, H);
     for (let y = 0; y < H; y += 90) for (let x = (y / 90 % 2) * 70; x < W; x += 140) K.shape(g, [[x, y], [x + 136, y], [x + 136, y + 86], [x, y + 86]], { fill: K.cmix('#7a6a5a', '#5a4a3e', hash(x * .1 + y)), lw: 3, smooth: false });
-    for (const lx of [160, 760]) { g.fillStyle = '#e8b070'; g.fillRect(lx, 280, 160, 420); for (let i = 0; i < 7; i++) K.shape(g, [[lx - 10, 300 + i * 58], [lx + 170, 300 + i * 58], [lx + 170, 330 + i * 58], [lx - 10, 330 + i * 58]], { fill: '#4a2e1c', lw: 3, smooth: false }); E.addLight(g, lx + 80, 490, 420, '#ffb060', .5); }
-    K.shape(g, [[0, 560], [W, 560], [W, 640], [0, 640]], { fill: '#4a2e1c', lw: 6, smooth: false });
-    const sw = (ph) => Math.sin(TAU * (t + ph) / (2 * BEAT)) * .7;
-    const zoom = 1 + .06 * ease.io(clamp(lt / .9));
+    for (const lx of [90, 830]) { g.fillStyle = '#e8b070'; g.fillRect(lx, 180, 160, 520); for (let i = 0; i < 8; i++) K.shape(g, [[lx - 10, 200 + i * 62], [lx + 170, 200 + i * 62], [lx + 170, 232 + i * 62], [lx - 10, 232 + i * 62]], { fill: '#4a2e1c', lw: 3, smooth: false }); E.addLight(g, lx + 80, 440, 460, '#ffb060', .5); }
+    const zoom = 1 + .05 * ease.io(clamp(lt / .9));
     g.save(); g.translate(W / 2, 900); g.scale(zoom, zoom); g.translate(-W / 2, -900);
-    bell(g, 300, 640, 1.35, sw(0), { lag: Math.sin(TAU * (t - .08) / (2 * BEAT)) * .2 });
-    bell(g, 800, 640, 1.1, sw(BEAT), { lag: Math.sin(TAU * (t + BEAT - .08) / (2 * BEAT)) * .2 });
-    // ropes
-    K.line(g, [[300 + sw(0) * 200, 1050], [330, H + 40]], 9, '#c9a46a', 1);
-    K.line(g, [[800 + sw(BEAT) * 160, 960], [770, H + 40]], 8, '#c9a46a', 1);
+    const sw = (ph) => Math.sin(TAU * (t + ph) / (2 * BEAT)) * .5;
+    // the small bell behind (darker, out of focus)
+    PO.blurred(g, 4, g2 => bellRig(g2, 820, 560, .75, sw(BEAT), { col: '#8a6424' }));
+    K.shape(g, [[-40, 520], [W + 40, 520], [W + 40, 600], [-40, 600]], { fill: '#4a2e1c', lw: 6, smooth: false });   // the beam
+    bellRig(g, 470, 640, 1.25, sw(0));
+    // the rope from the wheel down out of frame
+    const a0 = sw(0); K.line(g, [[470 + Math.cos(a0) * 230 * 1.25, 640 + Math.sin(a0) * 230 * 1.25], [560, H + 40]], 9, '#c9a46a', 1);
     g.restore();
-    // sound rings on each bell hit
-    for (const bt of EV.bell.filter(x => x <= t + HIT && x > t - 1)) { const a = t - bt; for (let k = 0; k < 3; k++) { const r = (a * 900 + k * 90); g.save(); g.globalAlpha = .35 * (1 - a); g.strokeStyle = '#ffe2b0'; g.lineWidth = 8; g.beginPath(); g.arc(W / 2, 900, r, 0, TAU); g.stroke(); g.restore(); } }
+    for (const bt of EV.bell.filter(x => x <= t + HIT && x > t - 1)) { const a = t - bt; for (let k = 0; k < 3; k++) { const r = (a * 900 + k * 90); g.save(); g.globalAlpha = .35 * (1 - a); g.strokeStyle = '#ffe2b0'; g.lineWidth = 8; g.beginPath(); g.arc(470, 1000, r, 0, TAU); g.stroke(); g.restore(); } }
   },
   grade: () => ({ mood: 'warm' }), finish: () => ({ vig: .7 }),
   flash: (t, lt) => .7 * C.decay(lt, 9),
@@ -115,38 +128,57 @@ function hall(g, t) {
   // torches
   for (const tx of [130, 950]) { K.shape(g, [[tx - 14, 600], [tx + 14, 600], [tx + 8, 760], [tx - 8, 760]], { fill: '#3a2418', lw: 4, smooth: false }); const fl = Math.sin(t * 11 + tx) * 6; K.shape(g, [[tx + fl * .4, 520 + fl], [tx + 26, 580], [tx + 14, 606], [tx - 14, 606], [tx - 26, 580]], { fill: '#f8b84a', lw: 3, tension: .55 }); E.addLight(g, tx, 570, 420, '#f3a64a', .55); }
 }
-const COURT = [0, 1, 2, 3, 4, 5].map(i => CAST.townsfolk(300 + i * 7, { rich: true, woman: i % 2 === 1 }));
+const COURT = [0, 1, 2, 3].map(i => CAST.townsfolk(300 + i * 7, { rich: true, woman: i % 2 === 1 }));
+const SICKC = CAST.townsfolk(333, { rich: true, woman: false });
+// the King's handkerchief, held in his right hand
+const hanky = (g2, J, pr, lw) => { const h = pr(J.wrr); K.shape(g2, [[h[0] - 14, h[1] - 4], [h[0] + 14, h[1] - 8], [h[0] + 18, h[1] + 22], [h[0] + 4, h[1] + 40], [h[0] - 12, h[1] + 26]], { fill: '#f4efe2', lw: lw * .8, tension: .4 }); };
 const s32 = { id: 'court', t0: b(29),
   draw(g, t, lt) {
-    const rise = b(29, 8);               // the King rises at the half bar
-    const push = 1 + .07 * ease.io(clamp(lt / 1.78));
-    g.save(); g.translate(W / 2, 1000); g.scale(push, push); g.translate(-W / 2, -1000);
+    const fall = EV.clap.find(c => c >= b(29) - .05) ?? b(29, 4);     // a courtier collapses at the King's feet on the clap
+    const rise = b(29, 8);                                               // the King jumps up and recoils
+    const push = 1 + .06 * ease.io(clamp(lt / 1.78));
+    g.save(); g.translate(W / 2, 900); g.scale(push, push); g.translate(-W / 2, -900);
     hall(g, t);
-    // Henry on the throne -> rises, flinches back, points them away
-    const up = ease.back(clamp((t - rise) / .3));
     const KING = CAST.henry;
-    draw(g, KING, 540, 1110 - 6 * up, 1.75, tt => {
+    // 1) the sweating King on his throne, mopping his brow  2) he leaps up, recoils, handkerchief to his mouth, waving them back
+    draw(g, KING, 540, 1110 - 30 * ease.o3(clamp((t - rise) / .3)), lerp(1.9, 1.62, ease.o3(clamp((t - rise) / .3))), tt => {
       const u = ease.back(clamp((tt - rise) / .3));
-      const P = R.merge(R.idle(tt, { B: KING.B, seed: 30 }), { yaw: 0, lean: lerp(.05, -.12, u), head: { yaw: lerp(-.3, .15, u), pitch: lerp(.05, -.08, u) },
-        face: { eyes: u > .3 ? 'wide' : 'narrow', mouth: u > .3 ? 'o' : 'flat', brow: u > .3 ? 'angry' : 'neutral', look: [lerp(-.6, .2, u), 0] } });
-      if (u < .2) { P.bob = -95; P.legs = { l: [40, 13, 80], r: [-40, 13, 80] }; P.knees = { l: .3, r: .3 }; P.arms = { l: { hand: [60, 95, 90] }, r: { hand: [-60, 95, 90] } }; }
-      else P.arms = { r: { swing: 1.6, out: .5, elbow: .1 }, l: { swing: .4, out: .3, elbow: 1.2 } }, P.hands = { r: 'point' };
+      const wipe = Math.sin(TAU * tt / BEAT);
+      const P = R.merge(R.idle(tt, { B: KING.B, seed: 30 }), { yaw: 0, tremble: .35, breath: 2.4, prop: { z: 200, draw: hanky } });
+      if (u < .2) {
+        P.bob = -95; P.legs = { l: [40, 13, 80], r: [-40, 13, 80] }; P.knees = { l: .3, r: .3 }; P.lean = .08;
+        P.arms = { r: { hand: [-62, 232 + 10 * wipe, 40] }, l: { hand: [-60, 95, 90] } }; P.hands = { r: 'grip' }; P.wrist = { r: -.6 };
+        P.head = { pitch: .12, yaw: -.1 };
+        P.face = { eyes: 'half', mouth: 'gasp', brow: 'worry', sweat: 1, flush: 1.2, look: [.3, .6] };
+      } else {
+        P.lean = -.18 * u; P.sway = -20 * u;
+        P.arms = { r: { hand: [-40, 160, 70] }, l: { swing: 1.5, out: .6, elbow: .2 } }; P.hands = { r: 'grip', l: 'open' };
+        P.head = { pitch: -.1, yaw: .15 };
+        P.face = { eyes: 'wide', mouth: 'closed', brow: 'worry', sweat: 1, flush: 1.2, look: [.4, .7] };
+      }
       return P;
     }, t);
-    // the courtiers: one sweating, the others recoil from him in a wave on the claps
+    // the sick courtier at the foot of the dais: clutches his chest and drops on the clap
+    draw(g, SICKC, 290, 1520, 1.6, tt => {
+      const dd = ease.o3(clamp((tt - fall) / .3));
+      const P = R.merge(R.idle(tt, { B: SICKC.B, seed: 333 }), { yaw: .5, lean: .3 + .3 * dd, tremble: .6, breath: 3, head: { pitch: .2 },
+        face: { eyes: dd > .5 ? 'closed' : 'half', mouth: 'gasp', brow: 'worry', sweat: 1, flush: 1.5 } });
+      P.arms = { l: { hand: [10, 120, 40] }, r: { hand: [-20, 125, 44] } }; P.hands = { l: 'claw', r: 'claw' };
+      P.bob = -125 * dd; P.legs = { l: [30, 13, lerp(10, 90, dd)], r: [-30, 13, lerp(0, 70, dd)] }; P.knees = { l: .1, r: .1 };
+      return P;
+    }, t);
+    // the other courtiers, at the sides, shrink back from him in a wave on the claps
     const claps = EV.clap.filter(c => c >= b(29) - .05 && c < b(30));
-    const pos = [[170, 1430, 1.85], [930, 1440, 1.9], [330, 1580, 2.05], [770, 1600, 2.1], [70, 1720, 2.3], [1020, 1740, 2.3]];
+    const pos = [[110, 1360, 1.3], [970, 1360, 1.3], [60, 1560, 1.5], [1020, 1560, 1.5]];
     COURT.forEach((ch, i) => {
       const [x, y, s] = pos[i];
-      const sick = i === 2;
-      const ci = claps[Math.min(claps.length - 1, Math.floor(i / 2))];
+      const ci = claps[Math.min(claps.length - 1, Math.floor(i / 2))] ?? fall;
       draw(g, ch, x, y, s, tt => {
-        const u = sick ? 0 : ease.back(clamp((tt - ci) / .18));
+        const u = ease.back(clamp((tt - ci) / .18));
         const away = x < W / 2 ? -1 : 1;
-        return R.merge(R.idle(tt, { B: ch.B, seed: 300 + i }), { yaw: (sick ? .3 : -away * .6) + away * u * .5, lean: sick ? .35 : -.15 * u, sway: away * 26 * u,
-          head: { yaw: sick ? 0 : -away * .5 * u, pitch: sick ? .3 : 0 },
-          arms: sick ? { r: { hand: [-10, 160, 40] } } : u > .3 ? { l: { swing: 1.3, out: .4, elbow: .5 }, r: { swing: .8, out: .3, elbow: 1.0 } } : undefined,
-          face: sick ? { eyes: 'half', mouth: 'o', brow: 'worry', sweat: 1 } : { eyes: u > .3 ? 'wide' : 'open', mouth: u > .3 ? 'gasp' : 'closed', brow: u > .3 ? 'worry' : 'neutral' } });
+        return R.merge(R.idle(tt, { B: ch.B, seed: 300 + i }), { yaw: -away * .6 + away * u * .4, lean: -.15 * u, sway: away * 26 * u,
+          head: { yaw: -away * .4 }, arms: u > .3 ? { l: { hand: [-10, 205, 60] }, r: { swing: .8, out: .4, elbow: 1.0 } } : undefined, hands: u > .3 ? { l: 'open' } : undefined,
+          face: { eyes: u > .3 ? 'wide' : 'open', mouth: u > .3 ? 'gasp' : 'closed', brow: u > .3 ? 'worry' : 'neutral' } });
       }, t);
     });
     g.restore();

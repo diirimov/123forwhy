@@ -97,7 +97,7 @@ const s10 = { id: 'heat_flip', t0: HEAT,
     ST.actor(g, V, THW, 0, 620, tt => {
       const tug = Math.max(0, Math.sin(TAU * (tt - HEAT) / BEAT));
       return R.merge(R.idle(tt, { seed: 3 }), { yaw: -.25, lean: -.08, head: { pitch: -.3, roll: .08 * Math.sin(tt * 5), yaw: -.2 },
-        arms: { l: { hand: [-8 + 6 * tug, 150 + 8 * tug, 40] }, r: { hand: [26, 146 - 10 * tug, 42] } }, hands: { l: 'claw', r: 'grip' }, tremble: .5, breath: 3.8,
+        arms: { l: { hand: [-14 - 10 * tug, 118, 46] }, r: { hand: [40, 236 - 6 * tug, 40 + 6 * tug] } }, hands: { l: 'grip', r: 'open' }, wrist: { r: -.6 }, tremble: .5, breath: 3.8,
         face: { eyes: 'half', mouth: 'gasp', brow: 'worry', sweat: 1, flush: 2 } });
     }, t, { occlude: false });
     g.save(); g.globalCompositeOperation = 'soft-light'; const hg = g.createLinearGradient(0, H, 0, 0); hg.addColorStop(0, 'rgba(255,90,30,.5)'); hg.addColorStop(1, 'rgba(255,200,80,.2)'); g.fillStyle = hg; g.fillRect(0, 0, W, H); g.restore();
