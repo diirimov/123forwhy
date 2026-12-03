@@ -351,14 +351,87 @@ shot(C2s.a, C2s.b, (ctx, lt, t) => {
 });
 
 // ---------------------------------------------------------------- the square in front of the temple of the Great Mother
-function squareBack(ctx, t, o = {}) {           // sky + Palatine temple + colonnades (drawn in a parallax layer by the caller)
+// the city behind the Palatine square: hills with houses and temples, an aqueduct, pines and cypresses, in sunset haze
+function romeSkyline(ctx, t, red) {
+    const haze = (c, k) => col(mix(mix(c, '#f0b080', k), '#5a0a14', red * 0.7));
+    // far hills
+    ctx.fillStyle = haze('#a86a5a', 0.55); ctx.beginPath(); ctx.moveTo(-900, 1120);
+    [[-900, 700], [-600, 620], [-300, 680], [0, 560], [250, 620], [540, 700], [820, 560], [1100, 610], [1400, 560], [1700, 660], [2000, 720], [2000, 1120]].forEach(([x, y]) => ctx.lineTo(x, y)); ctx.closePath(); ctx.fill();
+    // houses climbing the hills (roof, wall, two rows of windows), drawn back to front
+    const r = rngFrom(77);
+    for (let row = 0; row < 3; row++) for (let i = 0; i < 26; i++) {
+        const x = -900 + i * 110 + r() * 60, w = 70 + r() * 70, hh = 50 + r() * 70 + row * 10;
+        const base = 720 + row * 90 + Math.sin(x * 0.004) * 50 - (Math.abs(x - 540) > 500 ? 60 : 0);
+        const wall = haze(['#e0b890', '#d8a070', '#f0d0a8', '#c89070'][Math.floor(r() * 4)], 0.45 - row * 0.12);
+        ctx.fillStyle = wall; ctx.fillRect(x, base - hh, w, hh + 60);
+        ctx.fillStyle = haze('#a0402a', 0.4 - row * 0.1); poly(ctx, [[x - 6, base - hh], [x + w + 6, base - hh], [x + w * 0.5, base - hh - 18 - r() * 10]]); ctx.fill();
+        ctx.fillStyle = `rgba(60,25,20,${0.35 + row * 0.1})`; for (let k = 0; k < Math.floor(w / 26); k++) { ctx.fillRect(x + 8 + k * 26, base - hh + 14, 9, 13); if (hh > 80) ctx.fillRect(x + 8 + k * 26, base - hh + 42, 9, 13); }
+        if (r() < 0.3) { glow(ctx, x + 12, base - hh + 20, 26, '#ffb060', 0.5); }
+    }
+    // a second temple on the hill to the right and a domed building to the left
+    ctx.save(); ctx.globalAlpha = 0.8; templeFront(ctx, 1080, 860, 300, 260, t, { cols: 6, acroteria: true }); ctx.restore();
+    ctx.fillStyle = haze('#e8c8a0', 0.4); ctx.fillRect(-40, 760, 200, 120); ctx.beginPath(); ctx.arc(60, 760, 100, Math.PI, 0); ctx.fill();
+    ctx.strokeStyle = 'rgba(80,40,30,0.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(60, 760, 100, Math.PI, 0); ctx.stroke();
+    // aqueduct striding across the left distance
+    ctx.fillStyle = haze('#c89878', 0.5);
+    ctx.fillRect(-900, 900, 1100, 26);
+    for (let i = 0; i < 16; i++) { const x = -900 + i * 70; ctx.fillRect(x, 926, 16, 200); ctx.fillStyle = haze('#c89878', 0.5); }
+    ctx.strokeStyle = haze('#8a5a48', 0.45); ctx.lineWidth = 4; for (let i = 0; i < 15; i++) { const x = -892 + i * 70 + 8; ctx.beginPath(); ctx.arc(x + 27, 960, 27, Math.PI, 0); ctx.stroke(); }
+    // umbrella pines and cypresses on the skyline, swaying a little
+    const pine = (x, y, s) => { ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 0.9 + x) * 0.02); ctx.scale(s, s);
+        ctx.fillStyle = haze('#3a2a1a', 0.2); ctx.fillRect(-5, -160, 10, 160);
+        ctx.fillStyle = haze('#2e4a26', 0.25); ellipse(ctx, 0, -175, 90, 34); ctx.fill(); ellipse(ctx, -40, -160, 50, 24); ctx.fill(); ellipse(ctx, 45, -162, 55, 24); ctx.fill(); ctx.restore(); };
+    const cypress = (x, y, s) => { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(Math.sin(t * 1.1 + x) * 0.025);
+        ctx.fillStyle = haze('#24402a', 0.2); ctx.beginPath(); ctx.moveTo(0, -230); ctx.quadraticCurveTo(34, -110, 18, 0); ctx.lineTo(-18, 0); ctx.quadraticCurveTo(-34, -110, 0, -230); ctx.fill(); ctx.restore(); };
+    [[-300, 830, 1.1], [300, 790, 0.9], [880, 770, 1.0], [1300, 800, 1.2]].forEach(([x, y, s]) => pine(x, y, s));
+    [[-120, 900, 1], [-80, 910, 0.8], [180, 880, 0.9], [960, 880, 1], [1000, 890, 0.8], [1500, 900, 1.1]].forEach(([x, y, s]) => cypress(x, y, s));
+    // haze over the distance
+    ctx.fillStyle = vgrad(ctx, 700, 1120, [[0, `rgba(255,190,130,${0.0})`], [1, col(mix('#ffb080', '#a01020', red), 0.45)]]); ctx.fillRect(-1000, 700, 3200, 420);
+}
+// tall festival poles with long two-tailed streamers fluttering in the wind (fill the sky, move all the time)
+function festivalPole(ctx, x, y0, y1, t, red, seed) {
+    ctx.fillStyle = '#5a3a20'; ctx.fillRect(x - 7, y1, 14, y0 - y1); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(x - 7, y1, 14, y0 - y1);
+    ctx.fillStyle = '#e0b040'; ellipse(ctx, x, y1 - 10, 14, 16); ctx.fill(); ctx.stroke();
+    const cols = [col(mix('#c0182a', '#7a0a14', red)), col(mix('#f2c040', '#a06020', red)), col(mix('#6a2a8a', '#3a0a2a', red))];
+    for (let k = 0; k < 3; k++) {
+        const top = y1 + 20 + k * 50, L = 300 - k * 50, n = 14;
+        ctx.fillStyle = cols[k]; ctx.beginPath(); ctx.moveTo(x, top);
+        const pt = (u, side) => { const wv = Math.sin(t * 5 - u * 7 + seed + k) * 26 * u + Math.sin(t * 2.3 - u * 3 + k) * 14 * u; return [x + u * L * (seed % 2 ? -1 : 1), top + side * (14 - u * 6) + wv + u * 40]; };
+        for (let i = 0; i <= n; i++) ctx.lineTo(...pt(i / n, -1));
+        ctx.lineTo(...pt(0.92, 0));
+        for (let i = n; i >= 0; i--) ctx.lineTo(...pt(i / n, 1));
+        ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(30,10,10,0.6)'; ctx.lineWidth = 2; ctx.stroke();
+    }
+}
+// big painted sunset cumulus: a cluster of lit puffs with a warm top and a shadowed belly, drifting slowly
+function cumulus(ctx, x, y, s, t, red, seed) {
+    const r = rngFrom(seed); x += Math.sin(t * 0.05 + seed) * 20 + t * 6;
+    const lit = col(mix('#fff0d8', '#ff9a7a', red)), mid = col(mix('#f4c4a0', '#c0484a', red)), shade = col(mix('#c88a8a', '#5a1020', red));
+    const puffs = []; for (let i = 0; i < 11; i++) { const u = i / 10; puffs.push([(u - 0.5) * 520 * s + (r() - 0.5) * 60 * s, -Math.sin(u * Math.PI) * 90 * s - r() * 40 * s, (50 + r() * 50 + Math.sin(u * Math.PI) * 40) * s]); }
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = shade; puffs.forEach(([px, py, pr]) => { ellipse(ctx, px, py + pr * 0.25, pr, pr * 0.8); ctx.fill(); });
+    ctx.fillStyle = mid; puffs.forEach(([px, py, pr]) => { ellipse(ctx, px - pr * 0.08, py, pr * 0.92, pr * 0.7); ctx.fill(); });
+    ctx.fillStyle = lit; puffs.forEach(([px, py, pr]) => { ellipse(ctx, px - pr * 0.18, py - pr * 0.22, pr * 0.62, pr * 0.42); ctx.fill(); });
+    ctx.fillStyle = shade; ctx.fillRect(-300 * s, 0, 600 * s, 0); ctx.restore();
+}
+function squareBack(ctx, t, o = {}) {           // sky + city + Palatine temple + colonnades + festival dressing (drawn in a parallax layer by the caller)
     const red = o.red || 0;
     skyGrad(ctx, [[0, col(mix('#6a8ab8', '#2a0610', red))], [0.4, col(mix('#f0c890', '#8e1a1e', red))], [0.62, col(mix('#ffb060', '#e0482a', red))], [0.8, col(mix('#e8783a', '#6a0a14', red))]], -400, 1500);
-    clouds(ctx, t, { y0: -100, h: 600, col: mix('#fff0d8', '#ff8a6a', red), shade: mix('#d89a7a', '#4a0a14', red), a: 0.45, seed: 8 });
-    birds(ctx, t, { y0: 60, n: 8, seed: 9, speed: 80, x0: -200 });
-    glow(ctx, 540, 820, 900, mix('#fff0c0', '#ff6a3a', red), 0.6);
+    glow(ctx, 760, 620, 520, mix('#fff0c0', '#ff5a2a', red), 0.55);                       // low sun behind the hill
+    ctx.fillStyle = col(mix('#fff4d0', '#ff8a5a', red), 0.9); ellipse(ctx, 760, 640, 70, 70); ctx.fill();
+    sunbeams(ctx, 760, 640, -Math.PI / 2 - 0.4, 1400, 1400, 7, t, mix('#ffe2a0', '#ff6a4a', red), 0.08);
+    clouds(ctx, t, { y0: -150, h: 650, col: mix('#fff0d8', '#ff8a6a', red), shade: mix('#d89a7a', '#4a0a14', red), a: 0.35, seed: 8, n: 8 });
+    cumulus(ctx, 120, 300, 1.0, t, red, 3); cumulus(ctx, 900, 200, 0.85, t, red, 5); cumulus(ctx, 480, 70, 0.7, t, red, 7); cumulus(ctx, -250, 120, 0.9, t, red, 11); cumulus(ctx, 1350, 360, 1.1, t, red, 13);
+    birds(ctx, t, { y0: 60, n: 9, seed: 9, speed: 80, x0: -200 });
+    romeSkyline(ctx, t, red);
+    glow(ctx, 540, 820, 900, mix('#fff0c0', '#ff6a3a', red), 0.45);
+    festivalPole(ctx, 105, 1120, 150, t, red, 2); festivalPole(ctx, 975, 1120, 150, t, red, 1);
+    garland(ctx, 105, 300, 300, 470, 70, t, '#d8455a', 3); garland(ctx, 780, 470, 975, 300, 70, t, '#d8455a', 4);
     templeFront(ctx, 540, 1120, 760, 680, t, { cols: 6, inner: (c, y0, h) => { glow(c, 0, y0 + h * 0.6, 260, '#ff9a40', 0.5); } });
+    garland(ctx, 190, 580, 890, 580, 60, t, '#d8455a', 5);
     [-560, 1640].forEach(x => { for (let i = 0; i < 4; i++) column(ctx, x + (x < 0 ? i * 120 : -i * 120), 560, 1120, 50); inkRect(ctx, x < 0 ? x - 60 : x - 420, 520, 480, 44, '#eadac0'); });
+    // braziers on the temple steps, smoke drifting up past the columns
+    [[250, 1120, 1], [830, 1120, 2]].forEach(([x, y, sd]) => { brazier(ctx, x, y, 0.55, t, 1, sd); incense(ctx, x, y - 120, t, 0.5, sd, 620, red > 0.5 ? '90,40,40' : '230,210,200'); });
 }
 function squareFloor(ctx, y0, y1, red = 0) {
     ctx.fillStyle = vgrad(ctx, y0, y1, [[0, col(mix('#c8a47a', '#7a2a24', red))], [1, col(mix('#6a4a38', '#2a0a0e', red))]]); ctx.fillRect(-3000, y0, 9000, y1 - y0);
@@ -515,31 +588,49 @@ function pineOfAttis(ctx, x, y, s, t) {           // the sacred stone pine of At
     ctx.restore();
 }
 shot(C5.a, C5.b, (ctx, lt, t) => {
+    // THE DAY OF BLOOD, told plainly: dusk turns red; torches are lit; the priests carry the sacred pine of Attis on a litter
+    // towards the goddess; the Galli kneel and grieve with their hands over their faces; Marcus watches, moved.
     const red = easeInOut(span(t, C5.a, C5.a + 1.4), 2);
     const stop = ST(11, 12);
     const cam = { x: 0, y: lerp(0, 120, span(t, C5.a, C5.b)), z: 1 + span(t, C5.a, C5.b) * 0.12 };
+    const ML = { ...SUN_R, warm: '#ff6a4a', rim: '#ff8a6a' };
     layer(ctx, cam, 0.2, () => squareBack(ctx, t, { red }));
-    layer(ctx, cam, 0.35, () => {
-        // crimson banners unroll from the temple's entablature, one on each accent
-        const tb = EVT('bellacc').filter(e => e >= C5.a - 0.01).slice(0, 4);
-        [[120, 0], [380, 1], [640, 2], [900, 3]].forEach(([x, i]) => { const un = tb[i] ? easeOut(span(t, tb[i], tb[i] + 0.5), 3) : 0; cloth(ctx, x - 80, 380, 160, 700, t, { color: '#9a0e1e', dark: '#3a0408', light: '#e0384a', unroll: un, seed: i, wind: 0.6 }); });
+    layer(ctx, cam, 0.55, () => {
+        cybeleCart(ctx, 540, 1350, 0.62, t, { halo: 0.3, glint: 0.2, robe: '#5a1424', eyes: 0.05 });
+        // a row of mourners in dark cloaks behind the cart, heads bowed (silhouettes against the red sky)
+        for (let i = 0; i < 9; i++) { const P = persona(940 + i), x = 40 + i * 125 + (i > 3 ? 120 : 0); if (x > 380 && x < 700) continue;
+            fig(ctx, ROMANS[(i * 7 + 2) % 40], tt => { const p = idle(holdT(tt, stop, C5.b), P, { x, y: 1440, s: 0.42, light: ML, noReact: true }); p.pitch = 0.4; p.head = (i % 2 ? 0.1 : -0.1); p.armL = arm(-20, 60, -1); p.armR = arm(i % 3 ? 20 : 30, i % 3 ? 70 : -110, 1); p.smile = 0; p.browIn = 0.8; p.lidL = p.lidR = 0.3; p.sil = '#3a0a10'; return p; }, t); }
     });
-    layer(ctx, cam, 0.55, () => { cybeleCart(ctx, 540, 1350, 0.62, t, { halo: 0.3, glint: 0.2, robe: '#5a1424', eyes: 0.05 }); });
+    layer(ctx, cam, 0.8, () => {
+        // tall torches being lit along the square
+        [[150, 0], [930, 1]].forEach(([x, i]) => { const lit = easeOut(span(t, C5.a + 0.3 + i * 0.4, C5.a + 0.8 + i * 0.4), 2);
+            ctx.fillStyle = '#3a2214'; ctx.fillRect(x - 8, 1080, 16, 520); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(x - 8, 1080, 16, 520);
+            ctx.fillStyle = '#5a3418'; poly(ctx, [[x - 26, 1060], [x + 26, 1060], [x + 14, 1100], [x - 14, 1100]]); ctx.fill(); ctx.stroke();
+            if (lit > 0) { flame(ctx, x, 1064, 70 * lit, 170 * lit, t, 1, 20 + i); glow(ctx, x, 1010, 520 * lit, '#ff7a30', 0.45 * lit); incense(ctx, x, 900, t, 0.45 * lit, 30 + i, 700, '60,30,30'); } });
+    });
     layer(ctx, cam, 1, () => {
         squareFloor(ctx, 1450, 2600, red);
-        // the pine of Attis carried across by the tree-bearers, slowly
-        const px = lerp(-200, 700, span(t, C5.a, C5.b));
-        pineOfAttis(ctx, px, 1720, 1.15, t);
-        for (let i = 0; i < 3; i++) { const P = persona(900 + i, { energy: 0.4 }); const X = u => lerp(-200, 700, span(u, C5.a, C5.b)) - 120 + i * 120;
-            fig(ctx, ROMANS[(i * 11 + 3) % 40], tt => { const p = walker(holdT(tt, stop, C5.b), P, { X, y: 1740 + i * 10, s: 0.62, light: { ...SUN_R, warm: '#ff6a4a', rim: '#ff8a6a' }, t0: C5.a, step: BEAT * 2 }); p.armL = arm(-40, -130, -1); p.armR = arm(40, -100, 1); p.pitch = 0.25; p.smile = 0; p.browIn = 0.5; return p; }, t); }
-        // the Galli in mourning: kneeling, rocking, hands to their faces
-        [[860, 1640, 0], [1000, 1700, 1], [160, 1880, 2]].forEach(([x, y, i]) => { const P = persona(910 + i);
-            fig(ctx, [C2.gallus1, C2.gallus2, C2.gallus3][i], tt => { const p = idle(holdT(tt, stop, C5.b), P, { x, y, s: 0.8, light: { ...SUN_R, warm: '#ff5a3a', rim: '#ff7a5a' } }); const rock = Math.sin(tt / BEAT * Math.PI + i) * 0.5 + 0.5;
-                p.kneel = 1; p.lean = 0.25 + rock * 0.15; p.pitch = 0.5; p.armL = arm(-30, -170, -1); p.armR = arm(30, -170, 1); p.handL = p.handR = H_OPEN; p.browIn = 1; p.lidL = p.lidR = 0.2; p.mouthOpen = 0.2 * rock; return p; }, t); });
-        // Marcus, quiet now, hand on his chest
+        // the sacred pine on a litter, carried on the shoulders of two priests, walking slowly in from the left (keeps clear of the goddess)
+        const PX = u => lerp(-280, 290, easeOut(span(u, C5.a, C5.b - 0.6), 1.4));
+        const tf = holdT(t, stop, C5.b), px = PX(tf), sh = 1318 + Math.abs(Math.sin(tf / (BEAT * 2) * Math.PI)) * -6;
+        for (let i = 0; i < 2; i++) { const P = persona(900 + i, { energy: 0.4, idleStyle: 0 }); const dx = i ? 170 : -170;
+            fig(ctx, [C2.gallus2, C2.gallus3][i], tt => { const p = walker(holdT(tt, stop, C5.b), P, { X: u => PX(u) + dx, y: 1760, s: 0.66, light: ML, t0: C5.a, step: BEAT * 2, armSwing: 0 });
+                p.armL = arm(-96, -64, -1); p.armR = arm(88, -84, 1); p.handL = p.handR = H_GRIP; p.pitch = 0.06; p.smile = 0; p.browIn = 0.7; p.lidL = p.lidR = 0.6; return p; }, t); }
+        // the litter: two poles resting on the bearers' shoulders, a gilded platform; the pine stands on it, swaying with their steps
+        const sway = Math.sin(tf / BEAT * Math.PI) * 0.03;
+        ctx.save(); ctx.translate(px, sh); ctx.rotate(sway);
+        ctx.fillStyle = '#6a3a1a'; ctx.fillRect(-230, -8, 460, 16); ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.strokeRect(-230, -8, 460, 16);
+        inkRect(ctx, -90, -40, 180, 34, '#c8902a', 2.5); ctx.fillStyle = '#8a1e2a'; ctx.fillRect(-90, -30, 180, 8);
+        pineOfAttis(ctx, 0, -40, 0.8, t);
+        ctx.restore();
+        // the Galli in mourning: kneeling, rocking, hands over their faces
+        [[880, 1660, 0], [1030, 1760, 1], [960, 1960, 2]].forEach(([x, y, i]) => { const P = persona(910 + i);
+            fig(ctx, [C2.gallus1, C2.gallus2, C2.gallus3][i], tt => { const p = idle(holdT(tt, stop, C5.b), P, { x, y, s: 0.8, light: { ...SUN_R, warm: '#ff5a3a', rim: '#ff7a5a' }, noReact: true }); const rock = Math.sin(tt / BEAT * Math.PI + i) * 0.5 + 0.5;
+                p.kneel = 1; p.lean = 0.25 + rock * 0.15; p.pitch = 0.5; p.armL = arm(-30, -170, -1); p.armR = arm(30, -170, 1); p.handL = p.handR = H_OPEN; p.browIn = 1; p.lidL = p.lidR = 0.2; p.mouthOpen = 0.2 * rock; p.smile = 0; return p; }, t); });
+        // Marcus, quiet now, hand on his chest, watching the pine pass
         shadowEll(ctx, 640, 2040, 170, 0.4);
-        fig(ctx, MARCUS, tt => { const p = idle(holdT(tt, stop, C5.b), MP, { x: 640, y: 2040, s: 1.12, light: { ...SUN_R, warm: '#ff6a4a', rim: '#ff8a6a' }, lookAt: -0.7 }); p.armR = arm(-10, 40, 1); p.handR = H_OPEN; p.browIn = 0.7; p.smile = 0; p.lidL = p.lidR = 0.8; return p; }, t);
-        petals(ctx, t, 30, [-200, 0, 1500, 2200], 14, 0.8, ['#8a0e1e', '#b01828', '#5a0610']);
+        fig(ctx, MARCUS, tt => { const p = idle(holdT(tt, stop, C5.b), MP, { x: 640, y: 2040, s: 1.12, light: ML, lookAt: -0.7, noReact: true }); p.armR = arm(-10, 40, 1); p.handR = H_OPEN; p.browIn = 0.7; p.smile = 0; p.lidL = p.lidR = 0.8; p.pitch = 0.08; return p; }, t);
+        petals(ctx, t, 26, [-200, 0, 1500, 2200], 14, 0.8, ['#7a4aa8', '#9a6ac8', '#8a0e1e']);   // violets and red petals, the flowers of Attis
     });
     grade(ctx, '#ff2a1a', 0.22 * red, 'multiply');
     vignette(ctx, 0.5 + 0.2 * red, '20,0,4');
