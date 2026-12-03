@@ -29,3 +29,23 @@ violins, creak, shovel, bats, wind, bells, risers), `song.py` (composition), `re
 Samples: VCSL (CC0), sparse checkout at `$VCSL_DIR`.
 
     cd source && python3 render.py ..
+
+---
+
+# V2 — `VAMPIRE_EPIDEMIC_V2.wav` (current)
+Same tempo, key, structure and hook DNA as V1; refined for groove and replay. V1 is preserved as
+`VAMPIRE_EPIDEMIC_FINAL.wav` and `backup_v1/`; its score is frozen in `source/song_v1.py`.
+Stereo, 48 kHz, 24-bit, 65.33 s, -11.0 LUFS, -1.15 dBTP. Sync map: `VAMPIRE_EPIDEMIC_V2_SYNC.json`
+(119 events, 4 freezes, 42 strong accents never more than 3.6 s apart).
+
+What changed:
+- **Hook:** staccato 3+3+2 call with a double G#-A wobble: `A · D · F · G#A · G#A F E`. The answer ends on an
+  octave pop (A4 to A5), and the empty half-beat after it is filled by a bat, shovel or coffin-knock reply.
+- **Opening = ending:** bar 0 and bar 35 are a tutti unison hook. Lute, dulcimer, pizzicato, a church-bell
+  carillon and the bass two octaves down all play it, with timpani on its 3+3+2 (organ and violins join at the end).
+  The loop is seamless.
+- **Groove:** four-on-the-floor heartbeat from bar 1, swing 5.5 % to 8 %, a rubber bass with slides into the
+  octaves, ghost snares, coffin knocks on the off-beats, 16th tambourine.
+- **Freezes** (band stops, a heartbeat, creak or bats reply): 6.7 s, 17.5 s, 31.8 s, 58.9 s.
+- **Finale:** carillon bells double the hook, timpani on every downbeat, a 16th "drive" bass, a freeze at 58.9 s,
+  then a bomb on B-flat. The last bar is the tutti hook, then the coffin slam.

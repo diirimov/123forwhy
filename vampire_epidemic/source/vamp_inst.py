@@ -499,3 +499,85 @@ def bass(midi, dur, vel=1.0, bright=1.0, growl=0.0):
 
 def sub_bass(midi, dur, vel=1.0):
     return I.sub(midi, dur, vel, release=0.03)
+
+
+# =========================================================================== V2 additions
+def bass_v2(midi, dur, vel=1.0, slide=0.0, growl=0.6, bright=1.0):
+    """rubber bounce bass: the V1 bass with a pitch slide into the note (portamento from `slide` semitones)
+    and a mid-range growl so the bounce reads on phone speakers"""
+    n = int((dur + 0.025) * SR)
+    t = np.arange(n) / SR
+    f = mtof(midi) * 2 ** ((slide * np.exp(-t / 0.028)) / 12)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    core = np.sin(ph) + 0.25 * np.sin(2 * ph)
+    saw = np.zeros(n)
+    for k in range(2, int(min(36, 9000 / mtof(midi)))):
+        saw += np.sin(k * ph) / k * (-1) ** k
+    k_env = np.exp(-t / 0.06)
+    dark = lp(saw, 220, 0.9)
+    brt = lp(saw, 300 + 1700 * bright * vel, 1.1)
+    body = core + 0.9 * (dark + (brt - dark) * k_env)
+    env = adsr(n, 0.002, 0.07, 0.75, 0.022)
+    y = np.tanh(2.2 * body * env) / np.tanh(2.2)
+    if growl > 0:
+        g = hp(np.tanh(4 * y), 300)
+        g = bp(g, 900, 0.8) * 0.5 + bp(g, 1800, 1.0) * 0.25
+        y = y + g * growl * 0.35
+    pick = bp(noise(n), 1500, 1.0) * np.exp(-t / 0.005) * 0.12 * vel
+    return (y + pick) * vel * 0.5
+
+
+_wb = []
+
+
+def coffin_knock(vel=1.0, pitch=-9, body=1.0):
+    """knuckles on a coffin lid: woodblock pitched down + hollow box resonance"""
+    if not _wb:
+        for p in sorted(glob.glob(os.path.join(V, "Idiophones/Struck Idiophones/Woodblock/wood_click_f*.wav")) +
+                        sorted(glob.glob(os.path.join(V, "Idiophones/Struck Idiophones/Woodblock/wood_click_mp*.wav")))):
+            x = S.onset_trim(S.load(p), 0.02)
+            _wb.append(x / (np.abs(x).max() + 1e-9))
+    x = _wb[rng().integers(len(_wb))]
+    y = resample_play(x, 2 ** (pitch / 12))
+    n = int(0.3 * SR)
+    y = np.pad(y, (0, max(0, n - len(y))))[:n]
+    t = np.arange(n) / SR
+    box = (bp(noise(n), 240, 4.0) * 1.2 + bp(noise(n), 520, 5.0) * 0.6) * np.exp(-t / 0.05) * body
+    thump = np.sin(2 * np.pi * 110 * t) * np.exp(-t / 0.03) * 0.5 * body
+    y = y * np.exp(-t / 0.06) + box * 0.5 + thump
+    return y / (np.abs(y).max() + 1e-9) * vel * 0.6
+
+
+_BELL_LABELS = {"C3": 48, "D3": 50, "E3": 52, "F#3": 54, "G#3": 56, "A#3": 58, "C4": 60, "D4": 62, "E4": 64}
+
+
+def bell_note(midi, vel=1.0, length=2.5):
+    """carillon: the tubular bell nearest to `midi`, retuned (bells an octave+ below the lead)"""
+    lab = min(_BELL_LABELS, key=lambda k: abs(_BELL_LABELS[k] - midi))
+    x = _chime(lab)
+    rr = 2 ** ((midi - _BELL_LABELS[lab]) / 12)
+    y = np.stack([resample_play(x[:, c], rr) for c in range(2)], 1)
+    n = min(len(y), int(length * SR))
+    y = y[:n] / (np.abs(y[:n]).max() + 1e-9)
+    R = int(0.4 * SR)
+    y[-R:] *= np.linspace(1, 0, R)[:, None] ** 2
+    return y * vel
+
+
+def pizz(midi, vel=1.0):
+    """violin pizzicato: plucked string (Karplus-Strong-like modal) through the violin body"""
+    f0 = float(mtof(midi))
+    n = int(0.6 * SR)
+    t = np.arange(n) / SR
+    y = np.zeros(n)
+    for k in range(1, 18):
+        fk = k * f0
+        if fk > 12000:
+            break
+        a = abs(np.sin(np.pi * k * 0.22)) / k ** 0.9
+        y += a * np.sin(2 * np.pi * fk * t + rng().uniform(0, 6)) * np.exp(-t / (0.32 / (1 + fk / 1500)))
+    y += bp(noise(n), 2500, 1.0) * np.exp(-t / 0.003) * 0.3
+    y = peq(peq(peq(hp(y, 200), 290, 3, 2), 2700, 3, 1.3), 1000, -2, 1.5)
+    a = int(0.001 * SR)
+    y[:a] *= np.linspace(0, 1, a)
+    return y / (np.abs(y).max() + 1e-9) * vel * 0.4

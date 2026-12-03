@@ -15,8 +15,8 @@ import dsp as D
 from dsp import SR
 import song as SG
 
-OUT_WAV = "VAMPIRE_EPIDEMIC_FINAL.wav"
-OUT_JSON = "VAMPIRE_EPIDEMIC_SYNC.json"
+OUT_WAV = "VAMPIRE_EPIDEMIC_V2.wav"
+OUT_JSON = "VAMPIRE_EPIDEMIC_V2_SYNC.json"
 TARGET_LUFS = -11.0
 CEIL_DBTP = -1.0
 
@@ -24,7 +24,7 @@ CEIL_DBTP = -1.0
 MIX = {
     "kick":    dict(g=-6.5, hp=28, lp=14000, eq=[(48, 2.0, 1.0), (280, -3.0, 1.0), (3200, 2.0, 1.0)], w=0.0),
     "lub":     dict(g=-6.0, hp=35, lp=1800, eq=[(70, 1.5, 1.0)], w=0.0, duck=-3),
-    "clap":    dict(g=1.0, hp=300, lp=15000, eq=[(1400, 2.0, 1.0), (6000, 1.5, 0.8)], comp=(-20, 3.0, 0.002, 0.08),
+    "clap":    dict(g=3.0, hp=300, lp=15000, eq=[(1400, 2.0, 1.0), (6000, 1.5, 0.8)], comp=(-20, 3.0, 0.002, 0.08),
                     room=0.22, plate=0.18, w=1.3),
     "snare":   dict(g=-6.0, hp=160, lp=14000, eq=[(220, 2.0, 1.2), (5000, 2.0, 1.0)], comp=(-20, 3.0, 0.002, 0.1),
                     room=0.2, plate=0.1, w=0.8),
@@ -60,19 +60,34 @@ MIX = {
                     room=0.1, hall=0.25, duck=-6, w=1.4),
     "org_lead": dict(g=8.0, hp=150, lp=10000, eq=[(350, -2.0, 1.0), (2000, 1.5, 1.0)], comp=(-22, 2.0, 0.005, 0.12),
                      room=0.1, plate=0.1, hall=0.2, duck=-3, w=1.1),
-    "bells":   dict(g=-5.0, hp=150, lp=6000, eq=[(2500, -2.0, 1.0)], hall=0.8, dry=0.45, duck=-3, w=1.5),
+    "bells":   dict(g=-3.0, hp=150, lp=6000, eq=[(2500, -2.0, 1.0)], hall=0.8, dry=0.45, duck=-3, w=1.5),
     "creak":   dict(g=-4.0, hp=120, lp=9000, eq=[(950, 1.0, 1.2)], room=0.25, hall=0.2, w=1.0),
-    "bats":    dict(g=-2.0, hp=250, lp=12000, room=0.15, hall=0.12, w=1.4),
+    "bats":    dict(g=2.0, hp=250, lp=12000, room=0.15, hall=0.12, w=1.4),
     "wind":    dict(g=-11.0, hp=250, lp=9000, hall=0.2, duck=-4, w=1.5),
     "riser":   dict(g=-10.0, hp=250, lp=14000, hall=0.25, w=1.3),
-    "impact":  dict(g=-4.0, hp=25, lp=14000, eq=[(45, 1.5, 1.0), (300, -2.0, 1.0)], hall=0.25, w=1.2),
+    "knock":   dict(g=-6.0, hp=90, lp=9000, eq=[(240, 1.5, 1.2), (1200, 1.5, 1.0)], comp=(-20, 3.0, 0.001, 0.06),
+                    room=0.22, w=1.2),
+    "heartfx": dict(g=-8.0, hp=28, lp=6000, eq=[(55, 1.5, 1.0)], room=0.1, hall=0.15, w=0.0),
+    "carillon": dict(g=-10.0, hp=200, lp=7000, eq=[(2500, -1.5, 1.0)], plate=0.1, hall=0.45, dry=0.7, duck=-2, w=1.5),
+    "pizz":    dict(g=-3.0, hp=250, lp=11000, eq=[(2700, 1.0, 1.0)], comp=(-22, 2.5, 0.001, 0.06),
+                    room=0.15, plate=0.1, w=1.3),
+    "impact":  dict(g=-6.5, hp=25, lp=14000, eq=[(45, 1.5, 1.0), (300, -2.0, 1.0)], hall=0.25, w=1.2),
 }
 STEMS = {"drums": ["kick", "lub", "clap", "snare", "toms", "frame"],
-         "percussion": ["hats", "ohat", "tamb", "darb", "shovel"],
+         "percussion": ["hats", "ohat", "tamb", "darb", "shovel", "knock"],
          "bass": ["bass", "sub"],
-         "lead": ["lute", "dulc", "vln", "org_lead"],
+         "lead": ["lute", "dulc", "vln", "org_lead", "pizz"],
          "harmony": ["harp", "casc", "vln_lo", "chop", "psal", "organ"],
-         "sound_design": ["bells", "creak", "bats", "wind", "riser", "impact"]}
+         "sound_design": ["bells", "carillon", "creak", "bats", "wind", "riser", "impact", "heartfx"]}
+NO_GAP = {"heartfx", "creak", "bats", "bells", "riser", "impact", "wind", "shovel"}
+
+
+def apply_gaps(x):
+    g = np.ones(len(x))
+    for t0, t1 in SG.GAPS:
+        g[int(t0 * SR):int(t1 * SR)] = 0.0
+    g = uniform_filter1d(g, int(0.005 * SR))
+    return x * g[:, None]
 
 
 def chain(x, p):
@@ -95,7 +110,7 @@ def mix(T):
     ir_room = D.make_ir(0.6, predelay=0.006, damp_hi=7000, damp_lo=150, size=0.5, seed=11)
     ir_plate = D.make_ir(1.4, predelay=0.012, damp_hi=9000, damp_lo=250, er=False, size=0.3, seed=12, diffusion_ms=4)
     ir_hall = D.make_ir(3.0, predelay=0.03, damp_hi=5000, damp_lo=160, size=1.8, seed=13)   # a stone church
-    kick_times = [t for t, v in SG.KICKS if v >= 0.6]
+    kick_times = [t for t, v in SG.KICKS if v >= 0.6 and not any(a <= t < b for a, b in SG.GAPS)]
     bus = {k: np.zeros((SG.N, 2)) for k in ("room", "plate", "hall", "dly")}
     out = {}
     for name, tr in T.items():
@@ -106,6 +121,8 @@ def mix(T):
         x = chain(x, p) * D.db(p["g"])
         if p.get("duck"):
             x = D.duck(x, kick_times, p["duck"], att=0.002, hold=0.02, rel=0.12)
+        if name not in NO_GAP:
+            x = apply_gaps(x)
         for k in ("room", "plate", "hall", "dly"):
             if p.get(k):
                 bus[k] += x * p[k]
@@ -120,7 +137,7 @@ def mix(T):
             if k < 2:
                 row[a["name"] + "@" + str(a["bar"])] = -180.0; continue
             e = np.sqrt((seg[:k * w] ** 2).mean(axis=1).reshape(k, w).mean(axis=1))
-            row[a["name"] + "@" + str(a["bar"])] = round(float(D.todb(np.percentile(e, 90) + 1e-9)), 1)
+            row[a["name"] + "@" + str(a["bar"])] = round(float(D.todb(np.percentile(e, 99) + 1e-9)), 1)
         stats[name] = row
     if os.environ.get("VAMP_STATS"):
         json.dump(stats, open(os.environ["VAMP_STATS"], "w"), indent=0)
@@ -135,7 +152,7 @@ def mix(T):
     return out, dict(room=rooms, plate=plates, hall=halls, dly=dly * 0.55)
 
 
-SECTION_GAIN = {"hook": 0.3, "groove": 0.6, "dark_verse": 0.5, "build": 0.2, "turn": 0.4, "variation": 0.8,
+SECTION_GAIN = {"hook": 0.3, "groove": 0.6, "dark_verse": 1.2, "build": 0.2, "turn": 0.4, "variation": 0.8,
                 "finale": 0.8, "last_call": 0.4, "end": 0.6}
 
 
@@ -222,7 +239,7 @@ def write_json(path, lu, tp):
         beats.append(dict(t=round(SG.t_of(bar, bt * 4), 3), bar=bar, beat=bt + 1))
     hook = [dict(t=round(SG.t_of(0, p), 3), dur=round(d * SG.S16, 3), note=n) for p, d, n in SG.CALL]
     data = dict(
-        title="THE VAMPIRE EPIDEMIC - 1732",
+        title="THE VAMPIRE EPIDEMIC - 1732 (V2)", freezes=[[round(a, 3), round(b, 3)] for a, b in SG.GAPS],
         file=OUT_WAV, bpm=SG.BPM, key="D minor (Hungarian/Balkan raised 4th G#)", meter="4/4 with 3+3+2 accents",
         duration_s=round(SG.TOTAL, 3), bar_s=round(SG.BAR, 5), beat_s=round(SG.BEAT, 5), swing_16th=SG.SWING,
         loudness_lufs=round(lu, 2), true_peak_dbtp=round(tp, 2),
