@@ -27,13 +27,18 @@ function shroud(ctx, t, L) {
     glow(ctx, 900, 1150, 700, L.key, 0.22 * L.k, 'source-over');
     ctx.restore();
 }
+let S25_OFF = null;
 shot(B(25), B(26), (ctx, tl, t) => {
     const u = tl / BAR, cam = bcam({ x: 0, y: lerp(0, -30, u), z: lerp(1.0, 1.08, u) }, t, { kick: 0.015 });
     const L = withK(L_FIREr, t);
     ctx.fillStyle = '#0c0705'; ctx.fillRect(0, 0, W, H);
     at1(ctx, cam, () => {
         // the mourners behind, out of focus
-        ctx.save(); ctx.filter = 'blur(10px)'; ceremony(ctx, t, { x: 0, y: 650, z: 1.7 }, { body: false, fireOn: false }); ctx.restore();
+        // drawn once at half size, then blurred once (a ctx.filter over the whole set blurred every stroke: minutes per frame)
+        const off = (S25_OFF ||= Object.assign(document.createElement('canvas'), { width: W / 2, height: H / 2 })), oc = off.getContext('2d');
+        oc.setTransform(1, 0, 0, 1, 0, 0); oc.clearRect(0, 0, off.width, off.height); oc.setTransform(0.5, 0, 0, 0.5, 0, 0);
+        ceremony(oc, t, { x: 0, y: 650, z: 1.7 }, { body: false, fireOn: false });
+        ctx.save(); ctx.filter = 'blur(5px)'; ctx.drawImage(off, 0, 0, W, H); ctx.restore();
         ctx.fillStyle = 'rgba(8,4,2,0.4)'; ctx.fillRect(-300, -300, 1700, 2600);
         glow(ctx, 1000, 600, 700, '#ff7a2a', 0.3 * flick(t, 3));
         shroud(ctx, t, L);
