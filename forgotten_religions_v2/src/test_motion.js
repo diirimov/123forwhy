@@ -7,7 +7,7 @@ window.ready = (async () => {
 const ROM = crowdOf('roman', 8, 3);
 const DANCERS = [
     { ch: C2.gallus1, P: persona(1, { moveset: 'gallus' }), move: 'drum', x: 200, y: 900 },
-    { ch: ROM[0], P: persona(2), move: 'aulos', x: 540, y: 900 },
+    { ch: ROM[0], P: persona(2), move: 'sway', x: 540, y: 900 },
     { ch: C2.gallus2, P: persona(3), move: 'cymbal', x: 880, y: 900 },
     { ch: ROM[1], P: persona(4), move: 'clap', x: 200, y: 1500 },
     { ch: ROM[2], P: persona(5), move: 'hop', x: 540, y: 1500 },

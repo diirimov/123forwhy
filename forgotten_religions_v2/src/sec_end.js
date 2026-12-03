@@ -98,6 +98,4 @@ shot(E1.a, E1.b, (ctx, lt, t) => {
     if (loopK > 0) { ctx.save(); ctx.globalAlpha = loopK; borrow(SB(8), SB(8) + 0.05, ctx, t); ctx.restore(); }
     vignette(ctx, 0.7);
 });
-cap(E1.a + 0.15, SB(30) - 0.1, ['Today, only fragments remain.'], ['fragments']);
-cap(SB(30) + 0.05, TAG - 0.05, ['But once, they danced, feasted', 'and prayed to forgotten gods.'], ['forgotten', 'gods']);
 title(BUTTON + 0.05, E1.b - 0.45, ['ONCE WORSHIPPED.', 'NOW ALMOST', 'FORGOTTEN.'], null, { y: 860, size: 96 });

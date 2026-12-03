@@ -268,3 +268,16 @@ function fgHeads(ctx, t, xs, y, s, colr = '#120a0c', bob = 0) {
         ctx.beginPath(); ctx.moveTo(x - 190 * s, y + 200 * s); ctx.bezierCurveTo(x - 180 * s, y - 120 * s + b, x - 80 * s, y - 210 * s + b, x, y - 210 * s + b); ctx.bezierCurveTo(x + 80 * s, y - 210 * s + b, x + 180 * s, y - 120 * s + b, x + 190 * s, y + 200 * s); ctx.fill();
     });
 }
+// a loose flock crossing the sky: small ink "v" birds, each flapping at its own rate (background life)
+function birds(ctx, t, o = {}) {
+    const r = rngFrom(o.seed || 21), n = o.n || 7, y0 = o.y0 ?? 200, sp = o.speed ?? 70, span_ = o.w ?? 2600;
+    ctx.save(); ctx.strokeStyle = o.col || 'rgba(40,24,20,0.75)'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let i = 0; i < n; i++) {
+        const ox = r() * 500, oy = r() * 160, sz = (o.s ?? 1) * (9 + r() * 7), fr = 5 + r() * 3, ph = r() * TAU;
+        const x = ((ox + t * sp * (0.85 + r() * 0.3)) % span_) - 300 + (o.x0 || 0), y = y0 + oy + Math.sin(t * 0.9 + i) * 14;
+        const f = Math.sin(t * fr + ph), wy = f * sz * 0.7;
+        ctx.lineWidth = Math.max(2, sz * 0.22);
+        ctx.beginPath(); ctx.moveTo(x - sz, y - wy); ctx.quadraticCurveTo(x - sz * 0.4, y - wy * 0.2 - sz * 0.25, x, y); ctx.quadraticCurveTo(x + sz * 0.4, y - wy * 0.2 - sz * 0.25, x + sz, y - wy); ctx.stroke();
+    }
+    ctx.restore();
+}

@@ -70,6 +70,7 @@ function persona(seed, o = {}) {
         blink: 2.4 + r() * 2.6, blinkOff: r() * 7, gazeRate: 0.7 + r() * 1.2, gazeAmt: 0.5 + r() * 0.5,
         moveset: 'crowd', phrase: 2 + Math.floor(r() * 2), offset: Math.floor(r() * 4),
         headStyle: r(), shimmyAmt: r(), smile: r() * 0.6, rr: r,
+        buddy: r() < 0.5 ? -1 : 1, glanceOff: r() * 8, expr: ['joy', 'joy', 'trance', 'cool', 'joy'][Math.floor(r() * 5)], idleStyle: Math.floor(r() * 4),
     };
     Object.assign(P, o);
     P.moves = o.moves || MOVESETS[P.moveset] || MOVESETS.crowd;
@@ -108,16 +109,20 @@ function groove(t, P, k = 1) {
     const e = P.energy * k;
     // knee bounce: a dip that lands on the beat ("down") or on the off-beat ("up"), with a soft rebound
     const ph = (P.feel === 'down' ? b : b + 0.5) % 1;
-    const dip = Math.pow(Math.max(0, Math.cos(ph * Math.PI)), 3) ;     // 1 at the beat, quickly up
+    const dipAt = q => Math.pow(Math.max(0, Math.cos((((q % 1) + 1) % 1) * Math.PI)), 3);
+    const dip = dipAt(ph);
+    const dipLate = dipAt(ph - 0.14);                                   // the head and shoulders arrive a little after the knees
     const bob = (dip * 22 - 6) * e * P.amp;
     // weight shift over two beats: the hips travel to the standing leg, the shoulders answer the other way
     const w = Math.sin((b / 2) * Math.PI + P.seed) * e;
+    const fig8 = Math.sin(b * TAU + P.seed * 2) * 5 * e * P.amp;      // small hip figure-eight on every beat
     const st = P.stance;
     const footL = [-st + Math.min(0, w) * 6, -Math.max(0, w) * 7 * e], footR = [st + Math.max(0, w) * 6, -Math.max(0, -w) * 7 * e];
     return {
-        bob, hipX: w * 20 * P.amp, chestX: -w * 8 * P.amp, lean: w * 0.035,
-        shL: Math.max(0, -w) * 0.45, shR: Math.max(0, w) * 0.45,
-        head: -w * 0.06 + Math.sin(b * Math.PI + 0.6) * 0.03 * e, pitch: dip * 0.12 * e,
+        bob, hipX: w * 22 * P.amp + fig8, chestX: -w * 11 * P.amp - fig8 * 0.5, lean: w * 0.03,
+        spine: -w * 0.05,                                                // contrapposto: hips one way, chest curving back
+        shL: Math.max(0, -w) * 0.5 + dipLate * 0.22 * e, shR: Math.max(0, w) * 0.5 + dipLate * 0.22 * e,
+        head: -w * 0.07 + Math.sin(b * Math.PI + 0.6) * 0.035 * e, pitch: dipLate * 0.13 * e,
         footL, footR,
     };
 }
@@ -131,7 +136,7 @@ const MOVES = {
     },
     sway(t, P, k) {
         const b = (t - P.lag) / BEAT, w = Math.sin(b / 4 * Math.PI * 2 + P.seed);
-        return { armL: arm(-70 + w * 30, 40 - k * 60, -1), armR: arm(70 + w * 30, 40 - k * 60, 1), handL: H_OPEN, handR: H_OPEN, lean: w * 0.08, head: w * 0.12, smile: 0.4 };
+        return { armL: arm(-205, -50 + w * 70 * k, -1), armR: arm(205, -50 - w * 70 * k, 1), handL: { ...H_OPEN, rot: w * 0.4 }, handR: { ...H_OPEN, rot: w * 0.4 }, lean: w * 0.08, head: w * 0.12, smile: 0.5, lidL: 0.7, lidR: 0.7 };
     },
     clap(t, P, k) {     // claps on the claps and the bell accents, arms swinging out between
         const L = EVT('clap'); const c = clamp(accentList(L, t - P.lag, { antic: 0.12, decay: 0.12, dip: 0.0, wob: 0 }));
@@ -170,7 +175,9 @@ const MOVES = {
     },
     shimmy(t, P, k) {   // shoulders alternate on the 8ths, hands on the hips
         const tt = t - P.lag, e = Math.sin(tt / (BEAT / 2) * Math.PI);
-        return { shL: e * 0.9, shR: -e * 0.9, chestX: e * 10, armL: arm(-120, 110, -1), armR: arm(120, 110, 1), handL: H_FIST, handR: H_FIST, head: -e * 0.08, smile: 0.8, browOut: 0.4 };
+        const lo = Math.sin(tt / (BEAT * 2) * Math.PI);    // forearms in front of the chest, pumping with the shoulders; hands drift down and up over two beats
+        return { shL: e * 0.9, shR: -e * 0.9, chestX: e * 12, hipX: -e * 8, armL: arm(-70 - e * 18, -50 + e * 30 + lo * 24, -1), armR: arm(70 - e * 18, -50 - e * 30 + lo * 24, 1),
+            handL: { ...H_REL, rot: -0.3 + e * 0.3 }, handR: { ...H_REL, rot: 0.3 + e * 0.3 }, head: -e * 0.08, smile: 0.8, browOut: 0.4, mouthOpen: 0.12 };
     },
     hop(t, P, k) {      // jumps on the bell "ping" (the high note at step 14) with a squat before it
         const pings = EVT('ping'), tt = t - P.lag;
@@ -181,7 +188,9 @@ const MOVES = {
         else if (x >= 0 && x < 0.34) { const u = x / 0.34; y = -Math.sin(u * Math.PI) * 120 * k; lift = Math.sin(u * Math.PI) * 30; squat = u > 0.85 ? (u - 0.85) / 0.15 * 30 : -10; }
         else if (x >= 0.34 && x < 0.5) squat = (1 - (x - 0.34) / 0.16) * 30;
         const up = clamp(-y / 120);
-        return { y, bob: squat, armL: arm(-90 - up * 40, lerp(60, -300, up), -1), armR: arm(90 + up * 40, lerp(60, -300, up), 1), handL: H_OPEN, handR: H_OPEN,
+        const sw = Math.sin((tt - P.lag) / BEAT * Math.PI + P.seed) * (1 - up);     // between jumps the arms swing loosely with the groove
+        const sq = squat / 40;                                                    // and pull back as the knees load
+        return { y, bob: squat, armL: arm(lerp(-100 + sw * 34 - sq * 24, -130, up), lerp(172 - Math.abs(sw) * 26 - sq * 20, -300, up), -1), armR: arm(lerp(100 + sw * 34 + sq * 24, 130, up), lerp(172 - Math.abs(sw) * 26 - sq * 20, -300, up), 1), handL: up > 0.3 ? H_OPEN : H_REL, handR: up > 0.3 ? H_OPEN : H_REL,
             liftAll: lift, mouthOpen: up * 0.5, smile: 0.9, browOut: up * 0.6 };
     },
     watch(t, P, k) {    // spectator: arms folded / hand on hip, nods with the kick, cheers on the crash
@@ -261,7 +270,27 @@ function dancer(t, P, o = {}) {
     if (o.flip !== undefined && !mv.flip) p.flip = o.flip;
     if (mv.flip) p.flip = o.flip ? !mv.flip : mv.flip;
     p.smile = Math.max(p.smile || 0, P.smile * 0.6);
+    respond(p, t, P, o);
     return life(p, t, P, o);
+}
+// shared reactions: big hits lift the whole body, faces respond, and neighbours glance at each other
+function respond(p, t, P, o = {}) {
+    const tt = t - P.lag * 0.5;
+    const hit = Math.max(decayFrom('crash', tt, 0.35), decayFrom('impact', tt, 0.4));
+    const calm = !!o.calm;     // listeners / serious scenes: react with the body and brows, never a forced smile
+    if (hit > 0.01) { p.bob = (p.bob || 0) - hit * (calm ? 6 : 16); p.pitch = (p.pitch || 0) - hit * (calm ? 0.06 : 0.16); p.browOut = Math.max(p.browOut || 0, hit * (calm ? 0.5 : 0.8)); if (!calm) { p.mouthOpen = Math.max(p.mouthOpen || 0, hit * 0.45); p.smile = Math.max(p.smile || 0, hit * 0.8); } }
+    const bl = decayFrom('ping', tt, 0.25); if (bl > 0.01) p.browOut = Math.max(p.browOut || 0, bl * 0.45);
+    // personality
+    if (calm) { /* keep the scene's expression */ }
+    else if (P.expr === 'trance') { p.lidL = Math.min(p.lidL ?? 1, 0.55); p.lidR = Math.min(p.lidR ?? 1, 0.55); p.head = (p.head || 0) + 0.05; p.smile = Math.max(p.smile || 0, 0.35); }
+    else if (P.expr === 'cool') { p.browL = (p.browL || 0) + 0.25; p.smile = Math.max(p.smile || 0, 0.45); }
+    else { p.smile = Math.max(p.smile || 0, 0.6); }
+    // glance at a neighbour for about a bar every few bars (not when the scene directs the gaze)
+    if (o.lookAt === undefined && !o.noGlance) {
+        const per = 3 * BAR + (P.seed % 3) * BAR, u = ((t + P.glanceOff) % per) / per, win = clamp(Math.min((u - 0.55) / 0.06, (0.85 - u) / 0.06));
+        if (win > 0) { p.lookX = (p.lookX || 0) + P.buddy * 0.9 * win; p.yaw = (p.yaw || 0) + P.buddy * 0.22 * win; p.head = (p.head || 0) + P.buddy * 0.06 * win; if (!calm) p.smile = Math.max(p.smile || 0, 0.5 + 0.4 * win); p.browOut = Math.max(p.browOut || 0, 0.3 * win); }
+    }
+    return p;
 }
 function P_(o) { const p = P(o); p.pray = false; return p; }
 
@@ -295,13 +324,13 @@ function walk(t, P, o) {
     // stance foot = the one that most recently landed
     const stanceLeft = n % 2 === 0;
     const bob = (Math.abs(Math.cos(u * Math.PI)) * 16 - 8) * (o.bounce ?? 1);     // lowest at contact
-    const sway = (stanceLeft ? -1 : 1) * Math.sin(u * Math.PI) * 12;
+    const sway = (stanceLeft ? -1 : 1) * Math.sin(u * Math.PI) * 15;
     const swing = Math.cos((tt - t0) / step * Math.PI) * (o.armSwing ?? 1);       // arms opposite to the legs
     return {
-        footL, footR, bob, hipX: sway, chestX: -sway * 0.4, lean: dir * 0.05 * (o.leanK ?? 1),
+        footL, footR, bob, hipX: sway, chestX: -sway * 0.45 + swing * 4 * dir, lean: dir * 0.05 * (o.leanK ?? 1), spine: -sway * 0.002,
         shL: stanceLeft ? 0.25 : -0.1, shR: stanceLeft ? -0.1 : 0.25,
         armL: arm(-104 + swing * 30 * dir, 172 - Math.max(0, swing) * 24, -1), armR: arm(104 - swing * 30 * dir, 172 - Math.max(0, -swing) * 24, 1),
-        head: -sway * 0.004, pitch: -bob * 0.004, yaw: dir * 0.35 * (o.yawK ?? 1),
+        head: -sway * 0.005, pitch: -bob * 0.006 + 0.03, yaw: dir * 0.35 * (o.yawK ?? 1),
     };
 }
 
@@ -316,9 +345,15 @@ function walker(t, P, o) {
 
 // standing idle with weight shifts (for listeners, merchants, guards)
 function idle(t, P, o = {}) {
-    const g = groove(t, P, (o.k ?? 0.25));
-    const p = P_(Object.assign(g, { armL: arm(...REST_L, -1), armR: arm(...REST_R, 1), handL: H_REL, handR: H_REL }, o.pose || {}));
+    const g = groove(t, P, (o.k ?? 0.3));
+    const nod = accent('kick', t - P.lag, { antic: 0.05, decay: 0.12, dip: 0.1 }) * 0.04 * (o.k ?? 0.3) / 0.3;
+    // each listener has a resting habit: arms down, hands clasped, a hand on the hip, or arms folded
+    const st = o.style ?? P.idleStyle;
+    const AR = [[arm(...REST_L, -1), arm(...REST_R, 1)], [arm(-24, 150, -1), arm(24, 156, 1)], [arm(-124, 112, -1), arm(...REST_R, 1)], [arm(30, 40, -1), arm(-30, 46, 1)]][st] || [arm(...REST_L, -1), arm(...REST_R, 1)];
+    const arms = { armL: AR[0], armR: AR[1], handL: st === 2 ? H_FIST : H_REL, handR: H_REL };
+    const p = P_(Object.assign(g, arms, { pitch: (g.pitch || 0) + nod }, o.pose || {}));
     p.x = o.x || 0; p.y = o.y || 0; p.s = o.s || 1; if (o.light) p.light = o.light; if (o.flip !== undefined) p.flip = o.flip;
+    if (!o.noReact) respond(p, t, P, Object.assign({ noGlance: o.lookAt !== undefined, calm: true }, o));
     return life(p, t, P, o);
 }
 function noteOn(name, t, tau = 0.1) { return decayFrom(name, t, tau); }

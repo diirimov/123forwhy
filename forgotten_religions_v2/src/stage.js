@@ -45,13 +45,13 @@ const CAPS = [];
 const CAP_Y = 1495;
 function cap(t0, t1, lines, hl = [], o = {}) { CAPS.push(Object.assign({ t0, t1, lines: Array.isArray(lines) ? lines : [lines], hl }, o)); }
 function drawCaption(ctx, t, c) {
-    if (t < c.t0 - 0.05 || t > c.t1 + 0.16) return;
-    const inA = easeOut(span(t, c.t0, c.t0 + 0.18), 3), outA = easeIn(span(t, c.t1, c.t1 + 0.14), 2);
+    if (t < c.t0 - 0.02 || t > c.t1 + 0.12) return;
+    const inA = easeOut(span(t, c.t0, c.t0 + 0.09), 2), outA = easeIn(span(t, c.t1, c.t1 + 0.1), 2);   // short fades: more reading time
     const a = inA * (1 - outA); if (a <= 0.003) return;
-    const size = c.size || 66, lh = size * 1.2, y0 = (c.y || CAP_Y) - (c.lines.length - 1) * lh / 2;
+    const size = c.size || 70, lh = size * 1.2, y0 = (c.y || CAP_Y) - (c.lines.length - 1) * lh / 2;
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     let size2 = size; ctx.font = `${c.weight || 800} ${size2}px ${c.font || 'Inter'}`; const maxW = Math.max(...c.lines.map(l => ctx.measureText(l).width)); if (maxW > W - 90) { size2 = size * (W - 90) / maxW; ctx.font = `${c.weight || 800} ${size2}px ${c.font || 'Inter'}`; }
-    const sc = 1 + 0.06 * (1 - inA);
+    const sc = 1 + 0.035 * (1 - inA);
     ctx.translate(W / 2, y0 + lh * (c.lines.length - 1) / 2); ctx.scale(sc, sc); ctx.translate(-W / 2, -(y0 + lh * (c.lines.length - 1) / 2));
     const bh = lh * c.lines.length + 80, by = y0 - lh / 2 - 40, g = ctx.createLinearGradient(0, by, 0, by + bh);
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.25, `rgba(0,0,0,${0.55 * a})`); g.addColorStop(0.75, `rgba(0,0,0,${0.55 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)');

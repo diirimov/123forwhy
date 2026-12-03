@@ -8,7 +8,7 @@
 'use strict';
 const NIGHT = { x: 0.7, warm: '#ffb060', rim: '#ffc890', k: 1, cool: '#05081a' };
 const MOON = { x: -0.5, warm: '#a8c0ff', rim: '#b8ccff', k: 0.8, cool: '#02040e' };
-const GAIUS = C2.gaius, GP = persona(1201, { energy: 0.7, blink: 3.2, smile: 0.1 });
+const GAIUS = C2.gaius, GP = persona(1201, { energy: 0.7, blink: 3.2, smile: 0.1, idleStyle: 0 });
 const INIS = crowdOf('initiate', 24, 41);
 
 // ---------------------------------------------------------------- night street
@@ -116,7 +116,6 @@ shot(M1b.a, M1b.b, (ctx, lt, t) => {
     flash(ctx, Math.max(0, clasp) * 0.15, '255,200,140');
     vignette(ctx, 0.6);
 });
-cap(M1b.a - 0.6, SB(14) - 0.1, ['Members called themselves', '“those united by the handshake”.'], ['handshake']);
 
 // ---------------------------------------------------------------- the underground: stairs + mithraeum hall
 function stairsDown(ctx, t, camX, camY, g) {
@@ -251,7 +250,6 @@ shot(M3.a, M3.b, (ctx, lt, t) => {
     dustMotes(ctx, t, 50, [0, 300, W, 1500], '#ffd8a0', 8, 0.4);
     vignette(ctx, 0.65);
 });
-cap(M2.a + 0.15, M3.b - 0.15, ['They met in secret', 'underground temples built like caves.'], ['secret', 'caves']);
 
 // ---------------------------------------------------------------- SHOT M4: the shared meal (bar 16) + the seven grades (bar 17)
 const M4 = { a: SB(16), b: SB(18) };
@@ -320,8 +318,6 @@ shot(M4.a, M4.b, (ctx, lt, t) => {
     flash(ctx, crash * 0.25, '255,200,140');
     vignette(ctx, 0.6);
 });
-cap(M4.a + 0.15, SB(17) - 0.1, ['They shared sacred meals…'], ['sacred', 'meals']);
-cap(SB(17) + 0.05, M4.b - 0.1, ['…and rose through seven', 'grades of initiation.'], ['seven', 'grades']);
 
 // ---------------------------------------------------------------- the tauroctony: Mithras slaying the bull (painted relief)
 function limb(ctx, pts, w0, w1, c) {        // tapered inked limb along a polyline
@@ -435,7 +431,7 @@ shot(M5.a, M5.b, (ctx, lt, t) => {
     torchesHall(ctx, t, 1, snuff);
     glow(ctx, VP.x, VP.y - 90, 600 * open, '#ffd8a0', 0.4 * open * (1 - dark));
     // the Pater pulls the curtain aside
-    const PP = persona(1400);  // the Father of the community
+    const PP = persona(1400, { idleStyle: 0 });  // the Father of the community
     fig(ctx, C2.pater, tt => { const p = idle(tt, PP, { x: VP.x - 260 + 60 * open, y: VP.y + 210, s: 0.42, light: NIGHT, lookAt: 0.8 }); p.armR = arm(lerp(100, 220, open), lerp(-100, -40, open), 1); p.handR = H_GRIP; p.armL = arm(-90, 120, -1); p.handL = { ...H_GRIP, prop: 'staff' }; return p; }, t);
     ctx.restore();
     // the worshippers' faces in the foreground, lit by the revealed image
@@ -444,5 +440,3 @@ shot(M5.a, M5.b, (ctx, lt, t) => {
     grade(ctx, '#000', dark * 0.9, 'source-over');
     vignette(ctx, 0.7);
 });
-cap(M5.a + 0.4, SB(19) - 0.1, ['At its heart: the god Mithras', 'slaying a sacred bull.'], ['Mithras', 'bull']);
-cap(SB(19) + 0.05, ST(19, 12) + 0.1, ['Its rituals were never written down.'], ['never']);

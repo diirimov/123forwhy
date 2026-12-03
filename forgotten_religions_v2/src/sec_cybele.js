@@ -7,7 +7,7 @@
 const CYB = { t0: SB(2), t1: SB(12) };
 const SUN = { x: -0.7, warm: '#ffcf8a', rim: '#ffe2b0', k: 1, cool: '#2a1030' };
 const SUN_R = { x: 0.7, warm: '#ffcf8a', rim: '#ffe2b0', k: 1, cool: '#2a1030' };
-const MARCUS = C2.marcus, MP = persona(101, { energy: 0.9, blink: 2.8, smile: 0.3 });
+const MARCUS = C2.marcus, MP = persona(101, { energy: 0.9, blink: 2.8, smile: 0.3, idleStyle: 0, expr: 'joy' });
 const ROMANS = crowdOf('roman', 40, 7);
 
 // a person who travels while dancing: walk() gives the feet & hips, the dance gives arms, head, face
@@ -190,6 +190,7 @@ function c1Street(ctx, t, camX, o = {}) {
     layer(ctx, { x: camX, y: CZ.y, z: CZ.z }, 0.12, () => {
         skyGrad(ctx, [[0, '#7aa6c8'], [0.45, '#e8c49a'], [0.7, '#f4b070'], [1, '#e88a4a']]);
         clouds(ctx, t, { y0: 0, h: 500, col: '#fff0d8', shade: '#d89a7a', a: 0.4, seed: 3 });
+        birds(ctx, t, { y0: 140, n: 6, seed: 5, speed: 60 });
         glow(ctx, 200, 500, 700, '#fff0c0', 0.5);
         ctx.fillStyle = '#b07a5a'; ctx.beginPath(); ctx.moveTo(-600, 1000); ctx.bezierCurveTo(-200, 700, 400, 640, 900, 720); ctx.bezierCurveTo(1300, 780, 1600, 900, 1900, 1000); ctx.closePath(); ctx.fill();
         templeFront(ctx, 520, 760, 360, 300, t, { cols: 6 });
@@ -264,8 +265,10 @@ shot(C1.a, C1.b, (ctx, lt, t) => {
     });
     // foreground: a passer-by crossing close to camera, cropped & dark, and hanging garlic at top
     layer(ctx, { x: camX, y: CZ.y, z: CZ.z }, 1.6, () => {
-        const PX = persona(504), XF = tt => 2400 - 1000 * (tt - C1.a);
-        fig(ctx, ROMANS[16], tt => { const p = walker(tf, PX, { X: XF, y: 2300, s: 1.5, light: { ...SUN, k: 0.3 }, t0: C1.a, step: 0.3 }); p.sil = '#1c1014'; return p; }, t);
+        const PX = persona(504), XF = tt => 2700 - 1500 * (tt - C1.a);   // a quick, soft-focus passer-by low in the foreground (depth, not a wall)
+        if (XF(tf) > -500 && XF(tf) < 1700) { ctx.save(); ctx.filter = 'blur(7px)'; ctx.globalAlpha = 0.85;
+        fig(ctx, ROMANS[16], tt => { const p = walker(tf, PX, { X: XF, y: 2560, s: 1.25, light: { ...SUN, k: 0.3 }, t0: C1.a, step: 0.26 }); p.sil = '#2a1a1c'; return p; }, t);
+        ctx.restore(); }
     });
     vignette(ctx, 0.35);
     ctx.restore();
@@ -346,13 +349,13 @@ shot(C2s.a, C2s.b, (ctx, lt, t) => {
     vignette(ctx, 0.35);
     ctx.restore();
 });
-cap(C2s.a + 0.25, C2s.b - 0.15, ['Her priests, the Galli,', 'danced through the streets.'], ['Galli']);
 
 // ---------------------------------------------------------------- the square in front of the temple of the Great Mother
 function squareBack(ctx, t, o = {}) {           // sky + Palatine temple + colonnades (drawn in a parallax layer by the caller)
     const red = o.red || 0;
     skyGrad(ctx, [[0, col(mix('#6a8ab8', '#2a0610', red))], [0.4, col(mix('#f0c890', '#8e1a1e', red))], [0.62, col(mix('#ffb060', '#e0482a', red))], [0.8, col(mix('#e8783a', '#6a0a14', red))]], -400, 1500);
     clouds(ctx, t, { y0: -100, h: 600, col: mix('#fff0d8', '#ff8a6a', red), shade: mix('#d89a7a', '#4a0a14', red), a: 0.45, seed: 8 });
+    birds(ctx, t, { y0: 60, n: 8, seed: 9, speed: 80, x0: -200 });
     glow(ctx, 540, 820, 900, mix('#fff0c0', '#ff6a3a', red), 0.6);
     templeFront(ctx, 540, 1120, 760, 680, t, { cols: 6, inner: (c, y0, h) => { glow(c, 0, y0 + h * 0.6, 260, '#ff9a40', 0.5); } });
     [-560, 1640].forEach(x => { for (let i = 0; i < 4; i++) column(ctx, x + (x < 0 ? i * 120 : -i * 120), 560, 1120, 50); inkRect(ctx, x < 0 ? x - 60 : x - 420, 520, 480, 44, '#eadac0'); });
@@ -389,7 +392,6 @@ shot(C3.a, C3.b, (ctx, lt, t) => {
     });
     vignette(ctx, 0.4);
 });
-cap(C3.a + 0.15, SB(8) - 0.2, ['Cybele, the Great Mother,', 'came to Rome from Anatolia.'], ['Great', 'Mother', 'Anatolia']);
 
 // ---------------------------------------------------------------- SHOT C3b: a priest shows Marcus how to dance (bar 7)
 const C3b = { a: SB(7), b: SB(8) };
@@ -456,7 +458,6 @@ shot(C4.a, C4.b, (ctx, lt, t) => {
     flash(ctx, decayFrom('crash', t, 0.12) * 0.5);
     vignette(ctx, 0.35);
 });
-cap(C4.a + 0.15, SB(10) - 0.2, ['Drums, cymbals and pipes', 'drove the crowd into ecstasy.'], ['ecstasy']);
 
 // inserts on bar 9: four close-ups, half a beat-bar each
 const INS = [
@@ -546,4 +547,3 @@ shot(C5.a, C5.b, (ctx, lt, t) => {
     const w = easeIn(span(t, stop, C5.b), 2);
     if (w > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); cloth(ctx, lerp(W + 100, -300, w) , -100, 1600, 2200, t, { color: '#7a0a16', dark: '#2a0206', light: '#c0283a', seed: 9, wind: 1.6 }); ctx.restore(); }
 });
-cap(C5.a + 0.15, C5.b - 0.6, ['On the “Day of Blood”, the Galli', 'mourned Attis in a frenzy of grief.'], ['Day', 'of', 'Blood', 'Attis']);

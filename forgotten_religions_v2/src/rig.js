@@ -373,7 +373,7 @@ function drawChar(ctx, ch, p) {
     const shR = V.add(neckB, V.rot([shW, 22 + p.shR * -18 - tilt * 60], spineA));
     const headA = spineA + p.neck + p.head;
     const headC = V.add(neckB, V.rot([0, -70], spineA + p.neck * 0.6));
-    const hemY = kneel > 0.5 ? 0 : -6, hemSwing = p.hemLag * 26;
+    const hemY = kneel > 0.5 ? 0 : -6, hemSwing = p.hemLag * 34;
     // walking: feet
     // feet: explicit planted targets (footL/footR, y<0 = lifted) or the old step/lift sliders
     const fL = p.footL || [-26 + p.stepL * 40, -Math.max(0, p.liftL || 0) * 60], fR = p.footR || [26 + p.stepR * 40, -Math.max(0, p.liftR || 0) * 60];

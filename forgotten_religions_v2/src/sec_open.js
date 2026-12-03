@@ -29,4 +29,3 @@ shot(O[2], O[3], (ctx, lt, t) => {
     borrow(SB(22), SB(22) + 0.8 + lt * 0.95, ctx, t);   // the hero of Light and the Darkness; bursts just before the title
     flash(ctx, (1 - span(lt, 0, 0.12)) * 0.35);
 });
-cap(NARR_T0 + 0.04, O[3] - 0.15, ['Three ancient religions,', 'almost lost to history.'], ['lost', 'history'], { wordTimes: NARR_WORDS, size: 74 });

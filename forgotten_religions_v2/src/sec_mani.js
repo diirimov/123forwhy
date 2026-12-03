@@ -8,14 +8,15 @@
 const DUSK = { x: -0.6, warm: '#ffc88a', rim: '#ffe0b0', k: 1, cool: '#1a1030' };
 const SHIRIN = { name: 'Shirin', costume: 'hearer', male: false, h: 0.94, hat: 'veil', hatCol: '#c8a24a', hair: 'wavy', hairCol: '#1e140e', cloth: '#2e5a7a', trim: '#e8c060', palla: '#d9c8a8',
     face: { w: 0.94, jaw: 0.15, chin: 0.95, cheek: 1.1, eye: 1.18, eyeSp: 1.0, tilt: 0.12, lid: 0.15, brow: 0.75, arch: 1.25, nose: 0.95, noseW: 0.95, hook: 0.2, mouthW: 0.95, lip: 1.15, age: 0.05, freckle: 0, skin: '#d8a882', iris: '#3a2a1c' } };
-const SP_ = persona(2001, { energy: 0.8, blink: 2.6, smile: 0.4 });
-const MANI = C2.mani, MNP = persona(2002, { energy: 0.6, blink: 3.6 });
+const SP_ = persona(2001, { energy: 0.8, blink: 2.6, smile: 0.4, idleStyle: 0, expr: 'joy' });
+const MANI = C2.mani, MNP = persona(2002, { energy: 0.6, blink: 3.6, idleStyle: 0 });
 const HEAR = crowdOf('hearer', 16, 61), ELECT = crowdOf('elect', 8, 71);
 
 // ---------------------------------------------------------------- Persian courtyard
 function courtyard(ctx, t, o = {}) {
     skyGrad(ctx, [[0, '#3a4a8a'], [0.45, '#e0a878'], [0.7, '#f4c890'], [1, '#e8a060']], -300, 1300);
     clouds(ctx, t, { y0: 0, h: 400, col: '#ffe8d0', shade: '#c08a7a', a: 0.35, seed: 12 });
+    birds(ctx, t, { y0: 120, n: 5, seed: 14, speed: 50, col: 'rgba(30,20,40,0.7)' });
     // iwan: a great pointed arch with blue tile frame
     ctx.save(); ctx.translate(540, 1350);
     ctx.fillStyle = '#d8b890'; ctx.fillRect(-620, -1100, 1240, 1100);
@@ -98,8 +99,7 @@ shot(N1.a, N1.b, (ctx, lt, t) => {
     });
     vignette(ctx, 0.4);
 });
-title(N1.a + 0.1, N1.a + 2.4, 'MANICHAEISM', 'PERSIA · 3RD CENTURY AD', { y: 300 });
-cap(SB(21) + 0.05, N1.b - 0.1, ['The prophet Mani taught that the world', 'is a battle between Light and Darkness.'], ['Mani', 'Light', 'Darkness']);
+title(N1.a + 0.1, N1.a + 1.75, 'MANICHAEISM', 'PERSIA · 3RD CENTURY AD', { y: 300 });
 
 // ---------------------------------------------------------------- the vision: Light vs Darkness (painted, framed as his teaching)
 function darkness(ctx, t, reach, seed = 3) {     // roiling black smoke with ember edges rising from below
@@ -184,8 +184,6 @@ shot(N2.a, N2.b, (ctx, lt, t) => {
     ctx.save(); ctx.globalAlpha = zoomIn; ctx.fillStyle = '#e0aa4c'; ctx.font = '700 30px Cinzel'; ctx.textAlign = 'center'; ctx.fillText('— AS MANI TAUGHT —', W / 2, 110); ctx.restore();
     vignette(ctx, 0.5);
 });
-cap(N2.a + 0.15, SB(23) - 0.1, ['In his teaching, a hero of Light', 'went down to fight the Darkness…'], ['Light', 'Darkness']);
-cap(SB(23) + 0.05, N2.b - 0.1, ['…was devoured, and sparks of Light', 'were trapped in the world.'], ['Light', 'trapped']);
 
 // ---------------------------------------------------------------- SHOT N3: light hidden in the world; the Elect free it (bars 24-25)
 const N3 = { a: SB(24), b: SB(26) };
@@ -217,8 +215,6 @@ shot(N3.a, N3.b, (ctx, lt, t) => {
     flash(ctx, crash * 0.4, '255,240,200');
     vignette(ctx, 0.45);
 });
-cap(N3.a + 0.15, SB(25) - 0.1, ['Light was hidden in plants, in food…', 'even in people.'], ['Light', 'people']);
-cap(SB(25) + 0.05, N3.b - 0.1, ['Holy “Elect” ate fruit', 'to set the Light free.'], ['Elect', 'free']);
 
 // ---------------------------------------------------------------- SHOT N4: the Silk Road, the map, the temple in China (bars 26-27)
 function camel(ctx, x, y, s, t, seed = 1) {
@@ -234,26 +230,39 @@ function camel(ctx, x, y, s, t, seed = 1) {
     ctx.fillStyle = '#8a1e2a'; ctx.fillRect(-60, -300, 140, 60); ctx.fillStyle = '#1e3a7a'; ctx.fillRect(-50, -290, 120, 10); ctx.fillStyle = '#c8a24a'; ellipse(ctx, -70, -230, 40, 50); ctx.fill(); ctx.stroke();
     ctx.restore();
 }
-function eurasiaMap(ctx, t, k, x0, y0, w, h) {     // stylised parchment map: Mediterranean to China, spreading lights
+function eurasiaMap(ctx, t, k, x0, y0, w, h) {     // parchment map: the faith travels from Persia west to Roman Africa and east to China
     ctx.save(); ctx.globalAlpha = k;
-    ctx.fillStyle = '#e8d6aa'; ctx.fillRect(x0, y0, w, h); ctx.strokeStyle = '#8a5a2a'; ctx.lineWidth = 8; ctx.strokeRect(x0 + 10, y0 + 10, w - 20, h - 20);
+    const pg = ctx.createRadialGradient(x0 + w / 2, y0 + h / 2, 50, x0 + w / 2, y0 + h / 2, w * 0.75); pg.addColorStop(0, '#f0dfb4'); pg.addColorStop(1, '#c8a670');
+    ctx.fillStyle = pg; ctx.fillRect(x0, y0, w, h); ctx.strokeStyle = '#7a4a1e'; ctx.lineWidth = 8; ctx.strokeRect(x0 + 12, y0 + 12, w - 24, h - 24);
+    ctx.lineWidth = 2; ctx.strokeRect(x0 + 24, y0 + 24, w - 48, h - 48);
     const P = (u, v) => [x0 + u * w, y0 + v * h];
-    // seas
-    ctx.fillStyle = '#9ab8c0';
-    const blob = (pts) => { ctx.beginPath(); pts.forEach((q, i) => { const [x, y] = P(q[0], q[1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); ctx.fill(); };
-    blob([[0.03, 0.52], [0.12, 0.47], [0.2, 0.5], [0.26, 0.47], [0.3, 0.52], [0.24, 0.58], [0.14, 0.6], [0.05, 0.58]]);       // Mediterranean
-    blob([[0.33, 0.3], [0.38, 0.27], [0.4, 0.36], [0.35, 0.4]]);                                                         // Caspian
-    blob([[0.38, 0.62], [0.44, 0.6], [0.47, 0.7], [0.4, 0.72]]);                                                         // Persian Gulf
-    blob([[0.9, 0.35], [0.99, 0.3], [0.99, 0.8], [0.88, 0.75], [0.86, 0.55]]);                                            // Pacific coast
-    // route
-    const route = [[0.08, 0.6], [0.2, 0.55], [0.32, 0.5], [0.4, 0.52], [0.5, 0.42], [0.62, 0.4], [0.74, 0.45], [0.86, 0.5], [0.9, 0.62]];
-    const pr = span(t, 0, 1); ctx.strokeStyle = '#8a1e2a'; ctx.lineWidth = 6; ctx.setLineDash([16, 10]); ctx.beginPath();
-    route.forEach((q, i) => { const [x, y] = P(q[0], q[1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); ctx.setLineDash([]);
-    // lights spreading from Babylon (Mesopotamia) both ways
-    const origin = [0.4, 0.52];
-    const places = [['Babylon', 0.4, 0.52, 0], ['Rome', 0.12, 0.46, 0.25], ['Carthage', 0.08, 0.6, 0.35], ['Samarkand', 0.55, 0.4, 0.3], ['Chang’an', 0.82, 0.48, 0.55], ['Quanzhou', 0.88, 0.66, 0.75]];
-    places.forEach(([nm, u, v, d]) => { const kk = span(k * 1.0, d, d + 0.25) * span(t, d, d + 0.3); if (kk <= 0) return; const [x, y] = P(u, v); glow(ctx, x, y, 70, '#ffd060', 0.9 * kk); ctx.fillStyle = '#8a1e2a'; ellipse(ctx, x, y, 9, 9); ctx.fill();
-        ctx.fillStyle = '#3a2010'; ctx.font = '700 26px Cinzel'; ctx.textAlign = 'center'; ctx.globalAlpha = k * kk; ctx.fillText(nm.toUpperCase(), x, y - 22); ctx.globalAlpha = k; });
+    const blob = (pts, fillC, strokeC) => { ctx.beginPath(); pts.forEach((q, i) => { const [x, y] = P(q[0], q[1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); ctx.fillStyle = fillC; ctx.fill(); if (strokeC) { ctx.strokeStyle = strokeC; ctx.lineWidth = 3; ctx.stroke(); } };
+    const SEA = '#9ab8bc', SHORE = '#5a7a80';
+    blob([[0.03, 0.46], [0.12, 0.41], [0.2, 0.45], [0.27, 0.42], [0.31, 0.47], [0.25, 0.53], [0.15, 0.55], [0.05, 0.53]], SEA, SHORE);   // Mediterranean
+    blob([[0.33, 0.27], [0.37, 0.24], [0.39, 0.33], [0.35, 0.37]], SEA, SHORE);                                                            // Caspian
+    blob([[0.38, 0.6], [0.44, 0.58], [0.47, 0.68], [0.4, 0.7]], SEA, SHORE);                                                              // Persian Gulf
+    blob([[0.9, 0.3], [0.99, 0.25], [0.99, 0.9], [0.86, 0.85], [0.88, 0.62], [0.85, 0.5]], SEA, SHORE);                                   // the eastern sea
+    // mountains (little ink triangles)
+    ctx.strokeStyle = '#8a6a40'; ctx.lineWidth = 3;
+    [[0.5, 0.3], [0.54, 0.33], [0.58, 0.29], [0.62, 0.55], [0.66, 0.58], [0.7, 0.54], [0.46, 0.5]].forEach(([u, v]) => { const [x, y] = P(u, v); ctx.beginPath(); ctx.moveTo(x - 18, y + 12); ctx.lineTo(x, y - 14); ctx.lineTo(x + 18, y + 12); ctx.stroke(); });
+    // regions
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const region = (nm, u, v, d) => { const kk = easeOut(span(t, d, d + 0.18), 2); if (kk <= 0) return; const [x, y] = P(u, v); ctx.globalAlpha = k * kk; ctx.font = '700 54px Cinzel'; ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(240,223,180,0.9)'; ctx.strokeText(nm, x, y); ctx.fillStyle = '#6a1a1a'; ctx.fillText(nm, x, y); ctx.globalAlpha = k; };
+    // the route grows out of Persia: west to Roman Africa, east to China
+    const west = [[0.4, 0.55], [0.32, 0.5], [0.24, 0.57], [0.14, 0.6], [0.09, 0.62]];
+    const east = [[0.4, 0.55], [0.5, 0.42], [0.62, 0.42], [0.72, 0.46], [0.8, 0.47], [0.84, 0.56]];
+    const grow = (pts, u) => { const segs = pts.length - 1, f = clamp(u) * segs; ctx.beginPath(); let last = P(...pts[0]); ctx.moveTo(...last);
+        for (let i = 0; i < segs; i++) { const kk = clamp(f - i); if (kk <= 0) break; const A = P(...pts[i]), B = P(...pts[i + 1]); last = [lerp(A[0], B[0], kk), lerp(A[1], B[1], kk)]; ctx.lineTo(...last); } ctx.stroke(); return last; };
+    ctx.strokeStyle = '#8a1e2a'; ctx.lineWidth = 7; ctx.setLineDash([18, 10]); ctx.lineCap = 'round';
+    const uw = easeInOut(span(t, 0.12, 0.6), 2), ue = easeInOut(span(t, 0.12, 0.85), 2);
+    const hw = grow(west, uw), he = grow(east, ue); ctx.setLineDash([]);
+    [hw, he].forEach(([x, y]) => { glow(ctx, x, y, 90, '#ffd060', 0.9); ctx.fillStyle = '#fff4c0'; ellipse(ctx, x, y, 10, 10); ctx.fill(); });
+    const dot = (u, v, nm, d) => { const kk = easeOut(span(t, d, d + 0.12), 2); if (kk <= 0) return; const [x, y] = P(u, v); glow(ctx, x, y, 80, '#ffd060', 0.8 * kk); ctx.fillStyle = '#8a1e2a'; ellipse(ctx, x, y, 11, 11); ctx.fill();
+        if (nm) { ctx.globalAlpha = k * kk; ctx.font = '700 28px Inter'; ctx.fillStyle = '#3a2010'; ctx.fillText(nm, x, y + 34); ctx.globalAlpha = k; } };
+    dot(0.4, 0.55, '', 0); dot(0.09, 0.62, '', 0.6); dot(0.84, 0.56, '', 0.85);
+    region('PERSIA', 0.42, 0.78, 0.0);
+    region('AFRICA', 0.15, 0.74, 0.55);
+    region('CHINA', 0.75, 0.66, 0.8);
     ctx.restore();
 }
 function chineseTemple(ctx, t, lightK) {      // Cao'an, Fujian: the last Manichaean temple, Mani honoured as "Buddha of Light"
@@ -276,7 +285,7 @@ function chineseTemple(ctx, t, lightK) {      // Cao'an, Fujian: the last Manich
 }
 const N4 = { a: SB(26), b: SB(28) };
 shot(N4.a, N4.b, (ctx, lt, t) => {
-    const mapA = SB(26) + BEAT * 2, mapB = SB(27), stop = ST(27, 12);
+    const mapA = SB(26) + BEAT * 1.5, mapB = SB(27) + BEAT, stop = ST(27, 12);
     if (t < mapA) {          // caravan at dusk, a scribe copying a book in the foreground
         const cx = lt * 140;
         layer(ctx, { x: cx, y: 0, z: 1 }, 0.1, () => { skyGrad(ctx, [[0, '#3a2a6a'], [0.5, '#e08a5a'], [1, '#f2c070']], -200, 1500); glow(ctx, 700, 1000, 700, '#ffd090', 0.5); });
@@ -300,7 +309,7 @@ shot(N4.a, N4.b, (ctx, lt, t) => {
         fill(ctx, '#1a1008');
         const k = easeOut(span(t, mapA, mapA + 0.2), 2);
         ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(lerp(0.9, 1, k), lerp(0.9, 1, k)); ctx.translate(-W / 2, -H / 2);
-        eurasiaMap(ctx, (t - mapA) / (mapB - mapA), k, 40, 560, 1000, 760);
+        eurasiaMap(ctx, (t - mapA) / (mapB - mapA), k, 24, 470, 1032, 900);
         ctx.restore();
     } else {                // the temple in China, lights going out on the roll
         const out = span(t, stop, N4.b);
@@ -311,5 +320,3 @@ shot(N4.a, N4.b, (ctx, lt, t) => {
     }
     vignette(ctx, 0.5);
 });
-cap(N4.a + 0.15, SB(27) - 0.1, ['Its missionaries carried it', 'from Roman Africa to China.'], ['Africa', 'China']);
-cap(SB(27) + 0.05, ST(27, 12) + 0.15, ['It survived for over 1,000 years…', 'then vanished.'], ['1,000', 'vanished']);

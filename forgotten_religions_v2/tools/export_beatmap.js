@@ -1,4 +1,4 @@
-// node tools/export_beatmap.js  -> FORGOTTEN_RELIGIONS_V2_BEATMAP.json (music events, shots, captions, titles, narration, SFX cues)
+// node tools/export_beatmap.js  -> FORGOTTEN_RELIGIONS_V3_BEATMAP.json (music events, shots, captions, titles, narration, SFX cues)
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 (async () => {
   const br = await chromium.launch({ args: ['--allow-file-access-from-files'] });
@@ -12,7 +12,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
     music: { bpm: BM.bpm, bar: BM.bar, swing: BM.swing, duration: BM.duration, sections: BM.sections, blocks: BM.blocks },
   }));
   d.sfx = JSON.parse(fs.readFileSync('tools/sfx_cues.json'));
-  fs.writeFileSync('FORGOTTEN_RELIGIONS_V2_BEATMAP.json', JSON.stringify(d, null, 1));
+  fs.writeFileSync('FORGOTTEN_RELIGIONS_V3_BEATMAP.json', JSON.stringify(d, null, 1));
   console.log(d.shots.length, 'shots', d.captions.length, 'captions', d.titles.length, 'titles', d.sfx.length, 'sfx');
   await br.close();
 })();
