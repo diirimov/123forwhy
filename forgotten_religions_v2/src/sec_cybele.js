@@ -486,6 +486,7 @@ shot(C3b.a, C3b.b, (ctx, lt, t) => {
     const cam = { x: -20 + lt * 30, y: 60, z: 1.06 + lt * 0.025, r: -0.02 };
     layer(ctx, cam, 0.2, () => squareBack(ctx, t));
     layer(ctx, cam, 0.5, () => {
+        squareFloor(ctx, 1200, 3000);
         glow(ctx, 540, 900, 700, '#ffd090', 0.3);
         // a loose crowd ring, in small groups (pairs dancing face to face, onlookers clapping, a father with a child on his shoulders)
         const G = [[-280, 1340, 'clap', 0], [-210, 1350, 'groove', 1], [30, 1335, 'vArms', 0], [95, 1345, 'shimmy', 1], [330, 1330, 'watch', 0], [610, 1340, 'pump', 0], [680, 1350, 'hop', 1], [960, 1335, 'clap', 0], [1030, 1345, 'sway', 1], [1300, 1340, 'vArms', 0]];
@@ -502,7 +503,6 @@ shot(C3b.a, C3b.b, (ctx, lt, t) => {
         petals(ctx, t, 30, [-200, 600, 1700, 1300], 5, 0.8);
     });
     layer(ctx, cam, 1, () => {
-        squareFloor(ctx, 1620, 2600);
         // Marcus copies: late and stiff at first, then on the beat and smiling. He turns his body toward the priest.
         const learn = span(t, C3b.a + 0.2, C3b.a + 1.3);
         const MPl = Object.assign({}, MP, { lag: lerp(0.2, 0.0, learn), energy: lerp(0.4, 1.1, learn), amp: lerp(0.5, 1.1, learn), _drumList: null, _cymList: null });
@@ -541,12 +541,12 @@ shot(C4.a, C4.b, (ctx, lt, t, dur) => {
         sunbeams(ctx, 760, 700, Math.PI / 2, 1700, 900, 9, t, '#ffe2a0', 0.12);
     });
     layer(ctx, cam, 0.62, () => {   // the far file of dancers, in loose clusters, each on its own move
+        squareFloor(ctx, 1230, 3000);   // the paved square runs right up to the temple steps: the dancers stand on stone
         const F = [[-260, 'clap'], [-170, 'groove'], [20, 'vArms'], [150, 'hop'], [230, 'shimmy'], [470, 'pump'], [560, 'clap'], [800, 'whirl'], [1010, 'sway'], [1090, 'vArms'], [1300, 'hop']];
         F.forEach(([x, mv], i) => { const P = persona(800 + i, { energy: 1.1 + hash(i) * 0.3 }); const xx = x + lt * 40, y = 1540 + (i % 3) * 14; shadowEll(ctx, xx, y, 45, 0.3);
             fig(ctx, i % 4 === 0 ? [C2.gallus1, C2.gallus3][i % 2] : ROMANS[(800 + i * 3) % 40], tt => { const p = dancer(tt, P, { move: mv, x: xx, y, s: 0.46, light: SUN_R }); p.flip = i % 3 === 0 ? -1 : 1; return p; }, t); });
     });
     layer(ctx, cam, 1, () => {
-        squareFloor(ctx, 1600, 2700);
         // Marcus, mid-frame, now one of them: he whirls hand in hand with a young gallus, both laughing
         const PG = persona(850, { moveset: 'gallus', energy: 1.3 });
         shadowEll(ctx, 470 + lt * 80, 1890, 140, 0.4); shadowEll(ctx, 700 + lt * 80, 1900, 140, 0.4);
