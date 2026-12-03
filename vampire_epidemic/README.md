@@ -49,3 +49,21 @@ What changed:
 - **Freezes** (band stops, a heartbeat, creak or bats reply): 6.7 s, 17.5 s, 31.8 s, 58.9 s.
 - **Finale:** carillon bells double the hook, timpani on every downbeat, a 16th "drive" bass, a freeze at 58.9 s,
   then a bomb on B-flat. The last bar is the tutti hook, then the coffin slam.
+
+---
+
+# V3 CLEAN — `VAMPIRE_EPIDEMIC_V3_CLEAN.wav` (current)
+V2 with two synthetic sound-effect layers muted at the mixer. The score, arrangement, humanisation and mix of
+everything else are bit-identical to V2: the difference is under -55 dB outside the removed moments, and the
+overall level shift is 0.02 dB from loudness re-normalisation. V2 is preserved in `backup_v2/` and as
+`VAMPIRE_EPIDEMIC_V2.wav`.
+
+Removed (nothing put in their place):
+- **Bat flutters:** synthetic gated noise bursts at 27 Hz with an up-and-down filter sweep. They read as an electronic
+  buzz/squeak and peaked +21 dB over the rest of the mix in the 2-6 kHz band.
+- **Coffin creaks:** a regular pulse train through wood resonators. It rendered as a gliding sawtooth-like buzz, and
+  was exposed solo in the 6.7 s freeze.
+
+Kept: bells, the bell carillon, heartbeats, shovel strikes (real anvil recordings), coffin knocks, wind, risers, impacts.
+Sync map: `VAMPIRE_EPIDEMIC_V3_CLEAN_SYNC.json` (bat and creak events removed; 98 events, 4 freezes).
+Rebuild: `cd source && VAMP_MUTE=bats,creak VAMP_OUT=VAMPIRE_EPIDEMIC_V3_CLEAN.wav VAMP_OUT_JSON=VAMPIRE_EPIDEMIC_V3_CLEAN_SYNC.json python3 render.py ..`

@@ -11,8 +11,8 @@ import dsp as D
 import song as SG
 
 d = sys.argv[1]
-y, sr = sf.read(os.path.join(d, "VAMPIRE_EPIDEMIC_V2.wav"))
-info = sf.info(os.path.join(d, "VAMPIRE_EPIDEMIC_V2.wav"))
+y, sr = sf.read(os.path.join(d, "VAMPIRE_EPIDEMIC_V3_CLEAN.wav"))
+info = sf.info(os.path.join(d, "VAMPIRE_EPIDEMIC_V3_CLEAN.wav"))
 print(f"format: {info.samplerate} Hz, {info.channels} ch, {info.subtype}, {info.duration:.3f} s")
 m = pyln.Meter(sr)
 print(f"integrated {m.integrated_loudness(y):.2f} LUFS, TP {D.true_peak_db(y):.2f} dBTP, "
@@ -29,7 +29,7 @@ print("short-term LUFS (every 2 s):", " ".join(f"{t:.0f}:{v:.1f}" for t, v in st
 bands = [("sub 20-60", 20, 60), ("bass 60-150", 60, 150), ("lowmid 150-500", 150, 500), ("mid 500-2k", 500, 2000),
          ("presence 2-6k", 2000, 6000), ("air 6-16k", 6000, 16000)]
 mono = y.mean(1)
-J = json.load(open(os.path.join(d, "VAMPIRE_EPIDEMIC_V2_SYNC.json")))
+J = json.load(open(os.path.join(d, "VAMPIRE_EPIDEMIC_V3_CLEAN_SYNC.json")))
 secs = J["sections"] + [dict(t=J["duration_s"], name="eof")]
 print(f"{'section':12s} " + " ".join(f"{b[0]:>15s}" for b in bands) + "   width(S/M dB)")
 for a, b in zip(secs[:-1], secs[1:]):

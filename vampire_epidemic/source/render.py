@@ -15,8 +15,8 @@ import dsp as D
 from dsp import SR
 import song as SG
 
-OUT_WAV = "VAMPIRE_EPIDEMIC_V2.wav"
-OUT_JSON = "VAMPIRE_EPIDEMIC_V2_SYNC.json"
+OUT_WAV = os.environ.get("VAMP_OUT", "VAMPIRE_EPIDEMIC_V2.wav")
+OUT_JSON = os.environ.get("VAMP_OUT_JSON", "VAMPIRE_EPIDEMIC_V2_SYNC.json")
 TARGET_LUFS = -11.0
 CEIL_DBTP = -1.0
 
@@ -113,10 +113,12 @@ def mix(T):
     kick_times = [t for t, v in SG.KICKS if v >= 0.6 and not any(a <= t < b for a, b in SG.GAPS)]
     bus = {k: np.zeros((SG.N, 2)) for k in ("room", "plate", "hall", "dly")}
     out = {}
+    mute = set(filter(None, os.environ.get("VAMP_MUTE", "").split(",")))
+    dump = set(filter(None, os.environ.get("VAMP_DUMP", "").split(",")))
     for name, tr in T.items():
         p = MIX[name]
         x = tr.buf
-        if not np.any(x):
+        if not np.any(x) or name in mute:
             continue
         x = chain(x, p) * D.db(p["g"])
         if p.get("duck"):
@@ -127,6 +129,8 @@ def mix(T):
             if p.get(k):
                 bus[k] += x * p[k]
         out[name] = x * p.get("dry", 1.0)
+        if name in dump:
+            np.save(os.path.join(os.environ["VAMP_DUMP_DIR"], name + ".npy"), x.astype(np.float32))
     stats = {}
     for name, x in out.items():
         row = {}
@@ -232,6 +236,27 @@ def finish(y):
     return y
 
 
+MUTED = set(filter(None, os.environ.get("VAMP_MUTE", "").split(",")))
+
+
+def clean_events(evs):
+    """drop sync points whose sound was muted in this export; reword freezes whose reply was muted"""
+    out = []
+    for e in evs:
+        e = dict(e)
+        if e["kind"] in MUTED:
+            continue
+        if e["kind"] == "reply" and any(e["desc"].startswith(m) for m in MUTED):
+            continue
+        if MUTED:
+            for m in MUTED:
+                e["desc"] = e["desc"].replace("bats replies", "heart replies") if m == "bats" else e["desc"]
+                e["desc"] = e["desc"].replace(f", {m} replies", "")
+                e["desc"] = e["desc"].replace(", bats on beat 4", "") if m == "bats" else e["desc"]
+        out.append(e)
+    return out
+
+
 def write_json(path, lu, tp):
     beats = []
     for b in range(SG.NBARS * 4 + 1):
@@ -245,7 +270,8 @@ def write_json(path, lu, tp):
         loudness_lufs=round(lu, 2), true_peak_dbtp=round(tp, 2),
         sections=SG.SECTIONS,
         hook_call_notes=hook,
-        events=sorted(SG.EVENTS, key=lambda e: e["t"]),
+        events=sorted(clean_events(SG.EVENTS), key=lambda e: e["t"]),
+        removed_layers=sorted(MUTED),
         heartbeats=[round(t, 3) for t, v in SG.KICKS],
         beats=beats,
     )
