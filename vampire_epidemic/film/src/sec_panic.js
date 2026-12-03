@@ -23,25 +23,48 @@ shot(B(7), B(8), (ctx, lt, t) => {
             ctx.save(); ctx.beginPath(); ctx.rect(-300, -200, 1800, 400); ctx.moveTo(80, 520); ctx.arc(540, 520, 460, Math.PI, 0); ctx.lineTo(1000, -200); ctx.lineTo(80, -200); ctx.fillStyle = stone; ctx.fill(); ctx.restore();
             ctx.fillStyle = stone; ctx.beginPath(); ctx.moveTo(80, 600); ctx.lineTo(80, 300); ctx.arc(540, 560, 460, Math.PI, 0); ctx.lineTo(1000, 300); ctx.lineTo(1000, -300); ctx.lineTo(80, -300); ctx.closePath(); ctx.fill();
             ctx.strokeStyle = RIM_RED; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(540, 560, 460, Math.PI, 0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(80, 560); ctx.lineTo(80, 1500); ctx.moveTo(1000, 560); ctx.lineTo(1000, 1500); ctx.stroke();
-            const r = rngFrom(5); for (let i = 0; i < 40; i++) { ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 3; const x = r() < 0.5 ? -280 + r() * 340 : 1010 + r() * 370, y = r() * 1500; ctx.strokeRect(x, y, 90 + r() * 60, 50); }
+            const r = rngFrom(5); for (let i = 0; i < 40; i++) { ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 3; const x = r() < 0.5 ? -280 + r() * 340 : 1010 + r() * 370, y = r() * 1500; ctx.strokeRect(x, y, 90 + r() * 60, 50); }
             ctx.fillStyle = '#120806'; ctx.fillRect(60, 220, 960, 56); ctx.strokeStyle = RIM_RED; ctx.lineWidth = 3; ctx.strokeRect(60, 220, 960, 56);
-            // the bell, swinging from the beam, with its clapper lagging behind
-            ctx.save(); ctx.translate(540, 276); ctx.rotate(sw);
-            ctx.fillStyle = '#2a1408'; ctx.fillRect(-80, 0, 160, 40);
-            const bell = () => { ctx.beginPath(); ctx.moveTo(-70, 40); ctx.bezierCurveTo(-90, 120, -120, 300, -230, 430); ctx.quadraticCurveTo(0, 470, 230, 430); ctx.bezierCurveTo(120, 300, 90, 120, 70, 40); ctx.closePath(); };
+            // ONE RIG: the bell, its headstock and a rope wheel turn together; the rope is tied to the wheel rim
+            // and hangs straight down to the ringer's hands, so the bell, the rope and his arms move as one.
+            const R = 170, px = 540, py = 276, ropeX = px + R;
+            const ropeHand = 1290 - R * sw * 1.1;              // the rope pays out as the wheel turns
+            ctx.save(); ctx.translate(px, py); ctx.rotate(sw);
+            // wheel (behind the bell): rim, spokes, the rope wrapped in its groove
+            ctx.strokeStyle = '#2a1408'; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+            ctx.strokeStyle = '#4a2a14'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, R - 2, 0, TAU); ctx.stroke();
+            ctx.strokeStyle = '#2a1408'; ctx.lineWidth = 9; for (let k = 0; k < 6; k++) { const a2 = k / 6 * TAU; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a2) * R, Math.sin(a2) * R); ctx.stroke(); }
+            ctx.strokeStyle = '#a07a44'; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(0, 0, R + 2, -sw - 0.1, Math.PI * 0.5 - sw * 0.2); ctx.stroke();
+            // headstock beam the bell hangs from
+            ctx.fillStyle = '#2a1408'; ctx.fillRect(-110, -26, 220, 70); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.strokeRect(-110, -26, 220, 70);
+            ctx.fillStyle = '#1a0c06'; [-80, 80].forEach(x => { ctx.fillRect(x - 8, 30, 16, 40); });
+            const bell = () => { ctx.beginPath(); ctx.moveTo(-70, 44); ctx.bezierCurveTo(-90, 120, -120, 300, -230, 430); ctx.quadraticCurveTo(0, 470, 230, 430); ctx.bezierCurveTo(120, 300, 90, 120, 70, 44); ctx.closePath(); };
+            // clapper first (inside the bell, lagging the swing), then the bell body
+            ctx.save(); ctx.rotate(-sw * 0.5); ctx.fillStyle = '#1a0e06'; ctx.fillRect(-9, 60, 18, 300); ellipse(ctx, 0, 372, 32, 38); ctx.fill(); ctx.restore();
             const bg = ctx.createLinearGradient(-230, 0, 230, 0); bg.addColorStop(0, '#2a1a0a'); bg.addColorStop(0.35, '#a8783a'); bg.addColorStop(0.55, '#e8b868'); bg.addColorStop(1, '#3a220e');
             bell(); ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke();
+            ctx.save(); bell(); ctx.clip(); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(0, 440, 220, 36, 0, 0, TAU); ctx.fill(); ctx.restore();
             ctx.strokeStyle = 'rgba(60,30,10,0.8)'; ctx.lineWidth = 6; [130, 330].forEach(y => { ctx.beginPath(); ctx.moveTo(-60 - y * 0.42, y); ctx.quadraticCurveTo(0, y + 12, 60 + y * 0.42, y); ctx.stroke(); });
-            ctx.save(); ctx.rotate(-sw * 0.6); ctx.fillStyle = '#1a0e06'; ctx.fillRect(-10, 40, 20, 330); ellipse(ctx, 0, 380, 34, 40); ctx.fill(); ctx.restore();
             glow(ctx, 0, 300, 400, '#ffb050', 0.25 * strike);
             ctx.restore();
+            // iron bearings on the beam
+            ctx.fillStyle = '#0a0606'; ctx.beginPath(); ctx.arc(px, py, 22, 0, TAU); ctx.fill(); ctx.strokeStyle = RIM_RED; ctx.lineWidth = 3; ctx.stroke();
             // sound rings on each strike
             for (let k = 0; k < 3; k++) { const a = clamp(strike - k * 0.25); if (a > 0) { ctx.strokeStyle = `rgba(255,180,120,${0.35 * a})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(540, 720, 300 + (1 - a) * 500, 120 + (1 - a) * 200, 0, 0, TAU); ctx.stroke(); } }
-            // the rope and the ringer (an old villager) hauling it
-            const pull = 0.5 + 0.5 * Math.cos(ph * 2);
-            ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(540 + Math.sin(sw) * 380, 276 + 380); ctx.quadraticCurveTo(700, 1200, 760, 1260 + pull * 120); ctx.stroke();
-            fig(ctx, crowd(8, 120)[5], tt => scared(tt, per(101), { x: 800, y: 2380, s: 1.55, expr: 'grief', light: { x: 0.2, warm: '#ff7a5a', rim: '#ff8a6a', k: 1, cool: '#100006' }, lookAt: -0.2, shake: 0.4,
-                pose: { yaw: -0.3, pitch: -0.1 + pull * 0.15, bob: pull * 40, armL: arm(-140, lerp(-280, -150, pull), 1), armR: arm(150, lerp(-260, -130, pull), -1), handL: H_GRIP, handR: H_GRIP } }), t);
+            // the rope: from the wheel's tangent point straight down through the ringer's fists, the tail swinging below
+            const tail = Math.sin(ph * 2 + 0.6) * 30;
+            ctx.strokeStyle = '#6a4a22'; ctx.lineWidth = 13; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(ropeX, py); ctx.lineTo(ropeX, ropeHand + 120); ctx.quadraticCurveTo(ropeX + tail * 0.5, ropeHand + 260, ropeX + tail, ropeHand + 380); ctx.stroke();
+            ctx.strokeStyle = '#a8844a'; ctx.lineWidth = 7; ctx.stroke();
+            // sally (the woollen grip) just above his hands
+            ctx.fillStyle = '#8a1a1a'; ctx.fillRect(ropeX - 13, ropeHand - 170, 26, 120); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.strokeRect(ropeX - 13, ropeHand - 170, 26, 120);
+            // the ringer: both fists on the rope (hands placed exactly on it), body dipping as he hauls
+            const fx = 790, fy = 2380, fs = 1.55, chestY = fy - 580 * fs;
+            const hx = (ropeX - fx) / fs, hyU = (ropeHand - 60 - chestY) / fs, hyL = (ropeHand + 30 - chestY) / fs;
+            const pull = clamp((ropeHand - 1100) / 380);
+            fig(ctx, crowd(8, 120)[5], tt => scared(tt, per(101), { x: fx, y: fy, s: fs, expr: 'grief', light: { x: -0.3, warm: '#ff7a5a', rim: '#ff8a6a', k: 1, cool: '#100006' }, lookAt: -0.3, shake: 0.3,
+                pose: { yaw: -0.35, pitch: -0.15 + pull * 0.25, bob: pull * 30, lean: -0.05 + pull * 0.08, armL: arm(hx, hyU, -1), armR: arm(hx + 6, hyL, -1), handL: { ...H_GRIP, rot: 1.5 }, handR: { ...H_GRIP, rot: 1.5 } } }), t);
+            // rope in front of the fists (they wrap round it)
+            ctx.strokeStyle = '#a8844a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(ropeX, ropeHand - 110); ctx.lineTo(ropeX, ropeHand - 70); ctx.moveTo(ropeX, ropeHand + 10); ctx.lineTo(ropeX, ropeHand + 50); ctx.stroke();
         }],
     ]);
 }, { flash: 0.55, post: { grade: 'rgba(110,20,20,0.24)' } });
@@ -216,13 +239,23 @@ shot(BT(13, 2), B(14), (ctx, lt, t) => {
     const open = easeInOut(span(lt, 0.05, 0.75), 2), z = 1.0 + easeIn(span(lt, 0, 0.9), 2) * 0.55 + kickEnv(t, 0.07) * 0.03;
     ctx.save(); ctx.translate(W / 2, H * 0.52); ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.52);
     vSky(ctx, t, Object.assign({}, SKY_RED, { moon: { x: 540, y: 700, r: 300 }, clouds: [[2, 540, 1000, 1.0, 10, 0.9]] }));
-    graveRows(ctx, t, 1250, 0.6, 71, { rim: RIM_RED, col: '#12040a', n: 10 }); fogLayer(ctx, t, 1240, 260, '#7a2a36', 0.6, 30, 5, 1.4);
+    // the cemetery ground: dark earth from the horizon down, a worn path running through the gate
+    hills(ctx, 1150, 72, '#1c0408', { amp: 30, trees: 24 });
+    dirtGround(ctx, 1180, '#0c0306', 72, { top: '#2a0e12', n: 90, tufts: 40 });
+    ctx.fillStyle = '#1e0c0e'; ctx.beginPath(); ctx.moveTo(500, 1190); ctx.lineTo(580, 1190); ctx.lineTo(760, 2200); ctx.lineTo(320, 2200); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,120,90,0.06)'; ctx.beginPath(); ctx.moveTo(520, 1190); ctx.lineTo(560, 1190); ctx.lineTo(640, 2200); ctx.lineTo(440, 2200); ctx.closePath(); ctx.fill();
+    graveRows(ctx, t, 1250, 0.6, 71, { rim: RIM_RED, col: '#12040a', n: 10 });
+    [[300, 1300, 0.9], [820, 1320, 0.95], [210, 1420, 1.2], [900, 1440, 1.25]].forEach(([x, y, s2], i) => { mound(ctx, x, y + 20, 160 * s2, 34 * s2, '#140608', { top: '#3a1a1c' }); graveCross(ctx, x, y, s2 * 0.9, (hash(i) - 0.5) * 0.3, '#0c0306', { rim: RIM_RED }); });
+    fogLayer(ctx, t, 1240, 260, '#7a2a36', 0.5, 30, 5, 1.4);
     // stone gateposts + wrought-iron gates swinging inward
     ctx.fillStyle = '#0c0408'; ctx.fillRect(140, 600, 120, 1500); ctx.fillRect(820, 600, 120, 1500); ctx.fillRect(110, 560, 180, 60); ctx.fillRect(790, 560, 180, 60);
     graveCross(ctx, 200, 560, 0.5, 0, '#0c0408'); graveCross(ctx, 880, 560, 0.5, 0, '#0c0408');
     [-1, 1].forEach(sd => { const hx = sd < 0 ? 260 : 820, w2 = 280 * Math.cos(open * 1.25) * 1; ctx.save(); ctx.translate(hx, 0); ctx.scale(sd < 0 ? 1 : -1, 1);
         ctx.strokeStyle = '#050104'; ctx.lineWidth = 10; ctx.strokeRect(0, 900, w2, 900); for (let i = 0; i <= 6; i++) { const x = i / 6 * w2; ctx.beginPath(); ctx.moveTo(x, 860); ctx.lineTo(x, 1800); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x - 10, 870); ctx.lineTo(x, 830); ctx.lineTo(x + 10, 870); ctx.fill(); }
         ctx.beginPath(); ctx.arc(w2 / 2, 1300, Math.max(10, w2 * 0.3), 0, TAU); ctx.stroke(); ctx.restore(); });
+    // ground in front of the gate: earth, grass, a toppled cross
+    dirtGround(ctx, 1800, '#060104', 73, { top: '#1e0a0e', n: 60, tufts: 40 }); grassFG(ctx, 1830, t, 74, '#030102', 120);
+    graveCross(ctx, 1000, 1900, 1.3, 0.5, '#040102', { rim: RIM_RED });
     bats(ctx, t, { mode: 'burst', x: 540, y: 1250, te: BT(13, 2) + 0.15, n: 40, seed: 31, s: 1.2 });
     ctx.restore();
     const blk = span(lt, 0.78, 0.9); if (blk > 0) { ctx.fillStyle = `rgba(0,0,0,${blk})`; ctx.fillRect(0, 0, W, H); }

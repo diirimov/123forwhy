@@ -521,3 +521,49 @@ vSky = function (ctx, t, o = {}) {
     if (o.moon) q.moon = Object.assign({}, o.moon, { r: o.moon.r * (r[2] === 'dawn' ? 0.3 : 0.42), glow: r[2] === 'dawn' ? 0.25 : 0.8 });
     return _vSkyRed(ctx, t, q);
 };
+
+// ---- S27 (restaged): the stake is raised over the open coffin, readable faces in torchlight (37.612 - 39.403)
+//      Miloš lifts the stake two-handed, point down over the dead man's heart; the priest prays with the cross;
+//      the surgeon kneels with his lantern on the body. Each stop-time hit raises the stake higher.
+replaceShot(B(21), B(22), (ctx, lt, t) => {
+    const hits = [37.612, 37.96, 38.28], hk = pulseAt(hits, t, 0.14), n = hits.filter(h => t >= h).length;
+    const lift = (n + easeOut(clamp(1 - Math.exp(-(t - (hits[n - 1] ?? t)) / 0.08)), 2) - 1) / 3;   // steps up on each hit
+    const tense = easeIn(span(t, 38.6, 39.4), 2);
+    const cam = musicCam({ x: 0, y: lerp(40, -40, tense), z: 1.02 + n * 0.04 + hk * 0.03 + tense * 0.12 }, t, { shake: 6, punch: 0.02 });
+    scene(ctx, cam, [
+        [0.15, () => { vSky(ctx, t, Object.assign({}, SKY_RED, { moon: { x: 760, y: 520, r: 240 }, clouds: [[2, 120, 760, 1.0, 12, 0.85], [3, 980, 300, 0.8, -10, 0.7]] }));
+            bats(ctx, t, { x: 760, y: 520, r: 420, n: 14, s: 0.6, seed: 91, speed: 1.2 }); }],
+        [0.4, () => { hills(ctx, 1150, 44, '#1e0408', { amp: 40, trees: 26 }); church(ctx, 200, 1200, 0.42, t, { red: 1, col: '#0c0206', rim: RIM_RED, lit: 0.7 });
+            graveRows(ctx, t, 1230, 0.5, 45, { rim: RIM_RED, col: '#14040a', n: 9 }); fogLayer(ctx, t, 1220, 220, '#6a2030', 0.5, 20, 6, 1.3); }],
+        [0.7, () => { dirtGround(ctx, 1300, '#0c0306', 46, { top: '#2a1014', n: 70, tufts: 30 });
+            [[60, 1700], [1020, 1680]].forEach(([x, y], j) => torchPole(ctx, x, y, 1.2, t, j + 3, 1)); }],
+        [1.0, () => { ctx.save(); ctx.translate(540, 0); ctx.scale(0.64, 0.64); ctx.translate(-540, -180);
+            // the priest (left) and Miloš (centre) stand behind the coffin
+            fig(ctx, VC.priest, tt => scared(tt, per(292), { x: 190, y: 1980, s: 1.2, expr: 'stern', light: TORCH, lookAt: 0.5, shake: 0.25,
+                pose: { yaw: 0.45, mouthOpen: 0.15 + 0.25 * Math.abs(Math.sin(tt * 7)), armR: arm(150, -300, 1), handR: { ...H_GRIP, prop: 'ocross', rot: -0.2 }, armL: arm(-60, -20, -1), handL: H_OPEN } }), t);
+            fig(ctx, VC.milos, tt => { const p = scared(tt, per(291), { x: 560, y: 2010, s: 1.38, expr: n >= 3 ? 'anger' : 'dread', light: TORCH, lookAt: 0.05, shake: 0.5 + hk,
+                pose: { yaw: 0.05, pitch: 0.28 - lift * 0.25, lean: 0.06,
+                    armL: arm(-110, lerp(-40, -300, lift), -1), handL: { ...H_GRIP, prop: 'stake', rot: 0 },
+                    armR: arm(-60, lerp(0, -230, lift), 1), handR: { ...H_GRIP, rot: 0.2 } } }); p.stakeRot = 0; return p; }, t);
+            // the open coffin in front, the dead man's head at the end: pale, eyes shut, blood at the lips
+            coffin(ctx, 560, 2150, 820, 180, t, { lid: 1 });
+            ctx.fillStyle = '#d8d0bc'; ellipse(ctx, 600, 2068, 330, 44); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke();
+            ctx.strokeStyle = 'rgba(120,110,90,0.6)'; ctx.lineWidth = 3; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(360 + i * 80, 2040); ctx.quadraticCurveTo(380 + i * 80, 2075, 350 + i * 80, 2100); ctx.stroke(); }
+            const hx = 230, hy = 2050;
+            ctx.fillStyle = '#1e1a18'; ellipse(ctx, hx - 20, hy, 60, 50); ctx.fill();
+            ctx.fillStyle = '#b9c2b8'; ellipse(ctx, hx + 10, hy, 50, 40); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke();
+            ctx.strokeStyle = '#3a3030'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hx - 8, hy - 12); ctx.quadraticCurveTo(hx, hy - 6, hx + 8, hy - 12); ctx.moveTo(hx + 18, hy - 12); ctx.quadraticCurveTo(hx + 26, hy - 6, hx + 34, hy - 12); ctx.stroke();
+            ctx.strokeStyle = '#8a0a10'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(hx + 40, hy + 14); ctx.quadraticCurveTo(hx + 48, hy + 20, hx + 52, hy + 34); ctx.stroke();
+            glow(ctx, 600, 2040, 360, '#ffb060', 0.22 * flick(t, 6));
+            // the surgeon kneels at the right with his lantern held over the chest
+            fig(ctx, VC.surgeon, tt => scared(tt, per(293), { x: 930, y: 2330, s: 1.3, expr: 'dread', light: CANDLE, lookAt: -0.6, flip: true, shake: 0.3,
+                pose: { yaw: -0.55, kneel: 0.8, pitch: 0.3, armR: arm(-170, -40, 1), handR: { ...H_GRIP, prop: 'lantern' }, armL: arm(-60, 40, -1), handL: H_OPEN } }), t);
+            // the stake point glints in the moonlight on each hit
+            glow(ctx, 545, 2010 - 580 * 1.38 + lerp(-40, -300, lift) * 1.38 + 220, 90, '#ff6a3a', 0.25 + hk * 0.5);
+            ctx.restore();
+        }],
+        [1.35, () => grassFG(ctx, 1960, t, 47, '#020001', 100)],
+    ]);
+    ashFall(ctx, t, 30, 0.3, 17, '255,140,120');
+    vignette(ctx, 0.4 + tense * 0.3);
+}, { flash: 0.4, post: { grade: 'rgba(120,20,10,0.22)' } });

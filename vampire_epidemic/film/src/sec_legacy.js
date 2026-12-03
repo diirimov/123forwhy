@@ -58,8 +58,6 @@ shot(B(28), B(29), (ctx, lt, t) => {
             // the stamp itself coming down on each hit
             SEALS.forEach((s, i) => { const d = t - s; if (d < -0.15 || d > 0.25) return; const up = d < 0 ? -d / 0.15 : d / 0.25; const [sx, sy] = [540 + seals[i][0] * 1.5, 1200 + seals[i][1] * 1.5];
                 ctx.save(); ctx.translate(sx, sy - up * 300); ctx.fillStyle = '#2a1a10'; ctx.fillRect(-26, -260, 52, 200); ctx.fillStyle = '#c8a050'; ctx.beginPath(); ctx.ellipse(0, -60, 80, 30, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke(); ctx.restore(); });
-            // the surgeon's hand at the edge with the quill
-            fig(ctx, VC.surgeon, tt => scared(tt, per(401), { x: -60, y: 2600, s: 1.6, expr: 'stern', light: CANDLE, lookAt: 0.6, shake: 0.2, pose: { yaw: 0.6, pitch: 0.4, armR: arm(260, -60, 1), handR: { ...H_GRIP, prop: 'quill' } } }), t);
         }],
     ]);
     if (gust > 0) { ashFall(ctx, t, 30, 0.4 * gust, 71, '240,220,180'); }
