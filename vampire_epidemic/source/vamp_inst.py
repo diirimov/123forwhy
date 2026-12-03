@@ -1,3 +1,4 @@
+import os
 """
 THE VAMPIRE EPIDEMIC -- 1732 : instruments built for this track (on top of the shared engine).
 
@@ -307,6 +308,8 @@ _anvil = []
 
 
 def shovel(vel=1.0, pitch=-7, dirt=1.0):
+    if os.environ.get("VAMP_SHOVEL") == "clean":
+        return shovel_clean(vel, pitch, dirt)
     if not _anvil:
         for p in sorted(glob.glob(os.path.join(V, "Idiophones/Struck Idiophones/Anvil/*_v2_*.wav")) +
                         sorted(glob.glob(os.path.join(V, "Idiophones/Struck Idiophones/Anvil/*_v3_*.wav")))):
@@ -326,6 +329,22 @@ def shovel(vel=1.0, pitch=-7, dirt=1.0):
     grains = bp(g, 2600, 0.8) + bp(g, 900, 1.0) * 0.6
     thud = lp(noise(n), 220) * np.exp(-t / 0.035) * 0.9
     y = m * 0.8 + grains * 1.4 * dirt + thud * dirt
+    return y / (np.abs(y).max() + 1e-9) * vel * 0.6
+
+
+def shovel_clean(vel=1.0, pitch=-7, dirt=1.0):
+    """clean-master spade: same hit, same timing, but the metallic anvil ring and the 2.6 kHz gravel
+    grains (the scrape) are gone -- a dry earth thump with a soft soil crunch below 1.2 kHz"""
+    n = int(0.3 * SR)
+    t = np.arange(n) / SR
+    g = np.zeros(n)
+    k = int(0.05 * SR)
+    idx = rng().integers(0, k, 120)
+    g[idx] = rng().standard_normal(120) * np.exp(-idx / (0.02 * SR))
+    soil = lp(bp(g, 650 * 2 ** ((pitch + 7) / 24), 0.9), 1200)
+    thud = lp(noise(n), 260) * np.exp(-t / 0.04)
+    body = np.sin(2 * np.pi * np.cumsum(110 * 2 ** ((pitch + 7) / 24) * (1 + 0.6 * np.exp(-t / 0.012))) / SR) * np.exp(-t / 0.05)
+    y = thud * 0.9 + body * 0.7 + soil * 0.9 * dirt
     return y / (np.abs(y).max() + 1e-9) * vel * 0.6
 
 
@@ -505,6 +524,7 @@ def sub_bass(midi, dur, vel=1.0):
 def bass_v2(midi, dur, vel=1.0, slide=0.0, growl=0.6, bright=1.0):
     """rubber bounce bass: the V1 bass with a pitch slide into the note (portamento from `slide` semitones)
     and a mid-range growl so the bounce reads on phone speakers"""
+    growl = growl * float(os.environ.get("VAMP_GROWL", "1.0"))
     n = int((dur + 0.025) * SR)
     t = np.arange(n) / SR
     f = mtof(midi) * 2 ** ((slide * np.exp(-t / 0.028)) / 12)

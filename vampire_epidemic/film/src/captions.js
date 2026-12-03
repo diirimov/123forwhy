@@ -6,15 +6,19 @@
 //   * the ending line arrives on the post-freeze bomb (59.10) and holds 3.4 s; the title closes the loop
 // ============================================================================
 'use strict';
-// narration (Kokoro bm_george): "Serbia. Seventeen thirty-two. The dead would not stay buried."  starts at NARR_T0
-const NARR_T0 = 2.20;
-const NW = w => NARR_T0 + w;     // word onsets measured from the voice file
+// opening voice-over (Kokoro bm_george, speed 1.35): "In 1732, Europe believed vampires were real."
+// the voice file is placed at NARR_T0; word onsets below were measured from its envelope.
+// "vampires" lands on the groove's first downbeat (bar 1, 1.791 s) where the figure's eyes open.
+const NARR_T0 = 0.04;
+const NW = w => NARR_T0 + w;
+// story subtitles (no further narration): >= 2.6 s each, never shorter towards the end
 const CAPTIONS = [
-    [NW(0.02), NW(2.18), ['Serbia, 1732.'], ['1732.'], { wordTimes: [[NW(0.02), NW(0.62)]], size: 84 }],
-    [NW(2.30), 7.05, ['The dead would not', 'stay buried.'], ['dead', 'buried.'], { wordTimes: [[NW(2.32), NW(2.52), NW(2.78), NW(3.06)], [NW(3.22), NW(3.48)]], size: 76 }],
-    [7.25, 10.45, ['People said the dead', 'were returning.'], ['dead', 'returning.']],
-    [12.65, 15.90, ['Then villagers', 'started dying.'], ['dying.']],
-    [18.00, 21.35, ['No one dared', 'go out at night.'], ['night.']],
+    [3.05, 7.00, ['It began in a', 'Serbian village.'], ['Serbian']],
+    [7.25, 10.55, ['People said the dead', 'were returning.'], ['dead', 'returning.']],
+    [10.75, 12.85, ['Something came', 'to their windows.'], ['windows.']],
+    [13.00, 15.60, ['Then villagers', 'started dying.'], ['dying.']],
+    [15.75, 18.95, ['The dead were seen', 'among the living.'], ['dead']],
+    [19.10, 21.40, ['No one dared', 'go out at night.'], ['night.']],
     [21.55, 24.15, ['The village', 'demanded answers.'], ['answers.']],
     [25.20, 28.55, ['So they opened', 'the graves.'], ['graves.']],
     [28.75, 31.75, ['Imperial officials', 'came to watch.'], ['officials']],
@@ -23,8 +27,9 @@ const CAPTIONS = [
     [39.50, 42.90, ['So they drove stakes', 'through their hearts.'], ['stakes', 'hearts.']],
     [43.10, 46.45, ['They cut off the heads', 'and burned the bodies.'], ['burned']],
     [46.70, 49.95, ['The ashes were thrown', 'into the river.'], ['ashes']],
-    [52.05, 55.40, ['The report spread', 'across Europe.'], ['Europe.']],
-    [55.60, 58.85, ['The vampire panic', 'had begun.'], ['vampire', 'panic']],
+    [50.15, 52.70, ['Officials wrote', 'a report.'], ['report.']],
+    [52.85, 55.55, ['It spread', 'across Europe.'], ['Europe.']],
+    [55.70, 58.85, ['The vampire panic', 'had begun.'], ['vampire', 'panic']],
 ];
 CAPTIONS.forEach(([a, b, lines, hl, o]) => cap(a, b, lines, hl.map(h => h.replace(/[.,]/g, '')), Object.assign({ hlCol: '#ff5a46' }, o || {})));
 
@@ -65,8 +70,8 @@ function drawStatement(ctx, t, T) {
     ctx.restore();
 }
 const HK = EVT('hook');
-TITLES.push({ draw: drawStatement, t0: 0.0, t1: 2.2, y: 330, sizes: [72, 100],
-    words: [['IN', HK[0], 0], ['1732,', HK[0], 0], ['EUROPE', HK[1], 0], ['FEARED', HK[2], 0], ['THE', HK[3], 1, 1], ['DEAD', HK[3], 1, 1], ['WERE', HK[4], 1, 1], ['RISING', HK[4], 1, 1]] });
+TITLES.push({ draw: drawStatement, t0: 0.0, t1: 2.95, y: 300, sizes: [68, 124, 68],
+    words: [['IN', NW(0.04), 0], ['1732,', NW(0.14), 0], ['EUROPE', NW(1.24), 0], ['BELIEVED', NW(1.46), 0], ['VAMPIRES', B(1), 1, 1], ['WERE', NW(2.24), 2], ['REAL.', NW(2.36), 2]] });
 TITLES.push({ draw: drawStatement, t0: B(33), t1: 62.55, y: 300, sizes: [64, 64, 96],
     words: [['AND', B(33), 0], ['EUROPE', B(33) + BM.beat, 0], ['NEVER', B(33) + BM.beat * 2, 1], ['FORGOT', B(33) + BM.beat * 3, 1], ['THE', B(34), 2, 1], ['VAMPIRE', B(34), 2, 1], ['PANIC', B(34) + BM.beat, 2, 1]] });
 // closing title (the loop back to the grave)

@@ -1,0 +1,38 @@
+PRE-MASTER MIX: grit(1.5-10k residual) -4.7 dB | HF total -2.3 dB | body 60-1500 +0.1 dB
+grit relative to musical body, worst 1 s windows (dB):
+  V2     median  -15.7  p95  -12.2  max  -10.2 at 57s
+  CLEAN  median  -21.3  p95  -16.0  max  -15.4 at 60s
+track      grit V2 grit CLEAN  change
+vln           -3.4      -12.2    -8.8
+dulc          -6.0      -17.2   -11.2
+lute         -10.6      -18.2    -7.7
+vln_lo       -12.4      -21.7    -9.3
+casc         -12.9      -24.3   -11.4
+org_lead     -13.6      -18.5    -4.9
+clap         -14.4      -14.4    +0.1
+psal         -14.5      -27.3   -12.8
+chop         -15.1      -25.6   -10.5
+bass         -16.5      -17.3    -0.8
+hats         -17.9      -17.9    -0.1
+ohat         -21.6      -21.6    -0.0
+shovel       -21.7      -50.8   -29.1
+organ        -21.9      -22.0    -0.0
+carillon     -24.2      -24.2    +0.0
+pizz         -24.3      -24.4    -0.1
+tamb         -24.6      -27.6    -3.0
+bats         -24.8     -999.0   muted
+kick         -26.5      -26.6    -0.1
+darb         -27.9      -28.9    -1.0
+impact       -29.4      -29.5    -0.0
+snare        -29.7      -29.6    +0.1
+riser        -31.6     -999.0   muted
+knock        -32.1      -32.4    -0.3
+frame        -32.9      -34.7    -1.7
+creak        -37.8     -999.0   muted
+bells        -38.3      -38.3    -0.0
+toms         -39.1      -39.5    -0.4
+harp         -43.5      -43.5    -0.0
+heartfx      -47.9      -47.1    +0.9
+wind         -49.1     -999.0   muted
+lub          -76.5      -77.3    -0.7
+sub          -91.7      -90.4    +1.3

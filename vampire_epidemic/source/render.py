@@ -17,7 +17,7 @@ import song as SG
 
 OUT_WAV = os.environ.get("VAMP_OUT", "VAMPIRE_EPIDEMIC_V2.wav")
 OUT_JSON = os.environ.get("VAMP_OUT_JSON", "VAMPIRE_EPIDEMIC_V2_SYNC.json")
-TARGET_LUFS = -11.0
+TARGET_LUFS = float(os.environ.get("VAMP_LUFS", "-11.0"))
 CEIL_DBTP = -1.0
 
 # g: gain dB | hp/lp | eq [(f, g, q)] | comp (thr, ratio, att, rel) | sends | duck: kick sidechain dB | w: width
@@ -90,6 +90,44 @@ def apply_gaps(x):
     return x * g[:, None]
 
 
+def _degrit_env():
+    """VAMP_DEGRIT="vln:18x2,chop:12" -> {name: (dB of non-tonal attenuation above ~1.6 kHz, passes)}"""
+    out = {}
+    for it in filter(None, os.environ.get("VAMP_DEGRIT", "").split(",")):
+        k, v = it.split(":")
+        db, _, n = v.partition("x")
+        out[k] = (float(db), int(n or 1))
+    return out
+
+
+DEGRIT = _degrit_env()
+TRIM = {k: float(v) for k, v in (it.split(":") for it in filter(None, os.environ.get("VAMP_TRIM", "").split(",")))}
+
+
+def degrit(x, att_db, f0=1800.0):
+    """Remove bow/rosin scrape and inharmonic grit from a layer WITHOUT touching its notes.
+    STFT median filtering: H = sustained partials (median along time), P = clean transients (median
+    along frequency). Whatever is neither (the residual) is the scratchy friction noise; above f0 it is
+    attenuated by att_db. Pitches, rhythm and the low/mid body are untouched."""
+    from scipy.signal import stft, istft
+    from scipy.ndimage import median_filter
+    a = D.db(-att_db)
+    y = np.zeros_like(x)
+    for c in range(x.shape[1]):
+        f, t, Z = stft(x[:, c], SR, nperseg=2048, noverlap=1536)
+        M = np.abs(Z) + 1e-12
+        H = median_filter(M, size=(1, 17))
+        P = median_filter(M, size=(17, 1))
+        K = np.minimum(np.maximum(H, P), M)
+        R = M - K
+        g = np.sqrt(K ** 2 + (a * R) ** 2) / M
+        w = np.clip((f - f0 * 0.75) / (f0 * 0.5), 0, 1)[:, None]          # smooth band split
+        g = 1 - w * (1 - g)
+        _, yy = istft(Z * g, SR, nperseg=2048, noverlap=1536)
+        y[:, c] = np.pad(yy, (0, max(0, len(x) - len(yy))))[:len(x)]
+    return y
+
+
 def chain(x, p):
     if p.get("hp"):
         x = D.hp(x, p["hp"])
@@ -120,7 +158,10 @@ def mix(T):
         x = tr.buf
         if not np.any(x) or name in mute:
             continue
-        x = chain(x, p) * D.db(p["g"])
+        if name in DEGRIT:
+            for _ in range(DEGRIT[name][1]):
+                x = degrit(x, DEGRIT[name][0], 1600.0)
+        x = chain(x, p) * D.db(p["g"] + TRIM.get(name, 0.0))
         if p.get("duck"):
             x = D.duck(x, kick_times, p["duck"], att=0.002, hold=0.02, rel=0.12)
         if name not in NO_GAP:

@@ -1,5 +1,47 @@
 # THE VAMPIRE EPIDEMIC — 1732 · animated short
 
+## V2 (current): **`THE_VAMPIRE_EPIDEMIC_V2_FINAL_1080P60.mp4`**
+- Video: 1080x1920, 60 fps, 65.33 s (3920 frames), H.264 High, CRF 19.
+- Audio: AAC 320k / 48 kHz from `VAMPIRE_EPIDEMIC_FILM_MIX_V2.wav` (built by `tools/mix_film.py`):
+  `../VAMPIRE_EPIDEMIC_CLEAN_MASTER.wav` (the V2 score with the grinding removed; see `../README.md`) + the voice-over.
+- The original film `THE_VAMPIRE_EPIDEMIC_1732.mp4` and its mix `VAMPIRE_EPIDEMIC_FILM_MIX.wav` are kept as backups.
+
+### Opening voice-over
+> "In 1732, Europe believed vampires were real."
+
+Kokoro TTS, voice **`bm_george`** (en-gb), the same narrator as the Dancing Plague and Possessed Nuns videos.
+Speed 1.35, spoken 0.08-2.65 s (`assets/narration_opening_bm_george.wav`, placed at 0.04 s). There is no other narration.
+- The music starts under it at 0.00 and is ducked 10 dB (eased in over 0.12 s so the opening slam still hits). It swells back to full
+  over 0.45 s as the line ends. Speech-band voice-to-music ratio: +7.6 dB.
+- "Vampires" lands on the groove's first downbeat (1.791 s). There the figure's eyes open, its cloak spreads,
+  bats pour out and the villagers whirl round. A low boom (the score's own opening hit, low-passed) underlines it.
+- The title words appear with the voice: IN 1732, / EUROPE BELIEVED / **VAMPIRES** / WERE REAL.
+
+### What changed from V1
+- **Audio:** clean master (no violin scrape, no anvil/gravel shovel, no synthetic bats, creaks or cymbal risers; less bass distortion).
+- **New vampire:** a tall, elegant gothic silhouette with a long, wind-blown cloak, a standing collar, a gaunt half-lit face and thin
+  ember eyes. Its cloak opens like a curtain onto a crimson lining. It replaces the bat-winged cartoon in the reveal, the 58.9 s freeze and the finale.
+- **Grave hand:** a tapered forearm, a wrist, knuckles, three-jointed fingers, a thumb, tendons and long nails. Heavy clods of earth
+  fly on the burst.
+- **New environments:** a narrow timber-framed street in one-point perspective (lanterns, garlic, chalked crosses, shutters that close),
+  a candlelit Orthodox church interior (iconostasis, candle stands, chandelier, cold moon shafts), and a dark forest
+  (layered trunks, fog, moon rays).
+- **New shots:**
+  - 1.79 s: the vampire reveal.
+  - 2.69 s: the street. Jelena drags Ana home, a neighbour hangs garlic, the priest blesses the doors.
+  - 17.9 s: shutters slam down the street on each clap while a latecomer runs.
+  - 21.5 s: the village packs the church, demanding answers.
+  - 23.3 s: the torch march through the forest.
+- **The window scene (9-10.7 s):** a slow push-in. The dead man's dark reflection passes behind Milica's shoulder and turns its ember eyes to us.
+- **Lighting:** the burial, the digging and the officials' arrival are now under a cold moon. The river scene is at grey first light.
+  The blood-red moon is kept for supernatural moments.
+- **Subtitles:** a new line set without narration. Every sentence holds at least 2.1 s (most at 2.6-3.4 s). The pace stays even to the end.
+  New lines fill the former gaps over key moments ("Something came to their windows.", "The dead were seen among the living.",
+  "Officials wrote a report.").
+
+---
+
+## V1 (backup)
 **`THE_VAMPIRE_EPIDEMIC_1732.mp4`**: a vertical 2D animated short.
 - Video: 1080x1920, 60 fps, 65.33 s (3920 frames), H.264 High.
 - Audio: AAC 320k / 48 kHz.

@@ -91,7 +91,7 @@ shot(BM.freezes[0][1], B(5), (ctx, lt, t) => {
 
 // ---- S08 baba Milica at her window: sees him, crosses herself, shutters slam on the bats (8.955 - 10.746)
 shot(B(5), B(6), (ctx, lt, t) => {
-    const cam = musicCam({ x: 0, y: 0, z: 1.0 + lt * 0.05 }, t, { shake: 10 });
+    const cam = musicCam({ x: 0, y: lerp(0, -60, easeInOut(span(lt, 0, 1.4), 2)), z: 1.0 + easeInOut(span(lt, 0, 1.45), 2) * 0.16 }, t, { shake: 10 });
     const slam = smooth(span(t, 10.40, 10.56));
     scene(ctx, cam, [
         [1, () => {
@@ -113,7 +113,12 @@ shot(B(5), B(6), (ctx, lt, t) => {
             // glass: moon reflection, the passing figure mirrored faintly, frost
             ctx.fillStyle = 'rgba(255,120,110,0.07)'; ctx.fillRect(wx - ww / 2, wy - wh / 2, ww, wh);
             glow(ctx, wx + 160, wy - 220, 140, '#ff7a6a', 0.35);
-            ctx.save(); ctx.globalAlpha = 0.18 * smooth(span(t, 9.0, 9.6)) * (1 - span(t, 10.0, 10.4)); ctx.fillStyle = '#000'; const fx = wx + 200 - (t - 9) * 80; ctx.beginPath(); ctx.ellipse(fx, wy - 120, 40, 52, 0, 0, TAU); ctx.fill(); ctx.fillRect(fx - 70, wy - 70, 140, 400); ctx.restore();
+            // the dead man passes behind her, mirrored in the glass: a dark silhouette, two ember eyes that turn towards us
+            { const vis = smooth(span(t, 9.0, 9.5)) * (1 - smooth(span(t, 10.15, 10.4))), X = tt => wx + 330 - (tt - 9.0) * 210, look = smooth(span(t, 9.6, 9.9));
+              if (vis > 0.01) { ctx.save(); ctx.globalAlpha = 0.62 * vis; ctx.filter = 'brightness(0.12) saturate(0)';
+                fig(ctx, VC.revenant, tt => { const p = walker(tt, per(82), { X, y: wy + 420, s: 0.62, step: BM.beat * 2, light: { x: -0.6, warm: '#ff7a6a', rim: '#ff8a70', k: 1, cool: '#0a0010' }, flip: true }); p.sil = '#06020a'; p.yaw = lerp(-0.6, 0.1, look); p.pitch = 0.1; return p; }, t);
+                ctx.restore(); const ex = X(t) + lerp(-10, 0, look), ey = wy + 420 - 748 * 0.62;
+                [-1, 1].forEach(sd => { glow(ctx, ex + sd * 11, ey, 36, '#ff2a14', 0.6 * vis * look); ctx.fillStyle = `rgba(255,170,120,${vis * look})`; ellipse(ctx, ex + sd * 11, ey, 6, 2.5); ctx.fill(); }); } }
             ctx.restore();
             ctx.strokeStyle = '#120806'; ctx.lineWidth = 36; ctx.strokeRect(wx - ww / 2, wy - wh / 2, ww, wh);
             ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(wx, wy - wh / 2); ctx.lineTo(wx, wy + wh / 2); ctx.moveTo(wx - ww / 2, wy - 40); ctx.lineTo(wx + ww / 2, wy - 40); ctx.stroke();

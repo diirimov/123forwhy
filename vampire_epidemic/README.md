@@ -52,7 +52,7 @@ What changed:
 
 ---
 
-# V3 CLEAN — `VAMPIRE_EPIDEMIC_V3_CLEAN.wav` (current)
+# V3 CLEAN — `VAMPIRE_EPIDEMIC_V3_CLEAN.wav`
 V2 with two synthetic sound-effect layers muted at the mixer. The score, arrangement, humanisation and mix of
 everything else are bit-identical to V2: the difference is under -55 dB outside the removed moments, and the
 overall level shift is 0.02 dB from loudness re-normalisation. V2 is preserved in `backup_v2/` and as
@@ -67,3 +67,35 @@ Removed (nothing put in their place):
 Kept: bells, the bell carillon, heartbeats, shovel strikes (real anvil recordings), coffin knocks, wind, risers, impacts.
 Sync map: `VAMPIRE_EPIDEMIC_V3_CLEAN_SYNC.json` (bat and creak events removed; 98 events, 4 freezes).
 Rebuild: `cd source && VAMP_MUTE=bats,creak VAMP_OUT=VAMPIRE_EPIDEMIC_V3_CLEAN.wav VAMP_OUT_JSON=VAMPIRE_EPIDEMIC_V3_CLEAN_SYNC.json python3 render.py ..`
+
+---
+
+# CLEAN MASTER — `VAMPIRE_EPIDEMIC_CLEAN_MASTER.wav` (current; used by the film V2)
+The grinding/scraping was still audible in V3 because the worst of it never came from the two muted effects: it was
+**inside the music layers**. Every mixed track was dumped (`VAMP_DUMP`) and measured on its own, then the mix was
+rebuilt with each suspect muted in turn. The evidence (`source/diagnostics/`):
+
+- `grit_table.txt`: "grit" = energy at 1.5-10 kHz that is neither a sustained partial nor a clean transient
+  (STFT median-filter residual), i.e. scrape, rasp and inharmonic noise. In V2 the **bowed-violin physical model**
+  (`vln`) alone produced ~46% of all grit (-3.4 dB of the total), the **dulcimer's inharmonic overtones** came next,
+  then lute, low violins, cascade and the organ lead. Muting each sound effect on its own changed the whole-song grit by
+  less than 0.05 dB. They are short and sparse, so they were not the constant grinding.
+- `grind_spectrograms.png`: before/after of the full mix, the violin layer and the shovel layer.
+
+What was done (the notes, BPM, groove, bassline and arrangement are unchanged; the body of the mix 60-1500 Hz moved
+by +0.1 dB):
+| layer | V2 | clean master |
+|---|---|---|
+| violins (`vln`, `vln_lo`, `chop`) | bow-friction model with rosin scrape | non-tonal residual above 1.6 kHz cut 18 dB (2 passes): pitches, vibrato and body untouched (grit -9 to -10.5 dB) |
+| dulcimer, psaltery, cascade, lute, organ lead | metallic inharmonic overtone haze | same de-grit, 8-14 dB (grit -5 to -13 dB) |
+| shovel strikes | pitched **anvil** sample + 260 band-passed gravel grains (a metallic scrape on every strike) | same hits, same timing, now a dry earth thump with soft soil crunch below 1.2 kHz (grit -29 dB) |
+| bass | `tanh` distortion "growl" band-passed 900-1800 Hz | growl x0.3 (same notes and slides) |
+| bat flutters, coffin creaks, riser cymbal swells, wind whistles | synthetic noise buzz / pulse-train creak / suspended-cymbal wash / noise | muted (nothing put in their place) |
+| tambourine 16ths | continuous 3-8 kHz sizzle | -3 dB |
+| master | -11 LUFS, limiter up to 6.2 dB GR | -12 LUFS (less limiting and saturation) |
+
+Result: grit relative to the musical body, median of 1 s windows, **-15.7 dB → -21.3 dB**; worst second -10.2 → -15.4 dB.
+Master: -12.0 LUFS integrated, true peak -1.15 dBTP, sample peak -1.16 dBFS, no clipping.
+Sync map: `VAMPIRE_EPIDEMIC_CLEAN_MASTER_SYNC.json`. V2 (`VAMPIRE_EPIDEMIC_V2.wav`, `backup_v2/`) and V3 are kept.
+Rebuild: `cd source && . ./clean_master_env.sh && VAMP_OUT=VAMPIRE_EPIDEMIC_CLEAN_MASTER.wav VAMP_OUT_JSON=VAMPIRE_EPIDEMIC_CLEAN_MASTER_SYNC.json python3 render.py ..`
+(the switches are `VAMP_DEGRIT`, `VAMP_SHOVEL=clean`, `VAMP_GROWL`, `VAMP_TRIM`, `VAMP_MUTE`, `VAMP_LUFS`; without them render.py still builds V2 bit-exact).
