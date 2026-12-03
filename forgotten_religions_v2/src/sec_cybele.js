@@ -239,10 +239,20 @@ shot(C1.a, C1.b, (ctx, lt, t) => {
             const call = Math.max(0, Math.sin(tf * 3.1)) * (1 - look(tf, PB));
             p.armR = arm(lerp(90, 120, call), lerp(140, -120, call), 1); p.handR = { ...H_GRIP, prop: 'loaf' }; p.mouthOpen = call * 0.6; p.browOut = call * 0.5;
             p.yaw = lerp(-0.3, 0.6, look(tf, PB)); return p; }, t);
-                awning(ctx, bx - 60, 1060, 420, 70, t, '#b0402a', 1);
-        hangingThings(ctx, bx - 30, 1140, 6, t, 'pots', 1);
+        awning(ctx, bx - 60, 860, 420, 70, t, '#b0402a', 1);
+        ctx.fillStyle = '#5a3a20'; ctx.fillRect(bx - 66, 860, 12, 720); ctx.fillRect(bx + 354, 860, 12, 720);   // the stall's posts hold the awning up
+        hangingThings(ctx, bx - 40, 935, 3, t, 'pots', 1);
         // amphorae stacked by the doorway
         [[60, 1620, 0.9, -0.08], [130, 1630, 0.95, 0.06], [200, 1615, 0.85, 0.12]].forEach(([ax, ay, sc, ln], i) => amphora(ctx, ax, ay, sc, ['#b0602c', '#a04a24', '#c07038'][i], ln + Math.sin(t * 6) * quake * 0.05));
+        // a boy chases a street dog up the street ahead of Marcus; when the drums start both stop dead, the dog barks, the boy points
+        const runK = 1 - look(t, persona(505)), stopK = hear + 0.35, XD = tt => -200 + 530 * (Math.min(tt, stopK) - C1.a);   // stops right of the baker's counter
+        const dxk = XD(tf);
+        shadowEll(ctx, dxk + 130, 1690, 70, 0.3);
+        dog(ctx, dxk + 130, 1690, 0.6, tf, { dir: 1, speed: runK, col: '#9a6a3a', bark: runK < 0.5 ? Math.abs(Math.sin(tf * 12)) : 0 });
+        const PK = persona(506, { energy: 1.2 });
+        shadowEll(ctx, dxk - 60, 1700, 60, 0.3);
+        fig(ctx, ROMANS[22], tt => { const ttf = holdT(tt, ST(3, 12), C1.b); const p = ttf < stopK ? walker(ttf, PK, { X: u => XD(u) - 60, y: 1700, s: 0.44, light: SUN, t0: C1.a, step: 0.2 }) : idle(ttf, PK, { x: XD(ttf) - 60, y: 1700, s: 0.44, light: SUN, lookAt: 1 });
+            p.smile = 0.8 * runK + 0.1; p.mouthOpen = 0.35 + 0.2 * (1 - runK); if (ttf >= stopK) { p.armR = arm(200, -150, 1); p.handR = H_POINT; p.browOut = 0.9; p.yaw = 0.7; } return p; }, t);
         // a woman with a water jar walking the other way, and a man leading... both react
         const PW = persona(503), XW = tt => 1500 - 95 * (tt - C1.a);
         const wlook = look(t, PW);
@@ -263,12 +273,13 @@ shot(C1.a, C1.b, (ctx, lt, t) => {
             return p;
         }, t);
     });
-    // foreground: a passer-by crossing close to camera, cropped & dark, and hanging garlic at top
-    layer(ctx, { x: camX, y: CZ.y, z: CZ.z }, 1.6, () => {
-        const PX = persona(504), XF = tt => 2700 - 1500 * (tt - C1.a);   // a quick, soft-focus passer-by low in the foreground (depth, not a wall)
-        if (XF(tf) > -500 && XF(tf) < 1700) { ctx.save(); ctx.filter = 'blur(7px)'; ctx.globalAlpha = 0.85;
-        fig(ctx, ROMANS[16], tt => { const p = walker(tf, PX, { X: XF, y: 2560, s: 1.25, light: { ...SUN, k: 0.3 }, t0: C1.a, step: 0.26 }); p.sil = '#2a1a1c'; return p; }, t);
-        ctx.restore(); }
+    // sharp foreground framing: a fruit stall corner on the left, braids of garlic and herbs hanging from its beam
+    layer(ctx, { x: camX, y: CZ.y, z: CZ.z }, 1.35, () => {
+        const fx = camX * 1.35 + 110;   // keep the stall at the left edge as the camera tracks
+        ctx.fillStyle = '#4a2e18'; ctx.fillRect(fx - 40, 700, 34, 1500); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.strokeRect(fx - 40, 700, 34, 1500);
+        ctx.fillStyle = '#5a3a20'; ctx.fillRect(fx - 200, 760, 360, 26); ctx.strokeRect(fx - 200, 760, 360, 26);
+        hangingThings(ctx, fx - 150, 786, 4, t, 'garlic', 3);   // 'garlic' falls through to the generic bundle drawing
+        fruitCrate(ctx, fx - 260, 1790, 340, 160, '#b8283a', 4); fruitCrate(ctx, fx - 120, 1860, 260, 140, '#e0b030', 5);
     });
     vignette(ctx, 0.35);
     ctx.restore();
@@ -469,29 +480,44 @@ shot(C3.a, C3.b, (ctx, lt, t) => {
 // ---------------------------------------------------------------- SHOT C3b: a priest shows Marcus how to dance (bar 7)
 const C3b = { a: SB(7), b: SB(8) };
 shot(C3b.a, C3b.b, (ctx, lt, t) => {
-    const cam = { x: 0, y: 0, z: 1 + lt * 0.02 };
-    const stop = ST(7, 12);
+    // a three-quarter angle across the square: the temple pushed off to the left, musicians and dancing groups between us and it,
+    // the priest close in the left foreground teaching Marcus face to face
+    const stop = ST(7, 12), kick = accent('kick', t, { antic: 0.04, decay: 0.12, dip: 0.1 });
+    const cam = { x: -20 + lt * 30, y: 60, z: 1.06 + lt * 0.025, r: -0.02 };
     layer(ctx, cam, 0.2, () => squareBack(ctx, t));
     layer(ctx, cam, 0.5, () => {
         glow(ctx, 540, 900, 700, '#ffd090', 0.3);
-        for (let i = 0; i < 12; i++) { const P = persona(740 + i, { moveset: 'ecstatic' }); fig(ctx, ROMANS[(i + 5) % 40], tt => dancer(holdT(tt, stop, C3b.b), P, { x: -260 + i * 140 + hash(i + 2) * 50, y: 1300 + (i % 2) * 30, s: 0.4, light: SUN_R }), t); }
+        // a loose crowd ring, in small groups (pairs dancing face to face, onlookers clapping, a father with a child on his shoulders)
+        const G = [[-280, 1340, 'clap', 0], [-210, 1350, 'groove', 1], [30, 1335, 'vArms', 0], [95, 1345, 'shimmy', 1], [330, 1330, 'watch', 0], [610, 1340, 'pump', 0], [680, 1350, 'hop', 1], [960, 1335, 'clap', 0], [1030, 1345, 'sway', 1], [1300, 1340, 'vArms', 0]];
+        G.forEach(([x, y, mv, f], i) => { const P = persona(740 + i, { moveset: 'crowd' }); fig(ctx, ROMANS[(i * 7 + 5) % 40], tt => { const p = dancer(holdT(tt, stop, C3b.b), P, { move: mv, x, y, s: 0.4, light: SUN_R }); if (f) p.flip = -1; return p; }, t); });
+        const PF = persona(752); fig(ctx, ROMANS[9], tt => idle(holdT(tt, stop, C3b.b), PF, { x: 430, y: 1345, s: 0.42, light: SUN_R, lookAt: 1, calm: true }), t);
+        const PC = persona(753, { energy: 1.3 }); fig(ctx, ROMANS[23], tt => { const p = dancer(holdT(tt, stop, C3b.b), PC, { move: 'vArms', x: 430, y: 1345 - 0.42 * 640, s: 0.22, light: SUN_R }); p.smile = 1; return p; }, t);
+    });
+    layer(ctx, cam, 0.72, () => {
+        // the musicians' corner: frame drum, cymbals and the double aulos, playing to each other
+        const M = [[360, 1560, 'drum', C2.gallus1, 1], [490, 1575, 'cymbal', C2.gallus3, -1], [610, 1560, 'aulos', ROMANS[20], -1]];
+        M.forEach(([x, y, mv, ch, f], i) => { const P = persona(770 + i, { energy: 1.2 }); shadowEll(ctx, x, y, 60, 0.3); fig(ctx, ch, tt => { const p = dancer(holdT(tt, stop, C3b.b), P, { move: mv, x, y, s: 0.6, light: SUN_R }); p.flip = f; p.smile = 0.7; return p; }, t); });
+        // two women whirling together on the right, holding hands
+        [[930, 1580, 1], [1050, 1590, -1]].forEach(([x, y, f], i) => { const P = persona(780 + i, { energy: 1.2 }); shadowEll(ctx, x, y, 60, 0.3); fig(ctx, ROMANS[[4, 17][i]], tt => { const p = dancer(holdT(tt, stop, C3b.b), P, { move: 'sway', x, y, s: 0.62, light: SUN_R }); p.flip = f; p.armR = arm(150, -40, 1); p.handR = H_GRIP; p.smile = 1; p.yaw = 0.5 * f; return p; }, t); });
+        petals(ctx, t, 30, [-200, 600, 1700, 1300], 5, 0.8);
     });
     layer(ctx, cam, 1, () => {
-        squareFloor(ctx, 1320, 2600);
-        // the priest: big, clear claps with a hip swing, smiling at Marcus
-        const PG = persona(760, { energy: 1.2, smile: 0.8 });
-        const tg = holdT(t, stop, C3b.b);
-        shadowEll(ctx, 330, 2060, 220, 0.4);
-        fig(ctx, C2.gallus2, tt => { const p = dancer(holdT(tt, stop, C3b.b), PG, { move: 'clap', x: 330, y: 2060, s: 1.32, light: SUN_R, lookAt: 0.8 });
-            if (tt > stop) { const w = span(tt, stop, C3b.b); p.armL = arm(-120, lerp(40, -260, w), -1); p.armR = arm(120, lerp(40, -260, w), 1); p.handL = p.handR = H_OPEN; p.mouthOpen = 0.5 * w; }
-            return p; }, t);
-        // Marcus copies: late and stiff at first, then on the beat and smiling
+        squareFloor(ctx, 1620, 2600);
+        // Marcus copies: late and stiff at first, then on the beat and smiling. He turns his body toward the priest.
         const learn = span(t, C3b.a + 0.2, C3b.a + 1.3);
         const MPl = Object.assign({}, MP, { lag: lerp(0.2, 0.0, learn), energy: lerp(0.4, 1.1, learn), amp: lerp(0.5, 1.1, learn), _drumList: null, _cymList: null });
-        shadowEll(ctx, 770, 2080, 210, 0.4);
-        fig(ctx, MARCUS, tt => { const p = dancer(holdT(tt, stop, C3b.b), MPl, { move: 'clap', x: 770, y: 2080, s: 1.3, light: SUN_R, lookAt: learn < 0.6 ? -0.8 : -0.1, k: lerp(0.5, 1, learn) });
-            p.smile = learn; p.browIn = (1 - learn) * 0.6; p.mouthOpen = learn * 0.3;
-            if (tt > stop) { const w = span(tt, stop, C3b.b); p.armL = arm(-120, lerp(40, -260, w), -1); p.armR = arm(120, lerp(40, -260, w), 1); p.handL = p.handR = H_OPEN; p.mouthOpen = 0.6 * w; p.lidL = p.lidR = 1.1; }
+        shadowEll(ctx, 780, 2020, 180, 0.4);
+        fig(ctx, MARCUS, tt => { const p = dancer(holdT(tt, stop, C3b.b), MPl, { move: 'clap', x: 780, y: 2020, s: 1.08, light: SUN_R, lookAt: -0.9, k: lerp(0.5, 1, learn) });
+            p.yaw = -0.45; p.lookX = -0.8; p.smile = learn; p.browIn = (1 - learn) * 0.6; p.browOut = (1 - learn) * 0.4; p.mouthOpen = learn * 0.35;
+            if (tt > stop) { const w = span(tt, stop, C3b.b); p.armL = arm(-120, lerp(40, -260, w), -1); p.armR = arm(120, lerp(40, -260, w), 1); p.handL = p.handR = H_OPEN; p.mouthOpen = 0.6 * w; p.lidL = p.lidR = 1.1; p.lookX = 0; p.yaw = 0; }
+            return p; }, t);
+    });
+    layer(ctx, cam, 1.25, () => {
+        // the priest, close to camera on the left, cropped at the waist: big clear claps, grinning at Marcus, leaning in
+        const PG = persona(760, { energy: 1.2, smile: 0.8 });
+        fig(ctx, C2.gallus2, tt => { const p = dancer(holdT(tt, stop, C3b.b), PG, { move: 'clap', x: 150, y: 2420, s: 1.5, light: SUN_R, lookAt: 1 });
+            p.yaw = 0.55; p.lookX = 1; p.lean = (p.lean || 0) + 0.08; p.smile = 1; p.mouthOpen = Math.max(p.mouthOpen || 0, 0.3) + kick * 0.2; p.browOut = 0.6;
+            if (tt > stop) { const w = span(tt, stop, C3b.b); p.armL = arm(-120, lerp(40, -260, w), -1); p.armR = arm(120, lerp(40, -260, w), 1); p.handL = p.handR = H_OPEN; p.mouthOpen = 0.5 * w; p.lookX = 0; }
             return p; }, t);
     });
     vignette(ctx, 0.4);
@@ -503,30 +529,38 @@ const DROWS = [
     { n: 11, y: 1330, s: 0.42, x0: -250, dx: 150, seed: 800, depth: 0.7 },
     { n: 7, y: 1520, s: 0.62, x0: -180, dx: 230, seed: 820, depth: 0.85 },
 ];
-shot(C4.a, C4.b, (ctx, lt, t) => {
-    const kick = accent('kick', t, { antic: 0.04, decay: 0.12, dip: 0.1 });
-    const cam = { x: Math.sin(lt * 0.9) * 30, y: -20 + kick * 4, z: 1.04 - lt * 0.015 + decayFrom('crash', t, 0.3) * 0.05 };
-    layer(ctx, cam, 0.2, () => squareBack(ctx, t));
-    layer(ctx, cam, 0.45, () => { cybeleCart(ctx, 540, 1250, 0.62, t, { halo: 0.8 + decayFrom('bellacc', t, 0.3) * 0.5, glint: 0.5 }); sunbeams(ctx, 540, 500, Math.PI / 2, 1700, 900, 9, t, '#ffe2a0', 0.12); });
-    DROWS.forEach(R => layer(ctx, cam, R.depth, () => {
-        for (let i = 0; i < R.n; i++) { const P = persona(R.seed + i, { moveset: i % 4 === 0 ? 'gallus' : 'ecstatic' }), ch = i % 4 === 0 ? [C2.gallus1, C2.gallus3][i % 2] : ROMANS[(R.seed + i * 3) % 40];
-            const x = R.x0 + i * R.dx + hash(i + R.seed) * 50, y = R.y + (i % 2) * 18; shadowEll(ctx, x, y, 100 * R.s, 0.3);
-            fig(ctx, ch, tt => dancer(tt, P, { x, y, s: R.s, light: SUN_R }), t); }
-    }));
+shot(C4.a, C4.b, (ctx, lt, t, dur) => {
+    // a low camera tracking sideways WITH the procession: the dancers stream past in profile, the goddess's cart rolls behind them,
+    // and the drummer and cymbal player fill the foreground, close enough to see their faces
+    const kick = accent('kick', t, { antic: 0.04, decay: 0.12, dip: 0.1 }), u = lt / (C4.b - C4.a);
+    const cam = { x: lerp(-160, 260, u), y: -40 + kick * 5, z: 1.0 + decayFrom('crash', t, 0.3) * 0.04, r: 0.03 };
+    layer(ctx, cam, 0.15, () => { ctx.save(); ctx.translate(0, 120); squareBack(ctx, t); ctx.restore(); });
+    layer(ctx, cam, 0.4, () => {
+        festivalPole(ctx, 160, 1380, 420, t, 0, 3); festivalPole(ctx, 1120, 1380, 460, t, 0, 4);
+        cybeleCart(ctx, 780 + lt * 60, 1400, 0.6, t, { halo: 0.8 + decayFrom('bellacc', t, 0.3) * 0.5, glint: 0.5, roll: -lt * 0.6 });
+        sunbeams(ctx, 760, 700, Math.PI / 2, 1700, 900, 9, t, '#ffe2a0', 0.12);
+    });
+    layer(ctx, cam, 0.62, () => {   // the far file of dancers, in loose clusters, each on its own move
+        const F = [[-260, 'clap'], [-170, 'groove'], [20, 'vArms'], [150, 'hop'], [230, 'shimmy'], [470, 'pump'], [560, 'clap'], [800, 'whirl'], [1010, 'sway'], [1090, 'vArms'], [1300, 'hop']];
+        F.forEach(([x, mv], i) => { const P = persona(800 + i, { energy: 1.1 + hash(i) * 0.3 }); const xx = x + lt * 40, y = 1540 + (i % 3) * 14; shadowEll(ctx, xx, y, 45, 0.3);
+            fig(ctx, i % 4 === 0 ? [C2.gallus1, C2.gallus3][i % 2] : ROMANS[(800 + i * 3) % 40], tt => { const p = dancer(tt, P, { move: mv, x: xx, y, s: 0.46, light: SUN_R }); p.flip = i % 3 === 0 ? -1 : 1; return p; }, t); });
+    });
     layer(ctx, cam, 1, () => {
-        squareFloor(ctx, 1600, 2600);
-        incense(ctx, 120, 1800, t, 0.5, 4, 800); incense(ctx, 980, 1820, t, 0.5, 6, 800);
-        const front = [
-            { ch: C2.gallus1, P: persona(850, { moveset: 'gallus', energy: 1.3 }), x: 170, y: 1880, s: 0.98, move: 'whirl' },
-            { ch: ROMANS[2], P: persona(851, { energy: 1.2 }), x: 900, y: 1890, s: 0.96, move: 'spin' },
-            { ch: MARCUS, P: Object.assign({}, MP, { energy: 1.25, amp: 1.2 }), x: 540, y: 1960, s: 1.08, moves: ['vArms', 'pump', 'hop', 'vArms'] },
-        ];
-        front.forEach(f => { shadowEll(ctx, f.x, f.y, 150 * f.s, 0.4); fig(ctx, f.ch, tt => { const p = dancer(tt, f.P, { x: f.x, y: f.y, s: f.s, move: f.move, moves: f.moves, light: SUN_R }); if (f.ch === MARCUS) { p.smile = 1; p.mouthOpen = Math.max(p.mouthOpen || 0, 0.35); } return p; }, t); });
+        squareFloor(ctx, 1600, 2700);
+        // Marcus, mid-frame, now one of them: he whirls hand in hand with a young gallus, both laughing
+        const PG = persona(850, { moveset: 'gallus', energy: 1.3 });
+        shadowEll(ctx, 470 + lt * 80, 1890, 140, 0.4); shadowEll(ctx, 700 + lt * 80, 1900, 140, 0.4);
+        fig(ctx, C2.gallus1, tt => { const p = dancer(tt, PG, { move: 'spin', x: 470 + (tt - C4.a) * 80, y: 1890, s: 0.94, light: SUN_R }); p.flip = 1; p.armR = arm(200, -40, 1); p.handR = H_GRIP; p.smile = 1; p.mouthOpen = 0.4; p.yaw = 0.5; return p; }, t);
+        fig(ctx, MARCUS, tt => { const p = dancer(tt, Object.assign({}, MP, { energy: 1.25, amp: 1.2 }), { x: 700 + (tt - C4.a) * 80, y: 1900, s: 0.96, moves: ['vArms', 'hop', 'pump', 'vArms'], light: SUN_R });
+            p.armL = arm(-200, -40, -1); p.handL = H_GRIP; p.smile = 1; p.mouthOpen = Math.max(p.mouthOpen || 0, 0.4); p.yaw = -0.45; p.lookX = -0.7; return p; }, t);
         petals(ctx, t, 60, [-200, -100, 1500, 2300], 9, 1);
         dustBeat(ctx, t, 40, [0, 1700, W, 300], 4, 0.5);
     });
-    layer(ctx, cam, 1.5, () => {   // foreground: arms and heads of the crowd at the bottom edge, in silhouette
-        [[-60, 0, 'vArms'], [330, 1, 'clap'], [760, 2, 'pump'], [1140, 3, 'vArms']].forEach(([x, i, mv]) => { const P = persona(870 + i); fig(ctx, ROMANS[20 + i], tt => { const p = dancer(tt, P, { move: mv, x, y: 2700, s: 1.15 }); p.sil = '#1c0c10'; return p; }, t); });
+    layer(ctx, cam, 1.45, () => {
+        // foreground musicians, cropped by the frame: frame drum on the left, cymbals on the right, faces lit by the sun
+        const PD = persona(870, { energy: 1.3 }), PCm = persona(871, { energy: 1.3 });
+        fig(ctx, C2.gallus2, tt => { const p = dancer(tt, PD, { move: 'drum', x: 150 + cam.x * 1.45 - lt * 30, y: 2820, s: 1.5, light: SUN_R }); p.flip = 1; p.yaw = 0.5; p.smile = 0.8; p.mouthOpen = 0.3 + kick * 0.3; p.browOut = kick * 0.6; return p; }, t);
+        fig(ctx, C2.gallus3, tt => { const p = dancer(tt, PCm, { move: 'cymbal', x: 960 + cam.x * 1.45 - lt * 30, y: 2840, s: 1.45, light: SUN_R }); p.flip = -1; p.yaw = -0.4; p.lidL = p.lidR = 0.7; p.smile = 0.6; return p; }, t);
     });
     flash(ctx, decayFrom('crash', t, 0.12) * 0.5);
     vignette(ctx, 0.35);
@@ -587,6 +621,19 @@ function pineOfAttis(ctx, x, y, s, t) {           // the sacred stone pine of At
     for (let k = 0; k < 3; k++) { ctx.strokeStyle = k === 1 ? '#e8d8b0' : '#b01828'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, -500 + k * 26); for (let j = 1; j <= 10; j++) ctx.lineTo(-j * 24, -500 + k * 26 + j * 12 + Math.sin(t * 4 + j * 0.8 + k) * 12); ctx.stroke(); }
     ctx.restore();
 }
+// a mourner's grief, played on the music: rocking on the knees, chest-beats on the kick, arms flung up and head thrown back on the bells
+function griever(tt, P, o) {
+    const p = idle(tt, P, { x: o.x, y: o.y, s: o.s, light: o.light, noReact: true, calm: true }), i = o.i || 0;
+    const rock = Math.sin(tt / BEAT * Math.PI + i * 1.7) * 0.5 + 0.5;
+    const beat = accent('kick', tt - i * 0.04, { antic: 0.05, decay: 0.16, dip: 0 }), fling = clamp(accent('bellacc', tt - i * 0.06, { antic: 0.1, decay: 0.5, dip: 0 }) + accent('crash', tt, { antic: 0.1, decay: 0.6, dip: 0 }));
+    p.kneel = 1; p.lean = 0.3 + rock * 0.18 - fling * 0.4; p.pitch = lerp(0.45, -0.35, fling); p.smile = -0.9; p.browIn = 1; p.browOut = -0.4;
+    const mode = (i + Math.floor(tt / (BEAT * 2))) % 3;   // each mourner cycles through their own gestures, out of step with the others
+    if (fling > 0.2) { p.armL = arm(-150, -300, -1); p.armR = arm(150, -300, 1); p.handL = p.handR = H_OPEN; p.mouthOpen = 0.5 * fling; p.lidL = p.lidR = 0.3; }
+    else if (mode === 0) { p.armL = arm(-30, -170, -1); p.armR = arm(30, -170, 1); p.handL = p.handR = H_OPEN; p.lidL = p.lidR = 0.2; }        // face buried in the hands
+    else if (mode === 1) { p.armL = arm(-20, lerp(-30, -70, beat), -1); p.armR = arm(lerp(60, 20, beat), lerp(-120, -60, beat), 1); p.handL = p.handR = H_FIST; p.lidL = p.lidR = 0.25; p.mouthOpen = 0.25 * beat; }   // beating the chest
+    else { p.armL = arm(-140, -60 - rock * 60, -1); p.armR = arm(140, -60 - rock * 60, 1); p.handL = p.handR = H_OPEN; p.lidL = p.lidR = 0.35; p.mouthOpen = 0.3; }   // arms reaching out, rocking
+    return p;
+}
 shot(C5.a, C5.b, (ctx, lt, t) => {
     // THE DAY OF BLOOD, told plainly: dusk turns red; torches are lit; the priests carry the sacred pine of Attis on a litter
     // towards the goddess; the Galli kneel and grieve with their hands over their faces; Marcus watches, moved.
@@ -594,6 +641,32 @@ shot(C5.a, C5.b, (ctx, lt, t) => {
     const stop = ST(11, 12);
     const cam = { x: 0, y: lerp(0, 120, span(t, C5.a, C5.b)), z: 1 + span(t, C5.a, C5.b) * 0.12 };
     const ML = { ...SUN_R, warm: '#ff6a4a', rim: '#ff8a6a' };
+    const CU = SB(11);   // cut on the downbeat of bar 11 to Marcus's face
+    const wipe = () => { const w = easeIn(span(t, stop, C5.b), 2);
+        if (w > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); cloth(ctx, lerp(W + 100, -300, w), -100, 1600, 2200, t, { color: '#7a0a16', dark: '#2a0206', light: '#c0283a', seed: 9, wind: 1.6 }); ctx.restore(); } };
+    if (t >= CU) {
+        // CLOSE-UP: torchlight on Marcus's wet face; behind him, out of focus, the Galli throw up their arms and beat their chests; the pine passes
+        const l2 = t - CU, cc = { x: l2 * 18, y: 0, z: 1 + l2 * 0.05 };
+        layer(ctx, cc, 0.15, () => { ctx.save(); ctx.translate(W / 2, 700); ctx.scale(1.6, 1.6); ctx.translate(-W / 2, -700); squareBack(ctx, t, { red: 1 }); ctx.restore(); });
+        layer(ctx, cc, 0.4, () => { glow(ctx, 180, 900, 600, '#ff7a30', 0.5); glow(ctx, 900, 820, 600, '#ff7a30', 0.45); flame(ctx, 180, 980, 80, 200, t, 1, 41); flame(ctx, 900, 900, 80, 200, t, 1, 42);
+            pineOfAttis(ctx, lerp(820, 1000, span(t, CU, C5.b)), 1500, 1.15, t); });
+        layer(ctx, cc, 0.6, () => {
+            [[120, 1900, 0], [380, 1960, 1], [760, 1950, 2], [1000, 1910, 0]].forEach(([x, y, i], k) => { const P = persona(960 + k);
+                fig(ctx, [C2.gallus1, C2.gallus2, C2.gallus3][i], tt => { const p = griever(holdT(tt, stop, C5.b) + k * 0.23, P, { x, y, s: 1.05, light: ML, i: k + 1 }); p.sil = '#3a0610'; return p; }, t); });
+        });
+        layer(ctx, cc, 1, () => {
+            fig(ctx, MARCUS, tt => { const ttf = holdT(tt, stop, C5.b); const p = idle(ttf, MP, { x: 560, y: 3280, s: 3.1, light: ML, lookAt: 0.5, noReact: true, calm: true });
+                const sob = Math.max(0, Math.sin((ttf - CU) * 7)) * span(ttf, CU + 0.4, CU + 0.8);
+                p.browIn = 1.2; p.browOut = -0.5; p.smile = -1; p.mouthOpen = 0.08 + sob * 0.18; p.lidL = p.lidR = 0.62 - sob * 0.1; p.tear = 0.6 + span(ttf, CU, CU + 1) * 0.6; p.pitch = 0.05 + sob * 0.05; p.lookX = 0.5; p.lookY = -0.2;
+                p.armR = arm(104, 170, 1); p.handR = H_REL; p.armL = arm(-104, 170, -1); return p; }, t);
+            petals(ctx, t, 30, [0, 0, W, H], 14, 0.9, ['#7a4aa8', '#9a6ac8', '#8a0e1e']);
+        });
+        grade(ctx, '#ff2a1a', 0.22, 'multiply');
+        vignette(ctx, 0.75, '20,0,4');
+        wipe();
+        return;
+    }
+
     layer(ctx, cam, 0.2, () => squareBack(ctx, t, { red }));
     layer(ctx, cam, 0.55, () => {
         cybeleCart(ctx, 540, 1350, 0.62, t, { halo: 0.3, glint: 0.2, robe: '#5a1424', eyes: 0.05 });
@@ -611,7 +684,7 @@ shot(C5.a, C5.b, (ctx, lt, t) => {
     layer(ctx, cam, 1, () => {
         squareFloor(ctx, 1450, 2600, red);
         // the sacred pine on a litter, carried on the shoulders of two priests, walking slowly in from the left (keeps clear of the goddess)
-        const PX = u => lerp(-280, 290, easeOut(span(u, C5.a, C5.b - 0.6), 1.4));
+        const PX = u => lerp(-280, 290, easeOut(span(u, C5.a, SB(11) + 0.2), 1.4));
         const tf = holdT(t, stop, C5.b), px = PX(tf), sh = 1318 + Math.abs(Math.sin(tf / (BEAT * 2) * Math.PI)) * -6;
         for (let i = 0; i < 2; i++) { const P = persona(900 + i, { energy: 0.4, idleStyle: 0 }); const dx = i ? 170 : -170;
             fig(ctx, [C2.gallus2, C2.gallus3][i], tt => { const p = walker(holdT(tt, stop, C5.b), P, { X: u => PX(u) + dx, y: 1760, s: 0.66, light: ML, t0: C5.a, step: BEAT * 2, armSwing: 0 });
@@ -623,18 +696,16 @@ shot(C5.a, C5.b, (ctx, lt, t) => {
         inkRect(ctx, -90, -40, 180, 34, '#c8902a', 2.5); ctx.fillStyle = '#8a1e2a'; ctx.fillRect(-90, -30, 180, 8);
         pineOfAttis(ctx, 0, -40, 0.8, t);
         ctx.restore();
-        // the Galli in mourning: kneeling, rocking, hands over their faces
+        // the Galli in mourning: kneeling, rocking; they beat their chests on the kick and fling their arms to the sky on the bell accents
         [[880, 1660, 0], [1030, 1760, 1], [960, 1960, 2]].forEach(([x, y, i]) => { const P = persona(910 + i);
-            fig(ctx, [C2.gallus1, C2.gallus2, C2.gallus3][i], tt => { const p = idle(holdT(tt, stop, C5.b), P, { x, y, s: 0.8, light: { ...SUN_R, warm: '#ff5a3a', rim: '#ff7a5a' }, noReact: true }); const rock = Math.sin(tt / BEAT * Math.PI + i) * 0.5 + 0.5;
-                p.kneel = 1; p.lean = 0.25 + rock * 0.15; p.pitch = 0.5; p.armL = arm(-30, -170, -1); p.armR = arm(30, -170, 1); p.handL = p.handR = H_OPEN; p.browIn = 1; p.lidL = p.lidR = 0.2; p.mouthOpen = 0.2 * rock; p.smile = 0; return p; }, t); });
+            fig(ctx, [C2.gallus1, C2.gallus2, C2.gallus3][i], tt => griever(holdT(tt, stop, C5.b), P, { x, y, s: 0.8, light: { ...SUN_R, warm: '#ff5a3a', rim: '#ff7a5a' }, i }), t); });
         // Marcus, quiet now, hand on his chest, watching the pine pass
         shadowEll(ctx, 640, 2040, 170, 0.4);
-        fig(ctx, MARCUS, tt => { const p = idle(holdT(tt, stop, C5.b), MP, { x: 640, y: 2040, s: 1.12, light: ML, lookAt: -0.7, noReact: true }); p.armR = arm(-10, 40, 1); p.handR = H_OPEN; p.browIn = 0.7; p.smile = 0; p.lidL = p.lidR = 0.8; p.pitch = 0.08; return p; }, t);
+        fig(ctx, MARCUS, tt => { const p = idle(holdT(tt, stop, C5.b), MP, { x: 640, y: 2040, s: 1.12, light: ML, lookAt: -0.7, noReact: true }); p.armR = arm(-10, 40, 1); p.handR = H_OPEN; p.browIn = 1; p.browOut = -0.3; p.smile = -0.8; p.lidL = p.lidR = 0.75; p.pitch = 0.08; p.tear = span(tt, C5.a + 0.6, C5.a + 1.6); return p; }, t);
         petals(ctx, t, 26, [-200, 0, 1500, 2200], 14, 0.8, ['#7a4aa8', '#9a6ac8', '#8a0e1e']);   // violets and red petals, the flowers of Attis
     });
     grade(ctx, '#ff2a1a', 0.22 * red, 'multiply');
     vignette(ctx, 0.5 + 0.2 * red, '20,0,4');
     // red cloth sweeping across the camera on the roll -> wipe into Mithras
-    const w = easeIn(span(t, stop, C5.b), 2);
-    if (w > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); cloth(ctx, lerp(W + 100, -300, w) , -100, 1600, 2200, t, { color: '#7a0a16', dark: '#2a0206', light: '#c0283a', seed: 9, wind: 1.6 }); ctx.restore(); }
+    wipe();
 });

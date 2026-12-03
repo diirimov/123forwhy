@@ -281,3 +281,35 @@ function birds(ctx, t, o = {}) {
     }
     ctx.restore();
 }
+// a street dog: ink outline, trotting legs (four-beat), wagging tail, head bob. dir: +1 right, -1 left
+function dog(ctx, x, y, s, t, o = {}) {
+    const dir = o.dir || 1, sp = o.speed ?? 1, ph = t * 9 * sp, col0 = o.col || '#8a5a32', dark = o.dark || '#5a3a20';
+    ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s);
+    const bob = Math.abs(Math.sin(ph)) * 6 * sp;
+    const leg = (lx, k, front) => { const a = Math.sin(ph + k) * 0.55 * sp; ctx.save(); ctx.translate(lx, -70 - bob); ctx.rotate(a);
+        ctx.fillStyle = front ? col0 : dark; ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(8, 0); ctx.lineTo(6, 62); ctx.lineTo(12, 70); ctx.lineTo(-6, 70); ctx.lineTo(-7, 0); ctx.closePath(); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore(); };
+    leg(-50, Math.PI, false); leg(40, 0, false);
+    // tail
+    const wag = Math.sin(t * 14) * 0.5;
+    ctx.save(); ctx.translate(-70, -112 - bob); ctx.rotate(-0.9 + wag); ctx.strokeStyle = INK; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-10, -30, -4, -54); ctx.stroke(); ctx.strokeStyle = col0; ctx.lineWidth = 7; ctx.stroke(); ctx.restore();
+    // body
+    ctx.fillStyle = col0; ctx.beginPath(); ctx.ellipse(-8, -110 - bob, 76, 34, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,230,190,0.35)'; ctx.beginPath(); ctx.ellipse(-10, -96 - bob, 50, 12, 0, 0, TAU); ctx.fill();
+    leg(-40, 0, true); leg(52, Math.PI, true);
+    // head
+    const hb = Math.sin(ph * 2) * 3;
+    ctx.save(); ctx.translate(62, -140 - bob + hb);
+    ctx.fillStyle = col0; ctx.beginPath(); ctx.ellipse(0, 0, 30, 26, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = INK; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(14, -6); ctx.lineTo(56, 4); ctx.lineTo(52, 20); ctx.lineTo(10, 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK; ellipse(ctx, 54, 8, 6, 5); ctx.fill(); ellipse(ctx, 10, -6, 4, 4); ctx.fill();
+    ctx.fillStyle = dark; ctx.beginPath(); ctx.moveTo(-14, -16); ctx.quadraticCurveTo(-30, 10, -18, 26); ctx.quadraticCurveTo(-6, 6, -4, -18); ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (o.bark) { ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(30, 18); ctx.lineTo(50, 30 + o.bark * 10); ctx.stroke(); }
+    ctx.restore();
+    ctx.restore();
+}
+// a crate of fruit (pomegranates / figs / lemons) in sharp foreground
+function fruitCrate(ctx, x, y, w, h, fruit = '#b8283a', seed = 1) {
+    const r = rngFrom(seed);
+    for (let i = 0; i < Math.floor(w / 34) * 2; i++) { const fx = x + 20 + r() * (w - 40), fy = y - 6 - r() * 26; ctx.fillStyle = fruit; ellipse(ctx, fx, fy, 22, 20); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = 'rgba(255,240,220,0.4)'; ellipse(ctx, fx - 7, fy - 7, 7, 5); ctx.fill(); }
+    inkRect(ctx, x, y, w, h, '#8a5a30', 2.5); ctx.fillStyle = '#6a4220'; for (let k = 1; k < 3; k++) ctx.fillRect(x, y + k * h / 3 - 3, w, 6);
+}

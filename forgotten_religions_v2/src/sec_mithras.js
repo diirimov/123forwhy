@@ -29,6 +29,14 @@ function nightStreet(ctx, t, camX, o = {}) {
         stoneWall(ctx, -800, 400, 4400, 1300, 0.2);
         glow(ctx, 900, 700, 900, '#8aa0e0', 0.18);
         ctx.fillStyle = 'rgba(30,50,20,0.7)'; for (let i = 0; i < 40; i++) { ellipse(ctx, 2000 + Math.sin(i) * 60 + i * 4, 420 + i * 18, 22, 12); ctx.fill(); }
+        // upper storeys of the insula: shuttered windows, a few lit, a wooden balcony with laundry, a lamp-lit neighbour leaning out
+        for (let i = 0; i < 11; i++) { const wx = -560 + i * 330, wy = 640 + (i % 2) * 30, lit = hash(i * 5 + 1) < 0.45;
+            ctx.fillStyle = lit ? '#ffb860' : '#120e1c'; ctx.fillRect(wx, wy, 110, 150); if (lit) glow(ctx, wx + 55, wy + 75, 220, '#ff9a40', 0.3);
+            ctx.fillStyle = '#2a1e2c'; ctx.fillRect(wx - 34, wy, 34, 150); ctx.fillRect(wx + 110, wy, 34, 150); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.strokeRect(wx, wy, 110, 150);
+            ctx.fillStyle = '#3a3050'; ctx.fillRect(wx - 14, wy + 150, 138, 16); }
+        ctx.fillStyle = '#2a1c14'; ctx.fillRect(560, 900, 620, 24); for (let k = 0; k < 13; k++) ctx.fillRect(570 + k * 48, 924, 8, 90); ctx.fillRect(560, 1010, 620, 14);
+        ctx.strokeStyle = '#1a1010'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(580, 940); ctx.quadraticCurveTo(870, 1000, 1160, 940); ctx.stroke();
+        [[640, '#8a7a9a'], [740, '#6a3030'], [860, '#a89a7a'], [980, '#4a5a7a'], [1080, '#8a6a4a']].forEach(([lx, c], k) => { ctx.save(); ctx.translate(lx, 950 + Math.sin((lx - 870) / 290 * 1.5) * -18); ctx.rotate(Math.sin(t * 1.4 + k) * 0.06); ctx.fillStyle = c; ctx.fillRect(-30, 0, 60, 90 + (k % 2) * 30); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(-30, 0, 60, 90 + (k % 2) * 30); ctx.restore(); });
         torchWall(ctx, (o.doorX ?? 1500) + 200, 1200, t, 0.8, 6);
         // tavern (popina)
         const tx = 120;
@@ -233,7 +241,7 @@ function curtainNiche(open, t) {
         ctx.fillStyle = '#060406'; ctx.fillRect(x - w / 2, y - h, w, h);
         if (open > 0) { ctx.save(); ctx.beginPath(); ctx.rect(x - w / 2, y - h, w, h); ctx.clip(); tauroctony(ctx, x, y - h / 2, w / 1000 * 0.98, t, open); ctx.restore(); }
         const cw = w / 2 * (1 - open * 0.92);
-        [-1, 1].forEach(sd => { ctx.save(); ctx.translate(x + sd * w / 2, y - h); ctx.scale(sd, 1); cloth(ctx, 0, 0, -cw * 0 + cw, h, t * 0.5, { color: '#7a1420', dark: '#2a0408', light: '#c0303a', wind: 0.25, seed: 3 + sd }); ctx.restore(); });
+        [-1, 1].forEach(sd => { ctx.save(); ctx.translate(x + sd * w / 2, y - h); ctx.scale(-sd, 1); cloth(ctx, 0, 0, -cw * 0 + cw, h, t * 0.5, { color: '#7a1420', dark: '#2a0408', light: '#c0303a', wind: 0.25, seed: 3 + sd }); ctx.restore(); });
         ctx.strokeStyle = '#c8902a'; ctx.lineWidth = 6; ctx.strokeRect(x - w / 2, y - h, w, h);
     };
 }

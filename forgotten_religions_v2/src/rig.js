@@ -210,7 +210,13 @@ function drawFace(ctx, ch, p, L, scale) {
         if (F.beard === 'full') { ctx.save(); face(); ctx.clip(); ctx.beginPath(); ctx.moveTo(fx - 46, 6); ctx.quadraticCurveTo(fx - 40, 70, fx, 72 + p.mouthOpen * 6); ctx.quadraticCurveTo(fx + 40, 70, fx + 46, 6); ctx.lineTo(fx + 30, 18); ctx.quadraticCurveTo(fx, 60, fx - 30, 18); ctx.closePath(); ctx.globalAlpha = 0.92; ctx.fill(); ctx.restore(); }
     }
     if (F.mole) { ctx.fillStyle = '#5a3022'; ellipse(ctx, fx + F.mole[0] + yaw * 6, F.mole[1] + fy, 1.8, 1.8); ctx.fill(); }
-    if (p.tear > 0) { ctx.fillStyle = `rgba(220,235,255,${0.75 * p.tear})`; ellipse(ctx, fx - sp + 2, ey + 12 + p.tear * 22, 1.8, 3); ctx.fill(); }
+    if (p.tear > 0) {   // wet streaks down both cheeks with a drop gathering at the end, catching the light
+        for (const sx of [-1, 1]) { const x0 = fx + sx * sp + 2 * sx, y0 = ey + 8, len = 10 + p.tear * 30;
+            ctx.strokeStyle = `rgba(200,225,255,${0.55 * p.tear})`; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x0 + sx * 2, y0 + len * 0.6, x0 + sx * 1, y0 + len); ctx.stroke();
+            ctx.fillStyle = `rgba(225,240,255,${0.85 * p.tear})`; ellipse(ctx, x0 + sx, y0 + len + 3, 2.6, 3.6); ctx.fill();
+            ctx.fillStyle = `rgba(255,255,255,${0.9 * p.tear})`; ellipse(ctx, x0 + sx * 0.4, y0 + len + 1.5, 0.9, 1.2); ctx.fill(); }
+        ctx.fillStyle = `rgba(255,120,120,${0.12 * p.tear})`; ellipse(ctx, fx - sp, ey + 4, 10, 5); ctx.fill(); ellipse(ctx, fx + sp, ey + 4, 10, 5); ctx.fill();   // reddened eyes
+    }
 }
 
 function drawEye(ctx, ch, p, x, y, s, k, L) {

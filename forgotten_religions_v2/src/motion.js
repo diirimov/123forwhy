@@ -136,13 +136,13 @@ const MOVES = {
     },
     sway(t, P, k) {
         const b = (t - P.lag) / BEAT, w = Math.sin(b / 4 * Math.PI * 2 + P.seed);
-        return { armL: arm(-205, -50 + w * 70 * k, -1), armR: arm(205, -50 - w * 70 * k, 1), handL: { ...H_OPEN, rot: w * 0.4 }, handR: { ...H_OPEN, rot: w * 0.4 }, lean: w * 0.08, head: w * 0.12, smile: 0.5, lidL: 0.7, lidR: 0.7 };
+        return { armL: { ik: [-250, -40 + w * 70 * k], bend: 1 }, armR: { ik: [250, -40 - w * 70 * k], bend: -1 }, handL: { ...H_OPEN, rot: w * 0.4 }, handR: { ...H_OPEN, rot: w * 0.4 }, lean: w * 0.08, head: w * 0.12, smile: 0.5, lidL: 0.7, lidR: 0.7 };
     },
     clap(t, P, k) {     // claps on the claps and the bell accents, arms swinging out between
         const L = EVT('clap'); const c = clamp(accentList(L, t - P.lag, { antic: 0.12, decay: 0.12, dip: 0.0, wob: 0 }));
         const open = 1 - c; const y = lerp(-20, -70, 0.5 + 0.5 * Math.sin((t / BEAT) * Math.PI)) * k;
-        const yy = lerp(8, 34, open) + (y + 45) * 0.4;
-        return { armL: arm(lerp(-4, -122, open), yy, -1), armR: arm(lerp(4, 122, open), yy, 1), handL: { ...H_OPEN, rot: -0.6 }, handR: { ...H_OPEN, rot: 0.6 }, smile: 0.6, mouthOpen: c * 0.25, pitch: c * 0.1 };
+        const yy = lerp(-118, -60, open) + (y + 45) * 0.5;   // hands meet in front of the chest, open out wide and low between claps (no akimbo)
+        return { armL: { ik: [lerp(-44, -210, open), yy], bend: -1 }, armR: { ik: [lerp(44, 210, open), yy + 6 * Math.sin(t * 7)], bend: 1 }, handL: { ...H_OPEN, rot: -0.6 }, handR: { ...H_OPEN, rot: 0.6 }, smile: 0.6, mouthOpen: c * 0.25, pitch: c * 0.1 };
     },
     vArms(t, P, k) {    // high V; wrists roll with the bells, arms rise further on bell accents
         const tt = t - P.lag, bl = decayFrom('bell', tt, 0.22), roll = Math.sin(tt / BEAT * Math.PI + P.seed) * 22;

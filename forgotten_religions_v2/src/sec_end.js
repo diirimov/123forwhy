@@ -80,7 +80,7 @@ shot(E1.a, E1.b, (ctx, lt, t) => {
         const freeze = t > TAG ? TAG + (t - TAG) * 0.05 : t;
         G.forEach(([ch, P, x, mv], i) => ghost(ctx, () => {
             glow(ctx, x, 1300, 320, ['#ffb060', '#ff7050', '#fff2b0'][i], 0.5);
-            fig(ctx, ch, u => { const p = dancer(freeze, Object.assign({}, P, { energy: 1.1 }), { move: t > TAG ? 'vArms' : mv, x, y: 1760, s: 0.88, light: { ...MUSE, warm: '#ffd090', rim: ['#ffb060', '#ff8060', '#fff2b0'][i] } }); p.smile = 0.9; return p; }, t);
+            fig(ctx, ch, u => { const p = dancer(freeze, Object.assign({}, P, { energy: 1.1 }), { move: t > TAG ? ['vArms', 'pump', 'sway'][i] : mv, x, y: 1760, s: 0.88, light: { ...MUSE, warm: '#ffd090', rim: ['#ffb060', '#ff8060', '#fff2b0'][i] } }); p.smile = 0.9; p.lookX = [0.6, -0.4, -0.6][i]; p.yaw = [0.3, 0, -0.3][i]; return p; }, t);
         }, gA * 0.85));
     }
     dustMotes(ctx, t, 50, [0, 0, W, H], '#e8e0d0', 13, 0.35);

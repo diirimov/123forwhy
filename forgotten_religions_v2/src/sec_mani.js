@@ -268,6 +268,11 @@ function eurasiaMap(ctx, t, k, x0, y0, w, h) {     // parchment map: the faith t
 function chineseTemple(ctx, t, lightK) {      // Cao'an, Fujian: the last Manichaean temple, Mani honoured as "Buddha of Light"
     skyGrad(ctx, [[0, '#0a1430'], [0.6, '#3a2a5a'], [1, '#a05a4a']], -200, 1400);
     stars(ctx, t, 1, 3, 120, [0, 0, W, 900]);
+    ctx.fillStyle = '#f4ecd8'; ellipse(ctx, 830, 330, 54, 54); ctx.fill(); glow(ctx, 830, 330, 380, '#c8c0ff', 0.35);
+    // misty karst peaks of Fujian, three layers fading into the dusk
+    [['#4a3a6a', 700, 0.5], ['#33294e', 820, 0.7], ['#241c3a', 940, 0.9]].forEach(([c, base, k], j) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-100, base + 300);
+        for (let i = 0; i <= 8; i++) { const x = -100 + i * 170 + j * 60, h = 180 + hash(i * 3 + j * 11) * 260 * k; ctx.quadraticCurveTo(x + 40, base - h, x + 85, base - h + 20); ctx.quadraticCurveTo(x + 130, base - h * 0.3, x + 170, base + 40); }
+        ctx.lineTo(1300, base + 300); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(200,170,220,0.12)'; ctx.fillRect(-100, base, 1400, 80); });
     // hills
     ctx.fillStyle = '#1a1a30'; ctx.beginPath(); ctx.moveTo(-100, 1300); ctx.quadraticCurveTo(250, 900, 600, 1150); ctx.quadraticCurveTo(900, 950, 1200, 1250); ctx.lineTo(1200, 1500); ctx.lineTo(-100, 1500); ctx.closePath(); ctx.fill();
     // temple: stone hall with sweeping roof
@@ -282,6 +287,19 @@ function chineseTemple(ctx, t, lightK) {      // Cao'an, Fujian: the last Manich
     // lanterns
     for (let i = 0; i < 4; i++) { const x = 260 + i * 190, y = 1110 + Math.sin(t * 1.5 + i) * 4; ctx.fillStyle = '#c0282a'; ellipse(ctx, x, y, 22, 28); ctx.fill(); glow(ctx, x, y, 110, '#ff8a5a', 0.6 * lightK); }
     ctx.fillStyle = '#3a2a22'; ctx.fillRect(-100, 1500, 1300, 500);
+    // stone steps up to the hall
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = i % 2 ? '#4a3a30' : '#56463a'; ctx.fillRect(380 - i * 30, 1500 + i * 26, 320 + i * 60, 26); }
+    // two believers keep the lamps: an Elect in white bows at the threshold, a hearer climbs the steps carrying an oil lamp
+    const PE = persona(2600, { idleStyle: 1 }), PH = persona(2601);
+    fig(ctx, ELECT[0], tt => { const p = idle(tt, PE, { x: 330, y: 1540, s: 0.34, light: DUSK, lookAt: 1, calm: true }); p.kneel = 1; p.lean = 0.35 + Math.sin(tt * 1.2) * 0.05; p.pitch = 0.4; p.armL = arm(-20, -120, -1); p.armR = arm(20, -120, 1); p.handL = p.handR = H_OPEN; p.lidL = p.lidR = 0.2; return p; }, t);
+    fig(ctx, HEAR[3], tt => { const p = idle(tt, PH, { x: 760, y: 1570, s: 0.36, light: DUSK, lookAt: -1, calm: true }); p.armR = arm(-30, -40, 1); p.handR = H_CUP; p.yaw = -0.5; return p; }, t);
+    flame(ctx, 745, 1345, 8 * lightK, 20 * lightK, t, 1, 61); glow(ctx, 745, 1350, 140, '#ffb060', 0.5 * lightK);
+    // a gnarled pine on the left edge, its needles in soft tufted clumps catching the moonlight
+    ctx.save(); ctx.translate(-30, 1800); ctx.fillStyle = '#120e1c'; ctx.strokeStyle = '#120e1c'; ctx.lineWidth = 26; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(60, -500, 30, -900); ctx.stroke(); ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(40, -620); ctx.quadraticCurveTo(140, -680, 200, -760); ctx.stroke(); ctx.beginPath(); ctx.moveTo(34, -860); ctx.quadraticCurveTo(110, -920, 170, -1010); ctx.stroke();
+    [[200, -770, 90], [170, -1020, 80], [40, -930, 100], [110, -700, 70]].forEach(([x, y, r], k) => { for (let j = 0; j < 7; j++) { const a = j / 7 * TAU; ctx.fillStyle = j % 2 ? '#1a1628' : '#141020'; ellipse(ctx, x + Math.cos(a) * r * 0.6, y + Math.sin(a) * r * 0.25, r * 0.5, r * 0.22); ctx.fill(); }
+        ctx.fillStyle = 'rgba(160,150,210,0.18)'; ellipse(ctx, x + 10, y - r * 0.18, r * 0.7, r * 0.1); ctx.fill(); });
+    ctx.restore();
 }
 const N4 = { a: SB(26), b: SB(28) };
 shot(N4.a, N4.b, (ctx, lt, t) => {
