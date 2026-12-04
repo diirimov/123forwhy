@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_face.js"></script><script src="../src/k2_body.js"></script>
+<script>
+window.ready=Promise.resolve();
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');x.fillStyle='#3a4a38';x.fillRect(0,0,W,H);x.fillStyle='#4a3a28';x.fillRect(0,900,W,60);x.fillRect(0,1800,W,120);
+ const Lt=LIGHTS.sun;
+ figure(x,230,900,0.75,Object.assign({seed:2},PERS.w1),walkPose(t,{carry:'bilum'}),Lt,t);
+ figure(x,560,900,0.75,Object.assign({seed:3,armband:true},PERS.m1),walkPose(t+0.3,{dir:-1}),Lt,t);
+ figure(x,880,900,0.75,Object.assign({seed:4},PERS.g1),idlePose(t,{}),Lt,t);
+ figure(x,250,1800,0.75,Object.assign({seed:5},PERS.w1),walkPose(t,{ataxia:1,tremor:1,ex:laughEx(21.9,'lf')}),Lt,t);
+ figure(x,600,1800,0.75,Object.assign({seed:6},PERS.e1),idlePose(t,{over:{kneel:1}}),Lt,t);
+ figure(x,900,1800,0.75,Object.assign({seed:7},PERS.r1),idlePose(t,{dir:-1}),Lt,t);
+};
+</script></body></html>

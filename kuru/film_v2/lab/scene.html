@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/k2_body.js"></script><script src="../src/k2_jungle.js"></script><script src="../src/k2_village.js"></script>
+<script>
+window.ready=Promise.resolve(); initPost();
+window.renderFrame=function(t){const c=document.getElementById('c'),ctx=c.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ const cam={x:0,y:0,z:1,r:0}, tod='morning';
+ highlands(ctx,t,cam,{tod, sunX:820, sunY:520});
+ const p2=fpal(tod,0.45), p1=fpal(tod,0.2), p0=fpal(tod,0);
+ L(ctx,cam,0.6,()=>{ for(let i=0;i<7;i++) bigTree(ctx,-200+i*230,1150+(i%2)*30,520+(i%3)*80,40+i,p2,t,{lx:0.5}); fogLayer(ctx,t,1100,260,TOD[tod].fog,0.35,10,4,1.3);});
+ L(ctx,cam,0.8,()=>{ groundPlane(ctx,1240,'#5a4a30','#2a1e12',{seed:4});
+   kaukau(ctx,-100,1300,1300,8,{leaf:'#3e5e28',lite:'#6a8a3a',soil:'#3a2618',soilL:'#6a4a30'},t,{s:0.7});
+   stakeFence(ctx,-100,420,1300,70,'#4a3420',t);
+   roundHouse(ctx,180,1330,0.55,{t,seed:3,smoke:0.5,lit:0.3}); roundHouse(ctx,820,1320,0.5,{t,seed:4,smoke:0.4,lit:0.3});
+   casuarina2(ctx,1000,1300,560,7,p1,t); treeFern(ctx,40,1320,380,9,p1,t); cordyline(ctx,320,1350,150,3,p1,t);
+ });
+ L(ctx,cam,1,()=>{ path2(ctx,[[540,1960],[560,1700],[600,1500],[620,1380]],180,40);
+   roundHouse(ctx,880,1640,1.0,{t,seed:5,smoke:0.6,lit:0.5,bag:true,big:true}); banana2(ctx,160,1720,700,11,p0,t); cordyline(ctx,650,1700,220,4,p0,t);
+   figure(ctx,520,1640,0.42,Object.assign({seed:2},PERS.w1),walkPose(t,{carry:'bilum'}),LIGHTS.sun,t);
+   figure(ctx,700,1560,0.32,Object.assign({seed:4},PERS.g1),walkPose(t+0.4,{dir:-1}),LIGHTS.sun,t);
+   pig(ctx,360,1600,0.35,t,1,2);
+   groundDetail(ctx,-100,1200,1450,1950,7,p0,t,{n:90,avoid:(x,y)=>Math.abs(x-560-(1960-y)*0.05)<120});
+   kunai(ctx,60,1900,240,4,p0,t,24); kunai(ctx,1000,1920,260,5,p0,t,24);
+ });
+ shafts(ctx,t,{x:760,y:-200,ang:-0.35,n:6,a:0.1});
+ spores(ctx,t,{n:60});
+ airWash(ctx,{haze:TOD[tod].fog,hazeY:1150,hazeA:0.3,warm:'#ffc070',wx:850,wy:300,warmA:0.45,cool:'#0a1410',coolA:0.5});
+ fgFrame(ctx,t,{vines:true,vineX:[90,990],vineL:[520,380],s:0.8,left:false});
+ post(ctx,t,{grade:'rgba(60,40,20,0.12)',grain:0.06});
+};
+</script></body></html>
