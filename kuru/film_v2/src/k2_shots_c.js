@@ -104,24 +104,33 @@ shot(40.5, 41.143, (ctx, tl, t) => {
 // ---------------------------------------------------------------- the funeral (41.143 – 48.0)
 // mourners in a ring around a body wrapped in bark cloth and leaves on a low bier, smoke, evening light
 function funeralSet(ctx, t, cam, o = {}) {
+    const Lt = LIGHTS.dusk;
     villageSet(ctx, t, cam, { tod: 'dusk', sunX: 220, sunY: 700, sunA: 0.6, dof: o.dof ?? 2.5, mist: 1.4, smoke: 0.6, noFg: o.noFg, mid: (c) => {
-        lightPool(c, 560, 1620, 700, '#ffb070', 0.25);
-        // the bier: poles on forked stakes; the wrapped body, cordyline leaves laid on it
-        c.strokeStyle = '#2a1a0e'; c.lineWidth = 12; c.lineCap = 'round'; for (const x of [400, 720]) { c.beginPath(); c.moveTo(x, 1640); c.lineTo(x, 1580); c.stroke(); }
-        c.fillStyle = lg(c, 0, 1540, 0, 1600, [[0, '#8a6a44'], [1, '#3a2614']]); c.beginPath(); c.roundRect(370, 1540, 380, 64, 30); c.fill();
-        c.strokeStyle = 'rgba(30,15,5,0.5)'; c.lineWidth = 4; for (let k = 0; k < 7; k++) { c.beginPath(); c.moveTo(390 + k * 52, 1546); c.lineTo(400 + k * 52, 1600); c.stroke(); }
-        for (let k = 0; k < 5; k++) { c.save(); c.translate(430 + k * 66, 1550); c.rotate(-0.3 + k * 0.15); c.fillStyle = k % 2 ? '#8a1a2a' : '#3a5a22'; c.beginPath(); c.ellipse(0, -4, 44, 10, 0, 0, TAU); c.fill(); c.restore(); }
-        // mourners: women seated around, heads bowed; men standing at the back
-        const ring = [[300, 1600, 0.5, 'w2', 1], [460, 1680, 0.56, 'e1', 1], [680, 1690, 0.56, 'w1', -1], [830, 1610, 0.5, 'w2', -1]];
-        figure(c, 560, 1500, 0.42, Object.assign({ seed: 3 }, PERS.m1), idlePose(t, { dir: 1, over: { turn: 0.1, lean: 0.1, ex: { lookY: 0.7, browIn: 0.6 } } }), LIGHTS.dusk, t);
-        figure(c, 700, 1490, 0.4, Object.assign({ seed: 13 }, PERS.m1), idlePose(t + 1, { dir: -1, over: { turn: 0.2, lean: 0.1, ex: { lookY: 0.7, browIn: 0.5 } } }), LIGHTS.dusk, t);
-        ring.forEach(([x, y, s, p, dir], i) => figure(c, x, y, s, Object.assign({ seed: 20 + i }, PERS[p]), idlePose(t + i, { dir, over: { sit: 1, hy: -20, lean: 0.3, turn: 0.4, handN: [140, 60], ex: { lookY: 0.8, browIn: 0.8, tear: 0.5, stream: 0.3, press: 0.3 } } }), LIGHTS.dusk, t));
+        // men standing at the back of the circle, heads bowed
+        [[330, 1470, 0.44, 3, 1], [470, 1455, 0.42, 13, 1], [680, 1455, 0.42, 14, -1], [820, 1470, 0.44, 15, -1]].forEach(([x, y, s, sd, dir], i) =>
+            figure(c, x, y, s, Object.assign({ seed: sd }, i === 1 ? PERS.e1 : PERS.m1), idlePose(t + i, { dir, over: { turn: 0.15, lean: 0.12, ex: { lookY: 0.8, browIn: 0.6, press: 0.3 } } }), Lt, t));
+    }, near: (c) => {
+        lightPool(c, 560, 1700, 720, '#ffb070', 0.3);
+        // the women kneel close around the bier
+        [[170, 1770, 0.62, 'w2', 1, 20], [330, 1700, 0.56, 'e1', 1, 21], [800, 1700, 0.56, 'w1', -1, 22], [950, 1770, 0.62, 'w2', -1, 23]].forEach(([x, y, s, p, dir, sd], i) =>
+            figure(c, x, y, s, Object.assign({ seed: sd }, PERS[p]), idlePose(t + i, { dir, over: { kneel: 1, turn: 0.35, lean: 0.25, handN: [170, 60], handF: [120, 90], ex: { lookY: 0.8, lookX: dir * 0.3, browIn: 0.85, tear: 0.6, stream: 0.4, press: 0.35 } } }), Lt, t));
+        // the bier: poles on forked stakes; the body wrapped in bark cloth, cordyline leaves laid on it
+        c.save(); c.translate(560, 1860);
+        c.strokeStyle = '#2a1a0e'; c.lineWidth = 16; c.lineCap = 'round';
+        for (const x of [-230, 230]) { c.beginPath(); c.moveTo(x, 70); c.lineTo(x, -10); c.moveTo(x, -10); c.lineTo(x - 18, -34); c.moveTo(x, -10); c.lineTo(x + 18, -34); c.stroke(); }
+        c.lineWidth = 12; for (const y of [-26, 6]) { c.beginPath(); c.moveTo(-290, y); c.lineTo(290, y); c.stroke(); }
+        c.fillStyle = 'rgba(0,0,0,0.35)'; ellipse(c, 0, 70, 300, 24); c.fill();
+        c.fillStyle = lg(c, 0, -110, 0, 0, [[0, '#b08a5a'], [0.6, '#7a5634'], [1, '#3a2614']]); c.beginPath(); c.roundRect(-250, -110, 500, 96, 48); c.fill();
+        c.strokeStyle = 'rgba(40,20,8,0.45)'; c.lineWidth = 3; for (let k = 0; k < 11; k++) { c.beginPath(); c.moveTo(-220 + k * 44, -106); c.quadraticCurveTo(-210 + k * 44, -60, -216 + k * 44, -16); c.stroke(); }
+        c.strokeStyle = '#3a2410'; c.lineWidth = 7; for (const x of [-150, 10, 160]) { c.beginPath(); c.moveTo(x, -110); c.lineTo(x + 6, -14); c.stroke(); }
+        for (let k = 0; k < 6; k++) { c.save(); c.translate(-190 + k * 76, -112); c.rotate(-0.35 + k * 0.14); c.fillStyle = k % 2 ? '#8a1a2a' : '#3e6a26'; c.beginPath(); c.ellipse(0, 0, 56, 12, 0, 0, TAU); c.fill(); c.strokeStyle = 'rgba(255,220,200,0.3)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-50, 0); c.lineTo(50, 0); c.stroke(); c.restore(); }
+        c.restore();
         if (o.extra) o.extra(c);
     } });
 }
 // 41.143 – 42.399: "It was a funeral tradition." — crane over the mourners at dusk (the flute flows again)
 shot(41.143, 42.399, (ctx, tl, t, d) => {
-    const u = easeInOut(span(tl, 0, d), 2), cam = { x: lerp(-40, 40, u) + 20, y: lerp(120, 220, u), z: lerp(1.5, 1.65, u), r: 0 };
+    const u = easeInOut(span(tl, 0, d), 2), cam = { x: lerp(-40, 40, u) + 20, y: lerp(260, 340, u), z: lerp(1.3, 1.42, u), r: 0 };
     funeralSet(ctx, t, cam);
 }, { post: { grade: 'rgba(90,50,40,0.2)' } });
 // 42.399 – 42.857: a mourner's face — on the gig answer, an involuntary spasm of laughter breaks into her grief
@@ -153,17 +162,17 @@ shot(42.857, 44.143, (ctx, tl, t, d) => {
 }, { post: { grade: 'rgba(90,50,40,0.2)' } });
 // 44.143 – 44.571: wide again, the fire lit, smoke rising into the dusk (d5 answer: a woman in the ring shakes)
 shot(44.143, 44.571, (ctx, tl, t) => {
-    const cam = { x: 20, y: 80, z: 1.25 + 0.03 * tl, r: 0 };
-    funeralSet(ctx, t, cam, { extra: (c) => { firePit(c, 560, 1720, 0.5, t, 1, 4); } });
+    const cam = { x: 20, y: 300, z: 1.2 + 0.03 * tl, r: 0 };
+    funeralSet(ctx, t, cam, { extra: (c) => { firePit(c, 930, 1990, 0.6, t, 1, 4); } });
 }, { post: { grade: 'rgba(90,50,40,0.2)' } });
 // 44.571 – 46.286: "But infected tissue carried prions." — a lens passes over the bundle: inside it, the misfolded
 // proteins glow, unseen by anyone (the wheeze 44.571 opens the lens)
 shot(44.571, 46.286, (ctx, tl, t, d) => {
-    const u = easeInOut(span(tl, 0, d), 2), open = easeOut(span(tl, 0, 0.35), 3), cam = { x: 20, y: 120, z: 1.55 + 0.1 * u, r: 0 };
+    const u = easeInOut(span(tl, 0, d), 2), open = easeOut(span(tl, 0, 0.35), 3), cam = { x: 20, y: 330, z: 1.35 + 0.08 * u, r: 0 };
     soft(ctx, 'funlens', 2, x => funeralSet(x, t, cam, { dof: 0, noFg: true }));
     grade(ctx, '#200a10', 0.35 * open, 'multiply');
     // the lens follows the bundle
-    const lx = lerp(380, 700, u), ly = 1080 + Math.sin(tl * 2) * 20, R = 300 * open;
+    const lx = lerp(420, 660, u), ly = 1580 + Math.sin(tl * 2) * 20, R = 300 * open;
     if (R > 2) {
         ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, R, 0, TAU); ctx.clip();
         tissueBg(ctx, t, { red: 0.7, k: 0.9, motes: 40 });
@@ -178,8 +187,8 @@ shot(44.571, 46.286, (ctx, tl, t, d) => {
 }, { post: { grade: 'rgba(90,30,40,0.22)' } });
 // 46.286 – 46.929: a breath of stillness: the mourners at the fire, the smoke climbing
 shot(46.286, 46.929, (ctx, tl, t) => {
-    const cam = { x: 20, y: -40, z: 1.08 + 0.04 * tl, r: 0 };
-    funeralSet(ctx, t, cam, { extra: (c) => firePit(c, 560, 1720, 0.5, t, 1, 4) });
+    const cam = { x: 20, y: 240, z: 1.1 + 0.04 * tl, r: 0 };
+    funeralSet(ctx, t, cam, { extra: (c) => firePit(c, 930, 1990, 0.6, t, 1, 4) });
 }, { post: { grade: 'rgba(80,40,50,0.24)' } });
 // 46.929 – 48.0: falling hysteria — cuts on every syllable through the faces we know, each one laughing and afraid
 const FALL = [46.929, 47.093, 47.258, 47.414, 47.571, 47.736];

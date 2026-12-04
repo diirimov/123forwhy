@@ -47,7 +47,7 @@ shot(0, 6.03, (ctx, tl, t) => {
     const sx = lerp(540, 600, u), sy = lerp(860, 1060, u);
     const cam = { x: hp[0] - W / 2 - (sx - W / 2) / z + lerp(0, 0, u), y: hp[1] - H / 2 - (sy - H / 2) / z + lerp(0, -60, u), z, r: 0.01 * Math.sin(t * 0.5) * u };
     // the village (drawn whenever the face no longer fills the frame)
-    const cuA = 1 - clamp((zMax * 0.42 - z) / (zMax * 0.42 - zMax * 0.26));     // 1 while close, fades as we pull back
+    const cuA = z > zMax * 0.5 ? 1 : 0;   // a cut (on the pull-back) from the close-up to the village     // 1 while close, fades as we pull back
     if (cuA < 1) {
         villageSet(ctx, t, cam, { tod: 'morning', sunX: 860, sunY: 520, dof: 3, mid: (c) => {
             // a log to sit on, in a pool of morning light
