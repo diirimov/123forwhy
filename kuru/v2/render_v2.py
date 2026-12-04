@@ -42,8 +42,9 @@ CH = {
     "clave":   (500, 9000, [(2500, -2.5, 1.0)], -10.0, 0, 0.14, 0.06, 0.0, 0.0),
     "wood":    (400, 9000, [], -9.0, 0, 0.14, 0.05, 0.0, 0.0),
     "tom":     (55, 8000, [], -3.0, 0, 0.18, 0.05, 0.0, 0.0),
-    "darbuka": (120, 9000, [], -6.0, 0, 0.14, 0.04, 0.0, 0.0),
-    "bass":    (28, None, [(250, -1.5, 1.0)], 2.0, -9, 0.0, 0.0, 0.0, 0.0),
+    "darbuka": (120, 9000, [], -4.0, 0, 0.14, 0.04, 0.0, 0.0),
+    "hand":    (150, 9500, [(3000, -1.5, 1.0)], -1.0, 0, 0.14, 0.05, 0.0, 0.0),
+    "bass":    (28, None, [(250, -1.5, 1.0), (800, -2.0, 1.2)], 2.0, -9, 0.0, 0.0, 0.0, 0.0),
     "sub":     (25, 180, [], -2.0, -12, 0.0, 0.0, 0.0, 0.0),
     "flute":   (240, 9000, [(1200, 1.0, 0.8), (3500, -1.5, 1.0), (7000, -3.0, 0.7)], 6.5, 0, 0.08, 0.18, 0.12, 0.0),
     "baldub":  (200, 9000, [], 2.0, 0, 0.06, 0.12, 0.05, 0.0),
@@ -63,6 +64,7 @@ CH = {
     "amb_frog": (700, 6000, [], -19.0, 0, 0.0, 0.0, 0.0, 0.35),
     "amb_bird": (900, 6500, [], -25.0, 0, 0.0, 0.0, 0.0, 0.7),
     "amb_rust": (1200, 7000, [], -6.0, 0, 0.0, 0.0, 0.0, 0.25),
+    "amb_drip": (400, 7000, [], -12.0, 0, 0.05, 0.10, 0.0, 0.4),
     "fx":      (120, 6000, [], -4.0, 0, 0.0, 0.2, 0.0, 0.0),
     "boom":    (22, 220, [], -5.0, 0, 0.0, 0.0, 0.0, 0.0),
 }
@@ -119,6 +121,7 @@ def mix(T, kicks):
     hall = np.zeros((n, 2))
     stems = {}
     lmask = duck_curve(C.LAUGH_HITS, n, -2.0, att=0.01, hold=0.18, rel=0.2)
+    bmask = duck_curve(C.LAUGH_HITS, n, -2.5, att=0.008, hold=0.1, rel=0.15)
     for name, x in T.items():
         if name in MUTE or (SOLO and name not in SOLO) or name == "lthrow" or not np.any(x):
             continue
@@ -143,6 +146,8 @@ def mix(T, kicks):
             dm = np.concatenate([np.zeros(d), mm])[:len(mm)]
             y = y * 0.94
             y[:, 0 if name == "oca" else 1] += 0.2 * dm
+        if name in ("bass", "sub"):              # the bass steps aside for each laugh syllable
+            y = y * bmask[:, None]
         if name in DIP_UNDER_LAUGH:
             y = y * lmask[:, None]
         stems[name] = y
@@ -168,8 +173,8 @@ def mix(T, kicks):
     return bus, stems
 
 
-SECTION_DB = {"intro_hook": -1.5, "groove": 0.0, "laugh_hook": 0.2, "laugh_drive": 0.4, "night": -1.2,
-              "finale": 0.6, "laugh_break": 0.6, "last_call": 0.8}
+SECTION_DB = {"intro_hook": -1.5, "groove": 0.0, "laugh_hook": 0.2, "laugh_drive": 0.4, "night": -1.5,
+              "finale": 1.4, "laugh_break": 1.4, "last_call": 1.7}
 
 
 def automate(x, sections):
@@ -211,8 +216,8 @@ def finish(y):
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(C.HERE, "..")
-    name = os.environ.get("V2_NAME", "KURU_JUNGLE_DANCE_V2")
-    cache = os.path.join(C.CACHE, "v2_tracks.npz")
+    name = os.environ.get("V2_NAME", "KURU_JUNGLE_DANCE_V3")
+    cache = os.path.join(C.CACHE, f"{name}_tracks.npz")
     if os.environ.get("V2_REUSE") and os.path.exists(cache):
         print("reusing composed tracks ...")
         z = np.load(cache, allow_pickle=True)

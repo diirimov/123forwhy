@@ -32,6 +32,8 @@ import inst2 as I
 import wind as W
 import laughs as L
 import jungle as J
+import os
+V3 = os.environ.get("KURU_VERSION", "3") == "3"
 
 # ============================================================================ harmony
 CH = {  # bass root, chord tones (pcs), 4th-octave voicing
@@ -293,6 +295,35 @@ def darbuka_roll(bar, start=12, vel=0.7):
             C.add("darbuka", I.play_kit("darbuka", "d3", vel * (0.5 + 0.5 * k), pitch=0), gtime(bar, s + k * 0.5))
 
 
+def hands(bar, vel=0.6):
+    """V3: frame-drum 'tak' hand accents + cajon ghost tones + a quiet bongo martillo: the forest of hands"""
+    for s, v in ((2, 0.8), (5, 0.6), (10, 0.85), (13, 0.6)):
+        C.add("hand", I.play_kit("frame", "hi", vel * v * I.rng().uniform(0.85, 1.05)), gtime(bar, s) + I.hum(2.5),
+              pan=0.45)
+    for s in (3, 7, 11, 15):
+        C.add("hand", I.play_kit("cajon", "slap_mp", vel * 0.35 * I.rng().uniform(0.8, 1.1)), gtime(bar, s) + I.hum(2),
+              pan=-0.4)
+    for s in range(0, 16, 2):
+        lay = "hi" if s % 4 else "hi_m"
+        C.add("bongo", I.play_kit("bongo", lay, vel * (0.42 if s % 4 else 0.3) * I.rng().uniform(0.85, 1.1)),
+              gtime(bar, s + 1) + I.hum(2.5))
+
+
+def doumtek(bar, vel=0.6):
+    """V3: darbuka doum-tek pattern for the peak (doum = low, tek = rim)"""
+    for s, lay, v in ((0, "d1", 0.9), (3, "d3", 0.6), (6, "d1", 0.8), (8, "d3", 0.7), (10, "d1", 0.75),
+                      (11, "d3", 0.5), (14, "d3", 0.75), (15, "d3", 0.55)):
+        C.add("darbuka", I.play_kit("darbuka", lay, vel * v * I.rng().uniform(0.9, 1.05)), gtime(bar, s) + I.hum(2))
+
+
+def drips(bar, vel=0.5, pat=(3, 9, 14), seed=0):
+    r = np.random.default_rng(bar * 31 + seed)
+    for s in pat:
+        if r.random() < 0.8:
+            C.add("amb_drip", J.drip(r.uniform(700, 1400), vel * r.uniform(0.6, 1.0), seed=bar * 16 + s),
+                  gtime(bar, s) + r.normal(0, 0.004), pan=r.uniform(-0.8, 0.8))
+
+
 def groove(bar, level=1.0, kick_on=True, conga=True, bongo=False, slit_on=True, hat_on=True, cab=True,
            clap_on=True, lshk=True, wood_on=False):
     if kick_on:
@@ -314,6 +345,8 @@ def groove(bar, level=1.0, kick_on=True, conga=True, bongo=False, slit_on=True, 
         woodticks(bar, vel=0.45 * level)
     if bongo:
         bongo_fill(bar, 8, 0.75 * level)
+    if V3:
+        hands(bar, 0.55 * level)
 
 
 # ---------------------------------------------------------------------------- transitions
@@ -345,9 +378,36 @@ def snap(bar):
     return tones(bar)
 
 
+# V3: several takes of every answer, rotated, so no two neighbouring answers use the same syllables
+POOLS = {
+    "gig": ("lgig", [["g4", "g5", "g6"], ["g7", "g3", "g4"], ["g5", "g6", "g8"], ["g2", "g3", "g4"],
+                     ["g6", "g7", "g10"], ["g3", "g4", "g5"]], [0.9, 0.85, 1.0]),
+    "d5": ("lhaha", [["u25", "u26", "u28"], ["u26", "u28", "u30"], ["u23", "u25", "u26"], ["u28", "u30", "u26"]],
+           [0.85, 0.9, 1.0]),
+    "e5": ("lhaha", [["u42", "u43", "u44"], ["u39", "u43", "u45"], ["u42", "u44", "u43"]], [1.0, 0.85, 0.9]),
+    "rise": ("lhaha", [["u4", "u5", "u7"], ["u12", "u11", "u7"], ["u13", "u5", "u7"]], [0.8, 0.9, 1.05]),
+    "male": ("lmale", [["m90", "m93", "m94"], ["m89", "m97", "m98"], ["m96", "m97", "m93"], ["m94", "m90", "m93"]],
+             [0.95, 0.85, 1.0]),
+}
+_turn = {}
+
+
+def answer3(bar, kind, vel=1.0, steps=(12, 13, 14), throw=0.35, pan=None, label=None):
+    trk, takes, vs = POOLS[kind]
+    k = _turn.get(kind, 0)
+    _turn[kind] = k + 1
+    t = [gtime(bar, s) for s in steps]
+    L.seq(trk, takes[k % len(takes)], t, vel=vel, snap=snap(bar), vels=vs, throw=throw, pan=pan,
+          label=label or f"{kind} answer")
+
+
 def answer(bar, kind="gig", vel=1.0, steps=(12, 13, 14), throw=0.35, pan=None):
     """the 3-syllable laugh answer on steps 12-13-14 ("ha-ha-HA")"""
     t = [gtime(bar, s) for s in steps]
+    if kind in POOLS and V3:
+        return answer3(bar, kind, vel, steps, throw, pan)
+    if kind == "gig2" and V3:
+        return answer3(bar, "gig", vel, steps, throw, pan)
     if kind == "gig":
         L.seq("lgig", ["g4", "g5", "g6"], t, vel=vel, snap=snap(bar), vels=[0.9, 0.85, 1.0], throw=throw,
               pan=pan, label="giggle answer")
@@ -401,6 +461,11 @@ def ambience():
                 v = 0.55 + 0.35 * r.random()
                 C.add("amb_frog", J.frog_call(f, 118, 0.07, v, seed=bar * 16 + s), gtime(bar, s) + r.normal(0, 0.006),
                       pan=-0.55 if s in (2, 10) else 0.6)
+    if V3:
+        for bar in range(32, 36):
+            for s in (6, 14):
+                C.add("amb_frog", J.frog_call(2000, 118, 0.06, 0.5, seed=bar * 16 + s + 900), gtime(bar, s),
+                      pan=0.65 if s == 6 else -0.65)
     for t in (1.2, 9.0, 16.5, 29.5, 52.0, 60.0):
         for k in range(int(r.integers(2, 5))):
             C.add("amb_frog", J.frog_call(r.uniform(1500, 2300), r.uniform(95, 135), r.uniform(0.05, 0.09), 0.45,
@@ -431,7 +496,8 @@ def build():
         ("flute", 0.04, 0), ("baldub", -0.28, 0), ("pluck", 0.0, 0), ("oca", -0.22, 0), ("mallet", 0.38, 0),
         ("marimba", -0.35, 0), ("mbira", 0, 0), ("kal", 0.45, 0),
         ("lgig", -0.12, 0), ("lhaha", 0.1, 0), ("lmale", 0.2, 0), ("lhyst", 0.0, 0), ("lcrowd", 0, 0), ("lthrow", 0, 0),
-        ("amb_ins", 0, 0), ("amb_frog", 0, 0), ("amb_bird", 0, 0), ("amb_rust", 0, 0),
+        ("amb_ins", 0, 0), ("amb_frog", 0, 0), ("amb_bird", 0, 0), ("amb_rust", 0, 0), ("amb_drip", 0, 0),
+        ("hand", 0, 0),
         ("fx", 0, 0), ("boom", 0, 0)]:
         C.track(name, pan, g)
 
@@ -477,7 +543,14 @@ def build():
         C.ev(gtime(b, 0), "bar", f"groove bar {b + 1}", 1)
     C.ev(gtime(8, 0), "theme", "B theme (3-3-2)", 2)
     # one tiny glimpse of laughter at the end of the first phrase (far left, with an echo)
-    run16(7, ["g7", "g8"], start=12, trk="lgig", vel=0.55, throw=0.9, pan=-0.6, label="distant hee-hee")
+    if V3:
+        for b, kind, p in ((5, "gig", -0.45), (6, "gig", 0.45)):
+            answer(b, kind, vel=0.62, throw=0.7, pan=p)
+            C.ev(gtime(b, 12), "laugh", f"giggle answer bar {b + 1}", 2)
+        for b in range(4, 12):
+            drips(b, 0.45, seed=1)
+    run16(7, ["g7", "g8"], start=12, trk="lgig", vel=0.55 if not V3 else 0.75, throw=0.9, pan=-0.6,
+          label="distant hee-hee")
     toms(7, (14, 15), (2, -2), 0.6)
     # into the laughter: breath in ... and the giggle runs over the barline
     L.place("lgig", "g_in", gtime(11, 8), vel=0.95, pan=-0.1)
@@ -509,10 +582,12 @@ def build():
         mallets(b, 0.42)
         mbira16(b, 0.18)
         flute(b, HOOK_L[k], vel=0.95, bal=True, bal_vel=0.6, kal=(k == 2))
-        answer(b, ["d5", "male", "e5"][k], vel=1.0, throw=0.4 if k < 2 else 0.9)
+        answer(b, ["d5", "male", "rise" if V3 else "e5"][k], vel=1.0, throw=0.4 if k < 2 else 0.9)
         C.ev(gtime(b, 12), "laugh", f"laugh answer bar {b + 1}", 2)
     # bar 19: the break
-    kick(19, steps=(4, 8), vel=1.0, frame=True)
+    kick(19, steps=(0, 4, 8, 12) if V3 else (4, 8), vel=1.0, frame=True)
+    if V3:
+        shaker(19, 0.3, steps=range(1, 16, 2)); congas(19, 0.45, [c for c in CONGA if c[0] >= 12])
     bass(19, [(8, 1, 0, 1.0, False), (9, 1, 12, 0.8, True), (10, 1, 7, 0.95, False), (12, 1, 0, 0.9, False)], 1.1)
     shaker(19, 0.35, steps=range(0, 16, 2))
     laugh_break(19, big=False)
@@ -562,19 +637,36 @@ def build():
     toms(27, (12, 13, 14, 15), (4, 2, 0, -3), 0.85)
     bongo_fill(27, 8, 0.8)
     swell_into(28, BEAT * 2, 0.8)
+    if V3:
+        for b in range(20, 28):
+            drips(b, 0.55, pat=(1, 6, 11, 14), seed=2)
+        C.add("amb_drip", J.cicada_swell(BAR * 2, 1.0, seed=3), gtime(26, 0))
 
     # ------------------------------------------------------------------ 28-37 FINALE
     C.section(28, "finale", "hook + laughter + counter-melody + the strongest bass: giggles, D5 'ha-ha-HA' and "
                             "the low male voice trade answers; peak at bar 33 with ocarina harmony and the crowd")
     impact(28, 1.0)
-    kinds = ["gig", "d5", "male", None, "gig2", "e5", "d5", None]
+    kinds = ["gig", "d5", "male", None, "gig2", "e5", "d5", None] if not V3 else \
+            ["gig", "male", "d5", None, "gig", "rise", "e5", None]
     for k, b in enumerate(range(28, 36)):
         peak = b >= 32
         groove(b, 1.0, bongo=(b in (31, 35)), wood_on=True)
         bass(b, RIFF_PEAK if peak else RIFF_DRIVE, 1.08 if peak else 1.04, skip=(14,) if kinds[k] else ())
         mallets(b, 0.45)
         mbira16(b, 0.2 if not peak else 0.24)
-        flute(b, HOOK_L[k % 4], vel=1.0, bal=True, bal_vel=0.62, plk=peak, kal=peak)
+        hk = HOOK_L[k % 4]
+        if V3 and k % 4 in (0, 2):
+            # the laugh SINGS the head of the hook (ha on D5, ha on D5) and the flute completes it
+            hk = [x for x in hk if x["s"] >= 3]
+            L.seq("lhaha", [["u26", "u28"], ["u28", "u30"], ["u25", "u26"], ["u30", "u26"]][(k // 2) % 4],
+                  [gtime(b, 0), gtime(b, 2)], vel=1.05, snap=snap(b), vels=[0.95, 1.0], pan=0.0,
+                  label="the laugh sings the hook")
+            for s_ in (0, 2):     # balafon keeps the pitch under the laugh
+                C.add("baldub", I.sampled("bal", n("D5"), S16 * 1.6, 0.5, ring=0.12), gtime(b, s_))
+        flute(b, hk, vel=1.0, bal=True, bal_vel=0.62, plk=peak, kal=peak)
+        if V3:
+            doumtek(b, 0.5 if not peak else 0.62)
+            drips(b, 0.4, pat=(5, 15), seed=3)
         if peak:
             flute(b, HARM[k % 4] if k % 4 < 3 else HARM[3], vel=0.62, inst="oca", trk="oca", bal=False,
                   seed=500 + b)
@@ -583,6 +675,8 @@ def build():
             answer(b, kinds[k], vel=1.05 if peak else 1.0, throw=0.45)
             if peak and kinds[k] in ("gig", "gig2"):
                 answer(b, "d5", vel=0.45, throw=0.2, pan=0.45)      # the giggle doubled by a second voice
+            if V3 and peak and kinds[k] in ("d5", "e5", "rise"):
+                answer(b, "male", vel=0.5, throw=0.2, pan=-0.4)     # a low voice under the high one: a laughing chorus
             C.ev(gtime(b, 12), "laugh", f"laugh answer bar {b + 1}", 2)
     run16(31, ["u22", "u23", "u25", "u26", "u28", "u30", "u31"], start=8, trk="lhaha", vel=1.0, throw=0.8,
           label="hysterical run")
@@ -594,7 +688,9 @@ def build():
     run16(35, ["u25", "u26", "u28", "u30"], start=12, trk="lhaha", vel=0.55, throw=0.4, pan=0.4)
     # bar 36: the big laugh break
     C.section(36, "laugh_break", "the music stops: ha-ha / KICK / ha-ha-ha / BASS / HA! and the crowd bursts out")
-    kick(36, steps=(4, 8), vel=1.05)
+    kick(36, steps=(0, 4, 8, 12) if V3 else (4, 8), vel=1.05)
+    if V3:
+        shaker(36, 0.4); hands(36, 0.35)
     bass(36, [(8, 1, 0, 1.0, False), (9, 1, 12, 0.85, True), (10, 1, 7, 1.0, False), (12, 1, 0, 0.95, False)], 1.15)
     laugh_break(36, big=True)
     darbuka_roll(36, 12, 0.7)
@@ -605,10 +701,21 @@ def build():
     groove(37, 1.05, bongo=True, wood_on=True)
     bass(37, RIFF_PEAK, 1.1, root=38, skip=(14,))
     mallets(37, 0.48)
-    flute(37, HOOK_L[0], vel=1.0, bal=True, bal_vel=0.65, plk=True, kal=True)
+    if V3:
+        L.seq("lhaha", ["u26", "u28"], [gtime(37, 0), gtime(37, 2)], vel=1.1, snap=snap(37), vels=[0.95, 1.0],
+              label="the laugh sings the hook")
+        L.seq("lgig", ["g4", "g5"], [gtime(37, 0), gtime(37, 2)], vel=0.5, snap=snap(37), pan=-0.4)
+        for s_ in (0, 2):
+            C.add("baldub", I.sampled("bal", n("D5"), S16 * 1.6, 0.55, ring=0.12), gtime(37, s_))
+        flute(37, [x for x in HOOK_L[0] if x["s"] >= 3], vel=1.0, bal=True, bal_vel=0.65, plk=True, kal=True)
+        doumtek(37, 0.65)
+    else:
+        flute(37, HOOK_L[0], vel=1.0, bal=True, bal_vel=0.65, plk=True, kal=True)
     flute(37, HARM[0], vel=0.6, inst="oca", trk="oca", bal=False, seed=999)
     answer(37, "gig", vel=1.05, throw=0.5)
     answer(37, "d5", vel=0.5, throw=0.3, pan=0.45)
+    if V3:
+        answer(37, "male", vel=0.5, throw=0.3, pan=-0.45)
     swell_into(38, BEAT, 0.7)
     # bar 38: final hit + one last laugh in the dark
     g = gtime(38, 0)

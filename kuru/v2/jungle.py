@@ -149,3 +149,28 @@ def rustle(dur, vel=1.0, seed=0, shape=None):
 
 def place_amb(name, x, t, pan=0.0, gain=1.0):
     C.add(name, x if x.ndim == 2 else D.pan(x, pan), t, gain=gain)
+
+
+def drip(f=900.0, vel=1.0, seed=0):
+    """a water drop falling into a pool: a short sine whose pitch sweeps UP (the bubble resonance)"""
+    r = np.random.default_rng(seed)
+    n = int(0.09 * SR)
+    t = np.arange(n) / SR
+    fr = f * (1 + 1.4 * (1 - np.exp(-t / 0.012)))
+    ph = 2 * np.pi * np.cumsum(fr) / SR
+    env = np.minimum(1, t / 0.0015) * np.exp(-t / 0.022)
+    y = np.sin(ph) * env
+    return D.hp(y, 400) * vel
+
+
+def cicada_swell(dur, vel=1.0, seed=0):
+    """a cicada chorus swelling up: pulsed (~ 90 Hz) band of noise around 3.6 kHz, kept soft and dark"""
+    r = np.random.default_rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    nz = r.standard_normal((n, 2))
+    nz = D.bp(nz, 3600, 3.0)
+    pulse = (0.6 + 0.4 * np.sin(2 * np.pi * 92 * t)) ** 2
+    env = (t / dur) ** 2.2
+    y = nz * (pulse * env)[:, None]
+    return D.lp(y, 5000) * 0.6 * vel

@@ -1,4 +1,33 @@
-# KURU — THE LAUGHING DEATH · V2 "Dark Jungle Dance"
+# KURU — THE LAUGHING DEATH · V2/V3 "Dark Jungle Dance"
+
+## V3 (current): `../KURU_JUNGLE_DANCE_V3.wav`
+
+A refinement of V2, not a rewrite: same 140 BPM, same 67.593 s, same sections, hook, bass and groove.
+−13.0 LUFS, −1.7 dBTP, 48 kHz / 24-bit. Sync: `../KURU_JUNGLE_DANCE_V3_SYNC.json` / `.md`.
+V2 is kept in `../KURU_JUNGLE_DANCE_V2.wav` and `../backup_v2/`, and its code in `score_v2.py` + `render_v2_frozen.py`.
+
+What changed:
+
+* **The laugh is the hook.** In the finale the laughter *sings* the first two notes of the hook (ha on D5, ha
+  on D5, balafon underneath) and the flute finishes the phrase; the laugh then answers on 16ths 12‑13‑14. The
+  giggle answer is introduced earlier, softly, in the groove (bars 6–7), so the finale pays it off.
+* **Different laughs every time.** Each answer type (giggle, D5 "ha", E5 run, a new rising "ha‑ha‑HA", male)
+  rotates through 3–6 takes of different real syllables, so neighbouring answers never repeat.
+* **A laughing chorus** in the peak: the high voice doubled by a low male voice, panned apart.
+* **More organic percussion**: frame-drum hand accents, cajón ghost notes and a running bongo line in every
+  groove bar, plus a darbuka doum‑tek in the finale.
+* **Forest textures**: water drips (pitch-rising bubbles) in the groove, night and finale, a cicada swell into
+  the finale, and groove frogs on the offbeats of the peak.
+* **Room for melody and laughs**: the bass dips 2.5 dB under each laugh syllable and has a small 800 Hz cut.
+* **Continuous groove**: the laugh breaks (bars 20 and 37) keep the four-on-the-floor kick and a soft shaker.
+* **The last 20 s are the loudest part** (about −11.8 LUFS short-term, vs −12.6 in the main groove and −14.3
+  in the night).
+
+`KURU_VERSION=2` in the environment switches `score.py` back to the V2 arrangement.
+
+---
+
+## V2
 
 `../KURU_JUNGLE_DANCE_V2.wav`: 67.593 s (the film's length), 140 BPM, D minor, 48 kHz / 24-bit stereo,
 −13.0 LUFS integrated, −1.7 dBTP. Sync data: `../KURU_JUNGLE_DANCE_V2_SYNC.json` / `.md`, with every section,
@@ -61,7 +90,8 @@ separate dotted-8th / dark-hall throw bus.
 
 ```bash
 cd kuru/v2
-python3 render_v2.py ..
+python3 render_v2.py ..                 # V3
+python3 render_v2_frozen.py ..          # V2, unchanged
 ```
 
 This takes about 1.5 minutes on 4 cores. It needs the VCSL samples (CC0) at `$VCSL_DIR` (default
