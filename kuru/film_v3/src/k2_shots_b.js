@@ -65,6 +65,11 @@ shot(25.68, 26.571, (ctx, tl, t, d) => {
     highlands(ctx, t, cam, { tod: 'day', sunX: 700, sunY: 500, mist: 1.2 });
     L(ctx, cam, 0.6, () => { for (let i = 0; i < 10; i++) bigTree(ctx, -500 + i * 230, 1500 + (i % 2) * 40, 900 + (i % 3) * 120, 90 + i, p, t, { lx: 0.4 }); fogLayer(ctx, t, 1400, 300, '#eef4ee', 0.4, 20, 5, 1.4); });
     L(ctx, cam, 1, () => { for (let i = 0; i < 6; i++) treeFern(ctx, -300 + i * 320, 1900, 900, 120 + i, p0, t, { wind: 0.4 }); });
+    L(ctx, cam, 1.05, () => { // a mother runs for help along the forest path
+        const x = lerp(0, 1500, u), y = 1700;
+        contactShadow(ctx, x, y + 4, 140, 0.4);
+        figure(ctx, x, y, 0.78, Object.assign({ seed: 5 }, PERS.w2), walkPose(t * 1.9, { dir: 1, cad: 1.4, turn: 0.3, ex: { browIn: 1, browUp: 0.6, jaw: 0.3, lookX: 0.3, tear: 0.5 }, over: { lean: 0.22 } }), LIGHTS.sun, t);
+    });
     shafts(ctx, t, { x: 600, y: -200, ang: -0.25, n: 9, a: 0.26, w: 90 });
     soft(ctx, 'rush', 6, x => { const r = rngFrom(41); for (let i = 0; i < 6; i++) { const px = lerp(1500, -900, u) + i * 420 + r() * 100; bananaLeaf3(x, px, 2200, -0.4 + r() * 0.8, 1700, 0.4, { leaf: '#0a1c10', lite: '#14301a', stem: '#06100a', rib: 'rgba(150,200,120,0.1)' }, r, t, i); } });
 }, { post: { grade: 'rgba(60,70,40,0.14)' } });
