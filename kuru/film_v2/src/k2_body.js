@@ -64,6 +64,7 @@ function figure(ctx, x, y, s, P, pose, Lt, t) {
     drawArm(ctx, arms.F, S, far, lx, P, p);
     // ---- far leg
     drawLeg(ctx, legs.F, S, far, lx, P);
+    if (P.female && !P.shirt && !P.child) cape(ctx, shX, shY, hipY - 60, sw, lx, t, p);
     // ---- torso
     const torso = () => { smoothPath(ctx, [[shX - 30, shY - 14], [shX + 26, shY - 6], [chX + sw * 0.62, chY - 40], [chX + sw * 0.6, chY + 30], [lerp(chX, hipX, 0.55) + hw * 0.5, lerp(chY, hipY, 0.55)],
         [hipX + hw * 0.6, hipY + 30], [hipX + hw * 0.4, hipY + 96], [hipX - hw * 0.5, hipY + 100], [hipX - hw * 0.72, hipY + 40], [lerp(chX, hipX, 0.6) - hw * 0.5, lerp(chY, hipY, 0.6) - 10],
@@ -71,24 +72,32 @@ function figure(ctx, x, y, s, P, pose, Lt, t) {
     torso(); ctx.fillStyle = lg(ctx, shX - sw, 0, shX + sw, 0, [[0, shade(S.base, 0.5)], [0.6 - lx * 0.25, S.base], [1, shade(S.base, 0.55)]]); ctx.fill();
     ctx.save(); torso(); ctx.clip();
     ctx.fillStyle = rg(ctx, chX + lx * 30, chY - 40, 5, 160, [[0, col(S.light, 0.3)], [1, col(S.light, 0)]]); ctx.fillRect(chX - 300, chY - 400, 600, 800);
+    // form: ribcage edge, waist, the far flank in shadow, navel, pectoral line (men), collarbone
+    { const wx = lerp(chX, hipX, 0.55), wy = lerp(chY, hipY, 0.55);
+      ctx.fillStyle = rg(ctx, wx - lx * hw * 0.6, wy, 4, hw * 0.9, [[0, col(S.dark, 0.28)], [1, col(S.dark, 0)]]); ctx.fillRect(chX - 300, chY - 400, 600, 900);
+      ctx.strokeStyle = col(S.dark, 0.22); ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(chX - sw * 0.3, chY + 40); ctx.quadraticCurveTo(chX, chY + 70, chX + sw * 0.35, chY + 36); ctx.stroke();
+      if (!P.female && !P.child) { ctx.beginPath(); ctx.moveTo(chX - sw * 0.45, chY - 20); ctx.quadraticCurveTo(chX - sw * 0.05, chY + 14, chX + sw * 0.05, chY - 30); ctx.stroke(); ctx.beginPath(); ctx.moveTo(chX + sw * 0.1, chY - 26); ctx.quadraticCurveTo(chX + sw * 0.35, chY + 10, chX + sw * 0.55, chY - 24); ctx.stroke(); }
+      ctx.fillStyle = col(S.dark, 0.45); ellipse(ctx, lerp(chX, hipX, 0.82) + 10, lerp(chY, hipY, 0.82), 5, 7); ctx.fill();
+      ctx.strokeStyle = col(S.light, 0.25); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(shX - sw * 0.35, shY + 22); ctx.quadraticCurveTo(shX, shY + 30, shX + sw * 0.3, shY + 16); ctx.stroke(); }
     // rim
     ctx.globalCompositeOperation = 'screen'; ctx.beginPath(); ctx.rect(lx > 0 ? chX - 400 : chX, chY - 600, 400, 1200); ctx.clip(); for (const [lw, a_] of [[30, 0.08], [12, 0.14]]) { ctx.lineWidth = lw; ctx.strokeStyle = col(Lt.rim, a_ * (Lt.rimK ?? 0.6)); torso(); ctx.stroke(); }
     ctx.restore();
     // clothing
     if (P.shirt) clothesWest(ctx, P, shX, shY, chX, chY, hipX, hipY, sw, hw, lx);
-    else if (P.female) skirt(ctx, P, hipX, hipY, hw, p, t, lx, P.child);
-    else menBelt(ctx, P, hipX, hipY, hw, p, t, lx, P.child);
+    else if (!P.female) menBelt(ctx, P, hipX, hipY, hw, p, t, lx, P.child);
     if (P.necklace && !P.shirt) { for (let k = 0; k < 13; k++) { const u = k / 12, a = lerp(-1.0, 1.0, u); ctx.fillStyle = P.necklace === 'shell' ? '#e6dcc6' : (k % 3 ? '#4a2a1a' : '#a83a2a'); ellipse(ctx, shX + 8 + Math.sin(a) * 56, shY + 30 + Math.cos(a) * 36, 6, 7); ctx.fill(); } }
-    if (P.female && !P.shirt) frontCape(ctx, shX, shY, chX, chY, hipX, hipY, sw, lx, t, p, P.child);
+    if (P.female && !P.shirt && !P.child) frontCape(ctx, shX, shY, chX, chY, hipX, hipY, sw, lx, t, p, P.child);
     // ---- near leg
     drawLeg(ctx, legs.N, S, 0, lx, P);
+    if (P.female && !P.shirt) { skirt(ctx, P, hipX, hipY, hw, p, t, lx, P.child); if (P.necklace) { for (let k = 0; k < 13; k++) { const u = k / 12, a = lerp(-1.0, 1.0, u); ctx.fillStyle = P.necklace === 'shell' ? '#e6dcc6' : (k % 3 ? '#4a2a1a' : '#a83a2a'); ellipse(ctx, shX + 8 + Math.sin(a) * 56, shY + 30 + Math.cos(a) * 36, 6, 7); ctx.fill(); } } }
     if (P.shirt) shorts(ctx, P, legs, hipX, hipY, hw);
     // ---- neck & head
     const nkX = shX + 6, nkY = shY - 6;
     ctx.fillStyle = shade(S.base, 0.2); tube(ctx, nkX - 4, nkY + 24, nkX + Math.sin(lean + p.tilt) * 40 + 4, nkY - 44, 30 * P.neck, 27 * P.neck); ctx.fill();
     const hX = nkX + Math.sin(lean + p.tilt) * 60 + 8 + tr.x, hY = nkY - 104 + tr.y + (p.headY || 0);
     ctx.save(); ctx.translate(hX, hY); ctx.scale(d, 1);   // the face is drawn un-mirrored, turned by yaw
-    face(ctx, 0, 0, 0.31 * (P.child ? 1.16 : 1), P, Object.assign({ yaw: p.turn * d * d, blink: blinkAt(t, P.seed || 3) }, p.ex, { roll: (p.ex.roll || 0) + (p.tilt || 0) * d + tr.r }), Object.assign({}, Lt, { x: (Lt.x ?? 0.5) }), t, { bust: false });
+    face(ctx, 0, 0, 0.31 * (P.child ? 1.3 : 1), P, Object.assign({ yaw: p.turn * d * d, blink: blinkAt(t, P.seed || 3) }, p.ex, { roll: (p.ex.roll || 0) + (p.tilt || 0) * d + tr.r }), Object.assign({}, Lt, { x: (Lt.x ?? 0.5) }), t, { bust: false, small: true });
     ctx.restore();
     if (p.carry === 'bilum') { ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(hX - 40, hY - 40); ctx.quadraticCurveTo(hX - 10, hY - 66, hX + 34, hY - 48); ctx.stroke(); }
     // ---- near arm (+ prop)
@@ -114,18 +123,15 @@ function drawLeg(ctx, L_, S, k, lx, P) {
 function drawArm(ctx, A, S, k, lx, P, p, near) {
     const [sx, sy] = A.sh, [ex, ey] = A.el, [hx, hy] = A.hd;
     ctx.fillStyle = lg(ctx, ex - 40, 0, ex + 40, 0, [[0, shade(S.base, 0.5 + k)], [0.55 - lx * 0.2, shade(S.base, k)], [1, shade(S.base, 0.5 + k)]]);
-    ellipse(ctx, sx + 4, sy + 4, 34, 40); ctx.fill();
-    tube(ctx, sx, sy + 8, ex, ey, 27, 19, 5, 1); ctx.fill();
-    tube(ctx, ex, ey, hx, hy, 19, 13, 5, -1); ctx.fill();
-    if (P.armband && !P.shirt) { ctx.strokeStyle = '#6a4a22'; ctx.lineWidth = 12; const u = 0.45, bx = lerp(sx, ex, u), by = lerp(sy, ey, u), a = Math.atan2(ey - sy, ex - sx) + Math.PI / 2; ctx.beginPath(); ctx.moveTo(bx - Math.cos(a) * 30, by - Math.sin(a) * 30); ctx.lineTo(bx + Math.cos(a) * 30, by + Math.sin(a) * 30); ctx.stroke(); }
-    if (P.shirt) { ctx.fillStyle = shade(P.shirt, 0.1 + k); tube(ctx, sx, sy, lerp(sx, ex, 0.75), lerp(sy, ey, 0.75), 42, 34); ctx.fill(); }
-    // hand: mitten + thumb, angled along the forearm
-    const a = Math.atan2(hy - ey, hx - ex);
-    ctx.save(); ctx.translate(hx, hy); ctx.rotate(a - Math.PI / 2);
-    ctx.fillStyle = shade(S.base, 0.05 + k); ctx.beginPath(); ctx.moveTo(-14, -4); ctx.quadraticCurveTo(-19, 38, -8, 56); ctx.quadraticCurveTo(3, 64, 13, 55); ctx.quadraticCurveTo(19, 30, 14, -4); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(10, 4); ctx.quadraticCurveTo(27, 18, 23, 33); ctx.lineTo(15, 30); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = col(S.dark, 0.4); ctx.lineWidth = 1.6; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-10 + i * 7, 38); ctx.lineTo(-9 + i * 7, 56); ctx.stroke(); }
-    ctx.restore();
+    // deltoid cap blends into the upper arm (no ball joint), biceps bulge, a slim forearm and wrist
+    tube(ctx, sx, sy - 4, ex, ey, 31, 18, 7, 1); ctx.fill();
+    tube(ctx, ex, ey, hx, hy, 18, 11, 6, -1); ctx.fill();
+    if (P.armband && !P.shirt) { ctx.strokeStyle = '#6a4a22'; ctx.lineWidth = 12; const u = 0.45, bx = lerp(sx, ex, u), by = lerp(sy, ey, u), a = Math.atan2(ey - sy, ex - sx) + Math.PI / 2; ctx.beginPath(); ctx.moveTo(bx - Math.cos(a) * 26, by - Math.sin(a) * 26); ctx.lineTo(bx + Math.cos(a) * 26, by + Math.sin(a) * 26); ctx.stroke(); }
+    if (P.shirt) { ctx.fillStyle = shade(P.shirt, 0.1 + k); tube(ctx, sx, sy, lerp(sx, ex, 0.75), lerp(sy, ey, 0.75), 40, 32); ctx.fill(); }
+    // the hand: the same articulated hand as the close-ups, scaled down, continuing the forearm
+    const a = Math.atan2(hy - ey, hx - ex), hs = 0.34;
+    const curl = p.handCurl ?? (near ? 0.4 : 0.5) + 0.08 * Math.sin((p.tremor || 0) * 30);
+    hand(ctx, hx + Math.cos(a) * 60 * hs, hy + Math.sin(a) * 60 * hs, hs, a + Math.PI / 2, near ? 1 : -1, { base: k ? '#' + mix(S.base, '#000000', k * 0.6).map(v => v.toString(16).padStart(2, '0')).join('') : S.base, dark: S.dark, light: S.light }, { x: lx, rim: '#fff0c8' }, { arm: false, curl, spread: 0.12, back: true });
 }
 // fibre (bark-string) skirt: strands hang from the waist cord, swing with the hips
 function skirt(ctx, P, hx, hy, hw, p, t, lx, kid) {
@@ -152,17 +158,25 @@ function menBelt(ctx, P, hx, hy, hw, p, t, lx, kid) {
     ctx.beginPath(); ctx.moveTo(hx - hw * 0.95, top - 20); ctx.quadraticCurveTo(hx, top - 6, hx + hw * 0.95, top - 20); ctx.lineTo(hx + hw * 0.98, top + 30); ctx.quadraticCurveTo(hx, top + 44, hx - hw * 0.98, top + 30); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 2; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(hx - hw * 0.95, top - 10 + k * 11); ctx.quadraticCurveTo(hx, top + 4 + k * 11, hx + hw * 0.95, top - 10 + k * 11); ctx.stroke(); }
 }
-// beaten-bark cape over the shoulders, its front edges hanging down over the chest to the waist
+// beaten-bark cape worn as a shawl: it lies over both shoulders and falls in soft folds to just below the chest,
+// with a frayed hem (the rest of the cape hangs down the back, drawn behind the torso by cape())
 function frontCape(ctx, shX, shY, chX, chY, hipX, hipY, sw, lx, t, p, kid) {
-    const sway = (p.skirtV || 0) * 0.12 + Math.sin(t * 0.9 + shX) * 0.015, r = rngFrom(17);
-    const path = () => smoothPath(ctx, [[shX - sw * 0.72, shY + 10], [shX - 10, shY - 22], [shX + sw * 0.5, shY - 4], [chX + sw * 0.72, chY - 10], [chX + sw * 0.7 + sway * 60, chY + 60],
-        [hipX + sw * 0.55 + sway * 120, hipY - (kid ? 70 : 40)], [hipX - sw * 0.2 + sway * 120, hipY - (kid ? 60 : 30)], [chX - sw * 0.72, chY + 30], [shX - sw * 0.85, shY + 80]], true, 0.8);
-    path(); ctx.fillStyle = lg(ctx, chX - sw, 0, chX + sw, 0, [[0, '#3a2414'], [0.62 - lx * 0.2, '#8e6a44'], [1, '#4a3018']]); ctx.fill();
-    ctx.save(); path(); ctx.clip(); ctx.strokeStyle = 'rgba(20,10,4,0.35)'; ctx.lineWidth = 2;
-    for (let k = 0; k < 8; k++) { const xx = chX - sw + k * sw * 0.26 + r() * 10; ctx.beginPath(); ctx.moveTo(xx, shY - 30); ctx.quadraticCurveTo(xx + 14, chY, xx + sway * 140 + 6, hipY); ctx.stroke(); }
-    for (let k = 0; k < 40; k++) { ctx.fillStyle = `rgba(${r() < 0.5 ? '255,220,170' : '20,10,4'},${0.05 + r() * 0.07})`; ellipse(ctx, chX - sw + r() * sw * 2, shY + r() * (hipY - shY), 4 + r() * 14, 2 + r() * 4, r()); ctx.fill(); }
+    const sway = (p.skirtV || 0) * 0.1 + Math.sin(t * 0.9 + shX) * 0.012, r = rngFrom(17), hemY = chY + (kid ? 30 : 55);
+    const L0 = [shX - sw * 0.78, shY + 26], R0 = [shX + sw * 0.62, shY + 18];
+    const hem = []; for (let i = 0; i <= 10; i++) { const u = i / 10, x = lerp(chX + sw * 0.66, chX - sw * 0.74, u) + sway * 80, y = hemY - Math.sin(u * Math.PI) * -18 + (i % 2) * 6 + Math.sin(i * 2.3) * 4 - Math.abs(u - 0.45) * 30; hem.push([x, y]); }
+    const path = () => { ctx.beginPath(); ctx.moveTo(L0[0], L0[1]); ctx.quadraticCurveTo(shX - 20, shY - 30, R0[0], R0[1]); ctx.quadraticCurveTo(chX + sw * 0.8, chY - 30, hem[0][0], hem[0][1]); hem.forEach(q => ctx.lineTo(q[0], q[1])); ctx.quadraticCurveTo(chX - sw * 0.86, chY - 20, L0[0], L0[1]); ctx.closePath(); };
+    path(); ctx.fillStyle = lg(ctx, chX - sw, 0, chX + sw, 0, [[0, '#3c2616'], [0.6 - lx * 0.2, '#957048'], [1, '#4c3220']]); ctx.fill();
+    ctx.save(); path(); ctx.clip();
+    // folds: soft dark/light bands falling from the shoulders toward the hem
+    for (let k = 0; k < 4; k++) { const u = (k + 0.5) / 4, x0 = lerp(L0[0], R0[0], u) + (r() - 0.5) * 10, x1 = lerp(chX - sw * 0.74, chX + sw * 0.66, u) + sway * 80;
+        ctx.strokeStyle = k % 2 ? 'rgba(25,12,4,0.16)' : 'rgba(255,225,180,0.07)'; ctx.lineWidth = 22 + r() * 12; ctx.beginPath(); ctx.moveTo(x0, shY - 20); ctx.quadraticCurveTo(lerp(x0, x1, 0.5) + 8, (shY + hemY) / 2, x1, hemY + 20); ctx.stroke(); }
+    // beaten-bark texture: fine horizontal fibres
+    ctx.strokeStyle = 'rgba(30,15,5,0.16)'; ctx.lineWidth = 1.5; for (let k = 0; k < 22; k++) { const yy = shY - 10 + k * (hemY - shY + 20) / 22; ctx.beginPath(); ctx.moveTo(chX - sw, yy + r() * 4); ctx.quadraticCurveTo(chX, yy + 8 + r() * 6, chX + sw, yy + r() * 4); ctx.stroke(); }
+    ctx.fillStyle = rg(ctx, chX + lx * sw * 0.5, shY + 10, 4, sw * 1.1, [[0, 'rgba(255,230,190,0.18)'], [1, 'rgba(255,230,190,0)']]); ctx.fillRect(chX - sw * 2, shY - 100, sw * 4, 400);
     ctx.restore();
-    ctx.strokeStyle = '#1e1208'; ctx.lineWidth = 3; path(); ctx.stroke();
+    // frayed hem: loose fibres
+    ctx.strokeStyle = '#5a3a20'; ctx.lineWidth = 2; for (let i = 0; i < hem.length - 1; i++) for (let k = 0; k < 3; k++) { const u = k / 3, x = lerp(hem[i][0], hem[i + 1][0], u), y = lerp(hem[i][1], hem[i + 1][1], u); ctx.beginPath(); ctx.moveTo(x, y - 2); ctx.lineTo(x + sway * 40 + (r() - 0.5) * 4, y + 8 + r() * 10); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(20,10,4,0.55)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(L0[0], L0[1]); ctx.quadraticCurveTo(shX - 20, shY - 30, R0[0], R0[1]); ctx.stroke();
 }
 // beaten-bark cape hanging down the back
 function cape(ctx, shX, shY, hipY, sw, lx, t, p) {
@@ -179,7 +193,7 @@ function clothesWest(ctx, P, shX, shY, chX, chY, hipX, hipY, sw, hw, lx) {
 }
 function shorts(ctx, P, legs, hipX, hipY, hw) {
     ctx.fillStyle = '#7a6a48'; ctx.beginPath(); ctx.moveTo(hipX - hw * 0.8, hipY - 20); ctx.lineTo(hipX + hw * 0.75, hipY - 20); ctx.lineTo(hipX + hw * 0.8, hipY + 70); ctx.lineTo(hipX - hw * 0.8, hipY + 70); ctx.closePath(); ctx.fill();
-    for (const k of ['F', 'N']) { const L_ = legs[k]; ctx.fillStyle = shade('#8a7a58', k === 'F' ? 0.35 : 0.05); tube(ctx, L_.hip[0], L_.hip[1] - 10, lerp(L_.hip[0], L_.knee[0], 0.55), lerp(L_.hip[1], L_.knee[1], 0.55), 47, 42); ctx.fill(); }
+    for (const k of ['F', 'N']) { const L_ = legs[k]; ctx.fillStyle = shade('#8a7a58', k === 'F' ? 0.35 : 0.05); tube(ctx, L_.hip[0], L_.hip[1] - 10, lerp(L_.hip[0], L_.knee[0], 0.6), lerp(L_.hip[1], L_.knee[1], 0.6), 40, 34); ctx.fill(); }
     for (const k of ['F', 'N']) { const L_ = legs[k], [ax, ay] = L_.ank, fa = -L_.heel * 0.9; ctx.save(); ctx.translate(ax, ay); ctx.rotate(fa);
         ctx.fillStyle = '#cfc6ae'; ctx.beginPath(); ctx.roundRect(-20, -70, 40, 62, 6); ctx.fill();
         ctx.fillStyle = k === 'F' ? '#1e140c' : '#3a2616'; ctx.beginPath(); ctx.moveTo(-24, -16); ctx.lineTo(18, -18); ctx.quadraticCurveTo(70, 8, 76, 30); ctx.lineTo(76, 44); ctx.lineTo(-26, 44); ctx.closePath(); ctx.fill(); ctx.restore(); }

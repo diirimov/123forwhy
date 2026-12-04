@@ -88,7 +88,9 @@ function soft(ctx, key, k, fn, alpha = 1) {
     const d = Math.max(1, Math.round(k)); if (d <= 1) { fn(ctx); return; }
     const w = Math.ceil(W / d), h = Math.ceil(H / d), c = pooled('soft' + key, w, h), x = c.getContext('2d');
     x.setTransform(1 / d, 0, 0, 1 / d, 0, 0); fn(x);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c, 0, 0, w, h, 0, 0, W, H); ctx.restore();
+    // a light blur at low resolution removes the bilinear blockiness of the upscale
+    const c2 = pooled('soft2' + key, w, h), x2 = c2.getContext('2d'); x2.filter = 'blur(0.9px)'; x2.drawImage(c, 0, 0); x2.filter = 'none';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c2, 0, 0, w, h, 0, 0, W, H); ctx.restore();
 }
 // a world-space draw under a camera, with parallax depth (1 = subject plane)
 function L(ctx, cam, depth, fn) { layer(ctx, cam, depth, fn); }

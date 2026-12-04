@@ -8,7 +8,7 @@
 'use strict';
 const TOD = {
     dawn: { sky: [[0, '#1e2a3a'], [0.45, '#5a6a78'], [0.72, '#d09a78'], [0.9, '#f2c89a'], [1, '#f8dcb0']], haze: '#c8b8a8', sun: '#ffd8a0', far: '#8a96a0', near: '#1a2a20', fog: '#e8dccc' },
-    morning: { sky: [[0, '#4a7088'], [0.5, '#8fb0b8'], [0.85, '#d8e0d0'], [1, '#eee8d4']], haze: '#c8d4cc', sun: '#fff0c8', far: '#8ea6a8', near: '#1a3020', fog: '#eef2ea' },
+    morning: { sky: [[0, '#3a74a4'], [0.42, '#7fb4d0'], [0.72, '#d6e2d4'], [0.9, '#f6e4bc'], [1, '#ffe6b8']], haze: '#d4dcc8', sun: '#fff0c0', far: '#86a4ac', near: '#1a3020', fog: '#f2f0e2' },
     day: { sky: [[0, '#3a6a8a'], [0.5, '#7ea8bc'], [0.9, '#cfe0dc'], [1, '#e8eee4']], haze: '#bcd0cc', sun: '#fffbe8', far: '#7c98a0', near: '#18301c', fog: '#eef4ee' },
     dusk: { sky: [[0, '#141c2c'], [0.4, '#3a3446'], [0.7, '#a0584a'], [0.88, '#e88a4a'], [1, '#f6b870']], haze: '#b07a68', sun: '#ffb060', far: '#6a5a6a', near: '#121812', fog: '#d8a088' },
     night: { sky: [[0, '#03050a'], [0.5, '#0a1220'], [0.85, '#16202e'], [1, '#202a36']], haze: '#283444', sun: '#c8d8ff', far: '#1e2a38', near: '#05080a', fog: '#3a4a5a' },
@@ -162,38 +162,76 @@ function pandanus2(ctx, x, y, h, seed, c, t, o = {}) {
         ctx.save(); ctx.translate(tx, ty); ctx.rotate(a + Math.PI / 2); ctx.fillStyle = r() < 0.3 ? c.lite : c.leaf; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(len * 0.5, -len * 0.25 * (1 - droop), len, len * 0.38 * droop); ctx.quadraticCurveTo(len * 0.5, -len * 0.25 * (1 - droop) + 8, 0, 7); ctx.fill(); ctx.restore(); } });
     ctx.restore();
 }
-// casuarina: tall, feathery, wind-combed (planted around highland villages)
+// casuarina (yar): tall and thin, branches angled up, needle foliage in soft, airy drooping clumps (light passes through)
 function casuarina2(ctx, x, y, h, seed, c, t, o = {}) {
     const r = rngFrom(seed), sw = Math.sin(t * 0.6 + seed) * 0.02 + (o.wind || 0) * 0.04;
-    ctx.save(); ctx.translate(x, y); ctx.strokeStyle = c.trunk; ctx.lineCap = 'round'; ctx.lineWidth = h * 0.018;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(h * 0.02, -h * 0.5, h * sw * 3, -h); ctx.stroke();
-    for (let i = 0; i < 9; i++) { const yy = -h * (0.32 + i * 0.075), w = h * (0.2 - i * 0.012) * (0.8 + r() * 0.4);
-        ctx.fillStyle = i % 2 ? c.leaf : c.lite; ctx.globalAlpha = 0.9;
-        for (let k = 0; k < 16; k++) { const xx = h * sw * 3 * (i / 9) + (r() - 0.5) * w * 1.6, yy2 = yy + (r() - 0.5) * h * 0.05; ctx.beginPath(); ctx.ellipse(xx, yy2, w * 0.25, h * 0.03, sw * 4 + (r() - 0.5) * 0.4, 0, TAU); ctx.fill(); }
-    }
+    ctx.save(); ctx.translate(x, y); ctx.lineCap = 'round';
+    const top = [h * sw * 3, -h];
+    ctx.strokeStyle = c.trunk; ctx.lineWidth = h * 0.02; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(h * 0.02, -h * 0.5, top[0], top[1]); ctx.stroke();
+    const br = [];
+    for (let i = 0; i < 12; i++) { const u = 0.32 + i * 0.056, bx = top[0] * u, by = -h * u, sd = i % 2 ? 1 : -1, len = h * (0.17 - u * 0.1) * (0.7 + r() * 0.6), ang = sd * (0.8 + r() * 0.4); br.push([bx, by, bx + Math.sin(ang) * len, by - Math.cos(ang) * len * 0.5, u]); }
+    ctx.strokeStyle = c.trunk; br.forEach(([ax, ay, bx, by]) => { ctx.lineWidth = h * 0.005; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo((ax + bx) / 2, ay - 8, bx, by); ctx.stroke(); });
+    // clumps: a soft translucent body, then fine hanging needles on top
+    const clump = (px, py, sz, fc, a) => { ctx.globalAlpha = a; ctx.fillStyle = fc; ctx.beginPath(); ctx.ellipse(px, py + sz * 0.25, sz * 0.55, sz * 0.42, 0, 0, TAU); ctx.fill();
+        ctx.strokeStyle = fc; ctx.lineWidth = 1.2; for (let k = 0; k < 10; k++) { const dx = (r() - 0.5) * sz, l = sz * (0.4 + r() * 0.5), wv = Math.sin(t * 1.2 + k + px * 0.02) * sz * 0.05; ctx.beginPath(); ctx.moveTo(px + dx, py); ctx.quadraticCurveTo(px + dx + wv, py + l * 0.5, px + dx + wv * 2, py + l); ctx.stroke(); } };
+    br.forEach(([ax, ay, bx, by, u]) => { const sz = h * (0.1 - u * 0.05); for (let k = 0; k < 4; k++) { const v = 0.3 + k * 0.22; clump(lerp(ax, bx, v) + (r() - 0.5) * 14, lerp(ay, by, v) + (r() - 0.5) * 10, sz, shade(c.leaf, 0.25), 0.7); } });
+    br.forEach(([ax, ay, bx, by, u]) => { const sz = h * (0.08 - u * 0.04); for (let k = 0; k < 3; k++) { const v = 0.45 + k * 0.2; clump(lerp(ax, bx, v) + (r() - 0.3) * 12, lerp(ay, by, v) - 8, sz, r() < 0.5 ? c.lite : c.leaf, 0.6); } });
+    clump(top[0], top[1] + 10, h * 0.07, c.lite, 0.7);
     ctx.globalAlpha = 1; ctx.restore();
 }
-// wild banana with torn leaves
+// wild banana: a pseudostem of overlapping sheaths, paddle leaves that arch up and droop at the tips,
+// shaded in two halves about the midrib, torn by the wind into strips (real gaps between the strips)
 function banana2(ctx, x, y, h, seed, c, t, o = {}) {
-    const r = rngFrom(seed), sw = Math.sin(t * 0.9 + seed) * 0.05 + (o.wind || 0) * 0.08;
+    const r = rngFrom(seed), sw = Math.sin(t * 0.9 + seed) * 0.05 + (o.wind || 0) * 0.08, sh = h * (o.stemK ?? 0.42);
     ctx.save(); ctx.translate(x, y);
-    ctx.fillStyle = lg(ctx, -h * 0.04, 0, h * 0.04, 0, [[0, shade(c.stem || c.leaf, 0.4)], [1, c.stem || c.leaf]]); ctx.beginPath(); ctx.moveTo(-h * 0.04, 0); ctx.lineTo(-h * 0.025, -h * 0.5); ctx.lineTo(h * 0.025, -h * 0.5); ctx.lineTo(h * 0.04, 0); ctx.closePath(); ctx.fill();
-    ctx.translate(0, -h * 0.48);
-    for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * 0.42 + sw * (1 + i * 0.1) + (r() - 0.5) * 0.2; bananaLeaf2(ctx, 0, 0, a, h * (0.5 + r() * 0.2), i % 2 ? c.leaf : c.lite, r, c.rib || 'rgba(230,240,190,0.4)', 3 + Math.floor(r() * 4), t, i); }
+    const st = c.stem || c.leaf;
+    ctx.fillStyle = lg(ctx, -h * 0.045, 0, h * 0.045, 0, [[0, shade(st, 0.5)], [0.6, tint(st, 0.08)], [1, shade(st, 0.35)]]);
+    ctx.beginPath(); ctx.moveTo(-h * 0.045, 0); ctx.quadraticCurveTo(-h * 0.04, -sh * 0.6, -h * 0.026, -sh); ctx.lineTo(h * 0.026, -sh); ctx.quadraticCurveTo(h * 0.04, -sh * 0.6, h * 0.045, 0); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 2;
+    for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(-h * 0.05, -sh * (0.1 + k * 0.16)); ctx.quadraticCurveTo(0, -sh * (0.18 + k * 0.16), h * 0.05, -sh * (0.08 + k * 0.17)); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(90,60,30,0.35)'; for (let k = 0; k < 5; k++) { ellipse(ctx, (r() - 0.5) * h * 0.06, -r() * sh, 4 + r() * 10, 10 + r() * 30); ctx.fill(); }
+    ctx.restore();
+    ctx.translate(0, -sh);
+    const n = o.leaves ?? 8, L = [];
+    for (let i = 0; i < n; i++) { const side = i % 2 ? 1 : -1, up = 1 - Math.abs(i - (n - 1) / 2) / ((n - 1) / 2); L.push({ a: side * (0.15 + (1 - up) * 1.25 + r() * 0.2) + sw * (1 + r() * 0.5), len: h * (0.5 + r() * 0.22) * (0.8 + up * 0.3), droop: 0.25 + (1 - up) * 0.8 + r() * 0.2, i, y0: -r() * h * 0.04, old: r() < 0.25 && up < 0.5 }); }
+    L.sort((p, q) => Math.abs(q.a) - Math.abs(p.a));
+    L.forEach(l => bananaLeaf3(ctx, 0, l.y0, l.a, l.len, l.droop, c, r, t, l.i + seed, l.old));
     ctx.restore();
 }
-function bananaLeaf2(ctx, x, y, a, len, fillc, r, rib, tears, t = 0, i = 0) {
+// one leaf: petiole, then a blade along a curve; strips between tears; upper half lit, lower half shaded
+function bananaLeaf3(ctx, x, y, a, len, droop, c, r, t = 0, seed = 0, old = false) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(a);
-    const droop = 0.25 + 0.15 * Math.sin(i * 2.1), w = len * 0.17;
-    const cy = u => u * u * len * droop;
-    ctx.fillStyle = fillc; ctx.beginPath(); ctx.moveTo(0, 0);
-    for (let k = 0; k <= 16; k++) { const u = k / 16; ctx.lineTo(u * len, cy(u) - w * Math.sin(Math.PI * Math.min(1, u * 1.08))); }
-    for (let k = 16; k >= 0; k--) { const u = k / 16; ctx.lineTo(u * len, cy(u) + w * 0.9 * Math.sin(Math.PI * Math.min(1, u * 1.08))); }
-    ctx.closePath(); ctx.fill();
-    // tears: gaps cut toward the midrib
-    ctx.strokeStyle = 'rgba(0,0,0,0.32)'; ctx.lineWidth = Math.max(1.5, len * 0.006); for (let k = 0; k < tears; k++) { const u = 0.25 + r() * 0.65, s_ = r() < 0.5 ? -1 : 1; ctx.beginPath(); ctx.moveTo(u * len + 3, cy(u) + s_ * w * 0.18); ctx.lineTo(u * len + 10, cy(u) + s_ * w * 0.95); ctx.stroke(); }
-    ctx.strokeStyle = rib; ctx.lineWidth = Math.max(1.5, len * 0.012); ctx.beginPath(); for (let k = 0; k <= 12; k++) { const u = k / 12; k ? ctx.lineTo(u * len, cy(u)) : ctx.moveTo(0, 0); } ctx.stroke();
-    ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 1.2; for (let k = 1; k < 14; k++) { const u = k / 14; ctx.beginPath(); ctx.moveTo(u * len, cy(u)); ctx.lineTo(u * len + w * 0.3, cy(u) - w * 0.9); ctx.stroke(); }
+    const fl = Math.sin(t * 2.3 + seed * 1.7) * 0.04, side = Math.sign(Math.sin(a)) || 1;
+    // the leaf grows upward (-y) and bends over toward its side
+    const P = u => { const bx = side * Math.pow(u, 2) * len * droop * 0.9 + side * fl * u * len, by = -u * len * (1 - droop * 0.55 * u * u); return [bx, by]; };
+    const Tn = u => { const p0 = P(Math.max(0, u - 0.01)), p1 = P(Math.min(1, u + 0.01)), dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
+    const pet = 0.16, w = len * 0.17, N = 26;
+    const leafC = old ? '#6a6a2a' : (c.leaf), liteC = old ? '#8a8040' : (c.lite), darkC = old ? '#3a3a18' : shade(c.leaf, 0.35);
+    // petiole
+    ctx.strokeStyle = shade(c.stem || c.leaf, 0.15); ctx.lineWidth = Math.max(2, len * 0.022); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); for (let k = 1; k <= 6; k++) { const p = P(pet * k / 6); ctx.lineTo(p[0], p[1]); } ctx.stroke();
+    const rr = rngFrom(seed * 31 + 5), tearsA = [], tearsB = [];
+    for (let k = 0; k < N; k++) { tearsA.push(rr() < (old ? 0.45 : 0.22)); tearsB.push(rr() < (old ? 0.45 : 0.18)); }
+    const half = (sgn, tears, fillc) => {
+        for (let k = 0; k < N; k++) {
+            const u0 = pet + (1 - pet) * k / N, u1 = pet + (1 - pet) * (k + 1) / N, gap = tears[k] ? 0.25 : 0;
+            const wd = u => w * Math.sin(Math.PI * Math.min(1, (u - pet) / (1 - pet) * 1.02)) ** 0.7 * (sgn > 0 ? 1 : 0.9);
+            const ua = u0, ub = u1 - (u1 - u0) * gap;
+            const pa = P(ua), pb = P(ub), ta = Tn(ua), tb = Tn(ub), na = [-ta[1] * sgn, ta[0] * sgn], nb = [-tb[1] * sgn, tb[0] * sgn];
+            const ea = wd(ua) * (tears[k] ? 0.92 : 1), eb = wd(ub);
+            const sag = 0.12 * (sgn > 0 ? 1 : -1);
+            ctx.fillStyle = fillc; ctx.beginPath(); ctx.moveTo(pa[0], pa[1]);
+            ctx.lineTo(pa[0] + na[0] * ea + ta[0] * ea * sag, pa[1] + na[1] * ea + ta[1] * ea * sag);
+            ctx.lineTo(pb[0] + nb[0] * eb + tb[0] * eb * sag, pb[1] + nb[1] * eb + tb[1] * eb * sag);
+            ctx.lineTo(pb[0], pb[1]); ctx.closePath(); ctx.fill();
+        }
+    };
+    half(1, tearsA, leafC); half(-1, tearsB, liteC);
+    // lateral veins (fine, parallel) and the pale midrib
+    ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 1.1;
+    for (let k = 1; k < N; k += 1) { const u = pet + (1 - pet) * k / N, p = P(u), tn = Tn(u), wv = w * Math.sin(Math.PI * Math.min(1, (u - pet) / (1 - pet))) ** 0.7; for (const sg of [1, -1]) { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] - tn[1] * sg * wv * 0.95 + tn[0] * wv * 0.12, p[1] + tn[0] * sg * wv * 0.95 + tn[1] * wv * 0.12); ctx.stroke(); } }
+    ctx.strokeStyle = c.rib || 'rgba(230,240,190,0.45)'; ctx.lineWidth = Math.max(1.5, len * 0.012); ctx.beginPath(); for (let k = 0; k <= 16; k++) { const p = P(pet + (1 - pet) * k / 16); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke();
+    // brown dry edge on old leaves
+    if (old) { ctx.strokeStyle = 'rgba(90,60,20,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); for (let k = 0; k <= 20; k++) { const u = pet + (1 - pet) * k / 20, p = P(u), tn = Tn(u), wv = w * Math.sin(Math.PI * Math.min(1, (u - pet) / (1 - pet))) ** 0.7; k ? ctx.lineTo(p[0] - tn[1] * wv, p[1] + tn[0] * wv) : ctx.moveTo(p[0] - tn[1] * wv, p[1] + tn[0] * wv); } ctx.stroke(); }
     ctx.restore();
 }
 // red / green cordyline (tanket): planted around houses and gardens, bright in the light
@@ -242,17 +280,25 @@ function fgFrame(ctx, t, o = {}) {
     const c = o.c || { dark: '#06100a', mid: '#0e2014', lite: '#2a4a24', vein: 'rgba(150,200,120,0.12)' }, k = o.blur ?? 3, w = o.wind ?? 0;
     soft(ctx, 'fg' + (o.key || ''), k, (x) => {
         x.save();
-        (o.left ?? true) && (taroLeaf(x, -60 + (o.dx || 0), H + 60, 1.7 * (o.s || 1), 0.35, c, t, 1), bananaLeaf2(x, -40, (o.ly ?? 300), 0.25 + w * 0.2 + Math.sin(t * 0.7) * 0.04, 640 * (o.s || 1), c.mid, rngFrom(3), 'rgba(150,200,120,0.15)', 4, t, 1));
+        (o.left ?? true) && (taroLeaf(x, -60 + (o.dx || 0), H + 60, 1.7 * (o.s || 1), 0.35, c, t, 1), bananaLeaf3(x, -40, (o.ly ?? 300), Math.PI / 2 + 0.25 + w * 0.2 + Math.sin(t * 0.7) * 0.04, 640 * (o.s || 1), 0.5, { leaf: c.mid, lite: c.lite, stem: c.dark, rib: 'rgba(150,200,120,0.15)' }, rngFrom(3), t, 1));
         (o.right ?? true) && (taroLeaf(x, W + 70 - (o.dx || 0), H + 20, 1.5 * (o.s || 1), -0.5, c, t, 2), frond(x, W + 20, (o.ry ?? 120), Math.PI - 0.5 + Math.sin(t * 0.6) * 0.05, 520 * (o.s || 1), c.mid, rngFrom(5), 0.7));
         if (o.vines) vines(x, t, o.vineX || [120, 300, 860, 990], -40, o.vineL || [420, 760, 560, 380], c.mid, w);
         x.restore();
     }, o.alpha ?? 1);
 }
-// hanging vines with small leaves; sway (flute phrases make them swing a little more)
+// hanging vines: a rope of liana with a second thinner strand, heart leaves of varied size on short stalks,
+// tufts of moss; they sway (wind / flute)
 function vines(ctx, t, xs, y0, lens, c, wind = 0) {
     xs.forEach((vx, i) => { const L_ = lens[i % lens.length], r = rngFrom(i * 17 + 3), sw = Math.sin(t * 0.8 + i * 1.7) * 18 + wind * 40;
-        ctx.strokeStyle = c; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(vx, y0); ctx.quadraticCurveTo(vx + sw * 0.4, y0 + L_ * 0.5, vx + sw, y0 + L_); ctx.stroke();
-        ctx.fillStyle = c; for (let k = 0; k < 14; k++) { const u = k / 14, px = vx + sw * u * u, py = y0 + L_ * u; ctx.save(); ctx.translate(px, py); ctx.rotate((k % 2 ? 1 : -1) * 0.9 + sw * 0.01); ctx.beginPath(); ctx.ellipse(12, 0, 13, 5, 0, 0, TAU); ctx.fill(); ctx.restore(); } });
+        const P = u => [vx + sw * u * u + Math.sin(u * 5 + i) * 10, y0 + L_ * u];
+        ctx.strokeStyle = c; ctx.lineCap = 'round';
+        for (const [off, lw] of [[0, 4.5], [9, 2]]) { ctx.lineWidth = lw; ctx.beginPath(); for (let k = 0; k <= 20; k++) { const u = k / 20 * (off ? 0.8 : 1), p = P(u); const q = [p[0] + off * Math.sin(u * 9 + i), p[1]]; k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
+        ctx.fillStyle = c;
+        for (let k = 0; k < 18; k++) { const u = 0.04 + Math.pow(r(), 0.8) * 0.96, p = P(u), sd = r() < 0.5 ? -1 : 1, ls = 7 + r() * 13 * (0.5 + u), rot = sd * (0.5 + r() * 1.1) + sw * 0.01 + Math.sin(t * 1.5 + k) * 0.08;
+            ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(rot); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(sd * ls * 0.5, ls * 0.2); ctx.stroke(); ctx.translate(sd * ls * 0.5, ls * 0.2);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-ls * 0.9, ls * 0.3, -ls * 0.4, ls * 1.4, 0, ls * 1.6); ctx.bezierCurveTo(ls * 0.4, ls * 1.4, ls * 0.9, ls * 0.3, 0, 0); ctx.fill(); ctx.restore(); }
+        for (let k = 0; k < 4; k++) { const p = P(0.1 + r() * 0.8); ellipse(ctx, p[0], p[1], 6 + r() * 6, 10 + r() * 10); ctx.fill(); }
+    });
 }
 // ---------------------------------------------------------------- light & air
 // light shafts through the canopy (screen space); breathe slowly, brighten with the flute

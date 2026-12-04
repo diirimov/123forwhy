@@ -97,7 +97,7 @@ function face(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     // nasolabial folds and the bunched cheek
     const mcx = 46 + 22 * sm + 6 * j, mcy = 124 - 14 * sm + 6 * j * (1 - sm);
     for (const sd of [-1, 1]) {
-        const a = 0.18 + 0.5 * sm + 0.12 * P.age;
+        const a = (0.18 + 0.5 * sm + 0.12 * P.age) * (o.small ? (P.child ? 0.25 : 0.45) : 1);
         ctx.strokeStyle = col(S.dark, a); ctx.lineWidth = 4.5 + 2 * sm; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(sd * 36 + fx(48), 78); ctx.quadraticCurveTo(sd * (mcx + 26) + fx(44), 96 - 6 * sm, sd * (mcx + 14 + 6 * sm) + fx(42), mcy + 22 + 18 * j); ctx.stroke();
         ctx.strokeStyle = col(S.light, 0.18 * sm); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(sd * 44 + fx(48), 70); ctx.quadraticCurveTo(sd * (mcx + 36) + fx(44), 88, sd * (mcx + 24) + fx(42), mcy + 8); ctx.stroke();

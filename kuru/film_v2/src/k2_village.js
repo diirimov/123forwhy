@@ -8,7 +8,7 @@
 'use strict';
 function roundHouse(ctx, x, y, s, o = {}) {
     const t = o.t || 0, r = rngFrom(o.seed || 1), lx = o.lx ?? 0.5, dk = o.dark ?? 0, big = o.big ? 1.35 : 1;
-    const wallW = 250 * big, wallH = 95 * big, roofH = 300 * big * (o.tall || 1), eave = 50 * big;
+    const wallW = 250 * big, wallH = 110 * big, roofH = 215 * big * (o.tall || 1), eave = 46 * big;
     const roofC = o.roofCol || '#7a6438', wallC = o.wallCol || '#5a4226';
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
     contactShadow(ctx, 0, 6, wallW * 0.95, 0.55);
@@ -27,7 +27,7 @@ function roundHouse(ctx, x, y, s, o = {}) {
     // roof: tall cone of thatch in overlapping tiers; ragged eave
     const tiers = 4;
     for (let k = 0; k < tiers; k++) {
-        const u0 = k / tiers, u1 = (k + 1) / tiers, yb = lerp(-wallH + 30, -wallH - roofH, u0), yt = lerp(-wallH + 30, -wallH - roofH, u1), wb = lerp(wallW / 2 + eave, 10, u0), wt = lerp(wallW / 2 + eave, 10, u1);
+        const u0 = k / tiers, u1 = (k + 1) / tiers, yb = lerp(-wallH + 30, -wallH - roofH, u0), yt = lerp(-wallH + 30, -wallH - roofH, u1), wb = (wallW / 2 + eave) * Math.pow(1 - u0, 0.78) + 8 * u0, wt = (wallW / 2 + eave) * Math.pow(1 - u1, 0.78) + 8 * u1;
         const tier = () => { ctx.beginPath(); ctx.moveTo(-wb, yb); for (let i = 0; i <= 18; i++) { const v = i / 18; ctx.lineTo(lerp(-wb, wb, v), yb + Math.sin(v * Math.PI) * 18 * (1 - u0) + (i % 2) * 8 + r() * 4); } ctx.lineTo(wt, yt); ctx.lineTo(-wt, yt); ctx.closePath(); };
         tier(); ctx.fillStyle = lg(ctx, -wb, 0, wb, 0, [[0, shade(roofC, 0.6 + dk * 0.3)], [0.38 + lx * 0.3, shade(roofC, dk * 0.4 - 0.05 * k)], [0.75, shade(roofC, 0.3 + dk * 0.3)], [1, shade(roofC, 0.7 + dk * 0.2)]]); ctx.fill();
         ctx.save(); tier(); ctx.clip(); ctx.lineCap = 'round';
@@ -143,12 +143,20 @@ function path2(ctx, pts, w0, w1, c = '#6a4a30', c2 = '#4a3220') {
     for (let i = n - 1; i >= 0; i--) { const w = lerp(w0, w1, i / (n - 1)); ctx.lineTo(pts[i][0] + w, pts[i][1]); }
     ctx.closePath(); ctx.fillStyle = vgr(ctx, pts[n - 1][1], pts[0][1], [[0, c2], [1, c]]); ctx.fill();
 }
-// ground plane with soil, grass patches and stones
+// ground plane: packed earth with grass patches, worn mottling, stones; o.grass (0..1) how green it is
 function groundPlane(ctx, y, c0, c1, o = {}) {
-    ctx.fillStyle = vgr(ctx, y, y + (o.depth ?? 900), [[0, c0], [1, c1]]); ctx.fillRect(-3000, y, 9000, 4000);
-    const r = rngFrom(o.seed || 3);
-    for (let i = 0; i < (o.n ?? 160); i++) { const px = -600 + r() * 2300, py = y + Math.pow(r(), 1.5) * (o.depth ?? 900), s = 1.5 + (py - y) / 70 * r();
-        ctx.fillStyle = r() < 0.5 ? 'rgba(0,0,0,0.22)' : 'rgba(220,180,120,0.07)'; ellipse(ctx, px, py, s * 2.4, s * 0.8); ctx.fill(); }
+    const D = o.depth ?? 900;
+    ctx.fillStyle = vgr(ctx, y, y + D, [[0, c0], [1, c1]]); ctx.fillRect(-3000, y, 9000, 4000);
+    const r = rngFrom(o.seed || 3), g = o.grass ?? 0.6, gc = o.grassC || ['#4a5a28', '#5e6e30', '#3a4a20', '#6e7a38'];
+    // large soft patches (grass / bare / damp)
+    for (let i = 0; i < 70; i++) { const u = Math.pow(r(), 1.3), py = y + u * D, px = -800 + r() * 2700, w = (60 + r() * 220) * (0.3 + u * 1.6), hh = w * (0.12 + u * 0.12);
+        const k = r(); ctx.fillStyle = k < g ? col(gc[i % gc.length], 0.35 + r() * 0.3) : k < g + 0.2 ? 'rgba(0,0,0,0.12)' : 'rgba(200,160,110,0.08)'; ellipse(ctx, px, py, w, hh); ctx.fill(); }
+    // short grass strokes on the green patches, larger toward camera
+    ctx.lineCap = 'round';
+    for (let i = 0; i < (o.blades ?? 900) * g; i++) { const u = Math.pow(r(), 1.1), py = y + u * D, px = -400 + r() * 1900, l = 3 + u * 26 * (0.6 + r() * 0.8);
+        ctx.strokeStyle = col(gc[i % gc.length], 0.5 + r() * 0.4); ctx.lineWidth = 1 + u * 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + (r() - 0.5) * l * 0.6, py - l); ctx.stroke(); }
+    for (let i = 0; i < (o.n ?? 160); i++) { const px = -600 + r() * 2300, py = y + Math.pow(r(), 1.5) * D, s = 1.5 + (py - y) / 70 * r();
+        ctx.fillStyle = r() < 0.5 ? 'rgba(0,0,0,0.22)' : 'rgba(220,180,120,0.08)'; ellipse(ctx, px, py, s * 2.4, s * 0.8); ctx.fill(); }
 }
 // ground detail: grass tufts, small plants, leaf litter and stones, denser and larger toward the camera
 function groundDetail(ctx, x0, x1, y0, y1, seed, pal, t, o = {}) {
