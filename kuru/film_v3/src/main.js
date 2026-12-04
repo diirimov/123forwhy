@@ -27,11 +27,11 @@ window.renderFrame = function (t) {
     post(octx, t, Object.assign({ grade: 'rgba(60,40,30,0.14)', grain: 0.06, vig: 0.85 }, sh.post || {}));
     if (sh.after) sh.after(octx, t - sh.a, t);
     // cut flash (shots marked flash), on the cut frame only
-    if (sh.flash && t - sh.a < 0.1) flash(octx, (1 - (t - sh.a) / 0.1) * sh.flash, sh.flashCol || '255,236,210');
+    if (sh.flash && t - sh.a < 0.1) flash(octx, (1 - (t - sh.a) / 0.1) * sh.flash * 0.5, sh.flashCol || '255,236,210');
     // global fade-in from black and fade-out at the end
     if (t < 0.12) flash(octx, 1 - t / 0.12, '0,0,0');
     if (t > 66.6) flash(octx, easeIn(span(t, 66.6, 67.5), 2), '0,0,0');
-    bigTitle(octx, t, 6.857, 8.45, {});
+    bigTitle(octx, t, 6.857, 8.45, { stagger: 0.2143, hitK: 0.4, flash: false, y: 700, dy: tt => -160 * easeInOut(span(tt, 6.857, 8.571), 2) });
     bigTitle(octx, t, 65.143, 67.0, { kuru: true, y: 700 });
     for (const c of CAPS) drawCaption(octx, t, c);
 };

@@ -42,63 +42,105 @@ function notebook(ctx, x, y, s, rot, t, o = {}) {
         if (q > 0.95) { ctx.fillStyle = 'rgba(25,25,70,0.9)'; ellipse(ctx, 200, 150, 9, 9); ctx.fill(); } ctx.restore(); }
     ctx.restore();
 }
-// ---------------------------------------------------------------- 34.286 – 36.0: night falls on the hamlet; a field lamp in a tent
+// small animated props of the investigation
+function moth(ctx, x, y, t, seed = 1, R = 90) {   // circles a lamp, wings beating
+    const a = t * 3.1 + seed, px = x + Math.cos(a) * R + fbm(t * 4, seed) * 30, py = y + Math.sin(a * 1.3) * R * 0.6 + fbm(t * 3.7, seed + 3) * 20, f = Math.abs(Math.sin(t * 38 + seed));
+    ctx.save(); ctx.translate(px, py); ctx.rotate(a + Math.PI / 2); ctx.fillStyle = 'rgba(230,210,170,0.85)';
+    for (const sd of [-1, 1]) { ctx.save(); ctx.scale(sd * (0.3 + 0.7 * f), 1); ctx.beginPath(); ctx.ellipse(9, 0, 10, 6, 0.4, 0, TAU); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle = '#4a3a2a'; ellipse(ctx, 0, 0, 2.5, 8); ctx.fill(); ctx.restore();
+}
+function pen(ctx, x, y, rot, s = 1) {   // a fountain pen, tip at (x, y)
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+    ctx.fillStyle = '#c0a060'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-7, -30); ctx.lineTo(7, -30); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = lg(ctx, -12, 0, 12, 0, [[0, '#050505'], [0.4, '#3a3a40'], [1, '#050505']]); ctx.beginPath(); ctx.roundRect(-11, -230, 22, 200, 8); ctx.fill();
+    ctx.fillStyle = '#c0a060'; ctx.fillRect(-11, -120, 22, 6); ctx.restore();
+}
+// ---------------------------------------------------------------- 34.286 – 36.0: 1957 — a patrol arrives at night: lanterns swinging along
+// the ridge path toward the hamlet; the carriers' steps fall on the percussion; the camera drifts down to meet them
 shot(34.286, 36.0, (ctx, tl, t, d) => {
-    const u = easeInOut(span(tl, 0, d), 2), cam = { x: 40, y: lerp(-160, 40, u), z: lerp(1.0, 1.12, u), r: 0 }, Lt = LIGHTS.night;
-    villageSet(ctx, t, cam, { tod: 'night', mist: 1.3, smoke: 0.35, fires: [[300, 1600, 0.5]], mid: (c) => {
-        // the patrol post tent: canvas lit from inside by a hurricane lamp, a figure's silhouette writing
-        c.save(); c.translate(760, 1600); c.fillStyle = lg(c, -170, 0, 170, 0, [[0, '#3a2c1c'], [0.5, '#c89a5a'], [1, '#3a2c1c']]); c.beginPath(); c.moveTo(-180, 0); c.lineTo(0, -240); c.lineTo(180, 0); c.closePath(); c.fill();
-        glow(c, 0, -80, 380, '#ffb050', 0.4 * flick(t, 6), 'lighter'); c.fillStyle = 'rgba(30,20,10,0.65)'; ellipse(c, 30, -80, 26, 32); c.fill(); c.fillRect(10, -50, 50, 60); c.restore();
-        figure(c, 380, 1640, 0.5, Object.assign({ seed: 3 }, PERS.m1), idlePose(t, { dir: 1, over: { sit: 1, hy: -30, turn: 0.5 } }), LIGHTS.fire, t);
-        figure(c, 220, 1640, 0.46, Object.assign({ seed: 6 }, PERS.e1), idlePose(t, { dir: 1, over: { sit: 1, hy: -30, turn: 0.6 } }), LIGHTS.fireR, t);
+    const u = easeInOut(span(tl, 0, d), 2), cam = { x: lerp(-20, 40, u), y: lerp(-80, 120, u), z: lerp(1.05, 1.2, u), r: 0 };
+    villageSet(ctx, t, cam, { tod: 'night', mist: 1.3, smoke: 0.35, fires: [[820, 1600, 0.5]], near: (c) => {
+        // the patrol: a guide with a lantern, the doctor, two carriers with boxes on poles — walking right to left
+        const walkers = [[PERS.m1, 13, 0.62, 'lamp'], [PERS.r1, 7, 0.64, null], [PERS.m1, 14, 0.6, 'box'], [PERS.b1, 15, 0.55, 'box']];
+        walkers.forEach(([P, sd, sc, prop], i) => {
+            const tt = t + i * 0.37, x = 760 - (t - 34.286) * 170 + i * 170, y = 1800 - i * 10;
+            contactShadow(c, x, y + 4, 110 * sc * 1.6, 0.4);
+            figure(c, x, y, sc * 1.25, Object.assign({ seed: sd }, P), walkPose(tt, { dir: -1, cad: 0.9, turn: 0.35, ex: { lookX: 0.2, browIn: 0.3 },
+                over: prop === 'lamp' ? { handN: [120, 40], hold: (cc, hN) => hurricaneLamp(cc, hN[0], hN[1] + 220 + Math.sin(tt * 5.6) * 6, 0.7, t, 1) } : prop === 'box' ? { handN: [60, -170], handF: [20, -170], hold: (cc, hN) => { cc.fillStyle = '#5a4026'; cc.fillRect(hN[0] - 90, hN[1] - 150, 180, 110); cc.strokeStyle = '#2a1a0c'; cc.lineWidth = 5; cc.strokeRect(hN[0] - 90, hN[1] - 150, 180, 110); } } : {} }), i === 0 ? LIGHTS.fire : LIGHTS.night, t);
+        });
     } });
     stamp(ctx, t, 34.45, 35.95, 'Okapa, Eastern Highlands · 1957', { y: 250, size: 44 });
 }, { post: { grade: 'rgba(20,30,70,0.24)' } });
-// 36.0 – 37.714: the interview by the fire. The researcher writes, an elder explains; behind them a sick girl lies by
-// her mother — on the far-away giggle (36.97) she laughs, and everyone turns
+// 36.0 – 37.714: the interview by the fire, over the researcher's shoulder: the elder explains with his hands (gestures land on
+// the percussion), the doctor's pen moves; behind them a sick girl by her mother — on the far giggle (36.97) she laughs, all turn
 shot(36.0, 37.714, (ctx, tl, t, d) => {
-    const u = easeInOut(span(tl, 0, d), 2), cam = { x: lerp(-20, 40, u), y: 200, z: lerp(1.38, 1.46, u), r: 0 }, g = pulses([36.972], t, 0.4), look = easeInOut(span(t, 37.05, 37.35), 2);
-    hutInterior(ctx, t, cam, { fx: 540, fy: 1700, fs: 1.0 });
-    L(ctx, cam, 0.85, () => {   // the girl and her mother at the back, wrapped against the cold
-        figure(ctx, 760, 1560, 0.62, Object.assign({ seed: 5 }, PERS.w2), idlePose(t, { dir: -1, over: { sit: 1, hy: -20, turn: 0.4, handN: [-120, 60], ex: { browIn: 0.9, tear: 0.4, lookX: -0.4 } } }), LIGHTS.fire, t);
-        figure(ctx, 900, 1580, 0.5, SUFF.g, idlePose(t, { dir: -1, over: { kneel: 1, lean: 0.25, tremor: 0.8, turn: 0.2, ex: Object.assign(laughEx(t, 'lf', { fear: 1, tear: 1, gain: 1.4 }), { jaw: 0.4 * g }) } }), LIGHTS.fire, t);
+    const u = easeInOut(span(tl, 0, d), 2), cam = { x: lerp(40, 90, u), y: 230, z: lerp(1.6, 1.72, u), r: 0 }, g = pulses([36.972], t, 0.4), look = easeInOut(span(t, 37.05, 37.35), 2);
+    const gest = evPulse('perc', t, 0.25);
+    hutInterior(ctx, t, cam, { fx: 520, fy: 1720, fs: 1.0 });
+    L(ctx, cam, 0.85, () => {
+        figure(ctx, 790, 1500, 0.6, Object.assign({ seed: 5 }, PERS.w2), idlePose(t, { dir: -1, over: { sit: 1, hy: -20, turn: 0.4, handN: [-120, 60], ex: { browIn: 0.9, tear: 0.4, lookX: -0.4 } } }), LIGHTS.fire, t);
+        figure(ctx, 900, 1540, 0.5, SUFF.g, idlePose(t, { dir: -1, over: { kneel: 1, lean: 0.25, tremor: 0.8, turn: 0.2, ex: Object.assign(laughEx(t, 'lf', { fear: 1, tear: 1, gain: 1.4 }), { jaw: 0.4 * g }) } }), LIGHTS.fire, t);
     });
     L(ctx, cam, 1, () => {
-        figure(ctx, 300, 1800, 0.9, Object.assign({ seed: 7 }, PERS.r1), idlePose(t, { dir: 1, over: { sit: 1, hy: -40, lean: 0.15, turn: lerp(0.45, 0.2, look), handN: [170, 120], handF: [140, 140],
-            hold: (c, hN) => { c.save(); c.translate(hN[0] - 30, hN[1] - 10); c.rotate(0.3); c.fillStyle = '#e8dcbc'; c.fillRect(-60, -40, 120, 80); scribbles(c, -54, -26, 100, 4, 3, 'rgba(30,30,70,0.7)', 16); c.restore(); },
-            ex: { lookY: lerp(0.5, 0, look), lookX: lerp(0.2, 0.6, look), browIn: 0.3 + 0.4 * look } } }), LIGHTS.fireR, t);
-        figure(ctx, 790, 1820, 0.92, Object.assign({ seed: 3 }, PERS.m1), idlePose(t, { dir: -1, over: { sit: 1, hy: -40, turn: lerp(0.4, 0.1, look), handN: [-60 + 30 * Math.sin(t * 3) * (1 - look), -40], handF: [-40, 80], ex: { jaw: 0.15 * Math.abs(Math.sin(t * 7)) * (1 - look), browIn: 0.5 + 0.4 * look, lookX: lerp(-0.5, 0.4, look) } } }), LIGHTS.fire, t);
+        figure(ctx, 470, 1780, 0.9, Object.assign({ seed: 3 }, PERS.m1), idlePose(t, { dir: -1, over: { sit: 1, hy: -40, turn: lerp(0.45, 0.15, look), handN: [-90 - 60 * gest * (1 - look), -60 - 90 * gest * (1 - look)], handF: [-40, 60 - 40 * gest],
+            ex: { jaw: 0.15 * Math.abs(Math.sin(t * 7)) * (1 - look), browIn: 0.4 + 0.5 * look, browUp: 0.3 * gest, lookX: lerp(-0.5, 0.5, look), lookY: 0.1 } } }), LIGHTS.fire, t);
     });
+    // the researcher's notebook in the near foreground, out of focus: his hand writes as the elder talks, stops on the giggle
+    soft(ctx, 'intnb', 5, c => { c.save(); c.translate(250, 1720); c.rotate(-0.12); c.fillStyle = '#e8dcbc'; c.fillRect(-260, -150, 520, 330);
+        scribbles(c, -230, -110, 460, Math.floor(4 + 6 * u), 4, 'rgba(30,30,70,0.7)', 32); c.restore();
+        const wx = 260 + 120 * ((t * 1.3) % 1) * (1 - look), wy = 1730 + 30 * Math.sin(t * 9) * (1 - look);
+        pen(c, wx, wy, 0.5, 0.9); hand(c, wx + 85, wy - 105, 1.0, -2.3, -1, SKIN.r1, LIGHTS.fireR, { curl: 0.55, back: true, armLen: 260 }); }, 1);
     edgeDark(ctx, 0.45, 0.5);
 }, { post: { grade: 'rgba(90,40,20,0.22)' } });
-// 37.714 – 39.429: the field desk — the map of New Guinea, the cases marked one by one on the percussion; photographs
-// of the sick (mostly women and children); notes; the microscope
+// 37.714 – 39.429: the field desk. Cases are pinned to the map on the percussion; red threads run from each photograph to
+// the Fore country; the doctor's hand slides in a new photograph (38.4); a moth circles the lamp; the notes keep growing
 shot(37.714, 39.429, (ctx, tl, t, d) => {
     const u = easeInOut(span(tl, 0, d), 2), cam = { x: lerp(-60, 30, u), y: lerp(60, -20, u), z: lerp(1.05, 1.16, u), r: lerp(-0.03, 0.01, u) };
+    const pins = evsIn('perc', 37.7, 39.4).map(e => e.t ?? e);
     L(ctx, cam, 0.9, () => {
         desk(ctx, t, { lampX: 220, lampY: 300 });
-        const M = { x: 150, y: 520, k: 48, lon0: 141, lat0: -2 };
-        paper(ctx, 560, 820, 900, 640, -0.04, { seed: 4, draw: (c, w, h) => { c.save(); c.translate(-w / 2, -h / 2); const marks = (i) => { const tm = 37.8 + i * 0.055; return easeOut(clamp((t - tm) / 0.1)); }; ngMap(c, { x: 40, y: 60, k: 50, lon0: 141, lat0: -2 }, { marks, foreGlow: easeOut(span(t, 38.2, 38.8)) }); c.restore(); } });
-        // photographs of patients (women and children), pinned
-        const ph = (x, y, rot, P, ex, cap, pin) => photo(ctx, x, y, 250, 300, rot, (c, w, h) => { c.fillStyle = '#6a6a60'; c.fillRect(0, 0, w, h); face(c, w / 2, h * 0.46, 0.36, P, ex, LIGHTS.sun, t, {}); }, { caption: cap, pin });
-        ph(220, 1290, -0.12, SUFF.g, { browIn: 0.8, smile: 0.3, wide: 0.3, lookX: 0.1 }, 'girl, 9', true);
-        ph(520, 1340, 0.06, OPEN.P, { browIn: 0.9, smile: 0.4, tear: 0.4 }, 'woman, 30', true);
-        ph(820, 1270, 0.1, Object.assign({ seed: 5 }, PERS.w2), { browIn: 0.8, smile: 0.25, lookX: -0.2 }, 'woman, 24', true);
+        const M = { x: 40, y: 60, k: 50, lon0: 141, lat0: -2 };
+        let fore = [0, 0];
+        paper(ctx, 560, 820, 900, 640, -0.04, { seed: 4, draw: (c, w, h) => { c.save(); c.translate(-w / 2, -h / 2); const marks = (i) => { const tm = pins[i % Math.max(1, pins.length)] ?? 37.8 + i * 0.055; return easeOut(clamp((t - tm) / 0.1)); }; ngMap(c, M, { marks, foreGlow: easeOut(span(t, 38.2, 38.8)) }); c.restore(); } });
+        // pins: one per percussion accent, dropping in with a small bounce, clustered on the Fore region
+        const r = rngFrom(12);
+        pins.forEach((tp, i) => { const k = clamp((t - tp) / 0.12); const px = 600 + (r() - 0.5) * 150, py = 800 + (r() - 0.5) * 100; if (k <= 0) return; const drop = (1 - easeOut(k, 3)) * -60;
+            ctx.fillStyle = 'rgba(0,0,0,0.35)'; ellipse(ctx, px + 4, py + 6, 8, 4); ctx.fill(); ctx.strokeStyle = '#888'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px, py + drop); ctx.lineTo(px, py - 30 + drop); ctx.stroke();
+            ctx.fillStyle = '#c0201a'; ellipse(ctx, px, py - 32 + drop, 10, 10); ctx.fill(); ctx.fillStyle = 'rgba(255,200,200,0.7)'; ellipse(ctx, px - 3, py - 35 + drop, 3, 3); ctx.fill(); });
+        // photographs of patients (women and children), pinned; the third slides in under the doctor's hand
+        const ph = (x, y, rot, P, ex, cap) => photo(ctx, x, y, 250, 300, rot, (c, w, h) => { c.fillStyle = '#6a6a60'; c.fillRect(0, 0, w, h); face(c, w / 2, h * 0.46, 0.36, P, ex, LIGHTS.sun, t, {}); }, { caption: cap, pin: true });
+        const slide = easeOut(span(t, 38.35, 38.75), 3), p3x = lerp(1250, 820, slide);
+        ph(220, 1290, -0.12, SUFF.g, { browIn: 0.8, smile: 0.3, wide: 0.3, lookX: 0.1 }, 'girl, 9');
+        ph(520, 1340, 0.06, OPEN.P, { browIn: 0.9, smile: 0.4, tear: 0.4 }, 'woman, 30');
+        ph(p3x, 1270, 0.1, Object.assign({ seed: 5 }, PERS.w2), { browIn: 0.8, smile: 0.25, lookX: -0.2 }, 'woman, 24');
+        if (slide < 1) hand(ctx, p3x + 60, 1330, 1.2, -1.9, -1, SKIN.r1, LIGHTS.lamp, { curl: 0.3, back: true, armLen: 700 });
+        else hand(ctx, lerp(880, 1300, easeIn(span(t, 38.75, 39.1), 2)), 1330, 1.2, -1.9, -1, SKIN.r1, LIGHTS.lamp, { curl: 0.3, back: true, armLen: 700 });
+        // red threads from each photograph to the Fore country
+        [[220, 1160, 38.0], [520, 1210, 38.25], [p3x, 1140, 38.8]].forEach(([x, y, t0]) => { const k = easeOut(span(t, t0, t0 + 0.3), 2); if (k <= 0) return; ctx.strokeStyle = 'rgba(180,20,20,0.85)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(lerp(x, 600, k), lerp(y, 790, k)); ctx.stroke(); });
         notebook(ctx, 560, 1760, 0.8, 0.04, t, { lines: 10 + Math.floor(u * 6) });
         microscope(ctx, 930, 1680, 0.9);
         hurricaneLamp(ctx, 140, 640, 0.9, t);
+        moth(ctx, 140, 520, t, 2, 70);
     });
 }, { post: { grade: 'rgba(90,50,20,0.2)' } });
-// 39.429 – 40.5: the notebook — under the case notes, a question mark is written on the first tired 'haa'
+// 39.429 – 40.5: the notebook — under the case notes, the pen writes a question mark on the first tired 'haa'
 shot(39.429, 40.5, (ctx, tl, t, d) => {
-    const u = easeInOut(span(tl, 0, d), 2), nud = pulses([39.643, 40.071], t, 0.25), cam = { x: 40, y: 380 + 30 * u, z: lerp(1.7, 1.95, u) * (1 + 0.015 * nud), r: -0.02 };
-    L(ctx, cam, 1, () => { desk(ctx, t, { lampX: 120, lampY: 700 }); notebook(ctx, 560, 1000, 1.05, -0.03, t, { lines: 13, q: easeInOut(span(t, 39.64, 40.2), 2), head: 'Cause? — Okapa, 1957' }); hurricaneLamp(ctx, 60, 760, 1.0, t, 0.9 + 0.2 * nud); });
+    const u = easeInOut(span(tl, 0, d), 2), nud = pulses([39.643, 40.071], t, 0.25), cam = { x: 120, y: lerp(40, 70, u), z: lerp(1.6, 1.85, u) * (1 + 0.015 * nud), r: -0.02 };
+    const q = easeInOut(span(t, 39.64, 40.2), 2);
+    L(ctx, cam, 1, () => { desk(ctx, t, { lampX: 120, lampY: 700 }); const nx = 560, ny = 1000, ns = 1.05; notebook(ctx, nx, ny, ns, -0.03, t, { lines: 13, q, head: 'Cause? — Okapa, 1957' });
+        // the pen tip follows the question mark's stroke
+        const N = 40 * q, uu = N / 40, aa = -Math.PI * 0.9 + uu * Math.PI * 1.6, px = 200 + (uu < 0.62 ? Math.cos(aa) * 70 : 0), py = (uu < 0.62 ? -40 + Math.sin(aa) * 70 : -40 + 70 + (uu - 0.62) * 160);
+        const tipX = nx + px * ns, tipY = ny + py * ns + (q >= 1 ? -40 * easeOut(span(t, 40.2, 40.4)) : 0);
+        pen(ctx, tipX, tipY, 0.55, 1.5); hand(ctx, tipX + 150, tipY - 190, 1.3, -2.3, -1, SKIN.r1, LIGHTS.lamp, { curl: 0.55, back: true, armLen: 700 });
+        hurricaneLamp(ctx, 60, 760, 1.0, t, 0.9 + 0.2 * nud); moth(ctx, 60, 640, t, 5, 80); });
 }, { post: { grade: 'rgba(90,50,20,0.22)' } });
-// 40.5 – 41.143: the researcher by the lamp; on each distant 'haa' he lifts his eyes toward the dark doorway
+// 40.5 – 41.143: the researcher, low and three-quarter past the lamp; on each distant 'haa' he lifts his eyes toward the doorway
 shot(40.5, 41.143, (ctx, tl, t) => {
     const P = Object.assign({ seed: 7 }, PERS.r1), h = pulses([40.5, 40.929], t, 0.3);
-    const ex = { lookX: -0.4 * h, lookY: 0.4 * (1 - h), browIn: 0.5 + 0.3 * h, browUp: 0.3 * h, press: 0.3, frown: 0.2 };
-    cuFace(ctx, t, P, ex, LIGHTS.lamp, { s: 1.9, x: 600, y: 860, key: 'res', bgo: { tod: 'night', blur: 14, house: false, fire: true, fireX: 160 } });
+    const ex = { lookX: -0.6 * h - 0.2, lookY: 0.4 * (1 - h), browIn: 0.5 + 0.3 * h, browUp: 0.3 * h, press: 0.3, frown: 0.2, yaw: -0.38, pitch: -0.18 + 0.1 * (1 - h) };
+    cuFace(ctx, t, P, ex, LIGHTS.lamp, { s: 1.9, x: 640, y: 820, key: 'res', bgo: { tod: 'night', blur: 14, house: false, fire: true, fireX: 160 } });
+    soft(ctx, 'reslamp', 8, x => hurricaneLamp(x, 150, 1950, 2.2, t, 1));
+    moth(ctx, 200, 1300, t, 7, 120);
     edgeDark(ctx, 0.45, 0.5);
 }, { post: { grade: 'rgba(90,50,20,0.22)' } });
 // ---------------------------------------------------------------- the funeral (41.143 – 48.0)
@@ -136,8 +178,8 @@ shot(41.143, 42.399, (ctx, tl, t, d) => {
 // 42.399 – 42.857: a mourner's face — on the gig answer, an involuntary spasm of laughter breaks into her grief
 shot(42.399, 42.857, (ctx, tl, t) => {
     const P = Object.assign({ seed: 22 }, PERS.w1), sp = sylls('lf', 42.3, 42.9);
-    const e = suppressedEx(t, sp.map(x => x.t ?? x), { fear: 1, tear: 1, stream: 1 }); e.lookY = 0.3;
-    cuFace(ctx, t, P, e, LIGHTS.dusk, { s: 2.1, y: 880, tremor: 0.8, key: 'mourn', bgo: { tod: 'dusk', blur: 14, houseX: 860, sunX: 200 } });
+    const e = suppressedEx(t, sp.map(x => x.t ?? x), { fear: 1, tear: 1, stream: 1 }); e.lookY = 0.3; e.yaw = (e.yaw || 0) + 0.36; e.pitch = (e.pitch || 0) + 0.22; e.roll = 0.05;
+    cuFace(ctx, t, P, e, LIGHTS.dusk, { s: 2.25, x: 450, y: 900, tremor: 0.8, key: 'mourn', bgo: { tod: 'dusk', blur: 14, houseX: 860, sunX: 200 } });
     edgeDark(ctx, 0.35, 0.45);
 }, { post: { grade: 'rgba(90,50,40,0.22)' } });
 // 42.857 – 44.143: "A final act of respect." — hands resting on the wrapped body, an old hand laying cordyline leaves
@@ -197,9 +239,11 @@ shot(46.929, 48.0, (ctx, tl, t) => {
     const who = ['w', 'g', 'e', 'w', 'g', 'e'][i], tc = t - FALL[i], bg = who === 'e' ? { tod: 'night', blur: 14, house: false, fire: true, fireX: 200 } : { tod: 'dusk', blur: 14, houseX: 860, sunX: 200 };
     const fall = span(t, 46.93, 48.0);   // the frame tilts and the colour drains toward red as it falls
     ctx.save(); ctx.translate(540, 960); ctx.rotate((i % 2 ? 1 : -1) * 0.04 * fall); ctx.translate(-540, -960);
-    cuFace(ctx, t, SUFF[who], sufEx(t, 1.1, { yaw: i % 2 ? 0.14 : -0.12 }), who === 'e' ? LIGHTS.fire : LIGHTS.dusk, { s: (2.0 + 0.1 * i) * (1 + 0.06 * Math.exp(-tc / 0.08)), x: 540 + (i % 2 ? 40 : -40), y: 880, voice: 'lf', tremor: 1.3, key: 'f' + who, bgo: bg });
+    const F = [[2.3, -0.34, -0.2, 640, 900], [1.7, 0.3, 0.25, 430, 860], [2.6, -0.42, 0.1, 620, 940], [1.9, 0.38, -0.25, 420, 900], [2.45, -0.2, 0.32, 600, 880], [1.6, 0.44, 0, 470, 880]][i];
+    const ex = sufEx(t, 1.1, { yaw: F[1] }); ex.pitch = (ex.pitch || 0) + F[2];
+    cuFace(ctx, t, SUFF[who], ex, who === 'e' ? LIGHTS.fire : LIGHTS.dusk, { s: F[0] * (1 + 0.04 * Math.exp(-tc / 0.08)), x: F[3], y: F[4], voice: 'lf', tremor: 1.3, key: 'f' + who, bgo: bg });
     ctx.restore();
     grade(ctx, '#ff2a1a', 0.12 + 0.25 * fall, 'soft-light');
     edgeDark(ctx, 0.35, 0.45);
-    if (tc < 0.04) flash(ctx, (1 - tc / 0.04) * 0.22, '255,230,220');
+    if (tc < 0.04) flash(ctx, (1 - tc / 0.04) * 0.08, '255,230,220');
 }, { post: { grade: 'rgba(90,30,40,0.2)' } });

@@ -61,7 +61,7 @@ function villageSet(ctx, t, cam, o = {}) {
     });
     // air
     if (o.mistLow !== 0) groundMist(ctx, t, 1560 - (cam.y || 0) * 0.3, { a: (night ? 0.08 : 0.2) * (o.mistLow ?? 1), c: night ? '120,140,170' : '240,236,224' });
-    if (!night) { shafts(ctx, t, { x: (o.sunX ?? 820) - 80, y: -200, ang: (o.sunX ?? 820) > 540 ? -0.33 : 0.33, n: 7, a: (dusk ? 0.16 : 0.2) * (1 + 0.6 * Es('fl', t, 0.3)), w: 80, c: T.sun }); spores(ctx, t, { n: 50, a: 0.5 });
+    if (!night) { shafts(ctx, t, { x: (o.sunX ?? 820) - 80, y: -200, ang: (o.sunX ?? 820) > 540 ? -0.33 : 0.33, n: 6, a: (dusk ? 0.1 : 0.12) * (1 + 0.6 * Es('fl', t, 0.3)), w: 90, c: T.sun }); spores(ctx, t, { n: 50, a: 0.5 });
         if (o.life !== false) { midges(ctx, t, (o.sunX ?? 820) - 200, 900, { n: 30 }); butterflies(ctx, t, { n: o.bflies ?? 2, region: [80, 700, 920, 700] }); if (!dusk) dragonfly(ctx, t, { s: 0.9 }); fallingLeaves(ctx, t, { n: 4 }); } }
     else { fireflies(ctx, t, { n: 50, region: [0, 900, W, 900] }); }
     if (o.rain) rain(ctx, t, o.rain);

@@ -24,27 +24,30 @@ shot(20.571, 21.857, (ctx, tl, t, d) => {
 // punch-in close-ups on the giggle answers (one per sufferer); start = the answer's first syllable
 function answerCU(ctx, tl, t, who, o = {}) {
     const P = SUFF[who], Lt = o.Lt || LIGHTS.sun, punch = Math.exp(-tl / 0.12);
-    cuFace(ctx, t, P, sufEx(t, 1.05, { yaw: o.yaw || 0 }), Lt, { s: (o.s ?? 2.3) * (1 + 0.07 * punch + 0.04 * tl), x: o.x ?? 540, y: o.y ?? 880, voice: 'lf', tremor: 1.1, key: 'ans' + who, bgo: o.bgo || { tod: 'day', blur: 14, houseX: 860 },
+    const ex = sufEx(t, 1.05, { yaw: o.yaw || 0, side: o.side ?? 1 }); ex.pitch += o.pitch || 0; ex.roll = (ex.roll || 0) + (o.roll || 0);
+    cuFace(ctx, t, P, ex, Lt, { s: (o.s ?? 2.3) * (1 + 0.07 * punch + 0.04 * tl), x: o.x ?? 540, y: o.y ?? 880, voice: 'lf', tremor: 1.1, key: 'ans' + who, bgo: o.bgo || { tod: 'day', blur: 14, houseX: 860 },
         hands: o.hands ? (c, cx, cy, s) => mouthHands(c, cx, cy, s, t, P.skin, Lt, o.hands, { tremor: 1.4 }) : null });
+    if (o.fg) o.fg(ctx);
     edgeDark(ctx, 0.3, 0.42);
 }
-shot(21.857, 22.25, (ctx, tl, t) => answerCU(ctx, tl, t, 'w', { hands: 0.5 }), { flash: 0.25 });
+shot(21.857, 22.25, (ctx, tl, t) => answerCU(ctx, tl, t, 'w', { hands: 0.5, yaw: -0.35, pitch: -0.3, x: 640, y: 980, s: 2.4, roll: -0.05, side: -1 }), { flash: 0.12 });
 // 22.25 – 23.571: flowing through the banana leaves to find the girl, held by her mother, laughing and frightened
 shot(22.25, 23.571, (ctx, tl, t, d) => {
-    const Lt = LIGHTS.sun, u = easeInOut(span(tl, 0, d), 2);
-    const cam = { x: lerp(-120, 20, u), y: 250, z: lerp(2.7, 2.5, u), r: lerp(0.03, 0, u) };
-    villageSet(ctx, t, cam, { tod: 'day', sunX: 300, sunY: 460, dof: 4, noFg: true, mid: (c) => {
-        contactShadow(c, 560, 1664, 200, 0.45);
-        figure(c, 470, 1660, 0.66, Object.assign({ seed: 5 }, PERS.w2), idlePose(t, { dir: 1, over: { kneel: 1, turn: 0.4, handN: [190, -60], handF: [170, 40], ex: { browIn: 1, browUp: 0.6, tear: 0.6, stream: 0.4, lookX: 0.5, lookY: 0.2, press: 0.4 } } }), LIGHTS.sunL, t);
-        figure(c, 640, 1650, 0.62, SUFF.g, idlePose(t, { dir: -1, over: { lean: 0.18 + 0.1 * Es('lf', t, 0.15), tremor: 1.2, turn: 0.15, handN: [60, -40], handF: [-40, 80], ex: sufEx(t) } }), LIGHTS.sunL, t);
+    const Lt = LIGHTS.sunL, u = easeInOut(span(tl, 0, d), 2);
+    const cam = { x: lerp(-60, 40, u), y: 330, z: lerp(1.85, 1.75, u), r: lerp(0.03, 0, u) };
+    villageSet(ctx, t, cam, { tod: 'day', sunX: 300, sunY: 460, dof: 4, noFg: true, near: (c) => {
+        const y = 1800; contactShadow(c, 560, y + 4, 220, 0.45);
+        figure(c, 450, y, 0.8, Object.assign({ seed: 5 }, PERS.w2), idlePose(t, { dir: 1, over: { kneel: 1, turn: 0.45, lean: 0.15, handN: [210, -110], handF: [190, 10], ex: { browIn: 1, browUp: 0.6, tear: 0.6, stream: 0.4, lookX: 0.5, lookY: -0.1, press: 0.4 } } }), Lt, t);
+        figure(c, 650, y + 6, 0.76, SUFF.g, idlePose(t, { dir: -1, over: { lean: 0.18, tremor: 1.2, turn: 0.2, handN: [60, -40], handF: [-40, 80], ex: sufEx(t, 1, { side: -1 }) } }), Lt, t);
     } });
     // leaves sweep past the lens as we move
-    soft(ctx, 'sweep', 5, x => { const r = rngFrom(31); for (let i = 0; i < 4; i++) { const px = lerp(900, -300, u) + i * 360 + r() * 80; bananaLeaf3(x, px, 2100, -0.3 + r() * 0.6, 1400, 0.4, { leaf: '#0e2414', lite: '#1a3a1e', stem: '#08140a', rib: 'rgba(150,200,120,0.12)' }, r, t, i); } });
+    soft(ctx, 'sweep', 5, x => { const r = rngFrom(31); for (let i = 0; i < 3; i++) { const px = lerp(1000, -500, u) + i * 520 + r() * 80; bananaLeaf3(x, px, 2200, -0.3 + r() * 0.6, 1300, 0.4, { leaf: '#0e2414', lite: '#1a3a1e', stem: '#08140a', rib: 'rgba(150,200,120,0.12)' }, r, t, i); } });
 }, { post: { grade: 'rgba(80,50,30,0.12)' } });
-shot(23.571, 23.97, (ctx, tl, t) => answerCU(ctx, tl, t, 'g', { s: 2.5, bgo: { tod: 'day', blur: 14, houseX: 200, sunX: 200 }, Lt: LIGHTS.sunL }), { flash: 0.25 });
+shot(23.571, 23.97, (ctx, tl, t) => answerCU(ctx, tl, t, 'g', { s: 2.3, yaw: 0.33, pitch: 0.3, x: 440, y: 860, roll: 0.04, bgo: { tod: 'day', blur: 14, houseX: 200, sunX: 200 }, Lt: LIGHTS.sunL,
+    fg: c => soft(c, 'momhand', 6, x => hand(x, 900, 1250, 3.2, -0.9, -1, SKIN.g1, LIGHTS.sunL, { curl: 0.35, back: true, armLen: 600 })) }), { flash: 0.12 });
 // 23.97 – 25.286: the grandmother by the hearth inside the house; family around her; the camera drifts in
 shot(23.97, 25.286, (ctx, tl, t, d) => {
-    const u = easeInOut(span(tl, 0, d), 2), Lt = LIGHTS.fire, cam = { x: lerp(80, 20, u), y: 240, z: lerp(1.45, 1.6, u), r: 0 };
+    const u = easeInOut(span(tl, 0, d), 2), Lt = LIGHTS.fire, cam = { x: lerp(120, 60, u), y: 300, z: lerp(1.75, 1.95, u), r: 0 };
     hutInterior(ctx, t, cam, { fx: 330, fy: 1720, fs: 1.0 });
     L(ctx, cam, 1, () => {
         figure(ctx, 600, 1780, 0.95, SUFF.e, idlePose(t, { dir: -1, over: { sit: 1, hy: -40, lean: 0.15 + 0.12 * Es('lf', t, 0.15), tremor: 1.2, turn: 0.2, handN: [100, -10], handF: [40, 60], ex: sufEx(t, 0.9) } }), Lt, t);
@@ -53,7 +56,8 @@ shot(23.97, 25.286, (ctx, tl, t, d) => {
     L(ctx, cam, 1.25, () => figure(ctx, 120, 2050, 1.1, Object.assign({ seed: 8 }, PERS.b1), idlePose(t, { dir: 1, over: { sit: 1, turn: 0.6, ex: { browIn: 0.7, wide: 0.4, lookX: 0.6 } } }), Lt, t));
     edgeDark(ctx, 0.45, 0.5);
 }, { post: { grade: 'rgba(90,40,20,0.2)' } });
-shot(25.286, 25.68, (ctx, tl, t) => answerCU(ctx, tl, t, 'e', { s: 2.3, Lt: LIGHTS.fire, bgo: { tod: 'night', blur: 14, house: false, fire: true, fireX: 200 } }), { flash: 0.25 });
+shot(25.286, 25.68, (ctx, tl, t) => answerCU(ctx, tl, t, 'e', { s: 2.25, yaw: 0.45, pitch: -0.1, x: 600, y: 900, Lt: LIGHTS.fire, bgo: { tod: 'night', blur: 14, house: false, fire: true, fireX: 820 },
+    fg: c => { soft(c, 'efire', 8, x => firePit(x, 140, 1900, 2.2, t, 1, 2)); glow(c, 100, 1500, 700, '#ff7a2a', 0.25 * flick(t, 3), 'lighter'); } }), { flash: 0.12 });
 // 25.68 – 26.571: a rush through the forest (flute): leaves whip past the lens, light flickers through the canopy
 shot(25.68, 26.571, (ctx, tl, t, d) => {
     const u = span(tl, 0, d), cam = { x: lerp(-200, 300, easeInOut(u, 2)), y: 0, z: 1.3, r: 0.02 * Math.sin(t * 2) };
@@ -73,11 +77,14 @@ shot(26.571, 27.429, (ctx, tl, t) => {
     const Lt = who === 'e' ? LIGHTS.fire : LIGHTS.sun;
     const into = i === 7 ? easeIn(span(t, 27.329, 27.43), 2) : 0;   // the push into her eye
     ctx.save(); if (into > 0) { const ex = 540 - 64 * 2.4, ey = 880; ctx.translate(ex, ey); ctx.scale(1 + into * 6, 1 + into * 6); ctx.translate(-ex, -ey); }
-    cuFace(ctx, t, SUFF[who], sufEx(t, 1.1, { yaw: (i % 2 ? 0.12 : -0.1) }), Lt, { s: (2.2 + 0.05 * i) * (1 + 0.06 * Math.exp(-tc / 0.08)), x: 540 + (i % 2 ? 30 : -30), y: 880, voice: 'lf', tremor: 1.2, key: 'r2' + who, bgo: bg });
+    // framings: 0 angled CU, 1 ECU mouth, 2 profile-ish, 3 ECU eyes, 4 high angle, 5 low angle, 6 CU, 7 eye (push)
+    const F = [[2.3, -0.3, -0.2, 620, 900], [4.2, 0.1, 0, 540, 420], [2.4, 0.45, 0, 600, 900], [4.4, -0.1, 0.1, 560, 1150], [2.3, 0.25, 0.35, 460, 860], [2.4, -0.35, -0.35, 600, 1000], [2.3, 0.15, 0, 520, 880], [2.4, 0, 0, 540, 880]][i];
+    const ex = sufEx(t, 1.1, { yaw: F[1], side: i % 2 ? 1 : -1 }); ex.pitch += F[2];
+    cuFace(ctx, t, SUFF[who], ex, Lt, { s: F[0] * (1 + 0.06 * Math.exp(-tc / 0.08)), x: F[3], y: F[4], voice: 'lf', tremor: 1.2, key: 'r2' + who, bgo: bg });
     ctx.restore();
     if (into > 0) flash(ctx, into * 0.9, '10,20,40');
     edgeDark(ctx, 0.3, 0.42);
-    if (tc < 0.04) flash(ctx, (1 - tc / 0.04) * 0.2, '255,240,220');
+    if (tc < 0.04) flash(ctx, (1 - tc / 0.04) * 0.08, '255,240,220');
 }, { post: { grade: 'rgba(70,50,30,0.14)' } });
 // ---------------------------------------------------------------- the brain (27.429 – 34.286)
 // 27.429 – 28.714: x-ray: her profile turns translucent, the brain glows inside, her jaw still moving with the laugh

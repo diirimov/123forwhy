@@ -80,24 +80,27 @@ shot(6.03, 6.857, (ctx, tl, t) => {
     const Lt = LIGHTS.sun, P = OPEN.P;
     const ex = laughEx(t, 'lf', { fear: 1, tear: 1, stream: 1, gain: 1.25, sweat: 0.5 });
     const k = pulses(sylls('lf', 6.0, 6.86), t, 0.07);
-    cuFace(ctx, t, P, ex, Lt, { s: 2.45 * (1 + 0.03 * k + 0.05 * tl), y: 900, voice: 'lf', tremor: 0.9, key: 'open2', bgo: { blur: 14, houseX: 300 },
+    ex.yaw = -0.32 + ex.yaw; ex.pitch = (ex.pitch || 0) - 0.25;
+    cuFace(ctx, t, P, ex, Lt, { s: 2.5 * (1 + 0.03 * k + 0.06 * tl), x: 610, y: 960, voice: 'lf', tremor: 0.9, key: 'open2', bgo: { blur: 14, houseX: 220, sunX: 200 },
         hands: (c, cx, cy, s) => mouthHands(c, cx, cy, s, t, P.skin, Lt, 0.55 + 0.1 * Math.sin(t * 20) * k, { tremor: 1.6 }) });
     edgeDark(ctx, 0.3, 0.4);
 }, { post: { grade: 'rgba(70,40,30,0.16)' } });
-// ---------------------------------------------------------------- 6.857 – 8.57: title over the highlands (crane up over the canopy)
+// ---------------------------------------------------------------- 6.857 – 8.57: the title, on the move — we are back where the pull-back
+// left us, and the camera keeps climbing: up past the roofs, over the casuarinas, into the sky above the highlands
 shot(6.857, 8.571, (ctx, tl, t, d) => {
-    const u = easeOut(span(tl, 0, d), 2), cam = { x: 0, y: lerp(260, -80, u), z: lerp(1.18, 1.04, u) * (1 + 0.04 * Math.exp(-tl / 0.25)), r: 0 };
-    highlands(ctx, t, cam, { tod: 'morning', sunX: 760, sunY: 640, sunA: 0.7, mist: 1.3 });
-    const p = fpal('morning', 0.35), p0 = fpal('morning', 0.1);
-    L(ctx, cam, 0.7, () => { for (let i = 0; i < 9; i++) bigTree(ctx, -300 + i * 200, 1700 + (i % 3) * 40, 820 + (i % 3) * 120, 80 + i, p, t, { lx: 0.4, vines: false }); fogLayer(ctx, t, 1500, 320, '#f2f0e2', 0.4, 14, 6, 1.6); });
-    // a bird of paradise crosses the frame on the flute
-    const bx = lerp(-200, 1300, span(tl, 0.1, 1.7)), by = 1180 - Math.sin(span(tl, 0.1, 1.7) * Math.PI) * 160;
-    L(ctx, cam, 0.85, () => birdOfParadise(ctx, bx, by, 0.9, t));
-    L(ctx, cam, 1.1, () => { for (let i = 0; i < 6; i++) crown(ctx, -100 + i * 240, 1900 + (i % 2) * 60, 600, 380, 200 + i, p0, 0.5, Math.sin(t + i) * 0.1); });
-    shafts(ctx, t, { x: 700, y: -200, ang: -0.3, n: 8, a: 0.22, w: 90 });
-    spores(ctx, t, { n: 60 });
-    airWash(ctx, { haze: '#f2f0e2', hazeY: 1300, hazeA: 0.25, warm: '#ffd890', wx: 760, wy: 640, warmA: 0.5, cool: '#0a1410', coolA: 0.4 });
-}, { post: { grade: 'rgba(80,60,30,0.1)' }, flash: 0.4 });
+    const u = easeInOut(span(tl, 0, d), 1.7), hit = Math.exp(-tl / 0.25);
+    const cam = { x: lerp(20, -10, u), y: lerp(120, -560, u), z: lerp(1.42, 1.02, u) * (1 + 0.025 * hit), r: lerp(0.0, -0.01, u) };
+    villageSet(ctx, t, cam, { tod: 'morning', sunX: 860, sunY: 520, dof: lerp(2.5, 0.8, u), mistLow: 1, mid: (c) => {
+        lightPool(c, OPEN.x, OPEN.y, 520, '#fff0c0', 0.25);
+        c.fillStyle = lg(c, 0, OPEN.y - 70, 0, OPEN.y, [[0, '#7a5a3a'], [1, '#3a2614']]); c.beginPath(); c.roundRect(OPEN.x - 190, OPEN.y - 70, 360, 70, 30); c.fill();
+        figure(c, OPEN.x - 130, OPEN.y - 10, 0.5, Object.assign({ seed: 6 }, PERS.e1), idlePose(t, { dir: 1, over: { kneel: 1, handN: [150, -10], turn: 0.4, ex: { browIn: 0.8, browUp: 0.4, lookX: 0.4, frown: 0.3 } } }), LIGHTS.sun, t);
+        figure(c, OPEN.x + 190, OPEN.y - 40, 0.54, Object.assign({ seed: 3 }, PERS.m1), idlePose(t + 1, { dir: -1, over: { turn: 0.3, handN: [40, 120], ex: { browIn: 0.7, lookX: -0.3, frown: 0.4 } } }), LIGHTS.sun, t);
+        figure(c, OPEN.x, OPEN.y, OPEN.s, OPEN.P, Object.assign(openPose(t), { ex: laughEx(t, 'lf', { fear: 1, tear: 1, stream: 1, gain: 1.1 }) }), LIGHTS.sun, t);
+    } });
+    // a bird of paradise crosses the frame on the flute, close to the lens
+    const bx = lerp(-200, 1300, span(tl, 0.2, 1.7)), by = 760 - Math.sin(span(tl, 0.2, 1.7) * Math.PI) * 180;
+    birdOfParadise(ctx, bx, by, 1.1, t);
+}, { post: { grade: 'rgba(80,60,30,0.1)' } });
 // ---------------------------------------------------------------- 8.57 – 9.857: village morning, women walking to the gardens (flute → flowing track)
 shot(8.571, 9.857, (ctx, tl, t, d) => {
     const Lt = LIGHTS.sun, u = span(tl, 0, d), cam = { x: lerp(-90, 60, easeInOut(u, 2)), y: lerp(40, 0, u), z: lerp(1.12, 1.06, u), r: 0 };
@@ -157,46 +160,67 @@ shot(13.286, 13.714, (ctx, tl, t) => {
     edgeDark(ctx, 0.3, 0.4);
 }, { post: { grade: 'rgba(60,40,30,0.18)' } });
 // ---------------------------------------------------------------- symptoms (13.714 – 20.571), the 3-3-2 theme drives the cuts
-// 13.714 – 15.429 "It began with trembling.": she tries to tie the string of a net bag; her hands will not hold still
+// 13.714 – 15.429 "It began with trembling.": by the hearth she knots the string of a net bag. Close on her hands —
+// sharp — her face soft behind; the tremor grows on each percussion accent; on the bar (14.571) focus racks to her face
 shot(13.714, 15.429, (ctx, tl, t, d) => {
-    const Lt = LIGHTS.fire, S = SKIN.w1, P = OPEN.P, u = span(tl, 0, d);
-    const cam = { x: 40, y: 160, z: 1.35 + 0.1 * easeInOut(u, 2), r: 0 };
-    hutInterior(ctx, t, cam, { fx: 860, fy: 1700, fs: 0.9 });
-    const acc = evPulse('perc', t, 0.08), trk = 1.1 + 0.6 * acc + 0.5 * u;
-    L(ctx, cam, 1, () => {
-        figure(ctx, 470, 1760, 1.05, P, idlePose(t, { dir: 1, over: { sit: 1, hy: -60, turn: 0.15, tremor: trk, handN: [170, 120], handF: [110, 140], lean: 0.12, ex: { browIn: 0.6 + 0.3 * u, lookY: 0.5, lookX: 0.3, frown: 0.3, press: 0.4 } } }), Lt, t);
-        // the bilum string between her fingers (shakes)
-        const tr = tremor(t, trk * 1.4, 21); ctx.strokeStyle = '#b08a52'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(620 + tr.x * 3, 1600 + tr.y * 3); ctx.quadraticCurveTo(700, 1700 + tr.y * 4, 760 + tr.x * 2, 1640); ctx.stroke();
-        bilum(ctx, 760, 1650, 0.6, t, 1, { full: false });
-    });
+    const Lt = LIGHTS.fire, P = OPEN.P, S = P.skin, u = span(tl, 0, d), rack = easeInOut(span(t, 14.5, 14.95), 2);
+    const acc = evPulse('perc', t, 0.08), trk = 0.8 + 1.4 * acc + 0.8 * u, dr = drift(t, 6, 3);
+    hutInterior(ctx, t, { x: 60, y: 120, z: 1.6, r: 0 }, { fx: 900, fy: 1700, fs: 1.0 });
+    soft(ctx, 'tremb_bg', 8, x => { x.fillStyle = 'rgba(0,0,0,0.25)'; x.fillRect(0, 0, W, H); }, 1);
+    // her face: soft while we look at the hands, sharp after the rack
+    const fexp = { browIn: 0.6 + 0.4 * rack, browUp: 0.3 * rack, lookY: lerp(0.7, 0.2, rack), lookX: lerp(0.3, -0.2, rack), frown: 0.3, press: 0.5, wide: 0.3 * rack, yaw: 0.3, pitch: lerp(0.35, 0.05, rack), tear: 0.3 * rack };
+    const drawFace = x => face(x, 700 + dr.x, 520 + dr.y, 1.35, P, Object.assign({ blink: blinkAt(t, 3) }, fexp), Lt, t, {});
+    const fb = Math.round(lerp(9, 1, rack)); if (fb > 1) soft(ctx, 'tremb_f', fb, drawFace); else drawFace(ctx);
+    // the hands with the string: sharp first, then soft
+    const drawHands = x => { const tr = tremor(t, trk, 7), tr2 = tremor(t + 2, trk, 9);
+        x.strokeStyle = '#c8a066'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.moveTo(250 + tr.x * 4, 1000 + tr.y * 4); x.bezierCurveTo(370, 1100 + tr.y * 6, 550, 960 + tr2.y * 6, 700 + tr2.x * 4, 1030 + tr2.y * 4); x.stroke();
+        x.beginPath(); x.moveTo(700 + tr2.x * 4, 1030 + tr2.y * 4); x.quadraticCurveTo(820, 1200, 780, 1500); x.stroke();
+        bilum(x, 780, 1480, 1.2, t, 1, { full: false });
+        hand(x, 250 + tr.x * 4, 1030 + tr.y * 4, 1.75, 0.75 + tr.r * 4, 1, S, Lt, { curl: 0.55 + 0.1 * Math.sin(t * 23) * acc, back: true, armLen: 520 });
+        hand(x, 700 + tr2.x * 4, 1060 + tr2.y * 4, 1.7, -0.65 + tr2.r * 4, -1, S, Lt, { curl: 0.6, back: true, armLen: 520 }); };
+    const hb = Math.round(lerp(1, 6, rack)); if (hb > 1) soft(ctx, 'tremb_h', hb, drawHands); else drawHands(ctx);
+    glow(ctx, 900, 1500, 600, '#ff8a3a', 0.2 * flick(t, 3), 'lighter');
     edgeDark(ctx, 0.4, 0.5);
 }, { post: { grade: 'rgba(80,40,20,0.2)' } });
-// 15.429 – 17.143 "Then they lost their balance.": walking the path, the ataxic gait, a stick, relatives turn
+// 15.429 – 17.143 "Then they lost their balance.": the path to the gardens. The camera tracks beside her at hip height;
+// her daughter holds her hand and tries to steady her; on each percussion accent the gait lurches
 shot(15.429, 17.143, (ctx, tl, t, d) => {
-    const Lt = LIGHTS.sun, P = OPEN.P, u = span(tl, 0, d);
-    const xw = 300 + walkDist(tl, { cad: 0.7, ataxia: 1 }) * 0.6 * 0.4;
-    const cam = { x: xw - 470 + 40 * fbm(t * 0.6, 3), y: 260, z: 1.55 + 0.05 * evPulse('down', t, 0.2), r: 0.012 * Math.sin(t * 1.3) };
-    villageSet(ctx, t, cam, { tod: 'day', sunX: 880, sunY: 460, dof: 3, mid: (c) => {
-        figure(c, 820, 1540, 0.42, Object.assign({ seed: 6 }, PERS.e1), idlePose(t, { dir: -1, over: { turn: 0.5 * span(tl, 0.6, 1.0), ex: { browIn: 0.8, browUp: 0.5, wide: 0.3, lookX: -0.4 } } }), Lt, t);
-        contactShadow(c, xw, 1664, 110, 0.4);
-        figure(c, xw, 1660, 0.72, P, walkPose(tl, { cad: 0.7, ataxia: 1, tremor: 0.9, turn: 0.35, ex: { browIn: 0.8, lookY: 0.4, wide: 0.2, press: 0.3 }, over: { stick: [140, 380] } }), Lt, t);
-    } });
+    const Lt = LIGHTS.sun, P = OPEN.P, u = span(tl, 0, d), G = Object.assign({ seed: 9 }, PERS.g1);
+    const lurch = evPulse('perc', t, 0.18), xw = 380 + walkDist(tl, { cad: 0.62, ataxia: 1 }) * 0.6 * 0.5;
+    const cam = { x: xw - 470 + 20 * fbm(t * 0.6, 3), y: 230, z: 1.22, r: 0.008 * Math.sin(t * 1.3) };
+    villageSet(ctx, t, cam, { tod: 'day', sunX: 880, sunY: 460, dof: 3, mistLow: 0.6, mid: (c) => {
+        figure(c, xw + 520, 1560, 0.42, Object.assign({ seed: 6 }, PERS.e1), idlePose(t, { dir: -1, over: { turn: 0.5 * span(tl, 0.6, 1.0), ex: { browIn: 0.8, browUp: 0.5, wide: 0.3, lookX: -0.4 } } }), Lt, t);
+    }, near: (c) => {
+        const y = 1820;
+        contactShadow(c, xw, y + 4, 120, 0.4); contactShadow(c, xw + 230, y + 14, 90, 0.35);
+        // her daughter walks a step ahead, reaching back: their hands meet (the girl steadies her on each lurch)
+        const m = figure(c, xw, y, 0.9, P, walkPose(tl, { cad: 0.62, ataxia: 1, tremor: 0.9 + lurch, turn: 0.3, lean: 0.2 * lurch, ex: { browIn: 0.8, lookY: 0.45 - 0.3 * lurch, wide: 0.2 + 0.5 * lurch, press: 0.3, jaw: 0.1 * lurch }, over: { handN: [150, 260 - 30 * lurch], handF: [-60, 200] } }), Lt, t);
+        figure(c, xw + 230, y + 10, 0.78, G, walkPose(tl + 0.3, { cad: 0.62, dir: 1, turn: 0.1, ex: { browIn: 0.8, browUp: 0.4 + 0.4 * lurch, lookX: -0.7, wide: 0.3 + 0.4 * lurch }, over: { handF: [-150, -100 - 50 * lurch], lean: -0.05 - 0.1 * lurch } }), Lt, t);
+    }, fg: { s: 0.7 } });
 }, { post: { grade: 'rgba(80,60,30,0.1)' } });
-// 17.143 – 18.857 "Their bodies stopped obeying them.": she stumbles; the husband catches her; she sinks to her knees
+// 17.143 – 18.857 "Their bodies stopped obeying them.": her foot catches (17.57, a percussion accent); she pitches forward;
+// her husband steps in and catches her under the arms; they sink to their knees together
 shot(17.143, 18.857, (ctx, tl, t, d) => {
-    const Lt = LIGHTS.sun, P = OPEN.P, u = span(tl, 0, d), fall = easeInOut(span(tl, 0.15, 0.9), 2), kneel = easeInOut(span(tl, 0.9, 1.5), 2);
-    const cam = { x: 190, y: 260 - 40 * fall, z: 1.8 + 0.12 * easeOut(span(tl, 0.15, 0.4)) * (1 - kneel * 0.5), r: -0.03 * fall * (1 - kneel) };
-    villageSet(ctx, t, cam, { tod: 'day', sunX: 880, sunY: 460, dof: 3.5, mid: (c) => {
-        contactShadow(c, 640, 1664, 160, 0.45);
-        figure(c, 820, 1660, 0.6, Object.assign({ seed: 3 }, PERS.m1), idlePose(t, { dir: -1, over: { lean: 0.25 * fall, turn: 0.4, handN: [-120, 60 + 60 * kneel], handF: [-80, 120], kneel: kneel * 0.9, ex: { browIn: 0.9, browUp: 0.4, wide: 0.4, lookX: -0.5, lookY: 0.3 } } }), Lt, t);
-        figure(c, 640, 1660, 0.6, P, idlePose(t, { dir: 1, over: { lean: 0.45 * fall * (1 - kneel * 0.6), kneel: kneel, tremor: 1.4, handN: [160, 40 - 80 * fall], handF: [-140, -60 * fall], turn: 0.4, ex: { browIn: 1, browUp: 0.5, wide: 0.6, open: 1.2, jaw: 0.2 * fall, lookX: 0.4 } } }), Lt, t);
-    } });
+    const Lt = LIGHTS.sun, P = OPEN.P, M = Object.assign({ seed: 3 }, PERS.m1);
+    const trip = easeIn(span(t, 17.5, 17.75), 2), fall = easeInOut(span(t, 17.55, 18.0), 2), catchK = easeOut(span(t, 17.8, 18.05), 3), kneel = easeInOut(span(t, 18.1, 18.75), 2);
+    const x = 400 + 70 * fall, mx = lerp(960, 720, easeOut(span(t, 17.45, 17.9), 2));
+    const cam = { x: 60, y: 300 - 60 * kneel, z: 1.5 + 0.1 * catchK, r: -0.02 * fall * (1 - kneel) };
+    villageSet(ctx, t, cam, { tod: 'day', sunX: 880, sunY: 460, dof: 3.5, mistLow: 0.5, near: (c) => {
+        const y = 1820;
+        contactShadow(c, x, y + 4, 140, 0.45); contactShadow(c, mx, y + 4, 140, 0.45);
+        figure(c, mx, y, 0.9, M, idlePose(t, { dir: -1, over: { lean: 0.3 * catchK + 0.1 * kneel, turn: 0.35, kneel: kneel * 0.9, handN: [-150 + 20 * kneel, 40 + 40 * kneel], handF: [-110, 90 + 40 * kneel],
+            ex: { browIn: 0.9, browUp: 0.5, wide: 0.5 * (1 - kneel), lookX: -0.5, lookY: 0.3 + 0.3 * kneel, jaw: 0.2 * catchK * (1 - kneel), frown: 0.3 } } }), Lt, t);
+        figure(c, x, y, 0.9, P, walkPose(tl * 0.5, { cad: 0.6, ataxia: 1, tremor: 1.4, turn: 0.35, ex: { browIn: 1, browUp: 0.6, wide: 0.7 * fall, open: 1.2, jaw: 0.25 * fall, lookX: 0.4, lookY: -0.2 * trip } ,
+            over: { lean: 0.15 + 0.5 * fall * (1 - kneel * 0.7), kneel, handN: [150, 20 - 80 * fall + 60 * kneel], handF: [120, -30 * fall + 80 * kneel], footN: [lerp(120, 60, fall), -30 * trip * (1 - fall)], tilt: -0.1 * fall } }), Lt, t);
+    }, fg: { s: 0.65 } });
 }, { post: { grade: 'rgba(80,60,30,0.1)' } });
-// 18.857 – 19.714: close-up — she tries to speak, her jaw trembles, eyes dart (the laugh is coming)
+// 18.857 – 19.714: over the husband's shoulder — she tries to speak; her jaw trembles, her eyes dart (the laugh is coming)
 shot(18.857, 19.714, (ctx, tl, t) => {
     const Lt = LIGHTS.sun, P = OPEN.P, acc = evPulse('perc', t, 0.07);
-    const ex = { browIn: 1, browUp: 0.6, wide: 0.5 + 0.3 * acc, jaw: 0.08 + 0.12 * Math.abs(Math.sin(t * 31)), smile: 0.2, press: 0.2, lookX: 0.5 * Math.sign(Math.sin(t * 6)), tear: 0.5, stream: 0.3, sweat: 0.5, shoulders: 0.3 * acc };
-    cuFace(ctx, t, P, ex, Lt, { s: 2.0 * (1 + 0.04 * span(tl, 0, 0.86)), y: 880, tremor: 1.2, key: 'try', bgo: { tod: 'day', blur: 14, houseX: 860 } });
+    const ex = { browIn: 1, browUp: 0.6, wide: 0.5 + 0.3 * acc, jaw: 0.08 + 0.12 * Math.abs(Math.sin(t * 31)), smile: 0.2, press: 0.2, lookX: -0.5 + 0.3 * Math.sign(Math.sin(t * 6)), tear: 0.5, stream: 0.3, sweat: 0.5, shoulders: 0.3 * acc, yaw: -0.3, pitch: 0.12, asym: 0.4 };
+    cuFace(ctx, t, P, ex, Lt, { s: 2.0 * (1 + 0.04 * span(tl, 0, 0.86)), x: 650, y: 900, tremor: 1.2, key: 'try', bgo: { tod: 'day', blur: 14, houseX: 860 } });
+    // the husband's head and shoulder, out of focus, filling the left of frame
+    soft(ctx, 'ots', 10, x => face(x, 30, 1150, 2.6, Object.assign({ seed: 3 }, PERS.m1), { yaw: 0.5, lookX: 0.5, blink: 0 }, LIGHTS.shade, t, {}));
     edgeDark(ctx, 0.3, 0.4);
 }, { post: { grade: 'rgba(70,50,30,0.14)' } });
 // 19.714 – 20.571: the giggle run-in — rapid cuts between her laughing face and her relatives' reactions, on each syllable
@@ -204,11 +228,12 @@ const RUNIN = [19.714, 19.929, 20.043, 20.143, 20.258, 20.357, 20.472];
 shot(19.714, 20.571, (ctx, tl, t) => {
     let i = 0; for (let k = 0; k < RUNIN.length; k++) if (t >= RUNIN[k] - 0.01) i = k;
     const who = [0, 1, 0, 2, 0, 3, 0][i], tc = t - RUNIN[i], Lt = LIGHTS.sun, punch = Math.exp(-tc / 0.08);
-    if (who === 0) cuFace(ctx, t, OPEN.P, laughEx(t, 'lf', { fear: 1, tear: 1, stream: 1, gain: 1.3 }), Lt, { s: (2.1 + 0.25 * (i / 6)) * (1 + 0.05 * punch), y: 900, voice: 'lf', tremor: 1, key: 'run0', bgo: { tod: 'day', blur: 14, houseX: 860 }, fo: {} });
+    if (who === 0) { const ex = laughEx(t, 'lf', { fear: 1, tear: 1, stream: 1, gain: 1.3, yaw: [-0.3, 0, 0.25, 0, -0.15, 0, 0.3][i] }); ex.pitch -= [0.2, 0, -0.1, 0, 0.3, 0, 0.1][i];
+        cuFace(ctx, t, OPEN.P, ex, Lt, { s: (2.0 + 0.3 * (i / 6)) * (1 + 0.05 * punch), x: 540 + [80, 0, -70, 0, 40, 0, -50][i], y: 900 + [60, 0, -40, 0, 80, 0, 20][i], voice: 'lf', tremor: 1, key: 'run0', bgo: { tod: 'day', blur: 14, houseX: 860 }, fo: {} }); }
     else {
-        const P = [null, PERS.e1, PERS.b1, PERS.m1][who], ex = { browIn: 0.9, browUp: 0.7, wide: 0.6, open: 1.2, jaw: 0.15, lookX: who === 2 ? 0.3 : -0.3, frown: 0.3 };
+        const P = [null, PERS.e1, PERS.b1, PERS.m1][who], ex = { browIn: 0.9, browUp: 0.7, wide: 0.6, open: 1.2, jaw: 0.15, lookX: who === 2 ? 0.3 : -0.3, frown: 0.3, yaw: [0, 0.35, -0.4, 0.3][who], pitch: [0, 0.2, -0.15, 0.1][who] };
         cuFace(ctx, t, Object.assign({ seed: 6 + who }, P), ex, Lt, { s: 1.7 * (1 + 0.04 * punch), x: who === 2 ? 600 : 480, y: 900, key: 'run' + who, bgo: { tod: 'day', blur: 14, houseX: who === 1 ? 200 : 860 } });
     }
     edgeDark(ctx, 0.3, 0.4);
-    if (tc < 0.05) flash(ctx, (1 - tc / 0.05) * 0.18, '255,240,220');
+    if (tc < 0.05) flash(ctx, (1 - tc / 0.05) * 0.07, '255,240,220');
 }, { post: { grade: 'rgba(70,50,30,0.14)' } });

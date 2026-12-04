@@ -42,7 +42,7 @@ cap(63.45, 65.0, ['Cases slowly declined.'], ['declined']);
 function bigTitle(ctx, t, t0, t1, o = {}) {
     if (t < t0 - 0.02 || t > t1 + 0.6) return;
     const inA = easeOut(span(t, t0, t0 + 0.12), 3), outA = easeIn(span(t, t1, t1 + 0.5), 2), a = inA * (1 - outA); if (a <= 0.003) return;
-    const y = o.y ?? 560, hit = Math.exp(-Math.max(0, t - t0) / 0.18);
+    const y = (o.y ?? 560) + (o.dy ? o.dy(t) : 0), hit = Math.exp(-Math.max(0, t - t0) / 0.18) * (o.hitK ?? 1);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     // dark band
     ctx.globalAlpha = a; ctx.fillStyle = vgr(ctx, y - 300, y + 300, [[0, 'rgba(0,0,0,0)'], [0.35, 'rgba(0,0,0,0.42)'], [0.65, 'rgba(0,0,0,0.42)'], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(0, y - 300, W, 600);
@@ -58,11 +58,13 @@ function bigTitle(ctx, t, t0, t1, o = {}) {
     } else {
         ctx.font = '700 104px Cinzel'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(0,0,0,0.9)';
         const g = ctx.createLinearGradient(0, -120, 0, 120); g.addColorStop(0, '#fff4d8'); g.addColorStop(0.5, '#f0c070'); g.addColorStop(1, '#9a5a1a'); ctx.fillStyle = g;
-        spacedFill(ctx, 'THE', 0, -118, 14, true); spacedFill(ctx, 'LAUGHING', 0, 0, 10 + 18 * (1 - inA), true); spacedFill(ctx, 'DEATH', 0, 118, 14 + 18 * (1 - inA), true);
+        // the words arrive one per eighth note, rising into place as the camera rises
+        [['THE', -118, 14, 0], ['LAUGHING', 0, 10, 1], ['DEATH', 118, 14, 2]].forEach(([w, yy, sp, k]) => { const ta = t0 + k * (o.stagger ?? 0), q = easeOut(span(t, ta, ta + 0.35), 3); if (q <= 0) return;
+            ctx.save(); ctx.globalAlpha = a * q; spacedFill(ctx, w, 0, yy + 40 * (1 - q), sp + 18 * (1 - q), true); ctx.restore(); });
         const rw = 300 * easeOut(span(t, t0 + 0.05, t0 + 0.6), 3); ctx.strokeStyle = '#e8b45a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-rw, -190); ctx.lineTo(rw, -190); ctx.moveTo(-rw, 190); ctx.lineTo(rw, 190); ctx.stroke();
     }
     ctx.restore();
-    if (hit > 0.02) flash(ctx, hit * 0.35 * a, '255,236,200');
+    if (hit > 0.02 && o.flash !== false) flash(ctx, hit * 0.35 * a, '255,236,200');
 }
 function spacedFill(ctx, s, x, y, sp, stroke) {
     const ws = [...s].map(ch => ctx.measureText(ch).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (s.length - 1); let cx = x - tot / 2;

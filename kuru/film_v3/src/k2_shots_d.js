@@ -21,33 +21,39 @@ function ember(ctx, x, y, r, t, k) {
     glow(ctx, x, y, r * 0.35, '#ffb080', (0.15 + 0.4 * p) * k, 'lighter');
 }
 // ---------------------------------------------------------------- 48.0 – 51.0: the village through the years (time-lapse)
-// the seasons turn (rain, sun, night) on each beat; the round houses become iron-roofed houses; the year runs on
+// the seasons turn (rain, sun, night) on each beat; the round houses become iron-roofed houses; the year runs on. In the
+// middle of it one person stands still while time rushes past: a girl who grows, beat by beat, into a young mother
+const AGE_U = (t) => lerp(0, 0.5, easeInOut(span(t, 48.1, 50.9), 1.3)) + 0.5 * easeInOut(span(t, 51.0, 53.9), 1.2);
 shot(48.0, 51.0, (ctx, tl, t, d) => {
     const u = span(tl, 0, d), beat = Math.floor((t - 48.0) / 0.4286), tods = ['day', 'dusk', 'night', 'morning', 'day', 'storm', 'dusk', 'morning'];
-    const tod = tods[beat % tods.length], cam = { x: lerp(-30, 30, u), y: lerp(-60, 40, u), z: lerp(1.05, 1.18, u), r: 0 };
-    villageSet(ctx, t * 3, cam, { tod: tod === 'storm' ? 'day' : tod, era: lerp(0, 0.75, easeInOut(u, 1.5)), mist: 1.1, wind: tod === 'storm' ? 1.5 : 0.6, rain: tod === 'storm' ? 0.9 : 0, smoke: 0.4, fires: tod === 'night' ? [[560, 1580, 0.5]] : null,
+    const tod = tods[beat % tods.length], cam = { x: lerp(-30, 30, u), y: lerp(40, 140, u), z: lerp(1.12, 1.3, u), r: 0 };
+    const au = AGE_U(t), P = agedPersona(au), Lt = tod === 'night' ? LIGHTS.fire : tod === 'dusk' ? LIGHTS.dusk : LIGHTS.sun, shiver = pulses([49.286], t, 0.3);
+    villageSet(ctx, t * 3, cam, { tod: tod === 'storm' ? 'day' : tod, era: lerp(0, 0.75, easeInOut(u, 1.5)), mist: 1.1, wind: tod === 'storm' ? 1.5 : 0.6, rain: tod === 'storm' ? 0.9 : 0, smoke: 0.4, fires: tod === 'night' ? [[760, 1580, 0.5]] : null,
         mid: (c) => { // villagers pass in fast motion
-            for (let i = 0; i < 3; i++) { const ph = (t * 0.9 + i * 0.37) % 1, x = lerp(-100, 1180, ph) * (i % 2 ? 1 : -1) + (i % 2 ? 0 : 1080); const P = Object.assign({ seed: 30 + i }, [PERS.w1, PERS.m1, PERS.b1][i]);
-                figure(c, x, 1600 + i * 30, 0.42 + 0.04 * i, P, walkPose(t * 3 + i, { dir: i % 2 ? 1 : -1, seed: i }), LIGHTS.sun, t); }
+            for (let i = 0; i < 3; i++) { const ph = (t * 0.9 + i * 0.37) % 1, x = lerp(-100, 1180, ph) * (i % 2 ? 1 : -1) + (i % 2 ? 0 : 1080); const Q = Object.assign({ seed: 30 + i }, [PERS.w1, PERS.m1, PERS.b1][i]);
+                figure(c, x, 1600 + i * 30, 0.42 + 0.04 * i, Q, walkPose(t * 3 + i, { dir: i % 2 ? 1 : -1, seed: i }), LIGHTS.sun, t); }
+        },
+        near: (c) => { // she stands still at the centre of the years and grows; on the 49.29 laugh a shiver runs through her
+            const sc = lerp(0.95, 1.3, clamp(au / 0.4)), fy = lerp(1760, 2080, clamp(au / 0.3));
+            contactShadow(c, 540, fy + 4, 120 * sc * 1.6, 0.45);
+            figure(c, 540, fy, sc, P, idlePose(t, { dir: 1, seed: 4, over: { turn: 0.45, tremor: 0.6 * shiver, handN: [60, 40], handF: [-60, 40], ex: { yaw: 0.3, lookX: 0.4, browIn: 0.2 + 0.6 * shiver, smile: 0.25 * shiver, cheek: 0.3 * shiver, press: 0.3 } } }), Lt, t);
         } });
     if (tod === 'storm') grade(ctx, '#203040', 0.35, 'multiply');
-    const ph = (t - 48.0) % 0.4286; if (ph < 0.03) flash(ctx, (1 - ph / 0.03) * 0.12, '255,250,240');
+    const ph = (t - 48.0) % 0.4286; if (ph < 0.03) flash(ctx, (1 - ph / 0.03) * 0.05, '255,250,240');
     yearStamp(ctx, t);
-}, { post: { grade: 'rgba(60,50,40,0.14)' }, flash: 0.3 });
-// 51.0 – 54.0: one face through fifty years: the girl becomes a woman, the woman an elder; the ember inside never leaves
-const AGES = [Object.assign({ seed: 9 }, PERS.g1), Object.assign({ seed: 5 }, PERS.w2), Object.assign({ seed: 6 }, PERS.e1)];
+}, { post: { grade: 'rgba(60,50,40,0.14)' }, flash: 0.15 });
+// 51.0 – 54.0: one face through fifty years, unbroken: the young mother's face slowly hollows, the hair greys, the lids
+// grow heavy; the light passes from morning to dusk; the ember inside never leaves, it pulses on each laugh in the music
 shot(51.0, 54.0, (ctx, tl, t, d) => {
-    const u = span(tl, 0, d), Lt = LIGHTS.sun, ai = u * 2, i0 = Math.min(1, Math.floor(ai)), f = easeInOut(clamp((ai - i0 - 0.6) / 0.4), 2);
+    const u = span(tl, 0, d), au = AGE_U(t), P = agedPersona(au), Lt = u < 0.6 ? LIGHTS.sun : LIGHTS.dusk;
     const tod = ['morning', 'day', 'dusk'][Math.min(2, Math.floor(u * 3))];
     cuBackdrop(ctx, t, { tod, key: 'age' + tod, blur: 14, houseX: 840, sunX: 240 });
-    const ex = { lookX: 0.1 * Math.sin(t * 0.7), browIn: 0.3 + 0.2 * u, press: 0.2, blink: blinkAt(t, 5) }, s = lerp(1.95, 2.15, u), y = 860;
+    const lp = pulses(LAUGHS_D, t, 0.25);
+    const ex = { lookX: 0.25 + 0.1 * Math.sin(t * 0.7), lookY: 0.1 * u, browIn: 0.3 + 0.3 * u + 0.3 * lp, browUp: 0.2 * lp, press: 0.25, smile: 0.2 * lp, cheek: 0.25 * lp, blink: blinkAt(t, 5), yaw: lerp(0.38, 0.22, u), pitch: lerp(-0.05, 0.12, u), roll: lerp(0.02, -0.03, u), breath: 0.3 * Math.sin(t * 2), shoulders: 0.2 * lp };
+    const s = lerp(2.0, 2.25, easeInOut(u, 2)), x = 610, y = 880;
     const dr = drift(t, 6, 4);
-    ctx.save(); ctx.translate(dr.x, dr.y);
-    face(ctx, 540, y, s, AGES[i0], ex, Lt, t, {});
-    if (f > 0) { ctx.globalAlpha = f; face(ctx, 540, y, s, AGES[i0 + 1], ex, Lt, t, {}); }
-    ctx.restore();
-    // the ember behind the eyes — a little stronger each decade
-    ember(ctx, 560 + dr.x, y - 60 * s + dr.y, 260, t, 0.5 + 0.5 * u);
+    ctx.save(); ctx.translate(dr.x, dr.y); face(ctx, x, y, s, P, ex, Lt, t, {}); ctx.restore();
+    ember(ctx, x + 40 + dr.x, y - 60 * s + dr.y, 260, t, 0.5 + 0.5 * u);
     edgeDark(ctx, 0.3, 0.45);
     yearStamp(ctx, t, { y: 220, size: 110 });
 }, { post: { grade: 'rgba(70,50,30,0.14)' } });
@@ -55,12 +61,14 @@ shot(51.0, 54.0, (ctx, tl, t, d) => {
 const HYST = [54.0, 54.107, 54.214, 54.321, 54.429, 54.536, 54.643, 54.75];
 shot(54.0, 54.857, (ctx, tl, t) => {
     let i = 0; for (let k = 0; k < HYST.length; k++) if (t >= HYST[k] - 0.01) i = k;
-    const cast = [SUFF.w, SUFF.g, SUFF.e, AGES[1], SUFF.w, SUFF.g, Object.assign({ seed: 3 }, PERS.m1), SUFF.e][i], tc = t - HYST[i];
+    const cast = [SUFF.w, SUFF.g, SUFF.e, agedPersona(0.3), SUFF.w, SUFF.g, Object.assign({ seed: 3 }, PERS.m1), SUFF.e][i], tc = t - HYST[i];
     const bg = [{ tod: 'day', houseX: 860 }, { tod: 'dusk', houseX: 200, sunX: 800 }, { tod: 'night', house: false, fire: true, fireX: 200 }][i % 3];
-    cuFace(ctx, t, cast, sufEx(t, 1.25, { yaw: (i % 2 ? 0.15 : -0.15) }), i % 3 === 2 ? LIGHTS.fire : LIGHTS.sun, { s: (2.1 + 0.08 * (i % 4)) * (1 + 0.07 * Math.exp(-tc / 0.06)), x: 540 + (i % 2 ? 50 : -50), y: 880, voice: 'lf', tremor: 1.5, key: 'h' + i % 3, bgo: Object.assign({ blur: 14 }, bg) });
+    const F = [[2.4, -0.36, -0.2, 640, 900], [1.8, 0.4, 0.2, 430, 870], [2.7, -0.2, 0.3, 600, 950], [2.0, 0.42, -0.15, 420, 880], [1.7, -0.44, 0.1, 650, 860], [2.5, 0.3, -0.3, 440, 920], [2.1, -0.38, 0.15, 620, 880], [2.9, 0.1, -0.1, 540, 960]][i];
+    const ex = sufEx(t, 1.25, { yaw: F[1] }); ex.pitch = (ex.pitch || 0) + F[2];
+    cuFace(ctx, t, cast, ex, i % 3 === 2 ? LIGHTS.fire : LIGHTS.sun, { s: F[0] * (1 + 0.05 * Math.exp(-tc / 0.06)), x: F[3], y: F[4], voice: 'lf', tremor: 1.5, key: 'h' + i % 3, bgo: Object.assign({ blur: 14 }, bg) });
     grade(ctx, '#ff2a1a', 0.1 + 0.03 * i, 'soft-light');
     edgeDark(ctx, 0.35, 0.45);
-    if (tc < 0.035) flash(ctx, (1 - tc / 0.035) * 0.25, '255,230,220');
+    if (tc < 0.035) flash(ctx, (1 - tc / 0.035) * 0.1, '255,230,220');
 }, { post: { grade: 'rgba(90,30,30,0.18)' } });
 // ---------------------------------------------------------------- 54.857 – 57.857: the peak — "Once symptoms appeared,"
 // 54.857 – 56.143: the whole village caught in the laugh; the crowd voice is in the music; the camera rises on the flute
@@ -74,7 +82,7 @@ shot(54.857, 56.143, (ctx, tl, t, d) => {
                 ex: laughEx(t - i * 0.03, i === 1 ? 'lm' : 'lf', { fear: 1, tear: 1, stream: 0.8, gain: 1.15 }) } }), Lt, t));
     } });
     grade(ctx, '#ff3a1a', 0.12 * hit + 0.06, 'soft-light');
-}, { post: { grade: 'rgba(90,40,40,0.2)' }, flash: 0.55 });
+}, { post: { grade: 'rgba(90,40,40,0.2)' }, flash: 0.25 });
 // 56.143 – 57.857: inside: the brain turns red; holes open on every laugh; the Purkinje cells go dark
 shot(56.143, 57.857, (ctx, tl, t, d) => {
     const u = easeInOut(span(tl, 0, d), 2);
@@ -84,6 +92,15 @@ shot(56.143, 57.857, (ctx, tl, t, d) => {
     xrayHead(ctx, cx, cy, 1.15 * z, t, { xray: 1, jaw: clamp(E('lf', t) * 1.2), focus: 1, decay: lerp(0.3, 0.8, u), red: lerp(0.5, 1, u) });
     const k = pulses(sylls('lf', t - 1, t + 0.05).map(s => s.t ?? s), t, 0.12);
     glow(ctx, cx + 170 * z, cy + 90 * z, 360, '#ff3a1a', 0.2 + 0.3 * k, 'lighter');
+    // match cut: we arrive through her eye — the pupil opens into the x-ray on the laugh (56.143)
+    const io = easeInOut(span(tl, 0, 0.42), 2.4);
+    if (io < 1) {
+        const ex_ = clamp(1 - io), R0 = lerp(30, 1500, io), ecx = 225, ecy = 780;
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(ecx, ecy, R0, 0, TAU, true); ctx.clip('evenodd');
+        face(ctx, 540, 900, 5.2 * (1 + 0.35 * io), SUFF.w, Object.assign(laughEx(t, 'lf', { fear: 1, tear: 1, stream: 1 }), { squint: 0, open: 1.2, wide: 0.6, lookX: 0, lookY: 0, blink: 0 }), LIGHTS.dusk, t, {});
+        ctx.restore();
+        ctx.strokeStyle = `rgba(255,90,60,${0.6 * ex_})`; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(ecx, ecy, R0, 0, TAU); ctx.stroke();
+    }
 }, { post: { grade: 'rgba(90,20,30,0.22)', grain: 0.07 } });
 // 57.857 – 59.571: "there was no cure." — night; a mother holds her laughing daughter by the fire; the lamp of the
 // doctors glows unhelpfully in the doorway
@@ -104,7 +121,7 @@ shot(57.857, 59.571, (ctx, tl, t, d) => {
 // 59.571 – 61.714: the brain full of holes; the last prions joining the fibrils; on the giggle/laugh runs everything shakes
 shot(59.571, 61.714, (ctx, tl, t, d) => {
     const u = easeInOut(span(tl, 0, d), 2), shake = pulses(sylls('lf', t - 0.4, t + 0.05).map(s => s.t ?? s), t, 0.08) * span(t, 60.8, 61.7);
-    ctx.save(); ctx.translate(8 * shake * Math.sin(t * 90), 6 * shake * Math.cos(t * 77));
+    ctx.save(); ctx.translate(3 * shake * Math.sin(t * 90), 2 * shake * Math.cos(t * 77)); const zz = 1 + 0.025 * shake; ctx.translate(540, 960); ctx.scale(zz, zz); ctx.translate(-540, -960);
     tissueBg(ctx, t, { red: 1, k: 1, motes: 60 });
     soft(ctx, 'pkd', 3, x => purkinjeRow(x, t, { x: 0, y: 320, z: 0.85, r: 0 }, { decay: 0.9 }), 0.55);
     const r = rngFrom(91);
@@ -112,7 +129,10 @@ shot(59.571, 61.714, (ctx, tl, t, d) => {
     fibril(ctx, 120, 1650, 960, 1500, t, { w: 46, pitch: 16, glowK: 0.8, grow: easeOut(span(tl, 0, 1.5)) });
     for (let i = 0; i < 6; i++) { const ph = clamp(u * 1.2 - i * 0.1); prp(ctx, lerp(200 + i * 120, 300 + i * 110, ph), lerp(700, 1540, ph), 0.36, i + t * 0.4, 1, t, i + 40, {}); }
     ctx.restore();
-    grade(ctx, '#000000', easeIn(span(t, 61.45, 61.714)), 'source-over');
+    // the stop (61.714): one last hole opens in the middle of the tissue and swallows the frame
+    const sw = easeIn(span(t, 61.3, 61.714), 2.2);
+    if (sw > 0) { const R0 = 1300 * sw; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(560, 980, R0, 0, TAU); ctx.fill();
+        ctx.strokeStyle = `rgba(255,120,100,${0.5 * (1 - sw)})`; ctx.lineWidth = 18; ctx.stroke(); ctx.strokeStyle = `rgba(120,10,20,${0.6 * (1 - sw)})`; ctx.lineWidth = 50; ctx.stroke(); }
 }, { post: { grade: 'rgba(90,20,30,0.2)', grain: 0.07 } });
 // ---------------------------------------------------------------- 61.714 – 63.429: silence — "The practice ended."
 // a page of the case register: the yearly count falls away; the line is drawn on the bars
@@ -128,7 +148,7 @@ function caseChart(ctx, x, y, w, h, t, prog) {
     ctx.restore();
 }
 shot(61.714, 63.429, (ctx, tl, t, d) => {
-    const u = easeInOut(span(tl, 0, d), 2), cam = { x: 0, y: lerp(40, 0, u), z: lerp(1.25, 1.35, u), r: -0.02 };
+    const u = easeInOut(span(tl, 0, d), 2), cam = { x: -20, y: lerp(40, 0, u), z: lerp(1.08, 1.15, u), r: -0.02 };
     L(ctx, cam, 1, () => {
         desk(ctx, t, { lampX: 200, lampY: 300 });
         paper(ctx, 540, 960, 900, 900, -0.03, { seed: 8, draw: (c, w, h) => { c.save(); c.translate(-w / 2, -h / 2); caseChart(c, 110, 180, 700, 500, t, easeInOut(span(t, 61.85, 63.3), 1.6)); c.restore(); } });
@@ -136,7 +156,11 @@ shot(61.714, 63.429, (ctx, tl, t, d) => {
         hurricaneLamp(ctx, 140, 700, 0.8, t, 0.8);
     });
     // the crowd bursts out (62.9): the light returns — a warm flood across the desk, the next scene breaking in
-    const b = easeOut(span(t, 62.9, 63.43), 2); if (b > 0) grade(ctx, '#ffd890', 0.25 * b, 'soft-light');
+    const b = easeOut(span(t, 62.9, 63.43), 2);
+    if (b > 0) { const xw = lerp(-300, 1400, b); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = lg(ctx, xw - 500, 0, xw + 200, 0, [[0, 'rgba(255,220,150,0)'], [0.7, `rgba(255,220,150,${0.3 * b})`], [1, 'rgba(255,220,150,0)']]);
+        ctx.beginPath(); ctx.moveTo(xw - 700, 0); ctx.lineTo(xw + 200, 0); ctx.lineTo(xw + 600, H); ctx.lineTo(xw - 300, H); ctx.closePath(); ctx.fill(); ctx.restore();
+        grade(ctx, '#ffd890', 0.2 * b, 'soft-light'); }
 }, { post: { grade: 'rgba(80,60,30,0.16)' } });
 // ---------------------------------------------------------------- 63.429 – 67.593: the callback
 // 63.429 – 65.143: "Cases slowly declined." — the same extreme close-up as the opening; but this is her granddaughter,
@@ -144,11 +168,11 @@ shot(61.714, 63.429, (ctx, tl, t, d) => {
 const GRAND = Object.assign({ seed: 9 }, PERS.g1);
 shot(63.429, 64.714, (ctx, tl, t, d) => {
     const Lt = LIGHTS.sun, u = easeInOut(span(tl, 0, d), 2);
-    const ex = laughEx(t, 'lf', { fear: 0, tear: 0, stream: 0, sweat: 0, gain: 0.9 }); ex.lookX = 0.15; ex.yaw = -0.04; ex.browUp = 0.25;
-    cuFace(ctx, t, GRAND, ex, Lt, { s: lerp(2.7, 2.15, u), x: 540, y: lerp(820, 860, u), voice: 'lf', key: 'grand', bgo: { tod: 'morning', blur: 12, houseX: 300, sunX: 860 } });
+    const ex = laughEx(t, 'lf', { fear: 0, tear: 0, stream: 0, sweat: 0, gain: 0.9 }); ex.lookX = 0.25; ex.yaw = 0.3 + ex.yaw; ex.pitch = (ex.pitch || 0) - 0.12; ex.browUp = 0.25;
+    cuFace(ctx, t, GRAND, ex, Lt, { s: lerp(2.7, 2.15, u), x: lerp(480, 460, u), y: lerp(820, 860, u), voice: 'lf', key: 'grand', bgo: { tod: 'morning', blur: 12, houseX: 300, sunX: 860 } });
     shafts(ctx, t, { x: 760, y: -200, ang: -0.3, n: 6, a: 0.16, w: 90, c: '#fff0c0' });
     edgeDark(ctx, 0.2, 0.35);
-}, { post: { grade: 'rgba(80,60,30,0.08)' }, flash: 0.35 });
+}, { post: { grade: 'rgba(80,60,30,0.08)' }, flash: 0.15 });
 // 64.714 – 65.143: the male answer — her father laughs with her; children run across the yard of today's village
 shot(64.714, 65.143, (ctx, tl, t) => {
     const Lt = LIGHTS.sun, cam = { x: 0, y: 220, z: 1.5 + 0.05 * tl, r: 0 };
@@ -156,10 +180,10 @@ shot(64.714, 65.143, (ctx, tl, t) => {
         figure(c, 330, 1830, 0.85, Object.assign({ seed: 3 }, PERS.m1), idlePose(t, { dir: 1, over: { turn: 0.4, lean: 0.08, handN: [140, 40], ex: laughEx(t, 'lm', { fear: 0, tear: 0, stream: 0, sweat: 0, gain: 0.9 }) } }), Lt, t);
         figure(c, 760, 1850, 0.72, GRAND, idlePose(t + 1, { dir: -1, over: { turn: 0.45, handN: [100, -100], handF: [-40, 40], ex: laughEx(t, 'lf', { fear: 0, tear: 0, stream: 0, sweat: 0, gain: 0.8 }) } }), Lt, t);
     } });
-}, { post: { grade: 'rgba(80,60,30,0.08)' }, flash: 0.3 });
+}, { post: { grade: 'rgba(80,60,30,0.08)' }, flash: 0.15 });
 // 65.143 – 67.593: the title on the final hit; the camera rises over the green hills into the morning; fade
 shot(65.143, 67.6, (ctx, tl, t, d) => {
     const u = easeInOut(span(tl, 0, d), 2), cam = { x: 0, y: lerp(-80, -380, u), z: lerp(1.0, 1.08, u), r: 0 };
     villageSet(ctx, t, cam, { tod: 'morning', era: 1, sunX: 860, sunY: 480, dof: 1.5, mist: 1.2, smoke: 0.3 });
     grade(ctx, '#000000', 0.25, 'multiply');
-}, { post: { grade: 'rgba(80,60,30,0.1)' }, flash: 0.5 });
+}, { post: { grade: 'rgba(80,60,30,0.1)' }, flash: 0.25 });

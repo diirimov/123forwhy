@@ -54,7 +54,7 @@ function face(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     const ag = P.age || 0, sag = clamp((ag - 0.35) / 0.65);   // sag: jowls, hollows, hooded lids
     const j = clamp(e.jaw), sm = clamp(e.smile), ck = clamp(e.cheek + sm * 0.4);
     const chinY = 198 * P.chin + 70 * j, jw = P.jawW * P.w;
-    const fx = k => yaw * k * 2.1;                 // feature slide (pseudo 3-D turn)
+    const fx = k => yaw * k * 3.0;                 // feature slide (pseudo 3-D turn)
     const far = yaw > 0 ? -1 : 1;                  // which side turns away
     ctx.save(); ctx.translate(x, y); ctx.rotate(e.roll); ctx.scale(s, s);
     ctx.translate(0, -e.pitch * 6 + e.bob * 14);
@@ -125,7 +125,7 @@ function face(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     ctx.restore();
     // rim light on the far edge
     { const rs = lx >= 0 ? -1 : 1; ctx.save(); headPath(); ctx.clip(); ctx.beginPath(); ctx.rect(rs > 0 ? 30 : -400, -400, 370, 800); ctx.clip();
-      ctx.globalCompositeOperation = 'screen'; const rk = (Lt.rimK ?? 0.6);
+      ctx.globalCompositeOperation = 'screen'; const rk = (Lt.rimK ?? 0.6) * (1 - 1.1 * Math.abs(yaw));
       for (const [lw, a_] of [[44, 0.12], [22, 0.18], [8, 0.3]]) { ctx.lineWidth = lw; ctx.strokeStyle = lg(ctx, 0, -240, 0, 200, [[0, col(Lt.rim, a_ * 0.3 * rk)], [0.35, col(Lt.rim, a_ * rk)], [0.8, col(Lt.rim, a_ * 0.4 * rk)], [1, col(Lt.rim, 0)]]); headPath(); ctx.stroke(); }
       ctx.restore(); }
     // ---------------- hair
@@ -159,19 +159,20 @@ function hairCap(ctx, P, e, Lt, t, fx) {
     }
     const hl = P.hair === 'girl' ? -128 : P.hair === 'elder' ? -116 : -124;
     const pts = [[-150, -54], [-160, -150], [-112, -238], [0, -268 - (P.hair === 'man' ? 6 : 0)], [112, -238], [160, -150], [150, -54], [134, -70], [124, hl + 30], [96, hl + 6], [44, hl - 6], [fx(10), hl - 8], [-44, hl - 6], [-96, hl + 6], [-124, hl + 30], [-134, -70]];
-    const path = () => smoothPath(ctx, pts.map(([x, y]) => [x + fx(y < -200 ? -14 : 6), y]), true, 0.85);
+    const back = (x) => x * fx(1) < 0 && Math.abs(x) > 100;   // the side of the skull turning toward us keeps its hair
+    const path = () => smoothPath(ctx, pts.map(([x, y]) => [x + (back(x) ? fx(-16) * 1.3 : fx(y < -200 ? -14 : 6)), y]), true, 0.85);
     path();
     const grey = P.grey ?? (P.hair === 'elder' ? 1 : 0), base = col(mix('#120c0a', '#4a4640', grey));
     ctx.fillStyle = rg(ctx, (Lt.x ?? 0.5) * 80, -230, 10, 260, [[0, shade(base, -0.0)], [1, shade(base, 0.4)]]); ctx.fill();
     ctx.save(); path(); ctx.clip();
     ctx.fillStyle = ctx.createPattern(curlPattern(), 'repeat'); ctx.globalAlpha = 0.9; ctx.fillRect(-200, -300, 400, 300); ctx.globalAlpha = 1;
-    if (grey > 0.02) { const r = rngFrom(9); for (let k = 0; k < Math.round(520 * grey); k++) { ctx.fillStyle = `rgba(215,210,204,${0.2 + r() * 0.35})`; ellipse(ctx, -160 + r() * 320, -270 + r() * 220, 2.2 + r() * 2.6, 2.2 + r() * 2.6); ctx.fill(); } }
+    if (grey > 0.02) { const r = rngFrom(9); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; for (let k = 0; k < Math.round(420 * grey); k++) { ctx.strokeStyle = `rgba(200,196,190,${0.12 + r() * 0.22})`; const px = -160 + r() * 320, py = -270 + r() * 220, a0 = r() * TAU; ctx.beginPath(); ctx.arc(px, py, 3 + r() * 3, a0, a0 + 2.4); ctx.stroke(); } }
     ctx.fillStyle = rg(ctx, (Lt.x ?? 0.5) * 90, -220, 4, 140, [[0, col(Lt.key, 0.22 * Lt.k)], [1, col(Lt.key, 0)]]); ctx.fillRect(-200, -300, 400, 300);
     ctx.restore();
     // a soft, broken outline so the hair reads as hair, not a helmet
     { const r = rngFrom(23), up = pts.filter(p => p[1] < -60 || Math.abs(p[0]) > 140); ctx.fillStyle = shade(base, 0.1);
       for (let k = 0; k < up.length; k++) { const a = up[k], b = up[(k + 1) % up.length]; if (Math.abs(a[1] - b[1]) > 200) continue;
-        for (let q = 0; q < 9; q++) { const u = q / 9, px = lerp(a[0], b[0], u) + fx(a[1] < -200 ? -14 : 6), py = lerp(a[1], b[1], u); ellipse(ctx, px + (r() - 0.5) * 6, py + (r() - 0.5) * 6, 5 + r() * 4, 5 + r() * 4); ctx.fill(); } } }
+        for (let q = 0; q < 9; q++) { const u = q / 9, px = lerp(a[0], b[0], u) + (back(lerp(a[0], b[0], u)) ? fx(-16) * 1.3 : fx(a[1] < -200 ? -14 : 6)), py = lerp(a[1], b[1], u); ellipse(ctx, px + (r() - 0.5) * 6, py + (r() - 0.5) * 6, 5 + r() * 4, 5 + r() * 4); ctx.fill(); } } }
     if (P.band) {   // a woven headband (men), simple cane colours
         ctx.save(); path(); ctx.clip(); ctx.fillStyle = '#7a5a2c'; ctx.beginPath(); ctx.moveTo(-170, hl + 2); ctx.quadraticCurveTo(0, hl - 40, 170, hl + 2); ctx.lineTo(170, hl + 26); ctx.quadraticCurveTo(0, hl - 16, -170, hl + 26); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = '#3a2810'; ctx.lineWidth = 2; for (let k = -8; k <= 8; k++) { ctx.beginPath(); ctx.moveTo(k * 20, hl - 18); ctx.lineTo(k * 20 + 10, hl + 6); ctx.stroke(); } ctx.restore();
