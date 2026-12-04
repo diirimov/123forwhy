@@ -5,7 +5,8 @@
 const B = i => BM.bars[i];                      // bar start time
 const BT = (bar, beat) => BM.bars[bar] + beat * BM.beat;
 // combined hit envelope: impacts and big accents punch the camera
-function hitEnv(t, tau = 0.22) { return Math.max(decayFrom('impact', t, tau), decayFrom('accent', t, tau * 0.8) * 0.6, decayFrom('unfreeze', t, tau * 0.7) * 0.8); }
+function hitEnv(t, tau = 0.22) { return Math.max(decayFrom('impact', t, tau), decayFrom('accent', t, tau * 0.8) * 0.6, decayFrom('unfreeze', t, tau * 0.7) * 0.8,
+    decayFrom('tom', t, tau * 0.6) * 0.45, decayFrom('shovel', t, tau * 0.5) * 0.28, decayFrom('frame', t, tau * 0.7) * 0.5); }
 function kickEnv(t, tau = 0.08) { return decayFrom('kick', t, tau); }
 // camera with automatic music reaction: zoom bump on kicks, punch + shake on hits
 function musicCam(cam, t, o = {}) {

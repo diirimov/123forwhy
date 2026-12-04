@@ -4,10 +4,11 @@ voice (Kokoro bm_george, speed 1.35) at 0.04 s; the music is ducked under it (-1
 import sys, os, numpy as np, soundfile as sf
 from scipy import signal
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(HERE, '..', '..', 'source')
+ARGS = sys.argv[1:]   # optional: music wav, output wav (defaults: the clean V2 master -> FILM_MIX_V2)
 sys.path.insert(0, SRC); sys.argv = sys.argv[:1]
 import dsp as D
 SR = 48000
-mus, sr = sf.read(os.path.join(SRC, '..', 'VAMPIRE_EPIDEMIC_CLEAN_MASTER.wav')); assert sr == SR
+mus, sr = sf.read(ARGS[0] if ARGS else os.path.join(SRC, '..', 'VAMPIRE_EPIDEMIC_CLEAN_MASTER.wav')); assert sr == SR
 v, vsr = sf.read(os.path.join(HERE, '..', 'assets', 'narration_opening_bm_george.wav'))
 v = signal.resample_poly(v, SR, vsr)
 v = D.hp(v[:, None].repeat(2, 1), 90)
@@ -34,4 +35,4 @@ i0 = int(T0 * SR); out[i0:i0 + len(v)] += v[:n - i0]
 from render import limiter
 y, g = limiter(out, -1.0)
 print('max GR', round(float(D.todb(g).min()), 2), 'dB; LUFS', round(D.lufs(y), 2), 'TP', round(D.true_peak_db(y), 2))
-sf.write(os.path.join(HERE, '..', 'VAMPIRE_EPIDEMIC_FILM_MIX_V2.wav'), y.astype(np.float32), SR, subtype='PCM_24')
+sf.write(ARGS[1] if len(ARGS) > 1 else os.path.join(HERE, '..', 'VAMPIRE_EPIDEMIC_FILM_MIX_V2.wav'), y.astype(np.float32), SR, subtype='PCM_24')
