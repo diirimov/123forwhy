@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/k2_body.js"></script>
+<script>
+window.ready=Promise.resolve(); initPost();
+window.renderFrame=function(t){const c=document.getElementById('c'),ctx=c.getContext('2d');ctx.fillStyle='#3a4a3a';ctx.fillRect(0,0,W,H);
+ [0,0.15,0.3,0.5,0.7,0.85,1].forEach((u,i)=>{ const x=180+(i%3)*360, y=330+Math.floor(i/3)*620; ctx.save(); ctx.beginPath(); ctx.rect(x-180,y-310,360,620); ctx.clip();
+   face(ctx,x,y,0.62,agedPersona(u),{yaw:0.2,browIn:0.2,press:0.2},LIGHTS.sun,t,{}); ctx.restore(); ctx.fillStyle='#fff'; ctx.font='30px sans-serif'; ctx.fillText(u.toFixed(2),x-160,y-270); });
+};
+</script></body></html>
