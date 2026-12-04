@@ -178,7 +178,7 @@ def mix(T, kicks):
     return bus, stems
 
 
-SECTION_DB = {"intro": -1.0, "rise": -0.5, "drop_1": 0.0, "spirit": -0.6, "build": -0.3, "drop_2": 0.3,
+SECTION_DB = {"intro": -1.0, "rise": -1.5, "drop_1": 0.0, "spirit": -0.6, "build": -0.3, "drop_2": 0.3,
               "frenzy": 0.8, "last_call": 0.8, "return": -1.0}
 
 

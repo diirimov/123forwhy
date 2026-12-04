@@ -16,7 +16,7 @@ only: the animation comes later and syncs to the beat map.
 |---|---|
 | `THE_DEAD_QUEENS_DANCE_FINAL.wav` | the master |
 | `stems/DQD_01..10_*.wav` | 10 instrumental stems, 48 kHz / 24-bit: kick, drums, percussion, crowd (claps/stomps), bass, valiha lead, valiha ostinato, sodina flute, atmosphere, fx/transitions. Each carries its own reverb. They have the master's EQ and gain but not its compressor and limiter, and share one common trim, so summed they rebuild the master (correlation 0.995). |
-| `THE_DEAD_QUEENS_DANCE_BEATMAP.json` | BPM, every beat (time, bar, beat, downbeat, frame at 30/60 fps), sections, hook phrase onsets, every kick and clap, and about 190 ranked sync events (strength 3 = drops, stop-time hits, loop) |
+| `THE_DEAD_QUEENS_DANCE_BEATMAP.json` | BPM, every beat (time, bar, beat, downbeat, frame at 30/60 fps), sections, hook phrase onsets, every kick and clap, and 57 ranked sync events (strength 3 = drops, stop-time hits, loop) |
 | `THE_DEAD_QUEENS_DANCE_BEATMAP_beats.csv` | the beat grid as a spreadsheet |
 | `THE_DEAD_QUEENS_DANCE_BEATMAP.md` | readable sync sheet: sections + key sync points |
 | `source/` | the generator (rebuild below) |

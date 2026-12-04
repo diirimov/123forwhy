@@ -58,7 +58,7 @@ Beat *i* is at *i* × 60/142 s exactly (first downbeat 0.000 s). All beats are i
 
 ## Stems
 
-Post-fader, pre-limiter, at the master's gain with one common trim (-3.86 dB): summed, they rebuild the mix (minus the final limiter).
+Post-fader, pre-limiter, at the master's gain with one common trim (-3.88 dB): summed, they rebuild the mix (minus the final limiter).
 
 - `DQD_01_kick.wav`: kick (peak -7.55 dBFS)
 - `DQD_02_drums.wav`: clap, snare, hat, tamb, tom, frame (peak -1.0 dBFS)
@@ -69,4 +69,4 @@ Post-fader, pre-limiter, at the master's gain with one common trim (-3.86 dB): s
 - `DQD_07_valiha_ostinato.wav`: ost, kal (peak -12.31 dBFS)
 - `DQD_08_sodina_flute.wav`: sodina (peak -19.05 dBFS)
 - `DQD_09_atmosphere.wav`: ghost, pad (peak -12.52 dBFS)
-- `DQD_10_fx_transitions.wav`: fx, fx_rev, cym (peak -13.25 dBFS)
+- `DQD_10_fx_transitions.wav`: fx, fx_rev, cym (peak -13.97 dBFS)
