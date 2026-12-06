@@ -177,6 +177,8 @@ At approval it is distilled into this file.
   backgrounds once. Don't let per-frame canvases grow (the Lovestruck recording leak). With `@napi-rs/canvas`,
   `destination-out`/`-in` leaks memory, so use multiply masks. NaN gradients mean a pose was built without
   `P({...})` defaults.
+- **check_memory.sh** used `\b` inside awk (not a word boundary there), so it could never find a delivered
+  episode's ledger entry; fixed 2026-12-06 (exact heading match).
 - **Script loading.** A `const` name clash between scripts silently empties the shot list. Keep the Dead Queen V2
   load order.
 - **Audio.** Check loudness **after AAC**. Run the grit check (`engine/audio/grit_check.py`) on every new track and
@@ -322,8 +324,8 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
 - **TETANUS — THE DEADLY SMILE** (V1 delivered 2026-12-06, awaiting the user's verdict), branch
   `claude/festive-mendel-i3r3yb`, 65.294 s. Music: 136 BPM, approved and locked (`music/TETANUS_FINAL.wav`, sha256
   `de601d32…d9fc`). Line: "He couldn't stop smiling." (bm_george, voice 0.50–2.11 s, 5 dB duck).
-- Final: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_FINAL_1080P60.mp4` (3918 frames; loudness and size in
-  `film/QC_REPORT.md`).
+- Final: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_FINAL_1080P60.mp4` (3918 frames, −12.5 LUFS / −1.0 dBFS after AAC,
+  60.4 MB; `film/QC_REPORT.md`).
 - User feedback, in their words: see §5 TETANUS and `episodes/tetanus_deadly_smile/FEEDBACK_LOG.md`.
 - New lessons (also in §4–§6): stutter notes → facial muscle groups; sig hits → spasms; family-story structure for a
   medical episode; separate modern prevention coda; colour-helper trap; face shade split; sleeves over forearms.

@@ -4,17 +4,17 @@
  "year": "1880",
  "created": "2026-12-06",
  "production_rev": "6852f1e",
- "status": "research",
+ "status": "delivered",
  "soundtrack": {
-  "approved": false,
-  "file": null,
-  "bpm": null,
+  "approved": true,
+  "file": "music/TETANUS_FINAL.wav",
+  "bpm": 136,
   "preview": null
  },
  "film": {
-  "final": null,
-  "frames": null,
-  "duration_s": null
+  "final": "episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_FINAL_1080P60.mp4",
+  "frames": 3918,
+  "duration_s": 65.294
  },
  "engine": "gen2 (Dead Queen V2 stack)",
  "narration_voice": "bm_george"
