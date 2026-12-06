@@ -279,10 +279,48 @@ shot(50.846, 52.941, (ctx, lt, t, dur) => {
 
 // ---------------------------------------------------------------- 27 · TODAY (52.941 – 55.588)
 // a separate, modern world: cold clean light, a clinic tray with the vaccine; the "TODAY" stamp
+const NURSE = Object.assign({}, TT_PERS.nurse, { scrubs: true, collar: '#2a8a8a' });
+// a vaccine vial (glass, aluminium crimp, teal flip cap, a plain label), origin at the base centre
+function c_vial(ctx, x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+    ctx.fillStyle = 'rgba(220,236,244,0.75)'; ctx.beginPath(); ctx.roundRect(-34, -120, 68, 120, [6, 6, 10, 10]); ctx.fill(); ctx.strokeStyle = 'rgba(90,120,140,0.8)'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = 'rgba(240,248,255,0.55)'; ctx.fillRect(-30, -60, 60, 56);   // the liquid
+    ctx.fillStyle = '#f4f6f6'; ctx.fillRect(-34, -100, 68, 52); ctx.fillStyle = '#2a8a8a'; ctx.fillRect(-34, -100, 68, 10); ctx.fillStyle = '#5a6a70'; ctx.fillRect(-24, -84, 48, 4); ctx.fillRect(-24, -76, 36, 3); ctx.fillRect(-24, -69, 42, 3);
+    ctx.fillStyle = lg(ctx, -24, 0, 24, 0, [[0, '#8a9aa4'], [0.5, '#e8f0f4'], [1, '#7a8a94']]); ctx.fillRect(-24, -146, 48, 26); ctx.fillStyle = '#2aa0a0'; ctx.beginPath(); ctx.roundRect(-26, -160, 52, 16, 4); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(-26, -116, 6, 110); ctx.restore(); }
+// the worktop in the foreground: a white counter edge, a steel tray with the syringe (sterile wrap), swabs, a box of plasters
+function c_counter(ctx, t, y, o = {}) {
+    ctx.fillStyle = lg(ctx, 0, y - 20, 0, H, [[0, '#f2f6f6'], [0.08, '#dfe8ea'], [0.12, '#b8c8cc'], [1, '#8aa0a6']]); ctx.fillRect(-20, y - 20, W + 40, H);
+    ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.fillRect(-20, y - 22, W + 40, 6);
+    // the cabinet front below the worktop: drawer and door panels, steel handles, a soft reflection of the window
+    for (let k = 0; k < 4; k++) { const x0 = 10 + k * 268; ctx.fillStyle = lg(ctx, 0, y + 130, 0, H, [[0, '#c4d2d6'], [1, '#8a9ca2']]); ctx.beginPath(); ctx.roundRect(x0, y + 150, 256, 150, 8); ctx.fill(); ctx.beginPath(); ctx.roundRect(x0, y + 314, 256, H - y - 300, 8); ctx.fill();
+        ctx.fillStyle = '#e8eef0'; ctx.beginPath(); ctx.roundRect(x0 + 88, y + 214, 80, 12, 6); ctx.fill(); ctx.beginPath(); ctx.roundRect(x0 + 200, y + 400, 12, 120, 6); ctx.fill(); }
+    ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.moveTo(600, y + 150); ctx.lineTo(820, y + 150); ctx.lineTo(700, H); ctx.lineTo(480, H); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.translate(560, y + 40); ctx.fillStyle = lg(ctx, -300, -40, 300, 40, [[0, '#9aa8ae'], [0.5, '#e8eef0'], [1, '#8a989e']]); ctx.beginPath(); ctx.roundRect(-300, -46, 600, 120, 26); ctx.fill(); ctx.strokeStyle = 'rgba(60,80,90,0.5)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = 'rgba(240,250,255,0.9)'; ctx.beginPath(); ctx.roundRect(-40, -10, 300, 34, 10); ctx.fill(); ctx.fillStyle = '#2a8a8a'; ctx.fillRect(-30, -4, 120, 22); ctx.fillStyle = 'rgba(160,180,190,0.9)'; ctx.fillRect(90, -2, 150, 18);
+    for (const [x0, y0] of [[-240, -6], [-180, 10]]) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(x0, y0, 70, 46, 6); ctx.fill(); ctx.strokeStyle = 'rgba(120,140,150,0.5)'; ctx.lineWidth = 2; ctx.stroke(); }
+    if (!o.vialTaken) { contactShadow(ctx, -90, 20, 50, 0.4); c_vial(ctx, -90, 20, 0.9); }
+    ctx.restore();
+    // the box of plasters at the right edge
+    ctx.fillStyle = '#e8eef0'; ctx.fillRect(880, y - 120, 200, 120); ctx.fillStyle = '#2a8a8a'; ctx.fillRect(880, y - 120, 200, 26); ctx.fillStyle = '#e8c8a0'; ctx.beginPath(); ctx.roundRect(910, y - 70, 80, 30, 14); ctx.fill(); }
 shot(52.941, 55.588, (ctx, lt, t, dur) => {
-    const cam = { x: lt * 10, y: 430 - lt * 20, z: 1.15 + lt * 0.04, r: 0 };
-    ttClinic(ctx, t, cam);
-    layer(ctx, cam, 1.0, () => { for (const p of PINGS) if (t >= p && t < p + 0.5) glow(ctx, 420, 1270, 160, '#ffffff', 0.7 * Math.exp(-(t - p) / 0.12)); });
+    // V2: a real modern room with depth (window light, cabinets, bokeh), the nurse in scrubs behind the counter; her
+    // gloved hand picks up the vial (53.3), lifts it to eye level and checks it; on 54.5 she looks up with a warm,
+    // reassuring smile: a different world from 1880 (cool daylight, clean whites, teal)
+    const cam = { x: 60 + lt * 10, y: -420 - lt * 10, z: 1.25 + lt * 0.02, r: 0 };
+    soft(ctx, 'clin27', 6, c => ttClinic(c, t, cam));
+    ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(0, 0, W, H);
+    glow(ctx, 900, 380, 520, '#ffffff', 0.35);                                   // the window behind her, blooming
+    const pick = smooth(span(t, 53.25, 53.7)), lift = smooth(span(t, 53.7, 54.3)), look = smooth(span(t, 54.45, 54.8));
+    const exN = ttMix(ttMix(TT_EX.neutral, { lookX: -0.15, lookY: 0.6, browIn: 0.15 }, 1), { lookX: 0.05, lookY: 0.05, smile: 0.55, cheek: 0.35, squint: 0.2 }, look);
+    exN.yaw = -0.12 + 0.1 * look; exN.pitch = 0.08 * (1 - look) * (1 - lift) + 0.03; exN.blink = lt > 2.2 && lt < 2.28 ? 1 : 0;
+    ttFace(ctx, 560, 700 + 14 * (1 - look), 1.02, NURSE, exN, LT_CLIN, t);
+    // scrubs: a V-neck teal top over the bust's collar line, a lanyard
+    c_counter(ctx, t, 1130, { vialTaken: pick > 0.5 });
+    // her gloved hand: down to the tray, takes the vial between thumb and fingers, lifts it to her eye line, turns it
+    const hx = lerp(lerp(640, 480, pick), 700, lift), hy = lerp(lerp(1240, 1160, pick), 960, easeInOut(lift, 2)), rot = lerp(-0.7, -0.35 + 0.12 * Math.sin(t * 2.4), lift);
+    if (pick > 0.5) c_vial(ctx, hx + 6, hy - 30, 0.95, rot);
+    armHand(ctx, hx, hy, 0.75, rot, -1, GLOVE, LT_CLIN, { curl: lerp(0.3, 0.62, pick), spread: 0, armLen: 300 }, '#2a8a8a', null);
+    for (const p of PINGS) if (t >= p && t < p + 0.5) glow(ctx, hx + 6, hy - 90, 120, '#ffffff', 0.6 * Math.exp(-(t - p) / 0.12));
     // TODAY: a stamp that lands on the crash, then sits; a hairline rule
     const q = easeOut(clamp(lt / 0.18), 3), y = 300;
     ctx.save(); ctx.translate(W / 2, y); ctx.scale(1.6 - 0.6 * q, 1.6 - 0.6 * q); ctx.globalAlpha = q; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -291,8 +329,8 @@ shot(52.941, 55.588, (ctx, lt, t, dur) => {
 }, { post: { grade: 'rgba(120,170,190,0.08)', grain: 0.04, vig: 0.4 }, name: 'TODAY' });
 
 // ---------------------------------------------------------------- 28 · THE INJECTION, THE PLASTER, THE NOD (55.588 – 58.235)
-const MOM = Object.assign({}, ANNA, { name: 'mother', hair: 'bun', hairCol: '#2a1a12', seed: 101, age: 0.2, shirt: '#6a8aa8', collar: '#6a8aa8' });
-const GIRL = Object.assign({}, LENA, { name: 'girl', hairCol: '#4a2a16', seed: 111, freckles: 0.15, shirt: '#e8a040', collar: '#e8a040' });
+const MOM = Object.assign({}, ANNA, { name: 'mother', hair: 'bun', hairCol: '#2a1a12', seed: 101, age: 0.2, shirt: '#6a8aa8', collar: '#6a8aa8', modern: true });
+const GIRL = Object.assign({}, LENA, { name: 'girl', hairCol: '#4a2a16', seed: 111, freckles: 0.15, shirt: '#e8a040', collar: '#e8a040', modern: true });
 const GLOVE = { base: '#7ab0d8', dark: '#3a6a90', light: '#c8e4f8', lip: '#7ab0d8', lipL: '#7ab0d8', gum: '#7ab0d8' };
 shot(55.588, 58.235, (ctx, lt, t, dur) => {
     soft(ctx, 'clin28', 6, c => ttClinic(c, t, { x: 120, y: -420, z: 1.3, r: 0 }));
@@ -302,11 +340,15 @@ shot(55.588, 58.235, (ctx, lt, t, dur) => {
     // the mother behind, a hand on her daughter's shoulder; both nod at the end
     const exM = ttMix(TT_EX.grave, TT_EX.hope, 0.4 + 0.6 * nod); exM.yaw = -0.25; exM.lookX = -0.3; exM.lookY = 0.3; exM.pitch = nodP;
     ttFace(ctx, 800, 640, 0.95, MOM, exM, LT_CLIN, t);
-    const exG = ttMix(ttMix(TT_EX.neutral, { browIn: 0.6, squint: 0.5, press: 0.6, lookX: -0.4, lookY: 0.4 }, inj), TT_EX.hope, plas); exG.yaw = 0.15; exG.pitch = nodP * 0.8;
+    const exG = ttMix(ttMix(TT_EX.neutral, { browIn: 0.6, squint: 0.5, press: 0.6, lookX: -0.4, lookY: 0.4 }, inj), TT_EX.hope, plas); exG.yaw = 0.15 + 0.15 * plas; exG.pitch = nodP * 0.8; exG.lookX = lerp(exG.lookX || 0, 0.5, smooth(span(lt, 1.3, 1.6))); exG.lookY = lerp(exG.lookY || 0, -0.25, smooth(span(lt, 1.3, 1.6)));
     ttFace(ctx, 520, 760, 1.1, GIRL, exG, LT_CLIN, t);
     // her bare upper arm below the short sleeve; the nurse (off screen left): a quick injection, then a plaster
-    ctx.fillStyle = ttLimbG(ctx, 300, 1110, 280, 1650, 60, GIRL.skin.base, 0.15, 0.5); tube(ctx, 300, 1110, 280, 1650, 70, 58, 4); ctx.fill(); ctx.strokeStyle = TT_INK; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.fillStyle = '#e8a040'; tube(ctx, 318, 1090, 300, 1160, 96, 90, 3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = ttLimbG(ctx, 292, 1110, 278, 1640, 46, GIRL.skin.base, 0.15, 0.5); tube(ctx, 292, 1110, 278, 1640, 50, 42, 4); ctx.fill(); ctx.strokeStyle = TT_INK; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = '#e8a040'; tube(ctx, 300, 1086, 294, 1150, 62, 56, 3); ctx.fill(); ctx.stroke();
+    // the mother's arm round her: a hand resting on the far shoulder
+    armHand(ctx, 742, 1150, 0.62, -0.95, -1, MOM.skin, LT_CLIN, { curl: 0.35, spread: 0.05, armLen: 420 }, '#6a8aa8', null);
+    // the nurse in the near foreground (left), out of focus: a teal shoulder and sleeve
+    soft(ctx, 'nursefg', 8, c => { c.fillStyle = '#2a8a8a'; c.beginPath(); c.ellipse(-60, 1500, 230, 520, 0.15, 0, TAU); c.fill(); c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(120, 1100, 20, 600); });
     if (plas > 0) { ctx.save(); ctx.translate(292, 1230); ctx.rotate(1.55); ctx.globalAlpha = plas; ctx.fillStyle = '#e8c8a0'; ctx.beginPath(); ctx.roundRect(-46, -20, 92, 40, 20); ctx.fill(); ctx.fillStyle = '#f4e0c4'; ctx.fillRect(-16, -14, 32, 28); ctx.strokeStyle = 'rgba(120,90,60,0.5)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); }
     if (inj > 0.01) { const sx = lerp(60, 258, inj), sy = 1240;   // the syringe body; its tip meets the arm at the edge (no needle shown)
         ctx.save(); ctx.translate(sx, sy); ctx.fillStyle = 'rgba(240,250,255,0.9)'; ctx.fillRect(-230, -18, 210, 36); ctx.strokeStyle = 'rgba(120,140,160,0.9)'; ctx.lineWidth = 3; ctx.strokeRect(-230, -18, 210, 36); ctx.fillStyle = '#2a8a8a'; ctx.fillRect(-244, -26, 14, 52); ctx.fillRect(-300 + 40 * inj, -7, 56, 14); ctx.fillStyle = '#c8d0d8'; ctx.fillRect(-20, -5, 20, 10); ctx.restore();

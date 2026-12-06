@@ -384,6 +384,9 @@ bash tools/qc.sh ../<NAME>_FINAL_1080P60.mp4
 - Colour traps (TETANUS): `shade()`/`tint()` return rgba strings; feeding them back into `col()`/`shade()` renders
   black. A face form-shade gradient sized by the light direction becomes a hard split down a nearly front-lit face:
   span the face and scale the alpha. Draw sleeves over `ttHand` forearms on clothed characters.
+- Rig traps (TETANUS V2): in `ttHand` the forearm runs along (−sin rot, cos rot), so an arm pointing the wrong way is a
+  sign error in rot. To avoid puppet motion, drive bodies with pose *functions* sampled with per-chain lag (`figF`),
+  not limbs rotated around fixed joints. Draw a slipping prop after the hand that held it.
 - Deliver as `<NAME>_FINAL_1080P60.mp4` (or `_V2_FINAL_1080P60.mp4`), H.264 High, yuv420p, 60/1 CFR, AAC 320k 48 kHz.
 
 ---
@@ -415,7 +418,7 @@ bash tools/qc.sh ../<NAME>_FINAL_1080P60.mp4
 
 ## 10. QC checklist (every item was a real user complaint)
 
-**Opening (0–5 s):** frame 0 is inside the story, moving and strong; the narration is subtitled; the title card
+**Opening (0–5 s):** frame 0 is inside the story, moving and strong, with no fade from black (TETANUS V2 complaint); the narration is subtitled; the title card
 doesn't collide with captions; something changes on almost every beat.
 
 **Frames and backgrounds:** no empty sky, black gap, bare floor or abstract diagonal; streets lined to the vanishing

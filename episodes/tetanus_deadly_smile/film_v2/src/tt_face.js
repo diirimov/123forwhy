@@ -602,6 +602,18 @@ function ttBust(ctx, P, e, Lt, t, o) {
         ctx.fillStyle = '#f4f0e8'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 8, top - 40); ctx.lineTo(sd * (nk + 6), top - 64); ctx.lineTo(sd * 30, top - 6); ctx.closePath(); ctx.fill(); }
         ctx.fillStyle = '#0e0c0e'; ctx.beginPath(); ctx.moveTo(-34, top - 34); ctx.lineTo(34, top - 34); ctx.lineTo(18, top + 6); ctx.lineTo(-18, top + 6); ctx.closePath(); ctx.fill(); ellipse(ctx, 0, top - 14, 16, 16); ctx.fill();
         rim(shW + 8);
+    } else if (P.scrubs || P.modern) {
+        // V2: modern clothes for the TODAY scenes. Scrubs: a teal V-neck top and a lanyard badge; modern: a soft knit
+        // or T-shirt with a ribbed crew neck (no 1880 collar, brooch or shawl)
+        const c = P.collar || '#3a8a8a'; cloth(c, 0); folds(c, 6, 9);
+        if (P.scrubs) { ctx.fillStyle = S.base; ctx.beginPath(); ctx.moveTo(-nk - 6, top - 26); ctx.lineTo(nk + 6, top - 26); ctx.lineTo(0, top + 120); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = col(S.dark, 0.35); ctx.beginPath(); ctx.moveTo(-nk + 4, top - 26); ctx.lineTo(nk - 4, top - 26); ctx.lineTo(0, top + 40); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = shade(c, 0.35); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-nk - 10, top - 30); ctx.lineTo(0, top + 124); ctx.lineTo(nk + 10, top - 30); ctx.stroke();
+            ctx.strokeStyle = '#1e3a5a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-nk + 2, top - 30); ctx.quadraticCurveTo(-60, top + 200, -40, top + 320); ctx.moveTo(nk - 2, top - 30); ctx.quadraticCurveTo(10, top + 200, -20, top + 320); ctx.stroke();
+            ctx.fillStyle = '#f4f6f6'; ctx.beginPath(); ctx.roundRect(-78, top + 316, 96, 120, 8); ctx.fill(); ctx.fillStyle = '#2a8a8a'; ctx.fillRect(-78, top + 316, 96, 22); ctx.fillStyle = '#9aa8ae'; ctx.fillRect(-64, top + 352, 40, 46); }
+        else { ctx.strokeStyle = shade(c, 0.25); ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(-nk - 10, top - 26); ctx.quadraticCurveTo(0, top + 26, nk + 10, top - 26); ctx.stroke();
+            ctx.strokeStyle = col(shade(c, 0.45), 0.5); ctx.lineWidth = 2; for (let k = -4; k <= 4; k++) { ctx.beginPath(); ctx.moveTo(k * (nk / 4), top - 26 + Math.abs(k) * 0); ctx.lineTo(k * (nk / 4) * 1.05, top - 12 + (16 - Math.abs(k) * 3)); ctx.stroke(); } }
+        rim(shW + 8);
     } else if (P.female) {
         const dress = P.collar || '#3e4a5e'; cloth(dress, 0);
         folds(dress, 6, 9);

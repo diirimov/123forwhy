@@ -1,6 +1,6 @@
 # TETANUS — THE DEADLY SMILE
 
-Status: **delivered for review** (V1 film) · Created 2026-12-06 · branch `claude/festive-mendel-i3r3yb`.
+Status: **V2 delivered for review** (V1 kept as backup) · Created 2026-12-06 · branch `claude/festive-mendel-i3r3yb`.
 Story: fiction set in a real historical situation. **Emil**, a village blacksmith in 1880; his wife **Anna**; their
 daughter **Lena** (7); the village doctor. A rusty nail, lockjaw, the "sardonic smile", spasms, opisthotonus. In
 1880 there was no treatment. The ending is a modern prevention message kept visually separate (cold clinical
@@ -34,6 +34,24 @@ grade, "TODAY"). The fictional Emil is **not** cured by it: the film returns to 
     then the muscles lock half-way.
   - **Opisthotonus** (`ttArchBody`): a clear side view on the bed with no blanket over him; the doctor holds his
     shoulders while Anna recoils.
+
+## V2 — final quality polish (`film_v2/`, `TETANUS_THE_DEADLY_SMILE_V2_FINAL_1080P60.mp4`)
+V1 and its source (`film/`) are untouched. V2 keeps the approved soundtrack (same `FILM_MIX_V2.wav`, sha256
+`2320fbc7…`), the story, captions style, the ending and the one narration line; it rebuilds the weakest scenes.
+
+| Area | What changed in V2 (and where) |
+|---|---|
+| Delivery check | V1 re-probed: h264 1080×1920, 60/1, 3918 frames. A 512×910 / 30 fps stream is the chat-preview transcode, not the file. V2 rendered natively (Chromium canvas 1080×1920, 60 fps, 3918 frames). |
+| Hook (0–3.53) | No black fade: frame 0 is already mid-contraction. Each dulcimer stutter fires one muscle group, hard and one-sided (masseter + one cheek yanked, brow knot + one eye squeezed, a flash grin, neck cords + chin lift), with head jerks and camera punches; the eyes stay wide and wet with fear (pupils contract, white above the iris) throughout. `hookFace`, `tt_face.js` (fear eyes, stronger mouth asymmetry). The end freeze dissolves into the exact frame-0 image, so the loop is seamless. |
+| Bodies (`tt_body.js`) | Weight shift and contrapposto (pelvis tilt, free-leg heel lift), shoulder girdle that lifts/reaches with the arm, wrists that drag behind hand motion and bend, finger curl/spread with speed, cloth tension folds from the armpit and spiral folds on twists; `figF` samples the pose function in the past so the head leads the turn, hands follow through, skirts and braids lag (stateless). |
+| Father–daughter (7–14, 59.6) | Shot 4 closer, the head leads his turn, he sets the hammer down and opens his arm. Shot 5 is now a two-shot of faces: the sooty finger pulls back, travels, boops her nose on the kick; her nose wrinkles, she grabs his finger, laughs first, his laugh follows 0.12 s later; a soot dot stays on her nose. The same framing returns golden as the memory (shot 30). Shot 7: he looks up from rubbing his boot and waves it off; she frowns and shifts her weight; the fill dives to the boot. |
+| Cup (30.0–33.1) | Four motivated shots: (a) Emil propped in bed, Anna steadies the cup and lets go; (b) ECU: the tremor grows, water slops, on the 31.084 gasp the hand cramps and squeezes the cup out, Anna's hand grabs too late; (c) 31.323 impact at floor level with Emil and Anna jolting in the soft background in the same frame; (d) the spasm the sound set off (head driven back, neck cords, Anna's hand over her mouth). Caption: "A sound could / trigger a spasm." |
+| Opisthotonus (34.85, 38.8–41.9) | New anatomical side-view rig `ttArchBody2` (skeleton → contour: rib cage, taut belly, pelvis, thigh, knee, calf; nightshirt taut over the ribs, a visible air gap under the arch). Tension travels neck → shoulders → spine → limbs; jolts re-tighten it. The doctor's hands on shoulder and chest, Anna's hand over her mouth while holding Lena, low candle key in the foreground. |
+| Medical | Wound: wide channel → tilted macro of the germinating pocket. Nerve: wide (toxin climbs) → close on the jamming synapse → match-dissolve to Emil's locked jaw. Runaway: nerve → his back muscles pulsing on a dutch-angled anatomical body. Breathing: chest lock → his face straining for air. |
+| Modern (52.9–58.2) | Nurse in teal scrubs (new modern clothing branch in `tt_face.js`) behind a real counter; her gloved hand picks up the vial and checks it, then she looks up with a reassuring smile. Injection shot: modern sweater/T-shirt for mother and child, the mother's arm round her, the nurse as a soft foreground shape. |
+
+Rebuild V2: same commands as below, from `episodes/tetanus_deadly_smile/film_v2`, output
+`../TETANUS_THE_DEADLY_SMILE_V2_FINAL_1080P60.mp4`. QC: `film_v2/QC_REPORT.md`.
 
 ## Sync table (time → music → picture)
 | Time (s) | Music event | Picture |

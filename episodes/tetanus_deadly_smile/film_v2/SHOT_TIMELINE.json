@@ -1,0 +1,411 @@
+{
+ "duration": 65.294,
+ "frames": 3918,
+ "fps": 60,
+ "shots": [
+  {
+   "n": 1,
+   "a": 0,
+   "b": 3.529,
+   "f0": 0,
+   "f1": 211,
+   "name": "hook ECU",
+   "captions": [
+    "He couldn't stop smiling."
+   ]
+  },
+  {
+   "n": 2,
+   "a": 3.529,
+   "b": 5.294,
+   "f0": 212,
+   "f1": 317,
+   "name": "forge low",
+   "captions": [
+    "1880. Emil, the / village blacksmith."
+   ]
+  },
+  {
+   "n": 3,
+   "a": 5.294,
+   "b": 7.059,
+   "f0": 318,
+   "f1": 423,
+   "name": "forge insert",
+   "captions": [
+    "1880. Emil, the / village blacksmith."
+   ]
+  },
+  {
+   "n": 4,
+   "a": 7.059,
+   "b": 8.824,
+   "f0": 424,
+   "f1": 528,
+   "name": "Lena runs in",
+   "captions": [
+    "His daughter Lena / loved his smile."
+   ]
+  },
+  {
+   "n": 5,
+   "a": 8.824,
+   "b": 10.588,
+   "f0": 529,
+   "f1": 634,
+   "name": "the nose boop",
+   "captions": [
+    "His daughter Lena / loved his smile."
+   ]
+  },
+  {
+   "n": 6,
+   "a": 10.588,
+   "b": 12.353,
+   "f0": 635,
+   "f1": 740,
+   "name": "the nail",
+   "captions": [
+    "Then a rusty nail / pierced his foot."
+   ]
+  },
+  {
+   "n": 7,
+   "a": 12.353,
+   "b": 14.118,
+   "f0": 741,
+   "f1": 846,
+   "name": "waves it off",
+   "captions": [
+    "Then a rusty nail / pierced his foot."
+   ]
+  },
+  {
+   "n": 8,
+   "a": 14.118,
+   "b": 15.882,
+   "f0": 847,
+   "f1": 952,
+   "name": "micro: the channel",
+   "captions": [
+    "Spores from the soil / slipped into the wound."
+   ]
+  },
+  {
+   "n": 9,
+   "a": 15.882,
+   "b": 17.647,
+   "f0": 953,
+   "f1": 1058,
+   "name": "micro: germination",
+   "captions": [
+    "Spores from the soil / slipped into the wound."
+   ]
+  },
+  {
+   "n": 10,
+   "a": 17.647,
+   "b": 19.412,
+   "f0": 1059,
+   "f1": 1164,
+   "name": "nerve: the toxin climbs",
+   "captions": [
+    "Their toxin stops / muscles from relaxing."
+   ]
+  },
+  {
+   "n": 11,
+   "a": 19.412,
+   "b": 21.176,
+   "f0": 1165,
+   "f1": 1270,
+   "name": "nerve: the synapse jams → jaw",
+   "captions": [
+    "Their toxin stops / muscles from relaxing."
+   ]
+  },
+  {
+   "n": 12,
+   "a": 21.176,
+   "b": 22.941,
+   "f0": 1271,
+   "f1": 1375,
+   "name": "supper",
+   "captions": [
+    "Days later, / his jaw locked shut."
+   ]
+  },
+  {
+   "n": 13,
+   "a": 22.941,
+   "b": 24.706,
+   "f0": 1376,
+   "f1": 1481,
+   "name": "lockjaw ECU",
+   "captions": [
+    "Days later, / his jaw locked shut."
+   ]
+  },
+  {
+   "n": 14,
+   "a": 24.706,
+   "b": 26.471,
+   "f0": 1482,
+   "f1": 1587,
+   "name": "Lena fades",
+   "captions": [
+    "Lena thought he was / smiling at her."
+   ]
+  },
+  {
+   "n": 15,
+   "a": 26.471,
+   "b": 28.235,
+   "f0": 1588,
+   "f1": 1693,
+   "name": "OTS Lena",
+   "captions": [
+    "Lena thought he was / smiling at her."
+   ]
+  },
+  {
+   "n": 16,
+   "a": 28.235,
+   "b": 30,
+   "f0": 1694,
+   "f1": 1799,
+   "name": "street run",
+   "captions": [
+    "Anna ran for the doctor."
+   ]
+  },
+  {
+   "n": 17,
+   "a": 30,
+   "b": 30.662,
+   "f0": 1800,
+   "f1": 1839,
+   "name": "cup: the hand closes round it",
+   "captions": [
+    "Anna ran for the doctor."
+   ]
+  },
+  {
+   "n": 18,
+   "a": 30.662,
+   "b": 31.323,
+   "f0": 1840,
+   "f1": 1878,
+   "name": "cup: the grip fails",
+   "captions": [
+    "A sound could / trigger a spasm."
+   ]
+  },
+  {
+   "n": 19,
+   "a": 31.323,
+   "b": 31.912,
+   "f0": 1879,
+   "f1": 1914,
+   "name": "cup drop",
+   "captions": [
+    "A sound could / trigger a spasm."
+   ]
+  },
+  {
+   "n": 20,
+   "a": 31.912,
+   "b": 33.088,
+   "f0": 1915,
+   "f1": 1984,
+   "name": "the sound triggers a spasm",
+   "captions": [
+    "A sound could / trigger a spasm."
+   ]
+  },
+  {
+   "n": 21,
+   "a": 33.088,
+   "b": 34.853,
+   "f0": 1985,
+   "f1": 2090,
+   "name": "doctor exam",
+   "captions": [
+    "The doctor knew it: / tetanus."
+   ]
+  },
+  {
+   "n": 22,
+   "a": 34.853,
+   "b": 36.176,
+   "f0": 2091,
+   "f1": 2170,
+   "name": "major spasm",
+   "captions": [
+    "The doctor knew it: / tetanus."
+   ]
+  },
+  {
+   "n": 23,
+   "a": 36.176,
+   "b": 38.382,
+   "f0": 2171,
+   "f1": 2302,
+   "name": "insert montage",
+   "captions": []
+  },
+  {
+   "n": 24,
+   "a": 38.824,
+   "b": 41.912,
+   "f0": 2329,
+   "f1": 2514,
+   "name": "opisthotonus",
+   "captions": [
+    "His back arched / like a drawn bow."
+   ]
+  },
+  {
+   "n": 25,
+   "a": 41.912,
+   "b": 43.235,
+   "f0": 2515,
+   "f1": 2593,
+   "name": "ECU tilted",
+   "captions": [
+    "His mind stayed awake / through it all."
+   ]
+  },
+  {
+   "n": 26,
+   "a": 43.235,
+   "b": 44.338,
+   "f0": 2594,
+   "f1": 2659,
+   "name": "nerve runaway",
+   "captions": [
+    "His mind stayed awake / through it all."
+   ]
+  },
+  {
+   "n": 27,
+   "a": 44.338,
+   "b": 45.441,
+   "f0": 2660,
+   "f1": 2725,
+   "name": "the back muscles lock",
+   "captions": [
+    "His mind stayed awake / through it all."
+   ]
+  },
+  {
+   "n": 28,
+   "a": 45.441,
+   "b": 48.088,
+   "f0": 2726,
+   "f1": 2884,
+   "name": "breathing",
+   "captions": [
+    "Spasms could stop / his breathing."
+   ]
+  },
+  {
+   "n": 29,
+   "a": 48.088,
+   "b": 48.971,
+   "f0": 2885,
+   "f1": 2937,
+   "name": "he cannot breathe",
+   "captions": [
+    "Spasms could stop / his breathing."
+   ]
+  },
+  {
+   "n": 30,
+   "a": 48.971,
+   "b": 50.846,
+   "f0": 2938,
+   "f1": 3050,
+   "name": "doorway",
+   "captions": [
+    "In 1880, / there was no cure."
+   ]
+  },
+  {
+   "n": 31,
+   "a": 50.846,
+   "b": 52.941,
+   "f0": 3051,
+   "f1": 3175,
+   "name": "window snuff",
+   "captions": [
+    "In 1880, / there was no cure."
+   ]
+  },
+  {
+   "n": 32,
+   "a": 52.941,
+   "b": 55.588,
+   "f0": 3176,
+   "f1": 3334,
+   "name": "TODAY",
+   "captions": [
+    "Today, a vaccine / prevents tetanus."
+   ]
+  },
+  {
+   "n": 33,
+   "a": 55.588,
+   "b": 58.235,
+   "f0": 3335,
+   "f1": 3493,
+   "name": "injection",
+   "captions": [
+    "Today, a vaccine / prevents tetanus.",
+    "Deep wounds need / urgent medical care."
+   ]
+  },
+  {
+   "n": 34,
+   "a": 58.235,
+   "b": 59.559,
+   "f0": 3494,
+   "f1": 3573,
+   "name": "cold forge",
+   "captions": [
+    "Deep wounds need / urgent medical care."
+   ]
+  },
+  {
+   "n": 35,
+   "a": 59.559,
+   "b": 61.765,
+   "f0": 3574,
+   "f1": 3705,
+   "name": "memory",
+   "captions": []
+  },
+  {
+   "n": 36,
+   "a": 61.765,
+   "b": 63.529,
+   "f0": 3706,
+   "f1": 3811,
+   "name": "genuine smile",
+   "captions": [
+    "The smile was / never happiness."
+   ]
+  },
+  {
+   "n": 37,
+   "a": 63.529,
+   "b": 65.294,
+   "f0": 3812,
+   "f1": 3917,
+   "name": "final risus",
+   "captions": [
+    "The smile was / never happiness."
+   ]
+  }
+ ]
+}

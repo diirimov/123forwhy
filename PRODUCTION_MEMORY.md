@@ -1,6 +1,6 @@
 # PRODUCTION_MEMORY.md — what this channel has learned
 
-Last updated: 2026-12-06 (TETANUS — THE DEADLY SMILE V1 film delivered; production system covers all 15 archived episodes)
+Last updated: 2026-12-06 (TETANUS — THE DEADLY SMILE V2 final-quality polish delivered; production system covers all 15 archived episodes)
 
 This file is the channel's memory across Claude accounts and conversations. CLAUDE.md is the **rulebook** (how to
 make an episode). This file is the **history behind the rules**: what the user asked for, what they rejected, what
@@ -132,6 +132,11 @@ At approval it is distilled into this file.
 | Close-up portrait engine with acted illness (sweat, tears, a skull transform) | English Sweat V2/V3 | Emotional close-ups. |
 | Medical episode told through a family: genuine smile early (Lena), the same face as an involuntary risus later; a modern prevention message kept visually separate (cold clinical grade, "TODAY") and the fictional patient *not* cured by it | TETANUS V1 | The user asked for exactly this; the contrast of the two smiles is the payoff |
 | Stutter notes of the hook drive single facial muscle groups (brow, masseter, cheek, neck cord); the sig hits of the track are the patient's spasms (cup drop, jolt, arch, breath lock, candle) | TETANUS V1 | The sick character never dances, yet everything is locked to the music |
+| Lagged-pose body rig (`figF` + pose *functions* sampled in the past per chain: shoulders/torso lead, elbows, wrists and cloth follow; weight shift and anticipation built into the pose function) | TETANUS V2 | Removes the "puppet rotating around fixed joints" look without any state |
+| Face two-shot for intimate interaction (nose boop on a beat, the child grabs the father's finger, she laughs first and he follows) instead of two full figures side by side | TETANUS V2 | Interaction reads at phone size; the same staging returns as the memory shot near the end |
+| Motivated multi-shot accident (cup: two-shot → ECU cramp on the gasp note → floor impact exactly on the metallic accent → whole-family jolt) | TETANUS V2 | "The sound triggers the spasm" reads as cause and effect, no isolated arm |
+| Progressive opisthotonus (`ttArchBody2`, tension parameters neck → shoulders → spine → limbs ramped across the bars) with the doctor's and family's reactions and a wall shadow, non-graphic | TETANUS V2 | Dramatic and medically responsible; replaces a single static arch |
+| Match-dissolves between medical inserts and the patient (nerve → back muscles → jaw) | TETANUS V2 | Medical shots stop being a slide show and stay tied to the symptoms |
 
 ---
 
@@ -166,6 +171,13 @@ At approval it is distilled into this file.
   "Do not make the sick character dance"; opisthotonus "not hidden under a blanket"; "Do not portray the bacteria
   as physically attacking every nerve"; "Do not imply that the historical character was suddenly cured by modern
   medicine." Fixed in V1: anatomical torso and hammer arc, lived-in sets, cinematic medical scenes, a side-view arch.
+- **TETANUS V2** (2026-12-06, the user's "final quality polish" brief): "remove the dark opening fade"; the hook must
+  show an involuntary smile "contrasted with fear in the eyes"; characters looked like puppets ("do not simply rotate
+  individual limbs around fixed joints"); Emil and Lena must "interact genuinely"; empty workshop, sickroom and cup
+  compositions ("avoid adding random decoration purely to fill space"); the cup's trembling hand and impact on the
+  31.323 accent must read; progressive opisthotonus with better reactions; vary the long medical shots; raise the
+  modern vaccination scene. Also: the film looked like 512×910/30 fps in the chat (that is the chat preview transcode;
+  the file is native 1080×1920/60). Fixed in `film_v2/` (see the README's V2 table).
 
 ---
 
@@ -202,6 +214,17 @@ At approval it is distilled into this file.
   the alpha instead (`tt_face.js`, 2026-12-06).
 - **Hands need sleeves.** A bare forearm tube (`ttHand` arm) reads as a prosthetic on clothed characters; draw the
   sleeve over it (`armHand` in TETANUS `tt_shots_b.js`).
+- **Forearm direction (TETANUS V2).** In `ttHand` fingers point up at rot 0 and the forearm runs along
+  (−sin rot, cos rot). Arms "poking the wrong way" are almost always a sign error in rot; check one still per arm.
+- **Draw order of held props.** Once a cup slips, draw it after the hand, or the hand hides the key action.
+- **Captions vs impacts.** Keep a key impact below or above the caption band (y ≈ 1300–1390); V2's cup impact was
+  first hidden by the caption.
+- **Range deletions.** A bad line-range removal deleted three shots in `tt_shots_c.js`; they were restored from V1 and
+  verified identical. Diff a shot file against its previous version before rendering.
+- **Opening and loop.** No fade from black on frame 0 (the user rejected it); the loop seam is a dissolve of the last
+  shot into the frame-0 shot.
+- **"Low resolution" reports.** The chat preview is a 512-wide 30 fps transcode; verify the real file with ffprobe and
+  say so.
 
 ---
 
@@ -329,6 +352,16 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
 - User feedback, in their words: see §5 TETANUS and `episodes/tetanus_deadly_smile/FEEDBACK_LOG.md`.
 - New lessons (also in §4–§6): stutter notes → facial muscle groups; sig hits → spasms; family-story structure for a
   medical episode; separate modern prevention coda; colour-helper trap; face shade split; sleeves over forearms.
+- **V2 — final quality polish** (2026-12-06, delivered, awaiting the user's verdict; V1 kept as backup). Folder
+  `episodes/tetanus_deadly_smile/film_v2/` (V1 `film/` untouched). Same soundtrack (sha256 verified) and same mix as
+  V1's `FILM_MIX_V2.wav`.
+- Final V2: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V2_FINAL_1080P60.mp4` (@@SPECS@@;
+  `film_v2/QC_REPORT.md`).
+- V2 changes: no opening fade; hook face with per-stutter muscle groups and fear in the eyes; lagged-pose rig
+  (`figF`); father–daughter face two-shots (boop, finger grab, shared laugh, memory reprise); cup told in 4 shots
+  with the impact on 31.323; progressive opisthotonus (`ttArchBody2`) with doctor and family reactions; split and
+  match-dissolved medical inserts; rebuilt modern clinic (nurse in scrubs, vial, counter, mother and child); loop
+  dissolve into frame 0.
 
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>
