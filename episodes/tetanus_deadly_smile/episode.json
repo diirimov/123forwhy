@@ -1,0 +1,21 @@
+{
+ "slug": "tetanus_deadly_smile",
+ "title": "TETANUS \u2014 THE DEADLY SMILE",
+ "year": "1880",
+ "created": "2026-12-06",
+ "production_rev": "6852f1e",
+ "status": "research",
+ "soundtrack": {
+  "approved": false,
+  "file": null,
+  "bpm": null,
+  "preview": null
+ },
+ "film": {
+  "final": null,
+  "frames": null,
+  "duration_s": null
+ },
+ "engine": "gen2 (Dead Queen V2 stack)",
+ "narration_voice": "bm_george"
+}

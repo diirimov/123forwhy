@@ -1,0 +1,3 @@
+de601d329c8f56ab93e1dc6ab92640166a4c2bb94dbe1922f6f44479d9c3d9fc  tetanus/exports/TETANUS_FINAL.wav
+53249e75d7b891367637ac90eec8402f0bcbdb0ad7eff6845cf8aa7c6dcab2e9  tetanus/exports/TETANUS_MUSIC_ONLY.wav
+9b03c087f3d48bc0d88f82fb9d36435d695bbda7a46700aff30ef68892c8b603  tetanus/exports/TETANUS_SFX_STEM.wav
