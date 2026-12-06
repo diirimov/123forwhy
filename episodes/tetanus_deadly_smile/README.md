@@ -39,6 +39,9 @@ grade, "TODAY"). The fictional Emil is **not** cured by it: the film returns to 
 V1 and its source (`film/`) are untouched. V2 keeps the approved soundtrack (same `FILM_MIX_V2.wav`, sha256
 `2320fbc7…`), the story, captions style, the ending and the one narration line; it rebuilds the weakest scenes.
 
+**Delivered V2 (verified, `film_v2/QC_REPORT.md`):** H.264 High 1080×1920, 60/1 CFR, 3918 frames, 65.30 s, AAC 320k 48 kHz,
+−12.5 LUFS integrated / −1.0 dBFS peak after AAC, no black frames, 61.2 MB.
+
 | Area | What changed in V2 (and where) |
 |---|---|
 | Delivery check | V1 re-probed: h264 1080×1920, 60/1, 3918 frames. A 512×910 / 30 fps stream is the chat-preview transcode, not the file. V2 rendered natively (Chromium canvas 1080×1920, 60 fps, 3918 frames). |

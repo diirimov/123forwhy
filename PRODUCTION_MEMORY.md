@@ -355,7 +355,7 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
 - **V2 — final quality polish** (2026-12-06, delivered, awaiting the user's verdict; V1 kept as backup). Folder
   `episodes/tetanus_deadly_smile/film_v2/` (V1 `film/` untouched). Same soundtrack (sha256 verified) and same mix as
   V1's `FILM_MIX_V2.wav`.
-- Final V2: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V2_FINAL_1080P60.mp4` (@@SPECS@@;
+- Final V2: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V2_FINAL_1080P60.mp4` (3918 frames, 1080×1920 60/1, −12.5 LUFS / −1.0 dBFS after AAC, 61.2 MB;
   `film_v2/QC_REPORT.md`).
 - V2 changes: no opening fade; hook face with per-stutter muscle groups and fear in the eyes; lagged-pose rig
   (`figF`); father–daughter face two-shots (boop, finger grab, shared laugh, memory reprise); cup told in 4 shots
