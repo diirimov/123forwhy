@@ -6,7 +6,22 @@ strange diseases, medieval stories and legends. Each episode is a **60–68 s ve
 captions, with every cut, step, head turn and light change locked to the music.
 
 Read this file before doing any work here. It records the established pipeline, the reusable components, the
-house style and every lesson the user had to teach in earlier sessions.
+house style and every lesson the user had to teach in earlier sessions. Then read **`PRODUCTION_MEMORY.md`**:
+the user's feedback, creative preferences, rejected techniques, successful experiments and the episode ledger.
+
+> **The `production` branch is the self-contained production system.** It carries this file, the memory, the
+> skill, the engine (animation and music), the tools, the setup script, the episode template and an archive of
+> every episode (all source, approved masters, narration, user-supplied recordings, model sheets and reference
+> contact sheets). Nothing on it depends on checking out another branch. Start every session with:
+> ```bash
+> git fetch origin production && git checkout -b claude/<new-episode> origin/production   # or work on the session branch
+> bash setup/setup_env.sh && source setup/env.sh && bash setup/verify_env.sh
+> ```
+> Layout: `README.md` (map of the system) · `PRODUCTION_MEMORY.md` · `.claude/skills/historical-music-short/` ·
+> `engine/animation/{gen2,gen2_ref,gen1,extras}` · `engine/audio/{dp_engine,vcsl_engine,yellow_fever_ext,vampire_degrit,grit_check.py}` ·
+> `tools/` (`new_episode.sh`, `new_soundtrack.sh`, `fetch_asset.sh`, `check_memory.sh`, `film/`, `maintenance/`) ·
+> `templates/episode/` · `setup/` · `assets/fonts/` · `archive/` (`episodes/<slug>/`, `MANIFEST.json`,
+> `ASSET_INDEX.tsv`, `reference_sheets/`) · `episodes/<slug>/` (new work, one branch per episode).
 
 > **The user** usually writes in Russian and reviews on a phone, frame by frame. They notice empty backgrounds,
 > strange hands, clipped bodies, missing subtitles, cloned crowds and harsh audio immediately. Reply in the
@@ -31,12 +46,25 @@ house style and every lesson the user had to teach in earlier sessions.
    for approval first (Forgotten Gods v4 shows why: three full songs were rejected before that).
 6. **Commit source early and the MP4 once it is verified.** Keep every MP4 under 100 MB (GitHub hard limit). Never
    commit render segments, CRF-15 masters, `node_modules/`, model files (`*.onnx`, `voices-*.bin`) or `__pycache__/`.
+7. **Update `PRODUCTION_MEMORY.md` after every approved episode** (its §0 lists the steps) and run
+   `bash tools/check_memory.sh` before the final push. A lesson that changes the method is also written into this
+   file in the same commit.
+8. **Never merge episode branches into `main` or wholesale into `production`.** `production` only receives the
+   system itself (engine, tools, docs, memory, archive refreshes).
 
 ---
 
-## 1. Repository map (all work lives on branches)
+## 1. Repository map (episode branches; their content is mirrored in `archive/`)
 
-`git fetch --all` first. The working tree of a fresh branch only shows the `main` placeholder.
+Every branch below is archived on `production` under `archive/episodes/<slug>/` with its original paths: all text
+and source of every version, the approved soundtrack masters, narration WAVs, user-supplied recordings, fonts,
+model sheets and other files under 2 MB. Final MP4s, stems and alternate mixes are listed in
+`archive/ASSET_INDEX.tsv` (branch, commit, path, blob sha, size). `bash tools/fetch_asset.sh finals` restores the
+delivered films bit-exactly, and `--list REGEX` shows the rest. `archive/MANIFEST.json` records provenance (source
+commit per episode). `archive/reference_sheets/<slug>.jpg` shows 24 frames of each final film. Slugs:
+`dancing_plague_1518 possessed_nuns_1632 vampire_epidemic_1732 dead_queens_dance_1863 kuru_laughing_death
+yellow_fever_1793 english_sweat_1528 forgotten_religions pied_piper_1284 danse_macabre brazen_bull weirdest_jobs
+scariest_diseases medieval_medicine dark_christmas_legends`.
 
 ### The channel's historical episodes
 
@@ -63,7 +91,7 @@ house style and every lesson the user had to teach in earlier sessions.
 are git-ignored), `zen-ramanujan-qsxe0r` (a-ha story edit), `fervent-cray-el9rhs` (*Lovestruck*, a romance short).
 They contain useful engineering (renderer memory fixes, Skia pipelines), not house style.
 
-### Reading a branch without switching
+### Reading an original branch without switching (only needed for indexed binaries; `archive/` has the rest)
 ```bash
 git ls-tree -r --name-only origin/claude/<branch>                    # list files
 git show origin/claude/<branch>:<path>                               # print a file
@@ -73,7 +101,7 @@ git log origin/claude/<branch> --not origin/main --format='%h %ad %s%n%b' --date
 
 ---
 
-## 2. The existing skill (read it; it is the condensed pipeline)
+## 2. The skill (read it; it is the condensed pipeline)
 
 `claude/possessed-nuns-soundtrack-gvnd6w:.claude/skills/historical-music-short/` contains `SKILL.md`, six
 references (`style_bible.md`, `music_sync.md`, `rig.md`, `story_and_captions.md`, `production.md`,
@@ -83,10 +111,9 @@ Fever, Forgotten Religions) use **byte-identical copies** of `render.js`, `rende
 toolchain is stable. This CLAUDE.md adds what was learned **after** the skill was written: the audio lessons, the
 engine generation 2 modules and the newer projects.
 
-To use it on a new branch, copy it in (it is not on `main`):
-```bash
-git checkout origin/claude/possessed-nuns-soundtrack-gvnd6w -- .claude/skills/historical-music-short
-```
+It is vendored on `production` at `.claude/skills/historical-music-short/` (byte-identical scripts; SKILL.md and
+two references updated to point at the production layout and the current loudness standard), so Claude Code loads it
+automatically in any session on this branch or a branch made from it.
 
 ---
 
@@ -143,15 +170,22 @@ mastered to 48 kHz / 24-bit. The house sound is a **dark, catchy, period-flavour
 | Deliverables | `<NAME>_FINAL.wav`, stems (they sum to the pre-limiter mix), `<NAME>_BEATMAP.json` / `SYNC.json` (bpm, beats with energy, downbeats, sections, cues, ranked accents, freezes, per-layer event times, every melody note), a CSV, Audacity markers, a README cue sheet and the `source/` generator |
 | QA (`source/qa.py`) | Octave-band balance within about 1–3 dB of the DP master from 40 Hz to 5 kHz; mono fold-down about −0.4 LU; phone-speaker proxy; lead pitch vs score (median within ±5 cents); chord check vs chroma; **grit check** (§9); transient/click scan (`clicks.py`) |
 
-**Music engine lineage** (reuse; don't reinvent):
-- `epic-darwin-hshpai:dancing_plague_1518/source/engine.py`: the DP engine, also used unchanged by
-  `dead_queens/source_v2/engine.py`. Mix and master in `render.py`.
-- `determined-gates-470nj5:english_sweat/source/{instruments,sweat_inst,dsp,samples}.py`: the shared VCSL-based
-  engine, reused by Yellow Fever, Vampire and Pied Piper. Yellow Fever adds `yf_inst.py` (de-gritted violin,
-  marimba, harp, ocarina, slide bass, soft mosquito motif).
-- `ecstatic-planck-owitsf:vampire_epidemic/source/render.py`: `degrit()` and the `VAMP_*` switches.
-- VCSL samples: `git clone --filter=blob:none --no-checkout https://github.com/sgossner/VCSL`, sparse-checkout only
-  the folders listed in `samples.py` / `song.py kits()`, then `export VCSL_DIR=…`. VCSL recorder, harpsichord,
+**Music engine lineage** (reuse; don't reinvent). Vendored in `engine/audio/`; `tools/new_soundtrack.sh SLUG ENGINE`
+copies one into `episodes/<slug>/music/source/` (each soundtrack freezes its own copy):
+- `engine/audio/dp_engine/` (from `dancing_plague_1518/source/`): the DP engine `engine.py`, also used unchanged by
+  `dead_queens/source_v2/engine.py`. Mix and master in `render.py`; `song.py` is the DP composition; `analysis/` is
+  the EP01 reconstruction pipeline; `TRANSCRIPTION.md`.
+- `engine/audio/vcsl_engine/` (from `english_sweat/source/`): the shared VCSL-based engine
+  (`instruments`, `sweat_inst`, `dsp`, `samples`, `qa`), reused by Yellow Fever, Vampire and Pied Piper.
+- `engine/audio/yellow_fever_ext/`: the same engine plus `yf_inst.py` (de-gritted violin, marimba, harp, ocarina,
+  slide bass, soft mosquito motif), `clicks.py`, `chordcheck.py`, `spec.py` and the newest `qa.py`.
+- `engine/audio/vampire_degrit/`: `render.py` with `degrit()` and the `VAMP_*` switches, `vamp_inst.py`,
+  `clean_*_env.sh` (the exact switch sets of the approved clean masters) and `diagnostics/` (grit tables).
+- `engine/audio/grit_check.py`: the grit measurement with a calibration table of every approved master (§9).
+- **Never call** `voice() choir() hum() chant() breath() laugh()` in `instruments.py`: they are the rejected
+  synthesised voices.
+- VCSL samples: `setup/setup_env.sh` shallow-clones the whole library (the
+  engines' glob patterns reach most of it) and writes `VCSL_DIR` into `setup/env.sh`. VCSL recorder, harpsichord,
   marimba, harp, ocarina and balafon files are labelled an **octave off** their sounding pitch: measure and retune
   every zone at load.
 
@@ -215,20 +249,25 @@ via `FontFace`, textures, post) and `window.renderFrame(t)`.
 
 ### Engine generation 2 (current; shared byte-identical by Vampire, Kuru V1–V3 and Dead Queen V1–V2)
 
-| Module | Source of truth | What it gives you |
+All modules live in `engine/animation/gen2/` (taken from the delivered Dead Queen V2 film, plus `k2_body.js` from
+Kuru V3); Vampire's driver, captions, cast, shot helpers and older rig are in `engine/animation/gen2_ref/vampire_*.js`.
+The "origin" column says where each module was born (the archive path is `archive/episodes/<slug>/…`).
+
+| Module | Origin | What it gives you |
 |---|---|---|
-| `core.js` | `ecstatic-planck-owitsf:vampire_epidemic/film/src/core.js` | math and easing (`clamp lerp span smooth easeOut backOut elastic`), seeded `hash`/`rngFrom`/`noise1`/`fbm`, `pooled` canvases, `glow` sprites, `fogLayer`, `applyCam`/`shake`, `initPost`/`post` (grade, vignette, grain), `smear` (whips), `ik` |
-| `stage.js` | same branch, `film/src/stage.js` | `shot(a,b,fn,o)` / `SHOTS`, `fig()` (draw with secondary motion), `camAt(t, keys)` keyed camera, `layer()` parallax, `flash`, `vignette`, `grade`, **captions** `cap()`/`drawCaption` (`CAP_Y = 1390`), **titles** `title()`/`drawTitle` |
-| `motion.js` | `beautiful-galileo-n0s3b9:forgotten_religions_v2/src/motion.js` (same in all later films) | music-event access (`EVT`, `lastEv`, `decayFrom`, `accent`, swung `ST(bar, step)`), hand poses (`H_OPEN H_FIST H_POINT H_GRIP H_CUP H_REL`), `persona(seed)` (energy, timing offset, move set, blink rhythm), `groove`, move library `MOVES` (clap, V-arms, pump, whirl, spin, hop, shimmy, drummer, cymbal, aulos, spectator), `dancer`, `respond`, planted-feet `walk`/`walker`, `idle`, `life` (blinks, saccades, breathing) |
-| `fx.js` | `vampire_epidemic/film/src/fx.js` | `flame`, `brazier`, `godRays`, `lightMotes`, `cloth`, `cracks`, `debris`, `dustBeat`, `stars`, `whipAmount` |
-| `rig.js` | Vampire `film/src/rig.js` (98 KB, evolved from Nuns V2); newest descendant is Dead Queen V2 `film_v2/src/rig.js` (117 KB) | full-body FK/IK figure, faces, hands, costumes, rim and cel shading; `P({...})` pose defaults, `withSecondary(poseFn, t)` stateless spring follow-through (veil, hem, hair, beads) |
-| `k2_face.js` (+ `k2_base.js`, `k2_lib.js` it depends on), `k2_body.js` | `elegant-hopper-5ynx8d:kuru/film_v3/src/` (face modules also in Dead Queen V2) | best faces: cheeks, squeezing lids, gasps, asymmetric mouth, 3/4 views, **ageing** (`agedPersona(u)`); `k2_body.js` couples laughter into the body |
-| `mg_body.js`, `mg_dance.js` | `dead-queens-dance-music-t7449q:dead_queens/film_v2/src/` | best dancing bodies (they replace `k2_body.js` there): pelvis shift and tilt, contrapposto ribcage, IK knees, heel-to-toe feet, a stepping engine with planted feet landing on contact times, styles (sway, tremble, stamp, wings, whirl, possessed, clap, march, exhausted, unison) |
-| `main.js` | Vampire `film/src/main.js` | frame driver: shot lookup, **musical freezes** (hold the last frame, punch in, desaturate, heartbeat pulse, red grade, reveal painted into the frozen frame) or live "stings" (`BM.hold = false`), post, flashes on cuts, titles, captions |
-| `captions.js` | Vampire `film/src/captions.js` | the whole text timeline in one file; `drawStatement` (word-by-word slam titles synced to the voice and hook notes) |
+| `core.js` | Vampire `film/src/core.js` (identical in Kuru, Dead Queen) | math and easing (`clamp lerp span smooth easeOut backOut elastic`), seeded `hash`/`rngFrom`/`noise1`/`fbm`, `pooled` canvases, `glow` sprites, `fogLayer`, `applyCam`/`shake`, `initPost`/`post` (grade, vignette, grain), `smear` (whips), `ik` |
+| `stage.js` | Vampire `film/src/stage.js` | `shot(a,b,fn,o)` / `SHOTS`, `fig()` (draw with secondary motion), `camAt(t, keys)` keyed camera, `layer()` parallax, `flash`, `vignette`, `grade`, **captions** `cap()`/`drawCaption` (`CAP_Y = 1390`), **titles** `title()`/`drawTitle` |
+| `motion.js` | Forgotten Religions V2 `src/motion.js` (same in all later films) | music-event access (`EVT`, `lastEv`, `decayFrom`, `accent`, swung `ST(bar, step)`), hand poses (`H_OPEN H_FIST H_POINT H_GRIP H_CUP H_REL`), `persona(seed)` (energy, timing offset, move set, blink rhythm), `groove`, move library `MOVES` (clap, V-arms, pump, whirl, spin, hop, shimmy, drummer, cymbal, aulos, spectator), `dancer`, `respond`, planted-feet `walk`/`walker`, `idle`, `life` (blinks, saccades, breathing) |
+| `fx.js` | Vampire `film/src/fx.js` | `flame`, `brazier`, `godRays`, `lightMotes`, `cloth`, `cracks`, `debris`, `dustBeat`, `stars`, `whipAmount` |
+| `rig.js` | Dead Queen V2 (117 KB; descendant of Vampire's 98 KB rig in `gen2_ref/vampire_rig.js`, itself evolved from Nuns V2) | full-body FK/IK figure, faces, hands, costumes, rim and cel shading; `P({...})` pose defaults, `withSecondary(poseFn, t)` stateless spring follow-through (veil, hem, hair, beads) |
+| `k2_face.js` (+ `k2_base.js`, `k2_lib.js` it depends on), `k2_village.js`, `k2_text.js`, `k2_body.js` | Kuru V3 `film_v3/src/` (identical copies in Dead Queen V2) | best faces: cheeks, squeezing lids, gasps, asymmetric mouth, 3/4 views, **ageing** (`agedPersona(u)`); `k2_body.js` couples laughter into the body |
+| `mg_body.js`, `mg_dance.js` (+ `mg_lib.js`: light rigs `LT`, `person`, `pers`, `D`, which they need) | Dead Queen V2 `film_v2/src/` | best dancing bodies (they replace `k2_body.js` there): pelvis shift and tilt, contrapposto ribcage, IK knees, heel-to-toe feet, a stepping engine with planted feet landing on contact times, styles (sway, tremble, stamp, wings, whirl, possessed, clap, march, exhausted, unison) |
+| `main.js` | Vampire `film/src/main.js` → `gen2_ref/vampire_main.js` (Dead Queen's simpler driver is `mg_main.js` in the template) | frame driver: shot lookup, **musical freezes** (hold the last frame, punch in, desaturate, heartbeat pulse, red grade, reveal painted into the frozen frame) or live "stings" (`BM.hold = false`), post, flashes on cuts, titles, captions |
+| `captions.js` | Vampire `film/src/captions.js` → `gen2_ref/vampire_captions.js` | the whole text timeline in one file; `drawStatement` (word-by-word slam titles synced to the voice and hook notes) |
 
 ### Engine generation 1 (Possessed Nuns V2) — the clearest teaching reference
-`possessed-nuns-soundtrack-gvnd6w:animation_v2/src/`: `core.js`, `choreo.js` (`hitEnv`, `hitPulse`,
+`engine/animation/gen1/` (= `archive/episodes/possessed_nuns_1632/animation_v2/src/`; the model-sheet pages are in
+that archive folder): `core.js`, `choreo.js` (`hitEnv`, `hitPulse`,
 `layerPulse`, `contour`, `walkOnKicks`, `fingersOnHats`, `swayToMelody`, `headSnaps`, `wave`, `freeze`, expression
 presets `EX`/`ex()`: calm, prayer, fear, terror, trance, confused, disbelief, anger, stern, grief), `rig.js`
 (`CAST` identities, `townsperson(seed)` crowd generator, `P()`, `drawChar`), `sets.js` (nine sets: dormitory,
@@ -236,31 +275,31 @@ corridor, chapel, exorcism hall, street, court, prison, square), `props.js` (can
 dust, fire, embers, smoke, ash, stake, pact, rosary), `shots.js` (45 shots, `caption2`, `titles2`), and
 `test_cast.html` / `test_faces.html` (model sheets).
 
-### Other components worth lifting
-- Pied Piper V2 `src/dp.js` (DP staging helper) and `src/chor.js` (DP dance vocabulary: knees-out squat, jig,
+### Other components worth lifting (in `archive/episodes/<slug>/…`; the most reused are copied to `engine/animation/extras/`)
+- Pied Piper V2 `src/dp.js` (DP staging helper; `extras/piper_dp.js`) and `src/chor.js` (`extras/piper_chor.js`) (DP dance vocabulary: knees-out squat, jig,
   knee-lift stomp, spin, clap, sway, lockstep procession); a 2.5D yaw rig.
 - English Sweat `src/portrait.js` and `src/head.js` (detailed close-up faces and hands, sweat, tears, a skull
   transform; drawn front, 3/4, profile and back views).
 - Weirdest Jobs V2 `src/rig2.js`, `src/cast2.js` (view switching instead of stretching, articulated jaws, 18
   expressions), `src/style2.js` (ornamental bands, caption pills).
 - Yellow Fever `src/bugs.js` (macro insects, swarms), `world.js` / `world2.js` (18th-century city, ships, carts).
-- Vampire `src/geo_europe.js` and Scariest Diseases' map (Natural Earth, public domain; no modern borders).
-- SFX: `possessed-nuns…/animation_v2/tools/sfx.py`, `forgotten_religions_v2/tools/sfx.py` (synthesised,
+- Vampire `src/geo_europe.js` (`extras/geo_europe.js`) and Scariest Diseases' map (`video/assets/data/europe.json`) (Natural Earth, public domain; no modern borders).
+- SFX: `tools/film/reference/sfx_possessed_nuns.py`, `tools/film/reference/sfx_forgotten_religions.py` (synthesised,
   beat-placed, high-passed at 90 Hz, about 12–21 LU under the music).
 
-### Starting a new project from components
+### Starting a new episode
 ```bash
-mkdir -p <project>/film/{src,tools,assets/fonts,assets/audio,lab}
-B=origin/claude/dead-queens-dance-music-t7449q; P=dead_queens/film_v2
-for f in core stage motion fx rig props k2_base k2_lib k2_face mg_body mg_dance; do git show $B:$P/src/$f.js > <project>/film/src/$f.js; done
-for f in render.js render_segments.sh mix_film.py make_beatmap.py score_events.py; do git show $B:$P/tools/$f > <project>/film/tools/$f; done
-Y=origin/claude/practical-hypatia-ejtk4v:yellow_fever/film/tools
-for f in qc.sh contact.js montage.sh narration.py; do git show $Y/$f > <project>/film/tools/$f; done
-for f in Inter-VF Cinzel-VF CormorantGaramond-VF; do git show origin/claude/ecstatic-planck-owitsf:vampire_epidemic/film/assets/fonts/$f.ttf > <project>/film/assets/fonts/$f.ttf; done
+git fetch origin production && git checkout -b claude/<slug>-<id> origin/production
+bash tools/new_episode.sh <slug> "<Title>" <year>       # episodes/<slug>/: README, STORYBOARD, FEEDBACK_LOG, music/, film/
+bash tools/new_soundtrack.sh <slug> dp                  # or vcsl | yellow_fever | vampire -> music/source/
 ```
-(The bootstrap was tested: every path above resolves.) `mix_film.py`, `make_beatmap.py` and `score_events.py`
-contain Dead Queen paths and constants; adapt them, don't run them as-is. Then write the project's own cast, sets,
-`shots_*.js`, captions, `main.js` and `beat_map.js`.
+`episodes/<slug>/film/` is a complete, working copy of the Dead Queen V2 stack: the engine modules (byte-identical
+to `engine/animation/gen2/`), the skill's toolchain, `tools/mix_film.py` (generic, parameterised),
+`tools/subtitle_report.js`, `make_beatmap.py`/`score_events.py` (Dead Queen versions: adapt their paths and
+constants), still/lab renderers, fonts and lab pages, **plus Dead Queen's cast, sets, shots, driver and beat map as
+a worked example** that renders frame-identically to the delivered film (`setup/verify_env.sh` proves it). Replace
+the example files with the episode's own cast, sets, `shots_*.js`, captions, `main.js` and `beat_map.js`; see
+`film/src/README.md`.
 
 **Script load order** (Dead Queen V2 `film.html`, which works): `core` → `beat_map` → `motion` → `stage` → `rig` →
 `props` → `fx` → `k2_base` → `k2_lib` → `k2_face` → (sets, text) → cast → `mg_body` → `mg_dance` → shots → `main`.
@@ -311,12 +350,15 @@ Watch for `const` name clashes between scripts: a clash silently empties the sho
 ## 8. Rendering instructions
 
 ```bash
-# one-time setup in a fresh container (none of these are preinstalled; Playwright + Chromium + ffmpeg are)
-pip install numpy scipy soundfile librosa pyloudnorm pedalboard numba matplotlib kokoro-onnx
+# one-time setup in a fresh container (Playwright + Chromium + ffmpeg are preinstalled in Claude cloud containers)
+bash setup/setup_env.sh && source setup/env.sh      # pip stack, Kokoro model (~/.cache/kokoro), VCSL, @napi-rs/canvas
+bash setup/verify_env.sh                            # end-to-end smoke test (QUICK=1 for the fast subset)
 
-cd <project>/film
-python3 tools/make_beatmap.py                                   # music -> src/beat_map.js
-python3 tools/mix_film.py                                        # approved WAV + opening line -> FILM_MIX.wav
+cd episodes/<slug>/film
+python3 tools/make_beatmap.py                                   # music -> src/beat_map.js (adapt the DQ version)
+python3 tools/mix_film.py --music ../music/<NAME>_FINAL.wav --voice assets/narration.wav \
+  --start 0.12 --duck 4 --out FILM_MIX.wav                      # approved WAV + opening line; asserts bit-identity
+node tools/subtitle_report.js film.html                         # caption timing vs §5
 node tools/contact.js film.html /tmp/st 0.5 2.0 3.6 …            # review stills (zero-padded names)
 bash tools/montage.sh /tmp/st /tmp/sheet.png 6                   # numbered contact sheet
 
@@ -355,7 +397,10 @@ bash tools/qc.sh ../<NAME>_FINAL_1080P60.mp4
   with the residual above about 1.6 kHz attenuated by 8–18 dB per layer (`VAMP_DEGRIT=vln:18x2,…`). Also replace
   the anvil/gravel shovel with a clean earth thump, reduce the bass `tanh` growl to ×0.3, and mute synthetic bats,
   creaks, cymbal risers and wind. Measure **grit** = non-tonal 1.5–10 kHz residual relative to the musical body, per
-  layer and per 1 s window. Target a median of about −21 dB or lower (V2 was −15.7). Run this check on every new track.
+  layer and per 1 s window. Target a median of about −21 dB or lower (V2 was −15.7). Run this check on every new track:
+  `python3 engine/audio/grit_check.py MIX.wav` (and `--stems DIR` to find the culprit layer). On mastered mixes it
+  reads about 1.5 dB lower than the Vampire README's stem-sum figures; its docstring lists every approved master. It
+  is a warning, not a verdict: bell- and organ-heavy approved tracks (Nuns −18.0) also read high.
 - Synthetic "buzz" motifs (an insect, for example) must be soft, low-passed reed tones with tempo-locked flutter,
   almost no energy above 4 kHz and 3–5 dB under the lead (Yellow Fever's mosquito).
 - Band-limit hats and shakers (nothing harsh above about 11 kHz). Check that clap samples attack tightly: slow group
@@ -403,3 +448,28 @@ ebur128). Then list the sync highlights as time → music event → picture. Be 
 could not check (you cannot watch motion or hear audio, so say so). Send the MP4 with `SendUserFile` and name the
 branch it was pushed to. When the user sends screenshots with complaints, find each shot by its timestamp, fix
 exactly those, re-render only the affected segments, and keep the previous final as a backup.
+
+---
+
+## 12. Production memory and maintaining the system
+
+- `PRODUCTION_MEMORY.md` is the channel's memory: the user's feedback (verbatim from now on), preferences,
+  rejections, successful experiments, technical lessons and the **episode ledger**. Its §0 is the mandatory
+  update procedure after every approved episode. `tools/check_memory.sh` enforces it (it fails when an archived or
+  approved episode has no `### <slug>` entry naming its final file), and `setup/verify_env.sh` runs it.
+- During production, log feedback as it arrives in `episodes/<slug>/FEEDBACK_LOG.md`.
+- **Updating `production`** (only system changes: engine, tools, docs, memory, archive):
+  ```bash
+  git fetch origin production && git checkout -b claude/production-update-<id> origin/production
+  git checkout <episode-branch> -- PRODUCTION_MEMORY.md CLAUDE.md .claude/skills   # only what changed
+  # optionally archive the new episode: add it to EPISODES/APPROVED in tools/maintenance/build_archive.py, then
+  python3 tools/maintenance/build_archive.py && bash tools/maintenance/reference_sheets.sh
+  bash setup/verify_env.sh && git add -A && git add -f archive && git commit -m "…" && git push origin HEAD:production
+  ```
+  If the push to `production` is refused (protected branch or no permission), push the update branch and ask the
+  user to fast-forward `production`. Never force-push `production`.
+- Engine changes are deliberate. If an episode improves an engine module (a better face, a fixed leak), copy the
+  module back into `engine/animation/gen2/` (or `engine/audio/...`) and `templates/episode/film/src/`, note it in
+  `engine/README.md`, re-run `setup/verify_env.sh` (the template-equals-Dead-Queen check will then report the
+  intended difference: update that check's reference in the same commit), and record the lesson in the memory.
+

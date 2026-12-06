@@ -1,0 +1,8 @@
+restored/
+__pycache__/
+node_modules/
+*.onnx
+voices-*.bin
+setup/env.sh
+/episodes/*/film/render/
+*.part

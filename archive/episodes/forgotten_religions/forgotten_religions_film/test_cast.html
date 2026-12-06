@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="2400" height="1920"></canvas>
+<script src="src/core.js"></script><script src="src/beat_map.js"></script><script src="src/choreo.js"></script><script src="src/rig.js"></script><script src="src/props.js"></script><script src="src/cast.js"></script>
+<script>
+window.ready=(async()=>{for(const [n,u] of [['Inter','assets/fonts/Inter-VF.ttf'],['Cinzel','assets/fonts/Cinzel-VF.ttf']]){const f=new FontFace(n,`url(${u})`,{weight:'100 900'});await f.load();document.fonts.add(f);} })();
+window.renderFrame=function(t){
+ const c=document.getElementById('c'),x=c.getContext('2d');x.fillStyle='#2a1e1a';x.fillRect(0,0,2400,1920);
+ const L={x:-0.6,warm:'#ffc27a',rim:'#ffd8a0',k:1};
+ const list=[[C2.marcus,{}],[C2.gallus1,{pray:false,armL:{ik:[-90,-200],bend:1},armR:{ik:[60,-80],bend:-1},handL:{curl:[.5,.5,.5,.5,.4],prop:'tympanum',rot:0},drumHit:0.5}],
+  [C2.gallus2,{pray:false,armL:{ik:[-70,-60],bend:1},armR:{ik:[70,-60],bend:-1},handL:{curl:[.6,.6,.6,.6,.5],prop:'cymbal'},handR:{curl:[.6,.6,.6,.6,.5],prop:'cymbal'}}],
+  [C2.gallus3,{}],[C2.gaius,{pray:false,armL:{ik:[-40,40],bend:1},armR:{ik:[50,-30],bend:-1},handR:{curl:[.7,.7,.7,.7,.5],prop:'torch'},stepL:0.3,stepR:-0.3}],
+  [C2.pater,{pray:false,armL:{ik:[-40,40],bend:1},armR:{ik:[60,0],bend:-1},handR:{curl:[.7,.7,.7,.7,.5],prop:'staff'}}],
+  [C2.mani,{halo:1,pray:false,armL:{ik:[-40,40],bend:1},armR:{ik:[80,-150],bend:-1},handR:{curl:[0,0,0.1,0.6,0.3],spread:.2}}]];
+ const crowd=[...crowdOf('roman',4,5),...crowdOf('initiate',2,3),...crowdOf('elect',2,7),...crowdOf('hearer',3,9)];
+ list.forEach(([ch,o],i)=>{const p=P(Object.assign({x:170+i*330,y:900,s:0.95,light:L,t:t},o));drawChar(x,ch,withSecondary(()=>p,t));});
+ crowd.forEach((ch,i)=>{const p=P({x:110+i*210,y:1880,s:0.82,light:L,pray:i%3==0,armL:{ik:[-40,30],bend:1},armR:{ik:[40,30],bend:-1}});drawChar(x,ch,withSecondary(()=>p,t));});
+};
+</script></body></html>
