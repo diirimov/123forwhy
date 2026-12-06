@@ -1,6 +1,6 @@
 # PRODUCTION_MEMORY.md — what this channel has learned
 
-Last updated: 2026-12-06 (production system created; covers all 15 episodes up to Yellow Fever 1793)
+Last updated: 2026-12-06 (TETANUS — THE DEADLY SMILE V1 film delivered; production system covers all 15 archived episodes)
 
 This file is the channel's memory across Claude accounts and conversations. CLAUDE.md is the **rulebook** (how to
 make an episode). This file is the **history behind the rules**: what the user asked for, what they rejected, what
@@ -130,6 +130,8 @@ At approval it is distilled into this file.
 | Overhead spiral of dancers that reverses on the twist | Dead Queen V2 | Climax with the most people moving together. |
 | Living skylines (sunset cumulus, hills, aqueduct, braziers) instead of empty sky | Forgotten Religions V3 (7e38d01) | Fixed the "empty sky" complaint for good. |
 | Close-up portrait engine with acted illness (sweat, tears, a skull transform) | English Sweat V2/V3 | Emotional close-ups. |
+| Medical episode told through a family: genuine smile early (Lena), the same face as an involuntary risus later; a modern prevention message kept visually separate (cold clinical grade, "TODAY") and the fictional patient *not* cured by it | TETANUS V1 | The user asked for exactly this; the contrast of the two smiles is the payoff |
+| Stutter notes of the hook drive single facial muscle groups (brow, masseter, cheek, neck cord); the sig hits of the track are the patient's spasms (cup drop, jolt, arch, breath lock, candle) | TETANUS V1 | The sick character never dances, yet everything is locked to the music |
 
 ---
 
@@ -159,6 +161,11 @@ At approval it is distilled into this file.
 - **Lovestruck** (off-genre, but the same user; d0eefef, 069275f): **legs in every shot**, natural arms, cleaner
   hands, prettier faces. Full bodies in the TV and bed shots. Phone insert without hands. Ice cream actually held.
 - **Jackson 5 "Evolution"** (off-genre; f072c7d): a duplicated character in a spin was fixed.
+- **TETANUS** (pre-production review, 2026-12-06, user's words): "bodies, environments and medical illustrations look
+  less sophisticated" than the faces; the opening was "too static" (the hero must not already smile at frame 0);
+  "Do not make the sick character dance"; opisthotonus "not hidden under a blanket"; "Do not portray the bacteria
+  as physically attacking every nerve"; "Do not imply that the historical character was suddenly cured by modern
+  medicine." Fixed in V1: anatomical torso and hammer arc, lived-in sets, cinematic medical scenes, a side-view arch.
 
 ---
 
@@ -185,6 +192,14 @@ At approval it is distilled into this file.
   Religions V3 (after the subtitle overhaul) used ~3–3.5 s at ≤ 14 chars/s. The rule in CLAUDE.md §5 follows the
   overhaul. `subtitle_report.js` flags deviations; long holds on slow passages are acceptable if the user accepted
   them.
+
+- **Colour helpers (TETANUS).** In the gen2 colour helpers `shade()`/`tint()` return `rgba(...)` strings: passing them
+  into `col()` or `shade()` again silently renders black. Mix hex colours instead (`mix()`, TETANUS `ttD/ttLt/ttM`).
+- **Face form shade.** A shade gradient whose span is proportional to the light direction collapses to a hard
+  light/dark split down the face when the key is nearly frontal (lx ≈ 0.15). Always span the whole face and scale
+  the alpha instead (`tt_face.js`, 2026-12-06).
+- **Hands need sleeves.** A bare forearm tube (`ttHand` arm) reads as a prosthetic on clothed characters; draw the
+  sleeve over it (`armHand` in TETANUS `tt_shots_b.js`).
 
 ---
 
@@ -302,6 +317,16 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   Caribbean-carnival dance, mosquito motif, de-gritted fiddle, −14.0 LUFS / −1.2 dBTP, `YELLOW_FEVER_FINAL.wav`.
   Line: "1793. A tiny mosquito terrorized an entire city." (music ducked 5 dB under the voice).
 - Final: `yellow_fever/YELLOW_FEVER_FINAL_1080P60.mp4`. Newest project; it has the cleanest music README and cue sheet.
+
+### tetanus_deadly_smile
+- **TETANUS — THE DEADLY SMILE** (V1 delivered 2026-12-06, awaiting the user's verdict), branch
+  `claude/festive-mendel-i3r3yb`, 65.294 s. Music: 136 BPM, approved and locked (`music/TETANUS_FINAL.wav`, sha256
+  `de601d32…d9fc`). Line: "He couldn't stop smiling." (bm_george, voice 0.50–2.11 s, 5 dB duck).
+- Final: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_FINAL_1080P60.mp4` (3918 frames; loudness and size in
+  `film/QC_REPORT.md`).
+- User feedback, in their words: see §5 TETANUS and `episodes/tetanus_deadly_smile/FEEDBACK_LOG.md`.
+- New lessons (also in §4–§6): stutter notes → facial muscle groups; sig hits → spasms; family-story structure for a
+  medical episode; separate modern prevention coda; colour-helper trap; face shade split; sleeves over forearms.
 
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>

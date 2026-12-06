@@ -381,6 +381,9 @@ bash tools/qc.sh ../<NAME>_FINAL_1080P60.mp4
   per-frame canvases grow (Lovestruck recording leak); with `@napi-rs/canvas`, `destination-out`/`-in` leaks
   about 8.6 MB per call, so use multiply masks; NaN in gradients means a pose was built without `P({...})` defaults
   or a history sample went negative.
+- Colour traps (TETANUS): `shade()`/`tint()` return rgba strings; feeding them back into `col()`/`shade()` renders
+  black. A face form-shade gradient sized by the light direction becomes a hard split down a nearly front-lit face:
+  span the face and scale the alpha. Draw sleeves over `ttHand` forearms on clothed characters.
 - Deliver as `<NAME>_FINAL_1080P60.mp4` (or `_V2_FINAL_1080P60.mp4`), H.264 High, yuv420p, 60/1 CFR, AAC 320k 48 kHz.
 
 ---
