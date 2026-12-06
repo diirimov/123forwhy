@@ -29,7 +29,7 @@ const TT_SKIN = {
 // personas: proportions and identity. Identity markers: Emil = tousled dark hair, stubble, soot, blue-grey eyes,
 // red neckerchief; Anna = auburn bun, green eyes; Lena = flaxen braids; the doctor = grey side parting, spectacles.
 const TT_PERS = {
-    smith: { name: 'Emil', skin: TT_SKIN.smith, hair: 'tousled', hairCol: '#3a2216', female: false, w: 0.97, jawW: 1.08, chin: 1.14, eyeS: 1.0, noseW: 1.05, lipT: 0.8, age: 0.22, neck: 1.12, stubble: 0.75, soot: 0.6, iris: '#5d7a8e', browW: 1.25, seed: 11, scarf: '#9a2a22' },
+    smith: { name: 'Emil', asymSide: 1, teethIrr: 1.3, seed: 11, skin: TT_SKIN.smith, hair: 'tousled', hairCol: '#3a2216', female: false, w: 0.97, jawW: 1.08, chin: 1.14, eyeS: 1.0, noseW: 1.05, lipT: 0.8, age: 0.22, neck: 1.12, stubble: 0.75, soot: 0.6, iris: '#5d7a8e', browW: 1.25, seed: 11, scarf: '#9a2a22' },
     anna:  { name: 'Anna', skin: TT_SKIN.anna, hair: 'bun', hairCol: '#7a3e20', female: true, w: 0.9, jawW: 0.86, chin: 1.04, eyeS: 1.08, noseW: 0.9, lipT: 1.08, age: 0.15, neck: 0.88, iris: '#5a7a44', seed: 21, collar: '#3e4a5e' },
     lena:  { name: 'Lena', skin: TT_SKIN.lena, hair: 'braids', hairCol: '#c09a58', female: true, child: true, w: 0.98, jawW: 0.82, chin: 0.84, eyeS: 1.16, noseW: 0.82, lipT: 0.95, age: 0, neck: 0.78, iris: '#4e7896', seed: 31, freckles: 0.6, collar: '#8a3a32' },
     doc:   { name: 'the doctor', skin: TT_SKIN.doc, hair: 'side', hairCol: '#8a8278', female: false, w: 1.0, jawW: 1.0, chin: 1.04, eyeS: 0.92, noseW: 1.0, lipT: 0.8, age: 0.62, neck: 1.0, iris: '#4a3222', glasses: 'pince', moustache: 0.9, chops: 0.8, seed: 41, coat: '#1c1a1c' },
@@ -114,7 +114,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     ctx.fill();
     ctx.save(); headPath(); ctx.clip(); ctx.translate(0, pf);
     // form shading: shadow side, under the cheekbones, temples, jaw
-    ctx.fillStyle = lg(ctx, -lx * -160, 0, -lx * 170, 0, [[0, 'rgba(0,0,0,0)'], [0.55, 'rgba(0,0,0,0)'], [1, col(Lt.amb, 0.55)]]); ctx.fillRect(-300, -300, 600, 600);
+    { const sg = lx >= 0 ? 1 : -1, ak = 0.35 + 0.65 * clamp(Math.abs(lx) / 0.6); ctx.fillStyle = lg(ctx, sg * 160, 0, -sg * 170, 0, [[0, 'rgba(0,0,0,0)'], [0.5, 'rgba(0,0,0,0)'], [1, col(Lt.amb, 0.55 * ak)]]); ctx.fillRect(-300, -300, 600, 600); }   // never a hard split: the gradient always spans the face
     for (const sd of [-1, 1]) {
         ctx.fillStyle = rg(ctx, sd * 110 + fx(-6), 95 + 10 * j, 5, 70, [[0, col(S.dark, 0.32 - 0.12 * ck)], [1, col(S.dark, 0)]]); ctx.fillRect(-300, -300, 600, 600);
         ctx.fillStyle = rg(ctx, sd * 130 + fx(-8), -110, 5, 60, [[0, col(S.dark, 0.22 - 0.1 * msk)], [1, col(S.dark, 0)]]); ctx.fillRect(-300, -300, 600, 600);
@@ -157,9 +157,10 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
         ctx.fillStyle = rg(ctx, sd * 128 + fx(-8), -104, 2, 40, [[0, col(S.light, 0.22 * msk)], [1, col(S.light, 0)]]); ctx.fillRect(-300, -300, 600, 600);   // temple
     }
     // nasolabial folds (deep and straight in risus) and the bunched cheek
-    const mcx = 46 + 22 * sm + 46 * rs + 6 * j, mcy = 124 - 14 * sm - 22 * rs + 6 * j * (1 - sm);
+    const mcx0 = 46 + 22 * sm + 46 * rs + 6 * j, mcy0 = 124 - 14 * sm - 22 * rs + 6 * j * (1 - sm);
     for (const sd of [-1, 1]) {
-        const a = (0.08 + 0.26 * smF + 0.14 * P.age + 0.12 * rs) * (o.small ? (P.child ? 0.25 : 0.45) : 1);
+        const aS_ = (P.asymSide ?? 1) * sd * rs, mcx = mcx0 * (1 + 0.08 * aS_), mcy = mcy0 - 7 * aS_;
+        const a = (1 + 0.3 * aS_) * (0.08 + 0.26 * smF + 0.14 * P.age + 0.12 * rs) * (o.small ? (P.child ? 0.25 : 0.45) : 1);
         ctx.strokeStyle = col(S.dark, a); ctx.lineWidth = 3 + 1.5 * smF + 1.5 * rs; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(sd * 36 + fx(48), 78); ctx.quadraticCurveTo(sd * (mcx + 22 - 10 * rs) + fx(44), 94 - 6 * smF, sd * (mcx + 10 + 6 * smF) + fx(42), mcy + 8 + 12 * j); ctx.stroke();
         ctx.strokeStyle = col(S.light, 0.18 * smF); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(sd * 44 + fx(48), 70); ctx.quadraticCurveTo(sd * (mcx + 36) + fx(44), 88, sd * (mcx + 24) + fx(42), mcy + 8); ctx.stroke();
@@ -408,7 +409,10 @@ function ttMouth(ctx, P, e, fx, Lt, t, j, sm) {
     const upI = 119 - 7 * sm - 6 * j - 4 * e.teethOnly - 14 * ret + tw(1), loI = 125 + 62 * j + 3 * sm + 3 * e.teethOnly + 13 * ret + tw(2);
     const upO = Math.min(104 - 3 * sm - 4 * rs, upI - 15 * lt * (1 - 0.45 * ret)) + tw(3) * 0.5, loO = loI + (19 - 7 * j) * lt * (1 - 0.45 * ret);
     const dr_ = clamp(((P.age || 0) - 0.4) / 0.6) * 9 * (1 - sm) * (1 - rs);
-    const L_ = [mx - cw, cy + e.asym * 6 + dr_ + tw(4)], R_ = [mx + cw, cy - e.asym * 6 + dr_ + tw(5)];
+    // involuntary grin: asymmetric. One corner is dragged wider and higher than the other (the cramp is never even),
+    // the upper lip is lifted on that side, and the asymmetry flickers with the spasm.
+    const aS = (P.asymSide ?? 1), rA = (rs * 0.9 + cl * 0.3) * (1 + 0.25 * Math.sin(t * 3.1 + 1)) + (e.lift || 0);
+    const L_ = [mx - cw * (1 - 0.07 * rA * aS), cy + e.asym * 6 + dr_ + tw(4) + 6 * rA * aS], R_ = [mx + cw * (1 + 0.09 * rA * aS), cy - e.asym * 6 + dr_ + tw(5) - 7 * rA * aS];
     const open = Math.max(clamp((loI - upI - 9) / 20), ret > 0.05 ? 1 : 0);
     const flat = ret * 0.55 + rs * 0.45;                                                     // the grin's inner edges flatten (rectangular)
     const cav = () => { ctx.beginPath(); ctx.moveTo(L_[0], L_[1]); ctx.bezierCurveTo(mx - cw * (0.6 + flat * 0.3), upI - 2, mx + cw * (0.6 + flat * 0.3), upI - 2, R_[0], R_[1]); ctx.bezierCurveTo(mx + cw * (0.75 + flat * 0.2), loI + 2 + 10 * j, mx - cw * (0.75 + flat * 0.2), loI + 2 + 10 * j, L_[0], L_[1]); ctx.closePath(); };
@@ -427,7 +431,9 @@ function ttMouth(ctx, P, e, fx, Lt, t, j, sm) {
         for (const row of rows) for (const sd of [-1, 1]) for (const [u0, wu, sh] of TEETH) {
             const u1 = u0 + wu, xa = mx + sd * u0 * cw * 0.98 + (row ? grind : 0), xb = mx + sd * u1 * cw * 0.98 + (row ? grind : 0);
             const um = (u0 + u1) / 2, dk = 1 - sh;
-            const top = row ? yb + 62 * j - arch(um) * 0.6 + 1 : upI - 14, bot = row ? loI + 10 : yb - arch(um) + (sd * u0 < 0.01 && u0 === 0 ? 1 : 0);
+            const tk = (row * 31 + sd * 7 + Math.round(u0 * 100)), irr = (hash(tk + (P.seed || 1) * 3) - 0.5) * 3.2 * (P.teethIrr ?? 1);   // slightly uneven crowns
+            const tilt_ = (sd > 0 ? -1 : 1) * 3 * rA * aS * um;                                                                      // the bite line tilts with the pulled corner
+            const top = row ? yb + 62 * j - arch(um) * 0.6 + 1 + tilt_ : upI - 14, bot = row ? loI + 10 : yb - arch(um) + (sd * u0 < 0.01 && u0 === 0 ? 1 : 0) + irr + tilt_;
             const tipY = row ? top : bot, len = Math.abs(bot - top);
             if (len < 1) continue;
             ctx.fillStyle = lg(ctx, 0, top, 0, bot, row ? [[0, ttHex(mix('#efe6d4', '#3a2420', dk * 0.9))], [1, ttHex(mix('#cfc0a6', '#2a1410', dk))]] : [[0, ttHex(mix('#d6c8b0', '#2a1410', dk))], [1, ttHex(mix('#f4ecdc', '#3a2420', dk * 0.9))]]);
@@ -440,7 +446,7 @@ function ttMouth(ctx, P, e, fx, Lt, t, j, sm) {
         }
         // the bite line, and the dark gap between the rows when the jaw manages to part
         ctx.strokeStyle = `rgba(40,16,12,${0.55})`; ctx.lineWidth = 1.6; ctx.beginPath();
-        for (let k = 0; k <= 16; k++) { const u = -1 + k / 8, xx = mx + u * cw * 0.98, yy = yb - arch(Math.abs(u)) + 1; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke();
+        for (let k = 0; k <= 16; k++) { const u = -1 + k / 8, xx = mx + u * cw * 0.98, yy = yb - arch(Math.abs(u)) + 1 - u * 3 * rA * aS * Math.abs(u); k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke();
         // shadow under the upper lip, and the dark buccal corridors at the corners
         ctx.fillStyle = lg(ctx, 0, upI - 4, 0, upI + 12, [[0, 'rgba(40,12,8,0.5)'], [1, 'rgba(40,12,8,0)']]); ctx.fillRect(mx - cw, upI - 6, cw * 2, 20);
         ctx.fillStyle = lg(ctx, mx - cw, 0, mx + cw, 0, [[0, 'rgba(20,6,6,0.85)'], [0.18, 'rgba(20,6,6,0.15)'], [0.82, 'rgba(20,6,6,0.15)'], [1, 'rgba(20,6,6,0.85)']]); ctx.fillRect(mx - cw, upI - 14, cw * 2, loI - upI + 30);
@@ -451,7 +457,7 @@ function ttMouth(ctx, P, e, fx, Lt, t, j, sm) {
     ctx.beginPath(); ctx.moveTo(L_[0], L_[1]);
     ctx.bezierCurveTo(mx - cw * 0.65, upO + 8 + 4 * sm + 3 * rs, mx - 22, upO - 2, mx - 10, upO);
     ctx.quadraticCurveTo(mx, upO + 5 - 2 * ret, mx + 10, upO);
-    ctx.bezierCurveTo(mx + 22, upO - 2, mx + cw * 0.65, upO + 8 + 4 * sm + 3 * rs, R_[0], R_[1]);
+    ctx.bezierCurveTo(mx + 22, upO - 2 - 3 * rA * aS, mx + cw * 0.65, upO + 8 + 4 * sm + 3 * rs - 7 * rA * aS, R_[0], R_[1]);
     if (open > 0.01) ctx.bezierCurveTo(mx + cw * (0.6 + flat * 0.3), upI - 2, mx - cw * (0.6 + flat * 0.3), upI - 2, L_[0], L_[1]);
     else ctx.bezierCurveTo(mx + cw * 0.5, upI + 2 + 4 * sm, mx - cw * 0.5, upI + 2 + 4 * sm, L_[0], L_[1]);
     ctx.closePath(); ctx.fill();
@@ -544,7 +550,21 @@ function ttBust(ctx, P, e, Lt, t, o) {
     const rim = (wid) => { ctx.strokeStyle = col(Lt.rim, 0.35 * (Lt.rimK ?? 0.6)); ctx.lineWidth = 6; ctx.beginPath(); const rsd = lx > 0 ? -1 : 1; ctx.moveTo(rsd * (nk + 4), 250 + sh * 0.6); ctx.quadraticCurveTo(rsd * (nk + 60), top + 10, rsd * (wid - 30), top + 40); ctx.quadraticCurveTo(rsd * (wid + 10), top + 70, rsd * (wid + 20), top + 220); ctx.stroke(); };
     const folds = (c, n, seed) => { const r = rngFrom(seed); ctx.strokeStyle = col(shade(c, 0.6), 0.35); ctx.lineWidth = 3; for (let k = 0; k < n; k++) { const sd = k % 2 ? 1 : -1, x0 = sd * (60 + r() * shW * 0.7); ctx.beginPath(); ctx.moveTo(x0, top + 60 + r() * 60); ctx.quadraticCurveTo(x0 + sd * 20, top + 220, x0 + sd * (10 + r() * 30), top + 420); ctx.stroke(); } };
     const who = P.name;
-    if (who === 'Emil' || P.smith) {
+    if (o.night) {   // the sickbed: a worn linen nightshirt, collar band open at the placket, damp with sweat, falling into shadow
+        const ns = '#c9c1b0'; cloth(ns); folds(ns, 14, 6);
+        // the light falls off down the chest (the candle is at face height)
+        ctx.fillStyle = lg(ctx, 0, top + 60, 0, top + 620, [[0, 'rgba(10,12,28,0)'], [1, 'rgba(10,12,28,0.72)']]); shoulders(shW + 8); ctx.fill();
+        // drape folds: soft bands of shade hanging from the collar points
+        for (const sd of [-1, 1]) { ctx.fillStyle = 'rgba(40,36,48,0.22)'; ctx.beginPath(); ctx.moveTo(sd * (nk + 10), top - 4); ctx.quadraticCurveTo(sd * (nk + 70), top + 200, sd * (nk + 40), top + 520); ctx.lineTo(sd * (nk + 90), top + 520); ctx.quadraticCurveTo(sd * (nk + 110), top + 200, sd * (nk + 30), top - 10); ctx.closePath(); ctx.fill(); }
+        // the open placket: skin in a narrow slit, the collar band folded back on both sides
+        ctx.fillStyle = lg(ctx, 0, top, 0, top + 170, [[0, S.base], [1, ttD(S.base, 0.55)]]); ctx.beginPath(); ctx.moveTo(-nk + 18, top - 14); ctx.quadraticCurveTo(-14, top + 80, -6, top + 160); ctx.lineTo(6, top + 160); ctx.quadraticCurveTo(14, top + 80, nk - 18, top - 14); ctx.closePath(); ctx.fill();
+        for (const sd of [-1, 1]) { ctx.fillStyle = sd * lx > 0 ? '#ddd6c6' : '#a69e8e'; ctx.beginPath(); ctx.moveTo(sd * (nk - 18), top - 14); ctx.quadraticCurveTo(sd * (nk + 30), top - 26, sd * (nk + 56), top + 6); ctx.quadraticCurveTo(sd * 40, top + 60, sd * 8, top + 160); ctx.quadraticCurveTo(sd * 16, top + 80, sd * (nk - 18), top - 14); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(60,50,46,0.55)'; ctx.lineWidth = 2.5; ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(70,60,54,0.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, top + 160); ctx.lineTo(0, top + 560); ctx.stroke();
+        for (let k = 0; k < 3; k++) { ctx.fillStyle = '#9a9282'; ellipse(ctx, 12, top + 200 + k * 95, 7, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.3)'; ellipse(ctx, 10, top + 198 + k * 95, 3, 3); ctx.fill(); }
+        // sweat: the linen clings and darkens at the sternum and under the collar
+        ctx.fillStyle = rg(ctx, 0, top + 120, 10, 160, [[0, 'rgba(90,80,70,0.28)'], [1, 'rgba(90,80,70,0)']]); ellipse(ctx, 0, top + 140, 150, 120); ctx.fill();
+        rim(shW + 8);
+    } else if (who === 'Emil' || P.smith) {
         // linen shirt, open at the throat, sleeves rolled (out of frame); leather bib apron with a neck strap; red neckerchief
         const shirt = '#d9ccb2'; cloth(shirt);
         folds(shirt, 8, 4);

@@ -59,7 +59,7 @@ function ttFigure(ctx, x, y, s, P, pose, Lt, t) {
     // arms
     const arms = {};
     for (const [k, hnd, off] of [['N', p.handN, 1], ['F', p.handF, -1]]) {
-        const sx = shX + off * 0.42 * sw + 6, sy = shY + 36;
+        const tf = clamp(0.5 + 1.2 * Math.abs(p.turn ?? 0.35), 0.5, 1.05), sx = shX + off * 0.42 * sw * tf + 6 + (off < 0 ? (1 - tf) * 30 : 0), sy = shY + 36;
         const h = hnd ? [shX + hnd[0], shY + hnd[1] + heave * 14] : [sx + 26 * off + fbm(t * 0.7, sd_ + off) * 26 + heave * 20, sy + 320 - heave * 30];
         const e1 = ttIk2(sx, sy, h[0] + tr.x * 1.5, h[1] + tr.y * 1.5, TT_BODY.upper * 1.05, TT_BODY.fore * 1.05, 1), e2 = ttIk2(sx, sy, h[0] + tr.x * 1.5, h[1] + tr.y * 1.5, TT_BODY.upper * 1.05, TT_BODY.fore * 1.05, -1);
         const el = (p.elbowOut && k === 'N') ? e2 : ((e1[1] + (e1[0] < sx ? 8 : 0)) >= (e2[1] + (e2[0] < sx ? 8 : 0)) ? e1 : e2);
@@ -75,9 +75,13 @@ function ttFigure(ctx, x, y, s, P, pose, Lt, t) {
     if (p.tongs) ttTongs(ctx, arms.F.hd, p.tongs, t, lx);
     if (!(P.outfit === 'dress')) ttLeg(ctx, legs.F, S, far, lx, P, O, W_);
     // torso
-    const torso = () => { smoothPath(ctx, [[shX - 30, shY - 14], [shX + 26, shY - 6], [chX + sw * 0.62, chY - 40], [chX + sw * 0.6, chY + 30], [lerp(chX, hipX, 0.55) + hw * 0.5, lerp(chY, hipY, 0.55)],
-        [hipX + hw * 0.6, hipY + 30], [hipX + hw * 0.4, hipY + 96], [hipX - hw * 0.5, hipY + 100], [hipX - hw * 0.72, hipY + 40], [lerp(chX, hipX, 0.6) - hw * 0.5, lerp(chY, hipY, 0.6) - 10],
-        [chX - sw * 0.62, chY - 10], [shX - sw * 0.6, shY + 22]], true, 0.85); };
+    // anatomical torso: neck base -> trapezius slope -> shoulder tip (deltoid) -> armpit -> waist -> hips. twist turns the
+    // chest against the hips (the near shoulder widens, the far one foreshortens); breathing lifts the chest.
+    const tw_ = clamp(p.twist || 0, -1, 1), tfw = clamp(0.62 + 0.9 * Math.abs(p.turn ?? 0.35), 0.62, 1.05), sN = sw * 0.5 * tfw * (1 + 0.14 * tw_), sF = sw * 0.5 * tfw * (1 - 0.28 * tw_), cx2 = chX + tw_ * 14;
+    const wX = lerp(chX, hipX, 0.62), wY = lerp(chY, hipY, 0.62), nkw = 30 * P.neck;
+    const torso = () => { smoothPath(ctx, [[shX - nkw, shY - 18], [shX - sF * 0.62, shY + 2], [shX - sF - 4, shY + 30], [shX - sF * 0.98, shY + 78], [cx2 - sF * 0.9, chY + 4],
+        [wX - hw * 0.62, wY], [hipX - hw * 0.72, hipY + 40], [hipX - hw * 0.5, hipY + 100], [hipX + hw * 0.4, hipY + 96], [hipX + hw * 0.6, hipY + 30],
+        [wX + hw * 0.55, wY - 6], [cx2 + sN * 0.92, chY - 8], [shX + sN * 1.0, shY + 76], [shX + sN + 8, shY + 26], [shX + sN * 0.64, shY - 2], [shX + nkw + 6, shY - 16]], true, 0.75); };
     const top = P.outfit === 'coat' ? O.coat : P.outfit === 'smith' ? O.shirt : O.dress;
     torso(); ctx.fillStyle = lg(ctx, shX - sw, 0, shX + sw, 0, [[0, shade(top, 0.5)], [0.6 - lx * 0.25, top], [1, shade(top, 0.55)]]); ctx.fill();
     ctx.strokeStyle = col(shade(top, 0.75), 0.6); ctx.lineWidth = 3; ctx.stroke();
@@ -101,7 +105,7 @@ function ttFigure(ctx, x, y, s, P, pose, Lt, t) {
         if (P.outfit === 'dress') { ctx.fillStyle = '#c8a050'; ellipse(ctx, nkX + 10, nkY + 18, 7, 8); ctx.fill(); }
         if (P.outfit === 'coat') { ctx.fillStyle = '#121012'; ctx.beginPath(); ctx.moveTo(nkX - 4, nkY + 8); ctx.lineTo(nkX + 26, nkY + 4); ctx.lineTo(nkX + 18, nkY + 40); ctx.lineTo(nkX + 4, nkY + 40); ctx.closePath(); ctx.fill(); } }
     if (P.outfit === 'smith') { const sc = O.scarf; ctx.fillStyle = lg(ctx, nkX - 40, 0, nkX + 40, 0, [[0, shade(sc, 0.4)], [0.5, sc], [1, shade(sc, 0.45)]]); ctx.beginPath(); ctx.ellipse(nkX + 2, nkY + 16, 40 * P.neck, 16, -0.1, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.moveTo(nkX + 24, nkY + 20); ctx.quadraticCurveTo(nkX + 46, nkY + 50, nkX + 34 + fbm(t, 4) * 6, nkY + 84); ctx.lineTo(nkX + 18, nkY + 76); ctx.quadraticCurveTo(nkX + 30, nkY + 50, nkX + 12, nkY + 26); ctx.closePath(); ctx.fill(); }
-    const armFirst = arms.N.hd[1] > arms.N.sh[1] + 40;
+    const armFirst = arms.N.hd[1] > arms.N.sh[1] + 40 || arms.N.hd[1] < arms.N.sh[1] - 60;   // low, or raised beside the head (the head overlaps the raised arm)
     const drawNear = () => {
     // near arm (+ hammer / bag)
     ttArm(ctx, arms.N, S, 0, lx, P, p, true, O);
@@ -170,6 +174,11 @@ function ttArm(ctx, A, S, k, lx, P, p, near, O) {
         ctx.fillStyle = ttLimbG(ctx, ex, ey, hx, hy, 24, sleeve, k, lx); tube(ctx, ex, ey, hx, hy, 24, 18, 3, -1); ctx.fill(); ctx.stroke();
         if (P.outfit === 'coat') { ctx.fillStyle = O.shirt; const a = Math.atan2(hy - ey, hx - ex); ctx.save(); ctx.translate(hx, hy); ctx.rotate(a); ctx.fillRect(-14, -20, 12, 40); ctx.restore(); }
     }
+    // the deltoid: a rounded cap over the shoulder joint, so the arm grows out of the torso instead of a tube end
+    { const ua = Math.atan2(ey - sy, ex - sx), dx_ = Math.cos(ua), dy_ = Math.sin(ua), cx_ = sx + dx_ * 22, cy_ = sy - 6 + dy_ * 22, rr = P.outfit === 'smith' ? 44 : P.child ? 30 : 38;
+      ctx.save(); ctx.translate(cx_, cy_); ctx.rotate(ua); ctx.fillStyle = ttLimbG(ctx, -rr, 0, rr, 0, rr, sleeve, k, lx); ctx.beginPath(); ctx.ellipse(0, 0, rr * 1.15, rr * 0.92, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = TT_INK; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.ellipse(0, 0, rr * 1.15, rr * 0.92, 0, near ? -0.4 : Math.PI * 0.6, near ? Math.PI * 0.9 : Math.PI * 1.9); ctx.stroke();
+      ctx.strokeStyle = col(mix(typeof sleeve === 'string' && sleeve[0] === '#' ? sleeve : '#808080', '#000000', 0.5), 0.3); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-rr * 0.6, -rr * 0.3); ctx.quadraticCurveTo(0, rr * 0.2, rr * 0.9, -rr * 0.1); ctx.stroke(); ctx.restore(); }
     const a = Math.atan2(hy - ey, hx - ex), hs = 0.36;
     const curl = p.handCurl ?? (((p.hammer && near) || (p.tongs && !near)) ? 0.85 : (near ? 0.4 : 0.5));
     const Sk = k ? { base: ttHex(mix(S.base, '#000000', k * 0.6)), dark: S.dark, light: S.light } : S;
@@ -283,13 +292,16 @@ function ttForgePose(t, strikes, o = {}) {
     const reb = u < 0.12 ? Math.sin(u / 0.12 * Math.PI) * 0.18 : 0;
     const rise = smooth(span(u, 0.1, 0.6)), fall = easeIn(span(u, 0.72, 1), 2.4);
     const h = clamp(reb + rise * (1 - fall) * (o.lift ?? 1));
-    const hand = [lerp(205, -40, easeOut(h, 2)), lerp(330, -40, h)];
-    const ha = lerp(0.25, -2.5, h);                     // the handle: level on the strike, back over the shoulder at the top
+    const th_ = lerp(0.95, -1.95, easeInOut(h, 1.3)), hand = [45 + 285 * Math.cos(th_), 40 + 285 * Math.sin(th_)];   // an arc around the shoulder: forward-up, never across the face
+    const ha = th_ - 0.65 - 0.5 * h;                     // the handle: level on the strike, back over the shoulder at the top
     const blur = clamp((u > 0.72 ? (u - 0.72) / 0.28 : 0) * 1.2) * (1 - (u > 0.97 ? 1 : 0));
     const hit = i >= 0 ? Math.exp(-(t - t0) / 0.08) : 0;
-    return Object.assign({ dir: o.dir ?? 1, footN: [95, 0], footF: [-85, 0], hx: -10 + h * -8, hy: hit * 6 - h * 4, lean: 0.12 - h * 0.08 + hit * 0.04, bend: hit * 0.05,
+    // the whole body works: wind-up (lean back, chest turns away, weight on the back foot), the drop (the knees give,
+    // the chest turns into the blow), the rebound (a small recoil through the shoulders)
+    const ant = smooth(span(u, 0.45, 0.72)) * (1 - fall);
+    return Object.assign({ dir: o.dir ?? 1, footN: [100, 0], footF: [-95, 0], hx: -14 * h + 10 * hit, hy: hit * 22 - h * 8 + reb * 10, lean: 0.13 - h * 0.13 + hit * 0.07 - ant * 0.03, bend: hit * 0.07, twist: -0.45 * h + 0.3 * hit,
         handN: hand, handF: [175, 300], elbowOut: true, hammer: { a: ha, blur, dirSw: 1, hot: o.hot ?? 0 }, tongs: { a: 0.18, heat: o.heat ?? 1 },
-        ex: o.ex || TT_EX.work, turn: o.turn ?? 0.42, tilt: -h * 0.04 + hit * 0.03, hit }, o.over || {});
+        ex: o.ex || TT_EX.work, turn: o.turn ?? 0.2, tilt: -h * 0.04 + hit * 0.03, hit }, o.over || {});
 }
 function ttWalkPose(t, o = {}) {
     const cad = o.cad ?? 0.95, seed = o.seed ?? 1, ph = t * cad + (o.ph0 ?? 0), st = o.step ?? 230, stance = 0.6, lim = o.limp ?? 0;

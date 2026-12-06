@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script><script src="../src/tt_sets.js"></script><script src="../src/tt_world.js"></script><script src="../src/tt_med.js"></script>
+<script>
+window.ready = (async () => { for (const [n, u] of [['Cinzel', '../assets/fonts/Cinzel-VF.ttf'], ['Inter', '../assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); } initPost(); })();
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+window.renderFrame = function (t) {
+  const hs = location.hash.slice(1) || 'forge', ci = hs.indexOf(':'), page = ci < 0 ? hs : hs.slice(0, ci), arg = ci < 0 ? '' : hs.slice(ci + 1); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const A = arg ? JSON.parse(decodeURIComponent(arg)) : {}, cam = Object.assign({ x: 0, y: 0, z: 1, r: 0 }, A.cam || {});
+  const fn = { forge: ttForgeW, street: typeof ttStreetW !== 'undefined' ? ttStreetW : null, home: typeof ttHomeW !== 'undefined' ? ttHomeW : null, room: typeof ttRoomW !== 'undefined' ? ttRoomW : null,
+    micro: typeof ttMicroM !== 'undefined' ? ttMicroM : null, nerve: typeof ttNerveM !== 'undefined' ? ttNerveM : null, chest: typeof ttChestM !== 'undefined' ? ttChestM : null }[page];
+  fn(ctx, t, cam, A);
+  if (page === 'forge') ttForgeAir(ctx, t, cam, A);
+  if (page === 'room' && A.bed) layer(ctx, cam, 1, () => { const bed = ttBedW(ctx, t, 60, 1660, 0.95); ttNightstand(ctx, t, -60, 1700, 0.9, {});
+    ttArchBody(ctx, bed, TT_PERS.smith, A.k ?? 0.9, ttParoxysm(t, TT_EX.risus), { x: -0.6, key: '#ffc27a', amb: '#141830', rim: '#a9bcff', rimK: 0.8, k: 1 }, t, { spasm: 1 }); });
+  post(ctx, t, { grade: A.grade || 'rgba(60,40,30,0.15)' });
+};
+</script></body></html>
