@@ -4,9 +4,9 @@
  "year": "2008",
  "created": "2026-12-07",
  "production_rev": "e6ab698",
- "status": "soundtrack_review",
+ "status": "film_review",
  "soundtrack": {
-  "approved": false,
+  "approved": true,
   "file": "music/HYDROPHOBIA_FINAL.wav",
   "bpm": 138,
   "duration_s": 61.739,
@@ -17,9 +17,10 @@
   "version": "V1 (2026-12-07)"
  },
  "film": {
-  "final": null,
-  "frames": null,
-  "duration_s": null
+  "final": "HYDROPHOBIA_FINAL_1080P60.mp4",
+  "frames": 3704,
+  "duration_s": 61.739,
+  "version": "V1 (2026-12-07)"
  },
  "engine": "gen2 (Dead Queen V2 stack)",
  "narration_voice": "bm_george"

@@ -1,35 +1,92 @@
 # Hydrophobia — The Fear of Water
 
-Status: soundtrack V1 delivered for review (2026-12-07), animation not started · Created 2026-12-07 from the production template. Fill this README in as the episode progresses
-(CLAUDE.md §7.10). Keep every earlier version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
+Status: soundtrack V1 **approved** (2026-12-07); film V1 delivered for review (2026-12-07). Keep every earlier
+version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 
 ## Deliverables and specs
 | File | Spec |
 |---|---|
-| `music/HYDROPHOBIA_FINAL.wav` | 48 kHz / 24-bit, −14.0 LUFS, −1.2 dBTP, 138 BPM, 61.739 s, seamless loop (see `music/README.md`) |
-| `<NAME>_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, <frames> frames, <MB> MB |
+| `music/HYDROPHOBIA_FINAL.wav` | 48 kHz / 24-bit, −14.0 LUFS, −1.2 dBTP, 138 BPM, 61.739 s, seamless loop (see `music/README.md`). Locked. |
+| `HYDROPHOBIA_FINAL_1080P60.mp4` | @@SPEC@@ |
+| `film/` | source: `film.html`, `src/hp_*.js` (water, world, people, dog, sets, shots A–D, main), `tools/hp_make_beatmap.py`, narration in `assets/narration/` |
 
 ## What changed and why (per version)
-- Soundtrack V1 (2026-12-07): Balinese gamelan dance track in pelog selisir, water drop as the signature instrument. Awaiting approval.
+- Soundtrack V1 (2026-12-07): Balinese gamelan dance track in pelog selisir, water drops as the signature instrument. Approved.
+- Film V1 (2026-12-07): 42 shots on the user's timeline. One opening line (Kokoro `bm_george`, speed 1.3, start 0.10 s,
+  4 dB duck under the voice only; the music is sample-identical to the approved WAV from 4.009 s). 13 captions, Inter 800,
+  the narration subtitled word by word. Engine: gen2 (Kuru V3 face rig) plus new episode modules: `hp_water.js` (drops,
+  ripples, splashes, spills, rain, glass, puddles), `hp_world.js` (Balinese sky, Agung, palms, meru, candi bentar, bale,
+  jukung, penjor, canang), `hp_people.js` (Balinese personas, bust and torso, villagers, crowds, grip hands, masks),
+  `hp_dog.js`, `hp_sets.js` (village, beach, lane, room, hospital, camera helpers).
 
 ## Sync table (time → music → picture)
 | Time (s) | Music event | Picture |
 |---|---|---|
+| 0.0–1.7 | suling hook E E F | the glass trembles harder on each note, a ripple per note |
+| 1.739 / 1.848 / 1.956 | water-drop answers | the throat spasms; water spills from his lips, one gush per drop |
+| 2.609 | GONG, beat in | ECU of the eyes, camera punch; "OF WATER" title drips |
+| 9.565 | kempur, drips enter | the dog jumps from the boat and shakes off water |
+| 12.391 / 12.717 | angsel | the dog's snarl and head snap |
+| 14.348 | kick + clap | THE BITE |
+| 18.3–20.0 | kicks | the calendar flips one month per kick |
+| 26.304 | angsel | the fever patient jolts up; the word FEAR lands |
+| 30.435 | gong + first plunk (dark section) | the corner bulges: hallucinations begin |
+| 36.957–37.391 | STOP 1 | freeze frame with spasm drops |
+| 37.391 | kempur + plunk | he slams the cup away |
+| 43.478–44.348 | STOP 2 | eye ECU, held breath, rain on the sill |
+| 44.348 | CLIMAX gong | lightning, the shutters burst open, rain pours in |
+| 44.3–47.8 | the drops double the melody | a splash per melody drop; his reflection breaks per drop |
+| 47.8–50.87 | melody drops, fill 50.87 | the villages turn red one drop at a time; the counter locks at 221 on the fill |
+| 51.304 | gong | the overwhelmed hospital |
+| 54.130 | angsel | the nurse looks straight at the camera |
+| 54.783 | kempur | the empty ward |
+| 59.13 | kendang fill | the tap water wobbles on the fill |
+| 60.000 | FINAL HIT | the glass, still; a bloom |
+| 60.870–61.522 | last drops E6 B5 G5 F5 | four drops fall into the glass; the frame eases back to frame 0 (loop) |
+
+Constant layers: the kick drives camera kicks, bows and walks; the claps drive head snaps; the water layer drives IV
+chambers, drips and ripples in nearly every shot; captions pop on their entries.
 
 ## Story table
 | Time (s) | Scene |
 |---|---|
+| 0–4.3 | Hook: Made cannot drink; the glass shatters |
+| 4.3–7.8 | Bali, 2008: a village at dusk, a temple procession |
+| 7.8–16.5 | The virus arrives: a dog off a boat; the bite |
+| 16.5–20.0 | Incubation: months pass |
+| 20.0–25.2 | Along the nerves to the brain |
+| 25.2–30.4 | Fever, fear, confusion |
+| 30.4–35.7 | Hallucinations |
+| 35.7–44.3 | He wants water but can't swallow |
+| 44.3–47.8 | Hydrophobia: rain and reflections become terror |
+| 47.8–51.3 | The outbreak on the map of Bali |
+| 51.3–58.3 | Hospital, the empty beds, mourning |
+| 58.3–61.7 | Prevention: dog vaccination, washing a bite, the glass again (loop) |
 
-## History notes (facts, dates, sources; legends labelled as legends)
-- …
+## History notes
+- Rabies reached Bali, until then rabies-free, in 2008. The first confirmed cases were in late 2008 on the Bukit
+  peninsula (Ungasan, Badung) in the south; the virus most likely arrived with a dog brought by boat from a
+  neighbouring island (that is a common account, dramatised here as a boat at dusk).
+- It spread across the whole island over the next two years. The figures on screen (221 villages, 104 human cases,
+  all fatal) are the ones in the user's brief and are used as given; they match the order of magnitude reported for
+  2008–2010 but were not independently verified in this session.
+- Hydrophobia: in furious rabies, attempts to swallow trigger painful spasms of the throat, until the sight or sound
+  of water alone can set them off. Clinical rabies is almost always fatal; it is prevented by vaccinating dogs and by
+  washing a bite at once with soap and running water and getting post-exposure vaccination quickly (WHO guidance).
+  Bali answered with island-wide mass dog vaccination.
+- Made, his wife and daughter are fictional, a human face for the story. Hallucination imagery is dramatisation.
 
 ## Rebuild
 ```bash
-source setup/env.sh                                   # from the repository root
-cd episodes/hydrophobia_bali_2008/music/source && python3 render.py   # soundtrack (only before approval!)
-cd ../../film
-python3 tools/make_beatmap.py                          # adapt paths first: it is the Dead Queen version
-python3 tools/mix_film.py --music ../music/<NAME>_FINAL.wav --voice assets/narration.wav --start 0.12 --duck 4 --out FILM_MIX.wav
-N=$(python3 -c "import math;print(round(<DURATION>*60))"); bash tools/render_segments.sh film.html $N /tmp/render 8
-# then the ffmpeg concat + mux command of CLAUDE.md §8, and bash tools/qc.sh
+source setup/env.sh                                    # from the repository root
+cd episodes/hydrophobia_bali_2008/film
+python3 tools/hp_make_beatmap.py                       # music JSON + stems -> src/beat_map.js
+python3 tools/mix_film.py --music ../music/HYDROPHOBIA_FINAL.wav --voice assets/narration/narration_bm_george_1.30.wav \
+  --start 0.10 --duck 4 --out FILM_MIX.wav
+node tools/subtitle_report.js film.html
+bash tools/render_segments.sh film.html 3704 /tmp/render 8
+ffmpeg -f concat -safe 0 -i /tmp/render/list.txt -i FILM_MIX.wav -map 0:v -map 1:a -c:v libx264 -preset slower -crf 19 \
+  -maxrate 10M -bufsize 20M -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -c:a aac -b:a 320k -ar 48000 \
+  -movflags +faststart ../HYDROPHOBIA_FINAL_1080P60.mp4
+bash tools/qc.sh ../HYDROPHOBIA_FINAL_1080P60.mp4
 ```
