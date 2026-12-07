@@ -10,7 +10,7 @@ version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 | `HYDROPHOBIA_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 68.0 MB; −14.0 LUFS, peak −1.1 dBFS after AAC; blackdetect clean |
 | `HYDROPHOBIA_V2_FINAL_1080P60.mp4` | V2: 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 78.0 MB; −14.0 LUFS, peak −1.2 dBFS after AAC; blackdetect clean; narration mix bit-identical to the approved WAV from 2.562 s |
 | `film_v2/` | V2 source: `film.html`, `src/hp2_*.js` (alias, body, cast, sets, shots A–D, main), the beat-map check `BEATMAP.md`, narration `assets/narration_v2/` |
-| `HYDROPHOBIA_V3_FINAL_1080P60.mp4` | V3 (V1 with four shots fixed after review): specs filled in after QC |
+| `HYDROPHOBIA_V3_FINAL_1080P60.mp4` | V3 (V1 finished after review): 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 71.4 MB; −14.0 LUFS, peak −1.1 dBFS after AAC; blackdetect clean; same FILM_MIX as V1 |
 | `film_v3/` | V3 source: a copy of `film/` plus `src/hp3_fix.js` (sleeved hands, ward beds and lying patients, praying hands), `src/hp3_sets.js` (frangipani, shrine, umbrellas lifted from V2); edited shots in `hp_shots_a/c/d.js` |
 | `film/` | V1 source: `film.html`, `src/hp_*.js` (water, world, people, dog, sets, shots A–D, main), `tools/hp_make_beatmap.py`, narration in `assets/narration/` |
 
@@ -61,6 +61,10 @@ The user preferred V1's look over V2 ("forget the new animation, let's finish th
   - 58.7 s: a gloved hand holds the syringe, which used to float in the air.
   - 2.2 s: no water at his mouth; clear drops leave the far rim of the glass, and the lens drops are kept off his face.
   - Villagers have fuller limbs, sleeves to the elbow, a shaped torso with a neckline, a neck, and larger hands.
+- 20.0–25.2 the body (third round, "make the body scenes more beautiful"): the flat red nerve, the line-drawn X-ray and the blob brain were replaced. Now:
+  - A flight inside the axon: myelin rings rush past on the kicks, the nodes flash on the melody, and the virions ride the current (ported from V2).
+  - A glass body with a glowing nervous system (brain, cord, plexus, sciatic nerves) and faint skeleton hints. The red infection climbs from the bitten calf up the leg nerve and the cord to the brain, one step per kick (`hpGlassBody`).
+  - A living network of neurons that turns red from the brain stem on every melody note, then pulls back and closes into the glowing shape of a brain (`hpBrainNet`, `hpBrainShape`).
 - 56.52–58.26 mourning: the hands were stick arms with splayed fingers and the background was a flat wall with a box shrine. Now her pressed palms (sembah) hold a frangipani, with her sleeves at the forearms. Behind her is a family temple at dawn: Agung, thatched meru shrines, a brick split gate, ceremonial umbrellas, a frangipani tree dropping petals on the melody, a carved shrine with offerings and incense, and stone paving with canang.
 
 ## Sync table (time → music → picture)

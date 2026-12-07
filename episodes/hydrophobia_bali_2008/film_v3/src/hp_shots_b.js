@@ -81,23 +81,13 @@ function virion(ctx, x, y, s, rot, a = 1) {           // rabies lyssavirus: a bu
     ctx.restore();
 }
 shot(20.0, 21.739, (ctx, tl, t) => {
-    const c = hpCam([[0, { x: 0, y: 200, z: 1.15 }], [1.739, { x: 0, y: -100, z: 1.05 }]], tl, t, { drift: 4, kick: 0.012 });
-    L(ctx, c, 0.6, () => nerveField(ctx, t));
-    L(ctx, c, 1.0, () => {
-        // the nerve: a glowing fibre with myelin beads
-        ctx.lineCap = 'round';
-        for (const [lw, cl] of [[70, 'rgba(255,200,150,0.12)'], [36, 'rgba(255,220,180,0.5)'], [14, 'rgba(255,245,220,0.9)']]) { ctx.strokeStyle = cl; ctx.lineWidth = lw; ctx.beginPath(); for (let k = 0; k <= 60; k++) { const [x, y] = nervePath(k / 60, t); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
-        for (let k = 0; k < 22; k++) { const [x, y] = nervePath(k / 22 + 0.02, t); ctx.fillStyle = 'rgba(255,230,200,0.45)'; ellipse(ctx, x, y, 30, 44); ctx.fill(); }
-        // the infection front advances one step per kick (eased), virions crowd behind it
-        const nk = countEv('kick', 19.95, t), frac = 1 - decayFrom('kick', t, 0.08);
-        const front = clamp(0.08 + (nk - 1 + easeOut(frac, 3)) * 0.12, 0, 1.1);
-        ctx.strokeStyle = 'rgba(255,40,40,0.75)'; ctx.lineWidth = 22; ctx.beginPath(); for (let k = 0; k <= 60; k++) { const u = k / 60 * front; const [x, y] = nervePath(u, t); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
-        for (let k = 0; k < 16; k++) { const u = front - k * 0.035; if (u < 0) break; const [x, y] = nervePath(u, t); const [x2, y2] = nervePath(u + 0.01, t); virion(ctx, x + Math.sin(k * 3 + t * 5) * 18, y, 1.3 - k * 0.04, Math.atan2(y2 - y, x2 - x) + Math.PI / 2, 1 - k * 0.04); }
-        // sparks on the kotekan 16ths along the infected part
-        for (const e of evsIn('kotekan', t - 0.2, t + 0.01)) { const u = hash(e.t * 13) * front; const [x, y] = nervePath(u, t); glow(ctx, x, y, 40, '#ffd0a0', 0.6 * Math.exp(-(t - e.t) / 0.08)); }
-    });
+    // V3: inside the nerve. We fly along the axon toward the brain: myelin rings rush past on the kicks, the
+    // nodes flash on the melody, the virions ride the current and multiply as we go
+    const u = span(t, 20.0, 21.739), sw = Math.sin(t * 1.7) * 40;
+    hpNerveTunnel(ctx, t, { inf: 0.35 + 0.65 * u, speed: 1.2, vx: sw, vy: -60 + Math.cos(t * 1.3) * 30 });
+    glow(ctx, W / 2 + sw, H * 0.42 - 60, 300, '#ff3020', 0.25 * (0.6 + 0.4 * decayFrom('kick', t, 0.15)));
     hpCutFlash(ctx, tl, '255,60,40', 0.5, 0.2);
-}, { post: { grade: 'rgba(140,20,30,0.2)', vig: 0.95 } });
+}, { post: { grade: 'rgba(140,20,30,0.14)', vig: 1.0 } });
 
 // ---------------------------------------------------------------- 21.739 – 23.478  the X-ray: the red line climbs the leg, the spine, the neck
 function xrayBody(ctx, cx, top, s, t) {
@@ -116,28 +106,17 @@ function xrayBody(ctx, cx, top, s, t) {
     ctx.restore();
 }
 shot(21.739, 23.478, (ctx, tl, t) => {
-    const c = hpCam([[0, { x: 60, y: 320, z: 1.5 }], [1.739, { x: 0, y: -380, z: 1.55 }, (u) => easeInOut(u, 2)]], tl, t, { drift: 3, kick: 0.01 });
-    fill(ctx, '#03070e');
+    // V3: the glass body: the infection climbs the leg nerve and the spinal cord to the brain, one step per kick
+    const c = hpCam([[0, { x: 60, y: 320, z: 1.45 }], [1.739, { x: 0, y: -380, z: 1.5 }, (u) => easeInOut(u, 2)]], tl, t, { drift: 3, kick: 0.01 });
+    ctx.fillStyle = rg(ctx, W / 2, H * 0.45, 50, 1400, [[0, '#0c1e3a'], [0.6, '#06101e'], [1, '#02050c']]); ctx.fillRect(0, 0, W, H);
+    L(ctx, c, 0.6, () => { const r = rngFrom(4); for (let i = 0; i < 70; i++) { const x = -300 + r() * 1700, y = -300 + ((r() * 2600 - t * 40 * (0.5 + r())) % 2600 + 2600) % 2600; glow(ctx, x, y, 6 + r() * 16, '#8ac8ff', 0.25 + 0.2 * r()); } });
     L(ctx, c, 1.0, () => {
-        // scan lines + grid
-        ctx.strokeStyle = 'rgba(80,160,220,0.08)'; ctx.lineWidth = 2; for (let y = -400; y < 2400; y += 40) { ctx.beginPath(); ctx.moveTo(-400, y); ctx.lineTo(1500, y); ctx.stroke(); }
-        xrayBody(ctx, 540, 380, 1.15, t);
-        // the infection path: right calf (bite) -> thigh -> spine -> neck -> brain, one step per kick
-        const P0 = [[620, 1590], [632, 1250], [626, 1220], [600, 1170], [552, 1150], [540, 1000], [540, 800], [540, 600], [540, 480], [540, 400], [540, 360]];
-        const nk = countEv('kick', 21.7, t), k2 = (nk - 1 + easeOut(1 - decayFrom('kick', t, 0.07), 3)) / 8, n = P0.length - 1;
-        const prog = clamp(k2) * n;
-        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        for (const [lw, cl] of [[40, 'rgba(255,40,30,0.18)'], [16, 'rgba(255,70,50,0.8)'], [5, 'rgba(255,220,200,1)']]) {
-            ctx.strokeStyle = cl; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(...P0[0]);
-            for (let i = 1; i <= Math.floor(prog); i++) ctx.lineTo(...P0[i]);
-            const i0 = Math.floor(prog), f = prog - i0; if (i0 < n) ctx.lineTo(lerp(P0[i0][0], P0[i0 + 1][0], f), lerp(P0[i0][1], P0[i0 + 1][1], f)); ctx.stroke();
-        }
-        const i0 = Math.min(n - 1, Math.floor(prog)), f = prog - i0, hx = lerp(P0[i0][0], P0[i0 + 1][0], f), hy = lerp(P0[i0][1], P0[i0 + 1][1], f);
-        glow(ctx, hx, hy, 120, '#ff3020', 0.8); virion(ctx, hx, hy, 1.4, 0, 1);
-        glow(ctx, 620, 1590, 90, '#ff3020', 0.6 + 0.3 * Math.sin(t * 8));
+        ctx.strokeStyle = 'rgba(80,160,220,0.07)'; ctx.lineWidth = 2; for (let y = -400; y < 2400; y += 60) { ctx.beginPath(); ctx.moveTo(-400, y); ctx.lineTo(1500, y); ctx.stroke(); }
+        const nk = countEv('kick', 21.7, t), prog = Math.min(1, (nk - 1 + easeOut(1 - decayFrom('kick', t, 0.07), 3)) / 3.2 + 0.1 * span(t, 21.739, 23.478));
+        hpGlassBody(ctx, 540, 380, 1.15, t, prog);
     });
     hpCutFlash(ctx, tl, '120,200,255', 0.5, 0.15);
-}, { post: { grade: 'rgba(30,70,140,0.2)', vig: 0.9 } });
+}, { post: { grade: 'rgba(30,70,140,0.12)', vig: 0.9 } });
 
 // ---------------------------------------------------------------- 23.478 – 25.217  KEMPUR: it reaches the brain; red veins spread on the second tune's notes
 function hpBrain(ctx, x, y, s, t, inf) {
@@ -154,22 +133,21 @@ function hpBrain(ctx, x, y, s, t, inf) {
     ctx.restore();
 }
 shot(23.478, 25.217, (ctx, tl, t) => {
-    const inf = easeOut(span(t, 23.478, 24.9), 1.5);
-    const c = hpCam([[0, { x: 0, y: 60, z: 1.0 }], [1.739, { x: 0, y: 0, z: 1.18 }]], tl, t, { drift: 3, kick: 0.014, punch: 0.06 });
-    fill(ctx, '#0a0206');
-    L(ctx, c, 0.5, () => { for (let k = 0; k < 6; k++) { const rr = ((t * 200 + k * 200) % 1200); ctx.strokeStyle = `rgba(255,40,40,${0.25 * (1 - rr / 1200)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(540, 760, rr, 0, TAU); ctx.stroke(); } });
-    L(ctx, c, 1.0, () => {
-        const beat = decayFrom('kick', t, 0.12), sc = 1.35 * (1 + 0.025 * beat);
-        hpBrain(ctx, 540, 740, sc, t, inf);
-        // veins branching out from the brain stem, one branch per melody note
-        const notes = evsIn('melody', 23.4, t + 0.01);
-        ctx.save(); ctx.translate(540, 740); ctx.scale(sc, sc); ctx.lineCap = 'round';
-        notes.forEach((e, i) => { const r = rngFrom(i * 7 + 1), g = easeOut(clamp((t - e.t) / 0.4), 2); let x = 70, y = 160, a = -Math.PI / 2 - 0.9 + r() * 1.8; ctx.strokeStyle = 'rgba(120,0,10,0.85)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x, y); for (let k = 0; k < 8 * g; k++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * 40; y += Math.sin(a) * 40; ctx.lineTo(x, y); } ctx.stroke(); glow(ctx, x, y, 30, '#ff2a1a', 0.5 * Math.exp(-(t - e.t) / 0.3)); });
-        ctx.restore();
-        glow(ctx, 610, 960, 240, '#ff2a1a', 0.5 * (0.6 + 0.4 * beat));
-    });
+    // V3: inside the brain: a living network of neurons; the infection spreads up from the brain stem, pushed on
+    // every melody note; on the last beat we pull back and the network closes into the shape of the brain
+    const nn = countEv('melody', 23.4, t), front = 150 + 230 * (nn + easeOut(1 - decayFrom('melody', t, 0.12), 2)) + 400 * span(t, 23.478, 25.217);
+    const pull = easeInOut(span(t, 24.6, 25.217), 2), beat = decayFrom('kick', t, 0.12);
+    ctx.save();
+    if (pull > 0) { ctx.fillStyle = '#060104'; ctx.fillRect(0, 0, W, H); const sc = lerp(1, 0.6, pull), bk = lerp(6, 1.25, pull); ctx.translate(540, 760); ctx.scale(sc, sc);
+        ctx.save(); ctx.scale(bk, bk); hpBrainShape(ctx); ctx.restore(); ctx.save(); ctx.clip(); ctx.translate(-540, -760); }
+    else { const z = 1.04 + 0.08 * span(t, 23.478, 24.6) + 0.015 * beat; ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900); }
+    hpBrainNet(ctx, t, front, { ix: 540, iy: 1900 });
+    if (pull > 0) { ctx.restore(); const bk = lerp(6, 1.25, pull); ctx.save(); ctx.scale(bk, bk); hpBrainShape(ctx); ctx.restore();
+        ctx.strokeStyle = `rgba(255,90,70,${0.9 * pull})`; ctx.lineWidth = 10 / lerp(1, 0.6, pull); ctx.shadowColor = '#ff2a1a'; ctx.shadowBlur = 40; ctx.stroke(); ctx.shadowBlur = 0; }
+    ctx.restore();
+    glow(ctx, 540, 1150, 420, '#ff2a1a', 0.25 * (0.6 + 0.4 * beat));
     impactBloom(ctx, t, 23.478, '#ff4030', 0.4, 0.4);
-}, { post: { grade: 'rgba(160,20,30,0.24)', vig: 1.0 } });
+}, { post: { grade: 'rgba(160,20,30,0.12)', vig: 1.0 } });
 
 // ---------------------------------------------------------------- 25.217 – 26.957  FEVER: in bed at night, soaked; he turns his head on the beats; ANGSEL — he jolts up
 shot(25.217, 26.957, (ctx, tl, t) => {
