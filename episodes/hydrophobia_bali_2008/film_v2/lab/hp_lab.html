@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/rig.js"></script><script src="../src/props.js"></script><script src="../src/fx.js"></script><script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/hp_water.js"></script><script src="../src/hp_world.js"></script><script src="../src/hp_people.js"></script><script src="../src/hp_dog.js"></script>
+<script>
+window.ready=Promise.resolve();
+const MODE=new URLSearchParams(location.search).get('m')||'a';
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);
+ if(MODE==='a'){
+ hpSky(x,t,'dusk',{sun:[700,820,60],y0:0,y1:1000});
+ hpAgung(x,420,940,0.8,'#2a1a3a',{rim:'rgba(255,150,120,0.5)'});
+ fogLayer(x,t,900,200,'#d08080',0.5,20,2);
+ hpTreeLine(x,-100,1200,1000,90,'#1a1020',3);
+ hpMeru(x,250,1080,0.9,9,{c:'#140a14',rim:'rgba(255,150,110,0.7)'});hpMeru(x,860,1100,0.7,5,{c:'#140a14',rim:'rgba(255,150,110,0.7)'});
+ hpCandiBentar(x,540,1260,0.75,{c:'#1a0c10',rim:'rgba(255,170,120,0.7)'});
+ hpBale(x,120,1300,0.7,{lit:0.9,c:'#120a0e'});
+ x.fillStyle='#1a1014';x.fillRect(0,1300,W,700);
+ hpPenjor(x,900,1500,0.8,t,1,{dir:-1});hpPalm(x,80,1500,1.1,t,3,{c:'#0a0610',rim:'rgba(255,140,100,0.5)'});
+ hpCrowd(x,t,7,1560,330,100,1000,2,{walk:true,fig:{lit:'#ffb070'}});
+ hpCrowd(x,t,5,1880,480,50,1050,5,{fig:{lit:'#ffb070'}});
+ } else if(MODE==='b'){
+ x.fillStyle='#24140e';x.fillRect(0,0,W,H);glow(x,200,500,900,'#ff9a40',0.4);
+ face(x,540,560,1.25,Object.assign({},HP.made,{udeng:'#e8e2d2'}),{browIn:0.3,lookX:-0.3,blink:blinkAt(t)},LIGHTS.lamp,t);
+ hpGripHand(x,600,1500,220,1.3,HP.made.skin,LIGHTS.lamp,'back');
+ hpGlass(x,600,1650,220,330,{level:0.7,t,tremble:1,lx:-1});
+ hpGripHand(x,600,1500,220,1.3,HP.made.skin,LIGHTS.lamp,'front');
+ hpFallingDrop(x,300,1200,1800,t,3.25,1);
+ } else if(MODE==='c'){
+ x.fillStyle='#24140e';x.fillRect(0,0,W,H);
+ face(x,300,400,0.85,HP.wife,{browIn:0.6,browUp:0.4,blink:0},LIGHTS.lamp,t);
+ face(x,800,400,0.85,HP.nurse,{},LIGHTS.mist,t);hpMask(x,800,400,0.85,{});
+ face(x,300,1100,0.85,HP.doc,{browIn:0.5},LIGHTS.mist,t);
+ face(x,800,1100,0.85,hpSick(1),{browIn:1,browUp:0.7,wide:0.9,jaw:0.5,sweat:1,pitch:-0.4},LIGHTS.night,t);
+ hpDog(x,500,1850,0.8,t,{phase:t*1.15,moving:1,head:0.2,snarl:0.6,jaw:0.3,drool:0.8,hackles:1,rim:'#ffb070'});
+ } else {
+ x.fillStyle='#120a10';x.fillRect(0,0,W,H);
+ hpDogHeadFront(x,540,700,1.6,t,{snarl:1,jaw:0.4,drool:1,eye:0.6,rim:'#ff9a60'});
+ hpLeg(x,500,1850,1.1,HP.made.skin,t,{bite:0,blood:true});
+ }
+};
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/rig.js"></script><script src="../src/props.js"></script><script src="../src/fx.js"></script><script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script>
+<script src="../src/mg_cast.js"></script><script src="../src/mg_sets.js"></script><script src="../src/mg_lib.js"></script><script src="../src/mg_body.js"></script><script src="../src/mg_dance.js"></script>
+<script>
+// #style1,style2,...[|emo] : Rasoa top row, a man below; one column per style
+window.ready=Promise.resolve();
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');
+ x.setTransform(1,0,0,1,0,0); x.fillStyle=lg(x,0,0,0,H,[[0,'#2a1a30'],[1,'#120a10']]);x.fillRect(0,0,W,H);
+ x.fillStyle='#3a2a24'; x.fillRect(0,900,W,60); x.fillRect(0,1840,W,80);
+ const [ms,em]=(decodeURIComponent(location.hash.slice(1))||'sway,stamp,wings').split('|'); const mv=ms.split(','); const n=mv.length;
+ mv.forEach((m,i)=>{ const X=W/(n)*(i+0.5), s=Math.min(1, 2.6/n);
+   mgPerson(x,MGC.rasoa,dz(500+i,{style:m,x:X,y:900,s:s*0.95,emo:em||null}),t);
+   mgPerson(x,mg(21,{male:true}),dz(600+i,{style:m,x:X,y:1840,s:s*0.95,emo:em||null}),t); });
+};
+</script></body></html>

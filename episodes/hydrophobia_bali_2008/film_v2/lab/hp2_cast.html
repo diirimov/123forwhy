@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/hp2_alias.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/rig.js"></script><script src="../src/props.js"></script><script src="../src/fx.js"></script><script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/hp_water.js"></script><script src="../src/hp_world.js"></script><script src="../src/hp_dog.js"></script>
+<script src="../src/mg_lib.js"></script><script src="../src/hp2_body.js"></script><script src="../src/mg_dance.js"></script><script src="../src/hp2_cast.js"></script>
+<script>
+window.ready=Promise.resolve();
+const MODE=new URLSearchParams(location.search).get('m')||'a';
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);
+ x.fillStyle='#3a3028';x.fillRect(0,0,W,H); x.fillStyle='#2a2018';x.fillRect(0,1000,W,920);
+ if(MODE==='a'){ // line-up
+  const L1=[['made',HPC.made],['ayu',HPC.ayu],['putu',HPC.putu],['wayan',HPC.wayan]];
+  L1.forEach(([n,ch],i)=>mgPerson(x,ch,dz(i+1,{style:'stand',x:150+i*260,y:900,s:0.95,light:LT.lamp}),t));
+  [HPC.nurse,HPC.doctor,HPC.vacc].forEach((ch,i)=>mgPerson(x,ch,dz(i+11,{style:'stand',x:200+i*340,y:1850,s:0.95,light:LT.day}),t));
+ } else if(MODE==='b'){ // crowd variety
+  for(let r=0;r<3;r++)for(let i=0;i<7;i++){const sd=r*10+i+100;mgPerson(x,bali(sd),dz(sd,{style:['stand','march','sway','clap'][(i+r)%4],x:90+i*150,y:560+r*640,s:0.68,light:LT.day}),t);}
+ } else if(MODE==='c'){ // close-up face expressions (head only, big)
+  const ex=[{},{emo:'fear'},{emo:'terror'},{sick:1,sweat:1,swallow:1,spasm:1,emo:'terror'},{emo:'grief'},{mask:true,emo:'worry'}];
+  ex.forEach((e,i)=>{const p=dz(3,{style:'stand',x:200+(i%3)*340,y:900+Math.floor(i/3)*900,s:1.2,light:LT.lamp,emo:e.emo,emoK:1,after:(p)=>Object.assign(p,e,{emo:undefined})})(t);
+   x.save(); mgFig(x,i===5?HPC.nurse:HPC.made,p); x.restore();});
+ } else if(MODE==='e'){ const p=dz(3,{style:'stand',x:300,y:1800,s:2,light:LT.lamp})(t); p.armL={ik:[-150,-250],bend:1}; p.armR={ik:[200,100],bend:-1}; mgFig(x,HPC.made,p); const q=dz(3,{style:'stand',x:800,y:1800,s:2,light:LT.lamp})(t); q.sil='#ff00ff'; mgFig(x,HPC.made,q);
+ } else { // head close-up at huge scale (the hook framing)
+  const p=dz(3,{style:'stand',x:560,y:4300,s:5.2,light:LT.lamp,emo:'terror',emoK:0.8,after:(p)=>Object.assign(p,{sick:0.6,sweat:1,swallow:0.6,spasm:0.6,mouthOpen:0.3,lookY:0.6,pitch:0.1})})(t);
+  mgFig(x,HPC.made,p);
+ }
+};
+</script></body></html>
