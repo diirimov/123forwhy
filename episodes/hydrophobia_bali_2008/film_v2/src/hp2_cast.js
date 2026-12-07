@@ -21,13 +21,13 @@ drawHeadAt = function (ctx, ch, p, headC, headA, C, L, sil, ink, lw, veiled) {
     const cx = (p.yaw || 0) * 10;
     if (hat === 'udeng') {   // a cloth band tied round the head, the knot rising as a pointed fold at the front
         const uc = sil || ch.udeng || '#efe8d8';
-        const band = () => { ctx.beginPath(); ctx.moveTo(cx - 60, -22); ctx.bezierCurveTo(cx - 70, -96, cx + 70, -100, cx + 60, -22); ctx.quadraticCurveTo(cx + 40, -44, cx, -46); ctx.quadraticCurveTo(cx - 40, -44, cx - 60, -22); ctx.closePath(); };
+        const band = () => { ctx.beginPath(); ctx.moveTo(cx - 60, -22); ctx.bezierCurveTo(cx - 72, -84, cx + 72, -86, cx + 60, -22); ctx.quadraticCurveTo(cx + 40, -44, cx, -46); ctx.quadraticCurveTo(cx - 40, -44, cx - 60, -22); ctx.closePath(); };
         inked(ctx, band, uc, ink({ shade: sil ? null : shadeGrad(ctx, L, -70, -100, 70, -22, 0.5), rimA: 0.45 }));
         const kx = cx + 14 + (p.yaw || 0) * 12;
-        const knot = () => { ctx.beginPath(); ctx.moveTo(kx - 26, -62); ctx.quadraticCurveTo(kx - 24, -88, kx - 6, -104); ctx.quadraticCurveTo(kx + 4, -92, kx + 10, -100); ctx.quadraticCurveTo(kx + 24, -84, kx + 26, -62); ctx.quadraticCurveTo(kx, -52, kx - 26, -62); ctx.closePath(); };
-        inked(ctx, knot, uc, ink({ shade: sil ? null : shadeGrad(ctx, L, kx - 24, -126, kx + 24, -50, 0.55), rimA: 0.5 }));
+        const knot = () => { ctx.beginPath(); ctx.moveTo(kx - 6, -58); ctx.quadraticCurveTo(kx - 30, -66, kx - 34, -84); ctx.quadraticCurveTo(kx - 14, -84, kx, -66); ctx.quadraticCurveTo(kx + 12, -88, kx + 30, -90); ctx.quadraticCurveTo(kx + 30, -66, kx + 8, -56); ctx.closePath(); };
+        inked(ctx, knot, uc, ink({ shade: sil ? null : shadeGrad(ctx, L, kx - 34, -92, kx + 30, -54, 0.55), rimA: 0.5 }));
         if (!sil) { ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 2.2; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(cx - 58, -34 - k * 13); ctx.quadraticCurveTo(cx, -58 - k * 14, cx + 58, -34 - k * 13); ctx.stroke(); }
-            ctx.beginPath(); ctx.moveTo(kx - 6, -64); ctx.quadraticCurveTo(kx - 4, -84, kx - 6, -100); ctx.moveTo(kx + 6, -64); ctx.quadraticCurveTo(kx + 8, -84, kx + 9, -96); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(kx - 4, -62); ctx.quadraticCurveTo(kx - 20, -70, kx - 28, -80); ctx.moveTo(kx + 4, -62); ctx.quadraticCurveTo(kx + 16, -76, kx + 24, -84); ctx.stroke();
             if (ch.udengMotif) { ctx.fillStyle = ch.udengMotif; for (let i = 0; i < 7; i++) { ellipse(ctx, cx - 46 + i * 15, -50 - Math.sin(i / 6 * Math.PI) * 14, 3, 3); ctx.fill(); } } }
     } else if (hat === 'cap') {   // nurse's cap
         const cp = () => { ctx.beginPath(); ctx.moveTo(cx - 44, -62); ctx.lineTo(cx - 36, -100); ctx.quadraticCurveTo(cx, -110, cx + 36, -100); ctx.lineTo(cx + 44, -62); ctx.quadraticCurveTo(cx, -74, cx - 44, -62); ctx.closePath(); };
@@ -151,3 +151,50 @@ Object.assign(LT, {
 function HPOSE(seed, o = {}) { return dz(seed, Object.assign({ style: 'stand' }, o)); }
 // draw a figure: mgPerson with an optional per-frame override
 function hpFig(ctx, ch, poseFn, t, o = {}) { return mgPerson(ctx, ch, o.over ? (tt => Object.assign(poseFn(tt), typeof o.over === 'function' ? o.over(tt) : o.over)) : poseFn, t, o); }
+// ---------------------------------------------------------------- props held in the rig's hands (drawn under the fingers)
+// glass: p.glassLevel, p.glassTilt (radians, + toward the face), p.glassTremble; bowl: a coconut-shell water bowl;
+// oillamp: a small hand lamp (tin, wick flame); syringe; incense (three sticks, smoke); cloth (a damp folded cloth)
+const _hpPropBase = drawPropInHand;
+drawPropInHand = function (ctx, prop, side, p) {
+    const upright = () => { const m = ctx.getTransform(); const det = m.a * m.d - m.b * m.c; ctx.rotate(-Math.atan2(m.b, m.a) * (det < 0 ? -1 : 1)); };
+    const tt = p.t || 0;
+    if (prop === 'glass') {
+        ctx.save(); ctx.translate(30, 0); upright(); ctx.rotate(p.glassTilt || 0);
+        hpGlass(ctx, 0, 52, 66, 112, { level: p.glassLevel ?? 0.7, t: tt, tremble: p.glassTremble ?? 1, tilt: -(p.glassTilt || 0), lx: -1, slosh: p.glassSlosh || 0 });
+        ctx.restore(); return;
+    }
+    if (prop === 'bowl') {
+        ctx.save(); ctx.translate(34, -4); upright(); ctx.rotate(p.bowlTilt || 0);
+        inked(ctx, () => { ctx.beginPath(); ctx.moveTo(-46, -14); ctx.quadraticCurveTo(-44, 30, 0, 32); ctx.quadraticCurveTo(44, 30, 46, -14); ctx.closePath(); }, '#5a3418', { lw: 2 });
+        ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.moveTo(-46, -14); ctx.quadraticCurveTo(-44, 30, 0, 32); ctx.lineTo(0, -14); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(140,190,215,0.85)'; ellipse(ctx, 0, -14, 44, 9); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2; ellipse(ctx, 0, -14, 44, 9); ctx.stroke();
+        for (const e of evsIn('water', tt - 1, tt + 0.01)) { const u = (tt - e.t) / 1; ctx.strokeStyle = `rgba(255,255,255,${0.6 * (1 - u)})`; ellipse(ctx, 0, -14, 40 * u, 8 * u); ctx.stroke(); }
+        ctx.restore(); return;
+    }
+    if (prop === 'oillamp') {
+        ctx.save(); ctx.translate(26, -10); upright();
+        inked(ctx, () => { ctx.beginPath(); ctx.rect(-18, -40, 36, 40); }, '#6a6a62', { lw: 2 }); ctx.fillStyle = '#3a3a34'; ctx.fillRect(-4, -52, 8, 12);
+        if (!p.sil) { const fl = 0.9 + 0.1 * Math.sin(tt * 21 + side); glow(ctx, 0, -70, 240, '#ffa040', 0.4 * fl); flame(ctx, 0, -52, 9, 30 * fl, tt, 1, 5); }
+        ctx.restore(); return;
+    }
+    if (prop === 'syringe') {
+        ctx.save(); ctx.translate(26, 0); ctx.rotate(p.syrRot || -Math.PI / 2 * side);
+        ctx.fillStyle = 'rgba(230,240,245,0.9)'; ctx.fillRect(-10, -60, 20, 90); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(-10, -60, 20, 90);
+        ctx.fillStyle = 'rgba(160,210,240,0.7)'; ctx.fillRect(-8, -10, 16, 38); ctx.fillStyle = '#2a6ab0'; ctx.fillRect(-14, 30, 28, 6); ctx.fillRect(-3, 36, 6, 30); ctx.fillRect(-12, 64, 24, 5);
+        ctx.strokeStyle = '#c8d0d8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -60); ctx.lineTo(0, -98); ctx.stroke();
+        ctx.restore(); return;
+    }
+    if (prop === 'incense') {
+        ctx.save(); ctx.translate(26, 0); upright();
+        for (let k = -1; k <= 1; k++) { ctx.strokeStyle = '#7a2a1a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(k * 4, 10); ctx.lineTo(k * 9, -110); ctx.stroke(); glow(ctx, k * 9, -110, 14, '#ff6020', 0.8); }
+        hpSmoke(ctx, 0, -110, tt, 0.4, 7, 220);
+        ctx.restore(); return;
+    }
+    if (prop === 'cloth') {
+        ctx.save(); ctx.translate(24, 0); upright();
+        inked(ctx, () => { ctx.beginPath(); ctx.moveTo(-26, -20); ctx.quadraticCurveTo(0, -30, 26, -18); ctx.lineTo(30, 40 + Math.sin(tt * 4) * 4); ctx.quadraticCurveTo(0, 46, -22, 36); ctx.closePath(); }, '#e8e4d8', { lw: 2 });
+        ctx.strokeStyle = 'rgba(0,0,0,0.2)'; ctx.lineWidth = 2; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(-18 + k * 14, -18); ctx.lineTo(-14 + k * 16, 36); ctx.stroke(); }
+        ctx.restore(); return;
+    }
+    return _hpPropBase(ctx, prop, side, p);
+};
