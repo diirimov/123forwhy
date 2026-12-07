@@ -153,7 +153,7 @@ function hpVillager(ctx, x, y, hgt, t, o = {}) {
     for (const [sd, a] of [[-1, -legA], [1, legA]]) {
         ctx.save(); ctx.translate(sd * 22, -300); ctx.rotate(a);
         ctx.fillStyle = F(sk); ctx.strokeStyle = ink; ctx.lineWidth = lw;
-        ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(-14, 290); ctx.lineTo(16, 290); ctx.lineTo(18, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-26, 0); ctx.quadraticCurveTo(-30, 120, -17, 280); ctx.lineTo(17, 280); ctx.quadraticCurveTo(26, 120, 26, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(-14, 288); ctx.lineTo(-16, 304); ctx.lineTo(40, 306); ctx.quadraticCurveTo(44, 292, 16, 286); ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.restore();
     }
@@ -170,7 +170,8 @@ function hpVillager(ctx, x, y, hgt, t, o = {}) {
     // torso
     const top = o.top || (male ? '#e6dcc6' : '#e8eef2');
     ctx.fillStyle = F(top); ctx.strokeStyle = ink; ctx.lineWidth = lw;
-    ctx.beginPath(); ctx.moveTo(-58, -450); ctx.lineTo(-74, -640); ctx.quadraticCurveTo(0, -668, 74, -640); ctx.lineTo(58, -450); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-60, -450); ctx.quadraticCurveTo(-66, -540, -78, -612); ctx.quadraticCurveTo(-74, -652, -28, -666); ctx.lineTo(28, -666); ctx.quadraticCurveTo(74, -652, 78, -612); ctx.quadraticCurveTo(66, -540, 60, -450); ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (!sil) { ctx.save(); ctx.strokeStyle = 'rgba(40,20,12,0.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-24, -664); ctx.lineTo(0, male ? -616 : -596); ctx.lineTo(24, -664); ctx.stroke(); ctx.fillStyle = F(sk); ctx.beginPath(); ctx.moveTo(-22, -664); ctx.lineTo(0, male ? -620 : -600); ctx.lineTo(22, -664); ctx.closePath(); ctx.fill(); ctx.restore(); }
     if (!sil) { ctx.fillStyle = lg(ctx, -70, 0, 70, 0, [[0, 'rgba(0,0,0,0.28)'], [0.6, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.12)']]); ctx.fill(); if (o.lit) { ctx.strokeStyle = col(o.lit, 0.7); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(72, -636); ctx.lineTo(58, -456); ctx.stroke(); } }
     // arms: shoulder -> elbow -> wrist, the elbows bend, swinging against the stride (or raised to carry)
     for (const [sd, a] of [[-1, o.carry ? -2.6 : sw * 0.45], [1, o.carry ? -2.5 : -sw * 0.45]]) {
@@ -178,18 +179,20 @@ function hpVillager(ctx, x, y, hgt, t, o = {}) {
         const ex = sx + Math.sin(ua) * l1 * -1 * -1, ey = sy + Math.cos(ua) * l1;
         const fa = ua + (o.carry ? -0.6 * sd : 0.25 + 0.2 * Math.abs(sw)) * (o.carry ? 1 : 1);
         const wx = ex + Math.sin(fa) * l2 * (o.carry ? 1 : 1) * (sd < 0 && !o.carry ? 1 : 1), wy = ey + Math.cos(fa) * l2;
-        ctx.fillStyle = HP_INK; if (!sil) { tube(ctx, sx, sy, ex, ey, 19, 15); ctx.fill(); tube(ctx, ex, ey, wx, wy, 15, 12); ctx.fill(); }
-        ctx.fillStyle = F(o.sleeve ? top : sk); tube(ctx, sx, sy, ex, ey, 15, 11); ctx.fill();
-        ctx.fillStyle = F(sk); tube(ctx, ex, ey, wx, wy, 11, 9); ctx.fill(); ellipse(ctx, ex, ey, 11, 11); ctx.fill();
+        ctx.fillStyle = HP_INK; if (!sil) { tube(ctx, sx, sy, ex, ey, 25, 20); ctx.fill(); tube(ctx, ex, ey, wx, wy, 20, 15); ctx.fill(); }
+        ctx.fillStyle = F(o.sleeve ? top : sk); tube(ctx, sx, sy, ex, ey, 21, 16); ctx.fill();
+        ctx.fillStyle = F(sk); tube(ctx, ex, ey, wx, wy, 16, 12); ctx.fill(); ellipse(ctx, ex, ey, 16, 16); ctx.fill();
+        if (!sil) { ctx.strokeStyle = col(hpSkinOf(sk).light, 0.35); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ex + 6, ey); ctx.lineTo(wx + 5, wy); ctx.stroke(); }
         // sleeve over the upper arm
-        if (!sil) { ctx.fillStyle = top; tube(ctx, sx, sy, sx + (ex - sx) * 0.45, sy + (ey - sy) * 0.45, 20, 17); ctx.fill(); ctx.strokeStyle = HP_INK; ctx.lineWidth = 3; ctx.stroke(); }
+        if (!sil) { ctx.fillStyle = top; tube(ctx, sx, sy, sx + (ex - sx) * 0.9, sy + (ey - sy) * 0.9, 26, 24); ctx.fill(); ctx.strokeStyle = HP_INK; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = 'rgba(0,0,0,0.15)'; tube(ctx, sx + (ex - sx) * 0.5, sy + (ey - sy) * 0.5, sx + (ex - sx) * 0.9, sy + (ey - sy) * 0.9, 10, 10); ctx.fill(); }
         // hand: a mitten with a thumb
-        ctx.save(); ctx.translate(wx, wy); ctx.rotate(-fa); ctx.fillStyle = F(sk); ctx.strokeStyle = ink; ctx.lineWidth = 3;
+        ctx.save(); ctx.translate(wx, wy); ctx.rotate(-fa); ctx.scale(1.45, 1.45); ctx.fillStyle = F(sk); ctx.strokeStyle = ink; ctx.lineWidth = 2.2;
         ctx.beginPath(); ctx.moveTo(-11, -2); ctx.quadraticCurveTo(-14, 30, -4, 40); ctx.quadraticCurveTo(8, 44, 12, 30); ctx.lineTo(11, -2); ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(-sd * 10, 6); ctx.quadraticCurveTo(-sd * 20, 14, -sd * 16, 24); ctx.stroke(); ctx.restore();
     }
     // neck and head: a real rig face from about 300 px figure height, a simple one below
-    ctx.fillStyle = F(sk); ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.fillRect(-13, -704, 26, 56); ctx.strokeRect(-13, -704, 26, 56);
+    ctx.fillStyle = F(sk); ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(-19, -712); ctx.lineTo(19, -712); ctx.quadraticCurveTo(20, -680, 26, -656); ctx.lineTo(-26, -656); ctx.quadraticCurveTo(-20, -680, -19, -712); ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (!sil) { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(-19, -712, 38, 14); }
     const big = !sil && hgt * (s > 0 ? 1 : 1) > 260 && o.rigFace !== false;
     if (big) {
         const P = { skin: hpSkinOf(sk), hair: male ? 'bali_m' : 'bali_f', female: !male, w: male ? 1.02 : 0.96, jawW: male ? 1.02 : 0.86, chin: 1, eyeS: 1.05, noseW: male ? 1.05 : 0.94, lipT: 1, age: (o.seed || 0) % 1 * 0.5, neck: 1, iris: '#24140a', udeng: o.udeng || null, seed: Math.floor(o.seed || 3) };

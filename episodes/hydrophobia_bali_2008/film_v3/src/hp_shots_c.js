@@ -136,7 +136,9 @@ shot(40.0, 40.87, (ctx, tl, t) => {
     ctx.save(); ctx.translate(tr.x, tr.y);
     // the face from the chin down: throat, the Adam's apple jumping, hand clawing the collar
     face(ctx, 540, -120, 2.8, P, { pitch: -0.8, jaw: 0.6, spasm: 1, swallow: 0.5 + 0.5 * Math.sin(t * 50), sweat: 1, shoulders: 0.6 }, HL.lamp, t);
-    hand(ctx, 700, 1250, 1.5, -0.25, 1, P.skin, HL.lamp, { curl: 0.55 + 0.15 * Math.sin(t * 40), armLen: 700 });
+    // V3: his fist clenched in the shirt at the collar (fabric bunched under the knuckles), the arm in its sleeve
+    ctx.strokeStyle = 'rgba(80,70,60,0.45)'; ctx.lineWidth = 5; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(560 + k * 40, 1040 + k * 6); ctx.quadraticCurveTo(640 + k * 20, 1130, 600 + k * 50, 1260); ctx.stroke(); }
+    hpFist(ctx, 650, 1120, 2.5, -0.35 + 0.03 * Math.sin(t * 40), P.skin);
     ctx.restore();
     hpDouble(ctx, 0.6, 10, 4, 0.3);
 }, { post: { grade: 'rgba(120,30,40,0.22)', vig: 1.1 } });

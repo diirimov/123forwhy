@@ -10,6 +10,8 @@ version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 | `HYDROPHOBIA_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 68.0 MB; −14.0 LUFS, peak −1.1 dBFS after AAC; blackdetect clean |
 | `HYDROPHOBIA_V2_FINAL_1080P60.mp4` | V2: 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 78.0 MB; −14.0 LUFS, peak −1.2 dBFS after AAC; blackdetect clean; narration mix bit-identical to the approved WAV from 2.562 s |
 | `film_v2/` | V2 source: `film.html`, `src/hp2_*.js` (alias, body, cast, sets, shots A–D, main), the beat-map check `BEATMAP.md`, narration `assets/narration_v2/` |
+| `HYDROPHOBIA_V3_FINAL_1080P60.mp4` | V3 (V1 with four shots fixed after review): specs filled in after QC |
+| `film_v3/` | V3 source: a copy of `film/` plus `src/hp3_fix.js` (sleeved hands, ward beds and lying patients, praying hands), `src/hp3_sets.js` (frangipani, shrine, umbrellas lifted from V2); edited shots in `hp_shots_a/c/d.js` |
 | `film/` | V1 source: `film.html`, `src/hp_*.js` (water, world, people, dog, sets, shots A–D, main), `tools/hp_make_beatmap.py`, narration in `assets/narration/` |
 
 ## What changed and why (per version)
@@ -46,6 +48,13 @@ version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
     104 lamps going out on the kotekan, mourning at the family shrine, dog vaccination, wound washing.
   - **Captions:** 13, word-timed narration subtitle; "ONE STUDY FOLLOWED / 104 PATIENTS" then "ALL 104 DIED" (the
     documented patient group of Susilawathi et al. 2012).
+
+### Film V3 (2026-12-07): the V1 film, finished
+The user preferred V1's look over V2 ("forget the new animation, let's finish the old one") and marked four shots:
+- 39.13–40.0 two-shot: his hand was a bare stick ending in his mouth. Now his hand grips his collar below the jaw, its forearm runs down his chest in his shirt sleeve, and her hand rests on his shoulder in her lace kebaya sleeve. Both heads were raised so the caption sits under his chin.
+- 14.13–14.78 bite: only a dog head was visible. Now the whole dog (legs, body, tail, raised hackles) runs in on the kicks and lunges, and its jaws close on his calf on the clap (14.348). The bite marks sit at the muzzle.
+- 51.30–53.04 hospital: there were stick-figure staff and disembodied heads on the beds. Now it is an overcrowded ward with framed beds in four rows. Every patient lies on a pillow under a blanket with an arm on top, and they shiver on the kempli. Relatives sit at the beds and lean in on the claps, a masked nurse stands at a drip, and the walls carry notices, a clock that ticks on the kicks, and turning ceiling fans.
+- 56.52–58.26 mourning: the hands were stick arms with splayed fingers and the background was a flat wall with a box shrine. Now her pressed palms (sembah) hold a frangipani, with her sleeves at the forearms. Behind her is a family temple at dawn: Agung, thatched meru shrines, a brick split gate, ceremonial umbrellas, a frangipani tree dropping petals on the melody, a carved shrine with offerings and incense, and stone paving with canang.
 
 ## Sync table (time → music → picture)
 | Time (s) | Music event | Picture |

@@ -78,10 +78,12 @@ shot(1.739, 2.609, (ctx, tl, t) => {
         hpGlass(ctx, gx, gy, 240, 380, { level: 0.6 - 0.25 * span(t, 1.74, 2.4), t, tilt: -tilt, slosh: 1.2, lx: -1 });
         hpGripHand(ctx, gx, gy - 140, 240, 1.15, P.skin, HL.lamp, 'front', { flip: true, armRot: -0.5 });
         ctx.restore();
-        [1.739, 1.848, 1.956].forEach((te, i) => hpSpill(ctx, gx - 80, gy - 360, -300 - i * 80, -500 + i * 80, t, te, te + 0.06, 1.3, i + 2));
+        // V3: no water blob at his mouth: on each drop a few clear drops leave the far rim of the glass
+        [1.739, 1.848, 1.956].forEach((te, i) => { if (t < te) return; const u = t - te; for (let k = 0; k < 4; k++) { const vx = 260 + 140 * hash(te * 31 + k), vy = -700 - 300 * hash(te * 17 + k);
+            hpDrop(ctx, gx + 70 + vx * u, gy - 330 + vy * u + 2600 * u * u, 9 - k, 1, clamp(1 - u / 0.7) * 0.9); } });
     });
     // big foreground drops in the lens on the answer notes
-    [1.739, 1.848, 1.956].forEach((te, i) => { const a = clamp(1 - (t - te) / 0.6); if (t >= te) hpDrop(ctx, 220 + i * 300, 400 + i * 250 + (t - te) * 900, 34 - i * 6, 1.4, a * 0.85); });
+    [1.739, 1.848, 1.956].forEach((te, i) => { const a = clamp(1 - (t - te) / 0.6); if (t >= te) hpDrop(ctx, [130, 960, 880][i], [300, 260, 1500][i] + (t - te) * 900, 34 - i * 6, 1.4, a * 0.85); });   // V3: kept off his face
     impactBloom(ctx, t, 1.739, '#ffe0c0', 0.25, 0.25);
 }, { post: { grade: 'rgba(120,50,20,0.18)', vig: 1.0 } });
 

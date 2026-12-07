@@ -17,7 +17,8 @@ shot(44.348, 46.087, (ctx, tl, t) => {
         for (const e of evsIn('drop_melody', t - 0.8, t + 0.01)) hpSplash(ctx, 300 + hash(e.t * 3) * 500, 1700, t, e.t, 1.2, Math.floor(e.t * 100), { n: 12 });
         const cv = pulses(evsIn('kick', 44.3, 46.1), t, 0.09, 0.02), tr = tremor(t, 2.5, 6);
         face(ctx, 820 + tr.x, 980 + tr.y, 1.15, hpSick(1), { yaw: -0.35, lookX: -0.9, lookY: -0.4, browIn: 1, browUp: 1, wide: 1, open: 1.35, jaw: 0.75 + 0.2 * cv, spasm: 1, swallow: cv, pitch: -0.6 * cv - 0.2, roll: 0.2, shoulders: 0.7 * cv + 0.3, sweat: 1, tear: 0.8, stream: 0.6 }, { x: -0.6, key: '#c8d8ff', amb: '#060810', rim: '#e0e8ff', rimK: 0.9, k: 0.8 + 0.6 * lt }, t);
-        hand(ctx, 620, 1420, 1.0, -0.6, -1, hpSick(1).skin, HL.moon, { curl: 0.3, spread: 0.1, armLen: 500 });
+        // V3: his hand thrown up against the rain blowing in (palm out, fingers together), the arm in his shirt sleeve
+        hand(ctx, 470 + tr.x, 880 + tr.y, 1.1, -0.4, -1, hpSick(1).skin, HL.moon, { curl: 0.12 + 0.2 * cv, spread: 0.05, back: false, armLen: 800 });
     });
     flash(ctx, 0.7 * lt, '220,230,255');
 }, { post: { grade: 'rgba(40,70,170,0.24)', vig: 1.0 } });
@@ -113,19 +114,18 @@ function hospDressing(ctx, t) {
 }
 // ---------------------------------------------------------------- 51.304 – 53.044  GONG: the hospital, overwhelmed: beds in the corridor, nurses hurrying (steps on the kicks)
 shot(51.304, 53.044, (ctx, tl, t) => {
-    const c = hpCam([[0, { x: 0, y: 160, z: 1.04 }], [1.739, { x: 0, y: 140, z: 1.14 }]], tl, t, { drift: 3 });
-    setHospital(ctx, t, c, { flicker: 1 });
+    const c = hpCam([[0, { x: 0, y: 100, z: 1.02 }], [1.739, { x: 0, y: 90, z: 1.12 }]], tl, t, { drift: 3 });
+    setWard(ctx, t, c, { flicker: 1 });
     // V3: a real ward: beds with frames along both walls, a patient lying in every one (head on the pillow,
     // body under the blanket, an arm on top), relatives sitting with them, a masked nurse at a drip; notices,
     // a clock and ceiling fans on the walls. Patients shiver on the hats, the relatives lean in on the claps.
-    L(ctx, c, 0.95, () => hospDressing(ctx, t));
     L(ctx, c, 1.0, () => {
         const PAT = [hpSick(0.7), hpSick(0.5), hpSick(0.85), Object.assign({}, HP.wife, { skin: hpSick(0.7).skin }), Object.assign({}, HP.doc, { skin: hpSick(0.8).skin, outfit: null }), hpSick(0.6), Object.assign({}, HP.girl, { skin: hpSick(0.6).skin }), hpSick(0.9)];
         const REL = [Object.assign({}, HP.wife, { kebaya: '#f2d8a0', sash: '#5a8a4a', seed: 21 }), Object.assign({}, HP.made, { shirt: '#9ab0c8', seed: 23, beard: 0, age: 0.5 }), Object.assign({}, HP.girl, { child: false, age: 0.15, kebaya: '#e8c8d8', seed: 25 })];
         const lean = pulses(evsIn('clap', t - 1, t + 0.01), t, 0.18, 0.04);
-        const beds = [[0.2, -1], [0.2, 1], [0.48, 1], [0.48, -1], [0.8, -1], [0.8, 1], [1.08, -1], [1.08, 1]];
+        const beds = [[0.22, -1], [0.22, 1], [0.6, 1], [0.6, -1], [1.02, -1], [1.02, 1]];
         beds.forEach(([u, sd], i) => {
-            const k = u * u, s = lerp(0.25, 1.0, k), x = 540 + sd * lerp(185, 430, k), y = lerp(1010, 1650, k), dir = u > 0.6 ? sd : -sd;   // the near beds turn their heads to the aisle
+            const k = u * u, s = lerp(0.42, 1.0, k), x = 540 + sd * lerp(300, 450, k), y = lerp(1120, 1660, k), dir = u > 0.8 ? sd : -sd;   // the near beds turn their heads to the aisle
             // a relative sitting by the head of the bed (the mattress hides them from the chest down)
             // relatives sit by the middle beds, a masked nurse checks a drip at the far one: their busts are
             // clipped at the mattress so the bed hides them from the chest down
@@ -134,7 +134,8 @@ shot(51.304, 53.044, (ctx, tl, t) => {
                 behind(() => face(ctx, rx, ry + 12 * s * lean, 0.46 * s, R, { yaw: dir * 0.35, lookX: -dir * 0.5, lookY: 0.6, browIn: 0.9, browUp: 0.7, lid: 0.3, tear: 0.5, pitch: 0.3 + 0.2 * lean, blink: blinkAt(t, 30 + i) }, HL.neon, t)); }
             if (i === 1) { const nx = x - dir * 150 * s, ny = y - 350 * s, e = { yaw: -dir * 0.3, lookX: dir * 0.4, lookY: 0.3, browIn: 0.6, lid: 0.3, blink: blinkAt(t, 40) };
                 behind(() => { face(ctx, nx, ny, 0.46 * s, HP.nurse, e, HL.neon, t); hpMask(ctx, nx, ny, 0.46 * s, e); }); }
-            hpWardBed(ctx, x, y, s, t, { dir, iv: u < 0.6 && (i % 2 === 0 || i === 3) });
+            if (u < 0.8) hpCabinet(ctx, x - dir * 400 * s, y - 20 * s, s * 0.9, t);
+            hpWardBed(ctx, x, y, s, t, { dir, iv: u < 0.8 && (i % 2 === 0 || i === 3) });
             const tr = tremor(t, 0.5 + 0.5 * decayFrom('kempli', t, 0.1), 7 + i);
             hpWardPatient(ctx, x + tr.x * s, y, s, t, PAT[i], { dir, seed: i * 1.7, rate: 4 + i * 0.6, blanket: ['#c8d8dc', '#d8d0c0', '#b8c8d0', '#d0d8c8', '#c8c0d8', '#d8dcd4', '#c0d0d4', '#d4ccc0'][i], ex: { lid: 0.4 + 0.3 * hash(i), browUp: 0.6, jaw: 0.15 } });
         });
@@ -147,8 +148,8 @@ shot(51.304, 53.044, (ctx, tl, t) => {
 shot(53.044, 54.783, (ctx, tl, t) => {
     const lk = easeOut(span(t, 54.13, 54.35), 3);
     const c = hpCam([[0, { x: 0, y: 0, z: 1.0 }], [1.739, { x: 0, y: 0, z: 1.1 }]], tl, t, { drift: 3, impact: 0.04 });
-    setHospital(ctx, t, { x: c.x + 200, y: c.y, z: 1.3, r: 0 }, { flicker: 1 }); hpBlurAll(ctx, 10);
-    L(ctx, c, 0.85, () => { hpHospBed(ctx, 300, 1500, 0.8, t, { iv: true }); hpHospBed(ctx, 900, 1300, 0.5, t, { iv: true, dir: -1 }); });
+    setWard(ctx, t, { x: c.x + 200, y: c.y, z: 1.3, r: 0 }, { flicker: 1 });
+    L(ctx, { x: c.x + 200, y: c.y, z: 1.3, r: 0 }, 0.9, () => { hpCabinet(ctx, 80, 1180, 0.8, t); hpWardBed(ctx, 300, 1300, 0.8, t, { iv: true }); hpWardPatient(ctx, 300, 1300, 0.8, t, hpSick(0.8), { dir: 1 }); hpWardBed(ctx, 860, 1200, 0.6, t, { iv: true, dir: -1 }); hpWardPatient(ctx, 860, 1200, 0.6, t, hpSick(0.6), { dir: -1 }); }); hpBlurAll(ctx, 10);
     L(ctx, c, 1.0, () => {
         const P = HP.nurse, e = { yaw: 0.35 * (1 - lk), lookX: lerp(0.8, 0, lk), browIn: 0.8, browUp: 0.3, lid: 0.3, squint: 0.15, blink: blinkAt(t, 2), sweat: 0.5 };
         face(ctx, 560, 720, 1.4, P, e, HL.neon, t); hpMask(ctx, 560, 720, 1.4, e);
@@ -158,10 +159,12 @@ shot(53.044, 54.783, (ctx, tl, t) => {
 // ---------------------------------------------------------------- 54.783 – 56.522  KEMPUR: the empty ward at dawn; the last drops in the IV chambers slow
 shot(54.783, 56.522, (ctx, tl, t) => {
     const c = hpCam([[0, { x: -40, y: 0, z: 1.05 }], [1.739, { x: 40, y: 0, z: 1.0 }]], tl, t, { drift: 2 });
-    setHospital(ctx, t, c, { flicker: 0 });
+    setWard(ctx, t, c, { flicker: 0, day: 1 });
     L(ctx, c, 1.0, () => {
         // dawn light through a side window: long slanted shafts over the rows of stripped beds
-        for (let k = 0; k < 6; k++) { const u = k / 5, s = lerp(0.3, 1.0, u * u), y = lerp(1050, 1720, u * u); hpHospBed(ctx, 540 + (k % 2 ? 1 : -1) * lerp(150, 520, u * u), y, s, t, { empty: true, dir: k % 2 ? -1 : 1, iv: k > 2 }); }
+        // the same ward, emptied at dawn: stripped beds, folded blankets, the glasses still full on the cabinets
+        for (const [u, sd] of [[0.22, -1], [0.22, 1], [0.6, 1], [0.6, -1], [1.02, -1], [1.02, 1]]) { const k = u * u, s = lerp(0.42, 1.0, k), x = 540 + sd * lerp(300, 450, k), y = lerp(1120, 1660, k), dir = u > 0.8 ? sd : -sd;
+            if (u < 0.8) hpCabinet(ctx, x - dir * 400 * s, y - 20 * s, s * 0.9, t); hpWardBed(ctx, x, y, s, t, { dir, empty: true }); }
         ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let k = 0; k < 4; k++) { ctx.fillStyle = 'rgba(255,220,170,0.10)'; ctx.beginPath(); ctx.moveTo(-200 + k * 260, -200); ctx.lineTo(-40 + k * 260, -200); ctx.lineTo(600 + k * 260, 2100); ctx.lineTo(380 + k * 260, 2100); ctx.closePath(); ctx.fill(); } ctx.restore();
         dustMotes(ctx, t, 50, [0, 0, W, H], '#ffe8c8', 4, 0.5);
     });
@@ -217,8 +220,11 @@ shot(58.261, 59.13, (ctx, tl, t) => {
         const inj = easeOut(span(t, 58.45, 58.7), 2);
         ctx.save(); ctx.translate(560 + 20 * (1 - inj), 1120 - 30 * (1 - inj)); ctx.rotate(0.5); ctx.scale(1.7, 1.7);
         ctx.fillStyle = 'rgba(230,240,250,0.9)'; ctx.fillRect(-12, -180, 24, 150); ctx.fillStyle = '#7fd0ff'; ctx.fillRect(-9, -120 + 80 * inj, 18, 80 - 80 * inj); ctx.strokeStyle = '#c8d0d8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(0, 10); ctx.stroke(); ctx.fillStyle = '#3a6ab0'; ctx.fillRect(-28, -190, 56, 12);
+        // V3: the vaccinator's gloved hand holds the barrel (fingers round it, thumb on the plunger); the arm runs
+        // up and out of frame to the right in a khaki uniform sleeve
+        hand(ctx, 10, -112, 0.5, -2.86, 1, { base: '#4a7ac0', dark: '#1a3a70', light: '#8ab0e8', lip: '#000', lipL: '#000' }, HL.day, { curl: 0.72, spread: 0, armLen: 900, sleeveFrom: 200 });
         ctx.restore();
-        hand(ctx, 712, 880, 0.6, 2.75, 1, { base: '#4a7ac0', dark: '#1a3a70', light: '#8ab0e8', lip: '#000', lipL: '#000' }, HL.day, { curl: 0.6, armLen: 520 });
+
     });
 }, { post: { grade: 'rgba(120,110,80,0.1)', vig: 0.8 } });
 
