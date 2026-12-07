@@ -53,7 +53,14 @@ version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 The user preferred V1's look over V2 ("forget the new animation, let's finish the old one") and marked four shots:
 - 39.13–40.0 two-shot: his hand was a bare stick ending in his mouth. Now his hand grips his collar below the jaw, its forearm runs down his chest in his shirt sleeve, and her hand rests on his shoulder in her lace kebaya sleeve. Both heads were raised so the caption sits under his chin.
 - 14.13–14.78 bite: only a dog head was visible. Now the whole dog (legs, body, tail, raised hackles) runs in on the kicks and lunges, and its jaws close on his calf on the clap (14.348). The bite marks sit at the muzzle.
-- 51.30–53.04 hospital: there were stick-figure staff and disembodied heads on the beds. Now it is an overcrowded ward with framed beds in four rows. Every patient lies on a pillow under a blanket with an arm on top, and they shiver on the kempli. Relatives sit at the beds and lean in on the claps, a masked nurse stands at a drip, and the walls carry notices, a clock that ticks on the kicks, and turning ceiling fans.
+- 51.30–56.52 hospital: the overcrowded corridor became an isolation ward room ("why are they lying in the corridor"). It has a back wall with louvred windows, the RUANG ISOLASI sign, a red cross and a clock that ticks on the kicks; green wainscot; curtain rails with curtains drawn back; fluorescent tubes that stutter on the claps; a ceiling fan; and notices. Six framed beds hold patients under blankets with an arm on top, and the patients shiver on the kempli. Bedside cabinets hold water jugs and full glasses, which tremble on the water events. Relatives sit at the beds and lean in on the claps, and a masked nurse stands at a drip. The nurse close-up and the empty dawn ward (stripped beds, folded blankets) are set in the same room.
+- After a frame-by-frame review of every shot (second round of feedback, "you didn't fix the hand, look at every frame"):
+  - No bare stick forearms are left anywhere. `hand()` and the glass-gripping hand now always draw the owner's sleeve: his shirt, her lace kebaya, the girl's kebaya, the nurse's scrubs, or the vaccinator's khaki uniform over a glove.
+  - 40 s: a clenched fist grips his collar (`hpFist`) instead of claw fingers.
+  - 45 s: his hand is thrown up against the rain.
+  - 58.7 s: a gloved hand holds the syringe, which used to float in the air.
+  - 2.2 s: no water at his mouth; clear drops leave the far rim of the glass, and the lens drops are kept off his face.
+  - Villagers have fuller limbs, sleeves to the elbow, a shaped torso with a neckline, a neck, and larger hands.
 - 56.52–58.26 mourning: the hands were stick arms with splayed fingers and the background was a flat wall with a box shrine. Now her pressed palms (sembah) hold a frangipani, with her sleeves at the forearms. Behind her is a family temple at dawn: Agung, thatched meru shrines, a brick split gate, ceremonial umbrellas, a frangipani tree dropping petals on the melody, a carved shrine with offerings and incense, and stone paving with canang.
 
 ## Sync table (time → music → picture)
