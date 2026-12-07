@@ -8,7 +8,7 @@ version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 |---|---|
 | `music/HYDROPHOBIA_FINAL.wav` | 48 kHz / 24-bit, −14.0 LUFS, −1.2 dBTP, 138 BPM, 61.739 s, seamless loop (see `music/README.md`). Locked. |
 | `HYDROPHOBIA_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 68.0 MB; −14.0 LUFS, peak −1.1 dBFS after AAC; blackdetect clean |
-| `HYDROPHOBIA_V2_FINAL_1080P60.mp4` | V2 (see the V2 section below for the measured specs) |
+| `HYDROPHOBIA_V2_FINAL_1080P60.mp4` | V2: 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 78.0 MB; −14.0 LUFS, peak −1.2 dBFS after AAC; blackdetect clean; narration mix bit-identical to the approved WAV from 2.562 s |
 | `film_v2/` | V2 source: `film.html`, `src/hp2_*.js` (alias, body, cast, sets, shots A–D, main), the beat-map check `BEATMAP.md`, narration `assets/narration_v2/` |
 | `film/` | V1 source: `film.html`, `src/hp_*.js` (water, world, people, dog, sets, shots A–D, main), `tools/hp_make_beatmap.py`, narration in `assets/narration/` |
 
