@@ -156,11 +156,10 @@ shot(23.478, 25.217, (ctx, tl, t) => {
     hpBrainNet(ctx, t, front, { ix: 540, iy: 1900 });
     ctx.restore();
     if (pull > 0.01) {   // the head in profile around the network: dark silhouette, the brain glowing inside
-        ctx.save(); ctx.globalAlpha = pull;
+        ctx.save(); ctx.globalAlpha = clamp(pull * 2.5);
         ctx.fillStyle = '#0a0406'; ctx.beginPath(); ctx.rect(0, 0, W, H);
         const hx = 540, hy = 860, R = 420;
         ctx.moveTo(hx + R, hy); ctx.ellipse(hx, hy, R, R * 1.05, 0, 0, TAU, true); ctx.fill('evenodd');
-        ctx.fillStyle = '#0a0406'; ctx.beginPath(); ctx.moveTo(hx - R * 0.9, hy + 200); ctx.quadraticCurveTo(hx - R * 1.2, hy + 360, hx - R * 0.95, hy + 460); ctx.lineTo(hx - 200, hy + 1100); ctx.lineTo(hx + 300, hy + 1100); ctx.lineTo(hx + 280, hy + 420); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = 'rgba(255,120,90,0.8)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(hx, hy, R, R * 1.05, 0, 0, TAU); ctx.stroke();
         ctx.restore();
     }

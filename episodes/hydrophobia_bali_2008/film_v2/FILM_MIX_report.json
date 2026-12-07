@@ -1,0 +1,12 @@
+{
+ "music": "../music/HYDROPHOBIA_FINAL.wav",
+ "voice": "assets/narration_v2/narration_bm_george_1.30.wav",
+ "voice_start": 0.12,
+ "voice_end": 2.482,
+ "duck_db": 4.0,
+ "music_identical_from_s": 2.562,
+ "identical": true,
+ "gain_db": 0.0,
+ "mix_lufs": -13.99,
+ "true_peak_dbtp": -1.2
+}

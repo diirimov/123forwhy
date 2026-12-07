@@ -19,7 +19,7 @@ const NV = 0.12;
 cap(0.06, 2.52, ['This virus makes you', 'terrified of water.'], ['virus', 'terrified', 'water'], { size: 70, hlCol: '#ff5a46',
     wordTimes: [[NV + 0.02, NV + 0.2, NV + 0.45, NV + 0.79], [NV + 0.93, NV + 1.47, NV + 1.62]] });
 cap(7.98, 11.15, ['NO ONE KNOWS HOW', 'THE VIRUS ARRIVED'], ['VIRUS'], { hlCol: '#ff5a46', size: 72 });
-cap(14.40, 16.40, ['ONE BITE'], ['BITE'], { hlCol: '#ff5a46', size: 100 });
+cap(14.40, 16.55, ['ONE BITE'], ['BITE'], { hlCol: '#ff5a46', size: 100 });
 cap(16.68, 19.95, ['FOR MONTHS,', 'NOTHING HAPPENED'], ['NOTHING'], { size: 72 });
 cap(20.15, 23.35, ['THEN IT REACHED', 'THE BRAIN'], ['BRAIN'], { hlCol: '#ff5a46', size: 76 });
 cap(25.36, 29.0, ['FEVER. FEAR.', 'CONFUSION.'], ['FEVER', 'FEAR', 'CONFUSION'], { size: 78, wordTimes: [[25.36, 26.304], [26.957]] });
