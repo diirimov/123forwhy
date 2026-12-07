@@ -1,0 +1,12 @@
+{
+ "music": "../music/TETANUS_FINAL.wav",
+ "voice": "assets/narration.wav",
+ "voice_start": 0.08,
+ "voice_end": 2.293,
+ "duck_db": 5.0,
+ "music_identical_from_s": 2.743,
+ "identical": true,
+ "gain_db": 0.0,
+ "mix_lufs": -12.53,
+ "true_peak_dbtp": -1.2
+}
