@@ -375,7 +375,7 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   dissolve into frame 0.
 - **V3 — screenshot fixes** (2026-12-07, delivered, awaiting the user's verdict; V1 and V2 kept). The user sent 6 phone
   screenshots of V2 (see §5). Final V3: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V3_FINAL_1080P60.mp4`
-  (@@V3SPECS@@; `film_v3/QC_REPORT.md`).
+  (1080×1920, 60/1, 3918 frames, −12.5 LUFS / −1.0 dBFS after AAC, 62.6 MB; `film_v3/QC_REPORT.md`).
 
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>

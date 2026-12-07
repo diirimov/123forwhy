@@ -48,7 +48,7 @@ screenshots of V2 (2026-12-07):
 | 0:33 (doctor exam) | the doctor's and Emil's bodies float | extended busts; the doctor stands further right and his arm is bent from his own shoulder to Emil's chin |
 | 0:39 (opisthotonus) | proper full bodies | restaged as a grounded tableau: the bed on turned legs on a plank floor; the doctor, Anna and Lena are full-body figures (`figF`) standing behind it; the doctor leans over and his hands rest on Emil's chest and shoulder; Anna has one hand at her mouth and the other on Lena's shoulder; Lena is pressed against her mother's skirt |
 
-**Delivered V3:** @@V3SPECS@@
+**Delivered V3:** 1080×1920, 60/1, 3918 frames, −12.5 LUFS / −1.0 dBFS after AAC, 62.6 MB
 
 ## V2 — final quality polish (`film_v2/`, `TETANUS_THE_DEADLY_SMILE_V2_FINAL_1080P60.mp4`)
 V1 and its source (`film/`) are untouched. V2 keeps the approved soundtrack (same `FILM_MIX_V2.wav`, sha256
