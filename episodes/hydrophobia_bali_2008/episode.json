@@ -1,0 +1,26 @@
+{
+ "slug": "hydrophobia_bali_2008",
+ "title": "Hydrophobia — The Fear of Water",
+ "year": "2008",
+ "created": "2026-12-07",
+ "production_rev": "e6ab698",
+ "status": "soundtrack_review",
+ "soundtrack": {
+  "approved": false,
+  "file": "music/HYDROPHOBIA_FINAL.wav",
+  "bpm": 138,
+  "duration_s": 61.739,
+  "key": "E pelog selisir",
+  "lufs": -14.0,
+  "true_peak_dbtp": -1.2,
+  "preview": null,
+  "version": "V1 (2026-12-07)"
+ },
+ "film": {
+  "final": null,
+  "frames": null,
+  "duration_s": null
+ },
+ "engine": "gen2 (Dead Queen V2 stack)",
+ "narration_voice": "bm_george"
+}

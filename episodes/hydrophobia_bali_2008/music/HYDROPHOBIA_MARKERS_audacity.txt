@@ -1,0 +1,87 @@
+0.0000	2.6087	SECTION intro_hook
+2.6087	16.5217	SECTION groove
+16.5217	30.4348	SECTION build
+30.4348	44.3478	SECTION dark
+44.3478	58.2609	SECTION climax
+58.2609	61.7391	SECTION ending
+0.0000	0.0000	HOOK: suling + gangsa play the call (E E F | B G F) from sample 0
+2.6087	2.6087	BEAT IN: gong ageng + kick + bass on the downbeat
+6.0870	6.0870	REYONG stabs on the 'and' of 2 and 4
+9.5652	9.5652	KOTEKAN IN: gangsa interlock (polos L / sangsih R), ceng-ceng, rindik doubling, drip rhythm
+16.5217	16.5217	GONG + ornamented hook (16th turn into the tritone); drop ostinato; rolling kendang
+23.4783	23.4783	SECOND TUNE (G B C B G F E): kantilan octave, rindik bamboo bounce, angklung shimmer
+30.4348	30.4348	DARK: GONG + deep plunk; hook inverted (tenor suling), F bass under B; shiver trill
+36.9565	36.9565	SPASM STOP 1 (0.43 s): band chokes, drops stutter F-E
+43.4783	43.4783	SPASM STOP 2 (0.87 s): drops rush, then the climax slams in
+44.3478	44.3478	CLIMAX: GONG + big kick; drops double the melody an octave up (water glockenspiel)
+51.3043	51.3043	HOOK TO THE TOP: the call climbs to E6, kotekan empat, angklung
+58.2609	58.2609	FINAL PHRASE: unison cadence F -> E, everyone
+60.0000	60.0000	FINAL HIT on E (gong ageng); the drops fall back into the hook
+1.7391	1.7391	[drop_answer]
+2.0652	2.0652	[bubble_riser]
+2.1739	2.1739	[fill]
+2.6087	2.6087	[beat_in]
+2.6087	2.6087	[gong]
+4.2391	4.2391	[drop_answer]
+5.6522	5.6522	[drop_answer]
+6.0870	6.0870	[layer_in]
+7.7174	7.7174	[drop_answer]
+9.1304	9.1304	[fill]
+9.3478	9.3478	[drop_answer]
+9.5652	9.5652	[kempur]
+9.5652	9.5652	[layer_in]
+12.3913	12.3913	[angsel]
+12.5000	12.5000	[drop_answer]
+13.0435	13.0435	[layer_in]
+14.5652	14.5652	[drop_answer]
+16.0870	16.0870	[fill]
+16.0870	16.0870	[bubble_riser]
+16.3043	16.3043	[drop_answer]
+16.5217	16.5217	[gong]
+19.3478	19.3478	[angsel]
+19.4565	19.4565	[drop_answer]
+20.0000	20.0000	[groove_change]
+21.5217	21.5217	[drop_answer]
+23.0435	23.0435	[fill]
+23.4783	23.4783	[kempur]
+23.4783	23.4783	[tune_b]
+26.3043	26.3043	[angsel]
+26.4130	26.4130	[drop_answer]
+26.9565	26.9565	[layer_in]
+29.1304	29.1304	[bubble_riser]
+29.5652	29.5652	[fill]
+30.4348	30.4348	[gong]
+30.4348	30.4348	[plunk]
+33.0435	33.0435	[shiver]
+33.5870	33.5870	[drop_answer]
+33.9130	33.9130	[plunk]
+35.0000	35.0000	[angsel]
+36.9565	36.9565	[spasm_stop]
+37.3913	37.3913	[kempur]
+37.3913	37.3913	[plunk]
+37.3913	37.3913	[slam_back]
+40.0000	40.0000	[shiver]
+40.0000	40.0000	[choke]
+40.5435	40.5435	[drop_answer]
+40.8696	40.8696	[plunk]
+41.9565	41.9565	[angsel]
+43.4783	43.4783	[spasm_stop]
+44.3478	44.3478	[slam_back]
+44.3478	44.3478	[drop]
+44.3478	44.3478	[gong]
+47.1739	47.1739	[angsel]
+47.2826	47.2826	[drop_answer]
+47.8261	47.8261	[kempur]
+50.4348	50.4348	[bubble_riser]
+50.8696	50.8696	[fill]
+51.3043	51.3043	[gong]
+51.3043	51.3043	[peak]
+54.1304	54.1304	[angsel]
+54.2391	54.2391	[drop_answer]
+54.7826	54.7826	[kempur]
+56.9565	56.9565	[bubble_riser]
+57.3913	57.3913	[fill]
+59.1304	59.1304	[fill]
+60.0000	60.0000	[gong]
+60.0000	60.0000	[final_hit]
+60.8696	60.8696	[drop_answer]
