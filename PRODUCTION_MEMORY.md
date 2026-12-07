@@ -1,6 +1,6 @@
 # PRODUCTION_MEMORY.md — what this channel has learned
 
-Last updated: 2026-12-06 (TETANUS — THE DEADLY SMILE V2 final-quality polish delivered; production system covers all 15 archived episodes)
+Last updated: 2026-12-07 (TETANUS — THE DEADLY SMILE V3 screenshot fixes delivered; production system covers all 15 archived episodes)
 
 This file is the channel's memory across Claude accounts and conversations. CLAUDE.md is the **rulebook** (how to
 make an episode). This file is the **history behind the rules**: what the user asked for, what they rejected, what
@@ -178,6 +178,12 @@ At approval it is distilled into this file.
   31.323 accent must read; progressive opisthotonus with better reactions; vary the long medical shots; raise the
   modern vaccination scene. Also: the film looked like 512×910/30 fps in the chat (that is the chat preview transcode;
   the file is native 1080×1920/60). Fixed in `film_v2/` (see the README's V2 table).
+- **TETANUS V3** (2026-12-07, 6 phone screenshots of V2, in Russian): "тело отца и девочки летают исправь дорисуй им"
+  (the bodies float: finish them); "стол будто высоко внизу видно пол и рука женщины сквозь стол проходит" (the table
+  floats, the floor shows under it, an arm goes through it); "девочка слишком страшно улыбается, сделай более милую
+  улыбку" (the girl's smile is scary: make it sweeter); "доктор часть тела летает по воздуху" (the doctor's body
+  floats); "сделай нормальные их полные тела, а не пойми что" (proper full bodies). Fixes: busts run past the frame,
+  long tablecloth, arms from the shoulder (`armIK`), a child smile preset, and a full-figure sickroom tableau.
 
 ---
 
@@ -223,6 +229,11 @@ At approval it is distilled into this file.
   verified identical. Diff a shot file against its previous version before rendering.
 - **Opening and loop.** No fade from black on frame 0 (the user rejected it); the loop seam is a dissolve of the last
   shot into the frame-0 shot.
+- **No floating bodies (TETANUS V3).** A bust that ends inside the frame reads as a floating torso. Clothes must run
+  past the frame edge or behind something (a table, a bed). A table needs a floor-length cloth or legs on a visible
+  floor, and a bed needs legs. An arm must start at a shoulder (`armIK`, IK from `ttShoulder`), never as a free tube.
+- **Children's smiles.** An adult laugh (open jaw, teeth, nasolabial folds, crow's feet) on a child reads as scary.
+  Use a sweet closed-lip smile (`TT_EX.sweet`/`giggle`) and suppress adult face lines for `P.child`.
 - **"Low resolution" reports.** The chat preview is a 512-wide 30 fps transcode; verify the real file with ffprobe and
   say so.
 
@@ -362,6 +373,9 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   with the impact on 31.323; progressive opisthotonus (`ttArchBody2`) with doctor and family reactions; split and
   match-dissolved medical inserts; rebuilt modern clinic (nurse in scrubs, vial, counter, mother and child); loop
   dissolve into frame 0.
+- **V3 — screenshot fixes** (2026-12-07, delivered, awaiting the user's verdict; V1 and V2 kept). The user sent 6 phone
+  screenshots of V2 (see §5). Final V3: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V3_FINAL_1080P60.mp4`
+  (@@V3SPECS@@; `film_v3/QC_REPORT.md`).
 
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>

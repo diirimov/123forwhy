@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/k2_base.js"></script><script src="tt_sheet.js"></script>
+<script>
+// #<json>: {title, sub, cols, scale, y0, items:[[file, label, note]]}
+const J = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const imgs = J.items.map(([f]) => { const i = new Image(); i.src = 'file://' + f; return i; });
+window.ready = Promise.all([sheetFonts(), ...imgs.map(i => i.decode())]);
+window.renderFrame = function () {
+  const x = sheetInit(J.title, J.sub), n = J.items.length, cols = J.cols, sc = J.scale, w = 1080 * sc, h = 1920 * sc, gapX = (1080 - cols * w) / (cols + 1);
+  J.items.forEach(([f, lab, note], i) => { const r = Math.floor(i / cols), c = i % cols, rowN = Math.min(cols, n - r * cols), gx = (1080 - rowN * w) / (rowN + 1);
+    const X = gx + c * (w + gx), Y = (J.y0 || 185) + r * (h + (J.rowGap || 80));
+    x.save(); x.beginPath(); x.roundRect(X, Y, w, h, 10); x.clip(); x.drawImage(imgs[i], X, Y, w, h); x.restore();
+    x.strokeStyle = 'rgba(232,180,90,0.5)'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(X, Y, w, h, 10); x.stroke();
+    x.textAlign = 'center'; x.font = '800 20px Inter'; x.fillStyle = '#f3e6cc'; x.fillText(lab, X + w / 2, Y + h + 26);
+    if (note) { x.font = '500 15px Inter'; x.fillStyle = '#b8a488'; x.fillText(note, X + w / 2, Y + h + 47); } });
+  if (J.notes) { const y = J.notesY || 1500; x.strokeStyle = 'rgba(200,150,74,0.6)'; x.beginPath(); x.moveTo(140, y - 40); x.lineTo(940, y - 40); x.stroke(); sheetText(x, J.notesTitle || 'NOTES', 540, y, { align: 'center', font: '700 24px Cinzel', col: '#f0c070' }); J.notes.forEach((l, i) => sheetText(x, l, 90, y + 44 + i * 30, { font: '500 19px Inter' })); }
+};
+</script></body></html>

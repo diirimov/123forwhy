@@ -1,6 +1,6 @@
 # TETANUS — THE DEADLY SMILE
 
-Status: **V2 delivered for review** (V1 kept as backup) · Created 2026-12-06 · branch `claude/festive-mendel-i3r3yb`.
+Status: **V3 delivered for review** (V1 and V2 kept as backups) · Created 2026-12-06 · branch `claude/festive-mendel-i3r3yb`.
 Story: fiction set in a real historical situation. **Emil**, a village blacksmith in 1880; his wife **Anna**; their
 daughter **Lena** (7); the village doctor. A rusty nail, lockjaw, the "sardonic smile", spasms, opisthotonus. In
 1880 there was no treatment. The ending is a modern prevention message kept visually separate (cold clinical
@@ -34,6 +34,21 @@ grade, "TODAY"). The fictional Emil is **not** cured by it: the film returns to 
     then the muscles lock half-way.
   - **Opisthotonus** (`ttArchBody`): a clear side view on the bed with no blanket over him; the doctor holds his
     shoulders while Anna recoils.
+
+## V3 — screenshot fixes (`film_v3/`, `TETANUS_THE_DEADLY_SMILE_V3_FINAL_1080P60.mp4`)
+V1 and V2 stay as backups. The soundtrack and mix are unchanged (same `FILM_MIX_V2.wav`). These fixes answer the user's six phone
+screenshots of V2 (2026-12-07):
+
+| Time | Complaint | Fix |
+|---|---|---|
+| 0:09 (boop) | the father's and daughter's bodies float | `ttBust` clothes now run past the frame edge (to local y 2600) in every bust shot; Emil's and Lena's arms come from their shoulders (`armIK`, 2-bone IK); the dark foreground block was removed |
+| 0:21 (supper) | the table is high, the floor shows under it, Anna's arm passes through it | `ttTable` has a long linen cloth to the floor (folds, falloff, embroidered band); Anna's forearm rests on the tabletop back to her shoulder; Emil's elbow rests behind the table edge |
+| 0:25 (Lena) | the girl's smile is too scary | new `TT_EX.sweet` / `giggle` (closed or barely open mouth); child faces get no nasolabial folds, crow's feet, cheek creases or forehead lines |
+| 0:27 (OTS) | the table floats | the same long tablecloth |
+| 0:33 (doctor exam) | the doctor's and Emil's bodies float | extended busts; the doctor stands further right and his arm is bent from his own shoulder to Emil's chin |
+| 0:39 (opisthotonus) | proper full bodies | restaged as a grounded tableau: the bed on turned legs on a plank floor; the doctor, Anna and Lena are full-body figures (`figF`) standing behind it; the doctor leans over and his hands rest on Emil's chest and shoulder; Anna has one hand at her mouth and the other on Lena's shoulder; Lena is pressed against her mother's skirt |
+
+**Delivered V3:** @@V3SPECS@@
 
 ## V2 — final quality polish (`film_v2/`, `TETANUS_THE_DEADLY_SMILE_V2_FINAL_1080P60.mp4`)
 V1 and its source (`film/`) are untouched. V2 keeps the approved soundtrack (same `FILM_MIX_V2.wav`, sha256

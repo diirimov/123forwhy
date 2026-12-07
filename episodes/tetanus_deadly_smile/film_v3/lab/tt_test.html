@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script>
+<script>
+window.ready=Promise.resolve();
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');
+ x.fillStyle=lg(x,0,0,0,H,[[0,'#2a1c18'],[1,'#0e0806']]);x.fillRect(0,0,W,H);
+ const Lt=Object.assign({},LIGHTS.fire);
+ const mode=location.hash.slice(1)||'a';
+ if(mode==='a'){ ttFace(x,540,560,1.6,TT_PERS.smith,{},Lt,t); ttFace(x,540,1420,1.6,TT_PERS.smith,{risus:1,clench:1,browUp:0.8,browIn:0.7,wide:0.4,open:1.15,neck:1,sweat:0.6,veins:0.6,flush:0.3},Lt,t);}
+ else if(mode==='c'){ ttFace(x,540,900,2.2,TT_PERS[location.search.slice(1)||'anna'],{},Lt,t,{bust:false}); } else { const L=[TT_PERS.anna,TT_PERS.lena,TT_PERS.doc,TT_PERS.old]; L.forEach((P,i)=>ttFace(x,280+(i%2)*520,500+Math.floor(i/2)*900,0.95,P,{smile:i==1?0.6:0},Lt,t)); }
+};
+</script></body></html>

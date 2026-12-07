@@ -387,6 +387,10 @@ bash tools/qc.sh ../<NAME>_FINAL_1080P60.mp4
 - Rig traps (TETANUS V2): in `ttHand` the forearm runs along (−sin rot, cos rot), so an arm pointing the wrong way is a
   sign error in rot. To avoid puppet motion, drive bodies with pose *functions* sampled with per-chain lag (`figF`),
   not limbs rotated around fixed joints. Draw a slipping prop after the hand that held it.
+- Floating bodies (TETANUS V3): a bust that stops inside the frame, a table without a cloth or legs, a bed without legs
+  and an arm tube with no shoulder all read as floating. Run clothes past the frame edge, ground furniture on a floor,
+  start every arm at a shoulder (IK), and use full-body figures when people stand by a bed. Children smile sweetly
+  (closed lips, no adult face lines); an adult laugh on a child looks scary.
 - Deliver as `<NAME>_FINAL_1080P60.mp4` (or `_V2_FINAL_1080P60.mp4`), H.264 High, yuv420p, 60/1 CFR, AAC 320k 48 kHz.
 
 ---
