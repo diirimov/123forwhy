@@ -1,6 +1,6 @@
 # Hydrophobia — The Fear of Water
 
-Status: soundtrack V1 **approved** (2026-12-07); film V1 delivered for review (2026-12-07). Keep every earlier
+Status: soundtrack V1 **approved** (2026-12-07); film V1 rejected (2026-12-07); **film V2 delivered for review** (2026-12-07). Keep every earlier
 version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 
 ## Deliverables and specs
@@ -8,7 +8,9 @@ version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 |---|---|
 | `music/HYDROPHOBIA_FINAL.wav` | 48 kHz / 24-bit, −14.0 LUFS, −1.2 dBTP, 138 BPM, 61.739 s, seamless loop (see `music/README.md`). Locked. |
 | `HYDROPHOBIA_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 68.0 MB; −14.0 LUFS, peak −1.1 dBFS after AAC; blackdetect clean |
-| `film/` | source: `film.html`, `src/hp_*.js` (water, world, people, dog, sets, shots A–D, main), `tools/hp_make_beatmap.py`, narration in `assets/narration/` |
+| `HYDROPHOBIA_V2_FINAL_1080P60.mp4` | V2 (see the V2 section below for the measured specs) |
+| `film_v2/` | V2 source: `film.html`, `src/hp2_*.js` (alias, body, cast, sets, shots A–D, main), the beat-map check `BEATMAP.md`, narration `assets/narration_v2/` |
+| `film/` | V1 source: `film.html`, `src/hp_*.js` (water, world, people, dog, sets, shots A–D, main), `tools/hp_make_beatmap.py`, narration in `assets/narration/` |
 
 ## What changed and why (per version)
 - Soundtrack V1 (2026-12-07): Balinese gamelan dance track in pelog selisir, water drops as the signature instrument. Approved.
@@ -18,6 +20,32 @@ version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
   ripples, splashes, spills, rain, glass, puddles), `hp_world.js` (Balinese sky, Agung, palms, meru, candi bentar, bale,
   jukung, penjor, canang), `hp_people.js` (Balinese personas, bust and torso, villagers, crowds, grip hands, masks),
   `hp_dog.js`, `hp_sets.js` (village, beach, lane, room, hospital, camera helpers).
+- Film V2 (2026-12-07): a rebuild after the V1 review (see `FEEDBACK_LOG.md`). The soundtrack is unchanged.
+  - **Art direction:** the semi-realistic V1 faces are gone. Every person is drawn on the Dead Queen V2 illustrated body
+    rig (`mg_body` → `hp2_body.js`, with Balinese costume: kamen with batik, kebaya with lace edge, sash, saput, poleng,
+    udeng headcloth, frangipani; rounded shoulders; a fixed limb end-cap bug that drew horn-like spikes). `hp2_cast.js`
+    adds the leads (Made, Ayu, Putu, Wayan, a nurse, a doctor, a vaccinator), a seeded Balinese crowd generator
+    (`bali(seed)`), sickness on the face (pallor, sweat beads that run, throat tendons and larynx for swallowing and
+    spasms, surgical mask), and props held in the rig's hands (glass, coconut-shell bowl, oil lamp, syringe, incense,
+    cloth). `hp2_sets.js` builds layered Balinese sets: the village street closed by a split gate, with family gates,
+    walls, bale roofs, penjor, lanterns that swing on the kicks, foliage that drips on the water layer, a banyan with
+    poleng; the bale interior (gedeg walls, carved posts, oil lamp, net, a door onto the rain); the family temple
+    courtyard (shrines, umbrella, frangipani with falling petals, guardian statues); terraces under Agung; the village
+    edge at sunset; the hospital corridor.
+  - **Hook:** new line "This virus makes you terrified of water." (bm_george, speed 1.3, voice 0.12–2.48 s, "water" on the
+    1.739 s drop answer). Frame 0 is a close-up of Made holding a trembling glass; it rises to his lips; three
+    swallowing spasms land on the three drop answers (head jerks, tendons, eyes squeezed, the glass jerks away and drops
+    fly off its rim, nothing from his mouth); on the gong he recoils clutching his throat; the glass shatters and his
+    face appears in the puddle.
+  - **Medical journey:** the bite scar in macro, a dive through the skin into a nerve, a flight inside the axon (myelin
+    rings rushing past on the kicks, nodes of Ranvier flashing on the melody, bullet-shaped virions riding inward),
+    the brain's network turning red from the kempur, a pull-out to his head.
+  - **Epidemic:** a lively village before (procession with offering towers, a reyong player, dogs), a stray walking out
+    of the mist (origin left unknown), a night dog fight, the island of Bali at night with village lights turning red
+    from the south, families pulling children inside with a count to 221 on the fill, a crowded hospital corridor,
+    104 lamps going out on the kotekan, mourning at the family shrine, dog vaccination, wound washing.
+  - **Captions:** 13, word-timed narration subtitle; "ONE STUDY FOLLOWED / 104 PATIENTS" then "ALL 104 DIED" (the
+    documented patient group of Susilawathi et al. 2012).
 
 ## Sync table (time → music → picture)
 | Time (s) | Music event | Picture |

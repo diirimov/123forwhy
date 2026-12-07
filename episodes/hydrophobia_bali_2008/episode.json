@@ -17,11 +17,15 @@
   "version": "V1 (2026-12-07)"
  },
  "film": {
-  "final": "HYDROPHOBIA_FINAL_1080P60.mp4",
+  "final": "HYDROPHOBIA_V2_FINAL_1080P60.mp4",
   "frames": 3704,
   "duration_s": 61.739,
-  "version": "V1 (2026-12-07)"
+  "version": "V2 (2026-12-07)",
+  "previous": [
+   "HYDROPHOBIA_FINAL_1080P60.mp4 (V1, rejected)"
+  ]
  },
  "engine": "gen2 (Dead Queen V2 stack)",
- "narration_voice": "bm_george"
+ "narration_voice": "bm_george",
+ "narration_line": "This virus makes you terrified of water."
 }
