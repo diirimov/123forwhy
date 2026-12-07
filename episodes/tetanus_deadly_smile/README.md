@@ -1,6 +1,6 @@
 # TETANUS — THE DEADLY SMILE
 
-Status: **V3 delivered for review** (V1 and V2 kept as backups) · Created 2026-12-06 · branch `claude/festive-mendel-i3r3yb`.
+Status: **V4 delivered for review** (V1, V2 and V3 kept as backups) · Created 2026-12-06 · branch `claude/festive-mendel-i3r3yb`.
 Story: fiction set in a real historical situation. **Emil**, a village blacksmith in 1880; his wife **Anna**; their
 daughter **Lena** (7); the village doctor. A rusty nail, lockjaw, the "sardonic smile", spasms, opisthotonus. In
 1880 there was no treatment. The ending is a modern prevention message kept visually separate (cold clinical
@@ -34,6 +34,17 @@ grade, "TODAY"). The fictional Emil is **not** cured by it: the film returns to 
     then the muscles lock half-way.
   - **Opisthotonus** (`ttArchBody`): a clear side view on the bed with no blanket over him; the doctor holds his
     shoulders while Anna recoils.
+
+## V4 — the doctor in the sickroom tableau (`film_v4/`, `TETANUS_THE_DEADLY_SMILE_V4_FINAL_1080P60.mp4`)
+V1–V3 stay as backups; soundtrack and mix unchanged (`FILM_MIX_V2.wav`). The user's screenshot of V3 at 0:39 (2026-12-07):
+"доктор странно выглядит ноги вообще отдельной жизни живут" (the doctor looks strange; his legs live a life of their own).
+
+| Time | Complaint | Fix |
+|---|---|---|
+| 0:38.6–0:42 (opisthotonus) | the doctor's legs and hips showed as a separate block next to the bed | the doctor, Anna and Lena now stand on a ground line hidden behind the bed (y 1800) and are clipped at the bedding line, so no legs show; the doctor stands at the head end of the bed, turned toward Emil, leaning in, with both hands placed on the top contour of Emil's arching body (chest and shoulder, computed from `ttArchBody2Probe` every frame); his coat tails are not drawn here (`noTails`); Lena moved beside her mother so she is not hidden by the arch |
+| all full-body doctor shots | coat tails read as a dark box | `ttCoatTails` redrawn as two tapered tails split by the back vent, with folds, a gradient and an inked edge |
+
+**Delivered V4:** SPECS_V4
 
 ## V3 — screenshot fixes (`film_v3/`, `TETANUS_THE_DEADLY_SMILE_V3_FINAL_1080P60.mp4`)
 V1 and V2 stay as backups. The soundtrack and mix are unchanged (same `FILM_MIX_V2.wav`). These fixes answer the user's six phone

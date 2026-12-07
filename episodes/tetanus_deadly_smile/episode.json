@@ -12,16 +12,17 @@
   "preview": null
  },
  "film": {
-  "final": "episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V3_FINAL_1080P60.mp4",
-  "folder": "film_v3",
+  "final": "episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V4_FINAL_1080P60.mp4",
+  "folder": "film_v4",
   "frames": 3918,
   "duration_s": 65.294,
   "previous": [
+   "episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V3_FINAL_1080P60.mp4",
    "episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V2_FINAL_1080P60.mp4",
    "episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_FINAL_1080P60.mp4"
   ]
  },
  "engine": "gen2 (Dead Queen V2 stack)",
  "narration_voice": "bm_george",
- "version": "V3"
+ "version": "V4"
 }

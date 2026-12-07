@@ -391,6 +391,8 @@ bash tools/qc.sh ../<NAME>_FINAL_1080P60.mp4
   and an arm tube with no shoulder all read as floating. Run clothes past the frame edge, ground furniture on a floor,
   start every arm at a shoulder (IK), and use full-body figures when people stand by a bed. Children smile sweetly
   (closed lips, no adult face lines); an adult laugh on a child looks scary.
+- Figures behind furniture (TETANUS V4): stand them on a hidden ground line, clip them at the bedding line and put
+  their hands on the patient's probed top contour; no free legs and no coat tails on a leaning figure with hidden hips.
 - Deliver as `<NAME>_FINAL_1080P60.mp4` (or `_V2_FINAL_1080P60.mp4`), H.264 High, yuv420p, 60/1 CFR, AAC 320k 48 kHz.
 
 ---

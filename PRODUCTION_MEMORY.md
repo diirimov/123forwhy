@@ -1,6 +1,6 @@
 # PRODUCTION_MEMORY.md — what this channel has learned
 
-Last updated: 2026-12-07 (TETANUS — THE DEADLY SMILE V3 screenshot fixes delivered; production system covers all 15 archived episodes)
+Last updated: 2026-12-07 (TETANUS — THE DEADLY SMILE V4 delivered (doctor fix); production system covers all 15 archived episodes)
 
 This file is the channel's memory across Claude accounts and conversations. CLAUDE.md is the **rulebook** (how to
 make an episode). This file is the **history behind the rules**: what the user asked for, what they rejected, what
@@ -184,6 +184,10 @@ At approval it is distilled into this file.
   улыбку" (the girl's smile is scary: make it sweeter); "доктор часть тела летает по воздуху" (the doctor's body
   floats); "сделай нормальные их полные тела, а не пойми что" (proper full bodies). Fixes: busts run past the frame,
   long tablecloth, arms from the shoulder (`armIK`), a child smile preset, and a full-figure sickroom tableau.
+- **TETANUS V4** (2026-12-07, 1 phone screenshot of V3 at 0:39, in Russian): "исправь это, доктор странно выглядит
+  ноги вообще отдельной жизни живут" (the doctor looks strange, his legs live a life of their own). V3's full-body
+  doctor leaning over the bed showed his hips and legs as a separate block beside it. Fix: see §6 "Figures behind
+  furniture".
 
 ---
 
@@ -232,6 +236,10 @@ At approval it is distilled into this file.
 - **No floating bodies (TETANUS V3).** A bust that ends inside the frame reads as a floating torso. Clothes must run
   past the frame edge or behind something (a table, a bed). A table needs a floor-length cloth or legs on a visible
   floor, and a bed needs legs. An arm must start at a shoulder (`armIK`, IK from `ttShoulder`), never as a free tube.
+- **Figures behind furniture (TETANUS V4).** A full-body figure standing behind a bed must not show free legs: put its
+  ground line below the bedding (hidden), clip the figure at the bedding line, and place its hands on the body's real
+  top contour (probe the patient's outline every frame). Don't draw coat tails on a leaning figure whose hips are hidden;
+  tails are tapered panels split by a vent, never one trapezoid (it reads as a box).
 - **Children's smiles.** An adult laugh (open jaw, teeth, nasolabial folds, crow's feet) on a child reads as scary.
   Use a sweet closed-lip smile (`TT_EX.sweet`/`giggle`) and suppress adult face lines for `P.child`.
 - **"Low resolution" reports.** The chat preview is a 512-wide 30 fps transcode; verify the real file with ffprobe and
@@ -376,6 +384,9 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
 - **V3 — screenshot fixes** (2026-12-07, delivered, awaiting the user's verdict; V1 and V2 kept). The user sent 6 phone
   screenshots of V2 (see §5). Final V3: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V3_FINAL_1080P60.mp4`
   (1080×1920, 60/1, 3918 frames, −12.5 LUFS / −1.0 dBFS after AAC, 62.6 MB; `film_v3/QC_REPORT.md`).
+- **V4 — doctor fix** (2026-12-07, delivered, awaiting the user's verdict; V1–V3 kept). One screenshot of V3 at 0:39
+  (see §5). Final V4: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V4_FINAL_1080P60.mp4` (SPECS_V4;
+  `film_v4/QC_REPORT.md`).
 
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>
