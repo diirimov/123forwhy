@@ -44,7 +44,7 @@ V1–V3 stay as backups; soundtrack and mix unchanged (`FILM_MIX_V2.wav`). The u
 | 0:38.6–0:42 (opisthotonus) | the doctor's legs and hips showed as a separate block next to the bed | the doctor, Anna and Lena now stand on a ground line hidden behind the bed (y 1800) and are clipped at the bedding line, so no legs show; the doctor stands at the head end of the bed, turned toward Emil, leaning in, with both hands placed on the top contour of Emil's arching body (chest and shoulder, computed from `ttArchBody2Probe` every frame); his coat tails are not drawn here (`noTails`); Lena moved beside her mother so she is not hidden by the arch |
 | all full-body doctor shots | coat tails read as a dark box | `ttCoatTails` redrawn as two tapered tails split by the back vent, with folds, a gradient and an inked edge |
 
-**Delivered V4:** SPECS_V4
+**Delivered V4:** 1080×1920, 60/1, 3918 frames, 65.30 s, −12.5 LUFS / −1.0 dBFS after AAC, 62.5 MB
 
 ## V3 — screenshot fixes (`film_v3/`, `TETANUS_THE_DEADLY_SMILE_V3_FINAL_1080P60.mp4`)
 V1 and V2 stay as backups. The soundtrack and mix are unchanged (same `FILM_MIX_V2.wav`). These fixes answer the user's six phone

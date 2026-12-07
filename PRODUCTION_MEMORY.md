@@ -385,7 +385,7 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   screenshots of V2 (see §5). Final V3: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V3_FINAL_1080P60.mp4`
   (1080×1920, 60/1, 3918 frames, −12.5 LUFS / −1.0 dBFS after AAC, 62.6 MB; `film_v3/QC_REPORT.md`).
 - **V4 — doctor fix** (2026-12-07, delivered, awaiting the user's verdict; V1–V3 kept). One screenshot of V3 at 0:39
-  (see §5). Final V4: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V4_FINAL_1080P60.mp4` (SPECS_V4;
+  (see §5). Final V4: `episodes/tetanus_deadly_smile/TETANUS_THE_DEADLY_SMILE_V4_FINAL_1080P60.mp4` (1080×1920, 60/1, 3918 frames, 65.30 s, −12.5 LUFS / −1.0 dBFS after AAC, 62.5 MB;
   `film_v4/QC_REPORT.md`).
 
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
