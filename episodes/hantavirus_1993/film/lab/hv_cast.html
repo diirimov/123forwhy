@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/rig.js"></script><script src="../src/props.js"></script><script src="../src/fx.js"></script><script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script>
+<script src="../src/mg_lib.js"></script><script src="../src/mg_body.js"></script><script src="../src/mg_dance.js"></script>
+<script src="../src/hv_body.js"></script><script src="../src/hv_cast.js"></script>
+<script>
+window.ready=(async()=>{for(const [n,u] of [['Inter','../assets/fonts/Inter-VF.ttf']]){const f=new FontFace(n,`url(${u})`,{weight:'100 900'});await f.load();document.fonts.add(f);}})();
+const MODE = new URLSearchParams(location.search).get('m') || 'leads';
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');
+ x.setTransform(1,0,0,1,0,0); x.fillStyle=lg(x,0,0,0,H,[[0,'#3a2a3a'],[1,'#1a1214']]);x.fillRect(0,0,W,H);
+ const Lt=LT.dusk;
+ const row=(list,y,s,style)=>list.forEach((ch,i)=>{const X=110+i*(860/Math.max(1,list.length-1)); const pose=dz(i*7+3,{style:style||'sway',x:X,y,s,light:Lt,k:0.5,emo:'calm'}); hvPerson(x,ch,pose,t);});
+ if(MODE==='leads'){
+  row([HVC.runner,HVC.runnerDance,HVC.fiancee,HVC.elder],820,0.92);
+  row([HVC.doctor,HVC.nurse,HVC.erdoc,HVC.scientist],1440,0.8);
+  row(HV_CDC,1900,0.62);
+ } else if(MODE==='crowd'){
+  row([1,2,3,4,5,6].map(s=>hvTown(s)),700,0.8,'clap');
+  row([7,8,9,10,11,12].map(s=>hvTown(s)),1300,0.8,'clap');
+  row([13,14,15,16,17,18].map(s=>hvTown(s)),1900,0.8,'clap');
+ } else if(MODE==='faces'){
+  const E=['calm','worry','fear','terror','exhaustion','grief'];
+  const cs=[HVC.runner,HVC.fiancee,HVC.elder,HVC.doctor];
+  cs.forEach((ch,j)=>E.forEach((e,i)=>{ const X=110+i*172, Y=420+j*440; const pose=tt=>{const p=P_({x:X,y:Y,s:0.55,light:Lt,armL:{ik:[-100,170],bend:1},armR:{ik:[100,170],bend:-1}}); emote(p,e,1); p.handL=H_REL;p.handR=H_REL; return p;};
+   x.save(); x.beginPath(); x.rect(X-86,Y-200,172,300); x.clip(); x.translate(0,(Y-60)-(Y-744*1.6*0.55*(ch.h||1))); x.translate(X,Y); x.scale(1.6,1.6); x.translate(-X,-Y); hvPerson(x,ch,pose,t,{shadow:false}); x.restore();
+   x.fillStyle='#fff'; x.font='700 22px Inter'; x.textAlign='center'; x.fillText(e,X,Y+120); }));
+ }
+};
+</script></body></html>
