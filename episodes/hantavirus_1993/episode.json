@@ -1,0 +1,21 @@
+{
+ "slug": "hantavirus_1993",
+ "title": "Hantavirus \u2014 Drowning on Dry Land",
+ "year": "1993",
+ "created": "2026-12-08",
+ "production_rev": "33a78f9",
+ "status": "research",
+ "soundtrack": {
+  "approved": false,
+  "file": null,
+  "bpm": null,
+  "preview": null
+ },
+ "film": {
+  "final": null,
+  "frames": null,
+  "duration_s": null
+ },
+ "engine": "gen2 (Dead Queen V2 stack)",
+ "narration_voice": "bm_george"
+}
