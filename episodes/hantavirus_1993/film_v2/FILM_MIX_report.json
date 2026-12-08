@@ -1,0 +1,12 @@
+{
+ "music": "../music/HANTAVIRUS_DROWNING_ON_DRY_LAND.wav",
+ "voice": "assets/audio/narration.wav",
+ "voice_start": 0.12,
+ "voice_end": 3.627,
+ "duck_db": 5.0,
+ "music_identical_from_s": 3.707,
+ "identical": true,
+ "gain_db": -3.0,
+ "mix_lufs": -12.19,
+ "true_peak_dbtp": -4.3
+}
