@@ -314,12 +314,22 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   `claude/hantavirus-dark-dance-track-ovfs4d`, 64.78 s. Music: 136 BPM, D minor (Phrygian E♭, Hungarian G♯),
   plucked-string hook + twangy desert guitar, `music/HANTAVIRUS_DROWNING_ON_DRY_LAND.wav` (approved). Line: "In 1993,
   people started drowning on dry land." (bm_george, music ducked 5 dB, gain −3 dB).
-- Final: `episodes/hantavirus_1993/HANTAVIRUS_FINAL_1080P60.mp4` (3887 frames, −12.2 LUFS / −2.2 dBFS after AAC, 77.1 MB).
+- Final: `episodes/hantavirus_1993/HANTAVIRUS_V2_FINAL_1080P60.mp4` (polished V2 from `film_v2_polish/`, 3887 frames;
+  specs in `film_v2_polish/README.md`). Previous final kept as backup: `HANTAVIRUS_FINAL_1080P60.mp4` (−12.2 LUFS / −2.2 dBFS, 77.1 MB).
 - User feedback, in their words: film v1 rejected (too simple); film_v2 preview: "significantly better and much closer
   to our Kuru V2 and Tetanus episodes … Remove the literal bubbles … Do not hide weak character animation behind
   silhouettes … no race headband in hospital scenes" → film_v2 hook rebuild (94433d6), full film (f6eda79).
 - New lessons: modern-era episodes reuse the Tetanus face/bust rig plus a lit full-body rig; draw metaphors as the
   real physiology (oedema, not water); a lead's identity is his face, not a costume prop; end on a lone object.
+- V2 polish feedback (verbatim excerpts): "Faces are too repetitive. Nearly everyone has the same raised eyebrows,
+  staring eyes, and open mouth" · "Fix wooden poses, unnatural limbs" · "Too many shots reuse nearly identical mesas
+  and empty landscapes" · "Hospital scenes … should feel cinematic and urgent" · "Make the audience care about the
+  characters." → film_v2_polish: named expression presets moving through each shot (`hv3_ex.js` HX + `hx()` blends,
+  `hxTalk`, `hxBlink`), arms always attached from the body's shoulder (`hvArm`), story moments staged as acting
+  beats (laugh → head on his shoulder, weak smile in fever, hands + flatline, funeral cars, gurney POV, hand to mouth
+  at the X-ray), distant settlements (`hvSettlement`) and foreground plants in the desert shots, a lived-in shed.
+- Lessons: give every face a performance curve (preset A → preset B on a clap), never a static default; keep yaw
+  ≤ 0.2 on the 3/4 busts; point-of-view shots (the gurney ceiling) sell urgency better than running figures.
 
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>

@@ -12,9 +12,11 @@
   "preview": null
  },
  "film": {
-  "final": "HANTAVIRUS_FINAL_1080P60.mp4",
+  "final": "HANTAVIRUS_V2_FINAL_1080P60.mp4",
   "frames": 3887,
-  "duration_s": 64.78
+  "duration_s": 64.78,
+  "previous": "HANTAVIRUS_FINAL_1080P60.mp4",
+  "source": "film_v2_polish"
  },
  "engine": "gen2 + Tetanus/Kuru face stack (film_v2)",
  "narration_voice": "bm_george"
