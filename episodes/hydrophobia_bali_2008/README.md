@@ -1,6 +1,6 @@
 # Hydrophobia — The Fear of Water
 
-Status: soundtrack V1 **approved** (2026-12-07); film V1 rejected (2026-12-07); **film V2 delivered for review** (2026-12-07). Keep every earlier
+Status: soundtrack V1 **approved** (2026-12-07); film V1 rejected (2026-12-07); film V2 set aside; V3 delivered (2026-12-07); **film V4 (polish) delivered for review** (2026-12-08). Keep every earlier
 version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 
 ## Deliverables and specs
@@ -12,6 +12,8 @@ version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 | `film_v2/` | V2 source: `film.html`, `src/hp2_*.js` (alias, body, cast, sets, shots A–D, main), the beat-map check `BEATMAP.md`, narration `assets/narration_v2/` |
 | `HYDROPHOBIA_V3_FINAL_1080P60.mp4` | V3 (V1 finished after review): 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 71.4 MB; −14.0 LUFS, peak −1.1 dBFS after AAC; blackdetect clean; same FILM_MIX as V1 |
 | `film_v3/` | V3 source: a copy of `film/` plus `src/hp3_fix.js` (sleeved hands, ward beds and lying patients, praying hands), `src/hp3_sets.js` (frangipani, shrine, umbrellas lifted from V2); edited shots in `hp_shots_a/c/d.js` |
+| `HYDROPHOBIA_V4_FINAL_1080P60.mp4` | V4 (polish of V3): SPECS_V4 |
+| `film_v4/` | V4 source: a copy of `film_v3/` plus `src/hp4_polish.js`; edits in `hp_people.js`, `hp_sets.js`, `hp_world.js`, `hp_shots_a–d.js`, `hp_main.js` |
 | `film/` | V1 source: `film.html`, `src/hp_*.js` (water, world, people, dog, sets, shots A–D, main), `tools/hp_make_beatmap.py`, narration in `assets/narration/` |
 
 ## What changed and why (per version)
@@ -66,6 +68,20 @@ The user preferred V1's look over V2 ("forget the new animation, let's finish th
   - A glass body with a glowing nervous system (brain, cord, plexus, sciatic nerves) and faint skeleton hints. The red infection climbs from the bitten calf up the leg nerve and the cord to the brain, one step per kick (`hpGlassBody`).
   - A living network of neurons that turns red from the brain stem on every melody note, then pulls back and closes into the glowing shape of a brain (`hpBrainNet`, `hpBrainShape`).
 - 56.52–58.26 mourning: the hands were stick arms with splayed fingers and the background was a flat wall with a box shrine. Now her pressed palms (sembah) hold a frangipani, with her sleeves at the forearms. Behind her is a family temple at dawn: Agung, thatched meru shrines, a brick split gate, ceremonial umbrellas, a frangipani tree dropping petals on the melody, a carved shrine with offerings and incense, and stone paving with canang.
+
+- **Film V4 (2026-12-08): a polishing pass on V3, not a remake.** The art style, characters, palette, soundtrack, narration, captions, story and timing are unchanged; the FILM_MIX is the V1/V3 one, byte for byte. V3 is untouched in `film_v3/` and `HYDROPHOBIA_V3_FINAL_1080P60.mp4`. All new code is in `film_v4/src/hp4_polish.js` (overrides that load after `hp3_body.js`) plus targeted edits in the shot files:
+  - 0–4 s and 60.5 s: a new anatomical grip hand (`hpGripHand` override). It has jointed, tapering fingers with nails and creases, the thumb seen through the glass, contact shadows on the glass, tendons and a sleeve with a cuff.
+  - 5–7 s village and procession: perspective paving and curbs, a pool of light at the gate, lanterns, canang offerings with incense smoke, petals, fireflies, paras-stone and carved wall bands, and shrines. Villagers now have tapered short sleeves and relaxed hands instead of balloon sleeves.
+  - 8–11 s beach: wavering mirrored boat reflections and wakes, painted hulls with eyes and stripes, real outrigger arms, a sun streak on wet sand, receding foam lines, ripples and shells.
+  - 12–16 s dog: a new body built from IK legs with elbow, wrist, pastern, stifle and hock, a trotting gait, a deep chest and tuck, and fur and hackles. The bite now sinks into the calf, which is clipped around the muzzle, with skin creases.
+  - 17–20 s fields: continuous terraces with earth walls and grassy lips, grown and flooded paddies, glints, and reflected rows.
+  - 20–25 s body: organic cells and two-tone light in the axon flight. The virions wobble, turn and trail.
+  - 26–35 s: a real pillow and a batik blanket in the fever bed, the hand on the blanket with a short sleeve, and a pained (not smiling) expression. In the curled pose, the arms hug shaded knees. The hallucination is a slow, wrong warp of the wife's face with dark eye sockets, no longer comic.
+  - 36–41 s: her hand supports the cup and then drops away. In the two-shot, her forearm and hand rest on his shoulder; there is no arm entering from the frame edge.
+  - 42–44 s: the bowl stands on a low wooden table (dulang) with a contact shadow.
+  - 44–46 s: the raised arm is bent: upper arm, elbow, then a forearm in front of his face with the palm to the rain. It jerks on the kicks and the fingers clench. Rain beads run on the arm.
+  - 51–58 s: a footnote under "104 HUMAN CASES" / "ALL 104 DIED" reads "documented patients, Bali 2008–2010", so the number refers to the documented patient cohort, not every case on the island. The ward beds are no longer mirror images. Each bed has its own things: sandals, a basin, a thermos, a bag, a towel.
+  - 56.5–58 s: the sembah hands are redrawn as two hands, at a natural size, with stacked fingers, thumbs and wrists. Before, they read as a cone.
 
 ## Sync table (time → music → picture)
 | Time (s) | Music event | Picture |
