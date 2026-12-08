@@ -1,7 +1,7 @@
 # Hantavirus — Drowning on Dry Land · polished V2 (`film_v2_polish/`)
 
 Deliverable: `../HANTAVIRUS_V2_FINAL_1080P60.mp4` (1080×1920, 60/1 fps, 3887 frames, 64.78 s, H.264 High + AAC 320k).
-SPECS_PLACEHOLDER
+Verified (ffprobe + EBU R128 after AAC): 3887 frames, 64.783 s, −12.2 LUFS integrated, peak −2.2 dBFS, no black frames, 76.1 MB.
 
 This folder is a copy of `film_v2/` (kept untouched, with its final `../HANTAVIRUS_FINAL_1080P60.mp4` as the backup)
 refined shot by shot after the user's notes. The soundtrack, narration mix (`FILM_MIX.wav`, the approved WAV plus the
