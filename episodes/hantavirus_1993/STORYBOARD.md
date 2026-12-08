@@ -6,3 +6,7 @@ ranges are at 60 fps. Don't repeat a set-up within about 10 s. Something meaning
 | # | Frames | Time (s) | Bar | Music cue | Picture (set, framing, action, who listens to what) | Caption |
 |---|---|---|---|---|---|---|
 | 1 | 0–… | 0.00–… | 1 | hook from sample 0 | in motion from frame 0 … | narration subtitle |
+
+## Final (film_v2)
+The delivered shot list, with music cues and captions, is in `film_v2/README.md` ("Full film (V2 final)"): 44 shots
+from 0 to 64.78 s, cut on bars (1.765 s) through the story, on beats in the hook and inserts.

@@ -1,6 +1,6 @@
 # PRODUCTION_MEMORY.md — what this channel has learned
 
-Last updated: 2026-12-06 (production system created; covers all 15 episodes up to Yellow Fever 1793)
+Last updated: 2026-12-08 (Hantavirus 1993 delivered; film v1 and preview feedback recorded)
 
 This file is the channel's memory across Claude accounts and conversations. CLAUDE.md is the **rulebook** (how to
 make an episode). This file is the **history behind the rules**: what the user asked for, what they rejected, what
@@ -106,6 +106,9 @@ At approval it is distilled into this file.
 | Blackletter caption fonts, small text, captions without band or outline | early films | Captions are Inter 800 with stroke and band (CLAUDE.md §5). |
 | Establishing shots / slow intros | QC checklist | Frame 0 must be inside the story. |
 | Red cloth columns standing in for blood | Forgotten Religions V3, Day of Blood (7e38d01) | Rebuilt with torches, a litter, grief and mourners. |
+| Simple flat vector characters and geometric scenery (film v1) | Hantavirus film v1 (06a6299) | Rejected: below the Kuru V2 / Tetanus standard. Rebuilt in `film_v2/` on the Tetanus face/bust rig and Kuru stack. |
+| Literal metaphors drawn literally (bubbles from the mouth for "drowning on dry land", blue water in the lungs) | Hantavirus film_v2 preview (4bff620) | "The drowning concept is a metaphor for pulmonary edema, not actual underwater drowning." Show pale fluid leaking into the air sacs instead. |
+| Hiding weak full-body animation behind backlit silhouettes; surprised faces where fear is needed; geometric rocks and repeated ground patterns | Hantavirus film_v2 preview (4bff620) | Fixed with a lit full-body rig (`hv2_body.js`), air-hunger faces (brows up and in, mouth stretched, neck strain) and organic terrain (`hv2_land.js`). |
 
 ---
 
@@ -187,6 +190,9 @@ At approval it is distilled into this file.
   them.
 
 ---
+
+- `tools/check_memory.sh` used `\b` inside an `awk` regex; the container's awk is mawk, which has no word boundary, so the
+  final-file check could never pass. Fixed (Hantavirus, 2026-12-08) with `( |$)`. Use POSIX regex in awk.
 
 ## 7. Open questions (not yet confirmed with the user)
 
@@ -302,6 +308,18 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   Caribbean-carnival dance, mosquito motif, de-gritted fiddle, −14.0 LUFS / −1.2 dBTP, `YELLOW_FEVER_FINAL.wav`.
   Line: "1793. A tiny mosquito terrorized an entire city." (music ducked 5 dB under the voice).
 - Final: `yellow_fever/YELLOW_FEVER_FINAL_1080P60.mp4`. Newest project; it has the cleanest music README and cue sheet.
+
+### hantavirus_1993
+- **Hantavirus — Drowning on Dry Land** (delivered 2026-12-08, awaiting the user's verdict), branch
+  `claude/hantavirus-dark-dance-track-ovfs4d`, 64.78 s. Music: 136 BPM, D minor (Phrygian E♭, Hungarian G♯),
+  plucked-string hook + twangy desert guitar, `music/HANTAVIRUS_DROWNING_ON_DRY_LAND.wav` (approved). Line: "In 1993,
+  people started drowning on dry land." (bm_george, music ducked 5 dB, gain −3 dB).
+- Final: `episodes/hantavirus_1993/HANTAVIRUS_FINAL_1080P60.mp4` (3887 frames, __SPECS__).
+- User feedback, in their words: film v1 rejected (too simple); film_v2 preview: "significantly better and much closer
+  to our Kuru V2 and Tetanus episodes … Remove the literal bubbles … Do not hide weak character animation behind
+  silhouettes … no race headband in hospital scenes" → film_v2 hook rebuild (94433d6), full film (f6eda79).
+- New lessons: modern-era episodes reuse the Tetanus face/bust rig plus a lit full-body rig; draw metaphors as the
+  real physiology (oedema, not water); a lead's identity is his face, not a costume prop; end on a lone object.
 
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>
