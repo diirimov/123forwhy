@@ -25,7 +25,7 @@ function renderShotPost(dst, t) {
 // the title: each letter condenses out of a drift of dust grains blowing in from the right (the wind on the playa),
 // settles gold, holds, and blows away to the left on the bar line at 5.294
 function dustTitle(ctx, t) {
-    const t0 = 3.529, t1 = 5.10; if (t < t0 || t > t1 + 0.4) return;
+    const t0 = 3.529, t1 = 4.95; if (t < t0 || t > t1 + 0.4) return;
     const out = easeIn(clamp((t - t1) / 0.35), 2);
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     const y = 420, g = ctx.createLinearGradient(0, y - 300, 0, y + 260); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.35, `rgba(10,6,14,${0.42 * (1 - out)})`); g.addColorStop(0.7, `rgba(10,6,14,${0.42 * (1 - out)})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 300, W, 560);
@@ -63,4 +63,22 @@ function hvCaptions() {
     const R = '#ff5a46';
     // the spoken line, word by word on the voice
     cap(0.13, 3.75, ['In 1993, people started', 'drowning on dry land.'], ['drowning', 'dry', 'land'], { hlCol: R, wordTimes: [[0.13, 0.43, 1.46, 1.86], [2.21, 2.6, 2.7, 2.95]] });
+    // the story captions: one idea each, entering 0.1-0.25 s after a cut, never changing on a cut frame
+    const G = '#f2c063';
+    cap(7.28, 10.45, ['He was nineteen, a runner —', 'and about to marry.'], ['runner', 'marry']);
+    cap(10.76, 13.95, ['Then his fiancée', 'came down with a fever.'], ['fever'], { hlCol: R });
+    cap(14.30, 17.50, ['Within days,', 'she could not breathe.'], ['breathe'], { hlCol: R });
+    cap(17.86, 21.05, ['On the way to her funeral,', 'he collapsed too.'], ['funeral', 'collapsed'], { hlCol: R });
+    cap(21.40, 24.55, ['A virus made the tiny vessels', 'in his lungs leak.'], ['virus', 'leak'], { hlCol: R });
+    cap(24.86, 27.65, ['Fluid flooded', 'the air sacs.'], ['Fluid', 'flooded']);
+    cap(27.90, 31.10, ['He was drowning —', 'on dry land.'], ['drowning', 'dry', 'land'], { hlCol: R });
+    cap(31.40, 34.55, ['Healthy young people', 'were dying within days.'], ['dying'], { hlCol: R });
+    cap(35.40, 38.55, ['Doctors and the CDC', 'raced to find the cause.'], ['CDC']);
+    cap(38.98, 42.20, ['Navajo elders already knew:', 'wet years bring mice.'], ['Navajo', 'mice']);
+    cap(42.56, 45.70, ['Snow and rain. Piñon nuts.', 'Ten times more mice.'], ['Ten', 'times']);
+    cap(46.00, 49.20, ['The deer mouse', 'carried a hidden virus.'], ['deer', 'mouse', 'virus'], { hlCol: R });
+    cap(49.62, 52.75, ['Sweep a dusty shed —', 'and you breathe it in.'], ['breathe'], { hlCol: R });
+    cap(53.06, 56.30, ['They named it Sin Nombre:', '“the virus without a name.”'], ['Sin', 'Nombre']);
+    cap(56.60, 59.80, ['About one in three', 'cases is fatal.'], ['fatal'], { hlCol: R });
+    cap(60.10, 64.55, ['It never went away.', 'What waits in the dust?'], ['dust'], { hlCol: R, size: 74 });
 }

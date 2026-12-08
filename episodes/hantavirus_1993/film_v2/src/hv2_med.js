@@ -104,9 +104,9 @@ function hvSac(ctx, x, y, r, t, seed, o = {}) {
     ctx.fillStyle = rg(ctx, -r * 0.3, -r * 0.35, r * 0.05, r * 1.05, [[0, 'rgba(255,220,226,0.55)'], [0.65, 'rgba(230,120,150,0.45)'], [0.92, 'rgba(180,60,100,0.75)'], [1, 'rgba(120,30,60,0.9)']]); ellipse(ctx, 0, 0, r, r); ctx.fill();
     const fl = clamp(o.fill || 0);
     if (fl > 0.01) { ctx.save(); ellipse(ctx, 0, 0, r * 0.94, r * 0.94); ctx.clip(); const lvl = r - fl * r * 1.9 + Math.sin(t * 3 + seed) * r * 0.03;
-        ctx.fillStyle = lg(ctx, 0, lvl, 0, r, [[0, 'rgba(120,210,235,0.75)'], [1, 'rgba(40,110,170,0.9)']]); ctx.fillRect(-r, lvl, r * 2, r * 2);
-        ctx.strokeStyle = 'rgba(220,255,255,0.8)'; ctx.lineWidth = Math.max(1.5, r * 0.02); ctx.beginPath(); ctx.moveTo(-r, lvl); for (let k = 0; k <= 10; k++) ctx.lineTo(-r + k * r / 5, lvl + Math.sin(k + t * 4 + seed) * r * 0.02); ctx.stroke();
-        for (let k = 0; k < 5; k++) { const ph = (t * 0.5 + R()) % 1, bx = (R() - 0.5) * r, by = lerp(r * 0.8, lvl, ph); ctx.strokeStyle = `rgba(230,255,255,${0.6 * (1 - ph)})`; ctx.lineWidth = 1.5; ellipse(ctx, bx, by, r * 0.05, r * 0.05); ctx.stroke(); }
+        ctx.fillStyle = lg(ctx, 0, lvl, 0, r, [[0, 'rgba(255,226,196,0.82)'], [1, 'rgba(232,168,140,0.92)']]); ctx.fillRect(-r, lvl, r * 2, r * 2);
+        ctx.strokeStyle = 'rgba(255,248,236,0.9)'; ctx.lineWidth = Math.max(1.5, r * 0.02); ctx.beginPath(); ctx.moveTo(-r, lvl); for (let k = 0; k <= 10; k++) ctx.lineTo(-r + k * r / 5, lvl + Math.sin(k + t * 4 + seed) * r * 0.02); ctx.stroke();
+        for (let k = 0; k < 6; k++) { const ph = (t * 0.25 + R()) % 1, bx = (R() - 0.5) * r * 1.4, by = lerp(r * 0.9, lvl + r * 0.1, ph); ctx.fillStyle = `rgba(200,110,110,${0.35 * (1 - ph)})`; ellipse(ctx, bx, by, r * 0.06, r * 0.04); ctx.fill(); }   // proteins and cells drifting in the plasma
         ctx.restore(); }
     // specular highlight, rim, membrane cells
     ctx.fillStyle = 'rgba(255,255,255,0.45)'; ellipse(ctx, -r * 0.38, -r * 0.42, r * 0.22, r * 0.12, -0.6); ctx.fill();

@@ -293,6 +293,15 @@ ttBust = function (ctx, P, e, Lt, t, o) {
         for (const [px, c] of [[-90, '#d8d8d8'], [90, '#d8d8d8']]) { ctx.fillStyle = c; ellipse(ctx, px, top + 6, 18, 18); ctx.fill(); ctx.fillStyle = '#9a9a9a'; ellipse(ctx, px, top + 6, 6, 6); ctx.fill(); }
         ctx.strokeStyle = '#e04a3a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-90, top + 10); ctx.quadraticCurveTo(-120, top + 120, -60, top + 260); ctx.stroke(); ctx.strokeStyle = '#3a8ae0'; ctx.beginPath(); ctx.moveTo(90, top + 10); ctx.quadraticCurveTo(130, top + 120, 80, top + 260); ctx.stroke();
         rim(shW + 8);
+    } else if (T === 'shirt') {
+        // a dark, pressed button-down shirt (funeral clothes): pointed collar, the placket and buttons, a bolo tie
+        const c = P.shirtCol || '#24242c'; cloth(c); folds(c, 7, 31, 0.35);
+        ctx.fillStyle = shade(c, 0.35); ctx.fillRect(-16, top - 10, 32, 1400);
+        for (let k = 0; k < 4; k++) { ctx.fillStyle = '#c8c8cc'; ellipse(ctx, 0, top + 70 + k * 120, 6, 6); ctx.fill(); }
+        for (const sd of [-1, 1]) { ctx.fillStyle = sd * lx > 0 ? tint(c, 0.18) : shade(c, 0.2); ctx.beginPath(); ctx.moveTo(sd * 4, top - 6); ctx.lineTo(sd * (nk + 14), top - 66); ctx.lineTo(sd * (nk + 46), top - 20); ctx.lineTo(sd * 70, top + 60); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 2; ctx.stroke(); }
+        if (P.bolo !== false) { ctx.strokeStyle = '#2a1a12'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-22, top - 20); ctx.lineTo(-6, top + 200); ctx.moveTo(22, top - 20); ctx.lineTo(6, top + 200); ctx.stroke();
+            ctx.fillStyle = rg(ctx, -4, top + 26, 2, 30, [[0, '#f4f4f0'], [1, '#8a8e94']]); ellipse(ctx, 0, top + 30, 30, 34); ctx.fill(); ctx.fillStyle = '#3aa8a0'; ellipse(ctx, 0, top + 30, 16, 20); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ellipse(ctx, -5, top + 22, 5, 6); ctx.fill(); }
+        rim(shW + 8);
     } else { const c = P.teeCol || '#7a2a2a'; cloth(c); folds(c, 6, 9); crew(c); rim(shW + 8); }
 };
 // the squash-blossom necklace: silver beads, crescent naja pendant, turquoise blossoms along both sides
