@@ -17,7 +17,7 @@ function hvArm(ctx, sx, sy, ex, ey, wx, wy, s, P, Lt, o = {}) {
     const S = P.skin, sc = o.sleeve, lx = Lt.x ?? 0.5, w0 = (o.w ?? 1) * 64 * s, w1 = (o.w ?? 1) * 56 * s;
     const limb = (ax, ay, bx, by, wa, wb, c) => { const a = Math.atan2(by - ay, bx - ax), nx = -Math.sin(a), ny = Math.cos(a);
         ctx.beginPath(); ctx.moveTo(ax + nx * wa, ay + ny * wa); ctx.lineTo(bx + nx * wb, by + ny * wb); ctx.arc(bx, by, wb, a + Math.PI / 2, a - Math.PI / 2, true); ctx.lineTo(ax - nx * wa, ay - ny * wa); ctx.arc(ax, ay, wa, a - Math.PI / 2, a + Math.PI / 2, true); ctx.closePath();
-        ctx.fillStyle = lg(ctx, ax + nx * wa, ay + ny * wa, ax - nx * wa, ay - ny * wa, [[0, shade(c, 0.45)], [0.5 + lx * 0.25, c], [1, shade(c, 0.5)]]); ctx.fill(); ctx.strokeStyle = col(shade(c, 0.7), 0.55); ctx.lineWidth = 2.4; ctx.stroke(); };
+        ctx.fillStyle = lg(ctx, ax + nx * wa, ay + ny * wa, ax - nx * wa, ay - ny * wa, [[0, shade(c, o.soft ? 0.2 : 0.45)], [0.5 + lx * 0.25, c], [1, shade(c, o.soft ? 0.28 : 0.5)]]); ctx.fill(); ctx.strokeStyle = col(shade(c, 0.7), 0.55); ctx.lineWidth = 2.4; ctx.stroke(); };
     // upper arm (sleeve or skin)
     limb(sx, sy, ex, ey, w0, w1, sc ? sc.col : S.base);
     if (sc) { ctx.strokeStyle = col(shade(sc.col, 0.6), 0.35); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(lerp(sx, ex, 0.4), lerp(sy, ey, 0.4)); ctx.quadraticCurveTo(lerp(sx, ex, 0.7) + 10, lerp(sy, ey, 0.7), ex, ey); ctx.stroke(); }

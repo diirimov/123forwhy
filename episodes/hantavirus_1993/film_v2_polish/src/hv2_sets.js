@@ -351,6 +351,25 @@ function hvShed(ctx, t, cam, o = {}) {
         ctx.fillStyle = '#5a4230'; ctx.fillRect(-300, 560, 900, 26); for (let k = 0; k < 8; k++) { const bx = -270 + k * 105; ctx.fillStyle = ['#8a6a40', '#6a7a8a', '#9a3a2a', '#c8b080'][k % 4]; ctx.beginPath(); ctx.roundRect(bx, 470 - (k % 3) * 20, 70, 90 + (k % 3) * 20, 8); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(bx + 6, 480, 10, 70); }
         ttSack(ctx, 900, 1500, 1.6, '#9a8460', 3); ttSack(ctx, 1080, 1520, 1.4, '#8a7656', 5); ttCrate(ctx, -300, 1520, 280, 220, '#5a4028', 2);
         ctx.strokeStyle = '#6a4a30'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(760, 1500); ctx.lineTo(680, 700); ctx.stroke();
+        // V2 polish: a lived-in shed. Tools hung on nails, a coil of rope, a saw, a horseshoe; an upper shelf of
+        // coffee cans and a kerosene lantern on a hook; a workbench with a vise; cobwebs in the rafters; a broken chair.
+        ctx.fillStyle = '#3a2a1c'; ctx.fillRect(-500, 240, 2100, 18);   // a rafter
+        for (const [x0, y0, sz] of [[-500, 258, 260], [1500, 258, 240]]) { ctx.strokeStyle = 'rgba(220,210,190,0.22)'; ctx.lineWidth = 1.4; const dx = x0 < 0 ? 1 : -1;
+            for (let k = 0; k < 7; k++) { const a = k / 6 * Math.PI / 2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + dx * Math.cos(a) * sz, y0 + Math.sin(a) * sz); ctx.stroke(); }
+            for (let q = 1; q < 6; q++) { ctx.beginPath(); for (let k = 0; k <= 6; k++) { const a = k / 6 * Math.PI / 2, rr = q / 6 * sz * (0.9 + 0.1 * Math.sin(k * 3)); const px = x0 + dx * Math.cos(a) * rr, py = y0 + Math.sin(a) * rr; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); } }
+        ctx.fillStyle = '#4a3424'; ctx.fillRect(820, 330, 560, 20);
+        for (let k = 0; k < 6; k++) { const bx = 840 + k * 85; ctx.fillStyle = ['#a83a2a', '#6a6a60', '#c8a050', '#3a5a7a'][k % 4]; ctx.beginPath(); ctx.roundRect(bx, 250 - (k % 2) * 16, 60, 80 + (k % 2) * 16, 5); ctx.fill(); ctx.fillStyle = 'rgba(255,240,210,0.18)'; ctx.fillRect(bx + 6, 262, 8, 56); }
+        // the lantern on its hook (unlit), a coil of rope, a bow saw, a horseshoe
+        ctx.strokeStyle = '#2a2018'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(240, 258); ctx.lineTo(240, 330); ctx.stroke(); ctx.fillStyle = '#5a4a3a'; ctx.beginPath(); ctx.roundRect(206, 330, 68, 110, 12); ctx.fill(); ctx.fillStyle = 'rgba(200,190,160,0.35)'; ctx.fillRect(218, 350, 44, 66);
+        ctx.strokeStyle = '#a88a5a'; ctx.lineWidth = 10; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.ellipse(1240, 760 + k * 6, 90 - k * 4, 110 - k * 5, 0.1, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.strokeStyle = '#6a5038'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(920, 640); ctx.quadraticCurveTo(1040, 520, 1120, 660); ctx.stroke(); ctx.fillStyle = '#8a8e92'; ctx.beginPath(); ctx.moveTo(926, 650); ctx.lineTo(1114, 666); ctx.lineTo(1110, 690); ctx.lineTo(930, 676); ctx.fill();
+        ctx.strokeStyle = '#4a4440'; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(1000, 860, 46, Math.PI * 0.15, Math.PI * 0.85, true); ctx.stroke();
+        // the workbench with a vise and a coffee can of nails, a hand plane, a rag
+        ctx.fillStyle = '#5a4028'; ctx.fillRect(820, 1110, 640, 40); ctx.fillStyle = '#3a2a1c'; ctx.fillRect(840, 1150, 34, 360); ctx.fillRect(1400, 1150, 34, 360); ctx.fillRect(840, 1360, 600, 22);
+        ctx.fillStyle = '#4a5054'; ctx.fillRect(860, 1060, 90, 54); ctx.fillRect(880, 1030, 50, 30); ctx.fillStyle = '#8a3a2a'; ctx.fillRect(1060, 1040, 70, 72); ctx.fillStyle = '#6a5a40'; ctx.beginPath(); ctx.roundRect(1180, 1074, 130, 38, 8); ctx.fill(); ctx.fillStyle = '#9a8a70'; ctx.fillRect(1330, 1090, 80, 22);
+        // droppings and shredded nest stuff by the sacks (the clue)
+        const rd = rngFrom(77); for (let k = 0; k < 40; k++) { ctx.fillStyle = 'rgba(16,10,6,0.85)'; const dx = 820 + rd() * 360, dy = 1500 + rd() * 60; ctx.beginPath(); ctx.ellipse(dx, dy, 4, 2, rd() * 3, 0, Math.PI * 2); ctx.fill(); }
+        for (let k = 0; k < 24; k++) { ctx.strokeStyle = 'rgba(200,180,140,0.6)'; ctx.lineWidth = 2; const dx = 780 + rd() * 160, dy = 1480 + rd() * 50; ctx.beginPath(); ctx.moveTo(dx, dy); ctx.lineTo(dx + (rd() - 0.5) * 30, dy - rd() * 14); ctx.stroke(); }
     });
     L(ctx, cam, 1, () => {
         ctx.fillStyle = lg(ctx, 0, 1450, 0, 2300, [[0, '#4a3a2c'], [1, '#2a2018']]); ctx.fillRect(-600, 1450, 2300, 900);
