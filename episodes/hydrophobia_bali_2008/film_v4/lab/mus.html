@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/rig.js"></script><script src="../src/props.js"></script><script src="../src/fx.js"></script><script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script>
+<script src="../src/mg_cast.js"></script>
+<script>
+window.ready=Promise.resolve();
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');
+ x.fillStyle=lg(x,0,0,0,H,[[0,'#2a1a30'],[1,'#120a10']]);x.fillRect(0,0,W,H);
+ const Lt={ x: -0.6, warm: '#ffc27a', rim: '#ffd8a0', k: 1, cool: '#0b1230' };
+ [[MUS.sodina,'sodina',280,900],[MUS.valiha,'valiha',780,900],[MUS.drum,'hazo',280,1800],[MUS.rattle,'kaiamba',780,1800]].forEach(([ch,mv,X,Y],i)=>{const P0=persona(i+3,{moveset:'possess'}); fig(x,ch,tt=>dancer(tt,P0,{x:X,y:Y,s:1.0,light:Lt,move:mv,k:0.4}),t);});
+};
+</script></body></html>
