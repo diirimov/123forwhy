@@ -135,7 +135,9 @@ shot(51.304, 53.044, (ctx, tl, t) => {
         const lean = pulses(evsIn('clap', t - 1, t + 0.01), t, 0.18, 0.04);
         const beds = [[0.22, -1], [0.22, 1], [0.6, 1], [0.6, -1], [1.02, -1], [1.02, 1]];
         beds.forEach(([u, sd], i) => {
-            const k = u * u, s = lerp(0.42, 1.0, k), x = 540 + sd * lerp(300, 450, k), y = lerp(1120, 1660, k), dir = u > 0.8 ? sd : -sd;   // the near beds turn their heads to the aisle
+            // V4: not a mirror image: each bed is offset a little along and across the room
+            const jx = [18, -26, 34, -12, -30, 22][i], jy = [-10, 14, 22, -18, 0, 26][i];
+            const k = u * u, s = lerp(0.42, 1.0, k), x = 540 + sd * lerp(300, 450, k) + jx * s, y = lerp(1120, 1660, k) + jy * s, dir = u > 0.8 ? sd : -sd;   // the near beds turn their heads to the aisle
             // a relative sitting by the head of the bed (the mattress hides them from the chest down)
             // relatives sit by the middle beds, a masked nurse checks a drip at the far one: their busts are
             // clipped at the mattress so the bed hides them from the chest down
@@ -146,6 +148,7 @@ shot(51.304, 53.044, (ctx, tl, t) => {
                 behind(() => { face(ctx, nx, ny, 0.46 * s, HP.nurse, e, HL.neon, t); hpMask(ctx, nx, ny, 0.46 * s, e); }); }
             if (u < 0.8) hpCabinet(ctx, x - dir * 400 * s, y - 20 * s, s * 0.9, t);
             hpWardBed(ctx, x, y, s, t, { dir, iv: u < 0.8 && (i % 2 === 0 || i === 3) });
+            hp4WardClutter(ctx, x, y, s, t, i, dir);
             const tr = tremor(t, 0.5 + 0.5 * decayFrom('kempli', t, 0.1), 7 + i);
             hpWardPatient(ctx, x + tr.x * s, y, s, t, PAT[i], { dir, seed: i * 1.7, rate: 4 + i * 0.6, blanket: ['#c8d8dc', '#d8d0c0', '#b8c8d0', '#d0d8c8', '#c8c0d8', '#d8dcd4', '#c0d0d4', '#d4ccc0'][i], ex: { lid: 0.4 + 0.3 * hash(i), browUp: 0.6, jaw: 0.15 } });
         });
@@ -213,7 +216,7 @@ shot(56.522, 58.261, (ctx, tl, t) => {
         // forearms in her kebaya sleeves; she bows on the kicks. The girl stands beside her, below the caption.
         const bow = 0.06 * decayFrom('kick', t, 0.3);
         face(ctx, 660, 850 + 20 * bow, 1.0, HP.wife, { yaw: -0.45, lookX: -0.6, lookY: 0.6, lid: 0.6, blink: 0.75, browIn: 0.8, browUp: 0.5, tear: 1, stream: 1, pitch: 0.4 + bow * 3 }, HL.day, t);
-        hpPrayHands(ctx, 480, 1110 + 22 * bow, 1.15, HP.wife.skin, HL.day, HP.wife.kebaya, t, { elbows: [[90, 360], [230, 300]] });
+        hpPrayHands(ctx, 500, 1140 + 22 * bow, 0.95, HP.wife.skin, HL.day, HP.wife.kebaya, t, { elbows: [[90, 360], [230, 300]] });
         face(ctx, 920, 1150, 0.62, HP.girl, { yaw: -0.3, lookX: -0.8, browIn: 0.7, browUp: 0.6, tear: 0.6, blink: blinkAt(t, 13) }, HL.day, t);
     });
     hpBlurAll(ctx, 10 * up * up);

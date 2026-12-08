@@ -396,3 +396,66 @@ hpVirion = function (ctx, x, y, s, rot, t, o = {}) {
     ctx.save(); ctx.globalAlpha *= 0.16; _hp4Virion(ctx, x + tx * 1.7, y + ty * 1.7, s * 0.9, r2, t, Object.assign({}, o, { glow: false })); ctx.globalAlpha /= 0.16; ctx.globalAlpha *= 0.3; _hp4Virion(ctx, x + tx * 0.85, y + ty * 0.85, s * 0.95, r2, t, Object.assign({}, o, { glow: false })); ctx.restore();
     ctx.save(); ctx.translate(x, y); ctx.scale(1 + wob, 1 - wob); ctx.translate(-x, -y); _hp4Virion(ctx, x, y, s, r2, t, o); ctx.restore();
 };
+
+// ---------------------------------------------------------------- V4: sembah hands that read as two hands, not a cone
+// Same signature as hpPrayHands (hp3_fix.js). The joined palms are smaller (a real hand is about a face long), seen
+// in 3/4: the near hand's four fingers lie stacked with stepped tips and knuckle creases, the far hand's fingertips
+// show past them, the thumbs rest folded along the seam, the wrists bend into the sleeves.
+function hpPrayHands(ctx, x, y, s, S, Lt, sleeve, t, o = {}) {
+    const el = o.elbows ?? [[-170, 330], [190, 320]];
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    const ink = 'rgba(40,20,12,0.85)';
+    for (const [k, [ex, ey]] of el.entries()) {
+        const sd = k ? 1 : -1, wx = sd * 26, wy = 46, ang = Math.atan2(ey - wy, ex - wx), nx = -Math.sin(ang), ny = Math.cos(ang), w0 = 34, w1 = 54;
+        // wrist (skin) then the sleeve from a short way up the forearm
+        ctx.fillStyle = col(S.base); ctx.beginPath(); ctx.moveTo(wx + nx * 30, wy + ny * 30); ctx.lineTo(wx + (ex - wx) * 0.18 + nx * 36, wy + (ey - wy) * 0.18 + ny * 36); ctx.lineTo(wx + (ex - wx) * 0.18 - nx * 36, wy + (ey - wy) * 0.18 - ny * 36); ctx.lineTo(wx - nx * 30, wy - ny * 30); ctx.closePath(); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.5; ctx.stroke();
+        const sx = wx + (ex - wx) * 0.14, sy = wy + (ey - wy) * 0.14;
+        ctx.beginPath(); ctx.moveTo(sx + nx * w0 * 1.15, sy + ny * w0 * 1.15); ctx.lineTo(ex + nx * w1, ey + ny * w1); ctx.lineTo(ex - nx * w1, ey - ny * w1); ctx.lineTo(sx - nx * w0 * 1.15, sy - ny * w0 * 1.15); ctx.closePath();
+        ctx.fillStyle = lg(ctx, sx, sy, ex, ey, [[0, sleeve], [1, shade(sleeve, 0.3)]]); ctx.fill(); ctx.strokeStyle = 'rgba(20,10,10,0.7)'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.strokeStyle = 'rgba(0,0,0,0.14)'; ctx.lineWidth = 2.5; for (const f of [0.35, 0.6]) { ctx.beginPath(); ctx.moveTo(sx + (ex - sx) * f + nx * 40, sy + (ey - sy) * f + ny * 40); ctx.quadraticCurveTo(sx + (ex - sx) * (f + 0.05), sy + (ey - sy) * (f + 0.05), sx + (ex - sx) * f - nx * 36, sy + (ey - sy) * f - ny * 36); ctx.stroke(); }
+    }
+    // the far hand: only its fingertips and its palm edge show beyond the near hand
+    ctx.fillStyle = col(mix(S.base, '#3a2018', 0.3)); ctx.beginPath(); ctx.moveTo(6, 56); ctx.bezierCurveTo(40, 0, 44, -80, 30, -150); ctx.quadraticCurveTo(20, -176, 6, -168); ctx.lineTo(0, 40); ctx.closePath(); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.5; ctx.stroke();
+    // the near hand: palm and four stacked fingers with stepped tips
+    const tips = [[-10, -172], [-18, -160], [-26, -138], [-32, -108]];
+    ctx.beginPath(); ctx.moveTo(-6, 56); ctx.bezierCurveTo(-46, 30, -50, -30, -38, -70);
+    for (let i = 3; i >= 0; i--) { const [tx, ty] = tips[i]; ctx.quadraticCurveTo(tx - 12, ty + 6, tx - 4, ty - 4); ctx.quadraticCurveTo(tx + 4, ty - 12, tx + 12, ty - 6); }
+    ctx.quadraticCurveTo(8, -176, 8, -150); ctx.lineTo(6, 56); ctx.closePath();
+    ctx.fillStyle = lg(ctx, -48, 0, 10, 0, [[0, col(mix(S.base, '#3a2018', 0.2))], [0.5, col(S.light)], [1, col(S.base)]]); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.6; ctx.stroke();
+    // finger separations (from each tip's root down toward the knuckles) and knuckle creases
+    ctx.strokeStyle = col(S.dark, 0.5); ctx.lineWidth = 2;
+    for (let i = 1; i < 4; i++) { const [tx, ty] = tips[i]; ctx.beginPath(); ctx.moveTo(tx + 6, ty - 2); ctx.quadraticCurveTo(tx + 16, ty + 40, tx + 22, ty + 80 - i * 6); ctx.stroke(); }
+    for (const fy of [-120, -86]) { ctx.beginPath(); ctx.moveTo(-34, fy + 10); ctx.quadraticCurveTo(-18, fy + 2, -4, fy + 4); ctx.stroke(); }
+    // the near thumb folded along the seam, its nail toward us
+    ctx.fillStyle = col(S.base); ctx.beginPath(); ctx.moveTo(-30, 44); ctx.bezierCurveTo(-34, 0, -22, -40, -6, -64); ctx.quadraticCurveTo(4, -70, 6, -58); ctx.bezierCurveTo(2, -30, -4, 10, -2, 48); ctx.closePath(); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.fillStyle = col(mix(S.light, '#ffe8e0', 0.4), 0.8); ctx.beginPath(); ctx.ellipse(-2, -54, 5, 9, 0.35, 0, TAU); ctx.fill();
+    // rim light on the near edge
+    ctx.strokeStyle = 'rgba(255,220,190,0.45)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-40, 20); ctx.bezierCurveTo(-46, -30, -40, -70, -34, -100); ctx.stroke();
+    if (o.flower !== false) { const fx = 2, fy = -182; ctx.fillStyle = '#fff6e0'; ctx.strokeStyle = 'rgba(80,60,40,0.5)'; ctx.lineWidth = 1.5;
+        for (let k = 0; k < 5; k++) { const a = k * TAU / 5 - Math.PI / 2 + Math.sin(t * 1.5) * 0.05; ctx.beginPath(); ctx.ellipse(fx + Math.cos(a) * 13, fy + Math.sin(a) * 13, 14, 8, a, 0, TAU); ctx.fill(); ctx.stroke(); }
+        ctx.fillStyle = '#f2c040'; ellipse(ctx, fx, fy, 7, 7); ctx.fill(); }
+    ctx.restore();
+}
+
+// ---------------------------------------------------------------- V4: what relatives leave around a ward bed (drawn after the bed,
+// before the patient): sandals and a plastic basin on the floor, a thermos and a cloth bag, a towel on the rail. Each bed gets a
+// different set so the rows stop reading as copies.
+function hp4WardClutter(ctx, x, y, s, t, i, dir) {
+    const fy = y + 150 * s, ink = 'rgba(20,16,16,0.6)';
+    ctx.save(); ctx.lineWidth = 2 * s; ctx.strokeStyle = ink;
+    const sets = [['sandals', 'basin'], ['bag'], ['thermos', 'sandals'], ['basin', 'towel'], ['sandals', 'bag'], ['thermos', 'towel']][i % 6];
+    for (const it of sets) {
+        if (it === 'sandals') { const sx = x + dir * 130 * s; for (const o of [-1, 1]) { ctx.fillStyle = ['#2a5a8a', '#8a3a2a', '#3a6a3a'][i % 3]; ctx.beginPath(); ctx.ellipse(sx + o * 22 * s, fy + o * 4 * s, 34 * s, 12 * s, 0.1 * o, 0, TAU); ctx.fill(); ctx.stroke(); ctx.strokeStyle = 'rgba(240,240,230,0.7)'; ctx.beginPath(); ctx.moveTo(sx + o * 22 * s - 12 * s, fy + o * 4 * s - 6 * s); ctx.lineTo(sx + o * 22 * s + 4 * s, fy + o * 4 * s); ctx.lineTo(sx + o * 22 * s - 12 * s, fy + o * 4 * s + 6 * s); ctx.stroke(); ctx.strokeStyle = ink; } }
+        if (it === 'basin') { const bx = x - dir * 60 * s; ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.beginPath(); ctx.ellipse(bx, fy + 14 * s, 70 * s, 14 * s, 0, 0, TAU); ctx.fill();
+            ctx.fillStyle = ['#d24a3a', '#3a8ac8', '#e0b030'][i % 3]; ctx.beginPath(); ctx.moveTo(bx - 64 * s, fy - 30 * s); ctx.lineTo(bx + 64 * s, fy - 30 * s); ctx.lineTo(bx + 50 * s, fy + 10 * s); ctx.lineTo(bx - 50 * s, fy + 10 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.beginPath(); ctx.ellipse(bx, fy - 30 * s, 64 * s, 12 * s, 0, 0, TAU); ctx.fill(); ctx.stroke(); }
+        if (it === 'bag') { const bx = x + dir * 40 * s; ctx.fillStyle = ['#7a5a8a', '#5a7a4a', '#8a6a3a'][i % 3]; ctx.beginPath(); ctx.moveTo(bx - 40 * s, fy + 8 * s); ctx.quadraticCurveTo(bx - 50 * s, fy - 60 * s, bx - 26 * s, fy - 70 * s); ctx.lineTo(bx + 30 * s, fy - 70 * s); ctx.quadraticCurveTo(bx + 52 * s, fy - 50 * s, bx + 40 * s, fy + 8 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.arc(bx, fy - 70 * s, 22 * s, Math.PI, 0); ctx.stroke(); }
+        if (it === 'thermos') { const tx = x - dir * 140 * s; ctx.fillStyle = ['#c83a3a', '#3a9a6a', '#e8e0d0'][i % 3]; ctx.beginPath(); ctx.roundRect(tx - 18 * s, fy - 110 * s, 36 * s, 116 * s, 8 * s); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#d8d8d0'; ctx.fillRect(tx - 18 * s, fy - 118 * s, 36 * s, 16 * s); ctx.strokeRect(tx - 18 * s, fy - 118 * s, 36 * s, 16 * s);
+            ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fillRect(tx - 12 * s, fy - 96 * s, 6 * s, 90 * s); }
+        if (it === 'towel') { const rx = x + dir * 150 * s, ry = y - 40 * s; ctx.fillStyle = ['#e8d8a8', '#a8c8d8', '#d8a8b8'][i % 3]; ctx.beginPath(); ctx.moveTo(rx - 30 * s, ry); ctx.lineTo(rx + 30 * s, ry); ctx.quadraticCurveTo(rx + 36 * s, ry + 60 * s, rx + 28 * s, ry + 100 * s + 4 * s * Math.sin(t * 2 + i)); ctx.lineTo(rx - 26 * s, ry + 96 * s); ctx.quadraticCurveTo(rx - 34 * s, ry + 50 * s, rx - 30 * s, ry); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = 'rgba(0,0,0,0.15)'; for (const k of [0.3, 0.7]) { ctx.beginPath(); ctx.moveTo(rx - 28 * s, ry + 96 * k * s); ctx.lineTo(rx + 30 * s, ry + 98 * k * s); ctx.stroke(); } ctx.strokeStyle = ink; }
+    }
+    ctx.restore();
+}

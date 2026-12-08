@@ -66,7 +66,18 @@ window.renderFrame = function (t) {
     hpWaterTitle(octx, t);
     hpTitle(octx, t, 4.5, 7.6, 'BALI', 'INDONESIA · 2008', { y: 330, size: 150, grad: [[0, '#fff2c8'], [0.5, '#f2c063'], [1, '#a86a20']], rule: '#f2c063' });
     for (const c of CAPS) drawCaption(octx, t, c);
+    hpCohortNote(octx, t);
 };
+// V4: the 104 figure is the documented patient cohort (the Bali case series), not every case on the island: a small
+// footnote under the two "104" captions, fading with them.
+function hpCohortNote(ctx, t) {
+    const t0 = 51.6, t1 = 58.1; if (t < t0 || t > t1 + 0.1) return;
+    const a = easeOut(span(t, t0, t0 + 0.25), 2) * (1 - span(t, t1 - 0.1, t1 + 0.1)) * (t > 54.65 && t < 54.95 ? 0.6 : 1);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = '700 36px Inter'; const y = CAP_Y + 96, txt = 'documented patients, Bali 2008–2010';
+    ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.lineWidth = 8; ctx.strokeText(txt, 540, y); ctx.fillStyle = '#e8e0d4'; ctx.fillText(txt, 540, y);
+    ctx.restore();
+}
 // "THE FEAR / OF WATER": two lines, the second in water-blue, slammed on the drops (1.739) and held to 4.2
 function hpWaterTitle(ctx, t) {
     const t0 = 1.739, t1 = 4.2; if (t < t0 - 0.02 || t > t1 + 0.4) return;
