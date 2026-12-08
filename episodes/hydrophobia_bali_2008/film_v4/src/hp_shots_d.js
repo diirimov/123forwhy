@@ -18,7 +18,17 @@ shot(44.348, 46.087, (ctx, tl, t) => {
         const cv = pulses(evsIn('kick', 44.3, 46.1), t, 0.09, 0.02), tr = tremor(t, 2.5, 6);
         face(ctx, 820 + tr.x, 980 + tr.y, 1.15, hpSick(1), { yaw: -0.35, lookX: -0.9, lookY: -0.4, browIn: 1, browUp: 1, wide: 1, open: 1.35, jaw: 0.75 + 0.2 * cv, spasm: 1, swallow: cv, pitch: -0.6 * cv - 0.2, roll: 0.2, shoulders: 0.7 * cv + 0.3, sweat: 1, tear: 0.8, stream: 0.6 }, { x: -0.6, key: '#c8d8ff', amb: '#060810', rim: '#e0e8ff', rimK: 0.9, k: 0.8 + 0.6 * lt }, t);
         // V3: his hand thrown up against the rain blowing in (palm out, fingers together), the arm in his shirt sleeve
-        hand(ctx, 470 + tr.x, 880 + tr.y, 1.1, -0.4, -1, hpSick(1).skin, HL.moon, { curl: 0.12 + 0.2 * cv, spread: 0.05, back: false, armLen: 800 });
+        // V4: a bent arm, not a pole: the upper arm from his shoulder to the elbow low in front of him, the forearm
+        // raised in front of his face, the palm turned to the rain. It jerks on every kick (the spasm) and the fingers
+        // clench and release; the forearm keeps its length so the hand never detaches.
+        { const sl = HP.made.shirt, sh = [700 + tr.x * 0.5, 1420], el = [400 + tr.x * 0.6 + 14 * cv, 1300 + tr.y * 0.6], ang = 0.12 + 0.2 * cv + 0.04 * Math.sin(t * 31), fl = 400;
+          const hx = el[0] + Math.sin(ang) * fl, hy = el[1] - Math.cos(ang) * fl;
+          ctx.fillStyle = lg(ctx, 0, 1250, 0, 1480, [[0, col(mix(sl, '#c8d8ff', 0.3))], [0.6, sl], [1, shade(sl, 0.5)]]); tube(ctx, sh[0], sh[1], el[0], el[1], 92, 70, 6); ctx.fill(); ctx.strokeStyle = 'rgba(20,10,10,0.7)'; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.strokeStyle = 'rgba(0,0,0,0.2)'; ctx.lineWidth = 4; for (const k of [-30, 25]) { ctx.beginPath(); ctx.moveTo(sh[0] - 60, sh[1] + k); ctx.quadraticCurveTo((sh[0] + el[0]) / 2, (sh[1] + el[1]) / 2 + k + 15, el[0] + 40, el[1] + k * 0.6); ctx.stroke(); }
+          hand(ctx, hx, hy, 1.05, ang, -1, hpSick(1).skin, HL.moon, { curl: 0.18 + 0.35 * cv, spread: 0, back: false, armLen: fl / 1.05 + 30, sleeveFrom: 190, sleeveW: 56, flare: 1.15 });
+          ctx.fillStyle = col(mix(sl, '#000000', 0.15)); ellipse(ctx, el[0], el[1], 62, 58); ctx.fill(); ctx.strokeStyle = 'rgba(20,10,10,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(el[0], el[1], 60, 1.2, 3.6); ctx.stroke();
+          // rain beading and running on the forearm and the palm
+          for (let k = 0; k < 6; k++) { const u = (hash(k * 3.1) + t * 0.8) % 1; hpDrop(ctx, hx - 30 + hash(k * 7.3) * 60 + Math.sin(ang) * 260 * u, hy + 40 + 300 * u, 5, 1, 0.7 * (1 - u)); } }
     });
     flash(ctx, 0.7 * lt, '220,230,255');
 }, { post: { grade: 'rgba(40,70,170,0.24)', vig: 1.0 } });

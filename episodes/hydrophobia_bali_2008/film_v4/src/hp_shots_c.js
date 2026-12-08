@@ -99,7 +99,9 @@ function drinkScene(ctx, t, td, o = {}) {
         hpGripHand(ctx, gx, gy - 120, 220, 1.1, P.skin, HL.lamp, 'front', { flip: true, armRot: -0.5 });
         ctx.restore();
         // her hands letting go (bottom left), fingers together
-        hand(ctx, lerp(260, 120, u), lerp(1600, 1760, u), 1.1, 0.5, -1, HP.wife.skin, HL.lamp, { curl: 0.35, armLen: 500 });
+        // V4: her hand supports the cup's base as she passes it, then drops away out of frame (no floating hand)
+        const hu = easeIn(clamp(u / 0.4), 2), hx = gx - 30 - 120 * hu, hy = gy + 60 + 760 * hu;
+        if (hy < 2150) hand(ctx, hx, hy, 1.0, 0.35 - 0.3 * hu, -1, HP.wife.skin, HL.lamp, { curl: 0.45, spread: 0, armLen: 520, sleeveFrom: 150, sleeveW: 58, flare: 1.15 });
     });
 }
 shot(35.652, 36.957, (ctx, tl, t) => { drinkScene(ctx, t, t); hpCutFlash(ctx, tl, '120,140,255', 0.25); }, { post: { grade: 'rgba(60,50,140,0.2)', vig: 1.0 } });
@@ -141,10 +143,16 @@ shot(39.13, 40.0, (ctx, tl, t) => {
         const ch = pulses(evsIn('kick', 39.0, 40.1), t, 0.1, 0.02);
         // V3: both heads higher so the caption sits below his chin; the hands belong to sleeved arms
         face(ctx, 330, 560, 1.05, HP.wife, { yaw: 0.3, lookX: 0.8, lookY: 0.4, browIn: 1, browUp: 0.9, jaw: 0.3, tear: 0.8, stream: 0.6, blink: 0 }, HL.lampR, t);
+        { const kb = HP.wife.kebaya || '#e8eef2', el = [100, 1430], wr = [285, 1165];
+          ctx.fillStyle = lg(ctx, el[0] - 60, 0, el[0] + 60, 0, [[0, shade(kb, 0.35)], [0.6, kb], [1, shade(kb, 0.2)]]); tube(ctx, el[0], el[1], wr[0], wr[1], 64, 48, 4); ctx.fill(); ctx.strokeStyle = 'rgba(20,10,10,0.7)'; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(el[0] + 20, el[1] - 30); ctx.quadraticCurveTo(200, 1300, wr[0] - 10, wr[1] + 20); ctx.stroke(); }
         face(ctx, 700, 820, 1.15, hpSick(0.95), { yaw: -0.2, roll: 0.25, browIn: 1, browUp: 1, wide: 0.9, jaw: 0.6 + 0.2 * ch, spasm: 1, swallow: ch, pitch: -0.5 - 0.3 * ch, sweat: 1, tear: 0.6 }, HL.lamp, t);
         // his hand clutching the collar below the jaw (knuckles tighten on the kicks); hers resting on his shoulder
         hpHandS(ctx, 650 + 6 * ch, 1235, 1.1, -0.22, 1, hpSick(0.95).skin, HL.lamp, { curl: 0.62 + 0.15 * ch, spread: 0, armLen: 560, sleeve: HP.made.shirt, sleeveFrom: 110, sleeveW: 60 });
-        hpHandS(ctx, 290, 1205, 1.0, 2.3, -1, HP.wife.skin, HL.lampR, { curl: 0.15, spread: 0, armLen: 420, sleeve: HP.wife.kebaya, sleeveFrom: 110, sleeveW: 58, lace: true });
+        // V4: her arm comes from her own shoulder: the upper arm down to the elbow, the forearm across his chest, the
+        // hand on his far shoulder (V3's arm entered from the frame edge)
+        // her hand on his shoulder (its forearm runs behind him, drawn before his body)
+        hand(ctx, 300, 1170, 0.95, 2.3, -1, HP.wife.skin, HL.lampR, { curl: 0.22, spread: 0, arm: false });
     });
 }, { post: { grade: 'rgba(60,50,140,0.2)', vig: 1.0 } });
 
@@ -191,6 +199,15 @@ shot(41.957, 43.478, (ctx, tl, t) => {
     L(ctx, c, 1.0, () => {
         ctx.fillStyle = vgr(ctx, 1150, 1920, [[0, '#2a1a10'], [1, '#100806']]); ctx.fillRect(-200, 1150, W + 400, 900);
         face(ctx, 560 + 120 * away, 640 - 60 * away + 40 * fl, 1.05, hpSick(0.95), { yaw: -0.15 - 0.3 * fl, lookX: -0.3, lookY: 0.8, browIn: 1, browUp: 1, wide: 1, jaw: 0.4, spasm: 0.6 + 0.4 * fl, pitch: 0.2 - 0.6 * fl, roll: 0.1 * fl, sweat: 1 }, HL.lamp, t);
+        // V4: the bowl stands on a low wooden offering table (dulang) in the foreground: a top with grain, a front edge
+        // catching the lamp, legs running out of frame; a contact shadow under the bowl's foot ring
+        ctx.fillStyle = lg(ctx, 0, 1690, 0, 1800, [[0, '#3a2414'], [1, '#5a3820']]); ctx.beginPath(); ctx.moveTo(60, 1690); ctx.lineTo(1020, 1690); ctx.lineTo(1110, 1800); ctx.lineTo(-30, 1800); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(20,10,4,0.45)'; ctx.lineWidth = 2; for (let k = 1; k < 6; k++) { ctx.beginPath(); ctx.moveTo(60 - 18 * k, 1690 + 18 * k); ctx.quadraticCurveTo(540, 1692 + 18 * k + 4 * Math.sin(k), 1020 + 18 * k, 1690 + 18 * k); ctx.stroke(); }
+        ctx.fillStyle = lg(ctx, 0, 1800, 0, 1850, [[0, '#7a4a26'], [1, '#2a160a']]); ctx.fillRect(-30, 1800, 1140, 46);
+        ctx.strokeStyle = 'rgba(255,190,120,0.45)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-30, 1801); ctx.lineTo(1110, 1801); ctx.stroke();
+        ctx.fillStyle = '#1e1008'; ctx.fillRect(40, 1846, 70, 200); ctx.fillRect(970, 1846, 70, 200);
+        ctx.fillStyle = rg(ctx, 540, 1762, 10, 300, [[0, 'rgba(0,0,0,0.6)'], [0.6, 'rgba(0,0,0,0.25)'], [1, 'rgba(0,0,0,0)']]); ctx.save(); ctx.translate(540, 1762); ctx.scale(1, 0.18); ctx.translate(-540, -1762); ellipse(ctx, 540, 1762, 300, 300); ctx.fill(); ctx.restore();
+        ctx.fillStyle = '#3a1a0c'; ellipse(ctx, 540, 1752, 120, 18); ctx.fill();
         // the clay bowl in the foreground: its surface trembles on every water event, ripples light up
         ctx.fillStyle = lg(ctx, 260, 0, 820, 0, [[0, '#4a2412'], [0.5, '#8a4a24'], [1, '#3a1a0c']]); ctx.beginPath(); ctx.moveTo(250, 1540); ctx.quadraticCurveTo(540, 1980, 830, 1540); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#2a120a'; ellipse(ctx, 540, 1540, 290, 60); ctx.fill();
