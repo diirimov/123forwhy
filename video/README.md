@@ -1,6 +1,6 @@
 # HANTAVIRUS — DROWNING ON DRY LAND (animated short)
 
-`HANTAVIRUS_DROWNING_ON_DRY_LAND.mp4`: 1080×1920, 60 fps, 64.8 s, H.264 High (CRF 15) + AAC 320 kbps.
+`HANTAVIRUS_DROWNING_ON_DRY_LAND.mp4`: 1080×1920, 60 fps, 64.8 s, H.264 High, 10 Mbps two-pass + AAC 320 kbps (82 MB, delivery encode).
 The soundtrack is `../music/hantavirus/HANTAVIRUS_DROWNING_ON_DRY_LAND.wav` (136 BPM), with the narration mixed on the beat.
 
 ## Pipeline
