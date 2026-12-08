@@ -314,7 +314,7 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   `claude/hantavirus-dark-dance-track-ovfs4d`, 64.78 s. Music: 136 BPM, D minor (Phrygian E♭, Hungarian G♯),
   plucked-string hook + twangy desert guitar, `music/HANTAVIRUS_DROWNING_ON_DRY_LAND.wav` (approved). Line: "In 1993,
   people started drowning on dry land." (bm_george, music ducked 5 dB, gain −3 dB).
-- Final: `episodes/hantavirus_1993/HANTAVIRUS_FINAL_1080P60.mp4` (3887 frames, __SPECS__).
+- Final: `episodes/hantavirus_1993/HANTAVIRUS_FINAL_1080P60.mp4` (3887 frames, −12.2 LUFS / −2.2 dBFS after AAC, 77.1 MB).
 - User feedback, in their words: film v1 rejected (too simple); film_v2 preview: "significantly better and much closer
   to our Kuru V2 and Tetanus episodes … Remove the literal bubbles … Do not hide weak character animation behind
   silhouettes … no race headband in hospital scenes" → film_v2 hook rebuild (94433d6), full film (f6eda79).
