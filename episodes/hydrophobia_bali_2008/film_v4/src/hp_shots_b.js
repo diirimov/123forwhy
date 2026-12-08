@@ -25,7 +25,7 @@ shot(16.522, 18.261, (ctx, tl, t) => {
     L(ctx, c, 0.9, () => {
         [[300, 1500, 360, 1], [620, 1420, 300, 2], [820, 1640, 420, 3]].forEach(([x, y, h, sd], i) => {
             const bend = 0.5 + 0.5 * Math.sin((t / BEAT) * Math.PI + i);
-            ctx.save(); ctx.translate(x + Math.sin(t * 3 + i) * 40, y); ctx.rotate(0.35 * bend * (i % 2 ? 1 : -1)); ctx.translate(-x, -y);
+            ctx.save(); ctx.translate(x + Math.sin(t * 3 + i) * 40, y); ctx.rotate(0.1 * bend * (i % 2 ? 1 : -1)); ctx.translate(-x, -y);   // V4: a gentle bend (0.35 read as falling over)
             hpVillager(ctx, x + Math.sin(t * 3 + i) * 40, y, h, t, { male: i !== 1, top: ['#e6dcc6', '#c86a3a', '#9ab0c8'][i], sarong: HP_SARONG[i], udeng: i === 0 ? '#e8e2d2' : null, carry: false, pattern: true, rigFace: false, lit: dayK > 0.5 ? null : '#ffb070' });
             ctx.restore();
         });
@@ -157,9 +157,11 @@ shot(25.217, 26.957, (ctx, tl, t) => {
     L(ctx, c, 1.0, () => {
         hpBed(ctx, 600, 1640, 1.5, { sheet: true });
         const P = hpSick(0.7), tossK = Math.sin((t / BEAT) * Math.PI) * 0.35;
-        if (jolt < 0.01) { ctx.fillStyle = '#e8dcc4'; ellipse(ctx, 560, 900, 420, 190); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,0.25)'; ellipse(ctx, 560, 960, 380, 120); ctx.fill();
-            face(ctx, 560, 820, 1.15, P, { browIn: 1, browUp: 0.4, squint: 0.4, jaw: 0.2 + 0.1 * Math.sin(t * 7), sweat: 1, yaw: tossK, roll: -0.35 + tossK * 0.4, breath: Math.sin(t * 8), blink: 0.3, lookX: tossK }, HL.fever, t);
-            ctx.fillStyle = hpPat(ctx, 'batik', 1.8); ctx.beginPath(); ctx.moveTo(-100, 1250); ctx.quadraticCurveTo(540, 1150 - 20 * Math.sin(t * 8), 1180, 1260); ctx.lineTo(1180, 2000); ctx.lineTo(-100, 2000); ctx.closePath(); ctx.fill(); }
+        if (jolt < 0.01) { ctx.save(); ctx.translate(560, 920); ctx.rotate(-0.08); hp4Pillow(ctx, 0, 0, 820, 330, t, { hx: 0, hy: 10 }); ctx.restore();
+            face(ctx, 560, 820, 1.15, P, { browIn: 1, browUp: 0.5, squint: 0.45, jaw: 0.14 + 0.08 * Math.sin(t * 7), frown: 0.9, press: 0.3, asym: 0.4, sweat: 1, yaw: tossK, roll: -0.35 + tossK * 0.4, breath: Math.sin(t * 8), blink: 0.3, lookX: tossK }, HL.fever, t);
+            hp4Blanket(ctx, -100, 1180, 1240, t, { bx: 620, breath: 18 });
+            // his hand out on the blanket, gripping its edge in the fever
+            hand(ctx, 920, 1310, 0.9, 2.55, 1, P.skin, HL.fever, { curl: 0.6 + 0.2 * Math.sin(t * 5), armLen: 230, sleeveFrom: 120, sleeveW: 54, flare: 1.12 }); }
         else face(ctx, 600 - 40 * jolt, lerp(1350, 820, jolt), 1.2, P, { browIn: 1, browUp: 1, wide: 1, open: 1.3, jaw: 0.4, sweat: 1, spasm: 0.5, shoulders: j2, pitch: -0.3 * j2, flare: 0.4 }, HL.fever, t);
         // heat shimmer rising
         for (let k = 0; k < 10; k++) { const y = ((t * 220 + k * 190) % 1300) + 300; ctx.strokeStyle = 'rgba(255,170,90,0.08)'; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(200 + k * 70, y); ctx.quadraticCurveTo(260 + k * 70, y - 60, 220 + k * 70, y - 120); ctx.stroke(); }

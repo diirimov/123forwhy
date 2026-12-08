@@ -263,10 +263,136 @@ hpDog = function (ctx, x, y, s, t, o = {}) {
     if (ink) { bp(); ctx.strokeStyle = ink; ctx.lineWidth = 5; ctx.stroke(); }
     if (!o.sil) {
         const hk = o.hackles ?? 0; if (hk > 0.02) { ctx.strokeStyle = col(C.dark, 0.6); ctx.lineWidth = 3; for (let k = 0; k < 14; k++) { const px = -40 + k * 14, py = sp(px) - 52 - (px > 60 ? (px - 60) * 0.12 : 0); ctx.beginPath(); ctx.moveTo(px, py + 4); ctx.lineTo(px + 8, py - 9 * hk - Math.sin(k) * 3 * hk); ctx.stroke(); } }
-        if (o.rim) { ctx.strokeStyle = col(o.rim, 0.8); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-250, sp(-250) - 20); ctx.bezierCurveTo(-150, sp(-150) - 58, -40, sp(-40) - 52, 60, sp(60) - 52); ctx.bezierCurveTo(110, sp(110) - 66, 150, sp(150) - 72, hx - 10, hy - 40); ctx.stroke(); }
+    }
+    if (o.rim) { { ctx.strokeStyle = col(o.rim, 0.8); ctx.lineWidth = o.sil ? 6 : 5; ctx.beginPath(); ctx.moveTo(-250, sp(-250) - 20); ctx.bezierCurveTo(-150, sp(-150) - 58, -40, sp(-40) - 52, 60, sp(60) - 52); ctx.bezierCurveTo(110, sp(110) - 66, 150, sp(150) - 72, hx - 10, hy - 40); ctx.stroke(); }
     }
     legs.filter(l => l.near).forEach(drawLeg);
     hpDogHeadSide(ctx, hx, hy, 1, t, Object.assign({}, o, { C }));
     ctx.restore();
     ctx.restore();
+};
+// ---------------------------------------------------------------------------------------------------
+// 4. Rice terraces with depth (V3: flat bands with a few strokes). Each terrace has an earth wall with a grassy
+//    lip catching the light, then either a flooded paddy (sky reflection, young shoots in planted rows with their
+//    reflections) or a grown paddy (a dense green mass with leaf texture). Clumps grow with distance to the
+//    camera, rows follow the contour, the wind runs through the blades on the kick.
+hpTerraces = function (ctx, t, y0, y1, o = {}) {
+    const r = rngFrom(o.seed ?? 3), n = o.n ?? 9, w2 = hpWind(t, 1);
+    const toRGB = c => { if (typeof c !== 'string' || c[0] === '#') return c; const m = c.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2]]; };
+    const rc = toRGB(o.riceCol || '#4a6a2a'), bank = toRGB(o.bank || '#1a140e');
+    // shared contour curves: terrace i lies between curve i and curve i+1 (no gaps between terraces)
+    const P = [], A = []; for (let k = 0; k <= n; k++) { P.push(r() * 3); A.push(30 + 40 * k / n); }
+    const G = []; for (let k = 0; k < n; k++) G.push(r() < 0.4);
+    const Cv = (k, x) => lerp(y0, y1, (k / n) ** 2) + Math.sin(x / 260 + P[k] + k * 0.3) * A[k];
+    for (let i = 0; i < n; i++) {
+        const u0 = i / n, u1 = (i + 1) / n, ya = lerp(y0, y1, u0 * u0), yb = lerp(y0, y1, u1 * u1), amp = A[i], ph = P[i], grown = G[i];
+        const Ya = x => Cv(i, x), Yb = x => Cv(i + 1, x);
+        const wallH = 8 + 34 * u1;                    // the earth wall below this terrace
+        const band = () => { ctx.beginPath(); ctx.moveTo(-300, Ya(-300)); for (let x = -300; x <= W + 300; x += 40) ctx.lineTo(x, Ya(x)); for (let x = W + 300; x >= -300; x -= 40) ctx.lineTo(x, Yb(x) - wallH); ctx.closePath(); };
+        band();
+        if (grown) ctx.fillStyle = lg(ctx, 0, ya, 0, yb, [[0, col(mix(rc, '#ffffff', 0.08))], [1, col(mix(rc, '#000000', 0.25))]]);
+        else ctx.fillStyle = lg(ctx, 0, ya, 0, yb, [[0, o.water0 || '#3a4a6a'], [1, o.water1 || '#5a6a86']]);
+        ctx.fill();
+        ctx.save(); band(); ctx.clip();
+        if (!grown) {
+            // sky glints and wind ripples on the water
+            ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.5 + u0 * 2;
+            for (let k = 0; k < 6; k++) { const x0 = -200 + hash(i * 17 + k) * 1500 + Math.sin(t * 0.8 + k) * 30, yy = lerp(ya, yb, 0.2 + 0.6 * hash(i * 5 + k)); ctx.beginPath(); ctx.moveTo(x0, yy + Math.sin(x0 / 260 + ph) * amp); ctx.lineTo(x0 + 80 + 120 * u0, yy + Math.sin((x0 + 100) / 260 + ph) * amp); ctx.stroke(); }
+        }
+        // planted rows following the contour
+        const rows = grown ? 0 : Math.max(2, Math.round(2 + u1 * 4)), sp = 18 + 46 * u1, hh = 8 + 40 * u1;
+        for (let rr = 0; rr < rows; rr++) {
+            const f = (rr + 0.7) / (rows + 0.4);
+            for (let x = -280 + (rr % 2) * sp * 0.5; x <= W + 280; x += sp) {
+                const yy = lerp(Ya(x), Yb(x) - wallH, f), k = hh * (0.8 + 0.4 * hash(x * 0.37 + rr + i * 9)), lean = (w2 * 8 + Math.sin(t * 2 + x * 0.01) * 2) * u1;
+                ctx.strokeStyle = 'rgba(20,30,20,0.25)'; ctx.lineWidth = 1 + 1.5 * u1; ctx.beginPath(); ctx.moveTo(x, yy + 2); ctx.lineTo(x - lean * 0.3, yy + k * 0.5); ctx.stroke();   // reflection
+                ctx.strokeStyle = col(rc); ctx.lineWidth = 1.2 + 2.2 * u1;
+                for (const [dx, kk] of [[-0.35, 0.85], [0, 1], [0.35, 0.8]]) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.quadraticCurveTo(x + dx * k * 0.3, yy - k * 0.6, x + dx * k * 0.6 + lean, yy - k * kk); ctx.stroke(); }
+            }
+        }
+        if (grown) {
+            // leaf texture over the grown paddy: tips catching light in waves of wind
+            for (let k = 0; k < 300 * (0.4 + u1); k++) { const x = -260 + hash(i * 31 + k * 1.7) * (W + 520), f = hash(i * 13 + k * 2.3), yy = lerp(Ya(x), Yb(x) - wallH, f), L = 6 + 26 * u1, wv = 0.5 + 0.5 * Math.sin(x / 140 - t * 3);
+                ctx.strokeStyle = col(mix(rc, '#e8f0a0', 0.25 * wv), 0.7); ctx.lineWidth = 1 + 1.6 * u1; ctx.beginPath(); ctx.moveTo(x, yy); ctx.quadraticCurveTo(x + 2, yy - L * 0.6, x + 4 + w2 * 8 * u1 + wv * 3, yy - L); ctx.stroke(); }
+        }
+        ctx.restore();
+        // the earth wall below and its grassy lip catching the light
+        ctx.beginPath(); for (let x = -300; x <= W + 300; x += 40) { x === -300 ? ctx.moveTo(x, Yb(x) - wallH) : ctx.lineTo(x, Yb(x) - wallH); } for (let x = W + 300; x >= -300; x -= 40) ctx.lineTo(x, Yb(x));
+        ctx.closePath(); ctx.fillStyle = lg(ctx, 0, yb - wallH - amp, 0, yb + amp, [[0, col(mix(bank, '#ffffff', 0.22))], [1, col(mix(bank, '#000000', 0.15))]]); ctx.fill();
+        ctx.strokeStyle = col(mix(rc, '#d8e890', 0.35), 0.9); ctx.lineWidth = 2 + 3 * u1; ctx.beginPath(); for (let x = -300; x <= W + 300; x += 40) { x === -300 ? ctx.moveTo(x, Yb(x) - wallH) : ctx.lineTo(x, Yb(x) - wallH); } ctx.stroke();
+        // grass tufts hanging over the lip
+        ctx.strokeStyle = col(rc, 0.85); ctx.lineWidth = 1 + 1.4 * u1; for (let x = -280; x <= W + 280; x += 26 + 30 * u0) { const yy = Yb(x) - wallH; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x - 3, yy + 6 + 10 * u1); ctx.moveTo(x + 4, yy); ctx.lineTo(x + 6, yy - 6 - 8 * u1); ctx.stroke(); }
+    }
+};
+// ---------------------------------------------------------------------------------------------------
+// 5. Bedding: a plump pillow with seams, folds and the hollow of the head (V3: a flat ellipse that read as a
+//    plate), and a batik blanket that drapes over the body (shading over the form, folds, a turned-down sheet).
+function hp4Pillow(ctx, cx, cy, w, h, t, o = {}) {
+    const c = o.c || '#e8dcc4';
+    const p = () => { ctx.beginPath(); ctx.moveTo(cx - w / 2, cy - h * 0.3); ctx.quadraticCurveTo(cx - w / 2 - 14, cy - h / 2 - 6, cx - w * 0.3, cy - h / 2);
+        ctx.quadraticCurveTo(cx, cy - h / 2 + 16, cx + w * 0.3, cy - h / 2); ctx.quadraticCurveTo(cx + w / 2 + 14, cy - h / 2 - 6, cx + w / 2, cy - h * 0.3);
+        ctx.quadraticCurveTo(cx + w / 2 + 12, cy, cx + w / 2, cy + h * 0.3); ctx.quadraticCurveTo(cx + w / 2 + 14, cy + h / 2 + 6, cx + w * 0.3, cy + h / 2);
+        ctx.quadraticCurveTo(cx, cy + h / 2 - 12, cx - w * 0.3, cy + h / 2); ctx.quadraticCurveTo(cx - w / 2 - 14, cy + h / 2 + 6, cx - w / 2, cy + h * 0.3);
+        ctx.quadraticCurveTo(cx - w / 2 - 12, cy, cx - w / 2, cy - h * 0.3); ctx.closePath(); };
+    p(); ctx.fillStyle = lg(ctx, 0, cy - h / 2, 0, cy + h / 2, [[0, col(mix(c, '#ffffff', 0.3))], [0.55, c], [1, col(mix(c, '#3a2010', 0.35))]]); ctx.fill();
+    ctx.save(); p(); ctx.clip();
+    ctx.fillStyle = rg(ctx, cx + (o.hx || 0), cy + (o.hy || 0), 10, w * 0.32, [[0, 'rgba(60,30,10,0.38)'], [1, 'rgba(60,30,10,0)']]); ctx.fillRect(cx - w, cy - h, 2 * w, 2 * h);   // the head's hollow
+    ctx.strokeStyle = 'rgba(90,60,30,0.3)'; ctx.lineWidth = 3;
+    for (const [a, b, d] of [[-0.45, -0.2, 1], [0.3, 0.45, -1], [-0.38, 0.32, 1], [0.36, -0.3, -1]]) { ctx.beginPath(); ctx.moveTo(cx + a * w, cy + b * h); ctx.quadraticCurveTo(cx + a * w * 0.7, cy + b * h * 0.4 + d * 10, cx + a * w * 0.45, cy + b * h * 0.9); ctx.stroke(); }
+    ctx.restore();
+    p(); ctx.strokeStyle = 'rgba(40,20,10,0.6)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = 'rgba(120,90,60,0.35)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(cx - w / 2 + 16, cy - h / 2 + 14); ctx.quadraticCurveTo(cx, cy - h / 2 + 28, cx + w / 2 - 16, cy - h / 2 + 14); ctx.stroke(); ctx.setLineDash([]);
+}
+// blanket from y0 (top edge, a turned-down sheet along it) to the bottom of frame, body bulge at bx
+function hp4Blanket(ctx, x0, x1, y0, t, o = {}) {
+    const br = Math.sin(t * 8) * (o.breath ?? 20), bx = o.bx ?? (x0 + x1) / 2;
+    const top = x => y0 + 60 * Math.cos((x - bx) / (x1 - x0) * Math.PI * 1.2) * -1 + (Math.abs(x - bx) < 300 ? -br * (1 - Math.abs(x - bx) / 300) : 0);
+    const shape = () => { ctx.beginPath(); ctx.moveTo(x0, top(x0)); for (let x = x0; x <= x1; x += 40) ctx.lineTo(x, top(x)); ctx.lineTo(x1, 2000); ctx.lineTo(x0, 2000); ctx.closePath(); };
+    shape(); ctx.fillStyle = hpPat(ctx, 'batik', o.pat ?? 1.8); ctx.fill();
+    ctx.save(); shape(); ctx.clip();
+    // form shading: the body's ridge lit, the sides falling into shadow
+    ctx.fillStyle = lg(ctx, x0, 0, x1, 0, [[0, 'rgba(0,0,0,0.5)'], [clamp((bx - x0) / (x1 - x0) - 0.15), 'rgba(0,0,0,0.05)'], [clamp((bx - x0) / (x1 - x0)), 'rgba(255,200,140,0.12)'], [clamp((bx - x0) / (x1 - x0) + 0.2), 'rgba(0,0,0,0.12)'], [1, 'rgba(0,0,0,0.55)']]); ctx.fillRect(x0, y0 - 200, x1 - x0, 2200 - y0);
+    ctx.fillStyle = lg(ctx, 0, y0, 0, y0 + 700, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.35)']]); ctx.fillRect(x0, y0 - 200, x1 - x0, 2200 - y0);
+    // folds
+    for (let k = 0; k < 7; k++) { const fx = lerp(x0 + 80, x1 - 80, hash(k * 3.3 + 1)), fy = top(fx) + 60 + hash(k * 5.1) * 300, L = 160 + 200 * hash(k * 7.7), a = (fx < bx ? -1 : 1) * (0.5 + 0.4 * hash(k));
+        ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.quadraticCurveTo(fx + Math.sin(a) * L * 0.5 + 20, fy + L * 0.5, fx + Math.sin(a) * L, fy + Math.cos(a) * L); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,220,170,0.12)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(fx + 9, fy); ctx.quadraticCurveTo(fx + Math.sin(a) * L * 0.5 + 29, fy + L * 0.5, fx + 9 + Math.sin(a) * L, fy + Math.cos(a) * L); ctx.stroke(); }
+    ctx.restore();
+    // the turned-down sheet along the top
+    ctx.beginPath(); ctx.moveTo(x0, top(x0) - 6); for (let x = x0; x <= x1; x += 40) ctx.lineTo(x, top(x) - 6); for (let x = x1; x >= x0; x -= 40) ctx.lineTo(x, top(x) + 46 + 6 * Math.sin(x / 70));
+    ctx.closePath(); ctx.fillStyle = lg(ctx, 0, y0 - 80, 0, y0 + 80, [[0, '#f2ead8'], [1, '#bfae92']]); ctx.fill(); ctx.strokeStyle = 'rgba(40,20,10,0.55)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = 'rgba(90,60,40,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = x0; x <= x1; x += 40) x === x0 ? ctx.moveTo(x, top(x) + 36) : ctx.lineTo(x, top(x) + 36 + 4 * Math.sin(x / 70)); ctx.stroke();
+}
+// ---------------------------------------------------------------------------------------------------
+// 6. Medical polish (structure unchanged): the nerve tunnel's walls get organic tissue (soft cells with nuclei,
+//    streaming outward in perspective as we travel) and a warm key light; virions wobble, turn and leave a faint
+//    trail. HP4_T is the frame time (set by the renderFrame wrapper below) so helpers stay pure functions of t.
+let HP4_T = 0;
+(function () { const rf = window.renderFrame; window.renderFrame = function (t) { HP4_T = t; return rf(t); }; })();
+const _hp4Tunnel = hpNerveTunnel;
+hpNerveTunnel = function (ctx, t, o = {}) {
+    _hp4Tunnel(ctx, t, o);
+    const cx = W / 2 + (o.vx || 0), cy = H * 0.42 + (o.vy || 0), z = t * 0.6 * (o.speed ?? 1);
+    ctx.save();
+    for (let i = 0; i < 70; i++) {
+        const a = hash(i * 3.7) * TAU + 0.05 * Math.sin(t + i), ph = (hash(i * 1.3) + z * 0.5) % 1, d = 1 - ph, r = 120 / Math.max(0.06, d);
+        if (r > 1500 || r < 180) continue;
+        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 1.1, sz = r * 0.09, fade = clamp((r - 180) / 200) * clamp((1500 - r) / 300);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.globalAlpha = 0.5 * fade;
+        ctx.fillStyle = rg(ctx, -sz * 0.2, -sz * 0.2, 1, sz * 1.2, [[0, 'rgba(255,150,120,0.55)'], [0.7, 'rgba(160,40,50,0.35)'], [1, 'rgba(60,8,16,0)']]); ellipse(ctx, 0, 0, sz * 1.3, sz); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,180,150,0.35)'; ctx.lineWidth = Math.max(1, sz * 0.06); ellipse(ctx, 0, 0, sz * 1.15, sz * 0.88); ctx.stroke();
+        ctx.fillStyle = 'rgba(90,10,30,0.6)'; ellipse(ctx, sz * 0.15, 0, sz * 0.32, sz * 0.28); ctx.fill();
+        ctx.restore();
+    }
+    // a warm key from upper left, a cold edge on the far wall: the tunnel reads as a lit, wet volume
+    ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, cx - 380, cy - 420, 20, 700, [[0, 'rgba(255,170,110,0.16)'], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = rg(ctx, cx + 420, cy + 520, 20, 650, [[0, 'rgba(120,140,255,0.08)'], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+};
+const _hp4Virion = hpVirion;
+hpVirion = function (ctx, x, y, s, rot, t, o = {}) {
+    const k = hash(Math.round(x * 0.05) * 7.1 + Math.round(y * 0.05) * 3.3), T = HP4_T, wob = Math.sin(T * 7 + k * 20) * 0.08, r2 = rot + Math.sin(T * 2.3 + k * 9) * 0.18;
+    const tx = -Math.cos(r2) * 22 * s, ty = -Math.sin(r2) * 22 * s;     // a faint trail behind the blunt end
+    ctx.save(); ctx.globalAlpha *= 0.16; _hp4Virion(ctx, x + tx * 1.7, y + ty * 1.7, s * 0.9, r2, t, Object.assign({}, o, { glow: false })); ctx.globalAlpha /= 0.16; ctx.globalAlpha *= 0.3; _hp4Virion(ctx, x + tx * 0.85, y + ty * 0.85, s * 0.95, r2, t, Object.assign({}, o, { glow: false })); ctx.restore();
+    ctx.save(); ctx.translate(x, y); ctx.scale(1 + wob, 1 - wob); ctx.translate(-x, -y); _hp4Virion(ctx, x, y, s, r2, t, o); ctx.restore();
 };

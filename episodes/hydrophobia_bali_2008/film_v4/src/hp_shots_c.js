@@ -16,10 +16,21 @@ shot(30.435, 32.174, (ctx, tl, t) => {
         ctx.save(); ctx.globalAlpha = 0.55; ctx.translate(760, 1200); ctx.scale(1.9, 1.5); ctx.transform(1, 0, -0.35, 1, 0, 0);
         hpVillager(ctx, 0, 0, 520, t, { sil: '#000', male: true, rigFace: false, walk: null }); ctx.restore();
         const P = hpSick(0.85);
-        face(ctx, 560, 1000, 1.05, P, { browIn: 1, browUp: 0.8, wide: 0.6, lookX: -0.6, lookY: -0.3, sweat: 1, jaw: 0.15, pitch: 0.25, roll: -0.12, breath: Math.sin(t * 6) * 0.6, tear: 0.4 }, HL.lamp, t);
+        face(ctx, 560, 1000, 1.05, P, { browIn: 1, browUp: 0.8, wide: 0.6, lookX: -0.6, lookY: -0.3, sweat: 1, jaw: 0.1, frown: 0.8, press: 0.2, pitch: 0.25, roll: -0.12, breath: Math.sin(t * 6) * 0.6, tear: 0.4 }, HL.lamp, t);
         // knees drawn up in front of him (sarong), arms around them
-        ctx.fillStyle = hpPat(ctx, 'batik', 1.6); ctx.beginPath(); ctx.ellipse(560, 1640, 380, 240, 0, Math.PI, 0); ctx.lineTo(940, 1960); ctx.lineTo(180, 1960); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
-        hand(ctx, 420, 1520, 1.0, 1.4, -1, P.skin, HL.lamp, { curl: 0.7, arm: false }); hand(ctx, 700, 1520, 1.0, -1.4, 1, P.skin, HL.lamp, { curl: 0.7, arm: false });
+        // V4: two knees drawn up under the sarong (each a rounded form with shading and folds), forearms in sleeves wrapped
+        // round them, the hands gripping his own arms; everything trembles a little on the breath
+        const kb = Math.sin(t * 6) * 4;
+        for (const [kx, ky, r] of [[430, 1560, 210], [690, 1580, 220]]) {
+            const kp = () => { ctx.beginPath(); ctx.moveTo(kx - r, 1990); ctx.lineTo(kx - r, ky + kb); ctx.bezierCurveTo(kx - r, ky - r * 0.95 + kb, kx + r, ky - r * 0.95 + kb, kx + r, ky + kb); ctx.lineTo(kx + r, 1990); ctx.closePath(); };
+            kp(); ctx.fillStyle = hpPat(ctx, 'batik', 1.6); ctx.fill();
+            ctx.save(); kp(); ctx.clip(); ctx.fillStyle = rg(ctx, kx - r * 0.3, ky - r * 0.5, 20, r * 1.6, [[0, 'rgba(255,190,120,0.16)'], [0.5, 'rgba(0,0,0,0.15)'], [1, 'rgba(0,0,0,0.6)']]); ctx.fillRect(kx - r, ky - r, 2 * r, 2000 - ky + r);
+            ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 7; for (const d of [-0.5, 0.1, 0.6]) { ctx.beginPath(); ctx.moveTo(kx + d * r, ky - r * 0.5); ctx.quadraticCurveTo(kx + d * r * 1.2, ky + 80, kx + d * r * 0.9, 1990); ctx.stroke(); } ctx.restore();
+            kp(); ctx.strokeStyle = 'rgba(20,10,10,0.8)'; ctx.lineWidth = 4; ctx.stroke();
+        }
+        // forearms across the knees (sleeves from the elbows at the frame sides), hands gripping the opposite forearm
+        hand(ctx, 535, 1650 + kb, 0.9, 2.2, -1, P.skin, HL.lamp, { curl: 0.8, armLen: 430, sleeveFrom: 170, sleeveW: 56, flare: 1.12 });
+        hand(ctx, 600, 1665 + kb, 0.9, -2.25, 1, P.skin, HL.lamp, { curl: 0.85, armLen: 430, sleeveFrom: 170, sleeveW: 56, flare: 1.12 });
     });
     hpBulge(ctx, 0.3 * br + 0.9 * pl, 540, 900);
     hpWarp(ctx, t, 0.3 + pl, 0.004, 20, 2);
@@ -50,9 +61,18 @@ shot(33.913, 35.652, (ctx, tl, t) => {
     const c = hpCam([[0, { x: 0, y: 0, z: 1.0 }], [1.739, { x: 0, y: 0, z: 1.12 }]], tl, t, { drift: 4, impact: 0.05 });
     setRoom(ctx, t, c, Object.assign({}, HP_DARK, { lamp: 0.9 })); hpBlurAll(ctx, 6);
     L(ctx, c, 1.0, () => {
-        ctx.save(); ctx.translate(540, 760); ctx.scale(1 - 0.12 * dist, 1 + 0.38 * dist); ctx.rotate(Math.sin(t * 3) * 0.06 * dist); ctx.translate(-540, -760);
-        const P = Object.assign({}, HP.wife, { eyeS: 1.08 + 0.35 * dist });
-        face(ctx, 540, 760, 1.3, P, { browIn: 0.9, browUp: 0.7 + 0.5 * dist, wide: 0.4 + 0.6 * dist, jaw: 0.15 + 0.35 * dist, lookX: 0.1, lookY: 0.1, blink: 0 }, HL.lampR, t);
+        // V4: the distortion is a fever's, not a cartoon's: a slow lean and a slight asymmetric stretch (no rubber
+        // face), the eyes sinking into shadow, the light coming from below, the mouth falling open; the face never
+        // smiles. The ANGSEL snaps it back.
+        ctx.save(); ctx.translate(540, 900); ctx.transform(1 - 0.05 * dist, 0.04 * dist * Math.sin(t * 1.7), -0.1 * dist, 1 + 0.16 * dist, 0, 0); ctx.rotate(Math.sin(t * 1.9) * 0.035 * dist); ctx.translate(-540, -900);
+        const P = Object.assign({}, HP.wife, { eyeS: 1.04 + 0.1 * dist });
+        face(ctx, 540, 760, 1.3, P, { browIn: 0.9, browUp: 0.7 + 0.2 * dist, wide: 0.3 + 0.5 * dist, jaw: 0.1 + 0.45 * dist, frown: 0.6 * dist, smile: 0, press: 0, lookX: 0.1 - 0.15 * dist, lookY: 0.1 + 0.2 * dist, blink: 0, asym: 0.5 * dist }, HL.lampR, t);
+        // the eye sockets fall into shadow and the light comes from beneath (multiply, so the face stays the same face)
+        ctx.save(); ctx.globalCompositeOperation = 'multiply';
+        for (const sd of [-1, 1]) { ctx.fillStyle = rg(ctx, 540 + sd * 92, 750, 30, 105, [[0, `rgba(30,20,60,${0.55 * dist})`], [0.55, `rgba(60,50,100,${0.35 * dist})`], [1, "rgba(255,255,255,0)"]]); ctx.fillRect(540 + sd * 92 - 110, 640, 220, 220); }
+        ctx.fillStyle = lg(ctx, 0, 450, 0, 1000, [[0, `rgba(30,25,70,${0.75 * dist})`], [0.6, `rgba(120,110,170,${0.3 * dist})`], [1, 'rgba(255,255,255,0)']]); ctx.fillRect(200, 380, 680, 640);
+        ctx.restore();
+        
         ctx.restore();
     });
     hpWarp(ctx, t, dist * 1.2, 0.01, 26, 6); hpDouble(ctx, dist, 24, 0, 0.35);
