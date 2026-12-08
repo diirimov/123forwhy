@@ -53,7 +53,8 @@ function hvFig(ctx, ch, p) {
     const lw = 2.6 / Math.max(0.35, p.s * Hh);
     const ink = (o = {}) => Object.assign({ lw, lineCol: sil && p.silLine === false ? sil : undefined, rim: L.rim, rimA: (sil ? 0.4 : 0.55) * (L.k ?? 1), rimDx: (L.x || 0) * 5, rimDy: -2.5, rimW: 7 }, o);
     const far = 0.18;
-    const shadeBox = (x0, y0, x1, y1, k = 0.55) => sil ? null : shadeGrad(ctx, L, x0, y0, x1, y1, k);
+    const whiteK = (tyvek || top === 'labcoat') ? 0.55 : 1;
+    const shadeBox = (x0, y0, x1, y1, k = 0.55) => sil ? null : shadeGrad(ctx, L, x0, y0, x1, y1, k * whiteK);
     // ---------------- skeleton (as mgFig)
     const bob = p.bob || 0, hipRot = p.hipRot || 0, lean = p.lean || 0, spineA = lean + (p.spine || 0);
     const pelvis = [p.hipX || 0, -398 + bob];
@@ -291,15 +292,12 @@ function hvFig(ctx, ch, p) {
             if (!sil && top === 'denim') hvPatFill(ctx, pth, hvTwill(ctx, 'rgba(0,0,0,0)'));
             if (!sil) { ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 3; ctx.beginPath(); const m = V.lerp(el, wrist, 0.4); ctx.moveTo(el[0], el[1]); ctx.quadraticCurveTo(m[0] + 6, m[1] + 6, wrist[0], wrist[1]); ctx.stroke(); }
         }
-        if (sleeveKind !== 'none') {   // the deltoid: a round cap of sleeve over the joint, inked only on the outside
-            // an ellipse along the upper arm (not a ball): it hides the joint wedge and reads as the sleeve's shoulder seam
-            const capC = col(mix(sleeveC, '#000', k)), ua = Math.atan2(el[1] - S[1], el[0] - S[0]), ry = (sleeveKind === 'tyvek' ? 54 : sleeveKind === 'coat' ? 50 : 46) / 2 + 1;
-            const cp = V.add(S, V.mul(V.sub(el, S), 0.12)), rx = MGB.up * 0.3;
-            const capP = () => { ctx.beginPath(); ctx.ellipse(cp[0], cp[1], rx, ry, ua, 0, TAU); };
-            ctx.fillStyle = capC; capP(); ctx.fill();
-            if (!sil) { ctx.save(); capP(); ctx.clip(); ctx.fillStyle = shadeGrad(ctx, L, cp[0] - rx, cp[1] - rx, cp[0] + rx, cp[1] + rx, 0.4); ctx.fillRect(cp[0] - rx, cp[1] - rx, rx * 2, rx * 2); ctx.restore(); }
-            const oside = Math.sign((S[0] - chest[0]) * Math.cos(ua + Math.PI / 2) + (S[1] - chest[1]) * Math.sin(ua + Math.PI / 2)) || 1;
-            ctx.strokeStyle = sil && p.silLine === false ? sil : INK; ctx.lineWidth = lw; ctx.beginPath(); ctx.ellipse(cp[0], cp[1], rx, ry, ua, oside > 0 ? Math.PI * 0.05 : Math.PI * 1.05, oside > 0 ? Math.PI * 0.95 : Math.PI * 1.95); ctx.stroke();
+        {   // hide the inked end-cap of the limb at the shoulder joint: a plain disc of sleeve (or skin), no outline
+            const wA = sleeveKind === 'tyvek' ? 54 : sleeveKind === 'coat' ? 50 : sleeveKind === 'long' ? 46 : 40, r0 = wA / 2 - 2.5;
+            const cp = V.add(S, V.mul(V.sub(el, S), 0.04));
+            if (sleeveKind === 'none') { ctx.fillStyle = skF; } else ctx.fillStyle = col(mix(sleeveC, '#000', k));
+            ctx.beginPath(); ctx.arc(cp[0], cp[1], r0, 0, TAU); ctx.fill();
+            if (sleeveKind !== 'none' && !sil) { ctx.fillStyle = shadeBox(Math.min(S[0], hd[0]) - 40, Math.min(S[1], hd[1]) - 40, Math.max(S[0], hd[0]) + 40, Math.max(S[1], hd[1]) + 40, 0.5); ctx.fill(); }
         }
         const ang = Math.atan2(hd[1] - el[1], hd[0] - el[0]);
         { const m = ctx.getTransform(), fx = V.add(hd, V.mul(V.sub(hd, el), 0.55)); (p._hands || (p._hands = {}))[side] = [m.a * fx[0] + m.c * fx[1] + m.e, m.b * fx[0] + m.d * fx[1] + m.f]; }
@@ -308,7 +306,7 @@ function hvFig(ctx, ch, p) {
         ctx.save(); ctx.translate(hd[0], hd[1]); ctx.rotate(ang + ((hp && hp.rot) || 0));
         if (hp && hp.prop) hvProp(ctx, hp.prop, side, p, ch);
         const gl = ch.gloves || tyvek;
-        drawHand(ctx, gl ? Object.assign({}, ch, { face: Object.assign({}, ch.face, { skin: ch.gloveCol || '#5a8ad0' }) }) : ch, p, hp || H_REL, L, side === 1 ? 1 : -1);
+        drawHand(ctx, gl ? Object.assign({}, ch, { face: Object.assign({}, ch.face, { skin: ch.gloveCol || '#5a8ad0' }) }) : ch, p, (!hp || hp === H_REL) ? HV_HANG : hp, L, side === 1 ? 1 : -1);
         if (hp && hp.propFront) hvProp(ctx, hp.propFront, side, p, ch);
         ctx.restore();
         return { hd, el };

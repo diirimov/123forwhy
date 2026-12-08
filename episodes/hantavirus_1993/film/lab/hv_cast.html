@@ -9,15 +9,15 @@ const MODE = new URLSearchParams(location.search).get('m') || 'leads';
 window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');
  x.setTransform(1,0,0,1,0,0); x.fillStyle=lg(x,0,0,0,H,[[0,'#3a2a3a'],[1,'#1a1214']]);x.fillRect(0,0,W,H);
  const Lt=LT.dusk;
- const row=(list,y,s,style)=>list.forEach((ch,i)=>{const X=110+i*(860/Math.max(1,list.length-1)); const pose=dz(i*7+3,{style:style||'sway',x:X,y,s,light:Lt,k:0.5,emo:'calm'}); hvPerson(x,ch,pose,t);});
+ const row=(list,y,s,style,oo)=>list.forEach((ch,i)=>{const X=110+i*(860/Math.max(1,list.length-1)); const pose=dz(i*7+3,Object.assign({style:style||'line',thumbs:i%2==0,x:X,y,s,light:Lt,k:0.5,emo:'calm'},oo||{})); hvPerson(x,ch,pose,t);});
  if(MODE==='leads'){
   row([HVC.runner,HVC.runnerDance,HVC.fiancee,HVC.elder],820,0.92);
   row([HVC.doctor,HVC.nurse,HVC.erdoc,HVC.scientist],1440,0.8);
   row(HV_CDC,1900,0.62);
  } else if(MODE==='crowd'){
-  row([1,2,3,4,5,6].map(s=>hvTown(s)),700,0.8,'clap');
-  row([7,8,9,10,11,12].map(s=>hvTown(s)),1300,0.8,'clap');
-  row([13,14,15,16,17,18].map(s=>hvTown(s)),1900,0.8,'clap');
+  row([1,2,3,4,5,6].map(s=>hvTown(s)),700,0.8,'line');
+  row([7,8,9,10,11,12].map(s=>hvTown(s)),1300,0.8,'line');
+  row([13,14,15,16,17,18].map(s=>hvTown(s)),1900,0.8,'line');
  } else if(MODE==='faces'){
   const E=['calm','worry','fear','terror','exhaustion','grief'];
   const cs=[HVC.runner,HVC.fiancee,HVC.elder,HVC.doctor];

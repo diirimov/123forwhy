@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/rig.js"></script><script src="../src/props.js"></script><script src="../src/fx.js"></script><script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script>
+<script src="../src/mg_lib.js"></script><script src="../src/mg_body.js"></script><script src="../src/mg_dance.js"></script>
+<script src="../src/hv_body.js"></script><script src="../src/hv_cast.js"></script><script src="../src/hv_world.js"></script>
+<script src="../src/hv_interiors.js" onerror="0"></script><script src="../src/hv_anat.js" onerror="0"></script>
+<script>
+window.ready=(async()=>{for(const [n,u] of [['Inter','../assets/fonts/Inter-VF.ttf'],['Cinzel','../assets/fonts/Cinzel-VF.ttf']]){const f=new FontFace(n,`url(${u})`,{weight:'100 900'});await f.load();document.fonts.add(f);} initPost();})();
+const MODE = new URLSearchParams(location.search).get('m') || 'lake';
+const C0={x:0,y:0,z:1,r:0};
+const LAB={
+ lake:(x,t)=>{ L(x,C0,0.2,()=>hvSky(x,t,{tod:'dawn',hy:980,sunR:60,sunX:700,sunY:930,clouds:5})); L(x,C0,0.35,()=>hvMesas(x,980,3,{pal:{body:'#8a3a3a',shadow:'#3a1830',lit:'#ff9a6a',haze:'#ffb080',hazeA0:0.2,hazeA1:0.6},h:180})); L(x,C0,1,()=>hvCracked(x,980,{})); },
+ road:(x,t)=>{ L(x,C0,0.2,()=>hvSky(x,t,{tod:'dawn',hy:900,sunR:50,sunX:200,sunY:860,clouds:4})); L(x,C0,0.35,()=>hvMesas(x,900,7,{pal:{body:'#9a4a32',shadow:'#4a1e28',lit:'#ffa070',haze:'#ffb080'},h:240}));
+   L(x,C0,1,()=>{hvDesert(x,900,{road:{x:-60,slant:0.3,spread:1.2},n:50}); hvPowerLine(x,900,600,1300,8); hvHogan(x,250,1080,0.55,t,{blanket:true}); hvHouse(x,820,1010,0.4,t,{}); hvPinon(x,980,1250,0.9,3,t); hvPickup(x,640,1180,0.5,t,{}); }); },
+ fair:(x,t)=>{ hvFairWorld(x,t,C0,{crowd:[{y:1320,s:0.42,n:9,seed:40},{y:1500,s:0.55,n:7,seed:60},{y:1720,s:0.72,n:5,seed:80}]}); },
+ bed:(x,t)=>{hvBedroomWorld(x,t,C0,{}); L(x,C0,1,()=>{hvBedFrame(x,400,1500,760,{}); hvBlanket(x,[[60,1290],[700,1260],[780,1330],[700,1420],[60,1420]]);});},
+ cab:(x,t)=>hvCabWorld(x,t,C0,{}),
+ er:(x,t)=>hvCorridorWorld(x,t,C0,{scroll:t*0.5,doors:0.4}),
+ icu:(x,t)=>hvICUWorld(x,t,C0,{mon:{spo2:78,alarm:1}}),
+ office:(x,t)=>{hvOfficeWorld(x,t,C0,{}); L(x,C0,1,()=>{hvLightbox(x,540,950,0.95,t,{films:[0.3,0.9]}); hvFourCornersMap(x,540,1600,0.6,t,{pins:[[-60,40,7],[30,-20,7.2],[90,80,7.4]]});});},
+ lab:(x,t)=>{hvLabWorld(x,t,C0,{lit:k=>k%3==0?1:0}); L(x,C0,1,()=>hvMicroscope(x,800,1280,1));},
+ shed:(x,t)=>{hvShedWorld(x,t,C0,{}); L(x,C0,1,()=>{hvBeams(x,t); hvDust(x,t,200,{k:0.6}); hvMouse(x,500,1500,1.2,t,{look:0.6});});},
+ chest:(x,t)=>{x.fillStyle='#14060c';x.fillRect(0,0,W,H); hvChest(x,540,1000,1.05,t,{breath:0.5,fluid:0.4,leak:0.6});},
+ alv:(x,t)=>{x.fillStyle='#5a1424';x.fillRect(0,0,W,H); hvAlveoli(x,540,1000,1.0,t,{leak:0.8,fill:0.3});},
+ sac:(x,t)=>hvAirSac(x,540,850,420,t,{fill:0.45,leak:0.7,labels:1}),
+ airway:(x,t)=>{hvAirway(x,t,{}); hvDust(x,t,60,{k:1,size:3});},
+ virus:(x,t)=>{x.fillStyle='#1a1408';x.fillRect(0,0,W,H); for(let i=0;i<7;i++) hvVirion(x,150+hash(i)*800,300+hash(i+5)*1300,60+hash(i+9)*120,t,i,{inner:i==0});},
+ us:(x,t)=>{x.fillStyle='#0a0c18';x.fillRect(0,0,W,H); hvUSMap(x,560,900,0.9,t,{k:0.7});},
+ night:(x,t)=>{ L(x,C0,0.2,()=>hvSky(x,t,{tod:'night',hy:1000,sunR:40,sunX:800,sunY:300,stars:1,clouds:3})); L(x,C0,0.35,()=>hvMesas(x,1000,5,{pal:{body:'#1a1a34',shadow:'#0a0a1a',lit:'#4a5a8a'},h:200})); L(x,C0,1,()=>{hvDesert(x,1000,{night:true,road:{paved:true,x:0,slant:0,spread:1.6,phase:t*20}}); hvPinon(x,150,1500,1.1,4,t,{night:true});}); },
+};
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d'); x.setTransform(1,0,0,1,0,0); x.fillStyle='#000';x.fillRect(0,0,W,H);
+ const f=LAB[MODE]; if(f) f(x,t); x.setTransform(1,0,0,1,0,0); post(x,t,{grade:'rgba(60,40,120,0.12)',grain:0.06,vig:0.8}); };
+</script></body></html>

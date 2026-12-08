@@ -88,3 +88,30 @@ const HV_BAND = { gtr: hvTown(901, { male: true, age: 0.35, over: { hat: 'cowboy
     fid: hvTown(902, { male: false, age: 0.3, over: { top: 'western', topCol: '#7a1e2a', hat: null, hair: 'long' } }),
     drm: hvTown(903, { male: true, age: 0.25, over: { hat: 'cap', hatCol: '#2a4a7a', top: 'tee', topCol: '#1a1a1a' } }),
     bass: hvTown(904, { male: true, age: 0.5, over: { hat: 'cowboy', hatCol: '#e8dcc0', top: 'flannel' } }) };
+
+// ---------------------------------------------------------------- 1993 line dance (elbows down, thumbs-in-belt / claps on 2 & 4)
+// step-touch side to side on the beat, heel tap on the "and", a clap on the clap track with the hands meeting at the sternum
+STY.line = (t, P, k, o) => {
+    const C = beatGrid(BEAT, o.off ?? 0);
+    const st = stepper(t, C, { width: 50, lift: 18 * k, us: 0.32, pat: (m, s) => ((Math.floor(m / 2) % 2) ? 1 : -1) * 30 * (o.travel ?? 1) });
+    const p = bodyFrom(st, k, { shift: 22, depth: 18, riseAmt: 9, hipRot: 0.12, chestRot: 0.08, counter: 0.6 });
+    const cl = Math.max(accentList(EVT('clap'), t, { antic: 0.14, decay: 0.13, dip: 0.6 }), 0);
+    const open = 1 - clamp(cl), sw = st.W;
+    if (o.thumbs) {   // thumbs hooked in the belt, the elbows swing with the hips
+        p.armL = A(-78 - 8 * sw, 168, -1, 1); p.armR = A(78 - 8 * sw, 168, 1, -1); p.handL = Object.assign({ rot: 0.6 }, HV_HANG); p.handR = Object.assign({ rot: -0.6 }, HV_HANG);
+    } else {
+        p.armL = A(-14 - 62 * open, 30 + 70 * open, -1, 1); p.armR = A(14 + 62 * open, 30 + 70 * open, 1, -1);
+        p.handL = { curl: [0.15, 0.1, 0.15, 0.2, 0.2], spread: 0.02, rot: -1.25 + 0.3 * open }; p.handR = { curl: [0.15, 0.1, 0.15, 0.2, 0.2], spread: 0.02, rot: 1.25 - 0.3 * open };
+    }
+    p.head = -sw * 0.07 + Math.sin(t * 1.7 + P.seed) * 0.04; p.pitch += cl * 0.04 - 0.02;
+    p.handDrag = 0.5; p.headLoose = 0.9;
+    return p;
+};
+// two-step partner turn: the lead raises one hand, the follower spins under it on beats 3-4 of every other bar
+STY.twirl = (t, P, k, o) => {
+    const p = STY.line(t, P, k * 0.8, o);
+    const bar = Math.floor((t + 1e-4) / BAR), bu = (t - bar * BAR) / BAR;
+    if ((bar + (o.turnPar ?? 0)) % 2 === 1 && bu > 0.45) { const a = easeInOut(clamp((bu - 0.45) / 0.5), 2) * TAU; p.sx = Math.cos(a); p.yaw = Math.sin(a) * 0.8; p.flare = Math.sin(a / 2) * 0.4;
+        p.armR = A(40, -250, 1, 1); p.handR = { curl: [0.4, 0.5, 0.55, 0.6, 0.5], spread: 0, rot: 0 }; }
+    return p;
+};
