@@ -101,8 +101,8 @@ ttHair = function (ctx, P, e, Lt, t, fx) {
                     [sd * 206 + sw, 360], [sd * 210 + sw * 0.6, 240], [sd * 196 + o, 100], [sd * 180 + o, -40], [sd * 166 + o, -160], [sd * 120 + o, -236]];
                 hvCurtain(ctx, P, pts, lx, key, sd, t); }
         }
-        if (P.hair === 'pony') {   // hair combed back tight, a folded bandana headband across the forehead, knotted behind
-            const bc = P.band || '#b0242a', by = -158;
+        if (P.hair === 'pony' && P.band) {   // hair combed back tight, a folded bandana headband across the forehead, knotted behind
+            const bc = P.band, by = -158;
             ctx.save(); ctx.fillStyle = lg(ctx, 0, by - 26, 0, by + 26, [[0, tint(bc, 0.12)], [0.5, bc], [1, shade(bc, 0.45)]]);
             ctx.beginPath(); ctx.moveTo(-158 + fx(-10), by + 6); ctx.quadraticCurveTo(fx(6), by - 46, 158 + fx(-10), by + 6); ctx.lineTo(160 + fx(-10), by + 46); ctx.quadraticCurveTo(fx(6), by - 6, -160 + fx(-10), by + 46); ctx.closePath(); ctx.fill();
             ctx.save(); ctx.clip(); ctx.strokeStyle = col(shade(bc, 0.5), 0.45); ctx.lineWidth = 2; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-160, by + 8 + k * 9); ctx.quadraticCurveTo(fx(6), by - 40 + k * 10, 160, by + 8 + k * 9); ctx.stroke(); }

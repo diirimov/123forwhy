@@ -40,5 +40,11 @@ const TESTS = [
   (ctx, t) => { hvLungsM(ctx, t, { x: 0, y: 0, z: 1, r: 0 }, { flood: 0.55, hr: 130 }); },
   // 6: alveoli leaking
   (ctx, t) => { hvAlveoliM(ctx, t, { x: 0, y: 0, z: 1, r: 0 }, { leak: 0.8, fill: 0.45, virus: 1 }); },
+  // 7: new land, dawn
+  (ctx, t) => { hvLand(ctx, t, { x: 0, y: 0, z: 1, r: 0 }, { tod: 'dawn', hz: 1000, disc: true, sunX: 820, sunY: 970 }); },
+  // 8: new land, day
+  (ctx, t) => { hvLand(ctx, t, { x: 0, y: 0, z: 1, r: 0 }, { tod: 'day', hz: 900, sunX: 300, sunY: 300, seed: 4 }); },
+  // 9: new land, dusk
+  (ctx, t) => { hvLand(ctx, t, { x: 0, y: 0, z: 1, r: 0 }, { tod: 'dusk', hz: 1100, disc: true, sunX: 300, sunY: 1060, seed: 8 }); },
 ];
 window.renderFrame = function (t) { const i = Math.floor(t), lt = 2 + (t - i) * 10; octx.setTransform(1,0,0,1,0,0); octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H); octx.save(); TESTS[i](octx, lt); octx.restore(); post(octx, lt, { grade: 'rgba(60,50,90,0.18)', grain: 0.075, vig: 0.85 }); };

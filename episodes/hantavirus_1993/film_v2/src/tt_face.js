@@ -316,7 +316,8 @@ function ttHair(ctx, P, e, Lt, t, fx) {
             ctx.globalAlpha = 1; ctx.strokeStyle = col(key, 0.12); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0 + fx(-6), y0 + 10); ctx.quadraticCurveTo(x0 + fx(-2) + 2, (y0 + y1) / 2, x1 + sw + fx(4) - 2, y1 - 6); ctx.stroke(); } }
 }
 function ttBrow(ctx, P, e, sd, fx, w) {
-    const up = e.browUp * 10 + e.browIn * 4 + e.browKick * 9, inn = e.browIn * 18 - e.browDown * 10, out = e.browDown * 4 - e.browUp * 2;
+    const fb = e.fearBrow || 0;   // HV local: the oblique brows of fear and air hunger (inner ends lifted hard, outer ends dropped)
+    const up = e.browUp * 10 + e.browIn * 4 + e.browKick * 9 + fb * 4, inn = e.browIn * 18 - e.browDown * 10 + fb * 26, out = e.browDown * 4 - e.browUp * 2 + fb * 12;
     const xi = sd * (26 - e.browIn * 4) + fx(40), xo = sd * 108 * w + fx(34), xm = sd * 70 * w + fx(38);
     const yi = -38 - inn - up + e.squint * 4, ym = -52 - up + e.browIn * 2 + e.squint * 5, yo = -36 - up + out + e.squint * 4;
     const bw = P.browW || 1, bc = P.hairCol ? ttHex(mix(P.hairCol, '#0c0806', P.female ? 0.25 : 0.4)) : '#140c0a';
@@ -404,10 +405,11 @@ function ttMouth(ctx, P, e, fx, Lt, t, j, sm) {
     const ret = clamp(Math.max(cl * 0.8, rs * 0.95, e.teethOnly));            // lip retraction
     const trem = (e.strain * 0.9 + e.spasm * 1.2) * 1.6;                        // lip tremble (px)
     const tw = k => trem ? Math.sin(t * 37 + k * 1.9) * trem + Math.sin(t * 59 + k) * trem * 0.5 : 0;
-    const cw = (46 + 22 * sm + 6 * j - 6 * e.press + 40 * rs + 6 * cl) * (P.child ? 0.92 : 1);
-    const cy = 124 - 14 * sm - 24 * rs + 6 * j * (1 - sm) + 6 * e.frown;
+    const fm = e.fearMouth || 0;   // HV local: the air-hunger grimace: corners stretched sideways and down, lower lip dragged down
+    const cw = (46 + 22 * sm + 6 * j - 6 * e.press + 40 * rs + 6 * cl + 20 * fm) * (P.child ? 0.92 : 1);
+    const cy = 124 - 14 * sm - 24 * rs + 6 * j * (1 - sm) + 6 * e.frown + 12 * fm;
     const yb = 122 - 4 * sm - 5 * rs;                                           // bite line (teeth meet)
-    const upI = 119 - 7 * sm - 6 * j - 4 * e.teethOnly - 14 * ret + tw(1), loI = 125 + 62 * j + 3 * sm + 3 * e.teethOnly + 13 * ret + tw(2);
+    const upI = 119 - 7 * sm - 6 * j - 4 * e.teethOnly - 14 * ret + tw(1), loI = 125 + 62 * j + 3 * sm + 3 * e.teethOnly + 13 * ret + tw(2) + 10 * fm;
     const upO = Math.min(104 - 3 * sm - 4 * rs, upI - 15 * lt * (1 - 0.45 * ret)) + tw(3) * 0.5, loO = loI + (19 - 7 * j) * lt * (1 - 0.45 * ret);
     const dr_ = clamp(((P.age || 0) - 0.4) / 0.6) * 9 * (1 - sm) * (1 - rs);
     // involuntary grin: asymmetric. One corner is dragged wider and higher than the other (the cramp is never even),

@@ -60,17 +60,22 @@ function hvLungsM(ctx, t, cam, o = {}) {
             ctx.lineCap = 'round';
             for (const [x0, y0, x1, y1, w, dd] of segs) { ctx.strokeStyle = `rgba(255,236,244,${0.2 + 0.1 * dd})`; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
             ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [x0, y0, x1, y1, w, dd] of segs) { ctx.strokeStyle = `rgba(180,210,255,${0.12 + 0.04 * (6 - dd)})`; ctx.lineWidth = Math.max(1.5, w * 0.35); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); } ctx.restore();
-            // fluid filling from the bottom: a translucent blue-green body with a moving meniscus, bubbles, caustics
+            // oedema: plasma leaking from the capillaries fills the air sacs from the lowest lobes up. Not water from
+            // outside: a dense, pale rose-amber fluid that turns the spongy tissue solid (an X-ray "white-out"); the
+            // sacs below the line read as filled discs, the line itself is soft and irregular (sacs fill one by one)
             if (flood > 0.005) {
-                const lvl = lerp(bot + 20, top + 40, flood) + Math.sin(t * 3 + sd) * 6;
-                ctx.beginPath(); ctx.moveTo(cx - 800, 2400); ctx.lineTo(cx - 800, lvl); for (let x = -800; x <= 800; x += 20) ctx.lineTo(cx + x, lvl + Math.sin(x * 0.03 + t * 4 * sd) * 7 + Math.sin(x * 0.011 - t * 2.3) * 5); ctx.lineTo(cx + 800, 2400); ctx.closePath();
-                ctx.fillStyle = lg(ctx, 0, lvl, 0, bot, [[0, 'rgba(90,200,230,0.62)'], [1, 'rgba(20,70,140,0.82)']]); ctx.fill();
-                ctx.save(); ctx.clip(); ctx.globalCompositeOperation = 'lighter';
-                for (let k = 0; k < 26; k++) { const ph = (t * (0.3 + hash(k) * 0.4) + hash(k + 3)) % 1, bx = cx + sd * (60 + hash(k * 7) * (W_ - 60)), by = lerp(bot, lvl, ph), bs = 4 + hash(k * 5) * 12;
-                    ctx.strokeStyle = `rgba(220,250,255,${0.65 * (1 - ph * 0.5)})`; ctx.lineWidth = 2; ellipse(ctx, bx + Math.sin(ph * 12 + k) * 6, by, bs, bs); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ellipse(ctx, bx + Math.sin(ph * 12 + k) * 6 - bs * 0.35, by - bs * 0.35, bs * 0.25, bs * 0.25); ctx.fill(); }
-                for (let k = 0; k < 14; k++) { const yy = lvl + 30 + k * 60, xx = cx + sd * 200 + Math.sin(t * 1.4 + k) * 60; ctx.strokeStyle = 'rgba(160,240,255,0.12)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xx - 120, yy); ctx.quadraticCurveTo(xx, yy + Math.sin(t * 2 + k) * 14, xx + 120, yy); ctx.stroke(); }
+                const lvl = lerp(bot + 20, top + 40, flood), edge = x => lvl + Math.sin(x * 0.021 + sd * 2) * 22 + Math.sin(x * 0.057 + t * 0.8) * 9;
+                ctx.beginPath(); ctx.moveTo(cx - 800, 2400); for (let x = -800; x <= 800; x += 16) ctx.lineTo(cx + x, edge(x)); ctx.lineTo(cx + 800, 2400); ctx.closePath();
+                ctx.fillStyle = lg(ctx, 0, lvl - 30, 0, bot, [[0, 'rgba(255,240,225,0.55)'], [0.1, 'rgba(250,226,206,0.82)'], [1, 'rgba(214,170,160,0.92)']]); ctx.fill();
+                ctx.save(); ctx.clip();
+                const rr = rngFrom(sd + 41); for (let k = 0; k < 420; k++) { const px = cx + sd * (40 + rr() * W_), py = top + rr() * (bot - top), s2 = 4 + rr() * 9; if (py < lvl) continue;
+                    ctx.strokeStyle = `rgba(190,${110 + rr() * 30},${120 + rr() * 30},${0.25 + rr() * 0.2})`; ctx.lineWidth = 1.6; ellipse(ctx, px, py, s2, s2 * 0.85); ctx.stroke(); }
                 ctx.restore();
-                ctx.strokeStyle = 'rgba(200,250,255,0.85)'; ctx.lineWidth = 3; ctx.beginPath(); for (let x = -800; x <= 800; x += 20) { const yy = lvl + Math.sin(x * 0.03 + t * 4 * sd) * 7 + Math.sin(x * 0.011 - t * 2.3) * 5; x === -800 ? ctx.moveTo(cx + x, yy) : ctx.lineTo(cx + x, yy); } ctx.stroke();
+                // the front: individual sacs just above the line, half-filled (a small meniscus in each)
+                for (let k = 0; k < 40; k++) { const x = (hash(k * 3 + sd) - 0.5) * 2 * W_ * 0.9, X = cx + sd * Math.abs(x) * 0.95 + sd * 40, y = edge(X - cx) - 6 - hash(k * 7) * 26, r2 = 8 + hash(k) * 8, f2 = clamp(0.3 + 0.6 * hash(k * 11) + 0.2 * Math.sin(t * 2 + k));
+                    ctx.save(); ellipse(ctx, X, y, r2, r2); ctx.clip(); ctx.fillStyle = 'rgba(252,232,212,0.9)'; ctx.fillRect(X - r2, y + r2 - 2 * r2 * f2, 2 * r2, 2 * r2 * f2); ctx.restore();
+                    ctx.strokeStyle = 'rgba(255,220,225,0.55)'; ctx.lineWidth = 1.5; ellipse(ctx, X, y, r2, r2); ctx.stroke(); }
+                ctx.strokeStyle = 'rgba(255,250,240,0.9)'; ctx.lineWidth = 3; ctx.beginPath(); for (let x = -800; x <= 800; x += 16) { x === -800 ? ctx.moveTo(cx + x, edge(x)) : ctx.lineTo(cx + x, edge(x)); } ctx.stroke();
             }
             ctx.restore();
             hvLungPath(ctx, cx, sd, top, bot, W_, sd < 0); ctx.strokeStyle = 'rgba(255,200,215,0.55)'; ctx.lineWidth = 3; ctx.stroke();
