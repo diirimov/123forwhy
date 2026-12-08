@@ -1,0 +1,292 @@
+{
+ "title": "FORGOTTEN GODS V3 -- hook prototype",
+ "bpm": 126.0,
+ "swing_16ths": 0.57,
+ "key": "A (jaw harp harmonic series)",
+ "duration_seconds": 15.988,
+ "bar_seconds": 1.90476,
+ "loudness_lufs": -9.93,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "time": 0.0,
+   "bar": 1,
+   "step": 0,
+   "text": "GOD HIT at 0.000: bronze gong-chime + sub; the jaw harp speaks (hook A)"
+  },
+  {
+   "time": 0.9524,
+   "bar": 1,
+   "step": 8,
+   "text": "heavy kick on 3 (heavy/light alternation: 1 & 3 heavy, 2 & 4 light)"
+  },
+  {
+   "time": 1.9048,
+   "bar": 2,
+   "step": 0,
+   "text": "the jaw 'talks' high (12-11-10 harmonics): face change; hand drums enter"
+  },
+  {
+   "time": 3.3333,
+   "bar": 2,
+   "step": 12,
+   "text": "finger-snap on 4"
+  },
+  {
+   "time": 3.8095,
+   "bar": 3,
+   "step": 0,
+   "text": "seed rattles start (swung 16ths)"
+  },
+  {
+   "time": 4.7619,
+   "bar": 3,
+   "step": 8,
+   "text": "temple blocks answer: 'tok-tok'"
+  },
+  {
+   "time": 7.1429,
+   "bar": 4,
+   "step": 12,
+   "text": "FREEZE: the band stops dead; the jaw harp alone goes 'bo-OING' (sudden expression / zoom)"
+  },
+  {
+   "time": 7.619,
+   "bar": 5,
+   "step": 0,
+   "text": "DROP-IN: bronze + sub; the kick turns BROKEN-TRIBAL (1, 2a, 3&, 4), bass doubles, jaw jumps higher"
+  },
+  {
+   "time": 10.9524,
+   "bar": 6,
+   "step": 12,
+   "text": "temple-block run 'ta-ka-ta-ka' answers the jaw (melodic response: comic/uncanny move)"
+  },
+  {
+   "time": 11.4286,
+   "bar": 7,
+   "step": 0,
+   "text": "STOP-TIME: the whole band hits only together with the jaw (1, 1a, 2&) -- synchronized poses"
+  },
+  {
+   "time": 12.381,
+   "bar": 7,
+   "step": 8,
+   "text": "groove snaps back on beat 3"
+  },
+  {
+   "time": 14.2857,
+   "bar": 8,
+   "step": 8,
+   "text": "TRIPLET tom fill (against the straight beat) -> lands on the next downbeat"
+  },
+  {
+   "time": 15.2381,
+   "bar": 9,
+   "step": 0,
+   "text": "FINAL HIT: bronze + kick + sub, the jaw 'boing' falls from harmonic 16 to 8"
+  }
+ ],
+ "events": {
+  "god_hit": [
+   0.0,
+   7.619,
+   11.4286,
+   15.2381
+  ],
+  "jaw": [
+   0.0,
+   0.3738,
+   0.7143,
+   1.1905,
+   1.3262,
+   1.4286,
+   1.9048,
+   2.1429,
+   2.2786,
+   2.619,
+   3.0952,
+   3.231,
+   3.3333,
+   3.5714,
+   3.8095,
+   4.1833,
+   4.5238,
+   5.0,
+   5.1357,
+   5.2381,
+   5.7143,
+   5.9524,
+   6.0881,
+   6.4286,
+   6.9048,
+   7.0405,
+   7.619,
+   7.9929,
+   8.3333,
+   8.8095,
+   8.9452,
+   9.0476,
+   9.5238,
+   9.7619,
+   9.8976,
+   10.2381,
+   10.7143,
+   10.85,
+   10.9524,
+   11.1905,
+   11.4286,
+   11.8024,
+   12.1429,
+   12.619,
+   12.7548,
+   12.8571,
+   13.3333,
+   13.5714,
+   13.7071,
+   14.0476
+  ],
+  "kick_heavy": [
+   0.0,
+   0.9524,
+   1.9048,
+   2.8571,
+   3.8095,
+   4.7619,
+   5.7143,
+   6.6667,
+   7.619,
+   8.8095,
+   9.5238,
+   10.7143,
+   11.4286,
+   11.7857,
+   12.1429,
+   12.381,
+   13.3333,
+   15.2381
+  ],
+  "kick_light": [
+   0.4762,
+   1.4286,
+   2.381,
+   3.3333,
+   4.2857,
+   5.2381,
+   6.1905,
+   8.469,
+   9.0476,
+   10.3738,
+   10.9524,
+   12.8571,
+   13.8095
+  ],
+  "clack": [
+   0.7143,
+   1.6667,
+   2.619,
+   3.5714,
+   4.5238,
+   5.4762,
+   6.4286,
+   9.2857,
+   13.0952,
+   14.0476
+  ],
+  "bass": [
+   0.2381,
+   0.6119,
+   1.0881,
+   1.6667,
+   2.1429,
+   2.5167,
+   2.9929,
+   3.5714,
+   4.0476,
+   4.4214,
+   4.8976,
+   5.4762,
+   5.9524,
+   6.3262,
+   6.8024,
+   7.8571,
+   7.9929,
+   8.3333,
+   8.7071,
+   8.9452,
+   9.2857,
+   9.7619,
+   9.8976,
+   10.2381,
+   10.6119,
+   10.85,
+   11.4286,
+   11.8024,
+   12.1429,
+   12.5167,
+   13.0952,
+   13.5714,
+   13.9452
+  ],
+  "snap": [
+   3.3333,
+   8.0952,
+   9.0476,
+   10.0,
+   10.9524
+  ],
+  "tom": [
+   2.2786,
+   2.619,
+   2.7548,
+   3.469,
+   4.1833,
+   4.6595,
+   5.0,
+   5.1357,
+   5.6119,
+   6.0881,
+   6.4286,
+   6.5643,
+   7.7548,
+   7.9929,
+   8.231,
+   8.5714,
+   8.9452,
+   9.1833,
+   9.4214,
+   9.6595,
+   9.8976,
+   10.4762,
+   10.85,
+   12.619,
+   12.7548,
+   13.231
+  ],
+  "block": [
+   4.7619,
+   4.8976,
+   10.9524,
+   11.0881,
+   11.1905,
+   11.3262,
+   14.4214,
+   14.6595
+  ],
+  "boing": [
+   7.1429,
+   7.381
+  ],
+  "freeze": [
+   7.1429
+  ],
+  "stop_hit": [
+   11.4286,
+   11.8024,
+   12.1429
+  ],
+  "triplet_fill": [
+   14.2857
+  ]
+ }
+}

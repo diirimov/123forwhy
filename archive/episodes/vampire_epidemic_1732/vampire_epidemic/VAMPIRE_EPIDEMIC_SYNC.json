@@ -1,0 +1,1510 @@
+{
+ "title": "THE VAMPIRE EPIDEMIC - 1732",
+ "file": "VAMPIRE_EPIDEMIC_FINAL.wav",
+ "bpm": 134.0,
+ "key": "D minor (Hungarian/Balkan raised 4th G#)",
+ "meter": "4/4 with 3+3+2 accents",
+ "duration_s": 65.328,
+ "bar_s": 1.79104,
+ "beat_s": 0.44776,
+ "swing_16th": 0.055,
+ "loudness_lufs": -10.98,
+ "true_peak_dbtp": -1.15,
+ "sections": [
+  {
+   "bar": 0,
+   "t": 0.0,
+   "name": "hook",
+   "desc": "Immediate hook: coffin-lid slam + heartbeat kick + the Bite motif on lute and dulcimer"
+  },
+  {
+   "bar": 1,
+   "t": 1.791,
+   "name": "groove",
+   "desc": "Infectious groove: heartbeat kick, claps, bouncing bass, off-beat lute chops; melody sparse to leave room for the narration"
+  },
+  {
+   "bar": 7,
+   "t": 12.537,
+   "name": "dark_verse",
+   "desc": "Darker variation: the hook inverted and lowered on rhythmic violins; darbuka + frame drum + shovel strikes join the percussion"
+  },
+  {
+   "bar": 14,
+   "t": 25.075,
+   "name": "build",
+   "desc": "Gothic organ enters with the hook; dramatic strings; galloping bass; four-on-the-floor heartbeat"
+  },
+  {
+   "bar": 21,
+   "t": 37.612,
+   "name": "turn",
+   "desc": "Stop-time turn: organ holds the dominant, bats circle, a coffin creaks open"
+  },
+  {
+   "bar": 22,
+   "t": 39.403,
+   "name": "variation",
+   "desc": "The Gravediggers' Dance: a new 2-beat tune answered by shovel strikes and bat wings, dulcimer cascades in 3+3+3+3+2+2, harmony slips to G minor / D major / E-flat"
+  },
+  {
+   "bar": 28,
+   "t": 50.149,
+   "name": "turn",
+   "desc": "Dominant turn: 3+3+2 hits, heartbeat speeds up, coffin creak + riser into the finale"
+  },
+  {
+   "bar": 29,
+   "t": 51.94,
+   "name": "finale",
+   "desc": "Most powerful version of the hook: organ + violins in octaves + dulcimer + lute, cascades on top, church bells toll, full drums"
+  },
+  {
+   "bar": 35,
+   "t": 62.687,
+   "name": "last_call",
+   "desc": "Everything drops away: heartbeat + the hook call alone, exactly like the opening"
+  },
+  {
+   "bar": 36,
+   "t": 64.478,
+   "name": "end",
+   "desc": "Final coffin-lid slam on D: organ, bell, impact; rings out"
+  }
+ ],
+ "hook_call_notes": [
+  {
+   "t": 0.0,
+   "dur": 0.336,
+   "note": 69
+  },
+  {
+   "t": 0.342,
+   "dur": 0.336,
+   "note": 74
+  },
+  {
+   "t": 0.672,
+   "dur": 0.224,
+   "note": 77
+  },
+  {
+   "t": 0.896,
+   "dur": 0.112,
+   "note": 80
+  },
+  {
+   "t": 1.014,
+   "dur": 0.336,
+   "note": 81
+  },
+  {
+   "t": 1.343,
+   "dur": 0.112,
+   "note": 80
+  },
+  {
+   "t": 1.461,
+   "dur": 0.112,
+   "note": 77
+  },
+  {
+   "t": 1.567,
+   "dur": 0.224,
+   "note": 76
+  }
+ ],
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "impact",
+   "desc": "dramatic impact + coffin-lid slam",
+   "strength": 0.85
+  },
+  {
+   "t": 0.0,
+   "kind": "wind",
+   "desc": "night wind swell",
+   "strength": 0.15
+  },
+  {
+   "t": 0.0,
+   "kind": "motif",
+   "desc": "THE BITE (hook call) A-D-F-G#-A",
+   "strength": 1.0
+  },
+  {
+   "t": 1.791,
+   "kind": "motif",
+   "desc": "hook answer D-C#-D-E-A",
+   "strength": 0.6
+  },
+  {
+   "t": 6.493,
+   "kind": "creak",
+   "desc": "coffin lid creaks open (glides to the downbeat)",
+   "strength": 0.33
+  },
+  {
+   "t": 6.716,
+   "kind": "bats",
+   "desc": "bat wings flutter L->R (4 16ths)",
+   "strength": 0.35
+  },
+  {
+   "t": 7.164,
+   "kind": "motif",
+   "desc": "hook call returns on the dulcimer",
+   "strength": 0.7
+  },
+  {
+   "t": 8.732,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.38
+  },
+  {
+   "t": 10.746,
+   "kind": "bell",
+   "desc": "distant church bell (D)",
+   "strength": 0.33
+  },
+  {
+   "t": 11.194,
+   "kind": "riser",
+   "desc": "supernatural riser (1.34 s) into the next downbeat",
+   "strength": 0.33
+  },
+  {
+   "t": 11.418,
+   "kind": "creak",
+   "desc": "coffin lid creaks open (glides to the downbeat)",
+   "strength": 0.36
+  },
+  {
+   "t": 11.642,
+   "kind": "bats",
+   "desc": "bat wings flutter R->L (8 16ths)",
+   "strength": 0.3
+  },
+  {
+   "t": 12.313,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.38
+  },
+  {
+   "t": 12.537,
+   "kind": "impact",
+   "desc": "dramatic impact",
+   "strength": 0.55
+  },
+  {
+   "t": 12.537,
+   "kind": "motif",
+   "desc": "dark verse: hook inverted on low violins",
+   "strength": 0.8
+  },
+  {
+   "t": 14.102,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.41
+  },
+  {
+   "t": 15.672,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.41
+  },
+  {
+   "t": 17.691,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.41
+  },
+  {
+   "t": 19.253,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.41
+  },
+  {
+   "t": 19.254,
+   "kind": "bats",
+   "desc": "bat wings flutter R->L (4 16ths)",
+   "strength": 0.38
+  },
+  {
+   "t": 21.268,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.41
+  },
+  {
+   "t": 22.836,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.41
+  },
+  {
+   "t": 24.179,
+   "kind": "riser",
+   "desc": "supernatural riser (0.90 s) into the next downbeat",
+   "strength": 0.48
+  },
+  {
+   "t": 24.179,
+   "kind": "creak",
+   "desc": "coffin lid creaks open (glides to the downbeat)",
+   "strength": 0.45
+  },
+  {
+   "t": 24.179,
+   "kind": "bats",
+   "desc": "bat wings flutter L->R (8 16ths)",
+   "strength": 0.3
+  },
+  {
+   "t": 25.075,
+   "kind": "impact",
+   "desc": "dramatic impact + coffin-lid slam",
+   "strength": 1.0
+  },
+  {
+   "t": 25.075,
+   "kind": "bell",
+   "desc": "distant church bell (D)",
+   "strength": 0.42
+  },
+  {
+   "t": 25.075,
+   "kind": "motif",
+   "desc": "BUILD: hook on gothic organ + strings",
+   "strength": 0.9
+  },
+  {
+   "t": 28.209,
+   "kind": "bats",
+   "desc": "bat wings flutter L->R (4 16ths)",
+   "strength": 0.35
+  },
+  {
+   "t": 28.433,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.45
+  },
+  {
+   "t": 32.014,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.45
+  },
+  {
+   "t": 32.239,
+   "kind": "accent",
+   "desc": "strings and organ climb (3+3+2 arpeggios)",
+   "strength": 0.7
+  },
+  {
+   "t": 32.239,
+   "kind": "bell",
+   "desc": "distant church bell (D)",
+   "strength": 0.36
+  },
+  {
+   "t": 35.595,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.45
+  },
+  {
+   "t": 35.821,
+   "kind": "impact",
+   "desc": "dramatic impact",
+   "strength": 0.7
+  },
+  {
+   "t": 38.284,
+   "kind": "bats",
+   "desc": "bat wings flutter R->L (10 16ths)",
+   "strength": 0.42
+  },
+  {
+   "t": 38.284,
+   "kind": "creak",
+   "desc": "coffin lid creaks open (glides to the downbeat)",
+   "strength": 0.48
+  },
+  {
+   "t": 38.284,
+   "kind": "riser",
+   "desc": "supernatural riser (1.12 s) into the next downbeat",
+   "strength": 0.54
+  },
+  {
+   "t": 39.403,
+   "kind": "impact",
+   "desc": "dramatic impact + coffin-lid slam",
+   "strength": 0.9
+  },
+  {
+   "t": 39.403,
+   "kind": "motif",
+   "desc": "VARIATION: tune / shovel answer / bat answer (call & response)",
+   "strength": 1.0
+  },
+  {
+   "t": 40.297,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 40.637,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 40.746,
+   "kind": "bats",
+   "desc": "bat wings flutter L->R (4 16ths)",
+   "strength": 0.28
+  },
+  {
+   "t": 40.969,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 42.092,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 42.429,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 42.537,
+   "kind": "bats",
+   "desc": "bat wings flutter R->L (4 16ths)",
+   "strength": 0.28
+  },
+  {
+   "t": 42.76,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 43.88,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 44.223,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 44.328,
+   "kind": "bats",
+   "desc": "bat wings flutter L->R (4 16ths)",
+   "strength": 0.28
+  },
+  {
+   "t": 44.554,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 45.669,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 46.012,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 46.119,
+   "kind": "bats",
+   "desc": "bat wings flutter R->L (4 16ths)",
+   "strength": 0.28
+  },
+  {
+   "t": 46.346,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.5
+  },
+  {
+   "t": 46.567,
+   "kind": "bell",
+   "desc": "distant church bell (D)",
+   "strength": 0.36
+  },
+  {
+   "t": 49.925,
+   "kind": "bats",
+   "desc": "bat wings flutter L->R (2 16ths)",
+   "strength": 0.3
+  },
+  {
+   "t": 50.149,
+   "kind": "riser",
+   "desc": "supernatural riser (1.79 s) into the next downbeat",
+   "strength": 0.6
+  },
+  {
+   "t": 50.149,
+   "kind": "wind",
+   "desc": "night wind swell",
+   "strength": 0.18
+  },
+  {
+   "t": 50.153,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.45
+  },
+  {
+   "t": 50.49,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.45
+  },
+  {
+   "t": 50.819,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.45
+  },
+  {
+   "t": 51.045,
+   "kind": "creak",
+   "desc": "coffin lid creaks open (glides to the downbeat)",
+   "strength": 0.51
+  },
+  {
+   "t": 51.94,
+   "kind": "impact",
+   "desc": "dramatic impact + coffin-lid slam",
+   "strength": 1.0
+  },
+  {
+   "t": 51.94,
+   "kind": "bell",
+   "desc": "distant church bell (D)",
+   "strength": 0.45
+  },
+  {
+   "t": 51.94,
+   "kind": "motif",
+   "desc": "FINALE: hook in full",
+   "strength": 1.0
+  },
+  {
+   "t": 53.508,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.47
+  },
+  {
+   "t": 55.075,
+   "kind": "bats",
+   "desc": "bat wings flutter R->L (4 16ths)",
+   "strength": 0.35
+  },
+  {
+   "t": 55.079,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.47
+  },
+  {
+   "t": 55.522,
+   "kind": "bell",
+   "desc": "distant church bell (D)",
+   "strength": 0.45
+  },
+  {
+   "t": 57.087,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.47
+  },
+  {
+   "t": 58.657,
+   "kind": "bats",
+   "desc": "bat wings flutter L->R (4 16ths)",
+   "strength": 0.35
+  },
+  {
+   "t": 58.658,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.47
+  },
+  {
+   "t": 59.104,
+   "kind": "bell",
+   "desc": "distant church bell (D)",
+   "strength": 0.45
+  },
+  {
+   "t": 60.671,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.47
+  },
+  {
+   "t": 61.791,
+   "kind": "accent",
+   "desc": "hook resolves to D",
+   "strength": 0.8
+  },
+  {
+   "t": 62.24,
+   "kind": "shovel",
+   "desc": "shovel strike",
+   "strength": 0.47
+  },
+  {
+   "t": 62.687,
+   "kind": "wind",
+   "desc": "night wind swell",
+   "strength": 0.14
+  },
+  {
+   "t": 62.687,
+   "kind": "motif",
+   "desc": "last call (mirror of the opening)",
+   "strength": 0.9
+  },
+  {
+   "t": 64.03,
+   "kind": "bats",
+   "desc": "bat wings flutter L->R (4 16ths)",
+   "strength": 0.3
+  },
+  {
+   "t": 64.478,
+   "kind": "impact",
+   "desc": "dramatic impact + coffin-lid slam",
+   "strength": 1.0
+  },
+  {
+   "t": 64.478,
+   "kind": "bell",
+   "desc": "distant church bell (D)",
+   "strength": 0.48
+  }
+ ],
+ "heartbeats": [
+  0.003,
+  0.448,
+  0.895,
+  1.344,
+  1.792,
+  2.462,
+  2.687,
+  3.581,
+  4.252,
+  4.48,
+  5.373,
+  6.045,
+  6.267,
+  7.163,
+  7.835,
+  8.06,
+  8.956,
+  9.624,
+  9.852,
+  10.748,
+  11.419,
+  11.643,
+  12.539,
+  13.207,
+  13.432,
+  14.328,
+  14.998,
+  15.225,
+  16.119,
+  16.792,
+  17.014,
+  17.91,
+  18.583,
+  18.807,
+  19.703,
+  20.373,
+  20.596,
+  21.494,
+  22.163,
+  22.39,
+  23.283,
+  23.956,
+  24.178,
+  24.296,
+  24.403,
+  24.521,
+  24.625,
+  24.747,
+  24.852,
+  24.97,
+  25.077,
+  25.525,
+  25.972,
+  26.419,
+  26.866,
+  27.312,
+  27.761,
+  28.206,
+  28.656,
+  29.103,
+  29.552,
+  29.997,
+  30.447,
+  30.896,
+  31.347,
+  31.792,
+  32.236,
+  32.686,
+  33.133,
+  33.583,
+  33.811,
+  34.029,
+  34.48,
+  34.926,
+  35.371,
+  35.598,
+  35.822,
+  36.272,
+  36.716,
+  37.161,
+  37.388,
+  37.611,
+  37.951,
+  38.285,
+  38.958,
+  39.075,
+  39.18,
+  39.3,
+  39.403,
+  39.85,
+  40.302,
+  40.745,
+  40.972,
+  41.193,
+  41.64,
+  42.09,
+  42.539,
+  42.762,
+  42.984,
+  43.435,
+  43.88,
+  44.326,
+  44.551,
+  44.775,
+  45.224,
+  45.674,
+  46.117,
+  46.343,
+  46.568,
+  47.017,
+  47.462,
+  47.912,
+  48.135,
+  48.359,
+  48.807,
+  49.253,
+  49.7,
+  49.925,
+  50.15,
+  50.488,
+  50.818,
+  51.044,
+  51.164,
+  51.269,
+  51.385,
+  51.495,
+  51.61,
+  51.716,
+  51.835,
+  51.941,
+  52.388,
+  52.834,
+  53.28,
+  53.507,
+  53.731,
+  54.177,
+  54.632,
+  55.075,
+  55.3,
+  55.52,
+  55.971,
+  56.42,
+  56.864,
+  57.09,
+  57.316,
+  57.763,
+  58.207,
+  58.654,
+  58.882,
+  59.104,
+  59.552,
+  59.999,
+  60.447,
+  60.674,
+  60.895,
+  61.342,
+  61.788,
+  62.238,
+  62.462,
+  62.688,
+  63.134,
+  63.582,
+  64.032,
+  64.479
+ ],
+ "beats": [
+  {
+   "t": 0.0,
+   "bar": 0,
+   "beat": 1
+  },
+  {
+   "t": 0.448,
+   "bar": 0,
+   "beat": 2
+  },
+  {
+   "t": 0.896,
+   "bar": 0,
+   "beat": 3
+  },
+  {
+   "t": 1.343,
+   "bar": 0,
+   "beat": 4
+  },
+  {
+   "t": 1.791,
+   "bar": 1,
+   "beat": 1
+  },
+  {
+   "t": 2.239,
+   "bar": 1,
+   "beat": 2
+  },
+  {
+   "t": 2.687,
+   "bar": 1,
+   "beat": 3
+  },
+  {
+   "t": 3.134,
+   "bar": 1,
+   "beat": 4
+  },
+  {
+   "t": 3.582,
+   "bar": 2,
+   "beat": 1
+  },
+  {
+   "t": 4.03,
+   "bar": 2,
+   "beat": 2
+  },
+  {
+   "t": 4.478,
+   "bar": 2,
+   "beat": 3
+  },
+  {
+   "t": 4.925,
+   "bar": 2,
+   "beat": 4
+  },
+  {
+   "t": 5.373,
+   "bar": 3,
+   "beat": 1
+  },
+  {
+   "t": 5.821,
+   "bar": 3,
+   "beat": 2
+  },
+  {
+   "t": 6.269,
+   "bar": 3,
+   "beat": 3
+  },
+  {
+   "t": 6.716,
+   "bar": 3,
+   "beat": 4
+  },
+  {
+   "t": 7.164,
+   "bar": 4,
+   "beat": 1
+  },
+  {
+   "t": 7.612,
+   "bar": 4,
+   "beat": 2
+  },
+  {
+   "t": 8.06,
+   "bar": 4,
+   "beat": 3
+  },
+  {
+   "t": 8.507,
+   "bar": 4,
+   "beat": 4
+  },
+  {
+   "t": 8.955,
+   "bar": 5,
+   "beat": 1
+  },
+  {
+   "t": 9.403,
+   "bar": 5,
+   "beat": 2
+  },
+  {
+   "t": 9.851,
+   "bar": 5,
+   "beat": 3
+  },
+  {
+   "t": 10.299,
+   "bar": 5,
+   "beat": 4
+  },
+  {
+   "t": 10.746,
+   "bar": 6,
+   "beat": 1
+  },
+  {
+   "t": 11.194,
+   "bar": 6,
+   "beat": 2
+  },
+  {
+   "t": 11.642,
+   "bar": 6,
+   "beat": 3
+  },
+  {
+   "t": 12.09,
+   "bar": 6,
+   "beat": 4
+  },
+  {
+   "t": 12.537,
+   "bar": 7,
+   "beat": 1
+  },
+  {
+   "t": 12.985,
+   "bar": 7,
+   "beat": 2
+  },
+  {
+   "t": 13.433,
+   "bar": 7,
+   "beat": 3
+  },
+  {
+   "t": 13.881,
+   "bar": 7,
+   "beat": 4
+  },
+  {
+   "t": 14.328,
+   "bar": 8,
+   "beat": 1
+  },
+  {
+   "t": 14.776,
+   "bar": 8,
+   "beat": 2
+  },
+  {
+   "t": 15.224,
+   "bar": 8,
+   "beat": 3
+  },
+  {
+   "t": 15.672,
+   "bar": 8,
+   "beat": 4
+  },
+  {
+   "t": 16.119,
+   "bar": 9,
+   "beat": 1
+  },
+  {
+   "t": 16.567,
+   "bar": 9,
+   "beat": 2
+  },
+  {
+   "t": 17.015,
+   "bar": 9,
+   "beat": 3
+  },
+  {
+   "t": 17.463,
+   "bar": 9,
+   "beat": 4
+  },
+  {
+   "t": 17.91,
+   "bar": 10,
+   "beat": 1
+  },
+  {
+   "t": 18.358,
+   "bar": 10,
+   "beat": 2
+  },
+  {
+   "t": 18.806,
+   "bar": 10,
+   "beat": 3
+  },
+  {
+   "t": 19.254,
+   "bar": 10,
+   "beat": 4
+  },
+  {
+   "t": 19.701,
+   "bar": 11,
+   "beat": 1
+  },
+  {
+   "t": 20.149,
+   "bar": 11,
+   "beat": 2
+  },
+  {
+   "t": 20.597,
+   "bar": 11,
+   "beat": 3
+  },
+  {
+   "t": 21.045,
+   "bar": 11,
+   "beat": 4
+  },
+  {
+   "t": 21.493,
+   "bar": 12,
+   "beat": 1
+  },
+  {
+   "t": 21.94,
+   "bar": 12,
+   "beat": 2
+  },
+  {
+   "t": 22.388,
+   "bar": 12,
+   "beat": 3
+  },
+  {
+   "t": 22.836,
+   "bar": 12,
+   "beat": 4
+  },
+  {
+   "t": 23.284,
+   "bar": 13,
+   "beat": 1
+  },
+  {
+   "t": 23.731,
+   "bar": 13,
+   "beat": 2
+  },
+  {
+   "t": 24.179,
+   "bar": 13,
+   "beat": 3
+  },
+  {
+   "t": 24.627,
+   "bar": 13,
+   "beat": 4
+  },
+  {
+   "t": 25.075,
+   "bar": 14,
+   "beat": 1
+  },
+  {
+   "t": 25.522,
+   "bar": 14,
+   "beat": 2
+  },
+  {
+   "t": 25.97,
+   "bar": 14,
+   "beat": 3
+  },
+  {
+   "t": 26.418,
+   "bar": 14,
+   "beat": 4
+  },
+  {
+   "t": 26.866,
+   "bar": 15,
+   "beat": 1
+  },
+  {
+   "t": 27.313,
+   "bar": 15,
+   "beat": 2
+  },
+  {
+   "t": 27.761,
+   "bar": 15,
+   "beat": 3
+  },
+  {
+   "t": 28.209,
+   "bar": 15,
+   "beat": 4
+  },
+  {
+   "t": 28.657,
+   "bar": 16,
+   "beat": 1
+  },
+  {
+   "t": 29.104,
+   "bar": 16,
+   "beat": 2
+  },
+  {
+   "t": 29.552,
+   "bar": 16,
+   "beat": 3
+  },
+  {
+   "t": 30.0,
+   "bar": 16,
+   "beat": 4
+  },
+  {
+   "t": 30.448,
+   "bar": 17,
+   "beat": 1
+  },
+  {
+   "t": 30.896,
+   "bar": 17,
+   "beat": 2
+  },
+  {
+   "t": 31.343,
+   "bar": 17,
+   "beat": 3
+  },
+  {
+   "t": 31.791,
+   "bar": 17,
+   "beat": 4
+  },
+  {
+   "t": 32.239,
+   "bar": 18,
+   "beat": 1
+  },
+  {
+   "t": 32.687,
+   "bar": 18,
+   "beat": 2
+  },
+  {
+   "t": 33.134,
+   "bar": 18,
+   "beat": 3
+  },
+  {
+   "t": 33.582,
+   "bar": 18,
+   "beat": 4
+  },
+  {
+   "t": 34.03,
+   "bar": 19,
+   "beat": 1
+  },
+  {
+   "t": 34.478,
+   "bar": 19,
+   "beat": 2
+  },
+  {
+   "t": 34.925,
+   "bar": 19,
+   "beat": 3
+  },
+  {
+   "t": 35.373,
+   "bar": 19,
+   "beat": 4
+  },
+  {
+   "t": 35.821,
+   "bar": 20,
+   "beat": 1
+  },
+  {
+   "t": 36.269,
+   "bar": 20,
+   "beat": 2
+  },
+  {
+   "t": 36.716,
+   "bar": 20,
+   "beat": 3
+  },
+  {
+   "t": 37.164,
+   "bar": 20,
+   "beat": 4
+  },
+  {
+   "t": 37.612,
+   "bar": 21,
+   "beat": 1
+  },
+  {
+   "t": 38.06,
+   "bar": 21,
+   "beat": 2
+  },
+  {
+   "t": 38.507,
+   "bar": 21,
+   "beat": 3
+  },
+  {
+   "t": 38.955,
+   "bar": 21,
+   "beat": 4
+  },
+  {
+   "t": 39.403,
+   "bar": 22,
+   "beat": 1
+  },
+  {
+   "t": 39.851,
+   "bar": 22,
+   "beat": 2
+  },
+  {
+   "t": 40.299,
+   "bar": 22,
+   "beat": 3
+  },
+  {
+   "t": 40.746,
+   "bar": 22,
+   "beat": 4
+  },
+  {
+   "t": 41.194,
+   "bar": 23,
+   "beat": 1
+  },
+  {
+   "t": 41.642,
+   "bar": 23,
+   "beat": 2
+  },
+  {
+   "t": 42.09,
+   "bar": 23,
+   "beat": 3
+  },
+  {
+   "t": 42.537,
+   "bar": 23,
+   "beat": 4
+  },
+  {
+   "t": 42.985,
+   "bar": 24,
+   "beat": 1
+  },
+  {
+   "t": 43.433,
+   "bar": 24,
+   "beat": 2
+  },
+  {
+   "t": 43.881,
+   "bar": 24,
+   "beat": 3
+  },
+  {
+   "t": 44.328,
+   "bar": 24,
+   "beat": 4
+  },
+  {
+   "t": 44.776,
+   "bar": 25,
+   "beat": 1
+  },
+  {
+   "t": 45.224,
+   "bar": 25,
+   "beat": 2
+  },
+  {
+   "t": 45.672,
+   "bar": 25,
+   "beat": 3
+  },
+  {
+   "t": 46.119,
+   "bar": 25,
+   "beat": 4
+  },
+  {
+   "t": 46.567,
+   "bar": 26,
+   "beat": 1
+  },
+  {
+   "t": 47.015,
+   "bar": 26,
+   "beat": 2
+  },
+  {
+   "t": 47.463,
+   "bar": 26,
+   "beat": 3
+  },
+  {
+   "t": 47.91,
+   "bar": 26,
+   "beat": 4
+  },
+  {
+   "t": 48.358,
+   "bar": 27,
+   "beat": 1
+  },
+  {
+   "t": 48.806,
+   "bar": 27,
+   "beat": 2
+  },
+  {
+   "t": 49.254,
+   "bar": 27,
+   "beat": 3
+  },
+  {
+   "t": 49.701,
+   "bar": 27,
+   "beat": 4
+  },
+  {
+   "t": 50.149,
+   "bar": 28,
+   "beat": 1
+  },
+  {
+   "t": 50.597,
+   "bar": 28,
+   "beat": 2
+  },
+  {
+   "t": 51.045,
+   "bar": 28,
+   "beat": 3
+  },
+  {
+   "t": 51.493,
+   "bar": 28,
+   "beat": 4
+  },
+  {
+   "t": 51.94,
+   "bar": 29,
+   "beat": 1
+  },
+  {
+   "t": 52.388,
+   "bar": 29,
+   "beat": 2
+  },
+  {
+   "t": 52.836,
+   "bar": 29,
+   "beat": 3
+  },
+  {
+   "t": 53.284,
+   "bar": 29,
+   "beat": 4
+  },
+  {
+   "t": 53.731,
+   "bar": 30,
+   "beat": 1
+  },
+  {
+   "t": 54.179,
+   "bar": 30,
+   "beat": 2
+  },
+  {
+   "t": 54.627,
+   "bar": 30,
+   "beat": 3
+  },
+  {
+   "t": 55.075,
+   "bar": 30,
+   "beat": 4
+  },
+  {
+   "t": 55.522,
+   "bar": 31,
+   "beat": 1
+  },
+  {
+   "t": 55.97,
+   "bar": 31,
+   "beat": 2
+  },
+  {
+   "t": 56.418,
+   "bar": 31,
+   "beat": 3
+  },
+  {
+   "t": 56.866,
+   "bar": 31,
+   "beat": 4
+  },
+  {
+   "t": 57.313,
+   "bar": 32,
+   "beat": 1
+  },
+  {
+   "t": 57.761,
+   "bar": 32,
+   "beat": 2
+  },
+  {
+   "t": 58.209,
+   "bar": 32,
+   "beat": 3
+  },
+  {
+   "t": 58.657,
+   "bar": 32,
+   "beat": 4
+  },
+  {
+   "t": 59.104,
+   "bar": 33,
+   "beat": 1
+  },
+  {
+   "t": 59.552,
+   "bar": 33,
+   "beat": 2
+  },
+  {
+   "t": 60.0,
+   "bar": 33,
+   "beat": 3
+  },
+  {
+   "t": 60.448,
+   "bar": 33,
+   "beat": 4
+  },
+  {
+   "t": 60.896,
+   "bar": 34,
+   "beat": 1
+  },
+  {
+   "t": 61.343,
+   "bar": 34,
+   "beat": 2
+  },
+  {
+   "t": 61.791,
+   "bar": 34,
+   "beat": 3
+  },
+  {
+   "t": 62.239,
+   "bar": 34,
+   "beat": 4
+  },
+  {
+   "t": 62.687,
+   "bar": 35,
+   "beat": 1
+  },
+  {
+   "t": 63.134,
+   "bar": 35,
+   "beat": 2
+  },
+  {
+   "t": 63.582,
+   "bar": 35,
+   "beat": 3
+  },
+  {
+   "t": 64.03,
+   "bar": 35,
+   "beat": 4
+  },
+  {
+   "t": 64.478,
+   "bar": 36,
+   "beat": 1
+  }
+ ]
+}

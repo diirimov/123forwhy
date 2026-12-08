@@ -1,0 +1,3428 @@
+{
+ "title": "THE DEAD QUEEN'S DANCE (V2: the cursed ballroom)",
+ "file": "THE_DEAD_QUEENS_DANCE_V2.wav",
+ "bpm": 133.0,
+ "key": "E minor (Phrygian F, D# leading tone); climax bars 26-32 in F minor",
+ "time_signature": "4/4",
+ "sample_rate": 48000,
+ "bit_depth": 24,
+ "channels": 2,
+ "duration_s": 64.9624,
+ "bars": 36,
+ "beat_s": 0.451128,
+ "bar_s": 1.804511,
+ "first_downbeat_s": 0.0,
+ "loop_point_s": 64.9624,
+ "swing": "off-16ths land at 52 % of the 8th; beats and 8ths are exactly on the grid",
+ "loudness_lufs": -14.0,
+ "true_peak_dbtp": -1.6,
+ "notes": "Beat i is at i * 60/133 s. Bar n starts at (n-1) * 1.804511 s. The file is exactly 36 bars: its end flows into its start (the last bar's ring-out is folded onto the opening), so it loops seamlessly. Accent strength 3 = biggest sync points.",
+ "sections": [
+  {
+   "name": "hook",
+   "bars": "1-2",
+   "start": 0.0,
+   "end": 3.609,
+   "description": "The hook's question on recorder + fiddle, low church bell, drone, lute"
+  },
+  {
+   "name": "groove",
+   "bars": "3-4",
+   "start": 3.609,
+   "end": 7.218,
+   "description": "Groove under the narration: kick, riq offbeats, bounce bass, lute; build in bar 4"
+  },
+  {
+   "name": "drop_1",
+   "bars": "5-11",
+   "start": 7.218,
+   "end": 19.85,
+   "description": "DROP 1: full hook (recorder + fiddle), bounce bass, claps; reply; turnaround"
+  },
+  {
+   "name": "waltz",
+   "bars": "12-18",
+   "start": 19.85,
+   "end": 32.481,
+   "description": "The dead queen's waltz: shawm melody, recorder echoes, bells, organ, woodblocks 3-3-2"
+  },
+  {
+   "name": "drop_2",
+   "bars": "19-25",
+   "start": 32.481,
+   "end": 45.113,
+   "description": "DROP 2: hook with harmony, shawm octave below, gliding growl bass; run up into F minor"
+  },
+  {
+   "name": "climax",
+   "bars": "26-32",
+   "start": 45.113,
+   "end": 57.744,
+   "description": "CLIMAX in F minor: the whole kingdom dances; octaves, stomps, claps, bells every bar"
+  },
+  {
+   "name": "final",
+   "bars": "33-36",
+   "start": 57.744,
+   "end": 64.962,
+   "description": "Back to E minor: hook, the climbing variant and the last cadence; loops to bar 1"
+  }
+ ],
+ "accents": [
+  {
+   "t": 0.0,
+   "kind": "bell",
+   "label": "low bell under the first note",
+   "strength": 2,
+   "frame60": 0
+  },
+  {
+   "t": 0.0,
+   "kind": "melody",
+   "label": "HOOK call",
+   "strength": 2,
+   "frame60": 0
+  },
+  {
+   "t": 1.8045,
+   "kind": "melody",
+   "label": "hook: open question",
+   "strength": 2,
+   "frame60": 108
+  },
+  {
+   "t": 3.1579,
+   "kind": "answer",
+   "label": "fiddles answer the hook (B-A-F#-D#)",
+   "strength": 2,
+   "frame60": 189
+  },
+  {
+   "t": 3.609,
+   "kind": "groove",
+   "label": "groove starts under the narration",
+   "strength": 3,
+   "frame60": 217
+  },
+  {
+   "t": 6.3158,
+   "kind": "build",
+   "label": "tabor roll + riser into the drop",
+   "strength": 2,
+   "frame60": 379
+  },
+  {
+   "t": 6.7669,
+   "kind": "answer",
+   "label": "fiddles answer the hook (B-A-F#-D#)",
+   "strength": 2,
+   "frame60": 406
+  },
+  {
+   "t": 7.218,
+   "kind": "bell",
+   "label": "DROP 1 bell",
+   "strength": 2,
+   "frame60": 433
+  },
+  {
+   "t": 7.218,
+   "kind": "drop",
+   "label": "DROP 1",
+   "strength": 3,
+   "frame60": 433
+  },
+  {
+   "t": 7.218,
+   "kind": "melody",
+   "label": "hook call",
+   "strength": 2,
+   "frame60": 433
+  },
+  {
+   "t": 10.3759,
+   "kind": "answer",
+   "label": "fiddles answer the hook (B-A-F#-D#)",
+   "strength": 2,
+   "frame60": 623
+  },
+  {
+   "t": 12.6316,
+   "kind": "melody",
+   "label": "hook closes on E",
+   "strength": 2,
+   "frame60": 758
+  },
+  {
+   "t": 13.985,
+   "kind": "bell",
+   "label": "hook lands on E",
+   "strength": 2,
+   "frame60": 839
+  },
+  {
+   "t": 14.4361,
+   "kind": "melody",
+   "label": "reply",
+   "strength": 2,
+   "frame60": 866
+  },
+  {
+   "t": 17.594,
+   "kind": "fill",
+   "label": "tom fill",
+   "strength": 2,
+   "frame60": 1056
+  },
+  {
+   "t": 18.0451,
+   "kind": "bell",
+   "label": "turnaround bell",
+   "strength": 2,
+   "frame60": 1083
+  },
+  {
+   "t": 18.0451,
+   "kind": "turn",
+   "label": "turnaround: hook head echo",
+   "strength": 2,
+   "frame60": 1083
+  },
+  {
+   "t": 19.8496,
+   "kind": "bell",
+   "label": "deep bell",
+   "strength": 2,
+   "frame60": 1191
+  },
+  {
+   "t": 19.8496,
+   "kind": "section",
+   "label": "the dead queen's waltz begins (shawm)",
+   "strength": 3,
+   "frame60": 1191
+  },
+  {
+   "t": 21.203,
+   "kind": "answer",
+   "label": "recorder echoes the shiver",
+   "strength": 1,
+   "frame60": 1272
+  },
+  {
+   "t": 23.0075,
+   "kind": "answer",
+   "label": "recorder echoes the shiver",
+   "strength": 1,
+   "frame60": 1380
+  },
+  {
+   "t": 23.4586,
+   "kind": "bell",
+   "label": "deep bell",
+   "strength": 2,
+   "frame60": 1408
+  },
+  {
+   "t": 24.812,
+   "kind": "answer",
+   "label": "recorder echoes the shiver",
+   "strength": 1,
+   "frame60": 1489
+  },
+  {
+   "t": 26.6165,
+   "kind": "answer",
+   "label": "recorder echoes the shiver",
+   "strength": 1,
+   "frame60": 1597
+  },
+  {
+   "t": 27.0677,
+   "kind": "bell",
+   "label": "deep bell",
+   "strength": 2,
+   "frame60": 1624
+  },
+  {
+   "t": 28.4211,
+   "kind": "answer",
+   "label": "recorder echoes the shiver",
+   "strength": 1,
+   "frame60": 1705
+  },
+  {
+   "t": 31.1278,
+   "kind": "build",
+   "label": "build into drop 2",
+   "strength": 2,
+   "frame60": 1868
+  },
+  {
+   "t": 32.0301,
+   "kind": "answer",
+   "label": "fiddles answer the hook (B-A-F#-D#)",
+   "strength": 2,
+   "frame60": 1922
+  },
+  {
+   "t": 32.4812,
+   "kind": "bell",
+   "label": "DROP 2 bell",
+   "strength": 2,
+   "frame60": 1949
+  },
+  {
+   "t": 32.4812,
+   "kind": "drop",
+   "label": "DROP 2",
+   "strength": 3,
+   "frame60": 1949
+  },
+  {
+   "t": 32.4812,
+   "kind": "melody",
+   "label": "hook + harmony",
+   "strength": 2,
+   "frame60": 1949
+  },
+  {
+   "t": 35.6391,
+   "kind": "answer",
+   "label": "fiddles answer the hook (B-A-F#-D#)",
+   "strength": 2,
+   "frame60": 2138
+  },
+  {
+   "t": 39.2481,
+   "kind": "bell",
+   "label": "hook lands on E",
+   "strength": 2,
+   "frame60": 2355
+  },
+  {
+   "t": 39.6992,
+   "kind": "melody",
+   "label": "reply with harmony",
+   "strength": 2,
+   "frame60": 2382
+  },
+  {
+   "t": 43.3083,
+   "kind": "melody",
+   "label": "run up into F minor",
+   "strength": 2,
+   "frame60": 2598
+  },
+  {
+   "t": 44.2105,
+   "kind": "build",
+   "label": "run + roll into the F-minor climax",
+   "strength": 2,
+   "frame60": 2653
+  },
+  {
+   "t": 45.1128,
+   "kind": "bell",
+   "label": "bell every bar",
+   "strength": 2,
+   "frame60": 2707
+  },
+  {
+   "t": 45.1128,
+   "kind": "drop",
+   "label": "CLIMAX: key lifts to F minor",
+   "strength": 3,
+   "frame60": 2707
+  },
+  {
+   "t": 45.1128,
+   "kind": "melody",
+   "label": "hook in F minor",
+   "strength": 2,
+   "frame60": 2707
+  },
+  {
+   "t": 46.9173,
+   "kind": "bell",
+   "label": "bell every bar",
+   "strength": 2,
+   "frame60": 2815
+  },
+  {
+   "t": 48.2707,
+   "kind": "answer",
+   "label": "fiddles answer the hook (B-A-F#-D#)",
+   "strength": 2,
+   "frame60": 2896
+  },
+  {
+   "t": 48.7218,
+   "kind": "bell",
+   "label": "bell every bar",
+   "strength": 2,
+   "frame60": 2923
+  },
+  {
+   "t": 50.5263,
+   "kind": "bell",
+   "label": "bell every bar",
+   "strength": 2,
+   "frame60": 3032
+  },
+  {
+   "t": 52.3308,
+   "kind": "bell",
+   "label": "bell every bar",
+   "strength": 2,
+   "frame60": 3140
+  },
+  {
+   "t": 52.3308,
+   "kind": "melody",
+   "label": "reply",
+   "strength": 2,
+   "frame60": 3140
+  },
+  {
+   "t": 54.1353,
+   "kind": "bell",
+   "label": "bell every bar",
+   "strength": 2,
+   "frame60": 3248
+  },
+  {
+   "t": 55.9398,
+   "kind": "bell",
+   "label": "bell every bar",
+   "strength": 2,
+   "frame60": 3356
+  },
+  {
+   "t": 55.9398,
+   "kind": "melody",
+   "label": "twist Fm -> B7, home to E",
+   "strength": 2,
+   "frame60": 3356
+  },
+  {
+   "t": 56.8421,
+   "kind": "twist",
+   "label": "B7: the floor tilts back to E minor",
+   "strength": 3,
+   "frame60": 3411
+  },
+  {
+   "t": 57.7444,
+   "kind": "bell",
+   "label": "FINAL: back home in E minor",
+   "strength": 2,
+   "frame60": 3465
+  },
+  {
+   "t": 57.7444,
+   "kind": "drop",
+   "label": "FINAL: hook back in E minor",
+   "strength": 3,
+   "frame60": 3465
+  },
+  {
+   "t": 60.9023,
+   "kind": "answer",
+   "label": "fiddles answer the hook (B-A-F#-D#)",
+   "strength": 2,
+   "frame60": 3654
+  },
+  {
+   "t": 61.3534,
+   "kind": "melody",
+   "label": "the climbing variant",
+   "strength": 2,
+   "frame60": 3681
+  },
+  {
+   "t": 63.1579,
+   "kind": "hit",
+   "label": "stop-time hit",
+   "strength": 2,
+   "frame60": 3789
+  },
+  {
+   "t": 63.1579,
+   "kind": "melody",
+   "label": "last cadence",
+   "strength": 2,
+   "frame60": 3789
+  },
+  {
+   "t": 63.5008,
+   "kind": "hit",
+   "label": "stop-time hit",
+   "strength": 2,
+   "frame60": 3810
+  },
+  {
+   "t": 63.609,
+   "kind": "hit",
+   "label": "stop-time hit",
+   "strength": 2,
+   "frame60": 3817
+  },
+  {
+   "t": 63.8346,
+   "kind": "hit",
+   "label": "stop-time hit",
+   "strength": 2,
+   "frame60": 3830
+  },
+  {
+   "t": 64.0602,
+   "kind": "hit",
+   "label": "stop-time hit",
+   "strength": 2,
+   "frame60": 3844
+  },
+  {
+   "t": 64.2857,
+   "kind": "hit",
+   "label": "stop-time hit",
+   "strength": 2,
+   "frame60": 3857
+  },
+  {
+   "t": 64.5113,
+   "kind": "bell",
+   "label": "final E: bell (loop point follows)",
+   "strength": 2,
+   "frame60": 3871
+  },
+  {
+   "t": 64.5113,
+   "kind": "hit",
+   "label": "final E",
+   "strength": 3,
+   "frame60": 3871
+  },
+  {
+   "t": 64.9624,
+   "kind": "loop",
+   "label": "loop point = bar 1 downbeat",
+   "strength": 3,
+   "frame60": 3898
+  }
+ ],
+ "kicks": [
+  3.609,
+  4.0602,
+  4.5113,
+  4.9624,
+  5.4135,
+  5.8647,
+  6.3158,
+  6.7669,
+  7.218,
+  7.6692,
+  8.1203,
+  8.5714,
+  9.0226,
+  9.4737,
+  9.9248,
+  10.3759,
+  10.8271,
+  11.2782,
+  11.7293,
+  12.1805,
+  12.6316,
+  13.0827,
+  13.5338,
+  13.985,
+  14.4361,
+  14.8872,
+  15.3383,
+  15.7895,
+  16.2406,
+  16.6917,
+  17.1429,
+  17.594,
+  18.0451,
+  18.4962,
+  18.9474,
+  19.3985,
+  19.8496,
+  20.3008,
+  20.7519,
+  21.203,
+  21.6541,
+  22.1053,
+  22.5564,
+  23.0075,
+  23.4586,
+  23.9098,
+  24.3609,
+  24.812,
+  25.2632,
+  25.7143,
+  26.1654,
+  26.6165,
+  27.0677,
+  27.5188,
+  27.9699,
+  28.4211,
+  28.8722,
+  29.3233,
+  29.7744,
+  30.2256,
+  30.6767,
+  31.1278,
+  31.5789,
+  32.0301,
+  32.4812,
+  32.9323,
+  33.3835,
+  33.8346,
+  34.2857,
+  34.7368,
+  35.188,
+  35.6391,
+  36.0902,
+  36.5414,
+  36.9925,
+  37.4436,
+  37.8947,
+  38.3459,
+  38.797,
+  39.2481,
+  39.6992,
+  40.1504,
+  40.6015,
+  41.0526,
+  41.5038,
+  41.9549,
+  42.406,
+  42.8571,
+  43.3083,
+  43.7594,
+  44.2105,
+  44.6617,
+  45.1128,
+  45.5639,
+  46.015,
+  46.4662,
+  46.9173,
+  47.3684,
+  47.8195,
+  48.2707,
+  48.7218,
+  49.1729,
+  49.6241,
+  50.0752,
+  50.5263,
+  50.9774,
+  51.4286,
+  51.8797,
+  52.3308,
+  52.782,
+  53.2331,
+  53.6842,
+  54.1353,
+  54.5865,
+  55.0376,
+  55.4887,
+  55.9398,
+  56.391,
+  56.8421,
+  57.2932,
+  57.7444,
+  58.1955,
+  58.6466,
+  59.0977,
+  59.5489,
+  60.0,
+  60.4511,
+  60.9023,
+  61.3534,
+  61.8045,
+  62.2556,
+  62.7068,
+  63.1579,
+  63.5008,
+  63.609,
+  63.8346,
+  64.0602,
+  64.2857,
+  64.5113
+ ],
+ "lead_notes": [
+  {
+   "t": 0.0,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 0.1173,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 0.2256,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 0.4511,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 0.6767,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 0.794,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 1.1278,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 1.3534,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 1.5789,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 1.8045,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 2.1474,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 2.2556,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 2.4812,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 2.7068,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 7.218,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 7.3353,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 7.4436,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 7.6692,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 7.8947,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 8.012,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 8.3459,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 8.5714,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 8.797,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 9.0226,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 9.3654,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 9.4737,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 9.6992,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 9.9248,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 10.8271,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 10.9444,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 11.0526,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 11.2782,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 11.5038,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 11.6211,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 11.9549,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 12.1805,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 12.406,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 12.6316,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 12.9744,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 13.0827,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 13.3083,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 13.5338,
+   "midi": 69,
+   "instrument": "recorder"
+  },
+  {
+   "t": 13.7594,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 13.985,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 14.4361,
+   "midi": 84,
+   "instrument": "recorder"
+  },
+  {
+   "t": 14.7789,
+   "midi": 83,
+   "instrument": "recorder"
+  },
+  {
+   "t": 14.8872,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 15.1128,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 15.3383,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 15.6812,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 15.7895,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 16.015,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 16.2406,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 16.5835,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 16.6917,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 16.9173,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 17.1429,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 17.3684,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 17.594,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 18.0451,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 18.1624,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 18.2707,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 18.4962,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 18.7218,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 19.8496,
+   "midi": 69,
+   "instrument": "shawm"
+  },
+  {
+   "t": 20.1925,
+   "midi": 72,
+   "instrument": "shawm"
+  },
+  {
+   "t": 20.5263,
+   "midi": 76,
+   "instrument": "shawm"
+  },
+  {
+   "t": 20.9774,
+   "midi": 74,
+   "instrument": "shawm"
+  },
+  {
+   "t": 21.203,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 21.3203,
+   "midi": 83,
+   "instrument": "recorder"
+  },
+  {
+   "t": 21.4286,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 21.5459,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 21.6541,
+   "midi": 67,
+   "instrument": "shawm"
+  },
+  {
+   "t": 21.997,
+   "midi": 71,
+   "instrument": "shawm"
+  },
+  {
+   "t": 22.3308,
+   "midi": 76,
+   "instrument": "shawm"
+  },
+  {
+   "t": 22.782,
+   "midi": 78,
+   "instrument": "shawm"
+  },
+  {
+   "t": 23.0075,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 23.1248,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 23.2331,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 23.3504,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 23.4586,
+   "midi": 69,
+   "instrument": "shawm"
+  },
+  {
+   "t": 23.8015,
+   "midi": 72,
+   "instrument": "shawm"
+  },
+  {
+   "t": 24.1353,
+   "midi": 77,
+   "instrument": "shawm"
+  },
+  {
+   "t": 24.5865,
+   "midi": 79,
+   "instrument": "shawm"
+  },
+  {
+   "t": 24.812,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 24.9293,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 25.0376,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 25.1549,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 25.2632,
+   "midi": 78,
+   "instrument": "shawm"
+  },
+  {
+   "t": 25.606,
+   "midi": 75,
+   "instrument": "shawm"
+  },
+  {
+   "t": 25.9398,
+   "midi": 71,
+   "instrument": "shawm"
+  },
+  {
+   "t": 26.391,
+   "midi": 69,
+   "instrument": "shawm"
+  },
+  {
+   "t": 26.6165,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 26.7338,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 26.8421,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 26.9594,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 27.0677,
+   "midi": 72,
+   "instrument": "shawm"
+  },
+  {
+   "t": 27.4105,
+   "midi": 76,
+   "instrument": "shawm"
+  },
+  {
+   "t": 27.7444,
+   "midi": 81,
+   "instrument": "shawm"
+  },
+  {
+   "t": 28.1955,
+   "midi": 79,
+   "instrument": "shawm"
+  },
+  {
+   "t": 28.4211,
+   "midi": 84,
+   "instrument": "recorder"
+  },
+  {
+   "t": 28.5383,
+   "midi": 83,
+   "instrument": "recorder"
+  },
+  {
+   "t": 28.6466,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 28.7639,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 28.8722,
+   "midi": 71,
+   "instrument": "shawm"
+  },
+  {
+   "t": 29.215,
+   "midi": 76,
+   "instrument": "shawm"
+  },
+  {
+   "t": 29.5489,
+   "midi": 79,
+   "instrument": "shawm"
+  },
+  {
+   "t": 29.7744,
+   "midi": 79,
+   "instrument": "shawm"
+  },
+  {
+   "t": 30.1173,
+   "midi": 78,
+   "instrument": "shawm"
+  },
+  {
+   "t": 30.2256,
+   "midi": 76,
+   "instrument": "shawm"
+  },
+  {
+   "t": 30.6767,
+   "midi": 78,
+   "instrument": "shawm"
+  },
+  {
+   "t": 31.1278,
+   "midi": 75,
+   "instrument": "shawm"
+  },
+  {
+   "t": 31.5789,
+   "midi": 71,
+   "instrument": "shawm"
+  },
+  {
+   "t": 32.4812,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 32.5985,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 32.7068,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 32.9323,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 33.1579,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 33.2752,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 33.609,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 33.8346,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 34.0602,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 34.2857,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 34.6286,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 34.7368,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 34.9624,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 35.188,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 36.0902,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 36.2075,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 36.3158,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 36.5414,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 36.7669,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 36.8842,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 37.218,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 37.4436,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 37.6692,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 37.8947,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 38.2376,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 38.3459,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 38.5714,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 38.797,
+   "midi": 69,
+   "instrument": "recorder"
+  },
+  {
+   "t": 39.0226,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 39.2481,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 39.6992,
+   "midi": 84,
+   "instrument": "recorder"
+  },
+  {
+   "t": 40.0421,
+   "midi": 83,
+   "instrument": "recorder"
+  },
+  {
+   "t": 40.1504,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 40.3759,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 40.6015,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 40.9444,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 41.0526,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 41.2782,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 41.5038,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 41.8466,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 41.9549,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 42.1805,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 42.406,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 42.6316,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 42.8571,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 43.3083,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 43.5338,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 43.7594,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 43.985,
+   "midi": 82,
+   "instrument": "recorder"
+  },
+  {
+   "t": 44.2105,
+   "midi": 84,
+   "instrument": "recorder"
+  },
+  {
+   "t": 44.6617,
+   "midi": 82,
+   "instrument": "recorder"
+  },
+  {
+   "t": 44.7789,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 44.8872,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 45.0045,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 45.1128,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 45.2301,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 45.3383,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 45.5639,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 45.7895,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 45.9068,
+   "midi": 80,
+   "instrument": "recorder"
+  },
+  {
+   "t": 46.2406,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 46.4662,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 46.6917,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 46.9173,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 47.2602,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 47.3684,
+   "midi": 73,
+   "instrument": "recorder"
+  },
+  {
+   "t": 47.594,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 47.8195,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 48.7218,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 48.8391,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 48.9474,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 49.1729,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 49.3985,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 49.5158,
+   "midi": 80,
+   "instrument": "recorder"
+  },
+  {
+   "t": 49.8496,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 50.0752,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 50.3008,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 50.5263,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 50.8692,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 50.9774,
+   "midi": 73,
+   "instrument": "recorder"
+  },
+  {
+   "t": 51.203,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 51.4286,
+   "midi": 70,
+   "instrument": "recorder"
+  },
+  {
+   "t": 51.6541,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 51.8797,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 52.3308,
+   "midi": 85,
+   "instrument": "recorder"
+  },
+  {
+   "t": 52.6737,
+   "midi": 84,
+   "instrument": "recorder"
+  },
+  {
+   "t": 52.782,
+   "midi": 82,
+   "instrument": "recorder"
+  },
+  {
+   "t": 53.0075,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 53.2331,
+   "midi": 82,
+   "instrument": "recorder"
+  },
+  {
+   "t": 53.5759,
+   "midi": 80,
+   "instrument": "recorder"
+  },
+  {
+   "t": 53.6842,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 53.9098,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 54.1353,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 54.4782,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 54.5865,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 54.812,
+   "midi": 82,
+   "instrument": "recorder"
+  },
+  {
+   "t": 55.0376,
+   "midi": 80,
+   "instrument": "recorder"
+  },
+  {
+   "t": 55.2632,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 55.4887,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 55.9398,
+   "midi": 84,
+   "instrument": "recorder"
+  },
+  {
+   "t": 56.2827,
+   "midi": 82,
+   "instrument": "recorder"
+  },
+  {
+   "t": 56.391,
+   "midi": 80,
+   "instrument": "recorder"
+  },
+  {
+   "t": 56.6165,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 56.8421,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 57.0677,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 57.2932,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 57.7444,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 57.8617,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 57.9699,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 58.1955,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 58.4211,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 58.5383,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 58.8722,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 59.0977,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 59.3233,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 59.5489,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 59.8917,
+   "midi": 74,
+   "instrument": "recorder"
+  },
+  {
+   "t": 60.0,
+   "midi": 72,
+   "instrument": "recorder"
+  },
+  {
+   "t": 60.2256,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 60.4511,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 61.3534,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 61.4707,
+   "midi": 77,
+   "instrument": "recorder"
+  },
+  {
+   "t": 61.5789,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 61.8045,
+   "midi": 71,
+   "instrument": "recorder"
+  },
+  {
+   "t": 62.0301,
+   "midi": 76,
+   "instrument": "recorder"
+  },
+  {
+   "t": 62.1474,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 62.4812,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 62.7068,
+   "midi": 83,
+   "instrument": "recorder"
+  },
+  {
+   "t": 62.9323,
+   "midi": 86,
+   "instrument": "recorder"
+  },
+  {
+   "t": 63.1579,
+   "midi": 84,
+   "instrument": "recorder"
+  },
+  {
+   "t": 63.5008,
+   "midi": 83,
+   "instrument": "recorder"
+  },
+  {
+   "t": 63.609,
+   "midi": 81,
+   "instrument": "recorder"
+  },
+  {
+   "t": 63.8346,
+   "midi": 79,
+   "instrument": "recorder"
+  },
+  {
+   "t": 64.0602,
+   "midi": 78,
+   "instrument": "recorder"
+  },
+  {
+   "t": 64.2857,
+   "midi": 75,
+   "instrument": "recorder"
+  },
+  {
+   "t": 64.5113,
+   "midi": 76,
+   "instrument": "recorder"
+  }
+ ],
+ "beats": [
+  {
+   "i": 0,
+   "t": 0.0,
+   "bar": 1,
+   "beat": 1,
+   "downbeat": true,
+   "section": "hook",
+   "frame30": 0,
+   "frame60": 0
+  },
+  {
+   "i": 1,
+   "t": 0.4511,
+   "bar": 1,
+   "beat": 2,
+   "downbeat": false,
+   "section": "hook",
+   "frame30": 14,
+   "frame60": 27
+  },
+  {
+   "i": 2,
+   "t": 0.9023,
+   "bar": 1,
+   "beat": 3,
+   "downbeat": false,
+   "section": "hook",
+   "frame30": 27,
+   "frame60": 54
+  },
+  {
+   "i": 3,
+   "t": 1.3534,
+   "bar": 1,
+   "beat": 4,
+   "downbeat": false,
+   "section": "hook",
+   "frame30": 41,
+   "frame60": 81
+  },
+  {
+   "i": 4,
+   "t": 1.8045,
+   "bar": 2,
+   "beat": 1,
+   "downbeat": true,
+   "section": "hook",
+   "frame30": 54,
+   "frame60": 108
+  },
+  {
+   "i": 5,
+   "t": 2.2556,
+   "bar": 2,
+   "beat": 2,
+   "downbeat": false,
+   "section": "hook",
+   "frame30": 68,
+   "frame60": 135
+  },
+  {
+   "i": 6,
+   "t": 2.7068,
+   "bar": 2,
+   "beat": 3,
+   "downbeat": false,
+   "section": "hook",
+   "frame30": 81,
+   "frame60": 162
+  },
+  {
+   "i": 7,
+   "t": 3.1579,
+   "bar": 2,
+   "beat": 4,
+   "downbeat": false,
+   "section": "hook",
+   "frame30": 95,
+   "frame60": 189
+  },
+  {
+   "i": 8,
+   "t": 3.609,
+   "bar": 3,
+   "beat": 1,
+   "downbeat": true,
+   "section": "groove",
+   "frame30": 108,
+   "frame60": 217
+  },
+  {
+   "i": 9,
+   "t": 4.0602,
+   "bar": 3,
+   "beat": 2,
+   "downbeat": false,
+   "section": "groove",
+   "frame30": 122,
+   "frame60": 244
+  },
+  {
+   "i": 10,
+   "t": 4.5113,
+   "bar": 3,
+   "beat": 3,
+   "downbeat": false,
+   "section": "groove",
+   "frame30": 135,
+   "frame60": 271
+  },
+  {
+   "i": 11,
+   "t": 4.9624,
+   "bar": 3,
+   "beat": 4,
+   "downbeat": false,
+   "section": "groove",
+   "frame30": 149,
+   "frame60": 298
+  },
+  {
+   "i": 12,
+   "t": 5.4135,
+   "bar": 4,
+   "beat": 1,
+   "downbeat": true,
+   "section": "groove",
+   "frame30": 162,
+   "frame60": 325
+  },
+  {
+   "i": 13,
+   "t": 5.8647,
+   "bar": 4,
+   "beat": 2,
+   "downbeat": false,
+   "section": "groove",
+   "frame30": 176,
+   "frame60": 352
+  },
+  {
+   "i": 14,
+   "t": 6.3158,
+   "bar": 4,
+   "beat": 3,
+   "downbeat": false,
+   "section": "groove",
+   "frame30": 189,
+   "frame60": 379
+  },
+  {
+   "i": 15,
+   "t": 6.7669,
+   "bar": 4,
+   "beat": 4,
+   "downbeat": false,
+   "section": "groove",
+   "frame30": 203,
+   "frame60": 406
+  },
+  {
+   "i": 16,
+   "t": 7.218,
+   "bar": 5,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_1",
+   "frame30": 217,
+   "frame60": 433
+  },
+  {
+   "i": 17,
+   "t": 7.6692,
+   "bar": 5,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 230,
+   "frame60": 460
+  },
+  {
+   "i": 18,
+   "t": 8.1203,
+   "bar": 5,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 244,
+   "frame60": 487
+  },
+  {
+   "i": 19,
+   "t": 8.5714,
+   "bar": 5,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 257,
+   "frame60": 514
+  },
+  {
+   "i": 20,
+   "t": 9.0226,
+   "bar": 6,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_1",
+   "frame30": 271,
+   "frame60": 541
+  },
+  {
+   "i": 21,
+   "t": 9.4737,
+   "bar": 6,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 284,
+   "frame60": 568
+  },
+  {
+   "i": 22,
+   "t": 9.9248,
+   "bar": 6,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 298,
+   "frame60": 595
+  },
+  {
+   "i": 23,
+   "t": 10.3759,
+   "bar": 6,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 311,
+   "frame60": 623
+  },
+  {
+   "i": 24,
+   "t": 10.8271,
+   "bar": 7,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_1",
+   "frame30": 325,
+   "frame60": 650
+  },
+  {
+   "i": 25,
+   "t": 11.2782,
+   "bar": 7,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 338,
+   "frame60": 677
+  },
+  {
+   "i": 26,
+   "t": 11.7293,
+   "bar": 7,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 352,
+   "frame60": 704
+  },
+  {
+   "i": 27,
+   "t": 12.1805,
+   "bar": 7,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 365,
+   "frame60": 731
+  },
+  {
+   "i": 28,
+   "t": 12.6316,
+   "bar": 8,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_1",
+   "frame30": 379,
+   "frame60": 758
+  },
+  {
+   "i": 29,
+   "t": 13.0827,
+   "bar": 8,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 392,
+   "frame60": 785
+  },
+  {
+   "i": 30,
+   "t": 13.5338,
+   "bar": 8,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 406,
+   "frame60": 812
+  },
+  {
+   "i": 31,
+   "t": 13.985,
+   "bar": 8,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 420,
+   "frame60": 839
+  },
+  {
+   "i": 32,
+   "t": 14.4361,
+   "bar": 9,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_1",
+   "frame30": 433,
+   "frame60": 866
+  },
+  {
+   "i": 33,
+   "t": 14.8872,
+   "bar": 9,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 447,
+   "frame60": 893
+  },
+  {
+   "i": 34,
+   "t": 15.3383,
+   "bar": 9,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 460,
+   "frame60": 920
+  },
+  {
+   "i": 35,
+   "t": 15.7895,
+   "bar": 9,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 474,
+   "frame60": 947
+  },
+  {
+   "i": 36,
+   "t": 16.2406,
+   "bar": 10,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_1",
+   "frame30": 487,
+   "frame60": 974
+  },
+  {
+   "i": 37,
+   "t": 16.6917,
+   "bar": 10,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 501,
+   "frame60": 1002
+  },
+  {
+   "i": 38,
+   "t": 17.1429,
+   "bar": 10,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 514,
+   "frame60": 1029
+  },
+  {
+   "i": 39,
+   "t": 17.594,
+   "bar": 10,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 528,
+   "frame60": 1056
+  },
+  {
+   "i": 40,
+   "t": 18.0451,
+   "bar": 11,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_1",
+   "frame30": 541,
+   "frame60": 1083
+  },
+  {
+   "i": 41,
+   "t": 18.4962,
+   "bar": 11,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 555,
+   "frame60": 1110
+  },
+  {
+   "i": 42,
+   "t": 18.9474,
+   "bar": 11,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 568,
+   "frame60": 1137
+  },
+  {
+   "i": 43,
+   "t": 19.3985,
+   "bar": 11,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_1",
+   "frame30": 582,
+   "frame60": 1164
+  },
+  {
+   "i": 44,
+   "t": 19.8496,
+   "bar": 12,
+   "beat": 1,
+   "downbeat": true,
+   "section": "waltz",
+   "frame30": 595,
+   "frame60": 1191
+  },
+  {
+   "i": 45,
+   "t": 20.3008,
+   "bar": 12,
+   "beat": 2,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 609,
+   "frame60": 1218
+  },
+  {
+   "i": 46,
+   "t": 20.7519,
+   "bar": 12,
+   "beat": 3,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 623,
+   "frame60": 1245
+  },
+  {
+   "i": 47,
+   "t": 21.203,
+   "bar": 12,
+   "beat": 4,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 636,
+   "frame60": 1272
+  },
+  {
+   "i": 48,
+   "t": 21.6541,
+   "bar": 13,
+   "beat": 1,
+   "downbeat": true,
+   "section": "waltz",
+   "frame30": 650,
+   "frame60": 1299
+  },
+  {
+   "i": 49,
+   "t": 22.1053,
+   "bar": 13,
+   "beat": 2,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 663,
+   "frame60": 1326
+  },
+  {
+   "i": 50,
+   "t": 22.5564,
+   "bar": 13,
+   "beat": 3,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 677,
+   "frame60": 1353
+  },
+  {
+   "i": 51,
+   "t": 23.0075,
+   "bar": 13,
+   "beat": 4,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 690,
+   "frame60": 1380
+  },
+  {
+   "i": 52,
+   "t": 23.4586,
+   "bar": 14,
+   "beat": 1,
+   "downbeat": true,
+   "section": "waltz",
+   "frame30": 704,
+   "frame60": 1408
+  },
+  {
+   "i": 53,
+   "t": 23.9098,
+   "bar": 14,
+   "beat": 2,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 717,
+   "frame60": 1435
+  },
+  {
+   "i": 54,
+   "t": 24.3609,
+   "bar": 14,
+   "beat": 3,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 731,
+   "frame60": 1462
+  },
+  {
+   "i": 55,
+   "t": 24.812,
+   "bar": 14,
+   "beat": 4,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 744,
+   "frame60": 1489
+  },
+  {
+   "i": 56,
+   "t": 25.2632,
+   "bar": 15,
+   "beat": 1,
+   "downbeat": true,
+   "section": "waltz",
+   "frame30": 758,
+   "frame60": 1516
+  },
+  {
+   "i": 57,
+   "t": 25.7143,
+   "bar": 15,
+   "beat": 2,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 771,
+   "frame60": 1543
+  },
+  {
+   "i": 58,
+   "t": 26.1654,
+   "bar": 15,
+   "beat": 3,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 785,
+   "frame60": 1570
+  },
+  {
+   "i": 59,
+   "t": 26.6165,
+   "bar": 15,
+   "beat": 4,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 798,
+   "frame60": 1597
+  },
+  {
+   "i": 60,
+   "t": 27.0677,
+   "bar": 16,
+   "beat": 1,
+   "downbeat": true,
+   "section": "waltz",
+   "frame30": 812,
+   "frame60": 1624
+  },
+  {
+   "i": 61,
+   "t": 27.5188,
+   "bar": 16,
+   "beat": 2,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 826,
+   "frame60": 1651
+  },
+  {
+   "i": 62,
+   "t": 27.9699,
+   "bar": 16,
+   "beat": 3,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 839,
+   "frame60": 1678
+  },
+  {
+   "i": 63,
+   "t": 28.4211,
+   "bar": 16,
+   "beat": 4,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 853,
+   "frame60": 1705
+  },
+  {
+   "i": 64,
+   "t": 28.8722,
+   "bar": 17,
+   "beat": 1,
+   "downbeat": true,
+   "section": "waltz",
+   "frame30": 866,
+   "frame60": 1732
+  },
+  {
+   "i": 65,
+   "t": 29.3233,
+   "bar": 17,
+   "beat": 2,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 880,
+   "frame60": 1759
+  },
+  {
+   "i": 66,
+   "t": 29.7744,
+   "bar": 17,
+   "beat": 3,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 893,
+   "frame60": 1786
+  },
+  {
+   "i": 67,
+   "t": 30.2256,
+   "bar": 17,
+   "beat": 4,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 907,
+   "frame60": 1814
+  },
+  {
+   "i": 68,
+   "t": 30.6767,
+   "bar": 18,
+   "beat": 1,
+   "downbeat": true,
+   "section": "waltz",
+   "frame30": 920,
+   "frame60": 1841
+  },
+  {
+   "i": 69,
+   "t": 31.1278,
+   "bar": 18,
+   "beat": 2,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 934,
+   "frame60": 1868
+  },
+  {
+   "i": 70,
+   "t": 31.5789,
+   "bar": 18,
+   "beat": 3,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 947,
+   "frame60": 1895
+  },
+  {
+   "i": 71,
+   "t": 32.0301,
+   "bar": 18,
+   "beat": 4,
+   "downbeat": false,
+   "section": "waltz",
+   "frame30": 961,
+   "frame60": 1922
+  },
+  {
+   "i": 72,
+   "t": 32.4812,
+   "bar": 19,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_2",
+   "frame30": 974,
+   "frame60": 1949
+  },
+  {
+   "i": 73,
+   "t": 32.9323,
+   "bar": 19,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 988,
+   "frame60": 1976
+  },
+  {
+   "i": 74,
+   "t": 33.3835,
+   "bar": 19,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1002,
+   "frame60": 2003
+  },
+  {
+   "i": 75,
+   "t": 33.8346,
+   "bar": 19,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1015,
+   "frame60": 2030
+  },
+  {
+   "i": 76,
+   "t": 34.2857,
+   "bar": 20,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_2",
+   "frame30": 1029,
+   "frame60": 2057
+  },
+  {
+   "i": 77,
+   "t": 34.7368,
+   "bar": 20,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1042,
+   "frame60": 2084
+  },
+  {
+   "i": 78,
+   "t": 35.188,
+   "bar": 20,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1056,
+   "frame60": 2111
+  },
+  {
+   "i": 79,
+   "t": 35.6391,
+   "bar": 20,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1069,
+   "frame60": 2138
+  },
+  {
+   "i": 80,
+   "t": 36.0902,
+   "bar": 21,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_2",
+   "frame30": 1083,
+   "frame60": 2165
+  },
+  {
+   "i": 81,
+   "t": 36.5414,
+   "bar": 21,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1096,
+   "frame60": 2192
+  },
+  {
+   "i": 82,
+   "t": 36.9925,
+   "bar": 21,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1110,
+   "frame60": 2220
+  },
+  {
+   "i": 83,
+   "t": 37.4436,
+   "bar": 21,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1123,
+   "frame60": 2247
+  },
+  {
+   "i": 84,
+   "t": 37.8947,
+   "bar": 22,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_2",
+   "frame30": 1137,
+   "frame60": 2274
+  },
+  {
+   "i": 85,
+   "t": 38.3459,
+   "bar": 22,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1150,
+   "frame60": 2301
+  },
+  {
+   "i": 86,
+   "t": 38.797,
+   "bar": 22,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1164,
+   "frame60": 2328
+  },
+  {
+   "i": 87,
+   "t": 39.2481,
+   "bar": 22,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1177,
+   "frame60": 2355
+  },
+  {
+   "i": 88,
+   "t": 39.6992,
+   "bar": 23,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_2",
+   "frame30": 1191,
+   "frame60": 2382
+  },
+  {
+   "i": 89,
+   "t": 40.1504,
+   "bar": 23,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1205,
+   "frame60": 2409
+  },
+  {
+   "i": 90,
+   "t": 40.6015,
+   "bar": 23,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1218,
+   "frame60": 2436
+  },
+  {
+   "i": 91,
+   "t": 41.0526,
+   "bar": 23,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1232,
+   "frame60": 2463
+  },
+  {
+   "i": 92,
+   "t": 41.5038,
+   "bar": 24,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_2",
+   "frame30": 1245,
+   "frame60": 2490
+  },
+  {
+   "i": 93,
+   "t": 41.9549,
+   "bar": 24,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1259,
+   "frame60": 2517
+  },
+  {
+   "i": 94,
+   "t": 42.406,
+   "bar": 24,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1272,
+   "frame60": 2544
+  },
+  {
+   "i": 95,
+   "t": 42.8571,
+   "bar": 24,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1286,
+   "frame60": 2571
+  },
+  {
+   "i": 96,
+   "t": 43.3083,
+   "bar": 25,
+   "beat": 1,
+   "downbeat": true,
+   "section": "drop_2",
+   "frame30": 1299,
+   "frame60": 2598
+  },
+  {
+   "i": 97,
+   "t": 43.7594,
+   "bar": 25,
+   "beat": 2,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1313,
+   "frame60": 2626
+  },
+  {
+   "i": 98,
+   "t": 44.2105,
+   "bar": 25,
+   "beat": 3,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1326,
+   "frame60": 2653
+  },
+  {
+   "i": 99,
+   "t": 44.6617,
+   "bar": 25,
+   "beat": 4,
+   "downbeat": false,
+   "section": "drop_2",
+   "frame30": 1340,
+   "frame60": 2680
+  },
+  {
+   "i": 100,
+   "t": 45.1128,
+   "bar": 26,
+   "beat": 1,
+   "downbeat": true,
+   "section": "climax",
+   "frame30": 1353,
+   "frame60": 2707
+  },
+  {
+   "i": 101,
+   "t": 45.5639,
+   "bar": 26,
+   "beat": 2,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1367,
+   "frame60": 2734
+  },
+  {
+   "i": 102,
+   "t": 46.015,
+   "bar": 26,
+   "beat": 3,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1380,
+   "frame60": 2761
+  },
+  {
+   "i": 103,
+   "t": 46.4662,
+   "bar": 26,
+   "beat": 4,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1394,
+   "frame60": 2788
+  },
+  {
+   "i": 104,
+   "t": 46.9173,
+   "bar": 27,
+   "beat": 1,
+   "downbeat": true,
+   "section": "climax",
+   "frame30": 1408,
+   "frame60": 2815
+  },
+  {
+   "i": 105,
+   "t": 47.3684,
+   "bar": 27,
+   "beat": 2,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1421,
+   "frame60": 2842
+  },
+  {
+   "i": 106,
+   "t": 47.8195,
+   "bar": 27,
+   "beat": 3,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1435,
+   "frame60": 2869
+  },
+  {
+   "i": 107,
+   "t": 48.2707,
+   "bar": 27,
+   "beat": 4,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1448,
+   "frame60": 2896
+  },
+  {
+   "i": 108,
+   "t": 48.7218,
+   "bar": 28,
+   "beat": 1,
+   "downbeat": true,
+   "section": "climax",
+   "frame30": 1462,
+   "frame60": 2923
+  },
+  {
+   "i": 109,
+   "t": 49.1729,
+   "bar": 28,
+   "beat": 2,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1475,
+   "frame60": 2950
+  },
+  {
+   "i": 110,
+   "t": 49.6241,
+   "bar": 28,
+   "beat": 3,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1489,
+   "frame60": 2977
+  },
+  {
+   "i": 111,
+   "t": 50.0752,
+   "bar": 28,
+   "beat": 4,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1502,
+   "frame60": 3005
+  },
+  {
+   "i": 112,
+   "t": 50.5263,
+   "bar": 29,
+   "beat": 1,
+   "downbeat": true,
+   "section": "climax",
+   "frame30": 1516,
+   "frame60": 3032
+  },
+  {
+   "i": 113,
+   "t": 50.9774,
+   "bar": 29,
+   "beat": 2,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1529,
+   "frame60": 3059
+  },
+  {
+   "i": 114,
+   "t": 51.4286,
+   "bar": 29,
+   "beat": 3,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1543,
+   "frame60": 3086
+  },
+  {
+   "i": 115,
+   "t": 51.8797,
+   "bar": 29,
+   "beat": 4,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1556,
+   "frame60": 3113
+  },
+  {
+   "i": 116,
+   "t": 52.3308,
+   "bar": 30,
+   "beat": 1,
+   "downbeat": true,
+   "section": "climax",
+   "frame30": 1570,
+   "frame60": 3140
+  },
+  {
+   "i": 117,
+   "t": 52.782,
+   "bar": 30,
+   "beat": 2,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1583,
+   "frame60": 3167
+  },
+  {
+   "i": 118,
+   "t": 53.2331,
+   "bar": 30,
+   "beat": 3,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1597,
+   "frame60": 3194
+  },
+  {
+   "i": 119,
+   "t": 53.6842,
+   "bar": 30,
+   "beat": 4,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1611,
+   "frame60": 3221
+  },
+  {
+   "i": 120,
+   "t": 54.1353,
+   "bar": 31,
+   "beat": 1,
+   "downbeat": true,
+   "section": "climax",
+   "frame30": 1624,
+   "frame60": 3248
+  },
+  {
+   "i": 121,
+   "t": 54.5865,
+   "bar": 31,
+   "beat": 2,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1638,
+   "frame60": 3275
+  },
+  {
+   "i": 122,
+   "t": 55.0376,
+   "bar": 31,
+   "beat": 3,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1651,
+   "frame60": 3302
+  },
+  {
+   "i": 123,
+   "t": 55.4887,
+   "bar": 31,
+   "beat": 4,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1665,
+   "frame60": 3329
+  },
+  {
+   "i": 124,
+   "t": 55.9398,
+   "bar": 32,
+   "beat": 1,
+   "downbeat": true,
+   "section": "climax",
+   "frame30": 1678,
+   "frame60": 3356
+  },
+  {
+   "i": 125,
+   "t": 56.391,
+   "bar": 32,
+   "beat": 2,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1692,
+   "frame60": 3383
+  },
+  {
+   "i": 126,
+   "t": 56.8421,
+   "bar": 32,
+   "beat": 3,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1705,
+   "frame60": 3411
+  },
+  {
+   "i": 127,
+   "t": 57.2932,
+   "bar": 32,
+   "beat": 4,
+   "downbeat": false,
+   "section": "climax",
+   "frame30": 1719,
+   "frame60": 3438
+  },
+  {
+   "i": 128,
+   "t": 57.7444,
+   "bar": 33,
+   "beat": 1,
+   "downbeat": true,
+   "section": "final",
+   "frame30": 1732,
+   "frame60": 3465
+  },
+  {
+   "i": 129,
+   "t": 58.1955,
+   "bar": 33,
+   "beat": 2,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1746,
+   "frame60": 3492
+  },
+  {
+   "i": 130,
+   "t": 58.6466,
+   "bar": 33,
+   "beat": 3,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1759,
+   "frame60": 3519
+  },
+  {
+   "i": 131,
+   "t": 59.0977,
+   "bar": 33,
+   "beat": 4,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1773,
+   "frame60": 3546
+  },
+  {
+   "i": 132,
+   "t": 59.5489,
+   "bar": 34,
+   "beat": 1,
+   "downbeat": true,
+   "section": "final",
+   "frame30": 1786,
+   "frame60": 3573
+  },
+  {
+   "i": 133,
+   "t": 60.0,
+   "bar": 34,
+   "beat": 2,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1800,
+   "frame60": 3600
+  },
+  {
+   "i": 134,
+   "t": 60.4511,
+   "bar": 34,
+   "beat": 3,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1814,
+   "frame60": 3627
+  },
+  {
+   "i": 135,
+   "t": 60.9023,
+   "bar": 34,
+   "beat": 4,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1827,
+   "frame60": 3654
+  },
+  {
+   "i": 136,
+   "t": 61.3534,
+   "bar": 35,
+   "beat": 1,
+   "downbeat": true,
+   "section": "final",
+   "frame30": 1841,
+   "frame60": 3681
+  },
+  {
+   "i": 137,
+   "t": 61.8045,
+   "bar": 35,
+   "beat": 2,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1854,
+   "frame60": 3708
+  },
+  {
+   "i": 138,
+   "t": 62.2556,
+   "bar": 35,
+   "beat": 3,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1868,
+   "frame60": 3735
+  },
+  {
+   "i": 139,
+   "t": 62.7068,
+   "bar": 35,
+   "beat": 4,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1881,
+   "frame60": 3762
+  },
+  {
+   "i": 140,
+   "t": 63.1579,
+   "bar": 36,
+   "beat": 1,
+   "downbeat": true,
+   "section": "final",
+   "frame30": 1895,
+   "frame60": 3789
+  },
+  {
+   "i": 141,
+   "t": 63.609,
+   "bar": 36,
+   "beat": 2,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1908,
+   "frame60": 3817
+  },
+  {
+   "i": 142,
+   "t": 64.0602,
+   "bar": 36,
+   "beat": 3,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1922,
+   "frame60": 3844
+  },
+  {
+   "i": 143,
+   "t": 64.5113,
+   "bar": 36,
+   "beat": 4,
+   "downbeat": false,
+   "section": "final",
+   "frame30": 1935,
+   "frame60": 3871
+  }
+ ],
+ "stems": {
+  "_common_trim_db": 0.0,
+  "01_kick": {
+   "tracks": [
+    "kick"
+   ],
+   "peak_dbfs": -8.51
+  },
+  "02_drums": {
+   "tracks": [
+    "clap",
+    "tabor",
+    "tom",
+    "cym"
+   ],
+   "peak_dbfs": -12.68
+  },
+  "03_percussion": {
+   "tracks": [
+    "riq",
+    "shaker",
+    "frame",
+    "wood"
+   ],
+   "peak_dbfs": -14.84
+  },
+  "04_crowd": {
+   "tracks": [
+    "stomp",
+    "crowdclap"
+   ],
+   "peak_dbfs": -17.41
+  },
+  "05_bass": {
+   "tracks": [
+    "bass",
+    "sub"
+   ],
+   "peak_dbfs": -11.87
+  },
+  "06_lute": {
+   "tracks": [
+    "lute",
+    "chop"
+   ],
+   "peak_dbfs": -20.26
+  },
+  "07_strings": {
+   "tracks": [
+    "strings",
+    "fiddle",
+    "fiddle2",
+    "drone"
+   ],
+   "peak_dbfs": -13.73
+  },
+  "08_lead_recorder": {
+   "tracks": [
+    "recorder",
+    "flute"
+   ],
+   "peak_dbfs": -12.03
+  },
+  "09_shawm": {
+   "tracks": [
+    "shawm"
+   ],
+   "peak_dbfs": -18.08
+  },
+  "10_bells_organ": {
+   "tracks": [
+    "bell",
+    "organ"
+   ],
+   "peak_dbfs": -20.41
+  },
+  "11_fx": {
+   "tracks": [
+    "fx",
+    "boom"
+   ],
+   "peak_dbfs": -17.69
+  }
+ }
+}

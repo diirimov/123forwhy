@@ -1,0 +1,16 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="src/core.js"></script><script src="src/rig.js"></script>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+const g=ctx.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#2a2230');g.addColorStop(1,'#141018');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+const L={x:-0.7,warm:'#ffc27a',rim:'#ffd8a0',k:1};
+const t=1.0;
+// row 1 full body
+const row=[['jeanne',{pray:true,lidL:0.6,lidR:0.6,lookY:0.6}],['grandier',{pray:false,armL:{ik:[-60,140]},armR:{ik:[60,140]},browIn:0.3}],['sophie',{pray:false,armL:{ik:[-150,-230],bend:1},armR:{ik:[150,-230],bend:-1},handL:{curl:[0.1,0,0.1,0.2,0.3],spread:1},handR:{curl:[0.1,0,0.1,0.2,0.3],spread:1},lookY:-0.9,lidL:1.1,lidR:1.1,smile:0.3,head:0.25,glow:0.5}],['exorcist',{pray:false,armL:{ik:[-50,80]},armR:{ik:[110,-250],bend:-1},handR:{curl:[0.6,0.7,0.7,0.7,0.7],prop:'crucifix'},handL:{curl:[0.5,0.6,0.6,0.6,0.6]},browDown:0.8,mouthOpen:0.5}]];
+row.forEach(([k,o],i)=>drawChar(ctx,CAST[k],P(Object.assign({x:140+i*265,y:900,s:0.95*0.9,light:L},o))));
+// row 2 kneeling + others
+const row2=[['agnes',{kneel:1,lidL:0,lidR:0}],['marthe',{kneel:1,browIn:1,lidL:1.3,lidR:1.3,mouthOpen:0.5,mouthWide:0.8,pupil:0.7,pray:false,armL:{ik:[-40,-60]},armR:{ik:[40,-60]},handL:{curl:[0.3,0.2,0.3,0.4,0.5]},handR:{curl:[0.3,0.2,0.3,0.4,0.5]}}],['priest',{}],['judge',{pray:false,armL:{ik:[-200,-60],bend:1},armR:{ik:[60,140]},handL:{curl:[0.7,0,0.9,0.9,0.9]},browDown:1}]];
+row2.forEach(([k,o],i)=>drawChar(ctx,CAST[k],P(Object.assign({x:140+i*265,y:1500,s:0.86,light:L},o))));
+const tp=[townsperson(3),townsperson(8),townsperson(11),townsperson(21)];
+tp.forEach((ch,i)=>drawChar(ctx,ch,P({x:140+i*265,y:1900,s:0.5,light:L,pray:false,armL:{ik:[-40,120]},armR:{ik:[40,120]},browIn:0.6,lidL:1.2,lidR:1.2})));
+</script></body></html>

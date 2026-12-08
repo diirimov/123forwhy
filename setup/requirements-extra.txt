@@ -1,0 +1,4 @@
+# Only for rebuilding the Python/Skia episodes (Danse Macabre, Dark Christmas Legends) and image tools.
+skia-python>=87.5
+opencv-python-headless>=4.8
+pillow>=10

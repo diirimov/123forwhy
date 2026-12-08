@@ -1,0 +1,109 @@
+0.0000	3.4286	SECTION intro_hook
+3.4286	10.2857	SECTION groove
+10.2857	20.5714	SECTION layers
+20.5714	30.8571	SECTION dark
+30.8571	34.2857	SECTION bass_hook
+34.2857	37.7143	SECTION deception
+37.7143	41.1429	SECTION return
+41.1429	51.4286	SECTION full_dance
+51.4286	60.0000	SECTION finale
+0.0000	0.0000	HOOK at 0.000 s: D5-A4-D5-F5-E5-D5-A5 (harp, marimba, ocarina); distant bell; low conga
+1.5000	1.5000	knock-knock on a door answers the call (1.500 s, 1.607 s)
+1.7143	1.7143	the response falls to the low A (Bb -> A7)
+2.5714	2.5714	BEAT ENTRANCE at 2.571 s: kick, slide bass, clap; conga run into the drop
+3.0000	3.0000	the MOSQUITO (A5-Bb5-A5 wing flutter) answers the response
+3.4286	3.4286	DROP: cannon boom + crash; groove + recorder hook
+5.1429	5.1429	response + mosquito sting
+6.8571	6.8571	the fiddle doubles the hook
+9.4286	9.4286	response lands on C#5 (G minor -> A7); jawbone rattle; tom fill
+10.2857	10.2857	LAYERS: bongos + guiro; marimba answers the call; bouncing bass
+11.3571	11.3571	marimba answers the call: D6-C6-A5-F5-E5
+14.5714	14.5714	the call climbs higher: G5-A5-C6
+17.1429	17.1429	THE JIG: a quick, playful second tune on recorder + fiddle + marimba (Bb -> C)
+19.7143	19.7143	jig ends on C#5; mosquito pair; tom fill + snare roll into the dark section
+20.5714	20.5714	DARK: cannon; bell tolls on G; the hook drops to the tenor recorder in G minor
+24.0000	24.0000	the hook in D Phrygian (E-flat); bell on D
+24.2143	24.2143	a haunting high fiddle descant floats above the hook (A5 -> D6 -> Bb5 -> A5)
+27.4286	27.4286	THE FEVER CLIMB: D5-F5-Bb5 and back, bell on B-flat
+30.2143	30.2143	the line falls to C#5 over A7 flat-nine; the mosquito SWARM rises A-Bb-C#-D; snare roll
+30.8571	30.8571	THE BASS PLAYS THE HOOK (D2-A1-D2-F2-E2-D2-A2) with marimba doubling; recorder echoes the long notes
+33.8571	33.8571	STOP on A7 (kick keeps going): mosquito climbs A-Bb-C#-D, we expect D minor...
+34.2857	34.2857	DECEPTIVE CADENCE: B-flat MAJOR (false hope). Harp ripples, ocarina + recorder sing the hook in major
+36.0000	36.0000	minor creeps back: C7 -> A7 flat-nine; the line hangs on C#5
+36.8571	36.8571	BUILD: conga roll, snare roll, riser, mosquito swarm -> the groove returns stronger
+37.7143	37.7143	RETURN: cannon + crash + bell; groove back with cowbell and the full hook
+41.1429	41.1429	FULL DANCE: the hook now climbs to D6 (CALL_HI); cowbell, bongos, marimba ostinato
+45.6429	45.6429	THE HOOK CATCHES THE MOSQUITO: the long A5 becomes A-A-Bb-A (recorder + soprano + fiddle)
+48.0000	48.0000	CALL_HI with the soprano an octave up
+49.7143	49.7143	Phrygian E-flat -> A7 flat-nine: the push into the finale; mosquito swarm + snare roll
+51.4286	51.4286	FINALE: cannon + bells; the hook in two octaves (recorder, soprano, fiddles, marimba)
+54.8571	54.8571	last call: the mosquito-hook again, cowbell + bells
+57.6429	57.6429	THE RESOLUTION: Bb -> A7 -> D minor at 57.643 s (cannon, bell, crash, timpani)
+58.2857	58.2857	TURNAROUND: drums thin out, harp + marimba echo the call, the mosquito sting leads back to 0.000 s
+0.0000	0.0000	[bell]
+0.0000	0.0000	[hook]
+1.5000	1.5000	[knock]
+2.5714	2.5714	[beat_in]
+3.0000	3.0000	[fill]
+3.0000	3.0000	[mosquito]
+3.4286	3.4286	[cannon]
+3.4286	3.4286	[bell]
+4.9286	4.9286	[knock]
+6.4286	6.4286	[mosquito]
+8.3571	8.3571	[knock]
+9.8571	9.8571	[mosquito]
+9.8571	9.8571	[fill]
+10.0714	10.0714	[rattle]
+13.2857	13.2857	[mosquito]
+15.0000	15.0000	[knock]
+16.7143	16.7143	[mosquito]
+16.7143	16.7143	[fill]
+18.0000	18.0000	[rattle]
+19.7143	19.7143	[mosquito]
+20.1429	20.1429	[fill]
+20.5714	20.5714	[cannon]
+20.5714	20.5714	[bell]
+22.0714	22.0714	[knock]
+23.5714	23.5714	[mosquito]
+24.0000	24.0000	[bell]
+25.5000	25.5000	[knock]
+27.0000	27.0000	[rattle]
+27.0000	27.0000	[mosquito]
+27.1071	27.1071	[fill]
+27.4286	27.4286	[bell]
+30.2143	30.2143	[mosquito]
+32.3571	32.3571	[knock]
+33.8571	33.8571	[stop]
+33.8571	33.8571	[mosquito]
+33.8571	33.8571	[stop]
+35.6786	35.6786	[mosquito]
+37.0714	37.0714	[mosquito]
+37.2857	37.2857	[fill]
+37.7143	37.7143	[cannon]
+37.7143	37.7143	[bell]
+39.2143	39.2143	[knock]
+40.7143	40.7143	[mosquito]
+40.7143	40.7143	[fill]
+41.1429	41.1429	[cannon]
+42.6429	42.6429	[knock]
+44.1429	44.1429	[mosquito]
+44.2500	44.2500	[fill]
+45.6429	45.6429	[hook_mosquito]
+45.6429	45.6429	[mosquito]
+47.5714	47.5714	[rattle]
+47.5714	47.5714	[mosquito]
+49.5000	49.5000	[knock]
+50.7857	50.7857	[mosquito]
+51.0000	51.0000	[fill]
+51.4286	51.4286	[cannon]
+51.4286	51.4286	[bell]
+51.4286	51.4286	[bell]
+52.9286	52.9286	[knock]
+54.4286	54.4286	[mosquito]
+55.9286	55.9286	[mosquito]
+56.2500	56.2500	[fill]
+57.6429	57.6429	[cannon]
+57.6429	57.6429	[bell]
+57.6429	57.6429	[resolve]
+59.1429	59.1429	[knock]
+59.5714	59.5714	[mosquito]
