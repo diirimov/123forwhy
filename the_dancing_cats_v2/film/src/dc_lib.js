@@ -30,3 +30,30 @@ function hvArm(ctx, sx, sy, ex, ey, wx, wy, s, P, Lt, o = {}) {
         ctx.strokeStyle = shadeA(sc.col, 0.75, 0.7); ctx.lineWidth = 4; const a = Math.atan2(wy - ey, wx - ex), nx = -Math.sin(a), ny = Math.cos(a); ctx.beginPath(); ctx.moveTo(cx + nx * w1 * 0.86, cy + ny * w1 * 0.86); ctx.lineTo(cx - nx * w1 * 0.86, cy - ny * w1 * 0.86); ctx.stroke(); }
 }
 function hvShoulder(x, y, s, P, side, ex = {}) { const w = (P.female ? 300 : 340); return [x + side * w * s, y + (370 - (ex.shoulders || 0) * 34) * s]; }
+
+// ---------------------------------------------------------------- life for every face (THE DANCING CATS)
+// Every hvFace call (foreground or background) gets: a blink track unless the shot sets one, breathing (the bust
+// rises a little, the shoulders with it), and a slow, never-repeating drift of the head (yaw / pitch / roll) and
+// gaze, scaled down for characters a shot is directing precisely (ex.still = 0..1 damps it).
+const _hvFace0 = hvFace;
+hvFace = function (ctx, x, y, s, P, ex, Lt, t, o) {
+    const e = Object.assign({}, ex || {}), sd = (P && P.seed) || 1, k = 1 - clamp(e.still || 0);
+    if (e.blink === undefined) e.blink = hxBlink(t, sd, 2.6 + hash(sd) * 2.2);
+    const br = Math.sin(t * TAU / (3.4 + hash(sd + 3) * 1.2) + sd);
+    e.yaw = (e.yaw || 0) + k * fbm(t * 0.35, sd + 1) * 0.07; e.pitch = (e.pitch || 0) + k * (fbm(t * 0.3, sd + 2) * 0.04 + br * 0.008);
+    e.roll = (e.roll || 0) + k * fbm(t * 0.25, sd + 4) * 0.025;
+    e.lookX = (e.lookX || 0) + k * fbm(t * 0.5, sd + 5) * 0.06; e.lookY = (e.lookY || 0) + k * fbm(t * 0.45, sd + 6) * 0.04;
+    e.breath = Math.max(e.breath || 0, 0.15 + 0.1 * br);
+    return _hvFace0(ctx, x + k * fbm(t * 0.3, sd + 7) * 4 * s, y - br * 3.5 * s, s, P, e, Lt, t, o);
+};
+
+// a hand with a clothed forearm: ttHand plus a sleeve over the forearm from just behind the wrist (o.sleeve = colour)
+function dcHand(ctx, x, y, s, rot, side, S, Lt, o = {}) {
+    const al = o.armLen ?? 420; ttHand(ctx, x, y, s, rot, side, S, Lt, Object.assign({}, o, { armLen: al }));
+    if (!o.sleeve) return; const c = o.sleeve, y0 = o.cuff ?? 140;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * side, s);
+    ctx.fillStyle = lg(ctx, -70, 0, 70, 0, [[0, shadeA(c, 0.45, 1)], [0.55, c], [1, shadeA(c, 0.5, 1)]]); ctx.beginPath(); ctx.moveTo(-58, y0); ctx.quadraticCurveTo(0, y0 - 14, 58, y0); ctx.lineTo(76, al + 300); ctx.lineTo(-76, al + 300); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = shadeA(c, 0.7, 0.6); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-58, y0); ctx.quadraticCurveTo(0, y0 - 14, 58, y0); ctx.stroke();
+    ctx.strokeStyle = shadeA(c, 0.6, 0.3); ctx.lineWidth = 3; for (const k of [-0.4, 0.3]) { ctx.beginPath(); ctx.moveTo(k * 60, y0 + 60); ctx.quadraticCurveTo(k * 80 + 10, y0 + 200, k * 70, al + 200); ctx.stroke(); }
+    ctx.restore();
+}

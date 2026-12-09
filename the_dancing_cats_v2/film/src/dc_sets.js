@@ -65,11 +65,13 @@ function dcBoat(ctx, x, y, s, t, T, o = {}) {
     // a small cabin (the wheelhouse) and the mast with a furled sail
     if (o.cabin !== false) { ctx.fillStyle = lg(ctx, -150, 0, 0, 0, [[0, shade(wood, 0.15)], [1, shade(wood, 0.35)]]); ctx.fillRect(-170, -190, 150, 110); ctx.fillStyle = shade(T.roof, 0.1); ctx.fillRect(-184, -202, 178, 16);
         ctx.fillStyle = o.lit ? 'rgba(255,200,120,0.9)' : col(T.sky[2], 0.6); ctx.fillRect(-150, -170, 40, 30); ctx.fillRect(-90, -170, 40, 30); if (o.lit) glow(ctx, -100, -150, 120, '#ffb060', 0.4); }
+    if (o.mast !== false) {
     ctx.strokeStyle = shade(wood, 0.5); ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(80, -95); ctx.lineTo(70, -460); ctx.stroke();
     ctx.strokeStyle = col(T.ink, 0.6); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(70, -450); ctx.lineTo(370, -110); ctx.moveTo(70, -450); ctx.lineTo(-320, -75); ctx.stroke();
     ctx.fillStyle = dcM('#c8b89a', T.haze, 0.3); ctx.beginPath(); ctx.moveTo(64, -420); ctx.quadraticCurveTo(30, -300, 60, -170); ctx.lineTo(80, -170); ctx.quadraticCurveTo(100, -300, 78, -420); ctx.closePath(); ctx.fill();
     // a flag at the masthead, fluttering
     const fl = Math.sin(t * 7 + x) * 6; ctx.fillStyle = o.flag || '#b8302a'; ctx.beginPath(); ctx.moveTo(70, -460); ctx.quadraticCurveTo(100, -462 + fl, 128, -455 + fl); ctx.lineTo(126, -430 + fl); ctx.quadraticCurveTo(100, -436 + fl, 70, -432); ctx.closePath(); ctx.fill();
+    }
     ctx.restore();
 }
 // ---------------------------------------------------------------- black pine, wind-bent

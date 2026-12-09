@@ -25,7 +25,7 @@ const CATS = {
     saba: { name: 'saba', base: '#8a8a86', belly: '#d8d4cc', patches: [], eye: '#9ab840', eye2: '#5a7a2a', nose: '#c87a76', pads: '#4a3a3a', inner: '#d8a0a0', bob: false, seed: 13, stripes: 1, stripeCol: '#2e2e30' },
 };
 const CAT_L = { upF: 66, foreF: 84, upH: 82, shinH: 92, metH: 58, wristH: 24 };
-const CAT_INK = '#1c120e', CAT_INK_S = 'rgba(28,18,14,0.62)';
+const CAT_INK = '#1c120e', CAT_INK_S = 'rgba(28,18,14,0.42)';
 // ---------------------------------------------------------------- fur texture tiles (made once per colour)
 function catFurTile(c) {
     return ttTex('catfur' + c, 64, 128, (x, w, h) => {
@@ -107,7 +107,7 @@ function catDrawLeg(ctx, C, L, p, Lt, t, s) {
     const bands = (A, B, n, w, lw) => () => { if (!C.stripes) return; ctx.strokeStyle = col(C.stripeCol, 0.5); ctx.lineWidth = lw; for (let k = 1; k < n; k++) { const u = k / n, q = [lerp(A[0], B[0], u), lerp(A[1], B[1], u)]; ctx.beginPath(); ctx.moveTo(q[0] - w, q[1] - 4); ctx.quadraticCurveTo(q[0], q[1] + 6, q[0] + w, q[1] - 4); ctx.stroke(); } };
     if (L.front) {
         // forearm + pastern: a straight column, a little wider at the elbow and the wrist
-        const lower = () => catChainPath(ctx, [[T[0] + 4, T[1] - 30], [lerp(T[0], J[0], 0.5), lerp(T[1], J[1], 0.5)], J, [lerp(J[0], Wr[0], 0.5), lerp(J[1], Wr[1], 0.5)], Wr, [Pw[0] + 6, Pw[1] - 10]], [30, 27, 21, 16, 14, 13]);
+        const lower = () => catChainPath(ctx, [[T[0] + 4, T[1] - 30], [lerp(T[0], J[0], 0.5), lerp(T[1], J[1], 0.5)], J, [lerp(J[0], Wr[0], 0.5), lerp(J[1], Wr[1], 0.5)], Wr, [Pw[0] + 6, Pw[1] - 10]], [34, 29, 22, 16, 14, 13]);
         shapeFill(lower, a2 - Math.PI / 2, bands(J, Wr, 4, 30, 8));
         // the upper arm (mostly inside the chest): a soft mass from the shoulder to the elbow
         // the elbow's point of fur behind the forearm
@@ -117,9 +117,10 @@ function catDrawLeg(ctx, C, L, p, Lt, t, s) {
         const thigh = () => { ctx.save(); ctx.translate(lerp(T[0], J[0], 0.42), lerp(T[1], J[1], 0.42)); ctx.rotate(a1); ctx.beginPath(); ctx.ellipse(0, 0, Math.hypot(J[0] - T[0], J[1] - T[1]) / 2 + 30, 42, 0, 0, TAU); ctx.restore(); };
         const shapeFill2 = (path, a, mark) => { path(); ctx.fillStyle = shade(base, dim); ctx.fill(); ctx.save(); path(); ctx.clip(); catFur(ctx, base, T[0], T[1], 600, 600, a, s, 0.55); if (mark) mark();
             ctx.fillStyle = lg(ctx, 0, T[1] - 40, 0, J[1] + 40, [[0, 'rgba(0,0,0,0)'], [1, col(amb, 0.3)]]); ctx.fillRect(-3000, -3000, 6000, 6000); ctx.restore();
-            ctx.save(); ctx.beginPath(); ctx.rect(-3000, T[1] - 6, 6000, 6000); ctx.clip(); ctx.strokeStyle = CAT_INK_S; ctx.lineWidth = 2.08; path(); ctx.stroke(); ctx.restore();
-            ctx.save(); ctx.beginPath(); ctx.rect(-3000, T[1] - 60, 6000, 54); ctx.clip(); ctx.strokeStyle = col(CAT_INK, 0.25); ctx.lineWidth = 2; path(); ctx.stroke(); ctx.restore(); };
-        const lower = () => catChainPath(ctx, [J, [lerp(J[0], Wr[0], 0.5), lerp(J[1], Wr[1], 0.5)], Wr, [lerp(Wr[0], Pw[0], 0.5), lerp(Wr[1], Pw[1], 0.5)], [Pw[0] + 4, Pw[1] - 10]], [20, 15, 11, 12, 12]);
+            // no outline: the thigh is part of the body; only a soft occlusion shadow along its lower curve and a fine edge at the very bottom
+            ctx.save(); path(); ctx.clip(); ctx.filter = 'blur(7px)'; ctx.strokeStyle = col(amb, 0.4); ctx.lineWidth = 16; ctx.translate(0, 6); path(); ctx.stroke(); ctx.restore();
+            ctx.save(); ctx.beginPath(); ctx.rect(-3000, J[1] - 10, 6000, 6000); ctx.clip(); ctx.strokeStyle = col(CAT_INK, 0.3); ctx.lineWidth = 1.6; path(); ctx.stroke(); ctx.restore(); };
+        const lower = () => catChainPath(ctx, [J, [lerp(J[0], Wr[0], 0.5), lerp(J[1], Wr[1], 0.5)], Wr, [lerp(Wr[0], Pw[0], 0.5), lerp(Wr[1], Pw[1], 0.5)], [Pw[0] + 4, Pw[1] - 10]], [27, 17, 12, 12, 12]);
         shapeFill(lower, a2 - Math.PI / 2, bands(J, Wr, 3, 22, 7));
         if (L.near) shapeFill2(thigh, a1 - Math.PI / 2, () => {
             if (C.name === 'mike') { ctx.fillStyle = col(C.patches[0][0], 0.95); ctx.filter = 'blur(2px)'; ellipse(ctx, T[0] - 30, T[1] - 10, 60, 48, 0.4); ctx.fill(); ctx.filter = 'none'; }
@@ -307,6 +308,14 @@ function catHead(ctx, x, y, s, C, ex, Lt, t) {
 // ---------------------------------------------------------------- the whole cat (side view, head turned 3/4 to camera)
 // x, y: ground point under the body centre; s scale; dir 1 faces right. o.flip: horizontal squash for turning (circling)
 function catFig(ctx, x, y, s, C, p, Lt, t, o = {}) {
+    // life: breathing (fast and shallow when ill), a slow sway of the spine, the head never quite still, blinks, ear flicks
+    if (o.life !== false) { const sd = C.seed || 1, br = Math.sin(t * TAU * (1.1 + 0.6 * clamp(p.trem))) * (1 + p.trem);
+        p = Object.assign({}, p, { sy: p.sy + br * 2.2, hy: p.hy + br * 1.2, breath: (p.breath || 0) + br * 0.6, neck: p.neck + fbm(t * 0.9, sd + 3) * 0.08,
+            headX: (p.headX || 0) + fbm(t * 0.7, sd + 9) * 6, headY: (p.headY || 0) + fbm(t * 0.8, sd + 11) * 4 + br,
+            tail: Object.assign({}, p.tail, { wag: (p.tail.wag || 0) + 0.25 * Math.sin(t * 1.3 + sd) }) });
+        const hd = Object.assign({}, p.head), ph = ((t + hash(sd) * 4) % 3.7) / 3.7, flick = Math.max(0, Math.sin(t * 0.9 + sd) - 0.93) * 12;
+        if (hd.blink === undefined) hd.blink = ph > 0.96 ? Math.sin((ph - 0.96) / 0.04 * Math.PI) : 0;
+        hd.earR = (hd.earR || 0) + flick * 0.35; hd.roll = (hd.roll || 0) + fbm(t * 0.6, sd + 21) * 0.05; p.head = hd; }
     const dir = o.dir ?? 1, sq = o.sq ?? 1, tr = catTrem(t, p.trem, C.seed);
     const Lt2 = dir < 0 ? Object.assign({}, Lt, { x: -(Lt.x ?? 0.5) }) : Lt;
     ctx.save(); ctx.translate(x + tr[0] * s * 0.6, y); ctx.scale(s * dir * sq, s); ctx.rotate(p.roll || 0); ctx.translate(0, tr[1] * 0.5);
@@ -343,18 +352,20 @@ function catTrembleStand(t, k = 1, o = {}) { // (offsets relative to the default
 // (in this side view the lurch reads as a lurch toward / away from camera: small scale change and roll), head bobbing
 function catAtaxia(t, k = 1, o = {}) {
     const ph = t * 2.4, st = Math.floor(ph), u = ph - st, r = hash(st * 7.3 + 1);
-    const lurch = Math.sin(t * 1.7) * 0.12 * k + (r - 0.5) * 0.1 * k, bob = Math.sin(t * 5.2) * 0.12 * k;
+    const lurch = Math.sin(t * 1.7) * 0.12 * k + fbm(t * 1.1, 17) * 0.12 * k, bob = Math.sin(t * 5.2) * 0.1 * k + fbm(t * 2.3, 5) * 0.06 * k;
     const p = catPose({ sx: 108, sy: -232 + 14 * Math.abs(Math.sin(t * 2.4)) * k, hx: -116, hy: -224, arch: 0.12, roll: lurch * 0.5, trem: 0.7 * k, claw: 0.3,
         neck: -0.3 + bob, head: Object.assign({ pupil: 0.85, roll: lurch * 1.6 + 0.2 * k, ears: 0.2, nyst: 0.6 * k, drool: 0.4 * k, whisk: -0.3 }, o.head || {}) });
     const legs = ['FN', 'HF', 'FF', 'HN'], mv = legs[st % 4];
-    for (const L_ of legs) { const base = p.feet[L_][0]; p.feet[L_][0] = base + (hash(st * 3 + L_.charCodeAt(0) + L_.charCodeAt(1)) - 0.5) * 60 * k; }
-    p.lift[mv] = Math.sin(u * Math.PI) * 46 * k; p.feet[mv][0] += (u - 0.5) * 50;
-    if (r > 0.55) p.knuckle[legs[(st + 1) % 4]] = 0.9 * k;   // a paw placed on its back
+    // each foot's misplacement blends from one step to the next (smooth), only the stepping foot travels
+    for (const L_ of legs) { const base = p.feet[L_][0], c0 = L_.charCodeAt(0) + L_.charCodeAt(1), a = hash(st * 3 + c0) - 0.5, b = hash((st + 1) * 3 + c0) - 0.5;
+        p.feet[L_][0] = base + lerp(a, b, L_ === mv ? smoother(u) : smooth(clamp(u * 3 - 2))) * 60 * k; }
+    p.lift[mv] = Math.sin(u * Math.PI) * 46 * k;
+    const kl = legs[(st + 1) % 4], kv = (r > 0.55 ? 1 : 0); p.knuckle[kl] = 0.9 * k * kv * Math.sin(clamp(u * 1.4) * Math.PI);   // a paw rolled onto its back, and corrected
     return p;
 }
 // the "dance": the cat turns on the spot, again and again (circling), stumbling, falls onto its side and paddles
 function catSpin(t, rate = 1.2, k = 1) {
-    const ph = t * rate, turn = Math.cos(ph * Math.PI), dir = turn >= 0 ? 1 : -1, sq = Math.max(0.18, Math.abs(turn));
+    const ph = t * rate, turn = Math.cos(ph * Math.PI), dir = turn >= 0 ? 1 : -1, sq = 0.5 + 0.5 * Math.pow(Math.abs(turn), 0.6);
     const p = catPose({ sx: 108, sy: -228, hx: -116, hy: -218, arch: 0.35 * k, trem: 0.8 * k, neck: -0.1 + Math.sin(t * 6) * 0.15, claw: 0.4,
         feet: { FN: [150, 0], FF: [96, 0], HN: [-110, 0], HF: [-176, 0] }, lift: { FN: Math.max(0, Math.sin(t * 9)) * 40 * k, HF: Math.max(0, Math.sin(t * 9 + 2)) * 34 * k },
         head: { pupil: 1, ears: 0.6, mouth: 0.25 + 0.2 * Math.sin(t * 4), nyst: 0.8, drool: 0.6, whisk: -0.5, roll: 0.25 * Math.sin(t * 3) }, tail: { a: -2.2, curl: 0.8, wag: 1 } });

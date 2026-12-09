@@ -3,10 +3,10 @@
  "voice": "assets/audio/narration.wav",
  "voice_start": 0.09,
  "voice_end": 3.155,
- "duck_db": 4.0,
- "music_identical_from_s": 3.235,
+ "duck_db": 3.0,
+ "music_identical_from_s": 3.275,
  "identical": true,
  "gain_db": 0.0,
- "mix_lufs": -9.69,
+ "mix_lufs": -9.66,
  "true_peak_dbtp": -1.15
 }

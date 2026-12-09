@@ -1,9 +1,9 @@
 // ============================================================================
 // THE DANCING CATS · V2 · THE OPENING (0 – 7.067): no establishing shot. The film starts on the symptom.
 //  0.000  S1  ECU: a cat's forepaws on the wet planks at dawn, trembling; the claws grip on the odaiko; the toes
-//             twitch on the shamisen notes; the near paw lifts (0.66), hangs, and comes down on its back (knuckled)
-//             on the kachi at 1.325. Slow push-in. Voice: "In 1956 …"
-//  1.767  S2  pull back: the whole cat on the pier, legs splayed, fighting for balance; it lurches on "dancing" (2.43)
+//             twitch on the shamisen notes; the near paw lifts (0.3), hangs, and comes down on its back (knuckled)
+//             on the kachi at 0.882. Slow push-in. Voice: "In 1956 …" (cut on the kachi at 1.105: about one second)
+//  1.105  S2  pull back: the whole cat on the pier, legs splayed, fighting for balance; it lurches on "dancing" (2.43)
 //  2.650  S3  ECU: its eyes. Pupils blow wide on the chu (2.873); the eyes flick (nystagmus) under the shime roll
 //  3.533  S4  THE DROP. Low angle from the planks: the cat spinning in the foreground; above it the villagers lean in,
 //             backlit by the sunrise; flash on the odaiko; title MINAMATA, JAPAN · 1956 blows in like sea spray
@@ -35,7 +35,7 @@ function dcPuddle(ctx, t, x, y, rx, ry, gy, fn, o = {}) {
     ctx.strokeStyle = 'rgba(255,220,180,0.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
 }
 // ---------------------------------------------------------------- S1 · 0.000 the paws
-shot(0, 1.767, (ctx, lt, t, dur) => {
+shot(0, 1.105, (ctx, lt, t, dur) => {
     const C = CATS.mike, z = 1 + 0.07 * easeInOut(lt / dur, 2), hit = decayFrom('odaiko', t, 0.45), hk = noteOn('hook', t, 0.09);
     ctx.save(); ctx.translate(540, 1560); ctx.scale(z, z); ctx.translate(-540, -1560);
     const cam = { x: 0, y: -260, z: 1, r: 0 };
@@ -45,21 +45,21 @@ shot(0, 1.767, (ctx, lt, t, dur) => {
     ctx.fillStyle = lg(ctx, 0, 1460, 0, 1560, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(10,8,14,0)']]); ctx.fillRect(0, 1460, W, 100);
     // the paws: the far one (left) dimmer; the near one (right, the orange patch) is the one that fails
     const trem = 0.5 + 0.45 * lt / dur + 0.4 * hit, claw = clamp(0.25 + 0.75 * hit + 0.3 * hk);
-    const lift = 0.55 * bump(t, 0.6, 0.86, 1.08, 1.325), kn = 0.9 * smooth(span(t, 1.0, 1.325)), land = decayFrom('kachi', t, 0.12) * (t > 1.3 ? 1 : 0);
+    const lift = 0.55 * bump(t, 0.3, 0.5, 0.7, 0.882), kn = 0.9 * smooth(span(t, 0.62, 0.882)), land = decayFrom('kachi', t, 0.12) * (t > 0.86 ? 1 : 0);
     const farP = c => catPawECU(c, C, 300, 1700, 1.55, t, LT_DAWNB, { trem, claw: claw * 0.9, dim: 0.22, seed: 2, lean: 0.07, spread: 0.2 + 0.25 * hk, top: -720 });
     const nearP = c => catPawECU(c, C, 790, 1790 - land * 10, 1.72, t, LT_DAWNB, { trem: trem + land, claw: clamp(claw * (1 - kn * 0.6)), lift, knuckle: kn, seed: 3, patch: true, lean: -0.05 + lift * 0.1 + kn * 0.05, spread: 0.2 + 0.3 * hk, top: -700 });
-    dcPuddle(ctx, t, 640, 1850, 440, 64, 1790, nearP, { hits: [0, 1.325] });
+    dcPuddle(ctx, t, 640, 1850, 440, 64, 1790, nearP, { hits: [0, 0.882] });
     farP(ctx); nearP(ctx);
     // the chest and the breast fur over the tops of the legs, out of focus, breathing fast
     softA(ctx, 's1ch', 4, c => catChestECU(c, C, 545, 330, 1.45, t, LT_DAWNB, { trem: 0.7 }));
     dcScratch(ctx, 300, 1710, 1.55, claw * 0.8, 3); dcScratch(ctx, 790, 1800, 1.7, claw * (1 - kn) * 0.8, 5);
     // a drop of water shaken off the lifted paw
-    if (t > 0.9 && t < 1.5) { const u = (t - 0.9) / 0.6; ctx.fillStyle = 'rgba(255,236,210,0.8)'; ellipse(ctx, 800 + u * 40, 1700 - 140 * lift + u * u * 300, 5, 7); ctx.fill(); }
+    if (t > 0.5 && t < 1.1) { const u = (t - 0.5) / 0.6; ctx.fillStyle = 'rgba(255,236,210,0.8)'; ellipse(ctx, 800 + u * 40, 1700 - 140 * lift + u * u * 300, 5, 7); ctx.fill(); }
     ctx.restore();
     ttMotes(ctx, t, 0, 600, W, 1300, 40, '#ffe0b8', 0.5, 5);
 }, { post: { grade: 'rgba(60,50,110,0.14)', vig: 0.95 }, name: 'S1 paws' });
 // ---------------------------------------------------------------- S2 · 1.767 the reveal: the cat fighting for balance
-shot(1.767, 2.65, (ctx, lt, t, dur) => {
+shot(1.105, 2.65, (ctx, lt, t, dur) => {
     const C = CATS.mike, u = easeOut(clamp(lt / dur), 2.2);
     const cam = { x: lerp(60, 0, u), y: lerp(-80, 0, u), z: lerp(1.55, 1.04, u), r: -0.015 * (1 - u) };
     soft(ctx, 's2bg', 3, c => { dcDock(c, t, cam, { hz: 640, props: false, sunX: 720 }); });
