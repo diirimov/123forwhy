@@ -51,9 +51,7 @@ function macroArm(ctx, t, y0, light = 1) {
     const top = (x) => y0 + Math.pow((x - 560) / 900, 2) * 160 - (x - 540) * 0.07;
     ctx.save();
     // the quilt below, deep out of focus
-    ctx.filter = 'blur(10px)';
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { ctx.fillStyle = ['#5a1e18', '#3a2a24', '#6a4a24', '#2a1a14'][(i + j) % 4]; ctx.fillRect(-60 + i * 220, y0 + 380 + j * 200, 220, 200); }
-    ctx.filter = 'none';
+    blurDraw(ctx, 10, (c) => { for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { c.fillStyle = ['#5a1e18', '#3a2a24', '#6a4a24', '#2a1a14'][(i + j) % 4]; c.fillRect(-60 + i * 220, y0 + 380 + j * 200, 220, 200); } }, [0, y0 + 300, W, H - y0 - 300 + 40]);
     // the arm: a cylinder crossing the frame
     ctx.beginPath(); ctx.moveTo(-60, top(-60)); for (let x = -60; x <= 1140; x += 30) ctx.lineTo(x, top(x)); ctx.lineTo(1140, y0 + 380); ctx.bezierCurveTo(700, y0 + 470, 300, y0 + 470, -60, y0 + 430); ctx.closePath();
     ctx.save(); ctx.clip();
@@ -72,10 +70,11 @@ function macroArm(ctx, t, y0, light = 1) {
     ctx.lineWidth = 1.6;
     for (let i = 0; i < 120; i++) { const hx = hash(i * 9.1) * 1200 - 60, hy = top(hx) + 4 + hash(i * 4.4) * 60, l = 18 + hash(i) * 26; ctx.strokeStyle = hy - top(hx) < 14 ? 'rgba(255,220,170,0.75)' : 'rgba(80,40,24,0.45)'; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.quadraticCurveTo(hx + l * 0.5, hy - l * 0.5, hx + l, hy - l * 0.6 - hash(i * 2) * 10); ctx.stroke(); }
     // the nightshirt sleeve, right edge (out of focus, nearer the lens)
-    ctx.filter = 'blur(7px)';
-    ctx.fillStyle = '#e8dcc4'; ctx.beginPath(); ctx.moveTo(900, top(900) - 40); ctx.bezierCurveTo(960, top(900) - 70, 1080, top(1000) - 80, 1140, top(1100) - 90); ctx.lineTo(1140, y0 + 520); ctx.bezierCurveTo(1060, y0 + 470, 990, y0 + 420, 960, y0 + 380); ctx.bezierCurveTo(930, y0 + 250, 880, y0 + 100, 900, top(900) - 40); ctx.fill();
-    ctx.save(); ctx.clip(); mottleArea(ctx, 880, y0 - 200, 300, 1000, 0.35, 'multiply', 'weave'); for (let i = 0; i < 5; i++) taperCurve(ctx, [930 + i * 40, top(900) - 30], [950 + i * 30, y0 + 150], [990 + i * 30, y0 + 420], 14, 4, '#8a7458', 0.45); ctx.fillStyle = lg(ctx, 880, 0, 1140, 0, [[0, 'rgba(255,220,170,0.4)'], [0.4, 'rgba(0,0,0,0)'], [1, 'rgba(40,20,10,0.5)']]); ctx.fillRect(860, y0 - 300, 300, 900); ctx.restore();
-    ctx.filter = 'none'; ctx.restore();
+    blurDraw(ctx, 7, (c) => {
+    c.fillStyle = '#e8dcc4'; c.beginPath(); c.moveTo(900, top(900) - 40); c.bezierCurveTo(960, top(900) - 70, 1080, top(1000) - 80, 1140, top(1100) - 90); c.lineTo(1140, y0 + 520); c.bezierCurveTo(1060, y0 + 470, 990, y0 + 420, 960, y0 + 380); c.bezierCurveTo(930, y0 + 250, 880, y0 + 100, 900, top(900) - 40); c.fill();
+    c.save(); c.clip(); mottleArea(c, 880, y0 - 200, 300, 1000, 0.35, 'multiply', 'weave'); for (let i = 0; i < 5; i++) taperCurve(c, [930 + i * 40, top(900) - 30], [950 + i * 30, y0 + 150], [990 + i * 30, y0 + 420], 14, 4, '#8a7458', 0.45); c.fillStyle = lg(c, 880, 0, 1140, 0, [[0, 'rgba(255,220,170,0.4)'], [0.4, 'rgba(0,0,0,0)'], [1, 'rgba(40,20,10,0.5)']]); c.fillRect(860, y0 - 300, 300, 900); c.restore();
+    }, [820, 0, 260, H]);
+    ctx.restore();
     return top;
 }
 // --------------------------------------------------------------------------------------------- the shots
@@ -124,7 +123,7 @@ shot(3.429, 5.143, 'opening', (ctx, t) => {
     // gulls over the river
     for (let i = 0; i < 5; i++) { const gx = (200 + i * 190 + u * (40 + i * 10)) % 1200, gy = 760 + Math.sin(i * 2) * 120, f = Math.sin(t * 7 + i) * 14; ctx.strokeStyle = 'rgba(40,24,16,0.8)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(gx - 26, gy - f); ctx.quadraticCurveTo(gx - 10, gy - 10, gx, gy); ctx.quadraticCurveTo(gx + 10, gy - 10, gx + 26, gy - f); ctx.stroke(); }
     const fx = lerp(-260, 1400, span(u, 0.0, 1.5));
-    ctx.save(); ctx.filter = 'blur(1.5px)'; mosquito(ctx, fx, 520 + Math.sin(u * 5) * 30, lerp(900, 1100, span(u, 0, 1.5)), { t, pose: 'fly', dir: 1, tilt: -0.1, blood: 0.85, rim: '#ffc060' }); ctx.restore();
+    blurDraw(ctx, 1.5, (c) => mosquito(c, fx, 520 + Math.sin(u * 5) * 30, lerp(900, 1100, span(u, 0, 1.5)), { t, pose: 'fly', dir: 1, tilt: -0.1, blood: 0.85, rim: '#ffc060' }), [0, 0, W, 1100]);
     title(ctx, 'PHILADELPHIA · 1793', t, 3.6, 5.0, { fs: 52, y: 330, color: '#ffe2a0', spacing: 6 });
     caption(ctx, ['A tiny mosquito', 'terrorized an entire city.'], t, 1.56, 4.28, { fs: 64, y: 1660 });
     flash(ctx, hit('cannon', t, 0.25) * 0.8, '#ffd080');
@@ -197,10 +196,12 @@ shot(8.571, 10.286, 'day', (ctx, t) => {
 shot(10.286, 12.0, 'day', (ctx, t) => {
     const u = t - 10.286, set = 'street_day';
     const v = lerpV(frameOn(set, -1.2, 3.6, 0.62, 0.95, T, 140), frameOn(set, -1.2, 3.6, 0.72, 1.0, T, 140), ease(span(u, 0, 1.7)));
-    const sl = hit('clap', t, 0.18), after = since('clap', t) < 1.5;
+    // the slap lands on the clap at 10.714; a swat with the other hand on the clap at 11.571
+    const up = smooth(span(t, 10.6, 10.714)) * (1 - smooth(span(t, 11.05, 11.35))), sl = t >= 10.714 ? Math.exp(-(t - 10.714) / 0.18) : 0, after = t > 10.714 && t < 11.4;
+    const sw = t >= 11.46 ? Math.sin(Math.PI * clamp((t - 11.46) / 0.24, 0, 1)) : 0;
     drawSet(ctx, set, v, { blur: { far: 3, street: 1.5, near: 2 }, between: { street: () => {
         for (let i = 0; i < 3; i++) { const C = towns[10 + i], Z = 9 + i * 4; actor(ctx, set, v, C, mergeP(walk(C, t + i, { dir: i % 2 ? 1 : -1, stride: 0.3 }), { armR: { hand: [60 + Math.sin(t * 14 + i) * 40, -200], pose: 'open' } }), Xat(set, v, 0.6 + i * 0.12, Z) + (i % 2 ? 1 : -1) * u * 0.6, Z, LT.day, t, { blur: 2.5 }); }
-        actor(ctx, set, v, T, mergeP(idle(T, t), { b: 0.35, armR: { hand: after ? [-90, -95] : [40, 200], pose: 'flat', front: true }, armL: { hand: [-60 + Math.sin(t * 16) * 30, -40 + Math.cos(t * 17) * 20], pose: 'open' }, head: { ex: E(sl > 0.3 ? 'pain' : after ? 'doubt' : 'confused'), yaw: 0.2 + sl * 0.3, roll: sl * 0.15 + (after ? 0.08 : 0) } }), -1.2, 3.6, LT.day, t);
+        actor(ctx, set, v, T, mergeP(idle(T, t), { b: 0.35, armR: { hand: [lerp(40, -90, up), lerp(200, -95, up)], pose: 'flat', front: up > 0.4 }, armL: { hand: t < 10.6 ? [-90 + Math.sin(t * 16) * 30, -60 + Math.cos(t * 17) * 25] : [lerp(-50, -220, sw), lerp(170, -120, sw)], pose: 'open' }, head: { ex: E(sl > 0.3 ? 'pain' : after ? 'doubt' : 'confused'), yaw: 0.2 + sl * 0.3, roll: sl * 0.15 + (after ? 0.08 : 0) } }), -1.2, 3.6, LT.day, t);
     } } });
     swarm(ctx, 560, 640, 26, 330, 7, t, { seed: 3 });
     for (let i = 0; i < 3; i++) { const a = t * 3 + i * 2; mosquito(ctx, 560 + Math.cos(a) * 160, 600 + Math.sin(a * 1.3) * 90, 90, { t: t + i, pose: 'fly', dir: Math.cos(a) > 0 ? -1 : 1, detail: 0.4 }); }
@@ -285,10 +286,10 @@ shot(19.0, 20.571, 'sick', (ctx, t) => {
     candle(ctx, 760, 1330, 2.4, t, { glow: 1.4 });
     bedPatient(ctx, 340, 1150, 400, T, E('fever', { sick: 0.85, lid: 0.6, sweat: 1, gx: 0.5 }), LT.candle, t, { dir: 1, roll: -1.35, breathRate: 4.5 });
     // the doctor's head & shoulder, out of focus in the foreground right (OTS)
-    ctx.save(); ctx.filter = 'blur(5px)';
-    ctx.fillStyle = '#1a1614'; ctx.beginPath(); ctx.ellipse(1040, 1650, 360, 460, -0.2, 0, TAU); ctx.fill();
-    head(ctx, 980, 1020, 560, DR, E('stern', { yaw: -0.85, pitch: 0.25 }), LT.candle, { t, detail: 0.6 });
-    ctx.restore();
+    blurDraw(ctx, 5, (c) => {
+        c.fillStyle = '#1a1614'; c.beginPath(); c.ellipse(1040, 1650, 360, 460, -0.2, 0, TAU); c.fill();
+        head(c, 980, 1020, 560, DR, E('stern', { yaw: -0.85, pitch: 0.25 }), LT.candle, { t, detail: 0.6 });
+    }, [540, 560, 540, 1360]);
     // his hand on Thomas's wrist (sharp)
     bigHand(ctx, 610, 1420, Math.PI * 1.05, 120, 'grip', DR, LT.candle, t, { sleeve: '#22201f', mirror: -1 });
     caption(ctx, ['Doctors rushed from house to house.'], t, 18.5, 21.0);
@@ -342,13 +343,13 @@ shot(24.0, 27.429, 'hospital', (ctx, t) => {
     // the doctor, medium shot, hand to his chin, notes before him
     fig(ctx, DR, mergeP(idle(DR, t, { rate: 0.7 }), { b: -0.2, armR: { hand: [-75, -40], pose: 'fist', front: true }, armL: { hand: [80, 200], pose: 'relax', front: true }, head: { ex: E('doubt'), yaw: -0.3, pitch: 0.12, roll: -0.08 + Math.sin(u * 0.8) * 0.04 } }), 700, 2700, 2050, LT.candleL, t, { blur: rack * 9 });
     // the candlestick in the foreground left with the mosquito resting on the brass
-    ctx.save(); if (rack < 0.5) ctx.filter = `blur(${(1 - rack * 2) * 8}px)`;
-    ctx.fillStyle = lg(ctx, 150, 0, 290, 0, [[0, '#5a3a10'], [0.35, '#e8c070'], [0.55, '#fff0b0'], [1, '#5a3a10']]); ctx.fillRect(180, 980, 60, 1000); ctx.beginPath(); ctx.ellipse(210, 1980, 200, 50, 0, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(210, 990, 100, 22, 0, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#efe6cc'; ctx.fillRect(180, 620, 60, 370); ctx.fillStyle = 'rgba(255,250,230,0.6)'; ctx.fillRect(186, 640, 10, 340);
-    ctx.fillStyle = '#efe6cc'; ctx.beginPath(); ctx.ellipse(236, 700, 9, 40, 0, 0, TAU); ctx.fill();
-    ctx.restore();
+    blurDraw(ctx, rack < 0.5 ? (1 - rack * 2) * 8 : 0, (c) => {
+        c.fillStyle = lg(c, 150, 0, 290, 0, [[0, '#5a3a10'], [0.35, '#e8c070'], [0.55, '#fff0b0'], [1, '#5a3a10']]); c.fillRect(180, 980, 60, 1000); c.beginPath(); c.ellipse(210, 1980, 200, 50, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(210, 990, 100, 22, 0, 0, TAU); c.fill();
+        c.fillStyle = '#efe6cc'; c.fillRect(180, 620, 60, 370); c.fillStyle = 'rgba(255,250,230,0.6)'; c.fillRect(186, 640, 10, 340);
+        c.fillStyle = '#efe6cc'; c.beginPath(); c.ellipse(236, 700, 9, 40, 0, 0, TAU); c.fill();
+    }, [0, 580, 440, 1340]);
     candle(ctx, 210, 622, 4.0, t, { glow: 1.6 });
-    ctx.save(); if (rack < 0.5) ctx.filter = `blur(${(1 - rack * 2) * 6}px)`; mosquito(ctx, 300, 1300 + hit('mosquito', t, 0.15) * -10, 260, { t, pose: 'stand', dir: 1, tilt: -1.45, blood: 0.6, rim: '#ffc070', groundY: 30 }); ctx.restore();
+    blurDraw(ctx, rack < 0.5 ? (1 - rack * 2) * 6 : 0, (c) => mosquito(c, 300, 1300 + hit('mosquito', t, 0.15) * -10, 260, { t, pose: 'stand', dir: 1, tilt: -1.45, blood: 0.6, rim: '#ffc070', groundY: 30 }), [0, 900, 700, 800]);
     caption(ctx, ['No one knew what caused it.'], t, 24.3, 27.3);
 });
 // 27.43 — 30.21 : BUSH HILL — the fever hospital; Sarah tends a patient, Absalom carries water down the aisle
@@ -401,7 +402,7 @@ shot(34.286, 36.857, 'hope', (ctx, t) => {
     // Mary rushes in from the right and throws her arms around his neck; his hand comes up onto her back
     if (u > 0.85) {
         const mk = easeOut(span(u, 0.85, 1.45), 3), x = lerp(1300, 760, mk);
-        fig(ctx, MY, mergeP(idle(MY, t), { b: -0.6, lean: lerp(0, -0.22, mk), armR: { hand: [-160, -10], pose: 'open', front: true }, armL: { hand: [-60, 150], behind: true, noHand: true }, head: { ex: E('joy', { tear: 0.5, lid: 0.7 }), yaw: -0.55, roll: -0.12 * mk } }), x, 2200, 1650, LT.morning, t);
+        fig(ctx, MY, mergeP(idle(MY, t), { b: -0.6, lean: lerp(0, -0.22, mk), armR: { hand: [-110, 30], pose: 'open', front: true, bend: 1 }, armL: { hand: [-60, 150], behind: true, noHand: true }, head: { ex: E('joy', { tear: 0.5, lid: 0.7 }), yaw: -0.55, roll: -0.12 * mk } }), x, 2200, 1650, LT.morning, t);
     }
     dust(ctx, t, 50, '255,230,180', 0.6, [300, 100, 800, 1300]);
     caption(ctx, ['The fever broke. Hope returned.'], t, 34.4, 37.4);

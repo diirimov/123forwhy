@@ -33,10 +33,25 @@ function toScreen(v, p, d = 1) {
     let x = (p[0] - cx) * z, y = (p[1] - cy) * z; if (v.r) { const c = Math.cos(v.r), s = Math.sin(v.r); [x, y] = [x * c - y * s, x * s + y * c]; }
     return [W / 2 + x, H / 2 + y, z];
 }
+// pre-blurred copies of the set layers: a canvas blur radius is in screen pixels, so the source-space radius is blur / zoom.
+// Quantised and cached (LRU) — blurring a 1350×2400 layer every frame is the most expensive thing the renderer could do.
+const BLURC = new Map();
+function blurredLayer(key, img, r) {
+    const q = Math.max(0.5, Math.round(r * 2) / 2), k = key + '@' + q;
+    let c = BLURC.get(k);
+    if (c) { BLURC.delete(k); BLURC.set(k, c); return c; }
+    const pad = Math.ceil(q * 3); c = mkCanvas(img.width, img.height);
+    const x = c.getContext('2d'); x.filter = `blur(${q}px)`;
+    // edge-extend so the blur does not darken the borders
+    x.drawImage(img, 0, 0); x.filter = 'none';
+    BLURC.set(k, c); if (BLURC.size > 28) BLURC.delete(BLURC.keys().next().value);
+    return c;
+}
 function drawLayer(ctx, set, layer, v, o = {}) {
-    const img = IMG[set + '_' + layer]; if (!img) return;
-    ctx.save(); viewXf(ctx, v, o.d ?? DEPTH[layer] ?? 1);
-    if (o.blur > 0.3) ctx.filter = `blur(${o.blur.toFixed(1)}px)`;
+    let img = IMG[set + '_' + layer]; if (!img) return;
+    const d = o.d ?? DEPTH[layer] ?? 1, z = 1 + (v.z - 1) * (0.55 + 0.45 * d);
+    if (o.blur > 0.3) img = blurredLayer(set + '_' + layer, img, o.blur / z);
+    ctx.save(); viewXf(ctx, v, d);
     if (o.alpha != null) ctx.globalAlpha = o.alpha;
     if (o.mode) ctx.globalCompositeOperation = o.mode;
     ctx.drawImage(img, 0, 0); ctx.restore();
@@ -66,6 +81,17 @@ function actor(ctx, set, v, C, pose, X, Z, L, t, o = {}) {
     ctx.save(); if (o.blur > 0.3) ctx.filter = `blur(${o.blur.toFixed(1)}px)`;
     const r = figure(ctx, C, mergeP(pose, { x: sc[0], y: sc[1], s: scale * (o.sMul || 1) }), L, t, o);
     ctx.restore(); return r;
+}
+// draw fn into an offscreen layer (only the box [x, y, w, h]) and composite it with ONE blur —
+// never set ctx.filter around many primitives: every path would be blurred on its own (seconds per frame)
+const BLURPOOL = {};
+function blurDraw(ctx, r, fn, box = [0, 0, W, H]) {
+    if (r < 0.3) { fn(ctx); return; }
+    const [bx, by, bw, bh] = box.map(Math.round), pad = Math.ceil(r * 3), w = bw + pad * 2, h = bh + pad * 2, key = w + 'x' + h;
+    const c = BLURPOOL[key] || (BLURPOOL[key] = mkCanvas(w, h)), x = c.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.setTransform(new DOMMatrix().translateSelf(pad - bx, pad - by).multiplySelf(ctx.getTransform()));   // box is in screen space; drawing keeps the caller's transform
+    fn(x);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = `blur(${r.toFixed(1)}px)`; ctx.drawImage(c, bx - pad, by - pad); ctx.restore();
 }
 // ---------------------------------------------------------------- effects
 function grain(ctx, t, a = 0.07) {
