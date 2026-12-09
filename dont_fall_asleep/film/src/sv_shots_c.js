@@ -156,30 +156,50 @@ shot(42.8571, 44.5714, (ctx, lt, t0, dur) => {
     svPool(ctx, 600, 900, 1000, 0.45, '6,4,4');
     if (stopped && t0 < 44.5714) { ctx.fillStyle = 'rgba(20,24,30,0.18)'; ctx.fillRect(0, 0, W, H); }   // a breath held: slightly colder
 }, { post: { grade: 'rgba(100,80,60,0.22)' }, name: 'V winding house, the stop' });
-// ---------------------------------------------------------------- W · 44.571 – 46.286: from the spoil heaps, the wind lifts
-// dust and carries it toward Kalachi (the rooftops a few km off, chimney smoke bending the same way); streams on accents
+// ---------------------------------------------------------------- W · 44.571 – 46.286: THE DUST REACHES THE VILLAGE.
+// One readable picture: the dead mine on the left (headframe, spoil heap, the fence and its radiation sign), Kalachi's
+// houses on the right with their lit windows, and between them a sick yellow-grey dust cloud torn off the spoil heap by
+// the wind. It rolls toward the houses and surges on every accent (44.571 44.893 45.429 46.071); the windows it swallows
+// go dim one by one.
 shot(44.5714, 46.2857, (ctx, lt, t, dur) => {
-    const cam = { x: -60 + 120 * lt / dur, y: -20, z: 1.0 + 0.05 * lt, r: 0 }, acc = [44.5714, 44.8929, 45.4286, 46.0714];
-    L(ctx, cam, 0.15, () => svSky(ctx, t, -500, -300, 2200, 1400, { top: '#4a4c5a', hor: '#e0b088', warm: '#ffb878', sunX: 0.85, cloud: '#8a7a78', shadow: '#3a3440', seed: 77, n: 16, wind: 120 }));
-    L(ctx, cam, 0.35, () => { svSteppe(ctx, t, -700, 1000, 2600, 400, { seed: 9, g1: '#7a6a4c' });
-        // Kalachi on the horizon: a band of small roofs, chimney smoke leaning right (downwind)
-        for (let k = 0; k < 26; k++) { const x = 300 + k * 36 + hash(k) * 20, h = 18 + hash(k + 3) * 14; ctx.fillStyle = '#5a5654'; ctx.fillRect(x, 1000 - h, 30, h); ctx.fillStyle = '#3a3638'; ctx.beginPath(); ctx.moveTo(x - 4, 1000 - h); ctx.lineTo(x + 15, 1000 - h - 14); ctx.lineTo(x + 34, 1000 - h); ctx.fill(); }
-        for (const x of [380, 620, 900]) ttSmoke(ctx, t, x, 975, '#b8b0a8', 0.3, x, 6, 120, 0.4);
-        ctx.fillStyle = '#4a4a4c'; ctx.fillRect(1100, 900, 30, 100); ctx.fillRect(1134, 930, 26, 70); });
-    L(ctx, cam, 0.7, () => { // the spoil heap (terrikon) close: grey-brown rubble, the dust ripping off its crest
-        ctx.fillStyle = lg(ctx, 0, 1100, 0, 2100, [[0, '#5a4c38'], [1, '#1e1812']]); ctx.fillRect(-900, 1100, 3000, 1100);
-        ctx.fillStyle = lg(ctx, -400, 0, 900, 0, [[0, '#3a342c'], [0.45, '#7a7064'], [0.7, '#5a5248'], [1, '#2a2620']]); ctx.beginPath(); ctx.moveTo(-800, 1950); ctx.quadraticCurveTo(-200, 1000, 300, 1060); ctx.quadraticCurveTo(500, 1100, 900, 1950); ctx.fill();
-        const r = rngFrom(31); for (let k = 0; k < 300; k++) { const x = -600 + r() * 1400, y = 1100 + r() * 800; ctx.fillStyle = col(mix('#2a2622', '#8a8278', r())); ellipse(ctx, x, y, 3 + r() * 10, 2 + r() * 6, r()); ctx.fill(); } });
-    // rusted rails run from our feet toward Kalachi; an ore cart sits on them; a warning sign half sunk in the ground
-    L(ctx, cam, 0.9, () => { const vx = 760, vy = 1010; ctx.strokeStyle = '#2a1e14'; for (const g of [-1, 1]) { ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(vx + g * 6, vy); ctx.lineTo(560 + g * 300, 2200); ctx.stroke(); }
-        for (let k = 0; k < 18; k++) { const q = Math.pow(k / 18, 2), y = lerp(vy + 8, 2150, q), hw = lerp(10, 380, q); ctx.fillStyle = '#3a2c1e'; ctx.fillRect(lerp(vx, 560, q) - hw, y, hw * 2, lerp(2, 26, q)); }
-        ctx.save(); ctx.translate(700, 1290); ctx.scale(0.55, 0.55); ctx.fillStyle = '#4a2a18'; ctx.beginPath(); ctx.moveTo(-160, -170); ctx.lineTo(160, -170); ctx.lineTo(120, 20); ctx.lineTo(-120, 20); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#1a120c'; ellipse(ctx, -80, 30, 36, 36); ctx.fill(); ellipse(ctx, 80, 30, 36, 36); ctx.fill(); ctx.restore();
-        ctx.save(); ctx.translate(1010, 1820); ctx.rotate(0.35 + 0.04 * svPls(acc, t, 0.2)); ctx.fillStyle = '#b8a030'; ctx.fillRect(-120, -100, 240, 200); ctx.fillStyle = '#1a1612'; ellipse(ctx, 0, 0, 14, 14); ctx.fill(); for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * TAU / 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 76, a - 0.5, a + 0.5); ctx.closePath(); ctx.fill(); } ctx.fillStyle = 'rgba(90,40,10,0.5)'; ctx.fillRect(-120, 30, 240, 70); ctx.restore();
-        ctx.fillStyle = '#3a2e20'; ctx.beginPath(); ctx.moveTo(840, 1900); ctx.quadraticCurveTo(1010, 1860, 1200, 1910); ctx.lineTo(1200, 2000); ctx.lineTo(840, 2000); ctx.fill(); });
-    // the dust: sheets streaming from the crest toward the village, a gust on each accent
-    const g = acc.reduce((m, a) => m + svHit(t, a, 0.35), 0);
-    ctx.save(); ctx.filter = 'blur(18px)'; for (let k = 0; k < 18; k++) { const ph = ((t * (0.5 + 0.2 * g) + k / 18) % 1), x = lerp(260, 1400, ph) + cam.x * -0.7, y = lerp(1060, 900, ph) + Math.sin(k * 3 + t) * 40;
-        ctx.fillStyle = `rgba(210,186,150,${(0.35 + 0.25 * g) * Math.sin(ph * Math.PI)})`; ellipse(ctx, x, y, 200 + 260 * ph, 50 + 60 * ph, -0.12); ctx.fill(); } ctx.restore();
-    svDust(ctx, t, 90, [0, 700, W, 1300], '#e8d8c0', 0.4 + 0.2 * g, 51, 900);
-    svRays(ctx, t, 1150, 820, 1400, 0.1, '#ffc890', 8, 13); svPool(ctx, 540, 1000, 1200, 0.3, '20,14,10');
-}, { post: { grade: 'rgba(110,80,60,0.22)' }, name: 'W the wind carries the dust to Kalachi' });
+    const u = lt / dur, acc = [44.5714, 44.8929, 45.4286, 46.0714], hy = 1180;
+    const surge = acc.slice(1).reduce((m, a) => m + svStep(t, a, 0.3, 0.05), 0), g = acc.reduce((m, a) => m + svHit(t, a, 0.3), 0);
+    const front = 330 + 220 * surge + 120 * u;   // the cloud's leading edge (x)
+    const cam = { x: -30 + 60 * u, y: 0, z: 1.02 + 0.04 * u, r: 0 };
+    L(ctx, cam, 0.15, () => svSky(ctx, t, -500, -300, 2200, hy + 340, { top: '#3a3c46', hor: '#d8b47a', warm: '#ffc070', sunX: 0.75, cloud: '#7a6e5a', shadow: '#3a3438', seed: 77, n: 14, wind: 160 }));
+    L(ctx, cam, 0.35, () => { svSteppe(ctx, t, -700, hy, 2600, 500, { seed: 9, g1: '#7a6a4c', far: '#4a4440' }); });
+    // the mine, left: the spoil heap and the headframe against the sky
+    L(ctx, cam, 0.55, () => {
+        ctx.fillStyle = lg(ctx, -300, 0, 520, 0, [[0, '#1a1612'], [0.6, '#3a3228'], [1, '#221e18']]); ctx.beginPath(); ctx.moveTo(-400, hy + 30); ctx.quadraticCurveTo(40, 760, 180, 740); ctx.quadraticCurveTo(330, 760, 600, hy + 30); ctx.closePath(); ctx.fill();
+        svHeadframe(ctx, 300, hy + 20, 300, 560, 90, 34, '#1e1612', 1.4);
+        ctx.strokeStyle = '#1e1612'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(300, 540, 70, 0, TAU); ctx.stroke(); ctx.lineWidth = 5; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + t * 0.2; ctx.beginPath(); ctx.moveTo(300, 540); ctx.lineTo(300 + Math.cos(a) * 70, 540 + Math.sin(a) * 70); ctx.stroke(); }
+        ctx.fillStyle = '#2a221c'; ctx.fillRect(30, hy - 120, 200, 140); ctx.fillStyle = '#14100c'; for (let k = 0; k < 4; k++) ctx.fillRect(48 + k * 46, hy - 96, 28, 40);
+    });
+    // Kalachi, right: a row of houses receding, smoke from the chimneys bending downwind, warm windows
+    const houses = [[640, 1230, 0.2, 11], [760, 1270, 0.28, 5], [930, 1330, 0.4, 8], [1120, 1420, 0.56, 3]];
+    L(ctx, cam, 0.75, () => {
+        for (const [x, y, sc, sd] of houses.slice().sort((a, b) => a[1] - b[1])) { const covered = front > x - 200 * sc ? 1 : 0;
+            svHouse(ctx, x - 600 * sc, y, 1200 * sc, 560 * sc, { seed: sd, roofType: sd % 2 ? 'iron' : 'slate', windows: 2, rh: 320 * sc, lit: covered ? false : 1, dish: sd % 3 ? 1 : 0 });
+            if (!covered) { glow(ctx, x - 200 * sc, y - 360 * sc, 160 * sc, 'rgba(255,200,120,1)', 0.35); glow(ctx, x + 200 * sc, y - 360 * sc, 160 * sc, 'rgba(255,200,120,1)', 0.35); }
+            ttSmoke(ctx, t, x + 100 * sc, y - 900 * sc, '#c0b4a4', 0.3, sd, 5, 160 * sc, sc * 1.5); }
+        ctx.fillStyle = lg(ctx, 0, 1300, 0, 2000, [[0, '#6a5a40'], [1, '#2a2218']]); ctx.fillRect(-600, 1320, 2400, 800);
+    });
+    // THE CLOUD: billows torn off the spoil heap, rolling right and low over the houses; a surge on each accent
+    ctx.save(); const r = rngFrom(57);
+    for (let k = 0; k < 34; k++) { const q = k / 34, x = lerp(180, front, q) + Math.sin(t * 1.5 + k) * 30, y = lerp(780, 1220, q) + (r() - 0.5) * 180 * q, rr = (50 + r() * 90) * (0.4 + 1.2 * q) * (1 + 0.15 * g);
+        ctx.filter = `blur(${(14 + 16 * r()).toFixed(0)}px)`; ctx.fillStyle = `rgba(${r() < 0.4 ? '170,168,100' : '196,170,120'},${(0.3 + 0.35 * q + 0.15 * g) * (0.6 + 0.4 * r())})`; ellipse(ctx, x, y, rr * 1.4, rr * 0.8); ctx.fill(); }
+    ctx.filter = 'blur(30px)'; ctx.fillStyle = `rgba(190,170,110,${0.45 + 0.2 * g})`; ellipse(ctx, front, 1200, 150 + 60 * g, 200); ctx.fill();   // the boiling front
+    ctx.restore();
+    // grit streaming downwind, the grass flattened toward the village
+    svDust(ctx, t, 120, [0, 600, W, 1000], '#e0d0a0', 0.45 + 0.2 * g, 51, 1100);
+    L(ctx, cam, 1, () => {
+        svGrass(ctx, t, -200, 1300, 1900, 60, 110, 21, '#a8925e', 2.5 + 2 * g);
+        // the fence in the near foreground, the radiation sign wired to it, rattling in the gusts
+        ctx.strokeStyle = '#2a2018'; ctx.lineWidth = 16; for (const x of [40, 420]) { ctx.beginPath(); ctx.moveTo(x, 1950); ctx.lineTo(x + 10, 1440); ctx.stroke(); }
+        ctx.lineWidth = 3; ctx.strokeStyle = '#4a4038'; for (const y of [1500, 1600, 1700, 1800]) { ctx.beginPath(); ctx.moveTo(-50, y); ctx.quadraticCurveTo(230, y + 20, 520, y - 10); ctx.stroke(); }
+        ctx.save(); ctx.translate(230, 1620); ctx.rotate(-0.08 + 0.08 * Math.sin(t * 14) * (0.3 + g)); ctx.fillStyle = '#d8b828'; ctx.fillRect(-110, -110, 220, 220); ctx.strokeStyle = '#1a1612'; ctx.lineWidth = 8; ctx.strokeRect(-100, -100, 200, 200);
+        ctx.fillStyle = '#1a1612'; ellipse(ctx, 0, -10, 13, 13); ctx.fill(); for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * TAU / 3; ctx.beginPath(); ctx.moveTo(0, -10); ctx.arc(0, -10, 70, a - 0.5, a + 0.5); ctx.closePath(); ctx.fill(); }
+        ctx.fillStyle = 'rgba(120,60,20,0.45)'; ctx.fillRect(-110, 50, 220, 60); ctx.restore();
+    });
+    svRays(ctx, t, 900, 900, 1400, 0.08, '#ffc890', 8, 13); svPool(ctx, 540, 1000, 1200, 0.3, '20,14,10');
+}, { post: { grade: 'rgba(110,90,50,0.22)' }, name: 'W the dust cloud reaches Kalachi' });

@@ -125,21 +125,44 @@ shot(19.7143, 22.2857, (ctx, lt, t, dur) => {
     svBlanket(ctx, -200, 2100, 1600, t);
 }, { post: { grade: 'rgba(70,100,90,0.2)' }, name: 'M he wakes' });
 // ---------------------------------------------------------------- N · 22.286 – 24.000: over Apa's shoulder; he looks at
-// her and does not know her. Dr Ainur checks his pupils with a penlight.
+// ---------------------------------------------------------------- N · 22.286 – 24.0: HE DOES NOT KNOW HER. Bolat jerks
+// up against the pillow, eyes wide, sweating, breathing hard. Apa (near, left, out of focus) reaches for his hand on
+// 22.607; on 23.143 he recoils and throws up a hand against her; on the clap 23.571 her hand stops in the air.
+// The frame pulses like a heartbeat on the kicks.
 shot(22.2857, 24.0, (ctx, lt, t, dur) => {
-    const cam = { x: -40 + 30 * lt, y: 80, z: 1.25, r: 0 };
-    soft(ctx, 'n', 4, c => svWard(c, t, cam, { sun: 0.2 }));
-    L(ctx, cam, 1, () => {
-        svPillow(ctx, 520, 1180, 600, 200);
-        const ex = ttMix(TT_EX.dazed, { lookX: 0.45, lookY: 0.1 }, 1); ex.yaw = 0.25; ex.open = 0.75 + 0.1 * Math.sin(t * 2); ex.browIn = 0.6 + 0.2 * Math.sin(t * 1.5);
-        svHead(ctx, 520, 860, 0.9, BOLAT, ex, LT_WARD, t);
-        // the doctor on the far side, penlight in hand, its glow in his eye
-        const exD = ttMix(TT_EX.focus, { lookX: -0.4, lookY: 0.15 }, 1); exD.yaw = -0.35; svHead(ctx, 150, 720, 0.82, AINUR, exD, LT_WARD, t);
-        const pl = [330 + 20 * Math.sin(t * 3), 840]; ctx.strokeStyle = '#3a3e44'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(pl[0] - 70, pl[1] + 40); ctx.lineTo(pl[0], pl[1]); ctx.stroke(); glow(ctx, pl[0] + 10, pl[1] - 4, 90, '#fff8e0', 0.7); glow(ctx, 470, 860, 30, '#ffffff', 0.5);
-    });
-    // Apa's shoulder and kerchief, out of focus in the near foreground (OTS), right
-    soft(ctx, 'nA', 8, c => { const ex = ttMix(TT_EX.worried, { yaw: -0.45 }, 1); svHead(c, 1060, 900, 1.6, APA, ex, LT_WARD, t); });
-}, { post: { grade: 'rgba(70,100,90,0.2)' }, name: 'N OTS: he does not know her' });
+    const reach = smooth(span(t, 22.6071, 22.95)), rec = svStep(t, 23.1429, 0.08, 0.2), stop = svHit(t, 23.5714, 0.15), recoil = t >= 23.1429 ? Math.min(1, rec) : 0;
+    const beat = svPls([22.2857, 22.7143, 23.1429, 23.5714], t, 0.09), sh = shake(t, 3 + 9 * svHit(t, 23.1429, 0.12), 13, 26);
+    const z = 1.0 + 0.025 * beat + 0.04 * lt / dur, cam = { x: -20, y: 60, z: 1.25, r: 0 };
+    ctx.save(); ctx.translate(540 + sh.x, 960 + sh.y); ctx.scale(z, z); ctx.translate(-540, -960);
+    soft(ctx, 'n', 6, c => svWard(c, t, cam, { sun: 0.1 }));
+    ctx.fillStyle = 'rgba(10,20,40,0.25)'; ctx.fillRect(-100, -100, W + 200, H + 200);
+    // the headboard bars and the pillow he is pressed against
+    ctx.strokeStyle = '#8a9498'; ctx.lineWidth = 18; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(300 + k * 120, 560); ctx.lineTo(300 + k * 120, 1200); ctx.stroke(); } ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(260, 560); ctx.lineTo(820, 560); ctx.stroke();
+    svPillow(ctx, 600 + 30 * recoil, 1250, 760, 260);
+    // BOLAT: fear. Wide eyes darting from her to the room, brows up and in, the mouth open, sweat; he pulls back
+    const ex = ttMix(TT_EX.alarm, TT_EX.dazed, 0.25 - 0.25 * recoil);
+    Object.assign(ex, { yaw: lerp(-0.25, 0.3, recoil), lookX: lerp(-0.7, -0.9, reach) + 0.6 * svHit(t, 23.7, 0.3) * 0, lookY: 0.05, roll: lerp(0, 0.12, recoil), pitch: lerp(0.05, -0.12, recoil),
+        wide: 1, open: 1.35, browUp: 1, browIn: 0.9, jaw: 0.14 + 0.12 * recoil + 0.04 * Math.sin(t * 9), sweat: 0.9, breath: 0.6 + 0.4 * Math.sin(t * 9), shoulders: 0.5 + 0.4 * recoil, frown: 0.3, nostril: 0.6 });
+    const bx = 620 + 50 * recoil, by = 800 - 20 * recoil;
+    svHead(ctx, bx, by, 1.0, BOLAT, ex, LT_WARD, t);
+    // the sheet pulled up to his chest, his left hand clenched in it
+    ctx.fillStyle = lg(ctx, 0, 1380, 0, 1920, [[0, '#e8ecec'], [1, '#a8b4b8']]); ctx.beginPath(); ctx.moveTo(-50, 1440); ctx.quadraticCurveTo(300, 1360 - 30 * recoil, 620, 1420); ctx.quadraticCurveTo(900, 1470, 1130, 1400); ctx.lineTo(1130, 2000); ctx.lineTo(-50, 2000); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(90,110,120,0.4)'; ctx.lineWidth = 6; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(380 + k * 40, 1450); ctx.quadraticCurveTo(420 + k * 60, 1650, 300 + k * 110, 1920); ctx.stroke(); }
+    svArmIK(ctx, [bx - 330, by + 340], [bx - 290, 1500], 1.0, 1, BOLAT.skin, LT_WARD, { curl: 1, sleeve: BOLAT.plaid[0], plaid: BOLAT.plaid[1], side: -1, wrist: 0.2 });
+    // his right hand: on the sheet, then thrown up between them, palm out, trembling
+    const hr = [lerp(bx + 300, bx + 170, recoil) + 6 * Math.sin(t * 40) * recoil, lerp(1500, by + 170, recoil)];
+    svArmIK(ctx, [bx + 330, by + 340], hr, 1.0, -1, BOLAT.skin, LT_WARD, { curl: lerp(0.7, 0.05, recoil), sleeve: BOLAT.plaid[0], plaid: BOLAT.plaid[1], side: 1, wrist: lerp(0.2, -0.5, recoil) });
+    ctx.restore();
+    // APA, near and out of focus, left: hurt; her hand reaches toward him, then stops in the air
+    soft(ctx, 'nA', 5, c => { c.save(); c.translate(540 + sh.x * 0.5, 960 + sh.y * 0.5); c.scale(z, z); c.translate(-540, -960);
+        const exA = ttMix(TT_EX.worried, TT_EX.neutral, 0.1); Object.assign(exA, { yaw: 0.55, lookX: 0.8, browIn: 0.9, browUp: 0.7, tear: 0.4 + 0.5 * recoil, stream: recoil * 0.8, press: 0.5 - 0.3 * recoil, jaw: 0.08 * recoil });
+        svHead(c, 60, 1060, 1.3, APA, exA, LT_WARD, t);
+        const hx = lerp(260, 520, reach) - 120 * recoil, hy = lerp(1600, 1280, reach) + 60 * recoil;
+        svArmIK(c, [300, 1520], [hx + 40, hy - 30 * stop], 1.2, 1, APA.skin, LT_WARD, { curl: 0.2 + 0.4 * recoil, sleeve: APA.colors.shawl, side: 1, wrist: -0.3 }); c.restore(); });
+    // fear: a cold vignette that tightens on each heartbeat
+    ctx.save(); ctx.fillStyle = rg(ctx, 600, 900, 300, 1200, [[0, 'rgba(0,0,0,0)'], [1, `rgba(4,8,20,${0.55 + 0.2 * beat})`]]); ctx.fillRect(0, 0, W, H); ctx.restore();
+    glow(ctx, 640, 520, 500, '#dfefff', 0.12);
+}, { post: { grade: 'rgba(50,80,110,0.24)' }, name: 'N he wakes in fear and does not know her' });
 // ---------------------------------------------------------------- O / P · 24.000 – 32.571: HALLUCINATIONS (his POV).
 // The base scene is rendered into a buffer and re-drawn in warped strips: walls stretch and breathe on the dombra
 // runs, shadows on the wall stand up and walk on the kobyz notes; the drip stand becomes a thin tall figure; at home
