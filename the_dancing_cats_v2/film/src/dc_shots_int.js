@@ -143,7 +143,7 @@ shot(44.167, 45.933, (ctx, lt, t, dur) => {
             const wv = Math.sin(t * 3 + bx) * 10; ctx.fillStyle = '#f2ece0'; ctx.beginPath(); ctx.moveTo(bx - 200, by); ctx.quadraticCurveTo(bx, by + wv, bx + 200, by); ctx.lineTo(bx + 200, by + 220); ctx.quadraticCurveTo(bx, by + 220 - wv, bx - 200, by + 220); ctx.fill();
             ctx.save(); ctx.fillStyle = '#141010'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 62px IPAGothic'; ctx.translate(bx, by + 110); ctx.rotate(wv * 0.002); ctx.fillText(h > 0 ? '排水を止めろ' : '漁民の命を守れ', 0, 0, 370); ctx.restore(); ctx.fillStyle = '#c83a2a'; ctx.beginPath(); ctx.arc(bx + 160, by + 180, 18, 0, TAU); ctx.fill(); }
         for (const [x, y, s, sd] of men) { const P = Object.assign({}, sd % 2 ? DC.father : DC.neigh, { seed: sd, band: 'tenugui', age: 0.2 + hash(sd) * 0.7 }), k = shout(sd);
-            hvFace(ctx, x, y, s, P, hx('determined', 'panic', 0.3, { jaw: k, lookX: (540 - x) / 1400, lookY: 0.05, pitch: -0.05, browDown: 0.5 }), Lt, t); }
+            hvFace(ctx, x, y, s, P, hx('determined', 'panic', 0.3, { jaw: k, lookX: (540 - x) / 1400 + (hash(sd) - 0.5) * 0.4, lookY: -0.45, pitch: -0.14, browDown: 0.5 }), Lt, t); }
         // raised fists on the clap
         for (const [x, y, s, sd] of men.slice(4)) { const up = Math.max(0, Math.sin(t * TAU / 0.8833 + sd)); dcHand(ctx, x + 150 * s, y - 60 * s - 120 * up, 1.0 * s, -0.2, 1, DC.father.skin, Lt, { curl: 1, spread: 0, armLen: 420, sleeve: '#2a3a5a', cuff: 110 }); }
     });

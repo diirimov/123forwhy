@@ -35,7 +35,7 @@ function dcPuddle(ctx, t, x, y, rx, ry, gy, fn, o = {}) {
     ctx.strokeStyle = 'rgba(255,220,180,0.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
 }
 // ---------------------------------------------------------------- S1 · 0.000 the paws
-shot(0, 1.105, (ctx, lt, t, dur) => {
+shot(0, 0.94, (ctx, lt, t, dur) => {
     const C = CATS.mike, z = 1 + 0.07 * easeInOut(lt / dur, 2), hit = decayFrom('odaiko', t, 0.45), hk = noteOn('hook', t, 0.09);
     ctx.save(); ctx.translate(540, 1560); ctx.scale(z, z); ctx.translate(-540, -1560);
     const cam = { x: 0, y: -260, z: 1, r: 0 };
@@ -59,7 +59,7 @@ shot(0, 1.105, (ctx, lt, t, dur) => {
     ttMotes(ctx, t, 0, 600, W, 1300, 40, '#ffe0b8', 0.5, 5);
 }, { post: { grade: 'rgba(60,50,110,0.14)', vig: 0.95 }, name: 'S1 paws' });
 // ---------------------------------------------------------------- S2 · 1.767 the reveal: the cat fighting for balance
-shot(1.105, 2.65, (ctx, lt, t, dur) => {
+shot(0.94, 2.65, (ctx, lt, t, dur) => {
     const C = CATS.mike, u = easeOut(clamp(lt / dur), 2.2);
     const cam = { x: lerp(60, 0, u), y: lerp(-80, 0, u), z: lerp(1.55, 1.04, u), r: -0.015 * (1 - u) };
     soft(ctx, 's2bg', 3, c => { dcDock(c, t, cam, { hz: 640, props: false, sunX: 720 }); });

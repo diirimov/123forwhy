@@ -44,7 +44,18 @@ hvFace = function (ctx, x, y, s, P, ex, Lt, t, o) {
     e.roll = (e.roll || 0) + k * fbm(t * 0.25, sd + 4) * 0.025;
     e.lookX = (e.lookX || 0) + k * fbm(t * 0.5, sd + 5) * 0.06; e.lookY = (e.lookY || 0) + k * fbm(t * 0.45, sd + 6) * 0.04;
     e.breath = Math.max(e.breath || 0, 0.15 + 0.1 * br);
-    return _hvFace0(ctx, x + k * fbm(t * 0.3, sd + 7) * 4 * s, y - br * 3.5 * s, s, P, e, Lt, t, o);
+    // V3: nobody stares into the lens unless the shot asks for it (ex.camera): a near-zero gaze is turned aside,
+    // to the side the head already leans, with small saccades (the eyes jump, hold, jump) instead of a fixed stare
+    if (!e.camera && t >= 7.0 && Math.abs(e.lookX) < 0.18 && Math.abs(e.lookY) < 0.2 && Math.abs(e.yaw) < 0.15) {
+        const sg = hash(sd + 11) < 0.5 ? -1 : 1; e.lookX += sg * (0.3 + 0.12 * hash(sd + 12)); e.yaw += sg * 0.1; e.lookY += 0.12 + 0.1 * hash(sd + 13); }
+    const sc = Math.floor(t / (0.9 + hash(sd + 14) * 0.8)), su = smooth(clamp((t / (0.9 + hash(sd + 14) * 0.8) - sc) / 0.08));
+    e.lookX += k * lerp(hash(sc * 1.7 + sd) - 0.5, hash((sc + 1) * 1.7 + sd) - 0.5, su) * 0.06 * (t >= 7.0 ? 1 : 0);
+    // micro-expression: the brows and the corners of the mouth are never frozen
+    if (t >= 7.0) { e.browUp = (e.browUp || 0) + k * fbm(t * 0.7, sd + 21) * 0.12; e.browIn = (e.browIn || 0) + k * Math.max(0, fbm(t * 0.5, sd + 22)) * 0.1;
+        e.smile = (e.smile || 0) + k * fbm(t * 0.4, sd + 23) * 0.05; e.press = (e.press || 0) + k * Math.max(0, fbm(t * 0.6, sd + 24)) * 0.12; }
+    // weight shift: the whole bust sways slowly from one foot to the other, the head counter-rolling a little
+    const ws = t >= 7.0 ? Math.sin(t * TAU / (5 + hash(sd + 25) * 2.5) + sd) : 0; e.roll += k * ws * 0.02;
+    return _hvFace0(ctx, x + k * (fbm(t * 0.3, sd + 7) * 4 + ws * 7) * s, y - br * 3.5 * s, s, P, e, Lt, t, o);
 };
 
 // a hand with a clothed forearm: ttHand plus a sleeve over the forearm from just behind the wrist (o.sleeve = colour)

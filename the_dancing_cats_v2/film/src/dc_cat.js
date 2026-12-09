@@ -99,16 +99,19 @@ function catDrawLeg(ctx, C, L, p, Lt, t, s) {
     const lx = Lt.x ?? 0.5, dim = L.near ? 0 : 0.3, base = L.front ? (C.legCol || C.base) : (C.legColH || C.legCol || C.base);
     const amb = Lt.amb || '#101018', key = Lt.key || '#fff';
     const T = L.top, J = L.joint, Wr = L.wr, Pw = L.paw;
-    const shapeFill = (path, a, mark) => { path(); ctx.fillStyle = shade(base, dim); ctx.fill(); ctx.save(); path(); ctx.clip(); catFur(ctx, base, T[0], T[1], 600, 600, a, s, 0.55);
+    const shapeFill = (path, a, mark, inkBelow) => { path(); ctx.fillStyle = shade(base, dim); ctx.fill(); ctx.save(); path(); ctx.clip(); catFur(ctx, base, T[0], T[1], 600, 600, a, s, 0.55);
         if (mark) mark(); if (dim) { ctx.fillStyle = col(amb, dim); ctx.fillRect(-3000, -3000, 6000, 6000); }
         ctx.fillStyle = lg(ctx, 0, T[1] - 40, 0, Pw[1], [[0, col(key, 0.12)], [0.5, 'rgba(0,0,0,0)'], [1, col(amb, 0.35)]]); ctx.fillRect(-3000, -3000, 6000, 6000); ctx.restore();
-        ctx.strokeStyle = CAT_INK_S; ctx.lineWidth = 2.08; path(); ctx.stroke(); };
+        if (inkBelow === undefined) { ctx.strokeStyle = CAT_INK_S; ctx.lineWidth = 2.08; path(); ctx.stroke(); }
+        else { ctx.save(); ctx.fillStyle = lg(ctx, 0, inkBelow - 40, 0, inkBelow + 30, [[0, 'rgba(0,0,0,0)'], [1, '#000']]); ctx.beginPath(); ctx.rect(-3000, inkBelow - 40, 6000, 6000); ctx.clip();
+            ctx.strokeStyle = CAT_INK_S; ctx.lineWidth = 2.08; path(); ctx.stroke(); ctx.restore(); }
+        if (inkBelow !== undefined) { ctx.save(); path(); ctx.clip(); ctx.filter = 'blur(9px)'; ctx.fillStyle = col(base, 0.9); ctx.beginPath(); ctx.ellipse(T[0], T[1] - 30, 46, 44, 0, 0, TAU); ctx.fill(); ctx.restore(); } };
     const a1 = Math.atan2(J[1] - T[1], J[0] - T[0]), a2 = Math.atan2(Wr[1] - J[1], Wr[0] - J[0]);
     const bands = (A, B, n, w, lw) => () => { if (!C.stripes) return; ctx.strokeStyle = col(C.stripeCol, 0.5); ctx.lineWidth = lw; for (let k = 1; k < n; k++) { const u = k / n, q = [lerp(A[0], B[0], u), lerp(A[1], B[1], u)]; ctx.beginPath(); ctx.moveTo(q[0] - w, q[1] - 4); ctx.quadraticCurveTo(q[0], q[1] + 6, q[0] + w, q[1] - 4); ctx.stroke(); } };
     if (L.front) {
         // forearm + pastern: a straight column, a little wider at the elbow and the wrist
         const lower = () => catChainPath(ctx, [[T[0] + 4, T[1] - 30], [lerp(T[0], J[0], 0.5), lerp(T[1], J[1], 0.5)], J, [lerp(J[0], Wr[0], 0.5), lerp(J[1], Wr[1], 0.5)], Wr, [Pw[0] + 6, Pw[1] - 10]], [34, 29, 22, 16, 14, 13]);
-        shapeFill(lower, a2 - Math.PI / 2, bands(J, Wr, 4, 30, 8));
+        shapeFill(lower, a2 - Math.PI / 2, bands(J, Wr, 4, 30, 8), L.near ? T[1] + 55 : undefined);
         // the upper arm (mostly inside the chest): a soft mass from the shoulder to the elbow
         // the elbow's point of fur behind the forearm
         if (L.near) { ctx.fillStyle = shade(base, 0.05); ctx.strokeStyle = CAT_INK_S; ctx.lineWidth = 1.76; ctx.beginPath(); ctx.moveTo(J[0] - 6, J[1] - 16); ctx.quadraticCurveTo(J[0] - 30, J[1] - 4, J[0] - 22, J[1] + 12); ctx.quadraticCurveTo(J[0] - 10, J[1] + 6, J[0] - 4, J[1] + 14); ctx.fill(); ctx.stroke(); }
@@ -118,14 +121,15 @@ function catDrawLeg(ctx, C, L, p, Lt, t, s) {
         const shapeFill2 = (path, a, mark) => { path(); ctx.fillStyle = shade(base, dim); ctx.fill(); ctx.save(); path(); ctx.clip(); catFur(ctx, base, T[0], T[1], 600, 600, a, s, 0.55); if (mark) mark();
             ctx.fillStyle = lg(ctx, 0, T[1] - 40, 0, J[1] + 40, [[0, 'rgba(0,0,0,0)'], [1, col(amb, 0.3)]]); ctx.fillRect(-3000, -3000, 6000, 6000); ctx.restore();
             // no outline: the thigh is part of the body; only a soft occlusion shadow along its lower curve and a fine edge at the very bottom
-            ctx.save(); path(); ctx.clip(); ctx.filter = 'blur(7px)'; ctx.strokeStyle = col(amb, 0.4); ctx.lineWidth = 16; ctx.translate(0, 6); path(); ctx.stroke(); ctx.restore();
+            ctx.save(); path(); ctx.clip(); ctx.beginPath(); ctx.rect(-3000, lerp(T[1], J[1], 0.45), 6000, 6000); ctx.clip(); ctx.filter = 'blur(9px)'; ctx.strokeStyle = col(amb, 0.32); ctx.lineWidth = 16; ctx.translate(0, 6); path(); ctx.stroke(); ctx.restore();
+            if (mark && C.name === 'mike') { ctx.save(); smoothPath(ctx, catBodyPts(p), true, 0.75); ctx.clip(); ctx.filter = 'blur(10px)'; ctx.fillStyle = col(C.patches[0][0], 0.9); ellipse(ctx, T[0] - 20, T[1] - 26, 80, 46, 0.3); ctx.fill(); ctx.restore(); }
             ctx.save(); ctx.beginPath(); ctx.rect(-3000, J[1] - 10, 6000, 6000); ctx.clip(); ctx.strokeStyle = col(CAT_INK, 0.3); ctx.lineWidth = 1.6; path(); ctx.stroke(); ctx.restore(); };
         const lower = () => catChainPath(ctx, [J, [lerp(J[0], Wr[0], 0.5), lerp(J[1], Wr[1], 0.5)], Wr, [lerp(Wr[0], Pw[0], 0.5), lerp(Wr[1], Pw[1], 0.5)], [Pw[0] + 4, Pw[1] - 10]], [27, 17, 12, 12, 12]);
         shapeFill(lower, a2 - Math.PI / 2, bands(J, Wr, 3, 22, 7));
         if (L.near) shapeFill2(thigh, a1 - Math.PI / 2, () => {
-            if (C.name === 'mike') { ctx.fillStyle = col(C.patches[0][0], 0.95); ctx.filter = 'blur(2px)'; ellipse(ctx, T[0] - 30, T[1] - 10, 60, 48, 0.4); ctx.fill(); ctx.filter = 'none'; }
+            if (C.name === 'mike') { ctx.fillStyle = col(C.patches[0][0], 0.95); ctx.filter = 'blur(6px)'; ellipse(ctx, T[0] - 30, T[1] - 12, 68, 54, 0.4); ctx.fill(); ctx.filter = 'none'; }
             if (C.stripes) { ctx.strokeStyle = col(C.stripeCol, 0.55); ctx.lineWidth = 10; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(T[0] - 60 + k * 26, T[1] - 30); ctx.quadraticCurveTo(T[0] - 40 + k * 30, T[1] + 20, T[0] - 50 + k * 34, T[1] + 60); ctx.stroke(); } }
-            ctx.fillStyle = rg(ctx, T[0] + 10, T[1] - 20, 10, 90, [[0, col(key, 0.16)], [1, col(key, 0)]]); ctx.fillRect(-3000, -3000, 6000, 6000); });
+            ctx.fillStyle = rg(ctx, T[0] + 10, T[1] - 20, 10, 90, [[0, col(key, 0.08)], [1, col(key, 0)]]); ctx.fillRect(-3000, -3000, 6000, 6000); });
     }
     const ang = Math.atan2(Pw[1] - Wr[1], Pw[0] - Wr[0]);
     catPaw(ctx, C, Pw[0] + 6, Pw[1] - 9, (L.lift > 4 ? (ang - Math.PI / 2) * 0.4 : 0), s, lx, Lt, { kn: L.kn, claw: p.claw, showPads: L.lift > 6 || L.kn > 0.3, col: base, dim });
@@ -137,10 +141,9 @@ function catTail(ctx, C, p, Lt, t, s) {
         const a = p.tail.a + 0.3 * p.tail.up, x = x0 - 18 + Math.cos(a) * 26 + tr[0], y = y0 + Math.sin(a) * 26 + tr[1];
         ctx.save(); ctx.translate(x, y); ctx.rotate(p.tail.wag * 0.3);
         const r = rngFrom(C.seed + 2), pts = []; for (let k = 0; k < 26; k++) { const aa = k / 26 * TAU, rr = 27 + (k % 3 === 0 ? 7 : 0) + r() * 6; pts.push([Math.cos(aa) * rr, Math.sin(aa) * rr * 0.86]); }
-        smoothPath(ctx, pts, true, 0.7); const c = C.patches[0] ? C.patches[0][0] : C.base; ctx.fillStyle = rg(ctx, -8, -12, 4, 46, [[0, tint(c, 0.15)], [1, shade(c, 0.35)]]); ctx.fill();
+        const c = C.patches[0] ? C.patches[0][0] : C.base; ctx.save(); ctx.filter = 'blur(1.2px)'; smoothPath(ctx, pts, true, 0.7); ctx.fillStyle = rg(ctx, -8, -12, 4, 46, [[0, tint(c, 0.15)], [1, shade(c, 0.3)]]); ctx.fill(); ctx.restore();
         ctx.save(); smoothPath(ctx, pts, true, 0.7); ctx.clip(); catFur(ctx, c, 0, 0, 90, 90, 0.8, s, 0.6); ctx.restore();
-        ctx.strokeStyle = col(CAT_INK, 0.45); ctx.lineWidth = 1.6; smoothPath(ctx, pts, true, 0.7); ctx.stroke();
-        ctx.lineCap = 'round'; for (let k = 0; k < 30; k++) { const aa = r() * TAU, r0 = 22, r1 = 34 + r() * 10; ctx.strokeStyle = r() < 0.5 ? tintA(c, 0.3, 0.8) : shadeA(c, 0.3, 0.7); ctx.lineWidth = 1.5 + r() * 1.5; ctx.beginPath(); ctx.moveTo(Math.cos(aa) * r0, Math.sin(aa) * r0 * 0.86); ctx.lineTo(Math.cos(aa + 0.15) * r1, Math.sin(aa + 0.15) * r1 * 0.86); ctx.stroke(); }
+        ctx.lineCap = 'round'; for (let k = 0; k < 22; k++) { const aa = r() * TAU, r0 = 20, r1 = 28 + r() * 5; ctx.strokeStyle = r() < 0.5 ? tintA(c, 0.3, 0.8) : shadeA(c, 0.3, 0.7); ctx.lineWidth = 1.4 + r() * 1.2; ctx.beginPath(); ctx.moveTo(Math.cos(aa) * r0, Math.sin(aa) * r0 * 0.86); ctx.quadraticCurveTo(Math.cos(aa + 0.25) * (r0 + r1) / 2, Math.sin(aa + 0.25) * (r0 + r1) / 2 * 0.86, Math.cos(aa + 0.4) * r1, Math.sin(aa + 0.4) * r1 * 0.86); ctx.stroke(); }
         ctx.restore(); return;
     }
     const n = 12, len = 300, pts = [], ws = [];

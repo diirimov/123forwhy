@@ -15,6 +15,7 @@ function findShot(t) { let s = SHOTS[0]; for (const sh of SHOTS) if (t >= sh.a -
 function drawShot(ctx, sh, t) {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     ctx.save(); sh.fn(ctx, t - sh.a, t, sh.b - sh.a); ctx.restore();
+    if (typeof DC_ENV !== 'undefined' && DC_ENV[sh.name]) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; DC_ENV[sh.name](ctx, t); ctx.restore(); }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
 }
 function renderShotPost(dst, t) {

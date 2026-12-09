@@ -61,11 +61,11 @@ shot(15.9, 17.667, (ctx, lt, t, dur) => {
         hvFace(ctx, 820, 560 + 60 * sag, 0.7, M, hx('concern', 'panic', mk * 0.6 + 0.4 * fall, { lookX: -0.5, lookY: 0.4, yaw: -0.3, pitch: 0.12, blink: hxBlink(t, 17) }), Lt, t);
         // the girl: lips trying "o-ka-a-san", the jaw stuck, drool; the head lolls (ataxia)
         const lol = fbm(t * 1.6, 9) * 0.25 + Math.sin(t * 2.3) * 0.08, word = Math.abs(Math.sin(t * 3.1)), gx = 470 + 40 * lol * 3, gy = 780 + 260 * sag;
-        hvFace(ctx, gx, gy, 1.02, G, hx('effort', 'pleading', 0.5 + 0.5 * mk, { lookX: 0.25, lookY: -0.05, roll: lol + 0.3 * sag, yaw: 0.15, jaw: 0.05 + 0.13 * word, asym: 0.7, press: 0.2 * (1 - word), tear: 0.3 + 0.5 * mk, sweat: 0.2, still: 0.5, blink: hxBlink(t, 23, 2.4) }), Lt, t);
+        hvFace(ctx, gx, gy, 1.02, G, hx('effort', 'pleading', 0.5 + 0.5 * mk, { lookX: 0.45, lookY: 0.05, roll: lol + 0.3 * sag, yaw: 0.15, jaw: 0.05 + 0.13 * word, asym: 0.7, press: 0.2 * (1 - word), tear: 0.3 + 0.5 * mk, sweat: 0.2, still: 0.5, blink: hxBlink(t, 23, 2.4) }), Lt, t);
         // the mother's hands: one on her cheek, one at her back, and they catch her
         const cy = gy + 160 * catch_;
         dcHand(ctx, gx + 230, gy + 470 + 40 * catch_, 1.55, -0.25, -1, M.skin, Lt, { curl: 0.25, spread: 0.12, armLen: 520, sleeve: '#a8a8ac' });
-        if (catch_ > 0) dcHand(ctx, lerp(1250, gx + 160, catch_), lerp(1900, cy + 420, catch_), 1.6, -1.1, -1, M.skin, Lt, { curl: 0.4, spread: 0.1, armLen: 640, sleeve: '#a8a8ac' });
+        if (catch_ > 0) dcHand(ctx, lerp(1300, gx + 230, catch_), cy + 380, 1.5, -1.5, -1, M.skin, Lt, { curl: 0.4, spread: 0.1, armLen: 640, sleeve: '#a8a8ac' });
     });
     ctx.save(); ctx.globalCompositeOperation = 'screen'; glow(ctx, 900, 300, 700, '#fff0d0', 0.2); ctx.restore();
     ctx.fillStyle = rg(ctx, 520, 860, 420, 1200, [[0, 'rgba(10,14,20,0)'], [1, 'rgba(10,14,20,0.45)']]); ctx.fillRect(0, 0, W, H);
@@ -87,7 +87,7 @@ shot(17.667, 19.433, (ctx, lt, t, dur) => {
     // the doctor in the foreground, writing his report as he walks; he looks up on the odaiko
     L(ctx, cam, 1, () => {
         const D = DC.doc, dx = 380, dy = 1060, ds = 1.05, look = smooth(span(t, 18.5, 18.8));
-        hvFace(ctx, dx, dy, ds, D, hx('focus', 'concern', look, { lookX: 0.1 + 0.3 * look, lookY: 0.55 - 0.5 * look, pitch: 0.15 - 0.12 * look, yaw: 0.15 }), Lt, t);
+        hvFace(ctx, dx, dy, ds, D, hx('focus', 'concern', look, { lookX: 0.1 + 0.45 * look, lookY: 0.55 - 0.35 * look, pitch: 0.15 - 0.12 * look, yaw: 0.15 }), Lt, t);
         // the clipboard held low in front of him: the report form, brush-written
         ctx.save(); ctx.translate(640, 1640); ctx.rotate(-0.12); ctx.fillStyle = '#6a4a2a'; ctx.fillRect(-190, -250, 380, 500); ctx.fillStyle = '#f2ecdc'; ctx.fillRect(-170, -220, 340, 450);
         ctx.strokeStyle = 'rgba(30,30,40,0.75)'; ctx.lineWidth = 6; ctx.lineCap = 'round'; const r = rngFrom(12), lines = 1 + Math.floor(clamp((t - 17.8) / 1.4) * 7);

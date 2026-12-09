@@ -65,7 +65,7 @@ shot(53.0, 54.767, (ctx, lt, t, dur) => {
     // the front: the family and their neighbours, looking at us
     L(ctx, cam, 1, () => {
         const F = [[150, 1150, 0.5, DC.neigh, 'numb'], [930, 1150, 0.5, DC.grand, 'sorrow'], [340, 1250, 0.62, DC_FATHER_PAT, 'numb'], [760, 1240, 0.6, DC.mother, 'sorrow'], [550, 1380, 0.66, DC_GIRL_PAT, 'numb']];
-        for (const [x, y, s, P, e] of F) hvFace(ctx, x, y, s, P, hx(e, 'resolve', 0.3, { lookX: (540 - x) / 2500, lookY: 0.05, asym: P === DC.neigh ? 0.6 : 0.2 }), Lt, t);
+        for (const [x, y, s, P, e] of F) hvFace(ctx, x, y, s, P, hx(e, 'resolve', 0.3, P === DC_GIRL_PAT ? { camera: true, lookX: 0, lookY: 0.02, asym: 0.2 } : { lookX: (x < 540 ? 0.35 : -0.35), lookY: 0.35 + 0.1 * hash(x), pitch: 0.08, asym: P === DC.neigh ? 0.6 : 0.2 }), Lt, t);
     });
     ctx.fillStyle = lg(ctx, 0, 1500, 0, 1920, [[0, 'rgba(10,6,14,0)'], [1, 'rgba(10,6,14,0.85)']]); ctx.fillRect(0, 1500, W, 420);
 }, { post: { grade: 'rgba(80,60,90,0.12)', vig: 0.95 }, name: 'C3 certified' });
@@ -126,7 +126,7 @@ shot(58.3, 60.067, (ctx, lt, t, dur) => {
         const [rs, rsy] = hvShoulder(720, 760, 0.82, M, -1); hvArm(ctx, rs + 30, rsy + 10, 520, 1200, 480, 1290, 0.78, M, Lt, { soft: true, sleeve: { col: '#4a4a60', len: 0.8 }, hand: { curl: 0.3, side: -1, back: true } });
         // the planks they stand on, and a young cat walking along them, past the girl's feet
         ctx.fillStyle = lg(ctx, 0, 1600, 0, 1920, [[0, '#4a3428'], [1, '#1a100c']]); ctx.fillRect(-100, 1620, 1300, 400); ctx.fillStyle = col(T.key, 0.4); ctx.fillRect(-100, 1616, 1300, 6);
-        const p = catAtaxia(t, 0.08); catFig(ctx, lerp(-100, 640, clamp((t - 58.3) / 1.77)), 1720, 0.9, CATS.tora, p, Lt, t, { dir: 1 });
+        const p = catAtaxia(t, 0.08); p.trem = 0; p.roll = 0; p.head = Object.assign({}, p.head, { drool: 0, nyst: 0, pupil: 0.45, ears: 0, open: 1, mouth: 0, trem: 0 }); catFig(ctx, lerp(-100, 640, clamp((t - 58.3) / 1.77)), 1720, 0.9, CATS.tora, p, Lt, t, { dir: 1 });
     });
     ctx.fillStyle = rg(ctx, 540, 1000, 400, 1300, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(14,6,12,0.55)']]); ctx.fillRect(0, 0, W, H);
 }, { post: { grade: 'rgba(100,50,40,0.12)', vig: 0.95 }, name: 'C6 dusk' });
@@ -136,7 +136,7 @@ shot(60.067, 64.6, (ctx, lt, t, dur) => {
     dcDock(ctx, t, cam, { hz: 900, tod: 'dawn', props: true, sunX: 600 });
     // the cat walking away along the boards (left), stopping, looking back and mewing, then going on
     const walked = (t - 60.067) - 0.8 * smooth(span(t, 62.0, 63.4)), x = 760 - walked * 95, s = 0.8;
-    L(ctx, cam, 1, () => { const p = catAtaxia(t * (1 - stop * 0.95), 0.08 * (1 - stop)); p.head = Object.assign({}, p.head, { yaw: lerp(p.head.yaw ?? 0.25, 0.6, stop), mouth: 0.6 * mew, squint: 0.3 * mew });
+    L(ctx, cam, 1, () => { const p = catAtaxia(t * (1 - stop * 0.95), 0.08 * (1 - stop)); p.trem = 0; p.roll = 0; p.head = Object.assign({}, p.head, { yaw: lerp(p.head.yaw ?? 0.25, 0.6, stop), mouth: 0.6 * mew, squint: 0.3 * mew, drool: 0, nyst: 0, trem: 0, pupil: 0.45, ears: 0, open: 1 });
         p.neck = lerp(p.neck, -0.5, stop); catFig(ctx, x, 1230, s, CATS.mike, p, LT_DAWNF, t, { dir: -1 }); });
     // the fade to black at the end (the loop seam: frame 0 rises out of the same dark)
     const f = smooth(span(t, 64.0, 64.6)); if (f > 0) { ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
