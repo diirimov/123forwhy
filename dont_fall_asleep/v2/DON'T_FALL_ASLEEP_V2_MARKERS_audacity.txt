@@ -1,0 +1,54 @@
+0.0000	3.4286	SECTION intro_hook
+3.4286	13.7143	SECTION groove
+13.7143	27.4286	SECTION variations
+27.4286	41.1429	SECTION call_response
+41.1429	54.8571	SECTION return
+54.8571	63.4286	SECTION finale
+0.0000	0.0000	0.000 s: first dombra stroke (D-D-D, then the leap to A at 0.32 s); dauylpaz on the accents
+3.4286	3.4286	3.429 s: DROP - kick, bass, claps, hats, dauylpaz gallop all in
+5.1429	5.1429	5.143 s: answer bar - dauylpaz pickup (steps 12-15), rhythm dombras flick into the higher call
+6.8571	6.8571	6.857 s: higher call (the leap goes to D5); shaker, asatayak jingles and the jaw harp come in
+10.2857	10.2857	10.286 s: the prima dombra doubles the hook an octave up; the bass switches to the 'push' pattern
+13.7143	13.7143	13.714 s: VARIATIONS - the hook with kagys flicks; closed 16th hats
+15.4286	15.4286	15.429 s: the dangyra frame drum enters; a first distant kobyz cry (D5 sliding to C5)
+17.1429	17.1429	17.143 s: 'Agyn' - bariolage runs (top-string notes alternating with the open D)
+18.8571	18.8571	18.857 s: the run turns upward; shaker 16ths join
+20.5714	20.5714	20.571 s: STOP-HITS - band stabs on steps 0/3/6 (D), gap, the dombra alone; kick never stops
+24.0000	24.0000	24.000 s: runs up the neck (D4 -> G5) into the call-and-response
+27.4286	27.4286	27.429 s: CALL - dombra (bar 17) / ANSWER - kobyz (bar 18) ...
+29.1429	29.1429	29.143 s: kobyz answers - A4, slides up to C5, falls to G4
+32.5714	32.5714	32.571 s: kobyz answers higher - D5 with the overtone 'whistle'
+34.2857	34.2857	34.286 s: the exchange speeds up - half-bar calls and answers
+37.7143	37.7143	37.714 s: kobyz holds a high D5 while the dombra runs underneath; they meet in unison
+41.1429	41.1429	41.143 s: RETURN - the hook in octaves (dombra + prima), kobyz counter-line, full drums
+44.3571	44.3571	44.357 s: a two-step breath - the band stops, the dombra flicks alone
+44.5714	44.5714	44.571 s: the kobyz counter-line drops to F4; the dauylpaz alternates war/gallop patterns
+48.0000	48.0000	48.000 s: the hook with kagys flicks on every accent; the kobyz rises
+54.8571	54.8571	54.857 s: FINALE - full power: flicked hook in octaves, dauylpaz war pattern
+58.2857	58.2857	58.286 s: the torrent - bariolage runs up and down the neck, kobyz cry above
+61.7143	61.7143	61.714 s: ENDING - tutti hit on D, the dombra's last 'Oyan!' tag, final strike at 62.786 s
+2.5714	2.5714	[fill]
+3.4286	3.4286	[drop]
+6.4286	6.4286	[fill]
+7.1786	7.1786	[hook_peak]
+13.2857	13.2857	[fill]
+13.2857	13.2857	[fill]
+13.7143	13.7143	[section]
+15.4286	15.4286	[kobyz_teaser]
+20.5714	20.5714	[stop_hit]
+20.5714	20.5714	[stop_hit]
+20.8929	20.8929	[stop_hit]
+21.2143	21.2143	[stop_hit]
+26.5714	26.5714	[hook_peak]
+27.4286	27.4286	[section]
+32.5714	32.5714	[kobyz_peak]
+40.7143	40.7143	[fill]
+41.1429	41.1429	[drop]
+44.3571	44.3571	[stop]
+54.0000	54.0000	[fill]
+54.0000	54.0000	[fill]
+54.8571	54.8571	[drop]
+58.2857	58.2857	[hook_peak]
+61.2857	61.2857	[fill]
+61.7143	61.7143	[ending]
+62.5714	62.5714	[final_hit]

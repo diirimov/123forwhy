@@ -1,0 +1,49 @@
+file: 48000 Hz, PCM_24, 2 ch, 64.629 s
+integrated -12.99 LUFS | true peak -1.20 dBTP | sample peak -1.21 dBFS
+samples >= -0.5 dBFS: 0
+
+sections (LUFS):
+  intro_hook     0.00-  3.43  -15.79
+  groove         3.43- 13.71  -13.13
+  variations    13.71- 27.43  -13.14
+  call_response  27.43- 41.14  -13.12
+  return        41.14- 54.86  -12.58
+  finale        54.86- 63.43  -12.26
+
+short-term loudness per 2 bars:
+   1:-15.8   3:-13.2   5:-13.3   7:-12.9   9:-12.9  11:-13.4  13:-13.1  15:-13.2  17:-13.3  19:-13.2  21:-13.1  23:-12.9  25:-12.6  27:-12.8  29:-12.4  31:-12.5  33:-12.3  35:-12.1  37:-13.4
+
+stem loudness per section (LUFS):
+  stem peaks (dBFS): 01_DRUMS.wav -1.0, 02_KAZAKH_PE -6.1, 03_BASS.wav -8.2, 04_DOMBRA_LE -6.1, 05_DOMBRA_RH -16.0, 06_KOBYZ.wav -13.1, 07_SHANKOBYZ -21.1, 08_FX_WIND.w -11.6
+  stems sum vs master: residual -40.9 dB
+                01_DRUMS 02_KAZAKH   03_BASS 04_DOMBRA 05_DOMBRA  06_KOBYZ 07_SHANKO 08_FX_WIN
+  intro_hook       -22.9     -21.1      -inf     -17.9      -inf      -inf      -inf     -31.0
+  groove           -17.3     -22.2     -19.6     -19.8     -28.4      -inf     -27.1     -36.5
+  variations       -17.1     -21.7     -19.8     -20.0     -28.7     -24.3     -38.7     -32.9
+  call_response     -17.6     -22.5     -19.9     -20.9     -29.0     -23.0     -28.4     -38.4
+  return           -17.2     -21.4     -19.7     -19.3     -28.6     -23.9     -27.1     -29.0
+  finale           -16.8     -20.2     -18.9     -19.2     -28.9     -21.5     -28.0     -26.9
+
+octave bands (dB rel. total):  20   40   80  160  320  640 1.3k 2.6k 5.1k  10k
+  render       -21.1  -2.7  -6.2 -10.8 -14.4 -16.0 -14.4 -16.7 -22.8 -32.0
+
+mono fold-down: -0.37 LU
+phone proxy (350 Hz-9 kHz): -4.97 LU
+start: first 10 ms RMS -16.6 dBFS (the hook starts at once); last 100 ms RMS -61.3 dBFS, last sample 0.00000
+click candidates: 8 e.g. [0.0, 6.0, 24.86, 33.43, 35.57, 37.72, 38.14, 39.0]
+
+beat tracker: 143.6 BPM, 143 beats, median |offset| to grid 41.3 ms
+pulse clarity (mean PLP): 0.23
+beat phase histogram (8 bins of a beat): [138, 5, 0, 0, 0, 0, 0, 0] -> 97% on the beat
+  phone band: 143.6 BPM, 96% on the beat
+
+change markers: 52; longest stretch without one: 3.43 s; stretches > 4 s: 0
+bass vs dombra in the dombra's band (250 Hz-4 kHz), dB (negative = bass below dombra):
+  intro_hook     -132.1
+  groove          -14.9
+  variations      -14.8
+  call_response   -14.6
+  return          -16.0
+  finale          -15.8
+presence/harshness ratio (2.5-6k vs 0.3-2.5k): -6.2 dB
+dombra pitch vs score: 140/144 accented hook notes found at the scored pitch (+-50 cents); misses: [(15.75, 'C5', np.float64(73.4)), (22.6071, 'C5', np.float64(73.4)), (52.2857, 'C5', np.float64(73.4)), (53.4643, 'G4', np.float64(68.4))]
