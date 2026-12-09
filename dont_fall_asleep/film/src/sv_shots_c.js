@@ -24,17 +24,80 @@ function svRays(ctx, t, x, y, len, a = 0.18, c = '#ffd8a0', n = 9, seed = 3) {
         ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(ang - w) * len, y + Math.sin(ang - w) * len); ctx.lineTo(x + Math.cos(ang + w) * len, y + Math.sin(ang + w) * len); ctx.closePath(); ctx.fill(); }
     glow(ctx, x, y, 220, 'rgba(255,220,170,1)', 0.5); ctx.restore();
 }
-// ---------------------------------------------------------------- T · 37.714 – 41.143: the mine, wide, backlit by a low sun.
+// a lattice headframe seen from any angle: base (bx,by), top (tx,ty), width at base w0 / top w1; returns the top point
+function svHeadframe(ctx, bx, by, tx, ty, w0, w1, c = '#3a2216', lw = 1) {
+    const L1 = [bx - w0, by], L2 = [bx + w0, by], T1 = [tx - w1, ty], T2 = [tx + w1, ty], P = (A, B, q) => [lerp(A[0], B[0], q), lerp(A[1], B[1], q)];
+    ctx.strokeStyle = c; ctx.lineCap = 'square'; const beam = (a, b, w) => { ctx.lineWidth = w * lw; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); };
+    beam(L1, T1, 12); beam(L2, T2, 12); for (let k = 0; k < 8; k++) { const a = k / 8, b = (k + 1) / 8; beam(P(L1, T1, a), P(L2, T2, b), 4); beam(P(L2, T2, a), P(L1, T1, b), 4); beam(P(L1, T1, b), P(L2, T2, b), 5); }
+    return [tx, ty];
+}
+// ---------------------------------------------------------------- T1 · 37.714 – 39.429: the mine from above (a high
+// oblique crane down). The terraced pit with poisoned green water at its bottom, the rusted headframe's long shadow
+// across the yard, the roofless buildings, rails and an ore cart; crows wheel below the camera with their shadows on the
+// ground; layer by layer the distance dissolves into dust (atmospheric perspective) to Kalachi on the horizon.
+// 37.714 the unison: the crows turn as one · 38.143 / 39.0 claps: dust devils lift · 38.571 accent: a gust
+shot(37.7143, 39.4286, (ctx, lt, t, dur) => {
+    const u = lt / dur, cam = { x: 40 - 60 * u, y: -120 + 160 * easeInOut(u, 2), z: 1.04 + 0.1 * easeInOut(u, 2), r: 0.02 }, haze = '#cdb89a', HY = 430;
+    const fade = (c, k) => col(mix(c, haze, k));
+    L(ctx, cam, 0.1, () => { ctx.fillStyle = lg(ctx, 0, -300, 0, HY + 40, [[0, '#7a7c86'], [0.7, '#d8c4a4'], [1, '#e8d0a8']]); ctx.fillRect(-400, -400, W + 800, HY + 460); glow(ctx, 1000, HY - 60, 500, 'rgba(255,214,160,1)', 0.45); });
+    // the far steppe, Kalachi a thin band of roofs, smoke leaning toward it - almost lost in the haze
+    L(ctx, cam, 0.25, () => { ctx.fillStyle = fade('#8a7a5a', 0.75); ctx.fillRect(-400, HY, W + 800, 300);
+        for (let k = 0; k < 30; k++) { const x = 120 + k * 20 + hash(k) * 10; ctx.fillStyle = fade('#4a4648', 0.68); ctx.fillRect(x, HY + 8 - hash(k + 1) * 8, 14, 10); }
+        ctx.fillStyle = fade('#6a6252', 0.6); for (const [cx, w, h] of [[-100, 500, 70], [880, 600, 90], [1300, 300, 50]]) { ctx.beginPath(); ctx.moveTo(cx - w / 2, HY + 60); ctx.quadraticCurveTo(cx, HY + 60 - h * 1.8, cx + w / 2, HY + 60); ctx.fill(); } });
+    // middle ground: two spoil heaps (terrikons), hazed
+    L(ctx, cam, 0.5, () => { for (const [cx, cy, w, h, k] of [[160, 720, 520, 260, 0.45], [1020, 760, 640, 300, 0.4]]) { ctx.fillStyle = lg(ctx, cx - w / 2, 0, cx + w / 2, 0, [[0, fade('#4a4238', k)], [0.55, fade('#857868', k)], [1, fade('#3a342c', k)]]); ctx.beginPath(); ctx.moveTo(cx - w / 2, cy); ctx.quadraticCurveTo(cx - w * 0.1, cy - h * 1.9, cx + w / 2, cy); ctx.fill(); }
+        ctx.fillStyle = fade('#6a5a44', 0.42); ctx.fillRect(-400, 700, W + 800, 200); });
+    // the pit: terraces stepping down in rings of ochre, rust and grey; a haul road; toxic water at the bottom
+    L(ctx, cam, 0.75, () => { const cx = 520, cy = 1020, rx = 640, ry = 250;
+        ctx.fillStyle = fade('#7a6a50', 0.25); ctx.fillRect(-400, 860, W + 800, 500);
+        for (let k = 0; k < 7; k++) { const f = 1 - k * 0.12, c = ['#9a8462', '#7a5a3a', '#8a7a66', '#6a4a30', '#7a7064', '#5a4632', '#4a3e30'][k];
+            ctx.fillStyle = fade(c, 0.22 - k * 0.02); ellipse(ctx, cx, cy + k * 18, rx * f, ry * f); ctx.fill(); ctx.strokeStyle = 'rgba(30,20,12,0.35)'; ctx.lineWidth = 3; ellipse(ctx, cx, cy + k * 18 + 4, rx * f, ry * f); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,230,190,0.18)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy + k * 18 - 2, rx * f, ry * f, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke(); }
+        const g = 0.6 + 0.4 * Math.sin(t * 1.3); ctx.fillStyle = rg(ctx, cx, cy + 130, 10, 170, [[0, `rgba(150,190,90,${0.9})`], [1, 'rgba(70,100,50,0.9)']]); ellipse(ctx, cx, cy + 130, 160, 55); ctx.fill(); ctx.fillStyle = `rgba(220,255,170,${0.25 * g})`; ellipse(ctx, cx - 40, cy + 120, 60, 10); ctx.fill();
+        ctx.strokeStyle = fade('#a8987a', 0.2); ctx.lineWidth = 16; ctx.beginPath(); ctx.ellipse(cx, cy + 50, rx * 0.72, ry * 0.62, 0, Math.PI * 0.2, Math.PI * 1.1); ctx.stroke(); });
+    // near: the yard. The roofless winding house, rails curving to it with an ore cart, the headframe and its long shadow
+    L(ctx, cam, 1, () => { ctx.fillStyle = lg(ctx, 0, 1250, 0, 2200, [[0, '#6e5e46'], [1, '#3a3022']]); ctx.beginPath(); ctx.moveTo(-400, 1300); ctx.quadraticCurveTo(540, 1220, W + 400, 1290); ctx.lineTo(W + 400, 2300); ctx.lineTo(-400, 2300); ctx.fill(); svNoise(ctx, -300, 1250, W + 600, 1000, 500, '#1a140e', 0.35, 61, 4);
+        // the headframe's shadow first (sun low and right): a long lattice streak across the yard toward the left
+        ctx.save(); ctx.globalAlpha = 0.4; ctx.filter = 'blur(2px)'; ctx.translate(860, 1660); ctx.transform(1, 0, 0.71, -0.3, 0, 0); svHeadframe(ctx, 0, 0, 40, -680, 110, 46, 'rgba(10,8,6,1)', 2.2); ctx.restore();
+        // rails: two pairs curving in, sleepers; the ore cart, rusted, tipped a little
+        for (const off of [0, 90]) { ctx.strokeStyle = '#2a2218'; ctx.lineWidth = 7; for (const g of [-26, 26]) { ctx.beginPath(); ctx.moveTo(-200 + off, 2100 + g); ctx.quadraticCurveTo(260 + off, 1500 + g * 0.6, 620 + off * 0.3, 1400 + g * 0.3); ctx.stroke(); } }
+        ctx.save(); ctx.translate(260, 1640); ctx.rotate(-0.38); ctx.fillStyle = '#5a3420'; ctx.beginPath(); ctx.moveTo(-90, -70); ctx.lineTo(90, -70); ctx.lineTo(70, 20); ctx.lineTo(-70, 20); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#8a4a22'; ctx.fillRect(-90, -76, 180, 12); ctx.fillStyle = '#2a1a10'; ellipse(ctx, -46, 26, 18, 18); ctx.fill(); ellipse(ctx, 46, 26, 18, 18); ctx.fill(); ctx.restore();
+        // the winding house from above: walls, the roof caved in (rafters showing), weeds in it
+        ctx.fillStyle = '#7a7468'; ctx.beginPath(); ctx.moveTo(-60, 1360); ctx.lineTo(420, 1330); ctx.lineTo(460, 1470); ctx.lineTo(-40, 1510); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#2a2620'; ctx.beginPath(); ctx.moveTo(-40, 1510); ctx.lineTo(460, 1470); ctx.lineTo(460, 1580); ctx.lineTo(-40, 1630); ctx.closePath(); ctx.fill(); for (let k = 0; k < 6; k++) { ctx.fillStyle = '#0e0e10'; ctx.fillRect(-10 + k * 78, 1525 - k * 3.5, 40, 60); }
+        ctx.fillStyle = '#1a1612'; ctx.beginPath(); ctx.moveTo(140, 1360); ctx.lineTo(380, 1345); ctx.lineTo(400, 1440); ctx.lineTo(170, 1460); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#5a4a3a'; ctx.lineWidth = 5; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(150 + k * 44, 1362 - k * 3); ctx.lineTo(170 + k * 42, 1456 - k * 3); ctx.stroke(); }
+        // the headframe, rising toward the camera (we look down on it), rim-lit by the low sun on its right edges
+        const top = svHeadframe(ctx, 860, 1660, 900, 980, 110, 46, '#4a2a18', 1.6);
+        ctx.strokeStyle = '#3a2214'; ctx.lineWidth = 16; ellipse(ctx, top[0], top[1] - 40, 90, 70); ctx.stroke(); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.strokeStyle = 'rgba(255,180,110,0.35)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(970, 1660); ctx.lineTo(946, 980); ctx.stroke(); ctx.restore(); });
+    // crows below the camera: they wheel as one, turning on the unison (37.714) and the gust (38.571); shadows on the ground
+    L(ctx, cam, 1.05, () => { const r = rngFrom(19), turn = 0.6 * svStep(t, 38.5714, 0.2, 0.1);
+        for (let k = 0; k < 9; k++) { const a = t * 0.9 + k * 0.7 + turn, R = 160 + r() * 90, x = 620 + Math.cos(a) * R * 1.4, y = 1120 + Math.sin(a) * R * 0.5, fl = Math.sin(t * 16 + k);
+            ctx.fillStyle = 'rgba(10,8,6,0.25)'; ellipse(ctx, x - 260, y + 420, 16, 5); ctx.fill();
+            ctx.save(); ctx.translate(x, y); ctx.rotate(a + Math.PI / 2); ctx.fillStyle = '#100e10'; ellipse(ctx, 0, 0, 7, 16); ctx.fill(); ctx.beginPath(); ctx.moveTo(0, -2); ctx.quadraticCurveTo(-20, -6 * fl, -36, 4 - 10 * fl); ctx.lineTo(0, 6); ctx.quadraticCurveTo(20, -6 * fl, 36, 4 - 10 * fl); ctx.closePath(); ctx.fill(); ctx.restore(); } });
+    // dust devils lift on the claps; a gust sweeps a veil of dust over everything on the accent
+    for (const [te, x] of [[38.1429, 300], [39.0, 820]]) { const d = t - te; if (d < 0 || d > 1.2) continue; ctx.save(); ctx.filter = 'blur(10px)'; for (let k = 0; k < 8; k++) { const h = d * 500 * (k / 8); ctx.fillStyle = `rgba(210,190,150,${0.3 * (1 - d / 1.2)})`; ellipse(ctx, x + Math.sin(t * 8 + k) * (20 + k * 8), 1450 - h, 30 + k * 6, 12 + k * 3); ctx.fill(); } ctx.restore(); }
+    const gust = svHit(t, 38.5714, 0.5); svWindHaze(ctx, t, 900, 700, 0.2 + 0.25 * gust, '#d8c4a4'); svDust(ctx, t, 140, [0, 0, W, H], '#e8d8c0', 0.35 + 0.3 * gust, 33, 900);
+    svRays(ctx, t, 1180, 360, 1800, 0.14, '#ffd0a0', 9, 23); svPool(ctx, 540, 1000, 1200, 0.3, '20,14,10');
+}, { post: { grade: 'rgba(120,90,60,0.2)' }, name: 'T1 the mine from above' });
+// ---------------------------------------------------------------- T2 · 39.429 – 41.143: ground level, backlit by a low sun.
 // Sergei, small at the fence with a dosimeter, walks the wire; the sign swings; crows on the headframe lift on 41.143
-shot(37.7143, 41.1429, (ctx, lt, t, dur) => {
+shot(39.4286, 41.1429, (ctx, lt, t, dur) => {
     const u = lt / dur, cam = { x: 120 - 160 * u, y: -60 + 40 * u, z: 1.0 + 0.1 * easeInOut(u, 2), r: 0 };
     svMine(ctx, t, cam, { wind: 110 });
     L(ctx, cam, 0.6, () => { svRays(ctx, t, 980 - 40, 1100 - 960, 1600, 0.16, '#ffd0a0', 11, 5); svCrows(ctx, t, 41.1429, 980, 1100 - 1000 + 60, 10, 0.7, 8); });
     L(ctx, cam, 1, () => { // Sergei at the fence, the dosimeter raised; he stops on the roll (40.286) and looks up
         const stop = smooth(span(t, 40.2, 40.5)), wx = 260 + 180 * Math.min(u, 0.75), pose = Object.assign(ttWalkPose(t * (1 - stop), { cad: 0.8, step: 160, handN: [120, 120 - 60 * stop], handF: [-70, 330] }), { dir: 1, turn: 0.1, lean: 0.05, ex: { lookY: -0.4 * stop } });
         const J = svFig(ctx, wx, 1660, 0.36, SERGEI, pose, LT_MINE, t, 0.8); if (J && J.hand) { const [x, y] = J.hand; ctx.fillStyle = '#1a1c1a'; ctx.fillRect(x - 10, y - 26, 22, 34); ctx.fillStyle = svPls(SV_ACC, t, 0.08) > 0.3 ? '#ff5a3a' : '#7ae07a'; ellipse(ctx, x + 1, y - 18, 3, 3); ctx.fill(); } });
+    // the low sun behind the tower throws long shadows toward us: the fence posts, Sergei
+    L(ctx, cam, 1, () => { ctx.fillStyle = 'rgba(14,10,6,0.35)'; for (let k = -2; k < 8; k++) { const px = k * 260 + 40, fy = 1620; ctx.beginPath(); ctx.moveTo(px - 14, fy); ctx.lineTo(px + 14, fy); ctx.lineTo(px - 220 + 30, fy + 560); ctx.lineTo(px - 220 - 30, fy + 560); ctx.closePath(); ctx.fill(); } });
+    // a tumbleweed bounds across on the beats (snare roll 40.286 sends it off, the fill 40.714 bounces it high)
+    { const d = t - 40.2857; if (d > 0) { const x = 1250 - 700 * d, b = Math.abs(Math.sin(d * Math.PI * 2.33)) * (120 + 140 * svHit(t, 40.7143, 0.3)), y = 1800 - b, r = rngFrom(5);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(-d * 7); ctx.strokeStyle = '#8a7650'; ctx.lineWidth = 3; for (let k = 0; k < 40; k++) { const a = r() * TAU, a2 = a + 1 + r() * 2, rr = 40 + r() * 30; ctx.beginPath(); ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); ctx.quadraticCurveTo(0, 0, Math.cos(a2) * rr, Math.sin(a2) * rr); ctx.stroke(); } ctx.restore();
+        ctx.fillStyle = 'rgba(10,8,6,0.3)'; ellipse(ctx, x - 60, 1860, 60, 12); ctx.fill(); } }
+    // foreground: a rusted ore cart on its rails, out of focus, lower left
+    soft(ctx, 'tCart', 9, c => { c.save(); c.translate(120, 1980); c.fillStyle = '#4a2a18'; c.beginPath(); c.moveTo(-260, -260); c.lineTo(260, -260); c.lineTo(200, 40); c.lineTo(-200, 40); c.closePath(); c.fill(); c.fillStyle = '#7a3a1a'; c.fillRect(-270, -276, 540, 26); c.fillStyle = 'rgba(160,90,40,0.4)'; c.fillRect(-180, -220, 200, 120); c.fillStyle = '#1a120c'; ellipse(c, -130, 60, 60, 60); c.fill(); ellipse(c, 130, 60, 60, 60); c.fill(); c.restore(); });
     svPool(ctx, 540, 900, 1200, 0.35, '20,14,10');
-}, { post: { grade: 'rgba(110,80,50,0.22)' }, name: 'T the mine, wide, backlit' });
+}, { post: { grade: 'rgba(110,80,50,0.22)' }, name: 'T2 the mine, ground level, backlit' });
 // ---------------------------------------------------------------- U · 41.143 – 42.857: RETURN. Low angle up the rusted
 // headframe: the sheave wheel creaks round in the wind, jerking on each accent; the crows burst off it on the impact
 shot(41.1429, 42.8571, (ctx, lt, t, dur) => {
@@ -107,6 +170,12 @@ shot(44.5714, 46.2857, (ctx, lt, t, dur) => {
         ctx.fillStyle = lg(ctx, 0, 1100, 0, 2100, [[0, '#5a4c38'], [1, '#1e1812']]); ctx.fillRect(-900, 1100, 3000, 1100);
         ctx.fillStyle = lg(ctx, -400, 0, 900, 0, [[0, '#3a342c'], [0.45, '#7a7064'], [0.7, '#5a5248'], [1, '#2a2620']]); ctx.beginPath(); ctx.moveTo(-800, 1950); ctx.quadraticCurveTo(-200, 1000, 300, 1060); ctx.quadraticCurveTo(500, 1100, 900, 1950); ctx.fill();
         const r = rngFrom(31); for (let k = 0; k < 300; k++) { const x = -600 + r() * 1400, y = 1100 + r() * 800; ctx.fillStyle = col(mix('#2a2622', '#8a8278', r())); ellipse(ctx, x, y, 3 + r() * 10, 2 + r() * 6, r()); ctx.fill(); } });
+    // rusted rails run from our feet toward Kalachi; an ore cart sits on them; a warning sign half sunk in the ground
+    L(ctx, cam, 0.9, () => { const vx = 760, vy = 1010; ctx.strokeStyle = '#2a1e14'; for (const g of [-1, 1]) { ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(vx + g * 6, vy); ctx.lineTo(560 + g * 300, 2200); ctx.stroke(); }
+        for (let k = 0; k < 18; k++) { const q = Math.pow(k / 18, 2), y = lerp(vy + 8, 2150, q), hw = lerp(10, 380, q); ctx.fillStyle = '#3a2c1e'; ctx.fillRect(lerp(vx, 560, q) - hw, y, hw * 2, lerp(2, 26, q)); }
+        ctx.save(); ctx.translate(700, 1290); ctx.scale(0.55, 0.55); ctx.fillStyle = '#4a2a18'; ctx.beginPath(); ctx.moveTo(-160, -170); ctx.lineTo(160, -170); ctx.lineTo(120, 20); ctx.lineTo(-120, 20); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#1a120c'; ellipse(ctx, -80, 30, 36, 36); ctx.fill(); ellipse(ctx, 80, 30, 36, 36); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.translate(1010, 1820); ctx.rotate(0.35 + 0.04 * svPls(acc, t, 0.2)); ctx.fillStyle = '#b8a030'; ctx.fillRect(-120, -100, 240, 200); ctx.fillStyle = '#1a1612'; ellipse(ctx, 0, 0, 14, 14); ctx.fill(); for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * TAU / 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 76, a - 0.5, a + 0.5); ctx.closePath(); ctx.fill(); } ctx.fillStyle = 'rgba(90,40,10,0.5)'; ctx.fillRect(-120, 30, 240, 70); ctx.restore();
+        ctx.fillStyle = '#3a2e20'; ctx.beginPath(); ctx.moveTo(840, 1900); ctx.quadraticCurveTo(1010, 1860, 1200, 1910); ctx.lineTo(1200, 2000); ctx.lineTo(840, 2000); ctx.fill(); });
     // the dust: sheets streaming from the crest toward the village, a gust on each accent
     const g = acc.reduce((m, a) => m + svHit(t, a, 0.35), 0);
     ctx.save(); ctx.filter = 'blur(18px)'; for (let k = 0; k < 18; k++) { const ph = ((t * (0.5 + 0.2 * g) + k / 18) % 1), x = lerp(260, 1400, ph) + cam.x * -0.7, y = lerp(1060, 900, ph) + Math.sin(k * 3 + t) * 40;

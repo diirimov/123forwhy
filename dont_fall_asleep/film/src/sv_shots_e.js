@@ -55,7 +55,7 @@ shot(34.2857, 36.0, (ctx, lt, t, dur) => {
         const hx = 640 - 30 * turn, hy = 760;
         svHead(ctx, hx, hy, 0.95, SERGEI, ex, LT_DAYX, t);
         const jar = [lerp(330, 300, held), lerp(1240 - 60 * fill, 700, held)];
-        svArmIK(ctx, [hx - 250, hy + 380], [jar[0] + 30, jar[1] + 80], 0.95, 1, SERGEI.skin, LT_DAYX, { curl: 0.8, sleeve: '#4a5a3a', side: -1, wrist: 0.4 });
+        svArmIK(ctx, [hx - 300, hy + 350], [jar[0] + 20, jar[1] + 70], 0.95, -1, SERGEI.skin, LT_DAYX, { curl: 0.8, sleeve: SERGEI.colors.coat, side: -1, wrist: 0.3 });
         // the jar: glass, the water level, the white lid snapped on at 34.607, a paper label
         ctx.save(); ctx.translate(...jar); ctx.fillStyle = 'rgba(210,230,240,0.35)'; ctx.beginPath(); ctx.roundRect(-55, -150, 110, 170, 14); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 3; ctx.stroke();
           ctx.fillStyle = 'rgba(160,190,200,0.55)'; const lvl = 150 * Math.min(fill, 1); ctx.fillRect(-52, 18 - lvl, 104, lvl); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillRect(-40, -140, 12, 150);
