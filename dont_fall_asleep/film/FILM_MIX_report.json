@@ -1,0 +1,12 @@
+{
+ "music": "../v2/DON'T_FALL_ASLEEP_V2.wav",
+ "voice": "assets/narration/narration.wav",
+ "voice_start": 0.18,
+ "voice_end": 2.659,
+ "duck_db": 4.0,
+ "music_identical_from_s": 2.959,
+ "identical": true,
+ "gain_db": 0.0,
+ "mix_lufs": -13.02,
+ "true_peak_dbtp": -1.2
+}
