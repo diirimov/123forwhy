@@ -1,0 +1,33 @@
+id,name,start_s,end_s,start_frame,end_frame,bars,grade,note
+S01,cat-cam street,0.0,1.7667,0,106,1.0,dawn,Low cat-cam; tabby head-snap on the opening odaiko
+S02,villagers notice,1.7667,3.5333,106,212,1.0,dawn,"Woman, child, fisherman notice; blurred cat circling fg"
+S03,the humans too,3.5333,5.3,212,318,1.0,dawn,"DROP 3.533: man loses control of his body, neighbours recoil, cat convulsing"
+S04,bay reveal,5.3,7.0667,318,424,1.0,dawn,"Bay reveal, crane down from sky, factory smoke"
+S05,dock catch,7.0667,8.8333,424,530,1.0,dawn,Dock catch; fish thrash on shamisen hook accents
+S06,cats eat the catch,8.8333,10.6,530,636,1.0,dawn,"Cats eat the catch; one lifts its head, trembling"
+S07,cat circles and falls,10.6,12.3667,636,742,1.0,dawn,"Cat circles, falls on the beat (lt 1.06)"
+S08,alley spinning,12.3667,14.1333,742,848,1.0,dawn,Alley: three cats spinning under the lantern
+S09,cat face trembles,14.1333,15.9,848,954,1.0,dawn,"Cat face close-up, tremor on shime/chu/odaiko"
+S10,villagers stare,15.9,17.6667,954,1060,1.0,dawn,Neighbours stare; cat spinning out of focus
+S11,"old woman, mother pulls child",17.6667,19.4333,1060,1166,1.0,dawn,Old woman close-up; mother yanks child back
+S12,family meal,19.4333,21.2,1166,1272,1.0,warm,"Family meal, warm; father's hand starts to shake"
+S13,chopsticks shake,21.2,22.9667,1272,1378,1.0,warm,"Chopsticks shaking, rice falling"
+S14,the bowl drops,22.9667,24.7333,1378,1484,1.0,warm,Bowl slips at 23.85 (kick dropout + taiko fill)
+S15,he falls,24.7333,26.5,1484,1590,1.0,warm->sick,Mode shift 24.733: he tries to stand and falls; warm grade drains to sick
+S16,carrying the sick,26.5,28.2667,1590,1696,1.0,sick,Sick street: man carried on a door; cat cries at mew 27.88
+S17,clinic fills,28.2667,30.0333,1696,1802,1.0,sick,Clinic waiting room fills
+S18,doctor and patient,30.0333,31.8,1802,1908,1.0,sick,Doctor holds trembling hand; cat on the sill cries at mew 30.917
+S19,corridor,31.8,33.5667,1908,2014,1.0,sick,Corridor: patient supported by a nurse
+S20,doctor overwhelmed,33.5667,35.3333,2014,2120,1.0,sick,"Doctor with the chart, overwhelmed"
+S21,investigators,35.3333,37.1,2120,2226,1.0,sick,INTENSIFY 35.333: investigators examine fish
+S22,water sample,37.1,38.8667,2226,2332,1.0,sick,Water sample jar
+S23,underwater,38.8667,40.6333,2332,2438,1.0,under,"Underwater, fish swimming wrong"
+S24,drain plume,40.6333,42.4,2438,2544,1.0,under,Outfall plume under water
+S25,the factory,42.4,44.1667,2544,2650,1.0,toxic,"Factory over the bay, outfall pouring"
+S26,montage,44.1667,49.4667,2650,2968,3.0,toxic,Half-bar montage: outfall > small fish > catch > cat eats > man eats > cat eye; darkens in the gap 49.10-49.467
+S27,mercury & nerves,49.4667,53.0,2968,3180,2.0,mercury,"CLIMAX 49.467: mercury drop lands, nerve networks light and misfire on taiko"
+S28,mother and daughter,53.0,54.7667,3180,3286,1.0,gray,Mother holds her shaking daughter (gray)
+S29,empty street,54.7667,56.5333,3286,3392,1.0,gray,Empty gray street; cat lying still
+S30,silent bay,56.5333,58.3,3392,3498,1.0,gray,Silent gray bay
+S31,cat on the seawall,58.3,60.0667,3498,3604,1.0,gray,Black cat alone on the seawall
+S32,final,60.0667,64.6,3604,3876,2.566,gray,"Final impact 60.067: empty seawall, title 水俣病 / Minamata Disease, fade out"
