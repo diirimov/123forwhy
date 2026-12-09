@@ -1,0 +1,74 @@
+0.0000	3.5294	SECTION intro_lullaby
+3.5294	14.1176	SECTION groove
+14.1176	28.2353	SECTION variations
+28.2353	42.3529	SECTION dream
+42.3529	56.4706	SECTION return
+56.4706	63.5294	SECTION finale
+0.0000	0.0000	HOOK at 0.000 s: music box A5-F5-Bb5 | A5-F5-D5 (the lullaby chant); clock strikes; clocks tick
+0.4412	0.4412	soft dombra gallop on open fifths under the music box
+1.7647	1.7647	the chant one step lower (G5-E5-A5 | G5-E5-C#5); a muffled kick pulse starts
+2.6471	2.6471	PICKUP: frame-drum gallop + snare roll + reversed music box into the drop
+3.5294	3.5294	DROP at 3.529 s: kick + bouncy bass + clap; dombra and music box play the hook together
+5.2941	5.2941	hook bar 2 (A7): the chant sinks a step
+7.0588	7.0588	the frame drum (dabyl) joins in 3+3+2; hook sinks again (Bb)
+8.8235	8.8235	THE JOLT: melodic-minor run E-F-G-A-B-C# up to D6, landing a beat early
+10.5882	10.5882	DOMBRA ANSWER RIFF (kagys strumming): D-G-Bb | G-F-D over Gm; music box answers D6-Bb5
+13.2353	13.2353	riff climbs A-C#-E over A7; music box answers; tom fill into the next section
+14.1176	14.1176	VARIATIONS: hook on music box + glockenspiel sparkle; the dombra switches to the counter-gallop; darbuka joins
+15.8824	15.8824	harp doubles the chant an octave below; bass gallops
+17.6471	17.6471	glockenspiel sparkles on the music box
+19.4118	19.4118	the jolt again, with the counter-gallop climbing A-B-C# to D
+21.1765	21.1765	SECOND TUNE 'THE GALLOP' on the lead dombra (da-di-di horse rhythm); music box answers each bar
+22.9412	22.9412	gallop bar 2 (Dm); the music box answers F5-D6
+24.7059	24.7059	the clocks double to 16ths (tick + pocket watch)
+26.4706	26.4706	gallop climbs over A7; tom fill; the clocks speed up...
+28.2353	28.2353	THE DREAM at 28.235 s: same chant notes over Bbmaj7 (now sweet), the music box warps; vibraphone tremolo; the clock strikes low
+30.0000	30.0000	C major: the dream brightens; reversed tines breathe into every bar
+31.7647	31.7647	a pocket watch (dotted 8ths) and a mantel clock (half notes) tick against the beat
+33.5294	33.5294	the chant falls asleep instead of jolting: A-G-F-E-D-C#
+35.2941	35.2941	DEEP DREAM: the dombra takes the lullaby, low; the ocarina (steppe flute) floats above
+37.0588	37.0588	Gm7: the pocket watch and the 16th clocks overlap
+38.8235	38.8235	E-flat major (Neapolitan): the darkest, most surreal chord; snare joins the clap
+40.5882	40.5882	A7b9 build: snare roll, riser, the clocks race; at beat 3 everything stops except the kick and the clocks...
+42.3529	42.3529	RETURN at 42.353 s: the hook on music box + dombra + harp + glockenspiel; full percussion
+44.1176	44.1176	rhythm dombra gallops on open fifths under the hook
+45.8824	45.8824	glockenspiel + harp shimmer on the sinking chant
+47.6471	47.6471	the jolt (D6) with the whole band
+49.4118	49.4118	BOTH TUNES AT ONCE: music box sings the hook, the dombra gallops the counter-melody, ocarina descant
+51.1765	51.1765	pocket-watch 16ths, sleigh-bell jingles (asatayak)
+52.9412	52.9412	the counter-gallop rises Bb-A-G
+54.7059	54.7059	the jolt climbs into the finale; snare roll + riser
+56.4706	56.4706	FINALE at 56.471 s: the chant in double-time 16ths (music box + dombra + glockenspiel)
+58.2353	58.2353	B-flat: the sinking chant in 16ths
+60.0000	60.0000	THE LAST JOLT: E-F-G-A-B-C# in 8ths up to D6 with the whole band
+61.7647	61.7647	ENDING at 61.765 s: D-minor strike; the kick fades to a muffled pulse; the music box plays A-G-E-C# -> loops into the hook at 0.000 s
+0.0000	0.0000	[clock_strike]
+0.0000	0.0000	[hook]
+2.6471	2.6471	[fill]
+3.5294	3.5294	[clock_strike]
+3.5294	3.5294	[drop]
+9.7059	9.7059	[jolt]
+10.1471	10.1471	[jolt_peak]
+10.5882	10.5882	[riff]
+13.6765	13.6765	[fill]
+20.2941	20.2941	[build]
+21.1765	21.1765	[theme_b]
+27.3529	27.3529	[fill]
+28.2353	28.2353	[clock_strike]
+28.2353	28.2353	[dream]
+33.5294	33.5294	[falling]
+35.2941	35.2941	[deep_dream]
+38.8235	38.8235	[eb]
+41.4706	41.4706	[stop]
+41.4706	41.4706	[wake]
+42.3529	42.3529	[clock_strike]
+42.3529	42.3529	[return]
+48.9706	48.9706	[fill]
+49.4118	49.4118	[counterpoint]
+56.4706	56.4706	[clock_strike]
+56.4706	56.4706	[finale]
+60.8824	60.8824	[fill]
+61.3235	61.3235	[jolt_peak]
+61.7647	61.7647	[clock_strike]
+61.7647	61.7647	[resolve]
+62.6471	62.6471	[loop_pickup]
