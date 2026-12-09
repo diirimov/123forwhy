@@ -1,0 +1,12 @@
+{
+ "music": "../../the_cats_never_danced/export/THE_CATS_NEVER_DANCED_FINAL.wav",
+ "voice": "assets/audio/narration.wav",
+ "voice_start": 0.09,
+ "voice_end": 3.155,
+ "duck_db": 4.0,
+ "music_identical_from_s": 3.235,
+ "identical": true,
+ "gain_db": 0.0,
+ "mix_lufs": -9.69,
+ "true_peak_dbtp": -1.15
+}
