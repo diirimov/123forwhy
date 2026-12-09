@@ -1,0 +1,5788 @@
+{
+ "meta": {
+  "title": "THE CATS NEVER DANCED",
+  "file": "THE_CATS_NEVER_DANCED_FINAL.wav",
+  "bpm": 135.849057,
+  "bpm_exact": "7200/53",
+  "time_signature": "4/4",
+  "sample_rate": 48000,
+  "fps": 60,
+  "frames_per_beat": 26.5,
+  "frames_per_bar": 106,
+  "frames_per_16th": 6.625,
+  "samples_per_16th": 5300,
+  "seconds_per_beat": 0.441667,
+  "seconds_per_bar": 1.766667,
+  "first_downbeat_s": 0.0,
+  "bars": 36,
+  "music_end_s": 63.6,
+  "audio_duration_s": 64.6,
+  "total_frames": 3876,
+  "key": "D miyako-bushi (D Eb G A Bb); dark section in G miyako-bushi",
+  "master": {
+   "lufs_integrated": -9.61,
+   "true_peak_dbtp": -1.15,
+   "sample_peak_dbfs": -1.16,
+   "lra": 1.04,
+   "duration_s": 64.6
+  },
+  "notes": "Bar downbeats fall on exact integer frames (every 106 frames). Beats alternate between integer and half frames (26.5 frames each). 'frame' = nearest frame; 'frame_exact' for sub-frame accuracy."
+ },
+ "sections": [
+  {
+   "name": "HOOK_INTRO",
+   "bars": "1-2",
+   "start": {
+    "time_s": 0.0,
+    "frame_exact": 0.0,
+    "frame": 0
+   },
+   "end": {
+    "time_s": 3.533333,
+    "frame_exact": 212.0,
+    "frame": 212
+   },
+   "length_s": 3.5333,
+   "description": "Shamisen states the hook immediately; odaiko impact, shime roll, koto sweep into the drop"
+  },
+  {
+   "name": "ENTRANCE",
+   "bars": "3-6",
+   "start": {
+    "time_s": 3.533333,
+    "frame_exact": 212.0,
+    "frame": 212
+   },
+   "end": {
+    "time_s": 10.6,
+    "frame_exact": 636.0,
+    "frame": 636
+   },
+   "length_s": 7.0667,
+   "description": "Drop: kick, sub bass, hyoshigi backbeat, taiko groove locked to the hook's 3-3-2 accents"
+  },
+  {
+   "name": "DEVELOPMENT",
+   "bars": "7-14",
+   "start": {
+    "time_s": 10.6,
+    "frame_exact": 636.0,
+    "frame": 636
+   },
+   "end": {
+    "time_s": 24.733333,
+    "frame_exact": 1484.0,
+    "frame": 1484
+   },
+   "length_s": 14.1333,
+   "description": "Hook with rhythmic variations (ornamented, then open-string pedal); koto counter-line with bends"
+  },
+  {
+   "name": "DARK_VARIATION",
+   "bars": "15-20",
+   "start": {
+    "time_s": 24.733333,
+    "frame_exact": 1484.0,
+    "frame": 1484
+   },
+   "end": {
+    "time_s": 35.333333,
+    "frame_exact": 2120.0,
+    "frame": 2120
+   },
+   "length_s": 10.6,
+   "description": "Shift to G miyako-bushi: low tsugaru riff, shakuhachi lament, half-time taiko over a straight kick"
+  },
+  {
+   "name": "INTENSIFY",
+   "bars": "21-28",
+   "start": {
+    "time_s": 35.333333,
+    "frame_exact": 2120.0,
+    "frame": 2120
+   },
+   "end": {
+    "time_s": 49.466667,
+    "frame_exact": 2968.0,
+    "frame": 2968
+   },
+   "length_s": 14.1333,
+   "description": "Tremolo hook, koto 16th cross-rhythms, dense taiko; wooden-clapper build and 1/8 gap"
+  },
+  {
+   "name": "CLIMAX_HOOK",
+   "bars": "29-34",
+   "start": {
+    "time_s": 49.466667,
+    "frame_exact": 2968.0,
+    "frame": 2968
+   },
+   "end": {
+    "time_s": 60.066667,
+    "frame_exact": 3604.0,
+    "frame": 3604
+   },
+   "length_s": 10.6,
+   "description": "Strongest hook: shamisen in octaves, koto harmony, shakuhachi descant, taiko on every hook accent"
+  },
+  {
+   "name": "RESOLUTION",
+   "bars": "35-36",
+   "start": {
+    "time_s": 60.066667,
+    "frame_exact": 3604.0,
+    "frame": 3604
+   },
+   "end": {
+    "time_s": 63.6,
+    "frame_exact": 3816.0,
+    "frame": 3816
+   },
+   "length_s": 3.5333,
+   "description": "Final odaiko, hook cell echoed by koto, shakuhachi falls away, distant mew",
+   "end_of_audio": {
+    "time_s": 64.6,
+    "frame_exact": 3876.0,
+    "frame": 3876
+   }
+  }
+ ],
+ "beats": [
+  {
+   "index": 0,
+   "bar": 1,
+   "beat": 1,
+   "downbeat": true,
+   "section": "HOOK_INTRO",
+   "time_s": 0.0,
+   "frame_exact": 0.0,
+   "frame": 0
+  },
+  {
+   "index": 1,
+   "bar": 1,
+   "beat": 2,
+   "downbeat": false,
+   "section": "HOOK_INTRO",
+   "time_s": 0.441667,
+   "frame_exact": 26.5,
+   "frame": 27
+  },
+  {
+   "index": 2,
+   "bar": 1,
+   "beat": 3,
+   "downbeat": false,
+   "section": "HOOK_INTRO",
+   "time_s": 0.883333,
+   "frame_exact": 53.0,
+   "frame": 53
+  },
+  {
+   "index": 3,
+   "bar": 1,
+   "beat": 4,
+   "downbeat": false,
+   "section": "HOOK_INTRO",
+   "time_s": 1.325,
+   "frame_exact": 79.5,
+   "frame": 80
+  },
+  {
+   "index": 4,
+   "bar": 2,
+   "beat": 1,
+   "downbeat": true,
+   "section": "HOOK_INTRO",
+   "time_s": 1.766667,
+   "frame_exact": 106.0,
+   "frame": 106
+  },
+  {
+   "index": 5,
+   "bar": 2,
+   "beat": 2,
+   "downbeat": false,
+   "section": "HOOK_INTRO",
+   "time_s": 2.208333,
+   "frame_exact": 132.5,
+   "frame": 133
+  },
+  {
+   "index": 6,
+   "bar": 2,
+   "beat": 3,
+   "downbeat": false,
+   "section": "HOOK_INTRO",
+   "time_s": 2.65,
+   "frame_exact": 159.0,
+   "frame": 159
+  },
+  {
+   "index": 7,
+   "bar": 2,
+   "beat": 4,
+   "downbeat": false,
+   "section": "HOOK_INTRO",
+   "time_s": 3.091667,
+   "frame_exact": 185.5,
+   "frame": 186
+  },
+  {
+   "index": 8,
+   "bar": 3,
+   "beat": 1,
+   "downbeat": true,
+   "section": "ENTRANCE",
+   "time_s": 3.533333,
+   "frame_exact": 212.0,
+   "frame": 212
+  },
+  {
+   "index": 9,
+   "bar": 3,
+   "beat": 2,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 3.975,
+   "frame_exact": 238.5,
+   "frame": 239
+  },
+  {
+   "index": 10,
+   "bar": 3,
+   "beat": 3,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 4.416667,
+   "frame_exact": 265.0,
+   "frame": 265
+  },
+  {
+   "index": 11,
+   "bar": 3,
+   "beat": 4,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 4.858333,
+   "frame_exact": 291.5,
+   "frame": 292
+  },
+  {
+   "index": 12,
+   "bar": 4,
+   "beat": 1,
+   "downbeat": true,
+   "section": "ENTRANCE",
+   "time_s": 5.3,
+   "frame_exact": 318.0,
+   "frame": 318
+  },
+  {
+   "index": 13,
+   "bar": 4,
+   "beat": 2,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 5.741667,
+   "frame_exact": 344.5,
+   "frame": 345
+  },
+  {
+   "index": 14,
+   "bar": 4,
+   "beat": 3,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 6.183333,
+   "frame_exact": 371.0,
+   "frame": 371
+  },
+  {
+   "index": 15,
+   "bar": 4,
+   "beat": 4,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 6.625,
+   "frame_exact": 397.5,
+   "frame": 398
+  },
+  {
+   "index": 16,
+   "bar": 5,
+   "beat": 1,
+   "downbeat": true,
+   "section": "ENTRANCE",
+   "time_s": 7.066667,
+   "frame_exact": 424.0,
+   "frame": 424
+  },
+  {
+   "index": 17,
+   "bar": 5,
+   "beat": 2,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 7.508333,
+   "frame_exact": 450.5,
+   "frame": 451
+  },
+  {
+   "index": 18,
+   "bar": 5,
+   "beat": 3,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 7.95,
+   "frame_exact": 477.0,
+   "frame": 477
+  },
+  {
+   "index": 19,
+   "bar": 5,
+   "beat": 4,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 8.391667,
+   "frame_exact": 503.5,
+   "frame": 504
+  },
+  {
+   "index": 20,
+   "bar": 6,
+   "beat": 1,
+   "downbeat": true,
+   "section": "ENTRANCE",
+   "time_s": 8.833333,
+   "frame_exact": 530.0,
+   "frame": 530
+  },
+  {
+   "index": 21,
+   "bar": 6,
+   "beat": 2,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 9.275,
+   "frame_exact": 556.5,
+   "frame": 557
+  },
+  {
+   "index": 22,
+   "bar": 6,
+   "beat": 3,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 9.716667,
+   "frame_exact": 583.0,
+   "frame": 583
+  },
+  {
+   "index": 23,
+   "bar": 6,
+   "beat": 4,
+   "downbeat": false,
+   "section": "ENTRANCE",
+   "time_s": 10.158333,
+   "frame_exact": 609.5,
+   "frame": 610
+  },
+  {
+   "index": 24,
+   "bar": 7,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DEVELOPMENT",
+   "time_s": 10.6,
+   "frame_exact": 636.0,
+   "frame": 636
+  },
+  {
+   "index": 25,
+   "bar": 7,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 11.041667,
+   "frame_exact": 662.5,
+   "frame": 663
+  },
+  {
+   "index": 26,
+   "bar": 7,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 11.483333,
+   "frame_exact": 689.0,
+   "frame": 689
+  },
+  {
+   "index": 27,
+   "bar": 7,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 11.925,
+   "frame_exact": 715.5,
+   "frame": 716
+  },
+  {
+   "index": 28,
+   "bar": 8,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DEVELOPMENT",
+   "time_s": 12.366667,
+   "frame_exact": 742.0,
+   "frame": 742
+  },
+  {
+   "index": 29,
+   "bar": 8,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 12.808333,
+   "frame_exact": 768.5,
+   "frame": 769
+  },
+  {
+   "index": 30,
+   "bar": 8,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 13.25,
+   "frame_exact": 795.0,
+   "frame": 795
+  },
+  {
+   "index": 31,
+   "bar": 8,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 13.691667,
+   "frame_exact": 821.5,
+   "frame": 822
+  },
+  {
+   "index": 32,
+   "bar": 9,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DEVELOPMENT",
+   "time_s": 14.133333,
+   "frame_exact": 848.0,
+   "frame": 848
+  },
+  {
+   "index": 33,
+   "bar": 9,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 14.575,
+   "frame_exact": 874.5,
+   "frame": 875
+  },
+  {
+   "index": 34,
+   "bar": 9,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 15.016667,
+   "frame_exact": 901.0,
+   "frame": 901
+  },
+  {
+   "index": 35,
+   "bar": 9,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 15.458333,
+   "frame_exact": 927.5,
+   "frame": 928
+  },
+  {
+   "index": 36,
+   "bar": 10,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DEVELOPMENT",
+   "time_s": 15.9,
+   "frame_exact": 954.0,
+   "frame": 954
+  },
+  {
+   "index": 37,
+   "bar": 10,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 16.341667,
+   "frame_exact": 980.5,
+   "frame": 981
+  },
+  {
+   "index": 38,
+   "bar": 10,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 16.783333,
+   "frame_exact": 1007.0,
+   "frame": 1007
+  },
+  {
+   "index": 39,
+   "bar": 10,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 17.225,
+   "frame_exact": 1033.5,
+   "frame": 1034
+  },
+  {
+   "index": 40,
+   "bar": 11,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DEVELOPMENT",
+   "time_s": 17.666667,
+   "frame_exact": 1060.0,
+   "frame": 1060
+  },
+  {
+   "index": 41,
+   "bar": 11,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 18.108333,
+   "frame_exact": 1086.5,
+   "frame": 1087
+  },
+  {
+   "index": 42,
+   "bar": 11,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 18.55,
+   "frame_exact": 1113.0,
+   "frame": 1113
+  },
+  {
+   "index": 43,
+   "bar": 11,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 18.991667,
+   "frame_exact": 1139.5,
+   "frame": 1140
+  },
+  {
+   "index": 44,
+   "bar": 12,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DEVELOPMENT",
+   "time_s": 19.433333,
+   "frame_exact": 1166.0,
+   "frame": 1166
+  },
+  {
+   "index": 45,
+   "bar": 12,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 19.875,
+   "frame_exact": 1192.5,
+   "frame": 1193
+  },
+  {
+   "index": 46,
+   "bar": 12,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 20.316667,
+   "frame_exact": 1219.0,
+   "frame": 1219
+  },
+  {
+   "index": 47,
+   "bar": 12,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 20.758333,
+   "frame_exact": 1245.5,
+   "frame": 1246
+  },
+  {
+   "index": 48,
+   "bar": 13,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DEVELOPMENT",
+   "time_s": 21.2,
+   "frame_exact": 1272.0,
+   "frame": 1272
+  },
+  {
+   "index": 49,
+   "bar": 13,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 21.641667,
+   "frame_exact": 1298.5,
+   "frame": 1299
+  },
+  {
+   "index": 50,
+   "bar": 13,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 22.083333,
+   "frame_exact": 1325.0,
+   "frame": 1325
+  },
+  {
+   "index": 51,
+   "bar": 13,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 22.525,
+   "frame_exact": 1351.5,
+   "frame": 1352
+  },
+  {
+   "index": 52,
+   "bar": 14,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DEVELOPMENT",
+   "time_s": 22.966667,
+   "frame_exact": 1378.0,
+   "frame": 1378
+  },
+  {
+   "index": 53,
+   "bar": 14,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 23.408333,
+   "frame_exact": 1404.5,
+   "frame": 1405
+  },
+  {
+   "index": 54,
+   "bar": 14,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 23.85,
+   "frame_exact": 1431.0,
+   "frame": 1431
+  },
+  {
+   "index": 55,
+   "bar": 14,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DEVELOPMENT",
+   "time_s": 24.291667,
+   "frame_exact": 1457.5,
+   "frame": 1458
+  },
+  {
+   "index": 56,
+   "bar": 15,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DARK_VARIATION",
+   "time_s": 24.733333,
+   "frame_exact": 1484.0,
+   "frame": 1484
+  },
+  {
+   "index": 57,
+   "bar": 15,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 25.175,
+   "frame_exact": 1510.5,
+   "frame": 1511
+  },
+  {
+   "index": 58,
+   "bar": 15,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 25.616667,
+   "frame_exact": 1537.0,
+   "frame": 1537
+  },
+  {
+   "index": 59,
+   "bar": 15,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 26.058333,
+   "frame_exact": 1563.5,
+   "frame": 1564
+  },
+  {
+   "index": 60,
+   "bar": 16,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DARK_VARIATION",
+   "time_s": 26.5,
+   "frame_exact": 1590.0,
+   "frame": 1590
+  },
+  {
+   "index": 61,
+   "bar": 16,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 26.941667,
+   "frame_exact": 1616.5,
+   "frame": 1617
+  },
+  {
+   "index": 62,
+   "bar": 16,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 27.383333,
+   "frame_exact": 1643.0,
+   "frame": 1643
+  },
+  {
+   "index": 63,
+   "bar": 16,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 27.825,
+   "frame_exact": 1669.5,
+   "frame": 1670
+  },
+  {
+   "index": 64,
+   "bar": 17,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DARK_VARIATION",
+   "time_s": 28.266667,
+   "frame_exact": 1696.0,
+   "frame": 1696
+  },
+  {
+   "index": 65,
+   "bar": 17,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 28.708333,
+   "frame_exact": 1722.5,
+   "frame": 1723
+  },
+  {
+   "index": 66,
+   "bar": 17,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 29.15,
+   "frame_exact": 1749.0,
+   "frame": 1749
+  },
+  {
+   "index": 67,
+   "bar": 17,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 29.591667,
+   "frame_exact": 1775.5,
+   "frame": 1776
+  },
+  {
+   "index": 68,
+   "bar": 18,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DARK_VARIATION",
+   "time_s": 30.033333,
+   "frame_exact": 1802.0,
+   "frame": 1802
+  },
+  {
+   "index": 69,
+   "bar": 18,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 30.475,
+   "frame_exact": 1828.5,
+   "frame": 1829
+  },
+  {
+   "index": 70,
+   "bar": 18,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 30.916667,
+   "frame_exact": 1855.0,
+   "frame": 1855
+  },
+  {
+   "index": 71,
+   "bar": 18,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 31.358333,
+   "frame_exact": 1881.5,
+   "frame": 1882
+  },
+  {
+   "index": 72,
+   "bar": 19,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DARK_VARIATION",
+   "time_s": 31.8,
+   "frame_exact": 1908.0,
+   "frame": 1908
+  },
+  {
+   "index": 73,
+   "bar": 19,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 32.241667,
+   "frame_exact": 1934.5,
+   "frame": 1935
+  },
+  {
+   "index": 74,
+   "bar": 19,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 32.683333,
+   "frame_exact": 1961.0,
+   "frame": 1961
+  },
+  {
+   "index": 75,
+   "bar": 19,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 33.125,
+   "frame_exact": 1987.5,
+   "frame": 1988
+  },
+  {
+   "index": 76,
+   "bar": 20,
+   "beat": 1,
+   "downbeat": true,
+   "section": "DARK_VARIATION",
+   "time_s": 33.566667,
+   "frame_exact": 2014.0,
+   "frame": 2014
+  },
+  {
+   "index": 77,
+   "bar": 20,
+   "beat": 2,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 34.008333,
+   "frame_exact": 2040.5,
+   "frame": 2041
+  },
+  {
+   "index": 78,
+   "bar": 20,
+   "beat": 3,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 34.45,
+   "frame_exact": 2067.0,
+   "frame": 2067
+  },
+  {
+   "index": 79,
+   "bar": 20,
+   "beat": 4,
+   "downbeat": false,
+   "section": "DARK_VARIATION",
+   "time_s": 34.891667,
+   "frame_exact": 2093.5,
+   "frame": 2094
+  },
+  {
+   "index": 80,
+   "bar": 21,
+   "beat": 1,
+   "downbeat": true,
+   "section": "INTENSIFY",
+   "time_s": 35.333333,
+   "frame_exact": 2120.0,
+   "frame": 2120
+  },
+  {
+   "index": 81,
+   "bar": 21,
+   "beat": 2,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 35.775,
+   "frame_exact": 2146.5,
+   "frame": 2147
+  },
+  {
+   "index": 82,
+   "bar": 21,
+   "beat": 3,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 36.216667,
+   "frame_exact": 2173.0,
+   "frame": 2173
+  },
+  {
+   "index": 83,
+   "bar": 21,
+   "beat": 4,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 36.658333,
+   "frame_exact": 2199.5,
+   "frame": 2200
+  },
+  {
+   "index": 84,
+   "bar": 22,
+   "beat": 1,
+   "downbeat": true,
+   "section": "INTENSIFY",
+   "time_s": 37.1,
+   "frame_exact": 2226.0,
+   "frame": 2226
+  },
+  {
+   "index": 85,
+   "bar": 22,
+   "beat": 2,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 37.541667,
+   "frame_exact": 2252.5,
+   "frame": 2253
+  },
+  {
+   "index": 86,
+   "bar": 22,
+   "beat": 3,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 37.983333,
+   "frame_exact": 2279.0,
+   "frame": 2279
+  },
+  {
+   "index": 87,
+   "bar": 22,
+   "beat": 4,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 38.425,
+   "frame_exact": 2305.5,
+   "frame": 2306
+  },
+  {
+   "index": 88,
+   "bar": 23,
+   "beat": 1,
+   "downbeat": true,
+   "section": "INTENSIFY",
+   "time_s": 38.866667,
+   "frame_exact": 2332.0,
+   "frame": 2332
+  },
+  {
+   "index": 89,
+   "bar": 23,
+   "beat": 2,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 39.308333,
+   "frame_exact": 2358.5,
+   "frame": 2359
+  },
+  {
+   "index": 90,
+   "bar": 23,
+   "beat": 3,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 39.75,
+   "frame_exact": 2385.0,
+   "frame": 2385
+  },
+  {
+   "index": 91,
+   "bar": 23,
+   "beat": 4,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 40.191667,
+   "frame_exact": 2411.5,
+   "frame": 2412
+  },
+  {
+   "index": 92,
+   "bar": 24,
+   "beat": 1,
+   "downbeat": true,
+   "section": "INTENSIFY",
+   "time_s": 40.633333,
+   "frame_exact": 2438.0,
+   "frame": 2438
+  },
+  {
+   "index": 93,
+   "bar": 24,
+   "beat": 2,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 41.075,
+   "frame_exact": 2464.5,
+   "frame": 2465
+  },
+  {
+   "index": 94,
+   "bar": 24,
+   "beat": 3,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 41.516667,
+   "frame_exact": 2491.0,
+   "frame": 2491
+  },
+  {
+   "index": 95,
+   "bar": 24,
+   "beat": 4,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 41.958333,
+   "frame_exact": 2517.5,
+   "frame": 2518
+  },
+  {
+   "index": 96,
+   "bar": 25,
+   "beat": 1,
+   "downbeat": true,
+   "section": "INTENSIFY",
+   "time_s": 42.4,
+   "frame_exact": 2544.0,
+   "frame": 2544
+  },
+  {
+   "index": 97,
+   "bar": 25,
+   "beat": 2,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 42.841667,
+   "frame_exact": 2570.5,
+   "frame": 2571
+  },
+  {
+   "index": 98,
+   "bar": 25,
+   "beat": 3,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 43.283333,
+   "frame_exact": 2597.0,
+   "frame": 2597
+  },
+  {
+   "index": 99,
+   "bar": 25,
+   "beat": 4,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 43.725,
+   "frame_exact": 2623.5,
+   "frame": 2624
+  },
+  {
+   "index": 100,
+   "bar": 26,
+   "beat": 1,
+   "downbeat": true,
+   "section": "INTENSIFY",
+   "time_s": 44.166667,
+   "frame_exact": 2650.0,
+   "frame": 2650
+  },
+  {
+   "index": 101,
+   "bar": 26,
+   "beat": 2,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 44.608333,
+   "frame_exact": 2676.5,
+   "frame": 2677
+  },
+  {
+   "index": 102,
+   "bar": 26,
+   "beat": 3,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 45.05,
+   "frame_exact": 2703.0,
+   "frame": 2703
+  },
+  {
+   "index": 103,
+   "bar": 26,
+   "beat": 4,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 45.491667,
+   "frame_exact": 2729.5,
+   "frame": 2730
+  },
+  {
+   "index": 104,
+   "bar": 27,
+   "beat": 1,
+   "downbeat": true,
+   "section": "INTENSIFY",
+   "time_s": 45.933333,
+   "frame_exact": 2756.0,
+   "frame": 2756
+  },
+  {
+   "index": 105,
+   "bar": 27,
+   "beat": 2,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 46.375,
+   "frame_exact": 2782.5,
+   "frame": 2783
+  },
+  {
+   "index": 106,
+   "bar": 27,
+   "beat": 3,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 46.816667,
+   "frame_exact": 2809.0,
+   "frame": 2809
+  },
+  {
+   "index": 107,
+   "bar": 27,
+   "beat": 4,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 47.258333,
+   "frame_exact": 2835.5,
+   "frame": 2836
+  },
+  {
+   "index": 108,
+   "bar": 28,
+   "beat": 1,
+   "downbeat": true,
+   "section": "INTENSIFY",
+   "time_s": 47.7,
+   "frame_exact": 2862.0,
+   "frame": 2862
+  },
+  {
+   "index": 109,
+   "bar": 28,
+   "beat": 2,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 48.141667,
+   "frame_exact": 2888.5,
+   "frame": 2889
+  },
+  {
+   "index": 110,
+   "bar": 28,
+   "beat": 3,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 48.583333,
+   "frame_exact": 2915.0,
+   "frame": 2915
+  },
+  {
+   "index": 111,
+   "bar": 28,
+   "beat": 4,
+   "downbeat": false,
+   "section": "INTENSIFY",
+   "time_s": 49.025,
+   "frame_exact": 2941.5,
+   "frame": 2942
+  },
+  {
+   "index": 112,
+   "bar": 29,
+   "beat": 1,
+   "downbeat": true,
+   "section": "CLIMAX_HOOK",
+   "time_s": 49.466667,
+   "frame_exact": 2968.0,
+   "frame": 2968
+  },
+  {
+   "index": 113,
+   "bar": 29,
+   "beat": 2,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 49.908333,
+   "frame_exact": 2994.5,
+   "frame": 2995
+  },
+  {
+   "index": 114,
+   "bar": 29,
+   "beat": 3,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 50.35,
+   "frame_exact": 3021.0,
+   "frame": 3021
+  },
+  {
+   "index": 115,
+   "bar": 29,
+   "beat": 4,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 50.791667,
+   "frame_exact": 3047.5,
+   "frame": 3048
+  },
+  {
+   "index": 116,
+   "bar": 30,
+   "beat": 1,
+   "downbeat": true,
+   "section": "CLIMAX_HOOK",
+   "time_s": 51.233333,
+   "frame_exact": 3074.0,
+   "frame": 3074
+  },
+  {
+   "index": 117,
+   "bar": 30,
+   "beat": 2,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 51.675,
+   "frame_exact": 3100.5,
+   "frame": 3101
+  },
+  {
+   "index": 118,
+   "bar": 30,
+   "beat": 3,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 52.116667,
+   "frame_exact": 3127.0,
+   "frame": 3127
+  },
+  {
+   "index": 119,
+   "bar": 30,
+   "beat": 4,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 52.558333,
+   "frame_exact": 3153.5,
+   "frame": 3154
+  },
+  {
+   "index": 120,
+   "bar": 31,
+   "beat": 1,
+   "downbeat": true,
+   "section": "CLIMAX_HOOK",
+   "time_s": 53.0,
+   "frame_exact": 3180.0,
+   "frame": 3180
+  },
+  {
+   "index": 121,
+   "bar": 31,
+   "beat": 2,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 53.441667,
+   "frame_exact": 3206.5,
+   "frame": 3207
+  },
+  {
+   "index": 122,
+   "bar": 31,
+   "beat": 3,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 53.883333,
+   "frame_exact": 3233.0,
+   "frame": 3233
+  },
+  {
+   "index": 123,
+   "bar": 31,
+   "beat": 4,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 54.325,
+   "frame_exact": 3259.5,
+   "frame": 3260
+  },
+  {
+   "index": 124,
+   "bar": 32,
+   "beat": 1,
+   "downbeat": true,
+   "section": "CLIMAX_HOOK",
+   "time_s": 54.766667,
+   "frame_exact": 3286.0,
+   "frame": 3286
+  },
+  {
+   "index": 125,
+   "bar": 32,
+   "beat": 2,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 55.208333,
+   "frame_exact": 3312.5,
+   "frame": 3313
+  },
+  {
+   "index": 126,
+   "bar": 32,
+   "beat": 3,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 55.65,
+   "frame_exact": 3339.0,
+   "frame": 3339
+  },
+  {
+   "index": 127,
+   "bar": 32,
+   "beat": 4,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 56.091667,
+   "frame_exact": 3365.5,
+   "frame": 3366
+  },
+  {
+   "index": 128,
+   "bar": 33,
+   "beat": 1,
+   "downbeat": true,
+   "section": "CLIMAX_HOOK",
+   "time_s": 56.533333,
+   "frame_exact": 3392.0,
+   "frame": 3392
+  },
+  {
+   "index": 129,
+   "bar": 33,
+   "beat": 2,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 56.975,
+   "frame_exact": 3418.5,
+   "frame": 3419
+  },
+  {
+   "index": 130,
+   "bar": 33,
+   "beat": 3,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 57.416667,
+   "frame_exact": 3445.0,
+   "frame": 3445
+  },
+  {
+   "index": 131,
+   "bar": 33,
+   "beat": 4,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 57.858333,
+   "frame_exact": 3471.5,
+   "frame": 3472
+  },
+  {
+   "index": 132,
+   "bar": 34,
+   "beat": 1,
+   "downbeat": true,
+   "section": "CLIMAX_HOOK",
+   "time_s": 58.3,
+   "frame_exact": 3498.0,
+   "frame": 3498
+  },
+  {
+   "index": 133,
+   "bar": 34,
+   "beat": 2,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 58.741667,
+   "frame_exact": 3524.5,
+   "frame": 3525
+  },
+  {
+   "index": 134,
+   "bar": 34,
+   "beat": 3,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 59.183333,
+   "frame_exact": 3551.0,
+   "frame": 3551
+  },
+  {
+   "index": 135,
+   "bar": 34,
+   "beat": 4,
+   "downbeat": false,
+   "section": "CLIMAX_HOOK",
+   "time_s": 59.625,
+   "frame_exact": 3577.5,
+   "frame": 3578
+  },
+  {
+   "index": 136,
+   "bar": 35,
+   "beat": 1,
+   "downbeat": true,
+   "section": "RESOLUTION",
+   "time_s": 60.066667,
+   "frame_exact": 3604.0,
+   "frame": 3604
+  },
+  {
+   "index": 137,
+   "bar": 35,
+   "beat": 2,
+   "downbeat": false,
+   "section": "RESOLUTION",
+   "time_s": 60.508333,
+   "frame_exact": 3630.5,
+   "frame": 3631
+  },
+  {
+   "index": 138,
+   "bar": 35,
+   "beat": 3,
+   "downbeat": false,
+   "section": "RESOLUTION",
+   "time_s": 60.95,
+   "frame_exact": 3657.0,
+   "frame": 3657
+  },
+  {
+   "index": 139,
+   "bar": 35,
+   "beat": 4,
+   "downbeat": false,
+   "section": "RESOLUTION",
+   "time_s": 61.391667,
+   "frame_exact": 3683.5,
+   "frame": 3684
+  },
+  {
+   "index": 140,
+   "bar": 36,
+   "beat": 1,
+   "downbeat": true,
+   "section": "RESOLUTION",
+   "time_s": 61.833333,
+   "frame_exact": 3710.0,
+   "frame": 3710
+  },
+  {
+   "index": 141,
+   "bar": 36,
+   "beat": 2,
+   "downbeat": false,
+   "section": "RESOLUTION",
+   "time_s": 62.275,
+   "frame_exact": 3736.5,
+   "frame": 3737
+  },
+  {
+   "index": 142,
+   "bar": 36,
+   "beat": 3,
+   "downbeat": false,
+   "section": "RESOLUTION",
+   "time_s": 62.716667,
+   "frame_exact": 3763.0,
+   "frame": 3763
+  },
+  {
+   "index": 143,
+   "bar": 36,
+   "beat": 4,
+   "downbeat": false,
+   "section": "RESOLUTION",
+   "time_s": 63.158333,
+   "frame_exact": 3789.5,
+   "frame": 3790
+  }
+ ],
+ "cues": [
+  {
+   "bar": 1,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 0.0,
+   "frame_exact": 0.0,
+   "frame": 0
+  },
+  {
+   "bar": 1,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "opening impact",
+   "time_s": 0.0,
+   "frame_exact": 0.0,
+   "frame": 0
+  },
+  {
+   "bar": 1,
+   "beat": 1.0,
+   "kind": "section",
+   "label": "HOOK_INTRO",
+   "time_s": 0.0,
+   "frame_exact": 0.0,
+   "frame": 0
+  },
+  {
+   "bar": 1,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 0.220833,
+   "frame_exact": 13.25,
+   "frame": 13
+  },
+  {
+   "bar": 1,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 0.33125,
+   "frame_exact": 19.875,
+   "frame": 20
+  },
+  {
+   "bar": 1,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 0.6625,
+   "frame_exact": 39.75,
+   "frame": 40
+  },
+  {
+   "bar": 1,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 0.883333,
+   "frame_exact": 53.0,
+   "frame": 53
+  },
+  {
+   "bar": 1,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 0.99375,
+   "frame_exact": 59.625,
+   "frame": 60
+  },
+  {
+   "bar": 1,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 1.104167,
+   "frame_exact": 66.25,
+   "frame": 66
+  },
+  {
+   "bar": 1,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 1.325,
+   "frame_exact": 79.5,
+   "frame": 80
+  },
+  {
+   "bar": 1,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 1.545833,
+   "frame_exact": 92.75,
+   "frame": 93
+  },
+  {
+   "bar": 2,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 1.766667,
+   "frame_exact": 106.0,
+   "frame": 106
+  },
+  {
+   "bar": 2,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 1.9875,
+   "frame_exact": 119.25,
+   "frame": 119
+  },
+  {
+   "bar": 2,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 2.097917,
+   "frame_exact": 125.875,
+   "frame": 126
+  },
+  {
+   "bar": 2,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 2.429167,
+   "frame_exact": 145.75,
+   "frame": 146
+  },
+  {
+   "bar": 2,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 2.65,
+   "frame_exact": 159.0,
+   "frame": 159
+  },
+  {
+   "bar": 2,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 2.760417,
+   "frame_exact": 165.625,
+   "frame": 166
+  },
+  {
+   "bar": 2,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 2.870833,
+   "frame_exact": 172.25,
+   "frame": 172
+  },
+  {
+   "bar": 2,
+   "beat": 4.0,
+   "kind": "transition",
+   "label": "koto sweep into drop",
+   "time_s": 3.091667,
+   "frame_exact": 185.5,
+   "frame": 186
+  },
+  {
+   "bar": 2,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 3.3125,
+   "frame_exact": 198.75,
+   "frame": 199
+  },
+  {
+   "bar": 2,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 3.422917,
+   "frame_exact": 205.375,
+   "frame": 205
+  },
+  {
+   "bar": 3,
+   "beat": 1.0,
+   "kind": "drop",
+   "label": "beat enters",
+   "time_s": 3.533333,
+   "frame_exact": 212.0,
+   "frame": 212
+  },
+  {
+   "bar": 3,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 3.533333,
+   "frame_exact": 212.0,
+   "frame": 212
+  },
+  {
+   "bar": 3,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "DROP",
+   "time_s": 3.533333,
+   "frame_exact": 212.0,
+   "frame": 212
+  },
+  {
+   "bar": 3,
+   "beat": 1.0,
+   "kind": "section",
+   "label": "ENTRANCE",
+   "time_s": 3.533333,
+   "frame_exact": 212.0,
+   "frame": 212
+  },
+  {
+   "bar": 3,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 3.754167,
+   "frame_exact": 225.25,
+   "frame": 225
+  },
+  {
+   "bar": 3,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 3.864583,
+   "frame_exact": 231.875,
+   "frame": 232
+  },
+  {
+   "bar": 3,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 4.195833,
+   "frame_exact": 251.75,
+   "frame": 252
+  },
+  {
+   "bar": 3,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 4.416667,
+   "frame_exact": 265.0,
+   "frame": 265
+  },
+  {
+   "bar": 3,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 4.527083,
+   "frame_exact": 271.625,
+   "frame": 272
+  },
+  {
+   "bar": 3,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 4.6375,
+   "frame_exact": 278.25,
+   "frame": 278
+  },
+  {
+   "bar": 3,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 4.858333,
+   "frame_exact": 291.5,
+   "frame": 292
+  },
+  {
+   "bar": 3,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 5.079167,
+   "frame_exact": 304.75,
+   "frame": 305
+  },
+  {
+   "bar": 4,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "suzu bells enter",
+   "time_s": 5.3,
+   "frame_exact": 318.0,
+   "frame": 318
+  },
+  {
+   "bar": 4,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 5.3,
+   "frame_exact": 318.0,
+   "frame": 318
+  },
+  {
+   "bar": 4,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 5.520833,
+   "frame_exact": 331.25,
+   "frame": 331
+  },
+  {
+   "bar": 4,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 5.63125,
+   "frame_exact": 337.875,
+   "frame": 338
+  },
+  {
+   "bar": 4,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 5.9625,
+   "frame_exact": 357.75,
+   "frame": 358
+  },
+  {
+   "bar": 4,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 6.183333,
+   "frame_exact": 371.0,
+   "frame": 371
+  },
+  {
+   "bar": 4,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 6.29375,
+   "frame_exact": 377.625,
+   "frame": 378
+  },
+  {
+   "bar": 4,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 6.404167,
+   "frame_exact": 384.25,
+   "frame": 384
+  },
+  {
+   "bar": 4,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 6.845833,
+   "frame_exact": 410.75,
+   "frame": 411
+  },
+  {
+   "bar": 4,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 6.95625,
+   "frame_exact": 417.375,
+   "frame": 417
+  },
+  {
+   "bar": 5,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "koto cross-rhythm + galloping bass",
+   "time_s": 7.066667,
+   "frame_exact": 424.0,
+   "frame": 424
+  },
+  {
+   "bar": 5,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 7.066667,
+   "frame_exact": 424.0,
+   "frame": 424
+  },
+  {
+   "bar": 5,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 7.2875,
+   "frame_exact": 437.25,
+   "frame": 437
+  },
+  {
+   "bar": 5,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 7.397917,
+   "frame_exact": 443.875,
+   "frame": 444
+  },
+  {
+   "bar": 5,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 7.729167,
+   "frame_exact": 463.75,
+   "frame": 464
+  },
+  {
+   "bar": 5,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 7.95,
+   "frame_exact": 477.0,
+   "frame": 477
+  },
+  {
+   "bar": 5,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 8.060417,
+   "frame_exact": 483.625,
+   "frame": 484
+  },
+  {
+   "bar": 5,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 8.170833,
+   "frame_exact": 490.25,
+   "frame": 490
+  },
+  {
+   "bar": 5,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 8.391667,
+   "frame_exact": 503.5,
+   "frame": 504
+  },
+  {
+   "bar": 5,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 8.6125,
+   "frame_exact": 516.75,
+   "frame": 517
+  },
+  {
+   "bar": 6,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 8.833333,
+   "frame_exact": 530.0,
+   "frame": 530
+  },
+  {
+   "bar": 6,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 9.054167,
+   "frame_exact": 543.25,
+   "frame": 543
+  },
+  {
+   "bar": 6,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 9.164583,
+   "frame_exact": 549.875,
+   "frame": 550
+  },
+  {
+   "bar": 6,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 9.495833,
+   "frame_exact": 569.75,
+   "frame": 570
+  },
+  {
+   "bar": 6,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 9.716667,
+   "frame_exact": 583.0,
+   "frame": 583
+  },
+  {
+   "bar": 6,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 9.827083,
+   "frame_exact": 589.625,
+   "frame": 590
+  },
+  {
+   "bar": 6,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 9.9375,
+   "frame_exact": 596.25,
+   "frame": 596
+  },
+  {
+   "bar": 6,
+   "beat": 4.0,
+   "kind": "fill",
+   "label": "taiko fill 4 x 16th",
+   "time_s": 10.158333,
+   "frame_exact": 609.5,
+   "frame": 610
+  },
+  {
+   "bar": 6,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 10.158333,
+   "frame_exact": 609.5,
+   "frame": 610
+  },
+  {
+   "bar": 7,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "hook variation 1: grace notes + koto counter-line",
+   "time_s": 10.6,
+   "frame_exact": 636.0,
+   "frame": 636
+  },
+  {
+   "bar": 7,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 10.6,
+   "frame_exact": 636.0,
+   "frame": 636
+  },
+  {
+   "bar": 7,
+   "beat": 1.0,
+   "kind": "section",
+   "label": "DEVELOPMENT",
+   "time_s": 10.6,
+   "frame_exact": 636.0,
+   "frame": 636
+  },
+  {
+   "bar": 7,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 10.820833,
+   "frame_exact": 649.25,
+   "frame": 649
+  },
+  {
+   "bar": 7,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 10.876042,
+   "frame_exact": 652.5625,
+   "frame": 653
+  },
+  {
+   "bar": 7,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 10.93125,
+   "frame_exact": 655.875,
+   "frame": 656
+  },
+  {
+   "bar": 7,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 11.152083,
+   "frame_exact": 669.125,
+   "frame": 669
+  },
+  {
+   "bar": 7,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 11.2625,
+   "frame_exact": 675.75,
+   "frame": 676
+  },
+  {
+   "bar": 7,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 11.483333,
+   "frame_exact": 689.0,
+   "frame": 689
+  },
+  {
+   "bar": 7,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 11.59375,
+   "frame_exact": 695.625,
+   "frame": 696
+  },
+  {
+   "bar": 7,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 11.704167,
+   "frame_exact": 702.25,
+   "frame": 702
+  },
+  {
+   "bar": 7,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 11.925,
+   "frame_exact": 715.5,
+   "frame": 716
+  },
+  {
+   "bar": 7,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 12.145833,
+   "frame_exact": 728.75,
+   "frame": 729
+  },
+  {
+   "bar": 8,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 12.366667,
+   "frame_exact": 742.0,
+   "frame": 742
+  },
+  {
+   "bar": 8,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 12.5875,
+   "frame_exact": 755.25,
+   "frame": 755
+  },
+  {
+   "bar": 8,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 81",
+   "time_s": 12.642708,
+   "frame_exact": 758.5625,
+   "frame": 759
+  },
+  {
+   "bar": 8,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 12.697917,
+   "frame_exact": 761.875,
+   "frame": 762
+  },
+  {
+   "bar": 8,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 12.91875,
+   "frame_exact": 775.125,
+   "frame": 775
+  },
+  {
+   "bar": 8,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 13.029167,
+   "frame_exact": 781.75,
+   "frame": 782
+  },
+  {
+   "bar": 8,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 13.25,
+   "frame_exact": 795.0,
+   "frame": 795
+  },
+  {
+   "bar": 8,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 13.360417,
+   "frame_exact": 801.625,
+   "frame": 802
+  },
+  {
+   "bar": 8,
+   "beat": 3.375,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 13.415625,
+   "frame_exact": 804.9375,
+   "frame": 805
+  },
+  {
+   "bar": 8,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 13.470833,
+   "frame_exact": 808.25,
+   "frame": 808
+  },
+  {
+   "bar": 8,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 13.802083,
+   "frame_exact": 828.125,
+   "frame": 828
+  },
+  {
+   "bar": 8,
+   "beat": 4.5,
+   "kind": "accent",
+   "label": "open hat + kachi pickup",
+   "time_s": 13.9125,
+   "frame_exact": 834.75,
+   "frame": 835
+  },
+  {
+   "bar": 8,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 13.9125,
+   "frame_exact": 834.75,
+   "frame": 835
+  },
+  {
+   "bar": 8,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 14.022917,
+   "frame_exact": 841.375,
+   "frame": 841
+  },
+  {
+   "bar": 9,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "chant-bar rhythmic variation, shime ten-teke",
+   "time_s": 14.133333,
+   "frame_exact": 848.0,
+   "frame": 848
+  },
+  {
+   "bar": 9,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 14.133333,
+   "frame_exact": 848.0,
+   "frame": 848
+  },
+  {
+   "bar": 9,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 14.354167,
+   "frame_exact": 861.25,
+   "frame": 861
+  },
+  {
+   "bar": 9,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 14.464583,
+   "frame_exact": 867.875,
+   "frame": 868
+  },
+  {
+   "bar": 9,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 14.685417,
+   "frame_exact": 881.125,
+   "frame": 881
+  },
+  {
+   "bar": 9,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 14.795833,
+   "frame_exact": 887.75,
+   "frame": 888
+  },
+  {
+   "bar": 9,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 15.016667,
+   "frame_exact": 901.0,
+   "frame": 901
+  },
+  {
+   "bar": 9,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 15.127083,
+   "frame_exact": 907.625,
+   "frame": 908
+  },
+  {
+   "bar": 9,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 15.2375,
+   "frame_exact": 914.25,
+   "frame": 914
+  },
+  {
+   "bar": 9,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 15.458333,
+   "frame_exact": 927.5,
+   "frame": 928
+  },
+  {
+   "bar": 9,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 15.679167,
+   "frame_exact": 940.75,
+   "frame": 941
+  },
+  {
+   "bar": 10,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 15.9,
+   "frame_exact": 954.0,
+   "frame": 954
+  },
+  {
+   "bar": 10,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 16.120833,
+   "frame_exact": 967.25,
+   "frame": 967
+  },
+  {
+   "bar": 10,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 81",
+   "time_s": 16.176042,
+   "frame_exact": 970.5625,
+   "frame": 971
+  },
+  {
+   "bar": 10,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 16.23125,
+   "frame_exact": 973.875,
+   "frame": 974
+  },
+  {
+   "bar": 10,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 16.452083,
+   "frame_exact": 987.125,
+   "frame": 987
+  },
+  {
+   "bar": 10,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 16.5625,
+   "frame_exact": 993.75,
+   "frame": 994
+  },
+  {
+   "bar": 10,
+   "beat": 3.0,
+   "kind": "accent",
+   "label": "shakuhachi muraiki swoop",
+   "time_s": 16.783333,
+   "frame_exact": 1007.0,
+   "frame": 1007
+  },
+  {
+   "bar": 10,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 16.783333,
+   "frame_exact": 1007.0,
+   "frame": 1007
+  },
+  {
+   "bar": 10,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 16.89375,
+   "frame_exact": 1013.625,
+   "frame": 1014
+  },
+  {
+   "bar": 10,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 17.004167,
+   "frame_exact": 1020.25,
+   "frame": 1020
+  },
+  {
+   "bar": 10,
+   "beat": 3.875,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 17.169792,
+   "frame_exact": 1030.1875,
+   "frame": 1030
+  },
+  {
+   "bar": 10,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 17.225,
+   "frame_exact": 1033.5,
+   "frame": 1034
+  },
+  {
+   "bar": 10,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 17.55625,
+   "frame_exact": 1053.375,
+   "frame": 1053
+  },
+  {
+   "bar": 11,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "hook variation 2: open-string pedal drive, koto harmony",
+   "time_s": 17.666667,
+   "frame_exact": 1060.0,
+   "frame": 1060
+  },
+  {
+   "bar": 11,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 17.666667,
+   "frame_exact": 1060.0,
+   "frame": 1060
+  },
+  {
+   "bar": 11,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "pedal-hook variation",
+   "time_s": 17.666667,
+   "frame_exact": 1060.0,
+   "frame": 1060
+  },
+  {
+   "bar": 11,
+   "beat": 1.25,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 17.777083,
+   "frame_exact": 1066.625,
+   "frame": 1067
+  },
+  {
+   "bar": 11,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 17.8875,
+   "frame_exact": 1073.25,
+   "frame": 1073
+  },
+  {
+   "bar": 11,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 17.997917,
+   "frame_exact": 1079.875,
+   "frame": 1080
+  },
+  {
+   "bar": 11,
+   "beat": 2.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 18.108333,
+   "frame_exact": 1086.5,
+   "frame": 1087
+  },
+  {
+   "bar": 11,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 18.21875,
+   "frame_exact": 1093.125,
+   "frame": 1093
+  },
+  {
+   "bar": 11,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 18.329167,
+   "frame_exact": 1099.75,
+   "frame": 1100
+  },
+  {
+   "bar": 11,
+   "beat": 2.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 18.439583,
+   "frame_exact": 1106.375,
+   "frame": 1106
+  },
+  {
+   "bar": 11,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 18.55,
+   "frame_exact": 1113.0,
+   "frame": 1113
+  },
+  {
+   "bar": 11,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 18.660417,
+   "frame_exact": 1119.625,
+   "frame": 1120
+  },
+  {
+   "bar": 11,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 18.770833,
+   "frame_exact": 1126.25,
+   "frame": 1126
+  },
+  {
+   "bar": 11,
+   "beat": 3.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 18.88125,
+   "frame_exact": 1132.875,
+   "frame": 1133
+  },
+  {
+   "bar": 11,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 18.991667,
+   "frame_exact": 1139.5,
+   "frame": 1140
+  },
+  {
+   "bar": 11,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 19.102083,
+   "frame_exact": 1146.125,
+   "frame": 1146
+  },
+  {
+   "bar": 11,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 19.2125,
+   "frame_exact": 1152.75,
+   "frame": 1153
+  },
+  {
+   "bar": 11,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 19.322917,
+   "frame_exact": 1159.375,
+   "frame": 1159
+  },
+  {
+   "bar": 12,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 19.433333,
+   "frame_exact": 1166.0,
+   "frame": 1166
+  },
+  {
+   "bar": 12,
+   "beat": 1.25,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 19.54375,
+   "frame_exact": 1172.625,
+   "frame": 1173
+  },
+  {
+   "bar": 12,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 19.654167,
+   "frame_exact": 1179.25,
+   "frame": 1179
+  },
+  {
+   "bar": 12,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 19.764583,
+   "frame_exact": 1185.875,
+   "frame": 1186
+  },
+  {
+   "bar": 12,
+   "beat": 2.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 19.875,
+   "frame_exact": 1192.5,
+   "frame": 1193
+  },
+  {
+   "bar": 12,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 19.985417,
+   "frame_exact": 1199.125,
+   "frame": 1199
+  },
+  {
+   "bar": 12,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 20.095833,
+   "frame_exact": 1205.75,
+   "frame": 1206
+  },
+  {
+   "bar": 12,
+   "beat": 2.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 20.20625,
+   "frame_exact": 1212.375,
+   "frame": 1212
+  },
+  {
+   "bar": 12,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 20.316667,
+   "frame_exact": 1219.0,
+   "frame": 1219
+  },
+  {
+   "bar": 12,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 20.427083,
+   "frame_exact": 1225.625,
+   "frame": 1226
+  },
+  {
+   "bar": 12,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 20.5375,
+   "frame_exact": 1232.25,
+   "frame": 1232
+  },
+  {
+   "bar": 12,
+   "beat": 3.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 20.647917,
+   "frame_exact": 1238.875,
+   "frame": 1239
+  },
+  {
+   "bar": 12,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 20.758333,
+   "frame_exact": 1245.5,
+   "frame": 1246
+  },
+  {
+   "bar": 12,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 20.86875,
+   "frame_exact": 1252.125,
+   "frame": 1252
+  },
+  {
+   "bar": 12,
+   "beat": 4.5,
+   "kind": "accent",
+   "label": "taiko don-don pickup",
+   "time_s": 20.979167,
+   "frame_exact": 1258.75,
+   "frame": 1259
+  },
+  {
+   "bar": 12,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 20.979167,
+   "frame_exact": 1258.75,
+   "frame": 1259
+  },
+  {
+   "bar": 12,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 21.089583,
+   "frame_exact": 1265.375,
+   "frame": 1265
+  },
+  {
+   "bar": 13,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "koto stabs + full ten-teke",
+   "time_s": 21.2,
+   "frame_exact": 1272.0,
+   "frame": 1272
+  },
+  {
+   "bar": 13,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 21.2,
+   "frame_exact": 1272.0,
+   "frame": 1272
+  },
+  {
+   "bar": 13,
+   "beat": 1.25,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 21.310417,
+   "frame_exact": 1278.625,
+   "frame": 1279
+  },
+  {
+   "bar": 13,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 21.420833,
+   "frame_exact": 1285.25,
+   "frame": 1285
+  },
+  {
+   "bar": 13,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 21.53125,
+   "frame_exact": 1291.875,
+   "frame": 1292
+  },
+  {
+   "bar": 13,
+   "beat": 2.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 21.641667,
+   "frame_exact": 1298.5,
+   "frame": 1299
+  },
+  {
+   "bar": 13,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 21.752083,
+   "frame_exact": 1305.125,
+   "frame": 1305
+  },
+  {
+   "bar": 13,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 21.8625,
+   "frame_exact": 1311.75,
+   "frame": 1312
+  },
+  {
+   "bar": 13,
+   "beat": 2.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 21.972917,
+   "frame_exact": 1318.375,
+   "frame": 1318
+  },
+  {
+   "bar": 13,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 22.083333,
+   "frame_exact": 1325.0,
+   "frame": 1325
+  },
+  {
+   "bar": 13,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 22.19375,
+   "frame_exact": 1331.625,
+   "frame": 1332
+  },
+  {
+   "bar": 13,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 22.304167,
+   "frame_exact": 1338.25,
+   "frame": 1338
+  },
+  {
+   "bar": 13,
+   "beat": 3.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 22.414583,
+   "frame_exact": 1344.875,
+   "frame": 1345
+  },
+  {
+   "bar": 13,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 22.525,
+   "frame_exact": 1351.5,
+   "frame": 1352
+  },
+  {
+   "bar": 13,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 22.635417,
+   "frame_exact": 1358.125,
+   "frame": 1358
+  },
+  {
+   "bar": 13,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 22.745833,
+   "frame_exact": 1364.75,
+   "frame": 1365
+  },
+  {
+   "bar": 13,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 22.85625,
+   "frame_exact": 1371.375,
+   "frame": 1371
+  },
+  {
+   "bar": 14,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 22.966667,
+   "frame_exact": 1378.0,
+   "frame": 1378
+  },
+  {
+   "bar": 14,
+   "beat": 1.25,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 23.077083,
+   "frame_exact": 1384.625,
+   "frame": 1385
+  },
+  {
+   "bar": 14,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 23.1875,
+   "frame_exact": 1391.25,
+   "frame": 1391
+  },
+  {
+   "bar": 14,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 23.297917,
+   "frame_exact": 1397.875,
+   "frame": 1398
+  },
+  {
+   "bar": 14,
+   "beat": 2.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 23.408333,
+   "frame_exact": 1404.5,
+   "frame": 1405
+  },
+  {
+   "bar": 14,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 23.51875,
+   "frame_exact": 1411.125,
+   "frame": 1411
+  },
+  {
+   "bar": 14,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 23.629167,
+   "frame_exact": 1417.75,
+   "frame": 1418
+  },
+  {
+   "bar": 14,
+   "beat": 2.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 23.739583,
+   "frame_exact": 1424.375,
+   "frame": 1424
+  },
+  {
+   "bar": 14,
+   "beat": 3.0,
+   "kind": "fill",
+   "label": "taiko fill 8 x 16th",
+   "time_s": 23.85,
+   "frame_exact": 1431.0,
+   "frame": 1431
+  },
+  {
+   "bar": 14,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 23.85,
+   "frame_exact": 1431.0,
+   "frame": 1431
+  },
+  {
+   "bar": 14,
+   "beat": 3.0,
+   "kind": "transition",
+   "label": "kick drops out, taiko fill + shakuhachi rise",
+   "time_s": 23.85,
+   "frame_exact": 1431.0,
+   "frame": 1431
+  },
+  {
+   "bar": 14,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 23.960417,
+   "frame_exact": 1437.625,
+   "frame": 1438
+  },
+  {
+   "bar": 14,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 24.070833,
+   "frame_exact": 1444.25,
+   "frame": 1444
+  },
+  {
+   "bar": 14,
+   "beat": 3.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 24.18125,
+   "frame_exact": 1450.875,
+   "frame": 1451
+  },
+  {
+   "bar": 14,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 24.291667,
+   "frame_exact": 1457.5,
+   "frame": 1458
+  },
+  {
+   "bar": 14,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 24.402083,
+   "frame_exact": 1464.125,
+   "frame": 1464
+  },
+  {
+   "bar": 14,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 24.5125,
+   "frame_exact": 1470.75,
+   "frame": 1471
+  },
+  {
+   "bar": 14,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 24.622917,
+   "frame_exact": 1477.375,
+   "frame": 1477
+  },
+  {
+   "bar": 15,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "mode shift to G miyako; half-time backbeat",
+   "time_s": 24.733333,
+   "frame_exact": 1484.0,
+   "frame": 1484
+  },
+  {
+   "bar": 15,
+   "beat": 1.0,
+   "kind": "melody",
+   "label": "shakuhachi 74",
+   "time_s": 24.733333,
+   "frame_exact": 1484.0,
+   "frame": 1484
+  },
+  {
+   "bar": 15,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "dark downbeat",
+   "time_s": 24.733333,
+   "frame_exact": 1484.0,
+   "frame": 1484
+  },
+  {
+   "bar": 15,
+   "beat": 1.0,
+   "kind": "section",
+   "label": "DARK_VARIATION",
+   "time_s": 24.733333,
+   "frame_exact": 1484.0,
+   "frame": 1484
+  },
+  {
+   "bar": 15,
+   "beat": 2.5,
+   "kind": "melody",
+   "label": "shakuhachi 75",
+   "time_s": 25.395833,
+   "frame_exact": 1523.75,
+   "frame": 1524
+  },
+  {
+   "bar": 15,
+   "beat": 3.0,
+   "kind": "melody",
+   "label": "shakuhachi 74",
+   "time_s": 25.616667,
+   "frame_exact": 1537.0,
+   "frame": 1537
+  },
+  {
+   "bar": 15,
+   "beat": 4.0,
+   "kind": "melody",
+   "label": "shakuhachi 72",
+   "time_s": 26.058333,
+   "frame_exact": 1563.5,
+   "frame": 1564
+  },
+  {
+   "bar": 16,
+   "beat": 1.0,
+   "kind": "melody",
+   "label": "shakuhachi 68",
+   "time_s": 26.5,
+   "frame_exact": 1590.0,
+   "frame": 1590
+  },
+  {
+   "bar": 16,
+   "beat": 3.0,
+   "kind": "accent",
+   "label": "koto echoes hook cell (G G Ab G)",
+   "time_s": 27.383333,
+   "frame_exact": 1643.0,
+   "frame": 1643
+  },
+  {
+   "bar": 16,
+   "beat": 3.0,
+   "kind": "melody",
+   "label": "shakuhachi 67",
+   "time_s": 27.383333,
+   "frame_exact": 1643.0,
+   "frame": 1643
+  },
+  {
+   "bar": 16,
+   "beat": 4.125,
+   "kind": "cat",
+   "label": "distant mew (answer)",
+   "time_s": 27.880208,
+   "frame_exact": 1672.8125,
+   "frame": 1673
+  },
+  {
+   "bar": 17,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "harmony to Ab (darkest point)",
+   "time_s": 28.266667,
+   "frame_exact": 1696.0,
+   "frame": 1696
+  },
+  {
+   "bar": 17,
+   "beat": 1.0,
+   "kind": "melody",
+   "label": "shakuhachi 67",
+   "time_s": 28.266667,
+   "frame_exact": 1696.0,
+   "frame": 1696
+  },
+  {
+   "bar": 17,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "dark downbeat",
+   "time_s": 28.266667,
+   "frame_exact": 1696.0,
+   "frame": 1696
+  },
+  {
+   "bar": 17,
+   "beat": 2.0,
+   "kind": "melody",
+   "label": "shakuhachi 68",
+   "time_s": 28.708333,
+   "frame_exact": 1722.5,
+   "frame": 1723
+  },
+  {
+   "bar": 17,
+   "beat": 2.5,
+   "kind": "melody",
+   "label": "shakuhachi 72",
+   "time_s": 28.929167,
+   "frame_exact": 1735.75,
+   "frame": 1736
+  },
+  {
+   "bar": 17,
+   "beat": 3.0,
+   "kind": "melody",
+   "label": "shakuhachi 74",
+   "time_s": 29.15,
+   "frame_exact": 1749.0,
+   "frame": 1749
+  },
+  {
+   "bar": 17,
+   "beat": 4.0,
+   "kind": "melody",
+   "label": "shakuhachi 75",
+   "time_s": 29.591667,
+   "frame_exact": 1775.5,
+   "frame": 1776
+  },
+  {
+   "bar": 18,
+   "beat": 1.0,
+   "kind": "melody",
+   "label": "shakuhachi 74",
+   "time_s": 30.033333,
+   "frame_exact": 1802.0,
+   "frame": 1802
+  },
+  {
+   "bar": 18,
+   "beat": 2.5,
+   "kind": "melody",
+   "label": "shakuhachi 72",
+   "time_s": 30.695833,
+   "frame_exact": 1841.75,
+   "frame": 1842
+  },
+  {
+   "bar": 18,
+   "beat": 3.0,
+   "kind": "cat",
+   "label": "mew answers the shakuhachi",
+   "time_s": 30.916667,
+   "frame_exact": 1855.0,
+   "frame": 1855
+  },
+  {
+   "bar": 18,
+   "beat": 3.0,
+   "kind": "melody",
+   "label": "shakuhachi 68",
+   "time_s": 30.916667,
+   "frame_exact": 1855.0,
+   "frame": 1855
+  },
+  {
+   "bar": 19,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "return toward D (Eb -> D cadence)",
+   "time_s": 31.8,
+   "frame_exact": 1908.0,
+   "frame": 1908
+  },
+  {
+   "bar": 19,
+   "beat": 1.0,
+   "kind": "melody",
+   "label": "shakuhachi 75",
+   "time_s": 31.8,
+   "frame_exact": 1908.0,
+   "frame": 1908
+  },
+  {
+   "bar": 19,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "dark downbeat",
+   "time_s": 31.8,
+   "frame_exact": 1908.0,
+   "frame": 1908
+  },
+  {
+   "bar": 19,
+   "beat": 2.5,
+   "kind": "melody",
+   "label": "shakuhachi 74",
+   "time_s": 32.4625,
+   "frame_exact": 1947.75,
+   "frame": 1948
+  },
+  {
+   "bar": 19,
+   "beat": 3.0,
+   "kind": "accent",
+   "label": "shakuhachi Bb-A lament over Eb",
+   "time_s": 32.683333,
+   "frame_exact": 1961.0,
+   "frame": 1961
+  },
+  {
+   "bar": 19,
+   "beat": 3.0,
+   "kind": "melody",
+   "label": "shakuhachi 70",
+   "time_s": 32.683333,
+   "frame_exact": 1961.0,
+   "frame": 1961
+  },
+  {
+   "bar": 19,
+   "beat": 4.0,
+   "kind": "melody",
+   "label": "shakuhachi 69",
+   "time_s": 33.125,
+   "frame_exact": 1987.5,
+   "frame": 1988
+  },
+  {
+   "bar": 20,
+   "beat": 1.0,
+   "kind": "melody",
+   "label": "shakuhachi 70",
+   "time_s": 33.566667,
+   "frame_exact": 2014.0,
+   "frame": 2014
+  },
+  {
+   "bar": 20,
+   "beat": 1.5,
+   "kind": "melody",
+   "label": "shakuhachi 69",
+   "time_s": 33.7875,
+   "frame_exact": 2027.25,
+   "frame": 2027
+  },
+  {
+   "bar": 20,
+   "beat": 2.0,
+   "kind": "melody",
+   "label": "shakuhachi 63",
+   "time_s": 34.008333,
+   "frame_exact": 2040.5,
+   "frame": 2041
+  },
+  {
+   "bar": 20,
+   "beat": 3.0,
+   "kind": "fill",
+   "label": "taiko fill 8 x 16th",
+   "time_s": 34.45,
+   "frame_exact": 2067.0,
+   "frame": 2067
+  },
+  {
+   "bar": 20,
+   "beat": 3.0,
+   "kind": "melody",
+   "label": "shakuhachi 62",
+   "time_s": 34.45,
+   "frame_exact": 2067.0,
+   "frame": 2067
+  },
+  {
+   "bar": 21,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "tremolo hook + koto 16th cross-rhythm, dense taiko",
+   "time_s": 35.333333,
+   "frame_exact": 2120.0,
+   "frame": 2120
+  },
+  {
+   "bar": 21,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 35.333333,
+   "frame_exact": 2120.0,
+   "frame": 2120
+  },
+  {
+   "bar": 21,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "intensify downbeat",
+   "time_s": 35.333333,
+   "frame_exact": 2120.0,
+   "frame": 2120
+  },
+  {
+   "bar": 21,
+   "beat": 1.0,
+   "kind": "section",
+   "label": "INTENSIFY",
+   "time_s": 35.333333,
+   "frame_exact": 2120.0,
+   "frame": 2120
+  },
+  {
+   "bar": 21,
+   "beat": 1.25,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 35.44375,
+   "frame_exact": 2126.625,
+   "frame": 2127
+  },
+  {
+   "bar": 21,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 35.554167,
+   "frame_exact": 2133.25,
+   "frame": 2133
+  },
+  {
+   "bar": 21,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 35.664583,
+   "frame_exact": 2139.875,
+   "frame": 2140
+  },
+  {
+   "bar": 21,
+   "beat": 2.0,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 35.775,
+   "frame_exact": 2146.5,
+   "frame": 2147
+  },
+  {
+   "bar": 21,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 35.885417,
+   "frame_exact": 2153.125,
+   "frame": 2153
+  },
+  {
+   "bar": 21,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 35.995833,
+   "frame_exact": 2159.75,
+   "frame": 2160
+  },
+  {
+   "bar": 21,
+   "beat": 2.75,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 36.10625,
+   "frame_exact": 2166.375,
+   "frame": 2166
+  },
+  {
+   "bar": 21,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 36.216667,
+   "frame_exact": 2173.0,
+   "frame": 2173
+  },
+  {
+   "bar": 21,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 36.327083,
+   "frame_exact": 2179.625,
+   "frame": 2180
+  },
+  {
+   "bar": 21,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 36.4375,
+   "frame_exact": 2186.25,
+   "frame": 2186
+  },
+  {
+   "bar": 21,
+   "beat": 3.75,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 36.547917,
+   "frame_exact": 2192.875,
+   "frame": 2193
+  },
+  {
+   "bar": 21,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 36.658333,
+   "frame_exact": 2199.5,
+   "frame": 2200
+  },
+  {
+   "bar": 21,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 36.76875,
+   "frame_exact": 2206.125,
+   "frame": 2206
+  },
+  {
+   "bar": 21,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 36.879167,
+   "frame_exact": 2212.75,
+   "frame": 2213
+  },
+  {
+   "bar": 21,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 36.989583,
+   "frame_exact": 2219.375,
+   "frame": 2219
+  },
+  {
+   "bar": 22,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "hook answer, bass roll",
+   "time_s": 37.1,
+   "frame_exact": 2226.0,
+   "frame": 2226
+  },
+  {
+   "bar": 22,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 37.1,
+   "frame_exact": 2226.0,
+   "frame": 2226
+  },
+  {
+   "bar": 22,
+   "beat": 1.25,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 37.210417,
+   "frame_exact": 2232.625,
+   "frame": 2233
+  },
+  {
+   "bar": 22,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 37.320833,
+   "frame_exact": 2239.25,
+   "frame": 2239
+  },
+  {
+   "bar": 22,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 37.43125,
+   "frame_exact": 2245.875,
+   "frame": 2246
+  },
+  {
+   "bar": 22,
+   "beat": 2.0,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 37.541667,
+   "frame_exact": 2252.5,
+   "frame": 2253
+  },
+  {
+   "bar": 22,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 37.652083,
+   "frame_exact": 2259.125,
+   "frame": 2259
+  },
+  {
+   "bar": 22,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 37.7625,
+   "frame_exact": 2265.75,
+   "frame": 2266
+  },
+  {
+   "bar": 22,
+   "beat": 2.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 37.872917,
+   "frame_exact": 2272.375,
+   "frame": 2272
+  },
+  {
+   "bar": 22,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 37.983333,
+   "frame_exact": 2279.0,
+   "frame": 2279
+  },
+  {
+   "bar": 22,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 38.09375,
+   "frame_exact": 2285.625,
+   "frame": 2286
+  },
+  {
+   "bar": 22,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 38.204167,
+   "frame_exact": 2292.25,
+   "frame": 2292
+  },
+  {
+   "bar": 22,
+   "beat": 3.75,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 38.314583,
+   "frame_exact": 2298.875,
+   "frame": 2299
+  },
+  {
+   "bar": 22,
+   "beat": 4.0,
+   "kind": "accent",
+   "label": "shakuhachi breath stab",
+   "time_s": 38.425,
+   "frame_exact": 2305.5,
+   "frame": 2306
+  },
+  {
+   "bar": 22,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 38.425,
+   "frame_exact": 2305.5,
+   "frame": 2306
+  },
+  {
+   "bar": 22,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 38.535417,
+   "frame_exact": 2312.125,
+   "frame": 2312
+  },
+  {
+   "bar": 22,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 38.645833,
+   "frame_exact": 2318.75,
+   "frame": 2319
+  },
+  {
+   "bar": 22,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 38.75625,
+   "frame_exact": 2325.375,
+   "frame": 2325
+  },
+  {
+   "bar": 23,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "intensify: second tremolo cycle",
+   "time_s": 38.866667,
+   "frame_exact": 2332.0,
+   "frame": 2332
+  },
+  {
+   "bar": 23,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 38.866667,
+   "frame_exact": 2332.0,
+   "frame": 2332
+  },
+  {
+   "bar": 23,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "intensify downbeat",
+   "time_s": 38.866667,
+   "frame_exact": 2332.0,
+   "frame": 2332
+  },
+  {
+   "bar": 23,
+   "beat": 1.25,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 38.977083,
+   "frame_exact": 2338.625,
+   "frame": 2339
+  },
+  {
+   "bar": 23,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 39.0875,
+   "frame_exact": 2345.25,
+   "frame": 2345
+  },
+  {
+   "bar": 23,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 39.197917,
+   "frame_exact": 2351.875,
+   "frame": 2352
+  },
+  {
+   "bar": 23,
+   "beat": 2.0,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 39.308333,
+   "frame_exact": 2358.5,
+   "frame": 2359
+  },
+  {
+   "bar": 23,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 39.41875,
+   "frame_exact": 2365.125,
+   "frame": 2365
+  },
+  {
+   "bar": 23,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 39.529167,
+   "frame_exact": 2371.75,
+   "frame": 2372
+  },
+  {
+   "bar": 23,
+   "beat": 2.75,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 39.639583,
+   "frame_exact": 2378.375,
+   "frame": 2378
+  },
+  {
+   "bar": 23,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 39.75,
+   "frame_exact": 2385.0,
+   "frame": 2385
+  },
+  {
+   "bar": 23,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 39.860417,
+   "frame_exact": 2391.625,
+   "frame": 2392
+  },
+  {
+   "bar": 23,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 39.970833,
+   "frame_exact": 2398.25,
+   "frame": 2398
+  },
+  {
+   "bar": 23,
+   "beat": 3.75,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 40.08125,
+   "frame_exact": 2404.875,
+   "frame": 2405
+  },
+  {
+   "bar": 23,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 40.191667,
+   "frame_exact": 2411.5,
+   "frame": 2412
+  },
+  {
+   "bar": 23,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 40.302083,
+   "frame_exact": 2418.125,
+   "frame": 2418
+  },
+  {
+   "bar": 23,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 40.4125,
+   "frame_exact": 2424.75,
+   "frame": 2425
+  },
+  {
+   "bar": 23,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 40.522917,
+   "frame_exact": 2431.375,
+   "frame": 2431
+  },
+  {
+   "bar": 24,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 40.633333,
+   "frame_exact": 2438.0,
+   "frame": 2438
+  },
+  {
+   "bar": 24,
+   "beat": 1.25,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 40.74375,
+   "frame_exact": 2444.625,
+   "frame": 2445
+  },
+  {
+   "bar": 24,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 40.854167,
+   "frame_exact": 2451.25,
+   "frame": 2451
+  },
+  {
+   "bar": 24,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 40.964583,
+   "frame_exact": 2457.875,
+   "frame": 2458
+  },
+  {
+   "bar": 24,
+   "beat": 2.0,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 41.075,
+   "frame_exact": 2464.5,
+   "frame": 2465
+  },
+  {
+   "bar": 24,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 41.185417,
+   "frame_exact": 2471.125,
+   "frame": 2471
+  },
+  {
+   "bar": 24,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 41.295833,
+   "frame_exact": 2477.75,
+   "frame": 2478
+  },
+  {
+   "bar": 24,
+   "beat": 2.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 41.40625,
+   "frame_exact": 2484.375,
+   "frame": 2484
+  },
+  {
+   "bar": 24,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 41.516667,
+   "frame_exact": 2491.0,
+   "frame": 2491
+  },
+  {
+   "bar": 24,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 41.627083,
+   "frame_exact": 2497.625,
+   "frame": 2498
+  },
+  {
+   "bar": 24,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 41.7375,
+   "frame_exact": 2504.25,
+   "frame": 2504
+  },
+  {
+   "bar": 24,
+   "beat": 3.75,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 41.847917,
+   "frame_exact": 2510.875,
+   "frame": 2511
+  },
+  {
+   "bar": 24,
+   "beat": 4.0,
+   "kind": "accent",
+   "label": "kachi rim run",
+   "time_s": 41.958333,
+   "frame_exact": 2517.5,
+   "frame": 2518
+  },
+  {
+   "bar": 24,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 41.958333,
+   "frame_exact": 2517.5,
+   "frame": 2518
+  },
+  {
+   "bar": 24,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 42.06875,
+   "frame_exact": 2524.125,
+   "frame": 2524
+  },
+  {
+   "bar": 24,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 42.179167,
+   "frame_exact": 2530.75,
+   "frame": 2531
+  },
+  {
+   "bar": 24,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 42.289583,
+   "frame_exact": 2537.375,
+   "frame": 2537
+  },
+  {
+   "bar": 25,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "shamisen octave doubling + shakuhachi descant, koto 4-groups",
+   "time_s": 42.4,
+   "frame_exact": 2544.0,
+   "frame": 2544
+  },
+  {
+   "bar": 25,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 42.4,
+   "frame_exact": 2544.0,
+   "frame": 2544
+  },
+  {
+   "bar": 25,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "intensify downbeat",
+   "time_s": 42.4,
+   "frame_exact": 2544.0,
+   "frame": 2544
+  },
+  {
+   "bar": 25,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 42.620833,
+   "frame_exact": 2557.25,
+   "frame": 2557
+  },
+  {
+   "bar": 25,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 42.676042,
+   "frame_exact": 2560.5625,
+   "frame": 2561
+  },
+  {
+   "bar": 25,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 42.73125,
+   "frame_exact": 2563.875,
+   "frame": 2564
+  },
+  {
+   "bar": 25,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 42.952083,
+   "frame_exact": 2577.125,
+   "frame": 2577
+  },
+  {
+   "bar": 25,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 43.0625,
+   "frame_exact": 2583.75,
+   "frame": 2584
+  },
+  {
+   "bar": 25,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 43.283333,
+   "frame_exact": 2597.0,
+   "frame": 2597
+  },
+  {
+   "bar": 25,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 43.39375,
+   "frame_exact": 2603.625,
+   "frame": 2604
+  },
+  {
+   "bar": 25,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 43.504167,
+   "frame_exact": 2610.25,
+   "frame": 2610
+  },
+  {
+   "bar": 25,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 43.725,
+   "frame_exact": 2623.5,
+   "frame": 2624
+  },
+  {
+   "bar": 25,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 43.945833,
+   "frame_exact": 2636.75,
+   "frame": 2637
+  },
+  {
+   "bar": 26,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "koto lifts an octave",
+   "time_s": 44.166667,
+   "frame_exact": 2650.0,
+   "frame": 2650
+  },
+  {
+   "bar": 26,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 44.166667,
+   "frame_exact": 2650.0,
+   "frame": 2650
+  },
+  {
+   "bar": 26,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 44.3875,
+   "frame_exact": 2663.25,
+   "frame": 2663
+  },
+  {
+   "bar": 26,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 81",
+   "time_s": 44.442708,
+   "frame_exact": 2666.5625,
+   "frame": 2667
+  },
+  {
+   "bar": 26,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 44.497917,
+   "frame_exact": 2669.875,
+   "frame": 2670
+  },
+  {
+   "bar": 26,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 44.71875,
+   "frame_exact": 2683.125,
+   "frame": 2683
+  },
+  {
+   "bar": 26,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 44.829167,
+   "frame_exact": 2689.75,
+   "frame": 2690
+  },
+  {
+   "bar": 26,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 45.05,
+   "frame_exact": 2703.0,
+   "frame": 2703
+  },
+  {
+   "bar": 26,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 45.160417,
+   "frame_exact": 2709.625,
+   "frame": 2710
+  },
+  {
+   "bar": 26,
+   "beat": 3.375,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 45.215625,
+   "frame_exact": 2712.9375,
+   "frame": 2713
+  },
+  {
+   "bar": 26,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 45.270833,
+   "frame_exact": 2716.25,
+   "frame": 2716
+  },
+  {
+   "bar": 26,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 45.602083,
+   "frame_exact": 2736.125,
+   "frame": 2736
+  },
+  {
+   "bar": 26,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 45.7125,
+   "frame_exact": 2742.75,
+   "frame": 2743
+  },
+  {
+   "bar": 26,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 45.822917,
+   "frame_exact": 2749.375,
+   "frame": 2749
+  },
+  {
+   "bar": 27,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "build begins (taiko pulse)",
+   "time_s": 45.933333,
+   "frame_exact": 2756.0,
+   "frame": 2756
+  },
+  {
+   "bar": 27,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 45.933333,
+   "frame_exact": 2756.0,
+   "frame": 2756
+  },
+  {
+   "bar": 27,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "intensify downbeat",
+   "time_s": 45.933333,
+   "frame_exact": 2756.0,
+   "frame": 2756
+  },
+  {
+   "bar": 27,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 46.154167,
+   "frame_exact": 2769.25,
+   "frame": 2769
+  },
+  {
+   "bar": 27,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 46.209375,
+   "frame_exact": 2772.5625,
+   "frame": 2773
+  },
+  {
+   "bar": 27,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 46.264583,
+   "frame_exact": 2775.875,
+   "frame": 2776
+  },
+  {
+   "bar": 27,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 46.485417,
+   "frame_exact": 2789.125,
+   "frame": 2789
+  },
+  {
+   "bar": 27,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 46.595833,
+   "frame_exact": 2795.75,
+   "frame": 2796
+  },
+  {
+   "bar": 27,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 46.816667,
+   "frame_exact": 2809.0,
+   "frame": 2809
+  },
+  {
+   "bar": 27,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 46.927083,
+   "frame_exact": 2815.625,
+   "frame": 2816
+  },
+  {
+   "bar": 27,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 47.0375,
+   "frame_exact": 2822.25,
+   "frame": 2822
+  },
+  {
+   "bar": 27,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 47.258333,
+   "frame_exact": 2835.5,
+   "frame": 2836
+  },
+  {
+   "bar": 27,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 47.479167,
+   "frame_exact": 2848.75,
+   "frame": 2849
+  },
+  {
+   "bar": 28,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 47.7,
+   "frame_exact": 2862.0,
+   "frame": 2862
+  },
+  {
+   "bar": 28,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 47.920833,
+   "frame_exact": 2875.25,
+   "frame": 2875
+  },
+  {
+   "bar": 28,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 81",
+   "time_s": 47.976042,
+   "frame_exact": 2878.5625,
+   "frame": 2879
+  },
+  {
+   "bar": 28,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 48.03125,
+   "frame_exact": 2881.875,
+   "frame": 2882
+  },
+  {
+   "bar": 28,
+   "beat": 2.0,
+   "kind": "fill",
+   "label": "taiko fill 10 x 16th",
+   "time_s": 48.141667,
+   "frame_exact": 2888.5,
+   "frame": 2889
+  },
+  {
+   "bar": 28,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 48.252083,
+   "frame_exact": 2895.125,
+   "frame": 2895
+  },
+  {
+   "bar": 28,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 48.3625,
+   "frame_exact": 2901.75,
+   "frame": 2902
+  },
+  {
+   "bar": 28,
+   "beat": 3.0,
+   "kind": "build",
+   "label": "clapper + shime roll (32nds)",
+   "time_s": 48.583333,
+   "frame_exact": 2915.0,
+   "frame": 2915
+  },
+  {
+   "bar": 28,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 48.583333,
+   "frame_exact": 2915.0,
+   "frame": 2915
+  },
+  {
+   "bar": 28,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 48.69375,
+   "frame_exact": 2921.625,
+   "frame": 2922
+  },
+  {
+   "bar": 28,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 48.804167,
+   "frame_exact": 2928.25,
+   "frame": 2928
+  },
+  {
+   "bar": 28,
+   "beat": 3.875,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 48.969792,
+   "frame_exact": 2938.1875,
+   "frame": 2938
+  },
+  {
+   "bar": 28,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 49.025,
+   "frame_exact": 2941.5,
+   "frame": 2942
+  },
+  {
+   "bar": 28,
+   "beat": 4.5,
+   "kind": "gap",
+   "label": "1/8 silence - only the shamisen pickup",
+   "time_s": 49.245833,
+   "frame_exact": 2954.75,
+   "frame": 2955
+  },
+  {
+   "bar": 28,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 49.35625,
+   "frame_exact": 2961.375,
+   "frame": 2961
+  },
+  {
+   "bar": 29,
+   "beat": 1.0,
+   "kind": "drop",
+   "label": "CLIMAX: full hook",
+   "time_s": 49.466667,
+   "frame_exact": 2968.0,
+   "frame": 2968
+  },
+  {
+   "bar": 29,
+   "beat": 1.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 49.466667,
+   "frame_exact": 2968.0,
+   "frame": 2968
+  },
+  {
+   "bar": 29,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 49.466667,
+   "frame_exact": 2968.0,
+   "frame": 2968
+  },
+  {
+   "bar": 29,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "climax downbeat",
+   "time_s": 49.466667,
+   "frame_exact": 2968.0,
+   "frame": 2968
+  },
+  {
+   "bar": 29,
+   "beat": 1.0,
+   "kind": "section",
+   "label": "CLIMAX_HOOK",
+   "time_s": 49.466667,
+   "frame_exact": 2968.0,
+   "frame": 2968
+  },
+  {
+   "bar": 29,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 49.6875,
+   "frame_exact": 2981.25,
+   "frame": 2981
+  },
+  {
+   "bar": 29,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 49.742708,
+   "frame_exact": 2984.5625,
+   "frame": 2985
+  },
+  {
+   "bar": 29,
+   "beat": 1.75,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 49.797917,
+   "frame_exact": 2987.875,
+   "frame": 2988
+  },
+  {
+   "bar": 29,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 49.797917,
+   "frame_exact": 2987.875,
+   "frame": 2988
+  },
+  {
+   "bar": 29,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 50.01875,
+   "frame_exact": 3001.125,
+   "frame": 3001
+  },
+  {
+   "bar": 29,
+   "beat": 2.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 50.129167,
+   "frame_exact": 3007.75,
+   "frame": 3008
+  },
+  {
+   "bar": 29,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 50.129167,
+   "frame_exact": 3007.75,
+   "frame": 3008
+  },
+  {
+   "bar": 29,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 50.35,
+   "frame_exact": 3021.0,
+   "frame": 3021
+  },
+  {
+   "bar": 29,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 50.460417,
+   "frame_exact": 3027.625,
+   "frame": 3028
+  },
+  {
+   "bar": 29,
+   "beat": 3.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 50.570833,
+   "frame_exact": 3034.25,
+   "frame": 3034
+  },
+  {
+   "bar": 29,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 50.570833,
+   "frame_exact": 3034.25,
+   "frame": 3034
+  },
+  {
+   "bar": 29,
+   "beat": 4.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 50.791667,
+   "frame_exact": 3047.5,
+   "frame": 3048
+  },
+  {
+   "bar": 29,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 50.791667,
+   "frame_exact": 3047.5,
+   "frame": 3048
+  },
+  {
+   "bar": 29,
+   "beat": 4.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 51.0125,
+   "frame_exact": 3060.75,
+   "frame": 3061
+  },
+  {
+   "bar": 29,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 51.0125,
+   "frame_exact": 3060.75,
+   "frame": 3061
+  },
+  {
+   "bar": 30,
+   "beat": 1.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 51.233333,
+   "frame_exact": 3074.0,
+   "frame": 3074
+  },
+  {
+   "bar": 30,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 51.233333,
+   "frame_exact": 3074.0,
+   "frame": 3074
+  },
+  {
+   "bar": 30,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "climax downbeat",
+   "time_s": 51.233333,
+   "frame_exact": 3074.0,
+   "frame": 3074
+  },
+  {
+   "bar": 30,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 51.454167,
+   "frame_exact": 3087.25,
+   "frame": 3087
+  },
+  {
+   "bar": 30,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 81",
+   "time_s": 51.509375,
+   "frame_exact": 3090.5625,
+   "frame": 3091
+  },
+  {
+   "bar": 30,
+   "beat": 1.75,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 51.564583,
+   "frame_exact": 3093.875,
+   "frame": 3094
+  },
+  {
+   "bar": 30,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 51.564583,
+   "frame_exact": 3093.875,
+   "frame": 3094
+  },
+  {
+   "bar": 30,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 51.785417,
+   "frame_exact": 3107.125,
+   "frame": 3107
+  },
+  {
+   "bar": 30,
+   "beat": 2.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 51.895833,
+   "frame_exact": 3113.75,
+   "frame": 3114
+  },
+  {
+   "bar": 30,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 51.895833,
+   "frame_exact": 3113.75,
+   "frame": 3114
+  },
+  {
+   "bar": 30,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 52.116667,
+   "frame_exact": 3127.0,
+   "frame": 3127
+  },
+  {
+   "bar": 30,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 52.227083,
+   "frame_exact": 3133.625,
+   "frame": 3134
+  },
+  {
+   "bar": 30,
+   "beat": 3.375,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 52.282292,
+   "frame_exact": 3136.9375,
+   "frame": 3137
+  },
+  {
+   "bar": 30,
+   "beat": 3.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 52.3375,
+   "frame_exact": 3140.25,
+   "frame": 3140
+  },
+  {
+   "bar": 30,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 52.3375,
+   "frame_exact": 3140.25,
+   "frame": 3140
+  },
+  {
+   "bar": 30,
+   "beat": 4.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 52.66875,
+   "frame_exact": 3160.125,
+   "frame": 3160
+  },
+  {
+   "bar": 30,
+   "beat": 4.5,
+   "kind": "accent",
+   "label": "odaiko double",
+   "time_s": 52.779167,
+   "frame_exact": 3166.75,
+   "frame": 3167
+  },
+  {
+   "bar": 30,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 52.779167,
+   "frame_exact": 3166.75,
+   "frame": 3167
+  },
+  {
+   "bar": 30,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 52.889583,
+   "frame_exact": 3173.375,
+   "frame": 3173
+  },
+  {
+   "bar": 31,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "hook call repeats (all layers)",
+   "time_s": 53.0,
+   "frame_exact": 3180.0,
+   "frame": 3180
+  },
+  {
+   "bar": 31,
+   "beat": 1.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 53.0,
+   "frame_exact": 3180.0,
+   "frame": 3180
+  },
+  {
+   "bar": 31,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 53.0,
+   "frame_exact": 3180.0,
+   "frame": 3180
+  },
+  {
+   "bar": 31,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "climax downbeat",
+   "time_s": 53.0,
+   "frame_exact": 3180.0,
+   "frame": 3180
+  },
+  {
+   "bar": 31,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 53.220833,
+   "frame_exact": 3193.25,
+   "frame": 3193
+  },
+  {
+   "bar": 31,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 53.276042,
+   "frame_exact": 3196.5625,
+   "frame": 3197
+  },
+  {
+   "bar": 31,
+   "beat": 1.75,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 53.33125,
+   "frame_exact": 3199.875,
+   "frame": 3200
+  },
+  {
+   "bar": 31,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 53.33125,
+   "frame_exact": 3199.875,
+   "frame": 3200
+  },
+  {
+   "bar": 31,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 53.552083,
+   "frame_exact": 3213.125,
+   "frame": 3213
+  },
+  {
+   "bar": 31,
+   "beat": 2.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 53.6625,
+   "frame_exact": 3219.75,
+   "frame": 3220
+  },
+  {
+   "bar": 31,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 53.6625,
+   "frame_exact": 3219.75,
+   "frame": 3220
+  },
+  {
+   "bar": 31,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 53.883333,
+   "frame_exact": 3233.0,
+   "frame": 3233
+  },
+  {
+   "bar": 31,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 53.99375,
+   "frame_exact": 3239.625,
+   "frame": 3240
+  },
+  {
+   "bar": 31,
+   "beat": 3.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 54.104167,
+   "frame_exact": 3246.25,
+   "frame": 3246
+  },
+  {
+   "bar": 31,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 54.104167,
+   "frame_exact": 3246.25,
+   "frame": 3246
+  },
+  {
+   "bar": 31,
+   "beat": 4.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 54.325,
+   "frame_exact": 3259.5,
+   "frame": 3260
+  },
+  {
+   "bar": 31,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 54.325,
+   "frame_exact": 3259.5,
+   "frame": 3260
+  },
+  {
+   "bar": 31,
+   "beat": 4.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 54.545833,
+   "frame_exact": 3272.75,
+   "frame": 3273
+  },
+  {
+   "bar": 31,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 54.545833,
+   "frame_exact": 3272.75,
+   "frame": 3273
+  },
+  {
+   "bar": 32,
+   "beat": 1.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 54.766667,
+   "frame_exact": 3286.0,
+   "frame": 3286
+  },
+  {
+   "bar": 32,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 54.766667,
+   "frame_exact": 3286.0,
+   "frame": 3286
+  },
+  {
+   "bar": 32,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "climax downbeat",
+   "time_s": 54.766667,
+   "frame_exact": 3286.0,
+   "frame": 3286
+  },
+  {
+   "bar": 32,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 54.9875,
+   "frame_exact": 3299.25,
+   "frame": 3299
+  },
+  {
+   "bar": 32,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 81",
+   "time_s": 55.042708,
+   "frame_exact": 3302.5625,
+   "frame": 3303
+  },
+  {
+   "bar": 32,
+   "beat": 1.75,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 55.097917,
+   "frame_exact": 3305.875,
+   "frame": 3306
+  },
+  {
+   "bar": 32,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 55.097917,
+   "frame_exact": 3305.875,
+   "frame": 3306
+  },
+  {
+   "bar": 32,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 55.31875,
+   "frame_exact": 3319.125,
+   "frame": 3319
+  },
+  {
+   "bar": 32,
+   "beat": 2.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 55.429167,
+   "frame_exact": 3325.75,
+   "frame": 3326
+  },
+  {
+   "bar": 32,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 55.429167,
+   "frame_exact": 3325.75,
+   "frame": 3326
+  },
+  {
+   "bar": 32,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 55.65,
+   "frame_exact": 3339.0,
+   "frame": 3339
+  },
+  {
+   "bar": 32,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 55.760417,
+   "frame_exact": 3345.625,
+   "frame": 3346
+  },
+  {
+   "bar": 32,
+   "beat": 3.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 55.870833,
+   "frame_exact": 3352.25,
+   "frame": 3352
+  },
+  {
+   "bar": 32,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 55.870833,
+   "frame_exact": 3352.25,
+   "frame": 3352
+  },
+  {
+   "bar": 32,
+   "beat": 3.875,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 56.036458,
+   "frame_exact": 3362.1875,
+   "frame": 3362
+  },
+  {
+   "bar": 32,
+   "beat": 4.0,
+   "kind": "fill",
+   "label": "taiko fill 4 x 16th",
+   "time_s": 56.091667,
+   "frame_exact": 3365.5,
+   "frame": 3366
+  },
+  {
+   "bar": 32,
+   "beat": 4.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 56.091667,
+   "frame_exact": 3365.5,
+   "frame": 3366
+  },
+  {
+   "bar": 32,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 56.091667,
+   "frame_exact": 3365.5,
+   "frame": 3366
+  },
+  {
+   "bar": 32,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 56.422917,
+   "frame_exact": 3385.375,
+   "frame": 3385
+  },
+  {
+   "bar": 33,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "final statement, descant up an octave",
+   "time_s": 56.533333,
+   "frame_exact": 3392.0,
+   "frame": 3392
+  },
+  {
+   "bar": 33,
+   "beat": 1.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 56.533333,
+   "frame_exact": 3392.0,
+   "frame": 3392
+  },
+  {
+   "bar": 33,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 56.533333,
+   "frame_exact": 3392.0,
+   "frame": 3392
+  },
+  {
+   "bar": 33,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "climax downbeat",
+   "time_s": 56.533333,
+   "frame_exact": 3392.0,
+   "frame": 3392
+  },
+  {
+   "bar": 33,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 56.754167,
+   "frame_exact": 3405.25,
+   "frame": 3405
+  },
+  {
+   "bar": 33,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 56.809375,
+   "frame_exact": 3408.5625,
+   "frame": 3409
+  },
+  {
+   "bar": 33,
+   "beat": 1.75,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 56.864583,
+   "frame_exact": 3411.875,
+   "frame": 3412
+  },
+  {
+   "bar": 33,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 56.864583,
+   "frame_exact": 3411.875,
+   "frame": 3412
+  },
+  {
+   "bar": 33,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 57.085417,
+   "frame_exact": 3425.125,
+   "frame": 3425
+  },
+  {
+   "bar": 33,
+   "beat": 2.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 57.195833,
+   "frame_exact": 3431.75,
+   "frame": 3432
+  },
+  {
+   "bar": 33,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 57.195833,
+   "frame_exact": 3431.75,
+   "frame": 3432
+  },
+  {
+   "bar": 33,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 57.416667,
+   "frame_exact": 3445.0,
+   "frame": 3445
+  },
+  {
+   "bar": 33,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 57.527083,
+   "frame_exact": 3451.625,
+   "frame": 3452
+  },
+  {
+   "bar": 33,
+   "beat": 3.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 57.6375,
+   "frame_exact": 3458.25,
+   "frame": 3458
+  },
+  {
+   "bar": 33,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 57.6375,
+   "frame_exact": 3458.25,
+   "frame": 3458
+  },
+  {
+   "bar": 33,
+   "beat": 4.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 57.858333,
+   "frame_exact": 3471.5,
+   "frame": 3472
+  },
+  {
+   "bar": 33,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 67",
+   "time_s": 57.858333,
+   "frame_exact": 3471.5,
+   "frame": 3472
+  },
+  {
+   "bar": 33,
+   "beat": 4.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 58.079167,
+   "frame_exact": 3484.75,
+   "frame": 3485
+  },
+  {
+   "bar": 33,
+   "beat": 4.5,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 58.079167,
+   "frame_exact": 3484.75,
+   "frame": 3485
+  },
+  {
+   "bar": 34,
+   "beat": 1.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 58.3,
+   "frame_exact": 3498.0,
+   "frame": 3498
+  },
+  {
+   "bar": 34,
+   "beat": 1.0,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 58.3,
+   "frame_exact": 3498.0,
+   "frame": 3498
+  },
+  {
+   "bar": 34,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "climax downbeat",
+   "time_s": 58.3,
+   "frame_exact": 3498.0,
+   "frame": 3498
+  },
+  {
+   "bar": 34,
+   "beat": 1.5,
+   "kind": "hook",
+   "label": "sham 74",
+   "time_s": 58.520833,
+   "frame_exact": 3511.25,
+   "frame": 3511
+  },
+  {
+   "bar": 34,
+   "beat": 1.625,
+   "kind": "hook",
+   "label": "sham 81",
+   "time_s": 58.576042,
+   "frame_exact": 3514.5625,
+   "frame": 3515
+  },
+  {
+   "bar": 34,
+   "beat": 1.75,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 58.63125,
+   "frame_exact": 3517.875,
+   "frame": 3518
+  },
+  {
+   "bar": 34,
+   "beat": 1.75,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 58.63125,
+   "frame_exact": 3517.875,
+   "frame": 3518
+  },
+  {
+   "bar": 34,
+   "beat": 2.25,
+   "kind": "hook",
+   "label": "sham 79",
+   "time_s": 58.852083,
+   "frame_exact": 3531.125,
+   "frame": 3531
+  },
+  {
+   "bar": 34,
+   "beat": 2.5,
+   "kind": "accent",
+   "label": "open hat lift before final cadence",
+   "time_s": 58.9625,
+   "frame_exact": 3537.75,
+   "frame": 3538
+  },
+  {
+   "bar": 34,
+   "beat": 2.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 58.9625,
+   "frame_exact": 3537.75,
+   "frame": 3538
+  },
+  {
+   "bar": 34,
+   "beat": 2.5,
+   "kind": "hook",
+   "label": "sham 75",
+   "time_s": 58.9625,
+   "frame_exact": 3537.75,
+   "frame": 3538
+  },
+  {
+   "bar": 34,
+   "beat": 3.0,
+   "kind": "accent",
+   "label": "final cadence Eb -> D",
+   "time_s": 59.183333,
+   "frame_exact": 3551.0,
+   "frame": 3551
+  },
+  {
+   "bar": 34,
+   "beat": 3.0,
+   "kind": "hook",
+   "label": "sham 70",
+   "time_s": 59.183333,
+   "frame_exact": 3551.0,
+   "frame": 3551
+  },
+  {
+   "bar": 34,
+   "beat": 3.25,
+   "kind": "hook",
+   "label": "sham 69",
+   "time_s": 59.29375,
+   "frame_exact": 3557.625,
+   "frame": 3558
+  },
+  {
+   "bar": 34,
+   "beat": 3.5,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 59.404167,
+   "frame_exact": 3564.25,
+   "frame": 3564
+  },
+  {
+   "bar": 34,
+   "beat": 3.5,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 59.404167,
+   "frame_exact": 3564.25,
+   "frame": 3564
+  },
+  {
+   "bar": 34,
+   "beat": 3.875,
+   "kind": "hook",
+   "label": "sham 63",
+   "time_s": 59.569792,
+   "frame_exact": 3574.1875,
+   "frame": 3574
+  },
+  {
+   "bar": 34,
+   "beat": 4.0,
+   "kind": "hit",
+   "label": "taiko on hook accent",
+   "time_s": 59.625,
+   "frame_exact": 3577.5,
+   "frame": 3578
+  },
+  {
+   "bar": 34,
+   "beat": 4.0,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 59.625,
+   "frame_exact": 3577.5,
+   "frame": 3578
+  },
+  {
+   "bar": 34,
+   "beat": 4.75,
+   "kind": "hook",
+   "label": "sham 62",
+   "time_s": 59.95625,
+   "frame_exact": 3597.375,
+   "frame": 3597
+  },
+  {
+   "bar": 35,
+   "beat": 1.0,
+   "kind": "change",
+   "label": "drums stop - hook cell rings out",
+   "time_s": 60.066667,
+   "frame_exact": 3604.0,
+   "frame": 3604
+  },
+  {
+   "bar": 35,
+   "beat": 1.0,
+   "kind": "odaiko",
+   "label": "final impact",
+   "time_s": 60.066667,
+   "frame_exact": 3604.0,
+   "frame": 3604
+  },
+  {
+   "bar": 35,
+   "beat": 1.0,
+   "kind": "section",
+   "label": "RESOLUTION",
+   "time_s": 60.066667,
+   "frame_exact": 3604.0,
+   "frame": 3604
+  },
+  {
+   "bar": 35,
+   "beat": 3.0,
+   "kind": "accent",
+   "label": "koto echo with Eb bend",
+   "time_s": 60.95,
+   "frame_exact": 3657.0,
+   "frame": 3657
+  },
+  {
+   "bar": 36,
+   "beat": 2.5,
+   "kind": "cat",
+   "label": "last distant mew",
+   "time_s": 62.495833,
+   "frame_exact": 3749.75,
+   "frame": 3750
+  },
+  {
+   "bar": 36,
+   "beat": 4.0,
+   "kind": "end",
+   "label": "final koto harmonic + soft odaiko",
+   "time_s": 63.158333,
+   "frame_exact": 3789.5,
+   "frame": 3790
+  }
+ ]
+}

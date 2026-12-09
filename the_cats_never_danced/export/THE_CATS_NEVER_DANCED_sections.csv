@@ -1,0 +1,8 @@
+section,bars,start_s,end_s,start_frame_60fps,end_frame_60fps,description
+HOOK_INTRO,1-2,0.0,3.533333,0,212,"Shamisen states the hook immediately; odaiko impact, shime roll, koto sweep into the drop"
+ENTRANCE,3-6,3.533333,10.6,212,636,"Drop: kick, sub bass, hyoshigi backbeat, taiko groove locked to the hook's 3-3-2 accents"
+DEVELOPMENT,7-14,10.6,24.733333,636,1484,"Hook with rhythmic variations (ornamented, then open-string pedal); koto counter-line with bends"
+DARK_VARIATION,15-20,24.733333,35.333333,1484,2120,"Shift to G miyako-bushi: low tsugaru riff, shakuhachi lament, half-time taiko over a straight kick"
+INTENSIFY,21-28,35.333333,49.466667,2120,2968,"Tremolo hook, koto 16th cross-rhythms, dense taiko; wooden-clapper build and 1/8 gap"
+CLIMAX_HOOK,29-34,49.466667,60.066667,2968,3604,"Strongest hook: shamisen in octaves, koto harmony, shakuhachi descant, taiko on every hook accent"
+RESOLUTION,35-36,60.066667,63.6,3604,3816,"Final odaiko, hook cell echoed by koto, shakuhachi falls away, distant mew"
