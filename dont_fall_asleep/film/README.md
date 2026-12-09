@@ -3,7 +3,7 @@
 An animated vertical short (1080×1920, 60 fps, 64.63 s, 3878 frames) about the 2013 sleeping sickness in Kalachi, Kazakhstan.
 It is cut to the approved **DON'T FALL ASLEEP V2** soundtrack (140 BPM). The music is used exactly as approved.
 
-Deliverable: `THE_SLEEPING_VILLAGE_FINAL_1080P60.mp4`. It is not committed, because it is too large for the repo; re-render it with the steps below.
+Deliverables: **V2** `THE_SLEEPING_VILLAGE_V2_FINAL_1080P60.mp4` (current) and V1 `THE_SLEEPING_VILLAGE_FINAL_1080P60.mp4` (kept unchanged). Both are committed; each is about 81 MB.
 
 ## Structure
 
@@ -47,3 +47,25 @@ bash tools/qc.sh THE_SLEEPING_VILLAGE_FINAL_1080P60.mp4
 ```
 
 Rendering is deterministic: there is no `Math.random`, and every value comes from time `t`. `node tools/stills.js film.html OUT t1 t2 …` renders single frames for review.
+
+## V2 (2026-12-09)
+
+Same story, captions, soundtrack and look as V1. The weakest shots were reworked:
+
+- **Narrator**: the stem is +5.0 LU louder and the music ducks 4 dB (V1: 2 dB) under the spoken hook, then returns over 0.25 s. Clarity EQ and gentle compression are applied. The music is bit-identical to the approved track from 2.91 s, and the whole mix stays at −12.9 LUFS. All measurements are in `NARRATION_GAIN_REPORT.md` (`tools/narration_compare.py`).
+- **Opening fall (C)**: Bolat folds forward from the hip, with a hypnic jerk. The head lands first, then the shoulders bounce and settle; the camera turns to his back.
+- **Characters**: continuous tapered sleeves with folds and creases (`svArmIK`) and a draped printed kerchief (`svKerchief`).
+- **Hospital (J–N)**: deeper wards with a bedside cabinet (thermos, apples, baursak), IV poles, a screen, a sink, a hand-washing poster, a first-aid cabinet, ghost walkers in the time-lapse, and a lamp that clicks on with the accent.
+- **Hallucinations**: the carpet diamonds morph into eyes. They glance together on the dombra accents, blink together, and the pupils narrow to ram-horn slits before a rush zoom into one eye. In the corridor, the walls twist, the lamps die one per accent, doors slam, and the shadow figure steps one doorway nearer on each accent.
+- **Mine**: a new aerial shot (T1) of the terraced pit with toxic water, the headframe and its long shadow, wheeling crows, dust devils on the claps and atmospheric haze. The ground shot (T2) has fence shadows and a tumbleweed on the accents. W follows the rails toward Kalachi.
+- **Ending**: the repeated street shots are replaced.
+  - **Z3**: Apa's last look back into the emptied house, her palm on the door-frame and a tear on 55.179. She turns away on the cut at 55.714; the door bangs shut on the clap at 56.143, and a padlock snaps on 56.357.
+  - **AA**: the view back through the departing Lada's rear window. Kalachi, dark against the sunset, shrinks; the car jolts on the accents; the dog gives up on 59.143; Apa lays her palm on the glass on 59.571.
+
+```
+python3 tools/mix_film.py --music "../v2/DON'T_FALL_ASLEEP_V2.wav" --voice assets/narration/narration.wav --start 0.18 \
+  --duck 4 --release 0.25 --voice-lufs -17.88 --voice-peak -3.5 --clarity \
+  --save-voice assets/narration/narration_V2_processed.wav --out FILM_MIX_V2.wav
+```
+
+Mux it as described under Render, with `FILM_MIX_V2.wav` and the output `THE_SLEEPING_VILLAGE_V2_FINAL_1080P60.mp4`. QC results: 1080×1920, r_frame_rate 60/1, 3878 frames, 64.63 s, 81.4 MB, −12.9 LUFS and −1.2 dBFS peak after AAC, no black frames. A 6 s sample has 360 distinct frames, so there are no duplicates.
