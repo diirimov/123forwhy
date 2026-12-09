@@ -59,17 +59,27 @@ function svHouse(ctx, x, y, w, h, o = {}) {
     // the wall (whitewashed brick or plaster, with a dark base course)
     ctx.fillStyle = lg(ctx, x, 0, x + w, 0, [[0, ttD(wall, 0.12)], [0.6, wall], [1, ttD(wall, 0.18)]]); ctx.fillRect(x, y - h, w, h);
     svStains(ctx, x, y - h, w, h, 6, '#7a6a52', o.seed || 1); svDrips(ctx, x, y - h + 6, w, h * 0.4, 10, '#6a5e4e', (o.seed || 1) + 3);
+    if (o.style === 'silicate') {   // grey-white silicate brick, unplastered, with darker mortar courses
+        ctx.fillStyle = '#c8c4b8'; ctx.fillRect(x, y - h, w, h); ctx.strokeStyle = 'rgba(90,86,78,0.35)'; ctx.lineWidth = 1.2; const bh = Math.max(4, h * 0.035);
+        for (let yy = y - h, j = 0; yy < y; yy += bh, j++) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); for (let xx = x + (j % 2) * bh; xx < x + w; xx += bh * 2.1) { ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, yy + bh); ctx.stroke(); } }
+        svStains(ctx, x, y - h, w, h, 5, '#6a6458', (o.seed || 1) + 11); }
+    if (o.style === 'board') {   // painted horizontal clapboard, the paint peeling to grey wood
+        ctx.fillStyle = o.boardCol || '#5a7a8a'; ctx.fillRect(x, y - h, w, h); const bh = Math.max(4, h * 0.06);
+        for (let yy = y - h, j = 0; yy < y; yy += bh, j++) { ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(x, yy + bh - 2, w, 2); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(x, yy, w, 2);
+            if (r() < 0.5) { ctx.fillStyle = 'rgba(150,140,124,0.7)'; ctx.fillRect(x + r() * w * 0.8, yy + 1, 20 + r() * w * 0.2, bh - 3); } } }
     if (o.brick) { ctx.strokeStyle = 'rgba(120,100,80,0.18)'; ctx.lineWidth = 1.5; for (let yy = y - h + 10; yy < y; yy += 14) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); } }
     // plaster fallen off in patches, showing brick
-    for (let k = 0; k < 3; k++) { const px = x + r() * w * 0.8, py = y - h * (0.2 + r() * 0.6), pw = 30 + r() * 60, ph = 16 + r() * 30; ctx.fillStyle = '#8a5a44'; ctx.beginPath(); ctx.ellipse(px, py, pw, ph, r(), 0, TAU); ctx.fill();
+    for (let k = 0; k < 3; k++) { const px = x + r() * w * 0.8, py = y - h * (0.2 + r() * 0.6), pw = (14 + r() * 30) * w / 1000, ph = (10 + r() * 16) * w / 1000; ctx.fillStyle = 'rgba(138,96,74,0.6)'; ctx.beginPath(); ctx.ellipse(px, py, pw, ph, r(), 0, TAU); ctx.fill();
         ctx.strokeStyle = 'rgba(60,30,20,0.5)'; ctx.lineWidth = 1; for (let j = 0; j < 4; j++) { ctx.beginPath(); ctx.moveTo(px - pw * 0.8, py - ph * 0.6 + j * ph * 0.4); ctx.lineTo(px + pw * 0.8, py - ph * 0.6 + j * ph * 0.4); ctx.stroke(); } }
     ctx.fillStyle = o.base || '#5a5450'; ctx.fillRect(x - 4, y - h * 0.13, w + 8, h * 0.13);
     // the roof: corrugated slate in two planes (the near eave overhangs), a brick chimney
     const ov = w * 0.06;
-    ctx.fillStyle = lg(ctx, 0, y - h - rh, 0, y - h, [[0, ttLt(roof, 0.15)], [1, ttD(roof, 0.25)]]); ctx.beginPath(); ctx.moveTo(x - ov, y - h + 6); ctx.lineTo(x + w * 0.18, y - h - rh); ctx.lineTo(x + w * 0.82, y - h - rh); ctx.lineTo(x + w + ov, y - h + 6); ctx.closePath(); ctx.fill();
+    const roofC = o.roofType === 'iron' ? '#8a4a32' : o.roofType === 'tin' ? '#4a6a58' : roof;
+    ctx.fillStyle = lg(ctx, 0, y - h - rh, 0, y - h, [[0, ttLt(roofC, 0.15)], [1, ttD(roofC, 0.25)]]); ctx.beginPath(); ctx.moveTo(x - ov, y - h + 6); ctx.lineTo(x + w * 0.18, y - h - rh); ctx.lineTo(x + w * 0.82, y - h - rh); ctx.lineTo(x + w + ov, y - h + 6); ctx.closePath(); ctx.fill();
     ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(40,40,40,0.28)'; ctx.lineWidth = 3; for (let k = -40; k < w + 80; k += 13) { ctx.beginPath(); ctx.moveTo(x + k, y - h + 6); ctx.lineTo(x + k * 0.64 + w * 0.18, y - h - rh); ctx.stroke(); }
     ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 2; for (let k = -34; k < w + 80; k += 13) { ctx.beginPath(); ctx.moveTo(x + k, y - h + 6); ctx.lineTo(x + k * 0.64 + w * 0.18, y - h - rh); ctx.stroke(); }
-    svStains(ctx, x, y - h - rh, w, rh, 5, '#3a4a2a', (o.seed || 1) + 7);   // lichen
+    svStains(ctx, x, y - h - rh, w, rh, 5, o.roofType === 'iron' ? '#5a2a18' : '#3a4a2a', (o.seed || 1) + 7);   // lichen / rust
+    if (o.roofType === 'iron' || o.roofType === 'tin') { ctx.fillStyle = 'rgba(160,80,40,0.35)'; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.ellipse(x + w * (0.1 + r() * 0.8), y - h - rh * r(), 10 + r() * 40, 4 + r() * 10, 0, 0, TAU); ctx.fill(); } }
     if (o.snow) { ctx.fillStyle = 'rgba(240,240,236,0.75)'; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.ellipse(x + w * (0.15 + r() * 0.7), y - h - rh * (0.2 + r() * 0.6), 20 + r() * 50, 6 + r() * 8, -0.1, 0, TAU); ctx.fill(); } }
     ctx.restore();
     ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(x - ov, y - h + 2, w + ov * 2, 10);
@@ -92,6 +102,28 @@ function svHouse(ctx, x, y, w, h, o = {}) {
         if (o.shutters) for (const sd of [-1, 1]) { const sx = sd < 0 ? wx - ww * 0.5 - 14 : wx + ww + 14; ctx.fillStyle = trim; ctx.fillRect(sx, wy - 4, ww * 0.5, wh + 10); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 3; ctx.strokeRect(sx + 8, wy + 6, ww * 0.5 - 16, wh - 10); } }
     // side shading: the wall in the shade of the roof
     ctx.fillStyle = lg(ctx, 0, y - h, 0, y - h + 50, [[0, 'rgba(0,0,0,0.35)'], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(x, y - h, w, 50);
+    svHouseExtras(ctx, x, y, w, h, rh, o, r);
+}
+// what makes a Kalachi house of 2013 and not a generic cottage: the satellite dish on the wall (Otau TV), the TV
+// aerial on the chimney, the yellow gas meter box where the pipe enters, a house number, a glazed side porch
+// (veranda), a coal / dried-dung (kizyak) stack by the wall, a stovepipe with a cap.
+function svHouseExtras(ctx, x, y, w, h, rh, o, r) {
+    const u = w / 1000;
+    if (o.porch) { const px = o.porch > 0 ? x + w : x - w * 0.22, pw = w * 0.22, ph = h * 0.82; ctx.fillStyle = ttD(o.trim || '#4a7aa8', 0.15); ctx.fillRect(px, y - ph, pw, ph);
+        ctx.fillStyle = '#2a3038'; for (let k = 0; k < 3; k++) ctx.fillRect(px + pw * (0.08 + k * 0.3), y - ph * 0.9, pw * 0.24, ph * 0.38);
+        ctx.fillStyle = 'rgba(230,230,224,0.4)'; for (let k = 0; k < 3; k++) ctx.fillRect(px + pw * (0.08 + k * 0.3), y - ph * 0.9, pw * 0.1, ph * 0.38);
+        ctx.fillStyle = o.roofType === 'iron' ? '#7a4030' : '#7a7a74'; ctx.beginPath(); ctx.moveTo(px - 6 * u, y - ph); ctx.lineTo(px + pw + 10 * u, y - ph + 30 * u); ctx.lineTo(px + pw + 10 * u, y - ph + 44 * u); ctx.lineTo(px - 6 * u, y - ph + 14 * u); ctx.fill(); }
+    if (o.dish) { const dx = x + w * (o.dish > 0 ? 0.86 : 0.1), dy = y - h * 0.9, R = 58 * u;
+        ctx.strokeStyle = '#5a5a5a'; ctx.lineWidth = 5 * u; ctx.beginPath(); ctx.moveTo(dx, dy + R * 0.3); ctx.lineTo(dx + 20 * u, dy + R); ctx.stroke();
+        ctx.fillStyle = lg(ctx, dx - R, dy, dx + R, dy, [[0, '#d8d8d4'], [0.5, '#f4f4f0'], [1, '#a8a8a4']]); ctx.beginPath(); ctx.ellipse(dx, dy, R * 0.75, R, -0.3, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 2 * u; ctx.stroke();
+        ctx.strokeStyle = '#4a4a4a'; ctx.lineWidth = 3 * u; ctx.beginPath(); ctx.moveTo(dx - R * 0.3, dy - R * 0.2); ctx.lineTo(dx - R * 1.1, dy - R * 0.3); ctx.stroke(); ctx.fillStyle = '#2a2a2a'; ellipse(ctx, dx - R * 1.15, dy - R * 0.3, 8 * u, 6 * u); ctx.fill(); }
+    if (o.antenna !== false && r() < 0.6) { const ax = x + w * (0.4 + r() * 0.2), ay = y - h - rh * 0.9; ctx.strokeStyle = 'rgba(40,40,40,0.85)'; ctx.lineWidth = 3 * u; ctx.beginPath(); ctx.moveTo(ax, ay + rh * 0.5); ctx.lineTo(ax, ay - rh * 0.6);
+        for (let k = 0; k < 4; k++) { const yy = ay - rh * (0.55 - k * 0.12), l = (70 - k * 10) * u; ctx.moveTo(ax - l, yy); ctx.lineTo(ax + l, yy); } ctx.stroke(); }
+    if (o.meter !== false) { const mx = x + w * 0.04, my = y - h * 0.5; ctx.fillStyle = '#d8b028'; ctx.fillRect(mx, my, 60 * u, 80 * u); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(mx, my + 74 * u, 60 * u, 6 * u); ctx.fillStyle = '#c8202a'; ctx.fillRect(mx + 8 * u, my + 10 * u, 44 * u, 8 * u); }
+    if (o.number !== false) { const nx = x + w * 0.5 - 40 * u, ny = y - h * 0.97; ctx.fillStyle = '#2a4a8a'; ctx.fillRect(nx, ny, 80 * u, 44 * u); ctx.fillStyle = '#e8e8e4'; ctx.fillRect(nx + 6 * u, ny + 6 * u, 68 * u, 32 * u); ctx.fillStyle = '#2a4a8a'; ctx.fillRect(nx + 18 * u, ny + 14 * u, 14 * u, 16 * u); ctx.fillRect(nx + 42 * u, ny + 14 * u, 18 * u, 16 * u); }
+    if (o.fuel) { const fx = o.fuel > 0 ? x + w * 0.72 : x + w * 0.02, fw = w * 0.24, fh = h * 0.3;   // kizyak / coal stack under a sheet of slate
+        for (let j = 0; j < 6; j++) for (let k = 0; k < 8; k++) { ctx.fillStyle = mix('#5a4430', '#8a6a48', ((j * 7 + k * 3) % 5) / 5).length ? col(mix('#5a4430', '#8a6a48', ((j * 7 + k * 3) % 5) / 5)) : '#6a5038'; ctx.fillRect(fx + k * fw / 8 + (j % 2) * fw / 16, y - (j + 1) * fh / 6, fw / 8 - 2 * u, fh / 6 - 2 * u); }
+        ctx.fillStyle = '#7e7c76'; ctx.beginPath(); ctx.moveTo(fx - 14 * u, y - fh - 4 * u); ctx.lineTo(fx + fw + 20 * u, y - fh + 10 * u); ctx.lineTo(fx + fw + 20 * u, y - fh + 22 * u); ctx.lineTo(fx - 14 * u, y - fh + 8 * u); ctx.fill(); }
 }
 // picket fence (shtaketnik) with weathered paint; gaps, leaning sections; a gate
 function svFence(ctx, x0, x1, y, h, o = {}) {
@@ -153,6 +185,10 @@ function svKitchenStatic(x, w, h) {
     svStains(x, 0, 900, w, 600, 10, '#2a3a30', 35); svNoise(x, 0, 900, w, 600, 300, '#d8e8e0', 0.12, 36, 4);
     // the wall carpet (kilem): deep red field, a medallion lattice, a wide border; hung on two nails, sagging a little
     const cx0 = -20, cy0 = 120, cw = 560, ch = 820;
+    if (SV_NOCARPET) {   // the carpet is gone: a cleaner, paler rectangle of wallpaper and the two nails remain
+        x.fillStyle = 'rgba(255,248,230,0.28)'; x.fillRect(cx0, cy0, cw, ch); x.fillStyle = '#2a2420'; for (const nx of [cx0 + 30, cx0 + cw - 30]) { ellipse(x, nx, cy0 + 10, 5, 5); x.fill(); }
+        x.strokeStyle = 'rgba(90,70,50,0.25)'; x.lineWidth = 3; x.strokeRect(cx0, cy0, cw, ch);
+    } else {
     x.save(); x.translate(cx0, cy0);
     x.fillStyle = '#5a0e12'; x.fillRect(0, 0, cw, ch);
     x.fillStyle = '#8a1a1e'; x.fillRect(46, 46, cw - 92, ch - 92);
@@ -168,6 +204,7 @@ function svKitchenStatic(x, w, h) {
     x.fillStyle = lg(x, 0, 0, 0, ch, [[0, 'rgba(0,0,0,0.05)'], [0.5, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.3)']]); x.fillRect(0, 0, cw, ch);
     x.restore();
     x.fillStyle = 'rgba(0,0,0,0.3)'; x.fillRect(cx0 + cw, cy0 + 10, 14, ch);   // its shadow on the wall
+    }
     // calendar (2013, a page with the mountains near Almaty) and the wall clock
     x.fillStyle = '#efe9dc'; x.fillRect(562, 330, 120, 220); x.fillStyle = lg(x, 0, 340, 0, 430, [[0, '#7a9ac8'], [0.6, '#e8eef4'], [1, '#4a6a4a']]); x.fillRect(570, 340, 104, 90);
     x.fillStyle = '#2a4a3a'; x.beginPath(); x.moveTo(570, 430); x.lineTo(600, 380); x.lineTo(625, 405); x.lineTo(650, 370); x.lineTo(674, 430); x.closePath(); x.fill();
@@ -186,8 +223,9 @@ function svKitchenStatic(x, w, h) {
     x.fillStyle = '#5a4430'; x.fillRect(560, 640, 130, 14);
     for (const [jx, jh, jc] of [[572, 60, '#c8642a'], [608, 74, '#8a2a3a'], [646, 52, '#d8c060']]) { x.fillStyle = col(jc, 0.85); x.beginPath(); x.roundRect(jx, 640 - jh, 30, jh, 6); x.fill(); x.fillStyle = '#c8c4b8'; x.fillRect(jx - 2, 640 - jh - 8, 34, 10); x.fillStyle = 'rgba(255,255,255,0.35)'; x.fillRect(jx + 4, 640 - jh + 8, 5, jh - 16); }
 }
+let SV_NOCARPET = false;
 function svKitchen(ctx, t, cam, o = {}) {
-    const bg = svCache('kitchen', 1280, 1500, (x, w, h) => svKitchenStatic(x, w, h));
+    const bg = o.noCarpet ? svCache('kitchenE', 1280, 1500, (x, w, h) => { SV_NOCARPET = true; svKitchenStatic(x, w, h); SV_NOCARPET = false; }) : svCache('kitchen', 1280, 1500, (x, w, h) => svKitchenStatic(x, w, h));
     L(ctx, cam, 0.92, () => {
         ctx.drawImage(bg, -100, 0);
         // outside the window: the street, the steppe, a low white sky (wind moves the clouds and grass)
@@ -207,7 +245,7 @@ function svKitchen(ctx, t, cam, o = {}) {
           const r = rngFrom(8); for (let k = 0; k < 14; k++) { const a = -Math.PI * (0.1 + 0.8 * r()), l = 40 + r() * 50, sw = Math.sin(t * 1.1 + k) * 2; ctx.fillStyle = col(mix('#3a6a2a', '#6a9a4a', r())); ellipse(ctx, px + Math.cos(a) * l + sw, py - 70 + Math.sin(a) * l * 0.8, 22, 16, a); ctx.fill(); }
           for (const [fx_, fy_] of [[-24, -150], [20, -160], [0, -175]]) { for (let k = 0; k < 7; k++) { ctx.fillStyle = col(mix('#d82a2a', '#ff6a5a', r())); ellipse(ctx, px + fx_ + Math.cos(k) * 12, py + fy_ + Math.sin(k) * 10, 8, 8); ctx.fill(); } } }
         // tulle: translucent lace on the left half of the window, breathing in the draught
-        ctx.save(); const sw = Math.sin(t * 0.9) * 8 + fbm(t * 0.6, 3) * 10;
+        ctx.save(); const sw = Math.sin(t * 0.9) * 8 + fbm(t * 0.6, 3) * 10 + (o.gust || 0);
         ctx.beginPath(); ctx.moveTo(720, 236); ctx.lineTo(900 + sw * 0.3, 236); for (let k = 0; k <= 10; k++) ctx.lineTo(900 + sw * (k / 10) + Math.sin(k * 1.3 + t) * 4, 236 + k * 68); ctx.lineTo(720, 916); ctx.closePath();
         ctx.fillStyle = 'rgba(248,246,240,0.38)'; ctx.fill(); ctx.clip();
         ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2; for (let k = 0; k < 14; k++) { ctx.beginPath(); ctx.moveTo(724 + k * 14, 236); ctx.lineTo(724 + k * 14 + sw * k / 14, 916); ctx.stroke(); }

@@ -84,3 +84,18 @@ function svArmIK(ctx, sh, hd, s, bend, S, Lt, o = {}) {
     if (o.cuff !== false) { ctx.save(); ctx.translate(hx - Math.sin(rot) * -96 * s, hy + Math.cos(rot) * 96 * s); ctx.rotate(rot); ctx.fillStyle = ttD(sl, 0.15); ctx.beginPath(); ctx.roundRect(-38 * s, -12 * s, 76 * s, 24 * s, 8 * s); ctx.fill(); ctx.restore(); }
     return { el: [ex, ey], hd: [hx, hy], rot };
 }
+// ---------------------------------------------------------------- cinematic light: a volumetric shaft from a window
+// (quad a->b at the source, spreading to c->d), with dust motes drifting inside it; screen-blended
+function svShaft(ctx, t, q, c = '#f0f4ff', a = 0.22, motes = 40, seed = 3) {
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    const [A, B, C, D] = q, mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, nx = (C[0] + D[0]) / 2, ny = (C[1] + D[1]) / 2;
+    ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.lineTo(...C); ctx.lineTo(...D); ctx.closePath();
+    const fl = 1 + 0.08 * fbm(t * 0.7, seed);   // clouds passing over the sun
+    ctx.fillStyle = lg(ctx, mx, my, nx, ny, [[0, col(c, a * fl)], [0.6, col(c, a * 0.45 * fl)], [1, col(c, 0)]]); ctx.fill();
+    if (motes) { ctx.clip(); const xs = [A[0], B[0], C[0], D[0]], ys = [A[1], B[1], C[1], D[1]]; ttMotes(ctx, t, Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), motes, c, 0.5, seed); }
+    ctx.restore();
+}
+// a warm practical light (stove flame, lamp) lifting a face from below/side: additive radial
+function svPractical(ctx, x, y, r, c = '#ff9a40', a = 0.3) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, x, y, 2, r, [[0, col(c, a)], [1, col(c, 0)]]); ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore(); }
+// darken everything but a pool (low-key interiors): an inverse radial
+function svPool(ctx, x, y, r, a = 0.5, c = '8,10,16') { ctx.save(); ctx.fillStyle = rg(ctx, x, y, r * 0.35, r, [[0, `rgba(${c},0)`], [1, `rgba(${c},${a})`]]); ctx.fillRect(-200, -200, W + 400, H + 400); ctx.restore(); }

@@ -24,6 +24,7 @@ ap.add_argument('--attack', type=float, default=0.12); ap.add_argument('--releas
                help='Dead Queen used 0.08 s; CLAUDE.md allows up to 0.45 s')
 ap.add_argument('--voice-rms', type=float, default=-12.5); ap.add_argument('--gain', type=float, default=0.0,
                help='overall trim in dB (the only other allowed change); breaks bit-identity by design')
+ap.add_argument('--voice-peak', type=float, default=-6.0, help='voice peak ceiling, dBFS')
 ap.add_argument('--no-voice-chain', action='store_true', help='use the narration WAV exactly as rendered')
 A = ap.parse_args()
 
@@ -55,7 +56,8 @@ if not A.no_voice_chain:
     v = biquad_peq(v, 230, 1.5, 1.0); v = biquad_peq(v, 3200, 3.0, 0.9); v = biquad_peq(v, 7500, -2.0, 1.0)
     v = compress(v, -22, 3.0, 0.004, 0.08)
     v = v / np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2)) * db(A.voice_rms)
-    v = v * min(1.0, db(-6.0) / np.abs(v).max())
+    v = v * min(1.0, db(A.voice_peak) / np.abs(v).max())
+    print('voice rms (speech) dBFS', round(20 * np.log10(np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2))), 2), 'peak', round(20 * np.log10(np.abs(v).max()), 2))
 v = np.repeat(v[:, None], mus.shape[1], 1)
 
 T0 = A.start; VEND = T0 + len(v) / SR

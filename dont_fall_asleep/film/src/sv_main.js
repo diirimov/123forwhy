@@ -62,4 +62,14 @@ function svCaptions() {
     // the spoken line, subtitled (narration 0.10 - ~2.5 s)
     cap(0.18, 3.30, ['In 2013, a village', 'couldn\'t stay awake.'], ['awake'], { wordTimes: [[0.18, 0.30, 1.25, 1.33], [1.55, 1.72, 2.03]] });
     cap(3.65, 6.75, ['Kalachi, Kazakhstan.', '2013.'], ['Kalachi']);
+    cap(8.75, 11.95, ['People fell asleep', 'without warning.'], ['asleep']);
+    cap(13.95, 17.05, ['Some slept for days.'], ['days']);
+    cap(19.9, 23.1, ['They woke up confused.'], ['confused']);
+    cap(24.2, 27.25, ['Some experienced', 'hallucinations.'], ['hallucinations'], { hlCol: R });
+    cap(32.75, 35.85, ['Scientists searched', 'for answers.'], ['answers']);
+    cap(37.95, 41.0, ['An abandoned uranium mine', 'stood nearby.'], ['uranium'], { hlCol: R });
+    cap(46.45, 49.6, ['Toxic gases', 'were suspected.'], ['suspected']);
+    cap(49.85, 51.85, ['The cause is still debated.'], ['debated']);
+    cap(52.2, 55.6, ['Families began leaving.'], ['leaving']);
+    cap(60.15, 63.35, ['Would you', 'sleep here?'], ['sleep'], { hlCol: R });
 }

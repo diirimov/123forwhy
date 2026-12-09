@@ -12,7 +12,8 @@ function svStreetStatic(x, o) {
         for (let k = 9; k >= 0; k--) { const z = 1 + k * 0.8, sc = 1 / z, gy = hy + 900 * sc, hw = 1050 * sc, gx = sd > 0 ? vx + 820 * sc : vx - 820 * sc - hw;
             const walls = ['#d8d2c4', '#c8c0ae', '#e4dccc', '#b8b0a0', '#d0c8b8'], trims = ['#4a7aa8', '#3a6a8a', '#5a8a6a', '#7a5a3a', '#2a5a9a'];
             const empty = o.empty > 0.5 && r() < 0.6 ? 'boarded' : false;
-            svHouse(x, gx, gy - 60 * sc, hw, 520 * sc, { seed: 100 + k * 7 + (sd > 0 ? 3 : 0), wall: walls[Math.floor(r() * 5)], trim: trims[Math.floor(r() * 5)], roof: r() < 0.5 ? '#8e8c86' : '#7a6a5e', gable: r() < 0.6, snow: true, empty, lit: o.dusk > 0.5 && !empty && r() < 0.4 ? 1 : 0, windows: 2, rh: 300 * sc });
+            const sty = ['plaster', 'silicate', 'board', 'plaster', 'brick'][Math.floor(r() * 5)], rt = ['slate', 'iron', 'tin', 'slate'][Math.floor(r() * 4)];
+            svHouse(x, gx, gy - 60 * sc, hw, 520 * sc, { seed: 100 + k * 7 + (sd > 0 ? 3 : 0), style: sty, roofType: rt, boardCol: ['#5a7a8a', '#6a8a5a', '#8a6a4a'][k % 3], brick: sty === 'brick', dish: r() < 0.6 ? (r() < 0.5 ? 1 : -1) : 0, porch: r() < 0.4 ? -sd : 0, fuel: r() < 0.5 ? sd : 0, wall: walls[Math.floor(r() * 5)], trim: trims[Math.floor(r() * 5)], roof: r() < 0.5 ? '#8e8c86' : '#7a6a5e', gable: r() < 0.6, snow: true, empty, lit: o.dusk > 0.5 && !empty && r() < 0.4 ? 1 : 0, windows: 2, rh: 300 * sc });
             const fy = gy + 40 * sc; svFence(x, gx - 40 * sc, gx + hw + 40 * sc, fy, 230 * sc, { seed: 200 + k, col: ['#6a8a7a', '#8a6a4a', '#7a7a8a', '#a8a088'][k % 4], pw: 26 * sc + 1, gap: 13 * sc + 1, missing: o.empty > 0.5 ? 0.25 : 0.06 });
             svGasPipe(x, gx - 40 * sc, gx + hw + 40 * sc, fy + 10 * sc, { h: 270 * sc, r: Math.max(1.5, 11 * sc), step: 420 * sc, bends: k % 3 === 1 ? [gx + hw * 0.5] : [], bh: 260 * sc, bw: 90 * sc });
         } };
@@ -34,6 +35,9 @@ function svStreet(ctx, t, cam, o = {}) {
         let prev = null; for (let k = 6; k >= 0; k--) { const z = 1 + k * 1.1, sc = 1 / z, px = vx + 700 * sc, py = hy + 960 * sc; const ins = svPole(ctx, px, py, 1250 * sc, { s: sc * 1.6, lean: 0.02 * (k % 3 - 1), lamp: k % 2 === 0 ? (dusk > 0.5 && empty < 0.5 ? 1 : 0.0001) : 0 }); if (prev) svWires(ctx, t, prev, ins, 30 * sc, 'rgba(20,20,22,0.75)', Math.max(1, 2.6 * sc)); prev = ins; }
         if (o.smoke !== false && empty < 0.5) for (const [cx, cy, s] of [[vx - 420, hy + 40, 0.7], [vx + 260, hy + 70, 0.5], [vx - 160, hy + 10, 0.35]]) ttSmoke(ctx, t, cx, cy, '#b8b4ae', 0.25, 3, 7, 220 * s, s);
         svGrass(ctx, t, -400, 1500, hy + 600, 40, 60, 7, '#a8925e', 1.2);
+        // a parked Lada on the near left verge (gone when the village empties), a near fence corner on the right
+        if (empty < 0.5 && o.car !== false) svLada(ctx, vx - 640, hy + 860, 0.62, t, { col: '#c8c2b0', dir: 1 });
+        svFence(ctx, vx + 560, vx + 1200, hy + 980, 420, { seed: 57, col: '#7a6a5a', missing: 0.12, pw: 40, gap: 18 });
     });
     if (o.haze !== false) svWindHaze(ctx, t, hy + 40, 300, 0.2, dusk > 0.5 ? '#d8a080' : '#dcd8d0');
 }
@@ -41,7 +45,7 @@ function svStreet(ctx, t, cam, o = {}) {
 function svYard(ctx, t, cam, o = {}) {
     L(ctx, cam, 0.3, () => { svSky(ctx, t, -400, -300, 1900, 900, { top: '#7e8898', hor: '#dcd8d0', seed: o.seed || 17, n: 10 }); });
     L(ctx, cam, 0.85, () => {
-        svHouse(ctx, -260, 1300, 1500, 760, { seed: o.seed || 5, wall: o.wall || '#d8d2c4', trim: o.trim || '#3a6a9a', roof: '#8e8c86', gable: false, windows: 2, shutters: true, brick: o.brick, chimney: false, rh: 260 });
+        svHouse(ctx, -260, 1300, 1500, 760, { seed: o.seed || 5, wall: o.wall || '#d8d2c4', trim: o.trim || '#3a6a9a', roof: '#8e8c86', gable: false, windows: 2, shutters: true, dish: 1, fuel: -1, brick: o.brick, chimney: false, rh: 260 });
         ctx.fillStyle = '#5a5248'; ctx.fillRect(-300, 1300, 1700, 40);
     });
     L(ctx, cam, 1, () => {
@@ -208,4 +212,42 @@ function svMine(ctx, t, cam, o = {}) {
         svGrass(ctx, t, -400, 1500, fy + 300, 50, 110, 21, '#a8925e', 1.8); svGrass(ctx, t, -400, 1500, H + 200, 24, 260, 22, '#8a7a4e', 2);
     });
     svDust(ctx, t, 110, [0, 0, W, H], '#e0d8c8', 0.4, 31, 900); svWindHaze(ctx, t, hy - 100, 400, 0.25, '#c8c0b0');
+}
+// ---------------------------------------------------------------- the family car: a boxy VAZ-2107 ("semyorka"), side
+// view, nose toward +x (dir -1 flips). x,y = the ground under the middle; ~1000 long, ~380 tall at s=1.
+// o.trunk 0..1 opens the boot; o.roof = luggage on the roof rack; o.lights; o.dust
+function svLada(ctx, x, y, s, t, o = {}) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.dir || 1), s);
+    const c = o.col || '#c8c2b0', bounce = o.bounce || 0;
+    contactShadow(ctx, 0, 6, 1100, 0.6);
+    ctx.translate(0, -bounce);
+    // body: a long box with the cabin set back; chrome bumpers, the grille
+    ctx.fillStyle = lg(ctx, 0, -260, 0, -60, [[0, ttLt(c, 0.12)], [0.5, c], [1, ttD(c, 0.35)]]);
+    ctx.beginPath(); ctx.moveTo(-500, -90); ctx.lineTo(-505, -220); ctx.lineTo(-300, -236); ctx.lineTo(-250, -360); ctx.lineTo(200, -360); ctx.lineTo(290, -240); ctx.lineTo(500, -226); ctx.lineTo(508, -90); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 3; ctx.stroke();
+    // windows (dark glass, a little sky), the pillars
+    ctx.fillStyle = lg(ctx, 0, -350, 0, -240, [[0, '#6a7480'], [1, '#1a1e24']]); ctx.beginPath(); ctx.moveTo(-282, -240); ctx.lineTo(-240, -344); ctx.lineTo(-40, -344); ctx.lineTo(-40, -240); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-14, -240); ctx.lineTo(-14, -344); ctx.lineTo(186, -344); ctx.lineTo(268, -240); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(220,230,240,0.18)'; ctx.beginPath(); ctx.moveTo(-200, -344); ctx.lineTo(-150, -344); ctx.lineTo(-210, -240); ctx.lineTo(-260, -240); ctx.fill();
+    if (o.people) { ctx.fillStyle = 'rgba(20,16,14,0.8)'; for (const px of [80, -150]) { ellipse(ctx, px, -290, 40, 46); ctx.fill(); } }
+    // door seams, handles, the waist chrome strip, the wheel arches
+    ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 2.5; for (const dx of [-290, -27, 270]) { ctx.beginPath(); ctx.moveTo(dx, -236); ctx.lineTo(dx + 6, -100); ctx.stroke(); }
+    ctx.fillStyle = '#c8ccd0'; ctx.fillRect(-500, -206, 1006, 7); for (const dx of [-90, 200]) ctx.fillRect(dx, -190, 40, 8);
+    ctx.fillStyle = '#16141a'; for (const wx of [-330, 330]) { ctx.beginPath(); ctx.arc(wx, -90, 118, Math.PI, 0); ctx.fill(); }
+    // bumpers, lights
+    ctx.fillStyle = '#b8bcc0'; ctx.fillRect(-520, -132, 40, 30); ctx.fillRect(482, -132, 40, 30);
+    ctx.fillStyle = o.lights ? '#ffe8b0' : '#e8e4d0'; ctx.fillRect(492, -210, 16, 50); ctx.fillStyle = o.lights ? '#ff3020' : '#9a2a22'; ctx.fillRect(-508, -212, 16, 54);
+    if (o.lights) { ctx.fillStyle = rg(ctx, -520, -185, 2, 160, [[0, 'rgba(255,60,40,0.5)'], [1, 'rgba(255,60,40,0)']]); ctx.fillRect(-700, -360, 360, 360); }
+    // the boot lid, raised
+    if (o.trunk) { ctx.save(); ctx.translate(-300, -236); ctx.rotate(-1.6 * o.trunk); ctx.fillStyle = ttD(c, 0.1); ctx.fillRect(-205, -6, 205, 14); ctx.restore(); }
+    // wheels: steel rims, a hubcap
+    for (const wx of [-330, 330]) { const rot = (o.roll || 0) / 100; ctx.fillStyle = '#101012'; ellipse(ctx, wx, -82, 82, 82); ctx.fill(); ctx.fillStyle = '#8a8e92'; ellipse(ctx, wx, -82, 44, 44); ctx.fill();
+        ctx.strokeStyle = '#3a3e42'; ctx.lineWidth = 4; for (let k = 0; k < 4; k++) { const a = rot + k * Math.PI / 2; ctx.beginPath(); ctx.moveTo(wx, -82); ctx.lineTo(wx + Math.cos(a) * 40, -82 + Math.sin(a) * 40); ctx.stroke(); } }
+    // the roof rack with tied bags and a rolled carpet
+    if (o.roof) { ctx.strokeStyle = '#2a2a2a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-230, -372); ctx.lineTo(190, -372); ctx.stroke();
+        ctx.fillStyle = '#3a4a6a'; ctx.fillRect(-200, -470, 170, 98); ctx.fillStyle = '#7a2a22'; ctx.beginPath(); ctx.ellipse(70, -410, 150, 38, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = '#d8b060'; ctx.lineWidth = 3; for (const dx of [-30, 70, 170]) { ctx.beginPath(); ctx.moveTo(dx - 10, -446); ctx.lineTo(dx + 10, -372); ctx.stroke(); }
+        ctx.strokeStyle = '#c8b898'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-210, -470); ctx.lineTo(-240, -372); ctx.moveTo(-30, -470); ctx.lineTo(0, -372); ctx.stroke(); }
+    // dust on the lower panels
+    ctx.fillStyle = 'rgba(140,120,90,0.3)'; ctx.fillRect(-500, -150, 1008, 60);
+    ctx.restore();
 }

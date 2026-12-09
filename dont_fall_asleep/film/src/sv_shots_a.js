@@ -18,26 +18,45 @@ function bolatK(t) {
     k += 0.3 * smooth(span(t, 1.05, 1.5)) + 0.25 * smooth(span(t, 1.5, 2.2));
     return { k: clamp(k, 0, 1), jolt };
 }
+// the face through the hook: a real micro-sleep, not a cartoon yawn. The lids sink on the leap (0.321) and the head dips;
+// he blinks hard and lifts the brows to fight it; on 0.857 he jerks awake (eyes wide, a double blink, a glance away);
+// then he goes under for good: one lid leads the other, the eyes drift up and unfocus, the brows give up, the jaw
+// slackens, the head lolls to the side with its own weight and the shoulders sink.
+function bolatEx(t) {
+    const { k, jolt } = bolatK(t), under = smooth(span(t, 1.02, 1.5)), dip = svStep(t, 0.3214, 0.14, 0.15) * (1 - clamp((t - 0.8571) / 0.06));
+    const ex = svSleepEx(k, t, TT_EX.neutral, { jolt });
+    // blinks: a slow heavy one at 0.62, a double one after the jolt
+    const bl = (c, w) => Math.max(0, 1 - Math.abs(t - c) / w);
+    ex.blink = clamp(Math.max(bl(0.64, 0.09) * 0.9, bl(0.93, 0.035), bl(1.01, 0.035)));
+    ex.browUp = clamp((ex.browUp || 0) + 0.35 * dip + 0.55 * jolt - 0.4 * under); ex.browIn = clamp((ex.browIn || 0) + 0.2 * dip + 0.25 * jolt);
+    ex.wide = 0.45 * jolt; ex.browKick = 0.6 * svHit(t, 0.8571, 0.1);
+    ex.lookX = 0.1 + 0.35 * jolt * (t > 0.9 ? 1 : 0) - 0.08 * under; ex.lookY = (ex.lookY || 0) - 0.5 * under * (1 - smooth(span(t, 1.35, 1.5)));
+    const o = ex.open ?? 1; ex.openL = o * (1 - 0.2 * under); ex.openR = o * (1 + 0.08 * under);
+    ex.jaw = (ex.jaw || 0) + 0.12 * under + 0.03 * dip; ex.press = 0.15 * jolt; ex.asym = 0.25 * under; ex.pallor = 0.15 + 0.2 * under;
+    ex.breath = Math.sin(t * 2.4) * (1 - under) * 0.5; ex.hairLag = -0.6 * svHit(t, 0.8571, 0.12) + 0.4 * svHit(t, 0.3214, 0.15);
+    ex.yaw = 0.2 - 0.12 * jolt + 0.05 * under; ex.roll = 0.04 * dip - 0.05 * jolt + 0.2 * easeIn(under, 1.8); ex.pitch = (ex.pitch || 0) + 0.1 * dip;
+    ex.shoulders = -0.25 * jolt + 0.35 * under;
+    const nod = 34 * dip + 40 * smooth(k) - 30 * jolt + 70 * easeIn(under, 2) + 5 * Math.sin(t * 2.1);
+    return { ex, nod, under, slump: under - 0.4 * jolt, sway: 24 * easeIn(under, 2) };
+}
 // ---------------------------------------------------------------- A · 0 – 1.5: Bolat with his tea, the lids falling
 shot(0, 1.5, (ctx, lt, t, dur) => {
     const u = lt / dur, cam = { x: 30 - 26 * u, y: 30, z: 1.1 + 0.08 * easeInOut(u, 2), r: 0 };
     soft(ctx, 'kA', 2, c => svKitchen(c, t, cam, { clock0: 7.2 * 3600 }));
-    const { k, jolt } = bolatK(t);
-    const ex = svSleepEx(k, t, TT_EX.neutral, { jolt }); ex.yaw = 0.2; ex.lookX = 0.1; ex.browUp = clamp((ex.browUp || 0) + 0.5 * jolt); ex.wide = 0.35 * jolt;
-    const nod = 40 * smooth(k) - 26 * jolt + 6 * Math.sin(t * 2.1);
+    const { k, jolt } = bolatK(t), B = bolatEx(t), ex = B.ex, nod = B.nod;
     L(ctx, cam, 1, () => {
         // he sits behind the table; the tea comes down from his lips to the table edge, the hand slackening
         const hx = 470, hy = 720 + nod;
-        svHead(ctx, hx, hy, 1.0, BOLAT, Object.assign(ex, { roll: 0.06 * k - 0.04 * jolt, pitch: (ex.pitch || 0) }), LT_KIT, t);
+        svHead(ctx, hx + B.sway, hy, 1.0, BOLAT, ex, LT_KIT, t);
         svTable(ctx, t, -160, 1240, 1290, 1640);
         svTeapot(ctx, 140, 1420, 0.9, t); svSteam(ctx, t, -30, 1290, 0.8, 0.2, 4);
         svBaursak(ctx, 960, 1470, 0.9);
         // the piala: at his lips at t=0, lowered on the first beats, then sagging and tilting in his loosening grip
         const down = smooth(span(t, 0.05, 0.6)), sag = smooth(span(t, 1.05, 1.5)) - 0.6 * jolt;
         const px = lerp(560, 690, down) + 20 * sag, py = lerp(1010, 1300, down) + 40 * sag + nod * 0.4, tilt = -0.05 + 0.32 * sag + Math.sin(t * 9) * 0.02 * k;
-        const shN = [hx + 290, hy + 360], shF = [hx - 270, hy + 370];
-        svArmIK(ctx, shF, [300, 1450 + nod * 0.2], 1, 1, BOLAT.skin, LT_KIT, { curl: 0.5, spread: 0.1, sleeve: BOLAT.plaid[0], plaid: '#2a2a3a', side: -1, wrist: -0.3 });
-        svArmIK(ctx, shN, [px + 30, py + 30], 1, -1, BOLAT.skin, LT_KIT, { curl: lerp(0.62, 0.42, sag), spread: 0.05, sleeve: BOLAT.plaid[0], plaid: '#2a2a3a', wrist: 0.5 - 0.4 * down });
+        const shN = [hx + 290 + B.sway, hy + 360 + B.slump * 30], shF = [hx - 270 + B.sway, hy + 370 + B.slump * 34];
+        svArmIK(ctx, shF, [300 - 14 * B.under, 1450 + nod * 0.2 + 16 * B.under], 1, 1, BOLAT.skin, LT_KIT, { curl: lerp(0.5, 0.22, B.under) + 0.2 * jolt, spread: 0.1 + 0.12 * B.under, sleeve: BOLAT.plaid[0], plaid: '#2a2a3a', side: -1, wrist: -0.3 });
+        svArmIK(ctx, shN, [px + 30, py + 30], 1, -1, BOLAT.skin, LT_KIT, { curl: lerp(0.62, 0.3, sag) + 0.15 * jolt, spread: 0.05 + 0.1 * sag, sleeve: BOLAT.plaid[0], plaid: '#2a2a3a', wrist: 0.5 - 0.4 * down });
         svPiala(ctx, px, py, 1.15, tilt, 0.85);
         if (down < 0.3) svSteam(ctx, t, px, py - 90, 0.6, 0.25, 3);
     });
@@ -75,12 +94,12 @@ shot(1.65, 2.7321, (ctx, lt, t, dur) => {
     soft(ctx, 'kC', 7, c => { svKitchen(c, t, { x: 180, y: 420, z: 1.25, r: 0 }); });
     ctx.fillStyle = 'rgba(10,14,20,0.2)'; ctx.fillRect(0, 0, W, C_YH);
     const B = bolatFall(t), f = smooth(span(t, 2.2, 2.48));
-    const drawBolat = (c, headOnly) => { const ex = svSleepEx(clamp(0.85 + 0.15 * B.drop), t); ex.roll = B.roll; ex.yaw = 0.25 - 0.2 * B.drop; ex.jaw = 0.12 + 0.06 * B.drop; ex.open = 0.05 * (1 - B.drop);
+    const drawBolat = (c, headOnly) => { const ex = svSleepEx(clamp(0.85 + 0.15 * B.drop), t); ex.roll = B.roll; ex.yaw = 0.25 - 0.2 * B.drop; ex.jaw = 0.12 + 0.06 * B.drop + 0.1 * hHit; ex.open = 0.05 * (1 - B.drop); ex.pallor = 0.35; ex.asym = 0.25; ex.hairLag = 0.9 * hHit - 0.5 * B.drop * (1 - B.land); ex.shoulders = 0.4;
         if (!headOnly) { const lie = smooth(span(B.drop, 0.45, 1));
             c.save(); c.beginPath(); c.rect(0, 0, W, lerp(C_YH + 60, B.y + 200, lie)); c.clip(); svBust(c, B.x - 30 * B.drop * (1 - lie), B.y + 40 * B.drop * (1 - lie), B.s, BOLAT, Object.assign({}, ex, { roll: lerp(B.roll * 0.45, B.roll * 0.95, lie) }), LT_KIT, t); c.restore();
             if (lie > 0.2) { // the near arm sprawls across the oilcloth, hand open, palm down
                 const a = B.roll * 0.95, sx = B.x + Math.cos(a) * 0 - Math.sin(a) * 330 * B.s + 120 * B.s, sy = B.y + Math.sin(a) * 0 + Math.cos(a) * 330 * B.s + 60 * B.s;
-                svArmIK(c, [sx, sy], [lerp(sx, 900, lie), lerp(sy, 1160, lie)], 0.95, 1, BOLAT.skin, LT_KIT, { curl: 0.3, spread: 0.15, sleeve: BOLAT.plaid[0], plaid: '#2a2a3a', wrist: 0.4 }); } }
+                svArmIK(c, [sx, sy], [lerp(sx, 900, lie), lerp(sy, 1160, lie) + (B.land ? svFall(t, T_HEAD + 0.04, 0, 0, 0.2, [[0.09, 22], [0.15, 6]]) : 0)], 0.95, 1, BOLAT.skin, LT_KIT, { curl: 0.3, spread: 0.15, sleeve: BOLAT.plaid[0], plaid: '#2a2a3a', wrist: 0.4 }); } }
         else ttFace(c, B.x, B.y, B.s, BOLAT, ex, LT_KIT, t, { bust: false }); };
     // the table plane
     ctx.drawImage(cPlane(), 0, 0); ctx.fillStyle = lg(ctx, 0, C_YH, 0, H, [[0, 'rgba(20,14,10,0.35)'], [0.25, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.25)']]); ctx.fillRect(0, C_YH, W, H - C_YH);
@@ -195,7 +214,7 @@ shot(5.1429, T_E2, (ctx, lt, t, dur) => {
     const stop = smooth(span(t, T_E1 - 0.12, T_E1 + 0.08)), trav = 260 * Math.min(lt, 1.29) + 30 * clamp(lt - 1.29), cam = { x: -trav, y: 0, z: 1.0 + 0.05 * lt, r: 0 };
     L(ctx, cam, 0.12, () => svSky(ctx, t, -600, -300, 2600, 1300, { top: '#76808e', hor: '#d8d2c6', seed: 23, n: 12, wind: 30 }));
     L(ctx, cam, 0.3, () => { svSteppe(ctx, t, -900, 940, 3000, 600, { seed: 6 });
-        for (const [x, s] of [[-700, 2], [-120, 4], [520, 6], [1100, 3]]) { ctx.save(); ctx.translate(x, 1000); ctx.scale(0.32, 0.32); svHouse(ctx, 0, 0, 1300, 620, { seed: s, rh: 380, windows: 2, gable: s % 2 === 0, shutters: true }); ctx.restore(); }
+        for (const [x, s, sty, rt, d] of [[-700, 2, 'silicate', 'iron', 1], [-120, 4, 'plaster', 'slate', -1], [520, 6, 'board', 'tin', 1], [1100, 3, 'plaster', 'iron', 0]]) { ctx.save(); ctx.translate(x, 1000); ctx.scale(0.32, 0.32); svHouse(ctx, 0, 0, 1300, 620, { seed: s, rh: 380, windows: 2, gable: s % 2 === 0, shutters: s !== 6, style: sty, roofType: rt, dish: d, porch: s === 4 ? 1 : 0, fuel: s === 2 ? 1 : 0, trim: ['#4a7aa8', '#3a6a8a', '#5a8a6a', '#2a5a9a'][s % 4] }); ctx.restore(); }
         const A = svPole(ctx, -260, 1010, 520, { s: 0.5 }), B = svPole(ctx, 900, 1010, 520, { s: 0.5, lean: -0.02 }); svWires(ctx, t, A, B, 40, 'rgba(20,20,22,0.6)', 1.6); });
     L(ctx, cam, 0.62, () => { ctx.fillStyle = lg(ctx, 0, 1000, 0, 1400, [[0, '#8a7a5e'], [1, '#6a5a44']]); ctx.fillRect(-1200, 1000, 3600, 500);
         svGasPipe(ctx, -1200, 2400, 1150, { h: 210, r: 10, step: 380, bends: [380], bh: 200, bw: 70 }); });

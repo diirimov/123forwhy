@@ -92,6 +92,9 @@ function svHatFace(ctx, P, e, fx) {
         ctx.restore(); }
     if (P.hat === 'fur') { ctx.save(); ctx.translate(fx(-8), -170);
         ctx.fillStyle = rg(ctx, -30, -80, 10, 220, [[0, '#7a5e44'], [0.6, '#4a3626'], [1, '#22180e']]); ctx.beginPath(); ctx.moveTo(-180, 40); ctx.quadraticCurveTo(-200, -130, 0, -140); ctx.quadraticCurveTo(200, -130, 180, 40); ctx.quadraticCurveTo(0, 70, -180, 40); ctx.fill();
+        for (const sd of [-1, 1]) { ctx.fillStyle = rg(ctx, sd * 190, 60, 10, 160, [[0, '#6a5038'], [1, '#2a1e12']]); ctx.beginPath(); ctx.moveTo(sd * 150, 10); ctx.quadraticCurveTo(sd * 225, 40, sd * 212, 190); ctx.quadraticCurveTo(sd * 190, 240, sd * 150, 220); ctx.quadraticCurveTo(sd * 140, 120, sd * 150, 10); ctx.fill();
+            ctx.strokeStyle = 'rgba(170,140,110,0.4)'; ctx.lineWidth = 2; for (let k = 0; k < 26; k++) { const yy = 30 + k * 7; ctx.beginPath(); ctx.moveTo(sd * (205 - Math.abs(yy - 110) * 0.12), yy); ctx.lineTo(sd * (216 - Math.abs(yy - 110) * 0.12), yy + 6); ctx.stroke(); } }
+        ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.moveTo(-180, 34); ctx.quadraticCurveTo(0, 64, 180, 34); ctx.lineTo(180, 48); ctx.quadraticCurveTo(0, 80, -180, 48); ctx.fill();
         const r = rngFrom(9); ctx.strokeStyle = 'rgba(170,140,110,0.45)'; ctx.lineWidth = 2.5; for (let k = 0; k < 220; k++) { const x = -180 + r() * 360, y = -130 + r() * 170, a = -1.6 + (x / 180) * 0.8; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 12, y + Math.sin(a) * 12); ctx.stroke(); }
         ctx.restore(); }
     if (P.hat === 'cap') { ctx.save(); ctx.translate(fx(-6), -170);
@@ -114,26 +117,26 @@ function svKerchief(ctx, P, e, Lt, t, fx) {
     const [c1, c2] = P.scarf, lx = Lt.x ?? 0.5, key = Lt.key || '#ffe0b0';
     // a little hair at the parting under the folded front edge
     ctx.fillStyle = P.hairCol || '#2a1a12'; ctx.beginPath(); ctx.moveTo(-120 + fx(4), -150); ctx.quadraticCurveTo(fx(8), -190, 120 + fx(4), -150); ctx.quadraticCurveTo(fx(8), -170, -120 + fx(4), -150); ctx.fill();
-    const pts = [[-172 + fx(-14), 60], [-180 + fx(-14), -80], [-140 + fx(-10), -226], [fx(-8), -284], [140 + fx(-10), -226], [178 + fx(-14), -80], [170 + fx(-14), 60], [158 + fx(-12), 96], [150 + fx(-8), 10], [134 + fx(-6), -120], [70 + fx(2), -168], [fx(6), -176], [-70 + fx(2), -168], [-134 + fx(-6), -120], [-150 + fx(-8), 10], [-158 + fx(-12), 96]];
+    const pts = [[-160 + fx(-14), 40], [-174 + fx(-14), -80], [-140 + fx(-10), -218], [fx(-8), -270], [140 + fx(-10), -218], [172 + fx(-14), -80], [158 + fx(-14), 40], [150 + fx(-12), 80], [150 + fx(-8), 10], [134 + fx(-6), -120], [70 + fx(2), -168], [fx(6), -176], [-70 + fx(2), -168], [-134 + fx(-6), -120], [-150 + fx(-8), 10], [-158 + fx(-12), 96]];
     const path = () => smoothPath(ctx, pts, true, 0.6);
     ctx.save(); ctx.translate(0, 14); ctx.globalAlpha = 0.3; ctx.filter = 'blur(6px)'; path(); ctx.fillStyle = col(P.skin.dark); ctx.fill(); ctx.restore();
     path(); ctx.fillStyle = rg(ctx, lx * 80, -220, 10, 300, [[0, ttLt(c1, 0.12)], [0.65, c1], [1, ttD(c1, 0.45)]]); ctx.fill();
     ctx.save(); path(); ctx.clip();
     // print: small flowers / paisley drops in the second colour, and a border band along the face opening
-    const r = rngFrom((P.seed || 1) * 3); for (let k = 0; k < 70; k++) { const x = -190 + r() * 380, y = -290 + r() * 420, s = 6 + r() * 8;
-        ctx.fillStyle = col(c2, 0.45); ctx.save(); ctx.translate(x, y); ctx.rotate(r() * 6); ellipse(ctx, 0, 0, s * 0.7, s * 0.45); ctx.fill(); ctx.fillStyle = col(ttLt(c1, 0.5), 0.6); ellipse(ctx, s * 0.6, 0, s * 0.35, s * 0.35); ctx.fill(); ctx.restore(); }
-    ctx.strokeStyle = col(ttD(c2, 0.2), 0.85); ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-150 + fx(-8), 110); ctx.quadraticCurveTo(-150 + fx(-8), -150, fx(6), -192); ctx.quadraticCurveTo(150 + fx(-8), -150, 150 + fx(-8), 110); ctx.stroke();
+    const r = rngFrom((P.seed || 1) * 3); for (let k = 0; k < 120; k++) { const x = -190 + r() * 380, y = -290 + r() * 420, s = 3 + r() * 4;
+        ctx.fillStyle = col(c2, 0.22); ctx.save(); ctx.translate(x, y); ctx.rotate(r() * 6); ellipse(ctx, 0, 0, s * 0.7, s * 0.45); ctx.fill(); ctx.fillStyle = col(ttLt(c1, 0.5), 0.6); ellipse(ctx, s * 0.6, 0, s * 0.35, s * 0.35); ctx.fill(); ctx.restore(); }
+    ctx.strokeStyle = col(ttD(c1, 0.25), 0.5); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-150 + fx(-8), 110); ctx.quadraticCurveTo(-150 + fx(-8), -150, fx(6), -192); ctx.quadraticCurveTo(150 + fx(-8), -150, 150 + fx(-8), 110); ctx.stroke();
     // folds radiating from the knot behind, the key light on the crown
     ctx.strokeStyle = col(ttD(c1, 0.6), 0.35); ctx.lineWidth = 4; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(-170 + k * 66 + fx(-6), -250 + Math.abs(k - 2.5) * 30); ctx.quadraticCurveTo(-150 + k * 60, -60, -120 + k * 48, 120); ctx.stroke(); }
     ctx.fillStyle = rg(ctx, lx * 70, -210, 4, 170, [[0, col(key, 0.16 * (Lt.k ?? 1))], [1, col(key, 0)]]); ctx.fillRect(-220, -320, 440, 460);
     ctx.fillStyle = lg(ctx, 0, -40, 0, 130, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.35)']]); ctx.fillRect(-220, -40, 440, 180);
     ctx.restore();
-    ctx.strokeStyle = col(ttD(c1, 0.7), 0.7); ctx.lineWidth = 3; path(); ctx.stroke();
+    ctx.strokeStyle = col(ttD(c1, 0.5), 0.3); ctx.lineWidth = 2; path(); ctx.stroke();
 }
 // white nylon school bows (bantiki) on the braids
 function svBows(ctx, P, e, t, fx) {
-    for (const sd of [-1, 1]) { const x = sd * 150 + fx(-10), y = -60, wob = Math.sin(t * 3 + sd) * 0.06 + (e.hairLag || 0) * 0.3 * sd;
-        ctx.save(); ctx.translate(x, y); ctx.rotate(sd * 0.3 + wob);
+    for (const sd of [-1, 1]) { const x = sd * 172 + fx(-10), y = -150, wob = Math.sin(t * 3 + sd) * 0.06 + (e.hairLag || 0) * 0.3 * sd;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(sd * 0.3 + wob); ctx.scale(0.8, 0.8);
         for (const [a, s] of [[0, 1], [1.3, 0.9], [-1.3, 0.9], [2.6, 0.8], [-2.6, 0.8], [3.14, 0.7]]) { ctx.save(); ctx.rotate(a); ctx.fillStyle = lg(ctx, 0, -10, 0, -80 * s, [[0, '#d8dcdc'], [0.6, '#ffffff'], [1, '#c8d0d0']]);
             ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-46 * s, -50 * s, -10 * s, -86 * s); ctx.quadraticCurveTo(0, -70 * s, 10 * s, -86 * s); ctx.quadraticCurveTo(46 * s, -50 * s, 0, 0); ctx.fill();
             ctx.strokeStyle = 'rgba(150,160,170,0.5)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore(); }
@@ -182,7 +185,7 @@ function svBust(ctx, x, y, s, P, ex, Lt, t) {
         const c = C.shawl || C.dress || '#5a2c44'; body(); ctx.fillStyle = lg(ctx, -shW, 0, shW, 0, [[0, ttD(c, 0.5)], [0.55 + lx * 0.15, c], [1, ttD(c, 0.55)]]); ctx.fill();
         ctx.fillStyle = P.child ? '#f2f0ea' : ttLt(C.apron || '#d8cdb8', 0.2); ctx.beginPath(); ctx.moveTo(-nk - 6, top - 4); ctx.quadraticCurveTo(0, top + 60, nk + 6, top - 4); ctx.lineTo(nk - 10, top + 140); ctx.quadraticCurveTo(0, top + 170, -nk + 10, top + 140); ctx.closePath(); ctx.fill();
         if (P.child) { ctx.fillStyle = '#ffffff'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, top + 30); ctx.quadraticCurveTo(sd * 90, top - 6, sd * 110, top + 40); ctx.quadraticCurveTo(sd * 80, top + 90, 0, top + 60); ctx.fill(); ctx.strokeStyle = 'rgba(150,150,150,0.6)'; ctx.lineWidth = 2; ctx.stroke(); } }
-        else { ctx.strokeStyle = col(ttD(c, 0.5), 0.5); ctx.lineWidth = 3; for (let k = 0; k < 14; k++) { ctx.beginPath(); ctx.moveTo(-shW + k * 50, top + 60); ctx.lineTo(-shW + k * 52, top + 900); ctx.stroke(); }
+        else { ctx.strokeStyle = col(ttD(c, 0.35), 0.16); ctx.lineWidth = 6; for (let k = 0; k < 14; k++) { ctx.beginPath(); ctx.moveTo(-shW + k * 50, top + 60); ctx.lineTo(-shW + k * 52, top + 900); ctx.stroke(); }
             ctx.fillStyle = ttD(c, 0.4); for (let k = 0; k < 4; k++) { ellipse(ctx, nk + 6, top + 180 + k * 90, 8, 8); ctx.fill(); } }
     } else {   // jacket over a sweater / T-shirt
         const c = C.coat || '#3a3a3a', v = C.vest || '#5a2a2a'; body(); ctx.fillStyle = lg(ctx, -shW, 0, shW, 0, [[0, ttD(c, 0.55)], [0.55 + lx * 0.15, ttLt(c, 0.06)], [1, ttD(c, 0.6)]]); ctx.fill();
