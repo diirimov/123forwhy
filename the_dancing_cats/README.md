@@ -9,7 +9,7 @@ grade/bloom/grain post pass. There is no stock footage and no AI imagery.
 
 | file | what |
 |---|---|
-| `THE_DANCING_CATS_FINAL_1080P60.mp4` | final video: H.264 High, yuv420p, CRF 16, 3876 frames, AAC 320k 48 kHz |
+| `THE_DANCING_CATS_FINAL_1080P60.mp4` | final video: H.264 High, yuv420p, 2-pass 10.5 Mbps (from a CRF 16 master, kept under GitHub's 100 MB limit), 3876 frames, AAC 320k 48 kHz |
 | `THE_DANCING_CATS_shot_beatmap.json` | beat map used for sync: sections, the 32 shots (s and frames), montage cuts, key sync points, every drum/shamisen/mew accent the animation reacts to, and the full beat grid |
 | `THE_DANCING_CATS_shots.csv` | shot list (start/end in s and frames, grade, action) |
 | `THE_DANCING_CATS_subtitles.srt` | subtitle file (burned into the video as well) |
