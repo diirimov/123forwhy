@@ -1,6 +1,6 @@
 // stage.js — painted sets, camera, actors, effects, grading, captions
-const BW = 1350, BH = 2400, FIG_PPM = 447;
-function P3(cam, X, Y, Z) { return [cam.cx + cam.f * X / Z, cam.cy - cam.f * (Y - cam.eye) / Z]; }
+const BW = 1350, BH = 2400; // FIG_PPM comes from underpaint/lib.js
+// P3 (camera projection) comes from underpaint/lib.js
 const IMG = {}, META = {};
 const SETS = {
     street_day: ['far', 'street', 'near'], street_dusk: ['far', 'street', 'near'], street_empty: ['far', 'street', 'near'],
@@ -8,7 +8,8 @@ const SETS = {
     wharf_day: ['far', 'wharf', 'near'], market_day: ['far', 'shed', 'near'], ward_night: ['ward'], grave_dusk: ['far', 'ground'],
     skyline_gold: ['sky', 'city', 'water'], skyline_black: ['sky', 'city', 'water'],
 };
-const DEPTH = { far: 0.35, sky: 0.15, city: 0.45, water: 0.8, street: 1, room: 1, wharf: 1, shed: 1, ward: 1, ground: 1, shaft: 1, furn: 1.06, near: 1.3 };
+// parallax depth per layer: anything that rests on the ground plane must stay at 1 or it slides off the floor
+const DEPTH = { far: 0.7, sky: 0.15, city: 0.45, water: 0.8, street: 1, room: 1, wharf: 1, shed: 1, ward: 1, ground: 1, shaft: 1, furn: 1, near: 1 };
 function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(src); i.src = src; }); }
 async function loadSets() {
     const jobs = [];
@@ -48,6 +49,15 @@ function drawSet(ctx, set, v, o = {}) {
         if (o.between && o.between[l]) o.between[l]();
     }
 }
+// world X at depth Z that lands on screen x = fx * W (so actors can be placed by composition, never off-frame)
+function Xat(set, v, fx, Z) {
+    const cam = META[set].cam, z = v.z, cx = v.x;           // d = 1 layer: screen x = W/2 + (bx - v.x) * z
+    const bx = v.x + (fx * W - W / 2) / z; return (bx - cam.cx) * Z / cam.f;
+}
+// screen point of a world point through the view
+function wp(set, v, X, Y, Z) { return toScreen(v, P3(META[set].cam, X, Y, Z)); }
+// pixels per metre on screen at depth Z
+function ppm(set, v, Z) { return META[set].cam.f / Z * v.z; }
 // a character standing at world (X, Z) of a set, drawn through the view
 function actor(ctx, set, v, C, pose, X, Z, L, t, o = {}) {
     const cam = META[set].cam, p = P3(cam, X, o.Y || 0, Z), s = cam.f / Z / FIG_PPM * (C.h / 760) * (C.child ? 1.0 : 1) ;

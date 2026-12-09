@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Yellow Fever 1793 — V2</title>
+<style>
+@font-face { font-family: 'Cormorant Garamond'; src: url(assets/fonts/CormorantGaramond-VF.ttf); font-weight: 300 700; }
+@font-face { font-family: 'Cinzel'; src: url(assets/fonts/Cinzel-VF.ttf); font-weight: 400 900; }
+html, body { margin: 0; background: #000; }
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="src/beat_map.js"></script><script src="src/core.js"></script><script src="src/paint.js"></script>
+<script src="src/head.js"></script><script src="src/hair.js"></script><script src="src/cast.js"></script><script src="src/rig.js"></script>
+<script src="src/mosquito.js"></script><script src="underpaint/lib.js"></script><script src="src/stage.js"></script><script src="src/shots.js"></script>
+<script>
+const cv = document.getElementById('c'), CTX = cv.getContext('2d');
+window.ready = (async () => {
+    makeTextures();
+    await Promise.all([document.fonts.load('600 60px "Cormorant Garamond"'), document.fonts.load('700 80px Cinzel'), loadSets()]);
+})();
+// captions & titles are drawn after the grade so they stay clean and readable
+let TEXTQ = null;
+const _caption = caption, _title = title;
+caption = (...a) => { if (TEXTQ) TEXTQ.push(() => _caption(...a)); else _caption(...a); };
+title = (...a) => { if (TEXTQ) TEXTQ.push(() => _title(...a)); else _title(...a); };
+window.renderFrame = (t) => {
+    const ctx = CTX;
+    if (ctx.reset) ctx.reset(); // a clean state every frame: nothing can leak between frames
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    let i = SHOTS.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SHOTS.length - 1;
+    const S = SHOTS[i];
+    TEXTQ = [];
+    ctx.save(); S.f(ctx, t); ctx.restore();
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    // colour script: ease into a new look across a shot boundary when the section changes
+    let look = S.look; const P = SHOTS[i - 1];
+    if (P && P.look !== S.look && t - S.t0 < 0.35) look = mixLook(P.look, S.look, smooth((t - S.t0) / 0.35));
+    grade(ctx, look);
+    grain(ctx, t, 0.08);
+    // cut-in: a 2-frame dip on hard cuts for a filmic splice
+    const q = TEXTQ; TEXTQ = null; for (const f of q) f();
+    if (t > 59.75) black(ctx, 0); // loop point: the last frame matches the opening's darkness via finale grade
+};
+</script></body></html>
