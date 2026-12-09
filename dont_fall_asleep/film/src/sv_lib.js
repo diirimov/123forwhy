@@ -69,16 +69,37 @@ function svArmIK(ctx, sh, hd, s, bend, S, Lt, o = {}) {
     const l1 = (o.l1 ?? 300) * s, l2 = (o.l2 ?? 280) * s, sl = o.sleeve || '#5a4a40';
     const [ex, ey, hx, hy] = ttIk2(sh[0], sh[1], hd[0], hd[1], l1, l2, bend);
     const rot = Math.atan2(hx - ex, -(hy - ey)) + (o.wrist || 0), side = o.side ?? 1;
-    const seg = (ax, ay, bx, by, r0, r1) => { ctx.fillStyle = lg(ctx, ax - r0, ay, ax + r0, ay, [[0, ttD(sl, 0.5)], [0.55, sl], [1, ttD(sl, 0.6)]]);
-        const a = Math.atan2(by - ay, bx - ax); ctx.save(); ctx.translate(ax, ay); ctx.rotate(a); const len = Math.hypot(bx - ax, by - ay);
-        ctx.fillStyle = lg(ctx, 0, -r0, 0, r0, [[0, ttD(sl, 0.55)], [0.45, sl], [1, ttD(sl, 0.65)]]); ctx.beginPath(); ctx.moveTo(0, -r0); ctx.quadraticCurveTo(len * 0.5, -r0 * 1.08 - r1 * 0.1, len, -r1); ctx.arc(len, 0, r1, -Math.PI / 2, Math.PI / 2); ctx.quadraticCurveTo(len * 0.5, r0 * 1.05, 0, r0); ctx.arc(0, 0, r0, Math.PI / 2, -Math.PI / 2); ctx.closePath(); ctx.fill();
-        if (o.plaid) { ctx.save(); ctx.clip(); ctx.fillStyle = col(o.plaid, 0.42); for (let k = -2; k < len / (40 * s) + 2; k++) { ctx.fillRect(k * 44 * s, -r0 * 1.3, 14 * s, r0 * 2.6); } for (const yy of [-0.45, 0.15]) ctx.fillRect(-r0, yy * r0, len + r0 * 2, 12 * s); ctx.restore(); }
-        ctx.strokeStyle = TT_INK; ctx.lineWidth = 2.4; ctx.stroke();
-        ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 3 * s; for (const f of [0.35, 0.62, 0.85]) { ctx.beginPath(); ctx.moveTo(len * f, -r0 * 0.8); ctx.quadraticCurveTo(len * f + 12 * s, 0, len * f - 4 * s, r0 * 0.8); ctx.stroke(); }
-        ctx.restore(); };
-    seg(sh[0], sh[1], ex, ey, 50 * s, 42 * s);
+    // one continuous sleeve, shoulder -> elbow -> wrist, tapering (upper arm fuller, forearm thinner), shaded by
+    // stroking its own centreline (dark rim -> mid tone -> a soft highlight toward the key light), with elbow creases
+    const wx = hx - Math.sin(rot) * -70 * s, wy = hy + Math.cos(rot) * 70 * s, P0 = [sh[0], sh[1]], P1 = [ex, ey], P2 = [wx, wy];
+    const nrm = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
+    const n0 = nrm(P0, P1), n2 = nrm(P1, P2), nE = (() => { const x = n0[0] + n2[0], y = n0[1] + n2[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; })();
+    const r0 = 54 * s, rB = 52 * s, rE = 40 * s, rF = 40 * s, rW = 31 * s, lx = Lt && Lt.x != null ? Lt.x : 0.5;
+    const mid = (a, b, f) => [lerp(a[0], b[0], f), lerp(a[1], b[1], f)], Bm = mid(P0, P1, 0.42), Fm = mid(P1, P2, 0.3);
+    const sleeve = () => { ctx.beginPath();
+        ctx.moveTo(P0[0] + n0[0] * r0, P0[1] + n0[1] * r0); ctx.quadraticCurveTo(Bm[0] + n0[0] * rB * 1.12, Bm[1] + n0[1] * rB * 1.12, P1[0] + nE[0] * rE, P1[1] + nE[1] * rE);
+        ctx.quadraticCurveTo(Fm[0] + n2[0] * rF * 1.1, Fm[1] + n2[1] * rF * 1.1, P2[0] + n2[0] * rW, P2[1] + n2[1] * rW);
+        ctx.lineTo(P2[0] - n2[0] * rW, P2[1] - n2[1] * rW);
+        ctx.quadraticCurveTo(Fm[0] - n2[0] * rF * 1.05, Fm[1] - n2[1] * rF * 1.05, P1[0] - nE[0] * rE * 0.92, P1[1] - nE[1] * rE * 0.92);
+        ctx.quadraticCurveTo(Bm[0] - n0[0] * rB, Bm[1] - n0[1] * rB, P0[0] - n0[0] * r0, P0[1] - n0[1] * r0);
+        ctx.arc(P0[0], P0[1], r0, Math.atan2(-n0[1], -n0[0]), Math.atan2(n0[1], n0[0]), bend > 0); ctx.closePath(); };
+    const line = (w, c, dx = 0, dy = 0) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(P0[0] + dx, P0[1] + dy); ctx.quadraticCurveTo(Bm[0] + dx, Bm[1] + dy, P1[0] + dx, P1[1] + dy); ctx.quadraticCurveTo(Fm[0] + dx, Fm[1] + dy, P2[0] + dx, P2[1] + dy); ctx.stroke(); };
+    const drawSleeve = () => {
+        sleeve(); ctx.fillStyle = ttD(sl, 0.55); ctx.fill();
+        ctx.save(); sleeve(); ctx.clip();
+        line(120 * s, ttD(sl, 0.32)); line(80 * s, sl); const hl = (lx - 0.5) * 30 * s; line(34 * s, col(mix(sl, '#fff4e0', 0.18), 0.9), hl * n0[0] * -1 + hl * 0.4, -12 * s);
+        if (o.plaid) { ctx.globalAlpha = 0.42; ctx.fillStyle = o.plaid; const L1 = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]), L2 = Math.hypot(P2[0] - P1[0], P2[1] - P1[1]);
+            for (const [A, Bp, L] of [[P0, P1, L1], [P1, P2, L2]]) { ctx.save(); ctx.translate(A[0], A[1]); ctx.rotate(Math.atan2(Bp[1] - A[1], Bp[0] - A[0])); for (let k = -1; k < L / (44 * s) + 2; k++) ctx.fillRect(k * 44 * s, -70 * s, 14 * s, 140 * s); for (const yy of [-24, 10]) ctx.fillRect(-20 * s, yy * s, L + 40 * s, 12 * s); ctx.restore(); }
+            ctx.globalAlpha = 1; }
+        // elbow creases on the inside of the bend, a few drape folds on the forearm and upper arm
+        ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = 3.4 * s; ctx.lineCap = 'round';
+        const inn = [-nE[0], -nE[1]], dirF = [P2[0] - P1[0], P2[1] - P1[1]], lf = Math.hypot(dirF[0], dirF[1]) || 1;
+        for (const k of [-1, 0, 1]) { const cx = P1[0] + inn[0] * rE * 0.5 + dirF[0] / lf * k * 16 * s, cy = P1[1] + inn[1] * rE * 0.5 + dirF[1] / lf * k * 16 * s; ctx.beginPath(); ctx.moveTo(cx + inn[0] * 22 * s, cy + inn[1] * 22 * s); ctx.quadraticCurveTo(cx - dirF[0] / lf * 14 * s, cy - dirF[1] / lf * 14 * s, cx - inn[0] * 16 * s, cy - inn[1] * 16 * s); ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(0,0,0,0.16)'; for (const [A, Bp, n, f] of [[P0, P1, n0, 0.62], [P1, P2, n2, 0.55]]) { const m = mid(A, Bp, f); ctx.beginPath(); ctx.moveTo(m[0] + n[0] * 30 * s, m[1] + n[1] * 30 * s); ctx.quadraticCurveTo(m[0] + (Bp[0] - A[0]) * 0.06, m[1] + (Bp[1] - A[1]) * 0.06, m[0] - n[0] * 26 * s, m[1] - n[1] * 26 * s); ctx.stroke(); }
+        ctx.restore();
+        sleeve(); ctx.strokeStyle = TT_INK; ctx.lineWidth = 2.2; ctx.stroke(); };
     if (o.handFirst) ttHand(ctx, hx, hy, (o.hs ?? 0.92) * s, rot, side, S, Lt, { arm: false, curl: o.curl ?? 0.4, spread: o.spread ?? 0.1, back: o.back ?? true, wiggle: o.wiggle });
-    seg(ex, ey, hx - Math.sin(rot) * -70 * s, hy + Math.cos(rot) * 70 * s, 42 * s, 34 * s);
+    drawSleeve();
     if (o.under) o.under(hx, hy, rot);
     if (!o.handFirst) ttHand(ctx, hx, hy, (o.hs ?? 0.92) * s, rot, side, S, Lt, { arm: false, curl: o.curl ?? 0.4, spread: o.spread ?? 0.1, back: o.back ?? true, wiggle: o.wiggle });
     if (o.cuff !== false) { ctx.save(); ctx.translate(hx - Math.sin(rot) * -96 * s, hy + Math.cos(rot) * 96 * s); ctx.rotate(rot); ctx.fillStyle = ttD(sl, 0.15); ctx.beginPath(); ctx.roundRect(-38 * s, -12 * s, 76 * s, 24 * s, 8 * s); ctx.fill(); ctx.restore(); }

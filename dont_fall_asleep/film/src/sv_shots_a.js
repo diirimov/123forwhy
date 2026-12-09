@@ -80,12 +80,24 @@ shot(1.5, 1.65, (ctx, lt, t, dur) => {
 const C_YH = 700, C_Y1 = 2500, C_CX = 540, C_WN = 2600, C_ZF = 5;
 function cPlane() { const src = svCache('oil_src', 1400, 1800, (x, w, h) => svOilcloth(x, 0, 0, w, h, 11)); return svPlane('table', src, C_CX, C_YH, C_Y1, C_WN, C_ZF); }
 const cTP = (px, z) => svTP(C_CX, C_YH, C_Y1, px, z, C_ZF);
-function bolatFall(t) {   // head position (screen), roll, scale and contact for the table-level shot
-    const nod = smooth(span(t, 1.65, 2.03)), drop = easeIn(span(t, 2.04, T_HEAD), 2.2), land = t >= T_HEAD ? 1 : 0;
-    let x = lerp(500, 560, nod), y = lerp(330, 420, nod), roll = lerp(0.05, 0.25, nod), s = 0.78;
-    x = lerp(x, 640, drop); y = lerp(y, 905, drop); roll = lerp(roll, -1.32, drop); s = lerp(s, 0.98, drop);
+function bolatFall(t) {   // a hip-pivoted forward fold: shoulders, torso foreshortening, head lag, contact
+    // 1.65-2.0 he sags (shoulders sink, the head lolls toward the fall); on the 2.036 accent a hypnic jerk lifts him
+    // a little - then gravity: the fold accelerates (ease-in) and his head lands on its cheek on 2.571, the shoulders
+    // settling a beat later, the body's mass sinking into the table after the head has stopped
+    const sag = smooth(span(t, 1.65, 2.0)), jerk = svHit(t, 2.0357, 0.07) * (t >= 2.0357 ? 1 : 0);
+    const fall = easeIn(span(t, 2.06, T_HEAD), 2.5), land = t >= T_HEAD ? 1 : 0;
+    const p = clamp(0.1 * sag - 0.05 * jerk + 0.9 * fall);
+    const settle = land ? smooth(clamp((t - T_HEAD - 0.03) / 0.16)) : 0;
+    const sb = land ? svFall(t, T_HEAD + 0.035, 0, 0, 0.22, [[0.08, 9], [0.13, 3]]) : 0;   // shoulders bounce after the head
+    const s = lerp(0.78, 0.99, p), sx = lerp(500, 905, Math.pow(p, 1.15)), sy = lerp(560 + 26 * sag, 1005, p) + sb + 8 * settle;
+    const torso = lerp(0.03, -0.52, p) - 0.04 * settle, vy = lerp(1, 0.56, p) - 0.05 * settle;
+    // the head lags the torso, then whips past it and settles onto its cheek
+    const whip = land ? 0 : -0.12 * Math.sin(Math.PI * clamp((p - 0.55) / 0.45));
+    let roll = lerp(0.04, -0.16, sag) + 0.08 * jerk + (-1.32 + 0.16) * Math.pow(fall, 1.6) + whip;
+    if (land) roll = -1.32 + 0.05 * svHit(t, T_HEAD, 0.12);
+    const nl = 300 * s * lerp(1, 0.96, p), hx = sx + nl * Math.sin(roll), hy0 = sy - nl * Math.cos(roll);
     const b = land ? svFall(t, T_HEAD, 0, 0, 0.3, [[0.107, 16], [0.161, 5]]) : 0;
-    return { x, y: y + b, roll, s, drop, land };
+    return { x: hx, y: hy0 + b, roll, s, drop: p, land, sx, sy, torso, vy, sag, jerk, settle };
 }
 shot(1.65, 2.7321, (ctx, lt, t, dur) => {
     const hHit = svHit(t, T_HEAD, 0.1), cHit = svHit(t, T_CUP, 0.08), sh = shake(t, 10 * hHit + 4 * cHit, 7, 22);
@@ -94,13 +106,37 @@ shot(1.65, 2.7321, (ctx, lt, t, dur) => {
     soft(ctx, 'kC', 7, c => { svKitchen(c, t, { x: 180, y: 420, z: 1.25, r: 0 }); });
     ctx.fillStyle = 'rgba(10,14,20,0.2)'; ctx.fillRect(0, 0, W, C_YH);
     const B = bolatFall(t), f = smooth(span(t, 2.2, 2.48));
-    const drawBolat = (c, headOnly) => { const ex = svSleepEx(clamp(0.85 + 0.15 * B.drop), t); ex.roll = B.roll; ex.yaw = 0.25 - 0.2 * B.drop; ex.jaw = 0.12 + 0.06 * B.drop + 0.1 * hHit; ex.open = 0.05 * (1 - B.drop); ex.pallor = 0.35; ex.asym = 0.25; ex.hairLag = 0.9 * hHit - 0.5 * B.drop * (1 - B.land); ex.shoulders = 0.4;
-        if (!headOnly) { const lie = smooth(span(B.drop, 0.45, 1));
-            c.save(); c.beginPath(); c.rect(0, 0, W, lerp(C_YH + 60, B.y + 200, lie)); c.clip(); svBust(c, B.x - 30 * B.drop * (1 - lie), B.y + 40 * B.drop * (1 - lie), B.s, BOLAT, Object.assign({}, ex, { roll: lerp(B.roll * 0.45, B.roll * 0.95, lie) }), LT_KIT, t); c.restore();
-            if (lie > 0.2) { // the near arm sprawls across the oilcloth, hand open, palm down
-                const a = B.roll * 0.95, sx = B.x + Math.cos(a) * 0 - Math.sin(a) * 330 * B.s + 120 * B.s, sy = B.y + Math.sin(a) * 0 + Math.cos(a) * 330 * B.s + 60 * B.s;
-                svArmIK(c, [sx, sy], [lerp(sx, 900, lie), lerp(sy, 1160, lie) + (B.land ? svFall(t, T_HEAD + 0.04, 0, 0, 0.2, [[0.09, 22], [0.15, 6]]) : 0)], 0.95, 1, BOLAT.skin, LT_KIT, { curl: 0.3, spread: 0.15, sleeve: BOLAT.plaid[0], plaid: '#2a2a3a', wrist: 0.4 }); } }
-        else ttFace(c, B.x, B.y, B.s, BOLAT, ex, LT_KIT, t, { bust: false }); };
+    const drawBolat = (c, headOnly) => { const ex = svSleepEx(clamp(0.85 + 0.15 * B.drop), t); ex.roll = B.roll; ex.yaw = 0.25 - 0.2 * B.drop; ex.jaw = 0.1 + 0.08 * B.drop + 0.14 * hHit + 0.04 * B.settle; ex.open = 0.05 * (1 - B.drop) + 0.12 * B.jerk; ex.browUp = 0.3 * B.jerk; ex.pallor = 0.35; ex.asym = 0.25 + 0.15 * B.drop; ex.hairLag = 0.9 * hHit - 0.6 * B.drop * (1 - B.land); ex.shoulders = 0.4 - 0.3 * B.jerk; ex.pitch = 0.25 * B.sag * (1 - B.drop);
+        if (!headOnly) {
+            // the torso: drawn in its own frame at the shoulder line, tipped and foreshortened as it folds toward us;
+            // hidden behind the table's far edge until the shoulders come over it
+            const exB = Object.assign({}, ex, { roll: 0, yaw: ex.yaw * 0.5 });
+            c.save(); c.beginPath(); c.rect(-200, -200, W + 400, Math.max(C_YH + 40, B.sy + 140 * B.s * B.vy) + 200); c.clip();
+            const backK = smooth(span(B.drop, 0.42, 0.82));
+            if (backK < 1) { c.save(); c.globalAlpha = 1 - backK; c.beginPath(); c.rect(-200, -200, W + 400, lerp(Math.max(C_YH + 40, B.sy + 140 * B.s * B.vy), C_YH, backK) + 200); c.clip(); c.translate(B.sx, B.sy); c.rotate(B.torso); c.scale(B.s, B.s * B.vy); svBust(c, 0, -300, 1, BOLAT, exB, LT_KIT, t); c.restore(); }
+            if (backK > 0) { // his back, seen from above as he lies folded over the table: vest, shoulder blades, sleeves
+                const L = Math.max(80, (B.sy - (C_YH - 30)) / Math.cos(B.torso)), w = 340 * B.s, br = 6 * Math.sin(t * 2.2) * B.settle;
+                c.save(); c.globalAlpha = backK; c.translate(B.sx, B.sy); c.rotate(B.torso);
+                const back = () => { c.beginPath(); c.moveTo(-w, 10); c.quadraticCurveTo(-w * 1.02, -L * 0.5, -w * 0.78, -L); c.lineTo(w * 0.78, -L); c.quadraticCurveTo(w * 1.02, -L * 0.5, w, 10); c.quadraticCurveTo(w * 0.6, 70 * B.s + br, 0, 74 * B.s + br); c.quadraticCurveTo(-w * 0.6, 70 * B.s + br, -w, 10); c.closePath(); };
+                back(); c.fillStyle = BOLAT.plaid[0]; c.fill(); c.save(); back(); c.clip();
+                for (let k = -8; k < 8; k++) { c.fillStyle = col(BOLAT.plaid[1], 0.45); c.fillRect(k * 60 * B.s, -L - 20, 22 * B.s, L + 120); c.fillRect(-w - 20, -k * 60 * B.s, 2 * w + 40, 22 * B.s); }
+                c.fillStyle = (BOLAT.colors || {}).vest || '#7a5a40'; c.beginPath(); c.moveTo(-w * 0.66, 0); c.quadraticCurveTo(0, 40 * B.s, w * 0.66, 0); c.lineTo(w * 0.6, -L); c.lineTo(-w * 0.6, -L); c.closePath(); c.fill();
+                c.strokeStyle = 'rgba(40,26,16,0.22)'; c.lineWidth = 3; for (let k = -7; k <= 7; k++) { c.beginPath(); c.moveTo(k * 28 * B.s, 10); c.lineTo(k * 26 * B.s, -L); c.stroke(); }
+                c.strokeStyle = 'rgba(30,20,12,0.35)'; c.lineWidth = 8 * B.s; c.beginPath(); c.moveTo(0, 30 * B.s); c.lineTo(0, -L); c.stroke();          // spine furrow
+                for (const sd of [-1, 1]) { c.fillStyle = 'rgba(255,240,220,0.14)'; ellipse(c, sd * w * 0.36, -L * 0.16, w * 0.26, L * 0.14 + 20, sd * 0.3); c.fill(); }   // shoulder blades catch the window
+                c.fillStyle = lg(c, 0, -L, 0, 60, [[0, 'rgba(10,8,6,0.55)'], [0.6, 'rgba(10,8,6,0.05)'], [1, 'rgba(255,240,220,0.12)']]); c.fillRect(-w - 20, -L - 20, 2 * w + 40, L + 120);
+                c.restore(); c.restore(); }
+            // contact shadow of the shoulders on the oilcloth once he is down
+            if (B.drop > 0.7) { c.fillStyle = `rgba(20,12,8,${0.35 * smooth(span(B.drop, 0.7, 1))})`; ellipse(c, B.sx - 40, B.sy + 120, 330 * B.s, 70 * B.s); c.fill(); }
+            c.restore();
+            // the neck, bridging torso and the lagging head
+            c.strokeStyle = shade(BOLAT.skin.base, 0.25); c.lineCap = 'round'; c.lineWidth = 120 * B.s; c.beginPath(); c.moveTo(B.sx, B.sy - 40 * B.s * B.vy); c.lineTo(lerp(B.sx, B.x, 0.6), lerp(B.sy, B.y, 0.6)); c.stroke();
+            if (B.drop > 0.35) { // the near arm slides out across the oilcloth ahead of the head, hand going slack, palm down
+                const lie = smooth(span(B.drop, 0.35, 1)), a = B.torso, sx = B.sx + Math.cos(a) * 330 * B.s, sy = B.sy + Math.sin(a) * 330 * B.s + 30 * B.s;
+                const hb = B.land ? svFall(t, T_HEAD + 0.06, 0, 0, 0.2, [[0.09, 20], [0.15, 6]]) : 0;
+                svArmIK(c, [sx, sy], [lerp(sx + 40, 960, lie), lerp(sy + 200, 1190, lie) + hb], 0.95, 1, BOLAT.skin, LT_KIT, { curl: lerp(0.45, 0.22, lie), spread: 0.08 + 0.1 * lie, sleeve: BOLAT.plaid[0], plaid: '#2a2a3a', wrist: 0.4 - 0.2 * lie }); } }
+        else { ttFace(c, B.x, B.y, B.s, BOLAT, ex, LT_KIT, t, { bust: false });
+            if (B.land) { c.fillStyle = 'rgba(20,12,8,0.35)'; ellipse(c, B.x + 10, B.y + 150 * B.s, 200 * B.s, 34 * B.s); c.fill(); } } };
     // the table plane
     ctx.drawImage(cPlane(), 0, 0); ctx.fillStyle = lg(ctx, 0, C_YH, 0, H, [[0, 'rgba(20,14,10,0.35)'], [0.25, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.25)']]); ctx.fillRect(0, C_YH, W, H - C_YH);
     ctx.fillStyle = 'rgba(40,30,20,0.6)'; ctx.fillRect(0, C_YH - 6, W, 8);

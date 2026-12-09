@@ -121,6 +121,47 @@ function svWardStatic(x) {
     x.fillStyle = '#8a6a44'; x.fillRect(880, 330, 300, 220); x.fillStyle = '#e8e4d8'; for (const [px, py, pw, ph] of [[900, 350, 110, 140], [1030, 350, 130, 90], [1030, 460, 70, 70]]) x.fillRect(px, py, pw, ph);
     x.fillStyle = '#3a3a3a'; for (let j = 0; j < 8; j++) x.fillRect(912, 370 + j * 14, 86 - (j % 3) * 14, 4);
     x.fillStyle = '#f4f4f0'; x.beginPath(); x.roundRect(1240, 880, 200, 90, 12); x.fill(); x.fillStyle = '#c8ccc8'; x.fillRect(1330, 820, 14, 60);
+    // tiles behind the sink, a mirror and an enamel mug on the shelf
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = (i + j) % 2 ? '#e8ece8' : '#dce2de'; x.fillRect(1236 + i * 52, 680 + j * 50, 50, 48); }
+    x.fillStyle = '#9aa4a8'; x.fillRect(1260, 600, 160, 70); x.fillStyle = 'rgba(255,255,255,0.35)'; x.fillRect(1268, 606, 60, 58); x.fillStyle = '#c8ccc8'; x.fillRect(1240, 676, 200, 8);
+    x.fillStyle = '#e8e4dc'; x.fillRect(1372, 646, 30, 30); x.fillStyle = '#2a4a8a'; x.fillRect(1372, 646, 30, 4);
+    // the hygiene poster (Kazakh / Russian), yellowed, a corner curling
+    x.fillStyle = '#e8dfc4'; x.fillRect(640, 300, 190, 270); x.fillStyle = '#3a6a8a'; x.fillRect(650, 312, 170, 110); x.fillStyle = '#f0e8d0'; ellipse(x, 700, 370, 30, 36); x.fill(); ellipse(x, 770, 380, 26, 32); x.fill();
+    x.fillStyle = '#b8302a'; x.font = '800 22px Inter'; x.textAlign = 'center'; x.fillText('ҚОЛДЫ', 735, 452); x.fillText('ЖУЫҢЫЗ!', 735, 478); x.fillStyle = '#3a3a3a'; x.font = '600 15px Inter'; x.fillText('МОЙТЕ РУКИ', 735, 506);
+    for (let j = 0; j < 3; j++) x.fillRect(660, 522 + j * 12, 150 - j * 30, 4); x.fillStyle = 'rgba(0,0,0,0.18)'; x.beginPath(); x.moveTo(800, 570); x.lineTo(830, 540); x.lineTo(830, 570); x.fill();
+    // the first-aid cabinet, white with a red cross; oxygen outlets on a rail at bed height
+    x.fillStyle = '#f0f0ea'; x.fillRect(640, 640, 160, 190); x.strokeStyle = '#a8aca6'; x.lineWidth = 4; x.strokeRect(640, 640, 160, 190); x.fillStyle = '#c83a30'; x.fillRect(708, 680, 24, 80); x.fillRect(680, 708, 80, 24);
+    x.fillStyle = '#c8ccc6'; x.fillRect(0, 980, 1500, 18); for (let k = 0; k < 6; k++) { x.fillStyle = '#e8ece8'; x.fillRect(80 + k * 240, 960, 40, 54); x.fillStyle = '#3a8a5a'; ellipse(x, 100 + k * 240, 986, 8, 8); x.fill(); }
+}
+// a bedside cabinet (tumbochka) with what the relatives bring: a flowered thermos of tea, a glass, apples, baursak
+function svTumbochka(ctx, x, y, s, t, o = {}) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); contactShadow(ctx, 0, 0, 220, 0.45);
+    ctx.fillStyle = lg(ctx, -120, 0, 120, 0, [[0, '#b8b8ae'], [0.5, '#e8e8de'], [1, '#a8a89e']]); ctx.fillRect(-120, -330, 240, 330); ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 3; ctx.strokeRect(-120, -330, 240, 330); ctx.strokeRect(-104, -230, 208, 210);
+    ctx.fillStyle = '#8a8a80'; ctx.fillRect(60, -150, 26, 10); ctx.fillStyle = '#f4f4ec'; ctx.fillRect(-130, -346, 260, 18);
+    // the thermos: red with painted peonies, the cup-lid on top
+    ctx.fillStyle = lg(ctx, -100, 0, -20, 0, [[0, '#7a1a1a'], [0.5, '#d84a3a'], [1, '#6a1414']]); ctx.beginPath(); ctx.roundRect(-104, -580, 84, 236, 16); ctx.fill();
+    ctx.fillStyle = '#e8d8c0'; ellipse(ctx, -64, -480, 24, 20); ctx.fill(); ctx.fillStyle = '#f0a0a8'; for (let k = 0; k < 5; k++) { ellipse(ctx, -64 + Math.cos(k * 1.26) * 14, -480 + Math.sin(k * 1.26) * 12, 9, 7); ctx.fill(); } ctx.fillStyle = '#3a7a3a'; ellipse(ctx, -84, -450, 12, 5, -0.5); ctx.fill();
+    ctx.fillStyle = '#c8c8c0'; ctx.fillRect(-108, -604, 92, 30); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillRect(-96, -570, 10, 200);
+    // a faceted glass of water, a plate with apples, a paper bag with baursak
+    ctx.fillStyle = 'rgba(200,220,230,0.5)'; ctx.beginPath(); ctx.moveTo(0, -346); ctx.lineTo(-6, -440); ctx.lineTo(56, -440); ctx.lineTo(50, -346); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(4 + k * 10, -350); ctx.lineTo(0 + k * 12, -436); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(180,210,230,0.35)'; ctx.fillRect(-2, -410, 54, 62);
+    for (const [ax, c] of [[86, '#c83a2a'], [118, '#a8c040'], [100, '#d84a30']]) { ctx.fillStyle = rg(ctx, ax - 6, -372, 2, 24, [[0, ttLt(c, 0.3)], [1, ttD(c, 0.3)]]); ellipse(ctx, ax, ax === 100 ? -392 : -366, 22, 20); ctx.fill(); }
+    if (o.bag !== false) { ctx.fillStyle = '#d8c49a'; ctx.beginPath(); ctx.moveTo(60, -346); ctx.lineTo(56, -420); ctx.lineTo(118, -424); ctx.lineTo(126, -346); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#c8883a'; ellipse(ctx, 80, -424, 16, 12); ctx.fill(); ellipse(ctx, 102, -428, 15, 11); ctx.fill(); }
+    ctx.restore();
+}
+// an IV stand in the foreground (out of focus) or mid-ground: pole, hook, a bag with a slow drip
+function svIVPole(ctx, x, y, s, t, o = {}) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = '#b8c0c4'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -1500); ctx.moveTo(-70, -1480); ctx.lineTo(70, -1480); ctx.stroke();
+    ctx.fillStyle = 'rgba(230,240,245,0.75)'; ctx.beginPath(); ctx.roundRect(-58, -1460, 116, 190, 20); ctx.fill(); ctx.fillStyle = 'rgba(200,225,240,0.45)'; ctx.fillRect(-50, -1380 + 20 * Math.sin(t * 0.2), 100, 100);
+    ctx.fillStyle = '#e8ecef'; ctx.fillRect(-10, -1270, 20, 60); const d = (t * 1.3) % 1; ctx.fillStyle = 'rgba(220,240,255,0.9)'; ellipse(ctx, 0, -1240 + 40 * d * d, 5, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(220,230,235,0.8)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -1210); ctx.quadraticCurveTo(o.tx ?? 200, -700, o.ex ?? 300, o.ey ?? -500); ctx.stroke();
+    ctx.restore();
+}
+// a hospital privacy screen: a steel frame with pleated white cloth, catching the light
+function svScreen(ctx, x, y, w, h, t, a = 1) {
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#c8ccc8'; ctx.fillRect(x, y - h, 10, h); ctx.fillRect(x + w, y - h, 10, h); ctx.fillRect(x, y - h, w + 10, 8);
+    const n = 9; for (let k = 0; k < n; k++) { const x0 = x + 10 + k * (w - 10) / n, sw = Math.sin(t * 0.8 + k) * 3; ctx.fillStyle = lg(ctx, x0, 0, x0 + (w - 10) / n, 0, [[0, '#d8dad4'], [0.5, '#f6f6f0'], [1, '#c0c4bc']]); ctx.fillRect(x0 + sw * 0.3, y - h + 12, (w - 10) / n + 1, h * 0.72); }
+    ctx.restore();
 }
 function svWard(ctx, t, cam, o = {}) {
     const bg = svCache('ward', 1500, 1600, svWardStatic), sun = o.sun ?? 0.3;

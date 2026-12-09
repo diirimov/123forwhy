@@ -27,12 +27,23 @@ function svBedSleeper(ctx, x, y, s, P, t, o = {}) {
 shot(13.7143, 15.4286, (ctx, lt, t, dur) => {
     const u = lt / dur, cam = { x: -40 + 60 * u, y: 120, z: 1.08 + 0.05 * u, r: 0 }, sun = (u * 2.2) % 1;
     svWard(ctx, t, cam, { sun, fast: 14, clockK: 400 });
+    L(ctx, cam, 0.95, () => { svScreen(ctx, 860, 1260, 420, 640, t); svTumbochka(ctx, 1010, 1270, 0.55, t); });
+    // time-lapse: nurses and visitors flicker through as ghosts, one per beat - the only things that move fast
+    L(ctx, cam, 0.97, () => { const beats = svEv('beat').filter(b => b >= 13.7 && b < 15.43);
+        beats.forEach((b, i) => { const d = t - b; if (d < 0 || d > 0.42) return; const P = [NURSE, APA, AINUR, DAULET][i % 4], x = 200 + ((i * 397) % 800), dir = i % 2 ? 1 : -1;
+            ctx.save(); ctx.globalAlpha = 0.5 * Math.sin(Math.PI * d / 0.42); ctx.filter = 'blur(4px)'; svFig(ctx, x + dir * 300 * d, 1330, 0.5, P, Object.assign(ttWalkPose(b * 3 + d * 6, { cad: 1 }), { dir }), LT_WARD, t, 0); ctx.restore(); }); });
     L(ctx, cam, 1, () => {
         svBedSleeper(ctx, 420, 1250, 0.62, VIKTOR, t, { breath: 0.6 });
+        svTumbochka(ctx, 330, 1520, 0.7, t, { bag: false });
         svBedSleeper(ctx, 60, 1500, 0.85, LYUDA, t, { c1: '#b8a8a0', c2: '#6a5a58' });
         svDrip(ctx, 1000, 1640, 0.9, t);
         svBedSleeper(ctx, -260, 1880, 1.2, BOLAT, t);
     });
+    // ceiling: two milk-glass lamps hanging into frame (on at night), and a soft IV pole in the near foreground
+    L(ctx, cam, 1.06, () => { const nightL = smooth(clamp((1 - Math.sin(sun * Math.PI) - 0.4) / 0.6));
+        for (const [lx, ly, ls] of [[330, 40, 0.9], [900, 120, 0.7]]) { ctx.strokeStyle = '#3a3a3a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(lx, -200); ctx.lineTo(lx, ly); ctx.stroke(); ctx.fillStyle = col(mix('#d8d8d0', '#fff6dc', nightL)); ctx.beginPath(); ctx.ellipse(lx, ly + 40 * ls, 90 * ls, 50 * ls, 0, Math.PI, 0); ctx.fill(); }
+        ctx.save(); ctx.globalCompositeOperation = 'screen'; glow(ctx, 330, 100, 700, '#ffe8b8', 0.35 * nightL); glow(ctx, 900, 160, 500, '#ffe8b8', 0.25 * nightL); ctx.restore(); });
+    soft(ctx, 'jIV', 10, c => svIVPole(c, 1020, 2000, 1.4, t, { tx: -300, ex: -600, ey: -200 }));
     // night comes and goes in the time-lapse: the room darkens between the sun's passes
     const night = 1 - Math.sin(sun * Math.PI); ctx.fillStyle = `rgba(10,16,40,${0.45 * smooth(clamp((night - 0.4) / 0.6))})`; ctx.fillRect(0, 0, W, H);
 }, { post: { grade: 'rgba(70,100,90,0.2)' }, name: 'J ward time-lapse' });
@@ -78,6 +89,9 @@ shot(17.1429, 19.7143, (ctx, lt, t, dur) => {
     L(ctx, cam, 1, () => {
         // Daulet, soft, at the window: the phone's glow on his face as the room darkens
         soft(ctx, 'lD', 3, c => { const ex = ttMix(TT_EX.worried, { lookY: 0.5, yaw: 0.3 }, 1); svHead(c, 220, 760, 0.6, DAULET, ex, LT_WARD, t); glow(c, 260, 980, 120, '#a8c8ff', 0.5 * smooth(span(u, 0.4, 1))); });
+        svTumbochka(ctx, 1040, 1700, 0.9, t);
+        // the bedside lamp on the cabinet: switched on as dusk falls (17.571 accent: the click)
+        { const on = t >= 18.4286 ? 1 : 0; ctx.fillStyle = '#3a4a3a'; ctx.fillRect(1100, 1430, 10, 120); ctx.fillStyle = on ? '#ffe2a8' : '#c8c0a0'; ctx.beginPath(); ctx.moveTo(1060, 1440); ctx.lineTo(1150, 1440); ctx.lineTo(1130, 1370); ctx.lineTo(1080, 1370); ctx.closePath(); ctx.fill(); }
         svBed(ctx, 40, 1700, 1400, 1.0); svPillow(ctx, 300, 1380, 340, 120);
         svBlanket(ctx, 420, 1420, 900, t);
         svSleeper(ctx, 300, 1260, 0.62, BOLAT, t);
@@ -88,6 +102,9 @@ shot(17.1429, 19.7143, (ctx, lt, t, dur) => {
     });
     const night = smooth(span(u, 0.55, 1)); ctx.fillStyle = `rgba(10,16,40,${0.5 * night})`; ctx.fillRect(0, 0, W, H);
     if (night > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; glow(ctx, 900, 160, 600, '#ffe8b0', 0.18 * night); ctx.restore(); }   // the corridor lamp
+    // the bedside lamp clicks on (18.429 accent): a warm pool on Apa's face and Bolat's pillow against the blue night
+    { const on = t >= 18.4286 ? 1 - 0.3 * svHit(t, 18.4286, 0.05) : 0; if (on) { const c = cam; ctx.save(); ctx.translate(-(c.x) * 0, 0); svPractical(ctx, 1000, 1350, 900, '#ffb860', 0.42 * on); svPractical(ctx, 800, 1000, 420, '#ffc880', 0.25 * on); ctx.restore(); } }
+    soft(ctx, 'lIV', 9, c => svIVPole(c, -60, 2100, 1.5, t, { tx: 500, ex: 700, ey: -400 }));
 }, { post: { grade: 'rgba(70,100,90,0.2)' }, name: 'L waiting' });
 // ---------------------------------------------------------------- M · 19.714 – 22.286: he wakes. The eyes open on the
 // first stop-hit, dart on the next two; in the gap (dombra alone) he stares, not knowing where he is.
@@ -95,6 +112,9 @@ shot(19.7143, 22.2857, (ctx, lt, t, dur) => {
     const cam = { x: 0, y: 0, z: 1, r: 0 }, o1 = svStep(t, 20.5714, 0.07, 0.15), d2 = svHit(t, 20.8929, 0.2), d3 = svHit(t, 21.2143, 0.2), gap = smooth(span(t, 21.32, 22.0));
     soft(ctx, 'm', 9, c => { svWard(c, t, { x: 200, y: 200, z: 1.6, r: -0.2 }, { sun: 0.15, fast: 1 }); });
     ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fillRect(0, 0, W, H);
+    // bokeh: the ceiling lamps and the window, out of focus behind him; they pulse with his first sight on the stop-hits
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; for (const [bx, by, br, c] of [[180, 220, 90, '#fff0d0'], [760, 120, 70, '#fff0d0'], [960, 420, 120, '#d8e8ff'], [420, 60, 50, '#fff0d0']]) { const k = 0.35 + 0.35 * (d2 + d3) + 0.2 * o1; ctx.fillStyle = col(c, 0.18 * k); ellipse(ctx, bx, by, br, br); ctx.fill(); ctx.strokeStyle = col(c, 0.25 * k); ctx.lineWidth = 3; ellipse(ctx, bx, by, br, br); ctx.stroke(); } ctx.restore();
+    soft(ctx, 'mIV', 12, c => svIVPole(c, 980, 2000, 1.6, t, { tx: -200, ex: -300, ey: -300 }));
     // ECU, the head on the pillow tilted; eyes open; the pupils jump on the stabs
     svPillow(ctx, 520, 1500, 1300, 420);
     const ex = svSleepEx(1 - o1, t); ex.open = clamp(0.05 + 0.85 * o1 + 0.15 * (d2 + d3)); ex.blink = 0;
@@ -130,12 +150,27 @@ function svWarpDraw(ctx, src, t, k, o = {}) {
         ctx.drawImage(src, 0, y, W, sh + 1, W / 2 - W * sx / 2 + dx, y, W * sx, sh + 1); }
 }
 function svShadowFigure(ctx, x, y, h, t, a, seed = 1, reach = 0) {
-    ctx.save(); ctx.translate(x, y); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(8,10,16,0.85)'; ctx.filter = 'blur(6px)';
-    const sw = Math.sin(t * 1.5 + seed) * 0.05; ctx.rotate(sw);
-    ctx.beginPath(); ctx.ellipse(0, -h, h * 0.07, h * 0.09, 0, 0, TAU); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-h * 0.1, -h * 0.9); ctx.quadraticCurveTo(-h * 0.14, -h * 0.4, -h * 0.06, 0); ctx.lineTo(h * 0.06, 0); ctx.quadraticCurveTo(h * 0.14, -h * 0.4, h * 0.1, -h * 0.9); ctx.closePath(); ctx.fill();
-    ctx.lineWidth = h * 0.035; ctx.strokeStyle = 'rgba(8,10,16,0.85)'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(h * 0.08, -h * 0.85); ctx.quadraticCurveTo(h * (0.3 + reach * 0.4), -h * (0.6 + reach * 0.2), h * (0.25 + reach * 0.7), -h * (0.3 + reach * 0.3)); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-h * 0.08, -h * 0.85); ctx.quadraticCurveTo(-h * 0.25, -h * 0.5, -h * 0.2, -h * 0.2); ctx.stroke();
+    // a gaunt man made of shadow: hunched, a long coat with a ragged hem, the head tilted, too-long arms ending in
+    // thin fingers; drawn as a hard core inside a smoky halo whose edges drift upward
+    const sw = Math.sin(t * 1.5 + seed) * 0.04, tilt = 0.18 + 0.08 * Math.sin(t * 0.9 + seed), r = rngFrom(seed * 7);
+    const body = c => { c.beginPath(); c.moveTo(-h * 0.07, -h * 0.86);
+        c.quadraticCurveTo(-h * 0.17, -h * 0.84, -h * 0.17, -h * 0.74); c.quadraticCurveTo(-h * 0.16, -h * 0.4, -h * 0.13, -h * 0.05);
+        for (let k = 0; k <= 8; k++) { const u = k / 8; c.lineTo(lerp(-h * 0.13, h * 0.13, u), -h * (0.02 + 0.05 * Math.abs(Math.sin(k * 2.3 + t * 2 + seed)))); }
+        c.quadraticCurveTo(h * 0.16, -h * 0.4, h * 0.17, -h * 0.74); c.quadraticCurveTo(h * 0.17, -h * 0.84, h * 0.07, -h * 0.86); c.closePath();
+        const hx0 = h * 0.02, hy0 = -h * 0.93; c.moveTo(hx0 + h * 0.06 * Math.cos(tilt), hy0 + h * 0.06 * Math.sin(tilt)); c.ellipse(hx0, hy0, h * 0.06, h * 0.08, tilt, 0, TAU); };
+    const arms = (c, w) => { c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round';
+        for (const sd of [1, -1]) { const rr = sd > 0 ? reach : reach * 0.6, ex = sd * h * (0.24 + rr * 0.35), ey = -h * (0.5 - rr * 0.1), hx = sd * h * (0.26 + rr * 0.8), hy = -h * (0.2 + rr * 0.32);
+            c.beginPath(); c.moveTo(sd * h * 0.13, -h * 0.8); c.quadraticCurveTo(ex, ey - h * 0.1, hx, hy); c.stroke();
+            for (let f = 0; f < 4; f++) { const fa = Math.atan2(hy - ey, hx - ex) + (f - 1.5) * 0.22 + 0.1 * Math.sin(t * 3 + f + seed); c.lineWidth = w * 0.32; c.beginPath(); c.moveTo(hx, hy); c.quadraticCurveTo(hx + Math.cos(fa) * h * 0.04, hy + Math.sin(fa) * h * 0.04, hx + Math.cos(fa + 0.2 * sd) * h * 0.075, hy + Math.sin(fa + 0.2 * sd) * h * 0.075); c.stroke(); } } };
+    ctx.save(); ctx.translate(x, y); ctx.rotate(sw); ctx.globalAlpha = a;
+    // the halo: wide, soft, rising wisps
+    ctx.save(); ctx.filter = `blur(${Math.max(4, h * 0.03)}px)`; ctx.fillStyle = 'rgba(8,6,14,0.55)'; ctx.strokeStyle = 'rgba(8,6,14,0.55)'; ctx.scale(1.1, 1.03); body(ctx); ctx.fill(); arms(ctx, h * 0.05);
+    for (let k = 0; k < 10; k++) { const ph = (t * (0.3 + r() * 0.3) + r()) % 1, wx = (r() - 0.5) * h * 0.3, wy = -h * (0.1 + r() * 0.8) - ph * h * 0.25; ctx.fillStyle = `rgba(8,6,14,${0.35 * Math.sin(ph * Math.PI)})`; ellipse(ctx, wx + Math.sin(t + k) * h * 0.03, wy, h * 0.04, h * 0.07); ctx.fill(); }
+    ctx.restore();
+    // the core
+    ctx.save(); ctx.filter = `blur(${Math.max(1.5, h * 0.006)}px)`; ctx.fillStyle = 'rgba(6,4,10,0.94)'; ctx.strokeStyle = 'rgba(6,4,10,0.94)'; body(ctx); ctx.fill(); arms(ctx, h * 0.032); ctx.restore();
+    // two faint points where eyes would be
+    ctx.save(); ctx.translate(h * 0.02, -h * 0.93); ctx.rotate(tilt); ctx.fillStyle = `rgba(255,220,190,${0.25 + 0.2 * reach})`; ellipse(ctx, -h * 0.022, -h * 0.005, h * 0.008, h * 0.004); ctx.fill(); ellipse(ctx, h * 0.022, -h * 0.005, h * 0.008, h * 0.004); ctx.fill(); ctx.restore();
     ctx.restore();
 }
 // O1 · 24.000 – 25.714: the ward breathes; on the 24.857 riser the shadows on the wall stand up off the floor
@@ -176,22 +211,67 @@ shot(25.7143, 27.4286, (ctx, lt, t, dur) => {
     flash(ctx, 0.18 * svHit(t, 26.5714, 0.08), '255,240,220');
     svLids(ctx, 0.18 + 0.08 * Math.sin(t * 1.9), { col: '#08040a' });
 }, { post: { grade: 'rgba(80,60,130,0.3)', vig: 1 }, name: 'O2 halluc: the ceiling eye' });
-// P1 · 27.429 – 29.143: home. The wall carpet, close: its medallions open into eyes, two on each accent, all on him
+// P1 · 27.429 – 29.143: home. The wall carpet, close. The ornament itself turns into eyes: each blue diamond bends
+// into an almond of lids, its gold centre swells into an amber iris, the red knot at the middle dilates into a pupil -
+// two medallions per accent. Then they behave as one creature: all pupils dart together on the dombra accents, blink
+// together, and on the last accent narrow into a ram's horizontal slits. The border ornament crawls. The camera rushes
+// into one pupil, which becomes the dark round of the tea (P2).
+const P1_ACC = [27.4286, 27.75, 28.2857, 28.9286];
+function svCarpetEye(c, mx, my, t, m, look, blink, slit, seed) {
+    // m: 0 the medallion as woven, 1 a wide-open eye. The lens shape is a pair of parabolas: at m=0 they meet the
+    // diamond's four points; opening widens the corners and swells the lids
+    const wx = lerp(70, 86, m), up = lerp(140, 104, m) * (1 - blink), lo = lerp(140, 84, m) * (1 - blink * 0.9), br = 1 + 0.03 * Math.sin(t * 2.3 + seed);
+    c.save(); c.translate(mx, my); c.scale(br, br);
+    const lens = () => { c.beginPath(); c.moveTo(-wx, 0); c.quadraticCurveTo(0, -up, wx, 0); c.quadraticCurveTo(0, lo, -wx, 0); c.closePath(); };
+    // the field: woven blue becoming a wet ivory white with red threads
+    lens(); c.fillStyle = col(mix('#1e2a5a', '#efe4d6', m)); c.fill();
+    c.save(); lens(); c.clip();
+    if (m > 0.2) { c.strokeStyle = `rgba(170,40,40,${0.45 * m})`; c.lineWidth = 1.6; const r = rngFrom(seed); for (let k = 0; k < 9; k++) { const a = r() * TAU; c.beginPath(); c.moveTo(Math.cos(a) * wx, Math.sin(a) * 40); c.quadraticCurveTo(Math.cos(a) * 40 + (r() - 0.5) * 20, Math.sin(a) * 20, Math.cos(a) * 24, Math.sin(a) * 14); c.stroke(); } }
+    // the iris: the gold inner diamond rounding into a disc, amber, with a ring of the carpet's border pattern
+    const ix = look[0] * 26 * m, iy = look[1] * 14 * m, ir = lerp(30, 36, m), round = m;
+    c.fillStyle = rg(c, ix, iy, 3, ir, [[0, col(mix('#e8c890', '#f0b040', m))], [0.6, col(mix('#e8c890', '#b8701a', m))], [1, col(mix('#e8c890', '#4a2a10', m))]]);
+    c.beginPath(); for (let k = 0; k <= 32; k++) { const a = k / 32 * TAU, dd = ir * lerp(1 / (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a))), 1, round); c.lineTo(ix + Math.cos(a) * dd, iy + Math.sin(a) * dd); } c.fill();
+    if (m > 0.3) { c.strokeStyle = `rgba(90,14,18,${0.6 * m})`; c.lineWidth = 2; for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; c.beginPath(); c.moveTo(ix + Math.cos(a) * ir * 0.5, iy + Math.sin(a) * ir * 0.5); c.lineTo(ix + Math.cos(a) * ir * 0.92, iy + Math.sin(a) * ir * 0.92); c.stroke(); } }
+    // the pupil: the red knot dilating to black, then a ram's horizontal slit on the last accent
+    const pr = lerp(10, 15, m), ph = lerp(pr, 4, slit), pw = lerp(pr, 24, slit);
+    c.fillStyle = col(mix('#5a0e12', '#050304', m)); ellipse(c, ix, iy, pw, ph); c.fill();
+    if (m > 0.4) { c.fillStyle = `rgba(255,255,255,${0.85 * m})`; ellipse(c, ix - 12, iy - 12, 6, 4); c.fill(); }
+    // the upper lid's shadow on the eyeball
+    c.fillStyle = lg(c, 0, -up * 0.5, 0, 0, [[0, `rgba(30,6,8,${0.55 * m})`], [1, 'rgba(0,0,0,0)']]); c.fillRect(-wx, -up, 2 * wx, up * 0.6);
+    c.restore();
+    // the outline: the gold woven border becomes a lash-line
+    lens(); c.strokeStyle = col(mix('#e8c890', '#2a0a0a', m)); c.lineWidth = lerp(4, 6, m); c.stroke();
+    if (m > 0.5) { c.strokeStyle = `rgba(30,8,8,${m})`; c.lineWidth = 3; for (let k = 1; k < 8; k++) { const u = k / 8, x = lerp(-wx, wx, u), y = -up * 0.5 * (1 - (2 * u - 1) ** 2); c.beginPath(); c.moveTo(x, y); c.lineTo(x * 1.08, y - 14 * m); c.stroke(); } }
+    c.restore();
+}
 shot(27.4286, 29.1429, (ctx, lt, t, dur) => {
-    const buf = pooled('halP', W, H), b = buf.getContext('2d'), acc = [27.4286, 27.75, 28.2857, 28.9286];
+    const buf = pooled('halP', W, H), b = buf.getContext('2d'), acc = P1_ACC;
     b.setTransform(1, 0, 0, 1, 0, 0); b.fillStyle = '#000'; b.fillRect(0, 0, W, H);
-    const cam = { x: -424 + 30 * Math.sin(t * 0.6), y: -467 + 20 * Math.sin(t * 0.5), z: 1.9 + 0.12 * lt, r: -0.04 * Math.sin(t * 0.7) };
+    const kick = svPls(svEv('beat'), t, 0.12), cam = { x: -424 + 30 * Math.sin(t * 0.6), y: -467 + 20 * Math.sin(t * 0.5), z: (1.9 + 0.12 * lt) * (1 + 0.012 * kick), r: -0.04 * Math.sin(t * 0.7) };
     svKitchen(b, t, cam, { clockK: -900 });
-    L(b, cam, 0.92, () => { const order = [[0, 1], [1, 2], [0, 0], [1, 3], [1, 0], [0, 3], [0, 2], [1, 1]];
-        order.forEach(([i, j], q) => { const te = acc[Math.floor(q / 2)] + (q % 2) * 0.05, op = t < te ? 0 : svStep(t, te, 0.09, 0.15); if (op <= 0.01) return;
-            const mx = -120 + 150 + i * 260, my = 120 + 150 + j * 175, gx = Math.sin(t * 0.9 + q) * 6 + 10 * svPls(SV_ACC, t, 0.1) * (q % 2 ? 1 : -1), o2 = Math.min(op, 1.1);
-            b.save(); b.beginPath(); b.moveTo(mx - 62, my); b.quadraticCurveTo(mx, my - 52 * o2, mx + 62, my); b.quadraticCurveTo(mx, my + 52 * o2, mx - 62, my); b.closePath(); b.fillStyle = '#efe6da'; b.fill(); b.clip();
-            b.fillStyle = rg(b, mx + gx, my, 4, 30, [[0, '#120a08'], [0.45, '#4a2a18'], [1, '#2a1810']]); ellipse(b, mx + gx, my, 30, 30); b.fill(); b.fillStyle = '#050304'; ellipse(b, mx + gx, my, 13, 13); b.fill(); b.fillStyle = '#fff'; ellipse(b, mx + gx - 9, my - 9, 5, 4); b.fill();
-            b.fillStyle = 'rgba(0,0,0,0.3)'; b.fillRect(mx - 70, my - 60, 140, 26); b.restore(); }); });
-    b.fillStyle = 'rgba(30,10,50,0.3)'; b.fillRect(0, 0, W, H);
-    svWarpDraw(ctx, buf, t, 0.45 + 0.25 * svPls(acc, t, 0.25), { dx: 1, sx: 1.2 });
-    ctx.save(); ctx.globalAlpha = 0.2 * svPls(acc, t, 0.2); ctx.globalCompositeOperation = 'screen'; ctx.drawImage(buf, 16, 0); ctx.restore();
-    svLids(ctx, 0.1 + 0.08 * Math.sin(t * 1.3), { col: '#08040a' });
+    // the pupils move as one: a new target on each dombra accent, snapping (saccade) and holding
+    const sacc = SV_ACC.filter(a => a >= 27.4 && a <= t), si = sacc.length, look = [[0, 0], [-0.8, 0.1], [0.7, -0.3], [0, 0.5], [-0.5, -0.5], [0.8, 0.3], [0, 0]][si % 7];
+    const blink = Math.max(svHit(t, 28.5714, 0.06), svHit(t, 28.7143, 0.05)) * (t > 28.55 ? 1 : 0), slit = smooth(span(t, 28.93, 29.0));
+    let target = null;
+    L(b, cam, 0.92, () => {
+        const order = [[0, 1], [1, 2], [0, 0], [1, 3], [1, 0], [0, 3], [0, 2], [1, 1]];
+        // the border ornament crawls clockwise around the carpet, faster after each accent
+        const crawl = t * 40 + 120 * acc.filter(a => t >= a).length + 40 * svPls(acc, t, 0.2);
+        b.save(); b.beginPath(); b.rect(-120, 120, 560, 820); b.rect(-120 + 30, 120 + 30, 500, 760); b.clip('evenodd');
+        for (let k = 0; k < 60; k++) { const d = ((k * 46.5 + crawl) % 2760 + 2760) % 2760; let x, y; if (d < 560) { x = d; y = 8; } else if (d < 1380) { x = 536; y = d - 560; } else if (d < 1940) { x = 560 - (d - 1380); y = 796; } else { x = 8; y = 820 - (d - 1940); }
+            b.fillStyle = k % 2 ? '#e8c890' : '#1e2a5a'; b.fillRect(-120 + x - 9, 120 + y - 8, 18, 16); }
+        b.restore();
+        order.forEach(([i, j], q) => { const te = acc[Math.floor(q / 2)] + (q % 2) * 0.054, m = t < te ? 0 : Math.min(1.08, svStep(t, te, 0.16, 0.12));
+            const mx = -120 + 150 + i * 260, my = 120 + 150 + j * 175; svCarpetEye(b, mx, my, t, m, look, blink, slit, q + 3);
+            if (i === 0 && j === 2) { const T = b.getTransform(); target = [T.a * mx + T.c * my + T.e, T.b * mx + T.d * my + T.f]; } });
+    });
+    b.fillStyle = 'rgba(30,10,50,0.28)'; b.fillRect(0, 0, W, H);
+    // the rush into one pupil in the last quarter second
+    const rush = easeIn(span(t, 28.96, 29.1429), 2.6);
+    if (rush > 0 && target) { const z = 1 + 9 * rush, tmp = pooled('halP_z', W, H), tc = tmp.getContext('2d'); tc.setTransform(1, 0, 0, 1, 0, 0); tc.drawImage(buf, 0, 0); b.setTransform(1, 0, 0, 1, 0, 0); b.fillStyle = '#050304'; b.fillRect(0, 0, W, H); b.translate(lerp(W / 2, target[0], 1) , target[1]); b.translate(-target[0] * z + (W / 2 - target[0]) * rush * 0, 0); b.setTransform(z, 0, 0, z, W / 2 - target[0] * z, H / 2 - target[1] * z); b.drawImage(tmp, 0, 0); b.setTransform(1, 0, 0, 1, 0, 0); }
+    svWarpDraw(ctx, buf, t, 0.4 + 0.25 * svPls(acc, t, 0.25) + 0.3 * kick * 0.3, { dx: 1, sx: 1.2 });
+    ctx.save(); ctx.globalAlpha = 0.22 * svPls(SV_ACC, t, 0.12); ctx.globalCompositeOperation = 'screen'; ctx.drawImage(buf, 18, 0); ctx.filter = 'hue-rotate(160deg)'; ctx.drawImage(buf, -18, 0); ctx.restore();
+    svLids(ctx, 0.1 + 0.08 * Math.sin(t * 1.3) + 0.5 * blink, { col: '#08040a' });
 }, { post: { grade: 'rgba(80,60,130,0.32)', vig: 1 }, name: 'P1 halluc: the carpet watches' });
 // P2 · 29.143 – 30.536: he looks down into his tea. His reflection is asleep - then on the kobyz notes it opens its eyes
 // (29.143), looks aside (29.786), stares (30.214); the dombra accents ripple the surface
@@ -214,26 +294,43 @@ shot(29.1429, 30.5357, (ctx, lt, t, dur) => {
     ctx.fillStyle = 'rgba(255,240,210,0.35)'; ellipse(ctx, cx - 160, cy - 220, 120, 40, -0.4); ctx.fill(); ctx.restore();
     svLids(ctx, 0.12 + 0.08 * Math.sin(t * 1.5), { col: '#08040a' });
 }, { post: { grade: 'rgba(90,60,120,0.28)', vig: 1 }, name: 'P2 halluc: the reflection wakes' });
-// P3 · 30.536 – 32.571: the kitchen doorway stretches into a corridor of doorways. At its far end a man made of shadow;
-// on each accent he is one doorway nearer (30.857 31.179 31.714 32.357); the corridor breathes; cut on the kobyz peak
+// P3 · 30.536 – 32.571: the kitchen doorway stretches into a corridor of doorways that twists as it recedes (each
+// frame rolled a little further). A red runner with the carpet's ornament leads into it. The ceiling lamps die from the
+// far end toward us on the dombra run; side doors slam on the accents; at its end a man made of shadow comes one
+// doorway nearer on each accent, his arms lengthening along the walls; cut on the kobyz peak.
 shot(30.5357, 32.5714, (ctx, lt, t, dur) => {
     const buf = pooled('halP3', W, H), b = buf.getContext('2d'), acc = [30.5357, 30.8571, 31.1786, 31.7143, 32.3571], st = acc.filter(a => t >= a).length;
     b.setTransform(1, 0, 0, 1, 0, 0); b.fillStyle = '#0a0608'; b.fillRect(0, 0, W, H);
-    const vx = 540 + 30 * Math.sin(t * 0.8), vy = 880, N = 12, br = 0.04 * Math.sin(t * 2.2);
-    for (let k = N; k >= 0; k--) { const z = 1 + k * (0.55 + br), s = 1 / z, w = 760 * s, h = 1500 * s, x = vx - w / 2, y = vy - h * 0.55;
-        // the walls between this frame and the next: wallpaper and the green dado, darker with depth
-        const s2 = 1 / (1 + (k + 1) * (0.55 + br)), w2 = 760 * s2, h2 = 1500 * s2, x2 = vx - w2 / 2, y2 = vy - h2 * 0.55, dk = clamp(k / N);
-        b.fillStyle = col(mix('#a89880', '#1a1418', dk)); b.beginPath(); b.moveTo(x, y); b.lineTo(x2, y2); b.lineTo(x2, y2 + h2 * 0.6); b.lineTo(x, y + h * 0.6); b.fill(); b.beginPath(); b.moveTo(x + w, y); b.lineTo(x2 + w2, y2); b.lineTo(x2 + w2, y2 + h2 * 0.6); b.lineTo(x + w, y + h * 0.6); b.fill();
-        b.fillStyle = col(mix('#5a8a82', '#0e1414', dk)); b.beginPath(); b.moveTo(x, y + h * 0.6); b.lineTo(x2, y2 + h2 * 0.6); b.lineTo(x2, y2 + h2); b.lineTo(x, y + h); b.fill(); b.beginPath(); b.moveTo(x + w, y + h * 0.6); b.lineTo(x2 + w2, y2 + h2 * 0.6); b.lineTo(x2 + w2, y2 + h2); b.lineTo(x + w, y + h); b.fill();
-        b.fillStyle = col(mix('#5a3020', '#0a0606', dk)); b.beginPath(); b.moveTo(x, y + h); b.lineTo(x2, y2 + h2); b.lineTo(x2 + w2, y2 + h2); b.lineTo(x + w, y + h); b.fill();
-        b.fillStyle = col(mix('#d8d0c0', '#14100e', dk)); b.beginPath(); b.moveTo(x, y); b.lineTo(x2, y2); b.lineTo(x2 + w2, y2); b.lineTo(x + w, y); b.fill();
-        b.strokeStyle = col(mix('#f0ece4', '#1a1614', dk)); b.lineWidth = 30 * s; b.strokeRect(x, y, w, h); }
-    // the light at the end, and him: one doorway nearer on each accent
-    glow(b, vx, vy - 40, 200, 'rgba(255,230,190,1)', 0.6);
-    const dIdx = [11, 8, 6, 4, 2, 0.35][st] ?? 0.35, zf = 1 + dIdx * 0.55, sf = 1 / zf, fh = 1380 * sf;
-    svShadowFigure(b, vx + 20 * sf * Math.sin(t * 3), vy - 1500 * sf * 0.55 + 1500 * sf, fh, t, 1, 9, 0.3 + 0.1 * st);
-    b.fillStyle = 'rgba(30,10,50,0.3)'; b.fillRect(0, 0, W, H);
+    const vx = 540 + 30 * Math.sin(t * 0.8), vy = 880, N = 12, br = 0.04 * Math.sin(t * 2.2), tw = (0.035 + 0.025 * Math.sin(t * 0.9)) * (1 + 0.8 * smooth(lt / dur)) + 0.03 * svPls(acc, t, 0.25);
+    const runs = SV_ACC.filter(a => a >= 30.5 && a <= t).length;
+    const fr = k => { const z = 1 + k * (0.55 + br), s = 1 / z, w = 760 * s, h = 1500 * s, a = tw * k, ca = Math.cos(a), sa = Math.sin(a);
+        const pts = [[-w / 2, -h * 0.55], [w / 2, -h * 0.55], [w / 2, h * 0.45], [-w / 2, h * 0.45]].map(([x, y]) => [vx + x * ca - y * sa, vy + x * sa + y * ca]); return { pts, s, k }; };
+    const quad = (A, B, C, D, c) => { b.fillStyle = c; b.beginPath(); b.moveTo(...A); b.lineTo(...B); b.lineTo(...C); b.lineTo(...D); b.closePath(); b.fill(); };
+    const L4 = (P, Q, u) => [lerp(P[0], Q[0], u), lerp(P[1], Q[1], u)];
+    for (let k = N; k >= 0; k--) { const F = fr(k), G = fr(k + 1), dk = clamp(k / N), [a0, a1, a2, a3] = F.pts, [b0, b1, b2, b3] = G.pts;
+        const lit = k <= N - runs * 1.6 ? 1 : 0.25, fl = lit === 1 ? 0.85 + 0.15 * Math.sin(t * 40 + k * 3) : 1, dark = c => col(mix(c, '#0a0608', clamp(dk * 0.9 + (1 - lit) * 0.6))), dk2 = dk;
+        // walls: wallpaper over the green dado; ceiling; the red runner on the floor
+        const aU = L4(a0, a3, 0.6), bU = L4(b0, b3, 0.6), aR = L4(a1, a2, 0.6), bR = L4(b1, b2, 0.6);
+        quad(a0, b0, bU, aU, dark('#a89880')); quad(a1, b1, bR, aR, dark('#9a8a74'));
+        quad(aU, bU, b3, a3, dark('#5a8a82')); quad(aR, bR, b2, a2, dark('#4e7a72'));
+        quad(a0, a1, b1, b0, dark('#d8d0c0'));
+        quad(a3, a2, b2, b3, dark('#5a3020')); { const r0 = L4(a3, a2, 0.28), r1 = L4(a3, a2, 0.72), s0 = L4(b3, b2, 0.28), s1 = L4(b3, b2, 0.72); quad(r0, r1, s1, s0, dark('#8a1a1e'));
+            const m0 = L4(r0, s0, 0.5), m1 = L4(r1, s1, 0.5), mc = L4(m0, m1, 0.5); b.fillStyle = dark('#1e2a5a'); b.beginPath(); b.moveTo(...L4(r0, r1, 0.5)); b.lineTo(...L4(m0, m1, 0.15)); b.lineTo(...L4(s0, s1, 0.5)); b.lineTo(...L4(m0, m1, 0.85)); b.closePath(); b.fill(); b.fillStyle = dark('#e8c890'); ellipse(b, mc[0], mc[1], 6 * F.s, 4 * F.s); b.fill(); }
+        // a side door in every other segment; it slams shut (goes dark) on an accent
+        if (k % 2 === 1 && k < N) { const side = (k >> 1) % 2 ? [a1, b1, b2, a2] : [a0, b0, b3, a3], P = L4(side[0], side[1], 0.25), Q = L4(side[0], side[1], 0.75), P2 = L4(side[3], side[2], 0.25), Q2 = L4(side[3], side[2], 0.75), top = u => L4(L4(P, P2, 0.2), L4(Q, Q2, 0.2), u);
+            const slam = acc.findIndex(a => Math.abs(k - (N - 2 - acc.indexOf(a) * 2)) < 1); const open = slam >= 0 && t >= acc[slam] ? 0 : 1, sh = slam >= 0 ? svHit(t, acc[slam], 0.08) : 0;
+            quad(top(0), top(1), Q2, P2, dark(open ? '#2a1a10' : '#6a5040')); if (open) { b.fillStyle = `rgba(255,220,160,${0.18 * lit})`; b.beginPath(); b.moveTo(...top(0.1)); b.lineTo(...top(0.9)); b.lineTo(...L4(Q2, P2, 0.1)); b.lineTo(...L4(Q2, P2, 0.9)); b.closePath(); b.fill(); }
+            if (sh > 0.01) { b.strokeStyle = `rgba(255,240,220,${0.6 * sh})`; b.lineWidth = 6 * F.s; b.beginPath(); b.moveTo(...top(0)); b.lineTo(...top(1)); b.lineTo(...Q2); b.lineTo(...P2); b.closePath(); b.stroke(); } }
+        // the doorframe, and its ceiling lamp (lit ones die from the far end as the run goes on)
+        b.strokeStyle = dark('#f0ece4'); b.lineWidth = 30 * F.s; b.beginPath(); b.moveTo(...a0); b.lineTo(...a1); b.lineTo(...a2); b.lineTo(...a3); b.closePath(); b.stroke();
+        const lc = L4(L4(a0, a1, 0.5), L4(b0, b1, 0.5), 0.5); if (lit === 1) { glow(b, lc[0], lc[1] + 30 * F.s, 260 * F.s, 'rgba(255,230,190,1)', 0.35 * fl * (1 - dk2 * 0.6)); } b.fillStyle = lit === 1 ? '#fff0d0' : '#3a3430'; ellipse(b, lc[0], lc[1] + 10 * F.s, 50 * F.s, 18 * F.s); b.fill(); }
+    glow(b, vx, vy - 40, 200, 'rgba(255,230,190,1)', 0.5 * (st < 5 ? 1 : 0.3));
+    // him: one doorway nearer on each accent; arms reaching along the walls as he closes in
+    const dIdx = [11, 8, 6, 4, 2, 0.35][st] ?? 0.35, zf = 1 + dIdx * 0.55, sf = 1 / zf, fh = 1380 * sf, tws = tw * dIdx, step = svHit(t, acc[Math.max(0, st - 1)], 0.12);
+    b.save(); b.translate(vx, vy); b.rotate(tws); b.translate(-vx, -vy); svShadowFigure(b, vx + 20 * sf * Math.sin(t * 3), vy + 1500 * sf * 0.45 + 30 * sf * step, fh * (1 + 0.04 * step), t, 1, 9, 0.3 + 0.18 * st); b.restore();
+    b.fillStyle = 'rgba(30,10,50,0.28)'; b.fillRect(0, 0, W, H);
     svWarpDraw(ctx, buf, t, 0.3 + 0.35 * svPls(acc, t, 0.18), { dx: 0.8, sx: 0.8 });
+    ctx.save(); ctx.globalAlpha = 0.2 * svPls(acc, t, 0.15); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'hue-rotate(180deg)'; ctx.drawImage(buf, -14, 0); ctx.restore();
     flash(ctx, 0.12 * svHit(t, acc[st - 1] ?? -9, 0.06), '20,0,30');
     svLids(ctx, 0.12 + 0.12 * smooth(span(t, 32.2, 32.55)) + 0.06 * Math.sin(t * 1.5), { col: '#08040a' });
 }, { post: { grade: 'rgba(80,50,120,0.32)', vig: 1 }, name: 'P3 halluc: the corridor' });

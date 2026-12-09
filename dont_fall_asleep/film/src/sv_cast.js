@@ -114,24 +114,36 @@ function svKerchiefBack(ctx, P, e, Lt, t, fx) {
     ctx.restore();
 }
 function svKerchief(ctx, P, e, Lt, t, fx) {
-    const [c1, c2] = P.scarf, lx = Lt.x ?? 0.5, key = Lt.key || '#ffe0b0';
-    // a little hair at the parting under the folded front edge
-    ctx.fillStyle = P.hairCol || '#2a1a12'; ctx.beginPath(); ctx.moveTo(-120 + fx(4), -150); ctx.quadraticCurveTo(fx(8), -190, 120 + fx(4), -150); ctx.quadraticCurveTo(fx(8), -170, -120 + fx(4), -150); ctx.fill();
-    const pts = [[-160 + fx(-14), 40], [-174 + fx(-14), -80], [-140 + fx(-10), -218], [fx(-8), -270], [140 + fx(-10), -218], [172 + fx(-14), -80], [158 + fx(-14), 40], [150 + fx(-12), 80], [150 + fx(-8), 10], [134 + fx(-6), -120], [70 + fx(2), -168], [fx(6), -176], [-70 + fx(2), -168], [-134 + fx(-6), -120], [-150 + fx(-8), 10], [-158 + fx(-12), 96]];
-    const path = () => smoothPath(ctx, pts, true, 0.6);
-    ctx.save(); ctx.translate(0, 14); ctx.globalAlpha = 0.3; ctx.filter = 'blur(6px)'; path(); ctx.fillStyle = col(P.skin.dark); ctx.fill(); ctx.restore();
-    path(); ctx.fillStyle = rg(ctx, lx * 80, -220, 10, 300, [[0, ttLt(c1, 0.12)], [0.65, c1], [1, ttD(c1, 0.45)]]); ctx.fill();
+    // a cotton oramal tied at the nape: it sits back from the hairline (a band of hair and the parting show), rolls into
+    // a soft hem along the face, swells over the crown, and falls loose past the jaw on both sides with a wavy edge
+    const [c1, c2] = P.scarf, lx = Lt.x ?? 0.5, key = Lt.key || '#ffe0b0', sway = fbm(t * 1.1, (P.seed || 1) + 4) * 6 + (e.hairLag || 0) * 14;
+    // the hair band under the hem, with a centre parting
+    ctx.fillStyle = P.hairCol || '#2a1a12'; ctx.beginPath(); ctx.moveTo(-136 + fx(-6), -96); ctx.quadraticCurveTo(-120 + fx(0), -168, fx(6), -184); ctx.quadraticCurveTo(120 + fx(0), -168, 136 + fx(-6), -96); ctx.quadraticCurveTo(110 + fx(0), -140, fx(6), -150); ctx.quadraticCurveTo(-110 + fx(0), -140, -136 + fx(-6), -96); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 2; for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(fx(6) + sd * 6, -180 + k * 3); ctx.quadraticCurveTo(sd * (50 + k * 14) + fx(2), -170 + k * 5, sd * (120 - k * 4) + fx(-4), -110 + k * 4); ctx.stroke(); }
+    ctx.strokeStyle = col(ttLt(P.skin.base, 0.1), 0.8); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(fx(6), -184); ctx.lineTo(fx(6), -152); ctx.stroke();
+    const pts = [[-150 + fx(-12), 150], [-178 + fx(-16), 40], [-182 + fx(-14), -90], [-146 + fx(-10), -236], [fx(-8), -292], [146 + fx(-10), -236], [184 + fx(-14), -90], [182 + fx(-16), 40], [196 + fx(-14) + sway, 196], [176 + fx(-12) + sway * 0.6, 214], [158 + fx(-12), 200], [148 + fx(-10), 90],
+        [146 + fx(-8), -40], [132 + fx(-4), -150], [70 + fx(2), -196], [fx(6), -204], [-70 + fx(2), -196], [-132 + fx(-4), -150], [-146 + fx(-8), -40], [-150 + fx(-10), 90], [-160 + fx(-12), 200], [-178 + fx(-12) + sway * 0.6, 214], [-198 + fx(-14) + sway, 196]];
+    const path = () => smoothPath(ctx, pts, true, 0.55);
+    ctx.save(); ctx.translate(0, 16); ctx.globalAlpha = 0.32; ctx.filter = 'blur(8px)'; path(); ctx.fillStyle = col(P.skin.dark); ctx.fill(); ctx.restore();
+    path(); ctx.fillStyle = rg(ctx, (lx - 0.5) * 160, -230, 10, 330, [[0, ttLt(c1, 0.14)], [0.6, c1], [1, ttD(c1, 0.5)]]); ctx.fill();
     ctx.save(); path(); ctx.clip();
-    // print: small flowers / paisley drops in the second colour, and a border band along the face opening
-    const r = rngFrom((P.seed || 1) * 3); for (let k = 0; k < 120; k++) { const x = -190 + r() * 380, y = -290 + r() * 420, s = 3 + r() * 4;
-        ctx.fillStyle = col(c2, 0.22); ctx.save(); ctx.translate(x, y); ctx.rotate(r() * 6); ellipse(ctx, 0, 0, s * 0.7, s * 0.45); ctx.fill(); ctx.fillStyle = col(ttLt(c1, 0.5), 0.6); ellipse(ctx, s * 0.6, 0, s * 0.35, s * 0.35); ctx.fill(); ctx.restore(); }
-    ctx.strokeStyle = col(ttD(c1, 0.25), 0.5); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-150 + fx(-8), 110); ctx.quadraticCurveTo(-150 + fx(-8), -150, fx(6), -192); ctx.quadraticCurveTo(150 + fx(-8), -150, 150 + fx(-8), 110); ctx.stroke();
-    // folds radiating from the knot behind, the key light on the crown
-    ctx.strokeStyle = col(ttD(c1, 0.6), 0.35); ctx.lineWidth = 4; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(-170 + k * 66 + fx(-6), -250 + Math.abs(k - 2.5) * 30); ctx.quadraticCurveTo(-150 + k * 60, -60, -120 + k * 48, 120); ctx.stroke(); }
-    ctx.fillStyle = rg(ctx, lx * 70, -210, 4, 170, [[0, col(key, 0.16 * (Lt.k ?? 1))], [1, col(key, 0)]]); ctx.fillRect(-220, -320, 440, 460);
-    ctx.fillStyle = lg(ctx, 0, -40, 0, 130, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.35)']]); ctx.fillRect(-220, -40, 440, 180);
+    // the print: paisley drops (buta) and small rosettes in the second colour, a border band along the hem
+    const r = rngFrom((P.seed || 1) * 3); for (let k = 0; k < 70; k++) { const x = -200 + r() * 400, y = -300 + r() * 520, sz = 7 + r() * 6, a = r() * 6;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = col(c2, 0.42); ctx.beginPath(); ctx.moveTo(0, -sz); ctx.bezierCurveTo(sz * 1.2, -sz * 0.6, sz * 0.8, sz, 0, sz); ctx.bezierCurveTo(-sz * 0.9, sz * 0.8, -sz * 0.7, -sz * 0.2, 0, -sz); ctx.fill();
+        ctx.fillStyle = col(ttD(c1, 0.4), 0.5); ellipse(ctx, 0, sz * 0.2, sz * 0.3, sz * 0.3); ctx.fill(); ctx.restore(); }
+    for (let k = 0; k < 40; k++) { const x = -200 + r() * 400, y = -300 + r() * 520; ctx.fillStyle = col(ttLt(c1, 0.55), 0.45); for (let q = 0; q < 5; q++) { ellipse(ctx, x + Math.cos(q * 1.257) * 4, y + Math.sin(q * 1.257) * 4, 2.2, 2.2); ctx.fill(); } }
+    // creases: from the temples sweeping back and down to the knot, and loose ones in the hanging sides
+    ctx.lineCap = 'round'; for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) { ctx.strokeStyle = col(ttD(c1, 0.6), 0.32); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(sd * (40 + k * 30) + fx(-4), -250 + k * 18); ctx.quadraticCurveTo(sd * (150 + k * 6) + fx(-10), -150 + k * 40, sd * (168 - k * 6) + fx(-14), 20 + k * 50); ctx.stroke();
+        ctx.strokeStyle = col(ttLt(c1, 0.25), 0.18); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(sd * (52 + k * 30) + fx(-4), -246 + k * 18); ctx.quadraticCurveTo(sd * (160 + k * 6) + fx(-10), -146 + k * 40, sd * (176 - k * 6) + fx(-14), 24 + k * 50); ctx.stroke(); }
+    ctx.fillStyle = rg(ctx, (lx - 0.5) * 140, -230, 4, 190, [[0, col(key, 0.2 * (Lt.k ?? 1))], [1, col(key, 0)]]); ctx.fillRect(-230, -330, 460, 560);
+    ctx.fillStyle = lg(ctx, 0, 0, 0, 220, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.4)']]); ctx.fillRect(-230, 0, 460, 230);
     ctx.restore();
-    ctx.strokeStyle = col(ttD(c1, 0.5), 0.3); ctx.lineWidth = 2; path(); ctx.stroke();
+    // the rolled hem along the face: a light ridge with a soft shadow under it on the hair and brow
+    const hem = () => { ctx.beginPath(); ctx.moveTo(-150 + fx(-10), 110); ctx.quadraticCurveTo(-148 + fx(-8), -110, -96 + fx(-2), -176); ctx.quadraticCurveTo(fx(6), -214, 96 + fx(-2), -176); ctx.quadraticCurveTo(148 + fx(-8), -110, 150 + fx(-10), 110); };
+    ctx.save(); ctx.globalAlpha = 0.35; ctx.filter = 'blur(5px)'; ctx.translate(0, 10); hem(); ctx.strokeStyle = 'rgba(0,0,0,1)'; ctx.lineWidth = 16; ctx.stroke(); ctx.restore();
+    hem(); ctx.strokeStyle = ttD(c1, 0.15); ctx.lineWidth = 18; ctx.stroke(); hem(); ctx.strokeStyle = col(ttLt(c1, 0.3), 0.7); ctx.lineWidth = 5; ctx.stroke();
+    hem(); ctx.strokeStyle = col(c2, 0.55); ctx.setLineDash([10, 9]); ctx.lineWidth = 3; ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = col(ttD(c1, 0.5), 0.35); ctx.lineWidth = 2; path(); ctx.stroke();
 }
 // white nylon school bows (bantiki) on the braids
 function svBows(ctx, P, e, t, fx) {

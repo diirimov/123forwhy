@@ -26,6 +26,11 @@ ap.add_argument('--voice-rms', type=float, default=-12.5); ap.add_argument('--ga
                help='overall trim in dB (the only other allowed change); breaks bit-identity by design')
 ap.add_argument('--voice-peak', type=float, default=-6.0, help='voice peak ceiling, dBFS')
 ap.add_argument('--no-voice-chain', action='store_true', help='use the narration WAV exactly as rendered')
+ap.add_argument('--voice-lufs', type=float, default=None, help='V2: set the processed voice to this integrated LUFS '
+               '(after a look-ahead limiter at --voice-peak) instead of --voice-rms')
+ap.add_argument('--clarity', action='store_true', help='V2: extra phone-speaker clarity (HP 110 Hz, -2 dB @ 320 Hz mud, '
+               '+2 dB @ 2 kHz, second 2:1 leveller)')
+ap.add_argument('--save-voice', default=None, help='write the processed voice stem (mono, as placed in the mix) here')
 A = ap.parse_args()
 
 db = lambda x: 10 ** (x / 20)
@@ -55,9 +60,30 @@ if not A.no_voice_chain:
     v = signal.sosfilt(signal.butter(2, 90, 'hp', fs=SR, output='sos'), v)
     v = biquad_peq(v, 230, 1.5, 1.0); v = biquad_peq(v, 3200, 3.0, 0.9); v = biquad_peq(v, 7500, -2.0, 1.0)
     v = compress(v, -22, 3.0, 0.004, 0.08)
-    v = v / np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2)) * db(A.voice_rms)
-    v = v * min(1.0, db(A.voice_peak) / np.abs(v).max())
+    if A.clarity:
+        v = signal.sosfilt(signal.butter(2, 110, 'hp', fs=SR, output='sos'), v)
+        v = biquad_peq(v, 320, -2.0, 1.2); v = biquad_peq(v, 2000, 2.0, 1.0)
+        v = compress(v / np.abs(v).max() * 0.5, -24, 2.0, 0.010, 0.15)
+    if A.voice_lufs is None:
+        v = v / np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2)) * db(A.voice_rms)
+        v = v * min(1.0, db(A.voice_peak) / np.abs(v).max())
+    else:
+        import pyloudnorm as pyln
+        meter = pyln.Meter(SR)
+        def limit(x, ceil, la=0.003, rel=0.06):
+            # look-ahead peak limiter: gain = min over the look-ahead window of ceil/|x|, smoothed on release
+            n = int(la * SR); need = np.minimum(1.0, ceil / np.maximum(np.abs(x), 1e-9))
+            need = np.minimum.reduce([np.roll(need, -k) for k in range(n)]); g = np.empty_like(need); e = 1.0
+            kr = np.exp(-1 / (rel * SR)); ka = np.exp(-1 / (0.001 * SR))
+            for i, q in enumerate(need):
+                e = ka * e + (1 - ka) * q if q < e else kr * e + (1 - kr) * q
+                g[i] = min(e, q)
+            return x * g
+        for _ in range(6):  # converge: scale to the loudness target, limit the peaks, repeat
+            v = v * db(A.voice_lufs - meter.integrated_loudness(v)); v = limit(v, db(A.voice_peak))
+        print('voice LUFS', round(meter.integrated_loudness(v), 2))
     print('voice rms (speech) dBFS', round(20 * np.log10(np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2))), 2), 'peak', round(20 * np.log10(np.abs(v).max()), 2))
+if A.save_voice: sf.write(A.save_voice, v, SR, subtype='PCM_24')
 v = np.repeat(v[:, None], mus.shape[1], 1)
 
 T0 = A.start; VEND = T0 + len(v) / SR
