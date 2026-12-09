@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><body style="margin:0;background:#222"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/beat_map.js"></script><script src="../src/core.js"></script><script src="../src/paint.js"></script>
+<script src="../src/head.js"></script><script src="../src/hair.js"></script><script src="../src/cast.js"></script>
+<script>
+window.ready = (async () => { makeTextures(); })();
+window.drawLab = (arg) => {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  ctx.fillStyle = '#6a6458'; ctx.fillRect(0, 0, W, H);
+  const L = mkLight({ dx: -0.6, dy: -0.7 });
+  const who = ['thomas', 'hannah', 'mary', 'doctor', 'absalom', 'sarah'];
+  const exs = ['neutral', 'worry', 'fear', 'fever', 'grief', 'joy'];
+  who.forEach((w, i) => exs.forEach((x, j) => {
+    const ex = E(x, { yaw: [-0.35, 0, 0.3, 0.5, -0.2, 0.15][(i + j) % 6], sick: (x === 'fever' ? 0.8 : 0) });
+    head(ctx, 95 + j * 178, 150 + i * 300, 175, CAST[w], ex, L, { t: 1 });
+  }));
+};
+</script></body></html>

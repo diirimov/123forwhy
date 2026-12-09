@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><body style="margin:0;background:#222"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/beat_map.js"></script><script src="../src/core.js"></script><script src="../src/paint.js"></script>
+<script src="../src/head.js"></script><script src="../src/hair.js"></script><script src="../src/cast.js"></script>
+<script>
+window.ready = (async () => { makeTextures(); })();
+window.drawLab = (arg) => {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  ctx.fillStyle = '#5a5448'; ctx.fillRect(0, 0, W, H);
+  const L = mkLight({ dx: -0.6, dy: -0.7 });
+  head(ctx, 300, 420, 560, CAST.thomas, E('worry', { yaw: 0.35 }), L, { t: 1 });
+  head(ctx, 800, 420, 520, CAST.hannah, E('fear', { yaw: -0.3 }), L, { t: 1 });
+  head(ctx, 300, 1180, 520, CAST.mary, E('hope', { yaw: 0.15 }), L, { t: 1 });
+  head(ctx, 800, 1180, 540, CAST.doctor, E('doubt', { yaw: -0.45 }), L, { t: 1 });
+  head(ctx, 300, 1700, 300, CAST.thomas, E('fever', { yaw: -0.2, sick: 0.9 }), L, { t: 1 });
+  head(ctx, 800, 1700, 300, CAST.sarah, E('exhausted', { yaw: 0.4 }), L, { t: 1 });
+};
+</script></body></html>

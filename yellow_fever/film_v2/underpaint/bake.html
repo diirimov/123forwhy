@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><body style="margin:0;background:#222"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/beat_map.js"></script><script src="../src/core.js"></script><script src="../src/paint.js"></script>
+<script src="../src/head.js"></script><script src="../src/hair.js"></script><script src="../src/cast.js"></script><script src="../src/rig.js"></script>
+<script src="lib.js"></script><script src="sets.js"></script><script src="sets2.js"></script>
+<script>
+window.ready = (async () => { makeTextures(); await document.fonts.load('600 18px Cinzel'); })();
+const SETFN = () => ({ street: setStreet, wharf: typeof setWharf !== 'undefined' && setWharf, market: typeof setMarket !== 'undefined' && setMarket, home: typeof setHome !== 'undefined' && setHome, ward: typeof setWard !== 'undefined' && setWard, grave: typeof setGrave !== 'undefined' && setGrave, skyline: typeof setSkyline !== 'undefined' && setSkyline });
+window.bake = (name, variant) => { const r = SETFN()[name](variant); const out = {}; for (const k in r.layers) out[k] = r.layers[k].toDataURL('image/png'); return { layers: out, meta: r.meta }; };
+// preview: stack the layers, scaled to the frame
+window.drawLab = (arg) => { const [name, variant] = arg.split(':'); const r = SETFN()[name](variant); const ctx = document.getElementById('c').getContext('2d'); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); for (const k in r.layers) ctx.drawImage(r.layers[k], 0, 0, W, H); };
+</script></body></html>

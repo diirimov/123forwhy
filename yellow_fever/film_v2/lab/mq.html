@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><body style="margin:0;background:#222"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/beat_map.js"></script><script src="../src/core.js"></script><script src="../src/paint.js"></script><script src="../src/head.js"></script><script src="../src/hair.js"></script><script src="../src/cast.js"></script><script src="../src/rig.js"></script><script src="../src/mosquito.js"></script>
+<script>
+window.ready = (async () => { makeTextures(); })();
+window.drawLab = (arg) => {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  // macro: warm skin out of focus
+  ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#2a1a10'], [0.5, '#8a5a3a'], [1, '#d8a070']]); ctx.fillRect(0, 0, W, H);
+  soft(ctx, 700, 500, 600, 400, '#ffd080', 0.5, 'screen');
+  ctx.fillStyle = '#d8a070'; ctx.fillRect(0, 1250, W, 700); ctx.fillStyle = lg(ctx,0,1200,0,1320,[[0,'rgba(120,70,40,0)'],[1,'rgba(240,190,140,0.6)']]); ctx.fillRect(0,1200,W,200);
+  mosquito(ctx, 520, 1000, 820, { t: 1.2, pose: 'bite', blood: 0.6, rim: '#ffe0a0' });
+  mosquito(ctx, 200, 300, 260, { t: 1.2, pose: 'fly', dir: 1 });
+  mosquito(ctx, 850, 300, 200, { t: 1.4, pose: 'stand', dir: -1 });
+};
+</script></body></html>

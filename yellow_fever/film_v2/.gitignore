@@ -1,0 +1,6 @@
+underpaint/out/
+assets/baked/*.png
+*.mp4
+!/../*.mp4
+renders/
+qc/

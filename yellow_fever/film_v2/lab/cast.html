@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><body style="margin:0;background:#222"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/beat_map.js"></script><script src="../src/core.js"></script><script src="../src/paint.js"></script>
+<script src="../src/head.js"></script><script src="../src/hair.js"></script><script src="../src/cast.js"></script><script src="../src/rig.js"></script>
+<script>
+window.ready = (async () => { makeTextures(); })();
+window.drawLab = (arg) => {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  ctx.fillStyle = '#7a7060'; ctx.fillRect(0, 0, W, H);
+  const L = mkLight({ dx: -0.6, dy: -0.7, rimA: 0.5 });
+  const t = 1.3;
+  figure(ctx, CAST.thomas, mergeP(idle(CAST.thomas, t), { x: 200, y: 900, s: 1.0, b: 0.25, head: { ex: E('worry') } }), L, t);
+  figure(ctx, CAST.hannah, mergeP(idle(CAST.hannah, t), { x: 520, y: 900, s: 1.0, b: -0.2, armR: { hand: [-60, 120], front: true, pose: 'relax' }, head: { ex: E('fear') } }), L, t);
+  figure(ctx, CAST.mary, mergeP(idle(CAST.mary, t), { x: 800, y: 900, s: 1.0, b: 0, head: { ex: E('joy') } }), L, t);
+  figure(ctx, CAST.doctor, mergeP(walk(CAST.doctor, t, { dir: 1 }), { x: 200, y: 1850, s: 1.0, head: { ex: E('stern') } }), L, t);
+  figure(ctx, CAST.absalom, mergeP(idle(CAST.absalom, t), { x: 520, y: 1850, s: 1.0, b: -0.3 }), L, t);
+  figure(ctx, CAST.sarah, mergeP(walk(CAST.sarah, t, { dir: -1 }), { x: 850, y: 1850, s: 1.0 }), L, t);
+};
+</script></body></html>
