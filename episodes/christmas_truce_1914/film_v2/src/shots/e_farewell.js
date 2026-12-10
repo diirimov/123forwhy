@@ -12,6 +12,9 @@ const PO = require('../post');
 const CAST = require('../cast');
 const FR = require('../front');
 const L = require('./_lib');
+const AC = require('../act');
+const D = require('../deco');
+const capOnSnowE = (g, x, y, s, lw) => require('./d_match').capOnSnow(g, x, y, s, 'feld', lw);
 const { barT: b, clamp, lerp, ease, W, H, TAU, noise, hash, BEAT, EV, HIT } = C;
 const TOM = CAST.tom, KARL = CAST.karl;
 const KH = { skin: '#f0c8a6', cuffCol: '#3f4b3e', sleeve: '#6d7363', plainCuff: true }, TH = { skin: '#efc29e', cuffCol: '#5c4d31', sleeve: '#7a6845', plainCuff: true };
@@ -47,20 +50,24 @@ const s28 = { id: 'share_bread', t0: b(27), mood: 'sunset',
 // ---------------------------------------------------------------- 29  50.91  the sun goes down; the men drift back toward their own lines, long shadows
 const s29 = { id: 'drift_back', t0: b(28), mood: 'sunset',
   draw(g, t, lt) {
-    const V = new Wd.View({ cx: 0, cy: lerp(360, 420, lt / 1.82), cz: lerp(-200, -350, lt / 1.82), f: 1150, hy: 860 });
+    const V = new Wd.View({ cx: 0, cy: lerp(300, 340, lt / 1.82), cz: lerp(-100, -180, lt / 1.82), f: 1150, hy: 860 });
     const items = [];
-    for (let i = 0; i < 10; i++) {
-      const germ = i % 2 === 0, ch = CAST.trooper(germ ? 'germ' : 'brit', 120 + i), x = -1500 + i * 330 + hash(i) * 100;
-      const z = (germ ? 2400 : 1900) + (germ ? 1 : -1) * 130 * (t - b(28)) + hash(i * 3) * 400;
-      items.push(L.actor(ch, x, z, L.walkPose(ch, { yaw: germ ? Math.PI : 0, t0: hash(i) * BEAT, stride: 55, arm: .25, face: { eyes: 'half', mouth: 'closed' } }), t, { shadowA: .4 }));
+    for (let i = 0; i < 12; i++) {
+      const germ = i % 2 === 0, ch = CAST.trooper(germ ? 'germ' : 'brit', 120 + i), x = -1700 + i * 300 + hash(i) * 100, z0 = (germ ? 1500 : 1300) + hash(i * 3) * 700;
+      const m = AC.mover(ch, [x, z0], [x * 1.05, z0 + (germ ? 1200 : -900)], b(28) - 1 + hash(i) * .5, { gait: 'trudge', ph: hash(i * 7), seed: 120 + i,
+        face: { eyes: 'half', mouth: 'closed', brow: 'worry' }, extra: (tt) => (i % 4 === 1 ? { head: { yaw: germ ? 2.6 : .6, pitch: 0, roll: 0 } } : i % 4 === 3 ? { arms: { [germ ? 'l' : 'r']: { hand: [germ ? 70 : -70, 300, 30] } }, hands: { l: 'open', r: 'open' } } : {}) });
+      const [px, pz] = m.pos(t); items.push(L.actor(ch, px, pz, m.pose, t, { shadowA: .4 }));
     }
-    L.nml(g, t, V, { mood: 'sunset', sun: [540, 790, 80], zFar: 5000, trees: L.treeRow(9, -2600, 2600, (tt, i) => clamp((tt - b(28) - .2 - i * .12) / .2), 4), craters: 8, stumps: 5, clear: (x, z) => z > 1200 && z < 3200, items, fogA: .45 });
+    // Tom and Karl in the foreground, walking apart, each glancing back
+    const mT = AC.mover(TOM, [-160, 700], [-400, 300], b(28) - .2, { gait: 'trudge', face: { eyes: 'open', mouth: 'closed', brow: 'worry' }, extra: () => ({ head: { yaw: 1.2, pitch: 0, roll: .05 } }) });
+    const mK = AC.mover(KARL, [160, 760], [380, 1500], b(28), { gait: 'trudge', ph: .5, face: { eyes: 'open', mouth: 'closed', brow: 'worry' }, extra: () => ({ head: { yaw: -.6 + Math.PI, pitch: 0, roll: 0 } }) });
+    items.push(L.actor(TOM, ...mT.pos(t), mT.pose, t), L.actor(KARL, ...mK.pos(t), mK.pose, t));
+    L.nml(g, t, V, { mood: 'sunset', sun: [540, 790, 80], zFar: 5000, trees: L.treeRow(9, -2600, 2600, (tt, i) => clamp((tt - b(28) - .2 - i * .12) / .2), 4), craters: 8, stumps: 5, clear: (x, z) => z > 1200 && z < 3200, items, fogA: .4, clutter: 20 });
+    D.fgBank(g, 'sunset', 1700, t, { blur: 7, seed: 16, stakeX: 960 });
     FR.snow(g, t, { n: 50, seed: 51, wind: 12, a: .6 });
   },
   grade: () => ({ mood: 'sunset', lights: 1 }),
 };
-
-// ---------------------------------------------------------------- 30  52.73  Karl looks toward his own line; the smile fades
 const s30 = { id: 'smile_fades', t0: b(29), mood: 'sunset',
   draw(g, t, lt) {
     sunsetBG(g, t, { cx: 400, sun: [200, 700, 70], mood: 'dusk' });
@@ -82,11 +89,12 @@ const s31 = { id: 'goodbye_hug', t0: b(30), mood: 'dusk',
     g.save(); g.translate(W / 2, 900); g.scale(z, z); g.translate(-W / 2, -900);
     const V = new Wd.View({ cx: 0, cy: 120, cz: 0, f: 1100, hy: 1080 });
     L.nml(g, t, V, { mood: 'sunset', sun: [540, 1000, 110], zFar: 4200, trees: L.treeRow(9, -2400, 2400, null, 7), craters: 8, stumps: 4, clear: (x, z2) => z2 < 1600, lowFogA: .3 });
-    const pose = (ch, yaw, seed, side) => tt => { const h = ease.io(clamp((tt - b(30, 8)) / .5)); return R.merge(R.idle(tt, { B: ch.B, seed }), { yaw, lean: .04 + .08 * h,
-      arms: h < .5 ? { r: { hand: [-22, 60 + 8 * Math.sin(tt * 9) * (1 - h), 84] }, l: { swing: .05, out: .1, elbow: .3 } } : { r: { swing: .25, out: .15, elbow: .5 }, l: { swing: .25, out: .15, elbow: .5 } },
-      hands: h < .5 ? { r: 'grip' } : { r: 'open' }, head: { pitch: .05 * h, yaw: 0, roll: side * .12 * h }, face: { eyes: h > .5 ? 'closed' : 'open', mouth: h > .5 ? 'peace' : 'smile', brow: 'worry' } }); };
-    L.fig(g, TOM, pose(TOM, Math.PI / 2, 1, 1), lerp(335, 450, hug), 1780, 2.7, t);
-    L.fig(g, KARL, pose(KARL, -Math.PI / 2, 2, -1), lerp(745, 630, hug), 1790, 2.7, t);
+    const pose = (ch, yaw, seed, side) => tt => { const h = ease.io(clamp((tt - b(30, 8)) / .5)); return R.merge(R.idle(tt, { B: ch.B, seed }), { yaw, lean: .04 + .06 * h,
+      arms: { r: { hand: [-22, 60 + 8 * Math.sin(tt * 9) * (1 - h), 84 - 10 * h] }, l: { hand: [lerp(20, 40, h), lerp(70, 150, h), lerp(30, 92, h)] } },
+      hands: { r: 'grip', l: h > .5 ? 'open' : 'relaxed' }, head: { pitch: .08 * h, yaw: 0, roll: side * .06 * h }, face: { eyes: h > .6 ? 'half' : 'open', mouth: h > .5 ? 'peace' : 'smile', brow: 'worry' } }); };
+    D.rays(g, 540, 1000, t, { n: 7, len: 1300, a: .08, col: '#ffd0a0', ang: -Math.PI / 2, spread: 2.4 });
+    L.fig(g, TOM, pose(TOM, Math.PI / 2, 1, 1), lerp(335, 360, hug), 1780, 2.7, t);
+    L.fig(g, KARL, pose(KARL, -Math.PI / 2, 2, -1), lerp(745, 720, hug), 1790, 2.7, t);
     g.restore();
     FR.snow(g, t, { n: 80, seed: 52, wind: 10, a: .7 });
   },
@@ -111,9 +119,11 @@ const s32 = { id: 'walk_apart', t0: b(31, 8), mood: 'dusk',
   draw(g, t, lt) {
     const V = new Wd.View({ cx: 0, cy: 200, cz: 0, f: 1150, hy: 900 });
     const items = [];
-    items.push(L.actor(TOM, 0 - 60 * lt, lerp(1300, 1050, lt / .91), L.walkPose(TOM, { yaw: 0, t0: b(31, 8), stride: 60, arm: .2, face: { eyes: 'half', mouth: 'closed', brow: 'worry' } }), t));
-    items.push(L.actor(KARL, 120 + 40 * lt, lerp(1500, 1800, lt / .91), L.walkPose(KARL, { yaw: Math.PI, t0: b(31, 8) + BEAT / 2, stride: 60, arm: .2 }), t));
-    L.nml(g, t, V, { mood: 'night', moon: [820, 300, 50], starA: .6, zFar: 5000, trees: L.treeRow(9, -2600, 2600, null, 4), craters: 8, stumps: 5, clear: (x, z) => z < 2400 && Math.abs(x) < 900, items, fogA: .4 });
+    const mT = AC.mover(TOM, [-40, 1150], [-140, 620], b(31, 8) - .3, { gait: 'trudge', yaw: 0, face: { eyes: 'half', mouth: 'closed', brow: 'worry' } });
+    const mK = AC.mover(KARL, [140, 1350], [240, 2100], b(31, 8) - .2, { gait: 'trudge', ph: .5, face: { eyes: 'half', mouth: 'closed', brow: 'worry' } });
+    items.push(L.actor(TOM, ...mT.pos(t), mT.pose, t), L.actor(KARL, ...mK.pos(t), mK.pose, t));
+    L.nml(g, t, V, { mood: 'night', moon: [820, 300, 50], starA: .6, zFar: 5000, trees: L.treeRow(9, -2600, 2600, null, 4), craters: 8, stumps: 5, clear: (x, z) => z < 2400 && Math.abs(x) < 900, items, fogA: .4, clutter: 20 });
+    D.fgBank(g, 'night', 1720, t, { blur: 7, seed: 17, stakeX: 980 });
     FR.snow(g, t, { n: 100, seed: 53, wind: 16 });
   },
   grade: () => ({ mood: 'night', mood2: 'dusk', mix: .45, lights: 1.2 }),
@@ -157,7 +167,8 @@ const s35 = { id: 'pullback', t0: b(34), mood: 'night',
     const u = ease.io(clamp(lt / 3.6));
     const V = new Wd.View({ cx: 0, cy: lerp(420, 900, u), cz: lerp(200, -900, u), f: 1150, hy: lerp(820, 640, u) });
     const items = [];
-    L.nml(g, t, V, { mood: 'night', moon: [820, 230, 52], zFar: 5200, trees: L.treeRow(13, -4200, 4200, null, 4), lanterns: [{ x: -1500, y: 140 }, { x: 1300, y: 150 }], craters: 16, stumps: 8, items, fogA: .4, lowFogA: .28 });
+    items.push({ z: 380, draw: (g2, V2) => { const [x, y, s2] = V2.p(-250, 0, 380); FR.xmasTree(g2, x, y, 250 * s2, V2.lw(s2) * .7, t, { lit: 1, star: true, seed: 9 }); D.parcel(g2, x + 90 * s2, y, 70 * s2, 46 * s2, V2.lw(s2) * .6, .1); capOnSnowE(g2, x - 120 * s2, y + 4, s2 * .7, V2.lw(s2)); } });
+    L.nml(g, t, V, { mood: 'night', moon: [820, 230, 52], zFar: 5200, trees: L.treeRow(13, -4200, 4200, null, 4), lanterns: [{ x: -1500, y: 140 }, { x: 1300, y: 150 }], craters: 16, stumps: 8, items, fogA: .4, lowFogA: .28, clutter: 30 });
     // fade toward the frame-0 night palette in the last half second (loops to the trench)
     FR.snow(g, t, { n: 170, seed: 3, wind: 30 });
   },

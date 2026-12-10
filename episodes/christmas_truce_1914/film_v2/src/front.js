@@ -79,7 +79,7 @@ function horizon(g, hy, mood, o = {}) {
 // ---------------------------------------------------------------- snow ground in perspective (world View)
 function ground(g, V, mood, o = {}) {
   const P = pal(mood);
-  const yFar = V.p(0, 0, o.zFar || 14000)[1];
+  const yFar = Math.min(V.p(0, 0, o.zFar || 14000)[1], V.hy + 30);
   const gr = g.createLinearGradient(0, yFar, 0, H);
   gr.addColorStop(0, K.cmix(P.snow, P.far, .35)); gr.addColorStop(.25, P.snow); gr.addColorStop(1, K.cmix(P.snow, P.snowSh, .5));
   g.fillStyle = gr; g.fillRect(-100, yFar - 2, W + 200, H - yFar + 120);
