@@ -1,12 +1,12 @@
 {
  "slug": "family_that_couldnt_sleep",
  "title": "The Family That Couldn't Sleep",
- "year": "1765",
+ "year": "1984",
  "created": "2026-12-10",
  "production_rev": "e6ab698",
- "status": "soundtrack_review",
+ "status": "animation",
  "soundtrack": {
-  "approved": false,
+  "approved": true,
   "file": "music_v2/THE_FAMILY_THAT_COULDNT_SLEEP_V2.wav",
   "bpm": 140.0,
   "preview": "music_v2/THE_FAMILY_THAT_COULDNT_SLEEP_V2_PREVIEW_15S.wav",
@@ -16,13 +16,23 @@
   "loudness": "-14.00 LUFS / -1.20 dBTP",
   "previous_versions": [
    "music/THE_FAMILY_THAT_COULDNT_SLEEP_FINAL.wav (V1, 136 BPM, rejected: not catchy/danceable enough)"
-  ]
+  ],
+  "locked_sha256": "8f601b420ee985fb2ab59b5c0f72c5f47095afb99dc5ac14e06296a117202da7",
+  "approved_note": "2026-12-10: the user moved on to the full animation brief on V2 (\"match the final locked soundtrack\"), so V2 is locked"
  },
  "film": {
   "final": null,
   "frames": null,
   "duration_s": null
  },
- "engine": "gen2 (Dead Queen V2 stack)",
- "narration_voice": "bm_george"
+ "engine": "Tetanus V4 stack (tt_* faces/bodies/world) + ff_* episode modules, film_v1/",
+ "narration_voice": "bm_george",
+ "narration": {
+  "line": "An Italian family inherited a disease that made sleep impossible.",
+  "voice": "bm_george",
+  "speed": 1.25,
+  "start_s": 0.15,
+  "end_s": 4.071,
+  "duck_db": 5.0
+ }
 }

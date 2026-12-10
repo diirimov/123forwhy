@@ -1,0 +1,441 @@
+{
+ "duration": 65,
+ "frames": 3900,
+ "fps": 60,
+ "shots": [
+  {
+   "n": 1,
+   "a": 0,
+   "b": 1.714,
+   "f0": 0,
+   "f1": 102,
+   "name": "hook: eyes on the pillow",
+   "captions": [
+    "An Italian family / inherited a disease"
+   ]
+  },
+  {
+   "n": 2,
+   "a": 1.714,
+   "b": 2.571,
+   "f0": 103,
+   "f1": 153,
+   "name": "clock races",
+   "captions": [
+    "An Italian family / inherited a disease"
+   ]
+  },
+  {
+   "n": 3,
+   "a": 2.571,
+   "b": 3.429,
+   "f0": 154,
+   "f1": 205,
+   "name": "eye ECU",
+   "captions": [
+    "that made sleep / impossible."
+   ]
+  },
+  {
+   "n": 4,
+   "a": 3.429,
+   "b": 5.143,
+   "f0": 206,
+   "f1": 308,
+   "name": "drop: sits upright",
+   "captions": [
+    "that made sleep / impossible."
+   ]
+  },
+  {
+   "n": 5,
+   "a": 5.143,
+   "b": 6.857,
+   "f0": 309,
+   "f1": 410,
+   "name": "tries to sleep",
+   "captions": [
+    "Night after night, / his eyes stayed open."
+   ]
+  },
+  {
+   "n": 6,
+   "a": 6.857,
+   "b": 8.571,
+   "f0": 411,
+   "f1": 513,
+   "name": "moon to morning",
+   "captions": [
+    "Night after night, / his eyes stayed open."
+   ]
+  },
+  {
+   "n": 7,
+   "a": 8.571,
+   "b": 10.286,
+   "f0": 514,
+   "f1": 616,
+   "name": "morning, still awake",
+   "captions": [
+    "Morning came. / He had not slept."
+   ]
+  },
+  {
+   "n": 8,
+   "a": 10.286,
+   "b": 11.143,
+   "f0": 617,
+   "f1": 668,
+   "name": "trembling hands",
+   "captions": [
+    "Morning came. / He had not slept."
+   ]
+  },
+  {
+   "n": 9,
+   "a": 11.143,
+   "b": 12.857,
+   "f0": 669,
+   "f1": 770,
+   "name": "family table",
+   "captions": [
+    "Weeks without sleep. / His body began to fail."
+   ]
+  },
+  {
+   "n": 10,
+   "a": 12.857,
+   "b": 13.714,
+   "f0": 771,
+   "f1": 822,
+   "name": "daughter sees it",
+   "captions": [
+    "Weeks without sleep. / His body began to fail."
+   ]
+  },
+  {
+   "n": 11,
+   "a": 13.714,
+   "b": 14.571,
+   "f0": 823,
+   "f1": 873,
+   "name": "the stare",
+   "captions": [
+    "Weeks without sleep. / His body began to fail."
+   ]
+  },
+  {
+   "n": 12,
+   "a": 14.571,
+   "b": 15.429,
+   "f0": 874,
+   "f1": 925,
+   "name": "corridor walk",
+   "captions": [
+    "He could barely / walk straight."
+   ]
+  },
+  {
+   "n": 13,
+   "a": 15.429,
+   "b": 17.143,
+   "f0": 926,
+   "f1": 1028,
+   "name": "the mirror",
+   "captions": [
+    "He could barely / walk straight."
+   ]
+  },
+  {
+   "n": 14,
+   "a": 17.143,
+   "b": 18.857,
+   "f0": 1029,
+   "f1": 1130,
+   "name": "walls bend",
+   "captions": [
+    "Then his mind / began to break."
+   ]
+  },
+  {
+   "n": 15,
+   "a": 18.857,
+   "b": 20.571,
+   "f0": 1131,
+   "f1": 1233,
+   "name": "clocks multiply",
+   "captions": [
+    "Then his mind / began to break."
+   ]
+  },
+  {
+   "n": 16,
+   "a": 20.571,
+   "b": 22.286,
+   "f0": 1234,
+   "f1": 1336,
+   "name": "family ghosts",
+   "captions": [
+    "Then his mind / began to break."
+   ]
+  },
+  {
+   "n": 17,
+   "a": 22.286,
+   "b": 24,
+   "f0": 1337,
+   "f1": 1439,
+   "name": "double vision",
+   "captions": []
+  },
+  {
+   "n": 18,
+   "a": 24,
+   "b": 25.714,
+   "f0": 1440,
+   "f1": 1542,
+   "name": "portrait wall",
+   "captions": [
+    "This disease / runs in the family."
+   ]
+  },
+  {
+   "n": 19,
+   "a": 25.714,
+   "b": 27.429,
+   "f0": 1543,
+   "f1": 1645,
+   "name": "oldest portraits",
+   "captions": [
+    "This disease / runs in the family."
+   ]
+  },
+  {
+   "n": 20,
+   "a": 27.429,
+   "b": 29.143,
+   "f0": 1646,
+   "f1": 1748,
+   "name": "1890 1925",
+   "captions": [
+    "This disease / runs in the family.",
+    "Each child had / a fifty-fifty chance."
+   ]
+  },
+  {
+   "n": 21,
+   "a": 29.143,
+   "b": 30.857,
+   "f0": 1749,
+   "f1": 1850,
+   "name": "his father, him",
+   "captions": [
+    "Each child had / a fifty-fifty chance."
+   ]
+  },
+  {
+   "n": 22,
+   "a": 30.857,
+   "b": 32.571,
+   "f0": 1851,
+   "f1": 1953,
+   "name": "family tree",
+   "captions": [
+    "Each child had / a fifty-fifty chance."
+   ]
+  },
+  {
+   "n": 23,
+   "a": 32.571,
+   "b": 34.286,
+   "f0": 1954,
+   "f1": 2056,
+   "name": "daughter's eyes",
+   "captions": []
+  },
+  {
+   "n": 24,
+   "a": 34.286,
+   "b": 36,
+   "f0": 2057,
+   "f1": 2159,
+   "name": "hospital corridor",
+   "captions": [
+    "Doctors in Bologna / found almost no sleep left."
+   ]
+  },
+  {
+   "n": 25,
+   "a": 36,
+   "b": 37.714,
+   "f0": 2160,
+   "f1": 2262,
+   "name": "sleep lab",
+   "captions": [
+    "Doctors in Bologna / found almost no sleep left."
+   ]
+  },
+  {
+   "n": 26,
+   "a": 37.714,
+   "b": 39.429,
+   "f0": 2263,
+   "f1": 2365,
+   "name": "CT films",
+   "captions": [
+    "Doctors in Bologna / found almost no sleep left.",
+    "The thalamus is / the brain's sleep switch."
+   ]
+  },
+  {
+   "n": 27,
+   "a": 39.429,
+   "b": 41.143,
+   "f0": 2366,
+   "f1": 2468,
+   "name": "the thalamus",
+   "captions": [
+    "The thalamus is / the brain's sleep switch."
+   ]
+  },
+  {
+   "n": 28,
+   "a": 41.143,
+   "b": 42.857,
+   "f0": 2469,
+   "f1": 2570,
+   "name": "prions",
+   "captions": [
+    "A misfolded protein / was destroying it."
+   ]
+  },
+  {
+   "n": 29,
+   "a": 42.857,
+   "b": 44.571,
+   "f0": 2571,
+   "f1": 2673,
+   "name": "gate goes dark",
+   "captions": [
+    "A misfolded protein / was destroying it."
+   ]
+  },
+  {
+   "n": 30,
+   "a": 44.571,
+   "b": 46.286,
+   "f0": 2674,
+   "f1": 2776,
+   "name": "the ward",
+   "captions": [
+    "Within months, / he could not stand."
+   ]
+  },
+  {
+   "n": 31,
+   "a": 46.286,
+   "b": 48,
+   "f0": 2777,
+   "f1": 2879,
+   "name": "tries to stand",
+   "captions": [
+    "Within months, / he could not stand."
+   ]
+  },
+  {
+   "n": 32,
+   "a": 48,
+   "b": 49.714,
+   "f0": 2880,
+   "f1": 2982,
+   "name": "distant eyes",
+   "captions": [
+    "His family could / only watch."
+   ]
+  },
+  {
+   "n": 33,
+   "a": 49.714,
+   "b": 51.429,
+   "f0": 2983,
+   "f1": 3085,
+   "name": "doctors watch",
+   "captions": [
+    "His family could / only watch."
+   ]
+  },
+  {
+   "n": 34,
+   "a": 51.429,
+   "b": 53.143,
+   "f0": 3086,
+   "f1": 3188,
+   "name": "months montage",
+   "captions": [
+    "His family could / only watch."
+   ]
+  },
+  {
+   "n": 35,
+   "a": 53.143,
+   "b": 54.857,
+   "f0": 3189,
+   "f1": 3290,
+   "name": "hands held",
+   "captions": []
+  },
+  {
+   "n": 36,
+   "a": 54.857,
+   "b": 56.571,
+   "f0": 3291,
+   "f1": 3393,
+   "name": "empty bed",
+   "captions": [
+    "He never truly / slept again."
+   ]
+  },
+  {
+   "n": 37,
+   "a": 56.571,
+   "b": 58.286,
+   "f0": 3394,
+   "f1": 3496,
+   "name": "clock in the dark",
+   "captions": [
+    "He never truly / slept again."
+   ]
+  },
+  {
+   "n": 38,
+   "a": 58.286,
+   "b": 60,
+   "f0": 3497,
+   "f1": 3599,
+   "name": "his portrait",
+   "captions": [
+    "Every generation / still carries the risk."
+   ]
+  },
+  {
+   "n": 39,
+   "a": 60,
+   "b": 61.714,
+   "f0": 3600,
+   "f1": 3702,
+   "name": "photo by the bed",
+   "captions": [
+    "Every generation / still carries the risk."
+   ]
+  },
+  {
+   "n": 40,
+   "a": 61.714,
+   "b": 65,
+   "f0": 3703,
+   "f1": 3899,
+   "name": "title",
+   "captions": []
+  }
+ ]
+}

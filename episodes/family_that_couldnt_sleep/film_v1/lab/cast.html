@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script><script src="../src/tt_sets.js"></script><script src="../src/tt_world.js"></script><script src="../src/tt_med.js"></script>
+<script src="../src/ff_cast.js"></script><script src="../src/ff_props.js"></script><script src="../src/ff_sets.js"></script>
+<script>
+window.ready = (async () => { for (const [n, u] of [['Cinzel', '../assets/fonts/Cinzel-VF.ttf'], ['Inter', '../assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); } })();
+window.renderFrame = function (t) {
+  const ctx = document.getElementById('c').getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#1a1c24'; ctx.fillRect(0,0,W,H);
+  const mode = location.hash.slice(1) || 'cast';
+  if (mode === 'cast') {
+    const row = (y, items) => items.forEach(([P, ex, x], i) => { ctx.save(); ctx.beginPath(); ctx.rect(x - 175, y - 300, 350, 600); ctx.clip(); ttFace(ctx, x, y, 0.95, P, ex, LT_LAMP, t, {}); ctx.restore(); ctx.fillStyle='#fff'; ctx.font='700 26px Inter'; ctx.textAlign='center'; ctx.fillText(P.name, x, y+280); });
+    row(330, [[FATHER, ffIll(0, t), 180], [FATHER, ffIll(0.5, t), 540], [FATHER, ffIll(1, t), 900]]);
+    row(960, [[MOTHER, TT_EX.grief, 180], [DAUGHTER, TT_EX.fear, 540], [FATHER_DAY, ffIll(0.3, t), 900]]);
+    row(1590, [[DOC_A, TT_EX.grave, 180], [DOC_B, TT_EX.unease, 540], [ANC[0], ffIll(0.7, t), 900]]);
+  } else if (mode === 'bed') {
+    const cam = { x: 0, y: 0, z: 1, r: 0 };
+    ffBedroomBack(ctx, t, cam, {}); ffBedHead(ctx, t, cam, {});
+    layer(ctx, cam, 1, () => { ffSleeper(ctx, t, 740, 1180, 0.9); ttFace(ctx, 360, 1060, 0.62, FATHER, ffIll(0.15, t), LT_MOON, t, {}); });
+    ffDuvet(ctx, t, cam, {});
+  } else if (mode === 'pillow') {
+    const cam = { x: 0, y: 0, z: 1, r: 0 };
+    ffPillow(ctx, t, cam, { people: c => ttFace(c, 540, 800, 2.0, FATHER, ffIll(0.1, t, { over: { wide: 0.4 } }), LT_MOON, t, {}) });
+  } else if (mode === 'clock') {
+    const k = ffNightClock(t); ffAlarmClock(ctx, 540, 900, 3, k.h, k.m, t, { spin: k.spin, sec: t * 60 % 60, glow: true });
+  }
+};
+</script></body></html>
