@@ -33,9 +33,10 @@ function sky(g, mood, hy, t, o = {}) {
     for (let i = 0; i < 140; i++) { const x = r() * (W + 400) - 200, y = r() * hy * .85 - 100, s = r() * 2.4 + .6; const tw = .55 + .45 * Math.sin(t * (1 + r() * 3) + i);
       g.fillStyle = `rgba(255,248,225,${.6 * tw * (o.starA ?? 1)})`; g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill(); }
   }
-  if (o.moon) { const [mx, my, mr] = o.moon; E.moon(g, mx, my, mr, { lw: 4 }); }
+  if (o.moon) { const [mx, my, mr] = o.moon; K.glow(g, mx, my, mr * 7, '#7f95d0', .28, 'screen'); E.moon(g, mx, my, mr, { lw: 4 }); }
   if (o.sun) { const [sx, sy, sr] = o.sun; K.glow(g, sx, sy, sr * 6, mood === 'sunset' ? '#ffb070' : '#fff0c8', .5, 'source-over'); K.ellipse(g, sx, sy, sr, sr, { fill: mood === 'sunset' ? '#f7b860' : '#fbe7b0', lw: 4 }); E.addLight(g, sx, sy, sr * 7, '#ffd090', .35); }
-  if (o.clouds !== false) {
+  if (o.clouds === undefined || o.clouds === 'bank') { const D = require('./deco'); D.clouds(g, mood, hy, t, { lx: o.moon ? o.moon[0] : o.sun ? o.sun[0] : 540, ly: o.moon ? o.moon[1] : o.sun ? o.sun[1] : 200, seed: o.cloudSeed || 41, rows: o.cloudRows, skip: o.cloudSkip || (o.moon ? (x, y) => Math.abs(x - o.moon[0]) < 260 && Math.abs(y - o.moon[1]) < 150 : o.sun ? (x, y) => Math.abs(x - o.sun[0]) < 240 && Math.abs(y - o.sun[1]) < 130 : null), a: o.cloudA }); }
+  else if (o.clouds !== false) {
     const cc = mood === 'night' ? '#3c4a72' : mood === 'sunset' ? '#e29a8a' : mood === 'dawn' ? '#e8b8aa' : '#f3eee4';
     const cl = o.clouds || [[180, hy * .25, 1.6], [760, hy * .14, 1.3], [520, hy * .42, 1.1]];
     for (const [x, y, s] of cl) inkCloud(g, x + ((t * 6 + x) % 1400) * .05, y, s, cc, mood);
@@ -159,11 +160,17 @@ function xmasTree(g, x, y, h, lw, t, o = {}) {
       inner: g2 => soft(g2, x + wb * .4, yb - h * .1, wb * .5, h * .12, '#000000', .25) });
     if (o.snow !== false) K.shape(g, [[x - wb * .9, yb - 2], [x - wb * .4, yb - 8], [x, yt + h * .06], [x + wb * .3, yb - 9], [x + wb * .6, yb - 4]], { fill: 'rgba(245,242,236,.32)', lw: 0, tension: .5 });
   }
+  // tinsel swags and baubles (the decorations the soldiers made from what they had)
+  if (o.deco !== false && h > 40) { const D = require('./deco');
+    for (let i = 0; i < tiers - 1; i++) { const yb = y - h * (.2 + i * .2), wb = h * (.27 - i * .065);
+      g.save(); g.strokeStyle = i % 2 ? 'rgba(232,196,96,.95)' : 'rgba(225,228,236,.9)'; g.lineWidth = Math.max(1, h * .012); g.beginPath(); g.moveTo(x - wb, yb - h * .02); g.quadraticCurveTo(x, yb + h * .05, x + wb * .9, yb - h * .08); g.stroke(); g.restore(); }
+    const bs = [[-.18, .26, '#b8302a'], [.2, .3, '#d8a640'], [-.06, .47, '#c8ccd8'], [.12, .45, '#b8302a'], [-.1, .66, '#d8a640'], [.07, .7, '#3a6aa8'], [.26, .14, '#3a6aa8'], [-.28, .1, '#d8a640']];
+    for (const [bx, by, col] of bs) D.bauble(g, x + bx * h, y - h * by, Math.max(1.5, h * .024), col, Math.max(.6, lw * .45), t, bx * 9); }
   // candles at the tier tips
   const cs = [[-.3, .16], [.3, .17], [-.22, .36], [.24, .37], [-.14, .56], [.15, .57], [0, .82]];
   cs.forEach(([cx, cy], i) => {
     const px = x + cx * h, py = y - h * cy;
-    const cw = clamp(h / 300, .3, 1.6); K.shape(g, [[px - 2.5 * cw, py], [px + 2.5 * cw, py], [px + 2.5 * cw, py - 11 * cw], [px - 2.5 * cw, py - 11 * cw]], { fill: '#f3ead6', lw: lw * .5, smooth: false });
+    const cw = o.cw ?? clamp(h / 300, .3, 1.6); K.shape(g, [[px - 2.5 * cw, py], [px + 2.5 * cw, py], [px + 2.5 * cw, py - 11 * cw], [px - 2.5 * cw, py - 11 * cw]], { fill: '#f3ead6', lw: lw * .5, smooth: false });
     const on = clamp((lit * cs.length) - (o.order ? o.order[i] : i), 0, 1);
     if (on > 0) flame(g, px, py - 11 * cw, (o.fs ?? clamp(h * .012, .8, 6)) * on, t, seed * 10 + i, on);
   });

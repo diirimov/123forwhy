@@ -47,6 +47,7 @@ function nml(g, t, V, o = {}) {
   E.fog(g, V.hy - 60, 160, t, { col: FR.pal(mood).haze, a: o.fogA ?? .35, speed: 8 });
   FR.ground(g, V, mood, { seed: o.gSeed || 31, n: o.marks ?? 80 });
   const items = FR.lineItems(mood, { t, zFar: o.zFar ?? 5200, trees: o.trees, lanterns: o.lanterns, wires: o.wires, craters: o.craters, stumps: o.stumps, clear: o.clear, seed: o.seed || 17 });
+  if (o.clutter !== false) items.push(...require('../deco').clutterItems(mood, { zFar: o.zFar ?? 5200, n: o.clutter ?? 40, clear: o.clear, seed: (o.seed || 17) + 5 }));
   if (o.items) items.push(...o.items);
   Wd.drawItems(g, V, items);
   if (o.lowFog !== false) E.fog(g, V.p(0, 0, 1400)[1] - 40, 120, t, { col: FR.pal(mood).haze, a: o.lowFogA ?? .22, speed: 14, off: 300 });
