@@ -1,0 +1,1323 @@
+time_s,frame_60fps,bar,beat_float,event
+0.0000,0,1,1.0,bell
+0.0000,0,1,1.0,clock_tick
+0.0000,0,1,1.0,kick
+0.0000,0,1,1.0,melody:D5:mandolin (hook)
+0.0000,0,1,1.0,tamb_accent
+0.2143,13,1,1.5,accordion_stab
+0.2143,13,1,1.5,hat_open
+0.3279,20,1,1.765,melody:D5:mandolin (hook)
+0.4286,26,1,2.0,clap
+0.4286,26,1,2.0,kick
+0.4286,26,1,2.0,tamb_accent
+0.6429,39,1,2.5,accordion_stab
+0.6429,39,1,2.5,darbuka_tek
+0.6429,39,1,2.5,hat_open
+0.6429,39,1,2.5,melody:D5:mandolin (hook)
+0.8571,51,1,3.0,kick
+0.8571,51,1,3.0,melody:F5:mandolin (hook)
+0.8571,51,1,3.0,tamb_accent
+1.0714,64,1,3.5,accordion_stab
+1.0714,64,1,3.5,hat_open
+1.0714,64,1,3.5,melody:E5:mandolin (hook)
+1.1850,71,1,3.765,melody:D5:mandolin (hook)
+1.2857,77,1,4.0,clap
+1.2857,77,1,4.0,kick
+1.2857,77,1,4.0,melody:C#5:mandolin (hook)
+1.2857,77,1,4.0,tamb_accent
+1.5000,90,1,4.5,accordion_stab
+1.5000,90,1,4.5,darbuka_tek
+1.5000,90,1,4.5,hat_open
+1.5000,90,1,4.5,melody:D5:mandolin (hook)
+1.7143,103,2,1.0,kick
+1.7143,103,2,1.0,melody:F5:mandolin (hook)
+1.7143,103,2,1.0,tamb_accent
+1.9286,116,2,1.5,accordion_stab
+1.9286,116,2,1.5,hat_open
+2.0421,123,2,1.765,melody:F5:mandolin (hook)
+2.1429,129,2,2.0,clap
+2.1429,129,2,2.0,kick
+2.1429,129,2,2.0,riser
+2.1429,129,2,2.0,tamb_accent
+2.3571,141,2,2.5,accordion_stab
+2.3571,141,2,2.5,darbuka_tek
+2.3571,141,2,2.5,hat_open
+2.3571,141,2,2.5,melody:F5:mandolin (hook)
+2.5714,154,2,3.0,kick
+2.5714,154,2,3.0,melody:A5:mandolin (hook)
+2.5714,154,2,3.0,snare_build
+2.5714,154,2,3.0,tamb_accent
+2.7857,167,2,3.5,accordion_stab
+2.7857,167,2,3.5,hat_open
+2.7857,167,2,3.5,melody:G5:mandolin (hook)
+2.8993,174,2,3.765,melody:F5:mandolin (hook)
+3.0000,180,2,4.0,clap
+3.0000,180,2,4.0,kick
+3.0000,180,2,4.0,melody:E5:mandolin (hook)
+3.0000,180,2,4.0,tamb_accent
+3.2143,193,2,4.5,accordion_stab
+3.2143,193,2,4.5,darbuka_tek
+3.2143,193,2,4.5,hat_open
+3.2143,193,2,4.5,melody:F5:mandolin (hook)
+3.4286,206,3,1.0,boom
+3.4286,206,3,1.0,crash
+3.4286,206,3,1.0,kick
+3.4286,206,3,1.0,melody:D5:mandolin (hook)
+3.4286,206,3,1.0,tamb_accent
+3.6429,219,3,1.5,accordion_stab
+3.6429,219,3,1.5,hat_open
+3.7564,225,3,1.765,darbuka_tek
+3.7564,225,3,1.765,melody:D5:mandolin (hook)
+3.8571,231,3,2.0,clap
+3.8571,231,3,2.0,kick
+3.8571,231,3,2.0,tamb_accent
+4.0714,244,3,2.5,accordion_stab
+4.0714,244,3,2.5,darbuka_tek
+4.0714,244,3,2.5,hat_open
+4.0714,244,3,2.5,melody:D5:mandolin (hook)
+4.2857,257,3,3.0,kick
+4.2857,257,3,3.0,melody:F5:mandolin (hook)
+4.2857,257,3,3.0,tamb_accent
+4.5000,270,3,3.5,accordion_stab
+4.5000,270,3,3.5,darbuka_tek
+4.5000,270,3,3.5,hat_open
+4.5000,270,3,3.5,melody:E5:mandolin (hook)
+4.6136,277,3,3.765,melody:D5:mandolin (hook)
+4.7143,283,3,4.0,clap
+4.7143,283,3,4.0,darbuka_tek
+4.7143,283,3,4.0,kick
+4.7143,283,3,4.0,melody:C#5:mandolin (hook)
+4.7143,283,3,4.0,tamb_accent
+4.9286,296,3,4.5,accordion_stab
+4.9286,296,3,4.5,darbuka_tek
+4.9286,296,3,4.5,hat_open
+4.9286,296,3,4.5,melody:D5:mandolin (hook)
+5.1429,309,4,1.0,kick
+5.1429,309,4,1.0,melody:F5:mandolin (hook)
+5.1429,309,4,1.0,tamb_accent
+5.3571,321,4,1.5,accordion_stab
+5.3571,321,4,1.5,hat_open
+5.4707,328,4,1.765,darbuka_tek
+5.4707,328,4,1.765,melody:F5:mandolin (hook)
+5.5714,334,4,2.0,clap
+5.5714,334,4,2.0,kick
+5.5714,334,4,2.0,tamb_accent
+5.7857,347,4,2.5,accordion_stab
+5.7857,347,4,2.5,darbuka_tek
+5.7857,347,4,2.5,hat_open
+5.7857,347,4,2.5,melody:F5:mandolin (hook)
+6.0000,360,4,3.0,kick
+6.0000,360,4,3.0,melody:A5:mandolin (hook)
+6.0000,360,4,3.0,tamb_accent
+6.2143,373,4,3.5,accordion_stab
+6.2143,373,4,3.5,darbuka_tek
+6.2143,373,4,3.5,hat_open
+6.2143,373,4,3.5,melody:G5:mandolin (hook)
+6.3279,380,4,3.765,melody:F5:mandolin (hook)
+6.4286,386,4,4.0,clap
+6.4286,386,4,4.0,darbuka_tek
+6.4286,386,4,4.0,kick
+6.4286,386,4,4.0,melody:E5:mandolin (hook)
+6.4286,386,4,4.0,tamb_accent
+6.6429,399,4,4.5,accordion_stab
+6.6429,399,4,4.5,castanets
+6.6429,399,4,4.5,darbuka_tek
+6.6429,399,4,4.5,hat_open
+6.6429,399,4,4.5,melody:F5:mandolin (hook)
+6.8571,411,4,5.0,kick
+6.8571,411,4,5.0,melody:G5:mandolin (hook)
+6.8571,411,4,5.0,tamb_accent
+7.0714,424,5,1.5,accordion_stab
+7.0714,424,5,1.5,hat_open
+7.1850,431,5,1.765,darbuka_tek
+7.1850,431,5,1.765,melody:G5:mandolin (hook)
+7.2857,437,5,2.0,clap
+7.2857,437,5,2.0,kick
+7.2857,437,5,2.0,tamb_accent
+7.5000,450,5,2.5,accordion_stab
+7.5000,450,5,2.5,darbuka_tek
+7.5000,450,5,2.5,hat_open
+7.5000,450,5,2.5,melody:G5:mandolin (hook)
+7.7143,463,5,3.0,kick
+7.7143,463,5,3.0,melody:Bb5:mandolin (hook)
+7.7143,463,5,3.0,tamb_accent
+7.9286,476,5,3.5,accordion_stab
+7.9286,476,5,3.5,darbuka_tek
+7.9286,476,5,3.5,hat_open
+7.9286,476,5,3.5,melody:A5:mandolin (hook)
+8.0421,483,5,3.765,melody:G5:mandolin (hook)
+8.1429,489,5,4.0,clap
+8.1429,489,5,4.0,darbuka_tek
+8.1429,489,5,4.0,kick
+8.1429,489,5,4.0,melody:F5:mandolin (hook)
+8.1429,489,5,4.0,tamb_accent
+8.3571,501,5,4.5,accordion_stab
+8.3571,501,5,4.5,darbuka_tek
+8.3571,501,5,4.5,hat_open
+8.3571,501,5,4.5,melody:E5:mandolin (hook)
+8.5714,514,5,5.0,kick
+8.5714,514,5,5.0,melody:A5:mandolin (hook)
+8.5714,514,5,5.0,tamb_accent
+8.7857,527,6,1.5,accordion_stab
+8.7857,527,6,1.5,hat_open
+8.8993,534,6,1.765,darbuka_tek
+8.8993,534,6,1.765,melody:G5:mandolin (hook)
+9.0000,540,6,2.0,clap
+9.0000,540,6,2.0,kick
+9.0000,540,6,2.0,tamb_accent
+9.2143,553,6,2.5,accordion_stab
+9.2143,553,6,2.5,darbuka_tek
+9.2143,553,6,2.5,hat_open
+9.2143,553,6,2.5,melody:F5:mandolin (hook)
+9.4286,566,6,3.0,kick
+9.4286,566,6,3.0,melody:E5:mandolin (hook)
+9.4286,566,6,3.0,tamb_accent
+9.6429,579,6,3.5,accordion_stab
+9.6429,579,6,3.5,darbuka_tek
+9.6429,579,6,3.5,hat_open
+9.8571,591,6,4.0,clap
+9.8571,591,6,4.0,darbuka_tek
+9.8571,591,6,4.0,kick
+9.8571,591,6,4.0,melody:C#5:mandolin (hook)
+9.8571,591,6,4.0,tamb_accent
+9.8571,591,6,4.0,tom
+9.9707,598,6,4.265,melody:D5:mandolin (hook)
+9.9707,598,6,4.265,tom
+10.0714,604,6,4.5,accordion_stab
+10.0714,604,6,4.5,darbuka_tek
+10.0714,604,6,4.5,hat_open
+10.0714,604,6,4.5,melody:E5:mandolin (hook)
+10.0714,604,6,4.5,tom
+10.1850,611,6,4.765,tom
+10.2857,617,6,5.0,crash
+10.2857,617,6,5.0,kick
+10.2857,617,6,5.0,melody:D5:mandolin (hook)
+10.2857,617,6,5.0,tamb_accent
+10.5000,630,7,1.5,accordion_stab
+10.5000,630,7,1.5,hat_open
+10.6136,637,7,1.765,accordion_stab
+10.6136,637,7,1.765,darbuka_tek
+10.6136,637,7,1.765,melody:D5:mandolin (hook)
+10.7143,643,7,2.0,clap
+10.7143,643,7,2.0,kick
+10.7143,643,7,2.0,tamb_accent
+10.9286,656,7,2.5,accordion_stab
+10.9286,656,7,2.5,darbuka_tek
+10.9286,656,7,2.5,hat_open
+10.9286,656,7,2.5,melody:D6:mandolin (hook)
+11.0421,663,7,2.765,accordion_stab
+11.1429,669,7,3.0,kick
+11.1429,669,7,3.0,melody:F5:mandolin (hook)
+11.1429,669,7,3.0,tamb_accent
+11.3571,681,7,3.5,accordion_stab
+11.3571,681,7,3.5,darbuka_tek
+11.3571,681,7,3.5,hat_open
+11.3571,681,7,3.5,melody:E5:mandolin (hook)
+11.4707,688,7,3.765,accordion_stab
+11.4707,688,7,3.765,melody:D5:mandolin (hook)
+11.5714,694,7,4.0,clap
+11.5714,694,7,4.0,darbuka_tek
+11.5714,694,7,4.0,kick
+11.5714,694,7,4.0,melody:C#5:mandolin (hook)
+11.5714,694,7,4.0,tamb_accent
+11.7857,707,7,4.5,accordion_stab
+11.7857,707,7,4.5,darbuka_tek
+11.7857,707,7,4.5,hat_open
+11.7857,707,7,4.5,melody:D5:mandolin (hook)
+11.8993,714,7,4.765,accordion_stab
+12.0000,720,8,1.0,kick
+12.0000,720,8,1.0,melody:F5:mandolin (hook)
+12.0000,720,8,1.0,tamb_accent
+12.2143,733,8,1.5,accordion_stab
+12.2143,733,8,1.5,hat_open
+12.3279,740,8,1.765,accordion_stab
+12.3279,740,8,1.765,darbuka_tek
+12.3279,740,8,1.765,melody:F5:mandolin (hook)
+12.4286,746,8,2.0,clap
+12.4286,746,8,2.0,kick
+12.4286,746,8,2.0,tamb_accent
+12.6429,759,8,2.5,accordion_stab
+12.6429,759,8,2.5,darbuka_tek
+12.6429,759,8,2.5,hat_open
+12.6429,759,8,2.5,melody:F5:mandolin (hook)
+12.7564,765,8,2.765,accordion_stab
+12.8571,771,8,3.0,kick
+12.8571,771,8,3.0,melody:A5:mandolin (hook)
+12.8571,771,8,3.0,tamb_accent
+13.0714,784,8,3.5,accordion_stab
+13.0714,784,8,3.5,darbuka_tek
+13.0714,784,8,3.5,hat_open
+13.0714,784,8,3.5,melody:G5:mandolin (hook)
+13.1850,791,8,3.765,accordion_stab
+13.1850,791,8,3.765,melody:F5:mandolin (hook)
+13.2857,797,8,4.0,clap
+13.2857,797,8,4.0,darbuka_tek
+13.2857,797,8,4.0,kick
+13.2857,797,8,4.0,melody:E5:mandolin (hook)
+13.2857,797,8,4.0,tamb_accent
+13.5000,810,8,4.5,accordion_stab
+13.5000,810,8,4.5,darbuka_tek
+13.5000,810,8,4.5,hat_open
+13.5000,810,8,4.5,melody:F5:mandolin (hook)
+13.6136,817,8,4.765,accordion_stab
+13.7143,823,9,1.0,kick
+13.7143,823,9,1.0,melody:G5:mandolin (hook)
+13.7143,823,9,1.0,tamb_accent
+13.9286,836,9,1.5,accordion_stab
+13.9286,836,9,1.5,hat_open
+14.0421,843,9,1.765,accordion_stab
+14.0421,843,9,1.765,darbuka_tek
+14.0421,843,9,1.765,melody:G5:mandolin (hook)
+14.1429,849,9,2.0,clap
+14.1429,849,9,2.0,kick
+14.1429,849,9,2.0,tamb_accent
+14.3571,861,9,2.5,accordion_stab
+14.3571,861,9,2.5,darbuka_tek
+14.3571,861,9,2.5,hat_open
+14.3571,861,9,2.5,melody:G5:mandolin (hook)
+14.4707,868,9,2.765,accordion_stab
+14.5714,874,9,3.0,kick
+14.5714,874,9,3.0,melody:Bb5:mandolin (hook)
+14.5714,874,9,3.0,tamb_accent
+14.7857,887,9,3.5,accordion_stab
+14.7857,887,9,3.5,darbuka_tek
+14.7857,887,9,3.5,hat_open
+14.7857,887,9,3.5,melody:A5:mandolin (hook)
+14.8993,894,9,3.765,accordion_stab
+14.8993,894,9,3.765,melody:G5:mandolin (hook)
+15.0000,900,9,4.0,clap
+15.0000,900,9,4.0,darbuka_tek
+15.0000,900,9,4.0,kick
+15.0000,900,9,4.0,melody:F5:mandolin (hook)
+15.0000,900,9,4.0,tamb_accent
+15.2143,913,9,4.5,accordion_stab
+15.2143,913,9,4.5,darbuka_tek
+15.2143,913,9,4.5,hat_open
+15.2143,913,9,4.5,melody:E5:mandolin (hook)
+15.3279,920,9,4.765,accordion_stab
+15.4286,926,10,1.0,kick
+15.4286,926,10,1.0,melody:A5:mandolin (hook)
+15.4286,926,10,1.0,tamb_accent
+15.6429,939,10,1.5,accordion_stab
+15.6429,939,10,1.5,hat_open
+15.7564,945,10,1.765,accordion_stab
+15.7564,945,10,1.765,darbuka_tek
+15.7564,945,10,1.765,melody:G5:mandolin (hook)
+15.8571,951,10,2.0,clap
+15.8571,951,10,2.0,kick
+15.8571,951,10,2.0,tamb_accent
+16.0714,964,10,2.5,accordion_stab
+16.0714,964,10,2.5,castanets
+16.0714,964,10,2.5,darbuka_tek
+16.0714,964,10,2.5,hat_open
+16.0714,964,10,2.5,melody:F5:mandolin (hook)
+16.1850,971,10,2.765,accordion_stab
+16.2857,977,10,3.0,kick
+16.2857,977,10,3.0,melody:E5:mandolin (hook)
+16.2857,977,10,3.0,tamb_accent
+16.2857,977,10,3.0,tom
+16.5000,990,10,3.5,accordion_stab
+16.5000,990,10,3.5,darbuka_tek
+16.5000,990,10,3.5,hat_open
+16.5000,990,10,3.5,melody:C#5:mandolin (hook)
+16.5000,990,10,3.5,tom
+16.6136,997,10,3.765,accordion_stab
+16.7143,1003,10,4.0,clap
+16.7143,1003,10,4.0,darbuka_tek
+16.7143,1003,10,4.0,kick
+16.7143,1003,10,4.0,melody:D5:mandolin (hook)
+16.7143,1003,10,4.0,tamb_accent
+16.7143,1003,10,4.0,tom
+16.8279,1010,10,4.265,tom
+16.9286,1016,10,4.5,accordion_stab
+16.9286,1016,10,4.5,darbuka_tek
+16.9286,1016,10,4.5,hat_open
+16.9286,1016,10,4.5,tom
+17.0421,1023,10,4.765,accordion_stab
+17.0421,1023,10,4.765,tom
+17.1429,1029,11,1.0,crash
+17.1429,1029,11,1.0,kick
+17.1429,1029,11,1.0,melody:A5:mandolin (call)
+17.1429,1029,11,1.0,tamb_accent
+17.2564,1035,11,1.265,melody:A5:mandolin (call)
+17.3571,1041,11,1.5,accordion_stab
+17.3571,1041,11,1.5,hat_open
+17.3571,1041,11,1.5,melody:Bb5:mandolin (call)
+17.4707,1048,11,1.765,darbuka_tek
+17.4707,1048,11,1.765,melody:A5:mandolin (call)
+17.5714,1054,11,2.0,clap
+17.5714,1054,11,2.0,kick
+17.5714,1054,11,2.0,melody:G5:mandolin (call)
+17.5714,1054,11,2.0,tamb_accent
+17.7857,1067,11,2.5,accordion_stab
+17.7857,1067,11,2.5,darbuka_tek
+17.7857,1067,11,2.5,hat_open
+17.7857,1067,11,2.5,melody:F5:mandolin (call)
+18.0000,1080,11,3.0,kick
+18.0000,1080,11,3.0,tamb_accent
+18.2143,1093,11,3.5,accordion_stab
+18.2143,1093,11,3.5,darbuka_tek
+18.2143,1093,11,3.5,hat_open
+18.2143,1093,11,3.5,melody:E5:accordion (answer)
+18.4286,1106,11,4.0,clap
+18.4286,1106,11,4.0,darbuka_tek
+18.4286,1106,11,4.0,kick
+18.4286,1106,11,4.0,melody:D5:accordion (answer)
+18.4286,1106,11,4.0,tamb_accent
+18.6429,1119,11,4.5,accordion_stab
+18.6429,1119,11,4.5,darbuka_tek
+18.6429,1119,11,4.5,hat_open
+18.6429,1119,11,4.5,melody:C#5:accordion (answer)
+18.8571,1131,11,5.0,kick
+18.8571,1131,11,5.0,melody:F5:mandolin (call)
+18.8571,1131,11,5.0,tamb_accent
+18.9707,1138,12,1.265,melody:F5:mandolin (call)
+19.0714,1144,12,1.5,accordion_stab
+19.0714,1144,12,1.5,hat_open
+19.0714,1144,12,1.5,melody:G5:mandolin (call)
+19.1850,1151,12,1.765,darbuka_tek
+19.1850,1151,12,1.765,melody:F5:mandolin (call)
+19.2857,1157,12,2.0,clap
+19.2857,1157,12,2.0,kick
+19.2857,1157,12,2.0,melody:E5:mandolin (call)
+19.2857,1157,12,2.0,tamb_accent
+19.5000,1170,12,2.5,accordion_stab
+19.5000,1170,12,2.5,darbuka_tek
+19.5000,1170,12,2.5,hat_open
+19.5000,1170,12,2.5,melody:D5:mandolin (call)
+19.7143,1183,12,3.0,kick
+19.7143,1183,12,3.0,tamb_accent
+19.9286,1196,12,3.5,accordion_stab
+19.9286,1196,12,3.5,darbuka_tek
+19.9286,1196,12,3.5,hat_open
+19.9286,1196,12,3.5,melody:D5:accordion (answer)
+20.1429,1209,12,4.0,clap
+20.1429,1209,12,4.0,darbuka_tek
+20.1429,1209,12,4.0,kick
+20.1429,1209,12,4.0,melody:E5:accordion (answer)
+20.1429,1209,12,4.0,tamb_accent
+20.2564,1215,12,4.265,accordion_stab
+20.3571,1221,12,4.5,accordion_stab
+20.3571,1221,12,4.5,castanets
+20.3571,1221,12,4.5,darbuka_tek
+20.3571,1221,12,4.5,hat_open
+20.3571,1221,12,4.5,melody:F5:accordion (answer)
+20.5714,1234,12,5.0,kick
+20.5714,1234,12,5.0,melody:G5:mandolin (call)
+20.5714,1234,12,5.0,tamb_accent
+20.6850,1241,13,1.265,melody:G5:mandolin (call)
+20.7857,1247,13,1.5,accordion_stab
+20.7857,1247,13,1.5,hat_open
+20.7857,1247,13,1.5,melody:A5:mandolin (call)
+20.8993,1254,13,1.765,darbuka_tek
+20.8993,1254,13,1.765,melody:G5:mandolin (call)
+21.0000,1260,13,2.0,clap
+21.0000,1260,13,2.0,kick
+21.0000,1260,13,2.0,melody:F5:mandolin (call)
+21.0000,1260,13,2.0,tamb_accent
+21.2143,1273,13,2.5,accordion_stab
+21.2143,1273,13,2.5,darbuka_tek
+21.2143,1273,13,2.5,hat_open
+21.2143,1273,13,2.5,melody:E5:mandolin (call)
+21.4286,1286,13,3.0,kick
+21.4286,1286,13,3.0,tamb_accent
+21.6429,1299,13,3.5,accordion_stab
+21.6429,1299,13,3.5,darbuka_tek
+21.6429,1299,13,3.5,hat_open
+21.6429,1299,13,3.5,melody:E5:accordion (answer)
+21.8571,1311,13,4.0,clap
+21.8571,1311,13,4.0,darbuka_tek
+21.8571,1311,13,4.0,kick
+21.8571,1311,13,4.0,melody:F5:accordion (answer)
+21.8571,1311,13,4.0,tamb_accent
+22.0714,1324,13,4.5,accordion_stab
+22.0714,1324,13,4.5,darbuka_tek
+22.0714,1324,13,4.5,hat_open
+22.0714,1324,13,4.5,melody:G5:accordion (answer)
+22.2857,1337,13,5.0,kick
+22.2857,1337,13,5.0,melody:A5:mandolin (call)
+22.2857,1337,13,5.0,riser
+22.2857,1337,13,5.0,tamb_accent
+22.3993,1344,14,1.265,melody:A5:mandolin (call)
+22.5000,1350,14,1.5,accordion_stab
+22.5000,1350,14,1.5,hat_open
+22.5000,1350,14,1.5,melody:Bb5:mandolin (call)
+22.6136,1357,14,1.765,darbuka_tek
+22.6136,1357,14,1.765,melody:A5:mandolin (call)
+22.7143,1363,14,2.0,clap
+22.7143,1363,14,2.0,kick
+22.7143,1363,14,2.0,melody:G5:mandolin (call)
+22.7143,1363,14,2.0,tamb_accent
+22.8279,1370,14,2.265,melody:F5:mandolin (call)
+22.9286,1376,14,2.5,accordion_stab
+22.9286,1376,14,2.5,darbuka_tek
+22.9286,1376,14,2.5,hat_open
+22.9286,1376,14,2.5,melody:E5:mandolin (call)
+23.0421,1383,14,2.765,melody:D5:mandolin (call)
+23.1429,1389,14,3.0,kick
+23.1429,1389,14,3.0,melody:C#5:accordion (answer)
+23.1429,1389,14,3.0,snare_build
+23.1429,1389,14,3.0,tamb_accent
+23.3571,1401,14,3.5,accordion_stab
+23.3571,1401,14,3.5,darbuka_tek
+23.3571,1401,14,3.5,hat_open
+23.3571,1401,14,3.5,melody:E5:accordion (answer)
+23.5714,1414,14,4.0,clap
+23.5714,1414,14,4.0,darbuka_tek
+23.5714,1414,14,4.0,kick
+23.5714,1414,14,4.0,melody:A4:accordion (answer)
+23.5714,1414,14,4.0,tamb_accent
+23.6850,1421,14,4.265,accordion_stab
+23.7857,1427,14,4.5,accordion_stab
+23.7857,1427,14,4.5,darbuka_tek
+23.7857,1427,14,4.5,hat_open
+24.0000,1440,15,1.0,accordion_stab
+24.0000,1440,15,1.0,boom
+24.0000,1440,15,1.0,crash
+24.0000,1440,15,1.0,kick
+24.0000,1440,15,1.0,melody:D5:mandolin (pendolo)
+24.0000,1440,15,1.0,tamb_accent
+24.2143,1453,15,1.5,hat_open
+24.2143,1453,15,1.5,melody:A5:mandolin (pendolo)
+24.3279,1460,15,1.765,accordion_stab
+24.3279,1460,15,1.765,darbuka_tek
+24.4286,1466,15,2.0,clap
+24.4286,1466,15,2.0,kick
+24.4286,1466,15,2.0,melody:D5:mandolin (pendolo)
+24.4286,1466,15,2.0,tamb_accent
+24.6429,1479,15,2.5,accordion_stab
+24.6429,1479,15,2.5,darbuka_tek
+24.6429,1479,15,2.5,hat_open
+24.6429,1479,15,2.5,melody:A5:mandolin (pendolo)
+24.8571,1491,15,3.0,accordion_stab
+24.8571,1491,15,3.0,kick
+24.8571,1491,15,3.0,melody:Bb5:mandolin (pendolo)
+24.8571,1491,15,3.0,tamb_accent
+25.0714,1504,15,3.5,darbuka_tek
+25.0714,1504,15,3.5,hat_open
+25.0714,1504,15,3.5,melody:A5:mandolin (pendolo)
+25.1850,1511,15,3.765,accordion_stab
+25.1850,1511,15,3.765,melody:G5:mandolin (pendolo)
+25.2857,1517,15,4.0,clap
+25.2857,1517,15,4.0,darbuka_tek
+25.2857,1517,15,4.0,kick
+25.2857,1517,15,4.0,melody:A5:mandolin (pendolo)
+25.2857,1517,15,4.0,tamb_accent
+25.5000,1530,15,4.5,accordion_stab
+25.5000,1530,15,4.5,darbuka_tek
+25.5000,1530,15,4.5,hat_open
+25.7143,1543,16,1.0,kick
+25.7143,1543,16,1.0,melody:D5:mandolin (pendolo)
+25.7143,1543,16,1.0,tamb_accent
+25.9286,1556,16,1.5,accordion_stab
+25.9286,1556,16,1.5,hat_open
+25.9286,1556,16,1.5,melody:F5:mandolin (pendolo)
+26.0421,1563,16,1.765,accordion_stab
+26.0421,1563,16,1.765,darbuka_tek
+26.1429,1569,16,2.0,clap
+26.1429,1569,16,2.0,kick
+26.1429,1569,16,2.0,melody:D5:mandolin (pendolo)
+26.1429,1569,16,2.0,tamb_accent
+26.3571,1581,16,2.5,accordion_stab
+26.3571,1581,16,2.5,darbuka_tek
+26.3571,1581,16,2.5,hat_open
+26.3571,1581,16,2.5,melody:F5:mandolin (pendolo)
+26.4707,1588,16,2.765,accordion_stab
+26.5714,1594,16,3.0,kick
+26.5714,1594,16,3.0,melody:G5:mandolin (pendolo)
+26.5714,1594,16,3.0,tamb_accent
+26.7857,1607,16,3.5,accordion_stab
+26.7857,1607,16,3.5,darbuka_tek
+26.7857,1607,16,3.5,hat_open
+26.7857,1607,16,3.5,melody:F5:mandolin (pendolo)
+26.8993,1614,16,3.765,accordion_stab
+26.8993,1614,16,3.765,melody:E5:mandolin (pendolo)
+27.0000,1620,16,4.0,clap
+27.0000,1620,16,4.0,darbuka_tek
+27.0000,1620,16,4.0,kick
+27.0000,1620,16,4.0,melody:F5:mandolin (pendolo)
+27.0000,1620,16,4.0,tamb_accent
+27.2143,1633,16,4.5,accordion_stab
+27.2143,1633,16,4.5,castanets
+27.2143,1633,16,4.5,darbuka_tek
+27.2143,1633,16,4.5,hat_open
+27.3279,1640,16,4.765,accordion_stab
+27.4286,1646,17,1.0,accordion_stab
+27.4286,1646,17,1.0,kick
+27.4286,1646,17,1.0,melody:C5:mandolin (pendolo)
+27.4286,1646,17,1.0,tamb_accent
+27.6429,1659,17,1.5,hat_open
+27.6429,1659,17,1.5,melody:G5:mandolin (pendolo)
+27.7564,1665,17,1.765,accordion_stab
+27.7564,1665,17,1.765,darbuka_tek
+27.8571,1671,17,2.0,clap
+27.8571,1671,17,2.0,kick
+27.8571,1671,17,2.0,melody:C5:mandolin (pendolo)
+27.8571,1671,17,2.0,tamb_accent
+28.0714,1684,17,2.5,accordion_stab
+28.0714,1684,17,2.5,darbuka_tek
+28.0714,1684,17,2.5,hat_open
+28.0714,1684,17,2.5,melody:G5:mandolin (pendolo)
+28.2857,1697,17,3.0,accordion_stab
+28.2857,1697,17,3.0,kick
+28.2857,1697,17,3.0,melody:A5:mandolin (pendolo)
+28.2857,1697,17,3.0,tamb_accent
+28.5000,1710,17,3.5,darbuka_tek
+28.5000,1710,17,3.5,hat_open
+28.5000,1710,17,3.5,melody:G5:mandolin (pendolo)
+28.6136,1717,17,3.765,accordion_stab
+28.6136,1717,17,3.765,melody:F5:mandolin (pendolo)
+28.7143,1723,17,4.0,clap
+28.7143,1723,17,4.0,darbuka_tek
+28.7143,1723,17,4.0,kick
+28.7143,1723,17,4.0,melody:E5:mandolin (pendolo)
+28.7143,1723,17,4.0,tamb_accent
+28.9286,1736,17,4.5,accordion_stab
+28.9286,1736,17,4.5,darbuka_tek
+28.9286,1736,17,4.5,hat_open
+29.1429,1749,18,1.0,darbuka_tek
+29.1429,1749,18,1.0,kick
+29.1429,1749,18,1.0,melody:C#5:mandolin (pendolo)
+29.1429,1749,18,1.0,tamb_accent
+29.3571,1761,18,1.5,accordion_stab
+29.3571,1761,18,1.5,darbuka_tek
+29.3571,1761,18,1.5,hat_open
+29.3571,1761,18,1.5,melody:E5:mandolin (pendolo)
+29.4707,1768,18,1.765,accordion_stab
+29.5714,1774,18,2.0,clap
+29.5714,1774,18,2.0,darbuka_tek
+29.5714,1774,18,2.0,kick
+29.5714,1774,18,2.0,melody:C#5:mandolin (pendolo)
+29.5714,1774,18,2.0,tamb_accent
+29.7857,1787,18,2.5,accordion_stab
+29.7857,1787,18,2.5,darbuka_tek
+29.7857,1787,18,2.5,hat_open
+29.7857,1787,18,2.5,melody:E5:mandolin (pendolo)
+29.8993,1794,18,2.765,accordion_stab
+30.0000,1800,18,3.0,darbuka_tek
+30.0000,1800,18,3.0,kick
+30.0000,1800,18,3.0,melody:A5:mandolin (pendolo)
+30.0000,1800,18,3.0,tamb_accent
+30.1136,1807,18,3.265,melody:G5:mandolin (pendolo)
+30.2143,1813,18,3.5,accordion_stab
+30.2143,1813,18,3.5,darbuka_tek
+30.2143,1813,18,3.5,hat_open
+30.2143,1813,18,3.5,melody:F5:mandolin (pendolo)
+30.3279,1820,18,3.765,accordion_stab
+30.3279,1820,18,3.765,melody:E5:mandolin (pendolo)
+30.4286,1826,18,4.0,clap
+30.4286,1826,18,4.0,darbuka_tek
+30.4286,1826,18,4.0,kick
+30.4286,1826,18,4.0,melody:D5:mandolin (pendolo)
+30.4286,1826,18,4.0,tamb_accent
+30.6429,1839,18,4.5,accordion_stab
+30.6429,1839,18,4.5,darbuka_tek
+30.6429,1839,18,4.5,hat_open
+30.6429,1839,18,4.5,melody:C#5:mandolin (pendolo)
+30.7564,1845,18,4.765,accordion_stab
+30.8571,1851,18,5.0,accordion_stab
+30.8571,1851,18,5.0,crash
+30.8571,1851,18,5.0,kick
+30.8571,1851,18,5.0,melody:D5:mandolin (pendolo)
+30.8571,1851,18,5.0,tamb_accent
+31.0714,1864,19,1.5,hat_open
+31.0714,1864,19,1.5,melody:A5:mandolin (pendolo)
+31.1850,1871,19,1.765,accordion_stab
+31.1850,1871,19,1.765,darbuka_tek
+31.2857,1877,19,2.0,clap
+31.2857,1877,19,2.0,kick
+31.2857,1877,19,2.0,melody:D5:mandolin (pendolo)
+31.2857,1877,19,2.0,tamb_accent
+31.5000,1890,19,2.5,accordion_stab
+31.5000,1890,19,2.5,darbuka_tek
+31.5000,1890,19,2.5,hat_open
+31.5000,1890,19,2.5,melody:A5:mandolin (pendolo)
+31.7143,1903,19,3.0,accordion_stab
+31.7143,1903,19,3.0,kick
+31.7143,1903,19,3.0,melody:Bb5:mandolin (pendolo)
+31.7143,1903,19,3.0,tamb_accent
+31.9286,1916,19,3.5,darbuka_tek
+31.9286,1916,19,3.5,hat_open
+31.9286,1916,19,3.5,melody:A5:mandolin (pendolo)
+32.0421,1923,19,3.765,accordion_stab
+32.0421,1923,19,3.765,melody:G5:mandolin (pendolo)
+32.1429,1929,19,4.0,clap
+32.1429,1929,19,4.0,darbuka_tek
+32.1429,1929,19,4.0,kick
+32.1429,1929,19,4.0,melody:A5:mandolin (pendolo)
+32.1429,1929,19,4.0,tamb_accent
+32.3571,1941,19,4.5,accordion_stab
+32.3571,1941,19,4.5,darbuka_tek
+32.3571,1941,19,4.5,hat_open
+32.3571,1941,19,4.5,melody:D6:mandolin (pendolo)
+32.5714,1954,19,5.0,kick
+32.5714,1954,19,5.0,melody:D5:mandolin (pendolo)
+32.5714,1954,19,5.0,tamb_accent
+32.7857,1967,20,1.5,accordion_stab
+32.7857,1967,20,1.5,hat_open
+32.7857,1967,20,1.5,melody:F5:mandolin (pendolo)
+32.8993,1974,20,1.765,accordion_stab
+32.8993,1974,20,1.765,darbuka_tek
+33.0000,1980,20,2.0,clap
+33.0000,1980,20,2.0,kick
+33.0000,1980,20,2.0,melody:D5:mandolin (pendolo)
+33.0000,1980,20,2.0,tamb_accent
+33.2143,1993,20,2.5,accordion_stab
+33.2143,1993,20,2.5,darbuka_tek
+33.2143,1993,20,2.5,hat_open
+33.2143,1993,20,2.5,melody:F5:mandolin (pendolo)
+33.3279,2000,20,2.765,accordion_stab
+33.4286,2006,20,3.0,kick
+33.4286,2006,20,3.0,melody:G5:mandolin (pendolo)
+33.4286,2006,20,3.0,tamb_accent
+33.6429,2019,20,3.5,accordion_stab
+33.6429,2019,20,3.5,darbuka_tek
+33.6429,2019,20,3.5,hat_open
+33.6429,2019,20,3.5,melody:F5:mandolin (pendolo)
+33.7564,2025,20,3.765,accordion_stab
+33.7564,2025,20,3.765,melody:E5:mandolin (pendolo)
+33.8571,2031,20,4.0,clap
+33.8571,2031,20,4.0,darbuka_tek
+33.8571,2031,20,4.0,kick
+33.8571,2031,20,4.0,melody:F5:mandolin (pendolo)
+33.8571,2031,20,4.0,tamb_accent
+34.0714,2044,20,4.5,accordion_stab
+34.0714,2044,20,4.5,darbuka_tek
+34.0714,2044,20,4.5,hat_open
+34.1850,2051,20,4.765,accordion_stab
+34.2857,2057,20,5.0,accordion_stab
+34.2857,2057,20,5.0,kick
+34.2857,2057,20,5.0,melody:C5:mandolin (pendolo)
+34.2857,2057,20,5.0,tamb_accent
+34.5000,2070,21,1.5,hat_open
+34.5000,2070,21,1.5,melody:G5:mandolin (pendolo)
+34.6136,2077,21,1.765,accordion_stab
+34.6136,2077,21,1.765,darbuka_tek
+34.7143,2083,21,2.0,clap
+34.7143,2083,21,2.0,kick
+34.7143,2083,21,2.0,melody:C5:mandolin (pendolo)
+34.7143,2083,21,2.0,tamb_accent
+34.9286,2096,21,2.5,accordion_stab
+34.9286,2096,21,2.5,darbuka_tek
+34.9286,2096,21,2.5,hat_open
+34.9286,2096,21,2.5,melody:G5:mandolin (pendolo)
+35.1429,2109,21,3.0,accordion_stab
+35.1429,2109,21,3.0,kick
+35.1429,2109,21,3.0,melody:A5:mandolin (pendolo)
+35.1429,2109,21,3.0,tamb_accent
+35.3571,2121,21,3.5,darbuka_tek
+35.3571,2121,21,3.5,hat_open
+35.3571,2121,21,3.5,melody:G5:mandolin (pendolo)
+35.4707,2128,21,3.765,accordion_stab
+35.4707,2128,21,3.765,melody:F5:mandolin (pendolo)
+35.5714,2134,21,4.0,clap
+35.5714,2134,21,4.0,darbuka_tek
+35.5714,2134,21,4.0,kick
+35.5714,2134,21,4.0,melody:E5:mandolin (pendolo)
+35.5714,2134,21,4.0,tamb_accent
+35.7857,2147,21,4.5,accordion_stab
+35.7857,2147,21,4.5,castanets
+35.7857,2147,21,4.5,darbuka_tek
+35.7857,2147,21,4.5,hat_open
+36.0000,2160,22,1.0,darbuka_tek
+36.0000,2160,22,1.0,kick
+36.0000,2160,22,1.0,melody:C#5:mandolin (pendolo)
+36.0000,2160,22,1.0,tamb_accent
+36.2143,2173,22,1.5,accordion_stab
+36.2143,2173,22,1.5,darbuka_tek
+36.2143,2173,22,1.5,hat_open
+36.2143,2173,22,1.5,melody:E5:mandolin (pendolo)
+36.3279,2180,22,1.765,accordion_stab
+36.4286,2186,22,2.0,clap
+36.4286,2186,22,2.0,darbuka_tek
+36.4286,2186,22,2.0,kick
+36.4286,2186,22,2.0,melody:C#5:mandolin (pendolo)
+36.4286,2186,22,2.0,tamb_accent
+36.6429,2199,22,2.5,accordion_stab
+36.6429,2199,22,2.5,darbuka_tek
+36.6429,2199,22,2.5,hat_open
+36.6429,2199,22,2.5,melody:E5:mandolin (pendolo)
+36.7564,2205,22,2.765,accordion_stab
+36.8571,2211,22,3.0,darbuka_tek
+36.8571,2211,22,3.0,kick
+36.8571,2211,22,3.0,melody:G5:mandolin (pendolo)
+36.8571,2211,22,3.0,tamb_accent
+36.8571,2211,22,3.0,tom
+37.0714,2224,22,3.5,accordion_stab
+37.0714,2224,22,3.5,darbuka_tek
+37.0714,2224,22,3.5,hat_open
+37.0714,2224,22,3.5,melody:Bb5:mandolin (pendolo)
+37.0714,2224,22,3.5,tom
+37.1850,2231,22,3.765,accordion_stab
+37.2857,2237,22,4.0,clap
+37.2857,2237,22,4.0,darbuka_tek
+37.2857,2237,22,4.0,kick
+37.2857,2237,22,4.0,melody:A5:mandolin (pendolo)
+37.2857,2237,22,4.0,tamb_accent
+37.2857,2237,22,4.0,tom
+37.3993,2244,22,4.265,tom
+37.5000,2250,22,4.5,accordion_stab
+37.5000,2250,22,4.5,darbuka_tek
+37.5000,2250,22,4.5,hat_open
+37.5000,2250,22,4.5,melody:C#6:mandolin (pendolo)
+37.5000,2250,22,4.5,tom
+37.6136,2257,22,4.765,accordion_stab
+37.6136,2257,22,4.765,tom
+37.7143,2263,23,1.0,accordion_stab
+37.7143,2263,23,1.0,crash
+37.7143,2263,23,1.0,kick
+37.7143,2263,23,1.0,melody:D5:mandolin (spin)
+37.7143,2263,23,1.0,tamb_accent
+37.8279,2270,23,1.265,melody:C#5:mandolin (spin)
+37.9286,2276,23,1.5,hat_open
+37.9286,2276,23,1.5,melody:D5:mandolin (spin)
+38.0421,2283,23,1.765,accordion_stab
+38.0421,2283,23,1.765,darbuka_tek
+38.0421,2283,23,1.765,melody:E5:mandolin (spin)
+38.1429,2289,23,2.0,clap
+38.1429,2289,23,2.0,kick
+38.1429,2289,23,2.0,melody:F5:mandolin (spin)
+38.1429,2289,23,2.0,tamb_accent
+38.2564,2295,23,2.265,melody:E5:mandolin (spin)
+38.3571,2301,23,2.5,accordion_stab
+38.3571,2301,23,2.5,darbuka_tek
+38.3571,2301,23,2.5,hat_open
+38.3571,2301,23,2.5,melody:D5:mandolin (spin)
+38.4707,2308,23,2.765,melody:C#5:mandolin (spin)
+38.5714,2314,23,3.0,accordion_stab
+38.5714,2314,23,3.0,kick
+38.5714,2314,23,3.0,melody:D5:mandolin (spin)
+38.5714,2314,23,3.0,tamb_accent
+38.6850,2321,23,3.265,melody:A4:mandolin (spin)
+38.7857,2327,23,3.5,darbuka_tek
+38.7857,2327,23,3.5,hat_open
+38.7857,2327,23,3.5,melody:D5:mandolin (spin)
+38.8993,2334,23,3.765,accordion_stab
+38.8993,2334,23,3.765,melody:F5:mandolin (spin)
+39.0000,2340,23,4.0,clap
+39.0000,2340,23,4.0,darbuka_tek
+39.0000,2340,23,4.0,kick
+39.0000,2340,23,4.0,melody:A5:mandolin (spin)
+39.0000,2340,23,4.0,tamb_accent
+39.1136,2347,23,4.265,melody:F5:mandolin (spin)
+39.2143,2353,23,4.5,accordion_stab
+39.2143,2353,23,4.5,darbuka_tek
+39.2143,2353,23,4.5,hat_open
+39.2143,2353,23,4.5,melody:D5:mandolin (spin)
+39.3279,2360,23,4.765,melody:A4:mandolin (spin)
+39.4286,2366,24,1.0,accordion_stab
+39.4286,2366,24,1.0,kick
+39.4286,2366,24,1.0,melody:Eb5:mandolin (spin)
+39.4286,2366,24,1.0,tamb_accent
+39.5421,2373,24,1.265,melody:D5:mandolin (spin)
+39.6429,2379,24,1.5,hat_open
+39.6429,2379,24,1.5,melody:Eb5:mandolin (spin)
+39.7564,2385,24,1.765,accordion_stab
+39.7564,2385,24,1.765,darbuka_tek
+39.7564,2385,24,1.765,melody:F5:mandolin (spin)
+39.8571,2391,24,2.0,clap
+39.8571,2391,24,2.0,kick
+39.8571,2391,24,2.0,melody:G5:mandolin (spin)
+39.8571,2391,24,2.0,tamb_accent
+39.9707,2398,24,2.265,melody:F5:mandolin (spin)
+40.0714,2404,24,2.5,accordion_stab
+40.0714,2404,24,2.5,darbuka_tek
+40.0714,2404,24,2.5,hat_open
+40.0714,2404,24,2.5,melody:Eb5:mandolin (spin)
+40.1850,2411,24,2.765,melody:D5:mandolin (spin)
+40.2857,2417,24,3.0,accordion_stab
+40.2857,2417,24,3.0,kick
+40.2857,2417,24,3.0,melody:Eb5:mandolin (spin)
+40.2857,2417,24,3.0,tamb_accent
+40.3993,2424,24,3.265,melody:Bb4:mandolin (spin)
+40.5000,2430,24,3.5,darbuka_tek
+40.5000,2430,24,3.5,hat_open
+40.5000,2430,24,3.5,melody:Eb5:mandolin (spin)
+40.6136,2437,24,3.765,accordion_stab
+40.6136,2437,24,3.765,melody:G5:mandolin (spin)
+40.7143,2443,24,4.0,clap
+40.7143,2443,24,4.0,darbuka_tek
+40.7143,2443,24,4.0,kick
+40.7143,2443,24,4.0,melody:Bb5:mandolin (spin)
+40.7143,2443,24,4.0,tamb_accent
+40.8279,2450,24,4.265,melody:G5:mandolin (spin)
+40.9286,2456,24,4.5,accordion_stab
+40.9286,2456,24,4.5,darbuka_tek
+40.9286,2456,24,4.5,hat_open
+40.9286,2456,24,4.5,melody:Eb5:mandolin (spin)
+41.0421,2463,24,4.765,melody:Bb4:mandolin (spin)
+41.1429,2469,25,1.0,accordion_stab
+41.1429,2469,25,1.0,kick
+41.1429,2469,25,1.0,melody:D5:mandolin (spin)
+41.1429,2469,25,1.0,tamb_accent
+41.2564,2475,25,1.265,melody:C#5:mandolin (spin)
+41.3571,2481,25,1.5,hat_open
+41.3571,2481,25,1.5,melody:D5:mandolin (spin)
+41.4707,2488,25,1.765,accordion_stab
+41.4707,2488,25,1.765,darbuka_tek
+41.4707,2488,25,1.765,melody:E5:mandolin (spin)
+41.5714,2494,25,2.0,clap
+41.5714,2494,25,2.0,kick
+41.5714,2494,25,2.0,melody:F5:mandolin (spin)
+41.5714,2494,25,2.0,tamb_accent
+41.6850,2501,25,2.265,melody:E5:mandolin (spin)
+41.7857,2507,25,2.5,accordion_stab
+41.7857,2507,25,2.5,darbuka_tek
+41.7857,2507,25,2.5,hat_open
+41.7857,2507,25,2.5,melody:D5:mandolin (spin)
+41.8993,2514,25,2.765,melody:C#5:mandolin (spin)
+42.0000,2520,25,3.0,accordion_stab
+42.0000,2520,25,3.0,kick
+42.0000,2520,25,3.0,melody:D5:mandolin (spin)
+42.0000,2520,25,3.0,tamb_accent
+42.1136,2527,25,3.265,melody:A4:mandolin (spin)
+42.2143,2533,25,3.5,darbuka_tek
+42.2143,2533,25,3.5,hat_open
+42.2143,2533,25,3.5,melody:D5:mandolin (spin)
+42.3279,2540,25,3.765,accordion_stab
+42.3279,2540,25,3.765,melody:F5:mandolin (spin)
+42.4286,2546,25,4.0,clap
+42.4286,2546,25,4.0,darbuka_tek
+42.4286,2546,25,4.0,kick
+42.4286,2546,25,4.0,melody:A5:mandolin (spin)
+42.4286,2546,25,4.0,tamb_accent
+42.5421,2553,25,4.265,melody:Bb5:mandolin (spin)
+42.6429,2559,25,4.5,accordion_stab
+42.6429,2559,25,4.5,darbuka_tek
+42.6429,2559,25,4.5,hat_open
+42.6429,2559,25,4.5,melody:A5:mandolin (spin)
+42.7564,2565,25,4.765,melody:F5:mandolin (spin)
+42.8571,2571,25,5.0,accordion_stab
+42.8571,2571,25,5.0,darbuka_tek
+42.8571,2571,25,5.0,kick
+42.8571,2571,25,5.0,melody:C#5:mandolin (spin)
+42.8571,2571,25,5.0,riser
+42.8571,2571,25,5.0,snare_build
+42.8571,2571,25,5.0,tamb_accent
+42.9707,2578,26,1.265,melody:D5:mandolin (spin)
+43.0714,2584,26,1.5,darbuka_tek
+43.0714,2584,26,1.5,hat_open
+43.0714,2584,26,1.5,melody:E5:mandolin (spin)
+43.1850,2591,26,1.765,accordion_stab
+43.1850,2591,26,1.765,melody:F5:mandolin (spin)
+43.2857,2597,26,2.0,clap
+43.2857,2597,26,2.0,darbuka_tek
+43.2857,2597,26,2.0,kick
+43.2857,2597,26,2.0,melody:G5:mandolin (spin)
+43.2857,2597,26,2.0,tamb_accent
+43.3993,2604,26,2.265,melody:F5:mandolin (spin)
+43.5000,2610,26,2.5,accordion_stab
+43.5000,2610,26,2.5,darbuka_tek
+43.5000,2610,26,2.5,hat_open
+43.5000,2610,26,2.5,melody:E5:mandolin (spin)
+43.6136,2617,26,2.765,melody:C#5:mandolin (spin)
+43.7143,2623,26,3.0,accordion_stab
+43.7143,2623,26,3.0,darbuka_tek
+43.7143,2623,26,3.0,kick
+43.7143,2623,26,3.0,melody:A5:mandolin (spin)
+43.7143,2623,26,3.0,tamb_accent
+43.9286,2636,26,3.5,darbuka_tek
+43.9286,2636,26,3.5,hat_open
+44.0421,2643,26,3.765,accordion_stab
+44.1429,2649,26,4.0,clap
+44.1429,2649,26,4.0,darbuka_tek
+44.1429,2649,26,4.0,kick
+44.1429,2649,26,4.0,tamb_accent
+44.3571,2661,26,4.5,accordion_stab
+44.3571,2661,26,4.5,darbuka_tek
+44.3571,2661,26,4.5,hat_open
+44.3571,2661,26,4.5,stop
+44.5714,2674,26,5.0,bell
+44.5714,2674,26,5.0,boom
+44.5714,2674,26,5.0,crash
+44.5714,2674,26,5.0,kick
+44.5714,2674,26,5.0,melody:D5:mandolin (hook)
+44.5714,2674,26,5.0,tamb_accent
+44.7857,2687,27,1.5,accordion_stab
+44.7857,2687,27,1.5,hat_open
+44.8993,2694,27,1.765,accordion_stab
+44.8993,2694,27,1.765,darbuka_tek
+44.8993,2694,27,1.765,melody:D5:mandolin (hook)
+45.0000,2700,27,2.0,clap
+45.0000,2700,27,2.0,kick
+45.0000,2700,27,2.0,tamb_accent
+45.2143,2713,27,2.5,accordion_stab
+45.2143,2713,27,2.5,darbuka_tek
+45.2143,2713,27,2.5,hat_open
+45.2143,2713,27,2.5,melody:D5:mandolin (hook)
+45.3279,2720,27,2.765,accordion_stab
+45.4286,2726,27,3.0,kick
+45.4286,2726,27,3.0,melody:F5:mandolin (hook)
+45.4286,2726,27,3.0,tamb_accent
+45.6429,2739,27,3.5,accordion_stab
+45.6429,2739,27,3.5,darbuka_tek
+45.6429,2739,27,3.5,hat_open
+45.6429,2739,27,3.5,melody:E5:mandolin (hook)
+45.7564,2745,27,3.765,accordion_stab
+45.7564,2745,27,3.765,melody:D5:mandolin (hook)
+45.8571,2751,27,4.0,clap
+45.8571,2751,27,4.0,darbuka_tek
+45.8571,2751,27,4.0,kick
+45.8571,2751,27,4.0,melody:C#5:mandolin (hook)
+45.8571,2751,27,4.0,tamb_accent
+46.0714,2764,27,4.5,accordion_stab
+46.0714,2764,27,4.5,darbuka_tek
+46.0714,2764,27,4.5,hat_open
+46.0714,2764,27,4.5,melody:D5:mandolin (hook)
+46.1850,2771,27,4.765,accordion_stab
+46.2857,2777,27,5.0,accordion_stab
+46.2857,2777,27,5.0,kick
+46.2857,2777,27,5.0,melody:F5:mandolin (hook)
+46.2857,2777,27,5.0,tamb_accent
+46.5000,2790,28,1.5,hat_open
+46.6136,2797,28,1.765,accordion_stab
+46.6136,2797,28,1.765,darbuka_tek
+46.6136,2797,28,1.765,melody:F5:mandolin (hook)
+46.7143,2803,28,2.0,clap
+46.7143,2803,28,2.0,kick
+46.7143,2803,28,2.0,tamb_accent
+46.9286,2816,28,2.5,accordion_stab
+46.9286,2816,28,2.5,darbuka_tek
+46.9286,2816,28,2.5,hat_open
+46.9286,2816,28,2.5,melody:F5:mandolin (hook)
+47.1429,2829,28,3.0,accordion_stab
+47.1429,2829,28,3.0,kick
+47.1429,2829,28,3.0,melody:A5:mandolin (hook)
+47.1429,2829,28,3.0,tamb_accent
+47.3571,2841,28,3.5,darbuka_tek
+47.3571,2841,28,3.5,hat_open
+47.3571,2841,28,3.5,melody:G5:mandolin (hook)
+47.4707,2848,28,3.765,accordion_stab
+47.4707,2848,28,3.765,melody:F5:mandolin (hook)
+47.5714,2854,28,4.0,clap
+47.5714,2854,28,4.0,darbuka_tek
+47.5714,2854,28,4.0,kick
+47.5714,2854,28,4.0,melody:E5:mandolin (hook)
+47.5714,2854,28,4.0,tamb_accent
+47.7857,2867,28,4.5,accordion_stab
+47.7857,2867,28,4.5,castanets
+47.7857,2867,28,4.5,darbuka_tek
+47.7857,2867,28,4.5,hat_open
+47.7857,2867,28,4.5,melody:F5:mandolin (hook)
+48.0000,2880,29,1.0,kick
+48.0000,2880,29,1.0,melody:G5:mandolin (hook)
+48.0000,2880,29,1.0,tamb_accent
+48.2143,2893,29,1.5,accordion_stab
+48.2143,2893,29,1.5,hat_open
+48.3279,2900,29,1.765,accordion_stab
+48.3279,2900,29,1.765,darbuka_tek
+48.3279,2900,29,1.765,melody:G5:mandolin (hook)
+48.4286,2906,29,2.0,clap
+48.4286,2906,29,2.0,kick
+48.4286,2906,29,2.0,tamb_accent
+48.6429,2919,29,2.5,accordion_stab
+48.6429,2919,29,2.5,darbuka_tek
+48.6429,2919,29,2.5,hat_open
+48.6429,2919,29,2.5,melody:G5:mandolin (hook)
+48.7564,2925,29,2.765,accordion_stab
+48.8571,2931,29,3.0,kick
+48.8571,2931,29,3.0,melody:Bb5:mandolin (hook)
+48.8571,2931,29,3.0,tamb_accent
+49.0714,2944,29,3.5,accordion_stab
+49.0714,2944,29,3.5,darbuka_tek
+49.0714,2944,29,3.5,hat_open
+49.0714,2944,29,3.5,melody:A5:mandolin (hook)
+49.1850,2951,29,3.765,accordion_stab
+49.1850,2951,29,3.765,melody:G5:mandolin (hook)
+49.2857,2957,29,4.0,clap
+49.2857,2957,29,4.0,darbuka_tek
+49.2857,2957,29,4.0,kick
+49.2857,2957,29,4.0,melody:F5:mandolin (hook)
+49.2857,2957,29,4.0,tamb_accent
+49.5000,2970,29,4.5,accordion_stab
+49.5000,2970,29,4.5,darbuka_tek
+49.5000,2970,29,4.5,hat_open
+49.5000,2970,29,4.5,melody:E5:mandolin (hook)
+49.6136,2977,29,4.765,accordion_stab
+49.7143,2983,30,1.0,accordion_stab
+49.7143,2983,30,1.0,kick
+49.7143,2983,30,1.0,melody:A5:mandolin (hook)
+49.7143,2983,30,1.0,tamb_accent
+49.9286,2996,30,1.5,hat_open
+50.0421,3003,30,1.765,accordion_stab
+50.0421,3003,30,1.765,darbuka_tek
+50.0421,3003,30,1.765,melody:G5:mandolin (hook)
+50.1429,3009,30,2.0,clap
+50.1429,3009,30,2.0,kick
+50.1429,3009,30,2.0,tamb_accent
+50.3571,3021,30,2.5,accordion_stab
+50.3571,3021,30,2.5,darbuka_tek
+50.3571,3021,30,2.5,hat_open
+50.3571,3021,30,2.5,melody:F5:mandolin (hook)
+50.5714,3034,30,3.0,accordion_stab
+50.5714,3034,30,3.0,kick
+50.5714,3034,30,3.0,melody:E5:mandolin (hook)
+50.5714,3034,30,3.0,tamb_accent
+50.7857,3047,30,3.5,darbuka_tek
+50.7857,3047,30,3.5,hat_open
+50.8993,3054,30,3.765,accordion_stab
+51.0000,3060,30,4.0,clap
+51.0000,3060,30,4.0,darbuka_tek
+51.0000,3060,30,4.0,kick
+51.0000,3060,30,4.0,melody:C#5:mandolin (hook)
+51.0000,3060,30,4.0,tamb_accent
+51.0000,3060,30,4.0,tom
+51.1136,3067,30,4.265,melody:D5:mandolin (hook)
+51.1136,3067,30,4.265,tom
+51.2143,3073,30,4.5,accordion_stab
+51.2143,3073,30,4.5,darbuka_tek
+51.2143,3073,30,4.5,hat_open
+51.2143,3073,30,4.5,melody:E5:mandolin (hook)
+51.2143,3073,30,4.5,tom
+51.3279,3080,30,4.765,tom
+51.4286,3086,31,1.0,crash
+51.4286,3086,31,1.0,kick
+51.4286,3086,31,1.0,melody:D5:mandolin (hook)
+51.4286,3086,31,1.0,tamb_accent
+51.6429,3099,31,1.5,accordion_stab
+51.6429,3099,31,1.5,hat_open
+51.7564,3105,31,1.765,accordion_stab
+51.7564,3105,31,1.765,darbuka_tek
+51.7564,3105,31,1.765,melody:D5:mandolin (hook)
+51.8571,3111,31,2.0,clap
+51.8571,3111,31,2.0,kick
+51.8571,3111,31,2.0,tamb_accent
+52.0714,3124,31,2.5,accordion_stab
+52.0714,3124,31,2.5,darbuka_tek
+52.0714,3124,31,2.5,hat_open
+52.0714,3124,31,2.5,melody:D6:mandolin (hook)
+52.1850,3131,31,2.765,accordion_stab
+52.2857,3137,31,3.0,kick
+52.2857,3137,31,3.0,melody:F5:mandolin (hook)
+52.2857,3137,31,3.0,tamb_accent
+52.5000,3150,31,3.5,accordion_stab
+52.5000,3150,31,3.5,darbuka_tek
+52.5000,3150,31,3.5,hat_open
+52.5000,3150,31,3.5,melody:E5:mandolin (hook)
+52.6136,3157,31,3.765,accordion_stab
+52.6136,3157,31,3.765,melody:D5:mandolin (hook)
+52.7143,3163,31,4.0,clap
+52.7143,3163,31,4.0,darbuka_tek
+52.7143,3163,31,4.0,kick
+52.7143,3163,31,4.0,melody:C#5:mandolin (hook)
+52.7143,3163,31,4.0,tamb_accent
+52.9286,3176,31,4.5,accordion_stab
+52.9286,3176,31,4.5,darbuka_tek
+52.9286,3176,31,4.5,hat_open
+52.9286,3176,31,4.5,melody:D5:mandolin (hook)
+53.0421,3183,31,4.765,accordion_stab
+53.1429,3189,32,1.0,accordion_stab
+53.1429,3189,32,1.0,kick
+53.1429,3189,32,1.0,melody:F5:mandolin (hook)
+53.1429,3189,32,1.0,tamb_accent
+53.3571,3201,32,1.5,hat_open
+53.4707,3208,32,1.765,accordion_stab
+53.4707,3208,32,1.765,darbuka_tek
+53.4707,3208,32,1.765,melody:F5:mandolin (hook)
+53.5714,3214,32,2.0,clap
+53.5714,3214,32,2.0,kick
+53.5714,3214,32,2.0,tamb_accent
+53.7857,3227,32,2.5,accordion_stab
+53.7857,3227,32,2.5,darbuka_tek
+53.7857,3227,32,2.5,hat_open
+53.7857,3227,32,2.5,melody:F5:mandolin (hook)
+54.0000,3240,32,3.0,accordion_stab
+54.0000,3240,32,3.0,kick
+54.0000,3240,32,3.0,melody:A5:mandolin (hook)
+54.0000,3240,32,3.0,tamb_accent
+54.2143,3253,32,3.5,darbuka_tek
+54.2143,3253,32,3.5,hat_open
+54.2143,3253,32,3.5,melody:G5:mandolin (hook)
+54.3279,3260,32,3.765,accordion_stab
+54.3279,3260,32,3.765,melody:F5:mandolin (hook)
+54.4286,3266,32,4.0,clap
+54.4286,3266,32,4.0,darbuka_tek
+54.4286,3266,32,4.0,kick
+54.4286,3266,32,4.0,melody:E5:mandolin (hook)
+54.4286,3266,32,4.0,tamb_accent
+54.6429,3279,32,4.5,accordion_stab
+54.6429,3279,32,4.5,darbuka_tek
+54.6429,3279,32,4.5,hat_open
+54.6429,3279,32,4.5,melody:F5:mandolin (hook)
+54.8571,3291,32,5.0,kick
+54.8571,3291,32,5.0,melody:G5:mandolin (hook)
+54.8571,3291,32,5.0,tamb_accent
+55.0714,3304,33,1.5,accordion_stab
+55.0714,3304,33,1.5,hat_open
+55.1850,3311,33,1.765,accordion_stab
+55.1850,3311,33,1.765,darbuka_tek
+55.1850,3311,33,1.765,melody:G5:mandolin (hook)
+55.2857,3317,33,2.0,clap
+55.2857,3317,33,2.0,kick
+55.2857,3317,33,2.0,tamb_accent
+55.5000,3330,33,2.5,accordion_stab
+55.5000,3330,33,2.5,darbuka_tek
+55.5000,3330,33,2.5,hat_open
+55.5000,3330,33,2.5,melody:G5:mandolin (hook)
+55.6136,3337,33,2.765,accordion_stab
+55.7143,3343,33,3.0,kick
+55.7143,3343,33,3.0,melody:C6:mandolin (hook)
+55.7143,3343,33,3.0,tamb_accent
+55.9286,3356,33,3.5,accordion_stab
+55.9286,3356,33,3.5,darbuka_tek
+55.9286,3356,33,3.5,hat_open
+55.9286,3356,33,3.5,melody:Bb5:mandolin (hook)
+56.0421,3363,33,3.765,accordion_stab
+56.0421,3363,33,3.765,melody:A5:mandolin (hook)
+56.1429,3369,33,4.0,clap
+56.1429,3369,33,4.0,darbuka_tek
+56.1429,3369,33,4.0,kick
+56.1429,3369,33,4.0,melody:G5:mandolin (hook)
+56.1429,3369,33,4.0,tamb_accent
+56.3571,3381,33,4.5,accordion_stab
+56.3571,3381,33,4.5,darbuka_tek
+56.3571,3381,33,4.5,hat_open
+56.3571,3381,33,4.5,melody:E5:mandolin (hook)
+56.4707,3388,33,4.765,accordion_stab
+56.5714,3394,33,5.0,accordion_stab
+56.5714,3394,33,5.0,kick
+56.5714,3394,33,5.0,melody:A5:mandolin (hook)
+56.5714,3394,33,5.0,tamb_accent
+56.7857,3407,34,1.5,hat_open
+56.8993,3414,34,1.765,accordion_stab
+56.8993,3414,34,1.765,darbuka_tek
+56.8993,3414,34,1.765,melody:G5:mandolin (hook)
+57.0000,3420,34,2.0,clap
+57.0000,3420,34,2.0,kick
+57.0000,3420,34,2.0,tamb_accent
+57.2143,3433,34,2.5,accordion_stab
+57.2143,3433,34,2.5,darbuka_tek
+57.2143,3433,34,2.5,hat_open
+57.2143,3433,34,2.5,melody:F5:mandolin (hook)
+57.4286,3446,34,3.0,accordion_stab
+57.4286,3446,34,3.0,kick
+57.4286,3446,34,3.0,melody:E5:mandolin (hook)
+57.4286,3446,34,3.0,tamb_accent
+57.4286,3446,34,3.0,tom
+57.6429,3459,34,3.5,darbuka_tek
+57.6429,3459,34,3.5,hat_open
+57.6429,3459,34,3.5,melody:C#5:mandolin (hook)
+57.6429,3459,34,3.5,tom
+57.7564,3465,34,3.765,accordion_stab
+57.8571,3471,34,4.0,clap
+57.8571,3471,34,4.0,darbuka_tek
+57.8571,3471,34,4.0,kick
+57.8571,3471,34,4.0,melody:D5:mandolin (hook)
+57.8571,3471,34,4.0,tamb_accent
+57.8571,3471,34,4.0,tom
+57.9707,3478,34,4.265,tom
+58.0714,3484,34,4.5,accordion_stab
+58.0714,3484,34,4.5,darbuka_tek
+58.0714,3484,34,4.5,hat_open
+58.0714,3484,34,4.5,tom
+58.1850,3491,34,4.765,tom
+58.2857,3497,34,5.0,accordion_stab
+58.2857,3497,34,5.0,crash
+58.2857,3497,34,5.0,kick
+58.2857,3497,34,5.0,melody:D5:mandolin (pendolo)
+58.2857,3497,34,5.0,tamb_accent
+58.5000,3510,35,1.5,hat_open
+58.5000,3510,35,1.5,melody:A5:mandolin (pendolo)
+58.6136,3517,35,1.765,accordion_stab
+58.6136,3517,35,1.765,darbuka_tek
+58.7143,3523,35,2.0,clap
+58.7143,3523,35,2.0,kick
+58.7143,3523,35,2.0,melody:D5:mandolin (pendolo)
+58.7143,3523,35,2.0,tamb_accent
+58.9286,3536,35,2.5,accordion_stab
+58.9286,3536,35,2.5,darbuka_tek
+58.9286,3536,35,2.5,hat_open
+58.9286,3536,35,2.5,melody:A5:mandolin (pendolo)
+59.1429,3549,35,3.0,accordion_stab
+59.1429,3549,35,3.0,kick
+59.1429,3549,35,3.0,melody:Bb5:mandolin (pendolo)
+59.1429,3549,35,3.0,tamb_accent
+59.3571,3561,35,3.5,darbuka_tek
+59.3571,3561,35,3.5,hat_open
+59.3571,3561,35,3.5,melody:A5:mandolin (pendolo)
+59.4707,3568,35,3.765,accordion_stab
+59.4707,3568,35,3.765,melody:G5:mandolin (pendolo)
+59.5714,3574,35,4.0,clap
+59.5714,3574,35,4.0,darbuka_tek
+59.5714,3574,35,4.0,kick
+59.5714,3574,35,4.0,melody:A5:mandolin (pendolo)
+59.5714,3574,35,4.0,tamb_accent
+59.7857,3587,35,4.5,accordion_stab
+59.7857,3587,35,4.5,darbuka_tek
+59.7857,3587,35,4.5,hat_open
+59.7857,3587,35,4.5,melody:D6:mandolin (pendolo)
+60.0000,3600,36,1.0,accordion_stab
+60.0000,3600,36,1.0,kick
+60.0000,3600,36,1.0,melody:D5:mandolin (pendolo)
+60.0000,3600,36,1.0,tamb_accent
+60.2143,3613,36,1.5,hat_open
+60.2143,3613,36,1.5,melody:F5:mandolin (pendolo)
+60.3279,3620,36,1.765,accordion_stab
+60.3279,3620,36,1.765,darbuka_tek
+60.4286,3626,36,2.0,clap
+60.4286,3626,36,2.0,kick
+60.4286,3626,36,2.0,melody:D5:mandolin (pendolo)
+60.4286,3626,36,2.0,tamb_accent
+60.6429,3639,36,2.5,accordion_stab
+60.6429,3639,36,2.5,darbuka_tek
+60.6429,3639,36,2.5,hat_open
+60.6429,3639,36,2.5,melody:F5:mandolin (pendolo)
+60.8571,3651,36,3.0,accordion_stab
+60.8571,3651,36,3.0,kick
+60.8571,3651,36,3.0,melody:G5:mandolin (pendolo)
+60.8571,3651,36,3.0,tamb_accent
+61.0714,3664,36,3.5,darbuka_tek
+61.0714,3664,36,3.5,hat_open
+61.0714,3664,36,3.5,melody:F5:mandolin (pendolo)
+61.1850,3671,36,3.765,accordion_stab
+61.1850,3671,36,3.765,melody:E5:mandolin (pendolo)
+61.2857,3677,36,4.0,clap
+61.2857,3677,36,4.0,darbuka_tek
+61.2857,3677,36,4.0,kick
+61.2857,3677,36,4.0,melody:F5:mandolin (pendolo)
+61.2857,3677,36,4.0,tamb_accent
+61.5000,3690,36,4.5,accordion_stab
+61.5000,3690,36,4.5,darbuka_tek
+61.5000,3690,36,4.5,hat_open
+61.7143,3703,37,1.0,accordion_stab
+61.7143,3703,37,1.0,darbuka_tek
+61.7143,3703,37,1.0,kick
+61.7143,3703,37,1.0,melody:D5:mandolin (last hook)
+61.7143,3703,37,1.0,tamb_accent
+61.9286,3716,37,1.5,darbuka_tek
+61.9286,3716,37,1.5,hat_open
+62.0421,3723,37,1.765,accordion_stab
+62.0421,3723,37,1.765,melody:D5:mandolin (last hook)
+62.1429,3729,37,2.0,clap
+62.1429,3729,37,2.0,darbuka_tek
+62.1429,3729,37,2.0,kick
+62.1429,3729,37,2.0,tamb_accent
+62.3571,3741,37,2.5,accordion_stab
+62.3571,3741,37,2.5,darbuka_tek
+62.3571,3741,37,2.5,hat_open
+62.3571,3741,37,2.5,melody:D6:mandolin (last hook)
+62.5714,3754,37,3.0,darbuka_tek
+62.5714,3754,37,3.0,kick
+62.5714,3754,37,3.0,melody:F5:mandolin (last hook)
+62.5714,3754,37,3.0,snare_build
+62.5714,3754,37,3.0,tamb_accent
+62.7857,3767,37,3.5,darbuka_tek
+62.7857,3767,37,3.5,hat_open
+62.7857,3767,37,3.5,melody:E5:mandolin (last hook)
+62.8993,3774,37,3.765,melody:D5:mandolin (last hook)
+63.0000,3780,37,4.0,clap
+63.0000,3780,37,4.0,darbuka_tek
+63.0000,3780,37,4.0,kick
+63.0000,3780,37,4.0,melody:C#5:mandolin (last hook)
+63.0000,3780,37,4.0,tamb_accent
+63.2143,3793,37,4.5,darbuka_tek
+63.2143,3793,37,4.5,hat_open
+63.4286,3806,38,1.0,bell
+63.4286,3806,38,1.0,boom
+63.4286,3806,38,1.0,castanets
+63.4286,3806,38,1.0,clap
+63.4286,3806,38,1.0,crash
+63.4286,3806,38,1.0,final_hit
+63.4286,3806,38,1.0,kick
+63.4286,3806,38,1.0,melody:D5:mandolin (final hit)
+64.2857,3857,38,3.0,clock_tick

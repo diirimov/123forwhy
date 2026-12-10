@@ -1,0 +1,46 @@
+0.0000	3.4286	SECTION intro_hook
+3.4286	17.1429	SECTION hook
+17.1429	24.0000	SECTION call_response
+24.0000	37.7143	SECTION signature
+37.7143	44.5714	SECTION spin
+44.5714	58.2857	SECTION final_hook
+58.2857	63.4286	SECTION tag
+63.4286	63.4286	SECTION end
+0.0000	0.0000	HOOK at 0.000: mandolin 'D-D-D, F-E-D-C#-D' + kick + one clock tick + distant bell
+1.7143	1.7143	hook bar 2 climbs to F (B-flat chord); offbeat accordion 'chk'
+3.4286	3.4286	DROP: full groove + hook (mandolin); bass bounces in the hook's own 3+3+2
+5.1429	5.1429	hook bar 2 (F-F-F); castanet 'ria' into bar 3
+6.8571	6.8571	hook bar 3 climbs to B-flat over C
+8.5714	8.5714	the answer: A-G-F falling, E held, C#-D-E turn
+10.2857	10.2857	HOOK AGAIN, doubled: accordion + low mandolin; the third D jumps an octave (D6)
+12.0000	12.0000	violins answer the hook's turn
+13.7143	13.7143	tambourine 16ths, accordion 'pa-pa' doubles
+15.4286	15.4286	the hook closes on D (tremolo) + tom fill
+17.1429	17.1429	CALL & RESPONSE: mandolin call / accordion answer; pumping Eurodance bass
+18.8571	18.8571	the call drops to F (B-flat); answer rises D-E-F
+20.5714	20.5714	violins double the answer an octave up
+22.2857	22.2857	the call runs down to D; snare build + riser; the answer lands on C#
+24.0000	24.0000	SIGNATURE DROP: 'Il Pendolo' see-saw riff, mandolin + accordion unison, galloping bass
+25.7143	25.7143	the see-saw drops to D-F (B-flat)
+27.4286	27.4286	C-G see-saw; darbuka
+29.1429	29.1429	C#-E: the leading tone; darbuka roll
+30.8571	30.8571	SIGNATURE x2: violins join an octave up, full accordion register; the riff now leaps to D6
+32.5714	32.5714	B-flat see-saw, accordion 'pa-pa' stabs
+34.2857	34.2857	C see-saw, castanets
+36.0000	36.0000	the riff climbs to C#6; tom fill
+37.7143	37.7143	SPIN: 16th tarantella mandolin, accordion stabs in 3+3+2, pumping bass
+39.4286	39.4286	the Neapolitan E-flat: the floor tilts
+41.1429	41.1429	back to D minor, the spin climbs to B-flat
+42.8571	42.8571	A7: mandolin tremolo crescendo + snare build into the final hook
+44.5714	44.5714	FINAL HOOK: everything; violins an octave up
+46.2857	46.2857	hook bar 2, castanets
+48.0000	48.0000	hook bar 3
+49.7143	49.7143	the answer, tom fill
+51.4286	51.4286	HOOK x2: mandolins in thirds, the octave leap
+53.1429	53.1429	accordion 'pa-pa' doubles
+54.8571	54.8571	CLIMAX: the hook reaches C6
+56.5714	56.5714	the hook closes on D; tom fill
+58.2857	58.2857	TAG: 'Il Pendolo' once more
+60.0000	60.0000	the see-saw on B-flat
+61.7143	61.7143	THREE TUTTI HITS on the hook's head (D-D-D), then the turn F-E-D-C#
+63.4286	63.4286	FINAL HIT: D minor tutti, boom, bell; one last clock tick in the ring-out
