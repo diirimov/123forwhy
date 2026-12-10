@@ -1,0 +1,21 @@
+{
+ "slug": "christmas_truce_1914",
+ "title": "The Christmas Truce",
+ "year": "1914",
+ "created": "2026-12-10",
+ "production_rev": "e6ab698",
+ "status": "research",
+ "soundtrack": {
+  "approved": false,
+  "file": null,
+  "bpm": null,
+  "preview": null
+ },
+ "film": {
+  "final": null,
+  "frames": null,
+  "duration_s": null
+ },
+ "engine": "gen2 (Dead Queen V2 stack)",
+ "narration_voice": "bm_george"
+}

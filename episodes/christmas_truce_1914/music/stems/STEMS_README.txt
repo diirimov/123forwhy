@@ -1,0 +1,1 @@
+7 stems, 48 kHz / 24-bit, pre glue/limiter at the master's gain, all trimmed together by -6.03 dB. Summed and raised by 6.03 dB they rebuild the mix before the final glue compressor and limiter (which add <= 3 dB of peak control).

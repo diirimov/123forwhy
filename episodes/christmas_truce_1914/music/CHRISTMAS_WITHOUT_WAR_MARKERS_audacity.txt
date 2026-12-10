@@ -1,0 +1,45 @@
+0.0000	3.6364	SECTION intro
+3.6364	10.9091	SECTION groove_a
+10.9091	23.6364	SECTION approach
+23.6364	38.1818	SECTION celebration
+38.1818	49.0909	SECTION football_reel
+49.0909	58.1818	SECTION farewell
+58.1818	65.4545	SECTION resolution
+0.0000	0.0000	INTRO: celesta plays the Truce Bells hook (A5-F#5-D5 an octave up), low bell D, sleigh-bell shimmer
+2.7273	2.7273	the field drum and timpani roll in (soldiers' drum): '...war stopped'
+3.6364	3.6364	DROP: the hook on wooden flute; kick, bouncing bass, accordion 'pah', sleigh bells; bell + crash
+5.0000	5.0000	tambourine shake answers the first hook bar
+6.8182	6.8182	answer: glockenspiel sparkle in the gap (E5 held)
+7.2727	7.2727	the violins double the flute: the Dancing Plague colour, made warm
+8.6364	8.6364	pizzicato strings arpeggiate under the tail
+9.0909	9.0909	the MAGIC bar: the bells ring on E major (G#), the wonder chord
+10.9091	10.9091	APPROACH: violins + flute on the hook, strings counter-line rising (A-B-C#-D), celesta arpeggios
+12.2727	12.2727	accordion answers the bells
+14.0909	14.0909	glockenspiel answer in the gap
+14.5455	14.5455	a marching field drum joins (the soldiers walking); glockenspiel doubles the hook
+16.3636	16.3636	magic bar again; tom fill
+18.1818	18.1818	PRE-CHORUS: the bell figure climbs Em - F#m - G - A; tremolo strings and timpani grow
+21.8182	21.8182	STOP-TIME: three tutti hits on the bell rhythm (C#6-A5-E5, steps 0-3-6), then a field-drum roll
+23.6364	23.6364	CHORUS: everything: hook on flute, violins, glockenspiel 8va; bells; crash; the loudest groove
+26.8182	26.8182	glockenspiel + celesta sparkle in the gap
+28.6364	28.6364	pizzicato run + tambourine shake under the tail
+29.0909	29.0909	magic bar; toms
+30.9091	30.9091	second chorus: the accordion doubles the hook (the village band), celesta 16ths
+34.0909	34.0909	answer: glockenspiel run
+35.9091	35.9091	celesta answers, falling from the top
+37.2727	37.2727	the hook comes home to D; field-drum fill into the reel
+38.1818	38.1818	REEL: violin + whistle play a bouncing reel (G A | F#m Bm | Em A | D A7); woodblock 3+3+2
+41.5909	41.5909	accordion answers the reel
+43.4091	43.4091	toms kick the ball
+44.5455	44.5455	the accordion answers the reel's bells (D6 hits), then the chromatic pickup E-F#-G-G#
+45.4545	45.4545	the hook returns over everything, glockenspiel and celesta; the MAGIC bar again (E major)
+49.0909	49.0909	FAREWELL: deceptive cadence to B minor; solo violin sings the bells; strings swell; the groove walks on
+52.2727	52.2727	Gmaj7: flute echoes the bells in every gap
+52.7273	52.7273	Em7: the bells rise to B5
+54.5455	54.5455	D/A -> A (cadential 6/4): the violin rings from D6 down and lifts to C#6, the emotional peak of the farewell
+57.2727	57.2727	G -> G MINOR: the bittersweet minor iv (B-flat) -- the last goodbye; the drum rolls back in
+58.1818	58.1818	RESOLUTION: the hook comes home (flute + violins + celesta 8va), groove back, bell D
+59.5455	59.5455	accordion and sleigh bells answer
+61.3636	61.3636	glockenspiel answer
+61.8182	61.8182	the last call: B-G-E, the tail falls to C#5 (leading tone) and waits
+63.6364	63.6364	FINAL: the bells ring upward D5-F#5-A5 -> D6 on flute, violins, celesta, glockenspiel; final chord
