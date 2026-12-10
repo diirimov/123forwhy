@@ -137,6 +137,7 @@ const GEST = {
     return { legs: { [s]: [sg * (B0.hipW + 6), B0.foot + 26 * up, 6] }, bob: -3 * up, ...GEST.hug(t, p), tremble: .1 };
   },
   point(t, p, dir = 1) {
+    if (typeof dir !== 'number') dir = 1;
     const s = dir > 0 ? 'l' : 'r', sg = dir > 0 ? 1 : -1, j = .5 + .5 * Math.sin(t * 3 + p.ph * 4);
     return { arms: { [s]: { hand: [sg * 150, 190 + 10 * j, 110] } }, hands: { [s]: 'point' }, head: { yaw: .35 * dir, pitch: -.04, roll: 0 }, face: { eyes: 'wide', mouth: 'laugh', brow: 'raised' } };
   },
@@ -172,6 +173,7 @@ const GEST = {
     return { sway: 7 * sw * p.energy, head: { pitch: -.12, roll: .07 * sw + p.tilt, yaw: 0 }, face: { eyes: Math.sin(t * .9 + p.ph * 5) > .3 ? 'closed' : 'half', mouth: Math.sin(t * 5.3 + p.ph * 9) > -.35 ? 'o' : 'talk', brow: 'raised' } };
   },
   watch(t, p, look = [0, 0]) {   // still, but alive: breathing, glances, a small weight shift
+    if (!Array.isArray(look)) look = [(+look || 0) * .5, -.1];
     return { head: { yaw: look[0] * .5 + .08 * noise(t * .6 + p.ph * 9), pitch: look[1] * .3, roll: p.tilt }, face: { eyes: 'open', mouth: 'closed', look } };
   },
 };

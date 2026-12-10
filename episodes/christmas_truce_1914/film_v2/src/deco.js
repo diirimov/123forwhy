@@ -290,9 +290,43 @@ function trenchRun(g, V, o = {}) {
   if (o.items) { const its = o.items.filter(it => it.z > V.cz + 40); its.sort((a, b) => b.z - a.z); for (const it of its) it.draw(g, V); }
 }
 
+
+// ---------------------------------------------------------------- the handshake, side view (a real clasp): Tom's right hand from the left (we see its
+// back, thumb on top), Karl's right hand from the right: his fingers wrap around the side of Tom's hand, his thumb lies across
+// the top. x,y = centre of the clasp, s = scale (hand ~ 220 wide at s=1), squeeze 0..1 tightens the grip.
+function clasp(g, x, y, s, o = {}) {
+  const lw = (o.lw ?? 6) / s, sq = o.squeeze ?? 1;
+  const skA = o.skinA || '#efc29e', shA = '#c98d6c', skB = o.skinB || '#f0c8a6', shB = '#cf9a7c';
+  const sleeveA = o.sleeveA || '#7a6845', cuffA = o.cuffA || '#5c4d31', sleeveB = o.sleeveB || '#6d7363', cuffB = o.cuffB || '#3f4b3e';
+  g.save(); g.translate(x, y); g.scale(s, s); g.rotate(o.rot || 0);
+  // sleeves + cuffs
+  K.shape(g, [[-900, -150], [-300, -120], [-290, 110], [-900, 150]], { fill: sleeveA, lw, smooth: false, inner: g2 => { soft(g2, -500, 110, 400, 60, '#1a0a05', .35); soft(g2, -500, -100, 400, 40, '#fff0d0', .12); } });
+  K.shape(g, [[-330, -116], [-210, -100], [-205, 92], [-325, 108]], { fill: cuffA, lw, smooth: false, inner: g2 => soft(g2, -260, 90, 80, 30, '#000000', .3) });
+  K.shape(g, [[900, -160], [310, -120], [300, 112], [900, 160]], { fill: sleeveB, lw, smooth: false, inner: g2 => { soft(g2, 500, 120, 400, 60, '#1a0a05', .35); soft(g2, 500, -110, 400, 40, '#fff0d0', .12); } });
+  K.shape(g, [[340, -118], [215, -100], [210, 94], [335, 110]], { fill: cuffB, lw, smooth: false, inner: g2 => soft(g2, 270, 90, 80, 30, '#000000', .3) });
+  // Karl's hand: the palm mass seen from its index side (behind), heel of the hand at right
+  K.shape(g, [[230, -90], [120, -98], [10, -84], [-60, -60], [-70, 40], [10, 84], [140, 92], [232, 80]], { fill: skB, lw, tension: .45, inner: g2 => { soft(g2, 150, 60, 120, 40, shB, .5); soft(g2, 120, -60, 100, 30, '#fff0e0', .3); } });
+  // Tom's hand: back of the hand, knuckles toward the right, wrist at left
+  K.shape(g, [[-220, -82], [-120, -96], [-20, -92], [40, -70], [70, -20], [64, 36], [30, 74], [-100, 88], [-222, 76]], { fill: skA, lw, tension: .45, inner: g2 => {
+    soft(g2, -80, 60, 150, 40, shA, .55); soft(g2, -90, -60, 130, 30, '#fff1de', .35);
+    for (let k = 0; k < 4; k++) { const ky = -50 + k * 32; K.ellipse(g2, 42, ky, 12, 9, { fill: K.rgba('#fff1de', .4), lw: 0 }); K.line(g2, [[-120, ky * .6], [30, ky]], lw * .4, INK, .15); }
+  } });
+  // Tom's fingers: their tips just visible curling around the far side of Karl's hand (behind, below)
+  for (let k = 0; k < 3; k++) K.shape(g, [[60 + k * 4, 40 + k * 26], [120 + k * 6, 48 + k * 24 + 6 * sq], [140 + k * 6, 70 + k * 22], [96 + k * 4, 76 + k * 22], [56, 62 + k * 22]], { fill: K.cmix(skA, shA, .35), lw: lw * .8, tension: .5 });
+  // Karl's fingers wrapping over the back of Tom's hand from below: four curled fingers, tips on Tom's knuckle line
+  for (let k = 0; k < 4; k++) { const fy = 64 - k * 30, reach = 70 + 14 * sq - k * 6;
+    K.shape(g, [[70, fy + 18], [40 - reach * .2, fy + 20], [-reach + 30, fy + 10], [-reach + 14, fy - 4], [-reach + 30, fy - 16], [40 - reach * .1, fy - 12], [72, fy - 10]], { fill: k % 2 ? skB : K.cmix(skB, '#fff0e2', .15), lw: lw * .9, tension: .5, inner: g2 => {
+      soft(g2, -reach + 40, fy + 12, 40, 8, shB, .45); K.ellipse(g2, -reach + 30, fy - 3, 9, 6, { fill: K.cmix(skB, '#fff6ea', .5), lw: lw * .35 }); K.line(g2, [[0, fy - 12], [6, fy + 16]], lw * .4, INK, .25); } }); }
+  // thumbs on top: Tom's under, Karl's across it
+  K.shape(g, [[-150, -88], [-60, -128], [20, -142], [52, -132], [40, -112], [-30, -100], [-120, -70]], { fill: skA, lw, tension: .5, inner: g2 => { K.ellipse(g2, 38, -130, 12, 8, { fill: K.cmix(skA, '#fff6ea', .5), lw: lw * .35 }); soft(g2, -40, -96, 80, 14, shA, .4); } });
+  K.shape(g, [[170, -96], [80, -130], [-10, -150 + 4 * sq], [-58, -142], [-50, -122], [20, -112], [120, -78]], { fill: skB, lw, tension: .5, inner: g2 => { K.ellipse(g2, -48, -138, 13, 8, { fill: K.cmix(skB, '#fff6ea', .5), lw: lw * .35 }); soft(g2, 60, -90, 80, 16, shB, .45); } });
+  // warm rim light along the top edges
+  if (o.rim) { g.save(); g.globalCompositeOperation = 'screen'; soft(g, -30, -130, 260, 30, o.rim, .55); soft(g, 0, -100, 300, 60, o.rim, .25); g.restore(); }
+  g.restore();
+}
 // darken the bottom of frame (a near foreground falling into shadow), keeps big sandbag walls from reading as a grid
 function shadeBottom(g, y0, a = .6, col = '10,12,24') {
   const gr = g.createLinearGradient(0, y0, 0, H); gr.addColorStop(0, `rgba(${col},0)`); gr.addColorStop(.45, `rgba(${col},${a * .7})`); gr.addColorStop(1, `rgba(${col},${a})`);
   g.save(); g.fillStyle = gr; g.fillRect(0, y0, W, H - y0); g.restore();
 }
-module.exports = { shadeBottom, CLOUD, cloud, clouds, rays, halo, garland, bow, bauble, lanternString, sign, ladder, bucket, messTin, crate, parcel, dugout, stovePipe, icicles, tufts, wheel, helmet, deadTree, clutterItems, fgBank, trenchRun };
+module.exports = { clasp, shadeBottom, CLOUD, cloud, clouds, rays, halo, garland, bow, bauble, lanternString, sign, ladder, bucket, messTin, crate, parcel, dugout, stovePipe, icicles, tufts, wheel, helmet, deadTree, clutterItems, fgBank, trenchRun };
