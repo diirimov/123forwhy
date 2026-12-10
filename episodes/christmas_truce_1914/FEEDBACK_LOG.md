@@ -13,3 +13,13 @@ distil it into PRODUCTION_MEMORY.md (§0 rule) and run `bash tools/check_memory.
   24–48 / 48–58 / 58–65 s; no voices, no harsh highs, answers every 2–4 s; export CHRISTMAS_WITHOUT_WAR_FINAL.wav.
 - Delivered `music/CHRISTMAS_WITHOUT_WAR_FINAL.wav` (full track at the user's request; no 15 s preview step).
   Awaiting the user's verdict.
+
+## 2026-12-10 — animation brief, style switch
+- Brief: finished vertical short "THE CHRISTMAS TRUCE — 1914", 60–65 s, warm/human/cinematic; narrator line
+  "Christmas, 1914… and for one night, war stopped."; per-second beats (trench night → photo → candles → singing →
+  stepping out → handshake → crowds → gifts → photos → football → goal → bread at sunset → goodbye → walk back →
+  card → pull-back); end card "For a moment, humanity was stronger than war."
+- Mid-work the user sent the English Sweat reference contact sheet: "use this as examplefor animation this style
+  better". The film was moved from the Dead Queen gen-2 Chromium stack to a copy of the English Sweat engine
+  (`film_es/`), with new WWI uniforms (`ww1.js`) and Western Front sets (`front.js`).
+- Delivered film V1 `film_es/THE_CHRISTMAS_TRUCE_FINAL_1080P60.mp4`. Awaiting the user's verdict.
