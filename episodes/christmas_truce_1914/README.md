@@ -10,7 +10,7 @@ cel fills with soft painted shading, big close-up portraits and hand/object inse
 |---|---|
 | `music/CHRISTMAS_WITHOUT_WAR_FINAL.wav` | 48 kHz / 24-bit, −13.99 LUFS, −1.20 dBTP, 132 BPM, 66.205 s (see `music/README.md`) |
 | `film_es/audio/FILM_MIX.wav` | approved WAV + narration (Kokoro `bm_george`, speed 1.25, starts 0.12 s), music ducked 5 dB only under the line (attack 0.12 s, release 0.45 s); **sample-identical to the approved WAV from 3.65 s**; −14.03 LUFS, −1.2 dBTP |
-| `film_es/THE_CHRISTMAS_TRUCE_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3972 frames (66.2 s) |
+| `film_es/THE_CHRISTMAS_TRUCE_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High yuv420p, AAC 320k 48 kHz, 3972 frames, 66.204 s, 86.6 MB; −14.0 LUFS, −1.2 dBFS peak after AAC; blackdetect clean |
 
 Folder notes: `film/` is the untouched template (Dead Queen gen-2 Chromium stack) from `tools/new_episode.sh`; it was not
 used. `film_es/` is the film: a copy of the archived English Sweat V3 engine (Node + `@napi-rs/canvas`) with new
