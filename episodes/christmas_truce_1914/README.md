@@ -1,9 +1,25 @@
 # The Christmas Truce — 1914
 
-Status: **film V1 delivered, awaiting review** (2026-12-10). The soundtrack `CHRISTMAS_WITHOUT_WAR` is locked: the user
+Status: **film V2 rendering for delivery** (2026-12-10; V1 kept in `film_es/`). The soundtrack `CHRISTMAS_WITHOUT_WAR` is locked: the user
 moved on to the animation without asking for music changes. Rendered in the **English Sweat style** at the user's request
 ("use this as example for animation, this style better"): parchment paper, sepia/ink grade, brown ink outlines, flat
 cel fills with soft painted shading, big close-up portraits and hand/object inserts.
+
+## V2 (film_v2/) — refinement, 2026-12-10
+
+`film_v2/THE_CHRISTMAS_TRUCE_V2_FINAL_1080P60.mp4` refines V1 (same story, captions, style and locked soundtrack; V1 in
+`film_es/` is untouched). What changed and why:
+
+| Area | Change |
+|---|---|
+| Motion | new `src/act.js`: personas, gaits with planted feet (stroll, walk, march, jog, run, trudge), kicks with wind-up and follow-through, sitting/getting up, 18 gestures (talk, laugh, belly laugh, smoke, warm hands, stamp, point, wave, cheer, cap wave, clap, drink, show, sing, watch…) so background men act instead of standing |
+| Sets | new `src/deco.js`: layered lit cloud banks, light rays, garlands, paper-lantern strings, MERRY XMAS / FROHE WEIHNACHTEN signs, ladders, crates, mail parcels, mess tins with steam, dugout, icicles, battlefield clutter (wheels, helmets, tufts, broken trees), foreground snow banks with wire; `ground()` fix for high-angle shots |
+| 0–4 s | one-point trench at night: brazier with sparks, men warming hands, a smoker, a sentry, a sleeper, an unlit decorated tree, Tom in the foreground looking up; the flare dies on "stopped" |
+| 21.8–23.6 s | three-beat handshake on the stop hits: clasp ECU (squeeze on hit 1) → profile two-shot under a huge moon (hit 2) → smiling faces with glistening eyes (hit 3) |
+| 36.4–47.3 s | football rebuilt as an 11-shot sports edit: caps land on the first kicks, run-up on the roll, kick-off on the crash, chest control on the clap, passes on the woodblocks from a high angle, a slip that sits up laughing, tackle and hop, the shot on the 43.64 downbeat, keeper dive, goal on a woodblock, cap drops in on the clap, celebration on the 45.45 crash |
+| 47.3–49 s | help-up rebuilt with full bodies side-on (V1's crossed arms gone) |
+| Farewell | trudging movers glancing back; goodbye = handshake + hand on shoulder; lone lit tree with a parcel and a cap at the end |
+| Audio | narration duck raised 5 → 7 dB for intelligibility; still sample-identical to the approved WAV from 3.65 s |
 
 ## Deliverables and specs
 | File | Spec |
