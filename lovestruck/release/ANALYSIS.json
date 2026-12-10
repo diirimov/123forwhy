@@ -1,0 +1,77 @@
+{
+ "duration_s": 184.418,
+ "integrated_lufs": -10.53,
+ "true_peak_dbtp": -1.8,
+ "sample_peak_dbfs": -1.81,
+ "clipped_samples": 0,
+ "short_term_lra_lu": 4.0,
+ "plr_db": 8.73,
+ "rms_dbfs": -13.0,
+ "lr_correlation": 0.91,
+ "side_to_mid_db": -13.28,
+ "mono_fold_loudness_change_lu": -0.32,
+ "spectrum_share_db": {
+  "20-60Hz": -5.9,
+  "60-150Hz": -5.8,
+  "150-400Hz": -8.9,
+  "400-1500Hz": -6.9,
+  "1500-5000Hz": -9.6,
+  "5000-16000Hz": -16.1
+ },
+ "sections": [
+  {
+   "section": "Intro",
+   "start": 0.0,
+   "end": 14.55,
+   "lufs": -13.92
+  },
+  {
+   "section": "Chorus A",
+   "start": 14.55,
+   "end": 43.64,
+   "lufs": -10.66
+  },
+  {
+   "section": "Verse",
+   "start": 43.64,
+   "end": 72.73,
+   "lufs": -11.38
+  },
+  {
+   "section": "Anticipation",
+   "start": 72.73,
+   "end": 80.0,
+   "lufs": -12.99
+  },
+  {
+   "section": "Release Chorus",
+   "start": 80.0,
+   "end": 109.09,
+   "lufs": -9.8
+  },
+  {
+   "section": "Bridge",
+   "start": 109.09,
+   "end": 123.64,
+   "lufs": -11.37
+  },
+  {
+   "section": "Build",
+   "start": 123.64,
+   "end": 138.18,
+   "lufs": -10.03
+  },
+  {
+   "section": "Final Chorus (E)",
+   "start": 138.18,
+   "end": 174.55,
+   "lufs": -9.18
+  },
+  {
+   "section": "Outro",
+   "start": 174.55,
+   "end": 181.82,
+   "lufs": -11.59
+  }
+ ]
+}
