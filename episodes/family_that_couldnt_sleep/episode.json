@@ -1,0 +1,25 @@
+{
+ "slug": "family_that_couldnt_sleep",
+ "title": "The Family That Couldn't Sleep",
+ "year": "1765",
+ "created": "2026-12-10",
+ "production_rev": "e6ab698",
+ "status": "soundtrack_review",
+ "soundtrack": {
+  "approved": false,
+  "file": "music/THE_FAMILY_THAT_COULDNT_SLEEP_FINAL.wav",
+  "bpm": 136.0,
+  "preview": "music/THE_FAMILY_THAT_COULDNT_SLEEP_HOOK_PREVIEW_15S.wav",
+  "duration_s": 65.0,
+  "key": "D harmonic minor",
+  "engine": "yellow_fever_ext + tar_inst.py",
+  "loudness": "-14.00 LUFS / -1.20 dBTP"
+ },
+ "film": {
+  "final": null,
+  "frames": null,
+  "duration_s": null
+ },
+ "engine": "gen2 (Dead Queen V2 stack)",
+ "narration_voice": "bm_george"
+}

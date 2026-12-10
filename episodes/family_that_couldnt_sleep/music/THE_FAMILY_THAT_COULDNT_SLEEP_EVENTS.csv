@@ -1,0 +1,1176 @@
+time_s,frame_60fps,bar,beat_float,event
+0.0000,0,1,1.0,bell
+0.0000,0,1,1.0,clock_tick
+0.0000,0,1,1.0,melody:D5:mandolin
+0.1471,9,1,1.333,accordion_stab
+0.2941,18,1,1.667,accordion_stab
+0.4412,26,1,2.0,clock_tock
+0.4412,26,1,2.0,melody:A4:mandolin
+0.5882,35,1,2.333,accordion_stab
+0.7353,44,1,2.667,accordion_stab
+0.7353,44,1,2.667,melody:D5:mandolin
+0.8824,53,1,3.0,clock_tick
+0.8824,53,1,3.0,melody:F5:mandolin
+1.0294,62,1,3.333,accordion_stab
+1.1765,71,1,3.667,accordion_stab
+1.1765,71,1,3.667,melody:E5:mandolin
+1.3235,79,1,4.0,clock_tock
+1.3235,79,1,4.0,melody:D5:mandolin
+1.4706,88,1,4.333,accordion_stab
+1.4706,88,1,4.333,melody:C#5:mandolin
+1.6176,97,1,4.667,accordion_stab
+1.6176,97,1,4.667,melody:D5:mandolin
+1.7647,106,1,5.0,clock_tick
+1.7647,106,1,5.0,melody:G5:mandolin
+1.9118,115,2,1.333,accordion_stab
+2.0588,124,2,1.667,accordion_stab
+2.2059,132,2,2.0,clock_tock
+2.2059,132,2,2.0,melody:D5:mandolin
+2.2059,132,2,2.0,riser
+2.3529,141,2,2.333,accordion_stab
+2.5000,150,2,2.667,accordion_stab
+2.5000,150,2,2.667,melody:G5:mandolin
+2.6471,159,2,3.0,clock_tick
+2.6471,159,2,3.0,melody:Bb5:mandolin
+2.6471,159,2,3.0,tamb_roll
+2.7941,168,2,3.333,accordion_stab
+2.9412,176,2,3.667,accordion_stab
+2.9412,176,2,3.667,melody:A5:mandolin
+3.0882,185,2,4.0,clock_tock
+3.0882,185,2,4.0,melody:G5:mandolin
+3.2353,194,2,4.333,accordion_stab
+3.2353,194,2,4.333,melody:F5:mandolin
+3.3824,203,2,4.667,accordion_stab
+3.3824,203,2,4.667,melody:E5:mandolin
+3.5294,212,2,5.0,boom
+3.5294,212,2,5.0,crash
+3.5294,212,2,5.0,kick
+3.5294,212,2,5.0,melody:D5:mandolin
+3.5294,212,2,5.0,tamb_accent
+3.6765,221,3,1.333,accordion_stab
+3.8235,229,3,1.667,accordion_stab
+3.8235,229,3,1.667,clock_tick
+3.9706,238,3,2.0,clap
+3.9706,238,3,2.0,kick
+3.9706,238,3,2.0,melody:A4:mandolin
+3.9706,238,3,2.0,tamb_accent
+4.1176,247,3,2.333,accordion_stab
+4.2647,256,3,2.667,accordion_stab
+4.2647,256,3,2.667,clock_tock
+4.2647,256,3,2.667,melody:D5:mandolin
+4.4118,265,3,3.0,kick
+4.4118,265,3,3.0,melody:F5:mandolin
+4.4118,265,3,3.0,tamb_accent
+4.5588,274,3,3.333,accordion_stab
+4.7059,282,3,3.667,accordion_stab
+4.7059,282,3,3.667,clock_tick
+4.7059,282,3,3.667,melody:E5:mandolin
+4.8529,291,3,4.0,clap
+4.8529,291,3,4.0,kick
+4.8529,291,3,4.0,melody:D5:mandolin
+4.8529,291,3,4.0,tamb_accent
+5.0000,300,3,4.333,accordion_stab
+5.0000,300,3,4.333,melody:C#5:mandolin
+5.1471,309,3,4.667,accordion_stab
+5.1471,309,3,4.667,clock_tock
+5.1471,309,3,4.667,melody:D5:mandolin
+5.2941,318,3,5.0,kick
+5.2941,318,3,5.0,melody:G5:mandolin
+5.2941,318,3,5.0,tamb_accent
+5.4412,326,4,1.333,accordion_stab
+5.5882,335,4,1.667,accordion_stab
+5.5882,335,4,1.667,clock_tick
+5.7353,344,4,2.0,clap
+5.7353,344,4,2.0,kick
+5.7353,344,4,2.0,melody:D5:mandolin
+5.7353,344,4,2.0,tamb_accent
+5.8824,353,4,2.333,accordion_stab
+6.0294,362,4,2.667,accordion_stab
+6.0294,362,4,2.667,clock_tock
+6.0294,362,4,2.667,melody:G5:mandolin
+6.1765,371,4,3.0,kick
+6.1765,371,4,3.0,melody:Bb5:mandolin
+6.1765,371,4,3.0,tamb_accent
+6.3235,379,4,3.333,accordion_stab
+6.4706,388,4,3.667,accordion_stab
+6.4706,388,4,3.667,clock_tick
+6.4706,388,4,3.667,melody:A5:mandolin
+6.6176,397,4,4.0,clap
+6.6176,397,4,4.0,kick
+6.6176,397,4,4.0,melody:G5:mandolin
+6.6176,397,4,4.0,tamb_accent
+6.7647,406,4,4.333,accordion_stab
+6.7647,406,4,4.333,melody:F5:mandolin
+6.9118,415,4,4.667,accordion_stab
+6.9118,415,4,4.667,castanets
+6.9118,415,4,4.667,clock_tock
+6.9118,415,4,4.667,melody:E5:mandolin
+7.0588,424,4,5.0,kick
+7.0588,424,4,5.0,melody:F5:mandolin
+7.0588,424,4,5.0,tamb_accent
+7.2059,432,5,1.333,accordion_stab
+7.3529,441,5,1.667,accordion_stab
+7.3529,441,5,1.667,clock_tick
+7.3529,441,5,1.667,melody:E5:mandolin
+7.5000,450,5,2.0,clap
+7.5000,450,5,2.0,kick
+7.5000,450,5,2.0,melody:D5:mandolin
+7.5000,450,5,2.0,tamb_accent
+7.6471,459,5,2.333,accordion_stab
+7.7941,468,5,2.667,accordion_stab
+7.7941,468,5,2.667,clock_tock
+7.7941,468,5,2.667,melody:C#5:mandolin
+7.9412,476,5,3.0,kick
+7.9412,476,5,3.0,melody:Bb4:mandolin
+7.9412,476,5,3.0,tamb_accent
+8.0882,485,5,3.333,accordion_stab
+8.2353,494,5,3.667,accordion_stab
+8.2353,494,5,3.667,clock_tick
+8.2353,494,5,3.667,melody:C#5:mandolin
+8.3824,503,5,4.0,clap
+8.3824,503,5,4.0,kick
+8.3824,503,5,4.0,melody:E5:mandolin
+8.3824,503,5,4.0,tamb_accent
+8.5294,512,5,4.333,accordion_stab
+8.6765,521,5,4.667,accordion_stab
+8.6765,521,5,4.667,clock_tock
+8.8235,529,5,5.0,kick
+8.8235,529,5,5.0,melody:A5:mandolin
+8.8235,529,5,5.0,tamb_accent
+8.9706,538,6,1.333,accordion_stab
+8.9706,538,6,1.333,melody:G5:mandolin
+9.1176,547,6,1.667,accordion_stab
+9.1176,547,6,1.667,clock_tick
+9.1176,547,6,1.667,melody:F5:mandolin
+9.2647,556,6,2.0,clap
+9.2647,556,6,2.0,kick
+9.2647,556,6,2.0,melody:E5:mandolin
+9.2647,556,6,2.0,tamb_accent
+9.4118,565,6,2.333,accordion_stab
+9.4118,565,6,2.333,melody:D5:mandolin
+9.5588,574,6,2.667,accordion_stab
+9.5588,574,6,2.667,clock_tock
+9.5588,574,6,2.667,melody:C#5:mandolin
+9.7059,582,6,3.0,kick
+9.7059,582,6,3.0,melody:D5:mandolin
+9.7059,582,6,3.0,tamb_accent
+9.8529,591,6,3.333,accordion_stab
+10.0000,600,6,3.667,accordion_stab
+10.0000,600,6,3.667,clock_tick
+10.1471,609,6,4.0,clap
+10.1471,609,6,4.0,kick
+10.1471,609,6,4.0,tamb_accent
+10.1471,609,6,4.0,tom
+10.2941,618,6,4.333,accordion_stab
+10.2941,618,6,4.333,melody:A4:mandolin
+10.2941,618,6,4.333,tom
+10.4412,626,6,4.667,accordion_stab
+10.4412,626,6,4.667,castanets
+10.4412,626,6,4.667,clock_tock
+10.4412,626,6,4.667,melody:A4:mandolin
+10.4412,626,6,4.667,tom
+10.5882,635,6,5.0,clock_tick
+10.5882,635,6,5.0,kick
+10.5882,635,6,5.0,stab_hit
+11.0294,662,7,2.0,clap
+11.0294,662,7,2.0,clock_tock
+11.0294,662,7,2.0,kick
+11.0294,662,7,2.0,stab_hit
+11.3235,679,7,2.667,kick
+11.3235,679,7,2.667,stab_hit
+11.4706,688,7,3.0,clock_tick
+11.4706,688,7,3.0,stop
+11.4706,688,7,3.0,tamb_shake
+11.9118,715,7,4.0,clock_tock
+11.9118,715,7,4.0,kick
+11.9118,715,7,4.0,melody:C#5:mandolin
+11.9118,715,7,4.0,tamb_roll
+12.0588,724,7,4.333,melody:D5:mandolin
+12.2059,732,7,4.667,melody:E5:mandolin
+12.3529,741,7,5.0,bell
+12.3529,741,7,5.0,clock_tick
+12.3529,741,7,5.0,crash
+12.3529,741,7,5.0,kick
+12.3529,741,7,5.0,melody:D5:accordion (call)
+12.3529,741,7,5.0,tamb_accent
+12.5000,750,8,1.333,accordion_stab
+12.6471,759,8,1.667,accordion_stab
+12.7941,768,8,2.0,clap
+12.7941,768,8,2.0,clock_tock
+12.7941,768,8,2.0,kick
+12.7941,768,8,2.0,melody:A4:accordion (call)
+12.7941,768,8,2.0,tamb_accent
+12.9412,776,8,2.333,accordion_stab
+13.0882,785,8,2.667,accordion_stab
+13.0882,785,8,2.667,melody:D5:accordion (call)
+13.2353,794,8,3.0,clock_tick
+13.2353,794,8,3.0,kick
+13.2353,794,8,3.0,melody:F5:accordion (call)
+13.2353,794,8,3.0,tamb_accent
+13.3824,803,8,3.333,accordion_stab
+13.5294,812,8,3.667,accordion_stab
+13.5294,812,8,3.667,melody:E5:accordion (call)
+13.6765,821,8,4.0,clap
+13.6765,821,8,4.0,clock_tock
+13.6765,821,8,4.0,kick
+13.6765,821,8,4.0,melody:D5:accordion (call)
+13.6765,821,8,4.0,tamb_accent
+13.8235,829,8,4.333,accordion_stab
+13.8235,829,8,4.333,melody:C#5:accordion (call)
+13.9706,838,8,4.667,accordion_stab
+13.9706,838,8,4.667,melody:D5:accordion (call)
+14.1176,847,8,5.0,clock_tick
+14.1176,847,8,5.0,kick
+14.1176,847,8,5.0,melody:G5:violins (response)
+14.1176,847,8,5.0,tamb_accent
+14.2647,856,9,1.333,accordion_stab
+14.4118,865,9,1.667,accordion_stab
+14.5588,874,9,2.0,clap
+14.5588,874,9,2.0,clock_tock
+14.5588,874,9,2.0,kick
+14.5588,874,9,2.0,melody:D5:violins (response)
+14.5588,874,9,2.0,tamb_accent
+14.7059,882,9,2.333,accordion_stab
+14.8529,891,9,2.667,accordion_stab
+14.8529,891,9,2.667,melody:G5:violins (response)
+15.0000,900,9,3.0,clock_tick
+15.0000,900,9,3.0,kick
+15.0000,900,9,3.0,melody:Bb5:violins (response)
+15.0000,900,9,3.0,tamb_accent
+15.1471,909,9,3.333,accordion_stab
+15.2941,918,9,3.667,accordion_stab
+15.2941,918,9,3.667,melody:A5:violins (response)
+15.4412,926,9,4.0,clap
+15.4412,926,9,4.0,clock_tock
+15.4412,926,9,4.0,kick
+15.4412,926,9,4.0,melody:G5:violins (response)
+15.4412,926,9,4.0,tamb_accent
+15.5882,935,9,4.333,accordion_stab
+15.5882,935,9,4.333,melody:F5:violins (response)
+15.7353,944,9,4.667,accordion_stab
+15.7353,944,9,4.667,castanets
+15.7353,944,9,4.667,melody:E5:violins (response)
+15.8824,953,10,1.0,clock_tick
+15.8824,953,10,1.0,kick
+15.8824,953,10,1.0,melody:F5:accordion (call)
+15.8824,953,10,1.0,tamb_accent
+16.0294,962,10,1.333,accordion_stab
+16.1765,971,10,1.667,accordion_stab
+16.1765,971,10,1.667,melody:E5:accordion (call)
+16.3235,979,10,2.0,clap
+16.3235,979,10,2.0,clock_tock
+16.3235,979,10,2.0,kick
+16.3235,979,10,2.0,melody:D5:accordion (call)
+16.3235,979,10,2.0,tamb_accent
+16.4706,988,10,2.333,accordion_stab
+16.6176,997,10,2.667,accordion_stab
+16.6176,997,10,2.667,melody:C#5:accordion (call)
+16.7647,1006,10,3.0,clock_tick
+16.7647,1006,10,3.0,kick
+16.7647,1006,10,3.0,melody:Bb4:accordion (call)
+16.7647,1006,10,3.0,tamb_accent
+16.9118,1015,10,3.333,accordion_stab
+17.0588,1024,10,3.667,accordion_stab
+17.0588,1024,10,3.667,melody:C#5:accordion (call)
+17.2059,1032,10,4.0,clap
+17.2059,1032,10,4.0,clock_tock
+17.2059,1032,10,4.0,kick
+17.2059,1032,10,4.0,melody:E5:accordion (call)
+17.2059,1032,10,4.0,tamb_accent
+17.3529,1041,10,4.333,accordion_stab
+17.5000,1050,10,4.667,accordion_stab
+17.6471,1059,11,1.0,bell
+17.6471,1059,11,1.0,clock_tick
+17.6471,1059,11,1.0,kick
+17.6471,1059,11,1.0,melody:A5:violins (response)
+17.6471,1059,11,1.0,tamb_accent
+17.7941,1068,11,1.333,accordion_stab
+17.7941,1068,11,1.333,melody:G5:violins (response)
+17.9412,1076,11,1.667,accordion_stab
+17.9412,1076,11,1.667,melody:F5:violins (response)
+18.0882,1085,11,2.0,clap
+18.0882,1085,11,2.0,clock_tock
+18.0882,1085,11,2.0,kick
+18.0882,1085,11,2.0,melody:E5:violins (response)
+18.0882,1085,11,2.0,tamb_accent
+18.2353,1094,11,2.333,accordion_stab
+18.2353,1094,11,2.333,melody:D5:violins (response)
+18.3824,1103,11,2.667,accordion_stab
+18.3824,1103,11,2.667,melody:C#5:violins (response)
+18.5294,1112,11,3.0,clock_tick
+18.5294,1112,11,3.0,kick
+18.5294,1112,11,3.0,melody:D5:violins (response)
+18.5294,1112,11,3.0,tamb_accent
+18.6765,1121,11,3.333,accordion_stab
+18.8235,1129,11,3.667,accordion_stab
+18.9706,1138,11,4.0,clap
+18.9706,1138,11,4.0,clock_tock
+18.9706,1138,11,4.0,kick
+18.9706,1138,11,4.0,tamb_accent
+19.1176,1147,11,4.333,accordion_stab
+19.1176,1147,11,4.333,melody:A4:violins (response)
+19.2647,1156,11,4.667,accordion_stab
+19.2647,1156,11,4.667,castanets
+19.2647,1156,11,4.667,melody:A4:violins (response)
+19.4118,1165,12,1.0,clock_tick
+19.4118,1165,12,1.0,kick
+19.4118,1165,12,1.0,melody:D5:accordion (call)
+19.4118,1165,12,1.0,tamb_accent
+19.5588,1174,12,1.333,accordion_stab
+19.6324,1178,12,1.5,clock_tock
+19.7059,1182,12,1.667,accordion_stab
+19.8529,1191,12,2.0,clap
+19.8529,1191,12,2.0,clock_tick
+19.8529,1191,12,2.0,kick
+19.8529,1191,12,2.0,melody:A4:accordion (call)
+19.8529,1191,12,2.0,tamb_accent
+20.0000,1200,12,2.333,accordion_stab
+20.0735,1204,12,2.5,clock_tock
+20.1471,1209,12,2.667,accordion_stab
+20.1471,1209,12,2.667,melody:D5:accordion (call)
+20.2941,1218,12,3.0,clock_tick
+20.2941,1218,12,3.0,kick
+20.2941,1218,12,3.0,melody:G5:accordion (call)
+20.2941,1218,12,3.0,tamb_accent
+20.4412,1226,12,3.333,accordion_stab
+20.5147,1231,12,3.5,clock_tock
+20.5882,1235,12,3.667,accordion_stab
+20.5882,1235,12,3.667,melody:F5:accordion (call)
+20.7353,1244,12,4.0,clap
+20.7353,1244,12,4.0,clock_tick
+20.7353,1244,12,4.0,kick
+20.7353,1244,12,4.0,melody:E5:accordion (call)
+20.7353,1244,12,4.0,tamb_accent
+20.8824,1253,12,4.333,accordion_stab
+20.8824,1253,12,4.333,melody:D5:accordion (call)
+20.9559,1257,12,4.5,clock_tock
+21.0294,1262,12,4.667,accordion_stab
+21.0294,1262,12,4.667,melody:E5:accordion (call)
+21.1765,1271,13,1.0,clock_tick
+21.1765,1271,13,1.0,kick
+21.1765,1271,13,1.0,melody:A5:violins (response)
+21.1765,1271,13,1.0,tamb_accent
+21.3235,1279,13,1.333,accordion_stab
+21.3235,1279,13,1.333,melody:Bb5:violins (response)
+21.3971,1284,13,1.5,clock_tock
+21.4706,1288,13,1.667,accordion_stab
+21.4706,1288,13,1.667,melody:C#6:violins (response)
+21.6176,1297,13,2.0,clap
+21.6176,1297,13,2.0,clock_tick
+21.6176,1297,13,2.0,kick
+21.6176,1297,13,2.0,melody:E6:violins (response)
+21.6176,1297,13,2.0,tamb_accent
+21.7647,1306,13,2.333,accordion_stab
+21.8382,1310,13,2.5,clock_tock
+21.9118,1315,13,2.667,accordion_stab
+22.0588,1324,13,3.0,clock_tick
+22.0588,1324,13,3.0,kick
+22.0588,1324,13,3.0,melody:D6:violins (response)
+22.0588,1324,13,3.0,tamb_accent
+22.2059,1332,13,3.333,accordion_stab
+22.2059,1332,13,3.333,melody:C#6:violins (response)
+22.2794,1337,13,3.5,clock_tock
+22.3529,1341,13,3.667,accordion_stab
+22.3529,1341,13,3.667,melody:Bb5:violins (response)
+22.5000,1350,13,4.0,clap
+22.5000,1350,13,4.0,clock_tick
+22.5000,1350,13,4.0,kick
+22.5000,1350,13,4.0,melody:A5:violins (response)
+22.5000,1350,13,4.0,tamb_accent
+22.6471,1359,13,4.333,accordion_stab
+22.7206,1363,13,4.5,clock_tock
+22.7941,1368,13,4.667,accordion_stab
+22.7941,1368,13,4.667,castanets
+22.9412,1376,14,1.0,clock_tick
+22.9412,1376,14,1.0,kick
+22.9412,1376,14,1.0,melody:A4:mandolin
+22.9412,1376,14,1.0,tamb_accent
+23.0882,1385,14,1.333,clock_tock
+23.0882,1385,14,1.333,melody:C#5:mandolin
+23.2353,1394,14,1.667,clock_tick
+23.2353,1394,14,1.667,melody:E5:mandolin
+23.3824,1403,14,2.0,clap
+23.3824,1403,14,2.0,clock_tock
+23.3824,1403,14,2.0,kick
+23.3824,1403,14,2.0,melody:G5:mandolin
+23.3824,1403,14,2.0,tamb_accent
+23.5294,1412,14,2.333,clock_tick
+23.5294,1412,14,2.333,melody:Bb5:mandolin
+23.6765,1421,14,2.667,clock_tock
+23.6765,1421,14,2.667,melody:A5:mandolin
+23.8235,1429,14,3.0,clock_tick
+23.8235,1429,14,3.0,kick
+23.8235,1429,14,3.0,melody:G5:mandolin
+23.8235,1429,14,3.0,tamb_accent
+23.8235,1429,14,3.0,tamb_roll
+23.8235,1429,14,3.0,tom
+23.9706,1438,14,3.333,clock_tock
+23.9706,1438,14,3.333,melody:E5:mandolin
+23.9706,1438,14,3.333,tom
+24.1176,1447,14,3.667,clock_tick
+24.1176,1447,14,3.667,melody:C#5:mandolin
+24.1176,1447,14,3.667,tom
+24.2647,1456,14,4.0,clap
+24.2647,1456,14,4.0,clock_tock
+24.2647,1456,14,4.0,kick
+24.2647,1456,14,4.0,melody:E5:mandolin
+24.2647,1456,14,4.0,tamb_accent
+24.2647,1456,14,4.0,tom
+24.4118,1465,14,4.333,clock_tick
+24.4118,1465,14,4.333,melody:G5:mandolin
+24.4118,1465,14,4.333,tom
+24.5588,1474,14,4.667,clock_tock
+24.5588,1474,14,4.667,melody:Bb5:mandolin
+24.5588,1474,14,4.667,tom
+24.7059,1482,15,1.0,bell
+24.7059,1482,15,1.0,boom
+24.7059,1482,15,1.0,clock_tick
+24.7059,1482,15,1.0,kick
+24.7059,1482,15,1.0,melody:D5:mandolin (orbit)
+24.7059,1482,15,1.0,orbit_accent
+24.7059,1482,15,1.0,tamb_accent
+24.8529,1491,15,1.333,accordion_stab
+24.8529,1491,15,1.333,melody:C#5:mandolin (orbit)
+25.0000,1500,15,1.667,accordion_stab
+25.0000,1500,15,1.667,melody:D5:mandolin (orbit)
+25.1471,1509,15,2.0,clap
+25.1471,1509,15,2.0,clock_tock
+25.1471,1509,15,2.0,kick
+25.1471,1509,15,2.0,melody:A4:mandolin (orbit)
+25.1471,1509,15,2.0,tamb_accent
+25.2941,1518,15,2.333,accordion_stab
+25.2941,1518,15,2.333,melody:D5:mandolin (orbit)
+25.2941,1518,15,2.333,orbit_accent
+25.4412,1526,15,2.667,accordion_stab
+25.4412,1526,15,2.667,melody:C#5:mandolin (orbit)
+25.5882,1535,15,3.0,clock_tick
+25.5882,1535,15,3.0,kick
+25.5882,1535,15,3.0,melody:D5:mandolin (orbit)
+25.5882,1535,15,3.0,tamb_accent
+25.7353,1544,15,3.333,accordion_stab
+25.7353,1544,15,3.333,melody:A4:mandolin (orbit)
+25.8824,1553,15,3.667,accordion_stab
+25.8824,1553,15,3.667,melody:D5:mandolin (orbit)
+25.8824,1553,15,3.667,orbit_accent
+26.0294,1562,15,4.0,clap
+26.0294,1562,15,4.0,clock_tock
+26.0294,1562,15,4.0,kick
+26.0294,1562,15,4.0,melody:C#5:mandolin (orbit)
+26.0294,1562,15,4.0,tamb_accent
+26.1765,1571,15,4.333,accordion_stab
+26.1765,1571,15,4.333,melody:D5:mandolin (orbit)
+26.3235,1579,15,4.667,accordion_stab
+26.3235,1579,15,4.667,melody:A4:mandolin (orbit)
+26.4706,1588,16,1.0,clock_tick
+26.4706,1588,16,1.0,kick
+26.4706,1588,16,1.0,melody:Eb5:mandolin (orbit)
+26.4706,1588,16,1.0,orbit_accent
+26.4706,1588,16,1.0,tamb_accent
+26.6176,1597,16,1.333,accordion_stab
+26.6176,1597,16,1.333,melody:D5:mandolin (orbit)
+26.7647,1606,16,1.667,accordion_stab
+26.7647,1606,16,1.667,melody:Eb5:mandolin (orbit)
+26.9118,1615,16,2.0,clap
+26.9118,1615,16,2.0,clock_tock
+26.9118,1615,16,2.0,kick
+26.9118,1615,16,2.0,melody:Bb4:mandolin (orbit)
+26.9118,1615,16,2.0,tamb_accent
+27.0588,1624,16,2.333,accordion_stab
+27.0588,1624,16,2.333,melody:Eb5:mandolin (orbit)
+27.0588,1624,16,2.333,orbit_accent
+27.2059,1632,16,2.667,accordion_stab
+27.2059,1632,16,2.667,melody:D5:mandolin (orbit)
+27.3529,1641,16,3.0,clock_tick
+27.3529,1641,16,3.0,kick
+27.3529,1641,16,3.0,melody:Eb5:mandolin (orbit)
+27.3529,1641,16,3.0,tamb_accent
+27.5000,1650,16,3.333,accordion_stab
+27.5000,1650,16,3.333,melody:Bb4:mandolin (orbit)
+27.6471,1659,16,3.667,accordion_stab
+27.6471,1659,16,3.667,melody:Eb5:mandolin (orbit)
+27.6471,1659,16,3.667,orbit_accent
+27.7941,1668,16,4.0,clap
+27.7941,1668,16,4.0,clock_tock
+27.7941,1668,16,4.0,kick
+27.7941,1668,16,4.0,melody:D5:mandolin (orbit)
+27.7941,1668,16,4.0,tamb_accent
+27.9412,1676,16,4.333,accordion_stab
+27.9412,1676,16,4.333,melody:Eb5:mandolin (orbit)
+28.0882,1685,16,4.667,accordion_stab
+28.0882,1685,16,4.667,castanets
+28.0882,1685,16,4.667,melody:Bb4:mandolin (orbit)
+28.2353,1694,17,1.0,bell
+28.2353,1694,17,1.0,clock_tick
+28.2353,1694,17,1.0,kick
+28.2353,1694,17,1.0,melody:F5:mandolin (orbit)
+28.2353,1694,17,1.0,orbit_accent
+28.2353,1694,17,1.0,tamb_accent
+28.3824,1703,17,1.333,accordion_stab
+28.3824,1703,17,1.333,melody:E5:mandolin (orbit)
+28.4559,1707,17,1.5,clock_tock
+28.5294,1712,17,1.667,accordion_stab
+28.5294,1712,17,1.667,melody:F5:mandolin (orbit)
+28.6765,1721,17,2.0,clap
+28.6765,1721,17,2.0,clock_tick
+28.6765,1721,17,2.0,kick
+28.6765,1721,17,2.0,melody:A4:mandolin (orbit)
+28.6765,1721,17,2.0,tamb_accent
+28.8235,1729,17,2.333,accordion_stab
+28.8235,1729,17,2.333,melody:F5:mandolin (orbit)
+28.8235,1729,17,2.333,orbit_accent
+28.8971,1734,17,2.5,clock_tock
+28.9706,1738,17,2.667,accordion_stab
+28.9706,1738,17,2.667,melody:E5:mandolin (orbit)
+29.1176,1747,17,3.0,clock_tick
+29.1176,1747,17,3.0,kick
+29.1176,1747,17,3.0,melody:F5:mandolin (orbit)
+29.1176,1747,17,3.0,tamb_accent
+29.2647,1756,17,3.333,accordion_stab
+29.2647,1756,17,3.333,melody:A4:mandolin (orbit)
+29.3382,1760,17,3.5,clock_tock
+29.4118,1765,17,3.667,accordion_stab
+29.4118,1765,17,3.667,melody:F5:mandolin (orbit)
+29.4118,1765,17,3.667,orbit_accent
+29.5588,1774,17,4.0,clap
+29.5588,1774,17,4.0,clock_tick
+29.5588,1774,17,4.0,kick
+29.5588,1774,17,4.0,melody:E5:mandolin (orbit)
+29.5588,1774,17,4.0,tamb_accent
+29.7059,1782,17,4.333,accordion_stab
+29.7059,1782,17,4.333,melody:F5:mandolin (orbit)
+29.7794,1787,17,4.5,clock_tock
+29.8529,1791,17,4.667,accordion_stab
+29.8529,1791,17,4.667,melody:A4:mandolin (orbit)
+30.0000,1800,18,1.0,clock_tick
+30.0000,1800,18,1.0,kick
+30.0000,1800,18,1.0,melody:Bb5:mandolin (orbit)
+30.0000,1800,18,1.0,orbit_accent
+30.0000,1800,18,1.0,tamb_accent
+30.1471,1809,18,1.333,accordion_stab
+30.1471,1809,18,1.333,melody:A5:mandolin (orbit)
+30.2206,1813,18,1.5,clock_tock
+30.2941,1818,18,1.667,accordion_stab
+30.2941,1818,18,1.667,melody:Bb5:mandolin (orbit)
+30.4412,1826,18,2.0,clap
+30.4412,1826,18,2.0,clock_tick
+30.4412,1826,18,2.0,kick
+30.4412,1826,18,2.0,melody:E5:mandolin (orbit)
+30.4412,1826,18,2.0,tamb_accent
+30.5882,1835,18,2.333,accordion_stab
+30.5882,1835,18,2.333,melody:Bb5:mandolin (orbit)
+30.5882,1835,18,2.333,orbit_accent
+30.6618,1840,18,2.5,clock_tock
+30.7353,1844,18,2.667,accordion_stab
+30.7353,1844,18,2.667,melody:A5:mandolin (orbit)
+30.8824,1853,18,3.0,clock_tick
+30.8824,1853,18,3.0,kick
+30.8824,1853,18,3.0,melody:Bb5:mandolin (orbit)
+30.8824,1853,18,3.0,tamb_accent
+31.0294,1862,18,3.333,accordion_stab
+31.0294,1862,18,3.333,melody:E5:mandolin (orbit)
+31.1029,1866,18,3.5,clock_tock
+31.1765,1871,18,3.667,accordion_stab
+31.1765,1871,18,3.667,melody:Bb5:mandolin (orbit)
+31.1765,1871,18,3.667,orbit_accent
+31.3235,1879,18,4.0,clap
+31.3235,1879,18,4.0,clock_tick
+31.3235,1879,18,4.0,kick
+31.3235,1879,18,4.0,melody:A5:mandolin (orbit)
+31.3235,1879,18,4.0,tamb_accent
+31.4706,1888,18,4.333,accordion_stab
+31.4706,1888,18,4.333,melody:Bb5:mandolin (orbit)
+31.5441,1893,18,4.5,clock_tock
+31.6176,1897,18,4.667,accordion_stab
+31.6176,1897,18,4.667,castanets
+31.6176,1897,18,4.667,melody:E5:mandolin (orbit)
+31.7647,1906,18,5.0,bell
+31.7647,1906,18,5.0,clock_tick
+31.7647,1906,18,5.0,kick
+31.7647,1906,18,5.0,melody:D5:mandolin (orbit)
+31.7647,1906,18,5.0,orbit_accent
+31.7647,1906,18,5.0,tamb_accent
+31.8750,1912,19,1.25,clock_tock
+31.9118,1915,19,1.333,accordion_stab
+31.9118,1915,19,1.333,melody:C#5:mandolin (orbit)
+31.9853,1919,19,1.5,clock_tick
+31.9853,1919,19,1.5,clock_tock
+32.0588,1924,19,1.667,accordion_stab
+32.0588,1924,19,1.667,melody:D5:mandolin (orbit)
+32.0956,1926,19,1.75,clock_tock
+32.2059,1932,19,2.0,clap
+32.2059,1932,19,2.0,clock_tick
+32.2059,1932,19,2.0,kick
+32.2059,1932,19,2.0,melody:G4:mandolin (orbit)
+32.2059,1932,19,2.0,tamb_accent
+32.3162,1939,19,2.25,clock_tock
+32.3529,1941,19,2.333,accordion_stab
+32.3529,1941,19,2.333,melody:D5:mandolin (orbit)
+32.3529,1941,19,2.333,orbit_accent
+32.4265,1946,19,2.5,clock_tick
+32.4265,1946,19,2.5,clock_tock
+32.5000,1950,19,2.667,accordion_stab
+32.5000,1950,19,2.667,melody:C#5:mandolin (orbit)
+32.5368,1952,19,2.75,clock_tock
+32.6471,1959,19,3.0,clock_tick
+32.6471,1959,19,3.0,kick
+32.6471,1959,19,3.0,melody:Eb5:mandolin (orbit)
+32.6471,1959,19,3.0,tamb_accent
+32.7574,1965,19,3.25,clock_tock
+32.7941,1968,19,3.333,accordion_stab
+32.7941,1968,19,3.333,melody:G4:mandolin (orbit)
+32.8676,1972,19,3.5,clock_tick
+32.8676,1972,19,3.5,clock_tock
+32.9412,1976,19,3.667,accordion_stab
+32.9412,1976,19,3.667,melody:Eb5:mandolin (orbit)
+32.9412,1976,19,3.667,orbit_accent
+32.9779,1979,19,3.75,clock_tock
+33.0882,1985,19,4.0,clap
+33.0882,1985,19,4.0,clock_tick
+33.0882,1985,19,4.0,kick
+33.0882,1985,19,4.0,melody:D5:mandolin (orbit)
+33.0882,1985,19,4.0,tamb_accent
+33.1985,1992,19,4.25,clock_tock
+33.2353,1994,19,4.333,accordion_stab
+33.2353,1994,19,4.333,melody:Eb5:mandolin (orbit)
+33.3088,1999,19,4.5,clock_tick
+33.3088,1999,19,4.5,clock_tock
+33.3824,2003,19,4.667,accordion_stab
+33.3824,2003,19,4.667,melody:G4:mandolin (orbit)
+33.4191,2005,19,4.75,clock_tock
+33.5294,2012,19,5.0,clock_tick
+33.5294,2012,19,5.0,kick
+33.5294,2012,19,5.0,melody:Bb5:mandolin (orbit)
+33.5294,2012,19,5.0,orbit_accent
+33.5294,2012,19,5.0,tamb_accent
+33.6397,2018,20,1.25,clock_tock
+33.6765,2021,20,1.333,accordion_stab
+33.6765,2021,20,1.333,melody:A5:mandolin (orbit)
+33.7500,2025,20,1.5,clock_tick
+33.7500,2025,20,1.5,clock_tock
+33.8235,2029,20,1.667,accordion_stab
+33.8235,2029,20,1.667,melody:Bb5:mandolin (orbit)
+33.8603,2032,20,1.75,clock_tock
+33.9706,2038,20,2.0,clap
+33.9706,2038,20,2.0,clock_tick
+33.9706,2038,20,2.0,kick
+33.9706,2038,20,2.0,melody:C#5:mandolin (orbit)
+33.9706,2038,20,2.0,tamb_accent
+34.0809,2045,20,2.25,clock_tock
+34.1176,2047,20,2.333,accordion_stab
+34.1176,2047,20,2.333,melody:Bb5:mandolin (orbit)
+34.1176,2047,20,2.333,orbit_accent
+34.1912,2051,20,2.5,clock_tick
+34.1912,2051,20,2.5,clock_tock
+34.2647,2056,20,2.667,accordion_stab
+34.2647,2056,20,2.667,melody:A5:mandolin (orbit)
+34.3015,2058,20,2.75,clock_tock
+34.4118,2065,20,3.0,clock_tick
+34.4118,2065,20,3.0,kick
+34.4118,2065,20,3.0,melody:Bb5:mandolin (orbit)
+34.4118,2065,20,3.0,tamb_accent
+34.5221,2071,20,3.25,clock_tock
+34.5588,2074,20,3.333,accordion_stab
+34.5588,2074,20,3.333,melody:C#5:mandolin (orbit)
+34.6324,2078,20,3.5,clock_tick
+34.6324,2078,20,3.5,clock_tock
+34.7059,2082,20,3.667,accordion_stab
+34.7059,2082,20,3.667,melody:Bb5:mandolin (orbit)
+34.7059,2082,20,3.667,orbit_accent
+34.7426,2085,20,3.75,clock_tock
+34.8529,2091,20,4.0,clap
+34.8529,2091,20,4.0,clock_tick
+34.8529,2091,20,4.0,kick
+34.8529,2091,20,4.0,melody:A5:mandolin (orbit)
+34.8529,2091,20,4.0,tamb_accent
+34.8529,2091,20,4.0,tom
+34.9632,2098,20,4.25,clock_tock
+35.0000,2100,20,4.333,accordion_stab
+35.0000,2100,20,4.333,melody:Bb5:mandolin (orbit)
+35.0000,2100,20,4.333,tom
+35.0735,2104,20,4.5,clock_tick
+35.0735,2104,20,4.5,clock_tock
+35.1471,2109,20,4.667,accordion_stab
+35.1471,2109,20,4.667,castanets
+35.1471,2109,20,4.667,melody:C#5:mandolin (orbit)
+35.1471,2109,20,4.667,tom
+35.1838,2111,20,4.75,clock_tock
+35.2941,2118,20,5.0,clock_tick
+35.2941,2118,20,5.0,kick
+35.2941,2118,20,5.0,riser
+35.2941,2118,20,5.0,tamb_roll
+35.4412,2126,21,1.333,clock_tock
+35.5882,2135,21,1.667,clock_tick
+35.7353,2144,21,2.0,clap
+35.7353,2144,21,2.0,clock_tock
+35.7353,2144,21,2.0,kick
+35.8824,2153,21,2.333,clock_tick
+36.0294,2162,21,2.667,clock_tock
+36.1765,2171,21,3.0,clock_tick
+36.1765,2171,21,3.0,kick
+36.3235,2179,21,3.333,clock_tock
+36.4706,2188,21,3.667,clock_tick
+36.6176,2197,21,4.0,clock_tock
+36.6176,2197,21,4.0,stop
+36.7647,2206,21,4.333,clock_tick
+36.9118,2215,21,4.667,clock_tock
+37.0588,2224,21,5.0,bell
+37.0588,2224,21,5.0,boom
+37.0588,2224,21,5.0,clock_tick
+37.0588,2224,21,5.0,crash
+37.0588,2224,21,5.0,kick
+37.0588,2224,21,5.0,melody:A5:mandolin
+37.0588,2224,21,5.0,tamb_accent
+37.2059,2232,22,1.333,accordion_stab
+37.2059,2232,22,1.333,melody:A5:mandolin
+37.3529,2241,22,1.667,accordion_stab
+37.3529,2241,22,1.667,melody:A5:mandolin
+37.5000,2250,22,2.0,clap
+37.5000,2250,22,2.0,clock_tock
+37.5000,2250,22,2.0,kick
+37.5000,2250,22,2.0,melody:D6:mandolin
+37.5000,2250,22,2.0,tamb_accent
+37.6471,2259,22,2.333,accordion_stab
+37.6471,2259,22,2.333,melody:C#6:mandolin
+37.7941,2268,22,2.667,accordion_stab
+37.7941,2268,22,2.667,melody:D6:mandolin
+37.9412,2276,22,3.0,clock_tick
+37.9412,2276,22,3.0,kick
+37.9412,2276,22,3.0,melody:A5:mandolin
+37.9412,2276,22,3.0,tamb_accent
+38.0882,2285,22,3.333,accordion_stab
+38.0882,2285,22,3.333,melody:A5:mandolin
+38.2353,2294,22,3.667,accordion_stab
+38.2353,2294,22,3.667,melody:A5:mandolin
+38.3824,2303,22,4.0,clap
+38.3824,2303,22,4.0,clock_tock
+38.3824,2303,22,4.0,kick
+38.3824,2303,22,4.0,melody:F5:mandolin
+38.3824,2303,22,4.0,tamb_accent
+38.5294,2312,22,4.333,accordion_stab
+38.5294,2312,22,4.333,melody:E5:mandolin
+38.6765,2321,22,4.667,accordion_stab
+38.6765,2321,22,4.667,castanets
+38.6765,2321,22,4.667,melody:D5:mandolin
+38.8235,2329,22,5.0,clock_tick
+38.8235,2329,22,5.0,kick
+38.8235,2329,22,5.0,melody:Bb5:mandolin
+38.8235,2329,22,5.0,tamb_accent
+38.9706,2338,23,1.333,accordion_stab
+38.9706,2338,23,1.333,melody:Bb5:mandolin
+39.1176,2347,23,1.667,accordion_stab
+39.1176,2347,23,1.667,melody:Bb5:mandolin
+39.2647,2356,23,2.0,clap
+39.2647,2356,23,2.0,clock_tock
+39.2647,2356,23,2.0,kick
+39.2647,2356,23,2.0,melody:D6:mandolin
+39.2647,2356,23,2.0,tamb_accent
+39.4118,2365,23,2.333,accordion_stab
+39.4118,2365,23,2.333,melody:C#6:mandolin
+39.5588,2374,23,2.667,accordion_stab
+39.5588,2374,23,2.667,melody:D6:mandolin
+39.7059,2382,23,3.0,clock_tick
+39.7059,2382,23,3.0,kick
+39.7059,2382,23,3.0,melody:G5:mandolin
+39.7059,2382,23,3.0,tamb_accent
+39.8529,2391,23,3.333,accordion_stab
+39.8529,2391,23,3.333,melody:G5:mandolin
+40.0000,2400,23,3.667,accordion_stab
+40.0000,2400,23,3.667,melody:G5:mandolin
+40.1471,2409,23,4.0,clap
+40.1471,2409,23,4.0,clock_tock
+40.1471,2409,23,4.0,kick
+40.1471,2409,23,4.0,melody:Bb5:mandolin
+40.1471,2409,23,4.0,tamb_accent
+40.2941,2418,23,4.333,accordion_stab
+40.2941,2418,23,4.333,melody:A5:mandolin
+40.4412,2426,23,4.667,accordion_stab
+40.4412,2426,23,4.667,castanets
+40.4412,2426,23,4.667,melody:G5:mandolin
+40.5882,2435,23,5.0,bell
+40.5882,2435,23,5.0,clock_tick
+40.5882,2435,23,5.0,kick
+40.5882,2435,23,5.0,melody:F5:mandolin
+40.5882,2435,23,5.0,tamb_accent
+40.7353,2444,24,1.333,accordion_stab
+40.7353,2444,24,1.333,melody:F5:mandolin
+40.8824,2453,24,1.667,accordion_stab
+40.8824,2453,24,1.667,melody:F5:mandolin
+41.0294,2462,24,2.0,clap
+41.0294,2462,24,2.0,clock_tock
+41.0294,2462,24,2.0,kick
+41.0294,2462,24,2.0,melody:Bb5:mandolin
+41.0294,2462,24,2.0,tamb_accent
+41.1765,2471,24,2.333,accordion_stab
+41.1765,2471,24,2.333,melody:A5:mandolin
+41.3235,2479,24,2.667,accordion_stab
+41.3235,2479,24,2.667,melody:Bb5:mandolin
+41.4706,2488,24,3.0,clock_tick
+41.4706,2488,24,3.0,kick
+41.4706,2488,24,3.0,melody:D6:mandolin
+41.4706,2488,24,3.0,tamb_accent
+41.6176,2497,24,3.333,accordion_stab
+41.6176,2497,24,3.333,melody:C#6:mandolin
+41.7647,2506,24,3.667,accordion_stab
+41.7647,2506,24,3.667,melody:D6:mandolin
+41.9118,2515,24,4.0,clap
+41.9118,2515,24,4.0,clock_tock
+41.9118,2515,24,4.0,kick
+41.9118,2515,24,4.0,melody:Bb5:mandolin
+41.9118,2515,24,4.0,tamb_accent
+42.0588,2524,24,4.333,accordion_stab
+42.0588,2524,24,4.333,melody:A5:mandolin
+42.2059,2532,24,4.667,accordion_stab
+42.2059,2532,24,4.667,castanets
+42.2059,2532,24,4.667,melody:G5:mandolin
+42.3529,2541,24,5.0,clock_tick
+42.3529,2541,24,5.0,kick
+42.3529,2541,24,5.0,melody:E5:mandolin
+42.3529,2541,24,5.0,tamb_accent
+42.5000,2550,25,1.333,accordion_stab
+42.5000,2550,25,1.333,melody:F5:mandolin
+42.6471,2559,25,1.667,accordion_stab
+42.6471,2559,25,1.667,melody:E5:mandolin
+42.7941,2568,25,2.0,clap
+42.7941,2568,25,2.0,clock_tock
+42.7941,2568,25,2.0,kick
+42.7941,2568,25,2.0,melody:C#5:mandolin
+42.7941,2568,25,2.0,tamb_accent
+42.9412,2576,25,2.333,accordion_stab
+42.9412,2576,25,2.333,melody:D5:mandolin
+43.0882,2585,25,2.667,accordion_stab
+43.0882,2585,25,2.667,melody:E5:mandolin
+43.2353,2594,25,3.0,clock_tick
+43.2353,2594,25,3.0,kick
+43.2353,2594,25,3.0,melody:A5:mandolin
+43.2353,2594,25,3.0,tamb_accent
+43.3824,2603,25,3.333,accordion_stab
+43.3824,2603,25,3.333,melody:Bb5:mandolin
+43.5294,2612,25,3.667,accordion_stab
+43.5294,2612,25,3.667,melody:A5:mandolin
+43.6765,2621,25,4.0,clap
+43.6765,2621,25,4.0,clock_tock
+43.6765,2621,25,4.0,kick
+43.6765,2621,25,4.0,melody:G5:mandolin
+43.6765,2621,25,4.0,tamb_accent
+43.6765,2621,25,4.0,tom
+43.8235,2629,25,4.333,accordion_stab
+43.8235,2629,25,4.333,melody:F5:mandolin
+43.8235,2629,25,4.333,tom
+43.9706,2638,25,4.667,accordion_stab
+43.9706,2638,25,4.667,castanets
+43.9706,2638,25,4.667,melody:E5:mandolin
+43.9706,2638,25,4.667,tom
+44.1176,2647,25,5.0,clock_tick
+44.1176,2647,25,5.0,kick
+44.1176,2647,25,5.0,melody:D5:mandolin
+44.1176,2647,25,5.0,tamb_accent
+44.2647,2656,26,1.333,accordion_stab
+44.4118,2665,26,1.667,accordion_stab
+44.5588,2674,26,2.0,clap
+44.5588,2674,26,2.0,clock_tock
+44.5588,2674,26,2.0,kick
+44.5588,2674,26,2.0,melody:A4:mandolin
+44.5588,2674,26,2.0,tamb_accent
+44.7059,2682,26,2.333,accordion_stab
+44.8529,2691,26,2.667,accordion_stab
+44.8529,2691,26,2.667,melody:D5:mandolin
+45.0000,2700,26,3.0,clock_tick
+45.0000,2700,26,3.0,kick
+45.0000,2700,26,3.0,melody:F5:mandolin
+45.0000,2700,26,3.0,tamb_accent
+45.1471,2709,26,3.333,accordion_stab
+45.2941,2718,26,3.667,accordion_stab
+45.2941,2718,26,3.667,melody:E5:mandolin
+45.4412,2726,26,4.0,clap
+45.4412,2726,26,4.0,clock_tock
+45.4412,2726,26,4.0,kick
+45.4412,2726,26,4.0,melody:D5:mandolin
+45.4412,2726,26,4.0,tamb_accent
+45.5882,2735,26,4.333,accordion_stab
+45.5882,2735,26,4.333,melody:C#5:mandolin
+45.7353,2744,26,4.667,accordion_stab
+45.7353,2744,26,4.667,castanets
+45.7353,2744,26,4.667,melody:D5:mandolin
+45.8824,2753,27,1.0,clock_tick
+45.8824,2753,27,1.0,kick
+45.8824,2753,27,1.0,melody:G5:mandolin
+45.8824,2753,27,1.0,tamb_accent
+46.0294,2762,27,1.333,accordion_stab
+46.1765,2771,27,1.667,accordion_stab
+46.3235,2779,27,2.0,clap
+46.3235,2779,27,2.0,clock_tock
+46.3235,2779,27,2.0,kick
+46.3235,2779,27,2.0,melody:D5:mandolin
+46.3235,2779,27,2.0,riser
+46.3235,2779,27,2.0,tamb_accent
+46.4706,2788,27,2.333,accordion_stab
+46.6176,2797,27,2.667,accordion_stab
+46.6176,2797,27,2.667,melody:G5:mandolin
+46.7647,2806,27,3.0,clock_tick
+46.7647,2806,27,3.0,stop
+46.7647,2806,27,3.0,tamb_shake
+47.2059,2832,27,4.0,clock_tock
+47.3529,2841,27,4.333,melody:A4:mandolin
+47.5000,2850,27,4.667,melody:A4:mandolin
+47.6471,2859,28,1.0,bell
+47.6471,2859,28,1.0,boom
+47.6471,2859,28,1.0,clock_tick
+47.6471,2859,28,1.0,crash
+47.6471,2859,28,1.0,kick
+47.6471,2859,28,1.0,melody:D5:mandolin
+47.6471,2859,28,1.0,tamb_accent
+47.7941,2868,28,1.333,accordion_stab
+47.9412,2876,28,1.667,accordion_stab
+48.0882,2885,28,2.0,clap
+48.0882,2885,28,2.0,clock_tock
+48.0882,2885,28,2.0,kick
+48.0882,2885,28,2.0,melody:A4:mandolin
+48.0882,2885,28,2.0,tamb_accent
+48.2353,2894,28,2.333,accordion_stab
+48.3824,2903,28,2.667,accordion_stab
+48.3824,2903,28,2.667,melody:D5:mandolin
+48.5294,2912,28,3.0,clock_tick
+48.5294,2912,28,3.0,kick
+48.5294,2912,28,3.0,melody:F5:mandolin
+48.5294,2912,28,3.0,tamb_accent
+48.6765,2921,28,3.333,accordion_stab
+48.8235,2929,28,3.667,accordion_stab
+48.8235,2929,28,3.667,melody:E5:mandolin
+48.9706,2938,28,4.0,clap
+48.9706,2938,28,4.0,clock_tock
+48.9706,2938,28,4.0,kick
+48.9706,2938,28,4.0,melody:D5:mandolin
+48.9706,2938,28,4.0,tamb_accent
+49.1176,2947,28,4.333,accordion_stab
+49.1176,2947,28,4.333,melody:C#5:mandolin
+49.2647,2956,28,4.667,accordion_stab
+49.2647,2956,28,4.667,melody:D5:mandolin
+49.4118,2965,29,1.0,clock_tick
+49.4118,2965,29,1.0,kick
+49.4118,2965,29,1.0,melody:G5:mandolin
+49.4118,2965,29,1.0,tamb_accent
+49.5588,2974,29,1.333,accordion_stab
+49.7059,2982,29,1.667,accordion_stab
+49.8529,2991,29,2.0,clap
+49.8529,2991,29,2.0,clock_tock
+49.8529,2991,29,2.0,kick
+49.8529,2991,29,2.0,melody:D5:mandolin
+49.8529,2991,29,2.0,tamb_accent
+50.0000,3000,29,2.333,accordion_stab
+50.1471,3009,29,2.667,accordion_stab
+50.1471,3009,29,2.667,melody:G5:mandolin
+50.2941,3018,29,3.0,clock_tick
+50.2941,3018,29,3.0,kick
+50.2941,3018,29,3.0,melody:Bb5:mandolin
+50.2941,3018,29,3.0,tamb_accent
+50.4412,3026,29,3.333,accordion_stab
+50.5882,3035,29,3.667,accordion_stab
+50.5882,3035,29,3.667,melody:A5:mandolin
+50.7353,3044,29,4.0,clap
+50.7353,3044,29,4.0,clock_tock
+50.7353,3044,29,4.0,kick
+50.7353,3044,29,4.0,melody:G5:mandolin
+50.7353,3044,29,4.0,tamb_accent
+50.8824,3053,29,4.333,accordion_stab
+50.8824,3053,29,4.333,melody:F5:mandolin
+51.0294,3062,29,4.667,accordion_stab
+51.0294,3062,29,4.667,castanets
+51.0294,3062,29,4.667,melody:E5:mandolin
+51.1765,3071,30,1.0,clock_tick
+51.1765,3071,30,1.0,kick
+51.1765,3071,30,1.0,melody:F5:mandolin
+51.1765,3071,30,1.0,tamb_accent
+51.3235,3079,30,1.333,accordion_stab
+51.4706,3088,30,1.667,accordion_stab
+51.4706,3088,30,1.667,melody:E5:mandolin
+51.6176,3097,30,2.0,clap
+51.6176,3097,30,2.0,clock_tock
+51.6176,3097,30,2.0,kick
+51.6176,3097,30,2.0,melody:D5:mandolin
+51.6176,3097,30,2.0,tamb_accent
+51.7647,3106,30,2.333,accordion_stab
+51.9118,3115,30,2.667,accordion_stab
+51.9118,3115,30,2.667,melody:C#5:mandolin
+52.0588,3124,30,3.0,clock_tick
+52.0588,3124,30,3.0,kick
+52.0588,3124,30,3.0,melody:Bb4:mandolin
+52.0588,3124,30,3.0,tamb_accent
+52.2059,3132,30,3.333,accordion_stab
+52.3529,3141,30,3.667,accordion_stab
+52.3529,3141,30,3.667,melody:C#5:mandolin
+52.5000,3150,30,4.0,clap
+52.5000,3150,30,4.0,clock_tock
+52.5000,3150,30,4.0,kick
+52.5000,3150,30,4.0,melody:E5:mandolin
+52.5000,3150,30,4.0,tamb_accent
+52.6471,3159,30,4.333,accordion_stab
+52.7941,3168,30,4.667,accordion_stab
+52.9412,3176,31,1.0,clock_tick
+52.9412,3176,31,1.0,kick
+52.9412,3176,31,1.0,melody:A5:mandolin
+52.9412,3176,31,1.0,tamb_accent
+53.0882,3185,31,1.333,accordion_stab
+53.0882,3185,31,1.333,melody:G5:mandolin
+53.2353,3194,31,1.667,accordion_stab
+53.2353,3194,31,1.667,melody:F5:mandolin
+53.3824,3203,31,2.0,clap
+53.3824,3203,31,2.0,clock_tock
+53.3824,3203,31,2.0,kick
+53.3824,3203,31,2.0,melody:E5:mandolin
+53.3824,3203,31,2.0,tamb_accent
+53.5294,3212,31,2.333,accordion_stab
+53.5294,3212,31,2.333,melody:D5:mandolin
+53.6765,3221,31,2.667,accordion_stab
+53.6765,3221,31,2.667,melody:C#5:mandolin
+53.8235,3229,31,3.0,clock_tick
+53.8235,3229,31,3.0,kick
+53.8235,3229,31,3.0,melody:D5:mandolin
+53.8235,3229,31,3.0,tamb_accent
+53.9706,3238,31,3.333,accordion_stab
+54.1176,3247,31,3.667,accordion_stab
+54.2647,3256,31,4.0,clap
+54.2647,3256,31,4.0,clock_tock
+54.2647,3256,31,4.0,kick
+54.2647,3256,31,4.0,tamb_accent
+54.4118,3265,31,4.333,accordion_stab
+54.4118,3265,31,4.333,melody:A4:mandolin
+54.5588,3274,31,4.667,accordion_stab
+54.5588,3274,31,4.667,castanets
+54.5588,3274,31,4.667,melody:A4:mandolin
+54.7059,3282,32,1.0,bell
+54.7059,3282,32,1.0,clock_tick
+54.7059,3282,32,1.0,kick
+54.7059,3282,32,1.0,melody:D5:mandolin
+54.7059,3282,32,1.0,tamb_accent
+54.8529,3291,32,1.333,accordion_stab
+55.0000,3300,32,1.667,accordion_stab
+55.1471,3309,32,2.0,clap
+55.1471,3309,32,2.0,clock_tock
+55.1471,3309,32,2.0,kick
+55.1471,3309,32,2.0,melody:A4:mandolin
+55.1471,3309,32,2.0,tamb_accent
+55.2941,3318,32,2.333,accordion_stab
+55.4412,3326,32,2.667,accordion_stab
+55.4412,3326,32,2.667,melody:D5:mandolin
+55.5882,3335,32,3.0,clock_tick
+55.5882,3335,32,3.0,kick
+55.5882,3335,32,3.0,melody:F5:mandolin
+55.5882,3335,32,3.0,tamb_accent
+55.7353,3344,32,3.333,accordion_stab
+55.8824,3353,32,3.667,accordion_stab
+55.8824,3353,32,3.667,melody:E5:mandolin
+56.0294,3362,32,4.0,clap
+56.0294,3362,32,4.0,clock_tock
+56.0294,3362,32,4.0,kick
+56.0294,3362,32,4.0,melody:D5:mandolin
+56.0294,3362,32,4.0,tamb_accent
+56.1765,3371,32,4.333,accordion_stab
+56.1765,3371,32,4.333,melody:C#5:mandolin
+56.3235,3379,32,4.667,accordion_stab
+56.3235,3379,32,4.667,melody:D5:mandolin
+56.4706,3388,33,1.0,clock_tick
+56.4706,3388,33,1.0,kick
+56.4706,3388,33,1.0,melody:G5:mandolin
+56.4706,3388,33,1.0,tamb_accent
+56.6176,3397,33,1.333,accordion_stab
+56.7647,3406,33,1.667,accordion_stab
+56.9118,3415,33,2.0,clap
+56.9118,3415,33,2.0,clock_tock
+56.9118,3415,33,2.0,kick
+56.9118,3415,33,2.0,melody:D5:mandolin
+56.9118,3415,33,2.0,tamb_accent
+57.0588,3424,33,2.333,accordion_stab
+57.2059,3432,33,2.667,accordion_stab
+57.2059,3432,33,2.667,melody:G5:mandolin
+57.3529,3441,33,3.0,clock_tick
+57.3529,3441,33,3.0,kick
+57.3529,3441,33,3.0,melody:Bb5:mandolin
+57.3529,3441,33,3.0,tamb_accent
+57.5000,3450,33,3.333,accordion_stab
+57.6471,3459,33,3.667,accordion_stab
+57.6471,3459,33,3.667,melody:A5:mandolin
+57.7941,3468,33,4.0,clap
+57.7941,3468,33,4.0,clock_tock
+57.7941,3468,33,4.0,kick
+57.7941,3468,33,4.0,melody:C#6:mandolin
+57.7941,3468,33,4.0,tamb_accent
+57.9412,3476,33,4.333,accordion_stab
+57.9412,3476,33,4.333,melody:E6:mandolin
+58.0882,3485,33,4.667,accordion_stab
+58.0882,3485,33,4.667,castanets
+58.2353,3494,34,1.0,clock_tick
+58.2353,3494,34,1.0,kick
+58.2353,3494,34,1.0,melody:F5:mandolin
+58.2353,3494,34,1.0,tamb_accent
+58.3824,3503,34,1.333,accordion_stab
+58.5294,3512,34,1.667,accordion_stab
+58.5294,3512,34,1.667,melody:E5:mandolin
+58.6765,3521,34,2.0,clap
+58.6765,3521,34,2.0,clock_tock
+58.6765,3521,34,2.0,kick
+58.6765,3521,34,2.0,melody:D5:mandolin
+58.6765,3521,34,2.0,tamb_accent
+58.8235,3529,34,2.333,accordion_stab
+58.9706,3538,34,2.667,accordion_stab
+58.9706,3538,34,2.667,melody:C#5:mandolin
+59.1176,3547,34,3.0,clock_tick
+59.1176,3547,34,3.0,kick
+59.1176,3547,34,3.0,melody:Bb4:mandolin
+59.1176,3547,34,3.0,tamb_accent
+59.2647,3556,34,3.333,accordion_stab
+59.4118,3565,34,3.667,accordion_stab
+59.4118,3565,34,3.667,melody:C#5:mandolin
+59.5588,3574,34,4.0,clap
+59.5588,3574,34,4.0,clock_tock
+59.5588,3574,34,4.0,kick
+59.5588,3574,34,4.0,melody:E5:mandolin
+59.5588,3574,34,4.0,tamb_accent
+59.5588,3574,34,4.0,tom
+59.7059,3582,34,4.333,accordion_stab
+59.7059,3582,34,4.333,tom
+59.8529,3591,34,4.667,accordion_stab
+59.8529,3591,34,4.667,tom
+60.0000,3600,35,1.0,clock_tick
+60.0000,3600,35,1.0,kick
+60.0000,3600,35,1.0,melody:Bb5:mandolin
+60.0000,3600,35,1.0,tamb_accent
+60.1471,3609,35,1.333,accordion_stab
+60.2941,3618,35,1.667,accordion_stab
+60.2941,3618,35,1.667,melody:A5:mandolin
+60.4412,3626,35,2.0,clap
+60.4412,3626,35,2.0,clock_tock
+60.4412,3626,35,2.0,kick
+60.4412,3626,35,2.0,melody:G5:mandolin
+60.4412,3626,35,2.0,tamb_accent
+60.5882,3635,35,2.333,accordion_stab
+60.7353,3644,35,2.667,accordion_stab
+60.7353,3644,35,2.667,melody:F5:mandolin
+60.8824,3653,35,3.0,clock_tick
+60.8824,3653,35,3.0,kick
+60.8824,3653,35,3.0,melody:E5:mandolin
+60.8824,3653,35,3.0,tamb_accent
+60.8824,3653,35,3.0,tamb_roll
+60.8824,3653,35,3.0,tom
+61.0294,3662,35,3.333,accordion_stab
+61.0294,3662,35,3.333,tom
+61.1765,3671,35,3.667,accordion_stab
+61.1765,3671,35,3.667,melody:F5:mandolin
+61.1765,3671,35,3.667,tom
+61.3235,3679,35,4.0,clap
+61.3235,3679,35,4.0,clock_tock
+61.3235,3679,35,4.0,kick
+61.3235,3679,35,4.0,melody:C#5:mandolin
+61.3235,3679,35,4.0,tamb_accent
+61.3235,3679,35,4.0,tom
+61.4706,3688,35,4.333,accordion_stab
+61.4706,3688,35,4.333,tom
+61.6176,3697,35,4.667,accordion_stab
+61.6176,3697,35,4.667,tom
+61.7647,3706,35,5.0,bell
+61.7647,3706,35,5.0,boom
+61.7647,3706,35,5.0,castanets
+61.7647,3706,35,5.0,crash
+61.7647,3706,35,5.0,kick
+61.7647,3706,35,5.0,melody:D5:mandolin (final)
+63.5294,3812,36,5.0,clock_tick
+63.5294,3812,36,5.0,final_tick

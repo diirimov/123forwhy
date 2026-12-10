@@ -1,0 +1,50 @@
+0.0000	3.5294	SECTION intro_hook
+3.5294	10.5882	SECTION drop
+10.5882	12.3529	SECTION turn
+12.3529	22.9412	SECTION call_response
+22.9412	24.7059	SECTION fill
+24.7059	35.2941	SECTION hypnotic
+35.2941	37.0588	SECTION build
+37.0588	47.6471	SECTION peak
+47.6471	60.0000	SECTION final_hook
+60.0000	63.5294	SECTION resolution
+0.0000	0.0000	HOOK at 0.000 s: mandolin tremolo D5 'DAAA' + first clock tick + distant bell D
+1.7647	1.7647	the hook climbs a fourth (G minor), accordion 'pa-pa' answers
+3.0882	3.0882	pickup: tamburello roll + violins swell on A7 into the drop
+3.5294	3.5294	DROP: kick + gallop bass + tamburello + full hook (mandolin)
+5.2941	5.2941	hook bar 2; castanet 'ria' on beat 4
+7.0588	7.0588	the augmented second Bb -> C#: violins join the hook
+8.8235	8.8235	the frenzy run (A5 down to C#5) and the 'tick-tick' pickup A4 A4
+10.5882	10.5882	STOP-TIME: tutti hits on the hook rhythm (steps 0, 3, 5), then only the clock
+11.9118	11.9118	pickup C#5 D5 E5 out of the freeze
+12.3529	12.3529	CALL: accordion (musette) plays the hook; mandolin tarantella triplets underneath
+14.1176	14.1176	RESPONSE: violins answer with the hook's second bar
+15.8824	15.8824	accordion: the augmented second (Bb -> C#)
+17.6471	17.6471	violins: the frenzy run; distant bell
+19.4118	19.4118	accordion turns the hook toward G minor; the clock doubles to straight 8ths
+21.1765	21.1765	violins fly up to E6 over A7(b9)
+22.9412	22.9412	FILL: mandolin arpeggio run up and down A7, toms, clock in triplets
+24.7059	24.7059	HYPNOTIC: mandolin orbit (4-note cell against the triplet beat), slipping hook head on accordion
+26.4706	26.4706	PHRYGIAN SLIP: the hook head jumps up a semitone to E-flat (Neapolitan chord)
+28.2353	28.2353	back to D minor; the clock drifts into straight 8ths (2 against the band's 3)
+30.0000	30.0000	the head on a tritone (E / Bb) over C#dim7; castanets
+31.7647	31.7647	a second, faster clock joins in 16ths: time is racing
+33.5294	33.5294	A7(b9): the accordion falls (Bb A G F E C#)
+35.2941	35.2941	BUILD: mandolin + violins tremolo crescendo, accordion swell, tamburello roll, riser
+36.6176	36.6176	FREEZE: three clock ticks alone (tick-tock-tick)
+37.0588	37.0588	PEAK DROP: drive bass on every triplet, 'frenzy' theme (repeated-note tarantella), violin lament
+38.8235	38.8235	castanet rolls; the frenzy moves to G minor
+40.5882	40.5882	a second mandolin joins in thirds (the Neapolitan duet)
+42.3529	42.3529	A7: the violins climb to E6; tom fill
+44.1176	44.1176	THE BASS PLAYS THE HOOK in unison with mandolin and accordion
+46.7647	46.7647	FREEZE: half a bar of clock alone, then 'tick-tick' A4 A4 into the final hook
+47.6471	47.6471	RETURN OF THE HOOK: full band, violins an octave up, bell
+49.4118	49.4118	hook bar 2; castanet roll
+51.1765	51.1765	the augmented second with mandolins in thirds
+52.9412	52.9412	the frenzy run with the whole band
+54.7059	54.7059	hook again: distant bell, a second tamburello layer
+56.4706	56.4706	CLIMAX: the hook climbs to E6
+58.2353	58.2353	the augmented second at full force; toms
+60.0000	60.0000	CADENCE: Bb A G F | E F C# (tremolo, hanging on the leading tone), tutti hits on every beat
+61.7647	61.7647	FINAL HIT: D minor, low bell, boom; everything rings out
+63.5294	63.5294	ONE ISOLATED CLOCK TICK (loop point)
