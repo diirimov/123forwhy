@@ -1,0 +1,12 @@
+{
+ "music": "../music/CHRISTMAS_WITHOUT_WAR_FINAL.wav",
+ "voice": "audio/narration.wav",
+ "voice_start": 0.12,
+ "voice_end": 3.2,
+ "duck_db": 7.0,
+ "music_identical_from_s": 3.65,
+ "identical": true,
+ "gain_db": 0.0,
+ "mix_lufs": -14.03,
+ "true_peak_dbtp": -1.2
+}
