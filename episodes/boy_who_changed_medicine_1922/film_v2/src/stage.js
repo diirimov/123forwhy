@@ -55,7 +55,7 @@ function drawCaption(ctx, t, c) {
     ctx.translate(W / 2, y0 + lh * (c.lines.length - 1) / 2); ctx.scale(sc, sc); ctx.translate(-W / 2, -(y0 + lh * (c.lines.length - 1) / 2));
     const bh = lh * c.lines.length + 80, by = y0 - lh / 2 - 40, g = ctx.createLinearGradient(0, by, 0, by + bh);
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.25, `rgba(0,0,0,${0.55 * a})`); g.addColorStop(0.75, `rgba(0,0,0,${0.55 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, by, W, bh);
+    if (!c.noBand) { ctx.fillStyle = g; ctx.fillRect(0, by, W, bh); }
     c.lines.forEach((ln, li) => {
         const words = ln.split(' '), sp = ctx.measureText(' ').width, ws = words.map(w => ctx.measureText(w).width), tot = ws.reduce((x, y) => x + y, 0) + sp * (words.length - 1);
         let x = W / 2 - tot / 2; const y = y0 + li * lh;
