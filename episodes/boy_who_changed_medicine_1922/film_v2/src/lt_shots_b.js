@@ -52,27 +52,34 @@ shot(28.6567, 30.4478, (ctx, lt, t) => {
 }, { post: { grade: 'rgba(50,40,90,0.22)' }, name: 'wasting' });
 
 // ============================================================================ THE STARVATION WARD (30.448 – 41.194)
-// 19 · the ward, over the nurse's shoulder (the drop): she takes his pulse, her watch upside down on her apron; the
-//      second hand ticks on the kicks; he watches her face for good news; she does not smile (30.448 – 32.239)
+// 19 · the ward (the drop): the nurse at his bedside takes his pulse. She holds his thin wrist with two fingers and
+//      reads her fob watch; the second hand ticks on every kick. He watches her face for good news; she does not
+//      smile, and on the last kick she glances at him and writes nothing (30.448 – 32.239)
 shot(30.4478, 32.2388, (ctx, lt, t) => {
-    const cam = { x: 80 - 40 * lt, y: -120, z: 1.22 + 0.04 * lt, r: 0 }, m = LT_MOOD.winter, look = smooth(span(t, 31.2, 31.5));
+    const cam = { x: 60 - 40 * lt, y: -120, z: 1.18 + 0.04 * lt, r: 0 }, m = LT_MOOD.winter, glance = smooth(span(t, 31.75, 32.0));
     bgSoft(ctx, 'wardP', 4, c => ltWard(c, t, cam, { mood: 'winter', otherBeds: true, hh: 3, mm: 40 }));
-    ctx.save(); push(ctx, 1 + 0.03 * lt, 600, 900);
-    ltPillows(ctx, 680, 960, 1.1, m);
-    ttFace(ctx, 680, 860, 1.02, LEO, leoEx(LT_EX.weary, t, { over: { roll: 0.05, yaw: -0.3, lookX: -0.5, lookY: -0.15 + 0.2 * look, open: 0.62, browUp: 0.4 - 0.15 * look, browIn: 0.45, blink: blinkK(t, 11, 2.4) } }), LT_WINTER, t, { wear: 'pj' });
-    ltBedFront(ctx, t, 680, 1320, 1.15, m, { footRail: false });
-    // his thin wrist on the blanket; her fingers on the pulse
-    ltArmHand(ctx, 440, 1235, 0.78, -Math.PI / 2 + 0.3, -1, leoSkin(t), LT_WINTER, { curl: 0.3, spread: 0.04, armLen: 480, thin: 0.85, back: false, stripes: true }, SL_PJ, null);
-    ttHand(ctx, 410, 1200, 0.72, 1.9, 1, NURSE.skin, LT_WINTER, { arm: false, curl: 0.45, spread: 0, back: true });
-    // her fob watch, held open in her other hand beside his wrist: the second hand ticks on each kick
+    ctx.save(); push(ctx, 1 + 0.03 * lt, 540, 900);
+    // the nurse stands on the far side of his bed, leaning over it; the blanket hides her below the waist
+    const nX = 280, nY = 600, nS = 0.8;
+    ttFace(ctx, nX, nY, nS, NURSE, X_(LT_EX.calm, { yaw: 0.36, lookX: lerp(0.2, 0.6, glance), lookY: lerp(0.8, 0.15, glance), browIn: 0.35, press: 0.35, blink: blinkK(t, 6), life: 0.5 }), LT_WINTER, t, {});
+    // him, propped on the pillows on the right, turned toward her
+    ltPillows(ctx, 780, 880, 1.0, m);
+    ttFace(ctx, 780, 790, 0.88, LEO, leoEx(LT_EX.weary, t, { over: { roll: 0.05, yaw: -0.32, lookX: -0.55, lookY: 0.1, open: 0.62, browUp: 0.45, browIn: 0.45, blink: blinkK(t, 11, 2.4) } }), LT_WINTER, t, { wear: 'pj' });
+    ltBedFront(ctx, t, 560, 1190, 1.0, m, { footRail: false, w: 1300 });
+    // his thin arm on top of the blanket toward her, palm up
+    ltArmHand(ctx, 600, 1150, 0.7, -Math.PI / 2 + 0.1, -1, leoSkin(t), LT_WINTER, { curl: 0.35, spread: 0.04, armLen: 480, thin: 0.9, back: false }, '#c8ccd6', '#eef0f4');
+    // her right hand: two fingers on his wrist
+    ltArm(ctx, ltShoulder(nX, nY, nS, NURSE, 1), 640, 1120, 0.64, 1, NURSE.skin, LT_WINTER, { curl: 0.4, spread: 0, back: true, thin: 0.8 }, SL_NURSE, '#f6f6f2', 1);
+    // her left hand holds the open fob watch low over the blanket, where she can read it
+    const wx = 330, wy = 1080;
+    ltArm(ctx, ltShoulder(nX, nY, nS, NURSE, -1), wx - 30, wy + 60, 0.64, -1, NURSE.skin, LT_WINTER, { curl: 0.6, spread: 0, back: false, thin: 0.8 }, SL_NURSE, '#f6f6f2', 1);
     const ticks = K_KICK.filter(k => k >= 30.44 && k <= t + 1e-6).length, wa = (ticks * 6 + 14) / 60 * TAU;
-    ctx.save(); ctx.translate(590, 1140); ctx.rotate(-0.2); ctx.fillStyle = rg(ctx, -10, -10, 4, 60, [[0, '#fff6d8'], [0.6, '#c8a050'], [1, '#6a4a1a']]); ellipse(ctx, 0, 0, 50, 50); ctx.fill(); ctx.fillStyle = '#f6f2e8'; ellipse(ctx, 0, 0, 41, 41); ctx.fill();
-    ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 2; for (let k = 0; k < 12; k++) { const a0 = k / 12 * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(a0) * 34, Math.sin(a0) * 34); ctx.lineTo(Math.cos(a0) * 39, Math.sin(a0) * 39); ctx.stroke(); }
-    ctx.strokeStyle = '#a02a2a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(wa) * 34, -Math.cos(wa) * 34); ctx.stroke(); ctx.fillStyle = '#c8a050'; ellipse(ctx, 0, -56, 9, 9); ctx.fill(); ctx.restore();
-    ttHand(ctx, 630, 1200, 0.7, -0.5, -1, NURSE.skin, LT_WINTER, { arm: false, curl: 0.55, spread: 0, back: false });
+    ctx.save(); ctx.translate(wx, wy); ctx.rotate(0.15); ctx.fillStyle = rg(ctx, -10, -10, 4, 70, [[0, '#fff6d8'], [0.6, '#c8a050'], [1, '#6a4a1a']]); ellipse(ctx, 0, 0, 62, 62); ctx.fill(); ctx.fillStyle = '#f6f2e8'; ellipse(ctx, 0, 0, 52, 52); ctx.fill();
+    ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 2.5; for (let k = 0; k < 12; k++) { const a0 = k / 12 * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(a0) * 43, Math.sin(a0) * 43); ctx.lineTo(Math.cos(a0) * 50, Math.sin(a0) * 50); ctx.stroke(); }
+    ctx.strokeStyle = '#a02a2a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(wa) * 44, -Math.cos(wa) * 44); ctx.stroke(); ctx.fillStyle = '#2a2420'; ellipse(ctx, 0, 0, 5, 5); ctx.fill();
+    ctx.fillStyle = '#c8a050'; ellipse(ctx, 0, -70, 11, 11); ctx.fill(); ctx.restore();
+    glow(ctx, wx, wy, 120, '#fff0c8', 0.12 * pls(K_KICK, t, 0.1));
     ctx.restore();
-    // the nurse from behind, nearest the lens (soft): cap, bun, pale-blue shoulders
-    soft(ctx, 'nurseBack', 3, c => ltBackOfHead(c, -10, 700, 0.82, NURSE, LT_WINTER, t, { bun: true, cap: true, top: '#9fb6cc', collar: '#f6f6f2' }));
 }, { post: { grade: 'rgba(60,80,140,0.26)' }, name: 'the ward: the pulse' });
 // 20 · the starvation diet: the tray arrives; three mouthfuls on a big plate (32.239 – 34.030); items appear on the accents
 shot(32.2388, 34.0299, (ctx, lt, t) => {
@@ -139,12 +146,23 @@ shot(37.6119, 39.403, (ctx, lt, t) => {
     // the blanket across the lower frame
     ctx.fillStyle = lg(ctx, 0, 980, 0, H, [[0, '#5a5e6a'], [1, '#2a2c34']]); ctx.beginPath(); ctx.moveTo(-100, 1060); ctx.quadraticCurveTo(540, 960, 1180, 1000); ctx.lineTo(1180, H + 100); ctx.lineTo(-100, H + 100); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#7a2626'; ctx.beginPath(); ctx.moveTo(-100, 1260); ctx.quadraticCurveTo(540, 1180, 1180, 1220); ctx.lineTo(1180, 1270); ctx.quadraticCurveTo(540, 1230, -100, 1310); ctx.closePath(); ctx.fill();
-    // her head lying on the blanket (turned on its side, eyes closed, a tear dried on her cheek); her shoulder
-    ctx.fillStyle = lg(ctx, 0, 1000, 0, 1400, [[0, '#4e5c6a'], [1, '#2a323c']]); ctx.beginPath(); ctx.moveTo(-100, 1000); ctx.quadraticCurveTo(160, 960, 300, 1100); ctx.lineTo(260, 1400); ctx.lineTo(-100, 1400); ctx.closePath(); ctx.fill();
-    ttFace(ctx, 300, 1010, 0.78, MOM, X_(LT_EX.calm, { roll: -1.25, yaw: 0.1, blink: 1, smile: 0.05, tear: 0.35, life: 0.25, breath: 0 }), LT_NIGHT, t, { bust: false });
-    // his hand on the blanket; hers over it; his thumb moves on the heartbeat
-    ltArmHand(ctx, 590, 1110, 0.8, -Math.PI / 2 - 0.5, -1, leoSkin(t), LT_NIGHT, { curl: 0.3 + 0.12 * hb, spread: 0.03, armLen: 460, thin: 0.88, back: true, stripes: true }, SL_PJ, null);
-    ttHand(ctx, 520, 1120, 0.78, 1.45, 1, MOM.skin, LT_NIGHT, { arm: false, curl: 0.35, spread: 0, back: true });
+    // she sits on a chair at his bedside and has fallen asleep forward: her arms folded on the edge of the bed, her
+    // cheek on her forearm, her other hand still holding his. Chair back, her shoulders and back, the arms, then the head
+    ctx.fillStyle = lg(ctx, 0, 1150, 0, 1700, [[0, '#6a4a30'], [1, '#3a2618']]); ctx.beginPath(); ctx.roundRect(-40, 1180, 70, 600, 14); ctx.fill(); ctx.beginPath(); ctx.roundRect(-60, 1170, 360, 56, 18); ctx.fill();
+    const br = 1 + 0.012 * Math.sin(t * 2.2);
+    ctx.save(); ctx.translate(140, 1180); ctx.scale(1, br);
+    ctx.fillStyle = lg(ctx, -200, -200, 260, 200, [[0, '#3c4a58'], [0.5, '#5e6e7e'], [1, '#2c3642']]);
+    ctx.beginPath(); ctx.moveTo(-260, 520); ctx.quadraticCurveTo(-250, 40, -40, -110); ctx.quadraticCurveTo(120, -190, 250, -110); ctx.quadraticCurveTo(330, -40, 300, 120); ctx.lineTo(240, 520); ctx.closePath(); ctx.fill(); ctx.strokeStyle = TT_INK; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.strokeStyle = 'rgba(20,24,32,0.4)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(30, -150); ctx.quadraticCurveTo(10, 150, 40, 500); ctx.stroke();
+    ctx.restore();
+    // the folded forearm on the blanket, under her cheek (sleeve and a cuff)
+    ctx.fillStyle = lg(ctx, 0, 1040, 0, 1140, [[0, '#7a8a9a'], [0.5, '#5e6e7e'], [1, '#3a4652']]); ctx.beginPath(); ctx.moveTo(60, 1150); ctx.quadraticCurveTo(60, 1050, 160, 1048); ctx.lineTo(420, 1060); ctx.quadraticCurveTo(450, 1100, 420, 1140); ctx.lineTo(140, 1150); ctx.closePath(); ctx.fill(); ctx.strokeStyle = TT_INK; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = '#ebe2d2'; ctx.beginPath(); ctx.roundRect(400, 1056, 30, 86, 8); ctx.fill();
+    // her head resting on the forearm, turned toward him, eyes closed, a dried tear
+    ttFace(ctx, 250, 960, 0.7, MOM, X_(LT_EX.calm, { roll: -0.95, yaw: 0.25, blink: 1, smile: 0.06, tear: 0.35, life: 0.2 }), LT_NIGHT, t, { bust: false });
+    // his hand on the blanket; her other hand over it; his fingers move on the heartbeat
+    ltArmHand(ctx, 590, 1110, 0.8, -Math.PI / 2 - 0.5, -1, leoSkin(t), LT_NIGHT, { curl: 0.3 + 0.12 * hb, spread: 0.03, armLen: 460, thin: 0.88, back: true }, '#b8bccc', '#e6e8ee');
+    ttHand(ctx, 500, 1104, 0.68, 1.5, 1, MOM.skin, LT_NIGHT, { arm: false, curl: 0.4, spread: 0, back: true });
     ctx.restore();
     // the night lamp on the cabinet (left, out of frame): a warm pool on them both
     wash(ctx, 120, 760, 900, '#ffb870', 0.24);

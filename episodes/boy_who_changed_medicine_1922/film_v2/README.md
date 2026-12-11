@@ -20,13 +20,24 @@ visual identity, the internal-body sequences and the narrative structure are all
 | Subtitles readable | One steady band behind captions that holds through gaps under 0.6 s and is drawn above every whip and flash. No caption changes on a cut frame. Timing report: `SUBTITLE_TIMING_REPORT.md`; only the two word-timed hook subtitles (unchanged, approved) are flagged. | `src/lt_main.js`, `src/stage.js` (`noBand`) |
 | Narration audible | Music ducked **8.5 dB** under the line (V1: 5 dB), 0.12 s attack, 0.35 s release. Speech RMS −12.5 dBFS vs about −24.7 dB of ducked music. From 8.12 s on, the audio is sample-identical to the approved WAV (`FILM_MIX_report.json`). | `tools/mix_film.py` |
 
+## V2.1 fixes (user screenshots)
+
+- **0:31 the ward**: the nurse now faces the camera from behind the bed, two fingers on his wrist, reading her fob
+  watch (its second hand ticks on the kicks); she glances at him on the last beat.
+- **0:38 the vigil**: the mother sits on a chair at the bedside, asleep with her head on her folded arms on the bed,
+  still holding his hand (she no longer appears to float).
+- **0:55 / 1:00 the first steps**: instead of floor-level feet, the whole boy sits on the edge of his bed, hands at
+  his sides, and lowers his bare feet to the floor (near foot 55.97, far foot 56.30); his mother watches from behind
+  the bed. The same image returns in the stop-time montage.
+- The first V2 render is kept in `../backup_v2_0/`.
+
 ## Sync highlights (time → music → picture)
 
 | t (s) | Music | Picture |
 |---|---|---|
 | 3.582 | first crash | title letters cascade in, flare streak, camera punch |
 | 5.05 | bar | letters dissolve into gold dust as the needle descends |
-| 30.448 | drop crash | the ward; the fob watch ticks on every kick |
+| 30.448 | drop crash | the nurse takes his pulse; the fob watch ticks on every kick |
 | 34.48 | kick | the spoon reaches his lips |
 | 37.6–39.4 | heartbeat | his fingers move in his sleeping mother's hand |
 | 41.194 | insulin section, glock | whip up into Banting & Best |
@@ -37,8 +48,8 @@ visual identity, the internal-body sequences and the narrative structure are all
 | 47.910 | stop | January 23: the purified injection |
 | 48.358 | hope crash | whip down into the body; insulin opens the cells |
 | 55.07 | clap | his hand grips the bed rail |
-| 55.522 | crash | whip: bare feet on the floor |
-| 55.97 / 56.30 | kicks | first footfalls |
+| 55.522 | crash | whip: he sits on the bed edge |
+| 55.97 / 56.30 | kicks | his feet touch the floor, near then far |
 | 57.62 | beat | his mother's hands rise to her mouth |
 | 58.66 | clap | the embrace squeezes |
 | 59.105 | unison stop-time | memory montage |
