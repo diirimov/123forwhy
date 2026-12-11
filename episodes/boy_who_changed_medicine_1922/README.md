@@ -7,7 +7,7 @@ Status: **soundtrack approved (locked) · animation V1 delivered for review** ·
 | File | Spec |
 |---|---|
 | `music/THE_BOY_WHO_CHANGED_MEDICINE_FINAL.wav` | 48 kHz / 24-bit, −13.0 LUFS, −1.2 dBTP, 134 BPM, 62.687 s (35 bars), seamless loop; stems, beat map, cue sheet, MIDI: see `music/README.md` |
-| `THE_BOY_WHO_CHANGED_MEDICINE_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3761 frames (62.687 s), see QC below |
+| `THE_BOY_WHO_CHANGED_MEDICINE_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3761 frames (62.686 s), 68.0 MB, −13.1 LUFS / −1.1 dBFS peak after AAC, no black frames |
 | `film/FILM_MIX.wav` (not committed, rebuildable) | approved WAV + narration (bm_george, 0.10–7.77 s), music ducked 5 dB only under the line; bit-identical to the approved WAV from 8.12 s; −13.1 LUFS, −1.2 dBTP |
 
 ## What changed and why (per version)
