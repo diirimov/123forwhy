@@ -156,3 +156,72 @@ function ltBackOfHead(ctx, x, y, s, P, Lt, t, o = {}) {
     ctx.restore();
     ctx.restore();
 }
+// ---------------------------------------------------------------- V2.1: Leonard, full figure, 3/4 side view (facing right)
+// Proportions: 6.5 heads (H = 447·s, the face rig's crown-to-chin). Thin teenage limbs, striped pyjamas, bare feet.
+// o: { hip:[x,y] (hip joint), ankle:[x,y] (near ankle; far ankle = o.ankle2), lean (torso angle, + = forward),
+//      hands:[[x,y],[x,y]] (far, near targets), s, ex, t, Lt, S (skin) }
+function leoFigure(ctx, o) {
+    const s = o.s, Hh = 447 * s, Lt = o.Lt, S = o.S, t = o.t;
+    const L1 = 1.6 * Hh, L2 = 1.45 * Hh, UA = 1.25 * Hh, FA = 1.1 * Hh;
+    const PJ = '#d6d9e2', PJs = 'rgba(96,112,150,0.55)', INK = TT_INK;
+    const lean = o.lean || 0, [hx, hy] = o.hip;
+    const rot = (p, a, c) => { const dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(a) - dy * Math.sin(a), c[1] + dx * Math.sin(a) + dy * Math.cos(a)]; };
+    // torso frame: from the hip joint up 1.95 H to the shoulder line, rotated forward by lean
+    const up = (dx, dy) => rot([hx + dx, hy - dy], lean, [hx, hy]);
+    const shN = up(0.34 * Hh, 1.9 * Hh), shF = up(-0.3 * Hh, 1.86 * Hh), neck = up(0.06 * Hh, 2.08 * Hh);
+    const tube = (a, b, w0, w1, fill) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d, an = Math.atan2(ny, nx);
+        ctx.beginPath(); ctx.moveTo(a[0] + nx * w0, a[1] + ny * w0); ctx.lineTo(b[0] + nx * w1, b[1] + ny * w1); ctx.arc(b[0], b[1], w1, an, an + Math.PI, false); ctx.lineTo(a[0] - nx * w0, a[1] - ny * w0); ctx.arc(a[0], a[1], w0, an + Math.PI, an + 2 * Math.PI, false); ctx.closePath();
+        ctx.fillStyle = fill; ctx.fill();
+        // outline the two sides only: joints stay seamless (no circles at knees and elbows)
+        ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(a[0] + nx * w0, a[1] + ny * w0); ctx.lineTo(b[0] + nx * w1, b[1] + ny * w1); ctx.moveTo(a[0] - nx * w0, a[1] - ny * w0); ctx.lineTo(b[0] - nx * w1, b[1] - ny * w1); ctx.stroke(); };
+    const stripes = (a, b, w, n) => { ctx.save(); ctx.clip(); const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d; ctx.strokeStyle = PJs; ctx.lineWidth = Math.max(2, w * 0.14); for (let k = -n; k <= n; k++) { const f = k / n * w; ctx.beginPath(); ctx.moveTo(a[0] + nx * f - dx * 0.2, a[1] + ny * f - dy * 0.2); ctx.lineTo(b[0] + nx * f + dx * 0.2, b[1] + ny * f + dy * 0.2); ctx.stroke(); } ctx.restore(); };
+    const lin = (a, b, c0, c1) => { const g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]); g.addColorStop(0, c0); g.addColorStop(1, c1); return g; };
+    const foot = (an, dark) => { ctx.save(); ctx.translate(an[0], an[1]); const f = Hh / 447;
+        ctx.beginPath(); ctx.moveTo(-0.13 * Hh, -0.05 * Hh); ctx.quadraticCurveTo(-0.17 * Hh, 0.14 * Hh, -0.08 * Hh, 0.17 * Hh); ctx.lineTo(0.5 * Hh, 0.18 * Hh); ctx.quadraticCurveTo(0.6 * Hh, 0.17 * Hh, 0.58 * Hh, 0.1 * Hh); ctx.quadraticCurveTo(0.4 * Hh, 0.05 * Hh, 0.12 * Hh, -0.06 * Hh); ctx.closePath();
+        ctx.fillStyle = lin([0, -0.06 * Hh], [0, 0.18 * Hh], dark ? shade(S.base, 0.3) : S.light, dark ? shade(S.base, 0.45) : shade(S.base, 0.2)); ctx.fill(); ctx.strokeStyle = col(shade(S.dark, 0.3), 0.8); ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = col(shade(S.dark, 0.3), 0.45); ctx.lineWidth = 1.5; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo((0.5 - k * 0.04) * Hh, 0.18 * Hh); ctx.lineTo((0.49 - k * 0.04) * Hh, 0.13 * Hh); ctx.stroke(); }
+        ctx.restore(); };
+    const leg = (hip, an, dark) => {
+        const [kx, ky] = ik(hip[0], hip[1], an[0], an[1], L1, L2, -1), kn = [kx, ky];
+        const hem = [lerp(kx, an[0], 0.62), lerp(ky, an[1], 0.62)];
+        // bare shin below the rolled hem, the foot
+        tube(hem, an, 0.085 * Hh, 0.065 * Hh, lin(hem, an, dark ? shade(S.base, 0.35) : S.base, dark ? shade(S.base, 0.45) : shade(S.base, 0.15)));
+        foot(an, dark);
+        // trousers: thigh and upper shin
+        const c0 = dark ? shade(PJ, 0.3) : PJ, c1 = dark ? shade(PJ, 0.42) : shade(PJ, 0.12);
+        tube(hip, kn, 0.2 * Hh, 0.15 * Hh, lin(hip, kn, c0, c1)); stripes(hip, kn, 0.2 * Hh, 3);
+        tube(kn, hem, 0.15 * Hh, 0.13 * Hh, lin(kn, hem, c0, c1)); stripes(kn, hem, 0.15 * Hh, 2);
+        // the rolled cuff
+        tube([lerp(kn[0], hem[0], 0.9), lerp(kn[1], hem[1], 0.9)], hem, 0.15 * Hh, 0.145 * Hh, dark ? shade('#eef0f4', 0.3) : '#eef0f4');
+    };
+    const arm = (sh, tgt, dark, side) => {
+        const [ex, ey, wx, wy] = ik(sh[0], sh[1], tgt[0], tgt[1], UA, FA, 1), el = [ex, ey], wr = [wx, wy];
+        const c0 = dark ? shade(PJ, 0.32) : PJ, c1 = dark ? shade(PJ, 0.45) : shade(PJ, 0.15);
+        tube(sh, el, 0.13 * Hh, 0.1 * Hh, lin(sh, el, c0, c1)); stripes(sh, el, 0.13 * Hh, 2);
+        tube(el, wr, 0.1 * Hh, 0.085 * Hh, lin(el, wr, c0, c1)); stripes(el, wr, 0.1 * Hh, 2);
+        const a = Math.atan2(wy - ey, wx - ex) - Math.PI / 2;
+        ttHand(ctx, wx + Math.cos(a + Math.PI / 2) * 0.05 * Hh, wy + Math.sin(a + Math.PI / 2) * 0.05 * Hh, 0.3 * Hh / 100, a + Math.PI, side, S, Lt, { arm: false, curl: o.curl ?? 0.35, spread: 0.02, back: side < 0 });
+    };
+    const hipF = up(-0.16 * Hh, 0.02 * Hh), hipN = up(0.14 * Hh, -0.02 * Hh);
+    // far side: arm and leg (darker), then the torso, then near leg and arm, then the head
+    arm(shF, o.hands[0], true, -1);
+    leg(hipF, o.ankle2 || [o.ankle[0] - 0.3 * Hh, o.ankle[1] - 0.04 * Hh], true);
+    // torso (striped shirt): pelvis → waist → chest → shoulders, a V collar and buttons
+    const P = [up(-0.38 * Hh, -0.12 * Hh), up(0.4 * Hh, -0.12 * Hh), up(0.34 * Hh, 0.8 * Hh), up(0.44 * Hh, 1.6 * Hh), up(0.4 * Hh, 1.9 * Hh), up(0.06 * Hh, 2.0 * Hh), up(-0.36 * Hh, 1.86 * Hh), up(-0.4 * Hh, 1.55 * Hh), up(-0.32 * Hh, 0.8 * Hh)];
+    ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) ctx.lineTo(P[i][0], P[i][1]); ctx.closePath();
+    ctx.fillStyle = lin(up(-0.5 * Hh, 1), up(0.55 * Hh, 1), shade(PJ, 0.3), PJ); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.save(); ctx.clip(); ctx.strokeStyle = PJs; ctx.lineWidth = 0.03 * Hh; for (let k = -6; k <= 6; k++) { const a0 = up(k * 0.09 * Hh, -0.3 * Hh), a1 = up(k * 0.09 * Hh, 2.2 * Hh); ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke(); } ctx.restore();
+    // collar and placket
+    const c1 = up(-0.12 * Hh, 2.0 * Hh), c2 = up(0.22 * Hh, 2.0 * Hh), cv = up(0.08 * Hh, 1.62 * Hh);
+    ctx.fillStyle = S.base; ctx.beginPath(); ctx.moveTo(c1[0], c1[1]); ctx.lineTo(cv[0], cv[1]); ctx.lineTo(c2[0], c2[1]); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#eef0f4'; for (const [a, b] of [[c1, up(-0.04 * Hh, 1.72 * Hh)], [c2, up(0.2 * Hh, 1.72 * Hh)]]) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(cv[0], cv[1]); ctx.closePath(); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke(); }
+    ctx.fillStyle = '#f6f6f2'; for (let k = 0; k < 4; k++) { const b = up(0.1 * Hh, (1.5 - k * 0.38) * Hh); ellipse(ctx, b[0], b[1], 0.03 * Hh, 0.03 * Hh); ctx.fill(); }
+    // the waistband of the trousers peeks under the shirt hem
+    leg(hipN, o.ankle, false);
+    arm(shN, o.hands[1], false, 1);
+    // neck and head (the face rig, no bust); the head tilts with the lean
+    const nb = up(0.06 * Hh, 1.92 * Hh), nt = [neck[0] + Math.sin(lean) * 0.1 * Hh, neck[1] - 0.06 * Hh];
+    tube(nb, nt, 0.17 * Hh, 0.15 * Hh, lin(nb, nt, shade(S.base, 0.25), S.base));
+    const ex = X_(o.ex, { roll: (o.ex.roll || 0) + lean * 0.5, life: o.ex.life ?? 0.5 });
+    ttFace(ctx, nt[0] + 0.02 * Hh, nt[1] - 172 * s + 0.12 * Hh, s * 1.05, LEO, ex, Lt, t, { bust: false });
+}

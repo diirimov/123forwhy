@@ -196,65 +196,57 @@ function firstStepsFloor(ctx, t, o = {}) {
     // dust lifts where each foot lands
     for (const [tt, x, y] of [[55.97, 560, 1580], [56.30, 340, 1500]]) { const u = span(t, tt, tt + 0.6); if (u > 0 && u < 1) ttMotes(ctx, t, x - 200, y - 120 - 80 * u, 400, 140, 16, '#fff4d8', 0.6 * (1 - u), 31); }
 }
-// 35a' · V2 fix: the whole boy, sitting on the edge of his bed (3/4, waist-height camera). He grips the mattress,
-//        looks down, and lowers his bare feet to the floorboards: the near foot touches on 55.97, the far one on 56.30.
-//        Then he looks up at his mother (right) and the effort becomes a small proud smile. Slippers by the bed.
-function bedEdgeSit(ctx, t) {
-    const m = LT_MOOD.gold, dN = easeInOut(span(t, 55.56, 55.97), 2), dF = easeInOut(span(t, 55.85, 56.30), 2), up = smooth(span(t, 56.3, 56.6));
-    const touch = hit([55.97, 56.30], t, 0.02, 0.2), S = leoSkin(t, 0.15);
-    bgSoft(ctx, 'edgeBg', 5, c => ltWard(c, t, { x: 120, y: -40, z: 1.0, r: 0 }, { mood: 'gold', otherBeds: true, lamps: false }));
-    ltBoardsLow(ctx, 1200, m, t, { vx: 560 });
-    for (let k = 0; k < 3; k++) ttShaft(ctx, [[-200, 1150 + k * 110], [-200, 1210 + k * 110], [1300, 1420 + k * 170], [1300, 1300 + k * 170]], '#fff0c8', 0.1);
-    // his mother, at the right, standing behind the bed, watching (soft so he stays the subject)
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 850); ctx.clip();
-    soft(ctx, 'momEdge', 2, c => ttFace(c, 860, 520, 0.62, MOM, X_(ttMix(LT_EX.worry, LT_EX.relief, up), { yaw: -0.4, lookX: -0.6, lookY: lerp(0.5, 0.1, up), blink: blinkK(t, 7) }), LT_GOLDL, t, {}));
-    ctx.restore();
-    // the bed, side on: headboard bars, mattress, enamel frame, legs with casters
-    const E = ltWallC('#e8e4d8', m);
-    ctx.strokeStyle = E; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(30, 1225); ctx.lineTo(30, 470); ctx.moveTo(140, 1000); ctx.lineTo(140, 520); ctx.stroke(); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(30, 520); ctx.quadraticCurveTo(85, 470, 140, 520); ctx.stroke(); for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(58 + k * 28, 540); ctx.lineTo(58 + k * 28, 960); ctx.stroke(); }
-    ctx.fillStyle = ltWallC('#c8c4b8', m); ctx.beginPath(); ctx.roundRect(60, 800, 1100, 60, 20); ctx.fill();
-    ctx.fillStyle = lg(ctx, 0, 840, 0, 970, [[0, ltWallC('#8e9098', m)], [1, ltWallC('#5a5c66', m)]]); ctx.beginPath(); ctx.moveTo(60, 840); ctx.lineTo(1140, 840); ctx.lineTo(1140, 985); ctx.quadraticCurveTo(600, 1000, 56, 985); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = ltWallC('#a83a32', m); ctx.fillRect(60, 905, 1100, 22);
-    ctx.strokeStyle = E; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(40, 995); ctx.lineTo(1140, 995); ctx.stroke(); ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(1000, 995); ctx.lineTo(1000, 1222); ctx.stroke();
-    ctx.fillStyle = '#2a2420'; for (const x of [30, 1000]) { ellipse(ctx, x, 1232, 22, 14); ctx.fill(); }
-    ctx.fillStyle = rg(ctx, 470, 1175, 10, 520, [[0, 'rgba(20,14,8,0.35)'], [1, 'rgba(20,14,8,0)']]); ellipse(ctx, 470, 1236, 520, 50); ctx.fill();
-    // slippers, forgotten
-    for (const [x, r] of [[700, 0.15], [790, -0.08]]) { ctx.save(); ctx.translate(x, 1246); ctx.rotate(r); ctx.fillStyle = lg(ctx, -40, -20, 40, 20, [[0, '#8a2e2a'], [1, '#4a1612']]); ellipse(ctx, 0, 0, 46, 20); ctx.fill(); ctx.fillStyle = '#2a0e0a'; ellipse(ctx, -6, -3, 26, 10); ctx.fill(); ctx.restore(); }
-    // the boy: face and shoulders; he leans forward a little as the feet go down
-    const lean = 8 * dN - 10 * up, fx = 450 + lean, fy = 470 + 6 * touch;
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 850); ctx.clip();
-    ttFace(ctx, fx, fy, 0.6, LEO, leoEx(ttMix(LT_EX.effort, LT_EX.proud, up), t, { pale: 0.15, waste: 0.6, over: { yaw: 0.22, lookX: lerp(0.1, 0.55, up), lookY: lerp(0.85, 0.05, up), blink: blinkK(t, 3), roll: 0.03 } }), LT_GOLDL, t, { wear: 'pj' });
-    ctx.restore();
-    // shins and bare feet below the blanket, coming down to the boards
-    ltLegFoot(ctx, 545, lerp(1150, 1232, dF), 0.27, (1 - dF) * 0.9, -1, S, LT_GOLDL, t, { lean: -0.04, noShadow: true });
-    ltLegFoot(ctx, 420, lerp(1160, 1244, dN), 0.28, (1 - dN) * 0.9, 1, S, LT_GOLDL, t, { lean: -0.02, noShadow: true });
-    for (const [x, y, k] of [[405, 1248, dN], [530, 1236, dF]]) { ctx.fillStyle = rg(ctx, x, y, 2, 70, [[0, col('#140e08', 0.4 * k)], [1, 'rgba(20,14,8,0)']]); ellipse(ctx, x, y, 70, 12); ctx.fill(); }
-    // the blanket over his lap, falling over the edge of the mattress (hides hips and knees)
-    ctx.fillStyle = lg(ctx, 0, 780, 0, 1040, [[0, ltWallC('#9a9ca4', m)], [1, ltWallC('#62646e', m)]]);
-    ctx.beginPath(); ctx.moveTo(260, 820); ctx.quadraticCurveTo(450, 770, 650, 815); ctx.lineTo(670, 1010); ctx.quadraticCurveTo(620, 1040, 560, 1012); ctx.quadraticCurveTo(500, 1050, 440, 1016); ctx.quadraticCurveTo(360, 1045, 300, 1010); ctx.quadraticCurveTo(270, 1030, 240, 1000); ctx.closePath(); ctx.fill(); ctx.strokeStyle = TT_INK; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.strokeStyle = 'rgba(30,30,40,0.3)'; ctx.lineWidth = 3; for (const x of [330, 450, 560]) { ctx.beginPath(); ctx.moveTo(x, 830); ctx.quadraticCurveTo(x - 10, 920, x + 6, 1015); ctx.stroke(); }
-    ctx.fillStyle = ltWallC('#a83a32', m); ctx.beginPath(); ctx.moveTo(256, 930); ctx.quadraticCurveTo(450, 900, 662, 930); ctx.lineTo(664, 955); ctx.quadraticCurveTo(450, 925, 254, 955); ctx.closePath(); ctx.fill();
-    // his hands grip the mattress at his sides
-    for (const sd of [-1, 1]) ltArmHand(ctx, fx + sd * 200, 860, 0.5, Math.PI - sd * 0.06, -sd, S, LT_GOLDL, { curl: 0.55 + 0.15 * dN, spread: 0, armLen: 300, thin: 0.9, back: true }, '#cfd3dc', '#eef0f4');
-    // dust where each foot touches
-    for (const [tt, x, y] of [[55.97, 440, 1244], [56.30, 560, 1232]]) { const u = span(t, tt, tt + 0.6); if (u > 0 && u < 1) ttMotes(ctx, t, x - 120, y - 80 - 60 * u, 240, 90, 12, '#fff4d8', 0.6 * (1 - u), 31); }
+// 35 · V2.1 · HE STANDS UP (one continuous action, two framings, cut on the action at 56.418).
+//      He sits on the edge of his bed, side on, hands on the mattress. Anticipation: he leans forward (55.6–55.97);
+//      on the kick (55.97) he pushes off; his hips rise over his feet; the arms come off the mattress; he is up by
+//      56.75, wobbles once, and on the clap (56.87) straightens, lifts his head and smiles at his mother.
+const SU = { s: 0.36, floor: 1240 };
+function standPose(t) {
+    const Hh = 447 * SU.s, ank = [600, SU.floor - 0.2 * Hh], L1 = 1.6 * Hh, L2 = 1.45 * Hh;
+    const seat = [ank[0] - L1 + 4, ank[1] - L2 + 2], stand = [ank[0] - 0.12 * Hh, ank[1] - 3.02 * Hh];
+    const ant = smooth(span(t, 55.6, 55.97)), u = span(t, 55.97, 56.75), uE = easeInOut(u, 2), uY = easeInOut(clamp((u - 0.08) / 0.92), 2);
+    const wob = Math.sin((t - 56.6) * 14) * Math.exp(-Math.max(0, t - 56.6) / 0.25) * (t > 56.6 ? 1 : 0), straight = smooth(span(t, 56.87, 57.05));
+    const hip = [lerp(seat[0], stand[0], uE) + 6 * wob, lerp(seat[1], stand[1], uY)];
+    const lean = 0.06 + 0.5 * ant * (1 - smooth(span(u, 0.25, 1))) - 0.04 * straight + 0.05 * wob;
+    const kH = smooth(span(u, 0.3, 0.75)), mat = SU.floor - 1.42 * Hh;
+    const hands = [[lerp(seat[0] - 0.05 * Hh, hip[0] + 0.05 * Hh, kH), lerp(mat, hip[1] + 0.4 * Hh, kH)], [lerp(seat[0] + 0.25 * Hh, hip[0] + 0.3 * Hh, kH), lerp(mat + 4, hip[1] + 0.42 * Hh, kH)]];
+    return { hip, lean, hands, ank, ank2: [ank[0] - 0.3 * Hh, ank[1] - 0.04 * Hh], u, ant, straight, wob, mat, Hh };
+}
+function standScene(ctx, t) {
+    const m = LT_MOOD.gold, P = standPose(t), Hh = P.Hh, E = ltWallC('#e8e4d8', m);
+    bgSoft(ctx, 'standBg', 5, c => ltWard(c, t, { x: 140, y: -60, z: 1.0, r: 0 }, { mood: 'gold', otherBeds: true, lamps: false }));
+    ltBoardsLow(ctx, SU.floor - 40, m, t, { vx: 600 });
+    for (let k = 0; k < 3; k++) ttShaft(ctx, [[-200, 1200 + k * 110], [-200, 1260 + k * 110], [1300, 1470 + k * 170], [1300, 1350 + k * 170]], '#fff0c8', 0.1);
+    // his bed, side on (it runs off to the left): headboard, pillow, mattress, enamel frame, legs
+    const mt = P.mat + 0.2 * Hh, mx1 = 420;
+    ctx.strokeStyle = E; ctx.lineCap = 'round'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-20, SU.floor - 10); ctx.lineTo(-20, 620); ctx.stroke();
+    ctx.fillStyle = ltWallC('#f2efe6', m); ctx.beginPath(); ctx.roundRect(-60, mt - 70, 220, 80, 30); ctx.fill(); ctx.strokeStyle = 'rgba(120,116,104,0.5)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = lg(ctx, 0, mt, 0, mt + 0.5 * Hh, [[0, ltWallC('#f4f1e8', m)], [0.25, ltWallC('#8e9098', m)], [1, ltWallC('#5a5c66', m)]]); ctx.beginPath(); ctx.roundRect(-80, mt, mx1 + 80, 0.5 * Hh, 14); ctx.fill(); ctx.strokeStyle = 'rgba(30,30,40,0.35)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = ltWallC('#a83a32', m); ctx.fillRect(-80, mt + 0.3 * Hh, mx1 + 80, 0.07 * Hh);
+    ctx.strokeStyle = E; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(-80, mt + 0.56 * Hh); ctx.lineTo(mx1 - 10, mt + 0.56 * Hh); ctx.moveTo(mx1 - 30, mt + 0.56 * Hh); ctx.lineTo(mx1 - 30, SU.floor - 8); ctx.stroke();
+    ctx.fillStyle = '#2a2420'; ellipse(ctx, mx1 - 30, SU.floor - 2, 18, 10); ctx.fill(); ellipse(ctx, -20, SU.floor - 2, 18, 10); ctx.fill();
+    // his slippers by the bed
+    for (const [x, r] of [[760, 0.15], [840, -0.08]]) { ctx.save(); ctx.translate(x, SU.floor + 4); ctx.rotate(r); ctx.fillStyle = lg(ctx, -40, -18, 40, 18, [[0, '#8a2e2a'], [1, '#4a1612']]); ellipse(ctx, 0, 0, 42, 17); ctx.fill(); ctx.fillStyle = '#2a0e0a'; ellipse(ctx, -6, -3, 24, 9); ctx.fill(); ctx.restore(); }
+    // his shadow on the boards
+    ctx.fillStyle = rg(ctx, P.ank[0], SU.floor, 4, 260, [[0, 'rgba(20,14,8,0.42)'], [1, 'rgba(20,14,8,0)']]); ellipse(ctx, P.ank[0] - 40, SU.floor + 2, 240, 26); ctx.fill();
+    const up = P.straight, ex = ttMix(LT_EX.effort, X_(LT_EX.proud, { smile: 0.8, cheek: 0.5, browUp: 0.35 }), up);
+    leoFigure(ctx, { s: SU.s, hip: P.hip, lean: P.lean, ankle: P.ank, ankle2: P.ank2, hands: P.hands, t, Lt: LT_GOLDL, S: leoSkin(t, 0.15), curl: lerp(0.15, 0.4, smooth(span(P.u, 0.3, 0.7))),
+        ex: X_(ex, { yaw: 0.38, lookX: lerp(0.35, 0.6, up), lookY: lerp(0.75 * (1 - P.u) + 0.2, -0.05, up), blink: blinkK(t, 3), life: 0.4 }) });
+    // a little dust from the boards as he takes his weight
+    const du = span(t, 56.0, 56.7); if (du > 0 && du < 1) ttMotes(ctx, t, P.ank[0] - 160, SU.floor - 70 - 50 * du, 320, 80, 12, '#fff4d8', 0.55 * (1 - du), 31);
 }
 shot(55.5224, 56.4179, (ctx, lt, t) => {
-    ctx.save(); push(ctx, 1.06 - 0.05 * easeOut(lt / 0.9, 2), 480, 900); bedEdgeSit(ctx, t); ctx.restore();
+    ctx.save(); push(ctx, 1.22 - 0.04 * easeOut(lt / 0.9, 2), 520, 1000); standScene(ctx, t); ctx.restore();
     ttShaft(ctx, [[1080, -100], [1300, 100], [300, 1900], [0, 1700]], '#fff0c8', 0.14);
-}, { post: { grade: 'rgba(130,90,40,0.12)' }, name: 'the first steps: feet to the floor' });
-// 35b · he stands: the camera rises with him (low angle); effort, then he lets go of the rail on the clap (56.87) and
-//       stands alone; the nurse beside him, ready to catch him, smiles (56.418 – 57.313)
+}, { post: { grade: 'rgba(130,90,40,0.12)' }, name: 'he stands up: wide' });
 shot(56.4179, 57.3134, (ctx, lt, t) => {
-    const m = LT_MOOD.gold, rise = easeOut(span(t, 56.42, 56.84), 2.4), free = easeOut(span(t, 56.87, 57.1), 3), proud = smooth(span(t, 56.9, 57.25));
-    const cam = { x: -40 + 40 * lt, y: -360 - 120 * rise, z: 1.25, r: 0 };
-    bgSoft(ctx, 'wardUp', 5, c => ltWard(c, t, cam, { mood: 'gold', otherBeds: true, lamps: false }));
-    wash(ctx, 900, 300, 1100, '#fff0c8', 0.3);
-    soft(ctx, 'nurseUp', 2, c => ttFace(c, 900, 760, 0.82, NURSE, X_(LT_EX.tender, { yaw: -0.35, lookX: -0.45, lookY: -0.1, smile: 0.5 + 0.3 * proud, blink: blinkK(t, 5) }), LT_GOLDL, t, {}));
-    const fy = lerp(1080, 820, rise), wob = Math.sin(t * 9) * 5 * (1 - free) * rise;
-    ttFace(ctx, 470 + wob, fy, 1.05, LEO, leoEx(ttMix(LT_EX.effort, LT_EX.proud, proud), t, { pale: 0.15, waste: 0.6, over: { yaw: 0.15, lookX: lerp(0.3, -0.1, proud), lookY: lerp(0.4, -0.05, proud), blink: blinkK(t, 3), roll: 0.04 * wob / 5 } }), LT_GOLDL, t, { wear: 'pj' });
-    // a breath out when he stands alone: the shoulders settle (no arms: the camera and his face tell it)
-}, { post: { grade: 'rgba(130,90,40,0.12)' }, name: 'the first steps: standing' });
+    const z = 1.62 + 0.06 * lt, P = standPose(t);
+    ctx.save(); ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-(P.hip[0] + 30), -(P.hip[1] - 260)); standScene(ctx, t); ctx.restore();
+    // his mother at the right, close to the lens (soft): her hand at her heart, tears of joy
+    const up = smooth(span(t, 56.9, 57.2));
+    soft(ctx, 'momStand', 3, c => ttFace(c, 960, 760, 0.95, MOM, X_(ttMix(LT_EX.wonder, LT_EX.relief, up), { yaw: -0.45, lookX: -0.6, lookY: 0.1, blink: blinkK(t, 7), life: 0.5 }), LT_GOLDL, t, {}));
+    ttShaft(ctx, [[1080, -100], [1300, 100], [300, 1900], [0, 1700]], '#fff0c8', 0.12);
+}, { post: { grade: 'rgba(130,90,40,0.12)' }, name: 'he stands up: closer' });
 // 36a · the reunion: his mother at the ward door; she sees him standing; her hands come up to her mouth on the clap
 //       (57.76); the gasp turns into tears of joy. His father behind her (57.313 – 58.209)
 shot(57.3134, 58.2090, (ctx, lt, t) => {
@@ -306,7 +298,7 @@ shot(59.1045, 60.8955, (ctx, lt, t) => {
         ttFace(ctx, 540, 800, 1.55, LEO, leoEx(LT_EX.laugh, t, { over: { yaw: 0.1, lookX: 0.2, jaw: 0.14, squint: 0.4, flush: 0.25, blink: 0 } }), LT_GOLDL, t, { wear: 'pj' });
     } else {
         // the first steps again: his feet on the sunlit boards (a callback)
-        bedEdgeSit(ctx, 55.85 + lt2 * 0.7);
+        standScene(ctx, 56.3 + lt2 * 1.2);
     }
     ctx.restore();
     flash(ctx, 0.45 * Math.exp(-lt2 / 0.06), '255,244,220');

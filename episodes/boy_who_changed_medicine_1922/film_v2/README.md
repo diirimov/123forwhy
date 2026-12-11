@@ -31,6 +31,14 @@ visual identity, the internal-body sequences and the narrative structure are all
   the bed. The same image returns in the stop-time montage.
 - The first V2 render is kept in `../backup_v2_0/`.
 
+## V2.2 fix (user screenshot)
+
+- **0:55–0:57 he stands up**: a new full-figure Leonard (`leoFigure`, `src/lt_v2.js`): 6.5-head proportions, IK knees
+  and elbows, striped pyjamas, bare feet, no blanket on him. Seen side on, he sits on the edge of his bed, leans
+  forward (anticipation), pushes off on the kick (55.97), rises over his feet (cut on the action at 56.418 to a closer
+  framing), wobbles once and straightens with a proud smile on the clap (56.87), his mother in the foreground.
+  The same action returns in the stop-time montage. V2.1 is kept in `../backup_v2_1/`.
+
 ## Sync highlights (time → music → picture)
 
 | t (s) | Music | Picture |
@@ -48,8 +56,9 @@ visual identity, the internal-body sequences and the narrative structure are all
 | 47.910 | stop | January 23: the purified injection |
 | 48.358 | hope crash | whip down into the body; insulin opens the cells |
 | 55.07 | clap | his hand grips the bed rail |
-| 55.522 | crash | whip: he sits on the bed edge |
-| 55.97 / 56.30 | kicks | his feet touch the floor, near then far |
+| 55.522 | crash | whip: he sits on the bed edge, leaning forward |
+| 55.97 | kick | he pushes off and rises |
+| 56.87 | clap | he stands straight and smiles at his mother |
 | 57.62 | beat | his mother's hands rise to her mouth |
 | 58.66 | clap | the embrace squeezes |
 | 59.105 | unison stop-time | memory montage |
