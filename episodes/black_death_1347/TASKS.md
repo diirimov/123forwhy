@@ -10,7 +10,7 @@
 ## Stage 3 — Film setup
 - [x] 3.1 Copy template film stack into episodes/black_death_1347/film; study Kuru V2 / Tetanus film source
 - [x] 3.2 Shot timeline (SHOT_TIMELINE.json + STORYBOARD.md) on the beat map
-- [ ] 3.3 Cast: father, mother, child (fictional), sailors, merchants, physicians, clergy, crowd generator; lab sheet
+- [x] 3.3 Cast: father, mother, child (fictional), sailors, merchants, physicians, clergy, crowd generator; lab sheet
 - [ ] 3.4 Sets: harbour+ship, Central Asian mountains/caravan, market square, family house, church, lab
 ## Stage 4 — Scenes (each renders independently)
 - [ ] 4.1 0-4 s opening ship + sick sailor + title

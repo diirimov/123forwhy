@@ -106,7 +106,7 @@ function ttFigure(ctx, x, y, s, P, pose, Lt, t) {
     // near leg, skirts, aprons
     if (!(P.outfit === 'dress')) ttLeg(ctx, legs.N, S, 0, lx, P, O, W_);
     if (P.outfit === 'dress' || P.outfit === 'child') ttSkirt(ctx, W_, false);
-    if (P.outfit === 'smith') ttSmithApron(ctx, W_);
+    if (P.outfit === 'smith' && !O.noApron && !O.tunic) ttSmithApron(ctx, W_); if (O.tunic) bdTunicSkirt(ctx, W_);
     if (P.outfit === 'coat') ttCoatFront(ctx, W_);
     // neck & head
     const nkX = shX + 6, nkY = shY - 6;
@@ -116,7 +116,7 @@ function ttFigure(ctx, x, y, s, P, pose, Lt, t) {
         ctx.strokeStyle = TT_INK; ctx.lineWidth = 2; ctx.stroke();
         if (P.outfit === 'dress') { ctx.fillStyle = '#c8a050'; ellipse(ctx, nkX + 10, nkY + 18, 7, 8); ctx.fill(); }
         if (P.outfit === 'coat') { ctx.fillStyle = '#121012'; ctx.beginPath(); ctx.moveTo(nkX - 4, nkY + 8); ctx.lineTo(nkX + 26, nkY + 4); ctx.lineTo(nkX + 18, nkY + 40); ctx.lineTo(nkX + 4, nkY + 40); ctx.closePath(); ctx.fill(); } }
-    if (P.outfit === 'smith') { const sc = O.scarf; ctx.fillStyle = lg(ctx, nkX - 40, 0, nkX + 40, 0, [[0, shade(sc, 0.4)], [0.5, sc], [1, shade(sc, 0.45)]]); ctx.beginPath(); ctx.ellipse(nkX + 2, nkY + 16, 40 * P.neck, 16, -0.1, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.moveTo(nkX + 24, nkY + 20); ctx.quadraticCurveTo(nkX + 46, nkY + 50, nkX + 34 + fbm(t, 4) * 6, nkY + 84); ctx.lineTo(nkX + 18, nkY + 76); ctx.quadraticCurveTo(nkX + 30, nkY + 50, nkX + 12, nkY + 26); ctx.closePath(); ctx.fill(); }
+    if (P.outfit === 'smith' && !O.noScarf && !O.tunic) { const sc = O.scarf; ctx.fillStyle = lg(ctx, nkX - 40, 0, nkX + 40, 0, [[0, shade(sc, 0.4)], [0.5, sc], [1, shade(sc, 0.45)]]); ctx.beginPath(); ctx.ellipse(nkX + 2, nkY + 16, 40 * P.neck, 16, -0.1, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.moveTo(nkX + 24, nkY + 20); ctx.quadraticCurveTo(nkX + 46, nkY + 50, nkX + 34 + fbm(t, 4) * 6, nkY + 84); ctx.lineTo(nkX + 18, nkY + 76); ctx.quadraticCurveTo(nkX + 30, nkY + 50, nkX + 12, nkY + 26); ctx.closePath(); ctx.fill(); }
     const armFirst = arms.N.hd[1] > arms.N.sh[1] + 40 || arms.N.hd[1] < arms.N.sh[1] - 60;   // low, or raised beside the head (the head overlaps the raised arm)
     const drawNear = () => {
     // near arm (+ hammer / bag)
@@ -210,7 +210,8 @@ function ttTorsoClothes(ctx, W_) {
     if (P.outfit === 'smith') {   // shirt folds, the open placket, soot
         ctx.strokeStyle = col(shade(O.shirt, 0.6), 0.4); ctx.lineWidth = 3; const r = rngFrom(3);
         for (let k = 0; k < 7; k++) { const x0 = chX - sw * 0.5 + r() * sw; ctx.beginPath(); ctx.moveTo(x0, chY - 60 + r() * 30); ctx.quadraticCurveTo(x0 + 14, chY + 40, x0 + (r() - 0.5) * 30, hipY + 20); ctx.stroke(); }
-        ctx.fillStyle = W_.S.base; ctx.beginPath(); ctx.moveTo(shX + 4, shY - 8); ctx.lineTo(shX + 30, shY + 80); ctx.lineTo(shX + 50, shY - 2); ctx.closePath(); ctx.fill();
+        if (!O.tunic) { ctx.fillStyle = W_.S.base; ctx.beginPath(); ctx.moveTo(shX + 4, shY - 8); ctx.lineTo(shX + 30, shY + 80); ctx.lineTo(shX + 50, shY - 2); ctx.closePath(); ctx.fill(); }
+        else { ctx.strokeStyle = col(shade(O.shirt, 0.55), 0.8); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(shX - 22, shY - 4); ctx.quadraticCurveTo(shX + 14, shY + 30, shX + 52, shY - 2); ctx.stroke(); if (O.trim) { ctx.strokeStyle = O.trim; ctx.lineWidth = 4; ctx.stroke(); } }
         for (let k = 0; k < 5; k++) { ctx.fillStyle = rg(ctx, chX - sw * 0.5 + r() * sw, chY - 40 + r() * 160, 2, 36, [[0, 'rgba(30,20,14,0.22)'], [1, 'rgba(30,20,14,0)']]); ctx.fillRect(chX - 300, chY - 300, 600, 700); }
     } else if (P.outfit === 'coat') {
         ctx.fillStyle = O.vest; ctx.beginPath(); ctx.moveTo(shX + 10, shY + 10); ctx.lineTo(chX + sw * 0.55, chY - 30); ctx.lineTo(hipX + hw * 0.55, hipY + 10); ctx.lineTo(hipX + hw * 0.05, hipY + 30); ctx.lineTo(chX + 10, chY - 40); ctx.closePath(); ctx.fill();

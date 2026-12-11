@@ -18,7 +18,10 @@
   only under the line; bit-identical to the WAV from 3.87 s; −13.1 LUFS, −1.33 dBTP.
 
 ## Current stage
-Stage 3 — cast and sets (next: `film/src/bd_sets.js`, `bd_cast.js`, lab sheet), then scenes in shot order.
+Stage 3 — sets (next: `film/src/bd_sets.js`). Cast DONE: `film/src/bd_garb.js` (medieval headwear veil/kerchief/hood/coif/cap/cowl,
+  tunic skirt, medieval busts; patches ttFace/ttBust; tt_body.js edited for O.tunic/noApron/noScarf) and `film/src/bd_cast.js`
+  (BD_PERS piero/agnese/bianca/sailor/doc/priest/scientist/clinician, TT_EX fever/chills/sick/worry/pray/dread, bdTownsperson(seed)).
+  Lab: `node tools/labnamed.js OUT lab/bd_lab.html cast=cast@1 town=town@1`.
 
 ## Render status
 Nothing rendered yet.
