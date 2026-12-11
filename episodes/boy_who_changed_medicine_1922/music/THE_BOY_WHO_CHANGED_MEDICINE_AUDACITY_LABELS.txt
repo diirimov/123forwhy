@@ -1,0 +1,197 @@
+0.000000	0.000000	heartbeat_lub: heartbeat
+0.000000	0.000000	SECTION: HOOK: riff on a 1922 gramophone piano + heartbeat; narration space
+0.567500	0.567500	piano_melody: piano H1
+0.895500	0.895500	heartbeat_lub: heartbeat
+1.791000	1.791000	heartbeat_lub: heartbeat
+2.358600	2.358600	piano_melody: piano H2
+2.686600	2.686600	heartbeat_lub: heartbeat
+3.134300	3.134300	fill: rope-snare pickup into the groove
+3.582100	3.582100	kick: kick 3.1
+3.582100	3.582100	IMPACT: GROOVE ENTRY: kick, bass, crash, sub drop
+3.582100	3.582100	SECTION: GROOVE: violin riff, stride piano, offbeat bass, 3+3+2 pizzicato
+4.029900	4.029900	clap: clap 3.2
+4.149600	4.149600	melody: violin H1 note
+4.477600	4.477600	melody: violin H1 note
+4.925400	4.925400	melody: violin H1 note
+4.925400	4.925400	clap: clap 3.4
+5.373100	5.373100	kick: kick 4.1
+5.820900	5.820900	clap: clap 4.2
+5.940700	5.940700	melody: violin H2 note
+6.268700	6.268700	melody: violin H2 note
+6.716400	6.716400	melody: violin H2 note
+6.716400	6.716400	clap: clap 4.4
+7.164200	7.164200	kick: kick 5.1
+7.611900	7.611900	clap: clap 5.2
+7.731700	7.731700	melody: violin H3 note
+8.059700	8.059700	melody: violin H3 note
+8.507500	8.507500	melody: violin H3 note
+8.507500	8.507500	clap: clap 5.4
+8.955200	8.955200	kick: kick 6.1
+9.403000	9.403000	clap: clap 6.2
+9.850700	9.850700	melody: violin H4q note
+10.298500	10.298500	clap: clap 6.4
+10.746300	10.746300	kick: kick 7.1
+11.194000	11.194000	clap: clap 7.2
+11.313800	11.313800	melody: violin H1 note
+11.641800	11.641800	melody: violin H1 note
+12.089600	12.089600	melody: violin H1 note
+12.089600	12.089600	clap: clap 7.4
+12.537300	12.537300	kick: kick 8.1
+12.985100	12.985100	clap: clap 8.2
+13.104900	13.104900	melody: violin H2 note
+13.432800	13.432800	melody: violin H2 note
+13.880600	13.880600	melody: violin H2 note
+13.880600	13.880600	clap: clap 8.4
+14.328400	14.328400	STAB: stop-time stab Dm
+14.672000	14.672000	STAB: stop-time stab Dm
+15.000000	15.000000	STAB: stop-time stab E
+15.119800	15.119800	STOP: stop-time silence: only the heartbeat (0.56 s)
+15.223900	15.223900	heartbeat_lub: heartbeat alone in the stop
+15.671600	15.671600	fill: snare pickup + piano run into DISEASE
+16.119400	16.119400	kick: kick 10.1
+16.119400	16.119400	IMPACT: DISEASE: piano takes the riff, violin lament
+16.119400	16.119400	SECTION: DISEASE: piano riff + violin lament; the riff shrinks; Bb wrong note; heartbeat races
+16.567200	16.567200	clap: clap 10.2
+16.686900	16.686900	piano_melody: piano H1
+17.014900	17.014900	melody: violin L1 note
+17.462700	17.462700	clap: clap 10.4
+17.910400	17.910400	kick: kick 11.1
+18.358200	18.358200	clap: clap 11.2
+18.478000	18.478000	piano_melody: piano H2
+18.806000	18.806000	melody: violin L2 note
+19.253700	19.253700	clap: clap 11.4
+19.701500	19.701500	kick: kick 12.1
+20.149300	20.149300	clap: clap 12.2
+20.269000	20.269000	piano_melody: piano H3
+20.597000	20.597000	melody: violin L3 note
+21.044800	21.044800	clap: clap 12.4
+21.492500	21.492500	kick: kick 13.1
+21.492500	21.492500	harmony: Bb: the 'wrong note' (Phrygian b2) enters
+21.940300	21.940300	clap: clap 13.2
+22.388100	22.388100	melody: violin L4 note
+22.835800	22.835800	clap: clap 13.4
+23.283600	23.283600	kick: kick 14.1
+23.283600	23.283600	section_detail: the riff shrinks: lub-dub leap of a 3rd; woodblock clock
+23.731300	23.731300	clap: clap 14.2
+23.851100	23.851100	melody: violin V1 note
+24.179100	24.179100	melody: violin V1 note
+24.626900	24.626900	melody: violin V1 note
+24.626900	24.626900	clap: clap 14.4
+25.074600	25.074600	kick: kick 15.1
+25.522400	25.522400	clap: clap 15.2
+25.642200	25.642200	melody: violin V2 note
+25.970100	25.970100	melody: violin V2 note
+26.417900	26.417900	melody: violin V2 note
+26.417900	26.417900	clap: clap 15.4
+26.865700	26.865700	kick: kick 16.1
+26.865700	26.865700	section_detail: heartbeat races (every beat)
+27.313400	27.313400	clap: clap 16.2
+27.433200	27.433200	melody: violin V3 note
+27.761200	27.761200	melody: violin V3 note
+28.209000	28.209000	melody: violin V3 note
+28.209000	28.209000	clap: clap 16.4
+28.656700	28.656700	kick: kick 17.1
+29.104500	29.104500	clap: clap 17.2
+29.552200	29.552200	melody: violin V4 note
+29.552200	29.552200	fill: snare fill + timpani swell into DECLINE
+30.000000	30.000000	melody: violin V4 note
+30.000000	30.000000	clap: clap 17.4
+30.447800	30.447800	melody: spiccato 3+3+2 ostinato on Am
+30.447800	30.447800	kick: kick 18.1
+30.447800	30.447800	IMPACT: DECLINE: ostinato + hook in the low piano
+30.447800	30.447800	SECTION: DECLINE: spiccato ostinato, hook in low piano octaves, Am-Bb Phrygian; heartbeat fades
+30.895500	30.895500	clap: clap 18.2
+31.015300	31.015300	piano_melody: piano H1
+31.791000	31.791000	clap: clap 18.4
+32.238800	32.238800	melody: spiccato 3+3+2 ostinato on Bb
+32.238800	32.238800	kick: kick 19.1
+32.686600	32.686600	clap: clap 19.2
+32.806300	32.806300	piano_melody: piano H2
+33.582100	33.582100	clap: clap 19.4
+34.029900	34.029900	melody: spiccato 3+3+2 ostinato on Am
+34.029900	34.029900	kick: kick 20.1
+34.477600	34.477600	clap: clap 20.2
+34.597400	34.597400	piano_melody: piano H1
+35.373100	35.373100	clap: clap 20.4
+35.820900	35.820900	melody: spiccato 3+3+2 ostinato on Bb
+35.820900	35.820900	kick: kick 21.1
+36.268700	36.268700	clap: clap 21.2
+36.388400	36.388400	piano_melody: piano H2
+37.164200	37.164200	clap: clap 21.4
+37.611900	37.611900	melody: spiccato 3+3+2 ostinato on Dm
+37.611900	37.611900	kick: kick 22.1
+37.611900	37.611900	section_detail: Dm: the darkest point; the heartbeat loses its second beat
+38.059700	38.059700	clap: clap 22.2
+38.179500	38.179500	piano_melody: piano H3
+38.955200	38.955200	clap: clap 22.4
+39.403000	39.403000	build: dim7 build: tremolo, piano arpeggio, snare crescendo
+40.746300	40.746300	STOP: kick stops: the boy is dying (beat 4 of bar 23)
+41.194000	41.194000	heartbeat_lub: one weak heartbeat (insulin injected)
+41.194000	41.194000	SECTION: INSULIN: hook reborn on glockenspiel; F-G-A brightening; heart restarts; build
+41.761600	41.761600	glock: insulin motif (glockenspiel G1)
+42.985100	42.985100	heartbeat_lub: heartbeat returns
+43.552600	43.552600	glock: insulin motif (glockenspiel G2)
+43.880600	43.880600	heartbeat_lub: heartbeat returns
+44.776100	44.776100	heartbeat_lub: the heart restarts (every beat)
+44.776100	44.776100	kick: kick 26.1
+44.776100	44.776100	IMPACT: the kick returns; Asus4
+45.223900	45.223900	heartbeat_lub: the heart restarts (every beat)
+45.223900	45.223900	clap: clap 26.2
+45.343700	45.343700	glock: insulin motif (glockenspiel G3)
+45.671600	45.671600	melody: violin 0:8:D6 8:8:C#6 note
+45.671600	45.671600	heartbeat_lub: the heart restarts (every beat)
+45.671600	45.671600	IMPACT: A MAJOR for the first time: the sus4 resolves to C# (hope)
+46.119400	46.119400	heartbeat_lub: the heart restarts (every beat)
+46.119400	46.119400	clap: clap 26.4
+46.567200	46.567200	kick: kick 27.1
+46.567200	46.567200	build: violin scale + snare roll + timpani swell
+47.014900	47.014900	clap: clap 27.2
+47.462700	47.462700	melody: violin 0:2:E5 2:2:F#5 4:2:G#5 6:2:A5 8:1:B5 9:1:C#6 10:1:D6 11:1:D#6 12:4:E6 note
+47.910400	47.910400	melody: violin 0:2:E5 2:2:F#5 4:2:G#5 6:2:A5 8:1:B5 9:1:C#6 10:1:D6 11:1:D#6 12:4:E6 note
+47.910400	47.910400	STOP: stop: piano glissando alone over the held E6 (0.45 s)
+48.358200	48.358200	kick: kick 28.1
+48.358200	48.358200	IMPACT: HOPE DROP: the hook in A major, full band
+48.358200	48.358200	SECTION: HOPE: riff in A major, violins in octaves; unison stop-time; plagal final A; loop
+48.806000	48.806000	clap: clap 28.2
+48.925700	48.925700	melody: violin M1 note
+49.253700	49.253700	melody: violin M1 note
+49.701500	49.701500	melody: violin M1 note
+49.701500	49.701500	clap: clap 28.4
+50.149300	50.149300	kick: kick 29.1
+50.597000	50.597000	clap: clap 29.2
+50.716800	50.716800	melody: violin M2 note
+51.044800	51.044800	melody: violin M2 note
+51.492500	51.492500	melody: violin M2 note
+51.492500	51.492500	clap: clap 29.4
+51.940300	51.940300	kick: kick 30.1
+52.388100	52.388100	clap: clap 30.2
+52.507800	52.507800	melody: violin M3 note
+52.835800	52.835800	melody: violin M3 note
+53.283600	53.283600	melody: violin M3 note
+53.283600	53.283600	clap: clap 30.4
+53.731300	53.731300	kick: kick 31.1
+54.179100	54.179100	clap: clap 31.2
+54.626900	54.626900	melody: violin M4q note
+55.074600	55.074600	clap: clap 31.4
+55.522400	55.522400	kick: kick 32.1
+55.522400	55.522400	IMPACT: CLIMAX: violins in octaves, glockenspiel doubling
+55.970100	55.970100	clap: clap 32.2
+56.089900	56.089900	melody: violin M1 note
+56.417900	56.417900	melody: violin M1 note
+56.865700	56.865700	melody: violin M1 note
+56.865700	56.865700	clap: clap 32.4
+57.313400	57.313400	kick: kick 33.1
+57.761200	57.761200	clap: clap 33.2
+57.881000	57.881000	melody: violin M2 note
+58.209000	58.209000	melody: violin M2 note
+58.656700	58.656700	melody: violin M2 note
+58.656700	58.656700	clap: clap 33.4
+59.104500	59.104500	STOP: unison stop-time bar: the whole band plays the riff rhythm
+59.328400	59.328400	STAB: UNISON riff hit (E)
+59.552200	59.552200	STAB: UNISON riff hit (E)
+59.672000	59.672000	STAB: UNISON riff hit (E)
+60.000000	60.000000	STAB: UNISON riff hit (E)
+60.223900	60.223900	STAB: UNISON riff hit (E)
+60.447800	60.447800	STAB: UNISON riff hit (D)
+60.895500	60.895500	FINAL: FINAL HIT: A major (plagal D -> A 'amen')
+61.791000	61.791000	glock: last glockenspiel lub-dub (E6-A6): loops into bar 1

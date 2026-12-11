@@ -1,0 +1,28 @@
+{
+ "slug": "boy_who_changed_medicine_1922",
+ "title": "The Boy Who Changed Medicine",
+ "year": "1922",
+ "created": "2026-12-11",
+ "production_rev": "e6ab698",
+ "status": "soundtrack V1 awaiting approval",
+ "soundtrack": {
+  "approved": false,
+  "file": "music/THE_BOY_WHO_CHANGED_MEDICINE_FINAL.wav",
+  "bpm": 134,
+  "preview": null,
+  "duration_s": 62.687,
+  "bars": 35,
+  "key": "A minor -> A major",
+  "loudness_lufs": -13.0,
+  "true_peak_dbtp": -1.2,
+  "beatmap": "music/THE_BOY_WHO_CHANGED_MEDICINE_BEATMAP.json",
+  "note": "The user asked for a complete track directly (no 15 s preview step); the hook lab replaced the concept round."
+ },
+ "film": {
+  "final": null,
+  "frames": null,
+  "duration_s": null
+ },
+ "engine": "gen2 (Dead Queen V2 stack)",
+ "narration_voice": "bm_george"
+}
