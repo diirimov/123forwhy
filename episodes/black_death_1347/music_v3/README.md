@@ -120,3 +120,36 @@ python3 melody_stats.py
 
 Choose a concept (or a mix, such as "A's hook with C's bass"). The approved preview's material then becomes the full
 track: hook → groove → build → drop → freezes → climax → final hook → loop, built only from what is in the preview.
+
+---
+
+# FINAL — THE_BLACK_DEATH_V3_FINAL.wav (concept B approved 2026-12-11) — **LOCKED**
+
+The user approved concept **B — DARK FOLK DANCE**. `source/full_B.py` extends it to 90.000 s (50 bars at 134 BPM,
+48 kHz / 24-bit, −13.0 LUFS, −1.3 dBTP, LRA 1.5 LU, grit median −25.7 dB, no clicks). Bars 1–6 come from the same
+calls, seed and order as the preview, so the opening matches the approved preview (correlation 0.9992 over 0–10.5 s,
+level within 0.07 dB; the tiny difference is the whole-track glue/limiter). sha256 `c46cb44eb98e7c41a4240e606d2d62ad17f00c51cdeddda24c88f64a5505b03a`.
+
+| Bar | Time (s) | Section | Music |
+|---|---|---|---|
+| 1 | 0.000 | hook | the approved opening: recorder + fiddle hook, groove from beat 1, bass from beat 3 |
+| 5 | 7.164 | hook + organum | alto-recorder organum a 4th below, finger cymbals |
+| 9 | 14.328 | variation | the fiddle plays the inverted variation; the recorder answers with the hook's turn; counter-melody from bar 13 |
+| 17 | 28.657 | build | the hook cell climbs Gm–Dm–B♭–A7; darbuka rolls; **stop 34.925–35.821** |
+| 21 | 35.821 | drop | full band, dulcimer 16ths, riq 16ths; bars 25–28 the variation in the lead |
+| 29 | 50.149 | tension | two bars without bass, half-time; **stop 53.284–53.731** |
+| 31 | 53.731 | bells | the hook with church bells on the downbeats |
+| 35 | 60.896 | lift | the major-side counter-melody (B♭–F–Gm–A7), harp 8ths |
+| 39 | 68.060 | build 2 | the hook over darbuka rolls; **stop 74.776–75.224** |
+| 43 | 75.224 | climax | everything, the loudest part (−12.3 LUFS short-term) |
+| 47 | 82.388 | final hook | the hook and the A7 cadence |
+| 50 | 87.761 | final hit | D minor final hit, ringing to 90.000 s |
+
+**Beat map:**
+- `THE_BLACK_DEATH_V3_BEATMAP.json` holds 200 beats, 50 downbeats, sections, stops, ranked accents and every note.
+- The film's version is `../film/src/beat_map.js`, written by `../film/tools/make_beatmap.py`, and summarised in `../film/BEATMAP.md`.
+- The kick events match the audio onsets of the drums stem: 99.5 % within 30 ms, median error 2.2 ms.
+
+**Stems and score:** stems are in `stems/BF/`; the score is in `work/score_BF.json`.
+
+**Rebuild:** `cd source && python3 full_B.py --final`. Don't re-run it after the lock unless you are checking that it still reproduces the file.
