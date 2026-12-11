@@ -4,9 +4,9 @@
  "year": "1922",
  "created": "2026-12-11",
  "production_rev": "e6ab698",
- "status": "soundtrack V1 awaiting approval",
+ "status": "soundtrack approved; animation V1 in production",
  "soundtrack": {
-  "approved": false,
+  "approved": true,
   "file": "music/THE_BOY_WHO_CHANGED_MEDICINE_FINAL.wav",
   "bpm": 134,
   "preview": null,
@@ -16,12 +16,13 @@
   "loudness_lufs": -13.0,
   "true_peak_dbtp": -1.2,
   "beatmap": "music/THE_BOY_WHO_CHANGED_MEDICINE_BEATMAP.json",
-  "note": "The user asked for a complete track directly (no 15 s preview step); the hook lab replaced the concept round."
+  "note": "The user asked for a complete track directly (no 15 s preview step); the hook lab replaced the concept round.",
+  "approved_note": "Approved implicitly on 2026-12-11: \"Use the approved soundtrack and build the animation around it.\""
  },
  "film": {
   "final": null,
-  "frames": null,
-  "duration_s": null
+  "frames": 3761,
+  "duration_s": 62.687
  },
  "engine": "gen2 (Dead Queen V2 stack)",
  "narration_voice": "bm_george"

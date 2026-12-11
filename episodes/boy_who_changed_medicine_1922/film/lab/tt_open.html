@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script><script src="../src/tt_sets.js"></script>
+<script>
+window.ready = (async () => { for (const [n, u] of [['Cinzel', '../assets/fonts/Cinzel-VF.ttf'], ['Inter', '../assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); } initPost(); })();
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+window.renderFrame = function (t) {
+  const page = location.hash.slice(1) || 'open', cam = { x: 0, y: 0, z: 1, r: 0 }; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+  const fire = Object.assign({}, LIGHTS.fire, { x: -0.7 }), E = TT_PERS.smith;
+  if (page === 'forge') ttForge(ctx, t, cam, { anvil: false });
+  else if (page === 'forge_shot') {   // representative: Emil at the anvil, hammer on the anvil hits of the track
+    const strikes = BM.events.anvil.map(e => e.t ?? e); ttForge(ctx, t, cam, { anvil: false });
+    layer(ctx, cam, 1, () => { ttAnvil(ctx, 700, 1520, 1.05, t, 0.8); contactShadow(ctx, 440, 1560, 260, 0.6);
+      ttFigure(ctx, 440, 1565, 1.0, E, ttForgePose(t, strikes, { ex: TT_EX.work, heat: 1 }), fire, t);
+      for (const s of strikes) if (t >= s && t < s + 1.1) ttSparks(ctx, 740, 1240, t, s, 60, 3); });
+    post(ctx, t, { grade: 'rgba(80,30,10,0.18)' }); return;
+  }
+  else if (page === 'street') ttStreet(ctx, t, cam, { time: 'dusk' });
+  else if (page === 'street_shot') { ttStreet(ctx, t, cam, { time: 'dusk' });
+    layer(ctx, cam, 1, () => { const Lt = Object.assign({}, LIGHTS.fire, { x: 0.6, key: '#ffb070' }); contactShadow(ctx, 470, 1700, 200, 0.5); contactShadow(ctx, 640, 1700, 150, 0.5);
+      ttFigure(ctx, 470, 1700, 0.92, TT_PERS.anna, ttWalkPose(t, { ex: TT_EX.content, turn: 0.45 }), Lt, t);
+      ttFigure(ctx, 640, 1700, 0.92, TT_PERS.lena, ttWalkPose(t + 0.2, { ex: TT_EX.content, turn: 0.3, cad: 1.2, step: 180 }), Lt, t); });
+  }
+  else if (page === 'open') {   // THE HOOK, 0-6 s: ECU, the smile that is not a smile; title on the first impact (3.529)
+    const hit = 3.529, sh = t > hit ? shake(t, 26 * Math.exp(-(t - hit) / 0.18), 3) : { x: 0, y: 0, r: 0 };
+    const camB = { x: 40 + t * 6, y: -260, z: 1.7 + t * 0.02, r: 0 };
+    soft(ctx, 'openbg', 5, c => { ttSickroom(c, t, camB, { bed: false }); });
+    ctx.fillStyle = 'rgba(6,8,20,0.35)'; ctx.fillRect(0, 0, W, H);
+    const Lt = { x: -0.62, key: '#ffc27a', amb: '#141830', rim: '#a9bcff', rimK: 0.85, k: 1 };
+    const base = ttMix(TT_EX.risus, TT_EX.trapped, 0.25); base.tear = 0.6; base.lookX = 0; base.lookY = 0;
+    const ex = ttParoxysm(t, base, { tremor: 0.25 }); ex.blink = 0;
+    const z = 2.05 + 0.12 * easeInOut(clamp(t / 3.4), 2) + (t > hit ? 0.1 * easeOut(clamp((t - hit) / 0.2), 3) : 0);
+    ctx.save(); ctx.translate(sh.x, sh.y); ttFace(ctx, 548, 820 - (t > hit ? 20 : 0), z, TT_PERS.smith, ex, Lt, t); ctx.restore();
+    if (t > hit) { const f = Math.exp(-(t - hit) / 0.09); ctx.fillStyle = `rgba(255,240,220,${0.55 * f})`; ctx.fillRect(0, 0, W, H); }
+    post(ctx, t, { grade: t > hit ? 'rgba(120,20,20,0.18)' : 'rgba(30,40,110,0.22)' });
+    if (!window._capsOpen) { window._capsOpen = 1; cap(0.08, 3.40, ['This disease can force', 'you to smile.'], ['smile'], { hlCol: '#ff5a46' }); title(hit, 6.5, 'TETANUS', 'THE DEADLY SMILE', { y: 330 }); }
+    for (const c of CAPS) drawCaption(ctx, t, c); for (const T of TITLES) drawTitle(ctx, t, T);
+    return;
+  }
+  else if (page === 'bed') {   // opisthotonus at the CLENCH drop, candle + moon
+    const camB = { x: 0, y: 40, z: 1.0, r: 0 }; ttSickroom(ctx, t, camB, { bed: false });
+    layer(ctx, camB, 1, () => { const bed = ttBed(ctx, 520, 1560, 1.12, t); const Lt = { x: -0.7, key: '#ffc27a', amb: '#141830', rim: '#a9bcff', rimK: 0.8, k: 1 };
+      ttPatient(ctx, bed, TT_PERS.smith, 0.85, ttParoxysm(t, TT_EX.risus), Lt, t, { spasm: 1, s: 1.1 }); });
+    post(ctx, t, { grade: 'rgba(20,30,90,0.25)' }); return;
+  }
+  else if (page === 'kitchen') ttKitchen(ctx, t, cam);
+  else if (page === 'sickroom') ttSickroom(ctx, t, cam);
+  else if (page === 'micro') ttMicro(ctx, t, cam, { spread: 0.6 });
+  else if (page === 'nerve0') ttNerve(ctx, t, cam, { blocked: 0 });
+  else if (page === 'nerve1') ttNerve(ctx, t, cam, { blocked: 1 });
+  else if (page === 'chest') ttChest(ctx, t, cam, { lock: 0.8 });
+  else if (page === 'clinic') ttClinic(ctx, t, cam);
+  const gr = { street: 'rgba(60,50,90,0.2)', kitchen: 'rgba(90,50,20,0.15)', sickroom: 'rgba(20,30,90,0.25)', clinic: 'rgba(200,230,240,0.1)' }[page.split('_')[0]];
+  post(ctx, t, { grade: gr || 'rgba(40,60,110,0.22)', grain: page === 'clinic' ? 0.04 : 0.075 });
+};
+</script></body></html>
