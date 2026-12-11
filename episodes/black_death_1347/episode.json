@@ -1,0 +1,27 @@
+{
+ "slug": "black_death_1347",
+ "title": "The Black Death",
+ "year": "1347",
+ "created": "2026-12-11",
+ "production_rev": "e6ab698",
+ "status": "soundtrack delivered for review",
+ "soundtrack": {
+  "approved": false,
+  "file": "music/THE_BLACK_DEATH_FINAL.wav",
+  "bpm": 136,
+  "key": "D minor",
+  "duration_s": 90.0,
+  "bars": 51,
+  "beatmap": "music/THE_BLACK_DEATH_BEATMAP.json",
+  "preview": null,
+  "lufs": -14.0,
+  "true_peak_dbtp": -1.43
+ },
+ "film": {
+  "final": null,
+  "frames": null,
+  "duration_s": null
+ },
+ "engine": "gen2 (Dead Queen V2 stack)",
+ "narration_voice": "bm_george"
+}

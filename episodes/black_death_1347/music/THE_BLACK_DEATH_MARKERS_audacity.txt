@@ -1,0 +1,107 @@
+0.0000	0.0000	[OPENING] distant church bell, the cascade on a lone lute, bells answer with the toll
+3.5294	3.5294	[FIRST DROP] the gurdy explodes in with the hook; four-on-the-floor, bouncing bass
+17.6471	17.6471	[DEVELOPMENT] flute responses, darbuka, then the B theme climbs (the cascade inverted)
+31.7647	31.7647	[THE TOLL] the great bells ring the toll; the street empties
+33.5294	33.5294	[DARK PROGRESSION] Phrygian: E becomes Eb, the toll slips onto Eb; organ and great bells
+47.6471	47.6471	[BUILD] A7 arpeggio climbs, rope-snare roll, the kick drops on beat 4
+49.4118	49.4118	[SECOND DROP] hook doubled by fiddle and low gurdy, recorder descant, driving bass
+63.5294	63.5294	[STOP] tutti hit on the downbeat, the great bell rings alone, frame-drum pickup
+65.2941	65.2941	[FINAL CLIMAX] everything: carillon doubles the cascade, organ, descant, great bells, peak answer
+79.4118	79.4118	[TAG] the toll on Bb then on A, tutti, great bells; rope-snare fill
+81.1765	81.1765	[ENDING] the hook one last time, groove to the end, Phrygian cadence Eb-A-D, distant bell
+88.2353	88.2353	[RESOLUTION] final hit on an open D fifth; great bell D and a distant bell ring out to 90 s
+0.0000	0.0000	bell: church bell 50
+0.0000	0.0000	hook: cascade on lute (intro)
+1.7647	1.7647	toll: bells toll D-A-D
+2.6471	2.6471	swell: reverse-bell swell into bar 3
+3.0882	3.0882	fill: frame-drum pickup
+3.5294	3.5294	bell: church bell 50
+3.5294	3.5294	hook: call cascade
+3.5294	3.5294	impact: impact bar 3
+5.2941	5.2941	bell: church bell 50
+5.2941	5.2941	toll: toll on 74
+7.0588	7.0588	hook: ans cascade
+8.8235	8.8235	bell: church bell 50
+8.8235	8.8235	toll: toll on 74
+10.5882	10.5882	hook: call cascade
+12.3529	12.3529	bell: church bell 50
+12.3529	12.3529	toll: toll on 74
+14.1176	14.1176	hook: ans cascade
+15.8824	15.8824	bell: church bell 50
+15.8824	15.8824	toll: toll on 74
+17.2059	17.2059	fill: rope-snare fill
+17.6471	17.6471	hook: call cascade
+19.4118	19.4118	bell: church bell 50
+19.4118	19.4118	toll: toll on 74
+21.1765	21.1765	hook: ans cascade
+22.9412	22.9412	bell: church bell 50
+22.9412	22.9412	toll: toll on 74
+24.2647	24.2647	fill: darbuka fill
+24.7059	24.7059	hook: B theme: the climb
+26.4706	26.4706	phrase: phrase downbeat bar 16 (DEVELOPMENT)
+28.2353	28.2353	hook: B theme: the climb, higher
+30.8824	30.8824	fill: tom fill
+31.7647	31.7647	bell: church bell 50
+32.6471	32.6471	fill: tom fill
+32.6471	32.6471	swell: reverse-bell swell into bar 20
+33.5294	33.5294	bell: church bell 50
+33.5294	33.5294	hook: dark call cascade
+33.5294	33.5294	impact: impact bar 20
+35.2941	35.2941	bell: church bell 51
+35.2941	35.2941	toll: toll on 75
+37.0588	37.0588	bell: church bell 46
+37.0588	37.0588	hook: ans cascade
+38.8235	38.8235	toll: toll on 74
+40.1471	40.1471	fill: frame-drum pickup
+40.5882	40.5882	bell: church bell 50
+40.5882	40.5882	hook: dark call cascade
+42.3529	42.3529	bell: church bell 51
+42.3529	42.3529	toll: toll on 75
+44.1176	44.1176	bell: church bell 46
+44.1176	44.1176	hook: ans cascade
+45.8824	45.8824	toll: toll on 74
+47.2059	47.2059	fill: rope-snare fill
+48.5294	48.5294	swell: reverse-bell swell into bar 29
+48.9706	48.9706	stop: kick drop beat 4 (pre-drop)
+49.4118	49.4118	bell: church bell 50
+49.4118	49.4118	hook: call cascade
+49.4118	49.4118	impact: impact bar 29
+51.1765	51.1765	toll: toll on 74
+52.9412	52.9412	hook: ans cascade
+54.7059	54.7059	toll: toll on 74
+56.0294	56.0294	fill: darbuka fill
+56.4706	56.4706	hook: call cascade
+58.2353	58.2353	toll: toll on 74
+59.5588	59.5588	fill: frame-drum pickup
+60.0000	60.0000	hook: ans cascade
+61.7647	61.7647	toll: toll on 74
+63.5294	63.5294	bell: church bell 50
+63.5294	63.5294	impact: impact bar 37
+63.7500	63.7500	freeze: stop-time: bell alone (freeze until beat 4)
+64.8529	64.8529	fill: frame-drum pickup
+65.2941	65.2941	bell: church bell 50
+65.2941	65.2941	hook: call cascade
+65.2941	65.2941	impact: impact bar 38
+67.0588	67.0588	bell: church bell 50
+67.0588	67.0588	toll: toll on 74
+68.8235	68.8235	hook: ans cascade
+70.5882	70.5882	toll: toll on 74
+71.4706	71.4706	fill: tom fill
+72.3529	72.3529	hook: call cascade
+74.1176	74.1176	bell: church bell 50
+74.1176	74.1176	toll: toll on 74
+75.8824	75.8824	hook: ans cascade
+77.2059	77.2059	peak: climax: the answer climbs A5-C#6-D6
+77.6471	77.6471	toll: toll on 86
+79.4118	79.4118	bell: church bell 46
+80.2941	80.2941	bell: church bell 45
+80.7353	80.7353	fill: rope-snare fill
+81.1765	81.1765	hook: call cascade
+82.9412	82.9412	toll: toll on 74
+84.7059	84.7059	hook: ans cascade (last)
+86.4706	86.4706	bell: church bell 51
+86.4706	86.4706	toll: toll slips to Eb, then the A7 run
+87.7941	87.7941	fill: frame-drum pickup
+88.2353	88.2353	bell: church bell 50
+88.2353	88.2353	final: final hit: open fifth D + great bell
+89.1176	89.1176	bell: distant bell (last sound)

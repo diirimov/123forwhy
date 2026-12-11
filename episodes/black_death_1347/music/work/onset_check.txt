@@ -1,0 +1,4 @@
+kick: 187 logged, 100 % matched by an audio onset within 30 ms (spectral-flux onsets, 30-200 Hz, backtracked); matched offset median -10.4 ms, 95 % within 15.0 ms
+bells: 56 logged, 100 % matched by an audio onset within 30 ms (spectral-flux onsets, 150-3000 Hz, backtracked); matched offset median -0.7 ms, 95 % within 10.0 ms
+gurdy notes: 298 logged, 100 % matched by an audio onset within 30 ms (spectral-flux onsets, 300-4000 Hz, backtracked); matched offset median -2.5 ms, 95 % within 8.9 ms
+accents (rank<=3): 107, max gap 2.65 s, mean gap 0.84 s
