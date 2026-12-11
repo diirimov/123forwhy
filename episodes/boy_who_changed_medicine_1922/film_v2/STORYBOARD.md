@@ -41,8 +41,8 @@ Generated from the live page (`node tools/shot_timeline.js film.html SHOT_TIMELI
 | 35 | 52.836 | 53.731 | 3170–3223 | body: warm | Insulin let sugar in. / Energy returned. · Day by day, / he grew stronger. |
 | 36 | 53.731 | 54.627 | 3224–3277 | the colour returns | Day by day, / he grew stronger. |
 | 37 | 54.627 | 55.522 | 3278–3330 | the grip | Day by day, / he grew stronger. |
-| 38 | 55.522 | 56.418 | 3331–3384 | the first steps: feet to the floor | Day by day, / he grew stronger. · He walked again… / into his mother's arms. |
-| 39 | 56.418 | 57.313 | 3385–3438 | the first steps: standing | He walked again… / into his mother's arms. |
+| 38 | 55.522 | 56.418 | 3331–3384 | he stands up: wide | Day by day, / he grew stronger. · He walked again… / into his mother's arms. |
+| 39 | 56.418 | 57.313 | 3385–3438 | he stands up: closer | He walked again… / into his mother's arms. |
 | 40 | 57.313 | 58.209 | 3439–3492 | the reunion: his mother | He walked again… / into his mother's arms. |
 | 41 | 58.209 | 59.105 | 3493–3545 | the reunion: the embrace | He walked again… / into his mother's arms. |
 | 42 | 59.105 | 60.895 | 3546–3653 | stop-time montage | He walked again… / into his mother's arms. · Because of Leonard, / millions live today. |
