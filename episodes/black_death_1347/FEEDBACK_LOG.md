@@ -24,3 +24,17 @@ own personality; exactly 90 s, groove within 4 s, something new every 4–8 bars
 the first. Avoid sad/funeral/trailer music, slow melodies, excessive bells, oppressive drones, generic EDM presets,
 vocalizations, grinding, long breakdowns. "Do not confuse darkness with sadness." V1 preserved; no animation yet.
 V2 delivered for review (music_v2/README.md): 136 BPM G Dorian, hook F_plague chosen from 5 candidates.
+
+## 2026-12-11 — V2 reviewed: three V3 concept previews requested
+User on V2: "still not good enough. It is more energetic than V1, but it lacks the immediate musical appeal,
+addictive groove, and memorable identity of our Kuru V2 and Tetanus soundtracks. Stop treating this project as a
+medieval tragedy soundtrack. Treat it as a potential viral dance hit." Asked for: analyse Kuru V2 and Tetanus audio
+and code, reuse their techniques with an entirely original melody; a first-3-seconds ladder (0.00 signature melody +
+impact, 0.50 movement, 1.00 bass + percussion groove, 2.00 melodic response, 3.00 full dance energy); "No atmospheric
+introduction. No lonely church bells. No slow buildup. No waiting for the drop. The opening itself must be the hook."
+Three genuinely different concepts: A Medieval Bounce, B Dark Folk Dance, C Medieval Eurodance; 132–140 BPM; can be
+"surprisingly cheerful with a subtle mysterious undertone"; avoid sad/funeral/cinematic/generic medieval, voices,
+grinding, lifeless MIDI, long intros, slow breakdowns. Only three polished 12 s previews; no 90 s track, no animation.
+"Our goal is another Kuru-level musical hit."
+V3 previews delivered for review (music_v3/README.md): A4_bounce (136 E Dorian), B4_spell2 (134 D minor),
+C4_anthem2 (140 A minor/Dorian), chosen from 12 lab sketches.
