@@ -1,0 +1,75 @@
+0.0000	0.0000	[INTRO] the hook from the first offbeat on recorder + lute, kick and hands already dancing
+3.5294	3.5294	[DROP 1] full dance groove: four-on-the-floor, bounce bass on the offbeats, the hook twice
+17.6471	17.6471	[THE FAIR] B theme: the recorder climbs in hemiola, dulcimer 16ths, darbuka; then the gurdy takes the hook
+31.7647	31.7647	[SINISTER TURN] Phrygian Ab: the hook slides onto Ab, a low bell, the octave-hop riff -- still dancing
+45.8824	45.8824	[DROP 2] everyone dances: hook + gurdy + lute + dulcimer 16ths, rolling bass, sleigh bells
+60.0000	60.0000	[BREAK] two bars: bass and hands play the hook alone, then the snare roll and a one-beat kick drop
+63.5294	63.5294	[FINALE] the hook and its counter-hook together, fiddle doubling, the whole band answers
+84.7059	84.7059	[ENDING] the call one last time, a cadence through Eb, the final hit on G and a little bell
+0.2206	0.2206	hook: hook on recorder + lute (intro)
+1.7647	1.7647	phrase: phrase downbeat bar 2 (INTRO)
+3.0882	3.0882	fill: snare fill bar 2
+3.5294	3.5294	impact: impact bar 3
+3.7500	3.7500	hook: hook (call)
+5.2941	5.2941	phrase: phrase downbeat bar 4 (DROP 1)
+7.2794	7.2794	hook: hook (answer, climbs to Bb5)
+8.8235	8.8235	phrase: phrase downbeat bar 6 (DROP 1)
+10.5882	10.5882	layer: hurdy-gurdy joins under the hook, tambourine enters
+10.8088	10.8088	hook: hook (call)
+12.3529	12.3529	phrase: phrase downbeat bar 8 (DROP 1)
+14.3382	14.3382	hook: hook (answer, climbs to Bb5)
+15.8824	15.8824	phrase: phrase downbeat bar 10 (DROP 1)
+17.2059	17.2059	fill: snare fill bar 10
+17.6471	17.6471	theme: B theme: the climb (hemiola)
+19.4118	19.4118	phrase: phrase downbeat bar 12 (THE FAIR)
+21.1765	21.1765	phrase: phrase downbeat bar 13 (THE FAIR)
+22.9412	22.9412	phrase: phrase downbeat bar 14 (THE FAIR)
+24.2647	24.2647	fill: hand-drum fill bar 14
+24.7059	24.7059	layer: the gurdy leads; the recorder giggles in the gaps
+24.9265	24.9265	hook: hook (call)
+26.4706	26.4706	phrase: phrase downbeat bar 16 (THE FAIR)
+28.4559	28.4559	hook: hook (answer, climbs to Bb5)
+30.8824	30.8824	fill: snare fill bar 18
+31.7647	31.7647	impact: impact bar 19
+31.7647	31.7647	bell: low bell G3: the sinister turn
+31.9853	31.9853	hook: hook (call)
+33.5294	33.5294	phrase: phrase downbeat bar 20 (SINISTER TURN)
+35.5147	35.5147	hook: hook (answer, climbs to Bb5)
+37.0588	37.0588	phrase: phrase downbeat bar 22 (SINISTER TURN)
+38.8235	38.8235	theme: octave-hop riff: gurdy calls, recorder answers
+40.5882	40.5882	phrase: phrase downbeat bar 24 (SINISTER TURN)
+42.3529	42.3529	phrase: phrase downbeat bar 25 (SINISTER TURN)
+45.0000	45.0000	freeze: stop-time: the bell alone (bar 26 beats 3-4)
+45.6618	45.6618	fill: snare fill bar 26
+45.8824	45.8824	impact: impact bar 27
+46.1029	46.1029	hook: hook (call)
+47.6471	47.6471	phrase: phrase downbeat bar 28 (DROP 2)
+49.6324	49.6324	hook: hook (answer, climbs to Bb5)
+51.1765	51.1765	phrase: phrase downbeat bar 30 (DROP 2)
+52.9412	52.9412	layer: second recorder joins a third below the hook
+53.1618	53.1618	hook: hook (call)
+54.7059	54.7059	phrase: phrase downbeat bar 32 (DROP 2)
+56.6912	56.6912	hook: hook (answer, climbs to Bb5)
+59.1176	59.1176	fill: hand-drum fill bar 34
+62.2059	62.2059	fill: snare fill bar 36
+63.0882	63.0882	freeze: kick drop on beat 4 before the finale
+63.5294	63.5294	impact: impact bar 37
+63.5294	63.5294	theme: counter-hook: the B climbs interlock with the hook
+63.7500	63.7500	hook: hook (call)
+65.2941	65.2941	phrase: phrase downbeat bar 38 (FINALE)
+67.2794	67.2794	hook: hook (answer, climbs to Bb5)
+68.8235	68.8235	phrase: phrase downbeat bar 40 (FINALE)
+70.5882	70.5882	layer: fiddle doubles the hook, descant harmony
+70.8088	70.8088	hook: hook (call)
+72.3529	72.3529	phrase: phrase downbeat bar 42 (FINALE)
+74.3382	74.3382	hook: hook (answer, climbs to Bb5)
+75.8824	75.8824	phrase: phrase downbeat bar 44 (FINALE)
+77.2059	77.2059	fill: snare fill bar 44
+77.6471	77.6471	peak: everything: hook, counter-hook, giggles, bells in the gaps
+77.8676	77.8676	hook: hook (call)
+79.4118	79.4118	phrase: phrase downbeat bar 46 (FINALE)
+81.3971	81.3971	hook: hook (answer, climbs to Bb5)
+83.8235	83.8235	fill: snare fill bar 48
+86.4706	86.4706	phrase: phrase downbeat bar 50 (ENDING)
+88.2353	88.2353	final: final hit on G: recorder, gurdy, lute strum, bass, bell
+89.1176	89.1176	bell: a little bell, distant
