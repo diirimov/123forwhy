@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script>
+<script src="tt_sheet.js"></script>
+<script>
+window.ready = sheetFonts();
+window.renderFrame = function (t) {
+  const page = location.hash.slice(1) || 'p1', E = TT_PERS.smith, Lt = Object.assign({}, LIGHTS.fire, { x: -0.6 });
+  if (page === 'p1') {
+    const x = sheetInit('EMIL · EXPRESSION SHEET', 'KURU V3 face rig, extended: lockjaw (trismus) and risus sardonicus channels');
+    const L = [['neutral', 'neutral'], ['work', 'at the anvil'], ['content', 'home, content'], ['laugh', 'laughing with Lena'], ['pain', 'the nail (day 0)'], ['unease', 'day 6: unease'],
+               ['stiff', 'stiff jaw, chewing'], ['attempt', 'LOCKJAW: tries to open'], ['panic', 'panic: cannot open'], ['risus', 'RISUS SARDONICUS'], ['spasm', 'spasm peak (on the CLANG)'], ['trapped', 'trapped, fully conscious']];
+    L.forEach(([k, lab], i) => { const cx = 190 + (i % 3) * 350, cy = 330 + Math.floor(i / 3) * 420;
+      cell(x, cx, cy, 320, 350, lab, c => { ttFace(c, cx, cy - 10, 0.66, E, Object.assign({ blink: 0 }, TT_EX[k]), Lt, 1.3 + i * 0.37); }, { note: ['', '', '', '', 'pre-disease wince', 'incubation ends', 'early trismus', 'jaw locked: quivers mm', 'jaw locked', 'grin + fear eyes', 'neck cords, head back', 'tears, eyes still alive'][i] }); });
+  } else if (page === 'p2') {
+    const x = sheetInit('LOCKJAW · ANIMATION STRIP', 'ttLockjaw(u): intention → effort → the jaw quivers a few millimetres → fails → panic');
+    const U = [0.05, 0.25, 0.42, 0.6, 0.78, 0.95], labs = ['intention', 'effort begins', 'max effort: 2-3 mm', 'it will not open', 'realisation', 'panic'];
+    U.forEach((u, i) => { const cx = 190 + (i % 3) * 350, cy = 360 + Math.floor(i / 3) * 440, tt = 2 + u * 2.6;
+      cell(x, cx, cy, 320, 380, (i + 1) + '. ' + labs[i], c => ttFace(c, cx, cy - 10, 0.7, E, Object.assign({ blink: 0 }, ttLockjaw(u, tt)), Lt, tt), { note: 'u = ' + u.toFixed(2) + ' · t = ' + (u * 2.6).toFixed(2) + ' s' }); });
+    sheetText(x, 'RISUS SARDONICUS · ONSET', 540, 1100, { align: 'center', font: '700 26px Cinzel', col: '#f0c070' });
+    [0.0, 0.45, 1.0].forEach((u, i) => { const cx = 190 + i * 350, cy = 1310;
+      cell(x, cx, cy, 320, 380, ['unease', 'the grin creeps in', 'full risus'][i], c => ttFace(c, cx, cy - 10, 0.7, E, Object.assign({ blink: 0 }, ttRisusOnset(u, 3)), Lt, 3 + u)); });
+    // the jaw graph: what he tries vs what the locked jaw allows (ttLockjaw over 2.6 s)
+    const gx = 120, gy = 1620, gw = 840, gh = 220;
+    sheetText(x, 'JAW: ATTEMPT vs ACTUAL OPENING', 540, 1585, { align: 'center', font: '700 22px Cinzel', col: '#f0c070' });
+    x.fillStyle = 'rgba(30,20,14,0.8)'; x.fillRect(gx, gy, gw, gh); x.strokeStyle = 'rgba(232,180,90,0.4)'; x.strokeRect(gx, gy, gw, gh);
+    const plot = (f, c, w) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); for (let k = 0; k <= 200; k++) { const u = k / 200, e = ttLockjaw(u, 2 + u * 2.6), v = f(e, u); const X = gx + u * gw, Y = gy + gh - v * gh * 0.9; k ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); };
+    plot(e => e.jaw, '#f2c063', 4);
+    plot((e, u) => { const q = 0.035 * Math.sin((2 + u * 2.6) * 31) * clamp(e.strain); return clamp(Math.min(e.jaw, 1 - 0.96 * e.lock) + q); }, '#ff5a46', 4);
+    sheetText(x, '— what he tries (jaw command)', gx + 20, gy + 30, { font: '700 17px Inter', col: '#f2c063' });
+    sheetText(x, '— what the locked jaw allows: a few millimetres, quivering', gx + 20, gy + 56, { font: '700 17px Inter', col: '#ff5a46' });
+    ['intention', 'effort', 'fails', 'panic'].forEach((l, i) => sheetText(x, l, gx + [0.06, 0.3, 0.65, 0.88][i] * gw, gy + gh + 24, { align: 'center', font: '500 16px Inter', col: '#b8a488' }));
+  } else {
+    const x = sheetInit('FAMILY · PHYSICIAN · EXPRESSIONS', 'Anna (wife) · Lena (daughter, 7) · the village doctor · breathing crisis');
+    const L = [[TT_PERS.anna, 'content', 'Anna · content'], [TT_PERS.anna, 'fear', 'Anna · fear'], [TT_PERS.anna, 'grief', 'Anna · grief'],
+               [TT_PERS.lena, 'laugh', 'Lena · laughing'], [TT_PERS.lena, 'fear', 'Lena · frightened'], [TT_PERS.lena, 'neutral', 'Lena · neutral'],
+               [TT_PERS.doc, 'neutral', 'doctor · neutral'], [TT_PERS.doc, 'grave', 'doctor · grave'], [TT_PERS.doc, 'hope', 'doctor · hope'],
+               [E, 'breathless', 'Emil · breathing fails'], [E, 'exhausted', 'Emil · exhausted'], [E, 'content', 'Emil · alive (modern ending)']];
+    L.forEach(([P, k, lab], i) => { const cx = 190 + (i % 3) * 350, cy = 330 + Math.floor(i / 3) * 420;
+      cell(x, cx, cy, 320, 350, lab, c => ttFace(c, cx, cy - 10, P.child ? 0.62 : 0.66, P, Object.assign({ blink: 0 }, TT_EX[k]), Lt, 2 + i * 0.3)); });
+  }
+};
+</script></body></html>
