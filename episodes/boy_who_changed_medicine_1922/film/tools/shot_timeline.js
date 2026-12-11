@@ -6,4 +6,4 @@ const { chromium } = require('playwright'); const path = require('path'), fs = r
   const r = await p.evaluate(() => ({ shots: SHOTS.map((s, i) => ({ n: i + 1, a: +s.a.toFixed(3), b: +s.b.toFixed(3), f0: Math.round(s.a * 60), f1: Math.round(s.b * 60) - 1, name: s.name || '' })),
     captions: CAPS.map(c => ({ in: c.a ?? c.t0 ?? c.start, out: c.b ?? c.t1 ?? c.end, text: (c.lines || c.text || []).join ? (c.lines || c.text).join(' / ') : String(c.lines || c.text) })) }));
   r.shots.forEach(s => { s.captions = r.captions.filter(c => c.in < s.b && c.out > s.a).map(c => c.text); });
-  fs.writeFileSync(out, JSON.stringify({ duration: 65.294, frames: 3918, fps: 60, shots: r.shots }, null, 1)); console.log(r.shots.length, 'shots'); await b.close(); })();
+  fs.writeFileSync(out, JSON.stringify({ duration: 62.687, frames: 3761, fps: 60, shots: r.shots }, null, 1)); console.log(r.shots.length, 'shots'); await b.close(); })();

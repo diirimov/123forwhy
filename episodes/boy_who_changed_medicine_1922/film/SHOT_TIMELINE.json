@@ -1,0 +1,433 @@
+{
+ "duration": 62.687,
+ "frames": 3761,
+ "fps": 60,
+ "shots": [
+  {
+   "n": 1,
+   "a": 0,
+   "b": 1.791,
+   "f0": 0,
+   "f1": 106,
+   "name": "dying ECU",
+   "captions": [
+    "In 1922, a 14-year-old boy / was dying from diabetes…"
+   ]
+  },
+  {
+   "n": 2,
+   "a": 1.791,
+   "b": 2.687,
+   "f0": 107,
+   "f1": 160,
+   "name": "hands",
+   "captions": [
+    "In 1922, a 14-year-old boy / was dying from diabetes…"
+   ]
+  },
+  {
+   "n": 3,
+   "a": 2.687,
+   "b": 3.582,
+   "f0": 161,
+   "f1": 214,
+   "name": "bedside",
+   "captions": [
+    "In 1922, a 14-year-old boy / was dying from diabetes…"
+   ]
+  },
+  {
+   "n": 4,
+   "a": 3.582,
+   "b": 5.373,
+   "f0": 215,
+   "f1": 321,
+   "name": "title vial",
+   "captions": [
+    "In 1922, a 14-year-old boy / was dying from diabetes…",
+    "Then one injection / changed medicine forever."
+   ]
+  },
+  {
+   "n": 5,
+   "a": 5.373,
+   "b": 7.164,
+   "f0": 322,
+   "f1": 429,
+   "name": "the drop",
+   "captions": [
+    "Then one injection / changed medicine forever."
+   ]
+  },
+  {
+   "n": 6,
+   "a": 7.164,
+   "b": 8.955,
+   "f0": 430,
+   "f1": 536,
+   "name": "the catch",
+   "captions": [
+    "Then one injection / changed medicine forever.",
+    "Leonard Thompson / of Toronto, Canada."
+   ]
+  },
+  {
+   "n": 7,
+   "a": 8.955,
+   "b": 10.746,
+   "f0": 537,
+   "f1": 644,
+   "name": "father and son",
+   "captions": [
+    "Leonard Thompson / of Toronto, Canada."
+   ]
+  },
+  {
+   "n": 8,
+   "a": 10.746,
+   "b": 12.537,
+   "f0": 645,
+   "f1": 751,
+   "name": "supper",
+   "captions": [
+    "A happy, ordinary boy… / until he fell ill."
+   ]
+  },
+  {
+   "n": 9,
+   "a": 12.537,
+   "b": 14.328,
+   "f0": 752,
+   "f1": 859,
+   "name": "the first thirst",
+   "captions": [
+    "A happy, ordinary boy… / until he fell ill."
+   ]
+  },
+  {
+   "n": 10,
+   "a": 14.328,
+   "b": 16.119,
+   "f0": 860,
+   "f1": 966,
+   "name": "three glasses",
+   "captions": [
+    "An endless thirst. / Glass after glass."
+   ]
+  },
+  {
+   "n": 11,
+   "a": 16.119,
+   "b": 17.91,
+   "f0": 967,
+   "f1": 1074,
+   "name": "the mirror",
+   "captions": [
+    "An endless thirst. / Glass after glass.",
+    "He grew weak / and painfully thin."
+   ]
+  },
+  {
+   "n": 12,
+   "a": 17.91,
+   "b": 19.701,
+   "f0": 1075,
+   "f1": 1181,
+   "name": "exhausted",
+   "captions": [
+    "He grew weak / and painfully thin."
+   ]
+  },
+  {
+   "n": 13,
+   "a": 19.701,
+   "b": 21.492,
+   "f0": 1182,
+   "f1": 1289,
+   "name": "Benedict's test",
+   "captions": [
+    "Diabetes. In 1922, / a death sentence."
+   ]
+  },
+  {
+   "n": 14,
+   "a": 21.492,
+   "b": 23.284,
+   "f0": 1290,
+   "f1": 1396,
+   "name": "body: food to sugar",
+   "captions": [
+    "Diabetes. In 1922, / a death sentence.",
+    "Food becomes sugar / in his blood…"
+   ]
+  },
+  {
+   "n": 15,
+   "a": 23.284,
+   "b": 25.075,
+   "f0": 1397,
+   "f1": 1503,
+   "name": "blood: sugar flood",
+   "captions": [
+    "Food becomes sugar / in his blood…"
+   ]
+  },
+  {
+   "n": 16,
+   "a": 25.075,
+   "b": 26.866,
+   "f0": 1504,
+   "f1": 1611,
+   "name": "cell: locked",
+   "captions": [
+    "Without insulin, / his cells can't use it."
+   ]
+  },
+  {
+   "n": 17,
+   "a": 26.866,
+   "b": 28.657,
+   "f0": 1612,
+   "f1": 1718,
+   "name": "tissue: darkness",
+   "captions": [
+    "Without insulin, / his cells can't use it."
+   ]
+  },
+  {
+   "n": 18,
+   "a": 28.657,
+   "b": 30.448,
+   "f0": 1719,
+   "f1": 1826,
+   "name": "wasting",
+   "captions": [
+    "Starved of fuel, his body / consumed itself."
+   ]
+  },
+  {
+   "n": 19,
+   "a": 30.448,
+   "b": 32.239,
+   "f0": 1827,
+   "f1": 1933,
+   "name": "the ward",
+   "captions": [
+    "Starved of fuel, his body / consumed itself."
+   ]
+  },
+  {
+   "n": 20,
+   "a": 32.239,
+   "b": 34.03,
+   "f0": 1934,
+   "f1": 2041,
+   "name": "the tiny tray",
+   "captions": [
+    "The only treatment: / a starvation diet."
+   ]
+  },
+  {
+   "n": 21,
+   "a": 34.03,
+   "b": 35.821,
+   "f0": 2042,
+   "f1": 2148,
+   "name": "the spoonful",
+   "captions": [
+    "The only treatment: / a starvation diet."
+   ]
+  },
+  {
+   "n": 22,
+   "a": 35.821,
+   "b": 37.612,
+   "f0": 2149,
+   "f1": 2256,
+   "name": "the scale",
+   "captions": [
+    "At 14, he weighed / just 65 pounds."
+   ]
+  },
+  {
+   "n": 23,
+   "a": 37.612,
+   "b": 39.403,
+   "f0": 2257,
+   "f1": 2363,
+   "name": "the vigil",
+   "captions": [
+    "At 14, he weighed / just 65 pounds.",
+    "He was slipping away."
+   ]
+  },
+  {
+   "n": 24,
+   "a": 39.403,
+   "b": 41.194,
+   "f0": 2364,
+   "f1": 2471,
+   "name": "slipping away",
+   "captions": [
+    "He was slipping away."
+   ]
+  },
+  {
+   "n": 25,
+   "a": 41.194,
+   "b": 42.985,
+   "f0": 2472,
+   "f1": 2578,
+   "name": "Banting and Best",
+   "captions": [
+    "Banting and Best / had discovered insulin."
+   ]
+  },
+  {
+   "n": 26,
+   "a": 42.985,
+   "b": 44.776,
+   "f0": 2579,
+   "f1": 2686,
+   "name": "the extract",
+   "captions": [
+    "Banting and Best / had discovered insulin."
+   ]
+  },
+  {
+   "n": 27,
+   "a": 44.776,
+   "b": 46.567,
+   "f0": 2687,
+   "f1": 2793,
+   "name": "the parents say yes",
+   "captions": [
+    "His parents said yes / to an experiment."
+   ]
+  },
+  {
+   "n": 28,
+   "a": 46.567,
+   "b": 47.91,
+   "f0": 2794,
+   "f1": 2874,
+   "name": "the syringe",
+   "captions": [
+    "His parents said yes / to an experiment."
+   ]
+  },
+  {
+   "n": 29,
+   "a": 47.91,
+   "b": 48.358,
+   "f0": 2875,
+   "f1": 2900,
+   "name": "the injection",
+   "captions": [
+    "January 1922: / the first injection."
+   ]
+  },
+  {
+   "n": 30,
+   "a": 48.358,
+   "b": 50.149,
+   "f0": 2901,
+   "f1": 3008,
+   "name": "blood: insulin",
+   "captions": [
+    "January 1922: / the first injection."
+   ]
+  },
+  {
+   "n": 31,
+   "a": 50.149,
+   "b": 51.94,
+   "f0": 3009,
+   "f1": 3115,
+   "name": "cell: unlocked",
+   "captions": [
+    "January 1922: / the first injection.",
+    "Insulin let sugar in. / Energy returned."
+   ]
+  },
+  {
+   "n": 32,
+   "a": 51.94,
+   "b": 52.836,
+   "f0": 3116,
+   "f1": 3169,
+   "name": "tissue: light",
+   "captions": [
+    "Insulin let sugar in. / Energy returned."
+   ]
+  },
+  {
+   "n": 33,
+   "a": 52.836,
+   "b": 53.731,
+   "f0": 3170,
+   "f1": 3223,
+   "name": "body: warm",
+   "captions": [
+    "Insulin let sugar in. / Energy returned."
+   ]
+  },
+  {
+   "n": 34,
+   "a": 53.731,
+   "b": 55.522,
+   "f0": 3224,
+   "f1": 3330,
+   "name": "the colour returns",
+   "captions": [
+    "He came back / to life."
+   ]
+  },
+  {
+   "n": 35,
+   "a": 55.522,
+   "b": 57.313,
+   "f0": 3331,
+   "f1": 3438,
+   "name": "the hug",
+   "captions": [
+    "He came back / to life.",
+    "One boy proved / insulin saves lives."
+   ]
+  },
+  {
+   "n": 36,
+   "a": 57.313,
+   "b": 59.105,
+   "f0": 3439,
+   "f1": 3545,
+   "name": "the father's tears",
+   "captions": [
+    "One boy proved / insulin saves lives."
+   ]
+  },
+  {
+   "n": 37,
+   "a": 59.105,
+   "b": 60.895,
+   "f0": 3546,
+   "f1": 3653,
+   "name": "stop-time montage",
+   "captions": [
+    "One boy proved / insulin saves lives.",
+    "Because of Leonard, / millions live today."
+   ]
+  },
+  {
+   "n": 38,
+   "a": 60.895,
+   "b": 62.687,
+   "f0": 3654,
+   "f1": 3760,
+   "name": "the family",
+   "captions": [
+    "Because of Leonard, / millions live today."
+   ]
+  }
+ ]
+}
