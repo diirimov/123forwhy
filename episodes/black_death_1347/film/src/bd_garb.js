@@ -30,11 +30,13 @@ function bdHeadwear(ctx, P, e, Lt, t, small) {
     const faceHole = (rx, ry, cy) => { ctx.moveTo(sx + rx, cy); ctx.ellipse(sx, cy, rx, ry, 0, 0, TAU, true); };
     if (kind === 'hood' || kind === 'cowl') {
         // the hood: a deep fabric frame around the face that closes into a cape over the shoulders
-        const R = 232 * w, top = -340, bot = 430;
+        // head dome, sides close in at the neck, then the cape flares over the shoulders to a dagged (scalloped) hem
+        const R = 232 * w, top = -340, bot = 470, CW = R * 1.78;
         ctx.beginPath();
-        ctx.moveTo(sx * 0.4 - R * 1.25, bot); ctx.quadraticCurveTo(sx * 0.6 - R * 1.08, 160, sx * 0.7 - R, -60);
+        ctx.moveTo(sx * 0.3 - CW, bot); ctx.quadraticCurveTo(sx * 0.5 - R * 1.25, 300, sx * 0.6 - R * 0.98, 200); ctx.quadraticCurveTo(sx * 0.7 - R * 1.06, 40, sx * 0.7 - R, -60);
         ctx.quadraticCurveTo(sx * 0.8 - R * 0.95, top + 10, sx * 0.9 - 30, top); ctx.quadraticCurveTo(sx + R * 0.95, top + 20, sx + R, -60);
-        ctx.quadraticCurveTo(sx * 0.6 + R * 1.08, 160, sx * 0.4 + R * 1.25, bot); ctx.quadraticCurveTo(sx * 0.3, bot + 30, sx * 0.4 - R * 1.25, bot);
+        ctx.quadraticCurveTo(sx * 0.7 + R * 1.06, 40, sx * 0.6 + R * 0.98, 200); ctx.quadraticCurveTo(sx * 0.5 + R * 1.25, 300, sx * 0.3 + CW, bot);
+        const nD = 9; for (let i = 1; i <= nD; i++) { const xa = sx * 0.3 + CW - (2 * CW) * (i - 0.5) / nD, xb = sx * 0.3 + CW - (2 * CW) * i / nD; ctx.quadraticCurveTo(xa, bot + 46 + sway * 0.4, xb, bot); }
         faceHole(168 * w, 238, 4);
         ctx.fillStyle = bdCloth(ctx, c, lx, -R * 1.2, R * 1.2); ctx.fill('evenodd');
         ctx.strokeStyle = BD_INK; ctx.lineWidth = lw; ctx.stroke();
@@ -45,7 +47,7 @@ function bdHeadwear(ctx, P, e, Lt, t, small) {
         ctx.strokeStyle = col(tint(c, 0.0), 0.5); ctx.lineWidth = small ? 5 : 3; ctx.beginPath(); ctx.ellipse(sx, 4, 182 * w, 252, 0, Math.PI * 1.1, Math.PI * 1.6); ctx.stroke();
         // folds on the cape
         ctx.strokeStyle = col(shade(c, 0.6), 0.55); ctx.lineWidth = small ? 6 : 3;
-        for (const k of [-1, -0.5, 0.5, 1]) { ctx.beginPath(); ctx.moveTo(sx * 0.6 + k * 150, 250); ctx.quadraticCurveTo(sx * 0.5 + k * 190 + sway * 0.3, 330, sx * 0.4 + k * 230, bot - 4); ctx.stroke(); }
+        for (const k of [-1, -0.55, 0.55, 1]) { ctx.beginPath(); ctx.moveTo(sx * 0.6 + k * 170, 230); ctx.quadraticCurveTo(sx * 0.5 + k * 250 + sway * 0.3, 330, sx * 0.3 + k * 330, bot - 4); ctx.stroke(); }
         if (kind === 'cowl') { ctx.strokeStyle = col(shade(c, 0.6), 0.5); ctx.beginPath(); ctx.moveTo(sx, top + 4); ctx.lineTo(sx * 0.9, -250); ctx.stroke(); }
         return;
     }

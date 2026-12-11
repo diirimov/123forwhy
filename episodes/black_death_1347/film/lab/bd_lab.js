@@ -28,3 +28,4 @@ LAB.town = (ctx, t) => {
   const Lt = { x: 0.55, key: '#ffd8a0', amb: '#303848', rim: '#a9bcff', rimK: 0.6, k: 1 };
   for (let i = 0; i < 18; i++) { const r = Math.floor(i / 6), c = i % 6; ttFigure(ctx, 100 + c * 176, 700 + r * 600, 0.5, bdTownsperson(i + 1), ttIdlePose(t + i, { turn: 0.25 }), Lt, t); }
 };
+LAB.set = (ctx, t, a) => { const cam = { x: 0, y: 0, z: 1, r: 0 }; const fn = { street: ttStreetW, home: ttHomeW, room: ttRoomW, micro: ttMicroM, chest: ttChestM, clinic: ttClinic }[a.n]; fn(ctx, t, cam, a.o || {}); };

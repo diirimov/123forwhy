@@ -48,8 +48,8 @@ Object.assign(TT_EX, {
 });
 // seeded townsperson: sex, age, build, skin, headwear and clothes vary; never two identical in a row
 const BD_TOWN_COL = ['#7a5a3a', '#5a6a4a', '#8a6a3a', '#4a5a6a', '#6a3a2e', '#7a7058', '#3e4a3a', '#8a7a5a', '#5a4a5e', '#9a6a40'];
-function bdTownsperson(seed) {
-    const r = rngFrom(seed * 7919 + 13), f = r() < 0.5, kid = r() < 0.12, age = kid ? 0 : r() * 0.8;
+function bdTownsperson(seed, o = {}) {   // o.sex: 'm' | 'f' forces it; o.adult: no children; o.head forces the headwear
+    const r = rngFrom(seed * 7919 + 13), f0 = r() < 0.5, k0 = r() < 0.12, f = o.sex ? o.sex === 'f' : f0, kid = o.adult ? false : k0, age = kid ? 0 : r() * 0.8;
     const skins = [BD_SKIN.piero, BD_SKIN.agnese, BD_SKIN.sailor, BD_SKIN.pale, BD_SKIN.asia, TT_SKIN.old, TT_SKIN.anna, TT_SKIN.smith];
     const hairC = ['#2a1a12', '#5a3020', '#7a5a3a', '#3a2a1a', '#9a948c', '#1a120c', '#8a5a2a'][Math.floor(r() * 7)];
     const c1 = BD_TOWN_COL[Math.floor(r() * BD_TOWN_COL.length)], c2 = BD_TOWN_COL[Math.floor(r() * BD_TOWN_COL.length)];
@@ -60,6 +60,7 @@ function bdTownsperson(seed) {
     else if (f) Object.assign(P, { hair: 'bun', head: r() < 0.55 ? 'veil' : 'kerchief', headCol: r() < 0.5 ? undefined : '#d8c8a8', outfit: 'dress', colors: { dress: c1, apron: r() < 0.5 ? '#d8ccb2' : c1, shawl: c2, boots: '#1e1610' } });
     else Object.assign(P, { hair: r() < 0.5 ? 'tousled' : 'side', head: r() < 0.45 ? 'hood' : r() < 0.6 ? 'coif' : 'none', headCol: ['#5a4632', '#6a3a2a', '#4a5a4a', '#7a6a4a', '#3a3a4a'][Math.floor(r() * 5)],
         moustache: r() < 0.3 ? 0.7 : 0, outfit: 'smith', colors: { tunic: true, shirt: c1, trousers: c2 === c1 ? '#4a3e34' : c2, boots: '#24180f', belt: '#3a2416', purse: r() < 0.5 } });
+    if (o.head) P.head = o.head;
     P.medieval = true; P.collar = P.colors.shirt || P.colors.dress;
     return P;
 }
