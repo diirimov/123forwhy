@@ -1,15 +1,15 @@
 # TASKS — THE BLACK DEATH (tick as done; keep in step with PROGRESS.md)
 
 ## Stage 1 — Soundtrack (concept B → 90 s)
-- [ ] 1.1 full_B.py: 90 s arrangement from preview B material (preview bars 1-6 kept identical)
-- [ ] 1.2 Render, QA (LUFS, TP, grit, clicks, opening = preview), export THE_BLACK_DEATH_V3_FINAL.wav + stems
-- [ ] 1.3 Beat map JSON + film/src/beat_map.js; mark soundtrack LOCKED; commit
+- [x] 1.1 full_B.py: 90 s arrangement from preview B material (preview bars 1-6 kept identical)
+- [x] 1.2 Render, QA (LUFS, TP, grit, clicks, opening = preview), export THE_BLACK_DEATH_V3_FINAL.wav + stems
+- [x] 1.3 Beat map JSON + film/src/beat_map.js; mark soundtrack LOCKED; commit
 ## Stage 2 — Narration
-- [ ] 2.1 Kokoro bm_george "In thirteen forty-seven, death arrived in Europe on a ship." → film/assets/narration.wav
-- [ ] 2.2 FILM_MIX.wav (duck only under the line, voice clearly above music)
+- [x] 2.1 Kokoro bm_george "In thirteen forty-seven, death arrived in Europe on a ship." → film/assets/narration.wav
+- [x] 2.2 FILM_MIX.wav (duck only under the line, voice clearly above music)
 ## Stage 3 — Film setup
-- [ ] 3.1 Copy template film stack into episodes/black_death_1347/film; study Kuru V2 / Tetanus film source
-- [ ] 3.2 Shot timeline (SHOT_TIMELINE.json + STORYBOARD.md) on the beat map
+- [x] 3.1 Copy template film stack into episodes/black_death_1347/film; study Kuru V2 / Tetanus film source
+- [x] 3.2 Shot timeline (SHOT_TIMELINE.json + STORYBOARD.md) on the beat map
 - [ ] 3.3 Cast: father, mother, child (fictional), sailors, merchants, physicians, clergy, crowd generator; lab sheet
 - [ ] 3.4 Sets: harbour+ship, Central Asian mountains/caravan, market square, family house, church, lab
 ## Stage 4 — Scenes (each renders independently)
