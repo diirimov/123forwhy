@@ -81,6 +81,6 @@ bash tools/qc.sh ../THE_BOY_WHO_CHANGED_MEDICINE_V2_FINAL_1080P60.mp4
 ## QC
 
 Measured on the delivered file (`tools/qc.sh`): 1080×1920, h264, r_frame_rate 60/1, **3761 frames**, duration
-62.686 s, **58.0 MB** (7.77 Mb/s), AAC 48 kHz stereo; **−13.2 LUFS integrated, −1.1 dBFS peak after AAC**; no black
+62.686 s, **58.1 MB** (7.78 Mb/s; V2.1), AAC 48 kHz stereo; **−13.2 LUFS integrated, −1.1 dBFS peak after AAC**; no black
 frames ≥ 0.1 s. The contact sheet of the encoded MP4 (`../THE_BOY_WHO_CHANGED_MEDICINE_V2_FINAL_1080P60_qc_sheet.png`)
 matches the previews.
