@@ -172,9 +172,12 @@ function bd2Range(ctx, x0, y, w, amp, seed, o = {}) {
 }
 
 // silhouette helper: draw fn into a pooled layer, then flatten it to one colour (source-in) with a warm rim offset
-function bd2Silhouette(ctx, key, c0, rim, rimDx, fn) {
+function bd2Silhouette(ctx, key, c0, rim, rimDx, o, fn) {
+    if (typeof o === 'function') { fn = o; o = {}; }
     const L = pooled(key, W, H), lx = L.getContext('2d'); lx.clearRect(0, 0, W, H); lx.setTransform(ctx.getTransform()); fn(lx); lx.setTransform(1, 0, 0, 1, 0, 0);
     const R = pooled(key + 'r', W, H), rx = R.getContext('2d'); rx.clearRect(0, 0, W, H); rx.drawImage(L, 0, 0); rx.globalCompositeOperation = 'source-in'; rx.fillStyle = rim; rx.fillRect(0, 0, W, H); rx.globalCompositeOperation = 'source-over';
     lx.globalCompositeOperation = 'source-in'; lx.fillStyle = c0; lx.fillRect(0, 0, W, H); lx.globalCompositeOperation = 'source-over';
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(R, rimDx, -1.5); ctx.drawImage(L, 0, 0); ctx.restore();
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (o.glow) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(10px)'; ctx.globalAlpha = 0.7; ctx.drawImage(R, rimDx * 2, -4); ctx.restore(); }
+    ctx.drawImage(R, rimDx, -1.5); ctx.drawImage(L, 0, 0); ctx.restore();
 }

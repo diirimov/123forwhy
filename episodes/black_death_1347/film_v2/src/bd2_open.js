@@ -78,9 +78,14 @@ shot(0, BAR_T(2), (ctx, lt, t) => {
         const ex = sailorEx(t), sh = ttJit(t, 0.12 + 0.3 * smooth(span(t, 0.9, 1.3)) * (1 - smooth(span(t, 1.6, 1.9))), 9);
         const bx = fx + sh.x * 0.6, by = fy + sh.y * 0.6 + 4 * Math.sin(TAU * 2.2 * t); bd2SailorBust(ctx, bx, by, 0.95, Object.assign({}, TT_EX0, ex), Lt, t); ttFace(ctx, bx, by, 0.95, SAILOR, ex, Lt, t, { bust: false });
         // the hand: rests on his chest, rises to cover the cough (fingers together, the back of the hand to us)
-        const h = smooth(span(t, 2.05, 2.30)), dn = smooth(span(t, 2.95, 3.4));
-        if (h > 0.01) { const hx = lerp(lerp(fx + 300, fx + 95, h), fx + 150, dn), hy = lerp(lerp(fy + 800, fy + 205, h), fy + 430, dn);
-            armHand(ctx, hx, hy, 1.15, lerp(lerp(0.5, -0.6, h), 0.25, dn), 1, SAILOR.skin, Lt, { curl: lerp(0.95, 0.8, dn), spread: 0.0, armLen: 330 }, '#3e3226', null); }
+        // the hand: a small anticipation dip, an ease-out rise that slightly overshoots, then it rides the coughs
+        // (each cough jolts the fist toward the mouth) and finally sinks to clutch the shirt over the chest
+        const rise = clamp((t - 1.98) / 0.34), h = rise <= 0 ? 0 : (rise < 1 ? 1 - Math.pow(1 - rise, 3) * (1 + 1.6 * rise) : 1);
+        const dip = 0.04 * Math.sin(clamp((t - 1.9) / 0.12) * Math.PI);
+        const jolt = (t >= 2.239 ? Math.exp(-(t - 2.239) / 0.12) * Math.sin(clamp((t - 2.239) / 0.24) * Math.PI) : 0) + 0.8 * (t >= 2.687 ? Math.exp(-(t - 2.687) / 0.12) * Math.sin(clamp((t - 2.687) / 0.24) * Math.PI) : 0);
+        const dn = smooth(span(t, 2.95, 3.45)), hh = clamp(h - dip);
+        if (hh > 0.01) { const hx = lerp(lerp(fx + 300, fx + 95, hh) - 10 * jolt, fx + 160, dn), hy = lerp(lerp(fy + 800, fy + 205, hh) - 14 * jolt, fy + 440, dn) + 6 * Math.sin(TAU * 2.2 * t) * dn;
+            armHand(ctx, hx, hy, 1.15, lerp(lerp(0.5, -0.6, hh) - 0.08 * jolt, 0.2, dn), 1, SAILOR.skin, Lt, { curl: lerp(lerp(0.5, 0.95, hh), 0.85, dn), spread: 0.0, armLen: 330 }, '#3e3226', null); }
         // fever sheen on the brow, caught by the lantern
         ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, fx + 70 * Lt.x, fy - 150, 4, 120, [[0, 'rgba(255,220,180,0.20)'], [1, 'rgba(255,220,180,0)']]); ctx.fillRect(fx - 200, fy - 300, 400, 300); ctx.restore();
     });
@@ -167,7 +172,7 @@ shot(BAR_T(2), BAR_T(3), (ctx, lt, t, dur) => {
     soft(ctx, 'o2far', 4, c => layer(c, cam, 0.3, () => { bd2NightTown(c, t, 1180, { moonX: 640, moonY: 520, seed: 37 }); bd2NightSea(c, t, 1180, 2600, { moonX: 640 }); fogLayer(c, t, 1150, 400, 'rgb(110,120,150)', 0.35, 12, 5, 1.4); glow(c, 640, 760, 900, '#9aa8e0', 0.55, 'screen'); fogLayer(c, t, 900, 600, 'rgb(150,160,200)', 0.3, 14, 6, 1.4); }));
     const sw = bd2Swing(t, 0.3, BAR_T(1) * 0.5, 0.4);
     const retch = 0.5 + 0.5 * Math.sin(t * 5.2);
-    bd2Silhouette(ctx, 'o2sil', '#0a0d16', 'rgba(150,175,235,0.85)', 2.5, cx => layer(cx, cam, 0.85, () => {
+    bd2Silhouette(ctx, 'o2sil', '#0a0d16', 'rgba(160,185,240,0.9)', 3, { glow: 'rgba(120,150,230,0.55)' }, cx => layer(cx, cam, 0.85, () => {
         bdCog(cx, shipX, shipY, ss, t, { sail: 0.62, dir: 1, lantern: false, cross: false, crew: (c, deck) => {
             const P = k => Object.assign({}, bdTownsperson(300 + k, { sex: 'm', adult: true }), { medieval: true });
             // shrouded body on the deck (aft), a kneeling man beside it
@@ -206,7 +211,7 @@ shot(BAR_T(3), BAR_T(4), (ctx, lt, t, dur) => {
     const cam = { x: 30 - lt * 40, y: 20, z: 1.04 + lt * 0.03, r: 0 };
     soft(ctx, 'o3far', 3, c => layer(c, cam, 0.45, () => { bd2NightTown(c, t, 980, { moonX: 920, moonY: 260, seed: 41 }); bd2NightSea(c, t, 980, 2400, { moonX: 920 }); }));
     // the hull (left half) and the gangplank, softened (second plane)
-    soft(ctx, 'o3hull', 2, c => layer(c, cam, 0.75, () => {
+    soft(ctx, 'o3hull', 1.4, c => layer(c, cam, 0.75, () => {
         c.save(); c.beginPath(); c.moveTo(-500, 1330); c.quadraticCurveTo(150, 1360, 520, 1250); c.lineTo(560, 300); c.quadraticCurveTo(100, 240, -500, 260); c.closePath(); c.clip();
         ttFillTile(c, bd2WoodTile('#3a2818', 5), -500, 200, 1100, 1200, 1.3); c.fillStyle = 'rgba(0,0,0,0.4)'; c.fillRect(-500, 200, 1100, 1200);
         for (let k = 0; k < 9; k++) { c.strokeStyle = 'rgba(8,4,2,0.85)'; c.lineWidth = 6; c.beginPath(); c.moveTo(-500, 360 + k * 110); c.quadraticCurveTo(150, 350 + k * 118, 560, 300 + k * 108); c.stroke(); }
@@ -217,7 +222,7 @@ shot(BAR_T(3), BAR_T(4), (ctx, lt, t, dur) => {
     }));
     // rack focus: the kneeling sailor (sharp) -> the dock master's face (sharp) on bar 4 beat 2
     const rack = smooth(span(t, BAR_T(3) + 0.55, BAR_T(3) + 0.95));
-    bd2Dof(ctx, 'o3mid', 1, 3.5, rack, c => layer(c, cam, 1, () => {
+    bd2Dof(ctx, 'o3mid', 0.6, 2.0, rack, c => layer(c, cam, 1, () => {
         c.save(); c.beginPath(); c.rect(-600, 1320, W + 1200, 900); c.clip(); ttFillTile(c, ttStoneTile('#4a4440'), -600, 1320, W + 1200, 900, 1.2);
         c.fillStyle = lg(c, 0, 1320, 0, 1920, [[0, 'rgba(0,0,0,0.6)'], [1, 'rgba(0,0,0,0.15)']]); c.fillRect(-600, 1320, W + 1200, 900);
         c.globalCompositeOperation = 'screen'; c.fillStyle = rg(c, 380, 1640, 2, 330, [[0, 'rgba(255,150,80,0.25)'], [1, 'rgba(255,150,80,0)']]); ellipse(c, 380, 1640, 330, 60); c.fill(); c.restore();
@@ -233,7 +238,7 @@ shot(BAR_T(3), BAR_T(4), (ctx, lt, t, dur) => {
     // the dock master: a bust in the right foreground, torch held off-frame left. He leans in, then recoils and
     // brings his hand to his mouth on beat 3, his eyes still on the sailor.
     const rec = smooth(span(t, BAR_T(3) + 0.8, BAR_T(3) + 1.15)), DM = Object.assign({}, bdTownsperson(342, { sex: 'm', adult: true }), { medieval: true, collar: '#4a3a2a', hood: '#2e3a3a', stubble: 1.0, age: 0.55, female: false, child: false, hair: 'tousled', hairCol: '#2a1e16', moustache: 0.9, jawW: 1.12, chin: 1.1, w: 1.02, browW: 1.25, skin: BD_SKIN.sailor });
-    bd2Dof(ctx, 'o3fg', 4, 1, rack, c => layer(c, cam, 1.3, () => {
+    bd2Dof(ctx, 'o3fg', 2.2, 0.6, rack, c => layer(c, cam, 1.3, () => {
         const ex = ttMix(TT_EX.grave, TT_EX.fear, rec); ex.lookX = -0.55; ex.lookY = 0.25; ex.yaw = -0.28 + 0.06 * rec; ex.pitch = -0.05 * rec; ex.shoulders = 0.25 * rec; ex.wide = 0.3 * rec;
         ex.blink = (t > BAR_T(3) + 1.4 && t < BAR_T(3) + 1.52) ? Math.sin((t - BAR_T(3) - 1.4) / 0.12 * Math.PI) : 0;
         const bx = 800 + 30 * rec, by = 900 - 20 * (1 - rec);

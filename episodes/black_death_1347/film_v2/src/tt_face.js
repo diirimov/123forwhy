@@ -113,7 +113,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     if (gn > 0) {   // a gaunt, long face: high wide cheekbones, hollow cheeks, a narrow angular jaw and a pointed chin
         const sc = (i, kx, dy) => { headPts[i] = [headPts[i][0] * kx, headPts[i][1] + dy]; };
         sc(4, 1.02, -34 * gn); sc(11, 1.02, -34 * gn); sc(3, 0.99, -10 * gn); sc(12, 0.99, -10 * gn);
-        sc(5, 1 - 0.13 * gn, 22 * gn); sc(10, 1 - 0.13 * gn, 22 * gn); sc(6, 1 - 0.16 * gn, 14 * gn); sc(9, 1 - 0.16 * gn, 14 * gn); sc(7, 1 - 0.3 * gn, 6 * gn); sc(8, 1 - 0.3 * gn, 6 * gn);
+        sc(5, 1 - 0.13 * gn, 22 * gn); sc(10, 1 - 0.13 * gn, 22 * gn); sc(6, 1 - 0.16 * gn, 14 * gn); sc(9, 1 - 0.16 * gn, 14 * gn); sc(7, 1 - 0.12 * gn, -4 * gn); sc(8, 1 - 0.12 * gn, -4 * gn);
         const mid = (a, b, k) => [(a[0] + b[0]) / 2 * (1 - 0.07 * k), (a[1] + b[1]) / 2];
         headPts.splice(11, 0, mid(headPts[10], headPts[11], gn)); headPts.splice(5, 0, mid(headPts[4], headPts[5], gn));
     }
