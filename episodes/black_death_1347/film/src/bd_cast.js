@@ -20,17 +20,17 @@ const BD_SKIN = {
 };
 const BD_PERS = {
     piero:  { name: 'Piero', skin: BD_SKIN.piero, hair: 'tousled', hairCol: '#2a1a12', female: false, w: 0.98, jawW: 1.04, chin: 1.08, eyeS: 1.02, noseW: 1.04, lipT: 0.9, age: 0.25, neck: 1.08, stubble: 0.9, iris: '#5a3a22', browW: 1.15, seed: 111,
-              head: 'coif', outfit: 'smith', colors: { tunic: true, shirt: '#b88a3a', trousers: '#5a4636', boots: '#2a1c12', belt: '#3a2416', trim: '#7a2a1e' } },
+              head: 'none', outfit: 'smith', colors: { tunic: true, shirt: '#b88a3a', trousers: '#5a4636', boots: '#2a1c12', belt: '#3a2416', trim: '#7a2a1e' } },
     agnese: { name: 'Agnese', skin: BD_SKIN.agnese, hair: 'bun', hairCol: '#5a3020', female: true, w: 0.9, jawW: 0.86, chin: 1.02, eyeS: 1.1, noseW: 0.9, lipT: 1.06, age: 0.15, neck: 0.88, iris: '#6a7a48', seed: 121,
               head: 'veil', wimple: false, outfit: 'dress', colors: { dress: '#3e5a5e', apron: '#3e5a5e', shawl: '#6a4a3a', boots: '#1e1610' } },
     bianca: { name: 'Bianca', skin: BD_SKIN.bianca, hair: 'braids', hairCol: '#6a3a1e', female: true, child: true, w: 0.98, jawW: 0.82, chin: 0.84, eyeS: 1.18, noseW: 0.82, lipT: 0.95, age: 0, neck: 0.78, iris: '#6a4a2a', seed: 131, freckles: 0.7,
               outfit: 'child', colors: { dress: '#9a3428', apron: '#ece4d4', stockings: '#5a4a44', boots: '#22160e' } },
     sailor: { name: 'the sick sailor', skin: BD_SKIN.sailor, hair: 'tousled', hairCol: '#3a2a1a', female: false, w: 1.0, jawW: 1.08, chin: 1.1, eyeS: 0.98, noseW: 1.12, lipT: 0.8, age: 0.35, neck: 1.1, stubble: 1.0, iris: '#4a5a6a', seed: 141,
-              head: 'hood', headCol: '#6a5038', outfit: 'smith', colors: { tunic: true, shirt: '#7a6a52', trousers: '#4a3e34', boots: '#22180e' } },
+              head: 'none', headCol: '#6a5038', outfit: 'smith', colors: { tunic: true, shirt: '#7a6a52', trousers: '#4a3e34', boots: '#22180e' } },
     doc:    { name: 'the physician', skin: BD_SKIN.pale, hair: 'side', hairCol: '#7a7268', female: false, w: 1.0, jawW: 1.0, chin: 1.04, eyeS: 0.94, noseW: 1.02, lipT: 0.8, age: 0.6, neck: 1.0, iris: '#4a3222', moustache: 0.6, chops: 0.5, seed: 151,
-              head: 'cap', headCol: '#6a1a1e', outfit: 'dress', colors: { dress: '#5a1c22', apron: '#5a1c22', shawl: '#3a1418', boots: '#140c0a' } },
+              head: 'none', headCol: '#6a1a1e', outfit: 'dress', colors: { dress: '#5a1c22', apron: '#5a1c22', shawl: '#3a1418', boots: '#140c0a' } },
     priest: { name: 'the priest', skin: BD_SKIN.pale, hair: 'side', hairCol: '#5a5048', female: false, w: 1.02, jawW: 1.0, chin: 1.0, eyeS: 0.95, noseW: 1.05, lipT: 0.8, age: 0.5, neck: 1.0, iris: '#3a3a2a', seed: 161,
-              head: 'cowl', headCol: '#2a2420', outfit: 'dress', colors: { dress: '#2a2420', apron: '#2a2420', shawl: '#e8e0cc', boots: '#140c0a' } },
+              head: 'none', headCol: '#2a2420', outfit: 'dress', colors: { dress: '#2a2420', apron: '#2a2420', shawl: '#e8e0cc', boots: '#140c0a' } },
     scientist: { name: 'the scientist', skin: TT_SKIN.nurse, hair: 'bun', hairCol: '#140c08', female: true, w: 0.96, jawW: 0.9, chin: 0.96, eyeS: 1.04, noseW: 1.0, lipT: 1.1, age: 0.2, neck: 0.9, iris: '#2a160c', seed: 171, collar: '#ece8e0' },
     clinician: { name: 'the clinician', skin: BD_SKIN.pale, hair: 'side', hairCol: '#2a1e16', female: false, w: 1.0, jawW: 1.0, chin: 1.0, eyeS: 1.0, noseW: 1.0, lipT: 0.9, age: 0.3, neck: 1.0, iris: '#3a4a5a', seed: 181, collar: '#3a8a8a' },
 };
@@ -58,7 +58,7 @@ function bdTownsperson(seed, o = {}) {   // o.sex: 'm' | 'f' forces it; o.adult:
         age, neck: f ? 0.88 : 1.0 + r() * 0.1, iris: ['#5a3a22', '#4a5a6a', '#5a6a48', '#3a2a1a'][Math.floor(r() * 4)], seed: seed * 3 + 1, stubble: f ? 0 : r() * 0.8 };
     if (kid) Object.assign(P, { hair: f ? 'braids' : 'tousled', outfit: 'child', jawW: 0.82, chin: 0.84, eyeS: 1.16, colors: { dress: c1, apron: '#e0d6c2', stockings: '#5a4a44', boots: '#22160e' } });
     else if (f) Object.assign(P, { hair: 'bun', head: r() < 0.55 ? 'veil' : 'kerchief', headCol: r() < 0.5 ? undefined : '#d8c8a8', outfit: 'dress', colors: { dress: c1, apron: r() < 0.5 ? '#d8ccb2' : c1, shawl: c2, boots: '#1e1610' } });
-    else Object.assign(P, { hair: r() < 0.5 ? 'tousled' : 'side', head: r() < 0.45 ? 'hood' : r() < 0.6 ? 'coif' : 'none', headCol: ['#5a4632', '#6a3a2a', '#4a5a4a', '#7a6a4a', '#3a3a4a'][Math.floor(r() * 5)],
+    else Object.assign(P, { hair: r() < 0.5 ? 'tousled' : 'side', head: 'none', headCol: ['#5a4632', '#6a3a2a', '#4a5a4a', '#7a6a4a', '#3a3a4a'][Math.floor(r() * 5)],
         moustache: r() < 0.3 ? 0.7 : 0, outfit: 'smith', colors: { tunic: true, shirt: c1, trousers: c2 === c1 ? '#4a3e34' : c2, boots: '#24180f', belt: '#3a2416', purse: r() < 0.5 } });
     if (o.head) P.head = o.head;
     P.medieval = true; P.collar = P.colors.shirt || P.colors.dress;

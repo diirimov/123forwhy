@@ -80,11 +80,11 @@ shot(BAR_T(1), BAR_T(2), (ctx, lt, t, dur) => {
         // the sick sailor slumped against the mast: hood back, sweat, glassy eyes; he lifts his head toward us
         const lift = easeInOut(clamp((t - 2.4) / 0.9), 2), ex = ttMix(TT_EX.sick, TT_EX.fever, 0.5); ex.yaw = 0.18; ex.pitch = 0.35 - 0.3 * lift; ex.lookY = 0.3 - 0.35 * lift; ex.lookX = 0.1; ex.roll = -0.08; ex.blink = blinkAt(t, 7) * 0.8; ex.tear = 0.25;
         ex.shoulders = 0.2 + 0.1 * Math.sin(t * 9);
-        ttFace(ctx, 400, 990 + 10 * Math.sin(t * 2), 1.0, BD_PERS.sailor, ex, Object.assign({}, BD_LT.hold, { x: 0.65 }), t);
+        ttFace(ctx, 390, 1000 + 10 * Math.sin(t * 2), 0.82, BD_PERS.sailor, ex, Object.assign({}, BD_LT.hold, { x: 0.65 }), t);
         // the lower body falls into shadow; his hand clutches the cape at his chest, trembling with the chills
         ctx.fillStyle = lg(ctx, 0, 1250, 0, 1920, [[0, 'rgba(10,6,8,0)'], [1, 'rgba(10,6,8,0.75)']]); ctx.fillRect(-300, 1250, W + 600, 700);
         const tr = Math.sin(t * 31) * 2.5 + Math.sin(t * 23) * 2;
-        ttHand(ctx, 250 + tr, 1265 - 20 * lift, 0.6, 0.35, 1, BD_PERS.sailor.skin, BD_LT.hold, { arm: false, curl: 0.8, spread: 0 });
+        ttHand(ctx, 250 + tr, 1290 - 20 * lift, 0.52, 0.35, 1, BD_PERS.sailor.skin, BD_LT.hold, { arm: false, curl: 0.8, spread: 0 });
         // dark-lit before the lantern finds him
         ctx.fillStyle = `rgba(6,4,10,${0.62 * (1 - reveal)})`; ctx.fillRect(-200, 0, W + 400, H + 200);
     });

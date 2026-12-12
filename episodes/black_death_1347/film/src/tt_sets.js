@@ -228,8 +228,8 @@ function ttChurch(ctx, x, y, s, o = {}) {
     ctx.fillStyle = shade(st, 0.1); ctx.fillRect(-90, -900, 180, 900);                              // tower
     ctx.fillStyle = shade(st, 0.3); ctx.fillRect(40, -900, 50, 900);
     ctx.fillStyle = '#2a2a3a'; for (const yy of [-760, -560]) { ctx.beginPath(); ctx.roundRect(-30, yy, 60, 110, [30, 30, 0, 0]); ctx.fill(); }
-    ctx.fillStyle = '#e8e0c8'; ellipse(ctx, 0, -380, 52, 52); ctx.fill(); ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 6; ctx.stroke();      // the clock
-    ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, -380); ctx.lineTo(0, -416); ctx.moveTo(0, -380); ctx.lineTo(26, -372); ctx.stroke();
+    ctx.fillStyle = '#2a2430'; ctx.beginPath(); ctx.moveTo(-26, -340); ctx.lineTo(-26, -400); ctx.arc(0, -400, 26, Math.PI, 0); ctx.lineTo(26, -340); ctx.closePath(); ctx.fill();   // Black Death: a lancet opening (no clock face)
+    ctx.strokeStyle = '#4a4040'; ctx.lineWidth = 3; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-24, -392 + k * 14); ctx.lineTo(24, -386 + k * 14); ctx.stroke(); }
     ctx.fillStyle = '#3a4a48'; ctx.beginPath(); ctx.moveTo(-110, -900); ctx.lineTo(0, -1320); ctx.lineTo(110, -900); ctx.closePath(); ctx.fill();   // spire (green copper)
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.moveTo(0, -1320); ctx.lineTo(110, -900); ctx.lineTo(30, -900); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, -1320); ctx.lineTo(0, -1400); ctx.moveTo(-22, -1372); ctx.lineTo(22, -1372); ctx.stroke();

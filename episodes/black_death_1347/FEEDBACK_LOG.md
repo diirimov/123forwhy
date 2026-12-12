@@ -38,3 +38,9 @@ grinding, lifeless MIDI, long intros, slow breakdowns. Only three polished 12 s 
 "Our goal is another Kuru-level musical hit."
 V3 previews delivered for review (music_v3/README.md): A4_bounce (136 E Dorian), B4_spell2 (134 D minor),
 C4_anthem2 (140 A minor/Dorian), chosen from 12 lab sketches.
+
+## 2026-12-12 — during film production (verbatim)
+> продолжай делать, и давай обойдемчя без шапочек на мужчинах , выглядят странно
+
+Action: all men are bare-headed (no hood, coif, cap or cowl): BD_PERS piero/sailor/doc/priest and bdTownsperson males
+use `head: 'none'`. Women keep veils/kerchiefs.
