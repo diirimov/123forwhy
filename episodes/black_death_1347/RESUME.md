@@ -5,6 +5,17 @@ No creative approval is needed: the user approved music concept B (DARK FOLK DAN
 2026-12-11 and asked for production to continue from checkpoints without re-asking. A plain "Continue" means:
 resume the first unchecked task in TASKS.md.
 
+## >>> CURRENT: Animation Rework V2 (2026-12-12) — work in `film_v2/` (V1 `film/` and its MP4 stay untouched)
+- Brief: FEEDBACK_LOG.md (last entry). Diagnosis and rules: `film_v2/REVIEW_V2.md`. Status: PROGRESS.md "Current stage".
+- New narration "In 1347, a ship brought death to Europe." -> `film_v2/assets/narration.wav` (+ `narration_mixready.wav`).
+- Film mix (bit-identical to the locked WAV after 3.609 s):
+  `cd film_v2 && python3 tools/mix_film.py --music ../music_v3/THE_BLACK_DEATH_V3_FINAL.wav --voice assets/narration_mixready.wav --no-voice-chain --start 0.06 --duck 5 --release 0.45 --out FILM_MIX_V2.wav`
+- V2 shots are in `src/bd2_*.js` (loaded after the V1 shot files; `bd2_final.js` drops V1 shots before `BD2_COVER`).
+  Done: O1 sick-sailor ECU + deck reveal, O2 ghost-ship title, O3 quay rack focus, A1 caravan silhouette, A2 Issyk-Kul graves (0–10.746 s).
+- Opening preview delivered: `THE_BLACK_DEATH_V2_OPENING_PREVIEW_10S.mp4` (render: `bash tools/render_segments.sh film.html 600 /tmp/rv2 4`, mux with `-t 10`).
+- NEXT: representative frames (market, infected father, family interior, medical, devastated city) vs Kuru V2/Tetanus,
+  then the rest of the film in V2 style. Do NOT render the full 90 s until the direction is approved.
+
 ## Start a fresh container
 ```bash
 cd /home/user/123forwhy            # or wherever the repo is cloned
