@@ -39,15 +39,20 @@ shot(BAR_T(4), BAR_T(5), (ctx, lt, t, dur) => {
     const cad = 1 / (2 * BM.beat);
     bd2Silhouette(ctx, 'a1car', '#1e1218', 'rgba(255,190,120,0.95)', 0, c => layer(c, cam, 1, () => {
         c.fillStyle = '#000'; c.beginPath(); c.moveTo(-700, 1960); c.lineTo(-700, hz + 90); for (let x = -700; x <= W + 700; x += 20) c.lineTo(x, hz + 70 - 40 * Math.sin((x + 300) * 0.0021) - 10 * noise1(x * 0.02, 4)); c.lineTo(W + 700, 1960); c.closePath(); c.fill();
-        for (let k = 0; k < 7; k++) { const x = -360 + k * 245 + lt * 60, gy = hz + 70 - 40 * Math.sin((x + 300) * 0.0021) + 3, s = 0.5;
-            bdCamel(c, x, gy, s, t * cad * 0.5 + k * 0.23, t, { dir: 1, c: '#000', load: k % 3 !== 2 });
-            if (k % 2 === 1) ttFigure(c, x + 110, gy + 3, 0.3, k === 1 ? BD_MERCHANT : ASIA_M, ttWalkPose(t, { dir: 1, cad, step: 120, ph0: k * 0.3, turn: 0, handF: [-150, 60] }), BD2_LT.dawn, t); }
+        // V3: pacing gait (near legs together, as camels really walk), one stride per 4 beats; the ground speed equals
+        // the stance sweep so the hooves stay planted; the drovers' steps are sized to the same speed (no sliding)
+        const vC = 100 * 0.5 * cad * 0.5 / 0.6;
+        for (let k = 0; k < 7; k++) { const x = -360 + k * 245 + lt * vC, gy = hz + 70 - 40 * Math.sin((x + 300) * 0.0021) + 3, s = 0.5;
+            bdCamel(c, x, gy, s, t * cad * 0.5 + k * 0.23, t, { dir: 1, c: '#000', load: k % 3 !== 2, pace: true });
+            if (k % 2 === 1) { const st = vC * 0.6 / (0.3 * cad); ttFigure(c, x + 110, gy + 3, 0.3, k === 1 ? BD_MERCHANT : ASIA_M, ttWalkPose(t, { dir: 1, cad, step: st, ph0: k * 0.3, turn: 0, handF: [-150, 60], lean: 0.06 }), BD2_LT.dawn, t);
+                // the lead rope from the drover's hand to the camel ahead's halter, sagging and swinging with the stride
+                const hxp = x + 110 + 0.3 * 120, hyp = gy - 0.3 * 520, kx = x + 245 * 0 + 0.5 * 205, ky = gy - 0.5 * 470; c.strokeStyle = '#000'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(kx, ky); c.quadraticCurveTo((kx + hxp) / 2, Math.max(ky, hyp) + 30 + 8 * Math.sin(t * cad * TAU), hxp, hyp); c.stroke(); } }
         const rr = rngFrom(77); c.strokeStyle = '#000'; c.lineWidth = 3; for (let k = 0; k < 120; k++) { const gx = rr() * (W + 900) - 450, gy = hz + 74 - 40 * Math.sin((gx + 300) * 0.0021) - 10 * noise1(gx * 0.02, 4), gh = 10 + rr() * 16, sw = Math.sin(t * 2.2 + gx * 0.02) * 6; c.beginPath(); c.moveTo(gx, gy); c.quadraticCurveTo(gx + sw, gy - gh * 0.6, gx + sw * 1.6, gy - gh); c.stroke(); }
     }));
     // ground below the ridge: dark, a hint of cold bounce
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = lg(ctx, 0, hz + 120, 0, H, [[0, 'rgba(40,24,30,0)'], [1, 'rgba(10,6,12,0.6)']]); ctx.fillRect(0, hz + 120, W, H); ctx.restore();
     // dust kicked up by the hooves, lit by the sun
-    for (let k = 0; k < 7; k++) { const q = bd2Scr(cam, 1, -360 + k * 245 + lt * 60, hz + 60); glow(ctx, q[0] + 40, q[1], 120, '#ffb070', 0.16, 'screen'); }
+    for (let k = 0; k < 7; k++) { const q = bd2Scr(cam, 1, -360 + k * 245 + lt * 100 * 0.5 * cad * 0.5 / 0.6, hz + 60); glow(ctx, q[0] + 40, q[1], 120, '#ffb070', 0.16, 'screen'); }
     ttShaft(ctx, [[sun[0] - 40, sun[1]], [sun[0] + 40, sun[1]], [sun[0] + 520, 1920], [sun[0] + 160, 1920]], '#ffc080', 0.07);
     ttShaft(ctx, [[sun[0] - 30, sun[1]], [sun[0] + 30, sun[1]], [sun[0] - 380, 1920], [sun[0] - 720, 1920]], '#ffc080', 0.06);
     bd2Specks(ctx, t, 110, '#ffd0a0', 0.5, 51, -6, 2.2);
@@ -55,9 +60,39 @@ shot(BAR_T(4), BAR_T(5), (ctx, lt, t, dur) => {
     soft(ctx, 'a1fgg', 3, c => layer(c, cam, 1.4, () => { const rr = rngFrom(88); c.fillStyle = '#0c070a'; c.beginPath(); c.moveTo(-500, 1960); for (let x = -500; x <= W + 500; x += 30) c.lineTo(x, 1640 - 90 * Math.sin(x * 0.004 + 1) - 20 * noise1(x * 0.03, 2)); c.lineTo(W + 500, 1960); c.closePath(); c.fill();
         c.strokeStyle = '#0c070a'; c.lineCap = 'round'; for (let k = 0; k < 70; k++) { const gx = rr() * (W + 800) - 400, gy = 1650 - 90 * Math.sin(gx * 0.004 + 1), gh = 60 + rr() * 120, sw = Math.sin(t * 1.8 + gx * 0.01) * 14; c.lineWidth = 3 + rr() * 3; c.beginPath(); c.moveTo(gx, gy); c.quadraticCurveTo(gx + sw * 0.5, gy - gh * 0.6, gx + sw * 1.5 + (rr() - 0.5) * 40, gy - gh); c.stroke(); } }));
     // foreground: a camel's head and neck swinging past the lens (silhouette, strong blur)
-    const fq = clamp((t - BAR_T(4) + 0.25) / 1.3); if (fq > 0 && fq < 1) soft(ctx, 'a1fg', 7, c => { const x = lerp(-420, 1400, fq), y = 1150 + Math.sin(fq * 9) * 20;
-        c.save(); c.translate(x, y); c.scale(-2.6, 2.6); c.fillStyle = '#140c10'; c.beginPath(); c.moveTo(-200, 300); c.quadraticCurveTo(-120, 80, -40, -60); c.quadraticCurveTo(0, -120, 70, -110); c.quadraticCurveTo(120, -100, 130, -70); c.quadraticCurveTo(90, -50, 40, -40); c.quadraticCurveTo(-30, 80, -60, 300); c.closePath(); c.fill(); c.restore(); });
+    const fq = clamp((t - BAR_T(4) + 0.25) / 1.15); if (fq > 0 && fq < 1) soft(ctx, 'a1fg', 4, c => { const x = lerp(-520, 1500, fq), y = 1230 + Math.sin(fq * 9) * 18;
+        bd2CamelHeadFG(c, x, y, 2.3, t, Math.sin(fq * 9 + 1) * 0.07); });
 }, { post: { grade: 'rgba(90,40,40,0.2)', vig: 1.0 }, name: 'A1 caravan silhouette at dawn' });
+// V3: a readable camel head passing the lens: drooping lips, ear, brow ridge, eye catching the sun, a woven halter with
+// a lead rope, a bell and wool tassels swinging under the jaw, rim light from the sun behind on the top edges
+function bd2CamelHeadFG(c, x, y, s, t, nod) {
+    c.save(); c.translate(x, y); c.scale(s, s); c.rotate(nod); c.lineJoin = 'round'; c.lineCap = 'round';
+    const body = new Path2D(); body.moveTo(-190, 340); body.quadraticCurveTo(-150, 120, -70, -20); body.quadraticCurveTo(-60, -70, -40, -92);
+    body.quadraticCurveTo(-10, -112, 40, -108); body.quadraticCurveTo(96, -104, 128, -86); body.quadraticCurveTo(152, -72, 156, -54);
+    body.quadraticCurveTo(160, -40, 150, -34); body.quadraticCurveTo(156, -22, 144, -16); body.quadraticCurveTo(120, -10, 96, -18);
+    body.quadraticCurveTo(70, -6, 42, -10); body.quadraticCurveTo(10, -12, -6, 20); body.quadraticCurveTo(-40, 120, -60, 340); body.closePath();
+    c.fillStyle = '#150c10'; c.fill(body);
+    // ear
+    c.beginPath(); c.moveTo(-36, -96); c.quadraticCurveTo(-58, -132, -48, -140); c.quadraticCurveTo(-28, -126, -18, -104); c.fill();
+    // rim light along the top of the neck, head and ear (sun behind, upper left)
+    c.save(); c.clip(body); c.strokeStyle = 'rgba(255,180,110,0.55)'; c.lineWidth = 7; c.beginPath(); c.moveTo(-180, 300); c.quadraticCurveTo(-142, 116, -66, -22); c.quadraticCurveTo(-56, -72, -38, -94); c.quadraticCurveTo(-8, -114, 40, -110); c.quadraticCurveTo(96, -106, 130, -88); c.stroke(); c.restore();
+    c.strokeStyle = 'rgba(255,180,110,0.5)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-50, -138); c.quadraticCurveTo(-30, -124, -20, -104); c.stroke();
+    // nostril slit, lip split, eye with a warm catchlight under a heavy brow
+    c.strokeStyle = '#2a1a1c'; c.lineWidth = 3; c.beginPath(); c.moveTo(132, -70); c.quadraticCurveTo(142, -64, 146, -56); c.moveTo(150, -36); c.lineTo(132, -30); c.stroke();
+    c.fillStyle = '#2a1a1c'; ellipse(c, 30, -84, 11, 8); c.fill(); c.fillStyle = 'rgba(255,190,120,0.9)'; ellipse(c, 33, -86, 3, 2.4); c.fill();
+    c.strokeStyle = '#24161a'; c.lineWidth = 6; c.beginPath(); c.moveTo(12, -96); c.quadraticCurveTo(30, -104, 50, -96); c.stroke();
+    // halter: noseband, cheek strap, throat strap; lead rope hanging from the chin ring
+    c.strokeStyle = '#3a2016'; c.lineWidth = 7; c.beginPath(); c.moveTo(100, -100); c.quadraticCurveTo(116, -56, 104, -16); c.moveTo(-2, -104); c.quadraticCurveTo(10, -60, 20, -14); c.moveTo(20, -30); c.lineTo(104, -40); c.stroke();
+    c.strokeStyle = 'rgba(255,170,100,0.45)'; c.lineWidth = 2; c.beginPath(); c.moveTo(100, -100); c.quadraticCurveTo(114, -60, 104, -20); c.stroke();
+    const sw = Math.sin(t * 6.4) * 0.35 + nod * 2;
+    c.strokeStyle = '#1a0e0c'; c.lineWidth = 5; c.beginPath(); c.moveTo(104, -16); c.quadraticCurveTo(110 + sw * 40, 70, 60 + sw * 60, 170); c.stroke();
+    // bell + tassels under the throat
+    c.save(); c.translate(-10, 18); c.rotate(sw); c.strokeStyle = '#1a0e0c'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 46); c.stroke();
+    c.fillStyle = '#2a1a10'; c.beginPath(); c.moveTo(-14, 46); c.quadraticCurveTo(-12, 30, 0, 28); c.quadraticCurveTo(12, 30, 14, 46); c.lineTo(20, 76); c.lineTo(-20, 76); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(255,190,110,0.6)'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-10, 40); c.lineTo(-17, 74); c.stroke();
+    for (let k = -2; k <= 2; k++) { c.strokeStyle = k % 2 ? '#3a0e10' : '#2a1410'; c.lineWidth = 5; c.beginPath(); c.moveTo(k * 7, 76); c.quadraticCurveTo(k * 8 + sw * 20, 100, k * 9 + sw * 34, 122); c.stroke(); }
+    c.restore(); c.restore();
+}
 // ---------------------------------------------------------------- A2 · the graves at Issyk-Kul (8.955 – 10.746)
 function bd2Gravestone(ctx, x, y, s, seed, lit = 0.5) {
     const r = rngFrom(seed), w = (70 + r() * 40) * s, h = (110 + r() * 60) * s, tilt = (r() - 0.5) * 0.12;
@@ -94,7 +129,6 @@ shot(BAR_T(5), BAR_T(6), (ctx, lt, t, dur) => {
         ctx.fillStyle = lg(ctx, 0, 1380, 0, 1920, [[0, '#5a4630'], [1, '#2a1e12']]); ctx.fillRect(-700, 1380, W + 1400, 700);
         ctx.fillStyle = lg(ctx, 0, 1480, 0, 1640, [[0, '#6a4a30'], [1, '#2a1c10']]); ellipse(ctx, 820, 1640, 330, 80); ctx.fill();
         const rr = rngFrom(12); ctx.fillStyle = '#4a3220'; for (let k = 0; k < 40; k++) { ellipse(ctx, 560 + rr() * 520, 1580 + rr() * 90, 6 + rr() * 10, 4 + rr() * 6); ctx.fill(); }   // clods
-        bd2Gravestone(ctx, 900, 1560, 1.55, 33, 0.8); ctx.fillStyle = '#8a8478'; for (const [sx, sy, sr] of [[880, 1580, 22], [930, 1590, 16], [905, 1572, 12]]) { ellipse(ctx, sx, sy, sr, sr * 0.7); ctx.fill(); }
     });
     // the merchant (bust, 3/4, foreground left): he sets a small stone on the grave on beat 3, lowers his head
     // the merchant (bust, 3/4, foreground left): on beat 3 he lays his palm on the new stone and his head sinks
@@ -102,8 +136,20 @@ shot(BAR_T(5), BAR_T(6), (ctx, lt, t, dur) => {
     layer(ctx, cam, 1.18, () => {
         const ex = Object.assign({}, TT_EX.grief); ex.tear = 0.6; ex.yaw = 0.35; ex.lookX = 0.5; ex.lookY = 0.3 + 0.35 * bow; ex.pitch = 0.14 * bow; ex.stream = 0.3 * bow; ex.brow = (ex.brow || 0);
         ex.blink = (t > BAR_T(5) + 0.4 && t < BAR_T(5) + 0.52) ? Math.sin((t - BAR_T(5) - 0.4) / 0.12 * Math.PI) : 0;
-        const bx = 360, by = 1060 + 14 * bow;
-        ttFace(ctx, bx, by, 0.9, ASIA_M, ex, Object.assign({}, BD2_LT.dawn, { x: 0.7 }), t);
+        const bx = 360, by = 1060 + 14 * bow, LtM = Object.assign({}, BD2_LT.dawn, { x: 0.7 });
+        // V3: the new stone sits in HIS depth layer so his hand really touches it
+        bd2Gravestone(ctx, 900, 1720, 1.55, 33, 0.8); ctx.fillStyle = '#8a8478'; for (const [sx, sy, sr] of [[880, 1740, 22], [930, 1750, 16], [905, 1732, 12]]) { ellipse(ctx, sx, sy, sr, sr * 0.7); ctx.fill(); }
+        const rg = rngFrom(33), gw = (70 + rg() * 40) * 1.55, gh = (110 + rg() * 60) * 1.55, gTop = 1720 - gh * 0.99;
+        ex.lookX = lerp(0.5, 0.75, smooth(span(t, BAR_T(5) + 0.35, BAR_T(5) + 0.7)));   // his eyes go to the stone before the hand
+        ttFace(ctx, bx, by, 0.9, ASIA_M, ex, LtM, t);
+        // the arm: rises from below (anticipation dip), carries a pebble, sets it on the stone's top on beat 3, then the palm
+        // stays flat on the stone while his head sinks; a small settle when the pebble lands
+        const up = smooth(span(t, BAR_T(5) + 0.15, BAR_T(5) + 0.72)), land = span(t, BAR_T(5) + 0.72, BAR_T(5) + 0.95);
+        const tx = 900 + 4, ty = gTop - 26, hx = lerp(720, tx - 20, up), hy = lerp(1900, ty, up) - 60 * Math.sin(up * Math.PI) + 8 * Math.sin(land * Math.PI);
+        const placed = t > BAR_T(5) + 0.78, flat = smooth(span(t, BAR_T(5) + 0.85, BAR_T(5) + 1.2));
+        if (placed) { ctx.fillStyle = '#a0988a'; ellipse(ctx, tx + 2, gTop + 2, 20, 12); ctx.fill(); ctx.strokeStyle = 'rgba(30,24,20,0.6)'; ctx.lineWidth = 2; ctx.stroke(); }
+        b1Arm2(ctx, bx + 175, by + 300 * 0.9 + 20, hx + lerp(0, -18, flat), hy + lerp(0, 44, flat), 0.9, 1, ASIA_M, LtM, { sleeve: '#6a2a2a', bend: 1, curl: lerp(0.55, 0.42, flat), spread: lerp(0.05, 0.02, flat), l1: 320, l2: 300, wrist: lerp(0.25, 0.32, flat) });
+        if (!placed) { const hp = [hx + 30, hy + 20]; ctx.fillStyle = '#a0988a'; ellipse(ctx, hp[0], hp[1], 18, 11); ctx.fill(); }
     });
     bd2Light(ctx, '#5a5266', [{ x: 900, y: bd2Scr(cam, 0.15, 760, hz - 160)[1], r: 1300, c: '#ffd0a0', k: 0.9 }, { x: 600, y: 1300, r: 700, c: '#c09080', k: 0.35 }], { bloom: false });
     bd2Fog(ctx, t * 3, 1150, 260, 'rgb(200,170,160)', 0.16, 60, 23, 1.6);

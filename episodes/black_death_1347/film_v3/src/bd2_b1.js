@@ -168,6 +168,9 @@ shot(BAR_T(6), BAR_T(7), (ctx, lt, t, dur) => {
         // the rat
         const p2 = sag(q + 0.01), ang = Math.atan2(p2[1] - ratP[1], p2[0] - ratP[0]), moving = runQ(t - t0 + 0.02) - runQ(t - t0) > 1e-4, s = lerp(0.42, 1.55, Math.pow(q / 0.82, 1.6));
         const w = lerp(16, 56, q) * 0.5;
+        // V3: a second rat follows half a beat behind (they leave the ship in a line), stopping when the first stops
+        { const qB = 0.08 + 0.74 * runQ(t - t0 - b * 0.55) - 0.035, pB = sag(Math.max(0.02, qB)), pB2 = sag(Math.max(0.02, qB) + 0.01), angB = Math.atan2(pB2[1] - pB[1], pB2[0] - pB[0]), movB = runQ(t - t0 - b * 0.55 + 0.02) - runQ(t - t0 - b * 0.55) > 1e-4, sB = lerp(0.42, 1.55, Math.pow(Math.max(0.02, qB) / 0.82, 1.6)) * 0.85, wB = lerp(16, 56, Math.max(0.02, qB)) * 0.5;
+          b1Rat(ctx, pB[0], pB[1] - wB * 0.7, sB, t + 0.13, { run: movB ? 1 : 0.05, speed: 18, dir: -1, sniff: !movB, rot: angB - Math.PI, seed: 5, head: movB ? 0 : 0.4, col: '#4a3e36' }); }
         b1Rat(ctx, ratP[0], ratP[1] - w * 0.7, s, t, { run: moving ? 1 : 0.05, speed: 17, dir: -1, sniff: !moving, rot: ang - Math.PI, seed: 2, head: moving ? 0 : 0.6 });
     });
     bd2Light(ctx, '#3e3a58', [
@@ -207,6 +210,11 @@ shot(BAR_T(7), BAR_T(8), (ctx, lt, t, dur) => {
         ctx.fillStyle = '#1a1208'; ellipse(ctx, 690, 1118, 60, 22, -0.1); ctx.fill();   // the gnawed hole
         ctx.fillStyle = 'rgba(225,186,112,0.9)'; for (let k = 0; k < 160; k++) { const gx = 640 + r() * 200 + (r() - 0.5) * k * 1.2, gy = 1120 + Math.pow(r(), 0.7) * 300; ellipse(ctx, gx, gy, 5, 3, r() * 3); ctx.fill(); }
         b1Rat(ctx, rat[0], rat[1], 1.35, t, { run: 0.06, sniff: 0.8, dir: 1, seed: 6, head: 0.5 + 0.3 * Math.sin(t * 7) });
+        // V3: the gnawing rat's bites flick grains off the split on every 16th of the hats
+        { const r2 = rngFrom(Math.floor(t * 8.9)); for (let k = 0; k < 6; k++) { const age = (t * 8.9) % 1, gx = 690 + (r2() - 0.3) * 60 + age * (r2() - 0.5) * 120, gy = 1110 - age * 60 * r2() + age * age * 160; ctx.fillStyle = 'rgba(235,196,120,0.95)'; ellipse(ctx, gx, gy, 5, 3, r2() * 3); ctx.fill(); } }
+        // a third rat scurries across the front sacks on beats 1-3, pausing once to sniff
+        { const q3 = clamp((t - BAR_T(7) - 0.1) / 1.25), qq = q3 < 0.45 ? easeOut(q3 / 0.45, 1.4) * 0.45 : q3 < 0.6 ? 0.45 : 0.45 + easeIn((q3 - 0.6) / 0.4, 1.4) * 0.55, mv = q3 < 0.45 || q3 > 0.6;
+          if (q3 > 0 && q3 < 1) b1Rat(ctx, lerp(1300, -250, qq), 1235 - 14 * Math.sin(qq * 7), 1.1, t, { run: mv ? 1 : 0.05, speed: 19, dir: -1, seed: 11, sniff: !mv, head: mv ? 0 : 0.5, col: '#4e4038' }); }
         const lookUp = smooth(span(t, BAR_T(7) + BM.beat * 1, BAR_T(7) + BM.beat * 1.4));
         b1Rat(ctx, 200, 1120, 1.0, t, { run: 0.04, sniff: !lookUp, dir: 1, seed: 8, head: -0.8 * lookUp });
     });
@@ -217,7 +225,10 @@ shot(BAR_T(7), BAR_T(8), (ctx, lt, t, dur) => {
         { x: 960, y: 400, r: 700, c: '#3a4a7a', k: 0.3 }]);
     ttMotes(ctx, t, 0, 0, W, H, 60, '#ffd8a0', 0.35, 12);
     // the fur takes over as the camera reaches the flank
-    if (push > 0.6) { const k = smooth((push - 0.6) / 0.4); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.fillStyle = '#140c0a'; ctx.fillRect(0, 0, W, H); b1FurPlane(ctx, t, 12, 40, 22, 36, '#5a4232', 'rgba(190,180,230,0.45)'); ctx.restore(); }
+    // V3: the push continues straight into the macro world: the real M1 scene (same hairs, same flea, same time)
+    // grows from 0.6x to 1x as it fades in, so the cut to M1 lands on an identical frame
+    if (push > 0.45) { const k = smooth((push - 0.45) / 0.55), c2 = pooled('m1xf', W, H), x2 = c2.getContext('2d'); b1M1Scene(x2, t, lerp(0.6, 1, k), false);
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.drawImage(c2, 0, 0); ctx.restore(); }
 }, { post: { grade: 'rgba(50,30,20,0.28)', vig: 1.1 }, name: 'C2 the hold, push into the fur' });
 
 // ---------------------------------------------------------------- M1 · MACRO: the flea in the fur (14.328 – 16.119)
@@ -232,8 +243,10 @@ function b1FurPlane(ctx, t, seed, n, wMin, wMax, c, rimC, lenK = 1) {
     const r = rngFrom(seed); ctx.lineCap = 'round';
     for (let k = 0; k < n; k++) { const x0 = -300 + r() * (W + 600), y0 = H + 200, len = (1100 + r() * 1300) * lenK, bend = (r() - 0.35) * 700, w = lerp(wMin, wMax, r()); b1Hair(ctx, x0, y0, len, bend, w, c, rimC, t, k + seed); }
 }
-shot(BAR_T(8), BAR_T(9), (ctx, lt, t, dur) => {
-    const u = lt / dur, cam = { x: -30 + 50 * u, y: 40 - 60 * u, z: 1.0 + 0.06 * u, r: 0.02 * Math.sin(t * 0.6) };
+// V3: the macro scenes are functions so the shot before can render them INSIDE its own push (a continuous camera
+// move from the hold into the fur, and from the flea's leap into its gut) instead of hard cuts.
+function b1M1Scene(ctx, t, zx = 1, iris = true) {
+    const dur = BAR_T(9) - BAR_T(8), u = (t - BAR_T(8)) / dur, cam = { x: -30 + 50 * u, y: 40 - 60 * u, z: (1.0 + 0.06 * u) * zx, r: 0.02 * Math.sin(t * 0.6) };
     ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#120a0a'], [0.6, '#1e120c'], [1, '#0a0606']]); ctx.fillRect(0, 0, W, H);
     glow(ctx, 760, 520, 900, '#4a3a5a', 0.4); glow(ctx, 300, 1300, 700, '#5a2a1a', 0.3);
     soft(ctx, 'm1far', 6, c => layer(c, cam, 0.5, () => b1FurPlane(c, t, 11, 60, 30, 60, '#3a2a20', 'rgba(150,140,190,0.35)', 1.1)));
@@ -253,6 +266,7 @@ shot(BAR_T(8), BAR_T(9), (ctx, lt, t, dur) => {
         let s = 0.95, rot = ang * 0.9, jmp = crouch * 0.3;
         if (air > 0) { jmp = lerp(0.3, 1, clamp(air * 3)); fx += -260 * easeOut(air, 2); fy += -700 * easeOut(air, 2) + 900 * air * air; s = lerp(0.95, 2.6, easeIn(air, 2)); rot = ang - 0.9 * air; }
         ctx.save(); ctx.translate(fx, fy); ctx.rotate(rot - Math.PI / 2 + Math.PI / 2); bdFlea(ctx, 0, 0, s * 0.9, t, { jump: jmp, gut: 0.35, dir: -1 }); ctx.restore();
+        { const m = ctx.getTransform(); B1_FLEA_SCR = [m.a * fx + m.c * fy + m.e, m.b * fx + m.d * fy + m.f]; }
         // a cold rim around the flea
         glow(ctx, fx + 60 * s, fy - 80 * s, 180 * s, '#8a9aff', 0.18);
     });
@@ -261,13 +275,23 @@ shot(BAR_T(8), BAR_T(9), (ctx, lt, t, dur) => {
     // the jump: a soft impact flash on the kick, dust off the hair
     const jf = b1Hit(t, kJump, 0.02, 0.18); if (jf > 0.01) glow(ctx, 600, 900, 520, '#ffd0a0', 0.25 * jf);
     ttMedSpecks(ctx, t, 60, '#d8c8ff', 0.25, 5, 3, 14);
-}, { post: { grade: 'rgba(40,30,50,0.22)', vig: 1.15 }, name: 'M1 macro flea in the fur' });
+    // the leap carries us INTO the flea: an iris opens from its translucent abdomen onto the gut (M2), on the last
+    // half-beat before the downbeat, so the downbeat lands already inside
+    const ir = easeIn(clamp((t - (kJump + 0.16)) / (BAR_T(9) - kJump - 0.16)), 2.2);
+    if (iris && ir > 0) { const c2 = pooled('m2iris', W, H), x2 = c2.getContext('2d'); b1M2Scene(x2, t, lerp(0.55, 1, ir));
+        const R = lerp(30, 1500, ir); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.beginPath(); ctx.arc(B1_FLEA_SCR[0], B1_FLEA_SCR[1], R, 0, TAU); ctx.clip(); ctx.drawImage(c2, 0, 0); ctx.restore();
+        // a soft, glowing membrane edge instead of a hard cut-out
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'blur(10px)'; ctx.strokeStyle = 'rgba(255,120,90,0.55)'; ctx.lineWidth = 26 + 40 * ir; ctx.beginPath(); ctx.arc(B1_FLEA_SCR[0], B1_FLEA_SCR[1], R, 0, TAU); ctx.stroke(); ctx.restore();
+        glow(ctx, B1_FLEA_SCR[0], B1_FLEA_SCR[1], R * 1.15, '#ff6a50', 0.35 * (1 - ir)); }
+}
+let B1_FLEA_SCR = [540, 900];
+shot(BAR_T(8), BAR_T(9), (ctx, lt, t, dur) => b1M1Scene(ctx, t), { post: { grade: 'rgba(40,30,50,0.22)', vig: 1.15 }, name: 'M1 macro flea in the fur' });
 
 // ---------------------------------------------------------------- M2 · Yersinia pestis multiplying (16.119 – 17.910)
 // Inside the flea's gut: a warm translucent space, out-of-focus cells drift near the lens, the rods in the focal plane
 // divide on every beat (6 -> 12 -> 24 -> 48 -> 96); a red glow builds as the mass blocks the gut.
-shot(BAR_T(9), BAR_T(10), (ctx, lt, t, dur) => {
-    const u = lt / dur, cam = { x: 0, y: 0, z: 1.0 + 0.18 * easeInOut(u, 2), r: 0.04 * u };
+function b1M2Scene(ctx, t, zx = 1) {
+    const dur = BAR_T(10) - BAR_T(9), lt = t - BAR_T(9), u = clamp(lt / dur), cam = { x: 0, y: 0, z: (1.0 + 0.18 * easeInOut(u, 2)) * zx, r: 0.04 * u };
     ctx.fillStyle = rg(ctx, 540, 900, 50, 1300, [[0, '#4a1a1a'], [0.5, '#24080c'], [1, '#0a0204']]); ctx.fillRect(0, 0, W, H);
     // the gut wall: folds lit from inside
     soft(ctx, 'm2wall', 4, c => layer(c, cam, 0.5, () => { for (let k = 0; k < 9; k++) { const y = -200 + k * 290; c.strokeStyle = `rgba(150,50,50,${0.22 + 0.08 * (k % 2)})`; c.lineWidth = 90; c.beginPath(); c.moveTo(-300, y); c.bezierCurveTo(200, y - 120 + 40 * Math.sin(t + k), 800, y + 140, 1400, y - 40); c.stroke(); c.strokeStyle = 'rgba(255,140,120,0.12)'; c.lineWidth = 14; c.stroke(); } }));
@@ -282,7 +306,8 @@ shot(BAR_T(9), BAR_T(10), (ctx, lt, t, dur) => {
     // near rods, very soft, sliding past the lens
     soft(ctx, 'm2near', 9, c => { const R = rngFrom(31); for (let k = 0; k < 4; k++) bdPestis(c, (R() * W + t * 60 * (k % 2 ? 1 : -1) + 2000) % (W + 400) - 200, R() * H, 4 + R() * 2, R() * TAU, t, { a: 0.75 }); });
     ttMedSpecks(ctx, t, 50, '#ffb0a0', 0.25, 7, 3, 12);
-}, { post: { grade: 'rgba(70,20,20,0.18)', vig: 1.1 }, name: 'M2 Yersinia pestis multiplying' });
+}
+shot(BAR_T(9), BAR_T(10), (ctx, lt, t, dur) => b1M2Scene(ctx, t), { post: { grade: 'rgba(70,20,20,0.18)', vig: 1.1 }, name: 'M2 Yersinia pestis multiplying' });
 BD2_COVER = Math.max(BD2_COVER, BAR_T(10));
 
 // ============================================================================ THE FAMILY (bars 10 – 16)

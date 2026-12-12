@@ -58,7 +58,7 @@ function bdCamel(ctx, x, y, s, ph, t, o = {}) {
         const fx = hx + sw, fy = -lift, kx = (hx + fx) / 2 + 14 + lift * 0.3, ky = (hy + fy) / 2 - lift * 0.2;
         ctx.strokeStyle = near ? c : cd; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(kx, ky); ctx.stroke(); ctx.lineWidth = 17; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(fx, fy); ctx.stroke();
         ctx.fillStyle = '#3a2a1a'; ellipse(ctx, fx + 6, fy - 4, 18, 8); ctx.fill(); };
-    leg(-120, -230 + bob, ph + 0.5, false); leg(110, -230 + bob, ph, false);
+    leg(-120, -230 + bob, ph + 0.5, false); leg(110, -230 + bob, o.pace ? ph + 0.5 : ph, false);
     // body, humps, bales
     ctx.fillStyle = lg(ctx, 0, -360, 0, -180, [[0, ttHex(mix(c, '#fff0d0', 0.2))], [1, cd]]);
     ctx.beginPath(); ctx.moveTo(-200, -260 + bob); ctx.quadraticCurveTo(-210, -340 + bob, -150, -350 + bob); ctx.quadraticCurveTo(-110, -450 + bob, -60, -360 + bob); ctx.quadraticCurveTo(0, -350 + bob, 40, -365 + bob);
@@ -77,7 +77,7 @@ function bdCamel(ctx, x, y, s, ph, t, o = {}) {
     const bs = Math.sin(ph * TAU * 2) * 0.4; ctx.save(); ctx.translate(70, -40); ctx.rotate(bs); ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 30); ctx.stroke(); ctx.fillStyle = '#c8962e'; ctx.beginPath(); ctx.moveTo(-10, 30); ctx.lineTo(10, 30); ctx.lineTo(14, 52); ctx.lineTo(-14, 52); ctx.fill(); ctx.restore();
     ctx.restore();
     ctx.fillStyle = cd; ctx.beginPath(); ctx.moveTo(-195, -270 + bob); ctx.quadraticCurveTo(-230, -230 + bob, -222, -180 + bob); ctx.lineTo(-212, -182 + bob); ctx.quadraticCurveTo(-214, -230 + bob, -190, -250 + bob); ctx.fill();   // tail
-    leg(-150, -220 + bob, ph, true); leg(80, -220 + bob, ph + 0.5, true);
+    leg(-150, -220 + bob, ph, true); leg(80, -220 + bob, o.pace ? ph : ph + 0.5, true);   // o.pace: the camel's real lateral gait (both near legs together)
     ctx.restore();
 }
 // the valley: snow peaks, foothills, a mud-brick settlement with felt tents and poplars, the caravan road

@@ -62,7 +62,7 @@ window.renderFrame = function (t) {
         octx.save(); octx.globalCompositeOperation = 'saturation'; octx.fillStyle = `rgba(128,128,128,${0.7 * easeOut(clamp(u / 0.3), 2)})`; octx.fillRect(0, 0, W, H); octx.restore();
         vignette(octx, 0.45 + 0.2 * Math.sin(u * Math.PI), '40,0,0');
     } else renderShotPost(octx, t);
-    for (const c of IMPACTS) if (t >= c && t < c + 0.5) flash(octx, 0.55 * Math.exp(-(t - c) / 0.07), '255,236,210');
+    for (const c of IMPACTS) if (t >= c && t < c + 0.5) flash(octx, (c > 14.2 && c < 18 ? 0.2 : 0.55) * Math.exp(-(t - c) / 0.07), '255,236,210');
     bdTitle(octx, t);
     for (const p of PLACES) drawPlace(octx, t, p);
     for (const c of CAPS) drawCaption(octx, t, c);
