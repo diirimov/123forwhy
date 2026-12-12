@@ -23,5 +23,5 @@
 - [x] 4.14 76-82 Ragusa quarantine    - [x] 4.15 82-90 modern lab + final accent
 ## Stage 5 — Captions, review, render, deliver
 - [x] 5.1 captions + subtitle report  - [x] 5.2 stills/contact sheets vs Kuru V2 & Tetanus, fix weak scenes
-- [ ] 5.3 full render (segments), mux, QC   - [ ] 5.4 OPENING_PREVIEW_6S.mp4, QC frames
-- [ ] 5.5 README, FEEDBACK_LOG, commit, push, send
+- [x] 5.3 full render (segments), mux, QC   - [x] 5.4 OPENING_PREVIEW_6S.mp4, QC frames
+- [x] 5.5 README, FEEDBACK_LOG, commit, push, send

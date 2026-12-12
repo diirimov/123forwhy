@@ -9,7 +9,7 @@ Folk Dance") was approved and is locked. V1 (`music/`), V2 (`music_v2/`) and the
 | `music_v3/THE_BLACK_DEATH_V3_FINAL.wav` | **LOCKED**, 48 kHz / 24-bit, 134 BPM, D minor (Andalusian), 90.000 s, seamless loop |
 | `music_v3/THE_BLACK_DEATH_V3_BEATMAP.json`, `film/src/beat_map.js` | beats, bars, sections, freezes, per-layer events, accents, loudness envelopes |
 | `film/FILM_MIX.wav` | locked WAV plus the opening line (Kokoro `bm_george`), music ducked 8 dB under the voice only; bit-identical to the WAV from 3.87 s |
-| `THE_BLACK_DEATH_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 5400 frames, 90.000 s (measured specs in §QC) |
+| `THE_BLACK_DEATH_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 5400 frames, 90.000 s (92.6 MB, 8.2 Mb/s) |
 | `THE_BLACK_DEATH_OPENING_PREVIEW_6S.mp4` | first 6 s of the final film |
 | `film/qc/` | QC stills of the encoded film and a contact sheet |
 | `film/SUBTITLE_TIMING_REPORT.md` | caption timing against CLAUDE.md §5 |
@@ -78,3 +78,17 @@ ffmpeg -f concat -safe 0 -i /tmp/render/list.txt -i FILM_MIX.wav -map 0:v -map 1
   -movflags +faststart ../THE_BLACK_DEATH_FINAL_1080P60.mp4
 bash tools/qc.sh ../THE_BLACK_DEATH_FINAL_1080P60.mp4
 ```
+
+## QC (measured on the encoded MP4, 2026-12-12)
+- ffprobe: h264 1080×1920, r_frame_rate 60/1, **nb_frames 5400**, duration 90.000 s, 92,647,014 bytes; AAC 48 kHz stereo.
+- ebur128 after AAC: **−13.1 LUFS integrated, peak −1.2 dBFS** (no re-mux needed).
+- blackdetect (≥0.1 s): none.
+- `film/qc/ENCODED_CONTACT_SHEET.jpg` (50 frames taken from the encoded file, all matching the review stills) and `film/qc/frames/`.
+- Opening preview: `THE_BLACK_DEATH_OPENING_PREVIEW_6S.mp4`, 360 frames, 6.000 s.
+- Render time: 22.6 min (12 segments, 4 workers, about 0.3–1.1 s/frame per worker).
+
+## Known weak spots (for the review)
+- S33 (60.0 s): the hands close-up has simple tube-shaped sleeves and arms.
+- S32 (58.2 s): the church congregation is drawn in neat rows, with similar faces.
+- S08 (13.4 s): the sacks in the hold are stylised; the S36 dog is small.
+- The map uses Natural Earth polygons, so a few inner region lines are visible.
