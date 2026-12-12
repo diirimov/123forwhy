@@ -44,3 +44,12 @@ C4_anthem2 (140 A minor/Dorian), chosen from 12 lab sketches.
 
 Action: all men are bare-headed (no hood, coif, cap or cowl): BD_PERS piero/sailor/doc/priest and bdTownsperson males
 use `head: 'none'`. Women keep veils/kerchiefs.
+
+## 2026-12-12 — "Major Animation Rework V2" (user brief, summary)
+Not satisfied with the delivered film: looks like an educational presentation, lacks atmosphere, emotional depth,
+visual sophistication and a compelling opening. Benchmarks: Kuru V2 and Tetanus. New hook line: "In 1347, a ship
+brought death to Europe." Open on an ECU of a sick sailor in darkness, reveal ship and harbour with camera movement.
+Fix stiff characters, oval shadows, clean cheerful repetitive sets, slide-like medical inserts; build the family as
+the emotional core; music drives pacing. First rebuild/render the opening 8–10 s + representative frames (market,
+infected father, family interior, medical, devastated city) and compare with Kuru V2/Tetanus before any full render.
+Keep V1. Work in film_v2/.

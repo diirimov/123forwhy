@@ -18,13 +18,21 @@
   only under the line; bit-identical to the WAV from 3.87 s; −13.1 LUFS, −1.33 dBTP.
 
 ## Current stage
-DELIVERED for review (2026-12-12): `THE_BLACK_DEATH_FINAL_1080P60.mp4` (5400 frames, 90.000 s, −13.1 LUFS, −1.2 dBFS,
-  92.6 MB) and `THE_BLACK_DEATH_OPENING_PREVIEW_6S.mp4`; QC in film/qc/. NEXT: wait for the user's feedback; fix by
-  timestamp, re-render only the affected segments (seg = floor(t*60/450)), keep this final as a backup (new name
-  `_V2_FINAL`). After approval: update PRODUCTION_MEMORY.md (§0 steps) and run tools/check_memory.sh.
+**V2 REWORK (user brief 2026-12-12, see FEEDBACK_LOG.md).** V1 film + final MP4 stay untouched (film/, THE_BLACK_DEATH_FINAL_1080P60.mp4).
+Work in `film_v2/` (copy of film/ + new files):
+- `film_v2/assets/narration.wav` new line "In 1347, a ship brought death to Europe." (Kokoro bm_george 1.2, start 0.06 s;
+  "death" 2.25 s = beat 2.239); `narration_mixready.wav` (compressed, -15 LUFS); `film_v2/FILM_MIX_V2.wav`: duck only 5 dB,
+  voice ≈ 6.5 LU above the ducked music, music bit-identical from 3.61 s, TP -1.15 dBTP.
+- `film_v2/review/`: contact sheets of Kuru V2, Tetanus V4 and BD V1 (diagnosis in film_v2/REVIEW_V2.md).
+- `src/bd2_look.js`: light map (bd2Light), DOF (bd2Dof), haze/fog/specks, night town/sea, deck, wood texture, lantern.
+- `src/bd2_open.js`: O1 ECU sailor -> deck reveal (0–3.58), O2 title cog in fog (3.58–5.37), O3 quay rack focus (5.37–7.16).
+- `src/bd2_final.js` removes V1 shots replaced by V2 (BD2_COVER). film.html loads bd2_* after bd_shots_d.
+- bd_garb.js (V2 copy): medieval busts — men keyhole tunic + hood roll; women chemise square neckline (no crew neck).
+NEXT: Central Asia (7.16–10.75: caravan at dawn + Issyk-Kul gravestones), render 10 s opening preview, then the five
+representative frames (market, infected father, family interior, medical, devastated city), compare, then the rest.
 
 ## Render status
-Final rendered + muxed + QC passed 2026-12-12.
+V1 final delivered. V2: nothing rendered yet.
 
 ## Log
 - 2026-12-11: checkpoint files; music final + locked + beat map (commit f2e7968); narration + film mix; Tetanus V4
@@ -32,3 +40,4 @@ Final rendered + muxed + QC passed 2026-12-12.
 - 2026-12-12: driver + page + opening S01–S03 committed (be339cc); worker restart, resumed from checkpoint.
 - 2026-12-12: shots S04–S48, sets2, med, captions; commit 8f340d1; men bare-headed (user feedback).
 - 2026-12-12: full render (22.6 min), mux, QC, preview, README; delivered.
+- 2026-12-12: V2 rework started (opening O1–O3, look module, new narration + mix).
