@@ -3,7 +3,26 @@
 Status: **final film rendered, waiting for the user's review** (2026-12-12). The soundtrack (V3, concept B "Dark
 Folk Dance") was approved and is locked. V1 (`music/`), V2 (`music_v2/`) and the V3 previews are kept untouched.
 
-## Deliverables and specs
+## V2 — cinematic rework (2026-12-12) · `film_v2/`
+Status: **V2 final rendered, waiting for the user's review.** V1 (`film/`, `THE_BLACK_DEATH_FINAL_1080P60.mp4`) is kept untouched as the backup.
+
+| File | Spec |
+|---|---|
+| `THE_BLACK_DEATH_V2_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, **5400 frames, 90.000 s, 80.3 MB** |
+| `film_v2/FILM_MIX_V2.wav` | locked V3 WAV + the new hook line "In 1347, a ship brought death to Europe." (Kokoro `bm_george`); bit-identical to the WAV after 3.609 s |
+| `film_v2/STORYBOARD_V2.md` | the shot plan, bars 0-50 |
+| `film_v2/SUBTITLE_TIMING_REPORT.md` | caption timing (captions unchanged from V1) |
+| `film_v2/qc/ENCODED_CONTACT_SHEET_V2.jpg` | 25 frames taken from the encoded MP4 |
+
+**What changed:** every shot after the approved opening (0-10.7 s, preview B) was rebuilt in the V2 look (low-key light maps, DOF, haze, rim light, individual faces): `src/bd2_b1.js` (bars 6-16: Caffa, the hold, flea, rods, the bakery family, the market, the fall), `bd2_b2.js` (16-30: the sickroom, lymph, bloodstream, hand, fingertips, lungs, the night-lane cough, shutters, physician, apothecary, verdict, vigil), `bd2_b3.js` (30-42: belfry, procession, church, the shroud, Bianca's plaited loaf laid on it, the cart goes, the market after, cemetery, rooftops, a third/half, map), `bd2_b4.js` (42-50: Ragusa 1377, health officer, 30 tally marks = the *trentino*, the sea gate, the slide match cut, lab, petri, clinic, the lantern snuffed on the final hit -> loop). `bd2_final.js` removes the V1 shots these replace. The hand-holding / empty-chair scene was replaced by the loaf on the shroud.
+
+**Sync highlights:** 34.925 / 53.284 / 74.776 freezes (the cloth, the vigil candle, the dark map); bells 53.73-60.00 swing the great bell; procession in half time; shutters slam on kicks (S2); pestle on the 16ths (P2); population fades on beats (D4); tally cuts on beats 1-4 and the strike on the last 8th (R3); rods break on the beats (L2); the lantern goes out on 87.761.
+
+**QC (encoded MP4):** nb_frames 5400, r_frame_rate 60/1, duration 90.000 s, 80,327,374 bytes; −12.9 LUFS integrated, true peak −1.3 dBFS, LRA 1.5 LU; blackdetect: only 89.67-89.98 s (the intended fade to black before the loop). Render: 12 segments, about 0.5-1.3 s/frame per worker.
+
+**Known weak spots:** the clinic daughter (86.6 s) wears a period-style dress; the D4 crowd reuses the seeded generator (similar faces); the D1 dog is small; captions keep V1's minor timing flags (short "In 1347,", three captions slightly above 15 cps).
+
+## Deliverables and specs (V1)
 | File | Spec |
 |---|---|
 | `music_v3/THE_BLACK_DEATH_V3_FINAL.wav` | **LOCKED**, 48 kHz / 24-bit, 134 BPM, D minor (Andalusian), 90.000 s, seamless loop |
