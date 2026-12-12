@@ -273,8 +273,7 @@ shot(BAR_T(21), BAR_T(22), (ctx, lt, t, dur) => {
         ctx.save(); ctx.translate(520, 900); ctx.rotate(2.5); ctx.strokeStyle = 'rgba(60,30,70,0.45)'; ctx.lineWidth = 6; for (const dx of [-40, 0, 40]) { ctx.beginPath(); ctx.moveTo(dx, 60); ctx.bezierCurveTo(dx * 1.2, 160, dx * 0.6 + 10, 260, dx * 0.4, 420); ctx.stroke(); } ctx.restore();
         ctx.fillStyle = '#d8d0bc'; ctx.save(); ctx.translate(520, 900); ctx.rotate(2.5); ctx.beginPath(); ctx.roundRect(-110, 380, 220, 800, 30); ctx.fill(); ctx.restore();   // nightshirt sleeve
         // Agnese's hand slides in from the upper right and covers his
-        if (join > 0.01) ttHand(ctx, lerp(900, 640, join), lerp(420, 760, join), 1.85, 2.3, -1, AGNESE.skin, B2_LT, { curl: 0.35, spread: 0.06, back: true, armLen: 700 });
-        if (join > 0.01) { ctx.fillStyle = '#3e5a5e'; ctx.save(); ctx.translate(lerp(900, 640, join), lerp(420, 760, join)); ctx.rotate(2.3); ctx.scale(-1, 1); ctx.beginPath(); ctx.roundRect(-110, 360, 220, 900, 30); ctx.fill(); ctx.restore(); }
+        if (join > 0.01) b1Arm2(ctx, 1500, -300, lerp(1000, 640, join), lerp(420, 800, join), 1.85, -1, AGNESE, B2_LT, { bend: 1, curl: lerp(0.2, 0.42, join), spread: 0.05, l1: 330, l2: 320, wrist: 0.15 });
     });
     // the vessel glow fading out as we leave the skin
     if (out < 1) { ctx.save(); ctx.globalAlpha = 1 - out; ctx.fillStyle = rg(ctx, 540, 900, 50, 1100, [[0, '#ff6a4a'], [1, '#3a0408']]); ctx.globalCompositeOperation = 'multiply'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
@@ -284,25 +283,56 @@ shot(BAR_T(21), BAR_T(22), (ctx, lt, t, dur) => {
 // ---------------------------------------------------------------- M5 · THE FINGERTIPS (39.403 – 41.194)
 // Insert, restrained: his fingertips shade toward a dull grey (tissue dying, shown as colour, never as wounds);
 // Agnese winds a strip of linen round them on beats 2–4, her fingers careful; candlelight from the right.
+// V3 (the CRITICAL fix): the discolouration is painted INSIDE the hand's own silhouette (offscreen, source-atop),
+// so it follows every finger's contour; the linen goes round the closed fingers turn by turn, each turn a curved band
+// with rounded shading whose far side passes behind the fingers; Agnese's hands have real sleeved arms; no rectangles.
+function b2Fingers(ctx, hx, hy, hs, rot, dark) {
+    const c = pooled('m5hand', W, H), x = c.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    ttHand(x, hx, hy, hs, rot, 1, PIERO_BED.skin, B2_LT, { curl: 0.16, spread: 0.0, back: true, armLen: 640 });
+    x.globalCompositeOperation = 'source-atop'; x.translate(hx, hy); x.rotate(rot); x.scale(hs, hs);
+    const g = x.createLinearGradient(0, -84, 0, -140); g.addColorStop(0, 'rgba(70,58,74,0)'); g.addColorStop(0.35, `rgba(66,54,72,${0.5 * dark})`); g.addColorStop(1, `rgba(44,38,54,${0.9 * dark})`);
+    x.fillStyle = g; x.fillRect(-120, -200, 240, 120);
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c, 0, 0); ctx.restore();
+}
+function b2Wrap(ctx, hx, hy, hs, rot, wrap) {   // turns of linen round the fingers, from the knuckles toward the tips
+    const n = 4, done = wrap * n; ctx.save(); ctx.translate(hx, hy); ctx.rotate(rot); ctx.scale(hs, hs);
+    for (let k = 0; k < n; k++) { const a = clamp(done - k); if (a <= 0) continue;
+        const yc = -62 - k * 13, hw = 50 - k * 1.5, sag = 7, th = 9;   // band centre, half width over the fingers, wrap curvature, thickness
+        const x1 = lerp(-hw, hw, a);   // the strip's leading end travels across the front of the fingers
+        const top = (xx) => yc - th - sag * (1 - (xx / hw) ** 2) + (xx / hw) * 3, bot = (xx) => yc + th - sag * (1 - (xx / hw) ** 2) + (xx / hw) * 3;
+        ctx.beginPath(); for (let xx = -hw; xx <= x1 + 0.01; xx += 4) ctx.lineTo(xx, top(Math.min(xx, x1))); for (let xx = x1; xx >= -hw - 0.01; xx -= 4) ctx.lineTo(xx, bot(Math.max(xx, -hw))); ctx.closePath();
+        const g = ctx.createLinearGradient(-hw, 0, hw, 0); g.addColorStop(0, '#9a9080'); g.addColorStop(0.3, '#efe8da'); g.addColorStop(0.6, '#f8f2e6'); g.addColorStop(1, '#a89e8c'); ctx.fillStyle = g; ctx.fill();
+        ctx.strokeStyle = 'rgba(110,98,80,0.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.strokeStyle = 'rgba(120,108,90,0.35)'; ctx.lineWidth = 0.8; for (let f = -1; f <= 1; f++) { ctx.beginPath(); ctx.moveTo(-hw * 0.6, yc + f * 3 - sag * 0.6); ctx.quadraticCurveTo(0, yc + f * 3 - sag, Math.min(x1, hw * 0.6), yc + f * 3 - sag * 0.6); ctx.stroke(); }   // weave
+        // the overlap shadow the next turn casts on this one
+        if (done - k > 1) { ctx.fillStyle = 'rgba(80,70,56,0.25)'; ctx.beginPath(); for (let xx = -hw; xx <= hw; xx += 4) ctx.lineTo(xx, top(xx)); for (let xx = hw; xx >= -hw; xx -= 4) ctx.lineTo(xx, top(xx) + 3); ctx.closePath(); ctx.fill(); }
+    }
+    ctx.restore();
+    // returns the leading end of the current turn in screen space (where the strip comes from her roll)
+    const k = Math.min(n - 1, Math.floor(done)), a = clamp(done - k), hw = 50 - k * 1.5, xx = lerp(-hw, hw, a), yy = -62 - k * 13 - 4;
+    return [hx + (Math.cos(rot) * xx - Math.sin(rot) * yy) * hs, hy + (Math.sin(rot) * xx + Math.cos(rot) * yy) * hs];
+}
 shot(BAR_T(22), BAR_T(23), (ctx, lt, t, dur) => {
     const u = lt / dur, t0 = BAR_T(22), b = BM.beat;
     const cam = { x: 0, y: 0, z: 1.0 + 0.05 * u, r: 0.0 };
     soft(ctx, 'm5bl', 5, c => { c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#4a2418'], [1, '#1e0c06']]); c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(20,8,4,0.5)'; c.lineWidth = 16; for (let k = 0; k < 7; k++) { c.beginPath(); c.moveTo(-100 + k * 200, -100); c.quadraticCurveTo(k * 210, 900, -100 + k * 200, 2100); c.stroke(); } });
-    const dark = smooth(span(t, t0, t0 + 1.6 * b)), wrap = clamp((t - t0 - b) / (2.6 * b));
+    const dark = smooth(span(t, t0, t0 + 1.0 * b)), wrap = clamp((t - t0 - 1.45 * b) / (2.45 * b));
     layer(ctx, cam, 1, () => {
-        const hx = 470, hy = 920, hs = 2.6, rot = 2.2;
-        ttHand(ctx, hx, hy, hs, rot, 1, PIERO_BED.skin, B2_LT, { curl: 0.18, spread: 0.1, back: true, armLen: 600 });
-        // fingertip shading: a cool grey-violet gradient over the finger ends (clipped to a band around the tips)
-        ctx.save(); ctx.translate(hx, hy); ctx.rotate(rot); ctx.globalCompositeOperation = 'multiply';
-        ctx.fillStyle = lg(ctx, 0, -260, 0, -120, [[0, `rgba(60,60,80,${0.95 * dark})`], [1, 'rgba(255,255,255,0)']]); ctx.fillRect(-200, -320, 400, 220); ctx.restore();
-        // the linen strip winding round the fingers (bands appear one by one)
-        const nb = Math.floor(wrap * 5 + 1e-6), fb = wrap * 5 - nb;
-        ctx.save(); ctx.translate(hx, hy); ctx.rotate(rot);
-        for (let k = 0; k < Math.min(5, nb + 1); k++) { const a = k < nb ? 1 : fb; if (a <= 0) continue; const yy = -230 + k * 34; ctx.fillStyle = lg(ctx, 0, yy - 18, 0, yy + 18, [[0, '#f6f0e4'], [1, '#c0b8a8']]); ctx.beginPath(); ctx.moveTo(-130, yy - 16 + (k % 2) * 6); ctx.lineTo(-130 + 260 * a, yy - 20 + (k % 2 ? 0 : 6)); ctx.lineTo(-130 + 260 * a, yy + 16); ctx.lineTo(-130, yy + 20); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(120,110,90,0.4)'; ctx.lineWidth = 2; ctx.stroke(); }
-        ctx.restore();
-        // her hands working the strip: one holds the roll, one smooths the band
-        const wx = hx + Math.cos(rot - Math.PI / 2) * (-230 + nb * 34) * 0 + 160 * Math.sin(TAU * (t - t0) / (b * 2)), wy = hy - 380 + 40 * Math.cos(TAU * (t - t0) / (b * 2));
-        if (wrap > 0) { ttHand(ctx, wx + 300, wy, 1.9, -2.4, -1, AGNESE.skin, B2_LT, { curl: 0.55, spread: 0.04, back: true, armLen: 700 }); ctx.fillStyle = '#f0e8d8'; ellipse(ctx, wx + 230, wy + 40, 60, 42, 0.4); ctx.fill(); ctx.strokeStyle = 'rgba(140,130,110,0.5)'; ctx.lineWidth = 3; ellipse(ctx, wx + 230, wy + 40, 30, 20, 0.4); ctx.stroke(); }
+        const hx = 430, hy = 860, hs = 2.5, rot = 2.25;
+        // nightshirt cuff over his wrist, then the hand with the contour-following discolouration
+        b2Fingers(ctx, hx, hy, hs, rot, dark);
+        ctx.save(); ctx.translate(hx, hy); ctx.rotate(rot); ctx.fillStyle = lg(ctx, -120, 0, 120, 0, [[0, '#8a8470'], [0.5, '#d8d0bc'], [1, '#7a7464']]); ctx.beginPath(); ctx.moveTo(-120, 300); ctx.quadraticCurveTo(0, 280, 120, 300); ctx.lineTo(140, 1200); ctx.lineTo(-140, 1200); ctx.closePath(); ctx.fill(); ctx.restore();
+        let end = null; if (wrap > 0) end = b2Wrap(ctx, hx, hy, hs, rot, wrap);
+        // her left hand steadies his wrist; her right hand carries the roll, circling the fingers with each turn
+        const LtA = Object.assign({}, B2_LT, { x: 0.7 });
+        b1Arm2(ctx, 1300, -200, 380, 650, 1.7, -1, AGNESE, LtA, { bend: 1, curl: 0.42, spread: 0.04, l1: 360, l2: 340, wrist: 0.25 });
+        if (wrap > 0 && wrap < 1) { const ph = (wrap * 4) % 1, rx = end[0] + 200 + 40 * Math.cos(ph * TAU), ry = end[1] - 60 + 50 * Math.sin(ph * TAU);
+            ctx.strokeStyle = '#ece4d4'; ctx.lineWidth = 16; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(end[0], end[1]); ctx.lineTo(rx - 10, ry); ctx.stroke();   // the strip from the roll to the fingers
+            ctx.save(); ctx.translate(rx, ry); ctx.rotate(-0.5); ctx.fillStyle = '#e8e0d0'; ctx.beginPath(); ctx.roundRect(-30, -38, 60, 76, 12); ctx.fill(); ctx.fillStyle = '#c8c0b0'; ellipse(ctx, 0, -38, 30, 9); ctx.fill(); ctx.strokeStyle = 'rgba(120,110,90,0.6)'; ctx.lineWidth = 2; ellipse(ctx, 0, -38, 12, 4); ctx.stroke(); ctx.restore();
+            b1Arm2(ctx, 1500, 1300, rx + 50, ry + 30, 1.7, -1, AGNESE, LtA, { bend: -1, curl: 0.62, spread: 0.02, l1: 330, l2: 320, wrist: -0.1 }); }
+        else b1Arm2(ctx, 1500, 1300, wrap >= 1 ? 860 : 950, wrap >= 1 ? 980 : 1150, 1.7, -1, AGNESE, LtA, { bend: -1, curl: 0.35, spread: 0.04, l1: 330, l2: 320 });
     });
     bd2Light(ctx, '#3a3248', [{ x: 1000, y: 500, r: 1200, c: '#ffbe78', k: 1.2 * bd2Flick(t, 3), bloom: 0 }, { x: 80, y: 1500, r: 800, c: '#5a6aa8', k: 0.3 }], { bloom: false });
 }, { post: { grade: 'rgba(40,30,60,0.22)', vig: 1.15 }, name: 'M5 fingertips darken, linen wrap' });
@@ -351,17 +381,24 @@ shot(BAR_T(24), BAR_T(25), (ctx, lt, t, dur) => {
     const u = lt / dur, t0 = BAR_T(24), b = BM.beat;
     const cam = { x: 20 - 40 * u, y: 0, z: 1.06 + 0.05 * u, r: 0 };
     soft(ctx, 's1lane', 2, c => b2Lane(c, t, cam));
-    const c1 = b1Hit(t, t0 + 0.05, 0.05, 0.4), c2 = b1Hit(t, t0 + 2 * b + 0.05, 0.05, 0.4), ck = Math.max(c1, c2), notice = smooth(span(t, t0 + 3 * b, t0 + 3.4 * b));
+    // V3: each cough is a fit of three spasms (strong, weaker, weakest) preceded by a sharp inhale (shoulders up, chest
+    // back); the spasms fold the torso, drop the shoulders and pitch the head down; the neighbour notices late
+    const fit = (tc) => b1Hit(t, tc, 0.03, 0.16) + 0.7 * b1Hit(t, tc + 0.15, 0.03, 0.14) + 0.45 * b1Hit(t, tc + 0.29, 0.03, 0.2);
+    const inh = (tc) => smooth(span(t, tc - 0.2, tc - 0.04)) * (1 - smooth(span(t, tc - 0.04, tc + 0.02)));
+    const tcs = [t0 + 0.05, t0 + 2 * b + 0.05], ck = clamp(Math.max(fit(tcs[0]), fit(tcs[1]))), ckS = clamp(Math.max(b1Hit(t, tcs[0], 0.05, 0.55), b1Hit(t, tcs[1], 0.05, 0.55))), pre = Math.max(inh(tcs[0]), inh(tcs[1]));
+    const notice = smooth(span(t, t0 + 2.35 * b, t0 + 2.75 * b)), recoilW = smooth(span(t, t0 + 2.7 * b, t0 + 3.4 * b));
     const lanP = [520, 560], sw = bd2Swing(t, 0.12, BAR_T(1), 0.3);
     layer(ctx, cam, 1, () => {
         ctx.strokeStyle = '#140c08'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(300, 420); ctx.lineTo(520, 420); ctx.lineTo(520, 450); ctx.stroke();
         bd2HangLantern(ctx, lanP[0], 450, 110, sw, 1.0, t, 1);
         // the coughing man (left), the woman with the jar (right)
         const Pm = Object.assign({}, bdTownsperson(1201, { sex: 'm', adult: true }), { medieval: true }), Pw = Object.assign({}, bdTownsperson(1206, { sex: 'f', adult: true }), { medieval: true });
-        const exm = ttMix(TT_EX.sick || TT_EX.pain, TT_EX.pain, 0.6 * ck); exm.squint = 0.4 + 0.5 * ck; exm.pitch = 0.2 * ck;
-        const gm = ttFigure(ctx, 370, 1560, 1.05, Pm, ttIdlePose(t, { dir: 1, turn: 0.55, seed: 3, ex: exm, handN: [lerp(160, 70, ck), lerp(160, -330, ck)], handF: [60, 300], over: { lean: 0.08 + 0.22 * ck, tremor: 0.2 } }), BD2_LT.lantern, t);
-        const exw = ttMix(TT_EX.content, TT_EX.unease, notice); exw.lookX = lerp(0.2, -0.6, notice);
-        ttFigure(ctx, 820, 1580, 1.05, Pw, ttIdlePose(t, { dir: -1, turn: lerp(0.2, 0.5, notice), seed: 5, ex: exw, handN: [110, 80], handF: [90, 260] }), BD2_LT.lantern, t);
+        const exm = ttMix(TT_EX.sick || TT_EX.pain, TT_EX.pain, 0.7 * ckS); exm.squint = 0.4 + 0.6 * ck; exm.pitch = 0.24 * ck - 0.1 * pre; exm.jaw = 0.25 * ck + 0.12 * pre; exm.shoulders = 0.5 * pre - 0.2 * ck; exm.breath = 0.8 * pre; exm.clench = 0.3 * ckS;
+        const arm = Math.max(ckS, pre * 0.6);   // the elbow comes up to the mouth with the inhale and stays through the fit
+        const gm = ttFigure(ctx, 370, 1560, 1.05, Pm, ttIdlePose(t, { dir: 1, turn: 0.55, seed: 3, ex: exm, handN: [lerp(160, 20, arm), lerp(160, -150, arm)], handF: [lerp(60, 120, ckS), lerp(300, 200, ckS)], over: { lean: 0.06 - 0.05 * pre + 0.3 * ck, bend: 0.22 * ck, hy: 14 * ck, tremor: 0.2 } }), BD2_LT.lantern, t);
+        // she hears it on the second fit: head first, then eyes, then she pulls the jar in and leans away
+        const exw = ttMix(TT_EX.content, TT_EX.unease, notice); exw.lookX = lerp(0.2, -0.65, smooth(span(t, t0 + 2.45 * b, t0 + 2.6 * b))); exw.browUp = 0.4 * notice; exw.press = 0.4 * recoilW;
+        ttFigure(ctx, 820 + 30 * recoilW, 1580, 1.05, Pw, ttIdlePose(t, { dir: -1, turn: lerp(0.2, 0.55, notice), seed: 5, ex: exw, handN: [lerp(110, 60, recoilW), lerp(80, 40, recoilW)], handF: [lerp(90, 40, recoilW), lerp(260, 120, recoilW)], over: { lean: -0.14 * recoilW } }), BD2_LT.lantern, t);
         // the breath mist from his elbow, drifting right in the lamplight
         for (const [tc, sd] of [[t0 + 0.05, 3], [t0 + 2 * b + 0.05, 4]]) { const age = t - tc; if (age > 0) bdDroplets(ctx, t, gm.head[0] + 60, gm.head[1] + 40, clamp(age / 1.3) * 1.6, 0.4, { seed: sd, n: 70 }); }
     });
@@ -388,10 +425,19 @@ shot(BAR_T(25), BAR_T(26), (ctx, lt, t, dur) => {
             if (Math.abs(t - kt) < 0.12) { ctx.strokeStyle = 'rgba(255,220,180,0.3)'; ctx.lineWidth = 3; ctx.strokeRect(x - 70, y - 10, 140, 170); } });
         // figures
         const P = k => Object.assign({}, bdTownsperson(1200 + k), { medieval: true });
-        const back = smooth(span(t, t0 + 0.1, t0 + 1.2));
-        ttFigure(ctx, 540, 1400, 0.72, Object.assign({}, bdTownsperson(1201, { sex: 'm', adult: true }), { medieval: true }), ttIdlePose(t, { dir: 1, turn: 0.1, seed: 3, ex: TT_EX.sick || TT_EX.pain, handN: [-30, -40], handF: [60, 300], over: { lean: 0.2, tremor: 0.3 } }), BD2_LT.lantern, t);
-        ttFigure(ctx, lerp(760, 900, back), 1440, 0.74, Object.assign({}, bdTownsperson(1206, { sex: 'f', adult: true }), { medieval: true }), ttIdlePose(t, { dir: 1, turn: -0.2, seed: 5, ex: TT_EX.fear, handN: [25, -55], handF: [90, 260], over: { lean: 0 } }), BD2_LT.lantern, t);
-        ttFigure(ctx, lerp(300, 160, back), 1460, 0.76, P(11), ttIdlePose(t, { dir: -1, turn: -0.2, seed: 6, ex: TT_EX.fear, handN: [30, -55], handF: [100, 240], over: { lean: 0 } }), BD2_LT.lantern, t);
+        // V3: everyone reacts in their own way and time: the woman steps back at once, hand over her mouth; the man on the
+        // left hesitates, then turns his shoulder and lifts his sleeve across his face; an old man at the back freezes,
+        // then crosses himself; the cougher himself still heaves (a third fit on beat 3)
+        const cf = b1Hit(t, t0 + 2 * b, 0.04, 0.35) + 0.6 * b1Hit(t, t0 + 2 * b + 0.16, 0.03, 0.2);
+        const bW = easeOut(clamp((t - t0 - 0.05) / 0.5), 2), bM = easeInOut(clamp((t - t0 - 0.55) / 0.7), 2), hes = smooth(span(t, t0 + 0.1, t0 + 0.4)) * (1 - bM), oldX = smooth(span(t, t0 + 1.2 * b, t0 + 1.6 * b)), cross = clamp((t - t0 - 2.2 * b) / (1.6 * b));
+        ttFigure(ctx, 540, 1400, 0.72, Object.assign({}, bdTownsperson(1201, { sex: 'm', adult: true }), { medieval: true }), ttIdlePose(t, { dir: 1, turn: 0.1, seed: 3, ex: Object.assign(ttMix(TT_EX.sick || TT_EX.pain, TT_EX.pain, cf), { squint: 0.5 + 0.4 * cf }), handN: [-30, -40], handF: [60 + 60 * cf, 300 - 80 * cf], over: { lean: 0.2 + 0.2 * cf, bend: 0.15 * cf, hy: 10 * cf, tremor: 0.3 } }), BD2_LT.lantern, t);
+        ttFigure(ctx, lerp(760, 910, bW), 1440, 0.74, Object.assign({}, bdTownsperson(1206, { sex: 'f', adult: true }), { medieval: true }), ttIdlePose(t, { dir: 1, turn: -0.2, seed: 5, ex: Object.assign(ttMix(TT_EX.unease, TT_EX.fear, bW), { lookX: -0.6 }), handN: [lerp(110, 25, bW), lerp(80, -55, bW)], handF: [90, 260], over: { lean: -0.12 * bW } }), BD2_LT.lantern, t);
+        const exM = Object.assign(ttMix(TT_EX.unease, TT_EX.fear, bM), { lookX: lerp(0.6, 0.2, bM), browIn: 0.5 * hes });
+        ttFigure(ctx, lerp(300, 170, bM), 1460, 0.76, P(11), ttIdlePose(t, { dir: -1, turn: lerp(-0.2, -0.6, bM), seed: 6, ex: exM, handN: [lerp(150, -40, bM), lerp(200, -70, bM)], handF: [lerp(80, 120, bM), lerp(280, 200, bM)], over: { lean: lerp(0.04, -0.1, bM) } }), BD2_LT.lantern, t);
+        // the old man at the back (smaller, depth): freezes, then the sign of the cross (forehead, chest, left, right)
+        { const pts = [[60, 210], [60, -40], [60, 120], [10, 80], [120, 80]], kq = cross * 4, i = Math.min(3, Math.floor(kq)), f = smooth(kq - i), hp = cross > 0 ? [lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)] : pts[0];
+          const Po = Object.assign({}, bdTownsperson(1231, { sex: 'm', adult: true }), { medieval: true, age: 0.85 });
+          ttFigure(ctx, 400, 1300, 0.55, Po, ttIdlePose(t, { dir: 1, turn: 0.2, seed: 9, ex: Object.assign(ttMix(TT_EX.neutral, TT_EX.fear, oldX), { lookX: 0.3 }), handN: hp, handF: [70, 290], over: { lean: 0.08, tremor: 0.2 } }), BD2_LT.lantern, t); }
         // the mother pulls her child into a doorway (right)
         const pull = smooth(span(t, t0 + 1.5 * b, t0 + 2.6 * b));
         ttFigure(ctx, lerp(1000, 1080, pull), 1500, 0.8, P(14), ttIdlePose(t, { dir: -1, turn: 0.3, seed: 7, ex: TT_EX.fear, handN: [lerp(200, 120, pull), 120], handF: [80, 260] }), BD2_LT.lantern, t);
@@ -479,13 +525,19 @@ shot(BAR_T(28), BAR_T(29), (ctx, lt, t, dur) => {
     const u = lt / dur, t0 = BAR_T(28), b = BM.beat;
     const cam = { x: 0, y: 0, z: 1.03 + 0.06 * u, r: 0 };
     b2Room(ctx, t, { x: 60, y: 0, z: 1, r: 0 }, { key: 'p3', night: 0, fire: 0.1, winX: 980, winY: 380, blur: 3.5 });
-    const shake = Math.sin(clamp((t - t0 - b) / (2 * b)) * Math.PI * 3) * smooth(span(t, t0 + 0.9 * b, t0 + 1.2 * b)) * (1 - smooth(span(t, t0 + 2.8 * b, t0 + 3.1 * b)));
-    const fall = smooth(span(t, t0 + 1.4 * b, t0 + 3 * b)), away = smooth(span(t, t0 + 3 * b, t0 + 3.8 * b));
+    // V3: he looks up from the bag to her (0-0.8), draws breath as if to speak, hesitates, and does not (0.9-1.5); his
+    // gaze drops; then a SLOW shake of the head, eyes still down (1.6-3.3), shoulders sinking; she reads it before he
+    // finishes: her brows lift at the hesitation, her eyes widen at the first turn of his head, then fall, and her
+    // hand comes to her mouth, fingers together; tears.
+    const tb = (t - t0) / b, up = smooth(span(tb, 0.2, 0.8)), hes = smooth(span(tb, 0.9, 1.15)) * (1 - smooth(span(tb, 1.4, 1.6))), down = smooth(span(tb, 1.3, 1.7));
+    const shake = Math.sin(clamp((tb - 1.6) / 1.7) * Math.PI * 2) * smooth(span(tb, 1.6, 1.9)) * (1 - smooth(span(tb, 3.0, 3.3)));
+    const read = smooth(span(tb, 1.05, 1.35)), widen = smooth(span(tb, 1.6, 1.8)) * (1 - smooth(span(tb, 2.1, 2.5))), fall = smooth(span(tb, 2.0, 3.2)), mouthH = smooth(span(tb, 2.3, 2.9)), away = smooth(span(tb, 3.3, 3.95));
     const Ltw = Object.assign({}, BD2_LT.ash, { x: 0.6, key: '#d4d8e2', k: 0.75 });
     layer(ctx, cam, 1, () => {
         // physician (left), bag on his arm
         const dx = 330 - 60 * away, dy = 700, ds = 0.62;
-        const ed = ttMix(TT_EX.grave, TT_EX.grief, 0.2); ed.yaw = lerp(0.3, -0.2, away) + 0.18 * shake; ed.lookX = lerp(0.5, -0.4, away); ed.lookY = 0.15; ed.pitch = 0.06;
+        const ed = ttMix(TT_EX.grave, TT_EX.grief, 0.2 + 0.25 * down); ed.yaw = lerp(0.3, -0.2, away) + 0.14 * shake; ed.lookX = lerp(lerp(0.1, 0.5, up), -0.4, away) + 0.05 * shake; ed.lookY = lerp(lerp(0.5, 0.05, up), 0.55, down); ed.pitch = lerp(lerp(0.14, 0.02, up), 0.13, down);
+        ed.jaw = 0.07 * hes; ed.breath = 0.5 * hes - 0.3 * down; ed.shoulders = 0.2 * hes - 0.15 * down; ed.browIn = (ed.browIn || 0) + 0.4 * down; ed.browUp = (ed.browUp || 0) + 0.25 * down; ed.blink = (tb > 2.6 && tb < 2.85) ? Math.sin((tb - 2.6) / 0.25 * Math.PI) : undefined;
         ttFace(ctx, dx, dy, ds, DOC, ed, Ltw, t);
         ctx.fillStyle = lg(ctx, dx - 40, 0, dx + 240, 0, [[0, '#2a1a10'], [0.5, '#5a3a22'], [1, '#2a1a10']]); ctx.beginPath(); ctx.roundRect(dx + 20, dy + 560, 260, 180, 24); ctx.fill(); ctx.strokeStyle = '#140a04'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(dx + 150, dy + 560, 70, Math.PI, 0); ctx.stroke();
         const close = smooth(span(t, t0, t0 + 0.8 * b)); if (close < 1) { bdBowl(ctx, dx + 150, dy + 560 - 20 * (1 - close), 0.45); bdLancet(ctx, dx + 120, dy + 550, 0.7, -0.2); }
@@ -493,10 +545,13 @@ shot(BAR_T(28), BAR_T(29), (ctx, lt, t, dur) => {
         // Agnese (right), her face falling
         const ax = 760, ay = 680, as = 0.66;
         const ea = ttMix(TT_EX.hope, TT_EX.grief, fall); ea.yaw = -0.3; ea.lookX = lerp(-0.55, -0.2, fall); ea.lookY = lerp(-0.1, 0.45, fall); ea.pitch = 0.12 * fall; ea.tear = 0.6 * fall; ea.stream = 0.5 * clamp(fall * 1.5 - 0.5);
+        ea.browUp = (ea.browUp || 0) + 0.45 * read + 0.3 * widen; ea.wide = 0.6 * widen; ea.jaw = 0.06 * read * (1 - fall) + 0.04 * widen; ea.breath = 0.5 * widen;
         ttFace(ctx, ax, ay, as, AGNESE, ea, Ltw, t);
-        for (const sd of [-1, 1]) b1Arm2(ctx, ax + sd * 150, ay + 300 * as, ax + sd * 20, ay + 600 - 60 * fall, as, sd, AGNESE, Ltw, { bend: sd > 0 ? -1 : 1, curl: 0.75, spread: 0, l1: 280, l2: 260 });
+        // her right hand (screen left) leaves the other and rises to her mouth, fingers together
+        b1Arm2(ctx, ax - 150, ay + 300 * as, lerp(ax - 20, ax - 30, mouthH), lerp(ay + 600 - 60 * fall, ay + 120, mouthH), as, -1, AGNESE, Ltw, { bend: 1, curl: lerp(0.75, 0.25, mouthH), spread: 0, l1: 280, l2: 260, wrist: lerp(0, -0.35, mouthH) });
+        b1Arm2(ctx, ax + 150, ay + 300 * as, ax + 20, ay + 600 - 60 * fall, as, 1, AGNESE, Ltw, { bend: -1, curl: 0.75, spread: 0, l1: 280, l2: 260 });
     });
-    bd2Light(ctx, '#3a3a4a', [{ x: 980, y: 480, r: 1000, c: '#dce4f0', k: 0.85, bloom: 80 }, { x: 200, y: 1300, r: 800, c: '#8a8aa0', k: 0.3 }]);
+    bd2Light(ctx, '#3a3a4a', [{ x: 980, y: 480, r: 1000, c: '#dce4f0', k: 0.85, bloom: 80 }, { x: 420, y: 640, r: 520, c: '#e8e0d4', k: 0.55 }, { x: 200, y: 1300, r: 800, c: '#8a8aa0', k: 0.3 }]);
 }, { post: { grade: 'rgba(40,50,70,0.22)', vig: 1.1 }, name: 'P3 the physician shakes his head' });
 
 // ---------------------------------------------------------------- P4 · THE VIGIL (51.940 – 53.284)
@@ -510,13 +565,19 @@ shot(BAR_T(29), BM.freezes[1].t0, (ctx, lt, t, dur) => {
     const gut = smooth(span(t, t0 + 0.4, t0 + 1.3));
     layer(ctx, cam, 1, () => {
         // Agnese at the window, back to us, a silhouette rimmed by moonlight
-        bd2Silhouette(ctx, 'p4ag', '#0c0e18', 'rgba(170,190,255,0.85)', -3, { glow: 'rgba(120,150,230,0.5)' }, c => { ttFigure(c, 760, 1260, 0.82, AGNESE, ttIdlePose(t, { dir: 1, turn: -0.85, seed: 9, ex: TT_EX.grief, handN: [150, 10], handF: [60, 300], over: { lean: 0.06 } }), BD2_LT.moon, t); });
+        bd2Silhouette(ctx, 'p4ag', '#0c0e18', 'rgba(170,190,255,0.85)', -3, { glow: 'rgba(120,150,230,0.5)' }, c => { ttFigure(c, 740, 1260, 0.82, AGNESE, ttIdlePose(t, { dir: 1, turn: -0.85, seed: 9, ex: TT_EX.grief, handN: [95, 20], handF: [60, 300], over: { lean: 0.06 } }), BD2_LT.moon, t); });
         // the bed (left), Piero a dark shape under the blanket, Bianca asleep against it
         ctx.fillStyle = '#2a1a0e'; ctx.fillRect(-100, 1180, 640, 60);
         const ex = Object.assign({}, b1FeverEx(1, t, 3)); ex.roll = -1.2; ex.openL = 0; ex.openR = 0.1; ex.blink = 1;
         b2Patient(ctx, 230, 1020, 0.5, ex, B2_LT, t, { bubo: 0.6, breathHz: 1.2 });
-        const eb = Object.assign({}, TT_EX.neutral, { blink: 1, roll: 0.9, pitch: 0.1, jaw: 0.04, yaw: 0.2 });
-        ttFace(ctx, 420, 1200, 0.46, BIANCA, eb, B2_LT, t); b2Doll(ctx, 470, 1420, 0.9, 0.5);
+        // V3: Bianca asleep sitting against the bed: her body leans on it, her head rests on her arm on the blanket and
+        // her hand lies on her father's blanket near his; the doll is tucked under her other arm; slow sleeping breath
+        const br = Math.sin(TAU * 0.28 * t);
+        const eb = Object.assign({}, TT_EX.neutral, { blink: 1, still: true, roll: 0.42, pitch: 0.12, jaw: 0.05, yaw: 0.25, breath: 0.25 * br, shoulders: 0.06 * br });
+        b1Arm2(ctx, 290, 1335, 370, 1065, 0.46, -1, BIANCA, B2_LT, { bend: 1, curl: 0.35, spread: 0.06, l1: 260, l2: 250, wrist: 0.3 });   // the arm up on the blanket
+        ttFace(ctx, 440, 1170 + 3 * br, 0.46, BIANCA, eb, B2_LT, t);
+        b2Doll(ctx, 520, 1430, 0.9, 0.5);
+        b1Arm2(ctx, 560, 1385, 515, 1455, 0.46, 1, BIANCA, B2_LT, { bend: -1, curl: 0.7, spread: 0.02, l1: 240, l2: 230 });
         const cf = b2Candle(ctx, 620, 1330, 0.8, t, gut); TORCH_O3[0] = cf[0]; TORCH_O3[1] = cf[1];
         ttSmoke(ctx, t, cf[0], cf[1] - 20, '#a09a90', 0.25 * gut, 5, 5, 160, 0.4);
     });
