@@ -31,7 +31,8 @@ function sailorEx(t) {
     let lk = look[0]; for (const L_ of look) if (t >= L_[0] - 0.03) lk = L_;
     ex.lookX = lk[1]; ex.lookY = lk[2];
     ex.blink = t > 1.05 && t < 1.2 ? Math.sin((t - 1.05) / 0.15 * Math.PI) : 0;
-    ex.openL = 1 - 0.85 * ck; ex.openR = 1 - 0.85 * ck; ex.squint = 0.25 + 0.6 * ck;
+    ex.openL = (0.78 - 0.04 * br) * (1 - 0.85 * ck); ex.openR = 1 - 0.85 * ck; ex.squint = 0.2 + 0.6 * ck;
+    ex.browAsym = 0.45 - 0.3 * ck; ex.asym = 0.35 + 0.2 * ck;   // one lid heavier, one brow higher, the mouth pulled lower on one side
     ex.spasm = 0.06 + 0.25 * smooth(span(t, 0.9, 1.3)) * (1 - smooth(span(t, 1.6, 1.9))) + 0.3 * ck;
     ex.pitch = 0.25 * ck - 0.04; ex.roll = 0.04 * Math.sin(t * 1.1) + 0.05 * ck; ex.yaw = -0.12 + 0.05 * Math.sin(t * 0.8) - 0.1 * ck;
     return ex;
@@ -77,9 +78,9 @@ shot(0, BAR_T(2), (ctx, lt, t) => {
         const ex = sailorEx(t), sh = ttJit(t, 0.12 + 0.3 * smooth(span(t, 0.9, 1.3)) * (1 - smooth(span(t, 1.6, 1.9))), 9);
         const bx = fx + sh.x * 0.6, by = fy + sh.y * 0.6 + 4 * Math.sin(TAU * 2.2 * t); bd2SailorBust(ctx, bx, by, 0.95, Object.assign({}, TT_EX0, ex), Lt, t); ttFace(ctx, bx, by, 0.95, SAILOR, ex, Lt, t, { bust: false });
         // the hand: rests on his chest, rises to cover the cough (fingers together, the back of the hand to us)
-        const h = smooth(span(t, 2.05, 2.30)) * (1 - 0.35 * smooth(span(t, 3.0, 3.5)));
-        if (h > 0.01) { const hx = lerp(fx + 260, fx + 60, h), hy = lerp(fy + 760, fy + 170, h);
-            armHand(ctx, hx, hy, 1.15, lerp(0.6, -0.3, h), 1, SAILOR.skin, Lt, { curl: 0.4, spread: 0.02, armLen: 330 }, '#3e3226', null); }
+        const h = smooth(span(t, 2.05, 2.30)), dn = smooth(span(t, 2.95, 3.4));
+        if (h > 0.01) { const hx = lerp(lerp(fx + 300, fx + 95, h), fx + 150, dn), hy = lerp(lerp(fy + 800, fy + 205, h), fy + 430, dn);
+            armHand(ctx, hx, hy, 1.15, lerp(lerp(0.5, -0.6, h), 0.25, dn), 1, SAILOR.skin, Lt, { curl: lerp(0.95, 0.8, dn), spread: 0.0, armLen: 330 }, '#3e3226', null); }
         // fever sheen on the brow, caught by the lantern
         ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, fx + 70 * Lt.x, fy - 150, 4, 120, [[0, 'rgba(255,220,180,0.20)'], [1, 'rgba(255,220,180,0)']]); ctx.fillRect(fx - 200, fy - 300, 400, 300); ctx.restore();
     });

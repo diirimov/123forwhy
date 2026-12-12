@@ -53,3 +53,13 @@ Fix stiff characters, oval shadows, clean cheerful repetitive sets, slide-like m
 the emotional core; music drives pacing. First rebuild/render the opening 8–10 s + representative frames (market,
 infected father, family interior, medical, devastated city) and compare with Kuru V2/Tetanus before any full render.
 Keep V1. Work in film_v2/.
+
+## 2026-12-12 — V2 opening preview feedback
+- User approved the overall V2 visual direction, atmosphere, lighting and composition of the new opening.
+- Main issue: the sick sailor looked too similar to the Tetanus protagonist. Keep the shot design; redesign only the
+  sailor (face shape, jaw, cheeks, nose, eyes, hairline/hairstyle, silhouette; older, thinner, gaunt, hollow-eyed,
+  messy hair, uneven stubble, dry lips, asymmetry). Slightly improve the hand gesture. Re-render the 10 s preview.
+- Done: new parameters in film_v2 `tt_face.js` (gaunt head shape, cheek/temple hollows, eye bags, eye tilt/height,
+  hooded lids, humped crooked long nose, dry lips, lank receding hair with hanks, patchy stubble, scar, earring,
+  brow/eye/mouth asymmetry); sailor persona rebuilt; fist-to-mouth cough, then the hand clutches the chest.
+  Preview B: THE_BLACK_DEATH_V2_OPENING_PREVIEW_10S_B.mp4.
