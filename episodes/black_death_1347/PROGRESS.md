@@ -43,3 +43,4 @@ V1 final delivered. V2: nothing rendered yet.
 - 2026-12-12: V2 rework started (opening O1–O3, look module, new narration + mix).
 
 - 2026-12-12: V2 opening 0–10.75 s rebuilt (O1–O3, A1 silhouette caravan, A2 graves); 10 s preview rendered + verified (600 fr, 60/1, 1080x1920, −12.3 LUFS, −1.3 dBFS). Next: representative frames.
+- 2026-12-12 V2 batch 1 shots (bars 6-16) written and reviewed on stills.
