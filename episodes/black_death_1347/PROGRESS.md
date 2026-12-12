@@ -18,16 +18,17 @@
   only under the line; bit-identical to the WAV from 3.87 s; −13.1 LUFS, −1.33 dBTP.
 
 ## Current stage
-Stage 3/4 — sets + shots. DONE: cast (bd_garb.js, bd_cast.js), `film/src/bd_sets.js` (sky, sea, stone houses, waterfront,
-  cog, rats, gulls, harbour), `film/src/bd_main.js` (driver: freezes from BM.freezes, impact flashes, title 'THE BLACK DEATH /
-  1347–1351' at bar 2, all 18 captions + RAGUSA 1377 place card), `film/film.html` (load order), S01–S03 reviewed.
-  NEXT: `film/src/bd_sets2.js` (Central Asia, map, Caffa, hold, market, church, bell tower, Ragusa, lab) + `bd_med.js`,
-  then shots S04–S48 in bd_shots_b/c/d.js (files exist, empty). Stills: `node tools/contact.js film.html OUTDIR t1 t2 ...`.
+Stage 5 — render + QC. DONE: all sets (bd_sets.js, bd_sets2.js), bd_med.js, shots S01–S48 (bd_shots_a/b/c/d.js),
+  18 captions + SUBTITLE_TIMING_REPORT, contact sheets 0–90 s reviewed and fixed (hands, cameras, church clock,
+  modern patient's head). User feedback 2026-12-12: no caps/hats on men → all men bare-headed (bd_cast.js).
+  NEXT: full render (`bash tools/render_segments.sh film.html 5400 /tmp/render 12`), mux with FILM_MIX.wav (no -shortest),
+  QC, 6 s opening preview, QC frames in film/qc/, README, push, send.
 
 ## Render status
-Nothing rendered yet.
+Full render started 2026-12-12 (segments in /tmp/render, not committed). If the container restarted, re-run it.
 
 ## Log
 - 2026-12-11: checkpoint files; music final + locked + beat map (commit f2e7968); narration + film mix; Tetanus V4
   engine copied into film/src; storyboard with 48 shots.
 - 2026-12-12: driver + page + opening S01–S03 committed (be339cc); worker restart, resumed from checkpoint.
+- 2026-12-12: shots S04–S48, sets2, med, captions; commit 8f340d1; men bare-headed (user feedback).

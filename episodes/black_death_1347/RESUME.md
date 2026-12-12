@@ -29,7 +29,7 @@ cd episodes/black_death_1347/music_v3/source && python3 full_B.py      # -> ../T
 python3 beatmap_full.py                                                 # -> ../THE_BLACK_DEATH_V3_BEATMAP.json, film/src/beat_map.js
 # 2 film
 cd episodes/black_death_1347/film
-python3 tools/mix_film.py --music ../music_v3/THE_BLACK_DEATH_V3_FINAL.wav --voice assets/narration.wav --start 0.10 --duck 7 --out FILM_MIX.wav
+python3 tools/mix_film.py --music ../music_v3/THE_BLACK_DEATH_V3_FINAL.wav --voice assets/narration.wav --start 0.22 --duck 8 --out FILM_MIX.wav
 node tools/contact.js film.html /tmp/st 0.5 2.0 ...       # stills
 bash tools/render_segments.sh film.html 5400 /tmp/render 12            # 90 s x 60 = 5400 frames, 12 segments
 # re-render only segments that changed: bash tools/render_segments.sh film.html 5400 /tmp/render 12 "3 7"

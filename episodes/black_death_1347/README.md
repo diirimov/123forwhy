@@ -1,35 +1,80 @@
-# The Black Death
+# The Black Death (1347–1351)
 
-Status: research · Created 2026-12-11 from the production template. Fill this README in as the episode progresses
-(CLAUDE.md §7.10). Keep every earlier version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
+Status: **final film rendered, waiting for the user's review** (2026-12-12). The soundtrack (V3, concept B "Dark
+Folk Dance") was approved and is locked. V1 (`music/`), V2 (`music_v2/`) and the V3 previews are kept untouched.
 
 ## Deliverables and specs
 | File | Spec |
 |---|---|
-| `music/<NAME>_FINAL.wav` | 48 kHz / 24-bit, −14.0 LUFS, ≤ −1.2 dBTP, <BPM> BPM, <duration> s, seamless loop |
-| `<NAME>_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, <frames> frames, <MB> MB |
+| `music_v3/THE_BLACK_DEATH_V3_FINAL.wav` | **LOCKED**, 48 kHz / 24-bit, 134 BPM, D minor (Andalusian), 90.000 s, seamless loop |
+| `music_v3/THE_BLACK_DEATH_V3_BEATMAP.json`, `film/src/beat_map.js` | beats, bars, sections, freezes, per-layer events, accents, loudness envelopes |
+| `film/FILM_MIX.wav` | locked WAV plus the opening line (Kokoro `bm_george`), music ducked 8 dB under the voice only; bit-identical to the WAV from 3.87 s |
+| `THE_BLACK_DEATH_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 5400 frames, 90.000 s (measured specs in §QC) |
+| `THE_BLACK_DEATH_OPENING_PREVIEW_6S.mp4` | first 6 s of the final film |
+| `film/qc/` | QC stills of the encoded film and a contact sheet |
+| `film/SUBTITLE_TIMING_REPORT.md` | caption timing against CLAUDE.md §5 |
 
-## What changed and why (per version)
-- V1: …
+## What was built
+- **Engine:** the Tetanus V4 stack (Canvas 2D, Playwright) plus episode modules in `film/src/bd_*.js`:
+  - `bd_garb.js`, `bd_cast.js`: 14th-century Italian clothing, the fictional family, sailors, merchants, the physician, the priest and a seeded crowd generator with both sexes. Per user feedback, all men are bare-headed.
+  - `bd_sets.js`: sky, sea, the Messina waterfront, the cog, rats and gulls.
+  - `bd_sets2.js`: the Tian Shan settlement and camel caravan, the parchment map (Natural Earth), the market, the bell tower, the church interior, the city wall, Ragusa and the modern lab.
+  - `bd_med.js`: *Y. pestis* with binary fission on the beats, the flea, the lymph-node body diagram, the blood vessel, the hand diagram, the lungs, droplets, a petri dish and the apothecary's objects.
+  - `bd_shots_a…d.js`: 48 shots, one per bar, cut on the downbeats.
+  - `bd_main.js`: the driver, with the three musical freezes, impact flashes, the title, the place card and 18 captions.
+- **Restraint:** no beaked masks (the plague-doctor costume is 17th century). No gore: the buboes are glowing nodes on a diagram and the fingertip necrosis is grey shading on a diagram. No dancing in the tragic scenes. The family (Piero, Agnese, Bianca) is fictional and never named on screen.
 
 ## Sync table (time → music → picture)
 | Time (s) | Music event | Picture |
 |---|---|---|
+| 0.00 | impact + first hook note | the cog glides into Messina harbour at dusk |
+| 1.74 | "death" on the bar-2 downbeat | the lantern swings and reveals the sick sailor |
+| 3.58 | bar 3 downbeat | title THE BLACK DEATH / 1347–1351 lands |
+| 5.37–10.75 | organum, darbuka fill | Central Asia, the caravan, and the trade route drawn in ink on the fill |
+| 12.54–16.12 | bar 8 fill | the ship's hold, then the flea jumps on the kick |
+| 16.12 | fiddle variation | *Y. pestis* divides on the beats |
+| 21.49–28.66 | counter-melody, bar-16 roll | the market; Piero shivers, the ECU of the fever; the basket drops on the roll |
+| 30.45 | build | the lymph nodes swell on the beats |
+| 34.93–35.82 | **stop 1** | freeze on Agnese with the cloth (desaturated push-in) |
+| 35.82 | **DROP** | inside the blood vessel, with a flash |
+| 41.19 | drop + fill | the lungs bloom red |
+| 46.57–51.94 | drop, then tension without bass | the physician with the flask, the apothecary, the bowl and lancet |
+| 53.28–53.73 | **stop 2** | freeze on Agnese praying |
+| 53.73 | bells | the bell tower swings on the bell hits |
+| 60.90 | lift | Agnese's tears; Bianca in the doorway; the empty chair |
+| 64.48–69.85 | lift + roll | the empty market, the dog, the abandoned basket, crows |
+| 69.85–73.43 | build 2 | the crowd fades to one third, then one half |
+| 74.78–75.22 | **stop 3** | freeze on the darkening map of Europe |
+| 75.22 | **CLIMAX** | Ragusa 1377, the place card |
+| 77.0–82.4 | climax | the health officer's flag, 30 days at anchor, the gate opens |
+| 82.39 | final hook | iris match cut to the modern microscope |
+| 84.18 | final hook | the antibiotic breaks the rods in the petri dish |
+| 87.76 | **FINAL HIT** | the dawn harbour; the lantern goes out; the grade warms to dusk to loop into frame 0 |
 
 ## Story table
-| Time (s) | Scene |
-|---|---|
+See `STORYBOARD.md` (48 shots) and `film/SHOT_TIMELINE.json`. Captions: 18 in total, Inter 800 at y≈1390, with at most 2 lines.
 
-## History notes (facts, dates, sources; legends labelled as legends)
-- …
+## History notes
+- **Origin:** plague (*Yersinia pestis*) was active in Central Asia in the late 1330s. Gravestones of 1338–39 near Issyk-Kul (today Kyrgyzstan) record deaths from "pestilence", and ancient DNA from them (2022) identified *Y. pestis*. The disease moved west along the trade routes to the Golden Horde and the Black Sea; Caffa in Crimea was besieged in 1346.
+- **Arrival:** in October 1347, Genoese galleys from the Black Sea reached **Messina**, Sicily, with sick and dying crews. From there plague spread to mainland Italy, France and Spain (1348), England (1348–49) and Scandinavia and Russia (1349–51).
+- **Disease:** bubonic plague is spread mainly by the bites of infected fleas (rats were the classic host; the roles of human fleas and lice are debated). It causes fever, chills and painful swollen lymph nodes (buboes). Septicaemic plague can cause tissue necrosis (blackened fingers and toes). Pneumonic plague infects the lungs and spreads person to person through coughing.
+- **Death toll:** estimates for Europe range from roughly **30 % to 50 %** of the population in 1347–1351.
+- **Medicine and religion:** physicians used humoral theory (urine examination, bloodletting, herbs, vinegar). No treatment worked. Many saw the plague as divine punishment, and processions and prayer were common. The beaked "plague doctor" costume dates from the 17th century, so it is not shown.
+- **Quarantine:** in **1377 the Republic of Ragusa** (Dubrovnik) ordered arrivals from plague areas to wait 30 days (*trentino*) on the islet of Mrkan or in Cavtat before entering. This was later extended to 40 days (*quaranta*), the origin of "quarantine".
+- **Today:** plague still occurs (for example in Madagascar, DR Congo and the western United States) and is treatable with antibiotics if it is caught early.
+- **The family** (Piero the baker, Agnese, Bianca) is **fictional**, a human face for the story, and is not presented as historical people.
 
 ## Rebuild
 ```bash
-source setup/env.sh                                   # from the repository root
-cd episodes/black_death_1347/music/source && python3 render.py   # soundtrack (only before approval!)
-cd ../../film
-python3 tools/make_beatmap.py                          # adapt paths first: it is the Dead Queen version
-python3 tools/mix_film.py --music ../music/<NAME>_FINAL.wav --voice assets/narration.wav --start 0.12 --duck 4 --out FILM_MIX.wav
-N=$(python3 -c "import math;print(round(<DURATION>*60))"); bash tools/render_segments.sh film.html $N /tmp/render 8
-# then the ffmpeg concat + mux command of CLAUDE.md §8, and bash tools/qc.sh
+source setup/env.sh                                    # from the repository root
+cd episodes/black_death_1347/film
+# music is LOCKED: never re-run music_v3/source/full_B.py
+python3 tools/mix_film.py --music ../music_v3/THE_BLACK_DEATH_V3_FINAL.wav --voice assets/narration.wav --start 0.22 --duck 8 --out FILM_MIX.wav
+node tools/subtitle_report.js film.html
+node tools/contact.js film.html /tmp/st 0.5 2.0 3.6       # stills
+bash tools/render_segments.sh film.html 5400 /tmp/render 12
+ffmpeg -f concat -safe 0 -i /tmp/render/list.txt -i FILM_MIX.wav -map 0:v -map 1:a -c:v libx264 -preset slower -crf 19 \
+  -maxrate 10M -bufsize 20M -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -c:a aac -b:a 320k -ar 48000 \
+  -movflags +faststart ../THE_BLACK_DEATH_FINAL_1080P60.mp4
+bash tools/qc.sh ../THE_BLACK_DEATH_FINAL_1080P60.mp4
 ```
