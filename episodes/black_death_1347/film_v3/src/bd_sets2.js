@@ -143,7 +143,11 @@ function bdMap(ctx, t, o = {}) {
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (const n of (o.labels || [])) { const [lx, ly] = bdLL(...BD_PLACES[n]), [sx, sy] = M(lx, ly), hi = (o.hot || []).includes(n);
         ctx.fillStyle = hi ? '#8a1a14' : '#3a2414'; ellipse(ctx, sx, sy, hi ? 9 : 6, hi ? 9 : 6); ctx.fill(); ctx.strokeStyle = '#f0e2c0'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.font = `700 ${hi ? 50 : 40}px Cinzel`; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(232,214,174,0.9)'; const off = n === 'Messina' ? 34 : -32; ctx.strokeText(n.toUpperCase(), sx, sy + off); ctx.fillStyle = hi ? '#8a1a14' : '#3a2414'; ctx.fillText(n.toUpperCase(), sx, sy + off); }
+        // V3: per-label offsets (o.lab[name] = [dx, dy, align]) so neighbours never overlap, and an ink switch for
+        // contrast once the map has gone dark (ivory letters with a dark outline)
+        const lo = (o.lab && o.lab[n]) || [0, n === 'Messina' ? 34 : -32, 'center'], inv = (o.dark || 0) > 0.45;
+        ctx.textAlign = lo[2] || 'center'; ctx.font = `700 ${hi ? 50 : 40}px Cinzel`; ctx.lineWidth = inv ? 8 : 6; ctx.strokeStyle = inv ? 'rgba(16,8,6,0.92)' : 'rgba(232,214,174,0.9)'; ctx.strokeText(n.toUpperCase(), sx + lo[0], sy + lo[1]);
+        ctx.fillStyle = hi ? (inv ? '#ff6a50' : '#8a1a14') : (inv ? '#f2e6c8' : '#3a2414'); ctx.fillText(n.toUpperCase(), sx + lo[0], sy + lo[1]); ctx.textAlign = 'center'; }
     if (o.east) { ctx.font = '700 34px Cinzel'; ctx.fillStyle = '#3a2414'; ctx.textAlign = 'right'; ctx.font = '700 44px Cinzel'; ctx.fillText('CENTRAL ASIA →', W - 30, M(...bdLL(52, 46))[1] + 170); }
     ctx.restore();
     // compass rose (bottom left), sepia vignette

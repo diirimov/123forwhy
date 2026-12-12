@@ -70,6 +70,22 @@ function b3Ash(ctx, x, y, s, u, seed) {   // a figure-sized puff of pale ash lif
 function b3Text(ctx, txt, y, sz, c, a = 1, sc = 1) {
     if (a <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.translate(W / 2, y); ctx.scale(sc, sc); ctx.textAlign = 'center'; ctx.font = `700 ${sz}px Cinzel`; ctx.lineJoin = 'round';
     ctx.lineWidth = sz * 0.11; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(txt, 0, 0); ctx.fillStyle = c; ctx.fillText(txt, 0, 0); ctx.restore(); }
+// V3: an engraved plate (dark, gold hairlines, corner fleurons) for the figures
+function b3Plate(ctx, cx, cy, w, h, a) {
+    if (a <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a;
+    ctx.fillStyle = 'rgba(10,6,8,0.72)'; ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 14); ctx.fill();
+    ctx.strokeStyle = 'rgba(242,192,99,0.85)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(cx - w / 2 + 10, cy - h / 2 + 10, w - 20, h - 20, 8); ctx.stroke();
+    ctx.lineWidth = 1.2; ctx.beginPath(); ctx.roundRect(cx - w / 2 + 18, cy - h / 2 + 18, w - 36, h - 36, 6); ctx.stroke();
+    ctx.fillStyle = 'rgba(242,192,99,0.9)'; for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { ctx.save(); ctx.translate(cx + dx * (w / 2 - 10), cy + dy * (h / 2 - 10)); ctx.rotate(Math.PI / 4); ctx.fillRect(-7, -7, 14, 14); ctx.restore(); }
+    ctx.restore();
+}
+function b3Frac(ctx, x, y, num, den, sz, a, numC = '#ff5a46', sc = 1) {   // a stacked fraction: numerator, a gold bar, denominator
+    if (a <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(sc, sc); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = `700 ${sz}px Cinzel`; ctx.lineWidth = sz * 0.1; ctx.strokeStyle = 'rgba(0,0,0,0.9)';
+    ctx.strokeText(num, 0, -sz * 0.52); ctx.fillStyle = numC; ctx.fillText(num, 0, -sz * 0.52);
+    const g = ctx.createLinearGradient(-sz * 0.5, 0, sz * 0.5, 0); g.addColorStop(0, 'rgba(242,192,99,0)'); g.addColorStop(0.2, '#f2c063'); g.addColorStop(0.8, '#f2c063'); g.addColorStop(1, 'rgba(242,192,99,0)'); ctx.fillStyle = g; ctx.fillRect(-sz * 0.55, -3, sz * 1.1, 6);
+    ctx.strokeText(den, 0, sz * 0.56); ctx.fillStyle = '#f6ead0'; ctx.fillText(den, 0, sz * 0.56); ctx.restore();
+}
 const B3_BELL = tt => { let a = 0; for (const b of BELLS) if (tt >= b - 0.25) { const d = tt - b + 0.25; a += Math.sin(d * 3.4) * Math.exp(-d * 0.8) * 0.42; } return a; };
 
 // ---------------------------------------------------------------- B1 · THE BELLS (53.731 - 55.522)
@@ -115,13 +131,27 @@ shot(BAR_T(31), BAR_T(32), (ctx, lt, t, dur) => {
     soft(ctx, 'b3lane', 1.8, c => bd2Street(c, t, cam, { time: 'night', hz: 1000, churchX: 560 }));
     const lights = [];
     layer(ctx, cam, 0.92, () => {
-        for (let k = 0; k < 6; k++) { const s = 0.6 + k * 0.04, P = Object.assign({}, bdTownsperson(820 + k, { sex: 'm', adult: true }), { head: 'cowl', headCol: ['#3a342e', '#4a3e34', '#2e2a28'][k % 3], colors: { tunic: true, shirt: '#3a322a', trousers: '#2a2420', boots: '#1a120c' } });
-            const x = 260 + k * 190 - ttWalkDist(lt, { cad, step: 150 }) * s * 0.8 - 60 * u, y = 1360 + k * 26;
+        // V3: seven individuals, not clones: height, build, age, habit colour (black, grey, undyed, brown), cowl / hood /
+        // bare head, their own stride (step and phase; x follows each one's own stride so the feet stay planted), and
+        // their own inner state: one chants, one weeps, one prays eyes shut, one stares up at the banner, one stumbles
+        const M = [   // [scale, w, age, headKind, habit, step, phase, mood, candle hand height, seed]
+            [0.64, 1.00, 0.55, 'cowl', '#2a2622', 150, 0.0, 'chant', 0, 820], [0.58, 0.92, 0.2, 'hood', '#5a5248', 138, 0.31, 'up', 40, 833],
+            [0.69, 1.18, 0.7, 'cowl', '#3e342a', 160, 0.12, 'shut', 0, 822], [0.61, 1.05, 0.85, 'none', '#8a7e6a', 126, 0.55, 'weep', 70, 841],
+            [0.66, 0.95, 0.35, 'cowl', '#4a3a2a', 152, 0.8, 'chant', 20, 825], [0.6, 1.1, 0.5, 'hood', '#2e2a2c', 144, 0.42, 'shut', 55, 847], [0.7, 0.98, 0.6, 'cowl', '#6a6050', 158, 0.66, 'stare', 10, 829]];
+        for (let k = 0; k < M.length; k++) { const [s, bw, age, hk, hab, step, ph, mood, hh, sd] = M[k];
+            const P = Object.assign({}, bdTownsperson(sd, { sex: 'm', adult: true }), { head: hk, headCol: hab, w: bw, age, hairCol: age > 0.7 ? '#b8b0a4' : undefined, colors: { tunic: true, shirt: hab, trousers: '#2a2420', boots: '#1a120c' } });
+            const x = 220 + k * 165 - ttWalkDist(lt, { cad, step }) * s * 0.8 - 60 * u, y = 1350 + (k % 3) * 22 + k * 8;
             const ex = ttMix(TT_EX.pray, TT_EX.grave, 0.4); ex.lookY = 0.35; ex.blink = blinkAt(t, k + 3) * 0.8;
-            const g = ttFigure(ctx, x, y, s, P, ttWalkPose(t - t0 + k * 0.4, { dir: -1, cad, step: 150, seed: k, ex, handN: [100, 60], handF: [70, 140], turn: 0.3, armK: 0 }), BD2_LT.candle, t);
+            if (mood === 'chant') { ex.jaw = 0.05 + 0.06 * Math.abs(Math.sin(t * 5.2 + k)); ex.lookY = 0.2; }
+            else if (mood === 'weep') { ex.tear = 0.8; ex.stream = 0.5; ex.browIn = 1; ex.browUp = 0.6; ex.pitch = 0.12; }
+            else if (mood === 'shut') { ex.blink = 1; ex.pitch = 0.1; ex.press = 0.4; }
+            else if (mood === 'up') { ex.lookY = -0.6; ex.pitch = -0.1; ex.browUp = 0.5; }
+            else if (mood === 'stare') { ex.lookX = 0.3; ex.lookY = 0; ex.squint = 0.2; }
+            const g = ttFigure(ctx, x, y, s, P, ttWalkPose(t - t0 + ph * 2, { dir: -1, cad: cad * (0.95 + 0.1 * ((k * 7) % 3) / 2), step, seed: k, ex, handN: [100, 60 - hh], handF: [70, 140], turn: 0.24 + 0.05 * (k % 3), armK: 0, lean: mood === 'weep' ? 0.1 : 0.02 }), BD2_LT.candle, t);
             if (k === 0) { const cx = g.hand[0], cy = g.hand[1]; ctx.strokeStyle = '#a07a30'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(cx, cy + 120); ctx.lineTo(cx, cy - 560); ctx.moveTo(cx - 70, cy - 430); ctx.lineTo(cx + 70, cy - 430); ctx.stroke(); ctx.strokeStyle = 'rgba(255,230,160,0.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 3, cy - 560); ctx.lineTo(cx - 3, cy + 100); ctx.stroke(); glow(ctx, cx, cy - 450, 110, '#ffd080', 0.35); }
             else if (k === 2) { const cx = g.hand[0], cy = g.hand[1], fl = Math.sin(t * 3) * 14; ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(cx, cy + 100); ctx.lineTo(cx, cy - 560); ctx.stroke(); ctx.fillStyle = lg(ctx, cx, 0, cx + 170, 0, [[0, '#7a141c'], [1, '#a82a2a']]); ctx.beginPath(); ctx.moveTo(cx, cy - 550); ctx.lineTo(cx + 170, cy - 540 + fl); ctx.lineTo(cx + 160, cy - 330 + fl * 1.4); ctx.lineTo(cx + 85, cy - 370 + fl); ctx.lineTo(cx, cy - 330); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#d8a840'; ctx.fillRect(cx + 70, cy - 500 + fl * 0.5, 16, 90); ctx.fillRect(cx + 40, cy - 470 + fl * 0.5, 76, 14); }
-            else { const cx = g.hand[0], cy = g.hand[1]; ctx.fillStyle = '#efe6d0'; ctx.fillRect(cx - 7, cy - 80, 14, 84); bdFlame(ctx, cx, cy - 82, 1.4, t, k * 5); lights.push([cx, cy - 100]); }
+            else { const cx = g.hand[0], cy = g.hand[1], ch = 60 + (k * 13) % 40; ctx.fillStyle = '#efe6d0'; ctx.fillRect(cx - 7, cy - ch, 14, ch + 4); ctx.fillStyle = 'rgba(255,250,230,0.8)'; ctx.fillRect(cx - 7, cy - ch, 4, ch * 0.6);
+                bdFlame(ctx, cx, cy - ch - 2, 1.4, t, k * 5); ttSmoke(ctx, t, cx, cy - ch - 40, '#9a9088', 0.18, k + 3, 4, 140, 0.5); lights.push([cx, cy - ch - 20]); }
         }
     });
     // kneeling townspeople, near and out of focus
@@ -199,25 +229,32 @@ shot(BAR_T(34), BAR_T(35), (ctx, lt, t, dur) => {
     const u = lt / dur, t0 = BAR_T(34), b = BM.beat;
     const cam = { x: 0, y: -10 * u, z: 1.04 + 0.05 * u, r: 0 };
     soft(ctx, 'b3t2st', 3.4, c => { bd2Street(c, t, { x: 120, y: -80, z: 1.25, r: 0 }, { time: 'dawn', hz: 1100, churchX: 520 }); glow(c, 760, 560, 700, '#ffc888', 0.5); });
-    const down = easeInOut(clamp((t - t0 - 0.3 * b) / (1.6 * b)), 2), let_ = smooth(span(t, t0 + 2.1 * b, t0 + 2.5 * b)), back = smooth(span(t, t0 + 2.6 * b, t0 + 3.6 * b));
+    // V3: down (0.2-1.6) -> her fingers stay on the loaf, trembling (1.6-2.75: the hesitation) -> they slide off
+    // slowly (2.75-3.2) -> the hand withdraws to her chest (3.2-4); her lower lip trembles, the tears spill once she
+    // lets go; Agnese's hand tightens on her shoulder at the moment she lets go and her head tilts toward her
+    const tb = (t - t0) / b, down = easeInOut(clamp((tb - 0.2) / 1.4), 2), let_ = smooth(span(tb, 2.75, 3.2)), back = smooth(span(tb, 3.15, 4.0)), hes = smooth(span(tb, 1.55, 1.75)) * (1 - let_), sq = smooth(span(tb, 2.7, 3.0));
     const LtW = Object.assign({}, BD2_LT.dawn, { x: 0.55, k: 0.78 });
     layer(ctx, cam, 1, () => {
         // Agnese behind (right)
-        const ax = 800, ay = 560, as = 0.5, ea = ttMix(TT_EX.grief, TT_EX.sweet || TT_EX.hope, 0.3); ea.yaw = -0.3; ea.lookX = -0.5; ea.lookY = 0.6; ea.pitch = 0.15; ea.tear = 0.7; ea.stream = 0.4; ea.blink = blinkAt(t, 33, 3.4);
+        const ax = 800, ay = 560, as = 0.5, ea = ttMix(TT_EX.grief, TT_EX.sweet || TT_EX.hope, 0.3); ea.yaw = -0.3; ea.lookX = -0.5; ea.lookY = 0.6; ea.pitch = 0.15; ea.tear = 0.7; ea.stream = 0.4; ea.blink = blinkAt(t, 33, 3.4); ea.roll = -0.1 * sq; ea.press = 0.3 * sq;
         ttFace(ctx, ax, ay, as, AGNESE, ea, LtW, t);
         // Bianca (left of centre), looking down at the shroud
-        const bx = 480, by = 700, bs = 0.62, eb = ttMix(TT_EX.grief, TT_EX.sweet || TT_EX.hope, 0.35 * back); eb.yaw = 0.15; eb.lookX = 0.1; eb.lookY = 0.75; eb.pitch = 0.2; eb.tear = 0.8; eb.stream = 0.6; eb.jaw = 0.06;
+        const lipT = Math.sin(t * 31) * 0.5 + Math.sin(t * 19.7) * 0.5;
+        const bx = 480, by = 700, bs = 0.62, eb = ttMix(TT_EX.grief, TT_EX.sweet || TT_EX.hope, 0.35 * back); eb.yaw = 0.15; eb.lookX = 0.1; eb.lookY = 0.75; eb.pitch = 0.2 + 0.04 * hes; eb.tear = 0.6 + 0.4 * hes; eb.stream = 0.65 * smooth(span(tb, 2.9, 3.8)); eb.jaw = 0.05 + 0.025 * lipT * (0.4 + hes); eb.press = 0.25 * hes; eb.browIn = 1; eb.browUp = 0.5 + 0.2 * hes; eb.breath = 0.3 * Math.max(0, Math.sin(t * 4.1)) * hes;
         ttFace(ctx, bx, by, bs, BIANCA, eb, LtW, t);
-        b1Arm2(ctx, ax - 120, ay + 300 * as, bx + 160, by + 190, as, -1, AGNESE, LtW, { bend: 1, curl: 0.45, spread: 0.04, l1: 330, l2: 300, back: true });
+        b1Arm2(ctx, ax - 120, ay + 300 * as, bx + 150 - 6 * sq, by + 196 + 4 * sq, as, -1, AGNESE, LtW, { bend: 1, curl: 0.45 + 0.25 * sq, spread: 0.04, l1: 330, l2: 300, back: true });
         // the cart bed and the shroud along the bottom
         ctx.fillStyle = lg(ctx, 0, 1150, 0, 1500, [[0, '#6a4a2e'], [1, '#2a1a0e']]); ctx.fillRect(-200, 1180, W + 400, 700);
         ctx.fillStyle = '#c8a860'; for (let k = 0; k < 60; k++) { const r = rngFrom(k + 70), sx = -100 + r() * (W + 200); ctx.save(); ctx.translate(sx, 1190); ctx.rotate((r() - 0.5) * 1.6); ctx.fillRect(-2.5, -40 * r(), 5, 46); ctx.restore(); }
         bd2Shroud(ctx, 560, 1190, 1.45, t);
         ctx.strokeStyle = 'rgba(60,50,36,0.5)'; ctx.lineWidth = 6; for (const x of [140, 420, 760]) { ctx.beginPath(); ctx.moveTo(x, 1060); ctx.quadraticCurveTo(x + 20, 1120, x - 10, 1190); ctx.stroke(); }   // the binding cords
         // her hand bringing the loaf down, letting go, withdrawing
-        const lx = lerp(560, 600, down), ly = lerp(1010, 1080, down), hx = lerp(lx, lx - 80, back), hy = lerp(ly + 20, 980, back);
-        b1Plait(ctx, lx, ly - 30, 0.85, 0.15 * (1 - down));
-        b1Arm2(ctx, bx + 130, by + 300 * bs, hx, hy, bs, 1, BIANCA, LtW, { bend: -1, curl: lerp(0.55, 0.25, let_), spread: 0.02, l1: 300, l2: 280 });
+        // the loaf: HER plaited loaf from the morning (same braid, now baked), large and clear on the white shroud
+        const lx = lerp(520, 600, down), ly = lerp(930, 1075, down), tr = hes * 2.2;
+        const hx = lerp(lx + 6 + 40 * let_ + Math.sin(t * 29) * tr, lx - 90, back), hy = lerp(ly - 40 - 26 * let_ + Math.cos(t * 23) * tr, 960, back);
+        if (down >= 1) { ctx.fillStyle = 'rgba(80,70,56,0.3)'; ellipse(ctx, lx + 6, ly + 34, 120, 16); ctx.fill(); }
+        b1Plait(ctx, lx, ly, 1.5, 0.12 * (1 - down));
+        b1Arm2(ctx, bx + 130, by + 300 * bs, hx, hy, bs, 1, BIANCA, LtW, { bend: -1, curl: lerp(0.5, 0.2, let_) + 0.06 * Math.sin(t * 17) * hes, spread: 0.03, l1: 300, l2: 280, wrist: lerp(0.35, 0.1, let_), wiggle: [0.08 * Math.sin(t * 21) * hes, 0.06 * Math.sin(t * 26) * hes, 0, 0] });
     });
     bd2Light(ctx, '#6a5a60', [{ x: 600, y: 300, r: 1300, c: '#ffd8a8', k: 0.75, bloom: 90 }, { x: 600, y: 1100, r: 600, c: '#ffe0b8', k: 0.4 }]);
     b1Shaft(ctx, t, 760, 400, 420, 1500, 120, 420, '#ffe0b0', 0.1, 31);
@@ -236,8 +273,11 @@ shot(BAR_T(35), BAR_T(36), (ctx, lt, t, dur) => {
         // the open door of their house (centre): warm light inside, the two of them in it
         c.fillStyle = '#2a1a0e'; c.fillRect(470, 820, 260, 440); c.fillStyle = rg(c, 600, 1000, 20, 300, [[0, '#ffe0b0'], [0.6, '#ffa860'], [1, '#7a4020']]); c.fillRect(490, 840, 220, 420);
         bd2Silhouette(c, 'b3t3fam', '#1a1210', 'rgba(255,210,150,0.8)', 3, { glow: 'rgba(255,190,120,0.4)' }, cc => {
-            ttFigure(cc, 570, 1262, 0.4, AGNESE, ttIdlePose(t, { dir: 1, turn: 0.1, seed: 2, ex: TT_EX.grief, handN: [140, 160], handF: [60, 300] }), BD2_LT.dawn, t);
-            ttFigure(cc, 640, 1262, 0.4, BIANCA, ttIdlePose(t, { dir: -1, turn: 0.1, seed: 3, ex: TT_EX.grief, handN: [60, 200], handF: [40, 290] }), BD2_LT.dawn, t); });
+            // V3: as the cart pulls away Bianca takes a half step after it and reaches out (beats 1-2), then her arm sinks;
+            // her mother draws her back against her
+            const tb3 = (t - t0) / BM.beat, reach = smooth(span(tb3, 2.4, 2.95)) * (1 - smooth(span(tb3, 3.45, 3.95))), hold = smooth(span(tb3, 3.25, 3.9));
+            ttFigure(cc, 640, 1262, 0.4, AGNESE, ttIdlePose(t, { dir: -1, turn: 0.15, seed: 2, ex: TT_EX.grief, handN: [lerp(120, 190, hold), lerp(170, 110, hold)], handF: [60, 300], over: { lean: 0.08 * hold } }), BD2_LT.dawn, t);
+            ttFigure(cc, 548 - 18 * reach + 14 * hold, 1262, 0.4, BIANCA, ttIdlePose(t, { dir: -1, turn: 0.1, seed: 3, ex: TT_EX.grief, handN: [lerp(60, 260, reach), lerp(200, -10, reach)], handF: [40, 290], over: { lean: 0.2 * reach } }), BD2_LT.dawn, t); });
         c.fillStyle = lg(c, 0, 1260, 0, 1700, [[0, '#5a4636'], [1, '#2a1e14']]); c.fillRect(-300, 1260, W + 600, 700);
         c.fillStyle = 'rgba(255,200,140,0.25)'; c.beginPath(); c.moveTo(490, 1262); c.lineTo(710, 1262); c.lineTo(860, 1700); c.lineTo(340, 1700); c.closePath(); c.fill();   // the doorway light on the street
     }));
@@ -265,7 +305,28 @@ shot(BAR_T(36), BAR_T(37), (ctx, lt, t, dur) => {
         const dq = clamp((t - t0 - 0.2) / (dur - 0.2)); bdDog(ctx, lerp(-150, 1100, dq), 1330, 1.0, t, { dir: 1, speed: 3.2 });
     });
     layer(ctx, cam, 0.6, () => { for (let k = 0; k < 7; k++) { const x = 120 + k * 150, y = 560 + (k % 3) * 40; if (k % 3 === 1 && t > BAR_T(36) + 0.9 + k * 0.1) { const a = t - BAR_T(36) - 0.9 - k * 0.1; b3Crow(ctx, x + a * 300, y - a * 240, 0.7, t * 16 + k, 1); } else b3CrowSit(ctx, x, y - 30 * kk * (k % 2), 0.7, t, k); } });
+    // V3: the wind is the only thing alive: a loose shutter swings and bangs on the kicks, a torn awning strip flaps,
+    // a linen sheet tumbles across the street, dust devils lift; abandoned market goods lie where they were dropped
+    const gust = 0.5 + 0.5 * Math.sin(t * 1.3) + 0.3 * pls(KICKS, t, 0.25);
+    layer(ctx, cam, 0.85, () => {
+        { const hx = 862, hy = 560, bang = pls(KICKS, t, 0.12), ang = -0.2 - 1.0 * (0.5 + 0.5 * Math.sin(t * 2.2)) * (1 - bang * 0.9);   // hinge on the left of a first-floor window
+          ctx.save(); ctx.translate(hx, hy); ctx.transform(Math.cos(ang), 0, 0, 1, 0, 0); ctx.fillStyle = '#5a4430'; ctx.fillRect(0, 0, 70, 104); ctx.strokeStyle = '#2a1c10'; ctx.lineWidth = 3; ctx.strokeRect(0, 0, 70, 104); for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(0, k * 26); ctx.lineTo(70, k * 26); ctx.stroke(); } ctx.restore();
+          if (bang > 0.3) { ctx.fillStyle = `rgba(200,190,170,${0.3 * bang})`; ellipse(ctx, hx + 20, hy + 50, 40, 60); ctx.fill(); } }
+        // a torn strip of the awning (left stall) flapping in the gusts
+        { const ax0 = 60, ay0 = 1000; ctx.fillStyle = '#c8b898'; ctx.beginPath(); ctx.moveTo(ax0, ay0); for (let q = 0; q <= 1.001; q += 0.1) ctx.lineTo(ax0 + q * 170 * (0.6 + 0.4 * gust), ay0 + 20 * Math.sin(t * 9 + q * 6) * q + 50 * q * (1 - gust)); for (let q = 1; q >= 0; q -= 0.1) ctx.lineTo(ax0 + q * 170 * (0.6 + 0.4 * gust), ay0 + 26 + 20 * Math.sin(t * 9 + q * 6 + 0.5) * q + 50 * q * (1 - gust)); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#9a3a2a'; ctx.fillRect(ax0, ay0, 40, 26); }
+    });
     bd2StreetNear(ctx, t, cam, { hz: 980, houses: [[-330, 301, 560]], depth: 1.05, devast: 1 });
+    layer(ctx, cam, 1.08, () => {
+        // abandoned goods: an overturned basket and its onions, a dropped bowl, a single shoe, a broken jug
+        b1Basket(ctx, 760, 1600, 0.7, 1.45, 0); const r = rngFrom(66); for (let k = 0; k < 7; k++) { const ox = 800 + k * 34 + r() * 30, oy = 1640 + r() * 40; ctx.fillStyle = '#b89a5a'; ellipse(ctx, ox, oy, 15, 13); ctx.fill(); ctx.strokeStyle = 'rgba(80,60,30,0.6)'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#5a7a3a'; ctx.fillRect(ox - 2, oy - 22, 4, 10); }
+        bdBowl(ctx, 230, 1700, 0.8); ctx.fillStyle = '#3a2618'; ctx.beginPath(); ctx.ellipse(470, 1760, 50, 18, -0.2, 0, TAU); ctx.fill(); ctx.fillRect(430, 1730, 30, 30);   // the shoe
+        ctx.fillStyle = '#8a5a3a'; ctx.beginPath(); ctx.moveTo(960, 1780); ctx.quadraticCurveTo(1000, 1700, 1060, 1760); ctx.lineTo(1040, 1800); ctx.closePath(); ctx.fill();   // jug shard
+        // the sheet blowing across, tumbling and billowing
+        { const q = ((t - BAR_T(36)) / 3.2 + 0.05) % 1, sx = lerp(-300, 1300, q), sy = 1520 - 160 * Math.abs(Math.sin(q * 7)) * gust, bil = Math.sin(t * 6.5);
+          ctx.save(); ctx.translate(sx, sy); ctx.rotate(0.3 * Math.sin(t * 2.7)); ctx.fillStyle = 'rgba(226,216,196,0.92)'; ctx.beginPath(); ctx.moveTo(-120, 0); ctx.quadraticCurveTo(-40, -60 - 30 * bil, 60, -20); ctx.quadraticCurveTo(140, 0 + 30 * bil, 110, 60); ctx.quadraticCurveTo(0, 80 + 20 * bil, -100, 50); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(120,110,90,0.5)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); }
+    });
+    // dust devils lifting off the street with the gusts
+    for (let k = 0; k < 2; k++) { const dx = [520, 300][k] + 60 * Math.sin(t * 0.8 + k), dy = 1420; ctx.save(); ctx.globalAlpha = 0.25 * gust; for (let i = 0; i < 22; i++) { const a = t * 6 + i * 0.9 + k, rr = 20 + i * 5; ctx.fillStyle = 'rgba(190,178,160,0.6)'; ellipse(ctx, dx + Math.cos(a) * rr, dy - i * 12, 5, 3); ctx.fill(); } ctx.restore(); }
     bd2Light(ctx, '#5a5658', [{ x: 640, y: 560, r: 1400, c: '#d8d0c4', k: 0.75 }, { x: bd2Scr(cam, 0.85, 330, 1200)[0], y: bd2Scr(cam, 0.85, 330, 1200)[1], r: 600, c: '#ff9a50', k: 0.8 * bd2Flick(t, 8), bloom: 80 }], { bloom: false });
     bd2Haze(ctx, 800, 1300, '#9a9088', 0.18);
     bd2Specks(ctx, t, 50, '#c8c0b8', 0.35, 41, 50, 2.6);
@@ -321,16 +382,22 @@ shot(BAR_T(38), BAR_T(39), (ctx, lt, t, dur) => {
 // The square at dusk. Townspeople stand facing us, row behind row, still. On every beat a scatter of them crumbles to
 // pale ash that lifts away, until one in three, then one in two, are gone. Agnese and Bianca stand in the front row.
 const B3_FIELD = (() => { const out = [], R = rngFrom(911); for (let row = 0; row < 6; row++) for (let k = 0; k < 6 + row; k++) { const s = 0.6 - row * 0.065, y = 1720 - row * 105, x = (k + 0.5) / (6 + row) * (W + 140) - 70 + (R() - 0.5) * 50;
-    if (row === 0 && (k === 2 || k === 3)) continue; out.push({ x, y, s, seed: 1500 + row * 20 + k, ord: R(), dir: R() < 0.5 ? 1 : -1 }); } return out.sort((a, b) => a.y - b.y); })();
+    if (row === 0 && (k === 2 || k === 3)) continue; out.push({ x, y, s, seed: 1500 + row * 20 + k, ord: R(), dir: R() < 0.5 ? 1 : -1, cl: Math.min(3, Math.floor((x + 70) / 300)) + 4 * Math.floor(row / 2) }); }
+    // V3: whole GROUPS go together (12 clusters in a shuffled order): families, neighbours; the order is fixed by seed
+    const ordC = [5, 9, 2, 7, 0, 11, 4, 10, 1, 8, 3, 6]; for (const p of out) p.ord = (ordC.indexOf(p.cl) + 0.15 + R() * 0.7) / 12;
+    return out.sort((a, b) => a.y - b.y); })();
 shot(BAR_T(39), BAR_T(41), (ctx, lt, t, dur) => {
     const u = lt / dur, b = BM.beat;
     const cam = { x: 0, y: -30 * u, z: 1.0 + 0.05 * u, r: 0 };
     soft(ctx, 'b3sq', 2.0, c => bd2Street(c, t, cam, { time: 'dusk', hz: 940, churchX: 540, devast: 0.6 }));
-    const nb = Math.floor(lt / b), target = nb < 4 ? 0.34 * (nb + 1) / 4 : 0.34 + 0.16 * clamp((nb - 3) / 4);
+    // groups vanish on the beats: one cluster per beat for 4 beats (= a third), then more until half are gone (beat 7)
+    const nb = Math.floor(lt / b), target = nb < 4 ? (nb + 1) / 12 : Math.min(6, nb + 1 - 0) / 12, pulse = b1Hit(t, BAR_T(39) + nb * b, 0.03, 0.3);
     layer(ctx, cam, 0.96, () => {
         for (const p of B3_FIELD) { const P = bdTownsperson(p.seed, { adult: p.seed % 5 !== 0 }), gone = p.ord < target;
-            const fb = gone ? Math.min(nb, Math.floor(p.ord / Math.max(0.001, target) * (nb + 1))) : 99, ft = fb * b, q = gone ? clamp((lt - ft) / 0.6) : 0;
-            const ex = ttMix(TT_EX.grave, TT_EX.dread, 0.3); ex.lookX = (540 - p.x) / 1600; ex.blink = blinkAt(t, p.seed);
+            const fb = Math.floor(p.ord * 12), ft = fb * b, q = gone ? clamp((lt - ft) / 0.42) : 0;
+            // the ones left look round at the gaps, then lower their heads
+            const lk = smooth(span(lt, 2 * b + (p.seed % 7) * 0.05, 2.6 * b + (p.seed % 7) * 0.05)), dn = smooth(span(lt, 5 * b, 6.5 * b));
+            const ex = ttMix(TT_EX.grave, TT_EX.dread, 0.3 + 0.4 * lk); ex.lookX = lerp((540 - p.x) / 1600, (p.seed % 2 ? 0.7 : -0.7), lk * (1 - dn)); ex.lookY = 0.5 * dn; ex.pitch = 0.12 * dn; ex.blink = blinkAt(t, p.seed);
             if (q < 1) { ctx.save(); ctx.globalAlpha = 1 - easeIn(q, 1.5); ttFigure(ctx, p.x, p.y, p.s, P, ttIdlePose(t, { dir: p.dir, turn: 0.1, ex, seed: p.seed, handN: [30, 290], handF: [20, 300] }), BD2_LT.torch, t); ctx.restore(); }
             b3Ash(ctx, p.x, p.y, p.s, q, p.seed);
         }
@@ -340,8 +407,13 @@ shot(BAR_T(39), BAR_T(41), (ctx, lt, t, dur) => {
         const eB = ttMix(TT_EX.grief, TT_EX.unease, 0.4); eB.lookX = -0.05; eB.blink = blinkAt(t, 52);
         ttFigure(ctx, 620, 1770, 0.62, BIANCA, ttIdlePose(t, { dir: -1, turn: 0.1, seed: 3, ex: eB, handN: [140, 200], handF: [30, 290] }), BD2_LT.torch, t);
     });
-    const txt = nb < 4 ? '1 / 3' : '1 / 2', tq = easeOut(clamp(((lt - (nb < 4 ? 0 : 4 * b))) / 0.35), 2);
-    b3Text(ctx, txt, 330, 130, '#ff5a46', tq, lerp(1.12, 1, tq));
+    // the figures on an engraved plate: "1/3" lands with the first group; on beat 5 it slides left and "– 1/2" joins it
+    const tq = easeOut(clamp(lt / 0.3), 2), sl = easeInOut(clamp((lt - 4 * b) / 0.35), 2), hq = easeOut(clamp((lt - 4 * b - 0.1) / 0.3), 2);
+    b3Plate(ctx, W / 2, 300, lerp(330, 720, sl), 330, tq);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = tq; ctx.textAlign = 'center'; ctx.font = '800 34px Inter'; ctx.fillStyle = '#e8d6b0'; ctx.fillText('E U R O P E   ·   1 3 4 7 – 1 3 5 1', W / 2, 172); ctx.restore();
+    b3Frac(ctx, W / 2 - 180 * sl, 318, '1', '3', 118, tq, '#ff5a46', lerp(1.1, 1, tq) + 0.04 * pulse * (nb < 4 ? 1 : 0));
+    if (hq > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = hq; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 90px Cinzel'; ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText('–', W / 2, 318); ctx.fillStyle = '#f2c063'; ctx.fillText('–', W / 2, 318); ctx.restore();
+        b3Frac(ctx, W / 2 + 180, 318, '1', '2', 118, hq, '#ff5a46', lerp(1.15, 1, hq) + 0.04 * pulse); }
     bd2Light(ctx, '#3a2a3a', [{ x: 300, y: 700, r: 1500, c: '#ff9a68', k: 0.85, bloom: 110 }, { x: 900, y: 400, r: 900, c: '#6a6aa8', k: 0.35 }]);
     bd2Specks(ctx, t, 60, '#d8d0c8', 0.3, 47, -30, 2.4);
 }, { post: { grade: 'rgba(70,40,60,0.18)', vig: 1.1 }, name: 'D4 the square: a third, then half' });
@@ -352,10 +424,17 @@ shot(BAR_T(39), BAR_T(41), (ctx, lt, t, dur) => {
 shot(BAR_T(41), BAR_T(42), (ctx, lt, t, dur) => {
     const uu = clamp(lt / (BM.freezes[2].t0 - BAR_T(41))), dark = easeInOut(uu, 2) * 0.92, yr = 1347 + Math.min(4, Math.floor(uu * 4.99));
     ctx.save(); const z = 1.0 + 0.06 * uu; ctx.translate(W / 2, H * 0.45); ctx.scale(z, z); ctx.rotate(-0.02); ctx.translate(-W / 2, -H * 0.45);
-    bdMap(ctx, t, { sc: 1.15, cx: 420, cy: 400, dark, labels: ['Messina', 'Genoa', 'Venice', 'Marseille', 'Paris', 'London', 'Constantinople'], hot: ['Messina'] });
+    bdMap(ctx, t, { sc: 1.15, cx: 420, cy: 400, dark, labels: ['Messina', 'Genoa', 'Venice', 'Marseille', 'Paris', 'London', 'Constantinople'], hot: ['Messina'],
+        lab: { Genoa: [14, 46, 'left'], Venice: [16, -26, 'left'], Marseille: [-18, -22, 'right'], Paris: [16, 0, 'left'], London: [16, -18, 'left'], Constantinople: [-50, 52, 'center'], Messina: [0, 40, 'center'] } });
     ctx.restore();
     soft(ctx, 'b3mapc', 3.5, c => { b2Candle(c, 960, 1720, 1.3, t); c.fillStyle = 'rgba(30,20,12,0.85)'; ellipse(c, 120, 1700, 220, 90); c.fill(); });
-    b3Text(ctx, String(yr), 300, 140, '#8a1a14', 1, 1 + 0.05 * b1Hit(t, BAR_T(41) + Math.floor(uu * 4.99) * (BM.freezes[2].t0 - BAR_T(41)) / 5, 0.03, 0.2));
+    // V3: the year on a plate, the old year sliding up out as the new one rises in on each step, and five ticks below
+    { const step = (BM.freezes[2].t0 - BAR_T(41)) / 5, k = Math.min(4, Math.floor(uu * 4.99)), tk = BAR_T(41) + k * step, tr = k > 0 ? easeInOut(clamp((t - tk) / 0.22), 2) : 1;
+      b3Plate(ctx, W / 2, 230, 520, 250, 1);
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.beginPath(); ctx.rect(W / 2 - 240, 130, 480, 170); ctx.clip(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 132px Cinzel'; ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(0,0,0,0.9)';
+      const draw = (y, a, txt) => { ctx.globalAlpha = a; ctx.strokeText(txt, W / 2, y); const g = ctx.createLinearGradient(0, y - 60, 0, y + 60); g.addColorStop(0, '#fff2c8'); g.addColorStop(0.5, '#f2c063'); g.addColorStop(1, '#a86a20'); ctx.fillStyle = g; ctx.fillText(txt, W / 2, y); };
+      if (tr < 1) draw(215 - 150 * tr, 1 - tr, String(yr - 1)); draw(215 + 150 * (1 - tr), tr, String(yr)); ctx.restore();
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 5; i++) { ctx.fillStyle = i <= k ? '#ff5a46' : 'rgba(242,230,200,0.35)'; ellipse(ctx, W / 2 - 120 + i * 60, 322, 9, 9); ctx.fill(); } ctx.restore(); }
     bd2Light(ctx, '#4a3a30', [{ x: 960, y: 1500, r: 1500, c: '#ffbe78', k: 1.0 * bd2Flick(t, 12), bloom: 110 }, { x: 400, y: 600, r: 900, c: '#e8d8c0', k: 0.35 }]);
 }, { post: { grade: 'rgba(110,60,30,0.14)', vig: 1.15 }, name: 'D5 the map darkens -> freeze' });
 BD2_COVER = Math.max(BD2_COVER, BAR_T(42));
