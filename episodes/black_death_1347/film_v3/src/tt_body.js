@@ -55,11 +55,11 @@ function ttFigure(ctx, x, y, s, P, pose, Lt, t) {
         if (!p.kneel && !p.sit && ((k === 'N' && ws < -0.25) || (k === 'F' && ws > 0.25))) { ank[0] += (k === 'N' ? -1 : 1) * 14 * (Math.abs(ws) - 0.25); if (!heel) heel = (Math.abs(ws) - 0.25) * 0.5; }
         let knee;
         if (p.kneel) { const st_ = ttIk2(ax, ay, ank[0], ank[1], th, sn, -1), kq = p.kneel;
-            if (k === 'F') { knee = [lerp(st_[0], hipX - 10, kq), lerp(st_[1], -22, kq)]; ank[0] = lerp(ank[0], hipX - 225, kq); ank[1] = lerp(ank[1], -26, kq); }
+            if (k === 'F' || p.kneelBoth) { const o2 = (k === 'N' ? 34 : 0); knee = [lerp(st_[0], hipX - 10 + o2, kq), lerp(st_[1], -22 + (k === 'N' ? 4 : 0), kq)]; ank[0] = lerp(ank[0], hipX - 225 + o2, kq); ank[1] = lerp(ank[1], -26, kq); }
             else { knee = [lerp(st_[0], hipX + 175, kq), lerp(st_[1], -235, kq)]; ank[0] = lerp(ank[0], hipX + 190, kq); ank[1] = lerp(ank[1], -40, kq); } }
         else if (p.sit) { const kn = [hipX + 235, hipY - 30 + (k === 'N' ? 0 : -6)], a_ = ttIk2(ax, ay, ank[0], ank[1], th, sn, -1); knee = [lerp(a_[0], kn[0], p.sit), lerp(a_[1], kn[1], p.sit)]; }
         else knee = ttIk2(ax, ay, ank[0], ank[1], th, sn, -1);
-        legs[k] = { hip: [ax, ay], knee: [knee[0], knee[1]], ank, heel: heel || 0, flat: p.kneel && k === 'F' ? 1 : 0, back: p.kneel > 0.5 && k === 'F' };
+        legs[k] = { hip: [ax, ay], knee: [knee[0], knee[1]], ank, heel: heel || 0, flat: p.kneel && (k === 'F' || p.kneelBoth) ? 1 : 0, back: p.kneel > 0.5 && (k === 'F' || p.kneelBoth) };
     }
     // arms
     const arms = {};

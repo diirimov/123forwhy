@@ -158,9 +158,11 @@ shot(BAR_T(17), BAR_T(18), (ctx, lt, t, dur) => {
 // Close two-shot by candlelight. Agnese leans over him and presses the cool cloth to his neck; his eyes open to her;
 // his hand comes up and closes round her wrist (beat 3); Bianca at the foot of the bed holds her doll. The camera
 // pushes to Agnese's face and the film freezes on it at 34.925.
-shot(BAR_T(18), BM.freezes[0].t0, (ctx, lt, t, dur) => {
-    const u = lt / dur, t0 = BAR_T(18), b = BM.beat;
-    const push = easeInOut(clamp((u - 0.45) / 0.55), 2);
+shot(BAR_T(18), BM.freezes[0].t1, (ctx, lt, t, dur) => {
+    const t0 = BAR_T(18), b = BM.beat, tb = (t - t0) / b;
+    if (tb >= 3) return b2H3Close(ctx, t, t0, b, tb);
+    const u = (t - t0) / (3 * b);
+    const push = 0.25 * easeInOut(clamp(u), 2);
     const cam = { x: lerp(0, 230, push), y: lerp(0, -150, push), z: lerp(1.03, 1.55, push), r: 0.01 * Math.sin(t * 0.7) };
     b2Room(ctx, t, { x: cam.x * 0.3, y: cam.y * 0.3, z: 1 + (cam.z - 1) * 0.3, r: 0 }, { key: 'h3', blur: 4 });
     const press = smooth(span(t, t0 + 0.2, t0 + 0.9)), hold = smooth(span(t, t0 + 2 * b, t0 + 2.6 * b)), open = smooth(span(t, t0 + 1.3 * b, t0 + 1.8 * b));
@@ -171,13 +173,18 @@ shot(BAR_T(18), BM.freezes[0].t0, (ctx, lt, t, dur) => {
         const ex = b1FeverEx(1, t, 7); ex.roll = -1.12; ex.yaw = 0.22; ex.openL = lerp(0.3, 0.7, open); ex.openR = lerp(0.4, 0.8, open); ex.lookX = lerp(0.1, 0.45, open); ex.lookY = lerp(0.2, -0.55, open); ex.jaw = 0.1; ex.tear = 0.3 * hold;
         // Agnese leaning over from the right
         const ax = 800, ay = 640 + 26 * press, as = 0.5;
-        const ea = ttMix(TT_EX.worry || TT_EX.unease, TT_EX.grief, 0.35 * hold); ea.yaw = -0.3; ea.lookX = -0.55; ea.lookY = 0.6; ea.pitch = 0.16 + 0.05 * press; ea.roll = -0.06; ea.tear = 0.2 + 0.5 * hold; ea.blink = (t > t0 + 3.2 * b && t < t0 + 3.4 * b) ? Math.sin((t - t0 - 3.2 * b) / (0.2 * b) * Math.PI) : 0;
+        const ea = ttMix(TT_EX.worry || TT_EX.unease, TT_EX.grief, 0.35 * hold); ea.yaw = -0.3; ea.lookX = -0.55; ea.lookY = 0.6; ea.pitch = 0.16 + 0.05 * press; ea.roll = -0.06; ea.tear = 0.2 + 0.4 * hold;
+        // V3: she searches his face (eye darts between his eyes and the swelling), hesitates (lips pressed, brows knit),
+        // then realizes (eyes widen, a small caught breath) just before the cut to her close-up
+        const srch = [[0, -0.55, 0.6], [0.7, -0.42, 0.5], [1.15, -0.62, 0.66], [1.6, -0.5, 0.8], [2.0, -0.55, 0.58]]; let sx = srch[0][1], sy = srch[0][2];
+        for (const [k, lx, ly] of srch) { const q = smooth(span(tb, k, k + 0.12)); sx = lerp(sx, lx, q); sy = lerp(sy, ly, q); }
+        const hes = smooth(span(tb, 1.8, 2.2)), real = smooth(span(tb, 2.45, 2.75)); ea.lookX = sx; ea.lookY = sy; ea.press = 0.5 * hes * (1 - real); ea.browIn = (ea.browIn || 0) + 0.5 * hes; ea.wide = 0.5 * real; ea.browUp = (ea.browUp || 0) + 0.4 * real; ea.breath = 0.6 * real; ea.jaw = 0.06 * real;
         ttFace(ctx, ax, ay, as, AGNESE, ea, Object.assign({}, B2_LT, { x: -0.3 }), t);
         const pt = b2Patient(ctx, 340, 1060, 0.72, ex, B2_LT, t, { bubo: 0.9, breathHz: 1.6 });
         // the cloth on his neck under her hand
         const cx = lerp(560, pt.neck[0] + 10, press), cy = lerp(1300, pt.neck[1] - 10, press);
         ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.4); ctx.fillStyle = lg(ctx, 0, -40, 0, 40, [[0, '#f4ede0'], [1, '#b8b0a0']]); ctx.beginPath(); ctx.roundRect(-70, -36, 140, 72, 14); ctx.fill(); ctx.strokeStyle = 'rgba(100,90,70,0.5)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
-        b1Arm2(ctx, ax - 130, ay + 300 * as + 20, cx + 10, cy - 20, as, -1, AGNESE, Object.assign({}, B2_LT, { x: -0.3 }), { bend: 1, curl: 0.45, spread: 0.02, l1: 420, l2: 400 });
+        b1Arm2(ctx, ax - 130, ay + 300 * as + 20, cx + 10, cy - 20, as, -1, AGNESE, Object.assign({}, B2_LT, { x: -0.3 }), { bend: 1, curl: 0.45, spread: 0.02, l1: 330, l2: 310 });
         // his hand rises and closes round her wrist
         if (hold > 0.01) { const wr = [lerp(cx + 120, cx + 70, hold), lerp(cy + 260, cy - 60, hold)]; b1Arm2(ctx, pt.sh[0] + 40, pt.sh[1] + 40, wr[0], wr[1], 0.72, 1, PIERO_BED, B2_LT, { bend: -1, curl: lerp(0.3, 0.9, hold), spread: 0, l1: 320, l2: 300, sleeve: '#d8d0bc' }); }
         const cfl = b2Candle(ctx, 1000, 1180, 0.8, t); TORCH_O3[0] = cfl[0]; TORCH_O3[1] = cfl[1];
@@ -186,6 +193,47 @@ shot(BAR_T(18), BM.freezes[0].t0, (ctx, lt, t, dur) => {
     bd2Light(ctx, '#2a2a42', [{ x: cf[0], y: cf[1], r: 1100 * bd2Zoom(cam, 1) ** 0.5, c: '#ffbe78', k: 1.25 * bd2Flick(t, 3), bloom: 100 }, { x: bd2Scr(cam, 1, 800, 640)[0] + 100, y: bd2Scr(cam, 1, 800, 640)[1], r: 700 * bd2Zoom(cam, 1), c: '#ffc890', k: 0.55 * bd2Flick(t, 3) }, { x: 200, y: 400, r: 800, c: '#5a6aa8', k: 0.35 }]);
     bd2Specks(ctx, t, 26, '#ffd8a8', 0.25, 15, 10, 2.2);
 }, { post: { grade: 'rgba(30,40,80,0.24)', vig: 1.1 }, name: 'H3 the cloth, his hand on her wrist, push -> freeze' });
+
+// V3 · H3 CLOSE (beat 3 of bar 18 -> end of the stop at 35.821): the emotional close-up. Her face in 3/4 looking
+// down at him (off frame), tears welling, one spills during the stop; the lower lip trembles; her breathing is held
+// and released in small hitches. Below, her two hands hold his limp hand, the thumb stroking his knuckles, fingers
+// trembling. Bianca, soft in the doorway behind, holds her doll and watches. During the musical stop the world is
+// still (no camera move, candle steady) and only these small human movements continue.
+function b2H3Close(ctx, t, t0, b, tb) {
+    const fz = BM.freezes[0], inStop = t >= fz.t0, q = clamp((t - (t0 + 3 * b)) / (fz.t1 - t0 - 3 * b));
+    const tc = inStop ? fz.t0 + (t - fz.t0) * 0.0 : t;   // the camera time freezes in the stop
+    const cam = { x: lerp(0, 20, easeOut(clamp((tc - t0 - 3 * b) / (fz.t0 - t0 - 3 * b)), 2)), y: 0, z: 1.0 + 0.05 * easeOut(clamp((tc - t0 - 3 * b) / (fz.t0 - t0 - 3 * b)), 2), r: 0 };
+    const LtA = Object.assign({}, B2_LT, { x: -0.6 });
+    b2Room(ctx, tc, { x: -80, y: -60, z: 1.12, r: 0 }, { key: 'h3c', blur: 5 });
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(8,8,20,0.35)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    // Bianca in the doorway, soft (depth 0.7)
+    soft(ctx, 'h3cbi', 3, c => layer(c, cam, 0.7, () => {
+        c.fillStyle = '#0a0a14'; c.fillRect(60, 360, 300, 900); c.fillStyle = lg(c, 330, 0, 400, 0, [[0, '#1e130a'], [0.5, '#5a3e24'], [1, '#1a1008']]); c.fillRect(330, 330, 70, 950); c.fillRect(30, 330, 50, 950);
+        const eb = ttMix(TT_EX.worry || TT_EX.fear, TT_EX.grief, 0.5); eb.yaw = 0.35; eb.lookX = 0.5; eb.lookY = 0.35; eb.tear = 0.6; eb.roll = 0.08; eb.blink = (t > 34.4 && t < 34.52) ? Math.sin((t - 34.4) / 0.12 * Math.PI) : undefined;
+        ttFace(c, 230, 720, 0.4, BIANCA, eb, Object.assign({}, B2_LT, { x: 0.7 }), t); b2Doll(c, 300, 910, 0.8, 0.25); c.fillStyle = 'rgba(6,6,16,0.35)'; c.fillRect(0, 300, 420, 1100); }));
+    layer(ctx, cam, 1, () => {
+        // her face: large, 3/4 to the left, eyes down at him
+        const hitch = Math.max(0, Math.sin(TAU * 0.55 * t)) ** 3, tr = Math.sin(t * 29) * 0.5 + Math.sin(t * 17.3) * 0.5;
+        const ea = ttMix(TT_EX.worry || TT_EX.unease, TT_EX.grief, 0.55 + 0.3 * q); ea.still = 0;
+        ea.yaw = -0.34; ea.pitch = 0.1; ea.roll = -0.04; ea.lookX = -0.5 + 0.03 * Math.sin(t * 2.3); ea.lookY = 0.5; ea.tear = 0.55 + 0.4 * q; ea.stream = 0.65 * smooth(span(t, fz.t0 + 0.15, fz.t1));
+        ea.browIn = 1; ea.browUp = 0.65 + 0.1 * hitch; ea.press = 0.35 - 0.2 * hitch; ea.frown = 0.55; ea.jaw = 0.035 + 0.02 * tr * (0.6 + 0.4 * q); ea.breath = 0.35 * hitch; ea.shoulders = 0.12 * hitch;
+        ea.blink = (t > 33.95 && t < 34.09) ? Math.sin((t - 33.95) / 0.14 * Math.PI) : 0;
+        ttFace(ctx, 610, 690, 0.95, AGNESE, ea, LtA, t);
+        // the bed's edge crosses in front of her; his hand lies on the blanket and she holds it in both of hers,
+        // her thumb stroking his knuckles, her fingers trembling
+        ctx.fillStyle = lg(ctx, 0, 1300, 0, 1920, [[0, '#7a3424'], [0.25, '#5a2418'], [1, '#1e0a08']]); ctx.beginPath(); ctx.moveTo(-100, 1330); ctx.quadraticCurveTo(540, 1290, 1180, 1350); ctx.lineTo(1180, 2000); ctx.lineTo(-100, 2000); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = lg(ctx, 0, 1300, 0, 1500, [[0, '#e8e0d0'], [1, '#a89c88']]); ctx.beginPath(); ctx.moveTo(-100, 1335); ctx.quadraticCurveTo(540, 1296, 1180, 1356); ctx.lineTo(1180, 1400); ctx.quadraticCurveTo(540, 1350, -100, 1392); ctx.closePath(); ctx.fill();   // the turned-down sheet
+        ctx.strokeStyle = 'rgba(30,8,4,0.5)'; ctx.lineWidth = 5; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(80 + k * 190, 1420); ctx.quadraticCurveTo(60 + k * 200, 1650, 120 + k * 180, 1920); ctx.stroke(); }
+        const tw = (k) => [Math.sin(t * 31 + k) * 2.2 + Math.sin(t * 13 + k * 2) * 1.6, Math.cos(t * 27 + k) * 1.8];
+        const j1 = tw(0), j2 = tw(3), stroke = Math.sin(TAU * 0.7 * t) * 0.5 + 0.5;
+        b1Arm2(ctx, -320, 1560, 470, 1400, 1.1, 1, PIERO_BED, B2_LT, { bend: -1, curl: 0.38, spread: 0.02, l1: 330, l2: 330, sleeve: '#d8d0bc', wrist: 0.1 });
+        b1Arm2(ctx, 440, 1000, 455 + j1[0], 1440 + j1[1], 1.05, -1, AGNESE, LtA, { bend: 1, curl: 0.55, spread: 0.02, l1: 260, l2: 250, wrist: 0.3, wiggle: [0.1 * Math.sin(t * 23), 0, 0.08 * Math.sin(t * 19), 0] });
+        b1Arm2(ctx, 790, 1000, 600 + j2[0] + 10 * stroke, 1385 + j2[1], 1.05, 1, AGNESE, LtA, { bend: -1, curl: 0.45 + 0.1 * stroke, spread: 0.03, l1: 260, l2: 250, wrist: -0.35, wiggle: [0.12 * Math.sin(t * 21), 0.06 * Math.sin(t * 25), 0, 0.1 * Math.sin(t * 18)] });
+    });
+    const cfs = [120, 1500];   // the candle (off frame, lower left)
+    bd2Light(ctx, '#2a2a42', [{ x: cfs[0], y: cfs[1], r: 1300, c: '#ffbe78', k: 1.1 * (inStop ? 1 : bd2Flick(t, 3)), bloom: 60 }, { x: 420, y: 820, r: 700, c: '#ffc890', k: 0.8 * (inStop ? 1 : bd2Flick(t, 3)) }, { x: 560, y: 1420, r: 420, c: '#ffc890', k: 0.5 }, { x: 980, y: 300, r: 900, c: '#5a6aa8', k: 0.35 }]);
+    if (!inStop) bd2Specks(ctx, t, 20, '#ffd8a8', 0.22, 15, 10, 2.2);
+}
 
 // ---------------------------------------------------------------- M3 · DROP: THE BLOODSTREAM (35.821 – 37.612)
 // Inside a vessel: a red tunnel lit from within; red cells (biconcave discs, tumbling) rush toward and past the lens;

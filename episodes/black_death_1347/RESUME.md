@@ -56,5 +56,5 @@ bash tools/render_segments.sh film.html 5400 /tmp/render 12            # 90 s x 
 ## V3 high-end polish (started 2026-12-12) — work in `film_v3/` (copy of film_v2; V2 untouched)
 Brief: FEEDBACK_LOG.md entry "V2 full film reviewed". Audio = `film_v2/FILM_MIX_V2.wav` (locked, reused as is).
 Output: `THE_BLACK_DEATH_V3_FINAL_1080P60.mp4`. Checkpoints (commit after each):
-- [x] rig upgrade (arms/hands/breath/blinks)  - [x] 0-18 s  - [ ] 18-36 s  - [ ] 36-54 s
+- [x] rig upgrade (arms/hands/breath/blinks)  - [x] 0-18 s  - [x] 18-36 s  - [ ] 36-54 s
 - [ ] 54-75 s  - [ ] 75-90 s  - [ ] full render + QC + delivery

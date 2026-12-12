@@ -441,25 +441,37 @@ shot(BAR_T(10), BAR_T(11), (ctx, lt, t, dur) => {
     soft(ctx, 'f1room', 2.2, c => bd2Interior(c, t, cam, { night: 0, fire: 1, floorY: 1300, ovenX: 110, shelfX: 760, winX: 960, winY: 420 }));
     const kneadP = (tt, lag) => { const d = since(KICKS, tt - lag); return d < 0 ? 0 : Math.exp(-d / 0.16) * (1 - Math.exp(-d / 0.03)); };
     const pP = kneadP(t, 0), pB = kneadP(t, 0.12);
-    const laugh = smooth(span(t, t0 + 2 * b + 0.15, t0 + 2 * b + 0.45)), blow = b1Hit(t, t0 + 2 * b, 0.05, 0.3);
+    // V3 acting, beat by beat: he glances at her while kneading (beat 1); she peeks up, catches his eye, a sly smile (1.3-1.7);
+    // she blows the flour (beat 3) - he flinches, then laughs; he lifts a floured finger and boops her nose (3.25),
+    // she scrunches up and giggles; a white dot stays on her nose (it is still there in the doorway, F2)
+    const tb = (t - t0) / b, laugh = smooth(span(t, t0 + 2.15 * b, t0 + 2.5 * b)), blow = b1Hit(t, t0 + 2 * b, 0.05, 0.3), flinch = b1Hit(t, t0 + 2.05 * b, 0.04, 0.16);
+    const glance = smooth(span(tb, 0.45, 0.8)) * (1 - smooth(span(tb, 1.15, 1.45))) + smooth(span(tb, 1.5, 1.75)), boopGo = span(tb, 2.65, 3.25), boop = easeInOut(boopGo, 2.2) * (1 - 0.35 * smooth(span(tb, 3.55, 4))), boopHit = b1Hit(t, t0 + 3.25 * b, 0.03, 0.22), dotOn = tb > 3.25;
     const tableY = 1040, LtP = Object.assign({}, BD2_LT.dawn, { x: 0.7 });
     layer(ctx, cam, 1, () => {
-        const px = 650, py = 610 + 22 * pP, s = 0.68, dX = 640, dY = 1170;
-        const bx = 250, by = 820 + 10 * pB, bs = 0.52, up = smooth(span(t, t0 + 1.7 * b, t0 + 2 * b)), bdX = 260, bdY = 1200;
-        const ex = ttMix(TT_EX.work, TT_EX.laugh, laugh); ex.lookY = lerp(0.7, 0.1, laugh); ex.lookX = lerp(-0.05, -0.6, laugh); ex.yaw = lerp(-0.2, -0.32, laugh); ex.pitch = lerp(0.16, -0.04, laugh) + 0.05 * pP; ex.roll = -0.03 + 0.04 * laugh * Math.sin((t - t0) * 9);
-        ex.squint = Math.max(ex.squint || 0, 0.15 + 0.4 * laugh); ex.jaw = (ex.jaw || 0) + 0.12 * laugh * Math.abs(Math.sin((t - t0) * 11)); ex.shoulders = 0.2 * laugh * Math.abs(Math.sin((t - t0) * 11)) + 0.25 * pP;
-        const eb = ttMix(TT_EX.work, TT_EX.giggle, smooth(span(t, t0 + 2.2 * b, t0 + 2.6 * b))); eb.lookY = lerp(0.65, -0.15, up); eb.lookX = lerp(0.1, 0.6, up);
-        eb.yaw = 0.26; eb.jaw = Math.max(eb.jaw || 0, 0.16 * blow); eb.press = (t < t0 + 1.8 * b) ? 0.5 : 0; eb.pitch = 0.12 - 0.16 * up; eb.browUp = (eb.browUp || 0) + 0.3 * blow;
+        const px = 650, py = 610 + 22 * pP * (1 - boop) - 10 * flinch, s = 0.68, dX = 640, dY = 1170;
+        const bx = 250 - 10 * boopHit, by = 830 + 10 * pB - 6 * boopHit, bs = 0.52, up = smooth(span(tb, 1.2, 1.55)), bdX = 260, bdY = 1200;
+        const ex = ttMix(TT_EX.work, TT_EX.laugh, laugh); ex.lookY = lerp(lerp(0.7, 0.35, glance), 0.25, laugh); ex.lookX = lerp(lerp(-0.05, -0.7, glance), -0.6, laugh); ex.yaw = lerp(-0.2, -0.36, Math.max(glance, laugh)); ex.pitch = lerp(0.16, 0.08, glance) - 0.1 * flinch + 0.05 * pP * (1 - laugh); ex.roll = -0.03 + 0.04 * laugh * Math.sin((t - t0) * 9) - 0.04 * boop;
+        ex.squint = Math.max(ex.squint || 0, 0.12 + 0.3 * glance * up + 0.4 * laugh + 0.7 * flinch); ex.smile = Math.max(ex.smile || 0, 0.45 * glance * up); ex.jaw = (ex.jaw || 0) + 0.12 * laugh * Math.abs(Math.sin((t - t0) * 11)); ex.shoulders = 0.2 * laugh * Math.abs(Math.sin((t - t0) * 11)) + 0.25 * pP * (1 - boop) + 0.3 * flinch;
+        if (flinch > 0.3) ex.blink = flinch;
+        const gig = smooth(span(tb, 2.25, 2.6)) * (1 - 0.6 * boopHit) + boopHit;
+        const eb = ttMix(TT_EX.work, TT_EX.giggle, clamp(gig)); eb.lookY = lerp(0.65, -0.15, up); eb.lookX = lerp(0.1, 0.6, up);
+        eb.yaw = 0.26; eb.jaw = Math.max(eb.jaw || 0, 0.16 * blow); eb.press = (tb < 1.25) ? 0.5 : 0; eb.smile = Math.max(eb.smile || 0, 0.5 * up * (1 - blow)); eb.pitch = 0.12 - 0.16 * up - 0.1 * boopHit; eb.browUp = (eb.browUp || 0) + 0.3 * blow;
+        if (boopHit > 0.15) { eb.squint = 0.9; eb.blink = Math.min(1, boopHit * 1.6); }
         ttFace(ctx, px, py, s, PIERO, ex, LtP, t); b1Apron(ctx, px, py, s, ex, 0.6);
         ttFace(ctx, bx, by, bs, BIANCA, eb, LtP, t);
+        const nose = [bx + 10, by + 84 * bs];
+        if (dotOn) { ctx.fillStyle = 'rgba(255,252,244,0.95)'; ellipse(ctx, nose[0], nose[1], 9, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,252,244,0.5)'; ellipse(ctx, nose[0] + 5, nose[1] - 4, 6, 4); ctx.fill(); }
         b1TableTop(ctx, tableY, t, { fx: 600 });
-        // the dough and Piero's arms (shoulder -> elbow out -> the heels of the hands on the dough)
-        b1Dough(ctx, dX, dY, 1.35, pP, 3);
-        for (const sd of [-1, 1]) b1Arm2(ctx, px + sd * 210 - 25, py + 300 * s + 30, dX + sd * (92 - 16 * pP), dY - 66 + 28 * pP, s, sd, PIERO, LtP, { rolled: true, flour: true, bend: sd > 0 ? -1 : 1, curl: 0.3, spread: 0.04, l1: 300, l2: 280 });
+        // the dough and Piero's arms (shoulder -> elbow out -> the heels of the hands on the dough); the left one leaves for the boop
+        b1Dough(ctx, dX, dY, 1.35, pP * (1 - boop * 0.6), 3);
+        for (const sd of [-1, 1]) { let hx = dX + sd * (92 - 16 * pP), hy = dY - 66 + 28 * pP, curl = 0.3, wr;
+            if (sd < 0 && boop > 0) { const lift = Math.sin(boopGo * Math.PI) * 120; hx = lerp(hx, nose[0] + 88, boop); hy = lerp(hy, nose[1] + 22, boop) - lift; curl = lerp(0.3, 0.62, boop); wr = lerp(0, -0.5, boop); }
+            b1Arm2(ctx, px + sd * 210 - 25, py + 300 * s + 30, hx, hy, s, sd, PIERO, LtP, { rolled: true, flour: true, bend: sd > 0 ? -1 : (boop > 0.3 ? -1 : 1), curl, spread: 0.04, l1: 300, l2: 280, wrist: wr, wiggle: sd < 0 ? [-0.55 * boop, 0, 0, 0] : undefined }); }
         b1Puff(ctx, dX, dY - 40, since(KICKS, t), 0.6, Math.floor(t * 2));
-        // Bianca's lump: she is plaiting it, a beat behind him
+        if (boopHit > 0.02) b1Puff(ctx, nose[0], nose[1], t - (t0 + 3.25 * b), 0.25, 5);
+        // Bianca's lump: she is plaiting it, a beat behind him; elbows low and out, forearms resting on the table edge
         b1Plait(ctx, bdX, bdY, 0.8, -0.05, 1);
-        for (const sd of [-1, 1]) b1Arm2(ctx, bx + sd * 128 + 10, by + 300 * bs, bdX + sd * (62 - 10 * pB), bdY - 26 + 12 * pB, bs, sd, BIANCA, LtP, { bend: sd > 0 ? -1 : 1, curl: 0.25, spread: 0.1, l1: 250, l2: 240 });
+        for (const sd of [-1, 1]) b1Arm2(ctx, bx + sd * 108 + 10, by + 300 * bs + 6, bdX + sd * (78 - 10 * pB), bdY - 22 + 12 * pB, bs, sd, BIANCA, LtP, { bend: sd > 0 ? -1 : 1, curl: 0.25, spread: 0.1, l1: 215, l2: 205 });
         if (blow > 0.01) { const age = t - (t0 + 2 * b); const r = rngFrom(77); ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 46; i++) { const sp = 160 + r() * 300, a = -0.45 + (r() - 0.5) * 0.5; ctx.fillStyle = `rgba(255,250,240,${0.55 * Math.exp(-age / 0.7) * (0.4 + r() * 0.6)})`; ellipse(ctx, 320 + Math.cos(a) * sp * easeOut(age / 0.8, 2), 960 + Math.sin(a) * sp * easeOut(age / 0.8, 2), 4 + 10 * age, 4 + 10 * age); ctx.fill(); } ctx.restore(); }
         // the rest of the table: loaves cooling, a wooden scraper, a bowl of water, scattered flour
         b1Loaf(ctx, 940, 1150, 0.95, 0.05); b1Loaf(ctx, 1010, 1300, 1.05, -0.1, '#b87634'); b1Loaf(ctx, 880, 1420, 1.1, 0.2, '#d0944a');
@@ -678,37 +690,67 @@ shot(BAR_T(14), BAR_T(15), (ctx, lt, t, dur) => {
 // Low on the mud of the market street. The basket hits the ground on beat 1 and the loaves roll toward the lens on
 // the snare roll, one per 16th; behind them (soft at first) Piero sinks to his knees; Agnese runs in from the left
 // and catches him under the arms on beat 3 as the focus racks to them; passers-by step back.
+const B1_F6_Y0 = 1130;   // the basket's height at the moment it slips (measured from the pose at beat 0.55)
+// V3: a round loaf rolling on its rim (seen face-on): the scored cross turns with the distance travelled
+function b1RollLoaf(ctx, x, y, R, ang, c, shadowY, h) {
+    ctx.fillStyle = `rgba(20,12,6,${0.38 * clamp(1 - h / (R * 4))})`; ellipse(ctx, x, shadowY, R * (1 - 0.3 * clamp(h / (R * 4))), R * 0.22); ctx.fill();
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+    ctx.fillStyle = rg(ctx, -R * 0.3, -R * 0.35, R * 0.1, R * 1.1, [[0, tint(c, 0.3)], [0.55, c], [1, shade(c, 0.5)]]); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(60,28,8,0.7)'; ctx.lineWidth = Math.max(2, R * 0.05); ctx.stroke();
+    ctx.strokeStyle = 'rgba(250,222,170,0.85)'; ctx.lineWidth = R * 0.1; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-R * 0.55, 0); ctx.lineTo(R * 0.55, 0); ctx.moveTo(0, -R * 0.55); ctx.lineTo(0, R * 0.55); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,250,236,0.5)'; ellipse(ctx, -R * 0.35, -R * 0.4, R * 0.18, R * 0.1, -0.5); ctx.fill();   // a dusting of flour
+    ctx.restore();
+}
+// a loaf's flight after it leaves the basket: hops that lose 55 % of their height each bounce, then a rolling run that
+// slows exponentially; returns ground distance d, height h
+function b1Hop(tau, v0, vd, T) {
+    const g = 3200; let h = 0, tt = tau, v = v0; while (v > 40) { const hop = 2 * v / g; if (tt < hop) { h = v * tt - g * tt * tt / 2; break; } tt -= hop; v *= 0.45; }
+    return { d: vd * T * (1 - Math.exp(-tau / T)), h: Math.max(0, h) };
+}
 shot(BAR_T(15), BAR_T(16), (ctx, lt, t, dur) => {
-    const u = lt / dur, t0 = BAR_T(15), b = BM.beat;
-    const cam = { x: 0, y: 40, z: 1.0 + 0.05 * u, r: -0.015 };
-    const rack = smooth(span(t, t0 + 2 * b, t0 + 2.6 * b));
+    // V3 FALL, beat by beat: (0-0.55) Piero sways holding the basket, fingers tremble and open; (0.55) it slips; (1.0, the
+    // kick) it hits the mud, tips, and the loaves bounce and roll toward the lens; (0.5) Agnese, at the stall, turns her
+    // head; (0.8) she runs; his knees buckle (1.0-2.0); she catches him under the arms (2.1-2.5) and they sink together.
+    const u = lt / dur, t0 = BAR_T(15), b = BM.beat, tb = (t - t0) / b;
+    const cam = { x: 0, y: 40, z: 1.0 + 0.05 * u, r: -0.015 }, yG = 1650;
     soft(ctx, 'f6far', 3, c => { const cs = { x: 0, y: -260, z: 1.0, r: 0 }; bd2Street(c, t, cs, { time: 'day', hz: 1060 });
-        layer(c, cs, 0.8, () => { for (let k = 0; k < 5; k++) { const P = bdTownsperson(940 + k), side = k < 2 ? -1 : 1, back = smooth(span(t, t0 + 0.4 + k * 0.08, t0 + 1.2 + k * 0.08));
+        layer(c, cs, 0.8, () => { for (let k = 0; k < 5; k++) { const P = bdTownsperson(940 + k), side = k < 2 ? -1 : 1, back = smooth(span(t, t0 + b * (1.05 + k * 0.17), t0 + b * (1.9 + k * 0.2)));
             ttFigure(c, 140 + k * 200 + side * 70 * back, 1480 + (k % 2) * 30, 0.62, P, ttIdlePose(t + k, { dir: side > 0 ? -1 : 1, seed: k, ex: ttMix(TT_EX.neutral, TT_EX.fear, back), handN: [120, lerp(300, 40, back * (k % 2))], handF: [60, 300], over: { lean: -0.12 * back } }), BD2_LT.dawn, t); } }); });
-    // the figures: Piero kneeling, Agnese running in (rack focus from soft to sharp)
-    bd2Dof(ctx, 'f6fig', 3, 1, rack, c => layer(c, cam, 1, () => {
-        const kn = smooth(span(t, t0 + 0.1, t0 + 1.4 * b)), sag = smooth(span(t, t0 + 1.6 * b, t0 + 2.4 * b));
-        const run = clamp((t - t0) / (2.1 * b)), ax = lerp(-300, 330, easeOut(run, 1.6)), caught = smooth(span(t, t0 + 2 * b, t0 + 2.4 * b));
-        const Ppose = ttIdlePose(t, { dir: -1, turn: 0.2, seed: 3, ex: ttMix(b1FeverEx(1, t, 5), TT_EX.pain, 0.3), handN: [lerp(140, 60, kn), lerp(260, 380, kn)], handF: [100, lerp(300, 380, kn)], over: { kneel: kn, lean: lerp(0.05, 0.35, kn) + 0.15 * sag, tremor: 0.5 } });
-        const Apose = caught < 0.01 ? ttWalkPose(t, { dir: 1, seed: 4, cad: 1.7, step: 300, ex: TT_EX.fear, armK: 1.4, over: { lean: 0.22 } }) :
-            ttIdlePose(t, { dir: 1, turn: 0.3, seed: 4, ex: ttMix(TT_EX.fear, TT_EX.worry || TT_EX.fear, 0.5), handN: [lerp(150, 330, caught), lerp(150, 230, caught)], handF: [lerp(100, 280, caught), lerp(200, 300, caught)], over: { kneel: 0.8 * caught, lean: 0.3 * caught } });
-        ttFigure(c, ax, 1660, 1.0, AGNESE, Apose, BD2_LT.dawn, t);
-        ttFigure(c, 720, 1640, 1.0, PIERO, Ppose, BD2_LT.dawn, t);
+    layer(ctx, cam, 1, () => {   // the street floor they stand on (reaches the set behind)
+        ctx.fillStyle = lg(ctx, 0, 1480, 0, 2100, [[0, '#7a6448'], [0.3, '#5a4630'], [1, '#2a1e12']]); ctx.fillRect(-600, 1500, W + 1200, 700);
+        const r = rngFrom(5); for (let k = 0; k < 140; k++) { ctx.fillStyle = `rgba(${r() < 0.5 ? '30,20,12' : '150,128,100'},${0.16 + r() * 0.15})`; ellipse(ctx, -100 + r() * (W + 200), 1520 + Math.pow(r(), 0.8) * 420, 6 + r() * 16, 3 + r() * 6); ctx.fill(); }
+        ctx.strokeStyle = 'rgba(200,170,90,0.4)'; ctx.lineWidth = 3; for (let k = 0; k < 40; k++) { const sx = r() * W, sy = 1560 + r() * 340, a = r() * 3; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(a) * 30, sy + Math.sin(a) * 10); ctx.stroke(); } });
+    const grip = smooth(span(tb, 0.2, 0.55)), slip = tb >= 0.55, fallQ = clamp((tb - 0.55) / 0.45), landed = tb >= 1.0, land = b1Hit(t, t0 + b, 0.02, 0.15);
+    const kn = easeInOut(clamp((tb - 1.0) / 1.0), 2.4), dip = b1Hit(t, t0 + 0.95 * b, 0.05, 0.2), sag = smooth(span(tb, 2.3, 3.4));
+    const react = smooth(span(tb, 0.45, 0.7)), run = clamp((tb - 0.8) / 1.3), ax = lerp(170, 400, easeInOut(run, 1.7)), caught = smooth(span(tb, 2.05, 2.5));
+    let basket = null;
+    bd2Dof(ctx, 'f6fig', 1, 1, 0, c => layer(c, cam, 1, () => {
+        const sway = Math.sin(t * 3.3) * 0.05 * (1 - kn) + 0.06 * grip;
+        const exP = ttMix(b1FeverEx(1, t, 5), TT_EX.pain, 0.3 + 0.4 * kn); exP.pitch = (exP.pitch || 0) + 0.18 * kn + 0.1 * sag; exP.lookY = 0.4 + 0.4 * grip; exP.blink = slip && tb < 1.3 ? 0.6 : undefined;
+        const hold = slip ? 0 : 1, tremN = Math.sin(t * 37) * 6 * grip;
+        const Ppose = ttIdlePose(t, { dir: -1, turn: 0.2, seed: 3, ex: exP,
+            handN: [lerp(lerp(70, 130, 1 - hold), 60, kn) + tremN, lerp(lerp(230, 260, grip), 380, kn)], handF: [lerp(lerp(40, 100, 1 - hold), 100, kn), lerp(lerp(235, 300, 1 - hold), 380, kn)],
+            over: { kneel: kn, kneelBoth: true, lean: 0.05 + sway + 0.32 * kn + 0.15 * sag + 0.08 * dip, tremor: 0.5 } });
+        const exA = ttMix(TT_EX.neutral, TT_EX.fear, react); exA.lookX = lerp(-0.2, 0.7, react); exA.browUp = (exA.browUp || 0) + 0.4 * react;
+        const Apose = run <= 0 ? ttIdlePose(t, { dir: 1, turn: lerp(-0.4, 0.3, react), seed: 4, ex: exA, handN: [110, 250], handF: [60, 280], over: { lean: -0.06 * react } }) :
+            caught < 0.01 ? ttWalkPose(t, { dir: 1, seed: 4, cad: 1.9, step: 300, ex: exA, armK: 1.3, over: { lean: 0.24 } }) :
+            ttIdlePose(t, { dir: 1, turn: 0.3, seed: 4, ex: ttMix(TT_EX.fear, TT_EX.worry || TT_EX.fear, 0.5), handN: [lerp(150, 330, caught), lerp(150, 230, caught)], handF: [lerp(100, 280, caught), lerp(200, 300, caught)], over: { kneel: 0.75 * caught * (0.6 + 0.4 * sag), kneelBoth: true, lean: 0.3 * caught + 0.1 * sag } });
+        ttFigure(c, ax, yG + 10, 1.0, AGNESE, Apose, BD2_LT.dawn, t);
+        const g = ttFigure(c, 720, yG - 10, 1.0, PIERO, Ppose, BD2_LT.dawn, t);
+        // the basket: held between his hands, tilting as the grip fails, then falling free (gravity), landing on the kick
+        const hcx = (g.hand[0] + g.handF[0]) / 2, hcy = (g.hand[1] + g.handF[1]) / 2;
+        if (!slip) basket = [hcx, hcy + 40, 0.62, -0.05 + 0.35 * grip + 0.04 * Math.sin(t * 37) * grip, 3];
+        else { const y0 = B1_F6_Y0; basket = [lerp(hcx, 600, fallQ), landed ? yG + 8 - 14 * land : lerp(y0, yG + 8, fallQ * fallQ), 0.62, landed ? lerp(0.4, 1.35, smooth(span(tb, 1.0, 1.25))) : lerp(0.4, 0.9, fallQ), landed ? 0 : 3]; }
+        if (!landed) b1Basket(c, basket[0], basket[1], basket[2], basket[3], basket[4]);
     }));
-    // the mud and the basket in the foreground (sharp until the rack)
-    bd2Dof(ctx, 'f6fg', 1, 2.4, rack, c => layer(c, cam, 1.2, () => {
-        c.fillStyle = lg(c, 0, 1500, 0, 2100, [[0, '#5a4630'], [1, '#2a1e12']]); c.fillRect(-600, 1580, W + 1200, 700);
-        const r = rngFrom(5); for (let k = 0; k < 120; k++) { c.fillStyle = `rgba(${r() < 0.5 ? '30,20,12' : '150,128,100'},${0.18 + r() * 0.15})`; ellipse(c, -100 + r() * (W + 200), 1600 + Math.pow(r(), 0.8) * 400, 6 + r() * 16, 3 + r() * 6); c.fill(); }
-        c.strokeStyle = 'rgba(200,170,90,0.45)'; c.lineWidth = 3; for (let k = 0; k < 40; k++) { const sx = r() * W, sy = 1620 + r() * 300, a = r() * 3; c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + Math.cos(a) * 30, sy + Math.sin(a) * 10); c.stroke(); }
-        // the basket: falls into frame and tips over on beat 1
-        const fall = clamp((t - t0 + 0.12) / 0.2), land = b1Hit(t, t0 + 0.08, 0.02, 0.15);
-        b1Basket(c, 300, lerp(1100, 1700, easeIn(fall, 2)) - 10 * land, 0.95, lerp(0.2, 1.1, fall), 0);
-        // loaves roll out toward the lens, one per 16th, bigger as they near
-        for (let i = 0; i < 4; i++) { const ti = t0 + 0.15 + i * BM.beat / 4 * 1.0, q = clamp((t - ti) / 1.2); if (q <= 0) continue; const e = easeOut(q, 1.8);
-            const x = lerp(340, [140, 520, 780, 960][i], e), y = lerp(1700, [1850, 1900, 1820, 1760][i], e), sc = lerp(0.6, [1.5, 1.8, 1.3, 1.1][i], e);
-            b1Loaf(c, x, y, sc, (x - 340) * 0.02 + q * 6 * (i % 2 ? 1 : -1)); }
-        b1Puff(c, 300, 1700, t - t0 - 0.08, 1.0, 3);
-    }));
+    // after the landing: the tipped basket, a puff of dust, four loaves that hop and roll toward the lens
+    layer(ctx, cam, 1, () => {
+        if (landed) { b1Basket(ctx, 600, yG + 8 - 14 * land, 0.62, lerp(0.4, 1.35, smooth(span(tb, 1.0, 1.25))), 0); b1Puff(ctx, 600, yG + 20, t - t0 - b, 1.0, 3); }
+        const L = [[-0.9, 0.55, 520, 0.05, '#c8873e'], [-0.3, 1.0, 700, 0.12, '#b87634'], [0.35, 0.85, 600, 0.2, '#d0944a'], [0.9, 0.4, 420, 0.28, '#c07a38']];
+        for (let i = 0; i < 4; i++) { const [dx, dz, v0, del, cc] = L[i], tau = t - (t0 + b + del); if (tau <= 0) continue;
+            const hp = b1Hop(tau, v0, 1.5, 0.6), d = hp.d, z = clamp(dz * d * 1.1), x = 600 + dx * d * 420, sc = 1 + z * 1.5, gy = yG + 20 + z * 240, R = 44 * sc;
+            b1RollLoaf(ctx, x, gy - R - hp.h * sc, R, (dx >= 0 ? 1 : -1) * d * 420 * Math.hypot(dx, dz) / (44 * (1 + 0.75 * z)) + i, cc, gy, hp.h * sc); }
+    });
     bd2Light(ctx, '#7a6e78', [{ x: 600, y: 700, r: 1400, c: '#fff0d8', k: 0.85 }, { x: 500, y: 1700, r: 800, c: '#ffd8a8', k: 0.4 }], { bloom: false });
     bd2Haze(ctx, 1100, 1500, '#e8d0b0', 0.1);
 }, { post: { grade: 'rgba(90,70,40,0.12)', vig: 1.0 }, name: 'F6 the fall: loaves roll, Agnese catches him' });

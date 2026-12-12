@@ -56,7 +56,11 @@ function drawPlace(ctx, t, p) {
 }
 window.renderFrame = function (t) {
     const fz = FREEZES.find(f => t >= f[0] && t < f[1]);
-    if (fz) {
+    if (fz && fz === FREEZES[0]) {   // V3: the first stop is a LIVE close-up (only breath, tears and trembling fingers move)
+        renderShotPost(octx, t); const u = (t - fz[0]) / (fz[1] - fz[0]);
+        octx.save(); octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalCompositeOperation = 'saturation'; octx.fillStyle = `rgba(128,128,128,${0.3 * easeOut(clamp(u / 0.3), 2)})`; octx.fillRect(0, 0, W, H); octx.restore();
+        vignette(octx, 0.3 + 0.15 * Math.sin(u * Math.PI), '30,0,10');
+    } else if (fz) {
         renderShotPost(hctx, fz[0] - 1 / 60); const u = (t - fz[0]) / (fz[1] - fz[0]), z = 1 + 0.06 * easeOut(u, 2);
         octx.setTransform(1, 0, 0, 1, 0, 0); octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H); octx.save(); octx.translate(W / 2, H * 0.42); octx.scale(z, z); octx.translate(-W / 2, -H * 0.42); octx.drawImage(HOLD, 0, 0); octx.restore();
         octx.save(); octx.globalCompositeOperation = 'saturation'; octx.fillStyle = `rgba(128,128,128,${0.7 * easeOut(clamp(u / 0.3), 2)})`; octx.fillRect(0, 0, W, H); octx.restore();
