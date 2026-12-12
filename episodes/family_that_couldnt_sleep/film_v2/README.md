@@ -1,4 +1,20 @@
-# THE FAMILY THAT COULDN'T SLEEP — film V1
+# THE FAMILY THAT COULDN'T SLEEP — film V2
+
+**V2 deliverable:** `../THE_FAMILY_THAT_COULDNT_SLEEP_V2_FINAL_1080P60.mp4` (same specs and the same `FILM_MIX.wav` as V1;
+the V1 MP4 stays as the backup). V2 = film V1 + the user's six screenshot notes of 2026-12-12 (FEEDBACK_LOG.md):
+
+| time | shot | user note | V2 change |
+|---|---|---|---|
+| 14.57–15.43 | 12 corridor | "his body looks strange" | near-frontal full-body walk (broken shoulders/legs) → waist-up steadicam shot backing away: one lurch per beat, head dips, he stumbles toward the wall on the 15.0 kick |
+| 20.57–22.29 | 16 ghosts | "appear on the beat, and more" | 4 → 8 ghosts, one per kick/off-beat stab (8 hits), each with a blue flash and scale punch, 8 distinct faces in two rows; he jolts on each |
+| 34.29–44.57 | 24–29 medical | "look cheap, must look expensive" | new `src/ff_med2.js`: glass head with fresnel rim, anatomical sagittal brain (embossed gyri field, corpus callosum, folia, brainstem), fibres firing from the thalamus on each kick, glossy thalamus with vacuoles, HUD rings, bokeh, THALAMUS call-out, amyloid ribbons; CT film "TC ENCEFALO · BOLOGNA · 1984" on a steel lightbox with real-looking slices and a red grease-pencil circle (the tube arm is gone); corridor doctors as a big waist-up two-shot with the file; sleep-lab electrodes as silver cups with one cable harness, moodier light |
+| 44.57–48.0 | 30–31 ward | "the hands fly around" | all detached sleeve-hands removed; he heaves his whole upper body up, shaking, and drops back on the clap; chrome side rail in the foreground; the doctor leans in; in 30 the wife leans toward him |
+| 54.86–56.57 | 36 empty bed | "unclear what is happening, what bed" | the wife sits up alone and looks at his side: his striped pyjamas folded on the empty pillow, his photo with a black mourning ribbon and a votive candle on his nightstand; lamp clicks off at 56.143 |
+| 58.29–60.0 | 38 his portrait | "two pictures side by side, keep one" | the 1955 frame is left out; his 1984 portrait hangs alone in that slot, framed above the caption |
+
+---
+
+# THE FAMILY THAT COULDN'T SLEEP — film V1 (unchanged notes below)
 
 **Deliverable:** `../THE_FAMILY_THAT_COULDNT_SLEEP_FINAL_1080P60.mp4` (1080×1920, 60 fps, 3900 frames, 65.000 s,
 H.264 High CRF 19, AAC 320k 48 kHz). Soundtrack: the locked V2 master (`../music_v2/`), untouched outside the

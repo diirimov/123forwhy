@@ -42,18 +42,33 @@ shot(18.8571, 20.5714, (ctx, lt, t) => {
 }, { post: { post: { grade: 'rgba(40,50,150,0.3)' }, dbl: (lt) => 0.15 + 0.15 * Math.sin(lt * 4) }, name: 'clocks multiply' });
 
 // ---------------------------------------------------------------- 16 · THE FAMILY GHOSTS (20.571 – 22.286)
-// Night, the bed. Around him, pale and blue, the dead of the family appear one by one on the accordion's answers —
-// the same faces as on the portrait wall (we will meet them next). He sees them; his wife sleeps.
+// V2 (user: "let the ghosts appear on the beat, and more of them"): eight of the family's dead, one per hit — every
+// kick and every off-beat stab (20.571 … 22.071) — each popping in with a blue flash and a small scale punch, filling
+// the room in two rows around the bed. Eight different faces (the five portrait-wall ancestors and three more), no
+// clones. He sees them; his wife sleeps.
+const GHOST_HITS = [...KICKS, ...STABS].filter(x => x >= 20.55 && x < 22.2).sort((p, q) => p - q);
+const GHOST_CAST = [ANC[0], ANC[1], ANC[2], ANC[3], ANC[4],
+    Object.assign({}, ANC[1], { name: 'an old woman', hair: 'bun', hairCol: '#cfc8bc', age: 0.75, seed: 91, jawW: 0.9, eyeS: 1.0 }),
+    Object.assign({}, ANC[2], { name: 'a young man', hair: 'side', hairCol: '#1a120c', age: 0.12, moustache: 0, seed: 97, jawW: 0.98, chin: 1.1 }),
+    Object.assign({}, ANC[3], { name: 'a sister', hair: 'long', hairCol: '#2a1a12', age: 0.1, seed: 101, eyeS: 1.14, jawW: 0.84 })];
+// x, y, scale, which ghost; listed back row first (drawn first); 'ord' is the hit on which each one appears
+const GHOST_SPOTS = [[215, 610, 0.4, 5, 4], [445, 545, 0.37, 0, 6], [655, 560, 0.37, 6, 7], [880, 615, 0.4, 1, 5],
+    [300, 735, 0.5, 2, 2], [790, 730, 0.5, 7, 3], [110, 860, 0.62, 3, 0], [975, 865, 0.6, 4, 1]];
 shot(20.5714, 22.2857, (ctx, lt, t) => {
-    const cam = bc(t, { x: 0, y: -40, z: 1.18 + 0.05 * lt }, { kick: 0.01 });
+    const cam = bc(t, { x: 0, y: -40, z: 1.18 + 0.05 * lt }, { kick: 0.016 });
     ffBedroomBack(ctx, t, cam, { light: 'moon', dark: 0.55 }); ffBedHead(ctx, t, cam, { light: 'moon' });
-    const ans = melIn(20.55, t + 1e-6).length;
-    const spots = [[130, 820, 0.62], [950, 840, 0.6], [300, 700, 0.5], [800, 690, 0.5]];
-    spots.forEach(([x, y, s], i) => { const a = smooth(clamp((ans - 1 - i * 2.4) / 1.5)); const P = ANC[i + 1] || ANC[0];
-        ghost(ctx, 'g' + i, a * (0.85 + 0.15 * Math.sin(t * 3 + i)), c => layer(c, cam, 0.95, () => ttFace(c, x, y + Math.sin(t * 1.3 + i) * 10, s, P, Object.assign(ffIll(0.6, t), { wide: 0.6, lookX: (540 - x) / 900, blink: 0 }), GHOST_LT, t, {}))); });
-    layer(ctx, cam, 1, () => { const ex = ffIll(0.6, t, { dart: 1.4 }); ex.wide = 0.75; ex.browUp = 0.8; ex.jaw = 0.1; bedPeople(ctx, t, { up: 1, ex, Lt: LT_MOON }); });
+    const popT = i => GHOST_HITS[i] ?? 99;
+    ghost(ctx, 'all', 1, c => layer(c, cam, 0.95, () => GHOST_SPOTS.forEach(([x, y, s, gi, ord], i) => {
+        const d = t - popT(ord); if (d < 0) return;
+        const a = clamp(d / 0.05) * (0.8 + 0.2 * Math.sin(t * 3 + i)), pk = 1 + 0.16 * Math.exp(-d / 0.12), P = GHOST_CAST[gi];
+        c.save(); c.globalAlpha = a; ttFace(c, x, y + Math.sin(t * 1.3 + i) * 10, s * pk, P, Object.assign(ffIll(0.6, t + i), { wide: 0.6, lookX: (540 - x) / 900, blink: 0, dart: 0 }), GHOST_LT, t, {}); c.restore(); })));
+    // the flash of each arrival (screened over the room)
+    layer(ctx, cam, 0.95, () => GHOST_SPOTS.forEach(([x, y, s, gi, ord]) => { const d = t - popT(ord); if (d >= 0 && d < 0.4) glow(ctx, x, y, 420 * s / 0.5, '#8aa8ff', 0.55 * Math.exp(-d / 0.1)); }));
+    layer(ctx, cam, 1, () => { const nS = GHOST_HITS.filter(h => h <= t).length, jolt = Math.exp(-(t - lastBefore2(GHOST_HITS, t)) / 0.15);
+        const ex = ffIll(0.6, t, { dart: 1.4 }); ex.wide = 0.7 + 0.25 * jolt; ex.browUp = 0.8; ex.jaw = 0.1 + 0.08 * jolt + 0.02 * nS; ex.lookX = Math.sin(nS * 2.1) * 0.35; bedPeople(ctx, t, { up: 1, ex, Lt: LT_MOON }); });
     ffDuvet(ctx, t, cam, { light: 'moon', dark: 0.5 });
 }, { post: { post: { grade: 'rgba(40,50,150,0.32)' }, warp: 0.12, dbl: 0.18 }, name: 'family ghosts' });
+function lastBefore2(arr, t) { let l = -1e9; for (const x of arr) if (x <= t) l = x; return l; }
 
 // ---------------------------------------------------------------- 17 · DOUBLE VISION (22.286 – 24.0)
 // The snare build: his face splits into two, then three images that drift apart on each roll; the riser pulls the
@@ -72,7 +87,7 @@ const WALL = [ // x, y, w, h, ancestor index, oval
 function drawWall(ctx, t, cam, opens, o = {}) {
     ffWallDark(ctx, cam, 0.9);
     layer(ctx, cam, 1, () => {
-        WALL.forEach(([x, y, w, h, ai, oval], i) => { const P = ANC[ai], op = opens[i] ?? 0;
+        WALL.forEach(([x, y, w, h, ai, oval], i) => { if (o.skip && o.skip.includes(i)) return; const P = ANC[ai], op = opens[i] ?? 0;
             const ex = Object.assign(ffIll(0.55, t + i, { dart: 0.4, tremor: 0 }), { blink: 1 - op, wide: 0.25 + 0.5 * Math.exp(-Math.max(0, o.since?.[i] ?? 9) / 0.3) * op, lookX: (540 - x) / 1400, pitch: 0 });
             ffFrame(ctx, x, y, w, h, { oval, fw: 24, frame: i === 0 ? '#8a6a2a' : i < 2 ? '#7a5a30' : '#3a2a1a', paint: (c, cx, cy, ww, hh) => ffPortrait(c, cx, cy, ww, hh, P, ex, t, { key: 'w' + i }) });
             ctx.save(); ctx.fillStyle = '#d8c8a0'; ctx.font = '700 22px Cinzel'; ctx.textAlign = 'center'; ctx.fillText(P.yr, x, y + h / 2 + 52); ctx.restore(); });
@@ -157,35 +172,58 @@ shot(32.5714, 34.2857, (ctx, lt, t) => {
 }, { post: { post: { grade: 'rgba(80,60,40,0.16)' } }, name: "daughter's eyes" });
 
 // ---------------------------------------------------------------- 24 · THE HOSPITAL (34.286 – 36.0)
-// Bologna, a 1980s hospital corridor. The neurologist and his colleague walk toward us with the file; a tube flickers
-// on the kicks.
+// V2 (user: the medical scenes look cheap; the doctors were small, with tube sleeves): Bologna, a 1980s neurology
+// corridor, a steadicam backing away in front of the two doctors, waist up, big in frame. They walk in step with the
+// beat (one step per beat, their heads bob in counter-phase); the neurologist reads the file in his hand-held folder
+// (seen as the folder edge rising into frame), the young doctor glances at him. A fluorescent tube flickers on the
+// kicks; out-of-focus door frames slide past in the foreground.
 shot(34.2857, 36.0, (ctx, lt, t) => {
-    const cam = bc(t, { x: 0, y: 0, z: 1.0 + 0.05 * lt }, { kick: 0.01 });
-    ffHospital(ctx, t, cam, { flicker: 1 });
+    const beat = 0.42857, ph = (t - 34.2857) / beat, stepU = ph % 1, side = Math.floor(ph) % 2 ? 1 : -1, land = Math.exp(-stepU / 0.2);
+    const cam = bc(t, { x: 0, y: -20, z: 0.95 - 0.04 * lt }, { kick: 0.008 });
+    ffHospital(ctx, t, cam, { flicker: 1, dark: 0.18 });
     layer(ctx, cam, 1, () => {
-        const walk = (P, x0, ph, seed) => { const k = 0.82 + 0.14 * lt, y = 1880 + 40 * lt;
-            const pose = tt => { const p = ttWalkPose(tt + ph, { dir: 1, cad: 0.95, step: 190, turn: 0.08, ex: P === DOC_A ? TT_EX.grave : Object.assign({}, TT_EX.unease, { lookX: -0.4 }) }); if (P === DOC_A) p.handN = [70, 210]; return p; };
-            contactShadow(ctx, x0, y + 6, 240 * k, 0.5); figF(ctx, x0, y, k, P, pose, LT_HOSP, t, {}); };
-        walk(DOC_B, 760, 0.3, 2); walk(DOC_A, 330, 0, 1);
+        const doc = (P, x, y, s, ex, ph2) => { const bob = 16 * Math.exp(-((ph + ph2) % 1) / 0.2) - 6, sw = (Math.floor(ph + ph2) % 2 ? 1 : -1) * 10;
+            glow(ctx, x + sw, y + 520 * s, 420 * s, '#000000', 0.3);
+            ctx.save(); ctx.translate(x + sw, y + 900 * s); ctx.rotate(sw * 0.0018); ctx.translate(-(x + sw), -(y + 900 * s));
+            ttFace(ctx, x + sw, y + bob, s, P, ex, LT_HOSP, t, {}); ctx.restore(); };
+        const glance = smooth(span(lt, 0.75, 1.0)) * (1 - smooth(span(lt, 1.35, 1.6)));
+        doc(DOC_B, 790, 1000, 0.86, Object.assign({}, TT_EX.unease, { lookX: -0.25 - 0.4 * glance, yaw: -0.12 - 0.2 * glance, browIn: 0.5 }), 0.5);
+        doc(DOC_A, 330, 1050, 0.95, Object.assign({}, TT_EX.grave, { lookY: lerp(0.45, 0.05, smooth(span(lt, 1.1, 1.35))), lookX: 0.05, yaw: 0.08, browIn: 0.55 }), 0);
+        // the folder in the neurologist's hands, its top edge in frame: a buff 1980s file with a red clinical label
+        const fy = 1640 + 10 * land; ctx.save(); ctx.translate(360, fy); ctx.rotate(-0.06);
+        ctx.fillStyle = lg(ctx, 0, -40, 0, 300, [[0, '#d8c08a'], [1, '#a88a58']]); ctx.beginPath(); ctx.roundRect(-190, -10, 380, 400, 8); ctx.fill(); ctx.strokeStyle = 'rgba(60,40,20,0.5)'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = '#f4f0e6'; ctx.fillRect(-170, -26, 330, 30); ctx.fillStyle = '#b8342a'; ctx.fillRect(60, 30, 110, 26); ctx.fillStyle = '#2a2018'; ctx.font = '700 18px Inter'; ctx.fillText('NEUROLOGIA', -160, 52); ctx.restore();
     });
-}, { post: { post: { grade: 'rgba(40,90,80,0.16)' } }, name: 'hospital corridor' });
+    // foreground: an out-of-focus door frame sliding past on the left, then the right
+    layer(ctx, cam, 1.4, () => { ctx.save(); ctx.filter = 'blur(14px)'; const u = (lt / 1.714);
+        ctx.globalAlpha = 0.55; ctx.fillStyle = '#3e5a66'; ctx.fillRect(-300 + 260 * u, -200, 110, 2400); ctx.restore(); });
+}, { post: { post: { grade: 'rgba(40,90,80,0.14)' } }, name: 'hospital corridor' });
 
 // ---------------------------------------------------------------- 25 · THE SLEEP LAB (36.0 – 37.714)
 // He lies wired with EEG electrodes; in front of us the pen recorder scrolls: only the fast, flat line of waking —
 // none of the slow waves of sleep. The neurologist watches the paper, then looks up at him.
 shot(36.0, 37.7143, (ctx, lt, t) => {
     const cam = bc(t, { x: 0, y: 0, z: 1.0 + 0.05 * lt }, { kick: 0.01 });
-    ffWard(ctx, t, cam, { night: 1, dark: 0.5 });
+    ffWard(ctx, t, cam, { night: 1, dark: 0.62 });
+    layer(ctx, cam, 0.9, () => { glow(ctx, 540, 1080, 700, '#ffe2b8', 0.2); glow(ctx, 930, 880, 360, '#5aff9a', 0.12); });
     layer(ctx, cam, 1, () => {
         const ex = ffIll(0.6, t); ex.wide = 0.3; ex.lookX = -0.2;
         ttFace(ctx, 540, 1080, 0.62, FATHER, ex, LT_HOSP, t, {});
-        // electrodes and wires from his scalp
-        const r = rngFrom(12); for (let k = 0; k < 9; k++) { const a = -2.6 + k * 0.17, ex_ = 540 + Math.cos(a) * 100, ey = 1080 - 70 + Math.sin(a) * 110; ctx.fillStyle = '#d8d8d0'; ellipse(ctx, ex_, ey, 9, 9); ctx.fill();
-            ctx.strokeStyle = ['#c83a3a', '#3a6ac8', '#e8c040', '#3a9a5a'][k % 4]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ex_, ey); ctx.quadraticCurveTo(ex_ + 200 + r() * 100, ey - 200, 1100, 700 + k * 30); ctx.stroke(); }
+        // V2: electrodes as glossy silver cups under gauze dabs, their leads gathered into one braided harness that
+        // sweeps off to the recorder (instead of rainbow strings)
+        const r = rngFrom(12), pts = [];
+        for (let k = 0; k < 11; k++) { const a = -2.85 + k * 0.255, ex_ = 540 + Math.cos(a) * 96, ey = 1050 + Math.sin(a) * 104; pts.push([ex_, ey]); }
+        ctx.lineCap = 'round';
+        pts.forEach(([x, y], k) => { const hx = 760 + k * 4, hy = 870 + k * 3; ctx.strokeStyle = 'rgba(20,22,26,0.9)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo((x + hx) / 2, Math.min(y, hy) - 60 - r() * 30, hx, hy); ctx.stroke();
+            ctx.strokeStyle = 'rgba(200,220,230,0.35)'; ctx.lineWidth = 1.2; ctx.stroke(); });
+        ctx.strokeStyle = '#1a1c20'; ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(780, 885); ctx.bezierCurveTo(900, 860, 980, 760, 1120, 720); ctx.stroke();
+        ctx.strokeStyle = 'rgba(190,210,225,0.35)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(780, 878); ctx.bezierCurveTo(900, 852, 980, 752, 1120, 712); ctx.stroke();
+        pts.forEach(([x, y]) => { ctx.fillStyle = 'rgba(240,238,228,0.9)'; ellipse(ctx, x, y + 2, 15, 11); ctx.fill();
+            const g = ctx.createRadialGradient(x - 3, y - 3, 1, x, y, 9); g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#b8c0c8'); g.addColorStop(1, '#4a5058'); ctx.fillStyle = g; ellipse(ctx, x, y, 8, 8); ctx.fill(); });
         // the blanket
         ctx.fillStyle = lg(ctx, 0, 1280, 0, 1920, [[0, '#c8d0cc'], [1, '#7a8480']]); ctx.beginPath(); ctx.moveTo(100, 1340); ctx.quadraticCurveTo(540, 1270, 980, 1340); ctx.lineTo(1080, 1920); ctx.lineTo(0, 1920); ctx.closePath(); ctx.fill();
     });
-    layer(ctx, cam, 1.2, () => { ffEEG(ctx, 140, 1420, 800, 420, t, { sleep: 0.05, agit: true });
+    layer(ctx, cam, 1.2, () => { ffEEG(ctx, 140, 1420, 800, 420, t, { sleep: 0.05, agit: true }); glow(ctx, 600, 1560, 520, '#ffd9a0', 0.22);
         const ex = ttMix(TT_EX.grave, { lookY: 0.5, lookX: 0.3 }, 1 - smooth(span(lt, 1.0, 1.3))); ex.lookY = lerp(0.6, -0.1, smooth(span(lt, 1.0, 1.3))); ex.yaw = 0.35;
         ttFace(ctx, 120, 1180, 0.72, DOC_A, ex, LT_HOSP, t, {}); });
-}, { post: { post: { grade: 'rgba(40,80,90,0.2)' } }, name: 'sleep lab' });
+}, { post: { post: { grade: 'rgba(30,60,90,0.26)' } }, name: 'sleep lab' });

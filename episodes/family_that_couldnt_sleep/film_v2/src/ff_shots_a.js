@@ -202,16 +202,27 @@ shot(13.7143, 14.5714, (ctx, lt, t) => {
 }, { post: { post: { grade: 'rgba(120,90,50,0.1)' }, dbl: (lt) => 0.15 * Math.max(0, Math.sin(lt * 7)) }, name: 'the stare' });
 
 // ---------------------------------------------------------------- 12 · THE CORRIDOR (14.571 – 15.429)
-// He walks toward us down the corridor, unsteady: the stride is short and uneven, a hand trails along the wall.
+// V2 (user: "his body looks strange"): the full-body walk toward camera broke the rig (shoulder balls, splayed legs).
+// Now a medium tracking shot, waist up, the camera backing away down the corridor in front of him: he lurches from
+// side to side on every beat (one step per beat, the weight falls on the bad side), his head dips and recovers, the
+// shoulders roll against the step; on the kick at 15.0 he stumbles into the right wall and the frame jolts.
 shot(14.5714, 15.4286, (ctx, lt, t) => {
-    const cam = bc(t, { x: 0, y: 0, z: 1.0 + 0.05 * lt }, { kick: 0.01 });
-    ffHall(ctx, t, cam, {});
+    const beat = 0.42857, ph = (t - 14.5714) / beat, stepU = ph % 1, side = Math.floor(ph) % 2 ? 1 : -1;
+    const land = Math.exp(-stepU / 0.18), lurch = smooth(span(t, 14.95, 15.08)) * (1 - 0.6 * smooth(span(t, 15.15, 15.42)));
+    const cam = bc(t, { x: 0, y: -30, z: 0.92 - 0.05 * lt, r: 0.02 * lurch }, { kick: 0.02 });
+    ffHall(ctx, t, cam, { vy: 820 });
     layer(ctx, cam, 1, () => {
-        const k = 0.92 + 0.14 * lt, sw = ffSway(t, 0.8), y = 1940 + 60 * lt, x = 470 + sw.x;
-        const pose = tt => { const p = ttWalkPose(tt * 1.1, { dir: 1, cad: 0.8, step: 150, limp: 0.5, turn: 0.05, armK: 0.4, ex: ffIll(0.5, tt) }); p.lean = 0.05 + sw.r; p.handF = [-210, 170 + Math.sin(tt * 3) * 20]; return p; };
-        contactShadow(ctx, x, y + 6, 260 * k, 0.6); figF(ctx, x, y, k, FATHER_DAY, pose, { x: 0.1, key: '#ffd9a8', amb: '#1a1410', rim: '#ffe0b0', rimK: 1, k: 1 }, t, { vx: 0 });
+        const sway = side * (36 + 22 * land) * smooth(clamp(stepU / 0.35)) + 150 * lurch, bob = 26 * land - 10;
+        const x = 540 + sway, y = 1010 + bob, r = side * 0.045 * (1 - stepU * 0.4) + 0.11 * lurch;
+        const ex = Object.assign(ffIll(0.5, t, { dart: 0.6 }), { wide: 0.25 + 0.4 * lurch, lookX: -0.12 * side - 0.3 * lurch, browUp: 0.4 + 0.4 * lurch, jaw: 0.08 + 0.12 * lurch, shoulders: 0.2 * land, roll: -r * 0.6 });
+        ctx.save(); ctx.translate(x, 1950); ctx.rotate(r); ctx.translate(-x, -1950);
+        glow(ctx, x, y + 400, 520, '#000000', 0.35);
+        ttFace(ctx, x, y, 1.12, FATHER_DAY, ex, { x: 0.35 - 0.3 * lurch, key: '#ffd9a8', amb: '#1a1410', rim: '#ffe0b0', rimK: 1, k: 1 }, t, {});
+        ctx.restore();
+        sweatDrop(ctx, x, y, 1.12, t, 14.75, -1, 0.8);
     });
-}, { post: { post: { grade: 'rgba(110,80,50,0.16)' }, warp: (lt) => 0.05 + 0.06 * lt }, name: 'corridor walk' });
+    if (lurch > 0.01) { ctx.save(); ctx.fillStyle = `rgba(255,230,190,${0.06 * Math.exp(-Math.max(0, t - 15.0) / 0.1)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+}, { post: { post: { grade: 'rgba(110,80,50,0.16)' }, warp: (lt) => 0.05 + 0.06 * lt, dbl: (lt) => 0.15 * smooth(span(lt, 0.4, 0.6)) }, name: 'corridor walk' });
 
 // ---------------------------------------------------------------- 13 · THE MIRROR (15.429 – 17.143)
 // He stops at the mirror and looks at himself: sunken, sweating, the pupils pinpoints. Then the reflection stops

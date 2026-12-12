@@ -16,34 +16,41 @@ function sleeveHand(ctx, x, y, s, rot, side, P, Lt, sc, len, o = {}) {
     ttHand(ctx, x, y, s, rot, side, P.skin, Lt, Object.assign({ arm: false, back: true }, o.hand || {}));
 }
 // ---------------------------------------------------------------- 26 · THE CT FILMS (37.714 – 39.429)
-// Spin section. The lightbox; the neurologist's finger goes to the middle of the brain. On each stab the thalamus
-// lights up gold on every slice and the camera punches closer.
+// V2: a dark reading room, the lightbox the only light. A 1984 CT film (TC encefalo), six real-looking axial slices.
+// On the first stab the neurologist's red grease pencil circles the thalamus (no floating arm any more); on every
+// stab the thalami light up gold and the camera punches closer. He turns from the film to us, the lightbox glowing
+// in his glasses.
 shot(37.7143, 39.4286, (ctx, lt, t) => {
-    const ns = STABS_C.filter(s => s >= 37.7 && s <= t).length, cam = bc(t, { x: 0, y: -60, z: 1.0 + 0.07 * ns + 0.03 * lt }, { kick: 0.01 });
-    layer(ctx, cam, 0.8, () => { ctx.fillStyle = '#141a1c'; ctx.fillRect(-600, -600, 2300, 3200); ffFill(ctx, ffHospTile('#2a3a34'), -600, 1300, 2300, 900, 1); });
-    layer(ctx, cam, 1, () => { const hl = clamp(0.25 + 0.25 * ns + 0.6 * evPulse('stab', t, 0.2, 0.5)); ffLightbox(ctx, 540, 760, 1.05, t, { hl }); });
-    layer(ctx, cam, 1.25, () => {
-        // the neurologist in the left foreground, lit by the lightbox, turning from the films to us
-        const ex = Object.assign({}, TT_EX.grave, { lookX: lt < 1.1 ? 0.7 : 0.1, yaw: lt < 1.1 ? 0.45 : 0.15, browIn: 0.6 });
-        ttFace(ctx, 280, 1260, 0.85, DOC_A, ex, { x: 0.8, key: '#eef6ff', amb: '#10181c', rim: '#e8f4ff', rimK: 1.2, k: 1 }, t, {});
-        const reach = easeOut(clamp(lt / 0.45), 2), fx = lerp(470, 548, reach), fy = lerp(1300, 830, reach);
-        sleeveHand(ctx, fx, fy, 0.95, 0.05 + 0.14 * reach, 1, DOC_A, { x: 0.8, key: '#eef6ff', amb: '#10181c', rim: '#e8f4ff', rimK: 1, k: 1 }, '#eef0ec', 900, { hand: { curl: 0.55, spread: 0.0 } });
-    });
-}, { post: { post: { grade: 'rgba(40,70,90,0.18)' } }, name: 'CT films' });
+    const ns = STABS_C.filter(s => s >= 37.7 && s <= t).length, cam = bc(t, { x: 0, y: -40, z: 1.0 + 0.06 * ns + 0.03 * lt }, { kick: 0.01 });
+    const s1 = STABS_C.find(s => s >= 37.7) ?? 38.0;
+    layer(ctx, cam, 0.75, () => { ctx.fillStyle = '#0a0e12'; ctx.fillRect(-600, -600, 2300, 3200);
+        ctx.fillStyle = lg(ctx, 0, 1150, 0, 1700, [[0, '#1c2a2a'], [1, '#080c0e']]); ctx.fillRect(-600, 1150, 2300, 1400);
+        glow(ctx, 540, 760, 1200, '#9ac8ff', 0.28); glow(ctx, 540, 1250, 700, '#bfe0ff', 0.12);
+        // the light's reflection on the desk below the box
+        ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 0, 1150, 0, 1400, [[0, 'rgba(180,215,255,0.25)'], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(60, 1150, 960, 260); ctx.restore(); });
+    layer(ctx, cam, 1, () => { const hl = clamp(0.2 + 0.22 * ns + 0.55 * evPulse('stab', t, 0.2, 0.5)); ffLightbox2(ctx, 540, 740, 1.02, t, { hl, circle: clamp((t - s1 + 0.05) / 0.32) }); });
+    { const dr = drift(t, 8, 4); ctx.save(); ctx.translate(dr.x, dr.y);
+        const turn = smooth(span(lt, 1.0, 1.3)), ex = Object.assign({}, TT_EX.grave, { lookX: lerp(0.7, 0.05, turn), yaw: lerp(0.5, 0.12, turn), browIn: 0.6, lookY: lerp(-0.15, 0, turn) });
+        const L = { x: 0.85, key: '#eef6ff', amb: '#0a1014', rim: '#dff0ff', rimK: 1.3, k: 1 };
+        ctx.save(); ctx.filter = 'blur(1.2px)'; ttFace(ctx, 230, 1600, 0.9, DOC_A, ex, L, t, {}); ctx.restore();
+        // the lightbox reflected in his lenses
+        for (const sd of [-1, 1]) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(200,230,255,${0.28 - 0.12 * turn})`; ctx.fillRect(230 + sd * 34 * 0.9 - 16 + 20 * ex.yaw, 1600 - 30, 22, 14); ctx.restore(); }
+    ctx.restore(); }
+}, { post: { post: { grade: 'rgba(30,60,90,0.2)' } }, name: 'CT films' });
 
 // ---------------------------------------------------------------- 27 · THE GATE OF SLEEP (39.429 – 41.143)
 // The Neapolitan turn: inside the glass head, the brain; at its centre the thalamus glows gold and sends light to the
 // whole cortex. The camera tilts slowly around it.
 shot(39.4286, 41.1429, (ctx, lt, t) => {
     const cam = bc(t, { x: 0, y: -40, z: 0.98 + 0.1 * easeInOut(lt / 1.71, 2), r: -0.06 + 0.08 * lt / 1.71 }, { kick: 0.008 });
-    ffBrain(ctx, t, cam, { k: 0, hl: 0.7 + 0.3 * smooth(lt / 0.6) });
+    ffBrain2(ctx, t, cam, { k: 0, hl: 0.7 + 0.3 * smooth(lt / 0.6), label: smooth(span(lt, 0.25, 0.6)) });
 }, { post: { post: { grade: 'rgba(30,30,90,0.16)' } }, name: 'the thalamus' });
 
 // ---------------------------------------------------------------- 28 · THE MISFOLDED PROTEIN (41.143 – 42.857)
 // Red, wrongly folded chains crawl in from all sides and multiply on the kicks; closer and closer to the gold.
 shot(41.1429, 42.8571, (ctx, lt, t) => {
     const u = lt / 1.71, cam = bc(t, { x: -40 * u, y: -20 + 60 * u, z: 1.15 + 0.45 * easeInOut(u, 2) }, { kick: 0.016 });
-    ffBrain(ctx, t, cam, { k: 0.35 * u, pr: 0.15 + 0.85 * u });
+    ffBrain2(ctx, t, cam, { k: 0.35 * u, pr: 0.15 + 0.85 * u });
 }, { post: { post: { grade: 'rgba(90,20,30,0.16)' } }, name: 'prions' });
 
 // ---------------------------------------------------------------- 29 · THE GATE GOES DARK (42.857 – 44.357)
@@ -51,7 +58,7 @@ shot(41.1429, 42.8571, (ctx, lt, t) => {
 // freezes on the kick-drop (44.357).
 shot(42.8571, 44.5714, (ctx, lt, t) => {
     const u = clamp(lt / 1.5), cam = bc(t, { x: -60, y: 40, z: 1.75 + 0.35 * easeIn(u, 2) }, { kick: 0.012 });
-    ffBrain(ctx, t, cam, { k: 0.35 + 0.65 * easeInOut(u, 2), pr: 1 });
+    ffBrain2(ctx, t, cam, { k: 0.35 + 0.65 * easeInOut(u, 2), pr: 1, hud: 0.5 });
     ctx.save(); ctx.fillStyle = `rgba(0,0,0,${0.35 * easeIn(u, 2)})`; ctx.fillRect(0, 0, W, H); ctx.restore();
 }, { post: { post: { grade: 'rgba(60,20,40,0.2)' } }, name: 'gate goes dark' });
 
@@ -68,31 +75,32 @@ shot(44.5714, 46.2857, (ctx, lt, t) => {
     const cam = bc(t, { x: 40 - 30 * lt, y: 40, z: 1.08 + 0.04 * lt }, { kick: 0.012 });
     ffWard(ctx, t, cam, { hr: 124 });
     layer(ctx, cam, 1, () => { wardPatient(ctx, t, 0.82, { ex: { lookX: 0.45, wide: 0.2, yaw: 0.12 }, x: 470, y: 1060 });
-        // his hand out on the blanket; hers over it
-        const tr = tremor(t, 1, 3); sleeveHand(ctx, 640 + tr.x * 2, 1230 + tr.y * 2, 0.8, 0.95, 1, FATHER, LT_HOSP, '#d4dae4', 380, { stripe: '#3e5486', hand: { curl: 0.4, wiggle: [0.1 * Math.sin(t * 31), 0.08 * Math.sin(t * 27), 0.06 * Math.sin(t * 35), 0.08 * Math.sin(t * 23)] } });
+        // V2: no detached hands (the user saw hands flying); the closeness is in her lean toward him
     });
     layer(ctx, cam, 1.18, () => { const ex = ttMix(TT_EX.grief, TT_EX.neutral, 0.4); ex.lookX = -0.5; ex.yaw = -0.3; ex.tear = 0.4;
-        ttFace(ctx, 900, 1010, 0.72, MOTHER, ex, LT_HOSP, t, {});
-        sleeveHand(ctx, 700, 1215, 0.85, -0.95, -1, MOTHER, LT_HOSP, '#7e3040', 520, { hand: { curl: 0.45 } }); });
+        ex.roll = -0.12; ctx.save(); ctx.translate(880, 1700); ctx.rotate(-0.06); ctx.translate(-880, -1700); ttFace(ctx, 870, 1020, 0.72, MOTHER, ex, LT_HOSP, t, {}); ctx.restore(); });
 }, { post: { post: { grade: 'rgba(40,80,80,0.16)' } }, name: 'the ward' });
 
 // ---------------------------------------------------------------- 31 · HE TRIES TO STAND (46.286 – 48.0)
-// He pulls himself up on the rail; his arms shake; on the clap he gives way and falls back. The young doctor catches
-// his shoulder.
+// V2 (user: "the hands fly around"): no detached hands any more. He heaves his whole upper body off the pillow — the
+// shoulders hunch, the neck cords stand out, the face strains — he holds for a moment, shaking, and on the clap he
+// gives way and drops back into the pillow (it gives under him). The young doctor leans in from the right, alarmed.
+// The chrome side rail runs across the foreground.
 shot(46.2857, 48.0, (ctx, lt, t) => {
-    const up = smooth(span(lt, 0.05, 0.7)) * (1 - easeIn(clamp((lt - 1.05) / 0.25), 2)), cam = bc(t, { x: 0, y: 80, z: 1.25 }, { kick: 0.01 });
+    const up = smooth(span(lt, 0.05, 0.7)) * (1 - easeIn(clamp((lt - 1.05) / 0.22), 2)), cam = bc(t, { x: 0, y: 80, z: 1.22 }, { kick: 0.01 });
+    const drop = lt > 1.27 ? Math.exp(-(lt - 1.27) / 0.12) * Math.sin((lt - 1.27) * 30) : 0;
     const shake = tremor(t, 0.6 + 2.4 * up, 8);
     ffWard(ctx, t, cam, { hr: 140 });
     layer(ctx, cam, 1, () => {
-        const ex = ffIll(0.85, t, { dart: 0.3 }); ex.strain = 0.6 * up; ex.clench = 0.5 * up; ex.browIn = clamp(ex.browIn + 0.5 * up); ex.jaw = lt > 1.1 ? 0.25 : 0.05; ex.yaw = -0.1; ex.lookY = -0.1;
-        wardPatient(ctx, t, 0.85, { ex, y: 1110 - 220 * up + shake.y * 3, x: 540 + shake.x * 3, s: 0.66, blanket: 30 * up });
-        // both hands gripping the rails, shaking
-        sleeveHand(ctx, 250 + shake.x * 4, 1290 - 60 * up, 0.8, -0.6, -1, FATHER, LT_HOSP, '#d4dae4', 330, { stripe: '#3e5486', hand: { curl: 0.85 } });
-        sleeveHand(ctx, 830 - shake.x * 4, 1290 - 60 * up, 0.8, 0.6, 1, FATHER, LT_HOSP, '#d4dae4', 330, { stripe: '#3e5486', hand: { curl: 0.85 } });
+        const ex = ffIll(0.85, t, { dart: 0.3 }); ex.strain = 0.7 * up; ex.clench = 0.6 * up; ex.neck = 0.9 * up; ex.shoulders = 0.7 * up; ex.browIn = clamp(ex.browIn + 0.5 * up); ex.jaw = lt > 1.1 ? 0.3 : 0.05; ex.yaw = -0.1; ex.lookY = -0.15 * up;
+        wardPatient(ctx, t, 0.85, { ex, y: 1110 - 200 * up + shake.y * 3 + 14 * drop, x: 540 + shake.x * 3, s: 0.66, blanket: 30 * up });
     });
-    layer(ctx, cam, 1.15, () => { const k = smooth(span(lt, 0.9, 1.3)); if (k <= 0) return; const ex = Object.assign({}, TT_EX.unease, { lookX: -0.6, yaw: -0.35, browIn: 0.6 });
-        ttFace(ctx, lerp(1250, 980, k), 1200, 0.95, DOC_B, ex, LT_HOSP, t, {});
-        sleeveHand(ctx, lerp(1000, 720, k), 1060 - 160 * up, 0.85, -1.9, -1, DOC_B, LT_HOSP, '#eef0ec', 480, { hand: { curl: 0.45 } }); });
+    layer(ctx, cam, 1.08, () => { // the bed's side rail, chrome, across the foreground
+        ctx.strokeStyle = lg(ctx, 0, 1430, 0, 1470, [[0, '#f0f4f4'], [0.5, '#9aa2a4'], [1, '#4a5052']]); ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-60, 1450); ctx.lineTo(1140, 1450); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-60, 1442); ctx.lineTo(1140, 1442); ctx.stroke();
+        ctx.fillStyle = '#7a8284'; for (const x of [160, 920]) { ctx.fillRect(x - 10, 1450, 20, 600); } });
+    layer(ctx, cam, 1.15, () => { const k = smooth(span(lt, 0.85, 1.25)); if (k <= 0) return; const ex = Object.assign({}, TT_EX.unease, { lookX: -0.6, yaw: -0.35, browIn: 0.7, browUp: 0.5 + 0.3 * smooth(span(lt, 1.2, 1.35)), jaw: 0.12 * smooth(span(lt, 1.2, 1.35)) });
+        ttFace(ctx, lerp(1250, 960, k), 1180 + 20 * k, 0.95, DOC_B, ex, LT_HOSP, t, {}); });
 }, { post: { post: { grade: 'rgba(40,80,80,0.16)' }, breathe: 0.6 }, name: 'tries to stand' });
 
 // ---------------------------------------------------------------- 32 · DISTANT EYES (48.0 – 49.714)
@@ -150,17 +158,55 @@ shot(53.1429, 54.8571, (ctx, lt, t) => {
 }, { post: { post: { grade: 'rgba(80,70,50,0.12)' } }, name: 'hands held' });
 
 // ---------------------------------------------------------------- 36 · THE EMPTY BED (54.857 – 56.571)
-// The climax: the bedroom at home, the same moon slats — and his side of the bed empty, the pillow still dented. The
-// camera pushes in; on the last kick of the phrase the lamp clicks off.
+// V2 (user: "unclear what is happening, what bed is this"): the same bedroom as the opening, so it reads at once: his
+// wife sits up alone in their bed, in the lamp light, and looks at his side — his pillow is empty, his striped pyjamas
+// lie folded on it. On his nightstand, in front of the lamp, his photograph with a black mourning ribbon and a votive
+// candle. The camera pushes in on her; on the last kick of the phrase the lamp clicks off and only the candle and the
+// moon are left.
+function ffPyjamaFolded(ctx, x, y, s) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-0.04);
+    ctx.fillStyle = 'rgba(40,30,40,0.25)'; ellipse(ctx, 6, 46, 170, 26); ctx.fill();
+    for (const [dy, w] of [[20, 300], [-18, 290]]) { ctx.fillStyle = lg(ctx, 0, dy - 30, 0, dy + 30, [[0, '#e4e8ee'], [1, '#a8b0bc']]); ctx.beginPath(); ctx.roundRect(-w / 2, dy - 26, w, 52, 14); ctx.fill();
+        ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(62,84,134,0.75)'; ctx.lineWidth = 6; for (let k = -8; k <= 8; k++) { ctx.beginPath(); ctx.moveTo(k * 20, dy - 30); ctx.lineTo(k * 20 + 4, dy + 30); ctx.stroke(); } ctx.restore();
+        ctx.strokeStyle = 'rgba(40,40,60,0.45)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-w / 2, dy - 26, w, 52, 14); ctx.stroke(); }
+    // the collar and a button on the top fold
+    ctx.fillStyle = '#eef0f4'; ctx.beginPath(); ctx.moveTo(-40, -44); ctx.lineTo(0, -10); ctx.lineTo(40, -44); ctx.lineTo(24, -44); ctx.lineTo(0, -24); ctx.lineTo(-24, -44); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(40,40,60,0.5)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#d8d0c0'; ellipse(ctx, 0, 6, 5, 5); ctx.fill();
+    ctx.restore();
+}
+function ffMemorial(ctx, x, y, s, t, lampK) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    // the photograph in a standing silver frame, a black ribbon across its corner
+    ctx.save(); ctx.rotate(0.05); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-92, -110, 196, 240);
+    ctx.fillStyle = lg(ctx, -100, 0, 100, 0, [[0, '#6a6a70'], [0.45, '#d8d8dc'], [1, '#5a5a60']]); ctx.fillRect(-100, -120, 200, 240);
+    ctx.fillStyle = '#a49a88'; ctx.fillRect(-80, -100, 160, 200);
+    ctx.save(); ctx.beginPath(); ctx.rect(-80, -100, 160, 200); ctx.clip(); ctx.filter = 'sepia(0.55) contrast(0.95)';
+    ttFace(ctx, 0, -10, 0.36, FATHER_DAY, Object.assign({}, TT_EX.content, { lookX: 0 }), LT_DAY, 5, { small: true }); ctx.filter = 'none'; ctx.restore();
+    ctx.fillStyle = '#0c0a0c'; ctx.beginPath(); ctx.moveTo(30, -120); ctx.lineTo(100, -120); ctx.lineTo(100, -50); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.moveTo(-80, -100); ctx.lineTo(10, -100); ctx.lineTo(-80, 30); ctx.fill(); ctx.restore();
+    // the votive candle in a red glass, its flame flickering (deterministic)
+    const fx = -150, fy = 70, fl = 0.85 + 0.15 * fbm(t * 6, 9);
+    ctx.fillStyle = 'rgba(160,30,30,0.85)'; ctx.beginPath(); ctx.roundRect(fx - 28, fy, 56, 70, 8); ctx.fill(); ctx.fillStyle = 'rgba(255,140,90,0.35)'; ctx.fillRect(fx - 20, fy + 6, 10, 56);
+    ctx.fillStyle = `rgba(255,236,170,${fl})`; ctx.beginPath(); ctx.moveTo(fx, fy - 40 * fl); ctx.quadraticCurveTo(fx + 12, fy - 10, fx, fy + 4); ctx.quadraticCurveTo(fx - 12, fy - 10, fx, fy - 40 * fl); ctx.fill();
+    glow(ctx, fx, fy - 14, 160, '#ffb060', 0.6 * fl); glow(ctx, fx, fy + 30, 90, '#ff5a3a', 0.3);
+    ctx.restore();
+}
 shot(54.8571, 56.5714, (ctx, lt, t) => {
-    const cam = bc(t, { x: -120 + 30 * lt, y: 40, z: 1.08 + 0.12 * easeInOut(lt / 1.71, 2) }, { kick: 0.01 });
-    const off = t >= 56.143 ? 1 : 0;
-    ffBedroomBack(ctx, t, cam, { light: off ? 'moon' : 'lamp', dark: 0.35 + 0.2 * off }); ffBedHead(ctx, t, cam, { light: off ? 'moon' : 'lamp', clockS: 1.2 });
-    layer(ctx, cam, 1, () => { ffSleeper(ctx, t, 745, 1175, 0.85);
-        ctx.fillStyle = 'rgba(40,30,30,0.2)'; ctx.beginPath(); ctx.ellipse(350, 1180, 150, 40, -0.05, 0, TAU); ctx.fill(); });
-    ffDuvet(ctx, t, cam, { light: off ? 'moon' : 'lamp', top: 1330 });
-    if (off) { ctx.save(); ctx.fillStyle = `rgba(0,0,10,${0.35 * Math.exp(-(t - 56.143) / 0.3) + 0.15})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-}, { post: { post: { grade: 'rgba(40,40,90,0.2)' } }, name: 'empty bed' });
+    const off = t >= 56.143 ? 1 : 0, u = easeInOut(lt / 1.71, 2);
+    const cam = bc(t, { x: -70 - 30 * u, y: 20, z: 1.04 + 0.12 * u }, { kick: 0.008 });
+    const light = off ? 'moon' : 'lamp';
+    ffBedroomBack(ctx, t, cam, { light, dark: 0.3 + 0.25 * off }); ffBedHead(ctx, t, cam, { light, clockS: 0.52 });
+    layer(ctx, cam, 1, () => {
+        ffPyjamaFolded(ctx, 355, 1150, 0.82);
+        ffMemorial(ctx, 130, 1000, 0.74, t, off ? 0 : 1);
+        // she sits up on her side and looks across at his empty pillow
+        const look = smooth(span(lt, 0.2, 0.6)), ex = ttMix(TT_EX.grief, TT_EX.neutral, 0.25); ex.lookX = -0.55 * look - 0.1; ex.yaw = -0.28 * look; ex.lookY = 0.25 * look; ex.tear = 0.5; ex.roll = -0.05 * look;
+        ttFace(ctx, 760, 1030, 0.6, MOTHER, ex, off ? LT_MOON : LT_LAMP, t, {});
+    });
+    ffDuvet(ctx, t, cam, { light, top: 1330 });
+    if (off) { ctx.save(); ctx.fillStyle = `rgba(0,0,10,${0.35 * Math.exp(-(t - 56.143) / 0.3) + 0.15})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+        layer(ctx, cam, 1, () => glow(ctx, 130 - 150 * 0.74, 1000 + 56 * 0.74, 300, '#ffb060', 0.35)); }
+}, { post: { post: { grade: 'rgba(40,40,90,0.18)' } }, name: 'empty bed' });
 
 // ---------------------------------------------------------------- 37 · THE CLOCK IN THE DARK (56.571 – 58.286)
 shot(56.5714, 58.2857, (ctx, lt, t) => {
@@ -171,11 +217,12 @@ shot(56.5714, 58.2857, (ctx, lt, t) => {
 }, { post: { post: { grade: 'rgba(30,40,90,0.22)' } }, name: 'clock in the dark' });
 
 // ---------------------------------------------------------------- 38 · HIS PORTRAIT ON THE WALL (58.286 – 60.0)
-// The tag: the family wall again, and a new frame below the others: him, 1984, eyes open. The lamp fades.
+// The tag: the family wall again; in the bottom frame now hangs him, 1984, eyes open (V2: alone, without the 1955
+// frame beside it). The lamp fades.
 shot(58.2857, 60.0, (ctx, lt, t) => {
-    const cam = bc(t, { x: 0, y: lerp(260, 520, easeInOut(lt / 1.71, 2)), z: 1.05 + 0.15 * lt }, { kick: 0.008 });
-    drawWall(ctx, t, cam, [1, 1, 1, 1, 1], { since: [9, 9, 9, 9, 9], lamp: 1 - 0.6 * smooth(lt / 1.71) });
-    layer(ctx, cam, 1, () => { const x = 830, y = 1600, w = 250, h = 310, a = smooth(span(lt, 0, 0.3));
+    const cam = bc(t, { x: 0, y: lerp(380, 580, easeInOut(lt / 1.71, 2)), z: 1.05 + 0.15 * lt }, { kick: 0.008 });
+    drawWall(ctx, t, cam, [1, 1, 1, 1, 1], { since: [9, 9, 9, 9, 9], lamp: 1 - 0.6 * smooth(lt / 1.71), skip: [4] });   // V2: the 1955 frame is left out, his 1984 portrait takes its place (user: two pictures side by side, keep one)
+    layer(ctx, cam, 1, () => { const x = 540, y = 1560, w = 280, h = 340, a = smooth(span(lt, 0, 0.3));
         ctx.save(); ctx.globalAlpha = a; ffFrame(ctx, x, y, w, h, { fw: 20, frame: '#2a2420', paint: (c, cx, cy, ww, hh) => ffPortrait(c, cx, cy, ww, hh, FATHER_DAY, Object.assign(ffIll(0.4, 3), { lookX: -0.15, wide: 0.2 }), t, { key: 'him', style: 'color' }) });
         ctx.fillStyle = '#d8c8a0'; ctx.font = '700 22px Cinzel'; ctx.textAlign = 'center'; ctx.fillText('1984', x, y + h / 2 + 50); ctx.restore(); });
     ctx.save(); ctx.fillStyle = `rgba(0,0,0,${0.45 * smooth(lt / 1.71)})`; ctx.fillRect(0, 0, W, H); ctx.restore();
