@@ -74,11 +74,11 @@ function bdCaptions() {
     cap(1.62, 3.72, ['death arrived in', 'Europe on a ship.'], ['death', 'ship.'], { hlCol: R });
     cap(5.55, 9.80, ['Years earlier, the plague was', 'spreading through Central Asia.'], ['Central', 'Asia.']);
     cap(10.95, 14.10, ['Infected fleas helped', 'spread the disease.'], ['fleas'], { hlCol: R });
-    cap(16.30, 19.60, ['The killer was a bacterium', 'called Yersinia pestis.'], ['Yersinia', 'pestis.'], { hlCol: R });
+    cap(16.25, 19.75, ['The killer was a bacterium', 'called Yersinia pestis.'], ['Yersinia', 'pestis.'], { hlCol: R });
     cap(22.00, 25.90, ['Fever, chills and severe pain', 'appeared suddenly.'], ['Fever,', 'chills', 'pain'], { hlCol: R });
     cap(28.90, 32.40, ['Painful swellings called', 'buboes appeared.'], ['buboes'], { hlCol: R });
-    cap(35.95, 38.55, ['The infection could spread', 'into the bloodstream.'], ['bloodstream.'], { hlCol: R });
-    cap(38.75, 41.55, ['In severe cases, tissue', 'could turn black.'], ['black.'], { hlCol: R });
+    cap(35.88, 38.98, ['The infection could spread', 'into the bloodstream.'], ['bloodstream.'], { hlCol: R });
+    cap(39.15, 41.62, ['In severe cases, tissue', 'could turn black.'], ['black.'], { hlCol: R });
     cap(41.80, 46.30, ['When plague infected the lungs,', 'coughing could spread it.'], ['lungs,', 'coughing'], { hlCol: R });
     cap(46.75, 50.00, ['Doctors had no', 'effective treatment.'], ['no', 'effective']);
     cap(54.00, 57.60, ['Many believed it was', 'a punishment from God.'], ['punishment']);

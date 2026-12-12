@@ -114,7 +114,7 @@ function bdHandDiagram(ctx, t, x, y, s, o = {}) {
     for (const [fx, fy, L, a] of fingers) { const bx = fx + Math.sin(a) * 40, by = -250; hand.moveTo(bx - 42, by); hand.lineTo(fx - 38, fy + 30); hand.arc(fx, fy + 30, 38, Math.PI, 0); hand.lineTo(bx + 42, by); hand.closePath(); }
     ctx.fillStyle = 'rgba(232,190,170,0.85)'; ctx.fill(hand);
     // fingertip darkening (diagrammatic grey, not wounds): a gradient from the tip
-    if (dk > 0) { ctx.save(); ctx.clip(hand); for (const [fx, fy] of [...fingers, [-380, -290]]) { const g = ctx.createRadialGradient(fx, fy, 2, fx, fy, 60 + 120 * dk); g.addColorStop(0, `rgba(40,36,44,${0.95 * dk})`); g.addColorStop(0.6, `rgba(70,60,72,${0.7 * dk})`); g.addColorStop(1, 'rgba(70,60,72,0)'); ctx.fillStyle = g; ctx.fillRect(fx - 300, fy - 300, 600, 600); } ctx.restore(); }
+    if (dk > 0) { ctx.save(); ctx.clip(hand); for (const [fx, fy] of [...fingers, [-380, -290], ...fingers]) { const g = ctx.createRadialGradient(fx, fy, 2, fx, fy, 70 + 150 * dk); g.addColorStop(0, `rgba(30,26,34,${dk})`); g.addColorStop(0.55, `rgba(60,50,62,${0.85 * dk})`); g.addColorStop(1, 'rgba(70,60,72,0)'); ctx.fillStyle = g; ctx.fillRect(fx - 300, fy - 300, 600, 600); } ctx.restore(); }
     ctx.strokeStyle = '#f4e8dc'; ctx.lineWidth = 5; ctx.stroke(hand);
     // vessels: red lines from the wrist up into each finger
     ctx.strokeStyle = 'rgba(200,40,50,0.85)'; ctx.lineWidth = 5;
