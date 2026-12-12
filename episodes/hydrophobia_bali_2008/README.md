@@ -1,6 +1,6 @@
 # Hydrophobia — The Fear of Water
 
-Status: soundtrack V1 **approved** (2026-12-07); film V1 rejected (2026-12-07); film V2 set aside; V3 delivered (2026-12-07); **film V4 (polish) delivered for review** (2026-12-08). Keep every earlier
+Status: soundtrack V1 **approved** (2026-12-07); film V1 rejected (2026-12-07); film V2 set aside; V3 delivered (2026-12-07); film V4 (polish) delivered (2026-12-08); **film V5 delivered for review** (2026-12-12). Keep every earlier
 version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 
 ## Deliverables and specs
@@ -14,6 +14,8 @@ version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 | `film_v3/` | V3 source: a copy of `film/` plus `src/hp3_fix.js` (sleeved hands, ward beds and lying patients, praying hands), `src/hp3_sets.js` (frangipani, shrine, umbrellas lifted from V2); edited shots in `hp_shots_a/c/d.js` |
 | `HYDROPHOBIA_V4_FINAL_1080P60.mp4` | V4 (polish of V3): 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 72.5 MB; −14.0 LUFS, peak −1.1 dBFS after AAC; blackdetect clean; same FILM_MIX as V1 and V3 |
 | `film_v4/` | V4 source: a copy of `film_v3/` plus `src/hp4_polish.js`; edits in `hp_people.js`, `hp_sets.js`, `hp_world.js`, `hp_shots_a–d.js`, `hp_main.js` |
+| `HYDROPHOBIA_V5_FINAL_1080P60.mp4` | V5 (V4 + phone-review fixes): SPECS_V5 |
+| `film_v5/` | V5 source: `film_v4/` plus `src/hp5_fix.js` |
 | `film/` | V1 source: `film.html`, `src/hp_*.js` (water, world, people, dog, sets, shots A–D, main), `tools/hp_make_beatmap.py`, narration in `assets/narration/` |
 
 ## What changed and why (per version)
@@ -82,6 +84,11 @@ The user preferred V1's look over V2 ("forget the new animation, let's finish th
   - 44–46 s: the raised arm is bent: upper arm, elbow, then a forearm in front of his face with the palm to the rain. It jerks on the kicks and the fingers clench. Rain beads run on the arm.
   - 51–58 s: a footnote under "104 HUMAN CASES" / "ALL 104 DIED" reads "documented patients, Bali 2008–2010", so the number refers to the documented patient cohort, not every case on the island. The ward beds are no longer mirror images. Each bed has its own things: sandals, a basin, a thermos, a bag, a towel.
   - 56.5–58 s: the sembah hands are redrawn as two hands, at a natural size, with stacked fingers, thumbs and wrists. Before, they read as a cone.
+
+- **Film V5 (2026-12-12): three fixes from the phone review of V4.** Everything else is V4, unchanged. The code is in `film_v5/src/hp5_fix.js` plus small edits in `hp_shots_a.js`, `hp_shots_c.js`, `hp_world.js` and `hp_sets.js`.
+  - 30.4–32.2 s: the curled man hugs his knees with his own arms. The upper arms run from his shoulders down outside the knees, the forearms cross the shins, and the hands lock together. Before, two sleeves came from the frame edges and met at an unclear point.
+  - 6.1–7.8 s and 13.0–14.1 s: villagers have a real frontal walk. Steps alternate and the forward foot lands closer while the other lifts heel-first. The body bobs and the hips sway. The arms swing against the legs with bent elbows. The bucket hangs from the hand. People walk toward the camera instead of sliding sideways, and the background procession no longer skates.
+  - 7.8–11.3 s: the boats ride a slow swell, with the pitch lagging the heave. The jolt on every kick that read as shaking is gone, the reflection ripples more slowly, and the camera kick is softer.
 
 ## Sync table (time → music → picture)
 | Time (s) | Music event | Picture |

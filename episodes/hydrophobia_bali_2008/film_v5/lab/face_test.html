@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/rig.js"></script><script src="../src/props.js"></script><script src="../src/fx.js"></script><script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/mg_cast.js"></script><script src="../src/mg_lib.js"></script><script src="../src/mg_body.js"></script><script src="../src/mg_dance.js"></script>
+<script>
+window.ready=Promise.resolve();
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');
+ x.fillStyle=lg(x,0,0,0,H,[[0,'#2a1a30'],[1,'#120a10']]);x.fillRect(0,0,W,H);
+ const SK={ base: '#a8714a', dark: '#4a2a18', light: '#d8a078', lip: '#7a3a30', lipL: '#a05a48' };
+ const Pw=Object.assign({},PERS.m1,{skin:SK,beard:0.2,age:0.35});
+ face(x,300,420,0.9,Pw,{browIn:1,browUp:0.6,wide:0.8,jaw:0.3,sweat:1},LIGHTS.lamp,t);
+ face(x,800,420,0.9,Pw,{browIn:0.9,browUp:0.3,wide:0.4,jaw:0.6,press:0,flare:1,pitch:-0.6,roll:0.1,sweat:0.6},LIGHTS.night,t);
+ hand(x,300,1000,1.2,0.2,1,SK,LIGHTS.lamp,{curl:0.6});
+ const Lt=LT.torch;
+ [1,2,3,4,5].forEach((s,i)=>{const ch=mg(s,{over:{lamba:null,cloth:['#2a3a5a','#7a2a22','#e8e0cc','#3a5a3a','#5a3a5a'][i],hat:null}});const f=D(s,150+i*190,1850,0.8,Lt,{move:'sway'});person(x,ch,tt=>Object.assign(f(tt),{noLamba:true}),t);});
+};
+</script></body></html>
