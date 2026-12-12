@@ -47,3 +47,4 @@ V1 final delivered. V2: nothing rendered yet.
 
 - V2 batch 2 (bars 16-30, bd2_b2.js): sickroom, lymph, bloodstream, hand, fingertips, lungs, night lane cough, shutters, physician, apothecary, verdict, vigil -> freeze 53.284. Reviewed with stills.
 - V2 batch 3 (bars 30-42, bd2_b3.js): belfry, procession, church, shroud, the loaf on the shroud, the cart goes, market after, cemetery, rooftops, a third/half, map -> freeze 74.776. Reviewed with stills.
+- V2 batch 4 (bars 42-50, bd2_b4.js): Ragusa, officer, 30 days, gate, lab match cut, petri, clinic, lantern out on the final hit -> loop. Reviewed with stills. Next: full render.
