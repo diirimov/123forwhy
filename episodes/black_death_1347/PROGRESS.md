@@ -18,10 +18,11 @@
   only under the line; bit-identical to the WAV from 3.87 s; −13.1 LUFS, −1.33 dBTP.
 
 ## Current stage
-Stage 3 — sets (next: `film/src/bd_sets.js`). Cast DONE: `film/src/bd_garb.js` (medieval headwear veil/kerchief/hood/coif/cap/cowl,
-  tunic skirt, medieval busts; patches ttFace/ttBust; tt_body.js edited for O.tunic/noApron/noScarf) and `film/src/bd_cast.js`
-  (BD_PERS piero/agnese/bianca/sailor/doc/priest/scientist/clinician, TT_EX fever/chills/sick/worry/pray/dread, bdTownsperson(seed)).
-  Lab: `node tools/labnamed.js OUT lab/bd_lab.html cast=cast@1 town=town@1`.
+Stage 3/4 — sets + shots. DONE: cast (bd_garb.js, bd_cast.js), `film/src/bd_sets.js` (sky, sea, stone houses, waterfront,
+  cog, rats, gulls, harbour), `film/src/bd_main.js` (driver: freezes from BM.freezes, impact flashes, title 'THE BLACK DEATH /
+  1347–1351' at bar 2, all 18 captions + RAGUSA 1377 place card), `film/film.html` (load order), S01–S03 reviewed.
+  NEXT: `film/src/bd_sets2.js` (Central Asia, map, Caffa, hold, market, church, bell tower, Ragusa, lab) + `bd_med.js`,
+  then shots S04–S48 in bd_shots_b/c/d.js (files exist, empty). Stills: `node tools/contact.js film.html OUTDIR t1 t2 ...`.
 
 ## Render status
 Nothing rendered yet.
@@ -29,3 +30,4 @@ Nothing rendered yet.
 ## Log
 - 2026-12-11: checkpoint files; music final + locked + beat map (commit f2e7968); narration + film mix; Tetanus V4
   engine copied into film/src; storyboard with 48 shots.
+- 2026-12-12: driver + page + opening S01–S03 committed (be339cc); worker restart, resumed from checkpoint.

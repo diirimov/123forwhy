@@ -13,7 +13,7 @@
 - [x] 3.3 Cast: father, mother, child (fictional), sailors, merchants, physicians, clergy, crowd generator; lab sheet
 - [ ] 3.4 Sets: harbour+ship, Central Asian mountains/caravan, market square, family house, church, lab
 ## Stage 4 — Scenes (each renders independently)
-- [ ] 4.1 0-4 s opening ship + sick sailor + title
+- [x] 4.1 0-4 s opening ship + sick sailor + title (S01-S03 in film/src/bd_shots_a.js; driver bd_main.js; film.html)
 - [ ] 4.2 4-10 origins / caravans    - [ ] 4.3 10-16 fleas, rats, micro transition
 - [ ] 4.4 16-22 Y. pestis + family   - [ ] 4.5 22-28 father ill at market
 - [ ] 4.6 28-34 buboes                - [ ] 4.7 34-40 bloodstream / tissue
