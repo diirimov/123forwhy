@@ -63,3 +63,15 @@ Keep V1. Work in film_v2/.
   hooded lids, humped crooked long nose, dry lips, lank receding hair with hanks, patchy stubble, scar, earring,
   brow/eye/mouth asymmetry); sailor persona rebuilt; fist-to-mouth cough, then the hand clutches the chest.
   Preview B: THE_BLACK_DEATH_V2_OPENING_PREVIEW_10S_B.mp4.
+
+## 2026-12-12 — preview B approved (verbatim key parts)
+> The updated opening preview B is approved... I especially like the messy hair, earring, facial details, and
+> exhausted appearance. Preserve this visual direction throughout the entire film. Make only a few minor refinements
+> during production: Slightly shorten and soften the sailor's overly elongated chin. Improve the naturalness of his
+> hand movement. Add subtle rim lighting to the ship's sail for better readability. Slightly reduce the excessive
+> foreground blur around 0:06–0:07. Do not redesign the opening again. No additional preview is required. Proceed
+> directly with the full 90-second animation. Maintain this level of visual quality throughout the entire film...
+
+Action: chin narrowed/shortened, hand anticipation + overshoot + cough jolts, sail glow rim, O3 DOF reduced
+(committed). Family redesigned (Piero curly hair + beard + flour; Agnese long face, freckles; Bianca braids).
+New V2 environments (`bd2_env.js`): timber-framed street lively→devastated, bakery interior, bed.

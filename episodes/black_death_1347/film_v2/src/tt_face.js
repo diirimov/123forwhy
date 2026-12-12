@@ -210,6 +210,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
         for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 132 + fx(-6), -150); ctx.bezierCurveTo(sd * 118 + fx(-4), -128, sd * 134 + fx(-4), -104, sd * 116 + fx(-2), -76); ctx.stroke(); }
         ctx.beginPath(); ctx.moveTo(-10 + fx(24), -196); ctx.bezierCurveTo(4 + fx(24), -170, -14 + fx(24), -150, 2 + fx(24), -120); ctx.stroke(); }
     // soot smudges (fixed per person), sweat sheen
+    if (P.flour) { const r = rngFrom((P.seed || 3) * 5); for (const [px, py, rr, a] of [[96, 64, 34, 0.35], [-60, -150, 30, 0.25], [70, -60, 16, 0.2]]) { ctx.fillStyle = rg(ctx, px + fx(30), py, 2, rr, [[0, `rgba(250,244,232,${a * P.flour})`], [1, 'rgba(250,244,232,0)']]); ctx.fillRect(-300, -300, 600, 600); } }
     if (P.soot && (e.soot ?? 1) > 0) { const k = P.soot * (e.soot ?? 1) * (o.small ? 0.45 : 1), r = rngFrom((P.seed || 3) * 7);
         for (const [px, py, rr, a] of [[70, -150, 50, 0.32], [-96, 70, 44, 0.26], [24, -40, 22, 0.18], [100, 140, 40, 0.22], [-40, -175, 30, 0.2]]) {
             ctx.fillStyle = rg(ctx, px + fx(20), py, 2, rr * (0.8 + r() * 0.4), [[0, col('#241812', a * k)], [1, col('#241812', 0)]]); ctx.fillRect(-300, -300, 600, 600); } }
@@ -237,7 +238,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     ctx.translate(0, pf * 0.25);
     ttNose(ctx, PP, e, fx, Lt);
     ttMouth(ctx, PP, e, fx, Lt, t, j, sm);
-    if (P.moustache || P.chops) ttBeard(ctx, PP, e, fx, chinY, jw);
+    if (P.moustache || P.chops || P.beard) ttBeard(ctx, PP, e, fx, chinY, jw);
     ctx.translate(0, -pf * 0.25);
     if (e.tear > 0.02 || e.stream > 0.02) ttTears(ctx, PP, e, fx, t);
     ctx.restore();
@@ -306,6 +307,9 @@ function ttHair(ctx, P, e, Lt, t, fx) {
     } else if (P.hair === 'side') {
         pts = [[-152, -40], [-162, -140], [-120, -240], [-20, -268], [96, -250], [154, -184], [160, -100], [152, -40], [138, -70], [130, -150], [100, -176], [40, -170], [-30, -168], [-82, -170], [-118, -150], [-136, -96]];
         part = [[-62 + fx(6), -250], [-56 + fx(8), -168]]; flow = 1.2;
+    } else if (P.hair === 'curly') {   // a thick mop of tight dark curls, low on the forehead
+        pts = [[-160, -30], [-176, -150], [-140, -262], [-50, -306], [64, -306], [150, -256], [178, -150], [162, -30], [146, -60], [140, -118], [112, -150], [70, -158], [26, -150], [-16, -158], [-60, -156], [-104, -150], [-136, -116], [-146, -60]];
+        flow = 0.4;
     } else if (P.hair === 'lank') {   // thinning, receding at the temples, a widow's peak; long greasy hanks over the ears
         pts = [[-164, 0], [-172, -120], [-134, -244], [-50, -290], [64, -290], [142, -238], [170, -118], [164, 0], [148, -10], [142, -70], [130, -142], [100, -184], [60, -176], [28, -158], [8, -144], [-14, -152], [-44, -168], [-82, -186], [-120, -158], [-140, -76], [-150, -10]];
         flow = 0.5;
@@ -317,14 +321,14 @@ function ttHair(ctx, P, e, Lt, t, fx) {
     ctx.save(); ctx.beginPath(); ctx.rect(-200, -200, 400, 120); ctx.clip(); ctx.translate(0, 12); ctx.globalAlpha = 0.3; ctx.filter = 'blur(6px)'; path(); ctx.fillStyle = col(P.skin.dark); ctx.fill(); ctx.restore();
     const r = rngFrom(17), grey = P.grey ?? 0;
     ctx.save(); path(); ctx.clip(); ctx.fillStyle = rg(ctx, lx * 80, -230, 10, 270, [[0, tint(hc, 0.1)], [0.7, hc], [1, shade(hc, 0.5)]]); ctx.fillRect(-220, -320, 440, 360);
-    ttComb(ctx, P, hc, key, lx, (P.hair === 'tousled' || P.hair === 'lank') ? 'crown' : (P.hair === 'side' ? 'side' : 'part'), fx, P.seed || 1);
+    ttComb(ctx, P, hc, key, lx, (P.hair === 'tousled' || P.hair === 'lank' || P.hair === 'curly') ? 'crown' : (P.hair === 'side' ? 'side' : 'part'), fx, P.seed || 1);
     if (part) { ctx.strokeStyle = col(shade(hc, 0.6), 0.7); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(part[0][0], part[0][1]); ctx.lineTo(part[1][0], part[1][1]); ctx.stroke(); }
     ctx.fillStyle = rg(ctx, lx * 60, -200, 4, 150, [[0, col(key, 0.12 * (Lt.k ?? 1))], [1, col(key, 0)]]); ctx.fillRect(-220, -320, 440, 360);   // sheen on the key side
     ctx.fillStyle = lg(ctx, 0, -60, 0, -10, [[0, col(shade(hc, 0.6), 0)], [1, col(shade(hc, 0.6), 0.5)]]); ctx.fillRect(-220, -60, 440, 60);   // sides darken toward the ears
     if (grey > 0.02) { const r2 = rngFrom(19); ctx.strokeStyle = `rgba(225,222,216,${0.35 * grey})`; ctx.lineWidth = 1.4; for (let k = 0; k < 120; k++) { const px = -160 + r2() * 320, py = -280 + r2() * 240; ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + 10, py + 12, px + 16, py + 30); ctx.stroke(); } }
     ctx.restore();
     // a soft, broken outer edge (tufts) so the hair reads as hair, not a helmet: short locks pointing outward
-    if (P.hair !== 'tousled' && P.hair !== 'lank') { ctx.save(); ctx.filter = 'blur(2.5px)'; ctx.strokeStyle = col(hc, 0.55); ctx.lineWidth = 5; path(); ctx.stroke(); ctx.restore(); }
+    if (P.hair !== 'tousled' && P.hair !== 'lank' && P.hair !== 'curly') { ctx.save(); ctx.filter = 'blur(2.5px)'; ctx.strokeStyle = col(hc, 0.55); ctx.lineWidth = 5; path(); ctx.stroke(); ctx.restore(); }
     if (P.hair === 'tousled') { const r3 = rngFrom(23), n_ = 8, up = Pp.slice(0, n_); const L0 = 13;
       for (let k = 0; k < up.length - 1; k++) { const a = up[k], b = up[k + 1];
         for (let q = 0; q < 7; q++) { const u = (q + r3()) / 7, px = lerp(a[0], b[0], u), py = lerp(a[1], b[1], u), dl = Math.hypot(px, py + 70) || 1, nx = px / dl, ny = (py + 70) / dl;
@@ -350,6 +354,15 @@ function ttHair(ctx, P, e, Lt, t, fx) {
         hank(30, -250, 74, -96, 30, 9, fall * 1.2); hank(-20, -246, -6, -118, 22, 7, fall * 0.8); hank(70, -236, 118, -120, 20, 6, fall);
         hank(-128, -150, -156, 6, 26, 8, fall * 0.5); hank(130, -150, 158, 4, 26, 8, fall * 0.6);
         ctx.strokeStyle = col(shade(hc, 0.3), 0.8); ctx.lineWidth = 2; for (let k = 0; k < 10; k++) { const a0 = -2.6 + k * 0.25, px = Math.cos(a0) * 150, py = -110 + Math.sin(a0) * 180; ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px * 1.15, py - 20, px * 1.22 + (rr() - 0.5) * 20, py - 6 - rr() * 30); ctx.stroke(); }   // flyaway strands
+    }
+    if (P.hair === 'curly') {   // curls: little rings with a lit upper edge, packed over the cap and bulging past its outline
+        const rr = rngFrom((P.seed || 1) * 13), curl = (x, y, R) => { ctx.fillStyle = shade(hc, 0.25 + rr() * 0.2); ellipse(ctx, x, y, R, R * 0.9); ctx.fill();
+            ctx.strokeStyle = col(tint(hc, 0.28), 0.8); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(x, y, R * 0.62, Math.PI * 1.05 + rr(), Math.PI * 1.9 + rr()); ctx.stroke();
+            ctx.strokeStyle = col(shade(hc, 0.6), 0.7); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x + 1, y + 1, R * 0.95, 0.2, 2.6); ctx.stroke(); };
+        for (let k = 0; k < 120; k++) { const u = rr(), v = rr(); const px = (u - 0.5) * 320 + fx(-6), py = -300 + v * 150 + Math.abs(u - 0.5) * 120; if (py > -150 + Math.abs(u - 0.5) * 140) continue; curl(px, py, 12 + rr() * 9); }
+        for (let k = 0; k < 34; k++) { const a = Math.PI * (1.0 + k / 33), px = Math.cos(a) * (166 + rr() * 10) + fx(-6), py = -120 + Math.sin(a) * (178 + rr() * 8); curl(px, py, 13 + rr() * 8); }
+        for (const [x0, y0] of [[-90, -156], [-48, -164], [-6, -160], [36, -162], [80, -156], [118, -142], [-126, -130]]) curl(x0 + fx(-4), y0 + rr() * 6, 15 + rr() * 6);   // the fringe of curls on the forehead
+        for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) curl(sd * (150 + rr() * 6) + fx(-8), -110 + k * 26, 12 + rr() * 5);   // over the ears' tops
     }
 }
 function ttBrow(ctx, P, e, sd, fx, w) {
@@ -437,7 +450,7 @@ function ttNose(ctx, P, e, fx, Lt) {
     // alar crease
     ctx.strokeStyle = col(S.dark, 0.5); ctx.lineWidth = 2.5; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(nx + sd * 28 * nw * fl, 76, 16 * nw, sd > 0 ? -1.2 : Math.PI + 1.2, sd > 0 ? 1.4 : Math.PI - 1.4, sd < 0); ctx.stroke(); }
     // philtrum shadow
-    ctx.fillStyle = rg(ctx, nx * 0.8, 102, 2, 16, [[0, col(S.dark, 0.3)], [1, col(S.dark, 0)]]); ellipse(ctx, nx * 0.8, 102, 12, 14 - 6 * nL); ctx.fill();
+    ctx.fillStyle = rg(ctx, nx * 0.8, 102, 2, 16, [[0, col(S.dark, P.female ? 0.14 : 0.3)], [1, col(S.dark, 0)]]); ellipse(ctx, nx * 0.8, 102, 12, 14 - 6 * nL); ctx.fill();
     ctx.restore();
 }
 // the mouth. Besides speech/smile/laugh shapes it draws the tetanus grin: lips retracted off clenched teeth (both
@@ -535,6 +548,17 @@ function ttBeard(ctx, P, e, fx, chinY, jw) {
         smoothPath(ctx, pts, true, 0.7); ctx.fillStyle = rg(ctx, sd * 130, 40, 4, 120, [[0, tint(hc, 0.1)], [1, shade(hc, 0.4)]]); ctx.fill();
         ctx.save(); smoothPath(ctx, pts, true, 0.7); ctx.clip(); { const r = rngFrom(sd + 9); ctx.lineCap = 'round'; for (let k = 0; k < 70; k++) { const x0 = sd * (100 + r() * 54), y0 = -40 + r() * 190; ctx.strokeStyle = r() < 0.4 ? col(tint(hc, 0.3), 0.4) : col(shade(hc, 0.45), 0.4); ctx.lineWidth = 1.2 + r(); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x0 - sd * 6, y0 + 14, x0 - sd * 4, y0 + 30); ctx.stroke(); } } ctx.restore();
         { const r = rngFrom(sd + 19); ctx.fillStyle = col(shade(hc, 0.1), 0.6); for (let k = 0; k < 18; k++) { const u = k / 18, a = pts[3], b = pts[4]; const px = lerp(pts[2][0], pts[5][0], u), py = lerp(pts[2][1], pts[5][1], u) + r() * 30; ellipse(ctx, px - sd * r() * 6, py, 3, 6, sd * 0.4); ctx.fill(); } }
+        ctx.restore();
+    }
+    if (P.beard) {   // a short full beard: sideburns down the jaw to the chin, under the lower lip, with a broken edge
+        const j = clamp(e.jaw), bk = P.beard;
+        const pts = [[-150, -10], [-146, 60], [-128 * jw, 124 + 22 * j], [-92 * jw, 184 * P.chin + 50 * j], [-36, chinY + 18], [0, chinY + 22], [36, chinY + 18], [92 * jw, 184 * P.chin + 50 * j], [128 * jw, 124 + 22 * j], [146, 60], [150, -10],
+            [132, -6], [124, 50], [98, 96], [70, 130 + 30 * j], [34, 150 + 58 * j], [0, 148 + 60 * j], [-34, 150 + 58 * j], [-70, 130 + 30 * j], [-98, 96], [-124, 50], [-132, -6]].map(([x, y]) => [x + fx(Math.abs(x) > 120 ? (x * fx(1) < 0 ? -10 : 4) : 18), y]);
+        ctx.save(); ctx.globalAlpha = bk; smoothPath(ctx, pts, true, 0.6); ctx.fillStyle = rg(ctx, fx(20), 120, 10, 200, [[0, tint(hc, 0.12)], [0.7, hc], [1, shade(hc, 0.45)]]); ctx.fill();
+        ctx.save(); smoothPath(ctx, pts, true, 0.6); ctx.clip(); const r = rngFrom((P.seed || 3) + 41); ctx.lineCap = 'round';
+        for (let k = 0; k < 260; k++) { const x0 = (r() - 0.5) * 300, y0 = -10 + r() * 260, a = Math.atan2(y0 - 40, x0) * 0.3 + Math.PI / 2 * (x0 > 0 ? 0.9 : 1.1); ctx.strokeStyle = r() < 0.35 ? col(tint(hc, 0.32), 0.45) : col(shade(hc, 0.5), 0.45); ctx.lineWidth = 1.6 + r(); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x0 + Math.cos(a) * 6 + 3, y0 + Math.sin(a) * 6, x0 + Math.cos(a) * 12, y0 + Math.sin(a) * 12); ctx.stroke(); }
+        ctx.restore();
+        ctx.strokeStyle = col(hc, 0.8); ctx.lineWidth = 3; for (let k = 0; k < 60; k++) { const i = Math.floor(r() * 11), p = pts[i], q = pts[i + 1] || p, u = r(), px = lerp(p[0], q[0], u), py = lerp(p[1], q[1], u); ctx.beginPath(); ctx.moveTo(px, py - 4); ctx.lineTo(px + (r() - 0.5) * 8, py + 5 + r() * 6); ctx.stroke(); }
         ctx.restore();
     }
     if (P.moustache) {

@@ -20,11 +20,11 @@ const BD_SKIN = {
     dark:   { base: '#9a6a4a', dark: '#46281a', light: '#c89470', lip: '#7a463a', lipL: '#946054', gum: '#a06060' },
 };
 const BD_PERS = {
-    piero:  { name: 'Piero', skin: BD_SKIN.piero, hair: 'tousled', hairCol: '#2a1a12', female: false, w: 0.98, jawW: 1.04, chin: 1.08, eyeS: 1.02, noseW: 1.04, lipT: 0.9, age: 0.25, neck: 1.08, stubble: 0.9, iris: '#5a3a22', browW: 1.15, seed: 111,
+    piero:  { name: 'Piero', skin: BD_SKIN.piero, hair: 'curly', hairCol: '#1c120c', female: false, w: 1.05, jawW: 1.1, chin: 1.0, eyeS: 0.94, eyeH: 0.9, eyeTilt: -0.25, noseW: 1.18, noseLong: 0.35, lipT: 1.0, age: 0.38, neck: 1.12, beard: 0.95, moustache: 0.9, iris: '#5a3014', browW: 1.45, earS: 1.0, flour: 1, seed: 111,
               head: 'none', outfit: 'smith', colors: { tunic: true, shirt: '#b88a3a', trousers: '#5a4636', boots: '#2a1c12', belt: '#3a2416', trim: '#7a2a1e' } },
-    agnese: { name: 'Agnese', skin: BD_SKIN.agnese, hair: 'bun', hairCol: '#5a3020', female: true, w: 0.9, jawW: 0.86, chin: 1.02, eyeS: 1.1, noseW: 0.9, lipT: 1.06, age: 0.15, neck: 0.88, iris: '#6a7a48', seed: 121,
+    agnese: { name: 'Agnese', skin: BD_SKIN.agnese, hair: 'bun', hairCol: '#4a2a1a', female: true, w: 0.86, jawW: 0.84, chin: 1.08, eyeS: 1.0, eyeH: 0.92, eyeTilt: -0.35, noseW: 0.86, noseLong: 0.5, noseBump: 0.3, lipT: 1.1, age: 0.28, neck: 0.9, iris: '#6a8a6a', freckles: 0.45, seed: 121,
               head: 'veil', wimple: false, outfit: 'dress', colors: { dress: '#3e5a5e', apron: '#3e5a5e', shawl: '#6a4a3a', boots: '#1e1610' } },
-    bianca: { name: 'Bianca', skin: BD_SKIN.bianca, hair: 'braids', hairCol: '#6a3a1e', female: true, child: true, w: 0.98, jawW: 0.82, chin: 0.84, eyeS: 1.18, noseW: 0.82, lipT: 0.95, age: 0, neck: 0.78, iris: '#6a4a2a', seed: 131, freckles: 0.7,
+    bianca: { name: 'Bianca', skin: BD_SKIN.bianca, hair: 'braids', hairCol: '#2a1810', female: true, child: true, w: 1.0, jawW: 0.84, chin: 0.82, eyeS: 1.16, eyeTilt: -0.2, noseW: 0.82, lipT: 0.95, age: 0, neck: 0.78, iris: '#5a3014', seed: 131, freckles: 0.9,
               outfit: 'child', colors: { dress: '#9a3428', apron: '#ece4d4', stockings: '#5a4a44', boots: '#22160e' } },
     sailor: { name: 'the sick sailor', skin: BD_SKIN.sailorSick, hair: 'lank', hairCol: '#2a2018', grey: 0.1, female: false, w: 0.9, jawW: 1.0, chin: 1.1, eyeS: 0.86, eyeH: 0.78, eyeTilt: 0.7, lidHood: 0.55, eyeBag: 1, noseW: 0.9, noseLong: 1, noseBump: 1, noseCrook: 1, lipT: 0.62, dryLips: 1, age: 0.5, gaunt: 1, earS: 1.04, earring: 1, scar: 1, browW: 1.25, neck: 1.0, stubble: 1.1, stubblePatch: 1, iris: '#6a6a3a', seed: 141,
               head: 'none', headCol: '#6a5038', outfit: 'smith', colors: { tunic: true, shirt: '#7a6a52', trousers: '#4a3e34', boots: '#22180e' } },
