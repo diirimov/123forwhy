@@ -160,25 +160,36 @@ function bd2Waves(ctx, t, y, k = 1, seed = 1) {
 }
 shot(BAR_T(2), BAR_T(3), (ctx, lt, t, dur) => {
     const cam = { x: -30 + lt * 26, y: -40 - lt * 10, z: 1.0 + lt * 0.035, r: 0.012 * Math.sin(t * 0.9) };
-    const shipX = lerp(330, 640, easeOut(clamp(lt / dur), 1.6)), shipY = 1600, ss = 1.35;
-    // far: the town and its torches, sea, fog banks (soft)
-    soft(ctx, 'o2far', 4, c => layer(c, cam, 0.3, () => { bd2NightTown(c, t, 1180, { moonX: 260, moonY: 330, seed: 37 }); bd2NightSea(c, t, 1180, 2600, { moonX: 260 }); fogLayer(c, t, 1150, 400, 'rgb(110,120,150)', 0.35, 12, 5, 1.4); }));
-    // the cog: sail half set with the red cross, crew silhouettes on deck, the stern lantern swinging
+    // low angle from the water by the bow: the hull looms, the sail is cropped; the crew are not "standing in a row":
+    // one hangs over the rail retching, one kneels by a shrouded body, one points at the harbour, one holds the lantern
+    const shipX = lerp(420, 560, easeOut(clamp(lt / dur), 1.6)), shipY = 1640, ss = 1.12;
+    soft(ctx, 'o2far', 4, c => layer(c, cam, 0.3, () => { bd2NightTown(c, t, 1180, { moonX: 640, moonY: 520, seed: 37 }); bd2NightSea(c, t, 1180, 2600, { moonX: 640 }); fogLayer(c, t, 1150, 400, 'rgb(110,120,150)', 0.35, 12, 5, 1.4); glow(c, 640, 760, 900, '#9aa8e0', 0.55, 'screen'); fogLayer(c, t, 900, 600, 'rgb(150,160,200)', 0.3, 14, 6, 1.4); }));
     const sw = bd2Swing(t, 0.3, BAR_T(1) * 0.5, 0.4);
+    const retch = 0.5 + 0.5 * Math.sin(t * 5.2);
+    bd2Silhouette(ctx, 'o2sil', '#0a0d16', 'rgba(150,175,235,0.85)', 2.5, cx => layer(cx, cam, 0.85, () => {
+        bdCog(cx, shipX, shipY, ss, t, { sail: 0.62, dir: 1, lantern: false, cross: false, crew: (c, deck) => {
+            const P = k => Object.assign({}, bdTownsperson(300 + k, { sex: 'm', adult: true }), { medieval: true });
+            // shrouded body on the deck (aft), a kneeling man beside it
+            bd2Shroud(c, -330, deck + 2, 0.32, t);
+            ttFigure(c, -200, deck, 0.24, P(1), ttIdlePose(t, { dir: -1, turn: 0.1, seed: 1, ex: TT_EX.grief, handN: [40, 120], handF: [20, 130], over: { kneel: 1, lean: 0.25 } }), BD2_LT.lantern, t);
+            // a man pointing at the harbour (fore)
+            ttFigure(c, 240, deck, 0.24, P(2), ttIdlePose(t, { dir: 1, turn: 0.3, seed: 2, ex: TT_EX.fear, handN: [230, -150], handF: [30, 150] }), BD2_LT.lantern, t);
+            // a sick man folded over the rail (amidships)
+            ttFigure(c, 40, deck, 0.24, P(3), ttIdlePose(t, { dir: 1, turn: 0.7, seed: 3, ex: TT_EX.fear, handN: [130, 120 + 10 * retch], handF: [100, 140], over: { lean: 0.55 + 0.08 * retch, tremor: 0.6 } }), BD2_LT.lantern, t);
+        } }); }));
     layer(ctx, cam, 0.85, () => {
-        bdCog(ctx, shipX, shipY, ss, t, { sail: 0.62, dir: 1, lantern: false, crew: (c, deck) => {
-            for (const [x, k, tn] of [[-260, 0, 0.3], [-90, 1, -0.2], [170, 2, 0.4], [300, 3, -0.4]]) ttFigure(c, x, deck, 0.2, bdTownsperson(300 + k, { sex: 'm', adult: true }), ttIdlePose(t + k * 0.7, { turn: tn, seed: k, handN: k === 3 ? [60, -40] : undefined }), BD2_LT.lantern, t); } });
-        bd2HangLantern(ctx, shipX - 560 * ss, shipY - 470 * ss, 70, sw, 1.1, t, 1);
-        bd2HangLantern(ctx, shipX + 600 * ss, shipY - 330 * ss, 60, sw * 0.8, 1.0, t, 1);
+        bd2HangLantern(ctx, shipX - 420 * ss, shipY - 330 * ss, 70, sw, 1.0, t, 1);
+        bd2HangLantern(ctx, shipX + 420 * ss, shipY - 300 * ss, 60, sw * 0.8, 0.9, t, 1);
     });
-    const sL = bd2Scr(cam, 0.85, shipX - 560 * ss + Math.sin(sw) * 70, shipY - 470 * ss + 70), bL = bd2Scr(cam, 0.85, shipX + 600 * ss, shipY - 270 * ss);
+    const sL = bd2Scr(cam, 0.85, shipX - 420 * ss + Math.sin(sw) * 70, shipY - 330 * ss + 70), bL = bd2Scr(cam, 0.85, shipX + 420 * ss, shipY - 240 * ss);
     // a mist bank the ship pushes through, close to the water
     bd2Fog(ctx, t * 1.2, 1350, 500, 'rgb(120,130,160)', 0.28, 26, 9, 1.6);
     bd2Light(ctx, '#323e58', [
         { x: sL[0], y: sL[1], r: 700, c: '#ffbe78', k: 1.1 * bd2Flick(t, 2), bloom: 140 },
         { x: bL[0], y: bL[1], r: 620, c: '#ffbe78', k: 1.0 * bd2Flick(t, 8), bloom: 120 },
-        { x: 260, y: 300, r: 900, c: '#5a6a98', k: 0.5 },
+        { x: 860, y: 300, r: 900, c: '#5a6a98', k: 0.5 },
         { x: W / 2, y: 1250, r: 900, c: '#ff8a40', k: 0.25, sy: 0.4 }]);
+    { const m = bd2Scr(cam, 0.3, 640, 520); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); glow(ctx, m[0], m[1] + 500, 900, '#4a5a90', 0.3, 'screen'); ctx.restore(); }
     // waves at the lens, out of focus; a slap of spray on the kick at bar 3 beat 3
     soft(ctx, 'o2fg', 5, c => bd2Waves(c, t, 1790, 1.6, 4));
     const sp = pls(KICKS, t, 0.25); if (sp > 0.02) soft(ctx, 'o2spray', 4, c => { const r = rngFrom(Math.floor(since(KICKS, t) * 0) + 3); for (let i = 0; i < 14; i++) { c.fillStyle = `rgba(190,205,235,${0.35 * sp})`; c.beginPath(); c.arc(r() * W, 1500 + r() * 420 - (1 - sp) * 200 * r(), 6 + r() * 18, 0, TAU); c.fill(); } });

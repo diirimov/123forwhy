@@ -151,3 +151,30 @@ function bd2NightTown(ctx, t, hz, o = {}) {
 function bd2NightSea(ctx, t, y0, y1, o = {}) {
     bdSea(ctx, t, y0, y1, { c0: o.c0 || '#121a2a', c1: o.c1 || '#03060c', hl: '#8a9ac8', streakX: o.moonX ?? 820, foam: '120,140,180' });
 }
+// ---------------------------------------------------------------- mountain ranges (silhouettes + atmospheric perspective)
+// A fractal ridge filled with a vertical gradient (top tone -> base tone), a thin warm rim along the crest where the
+// light grazes it, and optional soft snow caps hugging the highest crests. Cached as a sprite per seed/colours.
+function bd2Range(ctx, x0, y, w, amp, seed, o = {}) {
+    const key = 'bd2rng2' + seed + (o.top || '') + (o.base || '') + w + amp + (o.snow || '');
+    const spr = ttTex(key, Math.ceil(w), Math.ceil(amp * 1.3), (c, cw, ch) => {
+        const N = 260, pts = [];
+        for (let i = 0; i <= N; i++) { const u = i / N; let hgt = 0, a = 1, f = 1.6; for (let k = 0; k < 7; k++) { const v = noise1(u * f * 3 + seed * 3.1, seed + k); hgt += a * (k < 2 ? v : Math.abs(v) * 1.2 - 0.4); a *= 0.5; f *= 2.05; } pts.push([u * cw, ch - amp * (0.5 + 0.42 * hgt)]); }
+        const path = () => { c.beginPath(); c.moveTo(0, ch); pts.forEach(p => c.lineTo(p[0], p[1])); c.lineTo(cw, ch); c.closePath(); };
+        path(); c.fillStyle = lg(c, 0, ch - amp, 0, ch, [[0, o.top || '#8a7890'], [1, o.base || '#3a3048']]); c.fill();
+        c.save(); path(); c.clip();
+        if (o.snow) { const minY = Math.min(...pts.map(p => p[1])), sl = minY + amp * (o.snowLine ?? 0.18);
+            c.beginPath(); c.moveTo(0, -5); pts.forEach(p => c.lineTo(p[0], p[1])); for (let i = N; i >= 0; i--) { const p = pts[i]; c.lineTo(p[0], Math.min(sl + 14 * noise1(i * 0.7, seed + 9), p[1] + amp * 0.12 * (0.6 + 0.4 * noise1(i * 0.31, seed)))); } c.closePath();
+            c.fillStyle = lg(c, 0, minY, 0, sl + 30, [[0, o.snow], [1, col(o.snow, 0.35)]]); c.fill(); }
+        c.restore();
+        if (o.rim) { c.strokeStyle = o.rim; c.lineWidth = 2.5; c.beginPath(); pts.forEach((p, i) => { if (i && pts[i][1] < pts[i - 1][1] + 1) { c.moveTo(pts[i - 1][0], pts[i - 1][1] + 1); c.lineTo(p[0], p[1] + 1); } }); c.stroke(); }
+    });
+    ctx.drawImage(spr, x0, y - spr.height);
+}
+
+// silhouette helper: draw fn into a pooled layer, then flatten it to one colour (source-in) with a warm rim offset
+function bd2Silhouette(ctx, key, c0, rim, rimDx, fn) {
+    const L = pooled(key, W, H), lx = L.getContext('2d'); lx.clearRect(0, 0, W, H); lx.setTransform(ctx.getTransform()); fn(lx); lx.setTransform(1, 0, 0, 1, 0, 0);
+    const R = pooled(key + 'r', W, H), rx = R.getContext('2d'); rx.clearRect(0, 0, W, H); rx.drawImage(L, 0, 0); rx.globalCompositeOperation = 'source-in'; rx.fillStyle = rim; rx.fillRect(0, 0, W, H); rx.globalCompositeOperation = 'source-over';
+    lx.globalCompositeOperation = 'source-in'; lx.fillStyle = c0; lx.fillRect(0, 0, W, H); lx.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(R, rimDx, -1.5); ctx.drawImage(L, 0, 0); ctx.restore();
+}

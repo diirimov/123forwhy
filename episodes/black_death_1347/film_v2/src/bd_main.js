@@ -72,7 +72,7 @@ function bdCaptions() {
     const R = '#ff5a46';
     cap(0.10, 1.48, ['In 1347,'], ['1347,']);
     cap(1.62, 3.72, ['a ship brought', 'death to Europe.'], ['ship', 'death'], { hlCol: R });
-    cap(5.55, 9.80, ['Years earlier, the plague was', 'spreading through Central Asia.'], ['Central', 'Asia.']);
+    cap(7.35, 10.55, ['Years earlier, the plague was', 'spreading through Central Asia.'], ['Central', 'Asia.']);
     cap(10.95, 14.10, ['Infected fleas helped', 'spread the disease.'], ['fleas'], { hlCol: R });
     cap(16.25, 19.75, ['The killer was a bacterium', 'called Yersinia pestis.'], ['Yersinia', 'pestis.'], { hlCol: R });
     cap(22.00, 25.90, ['Fever, chills and severe pain', 'appeared suddenly.'], ['Fever,', 'chills', 'pain'], { hlCol: R });
