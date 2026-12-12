@@ -8,7 +8,7 @@ Status: **V3 final rendered, waiting for the user's review.** V1 (`film/`) and V
 
 | File | Spec |
 |---|---|
-| `THE_BLACK_DEATH_V3_FINAL_1080P60.mp4` | @@SPEC@@ |
+| `THE_BLACK_DEATH_V3_FINAL_1080P60.mp4` | 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, **5400 frames, 90.000 s, 83.4 MB**; −12.9 LUFS, true peak −1.3 dBFS, LRA 1.5 LU; blackdetect clean |
 | `film_v3/qc/ENCODED_CONTACT_SHEET_V3.jpg` | frames taken from the encoded MP4 |
 
 **What changed (by timecode):**
