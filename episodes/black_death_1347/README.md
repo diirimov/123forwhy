@@ -3,6 +3,30 @@
 Status: **final film rendered, waiting for the user's review** (2026-12-12). The soundtrack (V3, concept B "Dark
 Folk Dance") was approved and is locked. V1 (`music/`), V2 (`music_v2/`) and the V3 previews are kept untouched.
 
+## V3 — high-end polish pass (2026-12-12) · `film_v3/`
+Status: **V3 final rendered, waiting for the user's review.** V1 (`film/`) and V2 (`film_v2/`, `THE_BLACK_DEATH_V2_FINAL_1080P60.mp4`) are kept untouched as backups. Soundtrack, narration, voice level, story, style, sailor and the baker family are unchanged; the audio is the V2 film mix (`film_v2/FILM_MIX_V2.wav`) as is.
+
+| File | Spec |
+|---|---|
+| `THE_BLACK_DEATH_V3_FINAL_1080P60.mp4` | @@SPEC@@ |
+| `film_v3/qc/ENCODED_CONTACT_SHEET_V3.jpg` | frames taken from the encoded MP4 |
+
+**What changed (by timecode):**
+- **Rig:** a new arm (`b1Arm2`: one continuous sleeve, a soft minimum elbow bend, wrist flex, contact shadow); a face life layer (individual blinks, saccades, brows, breathing); `kneelBoth`.
+- **0–4 s:** the sailor startles, lurches, puts his hand to his neck, mouth and chest; sweat drops; the crewmate recoils.
+- **7–18 s:** pacing camel gait with planted drovers, lead ropes, a near camel head passing the lens; the merchant sets a pebble on the gravestone; rats in sequence on the rope and sacks; the push into the flea flows into the micro scene (iris reveal).
+- **18–29 s:** the dough moment (glances, Bianca blows flour, Piero boops her nose); the grip fails, knees give, the basket falls on the kick, loaves bounce and roll; Agnese runs and catches him.
+- **29–36 s:** Agnese reads his face; in the 33–35 s stop a close-up of her trembling hands on his, tears; Bianca in the doorway.
+- **38–41 s:** the rectangle bug is gone: the darkening follows each finger's silhouette; a linen bandage wraps in curved turns with overlap.
+- **42–47 s:** coughing fits through shoulders, torso and head; bystanders react differently and late.
+- **47–54 s:** the physician examines, hesitates, lowers his gaze and slowly shakes his head; Agnese understands; Bianca asleep against the bed.
+- **54–64 s:** seven different monks (ages, heights, hoods, walks, candles with smoke); Bianca lowers the plaited loaf, hesitates, lets go, lip trembling, her mother's hand on her shoulder; she reaches after the cart.
+- **64–70 s:** a shutter banging on the kicks, an awning, a blowing sheet, abandoned belongings, dust devils.
+- **70–75 s:** groups of the crowd vanish on the beats (a third by beat 4, half by beat 7) under an engraved "1/3 – 1/2" plate; the map gets non-overlapping labels and a sliding year plate with five ticks.
+- **75–82 s:** a 30-day time-lapse on the beats (day 1 dawn, day 10 noon with raking rigging shadows, day 20 sunset, day 29 by lantern, the strike = day 30): the marks fill the rail, his stubble grows, "30 DAYS — the trentino".
+- **82–87 s:** connected arms (gloved hand on the focus knob); a distinct doctor (older, grey, white coat, stethoscope) and patient (the young curly-haired father in a gown); the box passes hand to hand.
+- **87–90 s:** the lantern swings and goes out on 87.761 (no flash); the harbour stays moonlit with fog and water, a glow wakes in the hatch, the camera drifts in; only a 0.4 s dip into frame 0. The last caption clears at 88.45 s.
+
 ## V2 — cinematic rework (2026-12-12) · `film_v2/`
 Status: **V2 final rendered, waiting for the user's review.** V1 (`film/`, `THE_BLACK_DEATH_FINAL_1080P60.mp4`) is kept untouched as the backup.
 
