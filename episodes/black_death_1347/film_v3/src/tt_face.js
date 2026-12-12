@@ -76,6 +76,15 @@ function ttStubble() {
 function ttJit(t, k, seed = 1) { if (k <= 0) return { x: 0, y: 0, r: 0 }; return { x: k * (Math.sin(t * 53 + seed) * 1.6 + Math.sin(t * 79 + seed * 2) * 1.1), y: k * (Math.sin(t * 61 + seed * 3) * 1.3 + Math.sin(t * 97 + seed) * 0.8), r: k * 0.006 * Math.sin(t * 47 + seed * 5) }; }
 function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     const e = Object.assign({}, TT_EX0, ex);
+    // V3 "life" layer: every face blinks on its own rhythm, makes small saccades, breathes and moves its brows a little,
+    // unless the shot sets those channels itself (ex.blink given) or asks for stillness (o.still / ex.still).
+    if (!o.still && !e.still) { const sd = ((P.seed || 1) * 7.31 + (P.name ? P.name.length * 3.7 : 0)) % 97 + 1;
+        if (!ex || ex.blink === undefined) { const rate = 2.7 + (sd % 9) * 0.22, ph = (t + hash(sd) * rate) % rate, bl = ph < 0.14 ? Math.sin(ph / 0.14 * Math.PI) : 0, dbl = (hash(Math.floor((t + hash(sd) * rate) / rate) + sd) < 0.18 && ph > 0.2 && ph < 0.34) ? Math.sin((ph - 0.2) / 0.14 * Math.PI) : 0; e.blink = Math.max(bl, dbl); }
+        const per = 0.6 + (sd % 5) * 0.17, q = Math.floor((t + hash(sd + 2) * per) / per), sw = clamp(((t + hash(sd + 2) * per) % per) / 0.05);
+        const jx = (hash(q * 13.1 + sd) - 0.5) * 0.11, jy = (hash(q * 7.7 + sd + 3) - 0.5) * 0.07, px = (hash((q - 1) * 13.1 + sd) - 0.5) * 0.11, py = (hash((q - 1) * 7.7 + sd + 3) - 0.5) * 0.07;
+        e.lookX += lerp(px, jx, sw); e.lookY += lerp(py, jy, sw);
+        e.browIn += 0.05 * fbm(t * 0.5, sd); e.browUp += 0.04 * fbm(t * 0.4, sd + 5);
+        e.breath += 0.12 * Math.sin(TAU * t / (3.0 + (sd % 4) * 0.35) + sd); }
     const S = ttSkinMod(P.skin, e), PP = S === P.skin ? P : Object.assign({}, P, { skin: S });
     const yaw = clamp(e.yaw, -0.5, 0.5), lx = Lt.x ?? 0.5;
     const ag = P.age || 0, sag = clamp((ag - 0.35) / 0.65);

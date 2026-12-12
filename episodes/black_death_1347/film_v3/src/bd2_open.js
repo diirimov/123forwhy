@@ -16,6 +16,8 @@
 const SAILOR = BD_PERS.sailor;
 const BEATS2 = (BM.beats || []).map(b => b.t ?? b);
 // ---------------------------------------------------------------- O1 · ECU -> reveal (0 – 3.582)
+function SAILOR_ST(t) { const d = t - 0.1; return d < 0 ? 0 : (1 - Math.exp(-d / 0.045)) * Math.exp(-d / 0.55); }
+function SAILOR_LURCH(t) { const d = t - 0.62; return d < 0 ? 0 : Math.sin(clamp(d / 0.9) * Math.PI) * Math.exp(-d / 1.2); }
 function sailorEx(t) {
     // fear + fever. Breath: shallow and quick (about 2.2 per second), the mouth parted; the eyes dart on the beats
     // of bar 1 and then lift to the light; one heavy blink; a shiver runs through on the hook's held note.
@@ -35,6 +37,17 @@ function sailorEx(t) {
     ex.browAsym = 0.45 - 0.3 * ck; ex.asym = 0.35 + 0.2 * ck;   // one lid heavier, one brow higher, the mouth pulled lower on one side
     ex.spasm = 0.06 + 0.25 * smooth(span(t, 0.9, 1.3)) * (1 - smooth(span(t, 1.6, 1.9))) + 0.3 * ck;
     ex.pitch = 0.25 * ck - 0.04; ex.roll = 0.04 * Math.sin(t * 1.1) + 0.05 * ck; ex.yaw = -0.12 + 0.05 * Math.sin(t * 0.8) - 0.1 * ck;
+    // V3: the startle in the first half second - a sharp gasp (0.10 s), the eyes snap wide and dart, the brows shoot up,
+    // then the face locks in tension: lips pressed and trembling, a swallow, the lurch of the loss of balance at 0.6 s
+    const st = SAILOR_ST(t);
+    ex.wide = clamp(ex.wide + 0.75 * st); ex.browUp = clamp(ex.browUp + 0.45 * st); ex.browIn = clamp(ex.browIn + 0.2 * st);
+    ex.jaw = clamp(ex.jaw + 0.35 * st * (t < 0.35 ? 1 : 0.3)); ex.breath += 0.8 * st; ex.shoulders += 0.45 * st; ex.flare += 0.6 * st;
+    ex.openL = clamp(ex.openL + 0.3 * st); ex.openR = clamp(ex.openR + 0.2 * st);
+    if (t < 0.12) { ex.lookX = -0.05; ex.lookY = 0.0; } else if (t < 0.448) { ex.lookX = 0.55; ex.lookY = 0.12; }   // the dart toward the crewmate
+    const tens = smooth(span(t, 0.35, 0.6)) * (1 - smooth(span(t, 1.9, 2.1)));
+    ex.press = clamp(ex.press + 0.35 * tens); ex.lip = (ex.lip || 0) + 0.25 * tens; ex.jaw = clamp(ex.jaw - 0.08 * tens + 0.025 * Math.sin(t * 41) * (0.4 + tens));
+    ex.asym = clamp(ex.asym + 0.15 * tens + 0.05 * Math.sin(t * 29));
+    ex.roll += 0.09 * SAILOR_LURCH(t); ex.yaw += 0.08 * st;
     return ex;
 }
 shot(0, BAR_T(2), (ctx, lt, t) => {
@@ -61,8 +74,8 @@ shot(0, BAR_T(2), (ctx, lt, t) => {
         const P = bdTownsperson(2101, { sex: 'm', adult: true }), haul = pls(KICKS, t, 0.22);
         const pose = ttIdlePose(t, { dir: -1, turn: lerp(0.15, -0.35, recoil), seed: 4, ex: ttMix(TT_EX.work || {}, TT_EX.fear || {}, recoil),
             handN: [lerp(170, 60, recoil), lerp(20 + 30 * haul, -140, recoil)], handF: [lerp(140, 40, recoil), lerp(60 + 30 * haul, 120, recoil)],
-            over: { lean: lerp(0.08 + 0.05 * haul, -0.14, recoil) } });
-         ttFigure(c, 790 + 50 * recoil, 1700, 0.86, P, pose, Lt, t);
+            over: { lean: lerp(0.08 + 0.05 * haul, -0.24, recoil) } });
+         ttFigure(c, 790 + 110 * recoil, 1700 - 10 * recoil, 0.86, P, pose, Lt, t);
         bd2Shroud(c, 560, 1880, 1.0, t); bdRat(c, 1010 - 500 * smooth(span(t, 2.6, 3.5)), 1086, 0.5, t, { dir: -1, seed: 3 });
     }));
     // light pass 1 (the environment): night ambient, the lantern pool, the town glow, a cool moon fill
@@ -76,16 +89,28 @@ shot(0, BAR_T(2), (ctx, lt, t) => {
     // the sailor: bust against the mast; his near hand comes up to his mouth on the cough
     layer(ctx, cam, 1, () => {
         const ex = sailorEx(t), sh = ttJit(t, 0.12 + 0.3 * smooth(span(t, 0.9, 1.3)) * (1 - smooth(span(t, 1.6, 1.9))), 9);
-        const bx = fx + sh.x * 0.6, by = fy + sh.y * 0.6 + 4 * Math.sin(TAU * 2.2 * t); bd2SailorBust(ctx, bx, by, 0.95, Object.assign({}, TT_EX0, ex), Lt, t); ttFace(ctx, bx, by, 0.95, SAILOR, ex, Lt, t, { bust: false });
+        const lur = SAILOR_LURCH(t), st = SAILOR_ST(t), bx = fx + sh.x * 0.6 + 34 * lur - 10 * st, by = fy + sh.y * 0.6 + 4 * Math.sin(TAU * 2.2 * t) - 22 * st + 14 * lur; bd2SailorBust(ctx, bx, by, 0.95, Object.assign({}, TT_EX0, ex), Lt, t); ttFace(ctx, bx, by, 0.95, SAILOR, ex, Lt, t, { bust: false });
         // the hand: rests on his chest, rises to cover the cough (fingers together, the back of the hand to us)
         // the hand: a small anticipation dip, an ease-out rise that slightly overshoots, then it rides the coughs
         // (each cough jolts the fist toward the mouth) and finally sinks to clutch the shirt over the chest
-        const rise = clamp((t - 1.98) / 0.34), h = rise <= 0 ? 0 : (rise < 1 ? 1 - Math.pow(1 - rise, 3) * (1 + 1.6 * rise) : 1);
-        const dip = 0.04 * Math.sin(clamp((t - 1.9) / 0.12) * Math.PI);
+        // V3 hand: at 0.25 s it flies up to the side of his neck (the swelling) with urgency - anticipation dip, fast
+        // ease-out with overshoot - and clutches it, trembling; on 1.98 it leaves the neck for the mouth and rides the
+        // two coughs; then it sinks to clutch the shirt over the chest.
+        const up1 = clamp((t - 0.25) / 0.3), a1 = up1 <= 0 ? 0 : (up1 < 1 ? 1 - Math.pow(1 - up1, 3) * (1 + 1.4 * up1) : 1);
+        const toM = clamp((t - 1.98) / 0.3), a2 = toM <= 0 ? 0 : (toM < 1 ? 1 - Math.pow(1 - toM, 3) * (1 + 1.2 * toM) : 1);
         const jolt = (t >= 2.239 ? Math.exp(-(t - 2.239) / 0.12) * Math.sin(clamp((t - 2.239) / 0.24) * Math.PI) : 0) + 0.8 * (t >= 2.687 ? Math.exp(-(t - 2.687) / 0.12) * Math.sin(clamp((t - 2.687) / 0.24) * Math.PI) : 0);
-        const dn = smooth(span(t, 2.95, 3.45)), hh = clamp(h - dip);
-        if (hh > 0.01) { const hx = lerp(lerp(fx + 300, fx + 95, hh) - 10 * jolt, fx + 160, dn), hy = lerp(lerp(fy + 800, fy + 205, hh) - 14 * jolt, fy + 440, dn) + 6 * Math.sin(TAU * 2.2 * t) * dn;
-            armHand(ctx, hx, hy, 1.15, lerp(lerp(0.5, -0.6, hh) - 0.08 * jolt, 0.2, dn), 1, SAILOR.skin, Lt, { curl: lerp(lerp(0.5, 0.95, hh), 0.85, dn), spread: 0.0, armLen: 330 }, '#3e3226', null); }
+        const dn = smooth(span(t, 2.95, 3.45)), trem = (1 - a2) * a1 * 5;
+        const neck = [bx + 150, by + 205], mouth = [bx + 95, by + 205], chest = [bx + 160, by + 440], rest = [bx + 300, by + 820];
+        let hx = lerp(rest[0], neck[0], a1), hy = lerp(rest[1], neck[1], a1); hx = lerp(hx, mouth[0], a2) - 10 * jolt + trem * Math.sin(t * 47); hy = lerp(hy, mouth[1], a2) - 14 * jolt + trem * Math.cos(t * 53);
+        hx = lerp(hx, chest[0], dn); hy = lerp(hy, chest[1], dn) + 6 * Math.sin(TAU * 2.2 * t) * dn;
+        const rot = lerp(lerp(lerp(0.5, -0.35, a1), -0.6, a2) - 0.08 * jolt, 0.2, dn), cu = lerp(lerp(lerp(0.4, 0.75, a1), 0.95, a2), 0.85, dn);
+        if (a1 > 0.01 || dn > 0) armHand(ctx, hx, hy, 1.15, rot, 1, SAILOR.skin, Lt, { curl: cu, spread: 0.0, armLen: 330 }, '#3e3226', null);
+        // sweat: beads that gather at the temple and the brow and run down the cheek, each leaving a wet trail
+        for (const [x0, y0, t0, dur, sd] of [[95, -150, 0.05, 1.5, 1], [-120, -110, 0.55, 1.7, 2], [60, -60, 1.15, 1.4, 3], [-60, -170, 1.6, 1.8, 4]]) {
+            const q = clamp((t - t0) / dur); if (q <= 0 || q >= 1) continue; const e2 = q * q * (1.2 - 0.2 * q), dx = Math.sin(q * 3 + sd) * 8, yy = y0 + e2 * 300, xx = x0 + dx + (x0 > 0 ? 10 : -10) * q;
+            const X = bx + xx * 0.95, Y = by + yy * 0.95, Yt = by + y0 * 0.95;
+            ctx.save(); ctx.strokeStyle = 'rgba(255,236,210,0.22)'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(bx + x0 * 0.95, Yt); ctx.quadraticCurveTo(lerp(bx + x0 * 0.95, X, 0.5) + 4, lerp(Yt, Y, 0.5), X, Y - 6); ctx.stroke();
+            ctx.fillStyle = 'rgba(255,240,220,0.75)'; ellipse(ctx, X, Y, 5, 7.5); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.95)'; ellipse(ctx, X - 1.6, Y - 2.6, 1.6, 2.2); ctx.fill(); ctx.restore(); }
         // fever sheen on the brow, caught by the lantern
         ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, fx + 70 * Lt.x, fy - 150, 4, 120, [[0, 'rgba(255,220,180,0.20)'], [1, 'rgba(255,220,180,0)']]); ctx.fillRect(fx - 200, fy - 300, 400, 300); ctx.restore();
     });
