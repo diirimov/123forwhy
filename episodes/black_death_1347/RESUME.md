@@ -51,4 +51,4 @@ bash tools/render_segments.sh film.html 5400 /tmp/render 12            # 90 s x 
   `film_v2/src/bd2_b1.js` (bars 6-16), `bd2_b2.js` (16-30), `bd2_b3.js` (30-42), `bd2_b4.js` (42-50), each loaded in
   film.html before bd2_final.js and setting BD2_COVER. Then full render (5400 frames) -> THE_BLACK_DEATH_V2_FINAL_1080P60.mp4.
 - [x] batch 1 (C1 Caffa, C2 hold, M1 flea, M2 bacteria, F1 bakery, F2 doorway, F3 market A, F4 tremble, F5 fever, F6 fall)
-- [ ] batch 2  - [ ] batch 3  - [ ] batch 4  - [ ] full render + QC + delivery
+- [x] batch 2  - [x] batch 3  - [ ] batch 4  - [ ] full render + QC + delivery

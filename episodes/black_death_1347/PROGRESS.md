@@ -46,3 +46,4 @@ V1 final delivered. V2: nothing rendered yet.
 - 2026-12-12 V2 batch 1 shots (bars 6-16) written and reviewed on stills.
 
 - V2 batch 2 (bars 16-30, bd2_b2.js): sickroom, lymph, bloodstream, hand, fingertips, lungs, night lane cough, shutters, physician, apothecary, verdict, vigil -> freeze 53.284. Reviewed with stills.
+- V2 batch 3 (bars 30-42, bd2_b3.js): belfry, procession, church, shroud, the loaf on the shroud, the cart goes, market after, cemetery, rooftops, a third/half, map -> freeze 74.776. Reviewed with stills.
