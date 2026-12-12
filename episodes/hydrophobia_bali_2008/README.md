@@ -14,7 +14,7 @@ version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 | `film_v3/` | V3 source: a copy of `film/` plus `src/hp3_fix.js` (sleeved hands, ward beds and lying patients, praying hands), `src/hp3_sets.js` (frangipani, shrine, umbrellas lifted from V2); edited shots in `hp_shots_a/c/d.js` |
 | `HYDROPHOBIA_V4_FINAL_1080P60.mp4` | V4 (polish of V3): 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 72.5 MB; −14.0 LUFS, peak −1.1 dBFS after AAC; blackdetect clean; same FILM_MIX as V1 and V3 |
 | `film_v4/` | V4 source: a copy of `film_v3/` plus `src/hp4_polish.js`; edits in `hp_people.js`, `hp_sets.js`, `hp_world.js`, `hp_shots_a–d.js`, `hp_main.js` |
-| `HYDROPHOBIA_V5_FINAL_1080P60.mp4` | V5 (V4 + phone-review fixes): SPECS_V5 |
+| `HYDROPHOBIA_V5_FINAL_1080P60.mp4` | V5 (V4 + phone-review fixes): 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz, 3704 frames, 61.739 s, 73.0 MB; −14.0 LUFS, peak −1.1 dBFS after AAC; blackdetect clean; same FILM_MIX |
 | `film_v5/` | V5 source: `film_v4/` plus `src/hp5_fix.js` |
 | `film/` | V1 source: `film.html`, `src/hp_*.js` (water, world, people, dog, sets, shots A–D, main), `tools/hp_make_beatmap.py`, narration in `assets/narration/` |
 
