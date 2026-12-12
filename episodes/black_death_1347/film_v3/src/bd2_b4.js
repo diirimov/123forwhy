@@ -76,34 +76,81 @@ shot(BAR_T(43), BAR_T(44), (ctx, lt, t, dur) => {
 }, { post: { grade: 'rgba(140,90,40,0.12)', vig: 1.05 }, name: 'R2 the health officer stops the ship' });
 
 // ---------------------------------------------------------------- R3 · THIRTY DAYS (78.806 - 80.597)
-// At anchor by the island, sunset. Close on the ship's rail: 25 marks already cut in fives; the sailor's knife adds
-// one on each beat and strikes the sixth group through on the last 8th: "30 DAYS" (Ragusa's trentino, 1377).
+// V3: a TIME-LAPSE on the beats. At anchor off the island, the sailor leans over the rail and cuts one mark a day into
+// it with his knife. Each beat jumps the clock: day 1 at dawn, day 10 at noon (hard shadows of the rigging), day 20 at
+// sunset, day 29 at night by his lantern; his stubble grows, he moves along the rail as the marks fill it. On the last
+// 8th he strikes the sixth group through - day 30 - and the morning light comes up: "30 DAYS" (Ragusa's trentino, 1377).
+const B4_LOOK = [
+    { day: 1,  kind: 'dawn',  sun: [150, 830], key: '#ffd0a8', amb: '#5a5870', k: 0.85, sea: ['#8a8aa8', '#1a2a40', '#ffd8b0'], ex: 'hope' },
+    { day: 10, kind: 'day',   sun: [620, 170], key: '#fff4e4', amb: '#7a7880', k: 1.0,  sea: ['#6a90b0', '#1a3048', '#ffffff'], ex: 'grave' },
+    { day: 20, kind: 'gold',  sun: [900, 800], key: '#ffbe88', amb: '#6a5060', k: 0.95, sea: ['#a87a7a', '#2a2440', '#ffd0a0'], ex: 'tired' },
+    { day: 29, kind: 'night', sun: [860, 260], key: '#8a9ae0', amb: '#262c44', k: 0.45, sea: ['#2a3450', '#060a18', '#a9bcff'], ex: 'tired' },
+    { day: 30, kind: 'dawn',  sun: [150, 830], key: '#ffe0b0', amb: '#5a5870', k: 0.95, sea: ['#8a8aa8', '#1a2a40', '#ffd8b0'], ex: 'relief' }];
+const B4_MARK = d => { const i = d - 1, g = Math.floor(i / 5), k = i % 5, gx = 70 + g * 160; return { g, k, gx, x: k < 4 ? gx + k * 28 : gx + 42 }; };
 shot(BAR_T(44), BAR_T(45), (ctx, lt, t, dur) => {
-    const u = lt / dur, t0 = BAR_T(44), b = BM.beat;
-    const cam = { x: 0, y: 0, z: 1.03 + 0.04 * u, r: 0 };
-    soft(ctx, 'b4r3bg', 3.2, c => layer(c, cam, 0.3, () => { bdSky(c, t, { kind: 'gold', sun: [700, 760], y1: 880, cy0: 80, cy1: 600, cloudA: 0.4, cloud: '#ffc8a0', seed: 18 }); bdSea(c, t, 860, 2400, { streakX: 700, c0: '#a87a7a', c1: '#2a2440', hl: '#ffd0a0', foam: '230,220,230' });
-        c.fillStyle = '#4a4050'; c.beginPath(); c.moveTo(-200, 870); c.quadraticCurveTo(200, 700, 480, 860); c.closePath(); c.fill(); for (const [x, s] of [[620, 0.35], [880, 0.45], [300, 0.3]]) bdCog(c, x, 880, s, t, { sail: 0, dir: x > 500 ? -1 : 1 }); }));
-    // the sailor (behind the rail), looking toward the city
-    layer(ctx, cam, 0.95, () => { const P = Object.assign({}, bdTownsperson(1611, { sex: 'm', adult: true }), { stubble: 0.8 }), e = ttMix(TT_EX.hope, TT_EX.grave, 0.5); e.yaw = -0.45; e.lookX = -0.6; e.lookY = -0.05; e.blink = blinkAt(t, 61);
-        ttFace(ctx, 820, 560, 0.5, P, e, Object.assign({}, BD2_LT.dawn, { x: -0.3 }), t); });
-    const cuts = [0, 1, 2, 3].map(k => t0 + k * b + 0.03), strikeT = t0 + 3.5 * b, nNew = cuts.filter(c => t >= c).length, strike = t >= strikeT;
+    const t0 = BAR_T(44), b = BM.beat, strikeT = t0 + 3.5 * b;
+    const ph = t >= strikeT ? 4 : Math.min(3, Math.floor((t - t0) / b)), L = B4_LOOK[ph], tp = t - (ph === 4 ? strikeT : t0 + ph * b), day = L.day;
+    const cam = { x: 0, y: 0, z: 1.03 + 0.015 * ph + 0.01 * tp, r: 0 };
+    // the sky and the sea beyond the ship
+    soft(ctx, 'b4r3bg', 3.0, c => layer(c, cam, 0.3, () => { bdSky(c, t, { kind: L.kind, sun: L.sun, y1: 900, cy0: 80, cy1: 560, cloudA: 0.35, cloud: L.kind === 'night' ? '#3a4466' : L.kind === 'day' ? '#ffffff' : '#ffc8a0', seed: 18 });
+        bdSea(c, t, 880, 2400, { streakX: L.sun[0], c0: L.sea[0], c1: L.sea[1], hl: L.sea[2], foam: '230,220,230' });
+        c.fillStyle = L.kind === 'night' ? '#121628' : '#4a4050'; c.beginPath(); c.moveTo(-200, 890); c.quadraticCurveTo(200, 730, 480, 880); c.closePath(); c.fill();   // the quarantine island
+        for (const [x, s] of [[640, 0.33], [1000, 0.42]]) bdCog(c, x, 900, s, t, { sail: 0, dir: x > 500 ? -1 : 1 }); }));
+    // where he stands: a little to the right of the mark he cuts today
+    const M = B4_MARK(day), q = ph === 4 ? clamp(tp / 0.1) : clamp((tp - 0.05) / 0.16), sx = clamp(M.x + 170, 220, 900), RAIL = 960;
+    const lean = Math.sin(Math.PI * clamp((tp - 0.02) / 0.28)) * 1, dropHead = [0, 6, 14, 26, 0][ph];
+    // the sailor (inside the ship, leaning over the rail toward us)
+    const P = Object.assign({}, bdTownsperson(1611, { sex: 'm', adult: true }), { stubble: lerp(0.15, 1.15, (day - 1) / 29), eyeBag: ph === 3 ? 0.8 : 0.3 * ph / 3 });
+    const e = ph === 4 ? ttMix(TT_EX.hope, TT_EX.laugh, 0.35 * smooth(clamp((tp - 0.08) / 0.2))) : L.ex === 'hope' ? ttMix(TT_EX.hope, TT_EX.grave, 0.3) : L.ex === 'grave' ? ttMix(TT_EX.grave, TT_EX.work, 0.4) : ttMix(TT_EX.grave, { lidDrop: 0.45, browIn: 0.3, mouthDown: 0.3 }, 0.7);
+    e.yaw = -0.18; e.pitch = ph === 4 ? -0.05 : 0.16 + 0.04 * lean; e.lookX = ph === 4 ? -0.55 * smooth(clamp((tp - 0.05) / 0.2)) : -0.15; e.lookY = ph === 4 ? -0.1 : 0.6; e.blink = blinkAt(t, 61);
+    const Lt = Object.assign({}, BD2_LT.dawn, { x: (L.sun[0] - 540) / 540 * 0.8, rimK: ph === 3 ? 0.5 : 1 });
+    const fx = sx, fy = 700 + dropHead + 10 * lean;
     layer(ctx, cam, 1, () => {
-        // the rail
-        ctx.fillStyle = '#5a3e24'; ctx.fillRect(-200, 880, W + 400, 220); ttFillTile(ctx, bd2WoodTile('#6a4a2c', 4), -200, 880, W + 400, 220, 0.9);
-        ctx.fillStyle = 'rgba(255,210,150,0.35)'; ctx.fillRect(-200, 880, W + 400, 10); ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(-200, 1090, W + 400, 30); ctx.fillStyle = '#2a1a0e'; ctx.fillRect(-200, 1120, W + 400, 800);
-        const mark = (x, y0, y1, tc) => { const q = clamp((t - tc) / 0.08); if (q <= 0) return; const ye = lerp(y0, y1, q); ctx.strokeStyle = '#1e1008'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x + (y1 - y0) * 0.05 * q, ye); ctx.stroke(); ctx.strokeStyle = 'rgba(240,200,140,0.6)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x + 4, y0); ctx.lineTo(x + 4 + (y1 - y0) * 0.05 * q, ye); ctx.stroke(); };
-        for (let g = 0; g < 6; g++) { const gx = 60 + g * 165; for (let k = 0; k < 4; k++) { const idx = g * 5 + k, tc = idx < 25 ? -1 : cuts[k]; if (g < 5 || k < nNew) mark(gx + k * 26, 930, 1050, g < 5 ? -1 : tc); }
-            if (g < 5) mark(gx - 14, 1030, 950, -1); }
-        if (strike) { const q = clamp((t - strikeT) / 0.08); ctx.save(); ctx.strokeStyle = '#1e1008'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(60 + 5 * 165 - 14, 1030); ctx.lineTo(lerp(60 + 5 * 165 - 14, 60 + 5 * 165 + 94, q), lerp(1030, 950, q)); ctx.stroke(); ctx.restore(); }
-        // the hand with the knife: travels to the next mark, scratches down on the beat
-        const nxt = strike ? 4 : Math.min(3, nNew), tc = strike ? strikeT : cuts[Math.min(3, nNew)] ?? strikeT, ph = clamp((t - (tc - 0.2)) / 0.28);
-        const kx = 60 + 5 * 165 + (strike ? 40 : nxt * 26) + 30, ky = lerp(900, 1050, ph < 0.7 ? 0 : (ph - 0.7) / 0.3);
-        ctx.save(); ctx.translate(kx - 10, ky - 10); ctx.rotate(0.35); ctx.fillStyle = lg(ctx, -6, 0, 6, 0, [[0, '#8a9098'], [0.5, '#e8ecf0'], [1, '#6a7078']]); ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(0, 90); ctx.lineTo(6, 0); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#3a2414'; ctx.fillRect(-9, -80, 18, 80); ctx.restore();
-        armHand(ctx, kx + 10, ky - 70, 0.9, -0.5, 1, TT_SKIN.smith || BD_SKIN.piero, BD2_LT.dawn, { curl: 0.85, spread: 0, armLen: 700 }, '#5a4a3a', '#4a3a2c');
+        ttFace(ctx, fx, fy, 0.56, P, e, Lt, t);
+        // the rail cap and its outer face (the marks), then the hull below it down to the water
+        ctx.fillStyle = '#5a3e24'; ctx.fillRect(-200, RAIL, W + 400, 200); ttFillTile(ctx, bd2WoodTile('#6a4a2c', 4), -200, RAIL, W + 400, 200, 0.9);
+        ctx.fillStyle = '#7a5434'; ctx.fillRect(-200, RAIL - 26, W + 400, 30); ctx.fillStyle = 'rgba(255,220,170,0.35)'; ctx.fillRect(-200, RAIL - 26, W + 400, 6); ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(-200, RAIL + 4, W + 400, 10);
+        ctx.fillStyle = '#3a2614'; ctx.fillRect(-200, RAIL + 200, W + 400, 1720); ttFillTile(ctx, bd2WoodTile('#4a3220', 7), -200, RAIL + 200, W + 400, 560, 0.85);
+        ctx.strokeStyle = 'rgba(10,6,2,0.6)'; ctx.lineWidth = 4; for (let k = 0; k < 9; k++) { const y = RAIL + 210 + k * 62; ctx.beginPath(); ctx.moveTo(-200, y); ctx.lineTo(W + 200, y + 6); ctx.stroke(); }
+        ctx.fillStyle = '#26180c'; ctx.fillRect(-200, RAIL + 380, W + 400, 34); ctx.fillRect(-200, RAIL + 600, W + 400, 30);   // the wales
+        ctx.fillStyle = 'rgba(255,220,170,0.18)'; ctx.fillRect(-200, RAIL + 380, W + 400, 5); ctx.fillRect(-200, RAIL + 600, W + 400, 5);
+        for (let k = 0; k < 14; k++) { ctx.fillStyle = 'rgba(20,12,6,0.7)'; ellipse(ctx, 40 + k * 80, RAIL + 397, 5, 5); ctx.fill(); }   // treenails
+        // the water against the hull
+        bdSea(ctx, t, RAIL + 760, 2100, { streakX: L.sun[0], c0: L.sea[0], c1: L.sea[1], hl: L.sea[2] });
+        ctx.fillStyle = 'rgba(255,255,255,0.18)'; for (let k = 0; k < 8; k++) { const x = ((k * 173 + t * 40) % 1300) - 100; ctx.fillRect(x, RAIL + 760 + Math.sin(t * 2 + k) * 4, 90, 4); }
+        // the marks: everything before today cut, today's cut live under the knife
+        const mark = (d, qq) => { const m = B4_MARK(d); if (qq <= 0) return; let x0, y0, x1, y1;
+            if (m.k < 4) { x0 = m.x; y0 = RAIL + 50; x1 = m.x + 6; y1 = RAIL + 160; } else { x0 = m.gx - 16; y0 = RAIL + 140; x1 = m.gx + 102; y1 = RAIL + 66; }
+            const xe = lerp(x0, x1, qq), ye = lerp(y0, y1, qq);
+            ctx.lineCap = 'round'; ctx.strokeStyle = '#1e1008'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xe, ye); ctx.stroke();
+            ctx.strokeStyle = 'rgba(240,200,140,0.55)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x0 + 4, y0); ctx.lineTo(xe + 4, ye); ctx.stroke(); return [xe, ye]; };
+        for (let d = 1; d < day; d++) mark(d, 1);
+        const tip = mark(day, Math.max(0.001, q)) || [M.x, RAIL + 50];
+        // rigging shadows raking the rail and hull by day (their angle follows the sun); none at night
+        if (ph !== 3) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; const sk = (540 - L.sun[0]) / 500, dark = ph === 1 ? 0.5 : 0.32;
+            for (const x0 of [180, 520, 640]) { ctx.fillStyle = `rgba(40,24,30,${dark})`; ctx.beginPath(); ctx.moveTo(x0, RAIL - 30); ctx.lineTo(x0 + 16, RAIL - 30); ctx.lineTo(x0 + 16 + sk * 900, RAIL + 760); ctx.lineTo(x0 + sk * 900, RAIL + 760); ctx.closePath(); ctx.fill(); }
+            ctx.restore(); }
+        // the knife in his fist: the tip rides today's cut; his near arm comes from the shoulder over the rail cap
+        const kx = tip[0] + 6, ky = tip[1] - 6, ka = 0.3;
+        ctx.save(); ctx.translate(kx, ky); ctx.rotate(Math.PI + ka); ctx.fillStyle = lg(ctx, -6, 0, 6, 0, [[0, '#8a9098'], [0.5, '#eef0f4'], [1, '#6a7078']]); ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(0, -90); ctx.lineTo(7, 0); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#3a2414'; ctx.fillRect(-9, 0, 18, 70); ctx.restore();
+        const hx = kx - Math.sin(ka) * 50, hy = ky - Math.cos(ka) * 50 - 30;
+        b1Arm2(ctx, fx - 118, fy + 196, hx, hy, 0.56, -1, P, Lt, { bend: -1, curl: 0.85, spread: 0, wrist: -0.2, sleeve: '#3a4a6a' });
+        // his lantern on the rail at night
+        if (ph === 3) { ttLantern(ctx, fx - 330, RAIL - 30, 1.1, t, 1); }
     });
-    bd2Light(ctx, '#6a5060', [{ x: 700, y: 700, r: 1500, c: '#ffc890', k: 0.95, bloom: 130 }]);
-    if (strike) b3Text(ctx, '30 DAYS', 330, 130, '#f2c063', easeOut(clamp((t - strikeT) / 0.25), 2), lerp(1.15, 1, easeOut(clamp((t - strikeT) / 0.25), 2)));
-}, { post: { grade: 'rgba(140,80,50,0.12)', vig: 1.05 }, name: 'R3 thirty days on the rail' });
+    const lights = [{ x: L.sun[0], y: L.sun[1], r: 1600, c: L.key, k: L.k, bloom: ph === 3 ? 40 : 130 }];
+    if (ph === 3) lights.push({ x: bd2Scr(cam, 1, fx - 330, RAIL - 60)[0], y: bd2Scr(cam, 1, fx - 330, RAIL - 60)[1], r: 900, c: '#ffb060', k: 1.1 * bd2Flick(t, 3, 0.7), bloom: 120 });
+    bd2Light(ctx, L.amb, lights);
+    // the time-lapse "blink": a quick exposure flutter on each jump
+    if (tp < 0.1 && (ph > 0)) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,244,228,${0.22 * (1 - tp / 0.1)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    // the day count on a plate; on the strike it becomes "30 DAYS"
+    if (ph < 4) { b3Plate(ctx, W / 2, 210, 360, 150, 1); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 30px Inter'; ctx.fillStyle = '#e8d6b0'; ctx.fillText('D A Y', W / 2, 172);
+        const pq = easeOut(clamp(tp / 0.15), 2); ctx.font = '700 84px Cinzel'; ctx.lineWidth = 9; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.translate(W / 2, 232); ctx.scale(lerp(1.15, 1, pq), lerp(1.15, 1, pq)); ctx.strokeText(String(day), 0, 0); ctx.fillStyle = '#f6ead0'; ctx.fillText(String(day), 0, 0); ctx.restore(); }
+    else { const sq = easeOut(clamp(tp / 0.25), 2); b3Plate(ctx, W / 2, 230, lerp(600, 680, sq), 220, 1);
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = sq; ctx.font = '800 30px Inter'; ctx.fillStyle = '#e8d6b0'; ctx.fillText('T H E   T R E N T I N O', W / 2, 166);
+        ctx.translate(W / 2, 252); ctx.scale(lerp(1.08, 1, sq), lerp(1.08, 1, sq)); ctx.font = '700 112px Cinzel'; ctx.lineWidth = 11; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText('30 DAYS', 0, 0);
+        const g = ctx.createLinearGradient(0, -56, 0, 56); g.addColorStop(0, '#fff2c8'); g.addColorStop(0.5, '#f2c063'); g.addColorStop(1, '#a86a20'); ctx.fillStyle = g; ctx.fillText('30 DAYS', 0, 0); ctx.restore(); }
+}, { post: { grade: 'rgba(140,80,50,0.1)', vig: 1.05 }, name: 'R3 thirty days: a time-lapse on the rail' });
 
 // ---------------------------------------------------------------- R4 · THE GATE OPENS (80.597 - 82.388)
 // Inside the city, the sea gate: the doors swing open on beat 1, gold light floods the stones; a sailor stands in the
@@ -136,6 +183,9 @@ shot(BAR_T(45), BAR_T(46), (ctx, lt, t, dur) => {
     ttMotes(ctx, t, 200, 500, 700, 1200, 40, '#fff0d0', 0.4 * open, 35);
 }, { post: { grade: 'rgba(140,90,40,0.1)', vig: 1.05 }, name: 'R4 the sea gate opens, the family runs to him' });
 
+const B4_GLOVE = { base: '#86aede', dark: '#34507e', light: '#d2e6fa', lip: '#86aede', lipL: '#86aede', gum: '#86aede' };
+const B4_DOC = { name: 'the doctor', skin: BD_SKIN.asia, hair: 'side', hairCol: '#a8a29a', grey: 0.8, female: false, w: 1.02, jawW: 1.04, chin: 1.0, eyeS: 0.9, eyeH: 0.86, noseW: 1.1, noseLong: 0.4, lipT: 0.8, age: 0.66, neck: 1.0, iris: '#2a1a10', moustache: 0.7, browW: 1.3, seed: 191, collar: '#3a6a8a', medieval: false, head: 'none' };
+const B4_DAD = { name: 'the father', skin: BD_SKIN.pale, hair: 'curly', hairCol: '#3a2416', female: false, w: 0.98, jawW: 0.98, chin: 1.02, eyeS: 1.02, eyeH: 0.95, noseW: 0.95, lipT: 0.95, age: 0.32, neck: 0.98, iris: '#4a6a3a', beard: 0.45, stubble: 0.6, eyeBag: 0.4, seed: 193, collar: '#a8c4d8', medieval: false, head: 'none' };
 // ---------------------------------------------------------------- L1 · THE LAB TODAY (82.388 - 84.179)  FINAL HOOK
 // The first beat holds a macro of a glass slide - stained streaks like the scratches on the rail (the match cut) -
 // then the camera snaps back to the bench: a scientist bent to the microscope turns the focus; the screen shows rods.
@@ -155,9 +205,10 @@ shot(BAR_T(46), BAR_T(47), (ctx, lt, t, dur) => {
         // the slide on the stage, the match-cut streaks
         ctx.fillStyle = 'rgba(210,235,250,0.85)'; ctx.fillRect(500, 1022, 130, 16); ctx.strokeStyle = 'rgba(160,40,90,0.8)'; ctx.lineWidth = 2; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(530 + k * 14, 1024); ctx.lineTo(534 + k * 14, 1036); ctx.stroke(); }
         const ex = ttMix(TT_EX.content, TT_EX.work, 0.6); ex.yaw = 0.35; ex.lookX = 0.5; ex.lookY = 0.55; ex.pitch = 0.18; ex.blink = blinkAt(t, 13);
-        bdModernBust(ctx, 300, 900, 0.95, BD_PERS.scientist, ex, Lt, t, 'coat');
-        const turn = Math.sin((t - t0) * 4) * 0.15;
-        armHand(ctx, 690, 1150 + 6 * turn, 0.66, -1.3 + turn, -1, BD_PERS.scientist.skin, Lt, { curl: 0.55, spread: 0, armLen: 520 }, '#f2f4f6', '#dde2e6');
+        // V3: her arm comes from her own shoulder; gloved fingers turn the fine-focus knob (a small rock of the wrist)
+        bdModernBust(ctx, 250, 900, 0.95, BD_PERS.scientist, ex, Lt, t, 'coat');
+        const turn = Math.sin((t - t0) * 4) * 0.5, GL = Object.assign({}, BD_PERS.scientist, { skin: B4_GLOVE });
+        b1Arm2(ctx, 250 + 0.95 * 300, 900 + 0.95 * 330, 706, 1132, 0.95, 1, GL, Lt, { bend: 1, curl: 0.5, spread: 0.05, wrist: 0.2 * turn, sleeve: '#eef1f4', l1: 250, l2: 240 });
     });
     if (back < 1) { ctx.save(); ctx.globalAlpha = 1 - back; ctx.fillStyle = '#e8f0f6'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(200,225,245,0.9)'; ctx.fillRect(0, 700, W, 520); ctx.strokeStyle = 'rgba(150,40,90,0.75)'; ctx.lineWidth = 14; ctx.lineCap = 'round';
         for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(240 + k * 140, 760); ctx.lineTo(262 + k * 140, 1160); ctx.stroke(); } bdPestisField(ctx, t, 9, [], { n0: 22, seed: 5, cx: 540, cy: 960, rad: 360, s: 0.9 }); ctx.restore(); }
@@ -190,19 +241,28 @@ shot(BAR_T(48), BAR_T(49) - 0.6, (ctx, lt, t, dur) => {
     const give = easeInOut(clamp((t - t0 - 0.6 * b) / (1.0 * b)), 2);
     const Lt = Object.assign({}, BD_LT.lab, { x: -0.3 });
     layer(ctx, cam, 1, () => {
+        // V3: a distinct doctor (older, grey, white coat + stethoscope) and patient (the young father, curly-haired,
+        // a hospital gown, still a little drawn); the box goes from HER hand to HIS: both hold it for a beat, then she lets go
         const Pd = Object.assign({}, bdTownsperson(1641, { sex: 'f' }), { child: true, hair: 'braids', outfit: 'child', medieval: false, head: 'none', age: 0, hairCol: '#6a3a1e', skin: BD_SKIN.agnese, jawW: 0.82, chin: 0.84, eyeS: 1.16 });
-        const ed = ttMix(TT_EX.giggle || TT_EX.laugh, TT_EX.sweet || TT_EX.hope, 0.4); ed.yaw = -0.3; ed.lookX = -0.5; ed.roll = 0.12; ed.blink = blinkAt(t, 71);
-        ttFace(ctx, 975, 720, 0.46, Object.assign(Pd, { colors: { dress: '#d86a7a', apron: '#d86a7a', stockings: '#5a4a44', boots: '#22160e' } }), ed, Lt, t);
-        const Pf = Object.assign({}, bdTownsperson(1643, { sex: 'm', adult: true }), { medieval: false, head: 'none', stubble: 0.5 });
-        const ef = ttMix(TT_EX.hope, TT_EX.content, 0.6); ef.yaw = -0.3; ef.lookX = -0.5; ef.smile = 0.6 + 0.2 * give; ef.blink = blinkAt(t, 72);
-        bdModernBust(ctx, 730, 910, 0.9, Pf, ef, Lt, t, 'gown');
-        const en = ttMix(TT_EX.content, TT_EX.sweet || TT_EX.hope, 0.5); en.yaw = 0.3; en.lookX = 0.5; en.blink = blinkAt(t, 73);
-        bdModernBust(ctx, 270, 960, 0.95, BD_PERS.clinician, en, Lt, t, 'scrubs');
-        // the box passing from her hand to his
-        const bx = lerp(470, 600, give), by = lerp(1190, 1150, give);
-        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(bx - 60, by - 50, 120, 90, 10); ctx.fill(); ctx.fillStyle = '#3a8ac8'; ctx.fillRect(bx - 60, by - 50, 120, 24); ctx.strokeStyle = '#9aa4ae'; ctx.lineWidth = 3; ctx.stroke();
-        ttHand(ctx, bx - 50, by + 50, 0.6, -1.25, 1, BD_PERS.clinician.skin, Lt, { arm: false, curl: 0.6 });
-        if (give > 0.5) ttHand(ctx, bx + 60, by + 46, 0.62, 1.2, -1, Pf.skin, Lt, { arm: false, curl: 0.6 });
+        const ed = ttMix(TT_EX.giggle || TT_EX.laugh, TT_EX.sweet || TT_EX.hope, 0.4); ed.yaw = -0.35; ed.lookX = -0.6; ed.lookY = 0.3; ed.roll = -0.12; ed.blink = blinkAt(t, 71);
+        ttFace(ctx, 690, 770, 0.42, Object.assign(Pd, { colors: { dress: '#d86a7a', apron: '#d86a7a', stockings: '#5a4a44', boots: '#22160e' } }), ed, Lt, t);
+        const take = smooth(span(t, t0 + 0.9 * b, t0 + 1.3 * b)), rel = smooth(span(t, t0 + 1.6 * b, t0 + 2.0 * b));
+        const ef = ttMix(TT_EX.hope, TT_EX.content, 0.6); ef.yaw = -0.3; ef.lookX = lerp(-0.6, -0.2, rel); ef.lookY = lerp(0.35, 0.1, rel); ef.smile = 0.5 + 0.3 * rel; ef.blink = blinkAt(t, 72);
+        bdModernBust(ctx, 860, 910, 0.8, B4_DAD, ef, Lt, t, 'gown');
+        const en = ttMix(TT_EX.content, TT_EX.sweet || TT_EX.hope, 0.5); en.yaw = 0.3; en.lookX = lerp(0.45, 0.6, rel); en.lookY = 0.15; en.blink = blinkAt(t, 73);
+        bdModernBust(ctx, 200, 950, 0.8, B4_DOC, en, Lt, t, 'coat');
+        // the stethoscope round her neck
+        ctx.strokeStyle = '#2a2e34'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(140, 1190); ctx.quadraticCurveTo(130, 1360, 170, 1430); ctx.moveTo(262, 1190); ctx.quadraticCurveTo(290, 1340, 256, 1410); ctx.stroke(); ctx.fillStyle = '#c8ccd2'; ellipse(ctx, 256, 1420, 20, 20); ctx.fill();
+        // the box rises between them, both hands on it, then he draws it to himself
+        const bx = lerp(470, 540, give) + 50 * rel, by = lerp(1110, 1050, give) + 40 * rel;
+        const hdx = lerp(bx - 52, 380, rel), hdy = lerp(by + 12, 1330, rel);
+        b1Arm2(ctx, 200 + 0.8 * 290, 950 + 0.8 * 320, hdx, hdy, 0.8, 1, B4_DOC, Lt, { bend: 1, curl: lerp(0.5, 0.3, rel), wrist: -0.3, sleeve: '#dfe4ea', l1: 260, l2: 250 });
+        const reach = smooth(span(t, t0 + 0.5 * b, t0 + 1.1 * b)), rx = lerp(700, bx + 52, reach), ry = lerp(1330, by + 12, reach);
+        b1Arm2(ctx, 860 - 0.8 * 290, 910 + 0.8 * 320, rx, ry, 0.8, -1, B4_DAD, Lt, { bend: -1, curl: lerp(0.2, 0.55, take), wrist: 0.2, sleeve: '#a8c4d8', l1: 260, l2: 250, rolled: true });
+        // the box in front of the palms (thumbs tucked behind its edges)
+        ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.roundRect(bx - 54, by - 38, 120, 90, 10); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(bx - 60, by - 50, 120, 90, 10); ctx.fill(); ctx.fillStyle = '#3a8ac8'; ctx.fillRect(bx - 60, by - 50, 120, 24); ctx.strokeStyle = '#9aa4ae'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(bx - 60, by - 50, 120, 90, 10); ctx.stroke();
+        ctx.fillStyle = '#5a6670'; ctx.font = '700 22px Inter'; ctx.textAlign = 'center'; ctx.fillText('Rx', bx, by + 10);
     });
     bd2Light(ctx, '#a8a8b0', [{ x: 760, y: 400, r: 1500, c: '#fff4e0', k: 0.6, bloom: 100 }]);
 }, { post: { grade: 'rgba(220,200,170,0.06)', vig: 0.75 }, name: 'L3 recovery: the medicine, father and daughter' });
@@ -213,18 +273,24 @@ shot(BAR_T(48), BAR_T(49) - 0.6, (ctx, lt, t, dur) => {
 // lights the sailor's face again: the loop.
 shot(BAR_T(49) - 0.6, BM.duration + 0.1, (ctx, lt, t, dur) => {
     const hit = BAR_T(49), out = t >= hit, after = Math.max(0, t - hit);
-    const cam = { x: 30 * clamp(lt / 0.6), y: 0, z: 1.08 + 0.06 * clamp(lt / 0.6) - 0.08 * easeInOut(clamp(after / 2.2), 2), r: 0.01 * Math.sin(t * 0.9) };
+    // V3: no long fall to black: after the snuff the harbour stays moonlit (fog, water), a warm glow wakes in the ship's
+    // hatch and the camera drifts in toward it; only the last ~0.4 s dip, into frame 0's lantern-lit face: the loop
+    const push = easeInOut(clamp((t - 88.9) / 1.1), 2), hatch = smooth(span(t, 89.05, 89.75));
+    const cam = { x: 30 * clamp(lt / 0.6) - 60 * push, y: 120 * push, z: 1.08 + 0.06 * clamp(lt / 0.6) - 0.05 * easeInOut(clamp(after / 1.2), 2) + 0.32 * push, r: 0.01 * Math.sin(t * 0.9) };
     soft(ctx, 'b4e1far', 2.2, c => layer(c, cam, 0.35, () => { bd2NightSea(c, t, 980, 2600, { moonX: 820 }); bd2NightTown(c, t, 990, { moonX: 820, moonY: 320 }); }));
-    layer(ctx, cam, 0.7, () => bdCog(ctx, 520, 1240, 1.0, t, { sail: 0, dir: -1, roll: 0.4, cross: false }));
-    bd2Fog(ctx, t, 1150, 420, 'rgb(110,120,160)', 0.18, 12, 4, 1.4);
+    layer(ctx, cam, 0.7, () => { bdCog(ctx, 520, 1240, 1.0, t, { sail: 0, dir: -1, roll: 0.4, cross: false }); if (hatch > 0) { glow(ctx, 470, 1150, 140, '#ffb060', 0.7 * hatch * bd2Flick(t, 9, 0.6)); ctx.fillStyle = `rgba(255,190,110,${0.85 * hatch})`; ctx.fillRect(440, 1138, 60, 22); } });
+    // the near water: moonlight broken on the swell, the ship's reflection, a little lantern gold until the snuff
+    layer(ctx, cam, 0.9, () => { bdSea(ctx, t, 1290, 2300, { c0: '#1a2440', c1: '#04070e', hl: '#9aaee0', streakX: 760, foam: '140,160,210' });
+        ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 18; i++) { const y = 1320 + i * i * 2.2, w = 40 + i * 14, x = 700 + Math.sin(t * 2.4 + i * 1.3) * (10 + i * 3); ctx.fillStyle = `rgba(255,190,120,${(out ? 0.25 * Math.exp(-after / 0.15) : 0.25) * (1 - i / 18)})`; ctx.fillRect(x - w / 2, y, w, 3 + i * 0.4); } ctx.restore(); });
+    bd2Fog(ctx, t, 1150, 420, 'rgb(120,132,176)', 0.18 + 0.1 * clamp(after / 1.5), 12, 4, 1.4);
     const sw = bd2Swing(t, 0.22 * Math.exp(-after * 0.6), BAR_T(1), 0.4);
     let lan = [0, 0];
     layer(ctx, cam, 1, () => { ctx.strokeStyle = '#120a06'; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(1200, 260); ctx.lineTo(380, 330); ctx.stroke(); ctx.strokeStyle = 'rgba(255,190,120,0.25)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(1200, 248); ctx.lineTo(380, 318); ctx.stroke();
         lan = bd2HangLantern(ctx, 700, 300, 340, sw, 1.5, t, out ? 0 : 1);
         if (out) ttSmoke(ctx, after, lan[0], lan[1] - 40, '#b8b4c0', 0.4 * Math.exp(-after / 1.6), 5, 7, 340, 0.35); });
     const ls = bd2Scr(cam, 1, lan[0], lan[1]), lk = out ? 1.3 * Math.exp(-after / 0.12) : 1.3 * bd2Flick(t, 5, 0.8);
-    bd2Light(ctx, '#283148', [{ x: ls[0], y: ls[1], r: 1100, c: '#ffbe78', k: lk, bloom: 140 }, { x: 820, y: 320, r: 1000, c: '#7a8ad8', k: 0.5 }]);
+    bd2Light(ctx, '#283148', [{ x: ls[0], y: ls[1], r: 1100, c: '#ffbe78', k: lk, bloom: 140 }, { x: 820, y: 320, r: 1300, c: '#8a9ae0', k: 0.5 + 0.35 * clamp(after / 0.8) }, ...(hatch > 0 ? [{ x: bd2Scr(cam, 0.7, 470, 1150)[0], y: bd2Scr(cam, 0.7, 470, 1150)[1], r: 600, c: '#ffb060', k: 0.8 * hatch, bloom: 80 }] : [])]);
     if (out && after < 0.12) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; glow(ctx, ls[0], ls[1], 300, '#ffd8a0', 0.6 * (1 - after / 0.12)); ctx.restore(); }
-    const fall = clamp((t - 88.6) / 1.35); if (fall > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(4,6,12,${0.88 * easeIn(fall, 1.6)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    const fall = clamp((t - 89.6) / 0.4); if (fall > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(6,6,10,${0.6 * easeIn(fall, 1.6)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 }, { post: { grade: 'rgba(20,40,80,0.28)', vig: 1.1 }, name: 'E1 the lantern goes out on the final hit -> loop' });
 BD2_COVER = Math.max(BD2_COVER, BM.duration + 1);

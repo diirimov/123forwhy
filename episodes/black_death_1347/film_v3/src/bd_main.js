@@ -66,7 +66,7 @@ window.renderFrame = function (t) {
         octx.save(); octx.globalCompositeOperation = 'saturation'; octx.fillStyle = `rgba(128,128,128,${0.7 * easeOut(clamp(u / 0.3), 2)})`; octx.fillRect(0, 0, W, H); octx.restore();
         vignette(octx, 0.45 + 0.2 * Math.sin(u * Math.PI), '40,0,0');
     } else renderShotPost(octx, t);
-    for (const c of IMPACTS) if (t >= c && t < c + 0.5) flash(octx, (c > 14.2 && c < 18 ? 0.2 : 0.55) * Math.exp(-(t - c) / 0.07), '255,236,210');
+    for (const c of IMPACTS) if (t >= c && t < c + 0.5) flash(octx, (c > 14.2 && c < 18 ? 0.2 : c > 87 ? 0.0 : 0.55) * Math.exp(-(t - c) / 0.07), '255,236,210');
     bdTitle(octx, t);
     for (const p of PLACES) drawPlace(octx, t, p);
     for (const c of CAPS) drawCaption(octx, t, c);
@@ -91,6 +91,6 @@ function bdCaptions() {
     cap(70.00, 74.60, ['Europe lost roughly a third', 'to half of its population.'], ['third', 'half'], { hlCol: R });
     cap(75.45, 79.60, ['Years later, cities began', 'introducing quarantine.'], ['quarantine.']);
     cap(82.60, 85.40, ['The plague still', 'exists today.'], ['still']);
-    cap(85.65, 89.70, ['But antibiotics can', 'now treat it.'], ['antibiotics']);
+    cap(85.65, 88.45, ['But antibiotics can', 'now treat it.'], ['antibiotics']);   // V3: cleared after its reading time
     placeCard(75.30, 78.40, 'RAGUSA', '1377');
 }
