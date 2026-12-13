@@ -148,3 +148,17 @@ bash tools/qc.sh ../THE_BLACK_DEATH_FINAL_1080P60.mp4
 - S32 (58.2 s): the church congregation is drawn in neat rows, with similar faces.
 - S08 (13.4 s): the sacks in the hold are stylised; the S36 dog is small.
 - The map uses Natural Earth polygons, so a few inner region lines are visible.
+
+## FINAL MASTER V2 — four shot fixes (2026-12-13) · `film_v5/`
+| File | Spec |
+|---|---|
+| THE_BLACK_DEATH_FINAL_MASTER_V2.mp4 | 1080×1920, H.264 High, 60/1 CFR, 5400 frames (counted), 90.000 s, AAC 320k 48 kHz, −12.9 LUFS, peak −1.3 dBFS, LRA 1.5 LU, blackdetect clean, 83.0 MB |
+
+From the user's review of the first master (screenshots at 0:32, 0:47, 0:49, 0:54); `THE_BLACK_DEATH_FINAL_MASTER.mp4`
+stays as backup. Only segments 4, 6 and 7 (30–60 s) were re-rendered; audio is the same locked mix.
+- 0:30–0:32 lymph diagram: a blurred second copy of the diagram behind it read as a doubled image → removed.
+- 0:47 physician: `bdFlask` stroked the liquid rectangle instead of the glass (the "frame"); the flask is now a clear
+  matula (bulb, long neck, lip, ink + highlight outline), held by the neck at eye level with a bent elbow.
+- 0:49 apothecary: `bdMortar` drew its own pestle as well as the shot's → `{ noPestle: true }`, one pestle.
+- 0:54 bell ringer: both fists stacked on the rope beside his head, hauling down to the chest on each bell, knees and
+  back giving (was one straight arm up).

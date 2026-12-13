@@ -330,6 +330,11 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   Europe." (bm_george).
 - Final: `episodes/black_death_1347/THE_BLACK_DEATH_FINAL_MASTER.mp4` (`film_v4/`, 5400 frames, −12.9 LUFS /
   −1.3 dBFS after AAC, 82.7 MB). V1/V2/V3 films kept as backups.
+- Master V2: `episodes/black_death_1347/THE_BLACK_DEATH_FINAL_MASTER_V2.mp4` (`film_v5/`, same specs, 83.0 MB) after
+  the user's phone review: doubled lymph diagram (a blurred copy behind it), unreadable flask (the prop stroked its
+  liquid rect), two pestles (prop + shot each drew one), unnatural bell-ringer pose. Lesson: check reusable props for
+  built-in parts (pestle, outline) before adding the same part in a shot; never put a blurred duplicate of a diagram
+  behind itself.
 - User feedback, in their words: see `episodes/black_death_1347/FEEDBACK_LOG.md` and §5 (men bare-headed; sailor must
   not resemble the Tetanus lead; V3 "looks significantly better"; final pass on the collapse, shoulders/elbows,
   the modern hand-off and the loop).
