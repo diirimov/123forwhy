@@ -1,0 +1,82 @@
+[
+ {
+  "t": 0,
+  "name": "water bed",
+  "gain": 0.1
+ },
+ {
+  "t": 0.5,
+  "name": "ship creak",
+  "gain": 0.12
+ },
+ {
+  "t": 3.4,
+  "name": "ship creak",
+  "gain": 0.12
+ },
+ {
+  "t": 6.2,
+  "name": "ship creak",
+  "gain": 0.12
+ },
+ {
+  "t": 27.313,
+  "name": "basket lands",
+  "gain": 0.22
+ },
+ {
+  "t": 27.46,
+  "name": "knees",
+  "gain": 0.16
+ },
+ {
+  "t": 27.8,
+  "name": "she catches him",
+  "gain": 0.11
+ },
+ {
+  "t": 46.75,
+  "name": "flask",
+  "gain": 0.1
+ },
+ {
+  "t": 48.358,
+  "name": "pestle",
+  "gain": 0.07
+ },
+ {
+  "t": 49.629,
+  "name": "coins",
+  "gain": 0.5
+ },
+ {
+  "t": 86.65,
+  "name": "hand-off",
+  "gain": 0.08
+ },
+ {
+  "t": 53.781,
+  "name": "rope",
+  "gain": 0.2
+ },
+ {
+  "t": 54.677,
+  "name": "rope",
+  "gain": 0.2
+ },
+ {
+  "t": 55.572,
+  "name": "rope",
+  "gain": 0.2
+ },
+ {
+  "t": 87.761,
+  "name": "lantern snuffed",
+  "gain": 0.14
+ },
+ {
+  "t": 89.05,
+  "name": "hatch",
+  "gain": 0.12
+ }
+]
