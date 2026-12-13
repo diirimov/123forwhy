@@ -1,0 +1,12 @@
+{
+ "music": "../music_v3/THE_BLACK_DEATH_V3_FINAL.wav",
+ "voice": "assets/narration_mixready.wav",
+ "voice_start": 0.06,
+ "voice_end": 3.159,
+ "duck_db": 5.0,
+ "music_identical_from_s": 3.609,
+ "identical": true,
+ "gain_db": 0.0,
+ "mix_lufs": -12.91,
+ "true_peak_dbtp": -1.15
+}

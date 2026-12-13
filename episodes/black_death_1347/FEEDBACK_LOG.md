@@ -75,3 +75,11 @@ Keep V1. Work in film_v2/.
 Action: chin narrowed/shortened, hand anticipation + overshoot + cough jolts, sail glow rim, O3 DOF reduced
 (committed). Family redesigned (Piero curly hair + beard + flour; Agnese long face, freckles; Bianca braids).
 New V2 environments (`bd2_env.js`): timber-framed street lively→devastated, bakery interior, bed.
+
+## 2026-12-13 — V3 approved; final surgical polish (film_v4/ -> THE_BLACK_DEATH_FINAL_MASTER.mp4)
+"V3 is approved. The film looks significantly better. Do one final surgical polish pass. Do NOT rebuild the film or change any approved creative decisions."
+1. 27–29 s: the baker's collapse — torso and head still rigid; realistic loss of balance, collapsing knees, head movement, believable support from his wife.
+2. 32–36 s and 61–63 s: disconnected shoulders, unnatural elbow angles, visible gaps between body parts. Preserve the acting and the bread callback.
+3. 86–87 s: replace the hospital shot with an illustrated close-up of a doctor's hand passing the medicine to a patient's hand (correct fingers, wrists, real contact, soft clinical light, blurred hospital background).
+4. Improve the final transition into the opening shot for a seamless loop.
+Keep everything else unchanged (music, narration, captions, duration, designs, timing). Verify native 1080x1920 60 fps. Export as THE_BLACK_DEATH_FINAL_MASTER.mp4.
