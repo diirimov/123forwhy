@@ -3,8 +3,21 @@
 Status: **final film rendered, waiting for the user's review** (2026-12-12). The soundtrack (V3, concept B "Dark
 Folk Dance") was approved and is locked. V1 (`music/`), V2 (`music_v2/`) and the V3 previews are kept untouched.
 
+## FINAL MASTER — surgical polish (2026-12-13) · `film_v4/`
+Status: **V3 approved by the user; this is the final surgical pass.** V3 (`film_v3/`, `THE_BLACK_DEATH_V3_FINAL_1080P60.mp4`) and every earlier version are kept untouched. Music, narration, captions, duration, character designs and timing are unchanged (audio = `film_v2/FILM_MIX_V2.wav`).
+
+| File | Spec |
+|---|---|
+| `THE_BLACK_DEATH_FINAL_MASTER.mp4` | @@SPEC@@ |
+
+**Fixed (only these):**
+1. **27–29 s, the baker's collapse:** a lurch and a rock back after the basket slips; weight shift; the knees go in two drops; the torso pitches forward while the head lags and lolls (damped); Agnese catches him chest to chest, her near arm (drawn from her own shoulder) round his back, his head falling against her shoulder, and they sink together.
+2. **32–36 s and 61–63 s:** a shoulder cap in `b1Arm2` (`cap`) paints a deltoid in the sleeve colour over the arm root, so busts and arms read as one body (no notches or gaps); shorter arm lengths and corrected bend directions keep the elbows hanging naturally (Agnese's hands on Piero's, Agnese's hand on Bianca's shoulder, Bianca's arm laying the plaited loaf).
+3. **86–87 s:** the hospital two-shot is replaced by an illustrated close-up (`src/bd5_hands.js`): articulated side-view hands (a palm, four three-phalanx fingers, a two-phalanx thumb, nails, joint creases, tendons), the doctor's (white coat, blue scrub cuff, a watch) lowering the antibiotic box into the patient's open palm (gown sleeve, hospital band); a contact shadow, his fingers close around it, her fingers open and her relaxed hand withdraws; soft window key, a blurred clinic behind.
+4. **The loop:** from 89.43 s the warm glow in the ship's hatch opens like an iris onto frame 0 itself (the sailor's lantern-lit face), which covers the frame before 90.000 s, so the last frame hands over to the first with no cut and no black.
+
 ## V3 — high-end polish pass (2026-12-12) · `film_v3/`
-Status: **V3 final rendered, waiting for the user's review.** V1 (`film/`) and V2 (`film_v2/`, `THE_BLACK_DEATH_V2_FINAL_1080P60.mp4`) are kept untouched as backups. Soundtrack, narration, voice level, story, style, sailor and the baker family are unchanged; the audio is the V2 film mix (`film_v2/FILM_MIX_V2.wav`) as is.
+Status: **V3 approved by the user (2026-12-13).** V1 (`film/`) and V2 (`film_v2/`, `THE_BLACK_DEATH_V2_FINAL_1080P60.mp4`) are kept untouched as backups. Soundtrack, narration, voice level, story, style, sailor and the baker family are unchanged; the audio is the V2 film mix (`film_v2/FILM_MIX_V2.wav`) as is.
 
 | File | Spec |
 |---|---|

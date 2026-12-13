@@ -1,6 +1,6 @@
 # PRODUCTION_MEMORY.md — what this channel has learned
 
-Last updated: 2026-12-06 (production system created; covers all 15 episodes up to Yellow Fever 1793)
+Last updated: 2026-12-13 (Black Death 1347 approved; production system created 2026-12-06)
 
 This file is the channel's memory across Claude accounts and conversations. CLAUDE.md is the **rulebook** (how to
 make an episode). This file is the **history behind the rules**: what the user asked for, what they rejected, what
@@ -106,6 +106,10 @@ At approval it is distilled into this file.
 | Blackletter caption fonts, small text, captions without band or outline | early films | Captions are Inter 800 with stroke and band (CLAUDE.md §5). |
 | Establishing shots / slow intros | QC checklist | Frame 0 must be inside the story. |
 | Red cloth columns standing in for blood | Forgotten Religions V3, Day of Blood (7e38d01) | Rebuilt with torches, a litter, grief and mourners. |
+| Melancholic / cinematic "historical tragedy" score; a merely energetic medieval track without a hook | Black Death V1 → V2 → V3 (2026-12-11) | User: "Do not confuse darkness with sadness." "Treat it as a potential viral dance hit." Approved only after three 12 s concept previews (V3 concept B, Dark Folk Dance, 134 BPM D minor Andalusian). |
+| Hoods, caps, coifs on men | Black Death (2026-12-12, user: "давай обойдемся без шапочек на мужчинах, выглядят странно") | Men are bare-headed; women keep veils and kerchiefs. |
+| A lead that resembles another episode's protagonist | Black Death V2 opening (the sailor looked like the Tetanus lead) | Redesign face shape, hairline, asymmetry per episode. |
+| Bust shots of characters passing objects with short forearms; modern scenes drawn with the medieval rig | Black Death V3 86–87 s | Replaced by a hand-to-hand close-up (`bd5_hands.js`). |
 
 ---
 
@@ -130,6 +134,10 @@ At approval it is distilled into this file.
 | Overhead spiral of dancers that reverses on the twist | Dead Queen V2 | Climax with the most people moving together. |
 | Living skylines (sunset cumulus, hills, aqueduct, braziers) instead of empty sky | Forgotten Religions V3 (7e38d01) | Fixed the "empty sky" complaint for good. |
 | Close-up portrait engine with acted illness (sweat, tears, a skull transform) | English Sweat V2/V3 | Emotional close-ups. |
+| Three 12 s concept previews (genuinely different genres) before any full track | Black Death V3 music (2026-12-11/12) | The user picked concept B immediately after two rejected full tracks. |
+| A 10 s opening preview (ECU of the sick lead in darkness, camera reveals the place) before the full film | Black Death V2 (2026-12-12) | Approved direction; only small refinements requested. |
+| Family as the emotional core with a prop callback (the baker's bread) | Black Death V2/V3 | Approved; "the film looks significantly better" at V3. |
+| Iris loop: the last 0.5 s opens a circle from a glow in the final shot onto a re-render of frame 0 (scale ≥ 1, never shrink frame 0) | Black Death final master (`bd_main.js` LOOP_T0) | The last frames equal frame 0, so the loop is seamless. |
 
 ---
 
@@ -159,6 +167,12 @@ At approval it is distilled into this file.
 - **Lovestruck** (off-genre, but the same user; d0eefef, 069275f): **legs in every shot**, natural arms, cleaner
   hands, prettier faces. Full bodies in the TV and bed shots. Phone insert without hands. Ice cream actually held.
 - **Jackson 5 "Evolution"** (off-genre; f072c7d): a duplicated character in a spin was fixed.
+- **Black Death 1347** (2026-12-12/13, user's words in `episodes/black_death_1347/FEEDBACK_LOG.md`): V2 → V3
+  fixed finger-rectangle artefacts, stiff poses and the loop. V3 approved, then a surgical pass: "27–29s — the
+  baker's collapse… torso and head still feel rigid" → staged lurch, two-stage knee drop, damped head loll, the wife
+  catching him chest to chest with her arm drawn over his back; "32–36s and 61–63s — disconnected shoulders,
+  unnatural elbow angles and visible gaps" → shoulder caps painted over the sleeve, shorter arm segments; "86–87s —
+  broken arm anatomy and extremely short forearms" → the shot became a hand-to-hand close-up.
 
 ---
 
@@ -179,6 +193,12 @@ At approval it is distilled into this file.
   backbeat late.
 - **TTS.** Hugging Face is blocked. Use GitHub releases of kokoro-onnx and resume with `curl -C -`. Write years in
   words.
+- **Contact between two figures** (a catch, a hug, a hand on a shoulder): run the supported figure once into a tiny
+  pooled canvas to get its head/hip positions, draw the supporter first, the supported figure second, then the
+  supporter's near arm last with an IK arm aimed at those positions (Black Death F6). Arms drawn separately from a
+  torso need a **shoulder cap** painted after the sleeve, or the joint shows a notch/gap.
+- **Hands.** When an action is about hands (passing medicine, a ring, a coin), cut to a large hand close-up with
+  3-phalanx fingers, a thenar pad, nails, creases and a sleeve/cuff (`bd5_hands.js`), not a bust with tiny arms.
 - **Git.** Keep every file under 100 MB. Never commit render segments, CRF-15 masters, `node_modules` or model
   files. Identical blobs are stored once, so vendoring approved WAVs costs no repository growth.
 - **Captions, observed vs rule.** Dead Queen V2 (approved) held captions 3.3–5.1 s at 7–12 chars/s. Forgotten
