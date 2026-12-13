@@ -8,7 +8,7 @@ Status: **V3 approved by the user; this is the final surgical pass.** V3 (`film_
 
 | File | Spec |
 |---|---|
-| `THE_BLACK_DEATH_FINAL_MASTER.mp4` | @@SPEC@@ |
+| `THE_BLACK_DEATH_FINAL_MASTER.mp4` | 1080×1920, H.264 High, 60/1 CFR, 5400 frames (counted), 90.000 s, AAC 320k 48 kHz, −12.9 LUFS, peak −1.3 dBFS, LRA 1.5 LU, blackdetect clean, 82.7 MB |
 
 **Fixed (only these):**
 1. **27–29 s, the baker's collapse:** a lurch and a rock back after the basket slips; weight shift; the knees go in two drops; the torso pitches forward while the head lags and lolls (damped); Agnese catches him chest to chest, her near arm (drawn from her own shoulder) round his back, his head falling against her shoulder, and they sink together.

@@ -323,6 +323,19 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   Line: "1793. A tiny mosquito terrorized an entire city." (music ducked 5 dB under the voice).
 - Final: `yellow_fever/YELLOW_FEVER_FINAL_1080P60.mp4`. Newest project; it has the cleanest music README and cue sheet.
 
+### black_death_1347
+- **The Black Death** (approved 2026-12-13), branch `claude/wizardly-tesla-govfmk`, 90.0 s. Music: V1 (136 BPM,
+  melancholic) and V2 (136 BPM G Dorian) rejected; V3 concept B "Dark Folk Dance", 134 BPM, D minor (Andalusian),
+  `music_v3/THE_BLACK_DEATH_V3_FINAL.wav`, chosen from three 12 s previews. Line: "In 1347, a ship brought death to
+  Europe." (bm_george).
+- Final: `episodes/black_death_1347/THE_BLACK_DEATH_FINAL_MASTER.mp4` (`film_v4/`, 5400 frames, −12.9 LUFS /
+  −1.3 dBFS after AAC, 82.7 MB). V1/V2/V3 films kept as backups.
+- User feedback, in their words: see `episodes/black_death_1347/FEEDBACK_LOG.md` and §5 (men bare-headed; sailor must
+  not resemble the Tetanus lead; V3 "looks significantly better"; final pass on the collapse, shoulders/elbows,
+  the modern hand-off and the loop).
+- New lessons (§3, §4, §6): dry-run figure positions for contact, shoulder caps, hand close-ups for hand actions,
+  iris loop onto frame 0, three short concept previews before a full track.
+
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>
 - **<Title>** (<approval date>), branch `claude/<branch>`, <duration> s. Music: <BPM>, <key>, <hook instrument>,
