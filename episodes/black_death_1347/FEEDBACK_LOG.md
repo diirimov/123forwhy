@@ -83,3 +83,11 @@ New V2 environments (`bd2_env.js`): timber-framed street lively→devastated, ba
 3. 86–87 s: replace the hospital shot with an illustrated close-up of a doctor's hand passing the medicine to a patient's hand (correct fingers, wrists, real contact, soft clinical light, blurred hospital background).
 4. Improve the final transition into the opening shot for a seamless loop.
 Keep everything else unchanged (music, narration, captions, duration, designs, timing). Verify native 1080x1920 60 fps. Export as THE_BLACK_DEATH_FINAL_MASTER.mp4.
+
+## 2026-12-13 — final master reviewed: four shots to fix (verbatim, screenshots at 0:32, 0:47, 0:49, 0:54)
+> в первом там почему то на фоне короче удваивается исправь, во втором не понятно, что в руках держит доктор, в 3
+> доктор мешает но у него почему то две палки доя мешания испоавь, в 4 исправь как человек колокол делает, странно
+> выглядит, сделай более натуральнее
+
+(0:32 lymph-node diagram: the background doubles; 0:47 physician: unclear what he holds; 0:49 apothecary: two
+stirring sticks; 0:54 bell ringer: unnatural pose.) Work in film_v5/; film_v4 and its master stay as backup.
