@@ -20,6 +20,21 @@
   "gain": 0.12
  },
  {
+  "t": 2.239,
+  "name": "USER cough sailor (dry)",
+  "gain": -11
+ },
+ {
+  "t": 43.035,
+  "name": "USER cough lane man (wet)",
+  "gain": -8
+ },
+ {
+  "t": 45.35,
+  "name": "USER cough woman (distant)",
+  "gain": -17
+ },
+ {
   "t": 27.313,
   "name": "basket lands",
   "gain": 0.22

@@ -162,3 +162,12 @@ stays as backup. Only segments 4, 6 and 7 (30–60 s) were re-rendered; audio is
 - 0:49 apothecary: `bdMortar` drew its own pestle as well as the shot's → `{ noPestle: true }`, one pestle.
 - 0:54 bell ringer: both fists stacked on the rope beside his head, hauling down to the chest on each bell, knees and
   back giving (was one straight arm up).
+
+## FINAL MASTER V3_SFX — scene sound effects (2026-12-13) · `film_v5/sfx/`
+| File | Spec |
+|---|---|
+| THE_BLACK_DEATH_FINAL_MASTER_V3_SFX.mp4 | picture = MASTER_V2 (stream copy, 5400 frames, 1080×1920, 60/1); audio `sfx/FILM_MIX_V3_SFX.wav` = FILM_MIX_V2 + `sfx/SFX_STEM.wav`, ×0.99 trim; AAC 320k: −12.9 LUFS, peak −1.1 dBFS, LRA 1.5; 83.0 MB |
+
+`tools/make_sfx.py` writes the stem, the mix and `sfx/sfx_cues.json`. Synthesised (non-vocal) cues sit 12–19 dB under
+the music; human sounds are only the user's ElevenLabs recordings in `sfx/user/` (sailor's dry cough under the line at
+2.24 s, the lane man's wet cough + wheeze at 43.0 s, a distant woman at 45.4 s), each used once, not on the grid.

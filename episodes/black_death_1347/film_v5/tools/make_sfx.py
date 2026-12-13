@@ -71,11 +71,30 @@ def cue(t, name, g): CUES.append({'t': round(t, 3), 'name': name, 'gain': g})
 # opening: ship and water under the sailor / cog (0-9 s), quiet
 put(water(9.0, 0.45), 0.0); cue(0, 'water bed', 0.1)
 for t, d in ((0.5, 1.1), (3.4, 1.4), (6.2, 1.2)): put(creak(d, 230, 180, 0.12, 0.4), t, 2.6, -0.3); cue(t, 'ship creak', 0.12)
-# the sailor's two coughs (user recordings only) at 2.239 and 2.687, plus a chest thud as he doubles over
-coughs = user('cough_sailor')
-for i, t in enumerate((2.239, 2.687)):
-    if coughs: put(coughs[i % len(coughs)], t - 0.02, 0.55 if i == 0 else 0.42); cue(t, 'USER cough_sailor', 0.5)
-    put(soft_thud(0.10 - 0.02 * i), t + 0.01); put(cloth(0.25, 0.06), t, 0, 0.0)
+# human coughs: the user's own recordings (ElevenLabs, supplied 2026-12-13), placed once each where the picture coughs,
+# never sliced or looped on the grid ("не делай из этого бит"), level-matched to what plays underneath
+def rec(name, a=0.0, b=None, hpf=110, lpf=None, verb=0.0):
+    x, sr = sf.read(os.path.join(ROOT, 'sfx', 'user', name), always_2d=True); x = x.mean(1)
+    if sr != SR: x = signal.resample_poly(x, SR, sr)
+    x = x[int(a * SR): int(b * SR) if b else None]; x = hp(x, hpf)
+    if lpf: x = lp(x, lpf)
+    if verb: ir = noise(int(0.45 * SR)) * env(int(0.45 * SR), 0.12, 0.004); x = x + verb * signal.fftconvolve(x, ir)[:len(x)] / np.abs(ir).sum() * 8
+    return fade(x / (np.abs(x).max() + 1e-9), 0.005, 0.12)
+def rms(x): return np.sqrt((np.asarray(x) ** 2).mean()) + 1e-12
+def put_rel(x, t, rel_db, ref=None, pan=0.0):
+    a, b = ref or (t, t + len(x) / SR); ref_r = rms(base[int(a * SR):int(b * SR)]); xr = rms(x[np.abs(x) > 0.05 * np.abs(x).max()])
+    put(x, t, ref_r / xr * 10 ** (rel_db / 20), pan); return 20 * np.log10(ref_r / xr * 10 ** (rel_db / 20))
+coughs = os.listdir(os.path.join(ROOT, 'sfx', 'user'))
+if 'cough_sailor_dry.wav' in coughs:   # 0:02 the sailor (fit onsets 0.18 / 0.60 in the file = the picture's 2.239 / 2.687); under the narration,
+    x = rec('cough_sailor_dry.wav', 0.0, 1.5, hpf=160)                  # so it sits well below the voice ("death to Europe")
+    put_rel(x, 2.239 - 0.18, -11, (2.0, 3.2), -0.15); cue(2.239, 'USER cough sailor (dry)', -11)
+if 'cough_sailor_wet.wav' in coughs:   # 0:43 the man in the lane: two fits (43.035, 43.931), the wheeze after
+    x = rec('cough_sailor_wet.wav', 0.0, 2.6, hpf=120)
+    put_rel(x, 43.035 - 0.02, -8, (43.0, 44.6), -0.25); cue(43.035, 'USER cough lane man (wet)', -8)
+if 'cough_woman.wav' in coughs:        # 0:45 a woman coughing further up the lane (distant, off-screen right)
+    x = rec('cough_woman.wav', 0.7, 2.6, hpf=200, lpf=3200, verb=0.5)
+    put_rel(x, 45.35 - 0.24, -17, (45.1, 47.0), 0.5); cue(45.35, 'USER cough woman (distant)', -17)
+for i, t in enumerate((2.239, 2.687)): put(soft_thud(0.10 - 0.02 * i), t + 0.01); put(cloth(0.25, 0.06), t, 0, 0.0)
 # F6: the basket slips and lands on the kick 27.313; loaves roll; knees drop; she catches him
 put(thud(78, 0.4, 0.11), 27.313); put(cloth(0.3, 0.05), 27.28); cue(27.313, 'basket lands', 0.22)
 for dt, gg in ((0.11, 0.1), (0.2, 0.07), (0.31, 0.05)): put(soft_thud(gg), 27.313 + dt, 1, 0.3)
@@ -111,4 +130,4 @@ trim = 1.0
 if pk > np.abs(base).max() + 0.004: trim = (np.abs(base).max() + 0.004) / pk   # never raise the master peak above the approved mix (a trim is the only allowed change to the music level)
 sf.write(os.path.join(ROOT, 'sfx', 'FILM_MIX_V3_SFX.wav'), mix * trim, SR, subtype='PCM_24')
 json.dump(CUES, open(os.path.join(ROOT, 'sfx', 'sfx_cues.json'), 'w'), indent=1)
-print('cues', len(CUES), 'user coughs', len(coughs), 'base peak %.3f stem peak %.3f mix peak %.3f trim %.3f' % (np.abs(base).max(), np.abs(stem).max(), pk, trim))
+print('cues', len(CUES), 'user files', len(coughs), 'base peak %.3f stem peak %.3f mix peak %.3f trim %.3f' % (np.abs(base).max(), np.abs(stem).max(), pk, trim))

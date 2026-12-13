@@ -43,7 +43,14 @@
     "lra_lu": 1.5,
     "size_bytes": 82988563,
     "audio": "film_v2/FILM_MIX_V2.wav (locked V3 soundtrack + narration)",
-    "previous_master": "THE_BLACK_DEATH_FINAL_MASTER.mp4"
+    "previous_master": "THE_BLACK_DEATH_FINAL_MASTER.mp4",
+    "sfx_version": {
+      "file": "THE_BLACK_DEATH_FINAL_MASTER_V3_SFX.mp4",
+      "mix": "film_v5/sfx/FILM_MIX_V3_SFX.wav",
+      "peak_dbfs": -1.1,
+      "lufs_after_aac": -12.9,
+      "status": "waiting for the user review"
+    }
   },
   "engine": "Tetanus V4 stack + bd_*.js",
   "narration_voice": "bm_george",

@@ -91,3 +91,14 @@ Keep everything else unchanged (music, narration, captions, duration, designs, t
 
 (0:32 lymph-node diagram: the background doubles; 0:47 physician: unclear what he holds; 0:49 apothecary: two
 stirring sticks; 0:54 bell ringer: unnatural pose.) Work in film_v5/; film_v4 and its master stay as backup.
+
+## 2026-12-13 — sound effects (verbatim)
+> а что если добавить какие то эффекты, вплане звуковые чтобы живее выглядело, например кашель в начале у моряка
+> я могу сгенерировать что надо в эвен лабс
+> давай такие эффекты как монеты и тд которые ты можешь сам сгенеритт, я сгенерю чисто человеческие
+> вот держи не делай из этого бит чисто чтобы ролик казался живее   (three ElevenLabs coughs supplied)
+
+Action: film_v5/tools/make_sfx.py — synthesised non-vocal SFX (water, ship creaks, basket and knees, flask, pestle,
+coins, rope, box hand-off, lantern snuff, hatch) + the user's three coughs, each placed once on the picture's cough
+(sailor 2.24 s under the narration at −11 dB, lane man 43.0 s, distant woman 45.4 s), not sliced on the beat.
+Music and narration untouched apart from a −0.09 dB overall trim. THE_BLACK_DEATH_FINAL_MASTER_V3_SFX.mp4.
