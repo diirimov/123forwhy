@@ -37,7 +37,7 @@ function stCaptions2() {
     cap(28.30, 30.60, ['EVERY MINUTE', 'MATTERS.'], ['MINUTE']);
     cap(31.95, 33.70, ['"WHEN DID', 'IT START?"'], ['START']);
     cap(33.90, 35.50, ['"7:42."'], ['7:42']);
-    cap(35.75, 37.45, ['A SCAN SHOWS', 'WHICH KIND IT IS.'], ['SCAN']);
+    cap(35.75, 37.45, ['THE SCAN SHOWS', 'WHICH KIND.'], ['SCAN']);
     cap(37.70, 41.05, ['SURVIVING WAS', 'ONLY THE BEGINNING.'], ['BEGINNING']);
     cap(41.40, 44.80, ['RECOVERY IS DIFFERENT', 'FOR EVERYONE.'], ['DIFFERENT']);
     cap(49.85, 52.35, ['HE HELD HIS', 'COFFEE AGAIN.'], ['COFFEE']);
