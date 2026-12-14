@@ -1,0 +1,7 @@
+{
+ "mix_lufs": -14.02,
+ "music_voice_lufs": -14.06,
+ "sfx_lufs": -29.07,
+ "true_peak_dbtp": -1.28,
+ "sfx_under_music_lu": 15.0
+}

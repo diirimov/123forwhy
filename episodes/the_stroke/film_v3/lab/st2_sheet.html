@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script><script src="../src/tt_sets.js"></script>
+<script src="../src/bd2_look.js"></script><script src="../src/bd5_hands.js"></script>
+<script src="../src/st_cast.js"></script><script src="../src/st_lib.js"></script><script src="../src/st_sets.js"></script>
+<script src="../src/st2_cast.js"></script><script src="../src/st2_body.js"></script><script src="../src/st2_sets.js"></script>
+<script>
+// V2 model sheet: #bodies (David / wife seated poses), #hands (mug grips)
+window.ready = (async () => { for (const [n, u] of [['Cinzel', '../assets/fonts/Cinzel-VF.ttf'], ['Inter', '../assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); } })();
+const ctx = document.getElementById('c').getContext('2d');
+window.renderFrame = function (t) {
+  const page = location.hash.slice(1) || 'bodies', Lt = ST_LT.kitchen;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#4a3a30'], [1, '#141010']]); ctx.fillRect(0, 0, W, H);
+  if (page === 'bodies') {
+    stFig(ctx, { x: 280, y: 520, s: 0.62, P: DAVID2, ex: { yaw: 0.25, lookX: 0.2 }, Lt, t, twist: 0.3,
+      armL: { hand: [120, 560], ang: 0.1 }, armR: { hand: [330, 520], ang: Math.PI - 0.3 } });
+    stFig(ctx, { x: 800, y: 520, s: 0.62, P: WIFE, ex: Object.assign({ yaw: -0.25, lookX: -0.2 }, ST2_EX.laughBig), Lt: ST_LT.kitchenL, t, twist: -0.3,
+      armL: { hand: [-300, 560], ang: 0.2 }, armR: { hand: [-100, 600], ang: Math.PI + 0.2 } });
+    stFig(ctx, { x: 280, y: 1320, s: 0.62, P: DAVID2, ex: ST2_EX.struggle, Lt, t, armL: { hand: [-240, 300], ang: -1.2, curl: [0.1, 0.1, 0.12, 0.15], tcurl: 0.05 }, armR: { hand: [260, -60], ang: -1.4, curl: [0.05, 0.05, 0.05, 0.05], tcurl: 0, bend: -1 } });
+    stFig(ctx, { x: 800, y: 1320, s: 0.62, P: WIFE, ex: ST2_EX.fearW, Lt: ST_LT.kitchenL, t, shrugL: 0.4, shrugR: 0.4,
+      armL: { hand: [-60, 120], ang: -1.3, curl: [0.5, 0.55, 0.6, 0.6], tcurl: 0.4 }, armR: { hand: [60, 150], ang: -1.8, curl: [0.5, 0.5, 0.55, 0.6], tcurl: 0.4 } });
+  } else if (page === 'hands') {
+    const g = (c, H) => { stMug2(c, H.x + 120, H.y + 40, 1.4, 0); };
+    stFig(ctx, { x: 540, y: 700, s: 1.1, P: DAVID2, ex: ST_EX.warm, Lt, t, armL: { hand: [-120, 420], ang: -0.2, curl: [1.0, 1.05, 1.05, 1.0], tcurl: 0.5, tang: 0.2, grip: (c, H) => stMug2(c, H.x + 140 * 1, H.y + 60, 1.0, 0) }, armR: { hand: [200, 480], ang: Math.PI - 0.4 } });
+  }
+};
+</script></body></html>

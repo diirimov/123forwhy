@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/st_cast.js"></script>
+<script src="tt_sheet.js"></script>
+<script>
+// THE STROKE model sheets: #david, #maya, #support. Every frame of the film is built from these same personas.
+window.ready = sheetFonts();
+const floor = (c, cx, cy, w) => { c.fillStyle = rg(c, cx, cy, 4, w * 0.5, [[0, 'rgba(0,0,0,0.45)'], [1, 'rgba(0,0,0,0)']]); c.save(); c.translate(cx, cy); c.scale(1, 0.16); c.beginPath(); c.arc(0, 0, w * 0.5, 0, TAU); c.fill(); c.restore(); };
+const head = (x, cx, cy, P, ex, lab, note, Lt, s = 0.62, o = {}) => cell(x, cx, cy, 330, 400, lab, c => ttFace(c, cx, cy - 30, s, P, Object.assign({ blink: 0 }, ex), Lt, 1.3, o), { note, bg: [[0, '#5a4a40'], [0.6, '#2a201c'], [1, '#0e0a08']] });
+window.renderFrame = function (t) {
+  const page = location.hash.slice(1) || 'david', Lt = ST_LT.kitchen;
+  if (page === 'david') {
+    const x = sheetInit('DAVID · ABOUT 50', 'lead · tired eyes, grey temples, humped nose, square jaw · front, 3/4, expressions');
+    head(x, 190, 400, DAVID, { yaw: 0 }, 'front', 'neutral', Lt);
+    head(x, 540, 400, DAVID, { yaw: 0.3 }, '3/4 right', 'the nose hump reads in 3/4', Lt);
+    head(x, 890, 400, DAVID, { yaw: -0.3 }, '3/4 left', 'grey at the temples', ST_LT.kitchenL);
+    head(x, 190, 880, DAVID, ST_EX.laugh, 'laugh (breakfast)', 'both sides move', Lt);
+    head(x, 540, 880, DAVID, ST_EX.fear, 'fear', 'eyes carry it', Lt);
+    head(x, 890, 880, DAVID, ST_EX.droop, 'drooping face', 'his right side (screen left) sags; forehead spared', Lt);
+    head(x, 190, 1360, DAVID, ST_EX.effort, 'rehab: effort', 'mild residual droop', ST_LT.rehab);
+    head(x, 540, 1360, DAVID, ST_EX.relief, 'rehab: a little progress', 'no full recovery promised', ST_LT.rehab);
+    cell(x, 890, 1360, 330, 400, 'full body (home)', c => { floor(c, 890, 1540, 200); ttFigure(c, 890, 1545, 0.37, Object.assign({}, DAVID, ST_FIT.david), ttIdlePose(1.3, { turn: 0.45, ex: ST_EX.warm }), Lt, 1.3); }, { note: 'slate knit, dark trousers' });
+    const sw = [['#4a6276', 'knit'], [ST_SKIN.david.base, 'skin'], ['#2e2622', 'hair (+ grey)'], ['#6a4426', 'iris (= Maya)']];
+    sw.forEach(([c_, n], i) => { const X = 80 + i * 240, Y = 1720; x.fillStyle = c_; x.beginPath(); x.roundRect(X, Y - 30, 44, 40, 8); x.fill(); sheetText(x, n, X + 56, Y - 3, { font: '600 18px Inter' }); });
+  } else if (page === 'maya') {
+    const x = sheetInit('HIS DAUGHTER · ABOUT 20', 'dark curls, his brown eyes, freckles, mustard knit · front, 3/4, expressions');
+    head(x, 190, 400, MAYA, { yaw: 0 }, 'front', 'neutral', Lt);
+    head(x, 540, 400, MAYA, { yaw: 0.3 }, '3/4 right', '', Lt);
+    head(x, 890, 400, MAYA, { yaw: -0.3 }, '3/4 left', '', ST_LT.kitchenL);
+    head(x, 190, 880, MAYA, ST_EX.laugh, 'laugh', 'breakfast', Lt);
+    head(x, 540, 880, MAYA, ST_EX.alarm, 'alarm', 'the smile stops', Lt);
+    head(x, 890, 880, MAYA, ST_EX.focus, 'focus (the call)', 'urgent, not panic', ST_LT.siren);
+    head(x, 190, 1360, MAYA, ST_EX.ask, 'answering: 7:42', '', ST_LT.hosp);
+    head(x, 540, 1360, MAYA, ST_EX.hope, 'watching rehab', 'tears, a small hope', ST_LT.rehab);
+    cell(x, 890, 1360, 330, 400, 'full body', c => { floor(c, 890, 1540, 200); ttFigure(c, 890, 1545, 0.37, Object.assign({}, MAYA, ST_FIT.maya), ttIdlePose(1.3, { turn: 0.45, ex: ST_EX.warm }), Lt, 1.3); }, { note: '' });
+  } else {
+    const x = sheetInit('SUPPORTING CAST', 'the paramedic · the ER doctor · the physiotherapist');
+    head(x, 190, 400, MEDIC, { yaw: 0.2 }, 'the paramedic', 'green uniform', ST_LT.siren);
+    head(x, 540, 400, ER_DOC, { yaw: -0.2 }, 'the ER doctor', 'navy scrubs, badge', ST_LT.hosp);
+    head(x, 890, 400, PHYSIO, { yaw: 0.2 }, 'the physiotherapist', 'teal polo', ST_LT.rehab);
+    head(x, 190, 880, ER_DOC, ST_EX.ask, '"When did it start?"', '', ST_LT.hosp);
+    head(x, 540, 880, MEDIC, ST_EX.focus, 'en route', '', ST_LT.siren);
+    head(x, 890, 880, PHYSIO, ST_EX.warm, 'encouraging', '', ST_LT.rehab);
+  }
+};
+</script></body></html>
