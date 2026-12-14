@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/beat_map.js"></script><script src="../src/core.js"></script><script src="../src/char.js"></script>
+<script>
+let ctx;
+window.ready = (async () => { ctx = document.getElementById('c').getContext('2d'); initPost(); })();
+window.renderFrame = t => {
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = vgr(ctx,0,H,[[0,'#6a5a3a'],[0.6,'#4a3a24'],[1,'#2a2014']]); ctx.fillRect(0,0,W,H);
+  const names = Object.keys(CAST); const exps = Object.keys(EXP);
+  names.forEach((n,i) => { const col_=i%5, row=Math.floor(i/5); const x=130+col_*205, y=560+row*620;
+    const ex = exps[i % exps.length];
+    fig(ctx, CAST[n], tt => idlePose(tt,{x,y,s:0.82,seed:i,face:i%2?-1:1,p:{f:E(ex),sick:i>9?0.8:0,sweat:i>9?1:0}}), t, LIGHT.sun, {slot:i});
+    ctx.fillStyle='#fff'; ctx.font='22px sans-serif'; ctx.textAlign='center'; ctx.fillText(n+' '+ex,x,y+40); });
+  // a big face
+};
+</script></body></html>

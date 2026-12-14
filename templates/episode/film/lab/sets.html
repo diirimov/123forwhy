@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/rig.js"></script><script src="../src/props.js"></script><script src="../src/fx.js"></script><script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_village.js"></script>
+<script src="../src/mg_cast.js"></script><script src="../src/mg_sets.js"></script>
+<script>
+window.ready=Promise.resolve(); initPost();
+const SC={
+ plaza(ctx,t){ skyMG(ctx,t,'night',{moonX:860,moonY:300});
+  ridge(ctx,1050,160,3,'#1c1430'); rova(ctx,540,1010,0.42,t,{fog:'#2a1e44',fogK:0.35});
+  ridge(ctx,1180,90,7,'#140e22');
+  village(ctx,t,1230,[-60,120,300,800,980,1140],0.45,{lit:0.8,fog:'#20163a',fogK:0.3});
+  ghostQueen(ctx,t,540,1250,0.62,{a:0.95,armUp:0.2});
+  crowdTorches(ctx,t,9,1200,0.7);
+  crowdField(ctx,t,[{y:1330,s:0.34,n:34,fogK:0.45,light:0.4},{y:1420,s:0.42,n:28,fogK:0.3,light:0.5},{y:1540,s:0.55,n:20,fogK:0.15,light:0.6},{y:1700,s:0.72,n:13,light:0.7}],{fog:'#1a1030'});
+  crowdTorches(ctx,t,5,1500,1.0,{seed:9});
+  const P0=persona(4,{moveset:'possess'});
+  [[220,1950,1.35,MGC.rasoa,'wings'],[880,1990,1.3,mg(12),'stamp']].forEach(([x,y,s,ch,mv],i)=>fig(ctx,ch,tt=>dancer(tt,persona(i+5),{x,y,s,move:mv,light:{x:0.5,warm:'#ffb060',rim:'#ffc080',k:1,cool:'#120820'}}),t));
+ },
+ village(ctx,t){ skyMG(ctx,t,'dusk',{sunX:200,sunY:1000});
+  ridge(ctx,1000,200,2,'#3a1e3a'); groundMG(ctx,1250,1920,t,{top:'#5a2e22',bot:'#2a120c'}); terraces(ctx,-100,1180,1000,1250,8,t,{sky:'#b06a5a',soil:'#2a3020',edge:'#4a5a2a',shoots:true});
+  village(ctx,t,1330,[60,330,760,1010],0.6,{lit:0.5});
+  figTree(ctx,560,1360,420,t,'#1e2e1e');
+  merinaHouse(ctx,170,1640,1.05,{t,seed:3,lit:0.6,side:1,rich:true}); merinaHouse(ctx,930,1660,1.0,{t,seed:8,lit:0.6,side:-1,mat:'earth'});
+  tamboho(ctx,-50,1130,1700,70); zebu(ctx,420,1760,0.5,t,1,2); bananaMG(ctx,40,1900,500,t);
+  torchPole(ctx,700,1800,300,t,1,3);
+ },
+ tomb(ctx,t){ skyMG(ctx,t,'blood',{moonX:300,moonY:350,moonR:90}); ridge(ctx,1200,150,9,'#1a0a14'); royalTomb(ctx,540,1500,0.85,t,{door:0.6,glowIn:0.4}); figTree(ctx,120,1500,600,t,'#140e14'); figTree(ctx,980,1520,560,t,'#140e14',5); },
+};
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,W,H);SC[location.hash.slice(1)||'plaza'](x,t);post(x,t,{grade:'rgba(60,30,60,0.14)',grain:0.06,vig:0.85});};
+</script></body></html>

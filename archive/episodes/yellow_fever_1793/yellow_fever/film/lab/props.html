@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/beat_map.js"></script><script src="../src/core.js"></script><script src="../src/char.js"></script><script src="../src/world.js"></script><script src="../src/bugs.js"></script>
+<script>
+let ctx;
+window.ready = (async () => { ctx = document.getElementById('c').getContext('2d'); initPost(); })();
+window.renderFrame = t => {
+  ctx.setTransform(1,0,0,1,0,0);
+  if (t < 2) { sky(ctx,t,{}); skyline(ctx,-200,900,0.8,t,{smoke:4}); houseRow(ctx,-60,4,1400,t,{seed:3,lampK:1});
+    cobbles(ctx,-50,1400,1150,1920,{}); puddle(ctx,700,1600,160,40,t);
+    fig(ctx, CAST.drRush, tt=>walkPose(tt,{X:x=>200+x*150,y:1800,s:1.1,dir:1}), t, LIGHT.sun,{slot:1});
+    fig(ctx, CAST.mother, tt=>walkPose(tt,{X:x=>800-x*100,y:1760,s:1.05,dir:-1}), t, LIGHT.sun,{slot:2});
+    swarm(ctx,t,540,1100,30,{spread:[200,120],size:2});
+  } else if (t < 4) { ctx.fillStyle = rg(ctx,540,900,50,1100,[[0,'#c89a50'],[1,'#2a1a08']]); ctx.fillRect(0,0,W,H);
+    mosquito(ctx,540,700,2.4,t,{beat:1}); mosquito(ctx,540,1400,2.4,t,{beat:0,legs:'land',fed:0.8,pAng:0.9}); }
+  else if (t < 6) { bigEye(ctx,540,960,1.4,t,{sick:0.9,sweat:1,reflect:true}); }
+  else { skinMacro(ctx,t,{welt:[540,900,1]}); mosquito(ctx,540,800,3,t,{beat:0,legs:'land',pAng:1.0}); }
+  post(ctx,t);
+};
+</script></body></html>

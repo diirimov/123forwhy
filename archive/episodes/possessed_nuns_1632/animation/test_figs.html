@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="src/core.js"></script><script src="src/figures.js"></script>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+ctx.fillStyle='#231d26';ctx.fillRect(0,0,1080,1920);
+const L={x:-0.7,warm:'#ffc27a',rim:'#ffcf8a',k:1,cool:'#0b1230'};
+drawFigure(ctx,270,700,1.0,pose({type:'nun',eyes:'down',lift:0.2,light:L,t:1}));
+drawFigure(ctx,800,700,1.0,pose({type:'nun',eyes:'possessed',glow:0.7,lift:1,tilt:0.2,turn:0.3,light:L,t:1,arms:{L:[-200,-420,'claw'],R:[220,-430,'claw']}}));
+drawFigure(ctx,270,1300,1.0,pose({type:'abbess',eyes:'wide',brow:1,lift:1,turn:-0.4,light:L,t:1,mouth:0.4}));
+drawFigure(ctx,800,1300,1.0,pose({type:'grandier',eyes:'open',lift:1,turn:0.2,light:L,t:1,arms:{L:[-60,-120,'fist'],R:[60,-120,'fist']}}));
+drawFigure(ctx,270,1880,1.0,pose({type:'priest',eyes:'open',lift:1,turn:0.25,light:L,t:1,arms:{L:[-90,-90,'book'],R:[170,-430,'cross']}}));
+drawFigure(ctx,800,1880,1.0,pose({type:'novice',eyes:'wide',brow:1,lift:1,turn:-0.3,light:L,t:1,smile:0}));
+</script></body></html>

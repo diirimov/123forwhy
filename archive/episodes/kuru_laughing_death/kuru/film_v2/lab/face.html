@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_face.js"></script>
+<script>
+window.ready=Promise.resolve();
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');x.fillStyle='#203028';x.fillRect(0,0,W,H);
+ const L=LIGHTS.fire;
+ const cases=[['w1',{}],['w1',laughEx(21.95,'lf')],['g1',laughEx(23.6,'lf')],['e1',suppressedEx(1.0,[0.98])],['m1',laughEx(29.0,'lm')],['r1',{lookX:0.3}]];
+ cases.forEach(([p,e],i)=>{const cx=270+(i%2)*540, cy=330+Math.floor(i/2)*620; x.save(); x.beginPath(); x.rect((i%2)*540,Math.floor(i/2)*620+20,540,620); x.clip(); face(x,cx,cy,0.95,PERS[p],e,L,t); x.restore();});
+ hand(x, 820, 1700, 1.3, -0.3, 1, SKIN.w1, L, {curl:0.25});hand(x, 300, 1700, 1.3, 0.3, -1, SKIN.w1, L, {curl:0.6});
+};
+</script></body></html>

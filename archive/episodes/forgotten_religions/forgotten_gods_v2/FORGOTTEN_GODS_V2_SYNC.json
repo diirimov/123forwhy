@@ -1,0 +1,2810 @@
+{
+ "title": "FORGOTTEN GODS (V2)",
+ "file": "FORGOTTEN_GODS_V2_FINAL.wav",
+ "bpm": 130.0,
+ "time_signature": "4/4",
+ "key": "F minor (+ E natural)",
+ "sample_rate": 48000,
+ "channels": 2,
+ "bit_depth": 24,
+ "duration_seconds": 62.6731,
+ "final_hit": 60.9231,
+ "beat_seconds": 0.461538,
+ "bar_seconds": 1.846154,
+ "loudness": {
+  "integrated_lufs": -10.01,
+  "true_peak_dbtp": -1.2
+ },
+ "sections": [
+  {
+   "name": "hook",
+   "start": 0.0,
+   "end": 7.3846,
+   "description": "call + echo from the first beat: punch kick, claps, 808 hats"
+  },
+  {
+   "name": "groove",
+   "start": 7.3846,
+   "end": 22.1538,
+   "description": "acid squelch joins the bass echo; shaker; stone resonator pad; a break every 4 bars"
+  },
+  {
+   "name": "ritual",
+   "start": 22.1538,
+   "end": 29.5385,
+   "description": "roles reversed: the BASS calls, the lead echoes high; chords move Db - Eb - C; offbeat stabs"
+  },
+  {
+   "name": "build",
+   "start": 29.5385,
+   "end": 36.9231,
+   "description": "the hook under a rising high-pass, snare roll, then a stutter: no breakdown, the kick keeps going"
+  },
+  {
+   "name": "drop",
+   "start": 36.9231,
+   "end": 51.6923,
+   "description": "everything: hook + octave + bells + acid wide open + stabs; triplet surprise at bar 24"
+  },
+  {
+   "name": "finale",
+   "start": 51.6923,
+   "end": 62.6731,
+   "description": "call and echo every 2 beats (double-time trading), then the last call and the final hit"
+  }
+ ],
+ "cues": [
+  {
+   "time": 0.0,
+   "bar": 1,
+   "text": "HOOK at 0.000 s: lead calls 'na . na NA- na NA-', the bass ECHOES it two octaves down"
+  },
+  {
+   "time": 2.7692,
+   "bar": 2,
+   "text": "second call climbs to Db6; the bass echo dips to the dark E natural"
+  },
+  {
+   "time": 3.6923,
+   "bar": 3,
+   "text": "hand drums enter (ghost notes, human timing)"
+  },
+  {
+   "time": 6.4615,
+   "bar": 4,
+   "text": "the call falls to E natural; tok fill"
+  },
+  {
+   "time": 7.3846,
+   "bar": 5,
+   "text": "ACID joins the echo: the bass starts to 'talk'"
+  },
+  {
+   "time": 9.2308,
+   "bar": 6,
+   "text": "rimshot accents answer the echo"
+  },
+  {
+   "time": 11.4231,
+   "bar": 7,
+   "text": "a single high bell on the call's Db6; tok fill"
+  },
+  {
+   "time": 13.6154,
+   "bar": 8,
+   "text": "ghost kick on the 'and' of 2"
+  },
+  {
+   "time": 14.3077,
+   "bar": 8,
+   "text": "BREAK on beat 4: only the lead's E and its ghost echoes; reversed clap pulls into bar 9"
+  },
+  {
+   "time": 14.7692,
+   "bar": 9,
+   "text": "the lead doubles an octave up (hard-sync) + ring-mod bells on every long note"
+  },
+  {
+   "time": 18.1154,
+   "bar": 10,
+   "text": "tok fill"
+  },
+  {
+   "time": 20.0769,
+   "bar": 11,
+   "text": "kick pickup on the last 16th"
+  },
+  {
+   "time": 21.4615,
+   "bar": 12,
+   "text": "six-stroke tok roll into the ritual"
+  },
+  {
+   "time": 22.1538,
+   "bar": 13,
+   "text": "RITUAL: the BASS now calls, the LEAD echoes; Db - Eb - C; sync stabs on the offbeats"
+  },
+  {
+   "time": 24.0,
+   "bar": 14,
+   "text": "Eb: the lead answer climbs to Eb6"
+  },
+  {
+   "time": 25.8462,
+   "bar": 15,
+   "text": "C major (the dominant): E natural in the bass"
+  },
+  {
+   "time": 28.6154,
+   "bar": 16,
+   "text": "the lead's answer lands on C6 -> back to the hook"
+  },
+  {
+   "time": 29.5385,
+   "bar": 17,
+   "text": "BUILD: hook continues while the snare roll and riser climb"
+  },
+  {
+   "time": 31.3846,
+   "bar": 18,
+   "text": "open hats on every offbeat; the snare roll doubles"
+  },
+  {
+   "time": 33.2308,
+   "bar": 19,
+   "text": "the call flips up an octave"
+  },
+  {
+   "time": 35.0769,
+   "bar": 19,
+   "text": "the stutter: the call's first note in rising 16ths"
+  },
+  {
+   "time": 36.4615,
+   "bar": 20,
+   "text": "half-bar of silence... (reversed clap)"
+  },
+  {
+   "time": 36.9231,
+   "bar": 21,
+   "text": "DROP: full hook, octave lead, bells, acid wide open, offbeat stabs"
+  },
+  {
+   "time": 39.1154,
+   "bar": 22,
+   "text": "rimshots + kick pickup"
+  },
+  {
+   "time": 42.0,
+   "bar": 23,
+   "text": "tok fill + reversed clap"
+  },
+  {
+   "time": 43.8462,
+   "bar": 24,
+   "text": "TRIPLET tok fill against the straight beat"
+  },
+  {
+   "time": 44.3077,
+   "bar": 25,
+   "text": "second half of the drop: echo even louder"
+  },
+  {
+   "time": 46.8462,
+   "bar": 26,
+   "text": "delay throw on the call"
+  },
+  {
+   "time": 49.1538,
+   "bar": 27,
+   "text": "high bell on the echo + kick pickup"
+  },
+  {
+   "time": 51.2308,
+   "bar": 28,
+   "text": "fill into the finale"
+  },
+  {
+   "time": 51.6923,
+   "bar": 29,
+   "text": "FINALE: call and echo now trade every TWO beats"
+  },
+  {
+   "time": 55.3846,
+   "bar": 31,
+   "text": "the call climbs to Db6 one last time"
+  },
+  {
+   "time": 59.0769,
+   "bar": 33,
+   "text": "last call (falls to E natural), the bass echo answers"
+  },
+  {
+   "time": 60.9231,
+   "bar": 34,
+   "text": "FINAL HIT on F: kick, sub, lead + octave, bell"
+  }
+ ],
+ "events": {
+  "impact": [
+   0.0,
+   14.7692,
+   36.9231,
+   44.3077
+  ],
+  "kick": [
+   0.0,
+   0.4615,
+   0.9231,
+   1.3846,
+   1.8462,
+   2.3077,
+   2.7692,
+   3.2308,
+   3.6923,
+   4.1538,
+   4.6154,
+   5.0769,
+   5.5385,
+   6.0,
+   6.4615,
+   6.9231,
+   7.3846,
+   7.8462,
+   8.3077,
+   8.7692,
+   9.2308,
+   9.6923,
+   10.1538,
+   10.6154,
+   11.0769,
+   11.5385,
+   12.0,
+   12.4615,
+   12.9231,
+   13.3846,
+   13.6154,
+   13.8462,
+   14.3077,
+   14.7692,
+   15.2308,
+   15.6923,
+   16.1538,
+   16.6154,
+   17.0769,
+   17.5385,
+   18.0,
+   18.4615,
+   18.9231,
+   19.3846,
+   19.8462,
+   20.0769,
+   20.3077,
+   20.7692,
+   21.2308,
+   21.6923,
+   22.1538,
+   22.6154,
+   23.0769,
+   23.5385,
+   24.0,
+   24.4615,
+   24.9231,
+   25.3846,
+   25.8462,
+   26.3077,
+   26.7692,
+   27.2308,
+   27.6923,
+   28.1538,
+   28.6154,
+   29.0769,
+   29.5385,
+   30.0,
+   30.4615,
+   30.9231,
+   31.3846,
+   31.8462,
+   32.3077,
+   32.7692,
+   33.2308,
+   33.6923,
+   34.1538,
+   34.6154,
+   35.0769,
+   35.5385,
+   36.0,
+   36.9231,
+   37.3846,
+   37.8462,
+   38.3077,
+   38.7692,
+   39.2308,
+   39.6923,
+   40.1538,
+   40.3846,
+   40.6154,
+   41.0769,
+   41.5385,
+   42.0,
+   42.4615,
+   42.9231,
+   43.3846,
+   43.8462,
+   44.3077,
+   44.7692,
+   45.2308,
+   45.6923,
+   46.1538,
+   46.6154,
+   47.0769,
+   47.5385,
+   48.0,
+   48.4615,
+   48.9231,
+   49.3846,
+   49.6154,
+   49.8462,
+   50.3077,
+   50.7692,
+   51.2308,
+   51.6923,
+   52.1538,
+   52.6154,
+   53.0769,
+   53.5385,
+   54.0,
+   54.4615,
+   54.9231,
+   55.3846,
+   55.8462,
+   56.3077,
+   56.7692,
+   57.2308,
+   57.6923,
+   58.1538,
+   58.6154,
+   59.0769,
+   59.5385,
+   60.0,
+   60.4615
+  ],
+  "clap": [
+   0.4645,
+   1.3876,
+   2.3107,
+   3.2338,
+   4.1568,
+   5.0799,
+   6.003,
+   6.9261,
+   7.8492,
+   8.7722,
+   9.6953,
+   10.6184,
+   11.5415,
+   12.4645,
+   13.3876,
+   14.3107,
+   15.2338,
+   16.1568,
+   17.0799,
+   18.003,
+   18.9261,
+   19.8492,
+   20.7722,
+   21.6953,
+   22.6184,
+   23.5415,
+   24.4645,
+   25.3876,
+   26.3107,
+   27.2338,
+   28.1568,
+   29.0799,
+   30.003,
+   30.9261,
+   31.8492,
+   32.7722,
+   33.6953,
+   34.6184,
+   35.5415,
+   36.4645,
+   37.3876,
+   38.3107,
+   39.2338,
+   40.1568,
+   41.0799,
+   42.003,
+   42.9261,
+   43.8492,
+   44.7722,
+   45.6953,
+   46.6184,
+   47.5415,
+   48.4645,
+   49.3876,
+   50.3107,
+   51.2338,
+   52.1568,
+   53.0799,
+   54.003,
+   54.9261,
+   55.8492,
+   56.7722,
+   57.6953,
+   58.6184,
+   59.5415,
+   60.4645
+  ],
+  "call": [
+   0.0,
+   1.8462,
+   3.6923,
+   5.5385,
+   7.3846,
+   9.2308,
+   11.0769,
+   12.9231,
+   14.7692,
+   16.6154,
+   18.4615,
+   20.3077,
+   23.0769,
+   24.9231,
+   26.7692,
+   28.6154,
+   29.5385,
+   31.3846,
+   33.2308,
+   36.9231,
+   38.7692,
+   40.6154,
+   42.4615,
+   44.3077,
+   46.1538,
+   48.0,
+   49.8462,
+   51.6923,
+   52.6154,
+   53.5385,
+   54.4615,
+   55.3846,
+   56.3077,
+   57.2308,
+   58.1538,
+   59.0769
+  ],
+  "echo": [
+   0.9231,
+   2.7692,
+   4.6154,
+   6.4615,
+   8.3077,
+   10.1538,
+   12.0,
+   13.8462,
+   15.6923,
+   17.5385,
+   19.3846,
+   21.2308,
+   22.1538,
+   24.0,
+   25.8462,
+   27.6923,
+   30.4615,
+   32.3077,
+   34.1538,
+   37.8462,
+   39.6923,
+   41.5385,
+   43.3846,
+   45.2308,
+   47.0769,
+   48.9231,
+   50.7692,
+   52.1538,
+   53.0769,
+   54.0,
+   54.9231,
+   55.8462,
+   56.7692,
+   57.6923,
+   58.6154,
+   60.0
+  ],
+  "fill": [
+   6.9231,
+   12.5769,
+   18.1154,
+   21.4615,
+   29.0769,
+   42.0,
+   51.2308,
+   60.4615
+  ],
+  "break": [
+   14.3077,
+   36.4615,
+   43.8462
+  ],
+  "throw": [
+   13.6154,
+   46.8462
+  ],
+  "reverse": [
+   14.2192,
+   21.6038,
+   36.3731,
+   41.9115
+  ],
+  "rim": [
+   9.5769,
+   10.5,
+   10.8462,
+   39.1154,
+   40.0385
+  ],
+  "bell": [
+   11.4231,
+   49.1538
+  ],
+  "stab_bar": [
+   22.1538,
+   24.0,
+   25.8462,
+   27.6923,
+   36.9231,
+   38.7692,
+   40.6154,
+   42.4615,
+   44.3077,
+   46.1538,
+   48.0,
+   49.8462
+  ],
+  "snare_roll": [
+   29.5385
+  ],
+  "riser": [
+   31.3846
+  ],
+  "stutter": [
+   35.0769
+  ],
+  "triplet_fill": [
+   43.8462
+  ],
+  "final_hit": [
+   60.9231
+  ]
+ },
+ "melody": [
+  {
+   "time": 0.0,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 0.2308,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 0.3462,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 0.5769,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 0.6923,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 0.9231,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 1.1538,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 1.2692,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 1.5,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 1.6154,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 1.8462,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 2.0769,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 2.1923,
+   "dur": 0.2308,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 2.4231,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 2.5385,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 2.7692,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 3.0,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 3.1154,
+   "dur": 0.2308,
+   "midi": 40,
+   "voice": "bass"
+  },
+  {
+   "time": 3.3462,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 3.4615,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 3.6923,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 3.9231,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 4.0385,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 4.2692,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 4.3846,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 4.6154,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 4.8462,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 4.9615,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 5.1923,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 5.3077,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 5.5385,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 5.7692,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 5.8846,
+   "dur": 0.2308,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 6.1154,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 6.2308,
+   "dur": 0.2308,
+   "midi": 76,
+   "voice": "lead"
+  },
+  {
+   "time": 6.4615,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 6.6923,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 6.8077,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 7.0385,
+   "dur": 0.1154,
+   "midi": 49,
+   "voice": "bass"
+  },
+  {
+   "time": 7.1538,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 7.3846,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 7.6154,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 7.7308,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 7.9615,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 8.0769,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 8.3077,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 8.5385,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 8.6538,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 8.8846,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 9.0,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 9.2308,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 9.4615,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 9.5769,
+   "dur": 0.2308,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 9.8077,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 9.9231,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 10.1538,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 10.3846,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 10.5,
+   "dur": 0.2308,
+   "midi": 40,
+   "voice": "bass"
+  },
+  {
+   "time": 10.7308,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 10.8462,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 11.0769,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 11.3077,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 11.4231,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 11.6538,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 11.7692,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 12.0,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 12.2308,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 12.3462,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 12.5769,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 12.6923,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 12.9231,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 13.1538,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 13.2692,
+   "dur": 0.2308,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 13.5,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 13.6154,
+   "dur": 0.2308,
+   "midi": 76,
+   "voice": "lead"
+  },
+  {
+   "time": 13.8462,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 14.0769,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 14.1923,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 14.4231,
+   "dur": 0.1154,
+   "midi": 49,
+   "voice": "bass"
+  },
+  {
+   "time": 14.5385,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 14.7692,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 15.0,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 15.1154,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 15.3462,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 15.4615,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 15.6923,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 15.9231,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 16.0385,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 16.2692,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 16.3846,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 16.6154,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 16.8462,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 16.9615,
+   "dur": 0.2308,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 17.1923,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 17.3077,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 17.5385,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 17.7692,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 17.8846,
+   "dur": 0.2308,
+   "midi": 40,
+   "voice": "bass"
+  },
+  {
+   "time": 18.1154,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 18.2308,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 18.4615,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 18.6923,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 18.8077,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 19.0385,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 19.1538,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 19.3846,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 19.6154,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 19.7308,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 19.9615,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 20.0769,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 20.3077,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 20.5385,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 20.6538,
+   "dur": 0.2308,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 20.8846,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 21.0,
+   "dur": 0.2308,
+   "midi": 76,
+   "voice": "lead"
+  },
+  {
+   "time": 21.2308,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 21.4615,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 21.5769,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 21.8077,
+   "dur": 0.1154,
+   "midi": 49,
+   "voice": "bass"
+  },
+  {
+   "time": 21.9231,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 22.1538,
+   "dur": 0.1154,
+   "midi": 37,
+   "voice": "bass"
+  },
+  {
+   "time": 22.3846,
+   "dur": 0.1154,
+   "midi": 37,
+   "voice": "bass"
+  },
+  {
+   "time": 22.5,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 22.7308,
+   "dur": 0.1154,
+   "midi": 39,
+   "voice": "bass"
+  },
+  {
+   "time": 22.8462,
+   "dur": 0.2308,
+   "midi": 37,
+   "voice": "bass"
+  },
+  {
+   "time": 23.0769,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 23.3077,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 23.4231,
+   "dur": 0.2308,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 23.6538,
+   "dur": 0.1154,
+   "midi": 82,
+   "voice": "lead"
+  },
+  {
+   "time": 23.7692,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 24.0,
+   "dur": 0.1154,
+   "midi": 39,
+   "voice": "bass"
+  },
+  {
+   "time": 24.2308,
+   "dur": 0.1154,
+   "midi": 39,
+   "voice": "bass"
+  },
+  {
+   "time": 24.3462,
+   "dur": 0.2308,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 24.5769,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 24.6923,
+   "dur": 0.2308,
+   "midi": 39,
+   "voice": "bass"
+  },
+  {
+   "time": 24.9231,
+   "dur": 0.1154,
+   "midi": 82,
+   "voice": "lead"
+  },
+  {
+   "time": 25.1538,
+   "dur": 0.1154,
+   "midi": 82,
+   "voice": "lead"
+  },
+  {
+   "time": 25.2692,
+   "dur": 0.2308,
+   "midi": 87,
+   "voice": "lead"
+  },
+  {
+   "time": 25.5,
+   "dur": 0.1154,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 25.6154,
+   "dur": 0.2308,
+   "midi": 82,
+   "voice": "lead"
+  },
+  {
+   "time": 25.8462,
+   "dur": 0.1154,
+   "midi": 36,
+   "voice": "bass"
+  },
+  {
+   "time": 26.0769,
+   "dur": 0.1154,
+   "midi": 36,
+   "voice": "bass"
+  },
+  {
+   "time": 26.1923,
+   "dur": 0.2308,
+   "midi": 40,
+   "voice": "bass"
+  },
+  {
+   "time": 26.4231,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 26.5385,
+   "dur": 0.2308,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 26.7692,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 27.0,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 27.1154,
+   "dur": 0.2308,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 27.3462,
+   "dur": 0.1154,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 27.4615,
+   "dur": 0.2308,
+   "midi": 88,
+   "voice": "lead"
+  },
+  {
+   "time": 27.6923,
+   "dur": 0.1154,
+   "midi": 36,
+   "voice": "bass"
+  },
+  {
+   "time": 27.9231,
+   "dur": 0.1154,
+   "midi": 36,
+   "voice": "bass"
+  },
+  {
+   "time": 28.0385,
+   "dur": 0.2308,
+   "midi": 40,
+   "voice": "bass"
+  },
+  {
+   "time": 28.2692,
+   "dur": 0.1154,
+   "midi": 37,
+   "voice": "bass"
+  },
+  {
+   "time": 28.3846,
+   "dur": 0.2308,
+   "midi": 36,
+   "voice": "bass"
+  },
+  {
+   "time": 28.6154,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 28.8462,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 28.9615,
+   "dur": 0.2308,
+   "midi": 76,
+   "voice": "lead"
+  },
+  {
+   "time": 29.1923,
+   "dur": 0.1154,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 29.3077,
+   "dur": 0.2308,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 29.5385,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 29.7692,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 29.8846,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 30.1154,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 30.2308,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 30.4615,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 30.6923,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 30.8077,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 31.0385,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 31.1538,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 31.3846,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 31.6154,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 31.7308,
+   "dur": 0.2308,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 31.9615,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 32.0769,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 32.3077,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 32.5385,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 32.6538,
+   "dur": 0.2308,
+   "midi": 40,
+   "voice": "bass"
+  },
+  {
+   "time": 32.8846,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 33.0,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 33.2308,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 33.2308,
+   "dur": 0.1154,
+   "midi": 89,
+   "voice": "lead"
+  },
+  {
+   "time": 33.4615,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 33.4615,
+   "dur": 0.1154,
+   "midi": 89,
+   "voice": "lead"
+  },
+  {
+   "time": 33.5769,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 33.5769,
+   "dur": 0.2308,
+   "midi": 92,
+   "voice": "lead"
+  },
+  {
+   "time": 33.8077,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 33.8077,
+   "dur": 0.1154,
+   "midi": 91,
+   "voice": "lead"
+  },
+  {
+   "time": 33.9231,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 33.9231,
+   "dur": 0.2308,
+   "midi": 89,
+   "voice": "lead"
+  },
+  {
+   "time": 34.1538,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 34.3846,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 34.5,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 34.7308,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 34.8462,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 36.9231,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 37.1538,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 37.2692,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 37.5,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 37.6154,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 37.8462,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 38.0769,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 38.1923,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 38.4231,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 38.5385,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 38.7692,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 39.0,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 39.1154,
+   "dur": 0.2308,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 39.3462,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 39.4615,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 39.6923,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 39.9231,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 40.0385,
+   "dur": 0.2308,
+   "midi": 40,
+   "voice": "bass"
+  },
+  {
+   "time": 40.2692,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 40.3846,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 40.6154,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 40.8462,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 40.9615,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 41.1923,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 41.3077,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 41.5385,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 41.7692,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 41.8846,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 42.1154,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 42.2308,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 42.4615,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 42.6923,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 42.8077,
+   "dur": 0.2308,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 43.0385,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 43.1538,
+   "dur": 0.2308,
+   "midi": 76,
+   "voice": "lead"
+  },
+  {
+   "time": 43.3846,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 43.6154,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 43.7308,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 43.9615,
+   "dur": 0.1154,
+   "midi": 49,
+   "voice": "bass"
+  },
+  {
+   "time": 44.0769,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 44.3077,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 44.5385,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 44.6538,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 44.8846,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 45.0,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 45.2308,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 45.4615,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 45.5769,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 45.8077,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 45.9231,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 46.1538,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 46.3846,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 46.5,
+   "dur": 0.2308,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 46.7308,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 46.8462,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 47.0769,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 47.3077,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 47.4231,
+   "dur": 0.2308,
+   "midi": 40,
+   "voice": "bass"
+  },
+  {
+   "time": 47.6538,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 47.7692,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 48.0,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 48.2308,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 48.3462,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 48.5769,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 48.6923,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 48.9231,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 49.1538,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 49.2692,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 49.5,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 49.6154,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 49.8462,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 50.0769,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 50.1923,
+   "dur": 0.2308,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 50.4231,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 50.5385,
+   "dur": 0.2308,
+   "midi": 76,
+   "voice": "lead"
+  },
+  {
+   "time": 50.7692,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 51.0,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 51.1154,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 51.3462,
+   "dur": 0.1154,
+   "midi": 49,
+   "voice": "bass"
+  },
+  {
+   "time": 51.4615,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 51.6923,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 51.9231,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 52.0385,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 52.1538,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 52.3846,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 52.5,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 52.6154,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 52.8462,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 52.9615,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 53.0769,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 53.1923,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 53.3077,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 53.3077,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 53.4231,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 53.5385,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 53.7692,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 53.8846,
+   "dur": 0.2308,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 54.0,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 54.2308,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 54.3462,
+   "dur": 0.2308,
+   "midi": 40,
+   "voice": "bass"
+  },
+  {
+   "time": 54.4615,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 54.6923,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 54.8077,
+   "dur": 0.2308,
+   "midi": 85,
+   "voice": "lead"
+  },
+  {
+   "time": 54.9231,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 55.0385,
+   "dur": 0.1154,
+   "midi": 84,
+   "voice": "lead"
+  },
+  {
+   "time": 55.1538,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 55.1538,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 55.2692,
+   "dur": 0.2308,
+   "midi": 40,
+   "voice": "bass"
+  },
+  {
+   "time": 55.3846,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 55.6154,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 55.7308,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 55.8462,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 56.0769,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 56.1923,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 56.3077,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 56.5385,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 56.6538,
+   "dur": 0.2308,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 56.7692,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 56.8846,
+   "dur": 0.1154,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 57.0,
+   "dur": 0.2308,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 57.0,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 57.1154,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 57.2308,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 57.4615,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 57.5769,
+   "dur": 0.2308,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 57.6923,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 57.9231,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 58.0385,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 58.1538,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 58.3846,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 58.5,
+   "dur": 0.2308,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 58.6154,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 58.7308,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 58.8462,
+   "dur": 0.2308,
+   "midi": 76,
+   "voice": "lead"
+  },
+  {
+   "time": 58.8462,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 58.9615,
+   "dur": 0.2308,
+   "midi": 48,
+   "voice": "bass"
+  },
+  {
+   "time": 59.0769,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 59.3077,
+   "dur": 0.1154,
+   "midi": 80,
+   "voice": "lead"
+  },
+  {
+   "time": 59.4231,
+   "dur": 0.2308,
+   "midi": 79,
+   "voice": "lead"
+  },
+  {
+   "time": 59.6538,
+   "dur": 0.1154,
+   "midi": 77,
+   "voice": "lead"
+  },
+  {
+   "time": 59.7692,
+   "dur": 0.2308,
+   "midi": 76,
+   "voice": "lead"
+  },
+  {
+   "time": 60.0,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 60.2308,
+   "dur": 0.1154,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 60.3462,
+   "dur": 0.2308,
+   "midi": 44,
+   "voice": "bass"
+  },
+  {
+   "time": 60.5769,
+   "dur": 0.1154,
+   "midi": 43,
+   "voice": "bass"
+  },
+  {
+   "time": 60.6923,
+   "dur": 0.2308,
+   "midi": 41,
+   "voice": "bass"
+  },
+  {
+   "time": 60.9231,
+   "dur": 0.6923,
+   "midi": 77,
+   "voice": "lead"
+  }
+ ],
+ "beats": [
+  0.0,
+  0.4615,
+  0.9231,
+  1.3846,
+  1.8462,
+  2.3077,
+  2.7692,
+  3.2308,
+  3.6923,
+  4.1538,
+  4.6154,
+  5.0769,
+  5.5385,
+  6.0,
+  6.4615,
+  6.9231,
+  7.3846,
+  7.8462,
+  8.3077,
+  8.7692,
+  9.2308,
+  9.6923,
+  10.1538,
+  10.6154,
+  11.0769,
+  11.5385,
+  12.0,
+  12.4615,
+  12.9231,
+  13.3846,
+  13.8462,
+  14.3077,
+  14.7692,
+  15.2308,
+  15.6923,
+  16.1538,
+  16.6154,
+  17.0769,
+  17.5385,
+  18.0,
+  18.4615,
+  18.9231,
+  19.3846,
+  19.8462,
+  20.3077,
+  20.7692,
+  21.2308,
+  21.6923,
+  22.1538,
+  22.6154,
+  23.0769,
+  23.5385,
+  24.0,
+  24.4615,
+  24.9231,
+  25.3846,
+  25.8462,
+  26.3077,
+  26.7692,
+  27.2308,
+  27.6923,
+  28.1538,
+  28.6154,
+  29.0769,
+  29.5385,
+  30.0,
+  30.4615,
+  30.9231,
+  31.3846,
+  31.8462,
+  32.3077,
+  32.7692,
+  33.2308,
+  33.6923,
+  34.1538,
+  34.6154,
+  35.0769,
+  35.5385,
+  36.0,
+  36.4615,
+  36.9231,
+  37.3846,
+  37.8462,
+  38.3077,
+  38.7692,
+  39.2308,
+  39.6923,
+  40.1538,
+  40.6154,
+  41.0769,
+  41.5385,
+  42.0,
+  42.4615,
+  42.9231,
+  43.3846,
+  43.8462,
+  44.3077,
+  44.7692,
+  45.2308,
+  45.6923,
+  46.1538,
+  46.6154,
+  47.0769,
+  47.5385,
+  48.0,
+  48.4615,
+  48.9231,
+  49.3846,
+  49.8462,
+  50.3077,
+  50.7692,
+  51.2308,
+  51.6923,
+  52.1538,
+  52.6154,
+  53.0769,
+  53.5385,
+  54.0,
+  54.4615,
+  54.9231,
+  55.3846,
+  55.8462,
+  56.3077,
+  56.7692,
+  57.2308,
+  57.6923,
+  58.1538,
+  58.6154,
+  59.0769,
+  59.5385,
+  60.0,
+  60.4615,
+  60.9231,
+  61.3846,
+  61.8462,
+  62.3077
+ ],
+ "downbeats": [
+  0.0,
+  1.8462,
+  3.6923,
+  5.5385,
+  7.3846,
+  9.2308,
+  11.0769,
+  12.9231,
+  14.7692,
+  16.6154,
+  18.4615,
+  20.3077,
+  22.1538,
+  24.0,
+  25.8462,
+  27.6923,
+  29.5385,
+  31.3846,
+  33.2308,
+  35.0769,
+  36.9231,
+  38.7692,
+  40.6154,
+  42.4615,
+  44.3077,
+  46.1538,
+  48.0,
+  49.8462,
+  51.6923,
+  53.5385,
+  55.3846,
+  57.2308,
+  59.0769,
+  60.9231
+ ]
+}

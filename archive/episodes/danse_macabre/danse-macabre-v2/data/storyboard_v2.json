@@ -1,0 +1,388 @@
+{
+ "fps": 60,
+ "frames": 3600,
+ "duration": 60.0,
+ "narration": {
+  "rate": 1.23,
+  "lines": [
+   [
+    {
+     "word": "IN",
+     "t": 0.073,
+     "col": null
+    },
+    {
+     "word": "MEDIEVAL",
+     "t": 0.163,
+     "col": "#e8c063"
+    },
+    {
+     "word": "EUROPE,",
+     "t": 0.504,
+     "col": "#e8c063"
+    }
+   ],
+   [
+    {
+     "word": "EVERYONE",
+     "t": 0.914,
+     "col": null
+    },
+    {
+     "word": "HAD",
+     "t": 1.385,
+     "col": null
+    },
+    {
+     "word": "ONE",
+     "t": 1.548,
+     "col": null
+    }
+   ],
+   [
+    {
+     "word": "FINAL",
+     "t": 1.833,
+     "col": "#e8504a"
+    },
+    {
+     "word": "DANCE...",
+     "t": 2.239,
+     "col": "#e8504a"
+    }
+   ]
+  ],
+  "title": [
+   {
+    "word": "The",
+    "t": 2.8
+   },
+   {
+    "word": "Dance",
+    "t": 2.954
+   },
+   {
+    "word": "of",
+    "t": 3.328
+   },
+   {
+    "word": "Death",
+    "t": 3.531
+   }
+  ],
+  "narration_end": 4.04
+ },
+ "shots": [
+  {
+   "name": "s01a_mirror",
+   "start_s": 0.0,
+   "end_s": 4.4138,
+   "start_frame": 0,
+   "end_frame": 265,
+   "action": "Over-the-shoulder: the king admires himself; reflection flickers to a skull on accents; on DEATH (drop) the reflection is a crowned skeleton, the glass cracks, the king recoils"
+  },
+  {
+   "name": "s01b_reaction",
+   "start_s": 4.4138,
+   "end_s": 5.2961,
+   "start_frame": 265,
+   "end_frame": 318,
+   "action": "Front close-up: the terrified king stumbles back; candles die behind him"
+  },
+  {
+   "name": "s02a_paris",
+   "start_s": 5.2961,
+   "end_s": 7.0608,
+   "start_frame": 318,
+   "end_frame": 424,
+   "action": "PARIS, 1424: foggy street, funeral procession with candles and coffin crosses; cathedral bells swing"
+  },
+  {
+   "name": "s02b_track",
+   "start_s": 7.0608,
+   "end_s": 8.8255,
+   "start_frame": 424,
+   "end_frame": 530,
+   "action": "Tracking the procession; the coffin lid jolts on the hook accent; a skeletal shadow walks with them on the wall"
+  },
+  {
+   "name": "s03a_painter",
+   "start_s": 8.8255,
+   "end_s": 10.5902,
+   "start_frame": 530,
+   "end_frame": 635,
+   "action": "Cemetery of the Holy Innocents: a painter on a ladder completes the Danse Macabre mural stroke by stroke on the beats"
+  },
+  {
+   "name": "s03b_brush",
+   "start_s": 10.5902,
+   "end_s": 12.3549,
+   "start_frame": 635,
+   "end_frame": 741,
+   "action": "Close: the brush finishes the eye socket; the painter steps back admiring"
+  },
+  {
+   "name": "s04_awaken",
+   "start_s": 12.3549,
+   "end_s": 14.1196,
+   "start_frame": 741,
+   "end_frame": 847,
+   "action": "The painted Death turns its head, steps out of the wall (fresco->real), the painter falls; Death draws the fiddle and plays the climbing run"
+  },
+  {
+   "name": "s05a_enter",
+   "start_s": 14.1196,
+   "end_s": 15.8844,
+   "start_frame": 847,
+   "end_frame": 953,
+   "action": "Throne room: Death strides in playing; the king commands on the fiddle calls; guards advance"
+  },
+  {
+   "name": "s05b_guards",
+   "start_s": 15.8844,
+   "end_s": 17.6491,
+   "start_frame": 953,
+   "end_frame": 1059,
+   "action": "Guards advance; their feet start twitching on the responses"
+  },
+  {
+   "name": "s06a_retreat",
+   "start_s": 17.6491,
+   "end_s": 19.4138,
+   "start_frame": 1059,
+   "end_frame": 1165,
+   "action": "Guards dance backwards, drop halberds, flee; the king rises in fear"
+  },
+  {
+   "name": "s06b_crown",
+   "start_s": 19.4138,
+   "end_s": 21.1785,
+   "start_frame": 1165,
+   "end_frame": 1271,
+   "action": "Close: the crown slips, falls and rings on the stone; the king begins his reluctant dance"
+  },
+  {
+   "name": "s07_duel",
+   "start_s": 21.1785,
+   "end_s": 24.7079,
+   "start_frame": 1271,
+   "end_frame": 1482,
+   "action": "Drop 2: the knight draws (shing), stomps forward, thrusts; Death flicks the sword away with the bow; it sticks in the ground"
+  },
+  {
+   "name": "s08_knight_dance",
+   "start_s": 24.7079,
+   "end_s": 26.4726,
+   "start_frame": 1482,
+   "end_frame": 1588,
+   "action": "The knight dances with heavy armoured stomps"
+  },
+  {
+   "name": "s09a_bargain",
+   "start_s": 26.4726,
+   "end_s": 28.2373,
+   "start_frame": 1588,
+   "end_frame": 1694,
+   "action": "Vault: the merchant flings open chests and offers armfuls of gold; Death shakes its head on the knocks"
+  },
+  {
+   "name": "s09b_dust",
+   "start_s": 28.2373,
+   "end_s": 30.002,
+   "start_frame": 1694,
+   "end_frame": 1800,
+   "action": "Hook returns: the gold turns to dust in his hands; horrified close-up"
+  },
+  {
+   "name": "s09c_led_away",
+   "start_s": 30.002,
+   "end_s": 31.7667,
+   "start_frame": 1800,
+   "end_frame": 1906,
+   "action": "Death takes his hand and leads him away"
+  },
+  {
+   "name": "s10_priest",
+   "start_s": 31.7667,
+   "end_s": 35.2961,
+   "start_frame": 1906,
+   "end_frame": 2118,
+   "action": "Belfry: the priest rings the bell; a gigantic skeletal shadow rises behind him and reaches; Death appears backlit in the arch; the priest hesitantly dances"
+  },
+  {
+   "name": "s11_peasant",
+   "start_s": 35.2961,
+   "end_s": 38.8255,
+   "start_frame": 2118,
+   "end_frame": 2330,
+   "action": "A peasant hides behind a hay cart; Death offers the same invitation; peasant and wife burst into a folk dance"
+  },
+  {
+   "name": "s12a_street_king",
+   "start_s": 38.8255,
+   "end_s": 39.7079,
+   "start_frame": 2330,
+   "end_frame": 2382,
+   "action": "Street A: king, guards and townsfolk dance toward the square"
+  },
+  {
+   "name": "s12b_street_others",
+   "start_s": 39.7079,
+   "end_s": 40.5902,
+   "start_frame": 2382,
+   "end_frame": 2435,
+   "action": "Street B: merchant, knight, priest, peasant dance toward the square"
+  },
+  {
+   "name": "s12c_square_in",
+   "start_s": 40.5902,
+   "end_s": 41.9138,
+   "start_frame": 2435,
+   "end_frame": 2515,
+   "action": "Three streams converge on the square; Death leaps onto the fountain"
+  },
+  {
+   "name": "s12d_breath",
+   "start_s": 41.9138,
+   "end_s": 42.3549,
+   "start_frame": 2515,
+   "end_frame": 2541,
+   "action": "One-beat breath: Death silhouetted against the moon"
+  },
+  {
+   "name": "s13a_drop",
+   "start_s": 42.3549,
+   "end_s": 44.1196,
+   "start_frame": 2541,
+   "end_frame": 2647,
+   "action": "GRAND CLIMAX: windows ignite, bells swing, cloak opens, crowd dances in sync with blurred foreground dancers"
+  },
+  {
+   "name": "s13b_lineup",
+   "start_s": 44.1196,
+   "end_s": 45.8844,
+   "start_frame": 2647,
+   "end_frame": 2753,
+   "action": "Tracking along the main cast: each dances in his own style, accents in sync"
+  },
+  {
+   "name": "s13c_feet",
+   "start_s": 45.8844,
+   "end_s": 46.7667,
+   "start_frame": 2753,
+   "end_frame": 2806,
+   "action": "Low angle: stomping feet on the kick"
+  },
+  {
+   "name": "s13d_ring",
+   "start_s": 46.7667,
+   "end_s": 47.6491,
+   "start_frame": 2806,
+   "end_frame": 2859,
+   "action": "High angle: a spinning ring of dancers around Death"
+  },
+  {
+   "name": "s14a_strip",
+   "start_s": 47.6491,
+   "end_s": 49.4138,
+   "start_frame": 2859,
+   "end_frame": 2965,
+   "action": "Crowns, helmets, chains, purses and hats fall away one per beat"
+  },
+  {
+   "name": "s14b_xform",
+   "start_s": 49.4138,
+   "end_s": 51.1785,
+   "start_frame": 2965,
+   "end_frame": 3071,
+   "action": "Flesh dissolves into skeletons one by one on the 8ths"
+  },
+  {
+   "name": "s14c_wave",
+   "start_s": 51.1785,
+   "end_s": 52.9432,
+   "start_frame": 3071,
+   "end_frame": 3177,
+   "action": "A transformation wave sweeps the entire crowd"
+  },
+  {
+   "name": "s15_moon",
+   "start_s": 52.9432,
+   "end_s": 56.4726,
+   "start_frame": 3177,
+   "end_frame": 3388,
+   "action": "Epic wide: the whole town dancing on streets and rooftops under an enormous moon; Death on the highest ridge"
+  },
+  {
+   "name": "s16_reveal",
+   "start_s": 56.4726,
+   "end_s": 60,
+   "start_frame": 3388,
+   "end_frame": 3600,
+   "action": "Pull back: the scene becomes the mural on the cemetery wall; the painted Death turns to the viewer on the final hit; push in; knocks; loop to the mirror"
+  }
+ ],
+ "captions": [
+  {
+   "text": "PARIS, 1424.",
+   "start_s": 5.416,
+   "end_s": 8.061
+  },
+  {
+   "text": "THE CEMETERY OF THE HOLY INNOCENTS",
+   "start_s": 8.876,
+   "end_s": 11.79
+  },
+  {
+   "text": "NOT THE KING.",
+   "start_s": 19.464,
+   "end_s": 21.098
+  },
+  {
+   "text": "NOT THE KNIGHT.",
+   "start_s": 24.708,
+   "end_s": 26.393
+  },
+  {
+   "text": "NOT THE RICH.",
+   "start_s": 28.287,
+   "end_s": 31.002
+  },
+  {
+   "text": "NOT THE CHURCH.",
+   "start_s": 33.531,
+   "end_s": 35.216
+  },
+  {
+   "text": "NOT THE POOR.",
+   "start_s": 37.061,
+   "end_s": 38.746
+  },
+  {
+   "text": "EVERYONE DANCES.",
+   "start_s": 43.237,
+   "end_s": 45.804
+  },
+  {
+   "text": "DEATH MAKES EVERYONE EQUAL.",
+   "start_s": 49.414,
+   "end_s": 52.863
+  },
+  {
+   "text": "NOW IT'S YOUR TURN.",
+   "start_s": 57.846,
+   "end_s": 60
+  }
+ ],
+ "sfx": {
+  "mirror_crack": 3.5314,
+  "halberds": 18.5314,
+  "crown_ring": 19.8549,
+  "sword_draw": 21.1785,
+  "sword_clang": 23.7229,
+  "sword_lands": 24.0461,
+  "gold_to_dust": 28.2373,
+  "church_bell": 31.7667,
+  "transform_puffs": 49.4138
+ }
+}

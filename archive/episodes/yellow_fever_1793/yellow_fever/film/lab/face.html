@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/beat_map.js"></script><script src="../src/core.js"></script><script src="../src/char.js"></script>
+<script>
+let ctx;
+window.ready = (async () => { ctx = document.getElementById('c').getContext('2d'); initPost(); })();
+window.renderFrame = t => {
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#3a3020'; ctx.fillRect(0,0,W,H);
+  const list=[['father','neutral',0,0.3],['father','sick',0.9,0.3],['mother','fear',0,-0.4],['girl','grief',0,0.2],['drRush','focus',0,0.5],['father','dying',1,-0.2]];
+  list.forEach(([n,e,sk,tu],i)=>{ ctx.save(); ctx.translate(270+(i%2)*540, 330+Math.floor(i/2)*620); ctx.scale(4.2,4.2); ctx.strokeStyle=INK; ctx.lineWidth=1.3; ctx.lineJoin='round';
+    drawHead(ctx, CAST[n], {turn:tu,f:E(e),sick:sk,sweat:sk,t, tears: e==='grief'?1:0}); ctx.restore(); });
+};
+</script></body></html>

@@ -1,0 +1,42 @@
+[
+ {
+  "name": "G1_jaw_bounce",
+  "accent_contrast": 6.6,
+  "onset_cv": 1.47,
+  "pulse": 0.258,
+  "bass_sync": 1.0,
+  "lead_sync": 0.73,
+  "interplay": 0.9,
+  "lead_events_per_bar": 6.5
+ },
+ {
+  "name": "G2_block_shuffle",
+  "accent_contrast": 6.47,
+  "onset_cv": 1.67,
+  "pulse": 0.255,
+  "bass_sync": 1.0,
+  "lead_sync": 0.57,
+  "interplay": 1.0,
+  "lead_events_per_bar": 7.0
+ },
+ {
+  "name": "G3_bronze_stopstart",
+  "accent_contrast": 8.0,
+  "onset_cv": 1.96,
+  "pulse": 0.252,
+  "bass_sync": 1.0,
+  "lead_sync": 0.64,
+  "interplay": 0.64,
+  "lead_events_per_bar": 5.5
+ },
+ {
+  "name": "G4_berimbau_halftime",
+  "accent_contrast": 3.57,
+  "onset_cv": 1.08,
+  "pulse": 0.279,
+  "bass_sync": 1.0,
+  "lead_sync": 0.5,
+  "interplay": 1.0,
+  "lead_events_per_bar": 8.0
+ }
+]
