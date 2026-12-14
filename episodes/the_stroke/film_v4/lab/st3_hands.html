@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script><script src="../src/tt_sets.js"></script>
+<script src="../src/bd2_look.js"></script><script src="../src/bd5_hands.js"></script>
+<script src="../src/st_cast.js"></script><script src="../src/st_lib.js"></script><script src="../src/st_sets.js"></script>
+<script src="../src/st2_cast.js"></script><script src="../src/st2_body.js"></script><script src="../src/st2_sets.js"></script><script src="../src/st3_hands.js"></script>
+<script>
+window.ready = (async () => { for (const [n, u] of [['Inter', '../assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); } })();
+const ctx = document.getElementById('c').getContext('2d');
+window.renderFrame = function (t) {
+  const page = location.hash.slice(1) || 'a', S = DAVID2.skin, SW = WIFE.skin;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#6a5a50'], [1, '#2a2020']]); ctx.fillRect(0, 0, W, H);
+  if (page === 'a') {
+    // two hands cupping a mug, big
+    stMug2(ctx, 540, 620, 2.4, 0, { handle: 1, t }); st3MugWrap(ctx, 540, 620, 2.4, -1, SW, { v: 0.48 }); st3MugWrap(ctx, 540, 620, 2.4, 1, SW, { v: 0.5, wrap: 0.85 });
+    // handle grip
+    stMug2(ctx, 300, 1180, 2.0, 0, { handle: -1, t }); st3HandleGrip(ctx, 300, 1180, 2.0, -1, S);
+    // single hand wrap, right side
+    stMug2(ctx, 760, 1180, 2.0, 0, { handle: -1, t }); st3MugWrap(ctx, 760, 1180, 2.0, 1, S, { v: 0.45 });
+    // dorsal hands: flat, relaxed, curled
+    st3HandTop(ctx, { x: 120, y: 1500, ang: 0, s: 1.6, S, curl: [0.05, 0.05, 0.08, 0.1], tcurl: 0.1 });
+    st3HandTop(ctx, { x: 500, y: 1500, ang: 0, s: 1.6, S, curl: [0.35, 0.4, 0.45, 0.5], tcurl: 0.3 });
+    st3HandTop(ctx, { x: 800, y: 1600, ang: -0.5, s: 1.3, S: SW, curl: [0.9, 0.95, 0.95, 0.95], tcurl: 0.6, mir: -1 });
+    st3HandTop(ctx, { x: 150, y: 1820, ang: 0.2, s: 1.4, S: SW, curl: [0.2, 0.2, 0.25, 0.3], tcurl: 0.2, sq: 0.35 });
+  } else if (page === 'b') {
+    const ear = [-146, -292], PG = st3PhoneGeom(ear[0], ear[1], 1.0, -1, { ang: 0.3 });
+    const o = { x: 540, y: 1100, s: 1.5, P: WIFE, ex: Object.assign({}, ST2_EX.urgent, { yaw: -0.18, lookX: -0.4, roll: 0.07 }), Lt: ST_LT.kitchenL, t, armR: null,
+      armL: { elbow: [-205, 200], hand: PG.wrist, custom: (c) => st3PhoneHand(c, ear[0], ear[1], 1.0, -1, WIFE.skin, { ang: 0.3 }) } };
+    stFig(ctx, o);
+    ctx.fillStyle = 'red'; for (const q of [PG.P(0, -104), PG.P(0, 158), PG.wrist]) { const s_ = st2Pt(o, q[0], q[1]); ctx.beginPath(); ctx.arc(s_[0], s_[1], 10, 0, TAU); ctx.fill(); }
+  }
+};
+</script></body></html>
