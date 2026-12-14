@@ -6,3 +6,5 @@ distil it into PRODUCTION_MEMORY.md (§0 rule) and run `bash tools/check_memory.
 
 | Date | Version | User said | Change (commit) |
 |---|---|---|---|
+| 2026-12-14 | hooks A/B/C | chose hook A | full track rendered (fad153b) |
+| 2026-12-14 | brief | "THE STROKE — 60s vertical medical story, V1": 9 scenes, captions, BE FAST ending, medical rules | V1 built and delivered |

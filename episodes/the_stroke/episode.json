@@ -1,21 +1,21 @@
 {
  "slug": "the_stroke",
  "title": "The Stroke",
- "year": "",
+ "year": "present day",
  "created": "2026-12-14",
  "production_rev": "c7f94d9",
- "status": "research",
+ "status": "v1 delivered",
  "soundtrack": {
-  "approved": false,
-  "file": null,
-  "bpm": null,
-  "preview": null
+  "approved": true,
+  "file": "music/THE_STROKE_FINAL.wav",
+  "bpm": 128,
+  "preview": "music/hooks/hook_A.wav"
  },
  "film": {
-  "final": null,
-  "frames": null,
-  "duration_s": null
+  "final": "THE_STROKE_V1_1080P60.mp4",
+  "frames": 3600,
+  "duration_s": 60.0
  },
- "engine": "gen2 (Dead Queen V2 stack)",
+ "engine": "Black Death film_v5 stack (tt_face rig, bd2_look, stArm)",
  "narration_voice": "bm_george"
 }
