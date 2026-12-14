@@ -1,29 +1,32 @@
 {
- "slug": "the_stroke",
- "title": "The Stroke",
- "year": "present day",
- "created": "2026-12-14",
- "production_rev": "c7f94d9",
- "status": "v2 delivered (awaiting review)",
- "soundtrack": {
-  "approved": true,
-  "file": "music/THE_STROKE_FINAL.wav",
-  "bpm": 128,
-  "preview": "music/hooks/hook_A.wav"
- },
- "film": {
-  "final": "THE_STROKE_V1_1080P60.mp4",
-  "frames": 3600,
-  "duration_s": 60.0
- },
- "engine": "Black Death film_v5 stack (tt_face rig, bd2_look, stArm)",
- "narration_voice": "bm_george",
- "v2": {
-  "soundtrack": "music_v2/THE_STROKE_V2_FINAL.wav",
-  "film": "THE_STROKE_V2_1080P60.mp4",
-  "frames": 3825,
-  "duration_s": 63.75,
-  "engine": "film_v2: st2_body (torso/arm/hand system on bd5_hands + tt_face), st2_sets, st2_med, st2_shots_a..d",
-  "mix": "film_v2/FILM_MIX.wav (music V2 + narration duck 5 dB + SFX stem 14 LU under)"
- }
+  "slug": "the_stroke",
+  "title": "The Stroke",
+  "year": "present day",
+  "created": "2026-12-14",
+  "production_rev": "c7f94d9",
+  "status": "v2 delivered (awaiting review)",
+  "soundtrack": {
+    "approved": true,
+    "file": "music/THE_STROKE_FINAL.wav",
+    "bpm": 128,
+    "preview": "music/hooks/hook_A.wav"
+  },
+  "film": {
+    "final": "THE_STROKE_V1_1080P60.mp4",
+    "frames": 3600,
+    "duration_s": 60.0
+  },
+  "engine": "Black Death film_v5 stack (tt_face rig, bd2_look, stArm)",
+  "narration_voice": "bm_george",
+  "v2": {
+    "soundtrack": "music_v2/THE_STROKE_V2_FINAL.wav",
+    "film": "THE_STROKE_V2_1080P60.mp4",
+    "frames": 3825,
+    "duration_s": 63.75,
+    "engine": "film_v2: st2_body (torso/arm/hand system on bd5_hands + tt_face), st2_sets, st2_med, st2_shots_a..d",
+    "mix": "film_v2/FILM_MIX.wav (music V2 + narration duck 5 dB + SFX stem 14 LU under)",
+    "final": "THE_STROKE_V2_1080P60.mp4",
+    "loudness_after_aac": "-14.0 LUFS, -1.3 dBFS",
+    "size_bytes": 62966429
+  }
 }
