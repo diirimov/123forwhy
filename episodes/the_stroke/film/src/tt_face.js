@@ -39,7 +39,8 @@ const TT_PERS = {
 // default (neutral) expression. New tetanus channels: lock, strain, clench, risus, neck, veins, flush, pallor, cyan,
 // spasm, soot (per shot), lift (upper-lip lift on one side: asymmetry of a grimace)
 const TT_EX0 = { jaw: 0, smile: 0, cheek: 0, browIn: 0, browUp: 0, browDown: 0, open: 1, openL: null, openR: null, squint: 0, lookX: 0, lookY: 0, tear: 0, stream: 0, yaw: 0, pitch: 0, roll: 0, shoulders: 0, breath: 0, flare: 0, sweat: 0, blink: 0, wide: 0, press: 0, frown: 0, teethOnly: 0, bob: 0, browKick: 0, asym: 0, nostril: 0, lip: 0,
-    lock: 0, strain: 0, clench: 0, risus: 0, neck: 0, veins: 0, flush: 0, pallor: 0, cyan: 0, spasm: 0, lift: 0, chew: 0 };
+    lock: 0, strain: 0, clench: 0, risus: 0, neck: 0, veins: 0, flush: 0, pallor: 0, cyan: 0, spasm: 0, lift: 0, chew: 0,
+    droop: 0, dSide: 1 };   // THE STROKE: droop = one-sided lower-face weakness (central facial palsy) on side dSide (-1 / +1); the forehead is spared
 // straight hair as strands: a tile of fine strokes, made once per colour
 const TT_STRANDS = {};
 function ttStrandTile(colr) {
@@ -167,6 +168,9 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
         ctx.fillStyle = rg(ctx, cx, cy, 2, 52, [[0, col(S.light, 0.16 + 0.32 * ck * (sd * lx > 0 ? 1 : 0.5))], [1, col(S.light, 0)]]); ctx.fillRect(-300, -300, 600, 600);
         ctx.fillStyle = rg(ctx, cx, cy + 14, 2, 64, [[0, col('#d0504a', 0.12 + 0.22 * e.flush + (P.female ? 0.06 : 0))], [1, col('#d0504a', 0)]]); ctx.fillRect(-300, -300, 600, 600);
     }
+    if (e.droop > 0.01) { const dr = clamp(e.droop), sd = e.dSide || 1;   // THE STROKE: the weak cheek hangs: its apple loses the light and a soft shadow pools low beside the mouth
+        ctx.fillStyle = rg(ctx, sd * 84 + fx(36), 64, 2, 56, [[0, col(S.dark, 0.16 * dr)], [1, col(S.dark, 0)]]); ctx.fillRect(-300, -300, 600, 600);
+        ctx.fillStyle = rg(ctx, sd * 92 + fx(36), 150 + 10 * j, 2, 58, [[0, col(S.dark, 0.26 * dr)], [1, col(S.dark, 0)]]); ctx.fillRect(-300, -300, 600, 600); }
     if (P.freckles) { const r = rngFrom(P.seed || 5); ctx.fillStyle = col(S.dark, 0.28 * P.freckles); for (let k = 0; k < 34; k++) { const sd = k % 2 ? 1 : -1, px = sd * (30 + r() * 70) + fx(42), py = 30 + r() * 50; ellipse(ctx, px, py, 2.2, 2); ctx.fill(); } }
     // forehead + nose-bridge highlight
     ctx.fillStyle = rg(ctx, lx * 30 + fx(20), -140, 4, 110, [[0, col(S.light, 0.35)], [1, col(S.light, 0)]]); ctx.fillRect(-300, -300, 600, 600);
@@ -189,7 +193,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     const mcx0 = 46 + 22 * sm + 46 * rs + 6 * j, mcy0 = 124 - 14 * sm - 22 * rs + 6 * j * (1 - sm);
     for (const sd of [-1, 1]) {
         const aS_ = (P.asymSide ?? 1) * sd * rs, mcx = mcx0 * (1 + 0.08 * aS_), mcy = mcy0 - 7 * aS_;
-        const a = (1 + 0.3 * aS_) * (0.08 + 0.26 * smF + 0.14 * P.age + 0.12 * rs) * (o.small ? (P.child ? 0.25 : 0.45) : 1) * (P.child ? 0.18 : 1);   // V3: a child's smile has no adult folds
+        const a = (1 + 0.3 * aS_) * (0.08 + 0.26 * smF + 0.14 * P.age + 0.12 * rs) * (o.small ? (P.child ? 0.25 : 0.45) : 1) * (P.child ? 0.18 : 1) * (sd === e.dSide ? 1 - 0.85 * clamp(e.droop) : 1);   // V3: a child's smile has no adult folds; THE STROKE: the fold flattens on the weak side
         ctx.strokeStyle = col(S.dark, a); ctx.lineWidth = 3 + 1.5 * smF + 1.5 * rs; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(sd * 36 + fx(48), 78); ctx.quadraticCurveTo(sd * (mcx + 22 - 10 * rs) + fx(44), 94 - 6 * smF, sd * (mcx + 10 + 6 * smF) + fx(42), mcy + 8 + 12 * j); ctx.stroke();
         ctx.strokeStyle = col(S.light, 0.18 * smF); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(sd * 44 + fx(48), 70); ctx.quadraticCurveTo(sd * (mcx + 36) + fx(44), 88, sd * (mcx + 24) + fx(42), mcy + 8); ctx.stroke();
@@ -392,8 +396,9 @@ function ttEye(ctx, P, e, sd, fx, Lt, t, w) {
     const cx = sd * 64 + fx(38), cy = -2 - 6 * e.cheek;
     const blink = clamp(e.blink);
     const sq = clamp(e.squint + e.cheek * 0.35 + e.smile * 0.15);
-    let op = ((sd < 0 ? (e.openL ?? e.open) : (e.openR ?? e.open)) * (1 - 0.5 * sq) + e.wide * 0.55) * (1 - blink);
-    const ew = 32 * sz * w, ih = -16 * sz * op * (P.eyeH || 1), lo = (12 * op - sq * 13) * sz * (P.eyeH || 1), oc = cy - 2 + sq * 3 + (P.eyeTilt || 0) * 7;
+    const dW = sd === (e.dSide || 1) ? clamp(e.droop) : 0;   // THE STROKE: on the weak side the lid hangs a little and the lower lid sags
+    let op = ((sd < 0 ? (e.openL ?? e.open) : (e.openR ?? e.open)) * (1 - 0.5 * sq) * (1 - 0.3 * dW) + e.wide * 0.55 * (1 - 0.5 * dW)) * (1 - blink);
+    const ew = 32 * sz * w, ih = -16 * sz * op * (P.eyeH || 1), lo = (12 * op - sq * 13 + 5 * dW) * sz * (P.eyeH || 1), oc = cy - 2 + sq * 3 + (P.eyeTilt || 0) * 7;
     const xi = cx - sd * ew * 0.95, xo = cx + sd * ew;
     const upper = () => { ctx.moveTo(xi, cy + 2); ctx.bezierCurveTo(cx - sd * ew * 0.4, cy + ih * 1.25, cx + sd * ew * 0.45, cy + ih * 1.2, xo, oc); };
     const lower = () => { ctx.bezierCurveTo(cx + sd * ew * 0.4, cy + Math.max(lo, ih * 0.2 + 2) * 1.1, cx - sd * ew * 0.45, cy + Math.max(lo, ih * 0.2 + 2) * 1.05, xi, cy + 2); };
@@ -455,11 +460,11 @@ function ttNose(ctx, P, e, fx, Lt) {
     ctx.fillStyle = rg(ctx, nx + lx * 6, 62, 2, 30, [[0, S.light], [0.6, S.base], [1, shade(S.base, 0.2)]]); ellipse(ctx, nx, 70, 24 * nw, 20); ctx.fill();
     ctx.fillStyle = `rgba(255,236,210,0.28)`; ellipse(ctx, nx + lx * 7, 62, 7, 5); ctx.fill();
     // nostrils
-    for (const sd of [-1, 1]) { ctx.fillStyle = '#1a0c08'; ellipse(ctx, nx + sd * 15 * nw * fl, 86, 8 * nw * fl, 4.5, sd * 0.35); ctx.fill(); }
+    for (const sd of [-1, 1]) { ctx.fillStyle = col(S.dark, 0.62); ellipse(ctx, nx + sd * 15 * nw * fl, 86, 6.2 * nw * fl, 3.4, sd * 0.35); ctx.fill(); }   // THE STROKE: softer, smaller nostrils (the near-black pair read as a moustache)
     // alar crease
     ctx.strokeStyle = col(S.dark, 0.5); ctx.lineWidth = 2.5; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(nx + sd * 28 * nw * fl, 76, 16 * nw, sd > 0 ? -1.2 : Math.PI + 1.2, sd > 0 ? 1.4 : Math.PI - 1.4, sd < 0); ctx.stroke(); }
     // philtrum shadow
-    ctx.fillStyle = rg(ctx, nx * 0.8, 102, 2, 16, [[0, col(S.dark, P.female ? 0.14 : 0.3)], [1, col(S.dark, 0)]]); ellipse(ctx, nx * 0.8, 102, 12, 14 - 6 * nL); ctx.fill();
+    ctx.fillStyle = rg(ctx, nx * 0.8, 102, 2, 16, [[0, col(S.dark, P.female ? 0.1 : 0.16)], [1, col(S.dark, 0)]]); ellipse(ctx, nx * 0.8, 102, 12, 14 - 6 * nL); ctx.fill();
     ctx.restore();
 }
 // the mouth. Besides speech/smile/laugh shapes it draws the tetanus grin: lips retracted off clenched teeth (both
@@ -479,6 +484,8 @@ function ttMouth(ctx, P, e, fx, Lt, t, j, sm) {
     // the upper lip is lifted on that side, and the asymmetry flickers with the spasm.
     const aS = (P.asymSide ?? 1), rA = (rs * 0.9 + cl * 0.3) * (1 + 0.25 * Math.sin(t * 3.1 + 1)) + (e.lift || 0);
     const L_ = [mx - cw * (1 - 0.07 * rA * aS), cy + e.asym * 14 + dr_ + tw(4) + 6 * rA * aS], R_ = [mx + cw * (1 + 0.09 * rA * aS), cy - e.asym * 14 + dr_ + tw(5) - 7 * rA * aS];
+    if (e.droop > 0.01) { const dr = clamp(e.droop), C = (e.dSide || 1) < 0 ? L_ : R_;   // THE STROKE: the weak corner sags and does not follow a smile
+        C[1] += (20 + 14 * sm + 22 * rs) * dr; C[0] -= (e.dSide || 1) * (5 + 10 * sm) * dr; }
     const open = Math.max(clamp((loI - upI - 9) / 20), ret > 0.05 ? 1 : 0);
     const flat = ret * 0.55 + rs * 0.45;                                                     // the grin's inner edges flatten (rectangular)
     const cav = () => { ctx.beginPath(); ctx.moveTo(L_[0], L_[1]); ctx.bezierCurveTo(mx - cw * (0.6 + flat * 0.3), upI - 2, mx + cw * (0.6 + flat * 0.3), upI - 2, R_[0], R_[1]); ctx.bezierCurveTo(mx + cw * (0.75 + flat * 0.2), loI + 2 + 10 * j, mx - cw * (0.75 + flat * 0.2), loI + 2 + 10 * j, L_[0], L_[1]); ctx.closePath(); };
