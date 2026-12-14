@@ -8,7 +8,7 @@ are untouched; V3 lives in `film_v3/` and renders `THE_STROKE_V3_1080P60.mp4` (6
 ## Deliverables
 | File | Spec |
 |---|---|
-| `THE_STROKE_V3_1080P60.mp4` | see "Verified specs" below |
+| `THE_STROKE_V3_1080P60.mp4` | 1080×1920, 60/1 CFR, 3825 frames, 63.75 s, H.264 High, AAC 320k 48 kHz; −14.0 LUFS, −1.4 dBFS after AAC; 67.2 MB |
 | `film_v3/FILM_MIX.wav` | music V2 (unchanged) + the opening line (5 dB duck under the voice only) + SFX V3 |
 | `film_v3/assets/audio/SFX_V3.wav` | synthesised SFX stem, 15 LU under the music (`film_v3/tools/sfx_v3.py`) |
 | `film_v3/SUBTITLE_TIMING_REPORT.md` | caption timing check (16 captions) |
@@ -74,6 +74,12 @@ are untouched; V3 lives in `film_v3/` and renders `THE_STROKE_V3_1080P60.mp4` (6
 - Final breakfast: a fingertip on the handle, the lift-off clink and a small slosh.
 - A soft whoosh as each B.E. FAST card slides in.
 - No voices.
+
+## QC
+- ffprobe: 3825 frames, 60/1, 63.750 s. Loudness after AAC: −14.0 LUFS, peak −1.4 dBFS.
+- blackdetect: one intentional 0.12 s black at 11.20 s, the dive through the pupil (unchanged from V2).
+- The contact sheet of the encoded file matches the previews.
+- Caption report: the ER captions are short by design (as in V2).
 
 ## Sync (time → music → picture)
 | t (s) | music | picture |
