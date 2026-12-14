@@ -4,7 +4,7 @@
   "year": "present day",
   "created": "2026-12-14",
   "production_rev": "c7f94d9",
-  "status": "v3 delivered (awaiting review)",
+  "status": "v4 delivered (awaiting review)",
   "soundtrack": {
     "approved": true,
     "file": "music/THE_STROKE_FINAL.wav",
@@ -38,5 +38,14 @@
     "mix": "film_v3/FILM_MIX.wav (music V2 + narration duck 5 dB + SFX V3 15 LU under)",
     "loudness_after_aac": "-14.0 LUFS, -1.4 dBFS",
     "size_bytes": 67190911
+  },
+  "v4": {
+    "change": "compact handle-grip hand (user: the hand looked like a foot)",
+    "film": "THE_STROKE_V4_1080P60.mp4",
+    "frames": 3825,
+    "duration_s": 63.75,
+    "mix": "film_v3/FILM_MIX.wav (unchanged)",
+    "loudness_after_aac": "-14.0 LUFS, -1.4 dBFS",
+    "size_bytes": 67222044
   }
 }

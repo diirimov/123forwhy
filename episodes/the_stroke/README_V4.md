@@ -25,3 +25,9 @@ untouched; V4 lives in `film_v4/` and renders `THE_STROKE_V4_1080P60.mp4`.
 - Segments 0, 6 and 7 were re-rendered from `film_v4`. The other segments are V3's, which are frame-identical
   because their shots did not change.
 - The audio is `film_v3/FILM_MIX.wav`, unchanged.
+
+## QC
+- 1080×1920, 60/1 CFR, 3825 frames, 63.75 s, 67.2 MB.
+- Loudness after AAC: −14.0 LUFS, peak −1.4 dBFS.
+- blackdetect: the only black is the intentional 0.12 s at 11.2 s (the dive through the pupil, as in V3).
+- Frames 0.1, 49.4, 50.9 and 63.7 s of the encoded file show the new hand.
