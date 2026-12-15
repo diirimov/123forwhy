@@ -84,12 +84,15 @@ Close to the river, a red under-light.
 
 ## Known weak spots (honest)
 
-- **The two narration subtitle pages** run at the voice's speed (19 and 12 chars/s; 2.05 s and 1.17 s on screen),
-  because they reveal word by word on the measured voice onsets. The two story captions pass every §5 check
-  (`SUBTITLE_TIMING_REPORT.md`).
+- **The two narration subtitle pages** run at the voice's speed (19.6 and 12 chars/s; 1.99 s and 1.17 s on screen),
+  because they reveal word by word on the measured voice onsets.
+- **The two story captions are 2.05 s and 2.04 s**, a hair under the 2.1 s house minimum (at 12 chars/s). The quay
+  and Pharaoh shots are each 2.24 s between beat-locked cuts, and every text now enters about 0.1 s after a cut and
+  has fully faded out before the next cut, so nothing is ever carried across a cut (`SUBTITLE_TIMING_REPORT.md`).
 
 - **Full-body figures** are still stiff (see `lab/cast.html`, page 2). The preview avoids them: busts, hands, a silhouette.
-- **Pharaoh's turn is a 2.5D yaw.** The nemes does not rotate with the face, so the turn is sold by the exit move.
+- **Pharaoh's turn is a 2.5D yaw.** The nemes barely rotates with the face, so the yaw is capped at 0.3 (a 3/4 look
+  away, eyes leading) and the turn is sold by the exit move.
 - **The S2a insert** uses long straight forearms from the frame corners.
 - **Women's linen sheaths** read a little flat below the collar.
 - **No eyes or ears on the result.** The film was reviewed through still frames and contact sheets only; motion and

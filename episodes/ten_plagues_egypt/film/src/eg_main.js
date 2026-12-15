@@ -35,10 +35,10 @@ function renderShotPost(dst, t) {
     dst.save(); dst.translate(W / 2, H * 0.45); dst.scale(z, z); dst.translate(-W / 2, -H * 0.45); dst.drawImage(SCENE, 0, 0); dst.restore();
     return sh;
 }
-// ---------------------------------------------------------------- the title: the drop (3.582) → 5.95
+// ---------------------------------------------------------------- the title: the drop (3.582) → 5.84, gone by 6.24 (before the 6.269 cut)
 // letters drop in one by one with a crimson-gold flare, a light sweep runs across the gold, a winged sun disc opens
 // above, the subtitle is typed: "According to the Book of Exodus." (the biblical account, not verified history)
-const TITLE_L = [['THE 10 PLAGUES', 96, -58], ['OF EGYPT', 120, 62]], TITLE_Y = 380, TITLE_T1 = 5.95;
+const TITLE_L = [['THE 10 PLAGUES', 96, -58], ['OF EGYPT', 120, 62]], TITLE_Y = 380, TITLE_T1 = 5.84;
 function titleLetters(ctx) {
     const out = []; let n = 0;
     TITLE_L.forEach(([ln, size0, yy], li) => { let size = size0;
@@ -70,7 +70,7 @@ function egWingedSun(ctx, x, y, s, open, a) {
 function drawFilmTitle(ctx, t) {
     const t0 = DROP, t1 = TITLE_T1; if (t < t0 - 0.01 || t > t1 + 0.6) return;
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-    const bandA = easeOut(span(t, t0, t0 + 0.18), 2) * (1 - easeIn(span(t, t1 + 0.05, t1 + 0.45), 2));
+    const bandA = easeOut(span(t, t0, t0 + 0.18), 2) * (1 - easeIn(span(t, t1, t1 + 0.4), 2));
     const y = TITLE_Y, g = ctx.createLinearGradient(0, y - 300, 0, y + 300); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.28, `rgba(6,8,26,${0.62 * bandA})`); g.addColorStop(0.72, `rgba(6,8,26,${0.62 * bandA})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 300, W, 600);
     ctx.translate(W / 2, y); const drift = 1 + 0.025 * span(t, t0, t1); ctx.scale(drift, drift);
     const outA = 1 - easeIn(span(t, t1, t1 + 0.4), 2);
@@ -164,8 +164,8 @@ window.renderFrame = function (t) {
 // beat 2), then one caption per beat of story. Never changed on a cut frame (cuts: 1.791 2.687 3.582 6.269 8.507).
 function egCaptions() {
     const R = '#ff5a46';
-    cap(0.16, 2.21, ['According to Exodus,', 'ten plagues struck'], ['plagues'], { hlCol: R, wordTimes: [[0.17, 0.62, 0.76], [1.34, 1.55, 2.0]] });
+    cap(0.16, 2.15, ['According to Exodus,', 'ten plagues struck'], ['plagues'], { hlCol: R, wordTimes: [[0.17, 0.62, 0.76], [1.34, 1.55, 2.0]] });
     cap(2.25, 3.42, ['ancient Egypt.'], ['Egypt'], { wordTimes: [[2.26, 2.72]] });
-    cap(6.37, 8.47, ['The Nile turned to blood.'], ['blood'], { hlCol: R });
-    cap(8.62, 10.72, ['Pharaoh would not listen.'], ['Pharaoh']);
+    cap(6.36, 8.41, ['The Nile turned to blood.'], ['blood'], { hlCol: R });
+    cap(8.60, 10.64, ['Pharaoh would not listen.'], ['Pharaoh']);
 }

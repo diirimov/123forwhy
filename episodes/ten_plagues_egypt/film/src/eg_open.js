@@ -319,7 +319,7 @@ shot(8.5075, 10.7463, (ctx, u, t) => {
     egTerrace(ctx, t, { y: 1420 });
     // performance: stern watch → chin lifts on the clap 9.403 (the heart hardens) → he turns away on the clap 10.299
     const lift = easeOut(clamp((t - 9.36) / 0.28), 2), turn = easeInOut(clamp((t - 10.22) / 0.42), 2), antic = Math.sin(Math.PI * clamp((t - 10.12) / 0.12)) * (t < 10.24 ? 1 : 0);
-    const ex = { browDown: 0.35 + 0.25 * lift, browIn: 0.2, press: 0.45 + 0.25 * lift, squint: 0.15 + 0.3 * lift, frown: 0.2, lookX: lerp(-0.45, 0.4, turn), lookY: lerp(0.35, 0.05, lift), yaw: lerp(-0.32, 0.5, turn) - 0.03 * antic, pitch: -0.14 * lift + 0.04 * turn, breath: 0.4 };
+    const ex = { browDown: 0.35 + 0.25 * lift, browIn: 0.2, press: 0.45 + 0.25 * lift, squint: 0.15 + 0.3 * lift, frown: 0.2, lookX: lerp(-0.45, 0.55, turn), lookY: lerp(0.35, 0.05, lift), yaw: lerp(-0.32, 0.3, turn) - 0.03 * antic, pitch: -0.14 * lift + 0.04 * turn, breath: 0.4 };
     const exit = easeIn(clamp((t - 10.36) / 0.39), 2.2), x = 640 + 30 * turn + 860 * exit + Math.sin(t * 0.9) * 3, y = 720 - 10 * lift + 20 * exit;
     const Lt = Object.assign({}, LT_FACE, { x: lerp(-0.65, -0.85, turn), key: '#ffb47a' });
     ttFace(ctx, x, y, 1.28, EG_PERS.pharaoh, ex, Lt, t, {});
