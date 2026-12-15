@@ -95,6 +95,36 @@ vulnerability (S12, S16) → relief (S27–S31) → hope (S32–S34).
   - "But recovery is possible." and "She began to believe she was alive." end just before the next cut, so they
     don't cover the hand entering S29 or the hand rising to the mirror in S33.
 
+## QC (the encoded file)
+
+| Check | Result |
+|---|---|
+| Streams | H.264 1080×1920, 60/1, **3750 frames**, 62.500 s; AAC 48 kHz stereo; 60.7 MB |
+| Loudness after AAC | **−13.7 LUFS**, peak **−1.1 dBFS** (same mix as V1; no gain change needed) |
+| Black frames (≥ 0.1 s) | none |
+| Loop | the last frame differs from frame 0 by 2.2/255 on average; neighbouring frames differ by about 1.2, so the loop reads as a cut of two frames, not a jump |
+| Render scan | every 0.2 s of the page: no page errors, no render exceptions. One stretch warning: in the first 0.1 s of S33 the reflected arm reaches 1.15× its length, but all of it is below the mirror oval and clipped (checked in the frames) |
+| Hands | `COTARD_SYNDROME_V2_hands_qc.jpg`: 8 frames from each of the 17 hand interactions; every frame reviewed at full size |
+
+Fixed after the first full render, from that review:
+- the S17 and S15 ghost passes showed the neck and back hair through her face (now one translucent layer);
+- the doctor's neck showed between his collar and lapels;
+- the hand roll in S06 and S21 collapsed to a sliver at its edge;
+- Mom's nape ran over her cardigan in the hug;
+- four captions covered a rising hand or a face (S16, S23/S24, S29, S33).
+
+## Known weak spots
+
+- The full soundtrack is "Dead Man's Swing", built from the approved Hook A. The 62.5 s track itself was never
+  separately approved, and its limiter works 3.7 dB (the house target is 3 dB). It is locked and was not touched.
+- The narration is a TTS voice (Kokoro bm_george).
+- The doctor's hair still reads a little like a cap, and his shirt cuffs, seen end-on, read as flat discs.
+- In the S28 mirror only one of Mom's hands shows: the other arm is behind Elise.
+- In S33 the reflected forearm is mostly hidden behind her real arm. The reflection reads through the palm, which
+  is offset and drawn as a palm.
+- The shop-window reflections at the bakery are light silhouettes, so they read a little ghostly, also in S30's
+  recovery beat.
+
 ## Files
 
 `film.html` loads `src/`: `core.js`, `stage.js`, `beat_map.js`, `narration.js`, `cs_face.js` (face + hair rig, V2
