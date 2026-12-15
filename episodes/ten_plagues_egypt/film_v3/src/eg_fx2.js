@@ -33,7 +33,7 @@ function egRobed(ctx, x, y, s, o = {}) {
         ctx.fillRect(-6, -860, 50, 90);                                                         // neck
         // head: skull, brow, nose, lips and a full beard in profile
         ctx.beginPath(); ctx.ellipse(22, -905, 60, 70, 0.1, 0, TAU); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(70, -940); ctx.lineTo(84, -918); ctx.lineTo(80, -906); ctx.lineTo(104, -880); ctx.lineTo(82, -870); ctx.lineTo(86, -858); ctx.lineTo(60, -850); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(66, -942); ctx.quadraticCurveTo(84, -930, 82, -910); ctx.lineTo(96, -884); ctx.lineTo(82, -874); ctx.lineTo(84, -860); ctx.lineTo(60, -850); ctx.closePath(); ctx.fill();
         ctx.beginPath(); ctx.moveTo(30, -880); ctx.quadraticCurveTo(96, -872, 90, -838); ctx.quadraticCurveTo(92, -780, 66, -752); ctx.quadraticCurveTo(40, -770, 10, -820); ctx.closePath(); ctx.fill();
         // the headcloth: over the crown, a band at the brow, falling behind the neck and lifting in the wind
         ctx.beginPath(); ctx.moveTo(72, -946); ctx.quadraticCurveTo(40, -1000, -20, -982); ctx.quadraticCurveTo(-72, -950, -76, -880);
@@ -145,7 +145,7 @@ function egGroundFire(ctx, t, pts, k = 1) { for (const [x, y, s, sd] of pts) fla
 // in depth): flat 0..1 bends the stalks down (hail), bare 0..1 strips the ears (locusts)
 function egField(ctx, cam, t, o = {}) {
     const r = rngFrom(o.seed || 17), n = o.n || 520, wind = o.wind ?? 0.4, items = [];
-    for (let i = 0; i < n; i++) { const X = cam.x + (r() - 0.5) * 2 * (o.w || 14), Z = cam.z + 0.8 + Math.pow(r(), 1.8) * (o.d || 40); items.push([X, Z, r(), r(), r()]); }
+    for (let i = 0; i < n; i++) { const X = cam.x + (r() - 0.5) * 2 * (o.w || 14), Z = cam.z + (o.z0 ?? 0.8) + Math.pow(r(), 1.8) * (o.d || 40); items.push([X, Z, r(), r(), r()]); }
     items.sort((a, b) => b[1] - a[1]);
     for (const [X, Z, a, b, c] of items) {
         const g = egP(cam, X, 0, Z); if (!g || g[0] < -60 || g[0] > W + 60) continue; const k = g[2], h = (0.8 + 0.35 * a) * k;
@@ -214,7 +214,10 @@ function egToy(ctx, x, y, s, L = 1) {
     const wood = ttHex(mix('#c8884a', '#1a1018', 0.55 * (1 - L))), woodD = ttHex(mix('#7a4a22', '#0e0810', 0.55 * (1 - L)));
     for (const lx of [-60, -36, 40, 64]) { ctx.fillStyle = woodD; ctx.fillRect(lx - 9, -60, 18, 60); }
     ctx.fillStyle = lg(ctx, 0, -120, 0, -50, [[0, wood], [1, woodD]]); ctx.beginPath(); ctx.roundRect(-90, -120, 170, 64, 30); ctx.fill();
-    ctx.fillStyle = wood; ctx.beginPath(); ctx.ellipse(96, -118, 46, 44, 0, 0, TAU); ctx.fill(); ctx.fillStyle = woodD; ctx.beginPath(); ctx.ellipse(118, -100, 30, 12, 0.3, 0, TAU); ctx.fill();
+    // a carved mane round the head (it reads as a lion, not a dog), the head, a short hinged jaw
+    ctx.fillStyle = woodD; ctx.beginPath(); for (let i = 0; i <= 24; i++) { const a = i / 24 * TAU, rr = i % 2 ? 58 : 70; ctx.lineTo(90 + Math.cos(a) * rr, -120 + Math.sin(a) * rr); } ctx.closePath(); ctx.fill();
+    ctx.fillStyle = wood; ctx.beginPath(); ctx.ellipse(98, -120, 42, 40, 0, 0, TAU); ctx.fill(); ctx.fillStyle = woodD; ctx.beginPath(); ctx.ellipse(122, -100, 18, 9, 0.25, 0, TAU); ctx.fill();
+    ctx.fillStyle = ttHex(mix('#e0a868', '#1a1018', 0.55 * (1 - L))); ctx.beginPath(); ctx.ellipse(128, -116, 12, 10, 0, 0, TAU); ctx.fill();
     ctx.fillStyle = '#1a0e06'; ellipse(ctx, 112, -128, 5, 5); ctx.fill();
     ctx.strokeStyle = woodD; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-90, -100); ctx.quadraticCurveTo(-130, -140, -120, -170); ctx.stroke();
     ctx.fillStyle = ttHex(mix('#a8502a', '#140808', 0.55 * (1 - L))); ctx.beginPath(); ctx.arc(-200, -38, 38, 0, TAU); ctx.fill(); ctx.strokeStyle = col('#f0d8a0', 0.3 * L + 0.1); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(-200, -38, 38, -1.2, 1.2); ctx.moveTo(-238, -38); ctx.lineTo(-162, -38); ctx.stroke();

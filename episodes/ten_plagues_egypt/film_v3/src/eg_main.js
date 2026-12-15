@@ -158,12 +158,13 @@ function drawPlagueLabel(ctx, t) {
         // one plaque that flips on the downbeat: the old name folds shut just before the cut, the new one opens
         // just after it (never two names on screen at once); the first one pops in, the last one folds away
         const first = i === 0, last = i + 1 === PLAGUES.length;
-        if (t < t0 - 0.02 || t > t1 + (last ? 0.2 : 0.06)) continue;
+        if (t < t0 - 0.02 || t > t1 + 0.06) continue;
         let a, sc, sy = 1;
         if (first) { a = easeOut(span(t, t0, t0 + 0.2), 2); sc = 1 + 0.2 * (1 - backOut(clamp((t - t0) / 0.24), 1.5)); }
         else { const o = clamp((t - t0 - 0.03) / 0.16); a = easeOut(clamp(o * 3), 2); sy = backOut(o, 1.8); sc = 1 + 0.06 * (1 - o); }
-        const out = last ? span(t, t1 - 0.02, t1 + 0.16) : span(t, t1 - 0.07, t1 + 0.03);
-        if (last) { a *= 1 - easeIn(out, 2); sc *= 1 - 0.08 * out; } else { sy *= 1 - easeIn(out, 2); a *= 1 - easeIn(clamp((out - 0.6) / 0.4), 2); }
+        // the last plaque folds shut on the cut to the Exodus, like the others
+        const out = last ? span(t, t1 - 0.1, t1 + 0.01) : span(t, t1 - 0.07, t1 + 0.03);
+        sy *= 1 - easeIn(out, 2); a *= 1 - easeIn(clamp((out - 0.6) / 0.4), 2);
         if (a > 0.003 && sy > 0.02) drawPlagueCartouche(ctx, q, a, sc, Math.exp(-Math.max(0, t - t0 - 0.12) / 0.14) * (t >= t0 + 0.12 ? 1 : 0), sy);
     }
 }
@@ -197,7 +198,8 @@ window.renderFrame = function (t) {
     drawCapBand(octx, t);
     for (const c of CAPS) drawCaption(octx, t, c);
     // frame 0 rises out of black within 4 frames (no slow intro)
-    const d = (1 - span(t, 0, 0.05)) * 0.22;
+    // ...and the last frames settle into the same shade, so the loop seam (65.000 -> 0.000) is invisible
+    const d = Math.max(1 - span(t, 0, 0.05), span(t, 64.93, 64.99)) * 0.22;
     if (d > 0.002) { octx.setTransform(1, 0, 0, 1, 0, 0); octx.fillStyle = `rgba(4,4,10,${d})`; octx.fillRect(0, 0, W, H); }
 };
 // ---------------------------------------------------------------- flashes on the few big hits (the drop has its own)
