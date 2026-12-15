@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/bd2_look.js"></script><script src="../src/bd5_hands.js"></script>
+<script src="../src/st_cast.js"></script><script src="../src/st_lib.js"></script><script src="../src/st_sets.js"></script>
+<script src="../src/st2_cast.js"></script><script src="../src/st2_body.js"></script><script src="../src/st2_sets.js"></script><script src="../src/st3_hands.js"></script>
+<script src="../src/az_cast.js"></script><script src="../src/az_hair.js"></script><script src="../src/az_body.js"></script>
+<script>
+window.ready = (async () => { for (const [n, u] of [['Inter', '../assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); } })();
+const ctx = document.getElementById('c').getContext('2d');
+window.renderFrame = function (t) {
+  const h = decodeURIComponent(location.hash.slice(1) || 'cast'); const [page, arg] = h.split(':');
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#4a4e58'], [1, '#16181c']]); ctx.fillRect(0, 0, W, H);
+  const L = (P) => (P === AZ_MOM || P === AZ_DTR) ? AZ_LT.day : AZ_LT.gold;
+  const tag = (x, y, s) => { ctx.font = '700 30px Inter'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(s, x, y); };
+  if (page === 'cast') {
+    const cells = [[AZ_MOM, AZ_EX.lost, 'MOM'], [AZ_DTR, AZ_EX.hopeful, 'DAUGHTER'], [AZ_YOUNG, AZ_EX.joy, 'YOUNG MOM'], [AZ_HIM, AZ_EX.tender, 'HIM'], [AZ_BRIDE, AZ_EX.laugh, 'BRIDE'], [AZ_MOM, AZ_EX.dreamy, 'MOM dreamy']];
+    cells.forEach(([P, ex, name], i) => { const cx = 270 + (i % 2) * 540, cy = 300 + Math.floor(i / 2) * 640;
+      ctx.save(); ctx.beginPath(); ctx.rect(cx - 270, cy - 300, 540, 640); ctx.clip();
+      stFig(ctx, { x: cx, y: cy + 260 * 0.62, s: 0.62, P, ex: Object.assign({ yaw: i % 2 ? -0.12 : 0.12 }, ex), Lt: L(P), t });
+      ctx.restore(); tag(cx, cy + 320, name); });
+  } else if (page === 'dance') {
+    const t0 = 2.0; const who = arg || 'both';
+    ctx.save(); const keep = SHOTS.find(s => s.name === 'S05 memory: the dance');
+    if (who === 'him') stFig(ctx, { P: AZ_HIM, ex: AZ_EX.tender, Lt: AZ_LT.gold, t, x: 300, y: 1120, s: 1.25, twist: 0.45, lean: 0.04, armL: { hand: [-250, 420], ang: 1.9, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3 }, armR: { hand: [430, 330], ang: 0.2, curl: [0.5, 0.55, 0.6, 0.6], tcurl: 0.4 } });
+    if (who === 'her') stFig(ctx, { P: AZ_YOUNG, ex: AZ_EX.laugh, Lt: AZ_LT.goldL, t, x: 800, y: 1150, s: 1.1875, twist: -0.48, lean: -0.05, armL: { hand: [-201, -60], elbow: [-250, 220], ang: -2.2, curl: [0.25, 0.3, 0.35, 0.4], tcurl: 0.2 }, armR: { hand: [240, 520], ang: 1.7 } });
+    ctx.restore();
+  } else if (page === 'cu') {
+    const P = { curly: AZ_MOM_CURLY, mom: AZ_MOM, dtr: AZ_DTR, young: AZ_YOUNG, him: AZ_HIM, bride: AZ_BRIDE }[arg] || AZ_MOM;
+    stFig(ctx, { x: 540, y: 760 + 300 * 1.7, s: 1.7, P, ex: Object.assign({ yaw: 0.15 }, P === AZ_MOM ? AZ_EX.lost : AZ_EX.hopeful), Lt: L(P), t });
+  }
+};
+</script></body></html>
