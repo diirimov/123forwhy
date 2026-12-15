@@ -26,6 +26,10 @@ design, music, story, colour symbolism and mirror concept. V1 is untouched in `.
 - **Every other hand shot was rebuilt the same way:** S03–S07, S11, S13, S16, S21, S22, S28, S31.
 - **Translucent figures fade as one layer** (`csAlphaGroup`): the ghost walk (S15), her trace over the crowd (S17)
   and the mirror corridor (S24) no longer show the neck or back hair through the face.
+- **The hand roll never collapses:** turning from back to palm (S06, S21) it narrows to its edge and flips, instead
+  of thinning to a sliver.
+- **Costume layering:** the doctor's neck no longer shows between his collar and lapels, and Mom's nape stops at
+  her cardigan's neckline (it used to run over the knit with a hard edge in the hug).
 - **Hands have new controls:** per-finger curl, tremor, fingertip press (whitening), a forearm roll from back to
   palm, palm detail, a writing grip (`csPenHand`), and contact shadows.
 
@@ -88,6 +92,8 @@ vulnerability (S12, S16) → relief (S27–S31) → hope (S32–S34).
   - "A rare neuropsychiatric condition." sits at the top (y 330), clear of her face in the shattered mirror and in
     the mirror corridor, and ends before the memory wall.
   - "Why eat if you're already dead?" sits at the top (y 330), above the plate and the pushing hand.
+  - "But recovery is possible." and "She began to believe she was alive." end just before the next cut, so they
+    don't cover the hand entering S29 or the hand rising to the mirror in S33.
 
 ## Files
 

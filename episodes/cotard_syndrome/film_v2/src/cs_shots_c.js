@@ -490,7 +490,7 @@ function csCaptions() {
     cap(19.90, 23.15, ['Why eat if you\'re', 'already dead?'], ['dead'], { hlCol: '#a9dcff', y: 330 });
     cap(27.87, 31.10, ['She felt like she', 'no longer existed.'], ['existed'], { hlCol: '#a9dcff', y: 1720 });
     cap(39.95, 42.95, ['A rare neuropsychiatric', 'condition.'], ['rare'], { hlCol: '#a9dcff', y: 330 });
-    cap(47.20, 50.20, ['But recovery', 'is possible.'], ['recovery'], { hlCol: '#ffd28a', y: 1700 });
-    cap(54.60, 57.80, ['She began to believe', 'she was alive.'], ['alive'], { hlCol: '#ffd28a', y: 1740 });
+    cap(47.20, 50.04, ['But recovery', 'is possible.'], ['recovery'], { hlCol: '#ffd28a', y: 1700 });
+    cap(54.60, 57.20, ['She began to believe', 'she was alive.'], ['alive'], { hlCol: '#ffd28a', y: 1740 });
     cap(58.60, 61.80, ['She was always alive.'], ['always', 'alive'], { hlCol: '#ffd28a', y: 1700 });
 }

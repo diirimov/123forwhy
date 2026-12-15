@@ -230,7 +230,7 @@ function cshParts(o) {
 function csHandBack(ctx, o) {
     const g = clamp(o.ghost || 0), S0 = o.skin || CS_SKIN.elise, S = { base: csGhostCol(S0.base, g), light: csGhostCol(S0.light, g), dark: csGhostCol(S0.dark, g) };
     // V2: o.turn 0..1 rolls the forearm half a turn (back -> palm): the hand narrows edge-on at 0.5, then shows the other side
-    const tnF = (o.turn || 0) > 0.5, tnS = o.turn ? Math.max(0.14, Math.abs(Math.cos(Math.PI * o.turn))) : 1;
+    const tnF = (o.turn || 0) > 0.5, tnS = o.turn ? Math.max(0.42, Math.abs(Math.cos(Math.PI * o.turn))) : 1;   // never a sliver: flips at its narrowest
     const P = cshParts(o), lx = o.lx ?? -0.6, palm = !!o.palm !== tnF, mirr = !!o.mirror !== tnF;
     if (palm) { S.base = csMix(S.base, csGhostCol('#f2b4a4', g), 0.22); S.light = csMix(S.light, csGhostCol('#ffe4dc', g), 0.2); }
     const base = S.base, light = S.light, dark = S.dark;

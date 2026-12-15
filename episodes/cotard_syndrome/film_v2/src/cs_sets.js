@@ -174,12 +174,16 @@ function csBackHead(ctx, x, y, s, P, t, o = {}) {
     const O = CS_OUTFIT[o.outfit || 'knit'], oc = csGhostCol(O.c, g);
     ctx.beginPath(); ctx.moveTo(-70, 120); ctx.bezierCurveTo(-120, 190, -260, 200, -300, 300); ctx.lineTo(-320, 700); ctx.lineTo(320, 700); ctx.lineTo(300, 300); ctx.bezierCurveTo(260, 200, 120, 190, 70, 120); ctx.closePath();
     ctx.fillStyle = lgr(ctx, -300, 0, 300, 0, [[0, csMix(oc, '#000', 0.3)], [0.6, oc], [1, csMix(oc, '#000', 0.4)]]); ctx.fill(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 5; ctx.stroke();
-    ctx.fillStyle = csGhostCol(P.skin.shadow, g); ctx.beginPath(); ctx.moveTo(-60, 60); ctx.lineTo(60, 60); ctx.lineTo(70, 140); ctx.lineTo(-70, 140); ctx.closePath(); ctx.fill();
+    if (P.hair !== 'bun') { ctx.fillStyle = csGhostCol(P.skin.shadow, g); ctx.beginPath(); ctx.moveTo(-60, 60); ctx.lineTo(60, 60); ctx.lineTo(70, 140); ctx.lineTo(-70, 140); ctx.closePath(); ctx.fill(); }
     // the hair mass
     if (P.hair === 'bun') {
         // an ear and the nape (skin) so it reads as a head; the hair smooth over the crown into a low bun, off-centre
         ctx.fillStyle = csGhostCol(P.skin.base, g); ellipse(ctx, 124, -10, 20, 34, 0.2); ctx.fill(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 4; ctx.stroke();
-        ctx.fillStyle = csGhostCol(P.skin.shadow, g); ctx.beginPath(); ctx.moveTo(-70, 60); ctx.lineTo(80, 60); ctx.lineTo(86, 150); ctx.lineTo(-76, 150); ctx.closePath(); ctx.fill();
+        // V2: the nape stops at the cardigan's neckline (it used to run over the knit with a hard edge), shaded under the bun
+        ctx.save(); ctx.beginPath(); ctx.rect(-400, -400, 800, 520); ctx.clip();
+        ctx.fillStyle = lgr(ctx, 0, 60, 0, 122, [[0, csMix(csGhostCol(P.skin.shadow, g), csGhostCol(P.skin.dark, g), 0.35)], [1, csGhostCol(P.skin.shadow, g)]]);
+        ctx.beginPath(); ctx.moveTo(-62, 60); ctx.lineTo(72, 60); ctx.lineTo(76, 130); ctx.lineTo(-72, 130); ctx.closePath(); ctx.fill(); ctx.restore();
+        ctx.strokeStyle = CS_INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-72, 120); ctx.lineTo(72, 120); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(0, -172); ctx.bezierCurveTo(90, -172, 136, -100, 128, -20); ctx.bezierCurveTo(124, 30, 100, 70, 60, 92); ctx.lineTo(-60, 92); ctx.bezierCurveTo(-110, 60, -134, 10, -132, -40); ctx.bezierCurveTo(-128, -120, -80, -172, 0, -172); ctx.closePath();
         ctx.fillStyle = lgr(ctx, -130, -170, 130, 90, [[0, csMix(H.c, H.hi, 0.4)], [0.45, H.c], [1, H.d]]); ctx.fill(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 5; ctx.stroke();
         const bx = -24, by = 64;
