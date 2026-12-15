@@ -1,0 +1,41 @@
+{
+ "slug": "ten_plagues_egypt",
+ "title": "The 10 Plagues of Egypt",
+ "year": "",
+ "created": "2026-12-15",
+ "production_rev": "e6ab698",
+ "status": "music: 3 candidates awaiting choice",
+ "soundtrack": {
+  "approved": false,
+  "file": null,
+  "bpm": null,
+  "preview": null,
+  "candidates": [
+   {
+    "file": "music/EGYPT_A_PHARAOHS_CURSE.wav",
+    "bpm": 134,
+    "key": "G Hijaz/Kurd"
+   },
+   {
+    "file": "music/EGYPT_B_WRATH_OF_EGYPT.wav",
+    "bpm": 138,
+    "key": "F Hijaz"
+   },
+   {
+    "file": "music/EGYPT_C_DANCE_OF_THE_NILE.wav",
+    "bpm": 132,
+    "key": "A minor / Nahawand"
+   }
+  ],
+  "loudness_lufs": -13.0,
+  "true_peak_dbtp": -1.2,
+  "duration_s": 65.0
+ },
+ "film": {
+  "final": null,
+  "frames": null,
+  "duration_s": null
+ },
+ "engine": "music: own engine (episodes/ten_plagues_egypt/music/source, dsp from Tetanus)",
+ "narration_voice": "bm_george"
+}
