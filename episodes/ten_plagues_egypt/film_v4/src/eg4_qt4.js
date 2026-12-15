@@ -342,32 +342,34 @@ QT.BOY = { fx: 296, fy: 1046, s: 0.86, rot: Math.PI / 2 };
 QT.boyRoom = p => [QT.BOY.fx - QT.BOY.s * p[1], QT.BOY.fy + QT.BOY.s * p[0]];      // figure → room
 QT.boyFig = q => [(q[1] - QT.BOY.fy) / QT.BOY.s, -(q[0] - QT.BOY.fx) / QT.BOY.s];  // room → figure
 QT.PH = { x: 548, y: 1250, s: 0.94 };
-// the joined hands (room space) through the scene: on his chest (G1), lifted to Pharaoh's lips (12.093 → 12.75), the
-// head falls onto them on the boom (14.331)
+// Pharaoh holds his son's hand on the boy's chest through both shots. He weeps; his eyes close (12.988); two sobs
+// (13.436, 13.884); a held breath, his head lifting in a silent cry (14.05); on the boom (14.331) he collapses: hips
+// back onto his heels, torso folding over the bed, his brow coming down onto their joined hands; one last shudder
+// (14.779), then stillness.
 QT.phLife = function (t) {
-    const sob = QT.hit([11.197, 13.884, 14.779], t, 0.22, 0.02), lift = smooth(clamp((t - 12.093) / 0.62)), drop = easeOut(clamp((t - 14.331) / 0.26), 2.2), closeE = smooth(clamp((t - 12.95) / 0.2));
+    const sob = QT.hit([11.197, 13.436, 13.884, 14.779], t, 0.22, 0.02), drop = easeOut(clamp((t - 14.331) / 0.34), 2.2);
+    const pre = smooth(clamp((t - 14.05) / 0.26)) * (1 - drop), closeE = smooth(clamp((t - 12.988) / 0.2));
     const wave = Math.sin(t * 6.2) * 0.5 + 0.5;
-    return { sob, lift, drop, closeE, wave };
+    return { sob, lift: 0, drop, pre, closeE, wave };
 };
+QT.DROPK = 0.8;   // how far he folds: his brow comes to rest on their joined hands
+QT.phBase = L => ({ x: QT.PH.x - 130 * QT.DROPK * L.drop, y: QT.PH.y, s: QT.PH.s });
 QT.phPose = function (t, L) {
-    const lean = 0.3 + 0.16 * L.lift + 0.3 * L.drop + 0.05 * L.sob, pitch = 0.34 + 0.04 * L.lift + 0.36 * L.drop + 0.08 * L.sob;
-    return { fd: 1, yaw: 0.36 - 0.08 * L.drop, hipY: -206, lean, bend: 0.22 + 0.14 * L.drop, breath: 0.3 + 0.6 * L.sob, shrug: 0.9 * L.sob - 0.5 * L.drop,
-        legL: { f: [-150, 0], bend: -1, kneel: true }, legR: { f: [-110, 0], bend: -1, kneel: true },
-        head: { dx: 4, dy: 4 * L.sob, ex: { yaw: 0.36 - 0.1 * L.drop, pitch, roll: -0.04 * L.drop, browIn: 1, browUp: 0.85 - 0.3 * L.drop, squint: lerp(0.32, 0.85, Math.max(L.closeE * 0.8, L.drop)) + 0.15 * L.sob,
-            blink: L.drop > 0.5 ? 1 : 0, tear: 1, stream: 0.45 + 0.35 * L.lift + 0.2 * L.drop, frown: 0.7, jaw: 0.14 + 0.18 * L.sob + 0.12 * (1 - L.lift), press: 0.2 * L.lift,
-            lookX: 0.45 - 0.3 * L.lift, lookY: 0.65, cheek: 0.2 } } };
+    const d = L.drop * QT.DROPK, pr = L.pre, sb = L.sob * (1 - 0.5 * L.drop);
+    const lean = 0.3 + 0.05 * sb - 0.07 * pr + 0.48 * d, pitch = 0.34 + 0.08 * sb - 0.34 * pr + 0.4 * d;
+    const fb = 138 * d;   // the feet stay planted while the hips sink back
+    return { fd: 1, yaw: 0.36 - 0.06 * d, hipY: -206 - 6 * pr + 58 * d, lean, bend: 0.22 + 0.78 * d, breath: 0.3 + 0.6 * sb + 0.5 * pr, shrug: 0.9 * sb + 0.4 * pr - 0.4 * d,
+        legL: { f: [-150 + fb, 0], bend: -1, kneel: true }, legR: { f: [-110 + fb, 0], bend: -1, kneel: true },
+        head: { dx: 4, dy: 4 * sb, ex: { yaw: 0.36 - 0.1 * d, pitch, roll: -0.04 * d, browIn: 1, browUp: 0.85 + 0.15 * pr - 0.3 * d,
+            squint: Math.min(1, lerp(0.32, 0.9, Math.max(L.closeE, d)) + 0.12 * sb) * (1 - 0.35 * pr), blink: L.drop > 0.5 ? 1 : 0,
+            tear: 1, stream: 0.5 + 0.3 * L.closeE + 0.2 * d, frown: 0.7, jaw: (0.14 + 0.18 * sb) * (1 - pr) + 0.42 * pr - 0.08 * d, press: 0.25 * d,
+            lookX: 0.45, lookY: 0.65 - 0.4 * pr, cheek: 0.2 + 0.2 * pr } } };
 };
 QT.phHands = function (t, L, pose) {
-    // where Pharaoh's mouth is for this pose (figure → room)
-    const K = HU.skel(C4.pharaoh, HU.pose(pose), t), P = QT.PH, toR = p => [P.x + P.s * p[0], P.y + P.s * p[1]];
-    const mouth = toR(K.face.mouth), brow = toR(K.face.brow);
-    const J0 = [668, 1052], Jlip = P4.add(mouth, [-6, 26]), Jdrop = P4.add(brow, [-8, 40]);
-    let J = P4.v(J0, Jlip, L.lift); J = P4.v(J, Jdrop, L.drop);
-    J = P4.add(J, [0, 3 * L.sob]);
-    return J;
+    return P4.add([668, 1052], [4 * L.drop, 3 * L.sob - 6 * L.drop]);
 };
 QT.drawPharaoh = function (ctx, t, L, pose, J, o = {}) {
-    const P = QT.PH, F = p => [(p[0] - P.x) / P.s, (p[1] - P.y) / P.s];
+    const P = QT.phBase(L), F = p => [(p[0] - P.x) / P.s, (p[1] - P.y) / P.s];
     const full = Object.assign({}, pose, {
         armL: { w: F(P4.add(J, [-16, 8])), hand: 'cup', bend: -1, front: true, ha: 0.35 },
         armR: { w: F(P4.add(J, [16, -10])), hand: 'cup', bend: -1, front: true, ha: -0.2 } });
@@ -412,13 +414,14 @@ QT.drawBoy = function (ctx, t, J) {
     ctx.restore();
     return r;
 };
+QT.QW = [4, 14, 0.1];   // her far hand pressed over her mouth (wrist offset from the mouth, hand angle)
 QT.drawQueen = function (ctx, t) {
     const sway = QT.hit([11.645], t, 0.35, 0.02), sh = 0.5 + 0.5 * Math.sin(t * 7.1);
     // kneeling at the head of the bed (as the two mourners kneel at either end of a bier), facing her son: one hand over
     // her mouth, the other resting on his head
     const X = 934, Y = 1244, S = 0.86, F = p => [(p[0] - X) / S, (p[1] - Y) / S];
     const pose = { fd: -1, yaw: -0.36, hipY: -204, lean: 0.3 + 0.08 * sway, bend: 0.22, breath: 0.35 + 0.3 * sh, shrug: 0.3 * sh + 0.5 * sway,
-        armL: { w: K => P4.add(K.face.mouth, [-4, 60]), hand: 'cover', bend: 1, front: true, fsU: 0.62, fsF: 0.86, ha: -0.1 },
+        armL: { w: K => P4.add(K.face.mouth, [QT.QW[0], QT.QW[1]]), hand: 'cover', bend: 1, front: true, fsU: 0.62, fsF: 0.86, ha: QT.QW[2] },
         armR: { w: F([884, 1006 + 3 * sway]), hand: 'open', bend: 1, front: true, ha: 0.5 },
         legL: { f: [150, 0], bend: 1, kneel: true }, legR: { f: [110, 0], bend: 1, kneel: true },
         head: { dx: -2, dy: 5 * sway, ex: { yaw: -0.36, pitch: 0.3 + 0.06 * sway, browIn: 1, browUp: 0.85, squint: 0.55, tear: 1, stream: 0.55, frown: 0.55, lookX: -0.5, lookY: 0.55 } } };
@@ -462,14 +465,14 @@ QT.royalScene = function (ctx, t, bgKey, bedKey, xf, pre) {
             for (let i = 0; i <= 24; i++) { const v = i / 24, h = v * Math.min(260, 40 + u * 160); ctx.lineTo(p[0] + Math.sin(v * 7 - t * 2.2 + k) * (6 + v * 26) + v * 30, p[1] - h); } ctx.stroke(); }
         ctx.restore(); }
     // behind the bed: servants in the doorway, Pharaoh (kneeling), the queen
-    QT.drawServants(ctx, t);
+    if (!QT.noServants) QT.drawServants(ctx, t);
     const pose = QT.phPose(t, L), J = QT.phHands(t, L, pose);
     const [Pc, px] = QT.layer('G1p', ctx);
     const PR = QT.drawPharaoh(px, t, L, pose, J);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Pc, 0, 0); ctx.restore();
     QT.drawQueen(ctx, t);
     // the deep shadow under the bed (over whatever is behind it), then the bed (cached under this camera), the prince
-    { const B = QT.BED; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.filter = `blur(${8 * P4.dev(ctx).s}px)`; ctx.fillStyle = 'rgba(12,12,30,0.88)';
+    { const B = QT.BED; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.filter = `blur(${8 * P4.dev(ctx).s}px)`; ctx.fillStyle = 'rgba(6,6,16,0.96)';
       ctx.beginPath(); ctx.moveTo(B.x0 - 6, B.rail - 4); ctx.lineTo(B.x1 + 10, B.rail - 4); ctx.lineTo(B.x1 + 40, B.floorN + 10); ctx.lineTo(B.x0 - 40, B.floorN + 10); ctx.closePath(); ctx.fill(); ctx.restore(); }
     ctx.save(); ctx.setTransform(pre); ctx.drawImage(W4.cache(bedKey, W, H, x => { xf(x); QT.royalBed(x); }), 0, 0); ctx.restore();
     QT.headrest(ctx, 818, QT.BED.near - 4, QT.GM.Lw, 0.95);
@@ -477,15 +480,21 @@ QT.royalScene = function (ctx, t, bgKey, bedKey, xf, pre) {
     QT.lastBoy = QT.drawBoy(ctx, t, J);
     // Pharaoh's forearms and hands lie over his son: lay them again from his layer, masked to the forearms and hands
     { const mc = pooled('qtG1m', W, H), mx = mc.getContext('2d'); mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalCompositeOperation = 'source-over'; mx.clearRect(0, 0, W, H);
-      mx.setTransform(M0); mx.translate(QT.PH.x, QT.PH.y); mx.scale(QT.PH.s, QT.PH.s); mx.strokeStyle = '#000'; mx.lineCap = 'round'; mx.lineJoin = 'round';
+      const PB = QT.phBase(L); mx.setTransform(M0); mx.translate(PB.x, PB.y); mx.scale(PB.s, PB.s); mx.strokeStyle = '#000'; mx.lineCap = 'round'; mx.lineJoin = 'round';
       for (const k of ['L', 'R']) { const A = PR.arms[k], tip = P4.add(A.Wr, [-Math.sin(A.ang) * 80, Math.cos(A.ang) * 80]);
           mx.lineWidth = 46; mx.beginPath(); mx.moveTo(P4.v(A.E, A.S0, 0.35)[0], P4.v(A.E, A.S0, 0.35)[1]); mx.lineTo(A.E[0], A.E[1]); mx.lineTo(A.Wr[0], A.Wr[1]); mx.stroke();
           mx.lineWidth = 70; mx.beginPath(); mx.moveTo(A.Wr[0], A.Wr[1]); mx.lineTo(tip[0], tip[1]); mx.stroke(); }
+      // his head and the nemes lappets: above the sheet before the collapse (no visible change), resting on his son after it
+      { const K = PR.K, hc = P4.v(K.face.brow, K.face.chin, 0.4); mx.fillStyle = '#000'; mx.beginPath(); mx.arc(hc[0], hc[1] - 10, 128, 0, TAU); mx.fill();
+        mx.lineWidth = 150; mx.beginPath(); mx.moveTo(hc[0], hc[1]); mx.lineTo(K.neck0[0], K.neck0[1]); mx.stroke(); }
       const [Pc2, px2] = QT.layer('G1p2', ctx); QT.drawPharaoh(px2, t, L, pose, J, { noLegs: true, noCloth: true });
       mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalCompositeOperation = 'source-in'; mx.drawImage(Pc2, 0, 0); mx.globalCompositeOperation = 'source-over';
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(mc, 0, 0); ctx.restore(); }
+    // after the collapse his head rests on his folded forearms: the head alone, laid over them
+    if (L.drop > 0.02) { const PB = QT.phBase(L), K = PR.K, ex = Object.assign({}, pose.head.ex); ex.roll = (ex.roll || 0) + K.neckAng * 0.6;
+      ctx.save(); ctx.translate(PB.x, PB.y); ctx.scale(PB.s, PB.s); ttFace(ctx, K.face.eye[0], K.face.eye[1], K.face.hk, C4.pharaoh, ex, QT.GL.Lt, t, { bust: false }); ctx.restore(); }
     if (window.QTDBG) { const dot = (p, c) => { ctx.save(); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(p[0], p[1], 9, 0, TAU); ctx.fill(); ctx.restore(); };
-        dot(J, '#ff00ff'); const P = QT.PH, toR = q => [P.x + P.s * q[0], P.y + P.s * q[1]];
+        dot(J, '#ff00ff'); const P = QT.phBase(L), toR = q => [P.x + P.s * q[0], P.y + P.s * q[1]];
         for (const k of ['L', 'R']) { const A = PR.arms[k]; dot(toR(A.S0), k === 'L' ? '#00ff00' : '#ff0000'); dot(toR(A.E), k === 'L' ? '#00aa00' : '#aa0000'); dot(toR(A.Wr), k === 'L' ? '#88ff88' : '#ff8888'); }
         const BR = QT.lastBoy; if (BR) for (const k of ['L', 'R']) { const A = BR.arms[k]; dot(QT.boyRoom(A.S0), k === 'L' ? '#00ffff' : '#ffff00'); dot(QT.boyRoom(A.E), k === 'L' ? '#00aaaa' : '#aaaa00'); dot(QT.boyRoom(A.Wr), k === 'L' ? '#aaffff' : '#ffffaa'); } }
     // flames (live)
@@ -497,7 +506,7 @@ QT.royalScene = function (ctx, t, bgKey, bedKey, xf, pre) {
     return { L, J };
 };
 // ---------------------------------------------------------------- the shots
-QT.G2 = { c: [612, 836], c2: [548, 716], k: 1.86 };
+QT.G2 = { c: [736, 940], c2: [540, 900], k: 2.05 };
 QT.g2xf = x => { x.translate(QT.G2.c2[0], QT.G2.c2[1]); x.scale(QT.G2.k, QT.G2.k); x.translate(-QT.G2.c[0], -QT.G2.c[1]); };
 QT.shotG1 = function (ctx, t, lt) {
     const z = 1 + 0.045 * smooth(clamp(lt / 1.8)), cx = 560, cy = 900;
@@ -506,10 +515,10 @@ QT.shotG1 = function (ctx, t, lt) {
     ctx.restore();
 };
 QT.shotG2 = function (ctx, t, lt) {
-    const z = 1 + 0.035 * smooth(clamp(lt / 3.0)), cx = 548, cy = 700;
+    const z = 1 + 0.035 * smooth(clamp(lt / 3.0)), cx = 540, cy = 900;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     const pre = ctx.getTransform(); QT.g2xf(ctx);
-    QT.royalScene(ctx, t, 'royalG2', 'royalBedG2', QT.g2xf, pre);
+    QT.noServants = true; QT.royalScene(ctx, t, 'royalG2', 'royalBedG2', QT.g2xf, pre); QT.noServants = false;
     ctx.restore();
 };
 QT.SHOTS.push({ a: 10.749, b: 12.540, fn: QT.shotG1, post: { grade: 'rgba(30,40,90,0.16)', vig: 0.62, grain: 0.065 } });

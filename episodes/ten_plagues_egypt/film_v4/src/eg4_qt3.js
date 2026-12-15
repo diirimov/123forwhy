@@ -121,6 +121,8 @@ QT.frogWave = function (n, seed, tA, tB, src, dst) {   // n frogs: start times b
     return L;
 };
 QT.WAVE1 = QT.frogWave(150, 11, 0.86, 1.75, h => [lerp(220, 400, h(2)), 1152 + h(3) * 6], h => [lerp(-60, 1140, h(6)), lerp(1230, 1960, Math.pow(h(7), 0.8))]);
+// frogs already pouring in before the cut: at frame 0 the floor is filling and many are still mid-hop
+QT.WAVEN = QT.frogWave(80, 31, -2.6, -0.05, h => [lerp(220, 400, h(2)), 1152 + h(3) * 6], h => [lerp(-40, 1060, h(6)), lerp(1180, 1600, Math.pow(h(7), 1.2))]);
 QT.WAVE0 = QT.frogWave(22, 5, 0.0, 0.8, h => [lerp(220, 400, h(2)), 1152 + h(3) * 6], h => [lerp(100, 900, h(6)), lerp(1200, 1500, h(7))]);
 QT.WAVE2 = QT.frogWave(110, 23, 2.62, 3.5, h => [lerp(-420, -200, h(2)), lerp(1200, 1600, h(3))], h => [lerp(-60, 1100, h(6)), lerp(1220, 1620, h(7))]);
 QT.drawFrogs = function (ctx, t, list, o = {}) {
@@ -133,6 +135,9 @@ QT.drawFrogs = function (ctx, t, list, o = {}) {
         FROG.draw(ctx, p.x, p.y, s, p.view, f.vi, p.ph, { dir: p.dir, shadow: p.gy == null, shadowA: 0.45 });
     }
 };
+// the sun through the high window: a dusty beam falling across the room onto the floor in front of the bed
+QT.sunBeam = (ctx, t) => { P4.shaft(ctx, [822, 412], [908, 412], [600, 1440], [850, 1460], '#ffdcae', 0.2, 41, t);
+    P4.light(ctx, 725, 1450, 190, '#ffd8a0', 0.22, 'screen', 0.32); };
 // ---------------------------------------------------------------- the shots
 QT.shotF1 = function (ctx, t, lt) {
     const LS = QT.IL, Lw = LS.Lw;
@@ -140,7 +145,7 @@ QT.shotF1 = function (ctx, t, lt) {
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(QT.roomCache(), 0, 0);
     // frogs outside the door, dark against the light, then crossing the threshold
-    QT.drawFrogs(ctx, t, QT.WAVE0.concat(QT.WAVE1.filter(f => f.T[1] < 1400)));
+    QT.drawFrogs(ctx, t, QT.WAVEN.concat(QT.WAVE0, QT.WAVE1.filter(f => f.T[1] < 1400)));
     // Hemet by the bed: recoils on the landing, turns to the door on the roll, steps back on the clap
     const rec = QT.hit([0.003], t, 0.25), turn = smooth(clamp((t - 0.85) / 0.25)), step = smooth(clamp((t - 1.32) / 0.3));
     const hx = 730 + step * 30, hy = 1200, hs = 0.72;
@@ -153,6 +158,7 @@ QT.shotF1 = function (ctx, t, lt) {
     QT.shadow(ctx, Hc, hy, { a: 0.3, k: 0.1, skew: 0.8, blur: 6 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Hc, 0, 0); ctx.restore();
     QT.drawFrogs(ctx, t, QT.WAVE1.filter(f => f.T[1] >= 1400));
+    QT.sunBeam(ctx, t);
     // the hero frog: lands in front of the lens on the first kick, sits and pumps its throat, blinks on the roll
     { const dur = 0.7, t0 = 0.003 - 0.68 * dur, A = FROG.hopArc(t, t0, dur, -260, 1750, 300, 1850, 320), V = FROG.VAR[0];
       const ph = t < t0 + 0.68 * dur ? A.ph : 0.68 + Math.min(0.32, (t - t0 - 0.68 * dur) * 1.2);
@@ -174,7 +180,7 @@ QT.shotF2 = function (ctx, t, lt) {
       if (t < t0) FROG.draw(ctx, 700, 1250, 0.6, 'side', 4, 0.02, { dir: 1 });
       else { const s = lerp(0.6, 0.44, A.fu); FROG.draw(ctx, A.x, A.y, s, 'side', 4, A.ph, { dir: 1, shadow: A.fu > 0.95 }); } }
     // the floor fills: wave 1 already spread, wave 2 floods in from the left during the glissando
-    QT.drawFrogs(ctx, t, QT.WAVE0.concat(QT.WAVE1.filter(f => f.T[1] < 1330)));
+    QT.drawFrogs(ctx, t, QT.WAVEN.concat(QT.WAVE0, QT.WAVE1.filter(f => f.T[1] < 1330)));
     // Hemet pressed back against the wall
     const jump = QT.hit([2.242], t, 0.22), away = smooth(clamp((t - 3.1) / 0.25)), flood = smooth(clamp((t - 2.8) / 0.5));
     const pose = { fd: -1, yaw: -0.36 + away * 0.3, lean: -0.16 - flood * 0.06,
@@ -185,6 +191,7 @@ QT.shotF2 = function (ctx, t, lt) {
     QT.human(hx2, 730, 1200, 0.72, C4.hemet, pose, LS, t, {});
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Hc, 0, 0); ctx.restore();
     QT.drawFrogs(ctx, t, QT.WAVE1.filter(f => f.T[1] >= 1330).concat(QT.WAVE2));
+    QT.sunBeam(ctx, t);
     ctx.restore();
     ctx.restore();
 };

@@ -212,7 +212,7 @@ QT.shotL2 = function (ctx, t, lt) {
     const F = p => [(p[0] - nx) / ns, (p[1] - ny) / ns];
     const bow = smooth(clamp((t - 6.78) / 0.45));
     const cradle = { fd: -1, yaw: -0.42, hipY: -214, lean: 0.4 + bow * 0.25, bend: 0.3 + bow * 0.25, armL: { w: F(P4.add(poll, [-4, 6])), hand: 'open', bend: 1, ha: -0.4 }, armR: { w: F(P4.add(cheek, [6, -6])), hand: 'cup', bend: 1, front: true, ha: 0.3 }, legL: { f: [120, 0], bend: 1, kneel: true }, legR: { f: [170, 0], bend: 1, kneel: true },
-        head: { dx: -6, ex: { yaw: -0.42, browIn: 1, browUp: 0.75, squint: 0.45 + bow * 0.45, tear: 1, stream: 0.6 + bow * 0.3, frown: 0.65, jaw: 0.22 - bow * 0.1, pitch: 0.3 + bow * 0.35 } } };
+        head: { dx: -6, ex: { yaw: -0.42, browIn: 1, browUp: 0.75, squint: 0.45 + bow * 0.45, tear: 1, stream: 0.6 + bow * 0.3, frown: 1, press: 0.25, jaw: 0.1 - bow * 0.05, pitch: 0.3 + bow * 0.35 } } };
     const LM = lx.getTransform();
     QT.human(lx, nx, ny, ns, C4.nakht, cradle, LS, t, { props: (c, K, arms, st) => { if (st === 'back') { c.save(); c.setTransform(LM); BEAST.draw(c, ox, oy, os, 'ox', 'red', oxP, t, Object.assign({ lid }, oo)); c.restore(); } } });
     QT.shadow(ctx, Lc, oy, { a: 0.4, k: 0.14, skew: 0.9, blur: 8 });

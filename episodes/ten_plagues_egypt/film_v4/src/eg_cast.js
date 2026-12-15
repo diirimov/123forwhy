@@ -193,23 +193,27 @@ function egHair(ctx, P, e, Lt, t, fx) {
     if (P.hair === 'crop' || P.hair === 'shaved' || P.hair === 'lock') {
         // close-cropped hair (or the shadow of a shaved scalp): a cap of fine stipple following the skull, a hairline
         const o = fx(-6), hl = P.hair === 'crop' ? -150 : -158, dens = P.hair === 'crop' ? 1 : 0.32;
-        const cap = [[-hw * 1.0 + o, -30], [-hw * 1.04 + o, -130], [-hw * 0.92 + o, -206], [-hw * 0.52 + o, -252], [fx(-4), -262], [hw * 0.52 + o, -252], [hw * 0.92 + o, -206], [hw * 1.04 + o, -130], [hw * 1.0 + o, -30],
+        const capW = P.hair === 'crop' ? 1 : 0.95;   // a shaved scalp's shadow stays inside the skull's outline
+        const cap0 = [[-hw * 1.0 + o, -30], [-hw * 1.04 + o, -130], [-hw * 0.92 + o, -206], [-hw * 0.52 + o, -252], [fx(-4), -262], [hw * 0.52 + o, -252], [hw * 0.92 + o, -206], [hw * 1.04 + o, -130], [hw * 1.0 + o, -30],
             [hw * 0.92 + o, -60], [hw * 0.86 + o, -116], [hw * 0.5 + fx(8), hl], [fx(12), hl - 8], [-hw * 0.5 + fx(8), hl], [-hw * 0.86 + o, -116], [-hw * 0.92 + o, -60]];
+        const cap = cap0.map(p => [o + (p[0] - o) * capW, p[1] + (1 - capW) * 60]);
         ctx.save(); smoothPath(ctx, cap, true, 0.55); ctx.clip();
         ctx.fillStyle = col(hc, 0.55 * dens + 0.1); ctx.fillRect(-300, -300, 600, 300);
         const r = rngFrom((P.seed || 5) * 3); ctx.fillStyle = col(mix(hc, '#000000', 0.3), 0.5 * dens);
         for (let k = 0; k < 900 * dens; k++) { const px = (r() - 0.5) * hw * 2.2, py = -270 + r() * 260; ctx.fillRect(px, py, 2.2, 2.2); }
         if (P.grey) { ctx.fillStyle = `rgba(200,196,190,${0.35 * P.grey})`; for (let k = 0; k < 500; k++) { const px = (r() - 0.5) * hw * 2.2, py = -270 + r() * 260; ctx.fillRect(px, py, 2, 2); } }
-        ctx.fillStyle = rg(ctx, lx * 80 + fx(10), -200, 6, 150, [[0, col(key, P.hair === 'crop' ? 0.12 : 0.3)], [1, col(key, 0)]]); ctx.fillRect(-300, -320, 600, 330);
+        ctx.fillStyle = rg(ctx, lx * 80 + fx(10), -200, 6, 150, [[0, col(key, P.hair === 'crop' ? 0.12 : 0.1)], [1, col(key, 0)]]); ctx.fillRect(-300, -320, 600, 330);
         ctx.restore();
         // soft hairline edge
-        ctx.save(); ctx.filter = 'blur(2px)'; ctx.strokeStyle = col(hc, 0.4 * dens); ctx.lineWidth = 4; smoothPath(ctx, cap, true, 0.55); ctx.stroke(); ctx.restore();
+        if (P.hair === 'crop') { ctx.save(); ctx.filter = 'blur(2px)'; ctx.strokeStyle = col(hc, 0.4 * dens); ctx.lineWidth = 4; smoothPath(ctx, cap, true, 0.55); ctx.stroke(); ctx.restore(); }
         if (P.hair === 'lock') {   // the sidelock of youth: a thick braid from above the right ear down past the jaw
             const sd = 1, x0 = sd * hw * 0.92 + fx(-10), sw = fbm(t * 1.1, P.seed || 2) * 5 + (e.hairLag || 0) * 22;
             ctx.strokeStyle = shade(hc, 0.2); ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x0 - 6, -200); ctx.quadraticCurveTo(x0 + 18, -40, x0 + 22 + sw, 130); ctx.stroke();
-            for (let k = 0; k < 10; k++) { const yy = -190 + k * 34, xx = x0 + sd * (8 + k * 2) + sw * k / 8, a = k % 2 ? 0.5 : -0.5;
-                ctx.save(); ctx.translate(xx, yy); ctx.rotate(a); ctx.fillStyle = lg(ctx, -16, 0, 16, 0, [[0, shade(hc, 0.3)], [0.45, tint(hc, 0.2)], [1, shade(hc, 0.3)]]);
-                ctx.beginPath(); ctx.moveTo(-17, -4); ctx.quadraticCurveTo(0, -26, 17, -4); ctx.quadraticCurveTo(0, 20, -17, -4); ctx.closePath(); ctx.fill(); ctx.restore(); }
+            // plaiting: alternating diagonal strands catching the light along the rope, a darker groove between them
+            for (let k = 0; k < 18; k++) { const u = k / 18, yy = -192 + u * 316, xx = (x0 - 6) * (1 - u) * (1 - u) + 2 * (1 - u) * u * (x0 + 18) + u * u * (x0 + 22 + sw) - 0 * yy, d = k % 2 ? 1 : -1;
+                ctx.strokeStyle = col(mix(hc, '#ffffff', 0.3), 0.42); ctx.lineWidth = 3; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(xx - 9, yy - d * 5); ctx.quadraticCurveTo(xx, yy - 9, xx + 9, yy + d * 5); ctx.stroke();
+                ctx.strokeStyle = col('#000000', 0.35); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xx - 10, yy + 8); ctx.lineTo(xx + 10, yy + 8); ctx.stroke(); }
             ctx.fillStyle = EG_GOLD; ellipse(ctx, x0 + 24 + sw, 150, 12, 9); ctx.fill();
         }
         return;
