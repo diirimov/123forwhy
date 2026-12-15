@@ -1,0 +1,88 @@
+{
+ "file": "music/full/COTARD_SYNDROME_FINAL.wav",
+ "bpm": 134.0,
+ "beat_s": 0.447761,
+ "bar_s": 1.791045,
+ "duration_s": 62.5,
+ "frames_60fps": 3750,
+ "sections": [
+  {
+   "name": "HOOK",
+   "bar": 0,
+   "t": 0.0
+  },
+  {
+   "name": "WRONG",
+   "bar": 2,
+   "t": 3.5821
+  },
+  {
+   "name": "HOLLOW",
+   "bar": 6,
+   "t": 10.7463
+  },
+  {
+   "name": "EAT",
+   "bar": 10,
+   "t": 17.9104
+  },
+  {
+   "name": "GHOST",
+   "bar": 14,
+   "t": 25.0746
+  },
+  {
+   "name": "NAME",
+   "bar": 18,
+   "t": 32.2388
+  },
+  {
+   "name": "DISTORT",
+   "bar": 22,
+   "t": 39.403
+  },
+  {
+   "name": "RECOVER",
+   "bar": 26,
+   "t": 46.5672
+  },
+  {
+   "name": "RETURN",
+   "bar": 30,
+   "t": 53.7313
+  },
+  {
+   "name": "HIT",
+   "bar": 34,
+   "t": 60.8955
+  }
+ ],
+ "stops": [
+  {
+   "t0": 17.0149,
+   "t1": 17.9104
+  },
+  {
+   "t0": 33.1343,
+   "t1": 34.0299
+  }
+ ],
+ "tape_stop": {
+  "t0": 46.1194,
+  "t1": 46.5672
+ },
+ "title_hit": 34.0299,
+ "final_hit": 60.8955,
+ "verification": {
+  "kick": {
+   "n": 132,
+   "matched_pct": 99.2,
+   "median_ms": 2.2
+  },
+  "clap": {
+   "n": 57,
+   "matched_pct": 100.0,
+   "median_ms": 4.9
+  }
+ }
+}

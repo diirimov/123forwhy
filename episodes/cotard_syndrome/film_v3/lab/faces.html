@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/cs_face.js"></script>
+<script>
+window.ready = Promise.resolve();
+window.renderFrame = function (t) {
+  const c = document.getElementById('c'), ctx = c.getContext('2d'), h = decodeURIComponent(location.hash.slice(1));
+  ctx.fillStyle = '#5a6270'; ctx.fillRect(0, 0, 1080, 1920);
+  const [who, set] = h.split(':'); const P = CS_PERS[who || 'elise'];
+  const rows = set === 'ex' ? [
+    [{}, { smile: 0.5 }, { browIn: 0.6, browUp: 0.4, sad: 0.4 }],
+    [{ lookX: -0.8, yaw: 0.25 }, { blink: 1 }, { ghost: 1, hollow: 0.6 }],
+    [{ open: 0.55, lookY: 0.6, pitch: 0.12 }, { tear: 0.9, browIn: 0.7, sad: 0.3, smile: 0.15 }, { wide: 0.6, browUp: 0.8, jaw: 0.25 }],
+  ] : [
+    [{ yaw: -0.5 }, { yaw: -0.25 }, { yaw: 0 }],
+    [{ yaw: 0.25 }, { yaw: 0.5 }, { yaw: 0.2, pitch: 0.2 }],
+    [{ yaw: -0.3, pitch: -0.15, roll: 0.1 }, { yaw: 0.35, ghost: 1 }, { yaw: 0, pitch: 0.25, open: 0.4 }],
+  ];
+  rows.forEach((row, i) => row.forEach((ex, j) => { ctx.save(); ctx.beginPath(); ctx.rect(j * 360, i * 640, 360, 640); ctx.clip();
+    csHead(ctx, j * 360 + 180, i * 640 + 280, 0.72, P, ex, ex.ghost ? CS_LT.cold : CS_LT.sun, t); ctx.restore();
+    ctx.fillStyle = '#fff'; ctx.font = '22px sans-serif'; ctx.fillText(JSON.stringify(ex), j * 360 + 8, i * 640 + 630); }));
+};
+</script></body></html>
