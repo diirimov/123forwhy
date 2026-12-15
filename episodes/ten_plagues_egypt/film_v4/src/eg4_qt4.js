@@ -4,12 +4,14 @@
 // Told with restraint: the prince lies as if asleep under linen; nothing graphic; grief carries the scene.
 // One royal bedchamber at night, two cameras, one continuous action across the cut.
 // G1 (10.749 → 12.540) wide tableau: the prince on a lion-legged bed in a shaft of moonlight; Pharaoh kneels behind the
-//    bed holding his son's hand; the queen stands at the head with her face in her hands; two servants bow in the
-//    doorway; the crook and flail lie dropped on the painted floor. Pharaoh's shoulders heave on the clap (11.197); the
-//    queen sways on the doum (11.645); the lamp by the door goes out on the clap (12.093) and he begins to lift the
-//    small hand to his lips.
-// G2 (12.540 → 15.667) close: Pharaoh holds his son's hand to his lips; his eyes close (12.988); a sob (13.884); on the
-//    last boom (14.331) the lamp gutters and his head falls onto the hand; one more shudder (14.779); stillness; black.
+//    bed holding his son's hand on the boy's chest; the queen kneels at the head, one hand pressed over her mouth, the
+//    other on the pillow by his head; a maid and an old servant kneel in the doorway; the crook and flail lie dropped
+//    on the painted floor. Pharaoh's shoulders heave on the clap (11.197); the queen sways on the doum (11.645); the
+//    lamp by the door goes out on the clap (12.093) and its smoke rises.
+// G2 (12.540 → 15.667) close on the three faces: Pharaoh weeping over the hand he holds; his eyes close (12.988); sobs
+//    (13.436, 13.884); a held breath, his head lifting in a silent cry (14.05); on the last boom (14.331) the right lamp
+//    gutters and he collapses: hips back onto his heels, his head comes down onto his folded arms beside his son's
+//    face; one more shudder (14.779); stillness; the fade.
 QT.GL = QT.lit(0.6, '#ffc488', '#161a30', '#b4c4ff', { rimK: 0.95, rimA: 0.6 });     // lamplight from the right, moon rim
 QT.GM = QT.lit(-0.6, '#d8e2ff', '#141a30', '#ffc890', { rimK: 0.55, rimA: 0.35 });   // moonlight from the upper left (the prince)
 // ---------------------------------------------------------------- painted decoration
