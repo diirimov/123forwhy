@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/cs_face.js"></script><script src="../src/cs_body.js"></script>
+<script>
+window.ready = Promise.resolve();
+window.renderFrame = function (t) {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  ctx.fillStyle = '#6a6e78'; ctx.fillRect(0, 0, 1080, 1920);
+  const cells = [[{ yaw: -0.5 }, 1], [{ yaw: 0.5 }, 1], [{ yaw: -0.3 }, 1], [{ yaw: 0.3 }, 1], [{ yaw: 0.45 }, 1], [{ yaw: 0.45 }, 1]];
+  cells.forEach(([ex, nh], i) => { const x = (i % 2) * 540 + 270, y = Math.floor(i / 2) * 640 + 300;
+    csHead(ctx, x, y, 0.95, CS_PERS[i == 5 ? 'doc' : i == 4 ? 'mom' : 'elise'], ex, CS_LT.sun, t, { noHair: !nh });
+    ctx.fillStyle = '#fff'; ctx.font = '28px sans-serif'; ctx.fillText(JSON.stringify(ex) + (nh ? ' hair' : ''), x - 250, y + 300); });
+};
+</script></body></html>
