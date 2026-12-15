@@ -24,6 +24,8 @@ design, music, story, colour symbolism and mirror concept. V1 is untouched in `.
   - The hand on the chest in S08 and S32: from the shoulder, with the upper arm along her side.
   - The doctor's pen hand in S19: a real pen grip with the forearm resting on the desk.
 - **Every other hand shot was rebuilt the same way:** S03–S07, S11, S13, S16, S21, S22, S28, S31.
+- **Translucent figures fade as one layer** (`csAlphaGroup`): the ghost walk (S15), her trace over the crowd (S17)
+  and the mirror corridor (S24) no longer show the neck or back hair through the face.
 - **Hands have new controls:** per-finger curl, tremor, fingertip press (whitening), a forearm roll from back to
   palm, palm detail, a writing grip (`csPenHand`), and contact shadows.
 
@@ -79,9 +81,12 @@ vulnerability (S12, S16) → relief (S27–S31) → hope (S32–S34).
 **Captions.**
 - Same text and style as V1.
 - Moved where they would cover a hand or face:
-  - "Something felt wrong.", "She felt like she no longer existed.", "But recovery is possible.", "She began to
-    believe she was alive." and "She was always alive." sit low (y 1700–1740).
-  - "A rare neuropsychiatric condition." sits at y 1690 and now ends before the memory wall.
+  - "Something felt wrong.", "But recovery is possible.", "She began to believe she was alive." and "She was
+    always alive." sit low (y 1700–1740).
+  - "She felt like she no longer existed." sits low and now starts at 27.87 s, once her hand is on the bakery glass
+    (it used to cover the hand as it rose).
+  - "A rare neuropsychiatric condition." sits at the top (y 330), clear of her face in the shattered mirror and in
+    the mirror corridor, and ends before the memory wall.
   - "Why eat if you're already dead?" sits at the top (y 330), above the plate and the pushing hand.
 
 ## Files

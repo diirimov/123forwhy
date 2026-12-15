@@ -140,7 +140,7 @@ shot(bt(14), bt(15), (ctx, u, t) => {
         csSoft(ctx, 's15far', 6, c => csPedLane(c, t, { y: 1060, s: 0.3, n: 14, speed: 900, seed: 3, smear: 3 })); });
     layer(ctx, cam, 0.85, () => csPedLane(ctx, t, { y: 1330, s: 0.46, n: 9, speed: 1250, seed: 6, smear: 4 }));
     // Elise, slow, slightly transparent, in the middle of the stream
-    layer(ctx, cam, 1.0, () => { ctx.save(); ctx.globalAlpha = 0.84; eliseWalk(ctx, 540, 1010, 1.05, t, E(S15_E(t), { ghost: 0.75, pallor: 0.8 }), { rate: 0.5 }); ctx.restore(); });
+    layer(ctx, cam, 1.0, () => csAlphaGroup(ctx, 's15e', 0.84, c => eliseWalk(c, 540, 1010, 1.05, t, E(S15_E(t), { ghost: 0.75, pallor: 0.8 }), { rate: 0.5 })));   // one translucent layer
     // the near lane: big, soft, fast (foreground)
     layer(ctx, cam, 1.15, () => csSoft(ctx, 's15near', 12, c => csPedLane(c, t, { y: 2330, s: 1.45, n: 4, speed: 2300, seed: 11, smear: 3 }), 0.4));
     csDrain(ctx, 0.35);
@@ -277,7 +277,7 @@ shot(bt(16), bt(17), (ctx, u, t) => {
             c.globalAlpha = 1; }
     }, 0.5));
     // she stays faintly visible on top: they pass through her
-    layer(ctx, cam, 1.0, () => { ctx.save(); ctx.globalAlpha = 0.32; elise(ctx); ctx.restore(); });
+    layer(ctx, cam, 1.0, () => csAlphaGroup(ctx, 's17e', 0.32, elise));   // one translucent layer: no part overlaps
     csDrain(ctx, 0.35);
 }, { post: { bloom: 0.45, grade: 'rgba(40,40,80,0.14)', vig: 0.82 } });
 // ---------------------------------------------------------------- S18: close profile walking; she dissolves at the edges

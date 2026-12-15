@@ -236,3 +236,16 @@ function csPenHand(ctx, H, o = {}) {
     csHandBack(ctx, g);
     return tip;
 }
+
+// ---------------------------------------------------------------- csAlphaGroup: fade a whole figure as ONE layer
+// Drawing a figure part by part at globalAlpha < 1 lets every overlap show through (the neck through the chin, the
+// back hair through the face). Render fn into a canvas-sized buffer under the current transform, then composite it
+// once at alpha a. fn receives the buffer's context. The clip and filter of ctx still apply to the composite.
+function csAlphaGroup(ctx, key, a, fn, filter) {
+    if (a <= 0.002) return;
+    if (a >= 0.999 && !filter) { fn(ctx); return; }
+    const cv = ctx.canvas, b = pooled(key, cv.width, cv.height), bx = b.getContext('2d');
+    bx.setTransform(ctx.getTransform()); fn(bx);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= a; if (filter) ctx.filter = filter;
+    ctx.drawImage(b, 0, 0, cv.width, cv.height, 0, 0, cv.width, cv.height); ctx.restore();
+}

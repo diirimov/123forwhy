@@ -86,7 +86,7 @@ shot(bt(23), bt(24), (ctx, u, t) => {
         ctx.save(); csOval(ctx, cx, cy, rx, ry); ctx.clip(); ctx.fillStyle = `rgba(6,12,24,${0.28})`; ctx.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
         // her echo in this mirror: each copies the head turn a little later
         const lag = id * 0.14, yaw = 0.22 * Math.sin((t - lag) * 2.6 + 0.4), roll = 0.04 * Math.sin((t - lag) * 2.0);
-        ctx.globalAlpha = fade; csFig(ctx, cx + (id % 2 ? 14 : -14), cy + 300, 1.15, ELISE, { yaw, roll, pitch: 0.02, lookX: yaw * 0.6, ghost: clamp(0.55 + depth * 0.1), pallor: 1, hollow: 0.15, blink: id % 3 === 0 ? 0.3 : 0 }, CS_LT.coldL, t - lag, { outfit: 'knit', twist: yaw * 0.5, breath: 0 });
+        csAlphaGroup(ctx, 's24e', fade, c => csFig(c, cx + (id % 2 ? 14 : -14), cy + 300, 1.15, ELISE, { yaw, roll, pitch: 0.02, lookX: yaw * 0.6, ghost: clamp(0.55 + depth * 0.1), pallor: 1, hollow: 0.15, blink: id % 3 === 0 ? 0.3 : 0 }, CS_LT.coldL, t - lag, { outfit: 'knit', twist: yaw * 0.5, breath: 0 }));
         ctx.restore();
         ctx.globalAlpha = fade; csMirrorFrame(ctx, cx, cy, rx, ry, { cold: cold }); ctx.globalAlpha = 1;
         ctx.restore();
@@ -488,8 +488,8 @@ function csCaptions() {
     cap(5.45, 8.25, ['Something felt wrong.'], ['wrong'], { hlCol: '#a9dcff', y: 1720 });
     cap(12.70, 15.90, ['She believed her', 'organs were gone.'], ['organs', 'gone'], { hlCol: '#a9dcff' });
     cap(19.90, 23.15, ['Why eat if you\'re', 'already dead?'], ['dead'], { hlCol: '#a9dcff', y: 330 });
-    cap(26.95, 30.25, ['She felt like she', 'no longer existed.'], ['existed'], { hlCol: '#a9dcff', y: 1720 });
-    cap(39.95, 42.95, ['A rare neuropsychiatric', 'condition.'], ['rare'], { hlCol: '#a9dcff', y: 1690 });
+    cap(27.87, 31.10, ['She felt like she', 'no longer existed.'], ['existed'], { hlCol: '#a9dcff', y: 1720 });
+    cap(39.95, 42.95, ['A rare neuropsychiatric', 'condition.'], ['rare'], { hlCol: '#a9dcff', y: 330 });
     cap(47.20, 50.20, ['But recovery', 'is possible.'], ['recovery'], { hlCol: '#ffd28a', y: 1700 });
     cap(54.60, 57.80, ['She began to believe', 'she was alive.'], ['alive'], { hlCol: '#ffd28a', y: 1740 });
     cap(58.60, 61.80, ['She was always alive.'], ['always', 'alive'], { hlCol: '#ffd28a', y: 1700 });
