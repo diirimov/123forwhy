@@ -18,7 +18,7 @@ shuts, lamps that go out, an empty bed and a father's grief.
 | Music | The **locked** `../music/EGYPT_A_PHARAOHS_CURSE.wav`, unchanged (sha256 `76b987c3…`, 134 BPM, 65.000 s) |
 | Narration | Kokoro TTS `bm_george`, the V2 take (`assets/narration.wav`), 0.16–3.23 s, 9 dB duck only under the line |
 | Identity | `FILM_MIX.wav` is bit-identical to the approved WAV from 3.68 s to the end (`tools/mix_film.py`, `FILM_MIX_report.json`) |
-| Verified on the delivered MP4 | @@VERIFIED@@ |
+| Verified on the delivered MP4 | 1080×1920, `r_frame_rate=60/1`, **3900 frames**, 65.000 s, **−13.0 LUFS** integrated, LRA 1.3 LU, true peak **−1.2 dBFS** (after AAC), no black frames, **72.6 MB** (72,648,301 bytes); the decoded audio matches `FILM_MIX.wav` at zero lag (correlation 1.0000). `qc/QC_V3_FINAL.txt`, encoded contact sheets `qc/V3_FINAL_ENCODED_SHEET.jpg` (30 frames) and `qc/V3_FINAL_QC_SHEET.jpg` (12 frames) |
 
 ## What changed, item by item
 

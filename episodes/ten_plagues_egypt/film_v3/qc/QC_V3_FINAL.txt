@@ -1,0 +1,28 @@
+== streams
+stream|codec_name=h264|width=1080|height=1920|r_frame_rate=60/1|avg_frame_rate=60/1|nb_frames=3900
+stream|codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0|avg_frame_rate=0/0|nb_frames=3048
+format|duration=65.000000|size=72648301|bit_rate=8941329
+== loudness (after AAC)
+    I:         -13.0 LUFS
+    Peak:       -1.2 dBFS
+== black frames (d>=0.1s)
+none
+== sheet: qc/V3_FINAL_QC_SHEET.jpg
+if Peak > -1 dBFS:  ffmpeg -i in.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -af volume=-1.6dB -c:a aac -b:a 320k -ar 48000 -movflags +faststart out.mp4
+== frame count
+3900
+== full loudness
+[Parsed_ebur128_0 @ 0x55596ddca4c0] Summary:
+
+  Integrated loudness:
+    I:         -13.0 LUFS
+    Threshold: -23.0 LUFS
+
+  Loudness range:
+    LRA:         1.3 LU
+    Threshold: -33.0 LUFS
+    LRA low:   -13.6 LUFS
+    LRA high:  -12.3 LUFS
+
+  True peak:
+    Peak:       -1.2 dBFS
