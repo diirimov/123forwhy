@@ -11,4 +11,9 @@ window.AZ_CAPS_EXTRA = function () {
     cap(18.04, 19.5, ['“WHAT DAY', 'IS IT TODAY?”'], []);
     cap(20.36, 22.08, ['SMALL THINGS', 'STARTED TO SLIP AWAY.'], ['SLIP', 'AWAY']);
     cap(22.35, 25.6, ['HER OWN HOME', 'BEGAN TO FEEL STRANGE.'], ['STRANGE']);
+    cap(29.75, 33.1, ['OLD MEMORIES', 'OFTEN STAY THE LONGEST.'], ['OLD', 'MEMORIES']);
+    cap(37.05, 38.62, ['“MOM?”'], []);
+    cap(38.92, 40.5, ['“WHO ARE YOU?”'], []);
+    cap(45.85, 48.8, ['SHE FORGOT HER', 'DAUGHTER’S NAME…'], ['NAME']);
+    cap(49.0, 53.35, ['…BUT NOT THE DANCE', 'SHE TAUGHT HER.'], ['DANCE']);
 };
