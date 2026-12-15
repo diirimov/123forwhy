@@ -17,7 +17,7 @@ Book of Exodus." and the one spoken line says "According to Exodus, ten plagues 
 | Narration | Kokoro TTS `bm_george`, speed 1.3, the same take as V1 (`assets/narration.wav`), starting at 0.16 s |
 | Narration clarity (new) | Duck **9 dB** (V1: 6), 0.12 s attack, 0.45 s release, only under the line. The voice chain has a 4.5 dB presence lift at 3.2 kHz (V1: 3), 4:1 compression from −26 dB and a soft ceiling at −4 dBFS. Voice-to-music ratio in the 1–4 kHz speech band under the line: **13.1 dB** (V1: 5.0 dB). Loudness of the narrated part is −13.3 LUFS against −13.6 LUFS for the groove that follows, so the voice is clearer without jumping out. |
 | Identity | The mix is bit-identical to the approved WAV from 3.68 s on (asserted by `tools/mix_film.py`, report in `FILM_MIX_report.json`); the preview fade (10.45–10.746 s) is the same as V1 (`tools/trim_preview.py`) |
-| Verified on the delivered MP4 | see `qc/QC_V2_OPENING_PREVIEW.txt` and the encoded contact sheet `qc/V2_OPENING_PREVIEW_ENCODED_SHEET.jpg` (numbers repeated below once measured) |
+| Verified on the delivered MP4 | 1080×1920, `r_frame_rate=60/1`, **645 frames**, 10.750 s, **−13.6 LUFS** integrated, peak **−1.7 dBFS** (after AAC), no black frames, **13.0 MB**; the decoded audio matches `PREVIEW_MIX.wav` at zero lag (correlation 1.0). `qc/QC_V2_OPENING_PREVIEW.txt`, encoded contact sheet `qc/V2_OPENING_PREVIEW_ENCODED_SHEET.jpg` (28 frames) |
 
 ## What changed from V1, item by item
 

@@ -1,0 +1,11 @@
+== streams
+stream|codec_name=h264|width=1080|height=1920|r_frame_rate=60/1|avg_frame_rate=60/1|nb_frames=645
+stream|codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0|avg_frame_rate=0/0|nb_frames=505
+format|duration=10.750000|size=12987762|bit_rate=9665311
+== loudness (after AAC)
+    I:         -13.6 LUFS
+    Peak:       -1.7 dBFS
+== black frames (d>=0.1s)
+none
+== sheet: THE_TEN_PLAGUES_OF_EGYPT_V2_OPENING_PREVIEW_1080P60_qc_sheet.png
+if Peak > -1 dBFS:  ffmpeg -i in.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -af volume=-1.6dB -c:a aac -b:a 320k -ar 48000 -movflags +faststart out.mp4
