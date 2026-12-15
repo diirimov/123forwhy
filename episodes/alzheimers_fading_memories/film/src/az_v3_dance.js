@@ -73,8 +73,8 @@ function azF1Scene(ctx, t, o = {}) {
     const ph = (t - AZ_F1) / BM.beat + (o.ph0 || 0), st = azStepPose(ph, { X: -10, Z: 0, D: 17, momB: 'young' });
     azPelFit(st.mom, AZF_BODY.young, st.S.dip);
     // the lens travels with her hips (eased), low over the floor
-    const camX = -10 + 7 + st.S.pf * 0.85, V = azfPersp({ cam: [camX, o.camY ?? 24, 250], el: o.el ?? 0.03, f: 5000, cx: 540, cy: 0, d0: 250 });
-    const yF = V.P([camX, 0, 0])[1]; const V2 = azfPersp({ cam: [camX, o.camY ?? 24, 250], el: o.el ?? 0.03, f: 5000, cx: 540, cy: 1560 - yF, d0: 250 });
+    const camX = -10 + 7 + st.S.pf * 0.85 + (o.camDX || 0), V = azfPersp({ cam: [camX, o.camY ?? 24, 250], el: o.el ?? 0.03, f: o.f ?? 5000, cx: 540, cy: 0, d0: 250 });
+    const yF = V.P([camX, 0, 0])[1]; const V2 = azfPersp({ cam: [camX, o.camY ?? 24, 250], el: o.el ?? 0.03, f: o.f ?? 5000, cx: 540, cy: (o.floorY ?? 1560) - yF, d0: 250 });
     azF1Room(ctx, V2, t);
     const Lt = { lx: 0.82, ly: -0.45, wx: 0.8, wz: 0.55, rim: '#fff2d6', rimK: 0.55 };
     const Jm = azfSolve(st.mom, AZ3_LK_YOUNG), Pk = azKidOnShoes(Jm, st), Jk = azfSolve(Pk, AZ3_LK_KID);

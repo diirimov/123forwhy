@@ -157,6 +157,15 @@ function azfSkirt(ctx, V, o, G, pass, Lt, ink, inkW) {
     for (const k of panels) { const c0 = tone(k), c1 = tone(k + 1), a = V.P(Hp[k]), b = V.P(Hp[k + 1]), a2 = V.P(Wp[k]), b2 = V.P(Wp[k + 1]);
         for (const [A, B_, gA, gB] of [[Wp, Mp, a2, b2], [Mp, Hp, a, b]]) { const q = [A[k], A[k + 1], B_[k + 1], B_[k]].map(V.P), g = lg(ctx, gA[0], gA[1], gB[0], gB[1], [[0, c0], [1, c1]]);
             ctx.fillStyle = g; ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.beginPath(); azfPath(ctx, q); ctx.fill(); ctx.stroke(); } }
+    // soft creases down from the hips at each fold's trough (wool hanging in tubes), a lit ridge beside each
+    if (o.creases) { const per = N / o.folds, k0 = ((0.75 - (o.foldPh || 0) / TAU) * per % per + per) % per;
+        ctx.save(); ctx.filter = `blur(${(0.25 * V.s).toFixed(1)}px)`; ctx.lineCap = 'round';
+        for (let kf = k0; kf < N; kf += per) { const kk = Math.floor(kf), fr = kf - kk; if (!facing(kk)) continue;
+            const W_ = h3.lerp(Wp[kk], Wp[kk + 1], fr), M_ = h3.lerp(Mp[kk], Mp[kk + 1], fr), H_ = h3.lerp(Hp[kk], Hp[kk + 1], fr);
+            const a = V.P(h3.lerp(W_, M_, 0.55)), m = V.P(M_), b = V.P(h3.add(H_, AZF_UP, 1.6)), sh = 0.55 * V.s;
+            ctx.strokeStyle = col(o.dark, 0.42); ctx.lineWidth = 0.55 * V.s; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(m[0], m[1], b[0], b[1]); ctx.stroke();
+            ctx.strokeStyle = col(o.light || o.col, 0.22); ctx.lineWidth = 0.45 * V.s; ctx.beginPath(); ctx.moveTo(a[0] + sh, a[1]); ctx.quadraticCurveTo(m[0] + sh, m[1], b[0] + sh, b[1]); ctx.stroke(); }
+        ctx.restore(); }
     // pattern (dots), the hem's turned edge, a little light along it
     if (o.dots) { for (const k of panels) for (let v = 0.12; v < 1; v += 0.2) { const ph = (k + ((Math.round(v * 5) % 2) ? 0.25 : 0.75)) / N, kk = Math.floor(ph * N);
         const A = h3.lerp(Wp[kk], Wp[kk + 1], ph * N - kk), Bq = h3.lerp(Hp[kk], Hp[kk + 1], ph * N - kk), p = V.P(h3.lerp(A, Bq, v)); ctx.fillStyle = o.dots; ctx.beginPath(); ctx.arc(p[0], p[1], 0.42 * V.s, 0, TAU); ctx.fill(); } }
