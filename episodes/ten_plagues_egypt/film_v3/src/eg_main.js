@@ -137,9 +137,9 @@ function egSpaced(ctx, txt, y, sp, fill, strokeW) {   // centred, letter-spaced,
     chars.forEach((c, i) => { const x = cx + ws[i] / 2; if (strokeW) { ctx.lineWidth = strokeW; ctx.strokeStyle = 'rgba(0,0,0,0.88)'; ctx.strokeText(c, x, y); } ctx.fillStyle = fill; ctx.fillText(c, x, y); cx += ws[i] + sp; });
     return wsum;
 }
-function drawPlagueCartouche(ctx, q, a, sc, flash) {
+function drawPlagueCartouche(ctx, q, a, sc, flash, sy = 1) {
     const [, num, name, grad] = q, y = 268;
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(W / 2, y); ctx.scale(sc, sc); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(W / 2, y); ctx.scale(sc, sc * sy); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     ctx.font = '800 36px Inter'; egSpaced(ctx, 'PLAGUE  ' + num, -104, 8, '#f2c063', 9);
     ctx.font = '700 80px Cinzel'; let tw = 0; for (const c of name) tw += ctx.measureText(c).width; tw += 10 * (name.length - 1);
     const cw = Math.max(380, tw + 130), ch = 126;
@@ -155,10 +155,16 @@ function drawPlagueCartouche(ctx, q, a, sc, flash) {
 function drawPlagueLabel(ctx, t) {
     for (let i = 0; i < PLAGUES.length; i++) {
         const q = PLAGUES[i], t0 = q[0], t1 = i + 1 < PLAGUES.length ? PLAGUES[i + 1][0] : PLAGUE_END;
-        if (t < t0 - 0.02 || t > t1 + 0.2) continue;
-        const k = easeOut(span(t, t0, t0 + 0.2), 2), out = span(t, t1 - 0.02, t1 + 0.16);
-        const a = k * (1 - easeIn(out, 2)), sc = (1 + 0.2 * (1 - backOut(clamp((t - t0) / 0.24), 1.5))) * (1 - 0.08 * out);
-        if (a > 0.003) drawPlagueCartouche(ctx, q, a, sc, Math.exp(-Math.max(0, t - t0) / 0.12) * (t >= t0 ? 1 : 0));
+        // one plaque that flips on the downbeat: the old name folds shut just before the cut, the new one opens
+        // just after it (never two names on screen at once); the first one pops in, the last one folds away
+        const first = i === 0, last = i + 1 === PLAGUES.length;
+        if (t < t0 - 0.02 || t > t1 + (last ? 0.2 : 0.06)) continue;
+        let a, sc, sy = 1;
+        if (first) { a = easeOut(span(t, t0, t0 + 0.2), 2); sc = 1 + 0.2 * (1 - backOut(clamp((t - t0) / 0.24), 1.5)); }
+        else { const o = clamp((t - t0 - 0.03) / 0.16); a = easeOut(clamp(o * 3), 2); sy = backOut(o, 1.8); sc = 1 + 0.06 * (1 - o); }
+        const out = last ? span(t, t1 - 0.02, t1 + 0.16) : span(t, t1 - 0.07, t1 + 0.03);
+        if (last) { a *= 1 - easeIn(out, 2); sc *= 1 - 0.08 * out; } else { sy *= 1 - easeIn(out, 2); a *= 1 - easeIn(clamp((out - 0.6) / 0.4), 2); }
+        if (a > 0.003 && sy > 0.02) drawPlagueCartouche(ctx, q, a, sc, Math.exp(-Math.max(0, t - t0 - 0.12) / 0.14) * (t >= t0 + 0.12 ? 1 : 0), sy);
     }
 }
 // ---------------------------------------------------------------- one steady caption band (from BWCM V2)

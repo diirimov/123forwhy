@@ -32,8 +32,11 @@ function egLayer(ctx, key, blur, fn, a = 1) {
 function armMix(a, b, k) {
     if (k <= 0) return a; if (k >= 1) return b;
     const L = (p, q) => [lerp(p[0], q[0], k), lerp(p[1], q[1], k)];
-    const o = a.fk && b.fk ? Object.assign({}, k < 0.5 ? a : b, { fk: { a1: lerp(a.fk.a1, b.fk.a1, k), a2: lerp(a.fk.a2, b.fk.a2, k) } })
-        : Object.assign({}, k < 0.5 ? a : b, { elbow: L(a.elbow, b.elbow), hand: L(a.hand, b.hand) });
+    let o;
+    if (a.fk && b.fk) o = Object.assign({}, k < 0.5 ? a : b, { fk: { a1: lerp(a.fk.a1, b.fk.a1, k), a2: lerp(a.fk.a2, b.fk.a2, k), l1: lerp(a.fk.l1 ?? 1, b.fk.l1 ?? 1, k), l2: lerp(a.fk.l2 ?? 1, b.fk.l2 ?? 1, k) } });
+    else if (a.elbow && b.elbow && a.hand && b.hand) o = Object.assign({}, k < 0.5 ? a : b, { elbow: L(a.elbow, b.elbow), hand: L(a.hand, b.hand) });
+    else if (a.hand && b.hand) { o = Object.assign({}, k < 0.5 ? a : b, { hand: L(a.hand, b.hand) }); delete o.elbow; o.bend = (a.elbow ? b.bend : a.bend) ?? b.bend ?? a.bend ?? 1; }
+    else o = Object.assign({}, k < 0.5 ? a : b);
     if (a.ang != null && b.ang != null) o.ang = lerp(a.ang, b.ang, k);
     if (a.hp && b.hp && a.hp.curl && b.hp.curl && a.hp.view === b.hp.view) o.hp = Object.assign({}, b.hp, { curl: a.hp.curl.map((v, i) => lerp(v, b.hp.curl[i], k)), spread: lerp(a.hp.spread || 0, b.hp.spread || 0, k), thumbOut: lerp(a.hp.thumbOut ?? 0.3, b.hp.thumbOut ?? 0.3, k) });
     return o;
