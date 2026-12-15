@@ -44,8 +44,9 @@ QT.farmBG = function () {
         x.translate(60, 0);
         // sky: hazy amber, the sun low on the left behind haze
         W4.sky(x, -60, 0, W + 120, 900, [[0, '#9aa0a8'], [0.35, '#c8b8a0'], [0.72, '#e8cfa2'], [1, '#f0d8aa']], { wash: 0.35, sun: [210, 420, 46, '#fff0c8', 0.9] });
-        x.drawImage(W4.cloudBank('farmA', W + 200, 340, 11, { R: 70, rows: 3, light: '#f8e8cc', base: '#dcc6a8', shade: '#a89490', Lx: -0.7, lumps: 1.6, base0: 0.6 }), -100, 300);
-        x.globalAlpha = 0.6; x.drawImage(W4.cloudBank('farmB', W + 300, 260, 23, { R: 46, rows: 2, light: '#f4e2c4', base: '#d8c0a0', shade: '#b0a094', Lx: -0.7, lumps: 3, base0: 0.62 }), -160, 560); x.globalAlpha = 1;
+        // a high veil of altostratus and a lower broken deck catching the low sun on its left edges
+        x.drawImage(W4.cloudField('farmHi', W + 120, 360, 3, { oct: [[520, 60, 0.5], [200, 26, 0.3], [70, 12, 0.2]], env: v => 0.75 + 0.45 * Math.sin(v * Math.PI), th: 0.5, soft: 0.16, sun: [270, 470], off: 30, light: '#fdf0da', base: '#d6c2b0', shade: '#a2939c', amb: 0.55, edgeK: 1.0, thickK: 0.8, alpha: 0.7 }), -60, 40);
+        x.drawImage(W4.cloudField('farmLo', W + 120, 380, 11, { oct: [[300, 90, 0.5], [120, 44, 0.27], [46, 20, 0.15], [16, 8, 0.08]], env: v => smooth(clamp(v / 0.35)) * (1 - smooth(clamp((v - 0.6) / 0.4))) * 1.18, th: 0.5, soft: 0.07, sun: [270, 120], off: 18, light: '#fae0b4', base: '#d8c0a4', shade: '#a49088', amb: 0.52, edgeK: 1.0, thickK: 1.2 }), -60, 350);
         x.drawImage(W4.streaks('farmS', W + 120, 300, 5, '#f8e8c8', 0.45), -60, 560);
         // the far bank: a temple pylon and village roofs in haze, a line of palms
         const far = 'rgba(206,182,150,1)';
@@ -121,26 +122,27 @@ QT.shotL1 = function (ctx, t, lt) {
     W4.tufts(ctx, 0, 1150, W, 1300, 26, 4, '#8a7a40', t, 0.4);
     // the group (Nakht behind, the ox in front) in one layer: it throws one long shadow toward the lower right
     const [Lc, lx] = QT.layer('L1', ctx);
-    const oxP = QT.oxPose1(t), ox = 430, oy = 1262, os = 1.3;
-    const nx = 905, ny = 1206, ns = 0.6;
+    const oxP = QT.oxPose1(t), ox = 330, oy = 1262, os = 1.3, oo = { seed: 5, sick: 1, L: LS.L, rim: 'rgba(255,232,190,0.9)', lid: 0.35 + 0.3 * clamp((t - 4.5) / 0.6) };
+    BEAST.draw(lx, ox, oy, os, 'ox', 'red', oxP, t, oo);
+    const G = BEAST.geom('ox', oxP, t, oo), neck = BEAST.toScreen(ox, oy, os, 'ox', 1, G.HT([-30, 40])), poll = BEAST.toScreen(ox, oy, os, 'ox', 1, G.HT([0, -6]));
+    const nx = 930 - 90 * smooth(clamp((t - 4.15) / 0.6)), ny = 1250, ns = 0.62, F = p => [(p[0] - nx) / ns, (p[1] - ny) / ns];
     const stand = { fd: -1, yaw: -0.38, lean: 0.05, armL: { w: [-60, -320], hand: 'relax' }, armR: { w: [-90, -560], hand: 'grip', bend: 1, front: true }, legL: { f: [-50, 0] }, legR: { f: [44, 0] }, head: { ex: { yaw: -0.3, browIn: 0.7, browUp: 0.35, lookY: 0.3, frown: 0.35 } } };
-    const recoil = { fd: -1, yaw: -0.36, lean: -0.1, armL: { w: K => P4.add(K.face.mouth, [-6, 62]), hand: 'cover', bend: 1, front: true, fsU: 0.62, fsF: 0.86, ha: -0.1 }, armR: { w: [-70, -570], hand: 'grip', bend: 1, front: true }, legL: { f: [-46, 0] }, legR: { f: [74, 0] }, head: { ex: { yaw: -0.33, wide: 0.9, browUp: 1, browIn: 0.85, pitch: -0.08 } } };
-    const drop = { fd: -1, yaw: -0.4, lean: 0.14, armL: { w: [-210, -430], hand: 'open', bend: 1, front: true }, armR: { w: [-160, -390], hand: 'open', bend: 1, front: true }, legL: { f: [-80, 0] }, legR: { f: [56, 0] }, head: { ex: { yaw: -0.38, wide: 0.6, open: 1.2, browUp: 0.9, browIn: 1, lookY: 0.4 } } };
-    const kneel = { fd: -1, yaw: -0.4, hipY: -214, lean: 0.55, bend: 0.35, armL: { w: [-330, -150], hand: 'open', bend: 1 }, armR: { w: [-290, -110], hand: 'open', bend: 1, front: true }, legL: { f: [130, 0], bend: 1, kneel: true }, legR: { f: [180, 0], bend: 1, kneel: true }, head: { ex: { yaw: -0.4, browIn: 1, browUp: 0.7, open: 1.1, tear: 0.5, frown: 0.5, pitch: 0.35, lookY: 0.5 } } };
-    const pose = HU.seq([[3.585, stand], [3.70, recoil], [3.98, recoil], [4.10, drop], [4.45, drop], [4.85, kneel]], t);
+    const recoil = { fd: -1, yaw: -0.36, lean: -0.12, armL: { w: K => P4.add(K.face.mouth, [-6, 62]), hand: 'cover', bend: 1, front: true, fsU: 0.62, fsF: 0.86, ha: -0.1 }, armR: { w: [-50, -560], hand: 'grip', bend: 1 }, legL: { f: [-46, 0] }, legR: { f: [84, 0] }, head: { ex: { yaw: -0.33, wide: 0.9, browUp: 1, browIn: 0.85, pitch: -0.08 } } };
+    const drop = { fd: -1, yaw: -0.4, lean: 0.16, armL: { w: [-250, -420], hand: 'open', bend: 1 }, armR: { w: [-200, -380], hand: 'open', bend: 1, front: true }, legL: { f: [-90, 0] }, legR: { f: [50, 0] }, head: { ex: { yaw: -0.38, wide: 0.6, jaw: 0.4, browUp: 0.9, browIn: 1, lookY: 0.4 } } };
+    const kneel = { fd: -1, yaw: -0.4, hipY: -214, lean: 0.42, bend: 0.3, armL: { w: F(P4.add(poll, [10, 6])), hand: 'open', bend: 1 }, armR: { w: F(P4.add(neck, [10, 0])), hand: 'open', bend: 1, front: true }, legL: { f: [130, 0], bend: 1, kneel: true }, legR: { f: [180, 0], bend: 1, kneel: true }, head: { ex: { yaw: -0.4, browIn: 1, browUp: 0.75, jaw: 0.25, tear: 0.6, frown: 0.5, pitch: 0.3, lookY: 0.5 } } };
+    const pose = HU.seq([[3.585, stand], [3.70, recoil], [3.98, recoil], [4.12, drop], [4.45, drop], [4.85, kneel]], t);
     const held = t < 4.033;
+    if (!held) {   // the staff tips over away from him and bounces once
+        const u = t - 4.033, ang = Math.min(1.42, 0.12 + u * u * 10), bounce = u > 0.37 ? Math.exp(-(u - 0.37) / 0.08) * Math.sin((u - 0.37) * 40) * 0.06 : 0;
+        const base = [nx + 20 * ns + u * 40, ny + 4], L = 540 * ns, tip = [base[0] + Math.sin(ang - bounce) * L, base[1] - Math.cos(ang - bounce) * L];
+        W4.staff(lx, tip, base, Lw, ns, { crook: false });
+    }
     QT.human(lx, nx, ny, ns, C4.nakht, pose, LS, t, {
         props: (c, K, arms, stage) => {
             if (stage !== 'back' || !held) return;
             const A = arms.R, h = A.Wr, d = [Math.cos(A.ang + Math.PI / 2), Math.sin(A.ang + Math.PI / 2)];
             W4.staff(c, P4.add(h, P4.mul(d, -100)), P4.add(h, P4.mul(d, 470)), Lw, 1, { crook: true });
         } });
-    if (!held) {   // the staff tips over behind the ox and bounces once
-        const u = t - 4.033, ang = Math.min(1.42, 0.18 + u * u * 10), bounce = u > 0.37 ? Math.exp(-(u - 0.37) / 0.08) * Math.sin((u - 0.37) * 40) * 0.06 : 0;
-        const base = [nx - 40 * ns - u * 30, ny], L = 540 * ns, tip = [base[0] - Math.sin(ang - bounce) * L, base[1] - Math.cos(ang - bounce) * L];
-        W4.staff(lx, tip, base, Lw, ns, { crook: false });
-    }
-    BEAST.draw(lx, ox, oy, os, 'ox', 'red', oxP, t, { seed: 5, sick: 1, L: LS.L, rim: 'rgba(255,232,190,0.9)', lid: 0.35 + 0.3 * clamp((t - 4.5) / 0.6) });
     QT.shadow(ctx, Lc, oy, { a: 0.42, k: 0.2, skew: 1.1, blur: 6 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
     // dust on the knee hit and on the hind-end drop
@@ -165,8 +167,12 @@ QT.yardBG = function () {
         W4.palm(x, 860, 560, 0.85, 61, 0, { L: Lw });
         W4.palm(x, 120, 520, 0.7, 67, 0, { L: Lw });
         // the house / byre wall closing the yard: a doorway, a window, pegs with a coil of rope and a hoe
-        W4.house(x, -60, 860, 1220, 560, 31, Lw, { side: 0, door: false, win: 0, beams: true, roof: [['jar', 0.08], ['sheaf', 0.2], ['malqaf', 0.62], ['basket', 0.78], ['jar', 0.92]], bare: 5 });
-        W4.house(x, 420, 862, 0, 0, 1, Lw, { door: false, win: 0, beams: false });
+        W4.house(x, -60, 860, 1220, 560, 31, Lw, { side: 0, door: false, win: 0, beams: true, roof: [['jar', 0.08], ['sheaf', 0.2], ['malqaf', 0.62], ['basket', 0.78], ['jar', 0.92]], bare: 0 });
+        // the shadow of a palm crown (off camera, behind us) falls across the wall
+        { const sc = pooled('yardPS', W + 80, 900), sx = sc.getContext('2d'); sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, W + 80, 900); sx.translate(40, 0);
+          W4.palm(sx, 900, 1400, 1.5, 73, 0, { L: Lw, noDates: true }); W4.palm(sx, 160, 1300, 1.1, 79, 0, { L: Lw, noDates: true });
+          sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = 'rgb(110,80,96)'; sx.fillRect(0, 0, W + 80, 900); sx.globalCompositeOperation = 'source-over';
+          x.save(); x.beginPath(); x.rect(-40, 300, W + 80, 562); x.clip(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.42; x.filter = 'blur(3px)'; x.drawImage(sc, -40, -80); x.restore(); }
         // doorway (dark byre inside) on the left, a high window on the right
         x.save(); x.fillStyle = 'rgba(24,12,10,0.95)'; x.fillRect(90, 560, 220, 300);
         x.fillStyle = lg(x, 90, 0, 310, 0, [[0, 'rgba(90,60,40,0.35)'], [0.5, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.3)']]); x.fillRect(90, 560, 220, 300);
@@ -174,11 +180,6 @@ QT.yardBG = function () {
         x.restore();
         P4.paint(x, [60, 520, 340, 880], [P4.poly([[78, 862], [78, 548], [322, 548], [322, 862], [310, 862], [310, 562], [90, 562], [90, 862]]), P4.poly([[64, 548], [66, 526], [334, 526], [336, 548]])], '#7a5434', W4.look(Lw, { tex: 'wood', texA: 0.45, texS: 0.5, core: 0.5, coreBlur: 6 }));
         x.save(); x.fillStyle = 'rgba(30,18,14,0.92)'; x.fillRect(700, 470, 120, 70); x.fillStyle = '#6a4a2e'; for (let k = 1; k < 6; k++) x.fillRect(700 + k * 20 - 2, 470, 4, 70); x.fillRect(694, 464, 132, 6); x.fillRect(694, 540, 132, 7); x.restore();
-        // pegs with a rope coil and a hoe
-        x.save(); x.fillStyle = '#5a3e26'; x.fillRect(470, 600, 12, 8); x.fillRect(560, 600, 12, 8); x.restore();
-        x.save(); x.strokeStyle = '#a08050'; x.lineWidth = 6; for (let k = 0; k < 4; k++) { x.beginPath(); x.ellipse(478, 650 + k * 3, 26 - k * 2, 44 - k * 3, 0.1, 0, TAU); x.stroke(); } x.strokeStyle = 'rgba(60,40,20,0.5)'; x.lineWidth = 1.5; x.beginPath(); x.ellipse(478, 652, 27, 45, 0.1, 0, TAU); x.stroke(); x.restore();
-        W4.staff(x, [568, 600], [610, 840], Lw, 1.3);
-        P4.paint(x, [560, 820, 680, 880], [P4.path([[600, 830], [650, 826], [662, 846], [612, 850]], true, 0.3)], '#6a6a6a', W4.look(Lw, { core: 0.5 }));
         // jars along the wall foot, a manger
         W4.jar(x, 380, 874, 0.9, Lw, { c: '#b46a3e' }); W4.jar(x, 430, 878, 0.75, Lw, { c: '#c08454' });
         W4.trough(x, 820, 900, 300, 0.75, Lw, 0, { c: '#9a8a74' });
@@ -194,28 +195,32 @@ QT.shotL2 = function (ctx, t, lt) {
     const z = 1.0 + 0.03 * smooth(clamp(lt / 1.8)), cx = 640, cy = 1000;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(QT.yardBG(), -40 - lt * 4, 0);
-    // Tiy in front of the byre hugs the family goat (the goat is drawn inside her figure: her head and arm lie over it)
+    // Tiy in the byre doorway hugs the family goat (the goat is drawn inside her figure: her head and arm lie over it)
     const [Tc, tx] = QT.layer('L2t', ctx);
-    const gx = 120, gy = 1010, gs = 1.25;
-    const tiy = { fd: -1, yaw: -0.3, lean: 0.3, bend: 0.2, armL: { w: [-230, -330], hand: 'relax', bend: 1 }, armR: { w: [-170, -330], hand: 'cover', front: true, bend: 1, ha: 0.5 }, legL: { f: [-40, 0] }, legR: { f: [30, 0] }, head: { dx: -8, dy: 6, ex: { yaw: -0.38, browIn: 0.95, browUp: 0.65, squint: 0.6, tear: 0.9, stream: 0.4, pitch: 0.3 + 0.05 * Math.sin(t * 2.2) } } };
-    QT.human(tx, gx + 400, gy + 6, 0.62, C4.tiy, tiy, LS, t, { props: (c, K, arms, st) => { if (st === 'back') { c.save(); c.setTransform(tx.getTransform()); BEAST.draw(c, gx, gy, gs, 'goat', 'goatpied', BEAST.lerpPose(BK.stand, BK.headLow, 0.25), t, { seed: 4, L: LS.L, rim: 'rgba(255,232,196,0.7)' }); c.restore(); } } });
-    QT.shadow(ctx, Tc, gy, { a: 0.35, k: 0.18, skew: 1.0, blur: 6 });
+    const tX = 360, tY = 905, tS = 0.46, gs = tS * 1.92, gx = tX - 312 * tS, gy = tY;
+    const tiy = { fd: -1, yaw: -0.3, lean: 0.24, bend: 0.15, armL: { w: [-210, -330], hand: 'relax', bend: 1 }, armR: { w: [-150, -360], hand: 'cover', front: true, bend: 1, ha: 0.4 }, legL: { f: [-40, 0] }, legR: { f: [30, 0] }, head: { dx: -6, dy: 4, ex: { yaw: -0.36, browIn: 0.95, browUp: 0.65, squint: 0.55, tear: 0.9, stream: 0.4, pitch: 0.28 + 0.04 * Math.sin(t * 2.2) } } };
+    const TM = tx.getTransform();
+    QT.human(tx, tX, tY, tS, C4.tiy, tiy, LS, t, { props: (c, K, arms, st) => { if (st === 'back') { c.save(); c.setTransform(TM); BEAST.draw(c, gx, gy, gs, 'goat', 'goatpied', BK.stand, t, { seed: 4, L: LS.L, rim: 'rgba(255,232,196,0.7)' }); c.restore(); } } });
+    QT.shadow(ctx, Tc, tY, { a: 0.3, k: 0.16, skew: 0.9, blur: 5 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Tc, 0, 0); ctx.restore();
-    // the ox lies with its head on the ground; Nakht kneels at its head and holds it; the ox's eye closes on 6.719
+    // the ox lies close to camera with its head on the ground; Nakht kneels behind its head and cradles it
     const [Lc, lx] = QT.layer('L2', ctx);
-    const ox = 120, oy = 1236, os = 1.62, oxP = BK.rest, oo = { seed: 5, sick: 1, L: LS.L, rim: 'rgba(255,232,190,0.9)', breathRate: 1.1 };
+    const ox = -150, oy = 1300, os = 2.05, oxP = Object.assign({}, BK.rest, { ha: 0.02 }), oo = { seed: 5, sick: 1, L: LS.L, rim: 'rgba(255,232,190,0.9)', breathRate: 1.1 };
     const lid = 0.5 + 0.5 * smooth(clamp((t - 6.70) / 0.32));
-    const G = BEAST.geom('ox', oxP, t, oo), poll = BEAST.toScreen(ox, oy, os, 'ox', 1, G.HT([10, -4])), cheek = BEAST.toScreen(ox, oy, os, 'ox', 1, G.HT([60, 52]));
-    const nx = 900, ny = 1222, ns = 0.84;
+    const G = BEAST.geom('ox', oxP, t, oo), poll = BEAST.toScreen(ox, oy, os, 'ox', 1, G.HT([30, -8])), cheek = BEAST.toScreen(ox, oy, os, 'ox', 1, G.HT([84, 84]));
+    const nx = poll[0] + 300, ny = oy - 40, ns = 0.98;
     const F = p => [(p[0] - nx) / ns, (p[1] - ny) / ns];
     const bow = smooth(clamp((t - 6.78) / 0.45));
-    const cradle = { fd: -1, yaw: -0.42, hipY: -206, lean: 0.62 + bow * 0.22, bend: 0.4 + bow * 0.25, armL: { w: F(P4.add(poll, [-8, 10])), hand: 'open', bend: 1, ha: -0.4 }, armR: { w: F(P4.add(cheek, [6, -6])), hand: 'cup', bend: 1, front: true, ha: 0.3 }, legL: { f: [120, 0], bend: 1, kneel: true }, legR: { f: [170, 0], bend: 1, kneel: true },
-        head: { dx: -6, ex: { yaw: -0.42, browIn: 1, browUp: 0.75, squint: 0.45 + bow * 0.45, tear: 1, stream: 0.6 + bow * 0.3, frown: 0.65, open: 1.05 - bow * 0.05, pitch: 0.35 + bow * 0.35 } } };
-    QT.human(lx, nx, ny, ns, C4.nakht, cradle, LS, t, { props: (c, K, arms, st) => { if (st === 'back') { c.save(); c.setTransform(lx.getTransform()); BEAST.draw(c, ox, oy, os, 'ox', 'red', oxP, t, Object.assign({ lid }, oo)); c.restore(); } } });
-    QT.shadow(ctx, Lc, oy, { a: 0.4, k: 0.16, skew: 1.0, blur: 7 });
+    const cradle = { fd: -1, yaw: -0.42, hipY: -214, lean: 0.4 + bow * 0.25, bend: 0.3 + bow * 0.25, armL: { w: F(P4.add(poll, [-4, 6])), hand: 'open', bend: 1, ha: -0.4 }, armR: { w: F(P4.add(cheek, [6, -6])), hand: 'cup', bend: 1, front: true, ha: 0.3 }, legL: { f: [120, 0], bend: 1, kneel: true }, legR: { f: [170, 0], bend: 1, kneel: true },
+        head: { dx: -6, ex: { yaw: -0.42, browIn: 1, browUp: 0.75, squint: 0.45 + bow * 0.45, tear: 1, stream: 0.6 + bow * 0.3, frown: 0.65, jaw: 0.22 - bow * 0.1, pitch: 0.3 + bow * 0.35 } } };
+    const LM = lx.getTransform();
+    QT.human(lx, nx, ny, ns, C4.nakht, cradle, LS, t, { props: (c, K, arms, st) => { if (st === 'back') { c.save(); c.setTransform(LM); BEAST.draw(c, ox, oy, os, 'ox', 'red', oxP, t, Object.assign({ lid }, oo)); c.restore(); } } });
+    QT.shadow(ctx, Lc, oy, { a: 0.4, k: 0.14, skew: 0.9, blur: 8 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
     // foreground: the fallen staff across the yard, a water bowl, a basket
-    W4.staff(ctx, [140, 1760], [1040, 1640], Lw, 2.2);
+    W4.yoke(ctx, 560, 1640, 1.35, -0.08, Lw);
+    W4.sheaves(ctx, 120, 1900, 1.5, 3, Lw, 7);
+    W4.jar(ctx, 1010, 1900, 2.2, Lw, { c: '#a85a32', band: 'rgba(40,70,100,0.75)' });
     P4.paint(ctx, [700, 1700, 960, 1840], [P4.path([[720, 1760], [740, 1800], [830, 1812], [920, 1800], [940, 1760]], true, 0.4)], '#a65c36', W4.look(Lw, { tex: 'plaster', texA: 0.4, core: 0.6, coreBlur: 10 }), a => { a.fillStyle = '#5a6a6a'; a.beginPath(); a.ellipse(830, 1762, 104, 14, 0, 0, TAU); a.fill(); a.fillStyle = 'rgba(255,240,220,0.35)'; a.beginPath(); a.ellipse(800, 1760, 40, 4, 0, 0, TAU); a.fill(); });
     W4.basket(ctx, 90, 1880, 1.7, Lw, 5, { fill: '#9a8040' });
     ctx.restore();

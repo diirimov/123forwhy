@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>EGYPT V4 humans lab</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_actor.js"></script><script src="../src/eg_props.js"></script>
+<script src="../src/eg4_paint.js"></script><script src="../src/eg4_human.js"></script><script src="../src/eg4_cast.js"></script><script src="../src/eg4_beasts.js"></script>
+<script src="../src/eg4_world.js"></script><script src="../src/eg4_storm.js"></script><script src="../src/eg4_ui.js"></script>
+<script>const QT = {}; QT.lit = (x, key, amb, rim) => ({ Lt: { x, key, amb, rim, rimK: 0.8, k: 1 }, L: P4.nrm([-x, 0.8]) }); QT.LS = QT.lit(-0.6, '#ffd8a0', '#2a1a24', '#ffe0b0'); QT.SHOTS = []; QT.layer = () => [null, null]; </script>
+<script>
+window.ready = document.fonts.ready;
+const RP = (t, ph, o = {}) => {
+    const c = Math.sin((t + ph) * Math.PI / 0.19), d = Math.abs(Math.cos((t + ph) * Math.PI / 0.19)), k = o.child ? 0.78 : 1;
+    const base = { fd: -1, yaw: -0.3, lean: 0.22, hipY: (-424 + 14 * d) * k,
+        legL: { f: [(-115 * c - 10) * k, -75 * Math.max(0, c) * k], bend: window.BEND }, legR: { f: [(115 * c - 10) * k, -75 * Math.max(0, -c) * k], bend: window.BEND },
+        armL: { w: [(95 * c - 20) * k, -560 * k], hand: 'fist', bend: 1 }, armR: { w: [(-95 * c - 50) * k, -570 * k], hand: 'fist', bend: 1, front: true },
+        head: { ex: { yaw: -0.3, wide: 0.9, browUp: 1, browIn: 0.9, open: 0.6, pitch: -0.05 } } };
+    delete o.child;
+    return Object.assign(base, o);
+};
+window.renderFrame = function (t) {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#9a9488'; ctx.fillRect(0,0,1080,1920);
+  ctx.fillStyle = '#6a5a48'; ctx.fillRect(0, 900, 1080, 20); ctx.fillRect(0, 1800, 1080, 20);
+  window.BEND = 1;  for (let i = 0; i < 4; i++) HU.draw(ctx, 140 + i * 260, 900, 0.75, C4.ipy, RP(t + i * 0.095, 0), QT.LS.Lt, t, { L: QT.LS.L });
+  window.BEND = -1; for (let i = 0; i < 4; i++) HU.draw(ctx, 140 + i * 260, 1800, 0.75, C4.ipy, RP(t + i * 0.095, 0), QT.LS.Lt, t, { L: QT.LS.L });
+};
+</script></body></html>

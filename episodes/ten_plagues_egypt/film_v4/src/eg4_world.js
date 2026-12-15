@@ -69,6 +69,57 @@ W4.cloudBank = function (key, w, h, seed, o = {}) {
         if (o.cutBase !== false) { x.save(); x.globalCompositeOperation = 'destination-out'; x.fillStyle = lg(x, 0, h * (o.base0 ?? 0.62) + (rows - 1) * (o.rowGap ?? R0 * 0.5) + R0 * 0.25, 0, h, [[0, 'rgba(0,0,0,0)'], [0.5, 'rgba(0,0,0,0.9)'], [1, 'rgba(0,0,0,1)']]); x.fillRect(0, 0, w, h); x.restore(); }
     });
 };
+// anisotropic fbm value noise (not tileable): oct = [[cellX, cellY, amp], ...]; returns w*h floats in about [0,1]
+W4.aniso = function (w, h, seed, oct) {
+    const out = new Float32Array(w * h);
+    oct.forEach(([cx, cy, amp], k) => {
+        const gw = Math.ceil(w / cx) + 2, gh = Math.ceil(h / cy) + 2, r = rngFrom(seed + k * 31), g = new Float32Array(gw * gh);
+        for (let i = 0; i < g.length; i++) g[i] = r();
+        for (let y = 0; y < h; y++) {
+            const fy = y / cy, iy = fy | 0, ty = fy - iy, sy = ty * ty * (3 - 2 * ty);
+            for (let x = 0; x < w; x++) {
+                const fx = x / cx, ix = fx | 0, tx = fx - ix, sx = tx * tx * (3 - 2 * tx), i0 = iy * gw + ix;
+                const a = g[i0], b = g[i0 + 1], c = g[i0 + gw], d = g[i0 + gw + 1], u = a + (b - a) * sx;
+                out[y * w + x] += amp * (u + (c + (d - c) * sx - u) * sy);
+            }
+        }
+    });
+    return out;
+};
+// a painted cloud deck grown from a noise field: density = thresholded noise × a vertical envelope; each pixel is lit
+// by how much emptier the sky is toward the sun (bright edges facing the light, darker thick cores and undersides).
+// o: res (grid step), oct, env(v)->0..1, th, soft, sun:[x,y] (light source, cloud-canvas coords), off (px), light, base,
+// shade, edgeK, thickK, topK, alpha, grain
+W4.cloudField = function (key, w, h, seed, o = {}) {
+    return W4.cache('cf' + key, w, h, (x) => {
+        const sc = o.res || 2, gw = Math.ceil(w / sc), gh = Math.ceil(h / sc);
+        const oct = (o.oct || [[340, 80, 0.5], [130, 40, 0.27], [52, 20, 0.15], [18, 8, 0.08]]).map(([a, b, c]) => [a / sc, b / sc, c]);
+        const n = W4.aniso(gw, gh, seed, oct), env = o.env || (() => 1), th = o.th ?? 0.52, soft = o.soft ?? 0.07;
+        const D = new Float32Array(gw * gh), V = new Float32Array(gw * gh);
+        for (let j = 0; j < gh; j++) { const e = env(j / gh); for (let i = 0; i < gw; i++) { const k = j * gw + i, v = n[k] * e - th; V[k] = v; D[k] = smooth(clamp(v / soft + 0.5)); } }
+        const sun = o.sun ? [o.sun[0] / sc, o.sun[1] / sc] : null, off = (o.off || 14) / sc, Ld = o.Ld || [-0.6, 0.8];
+        const L = hex2rgb(o.light || '#fff4e0'), B = hex2rgb(o.base || '#d8c8b8'), S = hex2rgb(o.shade || '#8a7c88');
+        const c = mkCanvas(gw, gh), cx = c.getContext('2d'), id = cx.createImageData(gw, gh), P = id.data, r = rngFrom(seed + 7);
+        const edgeK = o.edgeK ?? 1.4, thickK = o.thickK ?? 1.6, topK = o.topK ?? 0.25, amb = o.amb ?? 0.45, al = o.alpha ?? 1, gr = o.grain ?? 0.03;
+        for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+            const k = j * gw + i, d = D[k]; if (d <= 0.002) continue;
+            let dx = -Ld[0], dy = -Ld[1];
+            if (sun) { dx = sun[0] - i; dy = sun[1] - j; const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m; }
+            const si = Math.min(gw - 1, Math.max(0, Math.round(i + dx * off))), sj = Math.min(gh - 1, Math.max(0, Math.round(j + dy * off)));
+            const si2 = Math.min(gw - 1, Math.max(0, Math.round(i + dx * off * 2.5))), sj2 = Math.min(gh - 1, Math.max(0, Math.round(j + dy * off * 2.5)));
+            const edge = clamp(d - D[sj * gw + si]) * 0.65 + clamp(d - D[sj2 * gw + si2]) * 0.35;
+            const below = clamp(D[Math.min(gh - 1, j + Math.round(off * 0.8)) * gw + i] - 0) ;
+            const thick = clamp(V[k] / (o.thick || 0.22));
+            let b = amb + edge * edgeK - thick * thickK * 0.5 + (1 - j / gh) * topK - (1 - below) * (o.baseK ?? 0.18) + (r() - 0.5) * gr;
+            b = clamp(b);
+            const lo = b < 0.5, u = lo ? b / 0.5 : (b - 0.5) / 0.5, A = lo ? S : B, Z = lo ? B : L;
+            P[k * 4] = A[0] + (Z[0] - A[0]) * u; P[k * 4 + 1] = A[1] + (Z[1] - A[1]) * u; P[k * 4 + 2] = A[2] + (Z[2] - A[2]) * u; P[k * 4 + 3] = 255 * d * al;
+        }
+        cx.putImageData(id, 0, 0);
+        x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, w, h);
+        if (o.wash !== 0) P4.texAtop(x, 'wash', o.wash ?? 0.35, 'soft-light', 1.4);
+    });
+};
 // a stratus band: long soft streaks across the sky (haze, smoke, dust)
 W4.streaks = function (key, w, h, seed, c, a = 0.5) {
     return W4.cache('st' + key, w, h, (x) => {
@@ -301,6 +352,93 @@ W4.staff = function (ctx, a, b, Lw, s = 1, o = {}) {
     const pts = [P4.add(a, P4.add(P4.mul(n, 14 * s), P4.mul(d, 12 * s))), P4.add(a, P4.mul(n, 12 * s)), P4.add(a, P4.mul(d, -6 * s)), a, P4.v(a, b, 0.5), b];
     const path = o.crook ? P4.limb(pts.slice(1), () => 4.2 * s, { n: 40 }) : P4.limb([a, b], () => 4.2 * s, { n: 10 });
     P4.paint(ctx, [Math.min(a[0], b[0]) - 40, Math.min(a[1], b[1]) - 40, Math.max(a[0], b[0]) + 40, Math.max(a[1], b[1]) + 40], [path], o.c || '#6a4a2a', W4.look(Lw, { tex: 'wood', texA: 0.4, core: 0.6, coreBlur: 4, hi: 0.5, hiBlur: 2, inkW: 1 }));
+};
+// an ox yoke lying on the ground: a heavy curved beam with two neck bows of bent wood, a rope lashing in the middle
+W4.yoke = function (ctx, x, y, s, ang, Lw) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
+    P4.contact(ctx, 0, 6, 300, 16, 0.45);
+    const beam = P4.limb([[-290, -10], [-150, -26], [0, -32], [150, -26], [290, -10]], u => 15 - 4 * Math.abs(u - 0.5), { n: 40 });
+    const bow = cx => P4.limb(Array.from({ length: 13 }, (_, k) => { const a = Math.PI * k / 12; return [cx - Math.cos(a) * 46, -22 + Math.sin(a) * 52]; }), () => 6, { n: 40 });
+    P4.paint(ctx, [-330, -80, 330, 60], [bow(-150), bow(150)], '#7a5836', W4.look(Lw, { tex: 'wood', texA: 0.45, core: 0.55, coreBlur: 4, hi: 0.4, hiBlur: 2, inkW: 1 }));
+    P4.paint(ctx, [-330, -80, 330, 60], [beam], '#8a643c', W4.look(Lw, { tex: 'wood', texA: 0.55, texS: 0.7, core: 0.6, coreBlur: 6, hi: 0.5, hiBlur: 3, inkW: 1.1 }), a => {
+        a.strokeStyle = 'rgba(214,190,140,0.9)'; a.lineWidth = 3.5; for (let k = 0; k < 6; k++) { a.beginPath(); a.moveTo(-18 + k * 7, -50); a.lineTo(-24 + k * 7, -12); a.stroke(); }
+        a.strokeStyle = 'rgba(70,50,30,0.5)'; a.lineWidth = 1; for (let k = 0; k < 6; k++) { a.beginPath(); a.moveTo(-15 + k * 7, -50); a.lineTo(-21 + k * 7, -12); a.stroke(); }
+    });
+    ctx.restore();
+};
+// fodder sheaves: bundles of cut clover / straw tied at the waist, leaning in a pile
+W4.sheaves = function (ctx, x, y, s, n, Lw, seed) {
+    const r = rngFrom(seed); ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    P4.contact(ctx, 0, 4, 60 + n * 46, 18, 0.5);
+    for (let i = 0; i < n; i++) {
+        const bx = (i - (n - 1) / 2) * 70 + (r() - 0.5) * 20, lean = (r() - 0.5) * 0.5 + (i - (n - 1) / 2) * 0.12, h = 150 + r() * 50;
+        ctx.save(); ctx.translate(bx, 0); ctx.rotate(lean);
+        const sh = P4.path([[-30, 0], [-20, -h * 0.45], [-58, -h * 0.78], [-50, -h * 0.95], [-14, -h - 14], [22, -h - 8], [56, -h * 0.86], [52, -h * 0.7], [20, -h * 0.45], [30, 0]], true, 0.55);
+        P4.paint(ctx, [-70, -h - 50, 70, 20], [sh], i % 2 ? '#c8a860' : '#b89a50', W4.look(Lw, { core: 0.55, coreBlur: 10, hi: 0.4, inkW: 1 }), a => {
+            a.strokeStyle = 'rgba(110,80,30,0.55)'; a.lineWidth = 1.4; const rr = rngFrom(seed + i * 7);
+            for (let k = 0; k < 26; k++) { const u = rr() * 2 - 1; a.beginPath(); a.moveTo(u * 30, 0); a.quadraticCurveTo(u * 14, -h * 0.45, u * 40 * (0.6 + rr() * 0.5), -h - 10 * rr()); a.stroke(); }
+            a.strokeStyle = 'rgba(255,240,190,0.55)'; for (let k = 0; k < 12; k++) { const u = rr() * 2 - 1; a.beginPath(); a.moveTo(u * 28, -4); a.quadraticCurveTo(u * 12, -h * 0.45, u * 36, -h + 6); a.stroke(); }
+            a.fillStyle = '#8a6a34'; a.fillRect(-26, -h * 0.47, 52, 9); a.fillStyle = 'rgba(255,230,170,0.4)'; a.fillRect(-26, -h * 0.47, 52, 2);
+        });
+        ctx.restore();
+    }
+    ctx.restore();
+};
+// a temple pylon: two battered towers with torus edges and a cavetto cornice, the gate between, flagpole recesses,
+// incised reliefs (a king smiting, rows of offering bearers), painted cornice bands. x = centre, y = base.
+W4.pylon = function (ctx, x, y, s, Lw, o = {}) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    const Hh = 420, bw = 300, tw = 250, gap = 70, c = o.c || '#d6bc94';
+    const tower = sx => P4.path([[sx * gap, 0], [sx * gap, -Hh], [sx * (gap + tw), -Hh], [sx * (gap + bw), 0]], true, 0);
+    const gate = P4.path([[-gap - 4, 0], [-gap + 6, -Hh * 0.72], [gap - 6, -Hh * 0.72], [gap + 4, 0]], true, 0);
+    const look = W4.look(Lw, { tex: 'plaster', texA: 0.5, texS: 0.8, core: 0.35, coreBlur: 30, occ: 0.2, hi: 0.2, inkW: 1.1 });
+    P4.contact(ctx, 0, 0, bw + gap + 40, 16, 0.4);
+    P4.paint(ctx, [-gap - bw - 40, -Hh - 80, gap + bw + 40, 20], [gate], o.gate || '#ccb088', look, a => {
+        a.fillStyle = 'rgba(30,18,14,0.92)'; a.fillRect(-34, -Hh * 0.5, 68, Hh * 0.5);
+        a.fillStyle = 'rgba(120,90,60,0.6)'; a.fillRect(-gap, -Hh * 0.72, gap * 2, 22);
+        a.fillStyle = '#2e5a8a'; a.fillRect(-gap + 6, -Hh * 0.72 + 6, gap * 2 - 12, 5); a.fillStyle = '#a8462e'; a.fillRect(-gap + 6, -Hh * 0.72 + 13, gap * 2 - 12, 4);
+        // winged sun disc over the door
+        a.fillStyle = 'rgba(200,150,60,0.85)'; a.beginPath(); a.arc(0, -Hh * 0.56, 9, 0, TAU); a.fill();
+        a.strokeStyle = 'rgba(90,70,50,0.6)'; a.lineWidth = 2; a.beginPath(); a.moveTo(-40, -Hh * 0.56); a.quadraticCurveTo(-20, -Hh * 0.58, -9, -Hh * 0.56); a.moveTo(40, -Hh * 0.56); a.quadraticCurveTo(20, -Hh * 0.58, 9, -Hh * 0.56); a.stroke();
+    });
+    for (const sx of [-1, 1]) {
+        P4.paint(ctx, [-gap - bw - 40, -Hh - 80, gap + bw + 40, 20], [tower(sx)], c, look, a => {
+            // cornice: the cavetto lip throws a band of shadow; the torus roll under it
+            a.fillStyle = 'rgba(70,50,40,0.45)'; a.beginPath(); a.moveTo(sx * gap, -Hh + 34); a.lineTo(sx * (gap + tw + 2), -Hh + 34); a.lineTo(sx * (gap + tw + 4), -Hh + 52); a.lineTo(sx * gap, -Hh + 52); a.fill();
+            a.fillStyle = '#2e5a8a'; a.fillRect(Math.min(sx * gap, sx * (gap + tw)), -Hh + 6, tw, 6); a.fillStyle = '#a8462e'; a.fillRect(Math.min(sx * gap, sx * (gap + tw)), -Hh + 16, tw, 5); a.fillStyle = '#c89838'; a.fillRect(Math.min(sx * gap, sx * (gap + tw)), -Hh + 25, tw, 4);
+            // flagpole recesses (two deep slots)
+            for (const u of [0.3, 0.7]) { const fx = sx * (gap + tw * u); a.fillStyle = 'rgba(60,40,30,0.5)'; a.fillRect(fx - 8, -Hh + 56, 16, Hh * 0.85); }
+            // carved registers: framed panels with columns of small hieroglyph marks, a sunk relief band of figures
+            a.strokeStyle = 'rgba(90,64,44,0.32)'; a.lineWidth = 1.6;
+            const x0p = Math.min(sx * (gap + 18), sx * (gap + tw - 18)), x1p = Math.max(sx * (gap + 18), sx * (gap + tw - 18));
+            for (const [ya, yb] of [[-Hh * 0.82, -Hh * 0.6], [-Hh * 0.56, -Hh * 0.3], [-Hh * 0.26, -30]]) {
+                a.strokeRect(x0p, ya, x1p - x0p, yb - ya);
+                const rr = rngFrom(Math.round(ya) + sx * 7);
+                for (let cx2 = x0p + 10; cx2 < x1p - 6; cx2 += 13) for (let cy2 = ya + 8; cy2 < yb - 8; cy2 += 12 + rr() * 6) {
+                    const kind = rr(); a.beginPath();
+                    if (kind < 0.3) a.arc(cx2, cy2, 3, 0, TAU); else if (kind < 0.6) { a.moveTo(cx2 - 4, cy2); a.lineTo(cx2 + 4, cy2); } else if (kind < 0.8) { a.moveTo(cx2, cy2 - 4); a.lineTo(cx2, cy2 + 4); } else { a.moveTo(cx2 - 4, cy2 + 3); a.lineTo(cx2, cy2 - 4); a.lineTo(cx2 + 4, cy2 + 3); }
+                    a.stroke();
+                }
+            }
+            a.strokeStyle = 'rgba(255,240,210,0.25)'; a.lineWidth = 1; a.strokeRect(Math.min(sx * (gap + 14), sx * (gap + tw - 14)), -Hh * 0.62, tw - 28, Hh * 0.5);
+        });
+        // the torus roll down the outer edge
+        ctx.save(); ctx.strokeStyle = 'rgba(255,236,200,0.35)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(sx * (gap + bw - 3), -2); ctx.lineTo(sx * (gap + tw - 3), -Hh + 52); ctx.stroke(); ctx.restore();
+    }
+    ctx.restore();
+};
+// a flag on a pole that whips in the wind (cloth strip with travelling waves); a,b pole base and top (screen)
+W4.flag = function (ctx, base, top, len, wdt, t, wind, c, seed) {
+    ctx.save(); ctx.strokeStyle = '#6a4a2a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(base[0], base[1]); ctx.lineTo(top[0], top[1]); ctx.stroke();
+    const N = 16, U = [], D = [];
+    for (let i = 0; i <= N; i++) {
+        const u = i / N, wv = Math.sin(u * 7 - t * 14 + seed) * 10 * u * wind + Math.sin(u * 13 - t * 23 + seed * 2) * 4 * u;
+        const x = top[0] + u * len * wind, y = top[1] + 6 + u * len * (1 - wind) * 0.9 + wv + u * u * 10 * (1 - wind);
+        U.push([x, y]); D.push([x, y + wdt * (1 - u * 0.4)]);
+    }
+    ctx.fillStyle = c; ctx.beginPath(); U.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); for (let i = N; i >= 0; i--) ctx.lineTo(D[i][0], D[i][1]); ctx.closePath(); ctx.fill();
+    ctx.globalCompositeOperation = 'source-atop'; ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 3; for (let i = 2; i < N; i += 3) { ctx.beginPath(); ctx.moveTo(U[i][0], U[i][1]); ctx.lineTo(D[i][0], D[i][1]); ctx.stroke(); }
+    ctx.restore();
 };
 // straw and chaff scattered on the ground (seeded strokes in a band)
 W4.straw = function (ctx, x0, y0, x1, y1, n, seed, c = 'rgba(214,180,110,0.8)') {
