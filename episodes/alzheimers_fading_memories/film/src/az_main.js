@@ -7,7 +7,7 @@
 let OUT, octx, SCENE, sctx, BLOOM, bctx;
 
 window.ready = (async () => {
-    for (const [n, u] of [['Cinzel', 'assets/fonts/Cinzel-VF.ttf'], ['Inter', 'assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); }
+    for (const [n, u] of [['Cinzel', (window.AZ_FONTS||'')+'assets/fonts/Cinzel-VF.ttf'], ['Inter', (window.AZ_FONTS||'')+'assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); }
     OUT = document.getElementById('c'); octx = OUT.getContext('2d'); SCENE = mkCanvas(W, H); sctx = SCENE.getContext('2d'); BLOOM = mkCanvas(W / 4, H / 4); bctx = BLOOM.getContext('2d');
     initPost(); SHOTS.sort((a, b) => a.a - b.a); azCaptions();
 })();

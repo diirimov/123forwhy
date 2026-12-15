@@ -129,7 +129,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     }
     const headPath = () => smoothPath(ctx, headPts, true, 0.9 - 0.3 * gn);
     headPath();
-    ctx.fillStyle = rg(ctx, lx * 70 + fx(30), -40, 20, 330, [[0, S.light], [0.45, S.base], [1, S.dark]]);
+    ctx.fillStyle = rg(ctx, lx * 70 + fx(30), -40, 20, 330, P.depth ? [[0, ttHex(mix(S.light, S.base, 0.3 * P.depth))], [0.4, S.base], [0.82, ttHex(mix(S.base, S.dark, 0.45 * P.depth))], [1, S.dark]] : [[0, S.light], [0.45, S.base], [1, S.dark]]);
     ctx.fill();
     ctx.save(); headPath(); ctx.clip(); ctx.translate(0, pf);
     // form shading: shadow side, under the cheekbones, temples, jaw
@@ -231,6 +231,20 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
         ctx.fillStyle = col(S.dark, 0.2 * e.sweat); ellipse(ctx, px + 1, py + 2, 3 * sz, 4.4 * sz); ctx.fill();
         ctx.fillStyle = `rgba(255,244,228,${0.55 * e.sweat})`; ellipse(ctx, px, py, 2.6 * sz, 3.8 * sz); ctx.fill(); }
         ctx.fillStyle = rg(ctx, lx * 40 + fx(20), -120, 4, 120, [[0, `rgba(255,240,220,${0.12 * e.sweat})`], [1, 'rgba(255,240,220,0)']]); ctx.fillRect(-300, -300, 600, 600); }
+    // ALZHEIMER'S final · skin depth (P.depth): the hairline's occlusion, the brow ridge over the lids, the nose's cast
+    // shadow, the jaw turning away, a warm subsurface edge, and a forehead that is lit but never blown out
+    const dp = P.depth || 0;
+    if (dp > 0) { const sg = lx >= 0 ? 1 : -1;
+        ctx.fillStyle = lg(ctx, 0, -250, 0, -105, [[0, col(S.dark, 0.48 * dp)], [0.45, col(S.dark, 0.16 * dp)], [1, col(S.dark, 0)]]); ctx.fillRect(-300, -300, 600, 200);
+        ctx.fillStyle = rg(ctx, lx * 30 + fx(20), -140, 4, 120, [[0, col(S.base, 0.24 * dp)], [1, col(S.base, 0)]]); ctx.fillRect(-300, -300, 600, 600);
+        for (const sd of [-1, 1]) { const k = sd * sg > 0 ? 0.7 : 1.15; ctx.save(); ctx.translate(sd * 62 + fx(38), -16); ctx.scale(1.55, 0.62); ctx.fillStyle = rg(ctx, 0, 0, 2, 44, [[0, col(S.dark, 0.27 * dp * k)], [1, col(S.dark, 0)]]); ctx.fillRect(-80, -80, 160, 160); ctx.restore(); }
+        { ctx.save(); ctx.translate(fx(30), -10); ctx.scale(1, 1.25); ctx.fillStyle = rg(ctx, 0, 0, 120 * P.w, 250 * P.w, [[0, col(S.dark, 0)], [0.55, col(S.dark, 0.1 * dp)], [1, col(S.dark, 0.42 * dp)]]); ctx.fillRect(-400, -400, 800, 800); ctx.restore(); }
+        ctx.save(); ctx.translate(fx(54) - sg * 30, 66); ctx.rotate(-sg * 0.25); ctx.scale(0.55, 1); ctx.fillStyle = rg(ctx, 0, 0, 2, 40, [[0, col(S.dark, 0.18 * dp)], [1, col(S.dark, 0)]]); ctx.fillRect(-80, -80, 160, 160); ctx.restore();
+        ctx.save(); ctx.translate(fx(50) - sg * 6, 98); ctx.scale(1.4, 0.4); ctx.fillStyle = rg(ctx, 0, 0, 2, 30, [[0, col(S.dark, 0.2 * dp)], [1, col(S.dark, 0)]]); ctx.fillRect(-80, -80, 160, 160); ctx.restore();
+        ctx.fillStyle = lg(ctx, 0, chinY - 80, 0, chinY + 10, [[0, col(S.dark, 0)], [1, col(S.dark, 0.28 * dp)]]); ctx.fillRect(-300, chinY - 80, 600, 130);
+        ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.filter = `blur(${o.small ? 6 : 14}px)`; ctx.strokeStyle = col('#d88a72', 0.55 * dp); ctx.lineWidth = o.small ? 24 : 46; headPath(); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = lg(ctx, sg * 150, 0, -sg * 160, 0, [[0, 'rgba(0,0,0,0)'], [0.55, 'rgba(0,0,0,0)'], [0.75, col('#c0604a', 0.08 * dp)], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(-300, -300, 600, 600);
+    }
     ctx.restore();
     // rim light on the far edge
     { const rs_ = lx >= 0 ? -1 : 1; ctx.save(); headPath(); ctx.clip(); ctx.beginPath(); ctx.rect(rs_ > 0 ? 30 : -400, -400, 370, 800); ctx.clip();
@@ -267,7 +281,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
 // combed strands: strokes that flow from a parting (or the crown whorl) to the cap's edge, clipped by the caller
 function ttComb(ctx, P, hc, key, lx, style, fx, seed = 1) {
     const r = rngFrom(seed * 13 + 1); ctx.lineCap = 'round';
-    const stroke = (x0, y0, cx, cy, x1, y1, w, a, light) => { ctx.strokeStyle = light ? col(tint(hc, 0.3), a * 0.8) : col(shade(hc, 0.35), a * 0.55); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke(); };
+    const cd = P.combDark ?? 1, stroke = (x0, y0, cx, cy, x1, y1, w, a, light) => { ctx.strokeStyle = light ? col(tint(hc, 0.3), a * 0.8) : col(shade(hc, 0.35 * Math.min(1, cd + 0.2)), a * 0.55 * cd); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke(); };
     if (style === 'part' || style === 'side') {
         const px = style === 'side' ? -60 + fx(6) : fx(4);
         for (const sd of [-1, 1]) { const span_ = style === 'side' ? (sd < 0 ? 0.5 : 1.25) : 1;

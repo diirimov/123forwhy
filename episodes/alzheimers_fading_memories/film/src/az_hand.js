@@ -16,7 +16,7 @@ const AZH_F = [   // right hand, back view: index on the left
 function azhParts(o) {
     const g = clamp(o.grip ?? 0), sp = o.spread ?? 0, P = [];
     AZH_F.forEach((f, i) => {
-        const gi = o.grips ? clamp(o.grips[i]) : g, k = [1 - 0.42 * gi, 1 - 0.8 * gi, 1 - 0.97 * gi];   // projected length of each phalanx as the finger curls away from us
+        const gi = clamp((o.grips ? o.grips[i] : g) + (o.t != null && !o.still ? 0.035 * fbm(o.t * 0.55, 31 + i * 7) : 0)), k = [1 - 0.42 * gi, 1 - 0.8 * gi, 1 - 0.97 * gi];   // projected length of each phalanx as the finger curls away from us
         let a = -Math.PI / 2 + f.fan * (1 + sp) + (o.fa || 0), x = f.b[0], y = f.b[1]; const ch = [[x, y]];
         for (let j = 0; j < 3; j++) { a += (j ? 0.04 : 0) * (i - 1.5); x += Math.cos(a) * f.L[j] * k[j]; y += Math.sin(a) * f.L[j] * k[j]; ch.push([x, y]); }
         const w = [f.w, f.w * 0.92, f.w * 0.84, f.w * 0.74];
@@ -33,7 +33,7 @@ function azhParts(o) {
 function azhTip(o, f = 1) { return azhParts(o).find(p => p.joints && p.f === f).ch[3]; }
 function azHandBack(ctx, o) {
     const S = o.skin || AZ_SKIN.mom, P = azhParts(o), lx = o.lx ?? -0.6, t = o.t || 0;
-    const INK = '#2a1a12', base = S.base, light = S.light, dark = S.dark;
+    const HQ = o.hq ?? true, INK = HQ ? '#3a2216' : '#2a1a12', IG = HQ ? 1.9 : 3, IS = HQ ? 3.8 : 6, base = S.base, light = S.light, dark = S.dark;
     ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.rot || 0); ctx.scale(o.s, o.s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     const backPath = c => { c.beginPath(); c.moveTo(-46, 12); c.bezierCurveTo(-54, 44, -50, 88, -38, 124); c.lineTo(36, 132); c.bezierCurveTo(50, 96, 58, 56, 50, 16); c.bezierCurveTo(40, 0, 18, -10, -2, -9); c.bezierCurveTo(-22, -8, -40, -4, -46, 12); c.closePath(); };
     const ak = clamp(((o.armLen ?? 430) - 120) / 310), arm = (c, grow) => { b5Cap(c, 0, 120, 38, 58 * ak, 120 + 310 * ak, lerp(38, 47, ak), grow); };
@@ -42,12 +42,24 @@ function azHandBack(ctx, o) {
         ctx.fillStyle = o.sil; arm(ctx, 2); ctx.fill(); if (o.cuff) { b5Cap(ctx, 16, 215, 52, 70, 470, 60, 2); ctx.fill(); } backPath(ctx); ctx.fill(); thumbCaps(ctx, 2);
         for (const p of P) if (p.seg) { b5Cap(ctx, p.a[0], p.a[1], p.r0, p.b[0], p.b[1], p.r1, 2); ctx.fill(); } ctx.restore(); return; }
     // ---- pass 1: ink
-    ctx.fillStyle = INK; arm(ctx, 3); ctx.fill(); backPath(ctx); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.fill();
-    thumbCaps(ctx, 3); for (const p of P) if (p.seg) { b5Cap(ctx, p.a[0], p.a[1], p.r0, p.b[0], p.b[1], p.r1, 3); ctx.fill(); }
+    ctx.fillStyle = INK; arm(ctx, IG); ctx.fill(); backPath(ctx); ctx.lineWidth = IS; ctx.strokeStyle = INK; ctx.stroke(); ctx.fill();
+    thumbCaps(ctx, IG); for (const p of P) if (p.seg) { b5Cap(ctx, p.a[0], p.a[1], p.r0, p.b[0], p.b[1], p.r1, IG); ctx.fill(); }
     // ---- pass 2: skin (one gradient over the whole hand: lit from the key side)
     const gx = lx < 0 ? -1 : 1, sk = lg(ctx, -70 * gx, -60, 70 * gx, 140, [[0, light], [0.45, base], [1, ttHex(mix(base, dark, 0.35))]]);
     ctx.fillStyle = sk; arm(ctx, 0); ctx.fill(); backPath(ctx); ctx.fill(); thumbCaps(ctx, 0);
     for (const p of P) if (p.seg) { b5Cap(ctx, p.a[0], p.a[1], p.r0, p.b[0], p.b[1], p.r1); ctx.fill(); }
+    // each finger turned as a cylinder toward the key (screen upper right), so the fingers read round, not cut out
+    if (HQ) { const Wl = { light: azGripLight(ctx), skin: S, young: o.young };
+        for (const p of P) if (p.seg) { const ax = p.b[0] - p.a[0], ay = p.b[1] - p.a[1], L = Math.hypot(ax, ay) || 1, px = -ay / L, py = ax / L, rm = Math.max(p.r0, p.r1), sg = px * Wl.light[0] + py * Wl.light[1] > 0 ? 1 : -1, mx = (p.a[0] + p.b[0]) / 2, my = (p.a[1] + p.b[1]) / 2;
+            ctx.save(); b5Cap(ctx, p.a[0], p.a[1], p.r0 + 0.5, p.b[0], p.b[1], p.r1 + 0.5); ctx.clip();
+            ctx.fillStyle = lg(ctx, mx - px * sg * rm, my - py * sg * rm, mx + px * sg * rm, my + py * sg * rm, [[0, col(dark, 0.42)], [0.3, col(dark, 0.06)], [0.62, col(light, 0.3)], [0.84, col(light, 0.42)], [1, col(dark, 0.1)]]);
+            ctx.fillRect(Math.min(p.a[0], p.b[0]) - rm * 2, Math.min(p.a[1], p.b[1]) - rm * 2, Math.abs(ax) + rm * 4, Math.abs(ay) + rm * 4);
+            ctx.strokeStyle = col('#e46a58', 0.08); ctx.lineWidth = rm * 0.4; ctx.beginPath(); ctx.moveTo(p.a[0] - px * sg * p.r0 * 0.8, p.a[1] - py * sg * p.r0 * 0.8); ctx.lineTo(p.b[0] - px * sg * p.r1 * 0.8, p.b[1] - py * sg * p.r1 * 0.8); ctx.stroke(); ctx.restore(); }
+        // a soft shadow where each finger meets the next (they sit side by side, not on one flat card)
+        ctx.save(); backPath(ctx); for (const p of P) if (p.seg && p.j === 0) b5Cap(ctx, p.a[0], p.a[1], p.r0, p.b[0], p.b[1], p.r1); ctx.clip('nonzero');
+        for (let i = 0; i < 3; i++) { const A = P.find(p => p.joints && p.f === i), B = P.find(p => p.joints && p.f === i + 1); const a0 = [(A.ch[0][0] + B.ch[0][0]) / 2, (A.ch[0][1] + B.ch[0][1]) / 2], a1 = [(A.ch[1][0] + B.ch[1][0]) / 2, (A.ch[1][1] + B.ch[1][1]) / 2];
+            ctx.strokeStyle = col(dark, 0.22); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(a0[0], a0[1] + 6); ctx.lineTo(a1[0], a1[1]); ctx.stroke(); }
+        ctx.restore(); }
     // ---- pass 3: details
     // the cuff: a ribbed knit band over the forearm, the sleeve beyond
     if (o.cuff) { ctx.save(); ctx.fillStyle = INK; b5Cap(ctx, 16, 215, 52, 70, 470, 60, 3); ctx.fill(); ctx.fillStyle = lg(ctx, -40, 0, 110, 0, [[0, ttHex(mix(o.cuff, '#ffffff', 0.12))], [0.6, o.cuff], [1, ttHex(mix(o.cuff, '#000000', 0.35))]]); b5Cap(ctx, 16, 215, 52, 70, 470, 60); ctx.fill();

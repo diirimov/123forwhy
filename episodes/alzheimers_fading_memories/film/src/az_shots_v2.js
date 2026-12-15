@@ -314,11 +314,12 @@ shot(AZ_S5_END, AZ_S6_END, (ctx, lt, t, dur) => {
 // Morning light; she rocks the swaddled baby, her finger comes to the little hand; on the long string note (8.308) the
 // baby's hand closes round it; the baby wakes and smiles, and so does she. The opening fades out on it.
 const AZ_GRIP = 8.308;
-const AZ_S7_ACT = [
-    [7.385, { shut: 1, smile: 0.46, cheek: 0.4, squint: 0.12, open: 0.66, browUp: 0.3, lookX: 0.15, lookY: 1.55, pitch: 0.26, roll: -0.07, yaw: 0.06, jaw: 0 }],
-    [7.962, { smile: 0.5, cheek: 0.44, roll: -0.1 }],
-    [8.45, { smile: 0.6, cheek: 0.54, squint: 0.3, browUp: 0.34, shut: 0.7, jaw: 0.03, roll: -0.09 }, { shape: 'settle' }],
-    [9.6, { smile: 0.62 }]];
+const AZ_S7_ACT = [   // tender, then a radiant (Duchenne) smile: cheeks up, lower lids crinkle, lips part; her eyes stay on the baby
+    [7.385, { shut: 0.62, smile: 0.58, cheek: 0.5, squint: 0.26, open: 0.86, browUp: 0.3, lookX: 0.12, lookY: 1.05, pitch: 0.15, roll: -0.08, yaw: 0.06, jaw: 0 }],
+    [7.66, { shut: 0.5, smile: 0.74, cheek: 0.68, squint: 0.38, open: 0.9, browUp: 0.36, jaw: 0.03, roll: -0.13 }, { shape: 'settle' }],
+    [7.962, { smile: 0.72, cheek: 0.66, roll: -0.11 }],
+    [8.45, { smile: 0.78, cheek: 0.72, squint: 0.42, browUp: 0.34, shut: 0.4, jaw: 0.04, roll: -0.09 }, { shape: 'settle' }],
+    [9.6, { smile: 0.75 }]];
 const AZ_S7B = 7.962;
 const AZ_S7B_DY = 250;   // S7b is framed high: the little face sits above the caption
 shot(AZ_S6_END, AZ_S7B, (ctx, lt, t, dur) => {
@@ -327,8 +328,8 @@ shot(AZ_S6_END, AZ_S7B, (ctx, lt, t, dur) => {
     soft(ctx, 's7bg', 5, x => layer(x, cam, 0.35, () => azNursery(x, t, { winX: 860 })));
     glow(ctx, 860, 520, 760, '#ffe2b0', 0.15);
     const rock = Math.sin(TAU * (t - AZ_S6_END) / (BM.beat * 4)) * 0.03;
-    const ex = azAct(AZ_S7_ACT, t);
-    const F = { P: AZ_YOUNG, ex, Lt: Object.assign({}, AZ_LT.goldL, { k: 0.84 }), t, x: 470, y: 900, s: 1.35, twist: -0.08, lean: 0.0, armR: null,
+    const ex = azAct(window.AZ_S7_ACTX || AZ_S7_ACT, t);
+    const F = { P: AZ_YOUNG, ex, Lt: Object.assign({}, AZ_LT.goldL, { k: 0.8 }), t, x: 470, y: 900, s: 1.35, twist: -0.08, lean: 0.0, armR: null,
         armL: { hand: [-60, 300], elbow: [-300, 360], ang: 0.15, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3 } };
     // her other arm cradles too: elbow at her side, the forearm passing under the swaddle (its hand hidden behind the baby)
     const AR = window.AZ_S7AR || { h: [690, 1215], e: [880, 1205], ang: 3.2 };

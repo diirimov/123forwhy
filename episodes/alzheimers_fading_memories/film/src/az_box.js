@@ -408,7 +408,15 @@ function azbMovement(ctx, V, o, t) {
 // the turntable: spindle, a brass disc whose bead ring and engraved rosette turn (the turning is visible)
 function azbTurntable(ctx, V, y, phi, o) {
     const B = AZB, c = [B.disc[0], y, B.disc[1]];
-    azbDrawPrim(ctx, V, { k: 'cyl', a: [c[0], B.y0 + 0.4, c[2]], b: [c[0], y, c[2]], ra: 0.42, rb: 0.42, m: AZB_MAT.brass, n: 12 }, { ink: 'rgba(40,24,6,0.7)' });
+    // the mechanism that carries it (drawn bottom-up, we look down on it): a fixed sleeve rising from the well floor with
+    // a collar, the spindle sliding out of it, and a flared hub under a stepped disc, so the turntable never floats
+    const yF = B.y0 + 0.4, ink = { ink: 'rgba(40,24,6,0.75)' }, cyl = (y0, y1, ra, rb, n = 16, m = AZB_MAT.brass) => { if (y1 - y0 > 0.02) azbDrawPrim(ctx, V, { k: 'cyl', a: [c[0], y0, c[2]], b: [c[0], y1, c[2]], ra, rb, m, n }, ink); };
+    const ySl = Math.min(y - 0.75, B.yTray - 0.35);
+    cyl(yF, yF + 0.3, 1.3, 1.1, 20);                       // the boss on the floor
+    if (ySl > yF + 0.3) { cyl(yF + 0.3, ySl, 0.8, 0.8); cyl(ySl - 0.18, ySl, 0.98, 0.98, 20); }
+    cyl(Math.max(yF + 0.3, ySl), y - 0.55, 0.52, 0.52, 14);   // the spindle
+    cyl(y - 0.62, y - 0.18, 0.62, 1.3, 20);                 // the flared hub
+    cyl(y - 0.18, y, B.discR * 0.86, B.discR * 0.9, 40);   // the disc's underside step
     azbDrawPrim(ctx, V, { k: 'cyl', a: [c[0], y, c[2]], b: [c[0], y + B.discT, c[2]], ra: B.discR, rb: B.discR, m: AZB_MAT.brass, n: 40 }, { ink: 'rgba(40,24,6,0.85)' });
     const top = azbRing([c[0], y + B.discT, c[2]], [0, 1, 0], B.discR, 48).map(V.P), cc = V.P([c[0], y + B.discT, c[2]]);
     ctx.save(); ctx.beginPath(); top.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();

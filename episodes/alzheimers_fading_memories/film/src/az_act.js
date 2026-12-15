@@ -34,7 +34,18 @@ function azAct(keys, t, o = {}) {
         const w = sh === 'settle' ? azSettle(u) : sh === 'snap' ? easeOut(u, 3) : sh === 'slow' ? easeInOut(u, 3) : easeInOut(u, 2);
         ex[n] = lerp(va, vb, w);
     }
+    // natural eyes: small saccades between fixations (deterministic per track); o.sac = 0 for a fixed stare
+    const sk = o.sac ?? 1; if (sk > 0) { const sc = azSaccade(t, o.seed ?? (K.length * 13 + Math.round(K[0][0] * 7)), sk); ex.lookX = (ex.lookX || 0) + sc[0]; ex.lookY = (ex.lookY || 0) + sc[1]; }
+    // hair follows the head through: the turn's velocity, sampled in the past (no state)
+    if (!o.noLag) { const p = azAct(keys, t - 0.14, Object.assign({}, o, { sac: 0, noLag: true })); ex.hairLag = (ex.hairLag || 0) + clamp(((ex.roll || 0) - (p.roll || 0)) * 2.4 + ((ex.yaw || 0) - (p.yaw || 0)) * 1.6, -0.6, 0.6); }
     return ex;
+}
+function azSaccade(t, seed = 1, k = 1) {
+    const p = 0.58, ph = (seed * 0.371) % p, q = (t + ph) / p, i = Math.floor(q), f = (q - i) * p;
+    const h = n => { const v = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return v - Math.floor(v); };
+    const tg = n => h(n + 0.25) < 0.3 ? [0, 0] : [(h(n) - 0.5) * 0.6, (h(n + 0.5) - 0.5) * 0.45];
+    const a = tg(i - 1), b = tg(i), w = easeOut(clamp(f / 0.045), 2);
+    return [lerp(a[0], b[0], w) * k, lerp(a[1], b[1], w) * k];
 }
 // ease with a small overshoot and settle (heads, hands)
 function azSettle(u) { if (u <= 0) return 0; if (u >= 1) return 1; const e = easeInOut(clamp(u / 0.78), 2); const tail = clamp((u - 0.6) / 0.4); return e + 0.045 * Math.sin(tail * Math.PI) * (u > 0.6 ? 1 : 0); }
@@ -45,7 +56,7 @@ function azWithBlink(ex, t, list, P) { const b = Math.max(0, ...list.map(t0 => a
 // ---------------------------------------------------------------- ageing: one face between two personas
 // numeric face/body fields are interpolated, skin colours mixed; everything else (hair, garment, colours of the clothes)
 // comes from `base`, so two renders (young hair + dress, Mom's hair + cardigan) share exactly the same face
-const AZ_P_DEF = { age: 0, smooth: 0, lidHood: 0, eyeBag: 0, neck: 1, lipT: 1, w: 1, jawW: 1, chin: 1, eyeS: 1, noseW: 1, noseLong: 0, browW: 1, eyeTilt: 0, lashW: 4.2, bodyW: 1, browK: 1, mouthK: 1, lipLine: 0.72, earS: 1, eyeH: 1, gaunt: 0, grey: 0 };
+const AZ_P_DEF = { depth: 0, combDark: 1, age: 0, smooth: 0, lidHood: 0, eyeBag: 0, neck: 1, lipT: 1, w: 1, jawW: 1, chin: 1, eyeS: 1, noseW: 1, noseLong: 0, browW: 1, eyeTilt: 0, lashW: 4.2, bodyW: 1, browK: 1, mouthK: 1, lipLine: 0.72, earS: 1, eyeH: 1, gaunt: 0, grey: 0 };
 function azLerpP(A, B, u, base) {
     const o = Object.assign({}, base);
     for (const k of new Set([...Object.keys(A), ...Object.keys(B)])) { const a = A[k] ?? AZ_P_DEF[k], b = B[k] ?? AZ_P_DEF[k]; if (typeof a === 'number' && typeof b === 'number' && k !== 'seed') o[k] = lerp(a, b, u); }

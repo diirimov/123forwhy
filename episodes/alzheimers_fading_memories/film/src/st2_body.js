@@ -217,7 +217,7 @@ function stFig(ctx, o) {
     const P = o.P, s = o.s, t = o.t || 0, Lt = o.Lt, ex = Object.assign({}, o.ex || {});
     const sd = (P.seed || 1) * 0.37, bp = 3.4 + (P.seed % 5) * 0.2;
     const breath = o.breath ?? (0.5 + 0.5 * Math.sin(TAU * t / bp + sd)) * (o.breathK ?? 1);
-    const G = st2TorsoPts(P, { twist: o.twist || 0, breath, shrugL: o.shrugL || 0, shrugR: o.shrugR || 0 });
+    const sh0 = o.shrugAuto ?? (P.depth ? 1 : 0), G = st2TorsoPts(P, { twist: o.twist || 0, breath, shrugL: (o.shrugL || 0) + sh0 * 0.07 * fbm(t * 0.33, (P.seed || 1) + 11), shrugR: (o.shrugR || 0) + sh0 * 0.07 * fbm(t * 0.29, (P.seed || 1) + 23) });
     const hd = o.head || {}, roll = ex.roll || 0;
     // the head sits over the notch, follows the twist and the roll (a tilted head slides toward the low side)
     const hx = G.cx * 0.6 + (hd.dx || 0) + roll * 70 + (ex.yaw || 0) * 40, hy = -300 + (hd.dy || 0) - breath * 4 + Math.abs(roll) * 10;

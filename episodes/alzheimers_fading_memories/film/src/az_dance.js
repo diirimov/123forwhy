@@ -225,37 +225,26 @@ function azGiltFrame(ctx, x, y, w, h, b) {
 // c: the context in her hand's local space; ch: her index finger's chain; gr 0..1 (open, reaching -> wrapped); anchor: the
 // sleeve's opening at the swaddle (local); pass 'under' (forearm + palm, behind her finger) | 'over' (the little fingers)
 function azBabyHand(c, ch, gr, anchor, pass) {
-    const S = AZ_SKIN.baby, INK = 'rgba(110,60,50,0.85)', pip = ch[1], dip = ch[2], cx = lerp(pip[0], dip[0], 0.45), cy = lerp(pip[1], dip[1], 0.45);
+    const pip = ch[1], dip = ch[2], cx = lerp(pip[0], dip[0], 0.45), cy = lerp(pip[1], dip[1], 0.45);
     const d = azbNorm([dip[0] - pip[0], dip[1] - pip[1], 0]), n0 = [-d[1], d[0]], sgn = (anchor[0] - cx) * n0[0] + (anchor[1] - cy) * n0[1] > 0 ? 1 : -1, n = [n0[0] * sgn, n0[1] * sgn];
-    // the palm sits under her finger (toward the swaddle), rising to it as the hand reaches
-    const reach = clamp(gr * 2), pc = [cx + n[0] * lerp(70, 24, reach), cy + n[1] * lerp(70, 24, reach)];
-    const skin = (x0, y0, r0, x1, y1, r1) => { c.fillStyle = INK; b5Cap(c, x0, y0, r0, x1, y1, r1, 2.2); c.fill(); c.fillStyle = lg(c, x0, y0, x1, y1, [[0, S.base], [1, S.light]]); b5Cap(c, x0, y0, r0, x1, y1, r1); c.fill(); };
-    if (pass === 'under') {
-        // the sleeve (soft pink knit) from the swaddle, the wrist, the palm
-        const wr = [pc[0] + n[0] * 26, pc[1] + n[1] * 26];
-        c.fillStyle = 'rgba(120,80,80,0.8)'; b5Cap(c, anchor[0], anchor[1], 22, wr[0] + n[0] * 8, wr[1] + n[1] * 8, 17, 2); c.fill();
-        const se = [wr[0] + n[0] * 8, wr[1] + n[1] * 8], sl = Math.hypot(se[0] - anchor[0], se[1] - anchor[1]), sd = [(se[0] - anchor[0]) / sl, (se[1] - anchor[1]) / sl], sn = [-sd[1], sd[0]];
-        c.fillStyle = lg(c, anchor[0] + sn[0] * 22, anchor[1] + sn[1] * 22, anchor[0] - sn[0] * 22, anchor[1] - sn[1] * 22, [[0, '#d6a2ae'], [0.45, '#f2ccd4'], [0.7, '#f8dce2'], [1, '#e2b4be']]); b5Cap(c, anchor[0], anchor[1], 22, se[0], se[1], 17); c.fill();
-        // soft knit folds across the sleeve, and a ribbed cuff at the wrist
-        c.save(); b5Cap(c, anchor[0], anchor[1], 22, se[0], se[1], 17); c.clip(); c.lineCap = 'round';
-        for (const [u, k] of [[0.3, 1], [0.48, -1], [0.62, 1]]) { const px = lerp(anchor[0], se[0], u), py = lerp(anchor[1], se[1], u); c.strokeStyle = 'rgba(150,90,104,0.35)'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(px + sn[0] * 20, py + sn[1] * 20); c.quadraticCurveTo(px + sd[0] * 7 * k, py + sd[1] * 7 * k, px - sn[0] * 14, py - sn[1] * 14); c.stroke(); }
-        const cu0 = [lerp(anchor[0], se[0], 0.8), lerp(anchor[1], se[1], 0.8)];
-        c.fillStyle = '#f6d6dc'; c.beginPath(); c.moveTo(cu0[0] + sn[0] * 30, cu0[1] + sn[1] * 30); c.lineTo(cu0[0] - sn[0] * 30, cu0[1] - sn[1] * 30); c.lineTo(se[0] - sn[0] * 30 + sd[0] * 30, se[1] - sn[1] * 30 + sd[1] * 30); c.lineTo(se[0] + sn[0] * 30 + sd[0] * 30, se[1] + sn[1] * 30 + sd[1] * 30); c.closePath(); c.fill();
-        c.strokeStyle = 'rgba(170,110,124,0.45)'; c.lineWidth = 1.6; for (let k = -3; k <= 3; k++) { const ox = sn[0] * k * 5.5, oy = sn[1] * k * 5.5; c.beginPath(); c.moveTo(cu0[0] + ox, cu0[1] + oy); c.lineTo(se[0] + sd[0] * 20 + ox, se[1] + sd[1] * 20 + oy); c.stroke(); }
-        c.strokeStyle = 'rgba(150,90,104,0.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(cu0[0] + sn[0] * 30, cu0[1] + sn[1] * 30); c.lineTo(cu0[0] - sn[0] * 30, cu0[1] - sn[1] * 30); c.stroke();
-        c.restore();
-        skin(wr[0], wr[1], 13, pc[0], pc[1], 17);
-        c.fillStyle = INK; c.beginPath(); c.ellipse(pc[0], pc[1], 23, 19, Math.atan2(d[1], d[0]), 0, TAU); c.fill();
-        c.fillStyle = rg(c, pc[0] - 4, pc[1] - 4, 2, 24, [[0, S.light], [1, S.base]]); c.beginPath(); c.ellipse(pc[0], pc[1], 21, 17, Math.atan2(d[1], d[0]), 0, TAU); c.fill();
-        // the thumb along the near side
-        skin(pc[0] - d[0] * 16, pc[1] - d[1] * 16, 7, pc[0] - d[0] * 22 - n[0] * lerp(-4, 14, gr), pc[1] - d[1] * 22 - n[1] * lerp(-4, 14, gr), 6);
-        return;
-    }
-    // four tiny fingers: splayed toward her finger while reaching, then curled over it (their tips past its far edge)
-    for (let k = 0; k < 4; k++) { const off = (k - 1.5) * 10.5, bx = pc[0] + d[0] * off - n[0] * 12, by = pc[1] + d[1] * off - n[1] * 12;
-        const openTip = [bx + d[0] * off * 0.5 - n[0] * 22, by + d[1] * off * 0.5 - n[1] * 22], wrapTip = [cx + d[0] * off - n[0] * (14 - Math.abs(k - 1.5) * 1.5), cy + d[1] * off - n[1] * (14 - Math.abs(k - 1.5) * 1.5)];
-        const tip = [lerp(openTip[0], wrapTip[0], gr), lerp(openTip[1], wrapTip[1], gr)];
-        skin(bx, by, 6.2, tip[0], tip[1], 5.4);
-        if (gr > 0.6) { c.strokeStyle = col(S.dark, 0.3 * (gr - 0.6) / 0.4); c.lineWidth = 1.2; c.beginPath(); c.moveTo(lerp(bx, tip[0], 0.55) - d[0] * 4, lerp(by, tip[1], 0.55) - d[1] * 4); c.lineTo(lerp(bx, tip[0], 0.55) + d[0] * 4, lerp(by, tip[1], 0.55) + d[1] * 4); c.stroke(); }
-        c.fillStyle = 'rgba(255,240,236,0.8)'; c.beginPath(); c.arc(tip[0] - n[0] * 1.5, tip[1] - n[1] * 1.5, 2, 0, TAU); c.fill(); }
+    const W = { c: [cx, cy], d: [d[0], d[1]], n, R: 9.6, fw: 8.6, sp: 8.0, L: [10, 9], kn: 1.2, palmL: 15, lift: 22, g: smooth(clamp(gr)), lens: [0.92, 1, 0.96, 0.8],
+        skin: AZ_SKIN.baby, young: true, anchor, forearmR: 13.5, inkW: 1.1, ink: 'rgba(110,60,50,0.82)', thumb: 'tuck', thumbSide: 1, skew: -0.8, aoOff: [-1, 1.5], sleeve: azBabySleeve };
+    azWrapHand(c, W, pass);
+}
+// the soft pink knit sleeve from the swaddle to the wrist: folds across it, a ribbed cuff
+function azBabySleeve(c, W, anchor, wrist, fr) {
+    const se = [lerp(anchor[0], wrist[0], 0.74), lerp(anchor[1], wrist[1], 0.74)], sl = Math.hypot(se[0] - anchor[0], se[1] - anchor[1]) || 1, sd = [(se[0] - anchor[0]) / sl, (se[1] - anchor[1]) / sl], sn = [-sd[1], sd[0]], r0 = fr * 1.9, r1 = fr * 1.45;
+    c.fillStyle = W.ink; b5Cap(c, anchor[0], anchor[1], r0, se[0], se[1], r1, W.inkW); c.fill();
+    c.fillStyle = lg(c, anchor[0] + sn[0] * r0, anchor[1] + sn[1] * r0, anchor[0] - sn[0] * r0, anchor[1] - sn[1] * r0, [[0, '#d6a2ae'], [0.45, '#f2ccd4'], [0.7, '#f8dce2'], [1, '#e2b4be']]); b5Cap(c, anchor[0], anchor[1], r0, se[0], se[1], r1); c.fill();
+    c.save(); b5Cap(c, anchor[0], anchor[1], r0, se[0], se[1], r1); c.clip(); c.lineCap = 'round';
+    for (const [u, k] of [[0.25, 1], [0.45, -1], [0.6, 1]]) { const px = lerp(anchor[0], se[0], u), py = lerp(anchor[1], se[1], u); c.strokeStyle = 'rgba(150,90,104,0.35)'; c.lineWidth = fr * 0.16; c.beginPath(); c.moveTo(px + sn[0] * r0 * 0.9, py + sn[1] * r0 * 0.9); c.quadraticCurveTo(px + sd[0] * fr * 0.5 * k, py + sd[1] * fr * 0.5 * k, px - sn[0] * r0 * 0.65, py - sn[1] * r0 * 0.65); c.stroke(); }
+    // the ribbed cuff, gathered at the wrist
+    const cu = [lerp(anchor[0], se[0], 0.76), lerp(anchor[1], se[1], 0.76)];
+    c.fillStyle = '#f6d6dc'; c.fillRect(-1e4, -1e4, 0, 0); c.beginPath(); c.moveTo(cu[0] + sn[0] * r0 * 1.4, cu[1] + sn[1] * r0 * 1.4); c.lineTo(cu[0] - sn[0] * r0 * 1.4, cu[1] - sn[1] * r0 * 1.4);
+    c.lineTo(se[0] - sn[0] * r0 * 1.4 + sd[0] * r1 * 1.5, se[1] - sn[1] * r0 * 1.4 + sd[1] * r1 * 1.5); c.lineTo(se[0] + sn[0] * r0 * 1.4 + sd[0] * r1 * 1.5, se[1] + sn[1] * r0 * 1.4 + sd[1] * r1 * 1.5); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(170,110,124,0.45)'; c.lineWidth = fr * 0.11; for (let k = -4; k <= 4; k++) { const ox = sn[0] * k * r0 * 0.24, oy = sn[1] * k * r0 * 0.24; c.beginPath(); c.moveTo(cu[0] + ox, cu[1] + oy); c.lineTo(se[0] + sd[0] * r1 + ox, se[1] + sd[1] * r1 + oy); c.stroke(); }
+    c.strokeStyle = 'rgba(150,90,104,0.5)'; c.lineWidth = fr * 0.14; c.beginPath(); c.moveTo(cu[0] + sn[0] * r0 * 1.4, cu[1] + sn[1] * r0 * 1.4); c.lineTo(cu[0] - sn[0] * r0 * 1.4, cu[1] - sn[1] * r0 * 1.4); c.stroke();
+    // its shadow on the wrist
+    c.restore();
+    c.save(); c.globalCompositeOperation = 'multiply'; azGripAO(c, [[se[0] + sd[0] * r1 * 0.9 - sn[0] * r1 * 0.8, se[1] + sd[1] * r1 * 0.9 - sn[1] * r1 * 0.8], [se[0] + sd[0] * r1 * 0.9 + sn[0] * r1 * 0.8, se[1] + sd[1] * r1 * 0.9 + sn[1] * r1 * 0.8]], fr * 0.4, 0.35); c.restore();
 }
