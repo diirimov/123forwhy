@@ -74,7 +74,7 @@ function ptCarTree(ctx, x, y, s, id, side, z, lightK) {
     const lk = lightK * clamp(1.15 - z / 60); if (lk > 0.03) { ctx.save(); ctx.clip(); const gx = x - side * wd * 1.2;
         ctx.fillStyle = lg(ctx, gx, 0, x + side * wd * 0.9, 0, [[0, `rgba(52,92,104,${0.62 * lk})`], [0.5, `rgba(30,62,76,${0.3 * lk})`], [1, 'rgba(20,40,56,0)']]); ctx.fillRect(x - wd * 3, y - hgt * 1.3, wd * 6, hgt * 1.4);
         ctx.fillStyle = lg(ctx, 0, y - hgt, 0, y - hgt * 0.3, [[0, 'rgba(2,5,9,0.5)'], [1, 'rgba(2,5,9,0)']]); ctx.fillRect(x - wd * 3, y - hgt * 1.3, wd * 6, hgt * 1.4);
-        ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1, 0.06 * s);
+        ctx.lineCap = 'round'; ctx.lineWidth = clamp(0.06 * s, 1, 3.5); ctx.globalAlpha = clamp(1.6 - s / 70);
         for (const [bx, by, br] of blobs) for (let q = 0; q < 3; q++) { const rr = br * (0.92 - q * 0.27), a0 = side < 0 ? -0.5 : Math.PI - 0.9; ctx.strokeStyle = q ? `rgba(3,7,12,${0.5 * lk})` : `rgba(96,150,160,${0.5 * lk})`; ctx.beginPath(); ctx.ellipse(bx + (q ? -side * br * 0.1 : 0), by + q * br * 0.08, rr, rr * 0.9, 0, a0, a0 + 1.4); ctx.stroke(); }
         ctx.restore(); ctx.fillStyle = `rgba(70,110,122,${0.7 * lk})`; ctx.fillRect(x - side * 0.1 * s - 0.03 * s, y - hgt * 0.42, 0.06 * s, hgt * 0.42 + 0.2 * s); }
 }
@@ -125,7 +125,7 @@ function ptCarRoad(ctx, t, o = {}) {
         // wet grass verge between paint and hedge
         const g0 = pj(side < 0 ? C.xL - 0.5 : C.xR + 0.55, 0, zB), g1 = pj(Xh, 0, zB); ctx.fillStyle = lg(ctx, 0, vy, 0, yB, [[0, '#0d1c26'], [0.3, col(mix('#0a161c', '#1c3136', 0.6 * beams))], [1, '#060d10']]); ctx.beginPath(); ctx.moveTo(vx, vy); ctx.lineTo(g0[0], g0[1]); ctx.lineTo(g1[0], g1[1]); ctx.fill(); }
     const objs = [];
-    { const P = 8.5, i0 = Math.floor(d / P); for (let n = 0; n < 34; n++) for (const side of [-1, 1]) { const id = (i0 + n) * 2 + (side > 0 ? 1 : 0), z = (i0 + n) * P - d + hash(id * 1.31) * 5; if (z > 6 && hash(id * 0.77) > 0.16) objs.push({ k: 'tree', z, id, side, X: side < 0 ? C.xL - 3.4 - hash(id * 2.1) * 5 : C.xR + 3.8 + hash(id * 2.1) * 5 }); } }
+    { const P = 8.5, i0 = Math.floor(d / P); for (let n = 0; n < 34; n++) for (const side of [-1, 1]) { const id = (i0 + n) * 2 + (side > 0 ? 1 : 0), z = (i0 + n) * P - d + hash(id * 1.31) * 5; if (z > 9 && hash(id * 0.77) > 0.16) objs.push({ k: 'tree', z, id, side, X: side < 0 ? C.xL - 4.4 - hash(id * 2.1) * 5 : C.xR + 5.2 + hash(id * 2.1) * 5 }); } }
     { const P = 25, i0 = Math.floor(d / P); for (let n = 0; n < 9; n++) for (const side of [-1, 1]) { const z = (i0 + n) * P - d + 6; if (z > zB * 0.7) objs.push({ k: 'post', z, side, X: side < 0 ? C.xL - 0.85 : C.xR + 0.8 }); } }
     { const P = 64, i0 = Math.floor(d / P); for (let n = 0; n < 5; n++) { const z = (i0 + n) * P - d + 20; if (z > 4) objs.push({ k: 'lamp', z, id: i0 + n, X: C.xL - 1.6 }); } }
     objs.push({ k: 'rail', z: 1e6 });
@@ -191,7 +191,7 @@ function ptCarOncoming(ctx, t, o, hg, vx) {
     // halo in the rain: a wide veil, rings, then the lamps themselves
     glow(ctx, x, y, sep * 2.4 + 130 * k, '#5aa0d0', 0.36 * k * inten); glow(ctx, x, y, sep * 1.25 + 60 * k, '#bfe2ff', 0.34 * k * inten);
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const lx of [xl, xr]) for (const [rr, a] of [[r * 4.2, 0.05]]) { ctx.strokeStyle = `rgba(170,215,255,${a * inten * clamp(k * 2)})`; ctx.lineWidth = Math.max(1, r * 0.5); ctx.beginPath(); ctx.arc(lx, y, rr, 0, TAU); ctx.stroke(); } ctx.restore();
-    for (const lx of [xl, xr]) ptCarStar(ctx, lx, y, r * (1 + 0.6 * k), '#bfe2ff', inten, { streak: 7 + 9 * k, rot: 0.3 + (lx < x ? 0 : 0.07), len: 1 + k });
+    for (const lx of [xl, xr]) ptCarStar(ctx, lx, y, r * (1 + 1.5 * k), '#bfe2ff', inten, { streak: 7 + 9 * k, rot: 0.3 + (lx < x ? 0 : 0.07), len: 1 + k });
     if (k > 0.3) for (const lx of [xl, xr]) { glow(ctx, lx + 0.2 * s * (lx < x ? 1 : -1), y + 0.28 * s, r * 0.9, '#ffd9a0', 0.5 * inten); }
     // white-out
     if (k > 0.68) { const w = smooth(span(k, 0.68, 1)); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, x, y, 0, 900 + 700 * w, [[0, `rgba(235,246,255,${0.95 * w})`], [0.35, `rgba(200,228,250,${0.8 * w * w})`], [1, `rgba(160,205,240,${0.75 * near})`]]); ctx.fillRect(-300, -300, 1700, 2500); ctx.restore(); }
@@ -233,7 +233,7 @@ function ptCarDrops(ctx, t, cfg) {
         const tr = e - T * (0.38 + 0.2 * hash(g + 7));
         if (runner && tr > 0) { const run = (70 + 240 * hash(g + 8)) * Math.pow(tr, 1.7) * sz, wob = u => (noise1(by * 0.02 + u * 0.012, g % 97) - 0.5) * 26 * clamp(u / 60); y = by + run; x = bx + wob(run);
             // the run: a wet trail that thins upward, with small beads left behind
-            const g2 = ctx.createLinearGradient(0, by, 0, y); g2.addColorStop(0, 'rgba(150,200,235,0)'); g2.addColorStop(1, `rgba(170,215,245,${0.34 * al})`); ctx.strokeStyle = g2; ctx.lineWidth = r * 0.7; ctx.beginPath(); ctx.moveTo(bx, by);
+            const g2 = ctx.createLinearGradient(0, by, 0, y); g2.addColorStop(0, 'rgba(150,200,235,0)'); g2.addColorStop(1, `rgba(170,215,245,${0.22 * al})`); ctx.strokeStyle = g2; ctx.lineWidth = r * 0.7; ctx.beginPath(); ctx.moveTo(bx, by);
             for (let q = 1; q <= 8; q++) { const u = run * q / 8; ctx.lineTo(bx + wob(u), by + u); } ctx.stroke();
             ctx.strokeStyle = `rgba(2,6,12,${0.3 * al})`; ctx.lineWidth = Math.max(0.8, r * 0.16); ctx.beginPath(); for (let q = 2; q <= 8; q++) { const u = run * q / 8; ctx[q === 2 ? 'moveTo' : 'lineTo'](bx + wob(u) - r * 0.36, by + u); } ctx.stroke();
             for (let q = 1; q < 5; q++) { const u = run * (q / 5 + 0.07 * hash(g + q)); if (u < run - r * 2) { const rr = r * (0.2 + 0.2 * hash(g + q * 3)); ctx.globalAlpha = al * 0.8; ctx.drawImage(spr, bx + wob(u) - rr, by + u - rr, rr * 2, rr * 2); } }
@@ -286,7 +286,8 @@ function ptCarCraze() {   // tempered-glass crazing: a tight net of small cells
 }
 // k 0..1; box = pane; imp = [x, y]; refracts what is already on ctx (o.refract !== false), then draws the cracks
 function ptCarCrack(ctx, k, box, imp, o = {}) {
-    if (k <= 0.002) return; const G = ptCarCrackGeo(o.key || 'p', box, imp), reach = lerp(0.04, 1.25, Math.pow(k, 0.8)) * G.R, lit = o.lit ?? 0.4;
+    if (k <= 0.002) return; imp = [Math.round(imp[0] / 10) * 10, Math.round(imp[1] / 10) * 10];   // snapped: the geometry is cached per impact point
+    const G = ptCarCrackGeo(o.key || 'p', box, imp), reach = lerp(0.04, 1.25, Math.pow(k, 0.8)) * G.R, lit = o.lit ?? 0.4;
     ctx.save();
     if (o.refract !== false) { const cw = ctx.canvas.width, ch = ctx.canvas.height, buf = pooled('ptcar_refr', cw, ch); buf.getContext('2d').drawImage(ctx.canvas, 0, 0);
         for (const S of G.sh) { if (S.d > reach) continue; const u = clamp((reach - S.d) / 160), dx = (S.r - 0.5) * 34 * u * (0.4 + k), dy = (S.r2 - 0.5) * 34 * u * (0.4 + k);
@@ -511,11 +512,11 @@ PT_LAB.pov = (ctx, t, a) => ptCarPOV(ctx, t, Object.assign({ wipe: 0.5 + 0.5 * M
 // ================================================================================================ reverse angle
 function ptCarFrontGlassPath(ctx) { ctx.beginPath(); ctx.moveTo(104, 276); ctx.quadraticCurveTo(540, 226, 976, 276); ctx.lineTo(1150, 1812); ctx.lineTo(-70, 1812); ctx.closePath(); }
 // a defocused point of light
-function ptCarBokeh(ctx, x, y, r, c, a) { if (a <= 0.004) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = col(c, 0.55 * a); ellipse(ctx, x, y, r, r); ctx.fill(); ctx.strokeStyle = col(c, 0.5 * a); ctx.lineWidth = Math.max(1, r * 0.12); ctx.stroke(); ctx.restore(); glow(ctx, x, y, r * 2.6, c, 0.35 * a); }
+function ptCarBokeh(ctx, x, y, r, c, a) { if (a <= 0.004) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = col(c, 0.8 * a); ellipse(ctx, x, y, r, r); ctx.fill(); ctx.strokeStyle = col('#ffe6c0', 0.5 * a); ctx.lineWidth = Math.max(1, r * 0.12); ctx.stroke(); ctx.restore(); glow(ctx, x, y, r * 3.2, c, 0.6 * a); }
 // o: speed, wipe/wipeDir/wipeLast, head 0..1 (oncoming light from the front), headSide (-1 left .. 1 right, default -0.7), wheelRot, drops, lamps (0..1 passing street lamps), hazard, afterWheel(ctx, geo)
 function ptCarFront(ctx, t, o = {}, drawDriver) {
     const sp = ptCarNum(o.speed, t, 1), hk = clamp(o.head ?? 0), hs = o.headSide ?? -0.7, lampsK = o.lamps ?? 1, dg = o.dashGlow ?? 1, hz = clamp(o.hazard ?? 0);
-    const G = { cx: 540, cy: 1965, rx: 470, ry: 440, rim: 54, rot: o.wheelRot || 0 }, W = ptCarWiperCfg(o, [{ px: 935, py: 1812, r0: 170, r1: 700 }, { px: 430, py: 1812, r0: 170, r1: 680 }], -1);
+    const G = { cx: 540, cy: 1905, rx: 470, ry: 440, rim: 54, rot: o.wheelRot || 0 }, W = ptCarWiperCfg(o, [{ px: 935, py: 1812, r0: 170, r1: 700 }, { px: 430, py: 1812, r0: 170, r1: 680 }], -1);
     // passing street lamps: phase u 0..1 for each of three, used for the bokeh behind, the bands on the glass and the light on the face
     const lampU = i => ((t * 0.42 * sp + i / 3) % 1 + 1) % 1; let lampNow = 0; for (let i = 0; i < 3; i++) { const u = lampU(i); lampNow = Math.max(lampNow, Math.pow(Math.sin(Math.PI * clamp((u - 0.25) / 0.5)), 2)); } lampNow *= lampsK;
     ctx.save();
@@ -530,7 +531,7 @@ function ptCarFront(ctx, t, o = {}, drawDriver) {
     ctx.fillStyle = lg(ctx, 0, 420, 0, 660, [[0, '#071120'], [0.5, '#0e2538'], [0.62, '#14354a'], [0.66, '#0a1826'], [1, '#050b14']]); ctx.fillRect(150, 410, 780, 260);
     ctx.fillStyle = '#060e18'; ctx.beginPath(); ctx.moveTo(150, 575); for (let x = 150; x <= 930; x += 20) ctx.lineTo(x, 566 - 30 * fbm(x * 0.012 - t * 0.05 * sp, 4) - 26 * Math.abs(x - 540) / 390); ctx.lineTo(930, 600); ctx.lineTo(150, 600); ctx.fill();
     ctx.fillStyle = 'rgba(180,215,235,0.35)'; ctx.beginPath(); ctx.moveTo(538, 578); ctx.lineTo(542, 578); ctx.lineTo(600, 670); ctx.lineTo(560, 670); ctx.fill();
-    for (let i = 0; i < 7; i++) { const u = ((t * 0.5 * sp + i / 7) % 1 + 1) % 1, side = i % 2 ? 1 : -1, near = Math.pow(1 - u, 1.8), x = 540 + side * (30 + 330 * near), y = 560 - 110 * near, r = 5 + 30 * near, a = clamp(u * 12) * (0.35 + 0.65 * near) * lampsK;
+    for (let i = 0; i < 9; i++) { const u = ((t * 0.5 * sp + i / 9 + 0.07 * hash(i)) % 1 + 1) % 1, side = i % 2 ? 1 : -1, near = Math.pow(1 - u, 1.8), x = 540 + side * (30 + 330 * near), y = 560 - 110 * near, r = 4 + 19 * near, a = clamp(u * 12) * (0.3 + 0.5 * near) * lampsK;
         ptCarBokeh(ctx, x, y, r, '#ffa64a', a); ptCarGlowE(ctx, 540 + side * (20 + 200 * near), 600 + 50 * near, 6 + 16 * near, 30 + 40 * near, '#ffa64a', 0.4 * a); }
     for (let i = 0; i < 3; i++) { const u = ((t * 0.16 * sp + i / 3 + 0.2) % 1 + 1) % 1, x = 540 - 36 - 120 * u, y = 584 + 10 * u, r = 5 + 9 * (1 - u); ptCarBokeh(ctx, x, y, r, '#ff4030', 0.8 * (1 - u) * clamp(u * 10)); ptCarBokeh(ctx, x + 22 + 8 * (1 - u), y, r, '#ff4030', 0.8 * (1 - u) * clamp(u * 10)); }
     ctx.strokeStyle = 'rgba(190,120,60,0.10)'; ctx.lineWidth = 1.5; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(180, 448 + i * 16); ctx.quadraticCurveTo(540, 438 + i * 17, 900, 448 + i * 16); ctx.stroke(); }
@@ -571,7 +572,7 @@ function ptCarFront(ctx, t, o = {}, drawDriver) {
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     // clouds reflected in the upper glass (static, soft)
     for (let i = 0; i < 6; i++) ptCarGlowE(ctx, 120 + hash(i * 3.1) * 840, 300 + hash(i * 7.7) * 240, 260 + hash(i) * 200, 50 + hash(i * 2) * 40, '#4f7896', 0.16);
-    for (let i = 0; i < 3; i++) { const u = lampU(i), y = lerp(1830, 180, Math.pow(u, 1.25)), a = Math.sin(Math.PI * u) * lampsK; ctx.save(); ctx.translate(540 + (i - 1) * 60, y); ctx.rotate(-0.1 + 0.05 * i); ptCarGlowE(ctx, 0, 0, 800, 70 + 90 * (1 - u), '#ff9a48', 0.26 * a); ptCarGlowE(ctx, 60, -6, 520, 16 + 20 * (1 - u), '#ffd9a0', 0.3 * a); ptCarGlowE(ctx, -260, 30, 90, 26, '#fff0d0', 0.4 * a); ctx.restore(); }
+    for (let i = 0; i < 3; i++) { const u = lampU(i), y = lerp(1830, 180, Math.pow(u, 1.25)), a = Math.sin(Math.PI * u) * lampsK; ctx.save(); ctx.translate(540 + (i - 1) * 60, y); ctx.rotate(-0.1 + 0.05 * i); for (const bx of [-420, -140, 140, 420]) ptCarGlowE(ctx, bx, bx * 0.02, 520, 120 + 130 * (1 - u), '#ff9a48', 0.13 * a); ptCarGlowE(ctx, 80, -10, 900, 40 + 30 * (1 - u), '#ffc890', 0.07 * a); ctx.restore(); }
     if (hk > 0) { ctx.fillStyle = lg(ctx, 540 + hs * 760, 600, 540 - hs * 500, 1100, [[0, `rgba(215,236,255,${0.75 * hk})`], [0.3, `rgba(150,200,240,${0.35 * hk})`], [1, 'rgba(150,200,240,0)']]); ctx.fillRect(-150, 200, 1380, 1700);
         ptCarStar(ctx, 540 + hs * 620, 1240 - 300 * hk, 30 + 60 * hk, '#bfe2ff', hk * 0.8, { streak: 12, len: 1.4 }); const w = smooth(span(hk, 0.8, 1)); if (w > 0) { ctx.fillStyle = `rgba(230,244,255,${0.75 * w})`; ctx.fillRect(-150, 200, 1380, 1700); } }
     ctx.restore();
@@ -603,3 +604,174 @@ function ptCarFront(ctx, t, o = {}, drawDriver) {
 PT_LAB.front = (ctx, t, a) => ptCarFront(ctx, t, Object.assign({ wipe: 0.5 + 0.5 * Math.sin(t * 3.6), wipeDir: Math.cos(t * 3.6) >= 0 ? 1 : -1 }, a), c => {
     if (typeof ttFace === 'function' && typeof DAVID !== 'undefined') { c.fillStyle = '#1c2a38'; c.beginPath(); c.moveTo(150, 1900); c.bezierCurveTo(170, 1300, 330, 1190, 540, 1180); c.bezierCurveTo(750, 1190, 910, 1300, 930, 1900); c.fill();
         ttFace(c, 540, 800, 1.25, DAVID, TT_EX.neutral, { x: -0.4, key: '#9fc4e8', amb: '#0a1020', rim: '#bfe0ff', rimK: 0.9, k: 0.8 }, t); } });
+
+// ================================================================================================ the footwell
+// a sneaker in profile, toe to the right. Local units: heel-back at (0,0), sole length 640; flex bends the forefoot at the ball (x = 430)
+function ptCarShoe(ctx, flex, squash, Lt) {
+    const B = (x, y) => { y *= (1 - 0.06 * squash); if (x <= 430) return [x, y]; const dx = x - 430, dy = y + 4, c = Math.cos(-flex), s = Math.sin(-flex); return [430 + dx * c - dy * s, -4 + dx * s + dy * c]; };
+    const path = pts => { smoothPath(ctx, pts.map(p => B(p[0], p[1])), true, 0.5); };
+    const line = (pts, close = false) => { smoothPath(ctx, pts.map(p => B(p[0], p[1])), close, 0.5); };
+    // upper
+    path([[-4, -30], [-12, -110], [2, -176], [20, -214], [52, -206], [96, -196], [150, -212], [206, -262], [236, -258], [300, -214], [372, -168], [452, -128], [540, -96], [606, -64], [634, -34], [600, -20], [300, -22]]);
+    ctx.fillStyle = lg(ctx, 0, -260, 0, -20, [[0, '#3b4a5c'], [0.45, '#2a3646'], [1, '#161e29']]); ctx.fill(); ctx.strokeStyle = '#04070b'; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.save(); ctx.clip();
+    // panels: heel counter, eyestay, toe cap, side stripe
+    ctx.fillStyle = '#1b2430'; path([[-14, -110], [2, -176], [20, -214], [60, -204], [84, -150], [96, -60], [80, -22], [-6, -24]]); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#222d3b'; path([[520, -104], [606, -64], [640, -30], [600, -16], [500, -20], [488, -60]]); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1e2835'; path([[196, -262], [240, -262], [306, -216], [378, -170], [456, -130], [440, -98], [360, -128], [280, -168], [200, -216]]); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(160,190,210,0.5)'; ctx.lineWidth = 9; line([[120, -150], [200, -80], [300, -44]]); ctx.stroke(); ctx.lineWidth = 9; line([[150, -168], [240, -100], [350, -52]]); ctx.stroke();
+    // stitching
+    ctx.setLineDash([7, 6]); ctx.strokeStyle = 'rgba(170,195,215,0.4)'; ctx.lineWidth = 2; line([[92, -190], [100, -120], [104, -40]]); ctx.stroke(); line([[500, -100], [478, -60], [492, -26]]); ctx.stroke(); line([[196, -206], [280, -158], [360, -118], [440, -88]]); ctx.stroke(); ctx.setLineDash([]);
+    // light: key from the upper left (dash), rim along the top line
+    ctx.fillStyle = lg(ctx, 100, -300, 300, 0, [[0, col(Lt.key, 0.4 * Lt.k)], [0.6, col(Lt.key, 0)]]); ctx.fillRect(-40, -300, 720, 320);
+    if (Lt.red > 0) { ctx.fillStyle = lg(ctx, 660, -40, 300, -160, [[0, `rgba(255,50,30,${0.6 * Lt.red})`], [1, 'rgba(255,50,30,0)']]); ctx.fillRect(-40, -300, 720, 320); }
+    ctx.restore();
+    // laces
+    for (let i = 0; i < 5; i++) { const u = i / 4, a = B(228 + u * 190, -246 + u * 112), b = B(214 + u * 196, -204 + u * 104); ctx.strokeStyle = '#04070b'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.strokeStyle = '#c9d6e0'; ctx.lineWidth = 7; ctx.stroke(); }
+    ctx.strokeStyle = '#c9d6e0'; ctx.lineWidth = 6; ctx.beginPath(); const k0 = B(222, -250); ctx.moveTo(k0[0], k0[1]); ctx.bezierCurveTo(k0[0] - 50, k0[1] - 46, k0[0] - 90, k0[1] + 10, k0[0] - 30, k0[1] + 22); ctx.moveTo(k0[0], k0[1]); ctx.bezierCurveTo(k0[0] + 30, k0[1] - 60, k0[0] + 84, k0[1] - 30, k0[0] + 30, k0[1] + 4); ctx.stroke();
+    // sole: midsole, outsole, tread
+    path([[-10, -34], [-14, -6], [0, 2], [200, 4], [430, 2], [600, -2], [644, -14], [646, -36], [600, -22], [430, -20], [200, -24], [60, -30]]);
+    ctx.fillStyle = lg(ctx, 0, -36, 0, 6, [[0, '#c8d4dc'], [0.55, '#8fa0ae'], [1, '#4c5a68']]); ctx.fill(); ctx.strokeStyle = '#04070b'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.strokeStyle = 'rgba(20,30,42,0.6)'; ctx.lineWidth = 2.5; line([[-10, -12], [200, -8], [430, -9], [600, -12], [644, -24]]); ctx.stroke();
+    for (let i = 0; i < 26; i++) { const a = B(8 + i * 24, 3), b = B(14 + i * 24, -6); ctx.strokeStyle = 'rgba(10,16,24,0.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    if (Lt.red > 0) { ctx.strokeStyle = `rgba(255,70,40,${0.8 * Lt.red})`; ctx.lineWidth = 5; line([[440, 4], [600, 0], [646, -14], [646, -36]]); ctx.stroke(); }
+    ctx.strokeStyle = col(Lt.key, 0.55 * Lt.k); ctx.lineWidth = 4; line([[20, -212], [52, -204], [96, -194]]); ctx.stroke(); line([[240, -256], [300, -212], [372, -166], [452, -126], [540, -94]]); ctx.stroke();
+    return B;
+}
+function ptCarPedalPad(ctx, w, h, red, key) {   // a pad seen edge-on in the shoe's frame: face up (toward the sole), steel back, rubber ridges
+    ctx.fillStyle = lg(ctx, 0, 0, 0, h, [[0, '#2c3944'], [0.35, '#141b22'], [1, '#06090c']]); ctx.beginPath(); ctx.roundRect(-w / 2, 0, w, h, 9); ctx.fill(); ctx.strokeStyle = '#020305'; ctx.lineWidth = 5; ctx.stroke();
+    for (let i = 0; i < 9; i++) { const x = -w / 2 + 12 + i * (w - 24) / 8; ctx.fillStyle = '#05080b'; ctx.fillRect(x - 3, -5, 6, h * 0.5); ctx.fillStyle = col(key, 0.35); ctx.fillRect(x - 3, -5, 6, 2.5); }
+    ctx.fillStyle = '#7f909c'; ctx.fillRect(-w / 2 + 6, h - 9, w - 12, 5);
+    if (red > 0) { ctx.strokeStyle = `rgba(255,60,36,${0.85 * red})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(w / 2 - 6, 4); ctx.lineTo(w / 2 - 2, h - 6); ctx.lineTo(-w / 2 + 20, h - 2); ctx.stroke(); }
+}
+// o.press 0..1 (0 = over the accelerator, 0.35 = sole meets the brake, 1 = floored); o.red (override the red glow), o.dashGlow
+function ptCarPedal(ctx, t, o = {}) {
+    const press = clamp(o.press ?? 0), mv = smooth(span(press, 0, 0.35)), pk = smooth(span(press, 0.35, 1)), red = clamp(o.red ?? Math.pow(span(press, 0.25, 1), 1.3)), dg = o.dashGlow ?? 1, key = '#57d8e6';
+    const D2R = Math.PI / 180, piv = { x: 770, y: 318 }, Larm = 862, phi = lerp(-0.196, -0.07, pk), pad = { x: piv.x + Larm * Math.sin(phi), y: piv.y + Larm * Math.cos(phi) };
+    // the shoe: heel and angle. On the accelerator the foot sits to the right, toe flatter; then it lifts across and lands on the brake
+    const heelB = { x: 292 + 45 * pk, y: 1562 }, thB = Math.atan2(pad.y - heelB.y, pad.x - heelB.x) + 0.035, heelA = { x: 352, y: 1548 }, thA = -34 * D2R;
+    const heel = { x: lerp(heelA.x, heelB.x, mv), y: lerp(heelA.y, heelB.y, mv) - 46 * Math.sin(Math.PI * mv) * (press < 0.35 ? 1 : 0) }, th = lerp(thA, thB, mv) - 0.10 * Math.sin(Math.PI * mv) * (press < 0.35 ? 1 : 0), flex = 0.03, tremble = pk > 0.9 ? Math.sin(t * 46) * 1.6 : 0;
+    ctx.save();
+    // ---- the far wall of the footwell (centre tunnel), under-dash panel, toe board, floor
+    ctx.fillStyle = lg(ctx, 0, 0, 0, 1920, [[0, '#04070b'], [0.25, '#0a121a'], [0.7, '#080e15'], [1, '#03060a']]); ctx.fillRect(-150, -150, 1380, 2220);
+    ctx.fillStyle = lg(ctx, 0, 380, 0, 1500, [[0, '#122230'], [0.5, '#0b151f'], [1, '#060b11']]); ctx.beginPath(); ctx.moveTo(-150, 420); ctx.lineTo(900, 380); ctx.lineTo(1230, 420); ctx.lineTo(1230, 1500); ctx.lineTo(-150, 1520); ctx.fill();
+    { const r = rngFrom(61); for (let i = 0; i < 260; i++) { ctx.fillStyle = `rgba(${r() < 0.5 ? '120,170,200' : '0,0,0'},${0.04 + r() * 0.06})`; ctx.fillRect(-150 + r() * 1380, 420 + r() * 1080, 3 + r() * 7, 1.5); } }
+    ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-150, 900); ctx.bezierCurveTo(200, 880, 420, 940, 560, 1120); ctx.stroke(); ctx.strokeStyle = 'rgba(110,160,190,0.14)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-150, 906); ctx.bezierCurveTo(200, 886, 420, 946, 556, 1126); ctx.stroke();
+    // seat rail and bolt far back
+    ctx.fillStyle = '#0d151d'; ctx.beginPath(); ctx.roundRect(-150, 1404, 330, 34, 8); ctx.fill(); ctx.strokeStyle = 'rgba(110,160,190,0.25)'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#26343f'; ellipse(ctx, 130, 1421, 9, 9); ctx.fill();
+    // toe board rising to the right, carpeted
+    ctx.fillStyle = lg(ctx, 700, 1500, 1230, 700, [[0, '#0b141d'], [0.6, '#070d14'], [1, '#030609']]); ctx.beginPath(); ctx.moveTo(640, 1510); ctx.bezierCurveTo(840, 1480, 980, 1250, 1050, 900); ctx.bezierCurveTo(1090, 700, 1110, 500, 1120, 380); ctx.lineTo(1230, 380); ctx.lineTo(1230, 1560); ctx.lineTo(640, 1560); ctx.fill();
+    ctx.strokeStyle = 'rgba(110,160,190,0.22)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(640, 1510); ctx.bezierCurveTo(840, 1480, 980, 1250, 1050, 900); ctx.bezierCurveTo(1090, 700, 1110, 500, 1120, 380); ctx.stroke();
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = '#18242e'; ellipse(ctx, 1005 + i * 22, 1180 - i * 210, 7, 7); ctx.fill(); }
+    // under-dash: lower panel, wiring, the pedal box, the cyan footwell lamp
+    ctx.fillStyle = lg(ctx, 0, -150, 0, 400, [[0, '#020406'], [0.8, '#0b131b'], [1, '#162430']]); ctx.beginPath(); ctx.moveTo(-150, -150); ctx.lineTo(1230, -150); ctx.lineTo(1230, 330); ctx.bezierCurveTo(900, 420, 400, 330, -150, 430); ctx.fill(); ctx.strokeStyle = '#010203'; ctx.lineWidth = 6; ctx.stroke();
+    ctx.strokeStyle = col(key, 0.4 * dg); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-150, 424); ctx.bezierCurveTo(400, 324, 900, 414, 1230, 324); ctx.stroke();
+    ctx.strokeStyle = '#05090d'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(960, 300); ctx.bezierCurveTo(940, 470, 1040, 470, 1090, 330); ctx.stroke(); ctx.strokeStyle = '#16212a'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(1000, 300); ctx.bezierCurveTo(1000, 430, 1060, 420, 1130, 330); ctx.stroke();
+    ctx.fillStyle = '#0c141b'; ctx.beginPath(); ctx.roundRect(690, 250, 200, 130, 14); ctx.fill(); ctx.strokeStyle = '#010203'; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = 'rgba(110,160,190,0.3)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(698, 258, 184, 114, 10); ctx.stroke();
+    ctx.fillStyle = '#cfeff5'; ctx.beginPath(); ctx.roundRect(300, 352, 170, 16, 8); ctx.fill(); glow(ctx, 385, 362, 120, key, 0.9 * dg); glow(ctx, 385, 420, 560, key, 0.22 * dg);
+    ptCarSoft(ctx, 'pedc', 10, x => { x.fillStyle = lg(x, 0, 360, 0, 1500, [[0, col(key, 0.24 * dg)], [1, col(key, 0)]]); x.beginPath(); x.moveTo(300, 366); x.lineTo(470, 366); x.lineTo(880, 1500); x.lineTo(-80, 1500); x.fill(); }, 1, 'lighter');
+    // ---- the mat: ribbed rubber in perspective, bound edge
+    ctx.fillStyle = lg(ctx, 0, 1480, 0, 2070, [[0, '#0c141c'], [0.3, '#0e1922'], [1, '#04070b']]); ctx.beginPath(); ctx.moveTo(-150, 1520); ctx.lineTo(640, 1510); ctx.lineTo(1230, 1560); ctx.lineTo(1230, 2070); ctx.lineTo(-150, 2070); ctx.fill();
+    ctx.fillStyle = lg(ctx, 0, 1530, 0, 2070, [[0, '#101b25'], [0.4, '#0b131b'], [1, '#05080c']]); ctx.beginPath(); ctx.moveTo(-90, 1550); ctx.lineTo(720, 1540); ctx.quadraticCurveTo(770, 1540, 800, 1570); ctx.lineTo(1230, 2020); ctx.lineTo(1230, 2070); ctx.lineTo(-150, 2070); ctx.lineTo(-150, 1570); ctx.quadraticCurveTo(-130, 1552, -90, 1550); ctx.fill(); ctx.strokeStyle = '#010203'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.save(); ctx.clip(); for (let i = 0; i < 16; i++) { const y = 1568 + i * i * 2.1 + i * 8; ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 5 + i * 0.6; ctx.beginPath(); ctx.moveTo(-150, y + 6); ctx.lineTo(1230, y - 4); ctx.stroke(); ctx.strokeStyle = col(key, (0.16 - i * 0.008) * dg); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-150, y + 1); ctx.lineTo(1230, y - 9); ctx.stroke(); }
+    ptCarGlowE(ctx, 330, 1600, 420, 80, key, 0.12 * dg); ctx.restore();
+    ctx.setLineDash([12, 9]); ctx.strokeStyle = 'rgba(160,190,210,0.35)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-90, 1562); ctx.lineTo(716, 1552); ctx.quadraticCurveTo(762, 1552, 790, 1580); ctx.lineTo(1230, 2040); ctx.stroke(); ctx.setLineDash([]);
+    // ---- accelerator (far, behind the brake): slim pendant pedal
+    { const rel = 1 - mv, ax = 788 + 22 * rel, ay = 1238 + 12 * rel; ctx.strokeStyle = '#020305'; ctx.lineWidth = 30; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(920, 330); ctx.bezierCurveTo(930, 700, 900, 1000, ax + 40, ay - 10); ctx.stroke(); ctx.strokeStyle = '#17222b'; ctx.lineWidth = 20; ctx.stroke(); ctx.strokeStyle = 'rgba(110,160,190,0.25)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(912, 340); ctx.bezierCurveTo(922, 700, 892, 1000, ax + 32, ay - 14); ctx.stroke();
+        ctx.save(); ctx.translate(ax, ay); ctx.rotate(-40 * D2R + 0.105 * rel); ptCarPedalPad(ctx, 250, 26, red * 0.5, key); ctx.restore(); }
+    // ---- brake: pivot box, the arm (a bent steel bar), the wide pad
+    const drawBrake = () => { ctx.strokeStyle = '#010203'; ctx.lineWidth = 46; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(piv.x, piv.y); ctx.bezierCurveTo(piv.x + 30, piv.y + 300, pad.x + 110, pad.y - 330, pad.x + 30, pad.y + 6); ctx.stroke();
+        ctx.strokeStyle = '#1d2a34'; ctx.lineWidth = 34; ctx.stroke(); ctx.strokeStyle = 'rgba(130,180,210,0.35)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(piv.x - 11, piv.y + 10); ctx.bezierCurveTo(piv.x + 19, piv.y + 300, pad.x + 99, pad.y - 330, pad.x + 19, pad.y); ctx.stroke();
+        if (red > 0) { ctx.strokeStyle = `rgba(255,60,36,${0.5 * red})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(piv.x + 13, piv.y + 10); ctx.bezierCurveTo(piv.x + 43, piv.y + 300, pad.x + 123, pad.y - 330, pad.x + 44, pad.y + 4); ctx.stroke(); }
+        ctx.fillStyle = '#26343f'; ellipse(ctx, piv.x, piv.y, 26, 26); ctx.fill(); ctx.strokeStyle = '#010203'; ctx.lineWidth = 4; ctx.stroke(); ctx.fillStyle = '#7f909c'; ellipse(ctx, piv.x, piv.y, 9, 9); ctx.fill();
+        // return spring
+        ctx.strokeStyle = 'rgba(120,150,170,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); const sx0 = piv.x - 60, sy0 = piv.y + 40, sx1 = lerp(piv.x, pad.x, 0.2) + 6, sy1 = lerp(piv.y, pad.y, 0.2); for (let i = 0; i <= 28; i++) { const u = i / 28, x = lerp(sx0, sx1, u), y = lerp(sy0, sy1, u) + (i % 2 ? 9 : -9) * (i > 1 && i < 27 ? 1 : 0); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+        ctx.save(); ctx.translate(pad.x + tremble, pad.y); ctx.rotate(thB + (press < 0.35 ? 0.05 : 0)); ptCarPedalPad(ctx, 230, 40, red, key); ctx.restore(); };
+    if (mv >= 0.5) drawBrake();
+    // red: the brake light we cannot see, felt here as a glow that builds behind the pedal
+    if (red > 0) { glow(ctx, pad.x + 130, pad.y + 60, 520, '#ff2a1a', 0.42 * red); glow(ctx, pad.x + 60, pad.y + 20, 240, '#ff5a3a', 0.4 * red); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, 1150, 1300, 0, 1200, [[0, `rgba(255,36,20,${0.30 * red})`], [1, 'rgba(255,36,20,0)']]); ctx.fillRect(-150, -150, 1380, 2220); ctx.restore(); }
+    // ---- shadow under the shoe, the leg, the shoe
+    const c = Math.cos(th), s = Math.sin(th), toW = (x, y) => [heel.x + tremble + x * c - y * s, heel.y + x * s + y * c], lift = clamp((1562 - heel.y) / 46);
+    ctx.save(); ctx.globalAlpha = 0.75 - 0.3 * lift; ctx.fillStyle = rg(ctx, 0, 0, 0, 1, [[0, 'rgba(0,0,0,0.9)'], [1, 'rgba(0,0,0,0)']]); ctx.translate(heel.x + 90, 1574); ctx.scale(210 + 40 * lift, 30 + 16 * lift); ctx.fillRect(-1, -1, 2, 2); ctx.restore();
+    const ank = toW(112, -206), knee = { x: ank[0] - 520 - 60 * pk, y: ank[1] - 800 + 60 * pk }, la = Math.atan2(knee.y - ank[1], knee.x - ank[0]), nx = -Math.sin(la), ny = Math.cos(la);
+    // sock at the ankle
+    const sockPts = [toW(18, -208), toW(40, -300), toW(196, -330), toW(204, -256), toW(150, -208), toW(96, -192)]; smoothPath(ctx, sockPts, true, 0.4); ctx.fillStyle = lg(ctx, ank[0] - 100, 0, ank[0] + 110, 0, [[0, '#55626e'], [0.5, '#3c4853'], [1, '#1d252d']]); ctx.fill(); ctx.strokeStyle = '#04070b'; ctx.lineWidth = 5; ctx.stroke();
+    for (let i = 0; i < 9; i++) { const a = toW(34 + i * 18, -214 - (i < 5 ? 0 : (i - 4) * 10)), b = toW(46 + i * 18, -300 - i * 3); ctx.strokeStyle = 'rgba(10,16,22,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    // trouser leg: a tapered tube from above the ankle to the knee (off frame), hem with a break, creases
+    { const h0 = [ank[0] + Math.cos(la) * 66, ank[1] + Math.sin(la) * 66], w0 = 112, w1 = 190, A = [h0[0] + nx * w0, h0[1] + ny * w0], Bq = [h0[0] - nx * w0, h0[1] - ny * w0], Cq = [knee.x - nx * w1, knee.y - ny * w1], Dq = [knee.x + nx * w1, knee.y + ny * w1];
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.quadraticCurveTo(h0[0] - Math.cos(la) * 26, h0[1] - Math.sin(la) * 26, Bq[0], Bq[1]); ctx.bezierCurveTo(lerp(Bq[0], Cq[0], 0.4) - nx * 26, lerp(Bq[1], Cq[1], 0.4) - ny * 26, lerp(Bq[0], Cq[0], 0.7), lerp(Bq[1], Cq[1], 0.7), Cq[0], Cq[1]); ctx.lineTo(Dq[0], Dq[1]); ctx.bezierCurveTo(lerp(A[0], Dq[0], 0.7), lerp(A[1], Dq[1], 0.7), lerp(A[0], Dq[0], 0.35) + nx * 18, lerp(A[1], Dq[1], 0.35) + ny * 18, A[0], A[1]); ctx.closePath();
+        ctx.fillStyle = lg(ctx, Bq[0], Bq[1], A[0], A[1], [[0, '#35465a'], [0.3, '#27364a'], [0.75, '#182434'], [1, '#0c131d']]); ctx.fill(); ctx.strokeStyle = '#04070b'; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke();
+        ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(4,8,14,0.5)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        for (const [u0, o0, u1, o1] of [[0.04, -0.7, 0.2, 0.5], [0.1, 0.8, 0.3, -0.2], [0.22, -0.9, 0.42, 0.1], [0.5, 0.9, 0.75, 0.0]]) { const P0 = [lerp(h0[0], knee.x, u0) + nx * o0 * w0, lerp(h0[1], knee.y, u0) + ny * o0 * w0], P1 = [lerp(h0[0], knee.x, u1) + nx * o1 * w0, lerp(h0[1], knee.y, u1) + ny * o1 * w0]; ctx.beginPath(); ctx.moveTo(P0[0], P0[1]); ctx.quadraticCurveTo((P0[0] + P1[0]) / 2 + 14, (P0[1] + P1[1]) / 2 + 18, P1[0], P1[1]); ctx.stroke(); }
+        ctx.strokeStyle = col(key, 0.45 * dg); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(Bq[0] + nx * 8, Bq[1] + ny * 8); ctx.bezierCurveTo(lerp(Bq[0], Cq[0], 0.4) - nx * 18, lerp(Bq[1], Cq[1], 0.4) - ny * 18, lerp(Bq[0], Cq[0], 0.7) + nx * 8, lerp(Bq[1], Cq[1], 0.7) + ny * 8, Cq[0] + nx * 8, Cq[1] + ny * 8); ctx.stroke();
+        if (red > 0) { ctx.strokeStyle = `rgba(255,60,36,${0.3 * red})`; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(A[0] - nx * 8, A[1] - ny * 8); ctx.lineTo(lerp(A[0], Dq[0], 0.5) - nx * 4, lerp(A[1], Dq[1], 0.5) - ny * 4); ctx.stroke(); }
+        ctx.restore();
+        ctx.setLineDash([8, 7]); ctx.strokeStyle = 'rgba(170,195,215,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(A[0] + Math.cos(la) * 22 - nx * 6, A[1] + Math.sin(la) * 22 - ny * 6); ctx.lineTo(Bq[0] + Math.cos(la) * 22 + nx * 6, Bq[1] + Math.sin(la) * 22 + ny * 6); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.save(); ctx.translate(heel.x + tremble, heel.y); ctx.rotate(th); ptCarShoe(ctx, flex, pk, { key, k: dg, red }); ctx.restore();
+    if (mv < 0.5) drawBrake();
+    // ---- depth: the seat edge out of focus in the near corner, a dark top
+    ptCarSoft(ctx, 'ped', 6, x => { x.fillStyle = '#020407'; x.beginPath(); x.moveTo(-150, 1700); x.bezierCurveTo(60, 1690, 230, 1800, 300, 2070); x.lineTo(-150, 2070); x.fill(); x.strokeStyle = col(key, 0.35 * dg); x.lineWidth = 8; x.beginPath(); x.moveTo(-150, 1700); x.bezierCurveTo(60, 1690, 230, 1800, 300, 2070); x.stroke(); });
+    ctx.fillStyle = lg(ctx, 0, -150, 0, 260, [[0, 'rgba(0,0,0,0.7)'], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(-150, -150, 1380, 410);
+    ctx.restore();
+    return { pad, heel, angle: th, pivot: piv };
+}
+PT_LAB.pedal = (ctx, t, a) => ptCarPedal(ctx, t, Object.assign({ press: 0.5 + 0.5 * Math.sin(t * 2) }, a));
+
+// ================================================================================================ the impact
+function ptCarFrag(ctx, x, y, sz, rot, S, glint, a) {   // one cube of tempered glass: a top face, a side that gives it thickness, a lit edge
+    const n = S.n, c = Math.cos(rot), s = Math.sin(rot), tx = S.tx * sz, ty = S.ty * sz, P = [];
+    for (let i = 0; i < n; i++) { const px = S.v[i * 2] * sz, py = S.v[i * 2 + 1] * sz * S.sq; P.push(x + px * c - py * s, y + px * s + py * c); }
+    ctx.globalAlpha = a; ctx.fillStyle = S.side; ctx.beginPath(); for (let i = 0; i < n; i++) i ? ctx.lineTo(P[i * 2] + tx, P[i * 2 + 1] + ty) : ctx.moveTo(P[0] + tx, P[1] + ty); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = glint > 0.75 ? '#f2fbff' : S.face; ctx.beginPath(); for (let i = 0; i < n; i++) i ? ctx.lineTo(P[i * 2], P[i * 2 + 1]) : ctx.moveTo(P[0], P[1]); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = a * (0.5 + 0.5 * glint); ctx.strokeStyle = '#eafaff'; ctx.lineWidth = Math.max(0.8, sz * 0.07); ctx.beginPath(); ctx.moveTo(P[0], P[1]); ctx.lineTo(P[2], P[3]); ctx.lineTo(P[4], P[5]); ctx.stroke();
+    if (sz > 12) { ctx.globalAlpha = a * 0.5; ctx.strokeStyle = 'rgba(4,20,34,0.9)'; ctx.lineWidth = Math.max(0.8, sz * 0.05); ctx.beginPath(); ctx.moveTo(P[4], P[5]); for (let i = 3; i < n; i++) ctx.lineTo(P[i * 2], P[i * 2 + 1]); ctx.lineTo(P[0], P[1]); ctx.stroke();
+        ctx.globalAlpha = a * 0.45; ctx.fillStyle = '#e4f8ff'; ctx.beginPath(); ctx.moveTo(P[0], P[1]); ctx.lineTo(P[2], P[3]); ctx.lineTo(x + (P[2] - x) * 0.3, y + (P[3] - y) * 0.3); ctx.lineTo(x + (P[0] - x) * 0.45, y + (P[1] - y) * 0.45); ctx.fill(); }
+}
+function ptCarFragSet() {
+    if (PT_CAR.frags) return PT_CAR.frags; const r = rngFrom(20261), L = [];
+    for (let i = 0; i < 980; i++) { const n = 4 + Math.floor(r() * 3), v = []; for (let q = 0; q < n; q++) { const a = q / n * TAU + (r() - 0.5) * 0.5, rr = 0.7 + r() * 0.5; v.push(Math.cos(a) * rr, Math.sin(a) * rr); }
+        const kind = r(), band = i < 560 ? 0 : i < 950 ? 1 : 2, tone = r();
+        L.push({ n, v, sq: 0.55 + r() * 0.45, tx: (r() - 0.5) * 0.5, ty: 0.25 + r() * 0.3, ang: r() * TAU, spd: 0.25 + Math.pow(r(), 0.7) * 1.0, r0: r() * TAU, w: (r() - 0.5) * 7, ph: r() * TAU, band, sz: band === 0 ? 6 + r() * 10 : band === 1 ? 13 + Math.pow(r(), 1.6) * 30 : 60 + r() * 90, dep: band === 0 ? 0.5 + r() * 0.3 : band === 1 ? 0.9 + r() * 0.5 : 1.9 + r() * 0.8,
+            face: kind < 0.06 ? col(mix('#ffb060', '#ffe2b0', tone), 0.6) : kind < 0.2 ? col(mix('#dff6ff', '#ffffff', tone), 0.7) : col(mix('#2f9cc4', '#a8ecf8', tone), 0.3 + 0.3 * tone), side: kind < 0.06 ? 'rgba(120,60,20,0.8)' : col(mix('#082538', '#1c5a78', tone), 0.85), jx: r() - 0.5, jy: r() - 0.5 }); }
+    return PT_CAR.frags = L;
+}
+// o.k 0..1; o.cx, o.cy (the point of impact, default 560, 800); o.amber 0..1 (street-lamp tint on some glass); o.dark (override the end darkening)
+function ptCarShatter(ctx, t, o = {}) {
+    const k = clamp(o.k ?? 0), cx = o.cx ?? 560, cy = o.cy ?? 800, tau = easeOut(k, 2.8), slow = t * 0.22 + tau * 2.2, L = ptCarFragSet(), dark = o.dark ?? 0.62 * smooth(span(k, 0.72, 1));
+    ctx.save();
+    // ---- the night behind: deep blue-black, the two lamps still burning, their flare lines
+    ctx.fillStyle = rg(ctx, cx, cy, 0, 1500, [[0, '#0d2942'], [0.35, '#071528'], [1, '#02050c']]); ctx.fillRect(-150, -150, 1380, 2220);
+    const sepK = lerp(1.25, 1, tau), hy = cy - 30 + 20 * tau, lk = lerp(1, 0.55, smooth(span(k, 0.5, 1)));
+    for (const sx of [-1, 1]) { const hx = cx + sx * 215 * sepK - 20; glow(ctx, hx, hy, 720, '#2f7fb4', 0.42 * lk); glow(ctx, hx, hy, 380, '#8cc8f0', 0.5 * lk); ptCarStar(ctx, hx, hy, 46 * lerp(1.6, 1, tau), '#cfe8ff', lk, { streak: 15, len: 1.5, rot: 0.3 + sx * 0.04 }); }
+    ptCarGlowE(ctx, cx - 20, hy + 520, 620, 520, '#2a6f9c', 0.22 * lk);
+    // rain hanging in the air (far layer)
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    for (let i = 0; i < 150; i++) { const sd = i * 17.31, dep = 0.4 + hash(sd) * 1.6, x = -150 + hash(sd + 1) * 1380 + (hash(sd + 2) - 0.5) * 40 * tau * dep, y = ((-150 + hash(sd + 3) * 2220 + (t * 26 + tau * 120) * dep + 150) % 2220 + 2220) % 2220 - 150, len = (9 + 16 * hash(sd + 4)) * dep * lerp(2.2, 1, tau), d = Math.hypot(x - cx, y - hy), al = clamp(0.16 + 0.6 * clamp(1 - d / 900)) * (0.5 + 0.5 * hash(sd + 5));
+        ctx.strokeStyle = `rgba(190,228,255,${al * 0.7})`; ctx.lineWidth = 1.4 * dep; ctx.beginPath(); ctx.moveTo(x, y - len); ctx.lineTo(x, y); ctx.stroke(); ctx.fillStyle = `rgba(235,248,255,${al})`; ellipse(ctx, x, y, 1.6 * dep, 2.3 * dep); ctx.fill(); }
+    ctx.restore();
+    // ---- glass: far dust, mid cubes, then the big soft ones near the lens
+    const place = S => { const R = (110 + 760 * S.spd) * tau * S.dep, x = cx + Math.cos(S.ang) * R * 0.8 + S.jx * 160 + Math.sin(slow * 0.7 + S.ph) * 7 * S.dep, y = cy + Math.sin(S.ang) * R * 1.35 + S.jy * 220 + 70 * tau * tau * S.dep + Math.cos(slow * 0.6 + S.ph) * 6 * S.dep, rot = S.r0 + S.w * slow * 0.5; return [x, y, rot, Math.pow(Math.max(0, Math.cos(rot * 1.3 + S.ph)), 8)]; };
+    const appear = clamp(k / 0.06);
+    for (let i = 0; i < 260; i++) { const sd = i * 5.377, a = hash(sd) * TAU, R = (40 + 900 * hash(sd + 1)) * tau, x = cx + Math.cos(a) * R + (hash(sd + 2) - 0.5) * 240, y = cy + Math.sin(a) * R * 1.3 + (hash(sd + 3) - 0.5) * 300 + 50 * tau * tau, tw = Math.pow(Math.max(0, Math.sin(slow * (2 + hash(sd + 4) * 3) + sd)), 6); if (tw > 0.05) { ctx.fillStyle = `rgba(225,246,255,${0.9 * tw * appear})`; ctx.fillRect(x - 1.5, y - 1.5, 3, 3); if (tw > 0.7) glow(ctx, x, y, 14, '#cfeeff', (tw - 0.7) * 2 * appear); } }
+    for (const S of L) { if (S.band === 2) continue; const [x, y, rot, gl] = place(S); if (x < -200 || x > 1280 || y < -200 || y > 2120) continue; const d = Math.hypot(x - cx, y - hy), lit = clamp(1.15 - d / 1100);
+        ptCarFrag(ctx, x, y, S.sz * S.dep, rot, S, gl, appear * (S.band ? 0.95 : 0.6) * (0.35 + 0.65 * lit)); if (gl > 0.6 && S.band === 1) { ctx.globalAlpha = 1; glow(ctx, x, y, S.sz * 3.2, '#dff4ff', (gl - 0.6) * 2 * lit * appear); } }
+    ctx.globalAlpha = 1;
+    ptCarSoft(ctx, 'sh', 5, x => { for (const S of L) { if (S.band !== 2) continue; const [px, py, rot, gl] = place(S); ptCarFrag(x, px, py, S.sz, rot, S, gl * 0.6, 0.5 * appear); } x.globalAlpha = 1; });
+    // foreground drops, large and soft, stretched by the stopped fall
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 16; i++) { const sd = i * 91.7, x = -100 + hash(sd) * 1280 + (hash(sd + 1) - 0.5) * 90 * tau, y = ((hash(sd + 2) * 2220 + (t * 60 + tau * 260)) % 2220) - 150, r = 10 + 22 * hash(sd + 3); ptCarGlowE(ctx, x, y - r * 1.2, r * 0.7, r * 2.6, '#7fc4ee', 0.22); ptCarGlowE(ctx, x, y, r, r * 1.2, '#cfeaff', 0.3); } ctx.restore();
+    // ---- the bloom this all comes out of: a white field that collapses onto the lamps, with streaks flung outward
+    if (k < 0.5) { const w = 1 - smooth(span(k, 0, 0.34)); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        ctx.lineCap = 'round'; for (let i = 0; i < 46; i++) { const a = hash(i * 3.7) * TAU, r0 = (80 + 500 * hash(i * 1.3)) * (0.3 + tau * 1.6), r1 = r0 + (200 + 500 * hash(i * 5.1)) * w; ctx.strokeStyle = `rgba(220,240,255,${0.5 * w * (1 - w * 0.3)})`; ctx.lineWidth = 1.5 + 3 * hash(i * 2.9); ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke(); }
+        ctx.fillStyle = rg(ctx, cx, hy, 0, 300 + 2200 * w, [[0, `rgba(255,255,255,${clamp(w * 1.6)})`], [0.5, `rgba(225,242,255,${clamp(w * 1.25)})`], [1, `rgba(190,225,250,${clamp(w * w * 1.1)})`]]); ctx.fillRect(-150, -150, 1380, 2220); ctx.restore(); }
+    if (dark > 0) { ctx.fillStyle = `rgba(1,3,8,${dark})`; ctx.fillRect(-150, -150, 1380, 2220); }
+    ctx.restore();
+}
+PT_LAB.shatter = (ctx, t, a) => ptCarShatter(ctx, t, Object.assign({ k: clamp(t / 3) }, a));
+
+// lights for bd2Light (screen px at camera rest): the cluster's cyan, the hazard red, the oncoming headlights
+function ptCarLights(o = {}) {
+    const hg = ptCarHeadGeo(o), dg = o.dashGlow ?? 1, L = [{ x: 540, y: 1480, r: 900, c: '#2fc8d8', k: 0.55 * dg }, { x: 540, y: 760, r: 1100, c: '#6f9cc0', k: 0.5 }];
+    if (o.hazard) L.push({ x: 975, y: 1452, r: 800, c: '#ff3020', k: 0.8 * o.hazard, bloom: 160 });
+    if (hg.k > 0) L.push({ x: hg.x, y: hg.y, r: 500 + 1800 * hg.k, c: '#d6ebff', k: clamp(0.4 + hg.k), bloom: 100 + 300 * hg.k });
+    return L;
+}

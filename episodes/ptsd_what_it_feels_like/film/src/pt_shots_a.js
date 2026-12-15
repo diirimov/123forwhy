@@ -76,11 +76,54 @@ shot(PT_T.mem, PT_T.calm, (ctx, lt, t, dur) => {
     ptPov(ctx, cam, t, { head: 0, speedo: 0.42, wheelRot: 0.03 * Math.sin(lt * 2.1), hands: { grip: 0.82, tap: pls(BM.events.ohat.map(e => e.t), t, 0.09) } });
     flash(ctx, Math.exp(-lt / 0.16), '236,246,255');
 }, { post: { grade: PT_GR_NIGHT, vig: 0.9, grain: 0.075, bloom: 0.12 }, name: 'B1 five years earlier: the road in the rain' });
+// B2: the man he was, through the wet glass: no beard, the grey jacket, at ease. Street lamps slide over him.
+const PT_B2_DAD = [[0, { smile: 0.22, cheek: 0.12, lookX: 0.0, lookY: 0.05, yaw: 0.05, browUp: 0.1, squint: 0.08 }],
+    [0.55, { lookX: 0.5, lookY: -0.3, yaw: 0.12 }, { shape: 'snap' }], [0.95, { lookX: 0, lookY: 0.05, yaw: 0.03, smile: 0.3 }, { shape: 'settle' }],
+    [1.74, { smile: 0.16, roll: 0.03, pitch: 0.03 }]];
+// both fists seen from the front, wrapped over the top of the rim
+function ptFistFront(ctx, x, y, s, rot, P, k = 1, tr = 0) {
+    const sk = { base: (P.skin && P.skin.base) || '#d9a07a' }, ink = '#0c0f14';
+    ctx.save(); ctx.translate(x + tr, y); ctx.rotate(rot); ctx.scale(s, s);
+    // sleeve coming up from below
+    ctx.fillStyle = P.sleeve; ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-50, 70); ctx.lineTo(-62, 330); ctx.lineTo(70, 330); ctx.lineTo(52, 70); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(-56, 70, 112, 16);
+    // one mass of four knuckles curled over the rim toward us, the thumb wrapped underneath
+    ctx.fillStyle = sk.base; ctx.beginPath(); ctx.moveTo(-52, 60); ctx.bezierCurveTo(-60, 10, -56, -34, -30, -40); ctx.bezierCurveTo(-8, -50, 22, -50, 40, -38); ctx.bezierCurveTo(58, -28, 56, 12, 50, 60); ctx.quadraticCurveTo(0, 84, -52, 60); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(70,28,14,0.6)'; for (let i = 1; i < 4; i++) { const fx = -52 + i * 26; ctx.beginPath(); ctx.moveTo(fx, -38 - (i === 2 ? 6 : 3)); ctx.quadraticCurveTo(fx + 2, 0, fx - 1, 30); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(255,230,210,0.35)'; ctx.beginPath(); ctx.moveTo(-40, -22); ctx.quadraticCurveTo(-5, -38, 36, -24); ctx.stroke();
+    ctx.strokeStyle = 'rgba(70,28,14,0.35)'; ctx.beginPath(); ctx.moveTo(-44, 22); ctx.quadraticCurveTo(0, 12, 44, 22); ctx.stroke();
+    ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.fillStyle = sk.base; ctx.beginPath(); ctx.roundRect(k > 0 ? -66 : 40, 30, 28, 50, 13); ctx.fill(); ctx.stroke();
+    ctx.restore();
+}
+function ptFrontDriver(ctx, t, ex, o = {}) {
+    return (c, L) => { const hk = L.head || 0, Lt = Object.assign({}, PT_LT.car, { k: PT_LT.car.k * (0.9 + 0.35 * L.lamp + 0.5 * hk) }, hk > 0.05 ? { x: -0.75, key: ttHex(mix(PT_LT.car.key || '#9fc4e8', '#e6f2ff', hk)) } : {});
+        stFig(c, { P: PT_DAD5, ex, Lt, t, x: 540 + (o.dx || 0), y: 800 + (o.dy || 0) + 375, cx: 540, cy: 800, s: 1.25, twist: 0, lean: o.lean || 0, armL: null, armR: null, breathK: o.breathK ?? 1 });
+        // the lamp's sodium band crossing his face and chest
+        if (L.lamp > 0.02) { c.save(); c.globalCompositeOperation = 'soft-light'; glow(c, 540, 860, 520, '#ffb060', 0.22 * L.lamp); c.restore(); } };
+}
+function ptFront(ctx, cam, t, o, ex, d) { let geo; layer(ctx, cam, 1, () => { geo = ptCarFront(ctx, t, Object.assign({}, ptWipe(t), o, { afterWheel: (c, g) => { const w = g.wheel, tr = (o.tremor || 0) * 3 * Math.sin(t * 61);
+        for (const sd of [-1, 1]) { const a = -Math.PI / 2 + sd * 0.5 + (w.rot || 0); ptFistFront(c, w.cx + Math.cos(a) * (w.rx - 20), w.cy + Math.sin(a) * (w.ry - 20) + 8, 1.2, sd * 0.42, PT_DAD5, sd, tr * sd); } } }), ptFrontDriver(ctx, t, ex, d)); }); return geo; }
+shot(PT_T.calm, PT_T.lights, (ctx, lt, t, dur) => {
+    const cam = stCam([[0, { x: 0, y: 30, z: 1.3, r: -0.004 }], [dur, { x: 0, y: 14, z: 1.42, r: 0 }]], lt, t, 0.003);
+    ptFront(ctx, cam, t, { head: 0 }, azEx(PT_B2_DAD, lt, [0.8]), { lean: 0.01 * Math.sin(lt * 3.6) });
+}, { post: { grade: PT_GR_NIGHT, vig: 0.9, grain: 0.075, bloom: 0.12 }, name: 'B2 five years younger, at the wheel' });
 // B3: headlights far ahead
 shot(PT_T.lights, PT_T.fear, (ctx, lt, t, dur) => {
     const u = lt / dur, cam = stCam([[0, { x: 0, y: -10, z: 1.06, r: 0 }], [dur, { x: -14, y: -50, z: 1.22, r: -0.004 }]], lt, t, 0.003);
     ptPov(ctx, cam, t, { head: lerp(0.1, 0.42, u * u), headX: lerp(0, 26, smooth(clamp((u - 0.55) / 0.45))), speedo: 0.42, wheelRot: 0.02 * Math.sin(lt * 2.1), hands: { grip: lerp(0.82, 1, smooth(clamp((u - 0.5) / 0.4))) } });
 }, { post: { grade: PT_GR_NIGHT, vig: 0.9, grain: 0.075, bloom: 0.14 }, name: 'B3 headlights ahead' });
+// B4: his face as he understands. The light crosses it from the side; calm is gone in three beats
+const PT_B4_DAD = [[0, { smile: 0.05, browUp: 0.3, open: 1.1, lookX: 0.1, lookY: 0, squint: 0.2 }],
+    [0.22, { smile: 0, browUp: 0.6, browIn: 0.4, open: 1.25, wide: 0.5, squint: 0, jaw: 0.1, lookX: -0.25 }, { shape: 'snap' }],
+    [0.66, { browUp: 0.85, browIn: 0.8, wide: 0.95, open: 1.34, jaw: 0.24, pallor: 0.4, pitch: -0.05, lookX: -0.35, nostril: 0.6 }, { shape: 'settle' }],
+    [1.3, { jaw: 0.3, wide: 1, browIn: 0.95, pitch: -0.09, squint: 0.15, pallor: 0.6 }]];
+shot(PT_T.fear, PT_T.glare, (ctx, lt, t, dur) => {
+    const u = lt / dur, hk = lerp(0.3, 0.78, u * u), cam = stCam([[0, { x: 0, y: 10, z: 1.5, r: 0 }], [dur, { x: -10, y: -16, z: 1.8, r: 0.008 }]], lt, t, 0.004 + 0.01 * u);
+    if (t < PT_T.brake || typeof ptCarPedal !== 'function') { ptFront(ctx, cam, t, { head: hk, headSide: -0.7, wheelRot: -0.12 * smooth(clamp((u - 0.7) / 0.3)), tremor: u }, azEx(PT_B4_DAD, lt, []), { lean: -0.03 * smooth(clamp((lt - 0.2) / 0.5)), breathK: 0.4 }); return; }
+    // B5: the brake. One beat: the shoe comes down on the kick
+    const bl = t - PT_T.brake, sh = shake(t, 8 * Math.exp(-bl / 0.12), 3, 34);
+    layer(ctx, { x: sh.x, y: sh.y, z: 1.04 + 0.05 * Math.exp(-bl / 0.1), r: 0 }, 1, () => ptCarPedal(ctx, t, { press: backOut(clamp(bl / 0.11)), head: hk, lt: bl }));
+}, { post: { grade: PT_GR_NIGHT, vig: 0.9, grain: 0.075, bloom: 0.2 }, name: 'B4 he sees it / B5 the brake' });
 // B6: they are in his lane
 shot(PT_T.glare, PT_T.impact, (ctx, lt, t, dur) => {
     const u = lt / dur, e = easeIn(u, 2), sh = shake(t, 10 * u, 5, 30), cam = { x: sh.x, y: -40 + sh.y, z: 1.16 + 0.2 * e, r: 0.02 * e };
