@@ -39,8 +39,10 @@ function azGripSeg(c, W, a, b, r0, r1, o = {}) {
 }
 // a soft shadow along a path: stacked strokes, wide and faint to narrow and darker (no blur filter needed)
 function azGripAO(c, pts, w, a = 0.2, tint = '60,24,16') {
-    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
-    for (const [k, al] of [[2.4, 0.25], [1.7, 0.45], [1.1, 0.8]]) { c.strokeStyle = `rgba(${tint},${a * al * 0.55})`; c.lineWidth = w * k; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); }
+    // one soft stroke, blurred in proportion to its width (concentric hard rings read as ghost outlines)
+    const m = c.getTransform(), sc = Math.hypot(m.a, m.b);
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.filter = `blur(${Math.max(0.5, w * 0.42 * sc).toFixed(1)}px)`;
+    c.strokeStyle = `rgba(${tint},${a * 0.62})`; c.lineWidth = w * 1.2; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke();
     c.restore();
 }
 function azWrapGeom(W) {
