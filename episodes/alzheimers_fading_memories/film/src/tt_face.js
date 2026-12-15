@@ -379,7 +379,8 @@ function ttHair(ctx, P, e, Lt, t, fx) {
     }
 }
 function ttBrow(ctx, P, e, sd, fx, w) {
-    const up = e.browUp * 10 + e.browIn * 4 + e.browKick * 9 + (e.browAsym || 0) * sd * 9, inn = e.browIn * 18 - e.browDown * 10, out = e.browDown * 4 - e.browUp * 2;
+    const bk = P.browK ?? 1;   // ALZHEIMER'S V2: per-cast expressivity gain (the brows carry the acting in close-ups)
+    const up = (e.browUp * 10 + e.browIn * 4 + e.browKick * 9 + (e.browAsym || 0) * sd * 9) * bk, inn = (e.browIn * 18 - e.browDown * 10) * bk, out = (e.browDown * 4 - e.browUp * 2) * bk;
     const xi = sd * (26 - e.browIn * 4) + fx(40), xo = sd * 108 * w + fx(34), xm = sd * 70 * w + fx(38);
     const yi = -38 - inn - up + e.squint * 4, ym = -52 - up + e.browIn * 2 + e.squint * 5, yo = -36 - up + out + e.squint * 4;
     const bw = P.browW || 1, bc = P.hairCol ? ttHex(mix(P.hairCol, '#0c0806', P.female ? 0.25 : 0.4)) : '#140c0a';
@@ -426,7 +427,7 @@ function ttEye(ctx, P, e, sd, fx, Lt, t, w) {
     ctx.beginPath(); upper(); ctx.bezierCurveTo(cx + sd * ew * 0.5, cy + ih * 1.25 - 13 - op * 4, cx - sd * ew * 0.45, cy + ih * 1.3 - 14 - op * 4, xi, cy + 2); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = col(S.dark, 0.6); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(xi + sd * 4, cy - 2); ctx.bezierCurveTo(cx - sd * ew * 0.4, cy + ih * 1.25 - 13 - op * 4, cx + sd * ew * 0.5, cy + ih * 1.2 - 12 - op * 4, xo + sd * 3, cy - 6); ctx.stroke();
     // lash line
-    ctx.strokeStyle = '#0c0606'; ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.beginPath(); upper(); ctx.stroke();
+    ctx.strokeStyle = P.lashC || '#0c0606'; ctx.lineWidth = P.lashW ?? 4.2; ctx.lineCap = 'round'; ctx.beginPath(); upper(); ctx.stroke();
     ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xo, oc); ctx.lineTo(xo + sd * 6, cy - 7 + sq * 3); ctx.stroke();
     // lower lid: pushed up by the cheek; a soft bag below
     ctx.strokeStyle = col(S.dark, 0.45); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xo, oc); lower(); ctx.stroke();
@@ -475,15 +476,16 @@ function ttMouth(ctx, P, e, fx, Lt, t, j, sm) {
     const trem = (e.strain * 0.9 + e.spasm * 1.2) * 1.6;                        // lip tremble (px)
     const tw = k => trem ? Math.sin(t * 37 + k * 1.9) * trem + Math.sin(t * 59 + k) * trem * 0.5 : 0;
     const cw = (46 + 22 * sm + 6 * j - 6 * e.press + 40 * rs + 6 * cl) * (P.child ? 0.92 : 1);
-    const cy = 124 - 14 * sm - 24 * rs + 6 * j * (1 - sm) + 6 * e.frown;
+    const mk = P.mouthK ?? 1, cy = 124 - 14 * sm * mk - 24 * rs + 6 * j * (1 - sm) + 6 * e.frown * mk;
     const yb = 122 - 4 * sm - 5 * rs;                                           // bite line (teeth meet)
-    const upI = 119 - 7 * sm - 6 * j - 4 * e.teethOnly - 14 * ret + tw(1), loI = 125 + 62 * j + 3 * sm + 3 * e.teethOnly + 13 * ret + tw(2);
+    const shut = clamp(e.shut || 0), smO = sm * (1 - shut);                    // ALZHEIMER'S V2: shut = a closed-lip smile (no teeth)
+    const upI = 119 - 7 * smO - 3 * sm * shut - 6 * j - 4 * e.teethOnly - 14 * ret + tw(1), loI = 125 + 62 * j + 3 * smO - 3 * sm * shut + 3 * e.teethOnly + 13 * ret + tw(2);
     const upO = Math.min(104 - 3 * sm - 4 * rs, upI - 15 * lt * (1 - 0.45 * ret)) + tw(3) * 0.5, loO = loI + (19 - 7 * j) * lt * (1 - 0.45 * ret);
     const dr_ = clamp(((P.age || 0) - 0.4) / 0.6) * 9 * (1 - sm) * (1 - rs);
     // involuntary grin: asymmetric. One corner is dragged wider and higher than the other (the cramp is never even),
     // the upper lip is lifted on that side, and the asymmetry flickers with the spasm.
     const aS = (P.asymSide ?? 1), rA = (rs * 0.9 + cl * 0.3) * (1 + 0.25 * Math.sin(t * 3.1 + 1)) + (e.lift || 0);
-    const L_ = [mx - cw * (1 - 0.07 * rA * aS), cy + e.asym * 14 + dr_ + tw(4) + 6 * rA * aS], R_ = [mx + cw * (1 + 0.09 * rA * aS), cy - e.asym * 14 + dr_ + tw(5) - 7 * rA * aS];
+    const L_ = [mx - cw * (1 - 0.07 * rA * aS), cy + e.asym * 14 * mk + dr_ + tw(4) + 6 * rA * aS], R_ = [mx + cw * (1 + 0.09 * rA * aS), cy - e.asym * 14 * mk + dr_ + tw(5) - 7 * rA * aS];
     if (e.droop > 0.01) { const dr = clamp(e.droop), C = (e.dSide || 1) < 0 ? L_ : R_;   // THE STROKE: the weak corner sags and does not follow a smile
         C[1] += (20 + 14 * sm + 22 * rs) * dr; C[0] -= (e.dSide || 1) * (5 + 10 * sm) * dr; }
     const open = Math.max(clamp((loI - upI - 9) / 20), ret > 0.05 ? 1 : 0);
@@ -547,7 +549,7 @@ function ttMouth(ctx, P, e, fx, Lt, t, j, sm) {
     // corner creases; in the cramped grin the corners are hard, deep and drawn back
     ctx.strokeStyle = col(S.dark, 0.55 + 0.25 * rs); ctx.lineWidth = 3 + 1.5 * rs; ctx.lineCap = 'round';
     for (const [sd, p] of [[-1, L_], [1, R_]]) { ctx.beginPath(); ctx.moveTo(p[0] - sd * 2, p[1]); ctx.quadraticCurveTo(p[0] + sd * (8 + 6 * rs), p[1] - 4 * sm - 6 * rs, p[0] + sd * (10 + 8 * rs), p[1] - 12 * Math.max(sm, rs) + 2); ctx.stroke(); }
-    if (!(open > 0.01)) { ctx.strokeStyle = col(shade(S.lip, 0.72)); ctx.lineWidth = 2.2 + 1.5 * e.press; ctx.beginPath(); ctx.moveTo(L_[0], L_[1]); ctx.bezierCurveTo(mx - cw * 0.5, upI + 2 + 4 * sm, mx + cw * 0.5, upI + 2 + 4 * sm, R_[0], R_[1]); ctx.stroke(); }
+    if (!(open > 0.01)) { ctx.strokeStyle = col(shade(S.lip, P.lipLine ?? 0.72), P.lipLine ? 0.85 : 1); ctx.lineWidth = (P.lipLine ? 1.7 : 2.2) + 1.5 * e.press; ctx.beginPath(); ctx.moveTo(L_[0], L_[1]); ctx.bezierCurveTo(mx - cw * 0.5, upI + 2 + 4 * sm, mx + cw * 0.5, upI + 2 + 4 * sm, R_[0], R_[1]); ctx.stroke(); }
     // shadow under the lower lip (chin crease)
     ctx.fillStyle = rg(ctx, mx, loO + 14 + 8 * j, 2, 30, [[0, col(S.dark, 0.4)], [1, col(S.dark, 0)]]); ellipse(ctx, mx, loO + 14 + 8 * j, 34 + 20 * rs, 12); ctx.fill();
     if (P.dryLips) { const r = rngFrom(71); ctx.lineCap = 'round';   // chapped, fever-dry lips: fine vertical cracks, pale flakes, one split

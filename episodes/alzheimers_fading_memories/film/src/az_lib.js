@@ -19,9 +19,9 @@ function azNote(t, tau = 0.14) { return pls(LEADS, t, tau); }
 
 // ---------------------------------------------------------------- the present: room, light, the two at the table
 function azRoomSoft(ctx, cam, t, key, d, depth = 0.6, o = {}) { soft(ctx, key, d, x => layer(x, cam, depth, () => azRoom(x, t, o))); }
-function azRoomLight(ctx, cam, k = 1, extra = []) {
+function azRoomLight(ctx, cam, k = 1, extra = [], ambU = 1) {   // ambU < 1 fades the whole light map in from neutral
     const [wx, wy] = bd2Scr(cam, 0.6, AZ_R.winX, AZ_R.winY), z = bd2Zoom(cam, 0.6);
-    bd2Light(ctx, '#5c6674', [{ x: wx, y: wy, r: 1500 * z, c: '#e8f0fa', k: 0.9 * k, bloom: 0 }, { x: wx, y: wy + 760 * z, r: 1000 * z, c: '#dfe8f4', k: 0.45 * k }].concat(extra));
+    bd2Light(ctx, ambU >= 1 ? '#5c6674' : ttHex(mix('#ffffff', '#5c6674', ambU)), [{ x: wx, y: wy, r: 1500 * z, c: '#e8f0fa', k: 0.9 * k, bloom: 0 }, { x: wx, y: wy + 760 * z, r: 1000 * z, c: '#dfe8f4', k: 0.45 * k }].concat(extra));
 }
 // world placement of the two at the table: Mom left (turned right, to her daughter), the daughter right
 const AZ_SEAT = { mom: { x: 292, y: 925, s: 0.78, lean: 0.03 }, dtr: { x: 795, y: 940, s: 0.74, lean: -0.04 } };
@@ -42,7 +42,7 @@ function azPair(ctx, cam, t, o = {}) {
         stFig(ctx, Object.assign({}, D, { pass: 'body' })); stFig(ctx, Object.assign({}, M, { pass: 'body' }));
         azTable(ctx, t, {});
         azTeapot(ctx, 1010, 1250, 0.62, t);
-        azMusicBox(ctx, AZ_BOX.x, AZ_BOX.y, AZ_BOX.s, t, o.box || { lid: 1, spin: azSpin(t) });
+        if (!o.noBox) azMusicBox(ctx, AZ_BOX.x, AZ_BOX.y, AZ_BOX.s, t, o.box || { lid: 1, spin: azSpin(t) });
         stFig(ctx, Object.assign({}, D, { pass: 'arms' })); stFig(ctx, Object.assign({}, M, { pass: 'arms' }));
     });
 }

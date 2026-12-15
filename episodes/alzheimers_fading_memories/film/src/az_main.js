@@ -27,6 +27,7 @@ window.renderFrame = function (t) {
     const sh = findShot(t); drawShot(sctx, sh, t);
     octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalAlpha = 1; octx.globalCompositeOperation = 'source-over'; octx.filter = 'none'; octx.drawImage(SCENE, 0, 0);
     const P = Object.assign({ grade: AZ_GR.cool, grain: 0.07, vig: 0.85, bloom: 0 }, sh.post || {});
+    for (const k of ['grade', 'vig', 'grain']) if (typeof P[k] === 'function') P[k] = P[k](t);
     azBloom(octx, typeof P.bloom === 'function' ? P.bloom(t) : P.bloom);
     post(octx, t, P);
     if (sh.over) sh.over(octx, t - sh.a, t, sh.b - sh.a);

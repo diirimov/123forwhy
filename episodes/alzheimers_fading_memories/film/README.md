@@ -1,7 +1,7 @@
 # ALZHEIMER'S — THE MEMORY THAT FADED · film (1080×1920, 60 fps)
 
-Status: **opening preview delivered** (`../ALZHEIMERS_OPENING_PREVIEW.mp4`, 0–7.85 s), waiting for approval before
-the full 60 s film (`../ALZHEIMERS_FINAL_1080P60.mp4`).
+Status: **V2 opening preview delivered** (`../ALZHEIMERS_V2_OPENING_PREVIEW_1080P60.mp4`, 0–9.6 s), waiting for
+approval before the full 60 s film. V1 (`../ALZHEIMERS_OPENING_PREVIEW.mp4`, `preview.html`, `az_shots_open.js`) is kept.
 
 Engine: the house HTML5-canvas stack (forked from THE STROKE V4: the `tt_face` face rig, `st2_body` bodies,
 `st3_hands` hands), rendered deterministically in headless Chromium (`window.renderFrame(t)` is a pure function of t).
@@ -47,4 +47,37 @@ node tools/labnamed.js OUT preview.html s05=x@2.3 # stills for checking
 bash tools/render_segments.sh preview.html 471 OUT 8    # frames -> OUT/seg_*.mp4 (not committed)
 ffmpeg -f concat -safe 0 -i OUT/list.txt -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset slower -crf 19 ... (see render_segments.sh)
 bash tools/qc.sh ../ALZHEIMERS_OPENING_PREVIEW.mp4
+```
+
+## V2 opening (premium polish) · `preview_v2.html`, `src/az_shots_v2.js`
+
+Same look as V1 (warm memories, cold present), rebuilt shot by shot. Narration is the hook line only:
+"She remembered her first love… but forgot her own daughter." (0.05–1.86, 2.06–3.62), louder and clearer; after it there
+is no voice at all for the whole film (captions stay silent). `tools/az_voice_v2.py` writes `FILM_MIX_V2.flac`: identical
+to the locked score except 0–3.68 s, where the score ducks under the voice; full music from the drop (3.69).
+
+| Time | Shot | Transition / caption |
+|---|---|---|
+| 0.00 | **S1** her aged hand lifts the lid of a 3D music box (hinged lid with a mirror, a pinned drum and steel comb under glass, a butterfly key that unwinds as it plays); the porcelain couple rises on its platform and turns; push in | "SHE REMEMBERED / HER FIRST LOVE…" |
+| 1.385 | **S2** on the lead's high note the porcelain couple *becomes* the real couple: over his shoulder, her young face, eyes closed, dancing in a gold ballroom | music-box couple → real couple |
+| 1.846 | **S3** her young face ages into Mom's (face, hair and clothes morph; the gold goes cold); her eyes move to someone off screen: unfamiliar | young face → old face · "BUT FORGOT / HER OWN DAUGHTER." |
+| 2.769 | **S4** over Mom's shoulder: the daughter's affection, hope, the smile falters, restrained sadness, a tear held back | |
+| 3.692 | **S5** the drop: the title ALZHEIMER'S rises letter by letter over the room, the music box playing in the foreground; "THE MEMORY THAT FADED", the last word fading | title |
+| 5.538 | **S6** push in on the sepia wedding photograph on the sideboard; on the beat it comes alive in colour: she laughs, he turns to her | wedding photo → living memory · "A LIFETIME ONCE / FILLED WITH MEMORIES." (silent) |
+| 7.385 | **S7a** the nursery: young Mom cradles her baby and looks down at it | |
+| 7.962 | **S7b** her hand comes to the baby; on the long string note (8.308) the little hand closes round her finger; the baby wakes and smiles; fade out | young hand ↔ tiny hand |
+
+New modules: `az_box.js` (the 3D music box: a small perspective renderer, figurines on a turning platform),
+`az_hand.js` (the aged and young hands: per-finger grip, veins, spots, nails, sleeve cuff), `az_act.js` (timed acting
+keys with inheritance and blink layering; the face/light lerps and premultiplied crossfades used by the morphs),
+`az_dance.js` (his back for the over-the-shoulder dance, Mom's back, the wedding scene, the gilt frame, the baby's hand),
+`az_expr_tests.js` + `lab/az_expr.html` (the expression tests: `../ALZHEIMERS_V2_EXPRESSION_TESTS.jpg`).
+
+```
+python3 tools/az_voice_v2.py                                  # narration V2 + FILM_MIX_V2.flac
+node tools/labnamed.js OUT lab/az_expr.html mom=mom@1.234 dtr=dtr@1.234   # expression tests
+bash tools/render_segments.sh preview_v2.html 576 OUT 8        # 9.6 s x 60 fps (segments not committed)
+ffmpeg -i FILM_MIX_V2.flac -af "atrim=0:9.6,afade=t=out:st=8.95:d=0.65" -ar 48000 -c:a pcm_s24le mix.wav
+ffmpeg -f concat -safe 0 -i OUT/list.txt -i mix.wav ... ../ALZHEIMERS_V2_OPENING_PREVIEW_1080P60.mp4   (flags: render_segments.sh)
+bash tools/qc.sh ../ALZHEIMERS_V2_OPENING_PREVIEW_1080P60.mp4
 ```

@@ -282,7 +282,7 @@ function azBaby(ctx, x, y, s, a, t, o = {}) {
     ctx.fillStyle = rg(ctx, fx - 10, fy - 14, 6, 70, [[0, S.light], [0.6, S.base], [1, ttHex(mix(S.base, S.dark, 0.3))]]); ellipse(ctx, fx, fy, 58, 56); ctx.fill(); ctx.strokeStyle = col(S.dark, 0.5); ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = 'rgba(230,120,120,0.25)'; ellipse(ctx, fx - 26, fy + 16, 14, 10); ctx.fill(); ellipse(ctx, fx + 26, fy + 16, 14, 10); ctx.fill();
     const bl = o.wake ?? 0; ctx.strokeStyle = col(S.dark, 0.8); ctx.lineWidth = 3; ctx.lineCap = 'round';
-    for (const sd of [-1, 1]) { ctx.beginPath(); if (bl > 0.5) { ctx.fillStyle = '#3a2a22'; ellipse(ctx, fx + sd * 20, fy - 4, 6, 7); ctx.fill(); } else ctx.arc(fx + sd * 20, fy - 6, 9, 0.3, Math.PI - 0.3); ctx.stroke(); }
+    for (const sd of [-1, 1]) { ctx.beginPath(); if (bl > 0.5) { ctx.fillStyle = '#4a3428'; ellipse(ctx, fx + sd * 20, fy - 4, 8, 7 * bl); ctx.fill(); ctx.fillStyle = 'rgba(255,250,244,0.9)'; ctx.beginPath(); ctx.arc(fx + sd * 20 + 2.5, fy - 6, 2.4, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(fx + sd * 20, fy - 9, 11, Math.PI + 0.5, TAU - 0.5); ctx.stroke(); } else { ctx.arc(fx + sd * 20, fy - 6, 9, 0.3, Math.PI - 0.3); ctx.stroke(); } }
     ctx.fillStyle = col(S.dark, 0.4); ellipse(ctx, fx, fy + 10, 5, 4); ctx.fill(); ctx.strokeStyle = col(S.lip, 0.9); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(fx, fy + 22, 8, 0.4 + (o.smile || 0) * 0.2, Math.PI - 0.4); ctx.stroke();
     ctx.restore();
 }
