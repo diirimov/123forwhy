@@ -133,7 +133,7 @@ shot(bt(15), bt(16), (ctx, u, t) => {
         csHandBack(ctx, { x: 640, y: hy, s: 1.5, rot: 0.1, skin: ELISE.skin, cuff: '#6c869c', ghost: 0.7, armLen: 430, spread: 0.2 });
     });
     // Elise herself, foreground left, turned to the glass (3/4)
-    layer(ctx, cam, 1.2, () => { csFig(ctx, 200, 1200, 1.45, ELISE, { yaw: 0.45, pitch: 0.02, lookX: 0.4, ghost: 0.7, pallor: 0.8, browIn: 0.3 * raise, sad: 0.2 }, CS_LT.sun, t, { outfit: 'coat', twist: 0.4 }); });
+    layer(ctx, cam, 1.2, () => { csFig(ctx, 200, 1040, 1.45, ELISE, { yaw: 0.45, pitch: 0.02, lookX: 0.4, ghost: 0.7, pallor: 0.8, browIn: 0.3 * raise, sad: 0.2 }, CS_LT.sun, t, { outfit: 'coat', twist: 0.4 }); });
     csDrain(ctx, 0.3);
 }, { post: { bloom: 0.45, grade: 'rgba(50,40,60,0.1)', vig: 0.75 } });
 // ---------------------------------------------------------------- S17: she stands still; the crowd rushes past and through her

@@ -92,6 +92,22 @@ ffmpeg -f concat -safe 0 -i /tmp/render/list.txt -i assets/audio/FILM_MIX.wav -m
 bash tools/qc.sh COTARD_SYNDROME_FINAL_1080P60.mp4
 ```
 
-## QC of the delivered file
+## QC of the delivered file (`tools/qc.sh`)
 
-(filled in after the final encode)
+- 1080×1920, `r_frame_rate=60/1`, **3750 frames**, 62.500 s (video and audio). Muxed without `-shortest`.
+- **−13.7 LUFS integrated, peak −1.1 dBFS** after AAC. No black frames (blackdetect d ≥ 0.1 s).
+- 56.9 MB (7.3 Mb/s).
+- The contact sheet of the encoded file (`COTARD_SYNDROME_FINAL_qc_sheet.png`) matches the review stills. After
+  the S16 fix, segment 3 was re-rendered and the sheet shows the new frame.
+- Loop: the last 1.6 s draws S01 at t − 62.5, so the last frame (62.483 s) has the same composition, camera and
+  light as frame 0 (mean absolute difference 3.3/255). What changes across the seam is her small nod on the first knock
+  note, which restarts with the music.
+
+## Known weak spots (honest notes)
+
+- The faces are a 2D vector rig. Close-ups hold up, but the doctor's hair still reads a little like a cap, and
+  hands are drawn from the back only, so palms are never shown. The mirror touch (S33) hides the reflected palm
+  behind her real hand.
+- The golden engraving in S32 is subtle on the cream sweater.
+- The full soundtrack itself was not separately approved (see `../music/full/README.md`), and its limiter reaches
+  3.7 dB of gain reduction (house target ≤ 3 dB).
