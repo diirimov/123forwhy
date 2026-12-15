@@ -143,6 +143,17 @@ function csCollar(ctx, x, y, s, P, o = {}) {
         blob(() => { ctx.moveTo(cx - 104, 250); ctx.bezierCurveTo(cx - 110, 320, cx - 30, 350, cx + 30, 344); ctx.bezierCurveTo(cx + 96, 336, cx + 130, 300, cx + 116, 250); ctx.bezierCurveTo(cx + 50, 300, cx - 40, 300, cx - 104, 250); });
         ctx.strokeStyle = csA(csMix(c, '#000000', 0.45), 0.3); ctx.lineWidth = 3; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(cx - 96 + k * 30, 236 + k * 8); ctx.quadraticCurveTo(cx - 40 + k * 30, 290, cx + 10 + k * 26, 300 - k * 4); ctx.stroke(); }
     } else if (O.neck === 'tie') {
+        // V2: the coat's upper front over the base of the neck (the neck flares out wider than the shirt: without
+        // this, skin showed between the collar points and the lapels), with the jaw's soft shadow
+        ctx.save(); ctx.translate(0, 38); csBustPath(ctx, G); ctx.translate(0, -38); ctx.clip();   // stay inside the body outline
+        for (const sd of [-1, 1]) {
+            ctx.beginPath(); ctx.moveTo(cx + sd * 60, 196); ctx.lineTo(cx + sd * 150, 196); ctx.lineTo(cx + sd * 150, 274); ctx.lineTo(cx + sd * 84, 274);
+            ctx.lineTo(cx + sd * 164, 368); ctx.lineTo(cx + sd * 40, 368); ctx.closePath();
+            ctx.fillStyle = lgr(ctx, cx, 0, cx + sd * 300, 0, [[0, C.c], [1, csMix(C.c, C.d, Lt.x * sd > 0 ? 0.1 : 0.45)]]); ctx.fill();
+            ctx.save(); ctx.clip(); ctx.fillStyle = rgr(ctx, cx, 230, 10, 170, [[0, csA(C.d, 0.5)], [1, csA(C.d, 0)]]); ctx.fillRect(cx - 200, 180, 400, 220); ctx.restore();
+            ctx.strokeStyle = csA(CS_INK, 0.55); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx + sd * 84, 274); ctx.lineTo(cx + sd * 164, 368); ctx.stroke();
+        }
+        ctx.restore();
         // the shirt collar band round the neck, its two points and the knot (over the neck)
         const u = C.under;
         ctx.beginPath(); ctx.moveTo(cx - 92, 226); ctx.lineTo(cx + 92, 226); ctx.lineTo(cx + 46, 330); ctx.lineTo(cx - 46, 330); ctx.closePath(); ctx.fillStyle = u; ctx.fill();

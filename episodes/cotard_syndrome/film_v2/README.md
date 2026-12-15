@@ -7,7 +7,7 @@ design, music, story, colour symbolism and mirror concept. V1 is untouched in `.
 |---|---|
 | `COTARD_SYNDROME_V2_1080P60.mp4` | 1080×1920, 60 fps, 3750 frames, 62.500 s, H.264 High 4.2 (CRF 19, max 10 Mb/s), AAC 320 kb/s 48 kHz |
 | `COTARD_SYNDROME_V2_qc_sheet.png` | contact sheet of the **encoded** file (12 frames) |
-| `COTARD_SYNDROME_V2_hands_qc.png` | frame strips of every hand interaction, taken from the encoded file |
+| `COTARD_SYNDROME_V2_hands_qc.jpg` | frame strips of every hand interaction, taken from the encoded file |
 | `assets/audio/FILM_MIX.wav` | the same mix as V1 (approved soundtrack + the narrated hook), unchanged |
 | `STORYBOARD.md`, `SHOT_TIMELINE.json` | 36 shots: time, frames, bar, section, music cue, picture (V2), caption |
 
