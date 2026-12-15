@@ -270,6 +270,18 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     ctx.translate(0, -pf * 0.25);
     if (e.tear > 0.02 || e.stream > 0.02) ttTears(ctx, PP, e, fx, t);
     ctx.restore();
+    if (P.glasses === 'readers') {   // ALZ: reading glasses pushed up onto the hair and forgotten there (seen from below: flattened)
+        ctx.save(); ctx.translate(0, -pf * 0.6); const gy = -214 + (P.readersY || 0), gx = fx(22), FR = '#3a2214';
+        ctx.save(); ctx.fillStyle = 'rgba(40,30,34,0.28)'; ctx.filter = 'blur(5px)'; ellipse(ctx, gx, gy + 18, 140, 18); ctx.fill(); ctx.restore();
+        ctx.lineCap = 'round'; ctx.strokeStyle = FR; ctx.lineWidth = 6.5;
+        for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(gx + sd * 114, gy - 4); ctx.quadraticCurveTo(gx + sd * 140, gy - 8, sd * 148 * P.w + fx(6), gy + 26); ctx.stroke(); }
+        for (const sd of [-1, 1]) { const lx = gx + sd * 60;
+            ctx.beginPath(); ctx.ellipse(lx, gy, 54, 21, sd * 0.05, 0, TAU); ctx.fillStyle = 'rgba(205,222,245,0.3)'; ctx.fill();
+            ctx.lineWidth = 8; ctx.strokeStyle = FR; ctx.stroke(); ctx.lineWidth = 4; ctx.strokeStyle = lg(ctx, lx - 54, gy - 20, lx + 54, gy + 20, [[0, '#8a5a2a'], [0.3, '#5a3418'], [0.55, '#a87038'], [0.8, '#4a2a14'], [1, '#7a4c22']]); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,252,240,0.8)'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.ellipse(lx - 6, gy - 3, 38, 12, sd * 0.05, 3.5, 4.6); ctx.stroke(); }
+        ctx.strokeStyle = FR; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(gx - 8, gy - 8); ctx.quadraticCurveTo(gx, gy - 16, gx + 8, gy - 8); ctx.stroke();
+        ctx.restore();
+    }
     if (P.glasses === 'pince') {   // the doctor's pince-nez: two small ovals on the nose, a fine chain to the ear
         ctx.save(); ctx.translate(0, pf * 0.8); ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 3.4;
         for (const sd of [-1, 1]) { ellipse(ctx, sd * 58 + fx(38), 2, 34, 27); ctx.stroke(); ctx.fillStyle = 'rgba(220,235,255,0.10)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,250,240,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sd * 58 + fx(38) - 8, -6, 18, 3.6, 4.6); ctx.stroke(); ctx.strokeStyle = '#2a2420'; ctx.lineWidth = 3.4; }

@@ -6,4 +6,9 @@
 window.AZ_CAPS_EXTRA = function () {
     cap(11.3, 13.75, ['IT OFTEN BEGINS WHERE', 'NEW MEMORIES ARE MADE.'], ['NEW', 'MEMORIES']);
     cap(13.95, 16.5, ['PLAQUES AND TANGLES', 'BREAK THE CONNECTIONS.'], ['PLAQUES', 'TANGLES']);
+    // the kitchen today: the same question, twice (silent subtitles: dialogue in quotes, never voiced)
+    cap(16.66, 17.5, ['“WHAT DAY', 'IS IT TODAY?”'], []);
+    cap(18.04, 19.5, ['“WHAT DAY', 'IS IT TODAY?”'], []);
+    cap(20.36, 22.08, ['SMALL THINGS', 'STARTED TO SLIP AWAY.'], ['SLIP', 'AWAY']);
+    cap(22.35, 25.6, ['HER OWN HOME', 'BEGAN TO FEEL STRANGE.'], ['STRANGE']);
 };
