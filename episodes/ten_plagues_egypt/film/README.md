@@ -18,7 +18,7 @@ The story is told as the **biblical account (Exodus 7:14–24)**, not as verifie
 | Duck | 6 dB, only under the line: 0.12 s raised-cosine attack, 0.40 s release |
 | Identity | The mix is bit-identical to the approved WAV from 3.63 s onward (asserted by `tools/mix_film.py`) |
 | Preview end | The last 0.30 s of the preview fade to silence exactly at the bar-7 downbeat (10.746 s), so the next impact never leaks in. `tools/trim_preview.py` asserts identity up to 10.45 s. |
-| Loudness | See `qc/` (measured after AAC) |
+| Verified (ffprobe / ebur128 on the delivered MP4) | 1080×1920, 60/1, **645 frames**, 10.750 s, H.264 High 4.2 yuv420p; **−14.3 LUFS integrated, peak −1.7 dBFS, LRA 2.7 LU** after AAC; no black frames; 11.9 MB (`qc/QC_OPENING_PREVIEW.txt`, encoded contact sheet `qc/OPENING_PREVIEW_ENCODED_SHEET.jpg`) |
 
 ## What the preview shows
 
