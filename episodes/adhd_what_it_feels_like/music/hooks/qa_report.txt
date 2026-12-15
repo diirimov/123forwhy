@@ -1,0 +1,65 @@
+
+=== ADHD_HOOK_A_BEAUTIFUL_CHAOS  136 BPM  F# minor; roots fall by major thirds F#m - D - Bb, then C#7 (bar 7: Bb -> G Neapolitan)
+duration 15.000 s | -12.0 LUFS | TP -1.2 dBTP | limiter GR 3.03 dB
+first sound at 0.1 ms | RMS first 0.5 s -13.3 dBFS, whole -13.9 dBFS
+librosa tempo 184.6 BPM
+side/mid 0.19  L/R corr 0.93  mono fold-down -0.27 LU
+bands              -18.5   -4.1   -6.2  -12.0  -12.4   -8.5  -12.1  -16.4  -20.6  -33.6
+crest factor 12.6 dB
+per-bar LUFS [np.float64(-12.5), np.float64(-12.1), np.float64(-12.2), np.float64(-13.6), np.float64(-12.3), np.float64(-11.5), np.float64(-11.1), np.float64(-11.7)]
+grit median -19.2 dB  worst -16.8 dB @ 6 s  (clean <= -22 / -14)
+stems:
+  BASS      -19.3 LUFS  peak   -9.3 dBFS  grit  -29.3
+  BELL      -21.8 LUFS  peak  -10.5 dBFS  grit  -15.2
+  CHIP      -19.3 LUFS  peak   -8.4 dBFS  grit  -14.2
+  CLAP      -22.3 LUFS  peak   -4.5 dBFS  grit  -11.5
+  FX        -30.2 LUFS  peak  -17.0 dBFS  grit  -17.2
+  HATS      -29.3 LUFS  peak  -16.6 dBFS  grit  -10.2
+  KICK      -17.3 LUFS  peak   -7.3 dBFS  grit  -51.6
+  PERC      -27.3 LUFS  peak  -10.4 dBFS  grit  -17.8
+  PLUCK     -17.8 LUFS  peak   -6.6 dBFS  grit  -14.0
+  STAB      -24.3 LUFS  peak   -7.7 dBFS  grit  -16.5
+
+=== ADHD_HOOK_B_OVERACTIVE_MIND  140 BPM  F minor with #4 (B natural), Neapolitan Gb, C7b9
+duration 15.000 s | -12.0 LUFS | TP -1.2 dBTP | limiter GR 0.8 dB
+first sound at 0.0 ms | RMS first 0.5 s -13.6 dBFS, whole -14.1 dBFS
+librosa tempo 184.6 BPM
+side/mid 0.22  L/R corr 0.91  mono fold-down -0.33 LU
+bands              -30.4   -4.2   -7.0   -8.7   -8.4  -11.7  -13.2  -16.8  -21.5  -33.6
+crest factor 12.4 dB
+per-bar LUFS [np.float64(-12.1), np.float64(-12.0), np.float64(-12.3), np.float64(-12.1), np.float64(-11.6), np.float64(-11.9), np.float64(-11.5), np.float64(-11.8)]
+grit median -20.0 dB  worst -15.3 dB @ 13 s  (clean <= -22 / -14)
+stems:
+  ARP       -21.9 LUFS  peak   -8.6 dBFS  grit  -12.2
+  BASS      -19.4 LUFS  peak   -9.6 dBFS  grit  -29.7
+  BELL      -23.9 LUFS  peak  -14.1 dBFS  grit  -15.7
+  CLAP      -22.4 LUFS  peak   -4.6 dBFS  grit  -11.7
+  FOLEY     -25.9 LUFS  peak   -9.4 dBFS  grit  -10.6
+  FX        -30.9 LUFS  peak  -17.8 dBFS  grit  -11.0
+  HATS      -28.9 LUFS  peak  -16.0 dBFS  grit  -10.2
+  KICK      -17.4 LUFS  peak   -6.8 dBFS  grit  -50.6
+  LEAD      -17.9 LUFS  peak   -8.8 dBFS  grit  -18.4
+  PAD       -28.5 LUFS  peak  -14.0 dBFS  grit  -21.8
+  PERC      -27.4 LUFS  peak  -15.8 dBFS  grit  -11.0
+
+=== ADHD_HOOK_C_DOPAMINE_RUSH  132 BPM  Bb major: Ebmaj9 - F - Dm7 - Gm7 | Ebmaj9 - F - Gbmaj7 - Ab -> Bb
+duration 15.000 s | -12.0 LUFS | TP -1.2 dBTP | limiter GR 1.13 dB
+first sound at 0.0 ms | RMS first 0.5 s -13.5 dBFS, whole -14.1 dBFS
+librosa tempo 129.2 BPM
+side/mid 0.21  L/R corr 0.91  mono fold-down -0.32 LU
+bands              -24.5   -3.3   -8.1  -10.6  -11.5   -9.0  -12.4  -16.4  -21.7  -34.1
+crest factor 12.5 dB
+per-bar LUFS [np.float64(-12.1), np.float64(-12.0), np.float64(-12.2), np.float64(-12.0), np.float64(-12.1), np.float64(-12.1), np.float64(-11.8), np.float64(-12.5)]
+grit median -17.7 dB  worst -16.0 dB @ 13 s  (clean <= -22 / -14)
+stems:
+  BASS      -19.5 LUFS  peak   -8.2 dBFS  grit  -28.5
+  CLAP      -23.5 LUFS  peak   -5.5 dBFS  grit  -11.5
+  FX        -31.1 LUFS  peak  -16.6 dBFS  grit  -10.9
+  HATS      -29.5 LUFS  peak  -15.9 dBFS  grit  -10.1
+  KEYS      -23.1 LUFS  peak   -9.9 dBFS  grit  -29.1
+  KICK      -17.5 LUFS  peak   -7.0 dBFS  grit  -52.7
+  LEAD      -17.6 LUFS  peak   -9.8 dBFS  grit  -11.8
+  PERC      -27.5 LUFS  peak  -10.0 dBFS  grit  -25.2
+  PLUCK     -22.1 LUFS  peak   -8.1 dBFS  grit  -14.4
+  STAB      -26.7 LUFS  peak  -10.1 dBFS  grit  -15.0
+  WHISTLE   -26.1 LUFS  peak  -20.7 dBFS  grit  -13.5
