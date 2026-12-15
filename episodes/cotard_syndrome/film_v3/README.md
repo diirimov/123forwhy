@@ -76,10 +76,10 @@ of the hands is never under a caption, and the caption is still on screen for 2.
 
 | Check | Result |
 |---|---|
-| Streams | QC_STREAMS |
-| Loudness after AAC | QC_LOUD |
-| Black frames (≥ 0.1 s) | QC_BLACK |
-| Loop | QC_LOOP |
+| Streams | H.264 1080×1920, 60/1, **3750 frames**, 62.500 s; AAC 48 kHz stereo; 63.2 MB |
+| Loudness after AAC | **−13.7 LUFS**, peak **−1.1 dBFS** (the same mix as V1/V2; no gain change needed) |
+| Black frames (≥ 0.1 s) | none |
+| Loop | the last frame differs from frame 0 by 2.2/255 on average (the same as V2), so the loop reads as a cut, not a jump |
 | Render scan | every 0.2 s of the page: no page errors, no render exceptions. The one stretch warning is V2's: in the first 0.1 s of S33 the reflected arm reaches 1.12× its length, all of it below the mirror oval and clipped |
 | Hands | `COTARD_SYNDROME_V3_hands_qc.jpg`: 8 frames from each of the 17 hand interactions (S31a replaces V2's hug row) |
 
