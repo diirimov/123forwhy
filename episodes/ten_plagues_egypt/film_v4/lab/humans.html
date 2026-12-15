@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>EGYPT V4 humans lab</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_actor.js"></script><script src="../src/eg_props.js"></script>
+<script src="../src/eg4_paint.js"></script><script src="../src/eg4_human.js"></script><script src="../src/eg4_cast.js"></script>
+<script>
+window.ready = document.fonts.ready;
+const LTL = { x: -0.55, key: '#ffd8a0', amb: '#2a1a24', rim: '#ffe0b0', rimK: 0.8, k: 1 };
+window.renderFrame = function (t) {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d'); ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle = lg(ctx, 0, 0, 0, 1920, [[0, '#8a7a6a'], [1, '#4a3a32']]); ctx.fillRect(0, 0, 1080, 1920);
+  const mode = Math.floor(t / 10), tt = t % 10;
+  if (mode === 0) {
+    HU.draw(ctx, 190, 900, 0.95, C4.nakht, { yaw: 0.1, armL: { w: [-96, -372], hand: 'relax' }, armR: { w: [98, -372], hand: 'relax' }, head: { ex: { yaw: 0.1 } } }, LTL, tt);
+    HU.draw(ctx, 520, 900, 0.95, C4.hemet, { yaw: -0.3, fd: -1, lean: -0.08, armL: { w: [-90, -380], hand: 'relax' }, armR: { w: K => P4.add(K.face.mouth, [4, 60]), hand: 'cover', front: true, ha: 0.1, bend: -1, fsU: 0.6, fsF: 0.85 }, head: { ex: { yaw: -0.25, wide: 0.6, browUp: 0.7 } } }, LTL, tt);
+    HU.draw(ctx, 860, 900, 0.95, C4.pharaoh, { yaw: 0.25, armL: { w: [-104, -380], hand: 'fist' }, armR: { w: [110, -384], hand: 'open' }, head: { ex: { yaw: 0.2 } } }, LTL, tt);
+    HU.draw(ctx, 300, 1820, 0.95, C4.baki, { yaw: 0.2, armL: { w: [-76, -292], hand: 'relax' }, armR: { w: [76, -292], hand: 'relax' }, head: { ex: { yaw: 0.2 } } }, LTL, tt);
+    HU.draw(ctx, 700, 1820, 0.95, C4.takhat, { yaw: 0.12, bend: 0.25, lean: 0.12, armL: { w: K => P4.add(K.face.chin, [-14, 34]), hand: 'cover', front: true, ha: 0.25, bend: 1, fsU: 0.5, fsF: 0.78 }, armR: { w: K => P4.add(K.face.chin, [16, 38]), hand: 'cover', front: true, ha: -0.25, bend: -1, fsU: 0.5, fsF: 0.78 }, head: { ex: { yaw: 0.1, browIn: 0.8, tear: 0.8, pitch: 0.35 } } }, LTL, tt);
+  }
+  if (mode === 1) {
+    HU.draw(ctx, 540, 1880, 2.1, C4.ipy, { yaw: 0.2, armL: { w: [-120, -392], hand: 'open' }, armR: { w: [40, -560], hand: 'fist', bend: -1, front: true }, head: { ex: { yaw: 0.15 } } }, LTL, tt);
+  }
+  if (mode === 2) {
+    // hands sheet
+    const P = C4.ipy; let i = 0;
+    for (const hp of Object.keys(HU.HANDS)) {
+      const x = 140 + (i % 3) * 360, y = 200 + Math.floor(i / 3) * 520;
+      const M = P4.mat(ctx, [x - 200, y - 80, x + 200, y + 300], { key: 'hh' }), det = [];
+      M.x.fillStyle = P.skin.base; ctx.save();
+      const g = HU.handInto(M.x, det, [x, y], 0, 1, hp, 240);
+      M.atop(a => { for (const f of det) f(a); });
+      M.end({ L: [-0.55, 0.83], shadow: col(P.skin.dark, 0.6), key: col(P.skin.light, 0.35), coreC: col(P.skin.dark, 0.7), coreBlur: 16, bounce: 0.25, hi: 0.4, hiC: col(P.skin.light, 0.6), ink: col(EG_INK, 0.8), inkW: 1.4, tex: 'skin', texA: 0.2 });
+      ctx.restore(); ctx.fillStyle = '#fff'; ctx.font = '28px sans-serif'; ctx.fillText(hp, x - 40, y - 30); i++;
+    }
+  }
+};
+</script></body></html>

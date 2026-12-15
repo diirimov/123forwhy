@@ -226,6 +226,13 @@ P4.matEnd = function (M, k) {
     // rim light from the back light
     if (k.rim) { const R2 = P4.nrm(k.rimDir || [-L[0], -L[1]]); P4.inner(M, inv, k.rim, (k.rimBlur ?? 4) * s, [R2[0] * (k.rimW ?? 4) * s, R2[1] * (k.rimW ?? 4) * s], k.rimA ?? 0.9); }
     x.restore();
+    // fade: the part melts into what lies under it around a point (an arm into the shoulder it grows from), so the
+    // join has no seam: [point (user space), r0 (fully transparent), r1 (fully opaque)]
+    if (k.fade) {
+        const [fp, r0, r1] = k.fade, m = M.m, dx = m.a * fp[0] + m.c * fp[1] + m.e - M.x0, dy = m.b * fp[0] + m.d * fp[1] + m.f - M.y0;
+        const g = x.createRadialGradient(dx, dy, r0 * s, dx, dy, Math.max(r0 + 1, r1) * s); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-out'; x.fillStyle = g; x.fillRect(0, 0, M.w, M.h); x.restore();
+    }
     // composite onto the target with an ink contour
     const ctx = M.ctx; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k.alpha ?? 1;
     const iw = (k.inkW ?? 1.6) * s;
@@ -243,6 +250,45 @@ P4.matEnd = function (M, k) {
     }
     if (k.blend) ctx.globalCompositeOperation = k.blend;
     ctx.drawImage(M.c, 0, 0, M.w, M.h, M.x0, M.y0, M.w, M.h);
+    ctx.restore();
+};
+// composite a finished material again (e.g. clipped to a forearm, over a head drawn after the body): same pixels
+P4.recomposite = function (M, k) {
+    const ctx = M.ctx, s = M.s; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k.alpha ?? 1;
+    const iw = (k.inkW ?? 1.6) * s;
+    if (iw > 0.25 && k.ink !== false) {
+        const ic = pooled('p4ink' + M.id, M.w, M.h), ix = ic.getContext('2d'); ix.clearRect(0, 0, M.w, M.h); ix.globalCompositeOperation = 'source-over'; ix.drawImage(M.c, 0, 0); ix.globalCompositeOperation = 'source-in'; ix.fillStyle = k.ink || 'rgba(36,18,12,0.75)'; ix.fillRect(0, 0, M.w, M.h); ix.globalCompositeOperation = 'source-over';
+        const n = iw > 2.5 ? 12 : 8;
+        for (let i = 0; i < n; i++) { const a = i / n * TAU; ctx.drawImage(ic, 0, 0, M.w, M.h, M.x0 + Math.cos(a) * iw, M.y0 + Math.sin(a) * iw, M.w, M.h); }
+    }
+    ctx.drawImage(M.c, 0, 0, M.w, M.h, M.x0, M.y0, M.w, M.h);
+    ctx.restore();
+};
+// composite only the part of a finished material inside a mask (drawn by fillMask in the material's user space),
+// with its own ink contour around the mask: an arm of a shared skin laid again over clothing or a head
+P4.recompositeMask = function (M, k, fillMask, inkMask) {
+    const mc = pooled('p4rm', M.w, M.h), mx = mc.getContext('2d');
+    mx.setTransform(M.m.a, M.m.b, M.m.c, M.m.d, M.m.e - M.x0, M.m.f - M.y0); mx.fillStyle = '#000'; fillMask(mx);
+    mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalCompositeOperation = 'source-in'; mx.drawImage(M.c, 0, 0); mx.globalCompositeOperation = 'source-over';
+    const ctx = M.ctx, s = M.s; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k.alpha ?? 1;
+    const iw = (k.inkW ?? 1.6) * s;
+    if (iw > 0.25 && k.ink !== false) {
+        // ink from the uncut silhouette (inkMask), dilated, kept only near the recomposited region: no line on the cut
+        const n = iw > 2.5 ? 12 : 8;
+        const ic = pooled('p4rmi', M.w, M.h), ix = ic.getContext('2d');
+        if (inkMask) { ix.setTransform(M.m.a, M.m.b, M.m.c, M.m.d, M.m.e - M.x0, M.m.f - M.y0); ix.fillStyle = '#000'; inkMask(ix); ix.setTransform(1, 0, 0, 1, 0, 0); } else ix.drawImage(mc, 0, 0);
+        ix.globalCompositeOperation = 'source-in'; ix.fillStyle = k.ink || 'rgba(36,18,12,0.75)'; ix.fillRect(0, 0, M.w, M.h); ix.globalCompositeOperation = 'source-over';
+        const dl = pooled('p4rmo', M.w, M.h), dlx = dl.getContext('2d');
+        for (let i = 0; i < n; i++) { const a = i / n * TAU; dlx.drawImage(ic, Math.cos(a) * iw, Math.sin(a) * iw); }
+        if (inkMask) { const gm = pooled('p4rmg', M.w, M.h), gx = gm.getContext('2d'); for (let i = 0; i < n; i++) { const a = i / n * TAU; gx.drawImage(mc, Math.cos(a) * iw * 1.6, Math.sin(a) * iw * 1.6); } gx.drawImage(mc, 0, 0);
+            dlx.globalCompositeOperation = 'destination-in'; dlx.drawImage(gm, 0, 0);
+            dlx.globalCompositeOperation = 'destination-out'; dlx.drawImage(ic, 0, 0); dlx.globalCompositeOperation = 'source-over'; }   // only the ring outside the limb
+        ctx.drawImage(dl, 0, 0, M.w, M.h, M.x0, M.y0, M.w, M.h);
+    }
+    if (k.drop) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = k.drop; ctx.filter = `blur(${Math.max(0.5, (k.dropBlur ?? 6) * s)}px)`; const L = P4.nrm(k.L || [-0.55, 0.83]), dd = (k.dropD ?? 6) * s;
+        const dc = pooled('p4rmd', M.w, M.h), dx = dc.getContext('2d'); dx.drawImage(mc, 0, 0); dx.globalCompositeOperation = 'source-in'; dx.fillStyle = k.dropC || 'rgba(30,16,10,1)'; dx.fillRect(0, 0, M.w, M.h);
+        ctx.drawImage(dc, 0, 0, M.w, M.h, M.x0 + L[0] * dd, M.y0 + L[1] * dd, M.w, M.h); ctx.restore(); }
+    ctx.drawImage(mc, 0, 0, M.w, M.h, M.x0, M.y0, M.w, M.h);
     ctx.restore();
 };
 // shortcut: paint a list of paths as one material
