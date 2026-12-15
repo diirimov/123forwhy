@@ -155,7 +155,7 @@ function spacedText(ctx, str, x, y, spacing) {   // centred, manual letter spaci
 function caption(ctx, t, c) {
     const { t0, t1, lines, y = 1470, size = 70, hl = [] } = c;
     if (t < t0 - 0.05 || t > t1 + 0.6) return;
-    const out = easeIn(span(t, t1, t1 + 0.45), 2);
+    const out = easeIn(span(t, t1, t1 + (c.fo ?? 0.45)), 2);   // c.fo: a short fade-out for a line that must be gone by a cut
     ctx.save();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const lh = size * 1.16;

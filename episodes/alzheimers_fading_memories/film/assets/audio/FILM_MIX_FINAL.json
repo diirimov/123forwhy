@@ -1,0 +1,14 @@
+{
+ "duration": 62.0,
+ "sample_rate": 48000,
+ "voice_span": [
+  0.05,
+  3.62
+ ],
+ "voice_text": "She remembered her first love... but forgot her own daughter.",
+ "identical_to_locked_score_after": 3.692,
+ "score_tail_dbfs": -70.1,
+ "padding_from": 60.397,
+ "lufs": -13.57,
+ "true_peak_dbtp": -1.51
+}

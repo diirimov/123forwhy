@@ -1,7 +1,8 @@
 # ALZHEIMER'S — THE MEMORY THAT FADED · film (1080×1920, 60 fps)
 
-Status: **V2 opening preview delivered** (`../ALZHEIMERS_V2_OPENING_PREVIEW_1080P60.mp4`, 0–9.6 s), waiting for
-approval before the full 60 s film. V1 (`../ALZHEIMERS_OPENING_PREVIEW.mp4`, `preview.html`, `az_shots_open.js`) is kept.
+Status: **final film delivered** (`../ALZHEIMERS_FINAL_1080P60.mp4`, 62.0 s, `film_final.html`). The approved V2 opening
+(`preview_v2.html`, `../ALZHEIMERS_V2_OPENING_PREVIEW_1080P60.mp4`) and V1 (`preview.html`, `../ALZHEIMERS_OPENING_PREVIEW.mp4`)
+are kept unchanged.
 
 Engine: the house HTML5-canvas stack (forked from THE STROKE V4: the `tt_face` face rig, `st2_body` bodies,
 `st3_hands` hands), rendered deterministically in headless Chromium (`window.renderFrame(t)` is a pure function of t).
@@ -80,4 +81,46 @@ bash tools/render_segments.sh preview_v2.html 576 OUT 8        # 9.6 s x 60 fps 
 ffmpeg -i FILM_MIX_V2.flac -af "atrim=0:9.6,afade=t=out:st=8.95:d=0.65" -ar 48000 -c:a pcm_s24le mix.wav
 ffmpeg -f concat -safe 0 -i OUT/list.txt -i mix.wav ... ../ALZHEIMERS_V2_OPENING_PREVIEW_1080P60.mp4   (flags: render_segments.sh)
 bash tools/qc.sh ../ALZHEIMERS_V2_OPENING_PREVIEW_1080P60.mp4
+```
+
+## Final film · `film_final.html` (62.0 s = 3720 frames at 60 fps)
+
+The approved V2 opening runs unchanged to 9.23 s (its three signature transitions kept); the rest of the film is told by
+picture, silent English subtitles and the locked score. Shot list and cue map: `FINAL_PLAN.md`. Every cut sits on a bar
+or a beat of the beat map; the big story turns sit on the score's cues (phrase restart 17.54, stop 38.77, shatter 40.62,
+climax 44.31, final hit 59.08).
+
+| Time | Shots (`src/`) | Caption (silent) |
+|---|---|---|
+| 9.23 | **F1** 1980s kitchen: young Mom dances with her little girl on her feet (`az_shots_f1.js`, `az_kid.js`) | |
+| 11.08 | **F2** into the mind: hippocampus lit, neurons and synapses carrying memories; amyloid plaques and tau tangles break the links, the newest memories go dark first (`az_brain.js`, `az_shots_f2.js`) | IT OFTEN BEGINS WHERE / NEW MEMORIES ARE MADE. · PLAQUES AND TANGLES / BREAK THE CONNECTIONS. |
+| 16.62 | **F3** the same kitchen today: the same question twice, the clock jumps 9:05 → 9:12; her daughter's patient answer on the calendar (`az_shots_f3.js`) | "WHAT DAY IS IT TODAY?" ×2 |
+| 20.31 | **F4** the kettle left on, keys in the fridge, the glasses on her head (`az_shots_f3.js`) | SMALL THINGS / STARTED TO SLIP AWAY. |
+| 22.15 | **F5** the hallway at night: the corridor stretches, the photos lose their faces, the floor turns; the lamp and her daughter's hand (`az_hall.js`, `az_shots_f5.js`) | HER OWN HOME / BEGAN TO FEEL STRANGE. |
+| 29.54 | **F6** the album: her finger traces him on the wedding photo, her face lights; a recent photo of her daughter: polite blankness (`az_album.js`, `az_shots_f6.js`) | OLD MEMORIES / OFTEN STAY THE LONGEST. |
+| 36.92 | **F7–F9** "Mom?" · stillness · "Who are you?"; her daughter's restrained tears; she winds the music box (`az_shots_f7.js`) | "MOM?" · "WHO ARE YOU?" |
+| 44.31 | **F10** the box opens; Mom's face lights at the song; they dance (S2 rhymed over the daughter's shoulder), match cuts to the young couple and the kitchen dance; silhouettes at the window; her head on her daughter's shoulder (`az_shots_f10.js`) | SHE FORGOT HER / DAUGHTER'S NAME… · …BUT NOT THE DANCE / SHE TAUGHT HER. |
+| 53.54 | **F11** her daughter's hand closes round her ringed fingers, framed exactly as S7b; her fingers answer (`az_shots_f11.js`, `az_grip.js`) | |
+| 55.38 | **F12** match cut: the baby's hand round young Mom's finger (S7b, slowed) | |
+| 57.23 | **F13** now: Mom's thumb comes over her daughter's hand and strokes it; their faces, a quiet smile and tears; end card on the final hit | SHE MAY FORGET THEM. / BUT THEY WILL NEVER FORGET HER. · A fictional story. Alzheimer's affects every person differently. |
+
+**Audio rule (verified):** the only voice in the film is the hook sentence, 0.05–3.62 s. `tools/az_final_mix.py` checks
+that the narration track is silent after 3.62 s and that the mix after the drop (3.692 s) is bit-identical to the
+locked score, then pads `FILM_MIX_V2.flac` with silence to 62.0 s (`FILM_MIX_FINAL.wav`, not committed; report in
+`assets/audio/FILM_MIX_FINAL.json`). Dialogue is subtitled in quotes and never voiced; a spoken line's subtitle is gone
+before the cut to the listener.
+
+**Medical notes.** This is a fictional, illustrative story, not a universal progression. What it shows follows the common
+pattern: damage usually begins in the hippocampus and nearby entorhinal cortex, where new memories are formed;
+amyloid-β plaques gather between neurons and tau tangles form inside them, disrupting synapses; recent memories are
+usually affected first, while older memories and musical memory often last longer; disorientation in familiar places and
+not recognising family can come later; emotional connection often outlasts names. Every person's course differs.
+
+```
+python3 tools/az_final_mix.py                                   # verified final audio (62.0 s)
+bash tools/render_segments.sh film_final.html 3720 OUT 8        # segments (not committed)
+ffmpeg -f concat -safe 0 -i OUT/list.txt -i FILM_MIX_FINAL.wav -map 0:v -map 1:a -c:v libx264 -preset slower -crf 17 \
+  -maxrate 12M -bufsize 24M -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -c:a aac -b:a 320k -ar 48000 \
+  -movflags +faststart ../ALZHEIMERS_FINAL_1080P60.mp4
+bash tools/qc.sh ../ALZHEIMERS_FINAL_1080P60.mp4
 ```
