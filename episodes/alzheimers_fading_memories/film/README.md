@@ -106,7 +106,7 @@ climax 44.31, final hit 59.08).
 
 **Audio rule (verified):** the only voice in the film is the hook sentence, 0.05–3.62 s. `tools/az_final_mix.py` checks
 that the narration track is silent after 3.62 s and that the mix after the drop (3.692 s) is bit-identical to the
-locked score, then pads `FILM_MIX_V2.flac` with silence to 62.0 s (`FILM_MIX_FINAL.wav`, not committed; report in
+locked score, then pads `FILM_MIX_V2.flac` with silence to 62.0 s (`FILM_MIX_FINAL.flac`; report in
 `assets/audio/FILM_MIX_FINAL.json`). Dialogue is subtitled in quotes and never voiced; a spoken line's subtitle is gone
 before the cut to the listener.
 
@@ -119,7 +119,7 @@ not recognising family can come later; emotional connection often outlasts names
 ```
 python3 tools/az_final_mix.py                                   # verified final audio (62.0 s)
 bash tools/render_segments.sh film_final.html 3720 OUT 8        # segments (not committed)
-ffmpeg -f concat -safe 0 -i OUT/list.txt -i FILM_MIX_FINAL.wav -map 0:v -map 1:a -c:v libx264 -preset slower -crf 17 \
+ffmpeg -f concat -safe 0 -i OUT/list.txt -i FILM_MIX_FINAL.flac -map 0:v -map 1:a -c:v libx264 -preset slower -crf 17 \
   -maxrate 12M -bufsize 24M -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -c:a aac -b:a 320k -ar 48000 \
   -movflags +faststart ../ALZHEIMERS_FINAL_1080P60.mp4
 bash tools/qc.sh ../ALZHEIMERS_FINAL_1080P60.mp4

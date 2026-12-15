@@ -6,7 +6,7 @@ Nothing is re-mixed. The script proves the narration rule before writing anythin
   * the narration track is silent after 3.62 s (only "She remembered her first love... but forgot her own daughter.");
   * the film mix after the drop (3.692 s) is bit-identical to the locked master (no TTS, no dialogue, no ducking);
   * the mix tail is silent where the padding starts (no click), and loudness / true peak stay in range.
-  python3 tools/az_final_mix.py   -> FILM_MIX_FINAL.wav (48 kHz, 24-bit), assets/audio/FILM_MIX_FINAL.json
+  python3 tools/az_final_mix.py   -> FILM_MIX_FINAL.flac (48 kHz, 24-bit), assets/audio/FILM_MIX_FINAL.json
 """
 import json, os, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy import signal
@@ -27,7 +27,7 @@ tail_db = 20 * np.log10(np.abs(mix[-int(0.02 * SR):]).max() + 1e-12)
 assert tail_db < -60, f'the score tail is not silent where the padding starts ({tail_db:.1f} dBFS)'
 
 n = int(round(END * SR)); out = np.zeros((n, 2)); out[:len(mix)] = mix
-sf.write(os.path.join(ROOT, 'FILM_MIX_FINAL.wav'), out, SR, subtype='PCM_24')
+sf.write(os.path.join(ROOT, 'FILM_MIX_FINAL.flac'), out, SR, subtype='PCM_24')
 
 lufs = pyln.Meter(SR).integrated_loudness(out)
 tp = 20 * np.log10(np.abs(signal.resample_poly(out, 4, 1, axis=0)).max())
