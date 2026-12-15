@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>V4 lab: frogs</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/k2_base.js"></script>
+<script src="../src/eg4_paint.js"></script><script src="../src/eg4_beasts.js"></script><script src="../src/eg4_frogs.js"></script>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+window.ready = Promise.resolve();
+window.renderFrame = function (t) {
+  ctx.setTransform(1,0,0,1,0,0);
+  const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#b8a07a'); g.addColorStop(1,'#8a704c'); ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  const phs = [0, 0.08, 0.2, 0.32, 0.5, 0.62, 0.72, 0.85];
+  phs.forEach((ph, i) => FROG.side(ctx, 150 + (i % 4) * 250, 330 + Math.floor(i / 4) * 260, 1.6, FROG.VAR[i % 5], ph, t, { seed: i + 1 }));
+  [0, 0.08, 0.3, 0.7].forEach((ph, i) => FROG.front(ctx, 150 + i * 250, 1000, 1.7, FROG.VAR[(i + 2) % 5], ph, t, { seed: i + 3 }));
+  FROG.side(ctx, 520, 1420, 3.6, FROG.VAR[0], 0, t, { seed: 9 });
+  for (let i = 0; i < 26; i++) { const r = hash(i * 7.3), q = hash(i * 3.1); FROG.draw(ctx, 60 + r * 960, 1560 + q * 340, 0.5 + q * 0.6, i % 3 ? 'side' : 'front', i % 5, hash(i * 1.7), { dir: i % 2 ? 1 : -1 }); }
+};
+</script></body></html>

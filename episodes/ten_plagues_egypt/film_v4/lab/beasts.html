@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>V4 lab: animals</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/k2_base.js"></script>
+<script src="../src/eg4_paint.js"></script><script src="../src/eg4_beasts.js"></script>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+window.ready = Promise.resolve();
+window.renderFrame = function (t) {
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#d9c6a2'; ctx.fillRect(0,0,W,H);
+  const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#cdb894'); g.addColorStop(1,'#a88a60'); ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  const mode = Math.floor(t / 10), u = t % 10;
+  if (mode === 0) {
+    BEAST.draw(ctx, 320, 430, 1.05, 'ox', 'piebald', BK.stand, u, { seed: 3 });
+    BEAST.draw(ctx, 790, 430, 0.95, 'ox', 'red', BK.headLow, u, { seed: 5, sick: 0.8 });
+    BEAST.draw(ctx, 300, 860, 0.95, 'ox', 'dun', BK.kneel, u, { seed: 7, sick: 1 });
+    BEAST.draw(ctx, 790, 860, 0.95, 'ox', 'black', BK.lie, u, { seed: 9, sick: 1 });
+    BEAST.draw(ctx, 310, 1270, 0.95, 'ox', 'piebald', BK.rest, u, { seed: 11, sick: 1, lid: 0.8 });
+    BEAST.draw(ctx, 800, 1270, 1.5, 'sheep', 'wool', BK.stand, u, { seed: 2, ram: true });
+    BEAST.draw(ctx, 260, 1700, 1.5, 'goat', 'goatpied', BK.stand, u, { seed: 4 });
+    BEAST.draw(ctx, 600, 1840, 1.3, 'sheep', 'woolbrown', BK.lie, u, { seed: 8, sick: 1 });
+    BEAST.draw(ctx, 880, 1700, 1.4, 'goat', 'goatblack', BK.headLow, u, { seed: 6, sick: 1 });
+  } else {
+    const seqU = clamp(u / 3) * 3;
+    BEAST.draw(ctx, 520, 900, 2.0, 'ox', 'piebald', BEAST.seq(['stand','headLow','kneel','lie'], seqU), u, { seed: 3, sick: 0.6 });
+    BEAST.draw(ctx, 520, 1700, 2.0, 'ox', 'red', BEAST.seq(['stand','headLow','kneel','lie','rest'], clamp(u/3)*4), u, { seed: 5, sick: 0.6 });
+  }
+};
+</script></body></html>
