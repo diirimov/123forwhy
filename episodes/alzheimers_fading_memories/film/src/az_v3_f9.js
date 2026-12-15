@@ -25,6 +25,9 @@ function azWind(t) {
         open = g < 0.2 ? easeOut(g / 0.2, 2) : g > 0.8 ? 1 - easeIn((g - 0.8) / 0.2, 2) : 1;
         back = 2.6 * (g < 0.3 ? easeOut(g / 0.3, 2) : g > 0.75 ? 1 - easeInOut((g - 0.75) / 0.25, 2) : 1);
         hand = key - Math.PI * easeInOut(clamp((g - 0.22) / 0.56), 2); }
+    // the bow is symmetric under a half turn, so every stroke takes hold at the same world angle (key0): the hand
+    // never flips over between beats, whichever face of the bow is toward the thumb
+    hand -= Math.PI * n;
     return { key, hand, open, back, n };
 }
 // her right hand: elbow fixed off to the front right; the hand frame laid on the key's frame at the hand's angle
