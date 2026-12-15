@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/cs_face.js"></script><script src="../src/cs_body.js"></script>
+<script>
+window.ready = Promise.resolve();
+window.renderFrame = function (t) {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  ctx.fillStyle = '#6a6e78'; ctx.fillRect(0, 0, 1080, 1920);
+  const cells = [['elise', 'knit', {}, CS_LT.sun], ['elise', 'coat', { yaw: 0.25 }, CS_LT.sunL], ['mom', 'cardigan', { smile: 0.4 }, CS_LT.sun],
+                 ['doc', 'labcoat', { yaw: -0.2 }, CS_LT.clinic], ['elise', 'knit', { ghost: 1, hollow: 0.5 }, CS_LT.cold], ['elise', 'knit', { yaw: 0.4, pitch: 0.15 }, CS_LT.sun, 0.35]];
+  cells.forEach(([who, out, ex, Lt, tw], i) => { const x = (i % 2) * 540 + 270, y = Math.floor(i / 2) * 640 + 200;
+    ctx.save(); ctx.beginPath(); ctx.rect((i % 2) * 540, Math.floor(i / 2) * 640, 540, 640); ctx.clip();
+    csFig(ctx, x, y, 0.62, CS_PERS[who], ex, Lt, t, { outfit: out, twist: tw || ex.yaw || 0 }); ctx.restore(); });
+  csHandBack(ctx, { x: 820, y: 1500, s: 1.2, skin: CS_SKIN.elise, cuff: '#e9dcc4', rot: 0.2 });
+  csHandBack(ctx, { x: 980, y: 1700, s: 1.0, skin: CS_SKIN.mom, cuff: '#b4643e', ring: true, grip: 0.4, rot: -0.3 });
+};
+</script></body></html>
