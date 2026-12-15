@@ -15,7 +15,7 @@ const AZH3 = {
         { m: [7.3, -2.6, 0.05], s: -0.14, L: [3.4, 2.0, 1.75], R: [0.72, 0.64, 0.58, 0.5] }], // little
     T: { cmc: [1.9, 2.1, -0.9], L: [4.4, 3.0, 2.5], R: [1.25, 1.0, 0.92, 0.8] },
     palm: [[0.3, 2.0, -0.1, 1.3], [0.3, -2.1, -0.1, 1.3], [4.6, 2.5, -0.3, 1.2], [4.6, -2.6, -0.25, 1.15], [8.3, 2.3, 0.3, 0.92], [8.6, 0.6, 0.4, 0.96], [8.1, -1.1, 0.3, 0.9], [7.3, -2.6, 0.05, 0.8]],
-    pinch: { fl: [[1.2, 1.3, 0.55], [1.25, 1.45, 0.7], [1.3, 1.5, 0.7], [1.35, 1.45, 0.65]], at: 0.85, up: 1.4, vp: 1.0, X: [-1, 0, 0.12], Tp: [0.12, 0, 1] },
+    pinch: { fl: [[0.95, 1.3, 0.45], [1.25, 1.45, 0.7], [1.3, 1.5, 0.7], [1.35, 1.45, 0.65]], at: 0.85, up: 1.4, vp: 1.0, X: [-1, 0, 0.12], Tp: [0.12, 0, 1] },
 };
 const h3 = { add: (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
     cr: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
@@ -46,7 +46,7 @@ function azh3Pinch(open = 0) {
     const Th = AZH3.T, Ct = h3.add(mid, N, bt / 2 + 0.02 + 1.1 * open), pc = h3.add(Ct, N, Th.R[2]);
     const dd = pr(h3.sub(pc, Th.cmc), N), ip = h3.add(pc, dd, -0.55 * Th.L[2]), tip = h3.add(pc, dd, 0.45 * Th.L[2] - 0.15 * open);
     const c = Math.hypot(...h3.sub(ip, Th.cmc)), u = h3.nm(h3.sub(ip, Th.cmc)), Lm = Th.L[0], L2 = Th.L[1];
-    let mcp; if (c >= Lm + L2 - 1e-3) mcp = h3.add(Th.cmc, u, Lm * c / (Lm + L2)); else { const a = (Lm * Lm - L2 * L2 + c * c) / (2 * c), h = Math.sqrt(Math.max(0, Lm * Lm - a * a)), pref = h3.nm([0.1, 0.55, -0.8]), w = pr(pref, u); mcp = h3.add(h3.add(Th.cmc, u, a), w, h); }
+    let mcp; if (c >= Lm + L2 - 1e-3) mcp = h3.add(Th.cmc, u, Lm * c / (Lm + L2)); else { const a = (Lm * Lm - L2 * L2 + c * c) / (2 * c), h = Math.sqrt(Math.max(0, Lm * Lm - a * a)), pref = h3.nm([0.2, 0.75, -0.35]), w = pr(pref, u); mcp = h3.add(h3.add(Th.cmc, u, a), w, h); }
     return { fingers, thumb: [Th.cmc, mcp, ip, tip], key: { o, X, T, N, root, mid } };
 }
 // hand-local -> world: the key frame in hand space is laid onto the key's frame in the world (a rotation, so a right
@@ -73,35 +73,47 @@ function azh3Draw(ctx, o) {
     // forearm and sleeve: from the elbow (fixed in the room) to the wrist
     const wr = X([0, 0, 0]), elbow = o.elbow || h3.add(wr, D([-1, 0, -0.05]), 24);
     units.push({ c: h3.lerp(wr, elbow, 0.5), z: -1e5, draw: c => {
-        const A = P(elbow), Bq = P(wr), fr = 2.2 * Bq[3];
+        const A = P(elbow), Bq = P(wr), fr = 2.45 * Bq[3];
         c.fillStyle = ink; b5Cap(c, A[0], A[1], fr * 1.12, Bq[0], Bq[1], fr * 0.95, inkW); c.fill();
         azGripSeg(c, Wg, A, Bq, fr * 1.12, fr * 0.95);
         azKnitSleeve(c, Object.assign({}, Wg, { knit: Wg.knit }), [A[0], A[1]], [lerp(A[0], Bq[0], 0.93), lerp(A[1], Bq[1], 0.93)], fr * 1.05);
     } });
-    // the palm: the hull of its rounded control points
-    const palmPts = AZH3.palm.map(q => [X([q[0], q[1], q[2]]), q[3]]);
+    // the body of the hand: one hull through the wrist, the heel of the hand (hypothenar), the ball of the thumb
+    // (thenar, along the thumb's own long bone, so the thumb grows out of the hand instead of being stuck on) and the
+    // knuckle row; it narrows to the wrist the way a hand does and meets the forearm at the same width
+    const Tm = H.thumb, bodyL = [[[0.1, 1.45, -0.15], 1.2], [[0.1, -1.45, -0.15], 1.15], [[3.6, -2.55, -0.35], 1.1], [[6.2, -2.75, -0.1], 0.95],
+        [h3.lerp(Tm[0], Tm[1], 0.12), 1.45], [h3.lerp(Tm[0], Tm[1], 0.45), 1.3], [h3.lerp(Tm[0], Tm[1], 0.8), 1.05], [[4.2, 1.6, -0.75], 1.15],
+        ...AZH3.F.map(f => [[f.m[0] - 0.35, f.m[1], f.m[2] - 0.12], f.R[0] * 1.08])];
+    const bodyW = bodyL.map(([q, r]) => [X(q), r]);
     units.push({ c: X([4.5, 0, 0]), palm: true, draw: c => {
-        // the body of the hand (wrist to the knuckle line) as a hull, and the four knuckles as bumps on its edge
-        const pts = []; for (const [p, r] of palmPts.slice(0, 4).concat(AZH3.F.map(f => [X([f.m[0] - 0.9, f.m[1], f.m[2] - 0.2]), 1.0]))) { const s = P(p), R = r * s[3]; for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; pts.push([s[0] + Math.cos(a) * R, s[1] + Math.sin(a) * R]); } }
-        const hull = azbHull(pts), kn = AZH3.F.map((f, i) => { const q = P(X(f.m)); return [q, f.R[0] * 1.08 * q[3]]; });
-        const shape = () => { azbPoly(c, hull); for (const [q, r] of kn) { c.moveTo(q[0] + r, q[1]); c.arc(q[0], q[1], r, 0, TAU); } };
+        const pts = []; for (const [p, r] of bodyW) { const s = P(p), R = r * s[3]; for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; pts.push([s[0] + Math.cos(a) * R, s[1] + Math.sin(a) * R]); } }
+        const hull = azbHull(pts), kn = AZH3.F.map((f, i) => { const q = P(X([f.m[0], f.m[1], f.m[2] + 0.3])); return [q, f.R[0] * 0.95 * q[3]]; });
         c.save(); c.lineJoin = 'round';
-        c.fillStyle = ink; azbPoly(c, hull); c.lineWidth = inkW * 2; c.strokeStyle = ink; c.stroke(); for (const [q, r] of kn) { c.beginPath(); c.arc(q[0], q[1], r + inkW, 0, TAU); c.fill(); }
-        c.fillStyle = S.base; c.beginPath(); shape(); c.fill('nonzero'); c.beginPath(); shape(); c.clip('nonzero');
-        // form: the back of the hand is a low dome (light on the side toward the lamp, the far edge turning into shade)
-        const cc = P(X([4.6, 0.2, dorVis >= 0 ? 1.1 : -1.1])), ex = P(X([4.6, -2.8, 0])), R = Math.hypot(ex[0] - cc[0], ex[1] - cc[1]) * 1.25 + 4;
-        c.fillStyle = rg(c, cc[0] + Wg.light[0] * R * 0.35, cc[1] + Wg.light[1] * R * 0.35, 1, R, [[0, col(S.light, 0.75)], [0.45, col(S.light, 0.18)], [0.8, col(S.dark, 0.18)], [1, col(S.dark, 0.42)]]); c.fillRect(-1e4, -1e4, 2e4, 2e4);
-        if (dorVis > 0.1) {   // the back of the hand: soft tendons fanning to the knuckles, the valleys between the knuckles
+        c.fillStyle = ink; c.strokeStyle = ink; c.lineWidth = inkW * 2; azbPoly(c, hull); c.stroke(); c.fill();
+        c.fillStyle = S.base; azbPoly(c, hull); c.fill(); azbPoly(c, hull); c.clip();
+        // form: light from the lamp's side, the turned-away edge in warm shade, and a broad soft sheen on the back
+        // of the hand (no hard highlight: skin, not plastic)
+        const up = dorVis >= 0 ? 1 : -1, cc = P(X([4.2, 0.1, 1.2 * up])), ex = P(X([4.2, -3.2, 0])), R = Math.hypot(ex[0] - cc[0], ex[1] - cc[1]) * 1.3 + 4;
+        c.fillStyle = rg(c, cc[0] + Wg.light[0] * R * 0.3, cc[1] + Wg.light[1] * R * 0.3, 1, R, [[0, col(S.light, 0.5)], [0.4, col(S.light, 0.14)], [0.72, col(S.dark, 0.1)], [1, col(S.dark, 0.38)]]); c.fillRect(-1e4, -1e4, 2e4, 2e4);
+        // toward the wrist the hand rounds into the forearm: a soft fall-off
+        const w0 = P(X([-0.4, 0, 0])), w1 = P(X([2.6, 0, 0]));
+        c.fillStyle = lg(c, w0[0], w0[1], w1[0], w1[1], [[0, col(S.dark, 0.2)], [1, col(S.dark, 0)]]); c.fillRect(-1e4, -1e4, 2e4, 2e4);
+        // warm translucency on the outline (thin skin glows)
+        c.strokeStyle = col('#e46a58', 0.14); c.lineWidth = 0.5 * P(X([4, 0, 0]))[3]; azbPoly(c, hull); c.stroke();
+        if (dorVis > 0.1) {   // the back of the hand: the metacarpals as faint long swellings, the knuckles as soft bumps
             c.globalAlpha = clamp((dorVis - 0.1) / 0.4);
-            for (const f of AZH3.F) { const a = P(X([1.8, f.m[1] * 0.4, 1.05])), b = P(X([f.m[0] - 0.5, f.m[1], f.m[2] + 0.85])); c.strokeStyle = col(S.light, 0.32); c.lineWidth = Math.max(1, 0.26 * a[3]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
-            for (let i = 0; i < 3; i++) { const A = AZH3.F[i].m, Bm = AZH3.F[i + 1].m, m = [(A[0] + Bm[0]) / 2, (A[1] + Bm[1]) / 2, (A[2] + Bm[2]) / 2], a = P(X([m[0] - 1.6, m[1], m[2] + 0.6])), b = P(X([m[0] + 0.5, m[1], m[2] + 0.3]));
-                c.strokeStyle = col(S.dark, 0.3); c.lineWidth = Math.max(1, 0.3 * a[3]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+            for (const f of AZH3.F) { const a = P(X([2.2, f.m[1] * 0.45, 1.0])), b = P(X([f.m[0] - 0.8, f.m[1], f.m[2] + 0.95]));
+                c.strokeStyle = col(S.light, 0.07); c.lineWidth = Math.max(1, 0.5 * a[3]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+            for (let i = 0; i < 3; i++) { const A = AZH3.F[i].m, Bm = AZH3.F[i + 1].m, m = [(A[0] + Bm[0]) / 2, (A[1] + Bm[1]) / 2, (A[2] + Bm[2]) / 2], a = P(X([m[0] - 1.4, m[1], m[2] + 0.7])), b = P(X([m[0] + 0.3, m[1], m[2] + 0.45]));
+                c.strokeStyle = col(S.dark, 0.08); c.lineWidth = Math.max(1, 0.4 * a[3]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+            for (const [q, r] of kn) { c.fillStyle = rg(c, q[0] + Wg.light[0] * r * 0.3, q[1] + Wg.light[1] * r * 0.3, 0, r * 1.1, [[0, col(S.light, 0.22)], [1, col(S.light, 0)]]); c.beginPath(); c.arc(q[0], q[1], r * 1.1, 0, TAU); c.fill(); }
             c.globalAlpha = 1; }
         else {   // the palm: the creases of a closed hand
             c.globalAlpha = clamp((-dorVis - 0.1) / 0.4); const a = P(X([5.5, 2.4, -1.2])), m = P(X([4.6, 0, -1.3])), b = P(X([7.4, -2.6, -1.0]));
-            c.strokeStyle = col(S.dark, 0.35); c.lineWidth = Math.max(1, 0.14 * a[3]); c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(m[0], m[1], b[0], b[1]); c.stroke(); c.globalAlpha = 1; }
+            c.strokeStyle = col(S.dark, 0.3); c.lineWidth = Math.max(1, 0.12 * a[3]); c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(m[0], m[1], b[0], b[1]); c.stroke();
+            const t0 = P(h3.lerp(Tm[0], Tm[1], 0.2)), t1 = P(X([5.2, 1.2, -1.3])), t2 = P(X([1.2, 0.2, -1.2]));
+            c.beginPath(); c.moveTo(t1[0], t1[1]); c.quadraticCurveTo(t0[0], t0[1], t2[0], t2[1]); c.stroke(); c.globalAlpha = 1; }
         c.restore();
-        if (dorVis > 0.05) for (const [q, r] of kn) { c.fillStyle = col(S.light, 0.5 * clamp(dorVis * 2)); c.beginPath(); c.ellipse(q[0] + Wg.light[0] * r * 0.25, q[1] + Wg.light[1] * r * 0.25, r * 0.5, r * 0.34, 0, 0, TAU); c.fill(); }
     } });
     // the fingers and the thumb: chains of tapered capsules, outlined as one; each finger is two units (the bone off the
     // knuckle, then the two bent ones), so a fist seen from the back shows its knuckles and hides its curled tips
