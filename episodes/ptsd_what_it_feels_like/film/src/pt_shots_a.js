@@ -11,7 +11,7 @@ const PT_T = { burst: PT_BAR(1), eyes: PT_BB(1, 0, 3), mem: PT_BAR(2), calm: PT_
 // the party behind a close-up: the room out of focus (the fallback keeps the shots working while the set is built)
 function ptPartyBg(ctx, cam, t, key, o = {}) {
     const warm = o.warm ?? 1, d = o.blur ?? 5;
-    if (typeof ptRoomBack === 'function') { soft(ctx, key, d, x => layer(x, cam, o.depth ?? 0.5, () => { x.save(); x.translate(540 + (o.dx || 0), 800 + (o.dy || 0)); x.scale(o.sc ?? 1.25, o.sc ?? 1.25); x.translate(-540, -800); ptRoomBack(x, t, Object.assign({ warm }, o.room || {})); x.restore(); })); return; }
+    if (typeof ptRoomBack === 'function') { soft(ctx, key, d, x => layer(x, cam, o.depth ?? 0.5, () => { x.save(); x.translate(540 + (o.dx || 0), 800 + (o.dy || 0)); x.scale(o.sc ?? 1.25, o.sc ?? 1.25); x.translate(-540, -800); ptRoomBack(x, t, Object.assign({ warm, popT: PT_T.burst }, o.room || {})); x.restore(); })); return; }
     ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, ttHex(mix('#1c2026', '#3a2218', warm))], [1, ttHex(mix('#0c0e12', '#140c0a', warm))]]); ctx.fillRect(0, 0, W, H);
     layer(ctx, cam, 0.5, () => azBokeh(ctx, t, 26, 5, [-200, 100, 1480, 900], warm > 0.5 ? ['#ffb060', '#ffd890', '#e0503a', '#60a8c0'] : ['#8aa0b8', '#a8b8c8'], { R: 46, a: 0.3 }));
 }
@@ -30,6 +30,34 @@ shot(0, PT_BB(0, 2), (ctx, lt, t) => {
     // warm glow from the cake below, out of frame left
     glow(ctx, 200, 1700, 900, '#ffb060', 0.2 * cf); glow(ctx, 585, 835, 520, '#ffd9a0', 0.06);
 }, { post: { grade: 'rgba(255,160,70,0.3)', vig: 0.9, grain: 0.07, bloom: 0.14 }, name: 'A1 Dad laughs, candles in his eyes' });
+
+// ---------------------------------------------------------------- A2: the room. Mia leans in to the candles; the red balloon bursts on bar 2
+const PT_A2_MIA = [[0, { smile: 0.92, cheek: 0.3, shut: 1, browUp: 0.85, open: 1.34, lookX: 0.5, lookY: 0.1, yaw: 0.14, pitch: 0.05, roll: 0.06 }],
+    [0.45, { smile: 1, cheek: 0.4, browUp: 1, pitch: 0.08, yaw: 0.16, lookY: 0.16 }, { shape: 'settle' }],
+    [0.87, { smile: 0.95, cheek: 0.4, browUp: 0.95 }],
+    [0.93, { cheek: 0.05, smile: 0.05, browUp: 1, wide: 0.5, open: 1.38, lookX: -0.45, lookY: -0.5, yaw: 0, pitch: -0.05, blink: 0.9 }, { shape: 'snap' }],
+    [1.02, { blink: 0, yaw: -0.1, lookX: -0.55 }], [1.2, { smile: 0.55, browUp: 0.95 }]];
+const PT_A2_DAD = [[0, { smile: 0.8, cheek: 0.55, jaw: 0.12, squint: 0.12, browUp: 0.3, lookX: -0.6, lookY: 0.35, yaw: -0.3, roll: -0.06, pitch: 0.08 }],
+    [0.5, { smile: 0.86, jaw: 0.08, pitch: 0.1 }], [0.87, { smile: 0.84 }],
+    [0.93, { smile: 0.2, cheek: 0.1, jaw: 0.1, blink: 1, squint: 0.5, browIn: 0.7, browUp: 0.1, pitch: -0.05, yaw: -0.2, roll: 0.04, shoulders: 1 }, { shape: 'snap' }],
+    [1.06, { blink: 0, squint: 0, open: 1.2, wide: 0.4, browUp: 0.55, browIn: 0.5, smile: 0.06, lookX: -0.1, lookY: 0, yaw: -0.08, shoulders: 0.7 }, { shape: 'snap' }],
+    [1.2, { wide: 0.6, smile: 0, yaw: -0.04, pallor: 0.15, shoulders: 0.5 }]];
+shot(PT_BB(0, 2), PT_T.eyes, (ctx, lt, t, dur) => {
+    const tp = t - PT_T.burst, sh = tp >= 0 ? shake(t, 9 * Math.exp(-tp / 0.1), 2, 34) : { x: 0, y: 0 };
+    const c0 = stCam([[0, { x: -20, y: -70, z: 1.3, r: 0.004 }], [dur, { x: -6, y: -60, z: 1.4, r: 0 }]], lt, t, 0.003), cam = { x: c0.x + sh.x, y: c0.y + sh.y, z: c0.z + (tp >= 0 ? 0.03 * Math.exp(-tp / 0.12) : 0), r: c0.r };
+    const blow = smooth(clamp((lt - 0.4) / 0.45)) * (tp < 0 ? 1 : Math.exp(-tp / 0.05)), room = { warm: 1, popT: PT_T.burst, lit: 7, blow: blow * 0.5, t };
+    layer(ctx, cam, 0.6, () => ptRoomBack(ctx, t, room));
+    layer(ctx, cam, 0.6, () => ptBalloonPop(ctx, t, PT_T.burst, room));
+    const cf = bd2Flick(t, 3, 1), LtD = Object.assign({}, PT_LT.party, { k: PT_LT.party.k * (0.97 + 0.4 * (cf - 1)) }), LtM = Object.assign({}, PT_LT.partyR, { k: 0.98 });
+    const fl = tp >= 0 ? -0.05 * Math.exp(-tp / 0.25) : 0;
+    stCU(ctx, cam, { P: PT_DAD, ex: azEx(PT_A2_DAD, lt, []), Lt: LtD, t, cx: 826, cy: 815, s: 0.76, twist: -0.3, lean: -0.05 + fl, armL: null, armR: null, breathK: 1 });
+    const ml = lerp(0.06, 0.2, smooth(clamp(lt / 0.7))) * (tp < 0 ? 1 : lerp(1, 0.2, smooth(clamp(tp / 0.18))));
+    stCU(ctx, cam, { P: PT_MIA, ex: azEx(PT_A2_MIA, lt, []), Lt: LtM, t, cx: 236 + 26 * ml / 0.2, cy: 925 + 26 * ml / 0.2, s: 0.68, twist: 0.3, lean: ml, armL: null, armR: null, breathK: 1 });
+    layer(ctx, cam, 1, () => ptTable(ctx, t, room));
+    soft(ctx, 'a2fg', 3, x => layer(x, cam, 1.4, () => ptRoomFg(x, t, room)));
+    ptConfetti(ctx, t, room);
+    bd2Light(ctx, col(mix('#262a36', '#3a2a26', 1)), ptRoomLights(cam, room).map(L => L.name === 'candles' ? Object.assign({}, L, { k: L.k * 0.55, bloom: L.bloom * 0.7 }) : L));
+}, { post: { grade: 'rgba(255,160,70,0.22)', vig: 0.85, grain: 0.07, bloom: 0.12 }, name: 'A2 Mia leans in; the red balloon bursts' });
 
 // ---------------------------------------------------------------- A3: the smile is gone; headlights in his pupils
 const PT_A3_DAD = [[0, { smile: 0.1, cheek: 0.1, jaw: 0.1, browUp: 0.5, browIn: 0.3, open: 1.18, wide: 0.25, lookX: 0, lookY: 0, yaw: -0.05, roll: 0.0, pitch: -0.02 }],

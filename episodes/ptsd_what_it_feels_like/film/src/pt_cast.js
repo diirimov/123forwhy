@@ -19,7 +19,7 @@ const PT_DAD = { name: 'Dad', skin: PT_SKIN, hair: 'ptMessy', hairCol: '#33211a'
 const PT_DAD5 = Object.assign({}, PT_DAD, { name: 'Dad, five years earlier', beard: 0, ptBeard: 0, stubble: 0.62, eyeBag: 0.12, age: 0.1, smooth: 0.6, lidHood: 0.18,
     knit: '#4a5058', collar: '#4a5058', sleeve: '#4a5058', garment: 'ptJacket', tee: '#8c9aa6', seed: 331 });
 const PT_MIA = { name: 'Mia', skin: PT_SKIN_KID, hair: 'ptTails', hairCol: '#7a4a2c', female: true, child: true, w: 1.02, jawW: 0.88, chin: 0.84, eyeS: 1.36, eyeH: 1.1,
-    noseW: 0.74, noseLong: -0.25, lipT: 0.66, age: 0, smooth: 1, neck: 0.74, freckles: 0.3, iris: '#7a5a2a', browW: 0.9, browK: 1.5, lashW: 2.3, mouthK: 0.95, depth: 1,
+    noseW: 0.74, noseLong: -0.25, lipT: 0.66, age: 0, smooth: 1, neck: 0.74, freckles: 0.3, iris: '#7a5a2a', browW: 0.9, browK: 1.5, lashW: 2.3, mouthK: 1.12, depth: 1,
     headSY: 0.9, headSX: 1.03, headDY: 30, seed: 517, modern: true, knit: '#f2c53c', collar: '#fbf6ea', sleeve: '#f2c53c', garment: 'ptDress', bodyW: 0.7,
     tie: '#f08a3c', crown: true };
 // light rigs: the candle-lit party (key low and warm, from the cake), the car at night (dash glow from below, cold),
