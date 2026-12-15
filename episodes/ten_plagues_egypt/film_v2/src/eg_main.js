@@ -1,5 +1,5 @@
 // ============================================================================
-// THE TEN PLAGUES OF EGYPT · film driver (opening preview). One shot per frame (src/eg_open.js); the LOCKED
+// THE TEN PLAGUES OF EGYPT · film driver (opening preview V2). One shot per frame (src/eg_shots.js); the LOCKED
 // soundtrack EGYPT_A_PHARAOHS_CURSE.wav is the clock (src/beat_map.js).
 // Adapted from The Boy Who Changed Medicine V2 (lt_main.js): per-shot post, the letter-drop title with a flare and a
 // light sweep, one steady caption band that never blinks on a cut, word-by-word narration subtitles.
@@ -35,10 +35,10 @@ function renderShotPost(dst, t) {
     dst.save(); dst.translate(W / 2, H * 0.45); dst.scale(z, z); dst.translate(-W / 2, -H * 0.45); dst.drawImage(SCENE, 0, 0); dst.restore();
     return sh;
 }
-// ---------------------------------------------------------------- the title: the drop (3.582) → 5.84, gone by 6.24 (before the 6.269 cut)
+// ---------------------------------------------------------------- the title: the drop (3.582) → 4.60, gone by 4.88 (before the 4.925 cut); V2 brief: ≈1.3 s
 // letters drop in one by one with a crimson-gold flare, a light sweep runs across the gold, a winged sun disc opens
 // above, the subtitle is typed: "According to the Book of Exodus." (the biblical account, not verified history)
-const TITLE_L = [['THE 10 PLAGUES', 96, -58], ['OF EGYPT', 120, 62]], TITLE_Y = 380, TITLE_T1 = 5.84;
+const TITLE_L = [['THE 10 PLAGUES', 96, -58], ['OF EGYPT', 120, 62]], TITLE_Y = 380, TITLE_T1 = 4.60, TITLE_OUT = 0.28;
 function titleLetters(ctx) {
     const out = []; let n = 0;
     TITLE_L.forEach(([ln, size0, yy], li) => { let size = size0;
@@ -68,12 +68,12 @@ function egWingedSun(ctx, x, y, s, open, a) {
     ctx.restore();
 }
 function drawFilmTitle(ctx, t) {
-    const t0 = DROP, t1 = TITLE_T1; if (t < t0 - 0.01 || t > t1 + 0.6) return;
+    const t0 = DROP, t1 = TITLE_T1; if (t < t0 - 0.01 || t > t1 + TITLE_OUT + 0.02) return;
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-    const bandA = easeOut(span(t, t0, t0 + 0.18), 2) * (1 - easeIn(span(t, t1, t1 + 0.4), 2));
+    const bandA = easeOut(span(t, t0, t0 + 0.18), 2) * (1 - easeIn(span(t, t1, t1 + TITLE_OUT), 2));
     const y = TITLE_Y, g = ctx.createLinearGradient(0, y - 300, 0, y + 300); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.28, `rgba(6,8,26,${0.62 * bandA})`); g.addColorStop(0.72, `rgba(6,8,26,${0.62 * bandA})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y - 300, W, 600);
     ctx.translate(W / 2, y); const drift = 1 + 0.025 * span(t, t0, t1); ctx.scale(drift, drift);
-    const outA = 1 - easeIn(span(t, t1, t1 + 0.4), 2);
+    const outA = 1 - easeIn(span(t, t1, t1 + TITLE_OUT), 2);
     // flare on the drop: a horizontal crimson-gold streak and a bloom
     const fl = Math.exp(-Math.max(0, t - t0) / 0.2) * (t >= t0 ? 1 : 0);
     if (fl > 0.01) {
@@ -83,11 +83,11 @@ function drawFilmTitle(ctx, t) {
         glow(ctx, 0, 0, 460 * (1 + 0.5 * (1 - fl)), '#ffb070', 0.5 * fl); ctx.restore();
     }
     // the winged sun opens above the title
-    const wo = easeOut(span(t, t0 + 0.05, t0 + 0.6), 3);
+    const wo = easeOut(span(t, t0 + 0.04, t0 + 0.45), 3);
     if (wo > 0.01) egWingedSun(ctx, 0, -200, 0.95, wo, outA * clamp(wo * 2));
-    const L = titleLetters(ctx), swX = lerp(-700, 700, easeInOut(span(t, t0 + 0.5, t0 + 1.15), 2));
+    const L = titleLetters(ctx), swX = lerp(-700, 700, easeInOut(span(t, t0 + 0.35, t0 + 0.9), 2));
     for (const q of L) {
-        const d0 = t0 + 0.022 * q.n, k = span(t, d0, d0 + 0.26), land = backOut(k, 2.2), al = easeOut(clamp(k * 3), 2);
+        const d0 = t0 + 0.016 * q.n, k = span(t, d0, d0 + 0.22), land = backOut(k, 2.2), al = easeOut(clamp(k * 3), 2);
         const a = al * outA; if (a <= 0.003) continue;
         const r2 = hash(q.n * 5.91 + 2);
         const yy = q.y - 80 * (1 - land), sc = 1 + 0.6 * (1 - land), rot = (1 - land) * (r2 - 0.5) * 0.5;
@@ -101,10 +101,10 @@ function drawFilmTitle(ctx, t) {
     const ra = easeOut(span(t, t0 + 0.14, t0 + 0.5), 3) * outA, rw = 330 * ra;
     ctx.globalAlpha = ra; ctx.strokeStyle = '#f2c063'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-rw, 140); ctx.lineTo(rw, 140); ctx.stroke();
     ctx.fillStyle = '#f2c063'; for (const sx of [-rw, rw]) { ctx.save(); ctx.translate(sx, 140); ctx.rotate(Math.PI / 4); ctx.fillRect(-6, -6, 12, 12); ctx.restore(); }
-    const sub = 'According to the Book of Exodus.', nC = Math.floor(clamp(span(t, t0 + 0.4, t0 + 1.2)) * sub.length + 1e-6), shown = sub.slice(0, nC);
+    const sub = 'According to the Book of Exodus.', nC = Math.floor(clamp(span(t, t0 + 0.26, t0 + 0.62)) * sub.length + 1e-6), shown = sub.slice(0, nC);
     ctx.font = '800 44px Inter'; const full = ctx.measureText(sub).width, wS = ctx.measureText(shown).width, sx0 = -full / 2;
     ctx.textAlign = 'left'; ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.globalAlpha = outA; ctx.strokeText(shown, sx0, 196); ctx.fillStyle = '#f3e6cc'; ctx.fillText(shown, sx0, 196);
-    if (nC < sub.length && t > t0 + 0.38) { ctx.fillStyle = '#f2c063'; ctx.fillRect(sx0 + wS + 4, 172, 5, 46); }
+    if (nC < sub.length && t > t0 + 0.24) { ctx.fillStyle = '#f2c063'; ctx.fillRect(sx0 + wS + 4, 172, 5, 46); }
     ctx.restore();
 }
 // ---------------------------------------------------------------- the plague label (a cartouche), from caption 1 on
@@ -156,12 +156,13 @@ window.renderFrame = function (t) {
     drawCapBand(octx, t);
     for (const c of CAPS) drawCaption(octx, t, c);
     // frame 0 rises out of black within 4 frames (no slow intro)
-    const d = (1 - span(t, 0, 0.07)) * 0.6;
+    const d = (1 - span(t, 0, 0.05)) * 0.22;
     if (d > 0.002) { octx.setTransform(1, 0, 0, 1, 0, 0); octx.fillStyle = `rgba(4,4,10,${d})`; octx.fillRect(0, 0, W, H); }
 };
 // ---------------------------------------------------------------- captions (one idea each; 10–15 chars/s)
 // the narration line, word by word on the voice's measured onsets ("ten" lands on bar 1 beat 4, "ancient" on bar 2
-// beat 2), then one caption per beat of story. Never changed on a cut frame (cuts: 1.791 2.687 3.582 6.269 8.507).
+// beat 2), then one caption per beat of story. Never changed on a cut frame (V2 cuts: 1.791 2.687 3.582 4.925 6.269
+// 7.164 8.507 9.403).
 function egCaptions() {
     const R = '#ff5a46';
     cap(0.16, 2.15, ['According to Exodus,', 'ten plagues struck'], ['plagues'], { hlCol: R, wordTimes: [[0.17, 0.62, 0.76], [1.34, 1.55, 2.0]] });

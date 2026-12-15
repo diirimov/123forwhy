@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>EGYPT world lab v2</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_body.js"></script><script src="../src/eg_water.js"></script><script src="../src/eg_world.js"></script>
+<script>
+window.ready = Promise.resolve();
+window.renderFrame = function (t) {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d'); ctx.setTransform(1,0,0,1,0,0);
+  const mode = Math.floor(t / 100), tt = t % 100, t0 = performance.now();
+  let cam, o = {};
+  if (mode === 0) { cam = egCam({ x: 300, z: -90, h: 92, f: 1120, hy: 640 }); o = { front: x => 2600 - x * 900, zNear: cam.z + 150 }; }
+  if (mode === 1) { cam = egCam({ x: 60, z: -1000, h: 560, f: 1300, hy: 470 }); o = { front: x => 1600 - x * 1100 }; }
+  if (mode === 2) { const X0 = egRiverX(0) + EG_RW / 2 + 12; cam = egCam({ x: X0, z: -40, h: 4, f: 1000, hy: 760 }); o = { front: x => 300 - x * 60 }; }
+  if (mode === 3) { const X0 = egRiverX(200) - EG_RW / 2 - 14; cam = egCam({ x: X0, z: 120, h: 9, f: 1050, hy: 720 }); o = { front: x => 900 - x * 120 }; }
+  if (mode === 4) { cam = egCam({ x: 420, z: -260, h: 160, f: 1200, hy: 560 }); o = { front: x => 1800 - x * 900 }; }
+  egWorld(ctx, cam, tt, o);
+  ctx.fillStyle = '#fff'; ctx.font = '28px sans-serif'; ctx.fillText((performance.now() - t0).toFixed(0) + ' ms ' + (window.__egWaterErr || ''), 20, 1890);
+};
+</script></body></html>

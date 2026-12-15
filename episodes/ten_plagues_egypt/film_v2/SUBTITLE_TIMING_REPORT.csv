@@ -1,0 +1,5 @@
+n,section,in,out,dur,lines,words,chars,cps,gap,text,issues
+1,INTRO HOOK,0.160,2.150,1.990,2,6,39,19.60,0.160,"According to Exodus, ten plagues struck","short<2.1s; fast>15cps"
+2,INTRO HOOK,2.250,3.420,1.170,1,2,14,11.97,0.100,"ancient Egypt.","short<2.1s; <4 words"
+3,MAIN DANCE 1,6.360,8.410,2.050,1,5,25,12.20,2.940,"The Nile turned to blood.","short<2.1s"
+4,MAIN DANCE 1,8.600,10.640,2.040,1,4,25,12.25,0.190,"Pharaoh would not listen.","short<2.1s"

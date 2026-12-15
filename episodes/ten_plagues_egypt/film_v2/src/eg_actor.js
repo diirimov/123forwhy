@@ -257,18 +257,18 @@ function egHalf(ctx, x, y, s, P, pose, Lt, t, o = {}) {
         // joins the chest without a patch; inked only along the outside)
         { let da = ua - Math.PI / 2; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU; da = Math.PI / 2 + clamp(da, -1.2, 1.2) * 0.5;
           const ux = Math.cos(da), uy = Math.sin(da), nX = -uy * -sd, nY = ux * -sd;   // n: outward (away from the neck)
-          const P_ = (kn, ku) => [j0[0] + nX * r0 * kn + ux * r0 * ku, j0[1] + nY * r0 * kn + uy * r0 * ku];
+          const dk = fem ? 0.86 : child ? 0.9 : 1, P_ = (kn, ku) => [j0[0] + nX * r0 * kn * dk + ux * r0 * ku * dk, j0[1] + nY * r0 * kn * dk + uy * r0 * ku * dk];
           const pts = [P_(0.1, -1.0), P_(0.95, -0.45), P_(1.06, 0.45), P_(0.78, 1.35), P_(0.3, 2.0), P_(-0.4, 1.35), P_(-0.9, 0.3), P_(-0.7, -0.6)];
           smoothPath(ctx, pts, true, 0.6);
           const g0 = P_(1.1, 0.6), g1 = P_(-1.1, 0.6), lit = sd * lx < 0;
           ctx.fillStyle = lg(ctx, g0[0], g0[1], g1[0], g1[1], lit ? [[0, tint(sk.base, 0.18, S.light)], [0.45, sk.base], [1, shade(sk.base, 0.25)]] : [[0, shade(sk.base, 0.4)], [0.5, shade(sk.base, 0.12)], [1, sk.base]]); ctx.fill();
-          ctx.fillStyle = rg(ctx, P_(-0.2, 1.7)[0], P_(-0.2, 1.7)[1], 4, r0 * 0.9, [[0, col(S.dark, 0.2)], [1, col(S.dark, 0)]]); ctx.fill();
+          ctx.fillStyle = rg(ctx, P_(-0.2, 1.7)[0], P_(-0.2, 1.7)[1], 4, r0 * 0.9, [[0, col(S.dark, 0.08)], [1, col(S.dark, 0)]]); ctx.fill();
           ctx.strokeStyle = col(EG_INK, 0.55); ctx.lineWidth = 2.6; ctx.beginPath(); smoothPathOpen(ctx, pts.slice(1, 5), 0.6); ctx.stroke();
-          ctx.strokeStyle = col(S.dark, 0.26); ctx.lineWidth = 2.2; ctx.beginPath(); smoothPathOpen(ctx, pts.slice(4, 7), 0.6); ctx.stroke(); }
+          ctx.strokeStyle = col(S.dark, 0.1); ctx.lineWidth = 2; ctx.beginPath(); smoothPathOpen(ctx, pts.slice(4, 6), 0.6); ctx.stroke(); }
         if (P.armlets) { egBand(ctx, j0[0], j0[1], el[0], el[1], 0.5, r0 * 1.03, 13, EG_GOLD, EG_LAPIS); egBand(ctx, el[0], el[1], wr[0], wr[1], 0.86, r0 * 0.6, 16, EG_GOLD, EG_TURQ); }
         else if (P.bracelets || fem) egBand(ctx, el[0], el[1], wr[0], wr[1], 0.86, r0 * 0.56, 8, P.bracelets || EG_GOLD, fem ? EG_TURQ : null);
         // the women's linen sleeve: a short tube round the upper arm with a flared hem, over the shoulder cap
-        if (A.sleeve ?? (at === 'robe' || at === 'sheath')) { const ln = P.linen || EG_LINEN, LS = { base: ln, light: '#ffffff', dark: '#5a4a56' };
+        if (A.sleeve ?? (at === 'robe')) { const ln = P.linen || EG_LINEN, LS = { base: ln, light: '#ffffff', dark: '#5a4a56' };
             const e = [lerp(j0[0], el[0], 0.3), lerp(j0[1], el[1], 0.3)], ux = Math.cos(ua), uy = Math.sin(ua); let nX = -uy, nY = ux; if (nX * sd - nY < 0) { nX = -nX; nY = -nY; }
             const s0 = [j0[0] - ux * r0 * 0.3 + nX * r0 * 0.15, j0[1] - uy * r0 * 0.3 + nY * r0 * 0.15];
             const lm = egLimb(ctx, s0[0], s0[1], e[0], e[1], r0 * 1.06, r0 * 1.14, r0 * 0.05, LS, lx, { lw: 2.2 });

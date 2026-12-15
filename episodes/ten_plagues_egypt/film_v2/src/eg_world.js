@@ -138,6 +138,28 @@ function egCity(seed = 1) {
         obs.push({ type: 'pad', X, Z: Z - 40 * s, w: 26 * s, d: 200 * s, seed: Z });
     }
     const inTemple = (X, Z) => { for (const tp of EG_TEMPLES) { const tx = egTempleX(tp), s = tp[2]; if (Math.abs(Z - tp[0] - 20 * s) < 170 * s && Math.abs(X - tx) < 120 * s) return true; if (Math.abs(X - tx) < 24 * s && Z < tp[0] && Z > tp[0] - 260 * s) return true; } return false; };
+    // V2: real streets (cross streets down to the quay, one avenue parallel to the river) and villa gardens with pools,
+    // reserved before the houses so that the houses keep out of them
+    const streets = [], gardens = [];
+    for (const sd of [-1, 1]) { for (let Z = -1650; Z < 5000; Z += 120 + r() * 90) streets.push({ sd, z0: Z, z1: Z + 7 + r() * 4, l0: 0, l1: 1e4 });
+        streets.push({ sd, z0: -1e4, z1: 1e4, l0: 96 + (sd > 0 ? 14 : 0), l1: 105 + (sd > 0 ? 14 : 0) }); }
+    for (let i = 0; i < 70; i++) { const sd = r() < 0.5 ? -1 : 1, Z = -1500 + r() * 5600, cw = egCityW(Z, sd); if (cw < 80) continue;
+        const L = 40 + r() * (cw - 70), X = bank(Z, sd) + sd * L, w = 26 + r() * 16, d = 24 + r() * 14; if (inTemple(X, Z) || inTemple(X, Z + d)) continue;
+        gardens.push({ sd, X, Z, w, d }); }
+    const inStreet = (sd, L, Z, w, d) => streets.some(q => q.sd === sd && Z + d > q.z0 && Z < q.z1 && L + w / 2 > q.l0 && L - w / 2 < q.l1);
+    const inGarden = (X, Z, w, d) => gardens.some(g => Math.abs(X - g.X) < (w + g.w) / 2 + 1 && Z + d > g.Z - 1 && Z < g.Z + g.d + 1);
+    for (const q of streets) { if (q.z1 - q.z0 > 1000) { for (let Z = -1700; Z < 5000; Z += 40) { const cw = egCityW(Z, q.sd); if (cw < q.l1 + 10) continue;
+            obs.push({ type: 'pad', X: bank(Z + 20, q.sd) + q.sd * (q.l0 + q.l1) / 2, Z: Z + 20, w: q.l1 - q.l0, d: 40, c: '#d6b07c' }); } }
+        else { const Zc = (q.z0 + q.z1) / 2, cw = egCityW(Zc, q.sd); if (cw < 20) continue; obs.push({ type: 'pad', X: bank(Zc, q.sd) + q.sd * (cw / 2 + 4), Z: Zc, w: cw + 8, d: q.z1 - q.z0, c: '#d6b07c' }); } }
+    for (const g of gardens) {
+        obs.push({ type: 'pad', X: g.X, Z: g.Z + g.d / 2, w: g.w - 1.4, d: g.d - 1.4, c: '#5e8a36' });
+        obs.push({ type: 'pad', X: g.X, Z: g.Z + g.d / 2 + 0.01, w: g.w * 0.36, d: g.d * 0.34, c: '#3a7a92', pool: 1 });
+        obs.push({ type: 'wall', X: g.X, Z: g.Z + g.d / 2, w: g.w, d: g.d, c: r() < 0.5 ? '#efe4cc' : '#dcb886', seed: Math.floor(r() * 1e6) });
+        for (const u of [-0.36, -0.12, 0.12, 0.36]) for (const v of [-0.38, 0.38]) obs.push({ type: 'tree', X: g.X + u * g.w, Z: g.Z + g.d / 2 + v * g.d, s: 0.75 + r() * 0.25, seed: Math.floor(r() * 1e6) });
+        obs.push({ type: 'house', X: g.X + (r() - 0.5) * g.w * 0.3, Z: g.Z + g.d * 0.78, w: g.w * 0.55, d: g.d * 0.2, h: 6 + r() * 2, c: '#f2e8d4', seed: Math.floor(r() * 1e6), roofJ: true, portico: true });
+    }
+    const district = (Z, sd) => { const q = fbm(Z / 420 + sd * 13.7, 5) * 0.5 + 0.5; return q < 0.46 ? 0 : q < 0.62 ? 1 : 2; };
+    const PAL = [['#c99a62', '#b88250', '#d4aa70', '#a8744a', '#dcb882'], ['#ece0c6', '#e2d2b0', '#f2e8d4', '#d8c09a', '#c8a072'], ['#d6a684', '#c48c6a', '#e0b894', '#b87a5a', '#e8cfa8']];
     // houses in blocks separated by streets (lanes along Z every block, cross streets every ~70 m)
     for (const sd of [-1, 1]) for (let Z0 = -1700; Z0 < 5200; Z0 += 52 + r() * 30) {
         const cw = egCityW(Z0, sd); if (cw < 20) continue;
@@ -146,9 +168,10 @@ function egCity(seed = 1) {
             for (let j = 0; j < n; j++) {
                 const Z = Z0 + r() * bz, L = L0 + r() * bl, X = bank(Z, sd) + sd * L;
                 if (inTemple(X, Z) || r() < 0.06) continue;
-                const kind = r(), c = kind < 0.4 ? '#ece0c6' : kind < 0.66 ? '#dcb27c' : kind < 0.86 ? '#c08656' : kind < 0.95 ? '#e8cfa0' : '#b87a4c';
-                const big = r() < 0.1;
-                obs.push({ type: 'house', X, Z, w: (7 + r() * 8) * (big ? 1.8 : 1), d: (7 + r() * 8) * (big ? 1.6 : 1), h: 4.5 + r() * 6 + (big ? 4 : 0), c, seed: Math.floor(r() * 1e6), canopy: r() < 0.35, stair: r() < 0.3, roofJ: r() < 0.5 });
+                const c = PAL[district(Z, sd)][Math.floor(r() * 5)];
+                const big = r() < 0.1, hw = (7 + r() * 8) * (big ? 1.8 : 1), hd = (7 + r() * 8) * (big ? 1.6 : 1);
+                if (inStreet(sd, L, Z, hw, hd) || inGarden(X, Z, hw, hd)) continue;
+                obs.push({ type: 'house', X, Z, w: hw, d: hd, h: 4.5 + r() * 6 + (big ? 4 : 0), c, seed: Math.floor(r() * 1e6), canopy: r() < 0.35, stair: r() < 0.3, roofJ: r() < 0.5, mat: r() < 0.4, linen: r() < 0.16 });
             }
         }
     }
@@ -159,6 +182,27 @@ function egCity(seed = 1) {
     for (let i = 0; i < 260; i++) { const sd = r() < 0.5 ? -1 : 1, Z = -1700 + r() * 4400, X = bank(Z, sd) + sd * r() * egCityW(Z, sd); if (!inTemple(X, Z)) obs.push({ type: 'palm', X, Z, s: 0.9 + r() * 0.4, seed: Math.floor(r() * 1e6) }); }
     // boats on the river
     for (let i = 0; i < 34; i++) { const Z = -1500 + i * 190 + r() * 120; obs.push({ type: 'boat', X: egRiverX(Z) + (r() - 0.5) * EG_RW * 0.75, Z, s: 0.8 + r() * 0.6, sail: r() < 0.6, seed: i, v: (r() - 0.5) * 3 }); }
+    // V2: variety among the houses: sycamores in lanes and yards, courtyard enclosures, granary rows
+    for (const sd of [-1, 1]) for (let Z0 = -1600; Z0 < 4200; Z0 += 22 + r() * 34) {
+        const cw = egCityW(Z0, sd); if (cw < 30) continue;
+        const L = 20 + r() * (cw - 20), X = bank(Z0, sd) + sd * L; if (inTemple(X, Z0)) continue;
+        const kind = r();
+        if (kind < 0.45) obs.push({ type: 'tree', X, Z: Z0, s: 0.9 + r() * 0.6, seed: Math.floor(r() * 1e6) });
+        else if (kind < 0.62) { const w = 16 + r() * 10, d = 14 + r() * 8; obs.push({ type: 'wall', X, Z: Z0, w, d, c: r() < 0.6 ? '#f0e4cc' : '#d8b080', seed: Math.floor(r() * 1e6) }); obs.push({ type: 'tree', X: X + (r() - 0.5) * w * 0.4, Z: Z0 + (r() - 0.5) * d * 0.3, s: 0.9 + r() * 0.3, seed: Math.floor(r() * 1e6) }); }
+        else if (kind < 0.7) obs.push({ type: 'granary', X, Z: Z0, n: 3 + Math.floor(r() * 3), dir: sd, seed: Math.floor(r() * 1e6) });
+    }
+    // the quay market (both banks near the palace, where the opening's street-level shots stand)
+    for (const sd of [-1, 1]) for (let Z = -260; Z < 1400; Z += 7 + r() * 9) { if (r() < 0.35) continue;
+        obs.push({ type: 'stall', X: bank(Z, sd) + sd * (9 + r() * 7), Z, c1: ['#b8402c', '#2a5aa0', '#c8962e', '#2f8a7a', '#8a3a6a'][Math.floor(r() * 5)], seed: Math.floor(r() * 1e6) }); }
+    for (const sd of [-1, 1]) for (let Z = -300; Z < 3000; Z += 60 + r() * 110) obs.push({ type: 'jetty', sd, Z, L: 8 + r() * 14, seed: Math.floor(r() * 1e6) });
+    // people walking the quays (up and downstream) and carrying jars
+    for (let i = 0; i < 150; i++) { const sd = r() < 0.5 ? -1 : 1, fem = r() < 0.5;
+        obs.push({ type: 'walker', bank: true, sd, off: 2 + r() * 14, Z: -250 + r() * 1800, L: 40 + r() * 60, v: (r() < 0.5 ? -1 : 1) * (1.0 + r() * 0.6), ph: r() * 60, s: 0.92 + r() * 0.16, fem, jar: r() < 0.3,
+            skin: ['#9a5c36', '#b77c4c', '#a2683e', '#7e4a2a', '#c08a5c'][Math.floor(r() * 5)], lin: ['#efe6d2', '#e8dcc0', '#f2ecde', '#d8c8a8'][Math.floor(r() * 4)], seed: Math.floor(r() * 1e6) }); }
+    // painted fronts and porticoes on a share of the houses
+    for (const ob of obs) if (ob.type === 'house') { const q = hash(ob.seed * 0.37); ob.frieze = q < 0.3; ob.portico = ob.portico || (q > 0.86 && ob.w > 9); }
+    // hearth smoke rising from courtyards (thin, drifting downwind)
+    for (let i = 0; i < 30; i++) { const sd = r() < 0.5 ? -1 : 1, Z = -900 + r() * 3600, X = bank(Z, sd) + sd * r() * egCityW(Z, sd); obs.push({ type: 'smoke', X, Z, s: 0.7 + r() * 0.6, seed: Math.floor(r() * 1e6) }); }
     obs.sort((a, b) => b.Z - a.Z);
     return EG_CITY[seed] = obs;
 }
@@ -295,7 +339,7 @@ function egHouse(ctx, cam, o, t) {
     else if (X + w / 2 < cam.x) { ctx.fillStyle = egFace(o.c, 'right', hz); pathPts(ctx, [FBR, BBR, BTR, FTR]); ctx.fill(); }
     ctx.fillStyle = egFace(o.c, 'front', hz); pathPts(ctx, [FBL, FBR, FTR, FTL]); ctx.fill();
     if (cam.h > h) { ctx.fillStyle = egFace(o.c, 'roof', hz); pathPts(ctx, [FTL, FTR, BTR, BTL]); ctx.fill();
-        if (k > 1.0) {
+        if (k > 0.7) {
             // the parapet: a darker inner roof (the roof sits a little below the wall tops)
             const ins = 0.7, rt = [egP(cam, X - w / 2 + ins, h - 0.1, Z + ins), egP(cam, X + w / 2 - ins, h - 0.1, Z + ins), egP(cam, X + w / 2 - ins, h - 0.1, Z + d - ins), egP(cam, X - w / 2 + ins, h - 0.1, Z + d - ins)];
             if (rt.every(Boolean)) { ctx.fillStyle = egFace(ttHex(mix(o.c, '#6a4a3a', 0.25)), 'roof', hz); pathPts(ctx, rt); ctx.fill(); }
@@ -303,6 +347,9 @@ function egHouse(ctx, cam, o, t) {
             // a roof hut / wind-catcher (as in New Kingdom house paintings), jars, a palm-mat canopy
             if (o.roofJ) { const hx = X + (r() - 0.5) * w * 0.5, hzz = Z + d * (0.35 + r() * 0.4), hw = 2.2 + r() * 1.6, hh = 2 + r() * 1.4;
                 egHouse(ctx, cam, { X: hx, Z: hzz, w: hw, d: hw, y0: h - 0.1, h: h + hh, c: o.c, seed: o.seed + 1, sub: 1 }, t); }
+            if (o.mat) { const mx = X + (r() - 0.5) * w * 0.3, mz = Z + d * (0.2 + r() * 0.3), mw = w * 0.4, md = d * 0.35, M = [egP(cam, mx - mw / 2, h + 1.8, mz), egP(cam, mx + mw / 2, h + 1.8, mz), egP(cam, mx + mw / 2, h + 1.8, mz + md), egP(cam, mx - mw / 2, h + 1.8, mz + md)];
+                if (M.every(Boolean)) { ctx.fillStyle = egMix('#8a6438', hz); pathPts(ctx, M); ctx.fill(); ctx.fillStyle = col(EGC.shadow, 0.22 * (1 - hz)); const sh = M.map(q => [q[0] + 1.6 * q[2], q[1] + 1.8 * q[2]]); pathPts(ctx, sh); ctx.fill(); } }
+            if (o.linen) { const lc = ['#f4efe4', '#2a5aa0', '#b8402c', '#e8d080'][o.seed % 4]; for (let q = 0; q < 3; q++) { const p = egP(cam, X + (q - 1) * w * 0.22, h + 1.2, Z + d * 0.6); if (p) { ctx.fillStyle = egMix(q === 1 ? lc : '#f4efe4', hz); ctx.fillRect(p[0] - 0.9 * p[2], p[1] - 0.6 * p[2], 1.8 * p[2], 1.4 * p[2]); } } }
             if (k > 1.6) { ctx.fillStyle = col('#7a4a2a', 0.7 * (1 - hz)); for (let q = 0; q < 2 + Math.floor(r() * 3); q++) { const p = egP(cam, X + (r() - 0.5) * w * 0.7, h, Z + d * (0.15 + r() * 0.6)); if (p) { ellipse(ctx, p[0], p[1] - 0.4 * p[2], 0.45 * p[2], 0.55 * p[2]); ctx.fill(); } } }
         }
     }
@@ -314,6 +361,19 @@ function egHouse(ctx, cam, o, t) {
         ctx.fillStyle = col('#2a1a18', 0.75 * (1 - hz));
         for (let i = 0; i < nw_; i++) { if (r() < 0.3) continue; const u = (i + 0.5) / nw_, x = lerp(FTL[0], FTR[0], u), y = lerp(FTL[1], FBL[1], 0.28); ctx.fillRect(x - 0.7 * k, y, 1.4 * k, 1.0 * k); }
         const du = 0.2 + r() * 0.6, dx = lerp(FBL[0], FBR[0], du); ctx.fillRect(dx - 0.8 * k, FBL[1] - 2.4 * k, 1.6 * k, 2.4 * k);
+        if (o.frieze) { const cs = ['#1f3f94', '#b8402c', '#e2b046', '#2fa6a0'], nb = Math.max(4, Math.floor(w * 1.2));
+            for (let i = 0; i < nb; i++) { const u0 = i / nb, u1 = (i + 0.8) / nb, yA = lerp(FTL[1], FBL[1], 0.06), yB = lerp(FTL[1], FBL[1], 0.13);
+                ctx.fillStyle = egMix(cs[(i + (o.seed % 4)) % 4], hz); ctx.fillRect(lerp(FTL[0], FTR[0], u0), yA, (FTR[0] - FTL[0]) * (u1 - u0), yB - yA); } }
+        if (o.portico) { const nc = 4; for (let i = 0; i < nc; i++) { const u = (i + 0.5) / nc, xx = lerp(FBL[0], FBR[0], u), cw_ = 0.5 * k;
+            ctx.fillStyle = egMix('#3a2a2a', hz); ctx.fillRect(lerp(FBL[0], FBR[0], u - 0.5 / nc) + cw_, lerp(FTL[1], FBL[1], 0.35), (FBR[0] - FBL[0]) / nc - 2 * cw_, (FBL[1] - FTL[1]) * 0.65);
+            ctx.fillStyle = egMix('#fff0d8', hz); ctx.fillRect(xx - cw_, lerp(FTL[1], FBL[1], 0.3), 2 * cw_, (FBL[1] - FTL[1]) * 0.7); } }
+        if (k > 5 && !EG_MIRROR) { const rr = rngFrom(o.seed + 5), fh = FBL[1] - FTL[1], fw = FBR[0] - FBL[0];
+            ctx.fillStyle = col('#5a3a24', 0.16); ctx.fillRect(FBL[0], FBL[1] - fh * 0.08, fw, fh * 0.08);
+            for (let q = 0; q < 2; q++) { const cx_ = q ? FBR[0] - fw * (0.02 + rr() * 0.1) : FBL[0] + fw * (0.02 + rr() * 0.1), py = FBL[1] - fh * (0.1 + rr() * 0.25), pw = fw * (0.05 + rr() * 0.05), ph_ = fh * (0.08 + rr() * 0.08);
+                const pts_ = []; for (let a_ = 0; a_ < 9; a_++) { const an = a_ / 9 * TAU, rad = 0.65 + rr() * 0.5; pts_.push([cx_ + Math.cos(an) * pw * rad, py + Math.sin(an) * ph_ * rad]); }
+                ctx.fillStyle = col('#9a6a44', 0.3); smoothPath(ctx, pts_, true, 0.5); ctx.fill();
+                ctx.save(); smoothPath(ctx, pts_, true, 0.5); ctx.clip(); ctx.strokeStyle = col('#5a3624', 0.3); ctx.lineWidth = 1; ctx.beginPath(); for (let b_ = -3; b_ <= 3; b_++) { const yy = py + b_ * ph_ * 0.28; ctx.moveTo(cx_ - pw * 1.2, yy); ctx.lineTo(cx_ + pw * 1.2, yy); for (let c_ = -2; c_ <= 2; c_++) { const xx = cx_ + (c_ + (b_ & 1) * 0.5) * pw * 0.5; ctx.moveTo(xx, yy); ctx.lineTo(xx, yy + ph_ * 0.28); } } ctx.stroke(); ctx.restore(); }
+            ctx.fillStyle = col('#3a2418', 0.5); ctx.fillRect(dx - 1.1 * k, FBL[1] - 2.6 * k, 2.2 * k, 0.25 * k); }
         if (o.canopy) { const a = egP(cam, X - w * 0.3, h, Z + 0.5), b = egP(cam, X + w * 0.1, h, Z + 0.5); if (a && b) { ctx.fillStyle = egMix('#8a6a3a', hz); ctx.fillRect(a[0], a[1] - 2.2 * k, b[0] - a[0], 0.6 * k); ctx.strokeStyle = egMix('#5a4028', hz); ctx.lineWidth = Math.max(1, 0.2 * k); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(a[0], a[1] - 2.2 * k); ctx.moveTo(b[0], b[1]); ctx.lineTo(b[0], b[1] - 2.2 * k); ctx.stroke(); } }
         if (o.stair) { ctx.strokeStyle = col(EGC.shadow, 0.35); ctx.lineWidth = Math.max(1, 0.3 * k); ctx.beginPath(); ctx.moveTo(FBR[0] - 0.5 * k, FBR[1]); ctx.lineTo(FTR[0] - 3 * k, FTR[1]); ctx.stroke(); }
     }
@@ -321,7 +381,9 @@ function egHouse(ctx, cam, o, t) {
 function egPad(ctx, cam, o, t) {
     const z0 = Math.max(o.Z - o.d / 2, cam.z + 20), z1 = o.Z + o.d / 2; if (z1 <= z0) return;
     const P = [egP(cam, o.X - o.w / 2, 0, z0), egP(cam, o.X + o.w / 2, 0, z0), egP(cam, o.X + o.w / 2, 0, z1), egP(cam, o.X - o.w / 2, 0, z1)]; if (P.some(p => !p)) return;
-    ctx.fillStyle = egMix('#e8d0a0', egHaze(cam, o.Z)); pathPts(ctx, P); ctx.fill();
+    const hz = egHaze(cam, o.Z); ctx.fillStyle = egMix(o.c || '#e8d0a0', hz); pathPts(ctx, P); ctx.fill();
+    if (o.pool) { ctx.fillStyle = col('#bfe8f0', 0.35 * (1 - hz)); ctx.fillRect(Math.min(P[3][0], P[2][0]), P[3][1], Math.abs(P[2][0] - P[3][0]), Math.max(1, (P[0][1] - P[3][1]) * 0.18));
+        ctx.strokeStyle = egMix('#e8dcc0', hz); ctx.lineWidth = Math.max(1, 0.4 * P[0][2]); pathPts(ctx, P); ctx.stroke(); }
 }
 function egPylon(ctx, cam, o, t) {
     // two battered towers with a cavetto cornice, a gate between them; painted reliefs; flagpoles with pennants
@@ -465,6 +527,93 @@ function egBoat(ctx, cam, o, t, front) {
     // two boatmen
     if (k > 0.5) for (const q of [-0.5, 0.55]) { const px = x + q * L_; ctx.fillStyle = egMix('#5a3018', hz); ctx.fillRect(px - 0.3 * k, y - 2.4 * k, 0.6 * k, 1.8 * k); ellipse(ctx, px, y - 2.7 * k, 0.33 * k, 0.36 * k); ctx.fill(); ctx.fillStyle = egMix('#efe6d2', hz); ctx.fillRect(px - 0.35 * k, y - 1.2 * k, 0.7 * k, 0.6 * k); }
 }
+// ---------------------------------------------------------------- V2: a varied, inhabited city
+// sycamore figs (round dark canopies, lit from the low western sun), beehive granaries, courtyard walls, quay markets
+// with striped awnings and goods, wooden jetties, people walking the quays and lanes, cloud shadows on the ground.
+function egTree(ctx, cam, o, t) {
+    const hz = egHaze(cam, o.Z), b = egP(cam, o.X, 0, o.Z); if (!b) return; const k = b[2] * o.s;
+    if (b[0] < -120 || b[0] > W + 120 || k < 0.08) return;
+    const r = rngFrom(o.seed), th = (2.6 + r() * 1.2) * k, R = (3.4 + r() * 1.6) * k, sw = Math.sin(t * 0.9 + o.seed) * 0.15 * k;
+    egShadowQuad(ctx, [b[0] - R * 0.6, b[1]], [b[0] + R * 0.6, b[1]], R * 2.2, hz);
+    ctx.strokeStyle = egMix('#4a3220', hz); ctx.lineWidth = Math.max(1, 0.6 * k); ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(b[0] + sw * 0.5, b[1] - th); ctx.stroke();
+    const cx = b[0] + sw, cy = b[1] - th - R * 0.55, n = 7;
+    const dk = egMix('#22391c', hz), md = egMix('#3a5a26', hz), lt = egMix('#7a9a44', hz);
+    for (let i = 0; i < n; i++) { const a = (i / n) * TAU + r(), rr = R * (0.45 + r() * 0.25); ctx.fillStyle = dk; ellipse(ctx, cx + Math.cos(a) * R * 0.5, cy + Math.sin(a) * R * 0.32, rr, rr * 0.8); ctx.fill(); }
+    for (let i = 0; i < n; i++) { const a = (i / n) * TAU + r(), rr = R * (0.32 + r() * 0.2); ctx.fillStyle = md; ellipse(ctx, cx + Math.cos(a) * R * 0.38 - R * 0.08, cy + Math.sin(a) * R * 0.25 - R * 0.1, rr, rr * 0.78); ctx.fill(); }
+    if (k > 0.35) for (let i = 0; i < 5; i++) { const rr = R * (0.16 + r() * 0.12); ctx.fillStyle = col(lt, 0.85); ellipse(ctx, cx - R * (0.2 + r() * 0.5), cy - R * (0.15 + r() * 0.35), rr, rr * 0.7); ctx.fill(); }
+}
+function egGranary(ctx, cam, o, t) {
+    const hz = egHaze(cam, o.Z);
+    for (let i = 0; i < o.n; i++) {
+        const X = o.X + (i - (o.n - 1) / 2) * 4.8 * o.dir, b = egP(cam, X, 0, o.Z + i * 0.4); if (!b) continue; const k = b[2];
+        if (b[0] < -60 || b[0] > W + 60) continue;
+        const R = 2.3 * k, hh = 5.2 * k;
+        egShadowQuad(ctx, [b[0] - R, b[1]], [b[0] + R, b[1]], hh * 1.1, hz);
+        ctx.fillStyle = lg(ctx, b[0] - R, 0, b[0] + R, 0, [[0, egMix('#fff2d8', hz)], [0.5, egMix('#e8d2a8', hz)], [1, egMix('#9a8070', hz)]]);
+        ctx.beginPath(); ctx.moveTo(b[0] - R, b[1]); ctx.lineTo(b[0] - R, b[1] - hh * 0.45); ctx.quadraticCurveTo(b[0] - R, b[1] - hh, b[0], b[1] - hh); ctx.quadraticCurveTo(b[0] + R, b[1] - hh, b[0] + R, b[1] - hh * 0.45); ctx.lineTo(b[0] + R, b[1]); ctx.closePath(); ctx.fill();
+        if (k > 0.5) { ctx.fillStyle = egMix('#4a3426', hz); ctx.fillRect(b[0] - 0.35 * k, b[1] - hh * 0.55, 0.7 * k, 0.8 * k); ctx.fillRect(b[0] - 0.4 * k, b[1] - hh - 0.25 * k, 0.8 * k, 0.4 * k); }
+    }
+}
+function egWall(ctx, cam, o, t) {   // a courtyard enclosure: a low whitewashed wall with a gate (drawn as four boxes)
+    const { X, Z, w, d } = o, hgt = 2.6, th = 0.6, c = o.c;
+    const parts = [[X, Z + d / 2 - th / 2, w, th], [X - w / 2 + th / 2, Z, th, d], [X + w / 2 - th / 2, Z, th, d], [X - w * 0.3, Z - d / 2 + th / 2, w * 0.4, th], [X + w * 0.3, Z - d / 2 + th / 2, w * 0.4, th]];
+    for (const [px, pz, pw, pd] of parts) egHouse(ctx, cam, { X: px, Z: pz - pd / 2, w: pw, d: pd, h: hgt, c, seed: o.seed, sub: 1 }, t);
+}
+function egStall(ctx, cam, o, t) {
+    const hz = egHaze(cam, o.Z), b = egP(cam, o.X, 0, o.Z); if (!b) return; const k = b[2];
+    if (b[0] < -150 || b[0] > W + 150 || k < 0.25) return;
+    const r = rngFrom(o.seed), w = (3.2 + r() * 1.6) * k, ph = 2.4 * k, flap = Math.sin(t * 2.3 + o.seed) * 0.12 * k;
+    // goods under the awning: jars, baskets of grain, onions, fish, linen bolts
+    for (let i = 0; i < 6; i++) { const gx = b[0] + (r() - 0.5) * w * 0.9, gy = b[1] - r() * 0.2 * k, kind = r(), sz = (0.3 + r() * 0.3) * k;
+        ctx.fillStyle = egMix(kind < 0.35 ? '#b8683a' : kind < 0.6 ? '#c8a050' : kind < 0.8 ? '#8a3a50' : '#e8dcc0', hz); ellipse(ctx, gx, gy - sz * 0.8, sz, sz * 0.9); ctx.fill(); }
+    // poles and the sloping striped linen canopy
+    ctx.strokeStyle = egMix('#5a3a20', hz); ctx.lineWidth = Math.max(1, 0.12 * k);
+    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(b[0] + sd * w / 2, b[1]); ctx.lineTo(b[0] + sd * w / 2, b[1] - ph); ctx.stroke(); }
+    const c1 = egMix(o.c1, hz), c2 = egMix('#efe4cc', hz), n = 6;
+    for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n, x0 = b[0] - w / 2 - 0.3 * k + (w + 0.6 * k) * u0, x1 = b[0] - w / 2 - 0.3 * k + (w + 0.6 * k) * u1;
+        ctx.fillStyle = i % 2 ? c1 : c2; ctx.beginPath(); ctx.moveTo(x0, b[1] - ph - 0.5 * k); ctx.lineTo(x1, b[1] - ph - 0.5 * k); ctx.lineTo(x1, b[1] - ph + 0.35 * k + flap); ctx.lineTo(x0, b[1] - ph + 0.35 * k + flap); ctx.closePath(); ctx.fill(); }
+    ctx.fillStyle = col(EGC.shadow, 0.25 * (1 - hz)); ctx.fillRect(b[0] - w / 2, b[1] - ph + 0.35 * k + flap, w, 0.4 * k);
+}
+function egJetty(ctx, cam, o, t) {
+    const hz = egHaze(cam, o.Z), sd = o.sd, x0 = egRiverX(o.Z) + sd * EG_RW / 2, x1 = x0 - sd * o.L;
+    const P = [egP(cam, x0, 0.4, o.Z), egP(cam, x1, 0.4, o.Z), egP(cam, x1, 0.4, o.Z + 3), egP(cam, x0, 0.4, o.Z + 3)]; if (P.some(p => !p)) return;
+    ctx.fillStyle = egMix('#7a5634', hz); pathPts(ctx, P); ctx.fill(); ctx.strokeStyle = egMix('#3a2414', hz); ctx.lineWidth = Math.max(1, 0.12 * P[0][2]); ctx.stroke();
+    for (let q = 0; q <= 4; q++) { const X = lerp(x0, x1, q / 4), a = egP(cam, X, 0.4, o.Z), bb = egP(cam, X, -1.2, o.Z); if (a && bb) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(bb[0], bb[1]); ctx.stroke(); } }
+}
+// people: a walking figure ~1.7 m tall, legs swinging on a stride, linen kilt or dress, some carry jars on the head
+function egWalker(ctx, cam, o, t) {
+    const span_ = o.L, Zw = o.Z + ((o.v * t + o.ph) % span_ + span_) % span_ * Math.sign(o.v || 1) - (o.v < 0 ? span_ : 0);
+    const X = (o.bank ? egRiverX(Zw) + o.sd * (EG_RW / 2 + o.off) : o.X), b = egP(cam, X, 0, Zw); if (!b) return; const k = b[2];
+    if (k < 0.9 || k > 60 || b[0] < -40 || b[0] > W + 40) return;
+    const hz = egHaze(cam, Zw), ph = (Zw * 1.4 + o.seed) * 1.0, sw = Math.sin(ph) * 0.32, x = b[0], y = b[1], hgt = 1.7 * k * o.s;
+    const skin = egMix(o.skin, hz), lin = egMix(o.lin, hz);
+    ctx.strokeStyle = skin; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1, 0.12 * k);
+    for (const s_ of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x, y - hgt * 0.5); ctx.lineTo(x + Math.sin(sw * s_) * hgt * 0.32, y - Math.max(0, Math.cos(sw * s_)) * 0.02 * k); ctx.stroke(); }
+    ctx.fillStyle = lin; ctx.beginPath(); ctx.moveTo(x - hgt * 0.1, y - hgt * 0.6); ctx.lineTo(x + hgt * 0.1, y - hgt * 0.6); ctx.lineTo(x + hgt * (o.fem ? 0.14 : 0.12), y - hgt * (o.fem ? 0.08 : 0.32)); ctx.lineTo(x - hgt * (o.fem ? 0.14 : 0.12), y - hgt * (o.fem ? 0.08 : 0.32)); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = o.fem ? lin : skin; ctx.fillRect(x - hgt * 0.09, y - hgt * 0.84, hgt * 0.18, hgt * 0.26);
+    ctx.strokeStyle = skin; ctx.lineWidth = Math.max(1, 0.1 * k); ctx.beginPath(); ctx.moveTo(x - hgt * 0.08, y - hgt * 0.8); ctx.lineTo(x - hgt * 0.1 - Math.sin(sw) * hgt * 0.12, y - hgt * 0.52); ctx.stroke();
+    ctx.fillStyle = egMix('#140c0a', hz); ellipse(ctx, x, y - hgt * 0.92, hgt * 0.075, hgt * 0.085); ctx.fill();
+    if (o.jar) { ctx.fillStyle = egMix('#b8683a', hz); ellipse(ctx, x, y - hgt * 1.06, hgt * 0.08, hgt * 0.07); ctx.fill(); ctx.strokeStyle = skin; ctx.beginPath(); ctx.moveTo(x + hgt * 0.08, y - hgt * 0.8); ctx.lineTo(x + hgt * 0.07, y - hgt * 1.02); ctx.stroke(); }
+}
+function egSmoke(ctx, cam, o, t) {
+    const b = egP(cam, o.X, 6, o.Z); if (!b) return; const k = b[2] * o.s; if (k < 0.3 || b[0] < -200 || b[0] > W + 200) return;
+    const hz = egHaze(cam, o.Z);
+    for (let i = 0; i < 14; i++) { const u = ((i / 14 + t * 0.07 + hash(o.seed + i) * 0.05) % 1), y = b[1] - u * 34 * k, x = b[0] + (u * u * 18 + fbm(u * 3 + t * 0.4, o.seed % 31) * 6) * k, rr = (1.2 + u * 5) * k;
+        ctx.fillStyle = col(egMix('#c8c0c8', hz), 0.12 * (1 - u) * (1 - hz * 0.5)); ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill(); }
+}
+// slow cloud shadows drifting over the ground (ground-projected soft ellipses)
+function egCloudShadows(ctx, cam, t) {
+    ctx.save(); ctx.globalCompositeOperation = 'multiply';
+    for (let i = 0; i < 9; i++) {
+        const Z = cam.z + 300 + i * 520 + ((t * 9 + i * 77) % 260), X = egRiverX(Z) + (hash(i * 3.7) - 0.5) * 1400 + t * 6, R = 140 + hash(i * 5.1) * 180;
+        const p = egP(cam, X, 0, Z); if (!p) continue; const dz = Z - cam.z, rx = R * p[2], ry = Math.max(4, rx * cam.h / dz);
+        if (rx < 8) continue;
+        ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(1, ry / rx);
+        ctx.fillStyle = rg(ctx, 0, 0, 0, rx, [[0, 'rgba(120,110,150,0.32)'], [0.6, 'rgba(160,150,180,0.18)'], [1, 'rgba(255,255,255,0)']]); ctx.beginPath(); ctx.arc(0, 0, rx, 0, TAU); ctx.fill();
+        ctx.restore();
+    }
+    ctx.restore();
+}
 // ibis flights: a loose V of dark birds with slow wingbeats, crossing the sky
 function egBirds(ctx, t, x0, y0, n, o = {}) {
     const r = rngFrom(o.seed || 3), vx = o.vx ?? 60, sc = o.s ?? 1;
@@ -497,11 +646,11 @@ function egWorld(ctx, cam, t, o = {}) {
     EG_GLW = o.water !== '2d' && egWaterGL(ctx, cam, t, o, obs);
     if (!EG_GLW) egRiver(ctx, cam, t, Object.assign({}, o, { reflect }));
     else egRiverBanks(ctx, cam, t, o);
+    for (const ob of obs) if (ob.type === 'pad' && ob.Z - ob.d / 2 < zFar && ob.Z + ob.d / 2 > (o.zNear ?? cam.z + 12)) egPad(ctx, cam, ob, t);
     for (const ob of obs) {
         if (ob.Z > zFar || ob.Z < (o.zNear ?? cam.z + 12)) continue;
         switch (ob.type) {
             case 'house': egHouse(ctx, cam, ob, t); break;
-            case 'pad': egPad(ctx, cam, ob, t); break;
             case 'pylon': egPylon(ctx, cam, ob, t); break;
             case 'obelisk': egObelisk(ctx, cam, ob, t); break;
             case 'colossus': egColossus(ctx, cam, ob, t); break;
@@ -510,8 +659,16 @@ function egWorld(ctx, cam, t, o = {}) {
             case 'sphinx': egSphinx(ctx, cam, ob, t); break;
             case 'palm': egPalm(ctx, cam, ob, t); break;
             case 'boat': egBoat(ctx, cam, ob, t, front); break;
+            case 'tree': egTree(ctx, cam, ob, t); break;
+            case 'granary': egGranary(ctx, cam, ob, t); break;
+            case 'wall': egWall(ctx, cam, ob, t); break;
+            case 'stall': egStall(ctx, cam, ob, t); break;
+            case 'jetty': egJetty(ctx, cam, ob, t); break;
+            case 'walker': egWalker(ctx, cam, ob, t); break;
+            case 'smoke': egSmoke(ctx, cam, ob, t); break;
         }
     }
+    if (o.cloudShadows !== false && cam.h > 20) egCloudShadows(ctx, cam, t);
     // dust and heat haze over the city
     ctx.fillStyle = lg(ctx, 0, cam.hy - 10, 0, cam.hy + 260, [[0, col(EGC.haze, 0.55)], [1, col(EGC.haze, 0)]]); ctx.fillRect(-200, cam.hy - 10, W + 400, 270);
 }

@@ -25,6 +25,9 @@ ap.add_argument('--attack', type=float, default=0.12); ap.add_argument('--releas
 ap.add_argument('--voice-rms', type=float, default=-12.5); ap.add_argument('--gain', type=float, default=0.0,
                help='overall trim in dB (the only other allowed change); breaks bit-identity by design')
 ap.add_argument('--no-voice-chain', action='store_true', help='use the narration WAV exactly as rendered')
+ap.add_argument('--voice-peak', type=float, default=-6.0, help='V2: sample-peak ceiling of the processed voice (dBFS)')
+ap.add_argument('--presence', type=float, default=3.0, help='V2: presence boost at 3.2 kHz (dB)')
+ap.add_argument('--comp-thr', type=float, default=-22.0); ap.add_argument('--comp-ratio', type=float, default=3.0)
 A = ap.parse_args()
 
 db = lambda x: 10 ** (x / 20)
@@ -52,10 +55,10 @@ def true_peak_db(x):
 
 if not A.no_voice_chain:
     v = signal.sosfilt(signal.butter(2, 90, 'hp', fs=SR, output='sos'), v)
-    v = biquad_peq(v, 230, 1.5, 1.0); v = biquad_peq(v, 3200, 3.0, 0.9); v = biquad_peq(v, 7500, -2.0, 1.0)
-    v = compress(v, -22, 3.0, 0.004, 0.08)
+    v = biquad_peq(v, 230, 1.5, 1.0); v = biquad_peq(v, 3200, A.presence, 0.9); v = biquad_peq(v, 7500, -2.0, 1.0)
+    v = compress(v, A.comp_thr, A.comp_ratio, 0.004, 0.08)
     v = v / np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2)) * db(A.voice_rms)
-    v = v * min(1.0, db(-6.0) / np.abs(v).max())
+    pk = db(A.voice_peak); v = np.where(np.abs(v) > pk * 0.7, np.sign(v) * (pk * 0.7 + pk * 0.3 * np.tanh((np.abs(v) - pk * 0.7) / (pk * 0.3))), v)   # soft knee into the ceiling
 v = np.repeat(v[:, None], mus.shape[1], 1)
 
 T0 = A.start; VEND = T0 + len(v) / SR

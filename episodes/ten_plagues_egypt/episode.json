@@ -4,7 +4,7 @@
  "year": "biblical account (Exodus 7-12)",
  "created": "2026-12-15",
  "production_rev": "e6ab698",
- "status": "music A approved and locked; film: opening preview (10.75 s) delivered, awaiting direction approval",
+ "status": "music A approved and locked; film: opening preview V2 (10.75 s, per the V2 refinement brief) delivered, awaiting approval",
  "soundtrack": {
   "approved": true,
   "file": "music/EGYPT_A_PHARAOHS_CURSE.wav",
@@ -37,10 +37,25 @@
   "final": null,
   "frames": null,
   "duration_s": null,
-  "preview": "film/THE_TEN_PLAGUES_OF_EGYPT_OPENING_PREVIEW_1080P60.mp4",
   "preview_frames": 645,
-  "preview_duration_s": 10.75
+  "preview_duration_s": 10.75,
+  "preview_v1": "film/THE_TEN_PLAGUES_OF_EGYPT_OPENING_PREVIEW_1080P60.mp4",
+  "preview": "film_v2/THE_TEN_PLAGUES_OF_EGYPT_V2_OPENING_PREVIEW_1080P60.mp4",
+  "preview_versions": [
+   {
+    "version": "v1",
+    "file": "film/THE_TEN_PLAGUES_OF_EGYPT_OPENING_PREVIEW_1080P60.mp4",
+    "frames": 645,
+    "status": "superseded by the V2 refinement brief"
+   },
+   {
+    "version": "v2",
+    "file": "film_v2/THE_TEN_PLAGUES_OF_EGYPT_V2_OPENING_PREVIEW_1080P60.mp4",
+    "frames": 645,
+    "status": "delivered, awaiting approval"
+   }
+  ]
  },
- "engine": "music: own engine (episodes/ten_plagues_egypt/music/source, dsp from Tetanus); film: Boy Who Changed Medicine V2 stack (tt_face/tt_body/k2/core/motion/stage) + new eg_cast/eg_body/eg_world/eg_open/eg_main",
+ "engine": "music: own engine (episodes/ten_plagues_egypt/music/source, dsp from Tetanus); film V2: Boy Who Changed Medicine V2 stack (tt_face/tt_body/k2/core/motion/stage) + eg_cast/eg_body/eg_world (city V2) + new eg_actor (half-figure rig, hands, life), eg_water (WebGL2 river), eg_props, eg_shots, eg_main",
  "narration_voice": "bm_george"
 }
