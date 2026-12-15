@@ -220,7 +220,7 @@ function egCaptions() {
     cap(25.20, 28.52, ['Then the livestock fell sick.'], ['livestock']);
     cap(28.80, 32.12, ['Boils broke out on', 'people and animals.'], ['Boils'], { hlCol: R });
     cap(32.38, 35.70, ['Hail and fire fell from the sky.'], ['Hail', 'fire']);
-    cap(37.28, 39.36, ['Even Pharaoh was afraid.'], ['afraid'], { hlCol: R });
+    cap(37.25, 39.36, ['Even Pharaoh was afraid.'], ['afraid'], { hlCol: R });
     cap(39.54, 42.02, ['An east wind brought locusts.'], ['locusts']);
     cap(43.12, 46.46, ['They devoured every green thing.'], ['green']);
     cap(48.50, 51.02, ['Darkness fell for three days.'], ['Darkness']);

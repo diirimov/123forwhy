@@ -159,6 +159,17 @@ At approval it is distilled into this file.
 - **Lovestruck** (off-genre, but the same user; d0eefef, 069275f): **legs in every shot**, natural arms, cleaner
   hands, prettier faces. Full bodies in the TV and bed shots. Phone insert without hands. Ice cream actually held.
 - **Jackson 5 "Evolution"** (off-genre; f072c7d): a duplicated character in a spin was fixed.
+- **Ten Plagues of Egypt** (2026-12-15; the user's words in `episodes/ten_plagues_egypt/FEEDBACK_LOG.md`). V1
+  opening: "not yet at the quality level of our strongest projects"; the Nile "resembles a flat red polygon";
+  characters "rigid and doll-like"; the mother "appears to smile during a frightening disaster" → V2: a per-pixel
+  WebGL water shader with a crimson pigment front, a half-figure actor rig with real arm anatomy and hands, a
+  3/4 close-up hook. V2 was approved ("significantly better than V1") with polish asks: title readable ≥ 2–2.5 s,
+  more crimson screen time, a varied crowd, the mother's arm chain, Pharaoh's eyes and refusal arm, plague titles
+  ~25–30 % larger in one system. Self-review fixes before the V3 delivery (not user complaints): carved lion heads
+  on armrests read as smiley faces; a giant herdsman blob; a robed silhouette that read as "rabbit ears"; two
+  plague names cross-fading into each other (now one plaque that flips); locusts drawn at 2–16× scale looked like
+  cartoons; a darkness shot that went fully black in half a second; a palm-out raised hand that read as "stop"
+  where grief was meant; a departing column that was off-frame; a kneeling silhouette nobody could read.
 
 ---
 
@@ -181,6 +192,17 @@ At approval it is distilled into this file.
   words.
 - **Git.** Keep every file under 100 MB. Never commit render segments, CRF-15 masters, `node_modules` or model
   files. Identical blobs are stored once, so vendoring approved WAVs costs no repository growth.
+- **Canvas fill winding (Ten Plagues).** One `Path2D` built from `rect`/`ellipse` (clockwise on screen) plus a
+  hand-drawn polygon traced the other way leaves **holes** where they overlap under the nonzero rule (the Exodus
+  silhouettes showed light rectangles). Trace hand-made shapes clockwise too, or fill the parts separately.
+- **Darkness and night shots.** Multiply grades stack: an ink gradient times a global darken took a city to ~3 %
+  brightness. Keep a floor (about 0.3 of the lit frame) so a phone viewer still sees roofs and faces; step the
+  darkening on musical hits instead of one fast ramp.
+- **Gestures that misread.** A raised palm facing the camera reads as "stop" or "hello" whatever the intent; for
+  grief use a fist or a flat hand on the heart, for a lamp both hands round it. IK front-arm hands on the half-figure
+  rig come out large in medium shots: set `handS` 0.6–0.8.
+- **Loops.** If frame 0 rises out of a dark overlay, ramp the same overlay in over the last few frames, and send
+  expression keys that only the closing face uses back to rest, so the last frame matches frame 0.
 - **Captions, observed vs rule.** Dead Queen V2 (approved) held captions 3.3–5.1 s at 7–12 chars/s. Forgotten
   Religions V3 (after the subtitle overhaul) used ~3–3.5 s at ≤ 14 chars/s. The rule in CLAUDE.md §5 follows the
   overhaul. `subtitle_report.js` flags deviations; long holds on slow passages are acceptable if the user accepted
