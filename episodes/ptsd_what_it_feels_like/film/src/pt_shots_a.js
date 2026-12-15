@@ -16,10 +16,10 @@ function ptPartyBg(ctx, cam, t, key, o = {}) {
     layer(ctx, cam, 0.5, () => azBokeh(ctx, t, 26, 5, [-200, 100, 1480, 900], warm > 0.5 ? ['#ffb060', '#ffd890', '#e0503a', '#60a8c0'] : ['#8aa0b8', '#a8b8c8'], { R: 46, a: 0.3 }));
 }
 // ---------------------------------------------------------------- A1: he is happy
-const PT_A1_DAD = [[0, { smile: 0.86, cheek: 0.62, jaw: 0.2, squint: 0.12, browUp: 0.3, lookX: -0.55, lookY: 0.3, yaw: -0.2, roll: -0.05, pitch: 0.05 }],
-    [0.3, { jaw: 0.1, smile: 0.8, yaw: -0.24, roll: -0.07, bob: 0.3 }, { shape: 'settle' }],
-    [0.62, { jaw: 0.16, smile: 0.9, browUp: 0.42, bob: 0, pitch: 0.08 }, { shape: 'settle' }],
-    [0.9, { jaw: 0.06, smile: 0.82, cheek: 0.6 }]];
+const PT_A1_DAD = [[0, { smile: 0.95, cheek: 0.8, jaw: 0.3, squint: 0.3, browUp: 0.45, lookX: -0.36, lookY: 0.22, yaw: -0.2, roll: -0.06, pitch: 0.04 }],
+    [0.3, { jaw: 0.16, smile: 0.9, yaw: -0.24, roll: -0.08, bob: 0.3, squint: 0.4 }, { shape: 'settle' }],
+    [0.62, { jaw: 0.28, smile: 1, browUp: 0.55, bob: 0, pitch: 0.08, squint: 0.3 }, { shape: 'settle' }],
+    [0.9, { jaw: 0.12, smile: 0.9, cheek: 0.75 }]];
 shot(0, PT_BB(0, 2), (ctx, lt, t) => {
     const cam = stCam([[0, { x: 10, y: 0, z: 1.06, r: -0.006 }], [0.9, { x: -6, y: 6, z: 1.13, r: 0 }]], lt, t, 0.004);
     ptPartyBg(ctx, cam, t, 'a1bg');
@@ -39,7 +39,7 @@ const PT_A2_MIA = [[0, { smile: 0.92, cheek: 0.3, shut: 1, browUp: 0.85, open: 1
     [1.02, { blink: 0, yaw: -0.1, lookX: -0.55 }], [1.2, { smile: 0.55, browUp: 0.95 }]];
 const PT_A2_DAD = [[0, { smile: 0.8, cheek: 0.55, jaw: 0.12, squint: 0.12, browUp: 0.3, lookX: -0.6, lookY: 0.35, yaw: -0.3, roll: -0.06, pitch: 0.08 }],
     [0.5, { smile: 0.86, jaw: 0.08, pitch: 0.1 }], [0.87, { smile: 0.84 }],
-    [0.93, { smile: 0.2, cheek: 0.1, jaw: 0.1, blink: 1, squint: 0.5, browIn: 0.7, browUp: 0.1, pitch: -0.05, yaw: -0.2, roll: 0.04, shoulders: 1 }, { shape: 'snap' }],
+    [0.93, { smile: 0.2, cheek: 0.1, jaw: 0, blink: 1, squint: 0.5, browIn: 0.7, browUp: 0.1, pitch: -0.05, yaw: -0.2, roll: 0.04, shoulders: 1 }, { shape: 'snap' }],
     [1.06, { blink: 0, squint: 0, open: 1.2, wide: 0.4, browUp: 0.55, browIn: 0.5, smile: 0.06, lookX: -0.1, lookY: 0, yaw: -0.08, shoulders: 0.7 }, { shape: 'snap' }],
     [1.2, { wide: 0.6, smile: 0, yaw: -0.04, pallor: 0.15, shoulders: 0.5 }]];
 shot(PT_BB(0, 2), PT_T.eyes, (ctx, lt, t, dur) => {
@@ -52,11 +52,12 @@ shot(PT_BB(0, 2), PT_T.eyes, (ctx, lt, t, dur) => {
     const fl = tp >= 0 ? -0.05 * Math.exp(-tp / 0.25) : 0;
     stCU(ctx, cam, { P: PT_DAD, ex: azEx(PT_A2_DAD, lt, []), Lt: LtD, t, cx: 826, cy: 815, s: 0.76, twist: -0.3, lean: -0.05 + fl, armL: null, armR: null, breathK: 1 });
     const ml = lerp(0.06, 0.2, smooth(clamp(lt / 0.7))) * (tp < 0 ? 1 : lerp(1, 0.2, smooth(clamp(tp / 0.18))));
-    stCU(ctx, cam, { P: PT_MIA, ex: azEx(PT_A2_MIA, lt, []), Lt: LtM, t, cx: 236 + 26 * ml / 0.2, cy: 925 + 26 * ml / 0.2, s: 0.68, twist: 0.3, lean: ml, armL: null, armR: null, breathK: 1 });
+    stCU(ctx, cam, { P: PT_MIA, ex: azEx(PT_A2_MIA, lt, []), Lt: LtM, t, cx: 236 + 26 * ml / 0.2, cy: 880 + 26 * ml / 0.2, s: 0.6, twist: 0.3, lean: ml, armL: null, armR: null, breathK: 1 });
     layer(ctx, cam, 1, () => ptTable(ctx, t, room));
-    soft(ctx, 'a2fg', 3, x => layer(x, cam, 1.4, () => ptRoomFg(x, t, room)));
     ptConfetti(ctx, t, room);
     bd2Light(ctx, col(mix('#262a36', '#3a2a26', 1)), ptRoomLights(cam, room).map(L => L.name === 'candles' ? Object.assign({}, L, { k: L.k * 0.55, bloom: L.bloom * 0.7 }) : L));
+    soft(ctx, 'a2fg', 3, x => layer(x, cam, 1.4, () => ptRoomFg(x, t, room)));
+    ctx.fillStyle = lg(ctx, 0, 1500, 0, 1920, [[0, 'rgba(20,8,4,0)'], [1, 'rgba(20,8,4,0.45)']]); ctx.fillRect(0, 1500, W, 420);
 }, { post: { grade: 'rgba(255,160,70,0.22)', vig: 0.85, grain: 0.07, bloom: 0.12 }, name: 'A2 Mia leans in; the red balloon bursts' });
 
 // ---------------------------------------------------------------- A3: the smile is gone; headlights in his pupils
@@ -93,8 +94,12 @@ function ptWipe(t) { const u = (t - PT_T.mem) / BM.beat, f = u - Math.floor(u), 
 function ptWheelHands(ctx, geo, t, o = {}) {
     const wg = geo.wheel, P5 = o.P || PT_DAD5;
     for (const sd of [-1, 1]) { const a = -Math.PI / 2 + sd * (o.ang ?? 0.66) + (wg.rot || 0), x = wg.cx + Math.cos(a) * (wg.rx - wg.rim * 0.2), y = wg.cy + Math.sin(a) * (wg.ry - wg.rim * 0.2);
-        const g = o.grip ?? 0.8, tap = sd > 0 ? (o.tap || 0) : 0, grips = [g - tap * 0.45, g, g, g];
-        ptPovHand(ctx, sd, x, y + 46, o.s ?? PT_POVH.s, PT_POVH.rot + (wg.rot || 0) * sd * 0.6, { h: { grips }, grip: g, spread: -0.7, t, tremor: o.tremor || 0, cuff: P5.sleeve, lx: o.lx ?? 0.3 }); }
+        const g = 0.86 + 0.14 * clamp(((o.grip ?? 0.8) - 0.8) / 0.2), tap = sd > 0 ? (o.tap || 0) : 0, grips = [g - tap * 0.45, g, g, g];
+        const clip = c => { c.beginPath(); c.rect(-400, -400, 1880, 2720); c.ellipse(wg.cx, wg.cy, wg.rx + wg.rim * 0.5 - 2, wg.ry + wg.rim * 0.5 - 2, 0, 0, TAU, true); c.rect(-400, wg.cy, 1880, 900); };
+        const wrap = c => { c.beginPath(); c.ellipse(wg.cx, wg.cy, wg.rx + wg.rim * 0.5 - 2, wg.ry + wg.rim * 0.5 - 2, 0, 0, TAU); c.rect(-400, wg.cy, 1880, 900); };
+        ptPovHand(ctx, sd, x, y + 14, o.s ?? PT_POVH.s, PT_POVH.rot * 0.75 + (wg.rot || 0) * sd * 0.6, { clip: wrap, h: { grips }, grip: g, spread: -0.5, t, tremor: o.tremor || 0, cuff: P5.sleeve, lx: o.lx ?? 0.3, tang: 0.12, tcurl: 0.7 });
+        // the shadow where the fingers turn over the far side of the rim
+        ctx.save(); const ca = -Math.PI / 2 + sd * (o.ang ?? 0.66) + (wg.rot || 0); ctx.strokeStyle = 'rgba(8,10,16,0.55)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(wg.cx, wg.cy, wg.rx + wg.rim * 0.5 - 3, wg.ry + wg.rim * 0.5 - 3, 0, ca - 0.115, ca + 0.115); ctx.stroke(); ctx.restore(); }
 }
 function ptPov(ctx, cam, t, o) { let geo; layer(ctx, cam, 1, () => { geo = ptCarPOV(ctx, t, Object.assign({}, ptWipe(t), o, { afterWheel: (c, g) => ptWheelHands(c, g, t, o.hands || {}) })); }); return geo; }
 const PT_GR_NIGHT = 'rgba(60,130,200,0.26)';
@@ -116,11 +121,15 @@ function ptFistFront(ctx, x, y, s, rot, P, k = 1, tr = 0) {
     ctx.fillStyle = P.sleeve; ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-50, 70); ctx.lineTo(-62, 330); ctx.lineTo(70, 330); ctx.lineTo(52, 70); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(-56, 70, 112, 16);
     // one mass of four knuckles curled over the rim toward us, the thumb wrapped underneath
-    ctx.fillStyle = sk.base; ctx.beginPath(); ctx.moveTo(-52, 60); ctx.bezierCurveTo(-60, 10, -56, -34, -30, -40); ctx.bezierCurveTo(-8, -50, 22, -50, 40, -38); ctx.bezierCurveTo(58, -28, 56, 12, 50, 60); ctx.quadraticCurveTo(0, 84, -52, 60); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = lg(ctx, 0, -46, 0, 80, [[0, '#f0c9a8'], [0.3, sk.base], [1, '#a8785c']]); ctx.beginPath(); ctx.moveTo(-52, 60); ctx.bezierCurveTo(-60, 10, -56, -34, -30, -40); ctx.bezierCurveTo(-8, -50, 22, -50, 40, -38); ctx.bezierCurveTo(58, -28, 56, 12, 50, 60); ctx.quadraticCurveTo(0, 84, -52, 60); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(70,28,14,0.6)'; for (let i = 1; i < 4; i++) { const fx = -52 + i * 26; ctx.beginPath(); ctx.moveTo(fx, -38 - (i === 2 ? 6 : 3)); ctx.quadraticCurveTo(fx + 2, 0, fx - 1, 30); ctx.stroke(); }
     ctx.strokeStyle = 'rgba(255,230,210,0.35)'; ctx.beginPath(); ctx.moveTo(-40, -22); ctx.quadraticCurveTo(-5, -38, 36, -24); ctx.stroke();
     ctx.strokeStyle = 'rgba(70,28,14,0.35)'; ctx.beginPath(); ctx.moveTo(-44, 22); ctx.quadraticCurveTo(0, 12, 44, 22); ctx.stroke();
-    ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.fillStyle = sk.base; ctx.beginPath(); ctx.roundRect(k > 0 ? -66 : 40, 30, 28, 50, 13); ctx.fill(); ctx.stroke();
+    // knuckle bumps along the top, a cool rim from the dash, the shadow the fist throws on the sleeve
+    ctx.fillStyle = 'rgba(255,236,214,0.5)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(-39 + i * 26, -30 - (i === 1 || i === 2 ? 5 : 1), 8, 5, 0, 0, TAU); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(150,215,235,0.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(k > 0 ? 50 : -52, 54); ctx.quadraticCurveTo(k > 0 ? 58 : -60, 6, k > 0 ? 44 : -40, -30); ctx.stroke();
+    ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(0, 70, 50, 12, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.fillStyle = lg(ctx, 0, 30, 0, 80, [[0, sk.base], [1, '#a8785c']]); ctx.beginPath(); ctx.roundRect(k > 0 ? -66 : 40, 30, 28, 50, 13); ctx.fill(); ctx.stroke();
     ctx.restore();
 }
 function ptFrontDriver(ctx, t, ex, o = {}) {
@@ -129,7 +138,7 @@ function ptFrontDriver(ctx, t, ex, o = {}) {
         // the lamp's sodium band crossing his face and chest
         if (L.lamp > 0.02) { c.save(); c.globalCompositeOperation = 'soft-light'; glow(c, 540, 860, 520, '#ffb060', 0.22 * L.lamp); c.restore(); } };
 }
-function ptFront(ctx, cam, t, o, ex, d) { let geo; layer(ctx, cam, 1, () => { geo = ptCarFront(ctx, t, Object.assign({}, ptWipe(t), o, { afterWheel: (c, g) => { const w = g.wheel, tr = (o.tremor || 0) * 3 * Math.sin(t * 61);
+function ptFront(ctx, cam, t, o, ex, d) { let geo; layer(ctx, cam, 1, () => { geo = ptCarFront(ctx, t, Object.assign({ drops: 0.55 }, ptWipe(t), o, { afterWheel: (c, g) => { const w = g.wheel, tr = (o.tremor || 0) * 3 * Math.sin(t * 61);
         for (const sd of [-1, 1]) { const a = -Math.PI / 2 + sd * 0.5 + (w.rot || 0); ptFistFront(c, w.cx + Math.cos(a) * (w.rx - 20), w.cy + Math.sin(a) * (w.ry - 20) + 8, 1.2, sd * 0.42, PT_DAD5, sd, tr * sd); } } }), ptFrontDriver(ctx, t, ex, d)); }); return geo; }
 shot(PT_T.calm, PT_T.lights, (ctx, lt, t, dur) => {
     const cam = stCam([[0, { x: 0, y: 30, z: 1.3, r: -0.004 }], [dur, { x: 0, y: 14, z: 1.42, r: 0 }]], lt, t, 0.003);
@@ -180,18 +189,20 @@ shot(PT_T.still, PT_T.table, (ctx, lt, t, dur) => {
 // ============================================================================
 shot(PT_T.table, PT_T.face, (ctx, lt, t, dur) => {
     const u = lt / dur, cam = stCam([[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: 0, y: -26, z: 1.05, r: 0 }]], lt, t, 0.004), warm = lerp(0.25, 0.6, smooth(u));
-    if (typeof ptRoomBack === 'function') ptPartyBg(ctx, cam, t, 'c1bg', { warm, blur: 6, depth: 0.5, dy: -120 }); else { ctx.fillStyle = '#1a1412'; ctx.fillRect(0, 0, W, H); }
+    ptPartyBg(ctx, cam, t, 'c1bg', { warm, blur: 6, depth: 0.5, dy: -120, room: { guests: [0, 1, 2] } });
+    // Mia beside the cake, turned to the burst balloon: she has not noticed him yet
+    soft(ctx, 'c1mia', 2.5, x => stCU(x, cam, { P: PT_MIA, ex: { smile: 0.6, shut: 1, browUp: 0.9, open: 1.3, lookX: -0.6, lookY: -0.4, yaw: -0.2, blink: 0 }, Lt: Object.assign({}, PT_LT.partyR, { k: lerp(0.7, 0.95, warm) }), t, cx: 150, cy: 520, s: 0.62, twist: -0.2, armL: null, armR: null }));
     layer(ctx, cam, 1, () => {
-        ptPovTable(ctx, t, { warm, grips: [-1, 1].map(sd => [540 + sd * PT_POVH.dx, PT_POVH.y - 86, PT_POVH.s, 1, 7 + sd]) });
-        if (typeof ptCake === 'function') ptCake(ctx, 540, 742, 0.9, t, { lit: 7, warm });
-        for (const sd of [-1, 1]) ptPovHand(ctx, sd, 540 + sd * PT_POVH.dx, PT_POVH.y, PT_POVH.s, PT_POVH.rot, { grip: 1, spread: -0.7, t, tremor: 1.3, cuff: PT_DAD.sleeve, lx: -0.3 }); });
+        ptPovTable(ctx, t, { warm, plateDx: 40, grips: [-1, 1].map(sd => [540 + sd * (PT_POVH.dx - 10), PT_POVH.y + 40, PT_POVH.s * 0.7, 1, 7 + sd]) });
+        ptCake(ctx, 330, 742, 0.9, t, { lit: 7, warm });
+        for (const sd of [-1, 1]) ptPovHand(ctx, sd, 540 + sd * PT_POVH.dx, PT_POVH.y - 44, PT_POVH.s, PT_POVH.rot * 0.75, { grip: 0.96, h: { grips: [0.94, 0.98, 1, 0.96] }, spread: -0.5, t, tremor: 1.3, cuff: PT_DAD.sleeve, lx: -0.3, tang: 0.12, tcurl: 0.7 }); });
     // the red of the hazard light is still on his hands for a moment
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, 900, 1400, 0, 1100, [[0, `rgba(255,40,24,${0.16 * Math.exp(-lt / 0.3)})`], [1, 'rgba(255,40,24,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
 }, { post: { grade: t => { const w = smooth(clamp((t - PT_T.table) / 0.8)); return `rgba(${Math.round(lerp(70, 220, w))},${Math.round(lerp(120, 150, w))},${Math.round(lerp(190, 110, w))},0.26)`; }, vig: 0.95, grain: 0.075, bloom: 0.08 }, name: 'C1 match cut: hands on the table edge' });
 // C2: his face in the present: he is not here. Breath short and high, sweat at the temple, the heart alone in the music
-const PT_C2_DAD = [[0, { browIn: 0.8, browUp: 0.6, wide: 0.7, open: 1.26, jaw: 0.14, pallor: 0.75, sweat: 0.55, lookX: 0.05, lookY: 0.12, yaw: 0.04, pitch: 0.05, nostril: 0.6, neck: 0.6 }],
-    [0.5, { jaw: 0.2, lookX: -0.12, sweat: 0.7, wide: 0.6 }], [0.87, { jaw: 0.1, press: 0.3, lookX: 0.1, lookY: 0.2, browIn: 0.9, neck: 0.8 }, { shape: 'snap' }],
-    [1.4, { jaw: 0.22, press: 0, sweat: 0.9, lookX: -0.05, wide: 0.5, open: 1.2, pitch: 0.09 }], [1.96, { jaw: 0.12, sweat: 1, browUp: 0.7 }]];
+const PT_C2_DAD = [[0, { browIn: 0.9, browUp: 0.35, wide: 0.3, open: 1.12, jaw: 0.05, press: 0.5, pallor: 0.75, sweat: 0.55, lookX: -0.3, lookY: 0.45, yaw: 0.14, pitch: 0.14, roll: 0.04, nostril: 0.7, neck: 0.7 }],
+    [0.5, { jaw: 0.16, press: 0, lookX: -0.42, sweat: 0.7 }], [0.87, { jaw: 0.04, press: 0.6, lookX: -0.2, lookY: 0.55, browIn: 1, neck: 0.9, pitch: 0.17 }, { shape: 'snap' }],
+    [1.4, { jaw: 0.18, press: 0, sweat: 0.9, lookX: -0.36, yaw: 0.17, roll: 0.06 }], [1.96, { jaw: 0.06, press: 0.4, sweat: 1, pitch: 0.2 }]];
 shot(PT_T.face, PT_T.end, (ctx, lt, t, dur) => {
     const hb = pls(BM.events.dub.map(e => e.t), t, 0.11), cam = stCam([[0, { x: 0, y: 0, z: 1.02, r: 0 }], [dur, { x: 8, y: 14, z: 1.2, r: 0.004 }]], lt, t, 0.008);
     ptPartyBg(ctx, cam, t, 'c2bg', { warm: 0.4, blur: 8, depth: 0.4 });

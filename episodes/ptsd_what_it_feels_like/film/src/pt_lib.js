@@ -23,8 +23,8 @@ ttEye = function (ctx, P, e, sd, fx, Lt, t, w) {
 // the seven birthday candles, small and warm, low in the iris (k = strength)
 function ptEyeCandles(ctx, ix, iy, R, t, k) {
     if (k <= 0.01) return; ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 7; i++) { const u = (i - 3) / 3, fl = 0.75 + 0.25 * Math.sin(t * 17 + i * 2.3) * Math.sin(t * 7.1 + i), x = ix + u * R * 0.4 - R * 0.1, y = iy + R * (0.5 - 0.08 * u * u);
-        ctx.fillStyle = rg(ctx, x, y, 0, R * 0.1, [[0, `rgba(255,232,180,${0.9 * k * fl})`], [0.5, `rgba(255,170,80,${0.35 * k * fl})`], [1, 'rgba(255,140,40,0)']]); ctx.beginPath(); ctx.ellipse(x, y - R * 0.02, R * 0.05, R * 0.1, 0, 0, TAU); ctx.fill(); }
+    for (let i = 0; i < 7; i++) { const u = (i - 3) / 3, fl = 0.75 + 0.25 * Math.sin(t * 17 + i * 2.3) * Math.sin(t * 7.1 + i), x = ix + u * R * 0.52 - R * 0.06, y = iy + R * (0.46 - 0.1 * u * u);
+        ctx.fillStyle = rg(ctx, x, y, 0, R * 0.15, [[0, `rgba(255,240,200,${1.0 * k * fl})`], [0.5, `rgba(255,170,80,${0.35 * k * fl})`], [1, 'rgba(255,140,40,0)']]); ctx.beginPath(); ctx.ellipse(x, y - R * 0.03, R * 0.062, R * 0.15, 0, 0, TAU); ctx.fill(); }
     ctx.fillStyle = rg(ctx, ix, iy + R * 0.8, 0, R * 0.9, [[0, `rgba(255,170,90,${0.14 * k})`], [1, 'rgba(255,150,60,0)']]); ctx.fillRect(ix - R, iy - R, 2 * R, 2 * R);
     ctx.restore();
 }
@@ -56,7 +56,7 @@ function ptTitle(ctx, t, t0, t1, o = {}) {
 // ---------------------------------------------------------------- his hands seen from his own eyes (backs of the hands)
 // side -1 = his left hand (screen left). The same two hands grip the wheel and, five years later, the table edge.
 function ptPovHand(ctx, side, x, y, s, rot, o = {}) {
-    ctx.save(); ctx.translate(x, y); if (side > 0) ctx.scale(-1, 1);
+    ctx.save(); if (o.clip) { o.clip(ctx); ctx.clip(); } ctx.translate(x, y); if (side < 0) ctx.scale(-1, 1); rot = -rot;   // the rig's hand is a right hand (thumb on its left = the inner side)
     const tr = o.tremor || 0, t = o.t || 0, jx = tr * (noise1(t * 23, 3 + side) - 0.5) * 7, jy = tr * (noise1(t * 27, 9 + side) - 0.5) * 5;
     azHandBack(ctx, Object.assign({ x: jx, y: jy, s, rot: rot + tr * (noise1(t * 19, 5 + side) - 0.5) * 0.03, skin: PT_SKIN, grip: o.grip ?? 0.7, spread: o.spread ?? 0.1, t, lx: o.lx ?? -0.5, armLen: o.armLen ?? 430, cuff: o.cuff, tang: o.tang, tcurl: o.tcurl, young: true }, o.h || {}));
     ctx.restore();
@@ -98,6 +98,7 @@ function ptPovTable(ctx, t, o = {}) {
     ctx.fillStyle = lg(ctx, -230, 0, 230, 0, [[0, ttHex(mix('#c8d0d8', '#f6ead6', warm))], [0.6, '#fffaf0'], [1, ttHex(mix('#a8b0ba', '#d9c2a0', warm))]]); ctx.beginPath(); ctx.ellipse(0, 0, 230, 122, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = '#4a3020'; ctx.lineWidth = 3; ctx.stroke();
     ctx.strokeStyle = 'rgba(120,90,60,0.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 4, 168, 84, 0, 0, TAU); ctx.stroke();
     ctx.strokeStyle = col('#e6b04a', 0.8); ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(0, 0, 216, 113, 0, 0, TAU); ctx.stroke();
+    if (o.slice) {
     // the slice: sponge layers, cream, pink frosting, a strawberry
     ctx.lineJoin = 'round'; ctx.strokeStyle = '#3a2216'; ctx.lineWidth = 4;
     const sl = () => { ctx.beginPath(); ctx.moveTo(-96, 30); ctx.lineTo(70, -8); ctx.lineTo(70, -84); ctx.lineTo(-96, -50); ctx.closePath(); };
@@ -106,6 +107,7 @@ function ptPovTable(ctx, t, o = {}) {
     ctx.beginPath(); ctx.moveTo(-96, -50); ctx.lineTo(70, -84); ctx.lineTo(128, -66); ctx.lineTo(-30, -24); ctx.closePath(); ctx.strokeStyle = '#3a2216'; ctx.stroke(); ctx.fillStyle = lg(ctx, -96, -84, 128, -24, [[0, '#ffc2cf'], [1, '#f08aa4']]); ctx.fill();
     ctx.beginPath(); ctx.moveTo(70, -84); ctx.lineTo(128, -66); ctx.lineTo(128, 10); ctx.lineTo(70, -8); ctx.closePath(); ctx.stroke(); ctx.fillStyle = '#c99650'; ctx.fill();
     ctx.fillStyle = '#d8343e'; ctx.beginPath(); ctx.ellipse(20, -66, 20, 16, -0.2, 0, TAU); ctx.fill(); ctx.strokeStyle = '#5a1018'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.ellipse(14, -72, 5, 3, -0.4, 0, TAU); ctx.fill();
+    }
     ctx.restore();
     // fork, beside the plate
     ctx.save(); ctx.translate(px + 318, py + 6); ctx.rotate(0.12); ctx.strokeStyle = '#3a3028'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 150); ctx.lineTo(0, -60); ctx.stroke(); ctx.strokeStyle = lg(ctx, -8, 0, 8, 0, [[0, '#8c8c94'], [0.5, '#f4f4f8'], [1, '#9a9aa2']]); ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(0, 150); ctx.lineTo(0, -60); ctx.stroke();

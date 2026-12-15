@@ -7,7 +7,7 @@ function ptCaptions() {
     cap(PT_VOICE + 0.02, 2.30, ['The crash happened', 'five years ago.'], ['crash'], { hlCol: '#ff5a46' });
     cap(2.42, PT_T.mem - 0.04, ["He's still there."], ['still'], { hlCol: '#f2c063' });
     cap(PT_T.mem + 0.2, 6.0, ['Five years earlier.'], ['Five', 'years'], { y: PT_CAP_CAR });
-    cap(7.1, 9.52, ['He survived', 'a car crash.'], ['survived'], { y: PT_CAP_CAR });
+    cap(7.1, 9.44, ['He survived', 'a car crash.'], ['survived'], { y: PT_CAP_CAR });
     cap(PT_T.face + 0.12, 15.6, ['His heart', 'starts racing.'], ['heart', 'racing'], { hlCol: '#ff5a46' });
 }
 window.ptCaptions = ptCaptions;

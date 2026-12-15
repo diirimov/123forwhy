@@ -17,8 +17,9 @@ const PT_DAD = { name: 'Dad', skin: PT_SKIN, hair: 'ptMessy', hairCol: '#33211a'
     iris: '#7a4c26', browW: 1.42, browK: 1.7, mouthK: 1.4, lashW: 2.4, lashC: '#1a100c', depth: 1, seed: 331, modern: true, asymSide: 1, earS: 1.04,
     knit: '#1f5a5e', collar: '#1f5a5e', sleeve: '#1f5a5e', garment: 'ptShirt', tee: '#d8d2c6', bodyW: 1.0 };
 const PT_DAD5 = Object.assign({}, PT_DAD, { name: 'Dad, five years earlier', beard: 0, ptBeard: 0, stubble: 0.62, eyeBag: 0.12, age: 0.1, smooth: 0.6, lidHood: 0.18,
-    knit: '#4a5058', collar: '#4a5058', sleeve: '#4a5058', garment: 'ptJacket', tee: '#8c9aa6', seed: 331 });
-const PT_MIA = { name: 'Mia', skin: PT_SKIN_KID, hair: 'ptTails', hairCol: '#7a4a2c', female: true, child: true, w: 1.02, jawW: 0.88, chin: 0.84, eyeS: 1.36, eyeH: 1.1,
+    knit: '#4a5058', collar: '#4a5058', sleeve: '#4a5058', garment: 'ptJacket', tee: '#8c9aa6', seed: 331,
+    skin: Object.assign({}, PT_SKIN, { lip: '#b08672', lipL: '#c79c88' }), hairCol: '#2c1a13' });
+const PT_MIA = { name: 'Mia', skin: PT_SKIN_KID, hair: 'ptTails', hairCol: '#7a4a2c', female: true, child: true, w: 1.02, jawW: 0.88, chin: 0.84, eyeS: 1.5, eyeH: 1.14,
     noseW: 0.74, noseLong: -0.25, lipT: 0.66, age: 0, smooth: 1, neck: 0.74, freckles: 0.3, iris: '#7a5a2a', browW: 0.9, browK: 1.5, lashW: 2.3, mouthK: 1.12, depth: 1,
     headSY: 0.9, headSX: 1.03, headDY: 30, seed: 517, modern: true, knit: '#f2c53c', collar: '#fbf6ea', sleeve: '#f2c53c', garment: 'ptDress', bodyW: 0.7,
     tie: '#f08a3c', crown: true };
