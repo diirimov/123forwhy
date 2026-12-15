@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><title>EGYPT actor lab</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_body.js"></script><script src="../src/eg_actor.js"></script>
+<script>
+window.ready = document.fonts.ready;
+const LT = { x: -0.55, key: '#ffc888', amb: '#1c1030', rim: '#ffd890', rimK: 0.9, k: 1 };
+function bg(ctx, a, b) { ctx.fillStyle = lg(ctx, 0, 0, 0, 1920, [[0, a], [1, b]]); ctx.fillRect(0, 0, 1080, 1920); }
+window.renderFrame = function (t) {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d'); ctx.setTransform(1,0,0,1,0,0);
+  const mode = Math.floor(t / 100), tt = t % 100;
+  bg(ctx, '#6a4a52', '#2a1a20');
+  if (mode === 0) {   // Pharaoh 3/4 close-up, regal
+    const L = egLife(tt, 7, { lookX: -0.3 });
+    const ex = egLive(Object.assign({}, EG_EX.regal, { yaw: -0.24, lookX: -0.3 }), L);
+    egHalf(ctx, 600, 1180, 1.05, EG_PERS.pharaoh, { by: -0.3, breath: L.breath, head: { ex, dx: -20 } }, LT, tt);
+  }
+  if (mode === 1) {   // Pharaoh refusal: palm-out, chin up
+    const L = egLife(tt, 7, {});
+    const ex = egLive(Object.assign({}, EG_EX.disdain, { yaw: 0.18, lookX: 0.25, pitch: -0.16 }), L);
+    egHalf(ctx, 500, 1000, 0.62, EG_PERS.pharaoh, { by: 0.2, breath: L.breath, sR: 0.2, head: { ex },
+      R: { elbow: [430, 540], hand: [500, 110], front: true, hp: { view: 'front', palm: true, thumb: -1, curl: [0.05, 0.08, 0.12, 0.18], spread: 0.4, thumbOut: 0.55, thumbCurl: 0.1 }, ang: -Math.PI / 2 + 0.18 } }, LT, tt);
+  }
+  if (mode === 2) {   // Meryt (kneeling) shields Kha
+    const LM = egLife(tt, 31, { rate: 0.45 }), LK = egLife(tt, 41, { rate: 0.55 });
+    const exM = egLive(Object.assign({}, EG_EX.fear, { yaw: -0.22, lookX: -0.45 }), LM);
+    const exK = egLive(Object.assign({}, EG_EX.kidCling, { yaw: -0.25, lookX: -0.4, lookY: -0.05 }), LK);
+    const KO = [-300, 360], ks = 0.92, toK = p => [(p[0] - KO[0]) / ks, (p[1] - KO[1]) / ks];
+    const khaArms = M => { const el = M.arms.R.el, wr = M.arms.R.wr, p1 = toK([lerp(el[0], wr[0], 0.36), lerp(el[1], wr[1], 0.36)]), p2 = toK([lerp(el[0], wr[0], 0.7), lerp(el[1], wr[1], 0.7)]);
+      return { R: { elbow: [250, 470], hand: [p1[0], p1[1] + 30], front: true, hp: { view: 'front', palm: false, thumb: 1, curl: [0.55, 0.6, 0.62, 0.66], spread: 0.05, thumbOut: 0.2, thumbCurl: 0.5 }, ang: -Math.PI / 2 - 0.15 },
+               L: { elbow: [-250, 460], hand: [p2[0], p2[1] + 30], front: true, hp: { view: 'front', palm: false, thumb: -1, curl: [0.55, 0.6, 0.62, 0.66], spread: 0.05, thumbOut: 0.2, thumbCurl: 0.5 }, ang: -Math.PI / 2 + 0.2 } }; };
+    egHalf(ctx, 660, 820, 0.62, EG_PERS.meryt, { by: -0.22, breath: LM.breath, sL: 0.15, sR: 0.3, lean: -0.05, head: { ex: exM, dx: -10 },
+      L: { elbow: [-300, 560], hand: [-90, 250], over: true, hp: { view: 'front', palm: false, thumb: -1, curl: [0.55, 0.6, 0.65, 0.7], spread: 0.05, thumbOut: 0.2, thumbCurl: 0.5 }, ang: -Math.PI / 2 + 0.45 },
+      R: { elbow: [-20, 560], hand: [-512, 470], front: true, hp: { view: 'front', palm: false, thumb: 1, curl: [0.5, 0.55, 0.6, 0.65], spread: 0.08, thumbOut: 0.3, thumbCurl: 0.4 }, ang: Math.PI + 0.55 } }, LT, tt,
+      { mid: (c2, M) => egHalf(c2, KO[0], KO[1], ks, EG_PERS.kha, Object.assign({ by: -0.3, breath: LK.breath, sR: 0.3, sL: 0.2, head: { ex: exK } }, khaArms(M)), LT, tt, { noFrontArms: true }),
+        after: (c2, M) => egHalf(c2, KO[0], KO[1], ks, EG_PERS.kha, Object.assign({ by: -0.3, breath: LK.breath, sR: 0.3, sL: 0.2, head: { ex: exK } }, khaArms(M)), LT, tt, { armsOnly: true }) });
+  }
+  if (mode === 3) {   // hand sheet
+    const cfg = [
+      { view: 'front', palm: true, curl: [0, 0, 0, 0], spread: 0.4, thumbOut: 0.6 },
+      { view: 'front', palm: false, curl: [0, 0, 0, 0], spread: 0.2, thumbOut: 0.3 },
+      { view: 'front', palm: true, curl: [0.4, 0.5, 0.6, 0.7], spread: 0.1, thumbOut: 0.4 },
+      { view: 'front', palm: false, curl: [0.9, 1, 1, 1], spread: 0, thumbOut: 0.1, thumbCurl: 0.7 },
+      { view: 'side', curl: [0.1, 0.15, 0.2, 0.25] },
+      { view: 'side', curl: [0.7, 0.8, 0.85, 0.9], thumbCurl: 0.6 },
+      { view: 'front', palm: false, curl: [0, 0.9, 1, 1], spread: 0.1, thumbOut: 0.2, thumbCurl: 0.6 },
+      { view: 'front', palm: true, curl: [0.15, 0.1, 0.15, 0.2], spread: 0.6, thumbOut: 0.8, thumb: -1 },
+    ];
+    cfg.forEach((h, i) => egHand(ctx, 270 + (i % 2) * 540, 360 + Math.floor(i / 2) * 440, 1.9, -Math.PI / 2 + (i % 3 - 1) * 0.3, EG_PERS.meryt, LT, h));
+  }
+  if (mode === 4) {   // citizens: different builds and reactions
+    const Ps = [egCitizen(3), egCitizen(8, { female: true }), egCitizen(12), egCitizen(21, { female: true, old: true })];
+    const exs = [EG_EX.gasp, EG_EX.fear, EG_EX.concern, EG_EX.gasp], yaws = [0.3, -0.2, 0.15, -0.3];
+    Ps.forEach((P, i) => {
+      const L = egLife(tt, 50 + i, {}), ex = egLive(Object.assign({}, exs[i], { yaw: yaws[i] }), L);
+      const arms = [{ R: { elbow: [520, 300], hand: [820, 20], front: true, hp: { view: 'side', thumb: -1, curl: [0, 0.9, 0.95, 1], thumbCurl: 0.6 } } },
+                    { L: { elbow: [-120, 420], hand: [-70, -30], front: true, hp: { view: 'front', palm: false, thumb: -1, curl: [0.12, 0.12, 0.15, 0.2], spread: 0, thumbOut: 0.15 }, ang: -Math.PI / 2 + 0.3 } },
+                    {}, { L: { elbow: [-300, 560], hand: [-60, 250], front: true, hp: { view: 'front', palm: false, thumb: -1, curl: [0.3, 0.35, 0.4, 0.45], spread: 0.05 }, ang: -Math.PI / 2 + 0.35 },
+                          R: { elbow: [300, 580], hand: [50, 290], front: true, hp: { view: 'front', palm: false, thumb: 1, curl: [0.3, 0.35, 0.4, 0.45], spread: 0.05 }, ang: -Math.PI / 2 - 0.35 } }][i];
+      egHalf(ctx, 270 + (i % 2) * 540, 380 + Math.floor(i / 2) * 900, 0.42, P, Object.assign({ by: yaws[i], breath: L.breath, head: { ex } }, arms), LT, tt);
+    });
+  }
+};
+</script></body></html>
