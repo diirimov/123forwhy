@@ -124,3 +124,27 @@ ffmpeg -f concat -safe 0 -i OUT/list.txt -i FILM_MIX_FINAL.flac -map 0:v -map 1:
   -movflags +faststart ../ALZHEIMERS_FINAL_1080P60.mp4
 bash tools/qc.sh ../ALZHEIMERS_FINAL_1080P60.mp4
 ```
+
+## V3 · director's revision · `film_v3.html` (62.0 s = 3720 frames at 60 fps)
+
+Same story, score, characters, captions and warm-past / cold-present look as the final film; the V3 scripts load after
+`az_shots_f11.js` (in `film_v3.html` only) and replace shots by name; the one shared change is the softer grip contact
+shadow in `az_grip.js`. The audio is the same verified `FILM_MIX_FINAL.flac` (narration on the hook line only).
+
+| Time | Revision (`src/`) |
+|---|---|
+| 0–1.4, 41.8–45.7 | **Music box** rebuilt: mechanism, platform on its axle, mirror, butterfly key; the camera keeps one bearing so the box never seems to turn with the dancers; a 3D hand reaches in, pinches the key's bow and winds it half a turn per beat, letting go and taking hold again (`az_v3_box.js`, `az_v3_hand3d.js`, `az_v3_f9.js`) |
+| 9.23–11.08 | **Kitchen dance** on a perspective figure rig (hips, knees, ankles, shoes planted on the floor, skirts with weight): the little girl stands on her mother's shoes and they do the signature step, *step, close, rise, settle*, forward one bar and back the next (`az_v3_fig.js`, `az_v3_dance.js`) |
+| 11.08–16.62 | **Brain** re-staged as three memories on three pathways from the hippocampus; one labelled plaque and one labelled tangle at the breaks; the newest memory fades first, the dance stays lit (`az_v3_brain.js`) |
+| 22.15–28.6 | **Hallway** as one take: a hesitant walk with weight shift and secondary motion, a stop, a look; she reaches toward her daughter's door and draws her hand back (`az_v3_hall.js`) |
+| 29.5–41.8 | **Acting**: breathing, shoulders, head, eye focus and lips; Mom's fingertips rise to her lips on the wedding photo; on "Mom?" her daughter's smile ebbs and her hand closes on the knit at her heart; on "Who are you?" her breath catches, her eyes fill, a hand over her mouth (`az_v3_act.js`) |
+| 45.69–53.54 | **Final dance**, rebuilt: Mom hears the tune; her fingers tap the beat, then reach over and take her daughter's hand; on the living-room floor she steps the childhood step alone while her daughter stands frozen; her daughter knows it (tears, a smile through them); they rise together, match cut to the same rise in 1989 on the same lens and floor line, and back to a wide backlit shot at the window: the whole step together, then the embrace (`az_v3_final.js`) |
+| 53.54–62.0 | **Ending**: cleaner hand grips (one soft contact shadow), the baby-hand match cut kept; a living embrace, her daughter's arm across her, Mom's ringed hand holding it and her thumb stroking, the two breathing and swaying; larger end lines on a firm band (`az_v3_end.js`, `az_grip.js`) |
+
+```
+bash tools/render_segments.sh film_v3.html 3720 OUT 8           # segments (not committed)
+ffmpeg -f concat -safe 0 -i OUT/list.txt -i FILM_MIX_FINAL.flac -map 0:v -map 1:a -c:v libx264 -preset slower -crf 17 \
+  -maxrate 12M -bufsize 24M -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -c:a aac -b:a 320k -ar 48000 \
+  -movflags +faststart ../ALZHEIMERS_V3_FINAL_1080P60.mp4
+bash tools/qc.sh ../ALZHEIMERS_V3_FINAL_1080P60.mp4
+```
