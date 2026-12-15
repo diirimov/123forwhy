@@ -165,7 +165,7 @@ shot(AZ_F10_G, AZ_F10_END, (ctx, lt, t) => {
     azLivingWarm(ctx, cam, t, 'f10gbg', 1.3, 260);
     glow(ctx, 900, 380, 600, '#ffcc8a', 0.2);
     const sw = 10 * S.sway;
-    stCU(ctx, cam, { P: AZ_DTR, ex: azEx(AZ_F10_HD, lt, []), Lt: AZ_LT.goldL, t: lt + 61, cx: (window.F10DX ?? 800) + sw, cy: 610, s: 1.75, twist: -0.32, lean: -0.08, armL: null, armR: null, breathK: 1.4 });
-    stCU(ctx, cam, { P: AZ_MOM, ex: azEx(AZ_F10_HM, lt, []), Lt: AZ_LT.gold, t: lt + 67, cx: (window.F10MX ?? 250) + sw, cy: window.F10MY ?? 1190, s: 1.62, twist: 0.3, lean: 0.06, armL: null, armR: null });
+    stCU(ctx, cam, { P: AZ_DTR, ex: azEx(AZ_F10_HD, lt, []), Lt: AZ_LT.goldL, t: lt + 61, cx: (window.F10DX ?? 800) + sw, cy: 520, s: 1.75, twist: -0.32, lean: -0.08, armL: null, armR: null, breathK: 1.4 });
+    stCU(ctx, cam, { P: AZ_MOM, ex: azEx(AZ_F10_HM, lt, []), Lt: AZ_LT.gold, t: lt + 67, cx: (window.F10MX ?? 250) + sw, cy: window.F10MY ?? 1000, s: 1.62, twist: 0.3, lean: 0.06, armL: null, armR: null });
     azPetals(ctx, t, 26, 109, ['#fff2d0', '#ffe0b0'], [0, 0, W, H], { fall: 16, drift: 30, size: 3, a: 0.35 });
 }, { post: AZ_F10_POST, name: 'F10g her head on her shoulder' });

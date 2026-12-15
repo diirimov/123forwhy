@@ -98,8 +98,8 @@ function azWrapHand(c, W, pass) {
     // toward the knuckle row the hand turns over the held thing: a little darker; toward the wrist, soft
     const kq = P(0, kv), wq = P(0, wv); c.fillStyle = lg(c, kq[0], kq[1], wq[0], wq[1], [[0, col(S.dark, 0.18)], [0.3, col(S.dark, 0)], [1, col(S.dark, 0.1)]]); c.fillRect(-1e4, -1e4, 2e4, 2e4);
     if (!W.young) { // tendons fanning from the wrist to the knuckles, and a vein
-        c.strokeStyle = col(S.light, 0.35); c.lineWidth = W.fw * 0.14; for (const f of F) { const a = P(f.u * 0.35, wv - W.palmL * 0.1), b = P(f.u * 0.95, kv + W.fw * 0.25); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
-        c.strokeStyle = col('#7a8aa8', 0.16); c.lineWidth = W.fw * 0.16; const v0 = P(-wh * 0.2, wv), v1 = P(-half * 0.1, kv + W.palmL * 0.45), v2 = P(-half * 0.55, kv + W.palmL * 0.15); c.beginPath(); c.moveTo(v0[0], v0[1]); c.quadraticCurveTo(v1[0], v1[1], v2[0], v2[1]); c.stroke();
+        c.strokeStyle = col(S.light, 0.35 * (W.tendon ?? 1)); c.lineWidth = W.fw * 0.14; for (const f of F) { const a = P(f.u * 0.35, wv - W.palmL * 0.1), b = P(f.u * 0.95, kv + W.fw * 0.25); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+        c.strokeStyle = col('#7a8aa8', 0.16 * (W.tendon ?? 1)); c.lineWidth = W.fw * 0.16; const v0 = P(-wh * 0.2, wv), v1 = P(-half * 0.1, kv + W.palmL * 0.45), v2 = P(-half * 0.55, kv + W.palmL * 0.15); c.beginPath(); c.moveTo(v0[0], v0[1]); c.quadraticCurveTo(v1[0], v1[1], v2[0], v2[1]); c.stroke();
         if (W.spots) for (const [su, sv_, sr] of W.spots) { const p = P(su * half, kv + sv_ * W.palmL); c.fillStyle = col('#a8704a', 0.22); c.beginPath(); c.ellipse(p[0], p[1], sr * W.fw * 0.3, sr * W.fw * 0.22, 0.4, 0, TAU); c.fill(); }
     }
     c.restore();
