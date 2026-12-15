@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>EGYPT world lab</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_body.js"></script><script src="../src/eg_world.js"></script>
+<script>
+window.ready = Promise.resolve();
+window.renderFrame = function (t) {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d'); ctx.setTransform(1,0,0,1,0,0);
+  const mode = Math.floor(t / 100), tt = t % 100;
+  const cams = [egCam({ x: 280, z: -60, h: 85, f: 1100, hy: 640 }), egCam({ x: 40, z: -700, h: 420, f: 1300, hy: 430 }), egCam({ x: 200, z: 100, h: 40, f: 1000, hy: 700 })];
+  const cam = cams[mode];
+  const t0 = performance.now();
+  egWorld(ctx, cam, tt, { front: x => 4000 - x * 900 });
+  ctx.fillStyle = '#fff'; ctx.font = '28px sans-serif'; ctx.fillText((performance.now() - t0).toFixed(0) + ' ms', 20, 1890);
+};
+</script></body></html>

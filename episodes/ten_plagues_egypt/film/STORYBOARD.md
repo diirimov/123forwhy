@@ -1,0 +1,88 @@
+# THE 10 PLAGUES OF EGYPT — storyboard (whole film) and the opening preview
+
+The story is the **biblical account (Exodus 7–12)**, told as what the Book of Exodus says, not as verified history.
+The title card says so ("According to the Book of Exodus."), and so do the narration ("According to Exodus, …") and
+the README.
+
+Clock: the locked `EGYPT_A_PHARAOHS_CURSE.wav` (134 BPM, bar 1.791 s, 65.000 s = 3900 frames). Every plague starts
+on one of the track's ten measured plague slots or section downbeats (`src/beat_map.js` → `BM.plague`, `BM.accents`).
+
+## Through-line
+
+**Pharaoh is the recurring centre.** He appears in every plague, and the plague's colour lights him. His arc:
+
+| Section | Pharaoh |
+|---|---|
+| Blood | Confidence: he watches from the terrace and turns away. |
+| Frogs, gnats | Irritation. |
+| Flies, livestock, boils | Stubbornness: the jaw set, the court around him uneasy. |
+| Hail, locusts, darkness | Fear: the first doubt in his eyes, a lamp shaking in his hand. |
+| Firstborn | Grief, shown with restraint: the crown set aside, his back to us. |
+| Exodus | Surrender: alone on the same terrace as frame 0. |
+
+The last frame loops into the first.
+
+**Recurring citizens** give the city a human face:
+
+| Character | Role |
+|---|---|
+| Nefret | The woman at the river. |
+| Meryt and her son Kha | A mother and child. |
+| Sahu | The fisherman. |
+| The elder | — |
+
+Crowds come from the seeded `egCitizen()` generator, so there are no clones.
+
+**Colour script per plague** (palette: lapis blue, gold, turquoise, black, crimson):
+
+| Plague | Colour |
+|---|---|
+| Blood | Crimson under gold |
+| Frogs | Green-gold dusk |
+| Gnats, flies | Dusty ochre haze |
+| Livestock | Pale sick daylight |
+| Boils | Fevered amber |
+| Hail | Storm blue with fire-orange |
+| Locusts | A brown-gold swarm against the sun |
+| Darkness | Black and lamp gold |
+| Firstborn | Deep night blue, a single flame |
+| Exodus | Dawn turquoise and gold |
+
+**No dancing in tragic scenes** (the brief). The music drives cuts, light, wind, the swarm and camera moves. Bodies
+react (recoil on claps, stillness on stops); they do not groove.
+
+## Plague map (whole film)
+
+| t (s) | Bar | Music (measured) | Plague / picture | Caption (draft) |
+|---|---|---|---|---|
+| 0.000 | 1 | Intro hook from sample 0 | **Opening.** Over Pharaoh's shoulder, the city and the Nile at sunset; the crimson tide spreads on the hook notes. | narration + subtitle |
+| 3.582 | 3 | FULL GROOVE DROP | **1 · Blood.** Aerial over the red Nile; title. The quay, the net, dead fish; Pharaoh turns away. | "The Nile turned to blood." / "Pharaoh would not listen." |
+| 10.746 | 7 | Hook pass 2: qanun and riq 16ths | **2 · Frogs.** Frogs pour from the river onto the quay on the 16ths, up the palace steps, into a bread oven and onto a bed; Meryt lifts Kha onto a chest. | "Then frogs covered the land." |
+| 17.910 | 11 | B theme: the chords move | **3 · Gnats.** Aaron's staff strikes the dust; the dust rises as a cloud of gnats; the court magicians fail ("This is the finger of God"). | "Dust became gnats." |
+| 21.492 | 13 | Fm: the melody falls | **4 · Flies.** A swarm darkens the houses of Egypt; on the stop accent (24.627) everything freezes, mid-swat. | "Swarms of flies filled every house." |
+| 25.075 | 15 | EVOLUTION | **5 · Livestock.** Pale daylight; empty pens; an ox lying still in a field (no gore); Sahu's goat gone. | "The livestock fell sick." |
+| 28.657 | 17 | (evolution, bar 3) | **6 · Boils.** Furnace soot thrown into the air; fevered amber; the magicians cannot stand before Pharaoh (shown as covered faces and arms, restrained). | "Boils broke out on people and animals." |
+| 32.239 | 19 | Call and response: the oud answers the ney | **7 · Hail.** A storm-blue sky; lightning on each oud answer; hail and fire on the fields; flax and barley flattened. | "Hail and fire fell from the sky." |
+| 39.403 | 23 | Stop-time hits | **8 · Locusts (arrival).** Freeze frames on the stops: Moses' staff raised, an east wind, a dark band on the horizon, Pharaoh's face. | "Then the east wind brought locusts." |
+| 42.985 | 25 | PEAK DROP (loudest) | **8 · Locusts (peak).** The swarm covers the sun and the whole city; crowds shield their heads (the most characters moving together); green fields turn bare. | "They covered the face of the land." |
+| 50.149 | 29 | Octave peak G5 | **9 · Darkness.** On the high note the sun goes black; three days of darkness, the city lit only by lamps. | "Darkness covered Egypt for three days." |
+| 53.731 | 31 | FINAL PROGRESSION | **10 · Firstborn.** Deep night; doorposts marked with lamb's blood; a shadow passes over the city (no figure, no bodies); Pharaoh kneels, his back to us; the crown on the floor. | "Then came the last plague." |
+| 57.313 | 33 | Fm: the strings climb to G5 | Grief in Egypt: lamps carried through the streets; Meryt holds Kha tight. | "Every house in Egypt mourned." |
+| 60.896 | 35 | Last call | **Exodus.** Dawn: a long column leaves the city along the Nile; Pharaoh alone on the terrace, the same angle as frame 0. | **"Pharaoh finally let them go."** (60.98 → 64.98, held 4 s) |
+| 64.478 | 37 | FINAL HIT | Payoff: the last of the column vanishes into the light; the Nile is clear again; it loops into frame 0. | (held) |
+
+The order follows Exodus 7–12: blood, frogs, gnats, flies, livestock, boils, hail, locusts, darkness, firstborn.
+Each plague gets a `PLAGUE N · NAME` cartouche label at the top.
+
+## The opening preview (0 → 10.746 s, 645 frames): shot list
+
+Cuts fall on bars, or on beats inside the hook (1.791, 2.687, 3.582, 6.269, 8.507). No caption changes on a cut frame.
+
+| Shot | Frames | t (s) | Music | Picture | Text |
+|---|---|---|---|---|---|
+| S1 | 0–107 | 0.000–1.791 | Hook bar 1 (7 notes) | Over Pharaoh's shoulder on the palace terrace (loggia column, painted frieze): the city, temples, pyramids, the low sun, ibises; the crimson tide crawls downstream toward us, one surge per hook note; slow push and crane. | "According to Exodus," word by word |
+| S2a | 108–161 | 1.791–2.687 | Hook bar 2 | Insert at the water: Nefret's hands dip a painted jar among lotus pads; ripples on the downbeat; red blooms on the notes 2.015, 2.239 and 2.354. | "ten plagues struck" → "ancient" |
+| S2b | 162–214 | 2.687–3.582 | Cut on the hook's high E-flat (2.687), on "Egypt" | Close-up: Nefret recoils, a gasp; the blurred red river behind her; red under-light. | "ancient Egypt." |
+| S3 | 215–376 | 3.582–6.269 | **Drop** (impact, full groove) | Aerial crane over the city; the tide sweeps the whole Nile past the camera; flash and one camera punch; the title drops in letter by letter under a winged sun disc; a light sweep; the subtitle is typed. | THE 10 PLAGUES OF EGYPT / According to the Book of Exodus. |
+| S4 | 377–510 | 6.269–8.507 | Claps 6.716 and 7.612; bar-5 downbeat 7.164 | The quay from a low jetty: red water to the horizon, dead fish drifting; Meryt pulls Kha back on the clap 6.716 and her arm wraps around him; Sahu heaves his net on 7.164 and it pours red. | PLAGUE I · BLOOD; "The Nile turned to blood." |
+| S5 | 511–644 | 8.507–10.746 | Cut on the clap 8.507; claps 9.403 and 10.299 | Pharaoh lit red from below, the blurred red Nile behind; his chin lifts and his lids lower on 9.403 (the heart hardens); he turns his face away on 10.299 and walks out of frame, revealing the river. | "Pharaoh would not listen." |
