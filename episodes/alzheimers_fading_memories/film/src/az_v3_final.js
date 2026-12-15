@@ -22,7 +22,10 @@ const AZ3_LK_DTR = { B: AZF_BODY.dtr, skin: AZ_SKIN.dtr, legs: 'trousers', trous
 // ---------------------------------------------------------------- the choreography (world cm, X right, Mom facing right)
 // Mom leads from the bar at 48.0. Her daughter stands frozen a bar and a half; she joins on the RISE at 50.769 and from
 // 51.692 they step it together (she goes back as her mother comes forward: partners, not mirrors).
-const AZ3_DUO = { X: -18, D: 13, gap: 31, join: AZ3_FE - 0.06 }, AZ3_EMB = 52.62;
+// no embrace in the wide: they finish the step together hand in hand, at arm's length, and never come face to face
+// (an embrace there read as a kiss in silhouette); the embrace is kept for the last shot of the film. AZ3_EMB is the
+// time the step-in / hold would start, so Infinity turns it off everywhere
+const AZ3_DUO = { X: -18, D: 13, gap: 31, join: AZ3_FE - 0.06 }, AZ3_EMB = Infinity;
 // the embrace: her daughter steps in past her (a little behind her, away from the lens) so their heads come cheek to
 // cheek, each chin over the other's shoulder; in silhouette the two heads merge (her bun on one side, the long hair on
 // the other) and the faces never meet in profile. ml/dl lean, mp/dp head pitch (added to the dance values), step and dz
@@ -124,7 +127,8 @@ function az3DuoUpper(D, t, emb) {
     const { Pm, Pd } = D, e = smooth(emb);
     // they lean in to each other as the hold closes
     const EM = az3Hug();
-    Pm.lean = (Pm.lean || 0) + EM.ml * e; Pd.lean = 0.03 + EM.dl * e;
+    // in the dance hold they stand tall, a little back from each other (the hands carry the hold, not the heads)
+    Pm.lean = (Pm.lean || 0) + (EM.mb ?? -0.05) + EM.ml * e; Pd.lean = (EM.db ?? -0.03) + EM.dl * e;
     // the heads turn before the bodies close: her face goes down to her daughter's shoulder, her daughter's over her head
     const eh = easeInOut(clamp((t - AZ3_EMB - EM.h0) / EM.hd), 2);
     Pm.head = { yaw: 0, pitch: 0.22 + EM.mp * eh, roll: 0.06 * eh }; Pd.head = { yaw: 0, pitch: -0.26 + EM.dp * eh, roll: -0.06 * eh };
