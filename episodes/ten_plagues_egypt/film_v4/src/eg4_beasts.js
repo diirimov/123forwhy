@@ -49,9 +49,12 @@ const BK = {
     graze:   { fd: 4, rd: 0, poll: [150, 160], ha: 1.5, ear: 0.2, fA: [1.86, 1.42, 1.49, 1.06], hA: [1.11, 2.19, 1.48, 1.06] },
     headLow: { fd: 8, rd: 0, poll: [146, 116], ha: 1.32, ear: 0.75, fA: [1.84, 1.5, 1.52, 1.1], hA: [1.14, 2.14, 1.5, 1.08] },
     kneel:   { fd: 79, rd: 2, poll: [150, 70], ha: 1.05, ear: 0.7, fA: [2.3, 1.35, 3.05, 2.6], hA: [1.13, 2.17, 1.49, 1.06] },
-    lie:     { fd: 135, rd: 120, poll: [150, -18], ha: 0.86, ear: 0.6, fA: [2.2, 2.75, -0.05, 0.4], hA: [0.9, 2.65, 0.02, 0.3] },
-    rest:    { fd: 138, rd: 122, poll: [196, 98], ha: 0.3, ear: 0.95, fA: [2.2, 2.75, -0.05, 0.4], hA: [0.9, 2.65, 0.02, 0.3] },
+    lie:     { fd: 135, rd: 120, poll: [150, -18], ha: 0.86, ear: 0.6, fA: [1.98, 0.16, 3.1, 3.55], hA: [0.86, 2.7, 0.04, 0.32] },
+    rest:    { fd: 140, rd: 124, poll: [206, 64], ha: 0.22, ear: 0.95, fA: [1.96, 0.18, 0.05, 0.3], hA: [0.86, 2.7, 0.04, 0.32], fAf: [1.98, 0.16, 3.1, 3.55] },
 };
+// far legs: their own angles where a pose gives them (a resting ox stretches the near foreleg, tucks the far one)
+for (const k of Object.keys(BK)) { if (!BK[k].fAf) BK[k].fAf = BK[k].fA.slice(); }
+BK.lie.fAf = [1.98, 0.16, 3.1, 3.55];
 BEAST.lerpPose = function (a, b, u) {
     const o = {};
     for (const k of Object.keys(a)) { const va = a[k], vb = b[k]; o[k] = Array.isArray(va) ? va.map((v, i) => lerp(v, vb[i], u)) : lerp(va, vb, u); }
@@ -71,14 +74,14 @@ BEAST.fk = function (top, angs, lens) {
 BEAST.body = function (sp, pose, lf) {
     const br = lf.breath || 0, fd = pose.fd, rd = pose.rd, ang = Math.atan2(fd - rd, 330), mid = [0, (fd + rd) / 2];
     const bx = (BEAST.SPEC[sp] || {}).bx || 1;
-    const T = p => { const q = P4.rot([p[0] * bx, p[1]], ang); return [q[0] + mid[0], Math.min(q[1] + mid[1], 6)]; };
+    const T = p => { const q = P4.rot([p[0] * bx, p[1]], ang), y = q[1] + mid[1]; return [q[0] + mid[0], y > -14 ? -14 + 18 * Math.tanh((y + 14) / 18) : y]; };
     const B = { T, ang };
     const bel = (fd + rd) / 2 > 60 ? 10 : 0;        // lying: the belly spreads a little
-    B.withers = T([100, -300]); B.back = T([10, -290 - br * 1.5]); B.loin = T([-84, -292]); B.hook = T([-140, -299]); B.rump = T([-172, -295]);
-    B.tailhead = T([-192, -288]); B.pin = T([-206, -262]); B.buttock = T([-214, -228]); B.thighBack = T([-207, -190]); B.gaskinBack = T([-196, -150]);
+    B.withers = T([104, -303]); B.back = T([22, -288 - br * 1.5]); B.loin = T([-78, -292]); B.hook = T([-132, -304]); B.rump = T([-168, -298]);
+    B.tailhead = T([-196, -293]); B.pin = T([-212, -268]); B.buttock = T([-222, -236]); B.thighBack = T([-218, -198]); B.gaskinBack = T([-205, -158]);
     B.stifleFront = T([-108, -158]); B.flank = T([-118, -178]); B.belly1 = T([-60, -138 - br * 2 + bel]); B.belly = T([10, -126 - br * 3 + bel]); B.girth = T([98, -138 - br]);
     B.elbowPt = T([132, -150]); B.brisket = T([178, -168]); B.chest = T([198, -212]); B.shoulderPt = T([194, -238]);
-    B.shoulderJ = T([160, -232]); B.hipJ = T([-150, -235]);
+    B.shoulderJ = T([160, -232]); B.hipJ = T([-150, -235]); B.mid = mid; B.bx = bx;
     return B;
 };
 BEAST.HEAD = {
@@ -106,7 +109,7 @@ BEAST.life = function (t, seed, o = {}) {
 };
 // ---------------------------------------------------------------- leg profiles (half widths: side -1 = front, +1 = back)
 BEAST.PF = P4.prof([[0, 42, 36], [0.2, 36, 32], [0.32, 31, 28], [0.42, 25, 19], [0.6, 16, 13], [0.68, 15.5, 14], [0.74, 11.5, 10.5], [0.88, 10.5, 10.5], [0.92, 12.5, 14.5], [1, 10.5, 10]]);
-BEAST.PH = P4.prof([[0, 52, 48], [0.14, 46, 46], [0.28, 34, 40], [0.4, 22, 27], [0.6, 14.5, 14], [0.67, 12.5, 16], [0.72, 10.5, 10.5], [0.9, 10.5, 10.5], [0.93, 12.5, 14.5], [1, 10.5, 10]]);
+BEAST.PH = P4.prof([[0, 52, 48], [0.14, 46, 46], [0.28, 36, 42], [0.4, 28, 33], [0.52, 20, 22], [0.62, 14.5, 15], [0.67, 12.5, 17], [0.72, 10.5, 10.5], [0.9, 10.5, 10.5], [0.93, 12.5, 14.5], [1, 10.5, 10]]);
 // ---------------------------------------------------------------- draw one animal
 // sp 'ox' | 'sheep' | 'goat'; coat: key of BEAST.COATS; pose from BK or BEAST.seq; o: { seed, sick, dir (1 faces right,
 // -1 left), look overrides, lid (0 open .. 1 closed), eyeDull, shadow, L (key light dir), rim (rim colour) }
@@ -117,7 +120,7 @@ BEAST.draw = function (ctx, x, y, s, sp, coatName, pose, t, o = {}) {
     P.ha += lf.sway * 0.01;
     const B = BEAST.body(sp, P, lf), lw = S.legW;
     const LK = o.L || [-0.6, 0.8];
-    const look = Object.assign({ L: LK, shadow: C.shadow, key: C.key, rim: o.rim || 'rgba(255,234,196,0.85)', rimW: 4, rimBlur: 4, form: 0.75, core: 0.8, coreBlur: 30, hi: 0.32, occ: 0.32, inkW: 1.4, ink: 'rgba(40,24,18,0.68)', tex: 'hide', texA: 0.24, texS: 0.9, bounce: 0.3 }, o.look || {});
+    const look = Object.assign({ L: LK, shadow: C.shadow, key: C.key, rim: o.rim || 'rgba(255,234,196,0.85)', rimW: 4, rimBlur: 4, form: 0.75, core: 0.8, coreBlur: 30, hi: 0.32, occ: 0.32, inkW: 1.4, ink: 'rgba(40,24,18,0.68)', tex: 'hide', texA: 0.09, texS: 1.4, bounce: 0.3 }, o.look || {});
     ctx.save(); ctx.translate(x, y); ctx.scale(s * S.k * dir, s * S.k);
     const lying = (P.fd + P.rd) / 2 > 60;
     if (o.shadow !== false) P4.contact(ctx, -6, 4, lying ? 270 : 250, lying ? 46 : 30, o.shadowA ?? 0.42);
@@ -126,15 +129,15 @@ BEAST.draw = function (ctx, x, y, s, sp, coatName, pose, t, o = {}) {
     const legs = {
         nF: BEAST.fk(B.shoulderJ, P.fA.map(a => a + lf.trem * 0.008), lens),
         nH: BEAST.fk(B.hipJ, P.hA, hls),
-        fF: BEAST.fk(P4.add(B.shoulderJ, [-16, -2]), P.fA.map((a, i) => a + [0.06, -0.08, -0.02, 0][i] * (lying ? -1.5 : 1)), lens),
+        fF: BEAST.fk(P4.add(B.shoulderJ, [-16, -2]), (P.fAf || P.fA).map((a, i) => a + [0.06, -0.08, -0.02, 0][i] * (lying ? -1.5 : 1)), lens),
         fH: BEAST.fk(P4.add(B.hipJ, [18, -2]), P.hA.map((a, i) => a + [-0.04, 0.07, 0.02, 0][i] * (lying ? -1 : 1)), hls),
     };
     if (sp !== 'ox') for (const k of Object.keys(legs)) legs[k][0] = P4.add(legs[k][0], [0, 0]);
     const profF = (u, sd) => BEAST.PF(u, sd) * (u > 0.4 ? lw : lerp(1, lw, u / 0.4)), profH = (u, sd) => BEAST.PH(u, sd) * (u > 0.4 ? lw : lerp(1, lw, u / 0.4));
-    const legPath = (J, prof) => P4.limb(J, prof, { n: 52, blend: 0.22 });
+    const legPath = (J, prof) => P4.limb(J, prof, { n: 90, blend: 0.22 });
     // --- far legs (behind the body, cooler and darker)
     if (o.drawFar !== false) {
-        const M = P4.mat(ctx, [-330, -340, 330, 40], { key: 'bf' });
+        const M = P4.mat(ctx, [-340, -350, 340, 110], { key: 'bf' });
         M.x.fillStyle = P4.shade(C.base, -0.3); M.x.fill(legPath(legs.fF, profF)); M.x.fill(legPath(legs.fH, profH));
         M.atop(a => BEAST.socks(a, sp, coatName, C, legs.fF, legs.fH, -0.3));
         M.end(Object.assign({}, look, { form: 0.5, core: 0.95, rimA: 0.45, hi: 0.12, tex: null }));
@@ -148,6 +151,7 @@ BEAST.draw = function (ctx, x, y, s, sp, coatName, pose, t, o = {}) {
     // --- the main material: barrel + neck + head + near legs as one silhouette
     const H = BEAST.HEAD[sp], poll = P4.add(B.withers, P.poll), ha = P.ha;
     const hk = S.hk || 1, HT = p => { const q = P4.rot([p[0] * hk, p[1] * hk], ha); return [q[0] + poll[0], q[1] + poll[1]]; };
+    HT.m = [Math.cos(ha) * hk, Math.sin(ha) * hk, -Math.sin(ha) * hk, Math.cos(ha) * hk, poll[0], poll[1]];
     const head = P4.path([...H.top, ...H.muzzle, ...H.bottom].map(HT), true, 0.5);
     const throat = HT([4, 46]), jawAng = HT(sp === 'ox' ? [30, 76] : [24, 62]);
     const crest = P4.add(P4.v(B.withers, poll, 0.5), P4.mul(P4.perp(P4.nrm(P4.sub(poll, B.withers))), sp === 'ox' ? 20 : 12));
@@ -156,26 +160,59 @@ BEAST.draw = function (ctx, x, y, s, sp, coatName, pose, t, o = {}) {
     const body = new Path2D();
     P4.cr(body, [B.withers, B.back, B.loin, B.hook, B.rump, B.tailhead, B.pin, B.buttock, B.thighBack, B.gaskinBack, B.stifleFront, B.flank, B.belly1, B.belly, B.girth, B.elbowPt, B.brisket, B.chest, throatMid, throat, HT([-6, 26]), HT([-6, -14]), crest], true, 0.5);
     const dewlap = sp === 'ox' ? P4.path([HT([30, 84]), P4.add(P4.v(jawAng, B.brisket, 0.3), [0, 24]), P4.add(P4.v(jawAng, B.brisket, 0.65), [4, 34]), P4.add(B.brisket, [-4, 10]), B.chest, P4.v(throat, B.chest, 0.4)], true, 0.5) : null;
-    const M = P4.mat(ctx, [-340, -470, 420, 40], { key: 'bb' }), mx = M.x;
+    const M = P4.mat(ctx, [-350, -480, 460, 110], { key: 'bb' }), mx = M.x;
     mx.fillStyle = C.base; mx.fill(body); mx.fill(head); if (dewlap) mx.fill(dewlap);
     mx.fill(legPath(legs.nF, profF)); mx.fill(legPath(legs.nH, profH));
     if (C.pattern === 'wool') BEAST.woolEdge(mx, B, seed, sp);
     if (C.pattern === 'shag') BEAST.shagEdge(mx, B, seed);
     M.atop(a => {
         BEAST.patches(a, sp, coatName, C, B, HT, seed);
-        BEAST.socks(a, sp, coatName, C, legs.nF, legs.nH, 0);
+        a.save(); const cl = new Path2D(); cl.rect(-3000, -3000, 6000, 6000); cl.addPath(body); a.clip(cl, 'evenodd');   // socks never paint the barrel
+        BEAST.socks(a, sp, coatName, C, legs.nF, legs.nH, 0); a.restore();
         BEAST.anatomy(a, sp, B, P, C, legs, lf, HT, H);
         // muzzle (wet, darker), face colour for sheep
         if (C.face) { a.fillStyle = C.face; a.globalAlpha = 0.92; a.fill(head); a.globalAlpha = 1; }
         a.fillStyle = C.muzzle; a.globalAlpha = sp === 'ox' ? 0.8 : 0.6; a.beginPath(); P4.cr(a, [HT([126, 26]), HT([152, 36]), HT([162, 56]), HT([157, 78]), HT([140, 88]), HT([126, 74]), HT([120, 48])].map((p, i) => sp === 'ox' ? p : HT([[100, 26], [122, 36], [128, 54], [122, 70], [106, 78], [98, 64], [96, 44]][i])), true, 0.5); a.fill(); a.globalAlpha = 1;
-        if (C.blaze) { a.fillStyle = C.patch; a.globalAlpha = 0.95; a.beginPath(); P4.cr(a, [HT([20, -14]), HT([46, -8]), HT([90, 6]), HT([118, 16]), HT([100, 22]), HT([64, 14]), HT([34, 8])], true, 0.5); a.fill(); a.globalAlpha = 1; }
+        if (C.blaze) BEAST.drawMaskHead(a, HT.m, BEAST.mask('blazeHead', seed, C.patch, BEAST.HEADBOX, 0.5), 0.95);
     });
     M.end(look);
+    // lying: the folded near legs lie OVER the barrel (forearm and knee in front of the chest, gaskin and hock over the
+    // thigh, cannon along the ground): their own layer with a drop shadow, melting into the body at the elbow / stifle
+    const lyF = clamp((P.fd - 92) / 30), lyH = clamp((P.rd - 46) / 40);
+    const over = (J, prof, lens, amt, kn, from) => {
+        if (amt <= 0.01) return;
+        const tot = lens.reduce((a, b) => a + b), u0 = lens.slice(0, from).reduce((a, b) => a + b, 0) / tot;
+        const sub = (u, sd) => prof(u0 + u * (1 - u0), sd), LP = P4.limb(J.slice(from), sub, { n: 96, blend: 0.22 });
+        const ML = P4.mat(ctx, [-350, -360, 460, 110], { key: kn });
+        ML.x.fillStyle = C.base; ML.x.fill(LP);
+        ML.atop(a => {
+            BEAST.patches(a, sp, coatName, C, B, HT, seed); BEAST.socks(a, sp, coatName, C, J, J, 0);
+            a.save(); a.filter = 'blur(4px)'; a.strokeStyle = 'rgba(255,244,222,0.22)'; a.lineWidth = 7; a.beginPath(); a.moveTo(...P4.v(J[1], J[2], 0.2)); a.lineTo(...P4.v(J[1], J[2], 0.85)); a.stroke(); a.restore();
+            a.save(); a.filter = 'blur(3px)'; a.fillStyle = 'rgba(255,244,222,0.25)'; a.beginPath(); a.arc(J[2][0] - 2, J[2][1] - 4, 9, 0, TAU); a.fill(); a.restore();
+            // the fold where the lower leg tucks back under (or forward of) the upper one
+            const d1 = P4.nrm(P4.sub(J[2], J[1])), d2 = P4.nrm(P4.sub(J[3], J[2]));
+            if (d1[0] * d2[0] + d1[1] * d2[1] < -0.3) { a.save(); a.filter = 'blur(1.5px)'; a.strokeStyle = 'rgba(40,20,16,0.55)'; a.lineWidth = 3; a.lineCap = 'round'; a.beginPath(); const p0 = P4.v(J[2], J[3], 0.12), p1 = P4.v(J[2], J[3], 0.85); a.moveTo(p0[0], p0[1] - 8); a.quadraticCurveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 12, p1[0], p1[1] - 6); a.stroke(); a.restore(); }
+        });
+        ML.end(Object.assign({}, look, { form: 0.55, core: 0.75, coreBlur: 12, hi: 0.25, drop: 0.5, dropD: 6, dropBlur: 6, fade: from === 1 ? [J[1], 34, 84] : null, alpha: amt }));
+    };
+    const kneeFold = (J) => { const d1 = P4.nrm(P4.sub(J[2], J[1])), d2 = P4.nrm(P4.sub(J[3], J[2])); return d1[0] * d2[0] + d1[1] * d2[1] < 0; };
+    over(legs.nF, profF, S.fl, lyF, 'blf', kneeFold(legs.nF) ? 2 : 1);
+    over(legs.nH, profH, S.hl, lyH, 'blh', 2);
     BEAST.hoof(ctx, legs.nF, C, false, lw); BEAST.hoof(ctx, legs.nH, C, false, lw);
     BEAST.face(ctx, sp, HT, H, ha, C, P, lf, o, look);
     ctx.restore();
     return { B, HT, poll, legs };
 };
+// geometry only (no drawing): the body landmarks and the head transform an animal will have, for actors who touch it
+BEAST.geom = function (sp, pose, t, o = {}) {
+    const S = BEAST.SPEC[sp], seed = o.seed || 1, lf = o.life || BEAST.life(t, seed, o);
+    const P = Object.assign({}, pose); P.poll = [P.poll[0] + lf.sway * 2.5, P.poll[1] + lf.sway * 2 + lf.trem * 1.5]; P.ha += lf.sway * 0.01;
+    const B = BEAST.body(sp, P, lf), poll = P4.add(B.withers, P.poll), hk = S.hk || 1, ha = P.ha;
+    const HT = p => { const q = P4.rot([p[0] * hk, p[1] * hk], ha); return [q[0] + poll[0], q[1] + poll[1]]; };
+    return { B, HT, poll, H: BEAST.HEAD[sp] };
+};
+// an animal-local point to the screen, for an animal drawn at (x, y) with scale s facing dir
+BEAST.toScreen = (x, y, s, sp, dir, p) => [x + p[0] * s * BEAST.SPEC[sp].k * (dir || 1), y + p[1] * s * BEAST.SPEC[sp].k];
 BEAST.socks = function (a, sp, coatName, C, J1, J2, dk) {
     if (sp === 'ox' && !(coatName === 'piebald' || coatName === 'black' || coatName === 'red')) return;
     if (sp === 'goat' && coatName !== 'goatpied') return;
@@ -226,10 +263,55 @@ BEAST.blob = function (r, cx, cy, R, ax, ay, n = 12) {      // an irregular patc
     for (let k = 0; k < n; k++) { const th = k / n * TAU, rr = R * (0.72 + r() * 0.5) * (k % 4 === 0 ? 0.8 : 1); pts.push([cx + Math.cos(th) * rr * ax, cy + Math.sin(th) * rr * ay]); }
     return pts;
 };
+// ---------------------------------------------------------------- organic coat patterns
+// A coat pattern is an alpha mask grown from smooth noise (like real piebald cattle: irregular, with ragged roan
+// edges and a few flecks), cached per animal and drawn in the body's own frame, so it travels and bends with it.
+// kind: 'pied' (patches anywhere), 'under' (white belly, legs and brisket), 'blazeHead' (white face stripe).
+BEAST.MASK = {};
+BEAST.mask = function (kind, seed, colour, box, cov = 0.5) {
+    const key = kind + '|' + seed + '|' + colour + '|' + cov; if (BEAST.MASK[key]) return BEAST.MASK[key];
+    const [x0, y0, x1, y1] = box, u = 1, w = Math.ceil((x1 - x0) / u), h = Math.ceil((y1 - y0) / u);
+    const n = P4.fbmTex(w, h, seed * 7 + kind.length, [90, 40, 14, 5], [0.58, 0.28, 0.1, 0.04]);
+    { let m = 0, v2 = 0; for (let i = 0; i < n.length; i++) m += n[i]; m /= n.length; for (let i = 0; i < n.length; i++) v2 += (n[i] - m) ** 2; const sd = Math.sqrt(v2 / n.length) || 1;
+      for (let i = 0; i < n.length; i++) n[i] = 0.56 + (n[i] - m) / sd * 0.1; }
+    const f = P4.fbmTex(w, h, seed * 3 + 91, [6, 3], [0.6, 0.4]);
+    const c = mkCanvas(w, h), x = c.getContext('2d'), id = x.createImageData(w, h), D = id.data, [r, g, b] = hex2rgb(colour);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const lx = x0 + i * u, ly = y0 + j * u, k = j * w + i;
+        let v = n[k];
+        if (kind === 'pied') v += (cov - 0.5) * 0.25 - clamp((ly + 120) / 100) * 0.1;
+        else if (kind === 'under') v += clamp((ly + 168) / 46, -1.5, 1) * 0.24 + (cov - 0.5) * 0.2 + clamp((lx - 120) / 60) * clamp((ly + 210) / 60) * 0.15;
+        else if (kind === 'blazeHead') { const d = Math.abs(ly - (-6 + (lx - 10) * 0.22)); v += 0.3 - d / 15 * 0.3 - clamp((lx - 128) / 26) * 0.3 - clamp((10 - lx) / 20) * 0.3; }
+        const th = 0.56, edge = smooth(clamp((v - th) / 0.03 + 0.5)) * smooth(clamp(Math.min(lx - x0, x1 - lx, ly - y0, y1 - ly) / 36));
+        // roan flecks along the border, and a few loose spots
+        const fleck = (v > th - 0.035 && v < th && f[k] > 0.74 && Math.min(lx - x0, x1 - lx, ly - y0, y1 - ly) > 36) ? 0.85 : 0;
+        const a = Math.max(edge, fleck);
+        D[k * 4] = r; D[k * 4 + 1] = g; D[k * 4 + 2] = b; D[k * 4 + 3] = Math.round(a * 255);
+    }
+    x.putImageData(id, 0, 0);
+    return BEAST.MASK[key] = c;
+};
+BEAST.BODYBOX = [-262, -352, 430, 40];
+BEAST.HEADBOX = [-30, -40, 180, 110];
+BEAST.drawMaskBody = function (a, B, m, alpha = 1) {
+    const bb = BEAST.BODYBOX; a.save(); a.globalAlpha = alpha; a.translate(B.mid[0], B.mid[1]); a.rotate(B.ang); a.scale(B.bx, 1);
+    a.imageSmoothingEnabled = true; const tm = a.getTransform(); a.filter = `blur(${(0.7 * Math.hypot(tm.a, tm.b)).toFixed(2)}px)`; a.drawImage(m, bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]); a.restore();
+};
+BEAST.drawMaskHead = function (a, HTm, m, alpha = 1) {
+    const hb = BEAST.HEADBOX; a.save(); a.globalAlpha = alpha; a.transform(...HTm); a.imageSmoothingEnabled = true; const tm = a.getTransform(); a.filter = `blur(${(0.6 * Math.hypot(tm.a, tm.b)).toFixed(2)}px)`;
+    a.drawImage(m, hb[0], hb[1], hb[2] - hb[0], hb[3] - hb[1]); a.restore();
+};
 BEAST.patches = function (a, sp, coatName, C, B, HT, seed) {
     const r = rngFrom(seed * 13 + 5), T = B.T;
     a.save(); a.filter = 'blur(0.8px)';
-    if (C.pattern === 'pied') {
+    if (C.pattern === 'pied' && sp === 'ox') {
+        a.filter = 'none';
+        BEAST.drawMaskBody(a, B, BEAST.mask('pied', seed, C.patch, BEAST.BODYBOX, C.cov ?? 0.42));
+        BEAST.drawMaskHead(a, HT.m, BEAST.mask('pied', seed + 17, C.patch, BEAST.HEADBOX, 0.46));
+    } else if (C.pattern === 'underline' && sp === 'ox') {
+        a.filter = 'none';
+        BEAST.drawMaskBody(a, B, BEAST.mask('under', seed, C.patch, BEAST.BODYBOX, C.cov ?? 0.5));
+    } else if (C.pattern === 'pied') {
         const spots = [[-150, -250, 52, 1.3, 0.9], [-40, -235, 64, 1.25, 0.95], [70, -262, 44, 1.1, 0.8], [-90, -170, 34, 1.4, 0.6], [150, -225, 30, 0.9, 1.1]];
         spots.forEach((q, i) => { if (r() < 0.2 && i > 1) return; const pts = BEAST.blob(r, q[0] + (r() - 0.5) * 40, q[1] + (r() - 0.5) * 20, q[2] * (0.8 + r() * 0.4), q[3], q[4]).map(T); a.fillStyle = i % 2 ? C.patch2 : C.patch; a.beginPath(); P4.cr(a, pts, true, 0.55); a.fill(); });
         // neck and face
@@ -278,6 +360,9 @@ BEAST.anatomy = function (a, sp, B, P, C, legs, lf, HT, H) {
         stroke([T([-154, -284]), T([-178, -236]), T([-184, -196])], dk, 9, 6);
         stroke([T([-118, -236]), T([-112, -200]), T([-106, -170])], dk, 7, 5);
         stroke([T([-100, -240]), T([-106, -204])], lt, 5, 3);
+        // lying: the thigh is a round mass outlined by the flank fold
+        const lyk = clamp((P.rd - 50) / 60);
+        if (lyk > 0) { spot(T([-160, -210]), 58, 44, `rgba(255,246,226,${0.14 * lyk})`, 14); stroke([T([-92, -150]), T([-104, -200]), T([-128, -240])], light ? `rgba(70,60,96,${0.2 * lyk})` : `rgba(44,26,34,${0.3 * lyk})`, 10, 6); }
         // belly shadow and the girth crease behind the elbow
         stroke([T([126, -156]), T([118, -196])], dk, 7, 5);
     }
@@ -290,8 +375,6 @@ BEAST.anatomy = function (a, sp, B, P, C, legs, lf, HT, H) {
     bump(legs.nF[2], 9); bump(legs.nH[2], 10); bump(legs.nF[3], 7);
     stroke([P4.v(legs.nF[2], legs.nF[3], 0.15), P4.v(legs.nF[2], legs.nF[3], 0.85)], dk, 3, 1.5);
     stroke([P4.v(legs.nH[2], legs.nH[3], 0.15), P4.v(legs.nH[2], legs.nH[3], 0.85)], dk, 3, 1.5);
-    // dust on the lower legs (they stand in a field)
-    if ((P.fd + P.rd) / 2 < 40) for (const J of [legs.nF, legs.nH]) { const p = J[J.length - 2]; const g = a.createRadialGradient(p[0], p[1] + 10, 0, p[0], p[1] + 10, 46); g.addColorStop(0, 'rgba(150,110,70,0.3)'); g.addColorStop(1, 'rgba(150,110,70,0)'); a.fillStyle = g; a.fillRect(p[0] - 50, p[1] - 40, 100, 100); }
 };
 BEAST.tail = function (ctx, sp, J, C, look, lf) {
     const M = P4.mat(ctx, [-440, -340, -40, 60], { key: 'bt' });
@@ -325,7 +408,7 @@ BEAST.face = function (ctx, sp, HT, H, ha, C, P, lf, o, look) {
         if (!far) M.atop(a => {
             // the opening: a darker cupped hollow with a pinkish skin and pale hair at its rim
             a.fillStyle = 'rgba(120,70,64,0.55)'; a.beginPath(); P4.cr(a, [P4.add(P4.v(base, tip, 0.12), P4.mul(up, wd * 0.1)), P4.add(P4.v(base, tip, 0.45), P4.mul(up, wd * 0.55)), P4.v(base, tip, 0.86), P4.add(P4.v(base, tip, 0.45), P4.mul(up, -wd * 0.35))], true, 0.5); a.fill();
-            a.strokeStyle = 'rgba(255,240,220,0.4)'; a.lineWidth = 1.4; for (let k = 0; k < 5; k++) { const p = P4.add(P4.v(base, tip, 0.25 + k * 0.12), P4.mul(up, -wd * 0.3)); a.beginPath(); a.moveTo(p[0], p[1]); a.lineTo(p[0] + up[0] * 7, p[1] + up[1] * 7); a.stroke(); }
+            a.save(); a.filter = 'blur(1.2px)'; a.strokeStyle = 'rgba(255,240,220,0.28)'; a.lineWidth = 3; a.beginPath(); P4.cr(a, [P4.add(P4.v(base, tip, 0.2), P4.mul(up, -wd * 0.38)), P4.add(P4.v(base, tip, 0.55), P4.mul(up, -wd * 0.5)), P4.add(P4.v(base, tip, 0.85), P4.mul(up, -wd * 0.25))], false, 0.5); a.stroke(); a.restore();
         });
         M.end(Object.assign({}, look, { tex: null, core: 0.55, coreBlur: 8, hi: 0.25, inkW: 1.2 }));
     };
@@ -349,7 +432,7 @@ BEAST.face = function (ctx, sp, HT, H, ha, C, P, lf, o, look) {
     ctx.strokeStyle = 'rgba(22,12,10,0.88)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
     const ly = -er * 1.05 + lid * er * 2.0;
     ctx.beginPath(); ctx.moveTo(-er * 1.25, -er * 0.05 + lid * er * 0.7); ctx.quadraticCurveTo(0, ly - er * 0.1, er * 1.28, lid * er * 0.7); ctx.stroke();
-    ctx.lineWidth = 1.5; for (let k = 0; k < 7; k++) { const u = k / 6, xx = lerp(-er * 0.8, er * 1.15, u), yy = ly * (1 - Math.abs(u - 0.45) * 0.6) + (1 - lid) * 0; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + 3 + u * 4, yy - 5 - (1 - lid) * 2); ctx.stroke(); }
+    ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(22,12,10,0.6)'; for (let k = 0; k < 4; k++) { const u = 0.35 + k / 3 * 0.6, xx = lerp(-er * 0.8, er * 1.15, u), yy = ly * (1 - Math.abs(u - 0.45) * 0.6); ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + 3 + u * 3, yy - 3 - (1 - lid) * 1.2); ctx.stroke(); }
     ctx.strokeStyle = 'rgba(255,232,206,0.22)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(0, er * 0.2, er * 1.3, er * 1.02, 0, 0.35, Math.PI - 0.35); ctx.stroke();
     if (o.tear) { ctx.fillStyle = 'rgba(40,24,20,0.25)'; ctx.beginPath(); ctx.ellipse(er * 0.2, er * 2.2, er * 0.35, er * 1.4, 0.1, 0, TAU); ctx.fill(); }
     ctx.restore();

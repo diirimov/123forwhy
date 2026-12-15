@@ -461,11 +461,20 @@ HU.cloth = function (ctx, K, legs, P, pose, look, t, box, s, o) {   // s: device
         const hemMid = [(hL[0] + hR[0]) / 2 + sway, Math.max(hL[1], hR[1], inL[1] + 8, inR[1] + 8) + 6];
         const cL = [hL[0] + sway * 0.4, hL[1] + 2], cR = [hR[0] + sway * 0.4, hR[1] + 2];
         outline = [wl, hipL, P4.v(hipL, cL, 0.5), cL, P4.v(cL, hemMid, 0.5), hemMid, P4.v(hemMid, cR, 0.5), cR, P4.v(hipR, cR, 0.5), hipR, wr, at(0, 58 * D.k)];
-        mx.fillStyle = lin; mx.beginPath(); P4.cr(mx, outline, true, 0.18); mx.fill();
+        // kneeling / sitting: the thighs swing forward, so the kilt wraps each thigh like a sleeve over a seat of cloth
+        const thighA = G => Math.abs(Math.atan2(G.Kn[0] - G.Hp[0], G.Kn[1] - G.Hp[1]));
+        const sit = clamp((Math.max(thighA(L), thighA(R)) - 0.45) / 0.3);
+        if (sit > 0) {
+            const sl = G => P4.limb([G.Hp, P4.v(G.Hp, G.Kn, hu * 1.02)], u => (44 + u * 12) * D.legW, { n: 20, capEnd: false });
+            mx.fillStyle = lin; mx.fill(sl(L)); mx.fill(sl(R));
+            mx.beginPath(); P4.cr(mx, [wl, at(-D.T[1][1] - 8, 0), at(-D.T[0][1] - 10, -36 * D.k), at(D.T[0][1] + 10, -36 * D.k), at(D.T[1][1] + 8, 0), wr, at(0, 58 * D.k)], true, 0.3); mx.fill();
+        }
+        if (sit < 1) { mx.save(); mx.globalAlpha = 1 - sit; mx.fillStyle = lin; mx.beginPath(); P4.cr(mx, outline, true, 0.18); mx.fill(); mx.restore(); }
         M.atop(a => {
-            HU.pleats(a, [wl, at(0, 58 * D.k), wr], [cL, hemMid, cR], 26, 'rgba(255,252,240,0.5)', 'rgba(110,88,64,0.34)', 0.55);
+            if (sit > 0) for (const G of [L, R]) { const h0 = P4.v(G.Hp, G.Kn, hu), d = P4.nrm(P4.sub(G.Kn, G.Hp)), n = P4.perp(d), w = 52 * D.legW; HU.pleats(a, [P4.add(G.Hp, P4.mul(n, -w * 0.8)), G.Hp, P4.add(G.Hp, P4.mul(n, w * 0.8))], [P4.add(h0, P4.mul(n, -w)), h0, P4.add(h0, P4.mul(n, w))], 12, 'rgba(255,252,240,0.45)', 'rgba(110,88,64,0.3)', 0.5 * sit); }
+            if (sit < 1) HU.pleats(a, [wl, at(0, 58 * D.k), wr], [cL, hemMid, cR], 26, 'rgba(255,252,240,0.5)', 'rgba(110,88,64,0.34)', 0.55 * (1 - sit));
             // the wrap's overlapping edge: a diagonal from the belt to the hem on the front
-            a.strokeStyle = 'rgba(90,70,50,0.5)'; a.lineWidth = 2.2; const e0 = at(fd * 20, 56 * D.k); a.beginPath(); a.moveTo(e0[0], e0[1]); a.quadraticCurveTo(hemMid[0] + fd * 10, (e0[1] + hemMid[1]) / 2, hemMid[0] + fd * 6, hemMid[1]); a.stroke();
+            a.strokeStyle = `rgba(90,70,50,${0.5 * (1 - sit)})`; a.lineWidth = 2.2; const e0 = at(fd * 20, 56 * D.k); a.beginPath(); a.moveTo(e0[0], e0[1]); a.quadraticCurveTo(hemMid[0] + fd * 10, (e0[1] + hemMid[1]) / 2, hemMid[0] + fd * 6, hemMid[1]); a.stroke();
             // belt
             a.strokeStyle = P.belt || P4.shade(lin, -0.12); a.lineWidth = 9 * D.k; a.beginPath(); P4.cr(a, [wl, at(0, 58 * D.k), wr], false, 0.5); a.stroke();
             if (P.belt === EG_GOLD) { a.strokeStyle = EG_LAPIS; a.lineWidth = 2.5; a.setLineDash([6, 5]); a.beginPath(); P4.cr(a, [wl, at(0, 58 * D.k), wr], false, 0.5); a.stroke(); a.setLineDash([]); }

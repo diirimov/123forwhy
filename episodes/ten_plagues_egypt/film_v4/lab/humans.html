@@ -4,7 +4,7 @@
 <script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
 <script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
 <script src="../src/eg_cast.js"></script><script src="../src/eg_actor.js"></script><script src="../src/eg_props.js"></script>
-<script src="../src/eg4_paint.js"></script><script src="../src/eg4_human.js"></script><script src="../src/eg4_cast.js"></script>
+<script src="../src/eg4_paint.js"></script><script src="../src/eg4_human.js"></script><script src="../src/eg4_cast.js"></script><script src="../src/eg4_beasts.js"></script>
 <script>
 window.ready = document.fonts.ready;
 const LTL = { x: -0.55, key: '#ffd8a0', amb: '#2a1a24', rim: '#ffe0b0', rimK: 0.8, k: 1 };
@@ -21,6 +21,20 @@ window.renderFrame = function (t) {
   }
   if (mode === 1) {
     HU.draw(ctx, 540, 1880, 2.1, C4.ipy, { yaw: 0.2, armL: { w: [-120, -392], hand: 'open' }, armR: { w: [40, -560], hand: 'fist', bend: -1, front: true }, head: { ex: { yaw: 0.15 } } }, LTL, tt);
+  }
+  if (mode === 3) {
+    // kneeling studies (facing left: fd -1, knees forward = bend +1)
+    ctx.fillStyle = '#6a5040'; ctx.fillRect(0, 880, 1080, 4); ctx.fillRect(0, 1840, 1080, 4);
+    const K1 = { fd: -1, yaw: -0.4, hipY: -238, lean: 0.12, armL: { w: [-120, -330], hand: 'relax' }, armR: { w: [-110, -300], hand: 'relax', front: true }, legL: { f: [150, 0], bend: 1, kneel: true }, legR: { f: [200, 0], bend: 1, kneel: true }, head: { ex: { yaw: -0.35, browIn: 0.8, browUp: 0.5 } } };
+    HU.draw(ctx, 300, 880, 0.9, C4.nakht, K1, LTL, tt, { L: [0.55, 0.83] });
+    const K2 = { fd: -1, yaw: -0.4, hipY: -200, lean: 0.62, bend: 0.4, armL: { w: [-330, -90], hand: 'open', bend: 1 }, armR: { w: [-290, -60], hand: 'open', bend: 1, front: true }, legL: { f: [140, 0], bend: 1, kneel: true }, legR: { f: [190, 0], bend: 1, kneel: true }, head: { ex: { yaw: -0.4, browIn: 1, browUp: 0.7, squint: 0.5, tear: 0.9, frown: 0.6, pitch: 0.45 } } };
+    HU.draw(ctx, 820, 880, 0.9, C4.nakht, K2, LTL, tt, { L: [0.55, 0.83] });
+    // sitting back on the heels, head bowed, hands on the thighs
+    const K3 = { fd: -1, yaw: -0.3, hipY: -150, lean: 0.3, bend: 0.5, armL: { w: [-130, -170], hand: 'relax' }, armR: { w: [-110, -150], hand: 'relax', front: true }, legL: { f: [120, 0], bend: 1, kneel: true }, legR: { f: [160, 0], bend: 1, kneel: true }, head: { ex: { yaw: -0.3, browIn: 1, squint: 0.6, tear: 1, stream: 0.8, pitch: 0.6 } } };
+    HU.draw(ctx, 280, 1840, 0.9, C4.nakht, K3, LTL, tt, { L: [0.55, 0.83] });
+    // a girl hugging the goat: the goat is drawn inside her figure (props 'back'), so her head and front arm lie over it
+    const K4 = { fd: -1, yaw: -0.3, lean: 0.22, bend: 0.15, armL: { w: [-210, -330], hand: 'relax', bend: 1 }, armR: { w: [-150, -360], hand: 'cover', front: true, bend: 1, ha: 0.4 }, legL: { f: [-40, 0] }, legR: { f: [30, 0] }, head: { dx: -6, ex: { yaw: -0.35, browIn: 0.9, browUp: 0.6, squint: 0.5, tear: 0.8, pitch: 0.25 } } };
+    HU.draw(ctx, 860, 1840, 1.25, C4.tiy, K4, LTL, tt, { L: [0.55, 0.83], props: (c, K, arms, st) => { if (st === 'back') { c.save(); c.setTransform(1,0,0,1,0,0); BEAST.draw(c, 470, 1840, 2.4, 'goat', 'goatpied', BK.stand, tt, { seed: 4, L: [0.55, 0.83] }); c.restore(); } } });
   }
   if (mode === 2) {
     // hands sheet

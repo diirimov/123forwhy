@@ -73,9 +73,10 @@ P4.limb = function (J, prof, o = {}) {
     const c0 = J[0], d0 = P4.nrm(seg[0]), r0 = (prof(0, -1) + prof(0, 1)) / 2;
     const c1 = J[J.length - 1], d1 = P4.nrm(seg[seg.length - 1]), r1 = (prof(1, -1) + prof(1, 1)) / 2;
     for (const q of left) pts.push(q);
-    if (o.capEnd !== false) for (let a = 1; a < 6; a++) { const th = a / 6 * Math.PI, v = P4.add(P4.mul(P4.perp(d1), -Math.cos(th)), P4.mul(d1, Math.sin(th))); pts.push(P4.add(c1, P4.mul(v, r1 * (o.capK1 ?? 1)))); }
+    const CN = o.capN || 12;
+    if (o.capEnd !== false) for (let a = 1; a < CN; a++) { const th = a / CN * Math.PI, v = P4.add(P4.mul(P4.perp(d1), -Math.cos(th)), P4.mul(d1, Math.sin(th))); pts.push(P4.add(c1, P4.mul(v, r1 * (o.capK1 ?? 1)))); }
     for (let k = right.length - 1; k >= 0; k--) pts.push(right[k]);
-    if (o.capStart !== false) for (let a = 1; a < 6; a++) { const th = a / 6 * Math.PI, v = P4.add(P4.mul(P4.perp(d0), Math.cos(th)), P4.mul(d0, -Math.sin(th))); pts.push(P4.add(c0, P4.mul(v, r0 * (o.capK0 ?? 1)))); }
+    if (o.capStart !== false) for (let a = 1; a < CN; a++) { const th = a / CN * Math.PI, v = P4.add(P4.mul(P4.perp(d0), Math.cos(th)), P4.mul(d0, -Math.sin(th))); pts.push(P4.add(c0, P4.mul(v, r0 * (o.capK0 ?? 1)))); }
     const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath();
     p.left = left; p.right = right;
     return p;
@@ -155,6 +156,16 @@ P4.texFill = function (ctx, path, kind, a = 0.35, mode = 'overlay', sc = 1, ox =
     ctx.restore();
 };
 
+// paint a texture only over what is already drawn on ctx (like source-atop, but with a blend mode)
+P4.texAtop = function (ctx, kind, a = 0.35, mode = 'overlay', sc = 1, ox = 0, oy = 0) {
+    if (a <= 0) return;
+    const cv = ctx.canvas, tmp = pooled('p4texatop', cv.width, cv.height), tx = tmp.getContext('2d'), m = ctx.getTransform();
+    tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = 'source-over'; tx.globalAlpha = 1; tx.drawImage(cv, 0, 0);
+    tx.globalCompositeOperation = 'source-in'; const pat = tx.createPattern(P4.tex(kind), 'repeat');
+    pat.setTransform(new DOMMatrix([m.a, m.b, m.c, m.d, m.e, m.f]).translate(ox, oy).scale(sc, sc)); tx.fillStyle = pat; tx.fillRect(0, 0, cv.width, cv.height);
+    tx.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = mode; ctx.globalAlpha = a; ctx.drawImage(tmp, 0, 0); ctx.restore();
+};
 // ---------------------------------------------------------------- the material layer
 // M = P4.mat(ctx, [x0,y0,x1,y1])  -> M.x is an offscreen context in the SAME user space as ctx (clipped to the box).
 //   draw the silhouette (any fills; colour = base colour), then M.atop(fn) for details, then M.end(look).
@@ -228,29 +239,39 @@ P4.matEnd = function (M, k) {
     x.restore();
     // fade: the part melts into what lies under it around a point (an arm into the shoulder it grows from), so the
     // join has no seam: [point (user space), r0 (fully transparent), r1 (fully opaque)]
+    let fm = null;
     if (k.fade) {
         const [fp, r0, r1] = k.fade, m = M.m, dx = m.a * fp[0] + m.c * fp[1] + m.e - M.x0, dy = m.b * fp[0] + m.d * fp[1] + m.f - M.y0;
-        const g = x.createRadialGradient(dx, dy, r0 * s, dx, dy, Math.max(r0 + 1, r1) * s); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-        x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-out'; x.fillStyle = g; x.fillRect(0, 0, M.w, M.h); x.restore();
+        fm = pooled('p4fm' + M.id, M.w, M.h); const fx = fm.getContext('2d'); fx.fillStyle = '#fff'; fx.fillRect(0, 0, M.w, M.h);
+        const g = fx.createRadialGradient(dx, dy, r0 * s, dx, dy, Math.max(r0 + 1, r1) * s); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        fx.globalCompositeOperation = 'destination-out'; fx.fillStyle = g; fx.fillRect(0, 0, M.w, M.h); fx.globalCompositeOperation = 'source-over';
     }
-    // composite onto the target with an ink contour
-    const ctx = M.ctx; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k.alpha ?? 1;
+    // composite onto the target with an ink contour (into a temp first when the part fades into what lies under it)
+    const ctx0 = M.ctx; let ctx = ctx0, ft = null;
+    if (fm) { ft = pooled('p4ft' + M.id, M.w, M.h); ctx = ft.getContext('2d'); ctx.translate(-M.x0, -M.y0); }
+    ctx.save(); if (!fm) ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = fm ? 1 : (k.alpha ?? 1);
     const iw = (k.inkW ?? 1.6) * s;
     // drop shadow of this part onto whatever lies under it (a leg over a flank, an arm over a chest)
     if (k.drop) {
         const dc = pooled('p4drop' + M.id, M.w, M.h), dx = dc.getContext('2d'); dx.drawImage(M.c, 0, 0); dx.globalCompositeOperation = 'source-in'; dx.fillStyle = k.dropC || 'rgba(30,16,10,1)'; dx.fillRect(0, 0, M.w, M.h);
         const dd = (k.dropD ?? 6) * s;
-        ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = (k.alpha ?? 1) * k.drop; ctx.filter = `blur(${Math.max(0.5, (k.dropBlur ?? 6) * s)}px)`;
-        ctx.drawImage(dc, 0, 0, M.w, M.h, M.x0 + L[0] * dd, M.y0 + L[1] * dd, M.w, M.h); ctx.restore();
+        if (fm) { dx.globalCompositeOperation = 'destination-in'; dx.drawImage(fm, 0, 0); }
+        ctx0.save(); ctx0.setTransform(1, 0, 0, 1, 0, 0); ctx0.globalCompositeOperation = 'multiply'; ctx0.globalAlpha = (k.alpha ?? 1) * k.drop; ctx0.filter = `blur(${Math.max(0.5, (k.dropBlur ?? 6) * s)}px)`;
+        ctx0.drawImage(dc, 0, 0, M.w, M.h, M.x0 + L[0] * dd, M.y0 + L[1] * dd, M.w, M.h); ctx0.restore();
     }
     if (iw > 0.25 && k.ink !== false) {
         const ic = pooled('p4ink' + M.id, M.w, M.h), ix = ic.getContext('2d'); ix.drawImage(M.c, 0, 0); ix.globalCompositeOperation = 'source-in'; ix.fillStyle = k.ink || 'rgba(36,18,12,0.75)'; ix.fillRect(0, 0, M.w, M.h);
         const n = iw > 2.5 ? 12 : 8;
         for (let i = 0; i < n; i++) { const a = i / n * TAU; ctx.drawImage(ic, 0, 0, M.w, M.h, M.x0 + Math.cos(a) * iw, M.y0 + Math.sin(a) * iw, M.w, M.h); }
     }
-    if (k.blend) ctx.globalCompositeOperation = k.blend;
+    if (k.blend && !fm) ctx.globalCompositeOperation = k.blend;
     ctx.drawImage(M.c, 0, 0, M.w, M.h, M.x0, M.y0, M.w, M.h);
     ctx.restore();
+    if (fm) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(fm, 0, 0); ctx.globalCompositeOperation = 'source-over';
+        ctx0.save(); ctx0.setTransform(1, 0, 0, 1, 0, 0); ctx0.globalAlpha = k.alpha ?? 1; if (k.blend) ctx0.globalCompositeOperation = k.blend;
+        ctx0.drawImage(ft, 0, 0, M.w, M.h, M.x0, M.y0, M.w, M.h); ctx0.restore();
+    }
 };
 // composite a finished material again (e.g. clipped to a forearm, over a head drawn after the body): same pixels
 P4.recomposite = function (M, k) {
