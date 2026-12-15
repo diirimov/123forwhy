@@ -343,7 +343,7 @@ shot(AZ_S6_END, AZ_S7B, (ctx, lt, t, dur) => {
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 1080, 300, 300, 1300, [[0, 'rgba(255,214,160,0.13)'], [1, 'rgba(255,214,160,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
     azPetals(ctx, t, 26, 77, ['#fff4dc', '#ffe8c0'], [0, 0, W, H], { fall: 30, drift: 40, size: 3, a: 0.5 });
 }, { post: { grade: AZ_GR.amber, vig: 0.82, bloom: 0.08, grain: 0.08 }, name: 'S7a mother and baby' });
-shot(AZ_S7B, window.AZ_END || 9.6, (ctx, lt, t, dur) => {
+shot(AZ_S7B, window.AZ_S7B_END || window.AZ_END || 9.6, (ctx, lt, t, dur) => {
     // S7b: close on the hands. Her finger comes to rest by the little hand; on the long note the baby takes hold
     const push = easeInOut(clamp(lt / dur), 1.4), rock = Math.sin(TAU * (t - AZ_S6_END) / (BM.beat * 4)) * 0.02;
     const gr = smooth(clamp((t - (AZ_GRIP - 0.08)) / 0.24)), reach = smooth(clamp((t - AZ_S7B) / 0.32));

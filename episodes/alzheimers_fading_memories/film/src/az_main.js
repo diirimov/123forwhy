@@ -9,7 +9,7 @@ let OUT, octx, SCENE, sctx, BLOOM, bctx;
 window.ready = (async () => {
     for (const [n, u] of [['Cinzel', (window.AZ_FONTS||'')+'assets/fonts/Cinzel-VF.ttf'], ['Inter', (window.AZ_FONTS||'')+'assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); }
     OUT = document.getElementById('c'); octx = OUT.getContext('2d'); SCENE = mkCanvas(W, H); sctx = SCENE.getContext('2d'); BLOOM = mkCanvas(W / 4, H / 4); bctx = BLOOM.getContext('2d');
-    initPost(); SHOTS.sort((a, b) => a.a - b.a); azCaptions();
+    initPost(); SHOTS.sort((a, b) => a.a - b.a); azCaptions(); if (window.AZ_CAPS_EXTRA) window.AZ_CAPS_EXTRA();
 })();
 function findShot(t) { let s = SHOTS[0]; for (const sh of SHOTS) if (t >= sh.a - 1e-6) s = sh; return s; }
 function drawShot(ctx, sh, t) {

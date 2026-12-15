@@ -104,6 +104,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     ctx.translate(0, -e.pitch * 6 + e.bob * 14);
     const pf = e.pitch * 34, cb = ck * 12;
     if (o.bust !== false) ttBust(ctx, PP, e, Lt, t, o);
+    if (P.headSY) { ctx.translate(0, 190 + (P.headDY || 0)); ctx.scale(P.headSX || 1, P.headSY); ctx.translate(0, -190); }   // ALZ: a child's rounder head
     if (o.backHair !== false) ttHairBack(ctx, PP, e, Lt, t, fx);
     // ---------------- ears
     for (const sd of [-1, 1]) {
