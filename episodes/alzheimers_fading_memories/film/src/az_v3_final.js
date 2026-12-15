@@ -23,6 +23,12 @@ const AZ3_LK_DTR = { B: AZF_BODY.dtr, skin: AZ_SKIN.dtr, legs: 'trousers', trous
 // Mom leads from the bar at 48.0. Her daughter stands frozen a bar and a half; she joins on the RISE at 50.769 and from
 // 51.692 they step it together (she goes back as her mother comes forward: partners, not mirrors).
 const AZ3_DUO = { X: -18, D: 13, gap: 31, join: AZ3_FE - 0.06 }, AZ3_EMB = 52.62;
+// the embrace: her daughter steps in past her (a little behind her, away from the lens) so their heads come cheek to
+// cheek, each chin over the other's shoulder; in silhouette the two heads merge (her bun on one side, the long hair on
+// the other) and the faces never meet in profile. ml/dl lean, mp/dp head pitch (added to the dance values), step and dz
+// the step in (cm), lift the foot's lift as it travels
+const AZ3_HUG = { ml: 0.12, mp: 0.2, dl: 0.1, dp: -0.02, step: 24, dz: -14, lift: 2, h0: -0.14, hd: 0.34 };   // h0/hd: the heads turn first (s)
+const az3Hug = () => Object.assign({}, AZ3_HUG, window.EM);
 function az3Duo(t) {
     const ph = Math.max(0, (t - AZ3_FC) / BM.beat), st = azStepPose(ph, { X: AZ3_DUO.X, Z: 0, D: AZ3_DUO.D, momB: 'mom' }), Pm = st.mom;
     // an old woman's rise: the heels come up less, the knees stay softer
@@ -37,11 +43,11 @@ function az3Duo(t) {
         feet[sd] = { B, d: [-1, 0, 0], th: j > 0 ? (Pm.feet[ms].th + 0.38 * st.S.rise * 0.4) * j : 0 };
         // the embrace: she steps in to her (near foot, then far), a small slide each, the heel leading down
         const t0 = AZ3_EMB + (sd === 'L' ? 0 : 0.2), u = clamp((t - t0) / 0.3), bmp = Math.sin(Math.PI * u);
-        if (u > 0) { feet[sd].B[0] -= 11 * easeInOut(u, 2); feet[sd].B[1] += 1.8 * bmp; feet[sd].th += 0.12 * bmp; }
+        if (u > 0) { const EM = az3Hug(); feet[sd].B[0] -= EM.step * easeInOut(u, 2); feet[sd].B[2] += EM.dz * easeInOut(u, 2); feet[sd].B[1] += EM.lift * bmp; feet[sd].B[1] += 1.8 * bmp; feet[sd].th += 0.12 * bmp; }
     }
     const shift = j > 0 ? 0 : 1.4 * Math.sin(TAU * (t - AZ3_FC) / (BM.beat * 3.2)) * clamp((t - 48.6) / 0.5);
     const ax = (feet.L.B[0] + feet.R.B[0]) / 2 + 0.52 * Bd.footL;
-    const Pd = { root: [ax, 0, 0], h: -Math.PI / 2, pel: [-st.S.pf * 0 + shift * 0.2, 0, 0], roll: j > 0 ? -st.S.roll : 0.012 * shift, feet, lean: 0.01, chestYaw: 0 };
+    const Pd = { root: [ax, 0, (feet.L.B[2] + feet.R.B[2]) / 2], h: -Math.PI / 2, pel: [-st.S.pf * 0 + shift * 0.2, 0, 0], roll: j > 0 ? -st.S.roll : 0.012 * shift, feet, lean: 0.01, chestYaw: 0 };
     azPelFit(Pd, Bd, j > 0 ? st.S.dip * 0.6 : 0.2, 0.994);
     return { st, Pm, Pd, j, ph };
 }
@@ -108,7 +114,7 @@ shot(AZ3_FC, AZ3_FD, (ctx, lt, t) => { az3FeetNow(ctx, t); }, { post: AZ3_FD_POS
 shot(AZ3_FE, AZ3_FF, (ctx, lt, t) => { az3FeetNow(ctx, t); }, { post: AZ3_FD_POST, name: 'FE they rise together' });
 // the match cut: the same rise in 1989, on the same lens and the same floor line (Mom's feet where Mom's feet were)
 shot(AZ3_FF, AZ3_FG, (ctx, lt, t) => {
-    azF1Scene(ctx, t, { ph0: -(AZ3_FC - AZ_F1) / BM.beat, f: AZ3_FEET_F, camY: 26, el: 0.035, floorY: AZ3_FEET_FLOOR, camDX: window.FFDX ?? 12 });
+    azF1Scene(ctx, t, { ph0: -(AZ3_FC - AZ_F1) / BM.beat, f: AZ3_FEET_F, camY: 26, el: 0.035, floorY: AZ3_FEET_FLOOR, camDX: window.FFDX ?? 0 });
 }, { post: { grade: AZ_GR.gold, vig: 0.84, bloom: 0.1, grain: 0.08 }, name: 'FF the same rise, 1989' });
 
 // ---------------------------------------------------------------- the wide: the upper bodies in hold, then the embrace
@@ -117,8 +123,12 @@ shot(AZ3_FF, AZ3_FG, (ctx, lt, t) => {
 function az3DuoUpper(D, t, emb) {
     const { Pm, Pd } = D, e = smooth(emb);
     // they lean in to each other as the hold closes
-    Pm.lean = (Pm.lean || 0) + 0.16 * e; Pd.lean = 0.03 + 0.12 * e;
-    Pm.head = { yaw: 0, pitch: 0.22 - 0.36 * e, roll: 0.06 * e }; Pd.head = { yaw: 0, pitch: -0.26 - 0.22 * e, roll: -0.06 * e };
+    const EM = az3Hug();
+    Pm.lean = (Pm.lean || 0) + EM.ml * e; Pd.lean = 0.03 + EM.dl * e;
+    // the heads turn before the bodies close: her face goes down to her daughter's shoulder, her daughter's over her head
+    const eh = easeInOut(clamp((t - AZ3_EMB - EM.h0) / EM.hd), 2);
+    Pm.head = { yaw: 0, pitch: 0.22 + EM.mp * eh, roll: 0.06 * eh }; Pd.head = { yaw: 0, pitch: -0.26 + EM.dp * eh, roll: -0.06 * eh };
+    Pm.hturn = Pd.hturn = eh;   // and turn their faces aside, cheek to shoulder
     Pm.face = { open: e < 0.6, smile: 1.3 }; Pd.face = { open: e < 0.7, smile: 1.4 };
     Pd.swingHair = 1.5 * Math.sin(TAU * (t - AZ3_FG) / (BM.beat * 4));
     let Jm = azfSolve(Pm, AZ3_LK_OLD), Jd = azfSolve(Pd, AZ3_LK_DTR);
@@ -168,15 +178,19 @@ function az3Profile(ctx, V, J, who, P, o = {}) {
     const nk0 = V.P(h3.add(J.neck, up, -3)), nk1 = hp(-1.2, -8), k0 = nk0[3];
     ctx.strokeStyle = skin; ctx.lineCap = 'round'; ctx.lineWidth = (who === 'mom' ? 9.6 : 9.0) * k0; ctx.beginPath(); ctx.moveTo(nk0[0], nk0[1]); ctx.lineTo(nk1[0], nk1[1]); ctx.stroke();
     ctx.fillStyle = top; smoothPath(ctx, T.map(p => [p[0], p[1]]), true, 0.45); ctx.fill();
-    const prof = AZ3_PROF[who].map(([a, u]) => hp(a, u)), back = who === 'mom'
-        ? [hp(-2.8, -11.8), hp(-6.8, -9.4), hp(-9.6, -3.6), hp(-10.2, 2.6), hp(-8.2, 8.4)]
-        : [hp(-2.8, -11.8), hp(-6.6, -9.2), hp(-9.4, -3.4), hp(-10, 2.6), hp(-8, 8.4)];
+    // a head turned away from the lens (cheek to her shoulder) has no profile against the light: the face line rounds
+    // into the oval of the skull and jaw seen from the front or the back (P.hturn 0..1)
+    const tn = P.hturn || 0, ov = u => u >= -5 ? 7.4 * Math.sqrt(Math.max(0.04, 1 - ((u - 0.5) / 12.6) ** 2)) : Math.max(2.6, 6.66 * Math.sqrt(Math.max(0, 1 - ((u + 5) / 8.2) ** 2)));
+    const hq = (a, u) => hp(tn > 0 && Math.abs(a) >= 2 ? lerp(a, Math.sign(a) * ov(u), tn) : a, u);
+    const prof = AZ3_PROF[who].map(([a, u]) => hq(a, u)), back = (who === 'mom'
+        ? [[-2.8, -11.8], [-6.8, -9.4], [-9.6, -3.6], [-10.2, 2.6], [-8.2, 8.4]]
+        : [[-2.8, -11.8], [-6.6, -9.2], [-9.4, -3.4], [-10, 2.6], [-8, 8.4]]).map(([a, u]) => hq(a, u));
     ctx.fillStyle = skin; smoothPath(ctx, prof.concat(back).map(p => [p[0], p[1]]), true, 0.35); ctx.fill();
     // hair over the skull (a soft cap from the hairline at the brow round the back), her bun / her daughter's crown
-    const cap = who === 'mom' ? [hp(5.6, 8.8), hp(7.8, 5.6), hp(3.6, 6.2), hp(-1.2, 3.2), hp(-4, -3), hp(-6.6, -8.6), hp(-10.4, -4), hp(-11, 3), hp(-8.4, 9.6), hp(-1, 12.2)]
-        : [hp(6.2, 9.2), hp(8.2, 5.4), hp(3.8, 6.6), hp(-1.4, 3.6), hp(-4.2, -4), hp(-7, -9.6), hp(-11.2, -4), hp(-11.6, 3), hp(-8.8, 10), hp(-1, 12.8)];
+    const cap = (who === 'mom' ? [[5.6, 8.8], [7.8, 5.6], [3.6, 6.2], [-1.2, 3.2], [-4, -3], [-6.6, -8.6], [-10.4, -4], [-11, 3], [-8.4, 9.6], [-1, 12.2]]
+        : [[6.2, 9.2], [8.2, 5.4], [3.8, 6.6], [-1.4, 3.6], [-4.2, -4], [-7, -9.6], [-11.2, -4], [-11.6, 3], [-8.8, 10], [-1, 12.8]]).map(([a, u]) => hq(a, u));
     ctx.fillStyle = hair; smoothPath(ctx, cap.map(p => [p[0], p[1]]), true, 0.45); ctx.fill();
-    if (who === 'mom') { const b = hp(-10.6, 7.4), r = 4.4 * hs * b[3]; ctx.beginPath(); ctx.arc(b[0], b[1], r, 0, TAU); ctx.fill(); }
+    if (who === 'mom') { const b = hp(lerp(-10.6, -6.4, tn), 7.4), r = 4.4 * hs * b[3]; ctx.beginPath(); ctx.arc(b[0], b[1], r, 0, TAU); ctx.fill(); }
     for (const sd of o.frontArms || []) arm(sd, top);
 }
 // the room against the light: a tall French window (floor to ceiling) full of low sun, sheer curtains, the boards
@@ -245,8 +259,9 @@ function az3Wide(ctx, t, lt) {
     const D = az3Duo(t), emb = easeInOut(clamp((t - AZ3_EMB) / 0.62), 1.8);
     // the step in: through the rise her daughter closes the distance (her feet slide in under her)
     const J = az3DuoUpper(D, t, emb);
-    const cx = (J.Jm.pel[0] + J.Jd.pel[0]) / 2, push = easeInOut(clamp(lt / 1.846), 1.5);
-    const mk = cy => azfPersp({ cam: [cx - 6 + 6 * push, 104, 600 - 50 * push], el: 0.0, f: 3300, cx: 540, cy, d0: 600 });
+    // a locked-off wide: no push in (it pressed their faces together); the frame is set on where they stand
+    const D0 = az3Duo(AZ3_FG), cx = (D0.Pm.root[0] + D0.Pd.root[0]) / 2 + (window.FGCX ?? 0);
+    const mk = cy => azfPersp({ cam: [cx - 3, 104, 600], el: 0.0, f: 3300, cx: 540, cy, d0: 600 });
     const V0 = mk(0), V = mk(1265 - V0.P([cx, 0, 0])[1]);
     az3WideRoom(ctx, V, t);
     // light shafts from the window down into the room, dust turning in them

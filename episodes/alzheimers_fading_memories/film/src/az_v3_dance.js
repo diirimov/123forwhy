@@ -4,8 +4,8 @@
 //   beat 2  the other foot closes beside it; the weight is over both
 //   beat 3  they RISE onto the balls of their feet together (the little lift a child remembers)
 //   beat 4  and settle, the knees giving softly
-// Mom leads, facing right (side view); her partner faces her. Long ago the little girl stood ON her mother's shoes and
-// rode every step; at the end her grown daughter steps it beside her, foot for foot.
+// Mom leads, facing right (side view); her partner faces her, toes to her toes, and steps it with her foot for foot (her
+// mother steps forward, she steps back): long ago the little girl on the kitchen floor, at the end her grown daughter.
 // ============================================================================
 'use strict';
 // one bar's footwork for the leader, in her own frame: returns { R: {f, lift, th}, L: {f, lift, th}, pf (pelvis forward), rise, dip }
@@ -49,23 +49,27 @@ const AZ3_LK_YOUNG = { B: AZF_BODY.young, skin: AZ_SKIN.young, legs: 'bare', sho
 const AZ3_LK_KID = { B: AZF_BODY.kid, skin: AZ_SKIN_KID, legs: 'socks', shoe: 'mj',
     skirt: { col: '#d9a63a', dark: '#8a5a12', light: '#f6d27a', lining: '#5a3a0a', len: 40, rh: 15, folds: 8 },
     top: { col: '#d9a63a', dark: '#8a5a12', light: '#f6d27a' }, sleeve: '#d9a63a', hair: { type: 'braids', col: '#6a3a24' } };
-// the child on her mother's shoes: each little shoe rides on the vamp of the shoe under it, her heel past its toe
-function azKidOnShoes(momJ, st, o = {}) {
-    const B = AZF_BODY.kid, mB = AZF_BODY.young, rise = st.S.rise, out = { feet: {} };
-    for (const [sd, ms] of [['L', 'R'], ['R', 'L']]) { const Fm = momJ.legs[ms].Ft, d = [-Fm.d[0], 0, -Fm.d[2]];
-        out.feet[sd] = { B: Fm.P(0.74 * mB.footL, 0, 3.9), d, th: -0.04 + 0.4 * rise }; }
-    const ax = (out.feet.L.B[0] + out.feet.R.B[0]) / 2 - 0.3 * B.footL * 0.5;
-    const P = { root: [ax + 3.5, 0, momJ.Fr.root[2]], h: -Math.PI / 2, pel: [0, 0, 0], roll: -st.S.roll * 0.6, feet: out.feet, lean: -0.13 - 0.03 * rise, chestYaw: 0,
+// the child on the floor facing her mother, toes to her toes: she dances the same step as her partner (her mother steps
+// forward, she steps back; they close and rise together), her shoes flat on the checks
+const AZ3_KID_GAP = 16;   // cm between the balls of their paired feet (about 4 cm toe to toe)
+function azKidOnFloor(st, o = {}) {
+    const B = AZF_BODY.kid, rise = st.S.rise, feet = {}, gap = o.gap ?? window.KIDGAP ?? AZ3_KID_GAP;
+    for (const [sd, ms] of [['L', 'R'], ['R', 'L']]) { const src = st.mom.feet[ms];
+        feet[sd] = { B: [src.B[0] + gap, src.B[1], src.B[2] * 0.72], d: [-1, 0, 0], th: src.th }; }
+    const ax = (feet.L.B[0] + feet.R.B[0]) / 2 + 0.52 * B.footL;
+    const P = { root: [ax, 0, st.mom.root[2]], h: -Math.PI / 2, pel: [0, 0, 0], roll: -st.S.roll * 0.6, feet, lean: -0.05 - 0.02 * rise, chestYaw: 0,
         head: { yaw: 0, pitch: -0.35, roll: 0 }, swingHair: -2 * Math.sin(Math.PI * st.p / 2), face: { open: true, smile: 1.2 } };
-    azPelFit(P, B, 0.4 * st.S.dip, 0.992);
-    // her arms up to her mother's hands (held a little apart, above the frame)
-    const mx = (momJ.pel[0] + P.root[0]) / 2 + 4, hy = 92 + 3 * rise;
+    azPelFit(P, B, 0.5 * st.S.dip, 0.99);
+    return P;
+}
+function azKidArms(P, momJ, rise) {   // her hands up in her mother's (held a little apart, above the frame)
+    const mx = (momJ.pel[0] + P.root[0]) / 2 + 2, hy = 92 + 3 * rise;
     P.arms = { L: { hand: [mx, hy, P.root[2] + 13], elbow: [0.3, -1, 0.6] }, R: { hand: [mx, hy, P.root[2] - 13], elbow: [0.3, -1, -0.6] } };
     return P;
 }
 // ---------------------------------------------------------------- F1 · the kitchen dance, revised
-// Low on the sunny kitchen floor, the camera travelling with them: the little girl's red shoes on her mother's cream
-// shoes. Beat 1 her mother steps, beat 2 she closes, beat 3 they RISE together - and the camera rises with them, a
+// Low on the sunny kitchen floor, the camera travelling with them: the little girl's red shoes on the checks, toe to toe
+// with her mother's cream shoes. Beat 1 her mother steps, beat 2 she closes, beat 3 they RISE together - and the camera rises with them, a
 // whip-tilt up the two dresses to their faces, laughing (the faces shot is unchanged). No fill-in shapes: the feet and
 // the faces are one continuous strip of film, smeared by the camera's speed.
 const AZ3_F1_WHIP = 10.02, AZ3_F1_WD = 0.24;
@@ -73,11 +77,11 @@ function azF1Scene(ctx, t, o = {}) {
     const ph = (t - AZ_F1) / BM.beat + (o.ph0 || 0), st = azStepPose(ph, { X: -10, Z: 0, D: 17, momB: 'young' });
     azPelFit(st.mom, AZF_BODY.young, st.S.dip);
     // the lens travels with her hips (eased), low over the floor
-    const camX = -10 + 7 + st.S.pf * 0.85 + (o.camDX || 0), V = azfPersp({ cam: [camX, o.camY ?? 24, 250], el: o.el ?? 0.03, f: o.f ?? 5000, cx: 540, cy: 0, d0: 250 });
-    const yF = V.P([camX, 0, 0])[1]; const V2 = azfPersp({ cam: [camX, o.camY ?? 24, 250], el: o.el ?? 0.03, f: o.f ?? 5000, cx: 540, cy: (o.floorY ?? 1560) - yF, d0: 250 });
+    const camX = -10 + 7 + (window.F1CX ?? 20) + st.S.pf * 0.85 + (o.camDX || 0), V = azfPersp({ cam: [camX, o.camY ?? 24, 250], el: o.el ?? 0.03, f: o.f ?? window.F1F ?? 5000, cx: 540, cy: 0, d0: 250 });
+    const yF = V.P([camX, 0, 0])[1]; const V2 = azfPersp({ cam: [camX, o.camY ?? 24, 250], el: o.el ?? 0.03, f: o.f ?? window.F1F ?? 5000, cx: 540, cy: (o.floorY ?? 1560) - yF, d0: 250 });
     azF1Room(ctx, V2, t);
     const Lt = { lx: 0.82, ly: -0.45, wx: 0.8, wz: 0.55, rim: '#fff2d6', rimK: 0.55 };
-    const Jm = azfSolve(st.mom, AZ3_LK_YOUNG), Pk = azKidOnShoes(Jm, st), Jk = azfSolve(Pk, AZ3_LK_KID);
+    const Jm = azfSolve(st.mom, AZ3_LK_YOUNG), Pk = azKidArms(azKidOnFloor(st), Jm, st.S.rise), Jk = azfSolve(Pk, AZ3_LK_KID);
     AZ3_LK_KID.skirt.len = Jk.pel[1] - 16;
     // depth: Mom's far leg, the girl's far leg, Mom's near leg + skirt, the girl's near leg + skirt
     // their skirts meet: each one's front is pressed back by the other body
