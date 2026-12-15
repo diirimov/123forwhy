@@ -58,7 +58,23 @@
   "lufs_after_aac": -13.0,
   "peak_dbfs_after_aac": -1.2,
   "size_bytes": 72648301,
-  "delivered_on": "2026-12-15"
+  "delivered_on": "2026-12-15",
+  "final_status": "V3 rejected 2026-12-15 (major visual overhaul brief); kept as a backup",
+  "quality_test": {
+   "version": "v4",
+   "file": "film_v4/THE_TEN_PLAGUES_OF_EGYPT_V2_QUALITY_TEST_1080P60.mp4",
+   "frames": 940,
+   "duration_s": 15.667,
+   "music_excerpt_s": [
+    39.403,
+    55.07
+   ],
+   "lufs_after_aac": -12.9,
+   "peak_dbfs_after_aac": -1.1,
+   "size_bytes": 19490835,
+   "delivered_on": "2026-12-15",
+   "status": "delivered, awaiting approval (full film is rebuilt only after approval)"
+  }
  },
  "engine": "music: own engine (episodes/ten_plagues_egypt/music/source, dsp from Tetanus); film V2: Boy Who Changed Medicine V2 stack (tt_face/tt_body/k2/core/motion/stage) + eg_cast/eg_body/eg_world (city V2) + new eg_actor (half-figure rig, hands, life), eg_water (WebGL2 river), eg_props, eg_shots, eg_main",
  "narration_voice": "bm_george"

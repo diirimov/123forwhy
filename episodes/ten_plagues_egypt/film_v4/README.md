@@ -7,7 +7,19 @@ V1 (`film/`), V2 (`film_v2/`) and V3 (`film_v3/`, the rejected full film) are un
 
 `THE_TEN_PLAGUES_OF_EGYPT_V2_QUALITY_TEST_1080P60.mp4`
 
-__SPECS__
+Verified on the encoded file (ffprobe, ebur128, blackdetect):
+
+| | |
+|---|---|
+| Video | H.264 High, yuv420p, **1080×1920**, `r_frame_rate = avg_frame_rate = 60/1` (native 60 fps CFR), **940 frames**, 15.667 s, 9.95 Mb/s |
+| Audio | AAC LC 320 kb/s, 48 kHz stereo, 15.666 s |
+| Loudness after AAC | **−12.9 LUFS** integrated, LRA 0.4 LU, true peak **−1.1 dBFS** |
+| Black frames | none ≥ 0.1 s; only the last 2 frames (15.617–15.650 s) are black, inside the intended fade-out |
+| Size | 19.5 MB (19 490 835 bytes) |
+
+Review sheets (from the **encoded** MP4): `review/quality_test_contact_sheet.jpg` (12 frames) and
+`review/benchmark_comparison.jpg` (6 frames each of Kuru V2, Tetanus V4, Black Death V3, the rejected Egypt V3 and
+this test).
 
 Audio: a contiguous excerpt of the **locked** `music/EGYPT_A_PHARAOHS_CURSE.wav` (sha256 `76b987c3…a48d`), master
 39.403 → 55.070 s (sample 1 891 344, 752 000 samples = exactly 940 frames). Only a 20 ms fade-in (against a click
@@ -44,7 +56,7 @@ from the sky." · "Every house in Egypt mourned." Plaque system and title design
 
 ## What changed from V3, and why V3 looked cheap
 
-Measured side by side with Kuru V2, Tetanus V4 and Black Death V3 (contact sheets in `review/`), V3's problems were
+Measured side by side with Kuru V2, Tetanus V4 and Black Death V3 (`review/benchmark_comparison.jpg`), V3's problems were
 structural, not cosmetic: flat-filled bodies built from separate parts (visible seams, cylinder torsos, stiff joints),
 animals drawn as outlines with flat fills, sets built from repeated rectangles, and light that did not touch the
 characters. V4 replaces the drawing layer underneath every scene:
@@ -79,6 +91,10 @@ overlapping strokes now blur together).
 - I cannot watch the motion or hear the mix; the review was done frame by frame on stills and contact sheets.
 - Faces are the strongest part; hands at small sizes and the cloak in the hail doorway shot are simpler than Kuru V2's
   hero shots.
+- On the comparison sheet, Kuru V2 and Tetanus V4 win on face detail because their faces fill the frame (skin
+  texture, wrinkles, tears at large scale); this test stages more full-figure scenes, so faces are smaller. The full
+  film would add frame-filling face close-ups at the emotional peaks. Black Death V3 is darker and moodier; the frogs
+  and livestock here are deliberately daylit, and the hail and firstborn scenes carry the night palette.
 - Frogs are numerous and individually animated, but at a distance they share five designs.
 - Gnats, flies, boils, locusts, darkness, blood and the Exodus are not in this test; they will be rebuilt with the same
   modules once the direction is approved.
