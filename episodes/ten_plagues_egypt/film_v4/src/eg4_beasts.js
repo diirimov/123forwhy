@@ -187,11 +187,11 @@ BEAST.draw = function (ctx, x, y, s, sp, coatName, pose, t, o = {}) {
         ML.x.fillStyle = C.base; ML.x.fill(LP);
         ML.atop(a => {
             BEAST.patches(a, sp, coatName, C, B, HT, seed); BEAST.socks(a, sp, coatName, C, J, J, 0);
-            a.save(); a.filter = 'blur(4px)'; a.strokeStyle = 'rgba(255,244,222,0.22)'; a.lineWidth = 7; a.beginPath(); a.moveTo(...P4.v(J[1], J[2], 0.2)); a.lineTo(...P4.v(J[1], J[2], 0.85)); a.stroke(); a.restore();
-            a.save(); a.filter = 'blur(3px)'; a.fillStyle = 'rgba(255,244,222,0.25)'; a.beginPath(); a.arc(J[2][0] - 2, J[2][1] - 4, 9, 0, TAU); a.fill(); a.restore();
+            P4.soft(a, 4, a => { a.strokeStyle = 'rgba(255,244,222,0.22)'; a.lineWidth = 7; a.beginPath(); a.moveTo(...P4.v(J[1], J[2], 0.2)); a.lineTo(...P4.v(J[1], J[2], 0.85)); a.stroke(); });
+            P4.soft(a, 3, a => { a.fillStyle = 'rgba(255,244,222,0.25)'; a.beginPath(); a.arc(J[2][0] - 2, J[2][1] - 4, 9, 0, TAU); a.fill(); });
             // the fold where the lower leg tucks back under (or forward of) the upper one
             const d1 = P4.nrm(P4.sub(J[2], J[1])), d2 = P4.nrm(P4.sub(J[3], J[2]));
-            if (d1[0] * d2[0] + d1[1] * d2[1] < -0.3) { a.save(); a.filter = 'blur(1.5px)'; a.strokeStyle = 'rgba(40,20,16,0.55)'; a.lineWidth = 3; a.lineCap = 'round'; a.beginPath(); const p0 = P4.v(J[2], J[3], 0.12), p1 = P4.v(J[2], J[3], 0.85); a.moveTo(p0[0], p0[1] - 8); a.quadraticCurveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 12, p1[0], p1[1] - 6); a.stroke(); a.restore(); }
+            if (d1[0] * d2[0] + d1[1] * d2[1] < -0.3) { P4.soft(a, 1.5, a => { a.strokeStyle = 'rgba(40,20,16,0.55)'; a.lineWidth = 3; a.lineCap = 'round'; a.beginPath(); const p0 = P4.v(J[2], J[3], 0.12), p1 = P4.v(J[2], J[3], 0.85); a.moveTo(p0[0], p0[1] - 8); a.quadraticCurveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 12, p1[0], p1[1] - 6); a.stroke(); }); }
         });
         ML.end(Object.assign({}, look, { form: 0.55, core: 0.75, coreBlur: 12, hi: 0.25, drop: 0.5, dropD: 6, dropBlur: 6, fade: from === 1 ? [J[1], 34, 84] : null, alpha: amt }));
     };
@@ -295,38 +295,35 @@ BEAST.BODYBOX = [-262, -352, 430, 40];
 BEAST.HEADBOX = [-30, -40, 180, 110];
 BEAST.drawMaskBody = function (a, B, m, alpha = 1) {
     const bb = BEAST.BODYBOX; a.save(); a.globalAlpha = alpha; a.translate(B.mid[0], B.mid[1]); a.rotate(B.ang); a.scale(B.bx, 1);
-    a.imageSmoothingEnabled = true; const tm = a.getTransform(); a.filter = `blur(${(0.7 * Math.hypot(tm.a, tm.b)).toFixed(2)}px)`; a.drawImage(m, bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]); a.restore();
+    a.imageSmoothingEnabled = true; const tm = a.getTransform(); P4.soft(a, +(0.7 * Math.hypot(tm.a, tm.b)).toFixed(2), b => { b.imageSmoothingEnabled = true; b.drawImage(m, bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]); }); a.restore();
 };
 BEAST.drawMaskHead = function (a, HTm, m, alpha = 1) {
-    const hb = BEAST.HEADBOX; a.save(); a.globalAlpha = alpha; a.transform(...HTm); a.imageSmoothingEnabled = true; const tm = a.getTransform(); a.filter = `blur(${(0.6 * Math.hypot(tm.a, tm.b)).toFixed(2)}px)`;
-    a.drawImage(m, hb[0], hb[1], hb[2] - hb[0], hb[3] - hb[1]); a.restore();
+    const hb = BEAST.HEADBOX; a.save(); a.globalAlpha = alpha; a.transform(...HTm); a.imageSmoothingEnabled = true; const tm = a.getTransform();
+    P4.soft(a, +(0.6 * Math.hypot(tm.a, tm.b)).toFixed(2), b => { b.imageSmoothingEnabled = true; b.drawImage(m, hb[0], hb[1], hb[2] - hb[0], hb[3] - hb[1]); }); a.restore();
 };
 BEAST.patches = function (a, sp, coatName, C, B, HT, seed) {
     const r = rngFrom(seed * 13 + 5), T = B.T;
-    a.save(); a.filter = 'blur(0.8px)';
+    a.save();
     if (C.pattern === 'pied' && sp === 'ox') {
-        a.filter = 'none';
         BEAST.drawMaskBody(a, B, BEAST.mask('pied', seed, C.patch, BEAST.BODYBOX, C.cov ?? 0.42));
         BEAST.drawMaskHead(a, HT.m, BEAST.mask('pied', seed + 17, C.patch, BEAST.HEADBOX, 0.46));
     } else if (C.pattern === 'underline' && sp === 'ox') {
-        a.filter = 'none';
         BEAST.drawMaskBody(a, B, BEAST.mask('under', seed, C.patch, BEAST.BODYBOX, C.cov ?? 0.5));
-    } else if (C.pattern === 'pied') {
+    } else if (C.pattern === 'pied') { P4.soft(a, 0.8, a => {
         const spots = [[-150, -250, 52, 1.3, 0.9], [-40, -235, 64, 1.25, 0.95], [70, -262, 44, 1.1, 0.8], [-90, -170, 34, 1.4, 0.6], [150, -225, 30, 0.9, 1.1]];
         spots.forEach((q, i) => { if (r() < 0.2 && i > 1) return; const pts = BEAST.blob(r, q[0] + (r() - 0.5) * 40, q[1] + (r() - 0.5) * 20, q[2] * (0.8 + r() * 0.4), q[3], q[4]).map(T); a.fillStyle = i % 2 ? C.patch2 : C.patch; a.beginPath(); P4.cr(a, pts, true, 0.55); a.fill(); });
         // neck and face
         const np = BEAST.blob(r, -8, 30, 34, 1.2, 1.1).map(HT); a.fillStyle = C.patch; a.beginPath(); P4.cr(a, np, true, 0.55); a.fill();
         const ep = BEAST.blob(r, 46, 16, 20, 1.3, 1).map(HT); a.beginPath(); P4.cr(a, ep, true, 0.55); a.fill();
-    } else if (C.pattern === 'underline') {
+    }); } else if (C.pattern === 'underline') { P4.soft(a, 0.8, a => {
         a.fillStyle = C.patch; a.globalAlpha = 0.9;
         a.beginPath(); P4.cr(a, [T([-120, -176]), T([-40, -150]), T([60, -146]), T([150, -164]), T([176, -150]), T([90, -110]), T([-30, -100]), T([-110, -130])], true, 0.5); a.fill();
-    } else if (C.pattern === 'dun') {
+    }); } else if (C.pattern === 'dun') { P4.soft(a, 0.8, a => {
         a.fillStyle = C.patch; a.globalAlpha = 0.5;
         a.beginPath(); P4.cr(a, [T([70, -306]), T([196, -246]), T([200, -170]), T([120, -150]), T([96, -230])], true, 0.5); a.fill();
         a.beginPath(); P4.cr(a, [T([-120, -306]), T([-222, -262]), T([-214, -170]), T([-150, -160]), T([-120, -236])], true, 0.5); a.fill();
         a.globalAlpha = 0.35; a.beginPath(); P4.cr(a, [T([100, -310]), T([-170, -300]), T([-170, -284]), T([100, -292])], true, 0.5); a.fill();   // dorsal stripe
-    } else if (C.pattern === 'wool') {
-        a.filter = 'none';
+    }); } else if (C.pattern === 'wool') {
         // locks: crescent strokes in two tones, lit from above, following the barrel
         for (let i = 0; i < 170; i++) {
             const p = T([-215 + r() * 420, -305 + r() * 190]), R = 8 + r() * 7, th = r() * TAU;
@@ -334,7 +331,6 @@ BEAST.patches = function (a, sp, coatName, C, B, HT, seed) {
             a.strokeStyle = 'rgba(255,250,236,0.3)'; a.lineWidth = 2; a.beginPath(); a.arc(p[0] - 1, p[1] - 2, R * 0.7, th + 3.4, th + 5.2); a.stroke();
         }
     } else if (C.pattern === 'shag') {
-        a.filter = 'none';
         for (let i = 0; i < 120; i++) { const p = T([-210 + r() * 400, -300 + r() * 170]), L = 18 + r() * 16; a.strokeStyle = r() < 0.5 ? 'rgba(255,240,220,0.12)' : 'rgba(0,0,0,0.18)'; a.lineWidth = 2; a.beginPath(); a.moveTo(p[0], p[1]); a.quadraticCurveTo(p[0] - 4, p[1] + L * 0.5, p[0] - 2, p[1] + L); a.stroke(); }
         if (coatName === 'goatred') { a.fillStyle = C.patch; a.globalAlpha = 0.85; a.beginPath(); P4.cr(a, BEAST.blob(r, 40, -150, 40, 1.6, 0.6).map(T), true, 0.55); a.fill(); }
     }
@@ -342,8 +338,8 @@ BEAST.patches = function (a, sp, coatName, C, B, HT, seed) {
 };
 BEAST.anatomy = function (a, sp, B, P, C, legs, lf, HT, H) {
     const light = C.pattern === 'pied' || C.base === '#ebe3d2', T = B.T, dk = light ? 'rgba(70,60,96,0.12)' : 'rgba(44,26,34,0.2)', lt = 'rgba(255,246,226,0.2)';
-    const stroke = (pts, c, w, blur = 2) => { a.save(); a.filter = `blur(${blur}px)`; a.strokeStyle = c; a.lineWidth = w; a.lineCap = 'round'; a.beginPath(); P4.cr(a, pts, false, 0.5); a.stroke(); a.restore(); };
-    const spot = (p, rx, ry, c, blur = 5) => { a.save(); a.filter = `blur(${blur}px)`; a.fillStyle = c; a.beginPath(); a.ellipse(p[0], p[1], rx, ry, B.ang, 0, TAU); a.fill(); a.restore(); };
+    const stroke = (pts, c, w, blur = 2) => P4.soft(a, blur, a => { a.strokeStyle = c; a.lineWidth = w; a.lineCap = 'round'; a.beginPath(); P4.cr(a, pts, false, 0.5); a.stroke(); });
+    const spot = (p, rx, ry, c, blur = 5) => P4.soft(a, blur, a => { a.fillStyle = c; a.beginPath(); a.ellipse(p[0], p[1], rx, ry, B.ang, 0, TAU); a.fill(); });
     if (sp === 'sheep' && C.pattern === 'wool') { spot(T([0, -290]), 160, 26, 'rgba(255,250,236,0.18)', 10); }
     else {
         // shoulder: the scapula spine with the triceps mass behind and below it
@@ -367,11 +363,11 @@ BEAST.anatomy = function (a, sp, B, P, C, legs, lf, HT, H) {
         stroke([T([126, -156]), T([118, -196])], dk, 7, 5);
     }
     // the cheek (masseter) and the brow on the head
-    a.save(); a.filter = 'blur(6px)'; a.fillStyle = lt; const ch = HT(H.cheek); a.beginPath(); a.ellipse(ch[0] - 6, ch[1] - 8, 22, 16, 0, 0, TAU); a.fill();
-    a.fillStyle = dk; a.beginPath(); a.ellipse(ch[0] + 4, ch[1] + 14, 26, 12, 0, 0, TAU); a.fill(); a.restore();
+    { const ch = HT(H.cheek); P4.soft(a, 6, a => { a.fillStyle = lt; a.beginPath(); a.ellipse(ch[0] - 6, ch[1] - 8, 22, 16, 0, 0, TAU); a.fill();
+    a.fillStyle = dk; a.beginPath(); a.ellipse(ch[0] + 4, ch[1] + 14, 26, 12, 0, 0, TAU); a.fill(); }); }
     stroke([HT([30, 2]), HT([46, 2]), HT([60, 8])], lt, 4, 2);
     // knee, hock and fetlock bumps, the tendon down the back of each cannon
-    const bump = (p, r) => { a.save(); a.filter = 'blur(3px)'; a.fillStyle = lt; a.beginPath(); a.arc(p[0] - 2, p[1] - 3, r, 0, TAU); a.fill(); a.restore(); };
+    const bump = (p, r) => P4.soft(a, 3, a => { a.fillStyle = lt; a.beginPath(); a.arc(p[0] - 2, p[1] - 3, r, 0, TAU); a.fill(); });
     bump(legs.nF[2], 9); bump(legs.nH[2], 10); bump(legs.nF[3], 7);
     stroke([P4.v(legs.nF[2], legs.nF[3], 0.15), P4.v(legs.nF[2], legs.nF[3], 0.85)], dk, 3, 1.5);
     stroke([P4.v(legs.nH[2], legs.nH[3], 0.15), P4.v(legs.nH[2], legs.nH[3], 0.85)], dk, 3, 1.5);
@@ -408,7 +404,7 @@ BEAST.face = function (ctx, sp, HT, H, ha, C, P, lf, o, look) {
         if (!far) M.atop(a => {
             // the opening: a darker cupped hollow with a pinkish skin and pale hair at its rim
             a.fillStyle = 'rgba(120,70,64,0.55)'; a.beginPath(); P4.cr(a, [P4.add(P4.v(base, tip, 0.12), P4.mul(up, wd * 0.1)), P4.add(P4.v(base, tip, 0.45), P4.mul(up, wd * 0.55)), P4.v(base, tip, 0.86), P4.add(P4.v(base, tip, 0.45), P4.mul(up, -wd * 0.35))], true, 0.5); a.fill();
-            a.save(); a.filter = 'blur(1.2px)'; a.strokeStyle = 'rgba(255,240,220,0.28)'; a.lineWidth = 3; a.beginPath(); P4.cr(a, [P4.add(P4.v(base, tip, 0.2), P4.mul(up, -wd * 0.38)), P4.add(P4.v(base, tip, 0.55), P4.mul(up, -wd * 0.5)), P4.add(P4.v(base, tip, 0.85), P4.mul(up, -wd * 0.25))], false, 0.5); a.stroke(); a.restore();
+            P4.soft(a, 1.2, a => { a.strokeStyle = 'rgba(255,240,220,0.28)'; a.lineWidth = 3; a.beginPath(); P4.cr(a, [P4.add(P4.v(base, tip, 0.2), P4.mul(up, -wd * 0.38)), P4.add(P4.v(base, tip, 0.55), P4.mul(up, -wd * 0.5)), P4.add(P4.v(base, tip, 0.85), P4.mul(up, -wd * 0.25))], false, 0.5); a.stroke(); });
         });
         M.end(Object.assign({}, look, { tex: null, core: 0.55, coreBlur: 8, hi: 0.25, inkW: 1.2 }));
     };
@@ -419,7 +415,7 @@ BEAST.face = function (ctx, sp, HT, H, ha, C, P, lf, o, look) {
     // the eye: dark, large, brown iris, a lid that droops when ill, lashes, a wet glint (dull when dying)
     const e = HT(H.eye), lid = clamp(Math.max(o.lid ?? (0.12 + (lf.sick || 0) * 0.42), lf.blink)), er = H.er;
     ctx.save(); ctx.translate(e[0], e[1]); ctx.rotate(ha * 0.5 - 0.2);
-    ctx.save(); ctx.filter = 'blur(4px)'; ctx.fillStyle = 'rgba(30,16,14,0.3)'; ctx.beginPath(); ctx.ellipse(0, 1, er * 2, er * 1.55, 0, 0, TAU); ctx.fill(); ctx.restore();
+    P4.soft(ctx, 4, a => { a.fillStyle = 'rgba(30,16,14,0.3)'; a.beginPath(); a.ellipse(0, 1, er * 2, er * 1.55, 0, 0, TAU); a.fill(); });
     ctx.fillStyle = '#1a0f0c'; ctx.beginPath(); ctx.ellipse(0, 0, er * 1.25, er, 0, 0, TAU); ctx.fill();
     const ig = ctx.createRadialGradient(1, 2, 0, 1, 1, er); ig.addColorStop(0, '#6a3e22'); ig.addColorStop(1, '#2e180e');
     ctx.fillStyle = ig; ctx.beginPath(); ctx.ellipse(1, 0.5, er * 0.98, er * 0.82, 0, 0, TAU); ctx.fill();

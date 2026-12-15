@@ -280,11 +280,14 @@ HU.limbDetail = function (a, path, sk, L, s, rootU = 0.18, k = 1) {
     const lit = litLeft ? Lf : Rt, dark = litLeft ? Rt : Lf;
     const i0 = Math.floor(n * rootU * 0.5), i1 = Math.floor(n * rootU);
     const ramp = (pts, w, c, blur, aMax, off = [0, 0]) => {
-        a.save(); a.filter = `blur(${Math.max(0.5, blur * s)}px)`; a.lineCap = 'round'; a.lineJoin = 'round'; a.strokeStyle = c; a.lineWidth = w;
-        for (let i = i0; i < n - 1; i += 2) {
-            const f = i < i1 ? (i - i0) / Math.max(1, i1 - i0) : 1;
-            a.globalAlpha = aMax * f; a.beginPath(); a.moveTo(pts[i][0] + off[0], pts[i][1] + off[1]); a.lineTo(pts[Math.min(n - 1, i + 2)][0] + off[0], pts[Math.min(n - 1, i + 2)][1] + off[1]); a.stroke();
-        }
+        a.save(); a.globalAlpha = 1;
+        P4.soft(a, Math.max(0.5, blur * s), b => {
+            b.lineCap = 'round'; b.lineJoin = 'round'; b.strokeStyle = c; b.lineWidth = w;
+            for (let i = i0; i < n - 1; i += 2) {
+                const f = i < i1 ? (i - i0) / Math.max(1, i1 - i0) : 1;
+                b.globalAlpha = aMax * f; b.beginPath(); b.moveTo(pts[i][0] + off[0], pts[i][1] + off[1]); b.lineTo(pts[Math.min(n - 1, i + 2)][0] + off[0], pts[Math.min(n - 1, i + 2)][1] + off[1]); b.stroke();
+            }
+        });
         a.restore();
     };
     // shadow cast beside the limb onto the body (outside the limb only)
@@ -350,8 +353,8 @@ HU.draw = function (ctx, x, y, s, P, poseIn, Lt, t, o = {}) {
     }
     Mb.atop(a => {
         // anatomy, soft (blurred) and low contrast: clavicles, the pectoral line, the sternum, ribs, the navel
-        a.save(); a.filter = `blur(${1.6 * ds}px)`; a.lineCap = 'round';
         const at = K.at, dk = col(sk.dark, 0.3), lt = col(sk.light, 0.32);
+        P4.soft(a, 1.6 * ds, a => { a.lineCap = 'round';
         if (!D.f) {
             a.strokeStyle = lt; a.lineWidth = 3; for (const sd of [-1, 1]) { a.beginPath(); P4.cr(a, [at(sd * 8, 226 * D.k), at(sd * 32, 230 * D.k), at(sd * 58, 224 * D.k)], false, 0.5); a.stroke(); }
             if (!D.ch) { a.strokeStyle = dk; a.lineWidth = 3.4; for (const sd of [-1, 1]) { a.beginPath(); P4.cr(a, [at(sd * 6, 172 * D.k), at(sd * 28, 160 * D.k), at(sd * 54, 164 * D.k), at(sd * 68, 182 * D.k)], false, 0.5); a.stroke(); } }
@@ -364,12 +367,12 @@ HU.draw = function (ctx, x, y, s, P, poseIn, Lt, t, o = {}) {
         // the neck: sternomastoid shadow; shadow under the jaw
         a.strokeStyle = col(sk.dark, 0.26); a.lineWidth = 3; const n0 = K.neck0, n1 = K.neckTop;
         for (const sd of [-1, 1]) { a.beginPath(); a.moveTo(n0[0] + sd * 8, n0[1] - 4); a.lineTo(n1[0] + sd * D.neckW * 0.6, n1[1]); a.stroke(); }
-        a.filter = `blur(${5 * ds}px)`; a.fillStyle = col(sk.dark, 0.5); a.beginPath(); a.ellipse(n1[0], n1[1] + 4, D.neckW * 1.2, 12, 0, 0, TAU); a.fill();
-        a.restore();
+        });
+        { const n1 = K.neckTop; P4.soft(a, 5 * ds, a => { a.fillStyle = col(sk.dark, 0.5); a.beginPath(); a.ellipse(n1[0], n1[1] + 4, D.neckW * 1.2, 12, 0, 0, TAU); a.fill(); }); }
         // the deltoid's front edge and the armpit fold
-        a.save(); a.filter = `blur(${1.4 * ds}px)`; a.strokeStyle = col(sk.dark, 0.3); a.lineWidth = 2.6;
+        P4.soft(a, 1.4 * ds, a => { a.strokeStyle = col(sk.dark, 0.3); a.lineWidth = 2.6;
         for (const k of ['L', 'R']) if (!behind(k)) { const A = arms[k], dU = P4.nrm(P4.sub(A.E, A.S0)), sd = k === 'L' ? -1 : 1, q0 = P4.add(A.S0, [-sd * 16, 6]), q1 = P4.add(A.S0, P4.mul(dU, 58)); a.beginPath(); a.moveTo(q0[0], q0[1]); a.quadraticCurveTo(q1[0] - sd * 18, (q0[1] + q1[1]) / 2, q1[0] - sd * 10, q1[1]); a.stroke(); }
-        a.restore();
+        });
         // the knee of the near leg
         if (nearLegPath) HU.limbDetail(a, nearLegPath, sk, L, ds, 0.45, 1.2);
         // arms over the body: their own form, contour and cast shadow; then the hands' creases
@@ -443,9 +446,9 @@ HU.cloth = function (ctx, K, legs, P, pose, look, t, box, s, o) {   // s: device
             const topL = [at(-D.T[6][1] * 0.8, 160 * D.k), at(0, 150 * D.k), at(D.T[6][1] * 0.8, 160 * D.k)];
             HU.pleats(a, topL, [hemL, [(hemL[0] + hemR[0]) / 2, hemL[1]], hemR], 22, 'rgba(255,252,240,0.45)', 'rgba(120,96,70,0.32)', 0.55);
             // folds where the cloth stretches between the knees and breaks at the hips
-            a.save(); a.filter = `blur(${2 * s}px)`; a.strokeStyle = 'rgba(90,70,50,0.35)'; a.lineWidth = 4;
+            P4.soft(a, 2 * s, a => { a.strokeStyle = 'rgba(90,70,50,0.35)'; a.lineWidth = 4;
             const kl = L.Kn, kr = R.Kn; const bentK = Math.abs(P4.sub(L.Kn, L.Hp)[0]) + Math.abs(P4.sub(R.Kn, R.Hp)[0]); if (bentK > 70) { a.beginPath(); a.moveTo(kl[0], kl[1]); a.quadraticCurveTo((kl[0] + kr[0]) / 2, (kl[1] + kr[1]) / 2 + 30, kr[0], kr[1]); a.stroke(); }
-            a.restore();
+            });
             // a coloured band at the top hem (the woven border) and a sash at the waist
             if (P.border) { a.strokeStyle = P.border; a.lineWidth = 6 * D.k; a.beginPath(); P4.cr(a, [tl, at(-D.T[6][1] * 0.6, 182 * D.k), at(0, 172 * D.k), at(D.T[6][1] * 0.6, 182 * D.k), tr], false, 0.5); a.stroke(); }
             if (P.sash) { a.strokeStyle = P.sash; a.lineWidth = 9 * D.k; a.beginPath(); P4.cr(a, [at(-D.T[3][1] - 6, 72 * D.k), at(0, 66 * D.k), at(D.T[3][1] + 6, 72 * D.k)], false, 0.5); a.stroke(); }

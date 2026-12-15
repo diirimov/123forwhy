@@ -34,3 +34,8 @@ const C4 = {
     prince: { name: 'the firstborn', eg: true, skin: EG_SKIN.royal, hair: 'lock', hairCol: '#120c0a', female: false, child: true, w: 0.98, jawW: 0.84, chin: 0.86, eyeS: 1.14, noseW: 0.86, lipT: 0.95,
         age: 0, neck: 0.8, iris: '#3a2210', seed: 471, kohl: 0.7, attire: 'kilt', linen: '#f4eee0', collar: true, collarRows: 3 },
 };
+// a palace servant for the tenth plague (bowed in the background of the royal bedchamber)
+C4.servant = { name: 'a servant', eg: true, skin: EG_SKIN.umber, hair: 'shaved', hairCol: '#2a2420', female: false, w: 1.0, jawW: 1.0, chin: 1.0, eyeS: 0.95, noseW: 1.1, lipT: 0.9,
+    age: 0.4, neck: 1.0, iris: '#2a1a10', seed: 491, kohl: 0.6, attire: 'kilt', linen: '#ece4d0' };
+C4.maid = { name: 'a maid', eg: true, skin: EG_SKIN.sand, hair: 'bob', hairCol: '#120c0a', female: true, w: 0.94, jawW: 0.9, chin: 0.96, eyeS: 1.02, noseW: 1.0, lipT: 1.0,
+    age: 0.35, neck: 0.9, iris: '#3a2412', seed: 497, kohl: 0.8, lid: '#2f6a5a', bobLen: 1.0, attire: 'sheath', linen: '#e6dcc4' };

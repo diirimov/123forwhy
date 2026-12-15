@@ -172,6 +172,10 @@ P4.texAtop = function (ctx, kind, a = 0.35, mode = 'overlay', sc = 1, ox = 0, oy
 // look: { L: light dir in screen space [dx,dy] (pointing FROM the light), key, shadow, rim, rimDir, ink, inkW,
 //         form (0..1), core (0..1), coreBlur, rimA, bounce, tex, texA, alpha }
 P4.matN = 0;
+// size bucket for pooled scratch canvases: a pooled canvas only grows and is cleared and snapshotted whole on every
+// use, so one shared key meant every small part paid for a full-frame copy. Keys carry a geometric size bucket.
+P4.BK = [64, 96, 128, 192, 256, 384, 512, 768, 1024, 1280, 1536, 2048, 2560, 3072, 4096];
+P4.bk = function (w, h) { const f = v => { for (const b of P4.BK) if (v <= b) return b; return Math.ceil(v / 1024) * 1024; }; return '_' + f(w) + 'x' + f(h); };
 P4.mat = function (ctx, box, o = {}) {
     const { m, s } = P4.dev(ctx);
     const cs = [[box[0], box[1]], [box[2], box[1]], [box[0], box[3]], [box[2], box[3]]].map(p => [m.a * p[0] + m.c * p[1] + m.e, m.b * p[0] + m.d * p[1] + m.f]);
@@ -180,7 +184,7 @@ P4.mat = function (ctx, box, o = {}) {
     let x1 = Math.ceil(Math.max(...cs.map(p => p[0]))) + pad, y1 = Math.ceil(Math.max(...cs.map(p => p[1]))) + pad;
     x0 = Math.max(x0, -400); y0 = Math.max(y0, -400); x1 = Math.min(x1, W + 400); y1 = Math.min(y1, H + 400);
     const w = Math.max(2, x1 - x0), h = Math.max(2, y1 - y0);
-    const id = (o.key || 'm') + (P4.matN++ % 6);
+    const id = (o.key || 'm') + (P4.matN++ % 6) + P4.bk(w, h);
     const c = pooled('p4' + id, w, h), x = c.getContext('2d');
     x.setTransform(m.a, m.b, m.c, m.d, m.e - x0, m.f - y0);
     return { ctx, c, x, x0, y0, w, h, s, m, id,
@@ -209,11 +213,11 @@ P4.matEnd = function (M, k) {
     // texture
     if (k.tex) {
         // texture anchored to the object's own origin (it travels with the body), blended in a temp, alpha restored
-        const tc = pooled('p4tex' + M.id, M.w, M.h), tx = tc.getContext('2d'); tx.drawImage(M.c, 0, 0);
+        const tc = pooled('p4tex' + M.id, M.w, M.h), tx = tc.getContext('2d'); tx.drawImage(M.c, 0, 0, M.w, M.h, 0, 0, M.w, M.h);
         const pat = tx.createPattern(P4.tex(k.tex), 'repeat');
         pat.setTransform(new DOMMatrix().translate(M.m.e - M.x0, M.m.f - M.y0).scale(M.s * (k.texS || 1)));
         tx.globalCompositeOperation = k.texMode || 'overlay'; tx.globalAlpha = k.texA ?? 0.25; tx.fillStyle = pat; tx.fillRect(0, 0, M.w, M.h);
-        tx.globalCompositeOperation = 'destination-in'; tx.globalAlpha = 1; tx.drawImage(M.c, 0, 0);
+        tx.globalCompositeOperation = 'destination-in'; tx.globalAlpha = 1; tx.drawImage(M.c, 0, 0, M.w, M.h, 0, 0, M.w, M.h);
         x.save(); x.globalCompositeOperation = 'copy'; x.drawImage(tc, 0, 0, M.w, M.h, 0, 0, M.w, M.h); x.restore();
     }
     // form light: a broad gradient across the silhouette along the light direction
@@ -253,14 +257,14 @@ P4.matEnd = function (M, k) {
     const iw = (k.inkW ?? 1.6) * s;
     // drop shadow of this part onto whatever lies under it (a leg over a flank, an arm over a chest)
     if (k.drop) {
-        const dc = pooled('p4drop' + M.id, M.w, M.h), dx = dc.getContext('2d'); dx.drawImage(M.c, 0, 0); dx.globalCompositeOperation = 'source-in'; dx.fillStyle = k.dropC || 'rgba(30,16,10,1)'; dx.fillRect(0, 0, M.w, M.h);
+        const dc = pooled('p4drop' + M.id, M.w, M.h), dx = dc.getContext('2d'); dx.drawImage(M.c, 0, 0, M.w, M.h, 0, 0, M.w, M.h); dx.globalCompositeOperation = 'source-in'; dx.fillStyle = k.dropC || 'rgba(30,16,10,1)'; dx.fillRect(0, 0, M.w, M.h);
         const dd = (k.dropD ?? 6) * s;
         if (fm) { dx.globalCompositeOperation = 'destination-in'; dx.drawImage(fm, 0, 0); }
         ctx0.save(); ctx0.setTransform(1, 0, 0, 1, 0, 0); ctx0.globalCompositeOperation = 'multiply'; ctx0.globalAlpha = (k.alpha ?? 1) * k.drop; ctx0.filter = `blur(${Math.max(0.5, (k.dropBlur ?? 6) * s)}px)`;
         ctx0.drawImage(dc, 0, 0, M.w, M.h, M.x0 + L[0] * dd, M.y0 + L[1] * dd, M.w, M.h); ctx0.restore();
     }
     if (iw > 0.25 && k.ink !== false) {
-        const ic = pooled('p4ink' + M.id, M.w, M.h), ix = ic.getContext('2d'); ix.drawImage(M.c, 0, 0); ix.globalCompositeOperation = 'source-in'; ix.fillStyle = k.ink || 'rgba(36,18,12,0.75)'; ix.fillRect(0, 0, M.w, M.h);
+        const ic = pooled('p4ink' + M.id, M.w, M.h), ix = ic.getContext('2d'); ix.drawImage(M.c, 0, 0, M.w, M.h, 0, 0, M.w, M.h); ix.globalCompositeOperation = 'source-in'; ix.fillStyle = k.ink || 'rgba(36,18,12,0.75)'; ix.fillRect(0, 0, M.w, M.h);
         const n = iw > 2.5 ? 12 : 8;
         for (let i = 0; i < n; i++) { const a = i / n * TAU; ctx.drawImage(ic, 0, 0, M.w, M.h, M.x0 + Math.cos(a) * iw, M.y0 + Math.sin(a) * iw, M.w, M.h); }
     }
@@ -273,12 +277,63 @@ P4.matEnd = function (M, k) {
         ctx0.drawImage(ft, 0, 0, M.w, M.h, M.x0, M.y0, M.w, M.h); ctx0.restore();
     }
 };
+// ---------------------------------------------------------------- soft (blurred) details, blurred once in a small temp
+// A canvas filter on a large canvas is applied to a layer the size of that whole canvas, for every single fill or
+// stroke: forty blurred anatomy strokes inside a close-up figure cost seconds. P4.soft(a, blurPx, fn) runs fn once
+// against a recorder to find the device-space bounds of what it draws, draws it unfiltered into a temp of that size,
+// blurs the temp once and lays it on `a` through a's clip and compositing mode. fn must draw with paths (no Path2D
+// fills, no setTransform) and have no side effects (it runs twice). blurPx is in device pixels, like ctx.filter.
+P4.boundsOf = function (m0, fn, cw, ch) {
+    let m = DOMMatrix.fromMatrix(m0), lw = 1, pad = 0, open = false; const stack = [], bb = [Infinity, Infinity, -Infinity, -Infinity];
+    const sc = () => Math.sqrt(Math.abs(m.a * m.d - m.b * m.c));
+    const pt = (x, y, r = 0) => { const p = m.transformPoint(new DOMPoint(x, y)), rr = r * sc();
+        bb[0] = Math.min(bb[0], p.x - rr); bb[1] = Math.min(bb[1], p.y - rr); bb[2] = Math.max(bb[2], p.x + rr); bb[3] = Math.max(bb[3], p.y + rr); };
+    const dummy = { addColorStop() {}, setTransform() {} }, noop = () => dummy;
+    const st = { lineWidth: 1, globalAlpha: 1, filter: 'none', globalCompositeOperation: 'source-over', lineCap: 'butt', lineJoin: 'miter', canvas: { width: cw, height: ch } };
+    const H = {
+        save() { stack.push([m, lw]); }, restore() { const s = stack.pop(); if (s) [m, lw] = s; },
+        translate(x, y) { m = m.translate(x, y); }, rotate(r) { m = m.rotate(r * 180 / Math.PI); }, scale(x, y) { m = m.scale(x, y ?? x); },
+        transform(a, b, c, d, e, f) { m = m.multiply(new DOMMatrix([a, b, c, d, e, f])); }, setTransform() { open = true; }, resetTransform() { open = true; },
+        getTransform() { return DOMMatrix.fromMatrix(m); },
+        moveTo(x, y) { pt(x, y); }, lineTo(x, y) { pt(x, y); }, quadraticCurveTo(a, b, x, y) { pt(a, b); pt(x, y); },
+        bezierCurveTo(a, b, c, d, x, y) { pt(a, b); pt(c, d); pt(x, y); }, arcTo(a, b, c, d) { pt(a, b); pt(c, d); },
+        arc(x, y, r) { pt(x, y, r); }, ellipse(x, y, rx, ry) { pt(x, y, Math.max(rx, ry)); },
+        rect(x, y, w, h) { pt(x, y); pt(x + w, y + h); pt(x + w, y); pt(x, y + h); }, fillRect(x, y, w, h) { H.rect(x, y, w, h); }, strokeRect(x, y, w, h) { H.rect(x, y, w, h); pad = Math.max(pad, lw * sc()); },
+        fill(p) { if (p && typeof p === 'object') open = true; }, stroke(p) { if (p && typeof p === 'object') open = true; pad = Math.max(pad, lw * sc() + 2); },
+        drawImage(img, ...v) { if (v.length === 2) H.rect(v[0], v[1], img.width, img.height); else if (v.length === 4) H.rect(v[0], v[1], v[2], v[3]); else if (v.length === 8) H.rect(v[4], v[5], v[6], v[7]); else open = true; }, fillText() { open = true; }, strokeText() { open = true; }, putImageData() { open = true; },
+        createLinearGradient: noop, createRadialGradient: noop, createConicGradient: noop, createPattern: noop,
+    };
+    const px = new Proxy({}, {
+        get(_, k) { if (k in H) return H[k]; if (k in st) return st[k]; return noop; },
+        set(_, k, v) { st[k] = v; if (k === 'lineWidth') lw = v; return true; },
+    });
+    fn(px);
+    if (open || !(bb[2] > bb[0])) return open ? [0, 0, cw, ch] : null;
+    return [bb[0] - pad, bb[1] - pad, bb[2] + pad, bb[3] + pad];
+};
+P4.softN = 0;
+P4.soft = function (a, blur, fn) {
+    const m = a.getTransform(), cw = a.canvas.width, ch = a.canvas.height;
+    const B = P4.boundsOf(m, fn, cw, ch); if (!B) return;
+    const pad = Math.ceil(blur * 3 + 2);
+    const x0 = Math.max(Math.floor(B[0]) - pad, -pad), y0 = Math.max(Math.floor(B[1]) - pad, -pad);
+    const x1 = Math.min(Math.ceil(B[2]) + pad, cw + pad), y1 = Math.min(Math.ceil(B[3]) + pad, ch + pad);
+    const w = x1 - x0, h = y1 - y0; if (w <= 0 || h <= 0) return;
+    const bk = P4.bk(w, h), c1 = pooled('p4s1' + bk, w, h), t1 = c1.getContext('2d');
+    t1.setTransform(m.a, m.b, m.c, m.d, m.e - x0, m.f - y0);
+    t1.lineCap = a.lineCap; t1.lineJoin = a.lineJoin; t1.lineWidth = a.lineWidth; t1.strokeStyle = a.strokeStyle; t1.fillStyle = a.fillStyle;
+    fn(t1);
+    const c2 = pooled('p4s2' + bk, w, h), t2 = c2.getContext('2d');
+    t2.filter = `blur(${blur}px)`; t2.drawImage(c1, 0, 0, w, h, 0, 0, w, h); t2.filter = 'none';
+    a.save(); a.setTransform(1, 0, 0, 1, 0, 0); a.filter = 'none'; a.drawImage(c2, 0, 0, w, h, x0, y0, w, h); a.restore();
+    P4.softN++;
+};
 // composite a finished material again (e.g. clipped to a forearm, over a head drawn after the body): same pixels
 P4.recomposite = function (M, k) {
     const ctx = M.ctx, s = M.s; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k.alpha ?? 1;
     const iw = (k.inkW ?? 1.6) * s;
     if (iw > 0.25 && k.ink !== false) {
-        const ic = pooled('p4ink' + M.id, M.w, M.h), ix = ic.getContext('2d'); ix.clearRect(0, 0, M.w, M.h); ix.globalCompositeOperation = 'source-over'; ix.drawImage(M.c, 0, 0); ix.globalCompositeOperation = 'source-in'; ix.fillStyle = k.ink || 'rgba(36,18,12,0.75)'; ix.fillRect(0, 0, M.w, M.h); ix.globalCompositeOperation = 'source-over';
+        const ic = pooled('p4ink' + M.id, M.w, M.h), ix = ic.getContext('2d'); ix.clearRect(0, 0, M.w, M.h); ix.globalCompositeOperation = 'source-over'; ix.drawImage(M.c, 0, 0, M.w, M.h, 0, 0, M.w, M.h); ix.globalCompositeOperation = 'source-in'; ix.fillStyle = k.ink || 'rgba(36,18,12,0.75)'; ix.fillRect(0, 0, M.w, M.h); ix.globalCompositeOperation = 'source-over';
         const n = iw > 2.5 ? 12 : 8;
         for (let i = 0; i < n; i++) { const a = i / n * TAU; ctx.drawImage(ic, 0, 0, M.w, M.h, M.x0 + Math.cos(a) * iw, M.y0 + Math.sin(a) * iw, M.w, M.h); }
     }
@@ -288,26 +343,26 @@ P4.recomposite = function (M, k) {
 // composite only the part of a finished material inside a mask (drawn by fillMask in the material's user space),
 // with its own ink contour around the mask: an arm of a shared skin laid again over clothing or a head
 P4.recompositeMask = function (M, k, fillMask, inkMask) {
-    const mc = pooled('p4rm', M.w, M.h), mx = mc.getContext('2d');
+    const mc = pooled('p4rm' + P4.bk(M.w, M.h), M.w, M.h), mx = mc.getContext('2d');
     mx.setTransform(M.m.a, M.m.b, M.m.c, M.m.d, M.m.e - M.x0, M.m.f - M.y0); mx.fillStyle = '#000'; fillMask(mx);
-    mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalCompositeOperation = 'source-in'; mx.drawImage(M.c, 0, 0); mx.globalCompositeOperation = 'source-over';
+    mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalCompositeOperation = 'source-in'; mx.drawImage(M.c, 0, 0, M.w, M.h, 0, 0, M.w, M.h); mx.globalCompositeOperation = 'source-over';
     const ctx = M.ctx, s = M.s; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k.alpha ?? 1;
     const iw = (k.inkW ?? 1.6) * s;
     if (iw > 0.25 && k.ink !== false) {
         // ink from the uncut silhouette (inkMask), dilated, kept only near the recomposited region: no line on the cut
         const n = iw > 2.5 ? 12 : 8;
-        const ic = pooled('p4rmi', M.w, M.h), ix = ic.getContext('2d');
-        if (inkMask) { ix.setTransform(M.m.a, M.m.b, M.m.c, M.m.d, M.m.e - M.x0, M.m.f - M.y0); ix.fillStyle = '#000'; inkMask(ix); ix.setTransform(1, 0, 0, 1, 0, 0); } else ix.drawImage(mc, 0, 0);
+        const ic = pooled('p4rmi' + P4.bk(M.w, M.h), M.w, M.h), ix = ic.getContext('2d');
+        if (inkMask) { ix.setTransform(M.m.a, M.m.b, M.m.c, M.m.d, M.m.e - M.x0, M.m.f - M.y0); ix.fillStyle = '#000'; inkMask(ix); ix.setTransform(1, 0, 0, 1, 0, 0); } else ix.drawImage(mc, 0, 0, M.w, M.h, 0, 0, M.w, M.h);
         ix.globalCompositeOperation = 'source-in'; ix.fillStyle = k.ink || 'rgba(36,18,12,0.75)'; ix.fillRect(0, 0, M.w, M.h); ix.globalCompositeOperation = 'source-over';
-        const dl = pooled('p4rmo', M.w, M.h), dlx = dl.getContext('2d');
+        const dl = pooled('p4rmo' + P4.bk(M.w, M.h), M.w, M.h), dlx = dl.getContext('2d');
         for (let i = 0; i < n; i++) { const a = i / n * TAU; dlx.drawImage(ic, Math.cos(a) * iw, Math.sin(a) * iw); }
-        if (inkMask) { const gm = pooled('p4rmg', M.w, M.h), gx = gm.getContext('2d'); for (let i = 0; i < n; i++) { const a = i / n * TAU; gx.drawImage(mc, Math.cos(a) * iw * 1.6, Math.sin(a) * iw * 1.6); } gx.drawImage(mc, 0, 0);
+        if (inkMask) { const gm = pooled('p4rmg' + P4.bk(M.w, M.h), M.w, M.h), gx = gm.getContext('2d'); for (let i = 0; i < n; i++) { const a = i / n * TAU; gx.drawImage(mc, Math.cos(a) * iw * 1.6, Math.sin(a) * iw * 1.6); } gx.drawImage(mc, 0, 0, M.w, M.h, 0, 0, M.w, M.h);
             dlx.globalCompositeOperation = 'destination-in'; dlx.drawImage(gm, 0, 0);
             dlx.globalCompositeOperation = 'destination-out'; dlx.drawImage(ic, 0, 0); dlx.globalCompositeOperation = 'source-over'; }   // only the ring outside the limb
         ctx.drawImage(dl, 0, 0, M.w, M.h, M.x0, M.y0, M.w, M.h);
     }
     if (k.drop) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = k.drop; ctx.filter = `blur(${Math.max(0.5, (k.dropBlur ?? 6) * s)}px)`; const L = P4.nrm(k.L || [-0.55, 0.83]), dd = (k.dropD ?? 6) * s;
-        const dc = pooled('p4rmd', M.w, M.h), dx = dc.getContext('2d'); dx.drawImage(mc, 0, 0); dx.globalCompositeOperation = 'source-in'; dx.fillStyle = k.dropC || 'rgba(30,16,10,1)'; dx.fillRect(0, 0, M.w, M.h);
+        const dc = pooled('p4rmd' + P4.bk(M.w, M.h), M.w, M.h), dx = dc.getContext('2d'); dx.drawImage(mc, 0, 0, M.w, M.h, 0, 0, M.w, M.h); dx.globalCompositeOperation = 'source-in'; dx.fillStyle = k.dropC || 'rgba(30,16,10,1)'; dx.fillRect(0, 0, M.w, M.h);
         ctx.drawImage(dc, 0, 0, M.w, M.h, M.x0 + L[0] * dd, M.y0 + L[1] * dd, M.w, M.h); ctx.restore(); }
     ctx.drawImage(mc, 0, 0, M.w, M.h, M.x0, M.y0, M.w, M.h);
     ctx.restore();
