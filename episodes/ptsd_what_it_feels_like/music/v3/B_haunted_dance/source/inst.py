@@ -108,8 +108,14 @@ def _line_tracks(notes, n, scoop=-14.0, legato_dip=0.82, att=0.028, rel=0.045, r
 
 
 def bayan(notes, total_n, seed=11, detune=7.0, low=0.30, bright=1.0, air=0.006, fmax=7000.0,
-          reed_tilt=0.85, beat_fmax=1500.0):
-    """Render a monophonic bayan line (mono)."""
+          reed_tilt=0.85, beat_fmax=1500.0, beat_hz=None, keyclick=0.0, phrases=None):
+    """Render a monophonic bayan line (mono).
+    beat_hz  : if given, the second reed is offset by a constant number of Hz (constant tremolo rate
+               between the reeds at every pitch, like a 'musette' tuned accordion) instead of `detune` cents.
+    keyclick : level of the short key/valve onset (pallet opening: a noisy click + a soft low thump)
+               on every tongued (non-legato) note.
+    phrases  : list of (t0, t1): a bellows-pressure arc per phrase (push swells, then sags towards the
+               bellows change) with a tiny dip at the reversal."""
     rng = np.random.default_rng(seed)
     tr = _line_tracks(notes, total_n, rng=rng)
     if tr is None:
@@ -120,6 +126,20 @@ def bayan(notes, total_n, seed=11, detune=7.0, low=0.30, bright=1.0, air=0.006, 
     act = np.where(amp > 1e-4)[0]
     if len(act) == 0:
         return out
+    # bellows pressure per phrase
+    press = np.ones(n)
+    if phrases:
+        tt = np.arange(n) / SR
+        for t0, t1 in phrases:
+            m = (tt >= t0) & (tt < t1)
+            u = (tt[m] - t0) / (t1 - t0)
+            press[m] = 0.86 + 0.2 * np.sin(np.pi * np.clip(u * 1.15, 0, 1)) ** 0.7 - 0.06 * u
+            k = int(t0 * SR)                              # reversal dip
+            d = int(0.06 * SR)
+            if 0 < k < n - d:
+                press[k:k + d] *= 1 - 0.18 * np.sin(np.pi * np.arange(d) / d)
+        press *= 1 + 0.025 * smooth_noise(n, 1.3, rng)
+        press = onepole_lp(press, 30.0)
     # only synthesise where something sounds (speed)
     segs = []
     i = act[0]
@@ -141,6 +161,9 @@ def bayan(notes, total_n, seed=11, detune=7.0, low=0.30, bright=1.0, air=0.006, 
         for cents, g, kseed, fm in reeds:
             r2 = np.random.default_rng(seed * 10 + kseed)
             ff = f * 2 ** ((cents + 0.8 * smooth_noise(len(f), 2.0, r2)) / 1200)
+            if beat_hz is not None and kseed < 2:
+                hz = (-0.35 if kseed == 0 else 0.65) * beat_hz
+                ff = f * 2 ** (0.8 * smooth_noise(len(f), 2.0, r2) / 1200) + hz
             ph = 2 * np.pi * np.cumsum(ff) / SR + r2.uniform(0, 6.28)
             K = 40
             k = np.arange(1, K + 1)
@@ -148,13 +171,26 @@ def bayan(notes, total_n, seed=11, detune=7.0, low=0.30, bright=1.0, air=0.006, 
             amps[1] *= 0.85
             amps = np.abs(amps)
             seg += g * _additive(ph, ff, amps, len(f), fm)
-        a = amp[s:e] * (1 - shake[s:e])
+        a = amp[s:e] * (1 - shake[s:e]) * press[s:e]
         # pressure-dependent brightness: louder bellows -> more upper partials
         fc = np.minimum(f * (2.5 + 7.0 * bright * np.clip(a, 0, 1.3)) + 500, 7000)
         y = svf_tv(seg * a, fc, 0.65, 0)
         nz = butter(rng.standard_normal(len(y)), "band", [900, 3800])
         y += nz * a * air
         out[s:e] += y
+    # key / pallet onset on tongued notes
+    if keyclick > 0:
+        for e in notes:
+            if e.get("art", "tongue") in ("leg", "grace_leg") or e["t"] < 0:
+                continue
+            i0 = int(e["t"] * SR)
+            L = int(0.03 * SR)
+            if i0 + L >= n:
+                continue
+            t = np.arange(L) / SR
+            nz = butter(rng.standard_normal(L), "band", [1200, 5000]) * np.exp(-t / 0.004)
+            th = np.sin(2 * np.pi * 190 * t) * np.exp(-t / 0.008) * 0.5
+            out[i0:i0 + L] += (nz + th) * keyclick * e.get("vel", 0.8)
     # reed chamber / cassotto formants
     out = filt(out, "peak", 1050, 1.1, 4.0)
     out = filt(out, "peak", 2500, 1.6, 2.5)
@@ -402,6 +438,28 @@ def kick(vel=1.0, rng=None, tail_hz=46.0, length=0.48, decay=0.21):
     click = butter(rng.standard_normal(n), "band", [1500, 5000]) * np.exp(-t / 0.002) * 0.18
     knock = np.sin(2 * np.pi * 170 * t) * np.exp(-t / 0.012) * 0.22
     return (softclip(body * 1.5 + knock, 1.25) + click) * vel
+
+
+def kick_d(vel=1.0, rng=None, skin=0.35):
+    """B's own kick: deep and round, tuned to D (tail D1 36.7 Hz + a D2 73.4 Hz body partial so it
+    still reads on small speakers), slower pitch drop, soft knock, layered with the tapan's skin."""
+    rng = rng or np.random.default_rng()
+    length = 0.55
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    f = 36.71 + 95 * np.exp(-t / 0.040) + 30 * np.exp(-t / 0.006)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    env = np.exp(-t / 0.24) * np.minimum(t / 0.002, 1)
+    body = np.sin(ph) * env + 0.55 * np.sin(2 * ph + 0.4) * np.exp(-t / 0.11)
+    body *= np.where(t > length - 0.08, np.exp(-(t - (length - 0.08)) / 0.02), 1)
+    knock = np.sin(2 * np.pi * 140 * t) * np.exp(-t / 0.010) * 0.15
+    y = softclip(body * 1.35 + knock, 1.15)
+    sk = hit("tapan", 1.0, rng, 0.25).mean(1)
+    sk = butter(sk, "high", 110, order=2)
+    sk = sk / (np.abs(sk).max() + 1e-9)
+    m = min(len(sk), n)
+    y[:m] += sk[:m] * skin
+    return y * vel
 
 
 # ============================================================================

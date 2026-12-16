@@ -158,10 +158,19 @@ class Song:
             y = K.bounce_bass([(0.0, m)], t1 - t0, v, pop=pop)
             self.add(name, y, t0 + self.jit(2), 0.0)
 
+    kick_model = "tetanus"
+
     def kick(self, gs, vel=1.0, length=0.42):
         t = self.ts(gs)
         self.kicks.append(t)
-        self.add("kick", TI.kick(vel, self.rng, tail_hz=self.kick_hz, length=length), t, 0.0)
+        if self.kick_model == "dp":
+            # Dancing Plague club kick (47 Hz tail, tau 0.26 s) with a faded end (the original cuts at 0.5 s)
+            y = DP.club_kick(vel, long=True)
+            k = int(0.08 * SR)
+            y[-k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+        else:
+            y = TI.kick(vel, self.rng, tail_hz=self.kick_hz, length=length)
+        self.add("kick", y, t, 0.0)
 
     def clap(self, gs, vel=1.0):
         self.add("clap", K.clap(vel), self.ts(gs) + self.jit(2), 0.0)

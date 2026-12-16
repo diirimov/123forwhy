@@ -1,41 +1,49 @@
 {
- "title": "PTSD V3 B - THE HAUNTED DANCE (prototype)",
- "bpm": 126.0,
- "swing": 0.54,
- "key": "G Ukrainian Dorian + D Hijaz dominant",
- "beat_s": 0.47619,
- "bar_s": 1.904762,
+ "title": "PTSD V3 B - THE HAUNTED DANCE (prototype, revision 2)",
+ "bpm": 130.0,
+ "swing": 0.5,
+ "key": "D Ukrainian Dorian (D E F G# A B C); vamp Dm | E7 | Dm | A7(b9)",
+ "beat_s": 0.461538,
+ "bar_s": 1.846154,
  "sections": [
   {
    "t": 0.0,
    "name": "statement: hook A + full groove"
   },
   {
-   "t": 7.143,
-   "name": "one-beat stop (bayan tremble + darbuka pickup)"
+   "t": 5.538,
+   "name": "3+3+2 unison accent bar (A7b9) + darbuka roll"
   },
   {
-   "t": 7.619,
+   "t": 7.385,
    "name": "climax: hook B (answer), full band + tapan"
   },
   {
-   "t": 15.238,
-   "name": "tag: hook A head"
+   "t": 14.769,
+   "name": "tag: hook A head, E7 -> A7"
   },
   {
-   "t": 16.19,
-   "name": "final hit (G minor)"
+   "t": 16.615,
+   "name": "final hit (D minor)"
   }
+ ],
+ "accents": [
+  5.538,
+  5.885,
+  6.231,
+  6.462,
+  6.808
  ],
  "downbeats": [
   0.0,
-  1.905,
-  3.81,
-  5.714,
-  7.619,
-  9.524,
-  11.429,
-  13.333,
-  15.238
+  1.846,
+  3.692,
+  5.538,
+  7.385,
+  9.231,
+  11.077,
+  12.923,
+  14.769,
+  16.615
  ]
 }

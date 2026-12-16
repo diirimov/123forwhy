@@ -43,11 +43,11 @@ def render_tracks(E, n, seed=7):
     if "lead" in E:
         lead_inst = E.get("_lead_inst", "bayan")
         if lead_inst == "bayan":
-            tr["lead"] = pan(I.bayan(E["lead"], n, seed=11), -0.05)
+            tr["lead"] = pan(I.bayan(E["lead"], n, seed=11, **E.get("_bayan_kw", {})), -0.05)
         else:
             tr["lead"] = pan(I.violin(E["lead"], n, seed=3), -0.05)
     if "lead2" in E:     # bayan doubling an octave below (climax)
-        tr["lead2"] = pan(I.bayan(E["lead2"], n, seed=17, low=0.0, bright=0.8), 0.18)
+        tr["lead2"] = pan(I.bayan(E["lead2"], n, seed=17, low=0.0, bright=0.8, **E.get("_bayan_kw", {})), 0.18)
     if "vln" in E:
         tr["vln"] = pan(I.violin(E["vln"], n, seed=4, vib=1.0), 0.32)
     if "ans" in E:
@@ -62,7 +62,7 @@ def render_tracks(E, n, seed=7):
         tr["pad"] = pan(p, -0.25)
     stabs = [k for k in E if k.startswith("stab")]
     if stabs:
-        p = sum(I.bayan(E[k], n, seed=30 + i, low=0.0, bright=0.9) for i, k in enumerate(stabs))
+        p = sum(I.bayan(E[k], n, seed=30 + i, low=0.0, bright=0.9, beat_hz=E.get("_bayan_kw", {}).get("beat_hz"), keyclick=E.get("_bayan_kw", {}).get("keyclick", 0.0)) for i, k in enumerate(stabs))
         tr["stab"] = pan(p, -0.3)
     if "bass" in E:
         tr["bass"] = pan(I.bass(E["bass"], n), 0.0)
@@ -79,7 +79,7 @@ def render_tracks(E, n, seed=7):
             place(bus, y, e["t"])
         return bus
 
-    tr["kick"] = hits("kick", lambda v, r: I.kick(v, r))
+    tr["kick"] = hits("kick", (lambda v, r: I.kick_d(v, r)) if E.get("_kick") == "d" else (lambda v, r: I.kick(v, r)))
     tr["clap"] = hits("clap", I.clap, 0.0)
     tr["shaker"] = hits("shaker", I.shaker, -0.45)
     tr["tamb"] = hits("tamb", lambda v, r: I.hit("tamb", v, r, 0.35), 0.45)
@@ -204,7 +204,7 @@ if __name__ == "__main__":
         E, C, dur = P.build()
         n = int(round(18.0 * SR))
         tr = render_tracks(E, n)
-        m, stems = mix(tr, [e["t"] for e in E["kick"]], n, C)
+        m, stems = mix(tr, [e["t"] for e in E["kick"]], n, C, gains=getattr(P, "GAINS", None))
         out, info = master(m, target=-13.0)
         p = os.path.join(HERE, "..", "..", "PTSD_MUSIC_V3_B_HAUNTED_DANCE.wav")
         sf.write(p, out, SR, subtype="PCM_24")

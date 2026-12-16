@@ -48,6 +48,9 @@ def parse(line):
         for f in parts[1:]:
             if f.startswith("g="):
                 fl["grace"] = nm(f[2:])
+            elif f.startswith("m="):           # mordent with an explicit neighbour note
+                fl["m"] = True
+                fl["mord"] = nm(f[2:])
             elif f.startswith("/"):
                 fl["slide"] = nm(f[1:])
             else:
@@ -82,7 +85,7 @@ def melody_events(C, bar0, line, vel=0.85, transpose=0, inst="bayan", legato=Tru
             if fl.get("m"):
                 d = 0.038
                 ev.append(dict(t=t0, dur=d, midi=midi, vel=v, art=art))
-                ev.append(dict(t=t0 + d, dur=d, midi=midi + (2 if midi % 12 not in (1, 6) else 1),
+                ev.append(dict(t=t0 + d, dur=d, midi=(fl["mord"] + transpose) if "mord" in fl else midi + (2 if midi % 12 not in (1, 6) else 1),
                                vel=v, art="leg"))
                 ev.append(dict(t=t0 + 2 * d, dur=dur - 2 * d - 0.01, midi=midi, vel=v, art="leg",
                                vib=14 if fl.get("v") else 0, swell=0.15 if fl.get("v") else 0))
