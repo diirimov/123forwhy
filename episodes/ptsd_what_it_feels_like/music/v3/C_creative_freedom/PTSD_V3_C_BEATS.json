@@ -1,21 +1,22 @@
 {
- "title": "PTSD V3-C THE FLINCH (prototype)",
- "bpm": 120,
- "swing": 0.54,
- "key": "G minor",
+ "title": "PTSD V3-C THE FLINCH (prototype, revision 2)",
+ "bpm": 123,
+ "swing": 0.575,
+ "key": "C minor",
  "meter": "4/4",
- "bar_s": 2.0,
+ "revision": 2,
+ "bar_s": 1.95122,
  "duration_s": 18.0,
  "chords": [
-  "Gm",
-  "Eb",
   "Cm",
-  "D",
-  "Gm",
-  "Eb",
+  "Cm/Bb",
+  "Abmaj7",
+  "G",
   "Cm",
-  "D",
-  "Gm"
+  "Cm/Bb",
+  "Abmaj7",
+  "G",
+  "Cm"
  ],
  "events": [
   {
@@ -26,192 +27,192 @@
   {
    "t": 0.0,
    "kind": "hook",
-   "label": "HOOK from sample 0: kalimba lullaby F5-D5-G5-F5-D5 (3+3+2+2+6) + low flute"
+   "label": "HOOK from sample 0: flute lament G4-C5-Bb4-Ab4-G4 (2+6+2+2+4), kalimba doubling"
   },
   {
-   "t": 0.5,
+   "t": 0.4878,
    "kind": "beat",
    "label": "bar 1 beat 2"
   },
   {
-   "t": 1.0,
+   "t": 0.9756,
    "kind": "beat",
    "label": "bar 1 beat 3"
   },
   {
-   "t": 1.5,
+   "t": 1.4634,
    "kind": "beat",
    "label": "bar 1 beat 4"
   },
   {
-   "t": 2.0,
+   "t": 1.9512,
    "kind": "beat",
    "label": "bar 2 beat 1"
   },
   {
-   "t": 2.5,
+   "t": 2.439,
    "kind": "beat",
    "label": "bar 2 beat 2"
   },
   {
-   "t": 3.0,
+   "t": 2.9268,
    "kind": "beat",
    "label": "bar 2 beat 3"
   },
   {
-   "t": 3.5,
+   "t": 3.4146,
    "kind": "beat",
    "label": "bar 2 beat 4"
   },
   {
-   "t": 4.0,
+   "t": 3.9024,
    "kind": "beat",
    "label": "bar 3 beat 1"
   },
   {
-   "t": 4.0,
+   "t": 3.9024,
    "kind": "section",
-   "label": "congas + clap enter"
+   "label": "full conga tumbao + clap enter"
   },
   {
-   "t": 4.5,
+   "t": 4.3902,
    "kind": "beat",
    "label": "bar 3 beat 2"
   },
   {
-   "t": 5.0,
+   "t": 4.878,
    "kind": "beat",
    "label": "bar 3 beat 3"
   },
   {
-   "t": 5.5,
+   "t": 5.3659,
    "kind": "beat",
    "label": "bar 3 beat 4"
   },
   {
-   "t": 6.0,
+   "t": 5.8537,
    "kind": "beat",
    "label": "bar 4 beat 1"
   },
   {
-   "t": 6.5,
+   "t": 6.3415,
    "kind": "beat",
    "label": "bar 4 beat 2"
   },
   {
-   "t": 7.0,
+   "t": 6.8293,
    "kind": "stop",
    "label": "THE FLINCH: one-beat total stop (bar 4 beat 3)"
   },
   {
-   "t": 7.5,
+   "t": 7.3171,
    "kind": "beat",
    "label": "bar 4 beat 4"
   },
   {
-   "t": 7.5,
+   "t": 7.3171,
    "kind": "restart",
    "label": "heartbeat double kick, lead picks up where it left off"
   },
   {
-   "t": 8.0,
+   "t": 7.8049,
    "kind": "beat",
    "label": "bar 5 beat 1"
   },
   {
-   "t": 8.0,
+   "t": 7.8049,
    "kind": "drop",
-   "label": "DROP: full band, high flute unison, cello answer line, tambourine"
+   "label": "DROP: full band, low flute octave, cello answer line, tambourine"
   },
   {
-   "t": 8.5,
+   "t": 8.2927,
    "kind": "beat",
    "label": "bar 5 beat 2"
   },
   {
-   "t": 9.0,
+   "t": 8.7805,
    "kind": "beat",
    "label": "bar 5 beat 3"
   },
   {
-   "t": 9.5,
+   "t": 9.2683,
    "kind": "beat",
    "label": "bar 5 beat 4"
   },
   {
-   "t": 10.0,
+   "t": 9.7561,
    "kind": "beat",
    "label": "bar 6 beat 1"
   },
   {
-   "t": 10.5,
+   "t": 10.2439,
    "kind": "beat",
    "label": "bar 6 beat 2"
   },
   {
-   "t": 11.0,
+   "t": 10.7317,
    "kind": "beat",
    "label": "bar 6 beat 3"
   },
   {
-   "t": 11.5,
+   "t": 11.2195,
    "kind": "beat",
    "label": "bar 6 beat 4"
   },
   {
-   "t": 12.0,
+   "t": 11.7073,
    "kind": "beat",
    "label": "bar 7 beat 1"
   },
   {
-   "t": 12.5,
+   "t": 12.1951,
    "kind": "beat",
    "label": "bar 7 beat 2"
   },
   {
-   "t": 13.0,
+   "t": 12.439,
    "kind": "accent",
-   "label": "Phrygian Ab5 - the wound (highest note)"
+   "label": "climb to Ab5 - the highest note"
   },
   {
-   "t": 13.0,
+   "t": 12.6829,
    "kind": "beat",
    "label": "bar 7 beat 3"
   },
   {
-   "t": 13.5,
+   "t": 13.1707,
    "kind": "beat",
    "label": "bar 7 beat 4"
   },
   {
-   "t": 14.0,
+   "t": 13.6585,
    "kind": "beat",
    "label": "bar 8 beat 1"
   },
   {
-   "t": 14.5,
+   "t": 14.1463,
    "kind": "beat",
    "label": "bar 8 beat 2"
   },
   {
-   "t": 15.0,
+   "t": 14.6341,
    "kind": "stop",
    "label": "THE FLINCH: one-beat total stop (bar 8 beat 3)"
   },
   {
-   "t": 15.5,
+   "t": 15.122,
    "kind": "beat",
    "label": "bar 8 beat 4"
   },
   {
-   "t": 15.5,
+   "t": 15.122,
    "kind": "restart",
    "label": "heartbeat double kick, lead picks up where it left off"
   },
   {
-   "t": 16.0,
+   "t": 15.6098,
    "kind": "hit",
-   "label": "FINAL HIT: G minor, natural ring-out"
+   "label": "FINAL HIT: C minor, natural ring-out"
   }
  ]
 }

@@ -53,3 +53,15 @@ with `source/check.py`, which wraps the study's `analyse.py`.
 ## What went into the final from the others
 - From C3: the lub‑dub heartbeat kick (after each flinch) and the bowed‑vibraphone pad.
 - From C2: the bowed low string. The Tetanus model with a cello body plays long answer notes in the drop.
+
+## Revision 2 (after the independent critic's review)
+The critic found A, B and C too alike: G minor, the same i–♭VI–V harmony and bass notes, the shared Tetanus kick,
+swing 0.54, and an answer rhythm (3‑3‑2‑4 over E♭) identical to A's. They also flagged the F‑D‑G‑F‑D kalimba call
+as the children's "nyah‑nyah" taunt, the closest thing to the user's rejection word "playful". The concept (the
+flinch) was kept. Everything else moved:
+- **Call →** a flute‑led lament: `G4(0,2) C5(2,6) B♭4(8,2) A♭4(10,2) G4(12,4) | E♭5(0,6) D5(6,2) C5(8,8)`. The kalimba
+  becomes a doubling colour, lower in register.
+- **Harmony →** C minor lament bass C–B♭–A♭–G: Cm | Cm/B♭ | A♭maj7 | G (♭9).
+- **Answer →** `breath, A♭4(2,2) C5(4,2) G5(6,6) F5(12,4)`; the flinch bar is `E♭5 D5 A♭4 [stop] B4`.
+- **Groove →** 123 BPM, swing 0.575, conga opens from bar 1, shaker +3 dB, its own soft afro kick tuned to C2.
+- Draft 1 is kept in `draft1/`. The sketches in `sketches/` are the original 8 s candidates and were not re‑rendered.

@@ -269,3 +269,17 @@ def true_peak_db(x):
 
 def write(path, out):
     sf.write(path, out, SR, subtype="PCM_24")
+
+
+def afro_kick(vel=1.0, tail_hz=65.41, length=0.5, soft=1.0):
+    """Revision 2: soft, round afro-house kick tuned to C2 (65.4 Hz). Gentle pitch drop, 3 ms rounded onset,
+    no noise click, a little felt 'knock' on the 2nd harmonic, long sub bloom."""
+    nn = int(length * SR)
+    t = np.arange(nn) / SR
+    f = tail_hz + 85 * np.exp(-t / 0.032) + 25 * np.exp(-t / 0.006)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    body = np.sin(ph) * np.exp(-t / 0.26) * np.sin(np.pi / 2 * np.minimum(t / (0.003 * soft), 1))
+    body *= np.where(t > length - 0.08, np.cos(np.clip((t - (length - 0.08)) / 0.08, 0, 1) * np.pi / 2), 1)
+    knock = np.sin(2 * ph) * np.exp(-t / 0.018) * 0.12
+    thump = butter(np.random.default_rng(5).standard_normal(nn), "band", [300, 1400]) * np.exp(-t / 0.004) * 0.04
+    return softclip(body * 1.25 + knock + thump, 1.15) * vel

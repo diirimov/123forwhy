@@ -21,14 +21,12 @@ def pyin_cents(y, midi, t0=0.12, t1=0.6):
     f0, _, _ = librosa.pyin(seg, fmin=60, fmax=2000, sr=SR, frame_length=4096)
     return 1200 * np.log2(np.nanmedian(f0) / (440 * 2 ** ((midi - 69) / 12)))
 
-kal = sorted({n(m) for mel in SG.MELODY for _, _, m in mel} | {n("G4"), n("D5"), n("G5")})
-res = {"kalimba": {}, "flute_lo": {}, "flute_hi": {}, "harp": {}, "pad_vibes": {}}
+kal = sorted({n(m) for mel in SG.MELODY for _, _, m in mel} | {n("C4"), n("G4"), n("C5")})
+res = {"kalimba": {}, "flute_lo": {}, "flute_lead": {}, "pad_vibes": {}}
 for m in kal:
     res["kalimba"][librosa.midi_to_note(m)] = round(peak_cents(E.kalimba(m, ring=1.0), m), 1)
     res["flute_lo"][librosa.midi_to_note(m - 12)] = round(pyin_cents(E.flute(m - 12, 0.8, vib=0), m - 12), 1)
-    res["flute_hi"][librosa.midi_to_note(m)] = round(pyin_cents(E.flute(m, 0.8, vib=0), m), 1)
-for m in ("D4", "C4", "Bb3", "A3"):
-    res["harp"][m] = round(peak_cents(E.harp(n(m), ring=1.0), n(m)), 1)
+    res["flute_lead"][librosa.midi_to_note(m)] = round(pyin_cents(E.flute(m, 0.8, vib=0), m), 1)
 for m in {x for v in SG.PAD.values() for x in v}:
     res["pad_vibes"][m] = round(pyin_cents(E.vibes_bowed(n(m), 1.0), n(m), 0.3, 0.9), 1)
 for k, v in res.items():
