@@ -93,4 +93,5 @@ To help the word, the music (only the music) dips a further 2.5 dB from 1.8342 t
 
 - Nobody has listened to this yet. The levels are conservative; the two cues to judge by ear first are the pop (is +9 dB of peak the right amount?) and the blast thump under the music's accent at 9.231 s.
 - The blast thump and the distant boom are high-passed at 90 Hz like every SFX, so their weight sits at 95–140 Hz; the sub region stays the music's.
-- Cue times follow the V3 picture. If V4 animation moves an action (the crown at 57.6–58.4 s, the ribbon at 61.3–62.2 s, the hand at 44.5 s), change the start time in `CUES` and re-run.
+- 2026-12-16: re-timed to the V4 picture: crown rustle split into lift 56.85 and set 57.72; cheek touch 50.36 and shirt clutch 59.52 added (the table above predates this; `SFX_V4_report.json` is current).
+- Cue times originally followed the V3 picture. If V4 animation moves an action (the crown at 57.6–58.4 s, the ribbon at 61.3–62.2 s, the hand at 44.5 s), change the start time in `CUES` and re-run.

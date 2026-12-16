@@ -309,8 +309,16 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   darbuka), `episodes/ptsd_what_it_feels_like/music/full_v3/PTSD_V3_FINAL.wav`, -14.0 LUFS; approved from the 18 s
   prototype B on 2026-12-16 (V1 "Panic Attack" track and its film were superseded). Line: "He came home from war five
   years ago. / But part of him never left." Story: fictional war veteran, no flags, insignia, weapons or gore.
-- Final: `episodes/ptsd_what_it_feels_like/PTSD_V3_FINAL_1080P60.mp4` (3877 frames, -14.1 LUFS / -1.3 dBFS after
-  AAC, 79.2 MB). V1 `film/`, V2 `film_v2/` and the 0-22 s progress render are kept.
+- Final: `episodes/ptsd_what_it_feels_like/PTSD_V4_FINAL_1080P60.mp4` (V4 animation polish pass, delivered
+  2026-12-16, awaiting verdict; 3877 frames, -14.1 LUFS / -1.3 dBFS after AAC, 80.6 MB). V3 final
+  `PTSD_V3_FINAL_1080P60.mp4` (79.2 MB), V1 `film/`, V2 `film_v2/` and the 0-22 s progress render are kept.
+- V3 review, in the user's words: "The overall creative direction is approved, but the film needs a dedicated V4
+  animation polish pass before publication." Complaints: detached hands intersecting clothing, a floating cake,
+  broken sleeve geometry, a guest who "looks like a sliding cardboard cutout", a child's hand with "excessively long"
+  fingers, a crown that "suddenly teleports", a hug without "actual arm wrapping". Lesson: an object changing owner
+  must be carried by a hand on screen; a child's hand is about 0.4 of her face height with short plump fingers and no
+  joint lines; an arm must be traceable to its shoulder (an arm entering from the frame edge reads as a third person);
+  review hands at full size, never from thumbnails.
 - User feedback, in their words (0-22 s review): "The direction is APPROVED. I genuinely like the new music, visual
   identity, emotional atmosphere and storytelling." Asked for a genuine friendship moment, independent blast
   reactions, a stronger wristband-to-balloon red link, a large label-free anatomy plate synced to the music, match

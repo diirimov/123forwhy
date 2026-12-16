@@ -152,3 +152,7 @@ characters; "Avoid synchronized smiles and repetitive facial poses. Eliminate ri
 characters." "Use subtle environmental sound effects where appropriate. No additional continuous narration."
 QC: inspect at normal speed and slow motion (hands, wrists, sleeves, object continuity, intersections, floating
 objects, faces); native 1080x1920, genuine 60 fps, duration above 60 s. Deliver PTSD_V4_FINAL_1080P60.mp4.
+
+### 2026-12-16 — V4 delivered
+`PTSD_V4_FINAL_1080P60.mp4` (3877 frames, -14.1 LUFS / -1.3 dBFS, 80.6 MB). Every note above addressed; per-note
+changes in `film_v4/README.md`. Awaiting the user's verdict.

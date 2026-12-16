@@ -1,3 +1,59 @@
+# PTSD: What It Feels Like — film V4 (animation polish pass)
+
+V4 is a polish pass on the delivered V3 (`../film_v3/`, `../PTSD_V3_FINAL_1080P60.mp4`, both untouched). Same
+soundtrack (locked), narration, cast, story, palette and shot timeline; the work is hands, arms, contact, acting and
+the flashback-to-present centrepiece the user asked for after reviewing V3 (brief quoted in `../FEEDBACK_LOG.md`).
+
+## Deliverable
+`../PTSD_V4_FINAL_1080P60.mp4`: 1080x1920, H.264 High, yuv420p, 60/1 CFR, 3877 frames, 64.617 s; AAC 320k 48 kHz.
+Measured on the encoded file: -14.1 LUFS integrated, peak -1.3 dBFS, no black frames, 80.6 MB. Contact sheet of the
+encoded file: `../PTSD_V4_FINAL_CONTACT_SHEET.png`. Frame 3876 matches frame 0 (loop).
+
+## What changed, by the user's note
+| Time | Note | Change | Code |
+|---|---|---|---|
+| 0:01-0:03 | balloon pop, father's reaction | dry pop (peak -6 dBFS, 84 ms to -40 dB, extra 2.5 dB music dip for 150 ms); startle: eyes wide at +0.065 s, shoulders up, head duck, fist to collar (3D fist, cuff, faded band), frozen stare; guests react at staggered times | `src/pv4o_pop.js`, `src/pw_shots.js`, `tools/pv4_sfx.py` |
+| 0:06-0:08 | soldiers' hands | chocolate bar re-staged with outside arms; overhand fists with knuckles and thumbs; bar with squares, foil and break face; shoulder hand raised above the caption | `src/pw_shots.js` (`pwW2Grip`, `pwChocHalf`) |
+| 0:23-0:25 | laughing together | asynchronous laugh bursts, shoulder shake, head tilts, breaths, eye contact, individual faces | `src/pv3_flash.js` (`pv3fBursts`, `pv3fLaughEx`, `pv3fLaughBody`) |
+| 0:26 | floating cake | cake seated on a clothed table with a contact shadow | `pv3fCakeSeated`, `pv3fCakeTable` |
+| 0:35-0:37 | new: POV centrepiece | father's POV: the friend reaches toward the lens (35.08-36.0), match cut on the wrist to Mia's hand (36.0-36.92) | `pv3fMiaReachScene` |
+| 0:37-0:44 | father's arm, Mia's arms, guests | fist arm rebuilt (`peFistArm`), Mia has connected arms and child hands, she continues from the reach (leaning in, horn down), mouths "Dad?" at 41.0-41.6 (each mouth shape held 5+ frames), guests have independent business; dressed near table | `src/pv4_end_a.js`, `src/pt_room.js` |
+| 0:39-0:41 | aunt's entrance | turn-and-lean entrance with weight, not a slide | `src/pv4_end_a.js` |
+| 0:50-0:52 | hand on his face | Mia soft in the foreground, bent child-scale arm, hand on his cheek below the cheekbone, contact shadow, he leans in | `src/pv4_end_a.js` (E8) |
+| 0:51-0:55 | recognition | pupil fire reflection fades gradually (`peFire`), candle points on the five hits, warmth returns over 51.7-55.4 (`peWarm`), shoulders drop | `src/pv4_end_a.js` |
+| 0:57-0:59 | crown teleport | Mia grips the crown with both hands, lifts it, carries it across, sets it crooked, nudges it; he looks up, small tired smile. He keeps it to the end; it leaves only inside the 0.66 s blend back to frame 0 | `src/pv4_end_b.js` (E12, E15) |
+| 1:00-1:03 | hug, bracelet | her head on his chest, her hand gathers his shirt (folds), his arm behind her head with his hand cupping her far shoulder; ribbon crossed, pulled snug and bowed by two child hands, her hand rests on his | `src/pv4_end_b.js` (E13, E14) |
+| 15-22 | acting (priority 3) | panting, tremor, twitches; Mia given arms; father's cloth-gripping arm rebuilt | `src/pv3_body.js` |
+| whole film | continuity | the friend's red band is on his right wrist in every shot | `src/pv3_flash.js`, `src/pw_shots.js` |
+
+`src/pv3_end.js` was split into `src/pv4_end_a.js` (to 55.385 s) and `src/pv4_end_b.js` (from 55.385 s).
+
+## Sound
+`tools/pv4_sfx.py` builds `FILM_MIX_V4.wav` and `SFX_V4_STEM.wav` from `FILM_MIX_NOSFX.wav` (cue table `CUES`; details
+in `SFX_V4.md`, measurements in `SFX_V4_report.json`). The music is sample-identical outside 0-4.9 s (narration duck,
+pop) and 10.55-11.35 s (muffle). Cues: pop 1.846, flutter 1.905, far boom 4.615, chocolate snap 6.461, blast 9.231 +
+debris, thud 10.65, candle whoosh 25.846, fire crackle 26.77 and 31.85, hand on fist 44.5, cheek touch 50.36, crown
+lift 56.85, crown set 57.72, shirt clutch 59.52, ribbon pull 61.3. No voices. Mix: -14.10 LUFS, -1.35 dBTP.
+
+## Known weak spots
+- Checked on stills and on the encoded file's frames only; motion and sound were not watched or heard.
+- Hands in the hug and on the cheek are simpler 2D constructions than the 3D fists elsewhere.
+- Subtitle report flags three captions (4.80, 7.00, 11.20 s); all three are unchanged from the approved V3.
+- Snap, flutter and the second fire crackle are quiet and may not be audible on a phone speaker.
+
+## Rebuild
+```bash
+python3 tools/pv4_sfx.py
+bash tools/render_segments.sh film.html 3877 /tmp/render_v4 8
+ffmpeg -f concat -safe 0 -i /tmp/render_v4/list.txt -i FILM_MIX_V4.wav -map 0:v -map 1:a -c:v libx264 -preset slower \
+  -crf 19 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -c:a aac -b:a 320k -ar 48000 \
+  -movflags +faststart ../PTSD_V4_FINAL_1080P60.mp4
+bash tools/qc.sh ../PTSD_V4_FINAL_1080P60.mp4
+```
+
+---
+The V3 README follows for the sync table, captions and story notes, which still apply.
+
 # PTSD: What It Feels Like — film V3 (final)
 
 V3 continues the approved V2 ("War Veteran") on the approved V3 soundtrack (`../music/full_v3/PTSD_V3_FINAL.wav`,
