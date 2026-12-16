@@ -454,7 +454,7 @@ shot(PT_T.reach, PT_T.table, (ctx, lt, t, dur) => {
     ctx.fillStyle = `rgba(200,184,156,${lerp(0.14, 0.06, smooth(u))})`; ctx.fillRect(0, 0, W, H);
     pwAsh(ctx, t, { n: 50, calm: 0.5, pale: 1 });
 }, { post: { grade: 'rgba(190,170,140,0.26)', vig: 0.95, grain: 0.085, bloom: 0.08 }, name: 'W7 the hands in the dust; fingertips almost touch' });
-PT_LAB.reach3 = (ctx, t, a) => { pwLabBack(ctx, { bg0: '#c9a468', bg1: '#8a6a3c' }); pwR3Scene(ctx, a.t ?? t, a.lt ?? 1.3, 1.385); };
+PT_LAB.reach3 = (ctx, t, a) => { for (const k in PW_R3_TUNE) delete PW_R3_TUNE[k]; Object.assign(PW_R3_TUNE, a.tune || {}); pwLabBack(ctx, { bg0: '#c9a468', bg1: '#8a6a3c' }); pwR3Scene(ctx, a.t ?? t, a.lt ?? 1.3, 1.385); };
 
 // ============================================================================
 // C · THE PRESENT (from bar 7, 12.923 s). Match cut: the same hand, the same camera, now on the birthday tablecloth.
