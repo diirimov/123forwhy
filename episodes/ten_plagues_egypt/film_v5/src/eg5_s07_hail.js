@@ -30,95 +30,126 @@ HL.ramp = (t, a, b) => smooth(clamp((t - a) / (b - a)));
 HL.wind = t => 0.3 + 0.07 * noise1(t * 1.7, 3) + 0.05 * noise1(t * 4.3, 7);
 
 // ================================================================ ice
-// a hailstone: an irregular lump of layered ice, clear blue-grey at the rim, milky at the core, a hard specular glint
-HL.stone = v => W4.cache('HL_stone' + v, 96, 96, (x) => {
-    const r = rngFrom(900 + v * 17), N = 12, pts = [];
-    for (let k = 0; k < N; k++) { const a = k / N * TAU + (r() - 0.5) * 0.28, rad = 40 * (0.74 + 0.26 * r()); pts.push([48 + Math.cos(a) * rad, 48 + Math.sin(a) * rad * (0.86 + 0.14 * r())]); }
+// a hailstone: an irregular lump of layered ice (lobed outline from three seeded harmonics), translucent blue-white at
+// the rim with an opaque milky core of rime, growth shells, the light that passes through and gathers in the far rim,
+// a dark ink edge and a hard specular glint. Ten seeded shapes; never one sprite. Radius on screen = rad (k = 2.8).
+HL.stone = v => W4.cache('HL_ice' + v, 128, 128, (x) => {
+    const r = rngFrom(900 + v * 17), N = 26, pts = [], ph = [r() * 6, r() * 6, r() * 6, r() * 6], am = [0.05 + r() * 0.07, 0.04 + r() * 0.06, 0.025 + r() * 0.035, 0.015 + r() * 0.02];
+    const el = 0.8 + r() * 0.2, rot = r() * TAU;
+    for (let k = 0; k < N; k++) {
+        const a = k / N * TAU, rad = 1 + am[0] * Math.sin(a * 2 + ph[0]) + am[1] * Math.sin(a * 3 + ph[1]) + am[2] * Math.sin(a * 5 + ph[2]) + am[3] * Math.sin(a * 8 + ph[3]) + (r() - 0.5) * 0.05;
+        const px = Math.cos(a) * rad, py = Math.sin(a) * rad * el; pts.push([64 + (px * Math.cos(rot) - py * Math.sin(rot)) * 44, 64 + (px * Math.sin(rot) + py * Math.cos(rot)) * 44]);
+    }
     const p = P4.path(pts, true, 0.5);
-    x.fillStyle = rg(x, 44, 46, 2, 44, [[0, '#f6f9fc'], [0.42, '#dbe5ef'], [0.78, '#a6b8cc'], [1, '#6c7e98']]); x.fill(p);
+    x.fillStyle = rg(x, 56, 56, 2, 52, [[0, 'rgba(238,245,252,0.97)'], [0.45, 'rgba(204,220,238,0.94)'], [0.82, 'rgba(146,172,204,0.93)'], [1, 'rgba(98,124,162,0.95)']]); x.fill(p);
     x.save(); x.clip(p);
-    x.globalAlpha = 0.5; x.filter = 'blur(3px)'; x.fillStyle = '#ffffff'; x.beginPath(); x.ellipse(44 + (r() - 0.5) * 8, 46 + (r() - 0.5) * 8, 15 + r() * 6, 12 + r() * 5, r() * 3, 0, TAU); x.fill();
-    x.filter = 'none'; x.globalAlpha = 1;
-    x.strokeStyle = 'rgba(255,255,255,0.28)'; x.lineWidth = 2.5; x.save(); x.translate(48, 48); x.scale(0.68, 0.68); x.translate(-48, -48); x.stroke(p); x.restore();
-    x.strokeStyle = 'rgba(255,255,255,0.16)'; x.lineWidth = 2; x.save(); x.translate(48, 48); x.scale(0.42, 0.42); x.translate(-48, -48); x.stroke(p); x.restore();
-    x.fillStyle = lg(x, 0, 10, 0, 90, [[0, 'rgba(30,40,64,0)'], [0.55, 'rgba(30,40,64,0.08)'], [1, 'rgba(30,40,64,0.42)']]); x.fillRect(0, 0, 96, 96);
+    x.filter = 'blur(4px)'; x.fillStyle = 'rgba(252,253,255,0.9)'; x.beginPath(); x.ellipse(60 + (r() - 0.5) * 12, 62 + (r() - 0.5) * 12, 16 + r() * 8, 13 + r() * 7, r() * 3, 0, TAU); x.fill();
+    x.filter = 'none'; x.lineWidth = 2.2;
+    for (const [s, a] of [[0.8, 0.34], [0.6, 0.24], [0.4, 0.18]]) { x.strokeStyle = `rgba(255,255,255,${a})`; x.save(); x.translate(64, 64); x.scale(s, s); x.translate(-64, -64); x.stroke(p); x.restore(); }
+    x.fillStyle = lg(x, 28, 22, 106, 110, [[0, 'rgba(26,36,66,0)'], [0.55, 'rgba(26,36,66,0.1)'], [1, 'rgba(20,28,56,0.55)']]); x.fillRect(0, 0, 128, 128);
+    x.globalCompositeOperation = 'lighter'; x.filter = 'blur(2.5px)'; x.strokeStyle = 'rgba(170,210,255,0.5)'; x.lineWidth = 7; x.beginPath(); x.arc(64, 64, 34, 0.15, 1.45); x.stroke();
+    x.filter = 'none'; x.globalCompositeOperation = 'source-over';
     x.restore();
-    x.strokeStyle = 'rgba(34,46,70,0.7)'; x.lineWidth = 2.6; x.stroke(p);
-    x.fillStyle = 'rgba(255,255,255,0.96)'; x.beginPath(); x.ellipse(32, 29, 8, 4.5, -0.6, 0, TAU); x.fill(); x.beginPath(); x.arc(41, 25, 2.2, 0, TAU); x.fill();
+    x.strokeStyle = 'rgba(18,26,46,0.9)'; x.lineWidth = 3.4; x.stroke(p);
+    x.fillStyle = 'rgba(255,255,255,0.98)'; x.beginPath(); x.ellipse(47, 41, 10.5, 5.5, -0.65, 0, TAU); x.fill(); x.beginPath(); x.arc(59, 33, 2.8, 0, TAU); x.fill();
+    x.fillStyle = 'rgba(255,255,255,0.5)'; x.beginPath(); x.ellipse(80, 86, 5, 2.4, -0.7, 0, TAU); x.fill();
 });
-// the motion streak behind a falling stone (tapered, brightest at the stone)
-HL.streak = () => W4.cache('HL_streak', 32, 512, (x) => {
-    x.filter = 'blur(2px)';
-    const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, 'rgba(220,232,250,0)'); g.addColorStop(0.7, 'rgba(226,236,252,0.32)'); g.addColorStop(1, 'rgba(240,246,255,0.7)');
-    x.fillStyle = g; x.beginPath(); x.moveTo(15, 4); x.lineTo(17, 4); x.lineTo(28, 500); x.quadraticCurveTo(16, 512, 4, 500); x.closePath(); x.fill();
+// the same stone out of focus (a near stone crossing the lens)
+HL.stoneSoft = v => W4.cache('HL_iceS' + v, 160, 160, (x) => { x.filter = 'blur(6px)'; x.drawImage(HL.stone(v), 16, 16); x.filter = 'none'; });
+// the motion trail behind a stone: as wide as the stone at its head, tapering to nothing, brightest at the stone
+HL.streak = () => W4.cache('HL_trail', 64, 512, (x) => {
+    x.filter = 'blur(2.5px)';
+    const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, 'rgba(210,224,246,0)'); g.addColorStop(0.55, 'rgba(218,230,250,0.22)'); g.addColorStop(0.92, 'rgba(236,244,255,0.6)'); g.addColorStop(1, 'rgba(244,248,255,0.75)');
+    x.fillStyle = g; x.beginPath(); x.moveTo(31, 6); x.lineTo(33, 6); x.lineTo(58, 488); x.quadraticCurveTo(32, 512, 6, 488); x.closePath(); x.fill();
+    const g2 = x.createLinearGradient(0, 120, 0, 512); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(1, 'rgba(255,255,255,0.7)');
+    x.fillStyle = g2; x.beginPath(); x.moveTo(32, 120); x.lineTo(40, 496); x.lineTo(24, 496); x.closePath(); x.fill();
 });
-// draw one stone with its streak: head p, unit direction d, streak length L, radius rad, spin angle
-HL.drawStone = function (ctx, p, d, L, rad, spin, v, a = 1, fl = 0) {
+HL.SK = 2.8;
+// one stone in flight: head p, unit direction d, trail length L (= speed × shutter), radius rad, spin, variant, alpha,
+// lightning (fl: the stone flares cold-white in a flash), soft (out of focus)
+HL.drawStone = function (ctx, p, d, L, rad, spin, v, a = 1, fl = 0, soft = false) {
     ctx.globalAlpha = a;
-    if (L > rad * 1.2) { ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.atan2(d[1], d[0]) - Math.PI / 2); ctx.drawImage(HL.streak(), -rad * 0.95, -L, rad * 1.9, L + rad * 0.3); ctx.restore(); }
-    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(spin); ctx.drawImage(HL.stone(v % 8), -rad * 1.2, -rad * 1.2, rad * 2.4, rad * 2.4);
-    if (fl > 0.05) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a * fl * 0.55; ctx.drawImage(HL.stone(v % 8), -rad * 1.2, -rad * 1.2, rad * 2.4, rad * 2.4); }
+    if (L > rad * 1.1) { ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.atan2(d[1], d[0]) - Math.PI / 2); ctx.drawImage(HL.streak(), -rad * 1.05, -L, rad * 2.1, L + rad * 0.15); ctx.restore(); }
+    const S = soft ? HL.stoneSoft(v % 10) : HL.stone(v % 10), k = soft ? HL.SK * 1.25 : HL.SK;
+    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(spin); ctx.drawImage(S, -rad * k / 2, -rad * k / 2, rad * k, rad * k);
+    if (fl > 0.05) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a * Math.min(1, fl) * 0.6; ctx.drawImage(S, -rad * k / 2, -rad * k / 2, rad * k, rad * k); }
     ctx.restore(); ctx.globalAlpha = 1;
 };
-// a resting / bouncing stone on the ground: contact shadow, then the stone
-HL.groundStone = function (ctx, x, y, rad, v, lift, a = 1) {
-    const sh = clamp(1 - lift / (rad * 6));
-    if (sh > 0.05) { ctx.globalAlpha = a * 0.45 * sh; ctx.fillStyle = '#141020'; ctx.beginPath(); ctx.ellipse(x + rad * 0.35, y + rad * 0.12, rad * 1.15, rad * 0.42, 0, 0, TAU); ctx.fill(); }
-    ctx.globalAlpha = a; ctx.save(); ctx.translate(x, y - lift - rad * 0.55); ctx.rotate(v * 1.7 + lift * 0.05); ctx.drawImage(HL.stone(v % 8), -rad * 1.2, -rad * 1.2, rad * 2.4, rad * 2.4); ctx.restore(); ctx.globalAlpha = 1;
+// a stone on (or bouncing just above) the ground: its contact shadow, then the stone, turned by its spin
+HL.groundStone = function (ctx, x, y, rad, v, lift, a = 1, spin = null) {
+    const sh = clamp(1 - lift / (rad * 7));
+    if (sh > 0.05) { ctx.globalAlpha = a * 0.5 * sh; ctx.fillStyle = '#120e1c'; ctx.beginPath(); ctx.ellipse(x + rad * 0.3, y + rad * 0.1, rad * 1.15 * (0.6 + 0.4 * sh), rad * 0.38, 0, 0, TAU); ctx.fill(); }
+    ctx.globalAlpha = a; ctx.save(); ctx.translate(x, y - lift - rad * 0.6); ctx.rotate(spin ?? v * 1.7); ctx.drawImage(HL.stone(v % 10), -rad * HL.SK / 2, -rad * HL.SK / 2, rad * HL.SK, rad * HL.SK); ctx.restore(); ctx.globalAlpha = 1;
 };
 
 // ================================================================ hail: fall, impact, shatter, bounce
-// o: t0, n, P (respawn period), z0..z1 (depth band of this layer, 0 far … 1 near; drawn far to near), x0..x1 (landing
-// range), yTop, ground(z, x) -> landing y, v(z) screen speed px/s, r(z) radius, wind (dx per dy, or fn(t)), seed,
-// shatter, dens(ts) -> 0..1 (spawn density over time), surf [[x0, x1, y, z0, z1]] (roofs, rocks, baskets: stones land
-// there first), A alpha, fl (lightning 0..1), dust ('r,g,b'), restFor (s a landed stone stays), bounce (k)
+// Every stone is a pure function of t: seeded per stone and per cycle. Falling: a lump of ice with a trail as long as
+// its speed × shutter, slanted by the wind. Landing: a cold glint, ice shards and a puff (dust, mud or spray), a dark
+// pock in the ground; then 1-2 bounces with decaying arcs, spinning, skidding downwind, and it rests in the white. On
+// rock (surf kind 'rock', or o.rock) most stones SHATTER: a burst of chips, white powder and a star of cracks.
+// o: t0, n, P (respawn), z0..z1 (depth band), x0..x1 (landing range), yTop, ground(z, x), v(z) px/s, r(z) radius,
+// wind (dx per dy), seed, dens(ts) 0..1, surf [[x0, x1, y, z0, z1, kind]], A, fl, dust 'r,g,b', pock 'r,g,b' (null:
+// none), restFor, bounce k, shutter (s), shatter (fraction on soft ground), rock
 HL.hail = function (ctx, t, o) {
-    const n = o.n || 200, P = o.P || 1.1, seed = o.seed || 1, A = o.A ?? 1, fl = o.fl || 0, z0 = o.z0 ?? 0, z1 = o.z1 ?? 1;
-    ctx.save(); ctx.lineCap = 'round';
+    const n = o.n || 60, P = o.P || 0.9, seed = o.seed || 1, A = o.A ?? 1, fl = o.fl || 0, z0 = o.z0 ?? 0, z1 = o.z1 ?? 1, shut = o.shutter ?? 0.026;
+    const under = [], over = [];
     for (let i = 0; i < n; i++) {
         const z = lerp(z0, z1, (i + hash(i * 3.17 + seed)) / n), off = hash(i * 1.37 + seed) * P;
         const tl = t - o.t0 - off; if (tl < 0) continue;
         const cyc = Math.floor(tl / P), lt = tl - cyc * P, ts = o.t0 + off + cyc * P, h = k => hash(i * 7.31 + cyc * 13.7 + seed * 3.1 + k * 0.917);
         if (o.until != null && ts > o.until) continue;
         if (o.dens && h(9) > o.dens(ts)) continue;
-        const rad = (typeof o.r === 'number' ? o.r : o.r ? o.r(z) : lerp(2, 16, z * z)) * (0.55 + 0.75 * h(8) * h(8)), v = (typeof o.v === 'number' ? o.v : o.v ? o.v(z) : lerp(1600, 4200, z)) * (0.9 + 0.2 * h(7));
-        const wind = typeof o.wind === 'function' ? o.wind(ts) : (o.wind ?? 0.3);
-        const xl = lerp(o.x0 ?? -150, o.x1 ?? W + 150, h(2));
-        let yG = o.ground(z, xl);
-        if (o.surf) for (const [sx0, sx1, sy, sz0, sz1] of o.surf) if (xl > sx0 && xl < sx1 && z >= sz0 && z <= sz1 && sy < yG) { yG = sy; break; }
+        const rad = (typeof o.r === 'number' ? o.r : o.r ? o.r(z) : lerp(3, 18, z * z)) * (0.6 + 0.7 * h(8) * h(8)), v = (typeof o.v === 'number' ? o.v : o.v ? o.v(z) : lerp(2200, 4800, z)) * (0.9 + 0.22 * h(7));
+        const wind = typeof o.wind === 'function' ? o.wind(ts) : (o.wind ?? 0.32);
+        const xl = lerp(o.x0 ?? -150, o.x1 ?? W + 150, h(2)), vi = Math.floor(h(4) * 10);
+        let yG = o.ground(z, xl), kind = o.rock ? 'rock' : 'ground';
+        if (o.surf) for (const [sx0, sx1, sy, sz0, sz1, kk] of o.surf) if (xl > sx0 && xl < sx1 && z >= sz0 && z <= sz1 && sy < yG) { yG = sy; kind = kk || 'rock'; break; }
         const yTop = o.yTop ?? -120, T = (yG - yTop) / v, d = P4.nrm([wind, 1]);
         if (lt < T) {
             const y = yTop + v * lt, x = xl - wind * (yG - y);
-            HL.drawStone(ctx, [x, y], d, v * (o.shutter ?? 0.03), rad, h(3) * 6 + lt * 9, Math.floor(h(4) * 8), A, fl * z);
+            over.push([0, x, y, d, v * shut * (0.75 + 0.5 * z), rad, h(3) * 6 + lt * (6 + 10 * h(11)), vi]);
             continue;
         }
-        const q = lt - T;
-        if (h(5) < (o.shatter ?? 0.35) * (0.6 + rad / 16)) {      // burst into chips and powder
-            if (q > 0.42) continue;
-            const k = 1 - q / 0.42, g = 2600 * (0.4 + z);
-            if (q < 0.16) { ctx.globalAlpha = A * (1 - q / 0.16) * 0.7; ctx.drawImage(glowSprite('#eef4ff'), xl - rad * 3.4, yG - rad * 3.2, rad * 6.8, rad * 6.8); }
-            if (o.dust) { const u = q / 0.42, rr = rad * (2 + 4 * u); ctx.globalAlpha = A * 0.4 * (1 - u); ctx.drawImage(glowSprite(`rgb(${o.dust})`), xl - rr + wind * 60 * u, yG - rr * 0.8 - rad * 2 * u, rr * 2, rr * 1.6); }
-            for (let j = 0; j < 6; j++) {
-                const hh = m => hash(i * 3.3 + j * 1.7 + cyc * 5.1 + m * 2.3 + seed), ang = -Math.PI / 2 + (hh(1) - 0.5) * 2.8, sp = (160 + 300 * hh(2)) * (0.35 + z);
-                const px = xl + Math.cos(ang) * sp * q + wind * 120 * q, py = yG + Math.sin(ang) * sp * q + g * q * q; if (py > yG + 1) continue;
-                ctx.globalAlpha = A * k; ctx.save(); ctx.translate(px, py); ctx.rotate(hh(3) * 6 + q * 20); const cr = rad * (0.25 + 0.3 * hh(4)); ctx.drawImage(HL.stone((j + i) % 8), -cr * 1.2, -cr * 1.2, cr * 2.4, cr * 2.4); ctx.restore();
-            }
-            ctx.globalAlpha = 1; continue;
+        const q = lt - T, rock = kind === 'rock', g = 2600 * (0.4 + z);
+        const shatter = rock ? h(5) < 0.8 : h(5) < (o.shatter ?? 0.3) * (0.6 + rad / 20);
+        if (q < 0.07) over.push([1, xl, yG - rad * 0.4, rad * (rock ? 6 : 4.5), 0.9 * (1 - q / 0.07)]);
+        // the mark it leaves: a dark pock in soft ground, a white bruise and a star of cracks on rock
+        const life = P - T;
+        if (rock) { if (q < 0.7) under.push([3, xl, yG, rad, clamp(1 - q / 0.7), h(12)]); }
+        else if (o.pock !== null) under.push([2, xl, yG, rad, 0.5 * clamp(1 - (q - life + 0.35) / 0.35), o.pock || '24,18,14']);
+        if (o.dust && q < 0.55) under.push([4, xl, yG, rad * (rock ? 1.4 : 1), q / 0.55, o.dust, wind]);
+        // shards: a cone of chips thrown up and downwind, spinning, falling back
+        const ns = shatter ? (rock ? 9 : 7) : 4, life_s = shatter ? 0.5 : 0.32;
+        if (q < life_s) for (let j = 0; j < ns; j++) {
+            const hh = m => hash(i * 3.3 + j * 1.7 + cyc * 5.1 + m * 2.3 + seed), ang = -Math.PI / 2 + (hh(1) - 0.42) * 2.6, sp = (180 + 420 * hh(2)) * (0.35 + z) * Math.sqrt(rad / 12) * (shatter ? 1.15 : 0.8);
+            const px = xl + Math.cos(ang) * sp * q + wind * 140 * q, py = yG - rad * 0.4 + Math.sin(ang) * sp * q + g * q * q; if (py > yG + 1) continue;
+            over.push([2, px, py, rad * (shatter ? 0.24 + 0.3 * hh(4) : 0.14 + 0.16 * hh(4)), hh(3) * 6 + q * (14 + 20 * hh(5)), (j + i) % 10, clamp(1 - q / life_s)]);
         }
-        // bounce twice (restitution ~0.35), skid downwind, then rest a while (it melts into the white ground)
-        const g = 2600 * (0.4 + z), h1 = (rad * 2.4 + 50 * h(6) * z) * (o.bounce ?? 1), T1 = 2 * Math.sqrt(2 * h1 / g), h2 = h1 * 0.3, T2 = 2 * Math.sqrt(2 * h2 / g);
-        const vx = (wind * 0.8 + (h(10) - 0.4) * 0.9) * (60 + 140 * z);
-        let lift = 0, dx = 0;
-        if (q < T1) { const u = q; lift = Math.max(0, Math.sqrt(2 * g * h1) * u - 0.5 * g * u * u); dx = vx * u; }
-        else if (q < T1 + T2) { const u = q - T1; lift = Math.max(0, Math.sqrt(2 * g * h2) * u - 0.5 * g * u * u); dx = vx * (T1 + u * 0.6); }
-        else { dx = vx * (T1 + T2 * 0.6); }
-        const rest = o.restFor ?? 0.7, fade = clamp(1 - (q - T1 - T2 - rest) / 0.25);
-        if (fade <= 0) continue;
-        if (q < 0.1) { ctx.globalAlpha = A * (1 - q / 0.1) * 0.55; ctx.drawImage(glowSprite('#eef4ff'), xl - rad * 2.5, yG - rad * 2.4, rad * 5, rad * 5); ctx.globalAlpha = 1; }
-        if (o.dust && q < 0.35) { const u = q / 0.35, rr = rad * (1.4 + 2.6 * u); ctx.globalAlpha = A * 0.3 * (1 - u); ctx.drawImage(glowSprite(`rgb(${o.dust})`), xl - rr + wind * 40 * u, yG - rr * 0.7, rr * 2, rr * 1.4); ctx.globalAlpha = 1; }
-        HL.groundStone(ctx, xl + dx, yG, rad * 0.9, Math.floor(h(4) * 8), lift, A * fade);
+        if (shatter) continue;
+        // bounce twice (restitution ~0.3), skid downwind, spin, then rest a while (it melts into the white cover)
+        const h1 = (rad * (2.6 + 3.4 * h(6)) + 40 * z) * (o.bounce ?? 1), T1 = 2 * Math.sqrt(2 * h1 / g), h2 = h1 * 0.28, T2 = 2 * Math.sqrt(2 * h2 / g);
+        const vx = (wind * 0.9 + (h(10) - 0.35) * 0.8) * (80 + 170 * z), spin0 = h(3) * 6, sd = h(13) < 0.5 ? -1 : 1;
+        let lift = 0, dx = 0, spin;
+        if (q < T1) { lift = Math.max(0, Math.sqrt(2 * g * h1) * q - 0.5 * g * q * q); dx = vx * q; spin = spin0 + sd * q * 16; }
+        else if (q < T1 + T2) { const u = q - T1; lift = Math.max(0, Math.sqrt(2 * g * h2) * u - 0.5 * g * u * u); dx = vx * (T1 + u * 0.55); spin = spin0 + sd * (T1 * 16 + u * 9); }
+        else { const u = q - T1 - T2; dx = vx * (T1 + T2 * 0.55) + vx * 0.25 * (1 - Math.exp(-u * 6)) / 6; spin = spin0 + sd * (T1 * 16 + T2 * 9 + 1.2 * (1 - Math.exp(-u * 6))); }
+        const rest = o.restFor ?? 0.7, fade = clamp(1 - (q - T1 - T2 - rest) / 0.3);
+        if (fade > 0) over.push([3, xl + dx, yG, rad * 0.92, vi, lift, fade, spin]);
     }
-    ctx.restore();
+    ctx.save();
+    for (const m of under) {
+        if (m[0] === 2) { if (m[4] <= 0.01) continue; ctx.globalAlpha = A * m[4]; ctx.fillStyle = `rgb(${m[5]})`; ctx.beginPath(); ctx.ellipse(m[1], m[2] + m[3] * 0.05, m[3] * 1.25, m[3] * 0.42, 0, 0, TAU); ctx.fill(); }
+        else if (m[0] === 3) { const [, x, y, r, k, s] = m; ctx.globalAlpha = A * k; ctx.fillStyle = 'rgba(236,240,248,0.85)'; ctx.beginPath(); ctx.ellipse(x, y, r * 1.6, r * 0.5, 0, 0, TAU); ctx.fill();
+            ctx.strokeStyle = 'rgba(30,20,16,0.75)'; ctx.lineWidth = Math.max(1.2, r * 0.14); ctx.beginPath(); for (let c = 0; c < 5; c++) { const a = (c / 5 + s) * TAU, L = r * (1.6 + 1.6 * hash(c * 3.1 + s * 9)); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * L * 0.55, y + Math.sin(a) * L * 0.2); ctx.lineTo(x + Math.cos(a + 0.3) * L, y + Math.sin(a + 0.3) * L * 0.32); } ctx.stroke(); }
+        else if (m[0] === 4) { const [, x, y, r, u, c, wd] = m; for (let k = 0; k < 2; k++) { const rr = r * (1.6 + 4.2 * u) * (1 - 0.3 * k); ctx.globalAlpha = A * 0.5 * (1 - u) * (1 - 0.4 * k); ctx.drawImage(glowSprite(`rgb(${c})`), x - rr + wd * 160 * u + k * r * 1.2, y - rr * 0.85 - r * 2.2 * u - k * r, rr * 2, rr * 1.5); } }
+    }
+    for (const m of over) {
+        if (m[0] === 0) HL.drawStone(ctx, [m[1], m[2]], m[3], m[4], m[5], m[6], m[7], A, fl);
+        else if (m[0] === 1) { if (m[4] <= 0.02) continue; ctx.globalAlpha = A * m[4]; ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(glowSprite('#e8f0ff'), m[1] - m[3] / 2, m[2] - m[3] / 2, m[3], m[3]); ctx.globalCompositeOperation = 'source-over'; }
+        else if (m[0] === 2) { const [, x, y, cr, sp, v, a] = m; ctx.globalAlpha = A * a; ctx.save(); ctx.translate(x, y); ctx.rotate(sp); ctx.scale(1, 0.62); ctx.drawImage(HL.stone(v), -cr * HL.SK / 2, -cr * HL.SK / 2, cr * HL.SK, cr * HL.SK); ctx.restore(); }
+        else if (m[0] === 3) HL.groundStone(ctx, m[1], m[2], m[3], m[4], m[5], A * m[6], m[7]);
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
 };
 // the white stones that pile up and stay: each appears at its own time between t0 and t1 (pos(j) -> [x, y, z])
 HL.pile = function (ctx, t, t0, t1, m, seed, pos, o = {}) {
@@ -126,91 +157,138 @@ HL.pile = function (ctx, t, t0, t1, m, seed, pos, o = {}) {
     for (let j = 0; j < m; j++) {
         const ta = lerp(t0, t1, Math.pow(hash(j * 2.71 + seed), o.pow ?? 0.8)); if (t < ta) continue;
         const [x, y, z] = pos(j); if (o.skip && o.skip(x, y)) continue; const rad = (o.r ? o.r(z) : lerp(1.6, 8, z)) * (0.55 + 0.7 * hash(j * 5.3 + seed)), u = Math.min(1, (t - ta) / 0.12);
-        HL.groundStone(ctx, x, y, rad * (0.6 + 0.4 * u), Math.floor(hash(j * 9.1 + seed) * 8), 0, (o.a ?? 1));
+        HL.groundStone(ctx, x, y, rad * (0.6 + 0.4 * u), Math.floor(hash(j * 9.1 + seed) * 10), 0, (o.a ?? 1));
     }
 };
-// far curtains of hail: a tile of thin streaks that scrolls down fast and leans with the wind
-HL.curtainTile = () => W4.cache('HL_curtain', 512, 1024, (x) => {
-    const r = rngFrom(77); x.lineCap = 'round';
-    for (let i = 0; i < 900; i++) { const px = r() * 512, py = r() * 1024, L = 18 + r() * 46, a = 0.12 + r() * 0.35; x.strokeStyle = `rgba(226,234,250,${a})`; x.lineWidth = 0.8 + r() * 1.8;
-        for (const dy of [0, -1024, 1024]) { x.beginPath(); x.moveTo(px, py + dy); x.lineTo(px, py + dy + L); x.stroke(); } }
+// hail lying on a surface and building up over the sequence: three cached densities (scattered, gathering, a white
+// crust between the stones) cross-faded by k 0..1. Stones grow from r0 (top edge, far) to r1 (bottom edge, near).
+// o: m stones, r0, r1, seed; clip(ctx) optional path for the surface
+HL.carpetTex = (key, w, h, lev, o) => W4.cache('HL_cp' + key + lev, w, h, (x) => {
+    const r = rngFrom((o.seed || 1) * 7 + lev * 31), m = Math.round((o.m || 200) * [0.4, 0.75, 1.3][lev]);
+    if (lev === 2) { x.fillStyle = lg(x, 0, 0, 0, h, [[0, 'rgba(222,230,244,0.16)'], [1, 'rgba(232,238,248,0.3)']]); x.fillRect(0, 0, w, h); }
+    for (let j = 0; j < m; j++) {
+        const u = Math.pow(r(), 0.8), px = r() * w, py = u * h, rad = lerp(o.r0 || 2, o.r1 || 8, u) * (0.45 + r() * 0.8);
+        x.fillStyle = 'rgba(24,26,44,0.38)'; x.beginPath(); x.ellipse(px + rad * 0.35, py + rad * 0.2, rad * 1.1, rad * 0.45, 0, 0, TAU); x.fill();
+        x.fillStyle = r() < 0.5 ? '#e4ecf6' : '#cfdcec'; x.beginPath(); x.ellipse(px, py - rad * 0.2, rad, rad * 0.66, (r() - 0.5) * 0.6, 0, TAU); x.fill();
+        x.strokeStyle = 'rgba(40,50,76,0.55)'; x.lineWidth = Math.max(0.7, rad * 0.18); x.stroke();
+        x.fillStyle = 'rgba(255,255,255,0.95)'; x.beginPath(); x.ellipse(px - rad * 0.3, py - rad * 0.45, rad * 0.32, rad * 0.18, -0.5, 0, TAU); x.fill();
+    }
 });
-HL.curtain = function (ctx, t, y0, y1, a, o = {}) {
-    if (a <= 0.01) return;
-    const tile = HL.curtainTile(), sc = o.s || 1, sp = (o.v || 2400) * sc, wind = o.wind ?? 0.3, oy = ((t * sp) % (1024 * sc)), ox = o.ox || 0;
-    ctx.save(); ctx.beginPath(); ctx.rect(-200, y0, W + 400, y1 - y0); ctx.clip();
-    ctx.globalAlpha = a; ctx.transform(1, 0, -wind, 1, wind * y1, 0);
-    for (let y = y0 - 1024 * sc + oy; y < y1; y += 1024 * sc) for (let x = -400 + ((ox) % (512 * sc)); x < W + 600; x += 512 * sc) ctx.drawImage(tile, x, y, 512 * sc, 1024 * sc);
+HL.carpet = function (ctx, key, x, y, w, h, k, o = {}) {
+    if (k <= 0.005) return;
+    ctx.save(); if (o.clip) { ctx.beginPath(); o.clip(ctx); ctx.clip(); }
+    for (let lev = 0; lev < 3; lev++) { const a = clamp(k * 3 - lev); if (a <= 0) break; ctx.globalAlpha = a * (o.a ?? 1); ctx.drawImage(HL.carpetTex(key, w, h, lev, o), x, y); }
     ctx.restore();
 };
-// grey veils of hail hanging from the cloud base far away: slanted soft bands whose density drifts
+// huge stones crossing the lens, out of focus, in 2-4 frames: a few per second, seeded on time slots
+// o: t0, P (slot), dens, r0, r1, x0, x1, wind, fl, seed
+HL.near = function (ctx, t, o) {
+    const P = o.P || 0.24, seed = o.seed || 1, c0 = Math.floor((t - o.t0) / P), wind = o.wind ?? 0.32;
+    for (let c = c0 - 1; c <= c0; c++) {
+        if (c < 0) continue; const h = k => hash(c * 5.71 + seed * 2.3 + k * 1.13);
+        if (h(0) > (o.dens ?? 0.8)) continue;
+        const ts = o.t0 + c * P + h(1) * P * 0.7, d = t - ts, dur = (2 + 2 * h(2)) / 60; if (d < 0 || d > dur) continue;
+        const u = d / dur, rad = lerp(o.r0 || 46, o.r1 || 96, h(3)), yA = -rad * 2 - 300, yB = H + rad * 2, y = lerp(yA, yB, u), x = lerp(o.x0 ?? -60, o.x1 ?? W + 60, h(4)) + wind * (y - H * 0.5);
+        HL.drawStone(ctx, [x, y], P4.nrm([wind, 1]), Math.min(1100, (yB - yA) / dur / 60), rad, h(5) * 6 + u * 3, Math.floor(h(6) * 10), 0.88, o.fl || 0, true);
+    }
+};
+// far hail: grey curtains hanging from the cloud base, sweeping downwind; inside each, short bright streaks of ice
+HL.veilTile = () => W4.cache('HL_veilT', 256, 512, (x) => {
+    const r = rngFrom(79); x.lineCap = 'round';
+    for (let i = 0; i < 230; i++) { const px = r() * 256, py = r() * 512, L = 7 + r() * 15; x.strokeStyle = `rgba(238,244,255,${0.35 + r() * 0.55})`; x.lineWidth = 1.1 + r() * 1.5;
+        for (const dy of [0, -512, 512]) { x.beginPath(); x.moveTo(px, py + dy); x.lineTo(px, py + dy + L); x.stroke(); } }
+});
 HL.veils = function (ctx, t, yTop, yBot, a, seed, o = {}) {
-    const n = o.n || 9, wind = o.wind ?? 0.3;
+    const n = o.n || 9, wind = o.wind ?? 0.32, c = o.c || '170,176,200', tile = HL.veilTile(), sc = o.s || 0.7, lean = wind * (yBot - yTop);
     ctx.save();
     for (let i = 0; i < n; i++) {
-        const u = (i + 0.5) / n, x = lerp(-200, W + 200, u) + noise1(t * 0.3 + i * 3.1, seed) * 60 + t * 40 % 200, w = 90 + 120 * hash(i * 2.3 + seed), k = a * (0.55 + 0.45 * noise1(t * 0.8 + i * 1.7, seed + 2));
+        const u = (i + 0.5) / n, span = W + 700, x = -350 + ((lerp(0, span, u) + noise1(t * 0.3 + i * 3.1, seed) * 60 + t * (o.drift ?? 90) + hash(i * 5.1 + seed) * 120) % span + span) % span - 0;
+        const w = 80 + 140 * hash(i * 2.3 + seed), k = a * (0.5 + 0.5 * (0.5 + 0.5 * noise1(t * 0.9 + i * 1.7, seed + 2)));
         if (k <= 0.02) continue;
-        const g = ctx.createLinearGradient(0, yTop, 0, yBot); g.addColorStop(0, `rgba(${o.c || '170,176,200'},0)`); g.addColorStop(0.25, `rgba(${o.c || '170,176,200'},${k})`); g.addColorStop(1, `rgba(${o.c || '170,176,200'},${k * 0.7})`);
-        ctx.fillStyle = g; ctx.beginPath(); const lean = wind * (yBot - yTop);
-        ctx.moveTo(x - w * 0.5, yTop); ctx.lineTo(x + w * 0.5, yTop); ctx.lineTo(x + w * 0.7 + lean, yBot); ctx.lineTo(x - w * 0.7 + lean, yBot); ctx.closePath(); ctx.fill();
+        const yt = yTop + 40 * hash(i * 1.9 + seed), path = new Path2D();
+        path.moveTo(x - w * 0.5, yt); path.lineTo(x + w * 0.5, yt); path.lineTo(x + w * 0.8 + lean, yBot); path.lineTo(x - w * 0.8 + lean, yBot); path.closePath();
+        const g = ctx.createLinearGradient(0, yt, 0, yBot); g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(0.3, `rgba(${c},${k})`); g.addColorStop(1, `rgba(${c},${k * 0.75})`);
+        ctx.fillStyle = g; ctx.fill(path);
+        if (o.streaks !== false) {
+            ctx.save(); ctx.clip(path); ctx.globalAlpha = clamp(k * 1.5);
+            const ts = 512 * sc, oy = (t * (o.v || 2300) + i * 97) % ts; ctx.transform(1, 0, wind, 1, -wind * yt, 0);
+            for (let yy = yt - ts + oy; yy < yBot; yy += ts) for (let xx = x - w - wind * (yBot - yt) * 0 - ts * 0.5; xx < x + w + ts * 0.5; xx += 256 * sc) ctx.drawImage(tile, xx, yy, 256 * sc, ts);
+            ctx.restore();
+        }
     }
     ctx.restore();
 };
 
 // ================================================================ lightning
+// one strike's light: a 2-3 frame white exposure (it starts 12 ms before the hit), then the re-strokes: decaying
+// flickers at +0.1, +0.2 and +0.33 s, each at least one full frame. 0..1
+HL.strike = (t, t0) => {
+    const d = t - t0 + 0.012; if (d < 0 || d > 0.46) return 0;
+    let v = d < 0.036 ? 1 : Math.exp(-(d - 0.036) / 0.026);
+    for (const [c, a] of [[0.105, 0.74], [0.2, 0.5], [0.33, 0.3]]) { const e = Math.abs(d - c); if (e < 0.05) v = Math.max(v, a * (e < 0.011 ? 1 : Math.exp(-(e - 0.011) / 0.011))); }
+    return v;
+};
+HL.flashAt = (list, t) => { let f = 0; for (const e of list) f = Math.max(f, HL.strike(t, e.t) * (e.k ?? 1)); return f; };
 // a strike: the main channel and its branches with a bloom along it, the cloud base lit around its root, a ground
 // flash at its foot. list entries: { t, a: [x, y], b: [x, y], seed, k, w (width) }
-HL.flashAt = (list, t) => { let f = 0; for (const e of list) f = Math.max(f, ST4.strike(t, e.t) * (e.k ?? 1)); return f; };
 HL.bolt = function (ctx, e, t, key) {
-    const a = ST4.strike(t, e.t) * (e.k ?? 1); if (a <= 0.01) return;
+    const a = Math.min(1, HL.strike(t, e.t) * (e.k ?? 1)); if (a <= 0.01) return;
     const segs = ST4.boltGeo('HL_' + key + e.seed, e.a, e.b, e.seed, { branches: e.branches ?? 6, disp: 0.4 }), w = e.w || 1;
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    const main = segs[0].pts; for (let i = 0; i < main.length; i += 6) { const p = main[i]; ctx.globalAlpha = 0.22 * a; ctx.drawImage(glowSprite('#9aa8ff'), p[0] - 90 * w, p[1] - 90 * w, 180 * w, 180 * w); }
-    ctx.globalAlpha = 0.55 * a; ctx.drawImage(glowSprite('#c8d0ff'), e.a[0] - 380, e.a[1] - 260, 760, 520);
-    if (!e.noFoot) { ctx.globalAlpha = 0.8 * a; ctx.drawImage(glowSprite('#e8ecff'), e.b[0] - 160 * w, e.b[1] - 110 * w, 320 * w, 220 * w); }
+    const main = segs[0].pts; for (let i = 0; i < main.length; i += 5) { const p = main[i]; ctx.globalAlpha = 0.26 * a; ctx.drawImage(glowSprite('#9aa8ff'), p[0] - 110 * w, p[1] - 110 * w, 220 * w, 220 * w); }
+    ctx.globalAlpha = 0.6 * a; ctx.drawImage(glowSprite('#c8d0ff'), e.a[0] - 420, e.a[1] - 280, 840, 560);
+    if (!e.noFoot) { ctx.globalAlpha = 0.9 * a; ctx.drawImage(glowSprite('#eef0ff'), e.b[0] - 200 * w, e.b[1] - 130 * w, 400 * w, 260 * w); }
     ctx.restore();
-    ST4.bolt(ctx, segs, a, w);
+    ST4.bolt(ctx, segs, a, w * 1.15);
 };
-// the light a strike throws on the world: a cold wash, strongest near the channel (screen)
+// the light a strike throws on the world (screen, after the grade): a cold wash, strongest near the channel
 HL.flashWash = function (ctx, list, t, o = {}) {
     for (const e of list) {
-        const a = ST4.strike(t, e.t) * (e.k ?? 1); if (a <= 0.01) continue;
-        const cx = e.wx ?? e.b[0], cy = e.wy ?? (e.a[1] + e.b[1]) / 2, R = o.R || 1500;
+        const a = Math.min(1.2, HL.strike(t, e.t) * (e.k ?? 1)); if (a <= 0.01) continue;
+        const cx = e.wx ?? e.b[0], cy = e.wy ?? (e.a[1] + e.b[1]) / 2, R = o.R || 1500, k = o.k ?? 1;
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen';
-        ctx.fillStyle = rg(ctx, cx, cy, 0, R, [[0, `rgba(190,200,255,${0.42 * a})`], [0.5, `rgba(150,160,230,${0.2 * a})`], [1, `rgba(120,130,210,${0.06 * a})`]]); ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = rg(ctx, cx, cy, 0, R, [[0, `rgba(196,206,255,${0.36 * a * k})`], [0.5, `rgba(150,162,232,${0.17 * a * k})`], [1, `rgba(120,130,210,${0.05 * a * k})`]]); ctx.fillRect(0, 0, W, H);
         ctx.restore();
     }
 };
 
 // ================================================================ fire
-// one flame with a hot core, an orange body and dark-red tips that tear off; the outer body is NOT additive, so a
-// wall of fire keeps its shape and colour instead of burning out to a white band
+// one burning tuft: 1-3 tongues (by size), each built of layers from the outside in: a dark-red envelope whose tips go
+// to smoke, an orange body, a yellow core (additive) and a white-hot root at the base. Outlines sway with noise (more at
+// the tip), lean downwind, and change every frame (a seeded per-frame jitter); licks tear off the tips and rise.
 HL.flame = function (ctx, x, y, w, h, t, seed, k = 1, wind = 0.35) {
-    if (k <= 0.02) return;
-    const fl = 1 + 0.18 * noise1(t * 7 + seed * 3) + 0.1 * noise1(t * 13 + seed);
+    if (k <= 0.02 || h < 2) return;
+    const fr = Math.floor(t * 60), jit = hash(fr * 0.731 + seed * 1.93) - 0.5;
+    const fl = 1 + 0.2 * noise1(t * 7 + seed * 3) + 0.1 * noise1(t * 17 + seed) + 0.12 * jit;
     h *= k * fl; w *= 0.55 + 0.45 * Math.min(1, k);
-    const tongue = (sc, cA, cB, al, off, mode) => {
-        const N = 12, L = [], R = [], hh = h * sc;
+    const nt = h > 90 ? 3 : h > 34 ? 2 : 1, T = [];
+    for (let j = 0; j < nt; j++) { const sj = seed + j * 7.7, mid = j === (nt - 1) >> 1;
+        T.push([x + (nt > 1 ? (j - (nt - 1) / 2) * w * 0.34 : 0) + noise1(t * 3 + sj) * w * 0.08, h * (mid ? 1 : 0.5 + 0.3 * (0.5 + 0.5 * noise1(t * 5 + sj, 2)) + 0.1 * (hash(fr * 0.37 + sj) - 0.5)), w * (nt > 1 ? 0.6 : 1), sj]); }
+    const tongue = (x0, hh0, ww, sc, cA, cB, al, off, mode) => {
+        const N = 11, L = [], R = [], hh = hh0 * sc;
         for (let i = 0; i <= N; i++) {
-            const u = i / N, half = w * sc * 0.5 * Math.pow(1 - u, 0.7) * Math.min(1, 0.45 + u * 3.4);
-            const sway = noise1(t * 2.8 - u * 2.4 + seed + off) * w * 0.5 * Math.pow(u, 1.2) + wind * Math.pow(u, 1.5) * hh * 0.55;
-            const wob = noise1(t * 7 - u * 5 + seed * 2 + off) * w * 0.14 * u;
-            L.push([x + sway - half + wob, y - u * hh]); R.push([x + sway + half + wob, y - u * hh]);
+            const u = i / N, half = ww * sc * 0.5 * Math.pow(1 - u, 0.75) * Math.min(1, 0.42 + u * 3.6);
+            const sway = noise1(t * 2.8 - u * 2.4 + off) * ww * 0.45 * Math.pow(u, 1.2) + wind * Math.pow(u, 1.5) * hh * 0.6;
+            const wob = noise1(t * 9 - u * 6 + off * 2) * ww * 0.16 * u + jit * ww * 0.1 * u * u;
+            L.push([x0 + sway - half + wob, y - u * hh]); R.push([x0 + sway + half + wob, y - u * hh]);
         }
-        const g = ctx.createLinearGradient(0, y, 0, y - hh); g.addColorStop(0, col(cA, al)); g.addColorStop(0.6, col(cB, al * 0.8)); g.addColorStop(1, col(cB, 0));
+        const g = ctx.createLinearGradient(0, y, 0, y - hh); g.addColorStop(0, col(cA, al)); g.addColorStop(0.55, col(cB, al * 0.85)); g.addColorStop(1, col(cB, 0));
         ctx.globalCompositeOperation = mode; ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(L[0][0], L[0][1] + 3);
         for (let i = 1; i <= N; i++) ctx.lineTo(L[i][0], L[i][1]);
         for (let i = N; i >= 0; i--) ctx.lineTo(R[i][0], R[i][1]);
         ctx.closePath(); ctx.fill();
     };
     ctx.save();
-    tongue(1.0, '#ff6a18', '#9a1c08', 0.82, 0, 'source-over');
-    tongue(0.78, '#ffa83a', '#ff5a14', 0.7, 4.1, 'lighter');
-    tongue(0.46, '#fff2c0', '#ffc050', 0.75, 8.3, 'lighter');
-    ctx.globalCompositeOperation = 'source-over';
-    for (let j = 0; j < 2; j++) {   // licks that tear off the tip and rise, darkening
-        const c = (t * 2.1 + hash(j * 3.1 + seed)) % 1, ly = y - h * (0.8 + c * 0.6), lx = x + wind * h * (0.4 + c * 0.6) + noise1(t * 3 + j + seed) * w * 0.3, s = w * 0.2 * (1 - c);
-        ctx.fillStyle = `rgba(255,${110 + 80 * (1 - c)},40,${0.6 * (1 - c)})`; ctx.beginPath(); ctx.ellipse(lx, ly, s * 0.6, s * 1.5, wind * 0.7, 0, TAU); ctx.fill();
+    for (const [x0, hj, wj, sj] of T) tongue(x0, hj, wj, 1.0, '#b8280a', '#6a1006', 0.88, sj, 'source-over');
+    for (const [x0, hj, wj, sj] of T) tongue(x0, hj, wj, 0.78, '#ff6a16', '#ff8a28', 0.85, sj + 4.1, 'source-over');
+    for (const [x0, hj, wj, sj] of T) tongue(x0, hj, wj, 0.5, '#ffd860', '#ffb03c', 0.8, sj + 8.3, 'lighter');
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.9; ctx.fillStyle = '#fff6dc';
+    ctx.beginPath(); ctx.ellipse(x + wind * h * 0.02, y - h * 0.05, w * 0.3, Math.max(2, h * 0.07), 0, 0, TAU); ctx.fill();
+    if (h > 40) { ctx.globalAlpha = 0.5; ctx.drawImage(glowSprite('#ffc070'), x - w * 0.9, y - h * 0.35, w * 1.8, h * 0.5); }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    for (let j = 0; j < 2; j++) {   // licks that tear off the tip and rise, darkening to smoke
+        const c = (t * 2.3 + hash(j * 3.1 + seed)) % 1, ly = y - h * (0.8 + c * 0.6), lx = x + wind * h * (0.5 + c * 0.7) + noise1(t * 3 + j + seed) * w * 0.3, s = w * 0.2 * (1 - c);
+        ctx.fillStyle = `rgba(255,${100 + 90 * (1 - c)},34,${0.65 * (1 - c)})`; ctx.beginPath(); ctx.ellipse(lx, ly, s * 0.6, s * 1.5, wind * 0.8, 0, TAU); ctx.fill();
     }
     ctx.restore();
 };
@@ -219,9 +297,9 @@ HL.smoke = function (ctx, x, y, t, seed, o = {}) {
     const n = o.n || 10, rise = o.rise || 520, drift = o.drift || 420, R = o.r || 60, a0 = o.a ?? 0.5, rate = o.rate || 0.5, c = o.c || '#2e2628';
     for (let i = 0; i < n; i++) {
         const age = (t - (o.t0 ?? -99)) * rate - i / n; if (age < 0) continue;
-        const cc = (age % 1 + 1) % 1, px = x + drift * Math.pow(cc, 1.3) + noise1(cc * 3 + i + seed) * 40, py = y - rise * cc, r = R * (0.5 + cc * 1.7), a = a0 * Math.sin(Math.PI * Math.min(1, cc * 1.25)) * (1 - cc * 0.6);
+        const cc = (age % 1 + 1) % 1, px = x + drift * Math.pow(cc, 1.25) + noise1(cc * 3 + i + seed) * 40, py = y - rise * cc, r = R * (0.5 + cc * 1.8), a = a0 * Math.sin(Math.PI * Math.min(1, cc * 1.25)) * (1 - cc * 0.6);
         ctx.globalAlpha = clamp(a); ctx.drawImage(glowSprite(c), px - r, py - r, r * 2, r * 2);
-        if (o.fire && cc < 0.4) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.3 * (1 - cc / 0.4) * a0 * o.fire; ctx.drawImage(glowSprite('#ff6a20'), px - r * 0.8, py - r * 0.5, r * 1.6, r * 1.6); ctx.globalCompositeOperation = 'source-over'; }
+        if (o.fire && cc < 0.45) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.34 * (1 - cc / 0.45) * a0 * o.fire; ctx.drawImage(glowSprite('#ff6a20'), px - r * 0.8, py - r * 0.4, r * 1.6, r * 1.6); ctx.globalCompositeOperation = 'source-over'; }
     }
     ctx.globalAlpha = 1;
 };
@@ -233,7 +311,7 @@ HL.sparks = function (ctx, x, y, t, seed, k, o = {}) {
         const hh = m => hash(i * 6.1 + m * 1.9 + seed), life = 0.6 + hh(1) * 0.9, c = ((t + hh(2) * 9) % life) / life;
         const px = x + (o.wind ?? 0.35) * (o.drift || 420) * c + Math.sin(t * 6 + i) * 8 * (o.s || 1), py = y - (o.rise || 300) * c * (0.5 + hh(4) * 0.7);
         const a = k * (1 - c) * (0.55 + 0.45 * Math.sin(t * 31 + i * 7)), r = (1 + hh(5) * 1.8) * (o.s || 1);
-        ctx.fillStyle = `rgba(255,${160 + 70 * hh(6)},80,${clamp(a)})`; ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fill();
+        ctx.fillStyle = `rgba(255,${160 + 70 * hh(6)},80,${clamp(a)})`; ctx.beginPath(); ctx.ellipse(px, py, r * 1.8, r * 0.8, 0.3, 0, TAU); ctx.fill();
     }
     ctx.restore();
 };
@@ -242,18 +320,38 @@ HL.fireball = function (ctx, t, e) {
     const d = t - e.t0, T = e.T || 0.5; if (d < 0 || d > T) return;
     const u = d / T, p = [lerp(e.a[0], e.b[0], u), lerp(e.a[1], e.b[1], u)], dir = P4.nrm(P4.sub(e.b, e.a)), s = e.s || 1;
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (let k = 0; k < 10; k++) { const q = P4.sub(p, P4.mul(dir, k * 24 * s)), r = (36 - k * 3) * s + noise1(t * 20 + k) * 4 * s; ctx.globalAlpha = (1 - k / 10) * 0.6; ctx.drawImage(glowSprite(k < 2 ? '#fff0c0' : k < 5 ? '#ffa040' : '#e04a14'), q[0] - r, q[1] - r, r * 2, r * 2); }
-    ctx.globalAlpha = 0.95; ctx.drawImage(glowSprite('#ffffff'), p[0] - 14 * s, p[1] - 14 * s, 28 * s, 28 * s);
+    for (let k = 0; k < 12; k++) { const q = P4.sub(p, P4.mul(dir, k * 26 * s)), r = (40 - k * 3) * s + noise1(t * 20 + k) * 5 * s; ctx.globalAlpha = (1 - k / 12) * 0.6; ctx.drawImage(glowSprite(k < 2 ? '#fff0c0' : k < 5 ? '#ffa040' : '#e04a14'), q[0] - r, q[1] - r, r * 2, r * 2); }
+    ctx.globalAlpha = 0.95; ctx.drawImage(glowSprite('#ffffff'), p[0] - 16 * s, p[1] - 16 * s, 32 * s, 32 * s);
     ctx.restore();
-    HL.sparks(ctx, p[0], p[1], t, e.seed || 3, 1, { n: 6, rise: 80, drift: -160, s });
+    HL.sparks(ctx, p[0], p[1], t, e.seed || 3, 1, { n: 8, rise: 80, drift: -160, s });
 };
-// where a fireball lands: a burst of flame, a ring of sparks, a scorch
+// where a fireball lands: a burst of flame, a ring of sparks
 HL.fireLand = function (ctx, t, e, o = {}) {
     const d = t - (e.t0 + (e.T || 0.5)); if (d < 0 || d > 0.7) return;
     const k = Math.exp(-d / 0.14), s = e.s || 1, p = e.b;
-    glow(ctx, p[0], p[1] - 20 * s, 260 * s * (0.6 + d), '#ffb050', 0.8 * k);
-    HL.flame(ctx, p[0], p[1], 90 * s, 260 * s * (0.4 + 0.6 * clamp(d / 0.12)), t, (e.seed || 5) * 3, 1.1 - 0.4 * clamp(d / 0.7), 0.4);
-    HL.sparks(ctx, p[0], p[1], t, e.seed || 5, k, { n: 14, rise: 260 * s, drift: 300 * s, s });
+    glow(ctx, p[0], p[1] - 20 * s, 280 * s * (0.6 + d), '#ffb050', 0.8 * k);
+    HL.flame(ctx, p[0], p[1], 100 * s, 280 * s * (0.4 + 0.6 * clamp(d / 0.12)), t, (e.seed || 5) * 3, 1.1 - 0.4 * clamp(d / 0.7), 0.4);
+    HL.sparks(ctx, p[0], p[1], t, e.seed || 5, k, { n: 16, rise: 280 * s, drift: 320 * s, s });
+};
+
+// ================================================================ the gale
+// what the wind carries: torn palm leaflets and barley blades spinning end over end, straw, and streaks of dust, all
+// flying screen-left to screen-right. o: n, y0, y1, seed, s (scale), sp (px/s), a, dust (fraction of dust streaks)
+HL.debris = function (ctx, t, o) {
+    const n = o.n || 14, seed = o.seed || 1, sc = o.s || 1, A = o.a ?? 1;
+    ctx.save(); ctx.lineCap = 'round';
+    for (let i = 0; i < n; i++) {
+        const h = k => hash(i * 4.13 + seed * 1.7 + k * 0.71), P = 0.8 + 0.9 * h(1), ph = (t / P + h(3)), c = Math.floor(ph), u = ph - c, hh = k => hash(i * 4.13 + c * 9.7 + seed + k * 0.37);
+        const sp = (o.sp || 1900) * (0.6 + 0.7 * hh(2)) * sc, x = -140 + u * P * sp; if (x > W + 140) continue;
+        const y = lerp(o.y0, o.y1, hh(1)) + Math.sin(u * 8 + i) * 36 * sc - 160 * u * sc * (hh(7) - 0.35), kind = hh(3), sz = (9 + 20 * hh(4)) * sc;
+        if (kind < (o.dust ?? 0.25)) { ctx.globalAlpha = A * 0.35 * Math.sin(Math.PI * u); ctx.drawImage(glowSprite(o.dustC || '#b8a888'), x - sz * 5, y - sz * 0.5, sz * 10, sz); continue; }
+        ctx.save(); ctx.translate(x, y); ctx.rotate(u * 22 * (hh(5) - 0.5) + hh(6) * 6); ctx.scale(1, 0.25 + 0.75 * Math.abs(Math.cos(u * 15 + i)));
+        ctx.globalAlpha = A;
+        if (kind < 0.75) { ctx.fillStyle = ['#5a7034', '#7a8a3c', '#a89850', '#4a6030'][Math.floor(hh(8) * 4)]; ctx.beginPath(); ctx.moveTo(-sz, 0); ctx.quadraticCurveTo(0, -sz * 0.34, sz, 0); ctx.quadraticCurveTo(0, sz * 0.26, -sz, 0); ctx.fill(); ctx.strokeStyle = 'rgba(30,30,16,0.5)'; ctx.lineWidth = 1; ctx.stroke(); }
+        else { ctx.strokeStyle = '#c8b070'; ctx.lineWidth = 1.6 * sc; ctx.beginPath(); ctx.moveTo(-sz, 0); ctx.lineTo(sz, 0); ctx.stroke(); }
+        ctx.restore();
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
 };
 
 // ================================================================ the storm palm
@@ -364,7 +462,7 @@ HL.hex = c => '#' + c.map(v => Math.round(clamp(v, 0, 255)).toString(16).padStar
 // the light of the moment: which side the strongest strike is on, how bright; one light for people and paint
 HL.lightOf = function (list, t, o = {}) {
     let best = null, f = 0;
-    for (const e of list) { const a = ST4.strike(t, e.t) * (e.k ?? 1); if (a > f) { f = a; best = e; } }
+    for (const e of list) { const a = HL.strike(t, e.t) * (e.k ?? 1); if (a > f) { f = a; best = e; } }
     // after a strike, the light keeps its side (the eye remembers it) and fades back to the storm's grey
     let side = o.side0 ?? -0.6; for (const e of list) if (t >= e.t - 0.005 && e.side) side = e.side * 0.75;
     if (best && best.side) side = best.side * 0.75;
@@ -375,11 +473,20 @@ HL.lightOf = function (list, t, o = {}) {
 // the storm sky: gradient, the high deck and the low rolling deck, both lit from inside by the strikes
 HL.sky = function (ctx, t, lt, list, o = {}) {
     ctx.fillStyle = lg(ctx, 0, o.y0 ?? -80, 0, o.y1 ?? 1100, [[0, '#3c405c'], [0.55, '#6a6e8a'], [1, '#9a98ac']]); ctx.fillRect(-200, o.y0 ?? -80, W + 400, (o.y1 ?? 1100) - (o.y0 ?? -80));
-    const D = QT.stormDecks(), fls = list.map(e => ({ x: e.dx ?? e.a[0], y: e.dy ?? e.a[1] + 80, r: e.dr ?? 900, a: ST4.strike(t, e.t) * (e.k ?? 1) }));
+    const D = QT.stormDecks(), fls = list.map(e => ({ x: e.dx ?? e.a[0], y: e.dy ?? e.a[1] + 80, r: e.dr ?? 900, a: HL.strike(t, e.t) * (e.k ?? 1) }));
     ST4.litDeck(ctx, D.hi, (o.hx ?? -300) - lt * (o.hv ?? 40), o.hy ?? -60, fls, { k: 'HLh' });
     { const y0 = o.y0 ?? -80, y1 = o.y1 ?? 1100, at = y => { const u = clamp((y - y0) / (y1 - y0)); return u < 0.55 ? mix('#3c405c', '#6a6e8a', u / 0.55) : mix('#6a6e8a', '#9a98ac', (u - 0.55) / 0.45); };
       const yb = (o.hy ?? -60) + 760, ya = yb - 200; ctx.fillStyle = lg(ctx, 0, ya, 0, yb + 4, [[0, col(at(ya), 0)], [0.7, col(at(yb - 60), 0.8)], [1, col(at(yb), 1)]]); ctx.fillRect(-200, ya, W + 400, 204); }
     if (o.lo !== false) ST4.litDeck(ctx, D.lo, (o.lx ?? -350) - lt * (o.lv ?? 130), o.ly ?? 420, fls.map(f => Object.assign({}, f, { r: f.r * 0.8 })), { k: 'HLl' });
+    // the exposure: for the 2-3 frames of a strike (and its flickers) the whole sky blows out to a cold white, so the land
+    // and the people (drawn after it) stand against it as silhouettes
+    if (o.blow !== false) for (const e of list) {
+        const a = Math.min(1, HL.strike(t, e.t) * (e.k ?? 1)) * (o.blow ?? 1); if (a <= 0.01) continue;
+        const y0 = o.y0 ?? -80, y1 = o.y1 ?? 1100, cx = e.dx ?? e.a[0], cy = (e.dy ?? e.a[1]) + 150;
+        ctx.save(); ctx.globalCompositeOperation = 'screen';
+        ctx.fillStyle = rg(ctx, cx, cy, 0, 1700, [[0, `rgba(236,240,255,${0.95 * a})`], [0.35, `rgba(205,214,255,${0.78 * a})`], [1, `rgba(150,160,235,${0.45 * a})`]]); ctx.fillRect(-200, y0, W + 400, y1 - y0);
+        ctx.restore();
+    }
 };
 // planted-feet gait: d(t) = distance travelled (figure units) → foot targets, hip bob, arm swing phase.
 // stride (figure units per full cycle), duty (stance fraction), lift; dir = +1 moving +x, -1 moving -x
@@ -1055,7 +1162,7 @@ HL.shotH4 = function (ctx, t, lt, dur) {
     HL.shadow(ctx, Fc, 0.8, S.PY, { a: 0.55 * clamp(flAll * 1.4), k: 0.1, skew: 1.6, blur: 5, c: 'rgb(20,16,40)' });
     HL.flayerDraw(ctx, Fc, 0.8);
     // a column's shadow falls across him with the near strike
-    { const f = ST4.strike(t, 38.508) * 1.2; if (f > 0.02) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(30,30,60,${0.55 * clamp(f)})`; ctx.beginPath(); ctx.moveTo(o1 + 110, 0); ctx.lineTo(o1 + 220, 0); ctx.lineTo(o1 + 820, H); ctx.lineTo(o1 + 700, H); ctx.closePath(); ctx.fill(); ctx.restore(); } }
+    { const f = HL.strike(t, 38.508) * 1.2; if (f > 0.02) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(30,30,60,${0.55 * clamp(f)})`; ctx.beginPath(); ctx.moveTo(o1 + 110, 0); ctx.lineTo(o1 + 220, 0); ctx.lineTo(o1 + 820, H); ctx.lineTo(o1 + 700, H); ctx.closePath(); ctx.fill(); ctx.restore(); } }
     // the linen curtain at the opening, blown in and snapping
     { const N = 12, top = [o1 - 20, oy0 + 10], pts = [], pts2 = [];
       for (let i = 0; i <= N; i++) { const u = i / N, bl = (90 + 260 * u) * (0.7 + 0.3 * g) + Math.sin(t * 9 - u * 5) * 40 * u + Math.sin(t * 17 - u * 9) * 14 * u;
