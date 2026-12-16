@@ -692,7 +692,7 @@ function pv3fBackFriendBand(ctx, t, P) {
 // ============================================================================ F9 · the beat-cut run (31.385-33.231): present and past on every second beat
 // a 31.385 the guests clap (the clap of the track lands on their hands) | b 31.846 the street burns | c 32.308 firelight on
 // the father's face in the room | d 32.769 Mia laughing, her face exactly where the friend's face will be at 33.231
-const PV3F_FRIEND_FACE = { cx: 548, cy: 820, s: 1.62 };
+const PV3F_FRIEND_FACE = { cx: 476, cy: 820, s: 1.62 };
 shot(PV3F_T.run, PV3F_T.r2, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: -20, y: 0, z: 1.0, r: 0.01 }], [dur, { x: 20, y: -10, z: 1.06, r: 0.004 }, v => v]]);
     pv3PartyBg(ctx, cam, t, 'pv3f9abg', { warm: 0.85, blur: 1.6, depth: 1, dx: -342, dy: 190, sc: 1.9, room: { guests: [1, 2, 3] } });
@@ -739,8 +739,9 @@ const PV3F_F10_F = [[0, { smile: 0.5, cheek: 0.35, browUp: 0.35, lookX: 0.25, lo
     [1.25, { blink: 1 }, { shape: 'snap' }], [1.36, { blink: 0, smile: 0.7, pitch: 0.03 }],
     [1.8, { smile: 0.66, lookY: 0.04 }]];
 function pv3fF10Arm(lt) {
-    const up = pv3fSt(lt, PT_BB(18, 1) - PV3F_T.look - 0.12, PT_BB(18, 1) - PV3F_T.look + 0.3), wv = 0.04 * Math.sin(lt * 5) * up;
-    return { hand: [lerp(300, 430, up), lerp(640, -60, up)], ang: lerp(1.6, -1.2 + wv, up), curl: [0.1, 0.1, 0.12, 0.16].map(c => lerp(0.4, c, up)), tcurl: lerp(0.3, 0.15, up), tang: 0.55, bend: 1 };
+    const up = pv3fSt(lt, PT_BB(18, 1) - PV3F_T.look - 0.1, PT_BB(18, 1) - PV3F_T.look + 0.16), wv = 0.04 * Math.sin(lt * 5) * up;
+    const a = clamp(up * 2), b = clamp(up * 2 - 1), hx = up < 0.5 ? lerp(330, 430, a) : lerp(430, 225, b), hy = up < 0.5 ? lerp(700, 260, a) : lerp(260, -250, b), an = up < 0.5 ? lerp(1.5, 0.2, a) : lerp(0.2, -1.45, b);
+    return { hand: [hx, hy], ang: an + wv, curl: [0.1, 0.1, 0.12, 0.16].map(c => lerp(0.4, c, up)), tcurl: lerp(0.3, 0.15, up), tang: 0.55, bend: 1 };
 }
 shot(PV3F_T.look, PV3F_T.hand, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: -10, y: -20, z: 1.08, r: 0 }, v => v]]), F = PV3F_FRIEND_FACE, close = pv3fSt(lt, 1.15, 1.8);
@@ -758,3 +759,75 @@ shot(PV3F_T.look, PV3F_T.hand, (ctx, lt, t, dur) => {
         pwWarDrift(ctx, t, { y: 900, h: 1800, a: 0.8 * close, n: 6, seed: 991, speed: 90, lumpy: 2, col: '#e6cc9c', colM: '#c4a678', colD: '#a08460', scale: 1.8, x0: -600, x1: 1700 });
         glow(ctx, 760, 520, 600, '#fff0d0', 0.4 * close); }
 }, { post: { grade: 'rgba(255,190,110,0.22)', vig: 0.86, grain: 0.07, bloom: 0.2 }, name: 'F10 match cut: the friend\'s last look back in the dust, gold rim, the hand raised' });
+
+// ============================================================================ F11 · the two hands, gold now -> Mia's hand (35.077-36.923)
+// a 35.077: the hands in the dust as at 11.5 s, the same lens, but in the gold of the memory: the soldier's fingertips
+//   creep toward his friend's open hand and stop short.
+// b 36.000 MATCH CUT: the birthday tablecloth (the C1 framing): the father's fist gripping the cloth where the soldier's
+//   hand was, and where the friend's hand lay, Mia's small hand, palm down, reaching toward his fist. It does not touch.
+//   Hold. (The ending continues from here at 36.923.)
+shot(PV3F_T.hand, PV3F_T.mia, (ctx, lt, t, dur) => {
+    const cam = camAt(lt, [[0, { x: 0, y: -16, z: 1.03, r: 0 }], [dur, { x: 0, y: 0, z: 1.0, r: 0 }, v => v]]);
+    layer(ctx, cam, 1, () => pwR3Scene(ctx, t, 0.45 + 0.75 * lt / dur, 1.385));
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,176,80,0.6)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    bd2Light(ctx, '#a08670', [{ x: 900, y: 500, r: 1300, c: '#ffe0b0', k: 0.6 }, { x: 380, y: 900, r: 1000, c: '#ffd8a8', k: 0.35 }], { bloom: false });
+    glow(ctx, 900, 420, 600, '#fff0d0', 0.3);
+    pwAsh(ctx, t, { n: 46, calm: 0.4, pale: 1 });
+    // out of F10's dust: the gold veil thins over the first 0.25 s
+    const v = 1 - pv3fSt(lt, 0, 0.3); if (v > 0) { ctx.fillStyle = col('#d8b888', 0.85 * v); ctx.fillRect(0, 0, W, H); }
+}, { post: { grade: 'rgba(255,186,110,0.24)', vig: 0.9, grain: 0.08, bloom: 0.14 }, name: 'F11a the two hands in the dust, gold now' });
+// a hand placed like pwH3Place, its geometry scaled about the wrist (a child's hand)
+function pv3fPlaceScaled(V, o, sc) {
+    const PL = pwH3Place(V, o), m = p => PL.m([p[0] * sc, p[1] * sc, p[2] * sc]);
+    return Object.assign({}, PL, { m, P: p => V.P(m(p)), loc: w => PL.loc(w).map(c => c / sc) });
+}
+// Mia's hand: palm down, reaching from the far right toward her father's fist; u = how far it has come (0..1)
+function pv3fMiaHand(V, t, u) {
+    const e = easeOut(clamp(u), 2), n = (f, s) => (noise1(t * f, s) - 0.5) * 2;
+    const fl = [0, 1, 2, 3].map(i => [lerp(0.3, 0.16 + 0.03 * i, e), lerp(0.5, 0.3 + 0.05 * i, e), lerp(0.3, 0.16 + 0.02 * i, e)]);
+    const H = pwH3Pose({ flex: fl, spread: lerp(-0.25, -0.05, e), th: { abd: 0.35, flex: [0.2, 0.3, 0.2], palm: 0.4, len: 0.9 } });
+    const at = [lerp(31, 22.5, e) + 0.06 * n(3, 1), 2.4 + 0.5 * (1 - e) + 0.05 * n(4, 2), lerp(-9, -11, e)];
+    const PL = pv3fPlaceScaled(V, { at, base: PW_H3_DOWN, yaw: Math.PI - 0.25, ext: 0.08, roll: 0.05, dev: 0, mirror: false }, 0.64);
+    return { H, PL, tip: PL.m(H.fingers[1].J[3]) };
+}
+function pv3fMiaHandScene(ctx, t, o = {}) {
+    const V = azbView(pwR3Cam()), F = pwR3Friend(V, t, {}), warm = o.warm ?? 0.62;
+    const Sd = pwR3Soldier(V, t, { goal: F.tip, u: 1, tremor: 0.35 + 0.5 * pv3hTrem(t), claw: 1, gap0: 3.2, gap: 5.2 });
+    pv3R3Soldier(ctx, V, Sd, t, { skin: PT_SKIN, sleeve: PT_DAD.sleeve, dust: 0, tendons: 1, shadowK: 0.45 });
+    pv3ClothBunch(ctx, V, Sd, { k: 1, warm });
+    const M = pv3fMiaHand(V, t, o.u ?? 1);
+    pwH3Shadow(ctx, V, pwH3Caps(M.PL, M.H), { k: 0.5, lx: 0.5, lz: -0.6 });
+    pv3HandDraw(ctx, V, M, { skin: PT_SKIN_KID, rs: 0.64, rim: '#ffe6c8', forearm: { elbow: [40, 6, 6], len: 0.5, r0: 1.7, r1: 2.3 } });
+    // her yellow sleeve, the cuff at the wrist
+    const Wr = V.P(M.PL.m([-0.4, 0, -0.1])), Ep = V.P([40, 6, 6]), ux = Ep[0] - Wr[0], uy = Ep[1] - Wr[1], L = Math.hypot(ux, uy) || 1, cx = Wr[0] + ux / L * 2.2 * Wr[3], cy = Wr[1] + uy / L * 2.2 * Wr[3];
+    pwSleeve(ctx, PT_MIA.sleeve, cx, cy, 2.4 * Wr[3], Ep[0], Ep[1], 3.0 * Ep[3], 1, { cuff: true, seed: 41, dust: 0 });
+    return { V, M, Sd };
+}
+window.pv3fMiaHandScene = pv3fMiaHandScene;
+shot(PV3F_T.mia, PV3F_T.end, (ctx, lt, t, dur) => {
+    const warm = lerp(0.5, 0.62, pv3fSt(lt, 0, 0.6)), cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: 10, y: 4, z: 1.03, r: 0 }, v => v]]);
+    ptPartyBg(ctx, cam, t, 'pv3f11bbg', { warm, blur: 7, depth: 0.5, dy: -300, room: { guests: [0, 1, 2] } });
+    layer(ctx, cam, 1, () => {
+        ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000, edge: 2600 });
+        ptConfetti(ctx, t, { n: 8, seed: 3131, warm, area: [0, 700, W, 1100], a: 0.7 });
+        pv3fMiaHandScene(ctx, t, { warm, u: 0.35 + 0.65 * easeOut(clamp(lt / 0.75), 2) });
+    });
+    bd2Light(ctx, '#a0a0b0', [{ x: 800, y: 400, r: 1300, c: '#ffc890', k: 0.55 * bd2Flick(t, 5, 0.7) }, { x: 700, y: 1100, r: 700, c: '#ffe0c0', k: 0.3 }], { bloom: false });
+    // the gold of the memory on the first frames, then the room's own warm light
+    const g = 1 - pv3fSt(lt, 0, 0.12); if (g > 0) { ctx.fillStyle = `rgba(255,200,130,${0.3 * g})`; ctx.fillRect(0, 0, W, H); }
+}, { post: { grade: 'rgba(255,180,120,0.14)', vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'F11b match cut: Mia\'s small hand reaches toward her father\'s fist' });
+
+// ---------------------------------------------------------------- captions (this section owns 22.154-36.923)
+// none changes on a cut frame (cuts: 24.000 25.846 26.769 27.692 28.615 29.538 30.462 31.385 31.846 32.308 32.769 33.231
+// 35.077 36.000); all sit in the lower third, below the faces
+{
+    const prev = window.ptCaptions;
+    window.ptCaptions = () => {
+        prev && prev();
+        for (let i = CAPS.length - 1; i >= 0; i--) { const c = CAPS[i]; if (c.t0 >= PV3F_T.a - 0.05 && c.t0 < PV3F_T.end - 0.05) CAPS.splice(i, 1); }
+        cap(22.60, 25.30, ['They laughed', 'like brothers.'], ['brothers.'], { hlCol: '#f2c063' });
+        cap(26.10, 28.70, ['Now, small things', 'pull him back.'], ['small', 'things'], { hlCol: '#f2c063' });
+        cap(29.80, 32.40, ['Candles. Confetti.', 'A red balloon.'], ['red', 'balloon.'], { hlCol: '#ff5a46' });
+        cap(33.34, 36.10, ['The memory feels', 'like it\'s happening now.'], ['happening', 'now.'], { hlCol: '#ff5a46' });
+    };
+}

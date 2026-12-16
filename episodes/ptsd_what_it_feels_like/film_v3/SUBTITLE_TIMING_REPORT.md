@@ -1,6 +1,6 @@
 # Subtitle timing report
 
-13 captions (house range 12-16). Checks: CLAUDE.md §5.
+17 captions (house range 12-16). Checks: CLAUDE.md §5.
 
 | # | section | in | out | dur | lines | words | chars | chars/s | gap | text | issues |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -12,10 +12,14 @@
 | 6 |  | 14.93 | 17.05 | 2.12 | 2 | 4 | 24 | 11.3 | 1.21 | His heart starts racing. | ok |
 | 7 |  | 17.16 | 19.27 | 2.11 | 2 | 5 | 29 | 13.7 | 0.11 | His body prepares for danger. | ok |
 | 8 |  | 19.52 | 21.80 | 2.28 | 2 | 4 | 22 | 9.6 | 0.25 | Even though he's safe. | ok |
-| 9 |  | 37.20 | 39.90 | 2.70 | 2 | 7 | 40 | 14.8 | 15.40 | To everyone else, it's a birthday party. | ok |
-| 10 |  | 44.60 | 47.30 | 2.70 | 2 | 6 | 30 | 11.1 | 4.70 | She doesn't fix it. She stays. | ok |
-| 11 |  | 53.90 | 56.60 | 2.70 | 2 | 5 | 28 | 10.4 | 6.60 | Slowly, the room comes back. | ok |
-| 12 |  | 57.40 | 60.40 | 3.00 | 2 | 7 | 40 | 13.3 | 0.80 | Healing takes time. And people who stay. | ok |
-| 13 |  | 61.20 | 64.40 | 3.20 | 2 | 5 | 26 | 8.1 | 0.80 | Some wounds can't be seen. | ok |
+| 9 |  | 22.60 | 25.30 | 2.70 | 2 | 4 | 27 | 10.0 | 0.80 | They laughed like brothers. | ok |
+| 10 |  | 26.10 | 28.70 | 2.60 | 2 | 6 | 32 | 12.3 | 0.80 | Now, small things pull him back. | ok |
+| 11 |  | 29.80 | 32.40 | 2.60 | 2 | 5 | 33 | 12.7 | 1.10 | Candles. Confetti. A red balloon. | ok |
+| 12 |  | 33.40 | 36.10 | 2.70 | 2 | 7 | 41 | 15.2 | 1.00 | The memory feels like it's happening now. | fast>15cps |
+| 13 |  | 37.20 | 39.90 | 2.70 | 2 | 7 | 40 | 14.8 | 1.10 | To everyone else, it's a birthday party. | ok |
+| 14 |  | 44.60 | 47.30 | 2.70 | 2 | 6 | 30 | 11.1 | 4.70 | She doesn't fix it. She stays. | ok |
+| 15 |  | 53.90 | 56.60 | 2.70 | 2 | 5 | 28 | 10.4 | 6.60 | Slowly, the room comes back. | ok |
+| 16 |  | 57.40 | 60.40 | 3.00 | 2 | 7 | 40 | 13.3 | 0.80 | Healing takes time. And people who stay. | ok |
+| 17 |  | 61.20 | 64.40 | 3.20 | 2 | 5 | 26 | 8.1 | 0.80 | Some wounds can't be seen. | ok |
 
-3 caption(s) with issues.
+4 caption(s) with issues.
