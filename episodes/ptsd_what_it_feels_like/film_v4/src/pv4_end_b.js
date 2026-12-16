@@ -130,23 +130,64 @@ shot(PV4B_T.crown, PE_T.wide, (ctx, lt, t, dur) => {
         } });
 }, { post: { grade: t => peGrade(t, 0.26), vig: 0.88, grain: 0.07, bloom: 0.14 }, name: 'E12 she takes off her crown and sets it on his head; he lowers his head; a small tired smile' });
 
-// ============================================================================ E13: wide again (mirrors E1): the party goes on, and he is in it
-const PE_E13_DAD = [[0, { smile: 0.5, cheek: 0.45, squint: 0.3, browUp: 0.5, lookX: -0.5, lookY: 0.2, yaw: -0.3, roll: -0.05, pitch: 0.05, tear: 0.3 }],
-    [0.92, { lookX: -0.2, lookY: -0.05, yaw: -0.1, smile: 0.6, jaw: 0.08 }, { shape: 'settle' }], [1.5, { lookX: -0.5, lookY: 0.25, yaw: -0.32, jaw: 0.02 }, { shape: 'settle' }]];
-const PE_E13_MIA = [[0, { smile: 0.8, cheek: 0.65, squint: 0.45, browUp: 0.6, lookX: -0.3, lookY: -0.1, yaw: -0.2, roll: 0.05 }], [0.8, { lookX: 0.45, yaw: 0.26, roll: 0.1, jaw: 0.08 }, { shape: 'settle' }]];
+// ============================================================================ E13: the party goes on round them, and he is in it: she leans into
+// his side and hugs him; his arm comes round her; his cheek comes down onto her hair; a slow rock
+//   0.00-0.50 she leans in, her near arm goes up over his chest to his far shoulder, her head against his chest, eyes closing
+//   0.35-0.95 his arm comes round her back, the hand lands on her far shoulder and spreads on the dress
+//   0.60-1.20 his head tilts down, his cheek onto her hair, his eyes close a moment later than hers
+//   0.95-1.25 the squeeze: her fingers dig into the shirt (wrinkles radiate, the collar is pulled), his shoulders rise
+// tension folds in a shirt, radiating from a contact point (figure space): k = how hard the cloth is pulled
+function pv4bWrinkles(c, x, y, dirs, k, col_ = '#0c2a2c') {
+    if (k <= 0.01) return; c.save(); c.lineCap = 'round';
+    for (const [a, len, bend] of dirs) { const L = len * (0.55 + 0.45 * k), ex = x + Math.cos(a) * L, ey = y + Math.sin(a) * L, mx = x + Math.cos(a + bend) * L * 0.55, my = y + Math.sin(a + bend) * L * 0.55;
+        c.strokeStyle = col(col_, 0.5 * k); c.lineWidth = 5; c.beginPath(); c.moveTo(x + Math.cos(a) * 14, y + Math.sin(a) * 14); c.quadraticCurveTo(mx, my, ex, ey); c.stroke();
+        c.strokeStyle = col('#7fc0b4', 0.22 * k); c.lineWidth = 2.5; c.beginPath(); c.moveTo(x + Math.cos(a) * 14 + 4, y + Math.sin(a) * 14 - 5); c.quadraticCurveTo(mx + 4, my - 5, ex + 3, ey - 4); c.stroke(); }
+    c.restore();
+}
+const PE_E13_DAD = [[0, { smile: 0.42, cheek: 0.38, squint: 0.3, browUp: 0.55, browIn: 0.14, lookX: -0.5, lookY: 0.12, yaw: -0.3, roll: -0.06, pitch: 0.05, tear: 0.3, asym: 0.3 }],
+    [0.45, { lookY: 0.4, browUp: 0.7, browIn: 0.3, smile: 0.3, jaw: 0.05, pitch: 0.1 }, { shape: 'ease' }],
+    [1.15, { roll: -0.2, pitch: 0.16, yaw: -0.36, open: 0.1, lookY: 0.5, browUp: 0.75, browIn: 0.42, smile: 0.34, cheek: 0.4, squint: 0.35, jaw: 0.0, press: 0.15, tear: 0.5 }, { shape: 'slow' }],
+    [1.6, { open: 0.0, smile: 0.4, browIn: 0.36 }]];
+const PE_E13_MIA = [[0, { smile: 0.8, cheek: 0.65, squint: 0.3, browUp: 0.7, lookX: 0.5, lookY: -0.3, yaw: 0.3, roll: 0.08, jaw: 0.06 }],
+    [0.4, { roll: 0.24, yaw: 0.4, open: 0.0, smile: 0.7, cheek: 0.75, browUp: 0.5, jaw: 0, pitch: 0.06, lookY: 0.2 }, { shape: 'ease' }],
+    [1.2, { smile: 0.6, press: 0.2, browIn: 0.15, roll: 0.27 }, { shape: 'slow' }]];
 shot(PE_T.wide, PE_T.tag, (ctx, lt, t, dur) => {
-    const cam = stCam([[0, { x: 40, y: -80, z: 1.36, r: 0.004 }], [dur, { x: 0, y: -84, z: 1.28, r: 0 }]], lt, t, 0.003);
-    const room = { warm: 1, popT: 0, lit: 7, t, guests: true };
+    const cam = stCam([[0, { x: 116, y: -78, z: 1.62, r: 0.004 }], [dur, { x: 100, y: -70, z: 1.5, r: 0 }]], lt, t, 0.003);
+    const room = { warm: 1, popT: 0, lit: 7, t, guests: true, cakeX: 372 };
     soft(ctx, 'pe13bg', 2, x => layer(x, cam, 0.6, () => ptRoomBack(x, t, room)));
-    // Mia beside him on the chair, leaning on his arm; their joined hands are under the table's edge
-    const sway = Math.sin(TAU * (t - PE_T.wide) / (BM.beat * 2));
-    peFig(ctx, cam, { P: PE_DADC, ex: peEx(PE_E13_DAD, lt, []), Lt: PT_LT.party, t, cx: 826, cy: 815, s: 0.76, twist: -0.3, lean: -0.05 + 0.01 * sway, armL: null, armR: null, breath: 0.5 + 0.2 * Math.sin(lt * 3), breathK: 1 });
-    peFig(ctx, cam, { P: PE_MIA0, ex: peEx(PE_E13_MIA, lt, []), Lt: PT_LT.partyR, t, cx: 785, cy: 925, s: 0.6, twist: 0.3, lean: 0.1 + 0.02 * sway, armL: null, armR: null, breathK: 1 });
+    const inU = easeOut(pv4bLin(lt, -0.2, 0.5), 2), armM = easeInOut(pv4bLin(lt, -0.1, 0.5), 2), armD = easeInOut(pv4bLin(lt, 0.35, 0.95), 2), headD = easeInOut(pv4bLin(lt, 0.6, 1.2), 2);
+    const sq = pv4bSt(lt, 0.95, 1.25) * (1 - 0.35 * pv4bSt(lt, 1.45, 1.8)), rock = Math.sin(TAU * (lt - 0.9) / (BM.beat * 4)) * pv4bSt(lt, 0.9, 1.4), settle = pv4bRing(lt, 0.5, 13, 6);
+    const exD = peEx(PE_E13_DAD, lt, [0.22]), exM = peEx(PE_E13_MIA, lt, []);
+    exM.hairLag = 0.5 * settle; exD.hairLag = 0.2 * pv4bRing(lt, 1.18, 12, 6);
+    const br = 0.5 + 0.3 * Math.sin(lt * 2.9) + 0.3 * sq;
+    const df = { P: PT_DAD, ex: exD, Lt: PT_LT.party, t, cx: 832 - 5 * inU + 5 * rock, cy: 815 + 3 * sq, s: 0.76, twist: -0.3 - 0.06 * armD, lean: -0.03 - 0.045 * headD + 0.012 * rock - 0.012 * settle, armR: null, breath: br, breathK: 1.3,
+        shrugL: 0.1 * armD + 0.16 * sq, shrugR: 0.1 * sq, head: { dx: -6 * headD, dy: 10 * headD } };
+    const mf = { P: PE_MIA0, ex: exM, Lt: PT_LT.partyR, t, cx: lerp(548, 580, inU) + 5 * rock + 4 * settle, cy: lerp(940, 958, inU) - 3 * sq, s: 0.66, twist: 0.3 + 0.12 * inU, lean: lerp(0.03, 0.12, inU) + 0.012 * rock + 0.02 * settle, armL: null, breath: 0.5 + 0.3 * Math.sin(lt * 3.6 + 1), breathK: 1.2, shrugR: 0.5 * armM + 0.2 * sq, shrugL: 0.15 * sq };
+    const fD = { x: df.cx, y: df.cy + 300 * df.s, s: df.s, lean: df.lean }, fM = { x: mf.cx, y: mf.cy + 300 * mf.s, s: mf.s, lean: mf.lean };
+    // his arm round her back: the upper arm comes down outside her, the forearm goes behind her, the hand comes over her far shoulder
+    const hs = st2Pt(fM, -206, 40), w0 = st2Pt(fD, -330, 330), wD = [lerp(w0[0], hs[0] - 10, armD), lerp(w0[1], hs[1] + 6, armD) - 30 * Math.sin(Math.PI * armD)];
+    const eD = [wD[0] - lerp(30, 66, armD), wD[1] + lerp(-150, 84, armD)];
+    df.armL = { hand: st2Inv(fD, wD[0], wD[1]), elbow: st2Inv(fD, eD[0], eD[1]), behind: true, custom: () => {}, bareWrist: false, noCap: true };
+    const D = peFig(ctx, cam, Object.assign({}, df, { pass: 'body' }));
+    pv4bDadCrown(ctx, cam, D, exD, t);
+    const M = peFig(ctx, cam, Object.assign({}, mf, { pass: 'body' }));
+    // his hand on her far shoulder: it arrives open, lands, and the fingers spread and settle on the dress (still a slight tremor)
+    if (armD > 0.5) pv4bOn(ctx, cam, M, c => { const a = pv4bSt(lt, 0.7, 0.95), p = pv4bInv(M, wD[0], wD[1]), sc = 0.76 / 0.66, tr = 0.5 * (0.4 + pv3hTrem(t));
+        c.save(); c.globalAlpha = 0.3 * a; c.fillStyle = '#5a3a08'; c.beginPath(); c.ellipse(p[0] + 110, p[1] + 34, 120, 30, 0.1, 0, TAU); c.fill(); c.restore();
+        b5Hand(c, { x: p[0] + tr * Math.sin(t * 43), y: p[1] + tr * Math.sin(t * 57 + 1), ang: 0.1 - 0.12 * a + 0.004 * tr * Math.sin(t * 37), s: sc, flip: false, skin: PT_SKIN, curl: [0.5, 0.52, 0.5, 0.46].map(v => lerp(0.2, v, a) + 0.08 * sq), tcurl: 0.3, tang: lerp(0.9, 0.7, a), spread: lerp(0.3, 0.12, a) }); });
+    // her near arm up over his chest to his far shoulder; the shirt gathers under her fingers
+    const tgt = pv4bW(D, [104, -36]), st0 = pv4bW(M, [210, 330]), g = [lerp(st0[0], tgt[0], armM), lerp(st0[1], tgt[1], armM) - 36 * Math.sin(Math.PI * armM)];
+    pv4bOn(ctx, cam, D, c => { const p = pv4bInv(D, g[0], g[1]), k = pv4bSt(lt, 0.42, 0.6) * (0.55 + 0.45 * sq);
+        pv4bWrinkles(c, p[0] + 10, p[1] + 10, [[0.5, 150, 0.25], [1.0, 170, -0.2], [1.5, 150, 0.22], [2.2, 130, -0.25], [-0.2, 110, 0.3], [2.9, 120, 0.2]], k);
+        // the collar is pulled toward her hand
+        c.strokeStyle = col('#0c2a2c', 0.4 * k); c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(D.G.cx + 40, -40); c.quadraticCurveTo(lerp(D.G.cx + 40, p[0], 0.5), -10, p[0] - 20, p[1] + 16); c.stroke(); });
+    const gk = pv4bSt(lt, 0.4, 0.58);
+    peFig(ctx, cam, Object.assign({}, mf, { pass: 'arms', armR: pv4bArmTo(M, 1, g, { up: 1, curl: [0.75, 0.8, 0.85, 0.9].map(v => lerp(0.2, v, gk) + 0.22 * sq), tcurl: 0.3 + 0.3 * gk, tang: 0.45, spread: -0.2, flip: false, dAng: 0.6 * gk }) }));
     layer(ctx, cam, 1, () => ptTable(ctx, t, room));
     ptConfetti(ctx, t, { warm: 1, n: 24, a: 0.9 });
     bd2Light(ctx, '#3a2c26', ptRoomLights(cam, room));
     soft(ctx, 'pe13fg', 4, x => layer(x, cam, 1.4, () => ptRoomFg(x, t, room)));
-}, { post: { grade: t => peGrade(t, 0.24), vig: 0.88, grain: 0.07, bloom: 0.12 }, name: 'E13 wide: the party goes on, and he is in it' });
+}, { post: { grade: t => peGrade(t, 0.24), vig: 0.88, grain: 0.07, bloom: 0.12 }, name: 'E13 the party goes on; she hugs him, his arm comes round her, his cheek on her hair' });
 
 // ============================================================================ E14: TAG. She ties the balloon's ribbon round his wrist, beside the band
 function peRibbon(ctx, pts, w, a = 1) {
@@ -246,7 +287,7 @@ shot(PE_T.fin, PE_T.end + 0.5, (ctx, lt, t, dur) => {
         cap(44.60, 47.30, ['She doesn\'t fix it.', 'She stays.'], ['stays']);
         cap(48.20, 50.90, ['Some days,', 'the past is louder.'], ['louder']);
         cap(53.90, 56.60, ['Slowly, the room', 'comes back.'], ['comes', 'back']);
-        cap(57.40, 60.40, ['Healing takes time.', 'And people who stay.'], ['time', 'stay']);
+        cap(57.00, 59.60, ['Healing takes time.', 'And people who stay.'], ['time', 'stay']);
         cap(61.20, 63.90, ['Some wounds', 'can\'t be seen.'], ['cant', 'be', 'seen'], { size: 84 });
     };
 }
