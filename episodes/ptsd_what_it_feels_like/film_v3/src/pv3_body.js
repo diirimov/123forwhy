@@ -25,7 +25,7 @@ const PV3_LUBS = KICKS.filter(k => k > PV3_T.a - 0.01 && k < PV3_T.end + 0.01 &&
 function pv3Env(d, atk = 0.014, rel = 0.11) { return d < 0 ? 0 : (1 - Math.exp(-d / atk)) * Math.exp(-d / rel); }
 function pv3Beat(t) {
     const d = since(PV3_LUBS, t); if (d < 0 || d > 1.2) return 0;
-    const t0 = t - d, dub = t0 < PV3_T.flood ? 0.2 : 0.13, big = (Math.abs(t0 - PV3_T.hit1) < 0.02 || Math.abs(t0 - PV3_T.hit2) < 0.02) ? 1.35 : 1;
+    const t0 = t - d, dub = 0.14, big = (Math.abs(t0 - PV3_T.hit1) < 0.02 || Math.abs(t0 - PV3_T.hit2) < 0.02) ? 1.35 : 1;
     return clamp(big * (pv3Env(d) + 0.62 * pv3Env(d - dub)), 0, 1.4);
 }
 // ---------------------------------------------------------------- the tremor (the darbuka 16ths drive it; it grows with the build)
@@ -244,12 +244,28 @@ shot(PV3_T.temple, PV3_T.anat, (ctx, lt, t, dur) => {
 
 // ---------------------------------------------------------------- B3: the anatomical plate
 const PV3_FIG = { cx: 540, cy: 360, s: 0.66 };
-// camera: whole figure -> the head (the alarm) -> down the spine -> the adrenals -> the whole body -> neck and shoulders
-const PV3_ANCAM = (() => { const a = PV3_T.anat, k = (tt, x, y, z) => [tt - a, { x: x - 540, y: y - 960, z, r: 0 }];
-    return [k(PV3_T.anat, 540, 640, 1.92), k(PV3_T.alarm - 0.02, 540, 630, 1.98), k(PV3_T.alarm + 0.32, 540, 610, 2.02), k(PV3_T.spine, 540, 600, 2.04),
-        k(PV3_T.adr - 0.03, 540, 880, 1.5), k(PV3_T.flood - 0.04, 540, 900, 1.56), k(PV3_T.flood + 0.3, 540, 880, 1.0), k(PV3_T.tense, 540, 860, 1.02), k(PV3_T.tense + 0.3, 540, 720, 1.24), k(PV3_T.sh, 540, 700, 1.28)]; })();
+// ---------------------------------------------------------------- B3's musical clock (all from the beat map)
+// 16.615 tapan: the scan, the amygdala flares. The darbuka 16ths walk the nerve signal down the spinal cord one step
+// per stroke; it reaches the adrenals on the downbeat (18.462, tapan). Adrenaline bursts out on the next clap (18.923).
+// Every kick is a heartbeat (lub on the kick, dub 0.14 s later) and an ECG spike. The breath: one per half bar, then
+// one per beat after the adrenals fire. The neck and shoulders brace on the burst.
+const PV3_EV = name => (BM.events[name] || []).map(e => typeof e === 'number' ? e : e.t).sort((a, b) => a - b);
+const PV3_B3 = (() => { const a = PV3_T.anat, arrive = PV3_EV('down').find(x => x > a + 1) || PV3_T.flood;
+    const steps = PV3_EV('darbuka').filter(x => x > a + 0.05 && x < arrive - 0.05).filter((x, i, A) => i === 0 || x - A[i - 1] > 0.03).concat([arrive]);
+    const burst = PV3_EV('clap').find(x => x > arrive + 0.05) || arrive + BM.beat;
+    return { a, arrive, steps, burst, flare: a, claps: PV3_EV('clap').filter(x => x > a && x < arrive) }; })();
+// the signal's position along its path, 0..1, in steps (each stroke: a quick 70 ms move, then a hold)
+function pv3SigU(t) { const S = PV3_B3.steps, n = S.length; let k = 0; for (let i = 0; i < n; i++) if (S[i] <= t) k = i + 1; else break;
+    const last = k > 0 ? S[k - 1] : -1, mv = k > 0 ? easeOut(clamp((t - last) / 0.07)) : 0; return clamp((k - 1 + mv) / n + (k > 0 ? 0 : 0)) * (k > 0 ? 1 : 0); }
+function pv3SigFlash(t) { return pls(PV3_B3.steps, t, 0.09); }
+// breath phase: one breath per half bar, then one per beat once the adrenals have fired (continuous)
+function pv3B3Breath(t) { const A = PV3_B3.a, F = PV3_B3.arrive, ph = t < F ? (t - A) / (2 * BM.beat) : (F - A) / (2 * BM.beat) + (t - F) / BM.beat; return 0.5 - 0.5 * Math.cos(TAU * ph); }
+// the camera stays close: head and chest at the alarm, a slow tilt down the body with the signal to the adrenals
+// (the caption band over the lower abdomen), then a slight rise to the heart and shoulders as the adrenaline spreads
+const PV3_ANCAM = (() => { const a = PV3_T.anat, k = (tt, x, y, z, e) => [tt - a, { x: x - 540, y: y - 960, z, r: 0 }, e];
+    return [k(a, 540, 640, 1.92), k(a + 0.42, 540, 636, 1.95), k(PV3_B3.arrive - 0.1, 540, 860, 2.04), k(PV3_B3.burst - 0.06, 540, 868, 2.06), k(PV3_T.sh, 540, 812, 2.02)]; })();
 const PV3_B3_DAD = [[0, { browIn: 0.85, browUp: 0.45, wide: 0.3, pupil: 0.7, open: 1.16, jaw: 0.08, pallor: 0.34, sweat: 0.6, lookX: -0.05, lookY: 0.1, yaw: -0.05, pitch: 0.04, neck: 0.5 }],
-    [PV3_T.tense - PV3_T.anat, { neck: 0.5, press: 0.2 }], [PV3_T.tense - PV3_T.anat + 0.25, { neck: 1, press: 0.7, browIn: 1, jaw: 0.02, pitch: 0.12 }, { shape: 'settle' }]];
+    [PV3_B3.burst - PV3_T.anat - 0.05, { neck: 0.5, press: 0.2 }], [PV3_B3.burst - PV3_T.anat + 0.2, { neck: 1, press: 0.7, browIn: 1, jaw: 0.02, pitch: 0.12 }, { shape: 'settle' }]];
 // an ECG trace racing across the foot of the plate (screen space); spikes on the heartbeats
 function pv3Ecg(ctx, t, a) {
     if (a <= 0.01) return; const x0 = 110, x1 = 970, y = 1660, sp = 560;
@@ -266,8 +282,8 @@ function pv3Ecg(ctx, t, a) {
 }
 shot(PV3_T.anat, PV3_T.sh, (ctx, lt, t, dur) => {
     const F0 = PV3_FIG, b = pv3Beat(t), cam = camAt(lt, PV3_ANCAM); cam.z *= 1 + pv3Kick(t, 0.006);
-    const tense = smooth(span(t, PV3_T.tense, PV3_T.tense + 0.28)), br = pv3Breath(t, lerp(1.6, 3.4, smooth(span(t, PV3_T.flood, PV3_T.flood + 0.5))), 11);
-    const scan = easeInOut(span(t, PV3_T.anat + 0.03, PV3_T.anat + 0.4), 2), scanY = lerp(-60, 1980, scan);
+    const B = PV3_B3, tense = smooth(span(t, B.burst, B.burst + 0.22)), br = pv3B3Breath(t);
+    const scan = easeInOut(span(t, PV3_T.anat + 0.01, PV3_T.anat + 0.34), 2), scanY = lerp(-60, 1980, scan);
     const ex = azEx(PV3_B3_DAD, lt, []); ex.spasm = 0.08 + 0.1 * tense;
     const fo = { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.4), t, cx: F0.cx, cy: F0.cy, s: F0.s, breath: br, breathK: 1.8, shrugL: 0.28 + 0.12 * br + 0.6 * tense, shrugR: 0.22 + 0.12 * br + 0.6 * tense, head: { dy: 26 * tense }, twist: 0.07, lean: 0.018,
         // a natural, uneasy stance: weight on one leg (a slight lean and twist), elbows a little bent, hands half closed
@@ -296,26 +312,26 @@ shot(PV3_T.anat, PV3_T.sh, (ctx, lt, t, dur) => {
     const MB = pooled('pv3mask', W / 2, H / 2), mx = MB.getContext('2d'); mx.drawImage(FB, 0, 0, W / 2, H / 2); mx.globalCompositeOperation = 'source-in'; mx.fillStyle = '#8cc8ff'; mx.fillRect(0, 0, W / 2, H / 2); mx.globalCompositeOperation = 'source-over';
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(9px)'; ctx.globalAlpha = 0.22; ctx.drawImage(MB, 0, 0, W, H); ctx.filter = 'none'; ctx.restore();
     // the organs and the story of the alarm, in his torso space
-    const alarm = clamp(pv3Env(t - PV3_T.alarm, 0.02, 0.5) * 1.6 + 0.45 * smooth(span(t, PV3_T.alarm, PV3_T.alarm + 0.1)) * (1 - 0.5 * smooth(span(t, PV3_T.flood, PV3_T.sh))) + 0.35 * pls(KICKS.filter(k => k > PV3_T.alarm && k < PV3_T.adr), t, 0.12));
-    const sig = span(t, PV3_T.spine - 0.12, PV3_T.adr), fire = clamp(pv3Env(t - PV3_T.adr, 0.02, 0.35) * 1.4 + 0.6 * smooth(span(t, PV3_T.adr, PV3_T.adr + 0.15)) * (1 - 0.6 * smooth(span(t, PV3_T.flood + 0.2, PV3_T.sh))));
-    const gold = smooth(span(t, PV3_T.flood - 0.1, PV3_T.flood + 0.7)), xr = smooth(span(t, PV3_T.anat + 0.1, PV3_T.anat + 0.45));
+    // the amygdala flares on the tapan (16.615) and pulses again on the claps; the signal steps down on the darbuka
+    const alarm = clamp(pv3Env(t - B.flare, 0.02, 0.45) * 1.7 + 0.4 * smooth(span(t, B.flare, B.flare + 0.12)) * (1 - 0.6 * smooth(span(t, B.arrive, B.burst))) + 0.5 * pls(B.claps, t, 0.1));
+    const sigU = pv3SigU(t), sigP = pv3PolyAt(PV3_SIG[1], sigU), sfl = pv3SigFlash(t);
+    const fire = clamp(pv3Env(t - B.arrive, 0.02, 0.3) * 1.5 + 0.55 * smooth(span(t, B.arrive, B.arrive + 0.1)) + 0.5 * pv3Env(t - B.burst, 0.02, 0.2));
+    const gold = smooth(span(t, B.burst, B.burst + 0.45)), xr = smooth(span(t, PV3_T.anat + 0.04, PV3_T.anat + 0.36));
     layer(ctx, cam, 1, () => {
         ctx.save(); ctx.translate(f.x, f.y); ctx.scale(F0.s, F0.s);
         pv3Bones(ctx, xr);
         pv3Lungs(ctx, xr, br);
+        pv3Branches(ctx, xr, gold);
         pv3Vessels(ctx, xr * 0.9, gold);
+        pv3Nerves(ctx, xr, sigU > 0 ? sigP[1] : -1e3, sfl, t);
         pv3Kidneys(ctx, xr, fire, t);
-        ctx.save(); ctx.translate(0, 26 * tense); pv3Brain(ctx, xr, alarm, t); pv3AlarmRings(ctx, t, [PV3_T.alarm, PV3_T.alarm + BM.beat * 0.5]); ctx.restore();
+        ctx.save(); ctx.translate(0, 26 * tense); pv3Brain(ctx, xr, alarm, t); pv3AlarmRings(ctx, t, [B.flare].concat(B.claps)); ctx.restore();
         pv3Muscles(ctx, tense, t);
-        pv3Signal(ctx, sig, (1 - smooth(span(t, PV3_T.flood + 0.1, PV3_T.flood + 0.5))) * xr);
-        pv3Adrenaline(ctx, t - PV3_T.adr - 0.05, smooth(span(t, PV3_T.adr, PV3_T.adr + 0.1)), t);
+        pv3Signal(ctx, sigU, (1 - smooth(span(t, B.arrive + 0.1, B.burst))) * xr, sfl);
+        pv3Adrenaline(ctx, t - B.burst, smooth(span(t, B.burst, B.burst + 0.06)), t);
         pv3Heart(ctx, PV3A.heart[0], PV3A.heart[1], 0.6, b, xr, t);
         ctx.restore();
     });
-    // labels (screen space, outside the body)
-    const P = (x, y) => bd2Scr(cam, 1, f.x + x * F0.s, f.y + y * F0.s);
-    { const a = smooth(span(t, PV3_T.alarm + 0.12, PV3_T.alarm + 0.3)) * (1 - smooth(span(t, PV3_T.spine + 0.15, PV3_T.spine + 0.3))), p = P(PV3A.amyg[1][0], PV3A.amyg[1][1]); pv3Label(ctx, p[0] + 12, p[1], p[0] + 250, p[1] - 150, 'amygdala', '#ffb08a', a); }
-    { const a = smooth(span(t, PV3_T.flood + 0.15, PV3_T.flood + 0.32)) * (1 - smooth(span(t, PV3_T.sh - 0.25, PV3_T.sh - 0.08))), p = P(298, 420); pv3Label(ctx, p[0], p[1], Math.min(p[0] + 40, 700), p[1] - 210, 'adrenaline', '#ffd27a', a); }
     pv3Ecg(ctx, t, xr);
     ctx.restore();
     // the scan line itself
@@ -323,27 +339,37 @@ shot(PV3_T.anat, PV3_T.sh, (ctx, lt, t, dur) => {
     vignette(ctx, 0.15 + 0.25 * b, '40,0,6');
 }, { post: { grade: 'rgba(80,120,190,0.3)', vig: 0.9, grain: 0.07, bloom: 0.16 }, name: 'B3 the body\'s alarm: the anatomical plate' });
 
-// ---------------------------------------------------------------- B4: his shoulders rise and lock; Mia behind him
-const PV3_B4_DAD = [[0, { browIn: 0.9, browUp: 0.35, wide: 0.25, pupil: 0.6, open: 1.12, jaw: 0.06, press: 0.4, pallor: 0.32, sweat: 0.7, lookX: 0.15, lookY: 0.35, yaw: 0.28, pitch: 0.1, roll: -0.03, neck: 0.5, nostril: 0.6 }],
-    [PV3_T.lock - PV3_T.sh - 0.15, { press: 0.6, neck: 0.8, pitch: 0.14 }], [PV3_T.lock - PV3_T.sh + 0.12, { press: 0.9, neck: 1, browIn: 1, pitch: 0.2, roll: -0.05, lookY: 0.45, jaw: 0 }, { shape: 'settle' }]];
-const PV3_B4_MIA = [[0, { smile: 0.1, browUp: 0.9, browIn: 0.45, open: 1.38, lookX: 0.5, lookY: -0.05, yaw: 0.2, roll: 0.06, jaw: 0.04 }],
-    [0.55, { browIn: 0.6, roll: 0.1, lookX: 0.56, pitch: 0.04 }, { shape: 'settle' }], [1.1, { jaw: 0.1, browUp: 1 }]];
+// ---------------------------------------------------------------- B4: his shoulders rise and lock; Mia across the table
+// over his shoulder: he sits at the near edge of the table, turned toward his daughter; Mia stands across the table,
+// soft, behind the cake and its candles, looking at him. The room, the table, the cake and Mia are laid out exactly as in
+// B5's POV (PV3_ROOM), only seen from beside and behind him, so the two shots agree
+const PV3_ROOM = { mia: { cx: 440, cy: 800, s: 0.7 }, cakeX: 640 };
+const PV3_B4_DAD = [[0, { browIn: 0.9, browUp: 0.35, wide: 0.25, pupil: 0.6, open: 1.12, jaw: 0.06, press: 0.4, pallor: 0.32, sweat: 0.7, lookX: -0.5, lookY: 0.1, yaw: -0.36, pitch: 0.08, roll: 0.03, neck: 0.5, nostril: 0.6 }],
+    [PV3_T.lock - PV3_T.sh - 0.15, { press: 0.6, neck: 0.8, pitch: 0.12 }], [PV3_T.lock - PV3_T.sh + 0.12, { press: 0.9, neck: 1, browIn: 1, pitch: 0.18, roll: 0.05, lookY: 0.3, lookX: -0.35, jaw: 0 }, { shape: 'settle' }]];
+const PV3_B4_MIA = [[0, { smile: 0.12, browUp: 0.9, browIn: 0.45, open: 1.38, lookX: 0.45, lookY: 0.1, yaw: 0.16, roll: 0.06, jaw: 0.04 }],
+    [0.55, { browIn: 0.6, roll: 0.1, lookX: 0.5, pitch: 0.04, smile: 0 }, { shape: 'settle' }], [1.1, { jaw: 0.1, browUp: 1 }]];
 shot(PV3_T.sh, PV3_T.pov, (ctx, lt, t, dur) => {
     const b = pv3Beat(t), tr = pv3Trem(t, 13), br = pv3Breath(t, 3.0, 17), pre = smooth(span(t, PV3_T.sh, PV3_T.lock - 0.05)), snap = backOut(span(t, PV3_T.lock - 0.02, PV3_T.lock + 0.12)), rise = 0.3 * pre + 0.7 * snap, lock = smooth(span(t, PV3_T.lock - 0.05, PV3_T.lock + 0.1));
-    const c0 = stCam([[0, { x: 20, y: 30, z: 1.0, r: 0 }], [dur, { x: 34, y: 10, z: 1.08, r: 0.004 }]], lt, t, 0), cam = Object.assign({}, c0, { z: c0.z * (1 + pv3Kick(t, 0.007) + 0.012 * pv3Env(t - PV3_T.lock, 0.02, 0.2)) });
-    pv3PartyBg(ctx, cam, t, 'pv3b4bg', { warm: 0.78, blur: 7, depth: 0.3, dx: 120, room: { guests: [0, 1] } });
-    // Mia, just behind him: worried, looking at him (soft focus)
-    soft(ctx, 'pv3b4mia', 3, x => stCU(x, Object.assign({}, cam, { z: 1 + (cam.z - 1) * 0.7 }), { P: PT_MIA, ex: azEx(PV3_B4_MIA, lt, []), Lt: PT_LT.partyR, t, cx: 250, cy: 820, s: 0.72, twist: 0.25, lean: 0.03, breathK: 1,
-        armL: { hand: [-170, 640], ang: Math.PI / 2 - 0.05, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: 0.15 }, armR: { hand: [150, 600], ang: Math.PI / 2 + 0.1, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3, tang: 0.4, bend: -0.15 } }));
-    glow(ctx, 230, 1150, 500, '#ffb060', 0.14 * bd2Flick(t, 3, 1));
+    const punch = 1 + pv3Kick(t, 0.007) + 0.012 * pv3Env(t - PV3_T.lock, 0.02, 0.2);
+    // the far side of the table (room, Mia, cake), in soft focus; the same world layout as B5, seen from his right
+    const cb = stCam([[0, { x: 236, y: -40, z: 1.02, r: 0 }], [dur, { x: 226, y: -48, z: 1.06, r: 0 }]], lt, t, 0), camB = Object.assign({}, cb, { z: cb.z * punch });
+    const room = { warm: 0.78, popT: 0, lit: 7, t, cakeX: PV3_ROOM.cakeX, guests: [0, 1, 2, 3] };
+    soft(ctx, 'pv3b4far', 4.5, x => { layer(x, camB, 0.6, () => ptRoomBack(x, t, room));
+        stCU(x, camB, { P: PT_MIA, ex: azEx(PV3_B4_MIA, lt, []), Lt: PT_LT.party, t, cx: PV3_ROOM.mia.cx, cy: PV3_ROOM.mia.cy, s: PV3_ROOM.mia.s, twist: 0.12, lean: 0.01, armL: null, armR: null, breathK: 1 });
+        layer(x, camB, 1, () => ptTable(x, t, room)); });
+    bd2Light(ctx, col(mix('#262a36', '#3a2a26', 0.78)), ptRoomLights(camB, room));
+    // the candles' glow carries through the blur
+    for (let k = 0; k < 7; k++) { const p = bd2Scr(camB, 1, PV3_ROOM.cakeX + (k - 3) * 34, 1000 - 6 * Math.abs(k - 3)); glow(ctx, p[0], p[1], 46 * (1 + 0.15 * b), '#ffc070', 0.1); }
+    // him, sharp, in the foreground at the right: turned toward her, his near shoulder to us
+    const cf = stCam([[0, { x: 0, y: 20, z: 1.0, r: 0 }], [dur, { x: 10, y: 6, z: 1.05, r: 0.003 }]], lt, t, 0), camF = Object.assign({}, cf, { z: cf.z * punch });
     const ex = azEx(PV3_B4_DAD, lt, []); ex.spasm = 0.1 + 0.12 * tr.k + 0.1 * lock; ex.jaw = (ex.jaw || 0) + 0.06 * br * (1 - lock); ex.shoulders = 0.4 + 0.5 * rise;
     // the shoulders creep up, then snap up and lock on the tapan (20.308): about 35 px, the neck shortening as the head sinks
     const sh = 0.05 + 0.28 * pre + 0.62 * snap + 0.04 * tr.x * lock;
-    stCU(ctx, cam, { P: PT_DAD, ex, Lt: ptLt(PT_LT.party, PT_LT.numb, 0.35 + 0.25 * lock), t, cx: 700 + tr.x * 2, cy: 640 + tr.y, s: 1.32, twist: 0.28, lean: -0.015, armL: null, armR: null,
-        breath: br * (1 - 0.6 * lock), breathK: 1.6, shrugL: sh, shrugR: sh * 0.92, head: { dy: 6 * pre + 16 * snap } });
-    ctx.fillStyle = `rgba(6,10,20,${0.12 + 0.18 * lock})`; ctx.fillRect(0, 0, W, H);
+    stCU(ctx, camF, { P: PT_DAD, ex, Lt: ptLt(PT_LT.party, PT_LT.numb, 0.35 + 0.25 * lock), t, cx: 880 + tr.x * 2, cy: 660 + tr.y, s: 1.3, twist: -0.32, lean: -0.02, armL: null, armR: null,
+        breath: br * (1 - 0.6 * lock), breathK: 1.6, shrugL: sh * 0.92, shrugR: sh, head: { dy: 6 * pre + 16 * snap } });
+    ctx.fillStyle = `rgba(6,10,20,${0.04 + 0.14 * lock})`; ctx.fillRect(0, 0, W, H);
     vignette(ctx, 0.15 + 0.35 * b, '50,0,4');
-}, { post: { grade: t => `rgba(${Math.round(lerp(200, 130, smooth(span(t, PV3_T.sh, PV3_T.pov))))},${150},${Math.round(lerp(130, 180, smooth(span(t, PV3_T.sh, PV3_T.pov))))},0.24)`, vig: 0.92, grain: 0.075, bloom: 0.1 }, name: 'B4 his shoulders rise and lock; Mia behind him' });
+}, { post: { grade: t => `rgba(${Math.round(lerp(200, 130, smooth(span(t, PV3_T.sh, PV3_T.pov))))},${150},${Math.round(lerp(130, 180, smooth(span(t, PV3_T.sh, PV3_T.pov))))},0.24)`, vig: 0.92, grain: 0.075, bloom: 0.1 }, name: 'B4 over his shoulder: Mia across the table; his shoulders rise and lock' });
 
 // ---------------------------------------------------------------- B5: his POV, the room will not hold still
 const PV3_B5_MIA = [[0, { smile: 0.05, browUp: 0.95, browIn: 0.55, open: 1.4, lookX: 0.02, lookY: 0.05, yaw: 0.02, roll: 0.05, jaw: 0.12 }],
@@ -352,16 +378,16 @@ shot(PV3_T.pov, PV3_T.hit2, (ctx, lt, t, dur) => {
     const b = pv3Beat(t), h1 = span(t, PV3_T.hit1, PV3_T.hit1 + 0.001), d1 = t - PV3_T.hit1, lurch = d1 >= 0 ? Math.exp(-d1 / 0.18) : 0;
     const warm = lerp(0.78, 0.25, h1 * (1 - 0.3 * Math.exp(-Math.max(0, d1) / 0.1))), sway = noise1(t * 1.7, 31);
     const cam = { x: -30 + 24 * sway, y: -60 + 10 * noise1(t * 1.3, 37), z: 1.18 + 0.04 * Math.sin(lt * 3) + 0.03 * b, r: 0.02 * sway + 0.03 * lurch * (d1 >= 0 ? 1 : 0) };
-    const SB = pooled('pv3pov', W, H), sx = SB.getContext('2d'), room = { warm, popT: 0, lit: 7, t, cakeX: 640, guests: [0, 1, 2, 3] };
+    const SB = pooled('pv3pov', W, H), sx = SB.getContext('2d'), room = { warm, popT: 0, lit: 7, t, cakeX: PV3_ROOM.cakeX, guests: [0, 1, 2, 3] };
     layer(sx, cam, 0.6, () => ptRoomBack(sx, t, room));
-    stCU(sx, cam, { P: PT_MIA, ex: azEx(PV3_B5_MIA, lt, []), Lt: PT_LT.party, t, cx: 440, cy: 800, s: 0.7, twist: 0.05, lean: 0.01, armL: null, armR: null, breathK: 1 });
+    stCU(sx, cam, { P: PT_MIA, ex: azEx(PV3_B5_MIA, lt, []), Lt: PT_LT.party, t, cx: PV3_ROOM.mia.cx, cy: PV3_ROOM.mia.cy, s: PV3_ROOM.mia.s, twist: 0.05, lean: 0.01, armL: null, armR: null, breathK: 1 });
     layer(sx, cam, 1, () => ptTable(sx, t, room));
     bd2Light(sx, col(mix('#262a36', '#3a2a26', warm)), ptRoomLights(cam, room));
     // the eyes cannot focus: the frame swims and blurs with each breath, splits into two, the lights halo
     const swim = 0.5 + 0.5 * Math.sin(lt * 7.5 - 1.2), blurPx = 0.4 + 3.2 * swim + 9 * lurch, split = 6 + 18 * (0.5 + 0.5 * Math.sin(lt * 5.1 - 0.6)) + 60 * lurch;
     ctx.save(); ctx.filter = `blur(${blurPx.toFixed(1)}px)`; ctx.drawImage(SB, -split * 0.4, 0); ctx.globalAlpha = 0.42; ctx.drawImage(SB, split * 0.6, -split * 0.1); ctx.restore();
     // the candle flames bloom into halos (both images)
-    for (const dx of [-0.4, 0.6]) for (let k = 0; k < 7; k++) { const p = bd2Scr(cam, 1, 640 + (k - 3) * 34, 1000 - 6 * Math.abs(k - 3)); glow(ctx, p[0] + dx * split, p[1], (60 + 40 * swim + 110 * lurch) * (1 + 0.2 * b), '#ffc070', (dx < 0 ? 0.11 : 0.07) + 0.08 * lurch); }
+    for (const dx of [-0.4, 0.6]) for (let k = 0; k < 7; k++) { const p = bd2Scr(cam, 1, PV3_ROOM.cakeX + (k - 3) * 34, 1000 - 6 * Math.abs(k - 3)); glow(ctx, p[0] + dx * split, p[1], (60 + 40 * swim + 110 * lurch) * (1 + 0.2 * b), '#ffc070', (dx < 0 ? 0.11 : 0.07) + 0.08 * lurch); }
     // tunnel vision: the edges darken with every beat
     vignette(ctx, 0.35 + 0.4 * b + 0.3 * lurch, '10,4,12');
     if (d1 >= 0 && d1 < 0.12) flash(ctx, 0.35 * (1 - d1 / 0.12), '235,240,255');

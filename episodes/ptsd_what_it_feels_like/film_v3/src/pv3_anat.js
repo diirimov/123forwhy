@@ -46,7 +46,7 @@ const PV3_ART = [
 // the adrenaline particles: each leaves an adrenal, returns to the heart, goes out along one artery
 const PV3_PART = (() => { const r = rngFrom(7101), out = []; for (let i = 0; i < 150; i++) { const sd = i % 2 ? 1 : -1, a = Math.floor(r() * PV3_ART.length);
     const P = PV3_VEIN[sd < 0 ? 0 : 1].concat(PV3_ART[a].slice(1)), L = pv3PolyLen(P);
-    out.push({ P, L, d: r() * 0.95, v: 560 + r() * 420, s: 0.7 + r() * 0.7, jx: (r() - 0.5) * 14, jy: (r() - 0.5) * 14, ph: r() * 6 }); } return out; })();
+    out.push({ P, L, d: r() * 0.35, v: 900 + r() * 600, s: 0.7 + r() * 0.7, jx: (r() - 0.5) * 14, jy: (r() - 0.5) * 14, ph: r() * 6 }); } return out; })();
 // ---------------------------------------------------------------- the heart: a stylised, clean organ (no gore)
 function pv3Heart(ctx, x, y, s, beat, glowK, t) {
     // front view, as in an anatomy plate: the right atrium on the viewer's left, the right ventricle in front, the left
@@ -129,19 +129,42 @@ function pv3Bones(ctx, a) {
     ctx.strokeStyle = `rgba(215,235,255,${0.34 * a})`; ctx.lineWidth = 10;
     for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 22, 60); ctx.quadraticCurveTo(sd * 130, 30, sd * 250, 44); ctx.stroke(); }
     ctx.fillStyle = `rgba(210,232,255,${0.14 * a})`; ctx.beginPath(); ctx.roundRect(-18, 66, 36, 330, 14); ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
-    for (let i = 0; i < 10; i++) { const y0 = 100 + i * 44, w = 170 + i * 13 - Math.max(0, i - 7) * 26, sag = 60 + i * 5;
-        for (const sd of [-1, 1]) { ctx.strokeStyle = `rgba(215,235,255,${(0.3 - i * 0.012) * a})`; ctx.lineWidth = 8 - i * 0.3; ctx.beginPath(); ctx.moveTo(sd * 18, y0); ctx.quadraticCurveTo(sd * w * 1.12, y0 + sag * 0.05, sd * w * 0.98, y0 + sag); ctx.stroke(); } }
+    // ribs: each a shaded band (a lit upper edge, a shadowed lower edge), the lower ones joined to the sternum by
+    // pale costal cartilage; a soft intercostal shadow between them
+    for (let i = 0; i < 10; i++) { const y0 = 100 + i * 44, w = 170 + i * 13 - Math.max(0, i - 7) * 26, sag = 60 + i * 5, al = (0.3 - i * 0.012) * a, lw = 9 - i * 0.3;
+        for (const sd of [-1, 1]) { const path = (dy = 0) => { ctx.beginPath(); ctx.moveTo(sd * 18, y0 + dy); ctx.quadraticCurveTo(sd * w * 1.12, y0 + sag * 0.05 + dy, sd * w * 0.98, y0 + sag + dy); };
+            path(lw * 0.9); ctx.strokeStyle = `rgba(10,24,60,${0.5 * al})`; ctx.lineWidth = lw * 1.6; ctx.stroke();                        // the intercostal shadow below
+            path(); ctx.strokeStyle = `rgba(150,190,240,${al})`; ctx.lineWidth = lw; ctx.stroke();                                         // the rib
+            path(-lw * 0.28); ctx.strokeStyle = `rgba(235,246,255,${0.9 * al})`; ctx.lineWidth = lw * 0.3; ctx.stroke();                     // its lit upper edge
+            if (i >= 6) { ctx.strokeStyle = `rgba(200,225,255,${0.6 * al})`; ctx.lineWidth = lw * 0.7; ctx.beginPath(); ctx.moveTo(sd * w * 0.98, y0 + sag); ctx.quadraticCurveTo(sd * w * 0.6, y0 + sag + 30, sd * 20, 300 + (i - 6) * 22); ctx.stroke(); } } }
     ctx.restore();
 }
 function pv3Lungs(ctx, a, br) {
-    if (a <= 0.01) return; ctx.save();
-    for (const sd of [-1, 1]) { const ex = 1 + 0.1 * br; ctx.save(); ctx.translate(sd * 22, 120); ctx.scale(sd * ex, 1 + 0.06 * br);
-        const p = () => { ctx.beginPath(); ctx.moveTo(18, 10); ctx.bezierCurveTo(60, -30, 130, -6, 170, 90); ctx.bezierCurveTo(210, 190, 226, 330, 210, 420); ctx.bezierCurveTo(150, 400, 80, 420, 30, 440); ctx.bezierCurveTo(sd > 0 ? 70 : 20, 330, sd > 0 ? 80 : 14, 160, 18, 10); ctx.closePath(); };
-        p(); ctx.fillStyle = rg(ctx, 110, 200, 10, 260, [[0, `rgba(150,200,255,${0.26 * a})`], [1, `rgba(60,100,190,${0.18 * a})`]]); ctx.fill(); ctx.strokeStyle = `rgba(180,220,255,${0.55 * a})`; ctx.lineWidth = 2.5; ctx.stroke();
-        ctx.save(); p(); ctx.clip(); ctx.strokeStyle = `rgba(190,225,255,${0.28 * a})`; ctx.lineWidth = 2; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(14, 30 + k * 6); ctx.quadraticCurveTo(70 + k * 10, 120 + k * 40, 110 + k * 16, 200 + k * 46); ctx.stroke(); } ctx.restore();
+    // two lungs that inflate on the breath (br 0..1): the right lung (viewer's left) in three lobes, the left lung in two
+    // with the notch for the heart; the windpipe and a branching bronchial tree
+    if (a <= 0.01) return; ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const sd of [-1, 1]) { const ex = 1 + 0.1 * br; ctx.save(); ctx.translate(sd * 22, 120); ctx.scale(sd * ex, 1 + 0.07 * br);
+        const notch = sd > 0;   // the cardiac notch on his left lung
+        const p = () => { ctx.beginPath(); ctx.moveTo(18, 10); ctx.bezierCurveTo(60, -30, 130, -6, 170, 90); ctx.bezierCurveTo(210, 190, 226, 330, 210, 420); ctx.bezierCurveTo(150, 400, 80, 420, 30, 440);
+            if (notch) { ctx.bezierCurveTo(60, 380, 110, 330, 70, 270); ctx.bezierCurveTo(40, 230, 20, 160, 18, 10); } else ctx.bezierCurveTo(20, 330, 14, 160, 18, 10); ctx.closePath(); };
+        p(); ctx.fillStyle = rg(ctx, 120, 220, 10, 280, [[0, `rgba(170,210,255,${(0.24 + 0.1 * br) * a})`], [0.7, `rgba(80,120,200,${0.2 * a})`], [1, `rgba(40,70,150,${0.3 * a})`]]); ctx.fill();
+        ctx.save(); p(); ctx.clip();
+        // the fissures between the lobes
+        ctx.strokeStyle = `rgba(20,40,100,${0.55 * a})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(40, 120); ctx.bezierCurveTo(100, 200, 170, 300, 230, 360); ctx.stroke();
+        if (!notch) { ctx.beginPath(); ctx.moveTo(90, 190); ctx.quadraticCurveTo(160, 196, 240, 180); ctx.stroke(); }
+        ctx.strokeStyle = `rgba(210,235,255,${0.35 * a})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(40, 116); ctx.bezierCurveTo(100, 196, 170, 296, 230, 356); ctx.stroke();
+        // alveolar texture: faint stipple in rows (fixed pattern)
+        ctx.fillStyle = `rgba(200,230,255,${0.12 * a})`; for (let y = 20; y < 440; y += 22) for (let x = 20 + (y % 44 ? 11 : 0); x < 230; x += 22) { ctx.beginPath(); ctx.arc(x, y, 3.2, 0, TAU); ctx.fill(); }
+        // the bronchial tree, branching twice
+        const tree = (x, y, ang, len, w, d) => { const x1 = x + Math.cos(ang) * len, y1 = y + Math.sin(ang) * len; ctx.strokeStyle = `rgba(190,225,255,${(0.2 + 0.08 * d) * a})`; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x1, y1); ctx.stroke();
+            if (d > 0) { tree(x1, y1, ang - 0.45, len * 0.72, w * 0.7, d - 1); tree(x1, y1, ang + 0.4, len * 0.7, w * 0.7, d - 1); } };
+        tree(20, 40, 1.0, 70, 8, 3);
+        ctx.restore();
+        p(); ctx.strokeStyle = `rgba(190,225,255,${0.6 * a})`; ctx.lineWidth = 2.5; ctx.stroke();
         ctx.restore(); }
-    // the windpipe
-    ctx.strokeStyle = `rgba(190,225,255,${0.4 * a})`; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(0, 120); ctx.moveTo(0, 120); ctx.quadraticCurveTo(-20, 140, -50, 160); ctx.moveTo(0, 120); ctx.quadraticCurveTo(20, 140, 50, 160); ctx.stroke();
+    // the windpipe with its cartilage rings, splitting into the two bronchi
+    ctx.strokeStyle = `rgba(190,225,255,${0.4 * a})`; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(0, 120); ctx.moveTo(0, 120); ctx.quadraticCurveTo(-20, 140, -50, 160); ctx.moveTo(0, 120); ctx.quadraticCurveTo(20, 140, 50, 160); ctx.stroke();
+    ctx.strokeStyle = `rgba(230,245,255,${0.4 * a})`; ctx.lineWidth = 2; for (let y = -100; y < 115; y += 16) { ctx.beginPath(); ctx.moveTo(-9, y); ctx.quadraticCurveTo(0, y + 4, 9, y); ctx.stroke(); }
     ctx.restore();
 }
 function pv3Kidneys(ctx, a, fire, t) {
@@ -161,21 +184,21 @@ function pv3Muscles(ctx, k, t) {
     const q = 0.75 + 0.25 * Math.sin(t * 41);
     for (const sd of [-1, 1]) {
         // trapezius: from the neck out to the shoulder point
-        for (let i = 0; i < 9; i++) { const f = i / 8; ctx.strokeStyle = `rgba(255,${Math.round(110 + 60 * f)},80,${0.3 * k * q})`; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(sd * (38 + 6 * f), -150 + 70 * f); ctx.quadraticCurveTo(sd * (120 + 40 * f), -60 + 30 * f, sd * (230 + 20 * f), -10 + 20 * f); ctx.stroke(); }
+        for (let i = 0; i < 9; i++) { const f = i / 8; ctx.strokeStyle = `rgba(255,${Math.round(110 + 60 * f)},80,${0.2 * k * q})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(sd * (38 + 6 * f), -150 + 70 * f); ctx.quadraticCurveTo(sd * (120 + 40 * f), -60 + 30 * f, sd * (230 + 20 * f), -10 + 20 * f); ctx.stroke(); }
         // deltoid
-        for (let i = 0; i < 7; i++) { const f = i / 6; ctx.strokeStyle = `rgba(255,140,90,${0.26 * k * q})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(sd * (220 + 40 * f), 10); ctx.quadraticCurveTo(sd * (300 + 10 * f), 70, sd * (276 + 4 * f), 180); ctx.stroke(); }
+        for (let i = 0; i < 7; i++) { const f = i / 6; ctx.strokeStyle = `rgba(255,140,90,${0.1 * k * q})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(sd * (220 + 40 * f), 10); ctx.quadraticCurveTo(sd * (300 + 10 * f), 70, sd * (276 + 4 * f), 180); ctx.stroke(); }
         glow(ctx, sd * 180, -40, 160, '#ff6a3a', 0.35 * k);
     }
     ctx.restore();
 }
 // ---------------------------------------------------------------- the signal and the blood
 // the alarm signal: a bright comet along PV3_SIG, u 0..1
-function pv3Signal(ctx, u, a) {
+function pv3Signal(ctx, u, a, fl = 0) {
     if (a <= 0.01 || u <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (const P of PV3_SIG) { const u1 = clamp(u), u0 = Math.max(0, u1 - 0.22);
         pv3PolyPart(ctx, P, 0, u1, 60); ctx.strokeStyle = `rgba(255,200,120,${0.22 * a})`; ctx.lineWidth = 6; ctx.stroke();
         pv3PolyPart(ctx, P, u0, u1, 24); ctx.strokeStyle = `rgba(255,236,190,${0.9 * a})`; ctx.lineWidth = 5; ctx.stroke();
-        if (u < 1) { const p = pv3PolyAt(P, u1); glow(ctx, p[0], p[1], 46, '#fff0c8', a); glow(ctx, p[0], p[1], 120, '#ffb050', 0.55 * a); } }
+        if (u < 1) { const p = pv3PolyAt(P, u1); glow(ctx, p[0], p[1], 40 + 30 * fl, '#fff0c8', a * (0.75 + 0.25 * fl)); glow(ctx, p[0], p[1], 100 + 80 * fl, '#ffb050', (0.4 + 0.4 * fl) * a); } }
     ctx.restore();
 }
 // the vessels (faint red arteries, blue veins); g 0..1 = how gold the blood has turned
@@ -191,6 +214,38 @@ function pv3Adrenaline(ctx, age, a, t) {
     for (const p of PV3_PART) { const s = (age - p.d) * p.v; if (s <= 0) continue; const loops = s / p.L, u = loops % 1, fade = loops < 1 ? 1 : 0.7;
         const q = pv3PolyAt(p.P, u), x = q[0] + p.jx * 0.4 + 3 * Math.sin(t * 7 + p.ph), y = q[1] + p.jy * 0.4;
         const inV = s < 330 ? 0.45 : 1; glow(ctx, x, y, 17 * p.s, '#ffb83a', 0.55 * a * fade * inV); ctx.fillStyle = `rgba(255,232,160,${0.9 * a * fade * inV})`; ellipse(ctx, x, y, 3 * p.s, 3 * p.s); ctx.fill(); }
+    ctx.restore();
+}
+// ---------------------------------------------------------------- the nerves: the vagus and the sympathetic chain
+// the sympathetic chain: a string of ganglia either side of the spine, from the neck to the abdomen. sy = the signal's
+// current height (torso units): the ganglia it has reached stay lit, the one it is passing flashes
+const PV3_GANG = (() => { const out = []; for (let y = -120; y <= 640; y += 38) out.push(y); return out; })();
+function pv3Nerves(ctx, a, sy, flash, t) {
+    if (a <= 0.01) return; ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // the vagus nerves: from the brainstem down beside the carotids, behind the heart, into the abdomen (pale, quiet)
+    for (const sd of [-1, 1]) { const P = pv3Curve([[sd * 14, -250], [sd * 40, -120], [sd * 46, 40], [sd * 34, 200], [sd * 20, 360], [sd * 30, 520], [sd * 60, 640]], 8);
+        pv3PolyPart(ctx, P, 0, 1, 50); ctx.strokeStyle = `rgba(240,230,190,${0.3 * a})`; ctx.lineWidth = 3; ctx.stroke();
+        // fine branches to the heart and lungs
+        for (const [u, dx, dy] of [[0.45, 60, 20], [0.52, -50, 30], [0.62, 70, 10]]) { const q = pv3PolyAt(P, u); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.quadraticCurveTo(q[0] + dx * 0.5 * sd, q[1] + dy, q[0] + dx * sd, q[1] + dy * 2); ctx.stroke(); } }
+    // the sympathetic chains
+    for (const sd of [-1, 1]) { const x = sd * 50;
+        ctx.strokeStyle = `rgba(255,214,150,${0.28 * a})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x, PV3_GANG[0]); ctx.lineTo(x, PV3_GANG[PV3_GANG.length - 1]); ctx.stroke();
+        for (const gy of PV3_GANG) { const reached = sy >= gy, near = Math.exp(-Math.abs(sy - gy) / 24) * flash, k = (reached ? 0.55 : 0) + near;
+            // a short ramus from each ganglion toward the spinal cord
+            ctx.strokeStyle = `rgba(255,214,150,${(0.22 + 0.5 * k) * a})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(sd * 22, gy - 8); ctx.stroke();
+            if (k > 0.05) glow(ctx, x, gy, 18 + 26 * near, '#ffc070', clamp(k) * 0.8 * a);
+            ctx.fillStyle = `rgba(255,${Math.round(lerp(214, 246, clamp(k)))},${Math.round(lerp(150, 210, clamp(k)))},${(0.4 + 0.6 * clamp(k)) * a})`; ellipse(ctx, x, gy, 6.5, 9); ctx.fill(); } }
+    ctx.restore();
+}
+// branching vessels: intercostal arteries along the ribs, renal vessels, small twigs at the ends of the limb arteries
+const PV3_BRANCH = (() => { const out = [], r = rngFrom(919);
+    for (let i = 0; i < 9; i++) { const y0 = 130 + i * 44; for (const sd of [-1, 1]) { const w = 160 + i * 12; out.push(pv3Curve([[sd * 10, y0 + 40], [sd * w * 0.5, y0 + 26], [sd * w * 0.95, y0 + 60]], 6)); } }
+    for (const sd of [-1, 1]) out.push(pv3Curve([[sd * 4, 690], [sd * 60, 684], [sd * 100, 690]], 4));
+    for (const P0 of [[-300, 560], [300, 560], [-120, 1180], [120, 1180], [-44, -330], [44, -330]]) for (let k = 0; k < 3; k++) { const a = r() * TAU, L = 30 + r() * 40; out.push([P0, [P0[0] + Math.cos(a) * L, P0[1] + Math.sin(a) * L]]); }
+    return out; })();
+function pv3Branches(ctx, a, g) {
+    if (a <= 0.01) return; ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const P of PV3_BRANCH) { pv3PolyPart(ctx, P, 0, 1, 14); ctx.strokeStyle = col(ttHex(mix('#e0505a', '#ffcf6a', g)), 0.22 * a); ctx.lineWidth = 2.4; ctx.stroke(); }
     ctx.restore();
 }
 // ---------------------------------------------------------------- a small elegant label (screen space)

@@ -216,19 +216,81 @@ const PW_W2_S = [[0, { browIn: 0.7, browUp: 0.5, wide: 0.3, lookX: 0.5, lookY: -
     [1.39, { lookX: -0.05 }],
     [1.46, { lookX: 0.7, lookY: -0.1, yaw: 0.12, wide: 0.45, browUp: 0.72, jaw: 0.05, press: 0.15, pitch: 0 }, { shape: 'snap' }],
     [1.85, { lookX: 0.62, yaw: 0.26, roll: 0.03, wide: 0.32 }]];
+// V3 (user: "shorten the solo soldier moment ... a small, genuine human interaction"): the friend comes in at 5.538.
+// W2 is now a two-shot: he bumps the soldier's shoulder with his own (beat 2, 6.000), pulls a ration chocolate bar from his
+// chest pocket and snaps it in two (beat 3, 6.461), holds out half; the soldier looks at it, at him, and takes it (beat 4,
+// 6.923); a reluctant grin, the friend's wide one. The hand on the shoulder and the eye contact follow in W3.
+// the chocolate: a dark bar in an olive paper sleeve with crumpled foil at the torn end. (x, y) its middle, a angle, w length px
+function pwChoc(ctx, x, y, a, w, o = {}) {
+    const h = w * 0.42; ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.lineJoin = 'round';
+    ctx.fillStyle = 'rgba(30,18,10,0.3)'; ctx.fillRect(-w / 2 + 3, -h / 2 + 4, w, h);
+    const bx = o.end > 0 ? w / 2 : -w / 2, dir = o.end > 0 ? -1 : 1;   // the broken end (no sleeve there)
+    // the chocolate itself: two squares showing, a scored line, the broken edge jagged
+    ctx.fillStyle = '#4a2814'; ctx.strokeStyle = '#1e0e06'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2);
+    if (o.end) { for (let k = 0; k <= 4; k++) ctx.lineTo(bx + (k % 2 ? -dir * 4 : 0), -h / 2 + h * k / 4); } else ctx.lineTo(w / 2, h / 2);
+    ctx.lineTo(-w / 2, h / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(120,70,40,0.8)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-w * 0.05, -h / 2 + 3); ctx.lineTo(-w * 0.05, h / 2 - 3); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,220,190,0.25)'; ctx.fillRect(-w / 2 + 3, -h / 2 + 3, w - 6, h * 0.18);
+    // the sleeve over the other end, with the foil peeking out
+    const sw = w * 0.55, sx = o.end > 0 ? -w / 2 - 2 : (o.end < 0 ? w / 2 - sw + 2 : -w / 2 - 2);
+    ctx.fillStyle = '#c8c4bc'; ctx.beginPath(); ctx.moveTo(sx + (o.end > 0 ? sw : 0), -h / 2 - 2); for (let k = 0; k <= 5; k++) ctx.lineTo(sx + (o.end > 0 ? sw : 0) + (k % 2 ? 3 : -3) * (o.end > 0 ? 1 : -1) + (o.end > 0 ? 4 : -4), -h / 2 - 2 + (h + 4) * k / 5); ctx.lineTo(sx + (o.end > 0 ? sw : 0), h / 2 + 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#5e6a3a'; ctx.strokeStyle = '#26281a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(sx, -h / 2 - 2, sw, h + 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#d8cfa8'; ctx.fillRect(sx + sw * 0.18, -h * 0.16, sw * 0.64, h * 0.32);
+    ctx.restore();
+}
+const PW_W2_ES = [[0, { browIn: 0.7, browUp: 0.5, wide: 0.25, lookX: 0.35, lookY: -0.1, yaw: 0.14, jaw: 0.08, pupil: 0.35, sweat: 0.3, press: 0.3 }],
+    [0.46, { lookX: 0.7, yaw: 0.22, wide: 0.4, browUp: 0.7, press: 0 }, { shape: 'snap' }],                       // the bump: who's that
+    [0.62, { lookX: 0.6, browIn: 0.55, browUp: 0.55, wide: 0.1, roll: 0.03 }, { shape: 'settle' }],
+    [0.95, { lookX: 0.45, lookY: 0.45, pitch: 0.08, yaw: 0.16, browUp: 0.5, browIn: 0.6 }, { shape: 'settle' }],   // looks down at the offered half
+    [1.22, { lookX: 0.62, lookY: -0.1, pitch: 0, yaw: 0.22, browIn: 0.45, browUp: 0.62 }, { shape: 'settle' }],     // at him: really?
+    [1.45, Object.assign({}, PW_EX.nervS, { smile: 0.3, lookX: 0.4, lookY: 0.3, yaw: 0.16, roll: 0.05, browIn: 0.4, pitch: 0.05 }), { shape: 'settle' }],
+    [1.85, Object.assign({}, PW_EX.nervS, { smile: 0.5, cheek: 0.3, shut: 0.4, lookX: 0.6, lookY: -0.1, yaw: 0.22, roll: 0.06, browIn: 0.3, pitch: -0.02 })]];
+const PW_W2_EF = [[0, Object.assign({}, PW_EX.nervF, { smile: 0.45, yaw: -0.22, lookX: -0.55, lookY: 0.1, roll: -0.03 })],
+    [0.46, Object.assign({}, PW_EX.warmF, { smile: 0.7, yaw: -0.26, lookX: -0.6, roll: -0.06 }), { shape: 'settle' }],
+    [0.78, Object.assign({}, PW_EX.nervF, { smile: 0.5, lookX: -0.15, lookY: 0.55, pitch: 0.1, yaw: -0.12 }), { shape: 'settle' }],   // looks down at the bar
+    [0.98, Object.assign({}, PW_EX.warmF, { smile: 0.66, lookX: -0.62, lookY: 0.05, yaw: -0.24, pitch: 0, browUp: 0.45 }), { shape: 'settle' }],
+    [1.4, Object.assign({}, PW_EX.warmF, { smile: 0.85, cheek: 0.62, squint: 0.35, yaw: -0.2, lookX: -0.55, roll: -0.08 }), { shape: 'settle' }],
+    [1.85, Object.assign({}, PW_EX.warmF, { smile: 0.82, cheek: 0.6, squint: 0.3, yaw: -0.2, lookX: -0.55, roll: -0.06 })]];
 shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
-    const cam = stCam([[0, { x: 10, y: 0, z: 1.0, r: 0.004 }], [dur, { x: -8, y: 8, z: 1.08, r: 0 }]], lt, t, 0.004);
-    pwBg(ctx, cam, t, 'w2bg', { blur: 2.5, sc: 1.7, dx: -350, dy: -200, depth: 0.45, war: { dust: 0.3 } });
-    layer(ctx, cam, 0.7, () => pwSmoke(ctx, t, { y: 500, h: 700, a: 0.34, seed: 9 }));
-    // fast, shallow breathing that shows in the shoulders and chest; the flinch, then the long breath out after he swallows
-    const br = 0.5 + 0.5 * Math.sin(lt * TAU * 1.45), fl = hit(lt, 0.49, 0.05, 0.35), out = pwSt(lt, 1.0, 1.3) * (1 - pwSt(lt, 1.4, 1.75)), turn = pwSt(lt, 1.42, 1.8);
-    const ex = azEx(PW_W2_S, lt, [0.2, 1.12]);
-    stCU(ctx, cam, { P: PW_SOLDIER, ex, Lt: PW_LT.dustR, t, cx: 520 + 10 * turn, cy: 830 + 14 * fl + 10 * out, s: 1.85, twist: 0.08 + 0.1 * turn, lean: -0.012 * fl + 0.008 * Math.sin(lt * 2.1), armL: null, armR: null,
-        shrugL: 0.14 * br + 0.5 * fl - 0.18 * out, shrugR: 0.12 * br + 0.55 * fl - 0.16 * out, head: { dx: 0, dy: 14 * fl }, breath: br * (1 - 0.5 * out), breathK: 2.2 });
-    pwTrickle(ctx, lt, 0.44, 700, -40, 1320, { n: 30, w: 70, seed: 7 });
-    pwDayLight(ctx, t, { fire: 1.25, px: 520, py: 830, pr: 700, face: 0.5 });
-    pwAsh(ctx, t, { n: 44, pale: 1, avoid: [[520, 830, 360, 430]] });
-}, { post: { grade: PW_GRADE, vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'W2 afraid: grit, a swallow, footsteps' });
+    const b = BM.beat, BUMP = b, SNAP = 2 * b, TAKE = 3 * b;   // 0.4615, 0.923, 1.385 (6.000, 6.461, 6.923)
+    const cam = stCam([[0, { x: -10, y: 10, z: 1.0, r: 0.003 }], [dur, { x: 8, y: -6, z: 1.06, r: 0 }]], lt, t, 0.003);
+    pwBg(ctx, cam, t, 'w2bg', { blur: 2.5, sc: 1.3, dx: -60, dy: -280, depth: 0.5, war: { dust: 0.3 } });
+    layer(ctx, cam, 0.75, () => pwSmoke(ctx, t, { y: 600, h: 600, a: 0.3, seed: 9 }));
+    // the friend walks in from the right (footfalls on the kicks), then the shoulder bump; the soldier rocks with it
+    const walk = 1 - pwSt(lt, 0.1, BUMP), bump = hit(lt, BUMP, 0.06, 0.3), rock = pwSpring(lt, BUMP + 0.03, 2.2, 0.28), snap = hit(lt, SNAP, 0.02, 0.12);
+    const enter = easeOut(clamp(lt / BUMP)), bob = walk * Math.abs(Math.sin(lt / b * Math.PI)) * 10, br = 0.5 + 0.5 * Math.sin(lt * TAU * 1.3);
+    const relax = pwSt(lt, TAKE + 0.05, TAKE + 0.45);
+    const oS = { x: 372 - 14 * bump + 6 * rock, y: 1390, s: 0.84, lean: 0.02 - 0.035 * bump + 0.012 * rock, twist: 0.08 + 0.06 * pwSt(lt, BUMP, BUMP + 0.3) };
+    const oF = { x: lerp(1020, 744, enter) - 18 * bump, y: 1346 - bob, s: 0.88, lean: -0.03 - 0.05 * bump, twist: -0.14 };
+    const Gs = st2TorsoPts(PW_SOLDIER, { twist: oS.twist }), Gf = st2TorsoPts(PW_FRIEND, { twist: oF.twist });
+    // the bar's path: pocket (left chest, screen right) -> both hands -> snapped -> half held out to him
+    const out = pwSt(lt, 0.3, 0.62), meet = pwSt(lt, 0.55, 0.78), spl = pwSt(lt, SNAP, SNAP + 0.1), offer = pwSt(lt, SNAP + 0.18, SNAP + 0.42), take = pwSt(lt, TAKE - 0.1, TAKE + 0.02), back = pwSt(lt, TAKE + 0.1, TAKE + 0.45);
+    const fx = st2Inv(oF, 560, 1610), sxT = st2Inv(oS, 560, 1610);   // where the half changes hands (screen 560, 1610)
+    const fR = [lerp(lerp(Gf.R.joint[0] - 70, Gf.R.joint[0] - 40, out), lerp(28, 120, spl), meet), lerp(lerp(150, 330, out), lerp(300, 330, spl), meet)];
+    const fL = [lerp(lerp(Gf.L.joint[0] - 20, -36, meet), lerp(-150, fx[0], offer), spl), lerp(lerp(600, 300, meet), lerp(310, fx[1], offer), spl) - 20 * take];
+    const fLb = [lerp(fL[0], Gf.L.joint[0] - 10, back), lerp(fL[1], 600, back)];
+    const armFR = { hand: fR, ang: lerp(Math.PI * 0.9, Math.PI + 0.1 - 0.35 * spl, meet), curl: [0.6, 0.62, 0.62, 0.66], tcurl: 0.5, tang: 0.5, bend: 0.6 };
+    const armFL = { hand: fLb, ang: lerp(lerp(Math.PI / 2, 0.05, meet), lerp(0.4 * spl, -0.1, offer), spl), curl: [0.55, 0.6, 0.62, 0.66].map(c => lerp(c, 0.32, back)), tcurl: 0.45, tang: 0.5, bend: lerp(-0.8, 0.9, meet) };
+    // the soldier: his near hand comes up from his side and takes the half
+    const sR = [lerp(Gs.R.joint[0] + 10, sxT[0] + 18, take), lerp(600, sxT[1] + 6, take) - 30 * back];
+    const armSR = { hand: sR, ang: lerp(Math.PI / 2, Math.PI * 0.95, take), curl: [0.3, 0.35, 0.4, 0.42].map(c => lerp(c, 0.62, pwSt(lt, TAKE - 0.03, TAKE + 0.08))), tcurl: lerp(0.25, 0.5, take), tang: 0.45, bend: -0.7 };
+    const exS = azEx(PW_W2_ES, lt, [0.2, 1.7]), exF = azEx(PW_W2_EF, lt, [0.35, 1.25]);
+    layer(ctx, cam, 1, () => {
+        stFig(ctx, Object.assign({ P: PW_FRIEND, ex: exF, Lt: PW_LT.dustR, t, armL: armFL, armR: armFR, shrugL: 0.1 * bump, shrugR: 0.12 * snap, head: { dx: -10 * bump + 4 * rock, dy: bob * 0.3 }, breathK: 1.2 }, oF));
+        // the bar: whole in one hand, then in both, then the two halves; his half leaves with his hand
+        const P = (o, h, dx = 0, dy = 0) => st2Pt(o, h[0] + dx, h[1] + dy), w = 58;
+        if (lt > 0.3 && spl < 0.02) { const q = P(oF, fR, 0, -30); pwChoc(ctx, q[0] - 18 * meet, q[1] + 8, -0.1, w * 1.7, {}); }
+        else if (spl >= 0.02) { const qR = P(oF, fR, -6, -26); pwChoc(ctx, qR[0], qR[1] + 6, -0.2 * spl, w * 0.9, { end: -1 });
+            if (take < 0.95) { const qL = P(oF, fL, 6, -26); pwChoc(ctx, qL[0], qL[1] + 6, 0.25 * spl - 0.1 * offer, w * 0.9, { end: 1 }); } }
+        stFig(ctx, Object.assign({ P: PW_SOLDIER, ex: exS, Lt: PW_LT.dustR, t, armL: undefined, armR: armSR, shrugL: 0.16 * br * (1 - relax) + 0.3 * bump, shrugR: 0.14 * br * (1 - relax) + 0.35 * bump - 0.1 * relax,
+            head: { dx: 8 * rock, dy: -4 * bump }, breath: br, breathK: 1.6 - 0.6 * relax }, oS));
+        if (take >= 0.95) { const q = P(oS, sR, -10, -22); pwChoc(ctx, q[0], q[1] + 6, -0.15 - 0.2 * back, w * 0.9, { end: 1 }); }
+        // crumbs from the snap
+        if (lt > SNAP && lt < SNAP + 0.5) { const a = lt - SNAP, c = P(oF, [28, 300]); ctx.fillStyle = '#3a1e0e'; for (let i = 0; i < 7; i++) { const h1 = hash(i * 3.1 + 2), h2 = hash(i * 5.3 + 1); ctx.fillRect(c[0] + (h1 - 0.5) * 50 + (h1 - 0.5) * 120 * a, c[1] + 1600 * a * a * (0.6 + 0.6 * h2) - 60 * a * h2, 3 + 3 * h2, 3 + 2 * h1); } }
+    });
+    pwDayLight(ctx, t, { px: 560, py: 1100, pr: 820, face: 0.5 });
+    pwAsh(ctx, t, { n: 40, pale: 1, avoid: [[372, 1130, 200, 230], [744, 1080, 200, 230]] });
+}, { post: { grade: PW_GRADE, vig: 0.85, grain: 0.075, bloom: 0.1 }, name: 'W2 the friend: a shoulder bump, a chocolate bar snapped in two' });
 
 // ---------------------------------------------------------------- W3 (7.385): his friend. He steps in; the hand lands on the shoulder on
 // beat 2 (7.846, the clap); a startle, then eye contact; the friend nods and squeezes twice (8.308, 8.538); the soldier's
