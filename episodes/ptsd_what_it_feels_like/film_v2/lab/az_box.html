@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/st_lib.js"></script>
+<script src="../src/az_box.js"></script>
+<script>
+window.ready = (async () => { const f = new FontFace('Inter', 'url(../assets/fonts/Inter-VF.ttf)', { weight: '100 900' }); await f.load(); document.fonts.add(f); })();
+const ctx = document.getElementById('c').getContext('2d');
+window.renderFrame = function (t) {
+  const h = decodeURIComponent(location.hash.slice(1) || 'box:{}'); const ci = h.indexOf(':'); const a = JSON.parse(h.slice(ci + 1) || '{}');
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#56606e'], [0.45, '#3a404a'], [0.46, '#2a1810'], [1, '#140a06']]); ctx.fillRect(0, 0, W, H);
+  const o = Object.assign({ x: 540, y: 1180, s: 34, az: -0.4, el: 0.45, f: 70, t, lid: 1.82, rise: 1, phi: 0.6, key: t * 0.8 }, a);
+  const oo = a.look ? azbAim(o, a.look, 540, a.ty || 900) : o; azMusicBox2(ctx, oo);
+  ctx.font = '700 28px Inter'; ctx.fillStyle = '#fff'; ctx.fillText(JSON.stringify(a), 30, 60);
+};
+</script></body></html>

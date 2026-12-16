@@ -24,3 +24,35 @@ C Two Realities).
   quality."
 - **Gate:** deliver `PTSD_FINAL.wav`, `PTSD_OPENING_PREVIEW_15S_1080P60.mp4`, `PTSD_OPENING_CONTACT_SHEET.png`.
   "Do not render the remaining film until I approve the opening preview."
+
+## 2026-12-16 · brief 3 (PTSD V2 — WAR VETERAN), after the V1 opening preview
+- "I APPROVE THE CURRENT ANIMATION STYLE. I genuinely like the visual direction, character designs, lighting,
+  birthday environment and overall presentation. However, I want to change the underlying story."
+- The cause is no longer a car accident: he is a military veteran; five years ago he lost a close friend in a war.
+  Fictional and human-centred. "Do not associate it with a specific real-world conflict. Avoid national flags,
+  political symbolism and the glorification of warfare. Focus on fear, loss, friendship, memory and recovery."
+- Keep unchanged: soundtrack, father and daughter designs, birthday environment, illustration style, lighting and
+  grade, PTSD title design, narrator voice, pipeline. "Do not restart the entire project. Create a separate V2 and
+  preserve V1." → `film_v2/` (V1 stays in `film/`).
+- New narration, only line: "He came home from war five years ago. But part of him never left." "Allow sufficient
+  time for natural pronunciation."
+- Opening: softer, more affectionate smile; eye contact with his daughter; in his eyes "distant orange flashes and
+  the silhouette of a ruined building" instead of headlights; the car sequence is completely replaced by a detailed
+  war-torn street, the same man five years younger in a dusty uniform ("immediately recognizable through his
+  eyebrows, eyes, facial structure and hair"), his closest friend with "a faded red wristband", a hand on the
+  shoulder and a nervous smile, a distant explosion, dust, "Their fingertips almost touch. The memory cuts away
+  before they make contact." "No graphic injuries. No gore. No action-movie spectacle."
+- Captions: "Five years earlier." / "They promised to go home together." / "Only one came home." /
+  "His heart starts racing."
+- Match cut from his outstretched hand to his trembling hand at the table; "improve the physical tension in his
+  fingers"; he lowers head and shoulders; "His daughter looks confused and concerned."
+- Rest of film (after approval): body response 15–22; main flashback 22–38 with match cuts (candles → burning
+  buildings, confetti → ash, daughter's hand → friend's hand, red balloon ribbon → red wristband), captions "He's
+  not just remembering the war." / "For a moment, he's back there."; 38–46 "Dad?", a tear; 46–56 the reaching
+  composition again, sleeve becomes her yellow dress, he takes her hand, "He's home." / "He's safe."; 56–62.6 hug,
+  framed photo of him and his friend (red wristband), pullback, "The war ended for him years ago." / "The memories
+  didn't." / "PTSD is treatable."
+- "Do not make the war scenes look like a slideshow. Do not use basic silhouettes as primary characters. Do not
+  rely on camera shake to create movement."
+- **Gate:** `PTSD_WAR_V2_OPENING_PREVIEW_15S_1080P60.mp4`; compare against the V1 opening; stop and wait for
+  approval before the complete episode.
