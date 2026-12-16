@@ -49,9 +49,17 @@ function pv4bPaw(ctx, o) {
             ctx.strokeStyle = col(mix(S.base, S.dark, 0.62), 0.8); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.quadraticCurveTo(p1[0], p1[1], p2[0], p2[1]); ctx.stroke(); }
         for (const [m, a, r, k] of creases) { ctx.strokeStyle = col(mix(S.base, S.dark, 0.55), 0.55 * k); ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(m[0] - r * 0.9, m[1], r * 1.15, a - 0.55, a + 0.55); ctx.stroke(); }
         // soft knuckle dimples and a little warmth in the fingertips
-        for (let i = 0; i < 4; i++) { ctx.fillStyle = col(mix(S.base, S.dark, 0.5), 0.2); ctx.beginPath(); ctx.ellipse(PV4B_PAW.bx[i] - 3, PV4B_PAW.by[i], 3.2, 4.2, 0, 0, TAU); ctx.fill(); }
-        for (let i = 1; i < tips.length; i++) { const e = tips[i]; ctx.fillStyle = col(S.lip, 0.16); ctx.beginPath(); ctx.arc(e[0] - 1, e[1], 6.5, 0, TAU); ctx.fill(); }
+        if (!o.adult) for (let i = 0; i < 4; i++) { ctx.fillStyle = col(mix(S.base, S.dark, 0.5), 0.2); ctx.beginPath(); ctx.ellipse(PV4B_PAW.bx[i] - 3, PV4B_PAW.by[i], 3.2, 4.2, 0, 0, TAU); ctx.fill(); }
+        if (!o.adult) for (let i = 1; i < tips.length; i++) { const e = tips[i]; ctx.fillStyle = col(S.lip, 0.16); ctx.beginPath(); ctx.arc(e[0] - 1, e[1], 6.5, 0, TAU); ctx.fill(); }
     }
+    if (o.adult && part !== 'base') {     // a grown hand: the knuckle line, a crease at each middle joint, nail hints
+        ctx.strokeStyle = col(mix(S.base, S.dark, 0.6), 0.6); ctx.lineWidth = 1.7;
+        for (let i = 0; i < 4; i++) { const A = fing[i * 2], B = fing[i * 2 + 1], r = PV4B_PAW.r[i];
+            ctx.beginPath(); ctx.arc(A[0] + 2, A[1], r * 0.95, -1.15, 1.15); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(A[3] - 1.5, A[4] - r * 0.6); ctx.lineTo(A[3] - 1.5, A[4] + r * 0.6); ctx.moveTo(A[3] + 2, A[4] - r * 0.45); ctx.lineTo(A[3] + 2, A[4] + r * 0.45); ctx.stroke();
+            const a = Math.atan2(B[4] - A[4], B[3] - A[3]), L = Math.hypot(B[3] - A[3], B[4] - A[4]); if (L > 9) { ctx.save(); ctx.translate(B[3] - Math.cos(a) * 3, B[4] - Math.sin(a) * 3); ctx.rotate(a); ctx.fillStyle = col(mix(S.light, '#ffffff', 0.3), 0.75); ctx.beginPath(); ctx.ellipse(0, 0, 6.5, r * 0.62, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = col(mix(S.base, S.dark, 0.6), 0.55); ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore(); ctx.strokeStyle = col(mix(S.base, S.dark, 0.6), 0.6); ctx.lineWidth = 1.7; } }
+        // tendons fanning faintly from the wrist to the knuckles
+        ctx.strokeStyle = col(mix(S.base, S.dark, 0.5), 0.22); ctx.lineWidth = 2.2; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(18, PV4B_PAW.by[i] * 0.35); ctx.lineTo(PV4B_PAW.bx[i] - 12, PV4B_PAW.by[i] * 0.95); ctx.stroke(); } }
     if (part !== 'fingers' && !o.noThumb) { ctx.strokeStyle = col(mix(S.base, S.dark, 0.5), 0.45); ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(22, -22, 15, 0.5, 1.7); ctx.stroke(); }     // the fold at the thumb's root
     ctx.restore();
     return { len: 124 * (o.s || 1) };
@@ -209,9 +217,9 @@ const PE_E13_MIA = [[0, { smile: 0.5, cheek: 0.4, squint: 0.1, browUp: 0.6, look
 shot(PE_T.wide, PE_T.tag, (ctx, lt, t, dur) => {
     // the table sits lower in this framing and the cake stands to the right, so their arms are in view above the caption
     const cam = stCam([[0, { x: 76, y: 90, z: 1.52, r: 0.004 }], [dur, { x: 60, y: 98, z: 1.43, r: 0 }]], lt, t, 0.003), TY = 290;
-    const room = { warm: 1, popT: 0, lit: 7, t, guests: true, cakeX: 930 };
+    const room = { warm: 1, popT: 0, lit: 7, t, guests: true, cakeX: 1010 };
     soft(ctx, 'pe13bg', 2, x => layer(x, cam, 0.6, () => ptRoomBack(x, t, room)));
-    const inU = easeOut(pv4bLin(lt, -0.2, 0.5), 2), armM = easeInOut(pv4bLin(lt, -0.12, 0.44), 2), land = pv4bSt(lt, 0.42, 0.52), gk = pv4bSt(lt, 0.52, 0.85), armD = easeInOut(pv4bLin(lt, 0.2, 0.75), 2), wrap = pv4bSt(lt, 0.66, 0.92), headD = easeInOut(pv4bLin(lt, 0.6, 1.2), 2);
+    const inU = easeOut(pv4bLin(lt, -0.2, 0.5), 2), armM = easeInOut(pv4bLin(lt, -0.12, 0.44), 2), land = pv4bSt(lt, 0.42, 0.52), gk = pv4bSt(lt, 0.52, 0.85), armD = easeInOut(pv4bLin(lt, 0.2, 0.82), 2), wrap = pv4bSt(lt, 0.74, 0.98), headD = easeInOut(pv4bLin(lt, 0.6, 1.2), 2);
     const sq = pv4bSt(lt, 0.95, 1.25) * (1 - 0.35 * pv4bSt(lt, 1.45, 1.8)), rock = Math.sin(TAU * (lt - 0.9) / (BM.beat * 4)) * pv4bSt(lt, 0.9, 1.4), settle = pv4bRing(lt, 0.5, 13, 6), exh = pv4bSt(lt, 1.0, 1.7);
     const exD = peEx(PE_E13_DAD, lt, [0.3]), exM = peEx(PE_E13_MIA, lt, []);
     exM.hairLag = 0.5 * settle; exD.hairLag = 0.2 * pv4bRing(lt, 1.18, 12, 6);
@@ -221,12 +229,23 @@ shot(PE_T.wide, PE_T.tag, (ctx, lt, t, dur) => {
     // her cheek against his chest: the head gives a little where it presses (wider, lower), then holds
     const press = pv4bSt(lt, 0.36, 0.56) + 0.3 * sq, PM = Object.assign({}, PE_MIA0, { headSX: PE_MIA0.headSX * (1 + 0.02 * press), headSY: PE_MIA0.headSY * (1 - 0.012 * press) });
     const mf = { P: PM, ex: exM, Lt: PT_LT.partyR, t, cx: lerp(548, 584, inU) + 5 * rock + 4 * settle, cy: lerp(940, 956, inU) - 3 * sq, s: 0.66, twist: 0.3 + 0.12 * inU, lean: lerp(0.03, 0.09, inU) + 0.012 * rock + 0.02 * settle, armL: null, armR: null, breath: 0.5 + 0.3 * Math.sin(lt * 3.6 + 1), breathK: 1.2, shrugR: 0.35 * armM + 0.15 * sq, shrugL: 0.2 * wrap + 0.1 * sq };
-    // his arm round her back, part 1 (behind her): from his shoulder down to the elbow that comes out past her far side
-    { const fD = { x: df.cx, y: df.cy + 300 * df.s, s: df.s, lean: df.lean }, fM = { x: mf.cx, y: mf.cy + 300 * mf.s, s: mf.s, lean: mf.lean }, j = st2Pt(fM, -196, 6), u = [j[0] - 6, j[1] + 26];
-      const w = [lerp(u[0] - 300, u[0] - 101, armD), lerp(u[1] + 230, u[1] + 29, armD) - 36 * Math.sin(Math.PI * armD)];
-      df.armL = { hand: st2Inv(fD, w[0] - 40, w[1] + 30), elbow: st2Inv(fD, w[0] - 185, w[1] + 135), behind: true, custom: () => {}, bareWrist: false, noCap: true }; }
     const D = peFig(ctx, cam, Object.assign({}, df, { pass: 'body' }));
     pv4bDadCrown(ctx, cam, D, exD, t);
+    // ---- his arm round her back. His shoulder is behind her (screen right), the upper arm and forearm are hidden behind her
+    // back; only the wrist with a little cuff comes out past the back edge of her far shoulder, and the hand comes over the
+    // shoulder from behind: it rises behind her shoulder (drawn behind her), swings over the top and settles on the front
+    // of her shoulder and upper arm, knuckles to the lens, fingertips down toward her chest, the thumb behind her shoulder
+    const fM0 = { x: mf.cx, y: mf.cy + 300 * mf.s, s: mf.s, lean: mf.lean }, J0 = st2Pt(fM0, -196, 6), up0 = easeOut(pv4bLin(lt, 0.24, 0.6), 2), swing = easeInOut(pv4bLin(lt, 0.36, 0.84), 2), front = swing > 0.3;
+    const trD = (0.5 + 0.5 * pv3hTrem(t)) * (0.45 + 0.55 * (1 - wrap)), jx = 0.9 * trD * Math.sin(t * 41), jy = 0.9 * trD * Math.sin(t * 53 + 2);
+    const Wd = [J0[0] + lerp(46, -44, up0) + 3 * sq + jx, J0[1] + lerp(-6, -30, up0) - 3 * sq + jy], hAng = lerp(1.75, 0.8, swing) + 0.03 * sq;
+    const dHand = () => pv4bPaw(ctx, { x: Wd[0], y: Wd[1], ang: hAng, s: 1.22, sy: 0.92, fl: lerp(0.62, 1.22, swing), skin: PT_SKIN, adult: true, noThumb: true, flip: true, lit: 1, dim: 0.18, dimCol: '#7a3a14', spread: lerp(0.25, -0.1, wrap),
+        curl: [0.2, 0.22, 0.26, 0.32].map(v => lerp(0.3, v + 0.16, wrap) + 0.55 * (1 - swing) + 0.1 * sq), hook: lerp(0, 0.12, wrap) });
+    layer(ctx, cam, 1, () => { const C = [Wd[0] + 24, Wd[1] - 7], S = PT_SKIN;
+        // the cuff and the sleeve behind it: over the back of her shoulder toward his own shoulder (hidden behind her head)
+        pwSleeve(ctx, ttHex(mix(PT_DAD.sleeve, '#bfe6d8', 0.12)), C[0], C[1], 28, J0[0] + 270, J0[1] - 76, 35, -1, { cuff: true, seed: 57, dust: 0 });
+        ctx.fillStyle = ST2_INK; b5Cap(ctx, C[0], C[1], 21, Wd[0], Wd[1], 22, 2.4); ctx.fill(); ctx.fillStyle = ttHex(mix(S.base, S.dark, 0.3)); b5Cap(ctx, C[0], C[1], 21, Wd[0], Wd[1], 22); ctx.fill();
+        pwWristband(ctx, C[0] + 10, C[1] - 3, 48, -0.25, { t, dust: 0.35, knot: 0.5, len: 0.35 });
+        if (!front) dHand(); });
     const M = peMiaFig(ctx, cam, Object.assign({}, mf, { pass: 'body' }));
     // a soft shadow where her head lies on his shirt
     pv4bOn(ctx, cam, M, c => { const p = peFacePt(M, PM, exM, 150, 60); c.save(); c.globalAlpha = 0.22 * press; c.fillStyle = '#06181a'; c.beginPath(); c.ellipse(p[0] + 40, p[1], 46, 120, 0.25, 0, TAU); c.fill(); c.restore(); });
@@ -234,25 +253,12 @@ shot(PE_T.wide, PE_T.tag, (ctx, lt, t, dur) => {
     const JL = pv4bW(M, M.G.L.joint), JR = pv4bW(M, M.G.R.joint), sM = 0.66;
     const farHand = [JL[0] - 22 + 10 * wrap, JL[1] + 300], armFar = pv4bArmTo(M, -1, farHand, { up: 0, paw: { curl: 0.4, thumb: 0.2 } });
     peMiaFig(ctx, cam, Object.assign({}, mf, { pass: 'arms', armL: armFar, armR: null }));
-    // ---- his arm round her back: the upper arm is behind her; the elbow comes out past her far side, the forearm lies forward
-    // along her arm and the hand closes over her sleeve. Drawn over her, but only where it is not behind her head and back
-    const U = [JL[0] - 6, JL[1] + 26], hAng = lerp(-0.6, -0.3, armD) + 0.03 * sq, Wd0 = [U[0] - 300, U[1] + 230], Wd1 = [U[0] - 101 + 5 * sq, U[1] + 29 - 3 * sq];
-    const Wd = [lerp(Wd0[0], Wd1[0], armD), lerp(Wd0[1], Wd1[1], armD) - 36 * Math.sin(Math.PI * armD)], Ed = [Wd[0] - 185, Wd[1] + 135];
-    const tr = (0.5 + 0.5 * pv3hTrem(t)) * (0.5 + 0.5 * (1 - wrap)), jx = 0.9 * tr * Math.sin(t * 41), jy = 0.9 * tr * Math.sin(t * 53 + 2);
-    // what his hand does to her sleeve: a soft shadow under it and folds pushed up either side of the fingers
-    pv4bOn(ctx, cam, M, c => { const p = pv4bInv(M, U[0], U[1]); c.save(); c.globalAlpha = 0.3 * wrap; c.fillStyle = '#5a3a08'; c.beginPath(); c.ellipse(p[0] + 6, p[1] + 34, 80, 44, -0.3, 0, TAU); c.fill(); c.restore();
-        pv4bWrinkles(c, p[0] + 44, p[1] - 44, [[-1.3, 60, 0.3], [-0.6, 74, -0.25], [0.1, 70, 0.2]], wrap * (0.6 + 0.4 * sq), '#6a4606', '#ffe28a');
-        pv4bWrinkles(c, p[0] + 24, p[1] + 70, [[1.3, 84, 0.25], [1.9, 70, -0.2], [0.7, 70, 0.2]], wrap * (0.6 + 0.4 * sq), '#6a4606', '#ffe28a'); });
-    layer(ctx, cam, 1, () => { const fa = Math.atan2(Wd[1] - Ed[1], Wd[0] - Ed[0]), ux = Math.cos(fa), uy = Math.sin(fa), C = [Wd[0] - ux * 30 + jx, Wd[1] - uy * 30 + jy], S = PT_SKIN, k = 0.76;
-        // the forearm in his sleeve (as wide as his other one), a fold at the elbow, the cuff
-        pwSleeve(ctx, ttHex(mix(PT_DAD.sleeve, '#bfe6d8', 0.16)), C[0], C[1], 29, Ed[0], Ed[1], 37, -1, { cuff: true, seed: 57, dust: 0 });
-        ctx.save(); ctx.lineCap = 'round'; for (const [o_, l] of [[0.74, 30], [0.84, 38], [0.93, 30]]) { const q = [lerp(C[0], Ed[0], o_), lerp(C[1], Ed[1], o_)]; ctx.strokeStyle = 'rgba(6,30,30,0.55)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(q[0] + uy * l, q[1] - ux * l); ctx.quadraticCurveTo(q[0] - ux * 10, q[1] - uy * 10, q[0] - uy * l * 0.5, q[1] + ux * l * 0.5); ctx.stroke(); } ctx.restore();
-        // the bare wrist, the faded band on it (the same wrist as in the inserts), then the hand: the back of it toward us, the
-        // four fingers together over her sleeve, the thumb behind her arm
-        ctx.fillStyle = ST2_INK; b5Cap(ctx, C[0], C[1], 21, Wd[0] + jx, Wd[1] + jy, 22, 2.4); ctx.fill(); ctx.fillStyle = ttHex(mix(S.base, S.dark, 0.3)); b5Cap(ctx, C[0], C[1], 21, Wd[0] + jx, Wd[1] + jy, 22); ctx.fill();
-        pwWristband(ctx, C[0] + ux * 12, C[1] + uy * 12, 50, fa, { t, dust: 0.35, knot: 0.5, len: 0.4 });
-        pv4bPaw(ctx, { x: Wd[0] + jx, y: Wd[1] + jy, ang: hAng, s: 1.5 * k, sy: 0.9, fl: 1.22, skin: PT_SKIN, noThumb: true, flip: true, lit: 1, dim: 0.2, dimCol: '#7a3a14', spread: lerp(0.5, -0.1, wrap),
-            curl: [0.18, 0.2, 0.24, 0.3].map(v => lerp(0.06, v + 0.2, wrap) + 0.1 * sq), hook: lerp(0, 0.14, wrap) }); });
+    // what his hand does to her sleeve: a soft shadow under it and folds pushed up either side of the fingers; then the hand
+    const U = [JL[0] + 26, JL[1] + 30];
+    pv4bOn(ctx, cam, M, c => { const p = pv4bInv(M, U[0], U[1]); c.save(); c.globalAlpha = 0.32 * wrap; c.fillStyle = '#5a3a08'; c.beginPath(); c.ellipse(p[0] + 8, p[1] + 26, 96, 62, 0.6, 0, TAU); c.fill(); c.restore();
+        pv4bWrinkles(c, p[0] + 84, p[1] - 10, [[-0.9, 60, 0.3], [-0.2, 74, -0.25], [0.5, 70, 0.2]], wrap * (0.6 + 0.4 * sq), '#6a4606', '#ffe28a');
+        pv4bWrinkles(c, p[0] - 20, p[1] + 120, [[1.3, 84, 0.25], [1.9, 70, -0.2], [0.7, 70, 0.2]], wrap * (0.6 + 0.4 * sq), '#6a4606', '#ffe28a'); });
+    if (front) layer(ctx, cam, 1, dHand);
     // ---- her near arm: bent, the elbow low, the forearm up his chest; the hand comes in half closed, lies flat on the shirt
     // below the collar, then the fingers curl and gather the cloth (folds radiate from under them, the collar is pulled)
     const tgt = pv4bW(D, [-22, 96]), st0 = [JR[0] + 60, JR[1] + 250], g = [lerp(st0[0], tgt[0], armM), lerp(st0[1], tgt[1], armM) + 4 * sq];
