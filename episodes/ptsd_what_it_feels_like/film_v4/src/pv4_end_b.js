@@ -177,7 +177,7 @@ shot(PE_T.wide, PE_T.tag, (ctx, lt, t, dur) => {
     // her near arm reaches up across his chest (as far as a small arm goes): the hand flat on his shirt below the collar, then
     // the fingers press in and gather the cloth (folds radiate from under them, the collar is pulled toward her)
     const tgt = pv4bW(D, [104, -36]), st0 = pv4bW(M, [210, 330]), g = [lerp(st0[0], tgt[0], armM), lerp(st0[1], tgt[1], armM) - 36 * Math.sin(Math.PI * armM)];
-    const gk = pv4bSt(lt, 0.4, 0.58), aR = pv4bArmTo(M, 1, g, { up: 1, curl: [0.28, 0.32, 0.36, 0.4].map(v => lerp(0.12, v, gk) + 0.3 * sq), tcurl: 0.2 + 0.2 * sq, tang: 0.5, spread: -0.25, flip: true, dAng: -0.25 * gk });
+    const gk = pv4bSt(lt, 0.4, 0.58), aR = pv4bArmTo(M, 1, g, { up: 1, curl: [0.5, 0.56, 0.62, 0.68].map(v => lerp(0.2, v, gk) + 0.22 * sq), tcurl: 0.3 + 0.25 * sq, tang: 0.3, spread: -0.3, flip: true, dAng: -0.25 * gk });
     const hl = 150 * PV4B_KID.hs, kn = pv4bW(M, [aR.hand[0] + Math.cos(aR.ang) * hl * 0.25, aR.hand[1] + Math.sin(aR.ang) * hl * 0.25]);
     pv4bOn(ctx, cam, D, c => { const p = pv4bInv(D, kn[0], kn[1]), k = gk * (0.45 + 0.55 * sq);
         pv4bWrinkles(c, p[0], p[1], [[0.35, 150, 0.25], [0.95, 175, -0.2], [1.5, 160, 0.22], [2.1, 135, -0.25], [-0.35, 120, 0.3], [2.75, 110, 0.2], [-1.0, 90, -0.2]], k);

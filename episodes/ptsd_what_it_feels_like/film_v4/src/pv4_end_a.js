@@ -244,6 +244,46 @@ const PE_E1_MIA = [[0, { smile: 0.18, cheek: 0.08, browUp: 0.75, browIn: 0.45, j
     [1.3, { lookX: 0.5, lookY: 0.24, pitch: 0.06 }, { shape: 'settle' }], [1.6, { lookX: 0.58, lookY: 0.1, pitch: 0.03 }, { shape: 'settle' }]];
 const PE_HORN_TABLE = [404, 1244];   // where she put the horn down (E1, E4)
 const PE_E1_FIST = [762, 1232];      // his fist on the cloth in the wide shots (clear of the caption band)
+// R3: the near end of the party table, soft in the foreground (screen space, a little parallax): two paper plates
+// with crumbs and forks, a cup with a straw, a folded napkin, the curl of a gift ribbon, confetti. Lit warm from the
+// cake side (left), kept dark; nothing bright behind the caption text (y 1290-1490).
+function peE1Near(ctx, t, cam) {
+    const px = -(cam.x || 0) * 0.5, INK = '#2a1a12';
+    soft(ctx, 'pe1near', 3.5, x => { x.save(); x.translate(px, 0); x.lineJoin = 'round'; x.lineCap = 'round';
+        // the cloth: the same weave as the table, nearer and darker, rising from the bottom
+        const cl = '#e6d3ae'; x.fillStyle = lg(x, 0, 1330, 0, 1920, [[0, 'rgba(40,26,18,0)'], [0.12, ttHex(mix(cl, '#1c120c', 0.74))], [0.5, ttHex(mix(cl, '#1c120c', 0.66))], [1, ttHex(mix(cl, '#120a06', 0.78))]]);
+        x.fillRect(-200, 1330, 1480, 640);
+        x.strokeStyle = 'rgba(150,80,40,0.12)'; x.lineWidth = 22; for (let k = -6; k <= 8; k++) { x.beginPath(); x.moveTo(540 + k * 120 * 0.7, 1400); x.lineTo(540 + k * 160, 1940); x.stroke(); }
+        // warm pool from the cake side
+        x.globalCompositeOperation = 'lighter'; x.fillStyle = rg(x, 120, 1620, 20, 620, [[0, 'rgba(255,170,90,0.16)'], [1, 'rgba(255,170,90,0)']]); x.fillRect(-200, 1330, 1480, 640); x.globalCompositeOperation = 'source-over';
+        const plate = (cx, cy, rx, ry, seed, fork) => {
+            x.fillStyle = 'rgba(0,0,0,0.35)'; x.beginPath(); x.ellipse(cx + 8, cy + 12, rx, ry, 0, 0, TAU); x.fill();
+            x.fillStyle = '#968670'; x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, TAU); x.fill(); x.strokeStyle = INK; x.lineWidth = 4; x.stroke();
+            x.fillStyle = '#ab9a80'; x.beginPath(); x.ellipse(cx, cy + 2, rx * 0.72, ry * 0.66, 0, 0, TAU); x.fill();
+            x.strokeStyle = 'rgba(90,60,40,0.35)'; x.lineWidth = 2; for (let a = 0; a < TAU; a += 0.16) { x.beginPath(); x.moveTo(cx + Math.cos(a) * rx * 0.76, cy + Math.sin(a) * ry * 0.72); x.lineTo(cx + Math.cos(a) * rx * 0.96, cy + Math.sin(a) * ry * 0.95); x.stroke(); }
+            const r = rngFrom(seed); for (let k = 0; k < 26; k++) { const a = r() * TAU, d = Math.sqrt(r()) * 0.6; x.fillStyle = r() < 0.6 ? '#4a2a1a' : '#e8d8c4'; x.beginPath(); x.ellipse(cx + Math.cos(a) * rx * d, cy + Math.sin(a) * ry * d, 3 + r() * 5, 2 + r() * 3, r() * 3, 0, TAU); x.fill(); }
+            x.fillStyle = '#4a2a1a'; x.beginPath(); x.ellipse(cx - rx * 0.2, cy, rx * 0.18, ry * 0.2, 0.2, 0, TAU); x.fill();   // a bit of cake left
+            if (fork) { const [fx, fy, fa] = fork; x.save(); x.translate(fx, fy); x.rotate(fa); x.fillStyle = INK; x.fillRect(-3, -6, 190, 12); x.fillStyle = '#9aa0a8'; x.fillRect(0, -3.5, 186, 7);
+                for (let k = -1.5; k <= 1.5; k++) { x.fillStyle = INK; x.fillRect(186, k * 7 - 3, 46, 6); x.fillStyle = '#9aa0a8'; x.fillRect(186, k * 7 - 1.8, 44, 3.6); } x.restore(); } };
+        plate(230, 1715, 190, 62, 41, [150, 1760, -0.22]);
+        plate(870, 1850, 170, 56, 77, [760, 1890, -0.05]);
+        // a folded napkin
+        x.fillStyle = 'rgba(0,0,0,0.3)'; x.beginPath(); x.moveTo(470, 1830); x.lineTo(640, 1800); x.lineTo(690, 1870); x.lineTo(500, 1905); x.closePath(); x.fill();
+        x.fillStyle = '#7d8fa0'; x.beginPath(); x.moveTo(460, 1818); x.lineTo(630, 1788); x.lineTo(680, 1858); x.lineTo(490, 1892); x.closePath(); x.fill(); x.strokeStyle = INK; x.lineWidth = 4; x.stroke();
+        x.strokeStyle = 'rgba(240,240,255,0.3)'; x.lineWidth = 3; x.beginPath(); x.moveTo(470, 1830); x.lineTo(660, 1825); x.stroke();
+        // a paper cup with a straw (right), the lit side to the left
+        { const cx = 960, by = 1700; x.fillStyle = 'rgba(0,0,0,0.35)'; x.beginPath(); x.ellipse(cx + 10, by + 6, 70, 18, 0, 0, TAU); x.fill();
+          x.strokeStyle = INK; x.lineWidth = 9; x.beginPath(); x.moveTo(cx + 18, 1560); x.lineTo(cx + 64, 1500); x.stroke(); x.strokeStyle = '#a24a4a'; x.lineWidth = 5; x.stroke();
+          x.beginPath(); x.moveTo(cx - 62, 1560); x.lineTo(cx + 62, 1560); x.lineTo(cx + 50, by); x.lineTo(cx - 50, by); x.closePath();
+          x.fillStyle = lg(x, cx - 62, 0, cx + 62, 0, [[0, '#9c8a76'], [0.5, '#6e6050'], [1, '#3e342c']]); x.fill(); x.strokeStyle = INK; x.lineWidth = 4; x.stroke();
+          x.strokeStyle = 'rgba(120,60,70,0.55)'; x.lineWidth = 9; for (const yy of [1595, 1635, 1675]) { x.beginPath(); x.moveTo(cx - 58 + (yy - 1560) * 0.09, yy); x.lineTo(cx + 58 - (yy - 1560) * 0.09, yy); x.stroke(); }
+          x.fillStyle = '#4a3020'; x.beginPath(); x.ellipse(cx, 1560, 62, 14, 0, 0, TAU); x.fill(); x.strokeStyle = INK; x.lineWidth = 4; x.stroke(); }
+        // the curl of a gift ribbon (bottom left)
+        x.strokeStyle = INK; x.lineWidth = 16; const rib = () => { x.beginPath(); x.moveTo(-20, 1880); x.bezierCurveTo(60, 1820, 120, 1900, 70, 1930); x.moveTo(40, 1940); x.bezierCurveTo(120, 1860, 200, 1890, 180, 1960); }; rib(); x.stroke(); x.strokeStyle = '#8a3030'; x.lineWidth = 10; rib(); x.stroke();
+        // confetti on the cloth
+        const r = rngFrom(903); for (let k = 0; k < 40; k++) { const cx = r() * 1080, cy = 1500 + r() * 420; x.fillStyle = ['#8a6a2a', '#3a6a7a', '#7a4a6a', '#8a3a3a', '#6a7a3a'][k % 5]; x.save(); x.translate(cx, cy); x.rotate(r() * 3); x.fillRect(-6, -3, 12, 6); x.restore(); }
+        x.restore(); });
+}
 function peE1Scene(ctx, t, lt, dur, o = {}) {
     const cam = o.cam, room = { warm: o.warm ?? 0.85, popT: 0, lit: 7, t, guests: o.guests ?? true, cakeX: 250 };
     soft(ctx, 'pe1bg', 3, x => layer(x, cam, 0.6, () => ptRoomBack(x, t, room)));
@@ -253,21 +293,22 @@ function peE1Scene(ctx, t, lt, dur, o = {}) {
     const dadO = { P: PT_DAD, ex, Lt: ptLt(PT_LT.party, PT_LT.numb, 0.75), t, cx: o.dx ?? 826, cy: o.dy ?? 815, s: 0.76, twist: -0.3, lean: -0.03, armR: null, breath: br, breathK: 1, shrugL: 0.22, shrugR: 0.2 };
     dadO.armL = peDadTableArm(dadO.cx, dadO.cy, dadO.s, PE_E1_FIST[0], PE_E1_FIST[1], t, 1.6); dadO.armR = peDadLapArm(br);
     // Mia leaning toward him (slightly soft), her near hand flat on the cloth toward his fist, the other by the horn
-    const mbr = 0.5 + 0.5 * Math.sin(lt * 3.6 + 0.4), miO = { P: PE_MIA0.crown === false ? PE_MIA : PE_MIA, ex: peEx(o.miaEx || PE_E1_MIA, lt, [1.05]), Lt: PT_LT.partyR, t, cx: o.mx ?? 520, cy: o.my ?? 880, s: 0.6, twist: 0.36, lean: 0.07 + 0.01 * mbr, breath: mbr, breathK: 1 };
+    const mbr = 0.5 + 0.5 * Math.sin(lt * 3.6 + 0.4), miO = { P: PE_MIA0.crown === false ? PE_MIA : PE_MIA, ex: peEx(o.miaEx || PE_E1_MIA, lt, [1.05]), Lt: PT_LT.partyR, t, cx: o.mx ?? 520, cy: o.my ?? 880, s: 0.6, twist: 0.3, lean: 0.025 + 0.008 * mbr, breath: mbr, breathK: 1 };
     const rh = peToTorso(miO.cx, miO.cy, miO.s, 664 + 3 * Math.sin(lt * 1.3), 1252), lh = peToTorso(miO.cx, miO.cy, miO.s, 446, 1214);
     // both small hands lie flat on the cloth, seen from the back (the near one reaching toward his fist)
     const kh1 = (ts, da) => (c, g, jx, jy) => peKidHandBack(c, g.wx, g.wy, g.fa + da, 0.95, PT_SKIN_KID, { ts, curl: 0.12 });
-    miO.armR = { hand: rh, elbow: [rh[0] - 60, rh[1] - 60], bareWrist: false, custom: kh1(-1, -0.35) };
-    miO.armL = { hand: lh, elbow: [lh[0] - 50, lh[1] - 70], bareWrist: false, custom: kh1(-1, -0.6) };
+    miO.armR = { sleeve: PT_MIA.sleeve, hand: rh, elbow: [rh[0] - 60, rh[1] - 60], bareWrist: false, custom: kh1(-1, -0.35) };
+    miO.armL = { sleeve: PT_MIA.sleeve, hand: lh, elbow: [lh[0] - 50, lh[1] - 70], bareWrist: false, custom: kh1(-1, -0.6) };
     soft(ctx, 'pe1mia', 1.5, x => peMiaFig(x, cam, Object.assign({ pass: 'body' }, miO)));
     peFig(ctx, cam, Object.assign({ pass: 'body' }, dadO));
     soft(ctx, 'pe1tab', 2, x => layer(x, cam, 1, () => { ptTable(x, t, room); peHorn(x, PE_HORN_TABLE[0], PE_HORN_TABLE[1], 0.55, 0.3, 0, t, { droop: 1 }); }));
-    soft(ctx, 'pe1miaA', 1.2, x => peMiaFig(x, cam, Object.assign({ pass: 'arms' }, miO)));
+    soft(ctx, 'pe1miaA', 1.5, x => peMiaFig(x, cam, Object.assign({ pass: 'arms' }, miO)));
     peFig(ctx, cam, Object.assign({ pass: 'arms' }, dadO));
     ptConfetti(ctx, t, { warm: room.warm, n: 18, a: 0.8 });
     bd2Light(ctx, '#3a302c', ptRoomLights(cam, room));
     const P = bd2Scr(cam, 1, o.dx ?? 826, (o.dy ?? 815) + 60); peColdPool(ctx, P[0], P[1], 430 * cam.z, o.cold ?? 1);
     soft(ctx, 'pe1fg', 4, x => layer(x, cam, 1.4, () => ptRoomFg(x, t, room)));
+    if (o.near !== false) peE1Near(ctx, t, cam);
 }
 shot(PE_T.a, PE_T.pov, (ctx, lt, t, dur) => {
     const cam = stCam([[0, { x: -10, y: 58, z: 1.24, r: 0 }], [dur, { x: 50, y: 54, z: 1.3, r: 0.004 }]], lt, t, 0.003);
@@ -546,54 +587,74 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
     // goes from that shoulder up and across to his face with a bent elbow (under his chin); the small hand, seen from
     // the back, lies along his cheek and jaw: the heel on the jaw near the chin, the short fingers together pointing
     // toward his ear (diagonal, following the jawline), the thumb toward his cheekbone. He leans into it; her thumb strokes.
+    // R3: everything for her arm and hand is drawn in SCREEN space at her (nearer) scale: a 7-year-old's hand is about
+    // half his chin-to-brow height (~160 px long, ~80 px wide here); the sleeve ~95 px at the upper arm, ~80 px at the
+    // forearm, a ~62 px cuff. She stands on her chair beside him, so her shoulder is high (about (330, 1190)) and the arm
+    // is short: shoulder -> a gently bent elbow low by his collar -> the forearm up to his cheek.
     const F = Dres.f, mb = 0.5 + 0.5 * Math.sin(lt * 3.3 + 0.6);
-    // the hand in his figure space (sized against his face); its wrist on screen for the arm
-    let Ws = null, Fa = 0;
-    const handPts = c => { const fp = (x, y) => peFacePt(Dres, PT_DAD, dex, x, y);
-        const Wc = fp(-40 + 3 * press, 206 - 4 * press), Tip = fp(-175, 70), ang = Math.atan2(Tip[1] - Wc[1], Tip[0] - Wc[0]);
-        const off = 1 - rin, W0 = [Wc[0] - 130 * off, Wc[1] + 260 * off], a0 = lerp(ang - 0.3, ang, rin);
-        const M = c.getTransform(), p = M.transformPoint(new DOMPoint(W0[0], W0[1])), q = M.transformPoint(new DOMPoint(W0[0] + Math.cos(a0) * 50, W0[1] + Math.sin(a0) * 50));
-        return { fp, W0, a0, ang, ws: [p.x, p.y], fa: Math.atan2(q.y - p.y, q.x - p.x) }; };
-    const inFig = fn => layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s); const r = fn(ctx); ctx.restore(); return r; });
-    let HP; inFig(c => { HP = handPts(c); }); Ws = HP.ws; Fa = HP.fa;
-    // her head and shoulder (soft: nearer than his face), lower-left; she breathes and lifts a little as she reaches
-    const hx = 140 + 10 * rin, hy = 1370 - 30 * rin + 4 * mb, Sh = [400 + 14 * rin, 1660 - 20 * rin + 4 * mb];
+    const toScr = (x, y) => { let r; layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s);
+        const q = ctx.getTransform().transformPoint(new DOMPoint(...peFacePt(Dres, PT_DAD, dex, x, y))); r = [q.x, q.y]; ctx.restore(); }); return r; };
+    if (window.PE_DBG8) { const o = {}; for (const [x, y] of [[0, 0], [-64, 0], [0, 122], [0, 250], [-170, 0], [-72, 163], [-120, 59]]) o[x + ',' + y] = toScr(x, y).map(Math.round); window.PE_DBG8 = o; }
+    // the palm on his screen-left cheek, below the cheekbone, over the edge of the beard; the fingers up and back toward
+    // his ear; the heel low on the cheek (clear of the mouth corner)
+    const heel = toScr(-88 + 2 * press, 168 - 3 * press), tipD = toScr(-158, 72), angC = Math.atan2(tipD[1] - heel[1], tipD[0] - heel[0]);
+    const off = 1 - rin, HS = 1.34;
+    const W0 = [heel[0] - 120 * off, heel[1] + 190 * off], a0 = lerp(angC - 0.35, angC, rin);
+    const Sh = [306 + 8 * rin, 1296 - 12 * rin + 4 * mb], El = [436 - 40 * off, 1300 - 14 * rin + 3 * mb];
+    const cuffE = [W0[0] - Math.cos(a0) * 36, W0[1] - Math.sin(a0) * 36];   // the cuff ends just short of the heel of the hand
+    // her head and shoulder (soft: nearer than his face), at the left; she breathes and rises a little as she reaches
+    const hx = 120 + 8 * rin, hy = 955 - 16 * rin + 4 * mb;
     soft(ctx, 'pe8mia', 6, x => { const Lt = PT_LT.partyR, hair = PT_MIA.hairCol, sl = PT_MIA.sleeve;
-        // shoulders and the puff of the sleeve, the collar edge
-        x.fillStyle = lg(x, 0, 1650, 0, 1920, [[0, ttHex(mix(sl, '#ffe6a0', 0.15))], [1, ttHex(mix(sl, '#3a2410', 0.35))]]);
-        x.beginPath(); x.moveTo(-60, 1640); x.bezierCurveTo(60, 1560, 300, 1560, Sh[0] + 60, Sh[1] - 10); x.bezierCurveTo(Sh[0] + 120, Sh[1] + 40, Sh[0] + 130, 1900, Sh[0] + 120, 1940); x.lineTo(-60, 1940); x.closePath(); x.fill();
+        x.fillStyle = lg(x, 0, 1120, 0, 1920, [[0, ttHex(mix(sl, '#ffe6a0', 0.15))], [1, ttHex(mix(sl, '#3a2410', 0.4))]]);
+        x.beginPath(); x.moveTo(-80, 1150); x.bezierCurveTo(60, 1110, 240, 1120, Sh[0] + 40, Sh[1] - 20); x.bezierCurveTo(Sh[0] + 90, Sh[1] + 60, Sh[0] + 70, 1700, Sh[0] + 30, 1960); x.lineTo(-80, 1960); x.closePath(); x.fill();
         x.strokeStyle = '#3a2218'; x.lineWidth = 6; x.stroke();
-        x.fillStyle = PT_MIA.collar; x.beginPath(); x.ellipse(hx + 40, hy + 215, 120, 34, -0.12, Math.PI, TAU); x.fill();
-        // the neck and the edge of her cheek and ear (she faces him: up and to the right, away from us)
-        x.fillStyle = PT_SKIN_KID.base; x.beginPath(); x.ellipse(hx + 130, hy + 95, 85, 120, -0.5, 0, TAU); x.fill();
-        x.fillStyle = PT_SKIN_KID.light; x.beginPath(); x.ellipse(hx + 205, hy + 20, 42, 58, -0.3, 0, TAU); x.fill();   // the ear
-        x.fillStyle = PT_SKIN_KID.dark; x.beginPath(); x.ellipse(hx + 210, hy + 24, 20, 32, -0.3, 0, TAU); x.fill();
-        // the back of the head: hair mass, parting lines, a pigtail with its tie, the crown on top
+        x.fillStyle = PT_MIA.collar; x.beginPath(); x.ellipse(hx + 30, hy + 215, 130, 36, -0.1, Math.PI, TAU); x.fill();
+        x.fillStyle = PT_SKIN_KID.base; x.beginPath(); x.ellipse(hx + 120, hy + 110, 80, 115, -0.5, 0, TAU); x.fill();   // neck and jaw edge
+        x.fillStyle = PT_SKIN_KID.light; x.beginPath(); x.ellipse(hx + 192, hy + 25, 40, 56, -0.3, 0, TAU); x.fill();     // her ear
+        x.fillStyle = PT_SKIN_KID.dark; x.beginPath(); x.ellipse(hx + 197, hy + 29, 19, 30, -0.3, 0, TAU); x.fill();
         x.fillStyle = rg(x, hx + 60, hy - 120, 20, 300, [[0, ttHex(mix(hair, '#e0a070', 0.3))], [0.6, hair], [1, ttHex(mix(hair, '#1a0e08', 0.45))]]);
-        x.beginPath(); x.ellipse(hx, hy, 215, 238, 0.2, 0, TAU); x.fill(); x.strokeStyle = '#2a170c'; x.lineWidth = 6; x.stroke();
-        x.strokeStyle = 'rgba(40,20,10,0.35)'; x.lineWidth = 4; for (let k = -3; k <= 3; k++) { x.beginPath(); x.moveTo(hx + 30 + k * 14, hy - 220); x.quadraticCurveTo(hx + 80 + k * 40, hy - 40, hx + 40 + k * 52, hy + 210); x.stroke(); }
-        const pt = [hx + 175, hy - 110 + 6 * Math.sin(lt * 2.1)];
+        x.beginPath(); x.ellipse(hx, hy, 200, 225, 0.2, 0, TAU); x.fill(); x.strokeStyle = '#2a170c'; x.lineWidth = 6; x.stroke();
+        x.strokeStyle = 'rgba(40,20,10,0.35)'; x.lineWidth = 4; for (let k = -3; k <= 3; k++) { x.beginPath(); x.moveTo(hx + 30 + k * 14, hy - 210); x.quadraticCurveTo(hx + 80 + k * 40, hy - 40, hx + 40 + k * 50, hy + 200); x.stroke(); }
+        const pt = [hx + 165, hy - 105 + 6 * Math.sin(lt * 2.1)];
         x.fillStyle = rg(x, pt[0], pt[1], 10, 120, [[0, ttHex(mix(hair, '#e0a070', 0.25))], [1, ttHex(mix(hair, '#1a0e08', 0.3))]]);
-        x.beginPath(); x.ellipse(pt[0] + 55, pt[1] - 10, 95, 62, -0.5, 0, TAU); x.fill(); x.strokeStyle = '#2a170c'; x.lineWidth = 5; x.stroke();
-        x.fillStyle = PT_MIA.tie; x.beginPath(); x.ellipse(pt[0] - 18, pt[1] + 8, 20, 26, -0.5, 0, TAU); x.fill();
-        peCrownAt(x, hx + 30, hy - 205, 1.25, 0.22, Lt, t);
+        x.beginPath(); x.ellipse(pt[0] + 50, pt[1] - 10, 88, 58, -0.5, 0, TAU); x.fill(); x.strokeStyle = '#2a170c'; x.lineWidth = 5; x.stroke();
+        x.fillStyle = PT_MIA.tie; x.beginPath(); x.ellipse(pt[0] - 16, pt[1] + 8, 19, 25, -0.5, 0, TAU); x.fill();
+        peCrownAt(x, hx + 28, hy - 195, 1.2, 0.22, Lt, t);
     });
-    // the arm: shoulder -> elbow (out to the right, under his chin) -> wrist, sleeve shaded darker than the dress
-    { const sl = ttHex(mix(PT_MIA.sleeve, '#a06a10', 0.35)), Lt = PT_LT.partyR, El = [Ws[0] + 75 - 40 * (1 - rin), Ws[1] + 255];
-      const cuffW = [Ws[0] - Math.cos(Fa) * 30, Ws[1] - Math.sin(Fa) * 30], fa = Math.atan2(cuffW[1] - El[1], cuffW[0] - El[0]);
-      soft(ctx, 'pe8arm', 1.2, x => { b5Sleeve(x, Sh[0], Sh[1], El[0], El[1], 48, 40, sl, null, Lt); });
-      b5Sleeve(ctx, El[0], El[1], cuffW[0], cuffW[1], 39, 33, sl, ttHex(mix(sl, '#000000', 0.15)), Lt);
+    // contact: a soft shadow on his cheek under and below the hand, and the beard pressed a little at the palm's edge
+    if (rin > 0.5) { const k = clamp((rin - 0.5) * 2) * (0.5 + 0.5 * press), cx_ = heel[0] + Math.cos(angC) * 70 + 10, cy_ = heel[1] + Math.sin(angC) * 70 + 16;
+        ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = rg(ctx, cx_, cy_, 6, 120, [[0, `rgba(96,52,38,${0.45 * k})`], [1, 'rgba(110,60,44,0)']]);
+        ctx.beginPath(); ctx.ellipse(cx_, cy_, 120, 70, angC, 0, TAU); ctx.fill();
+        ctx.strokeStyle = `rgba(40,22,14,${0.35 * k})`; ctx.lineWidth = 7; ctx.beginPath();
+        const nx = -Math.sin(angC), ny = Math.cos(angC); ctx.moveTo(heel[0] + nx * 50, heel[1] + ny * 50); ctx.quadraticCurveTo(heel[0] + Math.cos(angC) * 80 + nx * 56, heel[1] + Math.sin(angC) * 80 + ny * 56, heel[0] + Math.cos(angC) * 150 + nx * 44, heel[1] + Math.sin(angC) * 150 + ny * 44); ctx.stroke(); ctx.restore(); }
+    // the sleeve: one inked silhouette (upper arm + forearm), each part shaded across its own axis (lit on the upper side,
+    // a form shade on the lower), folds at the inside of the elbow, a ribbed cuff
+    { const base = ttHex(mix(PT_MIA.sleeve, '#b07a18', 0.28)), INK = '#2e1c10';
+      const caps = [[Sh[0], Sh[1], 48, El[0], El[1], 42], [El[0], El[1], 41, cuffE[0], cuffE[1], 33]];
+      ctx.save(); ctx.fillStyle = INK; for (const q of caps) { b5Cap(ctx, q[0], q[1], q[2], q[3], q[4], q[5], 5); ctx.fill(); }
+      for (const q of caps) { const an = Math.atan2(q[4] - q[1], q[3] - q[0]), n = [Math.cos(an + Math.PI / 2), Math.sin(an + Math.PI / 2)], sg = n[1] < 0 ? 1 : -1, r = Math.max(q[2], q[5]), mx = (q[0] + q[3]) / 2, my = (q[1] + q[4]) / 2;
+          ctx.fillStyle = lg(ctx, mx + n[0] * sg * r, my + n[1] * sg * r, mx - n[0] * sg * r, my - n[1] * sg * r, [[0, ttHex(mix(base, '#ffe8a8', 0.32))], [0.45, base], [0.8, ttHex(mix(base, '#4a2a08', 0.32))], [1, ttHex(mix(base, '#3a2006', 0.45))]]);
+          b5Cap(ctx, q[0], q[1], q[2], q[3], q[4], q[5]); ctx.fill(); }
+      // elbow folds radiating from the inner side of the bend
+      const u1 = Math.atan2(Sh[1] - El[1], Sh[0] - El[0]), u2 = Math.atan2(cuffE[1] - El[1], cuffE[0] - El[0]), mid = Math.atan2(Math.sin(u1) + Math.sin(u2), Math.cos(u1) + Math.cos(u2));
+      const inn = [El[0] + Math.cos(mid) * 22, El[1] + Math.sin(mid) * 22]; ctx.strokeStyle = 'rgba(70,40,8,0.55)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      for (const dA of [-0.55, 0, 0.55]) { ctx.beginPath(); ctx.moveTo(inn[0], inn[1]); ctx.quadraticCurveTo(inn[0] + Math.cos(mid + dA) * 20, inn[1] + Math.sin(mid + dA) * 20, inn[0] + Math.cos(mid + dA * 1.3) * 42, inn[1] + Math.sin(mid + dA * 1.3) * 42); ctx.stroke(); }
+      // the ribbed cuff
+      const fa = Math.atan2(cuffE[1] - El[1], cuffE[0] - El[0]), c0 = [cuffE[0] - Math.cos(fa) * 34, cuffE[1] - Math.sin(fa) * 34];
+      ctx.fillStyle = INK; b5Cap(ctx, c0[0], c0[1], 35, cuffE[0], cuffE[1], 32, 4.5); ctx.fill(); ctx.fillStyle = ttHex(mix(base, '#000000', 0.16)); b5Cap(ctx, c0[0], c0[1], 35, cuffE[0], cuffE[1], 32); ctx.fill();
+      ctx.strokeStyle = 'rgba(60,36,8,0.5)'; ctx.lineWidth = 2.2; const n = [-Math.sin(fa), Math.cos(fa)]; for (let k = -3; k <= 3; k++) { const px = (c0[0] + cuffE[0]) / 2 + n[0] * k * 9, py = (c0[1] + cuffE[1]) / 2 + n[1] * k * 9; ctx.beginPath(); ctx.moveTo(px - Math.cos(fa) * 14, py - Math.sin(fa) * 14); ctx.lineTo(px + Math.cos(fa) * 13, py + Math.sin(fa) * 13); ctx.stroke(); }
       // a short bare wrist from the cuff into the heel of the hand
-      ctx.fillStyle = '#3a2218'; b5Cap(ctx, cuffW[0], cuffW[1], 27, Ws[0] + Math.cos(Fa) * 10, Ws[1] + Math.sin(Fa) * 10, 28, 3.2); ctx.fill();
-      ctx.fillStyle = lg(ctx, cuffW[0] - 30, 0, cuffW[0] + 30, 0, [[0, PT_SKIN_KID.light], [0.6, PT_SKIN_KID.base], [1, ttHex(mix(PT_SKIN_KID.base, PT_SKIN_KID.dark, 0.3))]]);
-      b5Cap(ctx, cuffW[0], cuffW[1], 27, Ws[0] + Math.cos(Fa) * 10, Ws[1] + Math.sin(Fa) * 10, 28); ctx.fill(); }
-    // contact shadow on his cheek, then the hand, then the cheek giving under her palm
-    inFig(c => { const { fp, W0, a0, ang } = HP, stroke = Math.sin(lt * 2.6 - 0.8) * peSt(lt, 0.95, 1.3);
-        if (rin > 0.6) { c.save(); c.globalCompositeOperation = 'multiply'; const m = fp(-92, 175); c.fillStyle = rg(c, m[0], m[1], 4, 100, [[0, `rgba(110,60,44,${0.4 * press})`], [1, 'rgba(120,70,50,0)']]);
-            c.beginPath(); c.ellipse(m[0], m[1], 105, 62, ang, 0, TAU); c.fill(); c.restore(); }
-        peKidHandBack(c, W0[0], W0[1], a0, 1.04, PT_SKIN_KID, { ts: PE_E8_TS, curl: 0.4 + 0.12 * press, st: 7 * stroke });
-        if (press > 0.05) { const m = fp(-110, 92); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = rg(c, m[0], m[1], 2, 40, [[0, `rgba(255,220,190,${0.12 * press})`], [1, 'rgba(255,220,190,0)']]); c.fillRect(m[0] - 50, m[1] - 50, 100, 100); c.restore(); }
-    });
+      ctx.fillStyle = INK; b5Cap(ctx, cuffE[0], cuffE[1], 27, W0[0] + Math.cos(a0) * 10, W0[1] + Math.sin(a0) * 10, 28, 4); ctx.fill();
+      ctx.fillStyle = lg(ctx, cuffE[0] - 28, 0, cuffE[0] + 28, 0, [[0, PT_SKIN_KID.light], [0.6, PT_SKIN_KID.base], [1, ttHex(mix(PT_SKIN_KID.base, PT_SKIN_KID.dark, 0.3))]]);
+      b5Cap(ctx, cuffE[0], cuffE[1], 27, W0[0] + Math.cos(a0) * 10, W0[1] + Math.sin(a0) * 10, 28); ctx.fill(); ctx.restore(); }
+    // her puffed shoulder sleeve over the top of the arm (soft, like her head: it is nearer still)
+    soft(ctx, 'pe8puff', 4, x => { const sl = PT_MIA.sleeve; x.fillStyle = '#3a2218'; x.beginPath(); x.ellipse(Sh[0] - 22, Sh[1] - 8, 84, 74, -0.2, 0, TAU); x.fill();
+        x.fillStyle = rg(x, Sh[0] - 40, Sh[1] - 40, 10, 100, [[0, ttHex(mix(sl, '#fff0b0', 0.25))], [0.7, sl], [1, ttHex(mix(sl, '#4a2a08', 0.3))]]); x.beginPath(); x.ellipse(Sh[0] - 22, Sh[1] - 8, 79, 69, -0.2, 0, TAU); x.fill(); });
+    // the hand: back to camera, fingers together and gently curled over his cheek; the thumb forward toward his cheekbone
+    { const stroke = Math.sin(lt * 2.6 - 0.8) * peSt(lt, 0.95, 1.3);
+      peKidHandBack(ctx, W0[0], W0[1], a0, HS, PT_SKIN_KID, { ts: PE_E8_TS, curl: 0.34 + 0.12 * press, st: 7 * stroke });
+      if (press > 0.05) { const m = [heel[0] + Math.cos(angC) * 150 + 30, heel[1] + Math.sin(angC) * 150 - 10]; ctx.save(); ctx.globalCompositeOperation = 'screen';
+          ctx.fillStyle = rg(ctx, m[0], m[1], 2, 50, [[0, `rgba(255,220,190,${0.12 * press})`], [1, 'rgba(255,220,190,0)']]); ctx.fillRect(m[0] - 60, m[1] - 60, 120, 120); ctx.restore(); } }
     // the candles she names first, in the bottom left foreground
     glow(ctx, 900, 1760, 600, '#ffb060', (0.18 + 0.12 * Math.exp(-Math.pow((lt - 0.3) / 0.3, 2))) * bd2Flick(t, 3, 1));
 }, { post: { grade: t => peGrade(t, 0.22), vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'E8 grounding: candles, balloons, her crown' });
