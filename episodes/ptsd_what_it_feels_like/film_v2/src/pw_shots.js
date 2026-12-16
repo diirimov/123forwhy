@@ -171,7 +171,7 @@ const PW_W3_F = [[0, { browIn: 0.4, browUp: 0.3, lookX: -0.45, lookY: 0.12, yaw:
     [PW_LAND + 0.95, Object.assign({}, PW_EX.nervF, { smile: 0.7, yaw: -0.14, roll: -0.07, lookX: -0.4, lookY: 0.12, pitch: 0.07 }), { shape: 'settle' }],
     [1.74, Object.assign({}, PW_EX.warmF, { yaw: -0.12, roll: -0.05, lookX: -0.4, lookY: 0.12, pitch: 0.02 })]];
 shot(PT_T.friend, PT_T.friendCU, (ctx, lt, t, dur) => {
-    const cam = stCam([[0, { x: -20, y: 0, z: 1.0, r: 0 }], [dur, { x: 14, y: -10, z: 1.06, r: 0 }]], lt, t, 0.004);
+    const cam = stCam([[0, { x: 10, y: 0, z: 1.0, r: 0 }], [dur, { x: -22, y: -6, z: 1.04, r: 0 }]], lt, t, 0.003);
     pwBg(ctx, cam, t, 'w3bg', { blur: 2, sc: 1.35, dx: 30, dy: -330, depth: 0.5, war: { dust: 0.3 } });
     layer(ctx, cam, 0.75, () => pwSmoke(ctx, t, { y: 620, h: 600, a: 0.3, seed: 5 }));
     const a = clamp(lt / PW_LAND), lift = (1 - a) * (1 - a), land = hit(lt, PW_LAND, 0.04, 0.28), step = 1 - easeOut(clamp(lt / (PW_LAND * 0.9)));
@@ -287,10 +287,10 @@ shot(PT_T.table, PT_T.mia, (ctx, lt, t, dur) => {
         ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000 });
         ptBalloonScrap(ctx, 720, R.y + R.drop + 6, 1.05);
         // the same hand, the same place in the frame: the fingers that reached now claw into the cloth
-        const curl = smooth(clamp((lt - 0.12) / 0.5)), re = lerp(0.95, 0.1, curl), ts0 = pwReachTip(0, 0, R.s, R.rotS, { who: 'soldier', reach: 0.95 });
-        const sx = 540 - 13 - 26 - ts0[0] - 16 * curl, sy = R.y - ts0[1];
+        const curl = smooth(clamp((lt - 0.1) / 0.45)), re = lerp(0.95, 0.7, curl), ts0 = pwReachTip(0, 0, R.s, R.rotS, { who: 'soldier', reach: 0.95 });
+        const sx = 540 - 13 - 26 - ts0[0] - 10 * curl, sy = R.y - ts0[1];
         ctx.fillStyle = 'rgba(40,24,14,0.3)'; ctx.beginPath(); ctx.ellipse(sx - 200, sy + 80, 520, 30, 0.07, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(sx + 160, sy + 60, 150, 34, 0, 0, TAU); ctx.fill();
-        pwReachHand(ctx, sx, sy, R.s, R.rotS, { who: 'soldier', reach: re, tremor: 1.5 + 0.8 * curl, t, dust: 0, sleeve: PT_DAD.sleeve, skin: PT_SKIN }); });
+        pwReachHand(ctx, sx, sy, R.s, R.rotS, { who: 'soldier', reach: re, claw: curl, tremor: 1.3 + 0.7 * curl, t, dust: 0, sleeve: PT_DAD.sleeve, skin: PT_SKIN }); });
     bd2Light(ctx, ttHex(mix('#8a96b0', '#c8a888', warm)), [{ x: 420, y: 430, r: 1300, c: '#ffc078', k: 0.6 * warm * bd2Flick(t, 5, 0.7) }], { bloom: false });
 }, { post: { grade: t => { const w = smooth(clamp((t - PT_T.table) / 0.8)); return `rgba(${Math.round(lerp(120, 220, w))},${Math.round(lerp(140, 150, w))},${Math.round(lerp(170, 110, w))},0.26)`; }, vig: 0.95, grain: 0.075, bloom: 0.08 }, name: 'C1 match cut: his hand on the tablecloth' });
 // C2: Mia. She has seen his face change: confused, then worried

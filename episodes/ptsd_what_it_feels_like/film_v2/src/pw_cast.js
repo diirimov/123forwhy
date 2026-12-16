@@ -465,7 +465,7 @@ function pwHandOnShoulder(ctx, x, y, s, rot, o = {}) {
                 ctx.save(); ctx.filter = 'blur(2.5px)'; ctx.fillStyle = `rgba(16,11,4,${(0.2 + 0.3 * pr) * k})`; ctx.beginPath(); ctx.ellipse(tp[0] + Math.cos(a) * 3, tp[1] + Math.sin(a) * 3 + 2, rr + 4, rr + 2 + 3 * pr, a, 0, TAU); ctx.fill(); ctx.restore();
                 if (pr > 0.3) { ctx.strokeStyle = `rgba(20,14,6,${0.5 * (pr - 0.3) * k})`; ctx.lineWidth = 2.2; for (const d of [-0.55, 0.5]) { ctx.beginPath(); ctx.moveTo(tp[0] + Math.cos(a + d) * (rr + 4), tp[1] + Math.sin(a + d) * (rr + 4)); ctx.quadraticCurveTo(tp[0] + Math.cos(a + d * 1.3) * (rr + 13), tp[1] + Math.sin(a + d * 1.3) * (rr + 13), tp[0] + Math.cos(a + d * 1.8) * (rr + 14 + 12 * pr), tp[1] + Math.sin(a + d * 1.8) * (rr + 14 + 12 * pr)); ctx.stroke(); } } } }
         // the back of the hand, foreshortened: from the knuckle line up and back over the shoulder to the wrist, and on under the wristband
-        const gm = lerp(be, armA, 0.5), nx = -Math.sin(gm), ny = Math.cos(gm), bx = Math.cos(be), by = Math.sin(be), WL = [Wc[0] - nx * rw, Wc[1] - ny * rw], WR = [Wc[0] + nx * rw, Wc[1] + ny * rw], e = 17;
+        const gm = lerp(be, armA, 0.5), nx = -Math.sin(gm), ny = Math.cos(gm), bx = Math.cos(be), by = Math.sin(be), WL = [Wc[0] - nx * rw, Wc[1] - ny * rw], WR = [Wc[0] + nx * rw, Wc[1] + ny * rw], e = 19;
         const back = () => { ctx.beginPath(); ctx.moveTo(H.cL[0], H.cL[1]); ctx.bezierCurveTo(H.cL[0] - 5 + bx * 20, H.cL[1] + by * 20 - 6, WL[0] - bx * 30, WL[1] - by * 30, WL[0], WL[1]); ctx.lineTo(WL[0] + ux * e, WL[1] + uy * e); ctx.lineTo(WR[0] + ux * e, WR[1] + uy * e); ctx.lineTo(WR[0], WR[1]);
             ctx.bezierCurveTo(WR[0] - bx * 26, WR[1] - by * 26, H.cR[0] + 4 + bx * 18, H.cR[1] + by * 18, H.cR[0], H.cR[1]); ctx.bezierCurveTo(H.kA[0], H.kA[1], H.kB[0], H.kB[1], H.cL[0], H.cL[1]); ctx.closePath(); };
         const kc = pwHex(S.light, S.base, 0.45), sk = lg(ctx, 0, 0, Wc[0], Wc[1], [[0, kc], [0.45, S.base], [1, pwHex(S.base, S.dark, 0.3)]]);
@@ -505,7 +505,7 @@ function pwHandOnShoulder(ctx, x, y, s, rot, o = {}) {
             ctx.strokeStyle = col(S.dark, 0.34); ctx.lineWidth = 1.7; ctx.beginPath(); ctx.arc(0, -1, w * 0.47, Math.PI * 1.14, Math.PI * 1.86); ctx.stroke(); ctx.strokeStyle = col(S.dark, 0.3); ctx.beginPath(); ctx.arc(0, -3, w * 0.5, Math.PI * 0.2, Math.PI * 0.8); ctx.stroke(); ctx.restore(); }
         // between the knuckles: the soft dips
         for (let i = 0; i < 3; i++) { const p = F[i].ch[0], q = F[i + 1].ch[0]; ctx.fillStyle = col(S.dark, 0.2); ctx.beginPath(); ctx.ellipse((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 1, 3, 6.5, 0, 0, TAU); ctx.fill(); }
-        if (o.band !== false) pwWristband(ctx, Wc[0] + ux * 8, Wc[1] + uy * 8, 72, armA + Math.PI, { t, dust: o.dust || 0, knot: o.knot ?? 0.25, len: o.bandLen ?? 0.4 });
+        if (o.band !== false) pwWristband(ctx, Wc[0] + ux * 11, Wc[1] + uy * 11, 64, armA + Math.PI, { t, dust: o.dust || 0, knot: o.knot ?? 0.1, len: o.bandLen ?? 0.3 });
     }
     ctx.restore();
 }
@@ -630,7 +630,7 @@ function pwDuo(ctx, t, o = {}) {
     const Gs = st2TorsoPts(PW_SOLDIER, { twist: A.twist ?? 0.06 }), Gf = st2TorsoPts(PW_FRIEND, { twist: B.twist ?? -0.12 });
     if (A.armR === undefined) A.armR = { hand: [Gs.R.joint[0] + 4, 600], ang: Math.PI / 2 + 0.02, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: o.solBend ?? 0.2 };
     const lf = clamp(o.lift || 0), hs = A.s, e = smooth(lf), land = st2Pt(A, lerp(Gs.L.sh[0], Gs.L.trap[0], 0.62), lerp(Gs.L.sh[1], Gs.L.trap[1], 0.62) + 46);
-    const sh = [land[0] - 12 * e * hs, land[1] - 108 * e * hs], rot = 0.2 + 0.1 * e, to = [st2Pt(B, Gf.L.joint[0] + 30, Gf.L.joint[1] + 10)[0], land[1] - 66 * hs - 40 * e * hs];
+    const sh = [land[0] - 36 * e * hs, land[1] - 104 * e * hs], rot = 0.2 + 0.1 * e, to = [st2Pt(B, Gf.L.joint[0] + 30, Gf.L.joint[1] + 10)[0], land[1] - 66 * hs - 40 * e * hs];
     const clip = c => { const M = c.getTransform(); c.translate(A.x, A.y); c.rotate(A.lean || 0); c.scale(A.s, A.s); st2TorsoPath(c, Gs); c.setTransform(M); };
     const ho = Object.assign({ press: o.press ?? 0.35, lift: lf, t, to, land, shadowClip: clip, lx: Lt.x ?? -0.45 }, o.hand || {});
     pwHandOnShoulder(ctx, sh[0], sh[1], hs, rot, Object.assign({}, ho, { pass: 'arm' }));
