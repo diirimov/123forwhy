@@ -228,3 +228,69 @@ F5.shot(10.7463, 12.5373, (ctx, t, lt, dur) => {
     egRedGlow(ctx, 640, 1920, 1200, 0.65);
     egDust(ctx, t, 37, 22, 0, 200, W, 1100, '#ffd0a0', 0.25);
 }, { grade: 'rgba(60,20,40,0.22)', grain: 0.07, vig: 0.8 });
+
+// ---------------------------------------------------------------- S1 · Pharaoh, the hook (0 -> 1.791)
+// The V3 hook rebuilt on the painted rig so Pharaoh is the same man as in S7: a 3/4 close-up on his terrace, the
+// crook and flail held across his chest. On 0.448 his eyes go down to the river, the head follows (0.52-1.0) and the
+// chin settles; the rack (0.56-1.42) hands focus from his face to the Nile while he slides to a soft right edge.
+// the crook (heqa): gold and lapis bands, the hook curls outward; the flail (nekhakha): a banded handle and three
+// strands of beads that hang from its top and swing with the body
+OP.heqa = function (c, p, ang, len, L, flip = 1) {
+    const d = [Math.sin(ang), -Math.cos(ang)], n = [-d[1], d[0]], top = P4.add(p, P4.mul(d, len * 0.86)), bot = P4.add(p, P4.mul(d, -len * 0.14)), w = 15;
+    c.save(); c.lineCap = 'butt';
+    const nb = 14; for (let i = 0; i < nb; i++) { const a = P4.v(bot, top, i / nb), b = P4.v(bot, top, (i + 1) / nb); c.strokeStyle = i % 2 ? '#1f3a8a' : '#d9a83c'; c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+    // the hook: a quarter-turn loop from the top, banded too
+    const r = 34, c0 = P4.add(top, P4.mul(n, flip * r)), a0 = Math.atan2(top[1] - c0[1], top[0] - c0[0]);
+    for (let i = 0; i < 8; i++) { c.strokeStyle = i % 2 ? '#1f3a8a' : '#d9a83c'; c.lineWidth = w; c.beginPath(); c.arc(c0[0], c0[1], r, a0 + flip * i * 0.42, a0 + flip * (i + 1) * 0.42, flip < 0); c.stroke(); }
+    // a lit edge and an ink edge along the shaft
+    const lit = (n[0] * -L[0] + n[1] * -L[1]) > 0 ? 1 : -1;
+    c.strokeStyle = 'rgba(255,236,180,0.55)'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(bot[0] + n[0] * lit * 4, bot[1] + n[1] * lit * 4); c.lineTo(top[0] + n[0] * lit * 4, top[1] + n[1] * lit * 4); c.stroke();
+    c.strokeStyle = col(EG_INK, 0.55); c.lineWidth = 2; for (const sg of [-1, 1]) { c.beginPath(); c.moveTo(bot[0] + n[0] * sg * w * 0.5, bot[1] + n[1] * sg * w * 0.5); c.lineTo(top[0] + n[0] * sg * w * 0.5, top[1] + n[1] * sg * w * 0.5); c.stroke(); }
+    c.restore();
+};
+OP.flail = function (c, p, ang, len, L, t, sway = 0) {
+    const d = [Math.sin(ang), -Math.cos(ang)], n = [-d[1], d[0]], top = P4.add(p, P4.mul(d, len * 0.8)), bot = P4.add(p, P4.mul(d, -len * 0.2)), w = 13;
+    c.save(); c.lineCap = 'butt';
+    for (let i = 0; i < 8; i++) { const a = P4.v(bot, top, i / 8), b = P4.v(bot, top, (i + 1) / 8); c.strokeStyle = i % 2 ? '#1f3a8a' : '#d9a83c'; c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+    // three strands of beads hanging from the top, each a little behind the other in its swing
+    for (let k = 0; k < 3; k++) {
+        const sw = sway + 0.06 * Math.sin(t * 2.1 + k * 0.9), base = P4.add(top, P4.mul(n, (k - 1) * 9));
+        let q = base;
+        for (let j = 0; j < 9; j++) {
+            const a = Math.PI / 2 + 0.55 + sw * (1 + j * 0.12) - k * 0.12, nx = q[0] + Math.cos(a) * 17, ny = q[1] + Math.sin(a) * 17;
+            c.fillStyle = j % 3 === 2 ? '#c8402a' : (j % 2 ? '#1f3a8a' : '#d9a83c');
+            c.beginPath(); c.ellipse((q[0] + nx) / 2, (q[1] + ny) / 2, 8.5, 6, a, 0, TAU); c.fill();
+            c.strokeStyle = col(EG_INK, 0.5); c.lineWidth = 1.4; c.stroke();
+            q = [nx, ny];
+        }
+    }
+    c.strokeStyle = col(EG_INK, 0.55); c.lineWidth = 2; for (const sg of [-1, 1]) { c.beginPath(); c.moveTo(bot[0] + n[0] * sg * w * 0.5, bot[1] + n[1] * sg * w * 0.5); c.lineTo(top[0] + n[0] * sg * w * 0.5, top[1] + n[1] * sg * w * 0.5); c.stroke(); }
+    c.restore();
+};
+OP.ph1 = t => {
+    const eyes = smooth(clamp((t - 0.448) / 0.1)), head = smooth(clamp((t - 0.52) / 0.5)), settle = smooth(clamp((t - 1.05) / 0.4));
+    return { yaw: lerp(-0.34, -0.44, head), lean: -0.02, hipY: -442, shrug: 0.06,
+        armL: { w: K => K.at(-22, 104), hand: 'grip', bend: 1, front: true, ha: 0.25 },
+        armR: OP.hang(1),
+        head: { ex: { yaw: lerp(-0.34, -0.6, head), pitch: lerp(-0.1, 0.07, head) - 0.03 * settle, lookX: lerp(lerp(0.0, -0.8, eyes), -0.45, head), lookY: lerp(-0.02, 0.34, eyes) - 0.06 * head,
+            smile: 0.14 + 0.06 * settle, asym: 0.35, squint: 0.14 + 0.12 * head, browDown: 0.08 + 0.1 * settle, press: 0.2 + 0.15 * settle, blink: t > 0.45 && t < 0.53 ? 1 - Math.abs((t - 0.49) / 0.04) : 0 } } };
+};
+F5.shot(0, 1.7910, (ctx, t, lt, dur) => {
+    const k = s1Rack(t), push = easeOut(clamp(t / 0.56), 2);
+    const cam = egCam({ x: 330 - 46 * k, z: -120 + 26 * k + 8 * push, h: 96 - 6 * k, f: 1120, hy: 650 + 20 * k, px: -40 * k });
+    egLayer(ctx, 'egS1w', lerp(9, 0.0, k), c2 => {
+        egWorld(c2, cam, t, Object.assign({ front: egFrontS1, zNear: cam.z + 150 }, EGO));
+        egBirds(c2, t, -160 + 40 * t / 1.791, 430, 7, { vx: 95, s: 1.1, c: '#22162a' });
+        egTerrace(c2, t, { y: 1450 + 40 * k });
+    });
+    godRays(ctx, EGO.sunX - 40 * k, 650 + 20 * k - EGO.sunH, 14, 1500, t, '#ffd8a0', 0.10 + 0.06 * k, Math.PI * 0.9, Math.PI * 0.55, 5);
+    egDust(ctx, t, 11, 60, 0, 200, W, 1300, '#ffe2a8', 0.4);
+    const s = lerp(4.0, 4.5, k) + 0.08 * push, x = lerp(590, 960, k) + 10 * push, eye = lerp(660, 720, k) - 8 * push, Lt = LT_SUN, L = OP.L(Lt);
+    egLayer(ctx, 'egS1p', lerp(0, 5.5, k), c2 => {
+        OP.fig(c2, x, eye + 755 * s, s, C4.pharaoh, OP.ph1, Lt, t, { live: { seed: 7, gazeAmt: 0.25, over: 1.1 }, props: (c, K, arms, st) => {
+            if (st !== 'back') return;
+            OP.heqa(c, C5.grip(arms.L, K.D.hand), -0.4 + 0.02 * Math.sin(t * 1.3), 300, L, -1);
+        } });
+    });
+    egFlare(ctx, EGO.sunX - 40 * k, 650 + 20 * k - EGO.sunH, 0.6 * k);
+}, { grade: 'rgba(40,50,110,0.14)', grain: 0.07, vig: 0.8 });
