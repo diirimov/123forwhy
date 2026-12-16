@@ -1246,7 +1246,11 @@ function pv3fReachRig(t, o = {}) {
 // and a strain (st 0..1) that opens and reaches the fingers a touch more. kid: relaxed, fingers together, soft curl
 function pv3fReachPose(t, o = {}) {
     const tr = o.tr || 0, st = o.st || 0, n = i => tr * 0.05 * Math.sin(t * (23 + 3 * i) + i * 1.7);
-    if (o.kid) return pwH3Pose({ flex: [0, 1, 2, 3].map(i => [0.16 + 0.05 * i, 0.24 + 0.05 * i, 0.14 + 0.03 * i]), spread: -0.06, th: { abd: 0.42, flex: [0.12, 0.2, 0.16], palm: 0.42, len: 0.9 } });
+    if (o.kid) {   // a child's hand: fingers ~62 % as long (thicker radii come from pv3fReachDraw), a short thumb
+        const fl = [0, 1, 2, 3].map(i => [0.18 + 0.05 * i, 0.26 + 0.05 * i, 0.16 + 0.03 * i]), sp = -0.06;
+        const Hk = pwH3Pose({ flex: fl, spread: sp, th: { abd: 0.45, flex: [0.12, 0.2, 0.16], palm: 0.42, len: 0.72 } });
+        Hk.fingers = AZH3.F.map((f, i) => azh3Finger(Object.assign({}, f, { s: f.s * (1 + 1.6 * sp), L: f.L.map(l => l * 0.62) }), fl[i]));
+        return Hk; }
     return pwH3Pose({ flex: [0, 1, 2, 3].map(i => [0.2 + 0.05 * i - 0.08 * st + n(i), 0.3 + 0.04 * i - 0.06 * st + n(i + 4), 0.2 + 0.02 * i + n(i + 8)]), spread: -0.07,
         th: { abd: 0.62 + 0.08 * st, flex: [0.12, 0.2, 0.14], palm: 0.5 } });
 }
@@ -1267,24 +1271,47 @@ function pv3fReachDraw(ctx, t, G, H, o) {
     oval(Ep, rU * 1.02, pwHex(sl, '#000000', 0.12), PW_INK);
     if (kid) pv3fKidSleeve(ctx, sl, C[0], C[1], rF * 1.05 * C[3], Ep[0], Ep[1], rU * Ep[3]);
     else pwSleeve(ctx, sl, C[0], C[1], rF * 1.05 * C[3], Ep[0], Ep[1], rU * Ep[3], -1, { seed: 23, dust: 0.5 });
-    // the open end of the sleeve, seen nearly end-on: a dark mouth with the forearm coming out of it
-    ctx.fillStyle = PW_INK; ctx.beginPath(); ctx.ellipse(C[0], C[1], rF * 1.12 * C[3] + 2.5, rF * 0.98 * C[3] + 2.5, 0, 0, TAU); ctx.fill();
-    ctx.fillStyle = kid ? '#fbf6ea' : pwHex(sl, '#ffffff', 0.12); ctx.beginPath(); ctx.ellipse(C[0], C[1], rF * 1.12 * C[3], rF * 0.98 * C[3], 0, 0, TAU); ctx.fill();   // rolled cuff / white cuff
-    ctx.fillStyle = pwHex(sl, '#000000', 0.55); ctx.beginPath(); ctx.ellipse(C[0], C[1], rF * 0.86 * C[3], rF * 0.74 * C[3], 0, 0, TAU); ctx.fill();
-    if (!kid) { ctx.strokeStyle = pwHex(sl, '#000000', 0.35); ctx.lineWidth = 2; for (const q of [0.97, 1.05]) { ctx.beginPath(); ctx.ellipse(C[0], C[1], rF * q * C[3], rF * q * 0.87 * C[3], 0, 0.3, Math.PI - 0.3); ctx.stroke(); } }
+    // the open end of the sleeve, seen nearly end-on. Her: a white cuff. Him: a soft rolled cuff, cloth with folds and
+    // a rim of the low sun on its upper edge, the inside in olive shadow (never black)
+    const cr = Math.atan2(Ep[1] - Wp[1], Ep[0] - Wp[0]);
+    if (kid) { ctx.fillStyle = PW_INK; ctx.beginPath(); ctx.ellipse(C[0], C[1], rF * 1.12 * C[3] + 2.5, rF * 0.98 * C[3] + 2.5, 0, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#fbf6ea'; ctx.beginPath(); ctx.ellipse(C[0], C[1], rF * 1.12 * C[3], rF * 0.98 * C[3], 0, 0, TAU); ctx.fill();
+        ctx.fillStyle = pwHex(sl, '#000000', 0.45); ctx.beginPath(); ctx.ellipse(C[0], C[1], rF * 0.86 * C[3], rF * 0.74 * C[3], 0, 0, TAU); ctx.fill(); }
+    else pv3fRollCuff(ctx, C[0], C[1], rF * 1.18 * C[3], rF * 1.0 * C[3], cr + Math.PI / 2, sl, t);
     // the forearm skin out of the sleeve, the hand
-    pv3HandDraw(ctx, V, { H, PL: G.PL }, { skin: o.skin, rim: o.rim, rs: kid ? 0.64 : undefined, forearm: { elbow: G.E, len: cuffU + 0.06, r0: (kid ? 1.75 : 2.6), r1: (kid ? 2.0 : 3.1) }, light: o.light || [0.45, -0.88] });
-    // his band: round the wrist where it leaves the heel of the hand (the near half of the ring), the knot, two tails
-    if (!kid) { const B = V.P(along(0.34)), r = 3.3 * B[3], ink = '#3a1410';
-        ctx.save(); ctx.lineCap = 'round';
-        ctx.strokeStyle = ink; ctx.lineWidth = 0.42 * r + 4; ctx.beginPath(); ctx.ellipse(B[0], B[1], r * 1.0, r * 0.5, Math.atan2(Ep[1] - Wp[1], Ep[0] - Wp[0]) + Math.PI / 2, 0.02 * Math.PI, 0.98 * Math.PI); ctx.stroke();
-        ctx.strokeStyle = PW_BAND_COL; ctx.lineWidth = 0.42 * r; ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,200,170,0.45)'; ctx.lineWidth = 2; for (let i = 0; i < 9; i++) { const a0 = (0.08 + 0.09 * i) * Math.PI; ctx.beginPath(); ctx.moveTo(B[0] + Math.cos(a0) * r * 0.85, B[1] + Math.sin(a0) * r * 0.52); ctx.lineTo(B[0] + Math.cos(a0 + 0.08) * r * 1.12, B[1] + Math.sin(a0 + 0.08) * r * 0.72); ctx.stroke(); }
-        const kx = B[0] - r * 0.3, ky = B[1] + r * 0.6, sw = 0.08 * Math.sin(t * 3.3);
-        for (const [dx, L, a] of [[-5, 0.75, 0.25], [6, 0.6, -0.15]]) { ctx.strokeStyle = ink; ctx.lineWidth = 0.2 * r + 3; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.quadraticCurveTo(kx + dx, ky + L * r * 0.6, kx + dx + Math.sin(a + sw) * r * 0.5, ky + L * r); ctx.stroke(); ctx.strokeStyle = PW_BAND_COL; ctx.lineWidth = 0.2 * r; ctx.stroke(); }
-        ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(kx, ky, 0.2 * r + 2, 0.16 * r + 2, 0, 0, TAU); ctx.fill(); ctx.fillStyle = PW_BAND_COL; ctx.beginPath(); ctx.ellipse(kx, ky, 0.2 * r, 0.16 * r, 0, 0, TAU); ctx.fill();
+    pv3HandDraw(ctx, V, { H, PL: G.PL }, { skin: o.skin, rim: o.rim, rs: kid ? 0.82 : undefined, fr: kid ? [1.04, 1.0, 1.02, 1.08] : undefined, tr: kid ? 1.12 : undefined, forearm: { elbow: G.E, len: cuffU + 0.06, r0: (kid ? 1.75 : 2.6), r1: (kid ? 2.0 : 3.1) }, light: o.light || [0.45, -0.88] });
+    // his band: the same flat woven band as in the earlier hand shots, on the skin between the cuff and the hand
+    if (!kid) { const B = V.P(along(0.38)); pwWristband(ctx, B[0], B[1], 5.6 * B[3], cr, { t, dust: 0.3, knot: 0.3, len: 0.55 }); }
+    // her knuckle dimples: four soft dents along the back of the hand (only when the back faces us)
+    if (kid && V.nz(G.PL.r([0, 0, 1])) > 0.05) { ctx.save(); ctx.globalAlpha = 0.32;
+        for (const f of AZH3.F) { const q = V.P(G.PL.m([f.m[0] - 0.1, f.m[1], f.m[2] + 0.75])), r = 0.3 * q[3];
+            ctx.fillStyle = 'rgba(150,90,70,0.45)'; ctx.beginPath(); ctx.ellipse(q[0], q[1], r, r * 0.6, cr, 0, TAU); ctx.fill();
+            ctx.fillStyle = 'rgba(255,236,220,0.55)'; ctx.beginPath(); ctx.ellipse(q[0] - r * 0.5, q[1] - r * 0.5, r * 0.5, r * 0.3, cr, 0, TAU); ctx.fill(); }
         ctx.restore(); }
     return { Wr: Wp, Ep, Sp };
+}
+// a rolled sleeve cuff seen nearly end-on: an irregular soft ring of cloth (rx, ry, rotation rot), olive with the
+// low sun's rim on its upper edge, a few folds, the inside in shadow
+function pv3fRollCuff(ctx, x, y, rx, ry, rot, c, t) {
+    const N = 40, ring = (k, ph) => { const pts = []; for (let i = 0; i < N; i++) { const a = i / N * TAU, n = 1 + 0.06 * Math.sin(a * 5 + ph) + 0.04 * Math.sin(a * 9 + 2 * ph); pts.push([Math.cos(a) * rx * k * n, Math.sin(a) * ry * k * n]); } return pts; };
+    const path = P => { ctx.beginPath(); P.forEach((q, i) => { const m = P[(i + 1) % N], mx = (q[0] + m[0]) / 2, my = (q[1] + m[1]) / 2; i ? ctx.quadraticCurveTo(q[0], q[1], mx, my) : ctx.moveTo(mx, my); }); ctx.closePath(); };
+    const O = ring(1, 0.7), I = ring(0.7, 2.3);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    path(O); ctx.strokeStyle = PW_INK; ctx.lineWidth = 5; ctx.stroke();
+    ctx.fillStyle = lg(ctx, 0, -ry, 0, ry, [[0, pwHex(c, '#fff0c8', 0.35)], [0.35, pwHex(c, '#ffffff', 0.08)], [0.75, pwHex(c, '#000000', 0.18)], [1, pwHex(c, '#000000', 0.35)]]); ctx.fill();
+    // folds across the roll
+    ctx.save(); path(O); ctx.clip(); const r = rngFrom(4411);
+    for (let i = 0; i < 11; i++) { const a = (i + 0.3 * r()) / 11 * TAU, ca = Math.cos(a), sa = Math.sin(a);
+        ctx.strokeStyle = pwHex(c, '#000000', 0.45); ctx.globalAlpha = 0.55; ctx.lineWidth = 2.2 + 1.5 * r(); ctx.beginPath(); ctx.moveTo(ca * rx * 0.74, sa * ry * 0.74); ctx.quadraticCurveTo(ca * rx * 0.88 + 6 * sa, sa * ry * 0.88 - 6 * ca, ca * rx * 1.02, sa * ry * 1.02); ctx.stroke();
+        ctx.strokeStyle = pwHex(c, '#fff4d8', 0.35); ctx.globalAlpha = 0.4; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ca * rx * 0.76 + 3, sa * ry * 0.76); ctx.lineTo(ca * rx * 0.98 + 3, sa * ry * 0.98); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    // the rim of the sun on the upper outer edge
+    ctx.strokeStyle = 'rgba(255,226,170,0.75)'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.ellipse(0, 0, rx * 0.97, ry * 0.97, 0, Math.PI * 1.1, Math.PI * 1.75); ctx.stroke();
+    ctx.restore();
+    // the inside: olive shadow, deeper toward the far side
+    path(I); ctx.fillStyle = PW_INK; ctx.globalAlpha = 0.6; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.save(); ctx.scale(0.94, 0.94); path(I); ctx.fillStyle = lg(ctx, 0, -ry * 0.7, 0, ry * 0.7, [[0, pwHex(c, '#1e1a10', 0.65)], [1, pwHex(c, '#2a2418', 0.4)]]); ctx.fill(); ctx.restore();
+    ctx.restore();
 }
 // a hand from the bottom of the frame, out of focus (his own): rising, fingers up toward the reaching hand (F11a) or a
 // fist resting on the cloth (F11b). x, y = wrist on screen; k px/cm.
@@ -1425,7 +1452,7 @@ function pv3fMiaReachScene(ctx, t, o = {}) {
     let out;
     layer(ctx, cam, 1, () => {
         const come = o.reach ?? 4 * pv3fSt(lt, 0, 1.6), dx = 1.5 * Math.sin(lt * 2.1), dy = 2 * Math.sin(lt * 3.1 + 0.4);
-        const G = pv3fReachRig(t, { sc: 0.64, kMul: 0.82, phi: 1.0, dip: 0.32, z: 0.7 + come, dx, dy, sh: shPt, elb: [lerp(PV3F_REACH.wx, shPt[0], 0.5) - 130, lerp(PV3F_REACH.wy, shPt[1], 0.5) + 30] });
+        const G = pv3fReachRig(t, { sc: 0.64, kMul: 0.95, phi: 1.0, dip: 0.32, z: 0.7 + come, dx, dy, sh: shPt, elb: [lerp(PV3F_REACH.wx, shPt[0], 0.5) - 130, lerp(PV3F_REACH.wy, shPt[1], 0.5) + 30] });
         const H = pv3fReachPose(t, { kid: true });
         const r = pv3fReachDraw(ctx, t, G, H, { skin: PT_SKIN_KID, rim: '#ffe6c8', sleeve: PT_MIA.sleeve, light: [0.5, -0.85] });
         out = { cam, wrist: [r.Wr[0], r.Wr[1]], face: { cx: fx, cy: fy, s: ms }, fist: [fistX, fistY] };

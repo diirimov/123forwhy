@@ -44,10 +44,12 @@ function pv4oGuests(ctx, t, popT) {
     // --- the uncle: his head snaps round to the noise, brows up, a beat; then a grin, and he turns to the woman beside him
     { const R = pv4oReact(tau, 0.15, { laugh: 0.42, end: 1.6, rel: 0.16 }), nod = Math.exp(-ptRoomBeatPh(t, 0.03, 1) * 5) * (1 - R.hold), turn = Math.sin(t * 0.43 + 2.1), tq = turn, lg2 = Math.pow(clamp(0.5 - 0.5 * tq), 2) * (1 - R.hold) + 0.8 * R.L;
       const look = R.hold * (1 - 0.7 * R.L);
+      // (pt_room V4: he holds a mug at his belly in his right hand; it jumps with him and shakes a little as he laughs)
+      const MG = ptRoomMugArm(0), mdy = -26 * R.fl + 2.5 * R.L * Math.sin(R.a * 21);
       pv4oGuestLive(ctx, 1, { bottoms: '#2c2a30', Lt: LtL, twist: -0.2 + 0.14 * tq * (1 - R.hold) - 0.1 * look, lean: 0, shrugL: 0.45 * R.fl, shrugR: 0.5 * R.fl,
         ex: { smile: (0.55 + 0.35 * lg2) * (1 - 0.8 * look), cheek: (0.45 + 0.35 * lg2) * (1 - look), jaw: 0.26 * lg2 + 0.14 * look, squint: (0.2 + 0.3 * lg2) * (1 - look), browUp: 0.15 + 0.7 * look, wide: 0.4 * look,
             yaw: lerp(-0.3 + 0.24 * tq, -0.6, look), lookX: lerp(-0.3 + 0.2 * tq, -0.7, look), lookY: lerp(0.2, -0.1, look), pitch: -0.04 * look, blink: R.blink },
-        armL: { hand: [-262 + 8 * tq, 560 - 30 * R.fl], ang: 1.72, curl: [0.4, 0.45, 0.5, 0.5].map(c => c + 0.3 * R.hold), tcurl: 0.3 }, armR: { hand: [258 + 8 * tq, 556 - 24 * R.fl], ang: 1.44, curl: [0.4, 0.45, 0.5, 0.5].map(c => c + 0.3 * R.hold), tcurl: 0.3 } },
+        armL: { hand: [-262 + 8 * tq, 560 - 30 * R.fl], ang: 1.72, curl: [0.4, 0.45, 0.5, 0.5].map(c => c + 0.3 * R.hold), tcurl: 0.3 }, armR: Object.assign({}, MG.arm, { hand: [MG.arm.hand[0], MG.arm.hand[1] + mdy] }), preArms: c => ptRoomCup(c, 130, 350 + mdy, 0.1 * R.fl - 0.05 * R.L * Math.sin(R.a * 21)) },
         5 * Math.sin(t * 0.5 + 2) - 6 * look, 5 * nod - 6 * R.fl + 2.5 * R.L * Math.sin(R.a * 21), 0.008 * turn - 0.006 - 0.012 * look); }
     // --- the aunt: caught mid-clap, her hands fly apart and her shoulders jump, eyes shut; then she laughs, a hand on her chest
     { const R = pv4oReact(tau, 0.09, { laugh: 0.3, end: 1.45 }), open0 = Math.pow(0.5 - 0.5 * Math.cos(TAU * ptRoomBeatPh(t, 0.19, 1)), 0.8), sway = Math.sin(t * 0.95 + 1.3);

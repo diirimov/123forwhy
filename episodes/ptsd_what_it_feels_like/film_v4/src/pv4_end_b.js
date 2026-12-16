@@ -217,16 +217,18 @@ function peRubberKnot(ctx, x, y, s, rot = 0) {   // the balloon's red knotted ne
 // Mia's 3D hand with a free pose; the point `to` (world) is where its pinch (between the index tip and the thumb tip) or, with
 // o.byTip, its index tip goes: the wrist is solved from that. o = { flex, th, spread, yaw (absolute, about world y), ext, roll,
 // dev, mirror, elbow: offset of the elbow from the wrist }
-function pv4bKidHand(ctx, V, to, o) {
+function pv4bKidHand(ctx, V0, to, o) {
+    // (the hand painter's buffers end a little left of the layer's origin: paint it shifted right and move it back)
+    const DX = 700, V = Object.assign({}, V0, { P: q => { const r = V0.P(q); r[0] += DX; return r; } }); ctx.save(); ctx.translate(-DX, 0);
     const SC = PE_KID_SC, H = pwH3Pose({ flex: o.flex, spread: o.spread ?? -0.2, th: o.th });
     const place = at => pwH3Place(peKidView(V, at, SC), { at, base: PW_H3_DOWN, yaw: o.yaw, ext: o.ext ?? -0.2, roll: o.roll || 0, dev: o.dev || 0, mirror: o.mirror });
     const P0 = place([0, 0, 0]), it = P0.m(H.fingers[0].J[3]), tt = P0.m(H.thumb[3]), loc = o.byTip ? it : h3.lerp(it, tt, 0.5), W0 = h3.add(to, loc, -SC);
     const KV = peKidView(V, W0, SC), PL = place(W0), E = h3.add(W0, o.elbow || [26, 10, 0]), Ek = h3.add(W0, h3.sub(E, W0), 1 / SC);
-    if (o.shadow !== false) pwH3Shadow(ctx, V, pwH3Caps({ m: p => { const q = PL.m(p); return h3.add(W0, h3.sub(q, W0), SC); } }, H), { k: o.shadowK ?? 0.45, lx: 0.5, lz: -0.6 });
+    if (o.shadow === true) pwH3Shadow(ctx, V, pwH3Caps({ m: p => { const q = PL.m(p); return h3.add(W0, h3.sub(q, W0), SC); } }, H), { k: o.shadowK ?? 0.45, lx: 0.5, lz: -0.6 });
     pv3HandDraw(ctx, KV, { H, PL }, { skin: PT_SKIN_KID, forearm: { elbow: Ek, len: 0.4, r0: 2.6, r1: 3.0 }, rim: '#ffd6a8' });
     const w0 = PL.m([-0.4, 0, -0.1]), Ep = KV.P(h3.lerp(w0, Ek, 1.0)), Cs = KV.P(h3.lerp(w0, Ek, 0.2));
     pwSleeve(ctx, PT_MIA.sleeve, Cs[0], Cs[1], 3.3 * Cs[3], Ep[0], Ep[1], 3.9 * Ep[3], -1, { cuff: true, seed: o.seed || 41, dust: 0 });
-    return { W0 };
+    ctx.restore(); return { W0 };
 }
 const PV4B_PINCH = { flex: [[0.55, 0.8, 0.4], [1.0, 1.2, 0.6], [1.1, 1.25, 0.6], [1.15, 1.25, 0.6]], th: { abd: 0.22, flex: [0.3, 0.42, 0.3], palm: 0.8 } };
 const PV4B_OPEN = { flex: [[0.2, 0.28, 0.18], [0.24, 0.32, 0.2], [0.28, 0.36, 0.22], [0.32, 0.4, 0.24]], th: { abd: 0.45, flex: [0.12, 0.22, 0.18], palm: 0.4 } };

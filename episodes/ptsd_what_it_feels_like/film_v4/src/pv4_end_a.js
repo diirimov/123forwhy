@@ -329,7 +329,7 @@ shot(PE_T.pov, PE_T.mia, (ctx, lt, t, dur) => {
 const PE_E3_DAD = [0.5, 0.62, 0.78, 0.9];   // D - a - d - waiting (lips parted)
 const PE_E3_MIA = [[0, { smile: 0.1, cheek: 0.05, squint: 0, browUp: 0.78, browIn: 0.38, press: 0.12, lookX: 0.55, lookY: 0.1, yaw: 0.22, roll: 0.03, pitch: 0.02 }],
     [0.3, { press: 0.32, jaw: 0, smile: 0.04, browUp: 0.85, browIn: 0.45 }, { shape: 'ease' }],
-    [PE_E3_DAD[0] - 0.06, { jaw: 0.1, press: 0 }, { shape: 'snap' }], [PE_E3_DAD[1] - 0.06, { jaw: 0.32, smile: 0, browUp: 0.95 }, { shape: 'snap' }],
+    [PE_E3_DAD[0] - 0.06, { jaw: 0.1, press: 0 }, { shape: 'snap' }], [PE_E3_DAD[1] - 0.06, { jaw: 0.38, smile: 0, browUp: 0.95 }, { shape: 'snap' }],
     [PE_E3_DAD[2] - 0.06, { jaw: 0.09 }, { shape: 'snap' }], [PE_E3_DAD[3] - 0.06, { jaw: 0.05, browUp: 1.0, browIn: 0.55, roll: 0.07, yaw: 0.25 }, { shape: 'ease' }],
     [1.25, { jaw: 0.02, press: 0.3, browIn: 0.78, browUp: 0.9, roll: 0.05, pitch: 0.1, lookY: 0.28, lookX: 0.48 }, { shape: 'slow' }]];
 shot(PE_T.mia, PE_T.walk, (ctx, lt, t, dur) => {
@@ -520,6 +520,7 @@ function pePointHand(ctx, tgt, rot, s, t, back = 0) {
     const ho = azPointHand({ x: ox, y: oy, s, rot, t, skin: PT_SKIN_KID, cuff: PT_MIA.sleeve, lx: 0.6 });
     azHandShadow(ctx, ho, -30, 40, 18, 0.22); azHandBack(ctx, ho);
 }
+const PE_E8_TS = 1;
 function peE8Point(lt) {   // [tip x, y, rot, back]
     const K = [[0, [360, 1560], 2.1, 700], [0.22, [360, 1560], 2.1, 0], [0.55, [370, 1570], 2.05, 0], [0.78, [250, 560], 0.5, 0], [1.12, [250, 570], 0.5, 0], [1.45, [200, 700], 0.8, 900], [2, [200, 700], 0.8, 900]];
     let i = 0; while (i < K.length - 2 && lt > K[i + 1][0]) i++; const A = K[i], B = K[i + 1], u = easeInOut(clamp((lt - A[0]) / (B[0] - A[0])), 2);
@@ -537,36 +538,62 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
     const dex = peEx(PE_E8_DAD, lt, [0.58]); dex.roll = (dex.roll || 0) - 0.06 * give;  dex.pitch = (dex.pitch || 0) + 0.02 * give;
     let Dres; ptWithEyeFx(peEyeFx(t, peFire(t), peCand(t)), () => { Dres = peFig(ctx, cam, { P: PT_DAD, ex: dex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.35 + 0.25 * u), t, cx: 660, cy: 820, s: 1.42, twist: -0.3, lean: 0, breath, breathK: 1.3,
         armL: null, armR: null, shrugL: 0.1 * breath + 0.12 * (1 - give), shrugR: 0.1 * breath + 0.1 * (1 - give) }); });
-    soft(ctx, 'pe8fg', 5, x => layer(x, cam, 1.4, () => ptCake(x, 330, 2040, 1.5, t, { lit: 7, warm: 0.85 })));
-    // Mia over the shoulder: her head and shoulder out of focus in the lower-left corner
-    const mo = { P: PE_MIA, ex: { lookX: 0.5, lookY: -0.3, yaw: 0.45, pitch: -0.1, browUp: 0.6, smile: 0.12 }, Lt: PT_LT.partyR, t, cx: 10, cy: 1930, s: 1.9, twist: 0.5, lean: 0.12, breathK: 0.6, armL: null, armR: null };
-    soft(ctx, 'pe8mia', 7, x => peFig(x, cam, Object.assign({}, mo, { pass: 'body' }), 1.15));
-    // her arm and small hand on his cheek, drawn in his figure space (so the hand is sized against his face): the heel
-    // of the palm on his jaw below the ear, the palm on the cheek, the short fingers together up toward the temple;
-    // the wrist straight in line with the forearm, which runs down out of frame to her (lower left)
-    layer(ctx, cam, 1, () => { const F = Dres.f; ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s);
-        const fp = (x, y) => peFacePt(Dres, PT_DAD, dex, x, y), stroke = Math.sin(lt * 2.6 - 0.8) * peSt(lt, 0.95, 1.3);
-        const Wc = fp(-150 + 2 * press, 226), Tip = fp(-104, 58);   // the wrist on the jaw line, the fingertips toward the temple
-        const ang = Math.atan2(Tip[1] - Wc[1], Tip[0] - Wc[0]);
-        const off = 1 - rin, W0 = [Wc[0] - 140 * off, Wc[1] + 320 * off];   // she brings it up from below
-        const fa = ang + 0.12, El = [W0[0] - Math.cos(fa) * 205, W0[1] - Math.sin(fa) * 205], Sh = [El[0] - 120, El[1] + 420];
-        // contact: a soft shadow of her hand on his cheek (grows as she presses)
-        if (rin > 0.6) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; const c = fp(-112, 150); ctx.fillStyle = rg(ctx, c[0], c[1], 4, 95, [[0, `rgba(110,60,44,${0.42 * press})`], [1, 'rgba(120,70,50,0)']]);
-            ctx.beginPath(); ctx.ellipse(c[0], c[1], 70, 105, ang + Math.PI / 2, 0, TAU); ctx.fill(); ctx.restore(); }
-        // the arm: upper arm (toward the camera, wide) and forearm in her yellow sleeve, ribbed cuff, a short bare wrist
-        const sl = PT_MIA.sleeve, Lt = PT_LT.partyR;
-        b5Sleeve(ctx, Sh[0], Sh[1], El[0], El[1], 62, 44, sl, null, Lt);
-        b5Sleeve(ctx, El[0], El[1], W0[0] - Math.cos(fa) * 22, W0[1] - Math.sin(fa) * 22, 42, 30, sl, ttHex(mix(sl, '#000000', 0.12)), Lt);
-        ctx.fillStyle = '#3a2218'; b5Cap(ctx, W0[0] - Math.cos(fa) * 24, W0[1] - Math.sin(fa) * 24, 21, W0[0] + Math.cos(ang) * 8, W0[1] + Math.sin(ang) * 8, 22, 2.6); ctx.fill();
-        ctx.fillStyle = lg(ctx, W0[0] - 20, 0, W0[0] + 20, 0, [[0, PT_SKIN_KID.light], [0.6, PT_SKIN_KID.base], [1, ttHex(mix(PT_SKIN_KID.base, PT_SKIN_KID.dark, 0.3))]]);
-        b5Cap(ctx, W0[0] - Math.cos(fa) * 24, W0[1] - Math.sin(fa) * 24, 21, W0[0] + Math.cos(ang) * 8, W0[1] + Math.sin(ang) * 8, 22); ctx.fill();
-        // the hand: back toward us, palm on his cheek; fingers nearly straight (a slight curve that follows the cheek)
-        peKidHandBack(ctx, W0[0], W0[1], lerp(ang - 0.25, ang, rin), 1.16, PT_SKIN_KID, { ts: 1, curl: 0.18 + 0.16 * press, st: 7 * stroke });
-        // his cheek gives under her palm: a soft highlight squeezed up along the edge of her fingers
-        if (press > 0.05) { const c = fp(-62, 100); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, c[0], c[1], 2, 40, [[0, `rgba(255,220,190,${0.12 * press})`], [1, 'rgba(255,220,190,0)']]); ctx.fillRect(c[0] - 50, c[1] - 50, 100, 100); ctx.restore(); }
-        ctx.restore(); });
+    soft(ctx, 'pe8fg', 5, x => layer(x, cam, 1.4, () => ptCake(x, 960, 2060, 1.5, t, { lit: 7, warm: 0.85 })));
+    // V4 R2 staging: Mia kneels on the chair beside him, frame left. She is IN the shot as a soft foreground: the back and
+    // side of her head (pigtail, crown, the edge of her cheek and ear) and her shoulder at the lower-left edge. Her arm
+    // goes from that shoulder up and across to his face with a bent elbow (under his chin); the small hand, seen from
+    // the back, lies along his cheek and jaw: the heel on the jaw near the chin, the short fingers together pointing
+    // toward his ear (diagonal, following the jawline), the thumb toward his cheekbone. He leans into it; her thumb strokes.
+    const F = Dres.f, mb = 0.5 + 0.5 * Math.sin(lt * 3.3 + 0.6);
+    // the hand in his figure space (sized against his face); its wrist on screen for the arm
+    let Ws = null, Fa = 0;
+    const handPts = c => { const fp = (x, y) => peFacePt(Dres, PT_DAD, dex, x, y);
+        const Wc = fp(-38 + 3 * press, 236 - 4 * press), Tip = fp(-150, 110), ang = Math.atan2(Tip[1] - Wc[1], Tip[0] - Wc[0]);
+        const off = 1 - rin, W0 = [Wc[0] - 60 * off, Wc[1] + 300 * off], a0 = lerp(ang + 0.5, ang, rin);
+        const M = c.getTransform(), p = M.transformPoint(new DOMPoint(W0[0], W0[1])), q = M.transformPoint(new DOMPoint(W0[0] + Math.cos(a0) * 50, W0[1] + Math.sin(a0) * 50));
+        return { fp, W0, a0, ang, ws: [p.x, p.y], fa: Math.atan2(q.y - p.y, q.x - p.x) }; };
+    const inFig = fn => layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s); const r = fn(ctx); ctx.restore(); return r; });
+    let HP; inFig(c => { HP = handPts(c); }); Ws = HP.ws; Fa = HP.fa;
+    // her head and shoulder (soft: nearer than his face), lower-left; she breathes and lifts a little as she reaches
+    const hx = 95 + 10 * rin, hy = 1470 - 30 * rin + 4 * mb, Sh = [330 + 14 * rin, 1770 - 20 * rin + 4 * mb];
+    soft(ctx, 'pe8mia', 6, x => { const Lt = PT_LT.partyR, hair = PT_MIA.hairCol, sl = PT_MIA.sleeve;
+        // shoulders and the puff of the sleeve, the collar edge
+        x.fillStyle = lg(x, 0, 1650, 0, 1920, [[0, ttHex(mix(sl, '#ffe6a0', 0.15))], [1, ttHex(mix(sl, '#3a2410', 0.35))]]);
+        x.beginPath(); x.moveTo(-60, 1720); x.bezierCurveTo(60, 1650, 260, 1660, Sh[0] + 60, Sh[1] - 10); x.bezierCurveTo(Sh[0] + 120, Sh[1] + 40, Sh[0] + 130, 1900, Sh[0] + 120, 1940); x.lineTo(-60, 1940); x.closePath(); x.fill();
+        x.strokeStyle = '#3a2218'; x.lineWidth = 6; x.stroke();
+        x.fillStyle = PT_MIA.collar; x.beginPath(); x.ellipse(170, 1680, 120, 34, -0.12, Math.PI, TAU); x.fill();
+        // the neck and the edge of her cheek and ear (she faces him: up and to the right, away from us)
+        x.fillStyle = PT_SKIN_KID.base; x.beginPath(); x.ellipse(hx + 130, hy + 95, 85, 120, -0.5, 0, TAU); x.fill();
+        x.fillStyle = PT_SKIN_KID.light; x.beginPath(); x.ellipse(hx + 205, hy + 20, 42, 58, -0.3, 0, TAU); x.fill();   // the ear
+        x.fillStyle = PT_SKIN_KID.dark; x.beginPath(); x.ellipse(hx + 210, hy + 24, 20, 32, -0.3, 0, TAU); x.fill();
+        // the back of the head: hair mass, parting lines, a pigtail with its tie, the crown on top
+        x.fillStyle = rg(x, hx + 60, hy - 120, 20, 300, [[0, ttHex(mix(hair, '#e0a070', 0.3))], [0.6, hair], [1, ttHex(mix(hair, '#1a0e08', 0.45))]]);
+        x.beginPath(); x.ellipse(hx, hy, 215, 238, 0.2, 0, TAU); x.fill(); x.strokeStyle = '#2a170c'; x.lineWidth = 6; x.stroke();
+        x.strokeStyle = 'rgba(40,20,10,0.35)'; x.lineWidth = 4; for (let k = -3; k <= 3; k++) { x.beginPath(); x.moveTo(hx + 30 + k * 14, hy - 220); x.quadraticCurveTo(hx + 80 + k * 40, hy - 40, hx + 40 + k * 52, hy + 210); x.stroke(); }
+        const pt = [hx + 175, hy - 110 + 6 * Math.sin(lt * 2.1)];
+        x.fillStyle = rg(x, pt[0], pt[1], 10, 120, [[0, ttHex(mix(hair, '#e0a070', 0.25))], [1, ttHex(mix(hair, '#1a0e08', 0.3))]]);
+        x.beginPath(); x.ellipse(pt[0] + 55, pt[1] - 10, 95, 62, -0.5, 0, TAU); x.fill(); x.strokeStyle = '#2a170c'; x.lineWidth = 5; x.stroke();
+        x.fillStyle = PT_MIA.tie; x.beginPath(); x.ellipse(pt[0] - 18, pt[1] + 8, 20, 26, -0.5, 0, TAU); x.fill();
+        peCrownAt(x, hx + 30, hy - 205, 1.25, 0.22, Lt, t);
+    });
+    // the arm: shoulder -> elbow (out to the right, under his chin) -> wrist, sleeve shaded darker than the dress
+    { const sl = ttHex(mix(PT_MIA.sleeve, '#a06a10', 0.35)), Lt = PT_LT.partyR, El = [lerp(Sh[0], Ws[0], 0.5) + 150 + 20 * rin, lerp(Sh[1], Ws[1], 0.5) + 150];
+      const cuffW = [Ws[0] - Math.cos(Fa) * 30, Ws[1] - Math.sin(Fa) * 30], fa = Math.atan2(cuffW[1] - El[1], cuffW[0] - El[0]);
+      soft(ctx, 'pe8arm', 2.5, x => { b5Sleeve(x, Sh[0], Sh[1], El[0], El[1], 60, 50, sl, null, Lt); });
+      b5Sleeve(ctx, El[0], El[1], cuffW[0], cuffW[1], 49, 40, sl, ttHex(mix(sl, '#000000', 0.15)), Lt);
+      // a short bare wrist from the cuff into the heel of the hand
+      ctx.fillStyle = '#3a2218'; b5Cap(ctx, cuffW[0], cuffW[1], 32, Ws[0] + Math.cos(Fa) * 10, Ws[1] + Math.sin(Fa) * 10, 33, 3.2); ctx.fill();
+      ctx.fillStyle = lg(ctx, cuffW[0] - 30, 0, cuffW[0] + 30, 0, [[0, PT_SKIN_KID.light], [0.6, PT_SKIN_KID.base], [1, ttHex(mix(PT_SKIN_KID.base, PT_SKIN_KID.dark, 0.3))]]);
+      b5Cap(ctx, cuffW[0], cuffW[1], 32, Ws[0] + Math.cos(Fa) * 10, Ws[1] + Math.sin(Fa) * 10, 33); ctx.fill(); }
+    // contact shadow on his cheek, then the hand, then the cheek giving under her palm
+    inFig(c => { const { fp, W0, a0, ang } = HP, stroke = Math.sin(lt * 2.6 - 0.8) * peSt(lt, 0.95, 1.3);
+        if (rin > 0.6) { c.save(); c.globalCompositeOperation = 'multiply'; const m = fp(-92, 175); c.fillStyle = rg(c, m[0], m[1], 4, 100, [[0, `rgba(110,60,44,${0.4 * press})`], [1, 'rgba(120,70,50,0)']]);
+            c.beginPath(); c.ellipse(m[0], m[1], 105, 62, ang, 0, TAU); c.fill(); c.restore(); }
+        peKidHandBack(c, W0[0], W0[1], a0, 1.08, PT_SKIN_KID, { ts: PE_E8_TS, curl: 0.22 + 0.14 * press, st: 7 * stroke });
+        if (press > 0.05) { const m = fp(-110, 92); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = rg(c, m[0], m[1], 2, 40, [[0, `rgba(255,220,190,${0.12 * press})`], [1, 'rgba(255,220,190,0)']]); c.fillRect(m[0] - 50, m[1] - 50, 100, 100); c.restore(); }
+    });
     // the candles she names first, in the bottom left foreground
-    glow(ctx, 330, 1720, 600, '#ffb060', (0.18 + 0.12 * Math.exp(-Math.pow((lt - 0.3) / 0.3, 2))) * bd2Flick(t, 3, 1));
+    glow(ctx, 900, 1760, 600, '#ffb060', (0.18 + 0.12 * Math.exp(-Math.pow((lt - 0.3) / 0.3, 2))) * bd2Flick(t, 3, 1));
 }, { post: { grade: t => peGrade(t, 0.22), vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'E8 grounding: candles, balloons, her crown' });
 
 
