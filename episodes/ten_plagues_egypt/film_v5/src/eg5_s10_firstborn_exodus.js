@@ -1,5 +1,5 @@
 // ============================================================================
-// THE TEN PLAGUES OF EGYPT · V5 · PLAGUE X FIRSTBORN and THE EXODUS (53.731-65.000)
+// THE TEN PLAGUES OF EGYPT · V5 · PLAGUE X THE FIRSTBORN (53.731-60.896)
 // (stub: the V3 shots play here until this sequence registers its V5 shots)
 // ============================================================================
 'use strict';
