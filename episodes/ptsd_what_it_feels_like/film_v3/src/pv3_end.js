@@ -594,6 +594,7 @@ shot(PE_T.fin, PE_T.end + 0.5, (ctx, lt, t, dur) => {
         for (let i = CAPS.length - 1; i >= 0; i--) { const c = CAPS[i]; if (c.t0 >= PE_T.a - 0.05) CAPS.splice(i, 1); }
         cap(37.20, 39.90, ['To everyone else,', 'it\'s a birthday party.'], ['birthday', 'party']);
         cap(44.60, 47.30, ['She doesn\'t fix it.', 'She stays.'], ['stays']);
+        cap(48.20, 50.90, ['Some days,', 'the past is louder.'], ['louder']);
         cap(53.90, 56.60, ['Slowly, the room', 'comes back.'], ['comes', 'back']);
         cap(57.40, 60.40, ['Healing takes time.', 'And people who stay.'], ['time', 'stay']);
         cap(61.20, 63.90, ['Some wounds', 'can\'t be seen.'], ['cant', 'be', 'seen'], { size: 84 });
