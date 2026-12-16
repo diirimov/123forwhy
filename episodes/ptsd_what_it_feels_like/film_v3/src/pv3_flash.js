@@ -692,7 +692,8 @@ function pv3fBackFriendBand(ctx, t, P) {
 // ============================================================================ F9 · the beat-cut run (31.385-33.231): present and past on every second beat
 // a 31.385 the guests clap (the clap of the track lands on their hands) | b 31.846 the street burns | c 32.308 firelight on
 // the father's face in the room | d 32.769 Mia laughing, her face exactly where the friend's face will be at 33.231
-const PV3F_FRIEND_FACE = { cx: 476, cy: 820, s: 1.62 };
+const PV3F_FRIEND_FACE = { cx: 470, cy: 840, s: 1.5 };
+const PV3F_FRI = Object.assign({}, PW_FRIEND, { headSX: 0.91, headSY: 0.91 }), PV3F_SOL = Object.assign({}, PW_SOLDIER, { headSX: 0.93, headSY: 0.93 });
 shot(PV3F_T.run, PV3F_T.r2, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: -20, y: 0, z: 1.0, r: 0.01 }], [dur, { x: 20, y: -10, z: 1.06, r: 0.004 }, v => v]]);
     pv3PartyBg(ctx, cam, t, 'pv3f9abg', { warm: 0.85, blur: 1.6, depth: 1, dx: -342, dy: 190, sc: 1.9, room: { guests: [1, 2, 3] } });
@@ -738,18 +739,18 @@ const PV3F_F10_F = [[0, { smile: 0.5, cheek: 0.35, browUp: 0.35, lookX: 0.25, lo
     [1.0, { smile: 0.72, cheek: 0.55, browUp: 0.3, pitch: 0.06, squint: 0.3 }, { shape: 'settle' }],
     [1.25, { blink: 1 }, { shape: 'snap' }], [1.36, { blink: 0, smile: 0.7, pitch: 0.03 }],
     [1.8, { smile: 0.66, lookY: 0.04 }]];
-function pv3fF10Arm(lt) {
-    const up = pv3fSt(lt, PT_BB(18, 1) - PV3F_T.look - 0.1, PT_BB(18, 1) - PV3F_T.look + 0.16), wv = 0.04 * Math.sin(lt * 5) * up;
-    const a = clamp(up * 2), b = clamp(up * 2 - 1), hx = up < 0.5 ? lerp(330, 430, a) : lerp(430, 225, b), hy = up < 0.5 ? lerp(700, 260, a) : lerp(260, -250, b), an = up < 0.5 ? lerp(1.5, 0.2, a) : lerp(0.2, -1.45, b);
-    return { hand: [hx, hy], ang: an + wv, curl: [0.1, 0.1, 0.12, 0.16].map(c => lerp(0.4, c, up)), tcurl: lerp(0.3, 0.15, up), tang: 0.55, bend: 1 };
-}
+function pv3fF10Up(lt) { return easeOut(clamp((lt - (PT_BB(18, 1) - PV3F_T.look - 0.14)) / 0.36), 2); }
 shot(PV3F_T.look, PV3F_T.hand, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: -10, y: -20, z: 1.08, r: 0 }, v => v]]), F = PV3F_FRIEND_FACE, close = pv3fSt(lt, 1.15, 1.8);
     layer(ctx, cam, 0.6, () => pwWarDustScene(ctx, t, { clear: 0.8, part: 'back', calm: 0.6 }));
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,170,80,0.65)'; ctx.fillRect(0, 0, W, H); ctx.restore();
     // the sun low behind him, right of his head
     glow(ctx, 760, 520, 700, '#ffd8a0', 0.5); glow(ctx, 760, 520, 220, '#fff4d8', 0.6);
-    stCU(ctx, cam, { P: PW_FRIEND, ex: azEx(PV3F_F10_F, lt, []), Lt: PV3F_LT.sunset, t, cx: F.cx, cy: F.cy + 4 * Math.sin(lt * 2.2), s: F.s, twist: -0.08, lean: -0.01, armL: null, armR: pv3fF10Arm(lt), breath: 0.5 + 0.5 * Math.sin(lt * 4), breathK: 0.8 });
+    const fy = F.cy + 4 * Math.sin(lt * 2.2), up = pv3fF10Up(lt);
+    stCU(ctx, cam, { P: PV3F_FRI, ex: azEx(PV3F_F10_F, lt, []), Lt: PV3F_LT.sunset, t, cx: F.cx, cy: fy, s: F.s, twist: -0.08, lean: -0.01, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 4), breathK: 0.8, shrugL: 0.25 * up });
+    // his left hand comes up, open, the palm to us, beside his face; the band on the wrist
+    layer(ctx, cam, 1, () => { const G = st2TorsoPts(PV3F_FRI, { twist: -0.08 }), sh = st2Pt({ x: F.cx, y: fy + 300 * F.s, s: F.s, lean: -0.01 }, G.R.joint[0], G.R.joint[1]);
+        if (up > 0.001) pv3fWaveHand(ctx, t, { wx: F.cx + 360, wy: fy + 120, k: 13.5, up, tilt: 0.14, sh }); });
     // the gold rim: light wrapping round the head and shoulders from behind
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, F.cx + 150, F.cy - 220, 260, '#ffdca0', 0.3); glow(ctx, F.cx - 280, F.cy + 380, 240, '#ffd090', 0.14); ctx.restore();
     pwWarAsh(ctx, t, { n: 40, seed: 2121, k: 0.7, wind: 18, embers: 0.6, calm: 0.5, pale: 1, avoid: [[F.cx, F.cy - 60, 240, 300]] });
@@ -831,3 +832,23 @@ shot(PV3F_T.mia, PV3F_T.end, (ctx, lt, t, dur) => {
         cap(33.34, 36.10, ['The memory feels', 'like it\'s happening now.'], ['happening', 'now.'], { hlCol: '#ff5a46' });
     };
 }
+// ---------------------------------------------------------------- the raised open hand (F10): the 3D hand rig, palm to camera
+// (wx, wy) = the wrist on screen, k = px per cm, up 0..1 (rises from below the frame), tilt (rad, fingers lean outward)
+function pv3fWaveHand(ctx, t, o) {
+    const V = azbView({ az: 0, el: 0, f: 60, s: o.k, x: o.wx, y: o.wy }), up = o.up ?? 1, tl = (o.tilt ?? 0.12) + 0.06 * Math.sin(t * 3.1) * up, c = Math.cos(tl), sn = Math.sin(tl);
+    const H = pwH3Pose({ flex: [[0.06, 0.08, 0.04], [0.04, 0.06, 0.03], [0.06, 0.08, 0.04], [0.1, 0.12, 0.06]], spread: 0.06, th: { abd: 0.5, flex: [0.1, 0.15, 0.1], palm: 0.2 } });
+    const dy = -(1 - up) * 95, base = [[-sn, o.th ?? -1, 0], [c, 0, 0], [0, 0, -1]];
+    const PL = pwH3Place(V, { at: [0, dy, 0], base: [[base[0][0] * 1, (o.th ?? -1) * c, 0], [c, (o.th ?? -1) * sn, 0], [0, 0, -1]], mirror: !!o.mirror });
+    const E = [5 * sn * 0 + 4, dy - 24, 3];
+    const S = pwDusted(PW_SKIN_FRIEND, 0.15), R = { H, PL };
+    pv3HandDraw(ctx, V, R, { skin: S, rim: '#ffe0b0', forearm: { elbow: E, len: 0.75, r0: 2.5, r1: 3.4 }, light: [0.6, -0.8] });
+    const Wr = V.P(PL.m([-0.4, 0, -0.1])), Ep = V.P(E), M_ = [lerp(Wr[0], Ep[0], 0.6), lerp(Wr[1], Ep[1], 0.6)], km = lerp(Wr[3], Ep[3], 0.6), a = Math.atan2(Wr[1] - Ep[1], Wr[0] - Ep[0]);
+    if (o.sh) pwSleeve(ctx, PW_FRIEND.sleeve, Ep[0], Ep[1], 4.8 * Ep[3], o.sh[0], o.sh[1], 5.6 * Ep[3], -1, { seed: 24, dust: 0.5 });
+    pwSleeve(ctx, PW_FRIEND.sleeve, M_[0], M_[1], 4.2 * km, Ep[0], Ep[1], 4.8 * Ep[3], -1, { roll: true, seed: 23, dust: 0.5 });
+    const bw = lerp(Wr[0], Ep[0], 0.1), bh = lerp(Wr[1], Ep[1], 0.1); pwWristband(ctx, bw, bh, 5.8 * Wr[3], a, { t, dust: 0.3, knot: 0.2, len: 0.5 });
+    return { Wr, Ep };
+}
+// TEMPLAB
+PT_LAB.pv3ft = (ctx, t, a) => { ctx.fillStyle = '#c8a070'; ctx.fillRect(0, 0, W, H); const P = Object.assign({}, a.who === 'mia' ? PT_MIA : PW_FRIEND, a.P || {});
+    stCU(ctx, { x: 0, y: 0, z: 1, r: 0 }, { P, ex: a.ex || {}, Lt: a.who === 'mia' ? PT_LT.partyR : PV3F_LT.sunset, t, cx: a.cx ?? 476, cy: a.cy ?? 820, s: a.s ?? 1.5, twist: a.tw ?? -0.08, armL: null, armR: a.arm || null }); };
+PT_LAB.pv3fw = (ctx, t, a) => { ctx.fillStyle = '#c8a070'; ctx.fillRect(0, 0, W, H); pv3fWaveHand(ctx, t, { wx: 540, wy: 1100, k: a.k ?? 14, mirror: a.m, th: a.th ?? -1, up: 1 }); };
