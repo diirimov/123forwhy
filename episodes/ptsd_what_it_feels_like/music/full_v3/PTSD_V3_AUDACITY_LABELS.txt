@@ -1,0 +1,45 @@
+0.0000	7.3846	OPENING
+7.3846	9.2308	MEMORY
+9.2308	11.0769	IMPACT
+11.0769	12.9231	HANDS
+12.9231	14.7692	BALLOON
+14.7692	22.1538	BODY
+22.1538	36.9231	DROP_FLASHBACK
+36.9231	44.3077	DEVELOP_CALL_RESPONSE
+44.3077	51.6923	DEVELOP_HOOK_B
+51.6923	53.5385	ACCENT_2
+53.5385	60.9231	WARM
+60.9231	62.7692	TAG
+62.7692	64.6154	FINAL
+0.0000	0.0000	OPENING: hook A + A7 phrase under the narration (lighter 1-4 kHz)
+7.3850	7.3850	MEMORY: hook A head + violin countermelody: the friend
+9.2310	9.2310	IMPACT: 3+3+2 unison accent bar = the explosion; darbuka roll
+9.2310	9.2310	IMPACT accent hit 1 (3+3+2)
+9.5770	9.5770	IMPACT accent hit 2 (3+3+2)
+9.9230	9.9230	IMPACT accent hit 3 (3+3+2)
+10.1540	10.1540	IMPACT accent hit 4 (3+3+2)
+10.5000	10.5000	IMPACT accent hit 5 (3+3+2)
+11.0770	11.0770	HANDS: hook A head + violin countermelody: reaching hands
+12.9230	12.9230	BALLOON: hook A bar 2; one suspended beat at the balloon; violin answer
+13.8460	13.8460	BALLOON: suspended beat (cimbalom E7b9 rings)
+14.3080	14.3080	groove returns (violin answer + darbuka pickup)
+14.7690	14.7690	BODY: build: darbuka 16ths, cimbalom inner pulse, crescendo; pre-drop hits + roll
+21.2310	21.2310	pre-drop hit 1
+21.5770	21.5770	pre-drop hit 2
+21.6920	21.6920	pre-drop darbuka roll + bellows swell
+22.1540	22.1540	DROP_FLASHBACK: strongest section: hook A + violin countermelody, then hook B full band
+22.1540	22.1540	DROP (main war flashback)
+29.5380	29.5380	hook B enters (climax peak)
+36.9230	36.9230	DEVELOP_CALL_RESPONSE: bayan calls, violin answers; 3+3+2 darbuka accents
+44.3080	44.3080	DEVELOP_HOOK_B: hook B one notch below the climax + low violin countermelody
+51.6920	51.6920	ACCENT_2: 3+3+2 accent bar again
+51.6920	51.6920	ACCENT_2 hit 1
+52.0380	52.0380	ACCENT_2 hit 2
+52.3850	52.3850	ACCENT_2 hit 3
+52.6150	52.6150	ACCENT_2 hit 4
+52.9620	52.9620	ACCENT_2 hit 5
+53.5380	53.5380	WARM: hook A re-voiced warm (low reed, low violin, soft cimbalom, warm pads), groove on
+53.5380	53.5380	WARM reinterpretation begins
+60.9230	60.9230	TAG: approved tag E7 -> A7
+62.7690	62.7690	FINAL: final hit D minor + ring-out (loops to bar 1)
+62.7690	62.7690	FINAL HIT (D minor)
