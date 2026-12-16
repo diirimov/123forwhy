@@ -202,8 +202,8 @@ const PE_E13_DAD = [[0, { smile: 0.3, cheek: 0.3, squint: 0.2, browUp: 0.55, bro
     [1.05, { roll: -0.16, pitch: 0.16, yaw: -0.34, open: 0.5, lookY: 0.55, browUp: 0.6, browIn: 0.44, smile: 0.16, cheek: 0.26, squint: 0.2, jaw: 0.09, tear: 0.5 }, { shape: 'slow' }],
     [1.3, { open: 0.0, jaw: 0.05, browIn: 0.42 }, { shape: 'ease' }],
     [1.7, { jaw: 0.0, press: 0.12, smile: 0.2, browIn: 0.36, browUp: 0.55 }, { shape: 'slow' }]];
-const PE_E13_MIA = [[0, { smile: 0.5, cheek: 0.4, squint: 0.1, browUp: 0.6, lookX: 0.5, lookY: -0.3, yaw: 0.3, roll: 0.06, jaw: 0.0, press: 0.15 }],
-    [0.32, { lookY: 0.3, open: 0.55, smile: 0.36, cheek: 0.3, browUp: 0.45, press: 0.2 }, { shape: 'ease' }],
+const PE_E13_MIA = [[0, { smile: 0.5, cheek: 0.4, squint: 0.1, browUp: 0.6, lookX: 0.5, lookY: -0.3, yaw: 0.3, roll: 0.06, jaw: 0.0, press: 0.15, shut: 0.7 }],
+    [0.32, { lookY: 0.3, open: 0.55, smile: 0.36, cheek: 0.3, browUp: 0.45, press: 0.2, shut: 1 }, { shape: 'ease' }],
     [0.5, { roll: 0.15, yaw: 0.36, open: 0.0, smile: 0.3, cheek: 0.2, squint: 0.0, browUp: 0.4, jaw: 0, press: 0.3, pitch: 0.05 }, { shape: 'ease' }],
     [1.2, { smile: 0.34, roll: 0.17, browUp: 0.36 }, { shape: 'slow' }]];
 shot(PE_T.wide, PE_T.tag, (ctx, lt, t, dur) => {

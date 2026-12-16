@@ -176,7 +176,10 @@ CUES = [
  ('fire crackle A',       26.77,   lambda: cue_crackle(4109, 0.92), ('under', 20, -15), 'flames match-cut to distant fires'),
  ('fire crackle B',       31.85,   lambda: cue_crackle(4110, 0.45), ('under', 20, -15), 'his face lit by firelight in the intercut'),
  ('cloth/hand touch',     44.50,   cue_touch,    ('under', 17, -18),    'her hand lands on his fist'),
- ('paper-crown rustle',   57.60,   cue_rustle,   ('under', 19, -15),    'she lifts the crown off and sets it on him'),
+ ('cheek touch',          50.36,   cue_touch,    ('under', 19, -20),    'her hand settles on his cheek'),
+ ('paper-crown lift',     56.85,   cue_rustle,   ('under', 19, -15),    'she grips the crown and lifts it off her hair'),
+ ('paper-crown set',      57.72,   cue_rustle,   ('under', 20, -16),    'she sets it on his head and nudges it straight'),
+ ('shirt clutch',         59.52,   cue_touch,    ('under', 19, -20),    'her hand lands on his chest and gathers the shirt'),
  ('ribbon/fabric pull',   61.30,   cue_ribbon,   ('under', 18, -18),    'the red ribbon tied round his wrist'),
 ]
 # Deliberately NOT built: party room tone, any breath/exhale, heartbeat, laughter, chimes, and the optional felt-mallet
