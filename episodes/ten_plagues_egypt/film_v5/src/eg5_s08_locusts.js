@@ -1123,7 +1123,7 @@ LC.shot5 = function (ctx, t, lt, dur) {
     // the family at the wall, the sheet, Nakht
     const [Lf, lf] = QT.layer('LC_s5f', ctx);
     const NB = LC.NB5, TY = LC.TY5, NK = { x: 290, y: 1800, s: 0.95 };
-    LC.lowS(lf, 0.68, 'f5', lf => {
+    LC.lowS(lf, 0.64, 'f5', lf => {
     let G = null; const inv = lf.getTransform().inverse();
     QT.humanLive(lf, NK.x, NK.y, NK.s, C4.nakht, LC.nakhtPF5, LT, t, { live: { seed: 1.3 }, wind: 1,
         props: (c, K, arms, st) => { if (st !== 'front') return; const M = inv.multiply(c.getTransform()); const tp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; }; G = { a: tp(arms.L.Wr), b: tp(arms.R.Wr) }; } });
@@ -1282,9 +1282,10 @@ LC.drape7 = function (c, K, Lw, tt, P) {
     const p = LC.pharaohPF7(tt), G = [HU.legGeo(K, -1, p.legL), HU.legGeo(K, 1, p.legR)], sway = 3 * Math.sin(tt * 1.7);
     const shape = (g, back) => { const d = P4.nrm(P4.sub(g.Kn, g.Hp)), up = d[0] >= 0 ? [d[1], -d[0]] : [-d[1], d[0]], L = P4.len(P4.sub(g.Kn, g.Hp));
         const at = (u, v) => P4.add(P4.add(g.Hp, P4.mul(d, u * L)), P4.mul(up, v));
-        const kn = P4.add(g.Kn, P4.mul(d, 20)), hemF = [kn[0] + 4 + sway, kn[1] + 46], hemB = [g.Kn[0] - 26 + sway, g.Kn[1] + 54];
-        return { path: [at(-0.3, 46), at(0.1, 40), at(0.7, 32), P4.add(kn, P4.mul(up, 16)), P4.add(kn, P4.mul(up, -6)), hemF, [lerp(hemF[0], hemB[0], 0.5), hemF[1] + 8], hemB, at(0.55, -26), at(0.1, -32), at(-0.35, -22)],
-            top: [at(-0.25, 70), at(0.75, 56)], bot: [at(0.0, -60), hemF], kn, hemF, hemB, d, up }; };
+        // V5 review: slimmer (the linen lies over the thigh, it is not a bolster) and a shorter fall below the knee
+        const kn = P4.add(g.Kn, P4.mul(d, 12)), hemF = [kn[0] + 2 + sway, kn[1] + 30], hemB = [g.Kn[0] - 20 + sway, g.Kn[1] + 36];
+        return { path: [at(-0.3, 32), at(0.1, 28), at(0.7, 23), P4.add(kn, P4.mul(up, 12)), P4.add(kn, P4.mul(up, -4)), hemF, [lerp(hemF[0], hemB[0], 0.5), hemF[1] + 6], hemB, at(0.55, -18), at(0.1, -22), at(-0.35, -16)],
+            top: [at(-0.25, 50), at(0.75, 40)], bot: [at(0.0, -42), hemF], kn, hemF, hemB, d, up }; };
     const look = W4.look(Lw, { tex: 'linen', texA: 0.45, core: 0.62, coreBlur: 14, hi: 0.4, hiBlur: 4, inkW: 1.2 });
     const far = shape(G[1], true), near = shape(G[0], false);
     for (const [S, base] of [[far, '#bdb39c'], [near, P.linen || '#f2ecdc']]) {
@@ -1304,9 +1305,10 @@ LC.drape7 = function (c, K, Lw, tt, P) {
     // the belt and the royal apron, hanging between the knees
     const b0 = P4.add(near.path[0], [6, -4]), b1 = P4.v(near.path[1], near.path[2], 0.35), bm = P4.v(b0, b1, 0.85), kmid = P4.v(near.kn, far.kn, 0.5), ab = [kmid[0] + 6 + sway, kmid[1] + 50];
     c.save(); c.lineCap = 'round'; c.strokeStyle = P.belt || EG_GOLD; c.lineWidth = 10; c.beginPath(); c.moveTo(b0[0], b0[1]); c.lineTo(b1[0], b1[1]); c.stroke();
-    if (P.apron) { c.fillStyle = P.apron; c.beginPath(); c.moveTo(bm[0] - 18, bm[1]); c.lineTo(bm[0] + 20, bm[1]); c.lineTo(ab[0] + 30, ab[1]); c.lineTo(ab[0] - 26, ab[1] + 4); c.closePath(); c.fill();
-        c.strokeStyle = EG_LAPIS; c.lineWidth = 3; for (let i = 1; i < 6; i++) { const v = i / 6; c.beginPath(); c.moveTo(lerp(bm[0] - 18, ab[0] - 26, v), lerp(bm[1], ab[1] + 4, v)); c.lineTo(lerp(bm[0] + 20, ab[0] + 30, v), lerp(bm[1], ab[1], v)); c.stroke(); }
-        c.strokeStyle = 'rgba(60,40,20,0.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bm[0] - 18, bm[1]); c.lineTo(ab[0] - 26, ab[1] + 4); c.lineTo(ab[0] + 30, ab[1]); c.lineTo(bm[0] + 20, bm[1]); c.stroke(); }
+    // the apron lies along the lap to the knees: kept narrow with only three bands (a wide striped panel read as a plank)
+    if (P.apron) { c.fillStyle = P.apron; c.globalAlpha = 0.9; c.beginPath(); c.moveTo(bm[0] - 12, bm[1]); c.lineTo(bm[0] + 13, bm[1]); c.lineTo(ab[0] + 18, ab[1]); c.lineTo(ab[0] - 15, ab[1] + 3); c.closePath(); c.fill(); c.globalAlpha = 1;
+        c.strokeStyle = EG_LAPIS; c.lineWidth = 2.2; for (let i = 1; i < 4; i++) { const v = i / 4 + 0.08; c.beginPath(); c.moveTo(lerp(bm[0] - 12, ab[0] - 15, v), lerp(bm[1], ab[1] + 3, v)); c.lineTo(lerp(bm[0] + 13, ab[0] + 18, v), lerp(bm[1], ab[1], v)); c.stroke(); }
+        c.strokeStyle = 'rgba(60,40,20,0.5)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(bm[0] - 12, bm[1]); c.lineTo(ab[0] - 15, ab[1] + 3); c.lineTo(ab[0] + 18, ab[1]); c.lineTo(bm[0] + 13, bm[1]); c.stroke(); }
     c.restore();
 };
 LC.servantPF7 = function (tt) {

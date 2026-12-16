@@ -61,11 +61,13 @@ LB.shadow = function (ctx, layer, gy, o = {}) {
 // a big figure seen only inside the screen region R = [x0, y0, x1, y1]: drawn offscreen with R's right and bottom edges
 // on the material clamp (P4.mat clamps paint boxes to W+400 / H+400), so the parts of its paint boxes beyond R (the
 // legs below a close-up, the empty side) are never painted
-LB.region = function (ctx, R, fn) {
-    const CW = W + 400, CH = H + 400, ox = CW - R[2], oy = CH - R[3], c = pooled('LB_region', CW, CH), x = c.getContext('2d');
-    const m = ctx.getTransform(); x.setTransform(m.a, m.b, m.c, m.d, m.e + ox, m.f + oy);
+LB.region = function (ctx, R, fn, k = 1) {
+    // k < 1: also drawn at reduced resolution (the cost goes with k^2), R's corner still on the clamp
+    const CW = W + 400, CH = H + 400, ox = CW - R[2] * k, oy = CH - R[3] * k, c = pooled('LB_region', CW, CH), x = c.getContext('2d');
+    const m = ctx.getTransform(); x.setTransform(m.a * k, m.b * k, m.c * k, m.d * k, m.e * k + ox, m.f * k + oy);
     const r = fn(x);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c, R[0] + ox, R[1] + oy, R[2] - R[0], R[3] - R[1], R[0], R[1], R[2] - R[0], R[3] - R[1]); ctx.restore();
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(c, R[0] * k + ox, R[1] * k + oy, (R[2] - R[0]) * k, (R[3] - R[1]) * k, R[0], R[1], R[2] - R[0], R[3] - R[1]); ctx.restore();
     return r;
 };
 // a plain-walking pose: feet planted (the stance foot never slides), the root carried between them, a rise at
@@ -465,7 +467,7 @@ LB.shot3b = function (ctx, t, lt) {
     ctx.drawImage(LB.field3b(), 0, 0);
     P4.light(ctx, -60, 700, 760, '#ffd8a0', 0.4, 'screen', 0.8);
     LB.region(ctx, [240, 560, W, H], x => QT.humanLive(x, N.x, N.y, N.s, C4.nakht, LB.nakhtPF3b, LF, t, { noLegs: true, live: { seed: 8.3, gazeAmt: 0.2, blinkK: 0.5 },
-        props: (c, K, arms, st) => { if (st === 'front') LB.yoke(c, K, Lw, -1); } }));
+        props: (c, K, arms, st) => { if (st === 'front') LB.yoke(c, K, Lw, -1); } }), 0.82);
     // Nebet, nearer the sun and a little soft; her hand over his on the yoke
     LB.lowres(ctx, 0.45, x => QT.humanLive(x, B.x, B.y, B.s, C4.nebet, LB.nebetPF3b, LF, t, { noLegs: true, live: { seed: 4.1, gazeAmt: 0.2 } }), { slot: 'nb3', blur: 0.8, R: [0, 500, 720, 1920] });
     P4.light(ctx, 40, 640, 520, '#ffe0b0', 0.22, 'screen', 0.7);
