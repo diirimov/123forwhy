@@ -753,8 +753,9 @@ GF.mother4 = (() => {
     const chop = Object.assign({}, up, { lean: 0.24, bend: 0.1, twist: -0.06, hipY: -424, shrug: 0.15, armL: { w: [-320, -600], hand: 'grip', bend: -1 }, armR: { w: [-170, -650], hand: 'grip', bend: 1 },
         head: { dy: 3, ex: Object.assign({}, fight, { jaw: 0.55, squint: 0.7 }) } });
     const chop2 = Object.assign({}, chop, { lean: 0.18, armL: { w: [-310, -540], hand: 'grip', bend: -1 }, armR: { w: [-180, -580], hand: 'grip', bend: 1 } });
-    const shelter = Object.assign({}, base, { lean: -0.04, hipY: -420, shrug: 0.8, legL: { f: [-90, 0], bend: 1 }, legR: { f: [70, 0] }, armL: { w: [-210, -950], hand: 'grip', bend: -1 }, armR: { w: [190, -960], hand: 'grip', bend: 1 },
-        head: { dy: 6, ex: { yaw: -0.34, pitch: 0.1, lookX: -0.7, lookY: -0.5, browIn: 1, browUp: 0.8, squint: 0.75, frown: 0.5, jaw: 0.2, asym: 0.4 } } });
+    // she ducks under it: knees give, shoulders up, the hands drawn in over her head (not a wide V, which reads as cheering)
+    const shelter = Object.assign({}, base, { lean: 0.08, bend: 0.12, hipY: -396, shrug: 1, legL: { f: [-90, 0], bend: 1 }, legR: { f: [70, 0] }, armL: { w: [-120, -880], hand: 'grip', bend: -1 }, armR: { w: [104, -890], hand: 'grip', bend: 1 },
+        head: { dy: 10, ex: { yaw: -0.34, pitch: 0.26, lookX: -0.7, lookY: -0.5, browIn: 1, browUp: 0.8, squint: 0.75, frown: 0.5, jaw: 0.2, asym: 0.4 } } });
     const seq = [[21.40, reach], [21.62, reach], [21.76, yank], [21.86, yank], [22.0, see], [22.10, see], [22.24, wind], [22.30, wind], [22.388, swing], [22.48, follow], [22.58, follow], [22.72, up], [22.79, up], [22.836, chop], [22.93, chop2], [23.06, shelter], [23.4, shelter]];
     return t => HU.seq(seq, t);
 })();
@@ -800,6 +801,18 @@ GF.sheet4 = function (c, a, b, t, Lw) {
     row(0.9, 10, 'rgba(46,90,138,0.75)'); row(0.945, 4, 'rgba(46,90,138,0.6)'); row(0.02, 5, 'rgba(160,140,110,0.45)');
     c.restore();
     c.strokeStyle = 'rgba(70,50,40,0.7)'; c.lineWidth = 2.4; c.stroke(sil);
+    c.restore();
+};
+// the corner of linen bunched in a fist at grip p (figure units), drawn behind the hand: it pokes up past the knuckles
+// and flutters; q is the other grip (the top edge runs toward it), sd the side
+GF.grab = function (c, p, q, t, sd) {
+    const th = GF.shAng(t - 0.03), up = [-Math.sin(th), -Math.cos(th)], e = P4.nrm(P4.sub(q, p)), fl = Math.sin(t * 17 + sd * 1.7);
+    const tip = P4.add(p, P4.add(P4.mul(up, 64), P4.mul(e, -30 + 8 * fl))), b0 = P4.add(p, P4.mul(e, -22)), b1 = P4.add(p, P4.mul(e, 20));
+    const m0 = P4.add(p, P4.add(P4.mul(up, 46), P4.mul(e, -44))), m1 = P4.add(p, P4.add(P4.mul(up, 40), P4.mul(e, 2)));
+    c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+    c.fillStyle = '#e9e0cc'; c.strokeStyle = 'rgba(70,50,40,0.75)'; c.lineWidth = 2.4;
+    c.beginPath(); c.moveTo(b0[0], b0[1]); c.quadraticCurveTo(m0[0], m0[1], tip[0], tip[1]); c.quadraticCurveTo(m1[0], m1[1], b1[0], b1[1]); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = 'rgba(110,90,96,0.45)'; c.lineWidth = 3; const f0 = P4.add(p, P4.mul(up, 14)); c.beginPath(); c.moveTo(f0[0], f0[1]); c.lineTo(lerp(p[0], tip[0], 0.7), lerp(p[1], tip[1], 0.7)); c.stroke();
     c.restore();
 };
 GF.boyRun = function (t) {
@@ -854,7 +867,9 @@ GF.shotFL1 = function (ctx, t, lt) {
     {   const [Lc, lx] = QT.layer('GF_m4', ctx); let G = null;
         GF.human(lx, M.x, M.y, M.s, GF.CIT4, GF.mother4, LT, t, { live: { seed: 7.3 }, props: (c, K, arms, st) => {
             if (st === 'back') G = { m: c.getTransform(), a: C5.grip(arms.L, K.D.hand), b: C5.grip(arms.R, K.D.hand) }; } }, 1);
-        if (G) { ctx.save(); ctx.setTransform(G.m); GF.sheet4(ctx, G.a, G.b, t, LT.Lw); ctx.restore(); }
+        // the sheet, and the corner of linen bunched in each fist poking up behind the knuckles (so the hands read as
+        // gripping cloth, not as bare round fists in front of it)
+        if (G) { ctx.save(); ctx.setTransform(G.m); GF.sheet4(ctx, G.a, G.b, t, LT.Lw); GF.grab(ctx, G.a, G.b, t, 1); GF.grab(ctx, G.b, G.a, t, -1); ctx.restore(); }
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore(); }
     // flies at the lens (V5): sharp ones drawn as vector flies with a short motion streak; the nearest out of focus as
     // dark soft bodies smeared along their flight (no pale sprite puffs)
