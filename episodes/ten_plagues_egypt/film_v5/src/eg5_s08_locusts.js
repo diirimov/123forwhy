@@ -584,7 +584,7 @@ LC.wallDraw = function (ctx, t, x, yb, w, h, k = 1, o = {}) {
 LC.N2 = { x: 780, y: 2010, s: 1.2 };
 LC.nakhtPF2 = function (tt) {
     const shade = { fd: -1, yaw: -0.3, x: 0, lean: -0.03, bend: 0.02, hipY: -440, shrug: 0.25,
-        armR: { w: K => P4.add(K.face.brow, [96, -4]), hand: 'open', bend: 1, front: true, ha: -0.9 }, armL: { w: [-70, -440], hand: 'grip', bend: -1 },
+        armR: { w: K => P4.add(K.face.brow, [-26, -18]), hand: 'open', bend: -1, front: true, ha: -1.35 }, armL: { w: [-70, -440], hand: 'grip', bend: -1 },
         legL: { f: [-60, 0] }, legR: { f: [60, 0] }, head: { ex: { yaw: -0.36, squint: 0.7, browIn: 0.7, browUp: 0.15, frown: 0.25, lookX: -0.85, lookY: -0.05, pitch: -0.04 } } };
     const lean = Object.assign({}, shade, { lean: 0.05, x: -10, head: { dx: -6, ex: { yaw: -0.4, squint: 0.8, browIn: 0.8, frown: 0.3, lookX: -0.95, lookY: -0.05, pitch: 0.0 } } });
     // the horizon turns brown: his eyes open, the hand comes down off his brow, the chin drops, a half step back
@@ -726,8 +726,9 @@ LC.shot2 = function (ctx, t, lt, dur) {
     LC.cloth(ctx, [640, 1082], [640, 1200], 150 + 40 * wl, t, clamp(0.4 + wl * 0.6), '#c8ae7e', 8, { amp: 2 });
     // Nebet and Tiy
     const [Ln, ln] = QT.layer('LC_r2n', ctx);
-    QT.humanLive(ln, LC.NB2.x, LC.NB2.y, LC.NB2.s, C4.nebet, LC.nebetPF2, LT, t, { live: { seed: 4.4 }, wind: 0.6 * LC.windAt(430, t) });
-    QT.humanLive(ln, LC.TY2.x, LC.TY2.y, LC.TY2.s, C4.tiy, LC.tiyPF2, LT, t, { live: { seed: 2.2 }, wind: 0.6 * LC.windAt(700, t) });
+    LC.lowS(ln, 0.75, 'n2', x => {
+        QT.humanLive(x, LC.NB2.x, LC.NB2.y, LC.NB2.s, C4.nebet, LC.nebetPF2, LT, t, { live: { seed: 4.4 }, wind: 0.6 * LC.windAt(430, t) });
+        QT.humanLive(x, LC.TY2.x, LC.TY2.y, LC.TY2.s, C4.tiy, LC.tiyPF2, LT, t, { live: { seed: 2.2 }, wind: 0.6 * LC.windAt(700, t) }); });
     LC.shadow(ctx, Ln, 1840, { a: 0.35, k: 0.14, skew: -1.2, blur: 6 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Ln, 0, 0); ctx.restore();
     LC.dustSheets(ctx, t, 1100, 1750, 1.0);
@@ -920,7 +921,7 @@ LC.shot4a = function (ctx, t, lt, dur) {
     LC.perched(ctx, t, [[480, 1440, 760, 1550]], 40, 42.95, 63, { px: [14, 22], angJ: 6.3, spread: 0.7, kind: 'chew' });
     LC.perched(ctx, t, [[-60, 1560, W + 60, 1900]], 50, 42.95, 65, { px: [22, 36], angJ: 1.0, spread: 0.9 });
     // the people: running in the middle distance, an old woman crouched at a door; the front three flinch on the boom
-    LC.lowres(ctx, 0.6, lp => {
+    LC.lowres(ctx, 0.5, lp => {
         for (const [P, x0, y0, s, sp, ph] of [[LC.P4C.runA, 300, 1560, 0.42, 420, 0.1], [LC.P4C.runB, 620, 1540, 0.38, 380, 0.37]]) {
             P4.contact(lp, x0 + sp * lt, y0, 70 * s, 12 * s, 0.4);
             QT.humanLive(lp, x0 + sp * lt, y0, s, P, tt => Object.assign(LC.runR(tt, ph), { armL: { w: K => P4.add(K.face.brow, [-50, -50]), hand: 'open', bend: 1, front: true }, armR: { w: K => P4.add(K.face.brow, [50, -70]), hand: 'cover', bend: -1, front: true } }), LT, t, { live: { seed: ph * 10, still: 1 } });
@@ -932,9 +933,10 @@ LC.shot4a = function (ctx, t, lt, dur) {
     LC.swarm(ctx, t, { seed: 53, n: 180, box: [-100, 600, W + 100, 1800], z: [0.3, 0.6], px: [8, 26], v: 500, ang: 0.15, turb: 50, sil: 0.4, mb: 22 });
     const [Lf, lf] = QT.layer('LC_s4f', ctx);
     const momX = 720, momY = 1960, momS = 1.0, boyX = 480, boyY = 1950, boyS = 0.9;
-    QT.humanLive(lf, 190, 1790, 0.76, LC.P4C.man, LC.manPF4, LT, t, { live: { seed: 5.1 } });
-    QT.humanLive(lf, boyX, boyY, boyS, LC.P4C.boy, LC.boyPF4, LT, t, { live: { seed: 6.3 } });
-    QT.humanLive(lf, momX, momY, momS, LC.P4C.mom, LC.momPF4((boyX - momX) / momS, (boyY - 640 - momY) / momS), LT, t, { live: { seed: 5.9 }, wind: 1.2 });
+    LC.lowS(lf, 0.68, 'f4', x => {
+        QT.humanLive(x, 190, 1790, 0.76, LC.P4C.man, LC.manPF4, LT, t, { live: { seed: 5.1 } });
+        QT.humanLive(x, boyX, boyY, boyS, LC.P4C.boy, LC.boyPF4, LT, t, { live: { seed: 6.3 } });
+        QT.humanLive(x, momX, momY, momS, LC.P4C.mom, LC.momPF4((boyX - momX) / momS, (boyY - 640 - momY) / momS), LT, t, { live: { seed: 5.9 }, wind: 1.2 }); });
     P4.contact(ctx, 190, 1792, 90, 14, 0.45);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lf, 0, 0); ctx.restore();
     // a few have landed on them: on the man's shoulder and the mother's veil
@@ -1102,7 +1104,7 @@ LC.shot5 = function (ctx, t, lt, dur) {
     // the swarm sky over the street
     ctx.fillStyle = '#4a3626'; ctx.fillRect(-80, -100, W + 160, 1400);
     LC.wallDraw(ctx, t, -400, 1250, 1800, 1500, 1, { feather: [1190, 1200], slot: 2, speed: [260, -30], grain: 1 });
-    LC.swarm(ctx, t, { seed: 81, n: 360, box: [-100, -100, W + 100, 1000], z: [0, 0.5], px: [3, 12], v: 200, ang: 0.08, turb: 30, sil: 0.8 });
+    LC.swarm(ctx, t, { seed: 81, n: 280, box: [-100, -100, W + 100, 1000], z: [0, 0.5], px: [3, 12], v: 200, ang: 0.08, turb: 30, sil: 0.8 });
     // the street, closer: our house and door on the left, the lane, the neighbour's house on the right
     ctx.save(); ctx.translate(150 - 80 * 1.45, 1720 - 1480 * 1.45); ctx.scale(1.45, 1.45); ctx.drawImage(LC.street(), -80, 0); ctx.restore();
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(150,120,110,0.5)'; ctx.fillRect(-80, 0, W + 160, H); ctx.restore();
@@ -1110,7 +1112,7 @@ LC.shot5 = function (ctx, t, lt, dur) {
     LC.perched(ctx, t, [[-60, 700, 640, 1650], [820, 700, 1150, 1650]], 110, 44.5, 83, { px: [16, 28], angJ: 6.3, spread: 1.6 });
     // the neighbours beating, in front of the house across the lane (a wave: each one a little after the last)
     const beat = [T.land, 45.56, T.wave, 46.23];
-    LC.lowres(ctx, 0.6, lb => {
+    LC.lowres(ctx, 0.5, lb => {
         [[LC.P5.b1, 890, 1600, 0.5, 0, 'frond'], [LC.P5.b2, 1000, 1620, 0.48, 0.11, 'basket'], [LC.P5.b3, 1090, 1590, 0.46, 0.22, 'frond']].forEach(([P, x, y, s, off, prop], i) => {
             P4.contact(lb, x, y, 70 * s, 12 * s, 0.45);
             QT.humanLive(lb, x, y, s, P, LC.beaterPF(beat.map(b => b + off), -1), LT, t, { live: { seed: 8 + i },
@@ -1121,9 +1123,10 @@ LC.shot5 = function (ctx, t, lt, dur) {
     // the family at the wall, the sheet, Nakht
     const [Lf, lf] = QT.layer('LC_s5f', ctx);
     const NB = LC.NB5, TY = LC.TY5, NK = { x: 290, y: 1800, s: 0.95 };
-    let G = null;
+    LC.lowS(lf, 0.68, 'f5', lf => {
+    let G = null; const inv = lf.getTransform().inverse();
     QT.humanLive(lf, NK.x, NK.y, NK.s, C4.nakht, LC.nakhtPF5, LT, t, { live: { seed: 1.3 }, wind: 1,
-        props: (c, K, arms, st) => { if (st !== 'front') return; const M = c.getTransform(); const tp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; }; G = { a: tp(arms.L.Wr), b: tp(arms.R.Wr) }; } });
+        props: (c, K, arms, st) => { if (st !== 'front') return; const M = inv.multiply(c.getTransform()); const tp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; }; G = { a: tp(arms.L.Wr), b: tp(arms.R.Wr) }; } });
     QT.humanLive(lf, TY.x, TY.y, TY.s, C4.tiy, LC.tiyPF5, LT, t, { live: { seed: 2.2 } });
     QT.humanLive(lf, NB.x, NB.y, NB.s, C4.nebet, LC.nebetPF5, LT, t, { live: { seed: 4.4 } });
     // the sheet: streaming from his hands as he runs and flings it; then a sagging roof from his raised hands over the
@@ -1146,6 +1149,7 @@ LC.shot5 = function (ctx, t, lt, dur) {
             if (kc >= 1) LC.perched(lf, t, [[crest[0] - 120, crest[1] - 20, crest[0] + 120, crest[1] + 60], [crest[0] + 60, crest[1] + 10, far[0], far[1] + 60]], 18, T.land + 0.08, 85, { px: [22, 34], angJ: 6.3, spread: 1.1 });
         }
     }
+    });
     LC.shadow(ctx, Lf, 1800, { a: 0.3, k: 0.1, skew: -0.3, blur: 10 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lf, 0, 0); ctx.restore();
     // insects crawling on the ground; the air thick; near ones across the lens
@@ -1178,16 +1182,16 @@ LC.nakhtPF6 = function (tt) {
         armL: { w: [-20, -330], hand: 'relax', bend: 1 }, armR: { w: [-128, -300], hand: 'grip', bend: -1, front: true, ha: 0.2 },
         head: { dy: 6, ex: { yaw: -0.2, pitch: 0.5, browIn: 1, browUp: 0.7, frown: 0.6, squint: 0.3, lookY: 0.9, lookX: -0.3, tear: 0.3 } } };
     const hold = { fd: -1, yaw: -0.22, x: -6, lean: 0.1, bend: 0.28, hipY: -438, shrug: 0.15, legL: { f: [-70, 0] }, legR: { f: [52, 0] },
-        armL: { w: [-40, -350], hand: 'relax', bend: 1 }, armR: { w: [-96, -600], hand: 'grip', bend: -1, front: true, ha: -0.2 },
-        head: { dy: 4, ex: { yaw: -0.25, pitch: 0.3, browIn: 1, browUp: 0.95, frown: 0.5, squint: 0.35, press: 0.5, lookY: 0.35, lookX: -0.35, tear: 0.6 } } };
+        armL: { w: [-40, -350], hand: 'relax', bend: 1 }, armR: { w: [-150, -580], hand: 'grip', bend: -1, front: true, ha: -0.2 },
+        head: { dy: 4, ex: { yaw: -0.3, pitch: 0.05, browIn: 1, browUp: 0.95, frown: 0.5, squint: 0.35, press: 0.5, lookY: -0.1, lookX: -0.75, tear: 0.6 } } };
     return HU.seq([[46.5, look(0)], [46.62, look(0)], [46.86, look(1)], [46.95, look(1)], [46.99, drop], [47.04, drop], [47.17, reach], [47.21, reach], [47.36, hold]], tt);
 };
 // the stalk he pulls up: stripped to the stem, a frayed head with no grain (figure space, from his fist)
 LC.stalk = function (c, A, t) {
     if (t < 47.19) return;
-    const g = A.Wr, sw = 0.06 * Math.sin(t * 5), top = [g[0] - 30 + 200 * Math.sin(-0.15 + sw), g[1] - 200 * Math.cos(-0.15 + sw)], bot = [g[0] + 6, g[1] + 46];
+    const g = A.Wr, sw = 0.06 * Math.sin(t * 5), top = [g[0] - 20 + 160 * Math.sin(-0.05 + sw), g[1] - 160 * Math.cos(-0.05 + sw)], bot = [g[0] + 6, g[1] + 46];
     c.save(); c.lineCap = 'round'; c.strokeStyle = '#7a6438'; c.lineWidth = 7; c.beginPath(); c.moveTo(bot[0], bot[1]); c.quadraticCurveTo(g[0] - 10, g[1] - 90, top[0], top[1]); c.stroke();
-    c.strokeStyle = '#d2bc84'; c.lineWidth = 4; c.stroke();
+    c.strokeStyle = '#ecd8a0'; c.lineWidth = 4; c.stroke();
     c.strokeStyle = '#b89a5c'; c.lineWidth = 2; for (let i = 0; i < 5; i++) { const a = -1.9 + i * 0.35; c.beginPath(); c.moveTo(top[0], top[1]); c.lineTo(top[0] + 26 * Math.cos(a), top[1] + 26 * Math.sin(a) - 4); c.stroke(); }
     c.restore();
 };
@@ -1278,12 +1282,12 @@ LC.drape7 = function (c, K, Lw, tt, P) {
     const p = LC.pharaohPF7(tt), G = [HU.legGeo(K, -1, p.legL), HU.legGeo(K, 1, p.legR)], sway = 3 * Math.sin(tt * 1.7);
     const shape = (g, back) => { const d = P4.nrm(P4.sub(g.Kn, g.Hp)), up = d[0] >= 0 ? [d[1], -d[0]] : [-d[1], d[0]], L = P4.len(P4.sub(g.Kn, g.Hp));
         const at = (u, v) => P4.add(P4.add(g.Hp, P4.mul(d, u * L)), P4.mul(up, v));
-        const kn = P4.add(g.Kn, P4.mul(d, 26)), hemF = [kn[0] + 4 + sway, kn[1] + 64], hemB = [g.Kn[0] - 30 + sway, g.Kn[1] + 72];
-        return { path: [at(-0.3, 62), at(0.1, 52), at(0.7, 40), P4.add(kn, P4.mul(up, 22)), P4.add(kn, P4.mul(up, -8)), hemF, [lerp(hemF[0], hemB[0], 0.5), hemF[1] + 10], hemB, at(0.55, -38), at(0.1, -44), at(-0.35, -28)],
+        const kn = P4.add(g.Kn, P4.mul(d, 20)), hemF = [kn[0] + 4 + sway, kn[1] + 46], hemB = [g.Kn[0] - 26 + sway, g.Kn[1] + 54];
+        return { path: [at(-0.3, 46), at(0.1, 40), at(0.7, 32), P4.add(kn, P4.mul(up, 16)), P4.add(kn, P4.mul(up, -6)), hemF, [lerp(hemF[0], hemB[0], 0.5), hemF[1] + 8], hemB, at(0.55, -26), at(0.1, -32), at(-0.35, -22)],
             top: [at(-0.25, 70), at(0.75, 56)], bot: [at(0.0, -60), hemF], kn, hemF, hemB, d, up }; };
     const look = W4.look(Lw, { tex: 'linen', texA: 0.45, core: 0.62, coreBlur: 14, hi: 0.4, hiBlur: 4, inkW: 1.2 });
     const far = shape(G[1], true), near = shape(G[0], false);
-    for (const [S, base] of [[far, '#d8d0bc'], [near, P.linen || '#f2ecdc']]) {
+    for (const [S, base] of [[far, '#bdb39c'], [near, P.linen || '#f2ecdc']]) {
         const box = [Math.min(...S.path.map(q => q[0])) - 30, Math.min(...S.path.map(q => q[1])) - 30, Math.max(...S.path.map(q => q[0])) + 30, Math.max(...S.path.map(q => q[1])) + 30];
         P4.paint(c, box, [P4.path(S.path, true, 0.45)], base, look, a => {
             // pleats fanning from the belt to the knee, then hanging folds below it
@@ -1291,14 +1295,14 @@ LC.drape7 = function (c, K, Lw, tt, P) {
             for (let i = 0; i < 9; i++) { const v = i / 8, p0 = P4.v(S.path[0], S.path[10], v), p1 = P4.v(P4.add(S.kn, P4.mul(S.up, 26)), S.hemB, v * 0.9);
                 a.strokeStyle = 'rgba(255,250,236,0.55)'; a.lineWidth = 2.4; a.beginPath(); a.moveTo(p0[0], p0[1]); a.quadraticCurveTo(lerp(p0[0], p1[0], 0.6), lerp(p0[1], p1[1], 0.4) - 10, p1[0], p1[1]); a.stroke();
                 a.strokeStyle = 'rgba(120,98,70,0.35)'; a.lineWidth = 1.6; a.beginPath(); a.moveTo(p0[0] + 5, p0[1] + 2); a.quadraticCurveTo(lerp(p0[0], p1[0], 0.6) + 5, lerp(p0[1], p1[1], 0.4) - 8, p1[0] + 5, p1[1] + 2); a.stroke(); }
-            for (let i = 0; i < 6; i++) { const v = (i + 0.5) / 6, q0 = P4.v(S.kn, S.hemB, v * 0.95), q1 = [q0[0] + 2 * Math.sin(i * 2.1), q0[1] + 84 - 12 * Math.abs(v - 0.4)];
+            for (let i = 0; i < 6; i++) { const v = (i + 0.5) / 6, q0 = P4.v(S.kn, S.hemB, v * 0.95), q1 = [q0[0] + 2 * Math.sin(i * 2.1), q0[1] + 56 - 10 * Math.abs(v - 0.4)];
                 a.strokeStyle = 'rgba(110,88,64,0.4)'; a.lineWidth = 2; a.beginPath(); a.moveTo(q0[0], q0[1]); a.lineTo(q1[0], q1[1]); a.stroke(); }
             // the hang below the knee in shade
             a.fillStyle = lg(a, 0, S.kn[1], 0, S.hemF[1] + 20, [[0, 'rgba(80,60,60,0)'], [1, 'rgba(80,60,60,0.3)']]); a.fillRect(box[0], S.kn[1], box[2] - box[0], S.hemF[1] - S.kn[1] + 30);
         });
     }
     // the belt and the royal apron, hanging between the knees
-    const b0 = P4.add(near.path[0], [6, -4]), b1 = P4.v(near.path[1], near.path[2], 0.35), bm = P4.v(b0, b1, 0.85), kmid = P4.v(near.kn, far.kn, 0.5), ab = [kmid[0] + 6 + sway, kmid[1] + 70];
+    const b0 = P4.add(near.path[0], [6, -4]), b1 = P4.v(near.path[1], near.path[2], 0.35), bm = P4.v(b0, b1, 0.85), kmid = P4.v(near.kn, far.kn, 0.5), ab = [kmid[0] + 6 + sway, kmid[1] + 50];
     c.save(); c.lineCap = 'round'; c.strokeStyle = P.belt || EG_GOLD; c.lineWidth = 10; c.beginPath(); c.moveTo(b0[0], b0[1]); c.lineTo(b1[0], b1[1]); c.stroke();
     if (P.apron) { c.fillStyle = P.apron; c.beginPath(); c.moveTo(bm[0] - 18, bm[1]); c.lineTo(bm[0] + 20, bm[1]); c.lineTo(ab[0] + 30, ab[1]); c.lineTo(ab[0] - 26, ab[1] + 4); c.closePath(); c.fill();
         c.strokeStyle = EG_LAPIS; c.lineWidth = 3; for (let i = 1; i < 6; i++) { const v = i / 6; c.beginPath(); c.moveTo(lerp(bm[0] - 18, ab[0] - 26, v), lerp(bm[1], ab[1] + 4, v)); c.lineTo(lerp(bm[0] + 20, ab[0] + 30, v), lerp(bm[1], ab[1], v)); c.stroke(); }
@@ -1348,6 +1352,15 @@ LC.lowres = function (ctx, k, fn) {
     const m = ctx.getTransform(); x.setTransform(m.a * k, m.b * k, m.c * k, m.d * k, m.e * k, m.f * k);
     fn(x);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c, 0, 0, w, h, 0, 0, W, H); ctx.restore();
+};
+// figures drawn at k resolution into their own slot and scaled back (the painted rig's cost goes with k^2)
+LC.lowS = function (ctx, k, slot, fn) {
+    const w = Math.ceil(W * k), h = Math.ceil(H * k), c = pooled('LC_lowS' + slot, w, h), x = c.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, w, h);
+    const m = ctx.getTransform(); x.setTransform(m.a * k, m.b * k, m.c * k, m.d * k, m.e * k, m.f * k);
+    const r = fn(x);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c, 0, 0, w, h, 0, 0, W, H); ctx.restore();
+    return r;
 };
 // QT.shadow at half resolution (the blur is the cost): the layer's silhouette sheared onto the ground at gy
 LC.shadow = function (ctx, layer, gy, o = {}) {
