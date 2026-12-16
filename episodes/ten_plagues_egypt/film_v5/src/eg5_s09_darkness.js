@@ -4,36 +4,39 @@
 // neither rose any from his place for three days: but all the children of Israel had light in their dwellings."
 //
 //   D1 48.358 → 50.149  WIDE, a street of the capital at golden hour, closed by a temple pylon with the sun above its
-//                       gate. A wall of darkness pours down from the sky in surges (clap 48.806 swallows the sun, doum
-//                       49.254 the far street, clap 49.702 the people, 50.0 the camera); it falls down the frame, so in
-//                       perspective it swallows the city street by street. A woman pulls her son against her; an old
-//                       man lowers the hand that shaded his eyes; a porter stops and looks back; a man in his doorway
-//                       strikes a lamp alight (tabl 49.478): the only light left. The camera cranes down with the dark.
+//                       gate. A billowing mass of darkness pours down from the sky in surges (clap 48.806 swallows the
+//                       sun, doum 49.254 the far street, clap 49.702 the people, 49.94 the camera); it falls down the
+//                       frame, so in perspective it swallows the city street by street. A mother pulls her son into her
+//                       side; an old man lowers the hand that shaded his eyes; a porter stops and looks back; a man at his
+//                       door strikes a lamp alight (tabl 49.478) and lamps answer in the doorways (clap 49.702).
 //   D2 50.149 → 51.045  CLOSE, inside: Meryt, Sahu and Kha (the family of the opening) kneel round one small lamp. The
 //                       dark beyond its reach is thick; they stare past each other; mother and son grope for each other's
 //                       hands, which meet over the flame on the clap (50.597).
-//   D3 51.045 → 52.836  GOSHEN: the Hebrew village in warm light; beyond the canal Egypt is a black wall from the earth
-//                       to the top of the sky. Ezra points (clap 51.492), Eli draws him back (tabl 51.940), Adah holds Noa
-//                       in the doorway (clap 52.388). The camera pushes in on the family. The memorable image.
+//   D3 51.045 → 52.836  GOSHEN: the Hebrew village in clear warm light; beyond the canal Egypt is a black wall from the
+//                       earth to the top of the sky, a few lamps pricking it. Ezra points (clap 51.492), Eli draws him back
+//                       (tabl 51.940), Adah holds Noa in the doorway (clap 52.388). The camera pushes in on the family.
 //   D4 52.836 → 53.731  CLOSE-UP: Pharaoh in the dark throne room, his hands cupped round a guttering lamp; the flame
-//                       stutters on the tek roll (53.284 →) and is almost gone on the boom that opens plague X.
+//                       stutters on the tek roll (53.284 →) and shrinks to a bead on the boom that opens plague X.
 // Restraint: no dancing, no shake; fear is acting (eyes, hands, breath). Light is always motivated: the sun, then lamps.
 // ============================================================================
 'use strict';
 const DK = { T0: 48.3582, T1: 50.1493, T2: 51.0448, T3: 52.8358, T4: 53.7313 };
 DK.ev = (name, a, b) => ((BM.events && BM.events[name]) || []).map(e => (typeof e === 'number' ? e : e.t)).filter(v => v >= a && v < b);
-DK.CLAP = DK.ev('clap', 48.3, 53.8);
+DK.CLAP = DK.ev('clap', 48.3, 53.8);      // 48.806 49.702 50.597 51.492 52.388 53.284
 DK.TEK = DK.ev('tek', 53.25, 53.73);
 DK.hit = (list, t, tau = 0.12, lead = 0.012) => { let v = 0; for (const e of list) { const u = t - (e - lead); if (u >= 0 && u < tau * 6) v = Math.max(v, Math.exp(-u / tau)); } return v; };
 DK.rel = (X, Y, S) => p => [(p[0] - X) / S, (p[1] - Y) / S];      // screen point → figure space of a figure at X, Y, S
+DK.at = (X, Y, S, p) => [X + S * p[0], Y + S * p[1]];             // figure point → screen
+DK.sk = (P, poseFn, t) => HU.skel(P, HU.pose(poseFn(t)), t);      // skeleton of a raw pose (for contacts between people)
 
 // ---------------------------------------------------------------- shared: the darkness as a multiply mask
-// A quarter-resolution mask, white where the light is untouched, a deep indigo where the darkness lies, with warm
-// holes where lamps burn. Multiplied over the finished frame, it darkens people and world alike (one light for all).
+// A quarter-resolution mask, white where light is untouched, deep indigo where the darkness lies, with warm holes where
+// lamps burn. Multiplied over the finished frame, it darkens people and world alike (one light for all).
 DK.MW = 270; DK.MH = 480;
 DK.maskBegin = function (ctx, base) {
     const c = pooled('DK_mask', DK.MW, DK.MH), x = c.getContext('2d'), m = ctx.getTransform();
-    x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = base || '#ffffff'; x.fillRect(0, 0, DK.MW, DK.MH);
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.globalAlpha = 1;
+    x.fillStyle = base || '#ffffff'; x.fillRect(0, 0, DK.MW, DK.MH);
     x.setTransform(m.a / 4, m.b / 4, m.c / 4, m.d / 4, m.e / 4, m.f / 4);
     return [c, x];
 };
@@ -41,36 +44,56 @@ DK.maskApply = function (ctx, c, a = 1) {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = a; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(c, 0, 0, DK.MW, DK.MH, 0, 0, W, H); ctx.restore();
 };
-// a warm pool of lamplight punched into the mask (r: reach; k: 0..1 strength)
+// a warm pool of lamplight punched into the mask (r: reach; k: 0..1 strength); a broad plateau, a long soft tail
 DK.hole = function (x, p, r, k, c = [255, 214, 160], sy = 1) {
-    if (k <= 0.005) return;
+    if (k <= 0.005 || r < 2) return;
     x.save(); x.globalCompositeOperation = 'lighter'; x.translate(p[0], p[1]); x.scale(1, sy);
-    const g = x.createRadialGradient(0, 0, 0, 0, 0, r);
-    g.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${0.95 * k})`); g.addColorStop(0.25, `rgba(${c[0]},${c[1] - 20},${c[2] - 40},${0.62 * k})`);
-    g.addColorStop(0.55, `rgba(${c[0] - 40},${c[1] - 70},${c[2] - 90},${0.22 * k})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, r), C = (m, a) => `rgba(${Math.round(c[0] * m)},${Math.round(c[1] * m)},${Math.round(c[2] * m)},${a * k})`;
+    g.addColorStop(0, C(1, 1)); g.addColorStop(0.22, C(1, 0.88)); g.addColorStop(0.45, C(0.96, 0.55)); g.addColorStop(0.7, C(0.9, 0.22)); g.addColorStop(1, C(0.8, 0));
     x.fillStyle = g; x.fillRect(-r, -r, 2 * r, 2 * r); x.restore();
 };
-// "darkness which may be felt": a slow, thick, granular haze (cached noise), drifting; and warm dust in lamplight
+// "darkness which may be felt": a slow, thick, granular haze (cached noise), drifting
 DK.smokeTex = function () {
     return W4.cache('DK_smoke', 1024, 512, (x, w, h) => {
         const n = P4.fbmTex(w, h, 913, [170, 70, 28, 10], [0.5, 0.28, 0.15, 0.07]), id = x.createImageData(w, h), D = id.data;
-        for (let i = 0; i < w * h; i++) { const v = smooth((n[i] - 0.38) / 0.3); D[i * 4] = 14; D[i * 4 + 1] = 12; D[i * 4 + 2] = 26; D[i * 4 + 3] = Math.round(255 * v); }
+        for (let i = 0; i < w * h; i++) { const v = smooth((n[i] - 0.36) / 0.32); D[i * 4] = 255; D[i * 4 + 1] = 255; D[i * 4 + 2] = 255; D[i * 4 + 3] = Math.round(255 * v); }
         x.putImageData(id, 0, 0);
     });
 };
+DK.tint = function (key, col0) {      // the smoke texture in one colour (cached)
+    return W4.cache('DK_smk_' + key, 1024, 512, (x) => { x.drawImage(DK.smokeTex(), 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col0; x.fillRect(0, 0, 1024, 512); });
+};
 DK.haze = function (ctx, t, a, o = {}) {   // dark drifting haze over the whole frame (screen space)
-    const tex = DK.smokeTex(), sc = o.sc || 2.2, w = 1024 * sc, h = 512 * sc, vx = o.vx ?? 26, vy = o.vy ?? -10;
+    if (a <= 0.005) return;
+    const tex = DK.tint(o.key || 'dark', o.c || 'rgb(10,10,22)'), sc = o.sc || 2.2, w = 1024 * sc, h = 512 * sc, vx = o.vx ?? 26, vy = o.vy ?? -10;
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.globalCompositeOperation = o.mode || 'source-over';
-    const ox = (((t * vx) % w) + w) % w, oy = (((t * vy) % h) + h) % h;
+    const ox = (((t * vx + (o.ox || 0)) % w) + w) % w, oy = (((t * vy) % h) + h) % h;
     for (let yy = -oy; yy < H; yy += h) for (let xx = -ox; xx < W; xx += w) ctx.drawImage(tex, xx, yy, w, h);
     ctx.restore();
 };
 DK.motes = function (ctx, t, p, r, n, seed, a = 0.6) {   // dust caught in a lamp's light
+    if (a <= 0.01) return;
     const rr = rngFrom(seed); ctx.save(); ctx.globalCompositeOperation = 'screen';
     for (let i = 0; i < n; i++) {
-        const ang = rr() * TAU, d = Math.sqrt(rr()) * r, sp = 6 + rr() * 16, ph = rr() * 40;
+        const ang = rr() * TAU, d = Math.sqrt(rr()) * r, sp = 6 + rr() * 16, ph = rr() * 40, sz = 0.8 + rr() * 1.8, kk = 0.4 + 0.6 * rr();
         const x = p[0] + Math.cos(ang) * d + Math.sin(t * 0.6 + ph) * 10, y = p[1] + Math.sin(ang) * d * 0.8 - ((t * sp + ph * 9) % 80) + 40;
-        const k = (1 - d / r) * (0.4 + 0.6 * rr()); ctx.fillStyle = `rgba(255,214,160,${a * k})`; ctx.beginPath(); ctx.arc(x, y, 0.8 + rr() * 1.6, 0, TAU); ctx.fill();
+        const k = (1 - d / r) * kk; ctx.fillStyle = `rgba(255,214,160,${a * k})`; ctx.beginPath(); ctx.arc(x, y, sz, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+};
+// billows: the rolling lobes along the front of the darkness. lobes: [[x, y, r]]; lit: unit vector toward the light;
+// drawn in the given order so the lit sides overlap like cumulus
+DK.billows = function (ctx, lobes, lit, litC, a, body = '#1a1220') {
+    ctx.save();
+    for (const [x, y, r] of lobes) {
+        ctx.fillStyle = rg(ctx, x - lit[0] * r * 0.35, y - lit[1] * r * 0.35, r * 0.1, r * 1.05, [[0, body], [0.78, body], [1, col(body, 0)]]);
+        ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+        if (a > 0.01) {
+            ctx.save(); ctx.beginPath(); ctx.arc(x, y, r * 0.98, 0, TAU); ctx.clip();
+            const g = ctx.createLinearGradient(x, y, x + lit[0] * r, y + lit[1] * r);
+            g.addColorStop(0, col(litC, 0)); g.addColorStop(0.62, col(litC, 0.12 * a)); g.addColorStop(0.9, col(litC, 0.55 * a)); g.addColorStop(1, col(litC, 0.75 * a));
+            ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore();
+        }
     }
     ctx.restore();
 };
@@ -84,27 +107,35 @@ DK.clayLamp = function (ctx, x, y, s, Lw, dir = 1) {
     ctx.restore();
     return [x + 52 * s * dir, y - 24 * s];
 };
+// a lit doorway: the warm opening glows (after the mask), a little spill on the step
+DK.doorGlow = function (ctx, x0, y0, w, h, k, t, seed) {
+    if (k <= 0.01) return;
+    const f = k * (0.88 + 0.12 * noise1(t * 7 + seed));
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = lg(ctx, 0, y0 - h, 0, y0, [[0, `rgba(255,150,70,${0.55 * f})`], [0.6, `rgba(255,190,110,${0.8 * f})`], [1, `rgba(255,210,140,${0.9 * f})`]]); ctx.fillRect(x0, y0 - h, w, h);
+    P4.light(ctx, x0 + w / 2, y0 - h * 0.45, Math.max(w, h) * 1.1, '#ff9a50', 0.3 * f, 'screen');
+    ctx.fillStyle = rg(ctx, x0 + w / 2, y0 + 4, 4, w * 1.4, [[0, `rgba(255,180,110,${0.45 * f})`], [1, 'rgba(255,180,110,0)']]); ctx.beginPath(); ctx.ellipse(x0 + w / 2, y0 + 6, w * 1.4, w * 0.35, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+};
 
 // ================================================================ D1 · the street swallowed
 DK.LT1 = QT.lit(-0.3, '#ffd49a', '#4a3048', '#ffe4b0', { rimK: 0.95, rimA: 0.7 });
 DK.HZ1 = 1000;                       // the horizon / street end (world y)
-DK.SUN1 = [556, 706, 58];
-DK.LAMP1 = [212, 1158];              // the lamp the man lights at his door (world)
+DK.SUN1 = [556, 690, 56];
 DK.sky1 = function () {
     return W4.cache('DK_sky1', W, 1300, (x) => {
         x.translate(0, 250);           // world y -250 .. 1050
         x.fillStyle = lg(x, 0, -250, 0, 1040, [[0, '#a85a3a'], [0.3, '#d8884e'], [0.62, '#f2b266'], [0.86, '#ffd896'], [1, '#ffe8b8']]); x.fillRect(0, -250, W, 1300);
-        // the sun's bloom
         const [sx, sy] = DK.SUN1; x.fillStyle = rg(x, sx, sy, 10, 760, [[0, 'rgba(255,246,214,0.9)'], [0.2, 'rgba(255,214,140,0.45)'], [0.6, 'rgba(255,170,90,0.14)'], [1, 'rgba(255,150,80,0)']]); x.fillRect(0, -250, W, 1300);
-        // long stratus bars lit from below, gold edges, violet bodies
+        // long stratus bars lit from below: violet bodies, gold edges
         const r = rngFrom(707);
-        for (let i = 0; i < 9; i++) {
-            const cy = 120 + i * 70 + r() * 40, cx = r() * W, len = 300 + r() * 500, th = 10 + r() * 16;
-            x.save(); x.filter = 'blur(3px)'; x.fillStyle = `rgba(150,84,96,${0.35 + 0.2 * r()})`; x.beginPath(); x.ellipse(cx, cy, len / 2, th, 0, 0, TAU); x.fill();
-            x.fillStyle = `rgba(255,214,150,${0.5 + 0.3 * r()})`; x.beginPath(); x.ellipse(cx + 10, cy + th * 0.55, len / 2 * 0.9, th * 0.35, 0, 0, TAU); x.fill(); x.restore();
+        for (let i = 0; i < 10; i++) {
+            const cy = 90 + i * 72 + r() * 40, cx = r() * W, len = 300 + r() * 520, th = 9 + r() * 15;
+            x.save(); x.filter = 'blur(3px)'; x.fillStyle = `rgba(150,84,96,${0.3 + 0.2 * r()})`; x.beginPath(); x.ellipse(cx, cy, len / 2, th, 0, 0, TAU); x.fill();
+            x.fillStyle = `rgba(255,214,150,${0.45 + 0.3 * r()})`; x.beginPath(); x.ellipse(cx + 10, cy + th * 0.55, len / 2 * 0.9, th * 0.35, 0, 0, TAU); x.fill(); x.restore();
         }
         P4.texFill(x, null, 'wash', 0.22, 'soft-light', 2.4, 0, 0);
-        // the far city on the horizon: flat roofs, an obelisk pair, palms, all in haze
+        // the far city on the horizon: flat roofs, an obelisk pair, palms, in haze
         x.fillStyle = '#c8907a';
         for (let i = 0; i < 22; i++) { const bx = -20 + i * 52 + (i * 37 % 23), bh = 16 + (i * 53 % 40); x.fillRect(bx, DK.HZ1 - bh - 4, 44 + (i % 3) * 10, bh + 8); }
         for (const ox of [366, 748]) { x.beginPath(); x.moveTo(ox - 9, DK.HZ1 - 4); x.lineTo(ox - 6, DK.HZ1 - 150); x.lineTo(ox, DK.HZ1 - 164); x.lineTo(ox + 6, DK.HZ1 - 150); x.lineTo(ox + 9, DK.HZ1 - 4); x.fill(); }
@@ -113,23 +144,25 @@ DK.sky1 = function () {
     });
 };
 // the street: two rows of houses stepping back to a pylon that closes the view, the sun above its gate
-DK.HOUSES1 = [   // [x, base y, scale, w, h, side, seed, opts] (left row: side +, right row: side -)
+DK.HOUSES1 = [   // [x, base y, scale, w, h, side, seed, opts]   (left row side +, right row side -)
     [300, 1010, 0.34, 330, 280, 70, 11, { roof: [['jar', 0.3], ['sheaf', 0.7]] }],
     [170, 1038, 0.5, 330, 300, 60, 12, { frieze: true, roof: [['malqaf', 0.6]] }],
     [-30, 1094, 0.72, 330, 320, 52, 13, { awning: { c: '#e8dcc0', stripe: 'rgba(168,58,38,0.8)' }, roof: [['rug', 0.3]] }],
-    [-200, 1214, 1.0, 380, 390, 46, 14, { door: true, dx: 236, dw: 70, dh: 150, frieze: true, roof: [['jar', 0.2], ['basket', 0.5]] }],
+    [-200, 1214, 1.0, 380, 390, 46, 14, { door: true, dx: 296, dw: 72, dh: 150, frieze: true, roof: [['jar', 0.2], ['basket', 0.5]] }],
     [652, 1008, 0.34, 330, 300, -70, 21, { roof: [['sheaf', 0.4]] }],
     [745, 1036, 0.5, 340, 270, -60, 22, { roof: [['jar', 0.6], ['rug', 0.2]] }],
     [840, 1090, 0.72, 320, 350, -50, 23, { frieze: true, roof: [['malqaf', 0.4]] }],
-    [900, 1210, 1.0, 360, 400, -46, 24, { door: true, dx: 40, roof: [['sheaf', 0.4]] }],
+    [900, 1210, 1.0, 360, 400, -46, 24, { door: true, dx: 44, dw: 70, dh: 146, roof: [['sheaf', 0.4]] }],
 ];
+// lamps that answer in the dark: [world x, y, w, h, time] doorways and windows
+DK.DOORS1 = [[96, 1214, 72, 150, 49.66], [944, 1210, 70, 146, 49.70]];
+DK.WINS1 = [[217, 1018, 52, 49.80], [190, 1092, 44, 49.88], [868, 1040, 50, 49.84], [905, 1102, 60, 49.92], [376, 1000, 26, 49.95], [700, 998, 28, 50.0]];
 DK.city1 = function () {
     const Lw = DK.LT1.Lw;
     return W4.cache('DK_city1', W, 1300, (x) => {
         x.translate(0, -700);          // world y 700 .. 2000
-        // the pylon closing the street (backlit: its face in warm shade)
         W4.pylon(x, 540, DK.HZ1 + 4, 0.6, W4.light([0.2, 1], 'rgba(255,220,160,0.25)', 'rgba(70,40,60,0.55)', { rim: 'rgba(255,226,170,0.9)', rimA: 0.8 }), {});
-        // the street ground: warm sand, a paler beaten path down the middle, ruts and footprints converging on the gate
+        // the street: warm sand, a paler beaten path down the middle, ruts and footprints converging on the gate
         x.save(); x.beginPath(); x.rect(0, DK.HZ1 - 2, W, 1000); x.clip();
         W4.ground(x, 0, DK.HZ1 - 2, W, 2000, '#e2bc88', '#a87a52', 91, { pebbles: 220, prints: 60 });
         x.fillStyle = 'rgba(255,232,190,0.28)'; x.beginPath(); x.moveTo(510, DK.HZ1); x.lineTo(570, DK.HZ1); x.lineTo(900, 2000); x.lineTo(180, 2000); x.fill();
@@ -139,22 +172,29 @@ DK.city1 = function () {
         x.beginPath(); x.moveTo(0, 1100); x.lineTo(360, 1012); x.lineTo(420, 1040); x.lineTo(150, 1260); x.lineTo(0, 1330); x.fill();
         x.beginPath(); x.moveTo(W, 1100); x.lineTo(700, 1010); x.lineTo(650, 1040); x.lineTo(930, 1250); x.lineTo(W, 1320); x.fill();
         x.restore();
-        // palms rising behind the roofs
         for (const [px, py, s, sd] of [[120, 1060, 0.62, 61], [452, 1006, 0.3, 62], [636, 1004, 0.33, 63], [980, 1070, 0.7, 64]]) W4.palm(x, px, py, s, sd, 0, { L: Lw, lean: px < 540 ? -0.15 : 0.15 });
         for (const [hx, hy, k, w, h, sd, seed, o] of DK.HOUSES1) { x.save(); x.translate(hx, hy); x.scale(k, k); W4.house(x, 0, 0, w, h, seed, Lw, Object.assign({ side: sd }, o)); x.restore(); }
-        // the foreground: water jars by the left door, a basket, a pile of reed mats
-        W4.jar(x, 70, 1660, 1.3, Lw, { c: '#b0683c' }); W4.jar(x, 150, 1690, 1.1, Lw, { c: '#c48a58' }); W4.basket(x, 1010, 1720, 1.2, Lw, 7);
-        P4.contact(x, 110, 1690, 130, 20, 0.5); P4.contact(x, 1010, 1722, 90, 14, 0.45);
+        // the foreground: water jars by the left wall, a basket on the right
+        W4.jar(x, 60, 1700, 1.3, Lw, { c: '#b0683c' }); W4.jar(x, 140, 1730, 1.1, Lw, { c: '#c48a58' }); W4.basket(x, 1010, 1760, 1.2, Lw, 7);
+        P4.contact(x, 100, 1730, 130, 20, 0.5); P4.contact(x, 1010, 1762, 90, 14, 0.45);
     });
 };
-// the darkness front: a curtain falling down the frame in surges; returns the edge height (world y) at x
+// the darkness front: falls down the frame in surges; edge height (world y) at x
 DK.front1 = function (t) {
-    let y = 30 + (t - DK.T0) * 80;
-    for (const [te, add, d] of [[48.806, 560, 0.34], [49.254, 380, 0.3], [49.702, 470, 0.3], [49.94, 900, 0.36]]) y += add * easeOut(clamp((t - te + 0.03) / d), 2.4);
+    let y = 20 + (t - DK.T0) * 80;
+    for (const [te, add, d] of [[48.806, 560, 0.34], [49.254, 380, 0.3], [49.702, 470, 0.3], [49.94, 1000, 0.4]]) y += add * easeOut(clamp((t - te + 0.03) / d), 2.4);
     return y;
 };
-DK.edge1 = (x, t, y) => y + 70 * fbm(x * 0.0045 + t * 0.32, 11) + 32 * Math.sin(x * 0.012 - t * 1.6) + 18 * Math.sin(x * 0.031 + t * 2.3);
-// people of the street (world coordinates), each acts on the music
+DK.edge1 = (x, t, y) => y + 60 * fbm(x * 0.0045 + t * 0.32, 11) + 26 * Math.sin(x * 0.012 - t * 1.6);
+DK.lobes1 = function (t, fy) {     // the lobes hanging along the front, rolling slowly sideways
+    const out = [], drift = (t - DK.T0) * 34;
+    for (let i = -2; i < 20; i++) {
+        const h = hash(i * 7.3 + 1), x = ((i * 64 + drift + 2000) % 1408) - 164, r = 58 + 46 * h;
+        out.push([x, DK.edge1(x, t, fy) - r * 0.45 + 10 * Math.sin(t * 1.3 + i), r]);
+        if (h > 0.45) out.push([x + 30, DK.edge1(x + 30, t, fy) - r * 1.25, r * 0.8]);
+    }
+    return out.sort((a, b) => a[1] - b[1]);
+};
 DK.P1 = {
     mother: C5.citizen(52, { female: true, over: { hair: 'veil', veilCol: '#ddd0b2', linen: '#e8dcc0', sash: '#a8322a', collar: true, collarRows: 2, collarCols: [EG_CARN, EG_GOLD] } }),
     son: C5.citizen(57, { child: true, female: false, over: { hair: 'lock', linen: '#f0e8d6' } }),
@@ -163,257 +203,274 @@ DK.P1 = {
     lampman: C5.citizen(83, { female: false, child: false, elder: false, over: { hair: 'crop', skin: EG_SKIN.bronze } }),
 };
 DK.runFar = function (ctx, t) {   // three small figures hurrying for their doors at the far end
-    for (const [x0, y0, s, ph, vx, seed] of [[470, 1062, 0.2, 0.1, -60, 91], [604, 1060, 0.19, 0.27, 50, 92], [560, 1080, 0.22, 0.05, -40, 93]]) {
+    for (const [x0, y0, s, ph, vx, seed] of [[470, 1062, 0.2, 0.1, -60, 91], [604, 1060, 0.19, 0.27, 50, 92], [580, 1084, 0.22, 0.05, -40, 93]]) {
         const u = t - DK.T0, x = x0 + vx * u, P = C5.citizen(seed);
         P4.contact(ctx, x, y0, 34 * s * 3, 6, 0.4);
         HU.draw(ctx, x, y0, s, P, QT.runPose(t, ph, { fd: vx < 0 ? -1 : 1, yaw: vx < 0 ? -0.3 : 0.3 }), DK.LT1.Lt, t, { L: DK.LT1.L });
     }
 };
+DK.LAMP1 = [230, 1150];              // where the lamp man holds his lamp (world)
 DK.shotD1 = function (ctx, t, lt) {
-    const u = lt, LT = DK.LT1, fy = DK.front1(t);
-    const cam = 210 * (1 - smoother(clamp(u / 1.7)));          // the crane comes down with the dark
+    const LT = DK.LT1, fy = DK.front1(t), c1 = DK.CLAP[0], c2 = DK.CLAP[1];   // 48.806, 49.702
+    const cam = 130 * (1 - smoother(clamp(lt / 1.75)));          // the crane comes down with the dark
     ctx.save(); ctx.translate(0, cam);
     ctx.drawImage(DK.sky1(), 0, -250);
-    // the sun: whitening, then reddening and dimming as the dark mass reaches it; gone on the clap
-    { const [sx, sy, sr] = DK.SUN1, k = clamp((sy + 40 - DK.edge1(sx, t, fy)) / -260), dim = 1 - smooth(clamp((t - 48.62) / 0.3));
-      glow(ctx, sx, sy, 300, '#ffd090', 0.35 * dim, 'screen'); ctx.save(); ctx.fillStyle = `rgba(255,${Math.round(lerp(150, 246, dim))},${Math.round(lerp(90, 214, dim))},${0.4 + 0.6 * dim})`; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.fill(); ctx.restore(); void k; }
-    // the mass of darkness in the sky: a thick, billowing body with a sun-lit underside where it advances
-    { const tex = DK.smokeTex(), drift = (t - DK.T0) * 40;
-      ctx.save(); ctx.beginPath(); ctx.moveTo(0, -400);
-      for (let xx = 0; xx <= W; xx += 20) ctx.lineTo(xx, DK.edge1(xx, t, fy) + 30);
-      ctx.lineTo(W, -400); ctx.closePath(); ctx.clip();
-      ctx.fillStyle = lg(ctx, 0, fy - 700, 0, fy + 40, [[0, '#0e0a16'], [0.7, '#1c1424'], [1, '#3a2232']]); ctx.fillRect(0, -400, W, fy + 500);
-      for (let k = 0; k < 2; k++) { const sc = 1.6 + k * 0.8, w = 1024 * sc; for (let xx = -((drift * (1 + k) % w) + w) % w; xx < W; xx += w) { ctx.globalAlpha = 0.9; ctx.drawImage(tex, xx, fy - 512 * sc * 0.75 + k * 60, w, 512 * sc); } }
+    // the sun: reddening and dimming as the mass reaches it; gone on the clap
+    { const [sx, sy, sr] = DK.SUN1, dim = 1 - smooth(clamp((t - 48.6) / 0.3));
+      glow(ctx, sx, sy, 300, '#ffd090', 0.35 * dim, 'screen');
+      ctx.fillStyle = `rgba(255,${Math.round(lerp(130, 246, dim))},${Math.round(lerp(80, 214, dim))},${0.5 + 0.5 * dim})`; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.fill(); }
+    // the mass of darkness in the sky: a dark body, textured, with billowing lobes along its advancing front
+    const sunK = clamp((DK.HZ1 + 160 - fy) / 420), lobes = DK.lobes1(t, fy);
+    { ctx.save(); ctx.beginPath(); ctx.moveTo(-50, -400); for (let xx = -50; xx <= W + 50; xx += 20) ctx.lineTo(xx, DK.edge1(xx, t, fy) - 40); ctx.lineTo(W + 50, -400); ctx.closePath();
+      ctx.fillStyle = lg(ctx, 0, fy - 800, 0, fy, [[0, '#0c0a14'], [0.75, '#181220'], [1, '#22182a']]); ctx.fill(); ctx.clip();
+      const tex = DK.tint('violet', 'rgb(70,48,74)'), drift = (t - DK.T0) * 30;
+      for (let k = 0; k < 2; k++) { const sc = 1.3 + k * 0.7, w = 1024 * sc; ctx.globalAlpha = 0.45 - k * 0.15; for (let xx = -(((drift * (1 + k)) % w) + w) % w; xx < W; xx += w) ctx.drawImage(tex, xx, fy - 512 * sc * 0.9 + k * 80, w, 512 * sc); }
       ctx.restore();
-      // the underside catches the last of the sun
-      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.lineCap = 'round';
-      for (const [lw, a] of [[46, 0.16], [18, 0.26], [6, 0.4]]) { ctx.strokeStyle = `rgba(255,150,80,${a * clamp((DK.HZ1 + 100 - fy) / 400)})`; ctx.lineWidth = lw; ctx.beginPath(); for (let xx = 0; xx <= W; xx += 20) ctx.lineTo(xx, DK.edge1(xx, t, fy) + 30); ctx.stroke(); }
-      ctx.restore(); }
+      DK.billows(ctx, lobes, [0.05, 1], '#ff9a5a', 0.4 + 0.6 * sunK, '#1c1422'); }
     ctx.drawImage(DK.city1(), 0, 700);
     DK.runFar(ctx, t);
-    // the people (back to front)
-    const c1 = DK.CLAP[0], c2 = DK.CLAP[1];   // 48.806, 49.702
     const P = DK.P1;
-    // the porter: walking toward us, stops on the clap and looks back over his shoulder at the dark
-    { const X = 384 - 20 * smooth(clamp((t - DK.T0) / 0.5)), Y = 1296, S = 0.5, st = smooth(clamp((t - c1 + 0.05) / 0.25));
-      const walk = (1 - st) * Math.sin((t - DK.T0) * Math.PI / 0.45);
+    // the porter, centre-left, walking toward us; on the clap he stops dead and looks back over his shoulder
+    { const X = 410 - 26 * smooth(clamp(lt / 0.5)), Y = 1300, S = 0.5;
       P4.contact(ctx, X, Y, 70, 10, 0.45);
       HU.drawLive(ctx, X, Y, S, P.porter, tt => { const s2 = smooth(clamp((tt - c1 + 0.05) / 0.25)), w2 = (1 - s2) * Math.sin((tt - DK.T0) * Math.PI / 0.45);
         return { fd: -1, yaw: lerp(-0.2, 0.45, s2), lean: 0.08 - 0.1 * s2, legL: { f: [-48 + 60 * w2, 0] }, legR: { f: [48 - 60 * w2, 0] },
-          armL: { w: [-90 - 30 * w2, -390], hand: 'relax' }, armR: { w: K => P4.add(K.S.shR, [30, -80]), hand: 'grip', front: false },
-          head: { ex: { yaw: lerp(-0.25, 0.6, s2), pitch: lerp(0.05, -0.25, s2), wide: 0.7 * s2, browUp: s2, browIn: 0.6 * s2, jaw: 0.25 * s2 } } }; }, LT.Lt, t, { L: LT.L, props: (c, K, arms, st2) => { if (st2 !== 'front') return; const A = arms.R; c.save(); c.translate(A.Wr[0], A.Wr[1] - 50); c.rotate(-0.25); W4.jar(c, 0, 60, 0.9, LT.Lw, { c: '#b8683c' }); c.restore(); } });
-      void walk; }
-    // the old man, centre: shading his eyes at the sky; on the clap his hand sinks, his mouth falls open
-    { const X = 560, Y = 1236, S = 0.44;
+          armL: { w: [-90 - 30 * w2, -390], hand: 'relax' }, armR: { w: K => P4.add(K.S.shR, [40, -60]), hand: 'grip' },
+          head: { ex: { yaw: lerp(-0.25, 0.6, s2), pitch: lerp(0.05, -0.25, s2), wide: 0.7 * s2, browUp: s2, browIn: 0.6 * s2, jaw: 0.25 * s2 } } }; }, LT.Lt, t,
+        { L: LT.L, props: (c, K, arms, st2) => { if (st2 !== 'back') return; const A = arms.R; W4.jar(c, A.Wr[0] - 10, A.Wr[1] + 10, 1.5, LT.Lw, { c: '#b8683c' }); } }); }
+    // the old man, centre: shading his eyes at the sky; on the clap his hand sinks and his mouth falls open
+    { const X = 590, Y = 1230, S = 0.44;
       P4.contact(ctx, X, Y, 64, 9, 0.45);
       HU.drawLive(ctx, X, Y, S, P.elder, tt => { const k = smooth(clamp((tt - c1) / 0.4)), k2 = smooth(clamp((tt - c2 + 0.1) / 0.3));
         return { fd: -1, yaw: -0.4, lean: -0.06 + 0.1 * k2, armL: { w: [-110, -380], hand: 'relax' },
           armR: { w: K => k < 0.5 ? P4.add(K.face.brow, [-26, -8]) : P4.add(K.S.shR, [-30 - 60 * (1 - k2), 220 - 60 * (1 - k)]), hand: k < 0.5 ? 'open' : 'relax', front: true, ha: -0.3 },
-          head: { ex: { yaw: -0.45, pitch: -0.32 + 0.2 * k2, browUp: 0.4 + 0.6 * k, browIn: 0.5 + 0.4 * k, wide: 0.6 * k, jaw: 0.35 * k, squint: 0.5 * (1 - k) } } }; }, LT.Lt, t, { L: LT.L });
-    }
-    // the lamp man at his door (left): fumbling with flint and wick; the lamp catches on the tabl (49.478)
-    const lit = smooth(clamp((t - 49.478 + 0.01) / 0.06));
-    { const X = 300, Y = 1372, S = 0.62, F = DK.rel(X, Y, S), L0 = DK.LAMP1;
-      P4.contact(ctx, X, Y, 90, 13, 0.5);
-      HU.drawLive(ctx, X, Y, S, P.lampman, tt => { const k = smooth(clamp((tt - c1 + 0.05) / 0.3)), strike = Math.sin(Math.max(0, tt - 48.95) * 34) * (1 - smooth(clamp((tt - 49.47) / 0.05))) * (tt > 48.95 ? 1 : 0), up = smooth(clamp((tt - 49.5) / 0.35));
-        return { fd: -1, yaw: -0.35, hipY: -442 + 120 * k * (1 - up * 0.6), lean: 0.12 + 0.2 * k * (1 - up), bend: 0.1 * k,
-          legL: { f: [-90, 0], bend: 1 }, legR: { f: [40, 0], bend: 1 },
-          armL: { w: F(P4.add(L0, [-26, 16 - 70 * up])), hand: 'cup', front: true, ha: 0.2 },
-          armR: { w: F(P4.add(L0, [24 + 6 * strike, 10 + 10 * strike - 70 * up])), hand: up > 0.5 ? 'cup' : 'grip', front: true },
-          head: { ex: { yaw: lerp(-0.2, -0.55, up), pitch: lerp(0.25, -0.15, up), browIn: 0.8, browUp: 0.3 + 0.6 * up, wide: 0.4 + 0.4 * up, jaw: 0.15 + 0.25 * up, lookY: lerp(0.5, -0.2, up) } } }; },
-        LT.Lt, t, { L: LT.L, props: (c, K, arms, st2) => { if (st2 !== 'front') return; } });
-      const up = smooth(clamp((t - 49.5) / 0.35)), lp = DK.LAMP1;
-      DK.lampAt1 = [lp[0], lp[1] - 70 * up];
-      DK.clayLamp(ctx, DK.lampAt1[0] - 10, DK.lampAt1[1] + 8, 0.9, LT.Lw, -1);
-    }
-    // the mother and her son (right, foreground): she looks up; on the clap she pulls him into her side; he clutches her
-    { const XM = 790, XS = 668, Y = 1590, S = 0.8;
-      P4.contact(ctx, XM, Y, 120, 16, 0.5); P4.contact(ctx, XS, Y, 90, 13, 0.5);
+          head: { ex: { yaw: -0.45, pitch: -0.32 + 0.2 * k2, browUp: 0.4 + 0.6 * k, browIn: 0.5 + 0.4 * k, wide: 0.6 * k, jaw: 0.35 * k, squint: 0.5 * (1 - k) } } }; }, LT.Lt, t, { L: LT.L }); }
+    // the lamp man at his door (left): fumbling with flint and wick, his face over it; the lamp catches on the tabl (49.478)
+    // and he lifts it, cupping it, staring up into the dark
+    const lit = smooth(clamp((t - 49.478 + 0.01) / 0.06)), up = smooth(clamp((t - 49.52) / 0.4)), lamp = [DK.LAMP1[0], DK.LAMP1[1] - 60 * up];
+    { const X = 262, Y = 1320, S = 0.6, F = DK.rel(X, Y, S);
+      P4.contact(ctx, X, Y, 84, 12, 0.5);
+      HU.drawLive(ctx, X, Y, S, P.lampman, tt => { const u2 = smooth(clamp((tt - 49.52) / 0.4)), go = tt > 48.9 ? 1 : 0, strike = go * Math.sin((tt - 48.9) * 30) * (1 - smooth(clamp((tt - 49.46) / 0.05))), lp = [DK.LAMP1[0], DK.LAMP1[1] - 60 * u2];
+        return { fd: -1, yaw: -0.3, lean: 0.16 * (1 - u2), bend: 0.12 * (1 - u2), legL: { f: [-60, 0] }, legR: { f: [40, 0] },
+          armL: { w: F(P4.add(lp, [-6, 14])), hand: 'cup', front: true, ha: 0.3 },
+          armR: { w: F(P4.add(lp, [30 + 8 * strike, -18 + 12 * strike])), hand: u2 > 0.4 ? 'cup' : 'grip', front: true, ha: -0.6 },
+          head: { ex: { yaw: lerp(-0.15, -0.45, u2), pitch: lerp(0.3, -0.2, u2), browIn: 0.8, browUp: 0.3 + 0.6 * u2, wide: 0.3 + 0.5 * u2, jaw: 0.1 + 0.25 * u2, lookY: lerp(0.6, -0.4, u2) } } }; },
+        LT.Lt, t, { L: LT.L });
+      DK.clayLamp(ctx, lamp[0] - 6, lamp[1] + 14, 0.62, LT.Lw, 1); }
+    const wick = [lamp[0] + 26, lamp[1] - 1];
+    // the mother and her son (right): she stares up; on the clap she pulls him into her side; on the next her hand goes
+    // to her mouth; he clings to her
+    { const XM = 800, XS = 690, Y = 1520, S = 0.78;
+      P4.contact(ctx, XM, Y, 110, 15, 0.5); P4.contact(ctx, XS, Y, 84, 12, 0.5);
       const pull = tt => smooth(clamp((tt - c1 - 0.05) / 0.35));
       const sonPose = tt => { const k = pull(tt), k2 = smooth(clamp((tt - c2) / 0.3));
-        return { x: 40 * k, fd: 1, yaw: lerp(-0.2, 0.3, k), lean: 0.05 + 0.12 * k, legL: { f: [-40 + 30 * k, 0] }, legR: { f: [50 + 30 * k, 0] },
+        return { x: 36 * k, fd: 1, yaw: lerp(-0.2, 0.3, k), lean: 0.05 + 0.1 * k, legL: { f: [-40 + 30 * k, 0] }, legR: { f: [50 + 30 * k, 0] },
           armL: { w: [lerp(-100, 120, k), lerp(-300, -380, k)], hand: k > 0.5 ? 'grip' : 'relax', front: true }, armR: { w: [lerp(100, 140, k), lerp(-320, -420, k)], hand: k > 0.5 ? 'grip' : 'relax' },
           head: { ex: { yaw: lerp(-0.5, 0.2, k), pitch: lerp(-0.3, 0.05, k) - 0.1 * k2, browUp: 0.3 + 0.7 * k, browIn: 0.4 + 0.6 * k, wide: 0.3 + 0.6 * k2, jaw: 0.2 * k } } }; };
       HU.drawLive(ctx, XS, Y, S, P.son, sonPose, LT.Lt, t, { L: LT.L });
-      const sonK = HU.skel(P.son, HU.pose(sonPose(t - 0.05)), t), sonSh = [XS + S * sonK.S.shL[0], Y + S * sonK.S.shL[1]], F = DK.rel(XM, Y, S);
+      const sK = DK.sk(P.son, sonPose, t - 0.05), sonSh = DK.at(XS, Y, S, sK.S.shL), F = DK.rel(XM, Y, S);
       HU.drawLive(ctx, XM, Y, S, P.mother, tt => { const k = pull(tt), k2 = smooth(clamp((tt - c2) / 0.35));
         return { fd: -1, yaw: lerp(-0.3, -0.45, k), lean: -0.04 + 0.12 * k, twist: 0.2 * k,
           armR: { w: k < 0.05 ? [80, -390] : F(P4.add(sonSh, [10 - 20 * k, 30])), hand: k > 0.4 ? 'open' : 'relax', front: true, ha: 0.4 },
-          armL: { w: K => k < 0.3 ? P4.add(K.face.chin, [-20, 40 + 140 * (1 - k * 3)]) : P4.add(K.face.mouth, [6 - 10 * k2, 26 + 30 * (1 - k2)]), hand: k2 > 0.5 ? 'cover' : 'relax', front: true, ha: 0.2 },
-          head: { ex: { yaw: lerp(-0.4, -0.15, k), pitch: lerp(-0.35, -0.1, k) + 0.12 * k2, browUp: 0.4 + 0.6 * k, browIn: 0.3 + 0.7 * k, wide: 0.3 + 0.7 * k2, jaw: 0.1 + 0.3 * k - 0.2 * k2, lookY: lerp(-0.7, 0, k), lookX: lerp(-0.2, 0.5, k2) } } }; }, LT.Lt, t, { L: LT.L });
-    }
-    // ---- the dark: everything above the falling edge (soft, billowing); the lamp and the windows punch light back
+          armL: { w: K => k2 < 0.3 ? [-100, -380] : P4.add(K.face.mouth, [6, 26 + 40 * (1 - k2)]), hand: k2 > 0.5 ? 'cover' : 'relax', front: true, ha: 0.2 },
+          head: { ex: { yaw: lerp(-0.4, -0.15, k), pitch: lerp(-0.35, -0.1, k) + 0.12 * k2, browUp: 0.4 + 0.6 * k, browIn: 0.3 + 0.7 * k, wide: 0.3 + 0.7 * k2, jaw: 0.1 + 0.3 * k - 0.2 * k2, lookY: lerp(-0.7, 0, k), lookX: lerp(-0.2, 0.5, k2) } } }; }, LT.Lt, t, { L: LT.L }); }
+    // ---- the dark: everything above the front (a little behind the lit lobes), then the lamps punch light back
     const [mc, mx] = DK.maskBegin(ctx);
-    mx.save(); mx.filter = 'blur(7px)'; mx.fillStyle = '#1a1c33'; mx.beginPath(); mx.moveTo(-50, -600);
-    for (let xx = -50; xx <= W + 50; xx += 20) mx.lineTo(xx, DK.edge1(xx, t, fy));
-    mx.lineTo(W + 50, -600); mx.closePath(); mx.fill();
-    mx.fillStyle = lg(mx, 0, fy - 160, 0, fy + 40, [[0, 'rgba(26,28,51,0)'], [1, 'rgba(26,28,51,0)']]); mx.restore();
-    // the horizon keeps a faint violet glow, so roofs and heads stand against it
-    if (fy > DK.HZ1 - 200) { const k = clamp((fy - DK.HZ1 + 200) / 400); mx.save(); mx.globalCompositeOperation = 'lighter'; mx.fillStyle = lg(mx, 0, DK.HZ1 - 380, 0, DK.HZ1 + 60, [[0, 'rgba(0,0,0,0)'], [0.75, `rgba(40,30,60,${0.9 * k})`], [1, 'rgba(0,0,0,0)']]); mx.fillRect(0, DK.HZ1 - 380, W, 440); mx.restore(); }
+    const base = '#2c2f54';
+    mx.save(); mx.filter = 'blur(7px)'; mx.fillStyle = base; mx.beginPath(); mx.moveTo(-60, -700);
+    for (let xx = -60; xx <= W + 60; xx += 20) mx.lineTo(xx, DK.edge1(xx, t, fy) - 70);
+    mx.lineTo(W + 60, -700); mx.closePath(); mx.fill(); mx.restore();
+    // the horizon keeps a faint violet glow (roofs and heads stand against it)
+    if (fy > DK.HZ1 - 250) { const k = clamp((fy - DK.HZ1 + 250) / 400); mx.save(); mx.globalCompositeOperation = 'lighter'; mx.fillStyle = lg(mx, 0, DK.HZ1 - 420, 0, DK.HZ1 + 80, [[0, 'rgba(0,0,0,0)'], [0.75, `rgba(46,36,70,${k})`], [1, 'rgba(0,0,0,0)']]); mx.fillRect(-60, DK.HZ1 - 420, W + 120, 500); mx.restore(); }
     const fl = 0.88 + 0.12 * noise1(t * 9 + 2);
-    DK.hole(mx, DK.lampAt1, 340 * fl, lit);
-    for (const [wx, wy, tw, r] of [[208, 1032, 49.82, 60], [902, 1040, 49.9, 70], [990, 1105, 49.98, 90]]) DK.hole(mx, [wx, wy], r, smooth(clamp((t - tw) / 0.15)) * 0.7, [255, 190, 120], 0.8);
+    DK.hole(mx, [wick[0], wick[1] - 20], 330 * fl, lit);
+    const doorK = DK.DOORS1.map(d => smooth(clamp((t - d[4]) / 0.12)));
+    DK.DOORS1.forEach((d, i) => DK.hole(mx, [d[0] + d[2] / 2, d[1] - d[3] * 0.4], 300, doorK[i] * 0.9, [255, 196, 130], 1.1));
+    DK.WINS1.forEach(w => DK.hole(mx, [w[0], w[1]], w[2] * 1.6, smooth(clamp((t - w[3]) / 0.12)) * 0.8, [255, 190, 120], 0.8));
     DK.maskApply(ctx, mc);
-    // live light on top: the flame, its bloom, warm motes
-    if (lit > 0) { const p = DK.lampAt1; P4.light(ctx, p[0], p[1] - 10, 260, '#ff9a50', 0.3 * lit * fl, 'screen'); QT.lampFlame(ctx, [p[0] + 2, p[1] - 2], t, 41, lit * (0.7 + 0.3 * smooth(clamp((t - 49.5) / 0.2))), 0.3 * (1 - lit), 0.9); DK.motes(ctx, t, p, 200, 26, 7, 0.5 * lit); }
-    DK.haze(ctx, t, 0.22 * smooth(clamp((t - 49.5) / 0.5)));
+    // the live light on top: doorways and windows glowing, the flame, its bloom, warm motes
+    DK.DOORS1.forEach((d, i) => DK.doorGlow(ctx, d[0] + 8, d[1], d[2] - 16, d[3] - 10, doorK[i], t, i + 3));
+    DK.WINS1.forEach((w, i) => { const k = smooth(clamp((t - w[3]) / 0.12)); if (k > 0.01) P4.light(ctx, w[0], w[1], w[2] * 0.9, '#ffb060', 0.55 * k * (0.9 + 0.1 * noise1(t * 6 + i)), 'screen'); });
+    if (lit > 0) { P4.light(ctx, wick[0], wick[1] - 10, 230, '#ff9a50', 0.32 * lit * fl, 'screen'); QT.lampFlame(ctx, wick, t, 41, lit * (0.6 + 0.4 * up), 0.25 * (1 - up), 0.85); DK.motes(ctx, t, wick, 180, 22, 7, 0.5 * lit); }
     ctx.restore();
+    DK.haze(ctx, t, 0.28 * smooth(clamp((t - 49.4) / 0.6)), { c: 'rgb(18,18,36)', key: 'night' });
 };
 
 // ================================================================ D2 · round one small lamp
-DK.LT2 = QT.lit(0.05, '#ffb86a', '#0c0c18', '#ffcf90', { rimK: 0.9, rimA: 0.7 });
-DK.LAMP2 = [548, 1142];
+// the lamp sits on the floor: the light comes from below (L points up), faces lit under the chin, shadows thrown up
+DK.LT2 = (() => { const l = QT.lit(0.05, '#ffb86a', '#0c0c18', '#ffcf90', { rimK: 0.9, rimA: 0.7 }); l.L = P4.nrm([0.05, -1]); l.Lw = W4.light(l.L, 'rgba(255,190,120,0.35)', 'rgba(12,12,24,0.55)', { rim: 'rgba(255,207,144,0.8)', rimA: 0.7 }); return l; })();
+DK.LAMP2 = [540, 1222];
 DK.room2 = function () {
-    const Lw = W4.light([0, -1], 'rgba(255,200,140,0.35)', 'rgba(30,16,20,0.6)');
+    const Lw = W4.light([0, 1], 'rgba(255,200,140,0.35)', 'rgba(30,16,20,0.6)');
     return W4.cache('DK_room2', W, H, (x) => {
         // a mud-plaster room: the back wall with a niche and a shelf of jars, a hanging basket, a reed mat on the floor
-        x.fillStyle = lg(x, 0, 0, 0, H, [[0, '#6a4a34'], [0.62, '#8a6444'], [0.63, '#5a3e2a'], [1, '#3a281c']]); x.fillRect(0, 0, W, H);
+        x.fillStyle = lg(x, 0, 0, 0, H, [[0, '#6a4a34'], [0.56, '#8a6444'], [0.57, '#5a3e2a'], [1, '#3a281c']]); x.fillRect(0, 0, W, H);
         P4.texFill(x, null, 'plaster', 0.6, 'overlay', 0.9, 0, 0);
-        x.fillStyle = 'rgba(30,18,12,0.85)'; x.beginPath(); x.moveTo(150, 900); x.lineTo(150, 700); x.quadraticCurveTo(230, 610, 310, 700); x.lineTo(310, 900); x.fill();
-        x.fillStyle = '#6a4630'; x.fillRect(620, 760, 380, 18);
-        for (const [jx, s, c] of [[660, 0.8, '#a85a30'], [740, 1.0, '#b8683c'], [840, 0.7, '#c88a58'], [920, 0.9, '#9a5a34']]) W4.jar(x, jx, 760, s, Lw, { c });
-        W4.basket(x, 230, 890, 0.9, Lw, 3);
-        x.fillStyle = '#7a5a34'; x.fillRect(0, 1190, W, 730);
-        x.strokeStyle = 'rgba(40,24,12,0.4)'; x.lineWidth = 3; for (let yy = 1200; yy < H; yy += 18) { x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy + 6); x.stroke(); }
+        x.fillStyle = 'rgba(30,18,12,0.85)'; x.beginPath(); x.moveTo(110, 900); x.lineTo(110, 690); x.quadraticCurveTo(200, 590, 290, 690); x.lineTo(290, 900); x.fill();
+        x.fillStyle = '#6a4630'; x.fillRect(640, 760, 400, 18);
+        for (const [jx, s, c] of [[680, 0.8, '#a85a30'], [760, 1.0, '#b8683c'], [860, 0.7, '#c88a58'], [950, 0.9, '#9a5a34']]) W4.jar(x, jx, 760, s, Lw, { c });
+        W4.basket(x, 200, 890, 0.9, Lw, 3);
+        x.fillStyle = '#7a5a34'; x.fillRect(0, 1094, W, 830);
+        x.strokeStyle = 'rgba(40,24,12,0.4)'; x.lineWidth = 3; for (let yy = 1104; yy < H; yy += 18) { x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy + 6); x.stroke(); }
         P4.texFill(x, null, 'linen', 0.4, 'overlay', 1.4, 0, 0);
     });
 };
-DK.P2 = { mother: C5.meryt, father: C5.sahu, son: C5.kha };
 DK.shotD2 = function (ctx, t, lt) {
     const LT = DK.LT2, touch = DK.CLAP[2];   // 50.597
-    const z = 1 + 0.05 * smooth(clamp(lt / 0.9)), cx = 580, cy = 990;
+    const z = 1 + 0.05 * smooth(clamp(lt / 0.9)), cx = 545, cy = 1000;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(DK.room2(), 0, 0);
-    const meet = [578, 1000];
-    // Sahu, behind the lamp, kneeling: eyes searching the dark, one hand feeling the air
-    { const X = 600, Y = 1376, S = 0.98;
-      HU.drawLive(ctx, X, Y, S, DK.P2.father, tt => ({ fd: 1, yaw: 0.1, hipY: -206, lean: 0.18, bend: 0.1,
+    const meet = [548, 1050], S = 1.42, YB = 1590;
+    // Sahu, behind the lamp, kneeling up: eyes searching the dark, one hand feeling the air
+    { const X = 566, Y = 1410, S2 = 1.08;
+      HU.drawLive(ctx, X, Y, S2, C5.sahu, tt => ({ fd: 1, yaw: 0.12, hipY: -250, lean: 0.1, bend: 0.06,
         legL: { f: [-150, 0], bend: -1, kneel: true }, legR: { f: [-110, 0], bend: -1, kneel: true },
-        armL: { w: [-40 + 30 * Math.sin(tt * 2.1), -330], hand: 'open', front: true, ha: -0.3 }, armR: { w: [130, -260], hand: 'relax' },
-        head: { ex: { yaw: 0.1 + 0.25 * Math.sin(tt * 1.7), pitch: 0.05, browUp: 0.9, browIn: 0.8, wide: 0.7, jaw: 0.2, lookX: 0.8 * Math.sin(tt * 2.6), lookY: -0.2 } } }), LT.Lt, t, { L: LT.L, live: { gazeAmt: 1.8, gazeRate: 2 } });
-    }
+        armL: { w: [-170 + 40 * Math.sin(tt * 2.1), -560 + 30 * Math.sin(tt * 1.3)], hand: 'open', front: true, ha: -0.5 }, armR: { w: [120, -300], hand: 'relax' },
+        head: { ex: { yaw: 0.1 + 0.3 * Math.sin(tt * 1.7), pitch: -0.05, browUp: 0.9, browIn: 0.8, wide: 0.7, jaw: 0.25, lookX: 0.8 * Math.sin(tt * 2.6), lookY: -0.3 } } }), LT.Lt, t, { L: LT.L, live: { gazeAmt: 1.8, gazeRate: 2 } }); }
     // Meryt (left) and Kha (right), kneeling, reaching; their hands find each other over the flame on the clap
-    const FM = DK.rel(300, 1500, 1.22), FK = DK.rel(842, 1500, 1.22);
-    const reach = (tt, sd) => { const k = smooth(clamp((tt - DK.T1) / (touch - DK.T1))), g = 1 - k; return P4.add(meet, [sd * (16 + 90 * g) + Math.sin(tt * 7 + sd) * 10 * g, -14 * g + Math.cos(tt * 5) * 8 * g]); };
-    HU.drawLive(ctx, 842, 1500, 1.22, DK.P2.son, tt => { const k = smooth(clamp((tt - touch) / 0.2));
-        return { fd: -1, yaw: -0.3, hipY: -206, lean: 0.28 + 0.06 * k, bend: 0.1,
+    const XM = 290, XK = 800, FM = DK.rel(XM, YB, S), FK = DK.rel(XK, YB, S);
+    const reach = (tt, sd) => { const k = smooth(clamp((tt - DK.T1 + 0.05) / (touch - DK.T1))), g = 1 - k; return P4.add(meet, [sd * (14 + 110 * g) + Math.sin(tt * 7 + sd) * 12 * g, -20 * g + Math.cos(tt * 5 + sd) * 10 * g]); };
+    HU.drawLive(ctx, XK, YB, S, C5.kha, tt => { const k = smooth(clamp((tt - touch) / 0.2));
+        return { fd: -1, yaw: -0.32, hipY: -206, lean: 0.24 + 0.06 * k, bend: 0.08,
           legL: { f: [150, 0], bend: 1, kneel: true }, legR: { f: [110, 0], bend: 1, kneel: true },
-          armR: { w: FK(reach(tt, 1)), hand: k > 0.5 ? 'grip' : 'spread', front: true, ha: 0.3 }, armL: { w: [30, -250], hand: 'fist', front: true },
-          head: { ex: { yaw: -0.3, pitch: 0.12, browUp: 1, browIn: 0.9, wide: 0.9 - 0.4 * k, jaw: 0.3 - 0.1 * k, lookX: 0.7 - 1.0 * k, lookY: 0.1, tear: 0.4 } } }; }, LT.Lt, t, { L: LT.L });
-    HU.drawLive(ctx, 300, 1500, 1.22, DK.P2.mother, tt => { const k = smooth(clamp((tt - touch) / 0.25));
-        return { fd: 1, yaw: 0.32, hipY: -206, lean: 0.3 + 0.08 * k, bend: 0.12,
+          armR: { w: FK(reach(tt, 1)), hand: k > 0.5 ? 'grip' : 'open', front: true, ha: 0.2 }, armL: { w: [40, -260], hand: 'fist' },
+          head: { ex: { yaw: -0.3 - 0.1 * k, pitch: 0.06, browUp: 1, browIn: 0.9, wide: 0.9 - 0.4 * k, jaw: 0.3 - 0.1 * k, lookX: 0.7 - 1.0 * k, lookY: 0.2 * k, tear: 0.4 } } }; }, LT.Lt, t, { L: LT.L });
+    HU.drawLive(ctx, XM, YB, S, C5.meryt, tt => { const k = smooth(clamp((tt - touch) / 0.25));
+        return { fd: 1, yaw: 0.32, hipY: -206, lean: 0.26 + 0.08 * k, bend: 0.1,
           legL: { f: [-150, 0], bend: -1, kneel: true }, legR: { f: [-110, 0], bend: -1, kneel: true },
-          armL: { w: FM(reach(tt, -1)), hand: k > 0.5 ? 'grip' : 'spread', front: true, ha: -0.2 }, armR: { w: K => P4.add(K.face.chin, [10, 120]), hand: 'cover', front: true },
-          head: { ex: { yaw: 0.32, pitch: 0.1, browUp: 1, browIn: 1, wide: 0.8 - 0.5 * k, jaw: 0.25 + 0.15 * k, lookX: -0.6 + 1.0 * k, lookY: 0.05, tear: 0.5, stream: 0.2 * k } } }; }, LT.Lt, t, { L: LT.L });
-    const wick = DK.clayLamp(ctx, DK.LAMP2[0], DK.LAMP2[1], 1.3, LT.Lw);
-    P4.contact(ctx, DK.LAMP2[0], DK.LAMP2[1] + 2, 90, 10, 0.6);
+          armR: { w: FM(reach(tt, -1)), hand: k > 0.5 ? 'grip' : 'open', front: true, ha: -0.2 }, armL: { w: K => P4.add(K.face.chin, [-14, 70]), hand: 'cover', front: true, ha: 0.3 },
+          head: { ex: { yaw: 0.32 + 0.08 * k, pitch: 0.06, browUp: 1, browIn: 1, wide: 0.8 - 0.5 * k, jaw: 0.25 + 0.15 * k, lookX: -0.6 + 1.0 * k, lookY: 0.15 * k, tear: 0.5, stream: 0.3 * k } } }; }, LT.Lt, t, { L: LT.L });
+    P4.contact(ctx, DK.LAMP2[0], DK.LAMP2[1] + 2, 80, 10, 0.6);
+    const wick = DK.clayLamp(ctx, DK.LAMP2[0] - 30, DK.LAMP2[1], 1.25, LT.Lw);
     // the dark: only the lamp's small reach
-    const fl = 0.9 + 0.1 * noise1(t * 8 + 5) + 0.05 * noise1(t * 21);
-    const [mc, mx] = DK.maskBegin(ctx, '#0c0d1a');
-    DK.hole(mx, [wick[0], wick[1] - 40], 560 * fl, 1, [255, 206, 150], 0.95);
+    const fl = 0.9 + 0.08 * noise1(t * 8 + 5) + 0.05 * noise1(t * 21), touchK = smooth(clamp((t - touch) / 0.3));
+    const [mc, mx] = DK.maskBegin(ctx, '#15172c');
+    DK.hole(mx, [wick[0], wick[1] - 150], 640 * fl, 1, [255, 206, 150], 0.9);
     DK.maskApply(ctx, mc);
-    DK.haze(ctx, t, 0.35, { sc: 1.8, vx: 18, vy: -14 });
-    P4.light(ctx, wick[0], wick[1] - 20, 300, '#ff9a50', 0.28 * fl, 'screen');
-    QT.lampFlame(ctx, wick, t, 23, 1, 0, 1.25);
-    DK.motes(ctx, t, [wick[0], wick[1] - 80], 260, 40, 19, 0.55);
+    DK.haze(ctx, t, 0.3, { sc: 1.8, vx: 18, vy: -14, c: 'rgb(12,12,26)', key: 'room' });
+    P4.light(ctx, wick[0], wick[1] - 30, 320, '#ff9a50', (0.26 + 0.06 * touchK) * fl, 'screen');
+    QT.lampFlame(ctx, wick, t, 23, 1, 0.1 * Math.sin(t * 3), 1.2);
+    DK.motes(ctx, t, [wick[0], wick[1] - 120], 280, 40, 19, 0.5);
     ctx.restore();
 };
 
 // ================================================================ D3 · Goshen has light
 DK.LT3 = QT.lit(0.55, '#ffe2b0', '#5a4a5a', '#fff0d0', { rimK: 0.8, rimA: 0.6 });
-DK.HZ3 = 930;
-DK.wall3 = (y, t) => 560 + 0.18 * (DK.HZ3 - y) + 40 * fbm(y * 0.004 + t * 0.25, 5) + 14 * Math.sin(y * 0.02 + t * 1.2);   // the darkness boundary x at height y
+DK.HZ3 = 940;
+DK.wall3 = (y, t) => 470 + 0.2 * (DK.HZ3 - y) + 34 * fbm(y * 0.004 + t * 0.25, 5) + 12 * Math.sin(y * 0.02 + t * 1.2);   // the boundary x at height y
 DK.goshen = function () {
     const Lw = DK.LT3.Lw;
     return W4.cache('DK_goshen', W, H, (x) => {
-        // Goshen's sky: a clear, warm morning light
+        // Goshen's sky: clear, warm, a soft sun glow at the top right
         x.fillStyle = lg(x, 0, 0, 0, DK.HZ3, [[0, '#7fa2c4'], [0.5, '#c9c6b4'], [0.82, '#f2d8a8'], [1, '#fbe6bc']]); x.fillRect(0, 0, W, DK.HZ3 + 10);
-        x.fillStyle = rg(x, 900, 520, 20, 700, [[0, 'rgba(255,246,220,0.55)'], [1, 'rgba(255,240,210,0)']]); x.fillRect(0, 0, W, DK.HZ3);
+        x.fillStyle = rg(x, 1000, 380, 20, 820, [[0, 'rgba(255,246,220,0.7)'], [0.35, 'rgba(255,236,196,0.3)'], [1, 'rgba(255,240,210,0)']]); x.fillRect(0, 0, W, DK.HZ3);
         const r = rngFrom(3303);
-        for (let i = 0; i < 6; i++) { const cy = 260 + i * 90 + r() * 30, cx = 600 + r() * 600; x.save(); x.filter = 'blur(4px)'; x.fillStyle = 'rgba(255,248,232,0.45)'; x.beginPath(); x.ellipse(cx, cy, 160 + r() * 140, 14 + r() * 10, 0, 0, TAU); x.fill(); x.restore(); }
+        for (let i = 0; i < 7; i++) { const cy = 200 + i * 90 + r() * 30, cx = 560 + r() * 600; x.save(); x.filter = 'blur(4px)'; x.fillStyle = 'rgba(255,248,232,0.5)'; x.beginPath(); x.ellipse(cx, cy, 150 + r() * 140, 12 + r() * 10, 0, 0, TAU); x.fill(); x.restore(); }
         P4.texFill(x, null, 'wash', 0.2, 'soft-light', 2.4, 0, 0);
-        // fields of Goshen: green barley and flax strips, a canal (the boundary), the pasture in front
-        x.fillStyle = lg(x, 0, DK.HZ3, 0, 1400, [[0, '#a8a060'], [0.3, '#7e8a44'], [1, '#6a7238']]); x.fillRect(0, DK.HZ3, W, 500);
-        for (let i = 0; i < 9; i++) { const y0 = DK.HZ3 + 6 + i * i * 6; x.fillStyle = i % 2 ? 'rgba(200,190,100,0.25)' : 'rgba(70,100,40,0.25)'; x.fillRect(0, y0, W, 4 + i * 3); }
-        P4.texFill(x, null, 'sand', 0.3, 'overlay', 0.8, 0, 0);
-        x.fillStyle = lg(x, 0, 1020, 0, 1046, [[0, '#7aa0b0'], [1, '#4a6a78']]); x.beginPath(); x.moveTo(0, 1060); x.quadraticCurveTo(500, 1010, W, 1034); x.lineTo(W, 1048); x.quadraticCurveTo(500, 1026, 0, 1078); x.fill();
-        x.fillStyle = 'rgba(255,250,236,0.5)'; x.fillRect(0, 1030, W, 1);
-        // the pasture and the village path, the family's yard in front
-        x.fillStyle = lg(x, 0, 1050, 0, H, [[0, '#9a9a58'], [0.3, '#b49a68'], [1, '#8a6a48']]); x.beginPath(); x.moveTo(0, 1078); x.quadraticCurveTo(500, 1026, W, 1048); x.lineTo(W, H); x.lineTo(0, H); x.fill();
-        W4.ground(x, 0, 1200, W, H, 'rgba(200,170,120,0.0)', 'rgba(140,100,70,0.0)', 33, { pebbles: 120, prints: 20 });
-        // the Hebrew village: low houses with palms behind, a sheepfold
-        for (const [px, py, s, sd] of [[700, 1000, 0.38, 71], [820, 990, 0.32, 72], [1040, 1010, 0.42, 73], [610, 1004, 0.28, 74]]) W4.palm(x, px, py, s, sd, 0, { L: Lw });
-        for (const [hx, hy, k, w, h, sd, seed] of [[660, 1012, 0.3, 320, 230, -50, 41], [770, 1016, 0.36, 300, 260, -40, 42], [880, 1022, 0.4, 330, 240, 40, 43]]) { x.save(); x.translate(hx, hy); x.scale(k, k); W4.house(x, 0, 0, w, h, seed, Lw, { side: sd, roof: [['sheaf', 0.4]], door: true }); x.restore(); }
-        // the sheepfold: a low mud wall; sheep resting and grazing in the warm light
-        W4.wall(x, 560, 1110, 900, 1120, 40, 46, Lw, 5, {});
+        // fields of Goshen: barley and flax strips to the horizon, a canal (the boundary), the pasture in front
+        x.fillStyle = lg(x, 0, DK.HZ3, 0, 1100, [[0, '#b0a868'], [0.4, '#8a9248'], [1, '#76803e']]); x.fillRect(0, DK.HZ3, W, 200);
+        for (let i = 0; i < 8; i++) { const y0 = DK.HZ3 + 4 + i * i * 2.4; x.fillStyle = i % 2 ? 'rgba(220,200,110,0.35)' : 'rgba(70,100,40,0.3)'; x.fillRect(0, y0, W, 3 + i * 1.6); }
+        // the far villages of Goshen: little white cubes and palms on the horizon
+        for (let i = 0; i < 9; i++) { const bx = 560 + i * 60 + (i * 31 % 20), bh = 10 + (i * 17 % 12); x.fillStyle = i % 2 ? '#efe2c8' : '#e2d2b2'; x.fillRect(bx, DK.HZ3 - bh, 26 + (i % 3) * 8, bh + 2); }
+        for (let i = 0; i < 6; i++) W4.palm(x, 590 + i * 90 + (i * 23 % 30), DK.HZ3 + 2, 0.14 + (i % 3) * 0.03, 500 + i, 0, { L: Lw, noDates: true });
+        // the canal
+        x.fillStyle = lg(x, 0, 1040, 0, 1066, [[0, '#8ab0c0'], [1, '#4a6a78']]); x.beginPath(); x.moveTo(0, 1078); x.quadraticCurveTo(520, 1030, W, 1048); x.lineTo(W, 1062); x.quadraticCurveTo(520, 1046, 0, 1096); x.fill();
+        x.strokeStyle = 'rgba(255,250,236,0.55)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, 1080); x.quadraticCurveTo(520, 1033, W, 1050); x.stroke();
+        // the pasture and the village yard, warm and worn
+        x.fillStyle = lg(x, 0, 1060, 0, H, [[0, '#a2a05e'], [0.25, '#b89e6a'], [1, '#8a6a48']]); x.beginPath(); x.moveTo(0, 1096); x.quadraticCurveTo(520, 1046, W, 1062); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+        P4.texFill(x, null, 'sand', 0.35, 'overlay', 0.9, 0, 0);
+        // the Hebrew village: low houses, palms, a fold wall; all in the clear light
+        for (const [px, py, s, sd] of [[620, 1080, 0.42, 71], [700, 1064, 0.34, 72], [1030, 1100, 0.55, 73]]) W4.palm(x, px, py, s, sd, 0, { L: Lw });
+        for (const [hx, hy, k, w, h, sd, seed] of [[530, 1100, 0.3, 300, 230, 40, 41], [640, 1110, 0.36, 320, 250, -40, 42]]) { x.save(); x.translate(hx, hy); x.scale(k, k); W4.house(x, 0, 0, w, h, seed, Lw, { side: sd, roof: [['sheaf', 0.4]], door: true }); x.restore(); }
+        W4.wall(x, 500, 1196, 700, 1210, 30, 32, Lw, 5, {});
         // the family's house: its corner and doorway fill the right edge
-        x.save(); x.translate(860, 1640); W4.house(x, 0, 0, 420, 820, 44, Lw, { side: -60, door: true, dx: 70, dw: 150, dh: 330, frieze: false, win: 1, roof: [['jar', 0.5]] }); x.restore();
+        x.save(); x.translate(860, 1700); W4.house(x, 0, 0, 460, 860, 44, Lw, { side: -64, door: true, dx: 46, dw: 160, dh: 360, frieze: false, win: 1, mat: true, roof: [['jar', 0.5]] }); x.restore();
     });
 };
 DK.sheep3 = function (ctx, t) {
     const L = DK.LT3.L, rim = 'rgba(255,240,210,0.9)';
-    BEAST.draw(ctx, 640, 1118, 0.32, 'sheep', 'wool', BK.lie, t, { seed: 61, L, rim });
-    BEAST.draw(ctx, 742, 1122, 0.34, 'sheep', 'woolbrown', BEAST.lerpPose(BK.stand, BK.headLow, 0.7), t, { seed: 62, L, rim, dir: -1 });
-    BEAST.draw(ctx, 840, 1116, 0.3, 'goat', 'goatpied', BK.stand, t, { seed: 63, L, rim });
+    BEAST.draw(ctx, 548, 1222, 0.3, 'sheep', 'wool', BK.lie, t, { seed: 61, L, rim, dir: -1 });
+    BEAST.draw(ctx, 628, 1232, 0.32, 'sheep', 'woolbrown', BEAST.lerpPose(BK.stand, BK.headLow, 0.7), t, { seed: 62, L, rim, dir: -1 });
 };
-DK.P3 = { eli: C5.eli, adah: C5.adah, noa: C5.noa, ezra: C5.ezra };
+DK.lobes3 = function (t) {     // lobes rolling up the face of the wall
+    const out = [];
+    for (let i = -2; i < 22; i++) {
+        const h = hash(i * 3.1 + 7), y = ((i * 58 - (t - DK.T2) * 40 + 2400) % 1392) - 140, r = 52 + 46 * h;
+        out.push([DK.wall3(y, t) - r * 0.45 + 8 * Math.sin(t * 1.1 + i), y, r]);
+        if (h > 0.5) out.push([DK.wall3(y + 20, t) - r * 1.3, y + 20, r * 0.8]);
+    }
+    return out.sort((a, b) => a[0] - b[0]);
+};
 DK.shotD3 = function (ctx, t, lt) {
     const LT = DK.LT3, c1 = DK.CLAP[3], tb = 51.940, c2 = DK.CLAP[4];   // 51.492, 51.940, 52.388
-    const z = 1 + 0.075 * smoother(clamp(lt / 1.79)), cx = 700, cy = 880;
+    const z = 1 + 0.07 * smoother(clamp(lt / 1.79)), cx = 760, cy = 960;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(DK.goshen(), 0, 0);
+    // the wall of darkness over Egypt, from the earth to the top of the sky: a dark body with faint shapes of the land it
+    // swallowed (a pylon, an obelisk) and a few weak lamps; its face rolls upward in lobes lit gold by Goshen's sun
+    { ctx.save(); ctx.beginPath(); ctx.moveTo(-60, -60); for (let y = -60; y <= 1260; y += 20) ctx.lineTo(DK.wall3(y, t) - 30, y); ctx.lineTo(-60, 1260); ctx.closePath();
+      ctx.fillStyle = lg(ctx, 0, 0, 700, 0, [[0, '#07070d'], [0.7, '#0f0d18'], [1, '#1a1424']]); ctx.fill(); ctx.clip();
+      const tex = DK.tint('violet3', 'rgb(52,40,64)');
+      for (let k = 0; k < 2; k++) { const sc = 1.2 + k * 0.6; ctx.globalAlpha = 0.5 - 0.15 * k; ctx.drawImage(tex, -300 + k * 120, -200 - ((t - DK.T2) * 30 * (1 + k)), 1024 * sc, 512 * sc); ctx.drawImage(tex, -300 + k * 120, -200 + 512 * sc - ((t - DK.T2) * 30 * (1 + k)), 1024 * sc, 512 * sc); }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(24,20,34,0.9)';
+      ctx.beginPath(); ctx.moveTo(90, 1000); ctx.lineTo(110, 860); ctx.lineTo(210, 860); ctx.lineTo(230, 1000); ctx.moveTo(250, 1000); ctx.lineTo(270, 860); ctx.lineTo(370, 860); ctx.lineTo(390, 1000); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(424, 1010); ctx.lineTo(430, 820); ctx.lineTo(436, 806); ctx.lineTo(442, 820); ctx.lineTo(448, 1010); ctx.fill();
+      ctx.fillStyle = 'rgba(16,14,24,1)'; ctx.fillRect(-60, 1000, 600, 300);
+      // Egypt's lamps: a few weak pinpricks in the black
+      for (let i = 0; i < 9; i++) { const h = hash(i * 9.7 + 2), px = 40 + h * 360, py = 1010 + hash(i * 3.3) * 60, f = 0.5 + 0.5 * noise1(t * 5 + i * 3); glow(ctx, px, py, 10 + 6 * h, '#ffa050', 0.5 * f, 'lighter'); ctx.fillStyle = `rgba(255,200,120,${0.8 * f})`; ctx.fillRect(px - 1, py - 1, 2, 2); }
+      ctx.restore();
+      DK.billows(ctx, DK.lobes3(t), [0.98, -0.2], '#ffcf8a', 1, '#151020');
+      // where the light grazes the wall: a thin gold haze along its face
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.lineCap = 'round'; ctx.filter = 'blur(14px)';
+      ctx.strokeStyle = 'rgba(255,210,150,0.22)'; ctx.lineWidth = 50; ctx.beginPath(); for (let y = -60; y <= 1120; y += 30) ctx.lineTo(DK.wall3(y, t) + 26, y); ctx.stroke(); ctx.restore(); }
+    // the light of Goshen: soft rays from the upper right across the yard
+    P4.shaft(ctx, [1080, 120], [1080, 420], [420, 1500], [120, 1300], '#ffe8c0', 0.16, 33, t);
     DK.sheep3(ctx, t);
-    // the wall of darkness over Egypt: from the earth to the top of the sky, its face billowing, a faint gold rim where
-    // Goshen's light touches it
-    { const tex = DK.smokeTex();
-      ctx.save(); ctx.beginPath(); ctx.moveTo(-50, -50); for (let y = -50; y <= 1100; y += 25) ctx.lineTo(DK.wall3(y, t), y); ctx.lineTo(-50, 1100); ctx.closePath(); ctx.clip();
-      ctx.fillStyle = lg(ctx, 0, 0, 700, 0, [[0, '#06060c'], [0.7, '#0e0c18'], [1, '#1c1626']]); ctx.fillRect(-50, -50, 900, 1200);
-      for (let k = 0; k < 2; k++) { const sc = 1.4 + k * 0.7; ctx.globalAlpha = 0.8; ctx.save(); ctx.translate(DK.wall3(400, t) - 1024 * sc * 0.8, -100 + (t * 14 * (k + 1)) % 200); ctx.rotate(Math.PI / 2 * 0); ctx.drawImage(tex, 0, 0, 1024 * sc, 512 * sc); ctx.drawImage(tex, 0, 512 * sc, 1024 * sc, 512 * sc); ctx.restore(); }
-      ctx.restore();
-      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.lineCap = 'round';
-      for (const [lw, a] of [[60, 0.1], [22, 0.2], [6, 0.35]]) { ctx.strokeStyle = `rgba(255,214,150,${a})`; ctx.lineWidth = lw; ctx.beginPath(); for (let y = -50; y <= 1080; y += 25) ctx.lineTo(DK.wall3(y, t), y); ctx.stroke(); }
-      ctx.restore();
-      // where it meets the land: the far bank is black, the near bank catches Goshen's light
-      ctx.fillStyle = lg(ctx, 0, 1000, 0, 1080, [[0, 'rgba(10,8,16,0.0)'], [1, 'rgba(10,8,16,0)']]); }
-    // the family at their door (right of frame), looking toward the dark (left)
-    const XE = 452, YE = 1600, SE = 1.0, XL = 650, YL = 1610, SL = 0.98, XA = 900, YA = 1622, SA = 0.98, XN = 788, YN = 1626, SN = 1.0;
-    for (const [px, py, r] of [[XE, YE, 80], [XL, YL, 100], [XN, YN, 80], [XA, YA, 100]]) P4.contact(ctx, px, py, r, 14, 0.5);
-    const ezraPose = tt => { const p = smooth(clamp((tt - c1 + 0.05) / 0.28)), back = smooth(clamp((tt - tb) / 0.35));
-        return { x: -30 * back, fd: -1, yaw: -0.35 + 0.25 * back, lean: 0.06 + 0.06 * p - 0.1 * back, legL: { f: [-70 + 20 * back, 0] }, legR: { f: [40, 0] },
-          armR: { w: [lerp(-60, -250, p * (1 - 0.6 * back)), lerp(-360, -760, p * (1 - 0.5 * back))], hand: 'open', front: true, ha: -0.4 }, armL: { w: [60, -370], hand: 'relax' },
-          head: { ex: { yaw: -0.4 + 0.5 * back, pitch: -0.15, browUp: 0.8, browIn: 0.5, wide: 0.7, jaw: 0.3 * p, lookX: -0.4 + 0.8 * back, lookY: -0.3 } } }; };
-    HU.drawLive(ctx, XE, YE, SE, DK.P3.ezra, ezraPose, LT.Lt, t, { L: LT.L });
-    const eK = HU.skel(DK.P3.ezra, HU.pose(ezraPose(t - 0.06)), t), eSh = [XE + SE * eK.S.shR[0], YE + SE * eK.S.shR[1]], FL = DK.rel(XL, YL, SL);
-    HU.drawLive(ctx, XL, YL, SL, DK.P3.eli, tt => { const k = smooth(clamp((tt - tb + 0.12) / 0.3));
-        return { fd: -1, yaw: -0.3, lean: 0.05 + 0.1 * k, x: -20 * k, legL: { f: [-70 - 40 * k, 0] }, legR: { f: [40, 0] },
-          armR: { w: k > 0.02 ? FL(P4.add(eSh, [6, 8])) : [-60, -400], hand: k > 0.5 ? 'open' : 'relax', front: true, ha: 0.5 }, armL: { w: [80, -390], hand: 'relax' },
-          head: { ex: { yaw: -0.35, pitch: -0.08 + 0.12 * k, browIn: 0.7, browUp: 0.5, frown: 0.3, lookX: -0.5, lookY: -0.2 + 0.4 * k } } }; }, LT.Lt, t, { L: LT.L });
+    // a neighbour in the yard by the fold, a water jar on her shoulder, stopped, looking at the dark
+    { const nb = C5.citizen(141, { hebrew: true, female: true });
+      P4.contact(ctx, 690, 1262, 50, 8, 0.45);
+      HU.drawLive(ctx, 690, 1262, 0.36, nb, { fd: -1, yaw: -0.4, armR: { w: K => P4.add(K.face.brow, [20, -30]), hand: 'grip', front: false }, armL: { w: [-100, -380], hand: 'relax' }, head: { ex: { yaw: -0.5, pitch: -0.1, browUp: 0.6, wide: 0.4 } } }, LT.Lt, t,
+        { L: LT.L, props: (c, K, arms, st) => { if (st === 'back') W4.jar(c, K.face.brow[0] + 30, K.face.brow[1] - 30, 1.6, LT.Lw, { c: '#b8683c' }); } }); }
+    // the family at their door (right), looking toward the dark (left)
+    const S = 0.88, YB = 1700;
+    const XE = 590, XL = 735, XN = 880, XA = 985;
+    for (const [px, r] of [[XE, 70], [XL, 90], [XN, 70], [XA, 90]]) P4.contact(ctx, px, YB, r, 12, 0.5);
+    const ezraPose = tt => { const p = smooth(clamp((tt - c1 + 0.06) / 0.26)), back = smooth(clamp((tt - tb) / 0.4));
+        return { x: -10 * p + 30 * back, fd: -1, yaw: -0.38 + 0.25 * back, lean: 0.06 + 0.08 * p - 0.12 * back, legL: { f: [-70 + 30 * back, 0] }, legR: { f: [40, 0] },
+          armR: { w: [lerp(-60, -300, p * (1 - 0.7 * back)), lerp(-360, -700, p * (1 - 0.6 * back))], hand: 'open', front: true, ha: -0.5 }, armL: { w: [60, -370], hand: 'relax' },
+          head: { ex: { yaw: -0.45 + 0.35 * back, pitch: -0.12, browUp: 0.8, browIn: 0.5, wide: 0.7, jaw: 0.3 * p, lookX: -0.5 + 0.6 * back, lookY: -0.25 } } }; };
+    HU.drawLive(ctx, XE, YB, S, C5.ezra, ezraPose, LT.Lt, t, { L: LT.L });
+    const eK = DK.sk(C5.ezra, ezraPose, t - 0.06), eSh = DK.at(XE, YB, S, eK.S.shL), FL = DK.rel(XL, YB, S);
+    HU.drawLive(ctx, XL, YB, S, C5.eli, tt => { const k = smooth(clamp((tt - tb + 0.14) / 0.3));
+        return { fd: -1, yaw: -0.32, lean: 0.04 + 0.08 * k, x: -16 * k, legL: { f: [-60 - 30 * k, 0] }, legR: { f: [40, 0] },
+          armR: { w: k > 0.02 ? FL(P4.add(eSh, [10, 10])) : [-70, -400], hand: k > 0.5 ? 'open' : 'relax', front: true, ha: 0.5 }, armL: { w: [80, -390], hand: 'relax' },
+          head: { ex: { yaw: -0.4, pitch: -0.1 + 0.1 * k, browIn: 0.7, browUp: 0.55, frown: 0.25, lookX: -0.55, lookY: -0.2 + 0.3 * k } } }; }, LT.Lt, t, { L: LT.L });
     // Adah in the doorway, one hand on the post, the other round Noa, who hides her face in her mother's side
-    const noaPose = tt => ({ fd: 1, yaw: 0.4, lean: 0.12, legL: { f: [-40, 0] }, legR: { f: [40, 0] }, armL: { w: [120, -420], hand: 'grip', front: true }, armR: { w: [140, -440], hand: 'grip' },
-        head: { ex: { yaw: 0.5, pitch: 0.15, browUp: 0.7, browIn: 0.7, squint: 0.5, lookX: 0.8 } } });
-    HU.drawLive(ctx, XN, YN, SN, DK.P3.noa, noaPose, LT.Lt, t, { L: LT.L });
-    const nK = HU.skel(DK.P3.noa, HU.pose(noaPose(t)), t), nSh = [XN + SN * nK.S.shL[0], YN + SN * nK.S.shL[1]], FA = DK.rel(XA, YA, SA);
-    HU.drawLive(ctx, XA, YA, SA, DK.P3.adah, tt => { const k = smooth(clamp((tt - c2) / 0.3));
-        return { fd: -1, yaw: -0.3, lean: 0.04 + 0.06 * k, armL: { w: FA(P4.add(nSh, [10, 20 - 10 * k])), hand: 'open', front: true, ha: 0.6 },
-          armR: { w: FA([1000, 1080]), hand: 'grip', ha: -0.3 },
-          head: { ex: { yaw: -0.35, pitch: -0.05 + 0.06 * k, browUp: 0.75, browIn: 0.8, wide: 0.3, press: 0.3 * k, lookX: -0.6, lookY: -0.25 } } }; }, LT.Lt, t, { L: LT.L });
+    const noaPose = tt => ({ fd: 1, yaw: 0.45, lean: 0.1, x: 6 * smooth(clamp((tt - c2) / 0.3)), legL: { f: [-40, 0] }, legR: { f: [40, 0] }, armL: { w: [120, -430], hand: 'grip', front: true }, armR: { w: [150, -450], hand: 'grip' },
+        head: { ex: { yaw: 0.55, pitch: 0.12, browUp: 0.7, browIn: 0.7, squint: 0.4, lookX: 0.8 } } });
+    const aPose = tt => { const k = smooth(clamp((tt - c2) / 0.3));
+        return { fd: -1, yaw: -0.3, lean: 0.03 + 0.05 * k, armL: { w: [-170 + 30 * k, -470 + 20 * k], hand: 'open', front: true, ha: 0.7 },
+          armR: { w: [110, -720], hand: 'grip', ha: -0.3 },
+          head: { ex: { yaw: -0.4, pitch: -0.05 + 0.05 * k, browUp: 0.75, browIn: 0.85, wide: 0.3, press: 0.35 * k, lookX: -0.6, lookY: -0.2 } } }; };
+    HU.drawLive(ctx, XA, YB, S, C5.adah, aPose, LT.Lt, t, { L: LT.L });
+    HU.drawLive(ctx, XN, YB, S, C5.noa, noaPose, LT.Lt, t, { L: LT.L });
     ctx.restore();
 };
 
 // ================================================================ D4 · Pharaoh and the last flame
-DK.LT4 = QT.lit(0.7, '#ffb070', '#0a0a16', '#ffcf90', { rimK: 1, rimA: 0.8 });
+// the lamp burns low at his right: the light comes from below right
+DK.LT4 = (() => { const l = QT.lit(0.7, '#ffb070', '#0a0a16', '#ffcf90', { rimK: 1, rimA: 0.8 }); l.L = P4.nrm([-0.75, -0.5]); l.Lw = W4.light(l.L, 'rgba(255,176,112,0.35)', 'rgba(10,10,22,0.6)', { rim: 'rgba(255,207,144,0.85)', rimA: 0.8 }); return l; })();
 DK.throne4 = function () {
     const Lw = W4.light([-0.8, -0.5], 'rgba(255,190,120,0.4)', 'rgba(20,12,24,0.7)');
     return W4.cache('DK_throne4', W, H, (x) => {
-        x.fillStyle = '#100c14'; x.fillRect(0, 0, W, H);
-        // a papyrus column at the left, the gilded high back of the throne behind him, a painted wall beyond
         x.fillStyle = lg(x, 0, 0, W, 0, [[0, '#2a2030'], [1, '#3a2a2a']]); x.fillRect(0, 0, W, H); P4.texFill(x, null, 'plaster', 0.5, 'overlay', 1, 0, 0);
         for (let i = 0; i < 5; i++) { x.fillStyle = [QT.GC.blue, QT.GC.red, '#c8902a', QT.GC.green, '#c8902a'][i]; x.globalAlpha = 0.35; x.fillRect(0, 380 + i * 14, W, 8); } x.globalAlpha = 1;
         QT.papyrusColumn(x, 110, 120, 2000, 120, Lw, 3);
-        P4.paint(x, [250, 300, 900, 1500], [P4.path([[300, 1500], [290, 560], [330, 470], [580, 440], [830, 470], [870, 560], [860, 1500]], true, 0.3)], '#b08a3a', W4.look(Lw, { tex: 'wood', texA: 0.4, core: 0.7, coreBlur: 30, hi: 0.5, hiBlur: 10 }), a => {
-            a.fillStyle = 'rgba(30,20,40,0.6)'; a.fillRect(340, 520, 480, 980);
-            QT.wingedSun(a, 580, 600, 460);
-            for (let i = 0; i < 14; i++) { a.fillStyle = i % 2 ? QT.GC.blue : '#d6a648'; a.fillRect(340 + i * 34.3, 1460, 30, 30); }
+        P4.paint(x, [250, 300, 1000, 1700], [P4.path([[300, 1700], [290, 560], [330, 470], [600, 440], [870, 470], [910, 560], [900, 1700]], true, 0.3)], '#b08a3a', W4.look(Lw, { tex: 'wood', texA: 0.4, core: 0.7, coreBlur: 30, hi: 0.5, hiBlur: 10 }), a => {
+            a.fillStyle = 'rgba(30,20,40,0.6)'; a.fillRect(340, 520, 520, 1180);
+            QT.wingedSun(a, 600, 600, 480);
+            for (let i = 0; i < 15; i++) { a.fillStyle = i % 2 ? QT.GC.blue : '#d6a648'; a.fillRect(340 + i * 34.6, 1660, 30, 30); }
         });
     });
 };
@@ -421,7 +478,7 @@ DK.PH4 = { x: 446, y: 2420, s: 2.12 };
 DK.shotD4 = function (ctx, t, lt) {
     const LT = DK.LT4, B = DK.PH4, F = DK.rel(B.x, B.y, B.s);
     const roll = DK.hit(DK.TEK, t, 0.05, 0.005), gut = smooth(clamp((t - 53.27) / 0.42));
-    const k = (1 - 0.82 * gut) * (1 - 0.35 * roll), lean = -0.6 * roll * Math.sin(t * 61) - 0.4 * gut;
+    const k = (1 - 0.5 * gut) * (1 - 0.3 * roll), lean = -0.6 * roll * Math.sin(t * 61) - 0.3 * gut;
     const z = 1 + 0.04 * smooth(clamp(lt / 0.9)), cx = 560, cy = 900;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(DK.throne4(), 0, 0);
@@ -434,17 +491,17 @@ DK.shotD4 = function (ctx, t, lt) {
           head: { ex: { yaw: 0.3 + 0.15 * g, pitch: 0.2 + 0.08 * g, browUp: 0.85 + 0.15 * g, browIn: 1, wide: 0.5 + 0.4 * g, jaw: 0.12 + 0.15 * g, press: 0.2 * (1 - g), sweat: 0.6, lookX: 0.6 + 0.3 * Math.sin(tt * 13) * (1 - g) + 0.3 * r2, lookY: 0.45 } } }; },
         LT.Lt, t, { L: LT.L, live: { gazeAmt: 1.6, gazeRate: 2.2, breathRate: 0.9, breathK: 1.5 } });
     const fl = 0.85 + 0.15 * noise1(t * 11 + 2);
-    const [mc, mx] = DK.maskBegin(ctx, '#0a0b16');
-    DK.hole(mx, [wick[0] - 40, wick[1] - 120], 640 * k * fl, 0.95 * Math.sqrt(k), [255, 200, 140], 0.95);
+    const [mc, mx] = DK.maskBegin(ctx, '#14172c');
+    DK.hole(mx, [wick[0] - 60, wick[1] - 160], 700 * k * fl, 0.95 * Math.sqrt(k), [255, 200, 140], 0.95);
     DK.maskApply(ctx, mc);
-    DK.haze(ctx, t, 0.3, { sc: 2, vx: -20, vy: -8 });
+    DK.haze(ctx, t, 0.28, { sc: 2, vx: -20, vy: -8, c: 'rgb(10,10,22)', key: 'throne' });
     P4.light(ctx, wick[0], wick[1] - 20, 260 * k, '#ff9a50', 0.35 * k * fl, 'screen');
-    QT.lampFlame(ctx, wick, t, 57, k, lean, 1.3);
+    QT.lampFlame(ctx, wick, t, 57, 0.4 + 0.6 * k, lean, 1.3);
     ctx.restore();
 };
 
 // ---------------------------------------------------------------- registration (tiles 48.358 → 53.731)
-F5.shot(DK.T0, DK.T1, DK.shotD1, { grade: 'rgba(60,40,90,0.18)', vig: 0.55, grain: 0.07 });
-F5.shot(DK.T1, DK.T2, DK.shotD2, { grade: 'rgba(30,30,80,0.16)', vig: 0.7, grain: 0.075 });
-F5.shot(DK.T2, DK.T3, DK.shotD3, { grade: 'rgba(90,70,40,0.12)', vig: 0.45, grain: 0.06 });
-F5.shot(DK.T3, DK.T4, DK.shotD4, { grade: 'rgba(30,30,80,0.18)', vig: 0.72, grain: 0.075 });
+F5.shot(DK.T0, DK.T1, DK.shotD1, { grade: 'rgba(60,40,90,0.14)', vig: 0.55, grain: 0.07 });
+F5.shot(DK.T1, DK.T2, DK.shotD2, { grade: 'rgba(30,30,80,0.12)', vig: 0.62, grain: 0.075 });
+F5.shot(DK.T2, DK.T3, DK.shotD3, { grade: 'rgba(90,70,40,0.1)', vig: 0.45, grain: 0.06 });
+F5.shot(DK.T3, DK.T4, DK.shotD4, { grade: 'rgba(30,30,80,0.14)', vig: 0.62, grain: 0.075 });
