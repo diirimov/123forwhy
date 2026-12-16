@@ -349,6 +349,44 @@ const PW_W2_EF = [[0, Object.assign({}, PW_EX.nervF, { smile: 0.45, yaw: -0.22, 
 // the grip point of an st2 hand (torso units): a little past the palm along the fingers
 function pwGripPt(H) { return [H.x + Math.cos(H.ang) * 118 * H.s, H.y + Math.sin(H.ang) * 118 * H.s]; }
 function pwWristFor(G, ang, hs = 1) { return [G[0] - Math.cos(ang) * 118 * hs, G[1] - Math.sin(ang) * 118 * hs]; }
+// round 2: half of the bar, held in a fist. (gx, gy) = the middle of the grip, a = the direction from there to the snapped end.
+// PW_CH: E from the grip to the wrapped outer end, L to the snapped end, H the bar's height, OV the overlap of the two jagged
+// ends while the bar is whole (friend's torso units; o.k scales). The paper sleeve and a torn collar of foil stay on the half
+// inside the fist; beyond the foil the chocolate is bare: two rows of pillowed squares, a jagged paler break.
+const PW_CH = { E: 62, L: 126, H: 52, OV: 8 };
+function pwChocHalf(ctx, gx, gy, a, o = {}) {
+    const k = o.k || 1, E = PW_CH.E, L = PW_CH.L, h = PW_CH.H, sd = o.seed || 1, fl = Math.cos(a) < 0 ? -1 : 1, FX = 54;
+    ctx.save(); ctx.translate(gx, gy); ctx.rotate(a); ctx.scale(k, k * fl); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const jag = i => 5 * (hash(i * 3.7 + sd * 11) - 0.5) * 2 + (i % 2 ? 4 : -4);
+    const body = () => { ctx.beginPath(); ctx.moveTo(-E, -h / 2); ctx.lineTo(L - 3, -h / 2); for (let i = 1; i < 7; i++) ctx.lineTo(L + jag(i), -h / 2 + h * i / 7); ctx.lineTo(L - 2, h / 2); ctx.lineTo(-E, h / 2); ctx.closePath(); };
+    ctx.strokeStyle = '#1c0d07'; ctx.lineWidth = 6; body(); ctx.stroke();
+    ctx.fillStyle = lg(ctx, 0, -h / 2, 0, h / 2, [[0, '#6a3a20'], [0.5, '#4e2a16'], [1, '#34190c']]); body(); ctx.fill();
+    ctx.save(); body(); ctx.clip();
+    // the squares: grooves, and on each square a lit top-left bevel and a dark bottom-right one
+    const sq = 27, x0 = FX - 4;
+    for (let c = 0; x0 + c * sq < L + 8; c++) for (let r = 0; r < 2; r++) { const qx = x0 + c * sq, qy = -h / 2 + r * h / 2, w = sq, hh = h / 2;
+        ctx.fillStyle = 'rgba(24,10,4,0.75)'; ctx.fillRect(qx - 1.6, qy, 3.2, hh); ctx.fillRect(qx, qy + hh - 1.6, w, 3.2);
+        ctx.fillStyle = lg(ctx, qx, qy, qx + w, qy + hh, [[0, 'rgba(255,206,160,0.34)'], [0.45, 'rgba(255,206,160,0.05)'], [1, 'rgba(10,4,0,0.3)']]); ctx.beginPath(); ctx.roundRect(qx + 4, qy + 3.5, w - 8, hh - 7, 3); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,220,180,0.4)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(qx + 5, qy + hh - 6); ctx.lineTo(qx + 5, qy + 5); ctx.lineTo(qx + w - 6, qy + 5); ctx.stroke(); }
+    // the break: a paler, rough face
+    ctx.fillStyle = '#8a5632'; ctx.beginPath(); ctx.moveTo(L - 9, -h / 2); for (let i = 0; i <= 7; i++) ctx.lineTo(L + 12, -h / 2 + h * i / 7); for (let i = 7; i >= 0; i--) ctx.lineTo(L - 7 + 3 * (hash(i * 5.1 + sd) - 0.5) + (i % 2 ? 3 : -2), -h / 2 + h * i / 7); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    // the foil: a torn, crumpled collar
+    ctx.fillStyle = lg(ctx, 0, -h / 2, 0, h / 2, [[0, '#f2efe6'], [0.4, '#c9c5ba'], [0.7, '#e4e0d6'], [1, '#9c988c']]); ctx.strokeStyle = '#3e3a30'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(30, -h / 2 - 2.5); for (let i = 0; i <= 8; i++) ctx.lineTo(FX + 9 * hash(i * 2.9 + sd * 7) + (i % 2 ? 7 : 0), -h / 2 - 2.5 + (h + 5) * i / 8); ctx.lineTo(30, h / 2 + 2.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(70,66,56,0.55)'; ctx.lineWidth = 1.2; for (let i = 0; i < 5; i++) { const y = -h / 2 + (i + 0.5) * h / 5; ctx.beginPath(); ctx.moveTo(40, y - 3); ctx.lineTo(FX + 2, y + 4 * (hash(i + sd) - 0.5)); ctx.stroke(); }
+    // the paper sleeve (its printed panel is under the fingers), a darker folded end
+    ctx.fillStyle = lg(ctx, 0, -h / 2, 0, h / 2, [[0, '#6f7a44'], [0.5, '#596336'], [1, '#3e4626']]); ctx.strokeStyle = '#1a1c10'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.rect(-E - 3, -h / 2 - 3.5, E + 3 + 40, h + 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(232,224,184,0.9)'; ctx.fillRect(-E + 26, -h * 0.2, 56, h * 0.4);
+    ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(-E - 3, -h / 2 - 3.5, 12, h + 7); ctx.strokeStyle = 'rgba(20,22,12,0.6)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-E + 9, -h / 2 - 3); ctx.lineTo(-E + 9, h / 2 + 3); ctx.stroke();
+    ctx.restore();
+}
+const PW_W2_KH = 11.5;
+// the soldier's hand comes out of his cuff (no bare wrist); the friend's meets his bare forearm where the two are equally wide
+const pwW2Back = sd => sd > 0 ? 30 : 22, pwW2Cut = sd => sd > 0 ? 1.05 : 3.0;   // the 3D hands in W2: torso units per cm
+// the grip (middle of the fist on the bar) of a hand whose 2D wrist is at w and that points along a (sd +1 right hand, -1 left), and back
+function pwW2Grip(w, a, sd) { const o = pv4oGripWrist(0, 0, a, sd, PW_W2_KH); return [w[0] - o[0] - pwW2Back(sd) * Math.cos(a), w[1] - o[1] - pwW2Back(sd) * Math.sin(a)]; }
+function pwW2Wrist(G, a, sd) { const o = pv4oGripWrist(0, 0, a, sd, PW_W2_KH); return [G[0] + o[0] + pwW2Back(sd) * Math.cos(a), G[1] + o[1] + pwW2Back(sd) * Math.sin(a)]; }
 // in W2 the wristband is on his right wrist (the arm that goes round the soldier's shoulders in W3), which hangs out of sight here
 const PW_FRIEND_W2 = Object.assign({}, PW_FRIEND, { pwBand: -1 });
 shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
@@ -363,7 +401,7 @@ shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
     const relax = pwSt(lt, TAKE + 0.05, TAKE + 0.45), turnF = pwSt(lt, 0.5, 0.82), turnS = pwSt(lt, 0.62, 0.92), sway = Math.sin(lt * 2.3 + 1);
     const oS = { x: 312 - 22 * bump + 8 * rock + 3 * sway, y: 1392 + 3 * relax, s: 0.84, lean: 0.02 - 0.05 * bump + 0.015 * rock + 0.012 * turnS, twist: 0.08 + 0.06 * pwSt(lt, BUMP, BUMP + 0.3) + 0.1 * turnS };
     const oF = { x: lerp(1060, 812, enter) - 26 * bump - 8 * turnF, y: 1342 - bob + 2 * Math.sin(lt * 1.9), s: 0.88, lean: -0.03 - 0.06 * bump - 0.02 * turnF - 0.012 * knock, twist: -0.14 - 0.12 * turnF };
-    const W = 122, hsF = 0.95, hsS = 0.95, M = (u, A, B) => [lerp(A[0], B[0], u), lerp(A[1], B[1], u)], M3 = (u, v, A, B, C) => M(v, M(u, A, B), C);
+    const CL = PW_CH.L - PW_CH.OV, M = (u, A, B) => [lerp(A[0], B[0], u), lerp(A[1], B[1], u)], M3 = (u, v, A, B, C) => M(v, M(u, A, B), C);
     // ---- the friend's outside arm (screen right): hang -> chest pocket -> held out level across his chest -> after the snap
     // he tips his half up, and on beat 4 knocks it against the soldier's
     const toP = pwSt(lt, 0.3, 0.5), out = pwSt(lt, 0.54, 0.8), sp = pwSt(lt, SNAP, SNAP + 0.07), tip = pwSt(lt, SNAP + 0.1, SNAP + 0.34), drop = pwSt(lt, TAKE + 0.16, TAKE + 0.46);
@@ -376,29 +414,35 @@ shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
     // the hand turns from pointing up into the pocket (-2.2) the short way round to level, pointing at the soldier (-PI)
     const aFu = out <= 0 ? lerp(Math.PI / 2 - 0.05, -2.2, toP) : lerp(-2.2, -Math.PI + 0.04, out) + (0.3 * snapK + 0.24 * tip * (1 - strike) + 0.1 * knock + 0.2 * away);
     const gripF = lerp(0.35, 1, pwSt(lt, 0.42, 0.56));
-    const armFR = { hand: wF, ang: aFu, hs: hsF, bend: -1, curl: [1.2, 1.26, 1.3, 1.34].map(c => lerp(0.35, c, gripF)), tcurl: lerp(0.25, 0.1, gripF), tang: lerp(0.45, 0.2, gripF), noBand: true, flip: false };
-    // his half (after the snap: the bar's wrapped half; before it: the whole bar is drawn as the two halves end to end)
-    const barA = sd => (H) => H.ang + (sd > 0 ? Math.PI : 0);   // the bar lies along the hand
-    if (lt > 0.47) armFR.grip = (c, H) => { const g = pwGripPt(H), a = H.ang; pwChoc(c, g[0] + Math.cos(a) * (W / 2 - 18), g[1] + Math.sin(a) * (W / 2 - 18), a + Math.PI, W, { broken: -1 }); };
+    // round 2: both hands are the articulated 3D hand in an overhand grip (knuckles to us, four fingers over the top of the bar and
+    // down its near face, the thumb along it), drawn over the bar, which passes through the fist
+    const gF = pwW2Grip(wF, aFu, -1);
+    const armFR = { hand: wF, ang: aFu, bend: -1, noBand: true, custom: (c, g, jx, jy) => { const G = pwW2Grip([g.wx + jx, g.wy + jy], aFu, -1);
+        pv4oGrip(c, G[0], G[1], PW_W2_KH, { fa: aFu, sd: -1, close: gripF, skin: PW_FRIEND.skin, cut: pwW2Cut(-1) });
+        // a wrist crease where the hand meets the forearm
+        const ux = Math.cos(aFu), uy = Math.sin(aFu), qx = g.wx + jx + ux * 13, qy = g.wy + jy + uy * 13; c.save(); c.strokeStyle = col(PW_FRIEND.skin.dark, 0.5); c.lineWidth = 2.6; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(qx - uy * 25, qy + ux * 25); c.quadraticCurveTo(qx + ux * 5, qy + uy * 5, qx + uy * 25, qy - ux * 25); c.stroke(); c.restore(); } };
     // where the far end of the friend's half is, on screen: the soldier's half starts there until the snap
-    const gF = pwGripPt({ x: wF[0], y: wF[1], ang: aFu, s: hsF }), mid = st2Pt(oF, gF[0] + Math.cos(aFu) * (W - 36), gF[1] + Math.sin(aFu) * (W - 36)), aScr = aFu + oF.lean;
-    const kS = oF.s / oS.s, WS = W * kS;   // the same bar in the soldier's units
+    const mid = st2Pt(oF, gF[0] + Math.cos(aFu) * CL, gF[1] + Math.sin(aFu) * CL), aScr = aFu + oF.lean;
+    const kS = oF.s / oS.s, CLS = CL * kS;   // the same bar in the soldier's units
     // ---- the soldier's outside arm (screen left): hang -> up across his chest onto the free end -> after the snap he
     // draws his half in toward himself and looks at it -> the knock nudges it
     const reach = pwSt(lt, 0.66, 0.9), took = lt >= SNAP, closeK = pwSt(lt, 0.84, 0.915), home = pwSt(lt, SNAP + 0.12, SNAP + 0.4);
     const aS0 = aScr + Math.PI - oS.lean;   // his hand points back along the bar toward the friend
-    const endS = st2Inv(oS, mid[0] + Math.cos(aScr) * (WS - 36) * oS.s, mid[1] + Math.sin(aScr) * (WS - 36) * oS.s);   // his grip point while the bar is whole
-    const wS0 = pwWristFor(endS, aS0, hsS);
+    const endS = st2Inv(oS, mid[0] + Math.cos(aScr) * CLS * oS.s, mid[1] + Math.sin(aScr) * CLS * oS.s);   // his grip point while the bar is whole
+    const wS0 = pwW2Wrist(endS, aS0, 1);
     const awayS = pwSt(lt, TAKE + 0.24, TAKE + 0.46);   // a beat after the friend, he lifts his own half to look at it
     // (the same wrist with the friend's hand at its level, pre-snap place: what the soldier's hand comes back to for the knock)
-    const gF0 = pwGripPt({ x: -22, y: 268, ang: -Math.PI + 0.04, s: hsF }), mid0 = st2Pt(oF, gF0[0] - (W - 36), gF0[1]), aS0b = -oS.lean + oF.lean + 0.04, wS0b = pwWristFor(st2Inv(oS, mid0[0] - Math.cos(aS0b + oS.lean) * (WS - 36) * oS.s, mid0[1] - Math.sin(aS0b + oS.lean) * (WS - 36) * oS.s), aS0b, hsS);
+    const gF0 = pwW2Grip([-22, 268], -Math.PI + 0.04, -1), mid0 = st2Pt(oF, gF0[0] - CL, gF0[1]), aS0b = -oS.lean + oF.lean + 0.04, wS0b = pwW2Wrist(st2Inv(oS, mid0[0] - Math.cos(aS0b + oS.lean) * CLS * oS.s, mid0[1] - Math.sin(aS0b + oS.lean) * CLS * oS.s), aS0b, 1);
     const wHome = [wS0b[0] - 0.38 * gap * kS, wS0b[1] - 8 * snapK - 30 * home * (1 - strike) - 5 * knockS - 46 * awayS], aHome = aS0b - 0.28 * snapK - 0.22 * home * (1 - strike) - 0.12 * knockS - 0.3 * awayS;
-    const wS = took ? wHome : M(reach, [-300, 600], [wS0[0] - 26 * (1 - closeK), wS0[1] + 30 * (1 - reach)]);
+    const wS = took ? wHome : M(reach, [-300, 600], [wS0[0] - 20 * (1 - closeK), wS0[1] + 30 * (1 - reach) - 60 * Math.sin(Math.PI * reach) * reach - 14 * (1 - closeK)]);   // up, over and down onto the bar
     const aS = took ? aHome : lerp(Math.PI / 2 + 0.1, aS0, pwSt(lt, 0.66, 0.84));
-    const armSL = { hand: wS, ang: aS, hs: hsS, bend: 1, curl: [1.2, 1.26, 1.3, 1.34].map((c, i) => lerp(lerp(0.36, 0.3 + 0.04 * i, reach), c, closeK)), spread: 0, tcurl: lerp(0.25, lerp(0.05, 0.1, closeK), reach), tang: lerp(0.4, lerp(0.62, 0.2, closeK), reach), flip: true };
-    if (lt > 0.47) armSL.grip = (c, H) => { const g = took ? pwGripPt(H) : endS, a = took ? H.ang : aS0;
-        if (!took && lt < 0.47 + 0.001) return; if (!took && out <= 0) return;
-        pwChoc(c, g[0] + Math.cos(a) * (WS / 2 - 18), g[1] + Math.sin(a) * (WS / 2 - 18), a, WS, { broken: 1 }); };
+    const armSL = { hand: wS, ang: aS, bend: 1, bareWrist: false, custom: (c, g, jx, jy) => { const G = pwW2Grip([g.wx + jx, g.wy + jy], aS, 1);
+        pv4oGrip(c, G[0], G[1], PW_W2_KH, { fa: aS, sd: 1, close: lerp(0.15, 1, closeK), skin: PW_SOLDIER.skin, cut: pwW2Cut(1) }); } };
+    // the two halves are drawn after the bodies and before the arms: each passes through its fist and on behind the wrist
+    const bars = () => { if (lt <= 0.47) return; const inF = c => { c.save(); c.translate(oF.x, oF.y); c.rotate(oF.lean || 0); c.scale(oF.s, oF.s); }, inS = c => { c.save(); c.translate(oS.x, oS.y); c.rotate(oS.lean || 0); c.scale(oS.s, oS.s); };
+        if (out > 0) { const B = took ? pwW2Grip(wS, aS, 1) : endS; inS(ctx); pwChocHalf(ctx, B[0], B[1], took ? aS : aS0, { k: kS, seed: 5 }); ctx.restore(); }
+        inF(ctx); pwChocHalf(ctx, gF[0], gF[1], aFu, { seed: 2 }); ctx.restore(); };
     const exS = azEx(PW_W2_ES, lt, [0.2, 1.72]), exF = azEx(PW_W2_EF, lt, [0.35, 1.2]);
     layer(ctx, cam, 1, () => {
         const F = Object.assign({ P: PW_FRIEND_W2, ex: exF, Lt: PW_LT.dustR, t, armR: armFR, armL: { hand: [-372 + 8 * Math.sin(lt * 2.1), 560], ang: Math.PI / 2 + 0.2, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: 0.25, behind: true }, shrugL: 0.14 * bump, shrugR: 0.12 * snapK + 0.1 * out * (1 - drop), head: { dx: -10 * bump + 5 * rock - 4 * turnF, dy: bob * 0.3 + 3 * knock }, breathK: 1.2 }, oF);
@@ -406,7 +450,7 @@ shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
         const So = Object.assign({ P: PW_SOLDIER, ex: exS, Lt: PW_LT.dustR, t, armL: armSL, armR: { hand: [236 - 6 * Math.sin(lt * 1.7 + 1), 610], ang: Math.PI / 2 - 0.05, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: -0.2, behind: true }, shrugL: 0.16 * br * (1 - relax) + 0.2 * bump + 0.1 * reach * (1 - relax), shrugR: 0.14 * br * (1 - relax) + 0.4 * bump - 0.1 * relax,
             head: { dx: 9 * rock - 6 * bump, dy: -4 * bump + 3 * snapK }, breath: br, breathK: 1.6 - 0.6 * relax }, oS);
         // his near arm hangs between them; the arm that reaches is drawn after it, so the hand and the bar are in front of everything
-        stFig(ctx, So);
+        stFig(ctx, Object.assign({}, So, { pass: 'body' })); bars(); stFig(ctx, Object.assign({}, So, { pass: 'arms' }));
         stFig(ctx, Object.assign({}, F, { pass: 'arms' }));
         // crumbs from the snap
         if (lt > SNAP && lt < SNAP + 0.5) { const a = lt - SNAP; for (let i = 0; i < 9; i++) { const h1 = hash(i * 3.1 + 2), h2 = hash(i * 5.3 + 1);

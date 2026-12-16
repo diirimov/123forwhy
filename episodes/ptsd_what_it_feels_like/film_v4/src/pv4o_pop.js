@@ -145,7 +145,7 @@ function pv4oFistArm(S, a, o = {}) { return Object.assign({}, a, { custom: (ctx,
 function pv4oFist3(ctx, x, y, ang, k, S, o = {}) {
     const K = 11.2 * k, g = clamp(o.grip ?? 0.6), ux = Math.cos(ang), uy = Math.sin(ang);
     pv4oHand3(ctx, x - ux * 20 * k, y - uy * 20 * k, K, { fa: ang, roll: o.roll ?? 2.8, pitch: o.pitch ?? 0.55, mirror: !!o.mirror, H: pv4oFistPose(g), skin: S, light: o.light,
-        h: { tendons: 0.6 * g, forearm: { elbow: [-ux * 20, uy * 20, 0], len: 0.2, r0: 2.75, r1: 2.9 } } });
+        h: { tendons: 0.6 * g, forearm: { elbow: [-ux * 20, uy * 20, 0], len: o.fl ?? 0.03, r0: 2.75, r1: 2.8 } } });
     // the band sits on the wrist itself, between the cuff and the heel of the hand
     if (o.band) pwWristband(ctx, x - ux * 25 * k, y - uy * 25 * k, 64 * k, ang, { t: o.band.t, dust: 0.6, knot: o.band.knot ?? 0.4, len: 0.3 });
 }
@@ -169,6 +169,10 @@ function pv4oHand3(ctx, x, y, k, o = {}) {
     const { V, PL } = pv4oHandPL(k, o), q = o.anchor ? PL.P(o.anchor) : [540, 540];
     ctx.save(); ctx.translate(x - q[0], y - q[1]);
     if (o.pre) o.pre(V, PL);
+    // o.cut (cm): everything of the hand nearer the elbow than that (along the screen direction fa from the wrist) is left out,
+    // so a foreshortened hand meets the 2D forearm that is already drawn, without a second wrist
+    if (o.cut !== undefined) { const w = PL.P([0, 0, 0]), ux = Math.cos(o.fa), uy = Math.sin(o.fa), cx = w[0] + ux * o.cut * k, cy = w[1] + uy * o.cut * k, R = 900;
+        ctx.beginPath(); ctx.moveTo(cx - uy * R, cy + ux * R); ctx.lineTo(cx - uy * R + ux * R, cy + ux * R + uy * R); ctx.lineTo(cx + uy * R + ux * R, cy - ux * R + uy * R); ctx.lineTo(cx + uy * R, cy - ux * R); ctx.closePath(); ctx.clip(); }
     pv3HandDraw(ctx, V, { H: o.H, PL }, Object.assign({ skin: o.skin, rim: o.rim || '#ffe0b0', light: o.light || [-0.5, -0.85] }, o.h || {}));
     if (o.post) o.post(V, PL);
     ctx.restore();
@@ -182,11 +186,11 @@ const PV4O_TUN = [6.6, 0.3, -2.0], PV4O_GRIP_PITCH = 1.0;
 function pv4oGripO(fa, sd, K) { return { fa, pitch: PV4O_GRIP_PITCH, roll: -sd * Math.PI / 2, mirror: sd < 0 }; }
 // from the tunnel (the grip point on the bar) back to the hand's wrist, on screen (units of K)
 function pv4oGripWrist(gx, gy, fa, sd, K) { const { PL } = pv4oHandPL(K, pv4oGripO(fa, sd, K)), q = PL.P(PV4O_TUN), w = PL.P([0, 0, 0]); return [gx + w[0] - q[0], gy + w[1] - q[1]]; }
-function pv4oGripPose(c) { const L = (a, b) => lerp(a, b, clamp(c));   // c: 0 open .. 1 closed round the bar
-    return pwH3Pose({ flex: [0, 1, 2, 3].map(i => [L(0.25, 1.22 + 0.03 * i), L(0.3, 1.3 + 0.04 * i), L(0.18, 0.7)]), spread: L(0.06, -0.06), th: { abd: L(0.5, 0.15), flex: [L(0.15, 0.45), L(0.25, 0.65), L(0.2, 0.45)], palm: L(0.35, 0.95) } }); }
+function pv4oGripPose(c) { const L = (a, b) => lerp(a, b, clamp(c));   // c: 0 open .. 1 closed round the bar; the thumb lies along the bar's near face
+    return pwH3Pose({ flex: [0, 1, 2, 3].map(i => [L(0.25, 1.0 + 0.03 * i), L(0.3, 1.6 + 0.03 * i), L(0.18, 1.0)]), spread: L(0.06, -0.06), th: { abd: L(0.55, 0.3), flex: [0.1, L(0.25, 0.2), 0.2], palm: L(0.4, 0.15) } }); }
 function pv4oGrip(ctx, gx, gy, K, o = {}) {
     return pv4oHand3(ctx, gx, gy, K, Object.assign(pv4oGripO(o.fa, o.sd, K), { anchor: PV4O_TUN, H: pv4oGripPose(o.close ?? 1), skin: o.skin, light: o.light,
-        h: { tendons: 0.5 * (o.close ?? 1), forearm: o.forearm === false ? undefined : { elbow: [-Math.cos(o.fa) * 20, Math.sin(o.fa) * 20, 0], len: 0.2, r0: 2.7, r1: 2.9 } } }));
+        cut: o.cut, h: { tendons: 0.5 * (o.close ?? 1) } }));
 }
 // a clenched fist: g 0 (loose) .. 1 (white-knuckled)
 function pv4oFistPose(g = 1) { const q = 0.82 + 0.18 * g;
