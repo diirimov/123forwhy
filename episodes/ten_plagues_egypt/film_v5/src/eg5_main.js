@@ -19,8 +19,7 @@ window.ready = (async () => {
     OUT = document.getElementById('c'); octx = OUT.getContext('2d'); SCENE = mkCanvas(W, H); sctx = SCENE.getContext('2d');
     initPost(); SHOTS.sort((a, b) => a.a - b.a); F5.SHOTS.sort((a, b) => a.a - b.a); egCaptions(); CAPS.sort((a, b) => a.t0 - b.t0); for (const c of CAPS) c.noBand = true;
 })();
-const F5 = { SHOTS: [] };
-F5.shot = (a, b, fn, post, o = {}) => F5.SHOTS.push(Object.assign({ a, b, fn, post, v5: true }, o));
+// F5 (the V5 shot registry) is defined in eg5_cast.js, which loads before the sequence files
 function findShot(t) {
     let v = null; for (const sh of F5.SHOTS) if (t >= sh.a - 1e-6 && t < sh.b - 1e-6) v = sh;
     if (v) return v;

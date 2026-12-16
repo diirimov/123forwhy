@@ -22,6 +22,9 @@
 //   Court magicians (gnats, boils): Djedi and Rensi, shaved priests with leopard-skin stoles
 // ============================================================================
 'use strict';
+// the V5 master-time shot registry (eg5_main.js uses it): F5.shot(a, b, fn(ctx, t, lt, dur), post)
+const F5 = { SHOTS: [] };
+F5.shot = (a, b, fn, post, o = {}) => F5.SHOTS.push(Object.assign({ a, b, fn, post, v5: true }, o));
 const C5 = {};
 const HB_WOOL = '#d9ccb0', HB_BROWN = '#6a4a30', HB_MADDER = '#9a3a2a', HB_INDIGO = '#2e3f6e', HB_OCHRE = '#c08a34';
 
