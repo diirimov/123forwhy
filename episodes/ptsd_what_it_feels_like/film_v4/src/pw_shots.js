@@ -440,13 +440,14 @@ shot(PT_T.friend, PT_T.friendCU, (ctx, lt, t, dur) => {
     const P1 = PT_BB(4, 2) - PT_T.friend, P2 = P1 + BM.beat / 2;   // 0.923, 1.154: two squeezes
     const startle = hit(lt, L + 0.02, 0.04, 0.25), relax = pwSt(lt, L + 0.45, L + 0.85), tense = 0.32 * (1 - relax);
     const press = 0.25 + 0.5 * land + 0.35 * pat(P1) + 0.3 * pat(P2) + 0.15 * relax, liftP = 0.12 * pre(P1) + 0.1 * pre(P2);
-    layer(ctx, cam, 1, () => pwDuo(ctx, t, { Lt: PW_LT.dustR, lift: Math.max(lift, liftP), press,
+    // V4: the pair sits 104 px higher and 34 px to the right, so the hand on the shoulder is whole, clear of the caption band and of the frame edge
+    layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(34, -104); pwDuo(ctx, t, { Lt: PW_LT.dustR, lift: Math.max(lift, liftP), press,
         sol: { y: 1300 + 9 * land + 6 * relax, lean: 0.02 + 0.02 * land + 0.035 * relax + 0.01 * pat(P1), twist: 0.06 + 0.07 * pwSt(lt, L, L + 0.4), shrugL: tense + 0.3 * startle - 0.06 * relax, shrugR: tense + 0.25 * startle - 0.05 * relax,
             head: { dx: 10 * relax, dy: -8 * startle }, breath: 0.5 + 0.5 * Math.sin(lt * (relax > 0.5 ? 4.5 : 7)), breathK: 1.4 },
         fri: { x: 800 + 22 * step - 14 * relax, y: 1246 + 4 * step, lean: -0.025 - 0.03 * relax - 0.012 * pat(P1) - 0.01 * pat(P2), twist: -0.12 - 0.04 * relax, head: { dx: -6 * relax, dy: 0 } },
-        es: azEx(PW_W3_S, lt, [L + 0.2, 1.25]), ef: azEx(PW_W3_F, lt, [0.2, 1.1]) }));
-    pwDayLight(ctx, t, { px: 560, py: 1000, pr: 800, face: 0.5 });
-    pwAsh(ctx, t, { n: 40, pale: 1, avoid: [[356, 1010, 210, 250], [800, 950, 220, 260]] });
+        es: azEx(PW_W3_S, lt, [L + 0.2, 1.25]), ef: azEx(PW_W3_F, lt, [0.2, 1.1]) }); ctx.restore(); });
+    pwDayLight(ctx, t, { px: 594, py: 896, pr: 800, face: 0.5 });
+    pwAsh(ctx, t, { n: 40, pale: 1, avoid: [[390, 906, 210, 250], [834, 846, 220, 260], [150, 1130, 200, 160]] });
 }, { post: { grade: PW_GRADE, vig: 0.85, grain: 0.075, bloom: 0.1 }, name: 'W3 the hand on his shoulder; eye contact' });
 
 // ---------------------------------------------------------------- W4 (8.769): the friend's face, close. The warm smile; then he hears it

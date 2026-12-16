@@ -152,7 +152,7 @@ const PE_E13_MIA = [[0, { smile: 0.8, cheek: 0.65, squint: 0.3, browUp: 0.7, loo
     [0.4, { roll: 0.24, yaw: 0.4, open: 0.0, smile: 0.7, cheek: 0.75, browUp: 0.5, jaw: 0, pitch: 0.06, lookY: 0.2 }, { shape: 'ease' }],
     [1.2, { smile: 0.6, press: 0.2, browIn: 0.15, roll: 0.27 }, { shape: 'slow' }]];
 shot(PE_T.wide, PE_T.tag, (ctx, lt, t, dur) => {
-    const cam = stCam([[0, { x: 116, y: -78, z: 1.62, r: 0.004 }], [dur, { x: 100, y: -70, z: 1.5, r: 0 }]], lt, t, 0.003);
+    const cam = stCam([[0, { x: 116, y: -30, z: 1.62, r: 0.004 }], [dur, { x: 100, y: -22, z: 1.5, r: 0 }]], lt, t, 0.003), TY = 130;   // the table sits lower in this framing, so their arms are in view
     const room = { warm: 1, popT: 0, lit: 7, t, guests: true, cakeX: 372 };
     soft(ctx, 'pe13bg', 2, x => layer(x, cam, 0.6, () => ptRoomBack(x, t, room)));
     const inU = easeOut(pv4bLin(lt, -0.2, 0.5), 2), armM = easeInOut(pv4bLin(lt, -0.1, 0.5), 2), armD = easeInOut(pv4bLin(lt, 0.35, 0.95), 2), headD = easeInOut(pv4bLin(lt, 0.6, 1.2), 2);
@@ -182,11 +182,11 @@ shot(PE_T.wide, PE_T.tag, (ctx, lt, t, dur) => {
         // the collar is pulled toward her hand
         c.strokeStyle = col('#0c2a2c', 0.4 * k); c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(D.G.cx + 40, -40); c.quadraticCurveTo(lerp(D.G.cx + 40, p[0], 0.5), -10, p[0] - 20, p[1] + 16); c.stroke(); });
     const gk = pv4bSt(lt, 0.4, 0.58);
-    peFig(ctx, cam, Object.assign({}, mf, { pass: 'arms', armR: pv4bArmTo(M, 1, g, { up: 1, curl: [0.75, 0.8, 0.85, 0.9].map(v => lerp(0.2, v, gk) + 0.22 * sq), tcurl: 0.3 + 0.3 * gk, tang: 0.45, spread: -0.2, flip: false, dAng: 0.6 * gk }) }));
-    layer(ctx, cam, 1, () => ptTable(ctx, t, room));
+    peFig(ctx, cam, Object.assign({}, mf, { pass: 'arms', armR: pv4bArmTo(M, 1, g, { up: 1, curl: [0.9, 0.95, 1.0, 1.0].map(v => lerp(0.2, v, gk) + 0.25 * sq), tcurl: 0.3 + 0.3 * gk, tang: 0.45, spread: -0.2, flip: false, dAng: 0.6 * gk }) }));
+    layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(0, TY); ptTable(ctx, t, room); ctx.restore(); });
     ptConfetti(ctx, t, { warm: 1, n: 24, a: 0.9 });
     bd2Light(ctx, '#3a2c26', ptRoomLights(cam, room));
-    soft(ctx, 'pe13fg', 4, x => layer(x, cam, 1.4, () => ptRoomFg(x, t, room)));
+    soft(ctx, 'pe13fg', 4, x => layer(x, cam, 1.4, () => { x.save(); x.translate(0, TY); ptRoomFg(x, t, room); x.restore(); }));
 }, { post: { grade: t => peGrade(t, 0.24), vig: 0.88, grain: 0.07, bloom: 0.12 }, name: 'E13 the party goes on; she hugs him, his arm comes round her, his cheek on her hair' });
 
 // ============================================================================ E14: TAG. She ties the balloon's ribbon round his wrist, beside the band
