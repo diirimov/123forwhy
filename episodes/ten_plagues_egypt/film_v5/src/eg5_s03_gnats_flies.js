@@ -754,8 +754,9 @@ GF.mother4 = (() => {
         head: { dy: 3, ex: Object.assign({}, fight, { jaw: 0.55, squint: 0.7 }) } });
     const chop2 = Object.assign({}, chop, { lean: 0.18, armL: { w: [-310, -540], hand: 'grip', bend: -1 }, armR: { w: [-180, -580], hand: 'grip', bend: 1 } });
     // she ducks under it: knees give, shoulders up, the hands drawn in over her head (not a wide V, which reads as cheering)
-    const shelter = Object.assign({}, base, { lean: 0.08, bend: 0.12, hipY: -396, shrug: 1, legL: { f: [-90, 0], bend: 1 }, legR: { f: [70, 0] }, armL: { w: [-120, -880], hand: 'grip', bend: -1 }, armR: { w: [104, -890], hand: 'grip', bend: 1 },
-        head: { dy: 10, ex: { yaw: -0.34, pitch: 0.26, lookX: -0.7, lookY: -0.5, browIn: 1, browUp: 0.8, squint: 0.75, frown: 0.5, jaw: 0.2, asym: 0.4 } } });
+    // (a shallow dip, feet under her: a deep knee bend spreads the sheath dress into a bell; eyes open on the swarm)
+    const shelter = Object.assign({}, base, { lean: 0.1, bend: 0.1, hipY: -426, shrug: 1, legL: { f: [-64, 0] }, legR: { f: [56, 0] }, armL: { w: [-120, -880], hand: 'grip', bend: -1 }, armR: { w: [104, -890], hand: 'grip', bend: 1 },
+        head: { dy: 10, ex: { yaw: -0.34, pitch: 0.2, lookX: -0.75, lookY: -0.7, browIn: 1, browUp: 1, wide: 0.5, frown: 0.3, jaw: 0.35, asym: 0.3, breath: 1 } } });
     const seq = [[21.40, reach], [21.62, reach], [21.76, yank], [21.86, yank], [22.0, see], [22.10, see], [22.24, wind], [22.30, wind], [22.388, swing], [22.48, follow], [22.58, follow], [22.72, up], [22.79, up], [22.836, chop], [22.93, chop2], [23.06, shelter], [23.4, shelter]];
     return t => HU.seq(seq, t);
 })();
@@ -807,12 +808,13 @@ GF.sheet4 = function (c, a, b, t, Lw) {
 // and flutters; q is the other grip (the top edge runs toward it), sd the side
 GF.grab = function (c, p, q, t, sd) {
     const th = GF.shAng(t - 0.03), up = [-Math.sin(th), -Math.cos(th)], e = P4.nrm(P4.sub(q, p)), fl = Math.sin(t * 17 + sd * 1.7);
-    const tip = P4.add(p, P4.add(P4.mul(up, 64), P4.mul(e, -30 + 8 * fl))), b0 = P4.add(p, P4.mul(e, -22)), b1 = P4.add(p, P4.mul(e, 20));
-    const m0 = P4.add(p, P4.add(P4.mul(up, 46), P4.mul(e, -44))), m1 = P4.add(p, P4.add(P4.mul(up, 40), P4.mul(e, 2)));
+    // the free corner flops out of the fist and droops outward (a standing point read as an ear)
+    const tip = P4.add(p, P4.add(P4.mul(up, -20 + 4 * fl), P4.mul(e, -42 + 5 * fl))), b0 = P4.add(p, P4.add(P4.mul(up, 16), P4.mul(e, 6))), b1 = P4.add(p, P4.add(P4.mul(up, -14), P4.mul(e, 6)));
+    const m0 = P4.add(p, P4.add(P4.mul(up, 14), P4.mul(e, -30))), m1 = P4.add(p, P4.add(P4.mul(up, -26), P4.mul(e, -20)));
     c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
     c.fillStyle = '#e9e0cc'; c.strokeStyle = 'rgba(70,50,40,0.75)'; c.lineWidth = 2.4;
     c.beginPath(); c.moveTo(b0[0], b0[1]); c.quadraticCurveTo(m0[0], m0[1], tip[0], tip[1]); c.quadraticCurveTo(m1[0], m1[1], b1[0], b1[1]); c.closePath(); c.fill(); c.stroke();
-    c.strokeStyle = 'rgba(110,90,96,0.45)'; c.lineWidth = 3; const f0 = P4.add(p, P4.mul(up, 14)); c.beginPath(); c.moveTo(f0[0], f0[1]); c.lineTo(lerp(p[0], tip[0], 0.7), lerp(p[1], tip[1], 0.7)); c.stroke();
+    c.strokeStyle = 'rgba(110,90,96,0.45)'; c.lineWidth = 3; const f0 = P4.add(p, P4.mul(e, -6)); c.beginPath(); c.moveTo(f0[0], f0[1]); c.lineTo(lerp(p[0], tip[0], 0.75), lerp(p[1], tip[1], 0.75)); c.stroke();
     c.restore();
 };
 GF.boyRun = function (t) {
