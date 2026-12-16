@@ -452,9 +452,136 @@ function pv3fNightStreet(ctx, t, o = {}) {
     pv3fBlock(ctx, -260, 150, 300, 2000, 781, '#1a1218', '#08060a', { t, glow: 0, brk: 1, lit: [150, 0], litK: 0.45 });
     pv3fBlock(ctx, 940, 1340, 380, 2000, 782, '#1a1218', '#08060a', { t, glow: 0.04, brk: -1, lit: [940, 1080], litK: 0.45 });
 }
+// round 2: a distant, layered ruined skyline instead of the street of blocks. Three depth layers of broken silhouettes
+// (gables, a gable with its rafters bare, flat roofs with ragged breaks, chimneys, a broken generic tower and a water
+// tower; no flags, no insignia), hazier and lighter with distance; the horizon glows from below; smoke columns rise
+// from every fire, their undersides lit orange; dark rubble in the foreground. Each fire still burns on the exact
+// screen point of its candle flame, out of a broken roof in the layer that matches its height on screen.
+function pv3fFireS(p) { return 0.6 + 0.4 * clamp((p[1] - 740) / 160); }
+const PV3F_SKY_L = [   // [top range, width range, colour top, colour bottom, rim strength]
+    { y: [690, 760], w: [46, 104], c0: '#4a3446', c1: '#2a1e2e', rim: 0.35, win: 0 },
+    { y: [790, 860], w: [80, 150], c0: '#2c1e2a', c1: '#18121c', rim: 0.6, win: 0.5 },
+    { y: [870, 940], w: [120, 210], c0: '#1a1218', c1: '#0c080c', rim: 0.85, win: 0.8 }];
+function pv3fFireLayer(p) { return p[1] < 800 ? 0 : p[1] < 870 ? 1 : 2; }
+function pv3fRoofs(li, fires) {
+    const L = PV3F_SKY_L[li], r = rngFrom(8100 + li * 37), out = [];
+    let x = -160 - 40 * r();
+    while (x < W + 160) {
+        const w = lerp(L.w[0], L.w[1], r()), a = x, b = x + w;
+        const f = fires.find(p => p[0] > a + 10 && p[0] < b - 10);
+        let top = lerp(L.y[0], L.y[1], r()), type;
+        if (f) { top = f[1] + 30 * pv3fFireS(f) - 3; type = 'fire'; }
+        else { const q = r(); type = q < 0.3 ? 'gable' : q < 0.45 ? 'rafters' : q < 0.62 ? 'chimney' : 'flat'; }
+        out.push({ a, b, top, type, f, j: r(), k: r() });
+        x = b;
+    }
+    return out;
+}
+function pv3fRoofPts(B) {
+    const pts = [];
+    for (const q of B) {
+        const w = q.b - q.a, m = (q.a + q.b) / 2, T = q.top;
+        if (q.type === 'gable') { const e = T + w * 0.42; pts.push([q.a, e], [m, T], [q.b, e]); }
+        else if (q.type === 'rafters') { const e = T + w * 0.42; pts.push([q.a, e], [m - w * 0.04, T + 2], [m + w * 0.06, T + w * 0.12], [m + w * 0.14, T + w * 0.3], [m + w * 0.26, T + w * 0.22], [q.b - w * 0.1, T + w * 0.5], [q.b, e]); }
+        else if (q.type === 'chimney') { const cx = q.a + w * (0.2 + 0.5 * q.j); pts.push([q.a, T], [cx - 7, T], [cx - 7, T - 26], [cx + 7, T - 26], [cx + 7, T], [q.b, T]); }
+        else if (q.type === 'fire') { const fx = q.f[0]; pts.push([q.a, T - 10], [fx - 46, T - 6], [fx - 28, T + 4], [fx - 12, T - 2], [fx, T + 6], [fx + 14, T], [fx + 30, T + 8], [fx + 48, T - 4], [q.b, T - 12]); }
+        else { pts.push([q.a, T], [q.a + w * 0.35, T]); if (q.j < 0.6) pts.push([q.a + w * 0.45, T + 10 + 14 * q.k], [q.a + w * 0.55, T + 4], [q.a + w * 0.66, T + 18 + 10 * q.j]); pts.push([q.a + w * 0.76, T + 2], [q.b, T]); }
+    }
+    return pts;
+}
+function pv3fSkyLayer(ctx, t, li, fires, bottom) {
+    const L = PV3F_SKY_L[li], B = pv3fRoofs(li, fires), top = pv3fRoofPts(B), poly = [[-200, bottom]].concat(top, [[W + 200, bottom]]);
+    ctx.fillStyle = lg(ctx, 0, L.y[0] - 60, 0, bottom, [[0, L.c0], [0.4, L.c1], [1, L.c1]]); pwWarPoly(ctx, poly); ctx.fill();
+    ctx.save(); pwWarPoly(ctx, poly); ctx.clip();
+    // bare rafters over the broken roofs, a few windows (dark, or lit by fire inside), the glow of the fires behind
+    for (const q of B) { const w = q.b - q.a;
+        if (q.type === 'rafters') { ctx.strokeStyle = L.c1; ctx.lineWidth = 3; }
+        if (L.win > 0 && q.type !== 'fire') { const r = rngFrom(Math.round(q.a * 7) + li), fh = 34 + 10 * li, n = Math.max(1, Math.floor(w / 40));
+            for (let y = q.top + 20; y < bottom - 30; y += fh) for (let k = 0; k < n; k++) { const v = r(); if (v > 0.55 * L.win) continue; const wx = q.a + (k + 0.3) * w / n, ww = 0.4 * w / n, wh = fh * 0.45;
+                if (v < 0.06) { ctx.fillStyle = col('#ff9a40', 0.55 + 0.3 * bd2Flick(t + k, Math.round(q.a) + k, 2)); } else ctx.fillStyle = 'rgba(6,4,8,0.55)'; ctx.fillRect(wx, y, ww, wh); } } }
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of fires) { const d = Math.abs(pv3fFireLayer(p) - li); ctx.fillStyle = rg(ctx, p[0], p[1] + 60, 10, 300, [[0, col('#ff7a30', 0.28 / (1 + d))], [1, 'rgba(255,120,48,0)']]); ctx.fillRect(p[0] - 320, p[1] - 200, 640, 620); }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.restore();
+    // bare rafters standing up out of the broken roofs
+    for (const q of B) if (q.type === 'rafters') { const w = q.b - q.a, m = (q.a + q.b) / 2; ctx.strokeStyle = L.c1; ctx.lineWidth = 3.5;
+        for (let k = 0; k < 4; k++) { const x0 = m + w * (0.08 + 0.09 * k), y0 = q.top + w * (0.14 + 0.08 * k); ctx.beginPath(); ctx.moveTo(x0, y0 + 14); ctx.lineTo(x0 + w * 0.05, y0 - 16 - 6 * (k % 2)); ctx.stroke(); } }
+    // the roofline catches the fire: a soft rim, strongest near each fire of this layer
+    ctx.strokeStyle = col('#ff9a50', 0.08 * L.rim); ctx.lineWidth = 2; ctx.beginPath(); top.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
+    for (const p of fires) if (pv3fFireLayer(p) === li) { ctx.save(); ctx.beginPath(); ctx.arc(p[0], p[1] + 40, 190, 0, TAU); ctx.clip(); ctx.strokeStyle = col('#ffb060', 0.75 * L.rim); ctx.lineWidth = 3.5; ctx.beginPath(); top.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); ctx.restore(); }
+}
+function pv3fWaterTower(ctx, x, base, top, c) {   // a plain water tank on four legs (silhouette)
+    ctx.strokeStyle = c; ctx.lineWidth = 5; ctx.beginPath(); for (const dx of [-30, -11, 11, 30]) { ctx.moveTo(x + dx * 0.8, top + 50); ctx.lineTo(x + dx, base); } ctx.stroke();
+    ctx.lineWidth = 2.5; ctx.beginPath(); for (let y = top + 70; y < base - 10; y += 34) { ctx.moveTo(x - 28, y); ctx.lineTo(x + 28, y + 30); ctx.moveTo(x + 28, y); ctx.lineTo(x - 28, y + 30); } ctx.stroke();
+    ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(x - 40, top + 10, 80, 46, 8); ctx.fill(); ctx.beginPath(); ctx.moveTo(x - 44, top + 12); ctx.lineTo(x, top - 12); ctx.lineTo(x + 44, top + 12); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = col('#ff9a50', 0.25); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 44, top + 12); ctx.lineTo(x, top - 12); ctx.lineTo(x + 44, top + 12); ctx.stroke();
+}
+function pv3fBrokenTower(ctx, x, w, base, top, c) {   // a plain square tower (a mill or a school's), its top broken off
+    ctx.fillStyle = c; pwWarPoly(ctx, [[x - w / 2, base], [x - w / 2, top + 30], [x - w * 0.3, top + 8], [x - w * 0.1, top + 26], [x + w * 0.05, top], [x + w * 0.22, top + 34], [x + w / 2, top + 18], [x + w / 2, base]]); ctx.fill();
+    ctx.fillStyle = 'rgba(4,2,6,0.6)'; for (let y = top + 60; y < base - 60; y += 70) { ctx.fillRect(x - w * 0.22, y, w * 0.14, 34); ctx.fillRect(x + w * 0.08, y, w * 0.14, 34); }
+    ctx.fillStyle = col('#ff8a3a', 0.35); ctx.fillRect(x + w * 0.08, top + 130, w * 0.14, 34);
+    ctx.strokeStyle = col('#ff9a50', 0.3); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x - w / 2, top + 30); ctx.lineTo(x - w * 0.3, top + 8); ctx.lineTo(x - w * 0.1, top + 26); ctx.lineTo(x + w * 0.05, top); ctx.lineTo(x + w * 0.22, top + 34); ctx.lineTo(x + w / 2, top + 18); ctx.stroke();
+}
+function pv3fSkyline(ctx, t, cam) {
+    const F = PV3F_FLAMES, wind = 0.38, fk = bd2Flick(t, 7, 1.4), L1 = fn => layer(ctx, cam, 1, fn);
+    // the sky and the smoke are drawn soft (out of focus, at half resolution under the same camera)
+    soft(ctx, 'pv3f4sky', 3, x => layer(x, cam, 1, () => {
+        pv3fNightSky(x, t);
+        // the horizon glows from below: the whole far edge of the town is burning
+        x.save(); x.globalCompositeOperation = 'lighter';
+        x.fillStyle = lg(x, 0, 460, 0, 1000, [[0, 'rgba(255,110,50,0)'], [0.65, `rgba(255,110,50,${0.32 * (0.85 + 0.15 * fk)})`], [1, 'rgba(255,140,70,0.42)']]); x.fillRect(-300, 460, W + 600, 560);
+        x.restore();
+    }));
+    // one column per fire, leaning with the wind, the underside lit orange by the fire (softer still)
+    soft(ctx, 'pv3f4smoke', 6, x => layer(x, cam, 1, () => F.forEach((p, i) => pwWarColumn(x, t, { x: p[0] + 6, y: p[1] - 40, h: 660 + 200 * hash(i * 2.2), w: 70 + 26 * pv3fFireS(p), lean: 230, seed: 640 + i, speed: 0.045, a: 0.62, cl: '#d08050', cm: '#5a3a3a', cd: '#201a26', n: 10 }))));
+    const byL = [0, 1, 2].map(li => F.filter(p => pv3fFireLayer(p) === li));
+    L1(() => {
+        // far layer (with a broken tower and a water tower), then the middle, then the near; each layer's fires go in first
+        // so the roofline cuts the base of the flames
+        for (const li of [0, 1, 2]) {
+            for (const p of byL[li]) pv3fFire(ctx, p[0], p[1], pv3fFireS(p), t, F.indexOf(p) + 1, wind, 1);
+            if (li === 0) { pv3fBrokenTower(ctx, 668, 62, 800, 572, '#43303f'); pv3fWaterTower(ctx, 1004, 760, 612, '#45323f'); }
+            pv3fSkyLayer(ctx, t, li, byL[li], 1500);
+            for (const p of byL[li]) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, p[0], p[1] + 30 * pv3fFireS(p), 70 * pv3fFireS(p), '#ffb060', 0.45 * bd2Flick(t, F.indexOf(p) + 5, 1.6)); ctx.restore(); }
+            if (li < 2) { const y0 = PV3F_SKY_L[li + 1].y[0] - 120; ctx.fillStyle = lg(ctx, 0, y0, 0, y0 + 360, [[0, 'rgba(120,60,50,0)'], [1, `rgba(120,60,50,${0.22 - 0.08 * li})`]]); ctx.fillRect(-200, y0, W + 400, 360); }
+        }
+        // the open ground before the town: a field of rubble and broken brick, wet in places, holding the fires' light
+        ctx.fillStyle = lg(ctx, 0, 1000, 0, H, [[0, '#24161a'], [0.4, '#100a0e'], [1, '#060408']]); ctx.fillRect(-200, 1010, W + 400, H);
+        ctx.fillStyle = lg(ctx, 0, 980, 0, 1040, [[0, 'rgba(14,8,12,0)'], [0.6, 'rgba(14,8,12,0.7)'], [1, 'rgba(14,8,12,0)']]); ctx.fillRect(-200, 980, W + 400, 60);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        for (const p of F) { const q = rngFrom(Math.round(p[0])); for (let j = 0; j < 7; j++) { const yy = 1030 + j * 34 + 8 * q(), a = 0.2 * (1 - j / 7) * (0.6 + 0.4 * Math.sin(t * 5 + j + p[0])); ctx.fillStyle = col('#ff8a3a', a * fk); ctx.fillRect(p[0] - 10 - 8 * j * 0.3 + 5 * Math.sin(t * 3 + j * 2), yy, 20 + 3 * j, 12); } }
+        ctx.fillStyle = lg(ctx, 0, 1010, 0, 1620, [[0, `rgba(255,120,50,${0.2 * fk})`], [0.5, 'rgba(200,90,50,0.1)'], [1, 'rgba(255,120,50,0)']]); ctx.fillRect(-200, 1010, W + 400, 610);
+        ctx.restore();
+        const rr = rngFrom(5252);
+        for (let i = 0; i < 150; i++) { const d = Math.pow(rr(), 1.3), x = -60 + rr() * (W + 120), y = 1020 + 560 * d, sz = 6 + 40 * d * (0.5 + rr()), a = rr() * 0.6 - 0.3;
+            ctx.save(); ctx.translate(x, y); ctx.rotate(a * 0.3);
+            ctx.fillStyle = ttHex(mix('#3a2626', '#100a0e', d)); ctx.beginPath(); ctx.moveTo(-sz, 0); ctx.lineTo(-sz * 0.6, -sz * 0.55); ctx.lineTo(sz * 0.3, -sz * 0.7); ctx.lineTo(sz, -sz * 0.2); ctx.lineTo(sz * 0.9, 0); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = col('#ff9a50', 0.35 * (1 - d * 0.6)); ctx.fillRect(-sz * 0.6, -sz * 0.66, sz * 0.9, Math.max(1.5, sz * 0.06)); ctx.restore(); }
+    });
+    // foreground rubble: broken slabs, a wall stub with an empty window on the left, a fallen beam on the right, black
+    // against the glow, their top edges rimmed by it (soft: out of focus)
+    soft(ctx, 'pv3f4fg', 3, x => layer(x, cam, 1, () => {
+        const rim = (pts, a) => { x.strokeStyle = col('#ff8a40', a); x.lineWidth = 5; x.beginPath(); pts.forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke(); };
+        for (const [mx, my, rw, rh, sd] of [[120, 1720, 460, 330, 11], [980, 1780, 420, 280, 12], [560, 2000, 520, 200, 13]]) { const rq = rngFrom(sd), pts = [];
+            for (let i = 0; i <= 12; i++) { const a = Math.PI * (1 - i / 12); pts.push([mx + Math.cos(a) * rw * (0.85 + 0.25 * rq()), my - Math.sin(a) * rh * (0.6 + 0.5 * rq())]); }
+            x.fillStyle = '#040306'; pwWarPoly(x, [[mx - rw * 1.2, H + 200]].concat(pts, [[mx + rw * 1.2, H + 200]])); x.fill(); rim(pts.slice(2, 10), 0.4); }
+        const wall = [[-40, H + 100], [-40, 1180], [60, 1150], [110, 1210], [150, 1190], [200, 1330], [250, 1360], [270, H + 100]];
+        x.fillStyle = '#09070c'; pwWarPoly(x, wall); x.fill(); rim(wall.slice(1, 7), 0.6);
+        x.fillStyle = 'rgba(255,120,50,0.3)'; x.fillRect(60, 1300, 70, 110);
+        x.strokeStyle = '#07050a'; x.lineWidth = 34; x.lineCap = 'round'; x.beginPath(); x.moveTo(760, 1580); x.lineTo(1120, 1440); x.stroke(); x.strokeStyle = col('#ff8a40', 0.45); x.lineWidth = 5; x.beginPath(); x.moveTo(770, 1563); x.lineTo(1120, 1424); x.stroke();
+    }));
+}
+// heat haze over the fires: thin horizontal strips of the frame shifted a few pixels, a pure function of t
+function pv3fHeatHaze(ctx, t, y0, y1, amp) {
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const src = ctx.canvas;
+    for (let y = Math.max(0, Math.floor(y0)); y < Math.min(H, y1); y += 6) { const f = Math.sin(Math.PI * (y - y0) / (y1 - y0)), dx = amp * f * (Math.sin(y * 0.085 + t * 10.5) + 0.5 * Math.sin(y * 0.21 - t * 15.1));
+        if (Math.abs(dx) > 0.2) ctx.drawImage(src, 0, y, W, 6, dx, y, W, 6); }
+    ctx.restore();
+}
 shot(PV3F_T.fire, PV3F_T.conf, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1, r: 0 }], [dur, { x: 6, y: -24, z: 1.06, r: -0.004 }, u => u]]), fk = bd2Flick(t, 3, 1.5);
-    layer(ctx, cam, 1, () => pv3fNightStreet(ctx, t));
+    pv3fSkyline(ctx, t, cam);
+    pv3fHeatHaze(ctx, t, 520, 960, 2.2);
     pwWarAsh(ctx, t, { n: 50, seed: 4141, k: 0.8, wind: 40, embers: 3.2, calm: 1 });
     const L = PV3F_FLAMES.map((p, i) => { const q = bd2Scr(cam, 1, p[0], p[1]); return { x: q[0], y: q[1] + 40, r: 520, c: '#ff8a3a', k: 0.55 * bd2Flick(t, i + 2, 1.5) }; });
     bd2Light(ctx, '#6a6a96', L.concat([{ x: 540, y: 1500, r: 900, c: '#ff7a30', k: 0.3 * fk }]), { bloom: false });
@@ -541,6 +668,74 @@ function pv3fScrap(ctx, x, y, s, flip = 1) {
     ctx.fillStyle = '#9c1c18'; ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(92, 6, 12, 9, 0.3, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(100, 0); ctx.lineTo(116, -6); ctx.lineTo(114, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
 }
+// round 2: the burst balloon as it really lies after a pop: a soft, crumpled scrap of rubber (rounded lobes, folds that
+// run into the neck, glossy rubber highlights, the paler torn rim), the rolled lip of the neck and the knot on the left.
+// Returns the knot point (where the ribbon is tied).
+function pv3fBurst(ctx, x, y, s) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.fillStyle = rg(ctx, 34, 34, 10, 190, [[0, 'rgba(40,14,8,0.4)'], [1, 'rgba(40,14,8,0)']]); ctx.beginPath(); ctx.ellipse(34, 30, 190, 40, 0, 0, TAU); ctx.fill();
+    const body = [[-80, -7], [-62, -24], [-34, -30], [-6, -48], [24, -36], [52, -54], [88, -46], [116, -30], [146, -14], [150, 6], [128, 20], [104, 38], [70, 30], [38, 44], [6, 32], [-26, 30], [-56, 16], [-80, 8]];
+    // the neck under the body
+    ctx.fillStyle = '#3a0c0a'; ctx.beginPath(); ctx.moveTo(-70, -13); ctx.quadraticCurveTo(-88, -8, -100, -9); ctx.lineTo(-100, 9); ctx.quadraticCurveTo(-88, 9, -70, 14); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = lg(ctx, 0, -10, 0, 10, [[0, '#e2483c'], [1, '#8c1814']]); ctx.beginPath(); ctx.moveTo(-70, -10); ctx.quadraticCurveTo(-88, -6, -99, -6); ctx.lineTo(-99, 6); ctx.quadraticCurveTo(-88, 6, -70, 11); ctx.closePath(); ctx.fill();
+    smoothPath(ctx, body, true, 0.5); ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 5; ctx.stroke();
+    smoothPath(ctx, body, true, 0.5); ctx.fillStyle = lg(ctx, 0, -54, 0, 44, [[0, '#f0584a'], [0.45, '#c8281e'], [1, '#741210']]); ctx.fill();
+    ctx.save(); smoothPath(ctx, body, true, 0.5); ctx.clip();
+    // the folds: darker valleys running from the lobes into the neck, each with a lit ridge beside it
+    for (const [ex, ey, c] of [[30, -34, 0.5], [86, -40, 0.45], [140, -6, 0.4], [100, 30, 0.45], [36, 38, 0.4], [60, -4, 0.35]]) {
+        ctx.strokeStyle = `rgba(80,8,8,${c})`; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-74, 0); ctx.quadraticCurveTo((ex - 74) * 0.5, ey * 0.2, ex, ey); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,140,120,0.28)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-70, -3); ctx.quadraticCurveTo((ex - 74) * 0.5, ey * 0.2 - 6, ex, ey - 7); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(60,6,6,0.25)'; ctx.beginPath(); ctx.ellipse(40, 26, 120, 18, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+    // glossy rubber: a few soft specular streaks on the lobes
+    ctx.strokeStyle = 'rgba(255,226,214,0.8)'; ctx.lineWidth = 4;
+    for (const q of [[-40, -22, -16, -30], [8, -38, 22, -32], [60, -44, 82, -40], [112, -22, 128, -14], [58, 18, 74, 16]]) { ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.quadraticCurveTo((q[0] + q[2]) / 2, Math.min(q[1], q[3]) - 4, q[2], q[3]); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(255,240,232,0.85)'; for (const q of [[-28, -26, 3], [70, -44, 2.6], [120, -18, 2.2]]) { ctx.beginPath(); ctx.arc(q[0], q[1], q[2], 0, TAU); ctx.fill(); }
+    // the torn far end: the inside of the rubber shows paler, a soft curled lip
+    ctx.strokeStyle = 'rgba(255,150,136,0.75)'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(118, -28); ctx.quadraticCurveTo(150, -16, 148, 4); ctx.quadraticCurveTo(140, 16, 126, 20); ctx.stroke();
+    ctx.fillStyle = '#e8584a'; ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.ellipse(150, -2, 9, 13, 0.3, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffa094'; ctx.beginPath(); ctx.ellipse(151, -3, 4, 7, 0.3, 0, TAU); ctx.fill();
+    // the rolled lip of the neck and the knot
+    ctx.fillStyle = '#c42c22'; ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.ellipse(-102, 0, 7, 11, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,190,176,0.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-102, 0, 5, -2.2, -0.6); ctx.stroke();
+    ctx.fillStyle = '#9c1c18'; ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.ellipse(-114, 2, 10, 8, 0.2, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,170,150,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-116, 0, 5, -2.4, -1.0); ctx.stroke();
+    ctx.restore();
+    return [x - 118 * s, y + 3 * s];
+}
+// the table around it: the edge of a cake plate with crumbs and a smear of frosting, a striped paper cup, a party hat
+// lying on its side, confetti lying flat on the cloth
+function pv3fTableLife(ctx, t, warm) {
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // plate (top left, running out of frame)
+    ctx.fillStyle = 'rgba(40,20,10,0.3)'; ctx.beginPath(); ctx.ellipse(110, 712, 250, 96, -0.05, 0, TAU); ctx.fill();
+    ctx.fillStyle = lg(ctx, -100, 0, 340, 0, [[0, '#d8ccb8'], [0.6, '#fffaf0'], [1, '#e2d2b8']]); ctx.beginPath(); ctx.ellipse(100, 696, 250, 94, -0.05, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#5a4434'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.strokeStyle = 'rgba(130,100,70,0.4)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(96, 700, 178, 62, -0.05, 0, TAU); ctx.stroke();
+    // frosting smear and crumbs
+    ctx.fillStyle = 'rgba(248,214,222,0.95)'; ctx.beginPath(); ctx.moveTo(40, 690); ctx.bezierCurveTo(90, 664, 170, 676, 210, 700); ctx.bezierCurveTo(170, 716, 110, 718, 60, 708); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(200,140,150,0.6)'; ctx.lineWidth = 2; ctx.stroke();
+    { const r = rngFrom(733); for (let k = 0; k < 34; k++) { const a = r() * TAU, d = Math.sqrt(r()), px = 110 + Math.cos(a) * d * 200, py = 700 + Math.sin(a) * d * 70, z = 2 + r() * 5;
+        ctx.fillStyle = r() < 0.6 ? '#8a5a32' : (r() < 0.5 ? '#c99a62' : '#f6e8d2'); ctx.beginPath(); ctx.ellipse(px, py, z, z * 0.7, r() * 3, 0, TAU); ctx.fill(); } }
+    // paper cup (top right, behind the balloon)
+    { const cx = 930, by = 650, h = 170, w0 = 62, w1 = 46;
+      ctx.fillStyle = 'rgba(40,20,10,0.3)'; ctx.beginPath(); ctx.ellipse(cx + 26, by + 6, 74, 18, 0, 0, TAU); ctx.fill();
+      const cup = () => { ctx.beginPath(); ctx.moveTo(cx - w0, by - h); ctx.lineTo(cx - w1, by); ctx.ellipse(cx, by, w1, 12, 0, Math.PI, 0, true); ctx.lineTo(cx + w0, by - h); ctx.closePath(); };
+      cup(); ctx.fillStyle = lg(ctx, cx - w0, 0, cx + w0, 0, [[0, '#d8cfc0'], [0.4, '#fbf6ee'], [1, '#bfb4a4']]); ctx.fill();
+      ctx.save(); cup(); ctx.clip(); ctx.fillStyle = '#3d9bb8'; for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(cx + k * 34 - 8, by - h - 10); ctx.lineTo(cx + k * 26 - 6, by + 14); ctx.lineTo(cx + k * 26 + 6, by + 14); ctx.lineTo(cx + k * 34 + 8, by - h - 10); ctx.closePath(); ctx.fill(); }
+      ctx.fillStyle = lg(ctx, cx - w0, 0, cx + w0, 0, [[0, 'rgba(0,0,0,0.25)'], [0.4, 'rgba(255,250,240,0.15)'], [1, 'rgba(0,0,0,0.3)']]); ctx.fillRect(cx - w0, by - h, 2 * w0, h + 14); ctx.restore();
+      cup(); ctx.strokeStyle = '#4a3a30'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = '#6a3a24'; ctx.beginPath(); ctx.ellipse(cx, by - h, w0, 15, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = '#f6efe2'; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = '#4a3a30'; ctx.lineWidth = 2; ctx.stroke(); }
+    // party hat on its side (lower right)
+    ptRoomHat(ctx, 905, 1130, 1.25, 1.95, '#4aa8e0', '#f0c040', 3);
+    // confetti lying flat (foreshortened)
+    { const r = rngFrom(4242), C = ['#f2c53c', '#3d9bb8', '#e07ab0', '#7ac36a', '#f08a3c', '#9a7ad8', '#fbf6ea'];
+      for (let k = 0; k < 64; k++) { const px = r() * 1080, py = 600 + Math.pow(r(), 0.8) * 720, z = 7 + 9 * (py - 600) / 720, a = r() * TAU;
+        if (Math.hypot(px - 790, (py - 800) * 1.8) < 230) continue;
+        ctx.save(); ctx.translate(px, py); ctx.scale(1, 0.5); ctx.rotate(a); ctx.fillStyle = 'rgba(30,14,8,0.22)'; ctx.fillRect(-z + 2, -z * 0.45 + 3, 2 * z, z * 0.9);
+        ctx.fillStyle = C[k % C.length]; ctx.fillRect(-z, -z * 0.45, 2 * z, z * 0.9); ctx.restore(); } }
+    ctx.restore();
+}
 // the curling ribbon: K = the knot, E = the free end, u = how far it has slid and uncurled (0..1)
 function pv3fRibbonPts(K, E, u, t, sc = 1) {
     const n = 140, pts = [], loops = lerp(4.2, 3.0, u), L = Math.hypot(E[0] - K[0], E[1] - K[1]), bx = (E[1] - K[1]) / L, by = -(E[0] - K[0]) / L;
@@ -560,21 +755,23 @@ function pv3fRibbon(ctx, pts, w, o = {}) {
     ctx.restore();
 }
 shot(PV3F_T.ribbon, PV3F_T.band, (ctx, lt, t, dur) => {
-    const u = easeInOut(clamp(lt / dur), 2), warm = 0.5, cam = camAt(lt, [[0, { x: 60, y: 0, z: 1.04, r: 0 }], [dur, { x: 0, y: 0, z: 1, r: 0 }, v => v]]);
+    const u = easeInOut(clamp(lt / dur), 2), warm = 0.75, cam = camAt(lt, [[0, { x: 60, y: 0, z: 1.04, r: 0 }], [dur, { x: 0, y: 0, z: 1, r: 0 }, v => v]]);
     // the ribbon slides on the kicks: little jerks along an eased path
     const jerk = pv3fEnv(PV3F_KICK, t, 0.02, 0.12) * 0.04, uu = clamp(u + jerk * (1 - u));
     pv3PartyBg(ctx, cam, t, 'pv3f7bg', { warm, blur: 10, depth: 0.45, dy: -640, sc: 1.5, room: { guests: [0, 1, 2] } });
-    // low over the cloth: the table plane magnified, the scrap and the ribbon drawn at that scale
+    // low over the cloth: the table plane magnified, the table's life, the scrap and the ribbon drawn at that scale
     layer(ctx, { x: cam.x, y: 150 + cam.y, z: 1.3 * cam.z, r: 0 }, 1, () => ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000, edge: 2600 }));
     ctx.fillStyle = lg(ctx, 0, 0, 0, 560, [[0, 'rgba(10,8,14,0.35)'], [1, 'rgba(10,8,14,0)']]); ctx.fillRect(0, 0, W, 560);
-    const sx = 905 - cam.x * 0.6, K = [sx - 100 * 2.5, 812], E0 = [K[0] - 150, 860], E = [lerp(E0[0], PV3F_BAND.x, uu), lerp(E0[1], PV3F_BAND.y, uu)];
-    pv3fScrap(ctx, sx, 800, 2.5, -1);
+    layer(ctx, { x: cam.x * 0.6, y: 0, z: 1, r: 0 }, 1, () => pv3fTableLife(ctx, t, warm));
+    const sx = 790 - cam.x * 0.6, K = pv3fBurst(ctx, sx, 806, 1.9), E0 = [K[0] - 150, 860], E = [lerp(E0[0], PV3F_BAND.x, uu), lerp(E0[1], PV3F_BAND.y, uu)];
     pv3fRibbon(ctx, pv3fRibbonPts(K, E, uu, t, 1.7), 24);
     ptConfetti(ctx, t, { n: 12, seed: 919, warm, area: [0, 600, W, 1300], a: 0.85 });
-    bd2Light(ctx, '#8c8c9c', [{ x: 700, y: 400, r: 1300, c: '#ffc078', k: 0.55 * bd2Flick(t, 5, 0.7) }, { x: 300, y: 1100, r: 700, c: '#ffd8b0', k: 0.25 }], { bloom: false });
+    // a warm hint of the candles from the far side of the table
+    glow(ctx, 520, 470, 700, '#ffb868', 0.22 * bd2Flick(t, 5, 0.8));
+    bd2Light(ctx, '#9a8e8c', [{ x: 600, y: 420, r: 1300, c: '#ffc078', k: 0.6 * bd2Flick(t, 5, 0.7) }, { x: 300, y: 1100, r: 700, c: '#ffd8b0', k: 0.25 }], { bloom: false });
     // the frame drains to grey around the red in the last 0.3 s, as at 12.9 s
     const dz = pv3fSt(lt, dur - 0.32, dur - 0.04); if (dz > 0) { pvDesat(ctx, 0.7 * dz); ctx.globalAlpha = dz; pv3fRibbon(ctx, pv3fRibbonPts(K, E, uu, t, 1.7), 24); ctx.globalAlpha = 1; }
-}, { post: { grade: 'rgba(150,150,180,0.16)', vig: 0.92, grain: 0.08, bloom: 0.06 }, name: 'F7 hook B: the red ribbon slides across the tablecloth' });
+}, { post: { grade: 'rgba(200,150,120,0.14)', vig: 0.92, grain: 0.08, bloom: 0.06 }, name: 'F7 hook B: the red ribbon slides across the tablecloth' });
 
 // ============================================================================ F8 · MATCH CUT: the wristband on his swinging wrist; we follow him (30.462-31.385)
 // From behind, close: the friend walks away from us into the bright dust, his left arm (screen left) swinging; the faded
@@ -584,7 +781,10 @@ shot(PV3F_T.ribbon, PV3F_T.band, (ctx, lt, t, dur) => {
 function pv3fBackFriend(ctx, t, o) {
     const s = o.s, P = PW_FRIEND, S = pwDusted(PW_SKIN_FRIEND, 0.3), jc = P.sleeve, ink = '#1c1610', ph = o.ph || 0, sw = Math.sin(ph), rim = o.rim ?? 0.8;
     ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    const neckY = 150, hipX = 6 * sw;
+    const neckY = 150, hipX = 16 * sw, tu = clamp(o.turn || 0);
+    // round 2: weight shift. The pelvis drops toward the swinging leg and slides over the planted one; the shoulders
+    // counter-tilt and lag; the arms swing wider with the elbows bending on the forward swing
+    ctx.save(); ctx.translate(0, neckY + 800); ctx.rotate(0.035 * sw); ctx.translate(0, -(neckY + 800));
     // legs: olive trousers, one forward, one pushing back (its knee bent, the heel up)
     for (const sd of [-1, 1]) { const f = sd * sw, kx = sd * 88 + hipX, ky = neckY + 1150 - 50 * f, fx = sd * 86 + hipX, fy = neckY + 1540 - 150 * Math.max(0, f) + 30 * Math.max(0, -f);
         ctx.fillStyle = ink; b5Cap(ctx, sd * 95 + hipX, neckY + 800, 96, kx, ky, 78, 4); ctx.fill(); b5Cap(ctx, kx, ky, 76, fx, fy, 64 - 10 * Math.max(0, f), 4); ctx.fill();
@@ -593,6 +793,8 @@ function pv3fBackFriend(ctx, t, o) {
         // the boot: the heel of the back foot lifts and shows its sole
         const bk = Math.max(0, -f); ctx.fillStyle = '#2a2018'; ctx.beginPath(); ctx.ellipse(fx, fy + 40, 70 - 14 * Math.max(0, f), 46 + 30 * bk, 0, 0, TAU); ctx.fill(); if (bk > 0.1) { ctx.fillStyle = col('#4a3a2c', bk); ctx.beginPath(); ctx.ellipse(fx, fy + 60, 56, 30 * bk, 0, 0, TAU); ctx.fill(); }
         ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(kx - 40, ky - 10); ctx.quadraticCurveTo(kx, ky + 14, kx + 40, ky - 10); ctx.stroke(); }
+    ctx.restore();
+    pv3fUpperXf(ctx, sw);
     // the jacket's back: shoulders, the yoke, the centre seam, the hem over the belt
     const back = () => { ctx.beginPath(); ctx.moveTo(-96, neckY - 10); ctx.bezierCurveTo(-170, neckY + 10, -250, neckY + 30, -262, neckY + 110); ctx.bezierCurveTo(-262, neckY + 400, -214, neckY + 640, -226, neckY + 880);
         ctx.quadraticCurveTo(0, neckY + 900, 226, neckY + 880); ctx.bezierCurveTo(214, neckY + 640, 262, neckY + 400, 262, neckY + 110); ctx.bezierCurveTo(250, neckY + 30, 170, neckY + 10, 96, neckY - 10); ctx.closePath(); };
@@ -626,30 +828,63 @@ function pv3fBackFriend(ctx, t, o) {
     ctx.fillStyle = pwHex(jc, '#000', 0.12); ctx.beginPath(); ctx.moveTo(-96, neckY); ctx.quadraticCurveTo(-84, 114, -60, 110); ctx.quadraticCurveTo(0, 122, 60, 110); ctx.quadraticCurveTo(84, 114, 96, neckY); ctx.quadraticCurveTo(0, neckY + 20, -96, neckY); ctx.fill();
     for (const sd of [-1, 1]) { ctx.save(); ctx.translate(sd * 104, 8); ctx.scale(sd, 1); ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(6, 0, 30, 44, 0.15, 0, TAU); ctx.fill(); ctx.fillStyle = lg(ctx, -20, 0, 30, 0, [[0, S.dark], [0.6, S.base], [1, S.light]]); ctx.beginPath(); ctx.ellipse(6, 0, 26, 40, 0.15, 0, TAU); ctx.fill();
         ctx.strokeStyle = col(S.dark, 0.6); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(10, -2, 15, -1.2, 1.5); ctx.stroke(); ctx.restore(); }
-    const head = () => { ctx.beginPath(); ctx.ellipse(0, -4, 112, 132, 0, 0, TAU); };
-    ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(0, -4, 118, 138, 0, 0, TAU); ctx.fill();
+    // the head; o.turn turns it toward his right (screen right): the skull rotates, the far ear slides in, and we glimpse
+    // the line of his cheek and jaw, an eyebrow and the tip of his nose past the cheek (a lost profile)
+    ctx.save(); ctx.translate(0, 60); ctx.rotate(0.06 * tu); ctx.translate(0, -60);
+    if (tu > 0.01) {   // cheek and jaw line just past the skull's contour, the brow ridge, the nose tip peeking out
+        const e = 24 * tu;
+        ctx.fillStyle = ink; ctx.beginPath(); ctx.moveTo(60, -70); ctx.bezierCurveTo(104 + e, -60, 116 + e, -20, 114 + e, 10); ctx.lineTo(122 + 1.6 * e, 30); ctx.lineTo(113 + e, 42);
+        ctx.bezierCurveTo(110 + e, 84, 94 + 0.6 * e, 116, 56, 134); ctx.lineTo(30, 110); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = lg(ctx, 40, 0, 130, 0, [[0, S.dark], [0.75, S.base], [1, pwHex(S.base, '#ffe2a8', 0.3)]]); ctx.beginPath(); ctx.moveTo(62, -64); ctx.bezierCurveTo(100 + e, -55, 110 + e, -20, 109 + e, 10); ctx.lineTo(116 + 1.6 * e, 30); ctx.lineTo(108 + e, 39);
+        ctx.bezierCurveTo(105 + e, 80, 90 + 0.6 * e, 110, 56, 128); ctx.lineTo(34, 108); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = col('#ffe2a8', 0.7 * tu); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(100 + e, -40); ctx.bezierCurveTo(110 + e, -20, 110 + e, 0, 110 + e, 10); ctx.lineTo(118 + 1.6 * e, 30); ctx.stroke();
+        ctx.strokeStyle = col('#140c08', 0.85 * tu); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(86 + e * 0.6, -28); ctx.quadraticCurveTo(100 + e, -32, 110 + e, -24); ctx.stroke(); }
+    const hx = -8 * tu;
+    const head = () => { ctx.beginPath(); ctx.ellipse(hx, -4, 112 - 6 * tu, 132, 0, 0, TAU); };
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(hx, -4, 118 - 6 * tu, 138, 0, 0, TAU); ctx.fill();
     ctx.fillStyle = lg(ctx, -110, 0, 110, 0, [[0, '#0e0a08'], [0.5, '#1e1612'], [1, '#0c0808']]); head(); ctx.fill();
     ctx.save(); head(); ctx.clip();
     // the faded sides and nape: skin showing through short hair
-    ctx.fillStyle = lg(ctx, 0, 40, 0, 136, [[0, 'rgba(70,44,30,0)'], [1, col(S.dark, 0.85)]]); ctx.fillRect(-120, 40, 240, 100);
-    const r = rngFrom(4729); for (let i = 0; i < 260; i++) { const a = r() * TAU, rr = Math.sqrt(r()), x = Math.cos(a) * 104 * rr, y = -4 + Math.sin(a) * 124 * rr; if (y > 70 && Math.abs(x) < 60) continue;
+    ctx.fillStyle = lg(ctx, 0, 40, 0, 136, [[0, 'rgba(70,44,30,0)'], [1, col(S.dark, 0.85)]]); ctx.fillRect(-120 + hx, 40, 240, 100);
+    const r = rngFrom(4729); for (let i = 0; i < 260; i++) { const a = r() * TAU, rr = Math.sqrt(r()), x = hx + Math.cos(a) * 104 * rr, y = -4 + Math.sin(a) * 124 * rr; if (y > 70 && Math.abs(x - hx) < 60) continue;
         ctx.strokeStyle = r() < 0.5 ? 'rgba(70,52,40,0.5)' : 'rgba(0,0,0,0.5)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(x, y, 4 + 3 * r(), r() * TAU, r() * TAU + 3.6); ctx.stroke(); }
+    // the low sun catches the top of the curls
+    ctx.strokeStyle = 'rgba(255,214,150,0.35)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(hx, -4, 108, 128, 0, -2.6, -0.5); ctx.stroke();
+    ctx.restore();
     ctx.restore();
     // the arms: the left (screen left) with the rolled sleeve, the bare forearm and the band, swinging
     const arm = (sd, a0, band) => {
         const g = pv3fArmGeo(sd, a0);
         pwSleeve(ctx, jc, g.el[0], g.el[1], 48, g.sh[0], g.sh[1], 60, sd, { roll: true, dust: 0.4, seed: 30 + sd });
         pwForearm(ctx, S, g.el[0] + Math.cos(g.fa) * 40, g.el[1] + Math.sin(g.fa) * 40, 40, g.wr[0], g.wr[1], 30, sd, 0.3);
-        b5Hand(ctx, { x: g.wr[0] - Math.cos(g.fa) * 10, y: g.wr[1] - Math.sin(g.fa) * 10, ang: g.fa - sd * 0.1, s: 0.66 * g.fsh, flip: sd < 0, skin: S, curl: [0.62, 0.58, 0.54, 0.5], tcurl: 0.5, tang: 0.7, spread: -0.6 });
+        pv3fBackHand(ctx, g, sd, S, a0);
         ctx.strokeStyle = col('#ffe2a8', 0.3 * rim); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(g.sh[0] + sd * 58, g.sh[1] + 20); ctx.lineTo(g.el[0] + sd * 46, g.el[1]); ctx.stroke();
         if (band) pwWristband(ctx, g.wr[0], g.wr[1], 64, g.fa, { t, dust: 0.35, knot: 0.45, len: 0.55 });
         return g.wr;
     };
-    const wl = arm(-1, 0.55 * sw, true); arm(1, -0.55 * sw, false);
+    const wl = arm(-1, 0.7 * sw, true); arm(1, -0.7 * sw, false);
     ctx.restore();
     // a gold rim from the glare ahead: a soft halo round the head and shoulders
     if (rim > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, o.x, o.y - 40 * s, 200 * s, '#fff0c8', 0.22 * rim); glow(ctx, o.x - 240 * s, o.y + 260 * s, 120 * s, '#ffe4b0', 0.16 * rim); glow(ctx, o.x + 240 * s, o.y + 260 * s, 120 * s, '#ffe4b0', 0.16 * rim); ctx.restore(); }
     return [o.x + wl[0] * s, o.y + wl[1] * s];
+}
+// the upper body's counter-move to the pelvis (shared by the figure and the band redraw)
+function pv3fUpperXf(ctx, sw) { ctx.translate(-8 * sw, 0); ctx.translate(0, 850); ctx.rotate(-0.028 * sw); ctx.translate(0, -850); }
+// his hand hanging from the swinging arm, seen from behind: the 3D hand rig, fingers loosely curled and together, the
+// back of the hand turned out toward us, the thumb forward (mostly hidden); it follows the forearm's angle
+function pv3fBackHand(ctx, g, sd, S, a0) {
+    const fa = g.fa, F = [Math.cos(fa), -Math.sin(fa), 0], n = [sd * Math.sin(fa), sd * Math.cos(fa)], bl = Math.hypot(n[0], n[1], 0.45);
+    const B = [n[0] / bl, n[1] / bl, 0.45 / bl];
+    let T = [0, 0, -1]; { const dF = T[0] * F[0] + T[1] * F[1] + T[2] * F[2]; T = [T[0] - dF * F[0], T[1] - dF * F[1], T[2] - dF * F[2]]; const dB = T[0] * B[0] + T[1] * B[1] + T[2] * B[2]; T = [T[0] - dB * B[0], T[1] - dB * B[1], T[2] - dB * B[2]]; const l = Math.hypot(T[0], T[1], T[2]) || 1; T = [T[0] / l, T[1] / l, T[2] / l]; }
+    // (pv3HandDraw clips its work buffer to the frame rectangle in the current space, so draw it around (540, 540) and
+    // move the space there; the figure's local coordinates can be negative)
+    const k = 11.5 * g.fsh, ox = g.wr[0] - Math.cos(fa) * 6 - 540, oy = g.wr[1] - Math.sin(fa) * 6 - 540, V = azbView({ az: 0, el: 0, f: 60, s: k, x: 540, y: 540 });
+    ctx.save(); ctx.translate(ox, oy);
+    const c = 0.15 * Math.max(0, a0);
+    const H = pwH3Pose({ flex: [[0.28 + c, 0.36 + c, 0.2], [0.32 + c, 0.4 + c, 0.22], [0.36 + c, 0.44 + c, 0.24], [0.42 + c, 0.5 + c, 0.26]], spread: 0.02, th: { abd: 0.35, flex: [0.2, 0.25, 0.2], palm: 0.25 } });
+    const PL = pwH3Place(V, { at: [0, 0, 0], base: [[F[0], T[0], B[0]], [F[1], T[1], B[1]], [F[2], T[2], B[2]]], mirror: sd > 0 });
+    pv3HandDraw(ctx, V, { H, PL }, { skin: S, rim: '#ffe0b0', light: [0.1, -1] });
+    ctx.restore();
 }
 // the arm: a0 > 0 swings it back toward us (the hand comes out and down), a0 < 0 forward (up, foreshortened)
 function pv3fArmGeo(sd, a0) {
@@ -658,6 +893,8 @@ function pv3fArmGeo(sd, a0) {
     return { sh, el, fa, fsh, wr: [el[0] + Math.cos(fa) * Lf * fsh, el[1] + Math.sin(fa) * Lf * fsh] };
 }
 const PV3F_WR0 = pv3fArmGeo(-1, 0).wr;
+// the glance back: on the kick at 30.923 his head turns a little toward his right shoulder, holds, and turns away again
+function pv3fF8Turn(t) { const a = PV3F_T.band + BM.beat; return smooth(clamp((t - a + 0.06) / 0.16)) * (1 - smooth(clamp((t - a - 0.36) / 0.2))); }
 // where the friend is in F8 at a time (the band lands on PV3F_BAND on frame 0)
 function pv3fF8Pose(lt, dur) {
     const u = easeIn(clamp(lt / dur), 1.4), s = lerp(1.6, 0.85, u), ph = (lt / BM.beat) * Math.PI, dip = pv3fEnv(PV3F_KICK, PV3F_T.band + lt, 0.03, 0.12);
@@ -670,23 +907,25 @@ shot(PV3F_T.band, PV3F_T.run, (ctx, lt, t, dur) => {
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,190,110,0.5)'; ctx.fillRect(0, 0, W, H); ctx.restore();
     glow(ctx, 640, 560, 520, '#fff0c8', 0.45);
     const P0 = pv3fF8Pose(lt, dur);
-    { const c = pooled('pv3f8fig', W, H), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
-        layer(x, cam, 1, () => pv3fBackFriend(x, t, { x: P0.x, y: P0.y, s: P0.s, ph: P0.ph, rim: 0 }));
+    const c = pooled('pv3f8fig', W, H);
+    { const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
+        layer(x, cam, 1, () => pv3fBackFriend(x, t, { x: P0.x, y: P0.y, s: P0.s, ph: P0.ph, rim: 0, turn: pv3fF8Turn(t) }));
         // backlit: the figure falls toward a warm dark, more as he walks into the glare; the edges catch the gold
         x.globalCompositeOperation = 'source-atop'; x.fillStyle = `rgba(48,32,20,${lerp(0.35, 0.62, clamp(lt / dur))})`; x.fillRect(0, 0, W, H);
         x.fillStyle = rg(x, 640, 520, 0, 900, [[0, 'rgba(255,214,150,0.32)'], [1, 'rgba(255,214,150,0)']]); x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'blur(10px)'; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35; ctx.drawImage(c, 0, 0); ctx.restore();
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c, 0, 0); ctx.restore();
         layer(ctx, cam, 1, () => pv3fBackFriendBand(ctx, t, P0)); }
-    soft(ctx, 'pv3f8front', 1.5, x => pwWarDustScene(x, t, { clear: 0.55, part: 'front' }), 0.5);
+    // the near dust: drawn over the figure but held off its body (the legs stay solid; only a thin veil crosses them)
+    soft(ctx, 'pv3f8front', 1.5, x => { pwWarDustScene(x, t, { clear: 0.55, part: 'front' }); x.save(); x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 0.8; x.drawImage(c, 0, 0); x.restore(); }, 0.5);
     bd2Light(ctx, '#a89070', [{ x: 640, y: 560, r: 1300, c: '#fff0d0', k: 0.7 }, { x: 200, y: 1500, r: 900, c: '#ffc890', k: 0.3 }], { bloom: false });
     // the red stays: for the first frames everything else is grey, then the colour comes back up
     const dz = 1 - pv3fSt(lt, 0.04, 0.3); if (dz > 0) { pvDesat(ctx, 0.7 * dz); layer(ctx, cam, 1, () => { const P = pv3fF8Pose(lt, dur); ctx.globalAlpha = dz; const w = pv3fBackFriendBand(ctx, t, P); ctx.globalAlpha = 1; }); }
 }, { post: { grade: 'rgba(255,190,120,0.18)', vig: 0.9, grain: 0.08, bloom: 0.12 }, name: 'F8 match cut: the wristband on his swinging wrist; we follow him into the dust' });
 // redraw only the band (for the colour hold across the cut)
 function pv3fBackFriendBand(ctx, t, P) {
-    const g = pv3fArmGeo(-1, 0.55 * Math.sin(P.ph));
-    ctx.save(); ctx.translate(P.x, P.y); ctx.scale(P.s, P.s); pwWristband(ctx, g.wr[0], g.wr[1], 64, g.fa, { t, dust: 0.35, knot: 0.45, len: 0.55 }); ctx.restore();
+    const g = pv3fArmGeo(-1, 0.7 * Math.sin(P.ph));
+    ctx.save(); ctx.translate(P.x, P.y); ctx.scale(P.s, P.s); pv3fUpperXf(ctx, Math.sin(P.ph)); pwWristband(ctx, g.wr[0], g.wr[1], 64, g.fa, { t, dust: 0.35, knot: 0.45, len: 0.55 }); ctx.restore();
     return [P.x + g.wr[0] * P.s, P.y + g.wr[1] * P.s];
 }
 
@@ -734,7 +973,8 @@ shot(PV3F_T.run, PV3F_T.r2, (ctx, lt, t, dur) => {
 }, { post: { grade: 'rgba(255,170,100,0.16)', vig: 0.9, grain: 0.08, bloom: 0.12 }, name: 'F9a the guests clap' });
 shot(PV3F_T.r2, PV3F_T.r3, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: -40, y: -120, z: 1.32, r: -0.01 }], [dur, { x: 20, y: -130, z: 1.4, r: 0 }, v => v]]);
-    layer(ctx, cam, 1, () => pv3fNightStreet(ctx, t));
+    pv3fSkyline(ctx, t, cam);
+    pv3fHeatHaze(ctx, t, 300, 1000, 2.8);
     pwWarAsh(ctx, t, { n: 60, seed: 4343, k: 0.9, wind: 60, embers: 4, calm: 1 });
     const L = PV3F_FLAMES.map((p, i) => { const q = bd2Scr(cam, 1, p[0], p[1]); return { x: q[0], y: q[1] + 40, r: 640, c: '#ff8a3a', k: 0.6 * bd2Flick(t, i + 2, 1.5) }; });
     bd2Light(ctx, '#6a6a96', L, { bloom: false });
@@ -753,15 +993,77 @@ shot(PV3F_T.r3, PV3F_T.r4, (ctx, lt, t, dur) => {
 // round 2: the same warm Mia as in the present (same light rig and grade as her party shots, no extra bloom); a
 // child's open laugh: happy half-moon eyes with the lashes visible (open is raised so the squint lifts the lower lid
 // instead of closing the eye), a soft smile with the top teeth just showing and the jaw bobbing with the giggle.
+// The face rig's squint can only close the eye toward a slit, and its open laugh shows a dark cavity. For this one
+// shot Mia's eyes and mouth are drawn by the two functions below, swapped in for the rig's ttEye / ttMouth only for the
+// duration of her stCU call (same face-space coordinates, same skin colours; nothing in tt_face.js changes):
+//   eyes: happy crescents, the lower lid pushed up into a curve by the cheeks, a sliver of iris with a catchlight,
+//         a firm lash line with three lashes at the outer corner;
+//   mouth: a soft open child's smile: the top teeth just showing, a pink tongue, warm red interior (not black).
+function pv3fHappyEye(ctx, P, e, sd, fx, Lt, t, w) {
+    const S = P.skin, sz = P.eyeS || 1, eh = P.eyeH || 1, cx = sd * 64 + fx(38), cy = -2 - 6 * e.cheek, ew = 32 * sz * w;
+    const xi = cx - sd * ew * 0.95, xo = cx + sd * ew, hU = 22 * sz * eh, hL = 8 * sz;
+    const up = () => { ctx.moveTo(xi, cy + 4); ctx.bezierCurveTo(cx - sd * ew * 0.45, cy - hU, cx + sd * ew * 0.5, cy - hU * 0.95, xo, cy + 1); };
+    const lo = () => ctx.bezierCurveTo(cx + sd * ew * 0.45, cy - hL, cx - sd * ew * 0.45, cy - hL * 1.05, xi, cy + 4);
+    const bz = (u, a, b, c, d) => { const v = 1 - u; return v * v * v * a + 3 * v * v * u * b + 3 * v * u * u * c + u * u * u * d; };
+    // the cheek pushed up under the eye, and the soft fold that shapes the crescent
+    ctx.fillStyle = rg(ctx, cx, cy + 26, 2, ew * 1.1, [[0, 'rgba(240,130,110,0.16)'], [1, 'rgba(240,130,110,0)']]); ellipse(ctx, cx, cy + 26, ew * 1.1, 26); ctx.fill();
+    ctx.strokeStyle = col(S.dark, 0.22); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(xi + sd * 2, cy + 15); ctx.quadraticCurveTo(cx, cy + 2, xo - sd * 2, cy + 13); ctx.stroke();
+    // the opening
+    ctx.save(); ctx.beginPath(); up(); lo(); ctx.closePath(); ctx.fillStyle = '#e4d8cc'; ctx.fill(); ctx.clip();
+    const ix = cx + (e.lookX || 0) * 8 * w, iy = cy - (hU + hL) * 0.36;
+    ctx.fillStyle = rg(ctx, ix, iy, 2, 15 * sz, [[0, '#120804'], [0.36, '#120804'], [0.44, P.iris], [0.9, shade(P.iris, -0.3)], [1, '#0a0604']]); ellipse(ctx, ix, iy, 14.5 * sz * Math.min(1, w + 0.1), 14.5 * sz); ctx.fill();
+    ctx.fillStyle = lg(ctx, 0, cy - hU * 0.8, 0, cy - hL * 0.3, [[0, 'rgba(40,20,10,0.5)'], [1, 'rgba(40,20,10,0)']]); ctx.fillRect(cx - 60, cy - 40, 120, 50);
+    ctx.fillStyle = 'rgba(255,248,236,0.95)'; ellipse(ctx, ix + (Lt.x ?? 0.5) * 6, iy - 4, 3.8, 3.4); ctx.fill();
+    ctx.restore();
+    // lid crease above, lash line, three lashes at the outer corner, the lower lid edge
+    ctx.strokeStyle = col(S.dark, 0.32); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(xi + sd * 6, cy - 6); ctx.bezierCurveTo(cx - sd * ew * 0.4, cy - hU - 10, cx + sd * ew * 0.5, cy - hU - 9, xo + sd * 2, cy - 5); ctx.stroke();
+    ctx.strokeStyle = P.lashC || '#0c0606'; ctx.lineWidth = (P.lashW ?? 3) * 1.2; ctx.beginPath(); up(); ctx.stroke();
+    ctx.lineWidth = 2.2;
+    for (const [u, L] of [[0.7, 7], [0.84, 9], [0.97, 9]]) {
+        const px = bz(u, xi, cx - sd * ew * 0.45, cx + sd * ew * 0.5, xo), py = bz(u, cy + 4, cy - hU, cy - hU * 0.95, cy + 1);
+        const a = -Math.PI / 2 + sd * (0.5 + 0.6 * u);
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + Math.cos(a) * L * 0.6, py + Math.sin(a) * L * 0.6 - 1, px + Math.cos(a + sd * 0.35) * L, py + Math.sin(a + sd * 0.35) * L); ctx.stroke(); }
+    ctx.strokeStyle = col(S.dark, 0.5); ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(xo, cy + 1); lo(); ctx.stroke();
+}
+function pv3fKidMouth(ctx, P, e, fx, Lt, t, j, sm) {
+    const S = P.skin, mx = fx(46), mk = P.mouthK ?? 1, cw = (46 + 22 * sm + 6 * j) * 0.92, cyc = 124 - 14 * sm * mk, op = clamp(j / 0.2, 0, 1.3), dp = 16 + 22 * op;
+    const L = [mx - cw, cyc], R = [mx + cw, cyc + 1];
+    const top = () => { ctx.moveTo(L[0], L[1]); ctx.bezierCurveTo(mx - cw * 0.55, cyc + 8, mx + cw * 0.55, cyc + 8, R[0], R[1]); };
+    const bot = () => ctx.bezierCurveTo(mx + cw * 0.62, cyc + dp * 1.3, mx - cw * 0.62, cyc + dp * 1.3, L[0], L[1]);
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.beginPath(); top(); bot(); ctx.closePath(); ctx.fillStyle = rg(ctx, mx, cyc + dp * 0.6, 4, cw * 1.05, [[0, '#9a3a3c'], [0.7, '#6e2228'], [1, '#4e161c']]); ctx.fill();
+    ctx.save(); ctx.clip();
+    // the tongue, and a little of the top teeth (a soft band, no gaps)
+    ctx.fillStyle = rg(ctx, mx, cyc + dp * 1.05, 4, cw * 0.7, [[0, '#f29a98'], [0.7, '#dc7478'], [1, '#c45e66']]); ellipse(ctx, mx, cyc + dp * 1.05, cw * 0.6, dp * 0.5); ctx.fill();
+    ctx.fillStyle = lg(ctx, 0, cyc + 4, 0, cyc + 16, [[0, '#fbf5ec'], [1, '#e8dccc']]); ctx.beginPath(); ctx.moveTo(mx - cw * 0.62, cyc); ctx.bezierCurveTo(mx - cw * 0.3, cyc + 10, mx + cw * 0.3, cyc + 10, mx + cw * 0.62, cyc);
+    ctx.lineTo(mx + cw * 0.56, cyc + 12); ctx.bezierCurveTo(mx + cw * 0.25, cyc + 18, mx - cw * 0.25, cyc + 18, mx - cw * 0.56, cyc + 12); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(150,110,96,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(mx, cyc + 6); ctx.lineTo(mx, cyc + 16); ctx.stroke();
+    ctx.fillStyle = lg(ctx, mx - cw, 0, mx + cw, 0, [[0, 'rgba(60,14,18,0.6)'], [0.2, 'rgba(60,14,18,0)'], [0.8, 'rgba(60,14,18,0)'], [1, 'rgba(60,14,18,0.6)']]); ctx.fillRect(mx - cw, cyc - 4, cw * 2, dp * 1.4);
+    ctx.restore();
+    // upper lip (thin, with the bow), lower lip (fuller, with a highlight), inner edge ink, dimpled corners
+    ctx.fillStyle = lg(ctx, 0, cyc - 12, 0, cyc + 6, [[0, S.lip], [1, shade(S.lip, 0.2)]]);
+    ctx.beginPath(); ctx.moveTo(L[0], L[1]); ctx.bezierCurveTo(mx - cw * 0.6, cyc - 4, mx - 18, cyc - 10, mx - 8, cyc - 8); ctx.quadraticCurveTo(mx, cyc - 5, mx + 8, cyc - 8);
+    ctx.bezierCurveTo(mx + 18, cyc - 10, mx + cw * 0.6, cyc - 4, R[0], R[1]); ctx.bezierCurveTo(mx + cw * 0.55, cyc + 8, mx - cw * 0.55, cyc + 8, L[0], L[1]); ctx.closePath(); ctx.fill();
+    const lb = cyc + dp * 0.98;
+    ctx.fillStyle = lg(ctx, 0, lb - 4, 0, lb + 14, [[0, shade(S.lip, 0.1)], [0.5, S.lipL || S.lip], [1, S.lip]]);
+    ctx.beginPath(); ctx.moveTo(L[0], L[1]); ctx.bezierCurveTo(mx - cw * 0.62, cyc + dp * 1.3, mx + cw * 0.62, cyc + dp * 1.3, R[0], R[1]); ctx.bezierCurveTo(mx + cw * 0.62, lb + 18, mx - cw * 0.62, lb + 18, L[0], L[1]); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,225,210,0.28)'; ellipse(ctx, mx + (Lt.x ?? 0.5) * 8, lb + 7, cw * 0.3, 3.5); ctx.fill();
+    ctx.strokeStyle = col(shade(S.lip, 0.5), 0.5); ctx.lineWidth = 1.6; ctx.beginPath(); top(); bot(); ctx.closePath(); ctx.stroke();
+    ctx.strokeStyle = col(S.dark, 0.45); ctx.lineWidth = 2.6;
+    for (const [sd, p] of [[-1, L], [1, R]]) { ctx.beginPath(); ctx.moveTo(p[0] - sd * 2, p[1]); ctx.quadraticCurveTo(p[0] + sd * 8, p[1] - 4, p[0] + sd * 9, p[1] - 11); ctx.stroke(); }
+    ctx.fillStyle = rg(ctx, mx, lb + 24, 2, 30, [[0, col(S.dark, 0.3)], [1, col(S.dark, 0)]]); ellipse(ctx, mx, lb + 24, 34, 10); ctx.fill();
+    ctx.restore();
+}
+function pv3fWithKidFace(fn) { const e0 = ttEye, m0 = ttMouth; ttEye = pv3fHappyEye; ttMouth = pv3fKidMouth; try { return fn(); } finally { ttEye = e0; ttMouth = m0; } }
 const PV3F_MIA = Object.assign({}, PT_MIA, { teethIrr: 0, lashW: 3.4 });
-const PV3F_F9D_MIA = [[0, { smile: 1, cheek: 0.1, squint: 0.72, open: 1.55, jaw: 0.1, shut: 0.55, browUp: 0.55, lookX: 0.1, lookY: 0.05, yaw: 0.06, pitch: -0.04, roll: 0.05 }],
-    [0.12, { jaw: 0.17, shut: 0.45, pitch: -0.08, roll: 0.08 }, { shape: 'settle' }], [0.26, { jaw: 0.11, shut: 0.55, pitch: -0.04 }], [0.38, { jaw: 0.16, shut: 0.48, lookX: 0, yaw: 0.04 }]];
+const PV3F_F9D_MIA = [[0, { smile: 1, cheek: 0.5, jaw: 0.12, browUp: 0.55, lookX: 0.1, lookY: 0.05, yaw: 0.06, pitch: -0.04, roll: 0.05 }],
+    [0.12, { jaw: 0.2, pitch: -0.08, roll: 0.08 }, { shape: 'settle' }], [0.26, { jaw: 0.13, pitch: -0.04 }], [0.38, { jaw: 0.18, lookX: 0, yaw: 0.04 }]];
 shot(PV3F_T.r4, PV3F_T.look, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: 0, y: 0, z: 1.03, r: 0 }, v => v]]), F = PV3F_FRIEND_FACE, cf = bd2Flick(t, 3, 1);
     pv3PartyBg(ctx, cam, t, 'pv3f9dbg', { warm: 1, blur: 8, depth: 0.45, dy: -200, sc: 1.4, room: { guests: [0, 1, 2] } });
-    stCU(ctx, cam, { P: PV3F_MIA, ex: azEx(PV3F_F9D_MIA, lt, []), Lt: Object.assign({}, PT_LT.partyR, { k: 0.98 + 0.2 * (cf - 1) }), t, cx: F.cx, cy: F.cy - 95 + 8 * pv3fBounce(t, 1), s: 1.5, twist: 0.1, lean: 0.01, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 12), breathK: 1.2 });
+    pv3fWithKidFace(() => stCU(ctx, cam, { P: PV3F_MIA, ex: azEx(PV3F_F9D_MIA, lt, []), Lt: Object.assign({}, PT_LT.partyR, { k: 0.98 + 0.2 * (cf - 1) }), t, cx: F.cx, cy: F.cy - 95 + 8 * pv3fBounce(t, 1), s: 1.5, twist: 0.1, lean: 0.01, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 12), breathK: 1.2 }));
     soft(ctx, 'pv3f9dconf', 4, x => ptConfetti(x, t, { n: 16, seed: 616, warm: 1, a: 0.85 }));
-}, { post: { grade: 'rgba(230,150,100,0.2)', vig: 0.9, grain: 0.07, bloom: 0.06 }, name: 'F9d Mia laughing (where the friend\'s face will be)' });
+}, { post: { grade: 'rgba(235,145,95,0.26)', vig: 0.9, grain: 0.07, bloom: 0.06 }, name: 'F9d Mia laughing (where the friend\'s face will be)' });
 
 // ============================================================================ F10 · MATCH CUT: the friend's last look back (33.231-35.077)
 // The same place as Mia's face. He has turned round in the dust, the low sun behind him, a gold rim on his curls and
@@ -905,9 +1207,3 @@ function pv3fClapDraw(ctx, C, o = {}) {
     for (const i of order) { const h = C.hands[i];
         pv3HandDraw(ctx, C.V, { H, PL: h.PL }, { skin: o.skin || PT_SKIN, rim: o.rim || '#ffe0b0', forearm: { elbow: h.E, len: 0.42, r0: 2.3, r1: 2.8 }, light: o.light || [-0.6, -0.8] }); }
 }
-// TEMPLAB
-PT_LAB.pv3ft = (ctx, t, a) => { ctx.fillStyle = '#c8a070'; ctx.fillRect(0, 0, W, H); const P = Object.assign({}, a.who === 'mia' ? PT_MIA : PW_FRIEND, a.P || {});
-    stCU(ctx, { x: 0, y: 0, z: 1, r: 0 }, { P, ex: a.ex || {}, Lt: a.who === 'mia' ? PT_LT.partyR : PV3F_LT.sunset, t, cx: a.cx ?? 476, cy: a.cy ?? 820, s: a.s ?? 1.5, twist: a.tw ?? -0.08, armL: null, armR: a.arm || null }); };
-PT_LAB.pv3fw = (ctx, t, a) => { ctx.fillStyle = '#c8a070'; ctx.fillRect(0, 0, W, H); pv3fWaveHand(ctx, t, { wx: 540, wy: 1100, k: a.k ?? 14, mirror: a.m, th: a.th ?? -1, up: 1 }); };
-PT_LAB.pv3fc = (ctx, t, a) => { ctx.fillStyle = '#c8a070'; ctx.fillRect(0, 0, W, H); const C = pv3fClapPlace({ x: 540, y: 1100, k: a.k ?? 22, open: a.open ?? 0, az: a.az ?? 0.42, lean: a.lean }); pv3fClapDraw(ctx, C, { skin: ST_SKIN.maya });
-    ctx.fillStyle = '#f00'; for (const h of C.hands) { ctx.fillRect(h.Wr[0] - 4, h.Wr[1] - 4, 8, 8); ctx.fillRect(h.Ep[0] - 4, h.Ep[1] - 4, 8, 8); } };
