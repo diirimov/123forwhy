@@ -136,7 +136,7 @@ EX.atlas = function (key, LT, mode) {
     const s0 = EX.AS, [cw, ch] = EX.cell(), n = EX.PEOPLE.length, NP = EX.NPH, back = mode === 'back';
     return W4.cache('EX_atlas_' + key, cw * NP, ch * n, (x, AW, AH) => {
         EX.PEOPLE.forEach((q, i) => {
-            const P = C5.citizen(q.seed, { hebrew: true, female: q.f, elder: !!q.elder, child: !!q.child }), k = q.child ? 0.78 : 1;
+            const P = Object.assign(C5.citizen(q.seed, { hebrew: true, female: q.f, elder: !!q.elder, child: !!q.child }), { robeHang: 1 }), k = q.child ? 0.78 : 1;
             for (let j = 0; j < NP; j++) {
                 const cx = j * cw + cw / 2, cy = (i + 1) * ch - 16 * s0;
                 const o = { k, kz: back ? -0.07 : 0.07, ph: j / NP, swing: 1 };
@@ -340,7 +340,7 @@ EX.shotE1 = function (ctx, t, lt) {
     // Moses, sharp, his long shadow thrown back toward Egypt
     const sM = 0.93, xM = 540 + (-104 - camX) * sM, yM = hy + Hc * sM;
     EX.feetShadow(ctx, xM, yM, sM, 0.5, 1.1);
-    EX.figure(ctx, 'moses1', xM, yM, sM, c => QT.humanLive(c, xM, yM, sM, C5.moses, EX.e1.moses, LT, t, { live: { seed: 7, gazeAmt: 0.35 }, wind: 0.25, props: (cc, K, arms, st) => {
+    EX.figure(ctx, 'moses1', xM, yM, sM, c => QT.humanLive(c, xM, yM, sM, Object.assign({}, C5.moses, { robeHang: 1 }), EX.e1.moses, LT, t, { live: { seed: 7, gazeAmt: 0.35 }, wind: 0.25, props: (cc, K, arms, st) => {
         if (st !== 'back') return; const A_ = arms.R;
         C5.staff(cc, C5.grip(A_, K.D.hand), EX.e1.staffAng(t), 930, { L: LT.L, glow: 0.3 * EX.hit(t, 61.459, 0.35), w: 14 });
     } }), { a: 0.38, k: -0.3, skew: -0.1, blur: 5, c: 'rgb(86,56,74)' });
@@ -352,7 +352,7 @@ EX.shotE1 = function (ctx, t, lt) {
 EX.e1mid = function (x, t, lt, camX, LT) {
     const hy = EX.HY1, Hc = EX.HC1, v = EX.V1, c0 = EX.e1camX(0);
     const at = (X0, s) => [540 + ((X0 - 540) / s + c0 - camX) * s, hy + Hc * s];
-    const fig = (P, s, X0, poseFn, props, live = {}) => { const [X, Y] = at(X0, s); EX.feetShadow(x, X, Y, s, 0.4); HU.drawLive(x, X, Y, s, P, poseFn, LT.Lt, t, { L: LT.L, live: Object.assign({ seed: (P.seed || 1) * 0.13 }, live), props }); return [X, Y]; };
+    const fig = (P, s, X0, poseFn, props, live = {}) => { P = Object.assign({}, P, { robeHang: 1 }); const [X, Y] = at(X0, s); EX.feetShadow(x, X, Y, s, 0.4); HU.drawLive(x, X, Y, s, P, poseFn, LT.Lt, t, { L: LT.L, live: Object.assign({ seed: (P.seed || 1) * 0.13 }, live), props }); return [X, Y]; };
     const kz = s => Hc * s / EX.FC;
     // Ezra with a lamb in his arms (far left), grinning down at it
     const sE = 0.55;

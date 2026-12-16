@@ -216,6 +216,12 @@ C5.robeLook = (look) => Object.assign({}, look, { tex: 'linen', texA: 0.22, texS
         const hemY = Math.max(lowL[1], lowR[1]) - 6;
         const hemL = [Math.min(lowL[0], lowR[0]) - 26 + sway * 0.4, hemY], hemR = [Math.max(lowL[0], lowR[0]) + 26 + sway, hemY];
         const kL = outer(L, 1, -1, 4), kR = outer(R, 1, 1, 4);
+        if (P.robeHang) {   // walking: the wool hangs from the hips to the hem, a striding knee only nudges it (no vase)
+            const hpL = at(-D.T[1][1] - 14, 0), hpR = at(D.T[1][1] + 14, 0), cx = (hemL[0] + hemR[0]) / 2;
+            const hang = (k, hp, hm) => { const u = clamp((k[1] - hp[1]) / Math.max(1, hm[1] - hp[1])), xs = lerp(hp[0], hm[0], u), sd = Math.sign(hm[0] - cx) || 1, lim = 10 * D.k;
+                if ((k[0] - xs) * sd > lim) k[0] = xs + sd * lim; };
+            hang(kL, hpL, hemL); hang(kR, hpR, hemR);
+        }
         const shL = at(-(D.shX + 10 * D.k), D.shLy + 2 * D.k), shR = at(D.shX + 10 * D.k, D.shLy + 2 * D.k);
         const nkL = at(-D.neckW * 1.25, D.neckLy - 2 * D.k), nkR = at(D.neckW * 1.25, D.neckLy - 2 * D.k), nkF = at(0, D.neckLy - 22 * D.k);
         const outline = [nkL, shL, at(-D.T[5][1] - 12, 128 * D.k), at(-D.T[3][1] - 12, 66 * D.k), at(-D.T[1][1] - 14, 0), kL, hemL, [(hemL[0] + hemR[0]) / 2, hemY + 6], hemR, kR, at(D.T[1][1] + 14, 0), at(D.T[3][1] + 12, 66 * D.k), at(D.T[5][1] + 12, 128 * D.k), shR, nkR, nkF];
