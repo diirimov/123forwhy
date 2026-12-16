@@ -256,16 +256,19 @@ F5.shot(8.0597, 9.4030, (ctx, t, lt, dur) => {
 // a low angle across the terrace: he watches the river; on the clap (10.299) his eyes come to us, the head follows.
 // Closer (10.746, hook pass 2): the chin lifts; on the clap (11.194) the refusal: the shoulder leads, the elbow lifts,
 // the forearm swings up, the wrist trails and sets, the fingers open last (palm out); on 11.70 he turns away.
+// he keeps the crook of the hook shot in his left hand, resting on his shoulder (the same grip as S1)
+OP.crookArm = { w: K => K.at(-22, 104), hand: 'grip', bend: 1, front: true, ha: 0.25 };
+OP.crookProps = (L, t) => (c, K, arms, st) => { if (st === 'back') OP.heqa(c, C5.grip(arms.L, K.D.hand), -0.4 + 0.02 * Math.sin(t * 1.3), 300, L, -1); };
 OP.phA = t => {
     const look = smooth(clamp((t - 10.24) / 0.42)), eyes = smooth(clamp((t - 10.20) / 0.16));
-    return { yaw: lerp(-0.35, -0.12, look), lean: -0.03, hipY: -442, armL: { w: [-92, -392], hand: 'relax', bend: 1 }, armR: { w: [92, -394], hand: 'relax', bend: -1, ha: 0.1 },
+    return { yaw: lerp(-0.35, -0.12, look), lean: -0.03, hipY: -442, armL: OP.crookArm, armR: { w: [104, -404], hand: 'relax', bend: -1, ha: 0.15 },
         head: { ex: { yaw: lerp(-0.5, -0.04, look), pitch: lerp(0.06, -0.1, look), lookX: lerp(-0.75, 0.02, eyes), lookY: lerp(0.3, 0.0, eyes), smile: 0.1, browDown: 0.3 * look, squint: 0.15 + 0.15 * look, press: 0.3 * look } } };
 };
 OP.phB = t => {
     const lift = smooth(clamp((t - 10.75) / 0.26)), stop = smooth(clamp((t - 11.12) / 0.2)), open = smooth(clamp((t - 11.26) / 0.16)), away = smooth(clamp((t - 11.72) / 0.5)), eyes = smooth(clamp((t - 11.66) / 0.14));
     const handUp = [lerp(92, 150, stop), lerp(-394, -720, stop)];
     return { yaw: lerp(-0.1, -0.05, stop) + 0.5 * away, lean: -0.03 - 0.02 * stop, shrug: 0.25 * stop * (1 - away), hipY: -442,
-        armL: { w: [-92, -392], hand: 'relax', bend: 1 },
+        armL: OP.crookArm,
         armR: { w: [lerp(handUp[0], 84, away), lerp(handUp[1], -392, away)], hand: open > 0.5 && away < 0.5 ? 'open' : 'relax', bend: stop > 0.3 && away < 0.6 ? 1 : -1, front: true, ha: lerp(0.4, -0.3, open) * (1 - away) },
         head: { ex: { yaw: lerp(0, -0.1, stop) + 0.55 * away, pitch: -0.14 * lift + 0.06 * away, roll: 0.03 * lift, lookX: lerp(0.02, 0.6, eyes), lookY: -0.02 + 0.1 * away, browDown: 0.5 * stop, squint: 0.2 + 0.2 * stop, press: 0.5 * stop, frown: 0.2 * stop, smile: 0.1 * (1 - stop) } } };
 };
@@ -274,7 +277,7 @@ F5.shot(9.4030, 10.7463, (ctx, t, lt, dur) => {
     egWorldBlur(ctx, cam, t, Object.assign({ front: () => -3000, zNear: cam.z + 120, ominous: 0.35 }, EGO, { sunX: 200, sunH: 330 }), 3);
     egTerrace(ctx, t, { y: 1620 });
     const s = 2.25 - 0.03 * p;
-    OP.fig(ctx, 640 - 12 * p, 760 + 755 * s, s, C4.pharaoh, OP.phA, LT_RED, t, { live: { seed: 7, gazeAmt: 0.4 } });
+    OP.fig(ctx, 640 - 12 * p, 760 + 755 * s, s, C4.pharaoh, OP.phA, LT_RED, t, { live: { seed: 7, gazeAmt: 0.4 }, props: OP.crookProps(OP.L(LT_RED), t) });
     egFgColumn(ctx, 40, 200, 40, 1950, t);
     egRedGlow(ctx, 400, 1920, 1200, 0.6);
     egDust(ctx, t, 23, 22, 0, 200, W, 1100, '#ffd0a0', 0.25);
@@ -283,7 +286,7 @@ F5.shot(10.7463, 12.5373, (ctx, t, lt, dur) => {
     const p = lt / dur, cam = egCam({ x: 300, z: -150, h: 96, f: 1100, hy: 700 });
     egWorldBlur(ctx, cam, t, Object.assign({ front: () => -3000, zNear: cam.z + 110, ominous: 0.45 + 0.2 * p }, EGO, { sunX: 640, sunH: 220 }), 4);
     const s = 3.2, away = smooth(clamp((t - 11.72) / 0.5));
-    OP.fig(ctx, 430 - 40 * away + 8 * p, 700 + 755 * s, s, C4.pharaoh, OP.phB, LT_RED, t, { live: { seed: 7, gazeAmt: 0.4, over: 1.2 } });
+    OP.fig(ctx, 430 - 40 * away + 8 * p, 700 + 755 * s, s, C4.pharaoh, OP.phB, LT_RED, t, { live: { seed: 7, gazeAmt: 0.4, over: 1.2 }, props: OP.crookProps(OP.L(LT_RED), t) });
     egRedGlow(ctx, 640, 1920, 1200, 0.65);
     egDust(ctx, t, 37, 22, 0, 200, W, 1100, '#ffd0a0', 0.25);
 }, { grade: 'rgba(60,20,40,0.22)', grain: 0.07, vig: 0.8 });
