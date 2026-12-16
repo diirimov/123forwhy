@@ -1,4 +1,41 @@
-# PTSD V3, direction A: THE OLD MAGIC ("The Skipped Beat"), 18.0 s prototype
+# PTSD V3, direction A: THE OLD MAGIC. 18.0 s prototype, **Revision 2**
+
+> **Revision 2 (2026-12-16, after the independent critic's review).** Draft 1 is kept unchanged in
+> `draft1/PTSD_MUSIC_V3_A_OLD_MAGIC_draft1.wav` (with `song_draft1.py` and its sync JSON). The critic found A, B
+> and C too alike: the same key, the same Gm–E♭–D harmony and bass notes, the same Tetanus kick in G, swing 0.54, and the same
+> "heartbeat stop" form. Revision 2 changes:
+> 1. **No heartbeat sound at all.** The stop and both lub-dubs are gone. The kick never stops. Bar 5 is now **tutti
+>    snap stabs**: G–D, G–E♭, B♭–G played by kick (+ an extra kick on each "DUB"), cajón, bass, pizzicato chords,
+>    both fiddles and the recorder together. Beat 4 is a D7 run (D5 C5 A4 F♯4) with a tabor + conga drive into the drop.
+> 2. **New harmony:** Gm | Cm (A♭ passing chord) D7(♭9), replacing Gm | E♭ D. Bass notes: G1/D2, C2/G1, A♭1/E♭2, D2/A1.
+>    **New answer rhythm:** a one-16th pickup (C5 on the last "a" of the call bar), then E♭5(0,2) D5(2,2) and the
+>    **held C5 landing on beat 2** (4,5), which turns into the 7th of D7. Then E♭5(10,2) D5(12,1) F♯5(13,3) over D7♭9.
+>    The call got rests: D5 and E♭5 are now 8ths (2 sixteenths) and G5 is 4 sixteenths, so the snaps bounce ("ba-DA . ba-DA . ba-DAAA").
+> 3. **Drop bass = off-beat 8ths + pop on the "a"** (no rolling 16ths); the drop's pedal notes also get the pop timbre.
+> 4. The climb's high B♭5/E♭6 are gone: the stab bar sits in the hook's own register (top G5).
+> 5. **Drone removed.** The low-octave fiddle and pizz were also lowered (−2 and −2.5 dB) and the lead's reverb sends cut 2–3 dB.
+> 6. **Different kit and feel:** Dancing Plague club kick (47 Hz, τ 0.26 s, faded end) layered with a VCSL **cajón bass**
+>    hit on every kick; **swing 0.56**.
+> Also: the dulcimer now answers *inside* the lead's held notes (under G5 at pos 11–12, and A♭4–C5 on the A♭ chord).
+>
+> | Revision 2 measurement | Value |
+> |---|---|
+> | Integrated / true peak | −13.00 LUFS / −1.45 dBTP (limiter GR max 2.5 dB, p99 0.7 dB) |
+> | Grit median / worst | −25.6 / −22.9 dB |
+> | Pitch vs score | recorder median 0 c (35 notes, max 20 c of scoop/vibrato), fiddle median 0 c |
+> | Clicks / NaN | 0 / none |
+> | Loudness per bar | −15.6 −14.6 −14.2 −13.2 \| stabs −12.6 \| drop −12.5 −11.2 −13.3 −11.5 \| tail −14.3 |
+> | Sub band on-beat vs off-beat 8th | hook −13…−14 vs −0.2…−1.9 dB; drop −12…−13.5 vs −0.6…−2 dB (**off-beats about 11 dB louder**, Tetanus 9) |
+> | Kick | stem sub bloom > 360 ms to −12 dB. The study's mix-level "bloom" now reads 56–60 ms because the peak it finds is the louder off-beat bass |
+> | Mid-space (250–2.5k rests) | hook 0.02, drop 0.05 (draft 1: 0.05 / 0.03; Tetanus 0.06–0.11). The lead is still near-legato |
+> | Octaves 2k / 4k / 8k | −16.7 / −22.2 / −25.9 dB |
+> | Bass octave jumps | 0 |
+>
+> Revision 2 weaknesses: the mids are still denser than Tetanus's (the lead pair carries almost all of the 250 Hz–2.5 kHz band).
+> The drop alternates bar loudness (call bars −12.5/−13.3, answer bars −11.2/−11.5) because the held answer notes are
+> louder. The stab bar is a strong, Tetanus-like device, so check that it does not read as a "stop-start" gimmick.
+> Everything below this box describes **draft 1** and is kept for the record.
+
 
 **File:** `../PTSD_MUSIC_V3_A_OLD_MAGIC.wav`: 18.000 s, 48 kHz / 24-bit stereo, −13.0 LUFS integrated, −1.45 dBTP.
 Sync data: `PTSD_MUSIC_V3_A_SYNC.json` (sections, kicks, claps, stop, heartbeats, every lead note).

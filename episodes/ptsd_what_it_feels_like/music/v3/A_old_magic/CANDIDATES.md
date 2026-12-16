@@ -81,3 +81,13 @@ Changes for the prototype (from the C1 sketch): shaker and riq lowered (8 kHz oc
 A build bar transposes the snap cell onto D (D5→A5, D5→B♭5, F♯5 held). Then comes **a one-beat stop, the
 skipped heartbeat**, with only two soft "lub-dub" thumps. The drop has rolling off-beat 16th bass, pizzicato "pah" chords,
 tambourine, the dulcimer doubling the lead an octave below, and a fiddle answer in the gaps.
+
+---
+
+## Revision 2 (after the critic's review, 2026-12-16)
+The critic scored A highest (danceability 8, hook 8, bass 8) but distinctness only 6. All three directions had converged on
+G minor, Gm–E♭–D with the same bass notes, the Tetanus kick in G, swing 0.54, a "heartbeat stop" at about 7–8.8 s, and the same
+3-3-2-4 answer rhythm as C. A keeps the Kuru/Tetanus identity and changes the rest: harmony Gm | Cm (A♭) D7♭9;
+a new answer with a pickup and its held note on beat 2; no heartbeat sounds (the stop became a bar of tutti snap stabs while the kick
+keeps going); off-beat-8th bounce bass in the drop; no drone; DP kick + cajón; swing 0.56; the snaps shortened to 8ths
+so the call breathes. Draft 1 is kept in `draft1/`. Details and measurements are in README.md.

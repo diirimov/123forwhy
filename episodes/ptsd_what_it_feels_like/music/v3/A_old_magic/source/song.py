@@ -1,14 +1,14 @@
-"""PTSD V3, direction A: THE OLD MAGIC / "The Skipped Beat". An 18.0 s prototype.
+"""PTSD V3, direction A: THE OLD MAGIC. 18.0 s prototype, REVISION 2 (draft 1 kept in ../draft1/).
 
-G minor (harmonic-minor F#, Phrygian Ab), 136 BPM, 4/4, light swing 0.54. Bar = 1.7647 s.
+G minor, harmony Gm | Cm (Ab) D7(b9), 136 BPM, 4/4, swing 0.56. Bar = 1.7647 s.
 
-  bars 0-1  0.00- 3.53  HOOK      recorder hook from sample 0 over kick, bounce bass, riq, clap, shaker, drone
+  bars 0-1  0.00- 3.53  HOOK      recorder hook from sample 0 over DP kick + cajon, bounce bass, riq, clap, shaker
   bars 2-3  3.53- 7.06  HOOK+     fiddle joins in unison; conga tumbao, frame drum; cadence variant
-  bar  4    7.06- 8.82  CLIMB     the snap cell on D (D5>A5, D5>Bb5, F#5>Eb6), rolling bass, tabor roll;
-                                  beat 4 = ONE-BEAT STOP ("the skipped beat"): only a soft lub-dub
-  bars 5-8  8.82-15.88  DROP      full band: hook x2 with fiddle unison + low octave, dulcimer, pizz 'pah' chords,
-                                  rolling off-beat 16th bass, tambourine, the band answering in the gaps
-  bar  9   15.88-18.00  FINAL HIT G minor hit + ring-out; one last soft heartbeat; fade over the last 0.25 s
+  bar  4    7.06- 8.82  STABS     the snap cell as tutti band stabs (G-D, G-Eb, Bb-G on kick + cajon + bass + pizz +
+                                  fiddles + recorder), kick never stops; beat 4 = D7 run + tabor/conga drive
+  bars 5-8  8.82-15.88  DROP      full band: hook x2, fiddle unison + low octave, off-beat bounce bass with pops,
+                                  pizz 'pah' chords, tambourine, dulcimer answers inside the held notes
+  bar  9   15.88-18.00  FINAL HIT G minor hit + ring-out; fade over the last 0.25 s
 
     python3 song.py            -> ../../PTSD_MUSIC_V3_A_OLD_MAGIC.wav (+ ../PTSD_MUSIC_V3_A_SYNC.json)
     python3 song.py --stems D  -> also writes the gained stems to D (for QA)
@@ -27,13 +27,13 @@ OUT_SYNC = os.path.normpath(os.path.join(HERE, "..", "PTSD_MUSIC_V3_A_SYNC.json"
 BPM, SWING, DUR = 136.0, 0.56, 18.0
 
 # ------------------------------------------------------------------ themes  (pos16, len16, note)   -- Revision 2
-CALL = [(0, 1, "G4"), (1, 3, "D5"), (4, 1, "G4"), (5, 3, "Eb5"), (8, 1, "Bb4"), (9, 4, "G5"),
+CALL = [(0, 1, "G4"), (1, 2, "D5"), (4, 1, "G4"), (5, 2, "Eb5"), (8, 1, "Bb4"), (9, 4, "G5"),
         (15, 1, "C5")]                                               # rest, then a one-16th pickup into the answer
 # answer: lands on beat 1, HELD note lands on beat 2 (C5 over Cm, held into D7b9 as its 7th), b9 Eb, F# held
 ANSWER = [(0, 2, "Eb5"), (2, 2, "D5"), (4, 5, "C5"), (10, 2, "Eb5"), (12, 1, "D5"), (13, 3, "F#5")]
 CADENCE = [(0, 2, "Eb5"), (2, 2, "D5"), (4, 4, "C5"), (8, 1, "Bb4"), (9, 1, "A4"), (10, 2, "F#4"), (12, 4, "G4")]
 # bar 5: the snap cell as a tutti stab figure (lead + kick + bass + pizz + fiddle), then a D7 pickup run
-STABS = [(0, 1, "G4"), (1, 3, "D5"), (4, 1, "G4"), (5, 3, "Eb5"), (8, 1, "Bb4"), (9, 3, "G5"),
+STABS = [(0, 1, "G4"), (1, 2, "D5"), (4, 1, "G4"), (5, 2, "Eb5"), (8, 1, "Bb4"), (9, 2, "G5"),
          (12, 1, "D5"), (13, 1, "C5"), (14, 1, "A4"), (15, 1, "F#4")]
 FINAL = [(0, 2, "Eb5"), (2, 2, "D5"), (4, 4, "C5"), (8, 1, "Eb5"), (9, 1, "D5"), (10, 1, "C5"), (11, 1, "Bb4"),
          (12, 2, "A4"), (14, 2, "F#4")]
@@ -49,11 +49,11 @@ ROOT = {"Gm": ("G1", "D2"), "Cm": ("C2", "G1"), "Ab": ("Ab1", "Eb2"), "D7": ("D2
 TRIAD = {"Gm": ["G3", "Bb3", "D4"], "Cm": ["G3", "C4", "Eb4"], "Ab": ["Ab3", "C4", "Eb4"],
          "D7": ["F#3", "C4", "Eb4"]}          # D7(b9) without root: F#-C-Eb
 SECTIONS = [(0, "HOOK"), (2, "HOOK+"), (4, "TUTTI SNAP STABS (drive)"), (5, "DROP"), (9, "FINAL HIT")]
-LEVELS = {"kick": -12.0, "bass": -13.0, "recorder": -14.3, "fiddle": -17.5, "fiddle_lo": -22.5,
-          "dulcimer": -22.0, "pizz": -22.5, "clap": -21.5, "frame": -25.0, "riq": -24.5, "conga": -23.5,
+LEVELS = {"kick": -12.0, "bass": -13.0, "recorder": -14.3, "fiddle": -17.5, "fiddle_lo": -24.5,
+          "dulcimer": -22.0, "pizz": -25.0, "clap": -21.5, "frame": -25.0, "riq": -24.5, "conga": -23.5,
           "shaker": -30.5, "tamb": -27.5, "tabor": -25.0, "cajon": -23.0}
 GAINS = {"boom": -9.0}
-SENDS = {"recorder": (-12, -20), "fiddle": (-13, -20), "fiddle_lo": (-14, None), "dulcimer": (-12, -20),
+SENDS = {"recorder": (-15, -22), "fiddle": (-15, -22), "fiddle_lo": (-14, None), "dulcimer": (-12, -20),
          "pizz": (-14, None), "clap": (-15, -12), "frame": (None, -14), "riq": (None, -18),
          "conga": (None, -16), "tabor": (-16, -12), "tamb": (None, -18), "cajon": (None, -18)}
 
@@ -108,7 +108,6 @@ def build(s):
     for b in range(5, 9):
         for p in (2, 6, 10, 14):
             pz.append((b * 16 + p, [nm(x) for x in TRIAD[chord_at(b, p)]], 1.0))
-        pz.append((b * 16 + 15, [nm(x) for x in TRIAD[chord_at(b, 15)]], 0.55))
     pz.append((9 * 16, [nm("G2"), nm("D3"), nm("G3"), nm("Bb3")], 1.25))
     s.pizz(pz, vel=0.55)
 
@@ -196,7 +195,7 @@ def main():
     t = np.arange(len(mix)) / B.SR
     pts_t = [0, s.T(2, 0) - 0.05, s.T(2, 0) + 0.05, s.T(4, 0) - 0.05, s.T(4, 0) + 0.05, s.T(5, 0) - 0.03,
              s.T(5, 0) + 0.02, DUR]
-    pts_g = [-2.0, -2.0, -1.3, -1.3, -1.6, -1.1, 0.0, 0.0]
+    pts_g = [-2.0, -2.0, -1.3, -1.3, -2.4, -1.8, 0.0, 0.0]
     mix = mix * B.D.db(np.interp(t, pts_t, pts_g))[:, None]
     out, info = B.master(mix, -13.0, ceiling=-1.45, fade_out=0.25)
     B.write(OUT_WAV, out)

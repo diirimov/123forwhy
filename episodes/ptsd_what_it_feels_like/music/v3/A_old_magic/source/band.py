@@ -165,7 +165,7 @@ class Song:
         self.kicks.append(t)
         if self.kick_model == "dp":
             # Dancing Plague club kick (47 Hz tail, tau 0.26 s) with a faded end (the original cuts at 0.5 s)
-            y = DP.club_kick(vel, long=True)
+            y = DP.club_kick(vel, long=False)
             k = int(0.08 * SR)
             y[-k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
         else:
