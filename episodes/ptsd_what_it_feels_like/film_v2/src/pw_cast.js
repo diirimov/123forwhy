@@ -473,6 +473,7 @@ function pwDuo(ctx, t, o = {}) {
     const ef = o.ef || Object.assign({}, PW_EX.nervF, { yaw: -0.1, roll: -0.05, lookX: -0.12 });
     // the hand lies over the soldier's far shoulder (his right, screen left); the arm runs behind his neck to the friend's shoulder
     const Gs = st2TorsoPts(PW_SOLDIER, { twist: 0.06 }), Gf = st2TorsoPts(PW_FRIEND, { twist: -0.12 });
+    if (A.armR === undefined) A.armR = { hand: [Gs.R.joint[0] + 4, 600], ang: Math.PI / 2 + 0.02, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: o.solBend ?? 0.2 };
     const sh0 = st2Pt(A, Gs.L.sh[0] + 40, Gs.L.sh[1] + 78), lf = o.lift || 0, sh = [sh0[0] + 70 * lf * A.s, sh0[1] - 110 * lf * A.s], to = st2Pt(B, Gf.L.joint[0] + 30, Gf.L.joint[1] + 10), hs = A.s;
     const ho = Object.assign({ press: o.press ?? 0.35, t, to }, o.hand || {});
     pwHandOnShoulder(ctx, sh[0], sh[1], hs, 0.05, Object.assign({}, ho, { pass: 'arm' }));

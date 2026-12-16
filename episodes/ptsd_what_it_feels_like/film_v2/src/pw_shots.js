@@ -115,11 +115,14 @@ function pwAsh(ctx, t, o) { if (typeof pwWarAsh === 'function') pwWarAsh(ctx, t,
 function pwSmoke(ctx, t, o) { if (typeof pwWarSmoke === 'function') pwWarSmoke(ctx, t, o); }
 // daylight through dust with the fire on one side
 function pwDayLight(ctx, t, o = {}) {
-    const f = pwFire(t, o.sd || 0) * (o.fire ?? 1), fx = o.fx ?? 1180, fy = o.fy ?? 760;
-    bd2Light(ctx, o.amb || '#a89c88', [{ x: o.sx ?? 300, y: o.sy ?? 300, r: 1500, c: '#fff0d4', k: o.sun ?? 0.5 }, { x: fx, y: fy, r: o.fr ?? 1100, c: '#ff8a3c', k: 0.5 * f }].concat(o.more || []), { bloom: false });
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, fx, fy, 0, o.fr ?? 1100, [[0, `rgba(255,130,50,${0.2 * f})`], [1, 'rgba(255,130,50,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
+    const f = pwFire(t, o.sd || 0) * (o.fire ?? 1), fx = o.fx ?? -60, fy = o.fy ?? 900;
+    bd2Light(ctx, o.amb || '#7e848e', [{ x: o.sx ?? 620, y: o.sy ?? 100, r: 1500, c: '#e6ecf6', k: o.sun ?? 0.4 }, { x: fx, y: fy, r: o.fr ?? 1100, c: '#ff8a3c', k: 0.62 * f },
+        { x: o.px ?? 500, y: o.py ?? 860, r: o.pr ?? 620, c: '#ffc890', k: (o.face ?? 0.42) * (0.7 + 0.3 * f) }].concat(o.more || []), { bloom: false });
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, fx, fy, 0, (o.fr ?? 1100) * 0.7, [[0, `rgba(255,130,50,${0.12 * f})`], [1, 'rgba(255,130,50,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
 }
-const PW_GRADE = 'rgba(214,170,110,0.24)';
+const PW_GRADE = 'rgba(190,160,130,0.2)';
+function pwStreetLight(ctx, cam, t, o = {}) { bd2Light(ctx, PW_WAR.AMB, pwWarLights(cam, Object.assign({ t, depthBack: 0.6 }, o)).concat(o.more || [])); }
+function pwFgSoft(ctx, cam, t, o = {}) { soft(ctx, 'pwfg', 4, x => layer(x, cam, 1.4, () => pwWarFg(x, t, o))); }
 
 // ---------------------------------------------------------------- W1: the street. He is there, in uniform, five years younger
 const PW_W1_S = [[0, { browIn: 0.55, browUp: 0.3, lookX: -0.55, lookY: -0.12, yaw: -0.24, roll: -0.03, press: 0.4, open: 1.1, pupil: 0.2 }],
@@ -128,13 +131,13 @@ const PW_W1_S = [[0, { browIn: 0.55, browUp: 0.3, lookX: -0.55, lookY: -0.12, ya
     [1.74, { yaw: 0.25, lookX: 0.58, jaw: 0.08, browIn: 0.7, wide: 0.3 }]];
 shot(PT_T.mem, PT_T.w2, (ctx, lt, t, dur) => {
     const u = lt / dur, cam = stCam([[0, { x: -46, y: 30, z: 1.0, r: -0.006 }], [dur, { x: 34, y: 0, z: 1.1, r: 0 }]], lt, t, 0.003);
-    pwBg(ctx, cam, t, 'w1bg', { war: { dust: 0.35, calm: 1 } });
-    layer(ctx, cam, 0.8, () => pwSmoke(ctx, t, { y: 760, h: 520, a: 0.3, seed: 3 }));
+    pwBg(ctx, cam, t, 'w1bg', { war: { dust: 0.3 } });
+    layer(ctx, cam, 1, () => pwSmoke(ctx, t, { y: 1500, h: 500, a: 0.22, seed: 5 }));
     const walk = Math.sin(lt * 5.2), sx = lerp(520, 590, smooth(u));
-    stCU(ctx, cam, { P: PW_SOLDIER, ex: azEx(PW_W1_S, lt, [0.3, 1.4]), Lt: PW_LT.dustR, t, cx: sx, cy: 800 + 7 * Math.abs(walk) * (1 - smooth(clamp((lt - 0.8) / 0.4))), s: 0.98, twist: lerp(-0.1, 0.12, smooth(clamp((lt - 0.7) / 0.5))), lean: 0.015 * walk * (1 - u), breathK: 1.4 });
-    layer(ctx, cam, 1.25, () => { if (typeof pwWarFg === 'function') pwWarFg(ctx, t, {}); });
-    pwDayLight(ctx, t, { fx: 1160, fy: 700 });
-    layer(ctx, cam, 1.4, () => pwAsh(ctx, t, { n: 46, k: 1, wind: 0.5 }));
+    stCU(ctx, cam, { P: PW_SOLDIER, ex: azEx(PW_W1_S, lt, [0.3, 1.4]), Lt: PW_LT.dustR, t, cx: sx, cy: 860 + 7 * Math.abs(walk) * (1 - smooth(clamp((lt - 0.8) / 0.4))), s: 0.98, twist: lerp(-0.1, 0.12, smooth(clamp((lt - 0.7) / 0.5))), lean: 0.015 * walk * (1 - u), breathK: 1.4 });
+    pwFgSoft(ctx, cam, t);
+    pwAsh(ctx, t, {});
+    pwStreetLight(ctx, cam, t, { more: [{ x: sx, y: 900, r: 560, c: '#ffcc98', k: 0.5 }] });
     flash(ctx, 0.75 * Math.exp(-lt / 0.2), '222,200,170');
 }, { post: { grade: PW_GRADE, vig: 0.85, grain: 0.075, bloom: 0.1 }, name: 'W1 five years earlier: the street' });
 
@@ -149,8 +152,8 @@ shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
     layer(ctx, cam, 0.7, () => pwSmoke(ctx, t, { y: 500, h: 700, a: 0.34, seed: 9 }));
     const ex = azEx(PW_W2_S, lt, [0.42]);
     stCU(ctx, cam, { P: PW_SOLDIER, ex, Lt: PW_LT.dustR, t, cx: 520, cy: 830, s: 1.85, twist: 0.08, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 7), breathK: 1.8 });
-    pwDayLight(ctx, t, { fx: 1150, fy: 800, fr: 1300, fire: 1.25, amb: '#9e917e' });
-    layer(ctx, cam, 1.5, () => pwAsh(ctx, t, { n: 30, k: 1.5, wind: 0.6 }));
+    pwDayLight(ctx, t, { fire: 1.25, px: 520, py: 830, pr: 700, face: 0.5 });
+    pwAsh(ctx, t, { n: 40, big: 1 });
 }, { post: { grade: PW_GRADE, vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'W2 afraid' });
 
 // ---------------------------------------------------------------- W3: his friend. The hand lands on his shoulder on the downbeat (6.957 s)
@@ -173,8 +176,8 @@ shot(PT_T.friend, PT_T.friendCU, (ctx, lt, t, dur) => {
     layer(ctx, cam, 1, () => pwDuo(ctx, t, { Lt: PW_LT.dustR, lift, press: 0.25 + 0.5 * land + 0.25 * smooth(clamp((lt - PW_LAND - 0.5) / 0.3)) * (0.5 + 0.5 * Math.sin((lt - PW_LAND) * 5)),
         sol: { y: 1300 + 9 * land, lean: 0.02 + 0.02 * land, twist: 0.06 + 0.07 * smooth(clamp((lt - PW_LAND) / 0.4)) }, fri: { x: 800 + 130 * step, y: 1246 + 10 * step },
         es: azEx(PW_W3_S, lt, [PW_LAND + 0.2, 1.5]), ef: azEx(PW_W3_F, lt, [0.2, 1.3]) }));
-    pwDayLight(ctx, t, { fx: 1200, fy: 700, amb: '#aea08a' });
-    layer(ctx, cam, 1.5, () => pwAsh(ctx, t, { n: 28, k: 1.3, wind: 0.5 }));
+    pwDayLight(ctx, t, { px: 560, py: 1000, pr: 800, face: 0.5 });
+    pwAsh(ctx, t, { n: 40 });
 }, { post: { grade: PW_GRADE, vig: 0.85, grain: 0.075, bloom: 0.1 }, name: 'W3 the hand on his shoulder' });
 
 // ---------------------------------------------------------------- W4: the friend's face. "We go home together." Then he hears it first
@@ -189,28 +192,27 @@ shot(PT_T.friendCU, PT_T.blast, (ctx, lt, t, dur) => {
     layer(ctx, cam, 0.7, () => pwSmoke(ctx, t, { y: 480, h: 700, a: 0.3, seed: 12 }));
     const ex = azEx(PW_W4_F, lt, [0.3]); ex.jaw = (ex.jaw || 0) + stSpeak(lt, 0.08, 0.86, 0.2, 11);
     stCU(ctx, cam, { P: PW_FRIEND, ex, Lt: PW_LT.dustR, t, cx: 560, cy: 850, s: 1.8, twist: -0.1, lean: -0.02, armL: null, armR: null, breathK: 1.2 });
-    pwDayLight(ctx, t, { fx: 1180, fy: 760, fr: 1300, fire: 1.2 + 1.2 * smooth(clamp((lt - 1.0) / 0.3)), amb: '#a89a84' });
-    layer(ctx, cam, 1.5, () => pwAsh(ctx, t, { n: 26, k: 1.5, wind: 0.6 }));
+    pwDayLight(ctx, t, { fire: 1.2, px: 560, py: 850, pr: 700, face: 0.52 });
+    pwAsh(ctx, t, { n: 40, big: 1 });
 }, { post: { grade: PW_GRADE, vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'W4 the friend: the promise' });
 
 // ---------------------------------------------------------------- W5: far down the street. Light, then the dust comes
 shot(PT_T.blast, PT_T.down, (ctx, lt, t, dur) => {
-    const tb = PT_T.blast + 0.06, tau = Math.max(0, t - tb), wall = smooth(clamp((tau - 0.3) / 0.5));
-    const cam = stCam([[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: -26, y: 10, z: 1.05 }]], lt, t, 0);
-    pwBg(ctx, cam, t, 'w5bg', { war: { dust: 0.35 + 0.5 * wall, blast: tau, blastX: 760 } });
-    layer(ctx, cam, 0.62, () => { if (typeof pwWarBlast === 'function') pwWarBlast(ctx, t, tb, { x: 760 }); });
-    const duck = smooth(clamp((tau - 0.12) / 0.3)), fl = Math.exp(-tau / 0.5) * smooth(clamp(tau / 0.05));
-    const fear = Object.assign({}, PW_EX.fear, { yaw: 0.3, lookX: 0.6, lookY: -0.2, pitch: 0.12 * duck, squint: 0.5 * duck, wide: 0.9 - 0.5 * duck });
-    layer(ctx, cam, 1, () => pwDuo(ctx, t, { Lt: ptLt(PW_LT.dustR, PW_LT.blast, fl), press: 0.5 + 0.5 * duck,
-        sol: { x: 300 - 20 * duck, y: 1560 + 60 * duck, s: 0.74, lean: -0.05 * duck, twist: 0.16 }, fri: { x: 660 - 34 * duck, y: 1520 + 40 * duck, s: 0.777, lean: -0.1 * duck },
-        es: Object.assign({}, fear, { yaw: 0.26 }), ef: Object.assign({}, fear, { yaw: 0.12, lookX: 0.4, jaw: 0.3 }) }));
-    layer(ctx, cam, 1.25, () => { if (typeof pwWarFg === 'function') pwWarFg(ctx, t, {}); });
-    pwDayLight(ctx, t, { fx: 800, fy: 820, fr: 1500, fire: 0.8 + 3 * fl, amb: ttHex(mix('#a89c88', '#c9b08a', fl)) });
-    // the wall of dust rolls over them: the figures go first to shapes, then to nothing
-    ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, `rgba(206,186,154,${0.96 * wall})`], [1, `rgba(170,148,116,${0.99 * wall})`]]); ctx.fillRect(0, 0, W, H);
-    layer(ctx, cam, 1.6, () => pwAsh(ctx, t, { n: 60, k: 1.6 + 3 * wall, wind: -2.5 * wall }));
-    flash(ctx, 0.3 * Math.exp(-tau / 0.12) * (tau > 0 ? 1 : 0), '255,214,160');
-}, { post: { grade: PW_GRADE, vig: 0.8, grain: 0.08, bloom: 0.14 }, name: 'W5 the blast, far off; the dust' });
+    const tb = PT_T.blast + 0.07, tau = Math.max(0, t - tb), on = t >= tb, fl = on ? pwWarBlastK(tau) : 0;
+    const cam = stCam([[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: 0, y: 14, z: 1.06 }]], lt, t, 0);
+    layer(ctx, cam, 0.6, () => pwWarBack(ctx, t, { dust: 0.3, tBlast: on ? tb : undefined }));
+    if (on) layer(ctx, cam, 0.6, () => pwWarBlast(ctx, t, tb, {}));
+    // it is behind them: the light arrives first, then they flinch and duck, the friend pulling him down
+    const st = smooth(clamp((tau - 0.05) / 0.12)) * (on ? 1 : 0), duck = on ? smooth(clamp((tau - 0.14) / 0.34)) : 0;
+    const fear = { wide: 0.9 * st * (1 - 0.8 * duck), open: 1.1 + 0.2 * st, browUp: 0.5 + 0.4 * st, browIn: 0.5 + 0.4 * st, jaw: 0.24 * st, squint: 0.9 * duck, pitch: 0.2 * duck, pupil: 0.5 * st };
+    layer(ctx, cam, 1, () => pwDuo(ctx, t, { Lt: PW_LT.dustR, press: 0.4 + 0.6 * st,
+        sol: { x: 330 + 14 * duck, y: 1640 + 110 * duck, s: 0.78, lean: 0.07 * duck, twist: 0.1 }, fri: { x: 704 - 30 * duck, y: 1600 + 84 * duck, s: 0.819, lean: -0.12 * duck },
+        es: Object.assign({ smile: 0.3 * (1 - st), yaw: 0.2 - 0.1 * st, lookX: 0.4 * (1 - st), roll: 0.03 + 0.05 * duck }, fear), ef: Object.assign({ smile: 0.45 * (1 - st), yaw: -0.12 + 0.3 * st, lookX: -0.35 + 0.9 * st, lookY: -0.2 * st, roll: -0.05 - 0.06 * duck }, fear) }));
+    pwFgSoft(ctx, cam, t, { tBlast: on ? tb : undefined });
+    pwAsh(ctx, t, { seed: 5 });
+    pwStreetLight(ctx, cam, t, { tBlast: on ? tb : undefined, more: [{ x: 520, y: 1250, r: 620, c: '#ffcc98', k: 0.45 + 0.4 * fl }] });
+    const ov = smooth(clamp((tau - 0.34) / 0.24)); if (on && ov > 0.01) { ctx.save(); ctx.globalAlpha = ov; layer(ctx, cam, 0.6, () => pwWarBlast(ctx, t, tb, {})); ctx.restore(); }
+}, { post: { grade: PW_GRADE, vig: 0.8, grain: 0.08, bloom: 0.12 }, name: 'W5 the blast, far off; the dust' });
 
 // ---------------------------------------------------------------- W6: on the ground. Dust everywhere; he opens his eyes
 function pwDust(ctx, t, clear) { if (typeof pwWarDustScene === 'function') pwWarDustScene(ctx, t, { clear }); else { ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#c4ad88'], [0.6, '#a58c66'], [1, '#6e5a40']]); ctx.fillRect(-400, -400, 1900, 2800); } }
@@ -223,35 +225,35 @@ const PW_W6_S = [[0, { blink: 1, browIn: 0.8, browUp: 0.2, press: 0.6, pallor: 0
     [0.87, { blink: 0, lookX: 0, lookY: -0.75, wide: 0.7, jaw: 0.24, browUp: 0.9, browIn: 0.9, open: 1.3, pupil: 0.7 }, { shape: 'settle' }]];
 shot(PT_T.down, PT_T.reach, (ctx, lt, t, dur) => {
     const u = lt / dur, cam = stCam([[0, { x: 0, y: 0, z: 1.04, r: 0.01 }], [dur, { x: 14, y: 0, z: 1.0, r: 0 }]], lt, t, 0);
-    layer(ctx, cam, 0.5, () => pwDust(ctx, t * 0.5, 0.1 + 0.3 * u));
+    layer(ctx, cam, 1, () => pwWarDustScene(ctx, t, { clear: 0.1 + 0.4 * u, part: 'back' }));
     const ex = azEx(PW_W6_S, lt, []), k = lerp(7, 1, smooth(clamp(lt / 0.6)));
     // his head lies on its side, crown to the right; the focus finds him slowly
-    soft(ctx, 'w6s', k, x => layer(x, cam, 1, () => { x.save(); x.translate(610, 1010 - 6 * Math.sin(lt * 7)); x.rotate(1.28 - 0.05 * smooth(u)); stFig(x, { P: PW_SOLDIER, ex, Lt: PW_LT.dust, t, x: 0, y: 300 * 1.55, s: 1.55, twist: 0.1, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 8), breathK: 2 }); x.restore();
-        pwGround(x, 1215); }));
-    bd2Light(ctx, '#9a8c76', [{ x: 1000, y: 500, r: 1300, c: '#ffb070', k: 0.4 * pwFire(t) }, { x: 400, y: 700, r: 1100, c: '#fff0d8', k: 0.4 }], { bloom: false });
+    soft(ctx, 'w6s', k, x => layer(x, cam, 1, () => { x.save(); x.translate(610, 1040 - 6 * Math.sin(lt * 7)); x.rotate(1.28 - 0.05 * smooth(u)); stFig(x, { P: PW_SOLDIER, ex, Lt: PW_LT.dust, t, x: 0, y: 300 * 1.55, s: 1.55, twist: 0.1, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 8), breathK: 2 }); x.restore();
+        pwGround(x, 1235, 0.9); }));
+    layer(ctx, cam, 1, () => pwWarDustScene(ctx, t, { clear: 0.1 + 0.4 * u, part: 'front' }));
+    bd2Light(ctx, '#a89c88', [{ x: 1000, y: 500, r: 1300, c: '#ffb070', k: 0.36 * pwFire(t) }, { x: 400, y: 700, r: 1100, c: '#fff0d8', k: 0.4 }], { bloom: false });
     // dust still hanging between us and him
-    ctx.fillStyle = `rgba(200,180,148,${lerp(0.72, 0.2, smooth(u))})`; ctx.fillRect(0, 0, W, H);
-    layer(ctx, cam, 1.5, () => pwAsh(ctx, t * 0.45, { n: 70, k: 2, wind: -0.6 }));
-    flash(ctx, 0.9 * Math.exp(-lt / 0.2), '206,186,154');
+    ctx.fillStyle = `rgba(200,184,156,${lerp(0.6, 0.1, smooth(u))})`; ctx.fillRect(0, 0, W, H);
+    flash(ctx, 0.9 * Math.exp(-lt / 0.2), '206,190,160');
 }, { post: { grade: 'rgba(190,170,140,0.26)', vig: 0.95, grain: 0.085, bloom: 0.08 }, name: 'W6 on the ground: he opens his eyes' });
 
 // ---------------------------------------------------------------- W7: the red wristband in the dust. He reaches. The cut comes before they touch
-const PW_REACH = { y: 880, s: 1.12, rotS: 0.07, rotF: 0.1, drop: 74 };
+const PW_REACH = { y: 1096, s: 1.12, rotS: 0.07, rotF: 0.1, drop: 74 };
 function pwReachGap(lt, dur) { return lerp(250, 26, easeOut(clamp(lt / dur))); }
 shot(PT_T.reach, PT_T.table, (ctx, lt, t, dur) => {
     const u = lt / dur, R = PW_REACH, gap = pwReachGap(lt, dur), cam = stCam([[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: 10, y: 4, z: 1.07, r: 0 }]], lt, t, 0);
-    layer(ctx, cam, 0.5, () => pwDust(ctx, t * 0.5, 0.4 + 0.2 * u));
+    layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(0, -80); pwWarDustScene(ctx, t, { clear: 0.5 + 0.2 * u, part: 'back' }); ctx.restore(); });
     layer(ctx, cam, 1, () => {
-        pwGround(ctx, 760, 0.85);
+        pwGround(ctx, 985, 0.92);
         const tf0 = pwReachTip(0, 0, R.s, R.rotF, { who: 'friend', flip: true, reach: 0 }), ts0 = pwReachTip(0, 0, R.s, R.rotS, { who: 'soldier', reach: 0.85 });
         const fx = 540 + 13 - tf0[0], fy = R.y + R.drop - tf0[1], sx = 540 - 13 - gap - ts0[0], sy = R.y - ts0[1] + 10 * (1 - u);
         // contact shadows: both arms lie on the ground
         ctx.fillStyle = 'rgba(40,28,18,0.3)'; ctx.beginPath(); ctx.ellipse(fx + 260, fy + 62, 560, 30, -0.1, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(sx - 240, sy + 78, 520, 30, 0.07, 0, TAU); ctx.fill();
         pwReachHand(ctx, fx, fy, R.s, R.rotF, { who: 'friend', flip: true, reach: 0, dust: 0.6, t: PT_T.reach });
         pwReachHand(ctx, sx, sy, R.s, R.rotS, { who: 'soldier', reach: lerp(0.45, 0.95, smooth(u)), tremor: 1.1, t, dust: 0.3 }); });
-    bd2Light(ctx, '#a39580', [{ x: 1050, y: 600, r: 1200, c: '#ffb070', k: 0.36 * pwFire(t) }, { x: 380, y: 600, r: 1100, c: '#fff0d8', k: 0.42 }], { bloom: false });
-    ctx.fillStyle = `rgba(200,180,148,${lerp(0.3, 0.12, smooth(u))})`; ctx.fillRect(0, 0, W, H);
-    layer(ctx, cam, 1.5, () => pwAsh(ctx, t * 0.45, { n: 60, k: 2, wind: -0.5 }));
+    bd2Light(ctx, '#a89c88', [{ x: 1050, y: 800, r: 1200, c: '#ffb070', k: 0.36 * pwFire(t) }, { x: 380, y: 800, r: 1100, c: '#fff0d8', k: 0.42 }], { bloom: false });
+    ctx.fillStyle = `rgba(200,184,156,${lerp(0.14, 0.06, smooth(u))})`; ctx.fillRect(0, 0, W, H);
+    pwAsh(ctx, t, { n: 50, calm: 0.5 });
 }, { post: { grade: 'rgba(190,170,140,0.26)', vig: 0.95, grain: 0.085, bloom: 0.08 }, name: 'W7 the wristband; fingertips almost touch' });
 
 // ============================================================================
@@ -260,12 +262,19 @@ shot(PT_T.reach, PT_T.table, (ctx, lt, t, dur) => {
 // what is left of the red balloon lies where the wristband was
 function ptBalloonScrap(ctx, x, y, s) {
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.fillStyle = 'rgba(40,20,10,0.28)'; ctx.beginPath(); ctx.ellipse(8, 22, 120, 24, 0, 0, TAU); ctx.fill();
-    ctx.strokeStyle = '#e9dcc0'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(60, 6); ctx.bezierCurveTo(150, -30, 200, 40, 280, 0); ctx.bezierCurveTo(330, -24, 360, 30, 420, 16); ctx.stroke();
-    const p = () => { ctx.beginPath(); ctx.moveTo(-104, 4); ctx.bezierCurveTo(-90, -40, -30, -50, 0, -24); ctx.bezierCurveTo(26, -46, 62, -22, 64, 4); ctx.bezierCurveTo(40, 26, 10, 10, -14, 26); ctx.bezierCurveTo(-50, 40, -96, 34, -104, 4); ctx.closePath(); };
-    ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 6; p(); ctx.stroke(); ctx.fillStyle = lg(ctx, 0, -50, 0, 40, [[0, '#f0503c'], [0.5, '#c8281e'], [1, '#7c1412']]); p(); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,200,180,0.55)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-80, -12); ctx.quadraticCurveTo(-50, -36, -16, -26); ctx.stroke();
-    ctx.strokeStyle = 'rgba(80,10,10,0.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-40, 6); ctx.quadraticCurveTo(-10, -6, 30, 2); ctx.moveTo(-70, 16); ctx.quadraticCurveTo(-40, 22, -20, 14); ctx.stroke();
+    ctx.fillStyle = 'rgba(40,20,10,0.26)'; ctx.beginPath(); ctx.ellipse(-10, 24, 150, 22, 0, 0, TAU); ctx.fill();
+    // the ribbon, still tied to the neck, curls away across the cloth
+    ctx.strokeStyle = 'rgba(60,40,20,0.3)'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(96, 12); ctx.bezierCurveTo(170, -26, 210, 46, 290, 6); ctx.bezierCurveTo(336, -18, 362, 34, 430, 20); ctx.stroke();
+    ctx.strokeStyle = '#efe4c8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(96, 6); ctx.bezierCurveTo(170, -32, 210, 40, 290, 0); ctx.bezierCurveTo(336, -24, 362, 28, 430, 14); ctx.stroke();
+    // a limp, torn skin of rubber: ragged on the far side, three pointed tatters, the knotted neck on the right
+    const p = () => { ctx.beginPath(); ctx.moveTo(84, 4); ctx.lineTo(52, -14); ctx.bezierCurveTo(20, -30, -10, -22, -24, -34); ctx.lineTo(-40, -12); ctx.lineTo(-66, -40); ctx.lineTo(-84, -14); ctx.lineTo(-128, -30);
+        ctx.bezierCurveTo(-150, -10, -160, 12, -140, 22); ctx.lineTo(-108, 12); ctx.lineTo(-92, 30); ctx.bezierCurveTo(-50, 22, -20, 34, 20, 26); ctx.bezierCurveTo(44, 22, 60, 18, 84, 4); ctx.closePath(); };
+    ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 6; p(); ctx.stroke(); ctx.fillStyle = lg(ctx, 0, -40, 0, 34, [[0, '#e8483a'], [0.55, '#c0261e'], [1, '#7c1412']]); p(); ctx.fill();
+    // folds and a dull highlight: it is flat now
+    ctx.strokeStyle = 'rgba(90,12,12,0.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-120, 0); ctx.quadraticCurveTo(-70, -8, -30, 6); ctx.moveTo(-50, -14); ctx.quadraticCurveTo(-10, -4, 40, -2); ctx.moveTo(-20, 16); ctx.quadraticCurveTo(20, 10, 56, 8); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,196,176,0.45)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-112, -16); ctx.quadraticCurveTo(-96, -20, -84, -10); ctx.moveTo(0, -18); ctx.quadraticCurveTo(24, -16, 44, -8); ctx.stroke();
+    // the knot
+    ctx.fillStyle = '#9c1c18'; ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(92, 6, 12, 9, 0.3, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(100, 0); ctx.lineTo(116, -6); ctx.lineTo(114, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
 }
 shot(PT_T.table, PT_T.mia, (ctx, lt, t, dur) => {
