@@ -59,13 +59,38 @@ function pwWarPuff(seed, lumpy, cl, cm, cd) {
     } else { for (let i = 0; i < 30; i++) { const a = r() * TAU, d = Math.sqrt(r()) * s * 0.25, rr = s * (0.11 + r() * 0.13), px = clamp(s / 2 + Math.cos(a) * d * 1.18, rr + 2, s - rr - 2), py = clamp(s / 2 + Math.sin(a) * d * 0.82, rr + 2, s - rr - 2); x.fillStyle = pwWarRg(x, px, py, rr, [[0, col(cl, 0.2)], [0.6, col(cl, 0.08)], [1, col(cl, 0)]]); x.fillRect(px - rr, py - rr, rr * 2, rr * 2); } }
     return PW_WAR.cache[key] = c;
 }
-// a band of drifting puffs: wraps in x with an edge fade, so nothing pops
+// one soft lobe of dust: lit from above, shaded underneath, with a soft edge (stamped to build billows)
+function pwWarLobe(cl, cm, cd) {
+    const key = 'lb' + cl + cm + cd; if (PW_WAR.cache[key]) return PW_WAR.cache[key];
+    const s = 192, c = mkCanvas(s, s), x = c.getContext('2d');
+    x.fillStyle = pwWarLg(x, s * 0.36, s * 0.04, s * 0.6, s * 0.96, [[0, cl], [0.36, col(mix(cl, cm, 0.55))], [0.64, cm], [1, col(mix(cm, cd, 0.85))]]); x.fillRect(0, 0, s, s);
+    x.fillStyle = pwWarRg(x, s * 0.4, s * 0.27, s * 0.4, [[0, col(mix(cl, '#ffffff', 0.28), 0.6)], [1, col(cl, 0)]]); x.fillRect(0, 0, s, s);
+    x.fillStyle = pwWarRg(x, s * 0.45, s * 0.28, s * 0.8, [[0, col(cd, 0)], [0.6, col(cd, 0)], [1, col(cd, 0.62)]]); x.fillRect(0, 0, s, s);
+    x.globalCompositeOperation = 'destination-in'; x.fillStyle = pwWarRg(x, s / 2, s / 2, s / 2, [[0, 'rgba(0,0,0,1)'], [0.58, 'rgba(0,0,0,1)'], [0.8, 'rgba(0,0,0,0.6)'], [1, 'rgba(0,0,0,0)']]); x.fillRect(0, 0, s, s);
+    return PW_WAR.cache[key] = c;
+}
+// a billow: a cluster of soft lobes, upper ones behind lower ones, so each bright top sits on the shaded underside
+// of the one above it. Painted once per (seed, colours); stamp it at any size, larger = softer (nearer the lens)
+// big: a 768 px sprite with more, smaller lobes, for billows that fill the frame
+function pwWarBillow(seed, cl, cm, cd, big = 0) {
+    const key = 'bw' + seed + cl + cm + cd + (big ? 'B' : ''); if (PW_WAR.cache[key]) return PW_WAR.cache[key];
+    const s = big ? 768 : 384, nL = big ? 84 : 34, nB = big ? 12 : 7, kr = big ? 0.66 : 1, c = mkCanvas(s, s), x = c.getContext('2d'), r = rngFrom(4100 + seed * 53), lobe = pwWarLobe(cl, cm, cd), L = [];
+    x.save(); x.translate(s / 2, s * 0.53); x.scale(1, 0.88); x.fillStyle = pwWarRg(x, 0, 0, s * 0.43, [[0, col(mix(cm, cd, 0.45), 0.96)], [0.6, col(mix(cm, cd, 0.6), 0.9)], [0.86, col(cd, 0.4)], [1, col(cd, 0)]]); x.fillRect(-s, -s, s * 2, s * 2); x.restore();
+    for (let i = 0; i < nL; i++) { const core = i < nB, a = r() * TAU, rr = s * kr * (core ? 0.12 + r() * 0.06 : (big ? 0.06 : 0.04) + r() * 0.075), d = core ? Math.pow(r(), 0.7) * s * (big ? 0.24 : 0.17) : (big ? 0.12 + 0.88 * Math.sqrt(r()) : 0.42 + 0.58 * r()) * s * (big ? 0.31 : 0.33);
+        L.push([clamp(s / 2 + Math.cos(a) * d * 1.1, rr * 1.3 + 2, s - rr * 1.3 - 2), clamp(s / 2 + Math.sin(a) * d * 0.86, rr * 1.3 + 2, s - rr * 1.3 - 2), rr]); }
+    L.sort((p, q) => (p[1] + p[2] * 0.6) - (q[1] + q[2] * 0.6));
+    for (const [px, py, rr] of L) x.drawImage(lobe, px - rr * 1.28, py - rr * 1.28, rr * 2.56, rr * 2.56);
+    x.globalCompositeOperation = 'source-atop'; x.fillStyle = pwWarLg(x, 0, s * 0.42, 0, s, [[0, col(cd, 0)], [1, col(cd, 0.5)]]); x.fillRect(0, 0, s, s);
+    x.globalCompositeOperation = 'destination-in'; x.fillStyle = pwWarRg(x, s / 2, s / 2, s * 0.5, [[0, 'rgba(0,0,0,1)'], [0.72, 'rgba(0,0,0,1)'], [1, 'rgba(0,0,0,0)']]); x.fillRect(0, 0, s, s); x.globalCompositeOperation = 'source-over';
+    return PW_WAR.cache[key] = c;
+}
+// a band of drifting puffs: wraps in x with an edge fade, so nothing pops (o.lumpy 1: drawn circles; 2: soft billows)
 function pwWarDrift(ctx, t, o) {
     const n = o.n ?? 7, x0 = o.x0 ?? -700, x1 = o.x1 ?? 1800, sp = o.speed ?? 14, r = rngFrom(o.seed || 1), sc = o.scale ?? 1, a0 = o.a ?? 0.5, W0 = x1 - x0;
     if (a0 <= 0.004) return;
     ctx.save();
     for (let i = 0; i < n; i++) {
-        const sprite = pwWarPuff(Math.floor(r() * 4), o.lumpy ? 1 : 0, o.col || '#8c8f92', o.colM, o.colD), u = pwWarWrap(r() + t * sp * (0.6 + r() * 0.8) / W0, 1), ph = r() * TAU;
+        const si = Math.floor(r() * 4), sprite = o.lumpy === 2 ? pwWarBillow(si, o.col, o.colM, o.colD) : pwWarPuff(si, o.lumpy ? 1 : 0, o.col || '#8c8f92', o.colM, o.colD), u = pwWarWrap(r() + t * sp * (0.6 + r() * 0.8) / W0, 1), ph = r() * TAU;
         const w = sc * (520 + r() * 520), h = w * (0.42 + r() * 0.3) * (o.tall ?? 1), x = x0 + u * W0, y = o.y + (r() - 0.5) * o.h + Math.sin(t * 0.21 + ph) * o.h * 0.07;
         const ed = smooth(Math.min(u, 1 - u) / 0.1), a = a0 * ed * (0.72 + 0.28 * Math.sin(t * 0.33 + ph * 2));
         if (a <= 0.004) continue;
@@ -713,6 +738,11 @@ function pwWarPeople(ctx, t, o = {}) {
         pwWarPerson(ctx, xx - 0.62 * s, y + 1, 1.12 * s, ph * 1.5 + 1, { child: true, run: true, reach: -1.5, col: '#2c3038', rim: 0.5 });
         pwWarPerson(ctx, xx, y, 1.66 * s, ph, { bundle: true, skirt: true, scarf: true, rim: 0.55, bundleCol: '#948a76' });
         ctx.strokeStyle = '#252a32'; ctx.lineWidth = s * 0.09; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(xx - 0.08 * s, y - 1.2 * s); ctx.lineTo(xx - 0.42 * s, y - 0.86 * s); ctx.stroke(); }
+    // two people, one holding the other up, limping slowly across the far end of the street
+    { const T = 80, u = pwWarWrap((tp + 30) / T, 1), z = 23.5, s = pwWarGs(z), xx = lerp(790, 310, u), y = PW_WAR.VP.y + 1.5 * s, ph = tp * 2.6, bob = 0.03 * s * Math.sin(ph);
+        pwWarPerson(ctx, xx + 0.4 * s, y, 1.6 * s, ph + 2.2, { dir: -1, stoop: 1, col: '#343943', rim: 0.45, reach: 0.5 });
+        pwWarPerson(ctx, xx, y, 1.74 * s, ph, { dir: -1, col: '#262b33', rim: 0.5, skirt: true, scarf: true, reach: 0.9 });
+        ctx.strokeStyle = '#262b33'; ctx.lineWidth = s * 0.11; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(xx - 0.02 * s, y - 1.36 * s + bob); ctx.quadraticCurveTo(xx + 0.2 * s, y - 1.42 * s, xx + 0.42 * s, y - 1.2 * s - bob); ctx.stroke(); }
     // someone running the other way with a bag
     { const T = 23, u = pwWarWrap((tp + 15) / T, 1), xx = lerp(800, 300, u), z = 18.5, s = pwWarGs(z); pwWarPerson(ctx, xx, PW_WAR.VP.y + 1.5 * s, 1.75 * s, tp * 9, { dir: -1, run: true, bag: true, rim: 0.3, col: '#20252c' }); }
     ctx.restore();
@@ -854,41 +884,86 @@ function pwWarBack(ctx, t, o = {}) {
 function pwWarFg(ctx, t, o = {}) {
     const calm = o.calm ?? 1, tc = t * calm, r = rngFrom(1313), dk = '#161a21', blast = clamp(o.blast || 0), rim = pwWarHex(mix('#c98a5a', '#ffc080', blast));
     ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    // left: the broken end of a wall, brick teeth, rebar with a lump of concrete still on it
+    // left: the broken end of a brick wall. Its edge steps in brick-sized teeth, the courses are bold enough to survive
+    // the 4x soft() blur, the fire rims the break, and bent reinforcing bars stick out of it
     ctx.save(); ctx.translate(-70, 120);
-    const edge = [[-60, 560], [40, 590], [64, 640], [38, 668], [96, 700], [120, 770], [84, 800], [150, 850], [168, 940], [128, 968], [176, 1010], [200, 1120], [156, 1150], [214, 1210], [232, 1330], [196, 1370], [250, 1430], [262, 1560], [222, 1600], [280, 1680], [300, 1960]];
-    ctx.fillStyle = pwWarLg(ctx, -60, 0, 300, 0, [[0, '#0f1217'], [0.7, dk], [1, '#272a30']]); pwWarPoly(ctx, [[-300, 2100], [-300, 560]].concat(edge, [[300, 2100]])); ctx.fill();
-    ctx.save(); pwWarPoly(ctx, [[-300, 2100], [-300, 560]].concat(edge, [[300, 2100]])); ctx.clip(); ctx.strokeStyle = 'rgba(70,74,82,0.5)'; ctx.lineWidth = 3;
-    for (let y = 600, j = 0; y < 1960; y += 38, j++) { ctx.beginPath(); ctx.moveTo(-100, y); ctx.lineTo(320, y + 10); ctx.stroke(); for (let xx = -90 + (j % 2) * 46; xx < 320; xx += 92) { ctx.beginPath(); ctx.moveTo(xx, y + 2); ctx.lineTo(xx, y + 40); ctx.stroke(); } } ctx.restore();
-    ctx.strokeStyle = col(rim, 0.55 + 0.4 * blast); ctx.lineWidth = 5; pwWarPoly(ctx, edge, false); ctx.stroke();
-    for (const [x0, y0, L, b, lw] of [[120, 772, 150, 70, 6], [172, 1012, 110, 50, 5], [226, 1332, 120, 90, 6], [150, 852, 80, 60, 4]]) { const sw = 5 * Math.sin(tc * 0.8 + y0); ctx.strokeStyle = '#1a1514'; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x0 - 20, y0); ctx.bezierCurveTo(x0 + L * 0.5, y0 - 10, x0 + L * 0.8, y0 + b * 0.3, x0 + L + sw, y0 + b); ctx.stroke(); ctx.strokeStyle = col(rim, 0.4); ctx.lineWidth = 2; ctx.stroke(); }
-    if (0) { const sw = 5 * Math.sin(tc * 0.8 + 772); ctx.save(); ctx.translate(310 + sw, 832); ctx.rotate(0.3 + 0.03 * Math.sin(tc * 0.8)); ctx.fillStyle = '#1c2027'; pwWarPoly(ctx, pwWarBlob(r, 0, 26, 50, 38, 8, 0.3)); ctx.fill(); ctx.strokeStyle = col(rim, 0.4); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 26, 44, -0.6, 0.9); ctx.stroke(); ctx.restore(); }
+    { const CH = 66, BW = 138, y0 = 548, nC = 24, prof = y => 34 + 262 * Math.pow(clamp((y - 560) / 1400), 0.78), ex = [], edge = [];
+        for (let j = 0; j < nC; j++) { const y = y0 + j * CH; ex.push(Math.round(prof(y + CH / 2) + (j % 2 ? 26 : -26) + (hash(j * 3.71 + 5) - 0.5) * 44 - (hash(j * 1.93 + 2) < 0.22 ? 56 : 0))); }
+        edge.push([-300, y0 - 70], [-150, y0 - 70], [-150, y0 - 26], [-64, y0 - 26], [-64, y0]); for (let j = 0; j < nC; j++) edge.push([ex[j], y0 + j * CH], [ex[j], y0 + (j + 1) * CH]);
+        const body = [[-300, 2200]].concat(edge, [[ex[nC - 1], 2200]]);
+        ctx.fillStyle = pwWarLg(ctx, -200, 0, 320, 0, [[0, '#0e1116'], [0.45, '#1b1b20'], [1, '#33292a']]); pwWarPoly(ctx, body); ctx.fill();
+        ctx.save(); pwWarPoly(ctx, body); ctx.clip();
+        // bricks: every one a slightly different burnt red, brightest near the break
+        for (let j = -2; j < nC; j++) { const y = y0 + j * CH, xe = ex[clamp(j, 0, nC - 1)]; for (let i = 0; i < 4; i++) { const bx = xe - (i + 1) * BW + (j % 2 ? BW / 2 : 0) + BW, h1 = hash(j * 7.3 + i * 3.1), near = Math.pow(1 - i / 4, 1.5); if (bx + BW < -120) continue;
+                ctx.fillStyle = col(mix(mix('#3c2b29', '#6a4638', h1), '#8a5a44', 0.5 * near * blast), 0.25 + 0.7 * near); ctx.fillRect(bx - BW, y, BW, CH); } }
+        // mortar
+        ctx.strokeStyle = 'rgba(132,124,112,0.6)'; ctx.lineWidth = 8;
+        for (let j = -2; j <= nC; j++) { const y = y0 + j * CH, xe = ex[clamp(j, 0, nC - 1)]; ctx.beginPath(); ctx.moveTo(-320, y); ctx.lineTo(340, y); ctx.stroke(); for (let i = 0; i < 4; i++) { const bx = xe - i * BW + (j % 2 ? BW / 2 : 0); ctx.beginPath(); ctx.moveTo(bx, y); ctx.lineTo(bx, y + CH); ctx.stroke(); } }
+        // it falls into shadow away from the break
+        ctx.fillStyle = pwWarLg(ctx, -260, 0, 300, 0, [[0, 'rgba(12,14,19,0.96)'], [0.5, 'rgba(12,14,19,0.6)'], [1, 'rgba(12,14,19,0)']]); ctx.fillRect(-400, 300, 800, 2000);
+        ctx.restore();
+        // the broken face catches the fire: a pale band of raw brick, then the rim
+        ctx.lineJoin = 'miter'; ctx.strokeStyle = col(mix('#7a5a4a', '#c48a60', blast), 0.5); ctx.lineWidth = 16; ctx.save(); pwWarPoly(ctx, body); ctx.clip(); pwWarPoly(ctx, edge, false); ctx.stroke(); ctx.restore();
+        ctx.strokeStyle = col(rim, 0.55 + 0.4 * blast); ctx.lineWidth = 5; pwWarPoly(ctx, edge, false); ctx.stroke(); ctx.lineJoin = 'round';
+        // bent rebar out of the break
+        for (const [j, L, bnd, lw] of [[3, 150, 96, 10], [8, 120, -64, 9], [9, 96, 110, 9], [14, 170, 120, 11], [19, 130, 84, 10]]) { const bx = ex[j], by = y0 + (j + 0.5) * CH, sw = 4 * Math.sin(tc * 0.8 + j);
+            const path = () => { ctx.beginPath(); ctx.moveTo(bx - 34, by); ctx.lineTo(bx + L * 0.5, by - 6); ctx.quadraticCurveTo(bx + L * 0.92, by - 10, bx + L + sw, by + bnd); };
+            ctx.strokeStyle = '#17120f'; ctx.lineWidth = lw; path(); ctx.stroke(); ctx.save(); ctx.translate(-1.5, -3); ctx.strokeStyle = col(rim, 0.6); ctx.lineWidth = lw * 0.3; path(); ctx.stroke(); ctx.restore(); }
+    }
     ctx.restore();
-    // top right: a loop of cable and a sign frame with nothing in it, hanging by one corner
-    ctx.strokeStyle = '#0f1217';
-    ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(1000, -40); ctx.quadraticCurveTo(960 + 10 * Math.sin(tc * 0.7), 300, 1010 + 24 * Math.sin(tc * 0.7 + 0.6), 520); ctx.stroke();
-    ctx.save(); ctx.translate(1128, -30); ctx.rotate(0.3 + 0.05 * Math.sin(tc * 0.63) + 0.02 * Math.sin(tc * 1.7)); ctx.strokeStyle = '#12151b'; ctx.lineWidth = 24; ctx.strokeRect(-250, 60, 250, 360); ctx.lineWidth = 8; ctx.strokeRect(-222, 88, 194, 304); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-250, 60); ctx.lineTo(0, 420); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-20, -40); ctx.lineTo(-6, 64); ctx.stroke();
-    ctx.strokeStyle = col(rim, 0.45); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-258, 60); ctx.lineTo(-258, 420); ctx.lineTo(-8, 428); ctx.stroke(); ctx.restore();
+    // right: the other side of the breach, a thin strip of wall down the frame edge. A slatted shutter still hangs from
+    // its top hinge on that wall (the lower hinge has torn out), and a cable droops from the wall above it
+    { const CH = 66, y0 = -160, nC = 28, ex = [], edge = [];
+        for (let j = 0; j < nC; j++) ex.push(Math.round(996 + 62 * smooth(j / 12) + (j % 2 ? 18 : -18) + (hash(j * 2.9 + 11) - 0.5) * 30));
+        for (let j = 0; j < nC; j++) edge.push([ex[j], y0 + j * CH], [ex[j], y0 + (j + 1) * CH]);
+        const body = edge.concat([[1500, y0 + nC * CH], [1500, y0]]);
+        ctx.fillStyle = pwWarLg(ctx, 960, 0, 1200, 0, [[0, '#2e2627'], [0.5, '#17181d'], [1, '#0e1116']]); pwWarPoly(ctx, body); ctx.fill();
+        ctx.save(); pwWarPoly(ctx, body); ctx.clip();
+        for (let j = 0; j < nC; j++) { const y = y0 + j * CH; for (let i = 0; i < 2; i++) { ctx.fillStyle = col(mix('#30252a', '#4e3832', hash(j * 5.3 + i * 2.1 + 40)), 0.8 - 0.45 * i); ctx.fillRect(ex[j] + i * 138 - (j % 2 ? 69 : 0), y, 138, CH); } }
+        ctx.strokeStyle = 'rgba(132,124,112,0.55)'; ctx.lineWidth = 8; for (let j = 0; j <= nC; j++) { const y = y0 + j * CH; ctx.beginPath(); ctx.moveTo(900, y); ctx.lineTo(1500, y); ctx.stroke(); const bx = ex[clamp(j, 0, nC - 1)] + 138 - (j % 2 ? 69 : 0); ctx.beginPath(); ctx.moveTo(bx, y); ctx.lineTo(bx, y + CH); ctx.stroke(); }
+        ctx.restore();
+        ctx.lineJoin = 'miter'; ctx.strokeStyle = col(rim, 0.32 + 0.4 * blast); ctx.lineWidth = 5; pwWarPoly(ctx, edge, false); ctx.stroke(); ctx.lineJoin = 'round';
+        // the cable from the wall
+        ctx.strokeStyle = '#0f1217'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(1040, -40); ctx.quadraticCurveTo(968 + 8 * Math.sin(tc * 0.7), 330, 1016 + 20 * Math.sin(tc * 0.7 + 0.6), 560); ctx.stroke();
+        // the shutter: hinge pin on the wall at (hx, hy); it hangs a little open and swings
+        const hx = ex[3] + 4, hy = 84, sw = 0.13 + 0.035 * Math.sin(tc * 0.63) + 0.015 * Math.sin(tc * 1.7), SW = 178, SH = 330;
+        ctx.strokeStyle = '#0f1217'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(hx + 40, hy - 6); ctx.lineTo(hx - 14, hy - 6); ctx.stroke();                       // hinge strap bolted to the bricks
+        ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(ex[7] + 30, hy + 290); ctx.lineTo(ex[7] - 22, hy + 300); ctx.stroke();                                           // the torn lower hinge
+        ctx.save(); ctx.translate(hx - 8, hy - 8); ctx.rotate(sw);
+        ctx.fillStyle = '#1a1d24'; ctx.fillRect(-SW, 0, SW, SH);
+        ctx.fillStyle = '#343a44'; for (let i = 0; i < 8; i++) { if (i === 5) continue; const yy = 26 + i * 36, sk = i === 2 ? 0.1 : 0; ctx.save(); ctx.translate(-SW / 2, yy + 9); ctx.rotate(sk); ctx.fillRect(-SW / 2 + 22, -9, SW - 44, 18); ctx.restore(); }     // slats, one gone, one slipped
+        ctx.strokeStyle = '#0f1217'; ctx.lineWidth = 20; ctx.strokeRect(-SW, 0, SW, SH);
+        ctx.strokeStyle = col(rim, 0.6 + 0.3 * blast); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-SW - 10, -4); ctx.lineTo(-SW - 10, SH + 10); ctx.lineTo(-10, SH + 10); ctx.stroke();
+        ctx.restore();
+    }
     // bottom right: a heap's shoulder and a bent pipe
     ctx.fillStyle = pwWarLg(ctx, 0, 1640, 0, 1960, [[0, '#262a31'], [1, '#0f1217']]); pwWarPoly(ctx, [[700, 2100], [760, 1900], [820, 1880], [870, 1790], [960, 1770], [1010, 1700], [1090, 1690], [1130, 1640], [1400, 1620], [1400, 2100]]); ctx.fill();
     ctx.strokeStyle = col(rim, 0.4); ctx.lineWidth = 4; pwWarPoly(ctx, [[760, 1900], [820, 1880], [870, 1790], [960, 1770], [1010, 1700], [1090, 1690], [1130, 1640]], false); ctx.stroke();
     ctx.strokeStyle = '#12151b'; ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(1120, 1700); ctx.quadraticCurveTo(1000, 1560, 1050, 1440); ctx.stroke(); ctx.strokeStyle = col(rim, 0.35); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(1108, 1704); ctx.quadraticCurveTo(988, 1560, 1038, 1440); ctx.stroke();
     ctx.restore();
-    if (o.ash !== false) pwWarAsh(ctx, t, { n: 9, seed: 99, big: 1, k: 0.8, wind: o.wind, calm, embers: 0, motes: 0 });
+    if (o.ash !== false) pwWarAsh(ctx, t, { n: 9, seed: 99, big: 1, k: 0.8, wind: o.wind, calm, embers: 0, motes: 0, pale: o.pale, avoid: o.avoid });
 }
 // ============================================================================ pwWarAsh
 // o.n flakes (default 70), o.k intensity, o.wind px/s (default 30), o.area [x, y, w, h], o.big (1: only large soft
 // flakes, for the foreground), o.embers / o.motes (0..1 share), o.seed
+// o.pale (0..1 or true): for ash in front of faces. At 1 every flake is a light colour (no dark greys, which read as
+//   moles or bruises on skin) and the opacity drops by a quarter; values between blend toward that.
+// o.avoid: [[cx, cy, rx, ry], ...] ellipses in the coordinates the flakes are drawn in (the ctx transform at the call).
+//   Flakes, motes and embers whose centre is inside one are not drawn; their alpha ramps up smoothly over the last
+//   25 % of the radius (0 at 0.75 r, full at r), so nothing pops as it drifts across the edge.
 function pwWarAsh(ctx, t, o = {}) {
-    const n = o.n ?? 70, k = o.k ?? 1, wind = o.wind ?? 30, A = o.area || [-80, -80, W + 160, H + 160], r = rngFrom(o.seed || 7373), tc = t * (o.calm ?? 1), cols = ['#d9d5cc', '#8f9196', '#35383f', '#c9b596', '#5c5f66'];
+    const n = o.n ?? 70, k = o.k ?? 1, wind = o.wind ?? 30, A = o.area || [-80, -80, W + 160, H + 160], r = rngFrom(o.seed || 7373), tc = t * (o.calm ?? 1);
+    const pale = o.pale === true ? 1 : clamp(+o.pale || 0), pk = 1 - 0.25 * pale, PALE = ['#e2ddd2', '#d3ccbd', '#c6bfb0', '#d6c6a8', '#ddd6c6'];
+    const cols = ['#d9d5cc', '#8f9196', '#35383f', '#c9b596', '#5c5f66'].map((c, i) => pale > 0 ? col(mix(c, PALE[i], pale)) : c), softC = ['#5c5f66', '#8f9196'].map((c, i) => pale > 0 ? pwWarHex(mix(c, PALE[i + 1], pale)) : c);
+    const av = o.avoid && o.avoid.length ? o.avoid : null, keep = (x, y) => { if (!av) return 1; let m = 1; for (const e of av) { const dx = (x - e[0]) / e[2], dy = (y - e[1]) / e[3], q = dx * dx + dy * dy; if (q < 1) m = Math.min(m, q <= 0.5625 ? 0 : smooth((Math.sqrt(q) - 0.75) / 0.25)); } return m; };
     if (k <= 0.004) return;
     ctx.save();
     for (let i = 0; i < n; i++) {
         const x0 = r(), y0 = r(), d = o.big ? 0.8 + 0.2 * r() : r(), ph = r() * TAU, fl = 0.8 + r() * 2.6, c = cols[Math.floor(r() * 5)], soft = r() < (o.big ? 0.25 : 0.14), sz = (o.big ? 8 : 1.6) + d * d * (o.big ? 16 : 8.5);
         const fall = (12 + 46 * d) * (0.7 + 0.6 * r()), x = A[0] + pwWarWrap(x0 * A[2] + tc * wind * (0.45 + 1.1 * d) + (18 + 30 * d) * Math.sin(tc * 0.6 * (0.6 + x0) + ph), A[2]), y = A[1] + pwWarWrap(y0 * A[3] + tc * fall + 12 * Math.sin(tc * 0.9 + ph * 2), A[3]);
-        const ed = clamp(Math.min((x - A[0]) / 60, (A[0] + A[2] - x) / 60, (y - A[1]) / 60, (A[1] + A[3] - y) / 60)), a = k * ed * (0.35 + 0.5 * d);
+        const ed = clamp(Math.min((x - A[0]) / 60, (A[0] + A[2] - x) / 60, (y - A[1]) / 60, (A[1] + A[3] - y) / 60)), a = k * ed * (0.35 + 0.5 * d) * pk * keep(x, y);
         if (a <= 0.01) continue;
-        if (soft) { pwWarEll(ctx, x, y, sz * 1.9, sz * 1.5, i % 2 ? '#8f9196' : '#5c5f66', a * 0.32); continue; }
+        if (soft) { pwWarEll(ctx, x, y, sz * 1.9, sz * 1.5, softC[i % 2], a * 0.32); continue; }
         ctx.save(); ctx.translate(x, y); ctx.rotate(ph + tc * (0.4 + x0) * (i % 2 ? 1 : -1)); ctx.scale(1, 0.25 + 0.75 * Math.abs(Math.cos(tc * fl + ph))); ctx.globalAlpha = clamp(a);
         ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-sz, -sz * 0.2); ctx.lineTo(-sz * 0.3, -sz * 0.62); ctx.lineTo(sz * 0.7, -sz * 0.4); ctx.lineTo(sz, sz * 0.24); ctx.lineTo(sz * 0.1, sz * 0.6); ctx.lineTo(-sz * 0.7, sz * 0.38); ctx.closePath(); ctx.fill();
         if (sz > 4) { ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fillRect(-sz * 0.5, -sz * 0.4, sz, sz * 0.2); }
@@ -897,11 +972,13 @@ function pwWarAsh(ctx, t, o = {}) {
     // dust motes drifting in the light
     const nm = Math.round(n * 1.3 * (o.motes ?? 1));
     for (let i = 0; i < nm; i++) { const x0 = r(), y0 = r(), sp = 4 + r() * 10, tw = 0.5 + 0.5 * Math.sin(tc * (0.6 + r() * 1.8) + i), s = 1.2 + r() * 2.4, x = A[0] + pwWarWrap(x0 * A[2] + tc * (wind * 0.5 + sp) + 22 * Math.sin(tc * 0.3 + i), A[2]), y = A[1] + pwWarWrap(y0 * A[3] + tc * sp * 0.5 + 16 * Math.sin(tc * 0.23 + i * 1.3), A[3]);
-        ctx.fillStyle = `rgba(226,214,186,${0.34 * tw * k})`; ctx.beginPath(); ctx.arc(x, y, s, 0, TAU); ctx.fill(); }
+        const ka = av ? keep(x, y) : 1; if (ka <= 0.01) continue;
+        ctx.fillStyle = `rgba(226,214,186,${0.34 * tw * k * ka})`; ctx.beginPath(); ctx.arc(x, y, s, 0, TAU); ctx.fill(); }
     // a few embers riding the wind upward
     const ne = Math.round(n * 0.12 * (o.embers ?? 1));
-    for (let i = 0; i < ne; i++) { const x0 = r(), y0 = r(), sp = 30 + r() * 60, x = A[0] + pwWarWrap(x0 * A[2] + tc * wind * 1.6 + 30 * Math.sin(tc * 1.1 + i * 2), A[2]), y = A[1] + pwWarWrap(y0 * A[3] - tc * sp, A[3]), tw = 0.55 + 0.45 * Math.sin(tc * 6 + i * 3), ed = clamp(Math.min((y - A[1]) / 120, (A[1] + A[3] - y) / 120));
-        glow(ctx, x, y, 9 + 6 * r(), '#ff9a48', 0.8 * tw * ed * k); ctx.fillStyle = `rgba(255,226,170,${0.9 * tw * ed * k})`; ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
+    for (let i = 0; i < ne; i++) { const x0 = r(), y0 = r(), sp = 30 + r() * 60, x = A[0] + pwWarWrap(x0 * A[2] + tc * wind * 1.6 + 30 * Math.sin(tc * 1.1 + i * 2), A[2]), y = A[1] + pwWarWrap(y0 * A[3] - tc * sp, A[3]), tw = 0.55 + 0.45 * Math.sin(tc * 6 + i * 3), ed = clamp(Math.min((y - A[1]) / 120, (A[1] + A[3] - y) / 120)) * (av ? keep(x, y) : 1), er = 9 + 6 * r();
+        if (ed <= 0.01) continue;
+        glow(ctx, x, y, er, '#ff9a48', 0.8 * tw * ed * k); ctx.fillStyle = `rgba(255,226,170,${0.9 * tw * ed * k})`; ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
     ctx.restore();
 }
 // ============================================================================ pwWarSmoke: one band of drifting smoke / dust between layers
@@ -927,39 +1004,73 @@ function pwWarBlast(ctx, t, tBlast, o = {}) {
     for (let i = 0; i < 46; i++) { const a = tau - 0.02 - 0.05 * hash(i * 1.3); if (a <= 0) continue; const an = -Math.PI * (0.16 + 0.68 * hash(i * 2.7 + 1)), sp = 420 + 900 * hash(i * 4.1 + 2), dr = (1 - Math.exp(-a * 1.6)) / 1.6, px = bx + Math.cos(an) * sp * dr, py = by + Math.sin(an) * sp * dr + 520 * a * a, s = 1.2 + 3.2 * hash(i * 6.3) * hash(i * 2.9), al = 0.85 * clamp(a / 0.05) * clamp(1.6 - a);
         if (al <= 0.01) continue; ctx.save(); ctx.translate(px, py); ctx.rotate(a * (6 + 9 * hash(i)) + i); ctx.fillStyle = `rgba(${40 + 30 * hash(i * 9)},${34 + 20 * hash(i * 9)},${32},${al})`; ctx.beginPath(); ctx.moveTo(-s, -s * 0.3); ctx.lineTo(s * 0.4, -s * 0.6); ctx.lineTo(s, s * 0.2); ctx.lineTo(-s * 0.3, s * 0.6); ctx.fill(); ctx.restore();
         if (i % 4 === 0) { ctx.strokeStyle = `rgba(70,62,56,${0.22 * al})`; ctx.lineWidth = s * 1.6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(an) * 40, py - Math.sin(an) * 40 + 10); ctx.stroke(); } }
-    // the dust wall: born small at the far end, it grows as it comes
-    if (o.wall !== false && tau > 0.1 && tau < 0.8) {
-        const p = clamp((tau - 0.1) / 0.6), g = Math.pow(p, 2.3), RX = lerp(70, 2200, g), RY = lerp(34, 2500, g), cx = lerp(bx + 60, 540, Math.min(1, p * 1.6)), base = lerp(1186, 2300, g), hot = Math.exp(-(tau - 0.1) / 0.25), tw = t * 1.3;
+    // the dust wall: born small at the far end, it grows as it comes. Three depths of soft billows (dark and cool
+    // behind, pale in front), the fire's orange caught underneath, rubbish carried inside it, a ragged running foot
+    if (o.wall !== false && tau > 0.1 && tau < 0.765) {
+        const p = clamp((tau - 0.1) / 0.6), g = Math.pow(p, 2.3), RX = lerp(70, 2200, g), RY = lerp(34, 2500, g), cx = lerp(bx + 60, 540, Math.min(1, p * 1.6)), base = lerp(1186, 2300, g), hot = Math.exp(-(tau - 0.1) / 0.45), tw = t * 1.3, born = clamp((tau - 0.1) / 0.05);
+        const FAR = ['#a89c88', '#7c7366', '#4e4840'], MID = ['#cfbf9c', '#a08e6e', '#665a4a'], NEAR = ['#f0e4c4', '#c6b48e', '#85755a'], HOT = ['#ffdca4', '#f29a4e', '#a8542c'];
+        // n billows on an arc of the dome at radius rad (a0..a1 of the half circle), top ones first so the lower overlap them
+        const ring = (pal, n, rad, sz, seed, a0 = 0, a1 = 1, hotK = 0) => { const mid = n >> 1; for (let q = 0; q < n; q++) { const j = q % 2 ? mid - ((q + 1) >> 1) : mid + (q >> 1), h1 = hash(j * 3.1 + seed * 7.7), h2 = hash(j * 5.9 + seed * 2.3);
+                const an = Math.PI * (a0 + (a1 - a0) * (j + 0.5 + 0.3 * (h2 - 0.5) + 0.22 * Math.sin(tw * 0.9 + j * 1.9 + seed)) / n), rr = rad * (0.94 + 0.12 * h1 + 0.05 * Math.sin(tw * 2.6 + j * 2.7 + seed * 1.3));
+                const w = RX * sz * (0.8 + 0.45 * h1) * (1 + 0.07 * Math.sin(tw * 2 + j + seed)), wy = w * (0.86 + 0.1 * Math.sin(tw * 1.6 + j * 1.3 + seed)) * Math.min(1.25, 0.6 + 0.5 * RY / RX), px = cx - Math.cos(an) * RX * rr * 0.9, py = base - Math.sin(an) * RY * rr * 0.9 - wy * 0.1;
+                ctx.globalAlpha = born; ctx.drawImage(pwWarBillow((j + seed) % 4, pal[0], pal[1], pal[2], pal !== FAR && w > 420 ? 1 : 0), px - w / 2, py - wy / 2, w, wy);
+                if (hotK > 0) { const hk = hotK * hot * clamp(1.25 - Math.hypot((px - cx) / RX, (py - base) / RY) * 1.1); if (hk > 0.1) { ctx.globalAlpha = clamp(hk) * born; ctx.drawImage(pwWarBillow((j + seed) % 4, HOT[0], HOT[1], HOT[2]), px - w / 2, py - wy / 2, w, wy); } } } ctx.globalAlpha = 1; };
+        // what it carries: paper, splinters, ash. Fixed places in the dome, tumbling
+        const carried = (i0, i1, al) => { for (let i = i0; i < i1; i++) { const h1 = hash(i * 3.7 + 1), h2 = hash(i * 5.3 + 2), h3 = hash(i * 7.1 + 3), an = Math.PI * (0.07 + 0.86 * h1), rf = 0.2 + 0.72 * h2 + 0.07 * Math.sin(tau * 7 + i), px = cx - Math.cos(an) * RX * rf * 0.92 + RX * 0.04 * Math.sin(tau * 5 + i * 1.7), py = base - Math.sin(an) * RY * rf * 0.86, sz = (2.5 + 15 * g) * (0.5 + h3), kind = i % 3;
+                ctx.save(); ctx.translate(px, py); ctx.rotate(i * 1.3 + tau * (5 + 7 * h3) * (i % 2 ? 1 : -1)); ctx.globalAlpha = al * born * (0.55 + 0.45 * h2);
+                if (kind === 0) { ctx.scale(1, 0.3 + 0.7 * Math.abs(Math.cos(tau * (7 + 6 * h1) + i))); ctx.fillStyle = '#ebe2cc'; ctx.fillRect(-sz, -sz * 0.7, sz * 2, sz * 1.4); ctx.fillStyle = 'rgba(120,110,92,0.35)'; ctx.fillRect(-sz * 0.7, -sz * 0.3, sz * 1.2, sz * 0.14); ctx.fillRect(-sz * 0.7, sz * 0.1, sz * 0.9, sz * 0.14); }
+                else if (kind === 1) { ctx.fillStyle = '#4c4238'; ctx.beginPath(); ctx.moveTo(-sz * 0.7, -sz * 0.2); ctx.lineTo(sz * 0.3, -sz * 0.45); ctx.lineTo(sz * 0.7, sz * 0.15); ctx.lineTo(-sz * 0.2, sz * 0.45); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(226,206,170,0.4)'; ctx.fillRect(-sz * 0.5, -sz * 0.3, sz * 0.8, sz * 0.12); }
+                else { ctx.fillStyle = i % 2 ? '#5a5046' : '#d6ccb6'; ctx.fillRect(-sz * 0.9, -sz * 0.09, sz * 1.8, sz * 0.18); }
+                ctx.restore(); } ctx.globalAlpha = 1; };
         ctx.save();
-        // its body: a dome whose foot melts into the road
-        ctx.fillStyle = pwWarLg(ctx, 0, base - RY, 0, base + RY * 0.07, [[0, '#c4b490'], [0.5, '#9c8a68'], [0.9, 'rgba(110,98,78,0.96)'], [1, 'rgba(110,98,78,0)']]); ctx.beginPath(); ctx.ellipse(cx, base, RX * 0.95, RY * 0.93, 0, Math.PI, TAU); ctx.lineTo(cx + RX * 0.95, base + RY * 0.08); ctx.lineTo(cx - RX * 0.95, base + RY * 0.08); ctx.closePath(); ctx.fill();
-        // billows: three arcs of lit lumps, churning; the leading one catches the fire for a moment
-        for (const [rad, n, sz, seed, c1, c2, c3] of [[1.0, 9, 0.8, 1, '#e2d2aa', '#b29e78', '#74685a'], [0.66, 6, 0.86, 2, '#d0be96', '#a08c68', '#665a4a'], [0.34, 4, 0.92, 3, '#bca984', '#8c7a5c', '#564c40']]) for (let j = 0; j < n; j++) {
-            const an = Math.PI * (j + 0.5 + 0.3 * Math.sin(tw * 0.7 + j * 1.9 + seed)) / n, w = RX * sz * (0.8 + 0.4 * hash(j * 3.1 + seed)) * (1 + 0.08 * Math.sin(tw * 2 + j)), px = cx - Math.cos(an) * RX * rad * 0.9, py = base - Math.sin(an) * RY * rad * 0.9 - w * 0.08;
-            const wy = w * (0.9 + 0.1 * Math.sin(tw * 1.6 + j * 1.3 + seed)), ox = w * 0.05 * Math.sin(tw * 1.1 + j * 2.3); ctx.globalAlpha = 1; ctx.drawImage(pwWarPuff((j + seed) % 4, 1, c1, c2, c3), px - w / 2 + ox, py - wy / 2, w, wy);
-            if (hot > 0.03 && rad > 0.9) { ctx.globalAlpha = clamp(hot * 0.5); ctx.drawImage(pwWarPuff((j + seed) % 4, 1, '#ffd9a0', '#f09a50', '#a85a30'), px - w / 2 + ox, py - wy / 2, w, wy); } }
-        // loose dust streaming off its crest, and its shadow on the road
-        for (let j = 0; j < 7; j++) { const an = Math.PI * (j + 0.5) / 7, w = RX * 0.9, px = cx - Math.cos(an) * RX * 1.02 + RX * 0.06 * Math.sin(tw * 0.9 + j), py = base - Math.sin(an) * RY * 1.04; ctx.globalAlpha = 0.5; ctx.drawImage(pwWarPuff(j % 4, 0, '#cdbd98'), px - w / 2, py - w * 0.3, w, w * 0.6); }
-        ctx.globalAlpha = 1; pwWarEll(ctx, cx, base + RY * 0.06, RX * 1.25, RY * 0.12 + 10, '#2a241e', 0.5);
-        // the skirt running ahead along the ground
-        for (let j = 0; j < 6; j++) { const u = (j + 0.5) / 6, w = RX * (0.9 + 0.5 * hash(j * 4.3)), px = cx + (u - 0.5) * RX * 2.7 + RX * 0.1 * Math.sin(tw + j * 2), py = base + RY * 0.03; ctx.globalAlpha = 0.85; ctx.drawImage(pwWarPuff(j % 4, 0, '#c9b994'), px - w / 2, py - w * 0.26, w, w * 0.42); ctx.drawImage(pwWarPuff((j + 1) % 4, 0, '#d8caa6'), px - w * 0.4, py - w * 0.32, w * 0.8, w * 0.4); }
+        // its shadow running ahead on the road, then its body: a soft dark dome that the billows cover
+        pwWarEll(ctx, cx, base + RY * 0.05, RX * 1.3, RY * 0.11 + 10, '#2a241e', 0.5 * born);
+        ctx.save(); ctx.translate(cx, base); ctx.scale(RX, RY); ctx.globalAlpha = born; ctx.fillStyle = pwWarRg(ctx, 0, 0, 1, [[0, '#6f6557'], [0.6, '#7a7163'], [0.86, 'rgba(122,114,100,0.92)'], [1, 'rgba(122,114,100,0)']]); ctx.fillRect(-1, -1, 2, 1); ctx.scale(1, 0.1); ctx.fillRect(-1, 0, 2, 1); ctx.restore();
+        // far: the tall dark head of the cloud, churning above everything
+        ring(FAR, 5, 1.2, 0.52, 4, 0.2, 0.8); ring(FAR, 9, 1.0, 0.72, 1);
+        // the fire it came from still burns inside it, low down
+        { const gx = lerp(cx, bx + 40, 0.35), gy = base - RY * 0.26; glow(ctx, gx, gy, RX * 0.95, '#ff9240', clamp(hot * 0.8) * born); glow(ctx, gx, gy + RY * 0.1, RX * 0.5, '#ffc680', clamp(hot * 0.6) * born); }
+        ring(MID, 8, 0.74, 0.74, 2, 0, 1, 0.55);
+        carried(0, 22, 0.9);
+        ring(NEAR, 6, 0.46, 0.76, 3); ring(NEAR, 3, 0.17, 0.8, 5, 0.12, 0.88);
+        carried(22, 34, 0.75);
+        // under-light and the shade where it meets the road
+        glow(ctx, cx, base - RY * 0.02, RX * 0.8, '#ff8a3a', clamp(hot * 0.6) * born);
+        pwWarEll(ctx, cx, base + RY * 0.015, RX * 1.12, RY * 0.07 + 8, '#40362a', 0.5 * born);
+        // the leading edge: small fast billows tumbling along the ground, torn wisps, grit thrown ahead
+        for (let j = 0; j < 10; j++) { const u = (j + 0.5) / 10, h1 = hash(j * 4.3 + 9), wob = Math.sin(tw * 4.1 + j * 2.1), w = RX * (0.3 + 0.24 * h1) * (1 + 0.16 * wob), px = cx + (u - 0.5) * RX * 2.4 + RX * 0.07 * Math.sin(tw * 2.2 + j * 1.3), py = base + RY * 0.012 - w * (0.2 + 0.06 * wob), pal = j % 3 ? NEAR : MID;
+            ctx.globalAlpha = born; ctx.drawImage(pwWarBillow(j % 4, pal[0], pal[1], pal[2], w > 420 ? 1 : 0), px - w / 2, py - w * (0.42 + 0.1 * hash(j * 1.7 + 3)), w, w * 0.84); }
+        for (let j = 0; j < 7; j++) { const u = (j + 0.5) / 7, w = RX * (0.8 + 0.5 * hash(j * 4.3)), px = cx + (u - 0.5) * RX * 2.7 + RX * 0.1 * Math.sin(tw + j * 2), py = base + RY * 0.035; ctx.globalAlpha = 0.8 * born; ctx.drawImage(pwWarPuff(j % 4, 0, '#d9cba8'), px - w / 2, py - w * 0.24, w, w * 0.4); }
+        for (let j = 0; j < 5; j++) { const an = Math.PI * (0.18 + 0.64 * (j + 0.5) / 5), w = RX * 0.8, px = cx - Math.cos(an) * RX * 1.08 + RX * 0.07 * Math.sin(tw * 0.9 + j), py = base - Math.sin(an) * RY * 1.16; ctx.globalAlpha = 0.42 * born; ctx.drawImage(pwWarPuff(j % 4, 0, '#b5ab98'), px - w / 2, py - w * 0.3, w, w * 0.6); }
+        ctx.globalAlpha = 1; ctx.lineCap = 'round';
+        if (p < 0.98) for (let i = 0; i < 30; i++) { const h1 = hash(i * 3.7 + 20), h2 = hash(i * 5.3 + 21), an = Math.PI * (0.02 + 0.96 * h1), lead = 1 + 0.16 * h2 + 0.05 * Math.sin(tau * 9 + i), flat = Math.sin(an) < 0.5 ? 1 : 0.7, px = cx - Math.cos(an) * RX * lead, py = base - Math.sin(an) * RY * lead * 0.5 * flat + RY * 0.02, sz = (1.5 + 9 * g) * (0.5 + h2), al = 0.7 * born * (1 - 0.6 * h2);
+            if (i % 3 === 0) { ctx.strokeStyle = `rgba(226,212,182,${al * 0.6})`; ctx.lineWidth = sz * 0.5; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(an) * sz * 7, py + Math.sin(an) * sz * 2.4); ctx.stroke(); }
+            else { ctx.fillStyle = i % 3 === 1 ? `rgba(232,222,198,${al})` : `rgba(72,62,52,${al})`; ctx.save(); ctx.translate(px, py); ctx.rotate(i + tau * 11); ctx.fillRect(-sz, -sz * 0.4, sz * 2, sz * 0.8); ctx.restore(); } }
         ctx.restore();
-        // things flung ahead of it along the ground
-        if (p > 0.15 && p < 0.98) for (let i = 0; i < 26; i++) { const u = pwWarWrap(hash(i * 3.7) + tau * (1.5 + hash(i)), 1), an = Math.PI * (0.05 + 0.9 * hash(i * 5.3)), d = (0.9 + 0.5 * u), px = cx - Math.cos(an) * RX * d, py = base - Math.sin(an) * RY * d * 0.6, s = 2 + 12 * g; ctx.fillStyle = `rgba(214,200,170,${0.6 * (1 - u)})`; ctx.save(); ctx.translate(px, py); ctx.rotate(i + tau * 9); ctx.fillRect(-s, -s * 0.4, s * 2, s * 0.8); ctx.restore(); }
     }
     ctx.restore();
     // inside it: the frame is dust (this matches pwWarDustScene at clear 0, so the cut is invisible)
     const eng = smooth((tau - 0.56) / 0.2);
     if (eng > 0.004) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = eng; ctx.fillStyle = pwWarLg(ctx, 0, 0, 0, H, [[0, '#c2b28e'], [0.5, '#a89878'], [1, '#7c705c']]); ctx.fillRect(0, 0, W, H);
-        for (let i = 0; i < 7; i++) { const w = 900 + 500 * hash(i * 3.3), px = pwWarWrap(hash(i * 7.1) * 1600 + t * (300 + 200 * hash(i)), 1900) - 400, py = 200 + i * 260; ctx.globalAlpha = eng * 0.6; ctx.drawImage(pwWarPuff(i % 4, 1, '#dccca8', '#a89878', '#6c6250'), px - w / 2, py - w / 2, w, w); } ctx.restore(); }
+        // billows rolling past the lens at two depths, the far ones darker; rubbish streaking through
+        // (six rows, two billows each half a lap apart, so every row is always covered and nothing pops at the wrap)
+        for (let i = 0; i < 12; i++) { const k = [0, 2, 4, 1, 3, 5][i >> 1], far = i < 6, h1 = hash(k * 3.3 + 1), w = 1500 + 300 * h1, R = W + w, px = pwWarWrap((hash(k * 7.1) + (i & 1) * 0.5) * R + t * ((far ? 230 : 430) + 160 * h1), R) - w / 2, py = 40 + k * 350 + 40 * Math.sin(t * 2 + k) + (i & 1) * 90; ctx.globalAlpha = eng * (far ? 0.9 : 0.8);
+            ctx.drawImage(far ? pwWarBillow((k + (i & 1) * 2) % 4, '#bfb18f', '#968869', '#6c6150', 1) : pwWarBillow((k + (i & 1) * 2) % 4, '#dccea9', '#b0a07e', '#807360', 1), px - w / 2, py - w * 0.4, w, w * 0.8); }
+        for (let i = 0; i < 20; i++) { const h1 = hash(i * 2.9 + 4), h2 = hash(i * 6.1 + 5), px = pwWarWrap(h1 * 1500 + t * (700 + 900 * h2), 1500) - 200, py = pwWarWrap(h2 * 2200 + t * (260 + 400 * h1), 2200) - 140, sz = 4 + 13 * h2; ctx.globalAlpha = eng * (0.35 + 0.4 * h1); ctx.save(); ctx.translate(px, py); ctx.rotate(i + t * (6 + 8 * h1));
+            if (i % 3 === 0) { ctx.scale(1, 0.3 + 0.7 * Math.abs(Math.cos(t * 9 + i))); ctx.fillStyle = '#ebe2cc'; ctx.fillRect(-sz, -sz * 0.7, sz * 2, sz * 1.4); } else { ctx.fillStyle = i % 3 === 1 ? '#5a4e42' : '#d8ceb6'; ctx.fillRect(-sz, -sz * 0.25, sz * 2, sz * 0.5); } ctx.restore(); }
+        ctx.restore(); }
 }
 // ============================================================================ pwWarDustScene (inside the dust; the camera lies on the ground)
-// o.clear 0..1 how far the dust has thinned; o.part 'back' | 'front' | undefined (both: back = air, shapes and ground,
-// front = falling grit, near blur and the veil; draw the lying figure between them). Horizon at y = PW_WAR_DUST_HOR.
+// o.clear 0..1 how far the dust has thinned; o.part 'back' | 'front' | 'ground' | undefined (both: back = air, shapes
+// and ground, front = falling grit, near blur and the veil; draw the lying figure between them). Horizon at
+// y = PW_WAR_DUST_HOR. The near ground (y > 1335: bricks, broken concrete, papers, a mug, cracks, creeping dust) is a
+// transparent layer drawn at the end of 'back' and again at the start of 'front', so it survives a floor painted
+// between the two; part 'ground' draws only that layer (for a shot that uses 'back' alone and paints its own floor).
+// y 930..1330 is kept clear of objects for hands lying there. o.pale / o.avoid are passed on to pwWarAsh.
 const PW_WAR_DUST_HOR = 1040;
 function pwWarDustC(which) {
     const key = 'dust' + which; if (PW_WAR.cache[key]) return PW_WAR.cache[key];
-    const HY = PW_WAR_DUST_HOR, c = mkCanvas(1480, which === 2 ? 1920 - HY : 1100), x = c.getContext('2d'), r = rngFrom(1700 + which * 13); x.translate(200, which === 2 ? -HY : 0); x.lineJoin = 'round'; x.lineCap = 'round';
+    const HY = PW_WAR_DUST_HOR, c = mkCanvas(1480, which === 2 ? 1920 - HY : which === 3 ? 700 : 1100), x = c.getContext('2d'), r = rngFrom(1700 + which * 13); x.translate(200, which === 2 ? -HY : which === 3 ? -1300 : 0); x.lineJoin = 'round'; x.lineCap = 'round';
     if (which === 0) {                        // far: the edge of a building with its windows, a balcony, a pole and its wires
         const cdk = '#4a443c'; x.fillStyle = cdk; pwWarPoly(x, [[800, HY + 20], [812, 420], [790, 380], [840, 300], [826, 250], [900, 120], [960, 140], [1010, -40], [1300, -40], [1300, HY + 20]]); x.fill();
         x.globalCompositeOperation = 'destination-out'; for (let j = 0; j < 5; j++) for (let i = 0; i < 3; i++) { if (r() < 0.2) continue; const px = 850 + i * 130 + j * 4, py = 250 + j * 160; if (px < 880 - j * 20 && j < 2) continue; x.fillStyle = `rgba(0,0,0,${0.4 + 0.4 * r()})`; x.fillRect(px, py, 62, 100); } x.globalCompositeOperation = 'source-over';
@@ -972,12 +1083,17 @@ function pwWarDustC(which) {
         const cdk = '#3a352f', top = []; for (let i = 0; i <= 40; i++) { const u = i / 40, px = -200 + u * 1480; top.push([px, HY - 14 - 150 * Math.pow(Math.max(0, Math.sin(u * 5.2 + 0.4)), 1.5) * (0.6 + 0.5 * r()) - 30 * r()]); }
         x.fillStyle = pwWarLg(x, 0, HY - 200, 0, HY + 30, [[0, '#4a443b'], [1, cdk]]); pwWarPoly(x, [[-200, HY + 40]].concat(top, [[1280, HY + 40]])); x.fill();
         x.strokeStyle = 'rgba(226,212,180,0.55)'; x.lineWidth = 2.5; pwWarPoly(x, top, false); x.stroke();
-        x.strokeStyle = cdk; for (const [px, py, a, L, w] of [[60, HY - 120, -1.0, 190, 12], [330, HY - 60, -0.5, 150, 9], [640, HY - 130, -2.0, 220, 13], [900, HY - 110, -1.2, 170, 10], [720, HY - 100, -0.3, 120, 7]]) { x.lineWidth = w; x.beginPath(); x.moveTo(px, py + 40); x.lineTo(px + Math.cos(a) * L, py + Math.sin(a) * L); x.stroke(); x.strokeStyle = 'rgba(226,212,180,0.4)'; x.lineWidth = 2; x.beginPath(); x.moveTo(px - 3, py + 40); x.lineTo(px - 3 + Math.cos(a) * L, py + Math.sin(a) * L); x.stroke(); x.strokeStyle = cdk; }
-        x.lineWidth = 3; for (let i = 0; i < 6; i++) { const px = -100 + r() * 1200, py = HY - 60 - r() * 90, L = 40 + r() * 70, d = r() < 0.5 ? 1 : -1; x.beginPath(); x.moveTo(px, py + 30); x.lineTo(px + d * 6, py - L * 0.7); x.lineTo(px + d * L * 0.5, py - L); x.lineTo(px + d * L * 0.8, py - L * 0.86); x.stroke(); }
+        // beams and poles: each one starts inside the heap (below its crest at that x) and has rubble banked against its foot
+        const topY = px => { const f = clamp((px + 200) / 1480) * 40, i = Math.min(39, Math.floor(f)), k = f - i; return lerp(top[i][1], top[i + 1][1], k); };
+        x.strokeStyle = cdk; for (const [px, a, L, w] of [[60, -1.0, 170, 12], [330, -0.5, 150, 9], [612, -2.3, 150, 12], [900, -1.2, 150, 10], [720, -0.3, 120, 7]]) { const py = topY(px) + 26, ex = px + Math.cos(a) * L, ey = py + Math.sin(a) * L;
+            x.lineWidth = w; x.beginPath(); x.moveTo(px, py); x.lineTo(ex, ey); x.stroke(); x.strokeStyle = 'rgba(226,212,180,0.4)'; x.lineWidth = 2; x.beginPath(); x.moveTo(px - 3, py); x.lineTo(ex - 3, ey); x.stroke(); x.strokeStyle = cdk;
+            x.fillStyle = cdk; for (let q = 0; q < 4; q++) { pwWarPoly(x, pwWarBlob(r, px + (q - 1.5) * 20 + Math.cos(a) * 12, py - 22 + Math.abs(q - 1.5) * 8, 22 + r() * 12, 16 + r() * 8, 7, 0.3)); x.fill(); }
+            x.strokeStyle = 'rgba(226,212,180,0.4)'; x.lineWidth = 2; x.beginPath(); x.moveTo(px - 44, py - 22); x.quadraticCurveTo(px - 10, py - 46, px + 34, py - 26); x.stroke(); x.strokeStyle = cdk; }
+        x.lineWidth = 3; for (let i = 0; i < 6; i++) { const px = -100 + r() * 1200, py = topY(px) - 14 - r() * 20, L = 40 + r() * 70, d = r() < 0.5 ? 1 : -1; x.beginPath(); x.moveTo(px, py + 30); x.lineTo(px + d * 6, py - L * 0.7); x.lineTo(px + d * L * 0.5, py - L); x.lineTo(px + d * L * 0.8, py - L * 0.86); x.stroke(); }
         // the chair
         { const px = 470, py = HY - 34; x.lineWidth = 6; x.beginPath(); x.moveTo(px, py); x.lineTo(px + 4, py - 60); x.lineTo(px + 50, py - 62); x.lineTo(px + 52, py); x.moveTo(px + 4, py - 60); x.lineTo(px - 4, py - 136); x.moveTo(px - 2, py - 110); x.lineTo(px + 8, py - 108); x.moveTo(px - 4, py - 134); x.lineTo(px + 12, py - 132); x.lineTo(px + 14, py - 62); x.stroke(); }
         { const px = 1010, py = HY - 96; x.lineWidth = 6; x.beginPath(); x.ellipse(px, py, 50, 56, 0.2, 0, TAU); x.stroke(); x.lineWidth = 1.5; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * 48, py + Math.sin(a) * 54); x.stroke(); } }
-    } else {                                   // the ground itself, from two hand-widths above it
+    } else if (which === 2) {                  // the ground itself, from two hand-widths above it
         x.fillStyle = pwWarLg(x, 0, HY, 0, 1920, [[0, '#9a8c72'], [0.1, '#8a7e68'], [0.45, '#6c6458'], [1, '#403c36']]); x.fillRect(-200, HY, 1480, 900);
         // light pooling from the upper left
         x.save(); x.translate(240, HY + 120); x.scale(1, 0.3); x.fillStyle = pwWarRg(x, 0, 0, 900, [[0, 'rgba(240,226,190,0.4)'], [1, 'rgba(240,226,190,0)']]); x.fillRect(-900, -900, 1800, 1800); x.restore();
@@ -986,31 +1102,55 @@ function pwWarDustC(which) {
             if (kind < 0.55) { x.fillStyle = `rgba(30,28,26,${0.3 + 0.3 * r()})`; x.beginPath(); x.ellipse(px + s * 0.9, y + s * 0.22, s * 1.7, s * 0.3, 0.06, 0, TAU); x.fill(); const cc = ['#9c917c', '#7c7468', '#b0a288', '#6a6258', '#86604e'][Math.floor(r() * 5)]; x.fillStyle = pwWarLg(x, px - s, y - s * 0.5, px + s, y + s * 0.3, [[0, pwWarTi(cc, 0.35)], [0.5, col(cc)], [1, pwWarSh(cc, 0.45)]]); pwWarPoly(x, pwWarBlob(r, px, y - s * 0.12, s, s * 0.42, 7, 0.35)); x.fill(); }
             else { x.fillStyle = kind < 0.8 ? `rgba(206,192,160,${0.12 + 0.2 * r()})` : `rgba(36,34,32,${0.16 + 0.2 * r()})`; x.beginPath(); x.ellipse(px, y, s * 2.6, s * 0.16, 0, 0, TAU); x.fill(); } }
         // broken slabs lying where they fell, rebar out of their ends
-        for (const [px, v, k, rot, cc, bars] of [[150, 0.045, 1, -0.12, '#8a8578', 3], [1040, 0.075, 1.2, 0.1, '#7c786e', 3], [560, 0.02, 0.7, 0.05, '#7a766c', 2], [-40, 0.2, 2.2, 0.22, '#6c675e', 3], [900, 0.3, 2.6, -0.16, '#746f65', 2]]) { const y = HY + 12 + v * 880, s = 40 * k; pwWarEll(x, px + s * 1.2, y + s * 0.5, s * 3.4, s * 0.5, '#161412', 0.55); pwWarSlab(x, r, px, y, s * 2.2, s * 0.62, rot, cc, bars); }
+        for (const [px, v, k, rot, cc, bars] of [[150, 0.045, 1, -0.12, '#8a8578', 3], [1040, 0.075, 1.2, 0.1, '#7c786e', 3], [560, 0.02, 0.7, 0.05, '#7a766c', 2], [-70, 0.41, 2.5, 0.2, '#6c675e', 3], [960, 0.5, 3.0, -0.14, '#746f65', 2]]) { const y = HY + 12 + v * 880, s = 40 * k; pwWarEll(x, px + s * 1.2, y + s * 0.5, s * 3.4, s * 0.5, '#161412', 0.55); pwWarSlab(x, r, px, y, s * 2.2, s * 0.62, rot, cc, bars); }
         // a few bricks, a strip of twisted metal, broken glass, the child's shoe, a page
-        for (let i = 0; i < 9; i++) { const v = 0.08 + r() * 0.5, y = HY + v * 880, s = 10 + v * 90; pwWarEll(x, -150 + r() * 1380 + s * 0.3, y + s * 0.3, s * 1.8, s * 0.4, '#1a1816', 0.5); pwWarBrick(x, -150 + (i * 167 + r() * 90) % 1380, y, s, (r() - 0.5) * 0.9, r() < 0.6 ? '#86604e' : '#8a857a'); }
+        for (let i = 0; i < 9; i++) { const v = 0.08 + r() * 0.5, y = HY + v * 880, s = 10 + v * 90, bx = -150 + (i * 167 + r() * 90) % 1380; pwWarEll(x, bx + s * 0.3, y + s * 0.3, s * 1.8, s * 0.4, '#1a1816', 0.5); pwWarBrick(x, bx, y, s, (r() - 0.5) * 0.9, r() < 0.6 ? '#86604e' : '#8a857a'); }
         x.save(); x.translate(770, HY + 150); x.scale(4.2, 4.2); pwWarEll(x, 2, 1, 14, 3, '#1a1816', 0.5); pwWarShoe(x); x.restore();
         pwWarPaper(x, 300, HY + 92, 46, 0.5, 0.2, '#cfc6ae'); pwWarPaper(x, 980, HY + 54, 30, 2.2, 0.16, '#b9bdb8');
         x.strokeStyle = '#3a3430'; x.lineWidth = 7; x.beginPath(); x.moveTo(40, HY + 70); x.bezierCurveTo(90, HY - 10, 160, HY + 60, 230, HY + 30); x.stroke(); x.strokeStyle = 'rgba(226,212,180,0.5)'; x.lineWidth = 2; x.stroke();
         for (let i = 0; i < 26; i++) { const v = r() * 0.6, y = HY + 10 + v * 880, s = 4 + v * 40, px = -200 + r() * 1480; x.fillStyle = `rgba(190,206,212,${0.25 + 0.3 * r()})`; pwWarPoly(x, [[px, y], [px + s * 1.6, y - s * 0.25], [px + s * 0.7, y + s * 0.3]]); x.fill(); }
         // the horizon dissolves
         x.fillStyle = pwWarLg(x, 0, HY, 0, HY + 50, [[0, 'rgba(206,192,160,0.5)'], [1, 'rgba(206,192,160,0)']]); x.fillRect(-200, HY, 1480, 50);
+    } else if (which === 3) {                 // what lies on the ground nearest the lens (y 1330..1990): transparent, so it can go over a plain floor
+        const Y0 = 1335, dep = y => clamp((y - Y0) / 600), dens = y => Math.pow(dep(y), 1.25);
+        // cracks in the paving, each with a lit lip
+        for (const [cx0, cy0, a0, n] of [[120, 1470, 0.25, 7], [760, 1560, 2.9, 8], [420, 1700, 0.1, 9], [1010, 1760, 3.3, 6], [-60, 1820, -0.2, 8], [640, 1880, 0.4, 7]]) { let px = cx0, py = cy0, a = a0; const pts = [[px, py]]; for (let i = 0; i < n; i++) { a += (r() - 0.5) * 1.5; const L = (30 + r() * 70) * (0.6 + dep(py)); px += Math.cos(a) * L; py += Math.sin(a) * L * 0.3; pts.push([px, py]); if (i === 2 || i === 5) { const b = a + (r() < 0.5 ? 1 : -1) * 0.9, bl = L * 0.8; x.strokeStyle = 'rgba(28,24,20,0.6)'; x.lineWidth = 1.5 + 2 * dep(py); x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(b) * bl, py + Math.sin(b) * bl * 0.3); x.stroke(); } }
+            const w = 2 + 3.5 * dep(cy0); x.strokeStyle = 'rgba(214,200,170,0.4)'; x.lineWidth = w * 0.6; x.save(); x.translate(0, w * 0.8); pwWarPoly(x, pts, false); x.stroke(); x.restore(); x.strokeStyle = 'rgba(26,22,18,0.75)'; x.lineWidth = w; pwWarPoly(x, pts, false); x.stroke(); }
+        // drifts of dust, grit and small stones, thicker toward the lens
+        for (let i = 0; i < 46; i++) { const y = Y0 + 30 + Math.pow(r(), 0.7) * 640, px = -200 + r() * 1480, s = 30 + dep(y) * 110; x.fillStyle = r() < 0.6 ? `rgba(212,198,166,${0.1 + 0.16 * r()})` : `rgba(34,30,26,${0.12 + 0.14 * r()})`; x.beginPath(); x.ellipse(px, y, s * 2.4, s * 0.16, 0, 0, TAU); x.fill(); }
+        for (let i = 0; i < 620; i++) { const y = Y0 + 8 + Math.pow(r(), 0.62) * 650, px = -200 + r() * 1480, k = r(), s = (2 + dep(y) * 15) * (0.4 + r()), cc = ['#9c917c', '#7c7468', '#b0a288', '#6a6258', '#86604e', '#a59a86'][Math.floor(r() * 6)]; if (r() > 0.25 + 0.75 * dens(y)) continue;
+            x.fillStyle = `rgba(26,22,20,${0.35 + 0.25 * k})`; x.beginPath(); x.ellipse(px + s * 0.9, y + s * 0.24, s * 1.6, s * 0.3, 0.05, 0, TAU); x.fill();
+            x.fillStyle = pwWarLg(x, px - s, y - s * 0.5, px + s, y + s * 0.3, [[0, pwWarTi(cc, 0.4)], [0.5, col(cc)], [1, pwWarSh(cc, 0.45)]]); pwWarPoly(x, pwWarBlob(r, px, y - s * 0.12, s, s * 0.44, 7, 0.35)); x.fill(); }
+        // things, far to near so the nearer overlap: [kind, x, y, size, rot]
+        const T = [['paper', 250, 1395, 30, 0.6], ['brick', 880, 1405, 30, -0.2], ['chunk', 520, 1440, 30, 0.08], ['brick', 60, 1450, 36, 0.4], ['paper', 1010, 1470, 40, 2.4], ['glass', 700, 1480, 26, 0], ['brick', 360, 1520, 44, -0.5], ['cup', 640, 1575, 0.78, 0], ['chunk', 1090, 1560, 44, -0.12], ['paper', 110, 1590, 54, 1.2], ['brick', 850, 1630, 54, 0.25], ['glass', 300, 1650, 40, 0], ['chunk', 430, 1700, 60, 0.12], ['brick', 1000, 1720, 64, -0.35], ['paper', 700, 1740, 70, 0.3], ['brick', 180, 1760, 70, 0.15], ['brick', 560, 1830, 78, -0.2], ['paper', 920, 1850, 84, 2.0], ['chunk', 40, 1880, 80, -0.1], ['brick', 760, 1930, 90, 0.3], ['brick', 330, 1950, 92, -0.4]];
+        for (const [kind, px, py, sz, rot] of T) {
+            if (kind === 'paper') pwWarPaper(x, px, py, sz, rot, 0.24, ['#d3cab2', '#c2c4bc', '#cbbf9f'][Math.floor(r() * 3)]);
+            else if (kind === 'brick') { pwWarEll(x, px + sz * 0.3, py + sz * 0.34, sz * 1.8, sz * 0.4, '#1a1816', 0.55); pwWarBrick(x, px, py, sz, rot, r() < 0.65 ? '#86604e' : '#8a857a'); x.fillStyle = 'rgba(214,200,170,0.3)'; x.save(); x.translate(px, py); x.rotate(rot); x.fillRect(-sz * 0.8, -sz * 0.5, sz * 1.7, sz * 0.12); x.restore(); }
+            else if (kind === 'chunk') { pwWarEll(x, px + sz * 1.2, py + sz * 0.5, sz * 3.2, sz * 0.5, '#161412', 0.55); pwWarSlab(x, r, px, py, sz * 2.0, sz * 0.6, rot, r() < 0.5 ? '#8a8578' : '#77736a', 2); }
+            else if (kind === 'glass') { for (let q = 0; q < 7; q++) { const gx = px + (r() - 0.5) * sz * 5, gy = py + (r() - 0.5) * sz * 0.9, gs = sz * (0.3 + r() * 0.7); x.fillStyle = `rgba(196,212,216,${0.3 + 0.3 * r()})`; pwWarPoly(x, [[gx, gy], [gx + gs * 1.6, gy - gs * 0.25], [gx + gs * 0.7, gy + gs * 0.3]]); x.fill(); } }
+            else { // an enamel mug on its side, dusted over, a chip out of its rim
+                x.save(); x.translate(px, py); x.scale(sz, sz); pwWarEll(x, 10, 20, 96, 16, '#161412', 0.6);
+                x.fillStyle = pwWarLg(x, 0, -34, 0, 30, [[0, '#c9c2ae'], [0.35, '#aaa392'], [0.8, '#857f72'], [1, '#69645a']]); x.beginPath(); x.moveTo(-52, -30); x.lineTo(40, -34); x.quadraticCurveTo(52, 0, 40, 30); x.lineTo(-52, 26); x.quadraticCurveTo(-64, -2, -52, -30); x.closePath(); x.fill();
+                x.fillStyle = '#3a3834'; x.beginPath(); x.ellipse(42, -2, 11, 32, 0, 0, TAU); x.fill(); x.strokeStyle = '#4c5a78'; x.lineWidth = 4; x.beginPath(); x.ellipse(42, -2, 11, 32, 0, 0.5, TAU - 0.2); x.stroke();
+                x.strokeStyle = '#989284'; x.lineWidth = 8; x.beginPath(); x.moveTo(-30, -31); x.bezierCurveTo(-34, -62, 14, -64, 12, -33); x.stroke(); x.strokeStyle = 'rgba(232,224,204,0.5)'; x.lineWidth = 2.5; x.stroke();
+                x.fillStyle = 'rgba(206,192,160,0.6)'; x.beginPath(); x.moveTo(-54, -28); x.lineTo(38, -33); x.quadraticCurveTo(10, -18, -56, -12); x.closePath(); x.fill(); x.restore(); }
+        }
     }
     return PW_WAR.cache[key] = c;
 }
 function pwWarDustScene(ctx, t, o = {}) {
     const cl = clamp(o.clear ?? 0.3), part = o.part, tc = t * (o.calm ?? 1), HY = PW_WAR_DUST_HOR, wind = o.wind ?? 22, r = rngFrom(4409);
     ctx.save();
-    if (part !== 'front') {
+    if (part !== 'front' && part !== 'ground') {
         // the air: ochre-grey, brighter toward the upper left where the day still is
         ctx.fillStyle = pwWarLg(ctx, 0, -300, 0, 2000, [[0, pwWarM('#b9aa88', '#c6c0ae', cl)], [0.45, pwWarM('#a89878', '#b5a88c', cl)], [0.6, pwWarM('#96886c', '#9c8f78', cl)], [1, '#6c6252']]); ctx.fillRect(-500, -400, 2100, 2500);
         ctx.fillStyle = pwWarRg(ctx, 170, 260, 1300, [[0, `rgba(246,236,206,${0.5 + 0.3 * cl})`], [0.3, `rgba(236,222,186,${0.26 + 0.14 * cl})`], [1, 'rgba(226,210,170,0)']]); ctx.fillRect(-500, -400, 2100, 2500);
         if (cl > 0.3) { const k = (cl - 0.3) / 0.7; ctx.fillStyle = pwWarRg(ctx, 196, 300, 70, [[0, `rgba(255,250,232,${0.8 * k})`], [0.7, `rgba(255,246,222,${0.5 * k})`], [1, 'rgba(255,246,222,0)']]); ctx.beginPath(); ctx.arc(196, 300, 70, 0, TAU); ctx.fill(); }
         // a far-off glow low on the right: the fire is still there
         glow(ctx, 900, HY - 40, 520, '#ff8a3a', (0.16 + 0.2 * cl) * bd2Flick(tc, 4, 1.4));
-        pwWarDrift(ctx, tc, { y: 500, h: 900, a: 0.5, n: 5, seed: 81, speed: wind * 0.8, lumpy: 1, col: '#d6c6a2', colM: '#ae9c7a', colD: '#857860', scale: 1.5, x0: -500, x1: 1600 });
+        pwWarDrift(ctx, tc, { y: 500, h: 900, a: 0.5, n: 5, seed: 81, speed: wind * 0.8, lumpy: 2, col: '#d6c6a2', colM: '#ae9c7a', colD: '#857860', scale: 1.5, x0: -500, x1: 1600 });
         ctx.globalAlpha = lerp(0.1, 0.62, cl); ctx.drawImage(pwWarDustC(0), -200 + 6 * Math.sin(tc * 0.2), 0); ctx.globalAlpha = 1;
-        pwWarDrift(ctx, tc, { y: 760, h: 620, a: 0.62 - 0.25 * cl, n: 5, seed: 82, speed: wind * 1.3, lumpy: 1, col: '#dccca8', colM: '#b3a17e', colD: '#8a7c64', scale: 1.3, x0: -500, x1: 1600 });
+        pwWarDrift(ctx, tc, { y: 760, h: 620, a: 0.62 - 0.25 * cl, n: 5, seed: 82, speed: wind * 1.3, lumpy: 2, col: '#dccca8', colM: '#b3a17e', colD: '#8a7c64', scale: 1.3, x0: -500, x1: 1600 });
         pwWarShafts2(ctx, tc, 0.2 + 0.16 * cl);
         ctx.globalAlpha = lerp(0.3, 0.9, cl); ctx.drawImage(pwWarDustC(1), -200, 0); ctx.globalAlpha = 1;
         pwWarDrift(ctx, tc, { y: 930, h: 300, a: 0.6 - 0.3 * cl, n: 4, x0: -400, x1: 1500, seed: 83, speed: wind * 2, col: '#cdbd9a', scale: 1.0, tall: 0.7 });
@@ -1018,13 +1158,15 @@ function pwWarDustScene(ctx, t, o = {}) {
         // dust creeping over the ground, toward the camera
         pwWarDrift(ctx, tc, { y: 1120, h: 150, a: 0.5 - 0.2 * cl, n: 5, x0: -400, x1: 1500, seed: 84, speed: wind * 2.6, col: '#cbbb98', scale: 0.9, tall: 0.45 });
         pwWarDrift(ctx, tc, { y: 1420, h: 360, a: 0.3 - 0.12 * cl, n: 4, x0: -500, x1: 1600, seed: 85, speed: wind * 4, col: '#b9aa8a', scale: 1.6, tall: 0.5 });
+        pwWarDustNear(ctx, tc, cl, wind);
         // embers settling
         for (let i = 0; i < 12; i++) { const u = pwWarWrap(tc * (0.04 + 0.03 * r()) + r(), 1), x = pwWarWrap(r() * 1300 + tc * wind * 1.4, 1300) - 100 + 30 * Math.sin(tc * 0.9 + i), y = 300 + u * (HY - 200) + 20 * Math.sin(tc * 1.3 + i * 2); glow(ctx, x, y, 10, '#ff9a48', 0.7 * Math.sin(Math.PI * u) * (0.6 + 0.4 * Math.sin(tc * 5 + i))); }
     }
-    if (part !== 'back') {
+    if (part === 'front' || part === 'ground') pwWarDustNear(ctx, tc, cl, wind);
+    if (part !== 'back' && part !== 'ground') {
         // grit still raining down
-        for (let i = 0; i < 90; i++) { const x0 = r(), y0 = r(), d = r(), sp = 260 + 520 * d, x = pwWarWrap(x0 * 1300 + tc * wind * (1 + d) + 14 * Math.sin(tc * 2 + i), 1300) - 110, y = pwWarWrap(y0 * 2100 + tc * sp, 2100) - 90, s = 1.2 + d * 3.4; if (y > HY + 40 + d * 800) continue; ctx.fillStyle = i % 5 === 0 ? `rgba(60,54,48,${0.5 + 0.3 * d})` : `rgba(226,212,182,${0.3 + 0.4 * d})`; ctx.fillRect(x, y, s, s * (1.5 + d * 3)); }
-        pwWarAsh(ctx, t, { n: 34, seed: 31, k: 0.8, wind: wind * 1.4, embers: 0.4, calm: o.calm });
+        for (let i = 0; i < 90; i++) { const x0 = r(), y0 = r(), d = r(), sp = 260 + 520 * d, x = pwWarWrap(x0 * 1300 + tc * wind * (1 + d) + 14 * Math.sin(tc * 2 + i), 1300) - 110, y = pwWarWrap(y0 * 2100 + tc * sp, 2100) - 90, s = 1.2 + d * 3.4; if (y > HY + 40 + d * 800) continue; ctx.fillStyle = i % 5 === 0 && !o.pale ? `rgba(60,54,48,${0.5 + 0.3 * d})` : `rgba(226,212,182,${0.3 + 0.4 * d})`; ctx.fillRect(x, y, s, s * (1.5 + d * 3)); }
+        pwWarAsh(ctx, t, { n: 34, seed: 31, k: 0.8, wind: wind * 1.4, embers: 0.4, calm: o.calm, pale: o.pale, avoid: o.avoid });
         // very near: stones out of focus at the bottom corners
         for (const [x, y, rx, ry, c] of [[-60, 1900, 330, 170, '#2c2924'], [1130, 1930, 300, 190, '#35312b'], [520, 2010, 260, 110, '#3a362f']]) pwWarEll(ctx, x, y, rx, ry, c, 0.96);
         // the veil
@@ -1032,6 +1174,12 @@ function pwWarDustScene(ctx, t, o = {}) {
         pwWarDrift(ctx, tc, { y: 960, h: 1900, a: 0.75 * (1 - cl), n: 5, seed: 86, speed: wind * 5, col: '#dccca8', scale: 1.9, x0: -600, x1: 1700 });
     }
     ctx.restore();
+}
+// the near ground layer and the dust creeping across it
+function pwWarDustNear(ctx, tc, cl, wind) {
+    ctx.drawImage(pwWarDustC(3), -200, 1300);
+    pwWarDrift(ctx, tc, { y: 1600, h: 260, a: 0.34 - 0.12 * cl, n: 5, x0: -500, x1: 1600, seed: 87, speed: wind * 3.2, col: '#cdbd9a', scale: 1.0, tall: 0.4 });
+    pwWarDrift(ctx, tc, { y: 1840, h: 160, a: 0.3 - 0.1 * cl, n: 4, x0: -600, x1: 1700, seed: 88, speed: wind * 4.4, col: '#d6c8a6', scale: 1.3, tall: 0.36 });
 }
 function pwWarShafts2(ctx, t, a0) {        // light through the dust from the upper left
     const sp = pwWarShaft(); ctx.save(); ctx.globalCompositeOperation = 'lighter';
@@ -1097,6 +1245,6 @@ PT_LAB.warfg = (ctx, t, a) => { ctx.fillStyle = pwWarLg(ctx, 0, 0, 0, H, [[0, '#
 PT_LAB.wareye = (ctx, t, a) => { ctx.fillStyle = '#d8d2cc'; ctx.fillRect(0, 0, W, H);
     for (const [x, y, R] of [[540, 560, a.R ?? 420], [300, 1360, 60], [540, 1360, 45], [760, 1360, 35]]) { ctx.fillStyle = '#5a4030'; ctx.beginPath(); ctx.arc(x, y, R * 1.04, 0, TAU); ctx.fill(); ctx.save(); ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.clip(); ctx.fillStyle = '#6a4a30'; ctx.fillRect(x - R, y - R, R * 2, R * 2); pwWarEye(ctx, x, y, R, a.k ?? 1, t); ctx.fillStyle = '#060608'; ctx.beginPath(); ctx.arc(x, y, R * 0.3, 0, TAU); ctx.fill(); ctx.restore(); } };
 PT_LAB.warperf = (ctx, t, a) => { const cam = { x: 0, y: 0, z: 1, r: 0 }, T = {}, n = 20, tm = (k, fn) => { const t0 = performance.now(); for (let i = 0; i < n; i++) { fn(t + i / 60); ctx.getImageData(0, 0, 1, 1); } T[k] = ((performance.now() - t0) / n).toFixed(1); };
-    PT_LAB.war(ctx, t, a); pwWarDustScene(ctx, t, a); ctx.getImageData(0, 0, 1, 1);
+    PT_LAB.war(ctx, t, a); pwWarDustScene(ctx, t, a); for (const u of [0.2, 0.4, 0.55, 0.7, 0.9]) pwWarBlast(ctx, t, t - u, a); ctx.getImageData(0, 0, 1, 1);       // warm-up: build every cached sprite first
     tm('back', tt => pwWarBack(ctx, tt, a)); tm('backDust', tt => pwWarBack(ctx, tt, { dust: 0.7, blast: 0.5 })); tm('fg', tt => pwWarFg(ctx, tt, a)); tm('ash', tt => pwWarAsh(ctx, tt, a)); tm('smoke', tt => pwWarSmoke(ctx, tt, a)); tm('blast', tt => pwWarBlast(ctx, tt, t - 0.4, a)); tm('dustScene', tt => pwWarDustScene(ctx, tt, a)); tm('dustBack', tt => pwWarDustScene(ctx, tt, { part: 'back' })); tm('blast65', tt => pwWarBlast(ctx, tt, t - 0.65, a)); tm('lights', tt => bd2Light(ctx, PW_WAR.AMB, pwWarLights(cam, { t: tt }))); tm('eye', tt => pwWarEye(ctx, 540, 900, 50, 1, tt)); tm('full', tt => PT_LAB.war(ctx, tt, a)); tm('fullBlast', tt => PT_LAB.war(ctx, tt, { tau: 0.45 }));
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 560); ctx.fillStyle = '#fff'; ctx.font = '40px monospace'; ctx.textAlign = 'left'; Object.keys(T).forEach((k, i) => ctx.fillText(k + ' ' + T[k] + ' ms', 40, 60 + i * 50)); console.error('PERF ' + JSON.stringify(T)); };

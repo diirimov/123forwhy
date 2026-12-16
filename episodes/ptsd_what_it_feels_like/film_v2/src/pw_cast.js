@@ -2,24 +2,27 @@
 // PTSD V2 · the memory's cast (loaded after pt_cast.js and pt_room.js; every global is prefixed pw / PW_).
 //   PW_SOLDIER  the father five years younger (PT_DAD5: the same face, the same messy dark hair, light stubble), in a
 //               dusty olive field jacket (garment 'pwFatigues'): stand collar partly open over a dark tee, two chest
-//               pockets with buttoned flaps, yoke seams, a webbing pack strap over one shoulder, dust on the shoulders.
+//               pockets with buttoned flaps, yoke seams, a backpack (both shoulder straps and a sternum strap), dust on the shoulders.
 //   PW_FRIEND   his closest friend: a little older and broader, darker skin (PW_SKIN_FRIEND), short tight black curls
 //               with a high hairline and faded sides (hair 'pwCurl'), heavy brows, a broad nose, bigger ears, a jaw
 //               line of stubble, a lopsided warm smile; the same fatigues in a greener shade with the sleeves rolled,
 //               a knotted pale cord at the collar, and THE FADED RED WRISTBAND (pwWristband, PW_BAND_COL).
 // A fictional, generic field uniform: no flags, insignia, rank marks, text, camouflage pattern or weapons.
-// Hands: pwHandOnShoulder (his hand resting on the soldier's shoulder, seen from the front) and pwReachHand (an
-// outstretched hand from the side; two of them can face each other, the function returns the middle fingertip).
+// Hands: pwHandOnShoulder (his hand gripping the soldier's far shoulder, seen from the front; press = the squeeze,
+// lift = the open hand before it lands) and pwReachHand (a hand reaching along the ground, or clawing into it; two of
+// them can face each other, the function returns the middle fingertip).
 // Hair, clothes and the rolled sleeves are added by wrapping ttHair / ttHairBack / st2Torso / st2Neck / st2Arm.
 // ============================================================================
 'use strict';
 const PW_SKIN_FRIEND = { base: '#a26c46', dark: '#4c2a1a', light: '#d09c70', lip: '#8c5046', lipL: '#aa6c5e', gum: '#a8605c' };
 const PW_BAND_COL = '#b8463c';
 const PW_DUST_COL = '#cdbf9e';
-const PW_SOLDIER = Object.assign({}, PT_DAD5, { name: 'Dad, the soldier', stubble: 0.5, hairCol: '#32211a', garment: 'pwFatigues',
+// P.pwStubble (0..1) = short even stubble drawn by the ttBeard wrapper below along the father's beard outline, the same on
+// both sides of the face (the face rig's own `stubble` is a grey wash that shows on the lit side only: it is off here)
+const PW_SOLDIER = Object.assign({}, PT_DAD5, { name: 'Dad, the soldier', stubble: 0, beard: 0.01, pwStubble: 0.8, age: 0.2, smooth: 0.3, hairCol: '#32211a', garment: 'pwFatigues',
     knit: '#84805a', collar: '#84805a', sleeve: '#84805a', tee: '#45463a', pwDust: 0.7, pwStrap: 1, bodyW: 1.0 });
 const PW_FRIEND = { name: 'The friend', skin: PW_SKIN_FRIEND, hair: 'pwCurl', hairCol: '#17110f', female: false, w: 1.05, jawW: 1.1, chin: 0.97, eyeS: 1.0, eyeTilt: 0.05,
-    noseW: 1.26, noseLong: 0.08, lipT: 1.22, age: 0.3, smooth: 0.5, neck: 1.24, stubble: 0.95, eyeBag: 0.2, lidHood: 0.34,
+    noseW: 1.26, noseLong: 0.08, lipT: 1.22, age: 0.3, smooth: 0.5, neck: 1.24, stubble: 0, beard: 0.01, pwStubble: 0.6, eyeBag: 0.2, lidHood: 0.34,
     iris: '#3c2212', browW: 1.75, browK: 1.5, mouthK: 1.5, lashW: 2.4, lashC: '#0e0908', depth: 1, seed: 472, modern: true, asymSide: -1, earS: 1.12, teethIrr: 0.6,
     knit: '#65734f', collar: '#65734f', sleeve: '#65734f', garment: 'pwFatigues', tee: '#3c3e34', bodyW: 1.1, pwDust: 0.55, pwStrap: -1, pwRolled: true, pwCord: true, pwBand: 1 };
 // light rigs (same format as PT_LT): the dusty day, fire light, the blast
@@ -77,6 +80,38 @@ ttHair = function (ctx, P, e, Lt, t, fx) {
     const r3 = rngFrom(623); for (let k = 0; k < 70; k++) { const i = Math.floor(r3() * (hl.length - 1)), u = r3(), x = lerp(hl[i][0], hl[i + 1][0], u), y = lerp(hl[i][1], hl[i + 1][1], u); ctx.strokeStyle = col(hc, 0.5 + 0.3 * r3()); ctx.lineWidth = 1.6; const a0 = r3() * TAU; ctx.beginPath(); ctx.arc(x + (r3() - 0.5) * 6, y + 2 + r3() * 5, 3 + r3() * 3, a0, a0 + 3); ctx.stroke(); }
 };
 
+// ---------------------------------------------------------------- stubble: a few days' growth on the father's beard line
+// The same outline as his later beard (ttBeard in pt_cast.js: sideburns, jaw, chin, moustache), but only a soft warm
+// shadow of the hair colour and fine short hairs, laid down in mirrored pairs so both cheeks carry the same amount.
+const PW_TT_BEARD = ttBeard;
+ttBeard = function (ctx, P, e, fx, chinY, jw) {
+    if (!P.pwStubble) return PW_TT_BEARD(ctx, P, e, fx, chinY, jw);
+    const k = P.pwStubble, hc = ttHex(mix(P.hairCol, P.skin.dark, 0.35)), j = clamp(e.jaw), sm = clamp(e.smile), dkS = P.pwStubbleDark ?? 0.5;
+    const half = [[127, 2], [129, 58], [117 * jw, 114 + 18 * j], [88 * jw, 170 * P.chin + 44 * j], [38, chinY + 3], [0, chinY + 6]];
+    const inner = [[0, 156 + 60 * j], [30, 153 + 56 * j], [58, 136 + 28 * j - 6 * sm], [82, 110 - 8 * sm], [104, 70], [118, 16]];
+    const sh = ([x, y]) => [x + fx(Math.abs(x) > 100 ? (x * fx(1) < 0 ? -10 : 4) : lerp(40, 10, Math.abs(x) / 100)), y];
+    const pts = half.map(sh).concat(half.slice(0, -1).reverse().map(([x, y]) => sh([-x, y]))).concat(inner.slice().reverse().map(([x, y]) => sh([-x, y])).slice(0, -1)).concat(inner.map(sh));
+    const path = () => smoothPath(ctx, pts, true, 0.6), up = y => smooth(clamp((y + 4) / 80));   // thinning out up the sideburns
+    const mx = fx(46), w = 50 + 14 * sm, mp = [[mx - w - 2, 132 - 12 * sm + 8 * j], [mx - w * 0.72, 108 - 4 * sm], [mx - 12, 97], [mx, 100], [mx + 12, 97], [mx + w * 0.72, 108 - 4 * sm], [mx + w + 2, 132 - 12 * sm + 8 * j], [mx + w * 0.62, 121 - 8 * sm], [mx, 113 - 4 * sm], [mx - w * 0.62, 121 - 8 * sm]];
+    ctx.save(); ctx.lineCap = 'round';
+    // the soft shadow of the growth: even, the same tone left and right
+    ctx.save(); ctx.filter = 'blur(6px)'; path(); ctx.fillStyle = lg(ctx, 0, -6, 0, 90, [[0, col(hc, 0)], [1, col(hc, 0.3 * k)]]); ctx.fill();
+    smoothPath(ctx, mp, true, 0.6); ctx.fillStyle = col(hc, 0.12 * k); ctx.fill(); ctx.restore();
+    // the hairs: short, fine, all growing downward; each one is drawn on both cheeks
+    const r = rngFrom((P.seed || 3) + 43), hair = (x, y, a, L, al, lt) => { ctx.strokeStyle = lt ? col(tint(hc, 0.35), al * 0.6) : col(shade(hc, dkS), al); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); ctx.stroke(); };
+    ctx.save(); path(); ctx.clip();
+    for (let i = 0; i < 1150; i++) { const x0 = Math.sqrt(r()) * 140, y0 = -6 + r() * 262, L = 2.2 + r() * 2.2, lw = 0.9 + r() * 0.6, lt = r() < 0.2, al = (0.26 + 0.26 * r()) * k * up(y0);
+        ctx.lineWidth = lw; for (const sd of [-1, 1]) { const q = sh([sd * x0 + (r() - 0.5) * 5, y0 + (r() - 0.5) * 5]); hair(q[0], q[1], Math.PI / 2 + sd * x0 * 0.0034 + (r() - 0.5) * 0.5, L, al, lt); } }
+    ctx.restore();
+    // a broken edge: stray hairs just outside the cheek line, so the outline never reads as a patch
+    for (let i = 0; i < 46; i++) { const u = r(), n = inner.length - 1, f = u * n, i0 = Math.min(n - 1, Math.floor(f)), x0 = lerp(inner[i0][0], inner[i0 + 1][0], f - i0), y0 = lerp(inner[i0][1], inner[i0 + 1][1], f - i0);
+        ctx.lineWidth = 1.1; for (const sd of [-1, 1]) { const q = sh([sd * (x0 - 3 - r() * 7), y0 - 2 - r() * 6]); hair(q[0], q[1], Math.PI / 2 + (r() - 0.5) * 0.5, 2.4 + r() * 2, 0.3 * k * up(y0), false); } }
+    // the moustache line: the same short hairs over the upper lip, running down past the corners of the mouth
+    ctx.save(); smoothPath(ctx, mp, true, 0.6); ctx.clip();
+    for (let i = 0; i < 130; i++) { const dx = r() * (w + 6), y1 = 95 + r() * 42, L = 2.2 + r() * 2, al = (0.26 + 0.26 * r()) * k; ctx.lineWidth = 1 + r() * 0.6; for (const sd of [-1, 1]) hair(mx + sd * dx + (r() - 0.5) * 3, y1 + (r() - 0.5) * 3, Math.PI / 2 - sd * 0.5 + (r() - 0.5) * 0.4, L, al, false); }
+    ctx.restore(); ctx.restore();
+};
+
 // ---------------------------------------------------------------- clothes: the field jacket
 const PW_ST2_TORSO = st2Torso, PW_ST2_NECK = st2Neck, PW_ST2_ARM = st2Arm;
 // dust: a pale warm bloom from above plus grains (drawn inside a clip)
@@ -108,9 +143,36 @@ function pwPocket(ctx, c, x, y, w, h, tilt, lx) {
     ctx.fillStyle = 'rgba(14,10,6,0.75)'; for (const [dx, dy] of [[-2.8, -2.8], [2.8, -2.8], [-2.8, 2.8], [2.8, 2.8]]) { ctx.beginPath(); ctx.arc(dx, by + dy, 1.4, 0, TAU); ctx.fill(); }
     ctx.restore();
 }
-// the webbing strap of a pack over one shoulder (sd = which shoulder), with stitched edges and a plain slider
+// THE BACKPACK: P.pwStrap (any non-zero value) = he carries a pack. Both padded shoulder straps show (pwStrap draws one,
+// sd = which shoulder), each with a ladder slider low on the chest, joined by a narrow sternum strap with a side-release
+// buckle (pwSternum): two straps and a chest strap can only be a rucksack, never a sling.
+function pwStrapGeo(G, sd) { const S = sd < 0 ? G.L : G.R; return { x0: lerp(S.neck[0], S.sh[0], 0.56), y0: lerp(S.trap[1], S.sh[1], 0.4) - 26, x1: G.cx + sd * G.shW * 0.7 }; }
+// the centre line of a shoulder strap at height y (between the shoulder and y = 480)
+function pwStrapX(G, sd, y) { const { x0, y0, x1 } = pwStrapGeo(G, sd), bz = (a, b, c, d, u) => { const v = 1 - u; return v * v * v * a + 3 * v * v * u * b + 3 * v * u * u * c + u * u * u * d; };
+    let lo = 0, hi = 1; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (bz(y0 - 10, y0 + 60, 240, 480, m) < y) lo = m; else hi = m; }
+    return bz(x0 - sd * 14, x0 + sd * 6, x1 + sd * 14, x1, (lo + hi) / 2); }
+function pwSternum(ctx, G, lx, y = 262) {
+    const web = '#5b5740', wd = pwHex(web, '#000000', 0.45), hw = 33, xl = pwStrapX(G, -1, y) + hw - 5, xr = pwStrapX(G, 1, y) - hw + 5, xm = (xl + xr) / 2, sag = 7, h = 11;
+    const band = g => { ctx.beginPath(); ctx.moveTo(xl, y - h - g); ctx.quadraticCurveTo(xm, y - h - g + sag, xr, y - h - g); ctx.lineTo(xr, y + h + g); ctx.quadraticCurveTo(xm, y + h + g + sag, xl, y + h + g); ctx.closePath(); };
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.save(); ctx.filter = 'blur(5px)'; ctx.translate(0, 8); band(1); ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fill(); ctx.restore();
+    band(0); ctx.fillStyle = lg(ctx, 0, y - h, 0, y + h + sag, [[0, pwHex(web, '#ffffff', 0.1)], [0.5, web], [1, wd]]); ctx.fill(); ctx.strokeStyle = PW_INK; ctx.lineWidth = 3.4; ctx.stroke();
+    ctx.save(); band(0); ctx.clip(); ctx.strokeStyle = 'rgba(18,16,8,0.26)'; ctx.lineWidth = 2; for (let x = xl - 10; x < xr + 10; x += 8) { ctx.beginPath(); ctx.moveTo(x, y - 30); ctx.lineTo(x + 3, y + 40); ctx.stroke(); }
+    ctx.setLineDash([8, 6]); ctx.strokeStyle = 'rgba(214,204,160,0.4)'; ctx.lineWidth = 1.6; for (const d of [-h + 4, h - 4]) { ctx.beginPath(); ctx.moveTo(xl, y + d); ctx.quadraticCurveTo(xm, y + d + sag, xr, y + d); ctx.stroke(); } ctx.setLineDash([]); ctx.restore();
+    // where it is sewn to each shoulder strap: a short dark tab
+    for (const [x, sd] of [[xl, -1], [xr, 1]]) { ctx.fillStyle = lg(ctx, 0, y - 17, 0, y + 17, [[0, '#4c4c42'], [1, '#1a1a16']]); ctx.beginPath(); ctx.roundRect(x - 9 + sd * 2, y - h - 5, 18, 2 * h + 10, 4); ctx.fill(); ctx.strokeStyle = '#0c0c0a'; ctx.lineWidth = 2.4; ctx.stroke(); }
+    // the side-release buckle in the middle: a body with two sprung prongs clipped into it
+    ctx.save(); ctx.translate(xm + 4, y + sag * 0.5); ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.roundRect(-34, -15, 72, 38, 8); ctx.fill();
+    const bg = lg(ctx, 0, -19, 0, 19, [[0, '#5a5a50'], [0.45, '#2e2e28'], [1, '#161612']]);
+    ctx.fillStyle = bg; ctx.strokeStyle = '#0c0c0a'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.roundRect(-36, -19, 40, 38, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(4, -15); ctx.lineTo(30, -17); ctx.quadraticCurveTo(38, -17, 38, -9); ctx.lineTo(38, 9); ctx.quadraticCurveTo(38, 17, 30, 17); ctx.lineTo(4, 15); ctx.closePath(); ctx.fillStyle = bg; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(0,0,0,0.55)'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.roundRect(-28, d * 9 - 3.5, 22, 7, 3); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(255,255,240,0.28)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-31, -14); ctx.lineTo(32, -13); ctx.stroke(); ctx.restore();
+    ctx.restore();
+}
+// one webbing shoulder strap of the pack (sd = which shoulder), with stitched edges and a plain slider
 function pwStrap(ctx, G, sd, c, lx, dust) {
-    const { cx, shW } = G, S = sd < 0 ? G.L : G.R, x0 = lerp(S.neck[0], S.sh[0], 0.56), y0 = lerp(S.trap[1], S.sh[1], 0.4) - 26, x1 = cx + sd * shW * 0.7, hw = 33, web = '#5b5740', wd = pwHex(web, '#000000', 0.45);
+    const { x0, y0, x1 } = pwStrapGeo(G, sd), hw = 33, web = '#5b5740', wd = pwHex(web, '#000000', 0.45);
     const edge = d => { ctx.beginPath(); ctx.moveTo(x0 + d - sd * 14, y0 - 10); ctx.bezierCurveTo(x0 + d + sd * 6, y0 + 60, x1 + d + sd * 14, 240, x1 + d, 480); ctx.bezierCurveTo(x1 + d - sd * 10, 760, x1 + d - sd * 30, 1100, x1 + d - sd * 50, 1500); };
     const band = () => { ctx.beginPath(); ctx.moveTo(x0 - hw - sd * 14, y0 - 10); ctx.bezierCurveTo(x0 - hw + sd * 6, y0 + 60, x1 - hw + sd * 14, 240, x1 - hw, 480); ctx.bezierCurveTo(x1 - hw - sd * 10, 760, x1 - hw - sd * 30, 1100, x1 - hw - sd * 50, 1500);
         ctx.lineTo(x1 + hw - sd * 50, 1500); ctx.bezierCurveTo(x1 + hw - sd * 30, 1100, x1 + hw - sd * 10, 760, x1 + hw, 480); ctx.bezierCurveTo(x1 + hw + sd * 14, 240, x0 + hw + sd * 6, y0 + 60, x0 + hw - sd * 14, y0 - 10); ctx.closePath(); };
@@ -124,7 +186,7 @@ function pwStrap(ctx, G, sd, c, lx, dust) {
     ctx.fillStyle = lg(ctx, 0, y0 - 20, 0, y0 + 150, [[0, col(PW_DUST_COL, 0.55 * dust)], [1, col(PW_DUST_COL, 0)]]); ctx.fillRect(x0 - 200, y0 - 30, 400, 200);
     ctx.restore();
     // the slider: a plain dark ladder buckle the strap threads through
-    const by = 356, bx = lerp(x0, x1, 0.86); ctx.save(); ctx.translate(bx, by); ctx.rotate(sd * 0.04);
+    const by = 612, bx = x1 - sd * 3; ctx.save(); ctx.translate(bx, by); ctx.rotate(sd * 0.04);
     ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.roundRect(-hw - 10, -20, 2 * hw + 26, 52, 8); ctx.fill();
     ctx.fillStyle = lg(ctx, 0, -26, 0, 26, [[0, '#56564c'], [0.4, '#2c2c26'], [1, '#161612']]); ctx.beginPath(); ctx.roundRect(-hw - 13, -26, 2 * hw + 26, 52, 8); ctx.fill(); ctx.strokeStyle = '#0c0c0a'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = web; ctx.fillRect(-hw + 1, -15, 2 * hw - 2, 11); ctx.fillRect(-hw + 1, 6, 2 * hw - 2, 10); ctx.strokeStyle = 'rgba(255,255,240,0.3)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-hw - 8, -21); ctx.lineTo(hw + 8, -21); ctx.stroke();
@@ -172,7 +234,7 @@ st2Torso = function (ctx, P, G, Lt, o) {
     for (const sd of [-1, 1]) pwPocket(ctx, c, cx + sd * shW * 0.43, 296 + (sd > 0 ? 4 : 0), shW * 0.42, shW * 0.5, sd * 0.03, lx * sd);
     // dust settled on the shoulders and the top of the chest
     pwDustOn(ctx, cx - shW - 60, -110, cx + shW + 60, 330, dust, (P.seed || 1) + 9, 220);
-    if (P.pwStrap) pwStrap(ctx, G, P.pwStrap, c, lx, dust);
+    if (P.pwStrap) { for (const sd of [-1, 1]) pwStrap(ctx, G, sd, c, lx, dust); pwSternum(ctx, G, lx); }
     const rs = lx > 0 ? R : L; ctx.strokeStyle = col(Lt.rim || '#ffe0c0', 0.34 * (Lt.rimK ?? 0.6)); ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(rs.neck[0], rs.neck[1] + 10); ctx.quadraticCurveTo(rs.trap[0], rs.trap[1] + 6, rs.sh[0], rs.sh[1] + 6); ctx.quadraticCurveTo(rs.delt[0] - 4 * Math.sign(rs.delt[0] - cx), rs.delt[1] - 30, rs.delt[0] - 6 * Math.sign(rs.delt[0] - cx), rs.delt[1] + 30); ctx.stroke();
     ctx.restore();
@@ -213,7 +275,7 @@ st2Delt = function (ctx, P, G, side, g, Lt) {
     ctx.fillStyle = col(pwHex(c, '#000000', 0.12), 0.55); ctx.fillRect(g.sx - 60, g.sy - 60, 120, 120);
     ctx.strokeStyle = shadeA(c, 0.4, 0.07); ctx.lineWidth = 1.4; for (let y = -700; y < 600; y += 9) { ctx.beginPath(); ctx.moveTo(cx - shW - 60, y); ctx.lineTo(cx + shW + 60, y + 420); ctx.stroke(); }
     pwDustOn(ctx, cx - shW - 60, -110, cx + shW + 60, 330, dust, (P.seed || 1) + 9, 220);
-    if (P.pwStrap === side) pwStrap(ctx, G, side, c, Lt.x ?? 0.5, dust);
+    if (P.pwStrap) pwStrap(ctx, G, side, c, Lt.x ?? 0.5, dust);
     ctx.restore();
 };
 // rolled sleeves (P.pwRolled): the forearm is bare from a thick roll just below the elbow; P.pwBand = the side that
@@ -298,7 +360,7 @@ function pwForearm(ctx, S, x0, y0, r0, x1, y1, r1, ls = -1, dust = 0) {
     ctx.strokeStyle = col(S.dark, 0.16); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(lerp(x0, x1, 0.06) - nx * ls * r0 * 0.2, lerp(y0, y1, 0.06) - ny * ls * r0 * 0.2); ctx.quadraticCurveTo(lerp(x0, x1, 0.5) - nx * ls * R * 0.5, lerp(y0, y1, 0.5) - ny * ls * R * 0.5, lerp(x0, x1, 0.96) - nx * ls * r1 * 0.1, lerp(y0, y1, 0.96) - ny * ls * r1 * 0.1); ctx.stroke();
     ctx.strokeStyle = col(S.light, 0.2); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(lerp(x0, x1, 0.1) + nx * ls * r0 * 0.45, lerp(y0, y1, 0.1) + ny * ls * r0 * 0.45); ctx.lineTo(lerp(x0, x1, 0.9) + nx * ls * r1 * 0.5, lerp(y0, y1, 0.9) + ny * ls * r1 * 0.5); ctx.stroke();
     if (dust > 0) { const r = rngFrom(97); ctx.fillStyle = col('#b9b09c', 0.22 * dust); ctx.fillRect(Math.min(x0, x1) - R, Math.min(y0, y1) - R, Math.abs(x1 - x0) + 2 * R, Math.abs(y1 - y0) + 2 * R);
-        for (let k = 0; k < 90; k++) { const u = r(), v = (r() - 0.5) * 1.8; ctx.fillStyle = col(r() < 0.7 ? '#e2dac8' : '#6a6254', (0.2 + 0.3 * r()) * dust); ctx.beginPath(); ctx.arc(lerp(x0, x1, u) + nx * v * R, lerp(y0, y1, u) + ny * v * R, 1 + r() * 2.2, 0, TAU); ctx.fill(); } }
+        ctx.filter = 'blur(1.4px)'; for (let k = 0; k < 34; k++) { const u = r(), v = ls * (0.15 + r() * 0.8); ctx.fillStyle = col('#eae1cf', (0.1 + 0.16 * r()) * dust); ctx.beginPath(); ctx.ellipse(lerp(x0, x1, u) + nx * v * R, lerp(y0, y1, u) + ny * v * R, 1.6 + r() * 2.6, 1 + r() * 1.4, a, 0, TAU); ctx.fill(); } ctx.filter = 'none'; }
     ctx.restore();
 }
 // a tapered tube whose two ends are shallow arcs (an opening seen a little from the side), not half discs
@@ -331,62 +393,119 @@ function pwSleeve(ctx, c, x0, y0, r0, x1, y1, r1, ls = -1, o = {}) {
 }
 
 // ---------------------------------------------------------------- his hand on the soldier's shoulder (seen from the front)
-// (x, y) = the middle of the knuckle line; the four fingers hang down the front of the shoulder (rot 0 = straight
-// down), the back of the hand runs up over the shoulder, foreshortened, to the wrist (wristband); the bare forearm
-// and its rolled sleeve leave toward the friend (up and to screen right by default; o.flip mirrors everything).
-// o = { press 0..1 (the fingers squeeze), t, arm (direction of the forearm, rad, default -0.55), armLen (px at s = 1,
-//   default 615 = 480 hand units), to: [X, Y] (caller's coordinates: the friend's shoulder; overrides arm and armLen),
-//   pass: 'arm' | 'hand' (draw the arm before the soldier and the hand after him, so the arm passes behind his neck),
-//   skin, sleeve, dust, band: false, shadow: false, flip }
+// The friend's arm lies round the soldier's shoulders, behind his neck; his hand comes over the top of the far shoulder
+// and GRIPS the deltoid. (x, y) = the middle of the knuckle line. From there the four fingers bend over the round of
+// the shoulder and down its front (rot 0 = straight down the screen; the first phalanx comes toward us, so it is
+// foreshortened and the knuckles stand up), the thumb lies on the side nearer the neck, and the back of the hand
+// runs up and back, foreshortened, to the wrist, where the faded red wristband sits. The bare forearm and the rolled
+// sleeve leave toward the friend (up and to screen right by default; o.flip mirrors everything).
+// o = { press 0..1 (the squeeze: the fingers curl tighter, the fingertips dent the cloth), lift 0..1 (0 = resting on the
+//   shoulder, 1 = an open hand in the air, about to land: the fingers long, relaxed and a little spread), t,
+//   arm (direction of the forearm, rad, default -0.55), armLen (px at s = 1, default 615 = 480 hand units),
+//   to: [X, Y] (caller's coordinates: where the arm comes from; overrides arm and armLen),
+//   pass: 'arm' | 'hand' (draw the arm before the soldier and the hand after him: the forearm then disappears behind his
+//     shoulder and neck just past the wristband, which hides the join),
+//   land: [X, Y] (caller's coordinates: where the hand rests when lift = 0; the cast shadow is drawn there),
+//   shadowClip: fn(ctx) building a path in the caller's coordinates that the shadow is clipped to (the jacket),
+//   lx (-1..1: the side the light comes from, default -0.45), skin, sleeve, dust, band: false, bandLen (tail length,
+//   wrist widths, default 0.4), knot, shadow: false, flip }
 const PW_HAND_K = 1.28;   // the hand rigs' unit hand is small beside a stFig head: both hands here are drawn this much larger
+const PW_SH_F = [   // his right hand from its back, the fingers pointing down: the index on +x (the neck side)
+    { b: [36, -2],  L: [46, 28, 22], w: 21, fan: -0.11 },
+    { b: [11, 4],   L: [52, 31, 24], w: 22, fan: -0.03 },
+    { b: [-13, 1],  L: [48, 29, 22], w: 20, fan: 0.05 },
+    { b: [-35, -8], L: [37, 23, 19], w: 17, fan: 0.15 }];
 function pwShoulderGeom(x, y, s, rot, o = {}) {
-    s *= PW_HAND_K; let armA = o.arm ?? -0.55, aL = o.armLen ?? 480; if (armA > Math.PI / 2) armA -= TAU;
-    const geo = a => { const be = lerp(-Math.PI / 2, a, 0.45); return { be, Wc: [80 * Math.cos(be), 80 * Math.sin(be)] }; };
+    s *= PW_HAND_K; const lf = clamp(o.lift || 0), Lb = lerp(62, 92, lf); let armA = o.arm ?? -0.55, aL = o.armLen ?? 480; if (armA > Math.PI / 2) armA -= TAU;
+    const geo = a => { const be = lerp(-Math.PI / 2, a, 0.32); return { be, Wc: [Lb * Math.cos(be), Lb * Math.sin(be)] }; };
     let g = geo(armA);
     if (o.to) { const c = Math.cos(-(rot || 0)), sn = Math.sin(-(rot || 0)), dx = (o.to[0] - x) * (o.flip ? -1 : 1) / s, dy = (o.to[1] - y) / s, tx = dx * c - dy * sn, ty = dx * sn + dy * c;
         for (let k = 0; k < 3; k++) { armA = Math.atan2(ty - g.Wc[1], tx - g.Wc[0]); if (armA > Math.PI / 2) armA -= TAU; g = geo(armA); } aL = Math.hypot(tx - g.Wc[0], ty - g.Wc[1]); }
-    return { armA, aL, be: g.be, Wc: g.Wc };
+    return { armA, aL, be: g.be, Wc: g.Wc, Lb, lf };
+}
+// the articulated parts of that hand in hand space: finger chains (knuckle, middle joint, last joint, tip), the thumb, the corners of the back
+function pwShoulderParts(o = {}) {
+    const pr = clamp(o.press ?? 0.3), lf = clamp(o.lift || 0), t = o.t || 0, sq = 0.03 * pr * (0.5 + 0.5 * Math.sin(t * 2.1));
+    const fa = 0.3 * lf, cf = Math.cos(fa), sf = Math.sin(fa), R = ([px, py]) => [px * cf - py * sf, px * sf + py * cf];   // an open hand swings its fingers into line with the back of the hand
+    const sp = lerp(lerp(0.3, 0.02, pr), 0.8, lf);
+    const fingers = PW_SH_F.map((f, i) => { const c = clamp(pr * [0.92, 1, 1.03, 1.08][i] + sq + 0.03 * fbm(t * 0.5, 41 + i * 7) * (1 - lf));
+        // projected length of each phalanx: the first one comes over the shoulder toward us, the last one digs in as the grip tightens
+        const k = [lerp(lerp(0.64, 0.4, c), 0.9, lf), lerp(lerp(0.97, 0.86, c), 0.98, lf), lerp(lerp(0.95, 0.6, c), 0.97, lf)];
+        let a = Math.PI / 2 + fa + f.fan * (1 + sp), [px, py] = R(f.b); const ch = [[px, py]], bend = (1.5 - i) * 0.045 * lerp(0.6 + c, 0.5, lf);
+        for (let j = 0; j < 3; j++) { if (j) a += bend; px += Math.cos(a) * f.L[j] * k[j]; py += Math.sin(a) * f.L[j] * k[j]; ch.push([px, py]); }
+        return { ch, k, c, w: [f.w, f.w * 0.95, f.w * 0.87, f.w * 0.77] }; });
+    const L2 = (a, b) => a.map((p, i) => [lerp(p[0], b[i][0], lf), lerp(p[1], b[i][1], lf)]);
+    const thumb = L2([[40, -34], [63, -13], [73, 13 + 3 * pr], [71 - 6 * pr, 37 + 5 * pr]], [[42, -40], [70, -30], [93, -14], [111, 4]]);
+    return { pr, lf, fingers, thumb, cL: R([-49, -13]), cR: R([47, -10]), kA: R([30, 9]), kB: R([-30, 9]), R };
 }
 function pwHandOnShoulder(ctx, x, y, s, rot, o = {}) {
-    const S = pwDusted(o.skin || PW_SKIN_FRIEND, (o.dust || 0) * 0.6), pr = clamp(o.press ?? 0.3), t = o.t || 0, c = o.sleeve || PW_FRIEND.sleeve;
-    const { armA, aL, be, Wc } = pwShoulderGeom(x, y, s, rot, o), sq = 0.5 + 0.5 * Math.sin(t * 2.1), g0 = 0.1 + 0.34 * pr + 0.02 * sq * pr;
-    ctx.save(); ctx.translate(x, y); if (o.flip) ctx.scale(-1, 1); ctx.rotate(rot || 0); ctx.scale(s * PW_HAND_K, s * PW_HAND_K); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    const ux = Math.cos(armA), uy = Math.sin(armA), INK = '#3a2216', ls = ux >= 0 ? -1 : 1;
+    const S = pwDusted(o.skin || PW_SKIN_FRIEND, (o.dust || 0) * 0.6), t = o.t || 0, c = o.sleeve || PW_FRIEND.sleeve, K = s * PW_HAND_K;
+    const { armA, aL, be, Wc, lf } = pwShoulderGeom(x, y, s, rot, o), H = pwShoulderParts(o), pr = H.pr, rw = 33;
+    const ux = Math.cos(armA), uy = Math.sin(armA), INK = '#3a2216', ls = ux >= 0 ? -1 : 1, lx = o.lx ?? -0.45, lvl = Math.hypot(lx, 0.9), lv = [lx / lvl * (o.flip ? -1 : 1), -0.9 / lvl];
+    const frame = (px, py) => { ctx.translate(px, py); if (o.flip) ctx.scale(-1, 1); ctx.rotate(rot || 0); ctx.scale(K, K); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; };
+    const caps = (ch, w, g) => { for (let j = 0; j < 3; j++) { b5Cap(ctx, ch[j][0], ch[j][1], w[j] / 2, ch[j + 1][0], ch[j + 1][1], w[j + 1] / 2, g); ctx.fill(); } };
+    const tw = [40, 31, 26, 21];   // thumb widths
+    if (o.pass !== 'arm' && o.shadow !== false && lf < 0.98) {
+        // the shadow the hand casts on the jacket: wide and faint while the hand is still in the air, close and dark once it rests
+        const lp = o.land || [x, y], al = Math.pow(1 - lf, 1.3) * (0.4 + 0.12 * pr), off = 5 + 34 * lf;
+        ctx.save(); if (o.shadowClip) { o.shadowClip(ctx); ctx.clip(); } frame(lp[0], lp[1]); ctx.filter = `blur(${(5 + 16 * lf) * K}px)`; ctx.fillStyle = `rgba(16,11,4,${al})`; ctx.translate(-lv[0] * off, 6 + off * 0.7);
+        for (const f of H.fingers) caps(f.ch, f.w, 3); caps(H.thumb, tw, 2); ctx.beginPath(); ctx.ellipse(Wc[0] * 0.4, Wc[1] * 0.4 + 4, 58, 40, be + Math.PI / 2, 0, TAU); ctx.fill(); ctx.restore();
+    }
+    ctx.save(); frame(x, y);
     if (o.pass !== 'hand') {   // the forearm, then the rolled sleeve
         const bare = Math.min(330, aL * 0.56);
-        pwForearm(ctx, S, Wc[0], Wc[1], 37, Wc[0] + ux * (bare + 30), Wc[1] + uy * (bare + 30), 50, ls, o.dust || 0);
-        pwSleeve(ctx, c, Wc[0] + ux * bare, Wc[1] + uy * bare, 55, Wc[0] + ux * aL, Wc[1] + uy * aL, 66, ls, { roll: true, seed: 17, dust: 0.5 });
+        pwForearm(ctx, S, Wc[0], Wc[1], rw, Wc[0] + ux * (bare + 30), Wc[1] + uy * (bare + 30), 48, ls, o.dust || 0);
+        pwSleeve(ctx, c, Wc[0] + ux * bare, Wc[1] + uy * bare, 54, Wc[0] + ux * aL, Wc[1] + uy * aL, 66, ls, { roll: true, seed: 17, dust: 0.5 });
     }
     if (o.pass !== 'arm') {
-        // contact shadow on the cloth under the hand
-        if (o.shadow !== false) { ctx.save(); ctx.filter = 'blur(8px)'; ctx.fillStyle = `rgba(14,10,4,${0.3 + 0.12 * pr})`; ctx.beginPath(); ctx.ellipse(8, 44, 66, 74, 0, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(Wc[0] * 0.5 + 8, Wc[1] * 0.5 + 10, 56, 50, 0, 0, TAU); ctx.fill(); ctx.restore(); }
-        // the back of the hand, foreshortened: from the knuckle line up and over the shoulder to the wrist
-        const gm = lerp(be, armA, 0.5), nx = -Math.sin(gm), ny = Math.cos(gm), bx = Math.cos(be), by = Math.sin(be), WL = [Wc[0] - nx * 37, Wc[1] - ny * 37], WR = [Wc[0] + nx * 37, Wc[1] + ny * 37];
-        const back = () => { ctx.beginPath(); ctx.moveTo(-50, -14); ctx.bezierCurveTo(-54, -44, WL[0] - bx * 34, WL[1] - by * 34, WL[0], WL[1]); ctx.lineTo(WR[0], WR[1]); ctx.bezierCurveTo(WR[0] - bx * 30, WR[1] - by * 30, 50, -40, 47, -10); ctx.bezierCurveTo(30, 8, -30, 8, -50, -14); ctx.closePath(); };
-        // the thumb: along the side of the hand nearest the neck, its tip dipping forward over the shoulder
-        const th = [[44, -38], [72, -12], [86, 18 + 6 * pr], [89, 44 + 10 * pr]], thumb = g => { b5Cap(ctx, th[0][0], th[0][1], 22, th[1][0], th[1][1], 16, g); ctx.fill(); b5Cap(ctx, th[1][0], th[1][1], 15.5, th[2][0], th[2][1], 13, g); ctx.fill(); b5Cap(ctx, th[2][0], th[2][1], 13, th[3][0], th[3][1], 10.5, g); ctx.fill(); };
-        const kc = pwHex(S.light, S.base, 0.5), sk = lg(ctx, 0, -8, Wc[0], Wc[1], [[0, kc], [0.5, S.base], [1, pwHex(S.base, S.dark, 0.36)]]);
-        ctx.fillStyle = INK; thumb(2); back(); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke(); ctx.fill();
-        ctx.fillStyle = lg(ctx, 40, -40, 96, 40, [[0, S.base], [0.5, pwHex(S.light, S.base, 0.4)], [1, pwHex(S.base, S.dark, 0.3)]]); thumb(0); ctx.fillStyle = sk; back(); ctx.fill();
+        const rest = 1 - lf, F = H.fingers, th = H.thumb;
+        // the cloth gives under the fingertips: a dent below each one and short pulled creases, stronger as the grip tightens
+        if (o.shadow !== false && rest > 0.5) { const k = (rest - 0.5) * 2;
+            for (const f of F) { const tp = f.ch[3], dp = f.ch[2], a = Math.atan2(tp[1] - dp[1], tp[0] - dp[0]), rr = f.w[3] / 2;
+                ctx.save(); ctx.filter = 'blur(2.5px)'; ctx.fillStyle = `rgba(16,11,4,${(0.2 + 0.3 * pr) * k})`; ctx.beginPath(); ctx.ellipse(tp[0] + Math.cos(a) * 3, tp[1] + Math.sin(a) * 3 + 2, rr + 4, rr + 2 + 3 * pr, a, 0, TAU); ctx.fill(); ctx.restore();
+                if (pr > 0.3) { ctx.strokeStyle = `rgba(20,14,6,${0.5 * (pr - 0.3) * k})`; ctx.lineWidth = 2.2; for (const d of [-0.55, 0.5]) { ctx.beginPath(); ctx.moveTo(tp[0] + Math.cos(a + d) * (rr + 4), tp[1] + Math.sin(a + d) * (rr + 4)); ctx.quadraticCurveTo(tp[0] + Math.cos(a + d * 1.3) * (rr + 13), tp[1] + Math.sin(a + d * 1.3) * (rr + 13), tp[0] + Math.cos(a + d * 1.8) * (rr + 14 + 12 * pr), tp[1] + Math.sin(a + d * 1.8) * (rr + 14 + 12 * pr)); ctx.stroke(); } } } }
+        // the back of the hand, foreshortened: from the knuckle line up and back over the shoulder to the wrist, and on under the wristband
+        const gm = lerp(be, armA, 0.5), nx = -Math.sin(gm), ny = Math.cos(gm), bx = Math.cos(be), by = Math.sin(be), WL = [Wc[0] - nx * rw, Wc[1] - ny * rw], WR = [Wc[0] + nx * rw, Wc[1] + ny * rw], e = 17;
+        const back = () => { ctx.beginPath(); ctx.moveTo(H.cL[0], H.cL[1]); ctx.bezierCurveTo(H.cL[0] - 5 + bx * 20, H.cL[1] + by * 20 - 6, WL[0] - bx * 30, WL[1] - by * 30, WL[0], WL[1]); ctx.lineTo(WL[0] + ux * e, WL[1] + uy * e); ctx.lineTo(WR[0] + ux * e, WR[1] + uy * e); ctx.lineTo(WR[0], WR[1]);
+            ctx.bezierCurveTo(WR[0] - bx * 26, WR[1] - by * 26, H.cR[0] + 4 + bx * 18, H.cR[1] + by * 18, H.cR[0], H.cR[1]); ctx.bezierCurveTo(H.kA[0], H.kA[1], H.kB[0], H.kB[1], H.cL[0], H.cL[1]); ctx.closePath(); };
+        const kc = pwHex(S.light, S.base, 0.45), sk = lg(ctx, 0, 0, Wc[0], Wc[1], [[0, kc], [0.45, S.base], [1, pwHex(S.base, S.dark, 0.3)]]);
+        // one outline round the thumb and the back together
+        ctx.fillStyle = INK; caps(th, tw, 2.2); back(); ctx.strokeStyle = INK; ctx.lineWidth = 4.4; ctx.stroke(); ctx.fill();
+        ctx.fillStyle = lg(ctx, th[0][0], th[0][1], th[3][0], th[3][1], [[0, S.base], [0.5, pwHex(S.light, S.base, 0.5)], [1, pwHex(S.base, S.dark, 0.16)]]); caps(th, tw, 0); ctx.fillStyle = sk; back(); ctx.fill();
+        const round = (a, b, r0, r1, k = 1) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, px = -dy / L, py = dx / L, sg = px * lv[0] + py * lv[1] > 0 ? 1 : -1, rm = Math.max(r0, r1), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+            ctx.save(); b5Cap(ctx, a[0], a[1], r0 + 0.4, b[0], b[1], r1 + 0.4); ctx.clip(); ctx.fillStyle = lg(ctx, mx - px * sg * rm, my - py * sg * rm, mx + px * sg * rm, my + py * sg * rm, [[0, col(S.dark, 0.44 * k)], [0.3, col(S.dark, 0.08 * k)], [0.62, col(S.light, 0.24 * k)], [0.85, col(S.light, 0.34 * k)], [1, col(S.dark, 0.1 * k)]]);
+            ctx.fillRect(Math.min(a[0], b[0]) - rm * 2, Math.min(a[1], b[1]) - rm * 2, Math.abs(dx) + rm * 4, Math.abs(dy) + rm * 4); ctx.restore(); };
+        for (let j = 1; j < 3; j++) round(th[j], th[j + 1], tw[j] / 2, tw[j + 1] / 2);
         ctx.save(); back(); ctx.clip();
-        // the tendons running back from the knuckles; the far side of the hand turns away from the light
-        for (const f of AZH_F) { const kx = -f.b[0], ky = -f.b[1] - 8, ex = Wc[0] + kx * 0.3, ey = Wc[1] + 6; ctx.strokeStyle = col(S.light, 0.2); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.quadraticCurveTo(lerp(kx, ex, 0.4), lerp(ky, ey, 0.6), ex, ey); ctx.stroke();
-            ctx.strokeStyle = col(S.dark, 0.14); ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(kx + 6, ky); ctx.quadraticCurveTo(lerp(kx, ex, 0.4) + 6, lerp(ky, ey, 0.6), ex + 5, ey); ctx.stroke(); }
-        ctx.fillStyle = lg(ctx, -56, 0, 0, 0, [[0, col(S.dark, 0.3)], [1, col(S.dark, 0)]]); ctx.fillRect(-90, -140, 200, 160);
+        // the far (little-finger) side of the hand turns away; faint tendons run back from the knuckles; the wrist end is in the band's shade
+        ctx.fillStyle = lg(ctx, H.cL[0] - 4, 0, H.cL[0] + 46, 0, [[0, col(S.dark, lv[0] > 0 ? 0.34 : 0.16)], [1, col(S.dark, 0)]]); ctx.fillRect(-120, -200, 300, 260);
+        ctx.fillStyle = lg(ctx, H.cR[0] + 6, 0, H.cR[0] - 40, 0, [[0, col(S.dark, lv[0] > 0 ? 0.1 : 0.3)], [1, col(S.dark, 0)]]); ctx.fillRect(-120, -200, 300, 260);
+        for (const f of F) { const kx = f.ch[0][0], ky = f.ch[0][1] - 9, ex = Wc[0] + (kx - Wc[0]) * 0.25, ey = Wc[1] + (ky - Wc[1]) * 0.1; ctx.strokeStyle = col(S.light, 0.13); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.quadraticCurveTo(lerp(kx, ex, 0.4), lerp(ky, ey, 0.6), ex, ey); ctx.stroke(); }
         ctx.restore();
-        // thumb details: the knuckle crease and the nail
-        { const a = Math.atan2(th[3][1] - th[2][1], th[3][0] - th[2][0]); ctx.strokeStyle = col(S.dark, 0.45); ctx.lineWidth = 2; for (const d of [-3, 3]) { const cx = th[2][0] + Math.cos(a) * d, cy = th[2][1] + Math.sin(a) * d; ctx.beginPath(); ctx.moveTo(cx + Math.sin(a) * 9, cy - Math.cos(a) * 9); ctx.lineTo(cx - Math.sin(a) * 9, cy + Math.cos(a) * 9); ctx.stroke(); }
-          pwNail(ctx, S, lerp(th[2][0], th[3][0], 0.66), lerp(th[2][1], th[3][1], 0.66), a, 6.5, 8);
-          ctx.strokeStyle = col(S.light, 0.3); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(th[0][0] + 8, th[0][1] - 8); ctx.quadraticCurveTo(th[1][0] + 6, th[1][1] - 10, th[2][0] + 5, th[2][1] - 6); ctx.stroke(); }
-        // the four fingers and the knuckles: the dorsal hand rig, turned fingers-down, cut off above the knuckle line
-        const ho = { x: 0, y: 0, s: 1, rot: Math.PI, skin: S, grip: g0, grips: [g0 * 0.9, g0, g0 * 1.06, g0 * 1.16], spread: 0.5 - 0.3 * pr, armLen: 120, young: true, t, lx: 0.6, tang: -3, tcurl: 0 };
-        ctx.save(); ctx.beginPath(); ctx.rect(-140, -16, 280, 400); ctx.clip(); azHandBack(ctx, ho); ctx.restore();
-        // blend the rig's strip of hand into the foreshortened back
-        ctx.save(); back(); ctx.clip(); ctx.fillStyle = lg(ctx, 0, -34, 0, -4, [[0, col(kc, 0)], [0.55, col(kc, 0.95)], [1, col(kc, 0)]]); ctx.fillRect(-60, -36, 120, 34); ctx.restore();
-        ctx.save(); ctx.rotate(Math.PI); pwNails(ctx, S, ho); ctx.restore();
-        // the knuckle ridge: where the fingers turn over the shoulder the skin catches the light
-        for (const f of AZH_F) { ctx.fillStyle = col(S.light, 0.3); ctx.beginPath(); ctx.ellipse(-f.b[0], -f.b[1] - 9, f.w * 0.46, 6, 0, 0, TAU); ctx.fill(); }
-        if (o.band !== false) pwWristband(ctx, Wc[0] + ux * 22, Wc[1] + uy * 22, 82, armA + Math.PI, { t, dust: o.dust || 0, knot: o.knot ?? 0.2 });
+        // thumb: the knuckle creases and the nail
+        { const a = Math.atan2(th[3][1] - th[2][1], th[3][0] - th[2][0]); ctx.strokeStyle = col(S.dark, 0.45); ctx.lineWidth = 1.8; for (const d of [-3, 3]) { const qx = th[2][0] + Math.cos(a) * d, qy = th[2][1] + Math.sin(a) * d; ctx.beginPath(); ctx.moveTo(qx + Math.sin(a) * 8, qy - Math.cos(a) * 8); ctx.lineTo(qx - Math.sin(a) * 8, qy + Math.cos(a) * 8); ctx.stroke(); }
+          pwNail(ctx, S, lerp(th[2][0], th[3][0], 0.64), lerp(th[2][1], th[3][1], 0.64), a, 6.2, 7.6); }
+        // the four fingers, the little finger first: each with its own outline so they read side by side
+        for (let i = 3; i >= 0; i--) { const f = F[i], ch = f.ch, w = f.w, tipA = Math.atan2(ch[3][1] - ch[2][1], ch[3][0] - ch[2][0]);
+            ctx.fillStyle = INK; caps(ch, w, 2.2);
+            ctx.fillStyle = lg(ctx, ch[0][0], ch[0][1], ch[3][0], ch[3][1], [[0, kc], [0.3, pwHex(S.base, S.light, 0.2)], [0.62, S.base], [1, pwHex(S.base, S.dark, 0.1 + 0.2 * f.c * rest)]]); caps(ch, w, 0);
+            for (let j = 0; j < 3; j++) round(ch[j], ch[j + 1], w[j] / 2, w[j + 1] / 2, j === 0 ? 0.7 : 1);
+            // the middle joint: bent toward us it is a lit cap with a crease on each side; open, three plain creases
+            { const p = ch[1], a = Math.atan2(ch[2][1] - ch[0][1], ch[2][0] - ch[0][0]), bk = rest * (0.5 + 0.5 * f.c), qx = -Math.sin(a), qy = Math.cos(a);
+              ctx.fillStyle = col(S.light, 0.2 + 0.36 * bk); ctx.beginPath(); ctx.ellipse(p[0], p[1], w[1] * 0.37, w[1] * (0.26 + 0.1 * bk), a, 0, TAU); ctx.fill();
+              ctx.strokeStyle = col(S.dark, 0.42); ctx.lineWidth = 1.7; for (const d of [-1, 1]) { const o2 = d * (3.2 + 3.4 * bk); ctx.beginPath(); ctx.moveTo(p[0] + Math.cos(a) * o2 - qx * w[1] * 0.36, p[1] + Math.sin(a) * o2 - qy * w[1] * 0.36); ctx.quadraticCurveTo(p[0] + Math.cos(a) * o2 * 1.5, p[1] + Math.sin(a) * o2 * 1.5, p[0] + Math.cos(a) * o2 + qx * w[1] * 0.36, p[1] + Math.sin(a) * o2 + qy * w[1] * 0.36); ctx.stroke(); }
+              if (bk < 0.4) { ctx.beginPath(); ctx.moveTo(p[0] - qx * w[1] * 0.34, p[1] - qy * w[1] * 0.34); ctx.lineTo(p[0] + qx * w[1] * 0.34, p[1] + qy * w[1] * 0.34); ctx.stroke(); } }
+            // the last joint: two short creases; then the nail (shorter as the fingertip digs in)
+            { const p = ch[2], qx = -Math.sin(tipA), qy = Math.cos(tipA); ctx.strokeStyle = col(S.dark, 0.36); ctx.lineWidth = 1.5; for (const d of [-2.2, 2.2]) { ctx.beginPath(); ctx.moveTo(p[0] + Math.cos(tipA) * d - qx * w[2] * 0.33, p[1] + Math.sin(tipA) * d - qy * w[2] * 0.33); ctx.lineTo(p[0] + Math.cos(tipA) * d + qx * w[2] * 0.33, p[1] + Math.sin(tipA) * d + qy * w[2] * 0.33); ctx.stroke(); }
+              const len = Math.hypot(ch[3][0] - p[0], ch[3][1] - p[1]); if (len > 8) pwNail(ctx, S, lerp(p[0], ch[3][0], 0.66), lerp(p[1], ch[3][1], 0.66), tipA, w[3] * 0.33, Math.min(len * 0.4, 8.4)); }
+        }
+        // the knuckles: where the fingers turn over the shoulder each one stands up, catches the light and wrinkles
+        for (const f of F) { const p = f.ch[0], w = f.w[0], a = Math.atan2(f.ch[1][1] - p[1], f.ch[1][0] - p[0]) - Math.PI / 2, hi = 0.34 + 0.2 * pr * rest;
+            ctx.save(); ctx.translate(p[0], p[1] - 2); ctx.rotate(a); ctx.fillStyle = rg(ctx, -lv[0] * -3, -3, 1, w * 0.62, [[0, col(S.light, hi + 0.2)], [0.6, col(S.light, hi * 0.6)], [1, col(S.light, 0)]]); ctx.beginPath(); ctx.ellipse(0, 0, w * 0.56, w * 0.46, 0, 0, TAU); ctx.fill();
+            ctx.strokeStyle = col(S.dark, 0.34); ctx.lineWidth = 1.7; ctx.beginPath(); ctx.arc(0, -1, w * 0.47, Math.PI * 1.14, Math.PI * 1.86); ctx.stroke(); ctx.strokeStyle = col(S.dark, 0.3); ctx.beginPath(); ctx.arc(0, -3, w * 0.5, Math.PI * 0.2, Math.PI * 0.8); ctx.stroke(); ctx.restore(); }
+        // between the knuckles: the soft dips
+        for (let i = 0; i < 3; i++) { const p = F[i].ch[0], q = F[i + 1].ch[0]; ctx.fillStyle = col(S.dark, 0.2); ctx.beginPath(); ctx.ellipse((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 1, 3, 6.5, 0, 0, TAU); ctx.fill(); }
+        if (o.band !== false) pwWristband(ctx, Wc[0] + ux * 8, Wc[1] + uy * 8, 72, armA + Math.PI, { t, dust: o.dust || 0, knot: o.knot ?? 0.25, len: o.bandLen ?? 0.4 });
     }
     ctx.restore();
 }
@@ -395,6 +514,8 @@ function pwNail(ctx, S, x, y, ang, nw, nh) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang + Math.PI / 2); ctx.fillStyle = pwHex('#f0d2c4', S.base, 0.42); ctx.strokeStyle = col(S.dark, 0.65); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.roundRect(-nw, -nh, nw * 2, nh * 2, nw * 0.8); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.ellipse(-nw * 0.3, -nh * 0.3, nw * 0.3, nh * 0.45, 0, 0, TAU); ctx.fill(); ctx.restore();
 }
+// the outline of azHandBack's back of the hand, as a clip (hand space)
+function azhBackClip(ctx) { ctx.beginPath(); ctx.moveTo(-46, 12); ctx.bezierCurveTo(-54, 44, -50, 88, -38, 124); ctx.lineTo(36, 132); ctx.bezierCurveTo(50, 96, 58, 56, 50, 16); ctx.bezierCurveTo(40, 0, 18, -10, -2, -9); ctx.bezierCurveTo(-22, -8, -40, -4, -46, 12); ctx.closePath(); ctx.clip(); }
 // repaint the nails of an azHandBack hand (same options; call inside the hand's own transform)
 function pwNails(ctx, S, ho) {
     for (const p of azhParts(ho)) if (p.joints && p.k[2] > 0.45) { const dip = p.ch[2], tip = p.ch[3], ang = Math.atan2(tip[1] - dip[1], tip[0] - dip[0]), len = Math.hypot(tip[0] - dip[0], tip[1] - dip[1]);
@@ -405,11 +526,13 @@ function pwNails(ctx, S, ho) {
 // (x, y) = the wrist; rot = the direction the fingers point (0 = +x); o.flip mirrors left-right (the hand then points
 // to -x), so two hands can face each other. Returns [tipX, tipY]: the tip of the MIDDLE finger in the caller's
 // coordinates (the frame in which x, y were given). pwReachTip gives the same point without drawing.
-//   who 'soldier': his right hand seen from its back, the fingers stretched and spread, the thumb up; jacket cuff.
+//   who 'soldier': his right hand seen from its back, reaching along the ground: the fingers a little bent and close
+//                  together, the index and middle leading, the little finger trailing, the thumb relaxed at the side;
+//                  jacket cuff. o.claw 0..1 = the same hand pressed down and clawing into the surface it lies on.
 //   who 'friend':  a darker hand seen from the side, lying palm half up, the fingers loosely curled and still,
 //                  dusted grey; bare forearm, the wristband, the rolled sleeve.
-// o = { who, reach 0..1 (fingers stretch and spread), tremor, t, flip, dust 0..1, armLen (px at s = 1, default 640),
-//   skin, sleeve, band (friend: true) }
+// o = { who, reach 0..1 (1 = stretched as far as it goes, 0 = the fingers curled), claw 0..1 (soldier), tremor, t, flip,
+//   dust 0..1, armLen (px at s = 1, default 640), skin, sleeve, band (friend: true) }
 function pwReachGeom(x, y, s, rot, o = {}) {
     const fr = o.who === 'friend', re = clamp(o.reach ?? (fr ? 0 : 0.7)), tr = fr ? 0 : (o.tremor || 0), t = o.t || 0;
     const jx = tr * (noise1(t * 23, 3) - 0.5) * 9, jy = tr * (noise1(t * 27, 9) - 0.5) * 9, ja = tr * (noise1(t * 19, 5) - 0.5) * 0.035, a = (rot || 0) + ja;
@@ -417,8 +540,11 @@ function pwReachGeom(x, y, s, rot, o = {}) {
     if (fr) { K = 1.25; const curl = [0.46, 0.4, 0.33, 0.24].map(v => v * (1 - 0.5 * re));
         H = { curl, spread: 0.5, tang: 0.5, tcurl: 0.24, fa: 0.05 };
         const ch = b5Chain(B5_FING[2].b[0], B5_FING[2].b[1], 0.5 * 0.05 * (1 + H.spread) + H.fa, B5_FING[2].L, curl[2]), tp = ch[3]; lx = (tp[0] + 6) * K; ly = -tp[1] * K; }
-    else { K = 1.36; const g = lerp(0.3, 0.02, re), st = tr * 0.02 * Math.sin(t * 31);
-        H = { x: 122 * K, y: 0, s: K, rot: Math.PI / 2, grip: g, grips: [g * 0.7 + st, g * 0.85, g * 1.0 + st, g * 1.25], spread: lerp(0.25, 1.0, re), tang: lerp(0.3, -0.12, re), tcurl: lerp(0.5, 0.2, re), armLen: 120, young: true, t, lx: 0.6, still: true };
+    else { K = 1.36; const cl = clamp(o.claw || 0), g = lerp(0.6, 0.13, re), st = tr * 0.02 * Math.sin(t * 31);
+        // reaching: the index and the middle finger lead, the ring finger follows, the little finger trails, all a little bent and
+        // close together; clawing: every finger bent hard at the middle knuckle, spread, the thumb braced out at the side
+        const gr = [g * 0.85 + st, g * 0.7, g * 1.0 + st, g * 1.45].map((v, i) => lerp(v, [0.8, 0.83, 0.85, 0.9][i] + st * (i % 2 ? 0 : 1), cl)), gm = (gr[0] + gr[1] + gr[2] + gr[3]) / 4;
+        H = { x: 122 * K, y: 0, s: K, rot: Math.PI / 2, grip: clamp(gm * 0.7), grips: gr, spread: lerp(lerp(-0.3, 0.1, re), 0.5, cl), tang: lerp(lerp(0.1, 0.03, re), -0.16, cl), tcurl: lerp(lerp(0.75, 0.35, re), 1.5, cl), armLen: 120, young: true, t, lx: 0.6, still: true, claw: cl };
         const tp = azhTip(H, 1), d = [tp[0] - AZH_F[1].b[0], tp[1] - AZH_F[1].b[1]], dl = Math.hypot(d[0], d[1]) || 1, ex = tp[0] + d[0] / dl * 8, ey = tp[1] + d[1] / dl * 8; lx = (122 - ey) * K; ly = ex * K; }
     const px = (lx * Math.cos(a) - ly * Math.sin(a)) * s + jx, py = (lx * Math.sin(a) + ly * Math.cos(a)) * s + jy;
     return { fr, re, H, jx, jy, ja, K, tip: [x + (o.flip ? -px : px), y + py] };
@@ -438,18 +564,43 @@ function pwReachHand(ctx, x, y, s, rot, o = {}) {
         // the hollow of the palm and its creases (we look a little into the open hand)
         ctx.fillStyle = rg(ctx, 86, 22, 4, 60, [[0, col(S.dark, 0.3)], [1, col(S.dark, 0)]]); ctx.beginPath(); ctx.ellipse(86, 16, 56, 16, 0, 0, TAU); ctx.fill();
         ctx.strokeStyle = col(S.dark, 0.4); ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(52, 30); ctx.quadraticCurveTo(92, 14, 136, 22); ctx.moveTo(40, 22); ctx.quadraticCurveTo(70, 6, 110, 8); ctx.stroke();
-        if (dust > 0) { const r = rngFrom(211); for (const p of parts) { if (p.kind === 'seg') for (let k = 0; k < 7; k++) { const u = r(), v = (r() - 0.5) * 1.5, a = Math.atan2(p.b[1] - p.a[1], p.b[0] - p.a[0]); ctx.fillStyle = col(r() < 0.75 ? '#e4dccb' : '#5e574a', (0.2 + 0.4 * r()) * dust); ctx.beginPath(); ctx.arc(lerp(p.a[0], p.b[0], u) - Math.sin(a) * v * p.r0, lerp(p.a[1], p.b[1], u) + Math.cos(a) * v * p.r0, 0.8 + r() * 1.5, 0, TAU); ctx.fill(); } }
-            for (let k = 0; k < 70; k++) { const px = 6 + r() * 138, py = -26 + r() * 52; ctx.fillStyle = col(r() < 0.75 ? '#e4dccb' : '#5e574a', (0.18 + 0.36 * r()) * dust); ctx.beginPath(); ctx.arc(px, py, 0.8 + r() * 1.7, 0, TAU); ctx.fill(); } }
+        // dust: a pale dusting gathered in the creases of the palm and the finger joints (soft smudges, never dark specks)
+        if (dust > 0) { const r = rngFrom(211), pale = '#eae1cf'; ctx.save(); ctx.filter = 'blur(1.6px)'; ctx.lineCap = 'round';
+            ctx.save(); parts.find(p => p.kind === 'palm').path(ctx); ctx.clip();
+            ctx.strokeStyle = col(pale, 0.26 * dust); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(52, 31); ctx.quadraticCurveTo(92, 15, 136, 23); ctx.moveTo(40, 23); ctx.quadraticCurveTo(70, 7, 110, 9); ctx.stroke();
+            ctx.fillStyle = rg(ctx, 90, 20, 4, 54, [[0, col(pale, 0.2 * dust)], [1, col(pale, 0)]]); ctx.fillRect(20, -30, 140, 80);
+            for (let k = 0; k < 16; k++) { const u = r(), px = lerp(46, 134, u) + (r() - 0.5) * 8, py = lerp(28, 20, u) - 12 * Math.sin(u * Math.PI) + (r() - 0.5) * 9; ctx.fillStyle = col(pale, (0.12 + 0.16 * r()) * dust); ctx.beginPath(); ctx.ellipse(px, py, 1.6 + r() * 2.4, 1 + r() * 1.2, r() * 3, 0, TAU); ctx.fill(); }
+            ctx.restore();
+            for (const p of parts) if (p.kind === 'seg' && p.j >= 1 && !p.thumb) { const a = Math.atan2(p.b[1] - p.a[1], p.b[0] - p.a[0]), nx = -Math.sin(a), ny = Math.cos(a); ctx.strokeStyle = col(pale, 0.2 * dust); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(p.a[0] + nx * p.r0 * 0.1, p.a[1] + ny * p.r0 * 0.1); ctx.lineTo(p.a[0] + nx * p.r0 * 0.75, p.a[1] + ny * p.r0 * 0.75); ctx.stroke(); }
+            ctx.restore(); }
         ctx.restore();
         if (o.band !== false) pwWristband(ctx, -36, 0, 76, 0, { t, dust: dust * 0.8, knot: -0.15 });
     } else {
         // the hand first (cut flat at the wrist), then the sleeve: its cuff has slid down to the heel of the hand
+        const cl = g.H.claw || 0, HP = azhParts(g.H), hand = fn => { ctx.save(); ctx.translate(g.H.x, 0); ctx.rotate(Math.PI / 2); ctx.scale(K, K); fn(); ctx.restore(); };
+        // clawing: each fingertip (and the braced thumb) presses a dent into the surface, with short drag marks ahead of it
+        if (cl > 0) hand(() => { const tips = HP.filter(p => p.joints).map(p => [p.ch[3], p.ch[2], p.w[3] * 0.5]).concat([[HP.find(p => p.thumb).ch[3], HP.find(p => p.thumb).ch[2], 9]]);
+            for (const [tp, dp, rr] of tips) { const a = Math.atan2(tp[1] - dp[1], tp[0] - dp[0]), ux = Math.cos(a), uy = Math.sin(a);
+                ctx.save(); ctx.filter = 'blur(3px)'; ctx.fillStyle = `rgba(30,18,8,${0.42 * cl})`; ctx.beginPath(); ctx.ellipse(tp[0] + ux * 3 + 3, tp[1] + uy * 3 + 2, rr + 5, rr + 3, a, 0, TAU); ctx.fill(); ctx.restore();
+                if (o.furrows !== false) { ctx.save(); ctx.filter = 'blur(1.5px)'; ctx.lineWidth = 3.2; ctx.strokeStyle = `rgba(40,26,12,${0.16 * cl})`; for (const d of [-0.4, 0.4]) { ctx.beginPath(); ctx.moveTo(tp[0] + ux * (rr + 3) - uy * rr * d, tp[1] + uy * (rr + 3) + ux * rr * d); ctx.lineTo(tp[0] + ux * (rr + 5 + 13 * cl) - uy * rr * d, tp[1] + uy * (rr + 5 + 13 * cl) + ux * rr * d); ctx.stroke(); } ctx.restore(); } } });
         ctx.save(); ctx.beginPath(); ctx.rect(-3, -400, 900, 800); ctx.clip(); azHandBack(ctx, Object.assign({ skin: S }, g.H));
-        ctx.save(); ctx.translate(g.H.x, 0); ctx.rotate(Math.PI / 2); ctx.scale(K, K); pwNails(ctx, S, g.H);
-        // a straining hand: the tendons stand out on its back; dust in the creases
-        ctx.strokeStyle = col(S.dark, 0.1 + 0.16 * g.re); ctx.lineWidth = 2.2; for (const f of AZH_F) { ctx.beginPath(); ctx.moveTo(f.b[0] * 0.35 - 4, 118); ctx.quadraticCurveTo(f.b[0] * 0.8 - 5, 60, f.b[0] - 5, f.b[1] + 12); ctx.stroke(); }
-        if (dust > 0) { const r = rngFrom(223); for (let k = 0; k < 90; k++) { const px = -40 + r() * 84, py = 10 + r() * 110; ctx.fillStyle = col(r() < 0.75 ? '#e4dccb' : '#5e574a', (0.2 + 0.36 * r()) * dust); ctx.beginPath(); ctx.arc(px, py, 0.8 + r() * 1.7, 0, TAU); ctx.fill(); } }
-        ctx.restore(); ctx.restore();
+        hand(() => { pwNails(ctx, S, g.H);
+            // the rig's fan of tendons is far too strong for a young hand: lay skin back over the middle of the back
+            ctx.save(); azhBackClip(ctx); ctx.fillStyle = lg(ctx, 0, 18, 0, 128, [[0, col(S.base, 0)], [0.3, col(pwHex(S.base, S.light, 0.35), 0.62 - 0.3 * cl)], [0.8, col(S.base, 0.62 - 0.3 * cl)], [1, col(S.base, 0.3)]]); ctx.fillRect(-60, 0, 120, 140);
+            ctx.fillStyle = lg(ctx, -50, 0, 56, 0, [[0, col(S.light, 0.16)], [0.5, col(S.light, 0)], [1, col(S.dark, 0.2)]]); ctx.fillRect(-60, 0, 120, 140); ctx.restore();
+            // only a hint of the tendons (more when the hand claws); raised knuckles catch the light, the bent fingers fall into shade
+            ctx.strokeStyle = col(S.dark, 0.04 + 0.1 * cl); ctx.lineWidth = 2; for (const f of AZH_F.slice(0, 3)) { ctx.beginPath(); ctx.moveTo(f.b[0] * 0.5 - 4, 96); ctx.quadraticCurveTo(f.b[0] * 0.8 - 5, 60, f.b[0] - 5, f.b[1] + 16); ctx.stroke(); }
+            if (cl > 0) for (const p of HP) if (p.joints) { const [m, pip, dip, tip] = p.ch, w = p.w[0];
+                ctx.fillStyle = col(S.light, 0.4 * cl); ctx.beginPath(); ctx.ellipse(m[0] - 1, m[1] + 1, w * 0.4, w * 0.34, 0, 0, TAU); ctx.fill();
+                ctx.strokeStyle = col(S.dark, 0.3 * cl); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(m[0], m[1] + 3, w * 0.46, Math.PI * 0.12, Math.PI * 0.88); ctx.stroke();
+                // the bent middle knuckle is the highest point of each finger: a lit cap, a crease behind it, the rest of the finger dropping into shade
+                const a = Math.atan2(pip[1] - m[1], pip[0] - m[0]);
+                ctx.save(); b5Cap(ctx, pip[0], pip[1], p.w[1] / 2, tip[0], tip[1], p.w[3] / 2); ctx.clip(); ctx.fillStyle = lg(ctx, pip[0], pip[1], tip[0] + Math.cos(a) * 4, tip[1] + Math.sin(a) * 4, [[0, col(S.dark, 0)], [1, col(S.dark, 0.5 * cl)]]); ctx.fillRect(-120, -160, 240, 200); ctx.restore();
+                ctx.fillStyle = col(S.light, 0.5 * cl); ctx.beginPath(); ctx.ellipse(pip[0] - Math.cos(a) * 3, pip[1] - Math.sin(a) * 3, w * 0.38, w * 0.3, a, 0, TAU); ctx.fill();
+                ctx.strokeStyle = col(S.dark, 0.4 * cl); ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(pip[0] - Math.cos(a) * 3, pip[1] - Math.sin(a) * 3, w * 0.44, a + Math.PI - 0.8, a + Math.PI + 0.8); ctx.stroke(); }
+            // dust: a pale veil gathered between the knuckles and in the creases of the wrist, never dark specks
+            if (dust > 0) { const r = rngFrom(223); ctx.save(); azhBackClip(ctx); ctx.filter = 'blur(1.2px)'; for (let k = 0; k < 34; k++) { const f = AZH_F[k % 4], u = r(), px = lerp(f.b[0] + 12, f.b[0] * 0.5 + 6, u) + (r() - 0.5) * 8, py = lerp(f.b[1] + 14, 112, u * u); ctx.fillStyle = col('#eee6d6', (0.12 + 0.2 * r()) * dust); ctx.beginPath(); ctx.ellipse(px, py, 1.4 + r() * 2.2, 1 + r() * 1.4, r() * 3, 0, TAU); ctx.fill(); } ctx.restore(); } });
+        ctx.restore();
         if (o.band) { pwForearm(ctx, S, 4, 0, 50, -120, 4, 52, ls, dust); pwWristband(ctx, -40, 0, 104, 0, { t, dust: dust * 0.8 }); pwSleeve(ctx, c, -110, 4, 60, -aL, 22, 78, ls, { roll: true, seed: 29, dust: 0.4 + 0.5 * dust }); }
         else pwSleeve(ctx, c, -6, 0, 56, -aL, 22, 78, ls, { cuff: true, seed: 29, dust: 0.4 + 0.5 * dust });
     }
@@ -466,35 +617,42 @@ PT_LAB.friend = (ctx, t, a) => { pwLabBack(ctx, a);
     ptSheetFig(ctx, Object.assign({}, PW_FRIEND, a.p || {}), Object.assign({}, PW_EX[a.ex] || TT_EX[a.ex || 'neutral'] || AZ_EX[a.ex] || {}, a.e || {}), PW_LT[a.lt || 'dust'] || PT_LT[a.lt], 540, a.cy ?? 800, a.s ?? 1.5, t); };
 // both men waist-up: the friend (screen right, half a head taller, a step behind) with his arm round the soldier's
 // shoulders, his hand on the far shoulder; nervous smiles
-const PW_DUO = { sol: { x: 318, y: 1300, s: 1.0 }, fri: { x: 800, y: 1246, s: 1.05 } };
+const PW_DUO = { sol: { x: 356, y: 1300, s: 1.0 }, fri: { x: 800, y: 1246, s: 1.05 } };
+// o = { Lt, sol, fri (figure overrides), es, ef (expressions), press 0..1 (the squeeze), lift 0..1 (0 = his hand rests on
+//   the shoulder, 1 = raised above it, about to land), hand (overrides for pwHandOnShoulder), solBend }
+// Returns { sh: the middle of the hand's knuckle line now, hs: its scale, to: where the arm comes from, land: where the hand rests }.
 function pwDuo(ctx, t, o = {}) {
     const Lt = o.Lt || PW_LT.dust, A = Object.assign({ lean: 0.02 }, PW_DUO.sol, o.sol || {}), B = Object.assign({ lean: -0.025 }, PW_DUO.fri, o.fri || {});
     const es = o.es || Object.assign({}, PW_EX.nervS, { lookX: 0.1, yaw: 0.08, roll: 0.03 });
     const ef = o.ef || Object.assign({}, PW_EX.nervF, { yaw: -0.1, roll: -0.05, lookX: -0.12 });
-    // the hand lies over the soldier's far shoulder (his right, screen left); the arm runs behind his neck to the friend's shoulder
-    const Gs = st2TorsoPts(PW_SOLDIER, { twist: 0.06 }), Gf = st2TorsoPts(PW_FRIEND, { twist: -0.12 });
+    // the hand grips the soldier's far shoulder (his right, screen left) on the round of the deltoid, well out from the neck; the
+    // forearm lies along the top of his shoulders and goes behind his neck toward the friend
+    const Gs = st2TorsoPts(PW_SOLDIER, { twist: A.twist ?? 0.06 }), Gf = st2TorsoPts(PW_FRIEND, { twist: B.twist ?? -0.12 });
     if (A.armR === undefined) A.armR = { hand: [Gs.R.joint[0] + 4, 600], ang: Math.PI / 2 + 0.02, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: o.solBend ?? 0.2 };
-    const sh0 = st2Pt(A, Gs.L.sh[0] + 40, Gs.L.sh[1] + 78), lf = o.lift || 0, sh = [sh0[0] + 70 * lf * A.s, sh0[1] - 110 * lf * A.s], to = st2Pt(B, Gf.L.joint[0] + 30, Gf.L.joint[1] + 10), hs = A.s;
-    const ho = Object.assign({ press: o.press ?? 0.35, t, to }, o.hand || {});
-    pwHandOnShoulder(ctx, sh[0], sh[1], hs, 0.05, Object.assign({}, ho, { pass: 'arm' }));
+    const lf = clamp(o.lift || 0), hs = A.s, e = smooth(lf), land = st2Pt(A, lerp(Gs.L.sh[0], Gs.L.trap[0], 0.62), lerp(Gs.L.sh[1], Gs.L.trap[1], 0.62) + 46);
+    const sh = [land[0] - 12 * e * hs, land[1] - 108 * e * hs], rot = 0.2 + 0.1 * e, to = [st2Pt(B, Gf.L.joint[0] + 30, Gf.L.joint[1] + 10)[0], land[1] - 66 * hs - 40 * e * hs];
+    const clip = c => { const M = c.getTransform(); c.translate(A.x, A.y); c.rotate(A.lean || 0); c.scale(A.s, A.s); st2TorsoPath(c, Gs); c.setTransform(M); };
+    const ho = Object.assign({ press: o.press ?? 0.35, lift: lf, t, to, land, shadowClip: clip, lx: Lt.x ?? -0.45 }, o.hand || {});
+    pwHandOnShoulder(ctx, sh[0], sh[1], hs, rot, Object.assign({}, ho, { pass: 'arm' }));
     stFig(ctx, Object.assign({ P: PW_FRIEND, ex: ef, Lt, t, armL: null, twist: -0.12 }, B));
     stFig(ctx, Object.assign({ P: PW_SOLDIER, ex: es, Lt, t, twist: 0.06 }, A));
-    pwHandOnShoulder(ctx, sh[0], sh[1], hs, 0.05, Object.assign({}, ho, { pass: 'hand' }));
-    return { sh, hs, to };
+    pwHandOnShoulder(ctx, sh[0], sh[1], hs, rot, Object.assign({}, ho, { pass: 'hand' }));
+    return { sh, hs, to, land };
 }
 PT_LAB.duo = (ctx, t, a) => { pwLabBack(ctx, a); pwDuo(ctx, t, Object.assign({ Lt: PW_LT[a.lt || 'dust'] }, a)); };
 // the two reaching hands facing each other: the soldier's from the left, the friend's from the right and lower
 PT_LAB.reach = (ctx, t, a) => { pwLabBack(ctx, { bg0: '#c9a468', bg1: '#8a6a3c' }); const s = a.s ?? 1.1, gap = a.gap ?? 46, y0 = a.y ?? 900, drop = a.drop ?? 70;
     // place both wrists so that the two middle fingertips are gap px apart round the centre of the frame
-    const tf0 = pwReachTip(0, 0, s, a.rotF ?? 0.1, { who: 'friend', flip: true, reach: a.reachF ?? 0 }), ts0 = pwReachTip(0, 0, s, a.rotS ?? 0.07, { who: 'soldier', reach: a.reach ?? 0.8 });
+    const tf0 = pwReachTip(0, 0, s, a.rotF ?? 0.1, { who: 'friend', flip: true, reach: a.reachF ?? 0 }), ts0 = pwReachTip(0, 0, s, a.rotS ?? 0.07, { who: 'soldier', reach: a.reach ?? 0.8, claw: a.claw });
     const tf = pwReachHand(ctx, 540 + gap / 2 - tf0[0], y0 + drop - tf0[1], s, a.rotF ?? 0.1, { who: 'friend', flip: true, reach: a.reachF ?? 0, dust: a.dust ?? 0.6, t });
-    const ts = pwReachHand(ctx, 540 - gap / 2 - ts0[0], y0 - ts0[1], s, a.rotS ?? 0.07, { who: 'soldier', reach: a.reach ?? 0.8, tremor: a.tremor ?? 1, t, dust: a.dustS ?? 0.2 });
+    const ts = pwReachHand(ctx, 540 - gap / 2 - ts0[0], y0 - ts0[1], s, a.rotS ?? 0.07, Object.assign({ who: 'soldier', reach: a.reach ?? 0.8, claw: a.claw, tremor: a.tremor ?? 1, t, dust: a.dustS ?? 0.2 }, a.so || {}));
     if (a.marks) { ctx.fillStyle = '#00e0ff'; for (const p of [tf, ts]) { ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, TAU); ctx.fill(); } } };
 // the wristband at four sizes and three states of dust, and the hand on a shoulder close up
 PT_LAB.band = (ctx, t, a) => { pwLabBack(ctx, { bg0: '#b99a78', bg1: '#8a6c50' });
     const wrist = (x, y, w, rot, o) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); pwForearm(ctx, PW_SKIN_FRIEND, -w * 1.6, 0, w * 0.56, w * 1.6, 0, w * 0.5, -1, o.dust || 0); ctx.restore(); pwWristband(ctx, x, y, w, rot, Object.assign({ t }, o)); };
     wrist(300, 330, 200, 0.12, {}); wrist(800, 330, 200, -0.2, { dust: a.dust ?? 0.7 });
     wrist(220, 760, 120, 0.5, {}); wrist(560, 760, 60, -0.1, {}); wrist(860, 760, 60, 1.2, { dust: 1 });
-    pwHandOnShoulder(ctx, 400, 1400, a.s ?? 1.4, 0, { press: a.press ?? 0.4, t, arm: a.arm ?? -0.55 }); };
-PT_LAB.shoulder = (ctx, t, a) => { pwLabBack(ctx, a); const f = { P: PW_SOLDIER, ex: Object.assign({ yaw: 0.12, lookX: 0.3, smile: 0.3, shut: 1, browUp: 0.4, browIn: 0.4 }, a.e || {}), Lt: PW_LT[a.lt || 'dust'], t, x: 380, y: 1250, s: 1.25, armR: null };
-    stFig(ctx, f); const G = st2TorsoPts(PW_SOLDIER, {}), sh = st2Pt(f, G.R.sh[0] - 30, G.R.sh[1] + 86); pwHandOnShoulder(ctx, sh[0], sh[1], 1.25, a.rot ?? -0.06, { press: a.press ?? 0.4, t, arm: a.arm ?? -0.6 }); };
+    pwHandOnShoulder(ctx, 400, 1400, a.s ?? 1.4, 0, { press: a.press ?? 0.4, lift: a.lift, t, arm: a.arm ?? -0.55 }); };
+// the hand on the shoulder close up: the duo enlarged round the hand (a.press, a.lift, a.z zoom, a.lt)
+PT_LAB.shoulder = (ctx, t, a) => { pwLabBack(ctx, a); const z = a.z ?? 2.4, cx = a.cx ?? 150, cy = a.cy ?? 1290; ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-cx, -cy);
+    pwDuo(ctx, t, Object.assign({ Lt: PW_LT[a.lt || 'dust'], press: 0.4 }, a)); ctx.restore(); };
