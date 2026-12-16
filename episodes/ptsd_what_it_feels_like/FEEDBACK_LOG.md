@@ -75,3 +75,23 @@ Asked for: a study of Kuru Jungle Dance V2, Tetanus and the original Dancing Pla
 blank composition (A THE OLD MAGIC, B THE HAUNTED DANCE, C YOUR BEST ORIGINAL IDEA); "Do not produce three
 variations of the same song"; "DO NOT continue animation yet … Wait for my selection."
 Delivered: `music/v3/` (study + three prototypes, revision 2 after an independent critic). Waiting for selection.
+
+## 2026-12-16 — "PTSD — FINAL PRODUCTION APPROVED"
+User: "I APPROVE THE SECOND MUSIC PROTOTYPE: PTSD_MUSIC_V3_B_HAUNTED_DANCE.wav" and "I also approve the visual
+direction of: PTSD_WAR_V2_OPENING_PREVIEW_15S_1080P60.mp4". "You have permission to proceed with the complete
+production without another preview approval."
+Phase 1: develop B into a complete 62–65 s soundtrack. "Do not rewrite the hook. Do not replace the approved
+instruments." Strongest section = main war flashback; the final emotional section reinterprets the main melody with
+warmer instrumentation. Export, lock, beat map, re-time the animation.
+Phase 2: continue film_v2 (do not restart). Keep the narration "He came home from war five years ago. / But part of
+him never left." Fixes: 4–6 s protagonist too stationary (shoulders, torso, breathing, posture, head; an emotional
+response); 7–9 s friendship (eye contact, facial reactions, a reassuring gesture, physical interaction); 9.5–11 s
+the explosion reads as a soft cloud and the characters "simply disappear downward" (layered dust, dynamic light,
+small debris, environmental movement, believable loss of balance and fall, brief auditory disorientation; no
+exaggerated shake, nothing graphic); 11–13 s reaching hands (articulated fingers, wrist, perspective, trembling,
+contact shadows; keep the hand → broken red balloon transition).
+Phase 3: references Kuru, Tetanus and The Black Death V3. 15–22 s HIS BODY REACTS (trembling fingers, unsteady
+breathing, sweat at the temple, tightening shoulders, rapid heartbeat, trouble focusing; an illustrated anatomical
+stress-response sequence; captions "His heart starts racing." / "His body prepares for danger." / "Even though
+he's safe."). 22–38 s THE MAIN FLASHBACK, "THIS IS THE VISUAL CENTERPIECE OF THE ENTIRE" — the pasted brief ends
+here, mid-sentence; the rest is still to come.
