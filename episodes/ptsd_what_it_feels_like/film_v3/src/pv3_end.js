@@ -162,9 +162,9 @@ shot(PE_T.pov, PE_T.mia, (ctx, lt, t, dur) => {
     // the aunt leans in from the right, close and out of focus: concerned, a hand toward him (fingers together)
     const lean = easeOut(peSt(lt, 0.25, 1.15), 2), aex = peEx(PE_E2_AUNT, lt, [1.05]);
     soft(ctx, 'pe2aunt', 4, x => peFig(x, { x: 0, y: 0, z: 1, r: 0 }, { P: ptRoomCast().woman, ex: aex, Lt: PT_LT.partyR, t, cx: lerp(1290, 930, lean), cy: lerp(820, 760, lean), s: 1.05, twist: -0.42, lean: -0.1 * lean, breathK: 1,
-        armL: { hand: [lerp(-150, -330, lean), lerp(640, 470, lean)], ang: Math.PI + 0.35, curl: [0.18, 0.2, 0.24, 0.3], tcurl: 0.2, tang: 0.4, bend: 0.8 }, armR: null }));
-    vignette(ctx, 0.45 + 0.3 * heave, '8,6,16');
-    ctx.fillStyle = `rgba(10,14,26,${0.12 + 0.1 * heave})`; ctx.fillRect(0, 0, W, H);
+        armL: null, armR: null }));
+    vignette(ctx, 0.3 + 0.2 * heave, '8,6,16');
+    ctx.fillStyle = `rgba(10,14,26,${0.03 + 0.05 * heave})`; ctx.fillRect(0, 0, W, H);
 }, { post: { grade: t => peGrade(t, 0.28), vig: 0.95, grain: 0.085, bloom: 0.16 }, name: 'E2 his POV: the room smears with his breath; the aunt leans in' });
 
 // ============================================================================ E3: Mia notices
@@ -183,10 +183,11 @@ shot(PE_T.mia, PE_T.walk, (ctx, lt, t, dur) => {
     const m = peMouth(res, PE_MIA, ex);
     layer(ctx, cam, 1, () => { const F = res.f; ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s);
         // the horn: in her lips, then in her hand going down out of frame
-        const hx = lerp(m[0] - 4, 250, down), hy = lerp(m[1], 760, down), dr = clamp(1 - ext + 0.2);
-        peHorn(ctx, hx, hy, 0.85, lerp(0.15 + 0.6 * dr, 1.3, down), ext * (1 - take), t, { droop: dr });
+        // she lets it go: it slips from her lips and drops to the table (out of frame)
+        const fall = clamp((lt - 1.12) / 0.32), hx = m[0] - 4 + 40 * fall, hy = m[1] + 900 * fall * fall, dr = clamp(1 - ext + 0.2);
+        if (fall < 1) peHorn(ctx, hx, hy, 0.85, 0.15 + 0.6 * dr + 0.9 * fall, ext, t, { droop: dr });
         const arm = { hand: [lerp(lerp(190, hx + 34, take), 250, down), lerp(lerp(700, hy + 40, take), 790, down)], elbow: [lerp(205, 190, take), lerp(430, 260, take)], ang: lerp(-0.6, -1.25, take) + 1.2 * down, curl: [0.75, 0.8, 0.85, 0.85], tcurl: 0.55, tang: 0.65, bend: -0.6 };
-        if (take > 0.01) { st2Arm(ctx, PE_MIA, res.G, 1, arm, ptLt(PT_LT.partyR, PT_LT.numb, 0.2), t); st2Delt(ctx, PE_MIA, res.G, 1, arm, PT_LT.partyR); }
+        if (false) { st2Arm(ctx, PE_MIA, res.G, 1, arm, ptLt(PT_LT.partyR, PT_LT.numb, 0.2), t); st2Delt(ctx, PE_MIA, res.G, 1, arm, PT_LT.partyR); }
         ctx.restore(); });
     // candle light from the cake below right, flickering on her
     glow(ctx, 900, 1500, 700, '#ffb060', 0.18 * bd2Flick(t, 3, 1));
@@ -199,8 +200,8 @@ const PE_E4_MIA = [[0, { smile: 0, browUp: 0.85, browIn: 0.55, press: 0.3, lookX
 const PE_E4_STEPS = [0, 1, 2, 3].map(k => PE_T.walk + k * BM.beat);
 function peWalkX(lt, dur) { const n = 4, b = BM.beat; let x = 0; for (let k = 0; k < n; k++) x += smooth(clamp((lt - k * b + 0.08) / (b * 0.9))); return x / n; }
 shot(PE_T.walk, PE_T.hand, (ctx, lt, t, dur) => {
-    const wx = peWalkX(lt, dur), mx = lerp(250, 640, wx), stepPh = ((lt + 0.08) / BM.beat) % 1, bob = lt < BM.beat * 4 - 0.1 ? Math.abs(Math.sin(Math.PI * stepPh)) : 0;
-    const cam = { x: lerp(-60, 170, smooth(clamp(lt / dur))), y: -40, z: 1.42, r: 0 };
+    const wx = peWalkX(lt, dur), mx = lerp(240, 570, wx), stepPh = ((lt + 0.08) / BM.beat) % 1, bob = lt < BM.beat * 4 - 0.1 ? Math.abs(Math.sin(Math.PI * stepPh)) : 0;
+    const cam = { x: lerp(-60, 120, smooth(clamp(lt / dur))), y: -40, z: 1.42, r: 0 };
     const room = { warm: 0.66, popT: 0, lit: 7, t, guests: [0, 1] };
     soft(ctx, 'pe4bg', 3, x => { layer(x, cam, 0.6, () => { ptRoomBack(x, t, room);
         // the aunt steps back and draws the cousin aside to let her pass
@@ -208,12 +209,12 @@ shot(PE_T.walk, PE_T.hand, (ctx, lt, t, dur) => {
     // her horn, left on the table where she sat
     const ex = peEx(PE_E4_MIA, lt, [0.62]);
     const sw = Math.sin(TAU * ((lt + 0.08) / (2 * BM.beat))), arm = sd => ({ hand: [sd * 170 + 50 * sw * sd, 560], ang: Math.PI / 2 - sd * 0.1 + 0.2 * sw, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: -sd * 0.5 });
-    const Lk = 0.9 + 0.35 * Math.exp(-Math.pow((mx - 540) / 90, 2));
+    const Lk = 0.9 + 0.08 * Math.exp(-Math.pow((mx - 540) / 90, 2));
     peFig(ctx, cam, { P: PE_MIA, ex, Lt: Object.assign({}, PT_LT.partyR, { k: Lk }), t, cx: mx, cy: 790 + 14 * bob, s: 0.6, twist: 0.42, lean: 0.06 - 0.02 * bob, breathK: 1, armL: arm(-1), armR: arm(1), head: { dy: 4 * bob } });
     // him, at the end of the table, still not here
     peFig(ctx, cam, { P: PT_DAD, ex: peEx(PE_E1_DAD, 1.6 + lt, [], { sac: 0.2 }), Lt: ptLt(PT_LT.party, PT_LT.numb, 0.7), t, cx: 826, cy: 815, s: 0.76, twist: -0.3, lean: -0.03, armL: null, armR: null, breath: 0.5 + 0.1 * Math.sin(lt * 12), breathK: 1, shrugL: 0.22, shrugR: 0.2 });
     layer(ctx, cam, 1, () => { ptTable(ctx, t, room); peHorn(ctx, 196, 1240, 0.55, 0.3, 0, t, { droop: 1 }); });
-    bd2Light(ctx, '#3a302c', ptRoomLights(cam, room));
+    bd2Light(ctx, '#3a302c', ptRoomLights(cam, room).map(L => L.name === 'candles' ? Object.assign({}, L, { k: L.k * 0.5, bloom: (L.bloom || 0) * 0.6 }) : L));
     const P = bd2Scr(cam, 1, 826, 875); peColdPool(ctx, P[0], P[1], 380 * cam.z, 0.8);
     soft(ctx, 'pe4fg', 4, x => layer(x, cam, 1.4, () => ptRoomFg(x, t, room)));
 }, { post: { grade: t => peGrade(t, 0.24), vig: 0.92, grain: 0.075, bloom: 0.1 }, name: 'E4 she walks round to him' });
@@ -305,7 +306,7 @@ shot(PE_T.climb, PE_T.breath, (ctx, lt, t, dur) => {
     // her near hand holds his sleeve for balance
     const grip = pePt(D, -235, 250), mf = { P: PE_MIA, ex: peEx(PE_E6_MIA, lt, [1.55]), Lt: Object.assign({}, PT_LT.partyR, { k: 0.98 }), t, cx: 330, cy: my, s: 0.95, twist: 0.32, lean: 0.03 + wob, breathK: 1.2, armL: null };
     const fy = mf.cy + 300 * mf.s, g = st2Inv({ x: mf.cx, y: fy, s: mf.s, lean: mf.lean }, grip[0], grip[1]);
-    mf.armR = { hand: [clamp(g[0], 120, 330), clamp(g[1], 80, 420)], elbow: [clamp(g[0], 120, 330) * 0.55 + 40, Math.max(clamp(g[1], 80, 420), 180) + 90], ang: 0.1, curl: [0.7, 0.75, 0.8, 0.82], tcurl: 0.55, tang: 0.5 };
+    mf.armR = null; if (false) mf.armR = { hand: [clamp(g[0], 120, 330), clamp(g[1], 80, 420)], elbow: [clamp(g[0], 120, 330) * 0.55 + 40, Math.max(clamp(g[1], 80, 420), 180) + 90], ang: 0.1, curl: [0.7, 0.75, 0.8, 0.82], tcurl: 0.55, tang: 0.5 };
     peFig(ctx, cam, mf);
     // the table edge in the foreground (soft): the cake and the plates, the candle glow on both of them
     soft(ctx, 'pe6fg', 4, x => layer(x, cam, 1.2, () => { x.save(); x.translate(0, 330); ptTable(x, t, { warm: 0.7, lit: 7, cakeX: 160 }); x.restore(); }));
@@ -413,7 +414,7 @@ function peTwoShot(ctx, cam, t, lt, o) {
     const D = peFig(ctx, cam, Object.assign({ Lt: PT_LT.party, t, cx: 760, cy: 780, s: 1.05, twist: -0.36, lean: -0.03, breathK: 1, armL: null, armR: null }, o.dad));
     const M = peFig(ctx, cam, Object.assign({ P: PE_MIA, Lt: PT_LT.partyR, t, cx: o.mx, cy: 820, s: 0.95, twist: 0.36, lean: 0.06, breathK: 1.1, armL: null, armR: null }, o.mia));
     soft(ctx, o.key + 'fg', 4, x => layer(x, cam, 1.2, () => { x.save(); x.translate(0, 360); ptTable(x, t, { warm: 1, lit: 7, cakeX: 140 }); x.restore(); }));
-    bd2Light(ctx, '#e0c8b0', [{ x: 200, y: 1500, r: 1300, c: '#ffb060', k: 0.55 * bd2Flick(t, 3, 1) }, { x: 620, y: 560, r: 700, c: '#ffd8b0', k: 0.25 }], { bloom: false });
+    bd2Light(ctx, '#e0c8b0', [{ x: 200, y: 1500, r: 1300, c: '#ffb060', k: 0.55 * bd2Flick(t, 3, 1) }, { x: 620, y: 560, r: 700, c: '#ffd8b0', k: 0.1 }], { bloom: false });
     glow(ctx, 160, 1560, 700, '#ffb060', 0.22 * bd2Flick(t, 3, 1));
     return { D, M };
 }
@@ -428,7 +429,7 @@ shot(PE_T.warm, PE_T.hold, (ctx, lt, t, dur) => {
 
 // ============================================================================ E11: their hands. His opens and takes hers; the band; the other hand still shakes
 shot(PE_T.hold, PE_T.crown, (ctx, lt, t, dur) => {
-    const u = lt / dur, warm = 1, cam = stCam([[0, { x: -470, y: -60, z: 1.28, r: 0 }], [dur, { x: -450, y: -70, z: 1.36, r: 0 }]], lt, t, 0.002);
+    const u = lt / dur, warm = 1, cam = stCam([[0, { x: -470, y: 150, z: 1.28, r: 0 }], [dur, { x: -450, y: 140, z: 1.36, r: 0 }]], lt, t, 0.002);
     pv3PartyBg(ctx, cam, t, 'pe11bg', { warm, blur: 7, depth: 0.5, dy: -300, room: { guests: [0, 1, 2] } });
     const open = peSt(lt, 0.0, 0.9), grip = peSt(lt, 0.8, 1.5);
     layer(ctx, cam, 1, () => {
@@ -436,9 +437,9 @@ shot(PE_T.hold, PE_T.crown, (ctx, lt, t, dur) => {
         const V = azbView(pwR3Cam());
         // his other hand, lower right (nearer us): half-clawed in the cloth and still trembling (it is not over). It is his
         // right hand's rig, mirrored
-        { const tr = pv3hTrem(t); ctx.save(); ctx.translate(500, 10); ctx.scale(-1.0, 1.0);
+        { const tr = pv3hTrem(t); ctx.save(); ctx.translate(570, 200); ctx.scale(-1.0, 1.0);
           const { Sd: S2 } = peDadFist(V, t + 3.1, 0.55 + 0.1 * tr, 1.5 * (0.6 + 1.2 * tr));
-          pv3R3Soldier(ctx, V, S2, t + 3.1, { skin: PT_SKIN, sleeve: PT_DAD.sleeve, dust: 0, tendons: 0.8, shadowK: 0.7, vein: 0.6 });
+          pv3R3Soldier(ctx, V, S2, t + 3.1, { skin: PT_SKIN, sleeve: PT_DAD.sleeve, dust: 0, tendons: 0.8, shadowK: 0, vein: 0.6 });
           pv3ClothBunch(ctx, V, S2, { k: 0.6, warm: 1 }); ctx.restore(); }
         const { Sd } = peDadFist(V, t, lerp(0.42, 0.08, open), (0.55 - 0.35 * u) * (0.5 + 1.2 * pv3hTrem(t)));
         const pc = V.P([14, 0, 8]); ctx.save(); ctx.translate(pc[0], pc[1]); ctx.scale(1, 0.62); ptBalloonScrap(ctx, 0, 0, 1.2 * pc[3] / V.s); ctx.restore();
@@ -480,7 +481,7 @@ shot(PE_T.wide, PE_T.tag, (ctx, lt, t, dur) => {
     // Mia beside him on the chair, leaning on his arm; their joined hands are under the table's edge
     const sway = Math.sin(TAU * (t - PE_T.wide) / (BM.beat * 2));
     peFig(ctx, cam, { P: PE_DADC, ex: peEx(PE_E13_DAD, lt, []), Lt: PT_LT.party, t, cx: 826, cy: 815, s: 0.76, twist: -0.3, lean: -0.05 + 0.01 * sway, armL: null, armR: null, breath: 0.5 + 0.2 * Math.sin(lt * 3), breathK: 1 });
-    peFig(ctx, cam, { P: PE_MIA0, ex: peEx(PE_E13_MIA, lt, []), Lt: PT_LT.partyR, t, cx: 700, cy: 905, s: 0.6, twist: 0.3, lean: 0.1 + 0.02 * sway, armL: null, armR: null, breathK: 1 });
+    peFig(ctx, cam, { P: PE_MIA0, ex: peEx(PE_E13_MIA, lt, []), Lt: PT_LT.partyR, t, cx: 785, cy: 925, s: 0.6, twist: 0.3, lean: 0.1 + 0.02 * sway, armL: null, armR: null, breathK: 1 });
     layer(ctx, cam, 1, () => ptTable(ctx, t, room));
     ptConfetti(ctx, t, { warm: 1, n: 24, a: 0.9 });
     bd2Light(ctx, '#3a2c26', ptRoomLights(cam, room));
@@ -513,21 +514,21 @@ shot(PE_T.tag, PE_T.fin, (ctx, lt, t, dur) => {
         const V = azbView(pwR3Cam()), { Sd } = peDadFist(V, t, 0.06, 0.18 * (0.5 + pv3hTrem(t)));
         const pc = V.P([14, 0, 8]); ctx.save(); ctx.translate(pc[0], pc[1]); ctx.scale(1, 0.62); ptBalloonScrap(ctx, 0, 0, 1.2 * pc[3] / V.s); ctx.restore();
         peDadHand(ctx, V, Sd, t, 0.2);
-        // a ring round his forearm just above the wrist (between the hand and the band): the visible half, over the top
-        const E = PW_R3_TUNE.eS || [-44, 6, 14], w0 = Sd.PL.m([-0.2, 0, 0.1]), d = h3.nm(h3.sub(E, w0)), s1 = h3.nm(h3.cr(d, [0, 1, 0.35])), s2 = h3.nm(h3.cr(s1, d));
-        const up = s2[1] < 0 ? h3.add([0, 0, 0], s2, -1) : s2, c = h3.add(w0, d, 1.3), loose = 1 - 0.75 * tug - 0.25 * tug2;
-        const R = 2.75 + 1.3 * loose, ring = th => V.P(h3.add(h3.add(h3.add(c, s1, Math.cos(th) * R), up, Math.sin(th) * R), d, 0.6 * loose * Math.cos(th)));
-        const n = 14, th0 = lerp(Math.PI * 0.5, -0.15, wrap), th1 = lerp(Math.PI * 0.5, Math.PI + 0.15, wrap);
-        const kn = ring(Math.PI / 2), w = 0.85 * kn[3];
-        peRibbon(ctx, Array.from({ length: n + 1 }, (_, i) => ring(lerp(th0, th1, i / n))), w);
-        // the two ends run from the knot to her fingers; she pulls them apart on the two tugs
-        const pull = 1 + 0.5 * tug + 0.25 * tug2, kw = h3.add(c, up, R);
-        const A = h3.add(kw, [4.2 * pull, 1.4, -3.4 - 0.6 * pull]), Bq = h3.add(kw, [4.6 * pull, 0.8, 2.6 + 0.6 * pull]);
-        const pa = V.P(A), pb = V.P(Bq);
-        peRibbon(ctx, [[kn[0], kn[1]], [lerp(kn[0], pa[0], 0.5), lerp(kn[1], pa[1], 0.5) - 0.6 * kn[3]], [pa[0], pa[1]]], w);
-        peRibbon(ctx, [[kn[0], kn[1]], [lerp(kn[0], pb[0], 0.5), lerp(kn[1], pb[1], 0.5) - 0.4 * kn[3]], [pb[0], pb[1]]], w);
-        if (tug > 0.4) peRibbon(ctx, [[kn[0], kn[1]], [kn[0] - 0.8 * kn[3], kn[1] - 1.1 * kn[3]], [kn[0] + 0.3 * kn[3], kn[1] - 1.6 * kn[3]], [kn[0] + 0.6 * kn[3], kn[1] - 0.2 * kn[3]]], w, clamp((tug - 0.4) * 3));   // the bow's loop
-        peRubberKnot(ctx, kn[0] + 0.2 * kn[3], kn[1] + 0.2 * kn[3], 0.075 * kn[3]);
+        // the ribbon goes round his wrist between the hand and the band: slack and wide while she wraps it, then pulled tight
+        // in two tugs; its knot on top, the balloon's red knotted neck still on it
+        const E = PW_R3_TUNE.eS || [-44, 6, 14], w0 = Sd.PL.m([-0.2, 0, 0.1]), Wr = V.P(w0), Ep = V.P(E), a = Math.atan2(Wr[1] - Ep[1], Wr[0] - Ep[0]);
+        const at = 0.028, bx = lerp(Wr[0], Ep[0], at), by = lerp(Wr[1], Ep[1], at), loose = 1 - 0.75 * tug - 0.25 * tug2, bw = (5.0 + 1.4 * loose) * Wr[3];
+        ctx.save(); ctx.globalAlpha = clamp(wrap * 1.5); pwWristband(ctx, bx, by, bw, a + 0.12 * loose, { t, col: '#efe4c8', knot: 0, len: 0.2 }); ctx.restore();
+        const ua = a + 0.12 * loose, e1 = [bx + Math.sin(ua) * 0.5 * bw, by - Math.cos(ua) * 0.5 * bw], e2 = [bx - Math.sin(ua) * 0.5 * bw, by + Math.cos(ua) * 0.5 * bw];
+        const kn = e1[1] < e2[1] ? e1 : e2, w = 0.8 * Wr[3];
+        const d = h3.nm(h3.sub(E, w0)), kw = h3.add(h3.add(w0, d, 0.6), [0, 2.6, 0]);
+        const pull = 1 + 0.5 * tug + 0.25 * tug2;
+        const A = h3.add(kw, [4.2 * pull, 1.4, -3.4 - 0.6 * pull]), Bq = h3.add(kw, [4.6 * pull, 0.8, 2.6 + 0.6 * pull]), pa = V.P(A), pb = V.P(Bq);
+        const sag = 0.5 * Wr[3] * loose;
+        peRibbon(ctx, [[kn[0], kn[1]], [lerp(kn[0], pa[0], 0.5), lerp(kn[1], pa[1], 0.5) + sag], [pa[0], pa[1]]], w);
+        peRibbon(ctx, [[kn[0], kn[1]], [lerp(kn[0], pb[0], 0.5), lerp(kn[1], pb[1], 0.5) + sag], [pb[0], pb[1]]], w);
+        if (tug > 0.4) { const L = Wr[3]; peRibbon(ctx, [[kn[0], kn[1]], [kn[0] - 0.9 * L, kn[1] - 1.0 * L], [kn[0] - 0.1 * L, kn[1] - 1.7 * L], [kn[0] + 0.5 * L, kn[1] - 0.3 * L]], w, clamp((tug - 0.4) * 3)); }
+        peRubberKnot(ctx, kn[0] + 0.2 * Wr[3], kn[1] + 0.1 * Wr[3], 0.075 * Wr[3]);
         // her hands pinch the ends (fingers toward the knot)
         peMiaHand(ctx, V, h3.add(A, [2.6, 0.9, -0.3]), { flex: 0.6, spread: -0.25, yaw: 0.2, ext: -0.1, roll: 0.1, elbow: h3.add(A, [40, 16, -16]), shadow: false });
         peMiaHand(ctx, V, h3.add(Bq, [2.6, 0.7, 0.3]), { flex: 0.6, spread: -0.25, yaw: -0.15, ext: -0.1, roll: -0.1, elbow: h3.add(Bq, [40, 12, 2]), shadow: false });
@@ -563,10 +564,10 @@ shot(PE_T.fin, PE_T.end + 0.5, (ctx, lt, t, dur) => {
     window.ptCaptions = () => {
         prev && prev();
         for (let i = CAPS.length - 1; i >= 0; i--) { const c = CAPS[i]; if (c.t0 >= PE_T.a - 0.05) CAPS.splice(i, 1); }
-        cap(37.20, 39.90, ['To everyone else,', 'it\'s a birthday party.'], ['birthday', 'party.']);
-        cap(44.60, 47.30, ['She doesn\'t fix it.', 'She stays.'], ['stays.']);
-        cap(53.90, 56.60, ['Slowly, the room', 'comes back.'], ['comes', 'back.']);
-        cap(57.40, 60.40, ['Healing takes time.', 'And people who stay.'], ['time.', 'stay.']);
-        cap(61.20, 64.40, ['Some wounds', 'can\'t be seen.'], ['can\'t', 'be', 'seen.'], { size: 84 });
+        cap(37.20, 39.90, ['To everyone else,', 'it\'s a birthday party.'], ['birthday', 'party']);
+        cap(44.60, 47.30, ['She doesn\'t fix it.', 'She stays.'], ['stays']);
+        cap(53.90, 56.60, ['Slowly, the room', 'comes back.'], ['comes', 'back']);
+        cap(57.40, 60.40, ['Healing takes time.', 'And people who stay.'], ['time', 'stay']);
+        cap(61.20, 64.40, ['Some wounds', 'can\'t be seen.'], ['cant', 'be', 'seen'], { size: 84 });
     };
 }
