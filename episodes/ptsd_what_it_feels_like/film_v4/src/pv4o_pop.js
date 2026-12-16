@@ -155,19 +155,38 @@ function pv4oFist3(ctx, x, y, ang, k, S, o = {}) {
 // (wrist -> knuckles), o.roll = turn about that axis (0: the back of the hand faces us; + turns the thumb side toward us for
 // a right hand), o.pitch = knuckles tipped toward the lens, o.mirror = a left hand, o.H = pwH3Pose, o.pre(V, PL) drawn first
 // (what the hand holds, behind it), o.post(V, PL) after. Returns { V, PL }.
-function pv4oHand3(ctx, x, y, k, o = {}) {
+function pv4oHandPL(k, o = {}) {
     const fa = o.fa ?? -Math.PI / 2, cp = Math.cos(o.pitch || 0), sp = Math.sin(o.pitch || 0), cr = Math.cos(o.roll || 0), sr = Math.sin(o.roll || 0);
     const F = [Math.cos(fa) * cp, -Math.sin(fa) * cp, sp], B0 = [-Math.cos(fa) * sp, Math.sin(fa) * sp, cp];
     const N = [F[1] * B0[2] - F[2] * B0[1], F[2] * B0[0] - F[0] * B0[2], F[0] * B0[1] - F[1] * B0[0]];
     const B = [0, 1, 2].map(i => cr * B0[i] + sr * N[i]), T = [B[1] * F[2] - B[2] * F[1], B[2] * F[0] - B[0] * F[2], B[0] * F[1] - B[1] * F[0]];
     const V = azbView({ az: 0, el: 0, f: 60, s: k, x: 540, y: 540 });
-    const PL = pwH3Place(V, { at: [0, 0, 0], base: [[F[0], T[0], B[0]], [F[1], T[1], B[1]], [F[2], T[2], B[2]]], mirror: !!o.mirror });
-    ctx.save(); ctx.translate(x - 540, y - 540);
+    return { V, PL: pwH3Place(V, { at: [0, 0, 0], base: [[F[0], T[0], B[0]], [F[1], T[1], B[1]], [F[2], T[2], B[2]]], mirror: !!o.mirror }) };
+}
+// o.anchor = a point of the hand (hand cm: x along the fingers from the wrist, y to the thumb side, z to the back) that is
+// put at (x, y) instead of the wrist
+function pv4oHand3(ctx, x, y, k, o = {}) {
+    const { V, PL } = pv4oHandPL(k, o), q = o.anchor ? PL.P(o.anchor) : [540, 540];
+    ctx.save(); ctx.translate(x - q[0], y - q[1]);
     if (o.pre) o.pre(V, PL);
     pv3HandDraw(ctx, V, { H: o.H, PL }, Object.assign({ skin: o.skin, rim: o.rim || '#ffe0b0', light: o.light || [-0.5, -0.85] }, o.h || {}));
     if (o.post) o.post(V, PL);
     ctx.restore();
     return { V, PL };
+}
+// ---- an overhand grip on a bar that lies along the forearm's screen direction: the forearm comes toward the lens a little
+// (pitch), the back of the hand is up, the knuckles face us, the four fingers come over the top of the bar and down its
+// near face, the thumb is underneath. sd = +1: a right hand pointing along fa (thumb toward the far end of the bar),
+// -1: a left hand. PV4O_TUN = the middle of the tunnel the fingers make (hand cm).
+const PV4O_TUN = [6.6, 0.3, -2.0], PV4O_GRIP_PITCH = 1.0;
+function pv4oGripO(fa, sd, K) { return { fa, pitch: PV4O_GRIP_PITCH, roll: -sd * Math.PI / 2, mirror: sd < 0 }; }
+// from the tunnel (the grip point on the bar) back to the hand's wrist, on screen (units of K)
+function pv4oGripWrist(gx, gy, fa, sd, K) { const { PL } = pv4oHandPL(K, pv4oGripO(fa, sd, K)), q = PL.P(PV4O_TUN), w = PL.P([0, 0, 0]); return [gx + w[0] - q[0], gy + w[1] - q[1]]; }
+function pv4oGripPose(c) { const L = (a, b) => lerp(a, b, clamp(c));   // c: 0 open .. 1 closed round the bar
+    return pwH3Pose({ flex: [0, 1, 2, 3].map(i => [L(0.25, 1.22 + 0.03 * i), L(0.3, 1.3 + 0.04 * i), L(0.18, 0.7)]), spread: L(0.06, -0.06), th: { abd: L(0.5, 0.15), flex: [L(0.15, 0.45), L(0.25, 0.65), L(0.2, 0.45)], palm: L(0.35, 0.95) } }); }
+function pv4oGrip(ctx, gx, gy, K, o = {}) {
+    return pv4oHand3(ctx, gx, gy, K, Object.assign(pv4oGripO(o.fa, o.sd, K), { anchor: PV4O_TUN, H: pv4oGripPose(o.close ?? 1), skin: o.skin, light: o.light,
+        h: { tendons: 0.5 * (o.close ?? 1), forearm: o.forearm === false ? undefined : { elbow: [-Math.cos(o.fa) * 20, Math.sin(o.fa) * 20, 0], len: 0.2, r0: 2.7, r1: 2.9 } } }));
 }
 // a clenched fist: g 0 (loose) .. 1 (white-knuckled)
 function pv4oFistPose(g = 1) { const q = 0.82 + 0.18 * g;
