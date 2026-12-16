@@ -166,12 +166,12 @@ F5.shot(5.3731, 7.1642, (ctx, t, lt, dur) => {
               head: { ex: { yaw: lerp(0.35, -0.55, h), pitch: 0.12 * h, lookX: lerp(0.7, -0.3, h), lookY: 0.1, browUp: 0.6, browIn: 0.5 + 0.3 * h, squint: 0.5 * h, jaw: 0.12 * (1 - h) } } }; };
       const gs = s * 0.92; P4.contact(ctx, gx - 30 * pull, yG + 10, 110 * gs, 22 * gs, 0.4);
       OP.fig(ctx, gx - 30 * pull, yG + 12, gs, S.girl, girlPose, Lt, t, { live: { seed: 85 } }); }
-    // the man in front, cut by the frame: points at the river on the clap (5.821), then a hand to his head (6.716)
+    // the man in front, cut by the frame: a hand flies to his mouth on the clap (5.821), then to his head (6.716)
     { const s = 2.7, x = 130, yG = 860 + 755 * s;
       const fr = t => { const pt = smooth(clamp((t - 5.70) / 0.2)), hd = smooth(clamp((t - 6.62) / 0.28));
           const p0 = OP.calm(0.35, 0.5, { lean: 0.02 });
-          const p1 = { yaw: 0.4, lean: -0.04, shrug: 0.4, armL: OP.hang(-1), armR: { w: [205, -660], hand: 'open', front: true, bend: 1, ha: -0.6 }, head: { ex: { yaw: 0.4, lookX: 0.85, lookY: 0.15, browUp: 1, browIn: 0.6, wide: 0.8, jaw: 0.4 } } };
-          const p2 = Object.assign({}, p1, { armR: { w: [170, -560], hand: 'relax', front: true, bend: -1 }, armL: { w: K => P4.add(K.face.brow, [-96, -40]), hand: 'open', front: true, bend: -1, ha: -0.4 }, head: { ex: { yaw: 0.3, pitch: -0.05, lookX: 0.6, lookY: 0.05, browUp: 0.9, browIn: 1, jaw: 0.18, frown: 0.6 } } });
+          const p1 = { yaw: 0.4, lean: -0.07, shrug: 0.6, x: -10, armL: OP.hang(-1), armR: { w: OP.mouth(-4, 66), hand: 'cover', front: true, bend: -1, ha: 0.15 }, head: { dy: 4, ex: { yaw: 0.42, pitch: -0.08, lookX: 0.85, lookY: 0.15, browUp: 1, browIn: 0.7, wide: 0.9, jaw: 0.4, breath: 1 } } };
+          const p2 = Object.assign({}, p1, { lean: -0.03, shrug: 0.4, armR: { w: OP.chest(-6, 168), hand: 'cup', front: true, bend: -1, ha: -0.3 }, armL: { w: K => P4.add(K.face.brow, [-96, -40]), hand: 'open', front: true, bend: -1, ha: -0.4 }, head: { ex: { yaw: 0.3, pitch: -0.05, lookX: 0.6, lookY: 0.05, browUp: 0.9, browIn: 1, jaw: 0.18, frown: 0.6 } } });
           return HU.mix(HU.mix(p0, p1, pt), p2, hd); };
       OP.fig(ctx, x, yG, s, S.front, fr, Lt, t, { live: { seed: 87, over: 1.2 } }); }
     // a soft foreground: the stall's striped awning and its pole at the right edge
