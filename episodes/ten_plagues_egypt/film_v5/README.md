@@ -13,13 +13,14 @@ Verified on the encoded file (ffprobe, ebur128, blackdetect):
 
 | | |
 |---|---|
-| Video | @@VIDEO@@ |
-| Audio | @@AUDIO@@ |
-| Loudness after AAC | @@LOUD@@ |
-| Black frames | @@BLACK@@ |
-| Size | @@SIZE@@ |
+| Video | H.264 High, yuv420p, **1080×1920**, `r_frame_rate = avg_frame_rate = 60/1` (native 60 fps CFR), **3900 frames**, 65.000 s, 9.32 Mb/s |
+| Audio | AAC LC 320 kb/s, 48 kHz stereo, 65.000 s |
+| Loudness after AAC | **−13.0 LUFS** integrated, LRA 1.3 LU, true peak **−1.2 dBFS** |
+| Black frames | none ≥ 0.1 s (`blackdetect`) |
+| Size | 78.5 MB (78 498 011 bytes) |
 
-Review sheet of the **encoded** file: `review/final_contact_sheet.jpg`.
+Review sheets of the **encoded** file: `review/final_contact_sheet.jpg` (52 frames across the whole film) and
+`review/final_qc_sheet.jpg` (from `tools/qc.sh`).
 
 **Audio:** `FILM_MIX.wav` is the locked `music/EGYPT_A_PHARAOHS_CURSE.wav` (sha256 `76b987c3…a48d`, 134 BPM, 65.000 s)
 with the opening line ("According to Exodus, ten plagues struck ancient Egypt.", Kokoro `bm_george`) ducked in. It is
@@ -171,10 +172,24 @@ V4 modules carried over: `eg4_paint.js`, `eg4_human.js`, `eg4_beasts.js`, `eg4_f
 
   They are slightly softer than the close-ups.
 - The ash in LB4 reads a little "furry" up close.
-- On the very last shot, the far column of people near the horizon blurs into a smear.
 - Crowd extras in the widest shots are smaller and simpler than the leads.
 
-@@REVIEW@@
+## Final review (on the encoded segments) and what it changed
+
+I pulled frames from every rendered segment, then from the encoded film, and compared them with the previews.
+Five shots were fixed and re-rendered:
+
+| t (s) | shot | problem | fix |
+|---|---|---|---|
+| 21.6–23.3 | FL1 roofs | the sheet corners stood up from the mother's fists like ears; when she ducked, her sheath dress spread into a bell and her squint read as laughing | the corners droop out of the fists; she dips only slightly, with open, frightened eyes |
+| 43.0–43.9 | LC4a street | the flinch (a forearm across the face, the other hand on the hip) read as a dance pose | everyone ducks with both hands over the head on the peak; the mother then bends over her son, her hands on his head and back |
+| 60.9–62.7 | E1 Exodus walk | the robes bulged into vase shapes at the striding knees | walking robes hang straight from hip to hem (an opt-in `robeHang` in `eg5_cast.js`; other scenes are unchanged) |
+| 64.5–65.0 | E3 last shot | the far column of people read as a dark streak on the horizon | it fades into a sunlit dust haze |
+
+**Render note:** Chromium's memory grows over a long segment, from scratch canvases pooled by size. Four pages at
+once reached the container's 16 GB limit twice, and the browser was killed. The affected segments were rendered again
+in chunks, with fresh pages and fewer at a time, then joined with `-c copy`. Frames are a pure function of `t`, so
+chunked and whole-segment renders give the same picture.
 
 ## Rebuild
 
@@ -189,6 +204,9 @@ ffmpeg -f concat -safe 0 -i /tmp/render/list.txt -i FILM_MIX.wav -map 0:v -map 1
   -c:a aac -b:a 320k -ar 48000 -movflags +faststart THE_TEN_PLAGUES_OF_EGYPT_V2_FINAL_1080P60.mp4
 bash tools/qc.sh THE_TEN_PLAGUES_OF_EGYPT_V2_FINAL_1080P60.mp4
 ```
+If a segment's browser page is killed for memory, render it in chunks: `bash tools/render_chunked.sh film.html 3900
+/tmp/render 16 k 3` (three fresh pages, joined with stream copy). Do not run more than about three pages at once on a
+16 GB machine.
 Stills: `node tools/contact.js film.html OUTDIR 0.5 13.2 …` (master time). Frame cost:
 `node tools/time_frames.js film.html t1 t2 …`. Segment k covers `t ∈ [k·4.0667, (k+1)·4.0667)`; re-render only the
 changed ones with `render_segments.sh film.html 3900 /tmp/render 16 "k …"`.

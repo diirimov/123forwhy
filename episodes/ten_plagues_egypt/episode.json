@@ -4,7 +4,7 @@
  "year": "biblical account (Exodus 7-12)",
  "created": "2026-12-15",
  "production_rev": "e6ab698",
- "status": "delivered",
+ "status": "delivered (V2 final awaiting approval)",
  "soundtrack": {
   "approved": true,
   "file": "music/EGYPT_A_PHARAOHS_CURSE.wav",
@@ -34,7 +34,7 @@
   "sha256": "76b987c3f566d62b0fbb88253497e781270527743303ebd7fb91c484c684a48d"
  },
  "film": {
-  "final": "film_v3/THE_TEN_PLAGUES_OF_EGYPT_FINAL_1080P60.mp4",
+  "final": "film_v5/THE_TEN_PLAGUES_OF_EGYPT_V2_FINAL_1080P60.mp4",
   "frames": 3900,
   "duration_s": 65.0,
   "preview_frames": 645,
@@ -73,8 +73,20 @@
    "peak_dbfs_after_aac": -1.1,
    "size_bytes": 19490835,
    "delivered_on": "2026-12-15",
-   "status": "delivered, awaiting approval (full film is rebuilt only after approval)"
-  }
+   "status": "approved direction (2026-12-16 brief); full film rebuilt in film_v5"
+  },
+  "final_v2": {
+   "version": "v5",
+   "file": "film_v5/THE_TEN_PLAGUES_OF_EGYPT_V2_FINAL_1080P60.mp4",
+   "frames": 3900,
+   "duration_s": 65.0,
+   "lufs_after_aac": -13.0,
+   "peak_dbfs_after_aac": -1.2,
+   "size_bytes": 78498011,
+   "delivered_on": "2026-12-16",
+   "status": "delivered, awaiting approval (final production refinement brief of 2026-12-16)"
+  },
+  "final_v1_backup": "film_v3/THE_TEN_PLAGUES_OF_EGYPT_FINAL_1080P60.mp4"
  },
  "engine": "music: own engine (episodes/ten_plagues_egypt/music/source, dsp from Tetanus); film V2: Boy Who Changed Medicine V2 stack (tt_face/tt_body/k2/core/motion/stage) + eg_cast/eg_body/eg_world (city V2) + new eg_actor (half-figure rig, hands, life), eg_water (WebGL2 river), eg_props, eg_shots, eg_main",
  "narration_voice": "bm_george"
