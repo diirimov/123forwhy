@@ -73,8 +73,8 @@ const PT_A2_DAD = [[0, { smile: 0.76, cheek: 0.25, wide: 0.2, jaw: 0.08, squint:
 function ptStartle(tau) { const a = tau - 0.055; if (a <= 0) return { jerk: 0, keep: 0, arm: 0, a }; return { jerk: hit(a, 0, 0.028, 0.3) / 0.72, keep: smooth(clamp(a / 0.09)), arm: clamp(backOut(clamp(a / 0.16))), a }; }
 // the fist he has jerked up to his collar (his right hand: the screen-left arm), knuckles tight, not quite still
 function ptStartleArm(S, t) { if (S.arm <= 0.001) return null; const u = S.arm, tr = S.keep * (1 - 0.6 * S.jerk);
-    return pv4oFistArm(PT_DAD.skin, { hand: [lerp(-300, -84, u) + 1.6 * Math.sin(t * 43) * tr, lerp(640, 150, u) - 16 * S.jerk + 1.4 * Math.sin(t * 57 + 1) * tr], elbow: [lerp(-292, -336, u), lerp(392, 322, u) - 20 * S.jerk] },
-        { k: 1.2, grip: 0.4 + 0.5 * S.keep, flex: 0.22 * clamp(u), thumb: 1 }); }
+    return pv4oFistArm(PT_DAD.skin, { hand: [lerp(-300, -70, u) + 1.6 * Math.sin(t * 43) * tr, lerp(640, 76, u) - 16 * S.jerk + 1.4 * Math.sin(t * 57 + 1) * tr], elbow: [lerp(-292, -306, u), lerp(392, 352, u) - 20 * S.jerk] },
+        { k: 1.12, grip: 0.4 + 0.5 * S.keep, flex: 0.22 * clamp(u), thumb: 1 }); }
 shot(PT_T.a2, PT_T.eyes, (ctx, lt, t, dur) => {
     const tp = t - PT_T.burst, sh = tp >= 0 ? shake(t, 13 * Math.exp(-tp / 0.07), 2, 40) : { x: 0, y: 0 };
     const c0 = stCam([[0, { x: -20, y: -70, z: 1.3, r: 0.004 }], [dur, { x: -6, y: -60, z: 1.4, r: 0 }]], lt, t, 0.003), cam = { x: c0.x + sh.x, y: c0.y + sh.y, z: c0.z + (tp >= 0 ? 0.035 * Math.exp(-tp / 0.09) : 0), r: c0.r };
