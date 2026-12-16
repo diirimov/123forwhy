@@ -56,3 +56,12 @@ C Two Realities).
   rely on camera shake to create movement."
 - **Gate:** `PTSD_WAR_V2_OPENING_PREVIEW_15S_1080P60.mp4`; compare against the V1 opening; stop and wait for
   approval before the complete episode.
+
+## 2026-12-16 — V2 war-veteran opening delivered (awaiting approval)
+
+`PTSD_WAR_V2_OPENING_PREVIEW_15S_1080P60.mp4` (900 frames, 15.000 s, −15.2 LUFS, peak −1.2 dBFS) and
+`PTSD_WAR_V2_OPENING_CONTACT_SHEET.png`, built in `film_v2/`. V1 (`film/`, its MP4 and sheet) untouched; soundtrack
+unchanged. An independent QC pass against the V1 opening found and had fixed: dark ash flakes reading as marks on
+faces, a detached-looking hand on the shoulder with the wristband at the throat, a flat "vector bubble" dust wall,
+an empty ground shot, grey under the father's eyes, the last caption cut by the fade. Not done: "sound becomes
+briefly muffled" (the soundtrack is locked). The remaining film (15–62.6 s) is not built until the user approves.
