@@ -121,6 +121,12 @@ function peMiaReach(ctx, cam, t, o) {
     const arm = Object.assign({ hand: h, elbow: el, curl: [0.12, 0.12, 0.15, 0.18], tcurl: 0.2, tang: 0.3, spread: -0.3 }, o.arm || {});
     return peFig(ctx, cam, { P: o.P || PE_MIA, ex: o.ex || {}, Lt: o.Lt || PT_LT.partyR, t, cx, cy, s, twist: 0.4, lean: 0.02, breathK: 1, armL: null, armR: arm });
 }
+// two-bone arm: the elbow for shoulder S and hand Hd (torso units), bent outward (toward -x, away from the face)
+function peIk(S, Hd, l1, l2) {
+    let dx = Hd[0] - S[0], dy = Hd[1] - S[1], d = Math.hypot(dx, dy); const m = l1 + l2 - 1; if (d > m) { dx *= m / d; dy *= m / d; d = m; }
+    const a = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)), b = Math.atan2(dy, dx), e1 = [S[0] + l1 * Math.cos(b + a), S[1] + l1 * Math.sin(b + a)], e2 = [S[0] + l1 * Math.cos(b - a), S[1] + l1 * Math.sin(b - a)];
+    return e1[0] < e2[0] ? e1 : e2;
+}
 // his left hand clenched on the tablecloth in the wide shots (pass 'arms' after the table): picks up the 36.9 handover fist
 function peDadTableArm(cx, cy, s, X, Y, t, k = 1) {
     const h = peToTorso(cx, cy, s, X, Y), e = peToTorso(cx, cy, s, X + 118, Y + 14);
@@ -381,11 +387,16 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
     const dex = peEx(PE_E8_DAD, lt, [0.58]);
     const D = peFig(ctx, cam, { P: PT_DAD, ex: dex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.35 + 0.25 * u), t, cx: 660, cy: 820, s: 1.42, twist: -0.3, lean: 0, breath, breathK: 1.3, armL: null, armR: null, shrugL: 0.1 * breath, shrugR: 0.1 * breath });
     // her small hand comes in from her side and rests on his jaw, fingers together; a slow stroke of the thumb side
-    const ck = pePt(D, ...peFacePt(D, PT_DAD, dex, -175, 225)), rin = easeOut(peSt(lt, 0.05, 0.5), 2), strk = 6 * Math.sin(lt * 3.2) * peSt(lt, 0.6, 1.0);
-    peMiaReach(ctx, cam, t, { cx: -200, cy: 900, s: 1.05, X: lerp(-160, ck[0], rin) + strk, Y: lerp(1600, ck[1], rin) - strk * 0.5, ex: {}, Lt: PT_LT.partyR,
-        arm: { ang: lerp(-0.3, -1.3, rin), curl: [0.1, 0.1, 0.12, 0.16], tcurl: 0.2, tang: 0.35, spread: -0.35, hs: 0.78 } });
-    // the candles she names first, in the bottom left foreground
+    const ck = pePt(D, ...peFacePt(D, PT_DAD, dex, -330, 330)), rin = easeOut(peSt(lt, 0.05, 0.5), 2), strk = 6 * Math.sin(lt * 3.2) * peSt(lt, 0.6, 1.0);
     soft(ctx, 'pe8fg', 5, x => layer(x, cam, 1.4, () => ptCake(x, 330, 2040, 1.5, t, { lit: 7, warm: 0.85 })));
+    {   // Mia over the shoulder: her head and shoulder out of focus in the lower-left corner; her forearm bends up to his jaw
+        const mo = { P: PE_MIA, ex: { lookX: 0.5, lookY: -0.3, yaw: 0.45, pitch: -0.1, browUp: 0.6, smile: 0.12 }, Lt: PT_LT.partyR, t, cx: 10, cy: 1930, s: 1.9, twist: 0.5, lean: 0.12, breathK: 0.6, armL: null };
+        const X = lerp(330, ck[0], rin) + strk, Y = lerp(2000, ck[1], rin) - strk * 0.5, hd = peToTorso(mo.cx, mo.cy, mo.s, X, Y), el = peToTorso(mo.cx, mo.cy, mo.s, lerp(260, 300, rin), lerp(2050, 1660, rin));
+        mo.armR = { hand: hd, elbow: el, ang: lerp(-0.8, -0.95, rin), curl: [0.1, 0.1, 0.12, 0.16], tcurl: 0.2, tang: 0.35, spread: -0.35, hs: 0.62, noCap: true };
+        soft(ctx, 'pe8mia', 7, x => peFig(x, cam, Object.assign({}, mo, { pass: 'body' }), 1.15));
+        peFig(ctx, cam, Object.assign({}, mo, { pass: 'arms' }), 1.15);
+    }
+    // the candles she names first, in the bottom left foreground
     glow(ctx, 330, 1720, 600, '#ffb060', (0.18 + 0.12 * Math.exp(-Math.pow((lt - 0.3) / 0.3, 2))) * bd2Flick(t, 3, 1));
 }, { post: { grade: t => peGrade(t, 0.22), vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'E8 grounding: candles, balloons, her crown' });
 
@@ -560,9 +571,12 @@ shot(PE_T.tag, PE_T.fin, (ctx, lt, t, dur) => {
 // he smiles down at her. Everything converges on A1 (frame 0): the shot is drawn at tau = t - PT_END, so every
 // time-driven thing (flicker, guests, kick zoom, the life layer) continues into frame 0, and the pose, the camera and the
 // expression blend into A1's own at tau = 0
-const PE_E15_DAD = [[0, { smile: 0.45, cheek: 0.4, squint: 0.26, browUp: 0.55, browIn: 0.1, lookX: -0.4, lookY: 0.1, yaw: -0.2, roll: -0.05, pitch: 0.04, tear: 0.4, stream: 0.3, jaw: 0.04 }],
-    [0.4, { lookY: -0.42, lookX: -0.48, pitch: -0.05, browUp: 0.75, smile: 0.52, jaw: 0.08 }, { shape: 'settle' }],
-    [0.95, { lookY: 0.3, lookX: -0.42, pitch: 0.07, browUp: 0.38, smile: 0.62, cheek: 0.5, jaw: 0.05, squint: 0.12, roll: -0.07, yaw: -0.16, tear: 0.12, stream: 0.0 }, { shape: 'slow' }]];
+const PE_E15_DAD = [[0, { smile: 0.3, cheek: 0.25, squint: 0.2, browUp: 0.5, browIn: 0.18, lookX: -0.4, lookY: 0.2, yaw: -0.2, roll: -0.05, pitch: 0.05, tear: 0.4, stream: 0.3, jaw: 0.02 }],
+    [0.5, { lookY: -0.1, lookX: -0.5, pitch: 0.0, browUp: 0.55, smile: 0.32 }, { shape: 'settle' }],
+    [1.0, { lookY: 0.42, lookX: -0.5, pitch: 0.1, browUp: 0.42, browIn: 0.15, smile: 0.36, cheek: 0.3, jaw: 0.03, squint: 0.16, roll: -0.07, yaw: -0.18, tear: 0.15, stream: 0.0 }, { shape: 'slow' }]];
+// main-session review: the arm gesture read as a long detached sleeve; the crown is taken off during the E14 insert
+// (an ellipsis on the cutaway), so E15 opens with him bare-headed and nothing crosses the frame
+const PE_E15_NOCROWN = true;
 shot(PE_T.fin, PE_T.end + 0.5, (ctx, lt, t, dur) => {
     const tau = t - PE_T.end, D = PE_T.end - PE_T.fin, w = smooth(peSt(lt, D - 0.66, D));
     const c1 = stCam([[0, { x: -10, y: 160, z: 0.9, r: 0.004 }], [D, { x: 4, y: 130, z: 0.95, r: -0.004 }]], lt, tau, 0.004), c0 = stCam([[0, { x: 10, y: 0, z: 1.06, r: -0.006 }], [0.9, { x: -6, y: 6, z: 1.13, r: 0 }]], tau, tau, 0.004);
@@ -572,16 +586,23 @@ shot(PE_T.fin, PE_T.end + 0.5, (ctx, lt, t, dur) => {
     for (const k of new Set([...Object.keys(e1), ...Object.keys(e0)])) { const a = e1[k] ?? TT_EX0[k] ?? 0, b = e0[k] ?? TT_EX0[k] ?? 0; ex[k] = typeof a === 'number' && typeof b === 'number' ? lerp(a, b, w) : (w > 0.5 ? b : a); }
     const cf = bd2Flick(tau, 3, 1), Lt = Object.assign({}, PT_LT.party, { k: PT_LT.party.k * (0.96 + 0.06 * (cf - 1) * 6) });
     // the crown: on his head; her hand (out of frame, top left) lifts it away on the beat after the hit and takes it down to her
-    // her hand reaches in (0.05-0.4), takes the crown by its side (0.4-0.5), lifts it up and away to her (0.5-1.15)
-    const reach = easeOut(peSt(lt, 0.05, 0.4), 2), lift = easeInOut(peSt(lt, 0.5, 1.15), 2), gone = lift >= 0.999;
-    const Dx = -560 * lift, Dy = -380 * lift - 40 * Math.sin(Math.PI * lift), P = gone ? PT_DAD : Object.assign({}, PE_DADC, { peCrownDy: Dy, peCrownDx: Dx, peCrownRot: -0.45 * lift });
-    let R;
-    ptWithEyeFx((c, ix, iy, Rr) => ptEyeCandles(c, ix, iy, Rr, tau, 1), () => {
-        R = peFig(ctx, cam, { P, ex, Lt, t: tau, cx: 585, cy: 835, s: 1.92, twist: -0.22, lean: -0.02 + 0.012 * Math.sin(tau * 5) * w + 0.01 * (1 - w) * Math.sin(lt * 2), armL: null, armR: null, breathK: 1.2 }); });
-    if (lt < 1.4) {
-        const cw = pePt(R, ...peFacePt(R, PT_DAD, ex, 6 + Dx - 92, -224 + Dy)), out = peSt(lt, 1.1, 1.4);
-        peMiaReach(ctx, cam, t, { P: PE_MIA0, cx: lerp(-300, -520, out), cy: lerp(430, 380, out), s: 1.6, X: lerp(-240, cw[0], reach) - 300 * out, Y: lerp(700, cw[1], reach) - 200 * out, Lt: PT_LT.partyR,
-            arm: { ang: lerp(-0.5, 0.1, reach), curl: [0.55, 0.6, 0.65, 0.68].map(c => c * lerp(0.3, 1, peSt(lt, 0.38, 0.5))), tcurl: 0.6, tang: 0.6, spread: -0.2 } });
+    // his own left hand comes up (0.05-0.45), takes the crown by its side (0.45-0.55), lifts it off (0.55-0.8) and lowers it
+    // down and out of frame bottom left, to her (0.8-1.13); the arm follows it down and out
+    const reachA = easeInOut(peSt(lt, 0.05, 0.3), 2), reachB = easeInOut(peSt(lt, 0.3, 0.47), 2), reach = reachA, u1 = easeInOut(peSt(lt, 0.55, 0.8), 2), u2 = Math.pow(peSt(lt, 0.8, 1.13), 1.6), gone = PE_E15_NOCROWN || lt > 1.13;
+    const Dx = -150 * u1 - 380 * u2, Dy = -60 * u1 + 1060 * u2, P = gone ? PT_DAD : Object.assign({}, PE_DADC, { peCrownDy: Dy, peCrownDx: Dx, peCrownRot: -0.25 * u1 - 0.5 * u2 });
+    const fo = { P, ex, Lt, t: tau, cx: 585, cy: 835, s: 1.92, twist: -0.22, lean: -0.02 + 0.012 * Math.sin(tau * 5) * w + 0.01 * (1 - w) * Math.sin(lt * 2), armR: null, breathK: 1.2, shrugL: PE_E15_NOCROWN ? 0 : 0.25 * reach * (1 - u2) };
+    let R; fo.armL = null;
+    ptWithEyeFx((c, ix, iy, Rr) => ptEyeCandles(c, ix, iy, Rr, tau, 1), () => { R = peFig(ctx, cam, Object.assign({ pass: 'body' }, fo)); });
+    if (!PE_E15_NOCROWN && lt < 1.4) {
+        const grip = peFacePt(R, PT_DAD, ex, 6 + Dx - 100, -214 + Dy), side = peFacePt(R, PT_DAD, ex, -470, -300), rest = [-170, 560], out = peSt(lt, 1.1, 1.4);
+        // up beside his head first (never across the face), then in to the crown's side
+        const p1 = [lerp(rest[0], side[0], reachA), lerp(rest[1], side[1], reachA)], hd = [lerp(p1[0], grip[0], reachB) - 200 * out, lerp(p1[1], grip[1], reachB) + 500 * out], S = R.G.L.joint, el = peIk(S, hd, 300, 300);
+        fo.armL = { hand: hd, elbow: el, curl: [0.62, 0.66, 0.7, 0.72].map(c => c * lerp(0.35, 1, peSt(lt, 0.4, 0.55))), tcurl: 0.6, tang: 0.6, spread: -0.25 };
+        const g = peFig(ctx, cam, Object.assign({ pass: 'arms' }, fo))['arm-1'];
+        // the wristband and her red ribbon on his wrist
+        if (g) layer(ctx, cam, 1, () => { const F = R.f; ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s);
+            const at = k => [lerp(g.wx, g.ex, k), lerp(g.wy, g.ey, k)], b1 = at(0.0), b2 = at(0.1);
+            pwWristband(ctx, b2[0], b2[1], 66, g.fa, { t, dust: 0.35, knot: 0.5, len: 0.45 }); pwWristband(ctx, b1[0], b1[1], 62, g.fa, { t, col: '#c8302a', knot: 0, len: 0.2 }); ctx.restore(); });
     }
     glow(ctx, 200, 1700, 900, '#ffb060', 0.2 * cf); glow(ctx, 585, 835, 520, '#ffd9a0', 0.06);
 }, { post: { grade: 'rgba(255,160,70,0.3)', vig: 0.9, grain: 0.07, bloom: 0.14 }, name: 'E15 FINAL: she takes her crown back; he smiles down at her (loops into A1)' });

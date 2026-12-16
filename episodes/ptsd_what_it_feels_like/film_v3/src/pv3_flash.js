@@ -204,7 +204,8 @@ function pv3fSpray(ctx, x, y, a, dir = -0.4, k = 1) {
 // ---------------------------------------------------------------- the two of them, his arm round the soldier (pwDuo), at any scale
 // o = { sx, sy, ss (the soldier's notch and scale), fx, fy, fs (the friend's), es, ef, sol, fri (extra figure options), lift, press, Lt }
 function pv3fPair(ctx, t, o) {
-    const A = Object.assign({ x: o.sx, y: o.sy, s: o.ss }, o.sol || {}), B = Object.assign({ x: o.fx, y: o.fy, s: o.fs }, o.fri || {});
+    // round 2: both heads about 7-8 % smaller against the shoulders (they read as adult men, not bobble-heads)
+    const A = Object.assign({ x: o.sx, y: o.sy, s: o.ss, P: PV3F_SOL }, o.sol || {}), B = Object.assign({ x: o.fx, y: o.fy, s: o.fs, P: PV3F_FRI }, o.fri || {});
     return pwDuo(ctx, t, { Lt: o.Lt || PV3F_LT.goldL, sol: A, fri: B, es: o.es, ef: o.ef, press: o.press ?? 0.35, lift: o.lift || 0 });
 }
 // the mouth of a stFig head in torso units (for props at the lips): follows the head offset, the roll, the yaw and the pitch
@@ -719,15 +720,18 @@ shot(PV3F_T.r3, PV3F_T.r4, (ctx, lt, t, dur) => {
     pwWarAsh(ctx, t, { n: 16, seed: 777, k: 0.8, wind: 50, embers: 6, avoid: [[F.cx, F.cy - 80, 250, 300]] });
     bd2Light(ctx, '#3a4258', [{ x: -40, y: 1100, r: 1400, c: '#ff8a3a', k: 0.9 * fk }, { x: 900, y: 300, r: 1100, c: '#8aa0d0', k: 0.4 }], { bloom: false });
 }, { post: { grade: 'rgba(255,120,60,0.14)', vig: 0.95, grain: 0.085, bloom: 0.12 }, name: 'F9c firelight on his face in the room' });
-const PV3F_F9D_MIA = [[0, { smile: 1, cheek: 0.75, jaw: 0.28, squint: 0.45, browUp: 0.55, lookX: 0.1, lookY: 0.05, yaw: 0.08, pitch: -0.06, roll: 0.06 }],
-    [0.16, { jaw: 0.34, pitch: -0.1, roll: 0.09, squint: 0.55 }, { shape: 'settle' }], [0.3, { jaw: 0.22, pitch: -0.05 }], [0.44, { jaw: 0.3, lookX: 0, yaw: 0.04 }]];
+// round 2: the same warm Mia as in the present (same light rig and grade as her party shots, no extra bloom); a
+// child's open laugh: happy half-moon eyes with the lashes visible (open is raised so the squint lifts the lower lid
+// instead of closing the eye), a soft smile with the top teeth just showing and the jaw bobbing with the giggle.
+const PV3F_MIA = Object.assign({}, PT_MIA, { teethIrr: 0, lashW: 3.4 });
+const PV3F_F9D_MIA = [[0, { smile: 1, cheek: 0.1, squint: 0.72, open: 1.55, jaw: 0.1, shut: 0.55, browUp: 0.55, lookX: 0.1, lookY: 0.05, yaw: 0.06, pitch: -0.04, roll: 0.05 }],
+    [0.12, { jaw: 0.17, shut: 0.45, pitch: -0.08, roll: 0.08 }, { shape: 'settle' }], [0.26, { jaw: 0.11, shut: 0.55, pitch: -0.04 }], [0.38, { jaw: 0.16, shut: 0.48, lookX: 0, yaw: 0.04 }]];
 shot(PV3F_T.r4, PV3F_T.look, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: 0, y: 0, z: 1.03, r: 0 }, v => v]]), F = PV3F_FRIEND_FACE, cf = bd2Flick(t, 3, 1);
     pv3PartyBg(ctx, cam, t, 'pv3f9dbg', { warm: 1, blur: 8, depth: 0.45, dy: -200, sc: 1.4, room: { guests: [0, 1, 2] } });
-    stCU(ctx, cam, { P: PT_MIA, ex: azEx(PV3F_F9D_MIA, lt, []), Lt: Object.assign({}, PT_LT.partyR, { k: 1.06 + 0.2 * (cf - 1) }), t, cx: F.cx, cy: F.cy - 95 + 8 * pv3fBounce(t, 1), s: 1.5, twist: 0.1, lean: 0.01, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 12), breathK: 1.2 });
+    stCU(ctx, cam, { P: PV3F_MIA, ex: azEx(PV3F_F9D_MIA, lt, []), Lt: Object.assign({}, PT_LT.partyR, { k: 0.98 + 0.2 * (cf - 1) }), t, cx: F.cx, cy: F.cy - 95 + 8 * pv3fBounce(t, 1), s: 1.5, twist: 0.1, lean: 0.01, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 12), breathK: 1.2 });
     soft(ctx, 'pv3f9dconf', 4, x => ptConfetti(x, t, { n: 16, seed: 616, warm: 1, a: 0.85 }));
-    glow(ctx, 200, 1600, 800, '#ffb060', 0.2 * cf);
-}, { post: { grade: 'rgba(255,170,90,0.26)', vig: 0.85, grain: 0.07, bloom: 0.16 }, name: 'F9d Mia laughing (where the friend\'s face will be)' });
+}, { post: { grade: 'rgba(230,150,100,0.2)', vig: 0.9, grain: 0.07, bloom: 0.06 }, name: 'F9d Mia laughing (where the friend\'s face will be)' });
 
 // ============================================================================ F10 · MATCH CUT: the friend's last look back (33.231-35.077)
 // The same place as Mia's face. He has turned round in the dust, the low sun behind him, a gold rim on his curls and
@@ -848,7 +852,32 @@ function pv3fWaveHand(ctx, t, o) {
     const bw = lerp(Wr[0], Ep[0], 0.1), bh = lerp(Wr[1], Ep[1], 0.1); pwWristband(ctx, bw, bh, 5.8 * Wr[3], a, { t, dust: 0.3, knot: 0.2, len: 0.5 });
     return { Wr, Ep };
 }
+// round 2 (F9a): a real clap with the 3D hand rig: two hands, palms facing each other, fingers together and leaning a
+// little toward the lens, the pair seen a touch from the side (az) so we read one back and the other's edge. open 0 =
+// palms pressed (the hit), 1 = hands apart and hinged open at the wrists. Returns the wrist screen points [L, R]
+// (L = screen left) so an arm can be attached. x, y, k are in the caller's space (k = units per cm).
+function pv3fClapPlace(o) {
+    const V = azbView({ az: o.az ?? 0.42, el: o.el ?? 0.12, f: 60, s: o.k, x: o.x, y: o.y }), op = clamp(o.open ?? 0), h = 0.5 * op, p = o.lean ?? 0.28;
+    const out = [];
+    for (const sd of [-1, 1]) {
+        const F0 = [sd * Math.sin(h), Math.cos(h), 0], B0 = [sd * Math.cos(h), -Math.sin(h), 0], T0 = [0, 0, -1];
+        const rx = v => [v[0], v[1] * Math.cos(p) - v[2] * Math.sin(p), v[1] * Math.sin(p) + v[2] * Math.cos(p)];
+        const F = rx(F0), B = rx(B0), T = rx(T0);
+        const PL = pwH3Place(V, { at: [sd * (1.25 + 2.2 * op), 0, 0], base: [[F[0], T[0], B[0]], [F[1], T[1], B[1]], [F[2], T[2], B[2]]], mirror: sd < 0 });
+        const E = [sd * 8, -19, -9 - 3 * op];
+        out.push({ sd, PL, E, Wr: V.P(PL.m([-0.4, 0, -0.1])), Ep: V.P(E) });
+    }
+    return { V, hands: out };
+}
+function pv3fClapDraw(ctx, C, o = {}) {
+    const H = pwH3Pose({ flex: [[0.04, 0.06, 0.03], [0.03, 0.05, 0.03], [0.05, 0.07, 0.04], [0.08, 0.1, 0.05]], spread: 0.0, th: { abd: 0.22, flex: [0.12, 0.12, 0.06], palm: 0.12 } });
+    const order = (C.V.o.az ?? 0) >= 0 ? [1, 0] : [0, 1];      // the far hand first
+    for (const i of order) { const h = C.hands[i];
+        pv3HandDraw(ctx, C.V, { H, PL: h.PL }, { skin: o.skin || PT_SKIN, rim: o.rim || '#ffe0b0', forearm: { elbow: h.E, len: 0.42, r0: 2.3, r1: 2.8 }, light: o.light || [-0.6, -0.8] }); }
+}
 // TEMPLAB
 PT_LAB.pv3ft = (ctx, t, a) => { ctx.fillStyle = '#c8a070'; ctx.fillRect(0, 0, W, H); const P = Object.assign({}, a.who === 'mia' ? PT_MIA : PW_FRIEND, a.P || {});
     stCU(ctx, { x: 0, y: 0, z: 1, r: 0 }, { P, ex: a.ex || {}, Lt: a.who === 'mia' ? PT_LT.partyR : PV3F_LT.sunset, t, cx: a.cx ?? 476, cy: a.cy ?? 820, s: a.s ?? 1.5, twist: a.tw ?? -0.08, armL: null, armR: a.arm || null }); };
 PT_LAB.pv3fw = (ctx, t, a) => { ctx.fillStyle = '#c8a070'; ctx.fillRect(0, 0, W, H); pv3fWaveHand(ctx, t, { wx: 540, wy: 1100, k: a.k ?? 14, mirror: a.m, th: a.th ?? -1, up: 1 }); };
+PT_LAB.pv3fc = (ctx, t, a) => { ctx.fillStyle = '#c8a070'; ctx.fillRect(0, 0, W, H); const C = pv3fClapPlace({ x: 540, y: 1100, k: a.k ?? 22, open: a.open ?? 0, az: a.az ?? 0.42, lean: a.lean }); pv3fClapDraw(ctx, C, { skin: ST_SKIN.maya });
+    ctx.fillStyle = '#f00'; for (const h of C.hands) { ctx.fillRect(h.Wr[0] - 4, h.Wr[1] - 4, 8, 8); ctx.fillRect(h.Ep[0] - 4, h.Ep[1] - 4, 8, 8); } };
