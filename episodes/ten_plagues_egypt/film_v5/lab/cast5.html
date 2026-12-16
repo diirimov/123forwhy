@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE TEN PLAGUES OF EGYPT — V2 final film</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_body.js"></script><script src="../src/eg_actor.js"></script><script src="../src/eg_water.js"></script><script src="../src/eg_world.js"></script>
+<script src="../src/eg_props.js"></script><script src="../src/eg_creatures.js"></script><script src="../src/eg_sets2.js"></script><script src="../src/eg_fx2.js"></script>
+<script src="../src/eg_shots.js"></script><script src="../src/eg_shots2.js"></script><script src="../src/eg_shots3.js"></script>
+<script src="../src/eg4_paint.js"></script><script src="../src/eg4_human.js"></script><script src="../src/eg4_cast.js"></script>
+<script src="../src/eg4_beasts.js"></script><script src="../src/eg4_frogs.js"></script><script src="../src/eg4_world.js"></script><script src="../src/eg4_storm.js"></script>
+<script src="../src/eg4_qt.js"></script><script src="../src/eg4_qt2.js"></script><script src="../src/eg4_qt3.js"></script><script src="../src/eg4_qt4.js"></script>
+<script src="../src/eg5_live.js"></script><script src="../src/eg5_cast.js"></script>
+<script>
+"use strict";
+let LC_; window.ready=(async()=>{for (const [n,u] of [["Cinzel","../assets/fonts/Cinzel-VF.ttf"],["Inter","../assets/fonts/Inter-VF.ttf"]]){const f=new FontFace(n,`url(${u})`,{weight:"100 900"});await f.load();document.fonts.add(f);} LC_=document.getElementById("c").getContext("2d");})();
+const LTT=QT.lit(-0.6,"#ffe2b0","#3a2a40","#ffe8c0");
+const stand=(o={})=>Object.assign({fd:1,yaw:0.15,armL:{w:[-130,-420],hand:"relax"},armR:{w:[130,-420],hand:"relax"},head:{ex:{yaw:0.1}}},o);
+const staffPose=stand({armR:{w:[150,-560],hand:"grip",ha:0.2},armL:{w:[-100,-470],hand:"relax"},head:{ex:{yaw:0.15,browIn:0.4}}});
+function fig(c,x,y,s,P,pose,t,o={}){ HU.drawLive(c,x,y,s,P,()=>pose,LTT.Lt,t,Object.assign({L:LTT.L},o)); }
+function staffFig(c,x,y,s,P,t){ fig(c,x,y,s,P,staffPose,t,{props:(cx,K,arms,st)=>{ if(st!=="front")return; const A=arms.R; const g=C5.grip(A,K.D.hand); C5.staff(cx,g,0.05,900,{L:LTT.L}); }}); }
+window.renderFrame=t=>{const c=LC_;c.setTransform(1,0,0,1,0,0);c.fillStyle="#c8b8a0";c.fillRect(0,0,W,H);
+ c.fillStyle="#000";c.font="700 26px Inter";
+ if(t<1){ const s=0.42;
+  staffFig(c,120,480,s,C5.moses,t); fig(c,300,480,s,C5.aaron,staffPose,t); fig(c,480,480,s,C5.eli,stand(),t); fig(c,650,480,s,C5.adah,stand(),t); fig(c,800,480,s,C5.noa,stand(),t); fig(c,940,480,s,C5.ezra,stand(),t);
+  fig(c,120,940,s,C5.djedi,stand(),t); fig(c,300,940,s,C5.rensi,stand(),t); fig(c,480,940,s,C5.nefret,stand(),t); fig(c,650,940,s,C5.meryt,stand(),t); fig(c,800,940,s,C5.kha,stand(),t); fig(c,940,940,s,C5.sahu,stand(),t);
+  for(let i=0;i<6;i++) fig(c,110+i*172,1400,s,C5.citizen(i+1),stand(),t);
+  for(let i=0;i<6;i++) fig(c,110+i*172,1860,s,C5.citizen(i+21,{hebrew:true}),stand(),t);
+ } else { const s=1.35;
+  staffFig(c,300,2350,s*1.0,C5.moses,t); fig(c,800,2350,s,C5.aaron,staffPose,t);
+ }
+};
+</script>
+</body></html>

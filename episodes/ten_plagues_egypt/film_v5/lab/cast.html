@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>EGYPT cast lab</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="2160" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_body.js"></script>
+<script>
+window.ready = Promise.resolve();
+const LT = { x: 0.55, key: '#ffd49a', amb: '#1a1020', rim: '#ffe2b0', rimK: 0.85, k: 1 };
+window.renderFrame = function (page) {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = lg(ctx,0,0,0,1920,[[0,'#3a2a3a'],[1,'#1a1418']]); ctx.fillRect(0,0,2160,1920);
+  const t = 1.0;
+  if (page === 0) {
+    const heads = [[EG_PERS.pharaoh, {}, 'Pharaoh front'], [EG_PERS.pharaoh, { yaw: -0.3, browDown: 0.3, press: 0.3 }, 'Pharaoh 3/4 stern'], [EG_PERS.nefret, { yaw: 0.25 }, 'Nefret'], [EG_PERS.nefret, TT_EX.fear, 'Nefret fear'],
+      [EG_PERS.sahu, { yaw: -0.2 }, 'Sahu'], [EG_PERS.meryt, { yaw: 0.15, smile: 0.3 }, 'Meryt'], [EG_PERS.kha, { yaw: 0.2 }, 'Kha'], [EG_PERS.elder, { yaw: -0.25 }, 'Elder']];
+    heads.forEach(([P, ex, nm], i) => { const cx = 270 + (i % 4) * 540, cy = 360 + Math.floor(i / 4) * 900;
+      ctx.save(); ctx.beginPath(); ctx.rect(cx - 270, cy - 360, 540, 900); ctx.clip();
+      ttFace(ctx, cx, cy, 0.95, P, Object.assign({}, ex), LT, t, {});
+      ctx.restore(); ctx.fillStyle = '#fff'; ctx.font = '30px sans-serif'; ctx.fillText(nm, cx - 250, cy - 320); });
+  } else if (page === 1) {
+    egNemesBack(ctx, 540, 700, 1.4, EG_PERS.pharaoh, LT, t, { turn: 0.3 });
+    const cits = [1,2,3,4,5,6,7,8].map(i => egCitizen(i));
+    cits.forEach((P, i) => { const cx = 1200 + (i % 4) * 240, cy = 300 + Math.floor(i / 4) * 520; ttFace(ctx, cx, cy, 0.42, P, { yaw: (i % 3 - 1) * 0.2 }, LT, t, {}); });
+  } else if (page === 2) {
+    const figs = [[EG_PERS.pharaoh, {}], [EG_PERS.nefret, {}], [EG_PERS.sahu, {}], [EG_PERS.meryt, {}], [EG_PERS.kha, {}], [EG_PERS.elder, {}], [egCitizen(3), {}], [egCitizen(9, {female: false}), { outfit: 'loin' }]];
+    figs.forEach(([P, o], i) => { const x = 160 + (i % 4) * 520, y = 900 + Math.floor(i / 4) * 960;
+      const PP = Object.assign({}, P, o);
+      figE(ctx, x, y, 0.82, PP, tt => ttWalkPose(tt + i * 0.3, { turn: 0.35 }), LT, t + i * 0.2); });
+  }
+};
+</script></body></html>

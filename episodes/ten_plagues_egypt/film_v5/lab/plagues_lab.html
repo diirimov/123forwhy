@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><title>plague lab</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_body.js"></script><script src="../src/eg_actor.js"></script><script src="../src/eg_water.js"></script><script src="../src/eg_world.js"></script>
+<script src="../src/eg_props.js"></script><script src="../src/eg_creatures.js"></script><script src="../src/eg_sets2.js"></script><script src="../src/eg_fx2.js"></script><script src="../src/eg_shots.js"></script><script src="../src/eg_shots2.js"></script><script src="../src/eg_shots3.js"></script>
+<script>
+let ctx;
+window.ready = (async () => { for (const [n, u] of [['Cinzel', '../assets/fonts/Cinzel-VF.ttf'], ['Inter', '../assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); } ctx = document.getElementById('c').getContext('2d'); })();
+window.renderFrame = function (T) {
+  const sheet = Math.floor(T), t = 20 + (T - sheet) * 10;
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#7a8a6a'; ctx.fillRect(0,0,W,H);
+  if (sheet === 0) {
+    for (let i = 0; i < 6; i++) egFrog(ctx, 120 + (i % 3) * 330, 260 + Math.floor(i / 3) * 260, 1.6, { ext: i / 5, seed: i, tilt: i === 3 ? 0.3 : 0, throat: i === 0 ? 0.8 : 0 });
+    for (let i = 0; i < 6; i++) egFrog(ctx, 100 + i * 150, 700, 0.6 - i * 0.08, { ext: (i % 2) * 0.9, seed: i + 2 });
+    egCow(ctx, 260, 1100, 1.0, { pose: 'stand', seed: 0 }); egCow(ctx, 780, 1100, 1.0, { pose: 'low', seed: 1, sick: true });
+    egCow(ctx, 260, 1400, 1.0, { pose: 'lie', seed: 2, sick: true }); egCow(ctx, 760, 1400, 1.0, { pose: 'side', seed: 3, sick: true });
+    egCalf(ctx, 300, 1640, 0.9, { nuzzle: 0.5 });
+    egFly(ctx, 620, 1600, 4, 0.3, t, 1); egLocust(ctx, 820, 1600, 3, -0.2, t, 1, { fly: 1 }); egLocust(ctx, 820, 1760, 3, 0, t, 2, { fly: 0 }); egGnat(ctx, 620, 1760, 5, t, 2);
+  } else if (sheet === 1) {
+    const cam = egCam({ x: 0, z: 0, h: 1.6, f: 900, hy: 820 });
+    const L = egLane(ctx, cam, t, { seed: 3, lit: 1, sunX: 300, sunH: 300 });
+    const list = []; const r = rngFrom(4); for (let i = 0; i < 500; i++) list.push({ X: (r() - 0.5) * 4.6, Z: 3 + Math.pow(r(), 0.7) * 30, dx: (r() - 0.5) * 0.3, dz: -1, t0: r() * 2, P: 0.5 + r() * 0.5, L: 0.45, seed: i, sit: true });
+    egFrogField(ctx, cam, t, list);
+  } else if (sheet === 2) {
+    const cam = egCam({ x: 0, z: 6, h: 1.7, f: 950, hy: 900 });
+    egThroneHall(ctx, cam, t, { lit: 1 });
+  } else if (sheet === 3) {
+    const cam = egCam({ x: 0.2, z: 0, h: 1.4, f: 800, hy: 900 });
+    egHouseRoom(ctx, cam, t, {});
+  } else if (sheet === 5) {
+    ctx.fillStyle = '#c89060'; ctx.fillRect(0, 0, W, H);
+    egRobed(ctx, 200, 700, 0.55, { arm: [0.25, 0.6], staff: 1, staffAng: 0.12, t, rim: '#ffe0a0' });
+    egRobed(ctx, 560, 700, 0.55, { arm: [2.15, 2.4], arm2: [2.7, 2.95], open: 1, lean: 0.12, t, rim: '#ffe0a0' });
+    egRobed(ctx, 900, 700, 0.55, { arm: [1.9, 2.2], staff: 1, staffAng: 1.1, wind: 0.8, t, rim: '#ffe0a0' });
+    egCow(ctx, 520, 1250, 1.55, { pose: 'lie', dir: 1, seed: 0, sick: true, t, drop: 0.85, ear: 0.7 });
+    ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 1; for (let y = 800; y < 1400; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); } for (let x = 0; x < W; x += 50) { ctx.beginPath(); ctx.moveTo(x, 800); ctx.lineTo(x, 1400); ctx.stroke(); }
+    egCalf(ctx, 960, 1260, 1.1, { dir: -1, nuzzle: 0.6, t });
+    egThroneChair(ctx, 300, 1650, 0.6, 'arm', 1, 1); egThroneChair(ctx, 800, 1650, 0.6, 'arm', 1, -1);
+  } else if (sheet === 6) {
+    const v = Math.round((T - 6) * 10), B = egRiverX(0) + EG_RW / 2;
+    const cams = [{ x: B + 20, z: -10, h: 3.2, f: 1100, hy: 700 }, { x: B - 40, z: -10, h: 6, f: 1100, hy: 700 }, { x: B + 60, z: -20, h: 9, f: 1100, hy: 650 }, { x: egRiverX(0) - 60, z: -10, h: 8, f: 1100, hy: 700 }];
+    const cam = egCam(cams[v]); egWorld(ctx, cam, 61.5, Object.assign({}, EGO, { sunX: 560, sunH: 60 }));
+    egColumn(ctx, cam, 61.5, { seed: 97, n: 600, z0: 6, gap: 1.6, off: 26 });
+    ctx.fillStyle = '#fff'; ctx.font = '40px Inter'; ctx.fillText('v' + v + ' ' + JSON.stringify(cams[v]), 20, 60);
+  } else if (sheet === 4) {
+    const cam = egCam({ x: 0, z: 0, h: 1.6, f: 900, hy: 820 });
+    const L = egLane(ctx, cam, t, { seed: 3, lit: 0, night: true, river: 'dark', mark: s => s.sd > 0 && s.i === 2 ? 1 : 0, skyFn: (c, cm) => { c.fillStyle = '#0a1028'; c.fillRect(0, 0, W, cm.hy + 10); } });
+    grade(ctx, '#3a4878', 0.85); for (const l of L.lamps) glow(ctx, l.x, l.y, 1.5 * l.k, '#ffb060', 0.7);
+  }
+};
+</script></body></html>

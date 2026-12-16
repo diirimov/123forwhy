@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE TEN PLAGUES OF EGYPT — V2 final film</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_body.js"></script><script src="../src/eg_actor.js"></script><script src="../src/eg_water.js"></script><script src="../src/eg_world.js"></script>
+<script src="../src/eg_props.js"></script><script src="../src/eg_creatures.js"></script><script src="../src/eg_sets2.js"></script><script src="../src/eg_fx2.js"></script>
+<script src="../src/eg_shots.js"></script><script src="../src/eg_shots2.js"></script><script src="../src/eg_shots3.js"></script>
+<script src="../src/eg4_paint.js"></script><script src="../src/eg4_human.js"></script><script src="../src/eg4_cast.js"></script>
+<script src="../src/eg4_beasts.js"></script><script src="../src/eg4_frogs.js"></script><script src="../src/eg4_world.js"></script><script src="../src/eg4_storm.js"></script>
+<script src="../src/eg4_qt.js"></script><script src="../src/eg4_qt2.js"></script><script src="../src/eg4_qt3.js"></script><script src="../src/eg4_qt4.js"></script>
+<script src="../src/eg5_live.js"></script><script src="../src/eg5_cast.js"></script>
+<script>
+"use strict";
+let LC_; window.ready=(async()=>{for (const [n,u] of [["Cinzel","../assets/fonts/Cinzel-VF.ttf"],["Inter","../assets/fonts/Inter-VF.ttf"]]){const f=new FontFace(n,`url(${u})`,{weight:"100 900"});await f.load();document.fonts.add(f);} LC_=document.getElementById("c").getContext("2d");})();
+const LTT=QT.lit(-0.6,"#ffe2b0","#3a2a40","#ffe8c0");
+const PF=t=>{const raise=smooth(clamp((t-1.0)/0.3)), turn=smooth(clamp((t-1.6)/0.25)), knee=smooth(clamp((t-2.4)/0.45));
+ return HU.seq([[0,{fd:1,yaw:0.2,armL:{w:[-120,-400],hand:"relax"},armR:{w:[120,-400],hand:"relax"},head:{ex:{yaw:0.1}}}],[1.0,{fd:1,yaw:0.2,armL:{w:[-120,-400],hand:"relax"},armR:{w:[120,-400],hand:"relax"},head:{ex:{yaw:0.1}}}],[1.3,{fd:1,yaw:0.2,lean:0.1,armL:{w:[-120,-400],hand:"relax"},armR:{w:K=>P4.add(K.face.mouth,[4,14]),hand:"cover",front:true,bend:-1},head:{ex:{yaw:0.1,browIn:1,browUp:1,wide:0.6}}}],[1.6,{fd:1,yaw:0.2,lean:0.1,armL:{w:[-120,-400],hand:"fist"},armR:{w:K=>P4.add(K.face.mouth,[4,14]),hand:"cover",front:true,bend:-1},head:{ex:{yaw:0.1,browIn:1,browUp:1,wide:0.6}}}],[1.85,{fd:1,yaw:0.2,lean:0.1,armL:{w:[-120,-400],hand:"fist"},armR:{w:K=>P4.add(K.face.mouth,[4,14]),hand:"cover",front:true,bend:-1},head:{ex:{yaw:-0.4,browIn:1,browUp:1,wide:0.6,lookX:-0.8}}}],[2.4,{fd:1,yaw:0.2,lean:0.1,armL:{w:[-120,-400],hand:"fist"},armR:{w:K=>P4.add(K.face.mouth,[4,14]),hand:"cover",front:true,bend:-1},head:{ex:{yaw:-0.4,browIn:1,browUp:1,wide:0.6,lookX:-0.8}}}],[2.85,{fd:1,yaw:0.2,lean:0.35,bend:0.3,hipY:-300,armL:{w:[-160,-300],hand:"fist"},armR:{w:K=>P4.add(K.face.mouth,[4,14]),hand:"cover",front:true,bend:-1},legL:{f:[-60,0]},legR:{f:[120,0],kneel:true},head:{ex:{yaw:-0.4,browIn:1,browUp:1,wide:0.6,lookX:-0.8,pitch:0.2}}}]],t);};
+window.renderFrame=t=>{const c=LC_;c.setTransform(1,0,0,1,0,0);c.fillStyle="#c8b8a0";c.fillRect(0,0,W,H);
+ HU.draw(c,290,1500,1.05,C4.hemet,PF(t),LTT.Lt,t,{L:LTT.L}); HU.drawLive(c,800,1500,1.05,C4.hemet,PF,LTT.Lt,t,{L:LTT.L});
+ c.fillStyle="#000";c.font="700 48px Inter";c.fillText("t="+t.toFixed(2),40,80);c.fillText("plain",200,200);c.fillText("LIVE",720,200);};
+</script>
+</body></html>
