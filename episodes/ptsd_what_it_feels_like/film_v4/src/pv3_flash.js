@@ -1,5 +1,5 @@
 // ============================================================================
-// PTSD V3 · 22.154-36.923 s: THE FLASHBACK (bars 13-20 of "The Haunted Dance": the drop, hook A, then hook B).
+// PTSD V4 (from V3) · 22.154-36.923 s: THE FLASHBACK (bars 13-20 of "The Haunted Dance": the drop, hook A, then hook B).
 // The visual and musical peak. Out of the pupil's gold flash into the one warm memory, then the present starts to pull
 // him back through small things, each one a match cut into the war (see STORYBOARD_V3.md):
 //   F1  22.154  DROP       dusk at camp, gold light: sharing a canteen; the friend's story; on the long hook note
@@ -16,8 +16,15 @@
 //                          room | Mia laughing ...
 //   F10 33.231  bar 18     MATCH CUT: ... the friend's face in the same place: the last look back, gold rim light, his
 //                          hand raised; the dust closes over him
-//   F11 35.077  bar 19     the two hands in the dust as at 11.5 s, gold now -> MATCH CUT on 36.000: Mia's small hand
-//                          reaching toward her father's fist on the tablecloth, where the friend's hand lay; hold
+//   F11 35.077  bar 19     V4: HIS POV: low and close in the dust, the friend reaches straight toward the lens (open hand
+//                          large, red band on the wrist, face soft behind it); the dust thickens -> MATCH CUT on 36.000:
+//                          the same hand position/size/angle is Mia's small hand reaching toward him across the
+//                          tablecloth (cuff where the band was), her face soft behind it, happy turning uncertain
+// V4 also: F1/F2 laughter in individual bursts (pv3fBursts / pv3fLaughEx / pv3fLaughBody); F3 the cake seated on the
+// cloth (pv3fCakeSeated, pv3fCakeTable); F5/F9c blinks, darts, uneven breath.
+// HELPER for the ending: window.pv3fMiaReachScene(ctx, t, { lt, warm, ex, reach, cam }) draws the whole F11b frame
+//   (room, cloth, Mia soft, her hand sharp) and returns { cam, wrist:[x,y], face:{cx,cy,s} }. See its definition.
+//   (window.pv3fMiaHandScene, the V3 top-down table helper, is still exported unchanged.)
 // No weapons, flags, insignia, injuries or blood. Every frame a pure function of t.
 // ============================================================================
 'use strict';
@@ -1217,7 +1224,7 @@ shot(PV3F_T.look, PV3F_T.hand, (ctx, lt, t, dur) => {
 const PV3F_REACH = { wx: 340, wy: 800, k: 24, f: 40, a: 0.8, tl: 0.3 };
 function pv3fReachRig(t, o = {}) {
     const R = Object.assign({}, PV3F_REACH, o), sc = R.sc ?? 1, tl = R.tl, a = R.a, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tl), st = Math.sin(tl);
-    const V = azbView({ az: 0, el: 0, f: R.f * sc, s: R.k / sc, x: R.wx + (R.dx || 0), y: R.wy + (R.dy || 0) });
+    const V = azbView({ az: 0, el: 0, f: R.f * sc, s: R.k * (R.kMul ?? 1) / sc, x: R.wx + (R.dx || 0), y: R.wy + (R.dy || 0) });
     // fingers up and toward the lens (a), the back away from us; leaned outward by tl
     const rz = v => [v[0] * ct - v[1] * st, v[0] * st + v[1] * ct, v[2]], F = rz([0, ca, sa]), T = rz([1, 0, 0]), B = rz([0, sa, -ca]);      // his RIGHT hand (screen left), thumb to screen right
     const at = [0, 0, (R.z || 0) * sc], base = [[F[0], T[0], B[0]], [F[1], T[1], B[1]], [F[2], T[2], B[2]]];
@@ -1240,9 +1247,25 @@ function pv3fReachDraw(ctx, t, G, H, o) {
     if (o.sh) pwSleeve(ctx, o.sleeve, Ep[0], Ep[1], (kid ? 3.4 : 5.0) * Ep[3] * G.sc, o.sh[0], o.sh[1], o.shR, -1, { seed: kid ? 61 : 24, dust: kid ? 0 : 0.5 });
     pv3HandDraw(ctx, V, { H, PL }, { skin: o.skin, rim: o.rim, rs: kid ? 0.64 : undefined, forearm: { elbow: G.E, len: 0.45, r0: kid ? 1.7 : 2.5, r1: kid ? 2.2 : 3.3 }, light: o.light || [0.5, -0.85] });
     const sv = kid ? 0.16 : 0.32, M_ = [lerp(Wr[0], Ep[0], sv), lerp(Wr[1], Ep[1], sv)], km = lerp(Wr[3], Ep[3], sv), an = Math.atan2(Wr[1] - Ep[1], Wr[0] - Ep[0]);
-    pwSleeve(ctx, o.sleeve, M_[0], M_[1], (kid ? 2.5 : 4.0) * km * G.sc, Ep[0], Ep[1], (kid ? 3.0 : 4.6) * Ep[3] * G.sc, -1, kid ? { cuff: true, seed: 41, dust: 0 } : { roll: true, seed: 23, dust: 0.5 });
+    if (kid) pv3fKidSleeve(ctx, o.sleeve, M_[0], M_[1], 2.5 * km * G.sc, Ep[0], Ep[1], 3.0 * Ep[3] * G.sc);
+    else pwSleeve(ctx, o.sleeve, M_[0], M_[1], 4.0 * km * G.sc, Ep[0], Ep[1], 4.6 * Ep[3] * G.sc, -1, { roll: true, seed: 23, dust: 0.5 });
     if (!kid) { const bw = lerp(Wr[0], Ep[0], 0.12), bh = lerp(Wr[1], Ep[1], 0.12); pwWristband(ctx, bw, bh, 6.2 * lerp(Wr[3], Ep[3], 0.12), an, { t, dust: 0.25, knot: 0.2, len: 0.5 }); }
     return { Wr, Ep };
+}
+// Mia's dress sleeve: soft cotton, no hard folds, one gentle crease, a white cuff at the wrist (where the band was)
+function pv3fKidSleeve(ctx, c, x0, y0, r0, x1, y1, r1) {
+    const a = Math.atan2(y1 - y0, x1 - x0), ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux;
+    ctx.save(); ctx.fillStyle = PW_INK; pwTube(ctx, x0, y0, r0, x1, y1, r1, 2.6); ctx.fill();
+    ctx.fillStyle = lg(ctx, x0 + nx * r0, y0 + ny * r0, x0 - nx * r0, y0 - ny * r0, [[0, pwHex(c, '#000000', 0.32)], [0.3, pwHex(c, '#000000', 0.08)], [0.62, pwHex(c, '#ffffff', 0.2)], [1, pwHex(c, '#000000', 0.18)]]);
+    pwTube(ctx, x0, y0, r0, x1, y1, r1); ctx.fill();
+    ctx.save(); pwTube(ctx, x0, y0, r0, x1, y1, r1); ctx.clip();
+    ctx.strokeStyle = pwHex(c, '#5a3a00', 0.35); ctx.globalAlpha = 0.45; ctx.lineWidth = 3; ctx.beginPath(); const mx = lerp(x0, x1, 0.55), my = lerp(y0, y1, 0.55), mr = lerp(r0, r1, 0.55);
+    ctx.moveTo(mx + nx * mr, my + ny * mr); ctx.quadraticCurveTo(mx + ux * 14, my + uy * 14, mx - nx * mr * 0.3 + ux * 4, my - ny * mr * 0.3 + uy * 4); ctx.stroke(); ctx.globalAlpha = 1;
+    // the white cuff band
+    const cw = r0 * 0.55; ctx.fillStyle = lg(ctx, x0 + nx * r0, y0 + ny * r0, x0 - nx * r0, y0 - ny * r0, [[0, '#cfc6b8'], [0.55, '#fbf6ea'], [1, '#d8cfc0']]);
+    ctx.beginPath(); ctx.moveTo(x0 + nx * r0 * 1.1 - ux * 20, y0 + ny * r0 * 1.1 - uy * 20); ctx.lineTo(x0 + nx * r0 * 1.1 + ux * cw, y0 + ny * r0 * 1.1 + uy * cw); ctx.lineTo(x0 - nx * r0 * 1.1 + ux * cw, y0 - ny * r0 * 1.1 + uy * cw); ctx.lineTo(x0 - nx * r0 * 1.1 - ux * 20, y0 - ny * r0 * 1.1 - uy * 20); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(60,40,20,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0 + nx * r0 * 1.1 + ux * cw, y0 + ny * r0 * 1.1 + uy * cw); ctx.lineTo(x0 - nx * r0 * 1.1 + ux * cw, y0 - ny * r0 * 1.1 + uy * cw); ctx.stroke();
+    ctx.restore(); ctx.restore();
 }
 // the face behind the hand (both shots): screen point and size
 const PV3F_REACH_FACE = { cx: 720, cy: 600, s: 1.08 };
@@ -1342,7 +1365,7 @@ function pv3fMiaReachScene(ctx, t, o = {}) {
     let out;
     layer(ctx, cam, 1, () => {
         const reach = o.reach ?? 1, dx = 2 * Math.sin(lt * 2.1), dy = 3 * Math.sin(lt * 3.1 + 0.4);
-        const G = pv3fReachRig(t, { sc: 0.64, z: lerp(-5, 2, reach) - 2.4 * pv3fSt(lt, 0.42, 0.92), dx, dy, elb: [lerp(PV3F_REACH.wx + dx, shPt[0], 0.45) - 6, lerp(PV3F_REACH.wy + dy, shPt[1], 0.45) + 24] });
+        const G = pv3fReachRig(t, { sc: 0.64, kMul: 0.88, z: lerp(-5, 2, reach) - 2.4 * pv3fSt(lt, 0.42, 0.92), dx, dy, elb: [lerp(PV3F_REACH.wx + dx, shPt[0], 0.45) - 6, lerp(PV3F_REACH.wy + dy, shPt[1], 0.45) + 24] });
         // the hand stops short and its fingers draw in a little as the smile goes
         const H = pv3fReachPose(0.3 + 0.7 * pv3fSt(lt, 0.4, 0.9), true);
         const r = pv3fReachDraw(ctx, t, G, H, { skin: PT_SKIN_KID, rim: '#ffe6c8', sleeve: PT_MIA.sleeve, sh: shPt, shR: 46, light: [0.55, -0.8] });

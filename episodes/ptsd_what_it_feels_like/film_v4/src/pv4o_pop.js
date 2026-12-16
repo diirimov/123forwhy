@@ -111,7 +111,7 @@ function pv4oPopNear(ctx, t, tPop, src, land) {
 // k = its size (1 = an adult hand beside a stFig head), S = skin, o.grip 0..1 (white knuckles), o.thumb: -1/+1 side
 function pv4oFist(ctx, x, y, ang, k, S, o = {}) {
     const g = clamp(o.grip ?? 0.6), sd = o.thumb ?? 1, INK = '#3a2216';
-    ctx.save(); ctx.translate(x, y); ctx.rotate(ang + Math.PI / 2); ctx.scale(k * sd, k); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang + Math.PI / 2); ctx.scale(k * sd, k * (o.len ?? 0.84)); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     const KN = [[-36, -88, 14.5], [-13, -96, 16], [11, -95, 15.5], [33, -86, 13.5]];
     const body = () => { ctx.beginPath(); ctx.moveTo(-27, 6); ctx.bezierCurveTo(-34, -20, -50, -52, -49, -84); ctx.quadraticCurveTo(-48, -102, -36, -103); ctx.quadraticCurveTo(-25, -108, -13, -112); ctx.quadraticCurveTo(0, -114, 11, -111); ctx.quadraticCurveTo(24, -108, 33, -100);
         ctx.quadraticCurveTo(47, -96, 47, -80); ctx.bezierCurveTo(48, -50, 34, -20, 28, 6); ctx.closePath(); };

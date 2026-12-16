@@ -36,7 +36,7 @@ const peSt = (t, a, b) => smooth(clamp((t - a) / (b - a)));
 function peEnv(d, atk = 0.02, rel = 0.25) { return d < 0 ? 0 : (1 - Math.exp(-d / atk)) * Math.exp(-d / rel); }
 function pePls(list, t, rel = 0.25, atk = 0.02) { const d = since(list, t); return d > 3 ? 0 : peEnv(d, atk, rel); }
 // the music's warmth across the ending: cold teal while he is away (36.9) -> candle gold from the ACCENT_2 hits (53.5)
-function peWarm(t) { if (t < PE_HITS[0]) return 0.12 + 0.2 * peSt(t, PE_T.a, PE_T.acc); return lerp(0.32, 1, peSt(t, PE_HITS[3] - 0.05, PE_HITS[4] + 0.15)); }
+function peWarm(t) { if (t < PE_HITS[0]) return 0.12 + 0.2 * peSt(t, PE_T.a, PE_T.acc); return 0.32 + 0.68 * (0.3 * peSt(t, PE_HITS[3], PE_HITS[4] + 0.2) + 0.7 * peSt(t, PE_HITS[0], PE_T.hold)); }   // V4: gradual 51.7 -> 55.4
 function peGrade(t, a = 0.26) { const w = peWarm(t); return `rgba(${Math.round(lerp(118, 255, w))},${Math.round(lerp(142, 166, w))},${Math.round(lerp(184, 82, w))},${a})`; }
 // a figure under the camera (stCU, but returning the rig's result so props can be placed on it)
 function peFig(ctx, cam, o, depth = 1) { const f = Object.assign({}, o); f.y = o.cy + 300 * o.s; f.x = o.cx; let res; layer(ctx, cam, depth, () => { res = stFig(ctx, f); }); res.f = f; return res; }
@@ -197,6 +197,34 @@ function peFistArm(base, S, o = {}) {
         if (o.after) o.after(ctx, g, wx, wy);
     } });
 }
+// V4: a child's small hand seen from the back (dorsal view), resting palm-down on something (his cheek): a soft round
+// palm, four short plump fingers together (dimples instead of knuckles), a short thumb at the side. Local space: the
+// wrist at (0,0), the fingers along +x; the thumb on the -y side (ts = -1) or the +y side (ts = 1). curl 0..1 shortens
+// the fingers as their tips bend over the surface; st = thumb stroke offset (local units)
+function peKidHandBack(ctx, x, y, ang, s, S, o = {}) {
+    const ts = o.ts ?? -1, cu = o.curl ?? 0.15, st = o.st || 0, INK = '#3a2218';
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s * (ts < 0 ? 1 : -1)); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const F = [[-22, 50, 16.5, -0.07], [-7, 57, 17.5, -0.02], [8, 53, 16.5, 0.03], [22, 43, 14.5, 0.09]].map(([y0, L, w, a]) => ({ y0, L: L * (1 - 0.28 * cu), w, a }));
+    const palm = c => { c.beginPath(); c.moveTo(0, -22); c.bezierCurveTo(26, -29, 56, -32, 72, -30); c.quadraticCurveTo(80, -2, 74, 30); c.bezierCurveTo(52, 32, 24, 29, 0, 22); c.quadraticCurveTo(-6, 0, 0, -22); c.closePath(); };
+    const fing = (c, f, g = 0) => { const x0 = 66, y0 = f.y0, x1 = x0 + Math.cos(f.a) * f.L, y1 = y0 + Math.sin(f.a) * f.L; b5Cap(c, x0, y0, f.w / 2 + g, x1, y1, f.w * 0.43 + g); return [x1, y1]; };
+    const thumb = (c, g = 0) => b5Cap(c, 18, -20, 13 + g, 58 + st, -38 - 0.3 * st, 9 + g);
+    // ink: everything grown, then the fill on top (so the outline wraps the union; each finger re-inked at its edge)
+    ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = 5.5; thumb(ctx, 2.6); ctx.fill(); palm(ctx); ctx.fill(); ctx.stroke();
+    for (const f of F) { fing(ctx, f, 2.6); ctx.fill(); }
+    const sk = (k = 0) => { const g = ctx.createLinearGradient(0, -34, 0, 34); g.addColorStop(0, ttHex(mix(S.light, S.base, 0.2 + k))); g.addColorStop(0.55, ttHex(mix(S.base, S.dark, k))); g.addColorStop(1, ttHex(mix(S.base, S.dark, 0.3 + k))); return g; };
+    ctx.fillStyle = sk(0.05); thumb(ctx); ctx.fill();
+    ctx.fillStyle = sk(); palm(ctx); ctx.fill();
+    F.forEach((f, i) => { ctx.fillStyle = INK; fing(ctx, f, 1.6); ctx.fill(); ctx.fillStyle = sk(0.04 * i); const tip = fing(ctx, f); ctx.fill();
+        // a tiny nail and the knuckle crease of a child's finger
+        ctx.save(); ctx.translate(tip[0], tip[1]); ctx.rotate(f.a); ctx.fillStyle = 'rgba(255,238,230,0.8)'; ctx.beginPath(); ctx.ellipse(-6, 0, 6.5, f.w * 0.28, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = col(S.dark, 0.35); ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+        const mx = 66 + Math.cos(f.a) * f.L * 0.48, my = f.y0 + Math.sin(f.a) * f.L * 0.48; ctx.strokeStyle = col(S.dark, 0.3); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(mx - 1, my - f.w * 0.3); ctx.quadraticCurveTo(mx + 2, my, mx - 1, my + f.w * 0.3); ctx.stroke(); });
+    // dimples where the knuckles will be, a soft light along the back of the hand
+    for (const f of F) { ctx.fillStyle = col(S.dark, 0.22); ctx.beginPath(); ctx.ellipse(62, f.y0 * 0.95, 2.6, 2, 0, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = col('#fff4ea', 0.22); ctx.beginPath(); ctx.ellipse(34, -6, 26, 12, -0.08, 0, TAU); ctx.fill();
+    // the thumb's nail
+    ctx.save(); ctx.translate(58 + st, -38 - 0.3 * st); ctx.rotate(-0.42); ctx.fillStyle = 'rgba(255,238,230,0.75)'; ctx.beginPath(); ctx.ellipse(-4, -1, 5, 3.5, 0, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.restore();
+}
 // his other arm: hangs from the shoulder, the forearm forward under the table onto his thigh (drawn in the body pass,
 // so the table covers the hand)
 function peDadLapArm(br = 0.5) { return { hand: [250, 470 + 6 * br], elbow: [312, 330 + 4 * br], ang: 1.9, curl: [0.5, 0.55, 0.6, 0.6], tcurl: 0.4, tang: 0.5, behind: true }; }
@@ -322,8 +350,7 @@ shot(PE_T.walk, PE_T.hand, (ctx, lt, t, dur) => {
     const cam = { x: lerp(-60, 120, smooth(clamp(lt / dur))), y: -40, z: 1.42, r: 0 };
     const room = { warm: 0.66, popT: 0, lit: 7, t, guests: [0, 1], cakeX: 470 };
     soft(ctx, 'pe4bg', 3, x => { layer(x, cam, 0.6, () => { ptRoomBack(x, t, room);
-        // the aunt steps back and draws the cousin aside to let her pass
-        const part = peSt(lt, 0.4, 1.4); x.save(); x.translate(60 * part, -6 * part); ptRoomGuests(x, t, [2]); x.restore(); x.save(); x.translate(90 * part, 4 * part); ptRoomGuests(x, t, [3]); x.restore(); }); });
+        ptRoomGuests(x, t, [2, 3]); }); });
     // her horn, left on the table where she sat
     const ex = peEx(PE_E4_MIA, lt, [0.62]);
     const sw = Math.sin(TAU * ((lt + 0.08) / (2 * BM.beat))), arm = sd => ({ hand: [sd * 170 + 50 * sw * sd, 560], ang: Math.PI / 2 - sd * 0.1 + 0.2 * sw, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: -sd * 0.5 });
@@ -399,7 +426,7 @@ shot(PE_T.hand, PE_T.climb, (ctx, lt, t, dur) => {
 }, { post: { grade: t => peGrade(t, 0.26), vig: 0.95, grain: 0.075, bloom: 0.08 }, name: 'E5 her small hand lands on his fist' });
 
 // ============================================================================ E6: she climbs onto the chair beside him; he cannot meet her eyes
-const PE_E6_DAD = [[0, { browIn: 0.75, browUp: 0.35, press: 0.5, lookX: 0.25, lookY: 0.5, yaw: -0.15, pitch: 0.14, pallor: 0.3, sweat: 0.4, neck: 0.5, open: 1.04 }],
+const PE_E6_DAD = [[0, { browIn: 0.75, browUp: 0.35, press: 0.5, lookX: 0.25, lookY: 0.5, yaw: -0.15, pitch: 0.14, pallor: 0.3, sweat: 0.4, neck: 0.5, open: 1.04, pupil: 0.65 }],
     [0.95, { lookX: -0.35, lookY: 0.12, yaw: -0.22, browUp: 0.55 }, { shape: 'snap' }], [1.25, { lookX: 0.3, lookY: 0.55, yaw: -0.08, pitch: 0.18, press: 0.7, browIn: 0.9 }, { shape: 'settle' }],
     [1.55, { jaw: 0.06, press: 0.4 }], [1.7, { jaw: 0, press: 0.65 }]];
 const PE_E6_MIA = [[0, { browUp: 0.8, browIn: 0.5, press: 0.35, lookX: 0.45, lookY: -0.45, yaw: 0.28, pitch: -0.12 }],
@@ -429,7 +456,7 @@ shot(PE_T.climb, PE_T.breath, (ctx, lt, t, dur) => {
     dad.armR = { hand: [228, 520 + 5 * dbr], elbow: [318, 310], ang: 1.75, curl: [0.5, 0.55, 0.6, 0.6], tcurl: 0.4 };
     const chairY = lerp(1000, 940, rise);
     layer(ctx, cam, 0.9, () => peChairBack(ctx, 250, chairY, 1.05));
-    const D = peFig(ctx, cam, dad);
+    let D; ptWithEyeFx(peEyeFx(t, peFire(t), 0), () => { D = peFig(ctx, cam, dad); });
     // her near hand holds his sleeve for balance (the hand stays on the sleeve while her body rises: the arm takes it);
     // her far hand pushes down on the chair's top rail
     const mf = { P: PE_MIA, ex: peEx(PE_E6_MIA, lt, [1.55]), Lt: Object.assign({}, PT_LT.partyR, { k: 0.98 }), t, cx: 330, cy: my, s: 0.95, twist: 0.32, lean: 0.03 + wob, breathK: 1.2 };
@@ -465,8 +492,8 @@ shot(PE_T.breath, PE_T.point, (ctx, lt, t, dur) => {
 
 // ============================================================================ E8: grounding: she names the room, one thing at a time
 const PE_E8_TG = [[0.0, -0.4, 0.6, -0.1], [0.62, -0.5, -0.45, -0.22], [1.25, -0.62, -0.02, -0.32]];   // [lt, lookX, lookY, yaw]: the candles, the balloons, then her (just out of frame left)
-const PE_E8_DAD = [[0, { browIn: 0.6, browUp: 0.4, press: 0.35, lookX: -0.1, lookY: 0.5, yaw: -0.1, pitch: 0.1, pallor: 0.22, sweat: 0.3, open: 1.06 }],
-    ...PE_E8_TG.map(([tt, lx, ly, yw], i) => [tt + 0.16, { lookX: lx, lookY: ly, yaw: yw, pitch: ly * 0.12, browIn: 0.6 - 0.1 * i, browUp: 0.4 + 0.08 * i, press: 0.35 - 0.06 * i }, { shape: 'settle' }])];
+const PE_E8_DAD = [[0, { browIn: 0.6, browUp: 0.4, press: 0.35, lookX: -0.1, lookY: 0.5, yaw: -0.1, pitch: 0.1, pallor: 0.22, sweat: 0.3, open: 1.06, pupil: 0.6 }],
+    ...PE_E8_TG.map(([tt, lx, ly, yw], i) => [tt + 0.16, { lookX: lx, lookY: ly, yaw: yw, pitch: ly * 0.12, browIn: 0.6 - 0.1 * i, browUp: 0.4 + 0.08 * i, press: 0.35 - 0.06 * i }, { shape: 'settle' }]), [1.7, { pupil: 0.5 }]];
 const PE_E8_MIA_UNUSED = [[0, { browUp: 0.7, browIn: 0.3, lookX: -0.1, lookY: 0.5, yaw: 0.35, pitch: 0.08, jaw: 0.06 }], [0.25, { jaw: 0.0 }], [0.62, { lookX: 0.2, lookY: -0.5, pitch: -0.08, jaw: 0.08 }, { shape: 'settle' }],
     [0.85, { jaw: 0 }], [1.2, { lookX: 0.5, lookY: 0.0, pitch: 0, smile: 0.25, jaw: 0.06 }, { shape: 'settle' }], [1.45, { jaw: 0, smile: 0.3 }]];
 // her pointing hand, from the left edge (she is just out of frame): the candles, the balloons, then it withdraws
@@ -488,20 +515,38 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
     // the balloons she names, high on the left (soft)
     soft(ctx, 'pe8bal', 4, x => layer(x, cam, 0.5, () => { for (const [bx, by, r, c] of [[120, 260, 110, '#e9b33c'], [300, 170, 96, '#3b7dbd'], [210, 420, 90, '#b99ad8']]) { const sw = ptRoomSway(t, bx); ptRoomBalloon(x, bx + sw[0], by + sw[1], r, c, { lx: 1 }); } }));
     const breath = 0.5 + 0.5 * Math.sin(TAU * lt / 1.846 - 1.2);   // his breath, slower now, with hers
-    const dex = peEx(PE_E8_DAD, lt, [0.58]);
-    const D = peFig(ctx, cam, { P: PT_DAD, ex: dex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.35 + 0.25 * u), t, cx: 660, cy: 820, s: 1.42, twist: -0.3, lean: 0, breath, breathK: 1.3, armL: null, armR: null, shrugL: 0.1 * breath, shrugR: 0.1 * breath });
-    // her small hand comes in from her side and rests on his jaw, fingers together; a slow stroke of the thumb side
-    const ck = pePt(D, ...peFacePt(D, PT_DAD, dex, -330, 330)), rin = easeOut(peSt(lt, 0.05, 0.5), 2), strk = 6 * Math.sin(lt * 3.2) * peSt(lt, 0.6, 1.0);
+    // her hand arrives (0.05-0.5), settles and presses (0.45-0.8); his head gives a few degrees into it a beat later
+    const rin = easeOut(peSt(lt, 0.05, 0.5), 2), press = easeInOut(peSt(lt, 0.42, 0.8), 2), give = easeInOut(peSt(lt, 0.7, 1.35), 2);
+    const dex = peEx(PE_E8_DAD, lt, [0.58]); dex.roll = (dex.roll || 0) - 0.06 * give; dex.yaw = (dex.yaw || 0) - 0.04 * give; dex.pitch = (dex.pitch || 0) + 0.02 * give;
+    let Dres; ptWithEyeFx(peEyeFx(t, peFire(t), peCand(t)), () => { Dres = peFig(ctx, cam, { P: PT_DAD, ex: dex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.35 + 0.25 * u), t, cx: 660, cy: 820, s: 1.42, twist: -0.3, lean: 0, breath, breathK: 1.3,
+        armL: null, armR: null, shrugL: 0.1 * breath + 0.12 * (1 - give), shrugR: 0.1 * breath + 0.1 * (1 - give) }); });
     soft(ctx, 'pe8fg', 5, x => layer(x, cam, 1.4, () => ptCake(x, 330, 2040, 1.5, t, { lit: 7, warm: 0.85 })));
-    {   // Mia over the shoulder: her head and shoulder out of focus in the lower-left corner; her forearm bends up to his jaw
-        const mo = { P: PE_MIA, ex: { lookX: 0.5, lookY: -0.3, yaw: 0.45, pitch: -0.1, browUp: 0.6, smile: 0.12 }, Lt: PT_LT.partyR, t, cx: 10, cy: 1930, s: 1.9, twist: 0.5, lean: 0.12, breathK: 0.6, armL: null };
-        const X = lerp(330, ck[0], rin) + strk, Y = lerp(2000, ck[1], rin) - strk * 0.5, hd = peToTorso(mo.cx, mo.cy, mo.s, X, Y), el = peToTorso(mo.cx, mo.cy, mo.s, lerp(260, 300, rin), lerp(2050, 1660, rin));
-        mo.armR = { hand: hd, elbow: el, ang: lerp(-0.8, -0.95, rin), curl: [0.1, 0.1, 0.12, 0.16], tcurl: 0.2, tang: 0.35, spread: -0.35, hs: 0.62, noCap: true };
-        soft(ctx, 'pe8mia', 7, x => peFig(x, cam, Object.assign({}, mo, { pass: 'body' }), 1.15));
-        peFig(ctx, cam, Object.assign({}, mo, { pass: 'arms' }), 1.15);
-    }
-    if (window.PE_DBG) layer(ctx, cam, 1, () => { const F = D.f; ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s);
-        for (const [px, py, c] of [[-100, 60, 'red'], [-140, 150, 'blue'], [-170, 0, 'lime'], [-60, 200, 'yellow'], [0, 0, 'white']]) { const q = peFacePt(D, PT_DAD, dex, px, py); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(q[0], q[1], 9, 0, TAU); ctx.fill(); }
+    // Mia over the shoulder: her head and shoulder out of focus in the lower-left corner
+    const mo = { P: PE_MIA, ex: { lookX: 0.5, lookY: -0.3, yaw: 0.45, pitch: -0.1, browUp: 0.6, smile: 0.12 }, Lt: PT_LT.partyR, t, cx: 10, cy: 1930, s: 1.9, twist: 0.5, lean: 0.12, breathK: 0.6, armL: null, armR: null };
+    soft(ctx, 'pe8mia', 7, x => peFig(x, cam, Object.assign({}, mo, { pass: 'body' }), 1.15));
+    // her arm and small hand on his cheek, drawn in his figure space (so the hand is sized against his face): the heel
+    // of the palm on his jaw below the ear, the palm on the cheek, the short fingers together up toward the temple;
+    // the wrist straight in line with the forearm, which runs down out of frame to her (lower left)
+    layer(ctx, cam, 1, () => { const F = Dres.f; ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s);
+        const fp = (x, y) => peFacePt(Dres, PT_DAD, dex, x, y), stroke = Math.sin(lt * 2.6 - 0.8) * peSt(lt, 0.95, 1.3);
+        const Wc = fp(-150 + 2 * press, 226), Tip = fp(-96, 62);   // the wrist on the jaw line, the fingertips toward the temple
+        const ang = Math.atan2(Tip[1] - Wc[1], Tip[0] - Wc[0]);
+        const off = 1 - rin, W0 = [Wc[0] - 140 * off, Wc[1] + 320 * off];   // she brings it up from below
+        const fa = ang + 0.12, El = [W0[0] - Math.cos(fa) * 205, W0[1] - Math.sin(fa) * 205], Sh = [El[0] - 120, El[1] + 420];
+        // contact: a soft shadow of her hand on his cheek (grows as she presses)
+        if (rin > 0.6) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; const c = fp(-112, 150); ctx.fillStyle = rg(ctx, c[0], c[1], 4, 95, [[0, `rgba(110,60,44,${0.42 * press})`], [1, 'rgba(120,70,50,0)']]);
+            ctx.beginPath(); ctx.ellipse(c[0], c[1], 70, 105, ang + Math.PI / 2, 0, TAU); ctx.fill(); ctx.restore(); }
+        // the arm: upper arm (toward the camera, wide) and forearm in her yellow sleeve, ribbed cuff, a short bare wrist
+        const sl = PT_MIA.sleeve, Lt = PT_LT.partyR;
+        b5Sleeve(ctx, Sh[0], Sh[1], El[0], El[1], 62, 44, sl, null, Lt);
+        b5Sleeve(ctx, El[0], El[1], W0[0] - Math.cos(fa) * 22, W0[1] - Math.sin(fa) * 22, 42, 30, sl, ttHex(mix(sl, '#000000', 0.12)), Lt);
+        ctx.fillStyle = '#3a2218'; b5Cap(ctx, W0[0] - Math.cos(fa) * 24, W0[1] - Math.sin(fa) * 24, 21, W0[0] + Math.cos(ang) * 8, W0[1] + Math.sin(ang) * 8, 22, 2.6); ctx.fill();
+        ctx.fillStyle = lg(ctx, W0[0] - 20, 0, W0[0] + 20, 0, [[0, PT_SKIN_KID.light], [0.6, PT_SKIN_KID.base], [1, ttHex(mix(PT_SKIN_KID.base, PT_SKIN_KID.dark, 0.3))]]);
+        b5Cap(ctx, W0[0] - Math.cos(fa) * 24, W0[1] - Math.sin(fa) * 24, 21, W0[0] + Math.cos(ang) * 8, W0[1] + Math.sin(ang) * 8, 22); ctx.fill();
+        // the hand: back toward us, palm on his cheek; fingers nearly straight (a slight curve that follows the cheek)
+        peKidHandBack(ctx, W0[0], W0[1], lerp(ang - 0.25, ang, rin), 1.16, PT_SKIN_KID, { ts: 1, curl: 0.18 + 0.16 * press, st: 7 * stroke });
+        // his cheek gives under her palm: a soft highlight squeezed up along the edge of her fingers
+        if (press > 0.05) { const c = fp(-62, 100); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, c[0], c[1], 2, 40, [[0, `rgba(255,220,190,${0.12 * press})`], [1, 'rgba(255,220,190,0)']]); ctx.fillRect(c[0] - 50, c[1] - 50, 100, 100); ctx.restore(); }
         ctx.restore(); });
     // the candles she names first, in the bottom left foreground
     glow(ctx, 330, 1720, 600, '#ffb060', (0.18 + 0.12 * Math.exp(-Math.pow((lt - 0.3) / 0.3, 2))) * bd2Flick(t, 3, 1));
@@ -510,14 +555,18 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
 
 // ============================================================================ E9: ACCENT_2. Five hits: his eyes, hers, the eyes meet
 // his face very close; the eyes are the subject (fire still in the pupils, cold light); they rise on the second hit
-const PE_E9_DAD = [[0, { browIn: 0.62, browUp: 0.42, press: 0.4, lookX: -0.12, lookY: 0.52, yaw: -0.1, pitch: 0.12, pallor: 0.22, sweat: 0.25, open: 1.06, pupil: 0.5 }],
-    [0.30, { lookX: -0.3, lookY: 0.06, open: 1.14, browUp: 0.55, pitch: 0.06 }, { shape: 'snap' }], [0.62, { browIn: 0.5, press: 0.3 }, { shape: 'slow' }]];
+const PE_E9_DAD = [[0, { browIn: 0.62, browUp: 0.42, press: 0.4, lookX: -0.12, lookY: 0.52, yaw: -0.1, pitch: 0.12, pallor: 0.22, sweat: 0.25, open: 1.06, pupil: 0.55 }],
+    [0.12, { lookX: 0.1, lookY: 0.4 }, { shape: 'snap' }], [0.24, { lookX: -0.18, lookY: 0.46 }, { shape: 'snap' }],
+    [0.36, { lookX: -0.3, lookY: 0.08, open: 1.14, browUp: 0.55, pitch: 0.06, pupil: 0.45 }, { shape: 'snap' }], [0.5, { lookX: -0.2, lookY: 0.14 }, { shape: 'snap' }],
+    [0.6, { lookX: -0.32, lookY: 0.06, browIn: 0.5, press: 0.3, pupil: 0.38 }, { shape: 'slow' }]];
+function peFire(t) { return t < PE_T.climb ? 0.85 : t < PE_HITS[0] ? lerp(0.85, 0.55, peSt(t, PE_T.climb, PE_HITS[0])) : t < PE_HITS[3] ? lerp(0.55, 0.38, peSt(t, PE_HITS[0], PE_HITS[3])) : lerp(0.38, 0, peSt(t, PE_HITS[3] + 0.04, PE_HITS[4])); }
+function peCand(t) { let c = 0; [0.14, 0.26, 0.26, 0.55, 1].forEach((k, i) => { c = Math.max(c, k * easeOut(peSt(t, PE_HITS[i] - 0.01, PE_HITS[i] + 0.12), 2)); }); return t < PE_HITS[0] - 0.01 ? 0 : c; }
 function peEyeFx(t, fire, cand) { return (c, ix, iy, R) => { if (fire > 0.01) pwWarEye(c, ix, iy, R, fire, t); if (cand > 0.01) ptEyeCandles(c, ix, iy, R, t, cand); }; }
 shot(PE_HITS[0], PE_HITS[2], (ctx, lt, t, dur) => {
     const cam = stCam([[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: -6, y: 4, z: 1.035, r: 0 }]], lt, t, 0.008);
     pv3PartyBg(ctx, cam, t, 'pe9bg', { warm: 0.4, blur: 12, depth: 0.3, dx: 200, dy: 300, sc: 2.2, room: { guests: [1, 2] } });
-    const ex = peEx(PE_E9_DAD, lt, [], { sac: 0.15 }), u = peSt(lt, 0.3, 0.6);
-    ptWithEyeFx(peEyeFx(t, lerp(0.75, 0.55, u), 0.12), () => stCU(ctx, cam, { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.3), t, cx: 470, cy: 900, s: 3.5, twist: -0.18, lean: 0, armL: null, armR: null, breathK: 0.6 }));
+    const ex = peEx(PE_E9_DAD, lt, [], { sac: 0.5 }), u = peSt(lt, 0.3, 0.6);
+    ptWithEyeFx(peEyeFx(t, peFire(t), peCand(t)), () => stCU(ctx, cam, { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.3), t, cx: 470, cy: 900, s: 3.5, twist: -0.18, lean: 0, armL: null, armR: null, breathK: 0.6 }));
     glow(ctx, 120, 1900, 900, '#ffb060', 0.12 * bd2Flick(t, 3, 1));
 }, { post: { grade: t => peGrade(t, 0.26), vig: 1.0, grain: 0.08, bloom: 0.08 }, name: 'E9a ACCENT_2: his eyes, the fire still in them; they rise' });
 // her face, steady: she is there, she waits (one hit long)
@@ -529,7 +578,7 @@ shot(PE_HITS[2], PE_HITS[3], (ctx, lt, t, dur) => {
     glow(ctx, 240, 1800, 800, '#ffb060', 0.18 * bd2Flick(t, 3, 1));
 }, { post: { grade: t => peGrade(t, 0.22), vig: 0.95, grain: 0.08, bloom: 0.1 }, name: 'E9b ACCENT_2: Mia, steady' });
 // his eyes meet hers: the fire in the pupils becomes the seven candles, the focus snaps, the grade flips to gold
-const PE_E9C_DAD = [[0, { browIn: 0.55, browUp: 0.55, press: 0.28, lookX: -0.36, lookY: 0.04, yaw: -0.14, pitch: 0.05, pallor: 0.18, sweat: 0.2, open: 1.14, pupil: 0.4 }],
+const PE_E9C_DAD = [[0, { browIn: 0.55, browUp: 0.55, press: 0.28, lookX: -0.36, lookY: 0.04, yaw: -0.14, pitch: 0.05, pallor: 0.18, sweat: 0.2, open: 1.14, pupil: 0.36 }], [0.12, { lookX: -0.28, lookY: 0.08 }, { shape: 'snap' }], [0.22, { lookX: -0.37, lookY: 0.03 }, { shape: 'snap' }],
     [0.36, { browIn: 0.22, browUp: 0.6, press: 0.12, open: 1.08, squint: 0.1, pallor: 0.05, sweat: 0.1, pupil: 0.15 }, { shape: 'slow' }],
     [0.8, { tear: 0.55, squint: 0.16, browIn: 0.32, press: 0.2 }, { shape: 'slow' }]];
 shot(PE_HITS[3], PE_T.warm, (ctx, lt, t, dur) => {
@@ -539,17 +588,18 @@ shot(PE_HITS[3], PE_T.warm, (ctx, lt, t, dur) => {
     pv3PartyBg(ctx, cam, t, snap ? 'pe9cbgS' : 'pe9cbgB', { warm: lerp(0.45, 1, peSt(t, PE_HITS[3], PE_HITS[4] + 0.2)), blur, depth: 0.3, dx: 200, dy: 260, sc: 1.9, room: { guests: [1, 2] } });
     const ex = peEx(PE_E9C_DAD, lt, [], { sac: 0.1 }), x = peSt(t, PE_HITS[3] + 0.04, PE_HITS[4]);
     const Lt = ptLt(PT_LT.numb, PT_LT.party, lerp(0.35, 1, peSt(t, PE_HITS[3], PE_HITS[4] + 0.1)));
-    const draw = c => ptWithEyeFx(peEyeFx(t, 0.55 * (1 - x), x), () => stCU(c, cam, { P: PT_DAD, ex, Lt, t, cx: 500, cy: 880, s: 2.9, twist: -0.2, lean: 0, armL: null, armR: null, breathK: 0.8 }));
+    const draw = c => ptWithEyeFx(peEyeFx(t, peFire(t), peCand(t)), () => stCU(c, cam, { P: PT_DAD, ex, Lt, t, cx: 500, cy: 880, s: 2.9, twist: -0.2, lean: 0, armL: null, armR: null, breathK: 0.8 }));
     if (snap) draw(ctx); else soft(ctx, 'pe9cdad', lerp(1.5, 3, x), draw);
     glow(ctx, 160, 1900, 1000, '#ffb060', (0.12 + 0.16 * x) * bd2Flick(t, 3, 1));
     if (snap) flash(ctx, 0.12 * Math.exp(-ds / 0.08), '255,220,170');
 }, { post: { grade: t => peGrade(t, 0.24), vig: 0.95, grain: 0.08, bloom: 0.12 }, name: 'E9c ACCENT_2: the eyes meet; fire becomes candles; focus snaps' });
 
 // ============================================================================ E10: WARM two-shot. He breathes out; a tear; an unsure smile; she smiles back
-const PE_E10_DAD = [[0, { browIn: 0.35, browUp: 0.55, press: 0.25, lookX: -0.5, lookY: 0.12, yaw: -0.28, pitch: 0.06, tear: 0.55, open: 1.06, squint: 0.14 }],
+const PE_E10_DAD = [[0, { browIn: 0.35, browUp: 0.55, press: 0.25, lookX: -0.5, lookY: 0.12, yaw: -0.28, pitch: 0.06, tear: 0.55, open: 1.06, squint: 0.14, pupil: 0.2 }],
     [0.55, { browIn: 0.2, press: 0, jaw: 0.08, pitch: 0.1, squint: 0.22, stream: 0.3 }, { shape: 'slow' }],
-    [1.0, { smile: 0.28, cheek: 0.22, jaw: 0.02, browUp: 0.62, stream: 0.55, asym: 0.25 }, { shape: 'slow' }],
-    [1.55, { smile: 0.36, cheek: 0.3, squint: 0.26, roll: -0.05 }, { shape: 'settle' }]];
+    [0.92, { jaw: 0, press: 0.35, pitch: 0.14, neck: 0.5 }, { shape: 'ease' }], [1.08, { press: 0.1, pitch: 0.09, neck: 0.2 }, { shape: 'ease' }],   // a small swallow
+    [1.35, { smile: 0.2, cheek: 0.14, jaw: 0.02, browUp: 0.5, browIn: 0.28, stream: 0.55, asym: 0.3 }, { shape: 'slow' }],
+    [1.7, { smile: 0.26, cheek: 0.2, squint: 0.24, roll: -0.05 }, { shape: 'settle' }]];
 const PE_E10_MIA = [[0, { browUp: 0.55, browIn: 0.15, smile: 0.18, cheek: 0.1, lookX: 0.48, lookY: -0.12, yaw: 0.3, pitch: -0.04, roll: 0.03 }],
     [1.15, { smile: 0.62, cheek: 0.5, squint: 0.3, browUp: 0.7, roll: 0.08 }, { shape: 'settle' }], [1.6, { smile: 0.72, cheek: 0.6 }]];
 function peTwoShot(ctx, cam, t, lt, o) {
@@ -567,7 +617,7 @@ function peTwoShot(ctx, cam, t, lt, o) {
 shot(PE_T.warm, PE_T.hold, (ctx, lt, t, dur) => {
     const cam = stCam([[0, { x: 20, y: -40, z: 1.12, r: 0 }], [dur, { x: 30, y: -60, z: 1.2, r: 0 }]], lt, t, 0.002);
     // the long exhale: the chest drops, the shoulders come down, then breath again, slow
-    const ex = lt < 0.9 ? 1 - easeInOut(clamp(lt / 0.9), 2) : 0.35 * (0.5 - 0.5 * Math.cos(TAU * (lt - 0.9) / 1.85));
+    const ex = (lt < 0.9 ? 1 - easeInOut(clamp(lt / 0.9), 2) : 0.35 * (0.5 - 0.5 * Math.cos(TAU * (lt - 0.9) / 1.85))) + (lt < 0.9 ? 0.05 * Math.sin(lt * 37) * Math.sin(Math.PI * lt / 0.9) : 0);   // the exhale shakes
     peTwoShot(ctx, cam, t, lt, { key: 'pe10', mx: 330,
         dad: { P: PT_DAD, ex: peEx(PE_E10_DAD, lt, [0.4]), breath: ex, breathK: 1.6, shrugL: 0.22 * ex, shrugR: 0.2 * ex, lean: -0.03 + 0.03 * (1 - ex) },
         mia: { ex: peEx(PE_E10_MIA, lt, [1.4]), breath: 0.5 + 0.2 * Math.sin(lt * 3.4) } });

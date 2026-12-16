@@ -387,6 +387,61 @@ const PV3_B4_MIA = [[0, { smile: 0.95, cheek: 0.8, browUp: 0.35, browIn: 0, open
 // Mia's arms: at her sides, her small hands by the table edge (child proportions: the st2 rig scales them with her)
 function pv4mMiaArms(t, tw) { const G = st2TorsoPts(PT_MIA, { twist: tw }), a = sd => ({ hand: [(sd < 0 ? G.L.joint[0] : G.R.joint[0]) + sd * 8 + 3 * noise1(t * 1.1, 5 + sd), 590 + 6 * noise1(t * 0.9, 8 + sd)], ang: Math.PI / 2 + sd * 0.04, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: -sd * 0.16 });
     return { armL: a(-1), armR: a(1) }; }
+// V4 r2: the father's near (screen-left) arm in the over-the-shoulder shot, in his torso space (stFig's preArms hook).
+// A full adult sleeve in front of the torso: a rounded deltoid that continues the shoulder line, the upper arm down his
+// side, a bent elbow with folds, the forearm going forward and down to the table, a buttoned cuff, the bare wrist, and
+// the same fist as B1 (az_grip's wrap hand, about as wide as his jaw) clenched in the tablecloth where it hangs off the
+// near edge: the cloth is gathered in the fist and pulled into tension folds up to the edge. The fist stays on the cloth;
+// the shoulder and elbow rise above it as he locks.
+function pv4mDadArm(ctx, res, t, o) {
+    const G = res.G, P = PT_DAD, c0 = P.sleeve, tr = o.tr, J = [G.L.joint[0] - 12, G.L.joint[1] + 14], up = 70 - G.L.joint[1];
+    const E = [-300 + 2 * tr.x, 300 - 0.55 * up + 1.5 * tr.y], C = [-508 + 3.2 * tr.x, 452 + 2.4 * tr.y], hs = 1.55, g = clamp(0.86 + 0.1 * o.lock + 0.04 * tr.k);
+    const dk = ttHex(mix(c0, '#000000', 0.4)), lt_ = ttHex(mix(c0, '#ffffff', 0.08)), rm = ttHex(mix(c0, '#ffd8a0', 0.2));
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // ---- the cloth: gathered in the fist like a grabbed curtain. From the upper end of the bunch it fans out up to the
+    // table edge (a lighter wedge on the shadowed drop, with pulled folds); from the lower end a short tail hangs down
+    { const dn = Math.hypot(C[0] - E[0], C[1] - E[1]) || 1, nx = (E[0] - C[0]) / dn, ny = (E[1] - C[1]) / dn, dd = (ny * -0.59 - nx * -0.81) >= 0 ? [ny, -nx] : [-ny, nx];
+        const Pu = [C[0] + dd[0] * 84, C[1] + dd[1] * 84], Pd = [C[0] - dd[0] * 84, C[1] - dd[1] * 84], yT = 150, xl = Pu[0] - 170, xr = Pu[0] + 190, cl = '226,204,166';
+        ctx.fillStyle = lg(ctx, 0, Pu[1], 0, yT, [[0, `rgba(${cl},0.5)`], [0.5, `rgba(${cl},0.26)`], [1, `rgba(${cl},0.1)`]]);
+        ctx.beginPath(); ctx.moveTo(Pu[0] - 30, Pu[1] + 14); ctx.quadraticCurveTo(Pu[0] - 70, (Pu[1] + yT) / 2, xl, yT); ctx.lineTo(xr, yT); ctx.quadraticCurveTo(Pu[0] + 60, (Pu[1] + yT) / 2 + 30, Pu[0] + 40, Pu[1] + 34); ctx.closePath(); ctx.fill();
+        const r = rngFrom(977); for (let i = 0; i < 6; i++) { const u = i / 5, x1 = lerp(xl + 20, xr - 20, u), x0 = Pu[0] + lerp(-22, 30, u), y0 = Pu[1] + lerp(10, 28, u), bx = (r() - 0.5) * 24;
+            ctx.strokeStyle = lg(ctx, x0, y0, x1, yT, [[0, 'rgba(24,12,8,0.6)'], [1, 'rgba(24,12,8,0)']]); ctx.lineWidth = 13 + 6 * r(); ctx.beginPath(); ctx.moveTo(x0 + 8, y0); ctx.quadraticCurveTo((x0 + x1) / 2 + bx + 8, (y0 + yT) / 2, x1 + 8, yT); ctx.stroke();
+            ctx.strokeStyle = lg(ctx, x0, y0, x1, yT, [[0, `rgba(240,222,190,${0.55 * g})`], [0.7, 'rgba(240,222,190,0.14)'], [1, 'rgba(240,222,190,0)']]); ctx.lineWidth = 5 + 3 * r(); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2 + bx, (y0 + yT) / 2, x1, yT); ctx.stroke(); }
+        // the tail below the fist
+        ctx.fillStyle = lg(ctx, 0, Pd[1], 0, Pd[1] + 190, [[0, `rgba(${cl},0.5)`], [1, `rgba(${cl},0)`]]); ctx.beginPath(); ctx.moveTo(Pd[0] - 34, Pd[1] - 20); ctx.quadraticCurveTo(Pd[0] - 40, Pd[1] + 90, Pd[0] - 80, Pd[1] + 200); ctx.lineTo(Pd[0] + 90, Pd[1] + 200); ctx.quadraticCurveTo(Pd[0] + 40, Pd[1] + 80, Pd[0] + 30, Pd[1] - 30); ctx.closePath(); ctx.fill();
+        for (const k of [-0.5, 0.1, 0.6]) { ctx.strokeStyle = lg(ctx, 0, Pd[1], 0, Pd[1] + 180, [[0, 'rgba(24,12,8,0.5)'], [1, 'rgba(24,12,8,0)']]); ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(Pd[0] + k * 26, Pd[1]); ctx.quadraticCurveTo(Pd[0] + k * 50, Pd[1] + 90, Pd[0] + k * 110, Pd[1] + 190); ctx.stroke(); } }
+    // ---- the upper arm: ink, then the sleeve shaded across its axis (shadow on the body side, a warm rim toward the candles)
+    const caps = [[J[0], J[1], 80, E[0], E[1], 63]];
+    ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = '#0a0606'; b5Cap(ctx, J[0] + 16, J[1] + 22, 80, E[0] + 16, E[1] + 14, 63); ctx.fill(); ctx.restore();   // its shadow on his side
+    ctx.fillStyle = ST2_INK; b5Cap(ctx, J[0], J[1], 80, E[0], E[1], 63, 3); ctx.fill();
+    { const q = caps[0], an = Math.atan2(q[4] - q[1], q[3] - q[0]), n = [Math.cos(an + Math.PI / 2), Math.sin(an + Math.PI / 2)], mx = (q[0] + q[3]) / 2, my = (q[1] + q[4]) / 2, r = 80, sg = n[0] < 0 ? 1 : -1;   // lit side = screen left
+        ctx.fillStyle = lg(ctx, mx - n[0] * sg * r, my - n[1] * sg * r, mx + n[0] * sg * r, my + n[1] * sg * r, [[0, dk], [0.42, c0], [0.82, lt_], [1, rm]]); b5Cap(ctx, q[0], q[1], q[2], q[3], q[4], q[5]); ctx.fill();
+        ctx.save(); b5Cap(ctx, q[0], q[1], q[2], q[3], q[4], q[5]); ctx.clip();
+        ctx.fillStyle = lg(ctx, 0, J[1] - 80, 0, E[1] + 60, [[0, 'rgba(255,216,160,0.1)'], [0.3, 'rgba(0,0,0,0)'], [1, 'rgba(8,6,10,0.3)']]); ctx.fillRect(-700, -200, 900, 900);
+        // the armhole seam round the top of the sleeve, two long folds down the arm, pulled folds toward the elbow
+        ctx.strokeStyle = shadeA(c0, 0.55, 0.5); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(J[0] - 84, J[1] + 26); ctx.quadraticCurveTo(J[0] - 10, J[1] - 34, J[0] + 84, J[1] + 40); ctx.stroke();
+        ctx.strokeStyle = tintA(c0, 0.3, 0.22); ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(J[0] - 84, J[1] + 34); ctx.quadraticCurveTo(J[0] - 10, J[1] - 26, J[0] + 84, J[1] + 48); ctx.stroke(); ctx.setLineDash([]);
+        for (const [k, a, w] of [[-0.4, 0.3, 5], [0.28, 0.24, 4], [0.62, 0.18, 3.5]]) { ctx.strokeStyle = shadeA(c0, 0.5, a); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(lerp(q[0], q[3], 0.2) + n[0] * 80 * k, lerp(q[1], q[4], 0.2) + n[1] * 80 * k); ctx.quadraticCurveTo(lerp(q[0], q[3], 0.55) + n[0] * 74 * (k + 0.12), lerp(q[1], q[4], 0.55) + n[1] * 74 * (k + 0.12), lerp(q[0], q[3], 0.92) + n[0] * 60 * k * 0.7, lerp(q[1], q[4], 0.92) + n[1] * 60 * k * 0.7); ctx.stroke(); }
+        ctx.restore(); }
+    // ---- forearm, cuff, wrist and fist (hand space: origin at the fist, hs torso units per hand unit)
+    ctx.save(); ctx.translate(C[0], C[1]); ctx.scale(hs, hs);
+    const anc = [(E[0] - C[0]) / hs, (E[1] - C[1]) / hs], al = Math.hypot(anc[0], anc[1]) || 1, n = [anc[0] / al, anc[1] / al], d = [n[1], -n[0]].map(v => (n[1] * -0.59 + -n[0] * -0.81) >= 0 ? v : -v);
+    const lens = [0.95, 1, 0.97, 0.8].map((l, k) => l + 0.03 * pv4mTwitch(t, 131 + k * 5) * (0.5 + 0.5 * tr.b));
+    const W = { c: [0, 0], d, n, R: 17 + 5 * g, fw: 19, sp: 19.5, L: [32, 26], kn: 3, palmL: 62, lift: 30, g: smooth(g), lens, skew: 1.0 * pv4mTwitch(t, 151), skin: PT_SKIN, young: false, tendon: 0.4 + 0.5 * g, anchor: anc, forearmR: 28, inkW: 1.6, ink: 'rgba(60,30,22,0.9)', thumb: 'tuck', thumbSide: -1, aoOff: [-1.5, 2.5], sleeve: pv3Cuff, screenLight: [-0.6, -0.8] };
+    W.light = azGripLight(ctx, W.screenLight); const Gh = azWrapGeom(W);
+    ctx.save(); ctx.filter = 'sepia(0.55) brightness(0.8)'; pv3ClothRoll(ctx, W, Gh.half, g); ctx.restore();
+    azWrapHand(ctx, W, 'under');
+    ctx.save(); ctx.filter = 'blur(6px)'; ctx.translate(5, 8); ctx.fillStyle = 'rgba(20,8,4,0.45)'; azWrapDorsum(ctx, W, Gh, 5); ctx.fill(); ctx.restore();   // the fist's shadow on the cloth
+    azWrapHand(ctx, W, 'over');
+    for (const f of Gh.F) { const q = azGripPt(W, f.u, Gh.kv + 2); ctx.fillStyle = rg(ctx, q[0], q[1], 0, f.r0 * 0.9, [[0, `rgba(255,236,222,${0.4 * clamp((g - 0.7) / 0.3)})`], [1, 'rgba(255,236,222,0)']]); ctx.beginPath(); ctx.arc(q[0], q[1], f.r0, 0, TAU); ctx.fill(); }   // white knuckles
+    ctx.restore();
+    // ---- the elbow: the sleeve bunches on the inside of the bend
+    { const u1 = Math.atan2(J[1] - E[1], J[0] - E[0]), u2 = Math.atan2(C[1] - E[1], C[0] - E[0]), mid = Math.atan2(Math.sin(u1) + Math.sin(u2), Math.cos(u1) + Math.cos(u2)), inn = [E[0] + Math.cos(mid) * 34, E[1] + Math.sin(mid) * 34];
+        ctx.save(); ctx.beginPath(); ctx.arc(E[0], E[1], 61, 0, TAU); ctx.clip();
+        for (const dA of [-0.7, -0.25, 0.25, 0.7]) { ctx.strokeStyle = shadeA(c0, 0.6, 0.5); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(inn[0], inn[1]); ctx.quadraticCurveTo(inn[0] - Math.cos(mid + dA) * 26, inn[1] - Math.sin(mid + dA) * 26, inn[0] - Math.cos(mid + dA * 1.5) * 62, inn[1] - Math.sin(mid + dA * 1.5) * 62); ctx.stroke(); }
+        ctx.restore(); }
+    ctx.restore();
+}
 shot(PV3_T.sh, PV3_T.pov, (ctx, lt, t, dur) => {
     const b = pv3Beat(t), tr = pv4mTrem(t, 13), br = pv4mPant(t, 17), pre = smooth(span(t, PV3_T.sh, PV3_T.lock - 0.05)), snap = backOut(span(t, PV3_T.lock - 0.02, PV3_T.lock + 0.12)), rise = 0.3 * pre + 0.7 * snap, lock = smooth(span(t, PV3_T.lock - 0.05, PV3_T.lock + 0.1));
     const punch = 1 + pv3Kick(t, 0.007) + 0.012 * pv3Env(t - PV3_T.lock, 0.02, 0.2);
@@ -413,8 +468,8 @@ shot(PV3_T.sh, PV3_T.pov, (ctx, lt, t, dur) => {
     // V4: the two shoulders do not rise as one: the near one leads the creep and the far one catches up on the snap; both ride the breath
     const sh = 0.05 + 0.28 * pre + 0.62 * snap + 0.04 * tr.x * lock + 0.07 * br * (1 - 0.6 * lock), shN = 0.07 + 0.3 * smooth(span(t, PV3_T.sh - 0.1, PV3_T.lock - 0.16)) + 0.58 * backOut(span(t, PV3_T.lock - 0.05, PV3_T.lock + 0.1)) + 0.05 * tr.y * lock + 0.07 * pv4mPant(t - 0.05, 17) * (1 - 0.6 * lock);
     stCU(ctx, camF, { P: PT_DAD, ex, Lt: ptLt(PT_LT.party, PT_LT.numb, 0.35 + 0.25 * lock), t, cx: 880 + tr.x * 2, cy: 660 + tr.y, s: 1.3, twist: -0.32, lean: -0.02 - 0.012 * pre - 0.01 * snap, armR: null,
-        // his near arm (it was missing: the torso was a slab): the upper arm at his side, the elbow bent, the forearm going down and forward to the table edge below the frame
-        armL: { hand: [-352 + 5 * tr.x, 606 - 34 * rise + 3 * tr.y], ang: Math.PI / 2 + 0.16 + 0.03 * tr.x, bend: 0.5, curl: [0.8, 0.85, 0.9, 0.9], tcurl: 0.6, tang: 0.3, spread: -0.1 },
+        // V4 r2: his near arm, drawn here as an adult arm in front of the torso (pv4mDadArm), the fist gripping the hanging tablecloth
+        armL: null, preArms: (c, res) => pv4mDadArm(c, res, t, { tr, rise, lock }),
         breath: br * (1 - 0.6 * lock), breathK: 1.6, shrugL: shN, shrugR: sh, head: { dy: 6 * pre + 16 * snap } });
     ctx.fillStyle = `rgba(6,10,20,${0.04 + 0.14 * lock})`; ctx.fillRect(0, 0, W, H);
     vignette(ctx, 0.15 + 0.35 * b, '50,0,4');

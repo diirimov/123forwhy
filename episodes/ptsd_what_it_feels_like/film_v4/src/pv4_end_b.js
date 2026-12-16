@@ -28,6 +28,7 @@ function pv4bArmTo(M, side, grip, o = {}) {
     let ux = g[0] - j[0], uy = g[1] - j[1]; const d = Math.hypot(ux, uy) || 1, tn = o.turn || 0, c = Math.cos(tn), s_ = Math.sin(tn); ux /= d; uy /= d; [ux, uy] = [ux * c - uy * s_, ux * s_ + uy * c];
     const w = [g[0] - ux * hl, g[1] - uy * hl], l1 = o.l1 ?? PV4B_KID.l1, l2 = o.l2 ?? PV4B_KID.l2;
     const A = st2Ik(j[0], j[1], w[0], w[1], l1, l2, -side), B = st2Ik(j[0], j[1], w[0], w[1], l1, l2, side), k = o.up ?? smooth(clamp((j[1] + 60 - w[1]) / 240));
+    if (window.__dbg) window.__dbg['arm' + side] = { d: Math.round(Math.hypot(w[0] - j[0], w[1] - j[1])), max: Math.round((l1 + l2) * 0.985), j: pv4bW(M, j).map(Math.round), grip: grip.map(Math.round) };
     const arm = { hand: [A.wx, A.wy], elbow: [lerp(A.ex, B.ex, k), lerp(A.ey, B.ey, k)], ang: Math.atan2(uy, ux) + (o.dAng || 0), hs };
     for (const n of ['curl', 'tcurl', 'tang', 'spread', 'flip', 'behind', 'tremor', 'noCap', 'sleeve']) if (o[n] !== undefined) arm[n] = o[n];
     return arm;
@@ -85,26 +86,26 @@ const PE_E12_DAD = [[0, { browUp: 0.5, browIn: 0.2, smile: 0.2, cheek: 0.16, loo
     [2.14, { nostril: 0.6, squint: 0.42, smile: 0.46, cheek: 0.44 }], [2.31, { nostril: 0.1, squint: 0.32, smile: 0.42 }]];
 const PE_E12_MIA = [[0, { browUp: 0.75, smile: 0.4, cheek: 0.3, lookX: 0.1, lookY: -0.55, yaw: 0.2, pitch: -0.08, press: 0.2, roll: 0.02 }],
     [0.34, { lookX: 0.1, lookY: -0.6, pitch: 0.06, press: 0.35 }], [0.6, { lookX: 0.5, lookY: -0.3, yaw: 0.34, pitch: -0.12, smile: 0.5, press: 0.1, browUp: 0.9 }, { shape: 'snap' }],
-    [1.05, { lookY: -0.6, lookX: 0.5, pitch: -0.2, press: 0.45, browIn: 0.25, smile: 0.25, jaw: 0.0, roll: -0.1, yaw: 0.4 }, { shape: 'ease' }],
-    [1.3, { press: 0.55, squint: 0.2 }], [1.56, { press: 0, smile: 0.9, cheek: 0.7, squint: 0.3, jaw: 0.12, browIn: 0, browUp: 0.85, lookY: -0.5, roll: -0.02 }, { shape: 'snap' }],
+    [1.05, { lookY: -0.6, lookX: 0.5, pitch: -0.16, press: 0.4, browIn: 0.2, browUp: 0.95, smile: 0.25, jaw: 0.0, roll: -0.1, yaw: 0.4, open: 1.16 }, { shape: 'ease' }],
+    [1.3, { press: 0.55, squint: 0.1 }], [1.56, { press: 0, smile: 0.9, cheek: 0.7, squint: 0.3, jaw: 0.12, browIn: 0, browUp: 0.85, lookY: -0.5, roll: -0.02, open: 1 }, { shape: 'snap' }],
     [1.95, { pitch: -0.08, lookY: -0.3, jaw: 0.05, roll: 0.08, smile: 0.8, squint: 0.24 }, { shape: 'settle' }]];
 shot(PV4B_T.crown, PE_T.wide, (ctx, lt, t, dur) => {
     const cam = stCam([[0, { x: 26, y: -150, z: 1.16, r: 0 }], [1.1, { x: 40, y: -176, z: 1.2, r: 0.002 }], [dur, { x: 44, y: -164, z: 1.25, r: 0.003 }]], lt, t, 0.003);
     const upL = easeOut(pv4bLin(lt, -0.22, 0.28), 2), upR = easeOut(pv4bLin(lt, -0.16, 0.34), 2), lift = pv4bSt(lt, 0.32, 0.56), carry = easeInOut(pv4bLin(lt, 0.52, 1.06), 2), set = easeInOut(pv4bLin(lt, 1.04, 1.2), 2);
-    const slide = pv4bSt(lt, 0.5, 0.84), nudge = easeInOut(pv4bLin(lt, 1.27, 1.47), 2), offL = pv4bSt(lt, 0.72, 1.1), offR = pv4bSt(lt, 1.52, 1.95);
+    const slide = pv4bSt(lt, 0.5, 0.84), nudge = easeInOut(pv4bLin(lt, 1.27, 1.47), 2), offL = pv4bLin(lt, 0.5, 1.0), offR = pv4bSt(lt, 1.52, 1.95);
     const rise = easeInOut(pv4bLin(lt, 0.46, 1.02), 2) * (1 - pv4bSt(lt, 1.56, 2.1)), dip = pv4bSt(lt, 0.7, 1.08) * (1 - easeInOut(pv4bLin(lt, 1.5, 1.84), 2));
     const land = pv4bRing(lt, 1.18, 16, 7), laugh = pv4bRing(lt, 2.02, 15, 5.5), spring = pv4bRing(lt, 0.42, 17, 5);
-    const exD = peEx(PE_E12_DAD, lt, [0.28, 1.62]), exM = peEx(PE_E12_MIA, lt, [0.72, 1.74]);
+    const exD = peEx(PE_E12_DAD, lt, [0.28, 1.62]), exM = peEx(PE_E12_MIA, lt, [0.4, 1.74]);
     exD.bob = 0.2 * land + 0.14 * Math.max(0, laugh); exD.hairLag = 0.3 * land;
     exM.bob = -0.25 * spring; exM.hairLag = 0.9 * spring + 0.5 * pv4bRing(lt, 1.0, 12, 5) - 0.3 * rise;
     let C = [0, 0], rot = 0; const Cs = PV4B_CROWN_S;
     pv4bTwoShot(ctx, cam, t, { key: 'pe12', mx: 292, blur: 5,
-        dad: { P: PT_DAD, ex: exD, breath: 0.5 + 0.2 * Math.sin(lt * 2.6) - 0.35 * Math.max(0, laugh), breathK: 1.4, shrugL: 0.05 + 0.1 * dip + 0.16 * Math.max(0, laugh), shrugR: 0.04 + 0.06 * dip + 0.13 * Math.max(0, laugh), lean: -0.03 - 0.05 * dip - 0.012 * land, head: { dx: -8 * dip, dy: 46 * dip + 6 * land }, cx: 760, cy: 780 + 18 * dip },
-        mia: { ex: exM, cx: 292 - 6 * rise, cy: 820 - 124 * rise + 5 * land, lean: 0.05 + 0.03 * rise, twist: 0.36 + 0.14 * rise, breath: 0.4 + 0.4 * rise, breathK: 1.3, shrugL: 0.5 * upL * (1 - offL), shrugR: 0.5 * upR * (1 - offR) + 0.25 * rise, head: { dy: -14 * rise } },
+        dad: { P: PT_DAD, ex: exD, breath: 0.5 + 0.2 * Math.sin(lt * 2.6) - 0.35 * Math.max(0, laugh), breathK: 1.4, shrugL: 0.05 + 0.1 * dip + 0.16 * Math.max(0, laugh), shrugR: 0.04 + 0.06 * dip + 0.13 * Math.max(0, laugh), lean: -0.03 - 0.05 * dip - 0.012 * land, head: { dx: -4 * dip, dy: 46 * dip + 6 * land }, cx: 760 + 16 * dip, cy: 780 + 18 * dip },
+        mia: { ex: exM, cx: 292 - 30 * rise, cy: 820 - 84 * rise + 5 * land, lean: 0.05 + 0.03 * rise, twist: 0.36 + 0.14 * rise, breath: 0.4 + 0.4 * rise, breathK: 1.3, shrugL: 0.5 * upL * (1 - offL), shrugR: 0.5 * upR * (1 - offR) + 0.25 * rise, head: { dy: -14 * rise, dx: -22 * rise } },
         mid: (D, M) => {
             // the crown: on her head -> lifted -> carried in an arc -> down onto his hair (crooked, slipping toward her) -> nudged straight; then it rides his head
-            const a = pv4bCrownOnMia(M, exM), b = pv4bCrownOnDad(D, exD), a1 = [a[0], a[1] - 56 * lift], b0 = [b[0] - 40, b[1] - 70], fin = 0.1 + (exD.roll || 0) + (D.f.lean || 0);
-            const p = [lerp(a1[0], b0[0], carry), lerp(a1[1], b0[1], carry) - 40 * Math.sin(Math.PI * carry)];
+            const a = pv4bCrownOnMia(M, exM), b = pv4bCrownOnDad(D, exD), a1 = [a[0], a[1] - 34 * lift], b0 = [b[0] - 40, b[1] - 44], fin = 0.1 + (exD.roll || 0) + (D.f.lean || 0);
+            const p = [lerp(a1[0], b0[0], easeOut(pv4bLin(lt, 0.5, 0.98), 1.6)), lerp(a1[1], b0[1], carry) - 12 * Math.sin(Math.PI * carry)];
             C = [lerp(p[0], b[0] - 24 * (1 - nudge), set), lerp(p[1], b[1] + 8 * (1 - nudge), set) + 5 * land];
             rot = lerp(-0.02 + (exM.roll || 0), -0.2, carry) + set * (0.2 + lerp(-0.22, fin, nudge)) + 0.035 * pv4bRing(lt, 1.46, 20, 9);
             pv4bCrown(ctx, cam, C[0], C[1], rot, t, Cs, PT_LT.party);
@@ -115,12 +116,14 @@ shot(PV4B_T.crown, PE_T.wide, (ctx, lt, t, dur) => {
             // her far hand holds the left end until the crown is on its way, then lets go and comes down; her near hand lets the band
             // slide through it from the right end to the left end as she passes the crown across, and is the hand that sets it down
             const gL = on(-80, 4), gR = on(lerp(80, -78, slide), 4), lapL = pv4bW(M, [-190, 700]), lapR = pv4bW(M, [170, 720]);
-            const pth = (g, lap, u0, off, sd) => { const o_ = easeInOut(off, 2), a0 = [lerp(lap[0], g[0], u0), lerp(lap[1], g[1], u0)]; return [lerp(a0[0], lap[0], o_) - sd * 50 * Math.sin(Math.PI * o_) + sd * 0, lerp(a0[1], lap[1], o_)]; };
-            const hL = pth(gL, lapL, upL, offL, 1), hR = pth(gR, lapR, upR, offR, 1);
+            const pth = (g, lap, u0, off, sd) => { const o_ = easeInOut(off, 2), fr = pv4bW(M, [sd * 240, 110]), a0 = [lerp(fr[0], g[0], u0) + sd * 20 * Math.sin(Math.PI * u0), lerp(fr[1], g[1], u0)]; return [lerp(a0[0], lap[0], o_) - 60 * Math.sin(Math.PI * o_), lerp(a0[1], lap[1], o_)]; };
+            const hL = pth(gL, lapL, upL, offL, -1), hR = pth(gR, lapR, upR, offR, 1), chest = pv4bW(M, [-30, 340]), oR = easeInOut(offR, 2);
+            // coming away, her near hand passes her own chest on its way down (never across his)
+            if (offR > 0) { const q = 1 - oR; hR[0] = q * q * gR[0] + 2 * q * oR * chest[0] + oR * oR * lapR[0]; hR[1] = q * q * gR[1] + 2 * q * oR * chest[1] + oR * oR * lapR[1]; }
             const grip = k => [0.95, 1.0, 1.05, 1.05].map(v => 0.25 + (v - 0.25) * k);
-            const kL = pv4bSt(lt, 0.2, 0.32) * (1 - pv4bSt(lt, 0.7, 0.84)), kR = pv4bSt(lt, 0.26, 0.38) * (1 - pv4bSt(lt, 1.48, 1.64));
+            const kL = pv4bSt(lt, 0.2, 0.32) * (1 - pv4bSt(lt, 0.48, 0.6)), kR = pv4bSt(lt, 0.26, 0.38) * (1 - pv4bSt(lt, 1.48, 1.64));
             return { armL: pv4bArmTo(M, -1, hL, { curl: grip(kL), tcurl: 0.2 + 0.4 * kL, tang: 0.5, spread: -0.3, flip: false }),
-                armR: pv4bArmTo(M, 1, hR, { curl: grip(kR), tcurl: 0.2 + 0.4 * kR, tang: 0.5, spread: -0.3, flip: true }) };
+                armR: pv4bArmTo(M, 1, hR, { up: lerp(1, 0.44, pv4bSt(lt, 0.56, 0.9)) * (1 - pv4bSt(lt, 1.5, 1.64)), curl: grip(kR), tcurl: 0.2 + 0.4 * kR, tang: 0.5, spread: -0.3, flip: true }) };
         } });
 }, { post: { grade: t => peGrade(t, 0.26), vig: 0.88, grain: 0.07, bloom: 0.14 }, name: 'E12 she takes off her crown and sets it on his head; he lowers his head; a small tired smile' });
 

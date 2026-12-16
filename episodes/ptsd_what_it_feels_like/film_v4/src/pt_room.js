@@ -384,31 +384,70 @@ function ptRoomGuestSprite(i, key, mk) {
     return PT_ROOM_ST.cache[id] = { c, sw, sh, top };
 }
 function ptRoomBlink(t, seed) { const per = 2.6 + 2.2 * hash(seed), k = Math.floor(t / per), d = t - k * per - (0.4 + hash(k * 7.3 + seed) * (per - 0.8)); return d > 0 && d < 0.13; }
+// V4: each guest has his or her own business on his or her own clock (never in sync with one another): the grandmother
+// sways with her present and looks from the birthday girl to the cake and back; the uncle turns to talk to the aunt and
+// laughs, and now and then takes a sip from his mug; the aunt claps in phrases, and between them turns to the uncle and
+// talks; the cousin bounces and claps fast and out of time, and keeps stealing looks at the cake. Everyone blinks at
+// his or her own irregular rate. Poses are quantised into cached sprites (cheap), positions are unchanged.
+function ptRoomCup(ctx, H, tilt = 0) {   // a mug held in a hand (figure units)
+    const a = H.ang, s = H.s, x = H.x + Math.cos(a) * 92 * s + Math.cos(a + Math.PI / 2) * 10 * s, y = H.y + Math.sin(a) * 92 * s + Math.sin(a + Math.PI / 2) * 10 * s;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.lineJoin = 'round';
+    ctx.fillStyle = '#2a1810'; ctx.beginPath(); ctx.roundRect(-40, -56, 80, 104, 12); ctx.fill();
+    ctx.fillStyle = lg(ctx, -36, 0, 36, 0, [[0, '#c9b89a'], [0.45, '#f2e6cc'], [1, '#b8a484']]); ctx.beginPath(); ctx.roundRect(-35, -51, 70, 94, 9); ctx.fill();
+    ctx.fillStyle = '#b0442e'; ctx.fillRect(-35, -18, 70, 16);
+    ctx.strokeStyle = '#2a1810'; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(-40, -4, 20, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
+    ctx.restore();
+}
 function ptRoomGuests(ctx, t, which) {
     const LtR = AZ_LT.gold, LtL = AZ_LT.goldL, G = PT_ROOM_GUESTS, q = (v, n) => Math.round(clamp(v) * (n - 1));
     const put = (i, sp, dx, dy, rot) => { const g = G[i]; ctx.save(); ctx.translate(g.x + dx, 1300 + dy); ctx.rotate(rot); ctx.drawImage(sp.c, -sp.sw / 2, sp.top - 1300); ctx.restore(); };
+    const bar = (typeof BM !== 'undefined' && BM.bar) || 1.8462;
+    // a smooth 0..1 "episode" envelope: on for dur seconds once in every period (offset by seed, jittered per cycle)
+    const episode = (per, dur, seed, ramp = 0.3) => { const k = Math.floor((t + seed * per) / per), t0 = k * per - seed * per + (0.15 + 0.5 * hash(k * 5.7 + seed * 13)) * (per - dur), d = t - t0; return smooth(clamp(d / ramp)) * smooth(clamp((dur - d) / ramp)); };
     const draw = (i) => {
         const g = G[i];
-        if (g.id === 'gran') {       // holds a wrapped present in both hands, a slow sway, a broad smile, watching the birthday girl; she blinks
-            const sway = Math.sin(t * 0.62 + 0.4), bl = ptRoomBlink(t, 3.1) ? 1 : 0;
-            const sp = ptRoomGuestSprite(i, 'b' + bl, () => ({ bottoms: '#3a3046', gift: true, Lt: LtR, twist: 0.26, ex: { smile: 0.8, cheek: 0.6, squint: 0.35, browUp: 0.2, yaw: 0.3, lookX: 0.35, blink: bl },
+        if (g.id === 'gran') {       // holds a wrapped present in both hands, a slow sway, a broad smile; looks from the birthday girl to the cake and back
+            const sway = Math.sin(t * 0.62 + 0.4), bl = ptRoomBlink(t, 3.1) ? 1 : 0, lk = q(episode(6.1, 2.2, 0.37, 0.35), 3), lq = lk / 2;
+            const sp = ptRoomGuestSprite(i, 'b' + bl + 'l' + lk, () => ({ bottoms: '#3a3046', gift: true, Lt: LtR, twist: 0.26, ex: { smile: 0.8 - 0.15 * lq, cheek: 0.6 - 0.1 * lq, squint: 0.35, browUp: 0.2 + 0.15 * lq, yaw: 0.3 + 0.12 * lq, lookX: 0.35 + 0.25 * lq, lookY: 0.3 * lq, pitch: 0.06 * lq, blink: bl },
                 armL: { hand: [-58, 402], elbow: [-250, 334], ang: 0.2, curl: [0.7, 0.75, 0.8, 0.8], tcurl: 0.6 }, armR: { hand: [60, 410], elbow: [240, 344], ang: Math.PI - 0.2, curl: [0.7, 0.75, 0.8, 0.8], tcurl: 0.6 } }));
             put(i, sp, 7 * sway, 2 * Math.sin(t * 1.24), 0.014 * sway);
-        } else if (g.id === 'man') { // nods to the beat, turns from the table to the woman next to him and back, laughs when he faces her
-            const nod = Math.exp(-ptRoomBeatPh(t, 0.03, 1) * 5), turn = Math.sin(t * 0.43 + 2.1), n = 13, k = q(0.5 + 0.5 * turn, n), tq = k / (n - 1) * 2 - 1, lg2 = Math.pow(clamp(0.5 - 0.5 * tq), 2);
-            const sp = ptRoomGuestSprite(i, 't' + k, () => ({ bottoms: '#2c2a30', Lt: LtL, twist: -0.2 + 0.14 * tq, lean: 0,
-                ex: { smile: 0.55 + 0.35 * lg2, cheek: 0.45 + 0.35 * lg2, jaw: 0.26 * lg2, squint: 0.2 + 0.3 * lg2, browUp: 0.15, yaw: -0.3 + 0.24 * tq, lookX: -0.3 + 0.2 * tq, lookY: 0.2, blink: 0 },
-                armL: { hand: [-262 + 8 * tq, 560], ang: 1.72, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3 }, armR: { hand: [258 + 8 * tq, 556], ang: 1.44, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3 } }));
-            put(i, sp, 5 * Math.sin(t * 0.5 + 2), 5 * nod, 0.008 * turn - 0.006);
-        } else if (g.id === 'woman') { // claps on the beat, sways, sings along
-            const open = Math.pow(0.5 - 0.5 * Math.cos(TAU * ptRoomBeatPh(t, 0.19, 1)), 0.8), sway = Math.sin(t * 0.95 + 1.3), n = 9, k = q(open, n), oq = k / (n - 1);
-            const sp = ptRoomGuestSprite(i, 'c' + k, () => Object.assign({ bottoms: '#4a3a2c', Lt: LtL, twist: -0.12,
-                ex: { smile: 0.6, cheek: 0.5, jaw: 0.04 + 0.14 * oq, squint: 0.25, browUp: 0.3, yaw: -0.16, lookX: -0.25, lookY: 0.25, blink: 0 } }, ptRoomClap(0.15 + 0.85 * oq, 350, 1)));
-            put(i, sp, 9 * sway, 3 * Math.cos(t * 1.9 + 1), 0.02 * sway);
-        } else {                      // the boy: hops on every other beat, claps fast and out of time, rocks from side to side
+        } else if (g.id === 'man') { // nods to the beat, turns from the table to the woman next to him and back, laughs when he faces her; a sip now and then
+            const sip = episode(7.3, 1.7, 0.61, 0.45), bl = ptRoomBlink(t, 7.7) ? 1 : 0;
+            const nod = Math.exp(-ptRoomBeatPh(t, 0.03, 1) * 5) * (1 - sip), turn = Math.sin(t * 0.43 + 2.1);
+            if (sip > 0.02) {
+                const k = q(sip, 5), sq = k / 4;
+                const sp = ptRoomGuestSprite(i, 's' + k + 'b' + bl, () => ({ bottoms: '#2c2a30', Lt: LtL, twist: -0.2, lean: 0,
+                    ex: { smile: 0.35 - 0.3 * sq, cheek: 0.3 - 0.2 * sq, jaw: 0, press: 0.3 * sq, squint: 0.2, browUp: 0.2, yaw: -0.3 + 0.2 * sq, lookX: -0.3 + 0.1 * sq, lookY: 0.2 - 0.25 * sq, pitch: -0.08 * sq, blink: bl },
+                    armL: { hand: [-262, 560], ang: 1.72, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3 },
+                    armR: { hand: [lerp(250, 70, sq), lerp(420, -10, sq)], elbow: [lerp(300, 250, sq), lerp(260, 210, sq)], ang: lerp(-0.4, -2.2, sq), curl: [0.9, 0.95, 1.0, 1.0], tcurl: 0.7, tang: 0.8, grip: (c, H) => ptRoomCup(c, H, -0.9 * sq * sq) } }));
+                put(i, sp, 5 * Math.sin(t * 0.5 + 2), 0, -0.006);
+            } else {
+                const n = 13, k = q(0.5 + 0.5 * turn, n), tq = k / (n - 1) * 2 - 1, lg2 = Math.pow(clamp(0.5 - 0.5 * tq), 2);
+                const sp = ptRoomGuestSprite(i, 't' + k + 'b' + bl, () => ({ bottoms: '#2c2a30', Lt: LtL, twist: -0.2 + 0.14 * tq, lean: 0,
+                    ex: { smile: 0.55 + 0.35 * lg2, cheek: 0.45 + 0.35 * lg2, jaw: 0.26 * lg2, squint: 0.2 + 0.3 * lg2, browUp: 0.15, yaw: -0.3 + 0.24 * tq, lookX: -0.3 + 0.2 * tq, lookY: 0.2, blink: bl },
+                    armL: { hand: [-262 + 8 * tq, 560], ang: 1.72, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3 }, armR: { hand: [250, 420], elbow: [300, 260], ang: -0.4, curl: [0.9, 0.95, 1.0, 1.0], tcurl: 0.7, tang: 0.8, grip: (c, H) => ptRoomCup(c, H, 0) } }));
+                put(i, sp, 5 * Math.sin(t * 0.5 + 2), 5 * nod, 0.008 * turn - 0.006);
+            }
+        } else if (g.id === 'woman') { // claps in phrases (a bar or two), and between them turns to the uncle and talks
+            const bi = Math.floor((t - 0.19) / bar), talkBar = b => hash(b * 3.17 + 11) < 0.34, bl = ptRoomBlink(t, 5.3) ? 1 : 0, sway = Math.sin(t * 0.95 + 1.3);
+            const ph = ((t - 0.19) / bar) - bi, cur = talkBar(bi), nxt = talkBar(bi + 1), prv = talkBar(bi - 1);
+            const talk = cur ? Math.min(prv ? 1 : smooth(clamp(ph / 0.2)), nxt ? 1 : smooth(clamp((1 - ph) / 0.2))) : 0;
+            if (talk > 0.02) {
+                const k = q(talk, 4), tq = k / 3, jw = q(0.5 + 0.5 * Math.sin(t * 13 + 2 * Math.sin(t * 3.1)), 3) * talk;
+                const sp = ptRoomGuestSprite(i, 'k' + k + 'j' + Math.round(jw * 2) + 'b' + bl, () => Object.assign({ bottoms: '#4a3a2c', Lt: LtL, twist: -0.12 + 0.2 * tq,
+                    ex: { smile: 0.5, cheek: 0.42, jaw: 0.04 + 0.07 * Math.round(jw * 2), squint: 0.22, browUp: 0.38, yaw: -0.16 + 0.42 * tq, lookX: -0.25 + 0.6 * tq, lookY: 0.2 - 0.25 * tq, roll: 0.06 * tq, blink: bl } }, ptRoomClap(0.08, 350, 1)));
+                put(i, sp, 9 * sway, 3 * Math.cos(t * 1.9 + 1), 0.02 * sway);
+            } else {
+                const open = Math.pow(0.5 - 0.5 * Math.cos(TAU * ptRoomBeatPh(t, 0.19, 1)), 0.8), n = 9, k = q(open, n), oq = k / (n - 1);
+                const sp = ptRoomGuestSprite(i, 'c' + k + 'b' + bl, () => Object.assign({ bottoms: '#4a3a2c', Lt: LtL, twist: -0.12,
+                    ex: { smile: 0.6, cheek: 0.5, jaw: 0.04 + 0.14 * oq, squint: 0.25, browUp: 0.3, yaw: -0.16, lookX: -0.25, lookY: 0.25, blink: bl } }, ptRoomClap(0.15 + 0.85 * oq, 350, 1)));
+                put(i, sp, 9 * sway, 3 * Math.cos(t * 1.9 + 1), 0.02 * sway);
+            }
+        } else {                      // the boy: hops on every other beat, claps fast and out of time, rocks; keeps stealing looks at the cake
             const hop = Math.abs(Math.sin(Math.PI * ptRoomBeatPh(t, 0.27, 2))), open = 0.5 - 0.5 * Math.cos(TAU * ptRoomBeatPh(t, 0.08, 0.5)), n = 7, k = q(open, n), oq = k / (n - 1);
-            const sp = ptRoomGuestSprite(i, 'c' + k, () => Object.assign({ bottoms: '#33405a', Lt: LtL, twist: 0.06,
-                ex: { smile: 0.95, cheek: 0.8, jaw: 0.24 + 0.12 * oq, squint: 0.3, browUp: 0.45, yaw: 0.12, lookX: 0.2, lookY: -0.1, blink: 0 } }, ptRoomClap(0.1 + 0.9 * oq, 330, 0.9)));
+            const bl = ptRoomBlink(t, 9.1) ? 1 : 0, cake = q(episode(4.7, 1.3, 0.83, 0.2), 2);
+            const sp = ptRoomGuestSprite(i, 'c' + k + 'b' + bl + 'k' + cake, () => Object.assign({ bottoms: '#33405a', Lt: LtL, twist: 0.06,
+                ex: { smile: 0.95 - 0.25 * cake, cheek: 0.8 - 0.2 * cake, jaw: 0.24 + 0.12 * oq, squint: 0.3 - 0.2 * cake, browUp: 0.45 + 0.2 * cake, yaw: 0.12 - 0.34 * cake, lookX: 0.2 - 0.65 * cake, lookY: -0.1 + 0.6 * cake, pitch: 0.1 * cake, blink: bl } }, ptRoomClap(0.1 + 0.9 * oq, 330, 0.9)));
             put(i, sp, 6 * Math.sin(t * 1.3), -13 * hop, 0.035 * Math.sin(t * 1.3 + 0.5));
         }
     };
