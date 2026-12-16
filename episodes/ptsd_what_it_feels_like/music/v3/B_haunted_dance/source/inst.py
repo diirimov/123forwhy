@@ -398,7 +398,7 @@ def _polyblep_saw(f, phase0):
 
 def bass_note(midi, dur, vel=1.0, rng=None, tone=1.0, decay=None):
     rng = rng or np.random.default_rng()
-    n = int((dur + 0.03) * SR)
+    n = int((dur + 0.07) * SR)          # room for a smooth release (no click when a note ends in the open)
     t = np.arange(n) / SR
     f0 = float(midi_hz(midi))
     f = np.full(n, f0) * (1 + 0.006 * np.exp(-t / 0.012))
@@ -410,7 +410,7 @@ def bass_note(midi, dur, vel=1.0, rng=None, tone=1.0, decay=None):
     body = svf_tv((saw + 0.6 * saw2) * 0.5, fc, 1.0, 0)
     amp = np.minimum(t / 0.004, 1) * (0.8 + 0.2 * np.exp(-t / 0.06))
     nd = int(dur * SR)
-    amp[nd:] *= np.exp(-(t[nd:] - t[nd]) / 0.010)
+    amp[nd:] *= np.exp(-(t[nd:] - t[nd]) / 0.012) * np.clip(1 - (t[nd:] - t[nd]) / 0.07, 0, 1)
     if decay:                      # a ringing final note (natural decay instead of a held cut)
         amp *= np.exp(-t / decay)
     return (softclip(body * 1.6, 1.4) * 0.5 + sub * 0.85) * amp * vel
@@ -450,7 +450,9 @@ def kick_d(vel=1.0, rng=None, skin=0.35):
     f = 36.71 + 95 * np.exp(-t / 0.040) + 30 * np.exp(-t / 0.006)
     ph = 2 * np.pi * np.cumsum(f) / SR
     env = np.exp(-t / 0.24) * np.minimum(t / 0.002, 1)
-    body = np.sin(ph) * env + 0.55 * np.sin(2 * ph + 0.4) * np.exp(-t / 0.11)
+    # the D1 fundamental is kept modest (phones cannot play it, and it would eat headroom); the D2 partial
+    # carries the round body
+    body = 0.55 * np.sin(ph) * env + 0.85 * np.sin(2 * ph + 0.4) * np.exp(-t / 0.15) * np.minimum(t / 0.002, 1)
     body *= np.where(t > length - 0.08, np.exp(-(t - (length - 0.08)) / 0.02), 1)
     knock = np.sin(2 * np.pi * 140 * t) * np.exp(-t / 0.010) * 0.15
     y = softclip(body * 1.35 + knock, 1.15)

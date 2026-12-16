@@ -39,7 +39,7 @@ FINAL = "D4:6 d"
 ACCENTS = (0, 3, 6, 8, 11)
 FINAL_T = C.t(9, 0)
 
-GAINS = {"lead2": -7.0, "vln": -11.0, "ans": -8.0, "tapan": -3.0, "stab": -6.0}
+GAINS = {"kick": -0.5, "lead2": -7.0, "vln": -13.0, "ans": -8.0, "tapan": -3.0, "stab": -6.0}
 
 
 def build(seed=2026):
