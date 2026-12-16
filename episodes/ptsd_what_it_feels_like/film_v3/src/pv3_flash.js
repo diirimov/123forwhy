@@ -375,22 +375,34 @@ function pv3fFire(ctx, x, y, s, t, seed, lean = 0.35, k = 1) {
         }
     }
 }
-// a ruined block: a jagged broken top, gutted windows (a few glowing), its fire-facing edge lit
-function pv3fRuin(ctx, x0, x1, top, bot, seed, c0, c1, o = {}) {
-    const r = rngFrom(seed), pts = [[x0, bot], [x0, top + 40 * r()]], n = 5 + Math.floor(r() * 4);
-    for (let i = 1; i < n; i++) { const x = x0 + (x1 - x0) * i / n, y = top + (r() < 0.35 ? 60 + 120 * r() : 30 * r()); pts.push([x - 6, y]); if (r() < 0.4) pts.push([x + 8, y + 30 + 60 * r()]); }
-    pts.push([x1, top + 50 * r()], [x1, bot]);
+// a town house at night, partly broken: walls, floors, gutted windows (some glowing from fires inside), a missing
+// roof corner on one side, the edge toward the fire lit. o.roof 'gable' | 'flat'; o.brk -1 | 1 (which corner is gone)
+function pv3fBlock(ctx, x0, x1, top, bot, seed, c0, c1, o = {}) {
+    const r = rngFrom(seed), w = x1 - x0, fh = Math.max(60, w * 0.36), brk = o.brk ?? (r() < 0.5 ? -1 : 1), gable = o.roof === 'gable', bw = w * (0.3 + 0.2 * r()), bd = fh * (0.7 + 0.8 * r());
+    const pts = [[x0, bot]];
+    if (brk < 0) { pts.push([x0, top + bd], [x0 + bw * 0.4, top + bd - fh * 0.2], [x0 + bw * 0.55, top + bd * 0.5], [x0 + bw, top + fh * 0.25]); }
+    else pts.push([x0, top]);
+    if (gable) { pts.push([x0 + w * 0.5, top - w * 0.32]); }
+    if (brk > 0) { pts.push([x1 - bw, top + fh * 0.25], [x1 - bw * 0.55, top + bd * 0.5], [x1 - bw * 0.4, top + bd - fh * 0.2], [x1, top + bd]); }
+    else pts.push([x1, top]);
+    pts.push([x1, bot]);
     ctx.fillStyle = lg(ctx, 0, top, 0, bot, [[0, c0], [1, c1]]); pwWarPoly(ctx, pts); ctx.fill();
-    if (o.win !== false) {
-        ctx.save(); pwWarPoly(ctx, pts); ctx.clip();
-        const ww = (x1 - x0) / (o.cols || 4), wh = ww * 1.25;
-        for (let yy = top + 70; yy < bot - wh; yy += wh * 1.7) for (let xx = x0 + ww * 0.3; xx < x1 - ww * 0.6; xx += ww) {
-            const q = r(), g = q < (o.glow ?? 0.18) ? 1 : 0;
-            ctx.fillStyle = g ? col('#ff8a3a', 0.55 + 0.35 * Math.sin(xx * 0.1 + o.t * (2 + q * 5))) : 'rgba(6,6,12,0.75)'; ctx.fillRect(xx, yy, ww * 0.55, wh);
-        }
-        ctx.restore();
+    ctx.save(); pwWarPoly(ctx, pts); ctx.clip();
+    // floor lines and a cornice
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; for (let y = top + fh; y < bot; y += fh) ctx.fillRect(x0, y - 4, w, 5);
+    ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.fillRect(x0, top, w, 8);
+    // windows: dark holes; some burn inside
+    const nc = Math.max(2, Math.round(w / fh * 1.2)), cw = w / nc;
+    for (let y = top + fh * 0.28; y < bot - fh * 0.5; y += fh) for (let k = 0; k < nc; k++) {
+        const wx = x0 + cw * (k + 0.28), ww = cw * 0.44, wh = fh * 0.5, q = r(), burn = q < (o.glow ?? 0.15);
+        if (burn) { const f = 0.6 + 0.4 * bd2Flick(o.t + k + y * 0.01, seed + k, 2); ctx.fillStyle = lg(ctx, 0, y, 0, y + wh, [[0, col('#ffb050', 0.9 * f)], [1, col('#d04810', 0.9 * f)]]); ctx.fillRect(wx, y, ww, wh); glow(ctx, wx + ww / 2, y + wh / 2, cw * 0.9, '#ff7a2a', 0.25 * f); }
+        else { ctx.fillStyle = 'rgba(8,6,12,0.8)'; ctx.fillRect(wx, y, ww, wh); ctx.fillStyle = 'rgba(255,140,70,0.08)'; ctx.fillRect(wx, y + wh - 3, ww, 3); }
     }
-    if (o.lit) { ctx.save(); pwWarPoly(ctx, pts); ctx.clip(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lg(ctx, o.lit[0], 0, o.lit[1], 0, [[0, col('#ff7a30', 0.35 * (o.litK ?? 1))], [1, 'rgba(255,122,48,0)']]); ctx.fillRect(x0 - 10, top - 200, x1 - x0 + 20, bot - top + 220); ctx.restore(); }
+    // the side toward the fire catches its light
+    if (o.lit) { ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lg(ctx, o.lit[0], 0, o.lit[1], 0, [[0, col('#ff7a30', 0.32 * (o.litK ?? 1))], [1, 'rgba(255,122,48,0)']]); ctx.fillRect(x0 - 10, top - w, w + 20, bot - top + w); ctx.globalCompositeOperation = 'source-over'; }
+    // the top edge catches the glow of the sky
+    ctx.restore();
+    ctx.strokeStyle = col('#ff9a50', 0.35 * (o.litK ?? 0.6)); ctx.lineWidth = 2.5; ctx.beginPath(); for (let i = 1; i < pts.length - 1; i++) i === 1 ? ctx.moveTo(pts[i][0], pts[i][1]) : ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
 }
 function pv3fNightSky(ctx, t) {
     ctx.fillStyle = lg(ctx, 0, -200, 0, 1300, [[0, '#090d22'], [0.45, '#1a1a34'], [0.75, '#4a2630'], [1, '#8a3a26']]); ctx.fillRect(-300, -300, W + 600, 1700);
@@ -404,29 +416,40 @@ function pv3fNightSky(ctx, t) {
 function pv3fNightStreet(ctx, t, o = {}) {
     const F = PV3F_FLAMES, wind = 0.38, fk = bd2Flick(t, 7, 1.4);
     pv3fNightSky(ctx, t);
-    // the far skyline: low blue-black blocks and a broken tower, behind everything
-    const r = rngFrom(5151); for (let i = 0; i < 9; i++) { const x0 = -60 + i * 135 + 20 * r(), w = 110 + 80 * r(), top = 640 + 70 * r(); pv3fRuin(ctx, x0, x0 + w, top, 1300, 600 + i, '#1a1c2e', '#14141f', { t, cols: 3, glow: 0.08 }); }
-    // smoke columns from every fire, leaning with the wind
-    F.forEach((p, i) => pwWarColumn(ctx, t, { x: p[0], y: p[1] - 40, h: 620 + 160 * hash(i * 2.2), w: 70 + 30 * (p[2] + 1), lean: 220, seed: 640 + i, speed: 0.04, a: 0.62, cl: '#8a5038', cm: '#3a2c34', cd: '#15161f', n: 8 }));
-    // the fires on their ruins, far (high on screen) first
+    // the far town: low blue-black blocks, a church tower without its spire
+    const r = rngFrom(5151);
+    for (let i = 0; i < 9; i++) { const x0 = -80 + i * 140 + 20 * r(), w = 120 + 70 * r(), top = 650 + 60 * r(); pv3fBlock(ctx, x0, x0 + w, top, 1300, 600 + i, '#1c1e30', '#121220', { t, glow: 0.06, roof: r() < 0.5 ? 'gable' : 'flat', litK: 0.3 }); }
+    pv3fBlock(ctx, 640, 720, 520, 1300, 690, '#1c1e30', '#121220', { t, glow: 0, brk: 1, litK: 0.3 });
+    // smoke columns from every fire, leaning with the wind (thin, dark, lit from below)
+    F.forEach((p, i) => pwWarColumn(ctx, t, { x: p[0] + 10, y: p[1] - 50, h: 560 + 160 * hash(i * 2.2), w: 60 + 26 * (p[2] + 1), lean: 200, seed: 640 + i, speed: 0.04, a: 0.4, cl: '#6a3e34', cm: '#2c2430', cd: '#121320', n: 7 }));
+    // the fires: each burns out of the top of a house; the fire is drawn first so the roofline cuts its base
     const order = F.map((p, i) => i).sort((a, b) => F[a][1] - F[b][1]);
     for (const i of order) {
-        const p = F[i], near = clamp((p[1] - 740) / 160), s = 0.62 + 0.42 * near, w = 150 + 70 * near + 40 * hash(i * 9.1), top = p[1] + 26 * s;
-        const c0 = ttHex(mix('#2a2234', '#3a2224', near)), c1 = ttHex(mix('#16141f', '#1a1218', near));
-        pv3fRuin(ctx, p[0] - w * (0.35 + 0.3 * hash(i * 3.3)), p[0] + w * (0.65 - 0.3 * hash(i * 3.3)), top, 1320, 700 + i, c0, c1, { t, cols: 3, glow: 0.22, lit: [p[0], p[0] + w], litK: 0.6 + 0.4 * near });
+        const p = F[i], near = clamp((p[1] - 740) / 160), s = 0.6 + 0.4 * near, w = 170 + 60 * near + 30 * hash(i * 9.1), top = p[1] + 34 * s, off = 0.3 + 0.4 * hash(i * 3.3);
         pv3fFire(ctx, p[0], p[1], s, t, i + 1, wind, 1);
+        const c0 = ttHex(mix('#2e2636', '#40262a', near)), c1 = ttHex(mix('#17151f', '#1c1318', near));
+        pv3fBlock(ctx, p[0] - w * off, p[0] + w * (1 - off), top, 1320, 700 + i, c0, c1, { t, glow: 0.1, roof: 'flat', brk: i % 2 ? 1 : -1, lit: [p[0], p[0] + (i < 3 ? -w : w)], litK: 0.8 + 0.4 * near });
+        // flames still licking over the broken roofline in front
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, p[0], top + 4, 70 * s, '#ffb060', 0.5 * bd2Flick(t, i + 5, 1.6)); ctx.restore();
     }
-    // the street: rubble down both sides, the road wet with the fires in it
-    ctx.fillStyle = lg(ctx, 0, 1290, 0, H, [[0, '#2a1c1e'], [0.4, '#1a1418'], [1, '#0c0a10']]); ctx.fillRect(-200, 1290, W + 400, H);
-    ctx.save(); ctx.beginPath(); ctx.ellipse(560, 1520, 420, 110, 0, 0, TAU); ctx.clip(); ctx.fillStyle = '#141826'; ctx.fillRect(0, 1380, W, 300);
-    for (const p of F) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(p[0], 1300 + (1300 - p[1]) * 0.45 + 120); ctx.scale(1, -0.45); glow(ctx, 0, 0, 90, '#ff8a3a', 0.35 * fk); ctx.fillStyle = 'rgba(255,170,80,0.28)'; ctx.fillRect(-6, -20 + 6 * Math.sin(t * 3 + p[0]), 12, 60); ctx.restore(); }
+    // the street: a wide cobbled road toward a far square; the wet stones hold the fires
+    const VP = [540, 1180];
+    ctx.fillStyle = lg(ctx, 0, 1290, 0, H, [[0, '#2a1e22'], [0.35, '#1a1418'], [1, '#0c0a10']]); ctx.fillRect(-200, 1290, W + 400, H);
+    ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 2; for (let i = -12; i <= 12; i++) { ctx.beginPath(); ctx.moveTo(VP[0] + i * 40, 1300); ctx.lineTo(VP[0] + i * 190, H + 40); ctx.stroke(); }
+    for (let k = 0; k < 14; k++) { const yy = 1300 + Math.pow(k / 13, 1.8) * 640; ctx.beginPath(); ctx.moveTo(-100, yy); ctx.lineTo(W + 100, yy); ctx.stroke(); }
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (const p of F) { const near = clamp((p[1] - 740) / 160); for (let j = 0; j < 5; j++) { const yy = 1330 + j * 70 + 30 * near, a = 0.16 * (1 - j / 5) * (0.6 + 0.4 * Math.sin(t * 5 + j + p[0])); ctx.fillStyle = col('#ff8a3a', a * fk); ctx.fillRect(p[0] - 14 + 6 * Math.sin(t * 3 + j * 2), yy, 28, 26); } glow(ctx, p[0], 1360, 90, '#ff7a2a', 0.18 * fk); }
     ctx.restore();
-    const rr = rngFrom(5252); for (let i = 0; i < 60; i++) { const side = i % 2 ? 1 : -1, d = rr(), x = 540 + side * (260 + 400 * d + 60 * rr()), y = 1300 + 600 * d * d + 40 * rr(), sz = 10 + 50 * d * rr();
-        ctx.fillStyle = ttHex(mix('#2c2226', '#120e14', d)); ctx.beginPath(); ctx.moveTo(x - sz, y); ctx.lineTo(x - sz * 0.4, y - sz * 0.7); ctx.lineTo(x + sz * 0.6, y - sz * 0.5); ctx.lineTo(x + sz, y); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = 'rgba(255,130,60,0.25)'; ctx.fillRect(x - sz * 0.4, y - sz * 0.7, sz, 3); }
-    // the near walls framing the street, dark, their edges catching the firelight
-    pv3fRuin(ctx, -220, 120, 260, 2000, 781, '#18121a', '#0a080c', { t, cols: 2, glow: 0.12, lit: [120, -60], litK: 0.7 });
-    pv3fRuin(ctx, 960, 1300, 360, 2000, 782, '#18121a', '#0a080c', { t, cols: 2, glow: 0.1, lit: [960, 1140], litK: 0.7 });
+    // rubble on both sides of the road
+    const rr = rngFrom(5252); for (let i = 0; i < 70; i++) { const side = i % 2 ? 1 : -1, d = rr(), x = 540 + side * (250 + 420 * d + 60 * rr()), y = 1300 + 620 * d * d + 40 * rr(), sz = 10 + 46 * d * (0.5 + rr());
+        ctx.fillStyle = ttHex(mix('#3a2a2a', '#140e14', d)); ctx.beginPath(); ctx.moveTo(x - sz, y); ctx.lineTo(x - sz * 0.5, y - sz * 0.6); ctx.lineTo(x + sz * 0.4, y - sz * 0.7); ctx.lineTo(x + sz, y); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(255,140,70,0.3)'; ctx.fillRect(x - sz * 0.5, y - sz * 0.66, sz * 0.9, 2.5); }
+    // near rubble mounds out of focus at the bottom corners, rimmed by the fire
+    soft(ctx, 'pv3f4fg', 4, x => { for (const [mx, my, rw, rh] of [[150, 1880, 420, 260], [960, 1900, 380, 230], [560, 2010, 300, 140]]) { const rq = rngFrom(mx), pts = []; for (let i = 0; i <= 10; i++) { const a = Math.PI * (1 - i / 10); pts.push([mx + Math.cos(a) * rw * (0.8 + 0.3 * rq()), my - Math.sin(a) * rh * (0.75 + 0.35 * rq())]); }
+        x.fillStyle = '#0c080c'; pwWarPoly(x, pts); x.fill(); x.strokeStyle = 'rgba(255,130,60,0.45)'; x.lineWidth = 4; x.beginPath(); pts.slice(2, 8).forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke(); } });
+    // the near houses framing the street, dark, their inner edges catching the firelight
+    pv3fBlock(ctx, -260, 150, 300, 2000, 781, '#1a1218', '#08060a', { t, glow: 0, brk: 1, lit: [150, 0], litK: 0.45 });
+    pv3fBlock(ctx, 940, 1340, 380, 2000, 782, '#1a1218', '#08060a', { t, glow: 0.04, brk: -1, lit: [940, 1080], litK: 0.45 });
 }
 shot(PV3F_T.fire, PV3F_T.conf, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1, r: 0 }], [dur, { x: 6, y: -24, z: 1.06, r: -0.004 }, u => u]]), fk = bd2Flick(t, 3, 1.5);
@@ -437,3 +460,65 @@ shot(PV3F_T.fire, PV3F_T.conf, (ctx, lt, t, dur) => {
     // the bridge: for 3 frames the candle-gold still sits inside each fire
     pv3fBridge(ctx, lt, PV3F_FLAMES.map(p => [p[0], p[1], 90]), '#ffd890', 1, 0.05);
 }, { post: { grade: 'rgba(255,110,50,0.16)', vig: 0.95, grain: 0.085, bloom: 0.2 }, name: 'F4 match cut: the seven flames become fires along the street at night' });
+
+// ============================================================================ F5 / F6 · confetti -> ash (27.692-29.538)
+// One particle field in screen space runs through both shots without a break: at the party the pieces are confetti,
+// after the cut on 28.615 the very same pieces, on the same paths, are ash. The father's face and the young soldier's
+// face sit at the same place and size: the same man, five years apart. Both watch one piece fall past (the hero).
+const PV3F_FACE = { cx: 540, cy: 840, s: 1.9, twist: -0.12 };
+function pv3fFlakeField() {
+    if (pv3fFlakeField.c) return pv3fFlakeField.c;
+    const r = rngFrom(2828), P = [];
+    for (let i = 0; i < 74; i++) { const d = Math.pow(r(), 1.1); P.push({ x0: -60 + r() * 1200, y0: -900 + r() * 2600, d, v: 60 + 120 * d, sw: 20 + 50 * r(), ph: r() * TAU, fl: 1.2 + 2 * r(), sz: 8 + 26 * d * d + 4 * r(), c: Math.floor(r() * 6), k: r(), rot: r() * TAU }); }
+    P.push({ hero: 1, x0: 215, y0: 420, d: 0.78, v: 140, sw: 34, ph: 1.2, fl: 1.6, sz: 19, c: 0, k: 0.1, rot: 0.5 });
+    return pv3fFlakeField.c = P;
+}
+function pv3fFlakePos(p, tt) { const y = p.y0 + p.v * tt, yy = p.hero ? y : ((y + 300) % 2300 + 2300) % 2300 - 300; return [p.x0 + p.sw * Math.sin(tt * 0.6 + p.ph), yy]; }
+// ash: 0 confetti, 1 ash. Big near pieces stay off the face.
+function pv3fFlakes(ctx, t, ash, o = {}) {
+    const tt = t - PV3F_T.conf, F = PV3F_FACE;
+    ctx.save();
+    for (const p of pv3fFlakeField()) {
+        if (o.hero ? !p.hero : (p.hero || !!o.near !== (p.d > 0.82))) continue;
+        const [x, y] = pv3fFlakePos(p, tt), ex = (x - F.cx) / 250, ey = (y - (F.cy - 80)) / 320, keep = p.hero ? 1 : clamp((ex * ex + ey * ey - 0.6) / 0.6 + (1 - p.d) * 0.8);
+        if (keep <= 0.02 || y < -80 || y > H + 80) continue;
+        const flip = Math.cos(tt * p.fl + p.ph), sz = p.sz;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(p.rot + tt * (0.4 + p.k)); ctx.scale(1, 0.2 + 0.8 * Math.abs(flip)); ctx.globalAlpha = keep * (0.5 + 0.5 * p.d) * (o.a ?? 1);
+        if (!ash) { ctx.fillStyle = PT_ROOM_PARTY[p.c]; if (p.k < 0.65) ctx.fillRect(-sz, -sz * 0.6, sz * 2, sz * 1.2); else { ctx.beginPath(); ctx.arc(0, 0, sz * 0.8, 0, TAU); ctx.fill(); }
+            ctx.fillStyle = flip > 0 ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.12)'; ctx.fillRect(-sz, -sz * 0.6, sz * 2, sz * 0.4); }
+        else { const g = ['#d8d4cc', '#a9a6a2', '#6a6866', '#c8bca8', '#3e3c3e', '#e2dccf'][p.c];
+            ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-sz, -sz * 0.2); ctx.lineTo(-sz * 0.3, -sz * 0.62); ctx.lineTo(sz * 0.7, -sz * 0.45); ctx.lineTo(sz, sz * 0.24); ctx.lineTo(sz * 0.1, sz * 0.6); ctx.lineTo(-sz * 0.7, sz * 0.38); ctx.closePath(); ctx.fill();
+            if (p.k < 0.28 || p.hero) { ctx.strokeStyle = `rgba(255,140,60,${0.8 * (0.6 + 0.4 * Math.sin(tt * 7 + p.ph))})`; ctx.lineWidth = Math.max(1.5, sz * 0.14); ctx.stroke(); glow(ctx, 0, 0, sz * 2.2, '#ff8a3a', 0.25); } }
+        ctx.restore();
+    }
+    ctx.restore();
+}
+// the hero piece: where both men look
+function pv3fHero(t) { const p = pv3fFlakeField().find(q => q.hero); return pv3fFlakePos(p, t - PV3F_T.conf); }
+function pv3fLookAt(t, F) { const h = pv3fHero(t); return { lookX: clamp((h[0] - F.cx) / 420, -0.6, 0.6), lookY: clamp((h[1] - (F.cy - 120)) / 520, -0.55, 0.5) }; }
+const PV3F_F5_DAD = [[0, { browIn: 0.3, browUp: 0.25, wide: 0.08, jaw: 0.05, smile: 0.06, pallor: 0.18, yaw: -0.1, pitch: 0.02, roll: -0.02 }], [0.9, { browIn: 0.4, browUp: 0.3, jaw: 0.07, pitch: 0.05 }]];
+shot(PV3F_T.conf, PV3F_T.ash, (ctx, lt, t, dur) => {
+    const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.02, r: 0 }], [dur, { x: 0, y: 10, z: 1.06, r: 0 }, u => u]]), F = PV3F_FACE;
+    pv3PartyBg(ctx, cam, t, 'pv3f5bg', { warm: 0.42, blur: 8, depth: 0.45, dy: -240, sc: 1.35, room: { guests: [0, 1, 2, 3] } });
+    pv3fFlakes(ctx, t, 0);
+    const ex = Object.assign(azEx(PV3F_F5_DAD, lt, []), pv3fLookAt(t, F));
+    stCU(ctx, cam, { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.4), t, cx: F.cx, cy: F.cy, s: F.s, twist: F.twist, lean: 0, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 3.2), breathK: 0.5 });
+    soft(ctx, 'pv3f5near', 5, x => pv3fFlakes(x, t, 0, { near: 1 }));
+    pv3fFlakes(ctx, t, 0, { hero: 1 });
+    bd2Light(ctx, '#7c8296', [{ x: 200, y: 1400, r: 1100, c: '#ffc078', k: 0.5 * bd2Flick(t, 5, 0.7) }, { x: 760, y: 300, r: 1200, c: '#c8d4ec', k: 0.4 }], { bloom: false });
+}, { post: { grade: 'rgba(130,150,190,0.2)', vig: 0.92, grain: 0.08, bloom: 0.08 }, name: 'F5 confetti drifts past his still face, slow' });
+const PV3F_F6_S = [[0, { browIn: 0.55, browUp: 0.45, wide: 0.15, jaw: 0.1, open: 1.1, sweat: 0.3, yaw: -0.1, pitch: 0.02, roll: -0.02 }],
+    [PT_BB(15, 3) - PV3F_T.ash - 0.06, { blink: 0 }], [PT_BB(15, 3) - PV3F_T.ash, { blink: 1, browIn: 0.7 }, { shape: 'snap' }], [PT_BB(15, 3) - PV3F_T.ash + 0.1, { blink: 0, pitch: -0.07, browUp: 0.65, wide: 0.3 }, { shape: 'settle' }]];
+shot(PV3F_T.ash, PV3F_T.ribbon, (ctx, lt, t, dur) => {
+    const cam = camAt(lt, [[0, { x: 0, y: 10, z: 1.06, r: 0 }], [dur, { x: 0, y: 16, z: 1.1, r: 0 }, u => u]]), F = PV3F_FACE, up = pv3fSt(t, PT_BB(15, 3), PT_BB(15, 3) + 0.2);
+    pwBg(ctx, cam, t, 'pv3f6bg', { blur: 6, depth: 0.5, dy: 80, war: { dust: 0.2 } });
+    pv3fFlakes(ctx, t, 1);
+    const lk = pv3fLookAt(t, F), ex = Object.assign(azEx(PV3F_F6_S, lt, [0.3]), { lookX: lerp(lk.lookX, 0.05, up), lookY: lerp(lk.lookY, -0.5, up) });
+    stCU(ctx, cam, { P: PW_SOLDIER, ex, Lt: ptLt(PW_LT.dust, PW_LT.fire, 0.3), t, cx: F.cx, cy: F.cy, s: F.s, twist: F.twist, lean: 0, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 5), breathK: 0.9, head: { dx: 0, dy: -6 * up } });
+    soft(ctx, 'pv3f6near', 5, x => pv3fFlakes(x, t, 1, { near: 1 }));
+    pv3fFlakes(ctx, t, 1, { hero: 1 });
+    pwAsh(ctx, t, { n: 30, seed: 99, k: 0.5, pale: 1, avoid: [[F.cx, F.cy - 80, 260, 320]] });
+    pwDayLight(ctx, t, { px: F.cx, py: F.cy - 60, face: 0.18 });
+    // the colour of the party for the first 2 frames
+    if (lt < 0.035) { ctx.fillStyle = `rgba(255,210,150,${0.25 * (1 - lt / 0.035)})`; ctx.fillRect(0, 0, W, H); }
+}, { post: { grade: PW_GRADE, vig: 0.88, grain: 0.08, bloom: 0.1 }, name: 'F6 match cut: the same pieces fall as ash over the young soldier' });

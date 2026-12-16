@@ -153,15 +153,29 @@ function ptBalloonLoop(ctx, x, y, w, rot, o = {}) {
     ctx.strokeStyle = 'rgba(60,30,16,0.35)'; ctx.lineWidth = 8; rib(3, 5); ctx.stroke();
     ctx.strokeStyle = '#3a1410'; ctx.lineWidth = 7.5; rib(0, 0); ctx.stroke(); ctx.strokeStyle = '#e0453a'; ctx.lineWidth = 4.5; rib(0, 0); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,200,180,0.6)'; ctx.lineWidth = 1.4; rib(0, -1.2); ctx.stroke();
-    // the torn skin: five limp, uneven petals of rubber spreading from the lip toward where the hand was, one folded under
-    const PET = [[-1.02, 48, 15], [-0.52, 94, 23], [-0.08, 60, 19], [0.4, 100, 27], [0.92, 44, 14]];
-    const petal = (a, L, wd, g) => { const c = Math.cos(a), sn = Math.sin(a), ox = 6, oy = Math.sin(a) * hw * 0.85, tx = ox + c * L, ty = oy + sn * L * 0.55;
-        ctx.beginPath(); ctx.moveTo(ox, oy - wd - g); ctx.bezierCurveTo(ox + c * L * 0.4, oy - wd * 1.1 - g + sn * L * 0.2, tx - c * 14, ty - wd * 0.4 - g, tx + c * g, ty + g * sn);
-        ctx.bezierCurveTo(tx - c * 18, ty + wd * 0.5 + g, ox + c * L * 0.45, oy + wd * 1.05 + g + sn * L * 0.2, ox, oy + wd + g); ctx.closePath(); };
-    for (const [a, L, wd] of PET) { petal(a, L, wd, 2.5); ctx.fillStyle = '#3a0c0a'; ctx.fill(); }
-    PET.forEach(([a, L, wd], i) => { petal(a, L, wd, 0); ctx.fillStyle = lg(ctx, 0, -hw, 0, hw, i === 1 ? [[0, '#9a1c14'], [1, '#6a100c']] : [[0, '#e0402f'], [0.5, '#c42a20'], [1, '#8a1810']]); ctx.fill();
-        const c = Math.cos(a), sn = Math.sin(a), oy = Math.sin(a) * hw * 0.85; ctx.strokeStyle = 'rgba(80,8,8,0.5)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(14, oy); ctx.quadraticCurveTo(14 + c * L * 0.5, oy + sn * L * 0.3 + 5, 6 + c * L * 0.85, oy + sn * L * 0.47); ctx.stroke(); });
-    ctx.fillStyle = 'rgba(255,200,180,0.4)'; ctx.beginPath(); ctx.ellipse(40, -20, 18, 4, -0.2, 0, TAU); ctx.ellipse(44, 30, 14, 3.5, 0.2, 0, TAU); ctx.fill();
+    // the burst skin (round 5): three crumpled, shiny, irregular scraps of rubber hanging off the lip and the knot and sagging
+    // onto the cloth toward where the hand was; thin translucent torn edges, darker folds, soft specular highlights
+    const SCR = [{ c: [46, -10], r: [46, 40], a: 0.25, s: 11, fold: [[12, -36, 34, -22, 50, -40], [20, -4, 48, 2, 78, -12], [40, -30, 60, -18, 82, -30], [30, 14, 52, 20, 70, 10]] },
+                 { c: [30, 40], r: [32, 22], a: -0.4, s: 23, fold: [[10, 32, 28, 44, 52, 40], [24, 52, 38, 56, 50, 58]] },
+                 { c: [84, 20], r: [26, 20], a: 0.6, s: 37, fold: [[70, 10, 84, 22, 100, 18]] }];
+    const scrap = (S, g) => { const n = 22, pts = []; for (let i = 0; i < n; i++) { const th = i / n * TAU, far = Math.max(0, Math.cos(th));
+            const tear = far > 0.55 && (i + S.s) % 5 === 0 ? -0.2 : far > 0.55 && (i + S.s) % 5 === 2 ? 0.1 : 0;   // a couple of torn notches on the far side
+            const rr = 1 + 0.26 * noise1(i * 0.9, S.s) + 0.08 * noise1(i * 2.3, S.s + 5) + tear, x0 = Math.cos(th) * S.r[0] * rr, y0 = Math.sin(th) * S.r[1] * rr, ca2 = Math.cos(S.a), sa2 = Math.sin(S.a);
+            pts.push([S.c[0] + (x0 * ca2 - y0 * sa2) * (1 + g / 40), S.c[1] + (x0 * sa2 + y0 * ca2) * (1 + g / 40)]); }
+        ctx.beginPath(); const mid = i => { const p0 = pts[i % n], p1 = pts[(i + 1) % n]; return [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]; }; let m = mid(n - 1); ctx.moveTo(m[0], m[1]);
+        for (let i = 0; i < n; i++) { const q = pts[i]; m = mid(i); ctx.quadraticCurveTo(q[0], q[1], m[0], m[1]); } ctx.closePath(); };
+    { const dn1 = pwDown(ctx); ctx.save(); ctx.filter = 'blur(3px)'; ctx.translate(dn1[0] * 6 + 2, dn1[1] * 6); for (const S of SCR) { scrap(S, 2); ctx.fillStyle = 'rgba(60,14,8,0.35)'; ctx.fill(); } ctx.restore(); }
+    SCR.forEach((S, i) => {
+        scrap(S, 3); ctx.fillStyle = 'rgba(232,96,78,0.42)'; ctx.fill();                                          // the thin, see-through torn margin
+        ctx.strokeStyle = 'rgba(90,14,10,0.55)'; ctx.lineWidth = 1.4; ctx.stroke();
+        scrap(S, -4); ctx.fillStyle = lg(ctx, S.c[0] - S.r[0], S.c[1] - S.r[1], S.c[0] + S.r[0], S.c[1] + S.r[1], [[0, '#e34634'], [0.45, '#c8271d'], [1, '#86150f']]); ctx.fill();
+        ctx.save(); scrap(S, -4); ctx.clip();
+        for (const f of S.fold) { ctx.strokeStyle = 'rgba(96,10,8,0.55)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(f[0], f[1]); ctx.quadraticCurveTo(f[2], f[3], f[4], f[5]); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,150,130,0.45)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(f[0], f[1] - 5); ctx.quadraticCurveTo(f[2], f[3] - 5, f[4], f[5] - 5); ctx.stroke(); }
+        ctx.filter = 'blur(2.5px)'; ctx.fillStyle = 'rgba(255,236,226,0.75)'; ctx.beginPath(); ctx.ellipse(S.c[0] - S.r[0] * 0.2, S.c[1] - S.r[1] * 0.35, S.r[0] * 0.32, S.r[1] * 0.12, S.a - 0.15, 0, TAU); ctx.fill();
+        ctx.fillStyle = 'rgba(255,220,210,0.35)'; ctx.beginPath(); ctx.ellipse(S.c[0] + S.r[0] * 0.25, S.c[1] + S.r[1] * 0.2, S.r[0] * 0.4, S.r[1] * 0.25, S.a, 0, TAU); ctx.fill();
+        ctx.filter = 'none'; ctx.fillStyle = 'rgba(255,250,245,0.9)'; ctx.beginPath(); ctx.ellipse(S.c[0] - S.r[0] * 0.28, S.c[1] - S.r[1] * 0.38, 3.2 + i, 1.6, S.a - 0.15, 0, TAU); ctx.fill();
+        ctx.restore(); });
     // the rolled lip: a glossy red loop the width and bow of the band
     const lip = (g) => { ctx.beginPath(); ctx.moveTo(-9 - g, -hw - g); ctx.quadraticCurveTo(-9 + bow, 0, -9 - g, hw + g); ctx.quadraticCurveTo(0, hw + 6 + g, 9 + g, hw + g); ctx.quadraticCurveTo(9 + bow + g, 0, 9 + g, -hw - g); ctx.quadraticCurveTo(0, -hw - 6 - g, -9 - g, -hw - g); ctx.closePath(); };
     lip(2.5); ctx.fillStyle = '#3a0c0a'; ctx.fill();
@@ -299,7 +313,10 @@ function pwGripPt(H) { return [H.x + Math.cos(H.ang) * 118 * H.s, H.y + Math.sin
 function pwWristFor(G, ang, hs = 1) { return [G[0] - Math.cos(ang) * 118 * hs, G[1] - Math.sin(ang) * 118 * hs]; }
 shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
     const b = BM.beat, BUMP = b, SNAP = 2 * b, TAKE = 3 * b;   // 0.4615, 0.923, 1.385 (6.000, 6.461, 6.923)
-    const cam = stCam([[0, { x: -10, y: 10, z: 1.0, r: 0.003 }], [0.7, { x: -4, y: 18, z: 1.01, r: 0.002 }], [1.25, { x: 4, y: 78, z: 1.07, r: 0 }], [dur, { x: 8, y: 70, z: 1.08, r: 0 }]], lt, t, 0.003);
+    // round 5: a cut on the snap (6.461) to a close two-shot, about 1.7x: the hands and the snapped bar sit above the caption
+    // band, both mouths at the frame edges; the camera follows the offered half from his chest to the hand-off at 6.923
+    const cam = stCam([[0, { x: -10, y: 10, z: 1.0, r: 0.003 }], [0.7, { x: -4, y: 18, z: 1.01, r: 0.002 }], [SNAP - 0.001, { x: -2, y: 24, z: 1.015, r: 0.001 }],
+        [SNAP, { x: 150, y: 528, z: 1.72, r: 0 }, () => 1], [TAKE - 0.03, { x: 30, y: 532, z: 1.76, r: 0 }], [dur, { x: 22, y: 536, z: 1.79, r: 0 }]], lt, t, 0.003);
     pwBg(ctx, cam, t, 'w2bg', { blur: 2.5, sc: 1.3, dx: -60, dy: -280, depth: 0.5, war: { dust: 0.3 } });
     layer(ctx, cam, 0.75, () => pwSmoke(ctx, t, { y: 600, h: 600, a: 0.3, seed: 9 }));
     // the friend walks in from the right (footfalls on the beats), then bumps the soldier's shoulder with his own
@@ -621,7 +638,7 @@ PT_LAB.reach3 = (ctx, t, a) => { for (const k in PW_R3_TUNE) delete PW_R3_TUNE[k
 // C · THE PRESENT (from bar 7, 12.923 s). Match cut: the same hand, the same camera, now on the birthday tablecloth.
 // ============================================================================
 shot(PT_T.table, PT_T.mia, (ctx, lt, t, dur) => {
-    const u = lt / dur, warm = lerp(0.3, 0.62, smooth(u)), cam = stCam([[0, { x: 120, y: 14, z: 1.07, r: 0 }], [0.62, { x: 12, y: 2, z: 1.09, r: 0 }], [dur, { x: 0, y: 0, z: 1.1, r: 0 }, u => u]], lt, t, 0.003);
+    const u = lt / dur, warm = lerp(0.3, 0.62, smooth(u)), cam = stCam([[0, { x: 120, y: 14, z: 1.07, r: 0 }], [0.55, { x: 58, y: 6, z: 0.995, r: 0 }], [dur, { x: 55, y: 4, z: 1.0, r: 0 }, u => u]], lt, t, 0.003);   // round 5: settles wide enough for the fist AND the whole balloon
     ptPartyBg(ctx, cam, t, 'c1bg', { warm, blur: 7, depth: 0.5, dy: -300, room: { guests: [0, 1, 2] } });
     layer(ctx, cam, 1, () => {
         ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000, edge: 2600 });   // the table fills the frame: no hanging cloth under the hand
