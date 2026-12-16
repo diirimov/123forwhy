@@ -734,7 +734,9 @@ shot(PV3F_T.conf, PV3F_T.ash, (ctx, lt, t, dur) => {
     pv3PartyBg(ctx, cam, t, 'pv3f5bg', { warm: 0.42, blur: 8, depth: 0.45, dy: -240, sc: 1.35, room: { guests: [0, 1, 2, 3] } });
     pv3fFlakes(ctx, t, 0);
     const ex = Object.assign(azEx(PV3F_F5_DAD, lt, []), pv3fLookAt(t, F));
-    stCU(ctx, cam, { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.4), t, cx: F.cx, cy: F.cy, s: F.s, twist: F.twist, lean: 0, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 3.2), breathK: 0.5 });
+    // V4: alive but far away: one slow, heavy blink (0.42-0.68), a held breath let out unevenly, a slight head drift late
+    { const d = lt - 0.42; if (d > 0 && d < 0.26) ex.blink = Math.max(ex.blink || 0, Math.sin(Math.PI * Math.min(1, d / 0.26)) ** 0.7); const dv = pv3fDart(t, 51, 0.05); ex.lookX = (ex.lookX || 0) + dv[0] * 0.6; ex.lookY = (ex.lookY || 0) + dv[1]; }
+    stCU(ctx, cam, { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.4), t, cx: F.cx, cy: F.cy, s: F.s, twist: F.twist, lean: 0, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 3.2 + 0.7 * Math.sin(lt * 1.9)), breathK: 0.6, head: { dx: 3 * pv3fSt(lt, 0.5, 0.9) + 1.5 * Math.sin(lt * 2.3), dy: 2 * Math.sin(lt * 3.2) } });
     soft(ctx, 'pv3f5near', 5, x => pv3fFlakes(x, t, 0, { near: 1 }));
     pv3fFlakes(ctx, t, 0, { hero: 1 });
     bd2Light(ctx, '#7c8296', [{ x: 200, y: 1400, r: 1100, c: '#ffc078', k: 0.5 * bd2Flick(t, 5, 0.7) }, { x: 760, y: 300, r: 1200, c: '#c8d4ec', k: 0.4 }], { bloom: false });
@@ -1090,7 +1092,9 @@ shot(PV3F_T.r3, PV3F_T.r4, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.04, r: 0 }], [dur, { x: 0, y: 6, z: 1.1, r: 0 }, v => v]]), F = PV3F_FACE, fk = bd2Flick(t, 3, 1.8);
     pv3PartyBg(ctx, cam, t, 'pv3f9cbg', { warm: 0.3, blur: 9, depth: 0.45, dy: -240, sc: 1.35, room: { guests: [0, 1, 2, 3] } });
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, -60, 1200, 900, '#ff6a20', 0.35 * fk); ctx.restore();
-    stCU(ctx, cam, { P: PT_DAD, ex: azEx(PV3F_F9C_DAD, lt, []), Lt: Object.assign({}, PV3F_LT.fireOnDad, { k: PV3F_LT.fireOnDad.k * (0.9 + 0.25 * (fk - 1) * 4) }), t, cx: F.cx, cy: F.cy, s: F.s, twist: F.twist, lean: 0, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 14), breathK: 2 });
+    // V4: the eyes dart (hunting the fire), the head follows a beat late; the breath fast and catching
+    const ex9 = azEx(PV3F_F9C_DAD, lt, []), dv = pv3fDart(t * 1.8, 77, 0.16), dl = pv3fDart(t * 1.8 - 0.12, 77, 0.16); ex9.lookX += dv[0]; ex9.lookY = (ex9.lookY || 0) + dv[1]; ex9.yaw += 0.25 * dl[0];
+    stCU(ctx, cam, { P: PT_DAD, ex: ex9, head: { dx: 4 * dl[0] / 0.16, dy: 0 }, Lt: Object.assign({}, PV3F_LT.fireOnDad, { k: PV3F_LT.fireOnDad.k * (0.9 + 0.25 * (fk - 1) * 4) }), t, cx: F.cx, cy: F.cy, s: F.s, twist: F.twist, lean: 0, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 14 + 1.2 * Math.sin(lt * 5)), breathK: 2 });
     pwWarAsh(ctx, t, { n: 16, seed: 777, k: 0.8, wind: 50, embers: 6, avoid: [[F.cx, F.cy - 80, 250, 300]] });
     bd2Light(ctx, '#3a4258', [{ x: -40, y: 1100, r: 1400, c: '#ff8a3a', k: 0.9 * fk }, { x: 900, y: 300, r: 1100, c: '#8aa0d0', k: 0.4 }], { bloom: false });
 }, { post: { grade: 'rgba(255,120,60,0.14)', vig: 0.95, grain: 0.085, bloom: 0.12 }, name: 'F9c firelight on his face in the room' });
@@ -1201,22 +1205,86 @@ shot(PV3F_T.look, PV3F_T.hand, (ctx, lt, t, dur) => {
         glow(ctx, 760, 520, 600, '#fff0d0', 0.4 * close); }
 }, { post: { grade: 'rgba(255,190,110,0.22)', vig: 0.86, grain: 0.07, bloom: 0.2 }, name: 'F10 match cut: the friend\'s last look back in the dust, gold rim, the hand raised' });
 
-// ============================================================================ F11 · the two hands, gold now -> Mia's hand (35.077-36.923)
-// a 35.077: the hands in the dust as at 11.5 s, the same lens, but in the gold of the memory: the soldier's fingertips
-//   creep toward his friend's open hand and stop short.
-// b 36.000 MATCH CUT: the birthday tablecloth (the C1 framing): the father's fist gripping the cloth where the soldier's
-//   hand was, and where the friend's hand lay, Mia's small hand, palm down, reaching toward his fist. It does not touch.
-//   Hold. (The ending continues from here at 36.923.)
+// ============================================================================ F11 · HIS POV: the friend reaches for him -> MATCH CUT: Mia's hand (35.077-36.923)
+// V4 (user note, priority 2): the father's subjective view. a 35.077: out of F10's dust, low and close, his friend
+//   reaches straight toward the lens: the forearm foreshortened, the open hand large, the red band on the wrist, his face
+//   soft behind it in the dust, eyes on us. The view drifts and breathes; the dust thickens.
+// b 36.000 MATCH CUT: the same hand position, size and angle become Mia's small hand reaching toward her father across
+//   the tablecloth (her yellow cuff where the band was), the warm room behind, her face soft behind her hand: happy,
+//   turning uncertain. The ending takes over at 36.923 (see pv3fMiaReachScene below).
+// one reach for both: the same wrist screen point, lens and hand angle. sc < 1 shrinks the hand geometry and the world
+// by sc and raises the view scale by 1/sc, so the screen silhouette stays where it was, only the hand is a child's.
+const PV3F_REACH = { wx: 340, wy: 800, k: 24, f: 40, a: 0.8, tl: 0.3 };
+function pv3fReachRig(t, o = {}) {
+    const R = Object.assign({}, PV3F_REACH, o), sc = R.sc ?? 1, tl = R.tl, a = R.a, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tl), st = Math.sin(tl);
+    const V = azbView({ az: 0, el: 0, f: R.f * sc, s: R.k / sc, x: R.wx + (R.dx || 0), y: R.wy + (R.dy || 0) });
+    // fingers up and toward the lens (a), the back away from us; leaned outward by tl
+    const rz = v => [v[0] * ct - v[1] * st, v[0] * st + v[1] * ct, v[2]], F = rz([0, ca, sa]), T = rz([1, 0, 0]), B = rz([0, sa, -ca]);      // his RIGHT hand (screen left), thumb to screen right
+    const at = [0, 0, (R.z || 0) * sc], base = [[F[0], T[0], B[0]], [F[1], T[1], B[1]], [F[2], T[2], B[2]]];
+    const PL = sc === 1 ? pwH3Place(V, { at, base, mirror: true }) : pv3fPlaceScaled(V, { at, base, mirror: true }, sc);
+    // the elbow: behind the wrist (ez cm), placed on screen part way to the shoulder (R.elb = screen point) if given
+    const ez = ((R.ez ?? -24) + (R.z || 0)) * sc; let E = [(R.ex ?? 7) * sc, (R.ey ?? -9) * sc, ez];
+    if (R.elb) { const kk = V.f / (V.f - ez) * V.s; E = [(R.elb[0] - V.o.x) / kk, -(R.elb[1] - V.o.y) / kk, ez]; }
+    return { V, PL, E, sc };
+}
+// the reaching hand pose: open, fingers a little curled toward us; w = a slow searching flex (0..1)
+function pv3fReachPose(w, kid) {
+    const f = (b, i) => b + 0.06 * w * (1 + 0.15 * i);
+    return pwH3Pose({ flex: [0, 1, 2, 3].map(i => [f(0.14 + 0.03 * i, i), f(0.2 + 0.02 * i, i), f(0.1 + 0.01 * i, i)]), spread: kid ? 0.03 : 0.07,
+        th: { abd: 0.45, flex: [0.16, 0.24, 0.16], palm: 0.3, len: kid ? 0.9 : 1 } });
+}
+// draws the hand, the forearm and the sleeve to the shoulder (sh = screen point), and the band or the cuff
+function pv3fReachDraw(ctx, t, G, H, o) {
+    const V = G.V, PL = G.PL, Wr = V.P(PL.m([-0.4, 0, -0.1])), Ep = V.P(G.E), kid = G.sc !== 1;
+    // the upper arm (farthest), then the forearm sleeve; the hand over both
+    if (o.sh) pwSleeve(ctx, o.sleeve, Ep[0], Ep[1], (kid ? 3.4 : 5.0) * Ep[3] * G.sc, o.sh[0], o.sh[1], o.shR, -1, { seed: kid ? 61 : 24, dust: kid ? 0 : 0.5 });
+    pv3HandDraw(ctx, V, { H, PL }, { skin: o.skin, rim: o.rim, rs: kid ? 0.64 : undefined, forearm: { elbow: G.E, len: 0.45, r0: kid ? 1.7 : 2.5, r1: kid ? 2.2 : 3.3 }, light: o.light || [0.5, -0.85] });
+    const sv = kid ? 0.16 : 0.32, M_ = [lerp(Wr[0], Ep[0], sv), lerp(Wr[1], Ep[1], sv)], km = lerp(Wr[3], Ep[3], sv), an = Math.atan2(Wr[1] - Ep[1], Wr[0] - Ep[0]);
+    pwSleeve(ctx, o.sleeve, M_[0], M_[1], (kid ? 2.5 : 4.0) * km * G.sc, Ep[0], Ep[1], (kid ? 3.0 : 4.6) * Ep[3] * G.sc, -1, kid ? { cuff: true, seed: 41, dust: 0 } : { roll: true, seed: 23, dust: 0.5 });
+    if (!kid) { const bw = lerp(Wr[0], Ep[0], 0.12), bh = lerp(Wr[1], Ep[1], 0.12); pwWristband(ctx, bw, bh, 6.2 * lerp(Wr[3], Ep[3], 0.12), an, { t, dust: 0.25, knot: 0.2, len: 0.5 }); }
+    return { Wr, Ep };
+}
+// the face behind the hand (both shots): screen point and size
+const PV3F_REACH_FACE = { cx: 720, cy: 600, s: 1.08 };
+const PV3F_F11A_F = [[0, { smile: 0.3, cheek: 0.2, browUp: 0.55, browIn: 0.25, lookX: -0.18, lookY: 0.12, yaw: 0.16, pitch: -0.06, roll: -0.1 }],
+    [0.3, { smile: 0.42, cheek: 0.3, browUp: 0.5, browIn: 0.15, lookX: -0.25, lookY: 0.1, roll: -0.12 }, { shape: 'settle' }],
+    [0.52, { blink: 1 }, { shape: 'snap' }], [0.62, { blink: 0, smile: 0.46, squint: 0.15 }],
+    [0.92, { smile: 0.4, browUp: 0.6, browIn: 0.3, lookX: -0.22, lookY: 0.14 }, { shape: 'settle' }]];
 shot(PV3F_T.hand, PV3F_T.mia, (ctx, lt, t, dur) => {
-    const cam = camAt(lt, [[0, { x: 0, y: -16, z: 1.03, r: 0 }], [dur, { x: 0, y: 0, z: 1.0, r: 0 }, v => v]]);
-    layer(ctx, cam, 1, () => pwR3Scene(ctx, t, 0.45 + 0.75 * lt / dur, 1.385));
-    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,176,80,0.6)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-    bd2Light(ctx, '#a08670', [{ x: 900, y: 500, r: 1300, c: '#ffe0b0', k: 0.6 }, { x: 380, y: 900, r: 1000, c: '#ffd8a8', k: 0.35 }], { bloom: false });
-    glow(ctx, 900, 420, 600, '#fff0d0', 0.3);
-    pwAsh(ctx, t, { n: 46, calm: 0.4, pale: 1 });
+    // his eyes: a slow drift and the rise and fall of his breathing; nothing jerks
+    const br = Math.sin(lt * 5.2 + 0.4), cam = camAt(lt, [[0, { x: -8, y: 10, z: 1.0, r: 0.03 }], [dur, { x: 6, y: -6, z: 1.035, r: 0.018 }, v => v]]);
+    cam.y += 7 * br; cam.z += 0.006 * br; cam.x += 4 * (noise1(t * 0.9, 7) - 0.5);
+    const thick = pv3fSt(lt, 0.2, dur + 0.1), F = PV3F_REACH_FACE;
+    layer(ctx, cam, 0.5, () => pwWarDustScene(ctx, t, { clear: 0.55, part: 'back', calm: 0.7 }));
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,170,80,0.65)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    glow(ctx, 860, 380, 640, '#ffd8a0', 0.45); glow(ctx, 860, 380, 200, '#fff4d8', 0.5);
+    // the friend: low and close, soft behind his hand (a shallow focus on the hand)
+    const fx = F.cx + 6 * Math.sin(lt * 1.3), fy = F.cy + 5 * Math.sin(lt * 3.1 + 1), ex = azEx(PV3F_F11A_F, lt, []);
+    let shPt = null;
+    soft(ctx, 'pv3f11aface', 3, x => { stCU(x, cam, { P: PV3F_FRI, ex, Lt: PV3F_LT.sunset, t, cx: fx, cy: fy, s: F.s, twist: -0.12, lean: 0.04, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 4.6), breathK: 1 }); });
+    { const G = st2TorsoPts(PV3F_FRI, { twist: -0.12 }); shPt = st2Pt({ x: fx, y: fy + 300 * F.s, s: F.s, lean: 0.04 }, G.L.joint[0], G.L.joint[1]); }
+    // he lies low: a bank of dusty earth in front of his chest, out of focus
+    soft(ctx, 'pv3f11abank', 4, x => layer(x, cam, 1.05, () => { const r = rngFrom(1171); x.beginPath(); x.moveTo(-100, H + 100); x.lineTo(-100, 1080);
+        for (let i = 0; i <= 12; i++) { const px = -100 + i * 110, py = 1040 + 40 * Math.sin(i * 1.7) + 30 * r() + (i > 6 ? 20 : 0); x.quadraticCurveTo(px - 55, py - 30 * r(), px, py); }
+        x.lineTo(W + 100, H + 100); x.closePath(); x.fillStyle = lg(x, 0, 1000, 0, 1700, [[0, '#b08a62'], [0.3, '#8a6848'], [1, '#4a3424']]); x.fill();
+        for (let i = 0; i < 26; i++) { x.fillStyle = r() < 0.5 ? 'rgba(60,40,26,0.5)' : 'rgba(220,190,150,0.35)'; x.beginPath(); x.ellipse(r() * W, 1110 + r() * 700, 8 + 26 * r(), 4 + 10 * r(), 0, 0, TAU); x.fill(); } }));
+    // a veil of dust between his face and his hand, thickening
+    ctx.fillStyle = col('#d8b888', 0.12 + 0.3 * thick); ctx.fillRect(0, 0, W, H);
+    pwWarDrift(ctx, t, { y: 700, h: 1500, a: 0.35 + 0.35 * thick, n: 5, seed: 993, speed: 70, lumpy: 2, col: '#e6cc9c', colM: '#c4a678', colD: '#a08460', scale: 1.6, x0: -600, x1: 1700 });
+    // the hand, sharp: the arm comes out of the dust at his shoulder (in camera space, like the face)
+    layer(ctx, cam, 1, () => {
+        const reach = easeOut(clamp((lt + 0.25) / 0.7), 2), dx = 3 * Math.sin(lt * 2.3), dy = 4 * Math.sin(lt * 3.3 + 0.7);
+        const G = pv3fReachRig(t, { z: lerp(-5, 0, reach) + 2 * pv3fSt(lt, 0.3, dur), dx, dy, elb: [lerp(PV3F_REACH.wx + dx, shPt[0], 0.45) - 6, lerp(PV3F_REACH.wy + dy, shPt[1], 0.45) + 24] });
+        const H = pv3fReachPose(0.5 + 0.5 * Math.sin(lt * 4.1), false);
+        pv3fReachDraw(ctx, t, G, H, { skin: pwDusted(PW_SKIN_FRIEND, 0.15), rim: '#ffe0b0', sleeve: PW_FRIEND.sleeve, sh: shPt, shR: 70 * F.s });
+    });
+    pwWarAsh(ctx, t, { n: 36, seed: 2323, k: 0.7, wind: 14, embers: 0.4, calm: 0.6, pale: 1, avoid: [[440, 760, 260, 360]] });
+    bd2Light(ctx, '#8a6e5a', [{ x: 860, y: 380, r: 1400, c: '#ffe0b0', k: 0.7 }, { x: 420, y: 800, r: 700, c: '#ffd0a0', k: 0.35 }], { bloom: false });
+    // dust in front, thin and moving: thicker toward the cut, never over the hand's heart
+    soft(ctx, 'pv3f11afg', 5, x => pwWarDrift(x, t, { y: 1250, h: 1100, a: 0.25 + 0.35 * thick, n: 4, seed: 995, speed: 120, lumpy: 2, col: '#ecd6a8', colM: '#cdb084', colD: '#aa8e68', scale: 1.4, x0: -700, x1: 1800 }));
     // out of F10's dust: the gold veil thins over the first 0.25 s
-    const v = 1 - pv3fSt(lt, 0, 0.3); if (v > 0) { ctx.fillStyle = col('#d8b888', 0.85 * v); ctx.fillRect(0, 0, W, H); }
-}, { post: { grade: 'rgba(255,186,110,0.24)', vig: 0.9, grain: 0.08, bloom: 0.14 }, name: 'F11a the two hands in the dust, gold now' });
+    const v = 1 - pv3fSt(lt, 0, 0.28); if (v > 0) { ctx.fillStyle = col('#d8b888', 0.85 * v); ctx.fillRect(0, 0, W, H); }
+}, { post: { grade: 'rgba(255,186,110,0.24)', vig: 0.92, grain: 0.08, bloom: 0.16 }, name: 'F11a his POV: the friend reaches toward him through the dust' });
 // a hand placed like pwH3Place, its geometry scaled about the wrist (a child's hand)
 function pv3fPlaceScaled(V, o, sc) {
     const PL = pwH3Place(V, o), m = p => PL.m([p[0] * sc, p[1] * sc, p[2] * sc]);
@@ -1245,18 +1313,53 @@ function pv3fMiaHandScene(ctx, t, o = {}) {
     return { V, M, Sd };
 }
 window.pv3fMiaHandScene = pv3fMiaHandScene;
-shot(PV3F_T.mia, PV3F_T.end, (ctx, lt, t, dur) => {
-    const warm = lerp(0.5, 0.62, pv3fSt(lt, 0, 0.6)), cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: 10, y: 4, z: 1.03, r: 0 }, v => v]]);
-    ptPartyBg(ctx, cam, t, 'pv3f11bbg', { warm, blur: 7, depth: 0.5, dy: -300, room: { guests: [0, 1, 2] } });
+// ---- V4: the reach, present. window.pv3fMiaReachScene(ctx, t, o) draws the WHOLE F11b frame at time t (the ending can
+// keep calling it after 36.923): room, tablecloth, Mia soft behind her hand, her hand sharp.
+//   o.lt    seconds since the match cut (default t - 36.000)
+//   o.warm  room warmth 0..1 (default 0.62)
+//   o.ex    Mia's expression (an azEx-style object) to override the built-in "happy -> uncertain" (e.g. "Dad?")
+//   o.reach 0..1 how far her hand is held out (default 1; it draws back a little by itself as her smile goes, 36.42-36.92)
+//   o.cam   camera {x,y,z,r} (default: the slow push of F11b)
+// returns { cam, wrist: [x, y], face: {cx, cy, s} } (screen points) so a following shot can match.
+const PV3F_F11B_MIA = [[0, { smile: 0.85, cheek: 0.55, jaw: 0.1, browUp: 0.5, lookX: -0.2, lookY: 0.12, yaw: 0.12, pitch: -0.04, roll: -0.06 }],
+    [0.3, { smile: 0.7, cheek: 0.45, jaw: 0.06, browUp: 0.55, lookX: -0.24, lookY: 0.14 }, { shape: 'settle' }],
+    [0.55, { smile: 0.4, cheek: 0.2, jaw: 0.04, browUp: 0.7, browIn: 0.3, lookX: -0.22, lookY: 0.16, pitch: 0.02, roll: -0.08 }, { shape: 'settle' }],
+    [0.92, { smile: 0.18, cheek: 0.08, jaw: 0.05, browUp: 0.75, browIn: 0.45, lookX: -0.2, lookY: 0.16, pitch: 0.03, roll: -0.09 }, { shape: 'settle' }]];
+function pv3fMiaReachScene(ctx, t, o = {}) {
+    const lt = o.lt ?? (t - PV3F_T.mia), warm = o.warm ?? 0.62, F = PV3F_REACH_FACE;
+    const br = Math.sin(lt * 4.4 + 1.1), cam = o.cam || camAt(Math.min(lt, 2), [[0, { x: 6, y: -6, z: 1.035, r: 0.018 }], [0.5, { x: 2, y: -2, z: 1.03, r: 0.006 }, v => easeOut(v, 2)], [2, { x: -6, y: 2, z: 1.05, r: 0 }, v => v]]);
+    if (!o.cam) { cam.y += 4 * br; cam.z += 0.003 * br; }
+    pv3PartyBg(ctx, cam, t, 'pv3f11bbg', { warm, blur: 9, depth: 0.45, dy: -300, sc: 1.4, room: { guests: [0, 1, 2, 3] } });
+    ctx.fillStyle = lg(ctx, 0, 300, 0, 1300, [[0, 'rgba(12,10,16,0)'], [1, 'rgba(12,10,16,0.25)']]); ctx.fillRect(0, 0, W, H);
+    // Mia, soft behind her hand: same place as the friend's face
+    const ex = o.ex || azEx(PV3F_F11B_MIA, lt, []), fx = F.cx - 10 + 4 * Math.sin(lt * 1.7), fy = F.cy + 10 + 4 * Math.sin(lt * 4.4 + 1.1);
+    const ms = 1.12;
+    soft(ctx, 'pv3f11bface', 4, x => { stCU(x, cam, { P: PV3F_MIA, ex, Lt: Object.assign({}, PT_LT.partyR, { k: 0.98 }), t, cx: fx, cy: fy, s: ms, twist: -0.12, lean: 0.1, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 4.4), breathK: 1.1 });
+        // the tablecloth she leans across, toward the lens (in front of her, as soft as she is)
+        layer(x, cam, 1, () => ptPovTable(x, t, { warm, far: 1090, plateDx: 2000, edge: 2600 })); });
+    let shPt; { const G = st2TorsoPts(PV3F_MIA, { twist: -0.12 }); shPt = st2Pt({ x: fx, y: fy + 300 * ms, s: ms, lean: 0.1 }, G.L.joint[0], G.L.joint[1]); }
+    ctx.fillStyle = 'rgba(255,214,170,0.08)'; ctx.fillRect(0, 0, W, H);
+    let out;
     layer(ctx, cam, 1, () => {
-        ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000, edge: 2600 });
-        ptConfetti(ctx, t, { n: 8, seed: 3131, warm, area: [0, 700, W, 1100], a: 0.7 });
-        pv3fMiaHandScene(ctx, t, { warm, u: 0.35 + 0.65 * easeOut(clamp(lt / 0.75), 2) });
+        const reach = o.reach ?? 1, dx = 2 * Math.sin(lt * 2.1), dy = 3 * Math.sin(lt * 3.1 + 0.4);
+        const G = pv3fReachRig(t, { sc: 0.64, z: lerp(-5, 2, reach) - 2.4 * pv3fSt(lt, 0.42, 0.92), dx, dy, elb: [lerp(PV3F_REACH.wx + dx, shPt[0], 0.45) - 6, lerp(PV3F_REACH.wy + dy, shPt[1], 0.45) + 24] });
+        // the hand stops short and its fingers draw in a little as the smile goes
+        const H = pv3fReachPose(0.3 + 0.7 * pv3fSt(lt, 0.4, 0.9), true);
+        const r = pv3fReachDraw(ctx, t, G, H, { skin: PT_SKIN_KID, rim: '#ffe6c8', sleeve: PT_MIA.sleeve, sh: shPt, shR: 46, light: [0.55, -0.8] });
+        out = { cam, wrist: [r.Wr[0], r.Wr[1]], face: { cx: fx, cy: fy, s: ms } };
     });
-    bd2Light(ctx, '#a0a0b0', [{ x: 800, y: 400, r: 1300, c: '#ffc890', k: 0.55 * bd2Flick(t, 5, 0.7) }, { x: 700, y: 1100, r: 700, c: '#ffe0c0', k: 0.3 }], { bloom: false });
+    soft(ctx, 'pv3f11bconf', 4, x => ptConfetti(x, t, { n: 10, seed: 3131, warm, area: [0, 0, W, 900], a: 0.7 }));
+    const fl = bd2Flick(t, 5, 0.7);
+    bd2Light(ctx, '#a0a0b0', [{ x: 800, y: 400, r: 1300, c: '#ffc890', k: 0.55 * fl }, { x: 480, y: 800, r: 700, c: '#ffe0c0', k: 0.35 }], { bloom: false });
+    return out;
+}
+window.pv3fMiaReachScene = pv3fMiaReachScene;
+shot(PV3F_T.mia, PV3F_T.end, (ctx, lt, t, dur) => {
+    const warm = lerp(0.5, 0.62, pv3fSt(lt, 0, 0.6));
+    pv3fMiaReachScene(ctx, t, { lt, warm });
     // the gold of the memory on the first frames, then the room's own warm light
     const g = 1 - pv3fSt(lt, 0, 0.12); if (g > 0) { ctx.fillStyle = `rgba(255,200,130,${0.3 * g})`; ctx.fillRect(0, 0, W, H); }
-}, { post: { grade: 'rgba(255,180,120,0.14)', vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'F11b match cut: Mia\'s small hand reaches toward her father\'s fist' });
+}, { post: { grade: 'rgba(255,180,120,0.14)', vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'F11b match cut: Mia\'s small hand reaches toward her father (toward us)' });
 
 // ---------------------------------------------------------------- captions (this section owns 22.154-36.923)
 // none changes on a cut frame (cuts: 24.000 25.846 26.769 27.692 28.615 29.538 30.462 31.385 31.846 32.308 32.769 33.231

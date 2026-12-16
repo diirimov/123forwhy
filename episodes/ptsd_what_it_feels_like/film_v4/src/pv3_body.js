@@ -311,7 +311,7 @@ shot(PV3_T.anat, PV3_T.sh, (ctx, lt, t, dur) => {
     const F0 = PV3_FIG, b = pv3Beat(t), cam = camAt(lt, PV3_ANCAM); cam.z *= 1 + pv3Kick(t, 0.006);
     const B = PV3_B3, tense = smooth(span(t, B.burst, B.burst + 0.22)), br = pv3B3Breath(t);
     const scan = easeInOut(span(t, PV3_T.anat + 0.01, PV3_T.anat + 0.34), 2), scanY = lerp(-60, 1980, scan);
-    const ex = azEx(PV3_B3_DAD, lt, [0.12]); ex.spasm = 0.08 + 0.1 * tense;
+    const ex = azEx(PV3_B3_DAD, lt, []); ex.spasm = 0.08 + 0.1 * tense;
     const tenseL = smooth(span(t, B.burst - 0.06, B.burst + 0.16)), creep = smooth(span(t, PV3_T.anat, B.burst)), trL = pv4mTrem(t, 23), trR = pv4mTrem(t, 29);
     const fo = { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.4), t, cx: F0.cx, cy: F0.cy, s: F0.s, breath: br, breathK: 1.8, shrugL: 0.28 + 0.12 * br + 0.07 * creep + 0.6 * tenseL, shrugR: 0.22 + 0.12 * pv3B3Breath(t - 0.04) + 0.05 * creep + 0.6 * tense, head: { dy: 26 * tense }, twist: 0.07, lean: 0.018,
         // a natural, uneasy stance: weight on one leg (a slight lean and twist), elbows a little bent, hands half closed
@@ -396,7 +396,7 @@ shot(PV3_T.sh, PV3_T.pov, (ctx, lt, t, dur) => {
     soft(ctx, 'pv3b4far', 4.5, x => { layer(x, camB, 0.6, () => ptRoomBack(x, t, room));
         // her own life: two little bounces on her toes (not on his beat), the pigtails and crown following late, quick blinks
         const bn = Math.max(0, Math.sin(Math.PI * span(lt, 0.06, 0.34))) + 0.7 * Math.max(0, Math.sin(Math.PI * span(lt, 0.36, 0.6))), bnP = Math.max(0, Math.sin(Math.PI * span(lt, 0.14, 0.42))) + 0.7 * Math.max(0, Math.sin(Math.PI * span(lt, 0.44, 0.68)));
-        const mex = azEx(PV3_B4_MIA, lt, [0.5, 1.12]); mex.bob = -0.5 * (bn - bnP); mex.hairLag = (mex.hairLag || 0) + 0.5 * (bn - bnP);
+        const mex = azEx(PV3_B4_MIA, lt, [0.2, 0.92]); mex.bob = -0.5 * (bn - bnP); mex.hairLag = (mex.hairLag || 0) + 0.5 * (bn - bnP);
         stCU(x, camB, Object.assign({ P: PT_MIA, ex: mex, Lt: PT_LT.party, t, cx: PV3_ROOM.mia.cx + 5 * smooth(span(lt, 0.6, 1.0)), cy: PV3_ROOM.mia.cy - 13 * bn, s: PV3_ROOM.mia.s, twist: 0.12 + 0.06 * smooth(span(lt, 0.62, 0.95)), lean: 0.01 + 0.012 * smooth(span(lt, 0.7, 1.1)), breathK: 1 }, pv4mMiaArms(t, 0.12)));
         layer(x, camB, 1, () => ptTable(x, t, room)); });
     bd2Light(ctx, col(mix('#262a36', '#3a2a26', 0.78)), ptRoomLights(camB, room));

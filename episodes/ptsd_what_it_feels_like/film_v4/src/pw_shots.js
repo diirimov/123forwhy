@@ -48,30 +48,51 @@ shot(0, PT_T.a2, (ctx, lt, t) => {
 }, { post: { grade: 'rgba(255,160,70,0.3)', vig: 0.9, grain: 0.07, bloom: 0.14 }, name: 'A1 Dad laughs, candles in his eyes' });
 
 // ---------------------------------------------------------------- A2: the room. Mia leans in to the candles; the red balloon bursts on bar 2
+// V4 (user: "make the balloon pop more impactful ... a convincing involuntary reaction from the father"): the pop is
+// PT_A2_P into the shot. Mia: a child's quick blink two frames after it, then she twists round to see what is left of the
+// balloon, mouth open, and starts to giggle. Dad: three frames after it his eyes snap wide and he drags a breath in; then
+// the whole body flinches (shoulders to his ears, head ducked and pulled away from the noise, eyes squeezed shut, a fist
+// jerked up to his collar) and, where everyone else laughs it off, he does not come back down: he stays up there, staring
+const PT_A2_P = PT_T.burst - PT_T.a2;   // 0.923
 const PT_A2_MIA = [[0, { smile: 1, cheek: 0.35, shut: 1, browUp: 0.9, open: 1.36, lookX: 0.42, lookY: -0.36, yaw: 0.26, pitch: -0.08, roll: 0.08 }],
     [0.3, { smile: 1, browUp: 1, yaw: 0.24, pitch: -0.1 }, { shape: 'settle' }],
     [0.52, { smile: 0.95, lookX: 0.45, lookY: 0.2, yaw: 0.15, pitch: 0.08, roll: 0.05, blink: 0.9 }, { shape: 'snap' }],
-    [0.6, { blink: 0 }], [0.92, { smile: 0.95, cheek: 0.4, browUp: 0.95 }],
-    [0.975, { cheek: 0.05, smile: 0.05, browUp: 1, wide: 0.5, open: 1.38, lookX: -0.45, lookY: -0.5, yaw: 0, pitch: -0.05, blink: 0.9 }, { shape: 'snap' }],
-    [1.07, { blink: 0, yaw: -0.1, lookX: -0.55 }], [1.25, { smile: 0.55, browUp: 0.95 }]];
+    [0.6, { blink: 0 }], [PT_A2_P + 0.02, { smile: 0.95, cheek: 0.4, browUp: 0.95 }],
+    [PT_A2_P + 0.07, { blink: 1, smile: 0.5, cheek: 0.2, browUp: 0.6, pitch: 0.12, jaw: 0.1 }, { shape: 'snap' }],
+    [PT_A2_P + 0.17, { blink: 0.2, smile: 0.15, cheek: 0.05, shut: 0, wide: 0.6, open: 1.42, browUp: 1, jaw: 0.34, lookX: -0.5, lookY: -0.55, yaw: -0.16, pitch: -0.08, roll: -0.04 }, { shape: 'snap' }],
+    [PT_A2_P + 0.25, { blink: 0, yaw: -0.3, lookX: -0.62, pitch: -0.12 }, { shape: 'settle' }],
+    [1.385, { smile: 0.72, cheek: 0.4, jaw: 0.3, wide: 0.3, yaw: -0.34, roll: -0.07 }]];
 const PT_A2_DAD = [[0, { smile: 0.76, cheek: 0.25, wide: 0.2, jaw: 0.08, squint: 0, open: 1.3, browUp: 0.5, lookX: -0.55, lookY: 0.42, yaw: -0.3, roll: -0.08, pitch: 0.1 }],
-    [0.4, { smile: 0.84, jaw: 0.12, pitch: 0.12, squint: 0.04 }, { shape: 'settle' }], [0.92, { smile: 0.8 }],
-    [0.975, { smile: 0.2, cheek: 0.1, jaw: 0, blink: 1, squint: 0.5, browIn: 0.7, browUp: 0.1, pitch: -0.05, yaw: -0.2, roll: 0.04, shoulders: 1 }, { shape: 'snap' }],
-    [1.11, { blink: 0, squint: 0, open: 1.2, wide: 0.2, pupil: 0.2, browUp: 0.55, browIn: 0.5, smile: 0.06, lookX: -0.1, lookY: 0, yaw: -0.08, shoulders: 0.7 }, { shape: 'snap' }],
-    [1.25, { smile: 0, yaw: -0.04, pallor: 0.15, shoulders: 0.5 }]];
+    [0.4, { smile: 0.84, jaw: 0.12, pitch: 0.12, squint: 0.04 }, { shape: 'settle' }], [PT_A2_P + 0.04, { smile: 0.8 }],
+    [PT_A2_P + 0.065, { smile: 0.2, cheek: 0.05, jaw: 0.24, wide: 1, open: 1.46, squint: 0, browUp: 1, browIn: 0.35, lookX: -0.3, lookY: 0.05, yaw: -0.24, pitch: 0.02, roll: -0.02 }, { shape: 'snap' }], [PT_A2_P + 0.115, { jaw: 0.26 }],
+    [PT_A2_P + 0.17, { smile: 0, cheek: 0.35, jaw: 0.05, wide: 0, blink: 1, squint: 1, browUp: 0.05, browIn: 1, press: 0.5, nostril: 0.7, pitch: 0.17, yaw: -0.1, roll: 0.08, lookX: 0, lookY: 0 }, { shape: 'snap' }],
+    [PT_A2_P + 0.31, { pitch: 0.15, roll: 0.07 }],
+    [PT_A2_P + 0.39, { blink: 0, squint: 0.05, cheek: 0, wide: 0.6, open: 1.32, pupil: 0.3, browUp: 0.62, browIn: 0.85, press: 0.2, jaw: 0.1, lookX: 0.02, lookY: 0.02, yaw: -0.05, pitch: 0.11, roll: 0.05, pallor: 0.15 }, { shape: 'snap' }],
+    [1.385, { pallor: 0.22, pupil: 0.4, jaw: 0.12 }]];
+// his startle as numbers: tau = seconds after the pop. jerk: the involuntary spike; keep: what does not let go afterwards
+function ptStartle(tau) { const a = tau - 0.055; if (a <= 0) return { jerk: 0, keep: 0, arm: 0, a }; return { jerk: hit(a, 0, 0.028, 0.3) / 0.72, keep: smooth(clamp(a / 0.09)), arm: clamp(backOut(clamp(a / 0.16))), a }; }
+// the fist he has jerked up to his collar (his right hand: the screen-left arm), knuckles tight, not quite still
+function ptStartleArm(S, t) { if (S.arm <= 0.001) return null; const u = S.arm, tr = S.keep * (1 - 0.6 * S.jerk);
+    return pv4oFistArm(PT_DAD.skin, { hand: [lerp(-300, -84, u) + 1.6 * Math.sin(t * 43) * tr, lerp(640, 150, u) - 16 * S.jerk + 1.4 * Math.sin(t * 57 + 1) * tr], elbow: [lerp(-292, -336, u), lerp(392, 322, u) - 20 * S.jerk] },
+        { k: 1.2, grip: 0.4 + 0.5 * S.keep, flex: 0.22 * clamp(u), thumb: 1 }); }
 shot(PT_T.a2, PT_T.eyes, (ctx, lt, t, dur) => {
-    const tp = t - PT_T.burst, sh = tp >= 0 ? shake(t, 9 * Math.exp(-tp / 0.1), 2, 34) : { x: 0, y: 0 };
-    const c0 = stCam([[0, { x: -20, y: -70, z: 1.3, r: 0.004 }], [dur, { x: -6, y: -60, z: 1.4, r: 0 }]], lt, t, 0.003), cam = { x: c0.x + sh.x, y: c0.y + sh.y, z: c0.z + (tp >= 0 ? 0.03 * Math.exp(-tp / 0.12) : 0), r: c0.r };
-    const blow = smooth(clamp((lt - 0.4) / 0.45)) * (tp < 0 ? 1 : Math.exp(-tp / 0.05)), room = { warm: 1, popT: PT_T.burst, lit: 7, blow: blow * 0.5, t };
-    layer(ctx, cam, 0.6, () => ptRoomBack(ctx, t, room));
-    layer(ctx, cam, 0.6, () => ptBalloonPop(ctx, t, PT_T.burst, room));
+    const tp = t - PT_T.burst, sh = tp >= 0 ? shake(t, 13 * Math.exp(-tp / 0.07), 2, 40) : { x: 0, y: 0 };
+    const c0 = stCam([[0, { x: -20, y: -70, z: 1.3, r: 0.004 }], [dur, { x: -6, y: -60, z: 1.4, r: 0 }]], lt, t, 0.003), cam = { x: c0.x + sh.x, y: c0.y + sh.y, z: c0.z + (tp >= 0 ? 0.035 * Math.exp(-tp / 0.09) : 0), r: c0.r };
+    const blow = smooth(clamp((lt - 0.4) / 0.45)) * (tp < 0 ? 1 : Math.exp(-tp / 0.05)), puff = tp >= 0.03 ? hit(tp, 0.03, 0.03, 0.16) : 0, room = { warm: 1, popT: PT_T.burst, lit: 7, blow: blow * 0.5 + 0.55 * puff, t };
+    layer(ctx, cam, 0.6, () => pv4oRoomBack(ctx, t, room));
+    layer(ctx, cam, 0.6, () => { ptBalloonPop(ctx, t, PT_T.burst, room); pv4oPopExtra(ctx, t, PT_T.burst); });
     const cf = bd2Flick(t, 3, 1), LtD = Object.assign({}, PT_LT.party, { k: PT_LT.party.k * (0.97 + 0.4 * (cf - 1)) }), LtM = Object.assign({}, PT_LT.partyR, { k: 0.98 });
-    const fl = tp >= 0 ? -0.05 * Math.exp(-tp / 0.25) : 0;
-    stCU(ctx, cam, { P: PT_DAD, ex: azEx(PT_A2_DAD, lt, []), Lt: LtD, t, cx: 826, cy: 815, s: 0.76, twist: -0.3, lean: -0.05 + fl, armL: null, armR: null, breathK: 1 });
-    const ml = lerp(0.06, 0.2, smooth(clamp(lt / 0.7))) * (tp < 0 ? 1 : lerp(1, 0.2, smooth(clamp(tp / 0.18))));
-    stCU(ctx, cam, { P: PT_MIA, ex: azEx(PT_A2_MIA, lt, []), Lt: LtM, t, cx: 236 + 26 * ml / 0.2, cy: 880 + 26 * ml / 0.2, s: 0.6, twist: 0.3, lean: ml, armL: null, armR: null, breathK: 1 });
+    const S = ptStartle(tp), sdD = (PT_DAD.seed || 1) * 0.37, bpD = 3.4 + ((PT_DAD.seed || 1) % 5) * 0.2, br0 = 0.5 + 0.5 * Math.sin(TAU * t / bpD + sdD), still = S.keep * (1 - 0.5 * S.jerk);
+    stCU(ctx, cam, { P: PT_DAD, ex: azEx(PT_A2_DAD, lt, []), Lt: LtD, t, cx: 826 + S.keep * (9 + 9 * S.jerk), cy: 815 - 9 * S.jerk + 4 * S.keep, s: 0.76, twist: -0.3 + 0.1 * S.keep, lean: -0.05 + S.keep * (0.06 + 0.035 * S.jerk),
+        armL: ptStartleArm(S, t), armR: null, shrugL: S.keep * (0.75 + 0.7 * S.jerk), shrugR: S.keep * (0.6 + 0.6 * S.jerk), head: { dx: 1.1 * Math.sin(t * 46) * still, dy: S.keep * (13 + 20 * S.jerk) },
+        breath: lerp(br0, 1.5, S.keep) + 0.1 * Math.sin(t * 39) * still });
+    // Mia: leaning in to her candles; the bang makes her duck a little, then she swings round toward the balloon
+    const ml = lerp(0.06, 0.2, smooth(clamp(lt / 0.7))) * (tp < 0 ? 1 : lerp(1, 0.55, smooth(clamp((tp - 0.1) / 0.24)))), mj = tp > 0.04 ? hit(tp, 0.045, 0.03, 0.14) : 0, mt = smooth(clamp((tp - 0.12) / 0.22));
+    stCU(ctx, cam, { P: PT_MIA, ex: azEx(PT_A2_MIA, lt, []), Lt: LtM, t, cx: 236 + 26 * ml / 0.2 + 16 * mt, cy: 880 + 26 * ml / 0.2 + 9 * mj, s: 0.6, twist: 0.3 - 0.34 * mt, lean: ml - 0.05 * mt, armL: null, armR: null, breathK: 1,
+        shrugL: 0.7 * mj, shrugR: 0.6 * mj });
     layer(ctx, cam, 1, () => ptTable(ctx, t, room));
-    ptConfetti(ctx, t, room);
+    layer(ctx, cam, 1, () => pv4oPopNear(ctx, t, PT_T.burst, [268, 528], [470, 1330]));
+    ptConfetti(ctx, t, Object.assign({ seed: 4251 }, room));
     bd2Light(ctx, col(mix('#262a36', '#3a2a26', 1)), ptRoomLights(cam, room).map(L => L.name === 'candles' ? Object.assign({}, L, { k: L.k * 0.55, bloom: L.bloom * 0.7 }) : L));
     soft(ctx, 'a2fg', 3, x => layer(x, cam, 1.4, () => ptRoomFg(x, t, room)));
     ctx.fillStyle = lg(ctx, 0, 1500, 0, 1920, [[0, 'rgba(20,8,4,0)'], [1, 'rgba(20,8,4,0.45)']]); ctx.fillRect(0, 1500, W, 420);

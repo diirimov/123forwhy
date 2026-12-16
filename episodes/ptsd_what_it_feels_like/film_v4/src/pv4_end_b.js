@@ -1,8 +1,60 @@
+// ============================================================================ V4 helpers (this file only)
+// E11 gives its last beat to E12, so the crown has time to be taken off, carried and set down in one continuous shot
+const PV4B_T = { crown: PE_T.crown - BM.beat };
+const pv4bSt = (t, a, b) => smooth(clamp((t - a) / (b - a)));
+const pv4bLin = (t, a, b) => clamp((t - a) / (b - a));
+// a damped spring kick starting at t0 (for hair, collars, a settling head): 0 before, rings and dies after
+function pv4bRing(t, t0, f = 9, d = 5) { const x = t - t0; return x < 0 ? 0 : Math.sin(x * f) * Math.exp(-x * d); }
+// a point of a figure's torso space -> the layer's coordinates (what peFig drew under the camera)
+function pv4bW(res, p) { return st2Pt(res.f, p[0], p[1]); }
+function pv4bInv(res, X, Y) { return st2Inv(res.f, X, Y); }
+// draw in a figure's own torso space (after peFig), under the same camera
+function pv4bOn(ctx, cam, res, fn) { layer(ctx, cam, 1, () => { const F = res.f; ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s); fn(ctx); ctx.restore(); }); }
+// the paper crown: one size everywhere (a child's crown: it is small on him). (x, y) = the middle of its base band
+const PV4B_CROWN_S = 0.95;
+function pv4bCrown(ctx, cam, x, y, rot, t, s = PV4B_CROWN_S, Lt = PT_LT.party) { layer(ctx, cam, 1, () => peCrownAt(ctx, x, y, s, rot, Lt, t)); }
+// where the crown sits: on her head and on his (layer coordinates), following the head's roll, pitch and bob
+function pv4bCrownOnMia(M, ex) { const p = peFacePt(M, PE_MIA0, ex, 10 + (ex.yaw || 0) * 30, -262); return pv4bW(M, p); }
+function pv4bCrownOnDad(D, ex) { const p = peFacePt(D, PT_DAD, ex, 4 + (ex.yaw || 0) * 30, -236); return pv4bW(D, p); }
+// the crown worn by him in a shot (drawn after his body pass): a little crooked, it rides the head
+function pv4bDadCrown(ctx, cam, D, ex, t, o = {}) { const c = pv4bCrownOnDad(D, ex), k = D.f.s / 1.05; pv4bCrown(ctx, cam, c[0] + (o.dx || 0), c[1] + (o.dy || 0), 0.1 + (ex.roll || 0) + (D.f.lean || 0) + (o.rot || 0), t, PV4B_CROWN_S * k, o.Lt); return c; }
+// Mia's arm: a child's proportions (shorter bones, a small hand). The KNUCKLES go to the layer point `grip`; the hand lies
+// along the line from her shoulder, so the wrist stops a palm short of it. The elbow is given explicitly: hanging-side
+// solution while the hand is below the shoulder, outward-and-up solution when it is raised, blended in between (the
+// elbow swings toward the lens on the way: a foreshortened arm, never a flip)
+const PV4B_KID = { l1: 262, l2: 244, hs: 0.66 };
+function pv4bArmTo(M, side, grip, o = {}) {
+    const j = side < 0 ? M.G.L.joint : M.G.R.joint, g = pv4bInv(M, grip[0], grip[1]), hs = o.hs ?? PV4B_KID.hs, hl = (o.palm ?? 150) * hs;
+    let ux = g[0] - j[0], uy = g[1] - j[1]; const d = Math.hypot(ux, uy) || 1, tn = o.turn || 0, c = Math.cos(tn), s_ = Math.sin(tn); ux /= d; uy /= d; [ux, uy] = [ux * c - uy * s_, ux * s_ + uy * c];
+    const w = [g[0] - ux * hl, g[1] - uy * hl], l1 = o.l1 ?? PV4B_KID.l1, l2 = o.l2 ?? PV4B_KID.l2;
+    const A = st2Ik(j[0], j[1], w[0], w[1], l1, l2, -side), B = st2Ik(j[0], j[1], w[0], w[1], l1, l2, side), k = o.up ?? smooth(clamp((j[1] + 60 - w[1]) / 240));
+    const arm = { hand: [A.wx, A.wy], elbow: [lerp(A.ex, B.ex, k), lerp(A.ey, B.ey, k)], ang: Math.atan2(uy, ux) + (o.dAng || 0), hs };
+    for (const n of ['curl', 'tcurl', 'tang', 'spread', 'flip', 'behind', 'tremor', 'noCap', 'sleeve']) if (o[n] !== undefined) arm[n] = o[n];
+    return arm;
+}
+// the two-shot of the ending (same set-up as peTwoShot) with hooks between the passes:
+//   o.mid(D, M): after both bodies, before the arms; o.miaArms(D, M): figure options of her 'arms' pass
+function pv4bTwoShot(ctx, cam, t, o) {
+    pv3PartyBg(ctx, cam, t, o.key, { warm: 1, blur: o.blur ?? 5, depth: 0.45, dx: 40, dy: 120, sc: 1.35, room: { guests: [0, 1, 2, 3] } });
+    layer(ctx, cam, 0.9, () => peChairBack(ctx, o.mx - 60, 1020, 1.05));
+    const df = Object.assign({ Lt: PT_LT.party, t, cx: 760, cy: 780, s: 1.05, twist: -0.36, lean: -0.03, breathK: 1, armL: null, armR: null }, o.dad);
+    const mf = Object.assign({ P: PE_MIA0, Lt: PT_LT.partyR, t, cx: o.mx, cy: 820, s: 0.95, twist: 0.36, lean: 0.06, breathK: 1.1, armL: null, armR: null }, o.mia);
+    const D = peFig(ctx, cam, Object.assign({}, df, { pass: 'body' }));
+    const M = peFig(ctx, cam, Object.assign({}, mf, { pass: 'body' }));
+    if (o.mid) o.mid(D, M);
+    if (o.miaArms) { const a = o.miaArms(D, M); peFig(ctx, cam, Object.assign({}, mf, a, { pass: 'arms' })); }
+    if (o.top) o.top(D, M);
+    soft(ctx, o.key + 'fg', 4, x => layer(x, cam, 1.2, () => { x.save(); x.translate(0, 360); ptTable(x, t, { warm: 1, lit: 7, cakeX: 140 }); x.restore(); }));
+    bd2Light(ctx, '#e0c8b0', [{ x: 200, y: 1500, r: 1300, c: '#ffb060', k: 0.55 * bd2Flick(t, 3, 1) }, { x: 620, y: 560, r: 700, c: '#ffd8b0', k: 0.1 }], { bloom: false });
+    glow(ctx, 160, 1560, 700, '#ffb060', 0.22 * bd2Flick(t, 3, 1));
+    return { D, M };
+}
+
 // ============================================================================ E11: their hands. His opens and takes hers; the band; the other hand still shakes
-shot(PE_T.hold, PE_T.crown, (ctx, lt, t, dur) => {
+shot(PE_T.hold, PV4B_T.crown, (ctx, lt, t, dur) => {
     const u = lt / dur, warm = 1, cam = stCam([[0, { x: -470, y: 150, z: 1.28, r: 0 }], [dur, { x: -450, y: 140, z: 1.36, r: 0 }]], lt, t, 0.002);
     pv3PartyBg(ctx, cam, t, 'pe11bg', { warm, blur: 7, depth: 0.5, dy: -300, room: { guests: [0, 1, 2] } });
-    const open = peSt(lt, 0.0, 0.9), grip = peSt(lt, 0.8, 1.5);
+    const open = peSt(lt, 0.0, 0.72), grip = peSt(lt, 0.62, 1.2);
     layer(ctx, cam, 1, () => {
         ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000, edge: 2600 });
         const V = azbView(pwR3Cam());
@@ -16,24 +68,61 @@ shot(PE_T.hold, PE_T.crown, (ctx, lt, t, dur) => {
     bd2Light(ctx, '#c8a888', [{ x: 420, y: 430, r: 1300, c: '#ffc078', k: 0.7 * bd2Flick(t, 5, 0.7) }, { x: 700, y: 1000, r: 800, c: '#ffd8b0', k: 0.3 }], { bloom: false });
 }, { post: { grade: t => peGrade(t, 0.24), vig: 0.92, grain: 0.07, bloom: 0.12 }, name: 'E11 their hands; the wristband; his other hand still trembles' });
 
-// ============================================================================ E12: her crown on his head; he laughs, softly
-const PE_E12_DAD = [[0, { browUp: 0.55, browIn: 0.15, smile: 0.32, cheek: 0.28, lookX: -0.45, lookY: -0.2, yaw: -0.26, pitch: -0.04, tear: 0.45, stream: 0.5, squint: 0.2, asym: 0.2 }],
-    [0.55, { lookY: -0.5, pitch: -0.1, browUp: 0.8, smile: 0.4 }, { shape: 'settle' }],
-    [0.95, { smile: 0.7, cheek: 0.6, squint: 0.42, jaw: 0.14, lookY: 0.05, lookX: -0.5, pitch: 0.06, roll: -0.07, asym: 0.1 }, { shape: 'snap' }],
-    [1.25, { jaw: 0.05 }], [1.42, { jaw: 0.12 }], [1.65, { jaw: 0.04, smile: 0.66 }]];
-const PE_E12_MIA = [[0, { browUp: 0.8, smile: 0.55, cheek: 0.4, lookX: 0.4, lookY: -0.45, yaw: 0.3, pitch: -0.1, press: 0.3 }],
-    [0.6, { lookY: -0.2, press: 0 }], [0.95, { smile: 0.95, cheek: 0.8, squint: 0.55, jaw: 0.1, lookY: -0.05, roll: 0.1 }, { shape: 'snap' }], [1.5, { jaw: 0.02 }]];
-shot(PE_T.crown, PE_T.wide, (ctx, lt, t, dur) => {
-    const cam = stCam([[0, { x: 30, y: -150, z: 1.2, r: 0 }], [dur, { x: 40, y: -160, z: 1.26, r: 0.003 }]], lt, t, 0.003);
-    const place = backOut(peSt(lt, 0.0, 0.32)), laugh = lt > 0.95 ? Math.max(0, Math.sin((lt - 0.95) * 15)) * Math.exp(-(lt - 0.95) * 1.6) : 0;
-    const dadP = Object.assign({}, PE_DADC, { peCrownDy: -70 * (1 - place), peCrownRot: -0.12 * (1 - place) });
-    // her hands up at the crown while she places it, then down to his arm
-    const reach = peSt(lt, 0, 0.12) * (1 - peSt(lt, 0.7, 1.05));
-    const r = peTwoShot(ctx, cam, t, lt, { key: 'pe12', mx: 292, blur: 5,
-        dad: { P: dadP, ex: Object.assign(peEx(PE_E12_DAD, lt, []), { bob: 0.12 * laugh }), breath: 0.5 + 0.25 * laugh, breathK: 1.4, shrugL: 0.2 * laugh, shrugR: 0.2 * laugh, lean: -0.05 - 0.02 * laugh },
-        mia: { P: PE_MIA0, ex: Object.assign(peEx(PE_E12_MIA, lt, []), { bob: 0.08 * laugh }), Lt: PT_LT.party, lean: 0.02 + 0.03 * (1 - peSt(lt, 0, 0.5)) } });
-    return r;
-}, { post: { grade: t => peGrade(t, 0.26), vig: 0.88, grain: 0.07, bloom: 0.14 }, name: 'E12 her crown on his head; he laughs softly' });
+// ============================================================================ E12: she takes off her crown, stretches up and sets it on his head;
+// he lowers his head to help; she nudges it straight; he looks up at it, then at her: a small tired smile
+//   0.00-0.30 both her hands go up to her crown (she glances up at it)     0.30-0.55 it lifts off; her hair springs back
+//   0.50-1.05 she rises on her knees and leans to him, carrying it over; he sees it coming and lowers his head
+//   1.05-1.20 it lands on his hair, crooked     1.25-1.50 her near hand nudges it straight; the far hand has let go
+//   1.50-1.95 her hands come away, she sinks back; his head comes up, eyes up to the crown, then to her
+//   1.90-2.31 the smile (small, one-sided, tired) and a breath of a laugh through the nose
+const PE_E12_DAD = [[0, { browUp: 0.5, browIn: 0.2, smile: 0.2, cheek: 0.16, lookX: -0.45, lookY: 0.1, yaw: -0.26, pitch: 0.0, roll: -0.02, tear: 0.45, stream: 0.5, squint: 0.12, asym: 0.2 }],
+    [0.5, { lookY: -0.38, lookX: -0.5, browUp: 0.72, browIn: 0.1 }, { shape: 'snap' }],
+    [0.78, { lookY: -0.5, lookX: -0.36, browUp: 0.85, jaw: 0.05, smile: 0.16 }, { shape: 'ease' }],
+    [1.08, { lookY: 0.3, lookX: -0.3, pitch: 0.2, browUp: 0.5, open: 0.8, jaw: 0.0, roll: -0.06, yaw: -0.3 }, { shape: 'ease' }],
+    [1.5, { lookY: 0.3, pitch: 0.2, press: 0.2, smile: 0.2 }],
+    [1.82, { lookY: -0.6, lookX: -0.12, pitch: -0.02, browUp: 0.95, browIn: 0.0, open: 1.08, roll: -0.02, yaw: -0.22, press: 0 }, { shape: 'settle' }],
+    [2.0, { lookY: -0.02, lookX: -0.52, browUp: 0.55, browIn: 0.14, smile: 0.4, cheek: 0.36, squint: 0.3, open: 1, asym: 0.34, roll: -0.07, yaw: -0.3, pitch: 0.05 }, { shape: 'ease' }],
+    [2.14, { nostril: 0.6, squint: 0.42, smile: 0.46, cheek: 0.44 }], [2.31, { nostril: 0.1, squint: 0.32, smile: 0.42 }]];
+const PE_E12_MIA = [[0, { browUp: 0.75, smile: 0.4, cheek: 0.3, lookX: 0.1, lookY: -0.55, yaw: 0.2, pitch: -0.08, press: 0.2, roll: 0.02 }],
+    [0.34, { lookX: 0.1, lookY: -0.6, pitch: 0.06, press: 0.35 }], [0.6, { lookX: 0.5, lookY: -0.3, yaw: 0.34, pitch: -0.12, smile: 0.5, press: 0.1, browUp: 0.9 }, { shape: 'snap' }],
+    [1.05, { lookY: -0.6, lookX: 0.5, pitch: -0.2, press: 0.45, browIn: 0.25, smile: 0.25, jaw: 0.0, roll: -0.1, yaw: 0.4 }, { shape: 'ease' }],
+    [1.3, { press: 0.55, squint: 0.2 }], [1.56, { press: 0, smile: 0.9, cheek: 0.7, squint: 0.3, jaw: 0.12, browIn: 0, browUp: 0.85, lookY: -0.5, roll: -0.02 }, { shape: 'snap' }],
+    [1.95, { pitch: -0.08, lookY: -0.3, jaw: 0.05, roll: 0.08, smile: 0.8, squint: 0.24 }, { shape: 'settle' }]];
+shot(PV4B_T.crown, PE_T.wide, (ctx, lt, t, dur) => {
+    const cam = stCam([[0, { x: 26, y: -150, z: 1.16, r: 0 }], [1.1, { x: 40, y: -176, z: 1.2, r: 0.002 }], [dur, { x: 44, y: -164, z: 1.25, r: 0.003 }]], lt, t, 0.003);
+    const upL = easeOut(pv4bLin(lt, -0.22, 0.28), 2), upR = easeOut(pv4bLin(lt, -0.16, 0.34), 2), lift = pv4bSt(lt, 0.32, 0.56), carry = easeInOut(pv4bLin(lt, 0.52, 1.06), 2), set = easeInOut(pv4bLin(lt, 1.04, 1.2), 2);
+    const slide = pv4bSt(lt, 0.5, 0.84), nudge = easeInOut(pv4bLin(lt, 1.27, 1.47), 2), offL = pv4bSt(lt, 0.72, 1.1), offR = pv4bSt(lt, 1.52, 1.95);
+    const rise = easeInOut(pv4bLin(lt, 0.46, 1.02), 2) * (1 - pv4bSt(lt, 1.56, 2.1)), dip = pv4bSt(lt, 0.7, 1.08) * (1 - easeInOut(pv4bLin(lt, 1.5, 1.84), 2));
+    const land = pv4bRing(lt, 1.18, 16, 7), laugh = pv4bRing(lt, 2.02, 15, 5.5), spring = pv4bRing(lt, 0.42, 17, 5);
+    const exD = peEx(PE_E12_DAD, lt, [0.28, 1.62]), exM = peEx(PE_E12_MIA, lt, [0.72, 1.74]);
+    exD.bob = 0.2 * land + 0.14 * Math.max(0, laugh); exD.hairLag = 0.3 * land;
+    exM.bob = -0.25 * spring; exM.hairLag = 0.9 * spring + 0.5 * pv4bRing(lt, 1.0, 12, 5) - 0.3 * rise;
+    let C = [0, 0], rot = 0; const Cs = PV4B_CROWN_S;
+    pv4bTwoShot(ctx, cam, t, { key: 'pe12', mx: 292, blur: 5,
+        dad: { P: PT_DAD, ex: exD, breath: 0.5 + 0.2 * Math.sin(lt * 2.6) - 0.35 * Math.max(0, laugh), breathK: 1.4, shrugL: 0.05 + 0.1 * dip + 0.16 * Math.max(0, laugh), shrugR: 0.04 + 0.06 * dip + 0.13 * Math.max(0, laugh), lean: -0.03 - 0.05 * dip - 0.012 * land, head: { dx: -8 * dip, dy: 46 * dip + 6 * land }, cx: 760, cy: 780 + 18 * dip },
+        mia: { ex: exM, cx: 292 - 6 * rise, cy: 820 - 124 * rise + 5 * land, lean: 0.05 + 0.03 * rise, twist: 0.36 + 0.14 * rise, breath: 0.4 + 0.4 * rise, breathK: 1.3, shrugL: 0.5 * upL * (1 - offL), shrugR: 0.5 * upR * (1 - offR) + 0.25 * rise, head: { dy: -14 * rise } },
+        mid: (D, M) => {
+            // the crown: on her head -> lifted -> carried in an arc -> down onto his hair (crooked, slipping toward her) -> nudged straight; then it rides his head
+            const a = pv4bCrownOnMia(M, exM), b = pv4bCrownOnDad(D, exD), a1 = [a[0], a[1] - 56 * lift], b0 = [b[0] - 40, b[1] - 70], fin = 0.1 + (exD.roll || 0) + (D.f.lean || 0);
+            const p = [lerp(a1[0], b0[0], carry), lerp(a1[1], b0[1], carry) - 40 * Math.sin(Math.PI * carry)];
+            C = [lerp(p[0], b[0] - 24 * (1 - nudge), set), lerp(p[1], b[1] + 8 * (1 - nudge), set) + 5 * land];
+            rot = lerp(-0.02 + (exM.roll || 0), -0.2, carry) + set * (0.2 + lerp(-0.22, fin, nudge)) + 0.035 * pv4bRing(lt, 1.46, 20, 9);
+            pv4bCrown(ctx, cam, C[0], C[1], rot, t, Cs, PT_LT.party);
+        },
+        miaArms: (D, M) => {
+            // a point on the crown's band (x along it from the middle, y below it)
+            const c = Math.cos(rot), s_ = Math.sin(rot), on = (x, y) => [C[0] + x * c - y * s_, C[1] + x * s_ + y * c];
+            // her far hand holds the left end until the crown is on its way, then lets go and comes down; her near hand lets the band
+            // slide through it from the right end to the left end as she passes the crown across, and is the hand that sets it down
+            const gL = on(-80, 4), gR = on(lerp(80, -78, slide), 4), lapL = pv4bW(M, [-190, 700]), lapR = pv4bW(M, [170, 720]);
+            const pth = (g, lap, u0, off, sd) => { const o_ = easeInOut(off, 2), a0 = [lerp(lap[0], g[0], u0), lerp(lap[1], g[1], u0)]; return [lerp(a0[0], lap[0], o_) - sd * 50 * Math.sin(Math.PI * o_) + sd * 0, lerp(a0[1], lap[1], o_)]; };
+            const hL = pth(gL, lapL, upL, offL, 1), hR = pth(gR, lapR, upR, offR, 1);
+            const grip = k => [0.95, 1.0, 1.05, 1.05].map(v => 0.25 + (v - 0.25) * k);
+            const kL = pv4bSt(lt, 0.2, 0.32) * (1 - pv4bSt(lt, 0.7, 0.84)), kR = pv4bSt(lt, 0.26, 0.38) * (1 - pv4bSt(lt, 1.48, 1.64));
+            return { armL: pv4bArmTo(M, -1, hL, { curl: grip(kL), tcurl: 0.2 + 0.4 * kL, tang: 0.5, spread: -0.3, flip: false }),
+                armR: pv4bArmTo(M, 1, hR, { curl: grip(kR), tcurl: 0.2 + 0.4 * kR, tang: 0.5, spread: -0.3, flip: true }) };
+        } });
+}, { post: { grade: t => peGrade(t, 0.26), vig: 0.88, grain: 0.07, bloom: 0.14 }, name: 'E12 she takes off her crown and sets it on his head; he lowers his head; a small tired smile' });
 
 // ============================================================================ E13: wide again (mirrors E1): the party goes on, and he is in it
 const PE_E13_DAD = [[0, { smile: 0.5, cheek: 0.45, squint: 0.3, browUp: 0.5, lookX: -0.5, lookY: 0.2, yaw: -0.3, roll: -0.05, pitch: 0.05, tear: 0.3 }],
