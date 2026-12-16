@@ -761,7 +761,8 @@ LB.mumPF5 = function (tt) {
     const sting = { fd: 1, yaw: 0.2, lean: -0.05, bend: 0.0, shrug: 0.6, legL: { f: [-58, 0] }, legR: { f: [46, 0] },
         armL: { w: [44, -600], hand: 'fist', bend: 1, front: true }, armR: { w: K => P4.add(P4.v(K.S.shL, [44, -600], 0.8), [6, -4]), hand: 'cover', bend: -1, front: true },
         head: { ex: { yaw: -0.05, pitch: 0.08, roll: -0.06, squint: 1, clench: 0.6, browIn: 1, browUp: 0.2, frown: 0.7, flush: 0.4, sweat: 0.5 } } };
-    const hold = Object.assign({}, sting, { shrug: 0.2, lean: 0.08, bend: 0.06, armR: { w: () => LB.boyHead5(tt), hand: 'cup', bend: -1, front: true, pin: true, ha: 0.6 },
+    // (her fist stays pressed to her breastbone, elbow in: at the waist it read as a hand on the hip)
+    const hold = Object.assign({}, sting, { shrug: 0.2, lean: 0.08, bend: 0.06, armL: { w: K => K.at(-4, 176), hand: 'fist', bend: 1, front: true, ha: 0.2 }, armR: { w: () => LB.boyHead5(tt), hand: 'cup', bend: -1, front: true, pin: true, ha: 0.6 },
         head: { ex: { yaw: 0.42, pitch: 0.34, lookX: 0.6, lookY: 0.7, browIn: 0.9, browUp: 0.7, squint: 0.3, press: 0.4, flush: 0.35, sweat: 0.4 } } });
     return HU.seq([[30.4, a], [LB.STING - 0.05, a], [LB.STING + 0.05, sting], [31.05, sting], [31.26, hold]], tt);
 };
