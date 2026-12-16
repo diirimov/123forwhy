@@ -97,23 +97,190 @@ shot(PT_T.eyes, PT_T.mem, (ctx, lt, t, dur) => {
 }, { post: { grade: t => { const c = ptA3Cold(t); return `rgba(${Math.round(lerp(255, 80, c))},${Math.round(lerp(160, 130, c))},${Math.round(lerp(70, 200, c))},0.3)`; }, vig: 0.9, grain: 0.07, bloom: 0.1 }, name: 'A3 the war in his pupils' });
 
 
-/*WAR*/
+// ============================================================================
+// W · THE MEMORY (bars 2-6, 3.478-12.174 s). Five years earlier: a dusty street, his friend, the blast, the hand.
+// No flags, no insignia, no weapons, no injuries: two frightened men, and then one.
+// ============================================================================
+// the street behind a shot (falls back to plain dust while the set is being built)
+function pwBg(ctx, cam, t, key, o = {}) {
+    const draw = x => layer(x, cam, o.depth ?? 0.6, () => { x.save(); x.translate(540 + (o.dx || 0), 1000 + (o.dy || 0)); x.scale(o.sc ?? 1, o.sc ?? 1); x.translate(-540, -1000);
+        if (typeof pwWarBack === 'function') pwWarBack(x, t, o.war || {});
+        else { x.fillStyle = lg(x, 0, -400, 0, 2300, [[0, '#b9a480'], [0.55, '#8f7a5c'], [1, '#4a3c2c']]); x.fillRect(-900, -900, 2900, 3700); }
+        x.restore(); });
+    if ((o.blur || 0) > 1) soft(ctx, key, o.blur, draw); else draw(ctx);
+}
+// the far fires: a slow orange breathing with a few irregular flares (never a strobe)
+function pwFire(t, sd = 0) { return 0.55 + 0.45 * fbm(t * 1.7, 31 + sd) + 0.25 * Math.max(0, fbm(t * 4.3, 77 + sd) - 0.62) * 2.6; }
+function pwAsh(ctx, t, o) { if (typeof pwWarAsh === 'function') pwWarAsh(ctx, t, o); }
+function pwSmoke(ctx, t, o) { if (typeof pwWarSmoke === 'function') pwWarSmoke(ctx, t, o); }
+// daylight through dust with the fire on one side
+function pwDayLight(ctx, t, o = {}) {
+    const f = pwFire(t, o.sd || 0) * (o.fire ?? 1), fx = o.fx ?? 1180, fy = o.fy ?? 760;
+    bd2Light(ctx, o.amb || '#a89c88', [{ x: o.sx ?? 300, y: o.sy ?? 300, r: 1500, c: '#fff0d4', k: o.sun ?? 0.5 }, { x: fx, y: fy, r: o.fr ?? 1100, c: '#ff8a3c', k: 0.5 * f }].concat(o.more || []), { bloom: false });
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, fx, fy, 0, o.fr ?? 1100, [[0, `rgba(255,130,50,${0.2 * f})`], [1, 'rgba(255,130,50,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+const PW_GRADE = 'rgba(214,170,110,0.24)';
+
+// ---------------------------------------------------------------- W1: the street. He is there, in uniform, five years younger
+const PW_W1_S = [[0, { browIn: 0.55, browUp: 0.3, lookX: -0.55, lookY: -0.12, yaw: -0.24, roll: -0.03, press: 0.4, open: 1.1, pupil: 0.2 }],
+    [0.62, { yaw: -0.28, lookX: -0.62, lookY: -0.2, browUp: 0.4 }],
+    [1.05, { yaw: 0.2, lookX: 0.5, lookY: -0.24, roll: 0.03, browUp: 0.55, wide: 0.22, press: 0.1, jaw: 0.05 }, { shape: 'settle' }],
+    [1.74, { yaw: 0.25, lookX: 0.58, jaw: 0.08, browIn: 0.7, wide: 0.3 }]];
+shot(PT_T.mem, PT_T.w2, (ctx, lt, t, dur) => {
+    const u = lt / dur, cam = stCam([[0, { x: -46, y: 30, z: 1.0, r: -0.006 }], [dur, { x: 34, y: 0, z: 1.1, r: 0 }]], lt, t, 0.003);
+    pwBg(ctx, cam, t, 'w1bg', { war: { dust: 0.35, calm: 1 } });
+    layer(ctx, cam, 0.8, () => pwSmoke(ctx, t, { y: 760, h: 520, a: 0.3, seed: 3 }));
+    const walk = Math.sin(lt * 5.2), sx = lerp(520, 590, smooth(u));
+    stCU(ctx, cam, { P: PW_SOLDIER, ex: azEx(PW_W1_S, lt, [0.3, 1.4]), Lt: PW_LT.dustR, t, cx: sx, cy: 800 + 7 * Math.abs(walk) * (1 - smooth(clamp((lt - 0.8) / 0.4))), s: 0.98, twist: lerp(-0.1, 0.12, smooth(clamp((lt - 0.7) / 0.5))), lean: 0.015 * walk * (1 - u), breathK: 1.4 });
+    layer(ctx, cam, 1.25, () => { if (typeof pwWarFg === 'function') pwWarFg(ctx, t, {}); });
+    pwDayLight(ctx, t, { fx: 1160, fy: 700 });
+    layer(ctx, cam, 1.4, () => pwAsh(ctx, t, { n: 46, k: 1, wind: 0.5 }));
+    flash(ctx, 0.75 * Math.exp(-lt / 0.2), '222,200,170');
+}, { post: { grade: PW_GRADE, vig: 0.85, grain: 0.075, bloom: 0.1 }, name: 'W1 five years earlier: the street' });
+
+// ---------------------------------------------------------------- W2: his face. The fires are close; he is afraid and trying not to show it
+const PW_W2_S = [[0, { browIn: 0.7, browUp: 0.5, wide: 0.3, lookX: 0.5, lookY: -0.2, yaw: 0.16, open: 1.15, jaw: 0.08, pupil: 0.3, nostril: 0.4, sweat: 0.3 }],
+    [0.4, { lookX: -0.45, lookY: -0.05, yaw: -0.08, jaw: 0.02, press: 0.5 }, { shape: 'snap' }],
+    [0.75, { lookX: -0.3, lookY: 0.3, pitch: 0.06, press: 0.8, neck: 0.6, browUp: 0.3 }, { shape: 'settle' }],
+    [1.1, { lookX: 0.2, lookY: 0.05, pitch: 0.02, press: 0.3, jaw: 0.1, wide: 0.4, browUp: 0.6, neck: 0.3 }, { shape: 'settle' }]];
+shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
+    const cam = stCam([[0, { x: 10, y: 0, z: 1.0, r: 0.004 }], [dur, { x: -8, y: 8, z: 1.07, r: 0 }]], lt, t, 0.004);
+    pwBg(ctx, cam, t, 'w2bg', { blur: 5, sc: 1.7, dx: -260, dy: 120, depth: 0.45, war: { dust: 0.45 } });
+    layer(ctx, cam, 0.7, () => pwSmoke(ctx, t, { y: 500, h: 700, a: 0.34, seed: 9 }));
+    const ex = azEx(PW_W2_S, lt, [0.42]);
+    stCU(ctx, cam, { P: PW_SOLDIER, ex, Lt: PW_LT.dustR, t, cx: 520, cy: 830, s: 1.85, twist: 0.08, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 7), breathK: 1.8 });
+    pwDayLight(ctx, t, { fx: 1150, fy: 800, fr: 1300, fire: 1.25, amb: '#9e917e' });
+    layer(ctx, cam, 1.5, () => pwAsh(ctx, t, { n: 30, k: 1.5, wind: 0.6 }));
+}, { post: { grade: PW_GRADE, vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'W2 afraid' });
+
+// ---------------------------------------------------------------- W3: his friend. The hand lands on his shoulder on the downbeat (6.957 s)
+const PW_LAND = PT_BAR(4) - PT_T.friend;
+const PW_W3_S = [[0, { browIn: 0.7, browUp: 0.55, wide: 0.3, lookX: -0.2, lookY: 0.1, yaw: -0.05, press: 0.4, jaw: 0.05 }],
+    [PW_LAND, { lookX: -0.1, wide: 0.4 }],
+    [PW_LAND + 0.26, { yaw: 0.2, lookX: 0.55, lookY: -0.2, roll: 0.03, browUp: 0.6, browIn: 0.5, wide: 0.15, press: 0 }, { shape: 'settle' }],
+    [PW_LAND + 0.75, Object.assign({}, PW_EX.nervS, { yaw: 0.22, lookX: 0.55, lookY: -0.2, roll: 0.04, wide: 0 }), { shape: 'settle' }],
+    [1.74, Object.assign({}, PW_EX.nervS, { smile: 0.5, cheek: 0.3, yaw: 0.2, lookX: 0.5, lookY: -0.18, roll: 0.05, browIn: 0.35 })]];
+const PW_W3_F = [[0, { browIn: 0.4, browUp: 0.3, lookX: -0.45, lookY: 0.12, yaw: -0.18, roll: -0.02, press: 0.2 }],
+    [PW_LAND + 0.1, { browUp: 0.45, yaw: -0.16, lookX: -0.4 }],
+    [PW_LAND + 0.5, Object.assign({}, PW_EX.nervF, { yaw: -0.14, roll: -0.06, lookX: -0.4, lookY: 0.12 }), { shape: 'settle' }],
+    [PW_LAND + 0.95, Object.assign({}, PW_EX.nervF, { smile: 0.7, yaw: -0.14, roll: -0.07, lookX: -0.4, lookY: 0.12, pitch: 0.07 }), { shape: 'settle' }],
+    [1.74, Object.assign({}, PW_EX.warmF, { yaw: -0.12, roll: -0.05, lookX: -0.4, lookY: 0.12, pitch: 0.02 })]];
+shot(PT_T.friend, PT_T.friendCU, (ctx, lt, t, dur) => {
+    const cam = stCam([[0, { x: -20, y: 0, z: 1.0, r: 0 }], [dur, { x: 14, y: -10, z: 1.06, r: 0 }]], lt, t, 0.004);
+    pwBg(ctx, cam, t, 'w3bg', { blur: 3, sc: 1.3, dx: 120, dy: 60, depth: 0.5, war: { dust: 0.4 } });
+    layer(ctx, cam, 0.75, () => pwSmoke(ctx, t, { y: 620, h: 600, a: 0.3, seed: 5 }));
+    const a = clamp(lt / PW_LAND), lift = (1 - a) * (1 - a), land = hit(lt, PW_LAND, 0.04, 0.28), step = 1 - easeOut(clamp(lt / (PW_LAND * 0.9)));
+    layer(ctx, cam, 1, () => pwDuo(ctx, t, { Lt: PW_LT.dustR, lift, press: 0.25 + 0.5 * land + 0.25 * smooth(clamp((lt - PW_LAND - 0.5) / 0.3)) * (0.5 + 0.5 * Math.sin((lt - PW_LAND) * 5)),
+        sol: { y: 1300 + 9 * land, lean: 0.02 + 0.02 * land, twist: 0.06 + 0.07 * smooth(clamp((lt - PW_LAND) / 0.4)) }, fri: { x: 800 + 130 * step, y: 1246 + 10 * step },
+        es: azEx(PW_W3_S, lt, [PW_LAND + 0.2, 1.5]), ef: azEx(PW_W3_F, lt, [0.2, 1.3]) }));
+    pwDayLight(ctx, t, { fx: 1200, fy: 700, amb: '#aea08a' });
+    layer(ctx, cam, 1.5, () => pwAsh(ctx, t, { n: 28, k: 1.3, wind: 0.5 }));
+}, { post: { grade: PW_GRADE, vig: 0.85, grain: 0.075, bloom: 0.1 }, name: 'W3 the hand on his shoulder' });
+
+// ---------------------------------------------------------------- W4: the friend's face. "We go home together." Then he hears it first
+const PW_W4_F = [[0, Object.assign({}, PW_EX.warmF, { yaw: -0.14, roll: -0.05, lookX: -0.45, lookY: 0.1 })],
+    [0.5, Object.assign({}, PW_EX.warmF, { smile: 0.85, cheek: 0.65, yaw: -0.16, roll: -0.07, lookX: -0.45, lookY: 0.1, pitch: 0.06 }), { shape: 'settle' }],
+    [0.92, Object.assign({}, PW_EX.warmF, { smile: 0.8, yaw: -0.14, roll: -0.05, lookX: -0.45, lookY: 0.1 })],
+    [1.08, { smile: 0.3, cheek: 0.15, lookX: 0.55, lookY: -0.2, yaw: 0.1, roll: 0, browUp: 0.6, browIn: 0.3, wide: 0.3, squint: 0 }, { shape: 'snap' }],
+    [1.3, { smile: 0.05, cheek: 0, lookX: 0.62, yaw: 0.2, browUp: 0.8, browIn: 0.5, wide: 0.6, jaw: 0.1, open: 1.2 }]];
+shot(PT_T.friendCU, PT_T.blast, (ctx, lt, t, dur) => {
+    const cam = stCam([[0, { x: 0, y: 0, z: 1.0, r: -0.004 }], [dur, { x: 10, y: 4, z: 1.06, r: 0 }]], lt, t, 0.004);
+    pwBg(ctx, cam, t, 'w4bg', { blur: 6, sc: 1.8, dx: 380, dy: 160, depth: 0.45, war: { dust: 0.45 } });
+    layer(ctx, cam, 0.7, () => pwSmoke(ctx, t, { y: 480, h: 700, a: 0.3, seed: 12 }));
+    const ex = azEx(PW_W4_F, lt, [0.3]); ex.jaw = (ex.jaw || 0) + stSpeak(lt, 0.08, 0.86, 0.2, 11);
+    stCU(ctx, cam, { P: PW_FRIEND, ex, Lt: PW_LT.dustR, t, cx: 560, cy: 850, s: 1.8, twist: -0.1, lean: -0.02, armL: null, armR: null, breathK: 1.2 });
+    pwDayLight(ctx, t, { fx: 1180, fy: 760, fr: 1300, fire: 1.2 + 1.2 * smooth(clamp((lt - 1.0) / 0.3)), amb: '#a89a84' });
+    layer(ctx, cam, 1.5, () => pwAsh(ctx, t, { n: 26, k: 1.5, wind: 0.6 }));
+}, { post: { grade: PW_GRADE, vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'W4 the friend: the promise' });
+
+// ---------------------------------------------------------------- W5: far down the street. Light, then the dust comes
+shot(PT_T.blast, PT_T.down, (ctx, lt, t, dur) => {
+    const tb = PT_T.blast + 0.06, tau = Math.max(0, t - tb), wall = smooth(clamp((tau - 0.3) / 0.5));
+    const cam = stCam([[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: -26, y: 10, z: 1.05 }]], lt, t, 0);
+    pwBg(ctx, cam, t, 'w5bg', { war: { dust: 0.35 + 0.5 * wall, blast: tau, blastX: 760 } });
+    layer(ctx, cam, 0.62, () => { if (typeof pwWarBlast === 'function') pwWarBlast(ctx, t, tb, { x: 760 }); });
+    const duck = smooth(clamp((tau - 0.12) / 0.3)), fl = Math.exp(-tau / 0.5) * smooth(clamp(tau / 0.05));
+    const fear = Object.assign({}, PW_EX.fear, { yaw: 0.3, lookX: 0.6, lookY: -0.2, pitch: 0.12 * duck, squint: 0.5 * duck, wide: 0.9 - 0.5 * duck });
+    layer(ctx, cam, 1, () => pwDuo(ctx, t, { Lt: ptLt(PW_LT.dustR, PW_LT.blast, fl), press: 0.5 + 0.5 * duck,
+        sol: { x: 300 - 20 * duck, y: 1560 + 60 * duck, s: 0.74, lean: -0.05 * duck, twist: 0.16 }, fri: { x: 660 - 34 * duck, y: 1520 + 40 * duck, s: 0.777, lean: -0.1 * duck },
+        es: Object.assign({}, fear, { yaw: 0.26 }), ef: Object.assign({}, fear, { yaw: 0.12, lookX: 0.4, jaw: 0.3 }) }));
+    layer(ctx, cam, 1.25, () => { if (typeof pwWarFg === 'function') pwWarFg(ctx, t, {}); });
+    pwDayLight(ctx, t, { fx: 800, fy: 820, fr: 1500, fire: 0.8 + 3 * fl, amb: ttHex(mix('#a89c88', '#c9b08a', fl)) });
+    // the wall of dust rolls over them: the figures go first to shapes, then to nothing
+    ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, `rgba(206,186,154,${0.96 * wall})`], [1, `rgba(170,148,116,${0.99 * wall})`]]); ctx.fillRect(0, 0, W, H);
+    layer(ctx, cam, 1.6, () => pwAsh(ctx, t, { n: 60, k: 1.6 + 3 * wall, wind: -2.5 * wall }));
+    flash(ctx, 0.3 * Math.exp(-tau / 0.12) * (tau > 0 ? 1 : 0), '255,214,160');
+}, { post: { grade: PW_GRADE, vig: 0.8, grain: 0.08, bloom: 0.14 }, name: 'W5 the blast, far off; the dust' });
+
+// ---------------------------------------------------------------- W6: on the ground. Dust everywhere; he opens his eyes
+function pwDust(ctx, t, clear) { if (typeof pwWarDustScene === 'function') pwWarDustScene(ctx, t, { clear }); else { ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#c4ad88'], [0.6, '#a58c66'], [1, '#6e5a40']]); ctx.fillRect(-400, -400, 1900, 2800); } }
+function pwGround(ctx, y, a = 1) { ctx.fillStyle = lg(ctx, 0, y - 40, 0, y + 900, [[0, `rgba(126,106,78,0)`], [0.06, `rgba(126,106,78,${a})`], [1, `rgba(74,60,44,${a})`]]); ctx.fillRect(-400, y - 40, 1900, 1400);
+    const r = rngFrom(515); for (let k = 0; k < 120; k++) { const x = -300 + r() * 1700, yy = y + r() * r() * 800, s = 2 + r() * 9 * (0.4 + (yy - y) / 700); ctx.fillStyle = col(r() < 0.5 ? '#5a4a36' : '#b8a482', (0.25 + 0.4 * r()) * a); ctx.beginPath(); ctx.ellipse(x, yy, s * 1.5, s * 0.7, r() * 3, 0, TAU); ctx.fill(); } }
+const PW_W6_S = [[0, { blink: 1, browIn: 0.8, browUp: 0.2, press: 0.6, pallor: 0.4 }],
+    [0.22, { blink: 0.55, lookX: 0.1, lookY: 0.3, open: 1.0, jaw: 0.12, press: 0, browUp: 0.5 }],
+    [0.36, { blink: 1 }, { shape: 'snap' }],
+    [0.52, { blink: 0.2, lookX: -0.2, lookY: -0.2, wide: 0.3, jaw: 0.2, browUp: 0.7, pupil: 0.5 }],
+    [0.87, { blink: 0, lookX: 0, lookY: -0.75, wide: 0.7, jaw: 0.24, browUp: 0.9, browIn: 0.9, open: 1.3, pupil: 0.7 }, { shape: 'settle' }]];
+shot(PT_T.down, PT_T.reach, (ctx, lt, t, dur) => {
+    const u = lt / dur, cam = stCam([[0, { x: 0, y: 0, z: 1.04, r: 0.01 }], [dur, { x: 14, y: 0, z: 1.0, r: 0 }]], lt, t, 0);
+    layer(ctx, cam, 0.5, () => pwDust(ctx, t * 0.5, 0.1 + 0.3 * u));
+    const ex = azEx(PW_W6_S, lt, []), k = lerp(7, 1, smooth(clamp(lt / 0.6)));
+    // his head lies on its side, crown to the right; the focus finds him slowly
+    soft(ctx, 'w6s', k, x => layer(x, cam, 1, () => { x.save(); x.translate(610, 1010 - 6 * Math.sin(lt * 7)); x.rotate(1.28 - 0.05 * smooth(u)); stFig(x, { P: PW_SOLDIER, ex, Lt: PW_LT.dust, t, x: 0, y: 300 * 1.55, s: 1.55, twist: 0.1, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 8), breathK: 2 }); x.restore();
+        pwGround(x, 1215); }));
+    bd2Light(ctx, '#9a8c76', [{ x: 1000, y: 500, r: 1300, c: '#ffb070', k: 0.4 * pwFire(t) }, { x: 400, y: 700, r: 1100, c: '#fff0d8', k: 0.4 }], { bloom: false });
+    // dust still hanging between us and him
+    ctx.fillStyle = `rgba(200,180,148,${lerp(0.72, 0.2, smooth(u))})`; ctx.fillRect(0, 0, W, H);
+    layer(ctx, cam, 1.5, () => pwAsh(ctx, t * 0.45, { n: 70, k: 2, wind: -0.6 }));
+    flash(ctx, 0.9 * Math.exp(-lt / 0.2), '206,186,154');
+}, { post: { grade: 'rgba(190,170,140,0.26)', vig: 0.95, grain: 0.085, bloom: 0.08 }, name: 'W6 on the ground: he opens his eyes' });
+
+// ---------------------------------------------------------------- W7: the red wristband in the dust. He reaches. The cut comes before they touch
+const PW_REACH = { y: 880, s: 1.12, rotS: 0.07, rotF: 0.1, drop: 74 };
+function pwReachGap(lt, dur) { return lerp(250, 26, easeOut(clamp(lt / dur))); }
+shot(PT_T.reach, PT_T.table, (ctx, lt, t, dur) => {
+    const u = lt / dur, R = PW_REACH, gap = pwReachGap(lt, dur), cam = stCam([[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: 10, y: 4, z: 1.07, r: 0 }]], lt, t, 0);
+    layer(ctx, cam, 0.5, () => pwDust(ctx, t * 0.5, 0.4 + 0.2 * u));
+    layer(ctx, cam, 1, () => {
+        pwGround(ctx, 760, 0.85);
+        const tf0 = pwReachTip(0, 0, R.s, R.rotF, { who: 'friend', flip: true, reach: 0 }), ts0 = pwReachTip(0, 0, R.s, R.rotS, { who: 'soldier', reach: 0.85 });
+        const fx = 540 + 13 - tf0[0], fy = R.y + R.drop - tf0[1], sx = 540 - 13 - gap - ts0[0], sy = R.y - ts0[1] + 10 * (1 - u);
+        // contact shadows: both arms lie on the ground
+        ctx.fillStyle = 'rgba(40,28,18,0.3)'; ctx.beginPath(); ctx.ellipse(fx + 260, fy + 62, 560, 30, -0.1, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(sx - 240, sy + 78, 520, 30, 0.07, 0, TAU); ctx.fill();
+        pwReachHand(ctx, fx, fy, R.s, R.rotF, { who: 'friend', flip: true, reach: 0, dust: 0.6, t: PT_T.reach });
+        pwReachHand(ctx, sx, sy, R.s, R.rotS, { who: 'soldier', reach: lerp(0.45, 0.95, smooth(u)), tremor: 1.1, t, dust: 0.3 }); });
+    bd2Light(ctx, '#a39580', [{ x: 1050, y: 600, r: 1200, c: '#ffb070', k: 0.36 * pwFire(t) }, { x: 380, y: 600, r: 1100, c: '#fff0d8', k: 0.42 }], { bloom: false });
+    ctx.fillStyle = `rgba(200,180,148,${lerp(0.3, 0.12, smooth(u))})`; ctx.fillRect(0, 0, W, H);
+    layer(ctx, cam, 1.5, () => pwAsh(ctx, t * 0.45, { n: 60, k: 2, wind: -0.5 }));
+}, { post: { grade: 'rgba(190,170,140,0.26)', vig: 0.95, grain: 0.085, bloom: 0.08 }, name: 'W7 the wristband; fingertips almost touch' });
 
 // ============================================================================
-// C · THE BODY REACTS (from bar 8, 12.174 s). Match cut: the same two hands, the same grip - on the table edge.
+// C · THE BODY REACTS (from bar 7, 12.174 s). Match cut: the same reaching hand, now on the birthday tablecloth.
 // ============================================================================
+// what is left of the red balloon lies where the wristband was
+function ptBalloonScrap(ctx, x, y, s) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.fillStyle = 'rgba(40,20,10,0.28)'; ctx.beginPath(); ctx.ellipse(8, 22, 120, 24, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#e9dcc0'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(60, 6); ctx.bezierCurveTo(150, -30, 200, 40, 280, 0); ctx.bezierCurveTo(330, -24, 360, 30, 420, 16); ctx.stroke();
+    const p = () => { ctx.beginPath(); ctx.moveTo(-104, 4); ctx.bezierCurveTo(-90, -40, -30, -50, 0, -24); ctx.bezierCurveTo(26, -46, 62, -22, 64, 4); ctx.bezierCurveTo(40, 26, 10, 10, -14, 26); ctx.bezierCurveTo(-50, 40, -96, 34, -104, 4); ctx.closePath(); };
+    ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 6; p(); ctx.stroke(); ctx.fillStyle = lg(ctx, 0, -50, 0, 40, [[0, '#f0503c'], [0.5, '#c8281e'], [1, '#7c1412']]); p(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,200,180,0.55)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-80, -12); ctx.quadraticCurveTo(-50, -36, -16, -26); ctx.stroke();
+    ctx.strokeStyle = 'rgba(80,10,10,0.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-40, 6); ctx.quadraticCurveTo(-10, -6, 30, 2); ctx.moveTo(-70, 16); ctx.quadraticCurveTo(-40, 22, -20, 14); ctx.stroke();
+    ctx.restore();
+}
 shot(PT_T.table, PT_T.mia, (ctx, lt, t, dur) => {
-    const u = lt / dur, cam = stCam([[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: 0, y: -26, z: 1.05, r: 0 }]], lt, t, 0.004), warm = lerp(0.25, 0.6, smooth(u));
-    ptPartyBg(ctx, cam, t, 'c1bg', { warm, blur: 6, depth: 0.5, dy: -120, room: { guests: [0, 1, 2] } });
-    // Mia beside the cake, turned to the burst balloon: she has not noticed him yet
-    soft(ctx, 'c1mia', 2.5, x => stCU(x, cam, { P: PT_MIA, ex: { smile: 0.6, shut: 1, browUp: 0.9, open: 1.3, lookX: -0.6, lookY: -0.4, yaw: -0.2, blink: 0 }, Lt: Object.assign({}, PT_LT.partyR, { k: lerp(0.7, 0.95, warm) }), t, cx: 150, cy: 520, s: 0.62, twist: -0.2, armL: null, armR: null }));
+    const u = lt / dur, R = PW_REACH, warm = lerp(0.3, 0.62, smooth(u)), cam = stCam([[0, { x: 10, y: 4, z: 1.07, r: 0 }], [dur, { x: 0, y: 0, z: 1.1, r: 0 }]], lt, t, 0.003);
+    ptPartyBg(ctx, cam, t, 'c1bg', { warm, blur: 7, depth: 0.5, dy: -300, room: { guests: [0, 1, 2] } });
     layer(ctx, cam, 1, () => {
-        ptPovTable(ctx, t, { warm, plateDx: 40, grips: [-1, 1].map(sd => [540 + sd * (PT_POVH.dx - 10), PT_POVH.y + 40, PT_POVH.s * 0.7, 1, 7 + sd]) });
-        ptCake(ctx, 330, 742, 0.9, t, { lit: 7, warm });
-        for (const sd of [-1, 1]) ptPovHand(ctx, sd, 540 + sd * PT_POVH.dx, PT_POVH.y - 44, PT_POVH.s, PT_POVH.rot * 0.75, { grip: 0.96, h: { grips: [0.94, 0.98, 1, 0.96] }, spread: -0.5, t, tremor: 1.3, cuff: PT_DAD.sleeve, lx: -0.3, tang: 0.12, tcurl: 0.7 }); });
-    // the red of the hazard light is still on his hands for a moment
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, 900, 1400, 0, 1100, [[0, `rgba(255,40,24,${0.16 * Math.exp(-lt / 0.3)})`], [1, 'rgba(255,40,24,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
-}, { post: { grade: t => { const w = smooth(clamp((t - PT_T.table) / 0.8)); return `rgba(${Math.round(lerp(70, 220, w))},${Math.round(lerp(120, 150, w))},${Math.round(lerp(190, 110, w))},0.26)`; }, vig: 0.95, grain: 0.075, bloom: 0.08 }, name: 'C1 match cut: hands on the table edge' });
+        ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000 });
+        ptBalloonScrap(ctx, 720, R.y + R.drop + 6, 1.05);
+        // the same hand, the same place in the frame: the fingers that reached now claw into the cloth
+        const curl = smooth(clamp((lt - 0.12) / 0.5)), re = lerp(0.95, 0.1, curl), ts0 = pwReachTip(0, 0, R.s, R.rotS, { who: 'soldier', reach: 0.95 });
+        const sx = 540 - 13 - 26 - ts0[0] - 16 * curl, sy = R.y - ts0[1];
+        ctx.fillStyle = 'rgba(40,24,14,0.3)'; ctx.beginPath(); ctx.ellipse(sx - 200, sy + 80, 520, 30, 0.07, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(sx + 160, sy + 60, 150, 34, 0, 0, TAU); ctx.fill();
+        pwReachHand(ctx, sx, sy, R.s, R.rotS, { who: 'soldier', reach: re, tremor: 1.5 + 0.8 * curl, t, dust: 0, sleeve: PT_DAD.sleeve, skin: PT_SKIN }); });
+    bd2Light(ctx, ttHex(mix('#8a96b0', '#c8a888', warm)), [{ x: 420, y: 430, r: 1300, c: '#ffc078', k: 0.6 * warm * bd2Flick(t, 5, 0.7) }], { bloom: false });
+}, { post: { grade: t => { const w = smooth(clamp((t - PT_T.table) / 0.8)); return `rgba(${Math.round(lerp(120, 220, w))},${Math.round(lerp(140, 150, w))},${Math.round(lerp(170, 110, w))},0.26)`; }, vig: 0.95, grain: 0.075, bloom: 0.08 }, name: 'C1 match cut: his hand on the tablecloth' });
 // C2: Mia. She has seen his face change: confused, then worried
 const PT_C2_MIA = [[0, { smile: 0.35, shut: 1, browUp: 0.7, open: 1.3, lookX: -0.3, lookY: -0.3, yaw: -0.16, roll: 0.03 }],
     [0.3, { smile: 0.3, browUp: 0.9, browIn: 0.3, open: 1.4, lookX: 0.42, lookY: -0.38, yaw: 0.16, roll: -0.05, blink: 0.9 }, { shape: 'snap' }],
