@@ -491,7 +491,7 @@ shot(PE_T.breath, PE_T.point, (ctx, lt, t, dur) => {
 }, { post: { grade: t => peGrade(t, 0.22), vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'E7 she breathes slowly, her hand on her chest; his shoulder follows' });
 
 // ============================================================================ E8: grounding: she names the room, one thing at a time
-const PE_E8_TG = [[0.0, -0.4, 0.6, -0.1], [0.62, -0.5, -0.45, -0.22], [1.25, -0.62, -0.02, -0.32]];   // [lt, lookX, lookY, yaw]: the candles, the balloons, then her (just out of frame left)
+const PE_E8_TG = [[0.0, -0.4, 0.6, -0.1], [0.62, -0.5, -0.45, -0.22], [1.25, -0.62, -0.02, -0.22]];   // [lt, lookX, lookY, yaw]: the candles, the balloons, then her (just out of frame left)
 const PE_E8_DAD = [[0, { browIn: 0.6, browUp: 0.4, press: 0.35, lookX: -0.1, lookY: 0.5, yaw: -0.1, pitch: 0.1, pallor: 0.22, sweat: 0.3, open: 1.06, pupil: 0.6 }],
     ...PE_E8_TG.map(([tt, lx, ly, yw], i) => [tt + 0.16, { lookX: lx, lookY: ly, yaw: yw, pitch: ly * 0.12, browIn: 0.6 - 0.1 * i, browUp: 0.4 + 0.08 * i, press: 0.35 - 0.06 * i }, { shape: 'settle' }]), [1.7, { pupil: 0.5 }]];
 const PE_E8_MIA_UNUSED = [[0, { browUp: 0.7, browIn: 0.3, lookX: -0.1, lookY: 0.5, yaw: 0.35, pitch: 0.08, jaw: 0.06 }], [0.25, { jaw: 0.0 }], [0.62, { lookX: 0.2, lookY: -0.5, pitch: -0.08, jaw: 0.08 }, { shape: 'settle' }],
@@ -517,7 +517,7 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
     const breath = 0.5 + 0.5 * Math.sin(TAU * lt / 1.846 - 1.2);   // his breath, slower now, with hers
     // her hand arrives (0.05-0.5), settles and presses (0.45-0.8); his head gives a few degrees into it a beat later
     const rin = easeOut(peSt(lt, 0.05, 0.5), 2), press = easeInOut(peSt(lt, 0.42, 0.8), 2), give = easeInOut(peSt(lt, 0.7, 1.35), 2);
-    const dex = peEx(PE_E8_DAD, lt, [0.58]); dex.roll = (dex.roll || 0) - 0.06 * give; dex.yaw = (dex.yaw || 0) - 0.04 * give; dex.pitch = (dex.pitch || 0) + 0.02 * give;
+    const dex = peEx(PE_E8_DAD, lt, [0.58]); dex.roll = (dex.roll || 0) - 0.06 * give;  dex.pitch = (dex.pitch || 0) + 0.02 * give;
     let Dres; ptWithEyeFx(peEyeFx(t, peFire(t), peCand(t)), () => { Dres = peFig(ctx, cam, { P: PT_DAD, ex: dex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.35 + 0.25 * u), t, cx: 660, cy: 820, s: 1.42, twist: -0.3, lean: 0, breath, breathK: 1.3,
         armL: null, armR: null, shrugL: 0.1 * breath + 0.12 * (1 - give), shrugR: 0.1 * breath + 0.1 * (1 - give) }); });
     soft(ctx, 'pe8fg', 5, x => layer(x, cam, 1.4, () => ptCake(x, 330, 2040, 1.5, t, { lit: 7, warm: 0.85 })));
@@ -529,7 +529,7 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
     // the wrist straight in line with the forearm, which runs down out of frame to her (lower left)
     layer(ctx, cam, 1, () => { const F = Dres.f; ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s);
         const fp = (x, y) => peFacePt(Dres, PT_DAD, dex, x, y), stroke = Math.sin(lt * 2.6 - 0.8) * peSt(lt, 0.95, 1.3);
-        const Wc = fp(-150 + 2 * press, 226), Tip = fp(-96, 62);   // the wrist on the jaw line, the fingertips toward the temple
+        const Wc = fp(-150 + 2 * press, 226), Tip = fp(-104, 58);   // the wrist on the jaw line, the fingertips toward the temple
         const ang = Math.atan2(Tip[1] - Wc[1], Tip[0] - Wc[0]);
         const off = 1 - rin, W0 = [Wc[0] - 140 * off, Wc[1] + 320 * off];   // she brings it up from below
         const fa = ang + 0.12, El = [W0[0] - Math.cos(fa) * 205, W0[1] - Math.sin(fa) * 205], Sh = [El[0] - 120, El[1] + 420];
