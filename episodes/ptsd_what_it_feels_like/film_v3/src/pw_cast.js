@@ -656,3 +656,173 @@ PT_LAB.band = (ctx, t, a) => { pwLabBack(ctx, { bg0: '#b99a78', bg1: '#8a6c50' }
 // the hand on the shoulder close up: the duo enlarged round the hand (a.press, a.lift, a.z zoom, a.lt)
 PT_LAB.shoulder = (ctx, t, a) => { pwLabBack(ctx, a); const z = a.z ?? 2.4, cx = a.cx ?? 150, cy = a.cy ?? 1290; ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-cx, -cy);
     pwDuo(ctx, t, Object.assign({ Lt: PW_LT[a.lt || 'dust'], press: 0.4 }, a)); ctx.restore(); };
+
+// ============================================================================
+// V3 · THE REACHING HANDS IN 3D. The Alzheimer's V3 3D hand (az_v3_hand3d.js: every joint a 3D point, drawn in the
+// film's 2D hand style) posed freely and placed on the ground in a perspective camera, so the two hands have real
+// articulated fingers, a wrist that bends and turns, foreshortened forearms coming toward the lens, and contact
+// shadows that sharpen where a finger touches the ground. World: x right, y up, z toward the camera, centimetres.
+// ============================================================================
+const PW_H3_KF = { o: [0, 0, 0], ang: 0 }, PW_H3_KEY = { o: [0, 0, 0], X: [1, 0, 0], T: [0, 1, 0] };
+// o = { flex: [[mcp, pip, dip] x 4] (rad, + toward the palm), spread (-1..1), th: { abd, flex: [3] } }
+function pwH3Pose(o = {}) {
+    const fl = o.flex || [[0.2, 0.25, 0.15], [0.2, 0.25, 0.15], [0.25, 0.3, 0.18], [0.3, 0.35, 0.2]], sp = o.spread || 0;
+    const fingers = AZH3.F.map((f, i) => azh3Finger(Object.assign({}, f, { s: f.s * (1 + 1.6 * sp) + (o.fan || 0) }), fl[i]));
+    const Th = AZH3.T, th = o.th || {}, ab = th.abd ?? 0.55, tf = th.flex || [0.15, 0.25, 0.2];
+    let d = h3.nm([Math.cos(ab) * 0.85, Math.sin(ab) * 0.85, -(th.palm ?? 0.45)]); const bend = h3.nm([0.3, -0.5, -0.8]); let p = Th.cmc; const J = [p];
+    for (let i = 0; i < 3; i++) { p = h3.add(p, d, Th.L[i]); J.push(p); d = h3.nm(h3.add(d, bend, Math.tan(tf[i]))); }
+    return { fingers, thumb: J, key: PW_H3_KEY };
+}
+function pwM3(a, b) { const r = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j]; return r; }
+function pwRx(a) { const c = Math.cos(a), s = Math.sin(a); return [[1, 0, 0], [0, c, -s], [0, s, c]]; }
+function pwRy(a) { const c = Math.cos(a), s = Math.sin(a); return [[c, 0, s], [0, 1, 0], [-s, 0, c]]; }
+function pwRz(a) { const c = Math.cos(a), s = Math.sin(a); return [[c, -s, 0], [s, c, 0], [0, 0, 1]]; }
+// the hand placed in the world. o = { at: wrist [x,y,z], base: 3x3 (columns = the world directions of the hand's
+// fingers / thumb side / back), yaw (about world y), ext (wrist extension: + lifts the fingers toward the back),
+// dev (sideways bend toward the thumb), roll (about the forearm), mirror (a left hand) }
+function pwH3Place(V, o) {
+    let R = pwM3(pwRy(o.yaw || 0), o.base); R = pwM3(R, pwRz(o.dev || 0)); R = pwM3(R, pwRy(-(o.ext || 0))); R = pwM3(R, pwRx(o.roll || 0));
+    if (o.mirror) R = pwM3(R, [[1, 0, 0], [0, -1, 0], [0, 0, 1]]);
+    const T = o.at, r = n => [R[0][0] * n[0] + R[0][1] * n[1] + R[0][2] * n[2], R[1][0] * n[0] + R[1][1] * n[1] + R[1][2] * n[2], R[2][0] * n[0] + R[2][1] * n[1] + R[2][2] * n[2]], m = p => h3.add(r(p), T);
+    const loc = w => { const q = h3.sub(w, T); return [R[0][0] * q[0] + R[1][0] * q[1] + R[2][0] * q[2], R[0][1] * q[0] + R[1][1] * q[1] + R[2][1] * q[2], R[0][2] * q[0] + R[1][2] * q[1] + R[2][2] * q[2]]; };
+    return { P: p => V.P(m(p)), nz: n => V.nz(r(n)), vd: V.vd, dir: d => V.dir(r(d)), o: V.o, f: V.f, s: V.s, m, r, loc, V };
+}
+// base orientations: palm down with the fingers along +x (back up, thumb away from the lens), and palm up along -x
+const PW_H3_DOWN = [[1, 0, 0], [0, 0, 1], [0, -1, 0]], PW_H3_UP = [[-1, 0, 0], [0, 0, -1], [0, -1, 0]];
+// every capsule of a posed hand in WORLD space: [a, b, ra, rb] (cm), for shadows
+function pwH3Caps(PL, H) {
+    const out = [], m = PL.m;
+    H.fingers.forEach((F, i) => { const R = AZH3.F[i].R; for (let j = 0; j < 3; j++) out.push([m(F.J[j]), m(F.J[j + 1]), R[j], R[j + 1]]); out.push([m([1.2, (AZH3.F[i].m[1]) * 0.7, -0.2]), m(F.J[0]), 1.0, R[0]]); });
+    const T = H.thumb, TR = AZH3.T.R; for (let j = 0; j < 3; j++) out.push([m(T[j]), m(T[j + 1]), TR[j], TR[j + 1]]);
+    out.push([m([0.2, 0, -0.2]), m([5.2, 0, -0.2]), 2.6, 3.0]);
+    return out;
+}
+// contact shadows on the ground plane y = gy: every capsule is projected along the light (lx, lz per cm of height); a
+// wide soft pass for the whole hand and a tight dark pass for the parts within ~1.5 cm of the ground
+function pwH3Shadow(ctx, V, caps, o = {}) {
+    const gy = o.gy || 0, lx = o.lx ?? 0.55, lz = o.lz ?? -0.35, k = o.k ?? 1, buf = pooled('pwh3sh', W, H), g = buf.getContext('2d');
+    const proj = p => { const h = Math.max(0, p[1] - gy); return [V.P([p[0] + lx * h, gy, p[2] + lz * h]), h]; };
+    for (const pass of [0, 1]) {
+        g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.fillStyle = '#000';
+        for (const [a, b, ra, rb] of caps) { const [A, ha] = proj(a), [B, hb] = proj(b), h = (ha + hb) / 2; if (pass === 1 && h > 2.2) continue;
+            g.globalAlpha = pass ? clamp(1 - h / 2.2) : clamp(1 - h / 14); b5Cap(g, A[0], A[1], ra * A[3] * (pass ? 0.9 : 1.15 + h * 0.06), B[0], B[1], rb * B[3] * (pass ? 0.9 : 1.15 + h * 0.06)); g.fill(); }
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = (pass ? 0.5 : 0.32) * k; ctx.filter = `blur(${pass ? 3 : 11}px)`; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(buf, 0, 0); ctx.restore();
+    }
+}
+// the hand itself (pwH3Draw: azh3Draw with a free pose, the film's ink and a caller-drawn forearm, o.arm(c, elbowScr, wristScr))
+function pwH3Draw(ctx, o) {
+    const V = o.V, H = o.H, X = azh3Xf(H, PW_H3_KF, {}), D = azh3Dir(H, PW_H3_KF, {}), S = o.skin || AZ_SKIN.dtr;
+    const ink = o.ink || 'rgba(58,34,22,0.92)', inkW = Math.max(1.2, V.s * 0.028), Wg = { skin: S, light: o.light || [-0.55, -0.83], young: true, ink, inkW, knit: o.knit || AZ_DTR.knit };
+    // the bow's plane (in the world, at the key's own angle) and the side the camera sees
+        const P = p => V.P(p), dorW = D([0, 0, 1]), radW = D([0, 1, 0]);
+    const dorVis = V.nz(dorW), units = [];
+    // forearm and sleeve: from the elbow (fixed in the room) to the wrist
+    const wr = X([0, 0, 0]), elbow = o.elbow || h3.add(wr, D([-1, 0, -0.05]), 24);
+    units.push({ c: h3.lerp(wr, elbow, 0.5), z: -1e5, draw: c => { if (o.arm) o.arm(c, P(elbow), P(wr), wr, elbow); } });
+    // the body of the hand: one hull through the wrist, the heel of the hand (hypothenar), the ball of the thumb
+    // (thenar, along the thumb's own long bone, so the thumb grows out of the hand instead of being stuck on) and the
+    // knuckle row; it narrows to the wrist the way a hand does and meets the forearm at the same width
+    const Tm = H.thumb, bodyL = [[[0.1, 1.45, -0.15], 1.2], [[0.1, -1.45, -0.15], 1.15], [[3.6, -2.55, -0.35], 1.1], [[6.2, -2.75, -0.1], 0.95],
+        [h3.lerp(Tm[0], Tm[1], 0.12), 1.45], [h3.lerp(Tm[0], Tm[1], 0.45), 1.3], [h3.lerp(Tm[0], Tm[1], 0.8), 1.05], [[4.2, 1.6, -0.75], 1.15],
+        ...AZH3.F.map(f => [[f.m[0] - 0.35, f.m[1], f.m[2] - 0.12], f.R[0] * 1.08])];
+    const bodyW = bodyL.map(([q, r]) => [X(q), r]);
+    units.push({ c: X([4.5, 0, 0]), palm: true, draw: c => {
+        const pts = []; for (const [p, r] of bodyW) { const s = P(p), R = r * s[3]; for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; pts.push([s[0] + Math.cos(a) * R, s[1] + Math.sin(a) * R]); } }
+        const hull = azbHull(pts), kn = AZH3.F.map((f, i) => { const q = P(X([f.m[0], f.m[1], f.m[2] + 0.3])); return [q, f.R[0] * 0.95 * q[3]]; });
+        c.save(); c.lineJoin = 'round';
+        c.fillStyle = ink; c.strokeStyle = ink; c.lineWidth = inkW * 2; azbPoly(c, hull); c.stroke(); c.fill();
+        c.fillStyle = S.base; azbPoly(c, hull); c.fill(); azbPoly(c, hull); c.clip();
+        // form: light from the lamp's side, the turned-away edge in warm shade, and a broad soft sheen on the back
+        // of the hand (no hard highlight: skin, not plastic)
+        const up = dorVis >= 0 ? 1 : -1, cc = P(X([4.2, 0.1, 1.2 * up])), ex = P(X([4.2, -3.2, 0])), R = Math.hypot(ex[0] - cc[0], ex[1] - cc[1]) * 1.3 + 4;
+        c.fillStyle = rg(c, cc[0] + Wg.light[0] * R * 0.3, cc[1] + Wg.light[1] * R * 0.3, 1, R, [[0, col(S.light, 0.5)], [0.4, col(S.light, 0.14)], [0.72, col(S.dark, 0.1)], [1, col(S.dark, 0.38)]]); c.fillRect(-1e4, -1e4, 2e4, 2e4);
+        // toward the wrist the hand rounds into the forearm: a soft fall-off
+        const w0 = P(X([-0.4, 0, 0])), w1 = P(X([2.6, 0, 0]));
+        c.fillStyle = lg(c, w0[0], w0[1], w1[0], w1[1], [[0, col(S.dark, 0.2)], [1, col(S.dark, 0)]]); c.fillRect(-1e4, -1e4, 2e4, 2e4);
+        // warm translucency on the outline (thin skin glows)
+        c.strokeStyle = col('#e46a58', 0.14); c.lineWidth = 0.5 * P(X([4, 0, 0]))[3]; azbPoly(c, hull); c.stroke();
+        if (dorVis > 0.1) {   // the back of the hand: the metacarpals as faint long swellings, the knuckles as soft bumps
+            c.globalAlpha = clamp((dorVis - 0.1) / 0.4);
+            for (const f of AZH3.F) { const a = P(X([2.2, f.m[1] * 0.45, 1.0])), b = P(X([f.m[0] - 0.8, f.m[1], f.m[2] + 0.95]));
+                c.strokeStyle = col(S.light, 0.07); c.lineWidth = Math.max(1, 0.5 * a[3]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+            for (let i = 0; i < 3; i++) { const A = AZH3.F[i].m, Bm = AZH3.F[i + 1].m, m = [(A[0] + Bm[0]) / 2, (A[1] + Bm[1]) / 2, (A[2] + Bm[2]) / 2], a = P(X([m[0] - 1.4, m[1], m[2] + 0.7])), b = P(X([m[0] + 0.3, m[1], m[2] + 0.45]));
+                c.strokeStyle = col(S.dark, 0.08); c.lineWidth = Math.max(1, 0.4 * a[3]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+            for (const [q, r] of kn) { c.fillStyle = rg(c, q[0] + Wg.light[0] * r * 0.3, q[1] + Wg.light[1] * r * 0.3, 0, r * 1.1, [[0, col(S.light, 0.22)], [1, col(S.light, 0)]]); c.beginPath(); c.arc(q[0], q[1], r * 1.1, 0, TAU); c.fill(); }
+            c.globalAlpha = 1; }
+        else {   // the palm: the creases of a closed hand
+            c.globalAlpha = clamp((-dorVis - 0.1) / 0.4); const a = P(X([5.5, 2.4, -1.2])), m = P(X([4.6, 0, -1.3])), b = P(X([7.4, -2.6, -1.0]));
+            c.strokeStyle = col(S.dark, 0.3); c.lineWidth = Math.max(1, 0.12 * a[3]); c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(m[0], m[1], b[0], b[1]); c.stroke();
+            const t0 = P(h3.lerp(Tm[0], Tm[1], 0.2)), t1 = P(X([5.2, 1.2, -1.3])), t2 = P(X([1.2, 0.2, -1.2]));
+            c.beginPath(); c.moveTo(t1[0], t1[1]); c.quadraticCurveTo(t0[0], t0[1], t2[0], t2[1]); c.stroke(); c.globalAlpha = 1; }
+        c.restore();
+    } });
+    // the fingers and the thumb: chains of tapered capsules, outlined as one; each finger is two units (the bone off the
+    // knuckle, then the two bent ones), so a fist seen from the back shows its knuckles and hides its curled tips
+    const chain = (J, R, nailN, k0, k1, isThumb) => c => {
+        const Sq = J.map(P), r = R.map((x, i) => x * Sq[i][3]);
+        c.fillStyle = ink; for (let i = k0; i < k1; i++) { b5Cap(c, Sq[i][0], Sq[i][1], r[i], Sq[i + 1][0], Sq[i + 1][1], r[i + 1], inkW); c.fill(); }
+        for (let i = k0; i < k1; i++) azGripSeg(c, Wg, Sq[i], Sq[i + 1], r[i], r[i + 1], { along: i === 0 ? [isThumb ? 0.1 : 0.25, 0] : [0.06, 0.12] });
+        for (let i = Math.max(1, k0); i < Math.min(3, k1 + 1); i++) { const vis = V.nz(nailN(i)); if (vis < 0.15) continue; const q = P(h3.add(J[i], nailN(i), R[i] * 0.85)), ax = Sq[i + 1][0] - Sq[i - 1][0], ay = Sq[i + 1][1] - Sq[i - 1][1];
+            c.strokeStyle = col(S.dark, 0.32 * clamp(vis * 2)); c.lineWidth = Math.max(0.8, 0.07 * q[3]); c.beginPath(); c.ellipse(q[0], q[1], r[i] * 0.5, r[i] * 0.18, Math.atan2(ay, ax) + Math.PI / 2, 0.3, Math.PI - 0.3); c.stroke(); }
+        if (k1 < 3) return;
+        const nN = nailN(3), vis = V.nz(nN); if (vis > 0.04) {
+            const nd = h3.nm(h3.sub(J[3], J[2])), side_ = h3.nm(h3.cr(nd, nN)), cen = h3.add(h3.lerp(J[2], J[3], 0.66), nN, R[3] * 0.95), L3 = Math.hypot(...h3.sub(J[3], J[2]));
+            const q0 = P(cen), qa = P(h3.add(cen, nd, L3 * 0.24)), qb = P(h3.add(cen, side_, R[3] * (isThumb ? 0.66 : 0.6)));
+            c.save(); c.globalAlpha = clamp(vis / 0.2); c.setTransform(c.getTransform().multiply(new DOMMatrix([qa[0] - q0[0], qa[1] - q0[1], qb[0] - q0[0], qb[1] - q0[1], q0[0], q0[1]])));
+            c.fillStyle = '#f7dcd2'; c.beginPath(); c.roundRect(-1, -1, 2, 2, 0.8); c.fill(); c.lineWidth = 0.08; c.strokeStyle = col(S.dark, 0.5); c.stroke();
+            c.fillStyle = 'rgba(255,255,255,0.7)'; c.beginPath(); c.ellipse(-0.15, -0.3, 0.45, 0.16, 0, 0, TAU); c.fill(); c.restore(); }
+    };
+    H.fingers.forEach((F, i) => { const Jw = F.J.map(X), R = AZH3.F[i].R, nN = k => D(F.dor(k === 3 ? F.A[2] : (F.A[k - 1] + F.A[k]) / 2));
+        units.push({ c: h3.lerp(Jw[0], Jw[1], 0.5), draw: chain(Jw, R, nN, 0, 1, false) });
+        units.push({ c: h3.lerp(Jw[1], Jw[3], 0.4), draw: chain(Jw, R, nN, 1, 3, false) }); });
+    { const Jw = H.thumb.map(X), Nl = h3.cr(H.key.X, H.key.T), nN = () => D(Nl);
+      units.push({ c: h3.lerp(Jw[0], Jw[1], 0.55), draw: chain(Jw, AZH3.T.R, nN, 0, 1, true) });
+      units.push({ c: h3.lerp(Jw[1], Jw[3], 0.5), draw: chain(Jw, AZH3.T.R, nN, 1, 3, true) }); }
+    // order: the arm first; the rest by depth (the palm by its surface that faces us)
+    const arm = units[0], rest = units.slice(1).map(u => [V.P(u.palm ? X([4.5, 0, dorVis >= 0 ? 1.0 : -1.2]) : u.c)[2], u]).sort((a, b) => a[0] - b[0]).map(e => e[1]);
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; if (o.blur) ctx.filter = `blur(${o.blur.toFixed(2)}px)`;
+    for (const u of [arm, ...rest]) { u.draw(ctx); }
+    ctx.restore();
+}// ---------------------------------------------------------------- the two reaching hands on the ground (W7) and on the table (C1)
+// o = { t, u (0..1: how far he has reached), tremor, claw 0..1 (on the table: the fingers dig into the cloth), friend
+//   (false: the friend's hand is not there), gap (cm between the fingertips at u = 1), skinS, sleeveS, dust, cam, lt }
+// returns { V, tipS (screen point of his index tip), tipF (the friend's middle tip) }
+const PW_R3_TUNE = {};
+const PW_R3_CAM = { az: 0, el: 0.42, f: 70, s: 27, x: 540, y: 1100 };
+function pwR3View(o = {}) { return azbView(Object.assign({}, PW_R3_CAM, o.cam || {})); }
+function pwR3Friend(V, t, o = {}) {
+    const tw = o.twitch || 0, T = PW_R3_TUNE.F || {}, fl = T.flex || [[0.16 - 0.14 * tw, 0.3 - 0.16 * tw, 0.18 - 0.08 * tw], [0.2, 0.36, 0.2], [0.26, 0.44, 0.24], [0.32, 0.52, 0.28]];
+    const H = pwH3Pose({ flex: fl, spread: T.spread ?? 0.04, th: T.th || { abd: 0.6, flex: [0.05, 0.12, 0.1], palm: 0.2 } });
+    const PL = pwH3Place(V, { at: [21, 2.2, -11], base: PW_H3_UP, yaw: T.yaw ?? 0.3, ext: T.ext ?? -0.12, roll: T.roll ?? 0.55, dev: -0.05 });
+    return { H, PL, tip: PL.m(H.fingers[1].J[3]) };
+}
+function pwR3Soldier(V, t, o = {}) {
+    const u = clamp(o.u ?? 1), tr = o.tremor ?? 1, cl = clamp(o.claw || 0), n = (f, s) => (noise1(t * f, s) - 0.5) * 2;
+    const ue = i => smooth(clamp((u - i * 0.07) / (1 - 0.21)));   // the index leads, the little finger follows
+    const fl = [0, 1, 2, 3].map(i => { const e = ue(i), j = 0.03 * tr * n(17 + i * 3, 11 + i * 7);
+        const reach = [lerp(0.55, 0.06 + 0.03 * i, e) + j, lerp(0.8, 0.1 + 0.05 * i, e) + j * 0.7, lerp(0.45, 0.06 + 0.03 * i, e)];
+        const claw = [0.35 + 0.05 * i, 1.25 + 0.05 * i, 0.75];
+        return reach.map((v, k) => lerp(v, claw[k], cl)); });
+    const H = pwH3Pose({ flex: fl, spread: lerp(lerp(-0.1, 0.18, ue(0)), 0.45, cl), th: Object.assign({ abd: lerp(lerp(0.3, 0.5, ue(1)), 0.7, cl), flex: [0.08, lerp(0.3, 0.14, ue(1)), 0.16], palm: lerp(0.45, 0.22, ue(1)) }, (PW_R3_TUNE.S || {}).th || {}) });
+    const e = smooth(u), ext = lerp(-0.04, 0.2, e) * (1 - cl) - 0.12 * cl + 0.025 * tr * n(13, 5), yaw = lerp(0.3, 0.2, e) + 0.02 * tr * n(9, 7);
+    const base = { base: PW_H3_DOWN, mirror: true, yaw, ext, dev: 0.06 * Math.sin(u * 3) + 0.015 * tr * n(11, 9), roll: lerp(0.22, 0.12, e) };
+    // place the wrist so that the index tip stops `gap` cm short of the friend's fingers (or at o.tipTo)
+    const P0 = pwH3Place(V, Object.assign({ at: [0, 0, 0] }, base)), tip0 = P0.m(H.fingers[0].J[3]);
+    const goal = o.goal || [0, 0, 0], gap = lerp(o.gap0 ?? 26, o.gap ?? 2.6, easeOut(u)), lift = lerp(2.6, 3.4, e) + 0.12 * tr * n(21, 3);
+    const at = [goal[0] - gap - tip0[0], lift, goal[2] + 1.5 - tip0[2] * 0.4];
+    const PL = pwH3Place(V, Object.assign({ at: [at[0] + 0.12 * tr * n(23, 1), at[1] - 1.0 * cl, at[2] + 0.1 * tr * n(19, 2)] }, base));
+    return { H, PL, tip: PL.m(H.fingers[0].J[3]) };
+}
+// draw one posed hand with its forearm, shadow first
+function pwR3Draw(ctx, V, R, o) {
+    pwH3Shadow(ctx, V, pwH3Caps(R.PL, R.H), { k: o.shadowK ?? 1, lx: 0.5, lz: -0.6 });
+    pwH3Draw(ctx, { V: R.PL, H: R.H, skin: o.skin, light: [-0.55, -0.83], elbow: R.PL.loc(o.elbow), arm: o.arm });
+}
+// forearms (screen space, from the projected elbow E and wrist Wr = [x, y, z, k]): his sleeve with the cuff slid to the
+// heel of the hand; the friend's bare forearm, the faded red wristband just above the wrist, the rolled sleeve
+function pwR3ArmS(o = {}) { return (c, E, Wr) => { const ux = E[0] - Wr[0], uy = E[1] - Wr[1], L = Math.hypot(ux, uy) || 1, cx = Wr[0] + ux / L * 0.6 * Wr[3], cy = Wr[1] + uy / L * 0.6 * Wr[3];
+    pwSleeve(c, o.sleeve || PW_SOLDIER.sleeve, cx, cy, 3.1 * Wr[3], E[0], E[1], 4.4 * E[3], 1, { cuff: true, seed: 29, dust: o.dust ?? 0.6 }); }; }
+function pwR3ArmF(o = {}) { return (c, E, Wr) => { const S = pwDusted(PW_SKIN_FRIEND, (o.dust ?? 0.5) * 0.75), M = [lerp(Wr[0], E[0], 0.62), lerp(Wr[1], E[1], 0.62)], km = lerp(Wr[3], E[3], 0.62), a = Math.atan2(Wr[1] - E[1], Wr[0] - E[0]);
+    pwForearm(c, S, M[0], M[1], 3.6 * km, Wr[0], Wr[1], 2.6 * Wr[3], -1, o.dust ?? 0.5);
+    pwSleeve(c, PW_FRIEND.sleeve, M[0], M[1], 4.1 * km, E[0], E[1], 4.6 * E[3], -1, { roll: true, seed: 23, dust: 0.7 });
+    const bw = lerp(Wr[0], E[0], 0.1), bh = lerp(Wr[1], E[1], 0.1); pwWristband(c, bw, bh, 5.6 * Wr[3], a, { t: o.t || 0, dust: (o.dust ?? 0.5) * 0.8, knot: -0.2, len: 0.5 }); }; }
