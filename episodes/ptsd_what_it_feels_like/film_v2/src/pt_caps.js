@@ -7,9 +7,9 @@ function ptCaptions() {
     cap(PT_VOICE + 0.02, 2.56, ['He came home from war', 'five years ago.'], ['war'], { hlCol: '#ff5a46' });
     cap(2.80, 4.46, ['But part of him', 'never left.'], ['never', 'left.'], { hlCol: '#f2c063' });
     cap(4.62, 6.42, ['Five years earlier.'], ['Five', 'years']);
-    cap(6.72, 9.44, ['They promised', 'to go home together.'], ['home', 'together.']);
-    cap(10.62, 13.0, ['Only one came home.'], ['one'], { hlCol: '#ff5a46' });
-    cap(PT_T.face + 0.1, 15.9, ['His heart', 'starts racing.'], ['heart', 'racing'], { hlCol: '#ff5a46' });
+    cap(7.18, 9.48, ['They promised', 'to go home together.'], ['home', 'together.']);
+    cap(10.62, 12.9, ['Only one came home.'], ['one'], { hlCol: '#ff5a46' });
+    cap(PT_T.face + 0.06, 15.9, ['His heart', 'starts racing.'], ['heart', 'racing'], { hlCol: '#ff5a46' });
 }
 window.ptCaptions = ptCaptions;
 // the title sits over the opening scene, above the faces

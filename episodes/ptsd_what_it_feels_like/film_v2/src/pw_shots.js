@@ -42,14 +42,14 @@ shot(0, PT_BB(0, 2), (ctx, lt, t) => {
 }, { post: { grade: 'rgba(255,160,70,0.3)', vig: 0.9, grain: 0.07, bloom: 0.14 }, name: 'A1 Dad laughs, candles in his eyes' });
 
 // ---------------------------------------------------------------- A2: the room. Mia leans in to the candles; the red balloon bursts on bar 2
-const PT_A2_MIA = [[0, { smile: 1, cheek: 0.35, shut: 1, browUp: 0.9, open: 1.36, lookX: 0.62, lookY: -0.42, yaw: 0.22, pitch: -0.08, roll: 0.08 }],
+const PT_A2_MIA = [[0, { smile: 1, cheek: 0.35, shut: 1, browUp: 0.9, open: 1.36, lookX: 0.42, lookY: -0.36, yaw: 0.26, pitch: -0.08, roll: 0.08 }],
     [0.3, { smile: 1, browUp: 1, yaw: 0.24, pitch: -0.1 }, { shape: 'settle' }],
     [0.52, { smile: 0.95, lookX: 0.45, lookY: 0.2, yaw: 0.15, pitch: 0.08, roll: 0.05, blink: 0.9 }, { shape: 'snap' }],
     [0.6, { blink: 0 }], [0.87, { smile: 0.95, cheek: 0.4, browUp: 0.95 }],
     [0.93, { cheek: 0.05, smile: 0.05, browUp: 1, wide: 0.5, open: 1.38, lookX: -0.45, lookY: -0.5, yaw: 0, pitch: -0.05, blink: 0.9 }, { shape: 'snap' }],
     [1.02, { blink: 0, yaw: -0.1, lookX: -0.55 }], [1.2, { smile: 0.55, browUp: 0.95 }]];
-const PT_A2_DAD = [[0, { smile: 0.76, cheek: 0.6, jaw: 0.08, squint: 0.24, browUp: 0.4, lookX: -0.62, lookY: 0.4, yaw: -0.3, roll: -0.08, pitch: 0.1 }],
-    [0.4, { smile: 0.84, jaw: 0.12, pitch: 0.12, squint: 0.3 }, { shape: 'settle' }], [0.87, { smile: 0.8 }],
+const PT_A2_DAD = [[0, { smile: 0.76, cheek: 0.25, wide: 0.2, jaw: 0.08, squint: 0, open: 1.3, browUp: 0.5, lookX: -0.55, lookY: 0.42, yaw: -0.3, roll: -0.08, pitch: 0.1 }],
+    [0.4, { smile: 0.84, jaw: 0.12, pitch: 0.12, squint: 0.04 }, { shape: 'settle' }], [0.87, { smile: 0.8 }],
     [0.93, { smile: 0.2, cheek: 0.1, jaw: 0, blink: 1, squint: 0.5, browIn: 0.7, browUp: 0.1, pitch: -0.05, yaw: -0.2, roll: 0.04, shoulders: 1 }, { shape: 'snap' }],
     [1.06, { blink: 0, squint: 0, open: 1.2, wide: 0.2, pupil: 0.2, browUp: 0.55, browIn: 0.5, smile: 0.06, lookX: -0.1, lookY: 0, yaw: -0.08, shoulders: 0.7 }, { shape: 'snap' }],
     [1.2, { smile: 0, yaw: -0.04, pallor: 0.15, shoulders: 0.5 }]];
@@ -74,8 +74,8 @@ shot(PT_BB(0, 2), PT_T.eyes, (ctx, lt, t, dur) => {
 // ---------------------------------------------------------------- A3: the smile is gone; headlights in his pupils
 const PT_A3_DAD = [[0, { smile: 0.1, cheek: 0.1, jaw: 0.1, browUp: 0.5, browIn: 0.3, open: 1.18, wide: 0.2, pupil: 0.2, lookX: 0, lookY: 0, yaw: -0.05, roll: 0.0, pitch: -0.02, shoulders: 0.5 }],
     [0.22, { smile: 0, cheek: 0, jaw: 0.16, browUp: 0.72, browIn: 0.62, open: 1.3, pupil: 0.45, yaw: 0, pallor: 0.2, shoulders: 0.8 }, { shape: 'settle' }],
-    [0.7, { jaw: 0.2, browIn: 0.85, browUp: 0.8, open: 1.38, pupil: 0.75, pallor: 0.5, sweat: 0.25, nostril: 0.5, shoulders: 1 }],
-    [1.41, { jaw: 0.24, browIn: 0.95, pupil: 0.9, pallor: 0.7, sweat: 0.5 }]];
+    [0.7, { jaw: 0.2, browIn: 0.85, browUp: 0.8, open: 1.38, pupil: 0.75, pallor: 0.3, sweat: 0.25, nostril: 0.5, shoulders: 1 }],
+    [1.41, { jaw: 0.24, browIn: 0.95, pupil: 0.9, pallor: 0.4, sweat: 0.5 }]];
 const ptA3Cold = t => smooth(clamp((t - PT_T.eyes - 0.1) / 0.8));
 shot(PT_T.eyes, PT_T.mem, (ctx, lt, t, dur) => {
     const u = clamp(lt / dur), dive = easeIn(clamp((lt - (dur - 0.42)) / 0.42), 3);
@@ -131,25 +131,26 @@ const PW_W1_S = [[0, { browIn: 0.55, browUp: 0.3, lookX: -0.55, lookY: -0.12, ya
     [1.74, { yaw: 0.25, lookX: 0.58, jaw: 0.08, browIn: 0.7, wide: 0.3 }]];
 shot(PT_T.mem, PT_T.w2, (ctx, lt, t, dur) => {
     const u = lt / dur, cam = stCam([[0, { x: -46, y: 30, z: 1.0, r: -0.006 }], [dur, { x: 34, y: 0, z: 1.1, r: 0 }]], lt, t, 0.003);
-    pwBg(ctx, cam, t, 'w1bg', { war: { dust: 0.3 } });
+    pwBg(ctx, cam, t, 'w1bg', { war: { dust: 0.2 } });
     layer(ctx, cam, 1, () => pwSmoke(ctx, t, { y: 1500, h: 500, a: 0.22, seed: 5 }));
     const walk = Math.sin(lt * 5.2), sx = lerp(520, 590, smooth(u));
     const G1 = st2TorsoPts(PW_SOLDIER, {}), arm = sd => ({ hand: [(sd < 0 ? G1.L.joint[0] : G1.R.joint[0]) + sd * 8, 600], ang: Math.PI / 2 + sd * 0.03, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: -sd * 0.2 });
-    stCU(ctx, cam, { armL: arm(-1), armR: arm(1), P: PW_SOLDIER, ex: azEx(PW_W1_S, lt, [0.3, 1.4]), Lt: PW_LT.dustR, t, cx: sx, cy: 860 + 7 * Math.abs(walk) * (1 - smooth(clamp((lt - 0.8) / 0.4))), s: 0.98, twist: lerp(-0.1, 0.12, smooth(clamp((lt - 0.7) / 0.5))), lean: 0.015 * walk * (1 - u), breathK: 1.4 });
+    stCU(ctx, cam, { armL: arm(-1), armR: arm(1), P: PW_SOLDIER, ex: azEx(PW_W1_S, lt, [0.3, 1.4]), Lt: PW_LT.dustR, t, cx: sx, cy: 850 + 7 * Math.abs(walk) * (1 - smooth(clamp((lt - 0.8) / 0.4))), s: 1.16, twist: lerp(-0.1, 0.12, smooth(clamp((lt - 0.7) / 0.5))), lean: 0.015 * walk * (1 - u), breathK: 1.4 });
     pwFgSoft(ctx, cam, t);
     pwAsh(ctx, t, {});
-    pwStreetLight(ctx, cam, t, { more: [{ x: sx, y: 900, r: 560, c: '#ffcc98', k: 0.5 }] });
-    flash(ctx, 0.75 * Math.exp(-lt / 0.2), '222,200,170');
+    pwStreetLight(ctx, cam, t, { more: [{ x: sx, y: 900, r: 620, c: '#ffc48c', k: 0.5 }] });
+    flash(ctx, 0.75 * Math.exp(-lt / 0.11), '222,200,170');
 }, { post: { grade: PW_GRADE, vig: 0.85, grain: 0.075, bloom: 0.1 }, name: 'W1 five years earlier: the street' });
 
 // ---------------------------------------------------------------- W2: his face. The fires are close; he is afraid and trying not to show it
 const PW_W2_S = [[0, { browIn: 0.7, browUp: 0.5, wide: 0.3, lookX: 0.5, lookY: -0.2, yaw: 0.16, open: 1.15, jaw: 0.08, pupil: 0.3, nostril: 0.4, sweat: 0.3 }],
     [0.4, { lookX: -0.45, lookY: -0.05, yaw: -0.08, jaw: 0.02, press: 0.5 }, { shape: 'snap' }],
     [0.75, { lookX: -0.3, lookY: 0.3, pitch: 0.06, press: 0.8, neck: 0.6, browUp: 0.3 }, { shape: 'settle' }],
-    [1.1, { lookX: 0.2, lookY: 0.05, pitch: 0.02, press: 0.3, jaw: 0.1, wide: 0.4, browUp: 0.6, neck: 0.3 }, { shape: 'settle' }]];
+    [0.98, { lookX: 0.5, lookY: -0.1, yaw: 0.18, pitch: -0.03, press: 0, jaw: 0.12, wide: 0.5, browUp: 0.7, neck: 0.3, shoulders: 0.8 }, { shape: 'snap' }],
+    [1.3, { lookX: 0.4, yaw: 0.14, jaw: 0.06, wide: 0.35, shoulders: 0.5 }, { shape: 'settle' }]];
 shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
     const cam = stCam([[0, { x: 10, y: 0, z: 1.0, r: 0.004 }], [dur, { x: -8, y: 8, z: 1.07, r: 0 }]], lt, t, 0.004);
-    pwBg(ctx, cam, t, 'w2bg', { blur: 5, sc: 1.7, dx: -260, dy: 120, depth: 0.45, war: { dust: 0.45 } });
+    pwBg(ctx, cam, t, 'w2bg', { blur: 2.5, sc: 1.7, dx: -350, dy: -200, depth: 0.45, war: { dust: 0.3 } });
     layer(ctx, cam, 0.7, () => pwSmoke(ctx, t, { y: 500, h: 700, a: 0.34, seed: 9 }));
     const ex = azEx(PW_W2_S, lt, [0.42]);
     stCU(ctx, cam, { P: PW_SOLDIER, ex, Lt: PW_LT.dustR, t, cx: 520, cy: 830, s: 1.85, twist: 0.08, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 7), breathK: 1.8 });
@@ -171,7 +172,7 @@ const PW_W3_F = [[0, { browIn: 0.4, browUp: 0.3, lookX: -0.45, lookY: 0.12, yaw:
     [1.74, Object.assign({}, PW_EX.warmF, { yaw: -0.12, roll: -0.05, lookX: -0.4, lookY: 0.12, pitch: 0.02 })]];
 shot(PT_T.friend, PT_T.friendCU, (ctx, lt, t, dur) => {
     const cam = stCam([[0, { x: -20, y: 0, z: 1.0, r: 0 }], [dur, { x: 14, y: -10, z: 1.06, r: 0 }]], lt, t, 0.004);
-    pwBg(ctx, cam, t, 'w3bg', { blur: 3, sc: 1.3, dx: 120, dy: 60, depth: 0.5, war: { dust: 0.4 } });
+    pwBg(ctx, cam, t, 'w3bg', { blur: 2, sc: 1.35, dx: 30, dy: -330, depth: 0.5, war: { dust: 0.3 } });
     layer(ctx, cam, 0.75, () => pwSmoke(ctx, t, { y: 620, h: 600, a: 0.3, seed: 5 }));
     const a = clamp(lt / PW_LAND), lift = (1 - a) * (1 - a), land = hit(lt, PW_LAND, 0.04, 0.28), step = 1 - easeOut(clamp(lt / (PW_LAND * 0.9)));
     layer(ctx, cam, 1, () => pwDuo(ctx, t, { Lt: PW_LT.dustR, lift, press: 0.25 + 0.5 * land + 0.25 * smooth(clamp((lt - PW_LAND - 0.5) / 0.3)) * (0.5 + 0.5 * Math.sin((lt - PW_LAND) * 5)),
@@ -183,16 +184,17 @@ shot(PT_T.friend, PT_T.friendCU, (ctx, lt, t, dur) => {
 
 // ---------------------------------------------------------------- W4: the friend's face. "We go home together." Then he hears it first
 const PW_W4_F = [[0, Object.assign({}, PW_EX.warmF, { yaw: -0.14, roll: -0.05, lookX: -0.45, lookY: 0.1 })],
-    [0.5, Object.assign({}, PW_EX.warmF, { smile: 0.85, cheek: 0.65, yaw: -0.16, roll: -0.07, lookX: -0.45, lookY: 0.1, pitch: 0.06 }), { shape: 'settle' }],
-    [0.92, Object.assign({}, PW_EX.warmF, { smile: 0.8, yaw: -0.14, roll: -0.05, lookX: -0.45, lookY: 0.1 })],
-    [1.08, { smile: 0.3, cheek: 0.15, lookX: 0.55, lookY: -0.2, yaw: 0.1, roll: 0, browUp: 0.6, browIn: 0.3, wide: 0.3, squint: 0 }, { shape: 'snap' }],
-    [1.3, { smile: 0.05, cheek: 0, lookX: 0.62, yaw: 0.2, browUp: 0.8, browIn: 0.5, wide: 0.6, jaw: 0.1, open: 1.2 }]];
+    [0.3, Object.assign({}, PW_EX.warmF, { smile: 0.85, cheek: 0.65, yaw: -0.2, roll: -0.09, lookX: -0.42, lookY: 0.12, pitch: 0.1 }), { shape: 'settle' }],
+    [0.56, Object.assign({}, PW_EX.warmF, { smile: 0.9, cheek: 0.7, squint: 0.4, yaw: -0.1, roll: -0.02, lookX: -0.45, lookY: 0.05, pitch: -0.03 }), { shape: 'settle' }],
+    [0.8, Object.assign({}, PW_EX.warmF, { smile: 0.7, yaw: -0.14, roll: -0.05, lookX: -0.45, lookY: 0.1, pitch: 0.03 })],
+    [0.94, { smile: 0.3, cheek: 0.15, lookX: 0.55, lookY: -0.2, yaw: 0.1, roll: 0, browUp: 0.6, browIn: 0.3, wide: 0.3, squint: 0 }, { shape: 'snap' }],
+    [1.24, { smile: 0.05, cheek: 0, lookX: 0.62, yaw: 0.22, browUp: 0.8, browIn: 0.5, wide: 0.6, jaw: 0.1, open: 1.2 }]];
 shot(PT_T.friendCU, PT_T.blast, (ctx, lt, t, dur) => {
     const cam = stCam([[0, { x: 0, y: 0, z: 1.0, r: -0.004 }], [dur, { x: 10, y: 4, z: 1.06, r: 0 }]], lt, t, 0.004);
-    pwBg(ctx, cam, t, 'w4bg', { blur: 6, sc: 1.8, dx: 380, dy: 160, depth: 0.45, war: { dust: 0.45 } });
+    pwBg(ctx, cam, t, 'w4bg', { blur: 2.5, sc: 1.8, dx: 400, dy: -290, depth: 0.45, war: { dust: 0.3 } });
     layer(ctx, cam, 0.7, () => pwSmoke(ctx, t, { y: 480, h: 700, a: 0.3, seed: 12 }));
-    const ex = azEx(PW_W4_F, lt, [0.3]); ex.jaw = (ex.jaw || 0) + stSpeak(lt, 0.08, 0.86, 0.2, 11);
-    stCU(ctx, cam, { P: PW_FRIEND, ex, Lt: PW_LT.dustR, t, cx: 560, cy: 850, s: 1.8, twist: -0.1, lean: -0.02, armL: null, armR: null, breathK: 1.2 });
+    const ex = azEx(PW_W4_F, lt, [0.3]); ex.jaw = (ex.jaw || 0) + stSpeak(lt, 0.06, 0.74, 0.2, 11);
+    stCU(ctx, cam, { P: PW_FRIEND, ex, Lt: PW_LT.dustR, t, cx: 560 + 10 * Math.sin(lt * 2.4), cy: 850 + 8 * hit(lt, 0.3, 0.06, 0.2), s: 1.8, twist: -0.1 + 0.16 * smooth(clamp((lt - 0.94) / 0.2)), lean: -0.02 + 0.02 * Math.sin(lt * 2.4), armL: null, armR: null, breathK: 1.6 });
     pwDayLight(ctx, t, { fire: 1.2, px: 560, py: 850, pr: 700, face: 0.52 });
     pwAsh(ctx, t, { n: 44 });
 }, { post: { grade: PW_GRADE, vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'W4 the friend: the promise' });
@@ -211,7 +213,7 @@ shot(PT_T.blast, PT_T.down, (ctx, lt, t, dur) => {
         es: Object.assign({ smile: 0.3 * (1 - st), yaw: 0.2 - 0.1 * st, lookX: 0.4 * (1 - st), roll: 0.03 + 0.05 * duck }, fear), ef: Object.assign({ smile: 0.45 * (1 - st), yaw: -0.12 + 0.3 * st, lookX: -0.35 + 0.9 * st, lookY: -0.2 * st, roll: -0.05 - 0.06 * duck }, fear) }));
     pwFgSoft(ctx, cam, t, { tBlast: on ? tb : undefined });
     pwAsh(ctx, t, { seed: 5 });
-    pwStreetLight(ctx, cam, t, { tBlast: on ? tb : undefined, more: [{ x: 520, y: 1250, r: 620, c: '#ffcc98', k: 0.45 + 0.4 * fl }] });
+    pwStreetLight(ctx, cam, t, { tBlast: on ? tb : undefined, more: [{ x: 520, y: 1250, r: 620, c: '#ffb070', k: 0.3 + 0.25 * fl }] });
     const ov = smooth(clamp((tau - 0.47) / 0.2)); if (on && ov > 0.01) { ctx.save(); ctx.globalAlpha = ov; layer(ctx, cam, 0.6, () => pwWarBlast(ctx, t, tb, {})); ctx.restore(); }
 }, { post: { grade: PW_GRADE, vig: 0.8, grain: 0.08, bloom: 0.12 }, name: 'W5 the blast, far off; the dust' });
 
@@ -220,22 +222,22 @@ function pwDust(ctx, t, clear) { if (typeof pwWarDustScene === 'function') pwWar
 function pwGround(ctx, y, a = 1) { ctx.fillStyle = lg(ctx, 0, y - 40, 0, y + 900, [[0, `rgba(126,106,78,0)`], [0.06, `rgba(126,106,78,${a})`], [1, `rgba(74,60,44,${a})`]]); ctx.fillRect(-400, y - 40, 1900, 1400);
     const r = rngFrom(515); for (let k = 0; k < 120; k++) { const x = -300 + r() * 1700, yy = y + r() * r() * 800, s = 2 + r() * 9 * (0.4 + (yy - y) / 700); ctx.fillStyle = col(r() < 0.5 ? '#5a4a36' : '#b8a482', (0.25 + 0.4 * r()) * a); ctx.beginPath(); ctx.ellipse(x, yy, s * 1.5, s * 0.7, r() * 3, 0, TAU); ctx.fill(); } }
 const PW_W6_S = [[0, { blink: 1, browIn: 0.8, browUp: 0.2, press: 0.6, pallor: 0.4 }],
-    [0.22, { blink: 0.55, lookX: 0.1, lookY: 0.3, open: 1.0, jaw: 0.12, press: 0, browUp: 0.5 }],
-    [0.36, { blink: 1 }, { shape: 'snap' }],
-    [0.52, { blink: 0.2, lookX: -0.2, lookY: -0.2, wide: 0.3, jaw: 0.2, browUp: 0.7, pupil: 0.5 }],
-    [0.87, { blink: 0, lookX: 0, lookY: -0.75, wide: 0.7, jaw: 0.24, browUp: 0.9, browIn: 0.9, open: 1.3, pupil: 0.7 }, { shape: 'settle' }]];
+    [0.16, { blink: 0.55, lookX: 0.1, lookY: 0.3, open: 1.0, jaw: 0.12, press: 0, browUp: 0.5 }],
+    [0.27, { blink: 1 }, { shape: 'snap' }],
+    [0.4, { blink: 0.2, lookX: -0.2, lookY: -0.2, wide: 0.3, jaw: 0.2, browUp: 0.7, pupil: 0.5 }],
+    [0.72, { blink: 0, lookX: 0, lookY: -0.75, wide: 0.7, jaw: 0.24, browUp: 0.9, browIn: 0.9, open: 1.3, pupil: 0.7 }, { shape: 'settle' }]];
 shot(PT_T.down, PT_T.reach, (ctx, lt, t, dur) => {
     const u = lt / dur, cam = stCam([[0, { x: 0, y: 0, z: 1.04, r: 0.01 }], [dur, { x: 14, y: 0, z: 1.0, r: 0 }]], lt, t, 0);
     layer(ctx, cam, 1, () => pwWarDustScene(ctx, t, { clear: 0.1 + 0.4 * u, part: 'back' }));
-    const ex = azEx(PW_W6_S, lt, []), k = lerp(7, 1, smooth(clamp(lt / 0.6)));
+    const ex = azEx(PW_W6_S, lt, []), k = lerp(6, 1, smooth(clamp(lt / 0.32)));
     // his head lies on its side, crown to the right; the focus finds him slowly
-    soft(ctx, 'w6s', k, x => layer(x, cam, 1, () => { x.save(); x.translate(610, 1040 - 6 * Math.sin(lt * 7)); x.rotate(1.28 - 0.05 * smooth(u)); stFig(x, { P: PW_SOLDIER, ex, Lt: PW_LT.dust, t, x: 0, y: 300 * 1.55, s: 1.55, twist: 0.1, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 8), breathK: 2 }); x.restore();
-        pwGround(x, 1235, 0.9); }));
+    soft(ctx, 'w6s', k, x => layer(x, cam, 1, () => { x.save(); x.translate(640, 1030 - 6 * Math.sin(lt * 7)); x.rotate(1.28 - 0.05 * smooth(u)); stFig(x, { P: PW_SOLDIER, ex, Lt: PW_LT.dust, t, x: 0, y: 300 * 1.72, s: 1.72, twist: 0.1, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 8), breathK: 2 }); x.restore();
+        pwGround(x, 1262, 0.9); }));
     layer(ctx, cam, 1, () => pwWarDustScene(ctx, t, { clear: 0.1 + 0.4 * u, part: 'front' }));
     bd2Light(ctx, '#a89c88', [{ x: 1000, y: 500, r: 1300, c: '#ffb070', k: 0.36 * pwFire(t) }, { x: 400, y: 700, r: 1100, c: '#fff0d8', k: 0.4 }], { bloom: false });
     // dust still hanging between us and him
-    ctx.fillStyle = `rgba(200,184,156,${lerp(0.6, 0.1, smooth(u))})`; ctx.fillRect(0, 0, W, H);
-    flash(ctx, 0.9 * Math.exp(-lt / 0.2), '206,190,160');
+    ctx.fillStyle = `rgba(200,184,156,${lerp(0.42, 0.06, smooth(clamp(lt / 0.4)))})`; ctx.fillRect(0, 0, W, H);
+    flash(ctx, 0.95 * Math.exp(-lt / 0.09), '206,190,160');
 }, { post: { grade: 'rgba(190,170,140,0.26)', vig: 0.95, grain: 0.085, bloom: 0.08 }, name: 'W6 on the ground: he opens his eyes' });
 
 // ---------------------------------------------------------------- W7: the red wristband in the dust. He reaches. The cut comes before they touch
@@ -293,17 +295,16 @@ shot(PT_T.table, PT_T.mia, (ctx, lt, t, dur) => {
 }, { post: { grade: t => { const w = smooth(clamp((t - PT_T.table) / 0.8)); return `rgba(${Math.round(lerp(120, 220, w))},${Math.round(lerp(140, 150, w))},${Math.round(lerp(170, 110, w))},0.26)`; }, vig: 0.95, grain: 0.075, bloom: 0.08 }, name: 'C1 match cut: his hand on the tablecloth' });
 // C2: Mia. She has seen his face change: confused, then worried
 const PT_C2_MIA = [[0, { smile: 0.35, shut: 1, browUp: 0.7, open: 1.3, lookX: -0.3, lookY: -0.3, yaw: -0.16, roll: 0.03 }],
-    [0.3, { smile: 0.3, browUp: 0.9, browIn: 0.3, open: 1.4, lookX: 0.42, lookY: -0.38, yaw: 0.16, roll: -0.05, blink: 0.9 }, { shape: 'snap' }],
-    [0.4, { blink: 0 }], [0.75, { smile: 0.18, browIn: 0.5, browUp: 1, open: 1.42, roll: -0.09, pitch: 0.03, jaw: 0.05 }, { shape: 'settle' }]];
+    [0.26, { smile: 0.25, browUp: 0.9, browIn: 0.35, open: 1.4, lookX: 0.42, lookY: -0.38, yaw: 0.16, roll: -0.1, asym: 0.3 }, { shape: 'snap' }], [0.75, { smile: 0.18, browIn: 0.5, browUp: 1, open: 1.42, roll: -0.09, pitch: 0.03, jaw: 0.05 }, { shape: 'settle' }]];
 shot(PT_T.mia, PT_T.face, (ctx, lt, t, dur) => {
     const cam = stCam([[0, { x: -14, y: 0, z: 1.04, r: -0.004 }], [dur, { x: 0, y: 6, z: 1.12, r: 0 }]], lt, t, 0.004);
     ptPartyBg(ctx, cam, t, 'c2mbg', { warm: 0.85, blur: 7, depth: 0.4, dx: 220, sc: 1.5, room: { guests: [0] } });
-    const cf = bd2Flick(t, 3, 1);
-    stCU(ctx, cam, { P: PT_MIA, ex: azEx(PT_C2_MIA, lt, []), Lt: Object.assign({}, PT_LT.partyR, { k: 1.0 + 0.3 * (cf - 1) }), t, cx: 520, cy: 800, s: 1.5, twist: 0.12, lean: 0.02, armL: null, armR: null, breathK: 1 });
+    const cf = bd2Flick(t, 3, 1), Gm = st2TorsoPts(PT_MIA, { twist: 0.12 }), mArm = sd => ({ hand: [(sd < 0 ? Gm.L.joint[0] : Gm.R.joint[0]) + sd * 6, 600], ang: Math.PI / 2 + sd * 0.03, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: -sd * 0.15 });
+    stCU(ctx, cam, { P: PT_MIA, ex: azEx(PT_C2_MIA, lt, []), Lt: Object.assign({}, PT_LT.partyR, { k: 1.0 + 0.3 * (cf - 1) }), t, cx: 520, cy: 800, s: 1.5, twist: 0.12, lean: 0.02, breathK: 1, armL: mArm(-1), armR: mArm(1) });
     glow(ctx, 900, 1700, 800, '#ffb060', 0.16 * cf);
 }, { post: { grade: 'rgba(255,170,90,0.2)', vig: 0.9, grain: 0.07, bloom: 0.1 }, name: 'C2 Mia: confused, concerned' });
 // C3: his face in the present: head and shoulders lowered, he is not here. Breath short and high, sweat at the temple
-const PT_C2_DAD = [[0, { browIn: 0.9, browUp: 0.35, wide: 0.2, pupil: 0.6, open: 1.14, jaw: 0.05, press: 0.5, pallor: 0.75, sweat: 0.55, lookX: -0.3, lookY: 0.4, yaw: 0.12, pitch: 0.1, roll: 0.04, nostril: 0.7, neck: 0.7, shoulders: 0.5 }],
+const PT_C2_DAD = [[0, { browIn: 0.9, browUp: 0.35, wide: 0.2, pupil: 0.6, open: 1.14, jaw: 0.05, press: 0.5, pallor: 0.36, sweat: 0.55, lookX: -0.3, lookY: 0.4, yaw: 0.12, pitch: 0.1, roll: 0.04, nostril: 0.7, neck: 0.7, shoulders: 0.5 }],
     [0.35, { jaw: 0.16, press: 0, lookX: -0.42, sweat: 0.7, pitch: 0.16, shoulders: 0.9 }, { shape: 'settle' }],
     [0.7, { jaw: 0.04, press: 0.6, lookX: -0.2, lookY: 0.55, browIn: 1, neck: 0.9, pitch: 0.22, shoulders: 1 }, { shape: 'settle' }],
     [1.09, { jaw: 0.14, press: 0.2, sweat: 1, pitch: 0.25, roll: 0.06 }]];
