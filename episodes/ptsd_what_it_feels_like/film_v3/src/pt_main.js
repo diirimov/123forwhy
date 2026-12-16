@@ -34,5 +34,5 @@ window.renderFrame = function (t) {
     for (const [c, k, rgb] of AZ_FLASH) if (t >= c && t < c + 0.6) flash(octx, k * Math.exp(-(t - c) / 0.08), rgb || '255,236,210');
     if (window.ptOver) window.ptOver(octx, t);
     for (const c of CAPS) drawCaption(octx, t, c);
-    if (window.PT_END && t > window.PT_END - 0.2) flash(octx, smooth(span(t, window.PT_END - 0.2, window.PT_END)), '0,0,0');
+    if (window.PT_END && window.PT_FADE !== false && t > window.PT_END - 0.2) flash(octx, smooth(span(t, window.PT_END - 0.2, window.PT_END)), '0,0,0');
 };
