@@ -103,7 +103,8 @@ OP.bank = function (ctx, cam, t, side, cam0, o = {}) {
 
 // ---------------------------------------------------------------- S5 · the quay market (5.373 -> 7.164)
 // the ripple runs away from the river: the youth nearest the water first (5.40), then the old man (5.50), the
-// basket woman (5.62), the mother (5.66), the old woman (5.56 → hand to heart 5.95), the girl hides (6.12); the man
+// basket woman (5.62), the mother (5.66), the old woman (5.56 → hand to heart 5.95), the girl hides (6.12), the youth
+// clutches his head; the man
 // in front points on the clap (5.821) and then puts a hand to his head (6.716)
 OP.S5 = {
     oldMan: C5.citizen(52, { elder: true, female: false, over: { hair: 'shaved', grey: 0.7, stubble: 0.4 } }), basket: C5.citizen(58, { female: true, elder: false, child: false, over: { hair: 'bob', collar: false } }),
@@ -144,28 +145,34 @@ F5.shot(5.3731, 7.1642, (ctx, t, lt, dur) => {
               head: { ex: { yaw: 0.35, lookX: 0.8, lookY: 0.15, browUp: 0.9, browIn: 0.5, wide: 0.7, jaw: 0.2 } } }, 5.64, 0.3);
           OP.fig(c2, x, yG, s, S.basket, bw, Lt, t, { live: { seed: 82 }, props: (cx, K, arms, st) => { if (st !== 'front') return; const top = P4.add(K.face.brow, [4, -128]); const wob = Math.sin(t * 9) * 0.05 * OP.ripple(t, 5.64); OP.basket(cx, top[0], top[1], 1.0, wob, LT.Lw); } }); }
     });
-    // mid row: the old woman (her hand to her heart); the youth nearest the water who sees it first and recoils, hands up
+    // mid row: the old woman (her hand to her heart); the youth nearest the water who sees it first and clutches his head
     { const s = 1.3;
       { const x = 640, yG = eyeG(840, s); OP.feet(ctx, x, yG, s);
         const ow = OP.react(OP.calm(0.1, 0.3, { lean: 0.05, bend: 0.12 }), { yaw: 0.05, lean: -0.04, bend: 0.1, shrug: 0.4, armR: { w: OP.chest(-10, 182), hand: 'cup', front: true, bend: -1, ha: -0.4 }, armL: { w: OP.chest(30, 120), hand: 'relax', front: true, bend: 1 },
             head: { ex: { yaw: 0.25, pitch: 0.08, lookX: 0.6, lookY: 0.2, browUp: 0.9, browIn: 0.9, jaw: 0.3, frown: 0.5 } } }, 5.60, 0.42);
         OP.fig(ctx, x, yG, s, S.oldWoman, ow, Lt, t, { live: { seed: 83 } }); }
       { const x = 960, yG = eyeG(800, s * 1.05); OP.feet(ctx, x, yG, s * 1.05);
-        const yo = OP.react(OP.calm(0.3, 0.6, { lean: 0.1 }), { yaw: 0.35, lean: -0.16, x: -50, hipY: -430, shrug: 0.9, armL: { w: [-160, -700], hand: 'spread', front: true, bend: -1, ha: -0.2 }, armR: { w: [200, -690], hand: 'spread', front: true, bend: 1, ha: 0.2 },
+        const yo = OP.react(OP.calm(0.3, 0.6, { lean: 0.1 }), { yaw: 0.35, lean: -0.16, x: -50, hipY: -430, shrug: 0.9, armL: { w: K => P4.add(K.face.brow, [-62, -34]), hand: 'open', front: true, bend: -1, ha: -0.3 }, armR: { w: K => P4.add(K.face.brow, [66, -30]), hand: 'open', front: true, bend: 1, ha: 0.3 },
             legL: { f: [-110, 0] }, legR: { f: [20, 0] }, head: { ex: { yaw: 0.3, pitch: -0.1, lookX: 0.8, lookY: 0.25, browUp: 1, browIn: 0.6, wide: 1, jaw: 0.55 } } }, 5.40, 0.24);
         OP.fig(ctx, x, yG, s * 1.05, S.youth, yo, Lt, t, { live: { seed: 84, over: 1.3 } }); } }
-    // front: the mother pulls her daughter in; the girl turns her face into her mother's side
-    { const s = 1.85, mx = 330, gx = 470, yG = eyeG(900, s);
+    // front: the mother pulls her daughter in, her arm around the girl's shoulders; the girl turns her face into her side
+    { const s = 1.85, mx = 300, gx = 512, yG = eyeG(900, s);
       const pull = smooth(clamp((t - 5.74) / 0.35));
       P4.contact(ctx, mx, yG + 8, 170 * s, 28 * s, 0.4);
-      const mo = OP.react(OP.calm(0.2, 0.4), { yaw: 0.3, lean: -0.05, shrug: 0.5, armR: { w: K => [K.S.hipR[0] + 150, K.S.hipR[1] - 40], hand: 'cup', front: true, bend: 1, ha: -0.5 }, armL: { w: OP.chest(-10, 170), hand: 'cup', front: true, bend: 1 },
-          head: { ex: { yaw: 0.35, lookX: 0.7, lookY: 0.15, browUp: 0.95, browIn: 0.8, wide: 0.6, jaw: 0.25, frown: 0.3 } } }, 5.70, 0.36);
-      OP.fig(ctx, mx, yG, s, S.mother, mo, Lt, t, { live: { seed: 86 } });
       const girlPose = tt => { const h = smooth(clamp((tt - 6.12) / 0.35)), pl = smooth(clamp((tt - 5.74) / 0.35));
-          return { x: -40 * pl, yaw: lerp(0.15, -0.45, h), lean: -0.04 * pl, armL: { w: [lerp(-84, -150, h), lerp(-388, -470, h)], hand: h > 0.5 ? 'grip' : 'relax', bend: 1, front: true }, armR: OP.hang(1),
+          return { x: -40 * pl, yaw: lerp(0.15, -0.25, h), lean: -0.04 * pl,
+              armL: { w: K => [K.S.hipL[0] - 8, K.S.hipL[1] + 74], hand: h > 0.5 ? 'grip' : 'relax', bend: 1 }, armR: { w: K => [K.S.hipR[0] + 8, K.S.hipR[1] + 78], hand: 'relax', bend: -1 },
               head: { ex: { yaw: lerp(0.35, -0.55, h), pitch: 0.12 * h, lookX: lerp(0.7, -0.3, h), lookY: 0.1, browUp: 0.6, browIn: 0.5 + 0.3 * h, squint: 0.5 * h, jaw: 0.12 * (1 - h) } } }; };
-      const gs = s * 0.92; P4.contact(ctx, gx - 30 * pull, yG + 10, 110 * gs, 22 * gs, 0.4);
-      OP.fig(ctx, gx - 30 * pull, yG + 12, gs, S.girl, girlPose, Lt, t, { live: { seed: 85 } }); }
+      const gs = s * 0.92, gx1 = gx - 30 * pull; P4.contact(ctx, gx1, yG + 10, 110 * gs, 22 * gs, 0.4);
+      OP.fig(ctx, gx1, yG + 12, gs, S.girl, girlPose, Lt, t, { live: { seed: 85 } });
+      // the girl's far shoulder on screen, in the mother's figure space: the mother's arm goes around her and the hand
+      // settles on it (the mother is drawn after her, a half-step nearer the camera)
+      const gl = LIVE.pose(girlPose, t, { seed: 85, P: S.girl }).pose, KG = HU.skel(S.girl, HU.pose(gl), t);
+      const gq = [KG.S.shL, KG.S.shR].map(q => [gx1 + q[0] * gs, yG + 12 + q[1] * gs]).sort((u, v) => v[0] - u[0])[0];
+      const gSh = [(gq[0] - 8 - mx) / s, (gq[1] - 4 - yG) / s];
+      const mo = OP.react(OP.calm(0.2, 0.4), { yaw: 0.3, lean: -0.05, shrug: 0.5, armR: { w: () => gSh, hand: 'cup', front: true, bend: -1, ha: -0.4 }, armL: { w: OP.chest(-10, 170), hand: 'cup', front: true, bend: 1 },
+          head: { ex: { yaw: 0.35, lookX: 0.7, lookY: 0.15, browUp: 0.95, browIn: 0.8, wide: 0.6, jaw: 0.25, frown: 0.3 } } }, 5.70, 0.36);
+      OP.fig(ctx, mx, yG, s, S.mother, mo, Lt, t, { live: { seed: 86 } }); }
     // the man in front, cut by the frame: a hand flies to his mouth on the clap (5.821), then to his head (6.716)
     { const s = 2.7, x = 130, yG = 860 + 755 * s;
       const fr = t => { const pt = smooth(clamp((t - 5.70) / 0.2)), hd = smooth(clamp((t - 6.62) / 0.28));
