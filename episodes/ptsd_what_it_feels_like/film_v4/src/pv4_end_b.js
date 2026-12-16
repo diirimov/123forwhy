@@ -27,7 +27,7 @@ function pv4bArmTo(M, side, grip, o = {}) {
     const j = side < 0 ? M.G.L.joint : M.G.R.joint, g = pv4bInv(M, grip[0], grip[1]), hs = o.hs ?? PV4B_KID.hs, hl = (o.palm ?? 150) * hs;
     let ux = g[0] - j[0], uy = g[1] - j[1]; const d = Math.hypot(ux, uy) || 1, tn = o.turn || 0, c = Math.cos(tn), s_ = Math.sin(tn); ux /= d; uy /= d; [ux, uy] = [ux * c - uy * s_, ux * s_ + uy * c];
     const w = [g[0] - ux * hl, g[1] - uy * hl], l1 = o.l1 ?? PV4B_KID.l1, l2 = o.l2 ?? PV4B_KID.l2;
-    const A = st2Ik(j[0], j[1], w[0], w[1], l1, l2, -side), B = st2Ik(j[0], j[1], w[0], w[1], l1, l2, side), k = o.up ?? smooth(clamp((j[1] + 60 - w[1]) / 240));
+    const A = st2Ik(j[0], j[1], w[0], w[1], l1, l2, -side), B = st2Ik(j[0], j[1], w[0], w[1], l1, l2, side), kA = smooth(clamp((j[1] + 60 - w[1]) / 240)), k = o.upMix ? lerp(kA, o.upMix[0], o.upMix[1]) : (o.up ?? kA);
     if (window.__dbg) window.__dbg['arm' + side] = { d: Math.round(Math.hypot(w[0] - j[0], w[1] - j[1])), max: Math.round((l1 + l2) * 0.985), j: pv4bW(M, j).map(Math.round), grip: grip.map(Math.round) };
     const arm = { hand: [A.wx, A.wy], elbow: [lerp(A.ex, B.ex, k), lerp(A.ey, B.ey, k)], ang: Math.atan2(uy, ux) + (o.dAng || 0), hs };
     for (const n of ['curl', 'tcurl', 'tang', 'spread', 'flip', 'behind', 'tremor', 'noCap', 'sleeve']) if (o[n] !== undefined) arm[n] = o[n];
@@ -117,13 +117,16 @@ shot(PV4B_T.crown, PE_T.wide, (ctx, lt, t, dur) => {
             // slide through it from the right end to the left end as she passes the crown across, and is the hand that sets it down
             const gL = on(-80, 4), gR = on(lerp(80, -78, slide), 4), lapL = pv4bW(M, [-190, 700]), lapR = pv4bW(M, [170, 720]);
             const pth = (g, lap, u0, off, sd) => { const o_ = easeInOut(off, 2), fr = pv4bW(M, [sd * 240, 110]), a0 = [lerp(fr[0], g[0], u0) + sd * 20 * Math.sin(Math.PI * u0), lerp(fr[1], g[1], u0)]; return [lerp(a0[0], lap[0], o_) - 60 * Math.sin(Math.PI * o_), lerp(a0[1], lap[1], o_)]; };
-            const hL = pth(gL, lapL, upL, offL, -1), hR = pth(gR, lapR, upR, offR, 1), chest = pv4bW(M, [-30, 340]), oR = easeInOut(offR, 2);
+            const hL = pth(gL, lapL, upL, 0, -1), outL = pv4bW(M, [-380, -160]), oL = easeInOut(offL, 2);
+            // her far hand lets go and comes down round the outside of her head (never across her face)
+            if (offL > 0) { const q = 1 - oL; hL[0] = q * q * gL[0] + 2 * q * oL * outL[0] + oL * oL * lapL[0]; hL[1] = q * q * gL[1] + 2 * q * oL * outL[1] + oL * oL * lapL[1]; }
+            const hR = pth(gR, lapR, upR, offR, 1), jR = pv4bW(M, M.G.R.joint), chest = [lerp(jR[0], gR[0], 0.5) + 36, lerp(jR[1], gR[1], 0.5)], oR = easeInOut(offR, 2);
             // coming away, her near hand passes her own chest on its way down (never across his)
             if (offR > 0) { const q = 1 - oR; hR[0] = q * q * gR[0] + 2 * q * oR * chest[0] + oR * oR * lapR[0]; hR[1] = q * q * gR[1] + 2 * q * oR * chest[1] + oR * oR * lapR[1]; }
             const grip = k => [0.95, 1.0, 1.05, 1.05].map(v => 0.25 + (v - 0.25) * k);
             const kL = pv4bSt(lt, 0.2, 0.32) * (1 - pv4bSt(lt, 0.48, 0.6)), kR = pv4bSt(lt, 0.26, 0.38) * (1 - pv4bSt(lt, 1.48, 1.64));
             return { armL: pv4bArmTo(M, -1, hL, { curl: grip(kL), tcurl: 0.2 + 0.4 * kL, tang: 0.5, spread: -0.3, flip: false }),
-                armR: pv4bArmTo(M, 1, hR, { up: lerp(1, 0.44, pv4bSt(lt, 0.56, 0.9)) * (1 - pv4bSt(lt, 1.5, 1.64)), curl: grip(kR), tcurl: 0.2 + 0.4 * kR, tang: 0.5, spread: -0.3, flip: true }) };
+                armR: pv4bArmTo(M, 1, hR, { upMix: [0.44, pv4bSt(lt, 0.56, 0.9) * (1 - pv4bSt(lt, 1.5, 1.72))], curl: grip(kR), tcurl: 0.2 + 0.4 * kR, tang: 0.5, spread: -0.3, flip: true }) };
         } });
 }, { post: { grade: t => peGrade(t, 0.26), vig: 0.88, grain: 0.07, bloom: 0.14 }, name: 'E12 she takes off her crown and sets it on his head; he lowers his head; a small tired smile' });
 

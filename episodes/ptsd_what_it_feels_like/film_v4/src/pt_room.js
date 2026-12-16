@@ -389,14 +389,18 @@ function ptRoomBlink(t, seed) { const per = 2.6 + 2.2 * hash(seed), k = Math.flo
 // laughs, and now and then takes a sip from his mug; the aunt claps in phrases, and between them turns to the uncle and
 // talks; the cousin bounces and claps fast and out of time, and keeps stealing looks at the cake. Everyone blinks at
 // his or her own irregular rate. Poses are quantised into cached sprites (cheap), positions are unchanged.
-function ptRoomCup(ctx, H, tilt = 0) {   // a mug held in a hand (figure units)
-    const a = H.ang, s = H.s, x = H.x + Math.cos(a) * 92 * s + Math.cos(a + Math.PI / 2) * 10 * s, y = H.y + Math.sin(a) * 92 * s + Math.sin(a + Math.PI / 2) * 10 * s;
-    ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.lineJoin = 'round';
-    ctx.fillStyle = '#2a1810'; ctx.beginPath(); ctx.roundRect(-40, -56, 80, 104, 12); ctx.fill();
-    ctx.fillStyle = lg(ctx, -36, 0, 36, 0, [[0, '#c9b89a'], [0.45, '#f2e6cc'], [1, '#b8a484']]); ctx.beginPath(); ctx.roundRect(-35, -51, 70, 94, 9); ctx.fill();
-    ctx.fillStyle = '#b0442e'; ctx.fillRect(-35, -18, 70, 16);
-    ctx.strokeStyle = '#2a1810'; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(-40, -4, 20, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
+function ptRoomCup(ctx, x, y, tilt = 0) {   // a mug (figure units, centre x, y): drawn before the hand that holds it
+    ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.scale(1.25, 1.25); ctx.lineJoin = 'round';
+    ctx.fillStyle = '#2a1810'; ctx.beginPath(); ctx.roundRect(-44, -58, 88, 112, 12); ctx.fill();
+    ctx.strokeStyle = '#2a1810'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(-46, -2, 22, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
+    ctx.fillStyle = lg(ctx, -40, 0, 40, 0, [[0, '#c9b89a'], [0.45, '#f2e6cc'], [1, '#b8a484']]); ctx.beginPath(); ctx.roundRect(-39, -53, 78, 102, 9); ctx.fill();
+    ctx.fillStyle = '#b0442e'; ctx.fillRect(-39, -20, 78, 18); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(-28, -46, 8, 88);
     ctx.restore();
+}
+function ptRoomMugArm(sq) {   // the uncle's right hand round his mug: at his belly (sq 0) .. at his mouth, tilted (sq 1)
+    const M = [lerp(130, -20, sq), lerp(350, -150, sq)], W = [M[0] + 190, M[1] + 22];
+    return { arm: { hand: W, elbow: [lerp(330, 300, sq), lerp(230, 140, sq)], ang: Math.PI + 0.05, curl: [1.05, 1.1, 1.12, 1.15], tcurl: 0.6, tang: 0.5, spread: -0.3, flip: false },
+        pre: c => ptRoomCup(c, M[0], M[1], 0.38 * sq * sq) };
 }
 function ptRoomGuests(ctx, t, which) {
     const LtR = AZ_LT.gold, LtL = AZ_LT.goldL, G = PT_ROOM_GUESTS, q = (v, n) => Math.round(clamp(v) * (n - 1));
@@ -419,13 +423,13 @@ function ptRoomGuests(ctx, t, which) {
                 const sp = ptRoomGuestSprite(i, 's' + k + 'b' + bl, () => ({ bottoms: '#2c2a30', Lt: LtL, twist: -0.2, lean: 0,
                     ex: { smile: 0.35 - 0.3 * sq, cheek: 0.3 - 0.2 * sq, jaw: 0, press: 0.3 * sq, squint: 0.2, browUp: 0.2, yaw: -0.3 + 0.2 * sq, lookX: -0.3 + 0.1 * sq, lookY: 0.2 - 0.25 * sq, pitch: -0.08 * sq, blink: bl },
                     armL: { hand: [-262, 560], ang: 1.72, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3 },
-                    armR: { hand: [lerp(250, 70, sq), lerp(420, -10, sq)], elbow: [lerp(300, 250, sq), lerp(260, 210, sq)], ang: lerp(-0.4, -2.2, sq), curl: [0.9, 0.95, 1.0, 1.0], tcurl: 0.7, tang: 0.8, grip: (c, H) => ptRoomCup(c, H, -0.9 * sq * sq) } }));
+                    armR: ptRoomMugArm(sq).arm, preArms: ptRoomMugArm(sq).pre }));
                 put(i, sp, 5 * Math.sin(t * 0.5 + 2), 0, -0.006);
             } else {
                 const n = 13, k = q(0.5 + 0.5 * turn, n), tq = k / (n - 1) * 2 - 1, lg2 = Math.pow(clamp(0.5 - 0.5 * tq), 2);
                 const sp = ptRoomGuestSprite(i, 't' + k + 'b' + bl, () => ({ bottoms: '#2c2a30', Lt: LtL, twist: -0.2 + 0.14 * tq, lean: 0,
                     ex: { smile: 0.55 + 0.35 * lg2, cheek: 0.45 + 0.35 * lg2, jaw: 0.26 * lg2, squint: 0.2 + 0.3 * lg2, browUp: 0.15, yaw: -0.3 + 0.24 * tq, lookX: -0.3 + 0.2 * tq, lookY: 0.2, blink: bl },
-                    armL: { hand: [-262 + 8 * tq, 560], ang: 1.72, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3 }, armR: { hand: [250, 420], elbow: [300, 260], ang: -0.4, curl: [0.9, 0.95, 1.0, 1.0], tcurl: 0.7, tang: 0.8, grip: (c, H) => ptRoomCup(c, H, 0) } }));
+                    armL: { hand: [-262 + 8 * tq, 560], ang: 1.72, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3 }, armR: ptRoomMugArm(0).arm, preArms: ptRoomMugArm(0).pre }));
                 put(i, sp, 5 * Math.sin(t * 0.5 + 2), 5 * nod, 0.008 * turn - 0.006);
             }
         } else if (g.id === 'woman') { // claps in phrases (a bar or two), and between them turns to the uncle and talks
