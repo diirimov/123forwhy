@@ -695,9 +695,39 @@ function pv3fBackFriendBand(ctx, t, P) {
 // the father's face in the room | d 32.769 Mia laughing, her face exactly where the friend's face will be at 33.231
 const PV3F_FRIEND_FACE = { cx: 470, cy: 840, s: 1.5 };
 const PV3F_FRI = Object.assign({}, PW_FRIEND, { headSX: 0.91, headSY: 0.91 }), PV3F_SOL = Object.assign({}, PW_SOLDIER, { headSX: 0.93, headSY: 0.93 });
+// round 2: the aunt and the cousin are drawn here (not from the room's sprites) so their hands can really clap: palms
+// meeting, fingers together, at a slight angle (pv3fClapPlace/Draw). Her palms meet on the downbeat (31.385) and again
+// on the track's clap at the cut (31.846); the boy claps twice as fast and a little late, as before.
+function pv3fGuestClap(x, t, i, open, o) {
+    const g = PT_ROOM_GUESTS[i], P = ptRoomCast()[g.id], ny = g.eye + 300 * g.s;
+    x.save(); x.translate(g.x + o.dx, 1300 + o.dy); x.rotate(o.rot); x.translate(-g.x, -1300);
+    const hw = (P.female ? 272 : 318) * (P.bodyW || 1) * g.s * 0.8;
+    x.fillStyle = o.bottoms; x.beginPath(); x.moveTo(g.x - hw * 0.92, ny + 430 * g.s); x.quadraticCurveTo(g.x - hw * 1.12, ny + 640 * g.s, g.x - hw * 1.1, 1340); x.lineTo(g.x + hw * 1.1, 1340); x.quadraticCurveTo(g.x + hw * 1.12, ny + 640 * g.s, g.x + hw * 0.92, ny + 430 * g.s); x.fill();
+    const C = pv3fClapPlace({ x: o.cx, y: o.cy, k: o.k, open, az: o.az, lean: 0.3, E: [11, -10, -8] });
+    const arm = (h, sd) => ({ hand: [h.Wr[0], h.Wr[1]], elbow: [h.Wr[0] + sd * (175 + 30 * open), h.Wr[1] + 150], ang: -Math.PI / 2, custom: () => {}, bareWrist: false });
+    stFig(x, { P, t, x: g.x, y: ny, s: g.s, breath: 0.5, Lt: AZ_LT.goldL, twist: o.twist, ex: o.ex, armL: arm(C.hands[0], -1), armR: arm(C.hands[1], 1) });
+    x.translate(g.x, ny); x.scale(g.s, g.s); pv3fClapDraw(x, C, { skin: P.skin, light: [-0.6, -0.8] });
+    x.restore();
+}
 shot(PV3F_T.run, PV3F_T.r2, (ctx, lt, t, dur) => {
     const cam = camAt(lt, [[0, { x: -20, y: 0, z: 1.0, r: 0.01 }], [dur, { x: 20, y: -10, z: 1.06, r: 0.004 }, v => v]]);
-    pv3PartyBg(ctx, cam, t, 'pv3f9abg', { warm: 0.85, blur: 1.6, depth: 1, dx: -342, dy: 190, sc: 1.9, room: { guests: [1, 2, 3] } });
+    const RM = { dx: -342, dy: 190, sc: 1.9 };
+    pv3PartyBg(ctx, cam, t, 'pv3f9abg', { warm: 0.85, blur: 1.6, depth: 1, dx: RM.dx, dy: RM.dy, sc: RM.sc, room: { guests: [1] } });
+    // the aunt: palms together on every beat of the shot; the cousin: double time, a little late, hopping
+    const ph = (((t - PV3F_T.run) / BM.beat) % 1 + 1) % 1, openW = Math.pow(Math.sin(Math.PI * clamp((ph - 0.05) / 0.9)), 0.7);
+    const ph2 = (((t - PV3F_T.run - 0.05) / (BM.beat / 2)) % 1 + 1) % 1, openB = Math.pow(Math.sin(Math.PI * clamp((ph2 - 0.08) / 0.84)), 0.7);
+    const sway = Math.sin(t * 0.95 + 1.3), hop = Math.abs(Math.sin(Math.PI * ptRoomBeatPh(t, 0.27, 2)));
+    soft(ctx, 'pv3f9agu', 1.2, x => layer(x, cam, 1, () => {
+        x.save(); x.translate(540 + RM.dx, 800 + RM.dy); x.scale(RM.sc, RM.sc); x.translate(-540, -800);
+        pv3fGuestClap(x, t, 2, openW, { dx: 9 * sway, dy: 3 * Math.cos(t * 1.9 + 1), rot: 0.02 * sway, bottoms: '#4a3a2c', twist: -0.12, cx: -14, cy: 410, k: 15, az: 0.38,
+            ex: { smile: 0.62, cheek: 0.5, jaw: 0.05 + 0.14 * openW, squint: 0.25, browUp: 0.3, yaw: -0.16, lookX: -0.25, lookY: 0.25, blink: 0 } });
+        pv3fGuestClap(x, t, 3, openB, { dx: 6 * Math.sin(t * 1.3), dy: -13 * hop, rot: 0.035 * Math.sin(t * 1.3 + 0.5), bottoms: '#33405a', twist: 0.06, cx: 0, cy: 395, k: 12.5, az: -0.3,
+            ex: { smile: 0.95, cheek: 0.8, jaw: 0.24 + 0.12 * openB, squint: 0.3, browUp: 0.45, yaw: 0.12, lookX: 0.2, lookY: -0.1, blink: 0 } });
+        x.restore();
+        // like the room's own guest sprites: a touch darker and warmer than the leads, falling into the shadow below
+        x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(52,24,10,0.26)'; x.fillRect(0, 0, W, H);
+        x.fillStyle = lg(x, 0, 1290, 0, 1830, [[0, 'rgba(14,6,2,0)'], [1, 'rgba(14,6,2,0.7)']]); x.fillRect(0, 0, W, H); x.restore();
+    }));
     soft(ctx, 'pv3f9aconf', 3, x => ptConfetti(x, t, { n: 22, seed: 5151, warm: 0.9, a: 0.9 }));
     bd2Light(ctx, '#9a8a8a', [{ x: 300, y: 600, r: 1300, c: '#ffc890', k: 0.6 }, { x: 700, y: 1500, r: 900, c: '#ffb070', k: 0.3 * bd2Flick(t, 5, 0.7) }], { bloom: false });
     flash(ctx, 0.25 * Math.exp(-lt / 0.06), '255,230,190');
@@ -864,7 +894,7 @@ function pv3fClapPlace(o) {
         const rx = v => [v[0], v[1] * Math.cos(p) - v[2] * Math.sin(p), v[1] * Math.sin(p) + v[2] * Math.cos(p)];
         const F = rx(F0), B = rx(B0), T = rx(T0);
         const PL = pwH3Place(V, { at: [sd * (1.25 + 2.2 * op), 0, 0], base: [[F[0], T[0], B[0]], [F[1], T[1], B[1]], [F[2], T[2], B[2]]], mirror: sd < 0 });
-        const E = [sd * 8, -19, -9 - 3 * op];
+        const E = o.E ? [sd * o.E[0], o.E[1], o.E[2] - 3 * op] : [sd * 8, -19, -9 - 3 * op];
         out.push({ sd, PL, E, Wr: V.P(PL.m([-0.4, 0, -0.1])), Ep: V.P(E) });
     }
     return { V, hands: out };
