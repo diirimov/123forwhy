@@ -552,9 +552,14 @@ EX.bg3 = () => W4.cache('EX_bg3', W + 160, 1340, (x) => {   // the far plain und
     W4.ground(x, -80, hy, W + 160, 1940, '#d0a07a', '#6a4648', 31, { pebbles: 160, prints: 0 });
     x.fillStyle = lg(x, 0, hy, 0, hy + 260, [[0, 'rgba(255,220,160,0.8)'], [1, 'rgba(255,220,160,0)']]); x.fillRect(-80, hy, W + 160, 260);
     // the column: tiny figures under the sun, a dust ribbon
+    // (seen through the layer's blur: far figures fade into the haze and a lit dust ribbon, so the column reads as a
+    // distant procession, not a dark streak)
     const r = rngFrom(65);
-    for (let i = 0; i < 220; i++) { const u = r(), X = lerp(340, 760, Math.pow(u, 1.3)) + (r() - 0.5) * 50 * u, Y = hy + 3 + u * u * 90 + r() * 4, hh = 5 + u * 26;
-        x.fillStyle = col('#4a2a3a', 0.75); x.fillRect(X, Y - hh, Math.max(1.5, hh * 0.28), hh); }
+    x.fillStyle = lg(x, 0, hy - 30, 0, hy + 70, [[0, 'rgba(255,214,160,0)'], [0.5, 'rgba(255,214,160,0.34)'], [1, 'rgba(255,214,160,0)']]);
+    x.beginPath(); x.ellipse(560, hy + 22, 300, 42, 0.06, 0, Math.PI * 2); x.fill();
+    for (let i = 0; i < 120; i++) { const u = r(), X = lerp(360, 760, Math.pow(u, 1.3)) + (r() - 0.5) * 60 * u, Y = hy + 3 + u * u * 90 + r() * 4, hh = 5 + u * 24;
+        x.fillStyle = col('#6a4250', 0.22 + 0.33 * u); x.fillRect(X, Y - hh, Math.max(1.5, hh * 0.26), hh);
+        x.beginPath(); x.arc(X + hh * 0.13, Y - hh - hh * 0.12, hh * 0.13, 0, Math.PI * 2); x.fill(); }
 });
 EX.e3 = {
     moses(t) {
