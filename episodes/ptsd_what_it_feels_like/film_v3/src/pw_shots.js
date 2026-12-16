@@ -423,7 +423,7 @@ shot(PT_T.down, PT_T.reach, (ctx, lt, t, dur) => {
 // hand lies palm up, still, the red wristband at the wrist; his index finger twitches once (12.461). The soldier's hand
 // crawls toward it, trembling, the fingers lifting one after another; the cut comes before they touch (12.923)
 const PW_R3_LOOK = [4, 2, -8];
-function pwR3Cam() { return azbAim(PW_R3_CAM, PW_R3_LOOK, 530, 1020); }
+function pwR3Cam() { const T = PW_R3_TUNE; return azbAim(Object.assign({}, PW_R3_CAM, T.cam || {}), T.look || PW_R3_LOOK, T.tx ?? 530, T.ty ?? 1020); }
 function pwR3Horizon(V) { return V.P([0, 0, -1e6])[1]; }
 // the ground in perspective: earth, grit and pebbles that keep their size with depth, a few cracks
 function pwR3Ground(ctx, V, t, o = {}) {

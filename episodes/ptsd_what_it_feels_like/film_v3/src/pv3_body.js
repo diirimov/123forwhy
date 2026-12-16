@@ -246,7 +246,7 @@ shot(PV3_T.temple, PV3_T.anat, (ctx, lt, t, dur) => {
 const PV3_FIG = { cx: 540, cy: 360, s: 0.66 };
 // camera: whole figure -> the head (the alarm) -> down the spine -> the adrenals -> the whole body -> neck and shoulders
 const PV3_ANCAM = (() => { const a = PV3_T.anat, k = (tt, x, y, z) => [tt - a, { x: x - 540, y: y - 960, z, r: 0 }];
-    return [k(PV3_T.anat, 540, 860, 1.0), k(PV3_T.alarm - 0.02, 540, 840, 1.04), k(PV3_T.alarm + 0.32, 540, 470, 1.85), k(PV3_T.spine, 540, 470, 1.9),
+    return [k(PV3_T.anat, 540, 500, 1.9), k(PV3_T.alarm - 0.02, 540, 488, 1.96), k(PV3_T.alarm + 0.32, 540, 470, 1.85), k(PV3_T.spine, 540, 470, 1.9),
         k(PV3_T.adr - 0.03, 540, 880, 1.5), k(PV3_T.flood - 0.04, 540, 900, 1.56), k(PV3_T.flood + 0.3, 540, 880, 1.0), k(PV3_T.tense, 540, 860, 1.02), k(PV3_T.tense + 0.3, 540, 720, 1.24), k(PV3_T.sh, 540, 700, 1.28)]; })();
 const PV3_B3_DAD = [[0, { browIn: 0.85, browUp: 0.45, wide: 0.3, pupil: 0.7, open: 1.16, jaw: 0.08, pallor: 0.34, sweat: 0.6, lookX: -0.05, lookY: 0.1, yaw: -0.05, pitch: 0.04, neck: 0.5 }],
     [PV3_T.tense - PV3_T.anat, { neck: 0.5, press: 0.2 }], [PV3_T.tense - PV3_T.anat + 0.25, { neck: 1, press: 0.7, browIn: 1, jaw: 0.02, pitch: 0.12 }, { shape: 'settle' }]];
@@ -269,8 +269,9 @@ shot(PV3_T.anat, PV3_T.sh, (ctx, lt, t, dur) => {
     const tense = smooth(span(t, PV3_T.tense, PV3_T.tense + 0.28)), br = pv3Breath(t, lerp(1.6, 3.4, smooth(span(t, PV3_T.flood, PV3_T.flood + 0.5))), 11);
     const scan = easeInOut(span(t, PV3_T.anat + 0.03, PV3_T.anat + 0.4), 2), scanY = lerp(-60, 1980, scan);
     const ex = azEx(PV3_B3_DAD, lt, []); ex.spasm = 0.08 + 0.1 * tense;
-    const fo = { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.4), t, cx: F0.cx, cy: F0.cy, s: F0.s, twist: 0, breath: br, breathK: 1.4, shrugL: 0.75 * tense, shrugR: 0.75 * tense, head: { dy: 26 * tense },
-        armL: { hand: [-288, 690], ang: Math.PI / 2 + 0.04, curl: [0.62, 0.66, 0.7, 0.74], tcurl: 0.45, tang: 0.2, bend: 0.12 }, armR: { hand: [288, 690], ang: Math.PI / 2 - 0.04, curl: [0.62, 0.66, 0.7, 0.74], tcurl: 0.45, tang: 0.2, bend: -0.12 } };
+    const fo = { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.4), t, cx: F0.cx, cy: F0.cy, s: F0.s, breath: br, breathK: 1.8, shrugL: 0.28 + 0.12 * br + 0.6 * tense, shrugR: 0.22 + 0.12 * br + 0.6 * tense, head: { dy: 26 * tense }, twist: 0.07, lean: 0.018,
+        // a natural, uneasy stance: weight on one leg (a slight lean and twist), elbows a little bent, hands half closed
+        armL: { hand: [-262, 650 - 8 * br], ang: Math.PI / 2 + 0.22, curl: [0.5, 0.55, 0.6, 0.64], tcurl: 0.4, tang: 0.3, bend: 0.32 }, armR: { hand: [270, 668 - 8 * br], ang: Math.PI / 2 - 0.3, curl: [0.46, 0.52, 0.58, 0.62], tcurl: 0.4, tang: 0.3, bend: -0.3 } };
     // the figure, drawn once into a buffer: shown as himself below the scan line, as glass above it
     const FB = pooled('pv3fig', W, H), fx = FB.getContext('2d'); const f = stCU(fx, cam, fo);
     // the figure fades out below the hips (the rig's torso is a column there)
