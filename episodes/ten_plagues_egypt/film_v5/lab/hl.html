@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE TEN PLAGUES OF EGYPT — V2 final film</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_body.js"></script><script src="../src/eg_actor.js"></script><script src="../src/eg_water.js"></script><script src="../src/eg_world.js"></script>
+<script src="../src/eg_props.js"></script><script src="../src/eg_creatures.js"></script><script src="../src/eg_sets2.js"></script><script src="../src/eg_fx2.js"></script>
+<script src="../src/eg_shots.js"></script><script src="../src/eg_shots2.js"></script><script src="../src/eg_shots3.js"></script>
+<script src="../src/eg4_paint.js"></script><script src="../src/eg4_human.js"></script><script src="../src/eg4_cast.js"></script>
+<script src="../src/eg4_beasts.js"></script><script src="../src/eg4_frogs.js"></script><script src="../src/eg4_world.js"></script><script src="../src/eg4_storm.js"></script>
+<script src="../src/eg4_qt.js"></script><script src="../src/eg4_qt2.js"></script><script src="../src/eg4_qt3.js"></script><script src="../src/eg4_qt4.js"></script>
+<script src="../src/eg5_live.js"></script><script src="../src/eg5_cast.js"></script>
+<script src="../src/eg5_s01_blood.js"></script><script src="../src/eg5_s02_frogs.js"></script><script src="../src/eg5_s03_gnats_flies.js"></script><script src="../src/eg5_s05_livestock_boils.js"></script>
+<script src="../src/eg5_s07_hail.js"></script><script src="../src/eg5_s08_locusts.js"></script><script src="../src/eg5_s09_darkness.js"></script><script src="../src/eg5_s10_firstborn_exodus.js"></script><script src="../src/eg5_s11_exodus.js"></script>
+<script src="../src/eg5_main.js"></script>
+<script>
+// HL lab: fire and ice on a dark field (lab page only)
+window.ready = Promise.resolve();
+window.renderFrame = function (t) {
+  const ctx = document.getElementById('c').getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+  ctx.fillStyle = '#2a2430'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#3a3020'; ctx.fillRect(0, 1100, W, 820);
+  const sizes = [[120, 30, 60], [300, 50, 120], [520, 80, 220], [800, 130, 420]];
+  for (const [x, w, h] of sizes) HL.flame(ctx, x, 700, w, h, t, x * 0.1, 1, 0.5);
+  for (let i = 0; i < 9; i++) HL.flame(ctx, 60 + i * 110, 1050, 70, 160 + 60 * hash(i), t, i * 3, 1, 0.5);
+  for (let v = 0; v < 10; v++) HL.groundStone(ctx, 80 + v * 100, 1300, 10 + v * 2.5, v, 0, 1);
+  for (let v = 0; v < 5; v++) HL.drawStone(ctx, [120 + v * 200, 1550], P4.nrm([0.32, 1]), 160, 14 + v * 4, v, v, 1);
+  HL.carpet(ctx, 'lab', 0, 1650, W, 270, 0.8, { m: 300, r0: 4, r1: 12, seed: 3 });
+};
+</script>
+
+</body></html>
