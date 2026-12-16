@@ -45,6 +45,62 @@ F5.shot(2.6866, 3.5821, (ctx, t, lt, dur) => {
     egDust(ctx, t, 17, 24, 0, 0, W, 1100, '#ffd8a0', 0.28);
 }, { grade: 'rgba(60,30,60,0.16)', grain: 0.07, vig: 0.8 });
 
+// ---------------------------------------------------------------- the riverbank under the people
+// The V3 world paints the bank as a flat green plane. This lays packed earth over the land side of the bank edge:
+// texture, pebbles and straw (shifted with the camera), a wet mud band along the water, tufts, and papyrus and reed
+// clumps anchored in WORLD space along the edge (they move correctly with the camera). side: +1 east bank, -1 west.
+OP.bankTex = () => W4.cache('OP_bankTex', W, H + 400, c => {
+    W4.ground(c, 0, 0, W, H + 400, '#a88c66', '#6a5038', 11, { pebbles: 1100, prints: 70 });
+    W4.straw(c, 0, 200, W, H + 400, 600, 12);
+    W4.tufts(c, 0, 300, W, H + 400, 90, 13, '#7a7a3a');
+});
+OP.papyrus = function (ctx, x, y, k, seed, t, a = 1) {
+    const r = rngFrom(seed), n = 4 + Math.floor(r() * 5);
+    ctx.save(); ctx.globalAlpha = a; ctx.lineCap = 'round';
+    for (let i = 0; i < n; i++) {
+        const h = (1.3 + r() * 1.4) * k, lean = (r() - 0.5) * 0.5 + 0.06 * Math.sin(t * 1.4 + seed + i), bx = x + (r() - 0.5) * 0.5 * k;
+        const tx = bx + Math.sin(lean) * h, ty = y - Math.cos(lean) * h;
+        ctx.strokeStyle = r() < 0.5 ? '#4e6a2a' : '#3e5a22'; ctx.lineWidth = Math.max(0.8, 0.035 * k);
+        ctx.beginPath(); ctx.moveTo(bx, y); ctx.quadraticCurveTo(bx + Math.sin(lean) * h * 0.4, y - h * 0.55, tx, ty); ctx.stroke();
+        if (r() < 0.7) {   // the umbel: a fan of fine rays
+            const R = (0.16 + r() * 0.12) * k; ctx.strokeStyle = '#6e8a3a'; ctx.lineWidth = Math.max(0.5, 0.012 * k);
+            for (let j = 0; j < 11; j++) { const an = -Math.PI / 2 + lean + (j / 10 - 0.5) * 2.4; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + Math.cos(an) * R, ty + Math.sin(an) * R * 0.8); ctx.stroke(); }
+            ctx.fillStyle = 'rgba(150,170,80,0.55)'; ctx.beginPath(); ctx.ellipse(tx + Math.sin(lean) * R * 0.3, ty - R * 0.45, R * 0.95, R * 0.42, lean, 0, TAU); ctx.fill();
+        } else {           // a reed blade
+            ctx.strokeStyle = '#5a7430'; ctx.lineWidth = Math.max(0.6, 0.025 * k); ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + Math.sin(lean + 0.4) * 0.3 * k, ty - 0.12 * k); ctx.stroke();
+        }
+    }
+    ctx.restore();
+};
+OP.bank = function (ctx, cam, t, side, cam0, o = {}) {
+    const edge = [];
+    for (let i = 0; i <= 56; i++) { const Z = cam.z + 0.8 + Math.pow(i / 56, 2.4) * 700, q = egP(cam, egRiverX(Z) + side * EG_RW / 2, 0, Z); if (q) edge.push(q); }
+    if (edge.length < 2) return;
+    const far = edge[edge.length - 1], ox = side > 0 ? W + 600 : -600;
+    const poly = new Path2D(); poly.moveTo(edge[0][0], H + 600); for (const q of edge) poly.lineTo(q[0], q[1]); poly.lineTo(ox, far[1]); poly.lineTo(ox, H + 600); poly.closePath();
+    // the texture follows the ground point under the people (o.ref = [X, Z]) as the camera moves
+    const ref = o.ref || [egRiverX(cam.z + 6) + side * (EG_RW / 2 + 2), cam.z + 6];
+    const q1 = egP(cam, ref[0], 0, ref[1]), q0 = egP(cam0 || cam, ref[0], 0, ref[1]);
+    const dx = q1 && q0 ? q1[0] - q0[0] : 0, dy = q1 && q0 ? q1[1] - q0[1] : 0;
+    ctx.save(); ctx.clip(poly);
+    ctx.drawImage(OP.bankTex(), dx - 0, Math.max(cam.hy - 40, 0) + dy - 200);
+    // haze toward the horizon, warm from the sunset
+    ctx.fillStyle = lg(ctx, 0, cam.hy, 0, cam.hy + 420, [[0, 'rgba(214,170,140,0.92)'], [0.5, 'rgba(190,140,110,0.35)'], [1, 'rgba(190,140,110,0)']]); ctx.fillRect(0, cam.hy - 10, W, 440);
+    // the wet mud band along the water
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    for (let i = 0; i < edge.length - 1; i++) { const a = edge[i], b = edge[i + 1]; ctx.strokeStyle = 'rgba(58,36,26,0.6)'; ctx.lineWidth = Math.max(1, 1.6 * a[2]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    ctx.restore();
+    // papyrus and reeds, world-anchored along the edge, far to near
+    const z0 = Math.floor((cam.z + (o.near ?? 1.2)) / 0.55), z1 = Math.floor((cam.z + (o.reach || 120)) / 0.55);
+    for (let i = z1; i >= z0; i--) {
+        const hs = hash(i * 7.31 + side * 3.1); if (hs < (o.skip ?? 0.35)) continue;
+        const Z = i * 0.55 + hash(i * 1.7) * 0.4, off = (hash(i * 3.3) - 0.3) * 1.6, q = egP(cam, egRiverX(Z) + side * (EG_RW / 2 - off), 0, Z); if (!q) continue;
+        if (q[0] < -200 || q[0] > W + 200) continue;
+        const hz = clamp((Z - cam.z) / 260);
+        OP.papyrus(ctx, q[0], q[1], q[2], 100 + i, t, 1 - 0.6 * hz);
+    }
+};
+
 // ---------------------------------------------------------------- S5 · the quay market (5.373 -> 7.164)
 // the ripple runs away from the river: the youth nearest the water first (5.40), then the old man (5.50), the
 // basket woman (5.62), the mother (5.66), the old woman (5.56 → hand to heart 5.95), the girl hides (6.12); the man
@@ -68,6 +124,7 @@ F5.shot(5.3731, 7.1642, (ctx, t, lt, dur) => {
     const cam = egCam({ x: egRiverX(S5Z) - EG_RW / 2 - 3.5 + 0.8 * p, z: S5Z - 6 + 1.6 * p, h: 1.7, f: 1000, hy: 800, px: -170 });
     egLayer(ctx, 'egS5w', 1.4, c2 => {
         egWorld(c2, cam, t, Object.assign({}, EGO, { front: () => -3000, zNear: cam.z + 4, ominous: 0.14, sunX: 220, sunH: 330 }));
+        OP.bank(c2, cam, t, -1, egCam({ x: egRiverX(S5Z) - EG_RW / 2 - 3.5, z: S5Z - 6, h: 1.7, f: 1000, hy: 800, px: -170 }));
         for (const [dx, Z, fr, sd] of [[6, 14, 0.2, 7], [14, 24, -0.25, 8], [4, 9, 2.9, 9], [24, 40, 0.4, 10], [10, 30, 1.4, 12]]) { const q = egP(cam, egRiverX(Z) - EG_RW / 2 + dx, 0, Z + t * 0.4); if (q) egDeadFish(c2, q[0], q[1], q[2] * 0.0022, fr, t, sd); }
     });
     const Lt = LT_SUN, LT = QT.lit(-0.55, '#ffc888', '#1c1030', '#ffd890');
@@ -141,7 +198,7 @@ OP.meryt = function (KX, Kfn, kOff, kS, mS, reach, pull, look) {
     const toM = (q) => [(kOff[0] + q[0] * kS) / mS, (kOff[1] + q[1] * kS) / mS];
     return tt => {
         const K = HU.skel(C5.kha, HU.pose(Kfn(tt)), tt), rc = reach(tt), pl = pull(tt), lk = look(tt);
-        const chest = toM(K.at(-20, 118)), belly = toM(K.at(10, 40));
+        const chest = toM(P4.v(P4.add(K.S.shR, [4, 40]), K.at(-20, 118), pl)), belly = toM(K.at(10, 40));
         return { yaw: -0.3, lean: lerp(0.18, -0.02, pl), bend: lerp(0.1, 0.04, pl), hipY: -442, x: lerp(30, 0, pl), shrug: 0.4 * pl,
             armR: { w: [lerp(120, chest[0], rc), lerp(-400, chest[1], rc)], hand: rc > 0.6 ? 'grip' : 'open', front: true, bend: -1, ha: 0.3 },
             armL: { w: [lerp(-84, belly[0], pl), lerp(-388, belly[1], pl)], hand: pl > 0.5 ? 'cup' : 'relax', front: true, bend: 1, ha: -0.4 },
@@ -150,7 +207,7 @@ OP.meryt = function (KX, Kfn, kOff, kS, mS, reach, pull, look) {
     };
 };
 OP.pair = function (ctx, x, yG, s, t, reach, pull, cling, look, Lt, o = {}) {
-    const kS = s * 0.95, kOff = [lerp(-330, -130, pull(t)) * s, 26 * s];   // Kha in front of her, to her right (screen left)
+    const kS = s * 0.95, kOff = [lerp(o.k0 ?? -330, -130, pull(t)) * s, 26 * s];   // Kha in front of her, to her right (screen left)
     const Kfn = OP.kha(t, pull, cling), Mfn = OP.meryt(0, Kfn, kOff, kS, s, reach, pull, look);
     const L = OP.L(Lt), kx = x + kOff[0], ky = yG + kOff[1], ko = { L, live: { seed: 41 } }, mo = { L, live: { seed: 31 } };
     P4.contact(ctx, x, yG + 4 * s, 170 * s, 30 * s, 0.45); P4.contact(ctx, kx, ky + 4 * s, 110 * s, 22 * s, 0.4);
@@ -170,10 +227,11 @@ const OP_S6Z = 30, OP_S6X = egRiverX(OP_S6Z) + EG_RW / 2 + 2.0;
 F5.shot(7.1642, 8.0597, (ctx, t, lt, dur) => {
     const p = lt / dur;
     const cam = egCam({ x: OP_S6X - 0.3 * p, z: OP_S6Z - 0.6 * p, h: 1.3, f: 950, hy: 820, px: 230 });
-    egLayer(ctx, 'egS6w', 2.2, c2 => egWorld(c2, cam, t, Object.assign({}, EGO, { front: () => -3000, zNear: cam.z + 3, ominous: 0.18, sunX: 300, sunH: 300 })));
+    egLayer(ctx, 'egS6w', 2.2, c2 => { egWorld(c2, cam, t, Object.assign({}, EGO, { front: () => -3000, zNear: cam.z + 3, ominous: 0.18, sunX: 300, sunH: 300 }));
+        OP.bank(c2, cam, t, 1, egCam({ x: OP_S6X, z: OP_S6Z, h: 1.3, f: 950, hy: 820, px: 230 }), { near: 7 }); });
     for (const [dx, Z, fr, sd] of [[-3, 6, 0.25, 3], [-8, 12, -0.3, 4], [-5, 20, 2.8, 11]]) { const q = egP(cam, egRiverX(OP_S6Z) + EG_RW / 2 + dx, 0, OP_S6Z + Z + t * 0.3); if (q) egDeadFish(ctx, q[0], q[1], q[2] * 0.0022, fr, t, sd); }
     const reach = tt => easeOut(clamp((tt - 7.36) / 0.2), 2), pull = tt => smooth(clamp((tt - 7.58) / 0.3)), cling = () => 0, look = () => 0;
-    OP.pair(ctx, 800, 2080, 1.9, t, reach, pull, cling, look, LT_SUN);
+    OP.pair(ctx, 760, 2080, 1.9, t, reach, pull, cling, look, LT_SUN, { k0: -235 });
     egRedGlow(ctx, 900, 1900, 1000, 0.45);
 }, { grade: 'rgba(50,30,70,0.18)', grain: 0.07, vig: 0.8 });
 F5.shot(8.0597, 9.4030, (ctx, t, lt, dur) => {
@@ -181,6 +239,7 @@ F5.shot(8.0597, 9.4030, (ctx, t, lt, dur) => {
     const cam = egCam({ x: egRiverX(20) + EG_RW / 2 + 0.5, z: 0, h: 1.5, f: 950, hy: 800, px: 380 });
     egLayer(ctx, 'egS6bw', 3.5, c2 => {
         egWorld(c2, cam, t, Object.assign({}, EGO, { front: () => -3000, zNear: cam.z + 6, ominous: 0.22, sunX: 320, sunH: 300 }));
+        OP.bank(c2, cam, t, 1, cam);
         const up = t > 8.06 ? easeOut(clamp((t - 8.06) / 0.45), 2.2) : 0;
         egFisher(c2, 250, 990, 0.5, t, up);
         for (const [fx_, fy, fs, fr, sd] of [[420, 1060, 0.35, 0.2, 5], [130, 1120, 0.45, -0.3, 6]]) egDeadFish(c2, fx_, fy, fs, fr, t, sd);
