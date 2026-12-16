@@ -20,7 +20,7 @@
 | 14 |  | 44.60 | 47.30 | 2.70 | 2 | 6 | 30 | 11.1 | 4.70 | She doesn't fix it. She stays. | ok |
 | 15 |  | 48.20 | 50.90 | 2.70 | 2 | 6 | 30 | 11.1 | 0.90 | Some days, the past is louder. | ok |
 | 16 |  | 53.90 | 56.60 | 2.70 | 2 | 5 | 28 | 10.4 | 3.00 | Slowly, the room comes back. | ok |
-| 17 |  | 57.40 | 60.40 | 3.00 | 2 | 7 | 40 | 13.3 | 0.80 | Healing takes time. And people who stay. | ok |
-| 18 |  | 61.20 | 63.90 | 2.70 | 2 | 5 | 26 | 9.6 | 0.80 | Some wounds can't be seen. | ok |
+| 17 |  | 57.00 | 59.60 | 2.60 | 2 | 7 | 40 | 15.4 | 0.40 | Healing takes time. And people who stay. | fast>15cps |
+| 18 |  | 61.20 | 63.90 | 2.70 | 2 | 5 | 26 | 9.6 | 1.60 | Some wounds can't be seen. | ok |
 
-3 caption(s) with issues.
+4 caption(s) with issues.

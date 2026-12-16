@@ -244,7 +244,7 @@ function pwTrickle(ctx, lt, t0, x0, y0, yEnd, o = {}) {
 }
 
 // ---------------------------------------------------------------- W1 (3.692): the street. He walks, scans the ruins, a far boom
-// (4.615, the long A of the hook) makes him flinch and duck; he breathes out, grips his pack strap, keeps watching that way
+// (4.615, the long A of the hook) makes him flinch and duck; he breathes out, his hand closes into a fist, he keeps watching that way
 const PW_W1_B = PT_BB(2, 2) - PT_T.mem;   // 0.923
 const PW_W1_S = [[0, { browIn: 0.55, browUp: 0.3, lookX: -0.55, lookY: -0.1, yaw: -0.22, roll: -0.03, press: 0.4, open: 1.08, pupil: 0.2, jaw: 0.04 }],
     [0.42, { lookX: -0.3, lookY: -0.45, yaw: -0.12, pitch: -0.06, browUp: 0.45, press: 0.2 }, { shape: 'settle' }],
@@ -267,7 +267,10 @@ shot(PT_T.mem, PT_T.w2, (ctx, lt, t, dur) => {
     const twist = lerp(-0.12, 0.02, pwSt(lt, 0.3, 0.9)) + 0.16 * pwSt(lt, B + 0.05, B + 0.4) + 0.02 * side;
     const G1 = st2TorsoPts(PW_SOLDIER, { twist }), hang = (sd, sw) => ({ hand: [(sd < 0 ? G1.L.joint[0] : G1.R.joint[0]) + sd * 8 + sw, 600], ang: Math.PI / 2 + sd * 0.03, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: -sd * 0.2 });
     // after the boom his right hand comes up and grips the pack strap at his chest
-    const gs = pwSt(lt, B + 0.45, B + 0.85), sg = pwStrapGeo(G1, 1), armR = gs < 0.01 ? hang(1, -24 * side) : { hand: [lerp(G1.R.joint[0] + 8, sg.x0 + 26, gs), lerp(600, sg.y0 + 210, gs)], ang: lerp(Math.PI / 2, -Math.PI / 2 - 0.2, gs), curl: [lerp(0.3, 0.75, gs), lerp(0.35, 0.8, gs), lerp(0.4, 0.82, gs), lerp(0.42, 0.85, gs)], tcurl: lerp(0.25, 0.6, gs), tang: 0.4, bend: -0.6 };
+    // V4: no reach for the strap (the hand crossed his own shoulder and hid under the caption): the hand at his side closes into a fist
+    // after the boom and the forearm lifts a little, ready; the arm stays one clean chain
+    const gs = pwSt(lt, B + 0.3, B + 0.62), hR = hang(1, -24 * side);
+    const armR = gs < 0.01 ? hR : pv4oFistArm(PW_SOLDIER.skin, { hand: [hR.hand[0] + 10 * gs, 600 - 44 * gs + 2 * Math.sin(lt * 7.2)], bend: -0.2 - 0.3 * gs }, { k: 0.92, grip: 0.3 + 0.6 * gs, thumb: -1 });
     const breath = walkK > 0.5 ? undefined : 0.5 + 0.5 * Math.sin(lt * 7.2);
     stCU(ctx, cam, { armL: hang(-1, 24 * side - 30 * fl), armR, P: PW_SOLDIER, ex: azEx(PW_W1_S, lt, [0.3]), Lt: ptLt(PW_LT.dustR, PW_LT.fire, 0.35 * boom), t, cx: sx, cy: 850 + 10 * dip + 22 * fl - 8 * rel, s: 1.16, twist,
         lean: 0.016 * side - 0.03 * fl, shrugL: 0.1 * side + 0.6 * fl - 0.12 * rel, shrugR: -0.1 * side + 0.7 * fl - 0.1 * rel, head: { dx: 0, dy: 20 * fl }, breath, breathK: 1.6 });
@@ -517,9 +520,10 @@ shot(PT_T.blast, PT_T.stagger, (ctx, lt, t, dur) => {
     layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(ox, oy); ctx.scale(sc, sc); ctx.translate(-ox, -oy);
         const Gf = st2TorsoPts(PW_FRIEND, { twist: -0.12 + 0.26 * turnF }), Gs = st2TorsoPts(PW_SOLDIER, { twist: 0.1 - 0.16 * turnS });
         // the friend's free arm: from his side straight up over his head, forearm level above the brow, palm out
-        const armF = upF < 0.01 ? undefined : { hand: [lerp(Gf.R.joint[0] + 20, 215, upF), lerp(600, -500, upF) + 10 * crF], elbow: [lerp(Gf.R.joint[0] + 10, 410, upF), lerp(388, -170, upF)], ang: lerp(Math.PI / 2, -2.0, upF), curl: [0.15, 0.18, 0.22, 0.26], tcurl: 0.2, tang: 0.55, spread: -0.2 };
+        const armF = upF < 0.01 ? undefined : { hand: [lerp(Gf.R.joint[0] + 20, 215, upF), lerp(600, -500, upF) + 10 * crF], elbow: [lerp(Gf.R.joint[0] + 10, 410, upF), lerp(388, -170, upF)], ang: lerp(Math.PI / 2, -2.0, upF), curl: [0.15, 0.18, 0.22, 0.26], tcurl: 0.2, tang: 0.55, spread: -0.2, noBand: true };   // V4: one wristband only, on the hand that holds the soldier's shoulder
         // the soldier: far forearm diagonally across his eyes (later, lower), near hand out low for balance, fingers apart
-        const armS = upS < 0.01 ? undefined : { hand: [lerp(Gs.L.joint[0] - 20, 40, upS), lerp(600, -250, upS)], ang: lerp(Math.PI / 2, -0.5, upS), curl: [0.35, 0.4, 0.42, 0.45], tcurl: 0.35, tang: 0.5, spread: -0.15, bend: lerp(1, 0.4, upS) };
+        const armS = upS < 0.01 ? undefined : { hand: [lerp(Gs.L.joint[0] - 20, 40, upS), lerp(600, -250, upS)], ang: lerp(Math.PI / 2, -0.5, upS), curl: [0.35, 0.4, 0.42, 0.45].map((c, i) => lerp(c, 0.1 + 0.03 * i, upS)), tcurl: lerp(0.35, 0.15, upS), tang: lerp(0.5, 0.25, upS), spread: -0.15,   // V4: a flat hand shielding the eyes, fingers together
+            bend: lerp(1, 0.4, upS) };
         const armSR = { hand: [lerp(Gs.R.joint[0] + 14, Gs.R.joint[0] + 185, balS), lerp(600, 235, balS)], ang: lerp(Math.PI / 2 + 0.02, 0.3, balS), curl: [0.2, 0.24, 0.3, 0.34], tcurl: 0.25, tang: 0.5, spread: 0.12, bend: -1 };
         // as the front passes behind them they go to silhouettes against the back-lit dust
         pwDuo(ctx, t, { Lt: ptLt(ptLt(PW_LT.dustR, PW_LT.blast, clamp(fl * 1.3)), PW_SIL, sil), press: 0.4 + 0.6 * grab + 0.3 * pulled,
@@ -570,14 +574,14 @@ shot(PT_T.stagger, PT_T.down, (ctx, lt, t, dur) => {
         ang: lerp(lerp(Math.PI / 2, -2.0, arm), -0.2, outF), curl: [0.15, 0.18, 0.22, 0.26], tcurl: 0.2, tang: 0.55, spread: -0.2 };
     const armFL = { hand: [lerp(lerp(Gf.L.joint[0] - 20, -330, arm), -360, outF), lerp(lerp(600, 160, arm), 330, outF)], ang: lerp(Math.PI * 0.9, Math.PI * 0.82, outF), curl: [0.45, 0.5, 0.55, 0.6].map(c => lerp(c, 0.2, outF)), tcurl: 0.35, tang: 0.5, spread: -0.15, bend: 0.8 };
     // the soldier: forearm across his eyes, then out as he goes; the other hand out low for balance, then flung toward his friend
-    const armSL = { hand: [lerp(lerp(Gs.L.joint[0] - 20, 40, arm), -300, out), lerp(lerp(600, -250, arm), 330, out)], ang: lerp(lerp(Math.PI / 2, -0.5, arm), Math.PI * 0.85, out), curl: [0.35, 0.4, 0.42, 0.45], tcurl: 0.35, tang: 0.5, spread: -0.15, bend: lerp(0.4, 0.8, out) };
+    const armSL = { hand: [lerp(lerp(Gs.L.joint[0] - 20, 40, arm), -300, out), lerp(lerp(600, -250, arm), 330, out)], ang: lerp(lerp(Math.PI / 2, -0.5, arm), Math.PI * 0.85, out), curl: [0.35, 0.4, 0.42, 0.45].map((c, i) => lerp(0.1 + 0.03 * i, c, out)), tcurl: lerp(0.15, 0.35, out), tang: lerp(0.25, 0.5, out), spread: -0.15, bend: lerp(0.4, 0.8, out) };
     const outX = pwSt(lt, tS - 0.02, tS + 0.07), armSR = { hand: [lerp(Gs.R.joint[0] + 230, 470, outX), lerp(420, 260, outX)], elbow: [lerp(Gs.R.joint[0] + 90, Gs.R.joint[0] + 120, outX), lerp(330, 240, outX)],
         ang: lerp(0.45, 0.2, outX), curl: [0.2, 0.24, 0.3, 0.34].map(c => lerp(c, 0.12, out)), tcurl: 0.25, tang: 0.6, spread: lerp(0.12, 0.05, out) };   // low for balance, then reaching down after his friend
     const exS = { squint: 0.95 * arm * (1 - 0.6 * out), wide: 0.7 * out, browIn: 0.95, browUp: 0.5 + 0.4 * out, jaw: 0.1 + 0.25 * out, press: 0.5 * (1 - out), yaw: 0.12 + 0.2 * out, lookX: 0.6 * out, pitch: 0.1 - 0.1 * out, roll: 0.08 + 0.1 * out, pallor: 0.2 };
     const exF = { squint: 0.95 * arm * (1 - 0.5 * outF), wide: 0.5 * outF, browIn: 0.9, browUp: 0.6, jaw: 0.12 + 0.2 * outF, press: 0.4 * (1 - outF), yaw: -0.06 + 0.1 * outF, pitch: 0.12, roll: -0.1 * outF };
     const Lt = ptLt(PW_LT.dustR, PW_LT.dust, 0.5); Lt.k = 0.8 * stt;
     layer(ctx, cam, 1, () => {
-        pwAtHip(ctx, oF, fallF, () => stFig(ctx, Object.assign({ P: PW_FRIEND, ex: exF, Lt, t, twist: -0.2, armL: armFL, armR: armFR, shrugL: 0.4 + 0.2 * outF, shrugR: 0.7 - 0.3 * outF, breathK: 0, head: { dx: 14 * pwSpring(lt, tF, 2.4, 0.18), dy: 16 * dropF } }, oF)));
+        pwAtHip(ctx, oF, fallF, () => stFig(ctx, Object.assign({ P: PW_FRIEND_W2, ex: exF, Lt, t, twist: -0.2, armL: armFL, armR: armFR, shrugL: 0.4 + 0.2 * outF, shrugR: 0.7 - 0.3 * outF, breathK: 0, head: { dx: 14 * pwSpring(lt, tF, 2.4, 0.18), dy: 16 * dropF } }, oF)));
         pwAtHip(ctx, oS, fallS, () => stFig(ctx, Object.assign({ P: PW_SOLDIER, ex: exS, Lt, t, twist: 0.15, armL: armSL, armR: armSR, shrugL: 0.6, shrugR: 0.5 * (1 - out), breathK: 0, head: { dx: -16 * pwSpring(lt, tS, 2.2, 0.2), dy: -10 * hit(lt, tS, 0.03, 0.15) } }, oS))); });
     layer(ctx, cam, 1.1, () => { pwDustStorm(ctx, t, tau, { vp: [200, 560], k: 0.9, zMax: 2.2 }); pwDebrisNear(ctx, lt + 0.15, { vp: [120, 520], n: 70, dir: 0.45 }); });
     bd2Light(ctx, '#6a6050', [{ x: -100, y: 300, r: 1500, c: '#ff9a50', k: 0.5 * stt * (1 - 0.5 * pwSt(lt, 0, 0.4)) }, { x: 700, y: 900, r: 900, c: '#e8dcc0', k: 0.25 * stt }], { bloom: false });
