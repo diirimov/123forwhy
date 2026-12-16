@@ -253,7 +253,7 @@ shot(PE_T.tag, PE_T.fin, (ctx, lt, t, dur) => {
         // where her two pinches are (A: the far hand, B: the near hand)
         const thA = lerp(0.5, Math.PI / 2 + 0.2, wrap), thB = lerp(Math.PI - 0.25, Math.PI / 2 - 0.2, wrap), La = lerp(3.6, 1.5, wrap);
         let PA = h3.add(h3.add(at(thA), tan(thA), La), d, 0.45), PB = h3.add(h3.add(at(thB), tan(thB), -La), d, -0.45);
-        const L3 = lerp(lerp(1.5, 4.5, pull), 1.3, back), PA3 = h3.add(h3.add(K, sN, -L3), u, 0.5 + 0.22 * L3 + hov * 0.3), PB3 = h3.add(h3.add(K, sN, L3), u, 0.4 + 0.2 * L3 - hov * 0.3);
+        const L3 = lerp(lerp(1.5, 4.5, pull), 1.3, back), PA3 = h3.add(h3.add(h3.add(K, sN, -L3), u, 0.5 + 0.5 * L3 + hov * 0.3), d, 0.3 * L3), PB3 = h3.add(h3.add(h3.add(K, sN, L3), u, 0.3 - 0.05 * L3 - hov * 0.3), d, -0.35 * L3);
         PA = h3.lerp(PA, PA3, tuck); PB = h3.lerp(PB, PB3, tuck);
         const G = 2.5 * loop * (1 + 0.16 * setb), dA = h3.nm(h3.add(h3.add([0, 0, 0], sN, -0.86), u, 0.5)), dB = h3.nm(h3.add(h3.add([0, 0, 0], sN, 0.86), u, 0.42)), TA = h3.add(K, dA, G), TB = h3.add(K, dB, G);
         const toLoop = pv4bSt(lt, 1.04, 1.14); PA = h3.lerp(PA, TA, toLoop); PB = h3.lerp(PB, TB, toLoop);
@@ -261,7 +261,7 @@ shot(PE_T.tag, PE_T.fin, (ctx, lt, t, dur) => {
         const PAf = h3.add(h3.add(h3.add(PA, sN, -2.6), u, 2.2), d, -1.5), mid = h3.add(h3.add(h3.add(K, sN, 7.5), u, -0.5), d, -5.5), Q = Sd.PL.m([6.2, 0.6, -1.7]);
         const PAx = h3.lerp(PA, PAf, rel), PBx = h3.lerp(h3.lerp(PB, mid, rel), Q, slide);
         const poseA = pv4bPose(PV4B_PINCH, PV4B_OPEN, 0.8 * rel + 0.25 * (1 - wrap) * 0), poseB = pv4bPose(PV4B_PINCH, PV4B_OPEN, rel);
-        const handB = () => pv4bKidHand(ctx, V, PBx, Object.assign({ yaw: Math.PI / 2 + lerp(0.55, 0.9, rel), ext: lerp(-0.3, -0.05, rel), roll: lerp(-0.25, 0, rel), mirror: true, elbow: [20, lerp(11, 6, rel), 22], seed: 43, byTip: rel > 0.5, shadowK: 0.4 }, poseB));
+        const handB = () => pv4bKidHand(ctx, V, PBx, Object.assign({ yaw: Math.PI / 2 + lerp(0.55, 0.9, rel), ext: lerp(-0.3, -0.05, rel), roll: lerp(-0.25, 0, rel), mirror: true, elbow: [lerp(6, 20, rel), lerp(1, 6, rel), lerp(30, 22, rel)], seed: 43, byTip: rel > 0.5, shadowK: 0.4 }, poseB, window.__kb || {}));
         if (under) handB();
         peDadHand(ctx, V, Sd, t, 0.2);
         // the skin dimples either side of the ribbon and the cuff creases when it is pulled

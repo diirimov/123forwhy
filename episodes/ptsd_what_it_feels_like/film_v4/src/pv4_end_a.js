@@ -520,7 +520,7 @@ function pePointHand(ctx, tgt, rot, s, t, back = 0) {
     const ho = azPointHand({ x: ox, y: oy, s, rot, t, skin: PT_SKIN_KID, cuff: PT_MIA.sleeve, lx: 0.6 });
     azHandShadow(ctx, ho, -30, 40, 18, 0.22); azHandBack(ctx, ho);
 }
-const PE_E8_TS = 1;
+const PE_E8_TS = -1;
 function peE8Point(lt) {   // [tip x, y, rot, back]
     const K = [[0, [360, 1560], 2.1, 700], [0.22, [360, 1560], 2.1, 0], [0.55, [370, 1570], 2.05, 0], [0.78, [250, 560], 0.5, 0], [1.12, [250, 570], 0.5, 0], [1.45, [200, 700], 0.8, 900], [2, [200, 700], 0.8, 900]];
     let i = 0; while (i < K.length - 2 && lt > K[i + 1][0]) i++; const A = K[i], B = K[i + 1], u = easeInOut(clamp((lt - A[0]) / (B[0] - A[0])), 2);
@@ -548,7 +548,7 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
     // the hand in his figure space (sized against his face); its wrist on screen for the arm
     let Ws = null, Fa = 0;
     const handPts = c => { const fp = (x, y) => peFacePt(Dres, PT_DAD, dex, x, y);
-        const Wc = fp(-84 + 3 * press, 222 - 4 * press), Tip = fp(-185, 85), ang = Math.atan2(Tip[1] - Wc[1], Tip[0] - Wc[0]);
+        const Wc = fp(-52 + 3 * press, 212 - 4 * press), Tip = fp(-150, 50), ang = Math.atan2(Tip[1] - Wc[1], Tip[0] - Wc[0]);
         const off = 1 - rin, W0 = [Wc[0] - 60 * off, Wc[1] + 300 * off], a0 = lerp(ang + 0.5, ang, rin);
         const M = c.getTransform(), p = M.transformPoint(new DOMPoint(W0[0], W0[1])), q = M.transformPoint(new DOMPoint(W0[0] + Math.cos(a0) * 50, W0[1] + Math.sin(a0) * 50));
         return { fp, W0, a0, ang, ws: [p.x, p.y], fa: Math.atan2(q.y - p.y, q.x - p.x) }; };
@@ -577,9 +577,9 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
         peCrownAt(x, hx + 30, hy - 205, 1.25, 0.22, Lt, t);
     });
     // the arm: shoulder -> elbow (out to the right, under his chin) -> wrist, sleeve shaded darker than the dress
-    { const sl = ttHex(mix(PT_MIA.sleeve, '#a06a10', 0.35)), Lt = PT_LT.partyR, El = [Ws[0] + 10 - 40 * (1 - rin), Ws[1] + 270];
+    { const sl = ttHex(mix(PT_MIA.sleeve, '#a06a10', 0.35)), Lt = PT_LT.partyR, El = [Ws[0] + 75 - 40 * (1 - rin), Ws[1] + 255];
       const cuffW = [Ws[0] - Math.cos(Fa) * 30, Ws[1] - Math.sin(Fa) * 30], fa = Math.atan2(cuffW[1] - El[1], cuffW[0] - El[0]);
-      soft(ctx, 'pe8arm', 2.5, x => { b5Sleeve(x, Sh[0], Sh[1], El[0], El[1], 48, 40, sl, null, Lt); });
+      soft(ctx, 'pe8arm', 1.2, x => { b5Sleeve(x, Sh[0], Sh[1], El[0], El[1], 48, 40, sl, null, Lt); });
       b5Sleeve(ctx, El[0], El[1], cuffW[0], cuffW[1], 39, 33, sl, ttHex(mix(sl, '#000000', 0.15)), Lt);
       // a short bare wrist from the cuff into the heel of the hand
       ctx.fillStyle = '#3a2218'; b5Cap(ctx, cuffW[0], cuffW[1], 27, Ws[0] + Math.cos(Fa) * 10, Ws[1] + Math.sin(Fa) * 10, 28, 3.2); ctx.fill();
@@ -589,7 +589,7 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
     inFig(c => { const { fp, W0, a0, ang } = HP, stroke = Math.sin(lt * 2.6 - 0.8) * peSt(lt, 0.95, 1.3);
         if (rin > 0.6) { c.save(); c.globalCompositeOperation = 'multiply'; const m = fp(-92, 175); c.fillStyle = rg(c, m[0], m[1], 4, 100, [[0, `rgba(110,60,44,${0.4 * press})`], [1, 'rgba(120,70,50,0)']]);
             c.beginPath(); c.ellipse(m[0], m[1], 105, 62, ang, 0, TAU); c.fill(); c.restore(); }
-        peKidHandBack(c, W0[0], W0[1], a0, 1.18, PT_SKIN_KID, { ts: PE_E8_TS, curl: 0.22 + 0.14 * press, st: 7 * stroke });
+        peKidHandBack(c, W0[0], W0[1], a0, 1.18, PT_SKIN_KID, { ts: PE_E8_TS, curl: 0.4 + 0.12 * press, st: 7 * stroke });
         if (press > 0.05) { const m = fp(-110, 92); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = rg(c, m[0], m[1], 2, 40, [[0, `rgba(255,220,190,${0.12 * press})`], [1, 'rgba(255,220,190,0)']]); c.fillRect(m[0] - 50, m[1] - 50, 100, 100); c.restore(); }
     });
     // the candles she names first, in the bottom left foreground
