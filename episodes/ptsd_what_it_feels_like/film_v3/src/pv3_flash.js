@@ -522,3 +522,239 @@ shot(PV3F_T.ash, PV3F_T.ribbon, (ctx, lt, t, dur) => {
     // the colour of the party for the first 2 frames
     if (lt < 0.035) { ctx.fillStyle = `rgba(255,210,150,${0.25 * (1 - lt / 0.035)})`; ctx.fillRect(0, 0, W, H); }
 }, { post: { grade: PW_GRADE, vig: 0.88, grain: 0.08, bloom: 0.1 }, name: 'F6 match cut: the same pieces fall as ash over the young soldier' });
+
+// ============================================================================ F7 · hook B: the red ribbon slides across the tablecloth (29.538-30.462)
+// Low across the cloth. The broken balloon lies on the right; its red curling ribbon, caught by the draught from the
+// door, uncurls and slides to the left. Its free end comes to rest, a small curled loop, exactly where the friend's
+// wristband is in the first frame of F8.
+const PV3F_BAND = { x: 312, y: 1040 };
+// the burst balloon without its string (pv3BalloonScrap's drawing; the ribbon is drawn separately)
+function pv3fScrap(ctx, x, y, s, flip = 1) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s * flip, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.fillStyle = 'rgba(40,20,10,0.26)'; ctx.beginPath(); ctx.ellipse(-10, 24, 150, 22, 0, 0, TAU); ctx.fill();
+    const p = () => { ctx.beginPath(); ctx.moveTo(84, 4); ctx.lineTo(52, -14); ctx.bezierCurveTo(20, -30, -10, -22, -24, -34); ctx.lineTo(-40, -12); ctx.lineTo(-66, -40); ctx.lineTo(-84, -14); ctx.lineTo(-128, -30);
+        ctx.bezierCurveTo(-150, -10, -160, 12, -140, 22); ctx.lineTo(-108, 12); ctx.lineTo(-92, 30); ctx.bezierCurveTo(-50, 22, -20, 34, 20, 26); ctx.bezierCurveTo(44, 22, 60, 18, 84, 4); ctx.closePath(); };
+    ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 6; p(); ctx.stroke(); ctx.fillStyle = lg(ctx, 0, -40, 0, 34, [[0, '#e8483a'], [0.55, '#c0261e'], [1, '#7c1412']]); p(); ctx.fill();
+    ctx.strokeStyle = 'rgba(90,12,12,0.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-120, 0); ctx.quadraticCurveTo(-70, -8, -30, 6); ctx.moveTo(-50, -14); ctx.quadraticCurveTo(-10, -4, 40, -2); ctx.moveTo(-20, 16); ctx.quadraticCurveTo(20, 10, 56, 8); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,196,176,0.45)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-112, -16); ctx.quadraticCurveTo(-96, -20, -84, -10); ctx.moveTo(0, -18); ctx.quadraticCurveTo(24, -16, 44, -8); ctx.stroke();
+    ctx.fillStyle = '#9c1c18'; ctx.strokeStyle = '#3a0c0a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(92, 6, 12, 9, 0.3, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(100, 0); ctx.lineTo(116, -6); ctx.lineTo(114, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+}
+// the curling ribbon: K = the knot, E = the free end, u = how far it has slid and uncurled (0..1)
+function pv3fRibbonPts(K, E, u, t, sc = 1) {
+    const n = 140, pts = [], loops = lerp(4.2, 3.0, u), L = Math.hypot(E[0] - K[0], E[1] - K[1]), bx = (E[1] - K[1]) / L, by = -(E[0] - K[0]) / L;
+    for (let i = 0; i <= n; i++) { const v = i / n, ph = v * loops * TAU - 0.6 - t * 0.9 * (1 - u), A = sc * (46 - 10 * u) * Math.sin(Math.PI * Math.pow(v, 0.8)) * (0.55 + 0.45 * v) + 6;
+        const bulge = Math.sin(Math.PI * v) * (70 - 30 * u) * sc;
+        pts.push({ x: lerp(K[0], E[0], v) + bx * bulge + A * Math.cos(ph), y: lerp(K[1], E[1], v) + by * bulge + A * 0.42 * Math.sin(ph), sh: Math.sin(ph) }); }
+    return pts;
+}
+function pv3fRibbon(ctx, pts, w, o = {}) {
+    // its shadow on the cloth, then the satin strip (a twisted ribbon: the sheen follows the curl)
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(50,20,14,0.22)'; ctx.lineWidth = w + 4; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x + 7, p.y + 12) : ctx.moveTo(p.x + 7, p.y + 12)); ctx.stroke();
+    for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], k = 0.5 + 0.5 * b.sh, ww = w * (0.45 + 0.55 * Math.abs(Math.cos(Math.atan2(b.y - a.y, b.x - a.x))));
+        ctx.strokeStyle = '#4a0a08'; ctx.lineWidth = ww + 3; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], k = 0.5 + 0.5 * b.sh, ww = w * (0.45 + 0.55 * Math.abs(Math.cos(Math.atan2(b.y - a.y, b.x - a.x))));
+        ctx.strokeStyle = ttHex(mix(mix('#8a1410', '#d8281e', k), '#ff8a76', Math.pow(k, 6) * 0.7)); ctx.lineWidth = ww; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    ctx.restore();
+}
+shot(PV3F_T.ribbon, PV3F_T.band, (ctx, lt, t, dur) => {
+    const u = easeInOut(clamp(lt / dur), 2), warm = 0.5, cam = camAt(lt, [[0, { x: 60, y: 0, z: 1.04, r: 0 }], [dur, { x: 0, y: 0, z: 1, r: 0 }, v => v]]);
+    // the ribbon slides on the kicks: little jerks along an eased path
+    const jerk = pv3fEnv(PV3F_KICK, t, 0.02, 0.12) * 0.04, uu = clamp(u + jerk * (1 - u));
+    pv3PartyBg(ctx, cam, t, 'pv3f7bg', { warm, blur: 10, depth: 0.45, dy: -640, sc: 1.5, room: { guests: [0, 1, 2] } });
+    // low over the cloth: the table plane magnified, the scrap and the ribbon drawn at that scale
+    layer(ctx, { x: cam.x, y: 150 + cam.y, z: 1.3 * cam.z, r: 0 }, 1, () => ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000, edge: 2600 }));
+    ctx.fillStyle = lg(ctx, 0, 0, 0, 560, [[0, 'rgba(10,8,14,0.35)'], [1, 'rgba(10,8,14,0)']]); ctx.fillRect(0, 0, W, 560);
+    const sx = 905 - cam.x * 0.6, K = [sx - 100 * 2.5, 812], E0 = [K[0] - 150, 860], E = [lerp(E0[0], PV3F_BAND.x, uu), lerp(E0[1], PV3F_BAND.y, uu)];
+    pv3fScrap(ctx, sx, 800, 2.5, -1);
+    pv3fRibbon(ctx, pv3fRibbonPts(K, E, uu, t, 1.7), 24);
+    ptConfetti(ctx, t, { n: 12, seed: 919, warm, area: [0, 600, W, 1300], a: 0.85 });
+    bd2Light(ctx, '#8c8c9c', [{ x: 700, y: 400, r: 1300, c: '#ffc078', k: 0.55 * bd2Flick(t, 5, 0.7) }, { x: 300, y: 1100, r: 700, c: '#ffd8b0', k: 0.25 }], { bloom: false });
+    // the frame drains to grey around the red in the last 0.3 s, as at 12.9 s
+    const dz = pv3fSt(lt, dur - 0.32, dur - 0.04); if (dz > 0) { pvDesat(ctx, 0.7 * dz); ctx.globalAlpha = dz; pv3fRibbon(ctx, pv3fRibbonPts(K, E, uu, t, 1.7), 24); ctx.globalAlpha = 1; }
+}, { post: { grade: 'rgba(150,150,180,0.16)', vig: 0.92, grain: 0.08, bloom: 0.06 }, name: 'F7 hook B: the red ribbon slides across the tablecloth' });
+
+// ============================================================================ F8 · MATCH CUT: the wristband on his swinging wrist; we follow him (30.462-31.385)
+// From behind, close: the friend walks away from us into the bright dust, his left arm (screen left) swinging; the faded
+// red wristband sits where the ribbon's end lay. He steps on the kicks and draws ahead of us: the frame widens to his
+// whole back, the pack, the curls, and the glare he walks into.
+// the friend from behind. Local units: origin = the centre of the back of his head; the band's wrist at (-250, 840).
+function pv3fBackFriend(ctx, t, o) {
+    const s = o.s, P = PW_FRIEND, S = pwDusted(PW_SKIN_FRIEND, 0.3), jc = P.sleeve, ink = '#1c1610', ph = o.ph || 0, sw = Math.sin(ph), rim = o.rim ?? 0.8;
+    ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const neckY = 150, hipX = 6 * sw;
+    // legs: olive trousers, one forward, one pushing back (its knee bent, the heel up)
+    for (const sd of [-1, 1]) { const f = sd * sw, kx = sd * 88 + hipX, ky = neckY + 1150 - 50 * f, fx = sd * 86 + hipX, fy = neckY + 1540 - 150 * Math.max(0, f) + 30 * Math.max(0, -f);
+        ctx.fillStyle = ink; b5Cap(ctx, sd * 95 + hipX, neckY + 800, 96, kx, ky, 78, 4); ctx.fill(); b5Cap(ctx, kx, ky, 76, fx, fy, 64 - 10 * Math.max(0, f), 4); ctx.fill();
+        const c = pwHex('#4e5440', '#000000', 0.1 + 0.2 * Math.max(0, f)); ctx.fillStyle = lg(ctx, sd * 95 - 90, 0, sd * 95 + 90, 0, [[0, pwHex(c, '#000', 0.3)], [0.4, c], [1, pwHex(c, '#000', 0.4)]]);
+        b5Cap(ctx, sd * 95 + hipX, neckY + 800, 96, kx, ky, 78); ctx.fill(); b5Cap(ctx, kx, ky, 76, fx, fy, 64 - 10 * Math.max(0, f)); ctx.fill();
+        // the boot: the heel of the back foot lifts and shows its sole
+        const bk = Math.max(0, -f); ctx.fillStyle = '#2a2018'; ctx.beginPath(); ctx.ellipse(fx, fy + 40, 70 - 14 * Math.max(0, f), 46 + 30 * bk, 0, 0, TAU); ctx.fill(); if (bk > 0.1) { ctx.fillStyle = col('#4a3a2c', bk); ctx.beginPath(); ctx.ellipse(fx, fy + 60, 56, 30 * bk, 0, 0, TAU); ctx.fill(); }
+        ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(kx - 40, ky - 10); ctx.quadraticCurveTo(kx, ky + 14, kx + 40, ky - 10); ctx.stroke(); }
+    // the jacket's back: shoulders, the yoke, the centre seam, the hem over the belt
+    const back = () => { ctx.beginPath(); ctx.moveTo(-96, neckY - 10); ctx.bezierCurveTo(-170, neckY + 10, -250, neckY + 30, -262, neckY + 110); ctx.bezierCurveTo(-262, neckY + 400, -214, neckY + 640, -226, neckY + 880);
+        ctx.quadraticCurveTo(0, neckY + 900, 226, neckY + 880); ctx.bezierCurveTo(214, neckY + 640, 262, neckY + 400, 262, neckY + 110); ctx.bezierCurveTo(250, neckY + 30, 170, neckY + 10, 96, neckY - 10); ctx.closePath(); };
+    ctx.strokeStyle = ink; ctx.lineWidth = 7; back(); ctx.stroke();
+    ctx.fillStyle = lg(ctx, -270, 0, 270, 0, [[0, pwHex(jc, '#000', 0.35)], [0.25, pwHex(jc, '#000', 0.08)], [0.55, jc], [1, pwHex(jc, '#000', 0.45)]]); back(); ctx.fill();
+    ctx.save(); back(); ctx.clip(); ctx.strokeStyle = col('#ffe2a8', 0.4 * rim); ctx.lineWidth = 16; back(); ctx.stroke(); ctx.restore();
+    ctx.save(); back(); ctx.clip();
+    ctx.strokeStyle = 'rgba(20,24,12,0.4)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-250, neckY + 170); ctx.quadraticCurveTo(0, neckY + 200, 250, neckY + 170); ctx.moveTo(0, neckY + 200); ctx.lineTo(4, neckY + 880); ctx.stroke();
+    ctx.fillStyle = 'rgba(20,24,12,0.28)'; ctx.fillRect(-260, neckY + 820, 520, 70);
+    ctx.fillStyle = col('#e6dcc0', 0.16); for (let i = 0; i < 60; i++) { const q = hash(i * 7.1), w2 = hash(i * 3.3); ctx.beginPath(); ctx.arc(-240 + 480 * q, neckY + 40 + 300 * w2 * w2, 2 + 3 * hash(i), 0, TAU); ctx.fill(); }
+    // folds pulled by the walk
+    ctx.strokeStyle = 'rgba(20,24,12,0.3)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-200, neckY + 700 + 20 * sw); ctx.quadraticCurveTo(-120, neckY + 650, -60, neckY + 690 - 20 * sw); ctx.moveTo(200, neckY + 700 - 20 * sw); ctx.quadraticCurveTo(120, neckY + 650, 60, neckY + 690 + 20 * sw); ctx.stroke();
+    ctx.restore();
+    // the pack: a worn canvas rucksack, a lid with two buckled straps, a front pocket; its straps run over the shoulders
+    const pk = '#5c5a42', pack = (g = 0) => { ctx.beginPath(); ctx.roundRect(-178 - g, neckY + 90 - g, 356 + 2 * g, 560 + 2 * g, 60 + g); };
+    ctx.fillStyle = 'rgba(10,8,4,0.35)'; ctx.beginPath(); ctx.roundRect(-176, neckY + 110, 370, 570, 60); ctx.fill();
+    ctx.fillStyle = ink; pack(5); ctx.fill(); ctx.fillStyle = lg(ctx, -180, 0, 180, 0, [[0, pwHex(pk, '#000', 0.3)], [0.4, pk], [1, pwHex(pk, '#000', 0.42)]]); pack(); ctx.fill();
+    ctx.save(); pack(); ctx.clip();
+    ctx.fillStyle = pwHex(pk, '#000', 0.12); ctx.beginPath(); ctx.roundRect(-182, neckY + 70, 364, 190, 50); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-178, neckY + 258); ctx.quadraticCurveTo(0, neckY + 272, 178, neckY + 258); ctx.stroke();
+    ctx.fillStyle = pwHex(pk, '#000', 0.2); ctx.beginPath(); ctx.roundRect(-130, neckY + 380, 260, 230, 30); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.strokeStyle = 'rgba(230,220,190,0.25)'; ctx.setLineDash([9, 7]); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-118, neckY + 392, 236, 206, 24); ctx.stroke(); ctx.setLineDash([]);
+    for (const sx of [-70, 70]) { ctx.fillStyle = '#3e3c2c'; ctx.fillRect(sx - 16, neckY + 120, 32, 300); ctx.fillStyle = '#8a8670'; ctx.fillRect(sx - 20, neckY + 300, 40, 26); ctx.fillStyle = '#2a281e'; ctx.fillRect(sx - 12, neckY + 306, 24, 14); }
+    ctx.fillStyle = col('#e6dcc0', 0.22); ctx.fillRect(-180, neckY + 90, 360, 40);
+    ctx.restore();
+    for (const sd of [-1, 1]) { ctx.strokeStyle = ink; ctx.lineWidth = 52; ctx.beginPath(); ctx.moveTo(sd * 120, neckY + 110); ctx.quadraticCurveTo(sd * 150, neckY + 20, sd * 210, neckY + 40); ctx.stroke(); ctx.strokeStyle = '#46442f'; ctx.lineWidth = 42; ctx.stroke(); }
+    // neck, ears and the back of his head: tight black curls with faded sides, a little skin at the nape
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.roundRect(-66, 40, 132, 130, 30); ctx.fill(); ctx.fillStyle = lg(ctx, -60, 0, 60, 0, [[0, S.dark], [0.4, S.base], [1, pwHex(S.base, S.dark, 0.6)]]); ctx.beginPath(); ctx.roundRect(-60, 44, 120, 124, 26); ctx.fill();
+    ctx.fillStyle = 'rgba(30,14,8,0.35)'; ctx.beginPath(); ctx.ellipse(0, 70, 40, 18, 0, 0, TAU); ctx.fill();
+    // the collar: a stand collar round the neck
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.moveTo(-104, neckY + 4); ctx.quadraticCurveTo(-90, 108, -62, 104); ctx.quadraticCurveTo(0, 116, 62, 104); ctx.quadraticCurveTo(90, 108, 104, neckY + 4); ctx.quadraticCurveTo(0, neckY + 26, -104, neckY + 4); ctx.fill();
+    ctx.fillStyle = pwHex(jc, '#000', 0.12); ctx.beginPath(); ctx.moveTo(-96, neckY); ctx.quadraticCurveTo(-84, 114, -60, 110); ctx.quadraticCurveTo(0, 122, 60, 110); ctx.quadraticCurveTo(84, 114, 96, neckY); ctx.quadraticCurveTo(0, neckY + 20, -96, neckY); ctx.fill();
+    for (const sd of [-1, 1]) { ctx.save(); ctx.translate(sd * 104, 8); ctx.scale(sd, 1); ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(6, 0, 30, 44, 0.15, 0, TAU); ctx.fill(); ctx.fillStyle = lg(ctx, -20, 0, 30, 0, [[0, S.dark], [0.6, S.base], [1, S.light]]); ctx.beginPath(); ctx.ellipse(6, 0, 26, 40, 0.15, 0, TAU); ctx.fill();
+        ctx.strokeStyle = col(S.dark, 0.6); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(10, -2, 15, -1.2, 1.5); ctx.stroke(); ctx.restore(); }
+    const head = () => { ctx.beginPath(); ctx.ellipse(0, -4, 112, 132, 0, 0, TAU); };
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(0, -4, 118, 138, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = lg(ctx, -110, 0, 110, 0, [[0, '#0e0a08'], [0.5, '#1e1612'], [1, '#0c0808']]); head(); ctx.fill();
+    ctx.save(); head(); ctx.clip();
+    // the faded sides and nape: skin showing through short hair
+    ctx.fillStyle = lg(ctx, 0, 40, 0, 136, [[0, 'rgba(70,44,30,0)'], [1, col(S.dark, 0.85)]]); ctx.fillRect(-120, 40, 240, 100);
+    const r = rngFrom(4729); for (let i = 0; i < 260; i++) { const a = r() * TAU, rr = Math.sqrt(r()), x = Math.cos(a) * 104 * rr, y = -4 + Math.sin(a) * 124 * rr; if (y > 70 && Math.abs(x) < 60) continue;
+        ctx.strokeStyle = r() < 0.5 ? 'rgba(70,52,40,0.5)' : 'rgba(0,0,0,0.5)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(x, y, 4 + 3 * r(), r() * TAU, r() * TAU + 3.6); ctx.stroke(); }
+    ctx.restore();
+    // the arms: the left (screen left) with the rolled sleeve, the bare forearm and the band, swinging
+    const arm = (sd, a0, band) => {
+        const g = pv3fArmGeo(sd, a0);
+        pwSleeve(ctx, jc, g.el[0], g.el[1], 48, g.sh[0], g.sh[1], 60, sd, { roll: true, dust: 0.4, seed: 30 + sd });
+        pwForearm(ctx, S, g.el[0] + Math.cos(g.fa) * 40, g.el[1] + Math.sin(g.fa) * 40, 40, g.wr[0], g.wr[1], 30, sd, 0.3);
+        b5Hand(ctx, { x: g.wr[0] - Math.cos(g.fa) * 10, y: g.wr[1] - Math.sin(g.fa) * 10, ang: g.fa - sd * 0.1, s: 0.66 * g.fsh, flip: sd < 0, skin: S, curl: [0.62, 0.58, 0.54, 0.5], tcurl: 0.5, tang: 0.7, spread: -0.6 });
+        ctx.strokeStyle = col('#ffe2a8', 0.3 * rim); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(g.sh[0] + sd * 58, g.sh[1] + 20); ctx.lineTo(g.el[0] + sd * 46, g.el[1]); ctx.stroke();
+        if (band) pwWristband(ctx, g.wr[0], g.wr[1], 64, g.fa, { t, dust: 0.35, knot: 0.45, len: 0.55 });
+        return g.wr;
+    };
+    const wl = arm(-1, 0.55 * sw, true); arm(1, -0.55 * sw, false);
+    ctx.restore();
+    // a gold rim from the glare ahead: a soft halo round the head and shoulders
+    if (rim > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, o.x, o.y - 40 * s, 200 * s, '#fff0c8', 0.22 * rim); glow(ctx, o.x - 240 * s, o.y + 260 * s, 120 * s, '#ffe4b0', 0.16 * rim); glow(ctx, o.x + 240 * s, o.y + 260 * s, 120 * s, '#ffe4b0', 0.16 * rim); ctx.restore(); }
+    return [o.x + wl[0] * s, o.y + wl[1] * s];
+}
+// the arm: a0 > 0 swings it back toward us (the hand comes out and down), a0 < 0 forward (up, foreshortened)
+function pv3fArmGeo(sd, a0) {
+    const neckY = 150, sh = [sd * 226, neckY + 112], La = 300, Lf = 280, sa = Math.PI / 2 - sd * (0.02 + 0.3 * Math.max(0, a0)), fsh = 1 - 0.45 * Math.max(0, -a0) + 0.08 * Math.max(0, a0);
+    const el = [sh[0] + Math.cos(sa) * La * (1 - 0.22 * Math.max(0, -a0)), sh[1] + Math.sin(sa) * La * (1 - 0.22 * Math.max(0, -a0))], fa = sa + sd * (0.2 - 0.25 * a0);
+    return { sh, el, fa, fsh, wr: [el[0] + Math.cos(fa) * Lf * fsh, el[1] + Math.sin(fa) * Lf * fsh] };
+}
+const PV3F_WR0 = pv3fArmGeo(-1, 0).wr;
+// where the friend is in F8 at a time (the band lands on PV3F_BAND on frame 0)
+function pv3fF8Pose(lt, dur) {
+    const u = easeIn(clamp(lt / dur), 1.4), s = lerp(1.6, 0.85, u), ph = (lt / BM.beat) * Math.PI, dip = pv3fEnv(PV3F_KICK, PV3F_T.band + lt, 0.03, 0.12);
+    return { s, ph, x: lerp(PV3F_BAND.x - PV3F_WR0[0] * 1.6, 560, u), y: lerp(PV3F_BAND.y - PV3F_WR0[1] * 1.6, 330, u) + 24 * dip * s };
+}
+shot(PV3F_T.band, PV3F_T.run, (ctx, lt, t, dur) => {
+    const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1, r: 0 }], [dur, { x: 0, y: -10, z: 1.02, r: 0 }, v => v]]);
+    // the glare: inside the dust, the sun low ahead of him (gold, not grey: it is the last of the memory's warm light)
+    layer(ctx, cam, 0.6, () => pwWarDustScene(ctx, t, { clear: 0.55, part: 'back' }));
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,190,110,0.5)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    glow(ctx, 640, 560, 520, '#fff0c8', 0.45);
+    const P0 = pv3fF8Pose(lt, dur);
+    { const c = pooled('pv3f8fig', W, H), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
+        layer(x, cam, 1, () => pv3fBackFriend(x, t, { x: P0.x, y: P0.y, s: P0.s, ph: P0.ph, rim: 0 }));
+        // backlit: the figure falls toward a warm dark, more as he walks into the glare; the edges catch the gold
+        x.globalCompositeOperation = 'source-atop'; x.fillStyle = `rgba(48,32,20,${lerp(0.35, 0.62, clamp(lt / dur))})`; x.fillRect(0, 0, W, H);
+        x.fillStyle = rg(x, 640, 520, 0, 900, [[0, 'rgba(255,214,150,0.32)'], [1, 'rgba(255,214,150,0)']]); x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'blur(10px)'; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35; ctx.drawImage(c, 0, 0); ctx.restore();
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c, 0, 0); ctx.restore();
+        layer(ctx, cam, 1, () => pv3fBackFriendBand(ctx, t, P0)); }
+    soft(ctx, 'pv3f8front', 1.5, x => pwWarDustScene(x, t, { clear: 0.55, part: 'front' }), 0.5);
+    bd2Light(ctx, '#a89070', [{ x: 640, y: 560, r: 1300, c: '#fff0d0', k: 0.7 }, { x: 200, y: 1500, r: 900, c: '#ffc890', k: 0.3 }], { bloom: false });
+    // the red stays: for the first frames everything else is grey, then the colour comes back up
+    const dz = 1 - pv3fSt(lt, 0.04, 0.3); if (dz > 0) { pvDesat(ctx, 0.7 * dz); layer(ctx, cam, 1, () => { const P = pv3fF8Pose(lt, dur); ctx.globalAlpha = dz; const w = pv3fBackFriendBand(ctx, t, P); ctx.globalAlpha = 1; }); }
+}, { post: { grade: 'rgba(255,190,120,0.18)', vig: 0.9, grain: 0.08, bloom: 0.12 }, name: 'F8 match cut: the wristband on his swinging wrist; we follow him into the dust' });
+// redraw only the band (for the colour hold across the cut)
+function pv3fBackFriendBand(ctx, t, P) {
+    const g = pv3fArmGeo(-1, 0.55 * Math.sin(P.ph));
+    ctx.save(); ctx.translate(P.x, P.y); ctx.scale(P.s, P.s); pwWristband(ctx, g.wr[0], g.wr[1], 64, g.fa, { t, dust: 0.35, knot: 0.45, len: 0.55 }); ctx.restore();
+    return [P.x + g.wr[0] * P.s, P.y + g.wr[1] * P.s];
+}
+
+// ============================================================================ F9 · the beat-cut run (31.385-33.231): present and past on every second beat
+// a 31.385 the guests clap (the clap of the track lands on their hands) | b 31.846 the street burns | c 32.308 firelight on
+// the father's face in the room | d 32.769 Mia laughing, her face exactly where the friend's face will be at 33.231
+const PV3F_FRIEND_FACE = { cx: 548, cy: 820, s: 1.62 };
+shot(PV3F_T.run, PV3F_T.r2, (ctx, lt, t, dur) => {
+    const cam = camAt(lt, [[0, { x: -20, y: 0, z: 1.0, r: 0.01 }], [dur, { x: 20, y: -10, z: 1.06, r: 0.004 }, v => v]]);
+    pv3PartyBg(ctx, cam, t, 'pv3f9abg', { warm: 0.85, blur: 1.6, depth: 1, dx: -342, dy: 190, sc: 1.9, room: { guests: [1, 2, 3] } });
+    soft(ctx, 'pv3f9aconf', 3, x => ptConfetti(x, t, { n: 22, seed: 5151, warm: 0.9, a: 0.9 }));
+    bd2Light(ctx, '#9a8a8a', [{ x: 300, y: 600, r: 1300, c: '#ffc890', k: 0.6 }, { x: 700, y: 1500, r: 900, c: '#ffb070', k: 0.3 * bd2Flick(t, 5, 0.7) }], { bloom: false });
+    flash(ctx, 0.25 * Math.exp(-lt / 0.06), '255,230,190');
+}, { post: { grade: 'rgba(255,170,100,0.16)', vig: 0.9, grain: 0.08, bloom: 0.12 }, name: 'F9a the guests clap' });
+shot(PV3F_T.r2, PV3F_T.r3, (ctx, lt, t, dur) => {
+    const cam = camAt(lt, [[0, { x: -40, y: -120, z: 1.32, r: -0.01 }], [dur, { x: 20, y: -130, z: 1.4, r: 0 }, v => v]]);
+    layer(ctx, cam, 1, () => pv3fNightStreet(ctx, t));
+    pwWarAsh(ctx, t, { n: 60, seed: 4343, k: 0.9, wind: 60, embers: 4, calm: 1 });
+    const L = PV3F_FLAMES.map((p, i) => { const q = bd2Scr(cam, 1, p[0], p[1]); return { x: q[0], y: q[1] + 40, r: 640, c: '#ff8a3a', k: 0.6 * bd2Flick(t, i + 2, 1.5) }; });
+    bd2Light(ctx, '#6a6a96', L, { bloom: false });
+    flash(ctx, 0.3 * Math.exp(-lt / 0.07), '255,140,60');
+}, { post: { grade: 'rgba(255,110,50,0.2)', vig: 0.95, grain: 0.085, bloom: 0.22 }, name: 'F9b the street burns' });
+const PV3F_F9C_DAD = [[0, { browIn: 0.85, browUp: 0.7, wide: 0.55, pupil: 0.75, open: 1.2, jaw: 0.14, sweat: 0.5, pallor: 0.25, lookX: -0.25, lookY: 0.05, yaw: -0.16, pitch: -0.02, nostril: 0.6 }],
+    [0.2, { lookX: -0.12, yaw: -0.12, jaw: 0.18 }, { shape: 'settle' }]];
+shot(PV3F_T.r3, PV3F_T.r4, (ctx, lt, t, dur) => {
+    const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.04, r: 0 }], [dur, { x: 0, y: 6, z: 1.1, r: 0 }, v => v]]), F = PV3F_FACE, fk = bd2Flick(t, 3, 1.8);
+    pv3PartyBg(ctx, cam, t, 'pv3f9cbg', { warm: 0.3, blur: 9, depth: 0.45, dy: -240, sc: 1.35, room: { guests: [0, 1, 2, 3] } });
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, -60, 1200, 900, '#ff6a20', 0.35 * fk); ctx.restore();
+    stCU(ctx, cam, { P: PT_DAD, ex: azEx(PV3F_F9C_DAD, lt, []), Lt: Object.assign({}, PV3F_LT.fireOnDad, { k: PV3F_LT.fireOnDad.k * (0.9 + 0.25 * (fk - 1) * 4) }), t, cx: F.cx, cy: F.cy, s: F.s, twist: F.twist, lean: 0, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 14), breathK: 2 });
+    pwWarAsh(ctx, t, { n: 16, seed: 777, k: 0.8, wind: 50, embers: 6, avoid: [[F.cx, F.cy - 80, 250, 300]] });
+    bd2Light(ctx, '#3a4258', [{ x: -40, y: 1100, r: 1400, c: '#ff8a3a', k: 0.9 * fk }, { x: 900, y: 300, r: 1100, c: '#8aa0d0', k: 0.4 }], { bloom: false });
+}, { post: { grade: 'rgba(255,120,60,0.14)', vig: 0.95, grain: 0.085, bloom: 0.12 }, name: 'F9c firelight on his face in the room' });
+const PV3F_F9D_MIA = [[0, { smile: 1, cheek: 0.75, jaw: 0.28, squint: 0.45, browUp: 0.55, lookX: 0.1, lookY: 0.05, yaw: 0.08, pitch: -0.06, roll: 0.06 }],
+    [0.16, { jaw: 0.34, pitch: -0.1, roll: 0.09, squint: 0.55 }, { shape: 'settle' }], [0.3, { jaw: 0.22, pitch: -0.05 }], [0.44, { jaw: 0.3, lookX: 0, yaw: 0.04 }]];
+shot(PV3F_T.r4, PV3F_T.look, (ctx, lt, t, dur) => {
+    const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: 0, y: 0, z: 1.03, r: 0 }, v => v]]), F = PV3F_FRIEND_FACE, cf = bd2Flick(t, 3, 1);
+    pv3PartyBg(ctx, cam, t, 'pv3f9dbg', { warm: 1, blur: 8, depth: 0.45, dy: -200, sc: 1.4, room: { guests: [0, 1, 2] } });
+    stCU(ctx, cam, { P: PT_MIA, ex: azEx(PV3F_F9D_MIA, lt, []), Lt: Object.assign({}, PT_LT.partyR, { k: 1.06 + 0.2 * (cf - 1) }), t, cx: F.cx, cy: F.cy - 95 + 8 * pv3fBounce(t, 1), s: 1.5, twist: 0.1, lean: 0.01, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 12), breathK: 1.2 });
+    soft(ctx, 'pv3f9dconf', 4, x => ptConfetti(x, t, { n: 16, seed: 616, warm: 1, a: 0.85 }));
+    glow(ctx, 200, 1600, 800, '#ffb060', 0.2 * cf);
+}, { post: { grade: 'rgba(255,170,90,0.26)', vig: 0.85, grain: 0.07, bloom: 0.16 }, name: 'F9d Mia laughing (where the friend\'s face will be)' });
+
+// ============================================================================ F10 · MATCH CUT: the friend's last look back (33.231-35.077)
+// The same place as Mia's face. He has turned round in the dust, the low sun behind him, a gold rim on his curls and
+// shoulders. He smiles, the lopsided warm smile; on 33.692 his hand comes up, open, fingers together, the wristband on
+// it; he holds it. From 34.4 the dust closes over him and he is gone.
+const PV3F_F10_F = [[0, { smile: 0.5, cheek: 0.35, browUp: 0.35, lookX: 0.25, lookY: 0.05, yaw: 0.22, pitch: 0.02, roll: 0.02 }],
+    [0.32, { smile: 0.78, cheek: 0.62, squint: 0.22, browUp: 0.4, lookX: 0.02, lookY: 0, yaw: 0.06, roll: -0.03 }, { shape: 'settle' }],
+    [0.5, { browUp: 0.55, smile: 0.82, jaw: 0.06 }],
+    [1.0, { smile: 0.72, cheek: 0.55, browUp: 0.3, pitch: 0.06, squint: 0.3 }, { shape: 'settle' }],
+    [1.25, { blink: 1 }, { shape: 'snap' }], [1.36, { blink: 0, smile: 0.7, pitch: 0.03 }],
+    [1.8, { smile: 0.66, lookY: 0.04 }]];
+function pv3fF10Arm(lt) {
+    const up = pv3fSt(lt, PT_BB(18, 1) - PV3F_T.look - 0.12, PT_BB(18, 1) - PV3F_T.look + 0.3), wv = 0.04 * Math.sin(lt * 5) * up;
+    return { hand: [lerp(300, 430, up), lerp(640, -60, up)], ang: lerp(1.6, -1.2 + wv, up), curl: [0.1, 0.1, 0.12, 0.16].map(c => lerp(0.4, c, up)), tcurl: lerp(0.3, 0.15, up), tang: 0.55, bend: 1 };
+}
+shot(PV3F_T.look, PV3F_T.hand, (ctx, lt, t, dur) => {
+    const cam = camAt(lt, [[0, { x: 0, y: 0, z: 1.0, r: 0 }], [dur, { x: -10, y: -20, z: 1.08, r: 0 }, v => v]]), F = PV3F_FRIEND_FACE, close = pv3fSt(lt, 1.15, 1.8);
+    layer(ctx, cam, 0.6, () => pwWarDustScene(ctx, t, { clear: 0.8, part: 'back', calm: 0.6 }));
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,170,80,0.65)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    // the sun low behind him, right of his head
+    glow(ctx, 760, 520, 700, '#ffd8a0', 0.5); glow(ctx, 760, 520, 220, '#fff4d8', 0.6);
+    stCU(ctx, cam, { P: PW_FRIEND, ex: azEx(PV3F_F10_F, lt, []), Lt: PV3F_LT.sunset, t, cx: F.cx, cy: F.cy + 4 * Math.sin(lt * 2.2), s: F.s, twist: -0.08, lean: -0.01, armL: null, armR: pv3fF10Arm(lt), breath: 0.5 + 0.5 * Math.sin(lt * 4), breathK: 0.8 });
+    // the gold rim: light wrapping round the head and shoulders from behind
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, F.cx + 150, F.cy - 220, 260, '#ffdca0', 0.3); glow(ctx, F.cx - 280, F.cy + 380, 240, '#ffd090', 0.14); ctx.restore();
+    pwWarAsh(ctx, t, { n: 40, seed: 2121, k: 0.7, wind: 18, embers: 0.6, calm: 0.5, pale: 1, avoid: [[F.cx, F.cy - 60, 240, 300]] });
+    bd2Light(ctx, '#8a6e5a', [{ x: 760, y: 520, r: 1400, c: '#ffe0b0', k: 0.75 }, { x: 300, y: 1500, r: 1000, c: '#ffb878', k: 0.3 }], { bloom: false });
+    // the dust closes: drifting veils pass in front and thicken until only the glow is left
+    if (close > 0) { ctx.fillStyle = col('#d8b888', 0.85 * close); ctx.fillRect(0, 0, W, H);
+        pwWarDrift(ctx, t, { y: 900, h: 1800, a: 0.8 * close, n: 6, seed: 991, speed: 90, lumpy: 2, col: '#e6cc9c', colM: '#c4a678', colD: '#a08460', scale: 1.8, x0: -600, x1: 1700 });
+        glow(ctx, 760, 520, 600, '#fff0d0', 0.4 * close); }
+}, { post: { grade: 'rgba(255,190,110,0.22)', vig: 0.86, grain: 0.07, bloom: 0.2 }, name: 'F10 match cut: the friend\'s last look back in the dust, gold rim, the hand raised' });
