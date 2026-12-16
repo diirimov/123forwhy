@@ -388,7 +388,7 @@ LB.nebetPF3 = function (tt) {
     const w = LB.walk(tt, 27.36, 0.33, 100, { arm: 0 }), T = LB.TY3, B = LB.B3;
     const sh = () => { const K = HU.skel(C4.tiy, HU.pose(LB.tiyPF3(tt)), tt); return LB.toFig(B.x, B.y, B.s)([T.x + (K.S.shL[0] + 6) * T.s, T.y + (K.S.shL[1] + 8) * T.s]); };
     return { fd: 1, yaw: 0.26, x: w.x, hipY: w.hipY, lean: 0.1, legL: w.legL, legR: w.legR,
-        armR: { w: sh, hand: 'open', bend: -1, front: true, pin: true, ha: 0.5 },
+        armR: { w: sh, hand: 'open', bend: 1, front: true, pin: true, ha: 0.5 },
         armL: { w: K => P4.add(K.face.mouth, [2, 60]), hand: 'cover', bend: 1, front: true, fsU: 0.62, fsF: 0.86 },
         head: { ex: { yaw: 0.3, pitch: 0.1, browIn: 0.95, browUp: 0.85, lookX: 0.5, lookY: 0.2, squint: 0.2, tear: 0.5 } } };
 };
@@ -453,7 +453,7 @@ LB.nebetPF3b = function (tt) {
     const arm = [N.x + (wr[0] + 4) * N.s, N.y + (wr[1] + 74) * N.s], reach = LB.ramp(tt, 28.24, LB.TOUCH), F = LB.toFig(B.x, B.y, B.s);
     const tg = P4.add(F(arm), [-120 * (1 - reach), 150 * (1 - reach)]);
     return { fd: 1, yaw: 0.26, lean: 0.06 + 0.06 * reach, bend: 0.04, shrug: 0.1,
-        armR: { w: () => tg, hand: HU.handBlend('relax', 'cup', reach), bend: -1, front: true, pin: true, ha: 0.2 + 0.4 * reach },
+        armR: { w: () => tg, hand: HU.handBlend('relax', 'cup', reach), bend: 1, front: true, pin: true, ha: 0.2 + 0.4 * reach },
         armL: { w: K2 => P4.add(K2.face.chin, [-10, 70]), hand: 'fist', bend: 1, front: true, fsU: 0.7, fsF: 0.86 }, legL: { f: [-36, 0] }, legR: { f: [36, 0] },
         head: { ex: { yaw: 0.34, pitch: 0.1, browIn: 0.95, browUp: 0.85, lookX: 0.55, lookY: 0.1, squint: 0.25, tear: 0.6, press: 0.3 } } };
 };

@@ -309,10 +309,10 @@ GF.aaronPose = function (t) {
         armR: { w: [220, -840], hand: 'grip', bend: 1, front: true, ha: 0.15 }, armL: { w: [-190, -690], hand: 'open', bend: -1, ha: 0.4 },
         head: { ex: { yaw: 0.2, pitch: 0.02, browDown: 0.95, press: 0.9, lookY: 0.35, lookX: 0.5 } } };
     const strike = { fd: 1, yaw: 0.34, lean: 0.3, bend: 0.14, hipY: -410, legL: { f: [-92, 0] }, legR: { f: [92, 0] },
-        armR: { w: [190, -560], hand: 'grip', bend: -1, front: true, ha: -0.1 }, armL: { w: [-230, -600], hand: 'spread', bend: 1, ha: 0.3 },
+        armR: { w: [200, -570], hand: 'grip', bend: 1, front: true, ha: -0.1 }, armL: { w: [-230, -600], hand: 'spread', bend: 1, ha: 0.3 },
         head: { ex: { yaw: 0.24, pitch: 0.3, browDown: 1, jaw: 0.3, squint: 0.4, lookY: 0.6, lookX: 0.4 } } };
     const hold = Object.assign({}, strike, { lean: 0.26, hipY: -414, head: { ex: { yaw: 0.24, pitch: 0.22, browDown: 0.4, browUp: 0.3, jaw: 0.15, lookY: 0.45, lookX: 0.45 } } });
-    const look = Object.assign({}, strike, { lean: 0.06, bend: 0.06, hipY: -428, armR: { w: [176, -600], hand: 'grip', bend: -1, front: true }, armL: { w: [-150, -560], hand: 'open', bend: 1, ha: 0.2 },
+    const look = Object.assign({}, strike, { lean: 0.06, bend: 0.06, hipY: -428, armR: { w: [186, -600], hand: 'grip', bend: 1, front: true }, armL: { w: [-150, -560], hand: 'open', bend: 1, ha: 0.2 },
         head: { ex: { yaw: 0.12, pitch: -0.2, browUp: 0.9, browIn: 0.4, wide: 0.5, jaw: 0.2, lookY: -0.5, lookX: 0.35 } } });
     return HU.seq([[17.70, up], [18.18, coil], [18.30, strike], [18.5, hold], [18.95, look]], t);
 };
@@ -740,7 +740,7 @@ GF.mother4 = (() => {
     const base = { fd: -1, yaw: -0.36, lean: 0.0, hipY: -442, legL: { f: [-70, 0] }, legR: { f: [60, 0] } };
     const reach = Object.assign({}, base, { lean: -0.04, armL: { w: [-150, -930], hand: 'grip', bend: -1 }, armR: { w: [190, -920], hand: 'grip', bend: 1 },
         head: { ex: { yaw: -0.3, pitch: -0.3, lookX: -0.3, lookY: -0.75, browUp: 0.35 } } });
-    const yank = Object.assign({}, base, { lean: 0.08, hipY: -430, shrug: 0.3, armL: { w: [-210, -600], hand: 'grip', bend: 1 }, armR: { w: [190, -590], hand: 'grip', bend: -1 },
+    const yank = Object.assign({}, base, { lean: 0.08, hipY: -430, shrug: 0.3, armL: { w: [-270, -830], hand: 'grip', bend: -1 }, armR: { w: [250, -840], hand: 'grip', bend: 1 },
         head: { ex: { yaw: -0.36, pitch: -0.1, lookX: -0.5, lookY: -0.2, browUp: 0.6, browIn: 0.4 } } });
     const see = Object.assign({}, yank, { lean: -0.06, hipY: -440, shrug: 0.7, head: { dy: 4, ex: fear } });
     const wind = Object.assign({}, see, { lean: -0.14, twist: 0.12, hipY: -436, shrug: 0.4, legL: { f: [-60, 0] }, legR: { f: [80, 0] }, armL: { w: [30, -900], hand: 'grip', bend: -1 }, armR: { w: [280, -830], hand: 'grip', bend: 1 },
