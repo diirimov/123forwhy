@@ -370,7 +370,7 @@ shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
     // (the hand turns from pointing up into the pocket (-2.2) the short way round through "left" (-PI) to level: unwrap)
     const aFu = out <= 0 ? lerp(Math.PI / 2 - 0.05, -2.2, toP) : lerp(-2.2, -Math.PI + 0.04, out) + (0.3 * snapK + 0.26 * tip - 0.12 * knock - 0.1 * drop);
     const gripF = lerp(0.35, 1, pwSt(lt, 0.42, 0.56));
-    const armFR = { hand: wF, ang: aFu, hs: hsF, bend: -1, curl: [0.66, 0.72, 0.76, 0.8].map(c => lerp(0.35, c, gripF)), tcurl: lerp(0.25, 0.58, gripF), tang: 0.45, noBand: true, flip: false };
+    const armFR = { hand: wF, ang: aFu, hs: hsF, bend: -1, curl: [1.02, 1.08, 1.12, 1.16].map(c => lerp(0.35, c, gripF)), tcurl: lerp(0.25, 0.5, gripF), tang: lerp(0.45, 0.16, gripF), noBand: true, flip: false };
     // his half (after the snap: the bar's wrapped half; before it: the whole bar is drawn as the two halves end to end)
     const barA = sd => (H) => H.ang + (sd > 0 ? Math.PI : 0);   // the bar lies along the hand
     if (lt > 0.47) armFR.grip = (c, H) => { const g = pwGripPt(H), a = H.ang; pwChoc(c, g[0] + Math.cos(a) * (W / 2 - 18), g[1] + Math.sin(a) * (W / 2 - 18), a + Math.PI, W, { broken: -1 }); };
@@ -386,7 +386,7 @@ shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
     const wHome = [96 - 22 * sp + 16 * knockS - 8 * relax, 262 - 8 * snapK - 36 * home + 26 * relax - 6 * knockS], aHome = -0.04 - 0.28 * snapK - 0.26 * home + 0.2 * knockS + 0.1 * relax;
     const wS = took ? wHome : M(reach, [-300, 600], [wS0[0] - 26 * (1 - closeK), wS0[1] + 30 * (1 - reach)]);
     const aS = took ? aHome : lerp(Math.PI / 2 + 0.1, aS0, pwSt(lt, 0.66, 0.84));
-    const armSL = { hand: wS, ang: aS, hs: hsS, bend: 1, curl: [0.66, 0.72, 0.76, 0.8].map((c, i) => lerp(lerp(0.36, 0.3 + 0.04 * i, reach), c, closeK)), spread: 0, tcurl: lerp(0.25, lerp(0.2, 0.58, closeK), reach), tang: lerp(0.4, 0.5, reach), flip: true };
+    const armSL = { hand: wS, ang: aS, hs: hsS, bend: 1, curl: [1.02, 1.08, 1.12, 1.16].map((c, i) => lerp(lerp(0.36, 0.3 + 0.04 * i, reach), c, closeK)), spread: 0, tcurl: lerp(0.25, lerp(0.15, 0.5, closeK), reach), tang: lerp(0.4, lerp(0.5, 0.16, closeK), reach), flip: true };
     if (lt > 0.47) armSL.grip = (c, H) => { const g = took ? pwGripPt(H) : endS, a = took ? H.ang : aS0;
         if (!took && lt < 0.47 + 0.001) return; if (!took && out <= 0) return;
         pwChoc(c, g[0] + Math.cos(a) * (WS / 2 - 18), g[1] + Math.sin(a) * (WS / 2 - 18), a + Math.PI, WS, { broken: 1 }); };
