@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE TEN PLAGUES OF EGYPT — V2 final film</title></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script>
+<script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/eg_cast.js"></script><script src="../src/eg_body.js"></script><script src="../src/eg_actor.js"></script><script src="../src/eg_water.js"></script><script src="../src/eg_world.js"></script>
+<script src="../src/eg_props.js"></script><script src="../src/eg_creatures.js"></script><script src="../src/eg_sets2.js"></script><script src="../src/eg_fx2.js"></script>
+<script src="../src/eg_shots.js"></script><script src="../src/eg_shots2.js"></script><script src="../src/eg_shots3.js"></script>
+<script src="../src/eg4_paint.js"></script><script src="../src/eg4_human.js"></script><script src="../src/eg4_cast.js"></script>
+<script src="../src/eg4_beasts.js"></script><script src="../src/eg4_frogs.js"></script><script src="../src/eg4_world.js"></script><script src="../src/eg4_storm.js"></script>
+<script src="../src/eg4_qt.js"></script><script src="../src/eg4_qt2.js"></script><script src="../src/eg4_qt3.js"></script><script src="../src/eg4_qt4.js"></script>
+<script src="../src/eg5_live.js"></script><script src="../src/eg5_cast.js"></script>
+<script src="../src/eg5_s08_locusts.js"></script>
+<script>
+"use strict";
+let LC_; window.ready=(async()=>{for (const [n,u] of [["Cinzel","../assets/fonts/Cinzel-VF.ttf"],["Inter","../assets/fonts/Inter-VF.ttf"]]){const f=new FontFace(n,`url(${u})`,{weight:"100 900"});await f.load();document.fonts.add(f);} LC_=document.getElementById("c").getContext("2d");})();
+window.renderFrame=t=>{const c=LC_;c.setTransform(1,0,0,1,0,0);c.fillStyle="#b8a888";c.fillRect(0,0,W,H);
+ if(t<1){ // sprite sheet
+  LC.put(c,'side',300,300,480,0,0,0); LC.put(c,'chew',800,300,400,0,1,0.3);
+  for(let i=0;i<4;i++) LC.put(c,'fly',160+i*250,700,220,-0.3,i%2,i/4);
+  for(let i=0;i<4;i++) LC.put(c,'fly',160+i*250,1000,220,0,i%2,(i+4)/8,'sil');
+  for(let i=0;i<4;i++) LC.put(c,'fly',160+i*250,1250,200,0.2,0,i/4,'mb');
+  LC.put(c,'fly',200,1550,300,0.4,0,0.1,'b2'); LC.put(c,'fly',600,1550,120,0,0,0.6,'b1');
+  for(let i=0;i<12;i++) LC.put(c,'fly',80+i*80,1800,40+i*3,0.1*i,i%2,i/12);
+  for(let i=0;i<12;i++) LC.put(c,'side',80+i*80,1880,30+i*4,0,i%2,0);
+ } else { if (LC.lab) LC.lab(c,t); }
+};
+</script></body></html>

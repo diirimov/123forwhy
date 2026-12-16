@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>FR lab</title><base href="../"></head>
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="src/core.js"></script><script src="src/beat_map.js"></script><script src="src/motion.js"></script><script src="src/stage.js"></script><script src="src/fx.js"></script>
+<script src="src/k2_base.js"></script><script src="src/k2_lib.js"></script><script src="src/k2_face.js"></script>
+<script src="src/tt_face.js"></script><script src="src/tt_expr.js"></script><script src="src/tt_body.js"></script>
+<script src="src/eg_cast.js"></script><script src="src/eg_body.js"></script><script src="src/eg_actor.js"></script><script src="src/eg_water.js"></script><script src="src/eg_world.js"></script>
+<script src="src/eg_props.js"></script><script src="src/eg_creatures.js"></script><script src="src/eg_sets2.js"></script><script src="src/eg_fx2.js"></script>
+<script src="src/eg_shots.js"></script><script src="src/eg_shots2.js"></script><script src="src/eg_shots3.js"></script>
+<script src="src/eg4_paint.js"></script><script src="src/eg4_human.js"></script><script src="src/eg4_cast.js"></script>
+<script src="src/eg4_beasts.js"></script><script src="src/eg4_frogs.js"></script><script src="src/eg4_world.js"></script><script src="src/eg4_storm.js"></script>
+<script src="src/eg4_qt.js"></script><script src="src/eg4_qt2.js"></script><script src="src/eg4_qt3.js"></script><script src="src/eg4_qt4.js"></script>
+<script src="src/eg5_live.js"></script><script src="src/eg5_cast.js"></script>
+<script src="src/eg5_s01_blood.js"></script><script src="src/eg5_s02_frogs.js"></script><script src="src/eg5_s03_gnats_flies.js"></script><script src="src/eg5_s05_livestock_boils.js"></script>
+<script src="src/eg5_s07_hail.js"></script><script src="src/eg5_s08_locusts.js"></script><script src="src/eg5_s09_darkness.js"></script><script src="src/eg5_s10_firstborn_exodus.js"></script><script src="src/eg5_s11_exodus.js"></script>
+<script src="src/eg5_main.js"></script>
+<script>
+// FR lab: t = 1 frog sprite sheet (side, front) for variants 0-9 across 16 phases; t = 2 hero frogs in each light
+window.renderFrame = function (t) {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#c8b08c'; ctx.fillRect(0,0,1080,1920);
+  if (t < 1.5) {
+    for (let v = 0; v < 10; v++) for (let f = 0; f < 16; f++) {
+      const x = 40 + f * 64, y = 90 + v * 180;
+      FR.draw(ctx, x, y, 0.42, 'side', v, f / 16, {});
+      FR.draw(ctx, x + 20, y + 80, 0.42, 'front', v, f / 16, {});
+    }
+  } else {
+    for (let v = 0; v < 10; v++) { FR.hero(ctx, 120 + (v % 3) * 330, 300 + Math.floor(v / 3) * 420, 1.6, v % 2 ? 'side' : 'front', v, 0.98, 0, { L: FR.LQ.L, rim: 'rgba(255,236,200,0.95)' }); }
+  }
+};
+</script>
+</body></html>
