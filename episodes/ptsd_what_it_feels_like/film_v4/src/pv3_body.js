@@ -431,7 +431,7 @@ shot(PV3_T.pov, PV3_T.hit2, (ctx, lt, t, dur) => {
     const cam = { x: -30 + 24 * sway, y: -60 + 10 * noise1(t * 1.3, 37), z: 1.18 + 0.04 * Math.sin(lt * 3) + 0.03 * b, r: 0.02 * sway + 0.03 * lurch * (d1 >= 0 ? 1 : 0) };
     const SB = pooled('pv3pov', W, H), sx = SB.getContext('2d'), room = { warm, popT: 0, lit: 7, t, cakeX: PV3_ROOM.cakeX, guests: [0, 1, 2, 3] };
     layer(sx, cam, 0.6, () => ptRoomBack(sx, t, room));
-    stCU(sx, cam, Object.assign({ P: PT_MIA, ex: azEx(PV3_B5_MIA, lt, [0.22]), Lt: PT_LT.party, t, cx: PV3_ROOM.mia.cx, cy: PV3_ROOM.mia.cy, s: PV3_ROOM.mia.s, twist: 0.05, lean: 0.01 + 0.015 * smooth(span(lt, 0.2, 0.6)), breathK: 1 }, pv4mMiaArms(t, 0.05)));
+    stCU(sx, cam, Object.assign({ P: PT_MIA, ex: azEx(PV3_B5_MIA, lt, [0.46]), Lt: PT_LT.party, t, cx: PV3_ROOM.mia.cx, cy: PV3_ROOM.mia.cy, s: PV3_ROOM.mia.s, twist: 0.05, lean: 0.01 + 0.015 * smooth(span(lt, 0.2, 0.6)), breathK: 1 }, pv4mMiaArms(t, 0.05)));
     layer(sx, cam, 1, () => ptTable(sx, t, room));
     bd2Light(sx, col(mix('#262a36', '#3a2a26', warm)), ptRoomLights(cam, room));
     // the eyes cannot focus: the frame swims and blurs with each breath, splits into two, the lights halo

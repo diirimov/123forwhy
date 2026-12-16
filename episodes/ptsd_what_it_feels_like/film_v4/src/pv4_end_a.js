@@ -111,6 +111,13 @@ function peMiaHorn(ctx, cam, o, ext, t, droop = 0) {
     return res;
 }
 
+// V4: Mia's arms while she plays with the horn: she claps with the guests, a little late and uneven (a child), the
+// hands meeting in front of her chest; between claps they hang open. Arms always attached and visible.
+function peMiaClap(t, k = 1, y = 330) {
+    const d = since(PE_CLAPS, t - 0.03), hit = d < 0 || d > 0.6 ? 0 : Math.exp(-d / 0.09) * (1 - Math.exp(-d / 0.015)), prep = (() => { const n = PE_CLAPS.find(c => c > t + 0.03); if (n === undefined) return 0; const u = n + 0.03 - t; return u < 0.16 ? 1 - u / 0.16 : 0; })();
+    const open = clamp(1 - Math.max(hit * 1.1, prep * 0.9)) * k + (1 - k) * 0.6;
+    const a = ptRoomClap(open, y, 0.8); a.armL.hs = 0.8; a.armR.hs = 0.8; return a;
+}
 // ---------------------------------------------------------------- R2 helpers
 // a world point -> torso units of a figure placed with (cx, cy, s) (lean ignored: these figures barely lean)
 function peToTorso(cx, cy, s, X, Y) { return [(X - cx) / s, (Y - (cy + 300 * s)) / s]; }
@@ -196,7 +203,7 @@ function peE1Scene(ctx, t, lt, dur, o = {}) {
     soft(ctx, 'pe1bg', 3, x => layer(x, cam, 0.6, () => ptRoomBack(x, t, room)));
     // Mia, a little soft: the horn on the claps
     const hk = peHornExt(t, o.toots || []), mex = peEx(o.miaEx, lt, []);
-    soft(ctx, 'pe1mia', 2, x => peMiaHorn(x, cam, { P: PE_MIA, ex: mex, Lt: PT_LT.partyR, t, cx: o.mx ?? 236, cy: o.my ?? 880, s: 0.6, twist: 0.3, lean: 0.02 + 0.02 * hk, breathK: 1, armL: null, armR: null }, hk, t, 1 - hk));
+    soft(ctx, 'pe1mia', 2, x => peMiaHorn(x, cam, { P: PE_MIA, ex: mex, Lt: PT_LT.partyR, t, cx: o.mx ?? 236, cy: o.my ?? 880, s: 0.6, twist: 0.3, lean: 0.02 + 0.02 * hk, breathK: 1, ...peMiaClap(t) }, hk, t, 1 - hk));
     // him: frozen at the end of the table (sharp: the only thing in focus)
     const ex = peEx(PE_E1_DAD, lt, [], { sac: 0.25 }); ex.spasm = 0.05;
     const br = 0.5 + 0.12 * Math.sin(lt * 13) * (1 - peSt(lt, 0.8, 1.1)) ;
@@ -217,9 +224,25 @@ shot(PE_T.a, PE_T.pov, (ctx, lt, t, dur) => {
 
 // ============================================================================ E2: his POV. The room will not hold still; the aunt leans in
 const PE_E2_MIA = [[0, { smile: 0.9, cheek: 0.75, squint: 0.5, browUp: 0.55, press: 0.25, lookX: 0.0, lookY: 0.05, yaw: 0.05, roll: 0.06 }], [1.1, { roll: -0.04, yaw: -0.05, squint: 0.4 }, { shape: 'settle' }]];
-const PE_E2_AUNT = [[0, { smile: 0.3, cheek: 0.2, browUp: 0.4, lookX: -0.45, lookY: 0.25, yaw: -0.3, pitch: 0.05, roll: -0.06 }],
-    [0.55, { smile: 0.05, cheek: 0, browUp: 0.85, browIn: 0.6, jaw: 0.1, lookX: -0.5, lookY: 0.32, yaw: -0.34, roll: -0.1, pitch: 0.08 }, { shape: 'settle' }],
-    [1.25, { jaw: 0.2, browIn: 0.7 }], [1.45, { jaw: 0.05 }], [1.6, { jaw: 0.16 }]];
+// V4: the aunt is already there at his right, half turned away, chatting and laughing with someone off right. She
+// notices: the eyes first, the head a beat late, then the shoulders turn; she takes a half step in and leans down to
+// him with her weight (the hips stay back, the chest comes forward), her near hand goes to his shoulder (out of frame
+// below); the hair swings with the turn and settles. Her face changes as she reads his: the laugh drains, the brows
+// lift and knit, she says his name.
+const PE_E2_AUNT = [[0, { smile: 0.62, cheek: 0.5, squint: 0.3, jaw: 0.14, browUp: 0.25, lookX: 0.5, lookY: 0.05, yaw: 0.38, pitch: -0.02, roll: 0.05 }],
+    [0.16, { jaw: 0.03, smile: 0.7 }], [0.27, { jaw: 0.12 }],
+    [0.42, { lookX: -0.55, lookY: 0.3, smile: 0.5, cheek: 0.35, jaw: 0.02 }, { shape: 'snap', groups: ['eyes'] }],
+    [0.62, { yaw: -0.18, roll: -0.02, pitch: 0.04, smile: 0.25, cheek: 0.15, squint: 0.1 }, { shape: 'ease' }],
+    [0.95, { smile: 0.02, cheek: 0, squint: 0, browUp: 0.85, browIn: 0.62, jaw: 0.06, lookX: -0.48, lookY: 0.34, yaw: -0.34, roll: -0.1, pitch: 0.1 }, { shape: 'settle' }],
+    [1.3, { jaw: 0.2, browIn: 0.72 }], [1.42, { jaw: 0.04 }], [1.56, { jaw: 0.15 }], [1.68, { jaw: 0.03, press: 0.2 }]];
+function peAunt(lt, t) {
+    const turn = easeInOut(peSt(lt, 0.52, 1.02), 2), step = peSt(lt, 0.7, 1.15), lean = easeOut(peSt(lt, 0.78, 1.4), 2), settle = Math.sin(Math.PI * peSt(lt, 1.1, 1.6)) * 0.25;
+    const reach = easeInOut(peSt(lt, 0.9, 1.5), 2), br = 0.5 + 0.5 * Math.sin(lt * 4.1 + 1);
+    const hand = [lerp(-300, -205, reach), lerp(560, 760, reach) + 6 * br], el = [lerp(-318, -340, reach), lerp(300, 380, reach)];
+    return { cx: 1010 - 70 * step, cy: 800 + 30 * lean + 10 * Math.sin(Math.PI * step) - 4 * settle, twist: lerp(0.22, -0.4, turn), lean: -0.11 * lean + 0.02 * settle, breath: br,
+        armL: { hand, elbow: el, ang: lerp(1.75, 1.95, reach), curl: [0.2, 0.22, 0.26, 0.3], tcurl: 0.2, tang: 0.45, spread: -0.3 },
+        armR: { hand: [300 + 20 * turn, 600], elbow: [330, 320], ang: 1.5, curl: [0.3, 0.35, 0.4, 0.4], tcurl: 0.3 } };
+}
 shot(PE_T.pov, PE_T.mia, (ctx, lt, t, dur) => {
     const u = lt / dur, br = Math.sin(TAU * 2.4 * lt + 2 * fbm(t * 0.8, 61)), heave = 0.5 + 0.5 * br;   // fast shallow breaths: the view rises and falls
     const cam = { x: -20 + 26 * noise1(t * 1.4, 41), y: -50 - 16 * heave, z: 1.16 + 0.02 * heave + 0.04 * u, r: 0.012 * noise1(t * 1.1, 47) };
@@ -227,7 +250,7 @@ shot(PE_T.pov, PE_T.mia, (ctx, lt, t, dur) => {
     sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, W, H);
     layer(sx, cam, 0.6, () => ptRoomBack(sx, t, room));
     const hk = peHornExt(t, PE_CLAPS.filter(c => c > PE_T.pov && c < PE_T.mia - 0.3));
-    peMiaHorn(sx, cam, { P: PE_MIA, ex: peEx(PE_E2_MIA, lt, []), Lt: PT_LT.party, t, cx: 440, cy: 800, s: 0.7, twist: 0.05, lean: 0.01, armL: null, armR: null, breathK: 1, hornAng: -0.25 }, hk, t, 1 - hk);
+    peMiaHorn(sx, cam, { P: PE_MIA, ex: peEx(PE_E2_MIA, lt, []), Lt: PT_LT.party, t, cx: 440, cy: 800, s: 0.7, twist: 0.05, lean: 0.01, ...peMiaClap(t), breathK: 1, hornAng: -0.25 }, hk, t, 1 - hk);
     layer(sx, cam, 1, () => ptTable(sx, t, room));
     bd2Light(sx, col(mix('#262a36', '#3a2a26', 0.6)), ptRoomLights(cam, room));
     // the eyes cannot hold it: each breath smears the frame sideways and splits it in two; the lights flare
@@ -237,10 +260,9 @@ shot(PE_T.pov, PE_T.mia, (ctx, lt, t, dur) => {
     ctx.globalAlpha = 0.38; ctx.drawImage(SB, split * 0.7, -split * 0.12); ctx.restore();
     for (const dx of [-0.4, 0.7]) for (let k = 0; k < 7; k++) { const p = bd2Scr(cam, 1, 640 + (k - 3) * 34, 1000 - 6 * Math.abs(k - 3)); glow(ctx, p[0] + dx * split, p[1], (70 + 50 * swim) * (1 + 0.3 * heave), '#ffc070', dx < 0 ? 0.12 : 0.08); }
     { const p = bd2Scr(cam, 0.6, PT_ROOM_LAMP.x, PT_ROOM_LAMP.y); glow(ctx, p[0], p[1], 260 + 120 * swim, '#ffb468', 0.18); glow(ctx, p[0] + split, p[1], 200, '#ffb468', 0.1); }
-    // the aunt leans in from the right, close and out of focus: concerned, a hand toward him (fingers together)
-    const lean = easeOut(peSt(lt, 0.25, 1.15), 2), aex = peEx(PE_E2_AUNT, lt, [1.05]);
-    soft(ctx, 'pe2aunt', 4, x => peFig(x, { x: 0, y: 0, z: 1, r: 0 }, { P: ptRoomCast().woman, ex: aex, Lt: PT_LT.partyR, t, cx: lerp(1290, 930, lean), cy: lerp(820, 760, lean), s: 1.05, twist: -0.42, lean: -0.1 * lean, breathK: 1,
-        armL: null, armR: null }));
+    // the aunt, close at his right and out of focus (a nearer layer than the room: she shifts more with his breathing)
+    const aex = peEx(PE_E2_AUNT, lt, [0.08, 1.12]), AU = peAunt(lt, t);
+    soft(ctx, 'pe2aunt', 4, x => peFig(x, cam, Object.assign({ P: ptRoomCast().woman, ex: aex, Lt: PT_LT.partyR, t, s: 1.05, breathK: 1 }, AU), 1.3));
     vignette(ctx, 0.3 + 0.2 * heave, '8,6,16');
     ctx.fillStyle = `rgba(10,14,26,${0.03 + 0.05 * heave})`; ctx.fillRect(0, 0, W, H);
 }, { post: { grade: t => peGrade(t, 0.28), vig: 0.95, grain: 0.085, bloom: 0.16 }, name: 'E2 his POV: the room smears with his breath; the aunt leans in' });
