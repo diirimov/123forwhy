@@ -28,7 +28,6 @@ function pv4bArmTo(M, side, grip, o = {}) {
     let ux = g[0] - j[0], uy = g[1] - j[1]; const d = Math.hypot(ux, uy) || 1, tn = o.turn || 0, c = Math.cos(tn), s_ = Math.sin(tn); ux /= d; uy /= d; [ux, uy] = [ux * c - uy * s_, ux * s_ + uy * c];
     const w = [g[0] - ux * hl, g[1] - uy * hl], l1 = o.l1 ?? PV4B_KID.l1, l2 = o.l2 ?? PV4B_KID.l2;
     const A = st2Ik(j[0], j[1], w[0], w[1], l1, l2, -side), B = st2Ik(j[0], j[1], w[0], w[1], l1, l2, side), kA = smooth(clamp((j[1] + 60 - w[1]) / 240)), k = o.upMix ? lerp(kA, o.upMix[0], o.upMix[1]) : (o.up ?? kA);
-    if (window.__dbg) window.__dbg['arm' + side] = { d: Math.round(Math.hypot(w[0] - j[0], w[1] - j[1])), max: Math.round((l1 + l2) * 0.985), j: pv4bW(M, j).map(Math.round), grip: grip.map(Math.round) };
     const arm = { hand: [A.wx, A.wy], elbow: [lerp(A.ex, B.ex, k), lerp(A.ey, B.ey, k)], ang: Math.atan2(uy, ux) + (o.dAng || 0), hs };
     for (const n of ['curl', 'tcurl', 'tang', 'spread', 'flip', 'behind', 'tremor', 'noCap', 'sleeve']) if (o[n] !== undefined) arm[n] = o[n];
     return arm;
@@ -315,7 +314,7 @@ const PE_E15_DAD = [[0, { smile: 0.3, cheek: 0.25, squint: 0.2, browUp: 0.5, bro
 function pv4bKidArm(ctx, x, y, ang, o) {     // a side-view child's hand at (x, y) (the wrist), fingers along ang, with her yellow sleeve behind it
     const s = o.s, bx = x - Math.cos(ang + (o.bend || 0)) * 900 * s, by = y - Math.sin(ang + (o.bend || 0)) * 900 * s, cx = x - Math.cos(ang) * 30 * s, cy = y - Math.sin(ang) * 30 * s;
     pwSleeve(ctx, PT_MIA.sleeve, cx, cy, 44 * s, bx, by, 62 * s, -1, { cuff: true, seed: o.seed || 41, dust: 0 });
-    b5Hand(ctx, { x, y, ang, s: s * 0.62, flip: o.flip, skin: PT_SKIN_KID, curl: o.curl, tcurl: o.tcurl ?? 0.3, tang: o.tang ?? 0.7, spread: o.spread ?? 0.05 });
+    b5Hand(ctx, { x, y, ang, s: s * 0.56, flip: o.flip, skin: PT_SKIN_KID, curl: o.curl, tcurl: o.tcurl ?? 0.3, tang: o.tang ?? 0.7, spread: o.spread ?? 0.05 });
 }
 shot(PE_T.fin, PE_T.end + 0.5, (ctx, lt, t, dur) => {
     const tau = t - PE_T.end, D = PE_T.end - PE_T.fin, w = smooth(peSt(lt, D - 0.66, D));
@@ -334,10 +333,12 @@ shot(PE_T.fin, PE_T.end + 0.5, (ctx, lt, t, dur) => {
         const c = pv4bCrownOnDad(R, ex), k = 1.92 / 1.05, Dx = -46 * u1 - 1150 * u2, Dy = -84 * u1 + 60 * Math.sin(u2 * Math.PI) * 0 + 760 * u2, rot = 0.1 + (ex.roll || 0) + fo.lean - 0.1 * u1 - 0.45 * u2;
         const cx = c[0] + Dx, cy = c[1] + Dy, ca = Math.cos(rot), sa = Math.sin(rot), on = (px, py) => [cx + (px * ca - py * sa) * k, cy + (px * sa + py * ca) * k];
         // where her hands hold it: the far hand on the band toward the middle, the near one on its near (left) end
-        const gF = on(-22, 6), gN = on(-118, 14), from = [c[0] - 900, c[1] + 760], hov = 3 * Math.sin(lt * 21) * grip * (1 - u2);
-        const pF = [lerp(from[0] + 90, gF[0] - 40, reach) + (gF[0] - c[0] - on(-22, 6)[0] + cx) * 0, lerp(from[1] - 60, gF[1] + 34, reach)], pN = [lerp(from[0], gN[0] - 64, reach), lerp(from[1], gN[1] + 46, reach)];
+        const gF = on(-64, 2), gN = on(-126, 16), from = [c[0] - 900, c[1] + 760], hov = 3 * Math.sin(lt * 21) * grip * (1 - u2);
+        // up beside his head first (never across his face), then in to the band
+        const via = (a, m, b, u) => { const v = 1 - u; return [v * v * a[0] + 2 * v * u * m[0] + u * u * b[0], v * v * a[1] + 2 * v * u * m[1] + u * u * b[1]]; };
+        const pF = via([from[0] + 420, from[1] + 80], [c[0] - 520, c[1] - 40], [gF[0] - 40, gF[1] + 34], reach), pN = via([from[0] + 330, from[1] + 160], [c[0] - 600, c[1] + 60], [gN[0] - 64, gN[1] + 46], reach);
         const hF = [lerp(pF[0], gF[0] - 58, grip), lerp(pF[1], gF[1] + 40 + hov, grip)], hN = [lerp(pN[0], gN[0] - 70, grip), lerp(pN[1], gN[1] + 52 - hov, grip)];
-        const cl = lerp(0.12, 0.5, grip), aN = lerp(-0.95, -0.62, reach) + 0.25 * u2, aF = lerp(-1.0, -0.56, reach) + 0.25 * u2;
+        const cl = lerp(0.3, 0.62, grip), aN = lerp(-1.4, -0.7, reach * reach) + 0.25 * u2, aF = lerp(-1.45, -0.78, reach * reach) + 0.25 * u2;
         layer(ctx, cam, 1, () => pv4bKidArm(ctx, hF[0], hF[1], aF, { s: 1.75, curl: [cl, cl + 0.04, cl + 0.06, cl + 0.08], tcurl: 0.2 + 0.3 * grip, tang: 0.8, seed: 43, bend: 0.12 }));
         pv4bCrown(ctx, cam, cx, cy, rot, t, PV4B_CROWN_S * k, Lt);
         layer(ctx, cam, 1, () => pv4bKidArm(ctx, hN[0], hN[1], aN, { s: 1.75, curl: [cl, cl + 0.04, cl + 0.06, cl + 0.08], tcurl: 0.25 + 0.3 * grip, tang: 0.75, seed: 41, bend: 0.2 }));
@@ -355,7 +356,7 @@ shot(PE_T.fin, PE_T.end + 0.5, (ctx, lt, t, dur) => {
         cap(44.60, 47.30, ['She doesn\'t fix it.', 'She stays.'], ['stays']);
         cap(48.20, 50.90, ['Some days,', 'the past is louder.'], ['louder']);
         cap(53.90, 56.60, ['Slowly, the room', 'comes back.'], ['comes', 'back']);
-        cap(57.00, 59.60, ['Healing takes time.', 'And people who stay.'], ['time', 'stay']);
+        cap(57.00, 60.00, ['Healing takes time.', 'And people who stay.'], ['time', 'stay']);
         cap(61.20, 63.90, ['Some wounds', 'can\'t be seen.'], ['cant', 'be', 'seen'], { size: 84 });
     };
 }

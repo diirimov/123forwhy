@@ -141,11 +141,13 @@ function pv4oFist(ctx, x, y, ang, k, S, o = {}) {
 // an arm option for st2Arm that ends in that fist (the wrist stays in line with the forearm, bent at most a little)
 function pv4oFistArm(S, a, o = {}) { return Object.assign({}, a, { custom: (ctx, g, jx, jy) => pv4oFist3(ctx, g.wx + jx, g.wy + jy, g.fa + (o.flex || 0), o.k ?? 0.92, S, o), tremor: o.tremor || 0 }); }
 // round 2: the fist is the articulated 3D hand (four knuckles, folded finger segments, the thumb across the fingers), seen
-// three-quarter from the front; o.mirror = a left hand, o.roll / o.pitch turn it, o.band = { t } a hint of the faded wristband
+// three-quarter from the front (default: the folded fingers and the thumb toward us, knuckles on top); o.mirror = a left hand, o.roll / o.pitch turn it, o.band = { t } a hint of the faded wristband
 function pv4oFist3(ctx, x, y, ang, k, S, o = {}) {
     const K = 11.2 * k, g = clamp(o.grip ?? 0.6), ux = Math.cos(ang), uy = Math.sin(ang);
-    if (o.band) pwWristband(ctx, x + ux * 4 * k, y + uy * 4 * k, 60 * k, ang, { t: o.band.t, dust: 0.55, knot: o.band.knot ?? 0.4, len: 0.3 });
-    pv4oHand3(ctx, x + ux * 6 * k, y + uy * 6 * k, K, { fa: ang, roll: o.roll ?? -0.8, pitch: o.pitch ?? -0.25, mirror: !!o.mirror, H: pv4oFistPose(g), skin: S, light: o.light, h: { tendons: 0.6 * g } });
+    pv4oHand3(ctx, x + ux * 6 * k, y + uy * 6 * k, K, { fa: ang, roll: o.roll ?? 2.8, pitch: o.pitch ?? 0.55, mirror: !!o.mirror, H: pv4oFistPose(g), skin: S, light: o.light,
+        h: { tendons: 0.6 * g, forearm: { elbow: [-ux * 20, uy * 20, 0], len: 0.2, r0: 2.75, r1: 2.9 } } });
+    // the band sits on the wrist itself, between the cuff and the heel of the hand
+    if (o.band) pwWristband(ctx, x + ux * 1 * k, y + uy * 1 * k, 64 * k, ang, { t: o.band.t, dust: 0.6, knot: o.band.knot ?? 0.4, len: 0.3 });
 }
 
 // ============================================================================ round 2: articulated hands (the pv3_hands.js 3D rig) at a 2D wrist
@@ -169,4 +171,4 @@ function pv4oHand3(ctx, x, y, k, o = {}) {
 }
 // a clenched fist: g 0 (loose) .. 1 (white-knuckled)
 function pv4oFistPose(g = 1) { const q = 0.82 + 0.18 * g;
-    return pwH3Pose({ flex: [[1.28, 1.5, 0.95], [1.34, 1.55, 0.95], [1.36, 1.55, 0.95], [1.32, 1.5, 0.9]].map(f => f.map(v => v * q)), spread: -0.06, th: { abd: 0.22, flex: [0.45, 0.7, 0.45], palm: 0.85 } }); }
+    return pwH3Pose({ flex: [[1.28, 1.5, 0.95], [1.34, 1.55, 0.95], [1.36, 1.55, 0.95], [1.32, 1.5, 0.9]].map(f => f.map(v => v * q)), spread: -0.06, th: { abd: -0.7, flex: [0.2, 0.3, 0.3], palm: 0.6 } }); }   // the thumb lies across the folded fingers

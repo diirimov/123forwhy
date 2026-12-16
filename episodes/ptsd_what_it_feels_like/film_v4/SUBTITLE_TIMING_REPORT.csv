@@ -15,5 +15,5 @@ n,section,in,out,dur,lines,words,chars,cps,gap,text,issues
 14,,44.600,47.300,2.700,2,6,30,11.11,4.700,"She doesn't fix it. She stays.",""
 15,,48.200,50.900,2.700,2,6,30,11.11,0.900,"Some days, the past is louder.",""
 16,,53.900,56.600,2.700,2,5,28,10.37,3.000,"Slowly, the room comes back.",""
-17,,57.000,59.600,2.600,2,7,40,15.38,0.400,"Healing takes time. And people who stay.","fast>15cps"
-18,,61.200,63.900,2.700,2,5,26,9.63,1.600,"Some wounds can't be seen.",""
+17,,57.000,60.000,3.000,2,7,40,13.33,0.400,"Healing takes time. And people who stay.",""
+18,,61.200,63.900,2.700,2,5,26,9.63,1.200,"Some wounds can't be seen.",""

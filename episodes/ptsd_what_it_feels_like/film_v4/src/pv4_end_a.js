@@ -254,9 +254,11 @@ function peE1Scene(ctx, t, lt, dur, o = {}) {
     dadO.armL = peDadTableArm(dadO.cx, dadO.cy, dadO.s, PE_E1_FIST[0], PE_E1_FIST[1], t, 1.6); dadO.armR = peDadLapArm(br);
     // Mia leaning toward him (slightly soft), her near hand flat on the cloth toward his fist, the other by the horn
     const mbr = 0.5 + 0.5 * Math.sin(lt * 3.6 + 0.4), miO = { P: PE_MIA0.crown === false ? PE_MIA : PE_MIA, ex: peEx(o.miaEx || PE_E1_MIA, lt, [1.05]), Lt: PT_LT.partyR, t, cx: o.mx ?? 520, cy: o.my ?? 880, s: 0.6, twist: 0.36, lean: 0.07 + 0.01 * mbr, breath: mbr, breathK: 1 };
-    const rh = peToTorso(miO.cx, miO.cy, miO.s, 664 + 3 * Math.sin(lt * 1.3), 1252), lh = peToTorso(miO.cx, miO.cy, miO.s, 452, 1240);
-    miO.armR = { hand: rh, elbow: [rh[0] - 10, rh[1] - 70], ang: 0.1, curl: [0.12, 0.12, 0.16, 0.2], tcurl: 0.2, tang: 0.35, spread: -0.4, hs: 0.8 };
-    miO.armL = { hand: lh, elbow: [lh[0] - 40, lh[1] - 70], ang: 1.75, curl: [0.14, 0.16, 0.2, 0.24], tcurl: 0.25, tang: 0.4, spread: -0.4, hs: 0.8 };
+    const rh = peToTorso(miO.cx, miO.cy, miO.s, 664 + 3 * Math.sin(lt * 1.3), 1252), lh = peToTorso(miO.cx, miO.cy, miO.s, 446, 1214);
+    // both small hands lie flat on the cloth, seen from the back (the near one reaching toward his fist)
+    const kh1 = (ts, da) => (c, g, jx, jy) => peKidHandBack(c, g.wx, g.wy, g.fa + da, 0.95, PT_SKIN_KID, { ts, curl: 0.12 });
+    miO.armR = { hand: rh, elbow: [rh[0] - 60, rh[1] - 60], bareWrist: false, custom: kh1(-1, -0.35) };
+    miO.armL = { hand: lh, elbow: [lh[0] - 50, lh[1] - 70], bareWrist: false, custom: kh1(-1, -0.6) };
     soft(ctx, 'pe1mia', 1.5, x => peMiaFig(x, cam, Object.assign({ pass: 'body' }, miO)));
     peFig(ctx, cam, Object.assign({ pass: 'body' }, dadO));
     soft(ctx, 'pe1tab', 2, x => layer(x, cam, 1, () => { ptTable(x, t, room); peHorn(x, PE_HORN_TABLE[0], PE_HORN_TABLE[1], 0.55, 0.3, 0, t, { droop: 1 }); }));

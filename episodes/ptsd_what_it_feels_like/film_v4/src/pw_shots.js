@@ -74,7 +74,7 @@ function ptStartle(tau) { const a = tau - 0.055; if (a <= 0) return { jerk: 0, k
 // the fist he has jerked up to his collar (his right hand: the screen-left arm), knuckles tight, not quite still
 function ptStartleArm(S, t, dy = 0) { if (S.arm <= 0.001) return null; const u = S.arm, tr = S.keep * (1 - 0.6 * S.jerk);
     return pv4oFistArm(PT_DAD.skin, { hand: [lerp(-300, -70, u) + 1.6 * Math.sin(t * 43) * tr, lerp(640, 76 + dy, u) - 16 * S.jerk + 1.4 * Math.sin(t * 57 + 1) * tr], elbow: [lerp(-292, -306, u), lerp(392, 352 + dy * 0.6, u) - 20 * S.jerk] },
-        { k: 1.0, grip: 0.4 + 0.5 * S.keep, flex: 0.22 * clamp(u), thumb: 1 }); }
+        { k: 1.0, grip: 0.4 + 0.5 * S.keep, flex: 0.22 * clamp(u), band: { t } }); }   // round 2: the 3D fist; his friend's faded band shows at the cuff (this is the wrist the ending uses)
 shot(PT_T.a2, PT_T.eyes, (ctx, lt, t, dur) => {
     const tp = t - PT_T.burst, sh = tp >= 0 ? shake(t, 13 * Math.exp(-tp / 0.07), 2, 40) : { x: 0, y: 0 };
     const c0 = stCam([[0, { x: -20, y: -70, z: 1.3, r: 0.004 }], [dur, { x: -6, y: -60, z: 1.4, r: 0 }]], lt, t, 0.003), cam = { x: c0.x + sh.x, y: c0.y + sh.y, z: c0.z + (tp >= 0 ? 0.035 * Math.exp(-tp / 0.09) : 0), r: c0.r };
@@ -270,7 +270,7 @@ shot(PT_T.mem, PT_T.w2, (ctx, lt, t, dur) => {
     // V4: no reach for the strap (the hand crossed his own shoulder and hid under the caption): the hand at his side closes into a fist
     // after the boom and the forearm lifts a little, ready; the arm stays one clean chain
     const gs = pwSt(lt, B + 0.3, B + 0.62), hR = hang(1, -24 * side);
-    const armR = gs < 0.01 ? hR : pv4oFistArm(PW_SOLDIER.skin, { hand: [hR.hand[0] + 10 * gs, 600 - 44 * gs + 2 * Math.sin(lt * 7.2)], bend: -0.2 - 0.3 * gs }, { k: 0.92, grip: 0.3 + 0.6 * gs, thumb: -1 });
+    const armR = gs < 0.01 ? hR : pv4oFistArm(PW_SOLDIER.skin, { hand: [hR.hand[0] + 10 * gs, 600 - 44 * gs + 2 * Math.sin(lt * 7.2)], bend: -0.2 - 0.3 * gs }, { k: 0.92, grip: 0.3 + 0.6 * gs, mirror: true, roll: -0.5, pitch: 0 });
     const breath = walkK > 0.5 ? undefined : 0.5 + 0.5 * Math.sin(lt * 7.2);
     stCU(ctx, cam, { armL: hang(-1, 24 * side - 30 * fl), armR, P: PW_SOLDIER, ex: azEx(PW_W1_S, lt, [0.3]), Lt: ptLt(PW_LT.dustR, PW_LT.fire, 0.35 * boom), t, cx: sx, cy: 850 + 10 * dip + 22 * fl - 8 * rel, s: 1.16, twist,
         lean: 0.016 * side - 0.03 * fl, shrugL: 0.1 * side + 0.6 * fl - 0.12 * rel, shrugR: -0.1 * side + 0.7 * fl - 0.1 * rel, head: { dx: 0, dy: 20 * fl }, breath, breathK: 1.6 });
