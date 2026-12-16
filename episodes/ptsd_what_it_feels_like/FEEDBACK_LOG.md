@@ -114,3 +114,8 @@ traumatic memory". "Make the ending emotionally powerful and human. His daughter
 Avoid implying that a single hug cures PTSD." Narration only in the opening; readable English captions throughout.
 Quality bar: Kuru V2 and Tetanus. "Review the complete rendered film, fix visible defects and deliver the final
 1080x1920, 60 FPS version."
+
+## 2026-12-16 — Final V3 film delivered
+`PTSD_V3_FINAL_1080P60.mp4` (64.615 s, 3877 frames, -14.1 LUFS, -1.3 dBFS, 79.2 MB). All six targeted fixes from the
+0-22 s review were applied; the flashback (22-37 s) and the ending (37-64.6 s) were built from `film_v3/STORYBOARD_V3.md`
+and reviewed in 2-3 rounds each. Awaiting the user's verdict.

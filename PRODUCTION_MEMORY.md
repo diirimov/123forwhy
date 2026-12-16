@@ -1,6 +1,6 @@
 # PRODUCTION_MEMORY.md — what this channel has learned
 
-Last updated: 2026-12-06 (production system created; covers all 15 episodes up to Yellow Fever 1793)
+Last updated: 2026-12-16 (PTSD: What It Feels Like delivered)
 
 This file is the channel's memory across Claude accounts and conversations. CLAUDE.md is the **rulebook** (how to
 make an episode). This file is the **history behind the rules**: what the user asked for, what they rejected, what
@@ -302,6 +302,24 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   Caribbean-carnival dance, mosquito motif, de-gritted fiddle, −14.0 LUFS / −1.2 dBTP, `YELLOW_FEVER_FINAL.wav`.
   Line: "1793. A tiny mosquito terrorized an entire city." (music ducked 5 dB under the voice).
 - Final: `yellow_fever/YELLOW_FEVER_FINAL_1080P60.mp4`. Newest project; it has the cleanest music README and cue sheet.
+
+### ptsd_what_it_feels_like
+- **PTSD: What It Feels Like** (delivered 2026-12-16, awaiting the user's verdict), branch `claude/busy-gates-dmjk5y`,
+  64.615 s. Music: V3 B "The Haunted Dance", 130 BPM, D Ukrainian Dorian (accordion/violin/cimbalom, tapan,
+  darbuka), `episodes/ptsd_what_it_feels_like/music/full_v3/PTSD_V3_FINAL.wav`, -14.0 LUFS; approved from the 18 s
+  prototype B on 2026-12-16 (V1 "Panic Attack" track and its film were superseded). Line: "He came home from war five
+  years ago. / But part of him never left." Story: fictional war veteran, no flags, insignia, weapons or gore.
+- Final: `episodes/ptsd_what_it_feels_like/PTSD_V3_FINAL_1080P60.mp4` (3877 frames, -14.1 LUFS / -1.3 dBFS after
+  AAC, 79.2 MB). V1 `film/`, V2 `film_v2/` and the 0-22 s progress render are kept.
+- User feedback, in their words (0-22 s review): "The direction is APPROVED. I genuinely like the new music, visual
+  identity, emotional atmosphere and storytelling." Asked for a genuine friendship moment, independent blast
+  reactions, a stronger wristband-to-balloon red link, a large label-free anatomy plate synced to the music, match
+  cuts (candles/fire, confetti/ash, ribbon/wristband, daughter's hand/friend's hand) and an ending that does not imply
+  a hug cures PTSD. Full log: `episodes/ptsd_what_it_feels_like/FEEDBACK_LOG.md`.
+- New lessons: a recurring red object (wristband -> balloon -> ribbon tied beside the band) carries a trauma story
+  across time without words; parallel animators per section with a shared storyboard and a main-session review of
+  0.25 s contact sheets per round worked; a long arm reaching in from the frame edge reads as a detached tube (use an
+  over-the-shoulder foreground edge, or an ellipsis on an insert cut instead).
 
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>
