@@ -139,4 +139,34 @@ function pv4oFist(ctx, x, y, ang, k, S, o = {}) {
     ctx.restore();
 }
 // an arm option for st2Arm that ends in that fist (the wrist stays in line with the forearm, bent at most a little)
-function pv4oFistArm(S, a, o = {}) { return Object.assign({}, a, { custom: (ctx, g, jx, jy) => pv4oFist(ctx, g.wx + jx, g.wy + jy, g.fa + (o.flex || 0), o.k ?? 0.92, S, o), tremor: o.tremor || 0 }); }
+function pv4oFistArm(S, a, o = {}) { return Object.assign({}, a, { custom: (ctx, g, jx, jy) => pv4oFist3(ctx, g.wx + jx, g.wy + jy, g.fa + (o.flex || 0), o.k ?? 0.92, S, o), tremor: o.tremor || 0 }); }
+// round 2: the fist is the articulated 3D hand (four knuckles, folded finger segments, the thumb across the fingers), seen
+// three-quarter from the front; o.mirror = a left hand, o.roll / o.pitch turn it, o.band = { t } a hint of the faded wristband
+function pv4oFist3(ctx, x, y, ang, k, S, o = {}) {
+    const K = 11.2 * k, g = clamp(o.grip ?? 0.6), ux = Math.cos(ang), uy = Math.sin(ang);
+    if (o.band) pwWristband(ctx, x + ux * 4 * k, y + uy * 4 * k, 60 * k, ang, { t: o.band.t, dust: 0.55, knot: o.band.knot ?? 0.4, len: 0.3 });
+    pv4oHand3(ctx, x + ux * 6 * k, y + uy * 6 * k, K, { fa: ang, roll: o.roll ?? -0.8, pitch: o.pitch ?? -0.25, mirror: !!o.mirror, H: pv4oFistPose(g), skin: S, light: o.light, h: { tendons: 0.6 * g } });
+}
+
+// ============================================================================ round 2: articulated hands (the pv3_hands.js 3D rig) at a 2D wrist
+// pv4oHand3(ctx, x, y, k, o): wrist at (x, y) in the current space, k = px per cm. o.fa = screen angle of the hand's long axis
+// (wrist -> knuckles), o.roll = turn about that axis (0: the back of the hand faces us; + turns the thumb side toward us for
+// a right hand), o.pitch = knuckles tipped toward the lens, o.mirror = a left hand, o.H = pwH3Pose, o.pre(V, PL) drawn first
+// (what the hand holds, behind it), o.post(V, PL) after. Returns { V, PL }.
+function pv4oHand3(ctx, x, y, k, o = {}) {
+    const fa = o.fa ?? -Math.PI / 2, cp = Math.cos(o.pitch || 0), sp = Math.sin(o.pitch || 0), cr = Math.cos(o.roll || 0), sr = Math.sin(o.roll || 0);
+    const F = [Math.cos(fa) * cp, -Math.sin(fa) * cp, sp], B0 = [-Math.cos(fa) * sp, Math.sin(fa) * sp, cp];
+    const N = [F[1] * B0[2] - F[2] * B0[1], F[2] * B0[0] - F[0] * B0[2], F[0] * B0[1] - F[1] * B0[0]];
+    const B = [0, 1, 2].map(i => cr * B0[i] + sr * N[i]), T = [B[1] * F[2] - B[2] * F[1], B[2] * F[0] - B[0] * F[2], B[0] * F[1] - B[1] * F[0]];
+    const V = azbView({ az: 0, el: 0, f: 60, s: k, x: 540, y: 540 });
+    const PL = pwH3Place(V, { at: [0, 0, 0], base: [[F[0], T[0], B[0]], [F[1], T[1], B[1]], [F[2], T[2], B[2]]], mirror: !!o.mirror });
+    ctx.save(); ctx.translate(x - 540, y - 540);
+    if (o.pre) o.pre(V, PL);
+    pv3HandDraw(ctx, V, { H: o.H, PL }, Object.assign({ skin: o.skin, rim: o.rim || '#ffe0b0', light: o.light || [-0.5, -0.85] }, o.h || {}));
+    if (o.post) o.post(V, PL);
+    ctx.restore();
+    return { V, PL };
+}
+// a clenched fist: g 0 (loose) .. 1 (white-knuckled)
+function pv4oFistPose(g = 1) { const q = 0.82 + 0.18 * g;
+    return pwH3Pose({ flex: [[1.28, 1.5, 0.95], [1.34, 1.55, 0.95], [1.36, 1.55, 0.95], [1.32, 1.5, 0.9]].map(f => f.map(v => v * q)), spread: -0.06, th: { abd: 0.22, flex: [0.45, 0.7, 0.45], palm: 0.85 } }); }

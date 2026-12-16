@@ -549,7 +549,7 @@ shot(PE_T.point, PE_T.acc, (ctx, lt, t, dur) => {
     let Ws = null, Fa = 0;
     const handPts = c => { const fp = (x, y) => peFacePt(Dres, PT_DAD, dex, x, y);
         const Wc = fp(-40 + 3 * press, 206 - 4 * press), Tip = fp(-175, 70), ang = Math.atan2(Tip[1] - Wc[1], Tip[0] - Wc[0]);
-        const off = 1 - rin, W0 = [Wc[0] - 60 * off, Wc[1] + 300 * off], a0 = lerp(ang + 0.5, ang, rin);
+        const off = 1 - rin, W0 = [Wc[0] - 130 * off, Wc[1] + 260 * off], a0 = lerp(ang - 0.3, ang, rin);
         const M = c.getTransform(), p = M.transformPoint(new DOMPoint(W0[0], W0[1])), q = M.transformPoint(new DOMPoint(W0[0] + Math.cos(a0) * 50, W0[1] + Math.sin(a0) * 50));
         return { fp, W0, a0, ang, ws: [p.x, p.y], fa: Math.atan2(q.y - p.y, q.x - p.x) }; };
     const inFig = fn => layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(F.x, F.y); ctx.rotate(F.lean || 0); ctx.scale(F.s, F.s); const r = fn(ctx); ctx.restore(); return r; });
