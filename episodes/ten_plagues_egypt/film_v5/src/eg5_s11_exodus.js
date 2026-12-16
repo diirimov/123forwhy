@@ -53,9 +53,11 @@ EX.fwalk = function (t, o = {}) {
 };
 // a figure drawn into its own small canvas (material passes are fill-rate bound: the cost follows the canvas area),
 // with a long soft shadow thrown along the ground (up the screen: the sun is behind the camera; down: backlit)
-EX.figure = function (ctx, key, X, Y, s, draw, sh = {}) {
+// memo (optional): a key for drawing on twos; the figure is redrawn only when it changes (a pure function of it)
+EX.figure = function (ctx, key, X, Y, s, draw, sh = {}, memo) {
     const w = Math.ceil(780 * s + 60), h = Math.ceil(1180 * s + 60), ox = Math.round(X - w / 2), oy = Math.round(Y - h + 50 * s + 30);
-    const c = pooled('EX_fg_' + key, w, h), x = c.getContext('2d'); x.translate(-ox, -oy); EX._fo = [ox, oy]; draw(x); x.setTransform(1, 0, 0, 1, 0, 0);
+    const FM = EX._fm || (EX._fm = {}); let c = memo != null && FM[key] && FM[key].memo === memo ? FM[key].c : null;
+    if (!c) { c = pooled('EX_fg_' + key, w, h); const x = c.getContext('2d'); x.translate(-ox, -oy); EX._fo = [ox, oy]; draw(x); x.setTransform(1, 0, 0, 1, 0, 0); FM[key] = { memo, c }; }
     if (sh.a) EX.castShadow(ctx, c, ox, oy, w, h, Y, sh);
     ctx.drawImage(c, 0, 0, w, h, ox, oy, w, h);
 };
@@ -126,6 +128,7 @@ EX.PEOPLE = [
     { seed: 31, f: false, load: 'sack' }, { seed: 42, f: true, load: 'jar' }, { seed: 53, f: false, load: 'staff' }, { seed: 64, f: true, load: 'bundle' },
     { seed: 75, f: false, load: 'none', elder: true }, { seed: 86, f: true, load: 'child' }, { seed: 97, f: false, load: 'bundle' }, { seed: 108, f: true, load: 'jar', elder: true },
     { seed: 119, f: false, load: 'none', child: true }, { seed: 131, f: true, load: 'none', child: true },
+    { seed: 142, f: false, load: 'bundle' }, { seed: 153, f: true, load: 'sack' }, { seed: 164, f: false, load: 'staff', elder: true }, { seed: 177, f: true, load: 'none' },
 ];
 EX.NPH = 12; EX.AS = 0.2;
 EX.cell = () => [Math.ceil(460 * EX.AS), Math.ceil(1240 * EX.AS)];
@@ -573,16 +576,17 @@ EX.shotE3 = function (ctx, t, lt) {
     });
     godRays(ctx, EGO.sunX, 650 - EGO.sunH, 14, 1500, tt, '#ffd8a0', 0.10 + 0.08 * EX.hit(t, 64.4776, 0.3), Math.PI * 0.9, Math.PI * 0.55, 5);
     // the rise he stands on, low in frame, then Moses: low angle, his head where Pharaoh's will be
-    const s = 1.3, X = 470, Y = 1716 + 8 * push;
+    // Moses and his rise on twos: a pure function of the quantised time Tq
+    const Tq = Math.floor(t * 30 + 1e-6) / 30, s = 1.3, X = 470, Y = 1716 + 8 * smooth(clamp((lt - (t - Tq)) / 0.52));
     ctx.drawImage(EX.rock2(), X - 330 * 1.7, Y - 100 * 1.7, 820 * 1.7, 1300 * 1.7);
     const sunP = [EGO.sunX, 650 - EGO.sunH];
-    EX.figure(ctx, 'moses3', X, Y, s, c => QT.humanLive(c, X, Y, s, C5.moses, EX.e3.moses, LT, t, { live: { seed: 11, gazeAmt: 0.15 }, wind: 1.0, props: (cc, K, arms, st) => {
+    EX.figure(ctx, 'moses3', X, Y, s, c => QT.humanLive(c, X, Y, s, C5.moses, EX.e3.moses, LT, Tq, { live: { seed: 11, gazeAmt: 0.15 }, wind: 1.0, props: (cc, K, arms, st) => {
         if (st !== 'back') return; const A_ = arms.L, g = C5.grip(A_, K.D.hand);
         // aim the staff at the sun (figure space), the crook just beyond it
         const sf = [(sunP[0] - X) / s, (sunP[1] - Y) / s], ang = Math.atan2(sf[0] - g[0], -(sf[1] - g[1])), d = Math.hypot(sf[0] - g[0], sf[1] - g[1]);
-        const aim = EX.ramp(t, 64.40, 64.50), a2 = lerp(-0.02, clamp(ang, -0.25, 0.1), aim), L = 930;
+        const aim = EX.ramp(Tq, 64.40, 64.50), a2 = lerp(-0.02, clamp(ang, -0.25, 0.1), aim), L = 930;
         C5.staff(cc, g, a2, L, { L: LT.L, w: 14, crook: -1, glow: 0.4 * aim });
-    } }), { a: 0.25, k: 0.12, skew: -0.4, blur: 4, c: 'rgb(40,24,40)' });
+    } }), { a: 0.25, k: 0.12, skew: -0.4, blur: 4, c: 'rgb(40,24,40)' }, Math.round(Tq * 30));
     // the sun flares on the staff with the boom, then a slow bloom that hands over to frame 0's light
     const fl = EX.hit(t, 64.4776, 0.18) * 0.9 + 0.35 + 0.25 * smooth(clamp((t - 64.75) / 0.25));
     glow(ctx, sunP[0], sunP[1], 260, '#fff0c8', 0.35 * fl, 'lighter');

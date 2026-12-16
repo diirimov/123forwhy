@@ -115,6 +115,13 @@ DK.fig = function (ctx, X, Y, S, P, poseFn, LT, t, o = {}) {
     ctx.save(); ctx.translate(X, Y); ctx.scale(S, S); ttFace(ctx, K.face.eye[0], K.face.eye[1], K.face.hk, P, ex, LT.Lt, t, Object.assign({ bust: false }, o.face || {})); ctx.restore();
     return R;
 };
+// a layer drawn on twos: a pure function of its key (the quantised time), so any render order gives the same frame
+DK.twos = function (slot, key, fn) {
+    const M = DK.memo || (DK.memo = {}), m = M[slot]; if (m && m.key === key) return m.c;
+    const c = pooled('DK_tw' + slot, W, H), x = c.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, W, H);
+    x.save(); fn(x); x.restore(); M[slot] = { key, c }; return c;
+};
 // soft puffs of smoke (no hard outline): [[x, y, r]]
 DK.puffs = function (x, list, body) {
     const c = hex2rgb(body);
@@ -238,6 +245,52 @@ DK.runFar = function (ctx, t) {   // three small figures hurrying for their door
     }
 };
 DK.LAMP1 = [230, 1150];              // where the lamp man holds his lamp (world)
+// D1's people, drawn into a layer in world space (the crane moves under them every frame); t is the quantised time
+DK.d1figs = function (ctx, t, lt, lamp) {
+    const LT = DK.LT1, c1 = DK.CLAP[0], c2 = DK.CLAP[1], P = DK.P1;
+    // the porter, centre-left, walking toward us; on the clap he stops dead and looks back over his shoulder
+    { const X = 410 - 26 * smooth(clamp(lt / 0.5)), Y = 1300, S = 0.5;
+      P4.contact(ctx, X, Y, 70, 10, 0.45);
+      DK.fig(ctx, X, Y, S, P.porter, tt => { const s2 = smooth(clamp((tt - c1 + 0.05) / 0.25)), w2 = (1 - s2) * Math.sin((tt - DK.T0) * Math.PI / 0.45);
+        return { fd: -1, yaw: lerp(-0.2, 0.45, s2), lean: 0.08 - 0.1 * s2, legL: { f: [-48 + 60 * w2, 0] }, legR: { f: [48 - 60 * w2, 0] },
+          armL: { w: [-90 - 30 * w2, -390], hand: 'relax' }, armR: { w: K => P4.add(K.S.shR, [40, -60]), hand: 'grip' },
+          head: { ex: { yaw: lerp(-0.25, 0.6, s2), pitch: lerp(0.05, -0.25, s2), wide: 0.7 * s2, browUp: s2, browIn: 0.6 * s2, jaw: 0.25 * s2 } } }; }, LT, t,
+        { fq: 0.7, props: (c, K, arms, st2) => { if (st2 !== 'back') return; const A = arms.R; W4.jar(c, A.Wr[0] - 10, A.Wr[1] + 10, 1.5, LT.Lw, { c: '#b8683c' }); } }); }
+    // the old man, centre: shading his eyes at the sky; on the clap his hand sinks and his mouth falls open
+    { const X = 590, Y = 1230, S = 0.44;
+      P4.contact(ctx, X, Y, 64, 9, 0.45);
+      HU.drawLive(ctx, X, Y, S, P.elder, tt => { const k = smooth(clamp((tt - c1) / 0.4)), k2 = smooth(clamp((tt - c2 + 0.1) / 0.3));
+        return { fd: -1, yaw: -0.4, lean: -0.06 + 0.1 * k2, armL: { w: [-110, -380], hand: 'relax' },
+          armR: { w: K => k < 0.5 ? P4.add(K.face.brow, [-26, -8]) : P4.add(K.S.shR, [-30 - 60 * (1 - k2), 220 - 60 * (1 - k)]), hand: k < 0.5 ? 'open' : 'relax', front: true, ha: -0.3 },
+          head: { ex: { yaw: -0.45, pitch: -0.32 + 0.2 * k2, browUp: 0.4 + 0.6 * k, browIn: 0.5 + 0.4 * k, wide: 0.6 * k, jaw: 0.35 * k, squint: 0.5 * (1 - k) } } }; }, LT.Lt, t, { L: LT.L }); }
+    // the lamp man at his door (left): fumbling with flint and wick, his face over it; the lamp catches on the tabl (49.478)
+    // and he lifts it, cupping it, staring up into the dark
+    { const X = 262, Y = 1320, S = 0.6, F = DK.rel(X, Y, S);
+      P4.contact(ctx, X, Y, 84, 12, 0.5);
+      DK.fig(ctx, X, Y, S, P.lampman, tt => { const u2 = smooth(clamp((tt - 49.52) / 0.4)), go = tt > 48.9 ? 1 : 0, strike = go * Math.sin((tt - 48.9) * 30) * (1 - smooth(clamp((tt - 49.46) / 0.05))), lp = [DK.LAMP1[0], DK.LAMP1[1] - 60 * u2];
+        return { fd: -1, yaw: -0.3, lean: 0.16 * (1 - u2), bend: 0.12 * (1 - u2), legL: { f: [-60, 0] }, legR: { f: [40, 0] },
+          armL: { w: F(P4.add(lp, [-6, 14])), hand: 'cup', front: true, ha: 0.3, bend: -1 },
+          armR: { w: F(P4.add(lp, [30 + 8 * strike, -18 + 12 * strike])), hand: u2 > 0.4 ? 'cup' : 'grip', front: true, ha: -0.6 },
+          head: { ex: { yaw: lerp(-0.15, -0.45, u2), pitch: lerp(0.3, -0.2, u2), browIn: 0.8, browUp: 0.3 + 0.6 * u2, wide: 0.3 + 0.5 * u2, jaw: 0.1 + 0.25 * u2, lookY: lerp(0.6, -0.4, u2) } } }; },
+        LT, t, { fq: 0.7 });
+      DK.clayLamp(ctx, lamp[0] - 6, lamp[1] + 14, 0.62, LT.Lw, 1); }
+    // the mother and her son (right): she stares up; on the clap she pulls him into her side; on the next her hand goes
+    // to her mouth; he clings to her
+    { const XM = 800, XS = 690, Y = 1520, S = 0.78;
+      P4.contact(ctx, XM, Y, 110, 15, 0.5); P4.contact(ctx, XS, Y, 84, 12, 0.5);
+      const pull = tt => smooth(clamp((tt - c1 - 0.05) / 0.35));
+      const sonPose = tt => { const k = pull(tt), k2 = smooth(clamp((tt - c2) / 0.3));
+        return { x: 36 * k, fd: 1, yaw: lerp(-0.2, 0.3, k), lean: 0.05 + 0.1 * k, legL: { f: [-40 + 30 * k, 0] }, legR: { f: [50 + 30 * k, 0] },
+          armL: { w: [lerp(-100, 120, k), lerp(-300, -380, k)], hand: k > 0.5 ? 'grip' : 'relax', front: true }, armR: { w: [lerp(100, 140, k), lerp(-320, -420, k)], hand: k > 0.5 ? 'grip' : 'relax', bend: 1 },
+          head: { ex: { yaw: lerp(-0.5, 0.2, k), pitch: lerp(-0.3, 0.05, k) - 0.1 * k2, browUp: 0.3 + 0.7 * k, browIn: 0.4 + 0.6 * k, wide: 0.3 + 0.6 * k2, jaw: 0.2 * k } } }; };
+      DK.fig(ctx, XS, Y, S, P.son, sonPose, LT, t, { fq: 0.7 });
+      const sK = DK.sk(P.son, sonPose, t - 0.05), sonSh = DK.at(XS, Y, S, sK.S.shR), F = DK.rel(XM, Y, S);
+      DK.fig(ctx, XM, Y, S, P.mother, tt => { const k = pull(tt), k2 = smooth(clamp((tt - c2) / 0.35));
+        return { fd: -1, yaw: lerp(-0.3, -0.45, k), lean: -0.04 + 0.12 * k, twist: 0.2 * k,
+          armL: { w: k < 0.05 ? [-90, -390] : F(P4.add(sonSh, [lerp(30, 4, k), 34])), hand: k > 0.4 ? 'open' : 'relax', front: true, ha: 0.5, bend: -1 },
+          armR: { w: [lerp(90, 0, k2), lerp(-380, -590, k2)], hand: k2 > 0.5 ? 'fist' : 'relax', front: true, ha: -0.4 },
+          head: { ex: { yaw: lerp(-0.4, -0.15, k), pitch: lerp(-0.35, -0.1, k) + 0.12 * k2, browUp: 0.4 + 0.6 * k, browIn: 0.3 + 0.7 * k, wide: 0.3 + 0.7 * k2, jaw: 0.1 + 0.3 * k - 0.2 * k2, lookY: lerp(-0.7, 0, k), lookX: lerp(-0.2, 0.5, k2) } } }; }, LT, t, { fq: 0.7 }); }
+};
 DK.shotD1 = function (ctx, t, lt) {
     const LT = DK.LT1, fy = DK.front1(t), c1 = DK.CLAP[0], c2 = DK.CLAP[1];   // 48.806, 49.702
     const cam = 130 * (1 - smoother(clamp(lt / 1.75)));          // the crane comes down with the dark
@@ -263,51 +316,11 @@ DK.shotD1 = function (ctx, t, lt) {
     }, 1.2);
     ctx.drawImage(DK.city1(), 0, 700);
     DK.runFar(ctx, t);
-    const P = DK.P1;
-    // the porter, centre-left, walking toward us; on the clap he stops dead and looks back over his shoulder
-    { const X = 410 - 26 * smooth(clamp(lt / 0.5)), Y = 1300, S = 0.5;
-      P4.contact(ctx, X, Y, 70, 10, 0.45);
-      DK.fig(ctx, X, Y, S, P.porter, tt => { const s2 = smooth(clamp((tt - c1 + 0.05) / 0.25)), w2 = (1 - s2) * Math.sin((tt - DK.T0) * Math.PI / 0.45);
-        return { fd: -1, yaw: lerp(-0.2, 0.45, s2), lean: 0.08 - 0.1 * s2, legL: { f: [-48 + 60 * w2, 0] }, legR: { f: [48 - 60 * w2, 0] },
-          armL: { w: [-90 - 30 * w2, -390], hand: 'relax' }, armR: { w: K => P4.add(K.S.shR, [40, -60]), hand: 'grip' },
-          head: { ex: { yaw: lerp(-0.25, 0.6, s2), pitch: lerp(0.05, -0.25, s2), wide: 0.7 * s2, browUp: s2, browIn: 0.6 * s2, jaw: 0.25 * s2 } } }; }, LT, t,
-        { fq: 0.7, props: (c, K, arms, st2) => { if (st2 !== 'back') return; const A = arms.R; W4.jar(c, A.Wr[0] - 10, A.Wr[1] + 10, 1.5, LT.Lw, { c: '#b8683c' }); } }); }
-    // the old man, centre: shading his eyes at the sky; on the clap his hand sinks and his mouth falls open
-    { const X = 590, Y = 1230, S = 0.44;
-      P4.contact(ctx, X, Y, 64, 9, 0.45);
-      HU.drawLive(ctx, X, Y, S, P.elder, tt => { const k = smooth(clamp((tt - c1) / 0.4)), k2 = smooth(clamp((tt - c2 + 0.1) / 0.3));
-        return { fd: -1, yaw: -0.4, lean: -0.06 + 0.1 * k2, armL: { w: [-110, -380], hand: 'relax' },
-          armR: { w: K => k < 0.5 ? P4.add(K.face.brow, [-26, -8]) : P4.add(K.S.shR, [-30 - 60 * (1 - k2), 220 - 60 * (1 - k)]), hand: k < 0.5 ? 'open' : 'relax', front: true, ha: -0.3 },
-          head: { ex: { yaw: -0.45, pitch: -0.32 + 0.2 * k2, browUp: 0.4 + 0.6 * k, browIn: 0.5 + 0.4 * k, wide: 0.6 * k, jaw: 0.35 * k, squint: 0.5 * (1 - k) } } }; }, LT.Lt, t, { L: LT.L }); }
-    // the lamp man at his door (left): fumbling with flint and wick, his face over it; the lamp catches on the tabl (49.478)
-    // and he lifts it, cupping it, staring up into the dark
-    const lit = smooth(clamp((t - 49.478 + 0.01) / 0.06)), up = smooth(clamp((t - 49.52) / 0.4)), lamp = [DK.LAMP1[0], DK.LAMP1[1] - 60 * up];
-    { const X = 262, Y = 1320, S = 0.6, F = DK.rel(X, Y, S);
-      P4.contact(ctx, X, Y, 84, 12, 0.5);
-      DK.fig(ctx, X, Y, S, P.lampman, tt => { const u2 = smooth(clamp((tt - 49.52) / 0.4)), go = tt > 48.9 ? 1 : 0, strike = go * Math.sin((tt - 48.9) * 30) * (1 - smooth(clamp((tt - 49.46) / 0.05))), lp = [DK.LAMP1[0], DK.LAMP1[1] - 60 * u2];
-        return { fd: -1, yaw: -0.3, lean: 0.16 * (1 - u2), bend: 0.12 * (1 - u2), legL: { f: [-60, 0] }, legR: { f: [40, 0] },
-          armL: { w: F(P4.add(lp, [-6, 14])), hand: 'cup', front: true, ha: 0.3, bend: -1 },
-          armR: { w: F(P4.add(lp, [30 + 8 * strike, -18 + 12 * strike])), hand: u2 > 0.4 ? 'cup' : 'grip', front: true, ha: -0.6 },
-          head: { ex: { yaw: lerp(-0.15, -0.45, u2), pitch: lerp(0.3, -0.2, u2), browIn: 0.8, browUp: 0.3 + 0.6 * u2, wide: 0.3 + 0.5 * u2, jaw: 0.1 + 0.25 * u2, lookY: lerp(0.6, -0.4, u2) } } }; },
-        LT, t, { fq: 0.7 });
-      DK.clayLamp(ctx, lamp[0] - 6, lamp[1] + 14, 0.62, LT.Lw, 1); }
+    // the people on twos: a pure function of the quantised time Tq (any render order gives the same frame)
+    const Tq = Math.floor(t * 30 + 1e-6) / 30, ltq = lt - (t - Tq);
+    const lit = smooth(clamp((t - 49.478 + 0.01) / 0.06)), up = smooth(clamp((Tq - 49.52) / 0.4)), lamp = [DK.LAMP1[0], DK.LAMP1[1] - 60 * up];
+    ctx.drawImage(DK.twos('d1', Math.round(Tq * 30), x => DK.d1figs(x, Tq, ltq, lamp)), 0, 0);
     const wick = [lamp[0] + 26, lamp[1] - 1];
-    // the mother and her son (right): she stares up; on the clap she pulls him into her side; on the next her hand goes
-    // to her mouth; he clings to her
-    { const XM = 800, XS = 690, Y = 1520, S = 0.78;
-      P4.contact(ctx, XM, Y, 110, 15, 0.5); P4.contact(ctx, XS, Y, 84, 12, 0.5);
-      const pull = tt => smooth(clamp((tt - c1 - 0.05) / 0.35));
-      const sonPose = tt => { const k = pull(tt), k2 = smooth(clamp((tt - c2) / 0.3));
-        return { x: 36 * k, fd: 1, yaw: lerp(-0.2, 0.3, k), lean: 0.05 + 0.1 * k, legL: { f: [-40 + 30 * k, 0] }, legR: { f: [50 + 30 * k, 0] },
-          armL: { w: [lerp(-100, 120, k), lerp(-300, -380, k)], hand: k > 0.5 ? 'grip' : 'relax', front: true }, armR: { w: [lerp(100, 140, k), lerp(-320, -420, k)], hand: k > 0.5 ? 'grip' : 'relax', bend: 1 },
-          head: { ex: { yaw: lerp(-0.5, 0.2, k), pitch: lerp(-0.3, 0.05, k) - 0.1 * k2, browUp: 0.3 + 0.7 * k, browIn: 0.4 + 0.6 * k, wide: 0.3 + 0.6 * k2, jaw: 0.2 * k } } }; };
-      DK.fig(ctx, XS, Y, S, P.son, sonPose, LT, t, { fq: 0.7 });
-      const sK = DK.sk(P.son, sonPose, t - 0.05), sonSh = DK.at(XS, Y, S, sK.S.shR), F = DK.rel(XM, Y, S);
-      DK.fig(ctx, XM, Y, S, P.mother, tt => { const k = pull(tt), k2 = smooth(clamp((tt - c2) / 0.35));
-        return { fd: -1, yaw: lerp(-0.3, -0.45, k), lean: -0.04 + 0.12 * k, twist: 0.2 * k,
-          armL: { w: k < 0.05 ? [-90, -390] : F(P4.add(sonSh, [lerp(30, 4, k), 34])), hand: k > 0.4 ? 'open' : 'relax', front: true, ha: 0.5, bend: -1 },
-          armR: { w: [lerp(90, 0, k2), lerp(-380, -590, k2)], hand: k2 > 0.5 ? 'fist' : 'relax', front: true, ha: -0.4 },
-          head: { ex: { yaw: lerp(-0.4, -0.15, k), pitch: lerp(-0.35, -0.1, k) + 0.12 * k2, browUp: 0.4 + 0.6 * k, browIn: 0.3 + 0.7 * k, wide: 0.3 + 0.7 * k2, jaw: 0.1 + 0.3 * k - 0.2 * k2, lookY: lerp(-0.7, 0, k), lookX: lerp(-0.2, 0.5, k2) } } }; }, LT, t, { fq: 0.7 }); }
     // ---- the dark: everything above the front (a little behind its lit underside), then the lamps punch light back
     const [mc, mx] = DK.maskBegin(ctx);
     const base = '#2c2f54';
@@ -326,6 +339,13 @@ DK.shotD1 = function (ctx, t, lt) {
     DK.DOORS1.forEach((d, i) => DK.doorGlow(ctx, d[0] + 8, d[1], d[2] - 16, d[3] - 10, doorK[i], t, i + 3));
     DK.WINS1.forEach((w, i) => { const k = smooth(clamp((t - w[3]) / 0.12)); if (k > 0.01) P4.light(ctx, w[0], w[1], w[2] * 0.9, '#ffb060', 0.55 * k * (0.9 + 0.1 * noise1(t * 6 + i)), 'screen'); });
     if (lit > 0) { P4.light(ctx, wick[0], wick[1] - 10, 230, '#ff9a50', 0.32 * lit * fl, 'screen'); QT.lampFlame(ctx, wick, t, 41, lit * (0.6 + 0.4 * up), 0.25 * (1 - up), 0.85); DK.motes(ctx, t, wick, 180, 22, 7, 0.5 * lit); }
+    // the darkness has body: faint violet billows roll inside the black mass (after the mask, so they read in it)
+    { const tex = DK.tint('violet', 'rgb(84,58,86)'), drift = (t - DK.T0) * 24;
+      ctx.save(); ctx.beginPath(); ctx.moveTo(-60, -900); for (let xx = -60; xx <= W + 60; xx += 40) ctx.lineTo(xx, DK.edge1(xx, t, fy) - 96); ctx.lineTo(W + 60, -900); ctx.closePath(); ctx.clip();
+      ctx.globalCompositeOperation = 'screen';
+      for (let k = 0; k < 2; k++) { const sc = 1.5 + 0.8 * k, w = 1024 * sc, h = 512 * sc, ox = ((drift * (1 + 0.6 * k)) % w + w) % w, y0 = Math.min(fy, 2400) - h * 0.9 - 120 * k;
+          ctx.globalAlpha = 0.28 - 0.1 * k; for (let yy = y0; yy > -900 - h; yy -= h) for (let xx = -ox; xx < W; xx += w) ctx.drawImage(tex, xx, yy, w, h); }
+      ctx.restore(); }
     ctx.restore();
     DK.haze(ctx, t, 0.28 * smooth(clamp((t - 49.4) / 0.6)), { c: 'rgb(18,18,36)', key: 'night' });
 };
@@ -355,11 +375,11 @@ DK.shotD2 = function (ctx, t, lt) {
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(DK.room2(), 0, 0);
     const meet = [548, 1062], S = 1.32, YB = 1600;
-    // Sahu, behind the lamp, kneeling up: eyes searching the dark, one hand feeling out into it
+    // Sahu, behind the lamp, kneeling up: eyes searching the dark, his far hand feeling out into it, slowly sweeping
     { const X = 600, Y = 1430, S2 = 1.0;
       DK.fig(ctx, X, Y, S2, C5.sahu, tt => ({ fd: 1, yaw: 0.2, hipY: -250, lean: 0.06, bend: 0.04,
         legL: { f: [-150, 0], bend: -1, kneel: true }, legR: { f: [-110, 0], bend: -1, kneel: true },
-        armR: { w: [70, -262], hand: 'grip', ha: 0.4 }, armL: { w: [-50, -266], hand: 'grip' },
+        armR: { w: [150 + 24 * Math.sin(tt * 1.9), -630 + 18 * Math.sin(tt * 2.6 + 1)], hand: 'open', bend: 1, ha: -0.15 }, armL: { w: K => K.at(14, 160), hand: 'relax', front: true, bend: 1 },
         head: { ex: { yaw: 0.3 + 0.25 * Math.sin(tt * 1.7), pitch: -0.08, browUp: 0.9, browIn: 0.8, wide: 0.7, jaw: 0.25, lookX: 0.8 * Math.sin(tt * 2.6), lookY: -0.3 } } }), LT, t, { fq: 0.56, live: { gazeAmt: 1.8, gazeRate: 2 } }); }
     // Meryt (left) and Kha (right), kneeling, reaching with their near hands; the hands find each other over the flame on
     // the clap. Their far hands rest on their knees.
@@ -435,6 +455,39 @@ DK.puffs3 = function (t) {     // puffs rolling up the face of the wall
     }
     return out;
 };
+// D3's people (screen space, under the camera of the quantised time t)
+DK.d3figs = function (ctx, t) {
+    const LT = DK.LT3, c1 = DK.CLAP[3], tb = 51.940, c2 = DK.CLAP[4];
+    // a neighbour in the yard by the fold, a water jar on her shoulder, stopped, looking at the dark
+    { const nb = C5.citizen(141, { hebrew: true, female: true });
+      P4.contact(ctx, 690, 1262, 50, 8, 0.45);
+      HU.drawLive(ctx, 690, 1262, 0.36, nb, { fd: -1, yaw: -0.4, armR: { w: K => P4.add(K.face.brow, [20, -30]), hand: 'grip', front: false }, armL: { w: [-100, -380], hand: 'relax' }, head: { ex: { yaw: -0.5, pitch: -0.1, browUp: 0.6, wide: 0.4 } } }, LT.Lt, t,
+        { L: LT.L, props: (c, K, arms, st) => { if (st === 'back') W4.jar(c, K.face.brow[0] + 30, K.face.brow[1] - 30, 1.6, LT.Lw, { c: '#b8683c' }); } }); }
+    // the family at their door (right), looking toward the dark (left)
+    const S = 0.88, YB = 1700;
+    const XE = 590, XL = 735, XN = 880, XA = 985;
+    for (const [px, r] of [[XE, 70], [XL, 90], [XN, 70], [XA, 90]]) P4.contact(ctx, px, YB, r, 12, 0.5);
+    const ezraPose = tt => { const p = smooth(clamp((tt - c1 + 0.06) / 0.26)), back = smooth(clamp((tt - tb) / 0.4));
+        return { x: -10 * p + 30 * back, fd: -1, yaw: -0.38 + 0.25 * back, lean: 0.06 + 0.08 * p - 0.12 * back, legL: { f: [-70 + 30 * back, 0] }, legR: { f: [40, 0] },
+          armL: { w: [lerp(-80, -330, p * (1 - 0.7 * back)), lerp(-370, -700, p * (1 - 0.6 * back))], hand: 'open', ha: -0.5, bend: -1 }, armR: { w: [70, -370], hand: 'relax' },
+          head: { ex: { yaw: -0.45 + 0.35 * back, pitch: -0.12, browUp: 0.8, browIn: 0.5, wide: 0.7, jaw: 0.3 * p, lookX: -0.5 + 0.6 * back, lookY: -0.25 } } }; };
+    DK.fig(ctx, XE, YB, S, C5.ezra, ezraPose, LT, t, { fq: 0.62 });
+    const eK = DK.sk(C5.ezra, ezraPose, t - 0.06), eSh = DK.at(XE, YB, S, eK.S.shR), FL = DK.rel(XL, YB, S);
+    DK.fig(ctx, XL, YB, S, C5.eli, tt => { const k = smooth(clamp((tt - tb + 0.14) / 0.3));
+        return { fd: -1, yaw: -0.32, lean: 0.04 + 0.08 * k, x: -16 * k, legL: { f: [-60 - 30 * k, 0] }, legR: { f: [40, 0] },
+          armL: { w: k > 0.02 ? FL(P4.add(eSh, [lerp(60, 8, k), lerp(60, 6, k)])) : [-80, -400], hand: k > 0.5 ? 'open' : 'relax', front: true, ha: 0.5, bend: -1 }, armR: { w: [80, -390], hand: 'relax' },
+          head: { ex: { yaw: -0.4, pitch: -0.1 + 0.1 * k, browIn: 0.7, browUp: 0.55, frown: 0.25, lookX: -0.55, lookY: -0.2 + 0.3 * k } } }; }, LT, t, { fq: 0.62 });
+    // Adah in the doorway, one hand on the post, the other round Noa, who hides her face in her mother's side
+    const noaPose = tt => ({ fd: 1, yaw: 0.45, lean: 0.1, x: 6 * smooth(clamp((tt - c2) / 0.3)), legL: { f: [-40, 0] }, legR: { f: [40, 0] }, armL: { w: [120, -430], hand: 'grip', front: true }, armR: { w: [150, -450], hand: 'grip' },
+        head: { ex: { yaw: 0.55, pitch: 0.12, browUp: 0.7, browIn: 0.7, squint: 0.4, lookX: 0.8 } } });
+    const nK = DK.sk(C5.noa, noaPose, t), nSh = DK.at(XN, YB, S, nK.S.shR), FA = DK.rel(XA, YB, S);
+    const aPose = tt => { const k = smooth(clamp((tt - c2) / 0.3));
+        return { fd: -1, yaw: -0.3, lean: 0.03 + 0.05 * k, armL: { w: FA(P4.add(nSh, [14 - 8 * k, 24 - 10 * k])), hand: 'open', front: true, ha: 0.7, bend: -1 },
+          armR: { w: [110, -720], hand: 'grip', ha: -0.3 },
+          head: { ex: { yaw: -0.4, pitch: -0.05 + 0.05 * k, browUp: 0.75, browIn: 0.85, wide: 0.3, press: 0.35 * k, lookX: -0.6, lookY: -0.2 } } }; };
+    DK.fig(ctx, XN, YB, S, C5.noa, noaPose, LT, t, { fq: 0.62 });
+    DK.fig(ctx, XA, YB, S, C5.adah, aPose, LT, t, { fq: 0.62 });
+};
 DK.shotD3 = function (ctx, t, lt) {
     const LT = DK.LT3, c1 = DK.CLAP[3], tb = 51.940, c2 = DK.CLAP[4];   // 51.492, 51.940, 52.388
     const z = 1 + 0.07 * smoother(clamp(lt / 1.79)), cx = 760, cy = 960;
@@ -467,35 +520,10 @@ DK.shotD3 = function (ctx, t, lt) {
     // the light of Goshen: soft rays from the upper right across the yard
     P4.shaft(ctx, [1080, 120], [1080, 420], [420, 1500], [120, 1300], '#ffe8c0', 0.16, 33, t);
     DK.sheep3(ctx, t);
-    // a neighbour in the yard by the fold, a water jar on her shoulder, stopped, looking at the dark
-    { const nb = C5.citizen(141, { hebrew: true, female: true });
-      P4.contact(ctx, 690, 1262, 50, 8, 0.45);
-      HU.drawLive(ctx, 690, 1262, 0.36, nb, { fd: -1, yaw: -0.4, armR: { w: K => P4.add(K.face.brow, [20, -30]), hand: 'grip', front: false }, armL: { w: [-100, -380], hand: 'relax' }, head: { ex: { yaw: -0.5, pitch: -0.1, browUp: 0.6, wide: 0.4 } } }, LT.Lt, t,
-        { L: LT.L, props: (c, K, arms, st) => { if (st === 'back') W4.jar(c, K.face.brow[0] + 30, K.face.brow[1] - 30, 1.6, LT.Lw, { c: '#b8683c' }); } }); }
-    // the family at their door (right), looking toward the dark (left)
-    const S = 0.88, YB = 1700;
-    const XE = 590, XL = 735, XN = 880, XA = 985;
-    for (const [px, r] of [[XE, 70], [XL, 90], [XN, 70], [XA, 90]]) P4.contact(ctx, px, YB, r, 12, 0.5);
-    const ezraPose = tt => { const p = smooth(clamp((tt - c1 + 0.06) / 0.26)), back = smooth(clamp((tt - tb) / 0.4));
-        return { x: -10 * p + 30 * back, fd: -1, yaw: -0.38 + 0.25 * back, lean: 0.06 + 0.08 * p - 0.12 * back, legL: { f: [-70 + 30 * back, 0] }, legR: { f: [40, 0] },
-          armL: { w: [lerp(-80, -330, p * (1 - 0.7 * back)), lerp(-370, -700, p * (1 - 0.6 * back))], hand: 'open', ha: -0.5, bend: -1 }, armR: { w: [70, -370], hand: 'relax' },
-          head: { ex: { yaw: -0.45 + 0.35 * back, pitch: -0.12, browUp: 0.8, browIn: 0.5, wide: 0.7, jaw: 0.3 * p, lookX: -0.5 + 0.6 * back, lookY: -0.25 } } }; };
-    DK.fig(ctx, XE, YB, S, C5.ezra, ezraPose, LT, t, { fq: 0.62 });
-    const eK = DK.sk(C5.ezra, ezraPose, t - 0.06), eSh = DK.at(XE, YB, S, eK.S.shR), FL = DK.rel(XL, YB, S);
-    DK.fig(ctx, XL, YB, S, C5.eli, tt => { const k = smooth(clamp((tt - tb + 0.14) / 0.3));
-        return { fd: -1, yaw: -0.32, lean: 0.04 + 0.08 * k, x: -16 * k, legL: { f: [-60 - 30 * k, 0] }, legR: { f: [40, 0] },
-          armL: { w: k > 0.02 ? FL(P4.add(eSh, [lerp(60, 8, k), lerp(60, 6, k)])) : [-80, -400], hand: k > 0.5 ? 'open' : 'relax', front: true, ha: 0.5, bend: -1 }, armR: { w: [80, -390], hand: 'relax' },
-          head: { ex: { yaw: -0.4, pitch: -0.1 + 0.1 * k, browIn: 0.7, browUp: 0.55, frown: 0.25, lookX: -0.55, lookY: -0.2 + 0.3 * k } } }; }, LT, t, { fq: 0.62 });
-    // Adah in the doorway, one hand on the post, the other round Noa, who hides her face in her mother's side
-    const noaPose = tt => ({ fd: 1, yaw: 0.45, lean: 0.1, x: 6 * smooth(clamp((tt - c2) / 0.3)), legL: { f: [-40, 0] }, legR: { f: [40, 0] }, armL: { w: [120, -430], hand: 'grip', front: true }, armR: { w: [150, -450], hand: 'grip' },
-        head: { ex: { yaw: 0.55, pitch: 0.12, browUp: 0.7, browIn: 0.7, squint: 0.4, lookX: 0.8 } } });
-    const nK = DK.sk(C5.noa, noaPose, t), nSh = DK.at(XN, YB, S, nK.S.shR), FA = DK.rel(XA, YB, S);
-    const aPose = tt => { const k = smooth(clamp((tt - c2) / 0.3));
-        return { fd: -1, yaw: -0.3, lean: 0.03 + 0.05 * k, armL: { w: FA(P4.add(nSh, [14 - 8 * k, 24 - 10 * k])), hand: 'open', front: true, ha: 0.7, bend: -1 },
-          armR: { w: [110, -720], hand: 'grip', ha: -0.3 },
-          head: { ex: { yaw: -0.4, pitch: -0.05 + 0.05 * k, browUp: 0.75, browIn: 0.85, wide: 0.3, press: 0.35 * k, lookX: -0.6, lookY: -0.2 } } }; };
-    DK.fig(ctx, XN, YB, S, C5.noa, noaPose, LT, t, { fq: 0.62 });
-    DK.fig(ctx, XA, YB, S, C5.adah, aPose, LT, t, { fq: 0.62 });
+    // the people on twos (a pure function of the quantised time Tq), drawn under that instant's camera
+    { const Tq = Math.floor(t * 30 + 1e-6) / 30, zq = 1 + 0.07 * smoother(clamp((lt - (t - Tq)) / 1.79));
+      const lay = DK.twos('d3', Math.round(Tq * 30), x => { x.translate(cx, cy); x.scale(zq, zq); x.translate(-cx, -cy); DK.d3figs(x, Tq); });
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(lay, 0, 0); ctx.restore(); }
     ctx.restore();
 };
 

@@ -32,6 +32,51 @@ LB.hit = (t, te, tau = 0.12, lead = 0.012) => { const u = t - (te - lead); retur
 LB.ramp = (t, a, b) => smooth(clamp((t - a) / (b - a)));
 // a figure drawn into its own layer so it can throw one long ground shadow (QT.layer / QT.shadow)
 LB.toFig = (nx, ny, ns) => p => [(p[0] - nx) / ns, (p[1] - ny) / ns];
+LB.toScr = (nx, ny, ns) => p => [nx + p[0] * ns, ny + p[1] * ns];
+LB.ease = (t, keys) => {   // a scalar through keyed values [[t, v], ...] (smooth per segment)
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 0; i < keys.length - 1; i++) if (t < keys[i + 1][0]) return lerp(keys[i][1], keys[i + 1][1], smooth((t - keys[i][0]) / (keys[i + 1][0] - keys[i][0])));
+    return keys[keys.length - 1][1];
+};
+// ---------------------------------------------------------------- cost savers
+// draw fn at resolution k (people in the middle distance: 1/k² of the paint cost), then scale it up (optionally soft:
+// depth of field)
+LB.lowres = function (ctx, k, fn, o = {}) {
+    const R = o.R || [0, 0, W, H], w = Math.ceil((R[2] - R[0]) * k), h = Math.ceil((R[3] - R[1]) * k), c = pooled('LB_lowres' + (o.slot || 0), w, h), x = c.getContext('2d');
+    const m = ctx.getTransform(); x.setTransform(m.a * k, m.b * k, m.c * k, m.d * k, (m.e - R[0]) * k, (m.f - R[1]) * k);
+    fn(x);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; if (o.blur) ctx.filter = `blur(${o.blur}px)`;
+    if (o.alpha !== undefined) ctx.globalAlpha = o.alpha;
+    ctx.drawImage(c, 0, 0, w, h, R[0], R[1], R[2] - R[0], R[3] - R[1]); ctx.restore();
+    return c;
+};
+// a layer's ground shadow (QT.shadow's geometry) computed at half resolution: the blur is the cost
+LB.shadow = function (ctx, layer, gy, o = {}) {
+    const k = 0.5, w = W * k, h = H * k, s = pooled('LB_shA', w, h), sx = s.getContext('2d');
+    const sk0 = o.src || 1; sx.drawImage(layer, 0, 0, W * sk0, H * sk0, 0, 0, w, h); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = o.c || 'rgb(70,44,52)'; sx.fillRect(0, 0, w, h);
+    const d = pooled('LB_shB', w, h), dx = d.getContext('2d'), kk = o.k ?? 0.22, sk = o.skew ?? 0.9, g = gy * k;
+    dx.filter = `blur(${(o.blur ?? 5) * k}px)`; dx.setTransform(1, 0, -sk, -kk, sk * g, g + kk * g); dx.drawImage(s, 0, 0);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = o.a ?? 0.5; ctx.drawImage(d, 0, 0, w, h, 0, 0, W, H); ctx.restore();
+};
+// a big figure seen only inside the screen region R = [x0, y0, x1, y1]: drawn offscreen with R's right and bottom edges
+// on the material clamp (P4.mat clamps paint boxes to W+400 / H+400), so the parts of its paint boxes beyond R (the
+// legs below a close-up, the empty side) are never painted
+LB.region = function (ctx, R, fn) {
+    const CW = W + 400, CH = H + 400, ox = CW - R[2], oy = CH - R[3], c = pooled('LB_region', CW, CH), x = c.getContext('2d');
+    const m = ctx.getTransform(); x.setTransform(m.a, m.b, m.c, m.d, m.e + ox, m.f + oy);
+    const r = fn(x);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c, R[0] + ox, R[1] + oy, R[2] - R[0], R[3] - R[1], R[0], R[1], R[2] - R[0], R[3] - R[1]); ctx.restore();
+    return r;
+};
+// a plain-walking pose: feet planted (the stance foot never slides), the root carried between them, a rise at
+// mid-stance, the arms swinging against the legs. Step length L (figure units, sign = direction), step time T.
+LB.walk = function (tt, t0, T, L, o = {}) {
+    const u = Math.max(0, (tt - t0) / T), k = Math.floor(u), f = u - k, sg = Math.sign(L) || 1, w0 = o.w0 ?? 46;
+    const stance = k * L, from = (k - 1) * L, to = (k + 1) * L, sw = lerp(from, to, smooth(f)), lift = -26 * Math.sin(Math.PI * f);
+    const A = k % 2 === 0, fL = A ? [stance - sg * w0 * 0.2, 0] : [sw - sg * w0 * 0.2, lift], fR = A ? [sw + sg * w0 * 0.2, lift] : [stance + sg * w0 * 0.2, 0];
+    const arm = Math.sin(Math.PI * (u + 0.5)) * (o.arm ?? 34);
+    return { x: (k - 0.5 + f) * L, hipY: (o.hipY ?? -442) - 7 * Math.sin(Math.PI * f), lean: (o.lean ?? 0.05), legL: { f: fL }, legR: { f: fR }, swing: arm * (A ? 1 : -1) };
+};
 
 // ================================================================ LB1 the farmstead, wide
 // the ox's lying pose (montage 5.0) gives the targets for Nakht's hands: computed once (a pure function of constants)
@@ -79,7 +124,7 @@ LB.shot1 = function (ctx, t, lt) {
     QT.farmHerd(ctx, m);
     // Nebet in the middle distance, in front of the granaries (her own ground shadow)
     { const B = LB.N1b; P4.contact(ctx, B.x - 30, B.y + 2, 70, 10, 0.4);
-      QT.humanLive(ctx, B.x, B.y, B.s, C4.nebet, LB.nebetPF1, LS, t, { live: { seed: 3.1 } }); }
+      LB.lowres(ctx, 0.7, lx => QT.humanLive(lx, B.x, B.y, B.s, C4.nebet, LB.nebetPF1, LS, t, { live: { seed: 3.1 } }), { slot: 'n1', R: [600, 620, 960, 1170] }); }
     W4.haze(ctx, 980, 1180, '#e8d0a6', 0.1);
     W4.tufts(ctx, 0, 1150, W, 1300, 26, 4, '#8a7a40', t, 0.4);
     // the group: the ox in front, Nakht behind it, in one layer that throws one long shadow
@@ -98,7 +143,7 @@ LB.shot1 = function (ctx, t, lt) {
             const A = arms.R, h = A.Wr, d = [Math.cos(A.ang + Math.PI / 2), Math.sin(A.ang + Math.PI / 2)];
             W4.staff(c, P4.add(h, P4.mul(d, -100)), P4.add(h, P4.mul(d, 470)), Lw, 1, { crook: true });
         } });
-    QT.shadow(ctx, Lc, oy, { a: 0.42, k: 0.2, skew: 1.1, blur: 6 });
+    LB.shadow(ctx, Lc, oy, { a: 0.42, k: 0.2, skew: 1.1, blur: 6 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
     // dust: the knees hit (on the boom), the hind end drops (on the duff), Nakht's knees
     W4.dust(ctx, ox + 260, oy, 1.1, t, 25.11, 31, '#dcbc8c', { n: 12, life: 1.3 });
@@ -123,16 +168,20 @@ LB.yT = function () {
     if (LB._yT) return LB._yT;
     const Y = LB.Y, G = BEAST.geom('ox', Y.oxP, 26.5, Y.oo);
     const poll = BEAST.toScreen(Y.ox, Y.oy, Y.os, 'ox', 1, G.HT([30, -8])), cheek = BEAST.toScreen(Y.ox, Y.oy, Y.os, 'ox', 1, G.HT([84, 84])), jaw = BEAST.toScreen(Y.ox, Y.oy, Y.os, 'ox', 1, G.HT([40, 120]));
-    return LB._yT = { poll, cheek, jaw, nx: poll[0] + 300, ny: Y.oy - 40, ns: 0.98 };
+    const crest = BEAST.toScreen(Y.ox, Y.oy, Y.os, 'ox', 1, G.HT([-34, 10]));
+    return LB._yT = { poll, cheek, jaw, crest, nx: poll[0] + 300, ny: Y.oy - 40, ns: 0.98 };
 };
+// a hand that holds on to the hide: fingers curled round the neck (between cup and grip), tightening as he bows
+LB.CLUTCH = [HU.handBlend('cup', 'grip', 0.45), HU.handBlend('cup', 'grip', 0.8)];
 LB.nakhtPF2 = function (tt) {
     const Y = LB.yT(), F = LB.toFig(Y.nx, Y.ny, Y.ns);
     const bow = smooth(clamp((tt - 27.36) / 0.4));
-    // his right hand strokes the ox's cheek (slow, uneven), the left rests on the poll; the chest heaves in sobs
+    // his right hand strokes the ox's cheek (slow, uneven); the left holds the crest of its neck behind the horns and
+    // tightens its hold as the eye closes; the chest heaves in sobs
     const st = 0.5 - 0.5 * Math.cos(TAU * clamp((tt - 26.42) / 0.95) * 1.0), sob = Math.max(0, Math.sin(TAU * (tt - 26.55) / 0.62)) ** 3 * (1 - bow * 0.5);
     const cheek = P4.add(P4.v(Y.cheek, Y.jaw, 0.25 + 0.5 * st), [6, -6 + 8 * st]);
     return { fd: -1, yaw: -0.42, hipY: -214, lean: 0.4 + bow * 0.26, bend: 0.3 + bow * 0.25, shrug: 0.5 * sob, breath: 0.6 * sob,
-        armL: { w: F(P4.add(Y.poll, [-4 + 6 * bow, 6])), hand: 'open', bend: 1, ha: -0.4 },
+        armL: { w: F(P4.add(Y.crest, [26 - 6 * bow, -30 + 8 * bow])), hand: HU.handBlend(LB.CLUTCH[0], LB.CLUTCH[1], bow), bend: 1, ha: 0.55 },
         armR: { w: F(cheek), hand: 'cup', bend: 1, front: true, ha: 0.3 - 0.25 * st },
         legL: { f: [120, 0], bend: 1, kneel: true }, legR: { f: [170, 0], bend: 1, kneel: true },
         head: { dx: -6, ex: { yaw: -0.42, browIn: 1, browUp: 0.75 - 0.2 * bow, squint: 0.45 + bow * 0.45, tear: 1, stream: 0.6 + bow * 0.3, frown: 1, press: 0.25 + 0.35 * sob, jaw: 0.12 * (1 - sob) - bow * 0.05, pitch: 0.3 + bow * 0.38, lookY: 0.5 } } };
@@ -150,32 +199,50 @@ LB.nebetPF2 = function (tt) {
         armL: { w: K2 => P4.add(K2.face.chin, [-14, 60]), hand: 'fist', bend: 1, front: true, fsU: 0.7, fsF: 0.86 },
         legL: { f: [-40, 0] }, legR: { f: [34, 0] }, head: { ex: { yaw: 0.36, pitch: 0.2 + 0.1 * lean, browIn: 1, browUp: 0.8, squint: 0.35, tear: 0.6, lookX: 0.45, lookY: 0.55, press: 0.4 } } };
 };
+// the LB2 ox as cached paintings: world box B, supersampled q (the camera pushes in up to 1.09)
+LB.OXB = [-300, 560, 1180, 1760];
+LB.oxSprite2 = function (lid) {
+    const B = LB.OXB, q = 1.12, Y = LB.Y;
+    return W4.cache('LB_ox2_' + lid, Math.ceil((B[2] - B[0]) * q), Math.ceil((B[3] - B[1]) * q), x => {
+        x.setTransform(q, 0, 0, q, -B[0] * q, -B[1] * q);
+        BEAST.draw(x, Y.ox, Y.oy, Y.os, 'ox', 'red', Y.oxP, 26.9, Object.assign({}, Y.oo, { lid, L: QT.LS.L, rim: 'rgba(255,232,190,0.9)' }));
+    });
+};
+LB.oxDraw2 = function (c, t, lid) {
+    const B = LB.OXB, Y = LB.Y, L = [0.5, 0.75, 1], f = clamp((lid - 0.5) / 0.5) * 2, i = Math.min(1, Math.floor(f)), u = f - i;
+    const br = 0.006 * Math.sin(TAU * 0.55 * (t - 26.4)) * (1 - LB.ramp(t, 27.35, 27.75)), bx = Y.ox + 240, by = Y.oy;
+    c.save(); c.translate(bx, by); c.scale(1, 1 + br); c.translate(-bx, -by);
+    const draw = (k, a) => { if (a <= 0.002) return; c.globalAlpha = a; c.drawImage(LB.oxSprite2(L[k]), B[0], B[1], B[2] - B[0], B[3] - B[1]); };
+    draw(i, 1); if (u > 0.002) draw(i + 1, u);
+    c.restore();
+};
 LB.shot2 = function (ctx, t, lt) {
     const LS = QT.LS, Lw = LS.Lw, Y = LB.Y, YT = LB.yT();
     // a slow push onto Nakht as he bows (motivated by the eye closing)
     const z = 1.04 + 0.05 * smooth(clamp(lt / 1.34)), cx = 700, cy = 980;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(QT.yardBG(), -40 - lt * 5, 0);
-    // the doorway pair (Nebet in the dark of the byre, Tiy hugging the goat at the threshold): one layer, one shadow
-    const [Tc, tx] = QT.layer('LB2t', ctx);
-    { const B = LB.neb2; const dark = { key: '#d8a878' };
-      QT.humanLive(tx, B.x, B.y, B.s, C4.nebet, LB.nebetPF2, QT.lit(-0.62, '#c89a6a', '#1e1218', '#ffe6bc', { rimK: 0.95 }), t, { live: { seed: 4.4, gazeAmt: 0.4 } });
-      void dark; }
-    // the doorway's darkness falls over her lower body (she stands inside)
-    tx.save(); tx.globalCompositeOperation = 'source-atop'; tx.fillStyle = lg(tx, 90, 0, 330, 0, [[0, 'rgba(18,10,8,0.55)'], [0.7, 'rgba(18,10,8,0.25)'], [1, 'rgba(18,10,8,0)']]); tx.fillRect(90, 560, 220, 320); tx.restore();
-    const T = LB.tiy2, gs = T.s * 1.92, gx = T.x - 312 * T.s, gy = T.y, TM = tx.getTransform();
-    QT.humanLive(tx, T.x, T.y, T.s, C4.tiy, LB.tiyPF2, LS, t, { live: { seed: 2.2, gazeAmt: 0.3 },
-        props: (c, K, arms, st) => { if (st === 'back') { c.save(); c.setTransform(TM); BEAST.draw(c, gx, gy, gs, 'goat', 'goatpied', BEAST.lerpPose(BK.stand, BK.headLow, 0.3), t, { seed: 4, L: LS.L, rim: 'rgba(255,232,196,0.7)' }); c.restore(); } } });
-    QT.shadow(ctx, Tc, T.y, { a: 0.3, k: 0.16, skew: 0.9, blur: 5 });
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Tc, 0, 0); ctx.restore();
-    // the ox lies close to camera with its head on the ground; Nakht kneels behind its head and cradles it
+    // the doorway pair (Nebet in the dark of the byre, Tiy hugging the goat at the threshold): drawn at 0.7 (they are
+    // across the yard), one layer, one shadow
+    const k2 = 0.7, Tc = LB.lowres(ctx, k2, tx => {
+        const B = LB.neb2;
+        QT.humanLive(tx, B.x, B.y, B.s, C4.nebet, LB.nebetPF2, QT.lit(-0.62, '#c89a6a', '#1e1218', '#ffe6bc', { rimK: 0.95 }), t, { live: { seed: 4.4, gazeAmt: 0.4 } });
+        // the doorway's darkness falls over her lower body (she stands inside)
+        tx.save(); tx.globalCompositeOperation = 'source-atop'; tx.fillStyle = lg(tx, 90, 0, 330, 0, [[0, 'rgba(18,10,8,0.55)'], [0.7, 'rgba(18,10,8,0.25)'], [1, 'rgba(18,10,8,0)']]); tx.fillRect(90, 560, 220, 320); tx.restore();
+        const T = LB.tiy2, gs = T.s * 1.92, gx = T.x - 312 * T.s, gy = T.y, TM = tx.getTransform();
+        QT.humanLive(tx, T.x, T.y, T.s, C4.tiy, LB.tiyPF2, LS, t, { live: { seed: 2.2, gazeAmt: 0.3 },
+            props: (c, K, arms, st) => { if (st === 'back') { c.save(); c.setTransform(TM); BEAST.draw(c, gx, gy, gs, 'goat', 'goatpied', BEAST.lerpPose(BK.stand, BK.headLow, 0.3), t, { seed: 4, L: LS.L, rim: 'rgba(255,232,196,0.7)' }); c.restore(); } } });
+    }, { slot: 'k7' });
+    LB.shadow(ctx, Tc, LB.tiy2.y, { a: 0.3, k: 0.16, skew: 0.9, blur: 5, src: k2 });
+    // the ox lies close to camera with its head on the ground; Nakht kneels behind its head and cradles it. The ox is a
+    // cached painting (three lid states, cross-faded as the eye closes on the clap); its breath is a slow swell of the
+    // barrel that stops after the eye has closed
     const [Lc, lx] = QT.layer('LB2', ctx);
     const lid = 0.5 + 0.5 * smooth(clamp((t - 27.30) / 0.3));
-    const breath = 1.1 - 0.7 * LB.ramp(t, 27.3, 27.7);
     const LM = lx.getTransform();
     QT.humanLive(lx, YT.nx, YT.ny, YT.ns, C4.nakht, LB.nakhtPF2, LS, t, { live: { seed: 1.7, gazeAmt: 0.25, blinkK: 0.6 },
-        props: (c, K, arms, st) => { if (st === 'back') { c.save(); c.setTransform(LM); BEAST.draw(c, Y.ox, Y.oy, Y.os, 'ox', 'red', Y.oxP, t, Object.assign({}, Y.oo, { lid, L: LS.L, rim: 'rgba(255,232,190,0.9)', breathRate: breath })); c.restore(); } } });
-    QT.shadow(ctx, Lc, Y.oy, { a: 0.4, k: 0.14, skew: 0.9, blur: 8 });
+        props: (c, K, arms, st) => { if (st === 'back') { c.save(); c.setTransform(LM); LB.oxDraw2(c, t, lid); c.restore(); } } });
+    LB.shadow(ctx, Lc, Y.oy, { a: 0.4, k: 0.14, skew: 0.9, blur: 8 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
     // foreground: the yoke he will not use again, fodder, a water jar and bowl, a basket
     W4.yoke(ctx, 560, 1640, 1.35, -0.08, Lw);
@@ -186,14 +253,19 @@ LB.shot2 = function (ctx, t, lt) {
     ctx.restore();
 };
 
-// ================================================================ LB3 the idle plough: eye level, the low sun behind
+// ================================================================ LB3 the empty yoke: a wide of the field, then his face
 // A ground plane in true perspective (horizon hy, focal length f, eye height hc in metres). The furrows run across the
-// frame and were ploughed row by row from the horizon toward us; the plough stopped half way along its row, the oxen
-// unhitched; nearer is unploughed stubble. The neighbour Ipy stands at the handles with an empty halter.
+// frame and were ploughed row by row from the horizon toward us; the ard stopped half way along its row and still
+// stands in the furrow. Nakht has unhitched the yoke and carries it on his shoulder: there is nothing left to pull it.
+// His oxen lie along the hoof prints as if asleep. Nebet and Tiy come up behind him out of the low sun.
+//  LB3a 27.761-28.209 WIDE   eye level: the man, the plough, the lying herd; the yoke settles on his shoulder
+//  LB3b 28.209-28.657 MED CU on the clap: his face, the grief held back; a swallow; Nebet's hand on his arm (28.40),
+//                            he shuts his eyes and leans his head a little toward her
 LB.LF = QT.lit(-0.72, '#ffcf98', '#3a2632', '#ffe0b0', { rimK: 0.95, rimA: 0.7 });
-LB.F3 = { hy: 760, f: 900, hc: 1.5, zp: 3.15, row: 0.42, share: 520, ps: 1.08 };
+LB.F3 = { hy: 760, f: 900, hc: 1.5, zp: 3.15, row: 0.42, share: 470, ps: 1.08 };
 LB.yZ = Z => LB.F3.hy + LB.F3.f * LB.F3.hc / Z;
 LB.SUN3 = [118, 668];
+LB.T3 = 28.2090;
 LB.fieldBG = function () {
     const Lw = LB.LF.Lw, F = LB.F3, hy = F.hy;
     return W4.cache('LB_field', W + 160, H, (x, w, h) => {
@@ -265,80 +337,138 @@ LB.plough = function (ctx, x, y, s, Lw) {
     ctx.fillStyle = 'rgba(240,200,146,0.5)'; ctx.beginPath(); ctx.ellipse(186, -3, 30, 5, -0.1, 0, TAU); ctx.fill();
     ctx.restore();
 };
-LB.grip3 = () => [LB.F3.share - 176 * LB.F3.ps, LB.yZ(LB.F3.zp) - 302 * LB.F3.ps];
-LB.I3 = { x: 238, y: LB.yZ(3.0), s: 0.64 };
-LB.REL3 = 28.236;   // the halter slips from his fingers on the clap
-LB.ipyPF3 = function (tt) {
-    const I = LB.I3, F = LB.toFig(I.x, I.y, I.s), g = F(LB.grip3()), sink = LB.ramp(tt, 28.2, 28.5), open = LB.ramp(tt, LB.REL3 - 0.05, LB.REL3 + 0.05);
-    const sob = Math.max(0, Math.sin(TAU * (tt - 27.8) / 0.55)) ** 3 * (1 - 0.5 * sink);
-    return { fd: 1, yaw: 0.34, lean: 0.06 + 0.12 * sink, bend: 0.06 + 0.2 * sink, shrug: 0.22 - 0.7 * sink + 0.25 * sob, breath: 0.7 * (1 - sink) + 0.4 * sob,
-        armL: { w: [g[0] - 6, g[1] + 6 + 14 * sink], hand: 'grip', bend: 1, front: true, ha: 0.1 },
-        armR: { w: [58 - 8 * open, -410 + 22 * sink], hand: open > 0.5 ? 'relax' : 'grip', bend: -1, ha: -0.2 + 0.3 * open },
-        legL: { f: [-46, 0] }, legR: { f: [52, 0] },
-        head: { ex: { yaw: 0.34 - 0.1 * sink, pitch: 0.04 + 0.34 * sink, browIn: 0.9, browUp: 0.6 - 0.15 * sink, lookX: 0.5 - 0.3 * sink, lookY: 0.1 + 0.5 * sink, squint: 0.2 + 0.45 * sink, frown: 0.5, press: 0.35 + 0.2 * sob, tear: 0.35 * sink } } };
-};
-// the empty halter: a plaited flax headstall and its lead; held, then dropped (figure space, ground at y = 0)
-LB.halter3 = function (c, h, t) {
-    const u = clamp((t - LB.REL3) / 0.22), fall = u * u, flat = LB.ramp(t, LB.REL3 + 0.17, LB.REL3 + 0.3), sw = Math.sin(t * 2.3) * 5 * (1 - u);
-    const cx = h[0] + 8 + sw + 24 * u, cy = lerp(h[1] + 80, -14, fall) + 6 * flat, rx = lerp(30, 66, flat), ry = lerp(62, 14, flat);
-    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
-    const rope = (draw, w) => { c.strokeStyle = '#4e3622'; c.lineWidth = w + 4; draw(); c.stroke(); c.strokeStyle = '#c8a46c'; c.lineWidth = w; draw(); c.stroke(); };
-    // the lead: from the loop's chin ring down to a loose coil on the ground ahead of him
-    const ring = [cx + rx * 0.4, cy + ry * 0.85];
-    rope(() => { c.beginPath(); c.moveTo(ring[0], ring[1]); c.bezierCurveTo(ring[0] + 30, ring[1] + lerp(160, 10, fall), ring[0] + 120, -4, ring[0] + 210, -6); }, 6);
-    rope(() => { c.beginPath(); c.ellipse(ring[0] + 250, -8, 52, 11, 0, 0, TAU); }, 6);
-    rope(() => { c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, TAU); }, 8);
-    c.strokeStyle = 'rgba(255,236,190,0.75)'; c.lineWidth = 2.2; c.beginPath(); c.ellipse(cx - 2, cy - 2, rx, ry, 0, Math.PI * 0.85, Math.PI * 1.55); c.stroke();
-    // the noseband knot
-    c.fillStyle = '#8a6a40'; c.beginPath(); c.ellipse(ring[0], ring[1], 9, 7, 0, 0, TAU); c.fill(); c.strokeStyle = 'rgba(40,24,16,0.7)'; c.lineWidth = 1.5; c.stroke();
+// the pair yoke (W4.yoke's beam and neck bows, without its ground contact) carried on the near shoulder, its longer arm
+// behind him: local origin = the underside of the beam at its middle, +x = the way he faces; it rests on the shoulder at
+// local x = YK.rest, the near hand holds it down in front (figure units)
+LB.YK = { rest: 140, top: 18, ang: 0.08, sc: 1.08 };
+LB.yokeAt = (K, lx, ly, fd = 1) => { const Y = LB.YK, sh = fd > 0 ? K.S.shL : K.S.shR, a = Y.ang * fd, c = Math.cos(a), s = Math.sin(a);
+    const X = (lx - Y.rest) * fd; return [sh[0] + (c * X - s * ly) * Y.sc, sh[1] + Y.top + (s * X + c * ly) * Y.sc]; };
+LB.yoke = function (c, K, Lw, fd = 1) {
+    const Y = LB.YK, o = LB.yokeAt(K, 0, 0, fd);
+    c.save(); c.translate(o[0], o[1]); c.rotate(Y.ang * fd); c.scale(Y.sc * fd, Y.sc); c.translate(0, 17);
+    const beam = P4.limb([[-290, -10], [-150, -26], [0, -32], [150, -26], [290, -10]], u => 15 - 4 * Math.abs(u - 0.5), { n: 40 });
+    const bow = cx => P4.limb(Array.from({ length: 13 }, (_, k) => { const a = Math.PI * k / 12; return [cx - Math.cos(a) * 46, -22 + Math.sin(a) * 52]; }), () => 6, { n: 40 });
+    P4.paint(c, [-330, -80, 330, 60], [bow(-150), bow(150)], '#7a5836', W4.look(Lw, { tex: 'wood', texA: 0.45, core: 0.55, coreBlur: 4, hi: 0.4, hiBlur: 2, inkW: 1 }));
+    P4.paint(c, [-330, -80, 330, 60], [beam], '#8a643c', W4.look(Lw, { tex: 'wood', texA: 0.55, texS: 0.7, core: 0.6, coreBlur: 6, hi: 0.5, hiBlur: 3, inkW: 1.1 }), a => {
+        a.strokeStyle = 'rgba(214,190,140,0.9)'; a.lineWidth = 3.5; for (let k = 0; k < 6; k++) { a.beginPath(); a.moveTo(-18 + k * 7, -50); a.lineTo(-24 + k * 7, -12); a.stroke(); }
+        a.strokeStyle = 'rgba(70,50,30,0.5)'; a.lineWidth = 1; for (let k = 0; k < 6; k++) { a.beginPath(); a.moveTo(-15 + k * 7, -50); a.lineTo(-21 + k * 7, -12); a.stroke(); }
+    });
     c.restore();
 };
-LB.scribeP = Object.assign(C5.citizen(611, { female: false, elder: true }), { hair: 'shaved', attire: 'kilt', linen: '#f4eee0', kiltLen: 0.98, belt: '#d8c8a8', collar: false, kohl: 0.8 });
-LB.S3 = { x: 842, y: LB.yZ(7.2), s: 0.27 };
-LB.scribePF3 = tt => {
-    const tick = LB.hit(tt, 28.209, 0.07);   // a stroke on the clap
-    return { fd: -1, yaw: -0.38, lean: 0.1, bend: 0.14, armR: { w: [-70, -560], hand: 'grip', bend: 1, front: true, ha: 0.8 }, armL: { w: [-96 - 6 * Math.sin(tt * 8), -612 + 34 * tick], hand: 'grip', bend: 1, front: true, ha: -0.6 },
-        legL: { f: [-36, 0] }, legR: { f: [40, 0] }, head: { ex: { yaw: -0.34, pitch: 0.36 - 0.2 * LB.ramp(tt, 28.32, 28.55), lookY: 0.55 - 0.5 * LB.ramp(tt, 28.32, 28.55), lookX: -0.2, browIn: 0.5 } } };
+// the herd where it fell along the hoof prints, lying as if asleep (eyes shut, still): one sprite, made once
+LB.OX3 = [[430, 13, 'black', BK.lie, 1, 63], [600, 8.2, 'dun', BK.rest, -1, 62], [1010, 5.6, 'piebald', BK.rest, -1, 61]];
+LB.oxen3 = function () {
+    const LF = LB.LF;
+    return W4.cache('LB_oxen3', W + 160, 520, x => {
+        x.translate(80, -700);
+        for (const [ox, Z, coat, pose, dir, seed] of LB.OX3) BEAST.draw(x, ox, LB.yZ(Z), 3.4 / Z, 'ox', coat, pose, 27.9, { seed, lid: 1, dir, L: LF.L, rim: 'rgba(255,230,190,0.7)', breathRate: 0.01 });
+    });
 };
-LB.shot3 = function (ctx, t, lt) {
-    const LF = LB.LF, Lw = LF.Lw, F = LB.F3;
-    // eye level, steady: a slow push toward the man at the handles and a small drift right
-    const z = 1 + 0.035 * smooth(clamp(lt / 0.9)), dx = -lt * 18, cx = 420, cy = 900;
+// Nakht, wide: he has lifted the yoke off the plough's pole and turned for home into the low sun; it settles on his
+// shoulder (a hitch), then he looks back over his shoulder at the herd
+LB.N3 = { x: 790, y: LB.yZ(1.95), s: 0.87 };
+LB.nakhtPF3a = function (tt) {
+    const u = clamp((tt - 27.76) / 0.2), hitch = Math.sin(Math.PI * u) * (1 - u) * 2.2, back = LB.ramp(tt, 27.96, 28.2);
+    return { fd: -1, yaw: -0.34, lean: 0.05, bend: 0.1, shrug: 0.12 + 0.3 * hitch - 0.1 * back, breath: 0.4,
+        armR: { w: K => LB.yokeAt(K, LB.YK.rest + 66, 40, -1), hand: 'grip', bend: -1, front: true, pin: true },
+        armL: { w: [-44, -352], hand: 'relax', bend: 1, behind: true },
+        legL: { f: [-44, 0] }, legR: { f: [40, 0] },
+        head: { ex: { yaw: -0.36 + 0.3 * back, pitch: 0.2 - 0.1 * back, lookX: -0.2 + 0.85 * back, lookY: 0.45 - 0.3 * back, browIn: 0.85, browUp: 0.5 + 0.15 * back, press: 0.45, frown: 0.3, squint: 0.2, tear: 0.25 } } };
+};
+// Nebet and Tiy, coming up behind him out of the sun: a quick walk, the mother's hand on the girl's shoulder
+LB.TY3 = { x: 150, y: LB.yZ(5.5), s: 0.31 };
+LB.B3 = { x: 76, y: LB.yZ(5.2), s: 0.33 };
+LB.tiyPF3 = function (tt) {
+    const w = LB.walk(tt, 27.42, 0.3, 80, { w0: 30, arm: 20 });
+    return { fd: 1, yaw: 0.22, x: w.x, lean: 0.1, legL: w.legL, legR: w.legR,
+        armL: { w: [-6 + w.swing * 0.6, -300], hand: 'fist', bend: 1, front: true }, armR: { w: [40 - w.swing * 0.6, -300], hand: 'relax', bend: -1 },
+        head: { ex: { yaw: 0.3, pitch: 0.08, browIn: 0.8, browUp: 0.7, lookX: 0.5, lookY: 0.1, tear: 0.5 } } };
+};
+LB.nebetPF3 = function (tt) {
+    const w = LB.walk(tt, 27.36, 0.33, 100, { arm: 0 }), T = LB.TY3, B = LB.B3;
+    const sh = () => { const K = HU.skel(C4.tiy, HU.pose(LB.tiyPF3(tt)), tt); return LB.toFig(B.x, B.y, B.s)([T.x + (K.S.shL[0] + 6) * T.s, T.y + (K.S.shL[1] + 8) * T.s]); };
+    return { fd: 1, yaw: 0.26, x: w.x, hipY: w.hipY, lean: 0.1, legL: w.legL, legR: w.legR,
+        armR: { w: sh, hand: 'open', bend: -1, front: true, pin: true, ha: 0.5 },
+        armL: { w: K => P4.add(K.face.mouth, [2, 60]), hand: 'cover', bend: 1, front: true, fsU: 0.62, fsF: 0.86 },
+        head: { ex: { yaw: 0.3, pitch: 0.1, browIn: 0.95, browUp: 0.85, lookX: 0.5, lookY: 0.2, squint: 0.2, tear: 0.5 } } };
+};
+LB.shot3a = function (ctx, t, lt) {
+    const LF = LB.LF, Lw = LF.Lw, F = LB.F3, N = LB.N3;
+    // eye level: a slow push toward the man as the yoke settles
+    const z = 1 + 0.03 * smooth(clamp(lt / 0.45)), dx = -lt * 16, cx = 720, cy = 900;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
-    ctx.drawImage(LB.fieldBG(), -80 + dx * 0.4, 0);
-    for (let i = 0; i < 5; i++) W4.vulture(ctx, 380 + i * 120 + dx * 0.3, 420 + (i % 2) * 60, 0.3 + i * 0.03, t + i * 1.3, 13 + i, 'rgba(70,48,52,0.72)');
-    // far: the fallen oxen at the field's end; the scribe stands among them tallying the loss
-    ctx.save(); ctx.translate(dx * 0.6, 0);
-    const far = { L: LF.L, rim: 'rgba(255,230,190,0.7)', sick: 1 };
-    BEAST.draw(ctx, 600, LB.yZ(11.5), 0.3, 'ox', 'piebald', BK.rest, t, Object.assign({ seed: 61, lid: 1 }, far));
-    BEAST.draw(ctx, 790, LB.yZ(12.5), 0.27, 'ox', 'dun', BK.lie, t, Object.assign({ seed: 62, lid: 0.8, dir: -1 }, far));
-    BEAST.draw(ctx, 1020, LB.yZ(11), 0.31, 'ox', 'black', BK.rest, t, Object.assign({ seed: 63, lid: 1, dir: -1 }, far));
-    W4.haze(ctx, LB.yZ(14), LB.yZ(9), '#ecd2a8', 0.12);
-    const S = LB.S3;
-    P4.contact(ctx, S.x, S.y, 40, 6, 0.4);
-    HU.drawLive(ctx, S.x, S.y, S.s, LB.scribeP, LB.scribePF3, LF.Lt, t, { L: LF.L, live: { seed: 6.1 },
-        props: (c, K, arms, st) => { if (st !== 'front') return; const A = arms.R; c.save(); c.translate(A.Wr[0], A.Wr[1]); c.rotate(A.ang - 1.3);
-            c.fillStyle = '#dcc89e'; c.fillRect(-70, -26, 128, 52); c.strokeStyle = 'rgba(60,40,24,0.75)'; c.lineWidth = 3; c.strokeRect(-70, -26, 128, 52);
-            c.fillStyle = 'rgba(40,30,24,0.85)'; for (let k = 0; k < 8; k++) c.fillRect(-58 + k * 11, -16, 4, 30 * clamp((t - 28.0 - k * 0.032) / 0.06)); c.restore(); } });
-    ctx.restore();
-    // the man, the plough and the yoke share one layer (one cast shadow toward us: the sun is behind them)
-    const I = LB.I3, gy = LB.yZ(F.zp);
+    ctx.drawImage(LB.fieldBG(), -80 + dx * 0.3, 0);
+    for (let i = 0; i < 3; i++) W4.vulture(ctx, 520 + i * 170 + dx * 0.3, 380 + (i % 2) * 70, 0.3 + i * 0.03, t + i * 1.3, 13 + i, 'rgba(70,48,52,0.72)');
+    ctx.drawImage(LB.oxen3(), -80 + dx * 0.5, 700);
+    W4.haze(ctx, LB.yZ(14), LB.yZ(6), '#ecd2a8', 0.1);
+    // Nebet and Tiy (small: drawn at 0.6 resolution) with their own shadow toward us
+    { const k = 0.6, C = LB.lowres(ctx, k, x => {
+            QT.humanLive(x, LB.TY3.x, LB.TY3.y, LB.TY3.s, C4.tiy, LB.tiyPF3, LF, t, { live: { seed: 2.6, gazeAmt: 0.3 } });
+            QT.humanLive(x, LB.B3.x, LB.B3.y, LB.B3.s, C4.nebet, LB.nebetPF3, LF, t, { live: { seed: 4.1, gazeAmt: 0.3 } }); }, { slot: 'k6' });
+      LB.shadow(ctx, C, LB.B3.y + 4, { a: 0.32, k: 0.3, skew: 0.5, blur: 5, src: k }); }
+    LB.plough(ctx, F.share + dx * 0.15, LB.yZ(F.zp), F.ps, Lw);
+    // the man and the yoke in one layer: one long shadow toward us (the sun is behind him)
     const [Lc, lx] = QT.layer('LB3', ctx);
-    W4.yoke(lx, F.share + 404 * F.ps + 6, gy + 4, 0.45, 0.04, Lw);
-    LB.plough(lx, F.share, gy, F.ps, Lw);
-    P4.contact(lx, I.x, I.y, 70, 9, 0.5);
-    QT.humanLive(lx, I.x, I.y, I.s, C4.ipy, LB.ipyPF3, LF, t, { live: { seed: 8.3, gazeAmt: 0.3 },
-        props: (c, K, arms, st) => { if (st === 'front') LB.halter3(c, arms.R.Wr, t); } });
-    QT.shadow(ctx, Lc, gy + 10, { a: 0.4, k: 0.34, skew: 0.5, blur: 6 });
+    P4.contact(lx, N.x, N.y, 70, 9, 0.5);
+    QT.humanLive(lx, N.x, N.y, N.s, C4.nakht, LB.nakhtPF3a, LF, t, { live: { seed: 8.3, gazeAmt: 0.25 },
+        props: (c, K, arms, st) => { if (st === 'front') LB.yoke(c, K, Lw, -1); } });
+    LB.shadow(ctx, Lc, N.y + 6, { a: 0.42, k: 0.34, skew: 0.5, blur: 6 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
-    // the backlight: a warm bloom from the low sun behind him, dust in the air
-    P4.light(ctx, LB.SUN3[0] + dx * 0.4, LB.SUN3[1], 520, '#ffd8a0', 0.32, 'screen', 0.8);
+    P4.light(ctx, LB.SUN3[0] + dx * 0.3, LB.SUN3[1], 520, '#ffd8a0', 0.3, 'screen', 0.8);
     W4.tufts(ctx, -60 + dx * 1.3, 1650, W + 60, 1920, 20, 19, '#7a6a34', t, 0.5);
     // a vulture's shadow slides over the stubble in front of us
     { const vx = 1260 - (t - 27.76) * 820, vy = 1640 + 30 * Math.sin(t * 1.3), fl = Math.sin(t * 5.2) * 0.12;
-      ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(70,46,52,0.34)'; ctx.translate(vx, vy); ctx.scale(1, 0.42);
+      ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(70,46,52,0.3)'; ctx.translate(vx, vy); ctx.scale(1, 0.42);
       for (const sd of [-1, 1]) { ctx.save(); ctx.scale(sd, 1); ctx.rotate(-0.08 + fl); ctx.beginPath(); ctx.moveTo(0, -10); ctx.quadraticCurveTo(110, -60, 230, -16); ctx.lineTo(210, 6); ctx.quadraticCurveTo(120, -6, 0, 24); ctx.fill(); ctx.restore(); }
       ctx.beginPath(); ctx.ellipse(0, 6, 30, 46, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+    ctx.restore();
+};
+// ---------------------------------------------------------------- LB3b: the face
+// the field seen past him, long lens: the wide's background and herd enlarged about his eye line and thrown out of focus
+LB.field3b = function () {
+    return W4.cache('LB_field3b', W, H, x => {
+        const tmp = pooled('LB_tmp3b', W, H), tx = tmp.getContext('2d');
+        tx.translate(760, 760); tx.scale(1.9, 1.9); tx.translate(-760, -760);
+        tx.drawImage(LB.fieldBG(), -80, 0); tx.drawImage(LB.oxen3(), -80, 700);
+        x.drawImage(tmp, 0, 0); x.filter = 'blur(7px)'; x.drawImage(tmp, 0, 0); x.filter = 'none';
+    });
+};
+LB.N3b = { x: 640, y: 2140, s: 1.7 };
+LB.B3b = { x: 204, y: 2060, s: 1.56 };
+LB.TOUCH = 28.40;   // her hand lands on his forearm
+LB.nakhtPF3b = function (tt) {
+    const sw = Math.sin(Math.PI * clamp((tt - 28.25) / 0.14)), turn = LB.ramp(tt, 28.3, 28.42), shut = LB.ramp(tt, 28.45, 28.56);
+    const inh = Math.sin(Math.PI * clamp((tt - 28.21) / 0.2)) * (1 - turn);
+    return { fd: -1, yaw: -0.32, lean: 0.04 + 0.03 * shut, bend: 0.1, shrug: 0.1 + 0.25 * inh - 0.18 * shut, breath: 0.5 * inh,
+        armR: { w: K => LB.yokeAt(K, LB.YK.rest + 66, 40, -1), hand: 'grip', bend: -1, front: true, pin: true },
+        armL: { w: [-44, -352], hand: 'relax', bend: 1, behind: true },
+        legL: { f: [-44, 0] }, legR: { f: [40, 0] },
+        head: { ex: { yaw: -0.08 - 0.26 * turn - 0.06 * shut, pitch: 0.06 + 0.05 * sw + 0.1 * shut, roll: 0.05 * shut, lookX: 0.6 - 1.15 * turn, lookY: 0.15 + 0.15 * turn,
+            browIn: 0.9, browUp: 0.5 + 0.3 * shut, frown: 0.3 - 0.15 * shut, press: 0.5 + 0.25 * sw - 0.15 * shut, jaw: 0.04 * sw, lip: 0.3 * shut,
+            squint: 0.2 + 0.25 * shut, blink: shut, tear: 0.5, stream: 0.4 * LB.ramp(tt, 28.5, 28.65) } } };
+};
+// she has come up to him: her hand reaches for his, on the yoke (a target on his forearm, in her figure space)
+LB.nebetPF3b = function (tt) {
+    const N = LB.N3b, B = LB.B3b, K = HU.skel(C4.nakht, HU.pose(LB.nakhtPF3b(tt)), tt), wr = LB.yokeAt(K, LB.YK.rest + 66, 40, -1);
+    const arm = [N.x + (wr[0] + 4) * N.s, N.y + (wr[1] + 74) * N.s], reach = LB.ramp(tt, 28.24, LB.TOUCH), F = LB.toFig(B.x, B.y, B.s);
+    const tg = P4.add(F(arm), [-120 * (1 - reach), 150 * (1 - reach)]);
+    return { fd: 1, yaw: 0.26, lean: 0.06 + 0.06 * reach, bend: 0.04, shrug: 0.1,
+        armR: { w: () => tg, hand: HU.handBlend('relax', 'cup', reach), bend: -1, front: true, pin: true, ha: 0.2 + 0.4 * reach },
+        armL: { w: K2 => P4.add(K2.face.chin, [-10, 70]), hand: 'fist', bend: 1, front: true, fsU: 0.7, fsF: 0.86 }, legL: { f: [-36, 0] }, legR: { f: [36, 0] },
+        head: { ex: { yaw: 0.34, pitch: 0.1, browIn: 0.95, browUp: 0.85, lookX: 0.55, lookY: 0.1, squint: 0.25, tear: 0.6, press: 0.3 } } };
+};
+LB.shot3b = function (ctx, t, lt) {
+    const LF = LB.LF, Lw = LF.Lw, N = LB.N3b, B = LB.B3b;
+    // a still two-shot; the lens eases a touch closer as she touches him
+    const z = 1 + 0.02 * LB.ramp(t, 28.3, 28.6), cx = 560, cy = 900;
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
+    ctx.drawImage(LB.field3b(), 0, 0);
+    P4.light(ctx, -60, 700, 760, '#ffd8a0', 0.4, 'screen', 0.8);
+    LB.region(ctx, [240, 560, W, H], x => QT.humanLive(x, N.x, N.y, N.s, C4.nakht, LB.nakhtPF3b, LF, t, { noLegs: true, live: { seed: 8.3, gazeAmt: 0.2, blinkK: 0.5 },
+        props: (c, K, arms, st) => { if (st === 'front') LB.yoke(c, K, Lw, -1); } }));
+    // Nebet, nearer the sun and a little soft; her hand over his on the yoke
+    LB.lowres(ctx, 0.45, x => QT.humanLive(x, B.x, B.y, B.s, C4.nebet, LB.nebetPF3b, LF, t, { noLegs: true, live: { seed: 4.1, gazeAmt: 0.2 } }), { slot: 'nb3', blur: 0.8, R: [0, 500, 720, 1920] });
+    P4.light(ctx, 40, 640, 520, '#ffe0b0', 0.22, 'screen', 0.7);
     ctx.restore();
 };
 
@@ -411,36 +541,45 @@ LB.kilnBG = function () {
         x.save(); x.globalCompositeOperation = 'multiply'; x.fillStyle = lg(x, 0, 1500, 0, H, [[0, 'rgba(60,40,60,0)'], [1, 'rgba(40,24,40,0.8)']]); x.fillRect(-40, 1500, W + 80, H - 1500); x.restore();
     });
 };
-// a soot puff sprite: soft overlapping blobs, the fire side (lower left) warmed, the sky side cool
-LB.puff = i => W4.cache('LB_puff' + i, 192, 192, x => {
-    const r = rngFrom(900 + i * 17), tmp = mkCanvas(192, 192), y = tmp.getContext('2d');
-    for (let k = 0; k < 16; k++) { const a = r() * TAU, d = r() * 46, px = 96 + Math.cos(a) * d, py = 96 + Math.sin(a) * d * 0.8, R = 18 + r() * 34;
-        y.fillStyle = rg(y, px, py, 0, R, [[0, 'rgba(46,40,40,0.42)'], [0.5, 'rgba(44,38,40,0.24)'], [1, 'rgba(44,38,40,0)']]); y.beginPath(); y.arc(px, py, R, 0, TAU); y.fill(); }
-    x.filter = 'blur(5px)'; x.drawImage(tmp, 0, 0); x.filter = 'none';
-    x.globalCompositeOperation = 'source-atop';
-    x.fillStyle = lg(x, 30, 170, 130, 60, [[0, 'rgba(255,140,80,0.45)'], [0.45, 'rgba(150,96,80,0.12)'], [1, 'rgba(0,0,0,0)']]); x.fillRect(0, 0, 192, 192);
-    x.fillStyle = lg(x, 120, 20, 90, 100, [[0, 'rgba(130,120,160,0.3)'], [1, 'rgba(0,0,0,0)']]); x.fillRect(0, 0, 192, 192);
+// the ash of the furnace: a fine powder, not smoke. A tuft sprite is wind-combed noise (streaky octaves) inside a ragged
+// envelope, denser and darker at its core, with loose grains scattered through it; six of them, made once
+LB.ash = i => W4.cache('LB_ash' + i, 256, 256, (x, w, h) => {
+    const r = rngFrom(950 + i * 13), A = W4.aniso(w, h, 960 + i * 7, [[70, 30, 0.45], [28, 12, 0.3], [10, 5, 0.25]]), B = W4.aniso(w, h, 990 + i * 5, [[56, 56, 0.6], [18, 18, 0.4]]);
+    const img = x.createImageData(w, h), d = img.data;
+    for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
+        const k = y * w + xx, dx = (xx - 128) / 124, dy = (y - 128) / 112, rr = Math.sqrt(dx * dx + dy * dy) + 0.55 * (B[k] - 0.5);
+        const env = clamp((1 - rr) / 0.3), n = A[k], a = env * clamp((n - 0.34 + 0.16 * (1 - env)) / 0.22) ** 1.1, dens = clamp((n - 0.48) / 0.2) * env;
+        const lit = clamp((y - 70) / 170), c = 100 - 50 * dens + 34 * lit * (1 - dens); d[k * 4] = c + 10 * lit; d[k * 4 + 1] = c - 3; d[k * 4 + 2] = c + 5 - 6 * lit; d[k * 4 + 3] = 255 * clamp(a * 1.15);
+    }
+    x.putImageData(img, 0, 0);
+    for (let k = 0; k < 340; k++) { const a = r() * TAU, rad = Math.sqrt(r()) * 118, px = 128 + Math.cos(a) * rad, py = 128 + Math.sin(a) * rad * 0.85, sz = 0.8 + r() * 1.5;
+        x.fillStyle = r() < 0.65 ? 'rgba(36,30,34,0.6)' : 'rgba(190,178,176,0.5)'; x.fillRect(px, py, sz, sz); }
 });
-// the thrown soot from o along dir (radians from straight up): fast grains streaking out of the hand, then puffs slowed
-// by drag, rising and swelling, rolling outward on the duff (29.552); k = handful size
-LB.soot = function (ctx, t, t0, o, seed, k = 1, dir = 0.3, n = 30) {
+// a handful of ash flung from o along dir (radians from straight up): a jet of fine grains streaking out of the hand,
+// then tufts slowed by drag that swell, curl round one another, rise on the kiln's heat and are carried off to the right
+// by the evening wind toward the city; on the duff (29.552) the whole cloud rolls outward. k = handful size
+LB.ashPlume = function (ctx, t, t0, o, seed, k = 1, dir = 0.3, n = 30) {
     const u0 = t - t0; if (u0 < 0) return;
     const roll = 1 - Math.exp(-Math.max(0, t - 29.552) / 0.5);
-    if (u0 < 0.55) { const r = rngFrom(seed * 7 + 1); ctx.save(); ctx.lineCap = 'round';
-        for (let i = 0; i < 40 * k; i++) { const ang = -Math.PI / 2 + dir + (r() - 0.5) * 1.3, v = (1100 + r() * 1500) * k, tc = 0.12 + r() * 0.1, d = r() * 0.05, lw = 1 + r() * 2, u = u0 - d; if (u <= 0) continue;
-            const s1 = v * tc * (1 - Math.exp(-u / tc)), s0 = v * tc * (1 - Math.exp(-Math.max(0, u - 0.035) / tc)), a = (1 - u / 0.55) * 0.6 * clamp(s1 / 60);
-            ctx.strokeStyle = `rgba(34,28,30,${a})`; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(o[0] + Math.cos(ang) * s0, o[1] + Math.sin(ang) * s0); ctx.lineTo(o[0] + Math.cos(ang) * s1, o[1] + Math.sin(ang) * s1); ctx.stroke(); }
-        ctx.restore(); }
+    { const r = rngFrom(seed * 7 + 1); ctx.save(); ctx.lineCap = 'round';
+      for (let i = 0; i < 110 * k; i++) { const ang = -Math.PI / 2 + dir + (r() - 0.5) * 1.1, v = (900 + r() * 1500) * k, tc = 0.1 + r() * 0.12, d = r() * 0.06, sz = 0.9 + r() * 1.8, dark = r() < 0.6, wx = 60 + r() * 80, u = u0 - d;
+        if (u <= 0 || u > 1.6) continue;
+        const pos = uu => { const sp = v * tc * (1 - Math.exp(-uu / tc)); return [o[0] + Math.cos(ang) * sp + wx * uu * uu * 0.6, o[1] + Math.sin(ang) * sp + 22 * uu * uu]; };
+        const p1 = pos(u), p0 = pos(Math.max(0, u - 0.03)), a = (1 - u / 1.6) * 0.75;
+        ctx.strokeStyle = dark ? `rgba(40,34,38,${a})` : `rgba(200,186,180,${a * 0.7})`; ctx.lineWidth = sz; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0] + 0.01, p1[1]); ctx.stroke(); }
+      ctx.restore(); }
     for (let i = 0; i < n; i++) {
-        const r = rngFrom(seed * 131 + i), d = r() ** 2 * 0.32, u = u0 - d;
-        const ang = -Math.PI / 2 + dir + (r() - 0.5) * 1.4, v = (380 + r() * 820) * k * (1 - 0.65 * d / 0.32), tc = 0.24 + r() * 0.16, rk = r(), ak = r(), rot = r() * TAU, spin = (r() - 0.5) * 0.5, wx = 30 + 50 * r();
+        const r = rngFrom(seed * 131 + i), d = r() ** 2 * 0.3, u = u0 - d;
+        const ang = -Math.PI / 2 + dir + (r() - 0.5) * 1.2, v = (420 + r() * 820) * k * (1 - 0.6 * d / 0.3), tc = 0.22 + r() * 0.16, rk = r(), ak = r(), rot = r() * TAU, spin = (r() - 0.5) * 0.9;
+        const wx = 130 + 90 * r(), swA = 0.25 + 0.35 * r(), swW = (1.6 + 1.6 * r()) * (r() < 0.5 ? -1 : 1), swP = r() * TAU;
         if (u <= 0) continue;
-        const sp = v * tc * (1 - Math.exp(-u / tc));
-        let px = o[0] + Math.cos(ang) * sp + wx * u, py = o[1] + Math.sin(ang) * sp - 26 * u;
-        px += (px - o[0]) * 0.8 * roll + 70 * roll; py += -70 * roll + (py - o[1]) * 0.25 * roll;
-        const R = (40 + rk * 24) * k + (120 + rk * 90) * Math.sqrt(u) * k + 170 * roll * k;
-        const a = 0.62 * clamp(u / 0.25) ** 0.8 * (1 - 0.55 * clamp((u - 0.7) / 1.2)) * (0.7 + 0.3 * ak);
-        ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(px, py); ctx.rotate(rot + u * spin); ctx.drawImage(LB.puff(i % 4), -R, -R, 2 * R, 2 * R); ctx.restore();
+        const sp = v * tc * (1 - Math.exp(-u / tc)), R = (30 + rk * 22) * k + (88 + rk * 60) * Math.sqrt(u) * k + 80 * roll * k;
+        let px = o[0] + Math.cos(ang) * sp + wx * u, py = o[1] + Math.sin(ang) * sp - 34 * u;
+        px += R * swA * Math.sin(swW * u + swP) - R * swA * Math.sin(swP); py += R * swA * 0.6 * (Math.cos(swW * u + swP) - Math.cos(swP));
+        px += (px - o[0]) * 0.7 * roll + 110 * roll; py += -60 * roll + (py - o[1]) * 0.2 * roll;
+        const a = 0.85 * clamp(u / 0.1) * (1 - 0.6 * clamp((u - 0.8) / 1.2)) * (0.7 + 0.3 * ak), st = 1 + 0.7 * Math.exp(-u / 0.18);
+        ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(px, py); ctx.rotate(ang + Math.PI / 2); ctx.scale(1 / st, st); ctx.rotate(-ang - Math.PI / 2 + 0.35 * Math.sin(rot) + u * spin * 0.4);
+        ctx.drawImage(LB.ash(i % 6), -R, -R, 2 * R, 2 * R); ctx.restore();
     }
 };
 // fine dust settling: specks drifting down (deterministic: position is a function of t), faded in from t0
@@ -457,7 +596,7 @@ LB.specks = function (ctx, t, t0, n, seed, o = {}) {
     }
     ctx.restore();
 };
-LB.M4 = { x: 626, y: 1560, s: 1.0 };
+LB.M4 = { x: 640, y: 1590, s: 0.78 };
 LB.mosesPF4 = function (tt) {
     const wind = { fd: 1, yaw: 0.25, lean: 0.24, bend: 0.22, hipY: -418, legL: { f: [-80, 0] }, legR: { f: [90, 0] },
         armL: { w: [-30, -330], hand: 'cup', bend: 1, front: true }, armR: { w: [30, -320], hand: 'cup', bend: -1, front: true },
@@ -473,7 +612,7 @@ LB.mosesPF4 = function (tt) {
         head: { ex: { yaw: 0.32, pitch: -0.16, browIn: 0.7, browUp: 0.3, lookY: -0.3, lookX: 0.55 } } });
     return HU.seq([[28.45, wind], [LB.TH4, rel], [29.05, follow], [29.8, watch], [30.45, low]], tt);
 };
-LB.A4 = { x: 352, y: 1400, s: 0.74 };
+LB.A4 = { x: 352, y: 1400, s: 0.7 };
 LB.aaronPF4 = function (tt) {
     const hold = { fd: 1, yaw: 0.3, lean: 0.04, legL: { f: [-60, 0] }, legR: { f: [64, 0] }, armL: { w: [-10, -470], hand: 'cup', bend: 1, front: true }, armR: { w: [60, -460], hand: 'cup', bend: -1, front: true },
         head: { ex: { yaw: 0.28, pitch: -0.24, browUp: 0.75, browIn: 0.3, lookY: -0.7, lookX: 0.5, jaw: 0.1 } } };
@@ -521,29 +660,36 @@ LB.shot4 = function (ctx, t, lt) {
     // Pharaoh and an attendant under the kiosk, watching; they shield their faces when the cloud rolls over them
     const PH = LB.PH4;
     P4.contact(ctx, PH.x, PH.y, 30, 4, 0.4); P4.contact(ctx, PH.x + 74, PH.y, 26, 4, 0.4);
-    QT.humanLive(ctx, PH.x + 74, PH.y, 0.19, LB.attP, LB.attPF4, LK, t, { live: { seed: 9.4 } });
-    QT.humanLive(ctx, PH.x, PH.y, PH.s, C4.pharaoh, LB.pharaohPF4, LK, t, { live: { seed: 9.1 } });
+    LB.lowres(ctx, 0.6, x => { QT.humanLive(x, PH.x + 74, PH.y, 0.19, LB.attP, LB.attPF4, LK, t, { live: { seed: 9.4 } });
+        QT.humanLive(x, PH.x, PH.y, PH.s, C4.pharaoh, LB.pharaohPF4, LK, t, { live: { seed: 9.1 } }); }, { slot: 'ph4', R: [760, 740, 1080, 1220] });
     // Aaron (by the kiln) and Moses (front): one layer, one shadow thrown away from the fire
     const [Lc, lx] = QT.layer('LB4', ctx);
     P4.contact(lx, A.x, A.y, 80, 10, 0.5);
-    QT.humanLive(lx, A.x, A.y, A.s, C5.aaron, LB.aaronPF4, LK, t, { live: { seed: 5.7 }, props: (c, K2, arms, st) => { if (st === 'front' && t < LB.TA4 - 0.02) { LB.handful(c, arms.L); LB.handful(c, arms.R); } } });
-    P4.contact(lx, M.x, M.y, 110, 12, 0.55);
-    QT.humanLive(lx, M.x, M.y, M.s, C5.moses, LB.mosesPF4, LK, t, { live: { seed: 3.1 } });
-    QT.shadow(ctx, Lc, M.y, { a: 0.4, k: 0.16, skew: 1.1, blur: 6 });
+    LB.lowres(lx, 0.6, x => QT.humanLive(x, A.x, A.y, A.s, C5.aaron, LB.aaronPF4, LK, t, { live: { seed: 5.7 }, props: (c, K2, arms, st) => { if (st === 'front' && t < LB.TA4 - 0.02) { LB.handful(c, arms.L); LB.handful(c, arms.R); } } }), { slot: 'aa4', R: [100, 620, 660, 1640] });
+    P4.contact(lx, M.x, M.y, 100, 11, 0.55);
+    LB.region(lx, [260, 420, 1010, M.y + 40], x => QT.humanLive(x, M.x, M.y, M.s, C5.moses, LB.mosesPF4, LK, t, { live: { seed: 3.1 } }));
+    LB.shadow(ctx, Lc, M.y, { a: 0.4, k: 0.16, skew: 1.1, blur: 6 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
     P4.light(ctx, m[0] + 140, K.gy - 240, 420, '#ff8a40', 0.16 * fl, 'screen', 1.4);
     // the soot from both of Moses' hands, then Aaron's; it merges into one cloud over the yard
     const mo = LB.mosesPF4(LB.TH4), ao = LB.aaronPF4(LB.TA4), S = (B, w) => [B.x + w[0] * B.s, B.y + w[1] * B.s];
-    LB.soot(ctx, t, LB.TH4 - 0.01, S(M, mo.armR.w), 41, 1.0, -0.05, 36);
-    LB.soot(ctx, t, LB.TH4, S(M, mo.armL.w), 43, 0.85, 0.22, 28);
-    LB.soot(ctx, t, LB.TA4, S(A, ao.armR.w), 57, 0.62, 0.1, 16);
-    LB.soot(ctx, t, LB.TA4 + 0.01, S(A, ao.armL.w), 59, 0.55, 0.3, 12);
+    { const L = pooled('LB_ashL', W, H), lx2 = L.getContext('2d'); lx2.setTransform(ctx.getTransform());
+      LB.ashPlume(lx2, t, LB.TH4 - 0.01, S(M, mo.armR.w), 41, 1.0, 0.12, 40);
+      LB.ashPlume(lx2, t, LB.TH4, S(M, mo.armL.w), 43, 0.85, 0.3, 32);
+      LB.ashPlume(lx2, t, LB.TA4, S(A, ao.armR.w), 57, 0.62, 0.2, 14);
+      LB.ashPlume(lx2, t, LB.TA4 + 0.01, S(A, ao.armL.w), 59, 0.55, 0.4, 10);
+      // lit from below by the kiln: warm on the underside near the fire, cool violet from the dusk sky on the tops
+      lx2.globalCompositeOperation = 'source-atop';
+      lx2.fillStyle = lg(lx2, 0, 1150, 0, 300, [[0, `rgba(255,150,80,${0.7 * fl})`], [0.35, `rgba(230,120,80,${0.42 * fl})`], [0.75, 'rgba(160,100,110,0.12)'], [1, 'rgba(120,80,90,0)']]); lx2.fillRect(-200, -800, W + 400, H + 800);
+      lx2.fillStyle = rg(lx2, m[0] + 60, K.gy - 80, 0, 700, [[0, `rgba(255,170,90,${0.5 * fl})`], [1, 'rgba(255,170,90,0)']]); lx2.fillRect(-200, -800, W + 400, H + 800);
+      lx2.fillStyle = lg(lx2, 0, 200, 0, 1100, [[0, 'rgba(120,110,160,0.35)'], [1, 'rgba(120,110,160,0)']]); lx2.fillRect(-200, -800, W + 400, H + 800);
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(L, 0, 0); ctx.restore(); }
     ctx.restore();
     // screen space: the dust veil spreading over the sky and the fine dust falling over everything
     const veil = LB.ramp(t, 29.4, 30.4);
     if (veil > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = lg(ctx, 0, 0, 0, 1100, [[0, `rgba(80,66,80,${0.55 * veil})`], [1, 'rgba(80,66,80,0)']]); ctx.fillRect(0, 0, W, 1100); ctx.restore(); }
-    LB.specks(ctx, t, 29.0, 220, 77, { ramp: 1.0, v: 0.8, s: 1.4, warm: 0.3, flake: 0.4, c: '#4a4248', cw: '#f0a878' });
-    LB.specks(ctx, t, 29.55, 160, 78, { ramp: 0.8, v: 1.1, s: 2.0, warm: 0.2, flake: 0.6, c: '#7a7078', cw: '#ffc890', wind: 30 });
+    LB.specks(ctx, t, 29.0, 260, 77, { ramp: 1.0, v: 0.7, s: 1.0, warm: 0.3, flake: 0.2, c: '#5a5258', cw: '#f0a878', wind: 40 });
+    LB.specks(ctx, t, 29.55, 160, 78, { ramp: 0.8, v: 0.9, s: 1.4, warm: 0.2, flake: 0.4, c: '#8a8088', cw: '#ffc890', wind: 60 });
 };
 
 // ================================================================ LB5 a street under the falling dust (30.448-31.343)
@@ -597,32 +743,44 @@ LB.boyP = C5.citizen(912, { child: true, female: false, over: { hair: 'lock', li
 LB.manP = C5.citizen(921, { female: false, elder: false, over: { hair: 'crop', linen: '#d8c8a8', stubble: 0.4, belt: '#5a3a22' } });
 LB.MU5 = { x: 412, y: 1292, s: 0.8 };
 LB.BO5 = { x: 528, y: 1298, s: 0.56 };
-LB.MA5 = { x: 782, y: 1226, s: 0.7 };
+LB.MA5 = { x: 790, y: 1226, s: 0.7 };
 LB.STING = 30.895;
+// the boy's crown in the mother's figure space (her hand goes to it after the sting)
+LB.boyHead5 = tt => { const B = LB.BO5, M = LB.MU5, K = HU.skel(LB.boyP, HU.pose(LB.boyPF5(tt)), tt), b = K.face.brow;
+    return LB.toFig(M.x, M.y, M.s)([B.x + (b[0] + 18) * B.s, B.y + (b[1] - 34) * B.s]); };
+// the mother: she scratches at her held-up forearm (fast, small strokes), wincing in pulses; on the sting (30.895) she
+// snatches it to her chest and turns her face away; then her free hand goes to her son's head
 LB.mumPF5 = function (tt) {
-    const rub = Math.sin(TAU * (tt - 30.45) * 2.1), arm = [56, -476];
-    const a = { fd: 1, yaw: 0.3, lean: 0.08, bend: 0.06, legL: { f: [-50, 0] }, legR: { f: [46, 0] },
-        armL: { w: arm, hand: 'relax', bend: 1, front: true, ha: 0.3 }, armR: { w: K => P4.add(P4.v(K.S.shL, arm, 0.66 + 0.12 * rub), [4, -14]), hand: 'cup', bend: -1, front: true },
-        head: { ex: { yaw: 0.22, pitch: 0.3, lookY: 0.6, lookX: 0.1, browIn: 0.9, browUp: 0.3, squint: 0.4, frown: 0.5, flush: 0.35, sweat: 0.4 } } };
-    const sting = { fd: 1, yaw: 0.22, lean: -0.04, bend: 0.02, shrug: 0.6, legL: { f: [-58, 0] }, legR: { f: [46, 0] },
-        armL: { w: [34, -606], hand: 'fist', bend: 1, front: true }, armR: { w: K => P4.add(P4.v(K.S.shL, [34, -606], 0.8), [6, -6]), hand: 'cover', bend: -1, front: true },
-        head: { ex: { yaw: 0.0, pitch: 0.1, squint: 1, clench: 0.6, browIn: 1, browUp: 0.2, frown: 0.7, flush: 0.4, sweat: 0.5 } } };
-    const hold = Object.assign({}, sting, { shrug: 0.25, lean: 0.06, head: { ex: { yaw: 0.42, pitch: 0.32, lookX: 0.6, lookY: 0.6, browIn: 0.9, browUp: 0.7, squint: 0.3, press: 0.4, flush: 0.35, sweat: 0.4 } } });
-    return HU.seq([[30.4, a], [LB.STING - 0.06, a], [LB.STING + 0.06, sting], [31.12, sting], [31.34, hold]], tt);
+    const sc = Math.sin(TAU * 5.4 * (tt - 30.45)), wince = Math.max(0, Math.sin(TAU * 1.5 * (tt - 30.5))) ** 6, arm = [70, -500];
+    const SC = HU.handBlend('cup', 'claw', 0.35);
+    const a = { fd: 1, yaw: 0.3, lean: 0.08, bend: 0.06 + 0.05 * wince, shrug: 0.12 + 0.25 * wince, legL: { f: [-50, 0] }, legR: { f: [46, 0] },
+        armL: { w: arm, hand: 'relax', bend: 1, front: true, ha: 0.3 }, armR: { w: [arm[0] - 34 + 5 * sc, arm[1] - 14 + 3 * sc], hand: SC, bend: -1, front: true, ha: 0.5 + 0.18 * sc },
+        head: { ex: { yaw: 0.22, pitch: 0.3, lookY: 0.6, lookX: 0.1, browIn: 0.9, browUp: 0.3 + 0.2 * wince, squint: 0.35 + 0.5 * wince, frown: 0.5, press: 0.3 + 0.4 * wince, flush: 0.3, sweat: 0.4 } } };
+    const sting = { fd: 1, yaw: 0.2, lean: -0.05, bend: 0.0, shrug: 0.6, legL: { f: [-58, 0] }, legR: { f: [46, 0] },
+        armL: { w: [44, -600], hand: 'fist', bend: 1, front: true }, armR: { w: K => P4.add(P4.v(K.S.shL, [44, -600], 0.8), [6, -4]), hand: 'cover', bend: -1, front: true },
+        head: { ex: { yaw: -0.05, pitch: 0.08, roll: -0.06, squint: 1, clench: 0.6, browIn: 1, browUp: 0.2, frown: 0.7, flush: 0.4, sweat: 0.5 } } };
+    const hold = Object.assign({}, sting, { shrug: 0.2, lean: 0.08, bend: 0.06, armR: { w: () => LB.boyHead5(tt), hand: 'cup', bend: -1, front: true, pin: true, ha: 0.6 },
+        head: { ex: { yaw: 0.42, pitch: 0.34, lookX: 0.6, lookY: 0.7, browIn: 0.9, browUp: 0.7, squint: 0.3, press: 0.4, flush: 0.35, sweat: 0.4 } } });
+    return HU.seq([[30.4, a], [LB.STING - 0.05, a], [LB.STING + 0.05, sting], [31.05, sting], [31.26, hold]], tt);
 };
+// the boy hides in her skirt, scratching at his neck; on the sting he presses in and screws his eyes shut
 LB.boyPF5 = function (tt) {
-    const M = LB.MU5, B = LB.BO5, F = LB.toFig(B.x, B.y, B.s), th = F([M.x + 44, M.y - 0.3 * 825 * M.s]), sq = LB.hit(tt, LB.STING, 0.18);
-    return { fd: -1, yaw: -0.36, lean: 0.16 + 0.06 * sq, bend: 0.1, shrug: 0.4 * sq + 0.15, legL: { f: [-30, 0] }, legR: { f: [40, 0] },
-        armR: { w: P4.add(th, [6, -10]), hand: 'grip', bend: 1, front: true, ha: 0.4 }, armL: { w: P4.add(th, [30, 40]), hand: 'grip', bend: 1, ha: 0.3 },
-        head: { dx: -8, ex: { yaw: -0.36, pitch: 0.1 - 0.12 * sq, browUp: 0.85, browIn: 0.7, squint: 0.35 + 0.6 * sq, lookX: 0.3, lookY: -0.3 } } };
+    const M = LB.MU5, B = LB.BO5, F = LB.toFig(B.x, B.y, B.s), th = F([M.x + 44, M.y - 0.3 * 825 * M.s]), sq = LB.hit(tt, LB.STING, 0.18), sc = Math.sin(TAU * 6.1 * (tt - 30.45)), in_ = LB.ramp(tt, LB.STING, LB.STING + 0.12);
+    return { fd: -1, yaw: -0.36, lean: 0.14 + 0.1 * in_, bend: 0.1, shrug: 0.3 * sq + 0.15, legL: { f: [-30, 0] }, legR: { f: [40, 0] },
+        armL: { w: P4.add(th, [24, 34]), hand: 'grip', bend: 1, front: true, ha: 0.3 },
+        armR: { w: K => P4.add(K.face.chin, [22 + 5 * sc * (1 - in_), 44 + 4 * sc]), hand: HU.handBlend('cup', 'claw', 0.3), bend: -1, front: true, pin: true, ha: -0.3 },
+        head: { dx: -8, ex: { yaw: -0.36, pitch: 0.1 + 0.1 * in_, roll: 0.06 * sc * (1 - in_), browUp: 0.85, browIn: 0.7, squint: 0.4 + 0.6 * Math.max(sq, in_ * 0.6), lookX: 0.3, lookY: -0.2, frown: 0.3, flush: 0.3 } } };
 };
+// the neighbour in his doorway, a hand braced on the jamb, scratching the back of his neck; he flinches on the sting
 LB.manPF5 = function (tt) {
-    const knead = Math.sin(TAU * (tt - 30.45) * 1.6), w = LB.hit(tt, LB.STING, 0.2);
-    const base = { fd: -1, yaw: -0.3, lean: 0.18 + 0.08 * w, bend: 0.18, shrug: 0.25 + 0.5 * w, legL: { f: [-40, 0] }, legR: { f: [52, 0] },
-        armR: { w: K => P4.add(K.S.shL, [12 + 6 * knead, 92 + 10 * knead]), hand: 'grip', bend: 1, front: true, ha: 0.6 }, armL: { w: [-40, -404], hand: 'relax', bend: 1 },
-        head: { ex: { yaw: -0.3 + 0.12 * w, pitch: 0.16 + 0.1 * w, browIn: 1, squint: 0.65 + 0.35 * w, strain: 0.5 + 0.3 * w, frown: 0.6, clench: 0.4 * w, flush: 0.45, sweat: 0.55, lookX: -0.2 } } };
-    const roll = Object.assign({}, base, { lean: 0.26, shrug: 0.05, head: { ex: { yaw: -0.36, pitch: 0.28, browIn: 0.9, squint: 0.55, frown: 0.5, press: 0.5, flush: 0.45, sweat: 0.55, lookY: 0.4 } } });
-    return HU.seq([[30.4, base], [31.1, base], [31.34, roll]], tt);
+    const M = LB.MA5, F = LB.toFig(M.x, M.y, M.s), sc = Math.sin(TAU * 4.6 * (tt - 30.45)), w = LB.hit(tt, LB.STING, 0.2), jamb = F([694, 830]);
+    const base = { fd: -1, yaw: -0.3, lean: 0.14 + 0.08 * w, bend: 0.14, shrug: 0.25 + 0.5 * w, legL: { f: [-40, 0] }, legR: { f: [52, 0] },
+        armR: { w: K => P4.add(K.neck0, [34 + 5 * sc, -6 + 8 * sc]), hand: HU.handBlend('cup', 'claw', 0.4), bend: 1, front: false, pin: true, ha: -0.4 },
+        armL: { w: jamb, hand: 'open', bend: -1, front: true, ha: -0.4 },
+        head: { ex: { yaw: -0.3 + 0.12 * w, pitch: 0.22 + 0.12 * w, browIn: 1, squint: 0.65 + 0.35 * w, strain: 0.5 + 0.3 * w, frown: 0.6, clench: 0.3 + 0.4 * w, flush: 0.45, sweat: 0.55, lookX: -0.2, lookY: 0.4 } } };
+    const roll = Object.assign({}, base, { lean: 0.2, shrug: 0.1, armR: { w: K => P4.add(K.neck0, [40, 10]), hand: 'cup', bend: 1, front: false, pin: true, ha: -0.4 },
+        head: { ex: { yaw: -0.36, pitch: 0.32, roll: 0.06, browIn: 0.9, squint: 0.55, frown: 0.5, press: 0.5, flush: 0.45, sweat: 0.55, lookY: 0.5 } } });
+    return HU.seq([[30.4, base], [31.05, base], [31.3, roll]], tt);
 };
 LB.goat5 = function (ctx, t, L) {
     const s0 = LB.STING, toss = LB.ramp(t, s0 - 0.02, s0 + 0.08) * (1 - LB.ramp(t, s0 + 0.12, s0 + 0.42)), sh = LB.hit(t, s0, 0.16);
@@ -647,14 +805,14 @@ LB.shot5 = function (ctx, t, lt) {
     LB.goat5(ctx, t, LA.L);
     const MA = LB.MA5, MU = LB.MU5, BO = LB.BO5;
     P4.contact(ctx, MA.x, MA.y, 74, 9, 0.5);
-    QT.humanLive(ctx, MA.x, MA.y, MA.s, LB.manP, LB.manPF5, LA, t, { live: { seed: 7.7, gazeAmt: 0.2 } });
+    LB.lowres(ctx, 0.7, x => QT.humanLive(x, MA.x, MA.y, MA.s, LB.manP, LB.manPF5, LA, t, { live: { seed: 7.7, gazeAmt: 0.2 } }), { slot: 'ma5', R: [540, 480, 1040, 1280] });
     const [Lc, lx] = QT.layer('LB5', ctx);
     P4.contact(lx, MU.x, MU.y, 84, 10, 0.55); P4.contact(lx, BO.x, BO.y, 56, 8, 0.5);
     QT.humanLive(lx, MU.x, MU.y, MU.s, LB.mumP, LB.mumPF5, LA, t, { live: { seed: 4.9, gazeAmt: 0.25 },
         props: (c, K, arms, st) => { if (st !== 'front') return;   // a soft flush on the stinging forearm (no sores)
             const A = arms.L, m = P4.v(A.E, A.Wr, 0.55); c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = rg(c, m[0], m[1], 0, 60, [[0, 'rgba(220,120,110,0.5)'], [1, 'rgba(220,120,110,0)']]); c.beginPath(); c.arc(m[0], m[1], 60, 0, TAU); c.fill(); c.restore(); } });
     QT.humanLive(lx, BO.x, BO.y, BO.s, LB.boyP, LB.boyPF5, LA, t, { live: { seed: 2.6, gazeAmt: 0.2 } });
-    QT.shadow(ctx, Lc, MU.y, { a: 0.35, k: 0.18, skew: 0.8, blur: 6 });
+    LB.shadow(ctx, Lc, MU.y, { a: 0.35, k: 0.18, skew: 0.8, blur: 6 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
     ctx.restore();
     ctx.restore();
@@ -702,24 +860,38 @@ LB.hallBG = function () {
     });
 };
 LB.MO6 = { x: 128, y: 1700, s: 1.2 };
+// Moses does not move in this shot: he is painted once (eyes open, and once mid-blink) and only breathes
+LB.MOB6 = [-260, 360, 760, 1920];
+LB.moses6 = function (blink) {
+    const B = LB.MOB6, MO = LB.MO6, LH = LB.LH;
+    return W4.cache('LB_mo6_' + blink, B[2] - B[0], B[3] - B[1], x => { x.translate(-B[0], -B[1]);
+        QT.humanLive(x, MO.x, MO.y, MO.s, C5.moses, tt => { const p = LB.mosesPF6(tt); if (blink) p.head.ex.blink = 1; return p; }, LH, 31.5, { live: { seed: 3.3, gazeAmt: 0, blinkK: 0 },
+            props: (c, K, arms, st) => { if (st === 'front') { const g = C5.grip(arms.R, K.D.hand); C5.staff(c, g, 0.03, 1000, { L: LH.L, crook: 1, w: 14 }); } } }); });
+};
 LB.mosesPF6 = tt => ({ fd: 1, yaw: 0.4, lean: 0.02, legL: { f: [-60, 0] }, legR: { f: [70, 0] },
     armR: { w: [116, -500], hand: 'grip', bend: 1, front: true, ha: 0.1 + 0.05 * LB.hit(tt, 31.791, 0.3) }, armL: { w: [-70, -420], hand: 'relax', bend: 1 },
     head: { ex: { yaw: 0.4, pitch: 0.06, browDown: 0.35, press: 0.45, lookX: 0.55, lookY: 0.2 } } });
 LB.DJ6 = { x: 640, y: 1192, s: 0.66 };
 LB.FALL6 = 31.791;
+LB.STAFF6 = [[-196, 0], [-116, -1070]];   // planted in front of him (figure space)
+LB.onStaff = h => P4.v(LB.STAFF6[0], LB.STAFF6[1], h / 1070);
+// Djedi leans his weight on his staff (far hand), the bandaged near forearm held against his chest; he tries to
+// straighten and face Moses (31.55), his legs tremble; on the clap (31.791) his knees give and he goes down onto both
+// knees, the hand sliding down the staff, his head bowed
 LB.djediPF6 = function (tt) {
-    const sob = Math.max(0, Math.sin(TAU * (tt - 31.8) / 0.4)) ** 2 * LB.ramp(tt, 31.85, 31.95), arm = [24, -520];
-    const stand = { fd: -1, yaw: -0.3, lean: 0.06, bend: 0.04, legL: { f: [-44, 0] }, legR: { f: [46, 0] },
-        armL: { w: arm, hand: 'relax', bend: 1, front: true, ha: 0.2 }, armR: { w: K => P4.add(P4.v(K.S.shL, arm, 0.78), [0, -8]), hand: 'cup', bend: -1, front: true },
-        head: { ex: { yaw: -0.3, pitch: 0.04, strain: 0.6, squint: 0.5, browIn: 1, browUp: 0.45, press: 0.5, sweat: 0.7, flush: 0.3, lookX: -0.4 } } };
-    const sway = Object.assign({}, stand, { lean: 0.14, x: 12, legR: { f: [60, 0] }, head: { ex: { yaw: -0.24, pitch: 0.16, strain: 0.8, squint: 0.85, browIn: 1, browUp: 0.3, press: 0.7, sweat: 0.8, flush: 0.35 } } });
-    const buckle = Object.assign({}, sway, { hipY: -350, lean: 0.24, bend: 0.14, legL: { f: [-20, 0], bend: 1 }, legR: { f: [60, 0], bend: 1 } });
-    const arm2 = [30, -380];
-    const kneel = { fd: -1, yaw: -0.32, hipY: -220, lean: 0.38, bend: 0.32, shrug: 0.3, legL: { f: [40, 0], bend: 1, kneel: true }, legR: { f: [96, 0], bend: 1, kneel: true },
-        armL: { w: arm2, hand: 'fist', bend: 1, front: true }, armR: { w: K => P4.add(P4.v(K.S.shL, arm2, 0.8), [0, -6]), hand: 'cover', bend: -1, front: true },
-        head: { ex: { yaw: -0.3, pitch: 0.34, squint: 1, clench: 0.7, strain: 0.9, browIn: 1, browUp: 0.2, sweat: 0.9, flush: 0.35, lookY: 0.5 } } };
-    const settle = Object.assign({}, kneel, { lean: 0.42, bend: 0.36 });
-    const p = HU.seq([[31.3, stand], [31.56, stand], [31.7, sway], [LB.FALL6 - 0.05, buckle], [LB.FALL6 + 0.04, kneel], [31.95, settle], [32.24, kneel]], tt);
+    const sob = Math.max(0, Math.sin(TAU * (tt - 31.8) / 0.4)) ** 2 * LB.ramp(tt, 31.85, 31.95);
+    const hands = h => ({ armL: { w: LB.onStaff(h), hand: 'grip', bend: -1, ha: 0.1 }, armR: { w: K => P4.add(K.at(0, 132), [-34, 0]), hand: 'fist', bend: -1, front: true, ha: 0.3 } });
+    const lean = Object.assign({ fd: -1, yaw: -0.3, lean: 0.14, bend: 0.1, hipY: -432, legL: { f: [-44, 0] }, legR: { f: [56, 0] },
+        head: { ex: { yaw: -0.3, pitch: 0.26, strain: 0.6, squint: 0.7, browIn: 1, browUp: 0.4, press: 0.5, sweat: 0.7, flush: 0.3, lookX: -0.3, lookY: 0.4 } } }, hands(480));
+    const up = Object.assign({}, lean, { lean: 0.02, bend: 0, hipY: -446, head: { ex: { yaw: -0.32, pitch: -0.04, strain: 0.9, squint: 0.5, browIn: 1, browUp: 0.55, press: 0.7, sweat: 0.8, flush: 0.35, lookX: -0.6, lookY: -0.05 } } }, hands(540));
+    const give = Object.assign({}, up, { hipY: -372, lean: 0.2, bend: 0.12, legL: { f: [-44, 0], bend: 1 }, legR: { f: [56, 0], bend: 1 },
+        head: { ex: { yaw: -0.3, pitch: 0.2, squint: 1, clench: 0.6, strain: 0.9, browIn: 1, browUp: 0.3, sweat: 0.9, flush: 0.35, lookY: 0.4 } } }, hands(430));
+    const kneel = Object.assign({}, give, { hipY: -236, lean: 0.3, bend: 0.26, shrug: 0.3, legL: { f: [150, 0], bend: 1, kneel: true }, legR: { f: [205, 0], bend: 1, kneel: true },
+        head: { ex: { yaw: -0.3, pitch: 0.42, squint: 1, clench: 0.7, strain: 0.9, browIn: 1, browUp: 0.2, sweat: 0.9, flush: 0.35, lookY: 0.5 } } }, hands(330));
+    const settle = Object.assign({}, kneel, { lean: 0.34, bend: 0.3 }, hands(306));
+    const p = HU.seq([[31.3, lean], [31.5, lean], [31.66, up], [LB.FALL6 - 0.02, up], [LB.FALL6 + 0.05, give], [31.94, kneel], [32.24, settle]], tt);
+    const trem = (1 - LB.ramp(tt, LB.FALL6, LB.FALL6 + 0.1)) * LB.ramp(tt, 31.5, 31.66);
+    p.x = (p.x || 0) + 3 * trem * Math.sin(TAU * 7.3 * tt); p.hipY = (p.hipY ?? -442) + 4 * trem * Math.sin(TAU * 9.1 * tt);
     p.shrug = (p.shrug || 0) + 0.3 * sob; p.breath = 0.5 * sob;
     return p;
 };
@@ -757,24 +929,24 @@ LB.shot6 = function (ctx, t, lt) {
     for (const [lx0, b, hh] of LB.LAMPS6) QT.lampFlame(ctx, [lx0 + 6, b - hh - 2], t, lx0, 1 - 0.35 * cold, 0.9 * cold, 1.1);
     // Pharaoh on the dais
     P4.contact(ctx, LB.PH6.x, LB.PH6.y, 34, 5, 0.45);
-    QT.humanLive(ctx, LB.PH6.x, LB.PH6.y, LB.PH6.s, C4.pharaoh, LB.pharaohPF6, LH, t, { live: { seed: 9.6 } });
+    LB.lowres(ctx, 0.6, x => QT.humanLive(x, LB.PH6.x, LB.PH6.y, LB.PH6.s, C4.pharaoh, LB.pharaohPF6, LH, t, { live: { seed: 9.6 } }), { slot: 'ph6', R: [420, 620, 620, 970] });
     // the clerestory shaft onto the magicians, warm then cold
     P4.shaft(ctx, [646, 330], [940, 330], [430, 1200], [820, 1220], '#' + mix('#ffd9a0', '#a8c0ff', cold).map(v => v.toString(16).padStart(2, '0')).join(''), 0.2 + 0.08 * cold, 17, t);
     // the magicians
     const RE = LB.RE6, DJ = LB.DJ6;
     P4.contact(ctx, RE.x + 20, RE.y, 62, 8, 0.5);
-    QT.humanLive(ctx, RE.x, RE.y, RE.s, C5.rensi, LB.rensiPF6, LH, t, { live: { seed: 7.1, gazeAmt: 0.2 } });
+    LB.lowres(ctx, 0.66, x => QT.humanLive(x, RE.x, RE.y, RE.s, C5.rensi, LB.rensiPF6, LH, t, { live: { seed: 7.1, gazeAmt: 0.2 } }), { slot: 're6', R: [690, 540, 1080, 1230] });
     const [Lc, lx] = QT.layer('LB6', ctx);
     P4.contact(lx, DJ.x, DJ.y, 70, 9, 0.55);
     QT.humanLive(lx, DJ.x, DJ.y, DJ.s, C5.djedi, LB.djediPF6, LH, t, { live: { seed: 6.6, gazeAmt: 0.15 },
-        props: (c, K, arms, st) => { if (st === 'front') LB.bandage(c, arms.L); } });
-    QT.shadow(ctx, Lc, DJ.y, { a: 0.4, k: 0.16, skew: -0.7, blur: 6 });
+        props: (c, K, arms, st) => { if (st === 'back') W4.staff(c, LB.STAFF6[1], LB.STAFF6[0], LH.Lw, 3.2); if (st === 'front') LB.bandage(c, arms.R); } });
+    LB.shadow(ctx, Lc, DJ.y, { a: 0.4, k: 0.16, skew: -0.7, blur: 6 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
     // Moses in the near left, still, his staff planted (over his shoulder)
     const MO = LB.MO6;
     P4.contact(ctx, MO.x + 10, MO.y, 150, 14, 0.5);
-    QT.humanLive(ctx, MO.x, MO.y, MO.s, C5.moses, LB.mosesPF6, LH, t, { live: { seed: 3.3, gazeAmt: 0.1 },
-        props: (c, K, arms, st) => { if (st === 'front') { const g = C5.grip(arms.R, K.D.hand); C5.staff(c, g, 0.03, 1000, { L: LH.L, crook: 1, w: 14 }); } } });
+    { const bl = (t > 31.6 && t < 31.7) || (t > 32.06 && t < 32.16), br = 1 + 0.004 * Math.sin(TAU * 0.6 * (t - 31.3));
+      ctx.save(); ctx.translate(MO.x, MO.y); ctx.scale(1, br); ctx.translate(-MO.x, -MO.y); ctx.drawImage(LB.moses6(bl ? 1 : 0), LB.MOB6[0], LB.MOB6[1]); ctx.restore(); }
     ctx.restore();
     // the cold of the coming storm
     if (cold > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(110,130,196,${0.55 * cold})`; ctx.fillRect(0, 0, W, H); ctx.restore();
@@ -784,7 +956,8 @@ LB.shot6 = function (ctx, t, lt) {
 // ================================================================ the shot list
 F5.shot(LB.T.a, LB.T.c1, LB.shot1, { grade: 'rgba(90,70,40,0.14)', vig: 0.42, grain: 0.06 });
 F5.shot(LB.T.c1, LB.T.c2, LB.shot2, { grade: 'rgba(90,70,40,0.14)', vig: 0.48, grain: 0.06 });
-F5.shot(LB.T.c2, LB.T.c3, LB.shot3, { grade: 'rgba(100,70,50,0.16)', vig: 0.5, grain: 0.06 });
+F5.shot(LB.T.c2, LB.T3, LB.shot3a, { grade: 'rgba(100,70,50,0.16)', vig: 0.5, grain: 0.06 });
+F5.shot(LB.T3, LB.T.c3, LB.shot3b, { grade: 'rgba(100,70,50,0.16)', vig: 0.56, grain: 0.06 });
 F5.shot(LB.T.c3, LB.T.c4, LB.shot4, { grade: 'rgba(70,40,60,0.16)', vig: 0.52, grain: 0.07 });
 F5.shot(LB.T.c4, LB.T.c5, LB.shot5, { grade: 'rgba(70,60,70,0.18)', vig: 0.55, grain: 0.07 });
 F5.shot(LB.T.c5, LB.T.b, LB.shot6, { grade: 'rgba(50,40,70,0.16)', vig: 0.58, grain: 0.07 });

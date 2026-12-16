@@ -304,15 +304,15 @@ GF.motes1 = function (ctx, t, sx, sy) {
 GF.aaronPose = function (t) {
     const ex0 = { yaw: 0.2, pitch: 0.12, browDown: 0.6, press: 0.5, lookY: 0.4, lookX: 0.45 };
     const up = { fd: 1, yaw: 0.32, lean: -0.03, hipY: -438, legL: { f: [-70, 0] }, legR: { f: [64, 0] },
-        armR: { w: [200, -740], hand: 'grip', bend: -1, front: true, ha: 0.1 }, armL: { w: [150, -580], hand: 'open', bend: 1, front: true, ha: -0.5 }, head: { ex: ex0 } };
+        armR: { w: [220, -720], hand: 'grip', bend: 1, front: true, ha: 0.1 }, armL: { w: [-110, -540], hand: 'open', bend: 1, ha: 0.2 }, head: { ex: ex0 } };   // V5: his free arm on his own side (it crossed his chest and face)
     const coil = { fd: 1, yaw: 0.32, lean: -0.12, hipY: -432, legL: { f: [-78, 0] }, legR: { f: [70, 0] },
-        armR: { w: [190, -830], hand: 'grip', bend: -1, front: true, ha: 0.15 }, armL: { w: [170, -620], hand: 'open', bend: 1, front: true, ha: -0.5 },
+        armR: { w: [220, -840], hand: 'grip', bend: 1, front: true, ha: 0.15 }, armL: { w: [-190, -690], hand: 'open', bend: -1, ha: 0.4 },
         head: { ex: { yaw: 0.2, pitch: 0.02, browDown: 0.95, press: 0.9, lookY: 0.35, lookX: 0.5 } } };
     const strike = { fd: 1, yaw: 0.34, lean: 0.3, bend: 0.14, hipY: -410, legL: { f: [-92, 0] }, legR: { f: [92, 0] },
-        armR: { w: [190, -560], hand: 'grip', bend: -1, front: true, ha: -0.1 }, armL: { w: [300, -660], hand: 'open', bend: 1, front: true, ha: -0.4 },
+        armR: { w: [190, -560], hand: 'grip', bend: -1, front: true, ha: -0.1 }, armL: { w: [-230, -600], hand: 'spread', bend: 1, ha: 0.3 },
         head: { ex: { yaw: 0.24, pitch: 0.3, browDown: 1, jaw: 0.3, squint: 0.4, lookY: 0.6, lookX: 0.4 } } };
     const hold = Object.assign({}, strike, { lean: 0.26, hipY: -414, head: { ex: { yaw: 0.24, pitch: 0.22, browDown: 0.4, browUp: 0.3, jaw: 0.15, lookY: 0.45, lookX: 0.45 } } });
-    const look = Object.assign({}, strike, { lean: 0.06, bend: 0.06, hipY: -428, armR: { w: [176, -600], hand: 'grip', bend: -1, front: true }, armL: { w: [330, -700], hand: 'spread', bend: 1, front: true, ha: -0.2 },
+    const look = Object.assign({}, strike, { lean: 0.06, bend: 0.06, hipY: -428, armR: { w: [176, -600], hand: 'grip', bend: -1, front: true }, armL: { w: [-150, -560], hand: 'open', bend: 1, ha: 0.2 },
         head: { ex: { yaw: 0.12, pitch: -0.2, browUp: 0.9, browIn: 0.4, wide: 0.5, jaw: 0.2, lookY: -0.5, lookX: 0.35 } } });
     return HU.seq([[17.70, up], [18.18, coil], [18.30, strike], [18.5, hold], [18.95, look]], t);
 };
@@ -347,11 +347,11 @@ GF.shotG1 = function (ctx, t, lt) {
     // Moses (right, a step behind), staff planted
     const mx = 880, my = 1690, ms = 0.98;
     GF.feet(ctx, mx, my, ms, 0.4);
-    GF.human(ctx, mx, my, ms, C5.moses, GF.mosesPose1, LT, t, { live: { seed: 3.1 }, props: (c, K, arms, st) => { if (st === 'front') GF.staffAt(c, C5.grip(arms.L, K.D.hand), 0.03, 960, 0.66, { L: LT.L, crook: -1 }); } }, 0.42);
+    GF.human(ctx, mx, my, ms, C5.moses, GF.mosesPose1, LT, t, { live: { seed: 3.1 }, props: (c, K, arms, st) => { if (st === 'front') GF.staffAt(c, C5.grip(arms.L, K.D.hand), 0.03, 960, 0.66, { L: LT.L, crook: -1 }); } }, 0.46);   // V5: q 0.85 (was 0.42: soft on a phone)
     // Aaron, the strike
     const ax = 330, ay = 1720, as = 1.16;
     GF.feet(ctx, ax + 20, ay, as, 0.5, 1.2);
-    GF.human(ctx, ax, ay, as, C5.aaron, GF.aaronPose, LT, t, { live: { seed: 5.7 }, props: (c, K, arms, st) => { if (st === 'front') GF.staffAt(c, C5.grip(arms.R, K.D.hand), GF.aaronStaffAng(t), 860, 0.8, { L: LT.L, crook: 1 }); } }, 0.44);
+    GF.human(ctx, ax, ay, as, C5.aaron, GF.aaronPose, LT, t, { live: { seed: 5.7 }, props: (c, K, arms, st) => { if (st === 'front') GF.staffAt(c, C5.grip(arms.R, K.D.hand), GF.aaronStaffAng(t), 860, 0.8, { L: LT.L, crook: 1 }); } }, 0.62);
     GF.dustWave(ctx, t, 18.346, sx, sy, 1.35, false);
     W4.dust(ctx, sx, sy, 1.75, t, 18.346, 61, '#f0cc98', { n: 18, life: 1.6, spread: 1.5 });
     GF.motes1(ctx, t, sx, sy - 40);
@@ -700,26 +700,27 @@ GF.swarmD = function (x, y, t) {
     return clamp(front * (0.2 + 1.3 * Math.pow(n, 1.4)) * (1 - gos));
 };
 GF.swarmLayer = function (ctx, t, a = 1) {
-    const gw = 108, gh = 192, c = pooled('GF_swd', gw, gh), cx = c.getContext('2d'), img = cx.createImageData(gw, gh), d = img.data;
-    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const v = GF.swarmD(i * 10 + 5, j * 10 + 5, t), k = (j * gw + i) * 4;
+    const gw = 54, gh = 96, c = pooled('GF_swd', gw, gh), cx = c.getContext('2d'), img = cx.createImageData(gw, gh), d = img.data;   // V5: 20 px cells (a soft haze; 4x cheaper)
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const v = GF.swarmD(i * 20 + 10, j * 20 + 10, t), k = (j * gw + i) * 4;
         d[k] = 24; d[k + 1] = 18; d[k + 2] = 14; d[k + 3] = Math.round(255 * Math.pow(v, 2.0) * 0.3 * a); }
     cx.putImageData(img, 0, 0);
-    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.filter = 'blur(4px)'; ctx.drawImage(c, 0, 0, W, H); ctx.restore();
+    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c, 0, 0, W, H); ctx.restore();   // V5: no full-frame ctx.filter (cost)
 };
 // thousands of specks inside the cloud: each a fly, jittering, the density decides whether it is shown
 GF.swarmSpecks = function (ctx, t, y0, y1, n) {
     // each fly: drifting with the cloud plus its own jitter; drawn as a short streak along its velocity (1/60 s blur),
     // shown with a probability that follows the density (dense core, ragged edges)
-    const P = [new Path2D(), new Path2D(), new Path2D()];
+    const P = [new Path2D(), new Path2D(), new Path2D()], D = [new Path2D(), new Path2D(), new Path2D()];   // V5: streak + a dark body dot
     for (let i = 0; i < n; i++) {
         const h = k => hash(i * 9.13 + k * 1.71 + 4), sp = 240 + h(2) * 160, x = h(1) * (W + 200) - 100 + (t - 21.4) * sp, y = y0 + h(3) * (y1 - y0) + (t - 21.4) * 80 * h(4);
         const b0 = GF.brown(i, t * 1.8, 5, 16), b1 = GF.brown(i, t * 1.8 + 0.04, 5, 16), X = ((x + b0[0]) % (W + 200) + W + 200) % (W + 200) - 100, Y = y + b0[1];
         const v = GF.swarmD(X, Y, t); if (v < 0.05 + h(5) * 0.75) continue;
         const d = (Y - y0) / (y1 - y0), vx = sp + (b1[0] - b0[0]) * 45, vy = 80 * h(4) + (b1[1] - b0[1]) * 45, m = Math.hypot(vx, vy) || 1, L = 2 + d * 5 + (h(6) < 0.2 ? 4 : 0);
-        P[d < 0.35 ? 0 : d < 0.7 ? 1 : 2].moveTo(X - vx / m * L, Y - vy / m * L); P[d < 0.35 ? 0 : d < 0.7 ? 1 : 2].lineTo(X, Y);
+        const g = d < 0.35 ? 0 : d < 0.7 ? 1 : 2, rr = [1.1, 1.6, 2.2][g]; P[g].moveTo(X - vx / m * L, Y - vy / m * L); P[g].lineTo(X, Y); D[g].moveTo(X + rr, Y); D[g].arc(X, Y, rr, 0, TAU);
     }
-    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(16,12,10,0.88)';
-    ctx.lineWidth = 1.4; ctx.stroke(P[0]); ctx.lineWidth = 2.1; ctx.stroke(P[1]); ctx.lineWidth = 2.9; ctx.stroke(P[2]); ctx.restore();
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(16,12,10,0.62)';
+    ctx.lineWidth = 1.2; ctx.stroke(P[0]); ctx.lineWidth = 1.7; ctx.stroke(P[1]); ctx.lineWidth = 2.3; ctx.stroke(P[2]);
+    ctx.fillStyle = 'rgba(14,10,8,0.95)'; ctx.fill(D[0]); ctx.fill(D[1]); ctx.fill(D[2]); ctx.restore();
     // mid-distance flies big enough to read as flies, inside the dense cores
     for (let i = 0; i < 150; i++) {
         const h = k => hash(i * 4.77 + k * 2.13 + 8), X = ((h(1) * (W + 200) + (t - 21.4) * (300 + h(2) * 200) + GF.brown(i, t * 2, 8, 30)[0]) % (W + 200)) - 100, Y = y0 + h(3) * (y1 - y0) + GF.brown(i, t * 2, 8, 30)[1];
@@ -727,31 +728,79 @@ GF.swarmSpecks = function (ctx, t, y0, y1, n) {
         GF.flyAt(ctx, X, Y, 0.12 + 0.2 * (Y - y0) / (y1 - y0) + h(5) * 0.08, t, i, { view: 'side', dir: 1, ang: (h(6) - 0.5) * 0.6 });
     }
 };
-GF.mother4 = function (t) {
-    const reach = { fd: 1, yaw: 0.3, lean: -0.05, legL: { f: [-50, 0] }, legR: { f: [56, 0] },
-        armL: { w: [-30, -900], hand: 'grip', bend: 1, front: true }, armR: { w: [110, -930], hand: 'grip', bend: -1, front: true },
-        head: { ex: { yaw: 0.25, pitch: -0.3, lookY: -0.7, lookX: 0.3, browUp: 0.2 } } };
-    const hold = Object.assign({}, reach, { armL: { w: [-20, -640], hand: 'grip', bend: 1, front: true }, armR: { w: [90, -650], hand: 'grip', bend: -1, front: true } });
-    const turn = { fd: -1, yaw: -0.36, lean: 0.0, legL: { f: [-60, 0] }, legR: { f: [50, 0] },
-        armL: { w: [-90, -660], hand: 'grip', bend: 1, front: true }, armR: { w: [30, -640], hand: 'grip', bend: -1, front: true },
-        head: { ex: { yaw: -0.5, pitch: -0.25, browUp: 1, browIn: 0.8, wide: 1, jaw: 0.45, lookX: -0.9, lookY: -0.6 } } };
-    const whip = { fd: -1, yaw: -0.3, lean: 0.14, legL: { f: [-80, 0] }, legR: { f: [60, 0] },
-        armL: { w: [-260, -880], hand: 'grip', bend: 1, front: true }, armR: { w: [-120, -940], hand: 'grip', bend: -1, front: true },
-        head: { ex: { yaw: -0.4, pitch: -0.15, squint: 0.8, browDown: 0.8, frown: 0.6, jaw: 0.35, lookX: -0.7, lookY: -0.4 } } };
-    const whip2 = { fd: -1, yaw: -0.26, lean: -0.06, legL: { f: [-56, 0] }, legR: { f: [80, 0] },
-        armL: { w: [150, -720], hand: 'grip', bend: 1, front: true }, armR: { w: [240, -660], hand: 'grip', bend: -1, front: true },
-        head: { ex: { yaw: -0.3, pitch: -0.05, squint: 1, browDown: 0.9, frown: 0.7, jaw: 0.3, lookX: -0.6, lookY: -0.2 } } };
-    return HU.seq([[21.4, reach], [21.62, reach], [21.86, hold], [22.0, turn], [22.22, turn], [22.38, whip], [22.6, whip], [22.84, whip2], [23.4, whip2]], t);
-};
-// the sheet between her hands: hanging, then flung out like a flag (trailing the swing), then held over her head
-GF.sheet4 = function (c, a, b, t) {
-    const dn = smooth(GF.k(t, 21.5, 21.9)), w1 = smooth(GF.k(t, 22.26, 22.4)) * (1 - smooth(GF.k(t, 22.62, 22.78))), w2 = smooth(GF.k(t, 22.74, 22.88)) * (1 - smooth(GF.k(t, 23.1, 23.3)));
-    const L = 120 + 300 * dn, dx = w1 * 1.1 - w2 * 1.1, dy = 1 - 1.15 * (w1 + w2), nn = Math.hypot(dx, dy) || 1, dir = [dx / nn, dy / nn], w = Math.sin(t * 17) * 22 * (w1 + w2 + 0.3);
-    const ax = a[0] + dir[0] * L, ay = a[1] + dir[1] * L, bx = b[0] + dir[0] * L, by = b[1] + dir[1] * L;
-    c.save(); c.fillStyle = '#f2ece0';
-    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.quadraticCurveTo((b[0] + bx) / 2 + w, (b[1] + by) / 2 - w, bx + w * 0.6, by); c.quadraticCurveTo((ax + bx) / 2 - w, (ay + by) / 2 + w, ax, ay); c.quadraticCurveTo((a[0] + ax) / 2 + w, (a[1] + ay) / 2, a[0], a[1]);
-    c.closePath(); c.fill(); c.strokeStyle = 'rgba(120,100,80,0.35)'; c.lineWidth = 2; c.stroke();
-    c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(150,130,110,0.25)'; c.fillRect(Math.min(a[0], b[0]) - 300, Math.min(a[1], b[1]) + 40, 900, 600); c.restore();
+// V5 FL1: a medium 3/4 shot of the mother (cut at the knees), facing the swarm on the left. She yanks the sheet off the
+// line (21.75), turns to the cloud, winds up and swings the sheet at it on the doum 22.388, raises it overhead and
+// cracks it down at the cloud on the clap 22.836, then holds it over her head as a shelter. The sheet is always drawn
+// behind her (stage 'back'), so it never hides her face.
+GF.M4 = { x: 640, y: 2060, s: 1.55, lineY: 646 };
+GF.CIT4 = C5.citizen(337, { female: true });
+GF.mother4 = (() => {
+    const fear = { yaw: -0.45, pitch: -0.12, lookX: -0.85, lookY: -0.35, browUp: 1, browIn: 0.8, wide: 1, jaw: 0.45, breath: 1 };
+    const fight = { yaw: -0.42, pitch: -0.08, lookX: -0.8, lookY: -0.3, browDown: 0.9, browIn: 1, squint: 0.5, frown: 0.7, jaw: 0.4 };
+    const base = { fd: -1, yaw: -0.36, lean: 0.0, hipY: -442, legL: { f: [-70, 0] }, legR: { f: [60, 0] } };
+    const reach = Object.assign({}, base, { lean: -0.04, armL: { w: [-150, -930], hand: 'grip', bend: -1 }, armR: { w: [190, -920], hand: 'grip', bend: 1 },
+        head: { ex: { yaw: -0.3, pitch: -0.3, lookX: -0.3, lookY: -0.75, browUp: 0.35 } } });
+    const yank = Object.assign({}, base, { lean: 0.08, hipY: -430, shrug: 0.3, armL: { w: [-210, -600], hand: 'grip', bend: 1 }, armR: { w: [190, -590], hand: 'grip', bend: -1 },
+        head: { ex: { yaw: -0.36, pitch: -0.1, lookX: -0.5, lookY: -0.2, browUp: 0.6, browIn: 0.4 } } });
+    const see = Object.assign({}, yank, { lean: -0.06, hipY: -440, shrug: 0.7, head: { dy: 4, ex: fear } });
+    const wind = Object.assign({}, see, { lean: -0.14, twist: 0.12, hipY: -436, shrug: 0.4, legL: { f: [-60, 0] }, legR: { f: [80, 0] }, armL: { w: [30, -900], hand: 'grip', bend: -1 }, armR: { w: [280, -830], hand: 'grip', bend: 1 },
+        head: { ex: Object.assign({}, fight, { jaw: 0.1, press: 0.6 }) } });
+    const swing = Object.assign({}, wind, { lean: 0.2, twist: -0.1, hipY: -428, shrug: 0.2, legL: { f: [-120, 0] }, legR: { f: [60, 0] }, armL: { w: [-340, -820], hand: 'grip', bend: -1 }, armR: { w: [-150, -880], hand: 'grip', bend: 1 },
+        head: { dy: 2, ex: fight } });
+    const follow = Object.assign({}, swing, { lean: 0.14, armL: { w: [-330, -640], hand: 'grip', bend: -1 }, armR: { w: [-190, -690], hand: 'grip', bend: 1 } });
+    const up = Object.assign({}, follow, { lean: -0.1, twist: 0.05, hipY: -444, shrug: 0.5, armL: { w: [-70, -990], hand: 'grip', bend: -1 }, armR: { w: [120, -1000], hand: 'grip', bend: 1 },
+        head: { ex: Object.assign({}, fight, { squint: 0.3, jaw: 0.15, press: 0.5 }) } });
+    const chop = Object.assign({}, up, { lean: 0.24, bend: 0.1, twist: -0.06, hipY: -424, shrug: 0.15, armL: { w: [-320, -600], hand: 'grip', bend: -1 }, armR: { w: [-170, -650], hand: 'grip', bend: 1 },
+        head: { dy: 3, ex: Object.assign({}, fight, { jaw: 0.55, squint: 0.7 }) } });
+    const chop2 = Object.assign({}, chop, { lean: 0.18, armL: { w: [-310, -540], hand: 'grip', bend: -1 }, armR: { w: [-180, -580], hand: 'grip', bend: 1 } });
+    const shelter = Object.assign({}, base, { lean: -0.04, hipY: -420, shrug: 0.8, legL: { f: [-90, 0], bend: 1 }, legR: { f: [70, 0] }, armL: { w: [-210, -950], hand: 'grip', bend: -1 }, armR: { w: [190, -960], hand: 'grip', bend: 1 },
+        head: { dy: 6, ex: { yaw: -0.34, pitch: 0.1, lookX: -0.7, lookY: -0.5, browIn: 1, browUp: 0.8, squint: 0.75, frown: 0.5, jaw: 0.2, asym: 0.4 } } });
+    const seq = [[21.40, reach], [21.62, reach], [21.76, yank], [21.86, yank], [22.0, see], [22.10, see], [22.24, wind], [22.30, wind], [22.388, swing], [22.48, follow], [22.58, follow], [22.72, up], [22.79, up], [22.836, chop], [22.93, chop2], [23.06, shelter], [23.4, shelter]];
+    return t => HU.seq(seq, t);
+})();
+// the sheet's hanging direction (angle from straight down, + = toward screen right), keyed to the swings: it trails
+// behind each swing and whips past the hands at the hit. The free end lags in time (theta at t - v * lag).
+GF.SH4 = [[21.40, 0.06], [21.62, 0.02], [21.76, -0.14], [21.9, 0.12], [22.08, -0.04], [22.2, -0.3], [22.3, 1.1], [22.388, -0.5], [22.44, -1.45], [22.56, -1.0], [22.66, -0.3], [22.74, 0.5], [22.80, 1.4], [22.836, 0.3], [22.88, -1.2], [22.98, -0.7], [23.12, -0.1], [23.4, 0.05]];
+GF.shAng = t => { const K = GF.SH4; if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const u = smooth((t - K[i - 1][0]) / (K[i][0] - K[i - 1][0])); return lerp(K[i - 1][1], K[i][1], u); } return K[K.length - 1][1]; };
+// the sheet: real cloth between the two grips a, b (figure units): columns hang from the top edge along the lagged
+// direction, ripple and fold (folds deepen when the hands come together); each strip shaded by its fold slope, a blue
+// hem near the free edge, an ink contour
+GF.sheet4 = function (c, a, b, t, Lw) {
+    const NU = 12, NV = 9, L = 560, W0 = 420, lag = 0.12, d = Math.hypot(b[0] - a[0], b[1] - a[1]), comp = Math.sqrt(Math.max(0, W0 * W0 - d * d)) / W0;
+    const flut = 0.35 + 0.65 * clamp(Math.abs(GF.shAng(t) - GF.shAng(t - 0.06)) * 3);
+    const col = [];
+    for (let i = 0; i <= NU; i++) {
+        const u = i / NU, p = [lerp(a[0], b[0], u), lerp(a[1], b[1], u)], pts = [p.slice()];
+        let q = p.slice();
+        for (let j = 1; j <= NV; j++) {
+            const v = j / NV, th = GF.shAng(t - v * lag) + 0.18 * Math.sin(t * 7 + v * 3 + u * 2) * v * flut, dv = [Math.sin(th), Math.cos(th)], nv = [dv[1], -dv[0]];
+            const fold = (14 + 40 * comp) * Math.sin(u * Math.PI * (3 + 2 * comp) + v * 1.6 + t * 2.2) * (0.3 + v), wave = 26 * flut * Math.sin(v * 5.5 - t * 16 + u * 2.4) * v;
+            q = [q[0] + dv[0] * L / NV, q[1] + dv[1] * L / NV];
+            pts.push([q[0] + nv[0] * (wave + fold * 0.35) + (b[0] - a[0]) / (d || 1) * fold * 0.6, q[1] + nv[1] * (wave + fold * 0.35) + (b[1] - a[1]) / (d || 1) * fold * 0.6]);
+        }
+        col.push(pts);
+    }
+    const sil = new Path2D(); col[0].forEach((p, j) => j ? sil.lineTo(p[0], p[1]) : sil.moveTo(p[0], p[1]));
+    for (let i = 1; i <= NU; i++) sil.lineTo(col[i][NV][0], col[i][NV][1]); for (let j = NV; j >= 0; j--) sil.lineTo(col[NU][j][0], col[NU][j][1]);
+    sil.closePath();
+    c.save();
+    // the side we see: the front (sunlit cream) or the back (shaded) by the winding of the top edge vs the hang
+    const th0 = GF.shAng(t), back = ((b[0] - a[0]) * Math.cos(th0) - (b[1] - a[1]) * Math.sin(th0)) < 0;
+    c.fillStyle = back ? '#d8ccb8' : '#f2ebdc'; c.fill(sil);
+    c.save(); c.clip(sil);
+    for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+        const u = (i + 0.5) / NU, v = (j + 0.5) / NV, sl = Math.cos(u * Math.PI * (3 + 2 * comp) + v * 1.6 + t * 2.2) * (0.3 + v) * (0.5 + comp) + 0.4 * Math.cos(v * 5.5 - t * 16 + u * 2.4) * v * flut;
+        const p0 = col[i][j], p1 = col[i + 1][j], p2 = col[i + 1][j + 1], p3 = col[i][j + 1];
+        c.fillStyle = sl > 0 ? `rgba(255,252,242,${clamp(sl * 0.5, 0, 0.55)})` : `rgba(110,90,96,${clamp(-sl * 0.42, 0, 0.5)})`;
+        c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); c.lineTo(p3[0], p3[1]); c.closePath(); c.fill();
+    }
+    // the hem: a blue band and a white edge near the free end, the selvedge along the top
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    const row = (v, w, s) => { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); for (let i = 0; i <= NU; i++) { const j = Math.min(NV - 1, Math.floor(v * NV)), f = v * NV - j, p = P4.v(col[i][j], col[i][j + 1], f); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.stroke(); };
+    row(0.9, 10, 'rgba(46,90,138,0.75)'); row(0.945, 4, 'rgba(46,90,138,0.6)'); row(0.02, 5, 'rgba(160,140,110,0.45)');
+    c.restore();
+    c.strokeStyle = 'rgba(70,50,40,0.7)'; c.lineWidth = 2.4; c.stroke(sil);
+    c.restore();
 };
 GF.boyRun = function (t) {
     const ph = t * 3.4, s1 = Math.sin(ph * TAU), run = { fd: 1, yaw: 0.25, lean: 0.22, hipY: -420 + Math.abs(s1) * 18, legL: { f: [s1 * 110, Math.max(0, s1) * -60] }, legR: { f: [-s1 * 110, Math.max(0, -s1) * -60] },
@@ -759,39 +808,63 @@ GF.boyRun = function (t) {
         head: { ex: { yaw: 0.1, pitch: 0.1, browIn: 0.9, wide: 0.7, jaw: 0.35, lookX: 0.6 } } };
     return run;
 };
+// V5 lens flies: a sharp fly (vector) with a short streak behind it; a defocused near fly as a dark smeared body
+GF.sharpFly = function (ctx, x, y, s, dir, ang, vel, t, i) {
+    const sp = Math.hypot(vel[0], vel[1]);
+    if (sp > 300) { const k = Math.min(1, sp / 2000), ux = vel[0] / sp, uy = vel[1] / sp, L = 70 * s * k; ctx.save(); ctx.lineCap = 'round';
+        const g = ctx.createLinearGradient(x, y, x - ux * L, y - uy * L); g.addColorStop(0, 'rgba(20,14,10,0.55)'); g.addColorStop(1, 'rgba(20,14,10,0)');
+        ctx.strokeStyle = g; ctx.lineWidth = 9 * s; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - ux * L, y - uy * L); ctx.stroke(); ctx.restore(); }
+    GF.fly(ctx, x, y, s, ang, { view: 'side', dir, wing: (t * 9 + i * 0.37) % 1, buzz: 1, rim: '#fff0d0', rimA: 0.5 });
+};
+GF.blurFly = function (ctx, x, y, r, vel) {
+    const sp = Math.hypot(vel[0], vel[1]), a = Math.atan2(vel[1], vel[0]), st = 1 + Math.min(1.6, sp / 1200);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(st, 1);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(22,16,12,0.78)'); g.addColorStop(0.45, 'rgba(26,20,16,0.5)'); g.addColorStop(1, 'rgba(30,24,20,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+    const g2 = ctx.createRadialGradient(-r * 0.2, -r * 0.7, 0, -r * 0.2, -r * 0.7, r * 0.9); g2.addColorStop(0, 'rgba(210,214,220,0.16)'); g2.addColorStop(1, 'rgba(210,214,220,0)');
+    ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(-r * 0.2, -r * 0.7, r * 0.9, 0, TAU); ctx.fill();
+    ctx.restore();
+};
 GF.shotFL1 = function (ctx, t, lt) {
     const LT = GF.L4, z = 1 + 0.03 * lt, j = GF.hit(t, 22.388, 0.08) * 3;
     ctx.save(); ctx.translate(540, 900 + j); ctx.scale(z, z); ctx.translate(-540, -900);
     ctx.drawImage(GF.f1BG(), 0, 0);
     // the swarm's shadow running over the roofs ahead of it
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.translate(-70, 60); ctx.globalAlpha = 0.9; GF.swarmLayer(ctx, t + 0.12, 0.8); ctx.restore();
-    GF.swarmLayer(ctx, t, 1);
-    GF.swarmSpecks(ctx, t, 200, 1300, 9000);
+    GF.swarmLayer(ctx, t, 0.5);                      // V5: thinner haze; the specks carry the cloud
+    GF.swarmSpecks(ctx, t, 200, 1300, 10000);
     ctx.restore();
     // the terrace (not scaled: we stand on it); the cloud's shade reaches it
     ctx.drawImage(GF.f1Terrace(), 0, 0);
     const dk = clamp(GF.swarmD(300, 1260, t) * 1.2); if (dk > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(160,140,150,${0.5 * dk})`; ctx.fillRect(0, 1230, W, 690); ctx.restore(); }
-    // the linen line high across the frame, two sheets still on it (they shake as the cloud arrives)
-    ctx.strokeStyle = 'rgba(70,50,36,0.85)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(44, 790); ctx.quadraticCurveTo(540, 860, 1050, 776); ctx.stroke();
-    for (const [sx, sw, c, sd] of [[96, 150, '#f4eee2', 1], [720, 170, '#e8dcc2', 2]]) { const y0 = 800 + (sx > 500 ? -4 : 8), fl = Math.sin(t * 9 + sd) * 12 + GF.swarmD(sx, 900, t) * 36 * Math.sin(t * 23 + sd);
-        ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(sx, y0); ctx.lineTo(sx + sw, y0 + 10); ctx.quadraticCurveTo(sx + sw + fl, y0 + 170, sx + sw + fl * 1.4, y0 + 330); ctx.lineTo(sx + fl * 1.2, y0 + 320); ctx.quadraticCurveTo(sx + fl, y0 + 160, sx, y0); ctx.fill();
-        ctx.fillStyle = 'rgba(120,100,80,0.18)'; ctx.fillRect(sx + sw * 0.6, y0 + 8, sw * 0.4, 320); }
+    // the linen line high across the frame; one sheet still on it at the left (it shakes as the cloud arrives); the line
+    // bounces when she yanks hers off (21.75)
+    const M = GF.M4, lb = GF.k(t, 21.72, 21.73) > 0 ? Math.sin((t - 21.72) * 28) * 26 * Math.exp(-(t - 21.72) * 6) : 0, ly = M.lineY;
+    ctx.strokeStyle = 'rgba(70,50,36,0.85)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(44, ly - 20); ctx.quadraticCurveTo(540, ly + 60 + lb, 1050, ly - 30); ctx.stroke();
+    {   const sx = 96, sw = 160, y0 = ly - 6, fl = Math.sin(t * 9 + 1) * 12 + GF.swarmD(sx, 900, t) * 36 * Math.sin(t * 23 + 1);
+        ctx.fillStyle = '#f4eee2'; ctx.beginPath(); ctx.moveTo(sx, y0); ctx.lineTo(sx + sw, y0 + 10); ctx.quadraticCurveTo(sx + sw + fl, y0 + 170, sx + sw + fl * 1.4, y0 + 330); ctx.lineTo(sx + fl * 1.2, y0 + 320); ctx.quadraticCurveTo(sx + fl, y0 + 160, sx, y0); ctx.fill();
+        ctx.fillStyle = 'rgba(120,100,80,0.2)'; ctx.fillRect(sx + sw * 0.6, y0 + 8, sw * 0.4, 320); }
     // the boy, a few steps behind her: runs across and drops through the hatch on the clap 22.836
     const bu = GF.k(t, 22.0, 22.78), bx = lerp(-80, 872, bu), drop = smooth(GF.k(t, 22.78, 23.0)), by = 1486 + drop * 300;
     if (t > 21.98 && drop < 1) { ctx.save(); if (drop > 0) { ctx.beginPath(); ctx.rect(0, 0, W, 1447); ctx.moveTo(760, 1452); ctx.lineTo(985, 1446); ctx.lineTo(1000, 1560); ctx.lineTo(770, 1568); ctx.closePath(); ctx.clip(); }
         GF.feet(ctx, bx, 1486, 0.6, 0.4 * (1 - drop)); GF.human(ctx, bx, by, 0.6, C5.citizen(341, { child: true }), GF.boyRun, LT, t, { live: { seed: 6.6 } }, 0.75); ctx.restore(); }
-    // the mother with the sheet: a medium shot, her face and her reaction carry it
-    const mx = 420, my = 1890, ms = 1.15;
-    GF.feet(ctx, mx, my, ms, 0.45);
-    GF.human(ctx, mx, my, ms, C5.citizen(337, { female: true }), GF.mother4, LT, t, { live: { seed: 7.3 }, props: (c, K, arms, st) => {
-        if (st === 'front') GF.sheet4(c, C5.grip(arms.L, K.D.hand), C5.grip(arms.R, K.D.hand), t); } }, 0.55);
-    // flies at the lens: they arrive with the cloud, dart, streak past (soft), and a few cross sharp
-    const nn = Math.floor(lerp(0, 22, smooth(GF.k(t, 21.9, 22.6))));
-    for (let i = 0; i < nn; i++) { const q = GF.dart(i, t, 71, [540, 860], [620, 700], { d: 0.2 }), sc = 0.5 + hash(i * 3.3) * 1.3;
-        GF.flyAt(ctx, q.x, q.y, sc, t, i, { view: 'side', dir: q.dir, vel: q.vel, focus: sc > 1.3 ? 2 : sc > 0.9 ? 1 : 0, ang: clamp(q.vel[1] / 3000, -0.5, 0.5) }); }
-    for (let i = 0; i < 4; i++) { const t0 = 21.95 + i * 0.3, u = t - t0; if (u < 0 || u > 0.7) continue; const dir = i % 2 ? -1 : 1, vx = dir * 1900, vy = (hash(i * 7) - 0.5) * 500;
+    // the mother with the sheet: a medium 3/4 shot at full resolution (she is 60 % of the frame)
+    // she is drawn into a layer first (the props hook records her grips and the figure transform), then the sheet goes
+    // in behind her, then she goes over it
+    {   const [Lc, lx] = QT.layer('GF_m4', ctx); let G = null;
+        GF.human(lx, M.x, M.y, M.s, GF.CIT4, GF.mother4, LT, t, { live: { seed: 7.3 }, props: (c, K, arms, st) => {
+            if (st === 'back') G = { m: c.getTransform(), a: C5.grip(arms.L, K.D.hand), b: C5.grip(arms.R, K.D.hand) }; } }, 1);
+        if (G) { ctx.save(); ctx.setTransform(G.m); GF.sheet4(ctx, G.a, G.b, t, LT.Lw); ctx.restore(); }
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore(); }
+    // flies at the lens (V5): sharp ones drawn as vector flies with a short motion streak; the nearest out of focus as
+    // dark soft bodies smeared along their flight (no pale sprite puffs)
+    const nn = Math.floor(lerp(0, 26, smooth(GF.k(t, 21.9, 22.6))));
+    for (let i = 0; i < nn; i++) { const q = GF.dart(i, t, 71, [540, 860], [620, 700], { d: 0.2 }), sc = 0.5 + hash(i * 3.3) * 1.5, ang = clamp(q.vel[1] / 3000, -0.5, 0.5);
+        if (sc > 1.45) GF.blurFly(ctx, q.x, q.y, 16 * sc, q.vel);
+        else GF.sharpFly(ctx, q.x, q.y, sc * 1.1, q.dir, ang, q.vel, t, i); }
+    for (let i = 0; i < 5; i++) { const t0 = 21.95 + i * 0.26, u = t - t0; if (u < 0 || u > 0.7) continue; const dir = i % 2 ? -1 : 1, vx = dir * 1900, vy = (hash(i * 7) - 0.5) * 500;
         const x = (dir > 0 ? -120 : W + 120) + vx * u, y = 420 + hash(i * 3.1) * 700 + vy * u + Math.sin(u * 30 + i) * 14;
-        GF.flyAt(ctx, x, y, 1.05 + hash(i) * 0.3, t, i, { view: 'side', dir, vel: [vx, vy], focus: 0, ang: clamp(vy / 3000, -0.4, 0.4) * dir }); }
+        if (i === 2) GF.blurFly(ctx, x, y, 44, [vx, vy]); else GF.sharpFly(ctx, x, y, 1.3 + hash(i) * 0.5, dir, clamp(vy / 3000, -0.4, 0.4) * dir, [vx, vy], t, i); }
     // noon glare
     P4.light(ctx, 980, 200, 600, '#fff4dc', 0.25, 'screen', 1);
 };
@@ -892,21 +965,31 @@ GF.basket5 = function (ctx, t, Lw) {
     ctx.quadraticCurveTo(bx + 130, by + lerp(-60, 40, e), bx + lerp(80, 116, e) + w, by + lerp(-40, 70, e)); ctx.quadraticCurveTo(bx, by + lerp(-30, 86, e), bx - lerp(80, 112, e) - w, by + lerp(-50, 70, e));
     ctx.quadraticCurveTo(bx - 130, by + lerp(-60, 30, e), bx - lerp(60, 120, e), top + 10); ctx.fill();
     ctx.fillStyle = 'rgba(140,120,100,0.25)'; ctx.beginPath(); ctx.ellipse(bx + 40, by + 20, 70, 40, 0.3, 0, TAU); ctx.fill();
+    // V5: folds where it drapes over the rim and the baby, and the blue hem along its edge
+    ctx.save(); ctx.lineCap = 'round';
+    for (const [x0, k] of [[-80, -0.5], [-30, -0.2], [30, 0.2], [84, 0.5]]) { const xt = bx + x0 * lerp(0.6, 1, e), yt = top + 20 * e, yb = by + lerp(-30, 76, e);
+        ctx.strokeStyle = 'rgba(120,100,90,0.4)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(xt, yt); ctx.quadraticCurveTo(xt + k * 30 + w, (yt + yb) / 2, xt + k * 46, yb); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,252,244,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xt + 7, yt + 6); ctx.quadraticCurveTo(xt + 7 + k * 30 + w, (yt + yb) / 2, xt + 7 + k * 46, yb - 6); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(46,90,138,0.7)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(bx - lerp(80, 112, e) - w, by + lerp(-50, 64, e)); ctx.quadraticCurveTo(bx, by + lerp(-30, 80, e), bx + lerp(80, 116, e) + w, by + lerp(-40, 64, e)); ctx.stroke();
+    ctx.restore();
 };
+GF.CIT5F = C5.citizen(361, { female: false }); GF.CIT5M = C5.citizen(366, { female: true });
 GF.father5 = function (t) {
+    // V5: the whisk in armR (his shoulder on the right: the raised swing clears his face); the free hand (armL) out to his
+    // left at chest height, never across his chin
     const base = { fd: 1, yaw: 0.28, legL: { f: [-50, 0] }, legR: { f: [50, 0] } };
     const P = (o) => Object.assign({}, base, o);
-    const ready = P({ lean: 0.08, armR: { w: [150, -760], hand: 'grip', bend: -1, front: true }, armL: { w: [210, -520], hand: 'open', bend: 1, front: true, ha: -0.3 },
+    const ready = P({ lean: 0.08, armR: { w: [270, -720], hand: 'grip', bend: -1, front: true }, armL: { w: [-200, -600], hand: 'open', bend: 1, front: true, ha: 0.3 },
         head: { ex: { yaw: 0.3, pitch: 0.35, browDown: 0.8, frown: 0.6, lookX: 0.5, lookY: 0.8 } } });
-    const up = P({ lean: -0.04, armR: { w: [90, -900], hand: 'grip', bend: -1, front: true }, armL: { w: [190, -540], hand: 'open', bend: 1, front: true, ha: -0.3 },
+    const up = P({ lean: -0.04, armR: { w: [260, -900], hand: 'grip', bend: -1, front: true }, armL: { w: [-210, -620], hand: 'open', bend: 1, front: true, ha: 0.3 },
         head: { ex: { yaw: 0.3, pitch: 0.3, browDown: 1, press: 0.8, lookX: 0.6, lookY: 0.8 } } });
-    const swat = P({ lean: 0.26, bend: 0.12, hipY: -420, armR: { w: [360, -560], hand: 'grip', bend: -1, front: true }, armL: { w: [170, -520], hand: 'open', bend: 1, front: true },
+    const swat = P({ lean: 0.26, bend: 0.12, hipY: -420, armR: { w: [360, -560], hand: 'grip', bend: -1, front: true }, armL: { w: [-80, -500], hand: 'open', bend: 1, front: true },
         head: { ex: { yaw: 0.35, pitch: 0.4, browDown: 1, jaw: 0.3, squint: 0.6, lookX: 0.7, lookY: 0.9 } } });
-    const look = P({ lean: 0.04, armR: { w: [280, -660], hand: 'grip', bend: -1, front: true }, armL: { w: [140, -600], hand: 'open', bend: 1, front: true, ha: 0.4 },
+    const look = P({ lean: 0.04, armR: { w: [280, -660], hand: 'grip', bend: -1, front: true }, armL: { w: [-120, -580], hand: 'open', bend: 1, front: true, ha: 0.4 },
         head: { ex: { yaw: 0.25, pitch: -0.25, browUp: 0.7, browIn: 0.8, jaw: 0.2, lookX: 0.4, lookY: -0.7 } } });
-    const back = P({ lean: -0.1, twist: -0.2, armR: { w: [-60, -880], hand: 'grip', bend: -1, front: true }, armL: { w: [200, -660], hand: 'open', bend: 1, front: true, ha: 0.2 },
+    const back = P({ lean: -0.1, twist: -0.2, armR: { w: [220, -960], hand: 'grip', bend: -1, front: true }, armL: { w: [-150, -600], hand: 'open', bend: 1, front: true, ha: 0.2 },
         head: { ex: { yaw: 0.35, pitch: -0.1, browDown: 1, press: 0.9, squint: 0.5, lookX: 0.8, lookY: -0.3 } } });
-    const swing = P({ lean: 0.18, twist: 0.15, armR: { w: [400, -860], hand: 'grip', bend: -1, front: true }, armL: { w: [20, -640], hand: 'fist', bend: 1, front: true },
+    const swing = P({ lean: 0.18, twist: 0.15, armR: { w: [400, -860], hand: 'grip', bend: -1, front: true }, armL: { w: [-130, -540], hand: 'fist', bend: 1, front: true },
         head: { ex: { yaw: 0.4, pitch: -0.08, browDown: 1, squint: 0.8, jaw: 0.55, frown: 0.7, lookX: 0.9, lookY: -0.3 } } });
     return HU.seq([[23.2, ready], [23.56, up], [23.70, swat], [23.9, swat], [24.1, look], [24.42, back], [24.61, swing], [25.2, swing]], t);
 };
@@ -935,7 +1018,7 @@ GF.mother5 = function (t) {
         head: { ex: { yaw: -0.35, pitch: 0.3, browIn: 1, press: 0.7, lookX: -0.7, lookY: 0.8 } } });
     const throwP = P({ lean: 0.42, bend: 0.25, hipY: -414, armR: { w: [-320, -520], hand: 'open', bend: -1, front: true }, armL: { w: [-220, -520], hand: 'open', bend: 1, front: true },
         head: { ex: { yaw: -0.35, pitch: 0.45, browIn: 1, jaw: 0.2, lookX: -0.7, lookY: 0.9 } } });
-    const shield = P({ lean: 0.5, bend: 0.34, hipY: -400, shrug: 0.6, armR: { w: [-320, -440], hand: 'open', bend: -1, front: true, ha: 0.3 }, armL: { w: [-190, -450], hand: 'open', bend: 1, front: true, ha: 0.3 },
+    const shield = P({ lean: 0.5, bend: 0.34, hipY: -400, shrug: 0.6, armR: { w: [-300, -384], hand: 'open', bend: -1, front: true, ha: 0.45 }, armL: { w: [-168, -392], hand: 'open', bend: 1, front: true, ha: 0.45 },
         head: { ex: { yaw: -0.25, pitch: 0.3, browIn: 1, browUp: 0.6, frown: 0.8, jaw: 0.08, press: 0.5, wide: 0.3, lookX: -0.8, lookY: 0.6 } } });
     return HU.seq([[23.2, fan], [23.9, fan], [24.08, lift], [24.2, throwP], [24.36, throwP], [24.56, shield], [25.2, shield]], t);
 };
@@ -969,15 +1052,20 @@ GF.shotFL2 = function (ctx, t, lt) {
     // air flies behind the people (in the door's light they glint)
     for (let i = 0; i < 30; i++) { const q = GF.dart(i, t, 61, [520, 700], [440, 260], { d: 0.24 }); GF.flyAt(ctx, q.x, q.y, 0.22 + hash(i) * 0.1, t, i, { view: 'side', dir: q.dir, vel: q.vel, rim: q.x < 600, a: 0.85 }); }
     // the father with his whisk, the mother at the basket
-    GF.human(ctx, 260, 1150, 0.8, C5.citizen(361, { female: false }), GF.father5, LT, t, { live: { seed: 3.7 }, props: (c, K, arms, st) => { if (st === 'front') GF.whisk(c, C5.grip(arms.R, K.D.hand), t); } }, 0.6);
+    // V5: the father stands BEHIND the table (his feet on the floor behind its back legs, seen under the apron, with
+    // their contact shadow); the table top and apron hide his shins. Full resolution (he is 40 % of the frame).
+    GF.feet(ctx, 262, 1306, 0.95, 0.5);
+    GF.human(ctx, 262, 1306, 0.95, GF.CIT5F, GF.father5, LT, t, { live: { seed: 3.7 }, props: (c, K, arms, st) => { if (st === 'front') GF.whisk(c, C5.grip(arms.R, K.D.hand), t); } }, 1);
     GF.basket5(ctx, t, LT.Lw);
-    GF.human(ctx, 990, 1172, 0.78, C5.citizen(366, { female: true }), GF.mother5, LT, t, { live: { seed: 1.9 } }, 0.6);
+    GF.feet(ctx, 990, 1172, 0.78, 0.45);
+    GF.human(ctx, 990, 1172, 0.78, GF.CIT5M, GF.mother5, LT, t, { live: { seed: 1.9 } }, 0.88);
     ctx.drawImage(GF.f2Table(), 0, 0);
     GF.foodFlies(ctx, t);
     // flies around the heads, and near the lens
     for (let i = 0; i < 26; i++) { const an = i < 13 ? [300, 360] : [930, 420], q = GF.dart(i, t, 81, an, [160, 120], { d: 0.2 }); GF.flyAt(ctx, q.x, q.y, 0.42 + hash(i * 2) * 0.16, t, i, { view: 'side', dir: q.dir, vel: q.vel, rim: true }); }
     ctx.restore();
-    for (let i = 0; i < 5; i++) { const q = GF.dart(i, t, 91, [540, 1100], [600, 700], { d: 0.3 }); GF.flyAt(ctx, q.x, q.y, 1.6 + hash(i) * 1.2, t, i, { view: 'side', dir: q.dir, vel: q.vel, focus: 2, a: 0.8 }); }
+    for (let i = 0; i < 6; i++) { const q = GF.dart(i, t, 91, [540, 1100], [600, 700], { d: 0.3 });   // V5: dark defocused bodies and sharp flies, not grey puffs
+        if (i % 2) GF.blurFly(ctx, q.x, q.y, 26 + hash(i) * 24, q.vel); else GF.sharpFly(ctx, q.x, q.y, 1.2 + hash(i) * 0.5, q.dir, clamp(q.vel[1] / 3000, -0.4, 0.4), q.vel, t, i); }
     // the door's light across the room
     P4.shaft(ctx, [290, 380], [290, 1100], [1080, 900], [1080, 1700], '#ffdcaa', 0.12, 53, t);
 };

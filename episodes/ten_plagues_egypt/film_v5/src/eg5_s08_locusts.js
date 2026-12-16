@@ -555,9 +555,28 @@ LC.wall = function () {
     return W4.cloudField('LC_wall', 1200, 1000, 83, { oct: [[380, 160, 0.5], [150, 70, 0.27], [60, 28, 0.15], [22, 10, 0.08]], env: v => smooth(clamp((v - 0.04) / 0.55)) * 1.35, th: 0.46, soft: 0.1, sun: [1500, 300], off: 22,
         light: '#d8a868', base: '#7a5a36', shade: '#2e1e12', amb: 0.34, edgeK: 0.95, thickK: 1.1, topK: 0.22, alpha: 1, wash: 0.25, res: 3 });
 };
+// the wall as insects: where the cloud is thick it is a solid brown body; where it thins (the billowed edges, the leading
+// front) it breaks up into separate dots, dense to sparse, each a locust seen from a kilometre away (made once)
+LC.wallI = function () {
+    return W4.cache('LC_wallI', 1200, 1000, (x, w, h) => {
+        const src = LC.wall(), tmp = pooled('LC_wallTmp', w, h), tx = tmp.getContext('2d');
+        tx.drawImage(src, 0, 0); const S = tx.getImageData(0, 0, w, h).data;
+        tx.clearRect(0, 0, w, h); tx.filter = 'blur(14px)'; tx.drawImage(src, 0, 0); tx.filter = 'none'; const B = tx.getImageData(0, 0, w, h).data;
+        const out = x.createImageData(w, h), d = out.data, cs = 4, cw = Math.ceil(w / cs), r = rngFrom(4242), th = new Float32Array(cw * Math.ceil(h / cs) * 3);
+        for (let i = 0; i < th.length; i++) th[i] = r();
+        for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
+            const k = (y * w + xx) * 4, aS = S[k + 3] / 255, aB = B[k + 3] / 255; if (aB <= 0.01 && aS <= 0.01) continue;
+            const ci = ((y / cs) | 0) * cw + ((xx / cs) | 0), cx = ((xx / cs) | 0) * cs + 1 + th[ci * 3 + 1] * 2, cy = ((y / cs) | 0) * cs + 1 + th[ci * 3 + 2] * 2;
+            const core = clamp((aS - 0.72) / 0.22), dens = Math.max(aB, aS) ** 0.9, rr = (xx - cx) ** 2 + ((y - cy) * 1.6) ** 2, dot = th[ci * 3] < dens * 1.05 && rr < 2.6 ? 1 : 0;
+            const a = Math.max(core * aS, dot * 0.95), kk = core * aS >= dot * 0.95 ? k : k;
+            d[k] = lerp(B[k] * 0.72, S[kk], core); d[k + 1] = lerp(B[k + 1] * 0.72, S[kk + 1], core); d[k + 2] = lerp(B[k + 2] * 0.72, S[kk + 2], core); d[k + 3] = 255 * a;
+        }
+        x.putImageData(out, 0, 0);
+    });
+};
 LC.wallDraw = function (ctx, t, x, yb, w, h, k = 1, o = {}) {
     if (k <= 0.01 || h < 4) return;
-    const img = LC.wall();
+    const img = LC.wallI();
     LC.volume(ctx, t, img, x, yb - h, { w, h, alpha: k, feather: o.feather || [img.width * (o.edge ?? 0.62), img.width * 0.98], speed: o.speed || [160, -14], slot: o.slot || 2, dark: '#24160c', light: '#f4d494', grain: o.grain ?? 0.9, dens: 1.2 });
 };
 
@@ -565,7 +584,7 @@ LC.wallDraw = function (ctx, t, x, yb, w, h, k = 1, o = {}) {
 LC.N2 = { x: 780, y: 2010, s: 1.2 };
 LC.nakhtPF2 = function (tt) {
     const shade = { fd: -1, yaw: -0.3, x: 0, lean: -0.03, bend: 0.02, hipY: -440, shrug: 0.25,
-        armR: { w: K => P4.add(K.face.brow, [-22, -4]), hand: 'cover', bend: 1, front: true, ha: 0.1 }, armL: { w: [-160, -520], hand: 'grip', bend: 1 },
+        armR: { w: K => P4.add(K.face.brow, [52, 6]), hand: 'open', bend: 1, front: true, ha: 0.25 }, armL: { w: [-70, -440], hand: 'grip', bend: -1 },
         legL: { f: [-60, 0] }, legR: { f: [60, 0] }, head: { ex: { yaw: -0.36, squint: 0.7, browIn: 0.7, browUp: 0.15, frown: 0.25, lookX: -0.85, lookY: -0.05, pitch: -0.04 } } };
     const lean = Object.assign({}, shade, { lean: 0.05, x: -10, head: { dx: -6, ex: { yaw: -0.4, squint: 0.8, browIn: 0.8, frown: 0.3, lookX: -0.95, lookY: -0.05, pitch: 0.0 } } });
     // the horizon turns brown: his eyes open, the hand comes down off his brow, the chin drops, a half step back
@@ -649,17 +668,25 @@ LC.nebetPF2 = function (tt) {
         legL: { f: [-70, 0] }, legR: { f: [52, 0] }, head: { ex: { yaw: -0.48, wide: 0.7, browUp: 0.9, browIn: 0.6, jaw: 0.1, frown: 0.6, lookX: -0.8, lookY: -0.2, pitch: -0.1 } } };
     const mouth = Object.assign({}, turn, { armL: { w: [-120, -560], hand: 'relax', bend: 1 }, armR: { w: K => P4.add(K.face.mouth, [4, 60]), hand: 'cover', bend: -1, front: true, fsU: 0.62, fsF: 0.86 },
         head: { ex: { yaw: -0.46, wide: 0.9, browUp: 1, browIn: 0.9, jaw: 0.12, frown: 0.9, lookX: -0.8, lookY: -0.25, pitch: -0.12 } } });
-    return HU.seq([[41.1, hang], [41.3, hang2], [41.42, hang2], [41.58, turn], [41.85, turn], [42.0, mouth]], tt);
+    const notice = Object.assign({}, hang2, { head: { ex: { yaw: 0.36, pitch: 0.22, lookX: 0.6, lookY: 0.6, browUp: 0.5, browIn: 0.4 } } });
+    return HU.seq([[41.1, hang], [41.3, hang2], [41.36, hang2], [41.46, notice], [41.5, notice], [41.64, turn], [41.85, turn], [42.0, mouth]], tt);
 };
+LC.NB2 = { x: 350, y: 1800, s: 0.86 }; LC.TY2 = { x: 610, y: 1770, s: 0.76 };
+// Nebet's skirt at the thigh, in Tiy's figure space (the girl tugs at it)
+LC.skirt2 = tt => { const N = LC.NB2, T = LC.TY2, K = HU.skel(C4.nebet, HU.pose(LC.nebetPF2(tt)), tt), h = K.S.hipR;
+    return [(N.x + (h[0] + 14) * N.s - T.x) / T.s, (N.y + (h[1] + 130) * N.s - T.y) / T.s]; };
 LC.tiyPF2 = function (tt) {
     // at her mother's side; she turns, then on 41.757 points at the horizon with her whole arm, up on her toes
-    const idle = { fd: 1, yaw: 0.3, x: 0, lean: 0.02, armL: { w: [-110, -380], hand: 'relax', bend: 1 }, armR: { w: [100, -400], hand: 'relax', bend: -1 }, legL: { f: [-40, 0] }, legR: { f: [40, 0] },
-        head: { ex: { yaw: 0.36, pitch: -0.2, lookY: -0.4, lookX: 0.2 } } };
+    // she has already seen it: half turned away from us toward the east, she pulls at her mother's dress (41.3)
+    const tug = k => ({ fd: -1, yaw: -0.5, x: 0, lean: 0.02 - 0.04 * k, shrug: 0.25, armL: { w: () => P4.add(LC.skirt2(tt), [16 * k, 6 * k]), hand: 'grip', bend: -1, pin: true },
+        armR: { w: [44, -300], hand: 'relax', bend: -1 }, legL: { f: [-40, 0] }, legR: { f: [40, 0] },
+        head: { ex: { yaw: -0.55, pitch: -0.18, wide: 0.5, browUp: 0.8, browIn: 0.5, lookX: -0.8, lookY: -0.4 } } });
+    const idle = tug(0);
     const turn = { fd: -1, yaw: -0.4, x: -6, lean: -0.04, shrug: 0.3, armL: { w: [-120, -420], hand: 'relax', bend: 1 }, armR: { w: [60, -420], hand: 'relax', bend: -1 }, legL: { f: [-50, 0] }, legR: { f: [36, 0] },
         head: { ex: { yaw: -0.46, wide: 0.6, browUp: 0.7, lookX: -0.8, lookY: -0.3, pitch: -0.14 } } };
     const point = Object.assign({}, turn, { lean: 0.08, x: -20, hipY: -360, armL: { w: [-330, -1060], hand: LC.HAND_POINT, bend: 1, front: true, ha: -0.3 }, armR: { w: [-10, -520], hand: 'fist', bend: -1 },
         head: { ex: { yaw: -0.48, wide: 0.9, browUp: 1, browIn: 0.4, jaw: 0.3, lookX: -0.9, lookY: -0.4, pitch: -0.2 } } });
-    return HU.seq([[41.1, idle], [41.5, idle], [41.64, turn], [41.72, turn], [41.80, point], [42.1, point]], tt);
+    return HU.seq([[41.1, idle], [41.26, idle], [41.33, tug(1)], [41.4, tug(0)], [41.47, tug(1)], [41.56, tug(0.3)], [41.66, turn], [41.72, turn], [41.80, point], [42.1, point]], tt);
 };
 // a neighbour on the far roof: rolling a mat, then he straightens and turns east, a hand up to shade his eyes
 LC.neighPF = (t0, k = 1) => tt => {
@@ -699,8 +726,8 @@ LC.shot2 = function (ctx, t, lt, dur) {
     LC.cloth(ctx, [640, 1082], [640, 1200], 150 + 40 * wl, t, clamp(0.4 + wl * 0.6), '#c8ae7e', 8, { amp: 2 });
     // Nebet and Tiy
     const [Ln, ln] = QT.layer('LC_r2n', ctx);
-    QT.humanLive(ln, 350, 1800, 0.86, C4.nebet, LC.nebetPF2, LT, t, { live: { seed: 4.4 }, wind: 0.6 * LC.windAt(430, t) });
-    QT.humanLive(ln, 770, 1760, 0.8, C4.tiy, LC.tiyPF2, LT, t, { live: { seed: 2.2 }, wind: 0.6 * LC.windAt(700, t) });
+    QT.humanLive(ln, LC.NB2.x, LC.NB2.y, LC.NB2.s, C4.nebet, LC.nebetPF2, LT, t, { live: { seed: 4.4 }, wind: 0.6 * LC.windAt(430, t) });
+    QT.humanLive(ln, LC.TY2.x, LC.TY2.y, LC.TY2.s, C4.tiy, LC.tiyPF2, LT, t, { live: { seed: 2.2 }, wind: 0.6 * LC.windAt(700, t) });
     LC.shadow(ctx, Ln, 1840, { a: 0.35, k: 0.14, skew: -1.2, blur: 6 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Ln, 0, 0); ctx.restore();
     LC.dustSheets(ctx, t, 1100, 1750, 1.0);
@@ -781,7 +808,8 @@ LC.shot3 = function (ctx, t, lt, dur) {
     LC.wallDraw(ctx, t, -700 + 650 * g, 1060, 1700, 1300, 1, { edge: 0.62, slot: 2, speed: [220, -20] });
     LC.wallDraw(ctx, t, -1100 + 900 * g, 1110, 1500, 1500, 0.9 * g, { edge: 0.55, slot: 3, speed: [300, -30] });
     const ex = -700 + 650 * g + 1700 * 0.75;   // the leading edge (screen x)
-    LC.swarm(ctx, t, { seed: 41, n: 320, box: [-100, -200, W + 100, 1040], z: [0, 0.55], px: [3, 13], v: 160, ang: 0.06, turb: 22, sil: 0.85, mask: (x, y) => clamp((ex + 200 - x) / 300) });
+    LC.swarm(ctx, t, { seed: 41, n: 420, box: [-100, -200, W + 100, 1040], z: [0, 0.6], px: [3, 16], v: 160, ang: 0.06, turb: 22, sil: 0.85, mask: (x, y) => clamp((ex + 260 - x) / 320) });
+    LC.swarm(ctx, t, { seed: 47, n: 60, box: [-100, -100, W + 100, 1000], z: [0.55, 0.8], px: [14, 30], v: 380, ang: 0.08, turb: 40, sil: 0.9, mb: 60, mask: (x, y) => clamp((ex + 120 - x) / 240) });
     // the town (cached), then the shadow of the swarm sweeping over it from the left, row by row (near rows later)
     ctx.drawImage(LC.townImg(), -60, 0);
     {
@@ -1035,9 +1063,15 @@ LC.nakhtPF5 = function (tt) {
     const brace = Object.assign({}, hold, { lean: 0.28, hipY: -424, head: { dy: 10, ex: { yaw: 0.45, squint: 1, browIn: 1, frown: 1, press: 0.5, pitch: 0.32, lookX: 0.5, lookY: 0.5 } } });
     return HU.seq([[44.70, run(0)], [44.86, run(0.6)], [44.98, wind], [45.04, wind], [45.17, fling], [45.24, hold], [45.80, hold], [45.95, brace]], tt);
 };
+LC.NB5 = { x: 590, y: 1790, s: 0.9 }; LC.TY5 = { x: 720, y: 1800, s: 0.88 };
+// a point on Tiy (her skeleton at tt) in Nebet's figure space
+LC.onTiy5 = (tt, f) => { const N = LC.NB5, T = LC.TY5, K = HU.skel(C4.tiy, HU.pose(LC.tiyPF5(tt)), tt), p = f(K); return [(T.x + p[0] * T.s - N.x) / N.s, (T.y + p[1] * T.s - N.y) / N.s]; };
 LC.nebetPF5 = function (tt) {
-    // hunched over Tiy with her back to the swarm; she looks up as the sheet comes over, then bows her head over the girl
-    const hunch = { fd: 1, yaw: 0.35, lean: 0.24, bend: 0.22, hipY: -428, shrug: 0.8, armL: { w: [190, -560], hand: 'cup', bend: 1, front: true }, armR: { w: [260, -640], hand: 'cover', bend: -1, front: true },
+    // hunched over Tiy with her back to the swarm, one arm round the girl's back, a hand cupped over her head; she looks
+    // up as the sheet comes over, then bows her head over the girl
+    const hunch = { fd: 1, yaw: 0.35, lean: 0.24, bend: 0.22, hipY: -428, shrug: 0.8,
+        armL: { w: () => LC.onTiy5(tt, K => P4.add(K.face.brow, [26, -46])), hand: 'cup', bend: 1, front: true, pin: true, ha: 0.5 },
+        armR: { w: () => LC.onTiy5(tt, K => P4.add(K.S.shR, [22, 40])), hand: 'open', bend: -1, front: true, pin: true, ha: 0.7 },
         legL: { f: [-50, 0] }, legR: { f: [60, 0] }, head: { dy: 6, ex: { yaw: 0.4, squint: 0.9, browIn: 1, frown: 1, jaw: 0.15, pitch: 0.25, lookX: 0.3, lookY: 0.3 } } };
     const up = Object.assign({}, hunch, { lean: 0.1, head: { ex: { yaw: 0.25, wide: 0.6, browUp: 1, browIn: 0.8, jaw: 0.25, frown: 0.7, pitch: -0.25, lookX: -0.3, lookY: -0.7 } } });
     const bow = Object.assign({}, hunch, { lean: 0.3, bend: 0.3, head: { dy: 8, ex: { yaw: 0.45, squint: 1, browIn: 1, frown: 1, tear: 0.35, pitch: 0.4, lookX: 0.4, lookY: 0.5 } } });
@@ -1086,7 +1120,7 @@ LC.shot5 = function (ctx, t, lt, dur) {
     });
     // the family at the wall, the sheet, Nakht
     const [Lf, lf] = QT.layer('LC_s5f', ctx);
-    const NB = { x: 590, y: 1790, s: 0.9 }, TY = { x: 730, y: 1800, s: 0.88 }, NK = { x: 290, y: 1800, s: 0.95 };
+    const NB = LC.NB5, TY = LC.TY5, NK = { x: 290, y: 1800, s: 0.95 };
     let G = null;
     QT.humanLive(lf, NK.x, NK.y, NK.s, C4.nakht, LC.nakhtPF5, LT, t, { live: { seed: 1.3 }, wind: 1,
         props: (c, K, arms, st) => { if (st !== 'front') return; const M = c.getTransform(); const tp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; }; G = { a: tp(arms.L.Wr), b: tp(arms.R.Wr) }; } });
@@ -1135,12 +1169,25 @@ LC.fieldBareBG = function () {
     });
 };
 LC.nakhtPF6 = function (tt) {
-    // alone in the stubble: he stands looking at it, head bowed; the hoe slips from his fingers; a hand goes to his head
-    const slump = { fd: -1, yaw: -0.15, x: 0, lean: 0.1, bend: 0.34, hipY: -432, shrug: -0.1, armL: { w: [-70, -340], hand: 'relax', bend: 1 }, armR: { w: [70, -350], hand: 'limp', bend: -1 },
-        legL: { f: [-56, 0] }, legR: { f: [52, 0] }, head: { dy: 6, ex: { yaw: -0.15, pitch: 0.42, browIn: 1, browUp: 0.7, frown: 0.6, squint: 0.3, jaw: 0.08, lookY: 0.8, tear: 0.2 } } };
-    const drop = Object.assign({}, slump, { armR: { w: [80, -330], hand: 'open', bend: -1 } });
-    const head = Object.assign({}, slump, { bend: 0.4, armL: { w: K => P4.add(K.face.brow, [-6, -40]), hand: 'cover', bend: 1, front: true, ha: 0.4 }, head: { dy: 10, ex: { yaw: -0.2, pitch: 0.5, browIn: 1, browUp: 0.9, squint: 0.8, frown: 0.8, jaw: 0.1, tear: 0.6, lookY: 0.9 } } });
-    return HU.seq([[46.4, slump], [46.9, slump], [46.98, drop], [47.12, drop], [47.36, head]], tt);
+    // alone in the stubble: he looks along the stripped rows (left, then right), the hoe slips from his fingers; he sinks
+    // to a crouch, takes up a handful of the bare earth and lets it run out through his fingers
+    const look = k => ({ fd: -1, yaw: -0.15, x: 0, lean: 0.08, bend: 0.24, hipY: -436, shrug: -0.05, armL: { w: [-70, -350], hand: 'relax', bend: 1 }, armR: { w: [70, -350], hand: 'limp', bend: -1 },
+        legL: { f: [-56, 0] }, legR: { f: [52, 0] }, head: { dy: 4, ex: { yaw: -0.35 + 0.5 * k, pitch: 0.22, browIn: 1, browUp: 0.7, frown: 0.5, squint: 0.25, lookX: -0.6 + 1.2 * k, lookY: 0.4, tear: 0.2 } } });
+    const drop = Object.assign(look(1), { armR: { w: [80, -330], hand: 'open', bend: -1 } });
+    const crouch = { fd: -1, yaw: -0.2, x: -10, lean: 0.5, bend: 0.3, hipY: -270, shrug: 0.1, legL: { f: [-96, 0], bend: 1 }, legR: { f: [44, 0], bend: 1 },
+        armL: { w: [-30, -330], hand: 'relax', bend: 1 }, armR: { w: [-150, -40], hand: 'cup', bend: -1, front: true, ha: 0.4 },
+        head: { dy: 8, ex: { yaw: -0.2, pitch: 0.45, browIn: 1, browUp: 0.8, frown: 0.7, squint: 0.4, lookY: 0.9, lookX: -0.3, tear: 0.4 } } };
+    const lift = Object.assign({}, crouch, { lean: 0.36, armR: { w: [-150, -250], hand: 'cup', bend: -1, front: true, ha: 0.9 },
+        head: { dy: 6, ex: { yaw: -0.2, pitch: 0.36, browIn: 1, browUp: 0.95, frown: 0.6, squint: 0.55, press: 0.4, lookY: 0.75, lookX: -0.35, tear: 0.6 } } });
+    return HU.seq([[46.5, look(0)], [46.62, look(0)], [46.86, look(1)], [46.95, look(1)], [46.99, drop], [47.06, drop], [47.24, crouch], [47.3, crouch], [47.44, lift]], tt);
+};
+// the earth running out of his hand (figure space: falls from the hand to the ground at y = 0)
+LC.handful = function (c, A, t) {
+    const u0 = t - 47.34; if (u0 <= 0) return;
+    const r = rngFrom(707); c.save();
+    for (let i = 0; i < 26; i++) { const d = r() * 0.14, u = u0 - d; if (u <= 0) continue; const x0 = A.Wr[0] - 10 + r() * 30, y = A.Wr[1] + 30 + 900 * u * u * 1.4, sz = 3 + r() * 4;
+        if (y > -4) continue; c.fillStyle = r() < 0.5 ? 'rgba(120,90,56,0.9)' : 'rgba(180,150,104,0.85)'; c.fillRect(x0 + 8 * Math.sin(i), y, sz, sz * 1.3); }
+    c.restore();
 };
 LC.shot6 = function (ctx, t, lt, dur) {
     const u = lt / dur, LT = QT.lit(0.6, '#e8d0b0', '#3a2a34', '#f0dcc0', { rimK: 0.5, rimA: 0.35 }), Lw = LT.Lw, pan = -100 + 46 * u;
@@ -1163,7 +1210,7 @@ LC.shot6 = function (ctx, t, lt, dur) {
         if (y < N.y || done) return; done = true;
         const [Lc, lx] = QT.layer('LC_n6', c);
         QT.humanLive(lx, N.x, N.y, N.s, C4.nakht, LC.nakhtPF6, LT, t, { live: { seed: 1.9 },
-            props: (cc, K, arms, st) => { if (st !== 'back' || t > 46.98) return; const g = arms.R.Wr; LC.hoe(cc, P4.add(g, [0, -40]), P4.add(g, [10, 60]), Lw, { L: 470, side: 1 }); } });
+            props: (cc, K, arms, st) => { if (st === 'front') LC.handful(cc, arms.R, t); if (st !== 'back' || t > 46.98) return; const g = arms.R.Wr; LC.hoe(cc, P4.add(g, [0, -40]), P4.add(g, [10, 60]), Lw, { L: 470, side: 1 }); } });
         if (t > 46.98) {   // the hoe falls flat into the stubble
             const k = easeOut(clamp((t - 46.98) / 0.22), 2), ang = lerp(1.45, 0.06, k), b = [N.x + 50, N.y + 4];
             c.save(); c.translate(b[0], b[1]); c.scale(N.s, N.s); LC.hoe(c, [Math.cos(-ang) * -40, Math.sin(-ang) * -40], [Math.cos(-ang) * 60, Math.sin(-ang) * 60], Lw, { L: 470, side: 1 }); c.restore();
@@ -1208,15 +1255,53 @@ LC.hall = function () {
     });
 };
 LC.pharaohPF7 = function (tt) {
-    // sitting slumped on the throne's edge, his head in his hand; on 47.687 he lifts it and calls out, his arm thrown
-    // toward the door: "Bring Moses!" (a beckoning hand)
-    const sit = { fd: 1, yaw: 0.3, x: 0, lean: 0.36, bend: 0.36, hipY: -262, shrug: 0.4, armL: { w: K => P4.add(K.face.brow, [-20, -10]), hand: 'cover', bend: 1, front: true, ha: 0.3 }, armR: { w: [150, -270], hand: 'limp', bend: -1 },
-        legL: { f: [150, 0], bend: -1 }, legR: { f: [210, 0], bend: -1 }, head: { dy: 8, ex: { yaw: 0.3, pitch: 0.4, browIn: 1, browUp: 0.6, squint: 0.7, frown: 0.7, lookY: 0.7 } } };
-    const lift = Object.assign({}, sit, { lean: 0.12, bend: 0.1, shrug: 0.5, armL: { w: [-40, -300], hand: 'grip', bend: 1 },
+    // sitting slumped on the throne's edge, his head in his hand; on 47.687 he lifts it, and calls out with his arm flung
+    // toward the door, the hand beckoning: "Bring Moses!" (the shoulder rises, the elbow stays soft)
+    const legs = { legL: { f: [150, 0], bend: -1 }, legR: { f: [212, 0], bend: -1 } };
+    const sit = Object.assign({ fd: 1, yaw: 0.3, x: 0, lean: 0.36, bend: 0.36, hipY: -262, shrug: 0.4, armL: { w: K => P4.add(K.face.brow, [-20, -10]), hand: 'cover', bend: 1, front: true, ha: 0.3 },
+        armR: { w: [178, -300], hand: 'limp', bend: -1, front: true, ha: 0.2 }, head: { dy: 8, ex: { yaw: 0.3, pitch: 0.4, browIn: 1, browUp: 0.6, squint: 0.7, frown: 0.7, lookY: 0.7 } } }, legs);
+    const lift = Object.assign({}, sit, { lean: 0.12, bend: 0.1, shrug: 0.5, armL: { w: [-30, -300], hand: 'grip', bend: 1 },
         head: { dy: 0, ex: { yaw: 0.35, pitch: -0.1, browIn: 1, browUp: 0.9, wide: 0.5, frown: 0.6, jaw: 0.1, lookX: 0.6, lookY: -0.1 } } });
-    const call = Object.assign({}, lift, { lean: 0.2, armR: { w: [520, -720], hand: 'open', bend: -1, front: true, ha: -0.4 }, head: { dy: -2, ex: { yaw: 0.4, pitch: -0.15, browIn: 1, browUp: 1, wide: 0.6, frown: 0.8, jaw: 0.55, lookX: 0.8, lookY: -0.2 } } });
-    const beckon = Object.assign({}, call, { armR: { w: [480, -680], hand: 'cup', bend: -1, front: true, ha: 0.4 }, head: { dy: -2, ex: { yaw: 0.4, pitch: -0.12, browIn: 1, browUp: 1, frown: 0.9, jaw: 0.3, lookX: 0.8, lookY: -0.2 } } });
-    return HU.seq([[47.40, sit], [47.62, sit], [47.687, lift], [47.80, call], [47.98, call], [48.08, beckon], [48.2, call]], tt);
+    const wind = Object.assign({}, lift, { lean: 0.06, shrug: 0.3, armR: { w: [120, -560], hand: 'relax', bend: 1, front: true, ha: 0.2 } });
+    const call = Object.assign({}, lift, { lean: 0.22, shrug: 0.75, armR: { w: [300, -790], hand: 'open', bend: 1, front: true, ha: -0.5 },
+        head: { dy: -2, ex: { yaw: 0.42, pitch: -0.15, browIn: 1, browUp: 1, wide: 0.6, frown: 0.8, jaw: 0.55, lookX: 0.8, lookY: -0.2 } } });
+    const bk = Math.max(0, Math.sin(TAU * 3.2 * (tt - 48.02))) * LC.rise(tt, 48.0, 0.05);
+    const beckon = Object.assign({}, call, { shrug: 0.6, armR: { w: [282, -770 + 18 * bk], hand: HU.handBlend('open', 'cup', 0.2 + 0.7 * bk), bend: 1, front: true, ha: -0.4 + 1.0 * bk },
+        head: { dy: -2, ex: { yaw: 0.42, pitch: -0.12, browIn: 1, browUp: 1, frown: 0.9, jaw: 0.3 + 0.2 * bk, lookX: 0.8, lookY: -0.2 } } });
+    return HU.seq([[47.40, sit], [47.62, sit], [47.687, lift], [47.73, wind], [47.82, call], [47.98, call], [48.04, beckon]], tt);
+};
+// Pharaoh's linen seated (the shared kilt turns into sleeves when the thighs swing forward): a pleated drape from the
+// belt over both thighs, falling in folds from the knees, the royal apron hanging between them (figure space, 'back')
+LC.drape7 = function (c, K, Lw, tt, P) {
+    const p = LC.pharaohPF7(tt), G = [HU.legGeo(K, -1, p.legL), HU.legGeo(K, 1, p.legR)], sway = 3 * Math.sin(tt * 1.7);
+    const shape = (g, back) => { const d = P4.nrm(P4.sub(g.Kn, g.Hp)), up = d[0] >= 0 ? [d[1], -d[0]] : [-d[1], d[0]], L = P4.len(P4.sub(g.Kn, g.Hp));
+        const at = (u, v) => P4.add(P4.add(g.Hp, P4.mul(d, u * L)), P4.mul(up, v));
+        const kn = P4.add(g.Kn, P4.mul(d, 30)), hemF = [kn[0] + 6 + sway, kn[1] + 96], hemB = [g.Kn[0] - 34 + sway, g.Kn[1] + 108];
+        return { path: [at(-0.32, 74), at(0.2, 70), at(0.75, 56), P4.add(kn, P4.mul(up, 30)), P4.add(kn, P4.mul(up, -6)), hemF, [lerp(hemF[0], hemB[0], 0.5), hemF[1] + 16], hemB, at(0.55, -60), at(0.1, -64), at(-0.35, -40)],
+            top: [at(-0.25, 70), at(0.75, 56)], bot: [at(0.0, -60), hemF], kn, hemF, hemB, d, up }; };
+    const look = W4.look(Lw, { tex: 'linen', texA: 0.45, core: 0.62, coreBlur: 14, hi: 0.4, hiBlur: 4, inkW: 1.2 });
+    const far = shape(G[1], true), near = shape(G[0], false);
+    for (const [S, base] of [[far, '#d8d0bc'], [near, P.linen || '#f2ecdc']]) {
+        const box = [Math.min(...S.path.map(q => q[0])) - 30, Math.min(...S.path.map(q => q[1])) - 30, Math.max(...S.path.map(q => q[0])) + 30, Math.max(...S.path.map(q => q[1])) + 30];
+        P4.paint(c, box, [P4.path(S.path, true, 0.45)], base, look, a => {
+            // pleats fanning from the belt to the knee, then hanging folds below it
+            a.lineCap = 'round';
+            for (let i = 0; i < 9; i++) { const v = i / 8, p0 = P4.v(S.path[0], S.path[10], v), p1 = P4.v(P4.add(S.kn, P4.mul(S.up, 26)), S.hemB, v * 0.9);
+                a.strokeStyle = 'rgba(255,250,236,0.55)'; a.lineWidth = 2.4; a.beginPath(); a.moveTo(p0[0], p0[1]); a.quadraticCurveTo(lerp(p0[0], p1[0], 0.6), lerp(p0[1], p1[1], 0.4) - 10, p1[0], p1[1]); a.stroke();
+                a.strokeStyle = 'rgba(120,98,70,0.35)'; a.lineWidth = 1.6; a.beginPath(); a.moveTo(p0[0] + 5, p0[1] + 2); a.quadraticCurveTo(lerp(p0[0], p1[0], 0.6) + 5, lerp(p0[1], p1[1], 0.4) - 8, p1[0] + 5, p1[1] + 2); a.stroke(); }
+            for (let i = 0; i < 6; i++) { const v = (i + 0.5) / 6, q0 = P4.v(S.kn, S.hemB, v * 0.95), q1 = [q0[0] + 2 * Math.sin(i * 2.1), q0[1] + 84 - 12 * Math.abs(v - 0.4)];
+                a.strokeStyle = 'rgba(110,88,64,0.4)'; a.lineWidth = 2; a.beginPath(); a.moveTo(q0[0], q0[1]); a.lineTo(q1[0], q1[1]); a.stroke(); }
+            // the hang below the knee in shade
+            a.fillStyle = lg(a, 0, S.kn[1], 0, S.hemF[1] + 20, [[0, 'rgba(80,60,60,0)'], [1, 'rgba(80,60,60,0.3)']]); a.fillRect(box[0], S.kn[1], box[2] - box[0], S.hemF[1] - S.kn[1] + 30);
+        });
+    }
+    // the belt and the royal apron, hanging between the knees
+    const b0 = P4.add(near.path[0], [6, -4]), b1 = P4.v(near.path[1], near.path[2], 0.2), bm = P4.v(b0, b1, 0.6), ab = [bm[0] + 30 + sway, bm[1] + 190];
+    c.save(); c.lineCap = 'round'; c.strokeStyle = P.belt || EG_GOLD; c.lineWidth = 10; c.beginPath(); c.moveTo(b0[0], b0[1]); c.lineTo(b1[0], b1[1]); c.stroke();
+    if (P.apron) { c.fillStyle = P.apron; c.beginPath(); c.moveTo(bm[0] - 18, bm[1]); c.lineTo(bm[0] + 20, bm[1]); c.lineTo(ab[0] + 30, ab[1]); c.lineTo(ab[0] - 26, ab[1] + 4); c.closePath(); c.fill();
+        c.strokeStyle = EG_LAPIS; c.lineWidth = 3; for (let i = 1; i < 6; i++) { const v = i / 6; c.beginPath(); c.moveTo(lerp(bm[0] - 18, ab[0] - 26, v), lerp(bm[1], ab[1] + 4, v)); c.lineTo(lerp(bm[0] + 20, ab[0] + 30, v), lerp(bm[1], ab[1], v)); c.stroke(); }
+        c.strokeStyle = 'rgba(60,40,20,0.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bm[0] - 18, bm[1]); c.lineTo(ab[0] - 26, ab[1] + 4); c.lineTo(ab[0] + 30, ab[1]); c.lineTo(bm[0] + 20, bm[1]); c.stroke(); }
+    c.restore();
 };
 LC.servantPF7 = function (tt) {
     // the servant at the door: he hears his name, turns and runs out (right) to fetch them
@@ -1240,7 +1325,7 @@ LC.shot7 = function (ctx, t, lt, dur) {
     // Pharaoh on the throne, the servant by the door
     const [Lp, lp] = QT.layer('LC_s7p', ctx);
     QT.humanLive(lp, 640 + (t > 47.98 ? 0 : 0), 1290, 0.5, C5.citizen(1201, { female: false }), LC.servantPF7, LT, t, { live: { seed: 3.9 } });
-    QT.humanLive(lp, 330, 1340, 0.98, C4.pharaoh, LC.pharaohPF7, LT, t, { live: { seed: 6.1 } });
+    QT.humanLive(lp, 330, 1340, 0.98, C4.pharaoh, LC.pharaohPF7, LT, t, { live: { seed: 6.1 }, noCloth: true, props: (c, K, arms, st) => { if (st === 'back') LC.drape7(c, K, Lw, t, C4.pharaoh); } });
     LC.shadow(ctx, Lp, 1340, { a: 0.35, k: 0.12, skew: 0.8, blur: 8 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lp, 0, 0); ctx.restore();
     // locusts on the floor, the dais and the throne; a few flying in the lamplight
