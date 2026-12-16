@@ -1264,56 +1264,68 @@ PT_LAB.warperf = (ctx, t, a) => { const cam = { x: 0, y: 0, z: 1, r: 0 }, T = {}
 const PW_SHOCK = { T: 0.69, Z0: 52, Z1: 2.6 };   // the main front reaches the two men (z ~ 3 m) at tau = T
 function pwShockZ(tau, lag = 0) { const u = clamp((tau - lag) / PW_SHOCK.T); return PW_SHOCK.Z1 + (PW_SHOCK.Z0 - PW_SHOCK.Z1) * Math.pow(1 - u, 1.45); }
 const PW_SHOCK_L = {
-    far:  { lag: 0.16, dz: 5, hM: 10, wM: 9, pal: ['#8a8072', '#5c544a', '#34302c'], n: 9, seed: 3, roll: 2.2, a: 0.95, body: '#4a443c', hot: 1 },
-    main: { lag: 0, dz: 0, hM: 7.5, wM: 6.2, pal: ['#c8b490', '#9c8464', '#64523e'], n: 11, seed: 7, roll: 3.4, a: 1, body: '#8c7658', hot: 0.6 },
+    far:  { lag: 0.16, dz: 5, hM: 13, wM: 9, pal: ['#8a8072', '#5c544a', '#34302c'], n: 9, seed: 3, roll: 2.2, a: 0.95, body: '#4a443c', hot: 1 },
+    main: { lag: 0, dz: 0, hM: 9.5, wM: 6.2, pal: ['#c8b490', '#9c8464', '#64523e'], n: 11, seed: 7, roll: 3.4, a: 1, body: '#8c7658', hot: 0.6 },
     surge:{ lag: -0.07, dz: -1.2, hM: 2.4, wM: 6.0, pal: ['#d8c9a8', '#b8a482', '#86745a'], n: 13, seed: 11, roll: 6, a: 0.92, body: '#bba67e', hot: 0 },
 };
+// V3: the front is no longer built from billow sprites. Each curtain is a VOLUMETRIC DENSITY FIELD: seeded, domain-
+// warped value noise evaluated on a quarter-resolution grid over the curtain's screen box, advected forward and up over
+// time (the wall rolls and boils), thresholded against a ragged height profile, then shaded from the density itself:
+// what lies under thick dust is dark, thin edges are back-lit by the bright sky (warm from the flash at first), the
+// base along the road is dense and dark. The grid is upscaled with a slight blur, so no shape ever repeats.
+const PVD = (() => { const r = rngFrom(4242), p = new Uint8Array(512), v = new Float32Array(256); for (let i = 0; i < 256; i++) { p[i] = i; v[i] = r(); }
+    for (let i = 255; i > 0; i--) { const j = Math.floor(r() * (i + 1)), q = p[i]; p[i] = p[j]; p[j] = q; } for (let i = 0; i < 256; i++) p[i + 256] = p[i]; return { p, v }; })();
+function pvdN2(x, y) { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, X = xi & 255, Y = yi & 255, p = PVD.p, v = PVD.v;
+    const a = v[p[p[X] + Y]], b = v[p[p[X + 1] + Y]], c = v[p[p[X] + Y + 1]], d = v[p[p[X + 1] + Y + 1]], u = xf * xf * (3 - 2 * xf), w = yf * yf * (3 - 2 * yf);
+    return a + (b - a) * u + (c - a) * w + (a - b - c + d) * u * w; }
+function pvdF2(x, y, oct) { let s = 0, a = 0.5, f = 1, n = 0; for (let i = 0; i < oct; i++) { s += a * pvdN2(x * f + i * 17.3, y * f + i * 9.1); n += a; a *= 0.5; f *= 2.03; } return s / n; }
+const PW_VOL_C = 4;   // grid cell (px): quarter resolution
+function pwShockField(ctx, t, tau, L, z, born, o = {}) {
+    const s = pwWarGs(z), yb = pwWarGp(0, z)[1], X0 = PW_WAR.VP.x, grow = clamp((PW_SHOCK.Z0 + 6 - z) / 12), hM = L.hM * (0.35 + 0.65 * grow), wM = L.wM * (0.7 + 0.3 * grow), Hp = hM * s, Wp = wM * s;
+    let x0 = X0 - Wp * 1.12, x1 = X0 + Wp * 1.12, y0 = yb - Hp * 1.5, y1 = yb + Math.max(6, 0.12 * s);
+    x0 = Math.max(-260, x0); x1 = Math.min(W + 260, x1); y0 = Math.max(-260, y0); y1 = Math.min(H + 260, y1); if (x1 - x0 < 4 || y1 - y0 < 4) return;
+    let c = PW_VOL_C; while ((x1 - x0) / c > 400 || (y1 - y0) / c > 640) c *= 1.25;
+    const gw = Math.ceil((x1 - x0) / c), gh = Math.ceil((y1 - y0) / c), sd = L.seed * 13.7, roll = L.roll, hotK = L.hot * Math.exp(-tau / 0.35);
+    const D = new Float32Array(gw * gh), top = new Float32Array(gw), asp = wM / hM;
+    // the ragged height of the wall along its width (low toward the facades), slowly changing
+    for (let i = 0; i < gw; i++) { const u = (x0 + (i + 0.5) * c - X0) / Wp; top[i] = (0.74 + 0.42 * (pvdF2(u * asp * 0.55 + sd, tau * 0.45 + sd, 3) - 0.5) * 2) * (0.55 + 0.45 * Math.cos(clamp(Math.abs(u), 0, 1) * Math.PI / 2)); }
+    for (let j = 0; j < gh; j++) { const v = (yb - (y0 + (j + 0.5) * c)) / Hp; if (v < -0.04) continue; const gcut = smooth(clamp((v + 0.04) / 0.05));
+        for (let i = 0; i < gw; i++) { const u = (x0 + (i + 0.5) * c - X0) / Wp; if (Math.abs(u) > 1.12) continue; const px = u * asp, py = v;
+            // domain warp, then a turbulent field scrolling up and over (the rolling of the wall)
+            const q = pvdF2(px * 1.25 + sd, py * 1.25 - tau * roll * 0.22 + sd, 2), n = pvdF2(px * 2.7 + 2.4 * q + sd * 0.5, py * 2.7 - tau * roll * 0.5 + 2.4 * q, 4);
+            const e = top[i] - v + (n - 0.5) * 0.8 - Math.max(0, Math.abs(u) - 0.9) * 2.5;
+            if (e <= 0) continue; D[j * gw + i] = clamp(e * 3.4) * (0.7 + 0.6 * n) * gcut; } }
+    const cl = hex2rgb(L.pal[0]), cm = hex2rgb(L.pal[1]), cd = hex2rgb(L.body), cb = hex2rgb('#2a241e'), rimC = hex2rgb(hotK > 0.08 ? '#ffc890' : '#efe4cc'), rimW = hex2rgb('#efe4cc');
+    const buf = pooled('pwvol', 420, 680), g = buf.getContext('2d'), img = g.createImageData(gw, gh), P = img.data, kU = Math.max(1, Math.round(0.07 * Hp / c)), ab = born * (o.a ?? 1);
+    for (let j = 0; j < gh; j++) { const v = (yb - (y0 + (j + 0.5) * c)) / Hp, low = clamp(1 - v / 0.38);
+        for (let i = 0; i < gw; i++) { const d = D[j * gw + i]; if (d <= 0.002) continue;
+            // light from above and behind: how much dust lies between this cell and the sky
+            const k0 = Math.max(1, kU >> 2), up0 = j - k0 >= 0 ? D[(j - k0) * gw + i] : 0, up = j - kU >= 0 ? D[(j - kU) * gw + i] : 0, up2 = j - 3 * kU >= 0 ? D[(j - 3 * kU) * gw + i] : 0, lit = clamp(1.15 - 0.9 * Math.max(0, up0 - d * 0.6) - 0.55 * up - 0.3 * up2);
+            const dens = clamp(d * 1.3), k1 = clamp(lit * 0.55 + 0.1 * v), k2 = low * 0.75 * dens;
+            let r = cd[0] + (cm[0] - cd[0]) * k1, gg = cd[1] + (cm[1] - cd[1]) * k1, b = cd[2] + (cm[2] - cd[2]) * k1;
+            const k3 = clamp((lit - 0.7) / 0.3) * (1 - dens * 0.7) * 0.8; r += (cl[0] - r) * k3; gg += (cl[1] - gg) * k3; b += (cl[2] - b) * k3;
+            r += (cb[0] - r) * k2; gg += (cb[1] - gg) * k2; b += (cb[2] - b) * k2;
+            // the back-lit rim: thin dust with clear sky above it glows (warm right after the flash)
+            const rim = Math.pow(1 - dens * 0.85, 2) * clamp(d * 6) * lit * clamp(v / 0.25), rk = rim * (0.9 + 1.2 * hotK), rc = hotK > 0.08 ? rimC : rimW;
+            r += (rc[0] - r) * clamp(rk); gg += (rc[1] - gg) * clamp(rk); b += (rc[2] - b) * clamp(rk);
+            const o4 = (j * gw + i) * 4; P[o4] = r; P[o4 + 1] = gg; P[o4 + 2] = b; P[o4 + 3] = 255 * clamp(d * 3) * ab; } }
+    g.clearRect(0, 0, gw + 2, gh + 2); g.putImageData(img, 0, 0);
+    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.filter = `blur(${(c * 0.32).toFixed(1)}px)`; ctx.drawImage(buf, 0, 0, gw, gh, x0, y0, gw * c, gh * c); ctx.restore();
+}
 function pwShockLayer(ctx, t, tau, L, o = {}) {
     const z = Math.max(0.9, pwShockZ(tau, L.lag) + L.dz), born = smooth(clamp((tau - 0.04 - Math.max(0, L.lag)) / 0.1)) * (o.a ?? 1) * L.a * smooth(clamp((z - 0.95) / 1.4)); if (born <= 0.004 || z > PW_SHOCK.Z0 + 6) return;
-    const s = pwWarGs(z), yb = pwWarGp(0, z)[1], X = xm => PW_WAR.VP.x + PW_WAR.F * xm / z, grow = clamp((PW_SHOCK.Z0 + 6 - z) / 12), hM = L.hM * (0.35 + 0.65 * grow), tw = t * 1.0;
-    const n = L.n, edge = [];
-    for (let i = 0; i <= n; i++) { const u = i / n, xm = (u * 2 - 1) * L.wM * (0.7 + 0.3 * grow), h = hM * (0.55 + 0.45 * (0.85 + 0.15 * Math.sin(u * Math.PI)) * (0.6 + 0.8 * fbm(u * 3.1 + L.seed, tw * 0.8 + L.seed)));
-        edge.push([X(xm), yb - h * s, h * s]); }
+    const s = pwWarGs(z), yb = pwWarGp(0, z)[1], X = xm => PW_WAR.VP.x + PW_WAR.F * xm / z;
     ctx.save(); ctx.globalAlpha = born;
     // its shadow running ahead on the road
     pwWarEll(ctx, X(0), yb + 0.06 * s, L.wM * s * 1.3, 0.5 * s + 6, '#1c1814', 0.55 * born);
-    // the body: from the ground up to just under the edge
-    ctx.fillStyle = pwWarLg(ctx, 0, yb - hM * s, 0, yb, [[0, col(L.pal[1], 0)], [0.32, col(L.pal[1], 0.88)], [0.62, col(L.body, 0.98)], [1, col(L.pal[2], 1)]]);
-    ctx.beginPath(); ctx.moveTo(edge[0][0] - 0.6 * s, yb + 0.25 * s); for (const p of edge) ctx.lineTo(p[0], p[1] + p[2] * 0.18); ctx.lineTo(edge[n][0] + 0.6 * s, yb + 0.25 * s); ctx.closePath(); ctx.fill();
-    // inner churn: darker billows inside the body, slowly turning over
-    for (let i = 0; i < n; i++) { const h1 = hash(i * 3.1 + L.seed), p = edge[i], q = edge[i + 1], w = (0.55 + 0.4 * h1) * hM * s * 0.75, ph = tw * L.roll * 0.4 + h1 * TAU;
-        const x = lerp(p[0], q[0], 0.5) + Math.cos(ph) * w * 0.12, y = lerp(p[1], yb, 0.45 + 0.2 * h1) + Math.sin(ph) * w * 0.1;
-        ctx.globalAlpha = born * 0.85; ctx.drawImage(pwWarBillow((i + L.seed) % 4, L.pal[1], L.pal[2], L.pal[2]), x - w / 2, y - w * 0.4, w, w * 0.8); }
-    // the edge: rolling forms of very different sizes - big, dark, slow ones low down, smaller lighter ones riding on
-    // top - each turning on its own orbit (the top comes toward us), mirrored and squashed at random so no two repeat
-    const hotK = L.hot * Math.exp(-tau / 0.35), m = n * 3;
-    for (let j = 0; j < m; j++) { const h1 = hash(j * 5.7 + L.seed * 1.3), h2 = hash(j * 2.3 + L.seed), h3 = hash(j * 8.9 + L.seed * 0.7), lay = j % 3;   // 0 base, 1 middle, 2 top
-        if (h3 < 0.18) continue;
-        const u = clamp((j + 0.5) / m + (h1 - 0.5) * 0.08), fi = u * n, i = Math.min(n - 1, Math.floor(fi)), f = fi - i, p = [lerp(edge[i][0], edge[i + 1][0], f), lerp(edge[i][1], edge[i + 1][1], f), lerp(edge[i][2], edge[i + 1][2], f)];
-        const sz = [1.05 + 0.5 * h1, 0.55 + 0.4 * h1, 0.22 + 0.3 * h1][lay], w = sz * hM * s * 0.55, ph = -tw * L.roll * (1.3 - 0.35 * lay) * (0.8 + 0.4 * h2) + h2 * TAU;
-        const x = p[0] + Math.cos(ph) * w * 0.14, y = p[1] + [0.55, 0.12, -0.12][lay] * p[2] + Math.sin(ph) * w * 0.1, pal = lay === 0 ? [L.pal[1], L.pal[2], L.body] : lay === 1 ? L.pal : [L.pal[0], L.pal[0], L.pal[1]];
-        ctx.save(); ctx.translate(x, y); ctx.scale(h2 < 0.5 ? -1 : 1, 0.72 + 0.3 * h3); ctx.globalAlpha = born * (lay === 2 ? 0.85 : 1);
-        ctx.drawImage(pwWarBillow((j * 7 + L.seed) % 4, pal[0], pal[1], pal[2], w > 420 ? 1 : 0), -w / 2, -w * 0.42, w, w * 0.84);
-        if (hotK > 0.03 && lay > 0) { ctx.globalAlpha = clamp(hotK * born * 0.75); ctx.drawImage(pwWarBillow((j * 7 + L.seed) % 4, '#ffd8a0', '#e88a48', '#8a3c20'), -w / 2, -w * 0.42, w, w * 0.84); }
-        ctx.restore(); }
-    // back-light: the bright sky (and the flash, early) rims the top of the wall
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i <= n; i++) { const p = edge[i], r = p[2] * 0.5; ctx.globalAlpha = born * (0.16 + 0.5 * hotK); ctx.fillStyle = pwWarRg(ctx, p[0], p[1] - r * 0.15, r, [[0, hotK > 0.1 ? '#ffc890' : '#e8dcc0'], [1, 'rgba(0,0,0,0)']]); ctx.beginPath(); ctx.ellipse(p[0], p[1] - r * 0.15, r, r * 0.35, 0, 0, TAU); ctx.fill(); }
     ctx.restore();
-    // the dense dark base
-    ctx.globalAlpha = born * 0.55; ctx.fillStyle = pwWarLg(ctx, 0, yb - hM * s * 0.35, 0, yb + 0.2 * s, [[0, col(L.pal[2], 0)], [1, col('#2a241e', 0.9)]]); ctx.fillRect(edge[0][0] - 0.6 * s, yb - hM * s * 0.35, edge[n][0] - edge[0][0] + 1.2 * s, hM * s * 0.35 + 0.25 * s);
-    // the boiling top: small lobes born on the edge, rising, curling back over and sinking into it
-    for (let i = 0; i < n * 2; i++) { const h1 = hash(i * 7.3 + L.seed * 2.1), rate = 1.6 + 1.4 * h1, ph = pwWarWrap(tau * rate + h1 * 7, 1), j = Math.floor(h1 * n), p = edge[j], q = edge[j + 1], u = hash(i * 1.9 + 4);
-        const bx = lerp(p[0], q[0], u), by = lerp(p[1], q[1], u), w = hM * s * (0.12 + 0.12 * hash(i * 4.1)) * (0.6 + 0.6 * Math.sin(ph * Math.PI)), rise = Math.sin(ph * Math.PI) * hM * s * 0.16, back = (ph - 0.5) * hM * s * 0.1 * (j < n / 2 ? -1 : 1);
-        ctx.globalAlpha = born * Math.sin(ph * Math.PI) * 0.7; ctx.drawImage(pwWarPuff(i % 4, 0, L.pal[0], L.pal[1], L.pal[2]), bx + back - w / 2, by - rise - w / 2, w, w); }
+    pwShockField(ctx, t, tau, L, z, born, {});
     // fast streaks of grit racing ahead of the front along the road, fanning out from the middle of the street
+    ctx.save();
     for (let i = 0; i < 12; i++) { const h1 = hash(i * 6.7 + L.seed), h2 = hash(i * 3.9 + L.seed * 2), ph = pwWarWrap(tau * (2.2 + 1.5 * h2) + h1, 1), sd = i % 2 ? 1 : -1, xm = sd * (0.4 + 4.6 * ph) * (0.6 + 0.4 * h1), zz = Math.max(0.9, z - 2.5 * ph);
-        const P = pwWarGp(xm, zz), ss = pwWarGs(zz), w = (1.2 + 1.6 * h2) * ss, hgt = (0.06 + 0.08 * h1) * ss, a = born * 0.5 * Math.sin(ph * Math.PI);
-        if (a < 0.02 || w > 2600) continue; ctx.globalAlpha = a; ctx.drawImage(pwWarPuff(i % 4, 0, L.pal[0]), P[0] - w / 2, P[1] - hgt * (1.5 + 3 * h2), w, hgt * 2); }
-    // torn wisps streaming off the edge and the ground line
-    ctx.globalAlpha = born * 0.6; for (let i = 0; i < 8; i++) { const h1 = hash(i * 9.1 + L.seed), j = Math.floor(h1 * (n + 1)), p = edge[j], w = hM * s * (0.5 + 0.4 * h1), dx = (h1 - 0.5) * w * 0.6 + Math.sin(tw * 3 + i) * w * 0.05;
-        ctx.drawImage(pwWarPuff(i % 4, 0, L.pal[0]), p[0] + dx - w / 2, p[1] - w * 0.25, w, w * 0.4); }
-    for (let i = 0; i < 6; i++) { const u = (i + 0.5) / 6, w = Math.min(1400, L.wM * s * 0.7), px = lerp(edge[0][0], edge[n][0], u) + Math.sin(tw * 2 + i) * w * 0.06; ctx.globalAlpha = born * 0.75; ctx.drawImage(pwWarPuff(i % 4, 0, L.pal[0]), px - w / 2, yb - w * 0.16, w, w * 0.3); }
+        const P = pwWarGp(xm, zz), ss = pwWarGs(zz), w = (1.2 + 1.6 * h2) * ss, hgt = (0.05 + 0.06 * h1) * ss, a = born * 0.45 * Math.sin(ph * Math.PI);
+        if (a < 0.02 || w > 2600) continue; ctx.globalAlpha = a; ctx.fillStyle = pwWarLg(ctx, P[0] - w / 2, 0, P[0] + w / 2, 0, [[0, col(L.pal[0], 0)], [0.6, col(L.pal[0], 0.9)], [1, col(L.pal[0], 0)]]);
+        ctx.beginPath(); ctx.ellipse(P[0], P[1] - hgt * (1 + 2 * h2), w / 2, hgt, 0, 0, TAU); ctx.fill(); }
     ctx.restore();
 }
 // all three, far to near. o.zMin / o.zMax: only the curtains whose depth is in that range (to split them round characters)

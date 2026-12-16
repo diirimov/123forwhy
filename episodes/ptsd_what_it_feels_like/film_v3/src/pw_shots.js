@@ -425,8 +425,8 @@ shot(PT_T.down, PT_T.reach, (ctx, lt, t, dur) => {
 // ---------------------------------------------------------------- W7 (11.538): the two hands on the ground, in perspective. The friend's
 // hand lies palm up, still, the red wristband at the wrist; his index finger twitches once (12.461). The soldier's hand
 // crawls toward it, trembling, the fingers lifting one after another; the cut comes before they touch (12.923)
-const PW_R3_LOOK = [5, 2, -6];
-function pwR3Cam() { const T = PW_R3_TUNE; return azbAim(Object.assign({}, PW_R3_CAM, T.cam || {}), T.look || PW_R3_LOOK, T.tx ?? 530, T.ty ?? 1060); }
+const PW_R3_LOOK = [2, 2, -6];
+function pwR3Cam() { const T = PW_R3_TUNE; return azbAim(Object.assign({}, PW_R3_CAM, T.cam || {}), T.look || PW_R3_LOOK, T.tx ?? 440, T.ty ?? 1060); }
 function pwR3Horizon(V) { return V.P([0, 0, -1e6])[1]; }
 // the ground in perspective: earth, grit and pebbles that keep their size with depth, a few cracks
 function pwR3Ground(ctx, V, t, o = {}) {
@@ -452,9 +452,10 @@ function pwR3Scene(ctx, t, lt, dur, o = {}) {
     const V = azbView(pwR3Cam()), u = clamp(lt / dur), twitch = Math.exp(-Math.pow((lt - 0.92) / 0.06, 2)) * 0.9;
     pwR3Back(ctx, V, t, 0.5 + 0.2 * u); pwR3Ground(ctx, V, t);
     const F = pwR3Friend(V, t, { twitch }), us = 0.15 + 0.85 * easeOut(clamp(lt / (dur * 1.02)));
-    const Sd = pwR3Soldier(V, t, { goal: F.tip, u: us, tremor: 1.3, gap0: 15, gap: 2.6 });
-    pwR3Draw(ctx, V, F, { skin: pwDusted(PW_SKIN_FRIEND, 0.35), elbow: PW_R3_TUNE.eF || [44, 5, 12], arm: pwR3ArmF({ t }) });
-    pwR3Draw(ctx, V, Sd, { skin: pwDusted(PT_SKIN, 0.1), elbow: PW_R3_TUNE.eS || [-44, 6, 14], arm: pwR3ArmS({}) });
+    const Sd = pwR3Soldier(V, t, { goal: F.tip, u: us, tremor: 0.7 + 1.4 * pv3hTrem(t), gap0: 15, gap: 2.6 });
+    // the organic hands (pv3_hands.js): one silhouette each, shaded like the faces; the shiver jumps on the darbuka and tambourine
+    pv3R3Friend(ctx, V, F, t);
+    pv3R3Soldier(ctx, V, Sd, t);
     return { V, F, Sd };
 }
 shot(PT_T.reach, PT_T.table, (ctx, lt, t, dur) => {
@@ -473,16 +474,15 @@ shot(PT_T.table, PT_T.mia, (ctx, lt, t, dur) => {
     const u = lt / dur, warm = lerp(0.3, 0.62, smooth(u)), cam = stCam([[0, { x: 10, y: 4, z: 1.06, r: 0 }], [dur, { x: 0, y: 0, z: 1.1, r: 0 }]], lt, t, 0.003);
     ptPartyBg(ctx, cam, t, 'c1bg', { warm, blur: 7, depth: 0.5, dy: -300, room: { guests: [0, 1, 2] } });
     layer(ctx, cam, 1, () => {
-        ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000 });
+        ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000, edge: 2600 });   // the table fills the frame: no hanging cloth under the hand
         const V = azbView(pwR3Cam()), F = pwR3Friend(V, t, {});
         // the broken balloon lies where the friend's hand and wristband were (palm to wrist), flattened by the same perspective
         const pc = V.P(F.PL.m([1, 0, 0])); ctx.save(); ctx.translate(pc[0], pc[1]); ctx.scale(1, 0.62); ptBalloonScrap(ctx, 0, 0, 1.45 * pc[3] / V.s); ctx.restore();
         // the same hand: the fingers that reached now claw into the cloth
-        const curl = smooth(clamp((lt - 0.08) / 0.45)), Sd = pwR3Soldier(V, t, { goal: F.tip, u: 1, tremor: 1.4 + 0.8 * curl, claw: curl, gap0: 3.2, gap: 3.2 + 2 * curl });
-        // the cloth gathers under the digging fingertips
-        const tips = [0, 1, 2, 3].map(i => V.P(Sd.PL.m(Sd.H.fingers[i].J[3]))), gx = tips.reduce((q, p) => q + p[0], 0) / 4, gy = tips.reduce((q, p) => q + p[1], 0) / 4;
-        ptClothGrip(ctx, gx - 30, gy + 30, 0.75, curl, 17);
-        pwR3Draw(ctx, V, Sd, { skin: PT_SKIN, elbow: [-44, 6, 14], arm: pwR3ArmS({ sleeve: PT_DAD.sleeve, dust: 0 }), shadowK: 0.8, tendons: curl }); });
+        const curl = smooth(clamp((lt - 0.08) / 0.45)), Sd = pwR3Soldier(V, t, { goal: F.tip, u: 1, tremor: (0.8 + 0.6 * curl) * (0.6 + 1.5 * pv3hTrem(t)), claw: curl, gap0: 3.2, gap: 3.2 + 2 * curl });
+        // the fist closes on the cloth: fingers together, the cloth bunched up between and over the fingertips
+        pv3R3Soldier(ctx, V, Sd, t, { skin: PT_SKIN, sleeve: PT_DAD.sleeve, dust: 0, tendons: curl, shadowK: lerp(0.8, 0.45, curl), vein: 0.8 });
+        pv3ClothBunch(ctx, V, Sd, { k: curl, warm }); });
     bd2Light(ctx, ttHex(mix('#8a96b0', '#c8a888', warm)), [{ x: 420, y: 430, r: 1300, c: '#ffc078', k: 0.6 * warm * bd2Flick(t, 5, 0.7) }], { bloom: false });
 }, { post: { grade: t => { const w = smooth(clamp((t - PT_T.table) / 0.8)); return `rgba(${Math.round(lerp(120, 220, w))},${Math.round(lerp(140, 150, w))},${Math.round(lerp(170, 110, w))},0.26)`; }, vig: 0.95, grain: 0.075, bloom: 0.08 }, name: 'C1 match cut: his hand on the tablecloth' });
 // C2 (13.846, the suspended beat): Mia, still. She has seen his face change
