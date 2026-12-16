@@ -1,0 +1,9 @@
+n,section,in,out,dur,lines,words,chars,cps,gap,text,issues
+1,,0.070,2.540,2.470,2,8,37,14.98,0.070,"He came home from war five years ago.",""
+2,,2.620,4.730,2.110,2,6,27,12.80,0.080,"But part of him never left.",""
+3,,4.800,6.910,2.110,1,3,19,9.00,0.070,"Five years earlier.","<4 words"
+4,,7.000,9.120,2.120,2,6,34,16.04,0.090,"They promised to go home together.","fast>15cps"
+5,,11.200,13.720,2.520,1,4,19,7.54,2.080,"Only one came home.","slow<8cps"
+6,,14.930,17.050,2.120,2,4,24,11.32,1.210,"His heart starts racing.",""
+7,,17.200,19.330,2.130,2,5,29,13.62,0.150,"His body prepares for danger.",""
+8,,19.520,22.100,2.580,2,4,22,8.53,0.190,"Even though he's safe.",""

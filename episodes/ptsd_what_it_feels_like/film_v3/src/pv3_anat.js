@@ -11,7 +11,7 @@
 'use strict';
 // ---------------------------------------------------------------- geometry (torso units)
 const PV3A = {
-    heart: [60, 330], amyg: [[-40, -312], [40, -312]], hypo: [0, -318],
+    heart: [34, 262], amyg: [[-40, -312], [40, -312]], hypo: [0, -318],
     adr: [[-112, 608], [112, 608]], kid: [[-120, 690], [120, 690]],
 };
 // polylines: helpers
@@ -32,16 +32,16 @@ function pv3Curve(pts, n = 8) {
 // the nerve signal: from the amygdala to the hypothalamus, down the brainstem and the spinal cord, out to each adrenal
 const PV3_SIG = [-1, 1].map(sd => pv3Curve([PV3A.amyg[sd < 0 ? 0 : 1], PV3A.hypo, [0, -250], [0, -150], [0, 40], [0, 300], [0, 520], [sd * 40, 580], PV3A.adr[sd < 0 ? 0 : 1]], 10));
 // the blood: veins from the adrenals back to the heart, arteries from the heart out to the body
-const PV3_VEIN = [-1, 1].map(sd => pv3Curve([PV3A.adr[sd < 0 ? 0 : 1], [sd * 60, 600], [-22, 560], [-24, 440], [20, 372], PV3A.heart], 8));
+const PV3_VEIN = [-1, 1].map(sd => pv3Curve([PV3A.adr[sd < 0 ? 0 : 1], [sd * 60, 600], [-22, 560], [-24, 420], [-10, 330], PV3A.heart], 8));
 const PV3_ART = [
-    [[60, 300], [30, 210], [-10, 190], [-34, 100], [-48, -40], [-58, -180], [-44, -330]],   // right carotid -> brain
-    [[60, 300], [30, 210], [20, 190], [38, 100], [48, -40], [58, -180], [44, -330]],         // left carotid -> brain
-    [[60, 300], [30, 210], [-60, 130], [-170, 110], [-250, 150], [-290, 330], [-300, 560]],  // right arm
-    [[60, 300], [30, 210], [80, 130], [170, 110], [250, 150], [290, 330], [300, 560]],       // left arm
-    [[60, 300], [30, 210], [0, 260], [-8, 420], [-6, 640], [0, 820], [-80, 960], [-120, 1180]], // aorta -> right leg
-    [[60, 300], [30, 210], [0, 260], [-8, 420], [-6, 640], [0, 820], [80, 960], [120, 1180]],   // aorta -> left leg
-    [[60, 330], [-40, 300], [-130, 280], [-190, 330]],                                         // lungs
-    [[60, 330], [120, 290], [170, 300], [200, 360]],
+    [[34, 250], [10, 160], [-10, 190], [-34, 100], [-48, -40], [-58, -180], [-44, -330]],   // right carotid -> brain
+    [[34, 250], [10, 160], [20, 190], [38, 100], [48, -40], [58, -180], [44, -330]],         // left carotid -> brain
+    [[34, 250], [10, 160], [-60, 130], [-170, 110], [-250, 150], [-290, 330], [-300, 560]],  // right arm
+    [[34, 250], [10, 160], [80, 130], [170, 110], [250, 150], [290, 330], [300, 560]],       // left arm
+    [[34, 250], [10, 160], [0, 260], [-8, 420], [-6, 640], [0, 820], [-80, 960], [-120, 1180]], // aorta -> right leg
+    [[34, 250], [10, 160], [0, 260], [-8, 420], [-6, 640], [0, 820], [80, 960], [120, 1180]],   // aorta -> left leg
+    [[34, 262], [-40, 230], [-130, 240], [-190, 300]],                                         // lungs
+    [[34, 262], [110, 230], [170, 260], [200, 320]],
 ].map(p => pv3Curve(p, 8));
 // the adrenaline particles: each leaves an adrenal, returns to the heart, goes out along one artery
 const PV3_PART = (() => { const r = rngFrom(7101), out = []; for (let i = 0; i < 150; i++) { const sd = i % 2 ? 1 : -1, a = Math.floor(r() * PV3_ART.length);
@@ -49,27 +49,42 @@ const PV3_PART = (() => { const r = rngFrom(7101), out = []; for (let i = 0; i <
     out.push({ P, L, d: r() * 0.95, v: 560 + r() * 420, s: 0.7 + r() * 0.7, jx: (r() - 0.5) * 14, jy: (r() - 0.5) * 14, ph: r() * 6 }); } return out; })();
 // ---------------------------------------------------------------- the heart: a stylised, clean organ (no gore)
 function pv3Heart(ctx, x, y, s, beat, glowK, t) {
-    ctx.save(); ctx.translate(x, y); const sq = 1 + 0.15 * beat; ctx.scale(s * sq, s * (1 + 0.09 * beat)); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    glow(ctx, 0, 10, 240 + 90 * beat, '#ff3a2a', (0.3 + 0.5 * beat) * glowK);
-    // the great vessels: the superior vena cava (blue, screen left), the pulmonary trunk, the aortic arch (red) over the top
-    ctx.strokeStyle = '#3a0a14'; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(-50, -60); ctx.lineTo(-52, -150); ctx.stroke(); ctx.strokeStyle = '#7a8cd8'; ctx.lineWidth = 22; ctx.stroke();
-    ctx.strokeStyle = '#3a0a14'; ctx.lineWidth = 34; ctx.beginPath(); ctx.moveTo(-6, -60); ctx.bezierCurveTo(-14, -150, 66, -170, 70, -96); ctx.lineTo(72, -40); ctx.stroke(); ctx.strokeStyle = '#e8584a'; ctx.lineWidth = 26; ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,200,180,0.6)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-12, -86); ctx.bezierCurveTo(-14, -146, 58, -160, 64, -110); ctx.stroke();
-    ctx.strokeStyle = '#3a0a14'; ctx.lineWidth = 28; ctx.beginPath(); ctx.moveTo(14, -50); ctx.quadraticCurveTo(24, -96, -14, -110); ctx.stroke(); ctx.strokeStyle = '#6c7cd0'; ctx.lineWidth = 20; ctx.stroke();
-    // the right atrium (screen left) and the left auricle (screen right)
-    ctx.fillStyle = '#9a2a3a'; ctx.strokeStyle = '#3a0a14'; ctx.lineWidth = 4; ellipse(ctx, -66, -34, 36, 40, -0.3); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(52, -50); ctx.quadraticCurveTo(92, -66, 94, -40); ctx.quadraticCurveTo(84, -24, 60, -24); ctx.closePath(); ctx.fillStyle = '#c03440'; ctx.fill(); ctx.stroke();
-    // the ventricles: a broad base, the apex down and to his left (screen right)
-    const body = () => { ctx.beginPath(); ctx.moveTo(-74, -20); ctx.bezierCurveTo(-64, -66, 40, -74, 66, -40); ctx.bezierCurveTo(98, -2, 98, 66, 46, 122); ctx.bezierCurveTo(14, 112, -60, 76, -78, 22); ctx.bezierCurveTo(-84, 4, -82, -8, -74, -20); ctx.closePath(); };
-    body(); ctx.fillStyle = rg(ctx, -16, -20, 6, 140, [[0, '#ffae96'], [0.3, '#f0503e'], [0.78, '#a8161e'], [1, '#5a0a12']]); ctx.fill(); ctx.strokeStyle = '#3a0a14'; ctx.lineWidth = 4; ctx.stroke();
-    ctx.save(); body(); ctx.clip();
-    // the groove between the ventricles with its coronary vessel, small branches, a glassy highlight
-    ctx.strokeStyle = 'rgba(80,8,18,0.6)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(30, -62); ctx.bezierCurveTo(18, 0, 30, 60, 40, 122); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,214,180,0.7)'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(30, -62); ctx.bezierCurveTo(18, 0, 30, 60, 40, 122); ctx.moveTo(22, -10); ctx.quadraticCurveTo(-10, 0, -40, 30); ctx.moveTo(26, 30); ctx.quadraticCurveTo(54, 34, 74, 60); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,244,236,0.4)'; ellipse(ctx, -38, -24, 16, 26, 0.8); ctx.fill(); ctx.fillStyle = 'rgba(255,244,236,0.25)'; ellipse(ctx, 58, 10, 8, 20, -0.3); ctx.fill();
+    // front view, as in an anatomy plate: the right atrium on the viewer's left, the right ventricle in front, the left
+    // ventricle forming the apex down and to the viewer's right, the aorta arching over to the viewer's right behind the
+    // pulmonary trunk, the superior vena cava rising on the left; the coronary groove with its vessel. On a beat the
+    // ventricles squeeze (a small squash toward the base) and the whole organ glows
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-0.08); const sq = 1 - 0.07 * beat; ctx.scale(s * (1 + 0.05 * beat), s * sq); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const ink = '#2a060e', tube = (pts, w, c, hl) => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); if (pts.length === 4) ctx.bezierCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1], pts[3][0], pts[3][1]); else ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]);
+        ctx.strokeStyle = ink; ctx.lineWidth = w + 6; ctx.stroke(); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.stroke(); if (hl) { ctx.strokeStyle = hl; ctx.lineWidth = w * 0.22; ctx.save(); ctx.translate(-w * 0.22, 0); ctx.stroke(); ctx.restore(); } };
+    glow(ctx, 10, 20, 170 + 60 * beat, '#ff3a2a', (0.22 + 0.4 * beat) * glowK);
+    // behind: the aortic arch (rises behind the trunk, arches to the viewer's right and descends behind the heart), its branches, the SVC
+    tube([[-10, -60], [-20, -150], [60, -170], [62, -90]], 26, '#d2453c', 'rgba(255,190,170,0.55)');
+    for (const [x0, x1] of [[4, -2], [24, 22], [42, 48]]) tube([[x0, -150], [(x0 + x1) / 2, -175], [x1, -200]], 8, '#c23c36');
+    tube([[-52, -40], [-56, -120], [-54, -196]], 22, '#5e72c8', 'rgba(200,215,255,0.5)');
+    // the right atrium (viewer's left) and the left auricle peeking out on the viewer's right
+    ctx.fillStyle = rg(ctx, -76, -60, 4, 56, [[0, '#c0505a'], [1, '#6a1826']]); ctx.strokeStyle = ink; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(-46, -78); ctx.bezierCurveTo(-90, -86, -100, -30, -88, 4); ctx.bezierCurveTo(-80, 26, -60, 22, -48, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#a8303a'; ctx.beginPath(); ctx.moveTo(56, -56); ctx.bezierCurveTo(78, -74, 100, -62, 96, -42); ctx.bezierCurveTo(90, -30, 74, -28, 60, -32); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // the ventricles: an asymmetric rounded cone, broad base up and to the left, the apex down and to the right
+    const vent = () => { ctx.beginPath(); ctx.moveTo(-58, -40); ctx.bezierCurveTo(-78, -4, -72, 34, -44, 54); ctx.bezierCurveTo(-8, 80, 36, 100, 76, 112);
+        ctx.bezierCurveTo(98, 96, 104, 46, 92, 4); ctx.bezierCurveTo(84, -26, 66, -50, 38, -58); ctx.bezierCurveTo(8, -64, -30, -60, -58, -40); ctx.closePath(); };
+    vent(); ctx.fillStyle = rg(ctx, -24, -30, 6, 150, [[0, '#f07a6a'], [0.35, '#d23a36'], [0.75, '#8e1622'], [1, '#4c0812']]); ctx.fill();
+    ctx.save(); vent(); ctx.clip();
+    // muscle striations sweeping from the base to the apex, faint
+    ctx.strokeStyle = 'rgba(90,10,20,0.22)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 9; i++) { const x0 = -60 + i * 16; ctx.beginPath(); ctx.moveTo(x0, -60); ctx.bezierCurveTo(x0 + 10, -10, x0 + 30, 40, 76 - (8 - i) * 6, 112); ctx.stroke(); }
+    // the anterior interventricular groove: a soft fold with its coronary vessel and a branch
+    ctx.strokeStyle = 'rgba(70,6,16,0.55)'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(30, -58); ctx.bezierCurveTo(24, -6, 40, 56, 66, 108); ctx.stroke();
+    ctx.strokeStyle = '#f2b08a'; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(30, -58); ctx.bezierCurveTo(24, -6, 40, 56, 66, 108); ctx.moveTo(30, 10); ctx.quadraticCurveTo(2, 22, -20, 52); ctx.moveTo(40, 46); ctx.quadraticCurveTo(66, 48, 86, 70); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,200,170,0.5)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-56, -36); ctx.bezierCurveTo(-30, -48, 0, -52, 28, -54); ctx.stroke();   // the atrioventricular groove
+    ctx.fillStyle = 'rgba(255,238,228,0.32)'; ellipse(ctx, -30, -22, 22, 12, -0.4); ctx.fill(); ctx.fillStyle = 'rgba(255,238,228,0.18)'; ellipse(ctx, 70, 30, 7, 22, -0.25); ctx.fill();
     ctx.restore();
+    vent(); ctx.strokeStyle = ink; ctx.lineWidth = 3.5; ctx.stroke();
+    // in front: the pulmonary trunk leaving the right ventricle, up and to the viewer's right, splitting under the arch
+    tube([[8, -50], [14, -100], [30, -122]], 22, '#6878cc', 'rgba(210,220,255,0.5)');
+    tube([[30, -122], [44, -132], [84, -126]], 12, '#6070c4'); tube([[24, -118], [0, -130], [-34, -122]], 11, '#6070c4');
     ctx.restore();
-    glow(ctx, x, y, 100 * s * (1 + 0.4 * beat), '#ffd2b0', 0.45 * beat * glowK);
+    glow(ctx, x + 10 * s, y + 20 * s, 80 * s * (1 + 0.4 * beat), '#ffd2b0', 0.4 * beat * glowK);
 }
 // ---------------------------------------------------------------- the brain, seen from the front (glass), with the amygdalae
 function pv3BrainPath(ctx) {

@@ -1264,21 +1264,21 @@ PT_LAB.warperf = (ctx, t, a) => { const cam = { x: 0, y: 0, z: 1, r: 0 }, T = {}
 const PW_SHOCK = { T: 0.69, Z0: 52, Z1: 2.6 };   // the main front reaches the two men (z ~ 3 m) at tau = T
 function pwShockZ(tau, lag = 0) { const u = clamp((tau - lag) / PW_SHOCK.T); return PW_SHOCK.Z1 + (PW_SHOCK.Z0 - PW_SHOCK.Z1) * Math.pow(1 - u, 1.45); }
 const PW_SHOCK_L = {
-    far:  { lag: 0.16, dz: 5, hM: 15, wM: 6.5, pal: ['#8a8072', '#5c544a', '#34302c'], n: 9, seed: 3, roll: 2.2, a: 0.95, body: '#4a443c', hot: 1 },
-    main: { lag: 0, dz: 0, hM: 7.5, wM: 5.2, pal: ['#d6c29c', '#a48c68', '#6a5842'], n: 11, seed: 7, roll: 3.4, a: 1, body: '#8c7658', hot: 0.6 },
-    surge:{ lag: -0.07, dz: -1.2, hM: 2.0, wM: 6.0, pal: ['#efe4ca', '#c9b694', '#8e7c60'], n: 13, seed: 11, roll: 6, a: 0.92, body: '#bba67e', hot: 0 },
+    far:  { lag: 0.16, dz: 5, hM: 10, wM: 9, pal: ['#8a8072', '#5c544a', '#34302c'], n: 9, seed: 3, roll: 2.2, a: 0.95, body: '#4a443c', hot: 1 },
+    main: { lag: 0, dz: 0, hM: 7.5, wM: 6.2, pal: ['#c8b490', '#9c8464', '#64523e'], n: 11, seed: 7, roll: 3.4, a: 1, body: '#8c7658', hot: 0.6 },
+    surge:{ lag: -0.07, dz: -1.2, hM: 2.4, wM: 6.0, pal: ['#d8c9a8', '#b8a482', '#86745a'], n: 13, seed: 11, roll: 6, a: 0.92, body: '#bba67e', hot: 0 },
 };
 function pwShockLayer(ctx, t, tau, L, o = {}) {
-    const z = Math.max(0.9, pwShockZ(tau, L.lag) + L.dz), born = smooth(clamp((tau - 0.04 - Math.max(0, L.lag)) / 0.1)) * (o.a ?? 1) * L.a; if (born <= 0.004 || z > PW_SHOCK.Z0 + 6) return;
+    const z = Math.max(0.9, pwShockZ(tau, L.lag) + L.dz), born = smooth(clamp((tau - 0.04 - Math.max(0, L.lag)) / 0.1)) * (o.a ?? 1) * L.a * smooth(clamp((z - 0.95) / 1.4)); if (born <= 0.004 || z > PW_SHOCK.Z0 + 6) return;
     const s = pwWarGs(z), yb = pwWarGp(0, z)[1], X = xm => PW_WAR.VP.x + PW_WAR.F * xm / z, grow = clamp((PW_SHOCK.Z0 + 6 - z) / 12), hM = L.hM * (0.35 + 0.65 * grow), tw = t * 1.0;
     const n = L.n, edge = [];
-    for (let i = 0; i <= n; i++) { const u = i / n, xm = (u * 2 - 1) * L.wM * (0.7 + 0.3 * grow), h = hM * (0.5 + 0.5 * (0.6 + 0.4 * Math.sin(u * Math.PI)) * (0.75 + 0.5 * fbm(u * 3.1 + L.seed, tw * 0.8 + L.seed)));
+    for (let i = 0; i <= n; i++) { const u = i / n, xm = (u * 2 - 1) * L.wM * (0.7 + 0.3 * grow), h = hM * (0.55 + 0.45 * (0.85 + 0.15 * Math.sin(u * Math.PI)) * (0.6 + 0.8 * fbm(u * 3.1 + L.seed, tw * 0.8 + L.seed)));
         edge.push([X(xm), yb - h * s, h * s]); }
     ctx.save(); ctx.globalAlpha = born;
     // its shadow running ahead on the road
     pwWarEll(ctx, X(0), yb + 0.06 * s, L.wM * s * 1.3, 0.5 * s + 6, '#1c1814', 0.55 * born);
     // the body: from the ground up to just under the edge
-    ctx.fillStyle = pwWarLg(ctx, 0, yb - hM * s, 0, yb, [[0, col(L.pal[1], 0.96)], [0.55, col(L.body, 0.98)], [1, col(L.pal[2], 1)]]);
+    ctx.fillStyle = pwWarLg(ctx, 0, yb - hM * s, 0, yb, [[0, col(L.pal[1], 0)], [0.32, col(L.pal[1], 0.88)], [0.62, col(L.body, 0.98)], [1, col(L.pal[2], 1)]]);
     ctx.beginPath(); ctx.moveTo(edge[0][0] - 0.6 * s, yb + 0.25 * s); for (const p of edge) ctx.lineTo(p[0], p[1] + p[2] * 0.18); ctx.lineTo(edge[n][0] + 0.6 * s, yb + 0.25 * s); ctx.closePath(); ctx.fill();
     // inner churn: darker billows inside the body, slowly turning over
     for (let i = 0; i < n; i++) { const h1 = hash(i * 3.1 + L.seed), p = edge[i], q = edge[i + 1], w = (0.55 + 0.4 * h1) * hM * s * 0.75, ph = tw * L.roll * 0.4 + h1 * TAU;
@@ -1293,11 +1293,15 @@ function pwShockLayer(ctx, t, tau, L, o = {}) {
     // the boiling top: small lobes born on the edge, rising, curling back over and sinking into it
     for (let i = 0; i < n * 2; i++) { const h1 = hash(i * 7.3 + L.seed * 2.1), rate = 1.6 + 1.4 * h1, ph = pwWarWrap(tau * rate + h1 * 7, 1), j = Math.floor(h1 * n), p = edge[j], q = edge[j + 1], u = hash(i * 1.9 + 4);
         const bx = lerp(p[0], q[0], u), by = lerp(p[1], q[1], u), w = hM * s * (0.12 + 0.12 * hash(i * 4.1)) * (0.6 + 0.6 * Math.sin(ph * Math.PI)), rise = Math.sin(ph * Math.PI) * hM * s * 0.16, back = (ph - 0.5) * hM * s * 0.1 * (j < n / 2 ? -1 : 1);
-        ctx.globalAlpha = born * Math.sin(ph * Math.PI) * 0.95; ctx.drawImage(pwWarPuff(i % 4, 1, L.pal[0], L.pal[1], L.pal[2]), bx + back - w / 2, by - rise - w / 2, w, w); }
+        ctx.globalAlpha = born * Math.sin(ph * Math.PI) * 0.7; ctx.drawImage(pwWarPuff(i % 4, 0, L.pal[0], L.pal[1], L.pal[2]), bx + back - w / 2, by - rise - w / 2, w, w); }
+    // fast streaks of grit racing ahead of the front along the road, fanning out from the middle of the street
+    for (let i = 0; i < 12; i++) { const h1 = hash(i * 6.7 + L.seed), h2 = hash(i * 3.9 + L.seed * 2), ph = pwWarWrap(tau * (2.2 + 1.5 * h2) + h1, 1), sd = i % 2 ? 1 : -1, xm = sd * (0.4 + 4.6 * ph) * (0.6 + 0.4 * h1), zz = Math.max(0.9, z - 2.5 * ph);
+        const P = pwWarGp(xm, zz), ss = pwWarGs(zz), w = (1.2 + 1.6 * h2) * ss, hgt = (0.06 + 0.08 * h1) * ss, a = born * 0.5 * Math.sin(ph * Math.PI);
+        if (a < 0.02 || w > 2600) continue; ctx.globalAlpha = a; ctx.drawImage(pwWarPuff(i % 4, 0, L.pal[0]), P[0] - w / 2, P[1] - hgt * (1.5 + 3 * h2), w, hgt * 2); }
     // torn wisps streaming off the edge and the ground line
     ctx.globalAlpha = born * 0.6; for (let i = 0; i < 8; i++) { const h1 = hash(i * 9.1 + L.seed), j = Math.floor(h1 * (n + 1)), p = edge[j], w = hM * s * (0.5 + 0.4 * h1), dx = (h1 - 0.5) * w * 0.6 + Math.sin(tw * 3 + i) * w * 0.05;
         ctx.drawImage(pwWarPuff(i % 4, 0, L.pal[0]), p[0] + dx - w / 2, p[1] - w * 0.25, w, w * 0.4); }
-    for (let i = 0; i < 6; i++) { const u = (i + 0.5) / 6, w = L.wM * s * 0.7, px = lerp(edge[0][0], edge[n][0], u) + Math.sin(tw * 2 + i) * w * 0.06; ctx.globalAlpha = born * 0.75; ctx.drawImage(pwWarPuff(i % 4, 0, L.pal[0]), px - w / 2, yb - w * 0.16, w, w * 0.3); }
+    for (let i = 0; i < 6; i++) { const u = (i + 0.5) / 6, w = Math.min(1400, L.wM * s * 0.7), px = lerp(edge[0][0], edge[n][0], u) + Math.sin(tw * 2 + i) * w * 0.06; ctx.globalAlpha = born * 0.75; ctx.drawImage(pwWarPuff(i % 4, 0, L.pal[0]), px - w / 2, yb - w * 0.16, w, w * 0.3); }
     ctx.restore();
 }
 // all three, far to near. o.zMin / o.zMax: only the curtains whose depth is in that range (to split them round characters)

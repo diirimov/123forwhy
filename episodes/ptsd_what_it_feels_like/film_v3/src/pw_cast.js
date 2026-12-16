@@ -670,7 +670,7 @@ function pwH3Pose(o = {}) {
     const fingers = AZH3.F.map((f, i) => azh3Finger(Object.assign({}, f, { s: f.s * (1 + 1.6 * sp) + (o.fan || 0) }), fl[i]));
     const Th = AZH3.T, th = o.th || {}, ab = th.abd ?? 0.55, tf = th.flex || [0.15, 0.25, 0.2];
     let d = h3.nm([Math.cos(ab) * 0.85, Math.sin(ab) * 0.85, -(th.palm ?? 0.45)]); const bend = h3.nm([0.3, -0.5, -0.8]); let p = Th.cmc; const J = [p];
-    for (let i = 0; i < 3; i++) { p = h3.add(p, d, Th.L[i]); J.push(p); d = h3.nm(h3.add(d, bend, Math.tan(tf[i]))); }
+    for (let i = 0; i < 3; i++) { p = h3.add(p, d, Th.L[i] * (th.len ?? 1)); J.push(p); d = h3.nm(h3.add(d, bend, Math.tan(tf[i]))); }
     return { fingers, thumb: J, key: PW_H3_KEY };
 }
 function pwM3(a, b) { const r = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j]; return r; }
@@ -788,7 +788,7 @@ function pwH3Draw(ctx, o) {
 //   (false: the friend's hand is not there), gap (cm between the fingertips at u = 1), skinS, sleeveS, dust, cam, lt }
 // returns { V, tipS (screen point of his index tip), tipF (the friend's middle tip) }
 const PW_R3_TUNE = {};
-const PW_R3_CAM = { az: 0, el: 0.42, f: 70, s: 27, x: 540, y: 1100 };
+const PW_R3_CAM = { az: 0, el: 0.42, f: 70, s: 23, x: 540, y: 1100 };
 function pwR3View(o = {}) { return azbView(Object.assign({}, PW_R3_CAM, o.cam || {})); }
 function pwR3Friend(V, t, o = {}) {
     const tw = o.twitch || 0, T = PW_R3_TUNE.F || {}, fl = T.flex || [[0.16 - 0.14 * tw, 0.3 - 0.16 * tw, 0.18 - 0.08 * tw], [0.2, 0.36, 0.2], [0.26, 0.44, 0.24], [0.32, 0.52, 0.28]];
@@ -803,7 +803,7 @@ function pwR3Soldier(V, t, o = {}) {
         const reach = [lerp(0.55, 0.06 + 0.03 * i, e) + j, lerp(0.8, 0.1 + 0.05 * i, e) + j * 0.7, lerp(0.45, 0.06 + 0.03 * i, e)];
         const claw = [0.35 + 0.05 * i, 1.25 + 0.05 * i, 0.75];
         return reach.map((v, k) => lerp(v, claw[k], cl)); });
-    const H = pwH3Pose({ flex: fl, spread: lerp(lerp(-0.1, 0.18, ue(0)), 0.45, cl), th: Object.assign({ abd: lerp(lerp(0.3, 0.5, ue(1)), 0.7, cl), flex: [0.08, lerp(0.3, 0.14, ue(1)), 0.16], palm: lerp(0.45, 0.22, ue(1)) }, (PW_R3_TUNE.S || {}).th || {}) });
+    const H = pwH3Pose({ flex: fl, spread: lerp(lerp(-0.1, 0.18, ue(0)), 0.45, cl), th: Object.assign({ abd: lerp(lerp(0.0, 0.12, ue(1)), 0.5, cl), flex: [0.3, lerp(0.5, 0.38, ue(1)), 0.32], palm: lerp(0.5, 0.4, ue(1)), len: 0.86 }, (PW_R3_TUNE.S || {}).th || {}) });
     const e = smooth(u), ext = lerp(-0.04, 0.2, e) * (1 - cl) - 0.12 * cl + 0.025 * tr * n(13, 5), yaw = lerp(0.3, 0.2, e) + 0.02 * tr * n(9, 7);
     const base = { base: PW_H3_DOWN, mirror: true, yaw, ext, dev: 0.06 * Math.sin(u * 3) + 0.015 * tr * n(11, 9), roll: lerp(0.22, 0.12, e) };
     // place the wrist so that the index tip stops `gap` cm short of the friend's fingers (or at o.tipTo)

@@ -10,7 +10,7 @@
 //                         (8.308, 8.538); his shoulders come down; they smile
 //   W4  8.769  bar 5 b4   the friend's smile, close; he hears it first
 //   W5  9.231  IMPACT     far down the street the flash; they turn; the layered shock front comes (9.577) and reaches them
-//   W5B 9.923  hit 3      inside it: thrown back, arms up (9.923), knees buckle (10.154), falling, a hand out
+//   W5B 9.923  hit 3      inside it: shoved forward, arms up (9.923), knees buckle (10.154), falling, a hand out
 //   W6 10.500  hit 5      on the ground: he lands (match on action); dust settles; focus and exposure breathe;
 //                         his eyes open on the hook's return (11.077)
 //   W7 11.538  HANDS      the two hands in the dust: his reaches, the friend's lies still; the cut comes before they touch
@@ -329,7 +329,9 @@ shot(PT_T.blast, PT_T.stagger, (ctx, lt, t, dur) => {
             es: Object.assign({ yaw: 0.06 - 0.3 * turn, lookX: -0.7 * turn, lookY: -0.2 * turn, roll: 0.03 - 0.05 * turn }, fear()),
             ef: Object.assign({ yaw: -0.12 + 0.36 * turn, lookX: 0.8 * turn, lookY: -0.2 * turn, roll: -0.05 + 0.06 * turn }, fear()) });
         ctx.restore(); });
-    layer(ctx, cam, 0.6, () => { pwShock(ctx, t, tb, { zMax: ZC }); pwShockDebris(ctx, t, tb, { zMax: ZC, n: 80 }); });
+    // the near curtains are out of focus and do not quite swallow them before the cut
+    soft(ctx, 'w5near', 2, x => layer(x, cam, 0.6, () => pwShock(x, t, tb, { zMax: ZC, a: 0.72 })));
+    layer(ctx, cam, 0.6, () => pwShockDebris(ctx, t, tb, { zMax: ZC, n: 80 }));
     pwFgSoft(ctx, cam, t, { tBlast: tb });
     pwAsh(ctx, t, { seed: 5, pale: 1 });
     const stt = pwStutter(t, smooth(clamp(tau / 0.1)));
@@ -347,7 +349,7 @@ shot(PT_T.stagger, PT_T.down, (ctx, lt, t, dur) => {
     const j = shake(t, 4 * hit(lt, 0, 0.02, 0.14) + 2.5 * hit(lt, bk, 0.02, 0.12), 8, 18), tilt = pwSt(lt, bk + 0.05, dur) * 120;
     const cam = { x: j.x, y: j.y + tilt, z: 1.04 + 0.03 * lt, r: 0.01 * pwSt(lt, bk, dur) };
     pwBg(ctx, cam, t, 'w5bbg', { blur: 6, sc: 1.6, dx: -120, dy: -240, depth: 0.45, war: { dust: 1, blast: 0.25 * Math.exp(-lt / 0.2) } });
-    const dark = lerp(0.25, 0.5, pwSt(lt, 0, 0.3)), stt = pwStutter(t, 1);
+    const dark = lerp(0.1, 0.24, pwSt(lt, 0, 0.3)), stt = pwStutter(t, 1);
     layer(ctx, cam, 0.5, () => { ctx.fillStyle = `rgba(150,132,104,${0.55 + 0.2 * pwSt(lt, 0, 0.3)})`; ctx.fillRect(-400, -400, 1900, 2800); });
     layer(ctx, cam, 0.7, () => pwDustStorm(ctx, t, tau, { vp: [200, 560], k: 1, zMin: 2.2 }));
     // shoved toward the lens on the front (lt 0), arms up; the hit on 10.154 takes the knees: the hip drops, the body tips
@@ -355,13 +357,13 @@ shot(PT_T.stagger, PT_T.down, (ctx, lt, t, dur) => {
     const fallS = pwTopple(lt, bk + 0.02, 0.85, 0.34), fallF = pwTopple(lt, bk - 0.03, 0.7, 0.36);
     const oS = { x: 360 + 60 * shove + 260 * g * g * 4, y: 1120 + 40 * shove + 80 * drop + 2200 * g * g, s: 1.12, lean: 0.08 * shove };
     const oF = { x: 790 + 50 * shove + 200 * g * g * 4, y: 1080 + 30 * shove + 70 * drop + 2000 * g * g, s: 1.18, lean: 0.06 * shove };
-    const Gs = st2TorsoPts(PW_SOLDIER, { twist: 0.15 }), Gf = st2TorsoPts(PW_FRIEND, { twist: -0.2 }), out = pwSt(lt, bk + 0.05, bk + 0.22);
+    const Gs = st2TorsoPts(PW_SOLDIER, { twist: 0.15 }), Gf = st2TorsoPts(PW_FRIEND, { twist: -0.2 }), out = pwSt(lt, bk + 0.02, bk + 0.13);
     // the friend: forearm across his eyes, then thrown out sideways for balance
     const armFR = { hand: [lerp(lerp(Gf.R.joint[0] + 20, 20, arm), 330, out), lerp(lerp(600, -260, arm), -120, out)], ang: lerp(lerp(Math.PI / 2, Math.PI + 0.2, arm), -0.3, out), curl: [0.2, 0.25, 0.3, 0.3], tcurl: 0.3, tang: 0.5, bend: -0.5 };
     const armFL = { hand: [lerp(Gf.L.joint[0] - 20, -200, out), lerp(600, 260, out)], ang: lerp(Math.PI / 2, Math.PI * 0.8, out), curl: [0.15, 0.2, 0.25, 0.3], tcurl: 0.2, tang: 0.5, bend: 0.8 };
     // the soldier: both forearms up, then his right hand flung out toward his friend
-    const armSL = { hand: [lerp(Gs.L.joint[0] - 20, -40, arm), lerp(600, -250, arm) + 200 * out], ang: lerp(Math.PI / 2, -0.3, arm), curl: [0.4, 0.45, 0.45, 0.5], tcurl: 0.4, tang: 0.5, bend: 0.5 };
-    const armSR = { hand: [lerp(lerp(Gs.R.joint[0] + 20, 40, arm), 420, out), lerp(lerp(600, -230, arm), -40, out)], ang: lerp(lerp(Math.PI / 2, Math.PI + 0.3, arm), -0.15, out), curl: [0.1, 0.15, 0.2, 0.25].map(c => c + 0.4 * (1 - out)), tcurl: 0.25, tang: 0.6, bend: -0.5 };
+    const armSL = { hand: [lerp(Gs.L.joint[0] - 20, -300, out), lerp(600, 330, out)], ang: lerp(Math.PI / 2, Math.PI * 0.85, out), curl: [0.25, 0.3, 0.35, 0.4], tcurl: 0.3, tang: 0.5, bend: 0.8 };
+    const outX = pwSt(lt, bk, bk + 0.07), armSR = { hand: [lerp(lerp(Gs.R.joint[0] + 20, 40, arm), 420, outX), lerp(lerp(600, -230, arm), -40, out)], ang: lerp(lerp(Math.PI / 2, Math.PI + 0.3, arm), -0.15, out), curl: [0.1, 0.15, 0.2, 0.25].map(c => c + 0.4 * (1 - out)), tcurl: 0.25, tang: 0.6, bend: -0.5 };
     const exS = { squint: 0.95 * arm * (1 - 0.6 * out), wide: 0.7 * out, browIn: 0.95, browUp: 0.5 + 0.4 * out, jaw: 0.1 + 0.25 * out, press: 0.5 * (1 - out), yaw: 0.12 + 0.2 * out, lookX: 0.6 * out, pitch: 0.1 - 0.1 * out, roll: 0.08 + 0.1 * out, pallor: 0.2 };
     const exF = { squint: 0.95 * arm * (1 - 0.5 * out), wide: 0.5 * out, browIn: 0.9, browUp: 0.6, jaw: 0.12 + 0.2 * out, press: 0.4 * (1 - out), yaw: -0.06, pitch: 0.12, roll: 0.14 * out };
     const Lt = ptLt(PW_LT.dustR, PW_LT.dust, 0.5); Lt.k = 0.8 * stt;
@@ -399,7 +401,7 @@ shot(PT_T.down, PT_T.reach, (ctx, lt, t, dur) => {
     const reach = pwSt(lt, PW_W6_O + 0.2, dur), br = 0.5 + 0.5 * Math.sin(lt * 9);
     soft(ctx, 'w6s', focus, x => layer(x, cam, 1, () => { pwGround(x, 1262, 0.9);
         x.save(); x.translate(hip[0], hip[1]); x.rotate(sw); x.translate(-hip[0], -hip[1]); x.translate(640, 1030 - 4 * br * pwSt(lt, PW_W6_O, dur)); x.rotate(1.28);
-        const armR = reach < 0.01 ? null : { hand: [lerp(-60, 150, reach), lerp(80, -330, reach)], ang: lerp(Math.PI / 2, -Math.PI / 2 - 0.2, reach), curl: [0.3, 0.35, 0.4, 0.42].map(c => c * (1 - 0.6 * reach)), tcurl: 0.25, tang: 0.4, bend: -0.6, behind: false };
+        const armR = { hand: [lerp(400, 430, reach), lerp(160, 40, reach)], ang: lerp(0.9, -0.2, reach), curl: [0.3, 0.35, 0.4, 0.42].map(c => c * (1 - 0.6 * reach)), tcurl: 0.25, tang: 0.4, bend: -0.6, behind: false };
         stFig(x, { P: PW_SOLDIER, ex, Lt: PW_LT.dust, t, x: 0, y: 300 * 1.72, s: 1.72, twist: 0.1, armL: null, armR, breath: br, breathK: 1.4 + 1.2 * pwSt(lt, PW_W6_O, dur), shrugL: 0.3 * hitK, shrugR: 0.3 * hitK });
         x.restore();
         // dust bursting from the ground where his shoulder and head land, and pebbles hopping away
@@ -410,18 +412,18 @@ shot(PT_T.down, PT_T.reach, (ctx, lt, t, dur) => {
     layer(ctx, cam, 1, () => pwWarDustScene(ctx, tw, { clear: 0.08 + 0.35 * smooth(u), part: 'front' }));
     bd2Light(ctx, '#a89c88', [{ x: 1000, y: 500, r: 1300, c: '#ffb070', k: 0.36 * pwFire(tw) }, { x: 400, y: 700, r: 1100, c: '#fff0d8', k: 0.4 }], { bloom: false });
     // dust still hanging between us and him, thinning
-    ctx.fillStyle = `rgba(200,184,156,${lerp(0.4, 0.07, smooth(clamp(lt / 0.6)))})`; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = `rgba(200,184,156,${lerp(0.26, 0.06, smooth(clamp(lt / 0.6)))})`; ctx.fillRect(0, 0, W, H);
     // the exposure rings after the landing: over-bright, then too dark, smaller each time (decays by the time his eyes open)
-    if (a > 0) { const e = 0.42 * Math.exp(-a / 0.26) * Math.cos(TAU * 2.4 * a); if (e > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(236,222,196,${e})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    if (a > 0) { const e = 0.3 * Math.exp(-a / 0.26) * Math.cos(TAU * 2.4 * a); if (e > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(236,222,196,${e})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
         else { ctx.fillStyle = `rgba(30,24,18,${-e * 1.1})`; ctx.fillRect(0, 0, W, H); } }
-    flash(ctx, 0.5 * Math.exp(-lt / 0.06), '206,190,160');
+    flash(ctx, 0.3 * Math.exp(-lt / 0.06), '206,190,160');
 }, { post: { grade: 'rgba(190,170,140,0.26)', vig: 0.95, grain: 0.085, bloom: 0.08 }, name: 'W6 down: the landing, the ringing, his eyes open' });
 
 // ---------------------------------------------------------------- W7 (11.538): the two hands on the ground, in perspective. The friend's
 // hand lies palm up, still, the red wristband at the wrist; his index finger twitches once (12.461). The soldier's hand
 // crawls toward it, trembling, the fingers lifting one after another; the cut comes before they touch (12.923)
-const PW_R3_LOOK = [6, 2, -8];
-function pwR3Cam() { return azbAim(PW_R3_CAM, PW_R3_LOOK, 520, 1010); }
+const PW_R3_LOOK = [4, 2, -8];
+function pwR3Cam() { return azbAim(PW_R3_CAM, PW_R3_LOOK, 530, 1020); }
 function pwR3Horizon(V) { return V.P([0, 0, -1e6])[1]; }
 // the ground in perspective: earth, grit and pebbles that keep their size with depth, a few cracks
 function pwR3Ground(ctx, V, t, o = {}) {
@@ -469,6 +471,9 @@ shot(PT_T.table, PT_T.mia, (ctx, lt, t, dur) => {
         const pc = V.P(F.PL.m([5, 0, 0])); ctx.save(); ctx.translate(pc[0], pc[1]); ctx.scale(1, 0.62); ptBalloonScrap(ctx, 0, 0, 1.05 * pc[3] / V.s); ctx.restore();
         // the same hand: the fingers that reached now claw into the cloth
         const curl = smooth(clamp((lt - 0.08) / 0.45)), Sd = pwR3Soldier(V, t, { goal: F.tip, u: 1, tremor: 1.4 + 0.8 * curl, claw: curl, gap0: 3.2, gap: 3.2 + 2 * curl });
+        // the cloth gathers under the digging fingertips
+        const tips = [0, 1, 2, 3].map(i => V.P(Sd.PL.m(Sd.H.fingers[i].J[3]))), gx = tips.reduce((q, p) => q + p[0], 0) / 4, gy = tips.reduce((q, p) => q + p[1], 0) / 4;
+        ptClothGrip(ctx, gx - 30, gy + 30, 0.75, curl, 17);
         pwR3Draw(ctx, V, Sd, { skin: PT_SKIN, elbow: [-60, 5, 36], arm: pwR3ArmS({ sleeve: PT_DAD.sleeve, dust: 0 }), shadowK: 0.8 }); });
     bd2Light(ctx, ttHex(mix('#8a96b0', '#c8a888', warm)), [{ x: 420, y: 430, r: 1300, c: '#ffc078', k: 0.6 * warm * bd2Flick(t, 5, 0.7) }], { bloom: false });
 }, { post: { grade: t => { const w = smooth(clamp((t - PT_T.table) / 0.8)); return `rgba(${Math.round(lerp(120, 220, w))},${Math.round(lerp(140, 150, w))},${Math.round(lerp(170, 110, w))},0.26)`; }, vig: 0.95, grain: 0.075, bloom: 0.08 }, name: 'C1 match cut: his hand on the tablecloth' });
