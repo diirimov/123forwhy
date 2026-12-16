@@ -498,13 +498,13 @@ GF.pharaoh3 = function (t) {   // scratching his forearm, a flick at his face, t
 GF.djedi3 = function (t) {
     const ch = 0.18 + 0.16 * Math.abs(Math.sin(t * TAU * 3.4));   // chanting jaw
     const sc = Math.sin(t * TAU * 8) * 10;
-    const rod = { w: [-150, -700], hand: 'grip', bend: 1, front: true };
+    const rod = { w: [-200, -520], hand: 'grip', bend: 1 };
     const chant = { fd: 1, yaw: 0.3, lean: -0.04, legL: { f: [-60, 0] }, legR: { f: [60, 0] }, armL: rod,
-        armR: { w: [70, -660], hand: 'cup', front: true, bend: -1, ha: -0.6 }, head: { ex: { yaw: 0.25, pitch: 0.2, browDown: 0.7, browIn: 0.3, jaw: ch, lookY: 0.6, lookX: 0.2, lid: 0.4 } } };
-    const wind = Object.assign({}, chant, { lean: -0.1, armR: { w: [-10, -720], hand: 'cup', front: true, bend: -1, ha: -0.8 }, head: { ex: { yaw: 0.25, pitch: 0.05, browDown: 1, press: 0.8, lookX: 0.5 } } });
+        armR: { w: [110, -600], hand: 'cup', front: true, bend: -1, ha: -0.8 }, head: { ex: { yaw: 0.25, pitch: 0.3, browDown: 0.7, browIn: 0.3, jaw: ch, lookY: 0.8, lookX: 0.3, lid: 0.4 } } };
+    const wind = Object.assign({}, chant, { lean: -0.1, armR: { w: [20, -640], hand: 'cup', front: true, bend: -1, ha: -0.8 }, head: { ex: { yaw: 0.25, pitch: 0.05, browDown: 1, press: 0.8, lookX: 0.5 } } });
     const toss = Object.assign({}, chant, { lean: 0.12, armR: { w: [380, -880], hand: 'spread', front: true, bend: -1, ha: 0.2 }, head: { ex: { yaw: 0.35, pitch: -0.15, browUp: 0.5, jaw: 0.35, lookX: 0.7, lookY: -0.4 } } });
-    const stare = Object.assign({}, chant, { lean: 0.06, bend: 0.08, armR: { w: [200, -700], hand: 'open', front: true, bend: -1, ha: -1.1 }, head: { ex: { yaw: 0.35, pitch: 0.35, browUp: 1, browIn: 0.8, wide: 0.6, jaw: 0.12, lookX: 0.5, lookY: 0.8 } } });
-    const itch = Object.assign({}, stare, { lean: 0.02, shrug: 0.5, armR: { w: K => P4.add(K.face.chin, [-60 + sc, 70 + sc * 0.6]), hand: GF.SCRATCH, front: true, bend: -1 }, head: { ex: { yaw: 0.2, pitch: 0.2, roll: -0.12, squint: 0.8, browDown: 0.6, frown: 0.7, jaw: 0.1, lookX: 0.3, lookY: 0.3 } } });
+    const stare = Object.assign({}, chant, { lean: 0.06, bend: 0.08, armR: { w: [190, -560], hand: 'open', front: true, bend: -1, ha: -1.25 }, head: { ex: { yaw: 0.35, pitch: 0.45, browUp: 1, browIn: 0.8, wide: 0.6, jaw: 0.12, lookX: 0.5, lookY: 0.95 } } });
+    const itch = Object.assign({}, stare, { lean: 0.02, shrug: 0.5, armR: { w: K => P4.add(K.face.chin, [-120 + sc, 20 + sc * 0.6]), hand: GF.SCRATCH, front: true, bend: -1, ha: 0.6 }, head: { ex: { yaw: 0.2, pitch: 0.2, roll: -0.12, squint: 0.8, browDown: 0.6, frown: 0.7, jaw: 0.1, lookX: 0.3, lookY: 0.3 } } });
     const turn = Object.assign({}, itch, { head: { ex: { yaw: 0.55, pitch: 0.0, roll: -0.05, browUp: 0.9, browIn: 0.6, wide: 0.7, jaw: 0.2, lookX: 0.9, lookY: 0.05 } } });
     return HU.seq([[20.10, chant], [20.32, wind], [20.44, toss], [20.62, stare], [20.80, stare], [20.92, itch], [21.04, itch], [21.16, turn]], t);
 };
@@ -522,20 +522,21 @@ GF.rensi3 = function (t) {
 };
 // gnats: a shimmering cloud through the shafts, tight clouds around each head, a few huge soft ones at the lens
 GF.cloud3 = function (ctx, t) {
-    for (let i = 0; i < 520; i++) {
+    for (let i = 0; i < 760; i++) {
         const h = n => hash(i * 7.13 + n * 1.37 + 0.3), d = h(1), x0 = h(2) * (W + 120) - 60, y0 = 280 + h(3) * 1150;
         const [bx, by] = GF.brown(i, t, 3, 26 + 30 * d), x = x0 + bx + Math.sin(t * 0.7 + i) * 30, y = y0 + by - (t - 20.1) * 30 * d;
         const inShaft = Math.max(0, 1 - Math.abs((x - (540 + (y - 1138) * 0.35)) / 260)) + Math.max(0, 1 - Math.abs((x - (40 + y * 0.42)) / 90)) * 0.8;
-        const s = 0.05 + d * d * 0.13;
-        if (s < 0.12) { ctx.fillStyle = `rgba(36,24,16,${0.35 + 0.3 * d})`; ctx.fillRect(x - 1, y - 0.7, 2 + d, 1.4 + d * 0.5);
-            if (inShaft > 0.2 && (i + Math.floor(t * 30)) % 4 === 0) { ctx.fillStyle = `rgba(255,232,170,${0.85 * Math.min(1, inShaft)})`; ctx.fillRect(x - 1, y - 1.8, 2, 2); } }
+        const s = 0.06 + d * d * 0.2;
+        if (s < 0.12) { ctx.fillStyle = `rgba(36,24,16,${0.4 + 0.3 * d})`; ctx.fillRect(x - 1.2, y - 0.8, 2.6 + d * 1.5, 1.7 + d);
+            if (inShaft > 0.15 && (i + Math.floor(t * 30)) % 3 !== 0) { const a = Math.min(1, inShaft * 1.4); ctx.fillStyle = `rgba(255,236,180,${0.9 * a})`; ctx.fillRect(x - 1.5, y - 2, 3.2, 3.2);
+                ctx.fillStyle = `rgba(255,220,150,${0.22 * a})`; ctx.fillRect(x - 4, y - 4.5, 8, 8); } }
         else GF.gnatAt(ctx, x, y, s, (i & 1) ? 1 : -1, t, i, 1);
     }
 };
 GF.heads3 = function (ctx, t, heads) {
     for (const [hx, hy, R, n, sd] of heads) for (let i = 0; i < n; i++) {
         const [bx, by] = GF.brown(i, t * 1.6, sd, R), a = t * (2 + hash(i + sd) * 3) + i * 2.4;
-        GF.gnatAt(ctx, hx + bx + Math.cos(a) * R * 0.6, hy + by + Math.sin(a * 1.3) * R * 0.4, 0.09 + hash(i * 3 + sd) * 0.12, Math.cos(a) > 0 ? 1 : -1, t, i, 0);
+        GF.gnatAt(ctx, hx + bx + Math.cos(a) * R * 0.6, hy + by + Math.sin(a * 1.3) * R * 0.4, 0.15 + hash(i * 3 + sd) * 0.16, Math.cos(a) > 0 ? 1 : -1, t, i, 0);
     }
 };
 // the thrown dust: a fistful of grains that only falls (no life in it)
@@ -545,9 +546,9 @@ GF.toss = function (ctx, t, t0, x0, y0) {
     for (let i = 0; i < 70; i++) {
         const h = n => hash(i * 3.71 + n * 0.93 + 9), vx = 260 + h(1) * 420, vy = -380 - h(2) * 300, dr = 1 + h(3) * 1.4;
         const x = x0 + vx * u / (1 + u * 2.2 * dr), y = y0 + vy * u / (1 + u * 1.5) + 900 * u * u * (0.6 + 0.4 * h(4));
-        ctx.fillStyle = `rgba(200,160,110,${(1 - u / 1.2) * (0.6 + 0.4 * h(5))})`; ctx.fillRect(x, y, 2.5 + h(6) * 2, 2.5 + h(6) * 2);
+        ctx.fillStyle = `rgba(232,196,140,${(1 - u / 1.2) * (0.7 + 0.3 * h(5))})`; const z = 4 + h(6) * 4; ctx.fillRect(x, y, z, z);
     }
-    const g = 1 - u / 1.2; ctx.globalAlpha = 0.5 * g; W4.dust(ctx, x0 + 120, y0 - 40 + u * 140, 0.9, t, t0, 77, '#c8a878', { n: 10, life: 1.2, spread: 0.9 });
+    const g = 1 - u / 1.2; ctx.globalAlpha = 0.8 * g; W4.dust(ctx, x0 + 120, y0 - 40 + u * 160, 1.6, t, t0, 77, '#e0c090', { n: 16, life: 1.2, spread: 1.2 });
     ctx.restore();
 };
 GF.shotG3 = function (ctx, t, lt) {
