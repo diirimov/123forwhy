@@ -877,7 +877,8 @@ LC.perched = function (ctx, t, boxes, n, t0, seed, o = {}) {
 // shielding (not a dance): shoulders up, the body turned away from the swarm (it comes from the left), the head down and
 // away, the near forearm up across the face, the other hand pulled in to the chest
 LC.shield = (o = {}) => ({ fd: o.fd || 1, yaw: o.yaw ?? 0.3, x: o.x || 0, lean: 0.12, bend: 0.22, hipY: o.hipY ?? -424, shrug: 0.9,
-    armL: { w: K => P4.add(K.face.eye, [-46, 6]), hand: 'cover', bend: 1, front: true, ha: 0.2 }, armR: { w: K => P4.add(K.S.shR, [-60, 160]), hand: 'fist', bend: -1, front: true },
+    // both hands up over the ducked head, elbows forward (one forearm across the face with a hand at the waist read as a dance pose)
+    armL: { w: K => P4.add(K.face.brow, [-54, -52]), hand: 'cover', bend: -1, front: true, ha: 0.3 }, armR: { w: K => P4.add(K.face.brow, [46, -70]), hand: 'cover', bend: 1, front: true, ha: -0.3 },
     legL: { f: [-56, 0] }, legR: { f: [70, 0] }, head: { dy: 8, ex: { yaw: 0.45, squint: 1, browIn: 1, browDown: 0.3, jaw: 0.12, frown: 1, pitch: 0.28, lookX: 0.5, lookY: 0.4 } } });
 LC.lookUp = (o = {}) => ({ fd: o.fd || 1, yaw: o.yaw ?? -0.1, x: o.x || 0, lean: -0.08, hipY: -440, shrug: 0.3, armL: { w: [-110, -440], hand: 'relax', bend: 1 }, armR: { w: [110, -440], hand: 'relax', bend: -1 },
     legL: { f: [-50, 0] }, legR: { f: [56, 0] }, head: { ex: { yaw: -0.25, wide: 0.9, browUp: 1, browIn: 0.6, jaw: 0.25, frown: 0.7, pitch: -0.25, lookX: -0.4, lookY: -0.8 } } });
@@ -890,7 +891,8 @@ LC.manPF4 = function (tt) {
 LC.momPF4 = (cx, cy) => function (tt) {
     // she turns her back to the swarm and gathers the boy in: one hand over his head, the other arm round his back
     const sh = LC.shield({ yaw: 0.4, hipY: -432 });
-    const wrap = { fd: 1, yaw: 0.45, lean: 0.24, bend: 0.26, hipY: -430, shrug: 0.8, armL: { w: [cx + 40, cy + 150], hand: 'cover', bend: 1, front: true, ha: 0.3 }, armR: { w: [cx + 110, cy + 120], hand: 'cup', bend: -1, front: true },
+    // (the boy hunches lower than his standing head height: her hands go to his ducked head and his back, below her chest)
+    const wrap = { fd: 1, yaw: 0.45, lean: 0.24, bend: 0.26, hipY: -430, shrug: 0.8, armL: { w: [cx + 40, cy + 190], hand: 'cover', bend: 1, front: true, ha: 0.3 }, armR: { w: [cx + 120, cy + 270], hand: 'cup', bend: -1, front: true },
         legL: { f: [-50, 0] }, legR: { f: [70, 0] }, head: { dy: 6, ex: { yaw: 0.45, squint: 0.9, browIn: 1, frown: 1, jaw: 0.08, pitch: 0.36, lookX: 0.2, lookY: 0.7 } } };
     return HU.seq([[42.90, LC.lookUp({ yaw: 0.1 })], [42.985, LC.lookUp({ yaw: 0.1 })], [43.07, sh], [43.22, sh], [43.42, wrap]], tt);
 };
