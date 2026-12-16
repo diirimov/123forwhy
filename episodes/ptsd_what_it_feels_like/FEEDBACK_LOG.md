@@ -95,3 +95,22 @@ breathing, sweat at the temple, tightening shoulders, rapid heartbeat, trouble f
 stress-response sequence; captions "His heart starts racing." / "His body prepares for danger." / "Even though
 he's safe."). 22–38 s THE MAIN FLASHBACK, "THIS IS THE VISUAL CENTERPIECE OF THE ENTIRE" — the pasted brief ends
 here, mid-sentence; the rest is still to come.
+
+## 2026-12-16 — 0-22 s V3 progress render reviewed: "The direction is APPROVED."
+User: "I genuinely like the new music, visual identity, emotional atmosphere and storytelling. Keep the selected Haunted
+Dance soundtrack. Continue directly to the complete 62–65 second film. Do not stop for another preview."
+Targeted improvements: (1) 4–7 s shorten the solo soldier moment; "a small, genuine human interaction. Make us
+emotionally care about their friendship." (2) 9–10 s "Both characters currently raise their arms almost identically.
+Introduce independent reaction timing, different poses, body weight, momentum and natural secondary motion." (3)
+"Preserve the beautiful reaching-hands transition. Strengthen the visual connection between the red wristband and the
+red balloon fragment." (4) 17–19 s anatomy: "Keep the torso large, detailed and cinematic. Remove tiny unreadable
+labels. Synchronize the heartbeat and nervous system animation with the musical rhythm." (5) "Check spatial continuity
+between the father, daughter and birthday table around 20–21s." (6) "Preserve the eye reflection transition at 22s.
+It is excellent."
+Remaining film: the flashback is "the visual and musical peak of the entire episode"; intercut party and battlefield
+with match cuts (candles ↔ distant fire, confetti ↔ falling ash, red balloon ribbon ↔ the friend's red wristband, his
+daughter's hand ↔ his lost friend's hand); "a warm memory of the two friends laughing together before returning to the
+traumatic memory". "Make the ending emotionally powerful and human. His daughter helps him reconnect with the present.
+Avoid implying that a single hug cures PTSD." Narration only in the opening; readable English captions throughout.
+Quality bar: Kuru V2 and Tetanus. "Review the complete rendered film, fix visible defects and deliver the final
+1080x1920, 60 FPS version."
