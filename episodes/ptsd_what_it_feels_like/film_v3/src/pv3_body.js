@@ -246,7 +246,7 @@ shot(PV3_T.temple, PV3_T.anat, (ctx, lt, t, dur) => {
 const PV3_FIG = { cx: 540, cy: 360, s: 0.66 };
 // camera: whole figure -> the head (the alarm) -> down the spine -> the adrenals -> the whole body -> neck and shoulders
 const PV3_ANCAM = (() => { const a = PV3_T.anat, k = (tt, x, y, z) => [tt - a, { x: x - 540, y: y - 960, z, r: 0 }];
-    return [k(PV3_T.anat, 540, 500, 1.9), k(PV3_T.alarm - 0.02, 540, 488, 1.96), k(PV3_T.alarm + 0.32, 540, 470, 1.85), k(PV3_T.spine, 540, 470, 1.9),
+    return [k(PV3_T.anat, 540, 640, 1.92), k(PV3_T.alarm - 0.02, 540, 630, 1.98), k(PV3_T.alarm + 0.32, 540, 610, 2.02), k(PV3_T.spine, 540, 600, 2.04),
         k(PV3_T.adr - 0.03, 540, 880, 1.5), k(PV3_T.flood - 0.04, 540, 900, 1.56), k(PV3_T.flood + 0.3, 540, 880, 1.0), k(PV3_T.tense, 540, 860, 1.02), k(PV3_T.tense + 0.3, 540, 720, 1.24), k(PV3_T.sh, 540, 700, 1.28)]; })();
 const PV3_B3_DAD = [[0, { browIn: 0.85, browUp: 0.45, wide: 0.3, pupil: 0.7, open: 1.16, jaw: 0.08, pallor: 0.34, sweat: 0.6, lookX: -0.05, lookY: 0.1, yaw: -0.05, pitch: 0.04, neck: 0.5 }],
     [PV3_T.tense - PV3_T.anat, { neck: 0.5, press: 0.2 }], [PV3_T.tense - PV3_T.anat + 0.25, { neck: 1, press: 0.7, browIn: 1, jaw: 0.02, pitch: 0.12 }, { shape: 'settle' }]];
@@ -271,7 +271,7 @@ shot(PV3_T.anat, PV3_T.sh, (ctx, lt, t, dur) => {
     const ex = azEx(PV3_B3_DAD, lt, []); ex.spasm = 0.08 + 0.1 * tense;
     const fo = { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.4), t, cx: F0.cx, cy: F0.cy, s: F0.s, breath: br, breathK: 1.8, shrugL: 0.28 + 0.12 * br + 0.6 * tense, shrugR: 0.22 + 0.12 * br + 0.6 * tense, head: { dy: 26 * tense }, twist: 0.07, lean: 0.018,
         // a natural, uneasy stance: weight on one leg (a slight lean and twist), elbows a little bent, hands half closed
-        armL: { hand: [-262, 650 - 8 * br], ang: Math.PI / 2 + 0.22, curl: [0.5, 0.55, 0.6, 0.64], tcurl: 0.4, tang: 0.3, bend: 0.32 }, armR: { hand: [270, 668 - 8 * br], ang: Math.PI / 2 - 0.3, curl: [0.46, 0.52, 0.58, 0.62], tcurl: 0.4, tang: 0.3, bend: -0.3 } };
+        armL: Object.assign({ hand: [-252, 640 - 8 * br], ang: Math.PI / 2 + 0.1, curl: [0.78, 0.82, 0.86, 0.88], tcurl: 0.6, tang: 0.3, spread: -0.12, bend: 0.32 }, {}), armR: Object.assign({ hand: [262, 656 - 8 * br], ang: Math.PI / 2 - 0.12, curl: [0.74, 0.8, 0.84, 0.86], tcurl: 0.6, tang: 0.3, spread: -0.12, bend: -0.3 }, {}) };
     // the figure, drawn once into a buffer: shown as himself below the scan line, as glass above it
     const FB = pooled('pv3fig', W, H), fx = FB.getContext('2d'); const f = stCU(fx, cam, fo);
     // the figure fades out below the hips (the rig's torso is a column there)
@@ -280,6 +280,8 @@ shot(PV3_T.anat, PV3_T.sh, (ctx, lt, t, dur) => {
     if (scan < 1) {
         pv3PartyBg(ctx, cam, t, 'pv3b3bg', { warm: 0.35, blur: 8, depth: 0.35 }); ctx.fillStyle = 'rgba(6,10,18,0.4)'; ctx.fillRect(0, 0, W, H);
         ctx.drawImage(FB, 0, 0);
+        // the party's low light: below the caption the frame falls into shadow (his hands hang there, out of the story)
+        ctx.fillStyle = lg(ctx, 0, 1380, 0, 1640, [[0, 'rgba(4,6,12,0)'], [1, 'rgba(4,6,12,0.97)']]); ctx.fillRect(0, 1380, W, H - 1380);
     }
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, scanY); ctx.clip();
     // the plate: the drained room far behind, deep blue-black, fine ruled lines, a few drifting motes
@@ -327,17 +329,18 @@ const PV3_B4_DAD = [[0, { browIn: 0.9, browUp: 0.35, wide: 0.25, pupil: 0.6, ope
 const PV3_B4_MIA = [[0, { smile: 0.1, browUp: 0.9, browIn: 0.45, open: 1.38, lookX: 0.5, lookY: -0.05, yaw: 0.2, roll: 0.06, jaw: 0.04 }],
     [0.55, { browIn: 0.6, roll: 0.1, lookX: 0.56, pitch: 0.04 }, { shape: 'settle' }], [1.1, { jaw: 0.1, browUp: 1 }]];
 shot(PV3_T.sh, PV3_T.pov, (ctx, lt, t, dur) => {
-    const b = pv3Beat(t), tr = pv3Trem(t, 13), br = pv3Breath(t, 3.0, 17), rise = easeOut(span(t, PV3_T.sh, PV3_T.lock), 2), lock = smooth(span(t, PV3_T.lock - 0.05, PV3_T.lock + 0.1));
-    const c0 = stCam([[0, { x: 20, y: 30, z: 1.0, r: 0 }], [dur, { x: 34, y: 10, z: 1.08, r: 0.004 }]], lt, t, 0), cam = Object.assign({}, c0, { z: c0.z * (1 + pv3Kick(t, 0.007)) });
+    const b = pv3Beat(t), tr = pv3Trem(t, 13), br = pv3Breath(t, 3.0, 17), pre = smooth(span(t, PV3_T.sh, PV3_T.lock - 0.05)), snap = backOut(span(t, PV3_T.lock - 0.02, PV3_T.lock + 0.12)), rise = 0.3 * pre + 0.7 * snap, lock = smooth(span(t, PV3_T.lock - 0.05, PV3_T.lock + 0.1));
+    const c0 = stCam([[0, { x: 20, y: 30, z: 1.0, r: 0 }], [dur, { x: 34, y: 10, z: 1.08, r: 0.004 }]], lt, t, 0), cam = Object.assign({}, c0, { z: c0.z * (1 + pv3Kick(t, 0.007) + 0.012 * pv3Env(t - PV3_T.lock, 0.02, 0.2)) });
     pv3PartyBg(ctx, cam, t, 'pv3b4bg', { warm: 0.78, blur: 7, depth: 0.3, dx: 120, room: { guests: [0, 1] } });
     // Mia, just behind him: worried, looking at him (soft focus)
     soft(ctx, 'pv3b4mia', 3, x => stCU(x, Object.assign({}, cam, { z: 1 + (cam.z - 1) * 0.7 }), { P: PT_MIA, ex: azEx(PV3_B4_MIA, lt, []), Lt: PT_LT.partyR, t, cx: 250, cy: 820, s: 0.72, twist: 0.25, lean: 0.03, breathK: 1,
         armL: { hand: [-170, 640], ang: Math.PI / 2 - 0.05, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: 0.15 }, armR: { hand: [150, 600], ang: Math.PI / 2 + 0.1, curl: [0.4, 0.45, 0.5, 0.5], tcurl: 0.3, tang: 0.4, bend: -0.15 } }));
     glow(ctx, 230, 1150, 500, '#ffb060', 0.14 * bd2Flick(t, 3, 1));
     const ex = azEx(PV3_B4_DAD, lt, []); ex.spasm = 0.1 + 0.12 * tr.k + 0.1 * lock; ex.jaw = (ex.jaw || 0) + 0.06 * br * (1 - lock); ex.shoulders = 0.4 + 0.5 * rise;
-    const sh = 0.1 + 0.85 * rise + 0.04 * tr.x * lock;
+    // the shoulders creep up, then snap up and lock on the tapan (20.308): about 35 px, the neck shortening as the head sinks
+    const sh = 0.05 + 0.28 * pre + 0.62 * snap + 0.04 * tr.x * lock;
     stCU(ctx, cam, { P: PT_DAD, ex, Lt: ptLt(PT_LT.party, PT_LT.numb, 0.35 + 0.25 * lock), t, cx: 700 + tr.x * 2, cy: 640 + tr.y, s: 1.32, twist: 0.28, lean: -0.015, armL: null, armR: null,
-        breath: br * (1 - 0.6 * lock), breathK: 1.6, shrugL: sh, shrugR: sh * 0.92, head: { dy: 30 * rise } });
+        breath: br * (1 - 0.6 * lock), breathK: 1.6, shrugL: sh, shrugR: sh * 0.92, head: { dy: 6 * pre + 16 * snap } });
     ctx.fillStyle = `rgba(6,10,20,${0.12 + 0.18 * lock})`; ctx.fillRect(0, 0, W, H);
     vignette(ctx, 0.15 + 0.35 * b, '50,0,4');
 }, { post: { grade: t => `rgba(${Math.round(lerp(200, 130, smooth(span(t, PV3_T.sh, PV3_T.pov))))},${150},${Math.round(lerp(130, 180, smooth(span(t, PV3_T.sh, PV3_T.pov))))},0.24)`, vig: 0.92, grain: 0.075, bloom: 0.1 }, name: 'B4 his shoulders rise and lock; Mia behind him' });
@@ -369,8 +372,10 @@ const PV3_B6_DAD = [[0, { browIn: 0.9, browUp: 0.8, wide: 0.55, pupil: 1, open: 
 shot(PV3_T.hit2, PV3_T.end, (ctx, lt, t, dur) => {
     const u = lt / dur, dive = easeIn(span(lt, dur - 0.34, dur), 3), b = pv3Beat(t), tr = pv3Trem(t, 19);
     const S = 1.92, eyeX = 585 + 64 * S * 1.02, eyeY = 842;
-    const z = lerp(2.7, 3.2, smooth(u)) + dive * 14;
-    const lift = 250 * (1 - dive), cam = { x: eyeX - 540 + tr.x * 0.6, y: eyeY - 960 + lift / z + tr.y * 0.5, z: z * (1 + 0.02 * b), r: 0.01 };
+    // a close-up of his eyes at the rig's own scale (as the opening's A3): the eyes high in the frame, the beard above the
+    // caption band; a slow push, then the fall into his left pupil (screen right) on the last 0.34 s
+    const z = lerp(1.62, 1.8, smooth(u)) + dive * 16;
+    const lift = 410 * (1 - dive), cam = { x: eyeX - 540 - 118 * (1 - dive) + tr.x * 0.6, y: eyeY - 960 + lift / z + tr.y * 0.5, z: z * (1 + 0.015 * b), r: 0.006 };
     pv3PartyBg(ctx, cam, t, 'pv3b6bg', { warm: 0.1, blur: 7, depth: 0.35 }); ctx.fillStyle = 'rgba(4,8,16,0.5)'; ctx.fillRect(0, 0, W, H);
     const ex = azEx(PV3_B6_DAD, lt, []); ex.spasm = 0.06;
     const war = 0.6 + 0.4 * smooth(span(lt, 0, 0.2));
@@ -391,10 +396,11 @@ shot(PV3_T.hit2, PV3_T.end, (ctx, lt, t, dur) => {
         // this section owns the text from 14.769 to 22.154: an earlier caption that would still be on screen here (the
         // opening's own copy of "His heart starts racing.") gives way to these three
         // (if the opening already brings "His heart..." in on its last shot, this caption keeps that entry time)
+        // the last one clears before the fall into the eye (21.81), so no text sits over his mouth as the face grows
         let heart0 = 14.93;
         for (let i = CAPS.length - 1; i >= 0; i--) { const c = CAPS[i]; if (c.t1 > PV3_T.a + 0.05 && c.t0 < PV3_T.end) { if (c.lines.join(' ').includes('heart') && c.t0 > 13.3 && c.t0 < heart0) heart0 = c.t0; CAPS.splice(i, 1); } }
         cap(heart0, 17.05, ['His heart', 'starts racing.'], ['heart', 'racing'], { hlCol: '#ff5a46' });
-        cap(17.2, 19.33, ['His body prepares', 'for danger.'], ['danger'], { hlCol: '#ff5a46' });
-        cap(19.52, 22.1, ['Even though', 'he\'s safe.'], ['safe'], { hlCol: '#f2c063' });
+        cap(17.16, 19.27, ['His body prepares', 'for danger.'], ['danger'], { hlCol: '#ff5a46' });
+        cap(19.52, 21.8, ['Even though', 'he\'s safe.'], ['safe'], { hlCol: '#f2c063' });
     };
 }

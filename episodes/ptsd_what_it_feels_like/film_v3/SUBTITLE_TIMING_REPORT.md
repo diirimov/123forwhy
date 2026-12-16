@@ -10,7 +10,7 @@
 | 4 |  | 7.00 | 9.12 | 2.12 | 2 | 6 | 34 | 16.0 | 0.09 | They promised to go home together. | fast>15cps |
 | 5 |  | 11.20 | 13.72 | 2.52 | 1 | 4 | 19 | 7.5 | 2.08 | Only one came home. | slow<8cps |
 | 6 |  | 14.93 | 17.05 | 2.12 | 2 | 4 | 24 | 11.3 | 1.21 | His heart starts racing. | ok |
-| 7 |  | 17.20 | 19.33 | 2.13 | 2 | 5 | 29 | 13.6 | 0.15 | His body prepares for danger. | ok |
-| 8 |  | 19.52 | 22.10 | 2.58 | 2 | 4 | 22 | 8.5 | 0.19 | Even though he's safe. | ok |
+| 7 |  | 17.16 | 19.27 | 2.11 | 2 | 5 | 29 | 13.7 | 0.11 | His body prepares for danger. | ok |
+| 8 |  | 19.52 | 21.80 | 2.28 | 2 | 4 | 22 | 9.6 | 0.25 | Even though he's safe. | ok |
 
 3 caption(s) with issues.

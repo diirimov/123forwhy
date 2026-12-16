@@ -5,5 +5,5 @@ n,section,in,out,dur,lines,words,chars,cps,gap,text,issues
 4,,7.000,9.120,2.120,2,6,34,16.04,0.090,"They promised to go home together.","fast>15cps"
 5,,11.200,13.720,2.520,1,4,19,7.54,2.080,"Only one came home.","slow<8cps"
 6,,14.930,17.050,2.120,2,4,24,11.32,1.210,"His heart starts racing.",""
-7,,17.200,19.330,2.130,2,5,29,13.62,0.150,"His body prepares for danger.",""
-8,,19.520,22.100,2.580,2,4,22,8.53,0.190,"Even though he's safe.",""
+7,,17.160,19.270,2.110,2,5,29,13.74,0.110,"His body prepares for danger.",""
+8,,19.520,21.800,2.280,2,4,22,9.65,0.250,"Even though he's safe.",""

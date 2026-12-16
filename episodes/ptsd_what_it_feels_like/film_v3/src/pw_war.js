@@ -1284,12 +1284,24 @@ function pwShockLayer(ctx, t, tau, L, o = {}) {
     for (let i = 0; i < n; i++) { const h1 = hash(i * 3.1 + L.seed), p = edge[i], q = edge[i + 1], w = (0.55 + 0.4 * h1) * hM * s * 0.75, ph = tw * L.roll * 0.4 + h1 * TAU;
         const x = lerp(p[0], q[0], 0.5) + Math.cos(ph) * w * 0.12, y = lerp(p[1], yb, 0.45 + 0.2 * h1) + Math.sin(ph) * w * 0.1;
         ctx.globalAlpha = born * 0.85; ctx.drawImage(pwWarBillow((i + L.seed) % 4, L.pal[1], L.pal[2], L.pal[2]), x - w / 2, y - w * 0.4, w, w * 0.8); }
-    // the edge: big lobes rolling forward (each turns on a small orbit: the top comes toward us), lit from behind early
-    const hotK = L.hot * Math.exp(-tau / 0.35);
-    for (let k = 0; k < 2; k++) for (let i = 0; i <= n; i++) { if ((i + k) % 2) continue; const p = edge[i], h1 = hash(i * 5.7 + L.seed * 1.3), h2 = hash(i * 2.3 + L.seed), w = (0.42 + 0.34 * h1) * hM * s * (k ? 0.8 : 1.05);
-        const ph = -tw * L.roll + h2 * TAU, x = p[0] + Math.cos(ph) * w * 0.14, y = p[1] + w * 0.06 + Math.sin(ph) * w * 0.1;
-        ctx.globalAlpha = born; ctx.drawImage(pwWarBillow((i + k + L.seed) % 4, L.pal[0], L.pal[1], L.pal[2], w > 420 ? 1 : 0), x - w / 2, y - w * 0.42, w, w * 0.84);
-        if (hotK > 0.03) { ctx.globalAlpha = clamp(hotK * born * 0.8); ctx.drawImage(pwWarBillow((i + k + L.seed) % 4, '#ffd8a0', '#e88a48', '#8a3c20'), x - w / 2, y - w * 0.42, w, w * 0.84); } }
+    // the edge: rolling forms of very different sizes - big, dark, slow ones low down, smaller lighter ones riding on
+    // top - each turning on its own orbit (the top comes toward us), mirrored and squashed at random so no two repeat
+    const hotK = L.hot * Math.exp(-tau / 0.35), m = n * 3;
+    for (let j = 0; j < m; j++) { const h1 = hash(j * 5.7 + L.seed * 1.3), h2 = hash(j * 2.3 + L.seed), h3 = hash(j * 8.9 + L.seed * 0.7), lay = j % 3;   // 0 base, 1 middle, 2 top
+        if (h3 < 0.18) continue;
+        const u = clamp((j + 0.5) / m + (h1 - 0.5) * 0.08), fi = u * n, i = Math.min(n - 1, Math.floor(fi)), f = fi - i, p = [lerp(edge[i][0], edge[i + 1][0], f), lerp(edge[i][1], edge[i + 1][1], f), lerp(edge[i][2], edge[i + 1][2], f)];
+        const sz = [1.05 + 0.5 * h1, 0.55 + 0.4 * h1, 0.22 + 0.3 * h1][lay], w = sz * hM * s * 0.55, ph = -tw * L.roll * (1.3 - 0.35 * lay) * (0.8 + 0.4 * h2) + h2 * TAU;
+        const x = p[0] + Math.cos(ph) * w * 0.14, y = p[1] + [0.55, 0.12, -0.12][lay] * p[2] + Math.sin(ph) * w * 0.1, pal = lay === 0 ? [L.pal[1], L.pal[2], L.body] : lay === 1 ? L.pal : [L.pal[0], L.pal[0], L.pal[1]];
+        ctx.save(); ctx.translate(x, y); ctx.scale(h2 < 0.5 ? -1 : 1, 0.72 + 0.3 * h3); ctx.globalAlpha = born * (lay === 2 ? 0.85 : 1);
+        ctx.drawImage(pwWarBillow((j * 7 + L.seed) % 4, pal[0], pal[1], pal[2], w > 420 ? 1 : 0), -w / 2, -w * 0.42, w, w * 0.84);
+        if (hotK > 0.03 && lay > 0) { ctx.globalAlpha = clamp(hotK * born * 0.75); ctx.drawImage(pwWarBillow((j * 7 + L.seed) % 4, '#ffd8a0', '#e88a48', '#8a3c20'), -w / 2, -w * 0.42, w, w * 0.84); }
+        ctx.restore(); }
+    // back-light: the bright sky (and the flash, early) rims the top of the wall
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i <= n; i++) { const p = edge[i], r = p[2] * 0.5; ctx.globalAlpha = born * (0.16 + 0.5 * hotK); ctx.fillStyle = pwWarRg(ctx, p[0], p[1] - r * 0.15, r, [[0, hotK > 0.1 ? '#ffc890' : '#e8dcc0'], [1, 'rgba(0,0,0,0)']]); ctx.beginPath(); ctx.ellipse(p[0], p[1] - r * 0.15, r, r * 0.35, 0, 0, TAU); ctx.fill(); }
+    ctx.restore();
+    // the dense dark base
+    ctx.globalAlpha = born * 0.55; ctx.fillStyle = pwWarLg(ctx, 0, yb - hM * s * 0.35, 0, yb + 0.2 * s, [[0, col(L.pal[2], 0)], [1, col('#2a241e', 0.9)]]); ctx.fillRect(edge[0][0] - 0.6 * s, yb - hM * s * 0.35, edge[n][0] - edge[0][0] + 1.2 * s, hM * s * 0.35 + 0.25 * s);
     // the boiling top: small lobes born on the edge, rising, curling back over and sinking into it
     for (let i = 0; i < n * 2; i++) { const h1 = hash(i * 7.3 + L.seed * 2.1), rate = 1.6 + 1.4 * h1, ph = pwWarWrap(tau * rate + h1 * 7, 1), j = Math.floor(h1 * n), p = edge[j], q = edge[j + 1], u = hash(i * 1.9 + 4);
         const bx = lerp(p[0], q[0], u), by = lerp(p[1], q[1], u), w = hM * s * (0.12 + 0.12 * hash(i * 4.1)) * (0.6 + 0.6 * Math.sin(ph * Math.PI)), rise = Math.sin(ph * Math.PI) * hM * s * 0.16, back = (ph - 0.5) * hM * s * 0.1 * (j < n / 2 ? -1 : 1);
