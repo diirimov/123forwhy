@@ -99,16 +99,20 @@ function pv4bTwoShot(ctx, cam, t, o) {
 shot(PE_T.hold, PV4B_T.crown, (ctx, lt, t, dur) => {
     const u = lt / dur, warm = 1, cam = stCam([[0, { x: -470, y: 150, z: 1.28, r: 0 }], [dur, { x: -450, y: 140, z: 1.36, r: 0 }]], lt, t, 0.002);
     pv3PartyBg(ctx, cam, t, 'pe11bg', { warm, blur: 7, depth: 0.5, dy: -300, room: { guests: [0, 1, 2] } });
-    const open = peSt(lt, 0.0, 0.72), grip = peSt(lt, 0.62, 1.2);
+    const open = peSt(lt, 0.0, 0.72), grip = peSt(lt, 0.62, 1.0);
+    // (an insert of hands: no faces here. The life is in the hands: his slow breath lifts the frame a little, her hand
+    // settles its weight and gives one small squeeze, then lets go and leaves upward - on its way to her crown in E12)
+    const br = Math.sin(lt * 2.7 + 0.6), sqz = peEnv(lt - 0.86, 0.08, 0.2), away = easeInOut(pv4bLin(lt, 1.1, dur + 0.04), 2), shift = pv4bSt(lt, 0.3, 0.9);
+    cam.y += 2.5 * br; cam.z += 0.002 * br;
     layer(ctx, cam, 1, () => {
         ptPovTable(ctx, t, { warm, far: 560, plateDx: 2000, edge: 2600 });
         const V = azbView(pwR3Cam());
-        const { Sd } = peDadFist(V, t, lerp(0.42, 0.08, open), (0.55 - 0.35 * u) * (0.5 + 1.2 * pv3hTrem(t)));
+        const { Sd } = peDadFist(V, t, lerp(0.42, 0.08, open) + 0.06 * sqz, (0.55 - 0.35 * u) * (0.5 + 1.2 * pv3hTrem(t)));
         const pc = V.P([14, 0, 8]); ctx.save(); ctx.translate(pc[0], pc[1]); ctx.scale(1, 0.62); ptBalloonScrap(ctx, 0, 0, 1.2 * pc[3] / V.s); ctx.restore();
         peDadHand(ctx, V, Sd, t, 0.25, 0);
         // her hand slides from the back of his hand down between his fingers; his fingers close a little round it
-        const K = Sd.PL.m([6.2, 0, 2.4]), a = h3.add(K, [6.2, 1.2, 0.6]), b = h3.add(K, [9.5, 0.8, 1.6]), W0 = h3.lerp(a, b, open);
-        peMiaHand(ctx, V, W0, { flex: lerp(0.42, 0.62, grip), ext: lerp(-0.35, -0.2, open), yaw: lerp(-0.1, 0.1, open), roll: 0.05, elbow: h3.add(W0, [44, 16, -12]), shadow: false });
+        const K = Sd.PL.m([6.2, 0, 2.4]), a = h3.add(K, [6.2, 1.2, 0.6]), b = h3.add(K, [9.5, 0.8, 1.6]), W0 = h3.add(h3.lerp(a, b, open), [5.5 * away, 4.2 * away + 0.12 * br, -1.5 * away]);
+        peMiaHand(ctx, V, W0, { flex: lerp(0.42, 0.62, grip) + 0.1 * sqz - 0.3 * away, ext: lerp(-0.35, -0.2, open) - 0.1 * sqz + 0.15 * away, yaw: lerp(-0.1, 0.1, open) + 0.05 * shift, roll: 0.05 + 0.08 * shift - 0.06 * away, elbow: h3.add(W0, [44, 16 + 3 * away, -12]), shadow: false, skin: PV4B_KID_SKIN3, rim: '#ffcf9c' });
     });
     bd2Light(ctx, '#c8a888', [{ x: 420, y: 430, r: 1300, c: '#ffc078', k: 0.7 * bd2Flick(t, 5, 0.7) }, { x: 700, y: 1000, r: 800, c: '#ffd8b0', k: 0.3 }], { bloom: false });
 }, { post: { grade: t => peGrade(t, 0.24), vig: 0.92, grain: 0.07, bloom: 0.12 }, name: 'E11 their hands; the wristband; his other hand still trembles' });
@@ -270,7 +274,7 @@ shot(PE_T.wide, PE_T.tag, (ctx, lt, t, dur) => {
 //             ends up and over and cross them on top            0.40-0.55 the tuck: a half knot
 //   0.55-0.92 she pulls it snug (the loop closes on the wrist, the skin dimples, the cuff creases, his hand gives a little)
 //   0.92-1.30 back in to the knot; two loops grow between her fingers     1.30-1.45 the bow is pulled tight
-//   1.45-1.85 she lets go; her near hand slips into his, under the palm; his fingers and thumb close gently over hers
+//   1.43-1.85 she lets go; her near hand comes down to rest on the back of his; his fingers close a little under it
 //             (still a slight tremor)
 function peRibbon(ctx, pts, w, a = 1) {
     if (pts.length < 2) return;
@@ -314,8 +318,8 @@ shot(PE_T.tag, PE_T.fin, (ctx, lt, t, dur) => {
     const cam = stCam([[0, { x: -568, y: 150, z: 1.2, r: 0 }], [dur, { x: -560, y: 156, z: 1.26, r: 0 }]], lt, t, 0.002);
     pv3PartyBg(ctx, cam, t, 'pe14bg', { warm: 1, blur: 8, depth: 0.5, dy: -300, room: { guests: [0, 1, 2] } });
     const wrap = easeInOut(pv4bLin(lt, -0.06, 0.4), 2), tuck = pv4bSt(lt, 0.4, 0.55), pull = easeOut(pv4bLin(lt, 0.55, 0.9), 2.5), back = pv4bSt(lt, 0.92, 1.06);
-    const loop = easeInOut(pv4bLin(lt, 1.04, 1.3), 2), setb = easeOut(pv4bLin(lt, 1.3, 1.42), 2), rel = pv4bSt(lt, 1.45, 1.62), slide = easeInOut(pv4bLin(lt, 1.6, 1.8), 2), close = pv4bSt(lt, 1.66, 1.84);
-    const tugP = peEnv(lt - 0.86, 0.02, 0.16) + 0.6 * peEnv(lt - 1.38, 0.02, 0.12), under = lt >= 1.6;
+    const loop = easeInOut(pv4bLin(lt, 1.04, 1.3), 2), setb = easeOut(pv4bLin(lt, 1.3, 1.42), 2), rel = pv4bSt(lt, 1.43, 1.56), slide = easeInOut(pv4bLin(lt, 1.5, 1.7), 2), close = pv4bSt(lt, 1.64, 1.84);
+    const tugP = peEnv(lt - 0.86, 0.02, 0.16) + 0.6 * peEnv(lt - 1.38, 0.02, 0.12), under = false;
     layer(ctx, cam, 1, () => {
         ptPovTable(ctx, t, { warm: 1, far: 560, plateDx: 2000, edge: 2600 });
         const V = azbView(pwR3Cam()), { Sd } = peDadFist(V, t, 0.06 + 0.2 * close, (0.16 + 0.3 * tugP) * (0.5 + pv3hTrem(t)));
@@ -335,10 +339,10 @@ shot(PE_T.tag, PE_T.fin, (ctx, lt, t, dur) => {
         const G = 2.5 * loop * (1 + 0.16 * setb), dA = h3.nm(h3.add(h3.add([0, 0, 0], d, 0.86), u, 0.5)), dB = h3.nm(h3.add(h3.add([0, 0, 0], d, -0.86), u, 0.42)), TA = h3.add(K, dA, G), TB = h3.add(K, dB, G);
         const toLoop = pv4bSt(lt, 1.04, 1.14); PA = h3.lerp(PA, TA, toLoop); PB = h3.lerp(PB, TB, toLoop);
         // letting go: the far hand lifts away; the near hand comes round to the thumb side of his hand and slips in under the palm
-        const PAf = h3.add(h3.add(h3.add(PA, sN, -2.6), u, 2.2), d, -1.5), mid = h3.add(h3.add(h3.add(K, sN, 7.5), u, -0.5), d, -5.5), Q = Sd.PL.m([6.2, 0.6, -1.7]);
+        const PAf = h3.add(h3.add(h3.add(PA, sN, -2.6), u, 2.2), d, -1.5), mid = h3.add(h3.add(h3.add(K, sN, 1.0), u, 3.4), d, -4.5), Q = Sd.PL.m([5.0, -2.4, 1.5]);
         const PAx = h3.lerp(PA, PAf, rel), PBx = h3.lerp(h3.lerp(PB, mid, rel), Q, slide);
         const poseA = pv4bPose(PV4B_PINCH, PV4B_OPEN, 0.8 * rel + 0.25 * (1 - wrap) * 0), poseB = pv4bPose(PV4B_PINCH, PV4B_OPEN, rel);
-        const handB = () => pv4bKidHand(ctx, V, PBx, Object.assign({ yaw: Math.PI / 2 + lerp(0.55, 0.9, rel), ext: lerp(-0.3, -0.05, rel), roll: lerp(-0.25, 0, rel), mirror: true, elbow: [lerp(15, 20, slide), lerp(16, 6, slide), lerp(-17, 22, slide)], seed: 43, byTip: rel > 0.5, shadowK: 0.4 }, poseB));
+        const handB = () => pv4bKidHand(ctx, V, PBx, Object.assign({ yaw: Math.PI / 2 + lerp(0.55, 0.9, rel), ext: lerp(-0.3, -0.05, rel), roll: lerp(-0.25, 0, rel), mirror: true, elbow: [lerp(15, 19, slide), 16, -17], seed: 43, byTip: rel > 0.5, shadowK: 0.4 }, poseB));
         if (under) handB();
         peDadHand(ctx, V, Sd, t, 0.2);
         // the skin dimples either side of the ribbon and the cuff creases when it is pulled
@@ -383,46 +387,29 @@ shot(PE_T.tag, PE_T.fin, (ctx, lt, t, dur) => {
 // time-driven thing (flicker, guests, kick zoom, the life layer) continues into frame 0, and the pose, the camera and the
 // expression blend into A1's own at tau = 0
 const PE_E15_DAD = [[0, { smile: 0.3, cheek: 0.25, squint: 0.2, browUp: 0.5, browIn: 0.18, lookX: -0.4, lookY: 0.2, yaw: -0.2, roll: -0.05, pitch: 0.05, tear: 0.4, stream: 0.3, jaw: 0.02 }],
-    [0.4, { lookY: 0.5, lookX: -0.5, pitch: 0.26, roll: -0.13, yaw: -0.24, browUp: 0.55, smile: 0.34, squint: 0.26 }, { shape: 'settle' }],     // he bows his head to her
-    [0.84, { lookY: 0.5, lookX: -0.5, pitch: 0.27, roll: -0.13, yaw: -0.24, browUp: 0.6, smile: 0.36, squint: 0.24 }],
-    [1.2, { lookY: 0.42, lookX: -0.5, pitch: 0.1, browUp: 0.42, browIn: 0.15, smile: 0.36, cheek: 0.3, jaw: 0.03, squint: 0.16, roll: -0.07, yaw: -0.18, tear: 0.15, stream: 0.0 }, { shape: 'slow' }]];
-// The crown goes back to her ON SCREEN: the shot opens with it on his head; he bows his head toward her (0.05-0.4); her two
-// small hands come up from the lower left (0.12-0.56), take it by its band (0.56-0.66), lift it off (0.66-0.84: his hair
-// springs back) and carry it down and out to her (0.8-1.16); his head comes back up and he smiles down at her
-function pv4bKidArm(ctx, x, y, ang, o) {     // a side-view child's hand at (x, y) (the wrist), fingers along ang, with her yellow sleeve behind it
-    const s = o.s, bx = x - Math.cos(ang + (o.bend || 0)) * 900 * s, by = y - Math.sin(ang + (o.bend || 0)) * 900 * s, cx = x - Math.cos(ang) * 30 * s, cy = y - Math.sin(ang) * 30 * s;
-    pwSleeve(ctx, PT_MIA.sleeve, cx, cy, 44 * s, bx, by, 62 * s, -1, { cuff: true, seed: o.seed || 41, dust: 0 });
-    b5Hand(ctx, { x, y, ang, s: s * 0.56, flip: o.flip, skin: PT_SKIN_KID, curl: o.curl, tcurl: o.tcurl ?? 0.3, tang: o.tang ?? 0.7, spread: o.spread ?? 0.05 });
-}
+    [0.5, { lookY: -0.1, lookX: -0.5, pitch: 0.0, browUp: 0.55, smile: 0.32 }, { shape: 'settle' }],
+    [1.0, { lookY: 0.42, lookX: -0.5, pitch: 0.1, browUp: 0.42, browIn: 0.15, smile: 0.36, cheek: 0.3, jaw: 0.03, squint: 0.16, roll: -0.07, yaw: -0.18, tear: 0.15, stream: 0.0 }, { shape: 'slow' }]];
+// He keeps the crown: it is on his head through the whole shot and leaves only inside the blend into A1, fading with the
+// outgoing image over the whole blend (0.66 s, lt 1.186-1.846 = 63.955-64.615 s; alpha = 1 - w, eased, no pop)
 shot(PE_T.fin, PE_T.end + 0.5, (ctx, lt, t, dur) => {
     const tau = t - PE_T.end, D = PE_T.end - PE_T.fin, w = smooth(peSt(lt, D - 0.66, D));
     const c1 = stCam([[0, { x: -10, y: 160, z: 0.9, r: 0.004 }], [D, { x: 4, y: 130, z: 0.95, r: -0.004 }]], lt, tau, 0.004), c0 = stCam([[0, { x: 10, y: 0, z: 1.06, r: -0.006 }], [0.9, { x: -6, y: 6, z: 1.13, r: 0 }]], tau, tau, 0.004);
     const cam = { x: lerp(c1.x, c0.x, w), y: lerp(c1.y, c0.y, w), z: lerp(c1.z, c0.z, w), r: lerp(c1.r, c0.r, w) };
     ptPartyBg(ctx, cam, tau, 'a1bg');
-    const e1 = peEx(PE_E15_DAD, lt, [0.74]), e0 = azEx(PT_A1_DAD, tau, []), ex = {};
+    const e1 = peEx(PE_E15_DAD, lt, [0.34]), e0 = azEx(PT_A1_DAD, tau, []), ex = {};
     for (const k of new Set([...Object.keys(e1), ...Object.keys(e0)])) { const a = e1[k] ?? TT_EX0[k] ?? 0, b = e0[k] ?? TT_EX0[k] ?? 0; ex[k] = typeof a === 'number' && typeof b === 'number' ? lerp(a, b, w) : (w > 0.5 ? b : a); }
     const cf = bd2Flick(tau, 3, 1), Lt = Object.assign({}, PT_LT.party, { k: PT_LT.party.k * (0.96 + 0.06 * (cf - 1) * 6) });
-    const bow = easeInOut(pv4bLin(lt, 0.05, 0.4), 2) * (1 - easeInOut(pv4bLin(lt, 0.86, 1.19), 2)), reach = easeOut(pv4bLin(lt, 0.12, 0.56), 2), grip = pv4bSt(lt, 0.54, 0.66), u1 = easeInOut(pv4bLin(lt, 0.66, 0.86), 2), u2 = Math.pow(pv4bLin(lt, 0.8, 1.16), 1.7), gone = lt > 1.17;
-    ex.bob = (ex.bob || 0) + 0.5 * pv4bRing(lt, 0.7, 16, 6) * (1 - w); ex.hairLag = (ex.hairLag || 0) + 0.6 * pv4bRing(lt, 0.7, 13, 5) * (1 - w);
-    const fo = { P: PT_DAD, ex, Lt, t: tau, cx: 585 - 26 * bow, cy: 835 + 40 * bow, s: 1.92, twist: -0.22, lean: -0.02 - 0.03 * bow + 0.012 * Math.sin(tau * 5) * w + 0.01 * (1 - w) * Math.sin(lt * 2), armR: null, armL: null, breathK: 1.2 };
+    const fo = { P: PT_DAD, ex, Lt, t: tau, cx: 585, cy: 835, s: 1.92, twist: -0.22, lean: -0.02 + 0.012 * Math.sin(tau * 5) * w + 0.01 * (1 - w) * Math.sin(lt * 2), armR: null, armL: null, breathK: 1.2 };
     let R;
     ptWithEyeFx((c, ix, iy, Rr) => ptEyeCandles(c, ix, iy, Rr, tau, 1), () => { R = peFig(ctx, cam, Object.assign({ pass: 'body' }, fo)); });
-    if (!gone) {
-        const c = pv4bCrownOnDad(R, ex), k = 1.92 / 1.05, Dx = -46 * u1 - 1150 * u2, Dy = -84 * u1 + 60 * Math.sin(u2 * Math.PI) * 0 + 760 * u2, rot = 0.1 + (ex.roll || 0) + fo.lean - 0.1 * u1 - 0.45 * u2;
-        const cx = c[0] + Dx, cy = c[1] + Dy, ca = Math.cos(rot), sa = Math.sin(rot), on = (px, py) => [cx + (px * ca - py * sa) * k, cy + (px * sa + py * ca) * k];
-        // where her hands hold it: the far hand on the band toward the middle, the near one on its near (left) end
-        const gF = on(-64, 2), gN = on(-126, 16), from = [c[0] - 900, c[1] + 760], hov = 3 * Math.sin(lt * 21) * grip * (1 - u2);
-        // up beside his head first (never across his face), then in to the band
-        const via = (a, m, b, u) => { const v = 1 - u; return [v * v * a[0] + 2 * v * u * m[0] + u * u * b[0], v * v * a[1] + 2 * v * u * m[1] + u * u * b[1]]; };
-        const pF = via([from[0] + 420, from[1] + 80], [c[0] - 520, c[1] - 40], [gF[0] - 40, gF[1] + 34], reach), pN = via([from[0] + 330, from[1] + 160], [c[0] - 600, c[1] + 60], [gN[0] - 64, gN[1] + 46], reach);
-        const hF = [lerp(pF[0], gF[0] - 58, grip), lerp(pF[1], gF[1] + 40 + hov, grip)], hN = [lerp(pN[0], gN[0] - 70, grip), lerp(pN[1], gN[1] + 52 - hov, grip)];
-        const cl = lerp(0.3, 0.62, grip), aN = lerp(-1.4, -0.7, reach * reach) + 0.25 * u2, aF = lerp(-1.45, -0.78, reach * reach) + 0.25 * u2;
-        layer(ctx, cam, 1, () => pv4bKidArm(ctx, hF[0], hF[1], aF, { s: 1.75, curl: [cl, cl + 0.04, cl + 0.06, cl + 0.08], tcurl: 0.2 + 0.3 * grip, tang: 0.8, seed: 43, bend: 0.12 }));
-        pv4bCrown(ctx, cam, cx, cy, rot, t, PV4B_CROWN_S * k, Lt);
-        layer(ctx, cam, 1, () => pv4bKidArm(ctx, hN[0], hN[1], aN, { s: 1.75, curl: [cl, cl + 0.04, cl + 0.06, cl + 0.08], tcurl: 0.25 + 0.3 * grip, tang: 0.75, seed: 41, bend: 0.2 }));
+    if (w < 0.999) {
+        // the crown, painted on its own sheet so that it fades as one thing
+        const cv = pooled('pv4bCrownFade', W, H), x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H);
+        pv4bDadCrown(x, cam, R, ex, t, { Lt });
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - w; ctx.drawImage(cv, 0, 0); ctx.restore();
     }
     glow(ctx, 200, 1700, 900, '#ffb060', 0.2 * cf); glow(ctx, 585, 835, 520, '#ffd9a0', 0.06);
-}, { post: { grade: 'rgba(255,160,70,0.3)', vig: 0.9, grain: 0.07, bloom: 0.14 }, name: 'E15 FINAL: he bows his head, she takes her crown back; he smiles down at her (loops into A1)' });
+}, { post: { grade: 'rgba(255,160,70,0.3)', vig: 0.9, grain: 0.07, bloom: 0.14 }, name: 'E15 FINAL: he keeps the crown; a small tired smile down at her (the crown fades inside the blend into A1)' });
 
 // ---------------------------------------------------------------- captions (this section owns 36.923-64.615)
 {

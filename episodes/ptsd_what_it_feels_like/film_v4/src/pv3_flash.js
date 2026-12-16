@@ -769,7 +769,7 @@ shot(PV3F_T.ash, PV3F_T.ribbon, (ctx, lt, t, dur) => {
 // Low across the cloth. The broken balloon lies on the right; its red curling ribbon, caught by the draught from the
 // door, uncurls and slides to the left. Its free end comes to rest, a small curled loop, exactly where the friend's
 // wristband is in the first frame of F8.
-const PV3F_BAND = { x: 312, y: 1040 };
+const PV3F_BAND = { x: 768, y: 1040 };   // V4: screen right = his right wrist seen from behind in F8
 // the burst balloon without its string (pv3BalloonScrap's drawing; the ribbon is drawn separately)
 function pv3fScrap(ctx, x, y, s, flip = 1) {
     ctx.save(); ctx.translate(x, y); ctx.scale(s * flip, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -891,7 +891,7 @@ shot(PV3F_T.ribbon, PV3F_T.band, (ctx, lt, t, dur) => {
 // From behind, close: the friend walks away from us into the bright dust, his left arm (screen left) swinging; the faded
 // red wristband sits where the ribbon's end lay. He steps on the kicks and draws ahead of us: the frame widens to his
 // whole back, the pack, the curls, and the glare he walks into.
-// the friend from behind. Local units: origin = the centre of the back of his head; the band's wrist at (-250, 840).
+// the friend from behind. Local units: origin = the centre of the back of his head; the band's wrist (his right, screen right) at (+250, 840).
 function pv3fBackFriend(ctx, t, o) {
     const s = o.s, P = PW_FRIEND, S = pwDusted(PW_SKIN_FRIEND, 0.3), jc = P.sleeve, ink = '#1c1610', ph = o.ph || 0, sw = Math.sin(ph), rim = o.rim ?? 0.8;
     ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -966,7 +966,7 @@ function pv3fBackFriend(ctx, t, o) {
     ctx.strokeStyle = 'rgba(255,214,150,0.35)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(hx, -4, 108, 128, 0, -2.6, -0.5); ctx.stroke();
     ctx.restore();
     ctx.restore();
-    // the arms: the left (screen left) with the rolled sleeve, the bare forearm and the band, swinging
+    // the arms with the rolled sleeves and the bare forearms, swinging; the band on his right (screen right from behind)
     const arm = (sd, a0, band) => {
         const g = pv3fArmGeo(sd, a0);
         pwSleeve(ctx, jc, g.el[0], g.el[1], 48, g.sh[0], g.sh[1], 60, sd, { roll: true, dust: 0.4, seed: 30 + sd });
@@ -976,7 +976,7 @@ function pv3fBackFriend(ctx, t, o) {
         if (band) pwWristband(ctx, g.wr[0], g.wr[1], 64, g.fa, { t, dust: 0.35, knot: 0.45, len: 0.55 });
         return g.wr;
     };
-    const wl = arm(-1, 0.7 * sw, true); arm(1, -0.7 * sw, false);
+    arm(-1, 0.7 * sw, false); const wl = arm(1, -0.7 * sw, true);   // V4: the band on his right wrist (screen right from behind)
     ctx.restore();
     // a gold rim from the glare ahead: a soft halo round the head and shoulders
     if (rim > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, o.x, o.y - 40 * s, 200 * s, '#fff0c8', 0.22 * rim); glow(ctx, o.x - 240 * s, o.y + 260 * s, 120 * s, '#ffe4b0', 0.16 * rim); glow(ctx, o.x + 240 * s, o.y + 260 * s, 120 * s, '#ffe4b0', 0.16 * rim); ctx.restore(); }
@@ -1006,7 +1006,7 @@ function pv3fArmGeo(sd, a0) {
     const el = [sh[0] + Math.cos(sa) * La * (1 - 0.22 * Math.max(0, -a0)), sh[1] + Math.sin(sa) * La * (1 - 0.22 * Math.max(0, -a0))], fa = sa + sd * (0.2 - 0.25 * a0);
     return { sh, el, fa, fsh, wr: [el[0] + Math.cos(fa) * Lf * fsh, el[1] + Math.sin(fa) * Lf * fsh] };
 }
-const PV3F_WR0 = pv3fArmGeo(-1, 0).wr;
+const PV3F_WR0 = pv3fArmGeo(1, 0).wr;
 // the glance back: on the kick at 30.923 his head turns a little toward his right shoulder, holds, and turns away again
 function pv3fF8Turn(t) { const a = PV3F_T.band + BM.beat; return smooth(clamp((t - a + 0.06) / 0.16)) * (1 - smooth(clamp((t - a - 0.36) / 0.2))); }
 // where the friend is in F8 at a time (the band lands on PV3F_BAND on frame 0)
@@ -1038,7 +1038,7 @@ shot(PV3F_T.band, PV3F_T.run, (ctx, lt, t, dur) => {
 }, { post: { grade: 'rgba(255,190,120,0.18)', vig: 0.9, grain: 0.08, bloom: 0.12 }, name: 'F8 match cut: the wristband on his swinging wrist; we follow him into the dust' });
 // redraw only the band (for the colour hold across the cut)
 function pv3fBackFriendBand(ctx, t, P) {
-    const g = pv3fArmGeo(-1, 0.7 * Math.sin(P.ph));
+    const g = pv3fArmGeo(1, -0.7 * Math.sin(P.ph));
     ctx.save(); ctx.translate(P.x, P.y); ctx.scale(P.s, P.s); pv3fUpperXf(ctx, Math.sin(P.ph)); pwWristband(ctx, g.wr[0], g.wr[1], 64, g.fa, { t, dust: 0.35, knot: 0.45, len: 0.55 }); ctx.restore();
     return [P.x + g.wr[0] * P.s, P.y + g.wr[1] * P.s];
 }
@@ -1047,7 +1047,8 @@ function pv3fBackFriendBand(ctx, t, P) {
 // a 31.385 the guests clap (the clap of the track lands on their hands) | b 31.846 the street burns | c 32.308 firelight on
 // the father's face in the room | d 32.769 Mia laughing, her face exactly where the friend's face will be at 33.231
 const PV3F_FRIEND_FACE = { cx: 470, cy: 840, s: 1.5 };
-const PV3F_FRI = Object.assign({}, PW_FRIEND, { headSX: 0.91, headSY: 0.91 }), PV3F_SOL = Object.assign({}, PW_SOLDIER, { headSX: 0.93, headSY: 0.93 });
+const PV3F_FRI = Object.assign({}, PW_FRIEND, { headSX: 0.91, headSY: 0.91, pwBand: -1 }),   // V4: the band on HIS RIGHT wrist (screen left, frontal), as in the opening
+    PV3F_SOL = Object.assign({}, PW_SOLDIER, { headSX: 0.93, headSY: 0.93 });
 // round 2: the aunt and the cousin are drawn here (not from the room's sprites) so their hands can really clap: palms
 // meeting, fingers together, at a slight angle (pv3fClapPlace/Draw). Her palms meet on the downbeat (31.385) and again
 // on the track's clap at the cut (31.846); the boy claps twice as fast and a little late, as before.
@@ -1200,9 +1201,10 @@ shot(PV3F_T.look, PV3F_T.hand, (ctx, lt, t, dur) => {
     glow(ctx, 760, 520, 700, '#ffd8a0', 0.5); glow(ctx, 760, 520, 220, '#fff4d8', 0.6);
     const fy = F.cy + 4 * Math.sin(lt * 2.2), up = pv3fF10Up(lt);
     stCU(ctx, cam, { P: PV3F_FRI, ex: azEx(PV3F_F10_F, lt, []), Lt: PV3F_LT.sunset, t, cx: F.cx, cy: fy, s: F.s, twist: -0.08, lean: -0.01, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 4), breathK: 0.8, shrugL: 0.25 * up });
-    // his left hand comes up, open, the palm to us, beside his face; the band on the wrist
-    layer(ctx, cam, 1, () => { const G = st2TorsoPts(PV3F_FRI, { twist: -0.08 }), sh = st2Pt({ x: F.cx, y: fy + 300 * F.s, s: F.s, lean: -0.01 }, G.R.joint[0], G.R.joint[1]);
-        if (up > 0.001) pv3fWaveHand(ctx, t, { wx: F.cx + 360, wy: fy + 120, k: 13.5, up, tilt: 0.14, sh }); });
+    // his hand comes up, open, the palm to us, beside his face; the band on the wrist
+    // V4: his RIGHT hand (screen left in this frontal view), the one with the band, as in the opening
+    layer(ctx, cam, 1, () => { const G = st2TorsoPts(PV3F_FRI, { twist: -0.08 }), sh = st2Pt({ x: F.cx, y: fy + 300 * F.s, s: F.s, lean: -0.01 }, G.L.joint[0], G.L.joint[1]);
+        if (up > 0.001) pv3fWaveHand(ctx, t, { wx: F.cx - 330, wy: fy + 120, k: 13.5, up, tilt: -0.14, th: 1, mirror: true, sh }); });
     // the gold rim: light wrapping round the head and shoulders from behind
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, F.cx + 150, F.cy - 220, 260, '#ffdca0', 0.3); glow(ctx, F.cx - 280, F.cy + 380, 240, '#ffd090', 0.14); ctx.restore();
     pwWarAsh(ctx, t, { n: 40, seed: 2121, k: 0.7, wind: 18, embers: 0.6, calm: 0.5, pale: 1, avoid: [[F.cx, F.cy - 60, 240, 300]] });
