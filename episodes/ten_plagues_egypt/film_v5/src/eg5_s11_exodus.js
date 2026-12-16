@@ -55,7 +55,7 @@ EX.fwalk = function (t, o = {}) {
 // with a long soft shadow thrown along the ground (up the screen: the sun is behind the camera; down: backlit)
 EX.figure = function (ctx, key, X, Y, s, draw, sh = {}) {
     const w = Math.ceil(780 * s + 60), h = Math.ceil(1180 * s + 60), ox = Math.round(X - w / 2), oy = Math.round(Y - h + 50 * s + 30);
-    const c = pooled('EX_fg_' + key, w, h), x = c.getContext('2d'); x.translate(-ox, -oy); draw(x); x.setTransform(1, 0, 0, 1, 0, 0);
+    const c = pooled('EX_fg_' + key, w, h), x = c.getContext('2d'); x.translate(-ox, -oy); EX._fo = [ox, oy]; draw(x); x.setTransform(1, 0, 0, 1, 0, 0);
     if (sh.a) EX.castShadow(ctx, c, ox, oy, w, h, Y, sh);
     ctx.drawImage(c, 0, 0, w, h, ox, oy, w, h);
 };
@@ -288,9 +288,9 @@ EX.e1 = {
     // Moses: walks at us with the staff; draws it back (61.30), thrusts it high on the tabla (61.459) and calls the
     // people on, glances back at them (61.85), turns to the road ahead again on the clap (62.239)
     moses(t) {
-        const ant = EX.ramp(t, 61.20, 61.36) * (1 - EX.ramp(t, 61.36, 61.41)), up = EX.ramp(t, 61.36, 61.44), down = EX.ramp(t, 62.24, 62.62);
+        const ant = EX.ramp(t, 61.20, 61.36) * (1 - EX.ramp(t, 61.36, 61.41)), up = EX.ramp(t, 61.36, 61.44), down = EX.ramp(t, 62.24, 62.52);
         const call = EX.ramp(t, 61.40, 61.52) * (1 - EX.ramp(t, 61.95, 62.2)), back = EX.ramp(t, 61.80, 61.98) * (1 - EX.ramp(t, 62.20, 62.34));
-        const raise = up * (1 - 0.55 * down);
+        const raise = up * (1 - down);
         const p = EX.fwalk(t, { v: EX.V1, kz: 0.23, swing: 0.7 * (1 - raise), bobA: 7, lean: 0.04 + 0.05 * ant - 0.05 * raise,
             ex: { yaw: lerp(0.06, -0.48, back) + 0.03 * Math.sin(t * 1.7), lookX: lerp(0.05, -0.9, back), lookY: -0.1 * raise, pitch: -0.03 - 0.07 * raise + 0.05 * ant,
                 browIn: 0.35 + 0.25 * call, browUp: 0.1 + 0.35 * call, jaw: call * (0.32 + 0.12 * Math.sin(t * 16)), squint: 0.3, press: 0.25 * (1 - call) } });
@@ -302,7 +302,7 @@ EX.e1 = {
         p.twist = (p.twist || 0) - 0.1 * back;
         return p;
     },
-    staffAng: t => lerp(0.07 + 0.035 * Math.cos(2 * Math.PI * t * EX.F), -0.04, EX.ramp(t, 61.38, 61.47) * (1 - 0.55 * EX.ramp(t, 62.26, 62.64))) - 0.12 * EX.ramp(t, 61.20, 61.36) * (1 - EX.ramp(t, 61.36, 61.41)),
+    staffAng: t => lerp(0.07 + 0.035 * Math.cos(2 * Math.PI * t * EX.F), -0.04, EX.ramp(t, 61.38, 61.47) * (1 - EX.ramp(t, 62.26, 62.54))) - 0.12 * EX.ramp(t, 61.20, 61.36) * (1 - EX.ramp(t, 61.36, 61.41)),
 };
 EX.shotE1 = function (ctx, t, lt) {
     const LT = EX.L1, hy = EX.HY1, Hc = EX.HC1, v = EX.V1, camX = EX.e1camX(lt);
@@ -341,12 +341,6 @@ EX.shotE1 = function (ctx, t, lt) {
         if (st !== 'back') return; const A_ = arms.R;
         C5.staff(cc, C5.grip(A_, K.D.hand), EX.e1.staffAng(t), 930, { L: LT.L, glow: 0.3 * EX.hit(t, 61.459, 0.35), w: 14 });
     } }), { a: 0.38, k: -0.3, skew: -0.1, blur: 5, c: 'rgb(86,56,74)' });
-    // a lamb that has strayed trots across in front of the march, out of focus, back toward the flock
-    EX.dof(ctx, 'e1lamb', 0.5, 1.6, x => {
-        const u = lt - 0.2, X = 1300 - 560 * u, Y = 1610; if (X < -400 || X > 1500) return;
-        EX.feetShadow(x, X, Y, 0.9, 0.35, 1.6);
-        BEAST.draw(x, X, Y - 14 * Math.abs(Math.sin(t * EX.F * 2.2 * Math.PI)), 1.05, 'sheep', 'wool', EX.beastWalk(t * EX.F * 2.2), t, { seed: 71, L: LT.L, dir: -1, rim: 'rgba(255,236,210,0.7)', shadow: false });
-    });
     // light motes in the air, near the lens
     egDust(ctx, t, 61, 60, 0, 200, W, 1300, '#ffe8c8', 0.4);
     ctx.restore();
@@ -392,3 +386,207 @@ EX.backSack = function (c, K, cl, Lt, side = 1) {
     c.strokeStyle = 'rgba(255,230,190,0.35)'; c.lineWidth = 4; c.beginPath(); c.moveTo(sh[0] - 10 * side, sh[1] + 0); c.quadraticCurveTo((sh[0] + o[0]) / 2, sh[1] + 134, o[0] + 40 * side, o[1] + 234); c.stroke();
 };
 F5.shot(EX.T0, EX.T1, EX.shotE1, { grade: 'rgba(90,60,120,0.14)', vig: 0.55, grain: 0.06 });
+
+// ================================================================ E2 · the column to the sunrise (62.687 → 64.478)
+// The reverse angle, from a ridge: the people walk away from us into the rising sun, a river of figures winding
+// across the plain to the horizon, flocks among them, the pillar of cloud standing on the horizon ahead (13:21).
+// Moses stands on a rock above the passing column, staff upright, mantle in the dawn wind; on the tabla (63.250) he
+// lifts it higher and the sun catches the crook; on the clap (64.030) he lifts his face to the light.
+EX.HY2 = 700;
+EX.L2M = QT.lit(-0.6, '#ffd09a', '#5a4458', '#fff0c8', { rimK: 1.25, rimA: 0.95 });
+EX.cam2 = lt => { const u = smooth(clamp(lt / 1.79)); return { hy: EX.HY2 - 10 * u, Hc: 1700 + 160 * u, camX: -50 + 100 * u }; };
+// the column's centre line on screen: an S across the plain, by depth s (log-interpolated control points)
+EX.PATH = [[0.004, 0], [0.01, 6], [0.02, -18], [0.035, 26], [0.06, 110], [0.1, 190], [0.16, 140], [0.24, -40], [0.34, -190], [0.46, -320], [0.62, -430]];
+EX.pathX = s => {
+    const P = EX.PATH, ls = Math.log(Math.max(P[0][0], Math.min(P[P.length - 1][0], s)));
+    for (let i = 0; i < P.length - 1; i++) { const a = Math.log(P[i][0]), b = Math.log(P[i + 1][0]); if (ls <= b) return 410 + lerp(P[i][1], P[i + 1][1], smooth((ls - a) / (b - a))); }
+    return 410 + P[P.length - 1][1];
+};
+EX.crowd2 = (() => {
+    const out = [], r = rngFrom(7702), FC = EX.FC;
+    for (let i = 0; i < 1100; i++) {
+        const s0 = Math.exp(lerp(Math.log(0.0055), Math.log(0.6), Math.pow(r(), 0.85))), z0 = FC / s0, w = (r() - 0.5) * 2, o = w * (0.55 + 0.45 * r()) * 760;
+        out.push({ z0, o, id: Math.floor(r() * EX.PEOPLE.length), ph: r(), f: 0.94 + r() * 0.12, flip: r() < 0.5, v: 470 + r() * 80 });
+    }
+    for (let i = 0; i < 48; i++) { const s0 = Math.exp(lerp(Math.log(0.02), Math.log(0.32), r())); out.push({ z0: FC / s0, o: (r() - 0.5) * 2 * 700, beast: true, sp: r() < 0.2 ? 'ox' : r() < 0.6 ? 'sheep' : 'goat', coat: ['wool', 'woolbrown', 'goatblack', 'goatpied', 'red', 'dun', 'wool'][i % 7], ph: r(), dir: r() < 0.5 ? 1 : -1, seed: 1400 + i, v: 480 }); }
+    return out;
+})();
+// the pillar of cloud: a tall soft column of billows rising from the horizon, lit gold on the sun side
+EX.pillar = () => W4.cache('EX_pillar', 460, 820, (x, w, h) => {
+    const r = rngFrom(1321), puffs = [];
+    for (let i = 0; i < 150; i++) { const u = Math.pow(r(), 0.8), y = h - 30 - u * (h - 110), wid = 70 + 70 * u + 24 * Math.sin(u * 6 + 1), xx = w / 2 + (r() - 0.5) * wid + 22 * Math.sin(u * 6.5 + 0.4), rad = 26 + r() * 30 + 34 * u; puffs.push([xx, y, rad]); }
+    puffs.sort((a, b) => a[1] - b[1]);
+    // body: overlapping billows, each lit from the low sun on the left
+    for (const [px, py, pr] of puffs.slice().reverse()) {
+        const g = x.createRadialGradient(px - pr * 0.35, py - pr * 0.25, pr * 0.1, px, py, pr);
+        g.addColorStop(0, 'rgba(244,210,184,0.9)'); g.addColorStop(0.5, 'rgba(204,164,176,0.9)'); g.addColorStop(0.85, 'rgba(160,128,164,0.8)'); g.addColorStop(1, 'rgba(150,120,158,0)');
+        x.fillStyle = g; x.beginPath(); x.arc(px, py, pr, 0, TAU); x.fill();
+    }
+    // shade on the side away from the sun, a warm rim on the sun side
+    x.globalCompositeOperation = 'source-atop';
+    x.fillStyle = lg(x, 0, 0, w, 0, [[0, 'rgba(255,220,160,0.25)'], [0.45, 'rgba(0,0,0,0)'], [1, 'rgba(70,50,96,0.45)']]); x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'destination-in'; x.fillStyle = lg(x, 0, 0, 0, h, [[0, 'rgba(0,0,0,0.0)'], [0.1, 'rgba(0,0,0,0.8)'], [0.75, 'rgba(0,0,0,0.85)'], [1, 'rgba(0,0,0,0)']]); x.fillRect(0, 0, w, h);
+    const tmp = mkCanvas(w, h), tx = tmp.getContext('2d'); tx.filter = 'blur(5px)'; tx.drawImage(x.canvas, 0, 0); x.globalCompositeOperation = 'copy'; x.drawImage(tmp, 0, 0); x.globalCompositeOperation = 'source-over';
+});
+EX.bg2 = function () {
+    return W4.cache('EX_bg2', W + 200, H, (x) => {
+        x.translate(100, 0);
+        const hy = EX.HY2;
+        // the eastern desert: a low violet range on the horizon, the plain glowing toward the sun, darker toward us
+        x.fillStyle = '#8a6a7c'; x.beginPath(); x.moveTo(-100, hy + 2);
+        for (let X = -100; X <= W + 100; X += 12) x.lineTo(X, hy - 10 - 26 * Math.max(0, Math.sin(X / 210 + 2.2)) - 8 * noise1(X / 34, 5) - 22 * smooth(clamp((X - 780) / 260)));
+        x.lineTo(W + 100, hy + 2); x.closePath(); x.fill();
+        x.fillStyle = lg(x, 0, hy - 60, 0, hy, [[0, 'rgba(255,214,150,0)'], [1, 'rgba(255,214,150,0.55)']]); x.fillRect(-100, hy - 60, W + 200, 62);
+        W4.ground(x, -100, hy, W + 200, H, '#c08a6e', '#4e3640', 21, { pebbles: 260, prints: 0 });
+        // the glare of the sun on the sand, a long bright path toward it
+        x.save(); x.globalCompositeOperation = 'screen';
+        x.filter = 'blur(18px)'; x.fillStyle = lg(x, 0, hy, 0, hy + 520, [[0, 'rgba(255,214,150,0.6)'], [0.3, 'rgba(255,190,130,0.22)'], [1, 'rgba(255,170,120,0)']]);
+        x.beginPath(); x.moveTo(360, hy); x.lineTo(460, hy); x.lineTo(900, hy + 700); x.lineTo(-100, hy + 700); x.closePath(); x.fill(); x.filter = 'none';
+        x.restore();
+        // dune ridges catching the light (long thin rims) and their shadow sides toward us
+        const r = rngFrom(23);
+        for (let i = 0; i < 26; i++) { const u = Math.pow(r(), 1.6), y = hy + 6 + u * 1100, x0 = r() * W - 200, len = 160 + u * 700, th = 2 + u * 10;
+            x.fillStyle = col('#3a2434', 0.18 + 0.12 * u); x.beginPath(); x.moveTo(x0, y); x.quadraticCurveTo(x0 + len / 2, y - th * 1.6, x0 + len, y); x.quadraticCurveTo(x0 + len / 2, y + th * 2.2, x0, y); x.fill();
+            x.strokeStyle = col('#ffd29a', 0.35 + 0.2 * (1 - u)); x.lineWidth = Math.max(1, th * 0.25); x.beginPath(); x.moveTo(x0 + len * 0.05, y - th * 0.1); x.quadraticCurveTo(x0 + len / 2, y - th * 1.7, x0 + len * 0.95, y - th * 0.1); x.stroke(); }
+    });
+};
+// the rock Moses stands on: layered sandstone, dark against the light with gold edges, from his feet to the frame
+EX.rock2 = () => W4.cache('EX_rock2', 820, 1300, (x, w, h) => {
+    // the ledge (y≈100) Moses stands on at x≈330; facets below: sunlit tops (gold), faces in shadow (violet-brown)
+    const out = [[170, 128], [220, 104], [300, 96], [400, 98], [470, 112], [520, 150], [600, 190], [640, 260], [700, 300], [760, 420], [800, 600], [820, 1300], [60, 1300], [90, 900], [60, 640], [100, 470], [80, 330], [130, 220]];
+    x.fillStyle = '#3e2838'; x.beginPath(); P4.cr(x, out, true, 0.15); x.fill();
+    x.save(); x.beginPath(); P4.cr(x, out, true, 0.15); x.clip();
+    x.fillStyle = lg(x, 0, 90, 0, 1300, [[0, '#6a4450'], [0.3, '#4a3040'], [1, '#22161e']]); x.fillRect(0, 0, w, h);
+    const r = rngFrom(88);
+    // facets: angular planes, the upward-facing ones catch the sun
+    // broad planes: ledges whose tops catch the light, the faces below them in shadow
+    for (let i = 0; i < 9; i++) { const y = 200 + i * 120 + r() * 50, x0 = 40 + r() * 200, x1 = x0 + 300 + r() * 400, d = 16 + r() * 20;
+        x.fillStyle = col('#a87060', 0.2 * (1 - i / 10)); x.beginPath(); x.moveTo(x0, y); x.lineTo(x1, y - 8 + r() * 16); x.lineTo(x1 - 20, y + d); x.lineTo(x0 + 14, y + d * 0.8); x.closePath(); x.fill();
+        x.fillStyle = col('#180c14', 0.28); x.beginPath(); x.moveTo(x0 + 14, y + d * 0.8); x.lineTo(x1 - 20, y + d); x.lineTo(x1 - 30, y + d + 60 + r() * 40); x.lineTo(x0 + 20, y + d + 50); x.closePath(); x.fill(); }
+    // strata and cracks
+    for (let i = 0; i < 12; i++) { const y = 180 + i * 90 + r() * 40; x.strokeStyle = col('#1a0e16', 0.4); x.lineWidth = 2 + r() * 3; x.beginPath(); x.moveTo(0, y); for (let X = 0; X <= w; X += 30) x.lineTo(X, y + 14 * noise1(X / 80 + i, 3) + 8 * Math.sin(X / 60 + i)); x.stroke(); }
+    for (let i = 0; i < 14; i++) { let X = 100 + r() * 640, Y = 140 + r() * 900; x.strokeStyle = col('#140a10', 0.5); x.lineWidth = 2.5; x.beginPath(); x.moveTo(X, Y); for (let k = 0; k < 5; k++) { X += (r() - 0.5) * 40; Y += 20 + r() * 40; x.lineTo(X, Y); } x.stroke(); }
+    P4.texFill(x, null, 'plaster', 0.45, 'overlay', 1.4, 0, 0);
+    // the sun from behind-left skims the left edges
+    x.fillStyle = lg(x, 0, 0, 260, 0, [[0, 'rgba(255,190,130,0.35)'], [1, 'rgba(255,190,130,0)']]); x.fillRect(0, 0, w, h);
+    x.fillStyle = lg(x, 0, 90, 0, 260, [[0, 'rgba(255,200,140,0.3)'], [1, 'rgba(255,200,140,0)']]); x.fillRect(0, 0, w, h);
+    x.restore();
+    x.strokeStyle = 'rgba(255,214,150,0.95)'; x.lineWidth = 4; x.beginPath(); P4.cr(x, out.slice(0, 8), false, 0.15); x.stroke();
+    x.strokeStyle = 'rgba(255,214,150,0.7)'; x.lineWidth = 3; x.beginPath(); P4.cr(x, out.slice(13).concat([out[0]]), false, 0.15); x.stroke();
+    x.strokeStyle = col(EG_INK, 0.5); x.lineWidth = 2; x.beginPath(); P4.cr(x, out, true, 0.15); x.stroke();
+});
+EX.e2 = {
+    moses(t) {
+        const ant = EX.ramp(t, 63.10, 63.20) * (1 - EX.ramp(t, 63.20, 63.25)), up = EX.ramp(t, 63.18, 63.27), lift = EX.ramp(t, 63.96, 64.12);
+        const p = { fd: -1, yaw: -0.3, lean: 0.02 - 0.05 * ant + 0.03 * up, breath: 0.4 + 0.2 * Math.sin(t * 2.4), tilt: 0.02,
+            hipY: -432 - 10 * ant, legL: { f: [-70, 0], bend: -1 }, legR: { f: [60, 0], bend: -1 },
+            armL: { w: [lerp(-170, -150, up) + 20 * ant, lerp(-900, -1050, up) + 60 * ant], hand: 'grip', bend: 1, ha: -0.05 },
+            armR: { w: [128, -336], hand: 'relax', bend: -1 },
+            head: { ex: { yaw: lerp(-0.34, -0.22, lift), pitch: lerp(0.1, -0.14, lift) + 0.04 * ant, lookX: lerp(-0.5, -0.3, lift), lookY: lerp(0.45, -0.35, lift), browIn: 0.3 - 0.2 * lift, browUp: 0.15 + 0.25 * up * (1 - lift), smile: 0.18 * lift, squint: 0.35 + 0.15 * lift } },
+            shrug: 0.15 * up };
+        return p;
+    },
+};
+EX.shotE2 = function (ctx, t, lt) {
+    const cam = EX.cam2(lt), hy = cam.hy, Hc = cam.Hc, camX = cam.camX, FC = EX.FC, LT = EX.L2;
+    const sunH = 8 + 22 * smooth(clamp(lt / 1.79)), sunX = 400 - camX * 0.04, sunY = hy - sunH;
+    // sky (the film's dawn sky, the sun on the horizon), the pillar of cloud ahead, the plain
+    egSky(ctx, egCam({ hy, f: 1150, h: 60, px: 0 }), t - 60, { sunX, sunH, cloudSeed: 11 });
+    ctx.save(); ctx.globalAlpha = 0.92; ctx.drawImage(EX.pillar(), 612 - camX * 0.02 - 210, hy - 735); ctx.restore();
+    glow(ctx, 640, hy - 300, 260, '#ffd8a0', 0.12, 'screen');
+    ctx.drawImage(EX.bg2(), -100 - camX * 0.05, (hy - EX.HY2));
+    const bloom = EX.hit(t, 64.030, 0.6) * 0.5 + 0.5 * smooth(clamp((t - 63.9) / 0.6));
+    glow(ctx, sunX, sunY, 700, '#ffc070', 0.3 + 0.15 * bloom, 'screen');
+    // the dust of the march along the column, gold where the sun is behind it
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 40; i++) { const s = Math.exp(lerp(Math.log(0.006), Math.log(0.5), i / 39)), X = EX.pathX(s) + (0 - camX) * s, Y = hy + Hc * s, rr = Math.max(14, 900 * s), a = 0.16 * (1 - i / 50);
+        ctx.save(); ctx.translate(X, Y - rr * 0.1); ctx.scale(1, 0.34); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rr); g.addColorStop(0, col('#ffd2a0', a)); g.addColorStop(1, col('#ffd2a0', 0)); ctx.fillStyle = g; ctx.fillRect(-rr, -rr, rr * 2, rr * 2); ctx.restore(); }
+    ctx.restore();
+    // the people and the flocks, far to near
+    const A = EX.atlas('back', LT, 'back'), SA = EX.silAtlas('back', A);
+    const list = EX.crowd2.map(q => { const z = q.z0 + q.v * lt, s = FC / z; return { q, s, X: EX.pathX(s) + (q.o - camX) * s, Y: hy + Hc * s }; }).filter(e => e.s > 0.0045 && e.Y < H + 300).sort((a, b) => a.s - b.s);
+    const specks = list.filter(e => e.s < 0.013), mid = list.filter(e => e.s >= 0.013 && e.s < 0.3), near = list.filter(e => e.s >= 0.3);
+    ctx.fillStyle = 'rgba(70,40,56,0.85)';
+    for (const e of specks) { if (e.q.beast) continue; const hgt = 800 * e.s, wd = Math.max(1.2, 220 * e.s), bob = Math.abs(Math.sin((t * e.q.f + e.q.ph) * TAU)) * 0.08 * hgt; ctx.fillRect(e.X - wd / 2, e.Y - hgt - bob, wd, hgt); }
+    const drawList = (x, L, shA) => { for (const e of L) { const q = e.q; if (e.X < -200 || e.X > W + 200) continue;
+        if (q.beast) { const s = e.s * (q.sp === 'ox' ? 0.8 : 0.9); BEAST.draw(x, e.X, e.Y, s, q.sp, q.coat, EX.beastWalk(t * EX.F * 1.3 + q.ph), t, { seed: q.seed, L: LT.L, dir: q.dir, rim: 'rgba(255,220,170,0.95)', shadow: false }); continue; }
+        const ph = t * EX.F * q.f + q.ph;
+        EX.personShadow(x, SA, q.id, ph, e.X, e.Y, e.s, 0.5, -0.45, shA);
+        EX.person(x, A, q.id, ph, e.X, e.Y, e.s, q.flip); } };
+    EX.dof(ctx, 'e2mid', 0.5, 0.5, x => drawList(x, mid, 0.4));
+    // backlit flocks get darkened like the people: one pass over the layer would double the people, so the beasts take
+    // a warm rim and are left to the haze
+    W4.haze(ctx, hy - 30, hy + 260, '#ffcf9a', 0.22);
+    EX.dof(ctx, 'e2near', 0.5, 2.0, x => drawList(x, near, 0.45));
+    // the rock and Moses on it (sharp): he moves with the near ground as the camera drifts and rises
+    const sM = 0.7, xM = 540 + (330 - camX) * sM, yM = hy + (Hc - 1300) * sM;
+    ctx.drawImage(EX.rock2(), xM - 330 * 0.9, yM - 100 * 0.9, 820 * 0.9, 1300 * 0.9);
+    EX.feetShadow(ctx, xM, yM, sM, 0.5, 1.1);
+    EX.figure(ctx, 'moses2', xM, yM, sM, c => QT.humanLive(c, xM, yM, sM, C5.moses, EX.e2.moses, EX.L2M, t, { live: { seed: 9, gazeAmt: 0.25 }, wind: 0.9, props: (cc, K, arms, st) => {
+        if (st !== 'back') return; const A_ = arms.L, g = C5.grip(A_, K.D.hand), ang = -0.05 + 0.03 * Math.sin(t * 1.3);
+        const S = C5.staff(cc, g, ang, 930, { L: EX.L2M.L, w: 14, crook: -1 });
+        EX.e2.top = S.top; const m = cc.getTransform(); EX.e2.topS = [m.a * S.top[0] + m.c * S.top[1] + m.e + EX._fo[0], m.b * S.top[0] + m.d * S.top[1] + m.f + EX._fo[1]];
+    } }), { a: 0.3, k: 0.16, skew: 0.45, blur: 4, c: 'rgb(40,24,40)' });
+    // the glint on the crook when he lifts the staff (63.250)
+    const gl = EX.hit(t, 63.25, 0.22);
+    if (gl > 0.02 && EX.e2.top) { const tp = EX.e2.topS; glow(ctx, tp[0], tp[1], 120, '#fff0c8', 0.7 * gl, 'lighter'); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = col('#fff4d8', 0.8 * gl); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tp[0] - 60 * gl, tp[1]); ctx.lineTo(tp[0] + 60 * gl, tp[1]); ctx.moveTo(tp[0], tp[1] - 60 * gl); ctx.lineTo(tp[0], tp[1] + 60 * gl); ctx.stroke(); ctx.restore(); }
+    godRays(ctx, sunX, sunY, 16, 1900, t, '#ffd8a0', 0.06 + 0.05 * bloom, Math.PI * 1.15, -Math.PI * 1.07, 6);
+    egDust(ctx, t, 62, 70, 0, 300, W, 1400, '#ffe2b0', 0.45);
+};
+F5.shot(EX.T1, EX.T2, EX.shotE2, { grade: 'rgba(70,50,110,0.12)', vig: 0.6, grain: 0.06 });
+
+// ================================================================ E3 · the final hit (64.478 → 65.000)
+// Low angle on Moses: on the boom he thrusts the staff at the sun; the sun flares on it. The sky, the sun and the
+// camera are frame 0's (the same egSky, the same blur), and Moses' head is where Pharaoh's head will be: the last
+// frame cuts head for head into the first.
+EX.CAM0 = egCam({ x: 330, z: -120, h: 96, f: 1120, hy: 650, px: 0 });
+EX.bg3 = () => W4.cache('EX_bg3', W + 160, 1340, (x) => {   // the far plain under frame 0's horizon: desert, the column into the sun
+    x.translate(80, -600);
+    const hy = 650;
+    x.fillStyle = '#a07a7c'; x.beginPath(); x.moveTo(-80, hy + 2);
+    for (let X = -80; X <= W + 80; X += 12) x.lineTo(X, hy - 8 - 20 * Math.max(0, Math.sin(X / 190 + 1.4)) - 6 * noise1(X / 30, 8));
+    x.lineTo(W + 80, hy + 2); x.closePath(); x.fill();
+    W4.ground(x, -80, hy, W + 160, 1940, '#d0a07a', '#6a4648', 31, { pebbles: 160, prints: 0 });
+    x.fillStyle = lg(x, 0, hy, 0, hy + 260, [[0, 'rgba(255,220,160,0.8)'], [1, 'rgba(255,220,160,0)']]); x.fillRect(-80, hy, W + 160, 260);
+    // the column: tiny figures under the sun, a dust ribbon
+    const r = rngFrom(65);
+    for (let i = 0; i < 220; i++) { const u = r(), X = lerp(340, 760, Math.pow(u, 1.3)) + (r() - 0.5) * 50 * u, Y = hy + 3 + u * u * 90 + r() * 4, hh = 5 + u * 26;
+        x.fillStyle = col('#4a2a3a', 0.75); x.fillRect(X, Y - hh, Math.max(1.5, hh * 0.28), hh); }
+});
+EX.e3 = {
+    moses(t) {
+        const thrust = EX.ramp(t, 64.40, 64.50), settle = EX.ramp(t, 64.62, 65.0);
+        return { fd: -1, yaw: -0.24, lean: -0.04 - 0.03 * thrust, breath: 0.5 + 0.3 * Math.sin(t * 2.2), tilt: 0.03 * thrust, shrug: 0.2 * thrust,
+            legL: { f: [-80, 0], bend: -1 }, legR: { f: [70, 0], bend: -1 },
+            armL: { w: [lerp(-40, -110, thrust), lerp(-800, -1060, thrust) + 10 * settle], hand: 'grip', bend: 1, ha: -0.1 },
+            armR: { w: [170, -360], hand: 'open', bend: -1, ha: 0.3 },
+            head: { ex: { yaw: -0.2, pitch: lerp(-0.06, -0.16, thrust), lookX: -0.4, lookY: -0.55, browUp: 0.3 * thrust, browIn: 0.15, smile: 0.12 + 0.12 * settle, squint: 0.4, jaw: 0.08 * thrust } } };
+    },
+};
+EX.shotE3 = function (ctx, t, lt) {
+    const tt = t - 65.0, push = smooth(clamp(lt / 0.52)), LT = EX.L2M;
+    // frame 0's sky, sun and blur; the desert below it
+    egLayer(ctx, 'EX_s3w', lerp(4, 9, push), c2 => {
+        egSky(c2, EX.CAM0, tt, Object.assign({}, EGO));
+        c2.drawImage(EX.bg3(), -80, 600);
+        egBirds(c2, tt, -160, 430, 7, { vx: 95, s: 1.1, c: '#22162a' });
+    });
+    godRays(ctx, EGO.sunX, 650 - EGO.sunH, 14, 1500, tt, '#ffd8a0', 0.10 + 0.08 * EX.hit(t, 64.4776, 0.3), Math.PI * 0.9, Math.PI * 0.55, 5);
+    // the rise he stands on, low in frame, then Moses: low angle, his head where Pharaoh's will be
+    const s = 1.3, X = 470, Y = 1716 + 8 * push;
+    ctx.drawImage(EX.rock2(), X - 330 * 1.7, Y - 100 * 1.7, 820 * 1.7, 1300 * 1.7);
+    const sunP = [EGO.sunX, 650 - EGO.sunH];
+    EX.figure(ctx, 'moses3', X, Y, s, c => QT.humanLive(c, X, Y, s, C5.moses, EX.e3.moses, LT, t, { live: { seed: 11, gazeAmt: 0.15 }, wind: 1.0, props: (cc, K, arms, st) => {
+        if (st !== 'back') return; const A_ = arms.L, g = C5.grip(A_, K.D.hand);
+        // aim the staff at the sun (figure space), the crook just beyond it
+        const sf = [(sunP[0] - X) / s, (sunP[1] - Y) / s], ang = Math.atan2(sf[0] - g[0], -(sf[1] - g[1])), d = Math.hypot(sf[0] - g[0], sf[1] - g[1]);
+        const aim = EX.ramp(t, 64.40, 64.50), a2 = lerp(-0.02, clamp(ang, -0.25, 0.1), aim), L = 930;
+        C5.staff(cc, g, a2, L, { L: LT.L, w: 14, crook: -1, glow: 0.4 * aim });
+    } }), { a: 0.25, k: 0.12, skew: -0.4, blur: 4, c: 'rgb(40,24,40)' });
+    // the sun flares on the staff with the boom, then a slow bloom that hands over to frame 0's light
+    const fl = EX.hit(t, 64.4776, 0.18) * 0.9 + 0.35 + 0.25 * smooth(clamp((t - 64.75) / 0.25));
+    glow(ctx, sunP[0], sunP[1], 260, '#fff0c8', 0.35 * fl, 'lighter');
+    egFlare(ctx, sunP[0], sunP[1], 0.6 * fl);
+    egDust(ctx, tt, 11, 60, 0, 200, W, 1300, '#ffe2a8', 0.4);
+};
+F5.shot(EX.T2, EX.T3, EX.shotE3, { grade: 'rgba(40,50,110,0.14)', vig: 0.8, grain: 0.07 });

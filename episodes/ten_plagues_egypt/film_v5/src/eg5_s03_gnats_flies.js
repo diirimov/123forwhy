@@ -58,7 +58,7 @@ GF.human = function (ctx, x, y, s, P, poseFn, LT, t, o = {}, q = 0.72, box = [-6
     const x0 = Math.max(-100, Math.floor(Math.min(...cs.map(p => p[0])))), y0 = Math.max(-100, Math.floor(Math.min(...cs.map(p => p[1]))));
     const x1 = Math.min(W + 100, Math.ceil(Math.max(...cs.map(p => p[0])))), y1 = Math.min(H + 100, Math.ceil(Math.max(...cs.map(p => p[1]))));
     const w = Math.ceil((x1 - x0) * q), h = Math.ceil((y1 - y0) * q); if (w < 2 || h < 2) return;
-    const c = pooled('GF_hum', w, h), cx = c.getContext('2d');
+    const c = pooled('GF_hum' + (w * h > 360000 ? 'L' : 'S'), w, h), cx = c.getContext('2d');
     cx.setTransform(q * m.a, q * m.b, q * m.c, q * m.d, q * (m.e - x0), q * (m.f - y0));
     QT.humanLive(cx, x, y, s, P, poseFn, LT, t, o);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c, 0, 0, w, h, x0, y0, x1 - x0, y1 - y0); ctx.restore();
@@ -254,11 +254,21 @@ GF.g1BG = function () {
     });
 };
 // out-of-focus foreground near the lens: sheaves of barley (left), a basket and a winnowing fork (right)
-GF.g1FG = () => W4.cache('GF_g1fg', W + 120, H, x => {
-    const Lw = GF.L1.Lw; x.filter = 'blur(10px)';
-    W4.barley(x, -40, 300, 1990, 560, 34, 17, 0, { wind: 0.25, c0: '#d8b868', c1: '#8a7a3a', bend: 0.12 });
-    W4.barley(x, 900, 1200, 1990, 420, 22, 19, 0, { wind: 0.25, c0: '#c8a858', c1: '#7a6a32', bend: -0.1 });
-    W4.basket(x, 1000, 1960, 3.0, Lw, 12, { fill: '#a88a48' });
+GF.g1FG = () => W4.cache('GF_g1fg2', W + 160, H, x => {
+    const Lw = GF.L1.Lw; x.filter = 'blur(9px)';
+    // the grain heap: a broad mound, gold on its sunlit rim, grains and chaff on it
+    x.fillStyle = lg(x, 0, 1560, 0, H, [[0, '#d8a858'], [0.25, '#a87838'], [1, '#5a3a1c']]);
+    x.beginPath(); x.moveTo(-80, H); x.lineTo(-80, 1700); x.quadraticCurveTo(60, 1560, 200, 1590); x.quadraticCurveTo(340, 1640, 470, H); x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(255,224,150,0.8)'; x.lineWidth = 10; x.beginPath(); x.moveTo(-40, 1680); x.quadraticCurveTo(60, 1568, 200, 1594); x.stroke();
+    for (let i = 0; i < 420; i++) { const r = rngFrom(i * 3 + 7), u = r(), px = -60 + u * 520, top = 1600 + Math.abs(u - 0.4) * 260; x.fillStyle = r() < 0.6 ? 'rgba(255,214,130,0.75)' : 'rgba(90,60,30,0.6)'; x.fillRect(px, top + r() * (H - top), 5, 4); }
+    // a wooden shovel stuck in the heap
+    x.strokeStyle = '#4a2e1a'; x.lineWidth = 18; x.lineCap = 'round'; x.beginPath(); x.moveTo(150, 1640); x.lineTo(40, 1180); x.stroke();
+    x.fillStyle = '#6a4626'; x.beginPath(); x.moveTo(110, 1600); x.lineTo(200, 1590); x.lineTo(214, 1720); x.lineTo(124, 1740); x.fill();
+    // sheaves leaning (right) and the winnowing fork across them
+    W4.basket(x, 1090, 1990, 2.4, Lw, 12, { fill: '#a88a48' });
+    x.strokeStyle = '#5a3a22'; x.lineWidth = 16; x.beginPath(); x.moveTo(1260, 1600); x.lineTo(900, 1990); x.stroke();
+    x.lineWidth = 7; for (let k = -2; k <= 2; k++) { x.beginPath(); x.moveTo(1260, 1600); x.quadraticCurveTo(1290 + k * 12, 1550, 1310 + k * 24, 1490); x.stroke(); }
+    W4.tufts(x, -40, 1840, W + 160, 1920, 10, 29, '#6a5a2a', 0, 0.3);
 });
 // the dust wave: a ring of puffs rolling out from the strike point (sx, sy) and fine glinting motes rising
 GF.dustWave = function (ctx, t, t0, sx, sy, s, back) {
@@ -306,7 +316,7 @@ GF.aaronPose = function (t) {
         head: { ex: { yaw: 0.12, pitch: -0.2, browUp: 0.9, browIn: 0.4, wide: 0.5, jaw: 0.2, lookY: -0.5, lookX: 0.35 } } });
     return HU.seq([[17.70, up], [18.18, coil], [18.30, strike], [18.5, hold], [18.95, look]], t);
 };
-GF.aaronStaffAng = t => t < 18.18 ? 0.02 - 0.06 * smooth(GF.k(t, 17.9, 18.18)) : t < 18.33 ? lerp(-0.04, -0.3, smooth(GF.k(t, 18.2, 18.33))) : -0.3 + 0.08 * smooth(GF.k(t, 18.5, 19.0));
+GF.aaronStaffAng = t => t < 18.18 ? 0.02 - 0.06 * smooth(GF.k(t, 17.9, 18.18)) : t < 18.33 ? lerp(-0.04, -0.2, smooth(GF.k(t, 18.2, 18.33))) : -0.2 + 0.07 * smooth(GF.k(t, 18.5, 19.0));
 GF.mosesPose1 = t => HU.seq([
     [17.70, { fd: -1, yaw: -0.32, lean: 0.02, legL: { f: [-54, 0] }, legR: { f: [56, 0] }, armL: { w: [-120, -640], hand: 'grip', bend: 1, front: true }, armR: { w: [70, -380], hand: 'relax' }, head: { ex: { yaw: -0.25, pitch: 0.12, browIn: 0.4, lookX: -0.4, lookY: 0.25 } } }],
     [18.42, { fd: -1, yaw: -0.32, lean: 0.07, legL: { f: [-54, 0] }, legR: { f: [56, 0] }, armL: { w: [-120, -650], hand: 'grip', bend: 1, front: true }, armR: { w: [40, -420], hand: 'relax' }, head: { ex: { yaw: -0.32, pitch: 0.2, browIn: 0.6, browUp: 0.4, lookX: -0.5, lookY: 0.45 } } }],
@@ -323,34 +333,35 @@ GF.onlooker = (k, t, t0) => {   // the overseer shades his eyes, the labourer ca
 };
 GF.shotG1 = function (ctx, t, lt) {
     const LT = GF.L1, Lw = LT.Lw;
-    // camera: steady, a small push after the strike (motivated by the impact), a 4 px jolt on it
-    const z = 1 + 0.045 * smooth(GF.k(t, 18.33, 19.25)), j = GF.hit(t, 18.346, 0.05) * 4, cx = 520, cy = 1150;
+    // camera: waist height and close (the DP staging): the brothers fill half the frame, the horizon crosses at their
+    // waists; a small push after the strike (motivated by the impact), a 4 px jolt on it
+    const z = 1 + 0.04 * smooth(GF.k(t, 18.33, 19.25)), j = GF.hit(t, 18.346, 0.05) * 4, cx = 540, cy = 1300;
     ctx.save(); ctx.translate(cx, cy + j); ctx.scale(z, z); ctx.translate(-cx, -cy);
-    ctx.drawImage(GF.g1BG(), -60 - lt * 8, 0);
-    // the overseer and two labourers behind (left), flinching as the wave reaches them
-    const on = [[C5.citizen(305, { female: false, elder: true }), 150, 1100, 0.4, 18.62, 0], [C5.citizen(312, { female: false }), 236, 1106, 0.42, 18.58, 1], [C5.citizen(318, { female: true }), 76, 1112, 0.43, 18.66, 2]];
+    ctx.drawImage(GF.g1BG(), -126 - lt * 9, 0, (W + 120) * 1.1, H * 1.1);
+    // the overseer and two labourers further back (left), flinching as the wave reaches them
+    const on = [[C5.citizen(318, { female: true }), -10, 1352, 0.5, 18.66, 2], [C5.citizen(305, { female: false, elder: true }), 76, 1340, 0.48, 18.62, 0], [C5.citizen(312, { female: false }), 166, 1360, 0.5, 18.58, 1]];
     for (const [P, ox, oy, os, tf, k] of on) { GF.feet(ctx, ox, oy, os, 0.35);
-        GF.human(ctx, ox, oy, os, P, tt => GF.onlooker(k, tt, tf), LT, t, { live: { seed: P.seed * 0.1 }, props: k === 1 ? (c, K, arms, st) => { if (st === 'front') W4.basket(c, arms.R.Wr[0] - 10, arms.R.Wr[1] + 30, 1.3, LT.Lw, 9, { fill: '#9a8040' }); } : null }, 1); }
-    const sx = 716, sy = 1236;
-    GF.dustWave(ctx, t, 18.346, sx, sy, 1, true);
-    // Moses (right, behind), staff planted
-    const mx = 860, my = 1180, ms = 0.74;
+        GF.human(ctx, ox, oy, os, P, tt => GF.onlooker(k, tt, tf), LT, t, { live: { seed: P.seed * 0.1 }, props: k === 1 ? (c, K, arms, st) => { if (st === 'front') W4.basket(c, arms.R.Wr[0] - 10, arms.R.Wr[1] + 30, 1.3, LT.Lw, 9, { fill: '#9a8040' }); } : null }, 0.7); }
+    const sx = 694, sy = 1716;
+    GF.dustWave(ctx, t, 18.346, sx, sy, 1.35, true);
+    // Moses (right, a step behind), staff planted
+    const mx = 880, my = 1690, ms = 0.98;
     GF.feet(ctx, mx, my, ms, 0.4);
-    GF.human(ctx, mx, my, ms, C5.moses, GF.mosesPose1, LT, t, { live: { seed: 3.1 }, props: (c, K, arms, st) => { if (st === 'front') GF.staffAt(c, C5.grip(arms.L, K.D.hand), 0.03, 960, 0.66, { L: LT.L, crook: -1 }); } }, 0.64);
+    GF.human(ctx, mx, my, ms, C5.moses, GF.mosesPose1, LT, t, { live: { seed: 3.1 }, props: (c, K, arms, st) => { if (st === 'front') GF.staffAt(c, C5.grip(arms.L, K.D.hand), 0.03, 960, 0.66, { L: LT.L, crook: -1 }); } }, 0.42);
     // Aaron, the strike
-    const ax = 430, ay = 1236, as = 0.86;
+    const ax = 330, ay = 1720, as = 1.16;
     GF.feet(ctx, ax + 20, ay, as, 0.5, 1.2);
-    GF.human(ctx, ax, ay, as, C5.aaron, GF.aaronPose, LT, t, { live: { seed: 5.7 }, props: (c, K, arms, st) => { if (st === 'front') GF.staffAt(c, C5.grip(arms.R, K.D.hand), GF.aaronStaffAng(t), 860, 0.8, { L: LT.L, crook: 1 }); } }, 0.66);
-    GF.dustWave(ctx, t, 18.346, sx, sy, 1, false);
-    W4.dust(ctx, sx, sy, 1.3, t, 18.346, 61, '#f0cc98', { n: 18, life: 1.6, spread: 1.5 });
-    GF.motes1(ctx, t, sx, sy);
-    // foreground: pebbles and chaff close to the lens, the rolling dust reaches us last
-    W4.tufts(ctx, -40, 1640, W + 40, 1900, 14, 23, '#7a6a3a', t, 0.3);
-    ctx.drawImage(GF.g1FG(), -30 - lt * 22, 0);
+    GF.human(ctx, ax, ay, as, C5.aaron, GF.aaronPose, LT, t, { live: { seed: 5.7 }, props: (c, K, arms, st) => { if (st === 'front') GF.staffAt(c, C5.grip(arms.R, K.D.hand), GF.aaronStaffAng(t), 860, 0.8, { L: LT.L, crook: 1 }); } }, 0.44);
+    GF.dustWave(ctx, t, 18.346, sx, sy, 1.35, false);
+    W4.dust(ctx, sx, sy, 1.75, t, 18.346, 61, '#f0cc98', { n: 18, life: 1.6, spread: 1.5 });
+    GF.motes1(ctx, t, sx, sy - 40);
+    W4.tufts(ctx, -40, 1760, W + 40, 1920, 12, 23, '#7a6a3a', t, 0.3);
     ctx.restore();
+    // the soft foreground at the lens (more parallax than the set)
+    ctx.drawImage(GF.g1FG(), -60 - lt * 30, 0);
     // the sun's bloom behind them, and a warm pulse on the strike
-    P4.light(ctx, GF.SUN1[0], GF.SUN1[1], 520, '#ffd8a0', 0.35 + 0.25 * GF.hit(t, 18.346, 0.35), 'screen', 0.8);
-    const dw = smooth(GF.k(t, 18.5, 19.25)); if (dw > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 0, 900, 0, 1920, [[0, 'rgba(255,214,160,0)'], [1, `rgba(240,200,150,${0.3 * dw})`]]); ctx.fillRect(0, 900, W, 1020); ctx.restore(); }
+    P4.light(ctx, 611, 836, 560, '#ffd8a0', 0.35 + 0.25 * GF.hit(t, 18.346, 0.35), 'screen', 0.8);
+    const dw = smooth(GF.k(t, 18.5, 19.25)); if (dw > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 0, 1000, 0, 1920, [[0, 'rgba(255,214,160,0)'], [1, `rgba(240,200,150,${0.3 * dw})`]]); ctx.fillRect(0, 1000, W, 920); ctx.restore(); }
 };
 
 // ================================================================ G2 THE DUST BECOMES GNATS (19.254 → 20.149)
@@ -661,22 +672,23 @@ GF.f1BG = function () {
 };
 // the near terrace (the roof we stand on): floor, parapet, jars, a mat of drying grain, the stair hatch
 GF.f1Terrace = function () {
-    return W4.cache('GF_f1ter', W, H, (x) => {
+    return W4.cache('GF_f1ter2', W, H, (x) => {
         const Lw = GF.L4.Lw;
-        x.fillStyle = lg(x, 0, 1270, 0, H, [[0, '#e0caa4'], [0.4, '#d2b88e'], [1, '#b49470']]); x.beginPath(); x.moveTo(0, 1290); x.lineTo(W, 1250); x.lineTo(W, H); x.lineTo(0, H); x.fill();
-        P4.texAtop(x, 'plaster', 0.45, 'overlay', 1.1);
-        // the parapet's coping along the far edge (its sunlit top)
-        x.fillStyle = '#cdb08a'; x.beginPath(); x.moveTo(0, 1262); x.lineTo(W, 1222); x.lineTo(W, 1262); x.lineTo(0, 1306); x.fill();
-        x.fillStyle = '#f2e2c2'; x.beginPath(); x.moveTo(0, 1258); x.lineTo(W, 1218); x.lineTo(W, 1228); x.lineTo(0, 1270); x.fill();
-        // a mat of drying grain, the stair hatch (right), the jars (left)
-        x.fillStyle = '#c8a860'; x.beginPath(); x.moveTo(120, 1780); x.lineTo(520, 1760); x.lineTo(560, 1900); x.lineTo(80, 1920); x.fill();
-        for (let i = 0; i < 260; i++) { const r = rngFrom(i + 5); x.fillStyle = r() < 0.5 ? 'rgba(240,210,130,0.7)' : 'rgba(150,110,50,0.5)'; x.fillRect(100 + r() * 440, 1770 + r() * 140, 3, 2); }
-        x.fillStyle = '#2a1a14'; x.beginPath(); x.moveTo(780, 1600); x.lineTo(1000, 1588); x.lineTo(1030, 1720); x.lineTo(800, 1736); x.fill();
-        x.fillStyle = '#6a4a34'; for (let k = 0; k < 3; k++) { x.fillRect(800 + k * 6, 1640 + k * 34, 210, 12); }
-        x.fillStyle = 'rgba(255,240,210,0.6)'; x.fillRect(780, 1598, 222, 4);
-        for (const [jx, jy, js] of [[60, 1560, 1.6], [150, 1590, 1.3], [985, 1450, 1.2]]) { P4.contact(x, jx, jy, 60 * js, 12 * js, 0.4); W4.jar(x, jx, jy, js, Lw, {}); }
-        // the line posts
-        for (const [px, py] of [[96, 1500], [742, 1460]]) { x.strokeStyle = '#6a4a30'; x.lineWidth = 12; x.beginPath(); x.moveTo(px, py); x.lineTo(px + 4, 930); x.stroke(); P4.contact(x, px, py, 30, 8, 0.5); }
+        x.fillStyle = lg(x, 0, 1300, 0, H, [[0, '#d8c09a'], [0.35, '#cdb08a'], [1, '#a88a66']]); x.beginPath(); x.moveTo(0, 1330); x.lineTo(W, 1300); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+        P4.texAtop(x, 'plaster', 0.45, 'overlay', 1.3);
+        // the parapet: its inner face in shade and its sunlit coping
+        x.fillStyle = '#b89a74'; x.beginPath(); x.moveTo(0, 1272); x.lineTo(W, 1244); x.lineTo(W, 1302); x.lineTo(0, 1332); x.fill();
+        x.fillStyle = '#f2e2c2'; x.beginPath(); x.moveTo(0, 1262); x.lineTo(W, 1234); x.lineTo(W, 1248); x.lineTo(0, 1278); x.fill();
+        x.fillStyle = 'rgba(90,60,40,0.25)'; x.fillRect(0, 1330, W, 18);
+        // the stair hatch (right, a few steps back) with the top steps going down
+        x.fillStyle = '#2a1a14'; x.beginPath(); x.moveTo(760, 1452); x.lineTo(985, 1446); x.lineTo(1000, 1560); x.lineTo(770, 1568); x.fill();
+        x.fillStyle = '#6a4a34'; for (let k = 0; k < 3; k++) x.fillRect(776 + k * 4, 1478 + k * 28, 214 - k * 6, 10);
+        x.fillStyle = 'rgba(255,240,210,0.7)'; x.fillRect(758, 1449, 228, 4);
+        // jars along the parapet, a basket, a stool
+        for (const [jx, jy, js] of [[70, 1420, 1.3], [150, 1404, 1.05], [1010, 1380, 1.0]]) { P4.contact(x, jx, jy, 54 * js, 11 * js, 0.4); W4.jar(x, jx, jy, js, Lw, {}); }
+        W4.basket(x, 640, 1420, 1.2, Lw, 7, { fill: '#b89a58' });
+        // the line posts, near the lens (left and right edges)
+        for (const [px, py, w] of [[38, 1720, 18], [1046, 1700, 18]]) { x.strokeStyle = '#5a3a24'; x.lineWidth = w; x.beginPath(); x.moveTo(px, py); x.lineTo(px + 6, 760); x.stroke(); P4.contact(x, px, py, 40, 9, 0.5); }
     });
 };
 // the swarm's density over the screen: a front that rolls in from the upper left; Goshen (right of the canal) is spared
@@ -690,19 +702,24 @@ GF.swarmD = function (x, y, t) {
 GF.swarmLayer = function (ctx, t, a = 1) {
     const gw = 108, gh = 192, c = pooled('GF_swd', gw, gh), cx = c.getContext('2d'), img = cx.createImageData(gw, gh), d = img.data;
     for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const v = GF.swarmD(i * 10 + 5, j * 10 + 5, t), k = (j * gw + i) * 4;
-        d[k] = 24; d[k + 1] = 18; d[k + 2] = 14; d[k + 3] = Math.round(255 * Math.pow(v, 1.7) * 0.5 * a); }
+        d[k] = 24; d[k + 1] = 18; d[k + 2] = 14; d[k + 3] = Math.round(255 * Math.pow(v, 2.0) * 0.3 * a); }
     cx.putImageData(img, 0, 0);
-    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.filter = 'blur(6px)'; ctx.drawImage(c, 0, 0, W, H); ctx.restore();
+    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.filter = 'blur(4px)'; ctx.drawImage(c, 0, 0, W, H); ctx.restore();
 };
 // thousands of specks inside the cloud: each a fly, jittering, the density decides whether it is shown
 GF.swarmSpecks = function (ctx, t, y0, y1, n) {
-    ctx.fillStyle = 'rgba(16,12,10,0.85)';
+    // each fly: drifting with the cloud plus its own jitter; drawn as a short streak along its velocity (1/60 s blur),
+    // shown with a probability that follows the density (dense core, ragged edges)
+    const P = [new Path2D(), new Path2D(), new Path2D()];
     for (let i = 0; i < n; i++) {
-        const h = k => hash(i * 9.13 + k * 1.71 + 4), x = h(1) * (W + 200) - 100 + (t - 21.4) * (240 + h(2) * 160), y = y0 + h(3) * (y1 - y0) + (t - 21.4) * 80 * h(4);
-        const [bx, by] = GF.brown(i, t * 1.8, 5, 14), X = ((x + bx) % (W + 200) + W + 200) % (W + 200) - 100, Y = y + by;
-        const v = GF.swarmD(X, Y, t); if (v < 0.08 + h(5) * 0.6) continue;
-        const z = 1.2 + (Y - y0) / (y1 - y0) * 2.4; ctx.fillRect(X, Y, z * 1.7, z * 1.1);
+        const h = k => hash(i * 9.13 + k * 1.71 + 4), sp = 240 + h(2) * 160, x = h(1) * (W + 200) - 100 + (t - 21.4) * sp, y = y0 + h(3) * (y1 - y0) + (t - 21.4) * 80 * h(4);
+        const b0 = GF.brown(i, t * 1.8, 5, 16), b1 = GF.brown(i, t * 1.8 + 0.04, 5, 16), X = ((x + b0[0]) % (W + 200) + W + 200) % (W + 200) - 100, Y = y + b0[1];
+        const v = GF.swarmD(X, Y, t); if (v < 0.05 + h(5) * 0.75) continue;
+        const d = (Y - y0) / (y1 - y0), vx = sp + (b1[0] - b0[0]) * 45, vy = 80 * h(4) + (b1[1] - b0[1]) * 45, m = Math.hypot(vx, vy) || 1, L = 2 + d * 5 + (h(6) < 0.2 ? 4 : 0);
+        P[d < 0.35 ? 0 : d < 0.7 ? 1 : 2].moveTo(X - vx / m * L, Y - vy / m * L); P[d < 0.35 ? 0 : d < 0.7 ? 1 : 2].lineTo(X, Y);
     }
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(16,12,10,0.88)';
+    ctx.lineWidth = 1.4; ctx.stroke(P[0]); ctx.lineWidth = 2.1; ctx.stroke(P[1]); ctx.lineWidth = 2.9; ctx.stroke(P[2]); ctx.restore();
     // mid-distance flies big enough to read as flies, inside the dense cores
     for (let i = 0; i < 150; i++) {
         const h = k => hash(i * 4.77 + k * 2.13 + 8), X = ((h(1) * (W + 200) + (t - 21.4) * (300 + h(2) * 200) + GF.brown(i, t * 2, 8, 30)[0]) % (W + 200)) - 100, Y = y0 + h(3) * (y1 - y0) + GF.brown(i, t * 2, 8, 30)[1];
@@ -749,30 +766,32 @@ GF.shotFL1 = function (ctx, t, lt) {
     // the swarm's shadow running over the roofs ahead of it
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.translate(-70, 60); ctx.globalAlpha = 0.9; GF.swarmLayer(ctx, t + 0.12, 0.8); ctx.restore();
     GF.swarmLayer(ctx, t, 1);
-    GF.swarmSpecks(ctx, t, 200, 1300, 4800);
+    GF.swarmSpecks(ctx, t, 200, 1300, 9000);
     ctx.restore();
-    // the terrace (not scaled: we stand on it)
+    // the terrace (not scaled: we stand on it); the cloud's shade reaches it
     ctx.drawImage(GF.f1Terrace(), 0, 0);
-    const dk = clamp(GF.swarmD(300, 1300, t) * 1.2); if (dk > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(150,130,140,${0.55 * dk})`; ctx.fillRect(0, 1200, W, 720); ctx.restore(); }
-    // the linen line and the sheets (the woman pulls the middle one down)
-    const pull = smooth(GF.k(t, 21.55, 21.95));
-    ctx.strokeStyle = 'rgba(70,50,36,0.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(100, 940); ctx.quadraticCurveTo(420, 990, 746, 950); ctx.stroke();
-    for (const [sx, sw, c, sd] of [[150, 120, '#f4eee2', 1], [560, 150, '#e8dcc2', 2]]) { const fl = Math.sin(t * 9 + sd) * 10 + GF.swarmD(sx, 1000, t) * 30 * Math.sin(t * 23 + sd);
-        ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(sx, 958); ctx.lineTo(sx + sw, 968); ctx.quadraticCurveTo(sx + sw + fl, 1100, sx + sw + fl * 1.4, 1210); ctx.lineTo(sx + fl * 1.2, 1200); ctx.quadraticCurveTo(sx + fl, 1080, sx, 958); ctx.fill();
-        ctx.fillStyle = 'rgba(120,100,80,0.18)'; ctx.fillRect(sx + sw * 0.6, 966, sw * 0.4, 230); }
-    // the boy: runs across and drops into the hatch on the clap 22.836
-    const bu = GF.k(t, 22.0, 22.78), bx = lerp(-80, 890, bu), drop = smooth(GF.k(t, 22.78, 23.0)), by = 1606 + drop * 330;
-    if (t > 21.98 && drop < 1) { ctx.save(); if (drop > 0) { ctx.beginPath(); ctx.rect(0, 0, W, 1594); ctx.moveTo(780, 1600); ctx.lineTo(1000, 1588); ctx.lineTo(1030, 1720); ctx.lineTo(800, 1736); ctx.closePath(); ctx.clip(); }
-        GF.feet(ctx, bx, 1606, 0.42, 0.4 * (1 - drop)); GF.human(ctx, bx, by, 0.42, C5.citizen(341, { child: true }), GF.boyRun, LT, t, { live: { seed: 6.6 } }, 1); ctx.restore(); }
-    // the mother with the sheet
-    const mx = 400, my = 1640, ms = 0.62;
+    const dk = clamp(GF.swarmD(300, 1260, t) * 1.2); if (dk > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(160,140,150,${0.5 * dk})`; ctx.fillRect(0, 1230, W, 690); ctx.restore(); }
+    // the linen line high across the frame, two sheets still on it (they shake as the cloud arrives)
+    ctx.strokeStyle = 'rgba(70,50,36,0.85)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(44, 790); ctx.quadraticCurveTo(540, 860, 1050, 776); ctx.stroke();
+    for (const [sx, sw, c, sd] of [[96, 150, '#f4eee2', 1], [720, 170, '#e8dcc2', 2]]) { const y0 = 800 + (sx > 500 ? -4 : 8), fl = Math.sin(t * 9 + sd) * 12 + GF.swarmD(sx, 900, t) * 36 * Math.sin(t * 23 + sd);
+        ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(sx, y0); ctx.lineTo(sx + sw, y0 + 10); ctx.quadraticCurveTo(sx + sw + fl, y0 + 170, sx + sw + fl * 1.4, y0 + 330); ctx.lineTo(sx + fl * 1.2, y0 + 320); ctx.quadraticCurveTo(sx + fl, y0 + 160, sx, y0); ctx.fill();
+        ctx.fillStyle = 'rgba(120,100,80,0.18)'; ctx.fillRect(sx + sw * 0.6, y0 + 8, sw * 0.4, 320); }
+    // the boy, a few steps behind her: runs across and drops through the hatch on the clap 22.836
+    const bu = GF.k(t, 22.0, 22.78), bx = lerp(-80, 872, bu), drop = smooth(GF.k(t, 22.78, 23.0)), by = 1486 + drop * 300;
+    if (t > 21.98 && drop < 1) { ctx.save(); if (drop > 0) { ctx.beginPath(); ctx.rect(0, 0, W, 1447); ctx.moveTo(760, 1452); ctx.lineTo(985, 1446); ctx.lineTo(1000, 1560); ctx.lineTo(770, 1568); ctx.closePath(); ctx.clip(); }
+        GF.feet(ctx, bx, 1486, 0.6, 0.4 * (1 - drop)); GF.human(ctx, bx, by, 0.6, C5.citizen(341, { child: true }), GF.boyRun, LT, t, { live: { seed: 6.6 } }, 0.75); ctx.restore(); }
+    // the mother with the sheet: a medium shot, her face and her reaction carry it
+    const mx = 420, my = 1890, ms = 1.15;
     GF.feet(ctx, mx, my, ms, 0.45);
     GF.human(ctx, mx, my, ms, C5.citizen(337, { female: true }), GF.mother4, LT, t, { live: { seed: 7.3 }, props: (c, K, arms, st) => {
-        if (st === 'front') GF.sheet4(c, C5.grip(arms.L, K.D.hand), C5.grip(arms.R, K.D.hand), t); } }, 0.7);
-    // flies at the lens: they arrive with the cloud, dart, streak past
-    const nn = Math.floor(lerp(0, 26, smooth(GF.k(t, 21.9, 22.6))));
-    for (let i = 0; i < nn; i++) { const q = GF.dart(i, t, 71, [540, 900], [620, 760], { d: 0.2 }), sc = 0.5 + hash(i * 3.3) * 1.3;
+        if (st === 'front') GF.sheet4(c, C5.grip(arms.L, K.D.hand), C5.grip(arms.R, K.D.hand), t); } }, 0.55);
+    // flies at the lens: they arrive with the cloud, dart, streak past (soft), and a few cross sharp
+    const nn = Math.floor(lerp(0, 22, smooth(GF.k(t, 21.9, 22.6))));
+    for (let i = 0; i < nn; i++) { const q = GF.dart(i, t, 71, [540, 860], [620, 700], { d: 0.2 }), sc = 0.5 + hash(i * 3.3) * 1.3;
         GF.flyAt(ctx, q.x, q.y, sc, t, i, { view: 'side', dir: q.dir, vel: q.vel, focus: sc > 1.3 ? 2 : sc > 0.9 ? 1 : 0, ang: clamp(q.vel[1] / 3000, -0.5, 0.5) }); }
+    for (let i = 0; i < 4; i++) { const t0 = 21.95 + i * 0.3, u = t - t0; if (u < 0 || u > 0.7) continue; const dir = i % 2 ? -1 : 1, vx = dir * 1900, vy = (hash(i * 7) - 0.5) * 500;
+        const x = (dir > 0 ? -120 : W + 120) + vx * u, y = 420 + hash(i * 3.1) * 700 + vy * u + Math.sin(u * 30 + i) * 14;
+        GF.flyAt(ctx, x, y, 1.05 + hash(i) * 0.3, t, i, { view: 'side', dir, vel: [vx, vy], focus: 0, ang: clamp(vy / 3000, -0.4, 0.4) * dir }); }
     // noon glare
     P4.light(ctx, 980, 200, 600, '#fff4dc', 0.25, 'screen', 1);
 };

@@ -125,7 +125,7 @@ HL.pile = function (ctx, t, t0, t1, m, seed, pos, o = {}) {
     if (t < t0) return;
     for (let j = 0; j < m; j++) {
         const ta = lerp(t0, t1, Math.pow(hash(j * 2.71 + seed), o.pow ?? 0.8)); if (t < ta) continue;
-        const [x, y, z] = pos(j), rad = (o.r ? o.r(z) : lerp(1.6, 8, z)) * (0.55 + 0.7 * hash(j * 5.3 + seed)), u = Math.min(1, (t - ta) / 0.12);
+        const [x, y, z] = pos(j); if (o.skip && o.skip(x, y)) continue; const rad = (o.r ? o.r(z) : lerp(1.6, 8, z)) * (0.55 + 0.7 * hash(j * 5.3 + seed)), u = Math.min(1, (t - ta) / 0.12);
         HL.groundStone(ctx, x, y, rad * (0.6 + 0.4 * u), Math.floor(hash(j * 9.1 + seed) * 8), 0, (o.a ?? 1));
     }
 };
@@ -377,6 +377,8 @@ HL.sky = function (ctx, t, lt, list, o = {}) {
     ctx.fillStyle = lg(ctx, 0, o.y0 ?? -80, 0, o.y1 ?? 1100, [[0, '#3c405c'], [0.55, '#6a6e8a'], [1, '#9a98ac']]); ctx.fillRect(-200, o.y0 ?? -80, W + 400, (o.y1 ?? 1100) - (o.y0 ?? -80));
     const D = QT.stormDecks(), fls = list.map(e => ({ x: e.dx ?? e.a[0], y: e.dy ?? e.a[1] + 80, r: e.dr ?? 900, a: ST4.strike(t, e.t) * (e.k ?? 1) }));
     ST4.litDeck(ctx, D.hi, (o.hx ?? -300) - lt * (o.hv ?? 40), o.hy ?? -60, fls, { k: 'HLh' });
+    { const y0 = o.y0 ?? -80, y1 = o.y1 ?? 1100, at = y => { const u = clamp((y - y0) / (y1 - y0)); return u < 0.55 ? mix('#3c405c', '#6a6e8a', u / 0.55) : mix('#6a6e8a', '#9a98ac', (u - 0.55) / 0.45); };
+      const yb = (o.hy ?? -60) + 760, ya = yb - 200; ctx.fillStyle = lg(ctx, 0, ya, 0, yb + 4, [[0, col(at(ya), 0)], [0.7, col(at(yb - 60), 0.8)], [1, col(at(yb), 1)]]); ctx.fillRect(-200, ya, W + 400, 204); }
     if (o.lo !== false) ST4.litDeck(ctx, D.lo, (o.lx ?? -350) - lt * (o.lv ?? 130), o.ly ?? 420, fls.map(f => Object.assign({}, f, { r: f.r * 0.8 })), { k: 'HLl' });
 };
 // planted-feet gait: d(t) = distance travelled (figure units) → foot targets, hip bob, arm swing phase.
@@ -600,7 +602,9 @@ HL.burnRow = function (ctx, t, y, yPrev, sc, ign, o) {
     HL.row(ctx, t, y, Object.assign({ flames, embers, ign: (x, fr) => ign(x) + fr * 0.12 }, o));
     HL.embers(ctx, embers, t);
     for (const f of flames) HL.flame(ctx, f.x, f.y, f.w * (o.fw || 1.2), f.h * (o.fh || 2.0), t, f.seed, f.k, HL.wind(t) * 1.5);
-    if (o.jobs) for (let i = 0; i < flames.length; i += 3) o.jobs.push([flames[i].x, flames[i].y - flames[i].h * 0.6, 220 + 600 * sc, 0.35 * flames[i].k]);
+    if (o.jobs) for (let i = 0; i < flames.length; i += 3) o.jobs.push([flames[i].x, flames[i].y - flames[i].h * 0.6, o.jR ?? 220 + 600 * sc, (o.jK ?? 0.35) * flames[i].k]);
+    // smoke off the burnt ground behind the front, rising and leaning downwind (it hides the far rows, as smoke does)
+    if (o.smoke) for (let x = -60; x < W + 60; x += o.smoke) { const xx = x + 0.6 * o.smoke * hash(x * 0.07 + y), ti = ign(xx), a = t - ti; if (a > 0.25 && a < 5) HL.smoke(ctx, xx, y - 4, t, xx * 0.11 + y, { t0: ti - 0.3, n: 5, rise: 300 + 500 * sc, drift: 360 * sc + 120, r: 30 + 90 * sc, a: 0.42 * clamp((a - 0.25) / 0.4), rate: 1.0, c: '#241e20', fire: 1.2 }); }
 };
 
 // ================================================================ H2a · the fields of Egypt, wide (34.030-34.925)
@@ -608,15 +612,15 @@ HL.H2A = {
     yH: 742,
     B: [{ t: 34.0299, a: [460, -60], b: [330, 968], seed: 811, k: 1.2, w: 1.4, branches: 7, side: -1, dx: 420, dy: 140, dr: 1000 },
         { t: 34.70, a: [900, 40], b: [960, 700], seed: 823, k: 0.45, w: 0.6, branches: 3, noFoot: true, dx: 900, dy: 200, dr: 700 }],
-    FB: [{ t0: 34.158, T: 0.32, a: [1100, -100], b: [772, 1066], s: 1.2, seed: 3 }, { t0: 34.44, T: 0.26, a: [1180, -60], b: [1010, 836], s: 0.6, seed: 5 }, { t0: 34.30, T: 0.45, a: [520, -120], b: [600, 700], s: 0.45, seed: 9 }],
+    FB: [{ t0: 34.158, T: 0.32, a: [40, -120], b: [430, 1100], s: 1.2, seed: 3 }, { t0: 34.44, T: 0.26, a: [760, -60], b: [1010, 836], s: 0.6, seed: 5 }, { t0: 34.30, T: 0.45, a: [640, -120], b: [900, 800], s: 0.45, seed: 9 }],
 };
 HL.H2A.sc = y => clamp((y - HL.H2A.yH) / (1920 - HL.H2A.yH), 0.004, 1.2);
 HL.H2A.W = (x, y) => { const s = HL.H2A.sc(y); return [540 + (x - 540) / s, 1 / s]; };
 // fire sources in screen space (x, ground y): fronts started by earlier strikes far off, the strike on the cut, the balls
 // of fire; on screen a front runs slower the farther it is (k), fast downwind, slowly upwind and across the rows
-HL.H2A.SRC = [[32.9, -240, 762], [33.25, 160, 772], [33.5, 620, 790], [32.95, 930, 758], [33.7, 380, 822], [34.0299, 330, 968], [34.478, 772, 1066], [34.70, 1010, 836]].map(([t, X, Z]) => ({ t, X, Z }));
+HL.H2A.SRC = [[32.9, -240, 762], [33.25, 160, 772], [33.5, 620, 790], [32.95, 930, 758], [33.7, 380, 822], [33.15, -220, 985], [33.75, -150, 1180], [34.0299, 330, 968], [34.478, 430, 1100], [34.70, 1010, 836], [34.75, 900, 800]].map(([t, X, Z]) => ({ t, X, Z }));
 HL.H2A.ign = (x, y) => { const k = 0.22 + 0.9 * HL.H2A.sc(y); let best = Infinity;
-    for (const s of HL.H2A.SRC) { const dx = x - s.X, dy = (y - s.Z) / Math.max(0.2, 0.25 + 0.9 * HL.H2A.sc(Math.min(y, s.Z))); const d = Math.hypot(dx / ((dx > 0 ? 520 : 80) * k), dy / 95); best = Math.min(best, s.t + d); }
+    for (const s of HL.H2A.SRC) { const dx = x - s.X, dy = (y - s.Z) / Math.max(0.2, 0.25 + 0.9 * HL.H2A.sc(Math.min(y, s.Z))); const d = Math.hypot(dx / ((dx > 0 ? 900 : 110) * k), dy / 200); best = Math.min(best, s.t + d); }
     return best + 0.2 * noise1(x * 0.006 + y * 0.013, 5) + 0.07 * noise1(x * 0.04 + y * 0.05, 8); };
 // the horizon: the town with its temple pylon on the right, palms, the far strip fields (cached)
 HL.h2far = () => W4.cache('HL_h2far', W + 200, 420, (x) => {
@@ -650,11 +654,12 @@ HL.shotH2a = function (ctx, t, lt, dur) {
         for (let x = -30; x < W + 30; x += 18) {
             const ti = S.ign(x, y), a = t - ti; if (!(a > 0)) continue;
             ctx.fillStyle = `rgba(30,20,18,${0.8 * clamp(a / 0.6)})`; ctx.fillRect(x, y - 3 - r * 2, 19, 6 + r * 4);
-            if (a < 1.8 && hash(x * 0.37 + r) > 0.35) { const k = clamp(a / 0.2) * clamp((1.8 - a) / 0.6); HL.flame(ctx, x + 9, y, 10 + 20 * sc * 6, 26 + 60 * sc * 6, t, x * 0.1 + r * 7, k, wind * 1.6); if (x % 54 === 0) jobs.push([x, y - 20, 200, 0.3 * k]); }
+            const hv = hash(x * 0.37 + r * 1.7); if (a < 1.8 && hv > 0.5) { const k = clamp(a / 0.2) * clamp((1.8 - a) / 0.6), q = 0.5 + 1.2 * (hv - 0.5) * 2; HL.flame(ctx, x + 9 + 8 * hash(x + r), y, (10 + 20 * sc * 6) * q, (26 + 60 * sc * 6) * q, t, x * 0.1 + r * 7, k, wind * 1.6); if (x % 54 === 0) jobs.push([x, y - 20, 200, 0.3 * k]); }
         }
     }
     // smoke columns over the burning land, leaning downwind across the sky
     for (const sr of S.SRC) for (let k = 0; k < 3; k++) { const kk = 0.22 + 0.9 * S.sc(sr.Z), x = sr.X + k * 150 * kk, y = sr.Z + k * 4, ti = S.ign(x, y), sc = S.sc(y); if (t > ti && sr.Z < 900) HL.smoke(ctx, x, y - 4, t, sr.X * 0.1 + k, { t0: ti - 0.8, n: 9, rise: 560 + 500 * sc, drift: 520, r: 50 + 160 * sc, a: 0.6 * clamp((t - ti) / 0.5), rate: 0.85, c: '#2c2628', fire: 1.4 }); }
+    for (const [yy, sd] of [[990, 1], [1100, 2], [1200, 3]]) for (let x = -60; x < W + 60; x += 120) { const xx = x + 50 * hash(x * 0.1 + sd), ti = S.ign(xx, yy), a = t - ti, sc = S.sc(yy); if (a > 0 && a < 5) HL.smoke(ctx, xx, yy - 6, t, xx * 0.13 + sd, { t0: ti - 0.4, n: 6, rise: 500 + 600 * sc, drift: 480, r: 40 + 150 * sc, a: 0.55 * clamp(a / 0.4), rate: 0.9, c: '#2a2426', fire: 1.6 }); }
     HL.hail(ctx, t, { t0: 33.5, n: 150, P: 0.9, z0: 0, z1: 0.3, yTop: -60, ground: (zz) => lerp(yH + 6, yH + 160, zz / 0.3), r: zz => lerp(1.4, 3.5, zz / 0.3), v: zz => lerp(1600, 2300, zz / 0.3), wind: 0.32, seed: 23, A: 0.8, shatter: 0.5, restFor: 0.25 });
     // the field, row by row from the horizon to the lens; palms and the farmer stand in it at their depth
     ctx.fillStyle = lg(ctx, 0, yH + 150, 0, 1920, [[0, '#6e6440'], [0.5, '#54482e'], [1, '#3a3020']]); ctx.fillRect(-100, yH + 148, W + 200, 1920 - yH);
@@ -715,54 +720,42 @@ HL.bigStalk = function (ctx, x, yb, h, bend, t, k, seed, burn = 0, glowK = 0) {
 
 // ================================================================ H2b · down in the barley, the fire runs at us (34.925-35.821)
 HL.H2B = { yH: 900, JAR: 35.373, B: [{ t: 35.37, a: [180, 0], b: [100, 560], seed: 841, k: 0.35, w: 0.5, branches: 3, noFoot: true, dx: 160, dy: 200, dr: 700, side: -1 }] };
-HL.H2B.ign = (x, y) => 34.80 + (x + 250) / (980 + 0.6 * (y - 1000)) + 0.18 * noise1(x * 0.006 + y * 0.01, 7) + (y - 1100) * 0.0009;
+HL.H2B.ign = (x, y) => 34.75 + (x + 250) / (700 + 0.35 * (y - 1000)) + 0.18 * noise1(x * 0.006 + y * 0.01, 7) + (y - 1100) * 0.0007;
 HL.shotH2b = function (ctx, t, lt, dur) {
     const S = HL.H2B, yH = S.yH, B = S.B, { LT } = HL.lightOf(B, t, { side0: -0.6 }), flAll = HL.flashAt(B, t);
     const wind = HL.wind(t), g = clamp((wind - 0.2) / 0.15, 0.4, 1.5), px = -40 * smooth(clamp(lt / dur)), cx = 540, cy = 1100, z = 1.02 + 0.03 * (lt / dur);
     const cam = () => { ctx.translate(cx + px, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); };
     ctx.save(); cam();
-    HL.sky(ctx, t, lt + 2.7, B, { y1: yH + 10, hy: -60, ly: 360, lx: -520 });
+    HL.sky(ctx, t, lt + 2.7, B, { y1: yH + 10, hy: -60, ly: 360, lx: -200, lv: 100 });
     // the fire wall on the far side of the field, under a ceiling of its own smoke
     const jobs = [];
     ctx.fillStyle = lg(ctx, 0, yH - 160, 0, yH + 6, [[0, 'rgba(255,120,50,0)'], [1, 'rgba(255,120,50,0.45)']]); ctx.fillRect(-100, yH - 160, W + 200, 166);
     for (let i = 0; i < 14; i++) { const x = -80 + i * 92 + hash(i * 2.1) * 40; HL.smoke(ctx, x, yH - 10, t, 70 + i, { t0: 30, n: 8, rise: 700, drift: 520, r: 90, a: 0.6, rate: 0.55, c: '#2e2628', fire: 1.5 }); }
     ctx.fillStyle = '#4a3e30'; ctx.fillRect(-100, yH, W + 200, 1100);
+    ctx.fillStyle = lg(ctx, 0, yH - 50, 0, yH + 60, [[0, 'rgba(150,96,74,0)'], [0.5, 'rgba(150,96,74,0.55)'], [1, 'rgba(150,96,74,0)']]); ctx.fillRect(-100, yH - 50, W + 200, 110);
     for (let i = 0; i < 34; i++) { const x = -80 + i * 36 + hash(i) * 20, grp = 0.5 + 0.5 * Math.sin(x * 0.012 + 1.3) + 0.25 * noise1(x * 0.03 + t * 0.6, 4); if (grp < 0.35) continue; HL.flame(ctx, x, yH + 6, 30 + 30 * grp, (60 + 170 * grp) * (0.7 + 0.5 * hash(i * 3.3)), t, 90 + i, 0.9, wind * 1.6); if (i % 4 === 0) jobs.push([x, yH - 60, 380, 0.45 * grp]); }
     // the field toward us: the burning front runs left to right through the rows
-    const rows = [940, 975, 1015, 1060, 1110, 1165, 1225];
+    const rows = [940, 975, 1015, 1060, 1110, 1165, 1225, 1295, 1375, 1470, 1580, 1710, 1860, 2010];
     let yPrev = yH + 4;
     for (let i = 0; i < rows.length; i++) {
         const y = rows[i], sc = 0.2 + (y - yH) / 420;
         ctx.fillStyle = `rgba(90,72,48,${0.5})`; ctx.fillRect(-100, yPrev, W + 200, y - yPrev + 1);
         // clods along the furrow
         ctx.fillStyle = '#5a4a36'; for (let k = 0; k < 30; k++) { const cx0 = -60 + k * 42 + hash(k + i * 9) * 30; ctx.beginPath(); ctx.ellipse(cx0, y + 2, 10 * sc, 4 * sc, 0, Math.PI, TAU); ctx.fill(); }
-        HL.burnRow(ctx, t, y, yPrev, sc, x => S.ign(x, y), { x0: -100, x1: W + 100, n: Math.round(60 + 30 * (1 - sc)), h: 230 * sc, k: 0.6 + 1.4 * sc, seed: 200 + i, wind: HL.wind, jobs, fw: 1.4, fh: 1.7, flameEvery: 2, yj: 26 * sc,
+        if (i === 8) {   // the stones that already fell lie thick in the near furrows
+            HL.pile(ctx, t, 34.5, 36, 120, 43, j => { const zz = hash(j * 1.3); return [lerp(-60, W + 60, hash(j * 2.9)), lerp(950, 1360, zz), zz]; }, { r: zz => lerp(3, 12, zz) }); }
+        HL.burnRow(ctx, t, y, yPrev, sc, x => S.ign(x, y), { x0: -100, x1: W + 100, n: Math.round(clamp(90 / Math.pow(sc, 0.6), 26, 90)), h: 230 * sc, k: 0.6 + 1.4 * sc, seed: 200 + i, wind: HL.wind, jobs, fw: 1.4 / Math.max(1, Math.sqrt(sc)), fh: 1.7 / Math.max(1, Math.sqrt(sc)), flameEvery: sc > 1 ? 2 : 2, yj: 26 * sc, jR: 200 + 260 * sc, jK: 0.28, smoke: Math.round(90 + 50 * sc),
             flat: (x, fr) => clamp((t - 34.95 - 0.7 * hash(Math.floor(x / 70) + i * 3.7)) / 0.35) * (hash(Math.floor(x / 110) * 2.3 + i) > 0.55 ? 1 : 0.25) });
-        if (i === 4) {   // a water jar left at the field's edge: a stone bursts it on the clap; the grain inside spills
-            const jx = 760, jy = y + 4;
-            if (t < S.JAR) W4.jar(ctx, jx, jy, 1.05, LT.Lw, { c: '#b46a3e', band: 'rgba(40,70,100,0.7)' });
-            else { const d = t - S.JAR; ctx.save(); ctx.fillStyle = '#8a4a2a'; for (let k = 0; k < 5; k++) { const a = -0.3 + k * 0.7; ctx.save(); ctx.translate(jx + Math.cos(a) * 30, jy - 8 + Math.sin(a) * 4); ctx.rotate(a + 1.2); ctx.beginPath(); ctx.moveTo(-14, -4); ctx.lineTo(16, -8); ctx.lineTo(10, 8); ctx.lineTo(-12, 6); ctx.fill(); ctx.restore(); } ctx.restore();
-                ctx.fillStyle = 'rgba(214,190,120,0.9)'; ctx.beginPath(); ctx.ellipse(jx + 10 + 30 * clamp(d / 0.3), jy, 40 * clamp(d / 0.3) + 6, 7, 0, 0, TAU); ctx.fill(); }
-            ST4.impact(ctx, t, S.JAR, jx, jy - 60, 1.3, { frag: [['#eef6ff', 10], ['#b46a3e', 14], ['#d6be78', 10]], seed: 7, floor: jy + 6, wind: 0.3, dust: '170,150,120' });
-        }
         yPrev = y;
     }
     // egg-sized stones bursting and bouncing on the clods
-    HL.hail(ctx, t, { t0: 34.3, n: 70, P: 0.75, z0: 0.2, z1: 0.8, yTop: -80, ground: (zz) => lerp(930, 1250, (zz - 0.2) / 0.6), r: zz => lerp(4, 15, (zz - 0.2) / 0.6), v: zz => lerp(2400, 3600, zz), wind: 0.32, seed: 41, shatter: 0.4, dust: '160,140,110', restFor: 0.5, bounce: 1.4 });
-    HL.pile(ctx, t, 34.5, 36, 120, 43, j => { const zz = hash(j * 1.3); return [lerp(-60, W + 60, hash(j * 2.9)), lerp(950, 1260, zz), zz]; }, { r: zz => lerp(3, 10, zz) });
-    // the foreground: tall stalks at both edges of the frame, beaten and bent; the left clump catches at the end
-    // the left clump catches as the front reaches it (35.55 on): glow, flames up the stalks, char
-    for (const [x0, n, sd, ign] of [[-40, 7, 300, 35.5], [880, 6, 310, null]]) for (let i = 0; i < n; i++) {
-        const x = x0 + i * 38 + hash(i + sd) * 20, h = 820 + 260 * hash(i * 3.1 + sd), gust = 0.5 + 0.5 * Math.sin(x * 0.01 - t * 5.2), ti = ign == null ? null : ign + i * 0.06 + hash(i * 7.3) * 0.1, a = ti == null ? -1 : t - ti;
-        const bend = 0.18 + 0.22 * gust * wind / 0.3 + (sd === 310 ? 0.35 * clamp((t - 35.2) / 0.3) : 0), burn = a > 0 ? clamp((a - 0.1) / 0.5) : 0, gk = a > 0 ? clamp(1 - Math.abs(a - 0.2) / 0.35) : 0;
-        HL.bigStalk(ctx, x, 1990, h, bend, t, 2.8, sd + i, burn, gk);
-        if (a > 0) { const k = clamp(a / 0.15) * clamp((1.6 - a) / 0.6); HL.flame(ctx, x + 30, 1990 - 300, 110, 560 * (0.7 + 0.5 * hash(i)), t, sd + i * 3, k, wind * 1.6); HL.sparks(ctx, x + 40, 1990 - 600, t, sd + i, k, { n: 6, rise: 600, drift: 700, s: 2 }); if (i % 2 === 0) jobs.push([x + 30, 1500, 900, 0.5 * k]); }
-    }
+    HL.hail(ctx, t, { t0: 34.3, n: 100, P: 0.75, z0: 0.2, z1: 0.8, yTop: -80, ground: (zz) => lerp(930, 1950, Math.pow((zz - 0.2) / 0.6, 1.5)), r: zz => lerp(4, 22, Math.pow((zz - 0.2) / 0.6, 1.3)), v: zz => lerp(2400, 3600, zz), wind: 0.32, seed: 41, shatter: 0.4, dust: '160,140,110', restFor: 0.5, bounce: 1.4 });
+    HL.pile(ctx, t, 34.6, 36, 70, 44, j => { const zz = hash(j * 1.7 + 0.2); return [lerp(-60, W + 60, hash(j * 3.3)), lerp(1380, 1960, zz), 0.5 + zz]; }, { r: zz => lerp(10, 22, zz - 0.5), skip: (x, y) => t > S.ign(x, y) + 0.15 });
     ctx.restore();
     ST4.grade(ctx, 0.52, flAll, { c: '#4a5480', top: 0.2 });
     ctx.save(); cam();
     for (const e of B) HL.bolt(ctx, e, t, 'h2b');
-    HL.light(ctx, jobs.map(j => [j[0], j[1], j[2], j[3], '#ff7428']), 0.95);
+    HL.light(ctx, jobs.map(j => [j[0], j[1], j[2], j[3], '#ff7428']), 0.7);
     HL.curtain(ctx, t, 0, 1920, 0.14, { s: 1.4, v: 2800, wind: 0.32 });
     HL.hail(ctx, t, { t0: 34.2, n: 24, P: 0.7, z0: 0.8, z1: 1, yTop: -160, ground: () => 2060, r: zz => lerp(16, 30, (zz - 0.8) / 0.2), v: zz => lerp(3600, 4600, zz), wind: 0.32, seed: 47, A: 0.95, fl: flAll, shutter: 0.016 });
     ctx.restore();
@@ -828,7 +821,7 @@ HL.ipyPose = (() => {
     const look = Object.assign({}, shield, { lean: 0.3, bend: 0.22, twist: -0.3, head: { dx: -10, ex: { yaw: -0.55, pitch: -0.42, lookX: -0.5, lookY: -0.6, wide: 1, browUp: 1, browIn: 0.9, jaw: 0.42, press: 0 } } });
     return t => t < 36.2 ? run(HL.H3.dist(t)) : HU.seq([[36.2, run(HL.H3.dist(36.2))], [36.24, arrive], [36.26, arrive], [36.33, flinch], [36.6, flinch], [36.82, shield], [37.12, shield], [37.26, look]], t);
 })();
-HL.H3.path = t => { const v = clamp((t - 35.62) / (36.24 - 35.62)), u = 1 - Math.pow(1 - v, 1.4); return [lerp(200, 600, u), lerp(1080, 1508, u), lerp(0.46, 0.84, u)]; };
+HL.H3.path = t => { const v = clamp((t - 35.62) / (36.24 - 35.62)), u = 1 - Math.pow(1 - v, 1.4); return [lerp(190, 560, u), lerp(1080, 1508, u), lerp(0.46, 0.84, u)]; };
 HL.H3.dist = t => { const v = clamp((t - 35.62) / (36.24 - 35.62)), u = 1 - Math.pow(1 - v, 1.4); return u * 1050 + (t < 35.62 ? (t - 35.62) * 1700 : 0); };
 HL.bakiPose = (() => {
     const run = d => { const gt = HL.gait(d + 230, { stride: 470, duty: 0.34, lift: 90, dir: 1 });
@@ -846,27 +839,27 @@ HL.bakiPose = (() => {
         head: { ex: { yaw: -0.1, pitch: -0.2, lookX: -0.4, lookY: -0.5, wide: 1, browUp: 1, browIn: 1, jaw: 0.3 } } };
     return t => t < 36.2 ? run(HL.H3.dist(t)) : HU.seq([[36.2, run(HL.H3.dist(36.2))], [36.27, cower], [36.6, cower], [36.8, pulled], [37.05, cling]], t);
 })();
-HL.H3.bakiAt = t => { const [x, y, s] = HL.H3.path(t + 0.03), k = smooth(clamp((t - 36.716) / 0.35)); return [x + 86 * s + k * 120, y + 6 + k * (1500 - y - 6), s * 1.02]; };
+HL.H3.bakiAt = t => { const [x, y, s] = HL.H3.path(t + 0.03), k = smooth(clamp((t - 36.716) / 0.35)); return [x + 110 * s + k * 120, y + 6 + k * (1500 - y - 6), s * 1.02]; };
 HL.nebetPose = (bakiSh) => {
     const call = { fd: -1, yaw: -0.3, lean: 0.12, hipY: -440, legL: { f: [-50, 0] }, legR: { f: [60, 0] },
-        armL: { w: [-260, -760], hand: 'open', bend: 1, front: true, ha: -0.3 }, armR: { w: [110, -720], hand: 'grip', bend: -1 },
+        armL: { w: [-250, -600], hand: 'open', bend: -1, front: true, ha: 0.35 }, armR: { w: [120, -720], hand: 'grip', bend: -1 },
         head: { ex: { yaw: -0.36, pitch: -0.05, wide: 0.9, browUp: 1, browIn: 1, jaw: 0.5 } } };
-    const call2 = Object.assign({}, call, { armL: { w: [-250, -820], hand: 'open', bend: 1, front: true, ha: 0.1 }, head: { ex: { yaw: -0.38, wide: 0.9, browUp: 1, browIn: 1, jaw: 0.25 } } });
+    const call2 = Object.assign({}, call, { armL: { w: [-215, -640], hand: 'cup', bend: -1, front: true, ha: -0.35 }, head: { ex: { yaw: -0.38, wide: 0.9, browUp: 1, browIn: 1, jaw: 0.25 } } });
     const flinch = Object.assign({}, call, { lean: -0.05, shrug: 0.8, armL: { w: K => P4.add(K.face.mouth, [-10, 50]), hand: 'cover', bend: 1, front: true }, head: { ex: { yaw: -0.3, squint: 0.8, browIn: 1, browUp: 0.7, jaw: 0.3, pitch: 0.15 } } });
     const reach = Object.assign({}, call, { lean: 0.3, bend: 0.12, legL: { f: [-140, 0] }, armL: { w: K => bakiSh(K), hand: 'open', bend: 1, front: true, pin: true }, head: { ex: { yaw: -0.4, pitch: 0.2, wide: 1, browUp: 1, browIn: 1, jaw: 0.35, lookY: 0.3 } } });
-    const grab = Object.assign({}, reach, { lean: -0.08, x: 30, armL: { w: K => bakiSh(K), hand: 'grip', bend: 1, front: true, pin: true }, armR: { w: K => bakiSh(K, 1), hand: 'grip', bend: -1, front: true, pin: true }, head: { ex: { yaw: -0.3, pitch: 0.25, browUp: 0.8, browIn: 1, jaw: 0.2, lookY: 0.4 } } });
-    const hold = Object.assign({}, grab, { lean: -0.02, x: 34, head: { ex: { yaw: -0.5, pitch: -0.3, lookX: -0.6, lookY: -0.6, wide: 1, browUp: 1, browIn: 1, jaw: 0.4 } } });
+    const grab = Object.assign({}, reach, { lean: -0.1, x: 70, legL: { f: [-60, 0] }, legR: { f: [90, 0] }, armL: { w: K => bakiSh(K), hand: 'grip', bend: 1, front: true, pin: true }, armR: { w: K => bakiSh(K, 1), hand: 'grip', bend: -1, front: true, pin: true }, head: { ex: { yaw: -0.3, pitch: 0.25, browUp: 0.8, browIn: 1, jaw: 0.2, lookY: 0.4 } } });
+    const hold = Object.assign({}, grab, { lean: -0.02, x: 90, head: { ex: { yaw: -0.5, pitch: -0.3, lookX: -0.6, lookY: -0.6, wide: 1, browUp: 1, browIn: 1, jaw: 0.4 } } });
     return t => HU.seq([[35.82, call], [36.0, call2], [36.12, call], [36.25, call2], [36.29, flinch], [36.45, flinch], [36.6, reach], [36.716, grab], [37.12, grab], [37.24, hold]], t);
 };
 HL.shotH3 = function (ctx, t, lt, dur) {
     const S = HL.H3, B = S.B, { LT, fl, side } = HL.lightOf(B, t, { side0: -0.6, rim0: '#ffb070' }), flAll = HL.flashAt(B, t);
     const wind = HL.wind(t), g = clamp((wind - 0.2) / 0.15, 0.4, 1.5);
-    const z = 1.0 + 0.03 * smooth(clamp(lt / dur)), panx = lerp(50, -20, smooth(clamp(lt / 0.8))), cx = 640, cy = 1100;
+    const z = 1.17 + 0.05 * smooth(clamp(lt / dur)), panx = lerp(40, -30, smooth(clamp(lt / 0.9))), cx = 700, cy = 1290;
     const cam = () => { ctx.translate(cx + panx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); };
     ctx.save(); cam();
     HL.sky(ctx, t, lt + 3.6, B, { y1: 1100, hy: -120, ly: 160, lx: -560 });
     for (const e of B) HL.bolt(ctx, e, t, 'h3');
-    ctx.drawImage(HL.palace(0), 0, 0); if (flAll > 0.02) { ctx.globalAlpha = clamp(flAll); ctx.drawImage(HL.palace(1), 0, 0); ctx.globalAlpha = 1; }
+    ctx.drawImage(HL.palace(0), -200, -250, 930, 1650); if (flAll > 0.02) { ctx.globalAlpha = clamp(flAll); ctx.drawImage(HL.palace(1), -200, -250, 930, 1650); ctx.globalAlpha = 1; }
     // a roof burning at the far end of the street
     const jobs = [];
     for (let i = 0; i < 5; i++) { const fx = 300 + i * 26; HL.flame(ctx, fx, 662, 26, 70 + 30 * hash(i), t, 300 + i, 0.9, wind * 1.5); }
@@ -879,8 +872,8 @@ HL.shotH3 = function (ctx, t, lt, dur) {
     else { ctx.save(); ctx.fillStyle = '#8a4a2a'; for (let k = 0; k < 6; k++) { const a = -0.5 + k * 0.62, d = 30 + k * 7; ctx.save(); ctx.translate(S.jar[0] + Math.cos(a) * d, S.jar[1] - 4 + Math.sin(a) * 5); ctx.rotate(a + k); ctx.beginPath(); ctx.moveTo(-16, -5); ctx.lineTo(18, -9); ctx.lineTo(12, 9); ctx.lineTo(-14, 7); ctx.fill(); ctx.restore(); } ctx.restore();
         ctx.fillStyle = `rgba(60,80,110,${0.5 * clamp((t - S.JAR) / 0.2)})`; ctx.beginPath(); ctx.ellipse(S.jar[0] + 20, S.jar[1] + 6, 70 * clamp((t - S.JAR) / 0.3) + 10, 10, 0, 0, TAU); ctx.fill(); }
     // the family: Nebet in the doorway, Baki, Ipy (nearest); hands that touch share one point
-    const [Fc, fx] = QT.layer('HL_h3f', ctx);
-    const ip = HL.H3.path(t), bk = S.bakiAt(t), nx = 850, ny = 1504, ns = 0.84;
+    const FF = 0.75, [Fc, fx] = HL.flayer('h3f', ctx, FF);
+    const ip = HL.H3.path(t), bk = S.bakiAt(t), nx = 900, ny = 1504, ns = 0.84;
     const Pb = C4.baki, bfn = HL.bakiPose, bl = LIVE.pose(bfn, t, { seed: (Pb.seed || 1) * 0.13, P: Pb }).pose, KB = HU.skel(Pb, HU.pose(bl), t);
     const bShScr = k => { const p = k ? KB.S.shR : KB.S.shL; return [bk[0] + p[0] * bk[2], bk[1] + p[1] * bk[2]]; };
     const bakiSh = (K, k) => { const q = bShScr(k); return [(q[0] - nx) / ns + (k ? 10 : -10), (q[1] - ny) / ns + 20]; };
@@ -892,9 +885,10 @@ HL.shotH3 = function (ctx, t, lt, dur) {
         if (st !== 'front') return; const a = arms.L.Wr, b = arms.R.Wr, m = P4.v(a, b, 0.5), ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
         c.save(); c.translate(m[0], m[1] - 10); c.rotate(ang + Math.PI); W4.basket(c, 0, 0, 2.3, LT.Lw, 15, { c: '#a8804a' }); c.restore();
         const q = c.getTransform().transformPoint(new DOMPoint(m[0], m[1] - 40)); bask = [q.x, q.y]; } }));
-    QT.shadow(ctx, Fc, 1508, { a: 0.3 + 0.35 * fl, k: 0.12, skew: -side * 0.8, blur: 5, c: 'rgb(40,28,40)' });
+    HL.shadow(ctx, Fc, FF, 1508, { a: 0.3 + 0.35 * fl, k: 0.12, skew: -side * 0.8, blur: 5, c: 'rgb(40,28,40)' });
     for (const [x, y, s] of [[ip[0], ip[1], ip[2]], [bk[0], bk[1], bk[2]], [nx, ny, ns]]) P4.contact(ctx, x, y + 2, 120 * s, 14 * s, 0.45);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Fc, 0, 0); ctx.restore();
+    HL.flayerDraw(ctx, Fc, FF);
+    HL.pile(ctx, t, 35.6, 37.7, 50, 71, j => [lerp(560, 1100, hash(j * 2.3)), 1503 + hash(j * 3.1) * 30, 0.7], { r: () => 7 });
     // stones that strike the basket burst and fly off it
     if (bask) for (const [th, dx, sd] of [[35.95, -20, 1], [36.18, 30, 2], [36.52, 0, 3], [36.85, -40, 4], [37.02, 50, 5], [37.36, 10, 6], [37.5, -30, 7]]) {
         const d = t - th; if (d < -0.06 || d > 0.6) continue;

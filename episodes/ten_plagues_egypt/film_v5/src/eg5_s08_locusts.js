@@ -517,7 +517,7 @@ LC.shot1a = function (ctx, t, lt, dur) {
         QT.humanLive(lx, N.x, N.y, N.s, C4.nakht, LC.nakhtPF1, LT, t, { live: { seed: 1.3 }, wind: -1.4 * LC.windAt(N.x, t),
             props: (cc, K, arms, st) => { if (st !== 'back') return; const h1 = arms.L.Wr, h2 = arms.R.Wr; if (t < 40.06) LC.hoe(cc, h1, h2, Lw, { L: 520, side: -1 });
                 else { const g = arms.R.Wr; LC.hoe(cc, P4.add(g, [0, -60]), P4.add(g, [-30, 60]), Lw, { L: 460, side: -1 }); } } });
-        QT.shadow(c, Lc, N.y, { a: 0.4, k: 0.16, skew: -1.4, blur: 5 });
+        LC.shadow(c, Lc, N.y, { a: 0.4, k: 0.16, skew: -1.4, blur: 5 });
         c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(Lc, 0, 0); c.restore();
     } });
     // the dyke path along the field (near): packed earth, his water jar and basket, dust torn off it by the gusts
@@ -562,7 +562,7 @@ LC.wallDraw = function (ctx, t, x, yb, w, h, k = 1, o = {}) {
 };
 
 // ================================================================ LC1b: medium, low: Nakht shades his eyes and looks east
-LC.N2 = { x: 790, y: 2330, s: 1.78 };
+LC.N2 = { x: 780, y: 2010, s: 1.2 };
 LC.nakhtPF2 = function (tt) {
     const shade = { fd: -1, yaw: -0.3, x: 0, lean: -0.03, bend: 0.02, hipY: -440, shrug: 0.25,
         armR: { w: K => P4.add(K.face.brow, [-22, -4]), hand: 'cover', bend: 1, front: true, ha: 0.1 }, armL: { w: [-160, -520], hand: 'grip', bend: 1 },
@@ -589,7 +589,7 @@ LC.shot1b = function (ctx, t, lt, dur) {
     const N = LC.N2;
     let done = false;
     LC.wheat(ctx, t, { y0: YH2 + 8, y1: 1960, strip: 0, seed: 12, yh: YH2, k: 1.7, after: (c, y) => {
-        if (y < 1720 || done) return; done = true;
+        if (y < 1640 || done) return; done = true;
         QT.humanLive(c, N.x, N.y, N.s, C4.nakht, LC.nakhtPF2, LT, t, { live: { seed: 1.3 }, wind: -1.4 * LC.windAt(N.x, t),
             props: (cc, K, arms, st) => { if (st !== 'back') return; const g = arms.L.Wr; LC.hoe(cc, P4.add(g, [8, -80]), P4.add(g, [-6, 60]), Lw, { L: 600, side: 1, bl: 240 }); } });
     } });
@@ -699,9 +699,9 @@ LC.shot2 = function (ctx, t, lt, dur) {
     LC.cloth(ctx, [640, 1082], [640, 1200], 150 + 40 * wl, t, clamp(0.4 + wl * 0.6), '#c8ae7e', 8, { amp: 2 });
     // Nebet and Tiy
     const [Ln, ln] = QT.layer('LC_r2n', ctx);
-    QT.humanLive(ln, 350, 1830, 0.94, C4.nebet, LC.nebetPF2, LT, t, { live: { seed: 4.4 }, wind: 0.6 * LC.windAt(430, t) });
-    QT.humanLive(ln, 780, 1770, 0.86, C4.tiy, LC.tiyPF2, LT, t, { live: { seed: 2.2 }, wind: 0.6 * LC.windAt(700, t) });
-    QT.shadow(ctx, Ln, 1840, { a: 0.35, k: 0.14, skew: -1.2, blur: 6 });
+    QT.humanLive(ln, 350, 1800, 0.86, C4.nebet, LC.nebetPF2, LT, t, { live: { seed: 4.4 }, wind: 0.6 * LC.windAt(430, t) });
+    QT.humanLive(ln, 770, 1760, 0.8, C4.tiy, LC.tiyPF2, LT, t, { live: { seed: 2.2 }, wind: 0.6 * LC.windAt(700, t) });
+    LC.shadow(ctx, Ln, 1840, { a: 0.35, k: 0.14, skew: -1.2, blur: 6 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Ln, 0, 0); ctx.restore();
     LC.dustSheets(ctx, t, 1100, 1750, 1.0);
     LC.chaff(ctx, t, 800, 1700, 60, 1);
@@ -892,21 +892,22 @@ LC.shot4a = function (ctx, t, lt, dur) {
     LC.perched(ctx, t, [[480, 1440, 760, 1550]], 40, 42.95, 63, { px: [14, 22], angJ: 6.3, spread: 0.7, kind: 'chew' });
     LC.perched(ctx, t, [[-60, 1560, W + 60, 1900]], 50, 42.95, 65, { px: [22, 36], angJ: 1.0, spread: 0.9 });
     // the people: running in the middle distance, an old woman crouched at a door; the front three flinch on the boom
-    const [Lp, lp] = QT.layer('LC_s4p', ctx);
-    for (const [P, x0, y0, s, sp, ph] of [[LC.P4C.runA, 300, 1560, 0.42, 420, 0.1], [LC.P4C.runB, 620, 1540, 0.38, 380, 0.37]]) {
-        QT.humanLive(lp, x0 + sp * lt, y0, s, P, tt => Object.assign(LC.runR(tt, ph), { armL: { w: K => P4.add(K.face.brow, [-50, -50]), hand: 'open', bend: 1, front: true }, armR: { w: K => P4.add(K.face.brow, [50, -70]), hand: 'cover', bend: -1, front: true } }), LT, t, { live: { seed: ph * 10, still: 1 } });
-    }
-    QT.humanLive(lp, 960, 1580, 0.42, LC.P4C.old, tt => Object.assign(LC.shield({ yaw: 0.3 }), { hipY: -230, lean: 0.5, legL: { f: [-80, 0], bend: 1, kneel: true }, legR: { f: [70, 0], bend: 1, kneel: true } }), LT, t, { live: { seed: 7.7 } });
-    QT.shadow(ctx, Lp, 1570, { a: 0.3, k: 0.12, skew: -0.4, blur: 8 });
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lp, 0, 0); ctx.restore();
+    LC.lowres(ctx, 0.6, lp => {
+        for (const [P, x0, y0, s, sp, ph] of [[LC.P4C.runA, 300, 1560, 0.42, 420, 0.1], [LC.P4C.runB, 620, 1540, 0.38, 380, 0.37]]) {
+            P4.contact(lp, x0 + sp * lt, y0, 70 * s, 12 * s, 0.4);
+            QT.humanLive(lp, x0 + sp * lt, y0, s, P, tt => Object.assign(LC.runR(tt, ph), { armL: { w: K => P4.add(K.face.brow, [-50, -50]), hand: 'open', bend: 1, front: true }, armR: { w: K => P4.add(K.face.brow, [50, -70]), hand: 'cover', bend: -1, front: true } }), LT, t, { live: { seed: ph * 10, still: 1 } });
+        }
+        P4.contact(lp, 960, 1580, 50, 9, 0.45);
+        QT.humanLive(lp, 960, 1580, 0.42, LC.P4C.old, tt => Object.assign(LC.shield({ yaw: 0.3 }), { hipY: -230, lean: 0.5, legL: { f: [-80, 0], bend: 1, kneel: true }, legR: { f: [70, 0], bend: 1, kneel: true } }), LT, t, { live: { seed: 7.7 } });
+    });
     // mid-layer flight between the houses and the front people
     LC.swarm(ctx, t, { seed: 53, n: 180, box: [-100, 600, W + 100, 1800], z: [0.3, 0.6], px: [8, 26], v: 500, ang: 0.15, turb: 50, sil: 0.4, mb: 22 });
     const [Lf, lf] = QT.layer('LC_s4f', ctx);
-    const momX = 730, momY = 2010, momS = 1.18, boyX = 470, boyY = 1990, boyS = 1.0;
-    QT.humanLive(lf, 200, 1800, 0.84, LC.P4C.man, LC.manPF4, LT, t, { live: { seed: 5.1 } });
+    const momX = 720, momY = 1960, momS = 1.0, boyX = 480, boyY = 1950, boyS = 0.9;
+    QT.humanLive(lf, 190, 1790, 0.76, LC.P4C.man, LC.manPF4, LT, t, { live: { seed: 5.1 } });
     QT.humanLive(lf, boyX, boyY, boyS, LC.P4C.boy, LC.boyPF4, LT, t, { live: { seed: 6.3 } });
     QT.humanLive(lf, momX, momY, momS, LC.P4C.mom, LC.momPF4((boyX - momX) / momS, (boyY - 640 - momY) / momS), LT, t, { live: { seed: 5.9 }, wind: 1.2 });
-    QT.shadow(ctx, Lf, 1990, { a: 0.35, k: 0.1, skew: -0.3, blur: 10 });
+    P4.contact(ctx, 190, 1792, 90, 14, 0.45);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lf, 0, 0); ctx.restore();
     // a few have landed on them: on the man's shoulder and the mother's veil
     LC.perched(ctx, t, [[130, 1080, 260, 1180], [640, 900, 820, 1100]], 6, 43.1, 67, { px: [26, 34], angJ: 2, spread: 0.6 });
@@ -1074,18 +1075,18 @@ LC.shot5 = function (ctx, t, lt, dur) {
     P4.shaft(ctx, [760, -60], [900, -60], [520, 1950], [820, 1950], '#ffcf8a', 0.2, 9, t);
     LC.perched(ctx, t, [[-60, 700, 640, 1650], [820, 700, 1150, 1650]], 110, 44.5, 83, { px: [16, 28], angJ: 6.3, spread: 1.6 });
     // the neighbours beating, in front of the house across the lane (a wave: each one a little after the last)
-    const [Lb, lb] = QT.layer('LC_s5b', ctx);
     const beat = [T.land, 45.56, T.wave, 46.23];
-    [[LC.P5.b1, 890, 1600, 0.5, 0, 'frond'], [LC.P5.b2, 1000, 1620, 0.48, 0.11, 'basket'], [LC.P5.b3, 1090, 1590, 0.46, 0.22, 'frond']].forEach(([P, x, y, s, off, prop], i) => {
-        QT.humanLive(lb, x, y, s, P, LC.beaterPF(beat.map(b => b + off), -1), LT, t, { live: { seed: 8 + i },
-            props: (c, K, arms, st) => { if (st !== 'front') return; const h = P4.v(arms.L.Wr, arms.R.Wr, 0.5), ang = Math.atan2(arms.R.Wr[1] - arms.R.E[1], arms.R.Wr[0] - arms.R.E[0]);
-                if (prop === 'frond') QT.frond(c, h[0], h[1], 1.4, ang, t, '#5a6a3a'); else { c.save(); c.translate(h[0], h[1]); c.rotate(ang + Math.PI / 2); W4.basket(c, 0, 60, 1.6, Lw, 4, {}); c.restore(); } } });
+    LC.lowres(ctx, 0.6, lb => {
+        [[LC.P5.b1, 890, 1600, 0.5, 0, 'frond'], [LC.P5.b2, 1000, 1620, 0.48, 0.11, 'basket'], [LC.P5.b3, 1090, 1590, 0.46, 0.22, 'frond']].forEach(([P, x, y, s, off, prop], i) => {
+            P4.contact(lb, x, y, 70 * s, 12 * s, 0.45);
+            QT.humanLive(lb, x, y, s, P, LC.beaterPF(beat.map(b => b + off), -1), LT, t, { live: { seed: 8 + i },
+                props: (c, K, arms, st) => { if (st !== 'front') return; const h = P4.v(arms.L.Wr, arms.R.Wr, 0.5), ang = Math.atan2(arms.R.Wr[1] - arms.R.E[1], arms.R.Wr[0] - arms.R.E[0]);
+                    if (prop === 'frond') QT.frond(c, h[0], h[1], 1.4, ang, t, '#5a6a3a'); else { c.save(); c.translate(h[0], h[1]); c.rotate(ang + Math.PI / 2); W4.basket(c, 0, 60, 1.6, Lw, 4, {}); c.restore(); } } });
+        });
     });
-    QT.shadow(ctx, Lb, 1610, { a: 0.3, k: 0.12, skew: -0.3, blur: 8 });
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lb, 0, 0); ctx.restore();
     // the family at the wall, the sheet, Nakht
     const [Lf, lf] = QT.layer('LC_s5f', ctx);
-    const NB = { x: 580, y: 1800, s: 0.98 }, TY = { x: 730, y: 1810, s: 0.96 }, NK = { x: 270, y: 1810, s: 1.04 };
+    const NB = { x: 590, y: 1790, s: 0.9 }, TY = { x: 730, y: 1800, s: 0.88 }, NK = { x: 290, y: 1800, s: 0.95 };
     let G = null;
     QT.humanLive(lf, NK.x, NK.y, NK.s, C4.nakht, LC.nakhtPF5, LT, t, { live: { seed: 1.3 }, wind: 1,
         props: (c, K, arms, st) => { if (st !== 'front') return; const M = c.getTransform(); const tp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; }; G = { a: tp(arms.L.Wr), b: tp(arms.R.Wr) }; } });
@@ -1111,7 +1112,7 @@ LC.shot5 = function (ctx, t, lt, dur) {
             if (kc >= 1) LC.perched(lf, t, [[crest[0] - 120, crest[1] - 20, crest[0] + 120, crest[1] + 60], [crest[0] + 60, crest[1] + 10, far[0], far[1] + 60]], 18, T.land + 0.08, 85, { px: [22, 34], angJ: 6.3, spread: 1.1 });
         }
     }
-    QT.shadow(ctx, Lf, 1810, { a: 0.35, k: 0.1, skew: -0.3, blur: 10 });
+    LC.shadow(ctx, Lf, 1800, { a: 0.3, k: 0.1, skew: -0.3, blur: 10 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lf, 0, 0); ctx.restore();
     // insects crawling on the ground; the air thick; near ones across the lens
     LC.perched(ctx, t, [[-60, 1780, W + 60, 1920]], 40, 44.6, 87, { px: [26, 40], angJ: 1, spread: 1.6 });
@@ -1168,7 +1169,7 @@ LC.shot6 = function (ctx, t, lt, dur) {
             c.save(); c.translate(b[0], b[1]); c.scale(N.s, N.s); LC.hoe(c, [Math.cos(-ang) * -40, Math.sin(-ang) * -40], [Math.cos(-ang) * 60, Math.sin(-ang) * 60], Lw, { L: 470, side: 1 }); c.restore();
             W4.dust(c, N.x + 180, N.y + 6, 0.8, t, 47.18, 77, '#c8b090', { n: 8, life: 1.0 });
         }
-        QT.shadow(c, Lc, N.y, { a: 0.3, k: 0.16, skew: -1.2, blur: 6 });
+        LC.shadow(c, Lc, N.y, { a: 0.3, k: 0.16, skew: -1.2, blur: 6 });
         c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(Lc, 0, 0); c.restore();
     } });
     // the dyke path: dead and dying insects, a few still crawling; the empty basket on its side, the jar
@@ -1240,7 +1241,7 @@ LC.shot7 = function (ctx, t, lt, dur) {
     const [Lp, lp] = QT.layer('LC_s7p', ctx);
     QT.humanLive(lp, 640 + (t > 47.98 ? 0 : 0), 1290, 0.5, C5.citizen(1201, { female: false }), LC.servantPF7, LT, t, { live: { seed: 3.9 } });
     QT.humanLive(lp, 330, 1340, 0.98, C4.pharaoh, LC.pharaohPF7, LT, t, { live: { seed: 6.1 } });
-    QT.shadow(ctx, Lp, 1340, { a: 0.35, k: 0.12, skew: 0.8, blur: 8 });
+    LC.shadow(ctx, Lp, 1340, { a: 0.35, k: 0.12, skew: 0.8, blur: 8 });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lp, 0, 0); ctx.restore();
     // locusts on the floor, the dais and the throne; a few flying in the lamplight
     LC.perched(ctx, t, [[0, 1380, W, 1900], [140, 1300, 740, 1370]], 70, 47.0, 103, { px: [18, 34], angJ: 6.3, spread: 0.8 });
@@ -1249,6 +1250,26 @@ LC.shot7 = function (ctx, t, lt, dur) {
     // the warm pool of lamplight and the cold edges
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = rg(ctx, 520, 1100, 200, 1100, [[0, 'rgba(255,255,255,1)'], [1, 'rgba(70,56,64,1)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
     ctx.restore();
+};
+
+
+// ================================================================ cost savers
+// draw fn at a reduced resolution k (depth of field for the middle distance, and 1/k² of the cost), then scale it up
+LC.lowres = function (ctx, k, fn) {
+    const w = Math.ceil(W * k), h = Math.ceil(H * k), c = pooled('LC_lowres', w, h), x = c.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, w, h);
+    const m = ctx.getTransform(); x.setTransform(m.a * k, m.b * k, m.c * k, m.d * k, m.e * k, m.f * k);
+    fn(x);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c, 0, 0, w, h, 0, 0, W, H); ctx.restore();
+};
+// QT.shadow at half resolution (the blur is the cost): the layer's silhouette sheared onto the ground at gy
+LC.shadow = function (ctx, layer, gy, o = {}) {
+    const k = 0.5, s = pooled('LC_sh', W * k, H * k), sx = s.getContext('2d');
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over'; sx.clearRect(0, 0, W * k, H * k);
+    sx.drawImage(layer, 0, 0, W * k, H * k); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = o.c || 'rgb(70,44,52)'; sx.fillRect(0, 0, W * k, H * k); sx.globalCompositeOperation = 'source-over';
+    const kk = o.k ?? 0.22, sk = o.skew ?? 0.9;
+    ctx.save(); ctx.setTransform(1, 0, -sk, -kk, sk * gy, gy + kk * gy); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = o.a ?? 0.5; ctx.filter = `blur(${(o.blur ?? 5) * k}px)`;
+    ctx.drawImage(s, 0, 0, W * k, H * k, 0, 0, W, H); ctx.restore();
 };
 
 // ================================================================ registration (tiles 39.4030 → 48.3582 exactly)

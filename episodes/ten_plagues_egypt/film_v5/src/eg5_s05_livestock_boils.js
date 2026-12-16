@@ -432,14 +432,14 @@ LB.soot = function (ctx, t, t0, o, seed, k = 1, dir = 0.3, n = 30) {
             ctx.strokeStyle = `rgba(34,28,30,${a})`; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(o[0] + Math.cos(ang) * s0, o[1] + Math.sin(ang) * s0); ctx.lineTo(o[0] + Math.cos(ang) * s1, o[1] + Math.sin(ang) * s1); ctx.stroke(); }
         ctx.restore(); }
     for (let i = 0; i < n; i++) {
-        const r = rngFrom(seed * 131 + i), d = r() * 0.1, u = u0 - d;
-        const ang = -Math.PI / 2 + dir + (r() - 0.5) * 0.95, v = (420 + r() * 820) * k, tc = 0.24 + r() * 0.16, rk = r(), ak = r(), rot = r() * TAU, spin = (r() - 0.5) * 0.5, wx = 30 + 50 * r();
+        const r = rngFrom(seed * 131 + i), d = r() ** 2 * 0.32, u = u0 - d;
+        const ang = -Math.PI / 2 + dir + (r() - 0.5) * 1.4, v = (380 + r() * 820) * k * (1 - 0.65 * d / 0.32), tc = 0.24 + r() * 0.16, rk = r(), ak = r(), rot = r() * TAU, spin = (r() - 0.5) * 0.5, wx = 30 + 50 * r();
         if (u <= 0) continue;
         const sp = v * tc * (1 - Math.exp(-u / tc));
         let px = o[0] + Math.cos(ang) * sp + wx * u, py = o[1] + Math.sin(ang) * sp - 26 * u;
         px += (px - o[0]) * 0.8 * roll + 70 * roll; py += -70 * roll + (py - o[1]) * 0.25 * roll;
         const R = (40 + rk * 24) * k + (120 + rk * 90) * Math.sqrt(u) * k + 170 * roll * k;
-        const a = clamp(u / 0.3) ** 0.8 * (1 - 0.6 * clamp((u - 0.7) / 1.2)) * (0.75 + 0.25 * ak);
+        const a = 0.62 * clamp(u / 0.25) ** 0.8 * (1 - 0.55 * clamp((u - 0.7) / 1.2)) * (0.7 + 0.3 * ak);
         ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(px, py); ctx.rotate(rot + u * spin); ctx.drawImage(LB.puff(i % 4), -R, -R, 2 * R, 2 * R); ctx.restore();
     }
 };
@@ -467,9 +467,9 @@ LB.mosesPF4 = function (tt) {
         head: { ex: { yaw: 0.16, pitch: -0.36, browUp: 0.55, browIn: 0.4, jaw: 0.24, lookY: -0.85, lookX: 0.1 } } };
     const follow = Object.assign({}, rel, { lean: -0.18, armL: { w: [-226, -890], hand: 'spread', bend: 1 }, armR: { w: [262, -880], hand: 'spread', bend: -1, front: true },
         head: { ex: { yaw: 0.16, pitch: -0.42, browUp: 0.75, jaw: 0.14, lookY: -0.9, lookX: 0.2 } } });
-    const watch = Object.assign({}, follow, { lean: -0.08, bend: 0, armL: { w: [-330, -610], hand: 'open', bend: 1 }, armR: { w: [372, -620], hand: 'open', bend: -1, front: true },
+    const watch = Object.assign({}, follow, { lean: -0.08, bend: 0, armL: { w: [-262, -430], hand: 'open', bend: 1 }, armR: { w: [326, -440], hand: 'open', bend: -1, front: true },
         head: { ex: { yaw: 0.24, pitch: -0.3, browUp: 0.5, browIn: 0.55, lookY: -0.6, lookX: 0.45 } } });
-    const low = Object.assign({}, watch, { lean: 0.0, armL: { w: [-170, -350], hand: 'relax', bend: 1 }, armR: { w: [214, -366], hand: 'open', bend: -1, front: true },
+    const low = Object.assign({}, watch, { lean: 0.0, armL: { w: [-130, -330], hand: 'relax', bend: 1 }, armR: { w: [200, -340], hand: 'open', bend: -1, front: true },
         head: { ex: { yaw: 0.32, pitch: -0.16, browIn: 0.7, browUp: 0.3, lookY: -0.3, lookX: 0.55 } } });
     return HU.seq([[28.45, wind], [LB.TH4, rel], [29.05, follow], [29.8, watch], [30.45, low]], tt);
 };
@@ -480,9 +480,10 @@ LB.aaronPF4 = function (tt) {
     const wind = Object.assign({}, hold, { lean: 0.2, bend: 0.18, hipY: -420, armL: { w: [-40, -330], hand: 'cup', bend: 1, front: true }, armR: { w: [10, -318], hand: 'cup', bend: -1, front: true }, head: { ex: { yaw: 0.2, pitch: 0.1, browDown: 0.6, press: 0.6 } } });
     const rel = { fd: 1, yaw: 0.26, lean: -0.13, hipY: -446, legL: { f: [-72, 0] }, legR: { f: [78, 0] }, armL: { w: [-170, -920], hand: 'spread', bend: 1 }, armR: { w: [200, -910], hand: 'spread', bend: -1, front: true },
         head: { ex: { yaw: 0.2, pitch: -0.36, browUp: 0.6, jaw: 0.2, lookY: -0.8 } } };
-    const after = Object.assign({}, rel, { lean: -0.06, armL: { w: [-300, -580], hand: 'open', bend: 1 }, armR: { w: [340, -590], hand: 'open', bend: -1, front: true },
+    const after = Object.assign({}, rel, { lean: -0.06, armL: { w: [-250, -440], hand: 'open', bend: 1 }, armR: { w: [310, -450], hand: 'open', bend: -1, front: true },
         head: { ex: { yaw: 0.24, pitch: -0.3, browUp: 0.6, browIn: 0.45, lookY: -0.6, lookX: 0.35 } } });
-    return HU.seq([[28.6, hold], [28.95, hold], [29.05, wind], [LB.TA4, rel], [29.5, rel], [30.25, after]], tt);
+    const low = Object.assign({}, after, { armL: { w: [-130, -330], hand: 'relax', bend: 1 }, armR: { w: [190, -340], hand: 'open', bend: -1, front: true } });
+    return HU.seq([[28.6, hold], [28.95, hold], [29.05, wind], [LB.TA4, rel], [29.42, rel], [29.95, after], [30.45, low]], tt);
 };
 // the soot in cupped hands before the throw (figure space)
 LB.handful = (c, A) => { const g = A.Wr; c.save(); c.fillStyle = '#2a2424'; c.beginPath(); c.ellipse(g[0], g[1] - 8, 34, 16, 0, Math.PI, 0); c.fill(); c.fillStyle = 'rgba(160,150,150,0.4)'; c.beginPath(); c.ellipse(g[0] - 4, g[1] - 18, 18, 5, 0, 0, TAU); c.fill(); c.restore(); };
@@ -533,15 +534,16 @@ LB.shot4 = function (ctx, t, lt) {
     P4.light(ctx, m[0] + 140, K.gy - 240, 420, '#ff8a40', 0.16 * fl, 'screen', 1.4);
     // the soot from both of Moses' hands, then Aaron's; it merges into one cloud over the yard
     const mo = LB.mosesPF4(LB.TH4), ao = LB.aaronPF4(LB.TA4), S = (B, w) => [B.x + w[0] * B.s, B.y + w[1] * B.s];
-    LB.soot(ctx, t, LB.TH4 - 0.01, S(M, mo.armR.w), 41, 1.0, 0.32, 34);
-    LB.soot(ctx, t, LB.TH4, S(M, mo.armL.w), 43, 0.8, -0.18, 24);
-    LB.soot(ctx, t, LB.TA4, S(A, ao.armR.w), 57, 0.62, 0.36, 16);
-    LB.soot(ctx, t, LB.TA4 + 0.01, S(A, ao.armL.w), 59, 0.55, -0.1, 12);
+    LB.soot(ctx, t, LB.TH4 - 0.01, S(M, mo.armR.w), 41, 1.0, -0.05, 36);
+    LB.soot(ctx, t, LB.TH4, S(M, mo.armL.w), 43, 0.85, 0.22, 28);
+    LB.soot(ctx, t, LB.TA4, S(A, ao.armR.w), 57, 0.62, 0.1, 16);
+    LB.soot(ctx, t, LB.TA4 + 0.01, S(A, ao.armL.w), 59, 0.55, 0.3, 12);
     ctx.restore();
     // screen space: the dust veil spreading over the sky and the fine dust falling over everything
     const veil = LB.ramp(t, 29.4, 30.4);
     if (veil > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = lg(ctx, 0, 0, 0, 1100, [[0, `rgba(80,66,80,${0.55 * veil})`], [1, 'rgba(80,66,80,0)']]); ctx.fillRect(0, 0, W, 1100); ctx.restore(); }
-    LB.specks(ctx, t, 29.0, 240, 77, { ramp: 1.0, v: 0.8, warm: 0.25, c: '#3a3236', cw: '#f0a070' });
+    LB.specks(ctx, t, 29.0, 220, 77, { ramp: 1.0, v: 0.8, s: 1.4, warm: 0.3, flake: 0.4, c: '#4a4248', cw: '#f0a878' });
+    LB.specks(ctx, t, 29.55, 160, 78, { ramp: 0.8, v: 1.1, s: 2.0, warm: 0.2, flake: 0.6, c: '#7a7078', cw: '#ffc890', wind: 30 });
 };
 
 // ================================================================ LB5 a street under the falling dust (30.448-31.343)

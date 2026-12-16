@@ -653,7 +653,7 @@ FR.hemPose = (() => {
     const land = Object.assign({}, hop, { x: 112, y: 0, lean: -0.06, hipY: -414, shrug: 0.5, legL: { f: [-44, 0] }, legR: { f: [62, 0] }, armR: { w: [70, -560], hand: 'open', bend: -1, front: true },
         head: { dy: 3, ex: { yaw: -0.22, pitch: 0.34, lookX: -0.35, lookY: 0.85, browIn: 1, browUp: 0.7, wide: 0.7, frown: 0.5, jaw: 0.35 } } });
     const hold = Object.assign({}, land, { hipY: -432, shrug: 0.4, head: { dy: 2, ex: { yaw: -0.26, pitch: 0.32, lookX: -0.45, lookY: 0.8, browIn: 1, browUp: 0.6, frown: 0.6, press: 0.3, squint: 0.25, jaw: 0.2 } } });
-    const seq = [[13.80, knead], [13.996, knead], [14.10, flinch], [14.328, back], [14.50, grab], [14.68, raise], [14.776, swat], [15.0, watch], [15.20, watch], [15.30, hop], [15.44, land], [15.70, hold]];
+    const seq = [[13.80, knead], [13.996, knead], [14.10, flinch], [14.328, back], [14.50, grab], [14.66, raise], [14.752, swat], [14.86, swat], [15.04, watch], [15.20, watch], [15.30, hop], [15.44, land], [15.70, hold]];
     return t => {
         const p = HU.seq(seq, t), k = clamp((13.996 - t) / 0.05);   // kneading: the heels of the hands push and roll
         if (k > 0) { const d = Math.sin(t * 11) * 16 * k; p.armL = Object.assign({}, p.armL, { w: [p.armL.w[0] + d, p.armL.w[1] - Math.abs(d) * 0.3] }); p.armR = Object.assign({}, p.armR, { w: [p.armR.w[0] - d, p.armR.w[1]] }); }
@@ -721,7 +721,7 @@ FR.shotF2 = function (ctx, t, lt, dur) {
         for (const [p, f] of out) FR.draw(lx, p.x, p.y, p.s, p.view, f.vi, p.ph, { dir: p.dir, sx: p.sx, lift: p.gy - p.y, shadowA: 0.3 });
         lx.restore(); lx.save(); lx.setTransform(1, 0, 0, 1, 0, 0); lx.globalCompositeOperation = 'source-atop'; lx.fillStyle = 'rgba(60,44,34,0.62)'; lx.fillRect(0, 0, W, H); lx.restore();
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore(); }
-    const tableY = FR.rP(0, FR.TB.z0)[1];
+    const tableY = FR.rP(0, FR.TB.z1)[1];   // the table goes in at its back edge: Hemet's broom must land on it
     let tableDone = false, hemDone = false;
     const drawTable = () => { ctx.drawImage(FR.tableImg(), 0, 0); if (t < 14.5) { ctx.save(); ctx.scale(1, 1); FR.broomLean(ctx); ctx.restore(); } FR.legFrog(ctx, t); tableDone = true; };
     const drawHem = () => { FR.drawHemet(ctx, t); hemDone = true; };
@@ -743,7 +743,7 @@ FR.broomLean = function (ctx) { ctx.save(); const g = FR.BROOM0.grip; ctx.transl
 FR.drawHemet = function (ctx, t) {
     const LT = QT.IL, held = t >= 14.5;
     const [Lc, lx] = QT.layer('FR_hem', ctx);
-    QT.humanLive(lx, FR.HX, FR.HY, 1.0, C4.hemet, FR.hemPose, LT, t, { live: { seed: 1.7 }, props: (c, K, arms, st) => {
+    QT.humanLive(lx, FR.HX, FR.HY, 1.0, C4.hemet, FR.hemPose, LT, t, { live: { seed: 1.7, lagK: 0.6 }, props: (c, K, arms, st) => {
         if (st !== 'back' || !held) return;
         const A = arms.L, g = C5.grip(A, K.D.hand), fd = P4.nrm(P4.sub(A.Wr, A.E)), v = P4.rot(fd, -0.4);
         FR.broom(c, g, Math.atan2(v[0], -v[1]), LT.Lw);
@@ -752,3 +752,131 @@ FR.drawHemet = function (ctx, t) {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
 };
 F5.shot(FR.T.f2, FR.T.f3, FR.shotF2, { grade: 'rgba(90,70,40,0.12)', vig: 0.45, grain: 0.06 });
+
+// ================================================================ F3 · INSERTS: "into thine ovens, and into thy kneadingtroughs ... and upon thy bed"
+// F3a 15.672-16.119: looking down into the kneading trough: one frog sits sunk to its thighs in the dough, one lands in
+// it with a puff of flour on the riq (15.787), one hauls itself over the rim.
+FR.LK = QT.lit(-0.6, '#ffd8a8', '#3a2a30', '#ffe8c8', { rimK: 0.8, rimA: 0.55 });
+FR.troughBG = () => W4.cache('FR_trough', W, H, x => {
+    const Lw = FR.LK.Lw;
+    // the reed mat and the beaten floor around the trough, a spilled flour sack, the oven's glow at the top
+    x.fillStyle = lg(x, 0, 0, 0, H, [[0, '#8a6a4c'], [0.5, '#a88660'], [1, '#7a5a40']]); x.fillRect(0, 0, W, H);
+    P4.texAtop(x, 'sand', 0.5, 'overlay', 0.6);
+    x.save(); x.translate(540, 1500); x.rotate(-0.08);
+    x.fillStyle = '#c8a860'; x.fillRect(-640, -420, 1280, 900);
+    x.strokeStyle = 'rgba(110,80,40,0.45)'; x.lineWidth = 3; for (let i = -40; i <= 40; i++) { x.beginPath(); x.moveTo(i * 16, -420); x.lineTo(i * 16, 480); x.stroke(); }
+    x.strokeStyle = 'rgba(150,60,40,0.5)'; x.lineWidth = 10; x.beginPath(); x.moveTo(-640, -380); x.lineTo(640, -380); x.stroke();
+    x.restore();
+    P4.texAtop(x, 'linen', 0.25, 'overlay', 0.8);
+    x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = rg(x, 120, -80, 10, 700, [[0, 'rgba(255,170,90,0.55)'], [1, 'rgba(255,150,80,0)']]); x.fillRect(0, 0, W, 800); x.restore();
+    // flour sack slumped at the top right, spilled flour
+    P4.paint(x, [760, 180, 1120, 560], [P4.path([[800, 520], [780, 380], [840, 250], [930, 210], [1030, 240], [1100, 360], [1090, 520], [940, 548]], true, 0.4)], '#d8c8a4', W4.look(Lw, { tex: 'linen', texA: 0.6, core: 0.7, coreBlur: 20 }), a => {
+        a.strokeStyle = 'rgba(120,96,70,0.45)'; a.lineWidth = 3; a.beginPath(); a.moveTo(850, 270); a.quadraticCurveTo(930, 300, 1010, 260); a.stroke(); });
+    x.fillStyle = 'rgba(248,242,230,0.75)'; x.beginPath(); x.ellipse(800, 560, 130, 34, -0.2, 0, TAU); x.fill();
+    // the trough: an oval wooden tub seen from above, thick rim, dark inner wall, the dough mound
+    const cx = 520, cy = 860, rx = 470, ry = 330;
+    P4.contact(x, cx + 30, cy + ry * 0.92, rx * 1.05, 60, 0.6);
+    const outer = P4.path(Array.from({ length: 40 }, (_, i) => { const a = i / 40 * TAU; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry + (Math.sin(a) > 0 ? Math.sin(a) * 46 : 0)]; }), true, 0.5);
+    P4.paint(x, [cx - rx - 40, cy - ry - 40, cx + rx + 40, cy + ry + 90], [outer], '#9a6a3c', W4.look(Lw, { tex: 'wood', texA: 0.55, texS: 0.8, core: 0.5, coreBlur: 24, hi: 0.35, hiBlur: 10 }), a => {
+        a.strokeStyle = 'rgba(70,44,22,0.35)'; a.lineWidth = 2; for (let k = 0; k < 9; k++) { a.beginPath(); a.ellipse(cx, cy + 10, rx - 6 - k * 3, ry - 6 - k * 2.5, 0, 0.2, Math.PI - 0.2); a.stroke(); }
+        const inner = new Path2D(); inner.ellipse(cx, cy - 6, rx - 52, ry - 46, 0, 0, TAU);
+        a.fillStyle = lg(a, 0, cy - ry, 0, cy + ry, [[0, '#3a2414'], [0.5, '#5a3a20'], [1, '#6a4628']]); a.fill(inner);
+        a.strokeStyle = 'rgba(255,226,180,0.55)'; a.lineWidth = 4; a.beginPath(); a.ellipse(cx, cy - 6, rx - 50, ry - 44, 0, Math.PI * 0.95, Math.PI * 1.6); a.stroke();
+    });
+    // the dough: a soft, pale mound with fist dents and flour
+    const dough = P4.path(Array.from({ length: 36 }, (_, i) => { const a = i / 36 * TAU, k = 1 + 0.05 * Math.sin(a * 3 + 1) + 0.03 * Math.sin(a * 7); return [cx + Math.cos(a) * (rx - 74) * k, cy + 20 + Math.sin(a) * (ry - 80) * k]; }), true, 0.5);
+    P4.paint(x, [cx - rx, cy - ry, cx + rx, cy + ry], [dough], '#eadcbc', W4.look(Lw, { core: 0.45, coreBlur: 40, hi: 0.5, hiBlur: 30, form: 0.9 }), a => {
+        for (const [dx, dy, r] of [[-180, -40, 60], [40, 60, 70], [200, -70, 54], [-60, 140, 50]]) { a.fillStyle = rg(a, cx + dx + 8, cy + dy + 8, 2, r, [[0, 'rgba(150,120,80,0.35)'], [1, 'rgba(150,120,80,0)']]); a.beginPath(); a.ellipse(cx + dx, cy + dy, r, r * 0.7, 0, 0, TAU); a.fill();
+            a.strokeStyle = 'rgba(255,250,236,0.6)'; a.lineWidth = 3; a.beginPath(); a.ellipse(cx + dx, cy + dy, r, r * 0.7, 0, Math.PI * 0.9, Math.PI * 1.5); a.stroke(); }
+        P4.texAtop(a, 'plaster', 0.25, 'overlay', 0.6);
+    });
+    const r = rngFrom(91); for (let i = 0; i < 260; i++) { const a = r() * TAU, d = Math.sqrt(r()); x.fillStyle = `rgba(255,252,244,${0.2 + r() * 0.4})`; x.beginPath(); x.arc(cx + Math.cos(a) * (rx - 30) * d, cy + Math.sin(a) * (ry - 20) * d, 1 + r() * 3, 0, TAU); x.fill(); }
+    // a wooden scraper resting on the rim
+    W4.staff(x, [140, 1060], [330, 900], Lw, 2.6, { c: '#b08850' });
+});
+FR.shotF3a = function (ctx, t, lt, dur) {
+    const LT = FR.LK, cx = 520, cy = 860;
+    const z = 1.04 - 0.04 * easeOut(clamp(lt / dur), 2);
+    ctx.save(); ctx.translate(540, 860); ctx.scale(z, z); ctx.translate(-540, -860);
+    ctx.drawImage(FR.troughBG(), 0, 0);
+    // frog A, sunk to the thighs in the dough, pumping its throat and dragging a leg free
+    {   const x = 330, y = 820, s = 1.05;
+        FR.hero(ctx, x, y, s, 'side', 6, 0.97, t, { dir: 1, L: LT.L, rim: 'rgba(255,232,196,0.9)', cast: false, shadowA: 0.35, shC: '#8a7050', throat: 0.5 + 0.5 * Math.sin(t * 12), look: [0.4, -0.2] });
+        ctx.save(); P4.paint(ctx, [x - 80, y - 40, x + 140, y + 50], [P4.path([[x - 70, y + 8], [x - 30, y - 22 + 6 * Math.sin(t * 6)], [x + 40, y - 26], [x + 110, y - 6], [x + 120, y + 30], [x - 60, y + 34]], true, 0.5)], '#eadcbc', W4.look(LT.Lw, { core: 0.4, coreBlur: 16, hi: 0.5, hiBlur: 10 })); ctx.restore(); }
+    // frog B: drops in from the top right and lands in the dough on the riq (15.787), a puff of flour, the squash
+    {   const t1 = 15.787, d = 0.46, t0 = t1 - 0.7 * d, A = FROG.hopArc(t, t0, d, 1150, 420, 720, 900, 160), [ph, pr] = FR.air(A.ph);
+        const s = lerp(1.5, 1.22, A.fu), land = t > t1 ? t - t1 : -1;
+        if (land >= 0) { ctx.save(); ctx.globalAlpha = 0.6; P4.contact(ctx, 740, 912, 110, 22, 0.45, '#8a7050'); ctx.restore(); }
+        FR.hero(ctx, A.x, A.y, s, 'side', 3, t < t0 + d ? ph : 0.98, t, { dir: -1, rot: pr * -1, lift: Math.max(0, 900 - A.y) * (t < t1 ? 1 : 0), L: LT.L, rim: 'rgba(255,232,196,0.9)', castX: 50, shC: '#8a7050', shadowA: 0.4, throat: 0.4 });
+        FR.flour(ctx, 740, 900, t, t1 - 0.012); }
+    // frog C hauls itself over the near rim: front legs on the wood, back legs kicking, then tips in
+    {   const u = clamp((t - 15.70) / 0.38), x = 900 - 30 * u, y = 1150 - 70 * easeOut(u, 2), rot = lerp(-1.1, -0.35, u);
+        FR.hero(ctx, x, y, 1.15, 'side', 8, 0.62 + 0.3 * u, t, { dir: -1, rot: -rot, cast: false, shadowA: 0, L: LT.L, rim: 'rgba(255,232,196,0.9)' }); }
+    // frog D sits on the far rim, watching
+    FR.hero(ctx, 600, 540, 0.82, 'side', 9, 0.98, t, { dir: -1, L: LT.L, rim: 'rgba(255,232,196,0.9)', castX: 40, shadowA: 0.5, throat: 0.5 + 0.5 * Math.sin(t * 9 + 1), look: [-0.2, 0.3] });
+    ctx.restore();
+};
+F5.shot(FR.T.f3, FR.T.f3b, FR.shotF3a, { grade: 'rgba(110,70,30,0.14)', vig: 0.5, grain: 0.06 });
+
+// F3b 16.119-16.567: at the height of the bed: frogs on the linen and in the curve of the headrest, one climbing the
+// bull's-foot leg, one leaping up onto the bed on the hat (16.343); a shaft of light from the high window
+FR.LB = QT.lit(0.45, '#ffdcae', '#33263a', '#ffe8c8', { rimK: 0.85, rimA: 0.6 });
+FR.bedBG = () => W4.cache('FR_bed', W, H, x => {
+    const Lw = FR.LB.Lw;
+    // the bedroom wall: plaster above a red dado, a niche with a lamp
+    P4.paint(x, [0, 0, W, 1320], [P4.poly([[0, 0], [W, 0], [W, 1320], [0, 1320]])], '#d8c09a', W4.look(Lw, { tex: 'plaster', texA: 0.7, texS: 1.1, core: 0, occ: 0, hi: 0, inkW: 0, form: 0.2 }));
+    P4.texAtop(x, 'wash', 0.35, 'soft-light', 1.4);
+    x.fillStyle = '#a85634'; x.fillRect(0, 780, W, 540); x.fillStyle = '#1e1612'; x.fillRect(0, 770, W, 10); x.fillStyle = '#2e5a8a'; x.fillRect(0, 788, W, 7);
+    P4.texAtop(x, 'plaster', 0.3, 'overlay', 1.3);
+    QT.lotusBand(x, 0, W, 380, 64);
+    // the floor: beaten earth, darker under the bed
+    x.fillStyle = lg(x, 0, 1300, 0, H, [[0, '#9a7a58'], [1, '#6a4e38']]); x.fillRect(0, 1300, W, H - 1300);
+    P4.texAtop(x, 'sand', 0.4, 'overlay', 0.5);
+    x.fillStyle = 'rgba(30,18,14,0.6)'; x.fillRect(0, 1298, W, 5);
+    x.save(); x.globalCompositeOperation = 'multiply'; x.fillStyle = lg(x, 0, 1010, 0, 1420, [[0, 'rgba(60,40,40,0.75)'], [1, 'rgba(90,60,60,0.1)']]); x.fillRect(-20, 1010, 960, 410); x.restore();
+    // the bed: the far rail, the bull's-foot legs on drums, the near rail, the linen with its blue-striped hem
+    const look = W4.look(Lw, { tex: 'wood', texA: 0.45, texS: 0.7, core: 0.55, coreBlur: 10, hi: 0.35, hiBlur: 5 });
+    const legP = (lx) => P4.path([[lx - 22, 1010], [lx + 22, 1010], [lx + 20, 1080], [lx + 12, 1140], [lx + 16, 1200], [lx + 30, 1246], [lx + 34, 1272], [lx - 26, 1276], [lx - 30, 1240], [lx - 14, 1196], [lx - 12, 1140], [lx - 20, 1080]], true, 0.35);
+    for (const lx of [126, 830]) { P4.contact(x, lx + 4, 1302, 60, 10, 0.55);
+        P4.paint(x, [lx - 60, 990, lx + 60, 1310], [legP(lx)], '#8a5a30', look, a => { a.strokeStyle = 'rgba(60,34,16,0.55)'; a.lineWidth = 2; for (let k = 0; k < 4; k++) { a.beginPath(); a.moveTo(lx - 16, 1030 + k * 14); a.lineTo(lx + 16, 1030 + k * 14); a.stroke(); } });
+        P4.paint(x, [lx - 60, 1260, lx + 60, 1310], [P4.path([[lx - 34, 1272], [lx + 38, 1272], [lx + 40, 1300], [lx - 36, 1300]], true, 0.2)], '#6a4024', look); }
+    P4.paint(x, [-40, 960, 1000, 1030], [P4.poly([[-40, 984], [900, 1000], [900, 1024], [-40, 1010]])], '#7a4c28', look);
+    // the footboard at the foot end: a panel with an inlaid lotus
+    P4.paint(x, [860, 560, 1010, 1030], [P4.path([[880, 1020], [876, 620], [900, 590], [970, 598], [990, 630], [986, 1020]], true, 0.2)], '#9a6838', look, a => {
+        a.strokeStyle = 'rgba(240,210,150,0.6)'; a.lineWidth = 3; a.strokeRect(898, 650, 70, 300);
+        a.fillStyle = 'rgba(40,110,130,0.6)'; a.beginPath(); a.moveTo(933, 700); a.quadraticCurveTo(905, 760, 933, 820); a.quadraticCurveTo(961, 760, 933, 700); a.fill(); });
+    // the linen: a thick pallet of folded sheets, sagging over the rail in soft folds
+    const lin = P4.path([[-40, 846], [300, 856], [600, 866], [880, 878], [884, 992], [820, 1002], [700, 992], [560, 1000], [420, 990], [260, 998], [100, 988], [-40, 996]], true, 0.4);
+    P4.paint(x, [-60, 820, 900, 1020], [lin], '#efe6d2', W4.look(Lw, { tex: 'linen', texA: 0.4, texS: 0.8, core: 0.45, coreBlur: 18, hi: 0.35, hiBlur: 12 }), a => {
+        a.strokeStyle = 'rgba(140,120,100,0.4)'; a.lineWidth = 2.5; for (const fx of [120, 260, 420, 560, 700, 820]) { a.beginPath(); a.moveTo(fx, 890); a.quadraticCurveTo(fx + 14, 950, fx - 6, 996); a.stroke(); }
+        a.strokeStyle = '#2e5a8a'; a.lineWidth = 6; a.beginPath(); a.moveTo(-40, 978); a.quadraticCurveTo(400, 988, 884, 978); a.stroke();
+        a.strokeStyle = 'rgba(255,250,236,0.7)'; a.lineWidth = 3; a.beginPath(); a.moveTo(-40, 850); a.quadraticCurveTo(400, 858, 880, 880); a.stroke();
+    });
+    // the headrest: a curved support on a fluted stem, standing on the linen at the head end
+    P4.paint(x, [70, 660, 300, 880], [P4.path([[110, 704], [150, 760], [176, 770], [170, 836], [140, 852], [236, 852], [206, 836], [200, 770], [226, 760], [266, 704], [250, 700], [188, 748], [126, 700]], true, 0.3)], '#c8a060', look, a => {
+        a.strokeStyle = 'rgba(90,60,30,0.5)'; a.lineWidth = 2; for (let k = 0; k < 4; k++) { a.beginPath(); a.moveTo(178 + k * 6, 776); a.lineTo(178 + k * 6, 834); a.stroke(); } });
+    P4.contact(x, 188, 852, 60, 8, 0.4);
+});
+FR.shotF3b = function (ctx, t, lt, dur) {
+    const LT = FR.LB, L = LT.L, rim = 'rgba(255,232,196,0.9)';
+    const z = 1 + 0.035 * smooth(clamp(lt / dur)), px = -14 * smooth(clamp(lt / dur));
+    ctx.save(); ctx.translate(540 + px, 900); ctx.scale(z, z); ctx.translate(-540, -900);
+    ctx.drawImage(FR.bedBG(), 0, 0);
+    // frogs under the bed in the shadow, and on the floor in front
+    for (const [x, y, s, vi, d, ph] of [[300, 1290, 0.7, 4, 1, 0.98], [520, 1300, 0.62, 7, -1, 0.9], [980, 1420, 1.0, 2, -1, 0.98], [60, 1450, 1.05, 9, 1, 0.95]]) FR.draw(ctx, x, y, s, 'side', vi, ph, { dir: d, shadowA: 0.5, raw: true, ls: 'R' });
+    // on the linen: one in the curve of the headrest, three on the sheet (each its own colour, size and turn)
+    FR.hero(ctx, 196, 742, 0.62, 'side', 5, 0.98, t, { dir: 1, L, rim, cast: false, shadowA: 0.3, throat: 0.5 + 0.5 * Math.sin(t * 10), look: [0.4, -0.2] });
+    FR.hero(ctx, 400, 860, 0.92, 'side', 1, 0.97, t, { dir: 1, L, rim, castX: -40, shadowA: 0.4, throat: 0.5 + 0.5 * Math.sin(t * 13 + 2), look: [0.5, -0.1] });
+    FR.hero(ctx, 640, 872, 0.8, 'front', 7, 0.98, t, { L, rim, castX: -40, shadowA: 0.4, throat: 0.4 });
+    // the leaper: up from the floor onto the foot of the bed, landing on the hat (16.343)
+    {   const t1 = 16.343, d = 0.44, t0 = t1 - 0.7 * d, A = FROG.hopArc(t, t0, d, 720, 1330, 770, 878, 120), [ph, pr] = FR.air(A.ph);
+        FR.hero(ctx, A.x, A.y, lerp(1.0, 0.9, A.fu), 'side', 8, t < t0 + d ? ph : 0.98, t, { dir: 1, rot: pr, lift: t < t1 ? Math.max(0, lerp(1330, 878, A.fu) - A.y) : 0, L, rim, castX: -40, shadowA: t > t1 ? 0.4 : 0.15 }); }
+    // the climber on the head leg
+    {   const u = clamp((t - 16.12) / 0.45), y = lerp(1236, 1100, easeOut(u, 1.6)), ph = 0.62 + 0.36 * ((u * 2.2) % 1);
+        FR.draw(ctx, 100, y, 0.72, 'side', 0, ph, { dir: 1, rot: -Math.PI / 2, shadow: false, raw: true, ls: 'R' }); }
+    // the window's light across the wall and the linen, dust in it
+    P4.shaft(ctx, [980, -40], [1140, -40], [380, 1100], [620, 1120], '#ffdcae', 0.22, 57, t);
+    for (let i = 0; i < 30; i++) { const r = rngFrom(800 + i), u = (r() + t * 0.05 * (0.5 + r())) % 1, xx = lerp(1060, 500, u) + (r() - 0.5) * 120, yy = lerp(0, 1100, u) + Math.sin(t + i) * 10; ctx.fillStyle = `rgba(255,240,210,${0.35 * r()})`; ctx.beginPath(); ctx.arc(xx, yy, 1.5 + r() * 2, 0, TAU); ctx.fill(); }
+    ctx.restore();
+};
+F5.shot(FR.T.f3b, FR.T.f4, FR.shotF3b, { grade: 'rgba(80,60,60,0.14)', vig: 0.5, grain: 0.06 });
