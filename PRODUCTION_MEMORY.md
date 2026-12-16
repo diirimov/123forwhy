@@ -1,6 +1,6 @@
 # PRODUCTION_MEMORY.md — what this channel has learned
 
-Last updated: 2026-12-15 (Ten Plagues of Egypt full film delivered; covers all 15 archived episodes up to Yellow Fever 1793 plus Ten Plagues)
+Last updated: 2026-12-16 (Ten Plagues of Egypt V2 final delivered, awaiting approval; covers all 15 archived episodes up to Yellow Fever 1793 plus Ten Plagues)
 
 This file is the channel's memory across Claude accounts and conversations. CLAUDE.md is the **rulebook** (how to
 make an episode). This file is the **history behind the rules**: what the user asked for, what they rejected, what
@@ -335,9 +335,13 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   `music/EGYPT_A_PHARAOHS_CURSE.wav` (−13.0 LUFS / −1.20 dBTP), approved and locked with the animation brief on
   2026-12-15. Line: "According to Exodus, ten plagues struck ancient Egypt." (`bm_george`, music ducked 9 dB,
   bit-identical from 3.68 s).
-- Final: `episodes/ten_plagues_egypt/film_v3/THE_TEN_PLAGUES_OF_EGYPT_FINAL_1080P60.mp4` (3900 frames, −13.0 LUFS /
-  −1.2 dBFS after AAC, LRA 1.3 LU, 72.6 MB). Opening previews V1 (`film/`) and V2 (`film_v2/`, direction approved)
-  are kept.
+- Final: `episodes/ten_plagues_egypt/film_v5/THE_TEN_PLAGUES_OF_EGYPT_V2_FINAL_1080P60.mp4` (delivered 2026-12-16,
+  awaiting approval; 3900 frames, −13.0 LUFS / −1.2 dBFS after AAC, LRA 1.3 LU, 78.5 MB). It replaces the rejected V3
+  full film (`film_v3/THE_TEN_PLAGUES_OF_EGYPT_FINAL_1080P60.mp4`, kept as a backup) and builds on the V4 quality
+  test (`film_v4/`, direction approved 2026-12-16). Opening previews V1 (`film/`) and V2 (`film_v2/`) are kept.
+- Render lesson (2026-12-16): a Chromium page's memory grows over a long segment (scratch canvases pooled by size);
+  four pages at once hit the container's 16 GB limit and were OOM-killed twice. Render heavy films in chunks of about
+  80 frames per fresh page (`film_v5/tools/render_chunked.sh`), at most three or four pages at once, and watch `free -m`.
 - User feedback, in their words: see `episodes/ten_plagues_egypt/FEEDBACK_LOG.md` and §5 above (V1 opening "not yet
   at the quality level of our strongest projects"; V2 "significantly better than V1"; final polish brief).
 - New lessons (also in §6): canvas fill winding holes; a darkness plague needs a brightness floor and waves on the
