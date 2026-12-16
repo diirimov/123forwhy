@@ -39,6 +39,22 @@ function pv3Trem(t, seed = 1) {
 }
 // uneven, high breathing: a fast rhythm that catches (pure function of t); rate = breaths per second
 function pv3Breath(t, rate = 2.2, seed = 3) { const ph = TAU * rate * t + 2.2 * fbm(t * 0.9, seed); return 0.5 + 0.5 * Math.sin(ph) * (0.7 + 0.3 * noise1(t * 3, seed + 1)); }
+// ---------------------------------------------------------------- V4 acting helpers (all pure functions of t)
+// panicked breathing that accelerates across the whole section (1.5 -> 3.1 breaths a second): a quick shallow intake,
+// a longer release, every breath a different depth, and the rhythm drifts (it never loops)
+function pv4mPant(t, seed = 3) {
+    const T0 = PV3_T.a, T = PV3_T.end - T0, u = clamp((t - T0) / T), ph = (1.5 * u + 0.8 * u * u) * T + 0.16 * fbm(t * 0.8, seed) + hash(seed) * 3;
+    const n = Math.floor(ph), f = ph - n, v = f < 0.38 ? 0.5 - 0.5 * Math.cos(Math.PI * f / 0.38) : 0.5 + 0.5 * Math.cos(Math.PI * (f - 0.38) / 0.62);
+    return v * (0.6 + 0.4 * hash(n * 7.3 + seed));
+}
+// an irregular tremor: the darbuka-driven shake of pv3Trem, but it comes in bursts (a few strokes hard, then nearly
+// still, never a steady sine); b = the burst envelope 0..1
+function pv4mTrem(t, seed = 1) {
+    const tr = pv3Trem(t, seed), b = smooth(clamp(0.5 + 1.25 * noise1(t * 2.7, seed + 31) + 0.5 * noise1(t * 6.1, seed + 47))), g = 0.3 + 1.05 * b;
+    return { x: tr.x * g, y: tr.y * g, k: tr.k * g, b };
+}
+// one finger's own twitch (-1..1): short jerks at irregular moments, different for every finger
+function pv4mTwitch(t, seed) { const q = t * 5.3 + hash(seed) * 9, n = Math.floor(q), f = q - n, on = hash(n * 3.7 + seed) < 0.42 ? 1 : 0; return on * Math.exp(-f / 0.22) * Math.sin(f * 26) * (hash(n + seed * 2.1) < 0.5 ? -1 : 1); }
 function pv3Kick(t, k) { return k * pv3Beat(t); }   // camera thump on the heartbeat (zoom units)
 // the party behind a close-up, out of focus (V2's ptPartyBg, kept here with the balloon already burst)
 function pv3PartyBg(ctx, cam, t, key, o = {}) {
@@ -163,13 +179,15 @@ function pv3Cuff(c, W, anchor, wrist, fr) {
 }
 // one fist on the cloth: F (placement), g (grip 0..1), tr (tremor)
 function pv3B1Fist(ctx, F, g, tr, t) {
-    const s = 3.15, cx = F.c[0] + tr.x * 3.2, cy = F.c[1] + tr.y * 2.6, ctr = [545, F.c[1]];
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(F.rot + 0.012 * tr.x); ctx.scale(s, s * 0.9);   // a touch of foreshortening: the fist leans away from us
+    const pant = pv4mPant(t, 3), s = 3.15, cx = F.c[0] + tr.x * 3.2, cy = F.c[1] + tr.y * 2.6 - 5 * pant, ctr = [545, F.c[1]];
+    // each finger has its own irregular twitch (it lifts a hair off the cloth and presses back), on top of the hand's tremor
+    const lens = [0.95, 1, 0.97, 0.8].map((l, k) => l + 0.035 * pv4mTwitch(t, F.seed * 11 + k * 5) * (0.5 + 0.5 * (tr.b ?? 1)));
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(F.rot + 0.012 * tr.x + F.sd * 0.012 * pant); ctx.scale(s, s * 0.9);   // a touch of foreshortening: the fist leans away from us
     const M = ctx.getTransform().inverse(), A = M.transformPoint(new DOMPoint(F.arm[0], F.arm[1])), anc = [A.x, A.y];
     const al = Math.hypot(anc[0], anc[1]) || 1, n = [anc[0] / al, anc[1] / al];
     let d = [-n[1], n[0]]; const toC = M.transformPoint(new DOMPoint(ctr[0], ctr[1])); if (d[0] * toC.x + d[1] * toC.y > 0) d = [-d[0], -d[1]];   // index finger and thumb toward the middle
-    const W = { c: [0, 0], d, n, R: 17 + 5 * g, fw: 19, sp: 19.5, L: [32, 26], kn: 3, palmL: 76, lift: 30, g: smooth(clamp(g)), lens: [0.95, 1, 0.97, 0.8],
-        skin: PT_SKIN, young: false, tendon: 0.4 + 0.5 * g, anchor: anc, forearmR: 31, inkW: 1.5, ink: 'rgba(70,36,26,0.88)', thumb: 'tuck', thumbSide: -1, skew: 0, aoOff: [-1.5, 2.5], sleeve: pv3Cuff };
+    const W = { c: [0, 0], d, n, R: 17 + 5 * g, fw: 19, sp: 19.5, L: [32, 26], kn: 3, palmL: 76, lift: 30, g: smooth(clamp(g)), lens, skew: 1.2 * pv4mTwitch(t, F.seed * 3 + 1),
+        skin: PT_SKIN, young: false, tendon: 0.4 + 0.5 * g, anchor: anc, forearmR: 31, inkW: 1.5, ink: 'rgba(70,36,26,0.88)', thumb: 'tuck', thumbSide: -1, aoOff: [-1.5, 2.5], sleeve: pv3Cuff };
     W.light = azGripLight(ctx); const G = azWrapGeom(W);
     pv3ClothRoll(ctx, W, G.half, g);
     azWrapHand(ctx, W, 'under');
@@ -185,7 +203,11 @@ shot(PV3_T.a, PV3_T.temple, (ctx, lt, t, dur) => {
     const b = pv3Beat(t), warm = 0.45;
     const cam = { x: 0, y: lerp(30, 50, smooth(lt / dur)), z: lerp(1.12, 1.17, smooth(lt / dur)) * (1 + pv3Kick(t, 0.012)), r: -0.008 };
     // the fingers close (0.0-0.55 s), then keep tightening in pulses on the heartbeats
-    const grip = PV3_B1_FIST.map(F => clamp(0.55 + 0.38 * easeOut(clamp(lt / 0.55)) + 0.05 * b + 0.03 * pv3Trem(t, F.seed).k));
+    // V4: the two hands do not move as one: his left closes first; his right follows a beat later, slips (the fingers
+    // open a little at 0.50 s) and clamps down again harder
+    const trm = PV3_B1_FIST.map(F => pv4mTrem(t, F.seed));
+    const grip = PV3_B1_FIST.map((F, i) => { const d = i ? 0.13 : 0, close = easeOut(clamp((lt - d) / (i ? 0.42 : 0.55))), slip = i ? 0.2 * smooth(span(lt, 0.48, 0.56)) * (1 - backOut(span(lt, 0.6, 0.74))) : 0;
+        return clamp(0.55 + 0.38 * close - slip + (i ? 0.05 * smooth(span(lt, 0.66, 0.78)) : 0) + 0.05 * b + 0.03 * trm[i].k); });
     pv3PartyBg(ctx, cam, t, 'pv3b1bg', { warm, blur: 8, depth: 0.6, dy: -620, room: { guests: [0, 1, 2] } });
     layer(ctx, cam, 1, () => {
         pv3B1Table(ctx, t, warm);
@@ -195,7 +217,7 @@ shot(PV3_T.a, PV3_T.temple, (ctx, lt, t, dur) => {
         pv3BalloonScrap(ctx, 590, 1110, 1.5);
         ptRoomHat(ctx, 860, 620, 1.3, 1.9, '#4aa8e0', '#f0c040', 3);
         ptRoomGlass(ctx, 960, 470, 1.5, '#e88a3a', 0.55);
-        PV3_B1_FIST.forEach((F, i) => pv3B1Fist(ctx, F, grip[i], pv3Trem(t, F.seed), t));
+        PV3_B1_FIST.forEach((F, i) => pv3B1Fist(ctx, F, grip[i], trm[i], t));
     });
     bd2Light(ctx, ttHex(mix('#8a96b0', '#c8a888', warm)), [{ x: 220, y: 260, r: 1300, c: '#ffc078', k: 0.5 * warm * bd2Flick(t, 5, 0.7) }], { bloom: false });
     vignette(ctx, 0.2 + 0.42 * b, '50,0,4');
@@ -231,13 +253,18 @@ function pv3SweatBead(ctx, t, x0, y0) {
 }
 const PV3_TEMPLE = { x: 104, y: -112 };   // head space, on the lit side of the face turned 3/4 away
 shot(PV3_T.temple, PV3_T.anat, (ctx, lt, t, dur) => {
-    const b = pv3Beat(t), tr = pv3Trem(t, 7), br = pv3Breath(t, 2.4, 5);
+    const b = pv3Beat(t), tr = pv4mTrem(t, 7), br = pv4mPant(t, 5);
     const c0 = stCam([[0, { x: 60, y: 140, z: 1.12, r: 0.01 }], [dur, { x: 70, y: 124, z: 1.2, r: 0.016 }]], lt, t, 0), cam = Object.assign({}, c0, { z: c0.z * (1 + pv3Kick(t, 0.01)), x: c0.x + tr.x * 1.5, y: c0.y + tr.y });
     pv3PartyBg(ctx, cam, t, 'pv3b2bg', { warm: 0.32, blur: 9, depth: 0.35, dx: -200 });
     ctx.fillStyle = 'rgba(6,10,18,0.36)'; ctx.fillRect(0, 0, W, H);
-    const ex = azEx(PV3_B2_DAD, lt, []); ex.spasm = 0.1 + 0.12 * tr.k; ex.jaw = 0.06 + 0.13 * br; ex.nostril = 0.5 + 0.5 * br; ex.shoulders = 0.3 + 0.35 * br;
+    // V4: a fluttering double blink as the eyes jump (0.30, 0.47 s) and a half blink late; the mouth works with the breath
+    // (in through the nose, lips pressing, out through the mouth); the jaw muscle bunches; hair and head settle late
+    const ex = azEx(PV3_B2_DAD, lt, [0.3, 0.47]); 
+    const inh = smooth(clamp(br * 1.4)); ex.spasm = 0.06 + 0.16 * tr.k; ex.jaw = 0.03 + 0.16 * (1 - inh) * (0.6 + 0.4 * noise1(t * 3.1, 3)); ex.press = 0.35 * inh; ex.nostril = 0.4 + 0.6 * inh; ex.flare = 0.7 * inh;
+    ex.chew = 0.5 * smooth(span(lt, 0.5, 0.62)) * (1 - smooth(span(lt, 0.78, 0.9))); ex.shoulders = 0.3 + 0.35 * br; ex.hairLag = (ex.hairLag || 0) + 0.5 * tr.x;
+    ex.roll = (ex.roll || 0) + 0.012 * noise1(t * 1.3, 11); ex.pitch = (ex.pitch || 0) + 0.03 * br;
     const Lt = ptLt(PT_LT.numb, PT_LT.partyR, 0.55);
-    stCU(ctx, cam, { P: PT_DAD, ex, Lt, t, cx: 470, cy: 790, s: 2.1, twist: -0.25, lean: 0.01, armL: null, armR: null, breath: br, breathK: 1.6,
+    stCU(ctx, cam, { P: PT_DAD, ex, Lt, t, cx: 470, cy: 790, s: 2.1, twist: -0.25, lean: 0.01, armL: null, armR: null, breath: br, breathK: 1.6, shrugL: 0.1 + 0.22 * br + 0.1 * smooth(lt / dur), shrugR: 0.06 + 0.16 * pv4mPant(t - 0.05, 5) + 0.14 * smooth(lt / dur), head: { dy: -5 * br },
         over: (c, res) => { c.save(); c.translate(res.hx, res.hy); c.rotate(ex.roll || 0); c.translate(0, -(ex.pitch || 0) * 6); pv3SweatBead(c, t, PV3_TEMPLE.x, PV3_TEMPLE.y); c.restore(); } });
     vignette(ctx, 0.2 + 0.35 * b, '50,0,4');
 }, { post: { grade: 'rgba(120,140,180,0.26)', vig: 0.95, grain: 0.08, bloom: 0.06 }, name: 'B2 a bead of sweat at his temple' });
@@ -284,10 +311,13 @@ shot(PV3_T.anat, PV3_T.sh, (ctx, lt, t, dur) => {
     const F0 = PV3_FIG, b = pv3Beat(t), cam = camAt(lt, PV3_ANCAM); cam.z *= 1 + pv3Kick(t, 0.006);
     const B = PV3_B3, tense = smooth(span(t, B.burst, B.burst + 0.22)), br = pv3B3Breath(t);
     const scan = easeInOut(span(t, PV3_T.anat + 0.01, PV3_T.anat + 0.34), 2), scanY = lerp(-60, 1980, scan);
-    const ex = azEx(PV3_B3_DAD, lt, []); ex.spasm = 0.08 + 0.1 * tense;
-    const fo = { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.4), t, cx: F0.cx, cy: F0.cy, s: F0.s, breath: br, breathK: 1.8, shrugL: 0.28 + 0.12 * br + 0.6 * tense, shrugR: 0.22 + 0.12 * br + 0.6 * tense, head: { dy: 26 * tense }, twist: 0.07, lean: 0.018,
+    const ex = azEx(PV3_B3_DAD, lt, [0.12]); ex.spasm = 0.08 + 0.1 * tense;
+    const tenseL = smooth(span(t, B.burst - 0.06, B.burst + 0.16)), creep = smooth(span(t, PV3_T.anat, B.burst)), trL = pv4mTrem(t, 23), trR = pv4mTrem(t, 29);
+    const fo = { P: PT_DAD, ex, Lt: ptLt(PT_LT.numb, PT_LT.party, 0.4), t, cx: F0.cx, cy: F0.cy, s: F0.s, breath: br, breathK: 1.8, shrugL: 0.28 + 0.12 * br + 0.07 * creep + 0.6 * tenseL, shrugR: 0.22 + 0.12 * pv3B3Breath(t - 0.04) + 0.05 * creep + 0.6 * tense, head: { dy: 26 * tense }, twist: 0.07, lean: 0.018,
         // a natural, uneasy stance: weight on one leg (a slight lean and twist), elbows a little bent, hands half closed
-        armL: Object.assign({ hand: [-252, 640 - 8 * br], ang: Math.PI / 2 + 0.1, curl: [0.78, 0.82, 0.86, 0.88], tcurl: 0.6, tang: 0.3, spread: -0.12, bend: 0.32 }, {}), armR: Object.assign({ hand: [262, 656 - 8 * br], ang: Math.PI / 2 - 0.12, curl: [0.74, 0.8, 0.84, 0.86], tcurl: 0.6, tang: 0.3, spread: -0.12, bend: -0.3 }, {}) };
+        // V4: the hands shake in irregular bursts, each on its own, and close into fists as the adrenaline hits (his left a moment before his right)
+        armL: { hand: [-252 + 5 * trL.x, 640 - 8 * br - 14 * tenseL + 4 * trL.y], ang: Math.PI / 2 + 0.1 + 0.03 * trL.x, curl: [0.78, 0.82, 0.86, 0.88].map((c, k) => clamp(c + 0.1 * tenseL + 0.05 * pv4mTwitch(t, 61 + k * 5))), tcurl: 0.6 + 0.25 * tenseL, tang: 0.3, spread: -0.12, bend: 0.32 },
+        armR: { hand: [262 + 5 * trR.x, 656 - 8 * br - 14 * tense + 4 * trR.y], ang: Math.PI / 2 - 0.12 + 0.03 * trR.x, curl: [0.74, 0.8, 0.84, 0.86].map((c, k) => clamp(c + 0.12 * tense + 0.05 * pv4mTwitch(t, 83 + k * 5))), tcurl: 0.6 + 0.25 * tense, tang: 0.3, spread: -0.12, bend: -0.3 } };
     // the figure, drawn once into a buffer: shown as himself below the scan line, as glass above it
     const FB = pooled('pv3fig', W, H), fx = FB.getContext('2d'); const f = stCU(fx, cam, fo);
     // the figure fades out below the hips (the rig's torso is a column there)
@@ -344,43 +374,64 @@ shot(PV3_T.anat, PV3_T.sh, (ctx, lt, t, dur) => {
 // soft, behind the cake and its candles, looking at him. The room, the table, the cake and Mia are laid out exactly as in
 // B5's POV (PV3_ROOM), only seen from beside and behind him, so the two shots agree
 const PV3_ROOM = { mia: { cx: 440, cy: 800, s: 0.7 }, cakeX: 640 };
+// V4: he looks at her and tries to hold it; a dry swallow (0.16-0.5 s: the lips close, the chin dips and comes back); his eyes
+// dart away to a noise in the room (0.5 s, behind a blink) and back to her (0.7 s), then drop as the shoulders lock
 const PV3_B4_DAD = [[0, { browIn: 0.9, browUp: 0.35, wide: 0.25, pupil: 0.6, open: 1.12, jaw: 0.06, press: 0.4, pallor: 0.32, sweat: 0.7, lookX: -0.5, lookY: 0.1, yaw: -0.36, pitch: 0.08, roll: 0.03, neck: 0.5, nostril: 0.6 }],
+    [0.46, {}], [0.52, { lookX: 0.2, lookY: -0.04, wide: 0.4, browUp: 0.5 }, { shape: 'snap' }], [0.66, {}], [0.72, { lookX: -0.46, lookY: 0.1, wide: 0.3, browUp: 0.4 }, { shape: 'snap' }],
     [PV3_T.lock - PV3_T.sh - 0.15, { press: 0.6, neck: 0.8, pitch: 0.12 }], [PV3_T.lock - PV3_T.sh + 0.12, { press: 0.9, neck: 1, browIn: 1, pitch: 0.18, roll: 0.05, lookY: 0.3, lookX: -0.35, jaw: 0 }, { shape: 'settle' }]];
-const PV3_B4_MIA = [[0, { smile: 0.12, browUp: 0.9, browIn: 0.45, open: 1.38, lookX: 0.45, lookY: 0.1, yaw: 0.16, roll: 0.06, jaw: 0.04 }],
-    [0.55, { browIn: 0.6, roll: 0.1, lookX: 0.5, pitch: 0.04, smile: 0 }, { shape: 'settle' }], [1.1, { jaw: 0.1, browUp: 1 }]];
+// V4: Mia is happy and has not noticed: she beams down at her candles, bouncing on her toes; her eyes come up to her
+// dad (0.55 s), her head follows a moment later; only at the end does the smile begin to soften (she is just starting to look)
+const PV3_B4_MIA = [[0, { smile: 0.95, cheek: 0.8, browUp: 0.35, browIn: 0, open: 1.1, squint: 0.25, lookX: 0.3, lookY: 0.42, yaw: 0.08, pitch: 0.1, roll: -0.05, jaw: 0.22 }],
+    [0.3, { roll: 0.03, jaw: 0.3, lookX: 0.22 }], [0.49, {}], [0.55, { lookX: 0.52, lookY: -0.02, open: 1.25, squint: 0.1 }, { shape: 'snap' }], [0.72, { yaw: 0.2, pitch: 0, roll: 0.07, jaw: 0.16 }, { shape: 'settle' }],
+    [1.05, { smile: 0.9, cheek: 0.7 }], [1.36, { smile: 0.62, cheek: 0.4, browUp: 0.7, browIn: 0.12, jaw: 0.1, squint: 0, open: 1.34 }]];
+// Mia's arms: at her sides, her small hands by the table edge (child proportions: the st2 rig scales them with her)
+function pv4mMiaArms(t, tw) { const G = st2TorsoPts(PT_MIA, { twist: tw }), a = sd => ({ hand: [(sd < 0 ? G.L.joint[0] : G.R.joint[0]) + sd * 8 + 3 * noise1(t * 1.1, 5 + sd), 590 + 6 * noise1(t * 0.9, 8 + sd)], ang: Math.PI / 2 + sd * 0.04, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: -sd * 0.16 });
+    return { armL: a(-1), armR: a(1) }; }
 shot(PV3_T.sh, PV3_T.pov, (ctx, lt, t, dur) => {
-    const b = pv3Beat(t), tr = pv3Trem(t, 13), br = pv3Breath(t, 3.0, 17), pre = smooth(span(t, PV3_T.sh, PV3_T.lock - 0.05)), snap = backOut(span(t, PV3_T.lock - 0.02, PV3_T.lock + 0.12)), rise = 0.3 * pre + 0.7 * snap, lock = smooth(span(t, PV3_T.lock - 0.05, PV3_T.lock + 0.1));
+    const b = pv3Beat(t), tr = pv4mTrem(t, 13), br = pv4mPant(t, 17), pre = smooth(span(t, PV3_T.sh, PV3_T.lock - 0.05)), snap = backOut(span(t, PV3_T.lock - 0.02, PV3_T.lock + 0.12)), rise = 0.3 * pre + 0.7 * snap, lock = smooth(span(t, PV3_T.lock - 0.05, PV3_T.lock + 0.1));
     const punch = 1 + pv3Kick(t, 0.007) + 0.012 * pv3Env(t - PV3_T.lock, 0.02, 0.2);
     // the far side of the table (room, Mia, cake), in soft focus; the same world layout as B5, seen from his right
     const cb = stCam([[0, { x: 236, y: -40, z: 1.02, r: 0 }], [dur, { x: 226, y: -48, z: 1.06, r: 0 }]], lt, t, 0), camB = Object.assign({}, cb, { z: cb.z * punch });
     const room = { warm: 0.78, popT: 0, lit: 7, t, cakeX: PV3_ROOM.cakeX, guests: [0, 1, 2, 3] };
     soft(ctx, 'pv3b4far', 4.5, x => { layer(x, camB, 0.6, () => ptRoomBack(x, t, room));
-        stCU(x, camB, { P: PT_MIA, ex: azEx(PV3_B4_MIA, lt, []), Lt: PT_LT.party, t, cx: PV3_ROOM.mia.cx, cy: PV3_ROOM.mia.cy, s: PV3_ROOM.mia.s, twist: 0.12, lean: 0.01, armL: null, armR: null, breathK: 1 });
+        // her own life: two little bounces on her toes (not on his beat), the pigtails and crown following late, quick blinks
+        const bn = Math.max(0, Math.sin(Math.PI * span(lt, 0.06, 0.34))) + 0.7 * Math.max(0, Math.sin(Math.PI * span(lt, 0.36, 0.6))), bnP = Math.max(0, Math.sin(Math.PI * span(lt, 0.14, 0.42))) + 0.7 * Math.max(0, Math.sin(Math.PI * span(lt, 0.44, 0.68)));
+        const mex = azEx(PV3_B4_MIA, lt, [0.5, 1.12]); mex.bob = -0.5 * (bn - bnP); mex.hairLag = (mex.hairLag || 0) + 0.5 * (bn - bnP);
+        stCU(x, camB, Object.assign({ P: PT_MIA, ex: mex, Lt: PT_LT.party, t, cx: PV3_ROOM.mia.cx + 5 * smooth(span(lt, 0.6, 1.0)), cy: PV3_ROOM.mia.cy - 13 * bn, s: PV3_ROOM.mia.s, twist: 0.12 + 0.06 * smooth(span(lt, 0.62, 0.95)), lean: 0.01 + 0.012 * smooth(span(lt, 0.7, 1.1)), breathK: 1 }, pv4mMiaArms(t, 0.12)));
         layer(x, camB, 1, () => ptTable(x, t, room)); });
     bd2Light(ctx, col(mix('#262a36', '#3a2a26', 0.78)), ptRoomLights(camB, room));
     // the candles' glow carries through the blur
     for (let k = 0; k < 7; k++) { const p = bd2Scr(camB, 1, PV3_ROOM.cakeX + (k - 3) * 34, 1000 - 6 * Math.abs(k - 3)); glow(ctx, p[0], p[1], 46 * (1 + 0.15 * b), '#ffc070', 0.1); }
     // him, sharp, in the foreground at the right: turned toward her, his near shoulder to us
     const cf = stCam([[0, { x: 0, y: 20, z: 1.0, r: 0 }], [dur, { x: 10, y: 6, z: 1.05, r: 0.003 }]], lt, t, 0), camF = Object.assign({}, cf, { z: cf.z * punch });
-    const ex = azEx(PV3_B4_DAD, lt, []); ex.spasm = 0.1 + 0.12 * tr.k + 0.1 * lock; ex.jaw = (ex.jaw || 0) + 0.06 * br * (1 - lock); ex.shoulders = 0.4 + 0.5 * rise;
+    const ex = azEx(PV3_B4_DAD, lt, [0.43, 1.1]); ex.spasm = 0.07 + 0.14 * tr.k + 0.1 * lock; ex.shoulders = 0.4 + 0.5 * rise;
+    // the swallow: lips shut, the chin dips, the throat works, back up; then short breaths through the nose, the jaw clenching on the lock
+    const sw = span(lt, 0.16, 0.5), swA = Math.sin(Math.PI * sw), gulp = Math.sin(Math.PI * span(lt, 0.26, 0.42)), inh = smooth(clamp(br * 1.4));
+    ex.jaw = (ex.jaw || 0) * (1 - swA) + 0.07 * (1 - inh) * (1 - lock) * (1 - swA); ex.press = Math.max(ex.press || 0, 0.85 * swA); ex.pitch = (ex.pitch || 0) + 0.07 * gulp + 0.02 * br; ex.chew = 0.45 * gulp + 0.8 * lock * (0.8 + 0.2 * noise1(t * 9, 5));
+    ex.nostril = 0.4 + 0.6 * inh; ex.flare = 0.8 * inh; ex.hairLag = (ex.hairLag || 0) - 0.9 * pv3Env(t - PV3_T.lock, 0.03, 0.16) + 0.4 * tr.x; ex.roll = (ex.roll || 0) + 0.01 * noise1(t * 1.4, 23);
     // the shoulders creep up, then snap up and lock on the tapan (20.308): about 35 px, the neck shortening as the head sinks
-    const sh = 0.05 + 0.28 * pre + 0.62 * snap + 0.04 * tr.x * lock;
-    stCU(ctx, camF, { P: PT_DAD, ex, Lt: ptLt(PT_LT.party, PT_LT.numb, 0.35 + 0.25 * lock), t, cx: 880 + tr.x * 2, cy: 660 + tr.y, s: 1.3, twist: -0.32, lean: -0.02, armL: null, armR: null,
-        breath: br * (1 - 0.6 * lock), breathK: 1.6, shrugL: sh * 0.92, shrugR: sh, head: { dy: 6 * pre + 16 * snap } });
+    // V4: the two shoulders do not rise as one: the near one leads the creep and the far one catches up on the snap; both ride the breath
+    const sh = 0.05 + 0.28 * pre + 0.62 * snap + 0.04 * tr.x * lock + 0.07 * br * (1 - 0.6 * lock), shN = 0.07 + 0.3 * smooth(span(t, PV3_T.sh - 0.1, PV3_T.lock - 0.16)) + 0.58 * backOut(span(t, PV3_T.lock - 0.05, PV3_T.lock + 0.1)) + 0.05 * tr.y * lock + 0.07 * pv4mPant(t - 0.05, 17) * (1 - 0.6 * lock);
+    stCU(ctx, camF, { P: PT_DAD, ex, Lt: ptLt(PT_LT.party, PT_LT.numb, 0.35 + 0.25 * lock), t, cx: 880 + tr.x * 2, cy: 660 + tr.y, s: 1.3, twist: -0.32, lean: -0.02 - 0.012 * pre - 0.01 * snap, armR: null,
+        // his near arm (it was missing: the torso was a slab): the upper arm at his side, the elbow bent, the forearm going down and forward to the table edge below the frame
+        armL: { hand: [-352 + 5 * tr.x, 606 - 34 * rise + 3 * tr.y], ang: Math.PI / 2 + 0.16 + 0.03 * tr.x, bend: 0.5, curl: [0.8, 0.85, 0.9, 0.9], tcurl: 0.6, tang: 0.3, spread: -0.1 },
+        breath: br * (1 - 0.6 * lock), breathK: 1.6, shrugL: shN, shrugR: sh, head: { dy: 6 * pre + 16 * snap } });
     ctx.fillStyle = `rgba(6,10,20,${0.04 + 0.14 * lock})`; ctx.fillRect(0, 0, W, H);
     vignette(ctx, 0.15 + 0.35 * b, '50,0,4');
 }, { post: { grade: t => `rgba(${Math.round(lerp(200, 130, smooth(span(t, PV3_T.sh, PV3_T.pov))))},${150},${Math.round(lerp(130, 180, smooth(span(t, PV3_T.sh, PV3_T.pov))))},0.24)`, vig: 0.92, grain: 0.075, bloom: 0.1 }, name: 'B4 over his shoulder: Mia across the table; his shoulders rise and lock' });
 
 // ---------------------------------------------------------------- B5: his POV, the room will not hold still
-const PV3_B5_MIA = [[0, { smile: 0.05, browUp: 0.95, browIn: 0.55, open: 1.4, lookX: 0.02, lookY: 0.05, yaw: 0.02, roll: 0.05, jaw: 0.12 }],
-    [0.35, { jaw: 0.18, roll: 0.08 }, { shape: 'settle' }]];
+// V4: continuing B4: she is looking at him now, the smile still there but fading into a small puzzled look (not yet worry:
+// that belongs to the film's last scene)
+const PV3_B5_MIA = [[0, { smile: 0.6, cheek: 0.4, browUp: 0.7, browIn: 0.12, open: 1.34, lookX: 0.02, lookY: 0.03, yaw: 0.02, roll: 0.04, jaw: 0.1 }],
+    [0.3, { smile: 0.42, cheek: 0.2, roll: 0.08, browIn: 0.3 }, { shape: 'settle' }], [0.7, { smile: 0.2, cheek: 0.05, browUp: 0.9, browIn: 0.45, jaw: 0.12, open: 1.4, roll: 0.1, pitch: -0.03 }]];
 shot(PV3_T.pov, PV3_T.hit2, (ctx, lt, t, dur) => {
     const b = pv3Beat(t), h1 = span(t, PV3_T.hit1, PV3_T.hit1 + 0.001), d1 = t - PV3_T.hit1, lurch = d1 >= 0 ? Math.exp(-d1 / 0.18) : 0;
     const warm = lerp(0.78, 0.25, h1 * (1 - 0.3 * Math.exp(-Math.max(0, d1) / 0.1))), sway = noise1(t * 1.7, 31);
     const cam = { x: -30 + 24 * sway, y: -60 + 10 * noise1(t * 1.3, 37), z: 1.18 + 0.04 * Math.sin(lt * 3) + 0.03 * b, r: 0.02 * sway + 0.03 * lurch * (d1 >= 0 ? 1 : 0) };
     const SB = pooled('pv3pov', W, H), sx = SB.getContext('2d'), room = { warm, popT: 0, lit: 7, t, cakeX: PV3_ROOM.cakeX, guests: [0, 1, 2, 3] };
     layer(sx, cam, 0.6, () => ptRoomBack(sx, t, room));
-    stCU(sx, cam, { P: PT_MIA, ex: azEx(PV3_B5_MIA, lt, []), Lt: PT_LT.party, t, cx: PV3_ROOM.mia.cx, cy: PV3_ROOM.mia.cy, s: PV3_ROOM.mia.s, twist: 0.05, lean: 0.01, armL: null, armR: null, breathK: 1 });
+    stCU(sx, cam, Object.assign({ P: PT_MIA, ex: azEx(PV3_B5_MIA, lt, [0.22]), Lt: PT_LT.party, t, cx: PV3_ROOM.mia.cx, cy: PV3_ROOM.mia.cy, s: PV3_ROOM.mia.s, twist: 0.05, lean: 0.01 + 0.015 * smooth(span(lt, 0.2, 0.6)), breathK: 1 }, pv4mMiaArms(t, 0.05)));
     layer(sx, cam, 1, () => ptTable(sx, t, room));
     bd2Light(sx, col(mix('#262a36', '#3a2a26', warm)), ptRoomLights(cam, room));
     // the eyes cannot focus: the frame swims and blurs with each breath, splits into two, the lights halo
@@ -388,6 +439,10 @@ shot(PV3_T.pov, PV3_T.hit2, (ctx, lt, t, dur) => {
     ctx.save(); ctx.filter = `blur(${blurPx.toFixed(1)}px)`; ctx.drawImage(SB, -split * 0.4, 0); ctx.globalAlpha = 0.42; ctx.drawImage(SB, split * 0.6, -split * 0.1); ctx.restore();
     // the candle flames bloom into halos (both images)
     for (const dx of [-0.4, 0.6]) for (let k = 0; k < 7; k++) { const p = bd2Scr(cam, 1, PV3_ROOM.cakeX + (k - 3) * 34, 1000 - 6 * Math.abs(k - 3)); glow(ctx, p[0] + dx * split, p[1], (60 + 40 * swim + 110 * lurch) * (1 + 0.2 * b), '#ffc070', (dx < 0 ? 0.11 : 0.07) + 0.08 * lurch); }
+    // V4: his own blink, seen from inside (a quick, hard one at 0.2 s, well before the first hit): soft lids close from above and below
+    { const bl = azBlinkAt(lt, 0.2, 0.15); if (bl > 0.01) { const c = 0.86 * bl, yT = H * 0.56 * c, yB = H - H * 0.5 * c; ctx.save(); ctx.filter = 'blur(26px)'; ctx.fillStyle = '#080404';
+        ctx.beginPath(); ctx.moveTo(-100, -200); ctx.lineTo(W + 100, -200); ctx.lineTo(W + 100, yT - 90); ctx.quadraticCurveTo(540, yT + 60, -100, yT - 90); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-100, H + 200); ctx.lineTo(W + 100, H + 200); ctx.lineTo(W + 100, yB + 70); ctx.quadraticCurveTo(540, yB - 50, -100, yB + 70); ctx.closePath(); ctx.fill(); ctx.restore(); } }
     // tunnel vision: the edges darken with every beat
     vignette(ctx, 0.35 + 0.4 * b + 0.3 * lurch, '10,4,12');
     if (d1 >= 0 && d1 < 0.12) flash(ctx, 0.35 * (1 - d1 / 0.12), '235,240,255');

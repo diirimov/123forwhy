@@ -201,6 +201,44 @@ function pv3fSpray(ctx, x, y, a, dir = -0.4, k = 1) {
     ctx.restore();
 }
 
+// ---------------------------------------------------------------- V4: the two men laugh each in his own way
+// Laughter comes in bursts with an inhale (a gasp) after each; each man has his own burst schedule, his own shaking rate
+// and his own style, so their faces and shoulders are never in the same phase:
+//   the soldier ('wheeze'): silent, eyes squeezed shut, brows knitting, small open mouth, shoulders shaking fast
+//   the friend ('roar'): big open mouth, the head thrown back at the start of a burst and folding forward through it
+// B = [[start, length, strength], ...] in shot time; returns { amp, pr (progress in the burst), inh (the gasp), osc }
+function pv3fBursts(lt, B, rate, ph) {
+    let amp = 0, pr = 0, inh = 0;
+    for (const [a, d, k = 1] of B) { const u = lt - a; if (u < -0.02) continue;
+        const on = smooth(clamp(u / 0.07)) * (1 - smooth(clamp((u - d) / 0.16))) * k; if (on > amp) { amp = on; pr = clamp(u / d); }
+        const g = u - d - 0.05; if (g > 0 && g < 0.28) inh = Math.max(inh, Math.sin(Math.PI * g / 0.28) * k); }
+    const osc = 0.7 * Math.sin(TAU * rate * lt + ph) + 0.3 * Math.sin(TAU * rate * 1.63 * lt + 2 * ph);
+    return { amp, pr, inh, osc };
+}
+// irregular blinks (0..1), a pure function of t and a seed
+function pv3fBlink(t, seed) { const k = Math.floor(t / 1.7 + hash(seed)), a = (k - hash(seed)) * 1.7 + 0.2 + 1.2 * hash(k * 3.1 + seed), d = t - a; return d > 0 && d < 0.13 ? Math.sin(Math.PI * d / 0.13) : 0; }
+// small eye darts (saccades) held between jumps
+function pv3fDart(t, seed, k = 0.1) { const n = Math.floor(t * 2.6 + hash(seed) * 3); return [(hash(n * 1.7 + seed) - 0.5) * 2 * k, (hash(n * 2.9 + seed + 5) - 0.5) * k]; }
+function pv3fLaughEx(ex, L, style, t, seed) {
+    const a = L.amp, w = 0.5 + 0.5 * L.osc;
+    ex.smile = Math.max(ex.smile || 0, 0.9 * a); ex.cheek = Math.max(ex.cheek || 0, a);
+    if (style === 'wheeze') {
+        ex.squint = lerp(ex.squint || 0, 1, a); ex.jaw = lerp(ex.jaw || 0, 0.1 + 0.12 * w, a) + 0.24 * L.inh; ex.browIn = (ex.browIn || 0) + 0.45 * a; ex.browUp = (ex.browUp || 0) + 0.35 * L.inh;
+        ex.pitch = (ex.pitch || 0) + 0.12 * a - 0.07 * L.inh; ex.tear = Math.max(ex.tear || 0, 0.45 * a); ex.flare = Math.max(ex.flare || 0, 0.5 * L.inh);
+    } else {
+        ex.squint = lerp(ex.squint || 0, 0.88, a); ex.jaw = lerp(ex.jaw || 0, 0.42 + 0.16 * w, a) + 0.16 * L.inh; ex.browUp = (ex.browUp || 0) + 0.25 * a * (1 - L.pr);
+        ex.pitch = (ex.pitch || 0) + a * lerp(-0.3, 0.12, L.pr) - 0.05 * L.inh;
+    }
+    const b = pv3fBlink(t, seed); if (a < 0.4) ex.blink = Math.max(ex.blink || 0, b * (1 - a * 2));
+    const dz = pv3fDart(t, seed); ex.lookX = (ex.lookX || 0) + dz[0] * (1 - a); ex.lookY = (ex.lookY || 0) + dz[1] * (1 - a);
+    return ex;
+}
+// shoulder shake / head bob that goes with each style (torso units and shrug amounts)
+function pv3fLaughBody(L, style) {
+    const w = 0.5 + 0.5 * L.osc;
+    return style === 'wheeze' ? { shrug: 0.34 * L.amp * w + 0.3 * L.inh, dy: 7 * L.amp * L.osc + 8 * L.amp - 6 * L.inh, lean: 0.035 * L.amp }
+        : { shrug: 0.24 * L.amp * w + 0.18 * L.inh, dy: L.amp * lerp(-16, 10, L.pr) + 4 * L.amp * L.osc - 5 * L.inh, lean: L.amp * lerp(-0.03, 0.03, L.pr) };
+}
 // ---------------------------------------------------------------- the two of them, his arm round the soldier (pwDuo), at any scale
 // o = { sx, sy, ss (the soldier's notch and scale), fx, fy, fs (the friend's), es, ef, sol, fri (extra figure options), lift, press, Lt }
 function pv3fPair(ctx, t, o) {
@@ -241,12 +279,14 @@ const PV3F_F1_F = (() => { const P = PV3F_F1_PUNCH; return [
 shot(PV3F_T.a, PV3F_T.cu, (ctx, lt, t, dur) => {
     const P = PV3F_F1_PUNCH, cam = stCam([[0, { x: 0, y: -14, z: 1.0, r: 0 }], [dur, { x: 8, y: 6, z: 1.07, r: 0 }]], lt, t, 0.003);
     pv3fCampBack(ctx, cam, t, { key: 'f1', wallY: 1060, jx: 860, mx: 110 });
-    const laughS = pv3fLaugh(t, PV3F_T.a + P + 0.3, PV3F_T.cu + 2), laughF = pv3fLaugh(t, PV3F_T.a + P + 0.2, PV3F_T.cu + 2), bS = pv3fBounce(t);
+    // V4: each laughs in his own bursts (the friend first, the soldier after his coughing fit, each setting the other off)
+    const LS = pv3fBursts(lt, [[P + 0.55, 0.34, 0.9], [1.5, 0.5, 1]], 8.6, 0.4), LF = pv3fBursts(lt, [[P + 0.38, 0.5, 1], [1.3, 0.3, 0.7], [1.72, 0.3, 0.8]], 5.3, 2.1);
+    const laughS = LS.amp, laughF = LF.amp, bodS = pv3fLaughBody(LS, 'wheeze'), bodF = pv3fLaughBody(LF, 'roar');
     const choke = hit(lt, P + 0.03, 0.03, 0.32), coughs = lt > P ? pv3fEnv([0, 0.15, 0.29, 0.46].map(x => PV3F_T.a + P + 0.05 + x), t, 0.018, 0.09) : 0;
     const exS = azEx(PV3F_F1_S, lt, [0.62]), exF = azEx(PV3F_F1_F, lt, [0.3]);
-    exS.jaw = (exS.jaw || 0) + 0.1 * laughS * Math.max(0, Math.sin(lt * 33)); exF.jaw = (exF.jaw || 0) + 0.1 * laughF * Math.max(0, Math.sin(lt * 30 + 1));
+    pv3fLaughEx(exS, LS, 'wheeze', t, 11); pv3fLaughEx(exF, LF, 'roar', t, 23); exF.lookX = lerp(exF.lookX, -0.6, LS.inh * 0.8);   // the friend watches him gasp
     // the soldier: the canteen up at his lips (0.1-0.35), yanked away on the choke; his near hand comes up as a fist to his mouth, then to his chest
-    const twS = 0.26, hdS = { dx: 8 * choke, dy: 20 * choke + 12 * coughs - 6 * laughS }, up = pv3fSt(lt, 0.06, 0.34), yank = pv3fSt(lt, P + 0.01, P + 0.16);
+    const twS = 0.26, hdS = { dx: 8 * choke, dy: 20 * choke + 12 * coughs + bodS.dy }, up = pv3fSt(lt, 0.06, 0.34), yank = pv3fSt(lt, P + 0.01, P + 0.16);
     const armSL = pv3fMugArm(up * (1 - yank), yank, t);
     const fist = pv3fSt(lt, P + 0.06, P + 0.22) * (1 - pv3fSt(lt, P + 0.6, P + 0.85)), chest = pv3fSt(lt, P + 0.6, P + 0.85), M = pv3fMouth(exS, hdS, twS);
     const armSR = { hand: [lerp(lerp(200, M[0] + 40, fist), 40, chest), lerp(lerp(620, M[1] + 50, fist), 300, chest)], ang: lerp(lerp(1.7, -2.3, fist), -2.6, chest), curl: [0, 1, 2, 3].map(i => lerp(lerp(0.4, 1.25, fist), 0.2 + 0.04 * i, chest)), tcurl: lerp(0.3, 0.7, fist) - 0.2 * chest, tang: 0.3, bend: -1 };
@@ -255,11 +295,11 @@ shot(PV3F_T.a, PV3F_T.cu, (ctx, lt, t, dur) => {
     let hx = 250 + 40 * tell, hy = -20 + 46 * tell2, ha = -1.25 + 0.4 * tell; hx = lerp(hx, 330, wide); hy = lerp(hy, -150, wide); ha = lerp(ha, -0.9, wide);
     const belly = pv3fSt(lt, P + 0.3, P + 0.6); hx = lerp(hx, 60, belly); hy = lerp(hy, 520, belly); ha = lerp(ha, Math.PI - 0.15, belly);
     const armFR = { hand: [hx, hy], ang: ha, curl: [0, 1, 2, 3].map(i => lerp(0.15 + 0.05 * i, 0.25 + 0.04 * i, belly)), tcurl: 0.2, tang: 0.5, bend: -1, spread: 0.12 * wide, noBand: true };
-    const sb = 0.45 * bS * (lt > P ? 1 : 0.25), shake = Math.sin(lt * 31) * 0.5 + 0.5;
+    const breS = 0.5 + 0.5 * Math.sin(lt * 7.1 + 0.6 * Math.sin(lt * 2.3)), breF = 0.5 + 0.5 * Math.sin(lt * 5.9 + 1.8);
     layer(ctx, cam, 1, () => {
-        pv3fPair(ctx, t, { sx: 345 + 14 * choke, sy: 1200 + 34 * choke + 8 * coughs, ss: 0.68, fx: 660, fy: 1160 + 10 * slap, fs: 0.72, es: exS, ef: exF, press: 0.3 + 0.4 * point + 0.25 * laughF * shake,
-            sol: { lean: 0.05 + 0.08 * choke + 0.05 * coughs - 0.02 * laughS, twist: twS, armL: armSL, armR: armSR, shrugL: 0.35 * choke + 0.4 * coughs + sb, shrugR: 0.35 * choke + 0.4 * coughs + sb, head: hdS, breath: 0.5 + 0.5 * Math.sin(lt * 11), breathK: 1.3 },
-            fri: { lean: -0.04 - 0.05 * laughF + 0.03 * slap, twist: -0.3, armR: armFR, shrugL: 0.22 * wide + 0.3 * laughF * shake + sb * 0.7, shrugR: 0.22 * wide + 0.3 * laughF * shake + sb * 0.7, head: { dx: 0, dy: -12 * laughF }, breath: 0.5 + 0.5 * Math.sin(lt * 9), breathK: 1.2 } });
+        pv3fPair(ctx, t, { sx: 345 + 14 * choke, sy: 1200 + 34 * choke + 8 * coughs, ss: 0.68, fx: 660, fy: 1160 + 10 * slap, fs: 0.72, es: exS, ef: exF, press: 0.3 + 0.4 * point + 0.25 * bodS.shrug,
+            sol: { lean: 0.05 + 0.08 * choke + 0.05 * coughs + bodS.lean, twist: twS, armL: armSL, armR: armSR, shrugL: 0.35 * choke + 0.4 * coughs + bodS.shrug, shrugR: 0.35 * choke + 0.4 * coughs + bodS.shrug * 0.8, head: hdS, breath: breS, breathK: 1.3 },
+            fri: { lean: -0.04 + bodF.lean + 0.03 * slap, twist: -0.3, armR: armFR, shrugL: 0.22 * wide + bodF.shrug * 0.85, shrugR: 0.22 * wide + bodF.shrug, head: { dx: 0, dy: bodF.dy }, breath: breF, breathK: 1.2 } });
         const mo = st2Pt({ x: 345 + 14 * choke, y: 1200 + 34 * choke, s: 0.68, lean: 0.05 + 0.08 * choke }, M[0], M[1]);
         pv3fSpray(ctx, mo[0], mo[1], lt - P - 0.05, -0.15, 1);
     });
@@ -295,18 +335,24 @@ const PV3F_F2_F = (() => { const S = PV3F_F2_SH, B = PV3F_F2_BIG; return [
 shot(PV3F_T.cu, PV3F_T.cake, (ctx, lt, t, dur) => {
     const S = PV3F_F2_SH, B = PV3F_F2_BIG, cam = stCam([[0, { x: -6, y: 0, z: 1.0, r: 0.002 }], [dur, { x: 6, y: 16, z: 1.08, r: -0.002 }]], lt, t, 0.003);
     pv3fCampBack(ctx, cam, t, { key: 'f2', wallY: 1120, scFar: 1.35, dyFar: 40, scMid: 1.45, dxMid: -60, blurMid: 4, blurFar: 4, scBag: 1.5, blurBag: 2.5, jx: 900, mx: -200, dBag: 0.75 });
-    const laugh = pv3fLaugh(t, PV3F_T.cu - 0.3, PV3F_T.cake) * (1 - pv3fSt(lt, 1.2, 1.7)), bnc = pv3fBounce(t) * (1 - pv3fSt(lt, 1.2, 1.6)), shake = 0.5 + 0.5 * Math.sin(lt * 30);
+    // V4: own bursts, own rates. The friend roars first; the soldier wheezes, gasps, looks at him (0.55-0.8) and is set
+    // off again; the shove; the friend's head goes back on the long note; then the soldier sags onto his shoulder
+    const LS = pv3fBursts(lt, [[0, 0.36, 0.9], [0.82, 0.42, 1], [1.42, 0.16, 0.4]], 8.6, 1.1), LF = pv3fBursts(lt, [[-0.1, 0.36, 0.85], [0.5, 0.64, 1], [1.24, 0.22, 0.5]], 5.2, 0.3);
+    const bodS = pv3fLaughBody(LS, 'wheeze'), bodF = pv3fLaughBody(LF, 'roar'), laugh = Math.max(LS.amp, LF.amp);
     const shove = hit(lt, S, 0.035, 0.3), rock = hit(lt, S + 0.04, 0.06, 0.4), back = hit(lt, B, 0.06, 0.45), lean = pv3fSt(lt, 1.05, 1.55), sq = hit(lt, PT_BB(13, 3) - PV3F_T.cu, 0.04, 0.16) + hit(lt, PT_BB(13, 3, 2) - PV3F_T.cu, 0.04, 0.16);
     const exS = azEx(PV3F_F2_S, lt, [1.48]), exF = azEx(PV3F_F2_F, lt, [1.7]);
-    exS.jaw += 0.1 * laugh * Math.max(0, Math.sin(lt * 32)); exF.jaw += 0.1 * laugh * Math.max(0, Math.sin(lt * 29 + 1.3));
+    exS.jaw *= 0.4; exS.squint *= 0.6; exF.jaw *= 0.45; exF.squint = (exF.squint || 0) * 0.65;   // the keys give the smile; the bursts the laugh
+    pv3fLaughEx(exS, LS, 'wheeze', t, 31); pv3fLaughEx(exF, LF, 'roar', t, 47);
+    { const g = pv3fSt(lt, 0.55, 0.66) * (1 - pv3fSt(lt, 0.86, 0.98)); exS.lookX = lerp(exS.lookX, 0.7, g); exS.yaw = lerp(exS.yaw, 0.32, g); exS.squint *= 1 - 0.6 * g; }   // he looks over: set off again
+    { const g = pv3fSt(lt, 1.1, 1.25); exF.lookX = lerp(exF.lookX, -0.62, g); }
     // the shove: his near hand, flat, to his friend's chest, and back down to his own chest
     const reach = pv3fSt(lt, S - 0.12, S - 0.01) * (1 - pv3fSt(lt, S + 0.16, S + 0.45)), sx = 290 - 10 * rock + 4 * lean + 26 * shove, sy = 1400 + 14 * back * 0.5 - 6 * lean, sS = 1.28;
     const fx = 830 + 34 * rock - 4 * lean + 30 * pv3fSt(lt, S + 0.03, S + 0.12) * (1 - pv3fSt(lt, S + 0.2, S + 0.6)), fy = 1330 - 8 * back, fS = 1.34;
     const tgt = st2Inv({ x: sx, y: sy, s: sS, lean: 0.03 }, fx - 140 * fS, fy + 130 * fS);
     const armSR = { hand: [lerp(150, tgt[0] - 60, reach), lerp(720, tgt[1], reach)], ang: lerp(1.5, -0.15, reach), curl: [0.15, 0.18, 0.22, 0.26], tcurl: 0.2, tang: 0.5, bend: -1 };
-    layer(ctx, cam, 1, () => pv3fPair(ctx, t, { sx, sy, ss: sS, fx, fy, fs: fS, es: exS, ef: exF, press: 0.3 + 0.5 * rock + 0.3 * lean + 0.35 * sq + 0.2 * laugh * shake,
-        sol: { lean: 0.03 - 0.03 * rock + 0.02 * lean, twist: 0.24 + 0.08 * shove, armL: null, armR: null, shrugL: 0.3 * bnc + 0.3 * laugh * shake, shrugR: 0.3 * bnc + 0.3 * laugh * shake + 0.2 * shove, head: { dx: 2 * lean, dy: -10 * back + 8 * lean }, breath: 0.5 + 0.5 * Math.sin(lt * 10), breathK: 1.4 },
-        fri: { lean: -0.03 + 0.07 * rock + 0.03 * back - 0.02 * lean, twist: -0.28, armR: null, shrugL: 0.3 * bnc + 0.3 * laugh * shake, shrugR: 0.3 * bnc + 0.3 * laugh * shake, head: { dx: -2 * lean, dy: -14 * back + 6 * lean }, breath: 0.5 + 0.5 * Math.sin(lt * 9), breathK: 1.4 } }));
+    layer(ctx, cam, 1, () => pv3fPair(ctx, t, { sx, sy, ss: sS, fx, fy, fs: fS, es: exS, ef: exF, press: 0.3 + 0.5 * rock + 0.3 * lean + 0.35 * sq + 0.25 * bodF.shrug,
+        sol: { lean: 0.03 - 0.03 * rock + 0.05 * lean + bodS.lean, twist: 0.24 + 0.08 * shove, armL: null, armR: null, shrugL: bodS.shrug, shrugR: bodS.shrug * 0.85 + 0.2 * shove, head: { dx: 22 * lean, dy: bodS.dy + 14 * lean }, breath: 0.5 + 0.5 * Math.sin(lt * 7.3 + 0.5 * Math.sin(lt * 2.1)), breathK: 1.4 },
+        fri: { lean: -0.03 + 0.07 * rock + bodF.lean - 0.02 * lean, twist: -0.28, armR: null, shrugL: bodF.shrug * 0.9, shrugR: bodF.shrug, head: { dx: -6 * lean, dy: bodF.dy - 6 * back + 4 * lean }, breath: 0.5 + 0.5 * Math.sin(lt * 5.6 + 2), breathK: 1.4 } }));
     pv3fMotes(ctx, t, { n: 30, a: 0.55, seed: 3 });
     bd2Light(ctx, '#7a5a52', [{ x: 600, y: 700, r: 1100, c: '#ffd8a0', k: 0.6 }, { x: 540, y: 150, r: 900, c: '#ffe4c0', k: 0.55 }, { x: 980, y: 900, r: 700, c: '#ffc080', k: 0.35 }, { x: 520, y: 1700, r: 1100, c: '#ffc890', k: 0.25 }], { bloom: false });
     glow(ctx, 560, 760, 300, '#ffcc88', 0.16 + 0.06 * lean);
@@ -326,12 +372,69 @@ function pv3fCakeFlames(x, y, s) {
 const PV3F_FLAMES = (() => { const c = camAt(PV3F_T.fire - PV3F_T.cake, PV3F_F3_CAM); return pv3fCakeFlames(PV3F_CAKE.x, PV3F_CAKE.y, PV3F_CAKE.s).map(p => { const q = bd2Scr(c, 1, p[0], p[1]); return [q[0], q[1], p[2]]; }); })();
 const pv3fDraught = t => 0.06 + 0.22 * pv3fSt(t, PT_BB(14, 1), PT_BB(14, 1, 2)) * (0.8 + 0.2 * Math.sin(t * 7.3)) + 0.04 * fbm(t * 2.1, 9);
 // the tablecloth under the cake: cream cotton, a woven check, crumbs and confetti
-function pv3fCloth(ctx, t, y0, warm) {
+function pv3fCloth(ctx, t, y0, warm, cake) {
     ctx.fillStyle = lg(ctx, 0, y0, 0, H, [[0, ttHex(mix('#8c8a8e', '#b49a80', warm))], [0.25, ttHex(mix('#c4c2c4', '#e6d2b6', warm))], [1, ttHex(mix('#9a989c', '#c4ae92', warm))]]); ctx.fillRect(-100, y0, W + 200, H - y0 + 100);
-    ctx.save(); ctx.strokeStyle = 'rgba(70,80,110,0.16)'; ctx.lineWidth = 2;
+    ctx.save(); ctx.strokeStyle = cake ? 'rgba(110,90,80,0.07)' : 'rgba(70,80,110,0.16)'; ctx.lineWidth = 2;
     for (let i = -14; i <= 14; i++) { ctx.beginPath(); ctx.moveTo(540 + i * 60, y0); ctx.lineTo(540 + i * 210, H + 60); ctx.stroke(); }
     for (let k = 0; k < 9; k++) { const yy = y0 + Math.pow(k / 8, 1.7) * (H - y0 + 60); ctx.beginPath(); ctx.moveTo(-100, yy); ctx.lineTo(W + 100, yy); ctx.stroke(); }
+    if (cake) {   // V4: the table's far edge (a lit lip of cotton and the dark gap behind it), a woven-cotton feel and the candle-lit pool
+        ctx.fillStyle = 'rgba(255,236,206,0.55)'; ctx.fillRect(-100, y0 - 3, W + 200, 5); ctx.fillStyle = lg(ctx, 0, y0 - 40, 0, y0 - 2, [[0, 'rgba(10,6,8,0)'], [1, 'rgba(10,6,8,0.5)']]); ctx.fillRect(-100, y0 - 40, W + 200, 38);
+        ctx.fillStyle = ctx.createRadialGradient(540, 1760, 40, 540, 1760, 620); ctx.fillStyle.addColorStop(0, 'rgba(255,214,150,0.28)'); ctx.fillStyle.addColorStop(1, 'rgba(255,214,150,0)'); ctx.save(); ctx.translate(540, 1760); ctx.scale(1, 0.32); ctx.translate(-540, -1760); ctx.fillRect(-100, 1000, W + 200, 1600); ctx.restore();
+        ctx.strokeStyle = 'rgba(120,90,60,0.12)'; ctx.lineWidth = 3; for (const [a, b, c] of [[60, 1610, 0.12], [820, 1660, -0.08], [300, 1890, 0.05]]) { ctx.beginPath(); ctx.moveTo(a, b); ctx.quadraticCurveTo(a + 140, b + 18 * c * 10, a + 300, b + 6); ctx.stroke(); }
+    }
     const r = rngFrom(515); for (let i = 0; i < 40; i++) { const x = r() * W, y = y0 + 20 + r() * (H - y0), sz = 4 + 6 * r() * (y - y0) / 400; ctx.save(); ctx.translate(x, y); ctx.rotate(r() * TAU); ctx.scale(1, 0.45); ctx.fillStyle = col(PT_ROOM_PARTY[i % 6], 0.85); ctx.fillRect(-sz, -sz * 0.6, sz * 2, sz * 1.2); ctx.restore(); }
+    ctx.restore();
+}
+// V4: the cake stands ON the cloth. ptCake (pt_room.js, not mine) paints a hard dark disk under the foot that read
+// as a hovering shadow; pv3fCakeSeated skips that one fill and paints the contact itself: a soft wide occlusion pool
+// under the plate, a tight dark contact line where the foot rim meets the cotton, the foot's thickness, a cloth dimple,
+// and the candle-lit pool around it. Flame positions are untouched (PV3F_FLAMES stays valid for the match cut).
+function pv3fCakeSeated(ctx, x, y, s, t, o) {
+    // under the cake: soft occlusion of the plate above, then the dimple and tight contact under the foot
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    let g = ctx.createRadialGradient(0, 0, 10, 0, 0, 200); g.addColorStop(0, 'rgba(40,18,6,0.34)'); g.addColorStop(0.45, 'rgba(40,18,6,0.2)'); g.addColorStop(1, 'rgba(40,18,6,0)');
+    ctx.save(); ctx.scale(1, 0.17); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(4, 6 / 0.17, 200, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = 'rgba(60,34,18,0.08)'; ctx.lineWidth = 1.2;          // the cotton pulled a little under the weight
+    for (let k = 0; k < 9; k++) { const a = Math.PI * (0.08 + 0.84 * k / 8), r0 = 84, r1 = 104 + 16 * hash(k * 5.1); ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, -3 + Math.sin(a) * 13.5); ctx.quadraticCurveTo(Math.cos(a + 0.05) * (r0 + r1) / 2, -3 + Math.sin(a + 0.05) * 16, Math.cos(a) * r1, -3 + Math.sin(a) * 17.5); ctx.stroke(); }
+    ctx.filter = 'blur(2.4px)'; ctx.fillStyle = 'rgba(22,10,2,0.62)'; ctx.beginPath(); ctx.ellipse(2, -1.5, 86, 14.5, 0, 0, TAU); ctx.fill(); ctx.filter = 'none';
+    ctx.restore();
+    // the cake itself, minus ptCake's own first fill (its hard shadow disk)
+    const f0 = ctx.fill; let n = 0; ctx.fill = function () { if (n++ === 0) return; return f0.apply(this, arguments); };
+    try { ptCake(ctx, x, y, s, t, o); } finally { delete ctx.fill; if (ctx.fill !== f0) ctx.fill = f0; }
+    // the foot's rim: a thin band of thickness below the top ellipse, and the contact line where it meets the cloth
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = ptRoomLg(ctx, -80, 0, 80, 0, [[0, 'rgba(150,132,118,1)'], [0.4, 'rgba(206,194,180,1)'], [1, 'rgba(120,104,92,1)']]);
+    ctx.beginPath(); ctx.ellipse(0, -4, 80, 13, 0, 0, Math.PI); ctx.lineTo(-80, -1); ctx.ellipse(0, -1, 80, 13, 0, Math.PI, 0, true); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,246,230,0.55)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(0, -4, 79, 12.4, 0, 0.15, Math.PI - 0.15); ctx.stroke();
+    ctx.strokeStyle = 'rgba(28,12,4,0.85)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.ellipse(0, -1, 80.5, 13.3, 0, 0.02, Math.PI - 0.02); ctx.stroke();
+    ctx.restore();
+}
+// party things lying on the cloth in front of the cake: scale and a real table top
+function pv3fCakeTable(ctx, t, warm) {
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // a side plate with a fork, bottom left, running out of frame
+    { const cx = 120, cy = 1880, rx = 250, ry = 52;
+      ctx.fillStyle = 'rgba(40,20,8,0.3)'; ctx.beginPath(); ctx.ellipse(cx + 10, cy + 8, rx + 6, ry + 6, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = lg(ctx, cx - rx, 0, cx + rx, 0, [[0, '#cfc3ae'], [0.6, '#fbf4e8'], [1, '#d9cab2']]); ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = '#5a4434'; ctx.lineWidth = 3.5; ctx.stroke();
+      ctx.strokeStyle = 'rgba(130,100,70,0.4)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(cx - 4, cy + 3, rx * 0.72, ry * 0.66, 0, 0, TAU); ctx.stroke();
+      ctx.fillStyle = 'rgba(244,226,196,0.95)'; ctx.beginPath(); ctx.ellipse(cx + 40, cy - 4, 62, 13, 0.05, 0, TAU); ctx.fill();
+      { const r = rngFrom(919); for (let k = 0; k < 26; k++) { const a = r() * TAU, d = Math.sqrt(r()), z = 2 + 4 * r(); ctx.fillStyle = r() < 0.6 ? '#6a3a22' : '#c99a62'; ctx.beginPath(); ctx.ellipse(cx + 30 + Math.cos(a) * d * 120, cy - 2 + Math.sin(a) * d * 24, z, z * 0.6, 0, 0, TAU); ctx.fill(); } }
+      // the fork, lying across the rim
+      ctx.strokeStyle = 'rgba(40,20,8,0.3)'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(cx + 160, cy + 14); ctx.lineTo(cx + 330, cy - 8); ctx.stroke();
+      ctx.strokeStyle = '#8a8680'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(cx + 150, cy + 4); ctx.lineTo(cx + 320, cy - 18); ctx.stroke();
+      ctx.strokeStyle = '#e8e4dc'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(cx + 152, cy + 1); ctx.lineTo(cx + 318, cy - 21); ctx.stroke();
+      for (let k = 0; k < 4; k++) { ctx.strokeStyle = '#8a8680'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx + 150, cy + 4 + (k - 1.5) * 4); ctx.lineTo(cx + 96, cy + 10 + (k - 1.5) * 6); ctx.stroke(); } }
+    // a party hat on its side, right
+    ptRoomHat(ctx, 960, 1745, 0.95, 1.9, '#4aa8e0', '#f0c040', 3);
+    // a curled ribbon
+    ctx.strokeStyle = 'rgba(40,20,8,0.25)'; ctx.lineWidth = 6; ctx.beginPath(); for (let k = 0; k <= 40; k++) { const u = k / 40, px = 700 + 220 * u + 22 * Math.sin(u * 14), py = 1862 + 10 * u + 7 * Math.cos(u * 14); k ? ctx.lineTo(px + 4, py + 6) : ctx.moveTo(px + 4, py + 6); } ctx.stroke();
+    ctx.strokeStyle = '#e07ab0'; ctx.lineWidth = 5; ctx.beginPath(); for (let k = 0; k <= 40; k++) { const u = k / 40, px = 700 + 220 * u + 22 * Math.sin(u * 14), py = 1862 + 10 * u + 7 * Math.cos(u * 14); k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
+    // confetti lying flat, each with its own small shadow
+    { const r = rngFrom(4343), C = ['#f2c53c', '#3d9bb8', '#e07ab0', '#7ac36a', '#f08a3c', '#9a7ad8', '#fbf6ea'];
+      for (let k = 0; k < 46; k++) { const px = r() * 1080, py = 1500 + Math.pow(r(), 0.9) * 420, z = 4 + 9 * (py - 1500) / 420, a = r() * TAU, c = C[k % C.length];
+        if (Math.abs(px - 540) < 330 && py < 1800) continue;
+        ctx.save(); ctx.translate(px, py); ctx.scale(1, 0.4); ctx.rotate(a); ctx.fillStyle = 'rgba(40,20,8,0.22)'; ctx.fillRect(-z + 2, -z * 0.6 + 4, 2 * z, 1.2 * z); ctx.fillStyle = c; ctx.fillRect(-z, -z * 0.6, 2 * z, 1.2 * z); ctx.restore(); } }
     ctx.restore();
 }
 shot(PV3F_T.cake, PV3F_T.fire, (ctx, lt, t, dur) => {
@@ -340,8 +443,9 @@ shot(PV3F_T.cake, PV3F_T.fire, (ctx, lt, t, dur) => {
     // the dark of the room behind the cake top, so the flames read
     ctx.fillStyle = lg(ctx, 0, 400, 0, 1300, [[0, 'rgba(12,10,16,0)'], [0.5, 'rgba(12,10,16,0.42)'], [1, 'rgba(12,10,16,0.2)']]); ctx.fillRect(0, 0, W, H);
     layer(ctx, cam, 1, () => {
-        pv3fCloth(ctx, t, 1480, warm);
-        ptCake(ctx, PV3F_CAKE.x, PV3F_CAKE.y, PV3F_CAKE.s, t, { lit: 7, warm: 0.9, blow: bl });
+        pv3fCloth(ctx, t, 1480, warm, true);
+        pv3fCakeTable(ctx, t, warm);
+        pv3fCakeSeated(ctx, PV3F_CAKE.x, PV3F_CAKE.y, PV3F_CAKE.s, t, { lit: 7, warm: 0.9, blow: bl });
     });
     // confetti still drifting down in front, out of focus
     soft(ctx, 'pv3f3conf', 4, x => ptConfetti(x, t, { n: 12, seed: 77, warm: 0.9, area: [-40, -60, W + 80, 1500], a: 0.75 }));

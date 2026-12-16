@@ -127,11 +127,64 @@ function peIk(S, Hd, l1, l2) {
     const a = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)), b = Math.atan2(dy, dx), e1 = [S[0] + l1 * Math.cos(b + a), S[1] + l1 * Math.sin(b + a)], e2 = [S[0] + l1 * Math.cos(b - a), S[1] + l1 * Math.sin(b - a)];
     return e1[0] < e2[0] ? e1 : e2;
 }
-// his left hand clenched on the tablecloth in the wide shots (pass 'arms' after the table): picks up the 36.9 handover fist
+// his left arm on the table in the wide shots (pass 'arms' after the table): the upper arm comes forward and down from
+// the shoulder, the elbow rests on the cloth beside his body (far half of the table), the forearm lies on the cloth
+// toward the cake and the fist (picks up the 36.0 handover fist) presses the cloth. (X, Y) = the fist on the cloth,
+// world; the elbow is placed from the fist so the forearm keeps its length; k = tremor
 function peDadTableArm(cx, cy, s, X, Y, t, k = 1) {
-    const h = peToTorso(cx, cy, s, X, Y), e = peToTorso(cx, cy, s, X + 118, Y + 14);
-    return { hand: h, elbow: e, ang: Math.PI * 0.97, curl: [1.45, 1.5, 1.5, 1.45], tcurl: 1.15, tang: 0.75, spread: -0.35, tremor: 0.8 * k };
+    const h = peToTorso(cx, cy, s, X, Y), br = 0.5 + 0.5 * Math.sin(t * 13);
+    const e = [h[0] - 128, h[1] - 52 - 3 * br];
+    return peFistArm({ hand: h, elbow: e, tremor: 0.8 * k }, PT_SKIN, { s: 0.92, ts: -1, grip: 0.6 + 0.4 * k });
 }
+// V4: a clenched adult fist resting on the cloth, seen from above and in front (knuckles up), drawn as one closed shape
+// so it never reads as separate finger blobs: the back of the hand, four knuckle bumps, the curled middle phalanges as
+// a row of rounded rolls facing the camera, the thumb lying across them. Local space: the wrist at (0,0), the hand
+// along +x, the thumb on the -y side (ts = -1) or +y side (ts = 1). s = torso-unit scale, grip 0..1 (1 = white-knuckled)
+function peFist2D(ctx, x, y, ang, s, S, o = {}) {
+    const ts = o.ts ?? -1, gr = o.grip ?? 1, INK = '#2a1810';
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s * (ts < 0 ? 1 : -1)); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const back = c => { c.beginPath(); c.moveTo(-6, -30); c.bezierCurveTo(30, -38, 62, -46, 84, -44); c.quadraticCurveTo(100, -40, 104, -22); c.lineTo(108, 30);
+        c.quadraticCurveTo(104, 46, 86, 48); c.bezierCurveTo(56, 46, 22, 40, -6, 30); c.closePath(); };
+    const rolls = [[-30, 21], [-8, 23], [15, 22], [36, 19]];   // the curled fingers (index .. little): y centre, width
+    const roll = (c, [yc, w], g = 0) => { c.beginPath(); c.ellipse(112 - Math.abs(yc) * 0.12, yc, 20 + g, w / 2 + g, 0, 0, TAU); };
+    const thumb = (c, g = 0) => { c.beginPath(); c.moveTo(26, -40 - g); c.bezierCurveTo(60, -54 - g, 96, -44 - g, 116 + g, -30); c.quadraticCurveTo(122 + g, -16, 110, -12 + g);
+        c.bezierCurveTo(88, -18 + g, 54, -20 + g, 22, -16 + g); c.closePath(); };
+    // contact shadow on the cloth
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(70,40,30,0.38)'; ctx.beginPath(); ctx.ellipse(70, 18, 78, 50, 0, 0, TAU); ctx.filter = 'blur(6px)'; ctx.fill(); ctx.restore();
+    // ink
+    ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+    back(ctx); ctx.fill(); ctx.stroke(); for (const r of rolls) { roll(ctx, r, 3); ctx.fill(); }
+    // skin: the back of the hand (lit from above), the rolls a little darker underneath
+    const sk = ctx.createLinearGradient(0, -46, 0, 48); sk.addColorStop(0, S.light); sk.addColorStop(0.5, S.base); sk.addColorStop(1, ttHex(mix(S.base, S.dark, 0.4)));
+    ctx.fillStyle = sk; back(ctx); ctx.fill();
+    rolls.forEach((r, i) => { ctx.fillStyle = INK; roll(ctx, r, 2.4); ctx.fill();
+        const g = ctx.createLinearGradient(96, 0, 132, 0); g.addColorStop(0, ttHex(mix(S.base, S.light, 0.35))); g.addColorStop(1, ttHex(mix(S.base, S.dark, 0.25 + 0.06 * i)));
+        ctx.fillStyle = g; roll(ctx, r); ctx.fill();
+        // the middle knuckle crease on each roll
+        ctx.strokeStyle = col(S.dark, 0.35); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(114 - Math.abs(r[0]) * 0.12, r[0], r[1] * 0.3, -0.9, 0.9); ctx.stroke(); });
+    // knuckles: the white of the grip on the bumps, the tendons fanning back to the wrist
+    for (const [yc] of rolls) { ctx.fillStyle = col('#fff2e6', 0.2 + 0.25 * gr); ctx.beginPath(); ctx.ellipse(92, yc * 0.92, 9, 7, 0, 0, TAU); ctx.fill();
+        ctx.strokeStyle = col(S.dark, 0.16 + 0.12 * gr); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(10, yc * 0.3); ctx.quadraticCurveTo(50, yc * 0.6, 84, yc * 0.9); ctx.stroke(); }
+    // the thumb across the front of the index and middle fingers
+    ctx.fillStyle = INK; thumb(ctx, 3); ctx.fill();
+    const tg = ctx.createLinearGradient(0, -52, 0, -12); tg.addColorStop(0, S.light); tg.addColorStop(1, ttHex(mix(S.base, S.dark, 0.2))); ctx.fillStyle = tg; thumb(ctx); ctx.fill();
+    ctx.fillStyle = 'rgba(255,238,228,0.7)'; ctx.beginPath(); ctx.ellipse(104, -27, 9, 5.5, -0.25, 0, TAU); ctx.fill(); ctx.strokeStyle = col(S.dark, 0.4); ctx.lineWidth = 1.2; ctx.stroke();   // nail
+    ctx.strokeStyle = col(S.dark, 0.3); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(70, -42); ctx.quadraticCurveTo(74, -30, 70, -20); ctx.stroke();   // thumb joint
+    ctx.restore();
+}
+// the arm spec for a custom 2D fist at the end of a rig arm (bare wrist from the cuff, then peFist2D)
+function peFistArm(base, S, o = {}) {
+    return Object.assign(base, { bareWrist: false, custom: (ctx, g, jx, jy) => {
+        const wx = g.wx + jx, wy = g.wy + jy, a = g.fa, c0 = [g.wx - Math.cos(a) * 26, g.wy - Math.sin(a) * 26];
+        ctx.save(); ctx.fillStyle = '#2a1810'; b5Cap(ctx, c0[0], c0[1], 25, wx + Math.cos(a) * 8, wy + Math.sin(a) * 8, 26, 3); ctx.fill();
+        ctx.fillStyle = lg(ctx, wx, wy - 28, wx, wy + 28, [[0, S.light], [0.6, S.base], [1, ttHex(mix(S.base, S.dark, 0.35))]]); b5Cap(ctx, c0[0], c0[1], 25, wx + Math.cos(a) * 8, wy + Math.sin(a) * 8, 26); ctx.fill(); ctx.restore();
+        peFist2D(ctx, wx + Math.cos(a) * 4, wy + Math.sin(a) * 4, a + (o.da || 0), o.s ?? 1, S, { ts: o.ts ?? -1, grip: o.grip ?? 1 });
+        if (o.after) o.after(ctx, g, wx, wy);
+    } });
+}
+// his other arm: hangs from the shoulder, the forearm forward under the table onto his thigh (drawn in the body pass,
+// so the table covers the hand)
+function peDadLapArm(br = 0.5) { return { hand: [250, 470 + 6 * br], elbow: [312, 330 + 4 * br], ang: 1.9, curl: [0.5, 0.55, 0.6, 0.6], tcurl: 0.4, tang: 0.5, behind: true }; }
 // ============================================================================ E1: wide, the party goes on; he is frozen
 const PE_E1_DAD = [[0, { smile: 0, cheek: 0, browIn: 0.72, browUp: 0.32, press: 0.5, jaw: 0.02, open: 1.06, wide: 0.12, pupil: 0.55, lookX: -0.08, lookY: 0.5, yaw: -0.12, pitch: 0.14, roll: 0.02, pallor: 0.36, sweat: 0.45, neck: 0.6, shoulders: 0.7, blink: 0 }],
     [1.2, { press: 0.65, pitch: 0.16, lookY: 0.52 }, { shape: 'slow' }]];
@@ -139,7 +192,7 @@ const PE_E1_MIA = [[0, { smile: 0.85, cheek: 0.7, squint: 0.45, browUp: 0.6, jaw
     [0.9, { smile: 0.9, cheek: 0.8, squint: 0.6, roll: 0.1, yaw: 0.18 }, { shape: 'settle' }], [1.6, { lookX: 0.4, yaw: 0.26 }]];
 const PE_E1_TOOTS = [PE_CLAPS.find(c => c > PE_T.a + 0.2), PE_CLAPS.find(c => c > PE_T.a + 1.2)].filter(Boolean);
 function peE1Scene(ctx, t, lt, dur, o = {}) {
-    const cam = o.cam, room = { warm: o.warm ?? 0.85, popT: 0, lit: 7, t, guests: o.guests ?? true };
+    const cam = o.cam, room = { warm: o.warm ?? 0.85, popT: 0, lit: 7, t, guests: o.guests ?? true, cakeX: 470 };
     soft(ctx, 'pe1bg', 3, x => layer(x, cam, 0.6, () => ptRoomBack(x, t, room)));
     // Mia, a little soft: the horn on the claps
     const hk = peHornExt(t, o.toots || []), mex = peEx(o.miaEx, lt, []);
@@ -148,7 +201,7 @@ function peE1Scene(ctx, t, lt, dur, o = {}) {
     const ex = peEx(PE_E1_DAD, lt, [], { sac: 0.25 }); ex.spasm = 0.05;
     const br = 0.5 + 0.12 * Math.sin(lt * 13) * (1 - peSt(lt, 0.8, 1.1)) ;
     const dadO = { P: PT_DAD, ex, Lt: ptLt(PT_LT.party, PT_LT.numb, 0.75), t, cx: o.dx ?? 826, cy: o.dy ?? 815, s: 0.76, twist: -0.3, lean: -0.03, armR: null, breath: br, breathK: 1, shrugL: 0.22, shrugR: 0.2 };
-    dadO.armL = peDadTableArm(dadO.cx, dadO.cy, dadO.s, 672, 1196, t);
+    dadO.armL = peDadTableArm(dadO.cx, dadO.cy, dadO.s, 735, 1246, t); dadO.armR = peDadLapArm(br);
     peFig(ctx, cam, Object.assign({ pass: 'body' }, dadO));
     soft(ctx, 'pe1tab', 2, x => layer(x, cam, 1, () => ptTable(x, t, room)));
     peFig(ctx, cam, Object.assign({ pass: 'arms' }, dadO));
@@ -227,7 +280,7 @@ function peWalkX(lt, dur) { const n = 4, b = BM.beat; let x = 0; for (let k = 0;
 shot(PE_T.walk, PE_T.hand, (ctx, lt, t, dur) => {
     const wx = peWalkX(lt, dur), mx = lerp(240, 570, wx), stepPh = ((lt + 0.08) / BM.beat) % 1, bob = lt < BM.beat * 4 - 0.1 ? Math.abs(Math.sin(Math.PI * stepPh)) : 0;
     const cam = { x: lerp(-60, 120, smooth(clamp(lt / dur))), y: -40, z: 1.42, r: 0 };
-    const room = { warm: 0.66, popT: 0, lit: 7, t, guests: [0, 1] };
+    const room = { warm: 0.66, popT: 0, lit: 7, t, guests: [0, 1], cakeX: 470 };
     soft(ctx, 'pe4bg', 3, x => { layer(x, cam, 0.6, () => { ptRoomBack(x, t, room);
         // the aunt steps back and draws the cousin aside to let her pass
         const part = peSt(lt, 0.4, 1.4); x.save(); x.translate(60 * part, -6 * part); ptRoomGuests(x, t, [2]); x.restore(); x.save(); x.translate(90 * part, 4 * part); ptRoomGuests(x, t, [3]); x.restore(); }); });
@@ -238,7 +291,7 @@ shot(PE_T.walk, PE_T.hand, (ctx, lt, t, dur) => {
     peFig(ctx, cam, { P: PE_MIA, ex, Lt: Object.assign({}, PT_LT.partyR, { k: Lk }), t, cx: mx, cy: 790 + 14 * bob, s: 0.6, twist: 0.42, lean: 0.06 - 0.02 * bob, breathK: 1, armL: arm(-1), armR: arm(1), head: { dy: 4 * bob } });
     // him, at the end of the table, still not here
     const dadO = { P: PT_DAD, ex: peEx(PE_E1_DAD, 1.6 + lt, [], { sac: 0.2 }), Lt: ptLt(PT_LT.party, PT_LT.numb, 0.7), t, cx: 826, cy: 815, s: 0.76, twist: -0.3, lean: -0.03, armR: null, breath: 0.5 + 0.1 * Math.sin(lt * 12), breathK: 1, shrugL: 0.22, shrugR: 0.2 };
-    dadO.armL = peDadTableArm(826, 815, 0.76, 672, 1196, t);
+    dadO.armL = peDadTableArm(826, 815, 0.76, 735, 1246, t); dadO.armR = peDadLapArm(dadO.breath);
     peFig(ctx, cam, Object.assign({ pass: 'body' }, dadO));
     layer(ctx, cam, 1, () => { ptTable(ctx, t, room); peHorn(ctx, 196, 1240, 0.55, 0.3, 0, t, { droop: 1 }); });
     peFig(ctx, cam, Object.assign({ pass: 'arms' }, dadO));
