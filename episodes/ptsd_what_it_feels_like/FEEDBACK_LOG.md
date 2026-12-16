@@ -119,3 +119,36 @@ Quality bar: Kuru V2 and Tetanus. "Review the complete rendered film, fix visibl
 `PTSD_V3_FINAL_1080P60.mp4` (64.615 s, 3877 frames, -14.1 LUFS, -1.3 dBFS, 79.2 MB). All six targeted fixes from the
 0-22 s review were applied; the flashback (22-37 s) and the ending (37-64.6 s) were built from `film_v3/STORYBOARD_V3.md`
 and reviewed in 2-3 rounds each. Awaiting the user's verdict.
+
+## 2026-12-16 — PTSD_V3_FINAL reviewed: "creative direction is approved", V4 animation polish pass requested
+User (verbatim, key lines): "The overall creative direction is approved, but the film needs a dedicated V4 animation
+polish pass before publication. DO NOT rebuild the entire film. DO NOT change the approved music, melody, BPM or
+arrangement. Preserve the opening narration, character designs, visual identity, story, red bracelet symbolism and
+existing color palette." References: Kuru V2 and Tetanus. "Inspect the actual rendered frames and fix the underlying
+animation problems properly. Do not rush the final render."
+PRIORITY 1 (visible bugs): 00:01–00:03 "Make the balloon pop more impactful with a short, dry sound effect. Add a
+convincing involuntary reaction from the father. Keep the narration clearly audible." 00:06–00:08 "Rebuild the
+soldiers' hand interaction. Hands currently appear detached and intersect their clothing. Check shoulder, elbow, wrist
+and finger continuity." 00:23–00:25 "Add asynchronous laughter, shoulder movement, head tilts, breathing, eye contact
+and individual facial expressions." 00:26 "Fix the floating birthday cake… believable contact with the table and
+correct contact shadows." 00:37–00:44 "The father's arm and sleeve geometry are visibly broken. Rebuild the arm pose
+and hand anatomy. The daughter's arms must remain physically connected and visible whenever appropriate. Improve the
+background guests and their independent movements." 00:39–00:41 "Fix the foreground woman's entrance. She currently
+looks like a sliding cardboard cutout." 00:50–00:52 "Redraw the daughter's hand touching her father's face. The
+fingers are excessively long and the wrist bends unnaturally." 00:57–00:59 "The crown suddenly teleports onto the
+father's head. Animate the daughter physically removing her crown, reaching up and placing it on her father. Let him
+respond with a small, genuine smile." 01:00–01:03 "Improve the hug and bracelet interaction. Show actual arm wrapping,
+finger movement, fabric tension, physical contact and believable overlapping body parts."
+PRIORITY 2 (immersion): "During the final flashback, show the father's subjective perspective. For a brief moment, he
+sees his fallen friend reaching toward him. Match-cut the friend's reaching hand into the daughter's hand. The
+daughter quietly mouths 'Dad?' Her expression changes from happiness to confusion and concern. The father remains
+frozen for a moment. His fingers tremble, his breathing changes, his eyes gradually refocus. The reflection of the
+burning city disappears from his pupils. He slowly recognizes his daughter. His shoulders relax slightly. The room
+gradually regains its warmth. Make this the emotional centerpiece of the entire film. Avoid suggesting that PTSD is
+instantly cured by a hug. Show a temporary moment of connection and safety."
+PRIORITY 3 (acting, whole film): natural blinking and independent eye movement; breathing and weight shifts; shoulder
+and elbow articulation; motivated expressions; secondary motion in clothing and hair; independent background
+characters; "Avoid synchronized smiles and repetitive facial poses. Eliminate rigid puppet movement and sliding
+characters." "Use subtle environmental sound effects where appropriate. No additional continuous narration."
+QC: inspect at normal speed and slow motion (hands, wrists, sleeves, object continuity, intersections, floating
+objects, faces); native 1080x1920, genuine 60 fps, duration above 60 s. Deliver PTSD_V4_FINAL_1080P60.mp4.

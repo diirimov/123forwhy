@@ -1,0 +1,12 @@
+{
+ "music": "../music/full_v3/PTSD_V3_FINAL.wav",
+ "voice": "assets/narration.wav",
+ "voice_start": 0.05,
+ "voice_end": 4.487,
+ "duck_db": 6.0,
+ "music_identical_from_s": 4.837,
+ "identical": true,
+ "gain_db": 0.0,
+ "mix_lufs": -14.08,
+ "true_peak_dbtp": -1.35
+}
