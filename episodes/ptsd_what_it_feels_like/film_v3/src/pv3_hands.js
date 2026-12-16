@@ -278,6 +278,13 @@ function pv3ClothBunch(ctx, V, R, o = {}) {
 
 // ---------------------------------------------------------------- the three poses, drawn the way W7 and C1 use them
 // (the forearms and sleeves included). Returns { V, F, Sd }.
+// V3 round 4: where pv3R3Friend puts the wristband (same formula), for the 12.923 match cut: { x, y, w, a }
+function pv3BandAt(V, F, o = {}) {
+    const E = o.elbow || PW_R3_TUNE.eF || [44, 5, 12], Wr = V.P(F.PL.m([-0.4, 0, -0.1])), Ep = V.P(E);
+    return { x: lerp(Wr[0], Ep[0], 0.08), y: lerp(Wr[1], Ep[1], 0.08), w: 5.6 * Wr[3], a: Math.atan2(Wr[1] - Ep[1], Wr[0] - Ep[0]) };
+}
+// the wristband alone, redrawn over a desaturated frame (same arguments as in pv3R3Friend)
+function pv3BandRedraw(ctx, V, F, t, o = {}) { const B = pv3BandAt(V, F, o); pwWristband(ctx, B.x, B.y, B.w, B.a, { t, dust: 0.4, knot: -0.2, len: 0.5 }); return B; }
 function pv3R3Friend(ctx, V, F, t, o = {}) {
     const E = o.elbow || PW_R3_TUNE.eF || [44, 5, 12], S = o.skin || pwDusted(PW_SKIN_FRIEND, 0.35);
     pwH3Shadow(ctx, V, pwH3Caps(F.PL, F.H), { k: o.shadowK ?? 1, lx: 0.5, lz: -0.6 });
