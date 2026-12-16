@@ -979,10 +979,10 @@ HL.ipyPose = (() => {
         head: { ex: { yaw: 0.25, pitch: 0.05, wide: 0.6, browUp: 0.8, browIn: 1, jaw: 0.3 } } }, basketArms(0, 0));
     const flinch = Object.assign({}, arrive, { lean: 0.36, bend: 0.32, hipY: -398, shrug: 1, head: { ex: { yaw: 0.15, pitch: 0.42, squint: 1, browIn: 1, browDown: 0.4, jaw: 0.16, press: 0.5 } } }, basketArms(-20, 90));
     // the step up to the door: one stride on planted feet, then he bends over his wife and son, his back to the storm
-    const step = d => { const gt = HL.gait(d, { stride: 380, duty: 0.4, lift: 70, dir: 1 }); return Object.assign({}, flinch, { lean: 0.4, legL: gt.legL, legR: gt.legR, hipY: -410 + 10 * gt.bob, head: { ex: { yaw: 0.3, pitch: 0.3, squint: 0.6, browIn: 1, browUp: 0.4, jaw: 0.15 } } }, basketArms(40, 40)); };
+    const step = d => { const gt = HL.gait(d, { stride: 380, duty: 0.4, lift: 70, dir: 1 }); return Object.assign({}, flinch, { lean: 0.4, legL: gt.legL, legR: gt.legR, hipY: -410 + 10 * gt.bob, head: { ex: { yaw: 0.3, pitch: 0.3, squint: 0.6, browIn: 1, browUp: 0.4, jaw: 0.15 } } }, basketArms(10, 130)); };
     const shield = Object.assign({ fd: 1, yaw: 0.3, lean: 0.44, bend: 0.36, hipY: -414, legL: { f: [-150, 0], bend: 1 }, legR: { f: [60, 0], bend: -1 }, shrug: 0.8,
-        head: { ex: { yaw: 0.35, pitch: 0.36, squint: 0.6, browIn: 1, browUp: 0.5, jaw: 0.12, press: 0.3 } } }, basketArms(70, 60));
-    const look = Object.assign({}, shield, { lean: 0.34, bend: 0.28, twist: -0.32, head: { dx: -12, ex: { yaw: -0.6, pitch: -0.45, lookX: -0.6, lookY: -0.6, wide: 1.1, browUp: 1, browIn: 0.9, jaw: 0.45, press: 0 } } }, basketArms(60, 40));
+        head: { ex: { yaw: 0.35, pitch: 0.36, squint: 0.6, browIn: 1, browUp: 0.5, jaw: 0.12, press: 0.3 } } }, basketArms(-10, 210));
+    const look = Object.assign({}, shield, { lean: 0.34, bend: 0.28, twist: -0.32, head: { dx: -12, ex: { yaw: -0.6, pitch: -0.45, lookX: -0.6, lookY: -0.6, wide: 1.1, browUp: 1, browIn: 0.9, jaw: 0.45, press: 0 } } }, basketArms(-20, 190));
     return t => t < 36.2 ? run(HL.H3.dist(t)) : t < 36.74 ? HU.seq([[36.2, run(HL.H3.dist(36.2))], [36.26, arrive], [36.29, arrive], [36.36, flinch], [36.74, flinch]], t)
         : t < 37.0 ? step(HL.H3.dist(t) - HL.H3.dist(36.74)) : HU.seq([[37.0, step(HL.H3.dist(37.0) - HL.H3.dist(36.74))], [37.08, shield], [37.15, shield], [37.27, look]], t);
 })();
@@ -1172,10 +1172,12 @@ HL.pharaohPose = (() => {
     const base = { fd: -1, legL: { f: [-70, 0], bend: -1 }, legR: { f: [60, 0], bend: -1 } };
     const P = o => Object.assign({}, base, o);
     const sternum = K => P4.add(P4.v(K.S.shL, K.S.shR, 0.5), [6, 92]);
-    const stare = P({ yaw: -0.42, lean: 0.06, shrug: 0.2, armL: { w: [-60, -370], hand: 'relax', bend: 1 }, armR: { w: [80, -360], hand: 'relax', bend: -1 },
+    // he stands at the opening with one hand on his sash, the other clenched at his side; at the flash it twitches up,
+    // and stays pressed to his chest as he leans to look, until the great strike throws him back
+    const stare = P({ yaw: -0.42, lean: 0.06, shrug: 0.2, armL: { w: [-84, -392], hand: 'fist', bend: 1, ha: 0.1 }, armR: { w: K => K.at(26, 34), hand: 'grip', bend: -1, front: true, ha: -0.3 },
         head: { ex: { yaw: -0.42, pitch: -0.06, lookX: -0.45, lookY: -0.12, wide: 0.7, browUp: 0.55, browIn: 0.8, jaw: 0.08, press: 0.3 } } });
-    const flick = P(Object.assign({}, stare, { shrug: 0.45, lean: 0.02, head: { ex: { yaw: -0.38, pitch: 0.06, squint: 0.75, browIn: 1, browDown: 0.35, jaw: 0.06, press: 0.55, lookX: -0.4 } } }));
-    const lean = P(Object.assign({}, stare, { lean: 0.1, head: { ex: { yaw: -0.44, pitch: -0.1, lookX: -0.5, lookY: -0.18, wide: 0.9, browUp: 0.8, browIn: 0.9, jaw: 0.14 } } }));
+    const flick = P(Object.assign({}, stare, { shrug: 0.45, lean: 0.02, armL: { w: K => P4.add(K.at(-40, 150), [0, 0]), hand: 'open', bend: 1, front: true, ha: 0.3 }, head: { ex: { yaw: -0.38, pitch: 0.06, squint: 0.75, browIn: 1, browDown: 0.35, jaw: 0.06, press: 0.55, lookX: -0.4 } } }));
+    const lean = P(Object.assign({}, flick, { lean: 0.12, shrug: 0.35, armL: { w: K => K.at(-30, 160), hand: 'open', bend: 1, front: true, ha: 0.35 }, head: { ex: { yaw: -0.44, pitch: -0.1, lookX: -0.5, lookY: -0.18, wide: 0.9, browUp: 0.8, browIn: 0.9, jaw: 0.14 } } }));
     const recoil = P({ x: 18, yaw: -0.3, lean: -0.13, bend: -0.06, hipY: -436, shrug: 0.75, armL: { w: K => P4.add(K.face.eye, [-150, 40]), hand: 'open', bend: -1, front: true, ha: 0.6 }, armR: { w: sternum, hand: 'cover', bend: -1, front: true, ha: -0.4 },
         head: { ex: { yaw: -0.24, pitch: -0.16, lookX: -0.45, lookY: -0.1, wide: 1.25, browUp: 1, browIn: 0.9, jaw: 0.58 } } });
     const turn = P({ x: 14, yaw: 0.16, lean: -0.05, hipY: -440, shrug: 0.5, armL: { w: [-60, -420], hand: 'relax', bend: 1 }, armR: { w: sternum, hand: 'cover', bend: -1, front: true, ha: -0.4 },
