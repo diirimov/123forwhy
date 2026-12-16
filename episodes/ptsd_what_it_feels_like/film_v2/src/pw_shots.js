@@ -137,7 +137,7 @@ shot(PT_T.mem, PT_T.w2, (ctx, lt, t, dur) => {
     const G1 = st2TorsoPts(PW_SOLDIER, {}), arm = sd => ({ hand: [(sd < 0 ? G1.L.joint[0] : G1.R.joint[0]) + sd * 8, 600], ang: Math.PI / 2 + sd * 0.03, curl: [0.3, 0.35, 0.4, 0.42], tcurl: 0.25, tang: 0.4, bend: -sd * 0.2 });
     stCU(ctx, cam, { armL: arm(-1), armR: arm(1), P: PW_SOLDIER, ex: azEx(PW_W1_S, lt, [0.3, 1.4]), Lt: PW_LT.dustR, t, cx: sx, cy: 850 + 7 * Math.abs(walk) * (1 - smooth(clamp((lt - 0.8) / 0.4))), s: 1.16, twist: lerp(-0.1, 0.12, smooth(clamp((lt - 0.7) / 0.5))), lean: 0.015 * walk * (1 - u), breathK: 1.4 });
     pwFgSoft(ctx, cam, t);
-    pwAsh(ctx, t, {});
+    pwAsh(ctx, t, { pale: 1, avoid: [[sx, 850, 250, 300]] });
     pwStreetLight(ctx, cam, t, { more: [{ x: sx, y: 900, r: 620, c: '#ffc48c', k: 0.5 }] });
     flash(ctx, 0.75 * Math.exp(-lt / 0.11), '222,200,170');
 }, { post: { grade: PW_GRADE, vig: 0.85, grain: 0.075, bloom: 0.1 }, name: 'W1 five years earlier: the street' });
@@ -155,7 +155,7 @@ shot(PT_T.w2, PT_T.friend, (ctx, lt, t, dur) => {
     const ex = azEx(PW_W2_S, lt, [0.42]);
     stCU(ctx, cam, { P: PW_SOLDIER, ex, Lt: PW_LT.dustR, t, cx: 520, cy: 830, s: 1.85, twist: 0.08, armL: null, armR: null, breath: 0.5 + 0.5 * Math.sin(lt * 7), breathK: 1.8 });
     pwDayLight(ctx, t, { fire: 1.25, px: 520, py: 830, pr: 700, face: 0.5 });
-    pwAsh(ctx, t, { n: 44 });
+    pwAsh(ctx, t, { n: 44, pale: 1, avoid: [[520, 830, 360, 430]] });
 }, { post: { grade: PW_GRADE, vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'W2 afraid' });
 
 // ---------------------------------------------------------------- W3: his friend. The hand lands on his shoulder on the downbeat (6.957 s)
@@ -179,7 +179,7 @@ shot(PT_T.friend, PT_T.friendCU, (ctx, lt, t, dur) => {
         sol: { y: 1300 + 9 * land, lean: 0.02 + 0.02 * land, twist: 0.06 + 0.07 * smooth(clamp((lt - PW_LAND) / 0.4)) }, fri: { x: 800 + 130 * step, y: 1246 + 10 * step },
         es: azEx(PW_W3_S, lt, [PW_LAND + 0.2, 1.5]), ef: azEx(PW_W3_F, lt, [0.2, 1.3]) }));
     pwDayLight(ctx, t, { px: 560, py: 1000, pr: 800, face: 0.5 });
-    pwAsh(ctx, t, { n: 40 });
+    pwAsh(ctx, t, { n: 40, pale: 1, avoid: [[356, 1010, 210, 250], [800, 950, 220, 260]] });
 }, { post: { grade: PW_GRADE, vig: 0.85, grain: 0.075, bloom: 0.1 }, name: 'W3 the hand on his shoulder' });
 
 // ---------------------------------------------------------------- W4: the friend's face. "We go home together." Then he hears it first
@@ -196,7 +196,7 @@ shot(PT_T.friendCU, PT_T.blast, (ctx, lt, t, dur) => {
     const ex = azEx(PW_W4_F, lt, [0.3]); ex.jaw = (ex.jaw || 0) + stSpeak(lt, 0.06, 0.74, 0.2, 11);
     stCU(ctx, cam, { P: PW_FRIEND, ex, Lt: PW_LT.dustR, t, cx: 560 + 10 * Math.sin(lt * 2.4), cy: 850 + 8 * hit(lt, 0.3, 0.06, 0.2), s: 1.8, twist: -0.1 + 0.16 * smooth(clamp((lt - 0.94) / 0.2)), lean: -0.02 + 0.02 * Math.sin(lt * 2.4), armL: null, armR: null, breathK: 1.6 });
     pwDayLight(ctx, t, { fire: 1.2, px: 560, py: 850, pr: 700, face: 0.52 });
-    pwAsh(ctx, t, { n: 44 });
+    pwAsh(ctx, t, { n: 44, pale: 1, avoid: [[560, 850, 360, 430]] });
 }, { post: { grade: PW_GRADE, vig: 0.9, grain: 0.075, bloom: 0.1 }, name: 'W4 the friend: the promise' });
 
 // ---------------------------------------------------------------- W5: far down the street. Light, then the dust comes
@@ -212,7 +212,7 @@ shot(PT_T.blast, PT_T.down, (ctx, lt, t, dur) => {
         sol: { x: 330 + 14 * duck, y: 1640 + 190 * duck, s: 0.78, lean: 0.07 * duck, twist: 0.1 }, fri: { x: 704 - 30 * duck, y: 1600 + 150 * duck, s: 0.819, lean: -0.12 * duck },
         es: Object.assign({ smile: 0.3 * (1 - st), yaw: 0.2 - 0.1 * st, lookX: 0.4 * (1 - st), roll: 0.03 + 0.05 * duck }, fear), ef: Object.assign({ smile: 0.45 * (1 - st), yaw: -0.12 + 0.3 * st, lookX: -0.35 + 0.9 * st, lookY: -0.2 * st, roll: -0.05 - 0.06 * duck }, fear) }));
     pwFgSoft(ctx, cam, t, { tBlast: on ? tb : undefined });
-    pwAsh(ctx, t, { seed: 5 });
+    pwAsh(ctx, t, { seed: 5, pale: 1 });
     pwStreetLight(ctx, cam, t, { tBlast: on ? tb : undefined, more: [{ x: 520, y: 1250, r: 620, c: '#ffb070', k: 0.3 + 0.25 * fl }] });
     const ov = smooth(clamp((tau - 0.47) / 0.2)); if (on && ov > 0.01) { ctx.save(); ctx.globalAlpha = ov; layer(ctx, cam, 0.6, () => pwWarBlast(ctx, t, tb, {})); ctx.restore(); }
 }, { post: { grade: PW_GRADE, vig: 0.8, grain: 0.08, bloom: 0.12 }, name: 'W5 the blast, far off; the dust' });
@@ -248,6 +248,7 @@ shot(PT_T.reach, PT_T.table, (ctx, lt, t, dur) => {
     layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(0, -80); pwWarDustScene(ctx, t, { clear: 0.5 + 0.2 * u, part: 'back' }); ctx.restore(); });
     layer(ctx, cam, 1, () => {
         pwGround(ctx, 985, 0.92);
+        ctx.save(); ctx.translate(0, -80); pwWarDustScene(ctx, t, { clear: 0.5 + 0.2 * u, part: 'ground' }); ctx.restore();
         const tf0 = pwReachTip(0, 0, R.s, R.rotF, { who: 'friend', flip: true, reach: 0 }), ts0 = pwReachTip(0, 0, R.s, R.rotS, { who: 'soldier', reach: 0.85 });
         const fx = 540 + 13 - tf0[0], fy = R.y + R.drop - tf0[1], sx = 540 - 13 - gap - ts0[0], sy = R.y - ts0[1] + 10 * (1 - u);
         // contact shadows: both arms lie on the ground
@@ -256,7 +257,7 @@ shot(PT_T.reach, PT_T.table, (ctx, lt, t, dur) => {
         pwReachHand(ctx, sx, sy, R.s, R.rotS, { who: 'soldier', reach: lerp(0.45, 0.95, smooth(u)), tremor: 1.1, t, dust: 0.3 }); });
     bd2Light(ctx, '#a89c88', [{ x: 1050, y: 800, r: 1200, c: '#ffb070', k: 0.36 * pwFire(t) }, { x: 380, y: 800, r: 1100, c: '#fff0d8', k: 0.42 }], { bloom: false });
     ctx.fillStyle = `rgba(200,184,156,${lerp(0.14, 0.06, smooth(u))})`; ctx.fillRect(0, 0, W, H);
-    pwAsh(ctx, t, { n: 50, calm: 0.5 });
+    pwAsh(ctx, t, { n: 50, calm: 0.5, pale: 1 });
 }, { post: { grade: 'rgba(190,170,140,0.26)', vig: 0.95, grain: 0.085, bloom: 0.08 }, name: 'W7 the wristband; fingertips almost touch' });
 
 // ============================================================================

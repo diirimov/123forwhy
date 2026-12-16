@@ -1008,57 +1008,61 @@ function pwWarBlast(ctx, t, tBlast, o = {}) {
     // behind, pale in front), the fire's orange caught underneath, rubbish carried inside it, a ragged running foot
     if (o.wall !== false && tau > 0.1 && tau < 0.765) {
         const p = clamp((tau - 0.1) / 0.6), g = Math.pow(p, 2.3), RX = lerp(70, 2200, g), RY = lerp(34, 2500, g), cx = lerp(bx + 60, 540, Math.min(1, p * 1.6)), base = lerp(1186, 2300, g), hot = Math.exp(-(tau - 0.1) / 0.45), tw = t * 1.3, born = clamp((tau - 0.1) / 0.05);
+        // once it is large it is drawn through a 0.6x buffer (it is all soft by then): this keeps the frame cost down
+        const lo = RX > 700, K = 0.6, cw = ctx.canvas.width, ch = ctx.canvas.height, bw = Math.ceil(cw * K), bh = Math.ceil(ch * K), buf = lo ? pooled('pwWarWall', bw, bh) : null, X = lo ? buf.getContext('2d') : ctx;
+        if (lo) { const m = ctx.getTransform(); X.setTransform(m.a * K, m.b * K, m.c * K, m.d * K, m.e * K, m.f * K); }
         const FAR = ['#a89c88', '#7c7366', '#4e4840'], MID = ['#cfbf9c', '#a08e6e', '#665a4a'], NEAR = ['#f0e4c4', '#c6b48e', '#85755a'], HOT = ['#ffdca4', '#f29a4e', '#a8542c'];
         // n billows on an arc of the dome at radius rad (a0..a1 of the half circle), top ones first so the lower overlap them
         const ring = (pal, n, rad, sz, seed, a0 = 0, a1 = 1, hotK = 0) => { const mid = n >> 1; for (let q = 0; q < n; q++) { const j = q % 2 ? mid - ((q + 1) >> 1) : mid + (q >> 1), h1 = hash(j * 3.1 + seed * 7.7), h2 = hash(j * 5.9 + seed * 2.3);
                 const an = Math.PI * (a0 + (a1 - a0) * (j + 0.5 + 0.3 * (h2 - 0.5) + 0.22 * Math.sin(tw * 0.9 + j * 1.9 + seed)) / n), rr = rad * (0.94 + 0.12 * h1 + 0.05 * Math.sin(tw * 2.6 + j * 2.7 + seed * 1.3));
                 const w = RX * sz * (0.8 + 0.45 * h1) * (1 + 0.07 * Math.sin(tw * 2 + j + seed)), wy = w * (0.86 + 0.1 * Math.sin(tw * 1.6 + j * 1.3 + seed)) * Math.min(1.25, 0.6 + 0.5 * RY / RX), px = cx - Math.cos(an) * RX * rr * 0.9, py = base - Math.sin(an) * RY * rr * 0.9 - wy * 0.1;
-                ctx.globalAlpha = born; ctx.drawImage(pwWarBillow((j + seed) % 4, pal[0], pal[1], pal[2], pal !== FAR && w > 420 ? 1 : 0), px - w / 2, py - wy / 2, w, wy);
-                if (hotK > 0) { const hk = hotK * hot * clamp(1.25 - Math.hypot((px - cx) / RX, (py - base) / RY) * 1.1); if (hk > 0.2) { ctx.globalAlpha = clamp(hk) * born; ctx.drawImage(pwWarBillow((j + seed) % 4, HOT[0], HOT[1], HOT[2]), px - w / 2, py - wy / 2, w, wy); } } } ctx.globalAlpha = 1; };
+                X.globalAlpha = born; X.drawImage(pwWarBillow((j + seed) % 4, pal[0], pal[1], pal[2], pal !== FAR && w > 420 ? 1 : 0), px - w / 2, py - wy / 2, w, wy);
+                if (hotK > 0) { const hk = hotK * hot * clamp(1.25 - Math.hypot((px - cx) / RX, (py - base) / RY) * 1.1); if (hk > 0.2) { X.globalAlpha = clamp(hk) * born; X.drawImage(pwWarBillow((j + seed) % 4, HOT[0], HOT[1], HOT[2]), px - w / 2, py - wy / 2, w, wy); } } } X.globalAlpha = 1; };
         // what it carries: paper, splinters, ash. Fixed places in the dome, tumbling
         const carried = (i0, i1, al) => { for (let i = i0; i < i1; i++) { const h1 = hash(i * 3.7 + 1), h2 = hash(i * 5.3 + 2), h3 = hash(i * 7.1 + 3), an = Math.PI * (0.07 + 0.86 * h1), rf = 0.2 + 0.72 * h2 + 0.07 * Math.sin(tau * 7 + i), px = cx - Math.cos(an) * RX * rf * 0.92 + RX * 0.04 * Math.sin(tau * 5 + i * 1.7), py = base - Math.sin(an) * RY * rf * 0.86, sz = (2.5 + 15 * g) * (0.5 + h3), kind = i % 3;
-                ctx.save(); ctx.translate(px, py); ctx.rotate(i * 1.3 + tau * (5 + 7 * h3) * (i % 2 ? 1 : -1)); ctx.globalAlpha = al * born * (0.55 + 0.45 * h2);
-                if (kind === 0) { ctx.scale(1, 0.3 + 0.7 * Math.abs(Math.cos(tau * (7 + 6 * h1) + i))); ctx.fillStyle = '#ebe2cc'; ctx.fillRect(-sz, -sz * 0.7, sz * 2, sz * 1.4); ctx.fillStyle = 'rgba(120,110,92,0.35)'; ctx.fillRect(-sz * 0.7, -sz * 0.3, sz * 1.2, sz * 0.14); ctx.fillRect(-sz * 0.7, sz * 0.1, sz * 0.9, sz * 0.14); }
-                else if (kind === 1) { ctx.fillStyle = '#4c4238'; ctx.beginPath(); ctx.moveTo(-sz * 0.7, -sz * 0.2); ctx.lineTo(sz * 0.3, -sz * 0.45); ctx.lineTo(sz * 0.7, sz * 0.15); ctx.lineTo(-sz * 0.2, sz * 0.45); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(226,206,170,0.4)'; ctx.fillRect(-sz * 0.5, -sz * 0.3, sz * 0.8, sz * 0.12); }
-                else { ctx.fillStyle = i % 2 ? '#5a5046' : '#d6ccb6'; ctx.fillRect(-sz * 0.9, -sz * 0.09, sz * 1.8, sz * 0.18); }
-                ctx.restore(); } ctx.globalAlpha = 1; };
-        ctx.save();
+                X.save(); X.translate(px, py); X.rotate(i * 1.3 + tau * (5 + 7 * h3) * (i % 2 ? 1 : -1)); X.globalAlpha = al * born * (0.55 + 0.45 * h2);
+                if (kind === 0) { X.scale(1, 0.3 + 0.7 * Math.abs(Math.cos(tau * (7 + 6 * h1) + i))); X.fillStyle = '#ebe2cc'; X.fillRect(-sz, -sz * 0.7, sz * 2, sz * 1.4); X.fillStyle = 'rgba(120,110,92,0.35)'; X.fillRect(-sz * 0.7, -sz * 0.3, sz * 1.2, sz * 0.14); X.fillRect(-sz * 0.7, sz * 0.1, sz * 0.9, sz * 0.14); }
+                else if (kind === 1) { X.fillStyle = '#4c4238'; X.beginPath(); X.moveTo(-sz * 0.7, -sz * 0.2); X.lineTo(sz * 0.3, -sz * 0.45); X.lineTo(sz * 0.7, sz * 0.15); X.lineTo(-sz * 0.2, sz * 0.45); X.closePath(); X.fill(); X.fillStyle = 'rgba(226,206,170,0.4)'; X.fillRect(-sz * 0.5, -sz * 0.3, sz * 0.8, sz * 0.12); }
+                else { X.fillStyle = i % 2 ? '#5a5046' : '#d6ccb6'; X.fillRect(-sz * 0.9, -sz * 0.09, sz * 1.8, sz * 0.18); }
+                X.restore(); } X.globalAlpha = 1; };
+        X.save();
         // its shadow running ahead on the road, then its body: a soft dark dome that the billows cover
-        pwWarEll(ctx, cx, base + RY * 0.05, RX * 1.3, RY * 0.11 + 10, '#2a241e', 0.5 * born);
-        ctx.save(); ctx.translate(cx, base); ctx.scale(RX, RY); ctx.globalAlpha = born; ctx.fillStyle = pwWarRg(ctx, 0, 0, 1, [[0, '#6f6557'], [0.6, '#7a7163'], [0.86, 'rgba(122,114,100,0.92)'], [1, 'rgba(122,114,100,0)']]); ctx.fillRect(-1, -1, 2, 1); ctx.scale(1, 0.1); ctx.fillRect(-1, 0, 2, 1); ctx.restore();
+        pwWarEll(X, cx, base + RY * 0.05, RX * 1.3, RY * 0.11 + 10, '#2a241e', 0.5 * born);
+        X.save(); X.translate(cx, base); X.scale(RX, RY); X.globalAlpha = born; X.fillStyle = pwWarRg(X, 0, 0, 1, [[0, '#6f6557'], [0.6, '#7a7163'], [0.86, 'rgba(122,114,100,0.92)'], [1, 'rgba(122,114,100,0)']]); X.fillRect(-1, -1, 2, 1); X.scale(1, 0.1); X.fillRect(-1, 0, 2, 1); X.restore();
         // far: the tall dark head of the cloud, churning above everything
         ring(FAR, 5, 1.2, 0.52, 4, 0.2, 0.8); ring(FAR, 9, 1.0, 0.72, 1);
         // the fire it came from still burns inside it, low down
-        { const gx = lerp(cx, bx + 40, 0.35), gy = base - RY * 0.26; glow(ctx, gx, gy, RX * 0.95, '#ff9240', clamp(hot * 0.8) * born); glow(ctx, gx, gy + RY * 0.1, RX * 0.5, '#ffc680', clamp(hot * 0.6) * born); }
+        { const gx = lerp(cx, bx + 40, 0.35), gy = base - RY * 0.26; glow(X, gx, gy, RX * 0.95, '#ff9240', clamp(hot * 0.8) * born); glow(X, gx, gy + RY * 0.1, RX * 0.5, '#ffc680', clamp(hot * 0.6) * born); }
         ring(MID, 8, 0.74, 0.74, 2, 0, 1, 0.55);
         carried(0, 22, 0.9);
         ring(NEAR, 6, 0.46, 0.76, 3); ring(NEAR, 3, 0.17, 0.8, 5, 0.12, 0.88);
         carried(22, 34, 0.75);
         // under-light and the shade where it meets the road
-        glow(ctx, cx, base - RY * 0.02, RX * 0.8, '#ff8a3a', clamp(hot * 0.6) * born);
-        pwWarEll(ctx, cx, base + RY * 0.015, RX * 1.12, RY * 0.07 + 8, '#40362a', 0.5 * born);
+        glow(X, cx, base - RY * 0.02, RX * 0.8, '#ff8a3a', clamp(hot * 0.6) * born);
+        pwWarEll(X, cx, base + RY * 0.015, RX * 1.12, RY * 0.07 + 8, '#40362a', 0.5 * born);
         // the leading edge: small fast billows tumbling along the ground, torn wisps, grit thrown ahead
         for (let j = 0; j < 10; j++) { const u = (j + 0.5) / 10, h1 = hash(j * 4.3 + 9), wob = Math.sin(tw * 4.1 + j * 2.1), w = RX * (0.3 + 0.24 * h1) * (1 + 0.16 * wob), px = cx + (u - 0.5) * RX * 2.4 + RX * 0.07 * Math.sin(tw * 2.2 + j * 1.3), py = base + RY * 0.012 - w * (0.2 + 0.06 * wob), pal = j % 3 ? NEAR : MID;
-            ctx.globalAlpha = born; ctx.drawImage(pwWarBillow(j % 4, pal[0], pal[1], pal[2], w > 420 ? 1 : 0), px - w / 2, py - w * (0.42 + 0.1 * hash(j * 1.7 + 3)), w, w * 0.84); }
-        for (let j = 0; j < 7; j++) { const u = (j + 0.5) / 7, w = RX * (0.8 + 0.5 * hash(j * 4.3)), px = cx + (u - 0.5) * RX * 2.7 + RX * 0.1 * Math.sin(tw + j * 2), py = base + RY * 0.035; ctx.globalAlpha = 0.8 * born; ctx.drawImage(pwWarPuff(j % 4, 0, '#d9cba8'), px - w / 2, py - w * 0.24, w, w * 0.4); }
-        for (let j = 0; j < 5; j++) { const an = Math.PI * (0.18 + 0.64 * (j + 0.5) / 5), w = RX * 0.8, px = cx - Math.cos(an) * RX * 1.08 + RX * 0.07 * Math.sin(tw * 0.9 + j), py = base - Math.sin(an) * RY * 1.16; ctx.globalAlpha = 0.42 * born; ctx.drawImage(pwWarPuff(j % 4, 0, '#b5ab98'), px - w / 2, py - w * 0.3, w, w * 0.6); }
-        ctx.globalAlpha = 1; ctx.lineCap = 'round';
+            X.globalAlpha = born; X.drawImage(pwWarBillow(j % 4, pal[0], pal[1], pal[2], w > 420 ? 1 : 0), px - w / 2, py - w * (0.42 + 0.1 * hash(j * 1.7 + 3)), w, w * 0.84); }
+        for (let j = 0; j < 7; j++) { const u = (j + 0.5) / 7, w = RX * (0.8 + 0.5 * hash(j * 4.3)), px = cx + (u - 0.5) * RX * 2.7 + RX * 0.1 * Math.sin(tw + j * 2), py = base + RY * 0.035; X.globalAlpha = 0.8 * born; X.drawImage(pwWarPuff(j % 4, 0, '#d9cba8'), px - w / 2, py - w * 0.24, w, w * 0.4); }
+        for (let j = 0; j < 5; j++) { const an = Math.PI * (0.18 + 0.64 * (j + 0.5) / 5), w = RX * 0.8, px = cx - Math.cos(an) * RX * 1.08 + RX * 0.07 * Math.sin(tw * 0.9 + j), py = base - Math.sin(an) * RY * 1.16; X.globalAlpha = 0.42 * born; X.drawImage(pwWarPuff(j % 4, 0, '#b5ab98'), px - w / 2, py - w * 0.3, w, w * 0.6); }
+        X.globalAlpha = 1; X.lineCap = 'round';
         if (p < 0.98) for (let i = 0; i < 30; i++) { const h1 = hash(i * 3.7 + 20), h2 = hash(i * 5.3 + 21), an = Math.PI * (0.02 + 0.96 * h1), lead = 1 + 0.16 * h2 + 0.05 * Math.sin(tau * 9 + i), flat = Math.sin(an) < 0.5 ? 1 : 0.7, px = cx - Math.cos(an) * RX * lead, py = base - Math.sin(an) * RY * lead * 0.5 * flat + RY * 0.02, sz = (1.5 + 9 * g) * (0.5 + h2), al = 0.7 * born * (1 - 0.6 * h2);
-            if (i % 3 === 0) { ctx.strokeStyle = `rgba(226,212,182,${al * 0.6})`; ctx.lineWidth = sz * 0.5; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(an) * sz * 7, py + Math.sin(an) * sz * 2.4); ctx.stroke(); }
-            else { ctx.fillStyle = i % 3 === 1 ? `rgba(232,222,198,${al})` : `rgba(72,62,52,${al})`; ctx.save(); ctx.translate(px, py); ctx.rotate(i + tau * 11); ctx.fillRect(-sz, -sz * 0.4, sz * 2, sz * 0.8); ctx.restore(); } }
-        ctx.restore();
+            if (i % 3 === 0) { X.strokeStyle = `rgba(226,212,182,${al * 0.6})`; X.lineWidth = sz * 0.5; X.beginPath(); X.moveTo(px, py); X.lineTo(px + Math.cos(an) * sz * 7, py + Math.sin(an) * sz * 2.4); X.stroke(); }
+            else { X.fillStyle = i % 3 === 1 ? `rgba(232,222,198,${al})` : `rgba(72,62,52,${al})`; X.save(); X.translate(px, py); X.rotate(i + tau * 11); X.fillRect(-sz, -sz * 0.4, sz * 2, sz * 0.8); X.restore(); } }
+        X.restore();
+        if (lo) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(buf, 0, 0, bw, bh, 0, 0, bw / K, bh / K); ctx.restore(); }
     }
     ctx.restore();
     // inside it: the frame is dust (this matches pwWarDustScene at clear 0, so the cut is invisible)
     const eng = smooth((tau - 0.56) / 0.2);
-    if (eng > 0.004) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = eng; ctx.fillStyle = pwWarLg(ctx, 0, 0, 0, H, [[0, '#c2b28e'], [0.5, '#a89878'], [1, '#7c705c']]); ctx.fillRect(0, 0, W, H);
+    if (eng > 0.004) { const K = 0.5, bw = Math.ceil(W * K), bh = Math.ceil(H * K), buf = pooled('pwWarIn', bw, bh), g = buf.getContext('2d'); g.setTransform(K, 0, 0, K, 0, 0); g.fillStyle = pwWarLg(g, 0, 0, 0, H, [[0, '#c2b28e'], [0.5, '#a89878'], [1, '#7c705c']]); g.fillRect(0, 0, W, H);
         // billows rolling past the lens at two depths, the far ones darker; rubbish streaking through
         // (six rows, two billows each half a lap apart, so every row is always covered and nothing pops at the wrap)
-        for (let i = 0; i < 12; i++) { const k = [0, 2, 4, 1, 3, 5][i >> 1], far = i < 6, h1 = hash(k * 3.3 + 1), w = 1500 + 300 * h1, R = W + w, px = pwWarWrap((hash(k * 7.1) + (i & 1) * 0.5) * R + t * ((far ? 230 : 430) + 160 * h1), R) - w / 2, py = 40 + k * 350 + 40 * Math.sin(t * 2 + k) + (i & 1) * 90; ctx.globalAlpha = eng * (far ? 0.9 : 0.8);
-            ctx.drawImage(far ? pwWarBillow((k + (i & 1) * 2) % 4, '#bfb18f', '#968869', '#6c6150', 1) : pwWarBillow((k + (i & 1) * 2) % 4, '#dccea9', '#b0a07e', '#807360', 1), px - w / 2, py - w * 0.4, w, w * 0.8); }
-        for (let i = 0; i < 20; i++) { const h1 = hash(i * 2.9 + 4), h2 = hash(i * 6.1 + 5), px = pwWarWrap(h1 * 1500 + t * (700 + 900 * h2), 1500) - 200, py = pwWarWrap(h2 * 2200 + t * (260 + 400 * h1), 2200) - 140, sz = 4 + 13 * h2; ctx.globalAlpha = eng * (0.35 + 0.4 * h1); ctx.save(); ctx.translate(px, py); ctx.rotate(i + t * (6 + 8 * h1));
-            if (i % 3 === 0) { ctx.scale(1, 0.3 + 0.7 * Math.abs(Math.cos(t * 9 + i))); ctx.fillStyle = '#ebe2cc'; ctx.fillRect(-sz, -sz * 0.7, sz * 2, sz * 1.4); } else { ctx.fillStyle = i % 3 === 1 ? '#5a4e42' : '#d8ceb6'; ctx.fillRect(-sz, -sz * 0.25, sz * 2, sz * 0.5); } ctx.restore(); }
-        ctx.restore(); }
+        for (let i = 0; i < 12; i++) { const k = [0, 2, 4, 1, 3, 5][i >> 1], far = i < 6, h1 = hash(k * 3.3 + 1), w = 1500 + 300 * h1, R = W + w, px = pwWarWrap((hash(k * 7.1) + (i & 1) * 0.5) * R + t * ((far ? 230 : 430) + 160 * h1), R) - w / 2, py = 40 + k * 350 + 40 * Math.sin(t * 2 + k) + (i & 1) * 90; g.globalAlpha = far ? 0.9 : 0.8;
+            g.drawImage(far ? pwWarBillow((k + (i & 1) * 2) % 4, '#bfb18f', '#968869', '#6c6150', 1) : pwWarBillow((k + (i & 1) * 2) % 4, '#dccea9', '#b0a07e', '#807360', 1), px - w / 2, py - w * 0.4, w, w * 0.8); }
+        for (let i = 0; i < 20; i++) { const h1 = hash(i * 2.9 + 4), h2 = hash(i * 6.1 + 5), px = pwWarWrap(h1 * 1500 + t * (700 + 900 * h2), 1500) - 200, py = pwWarWrap(h2 * 2200 + t * (260 + 400 * h1), 2200) - 140, sz = 4 + 13 * h2; g.globalAlpha = 0.35 + 0.4 * h1; g.save(); g.translate(px, py); g.rotate(i + t * (6 + 8 * h1));
+            if (i % 3 === 0) { g.scale(1, 0.3 + 0.7 * Math.abs(Math.cos(t * 9 + i))); g.fillStyle = '#ebe2cc'; g.fillRect(-sz, -sz * 0.7, sz * 2, sz * 1.4); } else { g.fillStyle = i % 3 === 1 ? '#5a4e42' : '#d8ceb6'; g.fillRect(-sz, -sz * 0.25, sz * 2, sz * 0.5); } g.restore(); }
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = eng; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(buf, 0, 0, bw, bh, 0, 0, W, H); ctx.restore(); }
 }
 // ============================================================================ pwWarDustScene (inside the dust; the camera lies on the ground)
 // o.clear 0..1 how far the dust has thinned; o.part 'back' | 'front' | 'ground' | undefined (both: back = air, shapes
