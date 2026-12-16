@@ -65,3 +65,13 @@ unchanged. An independent QC pass against the V1 opening found and had fixed: da
 faces, a detached-looking hand on the shoulder with the wristband at the throat, a flat "vector bubble" dust wall,
 an empty ground shot, grey under the father's eyes, the last caption cut by the fade. Not done: "sound becomes
 briefly muffled" (the soundtrack is locked). The remaining film (15–62.6 s) is not built until the user approves.
+
+## 2026-12-16 — "IMPORTANT CREATIVE RESET — PTSD MUSIC V3"
+User: "I like the current animation direction. Preserve the animation project and all existing assets. However, I am
+completely rejecting the current soundtrack." "Our music quality has been declining over recent episodes." The track
+"sounds overly playful, repetitive and emotionally disconnected from the story. It feels like generic background
+music." "I want a SONG people would voluntarily listen to, save, replay and request a full version of."
+Asked for: a study of Kuru Jungle Dance V2, Tetanus and the original Dancing Plague; three 18 s prototypes from a
+blank composition (A THE OLD MAGIC, B THE HAUNTED DANCE, C YOUR BEST ORIGINAL IDEA); "Do not produce three
+variations of the same song"; "DO NOT continue animation yet … Wait for my selection."
+Delivered: `music/v3/` (study + three prototypes, revision 2 after an independent critic). Waiting for selection.

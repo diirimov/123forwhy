@@ -74,3 +74,16 @@ b4  F5:3 | E5:1 | D5:2 | C5:1 | B4:1 | G#4:6 v | r:2
 | Is there an identifiable hook? | Yes, from sample 0 (D5 with an E♭5 grace) |
 | Would someone ask for a 2-minute version? | Possibly. The B section (the answer phrase) shows the material can grow |
 | Does it stand beside Kuru and Tetanus? | The groove fingerprint matches theirs: bloom, pump, no octave leaps, a similar octave balance. Whether the bayan timbre convinces can only be judged by listening |
+
+## Revision 2 (2026-12-16, after the critic's review)
+The critic found that A, B and C had become too alike: all three were in G minor with the loop Gm–E♭–D, used the
+same bass notes, the same Tetanus kick and swing 0.54, and the same heartbeat stop. B keeps **candidate 1's sung
+shape, ornaments and raised-4th sigh**, but moves away from the other two:
+- **D Ukrainian Dorian** (D E F G♯ A B C) with the mode's own vamp **Dm | E7 | Dm | A7(♭9)** (i–II7 at the centre;
+  G♯ is the 3rd of E7). The hook was re-voiced: the sigh A4–G♯4–A4–F4–E4, the climb F4→G♯4→B4 (augmented second),
+  and the dominant's falling C♯5→B♭4.
+- **Straight 16ths at 130 BPM** (A uses a shuffle at 136, C an afro swing).
+- The heartbeat stop is gone. In its place is a **3+3+2 unison accent bar** (tapan, kick, bass and a bayan/cimbalom
+  A7♭9 chord on steps 0 3 6 | 8 11), then a darbuka roll over a bellows crescendo.
+- **B's own kick**: deeper and rounder, tuned to D (a D1 tail and a D2 body), layered with the tapan's skin.
+- Draft 1 (G minor, 126 BPM) is kept in `draft1/`.

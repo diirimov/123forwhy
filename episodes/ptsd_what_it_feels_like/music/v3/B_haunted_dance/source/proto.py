@@ -93,7 +93,14 @@ def build(seed=2026):
         add("frame", t=t, vel=0.6 * v)
     # darbuka roll (32nds, crescendo) from step 12 into the climax
     for j in range(8):
-        add("tek" if j % 2 else "ka", t=C.t(3, 12 + j * 0.5), vel=0.35 + 0.07 * j)
+        add("tek" if j % 2 else "ka", t=C.t(3, 12 + j * 0.5), vel=0.55 + 0.07 * j)
+    # under the roll the bayan swells the A7(b9) chord (bellows crescendo) into the climax downbeat
+    for i, m in enumerate(("A3", "C#4", "G4", "Bb4")):
+        add(f"stab{i}", t=C.t(3, 12), dur=C.t(4, 0) - C.t(3, 12) - 0.02, midi=nm(m), vel=0.6,
+            art="tongue", att=0.12, swell=1.0)
+    for j, s_ in enumerate((12, 13, 14, 15)):          # frame drum + tambourine climb with the roll
+        add("frame", t=C.t(3, s_), vel=0.5 + 0.13 * j)
+        add("tamb", t=C.t(3, s_), vel=0.45 + 0.15 * j)
     add("doum", t=C.t(3, 15.5), vel=0.8)
 
     # ------------------------------------------------------------------ bass + harmony
