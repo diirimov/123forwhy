@@ -53,12 +53,24 @@ DK.hole = function (x, p, r, k, c = [255, 214, 160], sy = 1) {
     x.fillStyle = g; x.fillRect(-r, -r, 2 * r, 2 * r); x.restore();
 };
 // "darkness which may be felt": a slow, thick, granular haze (cached noise), drifting
-DK.smokeTex = function () {
+DK.smokeTex = function () {     // soft overlapping puffs (no grid), tileable in x and y
     return W4.cache('DK_smoke', 1024, 512, (x, w, h) => {
-        const n = P4.fbmTex(w, h, 913, [170, 70, 28, 10], [0.5, 0.28, 0.15, 0.07]), id = x.createImageData(w, h), D = id.data;
-        for (let i = 0; i < w * h; i++) { const v = smooth((n[i] - 0.36) / 0.32); D[i * 4] = 255; D[i * 4 + 1] = 255; D[i * 4 + 2] = 255; D[i * 4 + 3] = Math.round(255 * v); }
-        x.putImageData(id, 0, 0);
+        const r = rngFrom(913);
+        for (let i = 0; i < 700; i++) {
+            const cx = r() * w, cy = r() * h, rad = 14 + Math.pow(r(), 2) * 110, a = 0.04 + 0.14 * r();
+            for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) {
+                const px = cx + ox, py = cy + oy; if (px < -rad || px > w + rad || py < -rad || py > h + rad) continue;
+                x.fillStyle = rg(x, px, py, 0, rad, [[0, `rgba(255,255,255,${a})`], [0.6, `rgba(255,255,255,${a * 0.5})`], [1, 'rgba(255,255,255,0)']]); x.fillRect(px - rad, py - rad, 2 * rad, 2 * rad);
+            }
+        }
     });
+};
+// draw into a half-resolution layer (same camera), composited back softened: smoke reads as volume
+DK.soft = function (ctx, key, fn, blur = 1.6) {
+    const c = pooled(key, 540, 960), x = c.getContext('2d'), m = ctx.getTransform();
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 540, 960); x.setTransform(m.a / 2, m.b / 2, m.c / 2, m.d / 2, m.e / 2, m.f / 2);
+    fn(x);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); if (blur) ctx.filter = `blur(${blur}px)`; ctx.drawImage(c, 0, 0, 540, 960, 0, 0, W, H); ctx.restore();
 };
 DK.tint = function (key, col0) {      // the smoke texture in one colour (cached)
     return W4.cache('DK_smk_' + key, 1024, 512, (x) => { x.drawImage(DK.smokeTex(), 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col0; x.fillRect(0, 0, 1024, 512); });
@@ -81,21 +93,16 @@ DK.motes = function (ctx, t, p, r, n, seed, a = 0.6) {   // dust caught in a lam
     }
     ctx.restore();
 };
-// billows: the rolling lobes along the front of the darkness. lobes: [[x, y, r]]; lit: unit vector toward the light;
-// drawn in the given order so the lit sides overlap like cumulus
-DK.billows = function (ctx, lobes, lit, litC, a, body = '#1a1220') {
-    ctx.save();
-    for (const [x, y, r] of lobes) {
-        ctx.fillStyle = rg(ctx, x - lit[0] * r * 0.35, y - lit[1] * r * 0.35, r * 0.1, r * 1.05, [[0, body], [0.78, body], [1, col(body, 0)]]);
-        ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
-        if (a > 0.01) {
-            ctx.save(); ctx.beginPath(); ctx.arc(x, y, r * 0.98, 0, TAU); ctx.clip();
-            const g = ctx.createLinearGradient(x, y, x + lit[0] * r, y + lit[1] * r);
-            g.addColorStop(0, col(litC, 0)); g.addColorStop(0.62, col(litC, 0.12 * a)); g.addColorStop(0.9, col(litC, 0.55 * a)); g.addColorStop(1, col(litC, 0.75 * a));
-            ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore();
-        }
-    }
-    ctx.restore();
+// soft puffs of smoke (no hard outline): [[x, y, r]]
+DK.puffs = function (x, list, body) {
+    const c = hex2rgb(body);
+    for (const [px, py, r] of list) { x.fillStyle = rg(x, px, py, 0, r, [[0, rgba(c, 1)], [0.55, rgba(c, 0.92)], [1, rgba(c, 0)]]); x.fillRect(px - r, py - r, 2 * r, 2 * r); }
+};
+// light grazing the smoke: strokes along the lit edge, painted only onto the smoke already there (source-atop)
+DK.rimLight = function (x, pts, layers) {
+    x.save(); x.globalCompositeOperation = 'source-atop'; x.lineCap = 'round'; x.lineJoin = 'round';
+    for (const [c, a, w, b] of layers) { x.filter = `blur(${b}px)`; x.strokeStyle = col(c, a); x.lineWidth = w; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.stroke(); }
+    x.restore();
 };
 // a small clay oil lamp (a saucer with a pinched spout); returns the wick point
 DK.clayLamp = function (ctx, x, y, s, Lw, dir = 1) {
@@ -186,14 +193,13 @@ DK.front1 = function (t) {
     return y;
 };
 DK.edge1 = (x, t, y) => y + 60 * fbm(x * 0.0045 + t * 0.32, 11) + 26 * Math.sin(x * 0.012 - t * 1.6);
-DK.lobes1 = function (t, fy) {     // the lobes hanging along the front, rolling slowly sideways
-    const out = [], drift = (t - DK.T0) * 34;
-    for (let i = -2; i < 20; i++) {
-        const h = hash(i * 7.3 + 1), x = ((i * 64 + drift + 2000) % 1408) - 164, r = 58 + 46 * h;
-        out.push([x, DK.edge1(x, t, fy) - r * 0.45 + 10 * Math.sin(t * 1.3 + i), r]);
-        if (h > 0.45) out.push([x + 30, DK.edge1(x + 30, t, fy) - r * 1.25, r * 0.8]);
+DK.puffs1 = function (t, fy) {    // puffs hanging along the front, drifting and rolling
+    const out = [];
+    for (let i = 0; i < 72; i++) {
+        const h = hash(i * 5.1 + 3), h2 = hash(i * 2.7 + 9), px = ((i * 17.3 + (t - DK.T0) * (16 + 34 * h)) % 1240) - 80, r = 18 + 66 * h * h;
+        out.push([px, DK.edge1(px, t, fy) - 26 - h2 * 76 + 8 * Math.sin(t * 1.4 + i), r]);
     }
-    return out.sort((a, b) => a[1] - b[1]);
+    return out;
 };
 DK.P1 = {
     mother: C5.citizen(52, { female: true, over: { hair: 'veil', veilCol: '#ddd0b2', linen: '#e8dcc0', sash: '#a8322a', collar: true, collarRows: 2, collarCols: [EG_CARN, EG_GOLD] } }),
@@ -219,14 +225,20 @@ DK.shotD1 = function (ctx, t, lt) {
     { const [sx, sy, sr] = DK.SUN1, dim = 1 - smooth(clamp((t - 48.6) / 0.3));
       glow(ctx, sx, sy, 300, '#ffd090', 0.35 * dim, 'screen');
       ctx.fillStyle = `rgba(255,${Math.round(lerp(130, 246, dim))},${Math.round(lerp(80, 214, dim))},${0.5 + 0.5 * dim})`; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.fill(); }
-    // the mass of darkness in the sky: a dark body, textured, with billowing lobes along its advancing front
-    const sunK = clamp((DK.HZ1 + 160 - fy) / 420), lobes = DK.lobes1(t, fy);
-    { ctx.save(); ctx.beginPath(); ctx.moveTo(-50, -400); for (let xx = -50; xx <= W + 50; xx += 20) ctx.lineTo(xx, DK.edge1(xx, t, fy) - 40); ctx.lineTo(W + 50, -400); ctx.closePath();
-      ctx.fillStyle = lg(ctx, 0, fy - 800, 0, fy, [[0, '#0c0a14'], [0.75, '#181220'], [1, '#22182a']]); ctx.fill(); ctx.clip();
-      const tex = DK.tint('violet', 'rgb(70,48,74)'), drift = (t - DK.T0) * 30;
-      for (let k = 0; k < 2; k++) { const sc = 1.3 + k * 0.7, w = 1024 * sc; ctx.globalAlpha = 0.45 - k * 0.15; for (let xx = -(((drift * (1 + k)) % w) + w) % w; xx < W; xx += w) ctx.drawImage(tex, xx, fy - 512 * sc * 0.9 + k * 80, w, 512 * sc); }
-      ctx.restore();
-      DK.billows(ctx, lobes, [0.05, 1], '#ff9a5a', 0.4 + 0.6 * sunK, '#1c1422'); }
+    // the mass of darkness in the sky: a dark body, textured, soft puffs along its advancing front, lit from below by the sun
+    const sunK = clamp((DK.HZ1 + 160 - fy) / 420);
+    DK.soft(ctx, 'DK_lay1', x => {
+      x.save(); x.beginPath(); x.moveTo(-50, -400); for (let xx = -50; xx <= W + 50; xx += 20) x.lineTo(xx, DK.edge1(xx, t, fy) - 40); x.lineTo(W + 50, -400); x.closePath();
+      x.fillStyle = lg(x, 0, fy - 800, 0, fy, [[0, '#0c0a14'], [0.75, '#181220'], [1, '#1c1422']]); x.fill(); x.restore();
+      DK.puffs(x, DK.puffs1(t, fy), '#1c1422');
+      x.save(); x.globalCompositeOperation = 'source-atop';
+      const tex = DK.tint('violet', 'rgb(84,58,86)'), drift = (t - DK.T0) * 30;
+      for (let k = 0; k < 2; k++) { const sc = 1.3 + k * 0.7, w = 1024 * sc; x.globalAlpha = 0.55 - k * 0.2; for (let xx = -(((drift * (1 + k)) % w) + w) % w; xx < W; xx += w) x.drawImage(tex, xx, fy - 512 * sc * 0.9 + k * 80, w, 512 * sc); }
+      x.restore();
+      const pts = []; for (let xx = -60; xx <= W + 60; xx += 30) pts.push([xx, DK.edge1(xx, t, fy) + 8]);
+      const kk = 0.25 + 0.75 * sunK;
+      DK.rimLight(x, pts, [['#ff7a3a', 0.7 * kk, 90, 12], ['#ffb070', 0.6 * kk, 34, 5], ['#ffe0b0', 0.45 * kk, 10, 2]]);
+    }, 1.2);
     ctx.drawImage(DK.city1(), 0, 700);
     DK.runFar(ctx, t);
     const P = DK.P1;
@@ -252,7 +264,7 @@ DK.shotD1 = function (ctx, t, lt) {
       P4.contact(ctx, X, Y, 84, 12, 0.5);
       HU.drawLive(ctx, X, Y, S, P.lampman, tt => { const u2 = smooth(clamp((tt - 49.52) / 0.4)), go = tt > 48.9 ? 1 : 0, strike = go * Math.sin((tt - 48.9) * 30) * (1 - smooth(clamp((tt - 49.46) / 0.05))), lp = [DK.LAMP1[0], DK.LAMP1[1] - 60 * u2];
         return { fd: -1, yaw: -0.3, lean: 0.16 * (1 - u2), bend: 0.12 * (1 - u2), legL: { f: [-60, 0] }, legR: { f: [40, 0] },
-          armL: { w: F(P4.add(lp, [-6, 14])), hand: 'cup', front: true, ha: 0.3 },
+          armL: { w: F(P4.add(lp, [-6, 14])), hand: 'cup', front: true, ha: 0.3, bend: -1 },
           armR: { w: F(P4.add(lp, [30 + 8 * strike, -18 + 12 * strike])), hand: u2 > 0.4 ? 'cup' : 'grip', front: true, ha: -0.6 },
           head: { ex: { yaw: lerp(-0.15, -0.45, u2), pitch: lerp(0.3, -0.2, u2), browIn: 0.8, browUp: 0.3 + 0.6 * u2, wide: 0.3 + 0.5 * u2, jaw: 0.1 + 0.25 * u2, lookY: lerp(0.6, -0.4, u2) } } }; },
         LT.Lt, t, { L: LT.L });
@@ -265,16 +277,16 @@ DK.shotD1 = function (ctx, t, lt) {
       const pull = tt => smooth(clamp((tt - c1 - 0.05) / 0.35));
       const sonPose = tt => { const k = pull(tt), k2 = smooth(clamp((tt - c2) / 0.3));
         return { x: 36 * k, fd: 1, yaw: lerp(-0.2, 0.3, k), lean: 0.05 + 0.1 * k, legL: { f: [-40 + 30 * k, 0] }, legR: { f: [50 + 30 * k, 0] },
-          armL: { w: [lerp(-100, 120, k), lerp(-300, -380, k)], hand: k > 0.5 ? 'grip' : 'relax', front: true }, armR: { w: [lerp(100, 140, k), lerp(-320, -420, k)], hand: k > 0.5 ? 'grip' : 'relax' },
+          armL: { w: [lerp(-100, 120, k), lerp(-300, -380, k)], hand: k > 0.5 ? 'grip' : 'relax', front: true }, armR: { w: [lerp(100, 140, k), lerp(-320, -420, k)], hand: k > 0.5 ? 'grip' : 'relax', bend: 1 },
           head: { ex: { yaw: lerp(-0.5, 0.2, k), pitch: lerp(-0.3, 0.05, k) - 0.1 * k2, browUp: 0.3 + 0.7 * k, browIn: 0.4 + 0.6 * k, wide: 0.3 + 0.6 * k2, jaw: 0.2 * k } } }; };
       HU.drawLive(ctx, XS, Y, S, P.son, sonPose, LT.Lt, t, { L: LT.L });
-      const sK = DK.sk(P.son, sonPose, t - 0.05), sonSh = DK.at(XS, Y, S, sK.S.shL), F = DK.rel(XM, Y, S);
+      const sK = DK.sk(P.son, sonPose, t - 0.05), sonSh = DK.at(XS, Y, S, sK.S.shR), F = DK.rel(XM, Y, S);
       HU.drawLive(ctx, XM, Y, S, P.mother, tt => { const k = pull(tt), k2 = smooth(clamp((tt - c2) / 0.35));
         return { fd: -1, yaw: lerp(-0.3, -0.45, k), lean: -0.04 + 0.12 * k, twist: 0.2 * k,
-          armR: { w: k < 0.05 ? [80, -390] : F(P4.add(sonSh, [10 - 20 * k, 30])), hand: k > 0.4 ? 'open' : 'relax', front: true, ha: 0.4 },
-          armL: { w: K => k2 < 0.3 ? [-100, -380] : P4.add(K.face.mouth, [6, 26 + 40 * (1 - k2)]), hand: k2 > 0.5 ? 'cover' : 'relax', front: true, ha: 0.2 },
+          armL: { w: k < 0.05 ? [-90, -390] : F(P4.add(sonSh, [lerp(30, 4, k), 34])), hand: k > 0.4 ? 'open' : 'relax', front: true, ha: 0.5, bend: -1 },
+          armR: { w: K => k2 < 0.3 ? [90, -380] : P4.add(K.face.mouth, [4, 26 + 40 * (1 - k2)]), hand: k2 > 0.5 ? 'cover' : 'relax', front: true, ha: -0.2 },
           head: { ex: { yaw: lerp(-0.4, -0.15, k), pitch: lerp(-0.35, -0.1, k) + 0.12 * k2, browUp: 0.4 + 0.6 * k, browIn: 0.3 + 0.7 * k, wide: 0.3 + 0.7 * k2, jaw: 0.1 + 0.3 * k - 0.2 * k2, lookY: lerp(-0.7, 0, k), lookX: lerp(-0.2, 0.5, k2) } } }; }, LT.Lt, t, { L: LT.L }); }
-    // ---- the dark: everything above the front (a little behind the lit lobes), then the lamps punch light back
+    // ---- the dark: everything above the front (a little behind its lit underside), then the lamps punch light back
     const [mc, mx] = DK.maskBegin(ctx);
     const base = '#2c2f54';
     mx.save(); mx.filter = 'blur(7px)'; mx.fillStyle = base; mx.beginPath(); mx.moveTo(-60, -700);
@@ -320,25 +332,26 @@ DK.shotD2 = function (ctx, t, lt) {
     const z = 1 + 0.05 * smooth(clamp(lt / 0.9)), cx = 545, cy = 1000;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(DK.room2(), 0, 0);
-    const meet = [548, 1050], S = 1.42, YB = 1590;
-    // Sahu, behind the lamp, kneeling up: eyes searching the dark, one hand feeling the air
-    { const X = 566, Y = 1410, S2 = 1.08;
-      HU.drawLive(ctx, X, Y, S2, C5.sahu, tt => ({ fd: 1, yaw: 0.12, hipY: -250, lean: 0.1, bend: 0.06,
+    const meet = [548, 1062], S = 1.42, YB = 1600;
+    // Sahu, behind the lamp, kneeling up: eyes searching the dark, one hand feeling out into it
+    { const X = 600, Y = 1420, S2 = 1.08;
+      HU.drawLive(ctx, X, Y, S2, C5.sahu, tt => ({ fd: 1, yaw: 0.2, hipY: -250, lean: 0.06, bend: 0.04,
         legL: { f: [-150, 0], bend: -1, kneel: true }, legR: { f: [-110, 0], bend: -1, kneel: true },
-        armL: { w: [-170 + 40 * Math.sin(tt * 2.1), -560 + 30 * Math.sin(tt * 1.3)], hand: 'open', front: true, ha: -0.5 }, armR: { w: [120, -300], hand: 'relax' },
-        head: { ex: { yaw: 0.1 + 0.3 * Math.sin(tt * 1.7), pitch: -0.05, browUp: 0.9, browIn: 0.8, wide: 0.7, jaw: 0.25, lookX: 0.8 * Math.sin(tt * 2.6), lookY: -0.3 } } }), LT.Lt, t, { L: LT.L, live: { gazeAmt: 1.8, gazeRate: 2 } }); }
-    // Meryt (left) and Kha (right), kneeling, reaching; their hands find each other over the flame on the clap
-    const XM = 290, XK = 800, FM = DK.rel(XM, YB, S), FK = DK.rel(XK, YB, S);
-    const reach = (tt, sd) => { const k = smooth(clamp((tt - DK.T1 + 0.05) / (touch - DK.T1))), g = 1 - k; return P4.add(meet, [sd * (14 + 110 * g) + Math.sin(tt * 7 + sd) * 12 * g, -20 * g + Math.cos(tt * 5 + sd) * 10 * g]); };
+        armR: { w: [70, -262], hand: 'grip', ha: 0.4 }, armL: { w: [-50, -266], hand: 'grip' },
+        head: { ex: { yaw: 0.3 + 0.25 * Math.sin(tt * 1.7), pitch: -0.08, browUp: 0.9, browIn: 0.8, wide: 0.7, jaw: 0.25, lookX: 0.8 * Math.sin(tt * 2.6), lookY: -0.3 } } }), LT.Lt, t, { L: LT.L, live: { gazeAmt: 1.8, gazeRate: 2 } }); }
+    // Meryt (left) and Kha (right), kneeling, reaching with their near hands; the hands find each other over the flame on
+    // the clap. Their far hands rest on their knees.
+    const XM = 236, XK = 856, FM = DK.rel(XM, YB, S), FK = DK.rel(XK, YB, S);
+    const reach = (tt, sd) => { const k = smooth(clamp((tt - DK.T1 + 0.05) / (touch - DK.T1))), g = 1 - k; return P4.add(meet, [sd * (12 + 100 * g) + Math.sin(tt * 7 + sd) * 14 * g, -24 * g + Math.cos(tt * 5 + sd) * 12 * g]); };
     HU.drawLive(ctx, XK, YB, S, C5.kha, tt => { const k = smooth(clamp((tt - touch) / 0.2));
         return { fd: -1, yaw: -0.32, hipY: -206, lean: 0.24 + 0.06 * k, bend: 0.08,
           legL: { f: [150, 0], bend: 1, kneel: true }, legR: { f: [110, 0], bend: 1, kneel: true },
-          armR: { w: FK(reach(tt, 1)), hand: k > 0.5 ? 'grip' : 'open', front: true, ha: 0.2 }, armL: { w: [40, -260], hand: 'fist' },
+          armL: { w: FK(reach(tt, 1)), hand: k > 0.5 ? 'grip' : 'open', front: true, ha: -0.7 + 0.4 * k, bend: -1 }, armR: { w: [20, -250], hand: 'fist' },
           head: { ex: { yaw: -0.3 - 0.1 * k, pitch: 0.06, browUp: 1, browIn: 0.9, wide: 0.9 - 0.4 * k, jaw: 0.3 - 0.1 * k, lookX: 0.7 - 1.0 * k, lookY: 0.2 * k, tear: 0.4 } } }; }, LT.Lt, t, { L: LT.L });
     HU.drawLive(ctx, XM, YB, S, C5.meryt, tt => { const k = smooth(clamp((tt - touch) / 0.25));
         return { fd: 1, yaw: 0.32, hipY: -206, lean: 0.26 + 0.08 * k, bend: 0.1,
           legL: { f: [-150, 0], bend: -1, kneel: true }, legR: { f: [-110, 0], bend: -1, kneel: true },
-          armR: { w: FM(reach(tt, -1)), hand: k > 0.5 ? 'grip' : 'open', front: true, ha: -0.2 }, armL: { w: K => P4.add(K.face.chin, [-14, 70]), hand: 'cover', front: true, ha: 0.3 },
+          armR: { w: FM(reach(tt, -1)), hand: k > 0.5 ? 'grip' : 'open', front: true, ha: 0.7 - 0.4 * k, bend: 1 }, armL: { w: [-20, -250], hand: 'relax' },
           head: { ex: { yaw: 0.32 + 0.08 * k, pitch: 0.06, browUp: 1, browIn: 1, wide: 0.8 - 0.5 * k, jaw: 0.25 + 0.15 * k, lookX: -0.6 + 1.0 * k, lookY: 0.15 * k, tear: 0.5, stream: 0.3 * k } } }; }, LT.Lt, t, { L: LT.L });
     P4.contact(ctx, DK.LAMP2[0], DK.LAMP2[1] + 2, 80, 10, 0.6);
     const wick = DK.clayLamp(ctx, DK.LAMP2[0] - 30, DK.LAMP2[1], 1.25, LT.Lw);
@@ -392,14 +405,13 @@ DK.sheep3 = function (ctx, t) {
     BEAST.draw(ctx, 548, 1222, 0.3, 'sheep', 'wool', BK.lie, t, { seed: 61, L, rim, dir: -1 });
     BEAST.draw(ctx, 628, 1232, 0.32, 'sheep', 'woolbrown', BEAST.lerpPose(BK.stand, BK.headLow, 0.7), t, { seed: 62, L, rim, dir: -1 });
 };
-DK.lobes3 = function (t) {     // lobes rolling up the face of the wall
+DK.puffs3 = function (t) {     // puffs rolling up the face of the wall
     const out = [];
-    for (let i = -2; i < 22; i++) {
-        const h = hash(i * 3.1 + 7), y = ((i * 58 - (t - DK.T2) * 40 + 2400) % 1392) - 140, r = 52 + 46 * h;
-        out.push([DK.wall3(y, t) - r * 0.45 + 8 * Math.sin(t * 1.1 + i), y, r]);
-        if (h > 0.5) out.push([DK.wall3(y + 20, t) - r * 1.3, y + 20, r * 0.8]);
+    for (let i = 0; i < 96; i++) {
+        const h = hash(i * 3.1 + 7), h2 = hash(i * 6.3 + 1), y = ((i * 16.7 - (t - DK.T2) * (26 + 40 * h)) % 1500 + 1500) % 1500 - 160, r = 16 + 62 * h * h;
+        out.push([DK.wall3(y, t) - 30 - h2 * 74 + 6 * Math.sin(t * 1.1 + i), y, r]);
     }
-    return out.sort((a, b) => a[0] - b[0]);
+    return out;
 };
 DK.shotD3 = function (ctx, t, lt) {
     const LT = DK.LT3, c1 = DK.CLAP[3], tb = 51.940, c2 = DK.CLAP[4];   // 51.492, 51.940, 52.388
@@ -407,23 +419,29 @@ DK.shotD3 = function (ctx, t, lt) {
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(DK.goshen(), 0, 0);
     // the wall of darkness over Egypt, from the earth to the top of the sky: a dark body with faint shapes of the land it
-    // swallowed (a pylon, an obelisk) and a few weak lamps; its face rolls upward in lobes lit gold by Goshen's sun
-    { ctx.save(); ctx.beginPath(); ctx.moveTo(-60, -60); for (let y = -60; y <= 1260; y += 20) ctx.lineTo(DK.wall3(y, t) - 30, y); ctx.lineTo(-60, 1260); ctx.closePath();
-      ctx.fillStyle = lg(ctx, 0, 0, 700, 0, [[0, '#07070d'], [0.7, '#0f0d18'], [1, '#1a1424']]); ctx.fill(); ctx.clip();
-      const tex = DK.tint('violet3', 'rgb(52,40,64)');
-      for (let k = 0; k < 2; k++) { const sc = 1.2 + k * 0.6; ctx.globalAlpha = 0.5 - 0.15 * k; ctx.drawImage(tex, -300 + k * 120, -200 - ((t - DK.T2) * 30 * (1 + k)), 1024 * sc, 512 * sc); ctx.drawImage(tex, -300 + k * 120, -200 + 512 * sc - ((t - DK.T2) * 30 * (1 + k)), 1024 * sc, 512 * sc); }
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = 'rgba(24,20,34,0.9)';
-      ctx.beginPath(); ctx.moveTo(90, 1000); ctx.lineTo(110, 860); ctx.lineTo(210, 860); ctx.lineTo(230, 1000); ctx.moveTo(250, 1000); ctx.lineTo(270, 860); ctx.lineTo(370, 860); ctx.lineTo(390, 1000); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(424, 1010); ctx.lineTo(430, 820); ctx.lineTo(436, 806); ctx.lineTo(442, 820); ctx.lineTo(448, 1010); ctx.fill();
-      ctx.fillStyle = 'rgba(16,14,24,1)'; ctx.fillRect(-60, 1000, 600, 300);
-      // Egypt's lamps: a few weak pinpricks in the black
-      for (let i = 0; i < 9; i++) { const h = hash(i * 9.7 + 2), px = 40 + h * 360, py = 1010 + hash(i * 3.3) * 60, f = 0.5 + 0.5 * noise1(t * 5 + i * 3); glow(ctx, px, py, 10 + 6 * h, '#ffa050', 0.5 * f, 'lighter'); ctx.fillStyle = `rgba(255,200,120,${0.8 * f})`; ctx.fillRect(px - 1, py - 1, 2, 2); }
-      ctx.restore();
-      DK.billows(ctx, DK.lobes3(t), [0.98, -0.2], '#ffcf8a', 1, '#151020');
-      // where the light grazes the wall: a thin gold haze along its face
-      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.lineCap = 'round'; ctx.filter = 'blur(14px)';
-      ctx.strokeStyle = 'rgba(255,210,150,0.22)'; ctx.lineWidth = 50; ctx.beginPath(); for (let y = -60; y <= 1120; y += 30) ctx.lineTo(DK.wall3(y, t) + 26, y); ctx.stroke(); ctx.restore(); }
+    // swallowed (a pylon, an obelisk) and a few weak lamps; its face rolls upward in puffs lit gold by Goshen's sun
+    DK.soft(ctx, 'DK_lay3', x => {
+      x.save(); x.beginPath(); x.moveTo(-60, -60); for (let y = -60; y <= 1260; y += 20) x.lineTo(DK.wall3(y, t) - 30, y); x.lineTo(-60, 1260); x.closePath();
+      x.fillStyle = lg(x, 0, 0, 700, 0, [[0, '#07070d'], [0.7, '#0f0d18'], [1, '#1a1424']]); x.fill(); x.clip();
+      const tex = DK.tint('violet3', 'rgb(64,48,78)');
+      for (let k = 0; k < 2; k++) { const sc = 1.2 + k * 0.6, hh = 512 * sc, oy = ((t - DK.T2) * 34 * (1 + k)) % hh; x.globalAlpha = 0.55 - 0.15 * k; for (let yy = -hh - oy; yy < 1300; yy += hh) x.drawImage(tex, -300 + k * 120, yy, 1024 * sc, hh); }
+      x.globalAlpha = 1;
+      // the land it swallowed: the ghost of a pylon and an obelisk, the black fields beyond the canal
+      x.fillStyle = 'rgba(30,24,42,0.9)';
+      x.beginPath(); x.moveTo(90, 1000); x.lineTo(110, 860); x.lineTo(210, 860); x.lineTo(230, 1000); x.moveTo(250, 1000); x.lineTo(270, 860); x.lineTo(370, 860); x.lineTo(390, 1000); x.fill();
+      x.beginPath(); x.moveTo(424, 1010); x.lineTo(430, 820); x.lineTo(436, 806); x.lineTo(442, 820); x.lineTo(448, 1010); x.fill();
+      x.fillStyle = '#100e18'; x.fillRect(-60, 1000, 640, 300);
+      x.restore();
+      DK.puffs(x, DK.puffs3(t), '#151020');
+      x.save(); x.globalCompositeOperation = 'source-atop'; const tx2 = DK.tint('violet3', 'rgb(64,48,78)'); x.globalAlpha = 0.4; x.drawImage(tx2, 200, -100 - ((t - DK.T2) * 40) % 300, 1024 * 1.1, 512 * 1.1); x.drawImage(tx2, 200, 463 - ((t - DK.T2) * 40) % 300, 1024 * 1.1, 512 * 1.1); x.restore();
+      const pts = []; for (let y = -80; y <= 1250; y += 30) pts.push([DK.wall3(y, t) + 10, y]);
+      DK.rimLight(x, pts, [['#ffb468', 0.75, 96, 12], ['#ffd8a0', 0.65, 34, 5], ['#fff0d0', 0.5, 10, 2]]);
+    }, 1.2);
+    // Egypt's lamps: a few weak pinpricks in the black beyond the canal
+    for (let i = 0; i < 9; i++) { const h = hash(i * 9.7 + 2), px = 30 + h * 340, py = 1010 + hash(i * 3.3) * 56, f = 0.5 + 0.5 * noise1(t * 5 + i * 3); glow(ctx, px, py, 12 + 8 * h, '#ffa050', 0.55 * f, 'lighter'); ctx.fillStyle = `rgba(255,210,140,${0.9 * f})`; ctx.fillRect(px - 1.5, py - 1.5, 3, 3); }
+    // where Goshen's light grazes the wall: a gold haze along its face
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.lineCap = 'round'; ctx.filter = 'blur(16px)';
+    ctx.strokeStyle = 'rgba(255,206,140,0.3)'; ctx.lineWidth = 60; ctx.beginPath(); for (let y = -60; y <= 1120; y += 30) ctx.lineTo(DK.wall3(y, t) + 34, y); ctx.stroke(); ctx.restore();
     // the light of Goshen: soft rays from the upper right across the yard
     P4.shaft(ctx, [1080, 120], [1080, 420], [420, 1500], [120, 1300], '#ffe8c0', 0.16, 33, t);
     DK.sheep3(ctx, t);
@@ -438,23 +456,24 @@ DK.shotD3 = function (ctx, t, lt) {
     for (const [px, r] of [[XE, 70], [XL, 90], [XN, 70], [XA, 90]]) P4.contact(ctx, px, YB, r, 12, 0.5);
     const ezraPose = tt => { const p = smooth(clamp((tt - c1 + 0.06) / 0.26)), back = smooth(clamp((tt - tb) / 0.4));
         return { x: -10 * p + 30 * back, fd: -1, yaw: -0.38 + 0.25 * back, lean: 0.06 + 0.08 * p - 0.12 * back, legL: { f: [-70 + 30 * back, 0] }, legR: { f: [40, 0] },
-          armR: { w: [lerp(-60, -300, p * (1 - 0.7 * back)), lerp(-360, -700, p * (1 - 0.6 * back))], hand: 'open', front: true, ha: -0.5 }, armL: { w: [60, -370], hand: 'relax' },
+          armL: { w: [lerp(-80, -330, p * (1 - 0.7 * back)), lerp(-370, -700, p * (1 - 0.6 * back))], hand: 'open', ha: -0.5, bend: -1 }, armR: { w: [70, -370], hand: 'relax' },
           head: { ex: { yaw: -0.45 + 0.35 * back, pitch: -0.12, browUp: 0.8, browIn: 0.5, wide: 0.7, jaw: 0.3 * p, lookX: -0.5 + 0.6 * back, lookY: -0.25 } } }; };
     HU.drawLive(ctx, XE, YB, S, C5.ezra, ezraPose, LT.Lt, t, { L: LT.L });
-    const eK = DK.sk(C5.ezra, ezraPose, t - 0.06), eSh = DK.at(XE, YB, S, eK.S.shL), FL = DK.rel(XL, YB, S);
+    const eK = DK.sk(C5.ezra, ezraPose, t - 0.06), eSh = DK.at(XE, YB, S, eK.S.shR), FL = DK.rel(XL, YB, S);
     HU.drawLive(ctx, XL, YB, S, C5.eli, tt => { const k = smooth(clamp((tt - tb + 0.14) / 0.3));
         return { fd: -1, yaw: -0.32, lean: 0.04 + 0.08 * k, x: -16 * k, legL: { f: [-60 - 30 * k, 0] }, legR: { f: [40, 0] },
-          armR: { w: k > 0.02 ? FL(P4.add(eSh, [10, 10])) : [-70, -400], hand: k > 0.5 ? 'open' : 'relax', front: true, ha: 0.5 }, armL: { w: [80, -390], hand: 'relax' },
+          armL: { w: k > 0.02 ? FL(P4.add(eSh, [lerp(60, 8, k), lerp(60, 6, k)])) : [-80, -400], hand: k > 0.5 ? 'open' : 'relax', front: true, ha: 0.5, bend: -1 }, armR: { w: [80, -390], hand: 'relax' },
           head: { ex: { yaw: -0.4, pitch: -0.1 + 0.1 * k, browIn: 0.7, browUp: 0.55, frown: 0.25, lookX: -0.55, lookY: -0.2 + 0.3 * k } } }; }, LT.Lt, t, { L: LT.L });
     // Adah in the doorway, one hand on the post, the other round Noa, who hides her face in her mother's side
     const noaPose = tt => ({ fd: 1, yaw: 0.45, lean: 0.1, x: 6 * smooth(clamp((tt - c2) / 0.3)), legL: { f: [-40, 0] }, legR: { f: [40, 0] }, armL: { w: [120, -430], hand: 'grip', front: true }, armR: { w: [150, -450], hand: 'grip' },
         head: { ex: { yaw: 0.55, pitch: 0.12, browUp: 0.7, browIn: 0.7, squint: 0.4, lookX: 0.8 } } });
+    const nK = DK.sk(C5.noa, noaPose, t), nSh = DK.at(XN, YB, S, nK.S.shR), FA = DK.rel(XA, YB, S);
     const aPose = tt => { const k = smooth(clamp((tt - c2) / 0.3));
-        return { fd: -1, yaw: -0.3, lean: 0.03 + 0.05 * k, armL: { w: [-170 + 30 * k, -470 + 20 * k], hand: 'open', front: true, ha: 0.7 },
+        return { fd: -1, yaw: -0.3, lean: 0.03 + 0.05 * k, armL: { w: FA(P4.add(nSh, [14 - 8 * k, 24 - 10 * k])), hand: 'open', front: true, ha: 0.7, bend: -1 },
           armR: { w: [110, -720], hand: 'grip', ha: -0.3 },
           head: { ex: { yaw: -0.4, pitch: -0.05 + 0.05 * k, browUp: 0.75, browIn: 0.85, wide: 0.3, press: 0.35 * k, lookX: -0.6, lookY: -0.2 } } }; };
-    HU.drawLive(ctx, XA, YB, S, C5.adah, aPose, LT.Lt, t, { L: LT.L });
     HU.drawLive(ctx, XN, YB, S, C5.noa, noaPose, LT.Lt, t, { L: LT.L });
+    HU.drawLive(ctx, XA, YB, S, C5.adah, aPose, LT.Lt, t, { L: LT.L });
     ctx.restore();
 };
 
@@ -474,29 +493,34 @@ DK.throne4 = function () {
         });
     });
 };
-DK.PH4 = { x: 446, y: 2420, s: 2.12 };
+DK.PH4 = { x: 452, y: 2440, s: 2.12 };
 DK.shotD4 = function (ctx, t, lt) {
     const LT = DK.LT4, B = DK.PH4, F = DK.rel(B.x, B.y, B.s);
     const roll = DK.hit(DK.TEK, t, 0.05, 0.005), gut = smooth(clamp((t - 53.27) / 0.42));
-    const k = (1 - 0.5 * gut) * (1 - 0.3 * roll), lean = -0.6 * roll * Math.sin(t * 61) - 0.3 * gut;
-    const z = 1 + 0.04 * smooth(clamp(lt / 0.9)), cx = 560, cy = 900;
+    const k = (1 - 0.45 * gut) * (1 - 0.3 * roll), lean = -0.7 * roll * Math.sin(t * 61) - 0.35 * gut;
+    const z = 1 + 0.045 * smooth(clamp(lt / 0.9)), cx = 600, cy = 940;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(DK.throne4(), 0, 0);
-    const wick = [826, 1176];
-    // his hands cup the flame; when it gutters he leans in, eyes darting, breath held
-    HU.drawLive(ctx, B.x, B.y, B.s, C4.pharaoh, tt => { const g = smooth(clamp((tt - 53.27) / 0.42)), r2 = DK.hit(DK.TEK, tt, 0.05, 0.005);
-        return { fd: 1, yaw: 0.36, lean: 0.06 + 0.06 * g, breath: 0.5 + 0.3 * Math.sin(tt * 9), shrug: 0.3 + 0.4 * g,
-          armL: { w: F(P4.add(wick, [-48 - 4 * g, 4 + 6 * g])), hand: 'cup', front: true, ha: 0.45 },
-          armR: { w: F(P4.add(wick, [52 - 10 * g, 6 + 4 * g])), hand: 'cup', front: true, ha: -0.5 },
-          head: { ex: { yaw: 0.3 + 0.15 * g, pitch: 0.2 + 0.08 * g, browUp: 0.85 + 0.15 * g, browIn: 1, wide: 0.5 + 0.4 * g, jaw: 0.12 + 0.15 * g, press: 0.2 * (1 - g), sweat: 0.6, lookX: 0.6 + 0.3 * Math.sin(tt * 13) * (1 - g) + 0.3 * r2, lookY: 0.45 } } }; },
-        LT.Lt, t, { L: LT.L, live: { gazeAmt: 1.6, gazeRate: 2.2, breathRate: 0.9, breathK: 1.5 } });
+    // he holds a little clay lamp up before his chest in his far hand and shields the flame with the near one; when it
+    // gutters he hunches over it, his eyes darting into the dark around him
+    const lampAt = tt => { const g = smooth(clamp((tt - 53.27) / 0.42)); return [700 - 16 * g + 3 * Math.sin(tt * 7), 1150 - 26 * g + 2 * Math.sin(tt * 5.3)]; };
+    const L0 = lampAt(t), wick = [L0[0] + 52 * 1.35, L0[1] - 24 * 1.35];
+    HU.drawLive(ctx, B.x, B.y, B.s, C4.pharaoh, tt => { const g = smooth(clamp((tt - 53.27) / 0.42)), r2 = DK.hit(DK.TEK, tt, 0.05, 0.005), lp = lampAt(tt), wk = [lp[0] + 70, lp[1] - 32];
+        return { fd: 1, yaw: 0.36, lean: 0.05 + 0.1 * g, bend: 0.05 * g, breath: 0.5 + 0.3 * Math.sin(tt * 9), shrug: 0.25 + 0.4 * g,
+          armL: { w: F(P4.add(lp, [6, 16])), hand: 'grip', front: true, ha: 1.2 },
+          armR: { w: F(P4.add(wk, [44 - 10 * g + 6 * r2, -18 + 6 * g])), hand: 'cup', front: true, ha: -0.9, bend: 1 },
+          head: { ex: { yaw: 0.26 + 0.14 * g, pitch: 0.14 + 0.1 * g, browUp: 1, browIn: 1, wide: 0.75 + 0.25 * g, jaw: 0.18 + 0.14 * g, press: 0.15 * (1 - g), sweat: 0.7, pallor: 0.2,
+            lookX: lerp(-0.7 + 1.3 * smooth(clamp((noise1(tt * 2.6 + 4) + 0.1) * 4)), 0.55, g) + 0.25 * r2, lookY: lerp(-0.05, 0.4, g) } } }; },
+        LT.Lt, t, { L: LT.L, live: { gazeAmt: 0.6, gazeRate: 2.2, breathRate: 0.9, breathK: 1.5 } });
+    DK.clayLamp(ctx, L0[0], L0[1], 1.35, LT.Lw);
     const fl = 0.85 + 0.15 * noise1(t * 11 + 2);
-    const [mc, mx] = DK.maskBegin(ctx, '#14172c');
-    DK.hole(mx, [wick[0] - 60, wick[1] - 160], 700 * k * fl, 0.95 * Math.sqrt(k), [255, 200, 140], 0.95);
+    const [mc, mx] = DK.maskBegin(ctx, '#161a30');
+    DK.hole(mx, [wick[0] - 90, wick[1] - 150], 760 * (0.7 + 0.3 * k) * fl, 0.75 + 0.25 * k, [255, 200, 140], 0.95);
     DK.maskApply(ctx, mc);
-    DK.haze(ctx, t, 0.28, { sc: 2, vx: -20, vy: -8, c: 'rgb(10,10,22)', key: 'throne' });
-    P4.light(ctx, wick[0], wick[1] - 20, 260 * k, '#ff9a50', 0.35 * k * fl, 'screen');
-    QT.lampFlame(ctx, wick, t, 57, 0.4 + 0.6 * k, lean, 1.3);
+    DK.haze(ctx, t, 0.26, { sc: 2, vx: -20, vy: -8, c: 'rgb(10,10,22)', key: 'throne' });
+    P4.light(ctx, wick[0], wick[1] - 20, 300 * k, '#ff9a50', 0.36 * k * fl, 'screen');
+    QT.lampFlame(ctx, wick, t, 57, 0.35 + 0.65 * k, lean, 1.3);
+    DK.motes(ctx, t, [wick[0] - 60, wick[1] - 120], 260, 30, 57, 0.45 * k);
     ctx.restore();
 };
 

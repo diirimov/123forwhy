@@ -81,7 +81,7 @@ HL.hail = function (ctx, t, o) {
         const cyc = Math.floor(tl / P), lt = tl - cyc * P, ts = o.t0 + off + cyc * P, h = k => hash(i * 7.31 + cyc * 13.7 + seed * 3.1 + k * 0.917);
         if (o.until != null && ts > o.until) continue;
         if (o.dens && h(9) > o.dens(ts)) continue;
-        const rad = (o.r ? o.r(z) : lerp(2, 16, z * z)) * (0.55 + 0.75 * h(8) * h(8)), v = (o.v ? o.v(z) : lerp(1600, 4200, z)) * (0.9 + 0.2 * h(7));
+        const rad = (typeof o.r === 'number' ? o.r : o.r ? o.r(z) : lerp(2, 16, z * z)) * (0.55 + 0.75 * h(8) * h(8)), v = (typeof o.v === 'number' ? o.v : o.v ? o.v(z) : lerp(1600, 4200, z)) * (0.9 + 0.2 * h(7));
         const wind = typeof o.wind === 'function' ? o.wind(ts) : (o.wind ?? 0.3);
         const xl = lerp(o.x0 ?? -150, o.x1 ?? W + 150, h(2));
         let yG = o.ground(z, xl);
@@ -313,11 +313,11 @@ HL.flyingFrond = function (ctx, t, t0, c, s, seed) {
 // and burns when the fire reaches it: catches (it glows, a tongue of flame rises), chars, curls and falls.
 // o: x0, x1, n, h (stalk height px), k (thickness / scale), seed, wind(t), flat(x) 0..1, ign(x) -> ignition time or
 // null, c0 (ear), c1 (stalk), flames / embers (arrays collecting jobs drawn later in depth order)
-HL.row = function (ctx, t, y, o) {
+HL.row = function (ctx, t, y0, o) {
     const r = rngFrom(o.seed), n = o.n, K = o.k || 1, c0 = o.c0 || '#d2b866', c1 = o.c1 || '#8a8a3c', wind = o.wind ? o.wind(t) : 0.3;
     ctx.save(); ctx.lineCap = 'round';
     for (let i = 0; i < n; i++) {
-        const x = lerp(o.x0, o.x1, (i + r()) / n), hh = o.h * (0.75 + r() * 0.4), ph = r() * 6, shade_ = r(), fr = r();
+        const x = lerp(o.x0, o.x1, (i + r()) / n), hh = o.h * (0.75 + r() * 0.4), ph = r() * 6, shade_ = r(), fr = r(), y = y0 + (r() - 0.5) * (o.yj || 0);
         const gust = 0.5 + 0.5 * Math.sin(x * 0.009 - t * 5.2 + ph * 0.3) * (0.7 + 0.3 * Math.sin(x * 0.0031 - t * 2.1));
         let bend = (0.35 + 0.7 * gust) * wind / 0.3 * 0.55 + 0.08 * Math.sin(t * 13 + ph);
         const fl = o.flat ? o.flat(x, fr) : 0; bend = lerp(bend, 1.2 + 0.25 * fr, fl);
@@ -348,7 +348,7 @@ HL.row = function (ctx, t, y, o) {
 HL.light = function (ctx, jobs, a = 1) {
     if (!jobs.length) return;
     const c = pooled('HL_light', W / 4, H / 4), x = c.getContext('2d');
-    x.globalCompositeOperation = 'lighter';
+    x.globalCompositeOperation = 'lighten';   // the brightest light wins where pools overlap: no runaway to white
     for (const [px, py, r, k, colr] of jobs) { if (k <= 0.01) continue; x.globalAlpha = clamp(k); x.drawImage(glowSprite(colr || '#ff7a2a'), px / 4 - r / 4, py / 4 - r / 4, r / 2, r / 2); }
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = a; ctx.drawImage(c, 0, 0, W / 4, H / 4, 0, 0, W, H); ctx.restore();
 };
@@ -424,8 +424,10 @@ HL.galeCloak = function (c, K, P, LT, t, o = {}) {
     P4.paint(c, [Math.min(...xs) - 30, Math.min(...ys) - 30, Math.max(...xs) + 30, Math.max(...ys) + 30], [P4.path(pts, true, 0.3)], shade(col0, 0.1), look, a => {
         // folds radiating from the shoulder along the wind; the lit crests of the waves
         a.lineCap = 'round';
-        for (let k = 1; k < 6; k++) { const u = k / 6; a.strokeStyle = 'rgba(20,10,6,0.42)'; a.lineWidth = 8; a.beginPath(); a.moveTo(sR[0], sR[1] + 20); for (let i = 1; i <= 10; i++) { const p = P4.v(up[i], lo[i], u); a.lineTo(p[0], p[1]); } a.stroke(); }
-        for (let k = 1; k < 5; k++) { const u = k / 5 - 0.08; a.strokeStyle = 'rgba(255,236,210,0.16)'; a.lineWidth = 5; a.beginPath(); for (let i = 2; i <= 10; i++) { const p = P4.v(up[i], lo[i], u); i === 2 ? a.moveTo(p[0], p[1] - 10) : a.lineTo(p[0], p[1] - 10); } a.stroke(); }
+        P4.soft(a, 5 * P4.dev(c).s, a => {
+            for (const [u, w, al] of [[0.22, 14, 0.34], [0.47, 20, 0.28], [0.7, 12, 0.36], [0.86, 9, 0.3]]) { a.strokeStyle = `rgba(20,10,6,${al})`; a.lineWidth = w; a.beginPath(); for (let i = 1; i <= 10; i++) { const p = P4.v(up[i], lo[i], u + 0.06 * Math.sin(i * 0.9 + t * 3 + u * 9)); i === 1 ? a.moveTo(p[0], p[1]) : a.lineTo(p[0], p[1]); } a.stroke(); }
+            for (const [u, w] of [[0.34, 12], [0.6, 10]]) { a.strokeStyle = 'rgba(255,232,200,0.2)'; a.lineWidth = w; a.beginPath(); for (let i = 2; i <= 10; i++) { const p = P4.v(up[i], lo[i], u + 0.05 * Math.sin(i * 1.1 - t * 3)); i === 2 ? a.moveTo(p[0], p[1]) : a.lineTo(p[0], p[1]); } a.stroke(); }
+        });
         if (o.stripe) { a.strokeStyle = o.stripe; a.lineWidth = 12; a.beginPath(); for (let i = 0; i <= 10; i++) { const p = P4.v(up[i], lo[i], 0.9); i ? a.lineTo(p[0], p[1]) : a.moveTo(p[0], p[1]); } a.stroke(); }
     });
 };
@@ -439,7 +441,8 @@ HL.galeCloakFront = function (c, K, P, LT, t, o = {}) {
         const hem = [hp[0] + sd * 30 + sw * lift * 1.6 + fl, hp[1] - 20 - 40 * lift * g], hemI = [hp[0] - sd * 26 + sw * 0.5 * lift + fl * 0.5, hp[1] - 10];
         paths.push(P4.path([n0, s0, at(sd * (D.shX + 18 * D.k), D.shLy - 30 * D.k), [hp[0] + sd * 40 + sw * lift + fl, hp[1] - 60], hem, hemI, [ch[0] + sw * 0.2 * lift, ch[1] + 40], ch], true, 0.3));
     }
-    P4.paint(c, [-470, -920, 470, 70], paths, col0, Object.assign(C5.lookFor(P, LT.Lt, LT.L), { tex: 'linen', texA: 0.3, hi: 0.12 }));
+    const bx = [K.S.shL[0] - 140, K.S.shL[1] - 80, K.S.shR[0] + 220, 40];
+    P4.paint(c, [Math.min(bx[0], bx[2] - 200), bx[1], Math.max(bx[2], bx[0] + 200), bx[3]], paths, col0, Object.assign(C5.lookFor(P, LT.Lt, LT.L), { tex: 'linen', texA: 0.3, hi: 0.12 }));
 };
 // a headcloth tail streaming from the back of the head
 HL.clothTail = function (c, p, t, o = {}) {
@@ -466,7 +469,7 @@ HL.h1land = () => W4.cache('HL_h1land', W + 200, 700, (x) => {
     x.fillStyle = '#6e7090'; x.beginPath(); x.moveTo(-100, 1340); for (let i = 0; i <= 24; i++) { const px = -100 + i * 55; x.lineTo(px, 1304 - 30 * (0.5 + 0.5 * Math.sin(i * 0.9 + 1)) - 14 * Math.sin(i * 2.3)); } x.lineTo(W + 100, 1340); x.fill();
     x.save(); x.fillStyle = '#5e5e7a'; for (let i = 0; i < 9; i++) { const bx = -60 + i * 46 + (i % 3) * 8, bh = 12 + (i * 23 % 20); x.fillRect(bx, 1336 - bh, 36 + (i % 2) * 10, bh + 4); } x.restore();
     W4.pylon(x, 300, 1338, 0.16, Lw, { c: '#8a86a0' });
-    for (let i = 0; i < 16; i++) { const px = -80 + i * 82 + (i * 37 % 40); if (px > 360 && px < 860) continue; x.save(); x.globalAlpha = 0.9; W4.palm(x, px, 1340, 0.13 + (i % 3) * 0.02, 300 + i, 0, { L: Lw.L, noDates: true, frond: '#4a5a58', trunk: '#5a5866' }); x.restore(); }
+    for (let i = 0; i < 16; i++) { const px = -80 + i * 82 + (i * 37 % 40); if (px > 360 && px < 860) continue; x.save(); x.globalAlpha = 0.9; W4.palm(x, px, 1340, 0.13 + (i % 3) * 0.02, 300 + i, 0, { L: Lw, noDates: true, frond: '#4a5a58', trunk: '#5a5866' }); x.restore(); }
     x.fillStyle = lg(x, 0, 1334, 0, 1950, [[0, '#8a8458'], [0.3, '#7a7046'], [1, '#5a4e34']]); x.fillRect(-100, 1334, W + 200, 620);
     const r = rngFrom(31);
     for (let i = 0; i < 26; i++) { const y0 = 1338 + Math.pow(i / 26, 1.7) * 600, y1 = 1338 + Math.pow((i + 1) / 26, 1.7) * 600; x.fillStyle = i % 3 === 0 ? 'rgba(190,160,80,0.5)' : i % 3 === 1 ? 'rgba(100,120,60,0.4)' : 'rgba(150,120,70,0.25)'; x.fillRect(-100, y0, W + 200, (y1 - y0) * (0.5 + r() * 0.5)); }
@@ -518,18 +521,19 @@ HL.shotH1 = function (ctx, t, lt, dur) {
     // sky: the decks lit from inside; under them, far off, a pale band of light where the storm has not yet come
     HL.sky(ctx, t, lt, B, { y1: 1360, hy: -100, ly: 470, lx: -380 });
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 0, 980, 0, 1345, [[0, 'rgba(150,150,180,0)'], [0.7, 'rgba(190,180,190,0.45)'], [1, 'rgba(220,200,190,0.6)']]); ctx.fillRect(-100, 980, W + 200, 370); ctx.restore();
-    HL.veils(ctx, t, 820, 1345, 0.22 + 0.22 * hailK, 3, { n: 9, wind: 0.32, c: '70,74,100' });
+    HL.veils(ctx, t, 700, 1345, 0.3 + 0.25 * hailK, 3, { n: 11, wind: 0.32, c: '60,62,88' });
     ctx.drawImage(HL.h1land(), -100, 1250);
     // the land burns where the strikes came down: a line of fire running downwind along the plain, its smoke leaning
     const fireJobs = [];
-    for (const [t0, x0, y0, n, sp, s] of [[32.27, 60, 1338, 12, 170, 0.5], [33.16, 1010, 1426, 8, 240, 0.8]]) {
+    for (const [t0, x0, y0, n, sp, s] of [[32.25, 40, 1340, 16, 260, 0.75], [33.15, 1010, 1426, 10, 300, 1.0]]) {
         if (t < t0) continue;
+        // the fire runs out from the strike along the dry crop, both ways, faster downwind; smoke boils up and leans
         for (let i = 0; i < n; i++) {
-            const tt = t0 + i * 0.07, a = t - tt; if (a < 0) continue;
-            const px = x0 + (i - 3) * 24 * s + Math.min(a, 2) * sp * 0.25 * (i / n), py = y0 + (hash(i * 3.1 + t0) - 0.5) * 10 * s, k = clamp(a / 0.25) * (0.7 + 0.3 * hash(i + t0));
-            if (i % 2 === 0) HL.smoke(ctx, px, py - 30 * s, t, i + t0 * 3, { t0: tt, n: 7, rise: 520 * s, drift: 380 * s, r: 46 * s, a: 0.55, rate: 0.6, c: '#4a4048', fire: 1.4 });
-            HL.flame(ctx, px, py, 34 * s, 120 * s * (0.6 + 0.6 * hash(i * 7.7 + t0)), t, i * 3 + t0, k, wind * 1.6);
-            fireJobs.push([px, py - 30 * s, 300 * s, 0.55 * k]);
+            const side_ = i % 2 ? 1 : -1, rank = Math.floor(i / 2), tt = t0 + rank * (side_ > 0 ? 0.05 : 0.14), a = t - tt; if (a < 0) continue;
+            const px = x0 + side_ * (rank * 30 + 10) * s + Math.min(a, 2) * sp * 0.18 * (side_ > 0 ? 1 : 0.3), py = y0 + (hash(i * 3.1 + t0) - 0.5) * 14 * s + rank * 2, k = clamp(a / 0.2) * (0.75 + 0.25 * hash(i + t0));
+            if (i % 3 === 0) HL.smoke(ctx, px, py - 40 * s, t, i + t0 * 3, { t0: tt - 0.9, n: 8, rise: 900 * s, drift: 700 * s, r: 64 * s, a: 0.62 * clamp(a / 0.5), rate: 0.85, c: '#2c2428', fire: 1.6 });
+            HL.flame(ctx, px, py, 44 * s, 170 * s * (0.55 + 0.7 * hash(i * 7.7 + t0)), t, i * 3 + t0, k, wind * 1.6);
+            if (i % 2 === 0) fireJobs.push([px, py - 50 * s, 420 * s, 0.6 * k]);
         }
     }
     // far hail on the plain (under the grade: it greys into the storm)
@@ -537,10 +541,10 @@ HL.shotH1 = function (ctx, t, lt, dur) {
     // the rock, lit from the side of the last strike
     { const wl = clamp(0.5 - side / 1.5); ctx.drawImage(HL.h1rock(1), 0, 1500); if (wl > 0.01) { ctx.globalAlpha = wl; ctx.drawImage(HL.h1rock(-1), 0, 1500); ctx.globalAlpha = 1; } }
     // Moses: the cast shadow flips with each strike; the cloak and headcloth tear downwind, the robe hem whips
-    const [Fc, fx] = QT.layer('HL_h1m', ctx), mx = 600, my = 1646, ms = 1.0, P = S.P;
+    const FF = 0.8, [Fc, fx] = HL.flayer('h1m', ctx, FF), mx = 600, my = 1646, ms = 1.08, P = S.P;
     let staffTop = null;
     HL.figure(fx, mx, my, ms, P, HL.mosesPose, LT, t, { wind: 1.6 * g, live: { seed: 7.01, gazeAmt: 0.4 },
-        pre: (c, K) => { HL.galeCloak(c, K, P, LT, t, { g, len: 600 }); HL.clothTail(c, P4.add(K.face.eye, [70, -70]), t, { len: 190, w: 34, g, c: P.hoodCol }); },
+        pre: (c, K) => { HL.galeCloak(c, K, P, LT, t, { g, len: 600 }); HL.clothTail(c, P4.add(K.face.eye, [40, -6]), t, { len: 210, w: 44, g, c: P.hoodCol }); },
         props: (c, K, arms, st) => {
             if (st === 'back') { HL.galeCloakFront(c, K, P, LT, t, { g }); return; }
             if (st !== 'front') return;
@@ -549,9 +553,9 @@ HL.shotH1 = function (ctx, t, lt, dur) {
             const r = C5.staff(c, P4.add(gp, P4.mul(d, len * 0.3)), ang, len, { L: LT.L, w: 13, glow: 0.5 * flAll });
             const q = c.getTransform().transformPoint(new DOMPoint(r.top[0], r.top[1])); staffTop = [q.x, q.y];
         } });
-    QT.shadow(ctx, Fc, my, { a: 0.25 + 0.5 * fl, k: 0.16, skew: -side * 1.2, blur: 4, c: 'rgb(30,26,50)' });
+    HL.shadow(ctx, Fc, FF, my, { a: 0.25 + 0.5 * fl, k: 0.16, skew: -side * 1.2, blur: 4, c: 'rgb(30,26,50)' });
     P4.contact(ctx, mx - 20, my + 2, 210, 16, 0.5, '#1a1420');
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Fc, 0, 0); ctx.restore();
+    HL.flayerDraw(ctx, Fc, FF);
     // stones on the rock: the first ones crack and bounce around his feet, then they pile up
     HL.pile(ctx, t, 32.6, 34.1, 80, 21, j => { const u = hash(j * 3.7 + 1); const px = lerp(330, 960, u); return [px, S.rockTop(px) + 6 + hash(j * 1.9) * 26, 0.5 + hash(j * 2.3) * 0.3]; }, { r: zz => lerp(6, 14, zz) });
     HL.hail(ctx, t, { t0: 32.05, n: 60, P: 0.85, z0: 0.35, z1: 0.7, yTop: -80, ground: (zz, x) => S.rockTop(x) + (zz - 0.35) * 70, r: zz => lerp(7, 14, zz), v: zz => lerp(2400, 3400, zz), wind: 0.32, seed: 13, dens: ts => HL.ramp(ts, 32.2, 33.2), shatter: 0.45, dust: '180,170,160', restFor: 0.5, shutter: 0.02 });
@@ -569,3 +573,507 @@ HL.shotH1 = function (ctx, t, lt, dur) {
     HL.flashWash(ctx, B, t, { R: 1700 });
 };
 F5.shot(HL.T.h1, HL.T.h2a, HL.shotH1, HL.POST);
+
+// ================================================================ the burning field (H2a, H2b)
+// The fire is a field of ignition times over the ground: each source (a strike, a ball of fire) starts at its time and
+// the front runs out from it, fast downwind (+x), slow upwind and across, wandering with noise. Everything a point of
+// crop does (catch, glow, flame, char, fall, smoulder) follows from tIgn at that point; the front "runs" by itself.
+HL.tIgn = function (srcs, X, Z, o = {}) {
+    let best = Infinity;
+    for (const s of srcs) {
+        const dx = X - s.X, dz = (Z - s.Z) * (o.zk || 1), vx = dx > 0 ? (o.vd || 650) : (o.vu || 110);
+        const d = Math.hypot(dx / vx, dz / (o.vz || 200));
+        best = Math.min(best, s.t + d);
+    }
+    return best + (o.jit ?? 0.22) * noise1(X * 0.0045 + Z * 0.9, o.seed || 5) + (o.jit2 ?? 0.08) * noise1(X * 0.03 + Z * 3.1, (o.seed || 5) + 3);
+};
+// one crop row with its scorched ground strip (from the row before), its stalks, and its flames in depth order
+HL.burnRow = function (ctx, t, y, yPrev, sc, ign, o) {
+    // the scorched earth: black where the fire has passed, a glowing seam right behind the front
+    for (let x = -40; x < W + 40; x += 24) {
+        const ti = ign(x + 12); if (!(t > ti + 0.25)) continue;
+        const a = clamp((t - ti - 0.25) / 0.5);
+        ctx.fillStyle = `rgba(26,18,16,${0.85 * a})`; ctx.fillRect(x, yPrev, 25, y - yPrev + 1);
+        const s = t - ti; if (s < 1.6) { ctx.fillStyle = `rgba(255,${90 + 50 * (1 - s / 1.6)},30,${0.5 * (1 - s / 1.6) * a})`; ctx.fillRect(x, y - (y - yPrev) * 0.45, 25, (y - yPrev) * 0.45); }
+    }
+    const flames = [], embers = [];
+    HL.row(ctx, t, y, Object.assign({ flames, embers, ign: (x, fr) => ign(x) + fr * 0.12 }, o));
+    HL.embers(ctx, embers, t);
+    for (const f of flames) HL.flame(ctx, f.x, f.y, f.w * (o.fw || 1.2), f.h * (o.fh || 2.0), t, f.seed, f.k, HL.wind(t) * 1.5);
+    if (o.jobs) for (let i = 0; i < flames.length; i += 3) o.jobs.push([flames[i].x, flames[i].y - flames[i].h * 0.6, 220 + 600 * sc, 0.35 * flames[i].k]);
+};
+
+// ================================================================ H2a · the fields of Egypt, wide (34.030-34.925)
+HL.H2A = {
+    yH: 742,
+    B: [{ t: 34.0299, a: [460, -60], b: [330, 968], seed: 811, k: 1.2, w: 1.4, branches: 7, side: -1, dx: 420, dy: 140, dr: 1000 },
+        { t: 34.70, a: [900, 40], b: [960, 700], seed: 823, k: 0.45, w: 0.6, branches: 3, noFoot: true, dx: 900, dy: 200, dr: 700 }],
+    FB: [{ t0: 34.158, T: 0.32, a: [1100, -100], b: [772, 1066], s: 1.2, seed: 3 }, { t0: 34.44, T: 0.26, a: [1180, -60], b: [1010, 836], s: 0.6, seed: 5 }, { t0: 34.30, T: 0.45, a: [520, -120], b: [600, 700], s: 0.45, seed: 9 }],
+};
+HL.H2A.sc = y => clamp((y - HL.H2A.yH) / (1920 - HL.H2A.yH), 0.004, 1.2);
+HL.H2A.W = (x, y) => { const s = HL.H2A.sc(y); return [540 + (x - 540) / s, 1 / s]; };
+// fire sources in screen space (x, ground y): fronts started by earlier strikes far off, the strike on the cut, the balls
+// of fire; on screen a front runs slower the farther it is (k), fast downwind, slowly upwind and across the rows
+HL.H2A.SRC = [[32.9, -240, 762], [33.25, 160, 772], [33.5, 620, 790], [32.95, 930, 758], [33.7, 380, 822], [34.0299, 330, 968], [34.478, 772, 1066], [34.70, 1010, 836]].map(([t, X, Z]) => ({ t, X, Z }));
+HL.H2A.ign = (x, y) => { const k = 0.22 + 0.9 * HL.H2A.sc(y); let best = Infinity;
+    for (const s of HL.H2A.SRC) { const dx = x - s.X, dy = (y - s.Z) / Math.max(0.2, 0.25 + 0.9 * HL.H2A.sc(Math.min(y, s.Z))); const d = Math.hypot(dx / ((dx > 0 ? 520 : 80) * k), dy / 95); best = Math.min(best, s.t + d); }
+    return best + 0.2 * noise1(x * 0.006 + y * 0.013, 5) + 0.07 * noise1(x * 0.04 + y * 0.05, 8); };
+// the horizon: the town with its temple pylon on the right, palms, the far strip fields (cached)
+HL.h2far = () => W4.cache('HL_h2far', W + 200, 420, (x) => {
+    const Lw = W4.light([0.4, 0.9], 'rgba(230,230,255,0.3)', 'rgba(30,30,60,0.5)'), yH = HL.H2A.yH;
+    x.translate(100, -(yH - 260));
+    x.fillStyle = '#727492'; x.beginPath(); x.moveTo(-100, yH); for (let i = 0; i <= 24; i++) x.lineTo(-100 + i * 55, yH - 22 - 18 * Math.sin(i * 0.7) - 8 * Math.sin(i * 2.1)); x.lineTo(W + 100, yH); x.fill();
+    for (let i = 0; i < 14; i++) { const bx = 560 + i * 40 + (i % 3) * 6, bh = 14 + (i * 23 % 22); x.fillStyle = i % 2 ? '#9a96a8' : '#8c88a0'; x.fillRect(bx, yH - bh, 34 + (i % 2) * 8, bh + 2); }
+    W4.pylon(x, 860, yH + 2, 0.2, Lw, { c: '#a8a0b0' });
+    for (let i = 0; i < 18; i++) { const px = -80 + i * 70 + (i * 37 % 30); x.save(); x.globalAlpha = 0.85; W4.palm(x, px, yH + 2, 0.12 + (i % 3) * 0.02, 400 + i, 0, { L: Lw, noDates: true, frond: '#56645e', trunk: '#6a6670' }); x.restore(); }
+    x.fillStyle = lg(x, 0, yH, 0, yH + 170, [[0, '#a09a6a'], [1, '#8a7c4a']]); x.fillRect(-100, yH - 1, W + 200, 170);
+    const r = rngFrom(61); for (let i = 0; i < 16; i++) { const y0 = yH + Math.pow(i / 16, 1.8) * 160; x.fillStyle = i % 2 ? 'rgba(200,170,90,0.5)' : 'rgba(110,124,64,0.45)'; x.fillRect(-100, y0, W + 200, 3 + i * 0.8 * r()); }
+    x.fillStyle = 'rgba(200,206,226,0.6)'; x.beginPath(); x.moveTo(-100, yH + 40); x.quadraticCurveTo(300, yH + 30, 620, yH + 62); x.lineTo(620, yH + 66); x.quadraticCurveTo(300, yH + 36, -100, yH + 46); x.fill();
+    W4.fade(x, -100, yH - 120, W + 200, 140, '#9ea0bc', 0.45);
+});
+HL.farmerPose = (d, o = {}) => { const gt = HL.gait(d, { stride: 560, duty: 0.34, lift: 110, dir: 1 });
+    return { fd: 1, yaw: 0.3, lean: 0.24, hipY: -424 + 16 * gt.bob, legL: gt.legL, legR: gt.legR,
+        armL: o.child ? { w: [60 + 90 * gt.sw, -480], hand: 'fist', bend: 1 } : { w: [10, -930], hand: 'grip', bend: 1, front: true }, armR: o.child ? { w: [20, -880], hand: 'open', bend: -1, front: true } : { w: [140, -900], hand: 'grip', bend: -1 },
+        head: { ex: { yaw: 0.3, wide: 0.9, browUp: 1, browIn: 0.8, jaw: 0.3, pitch: 0.1 } } }; };
+HL.shotH2a = function (ctx, t, lt, dur) {
+    const S = HL.H2A, B = S.B, yH = S.yH, { LT, fl, side } = HL.lightOf(B.slice(0, 1), t, { side0: -0.6 }), flAll = HL.flashAt(B, t);
+    const wind = HL.wind(t), g = clamp((wind - 0.2) / 0.15, 0.4, 1.5), z = 1.0 + 0.03 * smooth(clamp(lt / dur)), cx = 540, cy = 980;
+    const cam = () => { ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); };
+    ctx.save(); cam();
+    HL.sky(ctx, t, lt + 1.8, B, { y1: yH + 10, hy: -120, ly: 330, lx: -420 });
+    HL.veils(ctx, t, 420, yH + 6, 0.3, 7, { n: 10, wind: 0.32, c: '80,84,110' });
+    ctx.drawImage(HL.h2far(), -100, yH - 260);
+    const jobs = [];
+    // the far fields: burnt ground and a line of small flames where the front is (a coarse grid)
+    for (let r = 0; r < 4; r++) {
+        const y = yH + 8 + r * r * 9 + r * 16, sc = S.sc(y);
+        for (let x = -30; x < W + 30; x += 18) {
+            const ti = S.ign(x, y), a = t - ti; if (!(a > 0)) continue;
+            ctx.fillStyle = `rgba(30,20,18,${0.8 * clamp(a / 0.6)})`; ctx.fillRect(x, y - 3 - r * 2, 19, 6 + r * 4);
+            if (a < 1.8 && hash(x * 0.37 + r) > 0.35) { const k = clamp(a / 0.2) * clamp((1.8 - a) / 0.6); HL.flame(ctx, x + 9, y, 10 + 20 * sc * 6, 26 + 60 * sc * 6, t, x * 0.1 + r * 7, k, wind * 1.6); if (x % 54 === 0) jobs.push([x, y - 20, 200, 0.3 * k]); }
+        }
+    }
+    // smoke columns over the burning land, leaning downwind across the sky
+    for (const sr of S.SRC) for (let k = 0; k < 3; k++) { const kk = 0.22 + 0.9 * S.sc(sr.Z), x = sr.X + k * 150 * kk, y = sr.Z + k * 4, ti = S.ign(x, y), sc = S.sc(y); if (t > ti && sr.Z < 900) HL.smoke(ctx, x, y - 4, t, sr.X * 0.1 + k, { t0: ti - 0.8, n: 9, rise: 560 + 500 * sc, drift: 520, r: 50 + 160 * sc, a: 0.6 * clamp((t - ti) / 0.5), rate: 0.85, c: '#2c2628', fire: 1.4 }); }
+    HL.hail(ctx, t, { t0: 33.5, n: 150, P: 0.9, z0: 0, z1: 0.3, yTop: -60, ground: (zz) => lerp(yH + 6, yH + 160, zz / 0.3), r: zz => lerp(1.4, 3.5, zz / 0.3), v: zz => lerp(1600, 2300, zz / 0.3), wind: 0.32, seed: 23, A: 0.8, shatter: 0.5, restFor: 0.25 });
+    // the field, row by row from the horizon to the lens; palms and the farmer stand in it at their depth
+    ctx.fillStyle = lg(ctx, 0, yH + 150, 0, 1920, [[0, '#6e6440'], [0.5, '#54482e'], [1, '#3a3020']]); ctx.fillRect(-100, yH + 148, W + 200, 1920 - yH);
+    const rows = []; for (let i = 0; i < 15; i++) rows.push(yH + 1250 * Math.pow(lerp(0.13, 1.0, i / 14), 1.55));
+    const extras = [
+        [1004, () => { for (const [px, py, s, sd, tear] of [[40, 1026, 1.05, 51, null], [190, 1000, 0.82, 53, [2, 5, 9]], [318, 1012, 0.92, 57, null]]) { const c = HL.palm(ctx, px, py, s, sd, t, { storm: 1, torn: tear, tearT: 34.478, L: LT.Lw }); P4.contact(ctx, px, py + 2, 40 * s, 8 * s, 0.4); if (tear) { HL.flyingFrond(ctx, t, 34.478, c, 0.9, 1); HL.flyingFrond(ctx, t, 34.52, [c[0] - 20, c[1] + 10], 0.7, 2.2); } } }],
+        [1030, () => { const d = (t - 33.4) * 1500; for (const [P, x0, s, o, dd] of [[C5.citizen(83, { elder: false }), 520, 0.3, {}, 0], [C5.citizen(91, { child: true }), 600, 0.24, { child: true }, 180]]) { const x = x0 + (t - 34.03) * 300; P4.contact(ctx, x, 1030, 60 * s, 8 * s, 0.4); HU.drawLive(ctx, x, 1030, s, P, tt => HL.farmerPose((tt - 33.4) * 1500 + dd, o), LT.Lt, t, { L: LT.L, wind: 1.2 * g, live: { seed: x0 } }); } }],
+    ];
+    let yPrev = yH + 150, ei = 0;
+    for (let i = 0; i < rows.length; i++) {
+        const y = rows[i], sc = S.sc(y);
+        while (ei < extras.length && extras[ei][0] < y) extras[ei++][1]();
+        if (y > yH + 150) HL.burnRow(ctx, t, y, yPrev, sc, x => S.ign(x, y), { x0: -60, x1: W + 60, n: Math.min(170, Math.round(46 / sc)), h: 250 * sc + 4, k: 0.3 + 1.6 * sc, seed: 100 + i, wind: HL.wind, jobs,
+            flat: sc > 0.4 ? (x, fr) => clamp((t - 34.1 - 0.6 * hash(Math.floor(x / 90) + i * 7.1)) / 0.45) * (hash(Math.floor(x / 140) * 3.3 + i) > 0.45 ? 1 : 0.35) : null, flameEvery: sc < 0.3 ? 5 : 3 });
+        yPrev = y;
+    }
+    // stones bouncing in the near crop, beaten-down patches under them
+    HL.hail(ctx, t, { t0: 33.4, n: 80, P: 0.8, z0: 0.3, z1: 0.75, yTop: -60, ground: (zz) => lerp(yH + 160, 1600, Math.pow((zz - 0.3) / 0.45, 1.4)), r: zz => lerp(3.5, 12, (zz - 0.3) / 0.45), v: zz => lerp(2300, 3400, zz), wind: 0.32, seed: 29, shatter: 0.35, dust: '150,140,110', restFor: 0.5 });
+    HL.pile(ctx, t, 33.6, 35.0, 140, 31, j => { const zz = hash(j * 1.9 + 0.3); return [lerp(-30, W + 30, hash(j * 2.7 + 0.1)), lerp(1250, 1930, zz), zz]; }, { r: zz => lerp(5, 15, zz) });
+    for (const e of S.FB) { HL.fireLand(ctx, t, e); }
+    ctx.restore();
+    ST4.grade(ctx, 0.58, flAll, { c: '#4a5480', top: 0.25 });
+    ctx.save(); cam();
+    for (const e of B) HL.bolt(ctx, e, t, 'h2a');
+    for (const e of S.FB) { HL.fireball(ctx, t, e); const d = t - e.t0 - (e.T || 0.5); if (d > -0.4 && d < 0.6) jobs.push([e.b[0], e.b[1] - 60 * e.s, 700 * e.s, 0.8 * Math.exp(-Math.max(0, d) / 0.25) * clamp((d + 0.4) / 0.4)]); }
+    HL.light(ctx, jobs.map(j => [j[0], j[1], j[2], j[3], '#ff7a2a']), 0.85);
+    HL.curtain(ctx, t, 0, 1920, 0.16, { s: 1.2, v: 2600, wind: 0.32 });
+    HL.hail(ctx, t, { t0: 33.3, n: 26, P: 0.7, z0: 0.75, z1: 1, yTop: -160, ground: (zz) => lerp(1600, 2000, (zz - 0.75) / 0.25), r: zz => lerp(14, 26, (zz - 0.75) / 0.25), v: zz => lerp(3600, 4500, zz), wind: 0.32, seed: 37, A: 0.95, fl: flAll, shutter: 0.016, shatter: 0.4, restFor: 0.6 });
+    ctx.restore();
+    HL.flashWash(ctx, B, t, { R: 1600 });
+};
+F5.shot(HL.T.h2a, HL.T.h2b, HL.shotH2a, HL.POST);
+
+// one barley plant seen close: a jointed tapering stalk, two blades streaming downwind, a heavy ear of paired grains
+// with long awns. bend (rad, + = downwind), burn 0..1 (darkens, the ear shrivels), glowK (the stalk catching)
+HL.bigStalk = function (ctx, x, yb, h, bend, t, k, seed, burn = 0, glowK = 0) {
+    const r = rngFrom(seed), sw = Math.sin(t * 7 + seed) * 0.04, b = bend + sw, pts = [];
+    for (let i = 0; i <= 8; i++) { const u = i / 8, a = b * u * u * 1.2; pts.push([x + Math.sin(a) * h * u * 0.9, yb - Math.cos(a * 0.7) * h * u]); }
+    const cS = HL.hex(mix(mix('#7c7a38', '#a89a50', r()), '#1c120c', burn)), cE = HL.hex(mix(mix('#d8bc62', '#e8d08a', r() * 0.5), '#24160e', burn));
+    const P = P4.limb(pts, u => lerp(5.5, 2.4, u) * k, { n: 18 });
+    ctx.save(); ctx.fillStyle = cS; ctx.fill(P); ctx.strokeStyle = 'rgba(30,20,10,0.5)'; ctx.lineWidth = 1; ctx.stroke(P);
+    ctx.strokeStyle = 'rgba(240,230,170,0.35)'; ctx.lineWidth = 1.4 * k; ctx.beginPath(); P4.cr(ctx, pts.map(p => [p[0] - 2 * k, p[1]]), false, 0.5); ctx.stroke();
+    for (const ni of [3, 5]) { const q = pts[ni]; ctx.fillStyle = HL.hex(mix('#5e5a2a', '#140c08', burn)); ctx.beginPath(); ctx.ellipse(q[0], q[1], 4.5 * k, 2.2 * k, 0, 0, TAU); ctx.fill();
+        // a blade from the node, streaming downwind and flapping
+        const L = h * 0.32, fl = Math.sin(t * 13 + ni + seed) * 0.15, bl = []; for (let j = 0; j <= 6; j++) { const u = j / 6; bl.push([q[0] + u * L * Math.cos(-0.25 + fl * u + b * 0.6), q[1] + u * L * Math.sin(-0.25 + fl * u + b * 0.6) + u * u * L * 0.35]); }
+        ctx.fillStyle = HL.hex(mix('#6e7a36', '#1c140c', burn)); ctx.fill(P4.limb(bl, u => lerp(3.4, 0.4, u) * k, { n: 10 })); }
+    // the ear: grains in two rows, awns three times its length fanning downwind
+    const tip = pts[8], d = P4.nrm(P4.sub(pts[8], pts[6])), n = P4.perp(d), eL = 26 * k * (1 - 0.35 * burn);
+    ctx.lineCap = 'round';
+    for (let j = 0; j < 9; j++) { const u = j / 9, c = P4.add(tip, P4.mul(d, u * eL)), sd = j % 2 ? 1 : -1, g = P4.add(c, P4.mul(n, sd * 2.6 * k));
+        const aw = P4.add(g, P4.add(P4.mul(d, eL * 2.2), P4.mul(n, sd * eL * (0.35 + 0.25 * u)))), ang = Math.atan2(d[1], d[0]);
+        ctx.strokeStyle = burn > 0.5 ? 'rgba(60,40,24,0.5)' : 'rgba(236,222,160,0.7)'; ctx.lineWidth = 0.8 * k; ctx.beginPath(); ctx.moveTo(g[0], g[1]); ctx.quadraticCurveTo((g[0] + aw[0]) / 2 + 6 * k, (g[1] + aw[1]) / 2 + 10 * k, aw[0], aw[1] + 8 * k); ctx.stroke();
+        ctx.fillStyle = cE; ctx.beginPath(); ctx.ellipse(g[0], g[1], 4.4 * k, 2.6 * k, ang, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(70,50,20,0.5)'; ctx.lineWidth = 0.8; ctx.stroke(); }
+    if (glowK > 0.02) { ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,${110 + 90 * glowK},40,${0.85 * glowK})`; ctx.lineWidth = 3.5 * k; ctx.beginPath(); P4.cr(ctx, pts.slice(3), false, 0.5); ctx.stroke(); }
+    ctx.restore();
+    return tip;
+};
+
+// ================================================================ H2b · down in the barley, the fire runs at us (34.925-35.821)
+HL.H2B = { yH: 900, JAR: 35.373, B: [{ t: 35.37, a: [180, 0], b: [100, 560], seed: 841, k: 0.35, w: 0.5, branches: 3, noFoot: true, dx: 160, dy: 200, dr: 700, side: -1 }] };
+HL.H2B.ign = (x, y) => 34.80 + (x + 250) / (980 + 0.6 * (y - 1000)) + 0.18 * noise1(x * 0.006 + y * 0.01, 7) + (y - 1100) * 0.0009;
+HL.shotH2b = function (ctx, t, lt, dur) {
+    const S = HL.H2B, yH = S.yH, B = S.B, { LT } = HL.lightOf(B, t, { side0: -0.6 }), flAll = HL.flashAt(B, t);
+    const wind = HL.wind(t), g = clamp((wind - 0.2) / 0.15, 0.4, 1.5), px = -40 * smooth(clamp(lt / dur)), cx = 540, cy = 1100, z = 1.02 + 0.03 * (lt / dur);
+    const cam = () => { ctx.translate(cx + px, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); };
+    ctx.save(); cam();
+    HL.sky(ctx, t, lt + 2.7, B, { y1: yH + 10, hy: -60, ly: 360, lx: -520 });
+    // the fire wall on the far side of the field, under a ceiling of its own smoke
+    const jobs = [];
+    ctx.fillStyle = lg(ctx, 0, yH - 160, 0, yH + 6, [[0, 'rgba(255,120,50,0)'], [1, 'rgba(255,120,50,0.45)']]); ctx.fillRect(-100, yH - 160, W + 200, 166);
+    for (let i = 0; i < 14; i++) { const x = -80 + i * 92 + hash(i * 2.1) * 40; HL.smoke(ctx, x, yH - 10, t, 70 + i, { t0: 30, n: 8, rise: 700, drift: 520, r: 90, a: 0.6, rate: 0.55, c: '#2e2628', fire: 1.5 }); }
+    ctx.fillStyle = '#4a3e30'; ctx.fillRect(-100, yH, W + 200, 1100);
+    for (let i = 0; i < 34; i++) { const x = -80 + i * 36 + hash(i) * 20, grp = 0.5 + 0.5 * Math.sin(x * 0.012 + 1.3) + 0.25 * noise1(x * 0.03 + t * 0.6, 4); if (grp < 0.35) continue; HL.flame(ctx, x, yH + 6, 30 + 30 * grp, (60 + 170 * grp) * (0.7 + 0.5 * hash(i * 3.3)), t, 90 + i, 0.9, wind * 1.6); if (i % 4 === 0) jobs.push([x, yH - 60, 380, 0.45 * grp]); }
+    // the field toward us: the burning front runs left to right through the rows
+    const rows = [940, 975, 1015, 1060, 1110, 1165, 1225];
+    let yPrev = yH + 4;
+    for (let i = 0; i < rows.length; i++) {
+        const y = rows[i], sc = 0.2 + (y - yH) / 420;
+        ctx.fillStyle = `rgba(90,72,48,${0.5})`; ctx.fillRect(-100, yPrev, W + 200, y - yPrev + 1);
+        // clods along the furrow
+        ctx.fillStyle = '#5a4a36'; for (let k = 0; k < 30; k++) { const cx0 = -60 + k * 42 + hash(k + i * 9) * 30; ctx.beginPath(); ctx.ellipse(cx0, y + 2, 10 * sc, 4 * sc, 0, Math.PI, TAU); ctx.fill(); }
+        HL.burnRow(ctx, t, y, yPrev, sc, x => S.ign(x, y), { x0: -100, x1: W + 100, n: Math.round(60 + 30 * (1 - sc)), h: 230 * sc, k: 0.6 + 1.4 * sc, seed: 200 + i, wind: HL.wind, jobs, fw: 1.4, fh: 1.7, flameEvery: 2, yj: 26 * sc,
+            flat: (x, fr) => clamp((t - 34.95 - 0.7 * hash(Math.floor(x / 70) + i * 3.7)) / 0.35) * (hash(Math.floor(x / 110) * 2.3 + i) > 0.55 ? 1 : 0.25) });
+        if (i === 4) {   // a water jar left at the field's edge: a stone bursts it on the clap; the grain inside spills
+            const jx = 760, jy = y + 4;
+            if (t < S.JAR) W4.jar(ctx, jx, jy, 1.05, LT.Lw, { c: '#b46a3e', band: 'rgba(40,70,100,0.7)' });
+            else { const d = t - S.JAR; ctx.save(); ctx.fillStyle = '#8a4a2a'; for (let k = 0; k < 5; k++) { const a = -0.3 + k * 0.7; ctx.save(); ctx.translate(jx + Math.cos(a) * 30, jy - 8 + Math.sin(a) * 4); ctx.rotate(a + 1.2); ctx.beginPath(); ctx.moveTo(-14, -4); ctx.lineTo(16, -8); ctx.lineTo(10, 8); ctx.lineTo(-12, 6); ctx.fill(); ctx.restore(); } ctx.restore();
+                ctx.fillStyle = 'rgba(214,190,120,0.9)'; ctx.beginPath(); ctx.ellipse(jx + 10 + 30 * clamp(d / 0.3), jy, 40 * clamp(d / 0.3) + 6, 7, 0, 0, TAU); ctx.fill(); }
+            ST4.impact(ctx, t, S.JAR, jx, jy - 60, 1.3, { frag: [['#eef6ff', 10], ['#b46a3e', 14], ['#d6be78', 10]], seed: 7, floor: jy + 6, wind: 0.3, dust: '170,150,120' });
+        }
+        yPrev = y;
+    }
+    // egg-sized stones bursting and bouncing on the clods
+    HL.hail(ctx, t, { t0: 34.3, n: 70, P: 0.75, z0: 0.2, z1: 0.8, yTop: -80, ground: (zz) => lerp(930, 1250, (zz - 0.2) / 0.6), r: zz => lerp(4, 15, (zz - 0.2) / 0.6), v: zz => lerp(2400, 3600, zz), wind: 0.32, seed: 41, shatter: 0.4, dust: '160,140,110', restFor: 0.5, bounce: 1.4 });
+    HL.pile(ctx, t, 34.5, 36, 120, 43, j => { const zz = hash(j * 1.3); return [lerp(-60, W + 60, hash(j * 2.9)), lerp(950, 1260, zz), zz]; }, { r: zz => lerp(3, 10, zz) });
+    // the foreground: tall stalks at both edges of the frame, beaten and bent; the left clump catches at the end
+    // the left clump catches as the front reaches it (35.55 on): glow, flames up the stalks, char
+    for (const [x0, n, sd, ign] of [[-40, 7, 300, 35.5], [880, 6, 310, null]]) for (let i = 0; i < n; i++) {
+        const x = x0 + i * 38 + hash(i + sd) * 20, h = 820 + 260 * hash(i * 3.1 + sd), gust = 0.5 + 0.5 * Math.sin(x * 0.01 - t * 5.2), ti = ign == null ? null : ign + i * 0.06 + hash(i * 7.3) * 0.1, a = ti == null ? -1 : t - ti;
+        const bend = 0.18 + 0.22 * gust * wind / 0.3 + (sd === 310 ? 0.35 * clamp((t - 35.2) / 0.3) : 0), burn = a > 0 ? clamp((a - 0.1) / 0.5) : 0, gk = a > 0 ? clamp(1 - Math.abs(a - 0.2) / 0.35) : 0;
+        HL.bigStalk(ctx, x, 1990, h, bend, t, 2.8, sd + i, burn, gk);
+        if (a > 0) { const k = clamp(a / 0.15) * clamp((1.6 - a) / 0.6); HL.flame(ctx, x + 30, 1990 - 300, 110, 560 * (0.7 + 0.5 * hash(i)), t, sd + i * 3, k, wind * 1.6); HL.sparks(ctx, x + 40, 1990 - 600, t, sd + i, k, { n: 6, rise: 600, drift: 700, s: 2 }); if (i % 2 === 0) jobs.push([x + 30, 1500, 900, 0.5 * k]); }
+    }
+    ctx.restore();
+    ST4.grade(ctx, 0.52, flAll, { c: '#4a5480', top: 0.2 });
+    ctx.save(); cam();
+    for (const e of B) HL.bolt(ctx, e, t, 'h2b');
+    HL.light(ctx, jobs.map(j => [j[0], j[1], j[2], j[3], '#ff7428']), 0.95);
+    HL.curtain(ctx, t, 0, 1920, 0.14, { s: 1.4, v: 2800, wind: 0.32 });
+    HL.hail(ctx, t, { t0: 34.2, n: 24, P: 0.7, z0: 0.8, z1: 1, yTop: -160, ground: () => 2060, r: zz => lerp(16, 30, (zz - 0.8) / 0.2), v: zz => lerp(3600, 4600, zz), wind: 0.32, seed: 47, A: 0.95, fl: flAll, shutter: 0.016 });
+    ctx.restore();
+    HL.flashWash(ctx, B, t, { R: 1500 });
+};
+F5.shot(HL.T.h2b, HL.T.h3, HL.shotH2b, HL.POST);
+
+// ================================================================ H3 · the doorway: a father brings his son home (35.821-37.612)
+HL.H3 = {
+    B: [{ t: 35.845, a: [300, -40], b: [250, 430], seed: 901, k: 0.5, w: 0.6, branches: 3, noFoot: true, side: -1, dx: 300, dy: 200, dr: 700 },
+        { t: 37.164, a: [380, -40], b: [292, 600], seed: 907, k: 1.15, w: 1.0, branches: 5, side: -1, dx: 330, dy: 220, dr: 900 }],
+    JAR: 36.269, GRAB: 36.716, LOOK: 37.164, jar: [566, 1512],
+};
+// the family's street: the V4 doorway set (QT.hailDoor) repainted with the sky left open, so the storm, the far street
+// and the palace on its hill show through
+HL.door = () => W4.cache('HL_door', W + 80, H, (x) => {
+    const Lw = QT.HL.Lw;
+    x.translate(40, 0);
+    W4.house(x, 150, 1040, 230, 380, 47, Lw, { side: 0, door: true, roof: [['sheaf', 0.3], ['jar', 0.75]], awning: { x: 170, w: 120, h: 100, c: '#d8c8a8', stripe: 'rgba(160,60,40,0.5)' } });
+    W4.house(x, -140, 1110, 300, 600, 44, Lw, { side: 70, door: true, roof: [['jar', 0.3], ['rug', 0.7]], mat: true });
+    x.fillStyle = lg(x, 0, 1030, 0, H, [[0, '#8a7a60'], [0.4, '#6a5a44'], [1, '#3a3026']]); x.fillRect(-40, 1030, W + 80, H - 1030);
+    P4.texAtop(x, 'sand', 0.45, 'overlay', 1.4);
+    W4.house(x, 440, 1500, 720, 1560, 52, Lw, { side: -90, door: false, win: 0, beams: true, frieze: true, roof: [], bare: 1 });
+    x.save(); x.fillStyle = 'rgba(150,70,44,0.75)'; x.fillRect(350, 1200, 260, 300); x.fillStyle = 'rgba(40,24,20,0.6)'; x.fillRect(350, 1196, 260, 8); x.fillStyle = 'rgba(46,90,138,0.7)'; x.fillRect(350, 1212, 260, 6);
+    x.strokeStyle = 'rgba(80,50,36,0.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(470, 640); x.lineTo(486, 760); x.lineTo(478, 860); x.moveTo(486, 760); x.lineTo(520, 800); x.stroke();
+    x.fillStyle = 'rgba(30,18,14,0.9)'; x.fillRect(450, 900, 90, 120); x.fillStyle = 'rgba(255,170,90,0.5)'; x.fillRect(462, 912, 66, 96); x.fillStyle = '#5a3e26'; for (let k = 0; k < 4; k++) x.fillRect(458 + k * 22, 900, 6, 120);
+    x.restore();
+    x.save(); x.fillStyle = '#160c0a'; x.fillRect(620, 500, 430, 1000);
+    x.fillStyle = rg(x, 900, 980, 0, 460, [[0, 'rgba(255,176,96,0.75)'], [0.45, 'rgba(190,96,44,0.3)'], [1, 'rgba(40,20,14,0)']]); x.fillRect(620, 500, 430, 1000);
+    x.fillStyle = 'rgba(90,56,36,0.8)'; x.fillRect(880, 760, 170, 10); x.fillStyle = 'rgba(150,90,50,0.8)'; for (let k = 0; k < 3; k++) { x.beginPath(); x.ellipse(910 + k * 46, 736, 16, 24, 0, 0, TAU); x.fill(); }
+    glow(x, 980, 700, 60, '#ffc070', 0.8); x.fillStyle = '#ffe0a0'; x.beginPath(); x.ellipse(980, 706, 5, 9, 0, 0, TAU); x.fill();
+    x.restore();
+    P4.paint(x, [580, 420, 1120, 1540], [P4.poly([[596, 1502], [596, 486], [1090, 486], [1090, 1502], [1070, 1502], [1070, 506], [618, 506], [618, 1502]]), P4.poly([[574, 486], [578, 446], [1100, 446], [1104, 486]])], '#6a4a2e', W4.look(Lw, { tex: 'wood', texA: 0.5, texS: 0.6, core: 0.5, coreBlur: 8 }), a => { a.fillStyle = '#2e5a8a'; a.fillRect(582, 454, 516, 8); a.fillStyle = '#b8902e'; a.fillRect(582, 466, 516, 6); a.fillStyle = '#a8462e'; a.fillRect(582, 476, 516, 5); });
+    P4.paint(x, [520, 1470, 1140, 1560], [P4.poly([[560, 1500], [1120, 1500], [1130, 1540], [548, 1540]])], '#b4a080', W4.look(Lw, { tex: 'plaster', texA: 0.5, core: 0.4 }));
+});
+// beyond the street: the far end of the town, and the palace on its hill above the roofs (dark and flash-lit copies)
+HL.palace = lit => W4.cache('HL_palace' + lit, 620, 1100, (x) => {
+    const Lw = lit ? W4.light([0.5, 0.8], 'rgba(235,240,255,0.55)', 'rgba(40,40,80,0.4)') : W4.light([0.5, 0.8], 'rgba(120,120,160,0.2)', 'rgba(14,14,30,0.6)');
+    const k = lit ? 1 : 0.42, c = v => HL.hex(mix('#1a1a2c', v, k));
+    // the hill: a long rocky rise with the palace terraces stepped up it
+    x.fillStyle = c('#6e6a80'); x.beginPath(); x.moveTo(0, 760); x.quadraticCurveTo(140, 600, 300, 560); x.quadraticCurveTo(470, 540, 620, 640); x.lineTo(620, 1100); x.lineTo(0, 1100); x.fill();
+    x.fillStyle = c('#8a8496'); x.fillRect(150, 540, 360, 34); x.fillRect(190, 506, 290, 36);
+    // the palace: a pylon gate, a colonnade, the royal hall behind; lamps in its windows
+    W4.pylon(x, 330, 512, 0.34, Lw, { c: c('#d6c6a8') });
+    x.fillStyle = c('#cbbb9c'); x.fillRect(200, 452, 70, 56); x.fillRect(392, 446, 90, 62);
+    for (let i = 0; i < 7; i++) { x.fillStyle = c('#e0d2b4'); x.fillRect(396 + i * 12, 452, 5, 52); }
+    for (const fx of [250, 288, 372, 410]) { x.strokeStyle = c('#4a4038'); x.lineWidth = 2; x.beginPath(); x.moveTo(fx, 512); x.lineTo(fx, 400); x.stroke(); x.fillStyle = c('#a8402e'); x.beginPath(); x.moveTo(fx, 402); x.quadraticCurveTo(fx + 14, 398, fx + 26, 410); x.lineTo(fx, 414); x.fill(); }
+    // the far street: house fronts stacked down the hill to the end of the street
+    for (let i = 0; i < 8; i++) { const hx = 40 + i * 64, hy = 820 + (i % 3) * 14, hh = 90 + (i * 37 % 60); x.fillStyle = c(W4.PLASTER[i % W4.PLASTER.length]); x.fillRect(hx, hy - hh, 58, hh + 300); x.fillStyle = 'rgba(20,14,12,0.6)'; x.fillRect(hx + 20, hy - hh * 0.5, 14, 22); }
+    W4.fade(x, 0, 300, 620, 800, '#6a6c88', lit ? 0.18 : 0.3);
+});
+HL.ipyPose = (() => {
+    const run = d => { const gt = HL.gait(d, { stride: 600, duty: 0.34, lift: 110, dir: 1 });
+        return { fd: 1, yaw: 0.22, lean: 0.26, bend: 0.12, hipY: -420 + 18 * gt.bob, legL: gt.legL, legR: gt.legR, shrug: 0.4,
+            armL: { w: [-20, -960], hand: 'grip', bend: 1, front: true }, armR: { w: [120, -950], hand: 'grip', bend: -1 },
+            head: { ex: { yaw: 0.25, pitch: 0.12, wide: 0.6, browUp: 0.7, browIn: 1, squint: 0.3, jaw: 0.25, press: 0 } } }; };
+    const arrive = { fd: 1, yaw: 0.25, lean: 0.16, bend: 0.1, hipY: -436, legL: { f: [-70, 0], bend: 1 }, legR: { f: [80, 0], bend: -1 }, shrug: 0.35,
+        armL: { w: [-10, -960], hand: 'grip', bend: 1, front: true }, armR: { w: [130, -950], hand: 'grip', bend: -1 }, head: { ex: { yaw: 0.3, pitch: 0.05, wide: 0.6, browUp: 0.8, browIn: 1, jaw: 0.3 } } };
+    const flinch = Object.assign({}, arrive, { lean: 0.34, bend: 0.3, hipY: -404, shrug: 0.9, armL: { w: [10, -860], hand: 'grip', bend: 1, front: true }, armR: { w: [140, -850], hand: 'grip', bend: -1 },
+        head: { ex: { yaw: 0.2, pitch: 0.35, squint: 0.9, browIn: 1, browDown: 0.4, jaw: 0.2, press: 0.4 } } });
+    const shield = { fd: 1, yaw: 0.35, lean: 0.4, bend: 0.32, hipY: -418, legL: { f: [-120, 0], bend: 1 }, legR: { f: [70, 0], bend: -1 }, shrug: 0.7,
+        armL: { w: [130, -900], hand: 'grip', bend: 1, front: true }, armR: { w: [260, -880], hand: 'grip', bend: -1 }, head: { ex: { yaw: 0.4, pitch: 0.28, squint: 0.5, browIn: 1, browUp: 0.5, jaw: 0.15 } } };
+    const look = Object.assign({}, shield, { lean: 0.3, bend: 0.22, twist: -0.3, head: { dx: -10, ex: { yaw: -0.55, pitch: -0.42, lookX: -0.5, lookY: -0.6, wide: 1, browUp: 1, browIn: 0.9, jaw: 0.42, press: 0 } } });
+    return t => t < 36.2 ? run(HL.H3.dist(t)) : HU.seq([[36.2, run(HL.H3.dist(36.2))], [36.24, arrive], [36.26, arrive], [36.33, flinch], [36.6, flinch], [36.82, shield], [37.12, shield], [37.26, look]], t);
+})();
+HL.H3.path = t => { const v = clamp((t - 35.62) / (36.24 - 35.62)), u = 1 - Math.pow(1 - v, 1.4); return [lerp(200, 600, u), lerp(1080, 1508, u), lerp(0.46, 0.84, u)]; };
+HL.H3.dist = t => { const v = clamp((t - 35.62) / (36.24 - 35.62)), u = 1 - Math.pow(1 - v, 1.4); return u * 1050 + (t < 35.62 ? (t - 35.62) * 1700 : 0); };
+HL.bakiPose = (() => {
+    const run = d => { const gt = HL.gait(d + 230, { stride: 470, duty: 0.34, lift: 90, dir: 1 });
+        return { fd: 1, yaw: 0.3, lean: 0.22, hipY: -424 * 0.78 + 14 * gt.bob, legL: gt.legL, legR: gt.legR,
+            armL: { w: K => P4.add(K.face.brow, [-10, -70]), hand: 'open', bend: 1, front: true }, armR: { w: [80 + 70 * gt.sw, -400], hand: 'fist', bend: -1 },
+            head: { ex: { yaw: 0.3, pitch: 0.2, wide: 0.9, browUp: 1, browIn: 1, squint: 0.4, jaw: 0.35 } } }; };
+    const cower = { fd: 1, yaw: 0.25, lean: 0.2, bend: 0.25, hipY: -320, legL: { f: [-40, 0], bend: 1 }, legR: { f: [50, 0], bend: -1 }, shrug: 0.9,
+        armL: { w: K => P4.add(K.face.brow, [-30, -60]), hand: 'open', bend: 1, front: true }, armR: { w: K => P4.add(K.face.brow, [60, -50]), hand: 'open', bend: -1, front: true },
+        head: { ex: { yaw: 0.2, pitch: 0.4, squint: 1, browIn: 1, browUp: 0.6, jaw: 0.3 } } };
+    const pulled = { fd: 1, yaw: 0.3, lean: 0.3, bend: 0.1, hipY: -330, legL: { f: [-70, 0], bend: 1 }, legR: { f: [60, 0], bend: -1 }, shrug: 0.5,
+        armL: { w: [140, -560], hand: 'open', bend: 1, front: true }, armR: { w: K => P4.add(K.face.brow, [60, -40]), hand: 'open', bend: -1, front: true },
+        head: { ex: { yaw: 0.35, pitch: 0.15, wide: 1, browUp: 1, browIn: 1, jaw: 0.4 } } };
+    const cling = { fd: 1, yaw: 0.4, lean: 0.12, bend: 0.08, hipY: -336, legL: { f: [-30, 0], bend: 1 }, legR: { f: [40, 0], bend: -1 }, shrug: 0.6,
+        armL: { w: [150, -470], hand: 'grip', bend: 1, front: true }, armR: { w: [170, -450], hand: 'grip', bend: -1 },
+        head: { ex: { yaw: -0.1, pitch: -0.2, lookX: -0.4, lookY: -0.5, wide: 1, browUp: 1, browIn: 1, jaw: 0.3 } } };
+    return t => t < 36.2 ? run(HL.H3.dist(t)) : HU.seq([[36.2, run(HL.H3.dist(36.2))], [36.27, cower], [36.6, cower], [36.8, pulled], [37.05, cling]], t);
+})();
+HL.H3.bakiAt = t => { const [x, y, s] = HL.H3.path(t + 0.03), k = smooth(clamp((t - 36.716) / 0.35)); return [x + 86 * s + k * 120, y + 6 + k * (1500 - y - 6), s * 1.02]; };
+HL.nebetPose = (bakiSh) => {
+    const call = { fd: -1, yaw: -0.3, lean: 0.12, hipY: -440, legL: { f: [-50, 0] }, legR: { f: [60, 0] },
+        armL: { w: [-260, -760], hand: 'open', bend: 1, front: true, ha: -0.3 }, armR: { w: [110, -720], hand: 'grip', bend: -1 },
+        head: { ex: { yaw: -0.36, pitch: -0.05, wide: 0.9, browUp: 1, browIn: 1, jaw: 0.5 } } };
+    const call2 = Object.assign({}, call, { armL: { w: [-250, -820], hand: 'open', bend: 1, front: true, ha: 0.1 }, head: { ex: { yaw: -0.38, wide: 0.9, browUp: 1, browIn: 1, jaw: 0.25 } } });
+    const flinch = Object.assign({}, call, { lean: -0.05, shrug: 0.8, armL: { w: K => P4.add(K.face.mouth, [-10, 50]), hand: 'cover', bend: 1, front: true }, head: { ex: { yaw: -0.3, squint: 0.8, browIn: 1, browUp: 0.7, jaw: 0.3, pitch: 0.15 } } });
+    const reach = Object.assign({}, call, { lean: 0.3, bend: 0.12, legL: { f: [-140, 0] }, armL: { w: K => bakiSh(K), hand: 'open', bend: 1, front: true, pin: true }, head: { ex: { yaw: -0.4, pitch: 0.2, wide: 1, browUp: 1, browIn: 1, jaw: 0.35, lookY: 0.3 } } });
+    const grab = Object.assign({}, reach, { lean: -0.08, x: 30, armL: { w: K => bakiSh(K), hand: 'grip', bend: 1, front: true, pin: true }, armR: { w: K => bakiSh(K, 1), hand: 'grip', bend: -1, front: true, pin: true }, head: { ex: { yaw: -0.3, pitch: 0.25, browUp: 0.8, browIn: 1, jaw: 0.2, lookY: 0.4 } } });
+    const hold = Object.assign({}, grab, { lean: -0.02, x: 34, head: { ex: { yaw: -0.5, pitch: -0.3, lookX: -0.6, lookY: -0.6, wide: 1, browUp: 1, browIn: 1, jaw: 0.4 } } });
+    return t => HU.seq([[35.82, call], [36.0, call2], [36.12, call], [36.25, call2], [36.29, flinch], [36.45, flinch], [36.6, reach], [36.716, grab], [37.12, grab], [37.24, hold]], t);
+};
+HL.shotH3 = function (ctx, t, lt, dur) {
+    const S = HL.H3, B = S.B, { LT, fl, side } = HL.lightOf(B, t, { side0: -0.6, rim0: '#ffb070' }), flAll = HL.flashAt(B, t);
+    const wind = HL.wind(t), g = clamp((wind - 0.2) / 0.15, 0.4, 1.5);
+    const z = 1.0 + 0.03 * smooth(clamp(lt / dur)), panx = lerp(50, -20, smooth(clamp(lt / 0.8))), cx = 640, cy = 1100;
+    const cam = () => { ctx.translate(cx + panx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); };
+    ctx.save(); cam();
+    HL.sky(ctx, t, lt + 3.6, B, { y1: 1100, hy: -120, ly: 160, lx: -560 });
+    for (const e of B) HL.bolt(ctx, e, t, 'h3');
+    ctx.drawImage(HL.palace(0), 0, 0); if (flAll > 0.02) { ctx.globalAlpha = clamp(flAll); ctx.drawImage(HL.palace(1), 0, 0); ctx.globalAlpha = 1; }
+    // a roof burning at the far end of the street
+    const jobs = [];
+    for (let i = 0; i < 5; i++) { const fx = 300 + i * 26; HL.flame(ctx, fx, 662, 26, 70 + 30 * hash(i), t, 300 + i, 0.9, wind * 1.5); }
+    HL.smoke(ctx, 340, 640, t, 61, { t0: 30, n: 8, rise: 520, drift: 420, r: 50, a: 0.5, rate: 0.7, c: '#3a3236', fire: 1.2 }); jobs.push([340, 640, 420, 0.5]);
+    HL.hail(ctx, t, { t0: 35.0, n: 70, P: 0.8, z0: 0, z1: 0.3, yTop: -60, ground: (zz) => lerp(1040, 1200, zz / 0.3), r: zz => lerp(2, 5, zz / 0.3), v: 2200, wind: 0.32, seed: 51, x0: -100, x1: 600, A: 0.85, restFor: 0.3 });
+    ctx.drawImage(HL.door(), -40, 0);
+    HL.pile(ctx, t, 35.4, 37.7, 260, 53, j => { const zz = hash(j * 1.9 + 0.4); return [lerp(-40, 580, hash(j * 2.3 + 0.1)), lerp(1050, 1920, zz), zz]; }, { r: zz => lerp(2.5, 10, zz) });
+    // the jar on the step until a stone bursts it on the clap
+    if (t < S.JAR) W4.jar(ctx, S.jar[0], S.jar[1], 1.25, LT.Lw, { c: '#b46a3e', band: 'rgba(40,70,100,0.7)' });
+    else { ctx.save(); ctx.fillStyle = '#8a4a2a'; for (let k = 0; k < 6; k++) { const a = -0.5 + k * 0.62, d = 30 + k * 7; ctx.save(); ctx.translate(S.jar[0] + Math.cos(a) * d, S.jar[1] - 4 + Math.sin(a) * 5); ctx.rotate(a + k); ctx.beginPath(); ctx.moveTo(-16, -5); ctx.lineTo(18, -9); ctx.lineTo(12, 9); ctx.lineTo(-14, 7); ctx.fill(); ctx.restore(); } ctx.restore();
+        ctx.fillStyle = `rgba(60,80,110,${0.5 * clamp((t - S.JAR) / 0.2)})`; ctx.beginPath(); ctx.ellipse(S.jar[0] + 20, S.jar[1] + 6, 70 * clamp((t - S.JAR) / 0.3) + 10, 10, 0, 0, TAU); ctx.fill(); }
+    // the family: Nebet in the doorway, Baki, Ipy (nearest); hands that touch share one point
+    const [Fc, fx] = QT.layer('HL_h3f', ctx);
+    const ip = HL.H3.path(t), bk = S.bakiAt(t), nx = 850, ny = 1504, ns = 0.84;
+    const Pb = C4.baki, bfn = HL.bakiPose, bl = LIVE.pose(bfn, t, { seed: (Pb.seed || 1) * 0.13, P: Pb }).pose, KB = HU.skel(Pb, HU.pose(bl), t);
+    const bShScr = k => { const p = k ? KB.S.shR : KB.S.shL; return [bk[0] + p[0] * bk[2], bk[1] + p[1] * bk[2]]; };
+    const bakiSh = (K, k) => { const q = bShScr(k); return [(q[0] - nx) / ns + (k ? 10 : -10), (q[1] - ny) / ns + 20]; };
+    const look = { wind: 0.6 * g, live: {} };
+    HU.drawLive(fx, nx, ny, ns, C4.nebet, HL.nebetPose(bakiSh), LT.Lt, t, Object.assign({ L: LT.L }, look, { live: { seed: 3.1 } }));
+    HU.drawLive(fx, bk[0], bk[1], bk[2], Pb, bfn, LT.Lt, t, Object.assign({ L: LT.L }, look, { live: { seed: 2.7 } }));
+    let bask = null;
+    HU.drawLive(fx, ip[0], ip[1], ip[2], C4.ipy, HL.ipyPose, LT.Lt, t, Object.assign({ L: LT.L }, look, { live: { seed: 1.9 }, props: (c, K, arms, st) => {
+        if (st !== 'front') return; const a = arms.L.Wr, b = arms.R.Wr, m = P4.v(a, b, 0.5), ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        c.save(); c.translate(m[0], m[1] - 10); c.rotate(ang + Math.PI); W4.basket(c, 0, 0, 2.3, LT.Lw, 15, { c: '#a8804a' }); c.restore();
+        const q = c.getTransform().transformPoint(new DOMPoint(m[0], m[1] - 40)); bask = [q.x, q.y]; } }));
+    QT.shadow(ctx, Fc, 1508, { a: 0.3 + 0.35 * fl, k: 0.12, skew: -side * 0.8, blur: 5, c: 'rgb(40,28,40)' });
+    for (const [x, y, s] of [[ip[0], ip[1], ip[2]], [bk[0], bk[1], bk[2]], [nx, ny, ns]]) P4.contact(ctx, x, y + 2, 120 * s, 14 * s, 0.45);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Fc, 0, 0); ctx.restore();
+    // stones that strike the basket burst and fly off it
+    if (bask) for (const [th, dx, sd] of [[35.95, -20, 1], [36.18, 30, 2], [36.52, 0, 3], [36.85, -40, 4], [37.02, 50, 5], [37.36, 10, 6], [37.5, -30, 7]]) {
+        const d = t - th; if (d < -0.06 || d > 0.6) continue;
+        if (d < 0) { const sp = 3800, p = [bask[0] + dx + 0.32 * sp * d, bask[1] + sp * d]; HL.drawStone(ctx, p, P4.nrm([0.32, 1]), sp * 0.016, 11, sd, sd, 1); continue; }
+        if (d < 0.08) glow(ctx, bask[0] + dx, bask[1], 60, '#eef4ff', 0.7 * (1 - d / 0.08), 'lighter');
+        for (let j = 0; j < 3; j++) { const vx = (j - 1) * 160 + 140, vy = -380 - j * 90, p = [bask[0] + dx + vx * d, bask[1] + vy * d + 1500 * d * d]; HL.groundStone(ctx, p[0], p[1], j ? 5 : 9, sd + j, 0, clamp(1 - d / 0.6)); }
+    }
+    ST4.impact(ctx, t, S.JAR, S.jar[0], S.jar[1] - 70, 1.4, { frag: [['#eef6ff', 10], ['#b46a3e', 16]], seed: 9, floor: 1540, wind: 0.3 });
+    HL.hail(ctx, t, { t0: 35.0, n: 110, P: 0.75, z0: 0.3, z1: 0.8, yTop: -60, ground: (zz) => lerp(1200, 1900, (zz - 0.3) / 0.5), r: zz => lerp(4, 12, (zz - 0.3) / 0.5), v: zz => lerp(2600, 3600, zz), wind: 0.32, seed: 57, x0: -100, x1: 640, shatter: 0.35, dust: '150,140,120', restFor: 0.6 });
+    ctx.restore();
+    ST4.grade(ctx, 0.55, flAll, { c: '#4a5480', top: 0.18 });
+    ctx.save(); cam();
+    // the lamp inside throws warm light out over the step and the family's backs
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, 880, 1000, 0, 700, [[0, 'rgba(255,160,80,0.42)'], [0.55, 'rgba(255,140,70,0.14)'], [1, 'rgba(255,140,70,0)']]); ctx.fillRect(180, 300, 1400, 1400); ctx.restore();
+    HL.light(ctx, jobs.map(j => [j[0], j[1], j[2], j[3], '#ff7a2a']), 0.8);
+    HL.curtain(ctx, t, 0, 1920, 0.14, { s: 1.3, v: 2700, wind: 0.32 });
+    HL.hail(ctx, t, { t0: 35.0, n: 22, P: 0.7, z0: 0.8, z1: 1, yTop: -160, ground: () => 2060, r: zz => lerp(16, 28, (zz - 0.8) / 0.2), v: zz => lerp(3600, 4500, zz), wind: 0.32, seed: 59, A: 0.95, fl: flAll, shutter: 0.016, x0: -200, x1: 700 });
+    ctx.restore();
+    HL.flashWash(ctx, B, t, { R: 1400 });
+};
+F5.shot(HL.T.h3, HL.T.h4, HL.shotH3, HL.POST);
+
+// ================================================================ reduced-resolution figure layers
+// A painted figure costs in proportion to its device area (every part runs its blur passes over the figure's box), so
+// the figures of this sequence are painted into a layer at a fraction f of full resolution and laid on the frame
+// scaled up (at f = 0.75 the difference is a hair of softness on the ink lines; the cost is about halved). The same
+// small layer gives the cast shadow cheaply. Background figures go lower, with a touch of blur (depth of field).
+HL.flayer = function (key, ctx, f) {
+    const c = pooled('HL_fl' + key, Math.ceil(W * f), Math.ceil(H * f)), x = c.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, c.width, c.height);
+    const m = ctx.getTransform(); x.setTransform(m.a * f, m.b * f, m.c * f, m.d * f, m.e * f, m.f * f);
+    return [c, x];
+};
+HL.flayerDraw = function (ctx, c, f, blur = 0, a = 1) {
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = a; if (blur) ctx.filter = `blur(${blur}px)`;
+    ctx.drawImage(c, 0, 0, c.width, c.height, 0, 0, c.width / f, c.height / f); ctx.restore();
+};
+// the layer's silhouette thrown on the ground line gy (screen): flattened by k, sheared by skew (+ = to the right)
+HL.shadow = function (ctx, c, f, gy, o = {}) {
+    const s = pooled('HL_shT', c.width, c.height), sx = s.getContext('2d');
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over'; sx.globalAlpha = 1; sx.clearRect(0, 0, s.width, s.height);
+    sx.drawImage(c, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = o.c || 'rgb(40,30,50)'; sx.fillRect(0, 0, s.width, s.height); sx.globalCompositeOperation = 'source-over';
+    const k = o.k ?? 0.2, sk = o.skew ?? 0.8;
+    ctx.save(); ctx.setTransform(1 / f, 0, -sk / f, -k / f, sk * gy, gy + k * gy); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = o.a ?? 0.5; ctx.filter = `blur(${(o.blur ?? 4) * f}px)`;
+    if (o.clip) { ctx.beginPath(); ctx.rect(0, 0, s.width, gy * f); ctx.clip(); }
+    ctx.drawImage(s, 0, 0); ctx.restore();
+};
+
+// ================================================================ H4 · Pharaoh at the window of his palace (37.612-39.403)
+HL.H4 = {
+    B: [{ t: 37.62, a: [180, 140], b: [120, 700], seed: 951, k: 0.55, w: 0.7, branches: 3, side: -1, dx: 200, dy: 300, dr: 700, noFoot: true },
+        { t: 38.060, a: [380, 120], b: [330, 980], seed: 957, k: 0.6, w: 0.8, branches: 4, side: -1, dx: 360, dy: 300, dr: 800 },
+        { t: 38.508, a: [250, 100], b: [300, 1180], seed: 963, k: 1.3, w: 1.7, branches: 7, side: -1, dx: 280, dy: 300, dr: 1100 },
+        { t: 39.15, a: [100, 160], b: [60, 620], seed: 969, k: 0.4, w: 0.6, branches: 2, side: -1, dx: 100, dy: 300, dr: 600, noFoot: true }],
+    open: [70, 470, 150, 1386],   // x0, x1, y0, y1 of the opening (between the columns)
+    PX: 700, PY: 1790, PS: 1.3,
+};
+// the city far below the palace: flat roofs, palms, the river, under the storm (cached)
+HL.h4city = () => W4.cache('HL_h4city', 560, 700, (x) => {
+    const Lw = W4.light([0.5, 0.8], 'rgba(220,224,255,0.3)', 'rgba(30,30,60,0.55)');
+    x.translate(0, -800);
+    x.fillStyle = '#5e6080'; x.beginPath(); x.moveTo(0, 1000); for (let i = 0; i <= 12; i++) x.lineTo(i * 50, 980 - 20 * Math.sin(i * 0.8) - 12 * Math.sin(i * 2.2)); x.lineTo(560, 1000); x.fill();
+    x.fillStyle = 'rgba(190,196,220,0.55)'; x.fillRect(0, 1000, 560, 10);
+    for (let row = 0; row < 7; row++) {
+        const y = 1020 + row * row * 9 + row * 22, sc = 0.25 + row * 0.12;
+        for (let i = 0; i < 16; i++) { const hx = -20 + i * 40 * sc * 2.2 + (row % 2) * 24 + hash(i + row * 7) * 20, hw = 50 * sc * (1 + hash(i * 3.1 + row)), hh = 30 * sc * (1 + hash(i * 1.7 + row * 3)); if (hx > 600) break;
+            x.fillStyle = HL.hex(mix(W4.PLASTER[(i + row) % W4.PLASTER.length], '#5a5a78', 0.35 - row * 0.03)); x.fillRect(hx, y - hh, hw, hh + 40); x.fillStyle = 'rgba(30,24,30,0.35)'; x.fillRect(hx, y - hh, hw, 4 * sc); x.fillStyle = 'rgba(20,14,16,0.6)'; x.fillRect(hx + hw * 0.4, y - hh * 0.5, 6 * sc, 9 * sc); }
+        if (row % 2) for (let i = 0; i < 5; i++) W4.palm(x, 40 + i * 120 + hash(i * 9 + row) * 50, y + 4, 0.08 + row * 0.03, 600 + i + row * 10, 0, { L: Lw, noDates: true, frond: '#45564c', trunk: '#5a5664', lean: 0.3 });
+    }
+    W4.fade(x, 0, 900, 560, 200, '#8a8caa', 0.3);
+});
+// the loggia: the painted hall on the right, two papyrus columns framing the opening, the parapet and terrace outside,
+// the polished floor; the opening itself is left clear for the storm (cached)
+HL.loggia = () => W4.cache('HL_loggia', W, H, (x) => {
+    const Lw = W4.light([-0.6, 0.8], 'rgba(255,200,140,0.25)', 'rgba(10,8,20,0.7)'), [o0, o1, oy0, oy1] = HL.H4.open;
+    // the terrace beyond the opening and its parapet
+    x.fillStyle = lg(x, 0, oy1 + 50, 0, 1560, [[0, '#6a6278'], [1, '#4a4458']]); x.fillRect(o0 - 40, oy1 + 50, o1 - o0 + 80, 1560 - oy1 - 50);
+    P4.paint(x, [o0 - 40, oy1 - 20, o1 + 40, oy1 + 70], [P4.poly([[o0 - 30, oy1 + 60], [o0 - 30, oy1], [o1 + 30, oy1], [o1 + 30, oy1 + 60]])], '#b8a888', W4.look(Lw, { tex: 'plaster', texA: 0.5, core: 0.6 }), a => { a.fillStyle = 'rgba(40,30,40,0.5)'; for (let i = 0; i < 9; i++) a.fillRect(o0 + i * 50, oy1 + 14, 22, 40); a.fillStyle = 'rgba(255,240,220,0.4)'; a.fillRect(o0 - 30, oy1, o1 - o0 + 60, 5); });
+    // the hall: dark plaster painted with columns of glyphs and a frieze; the lintel over the opening with the winged sun
+    const wallPath = new Path2D(); wallPath.rect(0, 0, W, 1580); wallPath.rect(o0, oy0, o1 - o0, oy1 + 60 - oy0 + (1560 - oy1 - 60));
+    x.save(); x.clip(wallPath, 'evenodd');
+    x.fillStyle = lg(x, 520, 0, W, 0, [[0, '#4a3a34'], [1, '#2e2424']]); x.fillRect(0, 0, W, 1580);
+    P4.texAtop(x, 'plaster', 0.5, 'overlay', 1.2);
+    x.fillStyle = '#c8a860'; x.fillRect(560, 230, 520, 10);
+    for (let i = 0; i < 6; i++) QT.glyphColumn(x, 620 + i * 80, 260, 1180, 970 + i, 1.15);
+    x.fillStyle = 'rgba(20,14,18,0.45)'; x.fillRect(560, 230, 520, 1000);
+    QT.khekher(x, 520, W, 150, 70);
+    x.fillStyle = '#1c2448'; x.fillRect(0, 0, W, 60); for (let i = 0; i < 26; i++) { x.fillStyle = '#c8a04a'; x.beginPath(); x.arc(20 + i * 42, 20 + (i % 2) * 18, 4, 0, TAU); x.fill(); }
+    x.fillStyle = '#3a2e2e'; x.fillRect(0, 60, W, 90);
+    QT.wingedSun(x, (o0 + o1) / 2, 105, 420);
+    x.restore();
+    // the columns framing the opening
+    QT.papyrusColumn(x, o0 - 6, oy0 - 10, 1580, 50, Lw, 1); QT.papyrusColumn(x, o1 + 30, oy0 - 10, 1580, 56, Lw, 2);
+    // the floor: polished dark stone receding to the wall, faint joints
+    x.fillStyle = lg(x, 0, 1560, 0, H, [[0, '#3a3034'], [1, '#1a1418']]); x.fillRect(0, 1560, W, H - 1560);
+    x.strokeStyle = 'rgba(120,100,90,0.25)'; x.lineWidth = 2; for (let i = 0; i < 6; i++) { const y = 1580 + i * i * 14 + i * 20; x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); }
+    for (let i = -6; i < 12; i++) { x.beginPath(); x.moveTo(540 + i * 60, 1560); x.lineTo(540 + i * 160, H); x.stroke(); }
+    // the lamp stand on the right in the hall
+    QT.lampStand(x, 1000, 1640, 620, Lw);
+});
+HL.pharaohPose = (() => {
+    const T = HL.H4, colW = [(T.open[1] + 72 - T.PX) / T.PS, (1060 - T.PY) / T.PS];
+    const base = { fd: -1, legL: { f: [-70, 0], bend: -1 }, legR: { f: [60, 0], bend: -1 } };
+    const P = o => Object.assign({}, base, o);
+    const sternum = K => P4.add(P4.v(K.S.shL, K.S.shR, 0.5), [0, 80]);
+    const stare = P({ yaw: -0.36, lean: 0.07, shrug: 0.25, armL: { w: colW, hand: 'grip', bend: 1, front: true, ha: -0.4 }, armR: { w: [60, -380], hand: 'claw', bend: -1 },
+        head: { ex: { yaw: -0.4, pitch: -0.08, lookX: -0.35, lookY: -0.15, wide: 0.75, browUp: 0.7, browIn: 0.8, jaw: 0.14, press: 0.1 } } });
+    const flick = P(Object.assign({}, stare, { shrug: 0.5, head: { ex: { yaw: -0.36, pitch: 0.06, squint: 0.7, browIn: 1, browDown: 0.3, jaw: 0.1, press: 0.5 } } }));
+    const recoil = P({ x: 46, yaw: -0.28, lean: -0.15, bend: -0.06, hipY: -436, shrug: 0.7, legL: { f: [-20, 0], bend: -1 }, legR: { f: [90, 0], bend: -1 },
+        armL: { w: [-140, -640], hand: 'open', bend: 1, front: true, ha: 0.3 }, armR: { w: sternum, hand: 'cover', bend: -1, front: true, ha: -0.5 },
+        head: { ex: { yaw: -0.26, pitch: -0.14, lookX: -0.4, lookY: -0.1, wide: 1.2, browUp: 1, browIn: 0.9, jaw: 0.55 } } });
+    const turn = P({ x: 40, yaw: 0.12, lean: -0.03, hipY: -440, shrug: 0.45, legL: { f: [-30, 0], bend: -1 }, legR: { f: [80, 0], bend: -1 },
+        armL: { w: [-70, -430], hand: 'relax', bend: 1 }, armR: { w: sternum, hand: 'cover', bend: -1, front: true, ha: -0.5 },
+        head: { ex: { yaw: 0.26, pitch: 0.06, lookX: 0.3, lookY: 0.08, wide: 0.6, browUp: 1, browIn: 1, jaw: 0.2, tear: 0.4 } } });
+    const say = [[38.98, 0.34], [39.05, 0.08], [39.11, 0.3], [39.18, 0.12], [39.25, 0.36], [39.33, 0.06]];
+    return t => {
+        const p = HU.seq([[37.4, stare], [38.04, stare], [38.08, flick], [38.22, stare], [38.49, stare], [38.6, recoil], [38.93, recoil], [39.16, turn]], t);
+        if (t > 38.95) { let j = 0.2; for (let i = 0; i < say.length - 1; i++) if (t >= say[i][0] && t < say[i + 1][0]) j = lerp(say[i][1], say[i + 1][1], smooth((t - say[i][0]) / (say[i + 1][0] - say[i][0]))); if (t >= say[say.length - 1][0]) j = 0.06; p.head = Object.assign({}, p.head, { ex: Object.assign({}, p.head.ex, { jaw: j }) }); }
+        return p;
+    };
+})();
+HL.servantPose = t => HU.seq([[37.4, { fd: 1, yaw: 0.2, lean: -0.1, bend: 0.2, hipY: -400, shrug: 0.8, legL: { f: [-70, 0] }, legR: { f: [50, 0] }, armL: { w: [-30, -640], hand: 'grip', bend: 1, front: true }, armR: { w: [110, -560], hand: 'open', bend: -1, front: true }, head: { ex: { yaw: 0.1, pitch: 0.3, wide: 1, browUp: 1, browIn: 1, jaw: 0.2 } } }],
+    [38.5, { fd: 1, yaw: 0.2, lean: -0.1, bend: 0.2, hipY: -400, shrug: 0.8, legL: { f: [-70, 0] }, legR: { f: [50, 0] }, armL: { w: [-30, -640], hand: 'grip', bend: 1, front: true }, armR: { w: [110, -560], hand: 'open', bend: -1, front: true }, head: { ex: { yaw: 0.1, pitch: 0.3, wide: 1, browUp: 1, browIn: 1, jaw: 0.2 } } }],
+    [38.62, { fd: 1, yaw: 0.3, lean: -0.2, bend: 0.35, hipY: -360, shrug: 1, legL: { f: [-90, 0] }, legR: { f: [40, 0] }, armL: { w: [-10, -600], hand: 'grip', bend: 1, front: true }, armR: { w: K => P4.add(K.face.brow, [40, -30]), hand: 'open', bend: -1, front: true }, head: { ex: { yaw: 0.3, pitch: 0.45, squint: 1, browIn: 1, jaw: 0.3 } } }]], t);
+HL.shotH4 = function (ctx, t, lt, dur) {
+    const S = HL.H4, B = S.B, [o0, o1, oy0, oy1] = S.open, flAll = HL.flashAt(B, t), wind = HL.wind(t), g = clamp((wind - 0.2) / 0.15, 0.4, 1.5);
+    // the light: lamp-warm from the right in the dark, cold from the opening on every strike
+    const LT = QT.lit(lerp(0.55, -0.75, clamp(flAll * 1.5)), HL.hex(mix('#8a5a34', '#eef2ff', clamp(flAll))), '#0c0a14', HL.hex(mix('#ffa860', '#ffffff', clamp(flAll))), { rimK: 0.5 + 0.5 * flAll, rimA: 0.4 + 0.4 * flAll });
+    const z = 1.0 + 0.1 * smooth(clamp(lt / dur)), cx = S.PX - 20, cy = 700, shake = HL.hit([38.508], t, 0.08) * 4;
+    const cam = () => { ctx.translate(cx + noise1(t * 40, 5) * shake, cy + noise1(t * 40, 6) * shake); ctx.scale(z, z); ctx.translate(-cx, -cy); };
+    ctx.save(); cam();
+    // outside: the storm over the city, strikes, fires in the streets, hail streaming past the opening
+    ctx.save(); ctx.beginPath(); ctx.rect(o0 - 60, 0, o1 - o0 + 120, oy1 + 80); ctx.clip();
+    HL.sky(ctx, t, lt + 5.4, B, { y1: 1000, hy: -140, ly: 420, lx: -700, hx: -700 });
+    ctx.drawImage(HL.h4city(), o0 - 40, 800);
+    const jobs = [];
+    for (const [fx, fy, n, sd] of [[150, 1040, 4, 1], [380, 1110, 5, 2], [260, 1200, 3, 3]]) { for (let i = 0; i < n; i++) HL.flame(ctx, fx + i * 12, fy, 12, 34 + 20 * hash(i + sd), t, sd * 10 + i, 0.9, wind * 1.6); HL.smoke(ctx, fx + 20, fy - 10, t, 80 + sd, { t0: 30, n: 7, rise: 420, drift: 300, r: 34, a: 0.5, rate: 0.7, c: '#2e2628', fire: 1 }); jobs.push([fx + 20, fy - 10, 180, 0.4]); }
+    for (const e of B) HL.bolt(ctx, e, t, 'h4');
+    HL.veils(ctx, t, 300, oy1, 0.25, 9, { n: 6, wind: 0.32, c: '90,94,120' });
+    HL.hail(ctx, t, { t0: 36.8, n: 90, P: 0.85, z0: 0, z1: 0.5, yTop: -60, x0: o0 - 100, x1: o1 + 60, ground: (zz) => lerp(1040, 1300, zz / 0.5), r: zz => lerp(2, 6, zz / 0.5), v: zz => lerp(2000, 2800, zz), wind: 0.32, seed: 61, A: 0.85, restFor: 0.2 });
+    ctx.restore();
+    // the hall
+    ctx.drawImage(HL.loggia(), 0, 0);
+    // stones bounce on the parapet and the terrace, a few skitter in across the floor
+    HL.hail(ctx, t, { t0: 36.8, n: 46, P: 0.75, z0: 0.5, z1: 1, yTop: -60, x0: o0, x1: o1 + 20, ground: (zz, x) => zz < 0.62 ? oy1 + 2 : lerp(oy1 + 70, 1560, (zz - 0.62) / 0.38), r: zz => lerp(5, 10, zz), v: zz => lerp(2600, 3400, zz), wind: 0.32, seed: 63, shatter: 0.4, restFor: 0.6, A: 0.95 });
+    HL.pile(ctx, t, 36.9, 39.5, 60, 65, j => { const zz = hash(j * 2.1); return [lerp(o0, o1 + 20, hash(j * 3.3)), zz < 0.3 ? oy1 + 2 : lerp(oy1 + 66, 1555, zz), zz]; }, { r: zz => lerp(3, 7, zz) });
+    HL.pile(ctx, t, 37.0, 39.5, 24, 67, j => [lerp(500, 880, hash(j * 1.7)), lerp(1600, 1700, hash(j * 2.9)), 0.8], { r: () => 8 });
+    // the flash pours in through the opening: a cold patch on the floor and the wall, barred by the column shadows
+    if (flAll > 0.02) {
+        ctx.save(); ctx.globalCompositeOperation = 'screen';
+        const fl = clamp(flAll), sh = (x0, x1) => { ctx.beginPath(); ctx.moveTo(x0, 1560); ctx.lineTo(x1, 1560); ctx.lineTo(x1 + 700, H + 200); ctx.lineTo(x0 + 700, H + 200); ctx.closePath(); };
+        ctx.fillStyle = `rgba(170,184,255,${0.38 * fl})`; sh(o0 + 30, o1 - 10); ctx.fill();
+        ctx.fillStyle = rg(ctx, 760, 700, 0, 700, [[0, `rgba(160,170,255,${0.25 * fl})`], [1, 'rgba(160,170,255,0)']]); ctx.fillRect(520, 0, W, 1560);
+        ctx.restore();
+    }
+    // Pharaoh and, behind him in the dark, a servant with a lamp that gutters in the wind (soft: out of focus)
+    const [Sc, sx] = HL.flayer('s', ctx, 0.5);
+    let lampP = null;
+    HU.drawLive(sx, 960, 1640, 0.74, C4.servant, HL.servantPose, LT.Lt, t, { L: LT.L, live: { seed: 4.4 }, props: (c, K, arms, st) => { if (st !== 'front') return; const q = c.getTransform().transformPoint(new DOMPoint(arms.L.Wr[0], arms.L.Wr[1] - 20)); lampP = [q.x * 2, q.y * 2]; } });
+    HL.flayerDraw(ctx, Sc, 0.5, 2.2, 0.85);
+    if (lampP) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#8a6a3a'; ctx.beginPath(); ctx.ellipse(lampP[0], lampP[1] + 8, 22, 9, 0, 0, TAU); ctx.fill(); QT.lampFlame(ctx, lampP, t, 5, 0.9 - 0.3 * flAll, 0.9 + 0.5 * noise1(t * 5, 3), 1.5); ctx.restore(); }
+    const [Fc, fx] = HL.flayer('p', ctx, 0.8);
+    HU.drawLive(fx, S.PX, S.PY, S.PS, C4.pharaoh, HL.pharaohPose, LT.Lt, t, { L: LT.L, wind: 0.5 * g, live: { seed: 9.3, gazeAmt: 0.5 } });
+    HL.shadow(ctx, Fc, 0.8, S.PY, { a: 0.55 * clamp(flAll * 1.4), k: 0.1, skew: 1.6, blur: 5, c: 'rgb(20,16,40)' });
+    HL.flayerDraw(ctx, Fc, 0.8);
+    // a column's shadow falls across him with the near strike
+    { const f = ST4.strike(t, 38.508) * 1.2; if (f > 0.02) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(30,30,60,${0.55 * clamp(f)})`; ctx.beginPath(); ctx.moveTo(o1 + 110, 0); ctx.lineTo(o1 + 220, 0); ctx.lineTo(o1 + 820, H); ctx.lineTo(o1 + 700, H); ctx.closePath(); ctx.fill(); ctx.restore(); } }
+    // the linen curtain at the opening, blown in and snapping
+    { const N = 12, top = [o1 - 20, oy0 + 10], pts = [], pts2 = [];
+      for (let i = 0; i <= N; i++) { const u = i / N, bl = (90 + 260 * u) * (0.7 + 0.3 * g) + Math.sin(t * 9 - u * 5) * 40 * u + Math.sin(t * 17 - u * 9) * 14 * u;
+          pts.push([top[0] + bl * 0.9 + 20 * Math.sin(u * 3 + t * 4), top[1] + u * 1150]); pts2.push([top[0] + bl * 0.9 + 70 + 30 * u + 26 * Math.sin(u * 4 - t * 7), top[1] + u * 1150 - 10 * u]); }
+      const path = P4.path(pts.concat(pts2.reverse()), true, 0.3);
+      ctx.save(); ctx.globalAlpha = 0.72; ctx.fillStyle = lg(ctx, top[0], 0, top[0] + 400, 0, [[0, '#e8e0cc'], [1, '#b8b0a0']]); ctx.fill(path); ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(60,50,40,0.4)'; ctx.lineWidth = 2; ctx.stroke(path); ctx.restore(); }
+    ctx.restore();
+    ST4.grade(ctx, 0.42, flAll, { c: '#3a3c66', top: 0.1, flashC: false });
+    ctx.save(); cam();
+    HL.light(ctx, jobs.map(j => [j[0], j[1], j[2], j[3], '#ff7a2a']).concat(lampP ? [[lampP[0], lampP[1], 900, 0.55 * (1 - 0.3 * flAll), '#ffa050']] : []), 0.75);
+    HL.curtain(ctx, t, 0, oy1, 0.1, { s: 1.1, v: 2500, wind: 0.32 });
+    ctx.restore();
+    HL.flashWash(ctx, B, t, { R: 1300 });
+};
+F5.shot(HL.T.h4, HL.T.end, HL.shotH4, Object.assign({}, HL.POST, { vig: 0.62 }));

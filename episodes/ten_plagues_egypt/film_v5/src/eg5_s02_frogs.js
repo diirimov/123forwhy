@@ -36,18 +36,34 @@ FR.spr = function (view, vi, fi, ls) {
         const s = size / 130, ph = fi / FR.NF, V = FR.V[vi % FR.NV], o = { seed: vi * 13 + 5, shadow: false, throat: 0.3 + 0.35 * Math.sin(fi * 2.1 + vi), blink: 0, L: FR.LSET[ls].L, rim: FR.LSET[ls].rim };
         if (view === 'side') FROG.side(x, size * 0.62, size * 1.05, s, V, ph, fi * 0.37 + vi, o);
         else FROG.front(x, size * 0.8, size * 1.05, s, V, ph, fi * 0.37 + vi, o);
+        // the pale belly toned down toward the frog's own colour (the V4 front view read as a toy)
+        x.save(); x.globalCompositeOperation = 'source-atop';
+        const bx = view === 'side' ? size * 0.85 : size * 0.8, by = size * 0.98;
+        x.fillStyle = rg(x, bx, by, 0, size * 0.32, [[0, col(V.leg, 0.42)], [0.7, col(V.leg, 0.22)], [1, col(V.leg, 0)]]); x.fillRect(0, 0, size * 1.6, size * 1.3);
+        x.restore();
     });
 };
 // one cached frog: (x, y) = the point under the vent (side) or between the feet (front); s = scale of a 130-unit frog.
 // o: dir, rot (climbing), lift (screen px above its ground point, for the shadow), blur (px), alpha, shadowA, ls
-FR.draw = function (ctx, x, y, s, view, vi, ph, o = {}) {
+// the hop seen by an animator: the legs drive out (a short stretch), the frog tucks and pitches over in the air, the
+// forelegs reach for the ground, then the landing squash and settle. Returns [sprite phase, extra pitch (rad)].
+FR.air = function (ph) {
+    ph = ((ph % 1) + 1) % 1;
+    if (ph < 0.16 || ph >= 0.68) return [ph, 0];
+    const a = (ph - 0.16) / 0.52;
+    if (a < 0.24) return [lerp(0.16, 0.3, a / 0.24), -0.3 * smooth(a / 0.24)];
+    if (a < 0.8) return [0.77, lerp(-0.42, 0.22, smooth((a - 0.24) / 0.56))];
+    return [lerp(0.64, 0.68, (a - 0.8) / 0.2), 0.2 * (1 - (a - 0.8) / 0.2)];
+};
+FR.draw = function (ctx, x, y, s, view, vi, ph0, o = {}) {
+    const [ph, pr] = o.raw ? [ph0, 0] : FR.air(ph0);
     const size = FR.SZ, fi = Math.floor((((ph % 1) + 1) % 1) * FR.NF) % FR.NF, spr = FR.spr(view, vi, fi, o.ls || 'L');
-    const P = FROG.pose(ph), k = s * 130 / size, dir = o.dir || 1;
+    const P = FROG.pose(ph), k = s * 130 / size, dir = o.dir || 1, sx = o.sx || 1;
     if (o.shadow !== false) {
         const gy = y + (o.lift || 0), up = clamp((o.lift || 0) / (90 * s + 1));
         P4.contact(ctx, x + (view === 'side' ? 6 * s * dir : 0), gy + 1, (view === 'side' ? 62 : 68) * s * (1 - 0.35 * up) * (1 - P.lift / 50), 11 * s * (1 - 0.3 * up), (o.shadowA ?? 0.55) * (1 - 0.6 * up));
     }
-    ctx.save(); ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot); ctx.scale(k * dir, k);
+    ctx.save(); ctx.translate(x, y); const rr = (o.rot || 0) + (view === 'side' ? pr * dir * sx : 0); if (rr) ctx.rotate(rr); ctx.scale(k * dir * sx, k);
     if (o.alpha != null) ctx.globalAlpha = o.alpha;
     if (o.blur) ctx.filter = `blur(${o.blur / Math.max(0.2, k)}px)`;
     ctx.drawImage(spr, -(view === 'side' ? size * 0.62 : size * 0.8), -size * 1.05);
@@ -84,29 +100,36 @@ FR.journey = function (seed, S, o) {
         tt += hd + gap; pts.push(q); p = q;
         if (o.stop && o.stop(q)) break;
     }
-    return { pts, hops, vi: o.vi ?? Math.floor(r() * FR.NV), k: (o.k ?? 1) * (0.78 + r() * 0.44), dir0: r() < 0.5 ? -1 : 1, rot: (r() - 0.5) * 0.12, ph0: r() * 0.06, scale: o.scale, seed };
+    return { pts, hops, vi: o.vi ?? Math.floor(r() * FR.NV), k: (o.k ?? 1) * (0.78 + r() * 0.44), dir0: r() < 0.5 ? -1 : 1, rot: (r() - 0.5) * 0.12, ph0: r() * 0.06, scale: o.scale, seed, front: r() < (o.front ?? 0.28), sq: 0.55 + r() * 0.3 };
+};
+// how a frog moving by (dx, dy) on screen is seen: toward us = the front view (for some frogs) or a side view squashed
+// into a 3/4; across = a side view facing its way
+FR.view = function (f, dx, dy) {
+    const L = Math.hypot(dx, dy) || 1, dir = Math.abs(dx) > 1 ? Math.sign(dx) : f.dir0;
+    if (dy > 0 && Math.abs(dx) < dy * 0.5 && f.front) return { view: 'front', dir: 1, sx: 1 };
+    return { view: 'side', dir, sx: dy > 0 ? clamp(f.sq + 0.6 * Math.abs(dx) / L, 0.5, 1) : 1 };
 };
 FR.at = function (f, t) {
     const H = f.hops, P = f.pts;
-    if (!H.length || t < H[0].ta) return { x: P[0][0], y: P[0][1], gy: P[0][1], ph: f.ph0, dir: f.dir0, view: 'side', s: f.scale(P[0][1]) * f.k, air: false, before: true };
+    const mv = (i, extra) => { const a = P[i], b = P[i + 1], v = FR.view(f, b[0] - a[0], b[1] - a[1]); return Object.assign(v, extra); };
+    if (!H.length || t < H[0].ta) return mv(0, { x: P[0][0], y: P[0][1], gy: P[0][1], ph: 0.9 + f.ph0, s: f.scale(P[0][1]) * f.k, air: false, before: true, hop: -1 });
     for (let i = 0; i < H.length; i++) {
         const h = H[i], a = P[i], b = P[i + 1];
         if (t < h.ta + h.hd) {
-            const A = FROG.hopArc(t, h.ta, h.hd, a[0], a[1], b[0], b[1], h.h), dx = b[0] - a[0], dy = b[1] - a[1];
-            const view = dy > 0 && Math.abs(dx) < dy * 0.55 ? 'front' : 'side', gy = lerp(a[1], b[1], A.fu);
-            return { x: A.x, y: A.y, gy, ph: A.ph, dir: dx >= 0 ? 1 : -1, view, s: f.scale(gy) * f.k, air: A.ph > 0.16 && A.ph < 0.68, hop: i };
+            const A = FROG.hopArc(t, h.ta, h.hd, a[0], a[1], b[0], b[1], h.h), gy = lerp(a[1], b[1], A.fu);
+            return mv(i, { x: A.x, y: A.y, gy, ph: A.ph, s: f.scale(gy) * f.k, air: A.ph > 0.16 && A.ph < 0.68, hop: i, u: (t - h.ta) / h.hd });
         }
-        if (i + 1 < H.length && t < H[i + 1].ta) { const dx = b[0] - a[0], dy = b[1] - a[1]; return { x: b[0], y: b[1], gy: b[1], ph: 0.98, dir: dx >= 0 ? 1 : -1, view: dy > 0 && Math.abs(dx) < dy * 0.55 ? 'front' : 'side', s: f.scale(b[1]) * f.k, air: false }; }
+        if (i + 1 < H.length && t < H[i + 1].ta) return mv(i, { x: b[0], y: b[1], gy: b[1], ph: 0.98, s: f.scale(b[1]) * f.k, air: false, hop: i + 0.5 });
     }
-    const n = H.length, a = P[n - 1], b = P[n];
-    return { x: b[0], y: b[1], gy: b[1], ph: 0.98, dir: b[0] >= a[0] ? 1 : -1, view: 'side', s: f.scale(b[1]) * f.k, air: false, done: true };
+    const n = H.length, b = P[n];
+    return mv(n - 1, { x: b[0], y: b[1], gy: b[1], ph: 0.98, s: f.scale(b[1]) * f.k, air: false, done: true, hop: n });
 };
 // draw a list of journeys, depth sorted; o.clip(x,y) hides a frog; o.haze(gy) -> 0..1 tints far frogs (into a layer)
 FR.crowd = function (ctx, t, list, o = {}) {
     const vis = [];
     for (const f of list) { const p = FR.at(f, t); if (o.hideBefore && p.before) continue; if (p.y > H + 80 || p.x < -120 || p.x > W + 120) continue; if (o.skip && o.skip(p, f)) continue; vis.push([p, f]); }
     vis.sort((a, b) => a[0].gy - b[0].gy);
-    for (const [p, f] of vis) FR.draw(ctx, p.x, p.y, p.s, p.view, f.vi, p.ph, { dir: p.dir, rot: p.air ? 0 : f.rot, lift: p.gy - p.y, ls: o.ls, shadowA: o.shadowA, alpha: o.alpha, blur: o.blur ? o.blur(p) : 0 });
+    for (const [p, f] of vis) FR.draw(ctx, p.x, p.y, p.s, p.view, f.vi, p.ph, { dir: p.dir, sx: p.sx, rot: p.air ? 0 : f.rot, lift: p.gy - p.y, ls: o.ls, shadowA: o.shadowA, alpha: o.alpha, blur: o.blur ? o.blur(p) : 0 });
     return vis.length;
 };
 // splash where a frog leaves or enters water: a crown of droplets and a spreading ring (x, y water point, e = age)
@@ -154,7 +177,7 @@ FR.LQ = QT.lit(-0.55, '#ffe0b0', '#463848', '#fff2d8', { rimK: 0.8, rimA: 0.55 }
 FR.Q = { fh: 2640, f: 1257, lip: 1010, top: 934, op: [380, 700] };
 FR.qS = y => (y - 600) / 1150;                                       // a person's scale with the feet at y
 FR.qF = y => Math.max(0.04, (y - 600) * 0.00058);                    // a frog's scale on the street
-FR.wF = y => Math.max(0.03, (y - 600) * 0.00036);                    // a frog's scale on the water
+FR.wF = y => Math.max(0.03, (y - 600) * 0.00048);                    // a frog's scale on the water
 FR.qG = p => { const Z = FR.Q.fh / Math.max(1, p[1] - 600); return [(p[0] - 540) * Z / FR.Q.f, Z]; };
 FR.qP = (X, Z) => [540 + X * FR.Q.f / Z, 600 + FR.Q.fh / Z];
 FR.wG = p => { const Z = 5154 / Math.max(1, p[1] - 600); return [(p[0] - 540) * Z / FR.Q.f, Z]; };
@@ -165,6 +188,20 @@ FR.qHgt = (p, q, r) => 0.075 * (Math.max(p[1], q[1]) - 600) * (0.75 + r() * 0.5)
 FR.wNext = (p, i, r, len, a) => { const [X, Z] = FR.wG(p), L = 0.7 + r() * 0.9; return FR.wP(X + Math.cos(a) * L * 0.6, Math.max(7.2, Z - Math.sin(a) * L)); };
 FR.wHgt = (p, q, r) => 0.2 * (Math.max(p[1], q[1]) - 600) * (0.7 + r() * 0.6);
 
+// a Nile felucca: a dark plank hull, a mast, a long slanted yard and a great triangular sail (lit from the left)
+FR.felucca = function (x, bx, by, s, fl, Lw, refl) {
+    x.save(); x.translate(bx, by); x.scale(s * fl, refl ? -s * 0.8 : s);
+    if (refl) { x.globalAlpha = 0.28; x.filter = 'blur(1.5px)'; }
+    const sail = P4.path([[-6, -12], [120, -300], [138, -296], [104, -40], [60, -22]], true, 0.25);
+    x.fillStyle = lg(x, -10, -300, 140, 0, [[0, '#fff6e4'], [0.55, '#efe2c8'], [1, '#c8b8a0']]); x.fill(sail);
+    x.strokeStyle = 'rgba(120,100,80,0.45)'; x.lineWidth = 2.2; x.stroke(sail);
+    x.strokeStyle = 'rgba(150,130,110,0.4)'; x.lineWidth = 1.6; for (let i = 1; i < 5; i++) { x.beginPath(); x.moveTo(lerp(-6, 120, i / 5), lerp(-12, -300, i / 5)); x.lineTo(lerp(60, 104, i / 5) + 10, lerp(-22, -40, i / 5) - 6); x.stroke(); }
+    x.strokeStyle = '#4a3424'; x.lineWidth = 4; x.beginPath(); x.moveTo(-20, 8); x.lineTo(138, -300); x.stroke();
+    x.lineWidth = 5; x.beginPath(); x.moveTo(40, -4); x.lineTo(46, -200); x.stroke();
+    x.fillStyle = '#5a3e2a'; x.beginPath(); x.moveTo(-110, -10); x.quadraticCurveTo(-30, 18, 120, 2); x.lineTo(150, -16); x.quadraticCurveTo(20, 6, -120, -18); x.closePath(); x.fill();
+    x.fillStyle = 'rgba(255,230,190,0.5)'; x.fillRect(-100, -14, 200, 2.5);
+    x.restore();
+};
 FR.quayBG = function () {
     const LT = FR.LQ, Lw = LT.Lw;
     return W4.cache('FR_quay', W, H, (x) => {
@@ -205,6 +242,8 @@ FR.quayBG = function () {
             for (let i = 0; i < 260; i++) { const u = Math.pow(r(), 0.8), y = 624 + u * 392, len = (14 + r() * 50) * (0.3 + u * 2.4), xx = -40 + r() * (W + 80), th = 0.6 + u * 2.4;
                 x.strokeStyle = r() < 0.55 ? `rgba(244,236,212,${0.08 + 0.18 * (1 - u)})` : `rgba(36,46,36,${0.1 + 0.16 * u})`; x.lineWidth = th; x.beginPath(); x.moveTo(xx, y); x.quadraticCurveTo(xx + len / 2, y + (r() - 0.5) * 2 * th, xx + len, y); x.stroke(); }
         }
+        // two feluccas out on the river, their lateen sails catching the low sun, mirrored in the water
+        for (const [bx, by, bs, fl] of [[250, 688, 0.42, 1], [640, 664, 0.3, -1]]) { FR.felucca(x, bx, by, bs, fl, Lw, true); FR.felucca(x, bx, by, bs, fl, Lw, false); }
         // ---- the boat moored at the right of the landing: a papyrus skiff, its prow and stern above the wall, a mast
         {   const look = W4.look(Lw, { tex: 'wood', texA: 0.3, texS: 0.6, core: 0.5, coreBlur: 12, hi: 0.3 });
             const hull = P4.path([[770, 930], [790, 900], [760, 862], [744, 846], [756, 852], [800, 892], [900, 912], [1010, 906], [1060, 870], [1084, 822], [1094, 818], [1086, 860], [1070, 910], [1050, 934]], true, 0.4);
@@ -300,10 +339,10 @@ FR.POINT = { c: [[0.02, 0.04, 0.03], [1.45, 1.55, 1.05], [1.5, 1.6, 1.05], [1.45
 FR.F1 = (() => {
     const T = FR.T, Q = FR.Q, E = [], S = [], P = [], R = [];
     // E: frogs leaping out of the river in arcs toward the landing (splashes on every take-off and landing)
-    for (let i = 0; i < 52; i++) {
-        const r = rngFrom(500 + i * 7.3), u = Math.pow(r(), 0.75), y = lerp(712, 996, u);
+    for (let i = 0; i < 60; i++) {
+        const r = rngFrom(500 + i * 7.3), u = Math.pow(r(), 0.6), y = lerp(760, 996, u);
         let x = -10 + r() * 1100; if (y > 918 && (x < Q.op[0] + 10 || x > Q.op[1] - 10)) x = lerp(Q.op[0] + 14, Q.op[1] - 14, r());
-        const f = FR.journey(700 + i, [x, y], { t0: lerp(T.a - 1.4, T.f2 - 0.2, (i + r() * 0.8) / 52), n: 4, ang: Math.PI / 2 + (540 - x) / 900 * 0.6, wob: 0.5, next: FR.wNext, hgt: FR.wHgt, hd: 0.5, gap: 0.12, pause: 0.1, scale: FR.wF, k: 1.1 });
+        const f = FR.journey(700 + i, [x, y], { t0: lerp(T.a - 1.4, T.f2 - 0.2, (i + r() * 0.8) / 60), n: 4, ang: Math.PI / 2 + (540 - x) / 900 * 0.6, wob: 0.5, next: FR.wNext, hgt: FR.wHgt, hd: 0.5, gap: 0.12, pause: 0.1, scale: FR.wF, k: 1.1 });
         f.te = f.hops[0].ta - 0.35 - r() * 0.5; E.push(f);
     }
     // S: frogs cresting the lip of the landing and fanning out over the street
@@ -343,6 +382,10 @@ FR.river = function (ctx, t) {
     // far off: the surface boils (rings and droplets only, the frogs too small to see)
     for (let i = 0; i < 44; i++) { const r = rngFrom(300 + i * 2.1), p = 0.8 + r() * 0.7, ph = r() * p, x = r() * W, y = 640 + r() * 90, e = ((t + ph) % p) / p * 0.9;
         FR.splash(ctx, x, y, 0.06 + (y - 640) * 0.0016, e, i * 7 + Math.floor((t + ph) / p)); }
+    // under the wall and at the foot of the landing the water churns with frogs climbing out
+    for (let i = 0; i < 40; i++) { const r = rngFrom(380 + i * 1.3), p = 0.45 + r() * 0.5, ph = r() * p, inOp = i % 3 === 0;
+        const x = inOp ? lerp(Q.op[0] + 10, Q.op[1] - 10, r()) : r() * W, y = inOp ? lerp(930, 1000, r()) : lerp(880, 922, r()), e = ((t + ph) % p) / p * 0.8;
+        FR.splash(ctx, x, y, 0.1 + (y - 860) * 0.0022, e, 90 + i * 5 + Math.floor((t + ph) / p)); }
     // the emergers, in haze toward the far bank
     FR.hazeLayer(ctx, 'q_riv', lx => {
         for (const f of FR.F1.E) {
@@ -355,68 +398,87 @@ FR.river = function (ctx, t) {
             }
             const p = FR.at(f, t), s = FR.wF(p.gy) * f.k;
             if (p.y > 926 && (p.x < Q.op[0] || p.x > Q.op[1])) continue;
-            if (p.air) FR.draw(lx, p.x, p.y, s, p.view, f.vi, p.ph, { dir: p.dir, shadow: false });
+            if (p.air) FR.draw(lx, p.x, p.y, s, 'side', f.vi, p.ph, { dir: p.dir, sx: p.sx, shadow: false });
             else { let e = t - f.te; for (const h of H0) if (t >= h.ta + 0.7 * h.hd) e = t - (h.ta + 0.7 * h.hd); FR.eyesUp(lx, p.x, p.gy, s * 1.4, e, V); }
         }
-    }, '#c8c4aa', 0.18);
+    }, '#c8c4aa', 0.1);
     ctx.restore();
 };
 
 // ---------------------------------------------------------------- F1 people
 FR.CQ = {
-    man: C5.citizen(204, { female: false, child: false, elder: false }),
-    wom: C5.citizen(311, { female: true, child: false, elder: false, over: { hair: 'veil', veilCol: '#e8dcc4' } }),
+    man: C5.citizen(207, { female: false, child: false, elder: false, over: { hair: 'crop', kohl: 0.1, stubble: 0.35 } }),
+    wom: C5.citizen(318, { female: true, child: false, elder: false, over: { hair: 'bob', bobLen: 1.15, sash: '#a8322a', border: '#1f6a8a', collar: true, collarRows: 3, collarCols: [EG_TURQ, EG_GOLD, EG_CARN] } }),
     kid: C5.citizen(415, { female: false, child: true }),
-    old: C5.citizen(522, { female: false, child: false, elder: true, over: { hair: 'headcloth', hoodCol: '#e6dcc8', hoodStripe: null, cord: null } }),
+    old: C5.citizen(522, { female: false, child: false, elder: true, over: { hair: 'shaved', grey: 0.7, stubble: 0.5, kohl: 0 } }),
 };
-// the man on the left: watching the river, sees the wave coming, recoils on the clap (12.985), snatches his right foot up
-// as a frog hops under it (13.433), steps back and stares down in disgust
-FR.manPose = t => HU.seq([
-    [12.30, { fd: 1, yaw: 0.26, lean: 0.07, legL: { f: [-62, 0] }, legR: { f: [54, 0] }, armL: { w: [-60, -420], hand: 'relax' }, armR: { w: [170, -650], hand: 'open', bend: -1 }, head: { ex: { yaw: 0.36, pitch: -0.02, lookX: 0.55, lookY: 0.0, browUp: 0.6, browIn: 0.35, wide: 0.35, jaw: 0.18 } } }],
-    [12.78, { fd: 1, yaw: 0.26, lean: 0.03, legL: { f: [-62, 0] }, legR: { f: [54, 0] }, armL: { w: [-90, -470], hand: 'open' }, armR: { w: [130, -560], hand: 'open', bend: -1 }, head: { ex: { yaw: 0.3, pitch: 0.24, lookX: 0.35, lookY: 0.55, browUp: 0.85, browIn: 0.5, wide: 0.6, jaw: 0.28 } } }],
-    [12.973, { fd: 1, yaw: 0.22, lean: -0.17, x: -34, hipY: -424, shrug: 0.45, legL: { f: [-104, 0] }, legR: { f: [34, 0] }, armL: { w: [-30, -650], hand: 'spread', front: true }, armR: { w: [86, -668], hand: 'spread', front: true }, head: { ex: { yaw: 0.18, pitch: 0.3, roll: -0.08, lookX: 0.25, lookY: 0.65, browUp: 1, browIn: 0.7, wide: 1, jaw: 0.6 } } }],
-    [13.22, { fd: 1, yaw: 0.22, lean: -0.13, x: -40, hipY: -430, shrug: 0.3, legL: { f: [-104, 0] }, legR: { f: [34, 0] }, armL: { w: [-80, -610], hand: 'open', front: true }, armR: { w: [120, -606], hand: 'open', front: true }, head: { ex: { yaw: 0.24, pitch: 0.34, lookX: 0.3, lookY: 0.7, browUp: 0.8, browIn: 0.8, wide: 0.8, jaw: 0.42 } } }],
-    [13.421, { fd: 1, yaw: 0.2, lean: -0.07, x: -46, hipY: -446, shrug: 0.2, legL: { f: [-100, 0] }, legR: { f: [40, -150], bend: -1 }, armL: { w: [-200, -560], hand: 'spread' }, armR: { w: [176, -520], hand: 'spread' }, head: { ex: { yaw: 0.22, pitch: 0.4, lookX: 0.2, lookY: 0.85, browIn: 1, browUp: 0.35, frown: 0.6, press: 0.5, squint: 0.5, jaw: 0.18 } } }],
-    [13.64, { fd: 1, yaw: 0.2, lean: -0.08, x: -52, hipY: -444, legL: { f: [-100, 0] }, legR: { f: [10, -120], bend: -1 }, armL: { w: [-190, -540], hand: 'open' }, armR: { w: [160, -540], hand: 'open' }, head: { ex: { yaw: 0.22, pitch: 0.42, lookX: 0.15, lookY: 0.85, browIn: 1, browUp: 0.3, frown: 0.7, press: 0.6, squint: 0.55, jaw: 0.12 } } }],
-    [13.86, { fd: 1, yaw: 0.22, lean: -0.1, x: -70, hipY: -440, legL: { f: [-96, 0] }, legR: { f: [-30, 0] }, armL: { w: [-150, -500], hand: 'open' }, armR: { w: [130, -560], hand: 'open', front: true }, head: { ex: { yaw: 0.26, pitch: 0.38, lookX: 0.25, lookY: 0.8, browIn: 1, browUp: 0.4, frown: 0.7, press: 0.3, squint: 0.4, jaw: 0.3 } } }],
-], t);
-// the woman with the water jar: walking up from the river, stops short, startles on the clap (the jar wobbles), grabs her
-// dress at the thigh and hitches it up, lifts her front foot away from the frog at her feet
-FR.JAR = K => P4.add(K.face.brow, [6, -118]);
-FR.womPose = t => {
-    const jarH = K => P4.add(FR.JAR(K), [-34, -46]);
-    return HU.seq([
-        [12.30, { fd: -1, yaw: -0.28, lean: 0.04, x: -20, legL: { f: [-58, 0] }, legR: { f: [44, 0] }, armL: { w: jarH, hand: 'cup', bend: 1, front: true }, armR: { w: [96, -430], hand: 'relax' }, head: { ex: { yaw: -0.25, pitch: 0.05, lookX: -0.3, lookY: 0.15, browUp: 0.2 } } }],
-        [12.76, { fd: -1, yaw: -0.3, lean: 0.0, x: -6, legL: { f: [-48, 0] }, legR: { f: [48, 0] }, armL: { w: jarH, hand: 'cup', bend: 1, front: true }, armR: { w: [70, -500], hand: 'open' }, head: { ex: { yaw: -0.32, pitch: 0.28, lookX: -0.35, lookY: 0.6, browUp: 0.7, browIn: 0.4, wide: 0.5, jaw: 0.2 } } }],
-        [12.973, { fd: -1, yaw: -0.22, lean: -0.14, x: 22, hipY: -428, shrug: 0.5, legL: { f: [-40, -16] }, legR: { f: [58, 0] }, armL: { w: jarH, hand: 'grip', bend: 1, front: true }, armR: { w: [-18, -330], hand: 'grip', front: true }, head: { ex: { yaw: -0.26, pitch: 0.32, roll: 0.06, lookX: -0.45, lookY: 0.75, browUp: 1, browIn: 0.85, wide: 1, jaw: 0.55 } } }],
-        [13.25, { fd: -1, yaw: -0.22, lean: -0.12, x: 40, hipY: -436, shrug: 0.35, legL: { f: [-34, -40] }, legR: { f: [66, 0] }, armL: { w: jarH, hand: 'grip', bend: 1, front: true }, armR: { w: [-16, -372], hand: 'grip', front: true }, head: { ex: { yaw: -0.36, pitch: 0.36, lookX: -0.4, lookY: 0.8, browUp: 0.9, browIn: 0.9, wide: 0.8, jaw: 0.38 } } }],
-        [13.433, { fd: -1, yaw: -0.24, lean: -0.15, x: 52, hipY: -444, shrug: 0.4, legL: { f: [-18, -84], bend: 1 }, legR: { f: [70, 0] }, armL: { w: jarH, hand: 'grip', bend: 1, front: true }, armR: { w: [-10, -392], hand: 'grip', front: true }, head: { ex: { yaw: -0.3, pitch: 0.4, lookX: -0.3, lookY: 0.85, browUp: 0.6, browIn: 1, frown: 0.5, squint: 0.4, press: 0.3, jaw: 0.25 } } }],
-        [13.86, { fd: -1, yaw: -0.26, lean: -0.12, x: 58, hipY: -440, shrug: 0.3, legL: { f: [-14, -60], bend: 1 }, legR: { f: [72, 0] }, armL: { w: jarH, hand: 'grip', bend: 1, front: true }, armR: { w: [-12, -380], hand: 'grip', front: true }, head: { ex: { yaw: -0.4, pitch: 0.38, lookX: -0.5, lookY: 0.8, browUp: 0.7, browIn: 1, frown: 0.6, squint: 0.3, jaw: 0.32 } } }],
-    ], t);
-};
-// the boy at the landing: points at the frogs coming over the lip, delighted; jumps back when they reach him, then
-// squats to look at one, hands on his knees (a child's curiosity against the adults' disgust)
-FR.kidPose = t => HU.seq([
-    [12.30, { fd: -1, yaw: -0.3, lean: 0.08, legL: { f: [-44, 0] }, legR: { f: [40, 0] }, armR: { w: [-300, -600], hand: FR.POINT, bend: 1 }, armL: { w: [60, -400], hand: 'relax' }, head: { ex: { yaw: -0.3, pitch: 0.12, lookX: -0.6, lookY: 0.3, browUp: 0.9, smile: 0.6, jaw: 0.45, wide: 0.5 } } }],
-    [12.88, { fd: -1, yaw: -0.3, lean: 0.06, legL: { f: [-44, 0] }, legR: { f: [40, 0] }, armR: { w: [-290, -540], hand: FR.POINT, bend: 1 }, armL: { w: [40, -460], hand: 'open' }, head: { ex: { yaw: -0.34, pitch: 0.2, lookX: -0.5, lookY: 0.5, browUp: 1, smile: 0.7, jaw: 0.5, wide: 0.6 } } }],
-    [13.03, { fd: -1, yaw: -0.2, lean: -0.12, x: 30, y: -40, hipY: -470, legL: { f: [-20, -30] }, legR: { f: [50, -20] }, armR: { w: [-30, -560], hand: 'fist', front: true }, armL: { w: [40, -560], hand: 'fist', front: true }, head: { ex: { yaw: -0.3, pitch: 0.3, lookY: 0.7, lookX: -0.3, browUp: 1, smile: 0.5, jaw: 0.7, wide: 0.9 } } }],
-    [13.20, { fd: -1, yaw: -0.24, lean: -0.04, x: 40, legL: { f: [-30, 0] }, legR: { f: [56, 0] }, armR: { w: [-50, -520], hand: 'relax', front: true }, armL: { w: [30, -520], hand: 'relax', front: true }, head: { ex: { yaw: -0.3, pitch: 0.34, lookY: 0.8, lookX: -0.4, browUp: 0.9, smile: 0.7, jaw: 0.4 } } }],
-    [13.55, { fd: -1, yaw: -0.3, lean: 0.34, bend: 0.3, x: 36, hipY: -330, legL: { f: [-56, 0], bend: 1 }, legR: { f: [60, 0], bend: -1 }, armR: { w: [-70, -300], hand: 'relax' }, armL: { w: [50, -300], hand: 'relax' }, head: { ex: { yaw: -0.3, pitch: 0.45, lookY: 0.9, lookX: -0.5, browUp: 0.7, smile: 0.8, jaw: 0.25 } } }],
-    [13.88, { fd: -1, yaw: -0.3, lean: 0.36, bend: 0.32, x: 36, hipY: -326, legL: { f: [-56, 0], bend: 1 }, legR: { f: [60, 0], bend: -1 }, armR: { w: [-150, -250], hand: FR.POINT }, armL: { w: [50, -300], hand: 'relax' }, head: { ex: { yaw: -0.36, pitch: 0.45, lookY: 0.9, lookX: -0.6, browUp: 0.8, smile: 0.9, jaw: 0.35 } } }],
-], t);
-// the old boatman by the left post, a punting pole in his hands: backs off the lip, then jabs the pole at the frogs
+FR.hang = sd => ({ w: [sd * 74, -344], hand: 'relax', bend: sd < 0 ? 1 : -1 });
+// the man on the left: watching the river, sees the wave coming at him, recoils on the clap (12.985), snatches his
+// right foot up as a frog hops under it (13.433), puts it down behind him and stares at them in disgust
+FR.manPose = (() => {
+    const m0 = { yaw: 0.3, lean: 0.06, hipY: -440, legL: { f: [-60, 0] }, legR: { f: [56, 0] }, armL: FR.hang(-1), armR: { w: [96, -420], hand: 'relax', bend: -1 },
+        head: { ex: { yaw: 0.3, pitch: 0.04, lookX: 0.5, lookY: 0.12, browUp: 0.5, browIn: 0.3, jaw: 0.1 } } };
+    const m1 = Object.assign({}, m0, { lean: 0.0, hipY: -444, armL: { w: [-74, -462], hand: 'open', bend: 1 }, armR: { w: [100, -470], hand: 'open', bend: -1 },
+        head: { ex: { yaw: 0.28, pitch: 0.26, lookX: 0.4, lookY: 0.6, browUp: 0.8, browIn: 0.5, wide: 0.5, jaw: 0.22 } } });
+    const m2 = Object.assign({}, m1, { yaw: 0.24, lean: -0.12, x: -26, hipY: -432, shrug: 0.65, legL: { f: [-96, 0] }, legR: { f: [40, 0] },
+        armL: { w: K => K.at(-30, 150), hand: 'open', bend: 1, front: true }, armR: { w: K => P4.add(K.at(30, 110), [74, 6]), hand: 'spread', bend: -1, front: true, ha: -0.3 },
+        head: { dy: 4, ex: { yaw: 0.18, pitch: 0.2, lookX: 0.3, lookY: 0.65, browUp: 1, browIn: 0.75, wide: 1, jaw: 0.5, breath: 1 } } });
+    const m3 = Object.assign({}, m2, { lean: -0.1, shrug: 0.45, armR: { w: K => P4.add(K.at(30, 140), [66, 10]), hand: 'open', bend: -1, front: true, ha: -0.2 },
+        head: { dy: 3, ex: { yaw: 0.22, pitch: 0.3, lookX: 0.3, lookY: 0.75, browUp: 0.85, browIn: 0.85, wide: 0.8, jaw: 0.32, breath: 1 } } });
+    const m4 = Object.assign({}, m3, { lean: -0.05, x: -34, hipY: -446, shrug: 0.35, legR: { f: [48, -96], bend: -1 }, armL: { w: [-130, -470], hand: 'open', bend: 1 }, armR: { w: [140, -500], hand: 'open', bend: -1 },
+        head: { dy: 2, ex: { yaw: 0.22, pitch: 0.38, lookX: 0.2, lookY: 0.9, browIn: 1, browUp: 0.35, frown: 0.6, press: 0.5, squint: 0.45, jaw: 0.14 } } });
+    const m5 = Object.assign({}, m4, { legR: { f: [24, -66], bend: -1 } });
+    const m6 = Object.assign({}, m4, { x: -60, lean: -0.08, shrug: 0.25, legL: { f: [-70, 0] }, legR: { f: [-6, 0] }, armL: { w: [-100, -440], hand: 'open', bend: 1 }, armR: { w: [110, -470], hand: 'relax', bend: -1 },
+        head: { dy: 2, ex: { yaw: 0.26, pitch: 0.34, lookX: 0.25, lookY: 0.8, browIn: 1, browUp: 0.4, frown: 0.7, press: 0.3, squint: 0.35, jaw: 0.28 } } });
+    return t => HU.seq([[12.30, m0], [12.62, m0], [12.80, m1], [12.973, m2], [13.22, m3], [13.421, m4], [13.6, m5], [13.86, m6]], t);
+})();
+// the woman with the water jar: walking up from the river, stops short, startles on the clap (a hand to her chest, the
+// jar wobbles), grabs her dress at the thigh and lifts her front foot away from the frog at her feet
+FR.JAR = K => { const e = K.face.eye, d = K.face.chin[1] - e[1]; return [e[0] - (K.face.mouth[0] - e[0]) * 0.55, e[1] - d * 1.12]; };
+FR.womPose = (() => {
+    const jarH = K => P4.add(FR.JAR(K), [34, -48]);
+    const jar = (hand) => ({ w: jarH, hand, bend: -1, front: true });
+    const w0 = { yaw: -0.28, lean: 0.04, hipY: -440, legL: { f: [-60, 0] }, legR: { f: [46, 0] }, armR: jar('cup'), armL: FR.hang(-1),
+        head: { ex: { yaw: -0.24, pitch: 0.06, lookX: -0.3, lookY: 0.2, smile: 0.15 } } };
+    const w1 = Object.assign({}, w0, { lean: 0.0, legL: { f: [-50, 0] }, armL: { w: [-70, -456], hand: 'open', bend: 1 },
+        head: { ex: { yaw: -0.3, pitch: 0.28, lookX: -0.35, lookY: 0.6, browUp: 0.7, browIn: 0.4, wide: 0.5, jaw: 0.2 } } });
+    const w2 = Object.assign({}, w1, { lean: -0.1, x: 20, hipY: -432, shrug: 0.6, legL: { f: [-44, -12] }, legR: { f: [58, 0] }, armR: jar('grip'),
+        armL: { w: K => K.at(-16, 150), hand: 'cup', bend: 1, front: true, ha: -0.3 },
+        head: { dy: 3, ex: { yaw: -0.22, pitch: 0.26, lookX: -0.4, lookY: 0.7, browUp: 1, browIn: 0.85, wide: 1, jaw: 0.5, breath: 1 } } });
+    const w3 = Object.assign({}, w2, { x: 34, shrug: 0.45, legL: { f: [-36, -34] }, armL: { w: [-40, -372], hand: 'grip', bend: 1, front: true },
+        head: { dy: 2, ex: { yaw: -0.3, pitch: 0.32, lookX: -0.4, lookY: 0.8, browUp: 0.9, browIn: 0.9, wide: 0.8, jaw: 0.36, breath: 1 } } });
+    const w4 = Object.assign({}, w3, { lean: -0.12, x: 44, hipY: -444, shrug: 0.4, legL: { f: [-22, -78], bend: 1 }, armL: { w: [-36, -398], hand: 'grip', bend: 1, front: true },
+        head: { dy: 2, ex: { yaw: -0.28, pitch: 0.38, lookX: -0.3, lookY: 0.85, browUp: 0.6, browIn: 1, frown: 0.5, squint: 0.35, press: 0.3, jaw: 0.2 } } });
+    const w5 = Object.assign({}, w4, { legL: { f: [-18, -62], bend: 1 }, head: { dy: 2, ex: { yaw: -0.38, pitch: 0.36, lookX: -0.5, lookY: 0.8, browUp: 0.7, browIn: 1, frown: 0.6, squint: 0.3, jaw: 0.3 } } });
+    return t => HU.seq([[12.30, w0], [12.56, w0], [12.76, w1], [12.973, w2], [13.25, w3], [13.433, w4], [13.86, w5]], t);
+})();
+// the boy left of the landing: points at the frogs coming over the lip, delighted; hops back when they reach him, then
+// bends over, hands on his knees, to look at one (a child's curiosity against the adults' disgust)
+FR.kidPose = (() => {
+    const k0 = { yaw: 0.3, lean: 0.08, legL: { f: [-40, 0] }, legR: { f: [44, 0] }, armR: { w: [210, -540], hand: FR.POINT, bend: -1 }, armL: FR.hang(-1),
+        head: { ex: { yaw: 0.3, pitch: 0.12, lookX: 0.6, lookY: 0.3, browUp: 0.9, smile: 0.6, jaw: 0.4, wide: 0.5 } } };
+    const k1 = Object.assign({}, k0, { armR: { w: [200, -500], hand: FR.POINT, bend: -1 }, armL: { w: [-60, -440], hand: 'open', bend: 1 },
+        head: { ex: { yaw: 0.34, pitch: 0.2, lookX: 0.5, lookY: 0.5, browUp: 1, smile: 0.7, jaw: 0.5, wide: 0.6 } } });
+    const k2 = Object.assign({}, k1, { lean: -0.1, x: -28, y: -26, legL: { f: [-50, -14] }, legR: { f: [26, -20] }, armR: { w: K => K.at(10, 130), hand: 'fist', bend: -1, front: true }, armL: { w: K => K.at(-30, 130), hand: 'fist', bend: 1, front: true },
+        head: { ex: { yaw: 0.3, pitch: 0.28, lookY: 0.7, lookX: 0.3, browUp: 1, smile: 0.5, jaw: 0.65, wide: 0.9 } } });
+    const k3 = Object.assign({}, k2, { lean: -0.02, x: -36, y: 0, legL: { f: [-56, 0] }, legR: { f: [34, 0] }, head: { ex: { yaw: 0.3, pitch: 0.34, lookY: 0.8, lookX: 0.4, browUp: 0.9, smile: 0.7, jaw: 0.4 } } });
+    const k4 = Object.assign({}, k3, { lean: 0.3, bend: 0.22, hipY: -410, legL: { f: [-58, 0] }, legR: { f: [52, 0] }, armR: { w: [40, -262], hand: 'cup', bend: -1 }, armL: { w: [-62, -262], hand: 'cup', bend: 1 },
+        head: { ex: { yaw: 0.3, pitch: 0.42, lookY: 0.9, lookX: 0.4, browUp: 0.7, smile: 0.8, jaw: 0.25 } } });
+    return t => HU.seq([[12.30, k0], [12.88, k1], [13.03, k2], [13.20, k3], [13.55, k4], [13.88, k4]], t);
+})();
+// the old boatman by his skiff right of the landing, a punting pole in his hands: backs off the lip, then jabs the
+// pole at the frogs (the lower hand is the left one, the pole points down to his front-left)
 FR.oldPose = t => HU.seq([
-    [12.30, { fd: 1, yaw: 0.3, lean: 0.02, legL: { f: [-50, 0] }, legR: { f: [50, 0] }, armR: { w: [80, -520], hand: 'grip', bend: -1, front: true }, armL: { w: [20, -640], hand: 'grip', bend: 1, front: true }, head: { ex: { yaw: 0.4, pitch: 0.25, lookX: 0.6, lookY: 0.6, browIn: 0.7, browUp: 0.3, frown: 0.4 } } }],
-    [12.985, { fd: 1, yaw: 0.26, lean: -0.1, x: -40, legL: { f: [-74, 0] }, legR: { f: [30, 0] }, armR: { w: [60, -560], hand: 'grip', bend: -1, front: true }, armL: { w: [0, -660], hand: 'grip', bend: 1, front: true }, head: { ex: { yaw: 0.34, pitch: 0.36, lookX: 0.5, lookY: 0.8, browIn: 1, browUp: 0.6, wide: 0.6, jaw: 0.3 } } }],
-    [13.30, { fd: 1, yaw: 0.26, lean: 0.06, x: -36, legL: { f: [-70, 0] }, legR: { f: [46, 0] }, armR: { w: [150, -470], hand: 'grip', bend: -1, front: true }, armL: { w: [70, -580], hand: 'grip', bend: 1, front: true }, head: { ex: { yaw: 0.34, pitch: 0.4, lookX: 0.5, lookY: 0.85, browIn: 1, frown: 0.8, press: 0.6, jaw: 0.1 } } }],
-    [13.45, { fd: 1, yaw: 0.26, lean: 0.12, x: -30, legL: { f: [-70, 0] }, legR: { f: [56, 0] }, armR: { w: [200, -420], hand: 'grip', bend: -1, front: true }, armL: { w: [110, -540], hand: 'grip', bend: 1, front: true }, head: { ex: { yaw: 0.34, pitch: 0.42, lookX: 0.5, lookY: 0.9, browIn: 1, frown: 0.9, press: 0.2, jaw: 0.35 } } }],
-    [13.86, { fd: 1, yaw: 0.26, lean: 0.0, x: -44, legL: { f: [-76, 0] }, legR: { f: [40, 0] }, armR: { w: [120, -500], hand: 'grip', bend: -1, front: true }, armL: { w: [40, -620], hand: 'grip', bend: 1, front: true }, head: { ex: { yaw: 0.36, pitch: 0.36, lookX: 0.6, lookY: 0.8, browIn: 1, frown: 0.7, press: 0.5, jaw: 0.1 } } }],
+    [12.30, { yaw: -0.3, lean: 0.02, legL: { f: [-50, 0] }, legR: { f: [50, 0] }, armL: { w: [-70, -500], hand: 'grip', front: true }, armR: { w: [-20, -620], hand: 'grip', front: true }, head: { ex: { yaw: -0.4, pitch: 0.25, lookX: -0.6, lookY: 0.6, browIn: 0.7, browUp: 0.3, frown: 0.4 } } }],
+    [12.985, { yaw: -0.26, lean: -0.1, x: 40, legL: { f: [-30, 0] }, legR: { f: [74, 0] }, armL: { w: [-56, -540], hand: 'grip', front: true }, armR: { w: [0, -640], hand: 'grip', front: true }, head: { ex: { yaw: -0.34, pitch: 0.36, lookX: -0.5, lookY: 0.8, browIn: 1, browUp: 0.6, wide: 0.6, jaw: 0.3 } } }],
+    [13.30, { yaw: -0.26, lean: 0.06, x: 36, legL: { f: [-46, 0] }, legR: { f: [70, 0] }, armL: { w: [-130, -460], hand: 'grip', front: true }, armR: { w: [-60, -570], hand: 'grip', front: true }, head: { ex: { yaw: -0.34, pitch: 0.4, lookX: -0.5, lookY: 0.85, browIn: 1, frown: 0.8, press: 0.6, jaw: 0.1 } } }],
+    [13.45, { yaw: -0.26, lean: 0.12, x: 30, legL: { f: [-56, 0] }, legR: { f: [70, 0] }, armL: { w: [-170, -420], hand: 'grip', front: true }, armR: { w: [-100, -530], hand: 'grip', front: true }, head: { ex: { yaw: -0.34, pitch: 0.42, lookX: -0.5, lookY: 0.9, browIn: 1, frown: 0.9, press: 0.2, jaw: 0.35 } } }],
+    [13.86, { yaw: -0.26, lean: 0.0, x: 44, legL: { f: [-40, 0] }, legR: { f: [76, 0] }, armL: { w: [-110, -490], hand: 'grip', front: true }, armR: { w: [-40, -610], hand: 'grip', front: true }, head: { ex: { yaw: -0.36, pitch: 0.36, lookX: -0.6, lookY: 0.8, browIn: 1, frown: 0.7, press: 0.5, jaw: 0.1 } } }],
 ], t);
 // a long pole held in two hands, its foot toward the ground in front of him (props hook, figure units)
 FR.pole = function (c, K, arms, Lw) {
-    const gR = C5.grip(arms.R, K.D.hand), gL = C5.grip(arms.L, K.D.hand), d = P4.nrm(P4.sub(gR, gL));
-    const top = P4.sub(gL, P4.mul(d, 260)), bot = P4.add(gR, P4.mul(d, 420));
-    W4.staff(c, top, bot, Lw, 2.2, { c: '#7a5a36' });
+    const lo = C5.grip(arms.L, K.D.hand), up = C5.grip(arms.R, K.D.hand), d = P4.nrm(P4.sub(lo, up));
+    W4.staff(c, P4.sub(up, P4.mul(d, 260)), P4.add(lo, P4.mul(d, 420)), Lw, 2.2, { c: '#7a5a36' });
 };
 
 // ---------------------------------------------------------------- F1 shot
@@ -434,7 +496,7 @@ FR.shotF1 = function (ctx, t, lt, dur) {
     for (const f of FR.F1.street) {
         const p = FR.at(f, t);
         if (p.before || p.y > H + 60 || p.x < -80 || p.x > W + 80) continue;
-        const h0 = f.hops[0], u = t < h0.ta + h0.hd ? (t - h0.ta) / h0.hd : 1;
+        const u = p.u ?? 1;
         if (f.lip && p.hop === 0 && u < 0.5) p.clip = Q.lip + 2;           // rising from behind the lip
         if (f.wall && p.hop === 0) p.clip = Q.top - 4;                     // rising from behind the river wall
         if (f.wall && p.hop === 0 && u < 0.25) continue;
@@ -442,13 +504,13 @@ FR.shotF1 = function (ctx, t, lt, dur) {
     }
     vis.sort((a, b) => a[0].gy - b[0].gy);
     const people = [
-        { y: 1094, fn: c => FR.drawOld(c, t) }, { y: 1150, fn: c => FR.drawKid(c, t) },
+        { y: 1100, fn: c => FR.drawOld(c, t) }, { y: 1160, fn: c => FR.drawKid(c, t) },
         { y: 1566, fn: c => FR.drawWom(c, t) }, { y: 1806, fn: c => FR.drawMan(c, t) }];
     let pi = 0;
     const frog = (p, f) => {
         const blur = p.gy > 1720 ? clamp((p.gy - 1720) / 200) * 2.2 : 0;
         if (p.clip) { ctx.save(); ctx.beginPath(); ctx.rect(-100, -100, W + 200, p.clip + 100); ctx.clip(); }
-        FR.draw(ctx, p.x, p.y, p.s, p.view, f.vi, p.ph, { dir: p.dir, rot: p.air ? 0 : f.rot, lift: p.gy - p.y, shadowA: 0.6, blur, shadow: !p.clip || p.gy > p.clip });
+        FR.draw(ctx, p.x, p.y, p.s, p.view, f.vi, p.ph, { dir: p.dir, sx: p.sx, rot: p.air ? 0 : f.rot, lift: p.gy - p.y, shadowA: 0.6, blur, shadow: !p.clip || p.gy > p.clip });
         if (p.clip) ctx.restore();
     };
     for (const [p, f] of vis) { while (pi < people.length && people[pi].y < p.gy) people[pi++].fn(ctx); frog(p, f); }
@@ -458,10 +520,10 @@ FR.shotF1 = function (ctx, t, lt, dur) {
     FR.heroQ1(ctx, t);
     ctx.restore();
     // a frog crossing right in front of the lens, out of focus
-    { const t0 = 13.06, d = 0.6; if (t > t0 && t < t0 + d) { const A = FROG.hopArc(t, t0, d, 1210, 2010, 860, 2030, 340); FR.hero(ctx, A.x, A.y, 1.9, 'side', 7, A.ph, t, { dir: -1, blur: 7, bright: 0.62, cast: false, shadowA: 0, L: LT.L, rim: 'rgba(255,230,190,0.5)' }); } }
+    { const t0 = 13.10, d = 0.56; if (t > t0 && t < t0 + d) { const A = FROG.hopArc(t, t0, d, 1190, 1930, 790, 1975, 380), [ph, pr] = FR.air(A.ph); FR.hero(ctx, A.x, A.y, 1.6, 'side', 7, ph, t, { dir: -1, rot: -pr, blur: 4.5, bright: 0.85, cast: false, shadowA: 0, L: LT.L, rim: 'rgba(255,230,190,0.6)' }); } }
 };
 FR.heroQ1 = function (ctx, t) {
-    const LT = FR.LQ, t1 = 12.973, d1 = 0.56, t0 = t1 - 0.7 * d1, a = [1150, 1510], b = [696, 1694], c = [574, 1902];
+    const LT = FR.LQ, t1 = 12.973, d1 = 0.56, t0 = t1 - 0.7 * d1, a = [1180, 1560], b = [668, 1742], c = [520, 1990];
     if (t < t0) return;
     const t2 = 13.657 - 0.16 * 0.52, d2 = 0.52;
     let x, y, ph, gy, s, dir = -1;
@@ -469,10 +531,10 @@ FR.heroQ1 = function (ctx, t) {
         const A = FROG.hopArc(t, t0, d1, a[0], a[1], b[0], b[1], 300);
         if (t < t1) { x = A.x; y = A.y; ph = A.ph; gy = lerp(a[1], b[1], A.fu); }
         else { x = b[0]; y = b[1]; gy = b[1]; ph = Math.min(0.99, 0.7 + (t - t1) * 1.1); }
-        s = lerp(0.95, 0.72, smooth(clamp((t - t0) / (t1 - t0))));
-    } else { const A = FROG.hopArc(t, t2, d2, b[0], b[1], c[0], c[1], 220); x = A.x; y = A.y; ph = A.ph; gy = lerp(b[1], c[1], A.fu); s = lerp(0.72, 0.9, A.fu); }
-    const blur = Math.max(0, (gy - 1760) / 140) * 2;
-    FR.hero(ctx, x, y, s, 'side', 2, ph, t, { dir, lift: gy - y, L: LT.L, rim: 'rgba(255,236,200,0.95)', castX: 40, blur, throat: 0.5 + 0.5 * Math.sin(t * 13), blink: Math.abs(t - 13.36) < 0.05 ? 1 : 0, look: [-0.4, -0.3] });
+        s = lerp(1.25, 1.1, smooth(clamp((t - t0) / (t1 - t0))));
+    } else { const A = FROG.hopArc(t, t2, d2, b[0], b[1], c[0], c[1], 260); x = A.x; y = A.y; ph = A.ph; gy = lerp(b[1], c[1], A.fu); s = lerp(1.1, 1.5, A.fu); }
+    const blur = Math.max(0, (gy - 1790) / 120) * 2, [ph2, pr] = FR.air(ph);
+    FR.hero(ctx, x, y, s, 'side', 2, ph2, t, { dir, rot: pr * dir, lift: gy - y, L: LT.L, rim: 'rgba(255,236,200,0.95)', castX: 40, blur, throat: 0.5 + 0.5 * Math.sin(t * 13), blink: Math.abs(t - 13.36) < 0.05 ? 1 : 0, look: [-0.4, -0.3] });
 };
 // the people (each with a ground shadow thrown right, away from the sun)
 FR.drawMan = function (ctx, t) {
@@ -483,7 +545,7 @@ FR.drawMan = function (ctx, t) {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
 };
 FR.drawWom = function (ctx, t) {
-    const LT = FR.LQ, x = 846, y = 1566, s = FR.qS(y) * 0.95;
+    const LT = FR.LQ, x = 884, y = 1566, s = FR.qS(y) * 0.95;
     const e = Math.max(0, t - 12.973), wob = 0.09 * Math.sin(e * 15) * Math.exp(-e * 3.2) * (e > 0 ? 1 : 0) + 0.035 * Math.sin(Math.max(0, t - 13.433) * 12) * Math.exp(-Math.max(0, t - 13.433) * 4);
     const [Lc, lx] = QT.layer('FR_wom', ctx);
     QT.humanLive(lx, x, y, s, FR.CQ.wom, FR.womPose, LT, t, { live: { seed: 4.1 }, props: (c, K, arms, st) => { if (st !== 'back') return; const p = FR.JAR(K); c.save(); c.translate(p[0], p[1]); c.rotate(wob); W4.jar(c, 0, 0, 0.92, LT.Lw, { c: '#b8683c', band: '#2a5a7a', shadow: false }); c.restore(); } });
@@ -491,13 +553,202 @@ FR.drawWom = function (ctx, t) {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
 };
 FR.drawKid = function (ctx, t) {
-    const LT = FR.LQ, x = 776, y = 1150, s = FR.qS(y);
+    const LT = FR.LQ, x = 316, y = 1160, s = FR.qS(y);
     P4.contact(ctx, x + 10, y + 2, 70 * s, 12 * s, 0.45);
     QT.humanLive(ctx, x, y, s, FR.CQ.kid, FR.kidPose, LT, t, { live: { seed: 6.7 } });
 };
 FR.drawOld = function (ctx, t) {
-    const LT = FR.LQ, x = 296, y = 1094, s = FR.qS(y);
+    const LT = FR.LQ, x = 770, y = 1100, s = FR.qS(y);
     P4.contact(ctx, x + 14, y + 2, 90 * s, 14 * s, 0.45);
     QT.humanLive(ctx, x, y, s, FR.CQ.old, FR.oldPose, LT, t, { live: { seed: 8.9 }, props: (c, K, arms, st) => { if (st === 'back') FR.pole(c, K, arms, LT.Lw); } });
 };
 F5.shot(FR.T.a, FR.T.f2, FR.shotF1, { grade: 'rgba(90,80,50,0.12)', vig: 0.4, grain: 0.06 });
+
+// ================================================================ F2 · HEMET'S HOUSE (13.881-15.672)
+// The V4 room (QT.room) seen lower and closer: the camera at 1.5 m, the back wall 3.8 m away (shifted down 150 px so
+// the ceiling beams fill the top). Hemet kneads dough at her work table by the door; frogs stream in over the threshold
+// against the bright street. Floor plane: y = 740 + 2136 / Z.
+FR.RM = { h0: 740, f: 1424, fh: 2136 };
+FR.rP = (X, Z) => [540 + X * FR.RM.f / Z, FR.RM.h0 + FR.RM.fh / Z];
+FR.rG = p => { const Z = FR.RM.fh / Math.max(1, p[1] - FR.RM.h0); return [(p[0] - 540) * Z / FR.RM.f, Z]; };
+FR.rF = y => Math.max(0.2, (y - FR.RM.h0) * 0.00088);
+FR.rPt = (X, Yh, Z) => [540 + X * FR.RM.f / Z, FR.RM.h0 + (1.5 - Yh) * FR.RM.f / Z];   // a point Yh metres up
+FR.rNext = (p, i, r, len, a) => { const [X, Z] = FR.rG(p), L = 0.24 + r() * 0.22; return FR.rP(X + Math.cos(a) * L, Math.max(1.15, Z - Math.sin(a) * L)); };
+FR.rHgt = (p, q, r) => 0.08 * (Math.max(p[1], q[1]) - FR.RM.h0) * (0.75 + r() * 0.5);
+FR.roomBG = () => W4.cache('FR_room', W, H, x => {
+    x.save(); x.translate(0, 150); QT.room(x); x.restore();
+    // the floor continues to the bottom of the frame: beaten earth with straw, darker toward us
+    x.save(); x.globalCompositeOperation = 'multiply';
+    x.fillStyle = lg(x, 0, 1500, 0, H, [[0, 'rgba(140,110,110,0)'], [1, 'rgba(110,80,90,0.5)']]); x.fillRect(0, 1500, W, H - 1500);
+    x.restore();
+});
+// the work table: a low wooden table (legs and stretchers), on it a clay bowl of dough, a board of loaves, onions
+FR.TB = { x0: -0.55, x1: 0.05, z0: 2.35, z1: 2.95, top: 0.72 };
+FR.tableImg = () => W4.cache('FR_table', W, H, x => {
+    const Lw = QT.IL.Lw, T = FR.TB, P = (X, Y, Z) => FR.rPt(X, Y, Z);
+    const look = W4.look(Lw, { tex: 'wood', texA: 0.45, texS: 0.6, core: 0.55, coreBlur: 10, hi: 0.3, hiBlur: 4 });
+    const leg = (X, Z) => { const a = P(X, T.top - 0.04, Z), b = P(X, 0, Z), w = 0.035 * FR.RM.f / Z; return P4.poly([[a[0] - w, a[1]], [a[0] + w, a[1]], [b[0] + w * 0.8, b[1]], [b[0] - w * 0.8, b[1]]]); };
+    // back legs, stretchers, front legs
+    P4.paint(x, [150, 1050, 620, 1700], [leg(T.x0 + 0.04, T.z1 - 0.04), leg(T.x1 - 0.04, T.z1 - 0.04)], '#7a5434', look);
+    for (const Z of [T.z0 + 0.04, T.z1 - 0.04]) { const a = P(T.x0 + 0.04, 0.16, Z), b = P(T.x1 - 0.04, 0.16, Z); x.strokeStyle = '#5a3c24'; x.lineWidth = 0.05 * FR.RM.f / Z; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
+    P4.contact(x, P(T.x0 + 0.04, 0, T.z0 + 0.04)[0], P(0, 0, T.z0 + 0.04)[1], 26, 6, 0.5); P4.contact(x, P(T.x1 - 0.04, 0, T.z0 + 0.04)[0], P(0, 0, T.z0 + 0.04)[1], 26, 6, 0.5);
+    P4.paint(x, [150, 1050, 620, 1700], [leg(T.x0 + 0.04, T.z0 + 0.04), leg(T.x1 - 0.04, T.z0 + 0.04)], '#8a603a', look);
+    // the top: a board seen from above, its front edge lit
+    const tl = P(T.x0, T.top, T.z1), tr = P(T.x1, T.top, T.z1), fr = P(T.x1, T.top, T.z0), fl = P(T.x0, T.top, T.z0), fl2 = P(T.x0, T.top - 0.05, T.z0), fr2 = P(T.x1, T.top - 0.05, T.z0);
+    P4.paint(x, [150, 1050, 620, 1260], [P4.poly([tl, tr, fr, fr2, fl2, fl])], '#a87a4c', look, a => {
+        a.strokeStyle = 'rgba(80,50,26,0.4)'; a.lineWidth = 1.4; for (let i = 1; i < 5; i++) { const u = i / 5, p0 = P4.v(tl, fl, u), p1 = P4.v(tr, fr, u); a.beginPath(); a.moveTo(p0[0], p0[1]); a.lineTo(p1[0], p1[1]); a.stroke(); }
+        a.fillStyle = 'rgba(60,36,20,0.55)'; a.beginPath(); a.moveTo(fl[0], fl[1]); a.lineTo(fr[0], fr[1]); a.lineTo(fr2[0], fr2[1]); a.lineTo(fl2[0], fl2[1]); a.closePath(); a.fill();
+        a.strokeStyle = 'rgba(255,226,180,0.55)'; a.lineWidth = 2; a.beginPath(); a.moveTo(fl[0], fl[1]); a.lineTo(fr[0], fr[1]); a.stroke();
+        a.fillStyle = 'rgba(240,230,210,0.35)'; a.beginPath(); a.ellipse(430, 1168, 70, 14, 0, 0, TAU); a.fill();   // flour dust
+    });
+    // the board of loaves at the back left, onions, the clay bowl of dough at the front right
+    const bd = P4.poly([P(-0.5, T.top + 0.01, 2.88), P(-0.24, T.top + 0.01, 2.88), P(-0.24, T.top + 0.01, 2.62), P(-0.5, T.top + 0.01, 2.62)]);
+    P4.paint(x, [200, 1080, 450, 1200], [bd], '#c8a070', look);
+    for (const [X, Z, r] of [[-0.44, 2.8, 17], [-0.33, 2.78, 15], [-0.4, 2.68, 18], [-0.29, 2.66, 14]]) { const p = P(X, T.top + 0.03, Z);
+        P4.paint(x, [p[0] - 30, p[1] - 30, p[0] + 30, p[1] + 20], [P4.path([[p[0] - r, p[1] + 3], [p[0] - r * 0.8, p[1] - r * 0.45], [p[0], p[1] - r * 0.62], [p[0] + r * 0.8, p[1] - r * 0.45], [p[0] + r, p[1] + 3], [p[0], p[1] + r * 0.3]], true, 0.4)], '#c8803c', W4.look(Lw, { core: 0.6, coreBlur: 6, hi: 0.45, hiBlur: 4 }), a => { a.strokeStyle = 'rgba(90,40,10,0.5)'; a.lineWidth = 1.4; a.beginPath(); a.moveTo(p[0] - r * 0.5, p[1] - r * 0.2); a.lineTo(p[0] + r * 0.4, p[1] - r * 0.35); a.stroke(); }); }
+    for (const [X, Z] of [[-0.12, 2.86], [-0.07, 2.8], [-0.16, 2.78]]) { const p = P(X, T.top + 0.02, Z); x.fillStyle = rg(x, p[0] - 3, p[1] - 4, 1, 10, [[0, '#f0dcc0'], [1, '#b8885c']]); x.beginPath(); x.ellipse(p[0], p[1], 9, 8, 0, 0, TAU); x.fill(); x.strokeStyle = '#6a8a3a'; x.lineWidth = 2; x.beginPath(); x.moveTo(p[0], p[1] - 7); x.lineTo(p[0] + 4, p[1] - 18); x.stroke(); }
+    {   const c = P(-0.14, T.top, 2.5), rx = 0.17 * FR.RM.f / 2.5, ry = rx * 0.32;
+        P4.paint(x, [c[0] - rx - 20, c[1] - 60, c[0] + rx + 20, c[1] + 30], [P4.path([[c[0] - rx, c[1] - 24], [c[0] - rx * 0.86, c[1] + 2], [c[0], c[1] + ry * 1.2], [c[0] + rx * 0.86, c[1] + 2], [c[0] + rx, c[1] - 24], [c[0], c[1] - 24 + ry]], true, 0.35)], '#b0643a', W4.look(Lw, { tex: 'plaster', texA: 0.4, core: 0.7, coreBlur: 10, hi: 0.4 }));
+        x.fillStyle = '#5a2a18'; x.beginPath(); x.ellipse(c[0], c[1] - 24, rx, ry, 0, 0, TAU); x.fill();
+        P4.paint(x, [c[0] - rx, c[1] - 70, c[0] + rx, c[1]], [P4.path([[c[0] - rx * 0.82, c[1] - 24], [c[0] - rx * 0.5, c[1] - 46], [c[0], c[1] - 54], [c[0] + rx * 0.55, c[1] - 44], [c[0] + rx * 0.84, c[1] - 24], [c[0], c[1] - 16]], true, 0.4)], '#ecdcbc', W4.look(Lw, { core: 0.5, coreBlur: 10, hi: 0.5, hiBlur: 8 }));
+    }
+});
+FR.BOWL = () => FR.rPt(-0.14, FR.TB.top + 0.06, 2.5);
+// Hemet's reed hand-broom (figure units): a stick from the grip p along ang (0 = straight up), a tied bundle at the end
+FR.broom = function (c, p, ang, Lw) {
+    const d = [Math.sin(ang), -Math.cos(ang)], n = P4.perp(d), top = P4.add(p, P4.mul(d, -70)), tie = P4.add(p, P4.mul(d, 190)), end = P4.add(p, P4.mul(d, 330));
+    W4.staff(c, top, tie, Lw, 2.0, { c: '#8a6a3a' });
+    c.save();
+    const fan = P4.poly([P4.add(tie, P4.mul(n, -13)), P4.add(tie, P4.mul(n, 13)), P4.add(end, P4.mul(n, 46)), P4.add(end, P4.mul(n, -46))]);
+    P4.paint(c, [Math.min(tie[0], end[0]) - 70, Math.min(tie[1], end[1]) - 70, Math.max(tie[0], end[0]) + 70, Math.max(tie[1], end[1]) + 70], [fan], '#c8a860', W4.look(Lw, { tex: 'linen', texA: 0.5, core: 0.6, coreBlur: 8 }), a => {
+        a.strokeStyle = 'rgba(110,80,36,0.6)'; a.lineWidth = 2; for (let i = 0; i < 13; i++) { const u = i / 12 - 0.5; a.beginPath(); a.moveTo(...P4.add(tie, P4.mul(n, u * 22))); a.lineTo(...P4.add(end, P4.mul(n, u * 92))); a.stroke(); } });
+    c.strokeStyle = '#6a3a1a'; c.lineWidth = 7; c.beginPath(); c.moveTo(...P4.add(P4.add(tie, P4.mul(d, 22)), P4.mul(n, -16))); c.lineTo(...P4.add(P4.add(tie, P4.mul(d, 22)), P4.mul(n, 16))); c.stroke();
+    c.restore();
+};
+// ---------------------------------------------------------------- F2 action
+FR.HX = 700; FR.HY = 1560;                                   // Hemet's ground point (s = 1)
+FR.BROOM0 = { grip: [566, 1262], ang: -0.62 };              // the broom leaning on the table's front leg (screen)
+// Hemet: kneading; the frog lands by her hands (13.996) and she flinches; steps back on the downbeat (14.328), grabs
+// the broom (14.50), raises it (14.68) and swats on the clap (14.776) - the frog has already leapt at the lens; she
+// stares after it; a frog hops at her feet and she jumps back with a squeal (15.224), lands (15.44) and holds
+FR.hemPose = (() => {
+    const g = [FR.BROOM0.grip[0] - FR.HX, FR.BROOM0.grip[1] - FR.HY];
+    const knead = { yaw: -0.3, lean: 0.16, bend: 0.1, hipY: -436, legL: { f: [-50, 0] }, legR: { f: [52, 0] }, armL: { w: [-250, -404], hand: 'cup', bend: 1, front: true }, armR: { w: [-205, -398], hand: 'cup', bend: -1, front: true },
+        head: { ex: { yaw: -0.28, pitch: 0.36, lookX: -0.35, lookY: 0.6, smile: 0.12 } } };
+    const flinch = { yaw: -0.24, lean: -0.06, bend: -0.02, x: 14, hipY: -434, shrug: 0.75, legL: { f: [-50, 0] }, legR: { f: [56, 0] },
+        armL: { w: K => K.at(-14, 150), hand: 'cup', bend: 1, front: true, ha: -0.2 }, armR: { w: K => K.at(26, 128), hand: 'cup', bend: -1, front: true, ha: 0.2 },
+        head: { dy: 4, ex: { yaw: -0.2, pitch: 0.18, roll: 0.05, lookX: -0.6, lookY: 0.55, browUp: 1, browIn: 0.8, wide: 1, jaw: 0.55, breath: 1 } } };
+    const back = Object.assign({}, flinch, { x: 60, lean: -0.14, shrug: 0.55, legL: { f: [-24, 0] }, legR: { f: [74, 0] },
+        head: { dy: 3, ex: { yaw: -0.26, pitch: 0.22, lookX: -0.65, lookY: 0.5, browIn: 1, browUp: 0.7, wide: 0.8, frown: 0.45, jaw: 0.3 } } });
+    const grab = Object.assign({}, back, { x: 46, lean: 0.24, bend: 0.16, hipY: -418, shrug: 0.2, legL: { f: [-40, 0] }, legR: { f: [70, 0] },
+        armL: { w: g, hand: 'grip', bend: 1, front: true }, head: { dy: 2, ex: { yaw: -0.28, pitch: 0.3, lookX: -0.6, lookY: 0.55, browIn: 1, browDown: 0.3, frown: 0.5, press: 0.4 } } });
+    const raise = Object.assign({}, grab, { x: 50, lean: -0.08, bend: -0.04, hipY: -440, shrug: 0.3, armL: { w: [-70, -870], hand: 'grip', bend: 1, front: true }, armR: { w: [30, -600], hand: 'open', bend: -1, front: true },
+        head: { dy: 1, ex: { yaw: -0.3, pitch: 0.24, lookX: -0.6, lookY: 0.5, browDown: 0.7, browIn: 1, press: 0.6, squint: 0.35 } } });
+    const swat = Object.assign({}, raise, { x: 36, lean: 0.24, bend: 0.14, hipY: -424, shrug: 0.1, armL: { w: [-236, -440], hand: 'grip', bend: 1, front: true }, armR: { w: [-30, -500], hand: 'open', bend: -1, front: true },
+        head: { dy: 3, ex: { yaw: -0.3, pitch: 0.36, lookX: -0.55, lookY: 0.65, browDown: 0.8, browIn: 1, squint: 0.45, jaw: 0.35 } } });
+    const watch = Object.assign({}, swat, { x: 44, lean: -0.02, bend: 0, hipY: -438, shrug: 0.35, armL: { w: [-170, -450], hand: 'grip', bend: 1, front: true }, armR: { w: [20, -500], hand: 'open', bend: -1, front: true },
+        head: { dy: 2, ex: { yaw: -0.06, pitch: 0.12, lookX: 0.05, lookY: 0.3, browUp: 0.9, browIn: 0.6, wide: 0.75, jaw: 0.3 } } });
+    const hop = Object.assign({}, watch, { x: 80, y: -64, lean: -0.1, hipY: -452, shrug: 0.75, legL: { f: [-26, -34], bend: 1 }, legR: { f: [50, -26] }, armL: { w: K => K.at(-8, 116), hand: 'grip', bend: 1, front: true }, armR: { w: [96, -690], hand: 'spread', bend: -1, front: true },
+        head: { dy: 4, ex: { yaw: -0.18, pitch: 0.3, lookX: -0.3, lookY: 0.85, browUp: 1, browIn: 0.7, wide: 1, jaw: 0.65, breath: 1 } } });
+    const land = Object.assign({}, hop, { x: 112, y: 0, lean: -0.06, hipY: -414, shrug: 0.5, legL: { f: [-44, 0] }, legR: { f: [62, 0] }, armR: { w: [70, -560], hand: 'open', bend: -1, front: true },
+        head: { dy: 3, ex: { yaw: -0.22, pitch: 0.34, lookX: -0.35, lookY: 0.85, browIn: 1, browUp: 0.7, wide: 0.7, frown: 0.5, jaw: 0.35 } } });
+    const hold = Object.assign({}, land, { hipY: -432, shrug: 0.4, head: { dy: 2, ex: { yaw: -0.26, pitch: 0.32, lookX: -0.45, lookY: 0.8, browIn: 1, browUp: 0.6, frown: 0.6, press: 0.3, squint: 0.25, jaw: 0.2 } } });
+    const seq = [[13.80, knead], [13.996, knead], [14.10, flinch], [14.328, back], [14.50, grab], [14.68, raise], [14.776, swat], [15.0, watch], [15.20, watch], [15.30, hop], [15.44, land], [15.70, hold]];
+    return t => {
+        const p = HU.seq(seq, t), k = clamp((13.996 - t) / 0.05);   // kneading: the heels of the hands push and roll
+        if (k > 0) { const d = Math.sin(t * 11) * 16 * k; p.armL = Object.assign({}, p.armL, { w: [p.armL.w[0] + d, p.armL.w[1] - Math.abs(d) * 0.3] }); p.armR = Object.assign({}, p.armR, { w: [p.armR.w[0] - d, p.armR.w[1]] }); }
+        return p;
+    };
+})();
+FR.F2 = (() => {
+    const T = FR.T, L = [];
+    // frogs streaming in over the threshold from the bright street and fanning across the floor
+    for (let i = 0; i < 90; i++) {
+        const r = rngFrom(4100 + i * 2.3), X = lerp(-0.86, -0.38, r()), Z = lerp(3.85, 5.6, r()), p0 = FR.rP(X, Z);
+        L.push(FR.journey(4400 + i, p0, { t0: lerp(T.a - 0.8, T.f3 - 0.2, (i + r()) / 90), n: 12, ang: lerp(0.15, 1.5, r()), wob: 0.7, next: FR.rNext, hgt: FR.rHgt, scale: FR.rF, hd: 0.42, gap: 0.14, pause: 0.2,
+            stop: q => q[1] > H + 60 || q[0] > W + 60 }));
+    }
+    // and the frogs already all over the floor when we cut in, hopping every which way (mostly away from the door)
+    for (let i = 0; i < 80; i++) {
+        const r = rngFrom(5200 + i * 1.9), Z = lerp(1.25, 3.6, Math.pow(r(), 1.1)), X = (r() - 0.5) * 2 * (0.37 * Z + 0.1), p0 = FR.rP(X, Z);
+        if (p0[0] > 560 && p0[0] < 860 && p0[1] > 1480 && p0[1] < 1640) continue;   // not inside Hemet's feet
+        L.push(FR.journey(5600 + i, p0, { t0: T.f2 - 0.6 + r() * 0.8, n: 7, ang: r() < 0.7 ? lerp(0.1, 1.4, r()) : lerp(1.7, 3.0, r()), wob: 0.9, next: FR.rNext, hgt: FR.rHgt, scale: FR.rF, hd: 0.42, gap: 0.2, pause: 0.35,
+            stop: q => q[1] > H + 60 || q[0] > W + 60 || q[0] < -60 }));
+    }
+    return { L };
+})();
+FR.F2sit = [[822, 1134, 0.44, 3, 1], [906, 1126, 0.42, 6, -1], [1004, 1136, 0.46, 8, -1], [1066, 1128, 0.4, 1, 1], [486, 1184, 0.48, 9, 1], [612, 1300, 0.5, 5, -1]];
+// the frog on the table: lands by her hands (13.996), sits and pumps its throat, then leaps at the lens just before the
+// broom comes down (14.76) and lands big and soft in the foreground
+FR.tableFrog = function (ctx, t) {
+    const LT = QT.IL, a = [150, 1566], b = [529, 1193], c = [168, 1884], d1 = 0.5, t1 = 13.996 - 0.7 * d1, t2 = 14.68, d2 = 0.5;
+    let x, y, ph, gy, s, dir;
+    if (t < t1 + d1 * 0.7) { const A = FROG.hopArc(t, t1, d1, a[0], a[1], b[0], b[1], 240); x = A.x; y = A.y; ph = A.ph; gy = lerp(a[1], 1213, A.fu); s = lerp(0.86, 0.74, A.fu); dir = 1; }
+    else if (t < t2) { x = b[0]; y = b[1]; gy = y; ph = Math.min(0.99, 0.7 + (t - t1 - d1 * 0.7) * 1.2); if (t > t2 - 0.09) ph = lerp(0.99, 1.06, (t - t2 + 0.09) / 0.09) % 1; s = 0.74; dir = t < 14.3 ? 1 : -1; }
+    else { const A = FROG.hopArc(t, t2, d2, b[0], b[1], c[0], c[1], 150); x = A.x; y = A.y; ph = t < t2 + d2 * 0.9 ? A.ph : 0.9 + Math.min(0.09, (t - t2 - d2 * 0.9)); gy = lerp(1213, c[1], A.fu); s = lerp(0.74, 1.75, A.fu * A.fu); dir = -1; }
+    const blur = t > t2 ? clamp((t - t2 - 0.12) / 0.3) * 5 : 0, [ph2, pr] = FR.air(ph);
+    FR.hero(ctx, x, y, s, 'side', 0, ph2, t, { dir, rot: pr * dir, lift: gy - y, L: LT.L, rim: 'rgba(255,228,180,0.9)', castX: 42, blur, shC: '#3a2414', throat: 0.5 + 0.5 * Math.sin(t * 14), blink: Math.abs(t - 14.33) < 0.05 ? 1 : 0, look: dir > 0 ? [0.5, -0.4] : [-0.3, 0.2], shadowA: t < t2 ? 0.55 : 0.5 });
+};
+// a frog climbing the front-left table leg, hop by hop
+FR.legFrog = function (ctx, t) {
+    const x = FR.rPt(FR.TB.x0 + 0.04, 0, FR.TB.z0 + 0.04)[0] - 10, ys = [1620, 1560, 1490, 1420, 1356, 1290], ts = [13.7, 14.05, 14.42, 14.8, 15.17, 15.52];
+    let k = 0; while (k < ts.length - 1 && t > ts[k + 1]) k++;
+    const u = clamp((t - ts[k]) / 0.3), y = k < ys.length - 1 ? lerp(ys[k], ys[k + 1], easeOut(u, 2)) : ys[k], ph = u < 1 ? 0.62 + 0.3 * u : 0.95;
+    FR.draw(ctx, x, y, 0.62, 'side', 4, ph, { dir: 1, rot: -Math.PI / 2, shadow: false, raw: true });
+};
+// flour puffing off the table where the broom lands
+FR.flour = function (ctx, x, y, t, t0) {
+    const e = t - t0; if (e < 0 || e > 0.9) return;
+    const r = rngFrom(77);
+    for (let i = 0; i < 26; i++) { const a = -Math.PI * r(), v = 80 + r() * 260, px = x + Math.cos(a) * v * e * (1 - e * 0.4) * 1.2, py = y + Math.sin(a) * v * e * 0.5 + 40 * e * e, rr = 6 + r() * 14 + e * 30;
+        ctx.fillStyle = `rgba(246,238,222,${0.5 * (1 - e / 0.9) * (0.5 + r() * 0.5)})`; ctx.beginPath(); ctx.arc(px, py, rr, 0, TAU); ctx.fill(); }
+};
+FR.shotF2 = function (ctx, t, lt, dur) {
+    const LT = QT.IL;
+    // camera: a slow push toward Hemet's face; it eases back a touch when the frog leaps at the lens
+    const z = 1 + 0.05 * smooth(clamp(lt / dur)) - 0.012 * smooth(clamp((t - 14.76) / 0.3)), cx = 690, cy = 880;
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
+    ctx.drawImage(FR.roomBG(), 0, 0);
+    // frogs settled on the bed and the jar stand, breathing; one climbs onto the bed
+    for (const [x, y, s, vi, d] of FR.F2sit) FR.draw(ctx, x, y, s, 'side', vi, 0.86 + 0.1 * (0.5 + 0.5 * Math.sin(t * 3 + x)), { dir: d, shadowA: 0.35, raw: true });
+    // the floor frogs: those still outside are dark against the bright street, clipped to the doorway
+    const vis = [];
+    for (const f of FR.F2.L) { const p = FR.at(f, t); if (p.y > H + 80 || p.x > W + 80) continue; vis.push([p, f]); }
+    vis.sort((a, b) => a[0].gy - b[0].gy);
+    const out = vis.filter(v => v[0].gy < 1306), inn = vis.filter(v => v[0].gy >= 1306);
+    {   const [Lc, lx] = QT.layer('FR_door', ctx);
+        lx.save(); lx.beginPath(); lx.rect(206, 690, 208, 616); lx.clip();
+        for (const [p, f] of out) FR.draw(lx, p.x, p.y, p.s, p.view, f.vi, p.ph, { dir: p.dir, sx: p.sx, lift: p.gy - p.y, shadowA: 0.3 });
+        lx.restore(); lx.save(); lx.setTransform(1, 0, 0, 1, 0, 0); lx.globalCompositeOperation = 'source-atop'; lx.fillStyle = 'rgba(60,44,34,0.62)'; lx.fillRect(0, 0, W, H); lx.restore();
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore(); }
+    const tableY = FR.rP(0, FR.TB.z0)[1];
+    let tableDone = false, hemDone = false;
+    const drawTable = () => { ctx.drawImage(FR.tableImg(), 0, 0); if (t < 14.5) { ctx.save(); ctx.scale(1, 1); FR.broomLean(ctx); ctx.restore(); } FR.legFrog(ctx, t); tableDone = true; };
+    const drawHem = () => { FR.drawHemet(ctx, t); hemDone = true; };
+    for (const [p, f] of inn) {
+        if (!hemDone && p.gy > FR.HY) drawHem();
+        if (!tableDone && p.gy > tableY) drawTable();
+        const blur = p.gy > 1760 ? clamp((p.gy - 1760) / 160) * 2.5 : 0;
+        FR.draw(ctx, p.x, p.y, p.s, p.view, f.vi, p.ph, { dir: p.dir, sx: p.sx, rot: p.air ? 0 : f.rot, lift: p.gy - p.y, shadowA: 0.55, blur });
+    }
+    if (!hemDone) drawHem(); if (!tableDone) drawTable();
+    FR.flour(ctx, 520, 1180, t, 14.776);
+    FR.tableFrog(ctx, t);
+    ctx.save(); ctx.translate(0, 150); QT.sunBeam(ctx, t); ctx.restore();
+    ctx.restore();
+    // a frog hopping across right in front of the lens
+    { const t0 = 14.22, d = 0.56; if (t > t0 && t < t0 + d) { const A = FROG.hopArc(t, t0, d, 1200, 1960, 840, 1990, 360), [ph, pr] = FR.air(A.ph); FR.hero(ctx, A.x, A.y, 1.7, 'side', 5, ph, t, { dir: -1, rot: -pr, blur: 5, bright: 0.8, cast: false, shadowA: 0, L: LT.L, rim: 'rgba(255,226,180,0.6)' }); } }
+};
+FR.broomLean = function (ctx) { ctx.save(); const g = FR.BROOM0.grip; ctx.translate(g[0], g[1]); FR.broom(ctx, [0, 0], Math.PI + FR.BROOM0.ang, QT.IL.Lw); ctx.restore(); };
+FR.drawHemet = function (ctx, t) {
+    const LT = QT.IL, held = t >= 14.5;
+    const [Lc, lx] = QT.layer('FR_hem', ctx);
+    QT.humanLive(lx, FR.HX, FR.HY, 1.0, C4.hemet, FR.hemPose, LT, t, { live: { seed: 1.7 }, props: (c, K, arms, st) => {
+        if (st !== 'back' || !held) return;
+        const A = arms.L, g = C5.grip(A, K.D.hand), fd = P4.nrm(P4.sub(A.Wr, A.E)), v = P4.rot(fd, -0.4);
+        FR.broom(c, g, Math.atan2(v[0], -v[1]), LT.Lw);
+    } });
+    QT.shadow(ctx, Lc, FR.HY + 4, { a: 0.3, k: 0.14, skew: 0.8, blur: 7 });
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(Lc, 0, 0); ctx.restore();
+};
+F5.shot(FR.T.f2, FR.T.f3, FR.shotF2, { grade: 'rgba(90,70,40,0.12)', vig: 0.45, grain: 0.06 });

@@ -13,10 +13,7 @@
 <script>
 "use strict";
 let LC_; window.ready=(async()=>{for (const [n,u] of [["Cinzel","../assets/fonts/Cinzel-VF.ttf"],["Inter","../assets/fonts/Inter-VF.ttf"]]){const f=new FontFace(n,`url(${u})`,{weight:"100 900"});await f.load();document.fonts.add(f);} LC_=document.getElementById("c").getContext("2d");})();
-const LTT=QT.lit(0.3,"#ffe2b0","#3a2a40","#ffe8c0");
 window.renderFrame=t=>{const c=LC_;c.setTransform(1,0,0,1,0,0);c.fillStyle="#c8b8a0";c.fillRect(0,0,W,H);
- const p=EX.walk(t,{yaw:0.1});
- if (t<1) HU.draw(c,540,1300,1.0,C5.moses,p,LTT.Lt,t,{L:LTT.L});
- else { const cv=pooled('tst',700,1100), x=cv.getContext('2d'); x.translate(350-540, 1050-1300); HU.draw(x,540,1300,1.0,C5.moses,p,LTT.Lt,t,{L:LTT.L}); c.drawImage(cv,540-350,1300-1050); }
+ const A=EX.atlas(t<1?'front':'back', t<1?EX.L1:EX.L2, t<1?'front':'back'); c.drawImage(A,0,0); c.fillStyle='#000'; c.font='30px Inter'; c.fillText(A.width+'x'+A.height,20,1900);
 };
 </script></body></html>
