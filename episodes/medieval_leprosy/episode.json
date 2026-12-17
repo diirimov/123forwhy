@@ -1,0 +1,20 @@
+{
+  "slug": "medieval_leprosy",
+  "title": "MEDIEVAL LEPROSY",
+  "subtitle": "Leprosy in the Middle Ages",
+  "year": null,
+  "status": "music: three 15 s hook previews delivered 2026-12-17, waiting for the user's choice",
+  "branch": "claude/modest-faraday-byucdv",
+  "music": {
+    "hooks": [
+      "music/hooks/LEPROSY_HOOK_1_MEDIEVAL_BOUNCE.wav",
+      "music/hooks/LEPROSY_HOOK_2_DARK_FOLK_CLUB.wav",
+      "music/hooks/LEPROSY_HOOK_3_CURSED_FESTIVAL.wav"
+    ],
+    "chosen": null,
+    "final": null
+  },
+  "film": {
+    "final": null
+  }
+}

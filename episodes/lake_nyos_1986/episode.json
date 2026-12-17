@@ -3,7 +3,7 @@
   "title": "THE KILLER LAKE",
   "subtitle": "Lake Nyos Disaster, Cameroon, 1986",
   "year": 1986,
-  "status": "music: three 15 s hook previews delivered, waiting for the user's choice",
+  "status": "music: all three hook previews rejected 2026-12-17 (\"The previous music direction is completely rejected. Start from scratch.\"); the user moved on to episodes/medieval_leprosy",
   "branch": "claude/modest-faraday-byucdv",
   "music": {
     "hooks": [
@@ -14,5 +14,7 @@
     "chosen": null,
     "final": null
   },
-  "film": {"final": null}
+  "film": {
+    "final": null
+  }
 }

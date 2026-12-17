@@ -6,6 +6,7 @@ Every message from the user about this episode, as it arrives. At approval, dist
 | Date | Version | User said | Change (commit) |
 |---|---|---|---|
 | 2026-12-17 | — (new episode) | Brief "NEW EPISODE — THE KILLER LAKE" (verbatim below): music only, three genuinely different 15 s hooks (A THE CURSED LAKE 134 BPM D minor; B MIDNIGHT IN CAMEROON 130 BPM G minor; C THE INVISIBLE DEATH 138 BPM F minor). Study Kuru Jungle Dance V2, Tetanus, Dancing Plague and Possessed Nuns first. "Our recent soundtracks have been losing their danceability." "Stop after delivering the three previews and wait for my selection." | `music/hooks/` (three previews, source, cues, QA) |
+| 2026-12-17 | hooks A/B/C | "The previous music direction is completely rejected. Start from scratch." The user moved straight to a new episode (medieval LEPROSY, `episodes/medieval_leprosy/`) with a new music brief; no Lake Nyos hook was chosen. | previews kept untouched as a record |
 
 ## 2026-12-17 brief (verbatim)
 
