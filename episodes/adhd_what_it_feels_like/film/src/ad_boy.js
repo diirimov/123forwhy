@@ -1,0 +1,138 @@
+// ============================================================================
+// WHAT ADHD FEELS LIKE · the protagonist (Theo, 16) on the cs_face / cs_body rig.
+//   identity: messy dark-brown hair built from individual locks (a cowlick at the crown, a fringe that falls in three
+//   directions), warm brown eyes, freckles across the nose and cheeks, thick brows with a small notch in the screen-right
+//   one, an oversized muted-teal hoodie with cream drawstrings.
+//   Hooks called by the rig: adHairBack / adHairFront (P.hair === 'messy'), adSkinExtra (P.boy), adHoodieBust /
+//   adHoodCollar (outfit 'hoodie'), window.AD_REFL (pupil reflections, set by a shot).
+// ============================================================================
+'use strict';
+CS_SKIN.theo = { base: '#eec3a2', light: '#fde3ca', dark: '#a0664a', shadow: '#c58a6c', blush: '#e88f78', lip: '#c47868', lipL: '#de988a', lipD: '#8c4a40', brow: '#2c1a12' };
+CS_PERS.theo = { name: 'Theo', boy: true, skin: CS_SKIN.theo, w: 1.0, jaw: 1.04, chin: 1.05, eyeS: 1.22, eyeX: 1.0, eyeTilt: -0.02, iris: '#96602c', irisD: '#3c2010',
+    browT: 1.5, browArch: 0.6, browNotch: 1, noseW: 0.9, noseL: 0.9, lipW: 1.0, lipT: 0.82, female: false, lashes: 0.45, age: 0, freckles: 0,
+    hair: 'messy', hairCol: '#3e2618', hairHi: '#96623c', hairD: '#170c07', seed: 53, bodyW: 1.06 };
+CS_OUTFIT.hoodie = { c: '#4d918c', hi: '#8cc8bc', d: '#1f4d54', neck: 'hood', string: '#efe6d2' };
+CS_SLEEVE.hoodie = { rib: true };
+// light rigs of this film: amber key against teal shadow
+CS_LT.amber  = { x: 0.62, y: -0.3, key: '#ffdcae', amb: '#2c5a62', rim: '#ffd29a', rimK: 1.0, k: 1.05, warm: 1, cool: '#58b4b8' };
+CS_LT.amberL = { x: -0.62, y: -0.3, key: '#ffdcae', amb: '#2c5a62', rim: '#ffd29a', rimK: 1.0, k: 1.05, warm: 1, cool: '#58b4b8' };
+CS_LT.screen = { x: -0.5, y: 0.1, key: '#cfe4ff', amb: '#33284e', rim: '#9fc6ff', rimK: 1.0, k: 0.95, warm: 0.2, cool: '#8a6cff' };
+CS_LT.mind   = { x: 0.3, y: -0.4, key: '#ffe0c0', amb: '#2a1c58', rim: '#7ce8ff', rimK: 1.25, k: 0.9, warm: 0.5, cool: '#a070ff' };
+
+// ---------------------------------------------------------------- skin: freckles, teal bounce, specular
+function adSkinExtra(ctx, F, lx) {
+    const { P, ex, S, rot, Lt, out } = F;
+    const xs = out.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), cx = (x0 + x1) / 2, hw = (x1 - x0) / 2;
+    // cool bounce on the shadow side (teal against the amber key)
+    const cool = Lt.cool || '#58b4b8', sx = cx - Math.sign(lx || 1) * hw * 1.02;
+    ctx.fillStyle = rgr(ctx, sx, 30, 4, hw * 0.85, [[0, csA(cool, 0.34)], [0.6, csA(cool, 0.1)], [1, csA(cool, 0)]]); ctx.fillRect(-300, -300, 600, 600);
+    // a warmer nose and ears (blood under thin skin)
+    const nt = rot(0, 62, csSurfZ(0, 62, P) + 22);
+    ctx.fillStyle = rgr(ctx, nt[0], nt[1], 2, 30, [[0, csA(S.blush, 0.3)], [1, csA(S.blush, 0)]]); ctx.fillRect(nt[0] - 40, nt[1] - 40, 80, 80);
+    // freckles: a band over the nose bridge and both cheeks, three sizes
+    const r = rngFrom(531);
+    for (let i = 0; i < 74; i++) {
+        const u = r() * 2 - 1, fx = u * 92, fy = 34 + (r() - 0.5) * 34 + Math.abs(u) ** 1.6 * 16 - (1 - Math.abs(u)) * 6, sz = 1.1 + r() * r() * 2.1;
+        const z = csSurfZ(fx, fy, P) + (Math.abs(fx) < 16 ? 14 * (1 - Math.abs(fx) / 16) : 0), p = rot(fx, fy, z), f = csFace(fx, fy, P, ex);
+        ctx.fillStyle = csA(csMix(S.dark, '#8a4a2c', 0.5), (0.3 + 0.32 * r()) * (0.5 + 0.5 * f));
+        ellipse(ctx, p[0], p[1], sz * (0.5 + 0.5 * f), sz * 0.9, r() * 3); ctx.fill();
+    }
+    // specular: forehead, the cheekbone on the key side
+    const sd = lx >= 0 ? 1 : -1, ck = rot(sd * 78, 34, csSurfZ(sd * 78, 34, P));
+    ctx.fillStyle = rgr(ctx, ck[0], ck[1], 1, 30, [[0, csA('#fff4e2', 0.34 * Lt.k)], [1, csA('#fff4e2', 0)]]); ellipse(ctx, ck[0], ck[1], 30, 20, sd * 0.5); ctx.fill();
+}
+function csEarsHiddenBoy() { return false; }
+
+// ---------------------------------------------------------------- hair
+// lock list per layer. Every lock is its own ribbon (ink, fill, shade, sheen, strands) and sways with its own phase.
+function adLocks(F, layer) {
+    const { P, ex, t } = F, L = [], wind = ex.wind || 0, sw = 3 + wind * 14, hl = ex.hairLag || 0, hlift = ex.hairLift || 0;
+    const S_ = (x, y, dz = 16) => csScalp(F, x, y, dz);
+    const mk = (root, o) => L.push(csMkLock(root, Object.assign({ sway: sw * (o.swayK ?? 1), lag: hl * (0.7 + 0.6 * hash(o.seed)), lift: hlift * (0.6 + 0.8 * hash(o.seed + 3)), n: 12, freq: 1.1, amp: 3, rootW: 0.3, tip: 0.08, shine: 0.9 }, o), t, P, F));
+    if (layer === 'back') {
+        // tufts breaking the silhouette all round the skull, lower ones longer (nape), top ones springing up
+        const T = [[-132, -24, 2.75, 52, 50], [-128, -86, 3.2, 60, 56], [-104, -150, 3.75, 70, 60], [-62, -192, 4.25, 78, 58], [-14, -208, 4.62, 86, 60],
+                   [36, -204, 5.0, 84, 60], [82, -180, 5.45, 74, 60], [116, -136, 5.9, 66, 58], [132, -76, 0.15, 58, 56], [132, -20, 0.5, 52, 50]];
+        T.forEach(([x, y, a, len, w], i) => { const r = S_(x, y, -34); mk(r, { a0: a + Math.sin(i * 2.3) * 0.22, len: len + hash(i + 9) * 22, w, grav: 0.035 + (Math.abs(x) > 120 && y > -30 ? 0.12 : 0), seed: 600 + i, ph: i, tip: 0.04, flare: x < 0 ? -0.2 : 0.2 }); });
+    } else {
+        // side tufts in front of the ears
+        for (const sd of [-1, 1]) {
+            mk(S_(sd * 118, -96, 10), { a0: Math.PI / 2 + sd * 0.12, len: 80, w: 40, grav: 0.2, curl: 0, seed: 640 + sd, side: sd, inset: 8, ph: 1 + sd, tip: 0.06 });
+            mk(S_(sd * 106, -124, 14), { a0: Math.PI / 2 + sd * 0.5, len: 70, w: 44, grav: 0.14, curl: 0, seed: 644 + sd, side: sd, inset: 0, ph: 2 + sd });
+        }
+        // the fringe: three directions. A group swept to screen right, two locks falling back to the left, a short middle
+        // lock that never behaves. Roots sit high on the crown so each lock travels over the forehead's curve.
+        const fr = [   // [rootX, rootY, a0, len, w, curl, grav]
+            [-78, -168, 1.95, 100, 50, -0.4, 0.1], [-52, -178, 1.2, 108, 54, 0.4, 0.1], [-22, -184, 1.05, 114, 56, 0.45, 0.1], [8, -186, 0.92, 106, 54, 0.45, 0.11],
+            [40, -180, 0.82, 96, 52, 0.45, 0.13], [70, -166, 0.95, 84, 48, 0.4, 0.16], [-10, -176, 2.0, 80, 42, -0.4, 0.09], [26, -172, 1.62, 66, 36, 0.25, 0.06], [-96, -150, 2.2, 76, 44, -0.4, 0.16]];
+        fr.forEach(([x, y, a, len, w, curl, grav], i) => mk(S_(x, y, 24), { a0: a, len, w, grav, curl, seed: 660 + i, ph: i * 1.7, swayK: 1.6, dark: 0.7 }));
+        // the cowlick: three locks that spring up and over from the crown
+        [[-44, -196, 4.0, 60, 40, -0.3], [-4, -204, 4.75, 76, 42, 0.3], [40, -196, 5.5, 60, 40, 0.3]].forEach(([x, y, a, len, w, curl], i) => mk(S_(x, y, 18), { a0: a, len, w, grav: 0.07, curl: 0, seed: 680 + i, ph: i * 2.1, swayK: 2.2, tip: 0.04, flare: curl }));
+    }
+    return L;
+}
+function adHairBack(ctx, F, H) { csDrawLocks(ctx, F, adLocks(F, 'back'), H); }
+function adHairFront(ctx, F, H) {
+    const cap = csCap(ctx, F, H, [[-126, -34], [-118, -88], [-96, -116], [-58, -128], [-14, -124], [30, -128], [72, -122], [104, -104], [120, -84], [127, -34]], 20);
+    csCapStrands(ctx, F, H, cap, csScalp(F, -6, -176, 14));
+    csDrawLocks(ctx, F, adLocks(F, 'front'), H);
+}
+
+// ---------------------------------------------------------------- the hoodie (drawn inside csBust's clip, outfit space y - 40)
+function adHoodieBust(ctx, G, C, Lt, cx, o) {
+    const { L, R, sw } = G, lx = Lt.x, br = o.breath || 0;
+    // dropped shoulder seams (oversized): a seam curving down from each trapezius over the upper arm
+    for (const S of [L, R]) { const sd = Math.sign(S.sh[0] - cx) || 1;
+        ctx.strokeStyle = csA(C.d, 0.5); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(S.sh[0] - sd * 44, S.sh[1] + 34); ctx.bezierCurveTo(S.sh[0] - sd * 10, S.sh[1] + 110, S.sh[0] - sd * 26, S.sh[1] + 250, S.pit[0] + sd * 22, S.pit[1] + 60); ctx.stroke();
+        ctx.strokeStyle = csA(C.hi, 0.22); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(S.sh[0] - sd * 50, S.sh[1] + 36); ctx.bezierCurveTo(S.sh[0] - sd * 18, S.sh[1] + 110, S.sh[0] - sd * 34, S.sh[1] + 250, S.pit[0] + sd * 14, S.pit[1] + 60); ctx.stroke();
+        // folds: fabric hanging from the shoulder toward the chest, and compression at the armpit
+        const F1 = [[-120, 70, -150, 260, 9, 0.34], [-70, 60, -30, 330, 7, 0.22], [-170, 150, -110, 420, 8, 0.3], [-36, 260, -70, 520, 10, 0.26], [-150, 430, -60, 640, 9, 0.24], [-210, 560, -160, 820, 8, 0.2]];
+        for (const [ax, ay, bx, by, w, a] of F1) { const x0 = S.sh[0] + sd * ax, y0 = S.sh[1] + ay, x1 = S.sh[0] + sd * bx, y1 = S.sh[1] + by + br * 4;
+            ctx.strokeStyle = csA(C.d, a); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2 - sd * 26, (y0 + y1) / 2, x1, y1); ctx.stroke();
+            ctx.strokeStyle = csA(C.hi, a * (lx * sd > 0 ? 0.9 : 0.4)); ctx.lineWidth = w * 0.5; ctx.beginPath(); ctx.moveTo(x0 + sd * 10, y0 + 4); ctx.quadraticCurveTo((x0 + x1) / 2 - sd * 12, (y0 + y1) / 2, x1 + sd * 10, y1); ctx.stroke(); }
+    }
+    // chest: the soft valley between the pecs under heavy fleece, hanging folds
+    ctx.strokeStyle = csA(C.d, 0.2); ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(cx - 10, 380); ctx.bezierCurveTo(cx - 30, 520, cx + 20, 660, cx - 6, 860); ctx.stroke();
+    // fleece texture: a faint heathered weave
+    const r = rngFrom(977); for (let i = 0; i < 520; i++) { const x = cx - sw - 40 + r() * (2 * sw + 80), y = 250 + r() * 1250; ctx.fillStyle = r() < 0.5 ? csA(C.hi, 0.1) : csA(C.d, 0.12); ctx.fillRect(x, y, 2 + r() * 3, 1.6); }
+    // the kangaroo pocket
+    ctx.beginPath(); ctx.moveTo(cx - 190, 1010); ctx.lineTo(cx + 190, 1010); ctx.lineTo(cx + 250, 1320); ctx.lineTo(cx - 250, 1320); ctx.closePath();
+    ctx.fillStyle = csA(C.d, 0.14); ctx.fill(); ctx.strokeStyle = csA(CS_INK, 0.5); ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.strokeStyle = csA(C.hi, 0.3); ctx.lineWidth = 2; ctx.setLineDash([9, 7]); ctx.beginPath(); ctx.moveTo(cx - 180, 1022); ctx.lineTo(cx + 180, 1022); ctx.stroke(); ctx.setLineDash([]);
+}
+// hood + neckline + drawstrings; drawn after the neck and before the face (collar space: y - 38)
+function adHoodCollar(ctx, G, C, Lt, cx, o) {
+    const lx = Lt.x, t = o.t || 0, bc = G.cx, sway = Math.sin(t * 1.7) * 5 + (o.stringLag || 0);
+    const shade = sd => lgr(ctx, bc + sd * 40, 0, bc + sd * 250, 0, lx * sd > 0 ? [[0, csMix(C.c, C.d, 0.35)], [0.6, C.c], [1, C.hi]] : [[0, csMix(C.c, C.d, 0.5)], [0.6, csMix(C.c, C.d, 0.25)], [1, csMix(C.c, C.d, 0.05)]]);
+    // a cream T-shirt under the hoodie closes the base of the neck
+    ctx.beginPath(); ctx.moveTo(bc - 74, 214); ctx.quadraticCurveTo(bc, 262, bc + 74, 214); ctx.lineTo(bc + 90, 300); ctx.lineTo(bc - 90, 300); ctx.closePath(); ctx.fillStyle = '#efe7d6'; ctx.fill();
+    ctx.strokeStyle = csA(CS_INK, 0.6); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bc - 74, 214); ctx.quadraticCurveTo(bc, 262, bc + 74, 214); ctx.stroke();
+    ctx.strokeStyle = 'rgba(120,100,80,0.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bc - 70, 224); ctx.quadraticCurveTo(bc, 272, bc + 70, 224); ctx.stroke();
+    // the front neckline: a thick doubled edge crossing below the throat
+    const edge = () => { ctx.beginPath(); ctx.moveTo(bc - 100, 240); ctx.bezierCurveTo(bc - 56, 336, bc + 56, 336, bc + 100, 240); };
+    edge(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 32; ctx.stroke();
+    edge(); ctx.strokeStyle = lgr(ctx, bc - 90, 0, bc + 90, 0, lx > 0 ? [[0, C.d], [0.6, C.c], [1, C.hi]] : [[0, C.hi], [0.4, C.c], [1, C.d]]); ctx.lineWidth = 26; ctx.stroke();
+    ctx.strokeStyle = csA(C.d, 0.5); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(bc - 78, 272); ctx.bezierCurveTo(bc - 46, 334, bc + 46, 334, bc + 78, 272); ctx.stroke();
+    // the hood lying on the shoulders: two soft folded lobes beside the neck
+    for (const sd of [-1, 1]) {
+        const lobe = () => { ctx.beginPath(); ctx.moveTo(bc + sd * 50, 250); ctx.bezierCurveTo(bc + sd * 60, 226, bc + sd * 86, 210, bc + sd * 118, 214);
+            ctx.bezierCurveTo(bc + sd * 168, 208, bc + sd * 204, 258, bc + sd * 200, 300); ctx.bezierCurveTo(bc + sd * 160, 324, bc + sd * 100, 334, bc + sd * 30, 330); ctx.closePath(); };
+        lobe(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = shade(sd); ctx.fill();
+        ctx.save(); lobe(); ctx.clip();
+        // the hood's inside (darker) showing at the neck, and two fold lines
+        ctx.fillStyle = csA(C.d, 0.6); ctx.beginPath(); ctx.moveTo(bc + sd * 50, 250); ctx.bezierCurveTo(bc + sd * 60, 232, bc + sd * 80, 218, bc + sd * 104, 218); ctx.bezierCurveTo(bc + sd * 88, 226, bc + sd * 78, 260, bc + sd * 76, 300); ctx.lineTo(bc + sd * 30, 330); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = csA(C.d, 0.4); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(bc + sd * 124, 206); ctx.bezierCurveTo(bc + sd * 152, 240, bc + sd * 152, 286, bc + sd * 124, 326); ctx.stroke();
+        ctx.strokeStyle = csA(C.hi, 0.3); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(bc + sd * 136, 210); ctx.bezierCurveTo(bc + sd * 166, 244, bc + sd * 166, 286, bc + sd * 140, 322); ctx.stroke();
+        ctx.strokeStyle = csA(C.d, 0.3); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(bc + sd * 172, 240); ctx.bezierCurveTo(bc + sd * 186, 266, bc + sd * 184, 290, bc + sd * 172, 312); ctx.stroke();
+        if (lx * sd > 0) { ctx.strokeStyle = csA(Lt.rim, 0.5 * Lt.rimK); ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(bc + sd * 100, 190); ctx.bezierCurveTo(bc + sd * 168, 208, bc + sd * 204, 258, bc + sd * 200, 300); ctx.stroke(); }
+        ctx.restore();
+    }
+    // eyelets and the two cream drawstrings (unequal lengths; they swing with a lag)
+    for (const sd of [-1, 1]) {
+        const ex0 = bc + sd * 46, ey0 = 318, len = sd < 0 ? 250 : 196, tx = ex0 + sd * 10 + sway * (sd < 0 ? 1 : 0.8), ty = ey0 + len;
+        ctx.fillStyle = csMix(C.d, '#000000', 0.3); ellipse(ctx, ex0, ey0, 8, 8); ctx.fill(); ctx.strokeStyle = '#c8ccd0'; ctx.lineWidth = 2.5; ctx.stroke();
+        const path = () => { ctx.beginPath(); ctx.moveTo(ex0, ey0); ctx.bezierCurveTo(ex0 + sd * 4, ey0 + len * 0.4, tx - sway * 0.6, ey0 + len * 0.7, tx, ty); };
+        path(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 11; ctx.stroke(); path(); ctx.strokeStyle = C.string || '#efe6d2'; ctx.lineWidth = 7; ctx.stroke();
+        ctx.save(); ctx.translate(tx, ty); ctx.rotate(sway * 0.012); ctx.fillStyle = '#d8dce0'; ctx.strokeStyle = CS_INK; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-6, -4, 12, 26, 3); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+}
