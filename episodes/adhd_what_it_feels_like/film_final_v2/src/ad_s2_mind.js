@@ -337,13 +337,13 @@ function m3Flight(ctx, t) {
         const antic = Math.sin(span(t, 15.12, 15.4) * Math.PI), reach = easeInOut(span(t, 15.3, 15.98), 2.2), strain = smoother(span(t, 15.9, 16.28)) * (1 - smoother(span(t, 16.34, 16.6))), gone = smoother(span(t, 16.34, 16.56)), away = easeInOut(span(t, 16.48, 17.0), 2);
         ex.lean = (ex.yaw || 0) * 0.16 + 0.06 * reach * (1 - away) - C.bank * 1.6; ex.bodyDx = (ex.yaw || 0) * 40 + 10 * reach * (1 - away);
         ex.bodyDy = 10 * (1 - k0) + 14 * antic - 22 * reach * (1 - away) - 16 * strain + adWobble(t, 16.36, 3.2, 5) * 10; ex.squash = 0.02 * antic - 0.02 * reach * (1 - away) - 0.02 * strain;
-        ex.shoulders = (ex.shoulders || 0) + 0.25 * (1 - k0); ex.shrugR = 0.55 * reach * (1 - away) + 0.2 * strain; ex.trem = 0.3 * strain;
+        ex.shoulders = (ex.shoulders || 0) + 0.25 * (1 - k0); ex.shrugR = 0.55 * reach * (1 - away) + 0.2 * strain; ex.trem = 0.3 * strain; ex.roll = (ex.roll || 0) - 0.07 * reach * (1 - away); ex.headDx = (ex.headDx || 0) - 10 * reach * (1 - away);   // the head tips away from the raised arm
         const y = T.y + Math.sin(t * 1.5) * 8 - 172 * rise - 26 * Math.sin(span(t, 19.95, 20.2) * Math.PI) + 1150 * sink, x = T.x + Math.sin(t * 0.9) * 5 - C.bank * 500;
         // the wrist: from hanging at his side, up in an arc, to just short of the notebook's lower edge; after 16.34 it stays where the notebook WAS
         const tn = Math.min(t, 16.33), Nn = m3Proj(M3_WORLDS[NI], tn, m3Cam(tn)), gap = lerp(70, -16, smoother(span(tn, 15.86, 16.3))), hs = s * lerp(1.0, 0.86, reach);
-        const tipT = [Nn.x + 70 * Nn.sc, Nn.y + 232 * Nn.sc + gap], hrotT = -0.2, wT = [tipT[0] + Math.sin(hrotT) * -205 * hs, tipT[1] + Math.cos(hrotT) * 205 * hs];
+        const tipT = [Nn.x + 190 * Nn.sc, Nn.y + 232 * Nn.sc + gap], hrotT = -0.1, wT = [tipT[0] + Math.sin(hrotT) * -205 * hs, tipT[1] + Math.cos(hrotT) * 205 * hs];
         // an arm of fixed length that grows from his shoulder: what it cannot cover, the body covers by rising
-        const LU = 400, LF = 300, maxL = (LU + LF) * s * 0.965, shP = csShoulderPt(x, y, s, CS_PERS.theo, { shrugR: (ex.shoulders || 0) + ex.shrugR, shrugL: ex.shoulders || 0, twist: (ex.yaw || 0) * 0.5 }, 1), up = reach * (1 - away);
+        const LU = 400, LF = 300, maxL = (LU + LF) * s * 0.9, shP = csShoulderPt(x, y, s, CS_PERS.theo, { shrugR: (ex.shoulders || 0) + ex.shrugR, shrugL: ex.shoulders || 0, twist: (ex.yaw || 0) * 0.5 }, 1), up = reach * (1 - away);
         let wF = m3InvBody(x, y, s, ex, wT); for (let it = 0; it < 3; it++) { const d = Math.hypot(wF[0] - shP[0], wF[1] - shP[1]); if (d <= maxL) break; ex.bodyDy -= Math.min(150, (d - maxL) * 1.02) / s * up; wF = m3InvBody(x, y, s, ex, wT); }
         const wR = [x + 430 * s, y + 590 * s], wm = [x + 470 * s, y + 230 * s], u = reach;
         let wx = (1 - u) * (1 - u) * wR[0] + 2 * u * (1 - u) * wm[0] + u * u * wF[0], wy = (1 - u) * (1 - u) * wR[1] + 2 * u * (1 - u) * wm[1] + u * u * wF[1];
@@ -352,7 +352,7 @@ function m3Flight(ctx, t) {
         { const dx = wx - shP[0], dy = wy - shP[1], d = Math.hypot(dx, dy); if (d > maxL) { wx = shP[0] + dx / d * maxL; wy = shP[1] + dy / d * maxL; } }
         // the hand continues the forearm (same 2-bone solve as the sleeve, elbow low); at full stretch the wrist extends toward the page,
         // when the reach fails it droops, and on the way down the hand trails behind the falling forearm
-        const eA = ik(shP[0], shP[1], wx, wy, LU * s, LF * s, 1), eB = ik(shP[0], shP[1], wx, wy, LU * s, LF * s, -1), eP = eA[1] >= eB[1] ? eA : eB, fore = Math.atan2(wy - eP[1], wx - eP[0]) + Math.PI / 2;
+        const eA = ik(shP[0], shP[1], wx, wy, LU * s, LF * s, 1), eB = ik(shP[0], shP[1], wx, wy, LU * s, LF * s, -1), eP = eA[0] >= eB[0] ? eA : eB, fore = Math.atan2(wy - eP[1], wx - eP[0]) + Math.PI / 2;
         const dT = ((hrotT - fore + Math.PI * 3) % TAU) - Math.PI, hrot = fore + dT * 0.4 * up + 0.2 * gone * (1 - away) - 0.45 * Math.sin(away * Math.PI);
         const Hh = adOpenArmH(wx, wy, hs, hrot), armOn = t > 15.14;
         const openK = smoother(span(t, 15.6, 15.98)), grasp = 0.6 * smoother(span(t, 16.36, 16.5)) * (1 - smoother(span(t, 16.56, 16.82))) + 0.28 * away, cu0 = lerp(0.55, 0.06, openK) - 0.04 * strain;
@@ -360,8 +360,15 @@ function m3Flight(ctx, t) {
         ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgr(ctx, x, y - 120, 30, 620, [[0, 'rgba(120,90,255,0.22)'], [1, 'rgba(120,90,255,0)']]); ctx.fillRect(0, 300, W, 1700); ctx.restore();
         m3Theo(ctx, t, x, y, s, ex, {
             Lt: Object.assign({}, CS_LT.mind, { rimK: lerp(1.25, 0.45, lk), rim: csMix('#7ce8ff', '#ffd6b0', lk), k: lerp(0.9, 1.02, lk), amb: csMix('#2a1c58', '#3a2850', lk) }),
-            fig: { arms: armOn ? [{ sd: 1, hand: Hh, defer: true, noHand: true, Lu: LU, Lf: LF }] : [] },
+            fig: { arms: armOn ? [{ sd: 1, hand: Hh, defer: true, noHand: true, Lu: LU, Lf: LF, bend: 'right' }] : [] },
             hands: c => { if (!armOn) return;
+                // cloth: folds bunching in the crook of the elbow and under the armpit as the arm goes up
+                { const fk = clamp(up * 1.4), ux = (eP[0] - shP[0]), uy = (eP[1] - shP[1]), ul = Math.hypot(ux, uy) || 1, fx = (wx - eP[0]), fy = (wy - eP[1]), fl2 = Math.hypot(fx, fy) || 1;
+                  const bx = -(ux / ul + -fx / fl2), by = -(uy / ul + -fy / fl2), bl = Math.hypot(bx, by) || 1, ix = bx / bl, iy = by / bl;   // toward the inside of the bend
+                  c.save(); c.lineCap = 'round'; c.strokeStyle = `rgba(14,48,58,${0.5 * fk})`; c.lineWidth = 3.2 * s;
+                  for (let k = -1; k <= 1; k++) { const ox = eP[0] - ix * 34 * s + (ux / ul) * k * 16 * s, oy = eP[1] - iy * 34 * s + (uy / ul) * k * 16 * s; c.beginPath(); c.moveTo(ox, oy); c.quadraticCurveTo(ox + ix * 30 * s - iy * k * 10 * s, oy + iy * 30 * s + ix * k * 10 * s, ox + ix * 62 * s, oy + iy * 62 * s); c.stroke(); }
+                  c.lineWidth = 2.8 * s; for (let k = 0; k < 2; k++) { const ax = shP[0] + (ux / ul) * (60 + k * 26) * s, ay = shP[1] + (uy / ul) * (60 + k * 26) * s + 40 * s; c.beginPath(); c.moveTo(ax - 34 * s, ay + 8 * s); c.quadraticCurveTo(ax - 6 * s, ay - 10 * s, ax + 22 * s, ay - 2 * s); c.stroke(); }
+                  c.restore(); }
                 // a reaching hand: fingers long and only a little apart, index and middle leading, ring and little finger a touch behind;
                 // when the page is gone they close on nothing one after another, little finger first
                 const g = i => 0.8 * smoother(span(t, 16.34 + (3 - i) * 0.04, 16.47 + (3 - i) * 0.04)) * (1 - smoother(span(t, 16.62, 16.9))) + 0.32 * away;

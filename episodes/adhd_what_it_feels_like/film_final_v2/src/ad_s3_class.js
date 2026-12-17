@@ -547,22 +547,22 @@ function clPenFist(ctx, x, y, s, S, c, tipOut, o = {}) {
         ctx.fillStyle = csA('#fff6ea', 0.38); ellipse(ctx, kx - L * 0.5, ky + (ty - ky) * 0.4 - w0 * 0.24, L * 0.26, 4.5, fan); ctx.fill(); }
     // --- thumb, in two phalanges: it leaves the hand at the web above the index knuckle, rises to the IP joint and folds down so the pad sits on the clicker.
     // We see it from its back/side, so the nail is a plate lying along the top of the last phalanx, not a disc on the tip.
-    { const mcp = [90, -100], ip = [24 - 4 * cp, -183 + 9 * cp], tip = [-50, -155 + 15 * cp];
+    { const mcp = [70, -106], ip = [18 - 3 * cp, -165 + 8 * cp], tip = [-40, -151 + 15 * cp];   // proximal ~75, distal ~58: shorter than the index, thicker
         const seg = (P, Q, w0, w1, cap) => { const a = Math.atan2(Q[1] - P[1], Q[0] - P[0]), L = Math.hypot(Q[0] - P[0], Q[1] - P[1]); ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(a);
             ctx.beginPath(); ctx.moveTo(0, -w0 / 2); ctx.bezierCurveTo(L * 0.35, -w0 * 0.53, L * 0.7, -w1 * 0.54, L - cap * w1 * 0.3, -w1 / 2);
             ctx.bezierCurveTo(L + cap * w1 * 0.42, -w1 * 0.46, L + cap * w1 * 0.42, w1 * 0.46, L - cap * w1 * 0.3, w1 / 2); ctx.bezierCurveTo(L * 0.7, w1 * 0.56, L * 0.35, w0 * 0.55, 0, w0 / 2); ctx.arc(0, 0, w0 / 2, Math.PI / 2, -Math.PI / 2); ctx.closePath(); return [a, L]; };
         const fillSeg = (P, Q, w0, w1) => { ctx.fillStyle = lgr(ctx, 0, -w0 / 2, 0, w0 / 2, [[0, S.light], [0.45, S.base], [1, csMix(S.base, S.dark, 0.42)]]); ctx.fill(); };
         // the thenar mass (thumb metacarpal) that the hand's back will overlap
-        blob(() => { ctx.ellipse(120, -66, 56, 30, -0.42, 0, TAU); }, sk(60, -110, 160, -30));
+        blob(() => { ctx.ellipse(112, -70, 50, 28, -0.36, 0, TAU); }, sk(60, -110, 160, -30));
         // outlines first, then fills: the two phalanges read as one finger with a real knuckle
-        for (const pass of [0, 1]) { for (const [P, Q, w0, w1, cap] of [[mcp, ip, 52, 44, 0], [ip, tip, 44, 35, 1]]) { seg(P, Q, w0, w1, cap); if (!pass) { ctx.strokeStyle = ink; ctx.lineWidth = lw * 2; ctx.stroke(); } else fillSeg(P, Q, w0, w1); ctx.restore(); }
-            ctx.beginPath(); ctx.arc(ip[0] + 1, ip[1] + 2, 23.5, 0, TAU); if (!pass) { ctx.strokeStyle = ink; ctx.lineWidth = lw * 2; ctx.stroke(); } else { ctx.fillStyle = rgr(ctx, ip[0] - 4, ip[1] - 10, 2, 36, [[0, S.light], [0.6, S.base], [1, csMix(S.base, S.dark, 0.3)]]); ctx.fill(); } }
+        for (const pass of [0, 1]) { for (const [P, Q, w0, w1, cap] of [[mcp, ip, 54, 45, 0], [ip, tip, 45, 36, 1]]) { seg(P, Q, w0, w1, cap); if (!pass) { ctx.strokeStyle = ink; ctx.lineWidth = lw * 2; ctx.stroke(); } else fillSeg(P, Q, w0, w1); ctx.restore(); }
+            ctx.beginPath(); ctx.arc(ip[0] + 1, ip[1] + 2, 22.5, 0, TAU); if (!pass) { ctx.strokeStyle = ink; ctx.lineWidth = lw * 2; ctx.stroke(); } else { ctx.fillStyle = rgr(ctx, ip[0] - 4, ip[1] - 10, 2, 36, [[0, S.light], [0.6, S.base], [1, csMix(S.base, S.dark, 0.3)]]); ctx.fill(); } }
         // IP knuckle: a soft bump of light on top, creases over the joint, the fold of skin inside the bend
         ctx.fillStyle = rgr(ctx, ip[0] + 4, ip[1] - 8, 1, 22, [[0, csA('#fff2e2', 0.55)], [1, csA('#fff2e2', 0)]]); ctx.fillRect(ip[0] - 22, ip[1] - 30, 48, 48);
         ctx.strokeStyle = csA(S.dark, 0.32); ctx.lineWidth = 1.8; for (const k of [-5, 1, 7]) { ctx.beginPath(); ctx.moveTo(ip[0] + k - 5, ip[1] - 15 + Math.abs(k) * 0.4); ctx.quadraticCurveTo(ip[0] + k + 3, ip[1] - 6, ip[0] + k + 1, ip[1] + 5); ctx.stroke(); }
         ctx.strokeStyle = csA(S.dark, 0.5); ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(ip[0] + 2, ip[1] + 23); ctx.quadraticCurveTo(ip[0] + 12 + 3 * cp, ip[1] + 16, ip[0] + 16, ip[1] + 24 + 3 * cp); ctx.stroke();
         // the last phalanx in its own frame: +x to the tip, +y is the top (nail) side
-        const [a, L] = seg(ip, tip, 44, 35, 1); ctx.clip();
+        const [a, L] = seg(ip, tip, 45, 36, 1); ctx.clip();
         ctx.fillStyle = csA(S.blush, 0.2 + 0.3 * cp); ellipse(ctx, L * 0.86, -9, 20, 9); ctx.fill();                                            // the pad, flushed where it presses
         const nail = () => { ctx.beginPath(); ctx.moveTo(L * 0.5, 19); ctx.bezierCurveTo(L * 0.44, 14, L * 0.44, 5, L * 0.52, 1); ctx.bezierCurveTo(L * 0.72, -2.5, L * 0.94, -2, L * 1.06, 3); ctx.bezierCurveTo(L * 1.13, 9, L * 1.1, 16, L * 1.0, 19.5); ctx.bezierCurveTo(L * 0.85, 22, L * 0.66, 22, L * 0.5, 19); ctx.closePath(); };
         nail(); ctx.fillStyle = lgr(ctx, 0, 22, 0, -2, [[0, csMix('#fbe6dc', S.light, 0.25)], [0.6, csMix('#f2c8ba', S.base, 0.3)], [1, csMix('#e0a898', S.base, 0.4)]]); ctx.fill(); ctx.strokeStyle = csA(S.dark, 0.6); ctx.lineWidth = 2; ctx.stroke();

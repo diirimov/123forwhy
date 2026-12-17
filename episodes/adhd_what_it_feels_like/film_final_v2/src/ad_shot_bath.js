@@ -183,10 +183,11 @@ function btTap(ctx, t) {   // he left the water running
 }
 function btReach(ctx, t) {   // his left hand comes over the counter for the phone
     const k = easeInOut(span(t, 6.2, 6.6), 2.2); if (k <= 0) return; const S = CS_SKIN.theo;
-    const wx = lerp(1230, 838, k), wy = lerp(1470, 1612, k) - Math.sin(k * Math.PI) * 46, hs = lerp(1.05, 1.42, k), rot = Math.PI - 0.34 + 0.2 * k, grab = smoother(span(k, 0.6, 1));
+    const wx = lerp(940, 838, k), wy = lerp(1470, 1612, k) - Math.sin(k * Math.PI) * 40, hs = lerp(1.0, 1.42, k), rot = Math.PI + lerp(0.05, 0.3, k),   // the arm swings out from his own shoulder; the hand continues the forearm
+         grab = smoother(span(k, 0.6, 1));
     ctx.save();   // enters from the frame edge, fully solid (no fade)
-    adShadow(ctx, lerp(1190, 806, k), 1742, 150 * hs * 0.8, 56, 0.34 * k);
-    adSleeve(ctx, lerp(1480, 1150, k), 1392, wx + 14, wy - 18, 200, 118 * hs * 0.8);
+    adShadow(ctx, lerp(900, 806, k), 1742, 150 * hs * 0.8, 56, 0.34 * k);
+    adSleeve(ctx, 990, 1225, wx + 10, wy - 22, 210, 118 * hs * 0.8);
     adHandOpen(ctx, wx, wy, hs, rot, { flip: true, curl: [0.12 + 0.3 * grab, 0.16 + 0.34 * grab, 0.2 + 0.34 * grab, 0.26 + 0.3 * grab], spread: 0.5 - 0.2 * grab, thumb: 0.7 - 0.3 * grab });
     ctx.restore();
 }
@@ -317,9 +318,14 @@ function btPhoneBack(ctx, x, y, sc, rot, t) {   // the phone in his left hand, i
     ctx.beginPath(); ctx.roundRect(-150, -270, 300, 520, 46); ctx.fillStyle = lgr(ctx, -150, 0, 150, 0, [[0, '#39435f'], [0.5, '#232a40'], [1, '#141a2a']]); ctx.fill(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 6; ctx.stroke();
     ctx.fillStyle = '#0a0e1a'; ctx.beginPath(); ctx.roundRect(34, -240, 90, 90, 24); ctx.fill(); ctx.fillStyle = '#3a4a6a'; ellipse(ctx, 62, -212, 13, 13); ctx.fill(); ellipse(ctx, 96, -178, 13, 13); ctx.fill(); ctx.fillStyle = 'rgba(160,190,255,0.7)'; ellipse(ctx, 58, -216, 4, 4); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.beginPath(); ctx.moveTo(-150, -120); ctx.lineTo(-20, -270); ctx.lineTo(60, -270); ctx.lineTo(-150, 0); ctx.fill();
-    for (const ph of ['ink', 'fill']) for (let i = 0; i < 4; i++) { const yy = -96 + i * 76, w = 66 - i * 5, L = [168, 190, 176, 148][i]; ctx.save(); ctx.translate(-176, yy); ctx.rotate(0.06 * (i - 1.5) + 0.02 * Math.sin(t * 1.3 + i));
-        adFinger(ctx, L, w, { S, nail: true, lw: 6, pass: ph }); ctx.restore(); }
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgr(ctx, 0, -300, 10, 330, [[0, 'rgba(150,190,255,0.14)'], [1, 'rgba(150,190,255,0)']]); ctx.fillRect(-420, -640, 840, 640); ctx.restore();
+    // the fingers curl round the phone's left edge from the palm behind it: each one starts as a knuckle on the edge
+    ctx.save(); ctx.beginPath(); ctx.rect(-170, -400, 600, 800); ctx.clip();
+    for (const ph of ['ink', 'fill']) for (let i = 0; i < 4; i++) { const yy = -96 + i * 76, w = 66 - i * 5, L = [196, 220, 204, 172][i]; ctx.save(); ctx.translate(-206, yy); ctx.rotate(0.06 * (i - 1.5) + 0.02 * Math.sin(t * 1.3 + i));
+        adFinger(ctx, L, w, { S, nail: true, lw: 6, pass: ph }); ctx.restore(); }
+    ctx.restore();
+    for (let i = 0; i < 4; i++) { const yy = -96 + i * 76 - 3 * (i - 1.5), w = 66 - i * 5; ctx.beginPath(); ctx.ellipse(-166, yy, 13, w * 0.47, 0, Math.PI / 2, Math.PI * 1.5); ctx.fillStyle = csMix(S.base, S.dark, 0.3); ctx.fill(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 6; ctx.stroke(); }
+    for (let i = 0; i < 4; i++) { const yy = -96 + i * 76, w = 66 - i * 5; ctx.fillStyle = 'rgba(10,12,30,0.22)'; ctx.beginPath(); ctx.ellipse(-60 + i * 4, yy + w * 0.5 + 4, 96, 7, 0, 0, TAU); ctx.fill(); }   // contact shadow under each finger
     ctx.restore();
 }
 shot(7.25, 8.824, (ctx, u, t) => {
