@@ -348,9 +348,12 @@ function m3Flight(ctx, t) {
         const wR = [x + 430 * s, y + 590 * s], wm = [x + 470 * s, y + 230 * s], u = reach;
         let wx = (1 - u) * (1 - u) * wR[0] + 2 * u * (1 - u) * wm[0] + u * u * wF[0], wy = (1 - u) * (1 - u) * wR[1] + 2 * u * (1 - u) * wm[1] + u * u * wF[1];
         wx += Math.sin(t * 43) * 1.6 * strain + adWobble(t, 16.34, 4, 6) * 12; wy += Math.cos(t * 37) * 1.6 * strain + 26 * gone * (1 - away);
-        wx = lerp(wx, wR[0], away) + Math.sin(away * Math.PI) * 50 * s; wy = lerp(wy, wR[1], away);
+        wx = lerp(wx, wR[0] + 340 * s, away) + Math.sin(away * Math.PI) * 50 * s; wy = lerp(wy, wR[1], away);
         { const dx = wx - shP[0], dy = wy - shP[1], d = Math.hypot(dx, dy); if (d > maxL) { wx = shP[0] + dx / d * maxL; wy = shP[1] + dy / d * maxL; } }
-        const drag = Math.sin(clamp(span(t, 15.3, 15.98)) * Math.PI), hrot = lerp(2.7, hrotT, easeInOut(span(t, 15.3, 15.96), 2)) + 0.25 * drag + 0.22 * gone * (1 - away) + 2.9 * away;
+        // the hand continues the forearm (same 2-bone solve as the sleeve, elbow low); at full stretch the wrist extends toward the page,
+        // when the reach fails it droops, and on the way down the hand trails behind the falling forearm
+        const eA = ik(shP[0], shP[1], wx, wy, LU * s, LF * s, 1), eB = ik(shP[0], shP[1], wx, wy, LU * s, LF * s, -1), eP = eA[1] >= eB[1] ? eA : eB, fore = Math.atan2(wy - eP[1], wx - eP[0]) + Math.PI / 2;
+        const dT = ((hrotT - fore + Math.PI * 3) % TAU) - Math.PI, hrot = fore + dT * 0.4 * up + 0.2 * gone * (1 - away) - 0.45 * Math.sin(away * Math.PI);
         const Hh = adOpenArmH(wx, wy, hs, hrot), armOn = t > 15.14;
         const openK = smoother(span(t, 15.6, 15.98)), grasp = 0.6 * smoother(span(t, 16.36, 16.5)) * (1 - smoother(span(t, 16.56, 16.82))) + 0.28 * away, cu0 = lerp(0.55, 0.06, openK) - 0.04 * strain;
         let lxa = 0, lxb = 0.4; M3_WORLDS.forEach((w, i) => { const S = WS[i], k = clamp(1 - Math.abs(Math.log(S.sc)) / 0.9) * (w.draw && !w.light ? 0 : 1); if (k > 0) { lxa += k * clamp((S.x - x) / 400, -1, 1); lxb += k; } }); const lx = lxa / lxb;
@@ -358,8 +361,13 @@ function m3Flight(ctx, t) {
         m3Theo(ctx, t, x, y, s, ex, {
             Lt: Object.assign({}, CS_LT.mind, { rimK: lerp(1.25, 0.45, lk), rim: csMix('#7ce8ff', '#ffd6b0', lk), k: lerp(0.9, 1.02, lk), amb: csMix('#2a1c58', '#3a2850', lk) }),
             fig: { arms: armOn ? [{ sd: 1, hand: Hh, defer: true, noHand: true, Lu: LU, Lf: LF }] : [] },
-            hands: c => { if (armOn) adHandOpen(c, wx, wy, hs, hrot, { flip: true, spread: lerp(0.3, 0.8, openK) * (1 - 0.7 * grasp) + 0.12 * strain, curl: [cu0 + 0.9 * grasp, cu0 * 0.8 + 1.0 * grasp, cu0 + 0.05 + 1.05 * grasp, cu0 + 0.12 + 1.1 * grasp], thumb: lerp(0.5, 0.95, openK) * (1 - 0.6 * grasp), thumbCurl: 0.2 + 0.5 * grasp }); },
+            hands: c => { if (!armOn) return;
+                // a reaching hand: fingers long and only a little apart, index and middle leading, ring and little finger a touch behind;
+                // when the page is gone they close on nothing one after another, little finger first
+                const g = i => 0.8 * smoother(span(t, 16.34 + (3 - i) * 0.04, 16.47 + (3 - i) * 0.04)) * (1 - smoother(span(t, 16.62, 16.9))) + 0.32 * away;
+                adHandOpen(c, wx, wy, hs, hrot, { flip: true, spread: lerp(0.18, 0.4, openK) * (1 - 0.6 * g(1)) + 0.06 * strain, curl: [cu0 + g(0), cu0 * 0.8 + 1.05 * g(1), cu0 + 0.05 + 0.14 * openK + 1.1 * g(2), cu0 + 0.1 + 0.26 * openK + 1.15 * g(3)], thumb: lerp(0.45, 0.72, openK) * (1 - 0.6 * g(0)), thumbCurl: 0.22 + 0.5 * g(0) }); },
             lights: c => {
+                if (up > 0.05) { c.fillStyle = rgr(c, x + 165 * s, y + 130 * s, 16, 210 * s, [[0, `rgba(22,12,56,${0.24 * up})`], [1, 'rgba(22,12,56,0)']]); c.fillRect(0, 0, W, H); }   // the raised arm's shadow on his hood and the side of his head
                 if (lk > 0.01 && Math.abs(lx) > 0.02) { const sd = Math.sign(lx), a = 0.3 * lk * Math.min(1, Math.abs(lx) * 1.4); c.fillStyle = lgr(c, x + sd * 120 * s, 0, x - sd * 300 * s, 0, [[0, 'rgba(26,14,64,0)'], [1, `rgba(26,14,64,${a})`]]); c.fillRect(0, 0, W, H); c.fillStyle = lgr(c, x - sd * 40 * s, 0, x + sd * 300 * s, 0, [[0, 'rgba(255,214,170,0)'], [1, `rgba(255,214,170,${a * 0.4})`]]); c.fillRect(0, 0, W, H); }
                 M3_WORLDS.forEach((w, i) => { const S = WS[i], k = clamp(1 - Math.abs(Math.log(S.sc)) / 0.9) * (w.draw && !w.light ? 0 : 1) * out; if (k <= 0) return; const hc = w.light || w.halo; c.fillStyle = rgr(c, lerp(x, S.x, 0.6), lerp(y - 260, S.y, 0.5), 30, 640, [[0, col(hc, 0.1 * lerp(1, 0.5, lk) * k * (w.key === 'frame' ? 0.5 : 1))], [1, col(hc, 0)]]); c.fillRect(0, 0, W, H); });
                 const nk = clamp((N.sc - 0.62) / 0.2) * clamp((2.2 - N.sc) / 1.2) * (0.6 + 0.4 * m3P('whistle_W', t, 0.3)); if (nk > 0.01) { c.fillStyle = rgr(c, N.x, N.y + 100, 60, 900, [[0, col('#ffb070', 0.2 * nk)], [1, col('#ffb070', 0)]]); c.fillRect(0, 0, W, H); }
@@ -413,12 +421,15 @@ function m3Climax(ctx, t) {
     const cam = { x: Math.sin(t * 0.7) * 5, y: -10 * u, z: 1.04 + 0.24 * easeInOut(u, 1.5), r: -0.012 + 0.03 * u };
     m3Sky(ctx, cam, 0.5);
     // pull forces
-    let px = 0, py = 0; const pk = M3_TUG.map(() => 0);
-    for (const [e, i] of M3_PULL) { const d = t - e; if (d < 0) continue; const k = Math.exp(-d / 0.3) * Math.sin(Math.min(1, d / 0.07) * Math.PI / 2); pk[i] = Math.max(pk[i], k); }
     const T0 = { x: 540, y: 905, s: 0.86 };
-    M3_TUG.forEach(([, wx, wy], i) => { const dx = wx - T0.x, dy = wy - (T0.y + 200), L = Math.hypot(dx, dy), k = pk[i] + 0.35 * surge * (0.6 + 0.4 * Math.sin(t * 31 + i * 2)); px += dx / L * k; py += dy / L * k; });
+    const pullAt = tt => { let qx = 0, qy = 0; const q = M3_TUG.map(() => 0), sg = smoother(span(tt, 48.9, 49.35));
+        for (const [e, i] of M3_PULL) { const d = tt - e; if (d < 0) continue; const k = Math.exp(-d / 0.3) * Math.sin(Math.min(1, d / 0.07) * Math.PI / 2); q[i] = Math.max(q[i], k); }
+        M3_TUG.forEach(([, wx, wy], i) => { const dx = wx - T0.x, dy = wy - (T0.y + 200), L = Math.hypot(dx, dy), k = q[i] + 0.35 * sg * (0.6 + 0.4 * Math.sin(tt * 31 + i * 2)); qx += dx / L * k; qy += dy / L * k; }); return [qx, qy, q]; };
+    const [px, py, pk] = pullAt(t), [pxL] = pullAt(t - 0.2);   // pxL: where he was being dragged a moment ago (he hauls himself back against it)
     const ex = m3Act2(t); ex.yaw = clamp((ex.yaw || 0) * 0.85, -0.2, 0.2); const s = T0.s, x = T0.x + px * 46 + Math.sin(t * 47) * 1.5 * surge, y = T0.y + py * 26 + 14 * surge;
-    ex.lean = px * 0.09 - 0.02 * Math.sin(t * 2.2); ex.bodyDx = px * 12; ex.squash = 0.03 * surge; ex.shoulders = (ex.shoulders || 0) + 0.45 + 0.3 * surge; ex.wind = 0.5 + 0.3 * surge; ex.hairLag = clamp((ex.hairLag || 0) - px * 9, -18, 18); ex.hairLift = 0.4 + 0.5 * Math.max(0, -py); ex.pupil = 0.4;
+    ex.lean = px * 0.09 - pxL * 0.075 - 0.02 * Math.sin(t * 2.2); ex.bodyDx = px * 12 - pxL * 7; ex.squash = 0.03 * surge + 0.006 * Math.sin(t * 27) * (0.4 + surge);
+    ex.bodyDy = (ex.bodyDy || 0) + Math.sin(t * 27) * 1.6 * (0.35 + surge) + 5 * Math.max(0, Math.sin(t * 7.4));   // the breath shudders
+    ex.trem = Math.max(ex.trem || 0, 0.5 + 0.25 * Math.sin(t * 8.3)); ex.chin = Math.max(ex.chin || 0, 0.55); ex.shoulders = (ex.shoulders || 0) + 0.45 + 0.3 * surge; ex.wind = 0.5 + 0.3 * surge; ex.hairLag = clamp((ex.hairLag || 0) - px * 9, -18, 18); ex.hairLift = 0.4 + 0.5 * Math.max(0, -py); ex.pupil = 0.4;
     // the worlds, small and bright, and their threads (the part behind him)
     const anchors = M3_TUG.map(([, , , , , an]) => [x + an[0] * s + ex.bodyDx * s * 0.6, y + an[1] * s]);
     const thread = (c, i, part) => { const [key, wx, wy, k, cc] = M3_TUG[i], A = anchors[i], tk = clamp(pk[i] + surge * 0.8), sag = (1 - tk) * 110, mx = (wx + A[0]) / 2 + Math.sin(t * 3 + i * 1.3) * 16 * (1 - tk), my = (wy - 60 * k + A[1]) / 2 + sag;
@@ -441,14 +452,15 @@ function m3Climax(ctx, t) {
         ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgr(ctx, x - 60, y + 100, 40, 700, [[0, 'rgba(255,200,150,0.16)'], [1, 'rgba(255,200,150,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
         // the notebook against his chest, both hands spread over it
         const nb = [x - 6 * s + px * 5, y + 468 * s + py * 6], nrot = -0.07 + px * 0.05 + Math.sin(t * 38) * 0.006 * surge, slip = pk[1] * 0.5 + pk[4] * 0.5;
-        const hL = [x - 92 * s + px * 4, y + 520 * s - 20 * s * surge], hR = [x + 96 * s + px * 4 + slip * 34 * s, y + 470 * s - slip * 30 * s - 10 * s * surge], rL = 0.62 - 0.1 * surge, rR = -0.72 + slip * 0.35, hs = s * 0.98;
-        const cuL = 0.34 + 0.16 * surge + 0.1 * Math.max(pk[0], pk[2]), cuR = 0.3 + 0.16 * surge - 0.14 * slip;
+        // he clutches it by its edges: the backs of the hands at the sides, fingers hooked over onto the page, thumbs on top; the right hand is torn loose on two of the pulls and grabs again
+        const hw2 = 205 * s, hL = [nb[0] - hw2 - 18 * s, nb[1] + 46 * s - 14 * s * surge], hR = [nb[0] + hw2 + 18 * s + slip * 52 * s, nb[1] + 6 * s - slip * 44 * s - 10 * s * surge], rL = 1.18 - 0.1 * surge + nrot, rR = -1.2 + slip * 0.5 + nrot, hs = s * 0.98;
+        const cuL = 0.82 + 0.14 * surge + 0.1 * Math.max(pk[0], pk[2]), cuR = 0.8 + 0.14 * surge - 0.6 * slip;
         m3Theo(ctx, t, x, y, s, ex, { key: 'm3Theo', Lt: M3_LT_WARM, fig: { arms: [{ sd: -1, hand: adOpenArmH(hL[0], hL[1], hs, rL), defer: true, noHand: true }, { sd: 1, hand: adOpenArmH(hR[0], hR[1], hs, rR), defer: true, noHand: true }], stringLag: -px * 30 },
             mid: c => { adShadow(c, nb[0], nb[1] + 20 * s, 250 * s, 170 * s, 0.4); adNotebook(c, nb[0], nb[1], 0.47 * s, nrot, { shadow: 0, glow: 0.35 + 0.2 * Math.sin(t * 5) });
                 for (let j = 0; j < 3; j++) { const lift = clamp(pk[(j * 2) % 6] + surge * 0.7); c.save(); c.translate(nb[0] + (j - 1) * 110 * s, nb[1] - 132 * s); c.rotate(-0.3 + j * 0.3 + Math.sin(t * 20 + j) * 0.05 * lift); c.fillStyle = '#fffaf0'; c.strokeStyle = csA(CS_INK, 0.8); c.lineWidth = 3; c.beginPath(); c.moveTo(-50 * s, 0); c.quadraticCurveTo(-40 * s, -(40 + 90 * lift) * s, -30 * s + lift * 20, -(60 + 130 * lift) * s); c.lineTo(50 * s + lift * 20, -(50 + 120 * lift) * s); c.quadraticCurveTo(46 * s, -30 * s, 50 * s, 0); c.closePath(); c.fill(); c.stroke(); c.restore(); } },
-            hands: c => { adShadow(c, hL[0] + 20 * s, hL[1] - 70 * s, 90 * s, 70 * s, 0.3); adShadow(c, hR[0] - 20 * s, hR[1] - 70 * s, 90 * s, 70 * s, 0.3);
-                adHandOpen(c, hL[0], hL[1], hs, rL, { spread: 0.55, curl: [cuL, cuL + 0.05, cuL + 0.1, cuL + 0.16], thumb: 0.75, thumbCurl: 0.35, press: [1, 1, 1, 1] });
-                adHandOpen(c, hR[0], hR[1], hs, rR, { flip: true, spread: 0.5 + 0.3 * slip, curl: [cuR, cuR + 0.05, cuR + 0.1, cuR + 0.16], thumb: 0.8, thumbCurl: 0.3 }); },
+            hands: c => { adShadow(c, hL[0] + 70 * s, hL[1] - 10 * s, 80 * s, 64 * s, 0.34); adShadow(c, hR[0] - 70 * s, hR[1] - 10 * s, 80 * s, 64 * s, 0.34 * (1 - slip));
+                adHandOpen(c, hL[0], hL[1], hs, rL, { spread: 0.16, curl: [cuL, cuL + 0.04, cuL + 0.08, cuL + 0.12], thumb: 0.42, thumbCurl: 0.55 });
+                adHandOpen(c, hR[0], hR[1], hs, rR, { flip: true, spread: 0.16 + 0.5 * slip, curl: [cuR, cuR + 0.04, cuR + 0.08, cuR + 0.12], thumb: 0.42 + 0.4 * slip, thumbCurl: 0.55 - 0.3 * slip }); },
             lights: c => { c.fillStyle = lgr(c, x - 420, y - 420, x + 380, y + 520, [[0, 'rgba(255,196,140,0.16)'], [0.4, 'rgba(255,196,140,0)'], [0.55, 'rgba(14,8,50,0)'], [1, 'rgba(34,12,40,0.5)']]); c.fillRect(0, 0, W, H);
                 M3_TUG.forEach(([, wx, wy, , cc], i) => { const k = pk[i] + 0.3 * surge; if (k < 0.03) return; c.fillStyle = rgr(c, lerp(anchors[i][0], wx, 0.25), lerp(anchors[i][1], wy, 0.25), 10, 420, [[0, col(cc, 0.15 * k)], [1, col(cc, 0)]]); c.fillRect(0, 0, W, H); });
                 c.fillStyle = rgr(c, nb[0], nb[1], 20, 380, [[0, 'rgba(255,190,120,0.16)'], [1, 'rgba(255,190,120,0)']]); c.fillRect(0, 0, W, H);
@@ -464,13 +476,14 @@ shot(47.206, 49.412, (ctx, u, t) => m3Climax(ctx, t), { post: { bloom: t => 0.3 
 const M3_ORB = [['class', 270, 0.4, 0.2, 'clock', '#ffb45a'], ['voices', 270, 3.54, 0.2, 'pluck_X', '#3fe0ff'], ['child', 400, 1.5, 0.21, 'bell_Y', '#ffd27a'], ['octo', 400, 3.6, 0.2, 'bell_Y', '#ff7aa8'], ['city', 400, 5.7, 0.21, 'bass', '#58c8ff'],
     ['tasks', 520, 2.5, 0.2, 'whistle_W', '#7ff0ff'], ['dino', 520, 5.2, 0.2, 'pluck_X', '#ffe2a0'], ['scope', 520, 0.3, 0.2, 'whistle_W', '#9ad0ff']];
 const m3Act3 = csActor(csKeys([
-    [54.2, { yaw: 0.02, pitch: 0.2, roll: 0, lookX: 0, lookY: 0.62, browUp: 0.5, browIn: 0.35, sad: 0.15, smile: 0.12, cheek: 0, jaw: 0.04, wide: 0.1, wet: 0.5, shoulders: 0.3, press: 0.1, headDx: 0 }],
-    [54.7, { smile: 0.3, browIn: 0.1, sad: 0, jaw: 0.14, press: 0 }, 'io'],
-    [55.25, { pitch: 0.16, smile: 0.5, cheek: 0.4, shoulders: -0.08, jaw: 0.05, browUp: 0.55, wet: 0.35 }, 'io'],
-    [55.5, { lookY: 0.55 }, 'io'], [55.55, { lookX: -0.25, lookY: -0.55 }, 's'],
-    [55.78, { yaw: -0.1, pitch: -0.14, roll: -0.085, lookX: -0.3, lookY: -0.6, smile: 0.62, cheek: 0.55, wide: 0.35, browUp: 0.8, headDx: -4 }, 'io'],
-    [56.1, { yaw: 0.1, lookX: 0.32, lookY: -0.62, roll: 0.06, headDx: 4 }, 'io'], [56.5, { yaw: 0.12, pitch: -0.16, smile: 0.7 }, 'io']]),
-    { blinks: [[54.62, 0.14, 1], [55.56, 0.12, 1]], sighs: [54.45], breath: { rate: 13, amp: 1.2 }, drift: 0.008, lag: 1.6, seed: 61 });
+    // still red-eyed; the long breath out comes first, the shoulders let go, and only then a small, tired, lopsided smile
+    [54.2, { yaw: 0.02, pitch: 0.22, roll: 0, lookX: 0, lookY: 0.62, browUp: 0.55, browIn: 0.45, sad: 0.35, smile: 0, smileL: 0, cheek: 0, jaw: 0.02, wide: 0, wet: 0.6, lidLow: 0.4, squint: 0.12, shoulders: 0.3, press: 0.25, trem: 0.2, headDx: 0 }],
+    [54.62, { jaw: 0.16, oh: 0.12, press: 0, trem: 0.1, browIn: 0.3 }, 'io'],                                                  // out ...
+    [55.2, { pitch: 0.18, jaw: 0.04, oh: 0, shoulders: -0.1, sad: 0.2, browIn: 0.16, browUp: 0.5, trem: 0, wet: 0.5, squint: 0.08 }, 'io'],
+    [55.5, { lookY: 0.56, smile: 0.08 }, 'io'], [55.55, { lookX: -0.22, lookY: -0.5 }, 's'],
+    [55.8, { yaw: -0.08, pitch: -0.1, roll: -0.07, lookX: -0.26, lookY: -0.55, smile: 0.16, smileL: 0.06, cheek: 0.14, browUp: 0.6, sad: 0.12, headDx: -4 }, 'io'],
+    [56.12, { yaw: 0.07, lookX: 0.26, lookY: -0.56, roll: 0.04, headDx: 3, smile: 0.24, smileL: 0.1, cheek: 0.22 }, 'io'], [56.5, { yaw: 0.09, pitch: -0.12, smile: 0.3, smileL: 0.12, cheek: 0.28, lidLow: 0.3, wet: 0.42 }, 'io']]),
+    { blinks: [[54.7, 0.2, 1], [55.56, 0.13, 1], [56.2, 0.12, 0.7]], sighs: [54.45], breath: { rate: 13, amp: 1.3 }, drift: 0.008, lag: 1.6, seed: 61 });
 function m3Order(ctx, t) {
     const u = span(t, 54.265, 56.471), cam = { x: lerp(-34, 34, easeInOut(u, 1.5)), y: lerp(14, -8, u), z: 1.07 - 0.07 * easeOut(u, 1.6), r: lerp(0.022, -0.012, easeInOut(u, 1.5)) };
     m3Sky(ctx, cam, 0);
@@ -490,7 +503,7 @@ function m3Order(ctx, t) {
         const ex = m3Act3(t), s = 0.92, x = 540 + Math.sin(t * 0.8) * 3, y = 1236 + Math.sin(t * 1.3) * 5 + 8 * smoother(span(t, 54.5, 55.3));
         const sgh = adWobble(t, 54.6, 1.5, 2.6); ex.wind = 0.12 + 0.12 * Math.abs(sgh); ex.hairLag = clamp((ex.hairLag || 0) + sgh * 9, -14, 14); ex.hairLift = 0.1 + 0.2 * Math.max(0, sgh); ex.lean = (ex.yaw || 0) * 0.1; ex.bodyDx = (ex.yaw || 0) * 20; ex.pupil = 0.55;
         const nb = [x + 4, y + 452 * s + Math.sin(t * 1.3 + 1) * 4], nrot = -0.035 + Math.sin(t * 0.9) * 0.008, ns = 0.56, hs = s * 0.98;
-        const hL = [nb[0] - 300 * ns * 1.0 - 40, nb[1] + 70], hR = [nb[0] + 300 * ns + 44, nb[1] + 60], rL = 1.02, rR = -1.0, tick = easeOut(span(t, 54.45, 54.8), 2.2), tp = Math.exp(-Math.max(0, t - 54.8) / 0.5) * (t > 54.45 ? 1 : 0);
+        const hL = [nb[0] - 450 * ns - 16, nb[1] + 86], hR = [nb[0] + 450 * ns + 16, nb[1] + 78], rL = 1.2 + nrot, rR = -1.2 + nrot, tick = easeOut(span(t, 54.45, 54.8), 2.2), tp = Math.exp(-Math.max(0, t - 54.8) / 0.5) * (t > 54.45 ? 1 : 0);
         ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgr(ctx, nb[0], nb[1], 40, 760, [[0, `rgba(255,196,120,${0.22 + 0.1 * tp})`], [1, 'rgba(255,196,120,0)']]); ctx.fillRect(0, 600, W, 1400); ctx.restore();
         m3Theo(ctx, t, x, y, s, ex, { Lt: Object.assign({}, M3_LT_WARM, { x: 0.25, rimK: 0.9 }), fig: { stringLag: Math.sin(t * 1.6) * 10 + sgh * 30 - (ex.yaw || 0) * 30, arms: [{ sd: -1, hand: adOpenArmH(hL[0], hL[1], hs, rL), defer: true, noHand: true }, { sd: 1, hand: adOpenArmH(hR[0], hR[1], hs, rR), defer: true, noHand: true }] },
             mid: c => { adNotebook(c, nb[0], nb[1], ns, nrot, { shadow: 0, glow: 0.7 + 0.3 * tp, k: 0.36 });
@@ -498,7 +511,9 @@ function m3Order(ctx, t) {
                 if (tick > 0) { c.lineCap = 'round'; c.lineJoin = 'round'; const P = [[-112, -150], [-78, -112], [-12, -206]], L1 = 51, L2 = 115, d = tick * (L1 + L2); c.beginPath(); c.moveTo(P[0][0], P[0][1]); const k1 = clamp(d / L1), k2 = clamp((d - L1) / L2); c.lineTo(lerp(P[0][0], P[1][0], k1), lerp(P[0][1], P[1][1], k1)); if (k2 > 0) c.lineTo(lerp(P[1][0], P[2][0], k2), lerp(P[1][1], P[2][1], k2));
                     c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 30; c.stroke(); c.strokeStyle = '#2fa45a'; c.lineWidth = 17; c.stroke(); }
                 c.restore(); },
-            hands: c => { adHandOpen(c, hL[0], hL[1], hs, rL, { spread: 0.25, curl: [0.5, 0.55, 0.6, 0.66], thumb: 0.55, thumbCurl: 0.3 }); adHandOpen(c, hR[0], hR[1], hs, rR, { flip: true, spread: 0.25, curl: [0.5, 0.55, 0.6, 0.66], thumb: 0.55, thumbCurl: 0.3 }); },
+            hands: c => { const rl = 0.06 * smoother(span(t, 54.6, 55.3));   // the grip eases as he breathes out
+                adShadow(c, hL[0] + 70, hL[1] - 8, 76, 60, 0.3); adShadow(c, hR[0] - 70, hR[1] - 8, 76, 60, 0.3);
+                adHandOpen(c, hL[0], hL[1], hs, rL, { spread: 0.18, curl: [0.74 - rl, 0.78 - rl, 0.82 - rl, 0.86 - rl], thumb: 0.45, thumbCurl: 0.5 }); adHandOpen(c, hR[0], hR[1], hs, rR, { flip: true, spread: 0.18, curl: [0.74 - rl, 0.78 - rl, 0.82 - rl, 0.86 - rl], thumb: 0.45, thumbCurl: 0.5 }); },
             lights: c => { c.fillStyle = rgr(c, nb[0], nb[1] - 40, 40, 900, [[0, `rgba(255,200,130,${0.13 + 0.1 * tp})`], [1, 'rgba(255,200,130,0)']]); c.fillRect(0, 0, W, H); c.fillStyle = lgr(c, 0, y - 420, 0, y, [[0, 'rgba(190,170,255,0.05)'], [1, 'rgba(190,170,255,0)']]); c.fillRect(0, 0, W, H); } });
         if (tp > 0.03) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const tx = nb[0] - 40, ty = nb[1] - 96; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + 0.3, r = 40 + (1 - tp) * 190; ctx.fillStyle = col(['#7ff0c0', '#ffe9b0', '#ffffff'][i % 3], tp); ctx.beginPath(); ctx.arc(tx + Math.cos(a) * r, ty + Math.sin(a) * r * 0.8, 3 + 6 * tp, 0, TAU); ctx.fill(); } ctx.restore(); }
     });

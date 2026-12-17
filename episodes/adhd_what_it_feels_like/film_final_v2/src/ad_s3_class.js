@@ -70,7 +70,7 @@ function clClock(ctx, x, y, r, hh, mm, sec, w = 0, o = {}) {
     ctx.restore();
 }
 // the classroom clock: 2:47 and counting; the second hand jumps on the soundtrack's clock ticks (extended backwards on the same grid)
-function clClockState(t) { const T0 = 24.927, n = Math.floor((t - T0) / CL.bt + 1e-6), te = T0 + n * CL.bt; return { sec: 38 + n, w: -0.11 * adWobble(t, te, 9, 16) - 0.1 * Math.exp(-(t - te) / 0.03), te }; }
+function clClockState(t) { const T0 = 24.927, n = Math.floor((t - T0) / CL.bt + 1e-6), te = T0 + n * CL.bt; return { sec: 38 + n, w: -0.11 * adWobble(t, te, 9, 16) - 0.1 * Math.exp(-(t - te) / 0.03) - 0.014 * smooth(span(t, te + CL.bt - 0.08, te + CL.bt)), te }; }
 
 // ---------------------------------------------------------------- CL1: the room seen from the back row
 // World = the board's logical units on the front wall (board 0..2600 x 0..1400). The camera dollies back: a point at
@@ -150,10 +150,10 @@ const CL_BACK = [
     { n: 'Ivy', skin: CL_SK.tan, hair: ['bob', '#3a2a5a', '#8a70c8', '#1a1230'], top: ['#eef0f2', '#ffffff', '#a4acb8'], acc: 'stripes', accC: '#58a0d8' },
 ];
 function clBackKid(ctx, x, y, s, K, t, o = {}) {
-    const S = K.skin, [ht, hc, hh, hd] = K.hair, [tc, thi, td] = K.top, w = K.w || 1, br = Math.sin(t * 1.7 + (o.ph || 0)) * 3, tilt = o.tilt || 0, hdx = o.hdx || 0, hdy = o.hdy || 0;
+    const S = K.skin, [ht, hc, hh, hd] = K.hair, [tc, thi, td] = K.top, w = K.w || 1, br0 = Math.sin(t * (o.rate || 1.7) + (o.ph || 0)) * 3 + (o.shrug || 0), br = br0 + (o.shL || 0), brR = br0 + (o.shR || 0), tilt = o.tilt || 0, hdx = o.hdx || 0, hdy = o.hdy || 0;
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(o.lean || 0); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     // torso
-    const back = () => { ctx.beginPath(); ctx.moveTo(-96, 150); ctx.bezierCurveTo(-170, 176, -290 * w, 196, -330 * w, 300 - br); ctx.bezierCurveTo(-372 * w, 400, -380 * w, 640, -372 * w, 1100); ctx.lineTo(372 * w, 1100); ctx.bezierCurveTo(380 * w, 640, 372 * w, 400, 330 * w, 300 - br); ctx.bezierCurveTo(290 * w, 196, 170, 176, 96, 150); ctx.closePath(); };
+    const back = () => { ctx.beginPath(); ctx.moveTo(-96, 150); ctx.bezierCurveTo(-170, 176, -290 * w, 196 - br * 0.5, -330 * w, 300 - br); ctx.bezierCurveTo(-372 * w, 400, -380 * w, 640, -372 * w, 1100); ctx.lineTo(372 * w, 1100); ctx.bezierCurveTo(380 * w, 640, 372 * w, 400, 330 * w, 300 - brR); ctx.bezierCurveTo(290 * w, 196 - brR * 0.5, 170, 176, 96, 150); ctx.closePath(); };
     back(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 7; ctx.stroke(); ctx.fillStyle = lgr(ctx, -380, 0, 380, 0, [[0, csMix(tc, thi, 0.6)], [0.35, tc], [1, td]]); ctx.fill();
     ctx.save(); back(); ctx.clip();
     if (K.acc === 'stripes') { ctx.fillStyle = csA(K.accC, 0.85); for (let i = 0; i < 9; i++) ctx.fillRect(-400, 250 + i * 100, 800, 44); ctx.fillStyle = lgr(ctx, -380, 0, 380, 0, [[0, 'rgba(255,255,255,0.2)'], [0.5, 'rgba(0,0,0,0)'], [1, 'rgba(20,30,60,0.35)']]); ctx.fillRect(-400, 100, 800, 1100); }
@@ -255,31 +255,47 @@ const CL_ROWS = [
     [['theo', 1082, 3.5, 0], [2, 1397, 3.5, 2.2], [6, 1773, 3.5, 3.4]],
     [[5, 851, 4.6, 1.1], [8, 1520, 4.6, 2.6]],
 ];
-function clRaisedArm(ctx, x, y, s, K, k, t) {   // a back-view kid's right arm going up (k 0..1+), the hand seen from the back
-    if (k <= 0.01) return; const w = K.w || 1, sh = [x + 300 * w * s, y + 330 * s], wv = Math.sin(t * 9) * 0.05 * clamp(k);
-    const a = lerp(1.2, -1.42, clamp(k)) + wv, el = [sh[0] + Math.cos(a) * 250 * s + 60 * s * Math.sin(clamp(k) * Math.PI), sh[1] + Math.sin(a) * 250 * s], a2 = lerp(0.6, -1.62, k) + wv * 2, wr = [el[0] + Math.cos(a2) * 230 * s, el[1] + Math.sin(a2) * 230 * s];
+function clRaisedArm(ctx, x, y, s, K, k, t, k2 = k, k3 = k) {   // a back-view kid's right arm going up (k 0..1+), the hand seen from the back
+    if (k <= 0.01) return; const w = K.w || 1, sh = [x + 300 * w * s, y + 330 * s], wv = (Math.sin(t * 7.3) * 0.035 + Math.sin(t * 3.1 + 1) * 0.03) * clamp(k), wv2 = (Math.sin(t * 7.3 - 0.7) * 0.05 + Math.sin(t * 3.1 + 0.4) * 0.04) * clamp(k2), wv3 = Math.sin(t * 7.3 - 1.5) * 0.12 * clamp(k3);
+    const a = lerp(1.2, -1.42, clamp(k)) + wv, el = [sh[0] + Math.cos(a) * 250 * s + 60 * s * Math.sin(clamp(k) * Math.PI), sh[1] + Math.sin(a) * 250 * s], a2 = lerp(0.6, -1.62, k2) + wv2, wr = [el[0] + Math.cos(a2) * 230 * s, el[1] + Math.sin(a2) * 230 * s];
     const [tc, thi, td] = K.top; ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (const [p, q, w0] of [[sh, el, 128], [el, wr, 104]]) { ctx.strokeStyle = CS_INK; ctx.lineWidth = (w0 + 12) * s; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
     for (const [p, q, w0] of [[sh, el, 128], [el, wr, 104]]) { ctx.strokeStyle = lgr(ctx, p[0] - 60 * s, 0, p[0] + 60 * s, 0, [[0, csMix(tc, thi, 0.5)], [1, td]]); ctx.lineWidth = w0 * s; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
     ctx.restore();
-    adHandOpen(ctx, wr[0] + Math.cos(a2) * 40 * s, wr[1] + Math.sin(a2) * 40 * s, s * 1.25, a2 + Math.PI / 2 + wv * 3, { skin: K.skin, spread: 0.5 + 0.3 * k, curl: [0.1, 0.05, 0.1, 0.2], thumb: 0.8, flip: true, lx: -0.6 });
+    adHandOpen(ctx, wr[0] + Math.cos(a2) * 40 * s, wr[1] + Math.sin(a2) * 40 * s, s * 1.25, lerp(0.6, -1.62, k3) + Math.PI / 2 + wv3, { skin: K.skin, spread: 0.5 + 0.3 * k3, curl: [0.1, 0.05, 0.1, 0.2], thumb: 0.8, flip: true, lx: -0.6 });
+}
+// one back-view kid's pose at time t: everyone breathes at their own rate and shifts their weight; each has one small thing of their own.
+// Bodies lead, heads follow (offset keys), so nothing turns as a single joint.
+function clKidPose(id, t, ph) {
+    const o = { ph, rate: 1.35 + 0.5 * hash(ph * 7.1), tilt: 0.022 * fbm(t * 0.55 + ph * 3.1, 2) + 0.012 * Math.sin(t * 0.9 + ph), hdx: 5 * fbm(t * 0.4 + ph * 5.3, 4), hdy: 2.5 * fbm(t * 0.5 + ph, 6), lean: 0.012 * fbm(t * 0.33 + ph * 2.3, 8), shrug: 0, shL: 0, shR: 0 }; let raise = 0, raise2 = 0, raise3 = 0;
+    if (id === 0) { const up = smooth(span(t, 24.12, 24.3)) * (1 - smooth(span(t, 24.52, 24.68))), wr = 1 - up;   // Maya writes (the writing shoulder works), looks up at the board, goes back to it
+        o.shR += 5 * Math.sin(t * 15) * wr + 2.5 * Math.sin(t * 6.3) * wr; o.hdy += 12 * wr - 5 * up; o.tilt += 0.07 * wr - 0.02 * up; o.hdx += 8 * wr; o.lean += 0.02 * wr - 0.012 * smooth(span(t, 24.06, 24.24)); }
+    if (id === 1) { const kb = smooth(span(t, 23.76, 24.02)), k1 = backOut(span(t, 23.84, 24.24), 1.2), sg = smooth(span(t, 23.9, 24.4));   // Leo: a sigh goes out of him, then the head sinks sideways (chip, 23.823)
+        o.tilt += 0.3 * k1; o.hdy += 26 * k1; o.hdx += 10 * k1; o.lean += 0.05 * kb; o.shrug += 5 * Math.sin(span(t, 23.7, 23.9) * Math.PI) - 8 * sg; o.shL += -6 * k1; }
+    if (id === 4) { const ant = Math.sin(span(t, 23.24, 23.36) * Math.PI);   // Sofia: hand up on the bell cascade (23.382): a dip, the shoulder, then elbow, then the hand
+        raise = backOut(span(t, 23.36, 23.62), 1.6) - 0.06 * ant; raise2 = backOut(span(t, 23.41, 23.7), 1.9) - 0.1 * ant; raise3 = backOut(span(t, 23.46, 23.78), 2.2);
+        const str = smooth(span(t, 24.0, 24.3)); o.lean += -0.03 * clamp(raise) - 0.015 * str + 0.01 * ant; o.hdy += -8 * clamp(raise) + 5 * ant - 4 * str; o.shR += 14 * clamp(raise) + 5 * str; o.tilt += -0.04 * clamp(raise2); raise += 0.03 * str; raise2 += 0.05 * str; }
+    if (id === 2) { const kb = smooth(span(t, 24.04, 24.34)), k1 = smooth(span(t, 24.12, 24.44)); o.lean += 0.06 * kb; o.tilt += 0.2 * k1; o.hdx += 30 * k1; o.shR += 8 * kb; o.hdy += 2 * Math.sin(t * 17) * smooth(span(t, 24.4, 24.5)); }   // Amara leans over to whisper (run-up, 24.265)
+    if (id === 6) { const k1 = smooth(span(t, 24.2, 24.46)), lf = smooth(span(t, 24.44, 24.54));   // Nora listens... and tries not to laugh: the shoulders give her away
+        o.tilt += -0.14 * k1 + 0.05 * lf; o.hdx += -16 * k1; o.lean += -0.03 * smooth(span(t, 24.14, 24.4)); o.shrug += lf * (5 + 4 * Math.sin(t * 40)); o.hdy += 12 * lf + 2 * lf * Math.sin(t * 40 + 1); }
+    if (id === 7) { const e = t - lastEvent(BM.kicks, t), nd = e < 0 ? 0 : Math.exp(-e / 0.12) * Math.sin(Math.min(1, e / 0.05) * Math.PI / 2); o.hdy += 7 * nd; o.shrug += -2.5 * (e < 0.04 ? 0 : Math.exp(-(e - 0.04) / 0.14)); o.tilt += 0.03 * Math.sin(t * TAU / CL.bt / 4); }   // Omar: the beat is in his neck, his shoulders answer a moment later
+    if (id === 5) { const inh = smooth(span(t, 23.86, 24.2)), out = smooth(span(t, 24.4, 24.66)), k1 = inh * (1 - out);   // Ben: a yawn he cannot stop. Shoulders up, head back, then everything drops
+        o.shrug += 16 * k1 - 5 * out; o.hdy += -16 * smooth(span(t, 23.94, 24.28)) * (1 - smooth(span(t, 24.46, 24.7))) + 6 * out; o.tilt += 0.07 * k1; o.lean += -0.025 * k1; o.shL += 5 * k1; }
+    if (id === 8) { const k1 = smooth(span(t, 24.1, 24.26)) * (1 - smooth(span(t, 24.52, 24.66))), kb = smooth(span(t, 24.16, 24.36)) * (1 - smooth(span(t, 24.56, 24.7)));   // Ivy steals a look at the clock (head first, the shoulders barely follow)
+        o.tilt += -0.08 - 0.03 * Math.sin(t * 1.3) + 0.2 * k1; o.hdx += 22 * k1; o.hdy += -9 * k1; o.lean += 0.02 * kb; }
+    return { o, raise, raise2, raise3 };
 }
 function clRow(ctx, C, t, ri) {
     for (const [id, X, k, ph] of CL_ROWS[ri]) {
         if (C.D - k < 0.25) continue; const [x, y, sc] = clPt(C, X, 1800, k), s = 0.72 * sc; if (y - 260 * s > H + 40) continue;
-        const o = { ph, tilt: 0.025 * Math.sin(t * 0.9 + ph), hdx: 0, hdy: 0 }; let raise = 0;
-        if (id === 1) { const k1 = backOut(span(t, 23.823, 24.2), 1.2); o.tilt += 0.3 * k1; o.hdy = 26 * k1; o.lean = 0.05 * k1; }                 // Leo: head sinks sideways (chip, 23.823)
-        if (id === 4) { raise = backOut(span(t, 23.36, 23.62), 1.6) - 0.06 * pulse([23.3], t, 0.08); o.lean = -0.03 * clamp(raise); o.hdy = -8 * clamp(raise); }   // Sofia: hand up on the bell cascade (23.382)
-        if (id === 2) { const k1 = smooth(span(t, 24.1, 24.4)); o.tilt += 0.2 * k1; o.hdx = 30 * k1; o.lean = 0.06 * k1; }                          // Amara leans over to whisper (run-up, 24.265)
-        if (id === 6) { const k1 = smooth(span(t, 24.2, 24.5)); o.tilt += -0.14 * k1 + 0.03 * Math.sin(t * 11) * k1; o.hdx = -16 * k1; }
-        if (id === 0) o.tilt += 0.06 * Math.sin(t * 2.1);
-        if (id === 7) { o.hdy = 6 * Math.abs(Math.sin(t * TAU / CL.bt / 2)); }                                                                       // Omar nods to the beat
-        if (id === 8) o.tilt += -0.08 - 0.04 * Math.sin(t * 1.3);
         clSeat(ctx, x, y - 30 * s, s * 0.94, 'desk', ri * 10 + X, t);
         if (id === 'theo') {   // he sits up straight and leans in: trying
             const up = backOut(span(t, 24.02, 24.3), 1.5), nod = pulse([24.5], t, 0.12);
             dkBackTheo(ctx, x, y - 14 * s * up + 5 * s * nod, s * 0.86, t, { rot: -0.015 * up, rim: '#ffe8b0', rimK: 0.5 });
-        } else { const K = CL_BACK[id]; clBackKid(ctx, x, y, s, K, t, o); if (raise) clRaisedArm(ctx, x, y, s, K, raise, t); }
+        } else { const K = CL_BACK[id], P = clKidPose(id, t, ph), Q = clKidPose(id, t - 0.1, ph), o = P.o;
+            o.swing = (Q.o.hdx - o.hdx) * 1.1 + (Q.o.tilt - o.tilt) * 150 + (Q.o.lean - o.lean) * 300;   // hair and braids arrive late
+            adShadow(ctx, x, y + 420 * s, 380 * s, 150 * s, 0.22);                                      // the kid's own shade on the chair back and desk
+            clBackKid(ctx, x, y, s, K, t, o); if (P.raise) clRaisedArm(ctx, x, y, s, K, P.raise, t, P.raise2, P.raise3); }
         clSeat(ctx, x, y, s, 'chair');
     }
 }
@@ -342,13 +358,13 @@ const clTheo2 = csActor(clKeys([
     [25.24, { yaw: 0.1, pitch: -0.06, lookX: 0.34, lookY: -0.2, browUp: 0.6, browIn: 0.2, sad: 0.12, jaw: 0.05, wide: 0.4, smile: 0.14 }, 'io'],
     [25.36, { yaw: 0.05, pitch: 0.15, lookX: 0.08, lookY: 0.7, browUp: 0.15, browIn: 0.25, press: 0.4, lidL: 0.2, lidR: 0.2 }, 'io'],  // down to the page: writes
     [25.6, { yaw: 0.04, pitch: 0.16, lookX: 0.04, lookY: 0.74, browIn: 0.28, press: 0.45, lidL: 0.2, lidR: 0.2 }, 'l'],
-    [25.68, { yaw: 0.03, pitch: 0.1, lookX: -0.8, lookY: 0.05, browUpL: 0.4, browUp: 0.2, wide: 0.3, press: 0.2 }, 's'],             // the typing behind him: eyes first
-    [25.86, { yaw: -0.22, pitch: 0.02, lookX: -0.8, lookY: 0.05, browUpL: 0.4, browUp: 0.25, wide: 0.3, jaw: 0.08, roll: -0.04 }, 'io'],   // ...then the head
-    [26.0, { yaw: -0.22, pitch: 0.03, lookX: -0.75, lookY: 0.05, browUpL: 0.35, browUp: 0.2, wide: 0.25, jaw: 0.08, roll: -0.04 }, 'l'],
+    [25.68, { yaw: 0.0, pitch: 0.1, lookX: -0.62, lookY: 0.05, verge: 0.35, browUpL: 0.4, browUp: 0.2, wide: 0.3, press: 0.2 }, 's'],             // the typing behind him: eyes first
+    [25.86, { yaw: -0.26, pitch: 0.02, lookX: -0.56, lookY: 0.05, verge: 0.35, browUpL: 0.4, browUp: 0.25, wide: 0.3, jaw: 0.08, roll: -0.04 }, 'io'],   // ...then the head
+    [26.0, { yaw: -0.26, pitch: 0.03, lookX: -0.54, lookY: 0.05, verge: 0.35, browUpL: 0.35, browUp: 0.2, wide: 0.25, jaw: 0.08, roll: -0.04 }, 'l'],
     [26.1, { yaw: 0.0, pitch: 0.04, lookX: 0.3, lookY: -0.15, browIn: 0.5, browDown: 0.2, press: 0.6, squint: 0.25, roll: 0 }, 's'],  // no. Listen.
     [26.22, { yaw: 0.11, pitch: -0.05, lookX: 0.36, lookY: -0.2, browIn: 0.55, browDown: 0.12, browUp: 0.2, press: 0.65, wide: 0.2, lean: 0.03, bodyDy: -8 }, 'b'],
-    [26.3, { yaw: 0.1, pitch: -0.06, lookX: -0.5, lookY: -0.7, browIn: 0.3, browUp: 0.4, press: 0.4, wide: 0.3, lean: 0.03 }, 's'],     // tick: up to the clock
-    [26.5, { yaw: -0.04, pitch: -0.13, lookX: -0.55, lookY: -0.75, browUp: 0.55, press: 0.15, jaw: 0.08, wide: 0.3, lean: 0.02 }, 'io'],
+    [26.3, { yaw: 0.08, pitch: -0.08, lookX: -0.44, lookY: -0.62, verge: 0.2, browIn: 0.3, browUp: 0.4, press: 0.4, wide: 0.3, lean: 0.03 }, 's'],     // tick: up to the clock
+    [26.5, { yaw: -0.06, pitch: -0.16, lookX: -0.42, lookY: -0.62, verge: 0.2, browUp: 0.55, press: 0.15, jaw: 0.08, wide: 0.3, lean: 0.02 }, 'io'],
 ]), { blinks: [[25.3, 0.15, 1], [26.04, 0.13, 1]], breath: { rate: 17, amp: 1 }, drift: 0.006, lag: 1, seed: 53 });
 function clTheoLight(c, x, y, s) {   // light that falls only on him: window key from screen right, cool fill left
     c.save(); c.globalCompositeOperation = 'source-atop';
@@ -357,27 +373,50 @@ function clTheoLight(c, x, y, s) {   // light that falls only on him: window key
     c.fillStyle = lgr(c, 0, y + 300 * s, 0, y + 900 * s, [[0, 'rgba(40,40,80,0)'], [1, 'rgba(40,40,80,0.3)']]); c.fillRect(0, 0, W, H);
     c.restore();
 }
+const clBl = (t, list) => { let b = 0; for (const e of list) b = Math.max(b, clamp(1 - Math.abs(t - e - 0.055) / 0.055)); return b; };   // blinks at the given times (0.11 s each)
+const clEnv = (t, a0, a1, b0, b1) => smooth(span(t, a0, a1)) * (1 - smooth(span(t, b0, b1)));
+// The class behind Theo. Everybody is doing their own small thing on their own clock: bodies lead, heads follow, eyes go first on every look.
 function clClassBehind(ctx, t, far) {
-    const kb = pulseAt(CL2_KB, t, 0.05), kbi = CL2_KB.filter(e => e <= t).length;
+    const kb = pulseAt(CL2_KB, t, 0.05), kbi = CL2_KB.filter(e => e <= t).length, br = (r, ph) => 2.2 * Math.sin(t * r + ph);
     if (far) {   // the far row
-        const wh = Math.sin(t * 13) * 0.5 + 0.5, k1 = 1;
-        clFrontKid(ctx, CS_PERS.clOmar, 1050, 520, 0.4, t, { yaw: -0.1, lookX: 0.3, lookY: -0.2, oh: 0.7 * pulse([25.1], t, 0.5), jaw: 0.5 * pulse([25.1], t, 0.5), blink: 0.8 * pulse([25.15], t, 0.45), bodyDy: 4 * Math.sin(t * TAU / CL.bt) }, { outfit: 'clGrey' });
-        const nb = Math.abs(Math.sin(t * TAU / CL.bt / 1)) * 10;
-        clFrontKid(ctx, CS_PERS.clNora, 880, 512 - nb * 0.4, 0.4, t, { yaw: 0.16, lookX: 0.5, lookY: -0.3, wide: 0.4, smile: 0.5, browUp: 0.6, jaw: 0.1 }, { outfit: 'clPink', arms: [{ sd: 1, hand: { x: 985, y: 300 - nb, s: 0.36, rot: 0.1 + 0.1 * Math.sin(t * 9), spread: 0.6, palm: true }, bend: 'out' }] });
-        clFrontKid(ctx, CS_PERS.clBen, 705, 532, 0.41, t, { roll: 0.3, yaw: -0.1, pitch: 0.1, blink: 1, headDx: 26, headDy: 26, jaw: 0.12 + 0.05 * Math.sin(t * 1.6), lean: 0.06 }, { outfit: 'clOrange', arms: [{ sd: 1, hand: { x: 790, y: 560, s: 0.36, rot: -0.5, grip: 0.5 }, bend: 'down' }] });
-        clFrontKid(ctx, CS_PERS.clLeo, 400, 516, 0.4, t, { yaw: 0.5, pitch: -0.12, lookX: 0.8, lookY: -0.4, smile: 0.25, browUp: 0.3, roll: 0.05 }, { outfit: 'clYellow' });
-        clFrontKid(ctx, CS_PERS.clSofia, 232, 520, 0.4, t, { yaw: -0.3, roll: -0.12, lookX: -0.7, smile: 0.6, cheek: 0.4, squint: 0.3, headDx: -20, lean: -0.05 }, { outfit: 'clGreen' });
-        clFrontKid(ctx, CS_PERS.clAmara, 56, 524, 0.4, t, { yaw: 0.36, roll: 0.14, lookX: 0.7, jaw: 0.1 + 0.25 * wh, smile: 0.3, headDx: 24, lean: 0.06, browUp: 0.3 }, { outfit: 'clPurple' });
-        for (const [x, sd] of [[56, 1], [232, 2], [400, 3], [705, 4], [880, 5], [1050, 6]]) clDeskFront(ctx, x, 520 + 330 * 0.4, 0.4, sd);
+        // Omar: a yawn he tries to hold in, shoulders up and head back; afterwards two wet blinks and a look at the clock
+        { const yw = clEnv(t, 24.86, 25.08, 25.42, 25.64), sh = clEnv(t, 24.9, 25.2, 25.34, 25.62), dn = smooth(span(t, 25.5, 25.8)), ce = smooth(span(t, 25.94, 26.03)), chd = smooth(span(t, 26.0, 26.22));
+            clFrontKid(ctx, CS_PERS.clOmar, 1050, 520, 0.4, t, { yaw: -0.1 + 0.04 * sh, pitch: -0.13 * yw + 0.05 * dn - 0.09 * chd, roll: 0.06 * sh, lookX: 0.3 * (1 - yw) - 0.2 * ce, lookY: -0.2 - 0.45 * ce + 0.2 * chd, oh: 0.75 * yw, jaw: 0.55 * yw, browUp: 0.5 * yw + 0.3 * ce, squint: 0.5 * yw,
+                blink: Math.max(0.95 * clEnv(t, 24.98, 25.12, 25.5, 25.66), clBl(t, [25.74, 25.9])), shrugL: 0.5 * sh, shrugR: 0.62 * sh, bodyDy: br(1.5, 0.4) - 6 * sh + 4 * dn, lean: -0.02 * sh }, { outfit: 'clGrey' }); }
+        // Nora: hand up and she means it. The arm stretches, the hand lags the arm; by the end the arm is getting heavy
+        { const str = backOut(span(t, 24.78, 25.0), 1.8), tired = smooth(span(t, 25.9, 26.4)), w1 = Math.sin(t * 6.1), w2 = Math.sin(t * 6.1 - 0.9), w3 = Math.sin(t * 6.1 - 1.7), up = 6 * str - 14 * tired;
+            clFrontKid(ctx, CS_PERS.clNora, 880, 512 - 2.5 * str - 1.5 * w1 + 3 * tired, 0.4, t, { yaw: 0.16, lookX: 0.42 + 0.06 * Math.sin(t * 0.8), lookY: -0.3, wide: 0.4 - 0.2 * tired, smile: 0.5 - 0.2 * tired, browUp: 0.6 + 0.12 * w2 - 0.3 * tired, jaw: 0.1, blink: clBl(t, [25.42, 26.2]), shrugR: 0.35 + 0.1 * str - 0.15 * tired, roll: -0.04 * str, lean: -0.02 * str },
+                { outfit: 'clPink', arms: [{ sd: 1, hand: { x: 985 + 4 * w2 + 6 * tired, y: 300 - up - 4 * w2, s: 0.36, rot: 0.1 + 0.11 * w3 + 0.15 * tired, spread: 0.6 - 0.2 * tired, palm: true }, bend: 'out' }] }); }
+        // Ben: asleep on his fist. The head sinks... and jerks back up
+        { const droop = smooth(span(t, 24.8, 25.9)), jerk = backOut(span(t, 25.94, 26.06), 2.2), dz = droop * (1 - jerk), awake = clEnv(t, 25.96, 26.04, 26.2, 26.42);
+            clFrontKid(ctx, CS_PERS.clBen, 705, 532, 0.41, t, { roll: 0.3 + 0.07 * dz, yaw: -0.1, pitch: 0.1 + 0.1 * dz, blink: 1 - 0.75 * awake, browUp: 0.6 * awake, headDx: 26 + 4 * dz, headDy: 26 + 12 * dz - 5 * awake, jaw: 0.12 + 0.05 * Math.sin(t * 1.6) + 0.06 * dz, lean: 0.06 + 0.02 * dz, bodyDy: br(1.2, 2) }, { outfit: 'clOrange', arms: [{ sd: 1, hand: { x: 790 + 2 * dz, y: 560 + 5 * dz, s: 0.36, rot: -0.5, grip: 0.5 }, bend: 'down' }] }); }
+        // Leo: watching the window. When the bird lands (26.148) his eyebrows notice first
+        { const bd = smooth(span(t, 26.0, 26.16));
+            clFrontKid(ctx, CS_PERS.clLeo, 400, 516, 0.4, t, { yaw: 0.5 + 0.05 * bd, pitch: -0.12, lookX: 0.5 + 0.08 * Math.sin(t * 0.7), lookY: -0.4, smile: 0.25 + 0.25 * bd, browUp: 0.3 + 0.4 * bd, wide: 0.3 * bd, roll: 0.05, blink: clBl(t, [25.2, 25.92]), bodyDy: br(1.7, 3) }, { outfit: 'clYellow' }); }
+        // Amara whispers something to Sofia (leans in: shoulder, then head), sits back pleased with herself and checks the teacher did not see
+        const lnB = clEnv(t, 24.7, 24.94, 25.42, 25.66), lnH = clEnv(t, 24.78, 25.04, 25.5, 25.76), talk = clEnv(t, 24.86, 24.96, 25.38, 25.46), syl = Math.pow(Math.abs(Math.sin(t * 17 + 1.3 * Math.sin(t * 5.3))), 1.4);
+        // Sofia listens with her eyes down, then the laugh gets out: squeezed eyes, shaking shoulders, a hand over her mouth
+        { const lf = smooth(span(t, 25.38, 25.52)), lf2 = clamp(lf - 0.5 * smooth(span(t, 26.1, 26.4))), shk = Math.sin(t * 38), hu = backOut(span(t, 25.44, 25.62), 1.4);
+            clFrontKid(ctx, CS_PERS.clSofia, 232, 520, 0.4, t, { yaw: -0.3 * lnH - 0.12 * (1 - lnH) + 0.1 * lf, roll: -0.12 * lnH - 0.03, pitch: 0.16 * lf2, lookX: -0.45 * lnH + 0.2 * lf, lookY: 0.25 * lnH, smile: 0.3 + 0.3 * lnH + 0.3 * lf2, cheek: 0.4 + 0.3 * lf2, squint: 0.2 + 0.6 * lf2, jaw: 0.25 * lf2 * (0.5 + 0.5 * shk),
+                blink: Math.max(clBl(t, [25.0]), 0.6 * lf2), headDx: -20 * lnH, headDy: 3 * lf2 * shk, lean: -0.05 * lnB, shrugL: 0.3 * lf2 * (1 + shk), shrugR: 0.3 * lf2 * (1 - 0.6 * shk), bodyDy: br(1.6, 1) + 2 * lf2 * shk },
+                { outfit: 'clGreen', arms: hu > 0.02 ? [{ sd: -1, hand: { x: 220, y: lerp(690, 594, hu) + 2 * lf2 * shk, s: 0.33, rot: 0.5, grip: 0.6, tcurl: 0.8 }, bend: 'down' }] : undefined }); }
+        { const sat = smooth(span(t, 25.5, 25.74)), ce = smooth(span(t, 25.7, 25.8)), chd = smooth(span(t, 25.78, 25.98));
+            clFrontKid(ctx, CS_PERS.clAmara, 56, 524, 0.4, t, { yaw: 0.36 * lnH + 0.1 * (1 - lnH) - 0.12 * chd, roll: 0.14 * lnH, lookX: 0.6 * lnH - 0.25 * ce + 0.15 * chd, lookY: -0.2 * ce, jaw: 0.08 + 0.3 * talk * syl, smile: 0.3 + 0.35 * sat, press: 0.4 * sat, cheek: 0.3 * sat, headDx: 24 * lnH, lean: 0.06 * lnB, browUp: 0.3 + 0.2 * talk * Math.sin(t * 5.3),
+                blink: clBl(t, [25.54, 26.26]), shrugR: 0.3 * lnB, bodyDy: br(1.4, 5) }, { outfit: 'clPurple' }); }
+        for (const [x, sd] of [[56, 1], [232, 2], [400, 3], [705, 4], [880, 5], [1050, 6]]) { adShadow(ctx, x, 520 + 330 * 0.4 + 4, 170, 22, 0.3); clDeskFront(ctx, x, 520 + 330 * 0.4, 0.4, sd); }
     } else {   // the row right behind him: Jun typing on his tablet (keyboard bursts), Maya chewing her pencil
-        const jit = kb * (kbi % 2 ? 1 : -1);
-        clFrontKid(ctx, CS_PERS.clJun, 170, 612, 0.62, t, { yaw: 0.06, pitch: 0.2, lookY: 0.8, lidL: 0.3, lidR: 0.3, press: 0.3, browIn: 0.2, shrugL: 0.25 * Math.max(0, jit), shrugR: 0.25 * Math.max(0, -jit), headDy: 3 * kb, smile: 0.15 }, { outfit: 'clNavy' });
-        const chew = Math.abs(Math.sin(t * TAU / CL.bt * 0.5));
-        clFrontKid(ctx, CS_PERS.clMaya, 905, 612, 0.62, t, { yaw: 0.22, lookX: 0.6, lookY: -0.2, roll: 0.06, jaw: 0.12 + 0.12 * chew, browUp: 0.2 }, { outfit: 'clRed', arms: [{ sd: -1, hand: { x: 868, y: 742, s: 0.5, rot: 0.5, grip: 0.75, tcurl: 0.8 }, bend: 'down' }],
-            over: c => clPencil(c, 888, 706 + 3 * chew, 150, 2.2, { w: 13, c: '#58c0e8' }) });
+        const jit = kb * (kbi % 2 ? 1 : -1), ge = clEnv(t, 24.98, 25.06, 25.3, 25.4), gh = clEnv(t, 25.04, 25.2, 25.34, 25.5), typ = smooth(span(t, 25.5, 25.6));   // a guilty look up at the teacher before he starts
+        clFrontKid(ctx, CS_PERS.clJun, 170, 612, 0.62, t, { yaw: 0.06, pitch: 0.2 - 0.1 * gh + 0.03 * typ, lookX: 0.2 * ge, lookY: 0.8 - 0.95 * ge + 0.25 * gh, lidL: 0.3 * (1 - ge), lidR: 0.3 * (1 - ge), press: 0.3, browIn: 0.2 + 0.2 * typ, browUp: 0.3 * ge, shrugL: 0.25 * Math.max(0, jit) + 0.1 * typ, shrugR: 0.25 * Math.max(0, -jit) + 0.1 * typ,
+            headDy: 3 * kb, smile: 0.15 + 0.15 * typ, blink: clBl(t, [25.42, 26.2]), bodyDy: br(1.5, 0.7), lean: 0.015 * typ }, { outfit: 'clNavy' });
+        // Maya: chewing her pencil at the board... until the typing next to her gets on her nerves (eyes, then head)
+        const ae = smooth(span(t, 25.74, 25.84)), ah = smooth(span(t, 25.82, 26.04)), chew = Math.pow(0.5 + 0.5 * Math.sin(t * TAU / CL.bt), 1.6) * (1 - 0.8 * ae);
+        clFrontKid(ctx, CS_PERS.clMaya, 905, 612, 0.62, t, { yaw: 0.22 - 0.24 * ah, lookX: 0.5 - 0.95 * ae + 0.3 * ah, lookY: -0.2 + 0.35 * ae, roll: 0.06 - 0.08 * ah, jaw: 0.12 + 0.12 * chew, browUp: 0.2 * (1 - ae), browIn: 0.45 * ae, browDown: 0.2 * ah, squint: 0.2 * ah, blink: clBl(t, [25.1, 25.7]), bodyDy: br(1.8, 4), verge: 0.3 },
+            { outfit: 'clRed', arms: [{ sd: -1, hand: { x: 868 - 6 * ah, y: 742 + 3 * chew + 8 * ah, s: 0.5, rot: 0.5 + 0.06 * ah, grip: 0.75, tcurl: 0.8 }, bend: 'down' }],
+            over: c => clPencil(c, 888 - 6 * ah, 706 + 3 * chew + 8 * ah, 150, 2.2 + 0.06 * ah, { w: 13, c: '#58c0e8' }) });
+        adShadow(ctx, 170, 612 + 330 * 0.62 + 6, 270, 34, 0.32); adShadow(ctx, 905, 612 + 330 * 0.62 + 6, 270, 34, 0.32);
         clDeskFront(ctx, 170, 612 + 330 * 0.62, 0.62, 21); clDeskFront(ctx, 905, 612 + 330 * 0.62, 0.62, 22);
         // Jun's tablet, propped on the desk, lighting his face on every key
-        ctx.save(); ctx.translate(170, 812); ctx.fillStyle = '#2a2e3a'; ctx.strokeStyle = CS_INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-74, -92, 148, 96, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#3a4050'; ctx.fillRect(-84, 0, 168, 12);
+        ctx.save(); ctx.translate(170, 812); adShadow(ctx, 0, 8, 120, 16, 0.4); ctx.fillStyle = '#2a2e3a'; ctx.strokeStyle = CS_INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-74, -92, 148, 96, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#3a4050'; ctx.fillRect(-84, 0, 168, 12);
         ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rgr(ctx, 0, -150, 10, 190, [[0, `rgba(150,200,255,${0.3 + 0.4 * kb})`], [1, 'rgba(150,200,255,0)']]); ctx.fillRect(-200, -340, 400, 340); ctx.restore();
     }
 }
@@ -385,19 +424,24 @@ function clTheoDesk(ctx, t, wr) {   // his own desk across the bottom of the fra
     ctx.save(); ctx.fillStyle = 'rgba(30,20,30,0.35)'; ctx.fillRect(0, 1660, W, 50);
     ctx.fillStyle = lgr(ctx, 0, 1690, 0, 1920, [[0, '#f4d8a8'], [0.5, '#dcb680'], [1, '#c09460']]); ctx.fillRect(-20, 1690, W + 40, 240); ctx.strokeStyle = CS_INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-20, 1690); ctx.lineTo(W + 20, 1690); ctx.stroke();
     ctx.strokeStyle = 'rgba(120,80,40,0.25)'; ctx.lineWidth = 3; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-20, 1730 + i * 44); ctx.bezierCurveTo(300, 1722 + i * 44, 700, 1744 + i * 44, 1100, 1730 + i * 44); ctx.stroke(); }
+    adShadow(ctx, 440, 1856, 330, 60, 0.3); adShadow(ctx, 904, 1836, 150, 26, 0.42);
     ctx.save(); ctx.translate(430, 1842); ctx.transform(1, 0, -0.1, 0.42, 0, 0); adNotebook(ctx, 0, 0, 0.62, 0.04, {}); ctx.restore();
     ctx.save(); ctx.translate(900, 1800); ctx.fillStyle = '#e85a3a'; ctx.strokeStyle = CS_INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-110, -36, 220, 72, 30); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#fffaf0'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.moveTo(-90, -8); ctx.lineTo(90, -8); ctx.stroke(); ctx.restore();
     ctx.restore();
 }
 shot(CL.t1, CL.t2, (ctx, u, t, d) => {
-    const pz = 1 + 0.055 * easeOut(u / d, 1.6), px = 540, py = 800;
-    ctx.save(); ctx.translate(px, py); ctx.scale(pz, pz); ctx.translate(-px, -py);
+    // his attention, as the lens: the typing behind him pulls focus off him (25.6-26.1); at the end the clock's tick takes it away, up and left
+    const pull = clEnv(t, 25.6, 25.8, 26.02, 26.14), out = easeIn(span(t, 26.3, CL.t2), 1.5), tick = pulseAt([24.927, 25.368, 25.809, 26.25], t, 0.06);
+    const pz = (1 + 0.055 * easeOut(u / d, 1.6)) * (1 + 0.004 * tick + 0.02 * out), px = 540 + 5 * fbm(t * 0.6, 11) + 12 * pull + 12 * out, py = 800 + 4 * fbm(t * 0.5, 12) + 4 * pull + 24 * out, ox = 540, oy = 800;
+    const nearB = 4 - 2.8 * pull + 4 * out, farB = 7 - 1.5 * pull + 4 * out, theoB = 1.5 * pull + 3.2 * out;
+    ctx.save(); ctx.translate(px, py); ctx.scale(pz, pz); ctx.translate(-ox, -oy);
     // back wall (parallax: it moves less)
     ctx.save(); ctx.translate(540, 500); ctx.scale(1 - 0.03 * (pz - 1) * 10, 1 - 0.03 * (pz - 1) * 10); ctx.translate(-540, -500); ctx.drawImage(clBackWall(), -80, -60); ctx.restore();
     // the bird arrives on the branch outside (drips 26.148, 26.369): a small dark shape, out of focus
     { const k = easeOut(span(t, 25.95, 26.148), 2), hop = pulse([26.369], t, 0.08); if (k > 0) { ctx.save(); ctx.filter = 'blur(3px)'; ctx.translate(lerp(1160, 1020, k), lerp(240, 322, k) - 12 * hop); ctx.fillStyle = '#5a3a2a'; ellipse(ctx, 0, 0, 20, 15); ctx.fill(); ellipse(ctx, -14, -12, 10, 9); ctx.fill(); ctx.fillStyle = '#e8703a'; ellipse(ctx, -6, 4, 11, 9); ctx.fill(); ctx.restore(); } }
-    csSoft(ctx, 'clFar', 7, c => { c.setTransform(c.getTransform().multiply(new DOMMatrix([pz, 0, 0, pz, px - px * pz, py - py * pz]))); clClassBehind(c, t, true); }, 0.5);
-    csSoft(ctx, 'clNear', 4, c => { const z2 = 1 + (pz - 1) * 1.0; c.setTransform(c.getTransform().multiply(new DOMMatrix([z2, 0, 0, z2, px - px * z2, py - py * z2]))); clClassBehind(c, t, false); }, 0.5);
+    csSoft(ctx, 'clFar', farB, c => { c.setTransform(c.getTransform().multiply(new DOMMatrix([pz, 0, 0, pz, px - ox * pz, py - oy * pz]))); clClassBehind(c, t, true); }, 0.5);
+    csSoft(ctx, 'clNear', nearB, c => { c.setTransform(c.getTransform().multiply(new DOMMatrix([pz, 0, 0, pz, px - ox * pz, py - oy * pz]))); clClassBehind(c, t, false); }, 0.5);
+    if (pull > 0.01) { ctx.fillStyle = `rgba(150,200,255,${0.05 * pull})`; ctx.fillRect(-100, 500, 500, 500); }
     // window light and a soft haze between the class and him
     ctx.fillStyle = lgr(ctx, 0, 300, 0, 1300, [[0, 'rgba(255,236,190,0.1)'], [1, 'rgba(255,236,190,0.22)']]); ctx.fillRect(-100, -100, 1300, 2200);
     // Theo
@@ -412,7 +456,7 @@ shot(CL.t1, CL.t2, (ctx, u, t, d) => {
         clTheoLight(c, x, y, s);
         c.save(); c.globalCompositeOperation = 'destination-out'; c.fillRect(0, 1694, W, 400); c.restore();   // he is behind the desk
         window._clDef = fig.deferred;
-    }, 'blur(0px)');
+    }, `blur(${theoB.toFixed(2)}px)`);
     clTheoDesk(ctx, t, wr);
     // forearms and hands rest on the desk (in front of it)
     csAlphaGroup(ctx, 'clT2h', 1, c => {
@@ -420,8 +464,9 @@ shot(CL.t1, CL.t2, (ctx, u, t, d) => {
         c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(40,40,80,0.2)'; c.fillRect(0, 0, W, H); c.restore();   // the sleeve sits in the same low light as his chest
         tmPenHand(c, hx, hy, phs, pang, { squeeze: 2 * wk, col: '#f2b632' });
         c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = lgr(c, 700, 0, 300, 0, [[0, 'rgba(255,196,120,0.14)'], [1, 'rgba(255,196,120,0)']]); c.fillRect(0, 0, W, H); c.restore();
-    }, 'blur(0px)');
+    }, `blur(${theoB.toFixed(2)}px)`);
     ctx.restore();
+    if (out > 0.01) { ctx.fillStyle = `rgba(40,26,40,${0.14 * out})`; ctx.fillRect(0, 0, W, H); }
     csShafts(ctx, t, [{ x0: 1300, y0: 100, x1: 100, y1: 1300, w0: 140, w1: 460, a: 0.16, col: '#ffe6a8' }], 1);
     clDust(ctx, t, 0.28);
 }, { post: { bloom: 0.06, grade: 'rgba(255,214,150,0.07)', vig: 0.55, grain: 0.045 } });
@@ -448,20 +493,23 @@ function clHairFg(c, x, y, s, t) {   // the top of his head from behind, as a so
 }
 shot(CL.t2, CL.t3, (ctx, u, t, d) => {
     const K = clClockState(t), tk = Math.exp(-Math.max(0, t - K.te) / 0.05) * (t >= 26.69 ? 1 : 0);
-    const z = lerp(0.6, 1, backOut(span(u, 0, 0.2), 1.8)) * (1 + 0.1 * u / d) * (1 + 0.025 * tk), rot = -0.16 + 0.05 * u / d + 0.006 * adWobble(t, K.te, 14, 12);
+    const z = lerp(0.6, 1, backOut(span(u, 0, 0.2), 1.8)) * (1 + 0.1 * u / d) * (1 + 0.02 * tk), rot = -0.16 + 0.05 * u / d + 0.006 * adWobble(t, K.te, 14, 12);
+    // focus snaps onto the clock as his eyes arrive; just before the cut the pen's click-to-come drags the lens off it, to the right
+    const fin = 1 - smoother(span(u, 0.02, 0.17)), out = easeIn(span(t, 27.23, CL.t3), 1.6), cb = 7 * fin + 5 * out, dx = 6 * fbm(t * 0.7, 21) - 44 * out, dy = 5 * fbm(t * 0.6, 22) + 12 * out;
     ctx.fillStyle = '#ecd6ae'; ctx.fillRect(0, 0, W, H);
-    ctx.save(); ctx.translate(560, 760); ctx.rotate(rot); ctx.scale(z * 1.22, z * 1.22 * 0.93);
+    ctx.save(); ctx.translate(560 + dx, 760 + dy); ctx.rotate(rot); ctx.scale(z * 1.22, z * 1.22 * 0.93);
     // the wall around it (soft), window light sliding over
     ctx.save(); ctx.scale(2.5, 2.5); ctx.translate(-2360, 470); ctx.filter = 'blur(1.2px)'; ctx.drawImage(clWall(), -500, -1200, 3600, 3900); ctx.filter = 'none'; clWallLight(ctx, t, 0.9); ctx.restore();
     // cast shadow (the window is to the left: shadow falls right and down), then the clock
     ctx.save(); ctx.filter = 'blur(18px)'; ctx.fillStyle = 'rgba(70,40,30,0.4)'; ellipse(ctx, 60, 70, 432, 432); ctx.fill(); ctx.restore();
-    clClock(ctx, 0, 0, 425, 2, 47, K.sec, K.w, { shadow: 0 });
+    if (cb > 0.15) csAlphaGroup(ctx, 'clClk', 1, c => clClock(c, 0, 0, 425, 2, 47, K.sec, K.w, { shadow: 0 }), `blur(${cb.toFixed(2)}px)`); else clClock(ctx, 0, 0, 425, 2, 47, K.sec, K.w, { shadow: 0 });
     // the tick: two small arcs thrown off the second hand's tip
     if (tk > 0.02) { const a = K.sec / 60 * TAU, tx = Math.sin(a) * 330, ty = -Math.cos(a) * 330; ctx.strokeStyle = `rgba(232,64,44,${0.8 * tk})`; ctx.lineWidth = 7; ctx.lineCap = 'round'; for (const k of [1, 2]) { ctx.beginPath(); ctx.arc(tx, ty, 26 + k * 30 * (1.4 - tk), a - Math.PI / 2 - 0.7, a - Math.PI / 2 + 0.7); ctx.stroke(); } }
     ctx.restore();
     // his own hair at the bottom of the frame, out of focus: this is where he is looking
     csSoft(ctx, 'clHairFg', 11, c => clHairFg(c, 380 + 26 * u / d, 1930 - 18 * u / d, 1, t), 0.5);
     csShafts(ctx, t, [{ x0: -200, y0: 100, x1: 1200, y1: 1100, w0: 120, w1: 400, a: 0.16, col: '#ffe6a8' }], 1);
+    if (out > 0.01) { ctx.fillStyle = `rgba(40,26,40,${0.12 * out})`; ctx.fillRect(0, 0, W, H); }
     clDust(ctx, t, 0.3); clWhip(ctx, u, 1);
 }, { post: { bloom: t => 0.06 + 0.08 * pulseAt([26.691, 27.132], t, 0.08), grade: 'rgba(255,214,150,0.08)', vig: 0.75, grain: 0.045 } });
 
@@ -497,11 +545,32 @@ function clPenFist(ctx, x, y, s, S, c, tipOut, o = {}) {
         tmFinger(ctx, [kx + 22, ky], [kx - L * 0.5, ky + (ty - ky) * 0.3 - 5], [tx - q, ty + 5], w0, w1, { S, flip: 1, lw });
         ctx.fillStyle = rgr(ctx, tx - q - 6, ty + 8, 1, w1 * 0.62, [[0, csA(S.dark, 0.34)], [1, csA(S.dark, 0)]]); ellipse(ctx, tx - q + 2, ty + 5, w1 * 0.42, w1 * 0.46); ctx.fill();    // the turn under the barrel
         ctx.fillStyle = csA('#fff6ea', 0.38); ellipse(ctx, kx - L * 0.5, ky + (ty - ky) * 0.4 - w0 * 0.24, L * 0.26, 4.5, fan); ctx.fill(); }
-    // --- thumb: rises behind the hand, bends at the IP joint and lies along the top of the pen, its pad on the clicker
-    const tipx = -46, tipy = -161 + 15 * cp, ipx = 44 - 5 * cp, ipy = -196 + 16 * cp;
-    tmFinger(ctx, [96, -36], [ipx + 22, ipy + 12], [tipx, tipy], 58, 42, { S, flip: 1, nail: 0.9, lw });
-    ctx.strokeStyle = csA(S.dark, 0.4); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ipx - 14, ipy + 34); ctx.quadraticCurveTo(ipx - 6, ipy + 46, ipx - 4, ipy + 60); ctx.stroke();   // the fold inside the bend
-    ctx.fillStyle = csA(S.blush, 0.2 + 0.35 * cp); ellipse(ctx, tipx + 8, tipy + 10, 16, 6); ctx.fill();
+    // --- thumb, in two phalanges: it leaves the hand at the web above the index knuckle, rises to the IP joint and folds down so the pad sits on the clicker.
+    // We see it from its back/side, so the nail is a plate lying along the top of the last phalanx, not a disc on the tip.
+    { const mcp = [90, -100], ip = [24 - 4 * cp, -183 + 9 * cp], tip = [-50, -155 + 15 * cp];
+        const seg = (P, Q, w0, w1, cap) => { const a = Math.atan2(Q[1] - P[1], Q[0] - P[0]), L = Math.hypot(Q[0] - P[0], Q[1] - P[1]); ctx.save(); ctx.translate(P[0], P[1]); ctx.rotate(a);
+            ctx.beginPath(); ctx.moveTo(0, -w0 / 2); ctx.bezierCurveTo(L * 0.35, -w0 * 0.53, L * 0.7, -w1 * 0.54, L - cap * w1 * 0.3, -w1 / 2);
+            ctx.bezierCurveTo(L + cap * w1 * 0.42, -w1 * 0.46, L + cap * w1 * 0.42, w1 * 0.46, L - cap * w1 * 0.3, w1 / 2); ctx.bezierCurveTo(L * 0.7, w1 * 0.56, L * 0.35, w0 * 0.55, 0, w0 / 2); ctx.arc(0, 0, w0 / 2, Math.PI / 2, -Math.PI / 2); ctx.closePath(); return [a, L]; };
+        const fillSeg = (P, Q, w0, w1) => { ctx.fillStyle = lgr(ctx, 0, -w0 / 2, 0, w0 / 2, [[0, S.light], [0.45, S.base], [1, csMix(S.base, S.dark, 0.42)]]); ctx.fill(); };
+        // the thenar mass (thumb metacarpal) that the hand's back will overlap
+        blob(() => { ctx.ellipse(120, -66, 56, 30, -0.42, 0, TAU); }, sk(60, -110, 160, -30));
+        // outlines first, then fills: the two phalanges read as one finger with a real knuckle
+        for (const pass of [0, 1]) { for (const [P, Q, w0, w1, cap] of [[mcp, ip, 52, 44, 0], [ip, tip, 44, 35, 1]]) { seg(P, Q, w0, w1, cap); if (!pass) { ctx.strokeStyle = ink; ctx.lineWidth = lw * 2; ctx.stroke(); } else fillSeg(P, Q, w0, w1); ctx.restore(); }
+            ctx.beginPath(); ctx.arc(ip[0] + 1, ip[1] + 2, 23.5, 0, TAU); if (!pass) { ctx.strokeStyle = ink; ctx.lineWidth = lw * 2; ctx.stroke(); } else { ctx.fillStyle = rgr(ctx, ip[0] - 4, ip[1] - 10, 2, 36, [[0, S.light], [0.6, S.base], [1, csMix(S.base, S.dark, 0.3)]]); ctx.fill(); } }
+        // IP knuckle: a soft bump of light on top, creases over the joint, the fold of skin inside the bend
+        ctx.fillStyle = rgr(ctx, ip[0] + 4, ip[1] - 8, 1, 22, [[0, csA('#fff2e2', 0.55)], [1, csA('#fff2e2', 0)]]); ctx.fillRect(ip[0] - 22, ip[1] - 30, 48, 48);
+        ctx.strokeStyle = csA(S.dark, 0.32); ctx.lineWidth = 1.8; for (const k of [-5, 1, 7]) { ctx.beginPath(); ctx.moveTo(ip[0] + k - 5, ip[1] - 15 + Math.abs(k) * 0.4); ctx.quadraticCurveTo(ip[0] + k + 3, ip[1] - 6, ip[0] + k + 1, ip[1] + 5); ctx.stroke(); }
+        ctx.strokeStyle = csA(S.dark, 0.5); ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(ip[0] + 2, ip[1] + 23); ctx.quadraticCurveTo(ip[0] + 12 + 3 * cp, ip[1] + 16, ip[0] + 16, ip[1] + 24 + 3 * cp); ctx.stroke();
+        // the last phalanx in its own frame: +x to the tip, +y is the top (nail) side
+        const [a, L] = seg(ip, tip, 44, 35, 1); ctx.clip();
+        ctx.fillStyle = csA(S.blush, 0.2 + 0.3 * cp); ellipse(ctx, L * 0.86, -9, 20, 9); ctx.fill();                                            // the pad, flushed where it presses
+        const nail = () => { ctx.beginPath(); ctx.moveTo(L * 0.5, 19); ctx.bezierCurveTo(L * 0.44, 14, L * 0.44, 5, L * 0.52, 1); ctx.bezierCurveTo(L * 0.72, -2.5, L * 0.94, -2, L * 1.06, 3); ctx.bezierCurveTo(L * 1.13, 9, L * 1.1, 16, L * 1.0, 19.5); ctx.bezierCurveTo(L * 0.85, 22, L * 0.66, 22, L * 0.5, 19); ctx.closePath(); };
+        nail(); ctx.fillStyle = lgr(ctx, 0, 22, 0, -2, [[0, csMix('#fbe6dc', S.light, 0.25)], [0.6, csMix('#f2c8ba', S.base, 0.3)], [1, csMix('#e0a898', S.base, 0.4)]]); ctx.fill(); ctx.strokeStyle = csA(S.dark, 0.6); ctx.lineWidth = 2; ctx.stroke();
+        ctx.save(); nail(); ctx.clip(); ctx.fillStyle = csA('#fff8f2', 0.75); ctx.beginPath(); ctx.ellipse(L * 0.47, 10, 8, 11, 0, 0, TAU); ctx.fill();                   // lunula
+        ctx.fillStyle = csA('#fffaf4', 0.8); ctx.beginPath(); ctx.moveTo(L * 0.99, -4); ctx.quadraticCurveTo(L * 1.03, 9, L * 0.97, 24); ctx.lineTo(L * 1.2, 24); ctx.lineTo(L * 1.2, -4); ctx.closePath(); ctx.fill();   // free edge
+        ctx.strokeStyle = csA('#ffffff', 0.6); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(L * 0.58, 15); ctx.quadraticCurveTo(L * 0.76, 17.5, L * 0.93, 15); ctx.stroke(); ctx.restore();
+        ctx.strokeStyle = csA(S.dark, 0.3); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(L * 0.42, 20); ctx.quadraticCurveTo(L * 0.39, 10, L * 0.45, 0); ctx.stroke();    // the nail fold
+        ctx.restore(); }
     // --- back of the hand: the knuckle ridge (index highest and proudest), narrowing to the wrist
     const dors = () => { ctx.moveTo(196, -48); ctx.bezierCurveTo(168, -60, 150, -70, 120, -76); ctx.bezierCurveTo(90, -84, 56, -90, 30, -92);
         ctx.bezierCurveTo(8, -94, -4, -82, 4, -62); ctx.quadraticCurveTo(6, -44, 0, -38); ctx.bezierCurveTo(-10, -30, -10, -12, 0, -4); ctx.quadraticCurveTo(8, 0, 6, 6);
@@ -525,9 +594,9 @@ function clPenFist(ctx, x, y, s, S, c, tipOut, o = {}) {
 }
 shot(CL.t3, CL.t4, (ctx, u, t, d) => {
     const c = clPress(t), cp = clamp(c), hit = pulseAt(CL_PEN, t, 0.07), ding = pulseAt([27.794], t, 0.5) * (t >= 27.794 ? 1 : 0), S = CL_SK.brown;
-    const z = (1 + 0.06 * u / d) * (1 + 0.035 * hit), cx = 470, cy = 930, sl = lerp(260, 0, easeOut(span(u, 0, 0.16), 3));
+    const z = (1 + 0.06 * u / d) * (1 + 0.018 * hit), cx = 470 + 5 * fbm(t * 0.8, 31), cy = 930 + 4 * fbm(t * 0.7, 32), flick = clEnv(t, 27.794, 27.825, 27.84, 27.9), sl = lerp(260, 0, easeOut(span(u, 0, 0.16), 3));
     // the room behind, far out of focus; a phone lights up under a desk on the ding
-    ctx.save(); ctx.translate(540 - sl * 0.3, 960); ctx.scale(2.1, 2.1); ctx.translate(-540, -520); ctx.filter = 'blur(6px) brightness(0.8) saturate(0.9)'; ctx.drawImage(clBackWall(), -160, -40); ctx.restore();
+    ctx.save(); ctx.translate(540 - sl * 0.3, 960); ctx.scale(2.1, 2.1); ctx.translate(-540, -520); ctx.filter = `blur(${(7 - 3.5 * flick).toFixed(2)}px) brightness(0.78) saturate(0.6)`; ctx.drawImage(clBackWall(), -160, -40); ctx.restore();
     csBokeh(ctx, t, { x: 0, y: 100, w: W, h: 1100, n: 12, r: 70, a: 0.16, seed: 4, cols: ['#ffe6a8', '#a8d8f8', '#ffc88a'] });
     if (ding > 0.01) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rgr(ctx, 170, 1210, 10, 330, [[0, `rgba(170,215,255,${0.85 * ding})`], [0.3, `rgba(120,180,255,${0.4 * ding})`], [1, 'rgba(120,180,255,0)']]); ctx.fillRect(0, 800, 600, 800);
         ctx.filter = 'blur(9px)'; ctx.fillStyle = `rgba(235,245,255,${0.9 * ding})`; ctx.translate(170, 1210); ctx.rotate(-0.2); ctx.beginPath(); ctx.roundRect(-46, -80, 92, 160, 14); ctx.fill(); ctx.restore(); }
@@ -536,10 +605,10 @@ shot(CL.t3, CL.t4, (ctx, u, t, d) => {
     ctx.fillStyle = lgr(ctx, 0, 1380, 0, 1920, [[0, '#e8c890'], [1, '#c09460']]); ctx.fillRect(-300, 1380, 1700, 700); ctx.fillStyle = 'rgba(60,40,30,0.35)'; ctx.fillRect(-300, 1372, 1700, 12);
     ctx.save(); ctx.filter = 'blur(2.5px)'; ctx.fillStyle = '#fffaf0'; ctx.transform(1, 0, -0.5, 0.5, 300, 1440); ctx.fillRect(-200, 0, 760, 700); ctx.strokeStyle = 'rgba(90,140,200,0.5)'; ctx.lineWidth = 4; for (let i = 1; i < 9; i++) { ctx.beginPath(); ctx.moveTo(-170, i * 74); ctx.lineTo(520, i * 74); ctx.stroke(); } ctx.restore();
     const g = 2.3, fx = 470, fy = 930 + 5 * cp;
-    adShadow(ctx, fx + 110, 1392, 330, 46, 0.4);
     const tipOut = t < CL_PEN[0] ? 0 : t < CL_PEN[1] ? easeOut(span(t, CL_PEN[0], CL_PEN[0] + 0.05), 2) : 1 - easeOut(span(t, CL_PEN[1], CL_PEN[1] + 0.05), 2);
+    adShadow(ctx, fx + 110, 1392, 330 * (1 + 0.04 * cp), 46, 0.4 + 0.06 * cp); adShadow(ctx, fx - 78, 1388, 60, 14, 0.3 + 0.2 * tipOut); adShadow(ctx, fx + 560, 1400, 330, 44, 0.3);   // the hand, the pen's tip, the forearm
     csAlphaGroup(ctx, 'clPenH', 1, c2 => { clPenFist(c2, fx, fy, g, S, c, tipOut);
-        c2.save(); c2.globalCompositeOperation = 'source-atop'; c2.fillStyle = lgr(c2, 900, 0, 300, 0, [[0, 'rgba(255,214,140,0.22)'], [1, 'rgba(255,214,140,0)']]); c2.fillRect(0, 0, W, H); c2.fillStyle = lgr(c2, 0, 1000, 0, 1350, [[0, 'rgba(90,50,60,0)'], [1, 'rgba(90,50,60,0.28)']]); c2.fillRect(0, 0, W, H); c2.restore(); }, 'blur(0px)');
+        c2.save(); c2.globalCompositeOperation = 'source-atop'; c2.fillStyle = lgr(c2, 900, 0, 300, 0, [[0, 'rgba(255,214,140,0.22)'], [1, 'rgba(255,214,140,0)']]); c2.fillRect(0, 0, W, H); c2.fillStyle = lgr(c2, 0, 1000, 0, 1350, [[0, 'rgba(90,50,60,0)'], [1, 'rgba(90,50,60,0.28)']]); c2.fillRect(0, 0, W, H); c2.restore(); }, `blur(${(1.8 * flick).toFixed(2)}px)`);
     // click: three short lines thrown from the clicker
     if (hit > 0.03) { const kx = fx + (-34) * g, ky = fy + (-166) * g; ctx.strokeStyle = `rgba(255,255,255,${hit})`; ctx.lineWidth = 9; ctx.lineCap = 'round'; for (const a of [-2.5, -1.9, -1.2, -0.6]) { const r0 = 70 + 90 * (1 - hit), r1 = r0 + 50; ctx.beginPath(); ctx.moveTo(kx - 40 + Math.cos(a) * r0, ky + Math.sin(a) * r0); ctx.lineTo(kx - 40 + Math.cos(a) * r1, ky + Math.sin(a) * r1); ctx.stroke(); } }
     ctx.restore();
@@ -549,21 +618,23 @@ shot(CL.t3, CL.t4, (ctx, u, t, d) => {
 
 // ---------------------------------------------------------------- CL5: Theo, close. Dragging his eyes back to the board; the tick takes them again.
 const clTheo5 = csActor(clKeys([
-    [28.2, { yaw: 0.2, pitch: 0.06, lookX: 0.8, lookY: 0.45, browUpL: 0.2, browIn: 0.1, jaw: 0.06 }],
-    [28.28, { yaw: 0.2, pitch: 0.06, lookX: 0.8, lookY: 0.45, browIn: 0.2 }, 'l'],
+    [28.2, { yaw: 0.27, pitch: 0.08, lookX: 0.52, lookY: 0.4, verge: 0.3, browUpL: 0.2, browIn: 0.1, jaw: 0.06 }],
+    [28.28, { yaw: 0.27, pitch: 0.08, lookX: 0.52, lookY: 0.4, verge: 0.3, browIn: 0.2 }, 'l'],
     [28.34, { yaw: 0.16, pitch: 0.0, lookX: -0.2, lookY: -0.25, browIn: 0.6, browDown: 0.25, press: 0.6, squint: 0.2 }, 's'],     // back to the board. Focus.
     [28.44, { yaw: 0.04, pitch: -0.03, lookX: -0.24, lookY: -0.26, browIn: 0.7, browDown: 0.3, press: 0.75, squint: 0.25, tense: 0.4, lean: -0.01 }, 'io'],
-    [28.5, { yaw: 0.03, pitch: -0.04, lookX: -0.7, lookY: -0.7, browIn: 0.4, browUp: 0.35, press: 0.5, wide: 0.3 }, 's'],        // tick (28.456): the clock again
-    [28.57, { yaw: 0.02, pitch: -0.05, lookX: -0.7, lookY: -0.7, browIn: 0.4, browUp: 0.3, press: 0.5, wide: 0.25 }, 'l'],
-    [28.66, { yaw: 0.0, pitch: 0.1, lookX: -0.2, lookY: 0.1, blink: 1, squint: 0.7, browIn: 0.9, browDown: 0.5, press: 0.9, tense: 0.7, chin: 0.5, bodyDy: 10, roll: 0.03 }, 'io'],   // eyes shut: come ON
-    [28.7, { yaw: 0.0, pitch: 0.11, blink: 1, squint: 0.7, browIn: 0.9, browDown: 0.5, press: 0.9, tense: 0.7, chin: 0.5, bodyDy: 10, roll: 0.03 }, 'l'],
+    [28.5, { yaw: 0.0, pitch: -0.07, lookX: -0.46, lookY: -0.62, verge: 0.2, browIn: 0.4, browUp: 0.35, press: 0.5, wide: 0.3 }, 's'],        // tick (28.456): the clock again
+    [28.58, { yaw: -0.02, pitch: -0.09, lookX: -0.46, lookY: -0.62, verge: 0.2, browIn: 0.4, browUp: 0.3, press: 0.5, wide: 0.25 }, 'l'],
+    [28.65, { yaw: 0.0, pitch: -0.02, lookX: 0.22, lookY: 0.62, browIn: 0.7, browDown: 0.3, press: 0.7, squint: 0.2, tense: 0.4 }, 's'],        // and already something under the desks (the eyes drop first)
+    [28.7, { yaw: 0.03, pitch: 0.08, lookX: 0.22, lookY: 0.66, browIn: 0.7, browDown: 0.3, press: 0.7, squint: 0.2, tense: 0.4 }, 'io'],
 ]), { breath: { rate: 20, amp: 1.2 }, drift: 0.005, lag: 1.2, seed: 54 });
 shot(CL.t4, CL.t5, (ctx, u, t, d) => {
-    const x = 540 + 8 * fbm(t * 3, 3), y = 790 + 6 * fbm(t * 3, 9), s = 1.92 + 0.12 * u / d, ex = clTheo5(t), B = adBody(x, y, s, ex);
+    const out = easeIn(span(t, 28.6, CL.t5), 1.5), tick = pulseAt([28.456], t, 0.07);
+    const x = 540 + 6 * fbm(t * 1.1, 3), y = 790 + 5 * fbm(t * 1.0, 9) - 22 * out, s = (1.92 + 0.12 * u / d) * (1 + 0.012 * tick), ex = clTheo5(t), B = adBody(x, y, s, ex);
     ctx.save(); ctx.translate(540, 700); ctx.scale(2.3, 2.3); ctx.translate(-540 - 30 * u / d, -470); ctx.filter = 'blur(3px) brightness(0.92)'; ctx.drawImage(clBackWall(), -80, -60); ctx.restore();
     csSoft(ctx, 'clFar5', 14, c => { c.translate(540, 700); c.scale(2.3, 2.3); c.translate(-540 - 40 * u / d, -470); clClassBehind(c, t, false); }, 0.33);
     ctx.fillStyle = 'rgba(255,236,190,0.14)'; ctx.fillRect(0, 0, W, H);
-    csAlphaGroup(ctx, 'clT5', 1, c => { c.save(); B.apply(c); csFig(c, x, y, s, CS_PERS.theo, ex, CS_LT.amber, t, { outfit: 'hoodie', t }); c.restore(); clTheoLight(c, x, y, s); }, 'blur(0px)');
+    csAlphaGroup(ctx, 'clT5', 1, c => { c.save(); B.apply(c); csFig(c, x, y, s, CS_PERS.theo, ex, CS_LT.amber, t, { outfit: 'hoodie', t }); c.restore(); clTheoLight(c, x, y, s); }, `blur(${(2.6 * out).toFixed(2)}px)`);
+    if (out > 0.01) { ctx.fillStyle = `rgba(40,26,40,${0.12 * out})`; ctx.fillRect(0, 0, W, H); }
     csShafts(ctx, t, [{ x0: 1300, y0: 100, x1: 100, y1: 1300, w0: 140, w1: 460, a: 0.16, col: '#ffe6a8' }], 1);
     clDust(ctx, t, 0.28); clWhip(ctx, u, 1);
 }, { post: { bloom: 0.06, grade: 'rgba(255,214,150,0.07)', vig: 0.8, grain: 0.045 } });
@@ -595,15 +666,17 @@ function clFloorUnder(ctx, t, px) {   // the floor and what stands on it, seen f
 }
 shot(CL.t5, CL.t6, (ctx, u, t, d) => {
     const [h, since] = clHeel(t), land = Math.exp(-since / 0.045), kick = pulseAt(clEv(BM.kicks, 28.6, 29.6), t, 0.07);
-    const px = lerp(60, -60, u / d), z = (1.04 + 0.08 * u / d) * (1 + 0.02 * kick), rot = 0.11 - 0.03 * u / d + 0.004 * Math.sin(since * 60) * land;
-    ctx.save(); ctx.translate(540, 1000 + 5 * land); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-540, -1130);
+    const out = easeIn(span(t, 29.46, CL.t6), 1.6), ox = 5 * fbm(t * 0.8, 41) - 26 * out, oy = 4 * fbm(t * 0.7, 42) + 44 * out;   // handheld; at the end the window pulls the lens up and away
+    const px = lerp(60, -60, u / d), z = (1.04 + 0.08 * u / d) * (1 + 0.012 * land + 0.006 * kick), rot = 0.11 - 0.03 * u / d + 0.004 * Math.sin(since * 60) * land;
+    ctx.save(); ctx.translate(540 + ox, 1000 + 5 * land + oy); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-540, -1130);
     // far: the wall foot, other desks' legs, a backpack, two pairs of distant feet (all soft)
-    csSoft(ctx, 'clLegBg', 10, c => { c.translate(540, 1000 + 5 * land); c.rotate(rot); c.scale(z, z); c.translate(-540 + px * 0.25, -1130);
+    csSoft(ctx, 'clLegBg', 11, c => { c.translate(540 + ox * 0.6, 1000 + 5 * land + oy * 0.6); c.rotate(rot); c.scale(z, z); c.translate(-540 + px * 0.25, -1130);
         clFloorUnder(c, t, px * 0.25);
         for (const xx of [-80, 200, 620, 900, 1180]) { c.fillStyle = '#7a7e88'; c.fillRect(xx, 300, 22, 790); c.fillStyle = '#c8a070'; c.fillRect(xx - 60, 260, 300, 46); }
         c.fillStyle = '#5ab0e8'; c.strokeStyle = CS_INK; c.lineWidth = 6; c.beginPath(); c.roundRect(700, 830, 220, 270, 60); c.fill(); c.stroke(); c.fillStyle = '#2a74b0'; c.beginPath(); c.roundRect(730, 950, 160, 110, 24); c.fill();
         for (const [fx, cc] of [[330, '#3a3a44'], [1010, '#f0a0b4']]) { c.fillStyle = '#3c5a94'; c.fillRect(fx, 760, 60, 300); c.fillRect(fx + 90, 760, 60, 300); c.fillStyle = cc; c.beginPath(); c.roundRect(fx - 40, 1040, 110, 44, 16); c.fill(); c.beginPath(); c.roundRect(fx + 50, 1040, 110, 44, 16); c.fill(); }
     }, 0.33);
+    ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = 'rgba(128,128,128,0.32)'; ctx.fillRect(-400, -400, 1900, 2800); ctx.restore();   // everything that is not the leg loses a little colour
     ctx.fillStyle = 'rgba(255,230,180,0.1)'; ctx.fillRect(-400, -400, 1900, 2800);
     ctx.translate(px, 0);
     // the near floor planks are sharp under the foot
@@ -616,7 +689,9 @@ shot(CL.t5, CL.t6, (ctx, u, t, d) => {
     const [bx, by] = [300, 1500], th = 0.62 * h, ax = bx + Math.cos(-th) * 168 - Math.sin(-th) * -150, ay = by + Math.sin(-th) * 168 + Math.cos(-th) * -150;   // ankle
     const kx = ax + 110 - 30 * h, ky = ay - 600, hipx = 1260, hipy = 640 + 6 * h;
     // contact shadow under the shoe (it thins when the heel is up)
-    adShadow(ctx, bx + 80, by + 34, 250 - 60 * h, 34, 0.45 - 0.12 * h);
+    adShadow(ctx, bx - 10, by + 44, 170, 34, 0.85);                                                                                   // the ball of the foot never leaves the floor
+    adShadow(ctx, bx + 150 + 18 * h, by + 46 + 8 * h, (180 + 80 * h) * (1 + 0.14 * land), 34 + 20 * h, 0.82 * (1 - 0.66 * h) + 0.16 * land);   // the heel's shadow: tight and dark on impact, wide and faint at the top
+    adShadow(ctx, 82, 1576, 100, 22, 0.5); adShadow(ctx, 782, 1470, 90, 20, 0.5); adShadow(ctx, 1032, 1550, 90, 20, 0.5);
     // jeans: thigh (hip off frame right) then shin over it; a rolled cuff; a striped sock
     const limb = (x0, y0, x1, y1, w0, w1, c0, c1) => { const a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0); ctx.save(); ctx.translate(x0, y0); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, -w0 / 2); ctx.bezierCurveTo(L * 0.3, -w0 * 0.56, L * 0.7, -w1 * 0.56, L, -w1 / 2); ctx.arc(L, 0, w1 / 2, -Math.PI / 2, Math.PI / 2); ctx.bezierCurveTo(L * 0.7, w1 * 0.56, L * 0.3, w0 * 0.56, 0, w0 / 2); ctx.arc(0, 0, w0 / 2, Math.PI / 2, -Math.PI / 2); ctx.closePath(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 8; ctx.stroke(); ctx.fillStyle = lgr(ctx, 0, -w0 / 2, 0, w0 / 2, [[0, c0], [1, c1]]); ctx.fill(); ctx.restore(); };
     limb(hipx, hipy, kx, ky, 300, 250, '#6a92d0', '#2c4a86');
@@ -636,7 +711,8 @@ shot(CL.t5, CL.t6, (ctx, u, t, d) => {
     ctx.fillStyle = lgr(ctx, 0, 0, 44, 0, [[0, '#a8aeb8'], [0.5, '#7a808c'], [1, '#4a4e58']]); ctx.beginPath(); ctx.roundRect(60, 468 + dj, 44, 1100, 10); ctx.fill(); ctx.stroke();
     ctx.restore();
     // foreground: a chair leg sliding past, far out of focus
-    csSoft(ctx, 'clLegFg', 22, c => { c.fillStyle = 'rgba(70,74,88,0.8)'; c.beginPath(); c.roundRect(960 + px * 2.2, -100, 90, 2200, 30); c.fill(); }, 0.33);
+    csSoft(ctx, 'clLegFg', 34, c => { c.fillStyle = 'rgba(86,84,96,0.36)'; c.beginPath(); c.roundRect(930 + px * 2.2, -100, 190, 2200, 60); c.fill(); }, 0.33);
+    if (out > 0.01) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rgr(ctx, 1080, 0, 50, 1500, [[0, `rgba(255,240,200,${0.3 * out})`], [1, 'rgba(255,240,200,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
     clDust(ctx, t, 0.22); clWhip(ctx, u, -1);
 }, { post: { bloom: 0.06, grade: 'rgba(255,214,150,0.08)', vig: 0.9, grain: 0.05 } });
 
@@ -722,7 +798,7 @@ function clWindowFrame(ctx, t) {   // the window's muntins and sill, the inside 
     for (let i = 0; i < 7; i++) clLeaf(ctx, 930, 1310, -Math.PI / 2 + (i - 3) * 0.42 + 0.04 * Math.sin(t * 1.5 + i), 150 + (i % 2) * 40, '#6ac070', '#2e7a44');
 }
 shot(CL.t6, CL.t7, (ctx, u, t, d) => {
-    const rack = smoother(span(u, 0.06, 0.3)), z = lerp(0.92, 1, backOut(span(u, 0, 0.18), 1.5)) * (1 + 0.1 * u / d), cx = 560, cy = 900, bl = 11 * (1 - rack), fl = 15 * rack;
+    const out = easeIn(span(t, 30.35, CL.t7), 1.6), rack = smoother(span(u, 0.06, 0.3)), z = lerp(0.92, 1, backOut(span(u, 0, 0.18), 1.5)) * (1 + 0.1 * u / d) * (1 + 0.012 * pulseAt(CL_CHIRP, t, 0.07)), cx = 560 + 5 * fbm(t * 0.8, 51), cy = 900 + 4 * fbm(t * 0.7, 52) - 56 * out, bl = 11 * (1 - rack), fl = 15 * rack;
     const T = (c, par) => { c.translate(cx, cy); c.scale(z * par, z * par); c.translate(-cx - 20 * u / d * par, -cy); };
     if (bl > 0.6) csSoft(ctx, 'clBirdO', bl, c => { T(c, 1); clBirdScene(c, t, u); }, 0.5); else { ctx.save(); T(ctx, 1); clBirdScene(ctx, t, u); ctx.restore(); }
     // the glass: a faint reflection of the classroom's lights

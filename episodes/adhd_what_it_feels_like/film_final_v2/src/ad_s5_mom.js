@@ -7,7 +7,7 @@
 // Shots: mmWide (door opens) -> mmDesk (what she sees) -> mmMomCU (the question) -> mmBoyCU (he sinks) |
 //        mmTearCU -> mmMomSoft -> mmTwo (she sits, hand on shoulder) -> mmPage (one step) -> mmTwo close (the look).
 // ============================================================================
-const MM = { a: 41.0294, b: 42.3529, c: 43.2353, d: 45.0, e: 47.2059, f: 49.4118, g: 49.8529, h: 50.7353, i: 52.0588, j: 53.3824, k: 54.2647, beat: 0.441176 };
+const MM = { a: 41.0294, b: 42.3529, c: 43.2353, d: 45.0, e: 47.2059, f: 49.4118, g: 49.8529, h: 51.1765, i: 52.0588, j: 52.9412, k: 54.2647, beat: 0.441176 };
 const MM_LT = {
     boy:  { x: 0.5, y: -0.1, key: '#ffdcb8', amb: '#2c2a52', rim: '#ffcf96', rimK: 1.15, k: 0.92, warm: 0.7, cool: '#8a6cff' },
     mom:  { x: 0.62, y: -0.25, key: '#ffd9a8', amb: '#3a2c48', rim: '#ffd29a', rimK: 1.3, k: 0.88, warm: 1, cool: '#7a64c8' },
@@ -22,7 +22,7 @@ function mmFig(ctx, P, x, y, s, ex, Lt, t, o = {}) {
         c.save(); B.apply(c);
         if (o.pre) o.pre(c);
         const F = csFig(c, x, y, s, P, ex, Lt, t, fig);
-        for (const A of fig.deferred || []) csArm(c, A); fig.deferred = [];
+        if (o.hold) o.hold.push(...(fig.deferred || [])); else for (const A of fig.deferred || []) csArm(c, A); fig.deferred = [];
         if (o.mid) o.mid(c, F);
         c.restore();
         if (o.light) { c.save(); c.globalCompositeOperation = 'source-atop'; o.light(c); c.restore(); }
@@ -231,12 +231,12 @@ const mmMomB = csActor(csKeys([
     [45.0, { pitch: 0.2, lidL: 0.75, lidR: 0.75, press: 0.6, roll: -0.03 }],
 ]), { blinks: [[43.4, 0.12, 1], [44.22, 0.1, 1]], breath: { rate: 16, amp: 1 }, sighs: [44.74], drift: 0.004, lag: 0.6, seed: 71 });
 // her screen-right arm: k 0 (out of frame, right) .. 1 (fingers pressed to her brow/temple); chest 0..1 lets it fall to her breastbone
-function mmMomArm(x, y, s, ex, k, chest = 0, press = 0) {
+function mmMomArm(x, y, s, ex, k, chest = 0, press = 0, chY = 596) {
     const M = MM_M, hs = s * 0.84, T = mmHeadPt(x, y, s, M, ex, 84, -44), hr0 = -0.5, d = [Math.sin(hr0), -Math.cos(hr0)];
-    const brow = [T[0] - d[0] * 150 * hs + 4 * s * press, T[1] - d[1] * 150 * hs], off = [x + 500 * s, y + 500 * s], ch = [x + 96 * s, y + 596 * s];
+    const brow = [T[0] - d[0] * 150 * hs + 4 * s * press, T[1] - d[1] * 150 * hs], off = [x + 500 * s, y + 500 * s], ch = [x + 96 * s, y + chY * s];
     const a = k < 1 ? [lerp(off[0], brow[0], k) + 60 * s * Math.sin(k * Math.PI), lerp(off[1], brow[1], k)] : brow;
     const wx = lerp(a[0], ch[0], chest) + 50 * s * Math.sin(chest * Math.PI), wy = lerp(a[1], ch[1], chest), hr = lerp(lerp(0.25, hr0, k), -0.95, chest);
-    const elbow = [lerp(lerp(x + 620 * s, x + 322 * s, k), x + 330 * s, chest), lerp(lerp(y + 980 * s, y + 506 * s, k), y + 800 * s, chest)];
+    const elbow = [lerp(lerp(x + 620 * s, x + 322 * s, k), x + 330 * s, chest), lerp(lerp(y + 980 * s, y + 506 * s, k), y + (chY + 204) * s, chest)];
     return { arms: k > 0.02 ? [{ sd: 1, hand: adOpenArmH(wx, wy, hs, hr), defer: true, noHand: true, elbow }] : [],
         draw: c => { if (k <= 0.02) return; adShadow(c, wx - 30 * s, wy - 70 * s, 110 * s, 90 * s, 0.26 * Math.max(k >= 1 ? 1 - chest : 0, chest), 0, '40,20,30');
             adHandOpen(c, wx, wy, hs, hr, { skin: M.skin, curl: [0.5, 0.56, 0.62, 0.7].map(v => v - 0.12 * press + 0.1 * chest), spread: 0.16, thumb: 0.34, thumbCurl: 0.4, press: [press, press, press * 0.6, 0], lx: 0.6 }); } };
@@ -313,90 +313,130 @@ shot(MM.f, MM.g, (ctx, u, t) => {
     mmBoyCU(ctx, t, ex, x, y, s, { flush: 1, tear: 1, run, tear2: 0.5, shade: 0.5 });
 }, { post: { bloom: 0.3, grade: 'rgba(140,110,190,0.1)', vig: 0.86, grain: 0.05 } });
 
-// ---------------------------------------------------------------- SHOT 5b · 49.85-50.74 her face lets go, and she comes down to him
+// ---------------------------------------------------------------- SHOT 5b · 49.85-51.18 her face lets go, and she comes down to him
 const mmMomC = csActor(csKeys([
+    // still braced -> she SEES the tear: her eyes go over his face -> one brow lets go, then the other -> a breath catches, the lips part
+    // -> the shoulders come down, the head tilts, the eyes fill -> the smallest sorry smile -> and only then she goes to him
     [49.8, { yaw: -0.26, pitch: 0.2, roll: 0.02, lookX: -0.3, lookY: 0.46, browDown: 0.7, browIn: 0.9, squint: 0.3, press: 0.5, tense: 0.4 }],
-    [49.9, { browDown: 0.7, browIn: 0.9, press: 0.5 }],
-    [50.06, { browDown: 0, browIn: 0.3, browUp: 0.6, wide: 0.4, squint: 0, press: 0, tense: 0, jaw: 0.15, pitch: 0.1, roll: 0.0, lookY: 0.5 }, 's'],
-    [50.36, { browUp: 0.55, browIn: 0.5, sad: 0.6, wide: 0.05, jaw: 0.06, roll: -0.07, pitch: 0.17, lidLow: 0.3, wet: 0.4 }, 'io'],
-    [50.74, { sad: 0.4, smile: 0.26, cheek: 0.2, jaw: 0.02, roll: -0.11, pitch: 0.22, yaw: -0.32, lookY: 0.4, squint: 0.12, browUp: 0.6 }, 'io'],
-]), { blinks: [[50.24, 0.16, 1]], breath: { rate: 15, amp: 1 }, sighs: [50.08], drift: 0.004, lag: 0.7, seed: 72 });
+    [49.98, { browDown: 0.7, browIn: 0.9, press: 0.5, squint: 0.3 }],
+    [50.06, { lookX: -0.36, lookY: 0.4, squint: 0.12, wide: 0.12, browDown: 0.55 }, 'o'],
+    [50.2, { lookX: -0.24, lookY: 0.52, browDown: 0.3, browUpL: 0.3, press: 0.3, tense: 0.2, wide: 0.16 }, 'io'],
+    [50.36, { lookX: -0.33, lookY: 0.44, browDown: 0, browIn: 0.6, browUpL: 0.4, browUp: 0.3, squint: 0, press: 0, tense: 0, jaw: 0.14, pitch: 0.14, wide: 0.2 }, 'io'],
+    [50.56, { browUp: 0.55, browUpL: 0.1, browIn: 0.55, sad: 0.4, wide: 0.08, jaw: 0.1, roll: -0.03, lookX: -0.28, lookY: 0.5 }, 'io'],
+    [50.8, { sad: 0.62, jaw: 0.05, roll: -0.08, pitch: 0.18, lidLow: 0.3, wet: 0.45, browUpL: 0, trem: 0.25, wide: 0, lookX: -0.32, lookY: 0.46 }, 'io'],
+    [51.0, { sad: 0.5, smile: 0.12, cheek: 0.1, jaw: 0.02, trem: 0.1, roll: -0.1, pitch: 0.2, yaw: -0.3, browUp: 0.6 }, 'io'],
+    [51.18, { sad: 0.45, smile: 0.16, cheek: 0.12, trem: 0, roll: -0.11, pitch: 0.22, yaw: -0.34, lookY: 0.4 }, 'io'],
+]), { blinks: [[50.13, 0.09, 1], [50.7, 0.16, 1]], breath: { rate: 15, amp: 1 }, sighs: [50.34], swallows: [50.86], drift: 0.004, lag: 0.7, seed: 72 });
 shot(MM.g, MM.h, (ctx, u, t) => {
-    const d = MM.h - MM.g, ex = mmMomC(t), dn = easeInOut(span(t, 50.12, MM.h + 0.25), 2), s = 1.82, x = 590 - 50 * dn, y = 590 + 190 * dn;
-    ex.lean = -0.05 * dn - 0.012 * pulseAt([50.0], t, 0.12); ex.bodyDy = -8 * pulseAt([50.0], t, 0.14); ex.headDx = (ex.headDx || 0) - 5 * dn;
-    // the hand leaves her brow and comes to rest on her chest; the shoulders let go with the breath
-    const drop = easeInOut(span(t, 49.98, 50.42), 2), rel = smoother(span(t, 50.05, 50.5)); ex.shoulders = (ex.shoulders || 0) + 0.12 * (1 - rel) - 0.12 * rel; ex.roll += 0.06 * (1 - drop); ex.twist = -0.1 * rel;
-    const A = mmMomArm(x, y, s, ex, 1, drop, (1 - drop) * 0.8 + 0.5 * pulseAt([50.44], t, 0.2));
-    mmMomShot(ctx, t, ex, { x, y, s, bgx: -20, bgy: -70 * dn, bgk: 1.22 }, { fig: { arms: A.arms }, mid: c => { mmFrown(c, x, y, s, MM_M, ex, 1 - smoother(span(t, 49.9, 50.06))); A.draw(c); } });
+    const ex = mmMomC(t), dn = easeInOut(span(t, 50.9, MM.h + 0.3), 2), s = 1.82, x = 590 - 50 * dn, y = 590 + 120 * dn, inh = pulseAt([50.36], t, 0.2);
+    // the caught breath lifts her; then her weight comes off the door frame and toward him
+    ex.lean = -0.012 * inh - 0.02 * smoother(span(t, 50.7, 50.95)) - 0.04 * dn; ex.bodyDy = -9 * inh + 6 * smoother(span(t, 50.5, 50.8)); ex.bodyDx = -8 * smoother(span(t, 50.7, 51.0)); ex.headDx = (ex.headDx || 0) - 5 * dn;
+    // the hand leaves her brow and comes to rest on her chest; the shoulders let go with the breath out
+    const drop = easeInOut(span(t, 50.3, 50.82), 2), rel = smoother(span(t, 50.44, 50.9)); ex.shoulders = (ex.shoulders || 0) + 0.12 * (1 - rel) + 0.06 * inh - 0.12 * rel; ex.roll += 0.06 * (1 - drop); ex.twist = -0.1 * rel;
+    const A = mmMomArm(x, y, s, ex, 1, drop, (1 - drop) * 0.8 + 0.5 * pulseAt([50.84], t, 0.2), 410);
+    mmMomShot(ctx, t, ex, { x, y, s, bgx: -20, bgy: -70 * dn, bgk: 1.22 }, { fig: { arms: A.arms }, mid: c => { mmFrown(c, x, y, s, MM_M, ex, 1 - smoother(span(t, 50.08, 50.5))); A.draw(c); } });
 }, { post: { bloom: 0.36, grade: 'rgba(190,130,130,0.09)', vig: 0.74, grain: 0.05 } });
 
 // ---------------------------------------------------------------- SHOTS 6 + 8 · the two of them at the desk
-const MM_T = { land: 51.176, squeeze: 53.824 };
+const MM_T = { land: 51.6176, squeeze: 53.824 };
 const mmBoyD = csActor(csKeys([
-    [50.7, { pitch: 0.32, yaw: 0.04, roll: -0.03, lookX: 0.0, lookY: 0.72, sad: 0.8, press: 0.5, chin: 0.8, trem: 0.6, wet: 0.9, browUp: 0.5, browIn: 0.5, lidL: 0.25, lidR: 0.25, lidLow: 0.4 }],
-    [51.18, { pitch: 0.32, lookX: 0.0 }],
-    [51.3, { lookX: 0.5, lookY: 0.45, browUp: 0.65 }, 'o'],
-    [51.75, { pitch: 0.22, yaw: 0.12, roll: 0.05, lookX: 0.4, lookY: 0.5, sad: 0.55, press: 0.3, trem: 0.25, chin: 0.4, lidL: 0.12, lidR: 0.12 }, 'io'],
-    [52.06, { pitch: 0.18, yaw: 0.16, roll: 0.07, sad: 0.45, press: 0.2, trem: 0.1, chin: 0.2 }],
-    // (the page insert) ... then the look
-    [53.38, { pitch: 0.1, yaw: 0.1, roll: 0.04, lookX: 0.1, lookY: 0.6, sad: 0.25, press: 0.1, trem: 0, chin: 0, wet: 0.5, browUp: 0.4, browIn: 0.2, lidL: 0.05, lidR: 0.05, lidLow: 0.2, smile: 0.08 }, 'h'],
-    [53.55, { lookX: 0.72, lookY: -0.3, pitch: 0.0 }, 'o'],
-    [53.85, { yaw: 0.2, roll: 0.14, pitch: -0.08, lookX: 0.8, lookY: -0.36, browUp: 0.6, browIn: 0.1, sad: 0.1, smile: 0.3, cheek: 0.2 }, 'io'],
-    [54.27, { smile: 0.46, cheek: 0.4, sad: 0.05, yaw: 0.2, lidLow: 0.3 }, 'io'],
-]), { blinks: [[50.9, 0.14, 1], [51.24, 0.1, 1], [53.48, 0.11, 1], [54.02, 0.12, 1]], swallows: [51.5], breath: { rate: t => (t < 51.5 ? 24 : 16), amp: t => (t < 51.5 ? 0.6 : 1) }, sighs: [53.72], drift: 0.004, lag: 1.2, seed: 91 });
+    [51.1, { pitch: 0.32, yaw: 0.04, roll: -0.03, lookX: 0.0, lookY: 0.72, sad: 0.8, press: 0.5, chin: 0.8, trem: 0.6, wet: 0.9, browUp: 0.5, browIn: 0.5, lidL: 0.25, lidR: 0.25, lidLow: 0.4 }],
+    [51.62, { pitch: 0.32, lookX: 0.0 }],
+    [51.74, { lookX: 0.46, lookY: 0.5, browUp: 0.66 }, 'o'],
+    [52.06, { pitch: 0.25, yaw: 0.1, roll: 0.04, lookX: 0.36, lookY: 0.52, sad: 0.62, press: 0.36, trem: 0.3, chin: 0.5, lidL: 0.14, lidR: 0.14 }, 'io'],
+    // (the page insert) ... the sleeve comes off his eye; a shaky breath out; he looks up at her; the smile comes last and stays small
+    [52.94, { pitch: 0.2, yaw: 0.07, roll: 0.0, lookX: 0.06, lookY: 0.62, sad: 0.42, press: 0.26, trem: 0.14, chin: 0.25, wet: 0.75, browUp: 0.45, browIn: 0.36, lidL: 0.2, lidR: 0.2, lidLow: 0.36, smile: 0 }, 'h'],
+    [53.3, { pitch: 0.2, lookY: 0.66, press: 0.2 }],
+    [53.46, { pitch: 0.15, sad: 0.32, press: 0, trem: 0.1, jaw: 0.13, oh: 0.12, browIn: 0.26, chin: 0.1 }, 'io'],
+    [53.62, { jaw: 0.03, oh: 0, trem: 0, chin: 0, lookX: 0.5, lookY: 0.1, pitch: 0.08, yaw: 0.12 }, 'io'],
+    [53.8, { lookX: 0.76, lookY: -0.3, pitch: 0.02, yaw: 0.16, roll: 0.07, browUp: 0.52, browIn: 0.16, sad: 0.22 }, 'o'],
+    [54.02, { roll: 0.1, pitch: -0.02, sad: 0.16, smileL: 0.1, smile: 0.06, lidL: 0.16, lidR: 0.16 }, 'io'],
+    [54.27, { smile: 0.15, smileL: 0.22, cheek: 0.14, sad: 0.12, lidLow: 0.42, lidL: 0.18, lidR: 0.18, yaw: 0.18 }, 'io'],
+]), { blinks: [[51.3, 0.14, 1], [51.68, 0.1, 1], [53.56, 0.13, 1], [54.08, 0.13, 1]], swallows: [51.9], breath: { rate: t => (t < 52 ? 24 : 15), amp: t => (t < 52 ? 0.6 : 1.1) }, sighs: [53.44], drift: 0.004, lag: 1.2, seed: 91 });
 const mmMomD = csActor(csKeys([
-    [50.7, { yaw: -0.36, pitch: 0.12, roll: -0.1, lookX: -0.55, lookY: 0.16, sad: 0.4, smile: 0.24, cheek: 0.2, browUp: 0.6, squint: 0, lidLow: 0.1, wide: 0.22 }],
-    [51.2, { yaw: -0.4, pitch: 0.1, roll: -0.13, lookX: -0.6, lookY: 0.14, smile: 0.2 }],
-    [51.7, { lookY: 0.18, smile: 0.3, cheek: 0.22, sad: 0.3, roll: -0.16 }, 'io'],
-    [52.06, { lookX: -0.4, lookY: 0.5, pitch: 0.2 }, 'io'],
-    [53.38, { yaw: -0.3, pitch: 0.2, roll: -0.08, lookX: -0.36, lookY: 0.5, smile: 0.3, cheek: 0.22, sad: 0.15, browUp: 0.5, squint: 0, lidLow: 0.1, wide: 0.2 }, 'h'],
-    [53.7, { yaw: -0.42, pitch: 0.08, roll: -0.14, lookX: -0.62, lookY: 0.1 }, 'io'],
-    [54.0, { smile: 0.6, cheek: 0.4, sad: 0.05, squint: 0.08, lidLow: 0.2, roll: -0.17 }, 'o'],
-    [54.27, { smile: 0.64, cheek: 0.44 }],
-]), { blinks: [[51.0, 0.12, 1], [51.95, 0.11, 1], [53.6, 0.12, 1]], breath: { rate: 14, amp: 0.9 }, drift: 0.004, lag: 0.7, seed: 73 });
+    [51.1, { yaw: -0.36, pitch: 0.12, roll: -0.1, lookX: -0.55, lookY: 0.16, sad: 0.45, smile: 0.14, cheek: 0.1, browUp: 0.6, browIn: 0.3, squint: 0, lidLow: 0.1, wide: 0.1, wet: 0.4 }],
+    [51.36, { lookX: -0.5, lookY: 0.4, pitch: 0.16 }, 'io'],
+    [51.66, { lookX: -0.5, lookY: 0.4, roll: -0.12 }],
+    [51.84, { lookX: -0.6, lookY: 0.14, pitch: 0.11, smile: 0.2, cheek: 0.14, sad: 0.38, roll: -0.15 }, 'io'],
+    [52.06, { smile: 0.22, yaw: -0.4 }],
+    [52.94, { yaw: -0.3, pitch: 0.2, roll: -0.08, lookX: -0.4, lookY: 0.46, smile: 0.2, cheek: 0.14, sad: 0.28, browUp: 0.5, browIn: 0.2, squint: 0, lidLow: 0.1, wide: 0.08, wet: 0.3 }, 'h'],
+    [53.5, { lookX: -0.42, lookY: 0.44, roll: -0.09 }],
+    [53.76, { yaw: -0.4, pitch: 0.1, roll: -0.13, lookX: -0.6, lookY: 0.12, sad: 0.2 }, 'io'],
+    [54.06, { smile: 0.36, cheek: 0.26, sad: 0.1, squint: 0.06, lidLow: 0.2, roll: -0.16, browIn: 0.05 }, 'io'],
+    [54.27, { smile: 0.44, cheek: 0.32 }],
+]), { blinks: [[51.44, 0.12, 1], [51.98, 0.11, 1], [53.28, 0.12, 1], [53.9, 0.11, 1]], breath: { rate: 14, amp: 0.9 }, drift: 0.004, lag: 0.7, seed: 73 });
+const MM_CAP = [252, 282];   // the top of Theo's near shoulder, bust units from the figure's origin
 function mmTwo(ctx, t, cam) {
     const P = CS_PERS.theo, M = MM_M, x = 352, y = 820, s = 0.98, ms = 1.17, CD = CS_OUTFIT.cardigan;
-    const ex = mmBoyD(t), mex = mmMomD(t), late = t > 52.5;
+    const ex = mmBoyD(t), mex = mmMomD(t), late = t > 52.5, TL = MM_T.land;
     // she comes down beside him: drops, sinks a touch too far into the mattress, settles
     const sit = late ? 1 : easeInOut(span(t, MM.h - 0.5, MM.h + 0.36), 2), bounce = late ? 0 : adWobble(t, MM.h + 0.33, 2.6, 6);
-    const mx = lerp(940, 884, sit), my = lerp(250, 606, sit) + 20 * bounce; mex.lean = lerp(-0.07, -0.035, sit) - 0.02 * smoother(span(t, 53.5, 53.9)); mex.squash = 0.02 * Math.max(0, bounce); mex.bodyDx = -10 * smoother(span(t, 53.5, 53.9));
-    // her hand: comes in over his shoulder, lands on the beat, the fingers settle round it; a squeeze on the bell cascade
-    const rise = late ? 1 : easeInOut(span(t, MM_T.land - 0.38, MM_T.land - 0.1), 2), land = late ? 1 : easeIn(span(t, MM_T.land - 0.13, MM_T.land), 1.5), wrap = late ? 1 : easeOut(span(t, MM_T.land, MM_T.land + 0.3), 2), sqz = pulseAt([MM_T.squeeze], t, 0.22) + 0.5 * pulseAt([MM_T.squeeze + 0.22], t, 0.18);
-    const give = late ? 0 : adWobble(t, MM_T.land, 3.2, 7), lean2 = smoother(span(t, MM_T.land + 0.25, MM_T.land + 0.8));
-    ex.shrugR = (ex.shrugR || 0) - 0.16 * wrap - 0.14 * give - 0.07 * sqz; ex.bodyDy = 4 * wrap + 5 * give + 3 * sqz; ex.lean = 0.026 * lean2 + 0.012 * smoother(span(t, 53.5, 54.0)); ex.bodyDx = 7 * lean2; ex.headDx = (ex.headDx || 0) + 5 * lean2;
-    const tr = 1 - smoother(span(t, 51.2, 51.9)); ex.headDx += tr * 0.6 * Math.sin(t * 57); ex.shoulders = (ex.shoulders || 0) + 0.08 * tr;
+    // the reach (her far arm, across her own body): the shoulder leads, the elbow opens, the wrist arrives, the fingers land last
+    const lead = late ? 1 : easeInOut(span(t, TL - 0.56, TL - 0.2), 2), reach = late ? 1 : easeInOut(span(t, TL - 0.46, TL - 0.07), 2), touch = late ? 1 : easeOut(span(t, TL - 0.15, TL), 2);
+    const wrap = i => late ? 1 : easeOut(span(t, TL - 0.02 + 0.035 * i, TL + 0.24 + 0.05 * i), 2), wrapA = wrap(1.5);
+    const sqz = pulseAt([MM_T.squeeze], t, 0.22) + 0.5 * pulseAt([MM_T.squeeze + 0.22], t, 0.18), give = late ? 0 : adWobble(t, TL, 3.2, 7), lean2 = smoother(span(t, TL + 0.25, TL + 0.8));
+    const mx = lerp(1006, 950, sit), my = lerp(250, 606, sit) + 20 * bounce, lateLean = smoother(span(t, 53.5, 53.9));
+    mex.lean = lerp(-0.07, -0.03, sit) - 0.022 * lead - 0.02 * lateLean; mex.squash = 0.02 * Math.max(0, bounce); mex.bodyDx = -8 * lead - 10 * lateLean; mex.bodyDy = 5 * touch * (1 - 0.5 * lean2);
+    mex.twist = (mex.twist || 0) - 0.5 * lead; mex.shrugR = (mex.shrugR || 0) + 0.1 * Math.sin(Math.PI * clamp(span(t, TL - 0.5, TL + 0.1))) * (late ? 0 : 1) - 0.05 * lean2;
+    ex.shrugR = (ex.shrugR || 0) - 0.16 * wrapA - 0.14 * give - 0.07 * sqz; ex.bodyDy = 4 * wrapA + 5 * give + 3 * sqz; ex.lean = 0.026 * lean2 + 0.012 * smoother(span(t, 53.5, 54.0)); ex.bodyDx = 7 * lean2; ex.headDx = (ex.headDx || 0) + 5 * lean2;
+    const tr = 1 - smoother(span(t, TL + 0.03, TL + 0.5)); ex.headDx += tr * 0.6 * Math.sin(t * 57); ex.shoulders = (ex.shoulders || 0) + 0.08 * tr;
     // his sleeve across his eye (screen-left arm), in from the left edge and out again
-    const wu = late ? 0 : easeInOut(span(t, 51.36, 51.6), 2) * (1 - easeInOut(span(t, 51.84, 52.06), 2)), rub = Math.sin(clamp((t - 51.58) / 0.3) * TAU) * (wu > 0.9 ? 1 : 0);
+    const wu = late ? 1 - easeInOut(span(t, 53.14, 53.42), 2) : 0, rub = late ? Math.sin(clamp((t - 52.9) / 0.26) * TAU) * (1 - smoother(span(t, 53.1, 53.2))) : 0;
     const E = mmHeadPt(x, y, s, P, ex, -50, 16), whx = lerp(x - 560 * s, E[0] - 30 * s + rub * 13 * s, wu), why = lerp(y + 520 * s, E[1] + 78 * s - Math.abs(rub) * 5 * s, wu), whr = lerp(0.9, 0.32, wu) + rub * 0.06, whs = s * 0.9;
     ex.squintL = 0.7 * wu; ex.lidL = Math.max(ex.lidL || 0, 0.85 * smoother(span(wu, 0.6, 1))); ex.roll += -0.05 * wu; ex.headDx += rub * 2.4;
     const figB = { arms: wu > 0.02 ? [{ sd: -1, hand: adOpenArmH(whx, why, whs, whr + Math.PI), defer: true, noHand: true, elbow: [lerp(x - 520 * s, x - 236 * s, wu), lerp(y + 900 * s, y + 560 * s, wu)] }] : [] };
-    const B = adBody(x, y, s, ex), sh0 = [x + 232 * s, y + 318 * s + ex.shrugR * -36 * s];
-    // his shoulder point after the body transform (lean about the waist)
-    const shp = (() => { const px = x, py = y + 620 * s, dx = sh0[0] - px, dy = sh0[1] - py, c = Math.cos(B.lean), sn = Math.sin(B.lean); return [px + (ex.bodyDx || 0) * s + dx * c - dy * sn, py + (ex.bodyDy || 0) * s + dx * sn + dy * c]; })();
-    // her arm goes round behind him; the fingers come over the top of his shoulder (drawn in HIS frame, only where he is)
-    const hs = 1.02, hr = Math.PI + 0.34 - 0.16 * (1 - land), hx = sh0[0] + 26 * s + (1 - rise) * 40 * s, hy = sh0[1] - 84 * s + (1 - rise) * 190 * s - Math.sin(rise * Math.PI) * 0 - (1 - land) * rise * 56 * s + 3 * sqz * s, ridge = sh0[1] - 4 * s;
-    const handO = { skin: M.skin, curl: [0.3, 0.34, 0.4, 0.48].map(v => v + 0.22 * wrap + 0.16 * sqz), spread: 0.5 - 0.3 * wrap, thumb: 0.3, thumbCurl: 0.5, lx: 0.6 };
-    const tearK = t < 53 ? 0.8 * (1 - 0.6 * smoother(span(t, 51.5, 52.0))) : 0.32, tearOn = !(wu > 0.5) ;
+    // a point of a figure's frame -> the world (adBody's transform), and back
+    const fwd = (bx, by, bs, e, p) => { const px = bx, py = by + 620 * bs, c = Math.cos(e.lean || 0), sn = Math.sin(e.lean || 0), sq = e.squash || 0, dx = (p[0] - px) * (1 + sq * 0.5), dy = (p[1] - py) * (1 - sq); return [px + (e.bodyDx || 0) * bs + dx * c - dy * sn, py + (e.bodyDy || 0) * bs + dx * sn + dy * c]; };
+    const inv = (bx, by, bs, e, p) => { const px = bx, py = by + 620 * bs, c = Math.cos(e.lean || 0), sn = Math.sin(e.lean || 0), sq = e.squash || 0, dx = p[0] - px - (e.bodyDx || 0) * bs, dy = p[1] - py - (e.bodyDy || 0) * bs; return [px + (dx * c + dy * sn) / (1 + sq * 0.5), py + (-dx * sn + dy * c) / (1 - sq)]; };
+    // the top of his shoulder (the hoodie's shoulder seam), in the world
+    const cap = fwd(x, y, s, ex, [x + MM_CAP[0] * s, y + MM_CAP[1] * s + ex.shrugR * -36 * s]);
+    // her hand: the back of her left hand, lying along the top of his shoulder, the thumb behind it
+    const hs = 0.8, rot1 = -2.25, hd = [Math.sin(rot1), -Math.cos(rot1)];
+    const W1 = [cap[0] - hd[0] * 70 * hs + 2 * sqz, cap[1] - hd[1] * 70 * hs + 3 * sqz], W0 = fwd(mx, my, ms, mex, [mx - 40 * ms, my + 590 * ms]);
+    const hov = (1 - touch) * 44, arc = Math.sin(reach * Math.PI) * 30;
+    const Wg = [lerp(W0[0], W1[0] + hov * 0.3, reach), lerp(W0[1], W1[1] - hov, reach) - arc];
+    const hr = lerp(-0.9, rot1, easeInOut(span(reach, 0.1, 1), 2)) + 0.2 * (1 - touch) * reach + 0.03 * sqz;
+    const handO = { skin: M.skin, flip: true, curl: [0, 1, 2, 3].map(i => 0.1 + 0.03 * i + 0.2 * (1 - reach) + (0.2 + 0.03 * i) * wrap(i) + 0.12 * sqz), spread: 0.2 + 0.35 * Math.sin(reach * Math.PI) * (1 - wrapA) + 0.12 * (1 - wrapA) * reach, thumb: 0.34 - 0.1 * wrapA, thumbCurl: 0.3 + 0.2 * wrapA + 0.2 * sqz, lx: 0.6 };
+    // the arm in HER frame: constant lengths, the elbow hangs
+    const Wl = inv(mx, my, ms, mex, Wg), Lu = 276 * ms, Lf = 240 * ms, Sl = csShoulderPt(mx, my, ms, M, { twist: mex.twist, shrugL: mex.shoulders || 0, shrugR: (mex.shoulders || 0) + mex.shrugR }, 1);
+    const eA = ik(Sl[0], Sl[1], Wl[0], Wl[1], Lu, Lf, 1), eB = ik(Sl[0], Sl[1], Wl[0], Wl[1], Lu, Lf, -1), El = eA[1] > eB[1] ? eA : eB, hold = [];
+    const tearK = late ? 0.26 : 0.8, tearOn = !(wu > 0.5);
     ctx.save(); ctx.translate(540, 960); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y);
     mmRoom(ctx, t, -330, -250, 1.12, { open: 1.22, soft: 5, spill: 0.9 });
     // her, behind his shoulder line, in the door's light
     adShadow(ctx, mx - 60, my + 560, 420, 460, 0.3 * sit, 0, '8,10,30');
-    mmFig(ctx, M, mx, my, ms, mex, MM_LT.mom, t, { key: 'mmT1',
-        fig: { arms: rise > 0.01 ? [{ sd: -1, hand: adOpenArmH(hx, hy, hs, hr), defer: true, noHand: true, elbow: [hx + (150 + 40 * (1 - rise)) * s, hy + (250 + 60 * (1 - rise)) * s] }] : [] },
-        mid: c => { if (rise > 0.01) adHandOpen(c, hx, hy, hs, hr, handO); }, light: c => mmMomLight(c, mx, my, ms, t, { back: 0.16, rim: 0.6, cool: 1.2 }) });
-    // her arm coming round behind his shoulders: forearm and cuff, the back of her hand rising over his shoulder line
+    const tube = (c, a, b, w, al) => { c.strokeStyle = `rgba(52,20,34,${al})`; c.lineCap = 'round'; c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); };
+    mmFig(ctx, M, mx, my, ms, mex, MM_LT.mom, t, { key: 'mmT1', hold,
+        fig: { arms: [{ sd: 1, hand: adOpenArmH(Wl[0], Wl[1], hs, hr), defer: true, split: false, noHand: true, elbow: El, rU: [56, 46], rF: [43, 31] }] },
+        mid: c => {   // the arm's shadow on her own cardigan and shirt
+            c.save(); c.globalCompositeOperation = 'source-atop'; c.translate(-10, 20);
+            for (const [w, al] of [[124, 0.07], [100, 0.08], [78, 0.09]]) { tube(c, Sl, El, w * ms / 1.17, al); tube(c, El, Wl, w * 0.8, al); }
+            c.restore(); },
+        light: c => mmMomLight(c, mx, my, ms, t, { back: 0.16, rim: 0.6, cool: 1.2 }) });
     // him
+    const B2 = adBody(x, y, s, ex);
     adShadow(ctx, x + 30, y + 470, 520, 440, 0.3, 0, '8,10,30');
     mmFig(ctx, P, x, y, s, ex, MM_LT.boy, t, { key: 'mmT2', fig: figB, mid: c => {
-        mmFlush(c, x, y, s, P, ex, 0.8 * (t < 53 ? 1 : 0.55)); if (tearOn) mmTear(c, x, y, s, P, ex, 1, tearK, 1);
-        if (land > 0.02) { c.save(); c.globalCompositeOperation = 'source-atop';
-            adShadow(c, hx - 16 * s, hy + 150 * s, 120 * s, 120 * s, 0.4 * land, 0, '10,34,44');
-            c.save(); c.translate(0, ridge); c.scale(1, Math.max(0.04, land)); c.translate(0, -ridge); adHandOpen(c, hx, hy, hs, hr, handO); c.restore();
-            if (wrap > 0.05) { c.strokeStyle = `rgba(20,60,66,${0.5 * wrap})`; c.lineWidth = 3.2 * s; c.lineCap = 'round'; for (const [dx, a] of [[-52, 0.5], [-14, 0.1], [30, -0.3]]) { const fx = hx + dx * hs, fy = hy + (236 - Math.abs(dx) * 0.35) * hs; c.beginPath(); c.moveTo(fx, fy); c.quadraticCurveTo(fx - a * 16 * s, fy + 22 * s, fx - a * 34 * s, fy + (44 + 10 * sqz) * s); c.stroke(); } }
-            c.fillStyle = rgr(c, hx + 220 * s, hy + 40 * s, 10, 300 * s, [[0, 'rgba(255,196,124,0.3)'], [1, 'rgba(255,196,124,0)']]); c.fillRect(hx - 300 * s, hy - 100 * s, 600 * s, 500 * s);
-            c.restore(); }
+        mmFlush(c, x, y, s, P, ex, 0.8 * (late ? 0.6 : 1)); if (tearOn) mmTear(c, x, y, s, P, ex, 1, tearK, 1);
         if (wu > 0.02) { adShadow(c, whx + 10 * s, why - 60 * s, 110 * s, 90 * s, 0.25 * wu, 0, '30,16,40'); adHandOpen(c, whx, why, whs, whr, { curl: [0.95, 1.0, 1.05, 1.1], spread: 0.1, thumb: 0.25, thumbCurl: 0.7, lx: -0.6 }); }
+    // the hand's shadow on his hoodie: wide and faint while it hovers, tight and dark once it rests; the fabric gathers under it
+        if (reach > 0.5) { c.restore(); c.save(); c.globalCompositeOperation = 'source-atop';
+        const k = smoother(span(reach, 0.5, 1)), pc = [Wg[0] + Math.sin(hr) * 100 * hs, Wg[1] - Math.cos(hr) * 100 * hs], off = 10 + hov * 0.9;
+        adShadow(c, pc[0] + 6 + off * 0.4, pc[1] + off, (120 + hov) * hs, (74 + hov * 0.6) * hs, (0.26 + 0.34 * touch) * k, hr + Math.PI / 2, '8,30,44');
+        if (touch > 0.3) adShadow(c, pc[0] - 2, pc[1] + 20, 104 * hs, 46 * hs, 0.5 * touch, hr + Math.PI / 2, '6,24,36');
+        if (wrapA > 0.05) { c.strokeStyle = `rgba(14,52,62,${0.5 * wrapA})`; c.lineWidth = 3 * s; c.lineCap = 'round';
+            for (const [u, v, a, L] of [[196, 30, 0.5, 40], [150, 62, 0.2, 46], [92, 66, -0.1, 44], [36, 58, -0.4, 36]]) { const fx = Wg[0] + hd[0] * u * hs - hd[1] * v * hs, fy = Wg[1] + hd[1] * u * hs + hd[0] * v * hs + 6; c.beginPath(); c.moveTo(fx, fy); c.quadraticCurveTo(fx + a * 12, fy + L * 0.5, fx + a * 30, fy + (L + 8 * sqz) * (0.7 + 0.3 * wrapA)); c.stroke(); } }
+        c.restore(); c.save(); B2.apply(c); }
     }, light: c => mmBoyLight(c, x, y, s, t, 0.95, 0.35) });
+    // her arm and hand, in front of them both, in her light
+    csAlphaGroup(ctx, 'mmT3', 1, c => {
+        c.save(); adBody(mx, my, ms, mex).apply(c);
+        for (const A of hold) csArm(c, A);
+        adHandOpen(c, Wl[0], Wl[1], hs, hr, handO);
+        c.restore();
+        c.save(); c.globalCompositeOperation = 'source-atop'; mmMomLight(c, mx, my, ms, t, { back: 0.16, rim: 0.6, cool: 1.2 });
+        c.fillStyle = rgr(c, Wg[0] + 150, Wg[1] - 40, 10, 300, [[0, 'rgba(255,196,124,0.22)'], [1, 'rgba(255,196,124,0)']]); c.fillRect(Wg[0] - 300, Wg[1] - 300, 700, 600); c.restore();
+    }, 'blur(0px)');
     ctx.restore();
     mmLid(ctx, 1790 + (cam.z - 1) * 600);
     csDust(ctx, t, { x: 200, y: 300, w: 880, h: 1300, n: 30, seed: 19, a: 0.4, size: 2.5, col: '#ffd9a0' });
@@ -406,13 +446,13 @@ shot(MM.h, MM.i, (ctx, u, t) => { const p = u / (MM.i - MM.h); mmTwo(ctx, t, { x
 shot(MM.j, MM.k, (ctx, u, t) => { const p = u / (MM.k - MM.j); mmTwo(ctx, t, { x: 640 - 16 * p, y: 800, z: 1.3 - 0.04 * easeOut(p, 2) }); },
     { post: { bloom: t => 0.34 + 0.1 * pulseAt([MM_T.squeeze], t, 0.3), grade: 'rgba(220,150,110,0.1)', vig: 0.7, grain: 0.05 } });
 
-// ---------------------------------------------------------------- SHOT 7 · 52.06-53.38 one step at a time (the page)
+// ---------------------------------------------------------------- SHOT 7 · 52.06-52.94 one step at a time (the page)
 // TIME's desk again (tmTop). He had pencilled "x² = 9   x"; now he finishes it: "= ±3", and ticks it.
 const MM_WR = [[[134, 2], [118, 26]], [[142, 9], [155, 9]], [[142, 18], [155, 18]], [[163, 9], [176, 9]], [[169.5, 2], [169.5, 16]], [[163, 24], [176, 24]], [[184, 4], [190, 1], [196, 6], [189, 13], [197, 18], [191, 27], [183, 23]], [[204, 15], [210, 26], [224, -6]]];
-const MM_WT = [[52.46, 52.52], [52.56, 52.62], [52.65, 52.71], [52.78, 52.84], [52.87, 52.93], [52.96, 53.02], [53.06, 53.2], [53.25, 53.35]];
+const MM_WT = [[52.46, 52.52], [52.56, 52.62], [52.65, 52.71], [52.78, 52.84], [52.87, 52.93], [52.96, 53.02], [53.06, 53.2], [53.25, 53.35]].map(w => w.map(v => +(52.2 + (v - 52.46) * 0.76).toFixed(3)));
 const mmWMap = q => tmNbPt(MM_NB, [TM_WO[0] + q[0] * TM_WO[2], TM_WO[1] + q[1] * TM_WO[2]]);
 function mmWTip(t) {   // -> [world x, world y, lift]
-    let prev = [230, 70], pt = 52.14;
+    let prev = [230, 70], pt = 52.08;
     for (let j = 0; j < MM_WR.length; j++) { const [a, b] = MM_WT[j], P = MM_WR[j];
         if (t < a) { const k = smoother(span(t, pt, a)), q = mmWMap([lerp(prev[0], P[0][0], k), lerp(prev[1], P[0][1], k)]); return [q[0], q[1], Math.sin(k * Math.PI) * (j === 0 ? 0.5 : 0.45) + (j === 0 ? (1 - k) * 0.9 : 0)]; }
         if (t <= b) { const q = mmWMap(tmPolyAt(P, span(t, a, b))); return [q[0], q[1], 0]; }
@@ -423,7 +463,7 @@ shot(MM.i, MM.j, (ctx, u, t) => {
     const d = MM.j - MM.i, p = u / d, e = easeOut(p, 2), M = MM_M, CD = CS_OUTFIT.cardigan, nb = MM_NB;
     const cc = tmNbPt(nb, [lerp(120, 170, e), lerp(60, 30, e)]), cam = { x: cc[0] - 540, y: cc[1] - 960 + 60, z: lerp(1.08, 1.2, e), r: 0.1 + 0.02 * e };
     tmTop(ctx, t, { cam, mins: 1427, vid: 1, nb, wt: 99, sheet: { x: 930, y: 700, r: 0.3 }, p: 1, glow: 0.14, pencils: 1, lamp: 1, lampAt: [620, 1000], clockGlow: 0.7, pen: null, left: null });
-    const sl = backOut(span(t, MM.i + 0.02, MM.i + 0.4), 0.9), tap = pulseAt([52.5], t, 0.09) + 0.7 * pulseAt([52.72], t, 0.09), lift = Math.max(pulseAt([52.42], t, 0.06) - tap, 0);
+    const sl = backOut(span(t, MM.i + 0.02, MM.i + 0.34), 0.9), tap = pulseAt([52.36], t, 0.09) + 0.7 * pulseAt([52.58], t, 0.09), lift = Math.max(pulseAt([52.28], t, 0.06) - tap, 0);
     const tip = mmWTip(t), sq = (tip[2] < 0.05 ? 0.6 : 0.1);
     layer(ctx, cam, 1, () => {
         // his line, appearing under the pencil
