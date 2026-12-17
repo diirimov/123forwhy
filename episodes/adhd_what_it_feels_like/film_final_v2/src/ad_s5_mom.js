@@ -42,8 +42,14 @@ function mmTear(c, x, y, s, P, ex, sd, k, run = 0) {
     // the pool on the lid
     c.strokeStyle = `rgba(255,255,255,${0.6 * k})`; c.lineWidth = (1.4 + 1.6 * k) * s; c.beginPath(); for (let i = 0; i <= 8; i++) { const u = i / 8, p = pt(lerp(-17, 19, u), LY + 2.2 - 3.4 * Math.pow(u * 2 - 1, 2)); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.stroke();
     const bx = sd * 5, y1 = LY + 4 + run * 108;
-    if (run > 0.01) { for (const [w, st, o] of [[2.6, 'rgba(255,255,255,0.3)', 0], [1.1, 'rgba(110,140,200,0.25)', 1.5]]) { c.strokeStyle = st; c.lineWidth = w * s; c.beginPath(); for (let i = 0; i <= 10; i++) { const p = pt(bx, lerp(LY + 4, y1, i / 10)); i ? c.lineTo(p[0] + o * s, p[1]) : c.moveTo(p[0] + o * s, p[1]); } c.stroke(); } }
-    const kk = clamp((k - 0.35) / 0.65); if (kk > 0.01) { const p = pt(bx, y1), r = (1.6 + 3.4 * kk) * s, ry = r * (run > 0.02 && run < 0.97 ? 1.5 : 1.08);
+    // the wet trail: it follows the cheek in a shallow curve, soft-edged and faint, with one small glint where the light catches it
+    const wob = u => sd * (5 * Math.sin(u * 2.6) * run + 2.5 * Math.sin(u * 7 + 1) * u * run), trail = u => pt(bx + wob(u), lerp(LY + 4, y1, u));
+    if (run > 0.01) { const a0 = trail(0), a1 = trail(1);
+        for (const [w, al, o, cc] of [[4.6, 0.07, 0, '255,255,255'], [2.2, 0.15, 0, '236,244,255'], [1.0, 0.13, 1.3, '96,124,186']]) {
+            c.strokeStyle = lgr(c, 0, a0[1], 0, a1[1], [[0, `rgba(${cc},${al * 0.5})`], [0.5, `rgba(${cc},${al})`], [1, `rgba(${cc},${al * 1.5})`]]); c.lineWidth = w * s; c.beginPath();
+            for (let i = 0; i <= 16; i++) { const p = trail(i / 16); i ? c.lineTo(p[0] + o * s, p[1]) : c.moveTo(p[0] + o * s, p[1]); } c.stroke(); }
+        if (run > 0.5) { const g = trail(0.56), g2 = trail(0.62); c.strokeStyle = `rgba(255,255,255,${0.5 * clamp((run - 0.5) * 4)})`; c.lineWidth = 1.5 * s; c.beginPath(); c.moveTo(g[0] - 0.6 * s, g[1]); c.lineTo(g2[0] - 0.6 * s, g2[1]); c.stroke(); } }
+    const kk = clamp((k - 0.35) / 0.65); if (kk > 0.01) { const p = pt(bx + (run > 0.01 ? wob(1) : 0), y1), r = (1.6 + 3.4 * kk) * s, ry = r * (run > 0.02 && run < 0.97 ? 1.5 : 1.08);
         c.fillStyle = rgr(c, p[0] - r * 0.2, p[1] - ry * 0.2, r * 0.1, r * 1.15, [[0, 'rgba(255,255,255,0.95)'], [0.45, 'rgba(214,232,255,0.72)'], [1, 'rgba(150,180,230,0.3)']]); c.beginPath(); c.ellipse(p[0], p[1], r, ry, 0, 0, TAU); c.fill();
         c.strokeStyle = 'rgba(70,90,140,0.42)'; c.lineWidth = 0.8 * s; c.beginPath(); c.ellipse(p[0], p[1], r, ry, 0, 0.3, 2.6); c.stroke();
         c.fillStyle = '#ffffff'; c.beginPath(); c.arc(p[0] - r * 0.3, p[1] - ry * 0.36, r * 0.26, 0, TAU); c.fill(); }
@@ -153,7 +159,7 @@ shot(MM.a, MM.b, (ctx, u, t) => {
         const hy = my + 700 * ms, hw = 205 * ms; c.fillStyle = lgr(c, mx - hw, 0, mx + hw, 0, [[0, '#2e2640'], [0.6, '#4a3c5c'], [1, '#5a4664']]); c.strokeStyle = CS_INK; c.lineWidth = 3;
         c.beginPath(); c.moveTo(mx - hw, hy); c.lineTo(mx - hw * 0.86 - step * 5, 1716); c.lineTo(mx - 8 - step * 5, 1716); c.lineTo(mx, hy + 190 * ms); c.lineTo(mx + 8 + step * 5, 1716); c.lineTo(mx + hw * 0.86 + step * 5, 1716); c.lineTo(mx + hw, hy); c.closePath(); c.fill(); c.stroke();
         mmFig(c, MM_M, mx, my, ms, mex, MM_LT.mom, t, { key: 'mmW1', fig: { head: {} }, pre: g => { g.beginPath(); g.rect(mx - 600, my - 600, 1200, 600 + 760 * ms); g.clip(); },
-            light: g => { g.fillStyle = 'rgba(40,24,50,0.36)'; g.fillRect(0, 0, W, H); g.fillStyle = rgr(g, (mx + ox) + 150, my + oy - 40, 10, 240, [[0, 'rgba(255,206,140,0.5)'], [1, 'rgba(255,206,140,0)']]); g.fillRect(0, 0, W, H); } });
+            light: g => { g.fillStyle = 'rgba(40,24,50,0.3)'; g.fillRect(mx - 900, my - 900, 1800, 2600); g.fillStyle = rgr(g, mx + 170, my - 60, 10, 300, [[0, 'rgba(255,206,140,0.42)'], [1, 'rgba(255,206,140,0)']]); g.fillRect(mx - 900, my - 900, 1800, 2600); } });
     } });
     // her shadow thrown across the floor toward him, and over the wall edge
     ctx.save(); ctx.translate(ox, oy); adShadow(ctx, lerp(1010, 800, walk), 1800, 420 * clamp(open), 86, 0.62 * clamp(open * 1.4) * (0.4 + 0.6 * walk), -0.32, '20,14,40'); ctx.restore();
@@ -171,8 +177,7 @@ shot(MM.a, MM.b, (ctx, u, t) => {
 // ---------------------------------------------------------------- SHOT 2 · 42.35-43.24 what she sees (WARM begins)
 // The same desk as TIME's top-down (tmTop, its end state), so the drawing, the clock and the pencilled "x² = 9  x" match.
 const MM_NB = TM_D.nb1;
-function mmSilhouette(c) {   // head (with the bun), neck and shoulders lying across the desk; origin = base of the neck, head toward -x
-    c.beginPath(); c.ellipse(-458, -34, 40, 50, 0.2, 0, TAU); c.fill();                                   // the bun, behind the crown
+function mmSilhouette(c) {   // head, neck and shoulders lying across the desk; origin = base of the neck, head toward -x
     c.beginPath(); c.moveTo(-10, -70); c.bezierCurveTo(-60, -74, -84, -84, -110, -112); c.bezierCurveTo(-150, -146, -250, -156, -330, -134); c.bezierCurveTo(-420, -108, -452, -46, -452, 0);
     c.bezierCurveTo(-452, 54, -420, 110, -330, 134); c.bezierCurveTo(-250, 154, -150, 144, -110, 112); c.bezierCurveTo(-84, 84, -60, 74, -10, 70);
     c.bezierCurveTo(60, 84, 150, 190, 230, 330); c.bezierCurveTo(280, 420, 330, 470, 420, 500); c.lineTo(1700, 560); c.lineTo(1700, -560); c.lineTo(420, -500);
@@ -232,11 +237,11 @@ const mmMomB = csActor(csKeys([
 ]), { blinks: [[43.4, 0.12, 1], [44.22, 0.1, 1]], breath: { rate: 16, amp: 1 }, sighs: [44.74], drift: 0.004, lag: 0.6, seed: 71 });
 // her screen-right arm: k 0 (out of frame, right) .. 1 (fingers pressed to her brow/temple); chest 0..1 lets it fall to her breastbone
 function mmMomArm(x, y, s, ex, k, chest = 0, press = 0, chY = 596) {
-    const M = MM_M, hs = s * 0.84, T = mmHeadPt(x, y, s, M, ex, 84, -44), hr0 = -0.5, d = [Math.sin(hr0), -Math.cos(hr0)];
+    const M = MM_M, hs = s * 0.84, T = mmHeadPt(x, y, s, M, ex, 100, -84), hr0 = -0.42, d = [Math.sin(hr0), -Math.cos(hr0)];
     const brow = [T[0] - d[0] * 150 * hs + 4 * s * press, T[1] - d[1] * 150 * hs], off = [x + 500 * s, y + 500 * s], ch = [x + 96 * s, y + chY * s];
     const a = k < 1 ? [lerp(off[0], brow[0], k) + 60 * s * Math.sin(k * Math.PI), lerp(off[1], brow[1], k)] : brow;
     const wx = lerp(a[0], ch[0], chest) + 50 * s * Math.sin(chest * Math.PI), wy = lerp(a[1], ch[1], chest), hr = lerp(lerp(0.25, hr0, k), -0.95, chest);
-    const elbow = [lerp(lerp(x + 620 * s, x + 322 * s, k), x + 330 * s, chest), lerp(lerp(y + 980 * s, y + 506 * s, k), y + (chY + 204) * s, chest)];
+    const elbow = [lerp(lerp(x + 520 * s, x + 272 * s, k), x + 318 * s, chest), lerp(lerp(y + 980 * s, y + 600 * s, k), y + (chY + 204) * s, chest)];
     return { arms: k > 0.02 ? [{ sd: 1, hand: adOpenArmH(wx, wy, hs, hr), defer: true, noHand: true, elbow }] : [],
         draw: c => { if (k <= 0.02) return; adShadow(c, wx - 30 * s, wy - 70 * s, 110 * s, 90 * s, 0.26 * Math.max(k >= 1 ? 1 - chest : 0, chest), 0, '40,20,30');
             adHandOpen(c, wx, wy, hs, hr, { skin: M.skin, curl: [0.5, 0.56, 0.62, 0.7].map(v => v - 0.12 * press + 0.1 * chest), spread: 0.16, thumb: 0.34, thumbCurl: 0.4, press: [press, press, press * 0.6, 0], lx: 0.6 }); } };
@@ -394,38 +399,41 @@ function mmTwo(ctx, t, cam) {
     const cap = fwd(x, y, s, ex, [x - MM_CAP[0] * s, y + MM_CAP[1] * s + ex.shrugL * -36 * s]);
     // her right hand over it from behind. K = the knuckle line: the back of the hand lies foreshortened behind the shoulder's top
     // edge, the fingers hang over the front of the cap. Hand frame: fingers toward -y, K at the origin.
-    const hs = 0.86, KY = 64, rot1 = -2.86 + MM_HAND.rot, rotH = -1.95;
+    const Sl = csShoulderPt(mx, my, ms, M, { twist: mex.twist, shrugL: (mex.shoulders || 0) + mex.shrugL, shrugR: (mex.shoulders || 0) + mex.shrugR }, -1);
+    const hs = 0.95, KY = 64, rot1 = -2.86 + MM_HAND.rot, rotH = -1.95;
     const K1 = [cap[0] + MM_HAND.dx * s + 2 * sqz, cap[1] + MM_HAND.dy * s + 3 * sqz], Kh = [K1[0] + 54, K1[1] - 62];
-    const K0 = fwd(mx, my, ms, mex, [mx - 250 * ms, my + 640 * ms]), rk = easeIn(reach, 1.3);
+    const K0 = fwd(mx, my, ms, mex, [Sl[0] - 330 * ms - 60, Sl[1] + 375 * ms - 40]), rk = easeIn(reach, 1.3);
     const Kr = [lerp(K0[0], Kh[0], reach), lerp(K0[1], Kh[1], rk) + 40 * Math.sin(reach * Math.PI)];
     const Kg = [lerp(Kr[0], K1[0], touch), lerp(Kr[1], K1[1], touch)], hr = lerp(rotH, rot1, touch) + 0.025 * sqz, fs = lerp(0.62, 0.3, touch);
     const hc = Math.cos(hr), hn = Math.sin(hr), hpt = (u, v) => [Kg[0] + hc * u * hs - hn * v * hs, Kg[1] + hn * u * hs + hc * v * hs];
-    const curl = [0, 1, 2, 3].map(i => 0.16 + 0.02 * i + (0.3 + 0.035 * i) * wrap(i) + 0.1 * sqz), spread = 0.16 + 0.2 * (1 - wrapA) * reach;
+    const curl = [0, 1, 2, 3].map(i => 0.16 + 0.02 * i + (0.22 + 0.035 * i) * wrap(i) + 0.1 * sqz), spread = 0.16 + 0.2 * (1 - wrapA) * reach;
     const handO = { skin: M.skin, curl, spread, thumb: 0.12, thumbCurl: 0.9, lx: 0.6 };
-    const hand = (c, front) => { c.save(); c.translate(Kg[0], Kg[1]); c.rotate(hr); c.beginPath(); if (front) c.rect(-300, -400, 600, 400); else c.rect(-300, 0, 600, 400); c.clip();
-        if (!front) c.scale(1, fs); adHandOpen(c, 0, KY * hs, hs, 0, handO); c.restore(); };
+    const hand = (c, front) => { c.save(); c.translate(Kg[0], Kg[1]); c.rotate(hr); c.beginPath(); if (front) c.rect(-45 * hs, -400, 400, 400); else c.rect(-300, 0, 600, 400); c.clip();
+        if (!front) c.scale(1, fs); adHandOpen(c, 0, KY * hs, hs, 0, handO);
+        if (front) { c.strokeStyle = CS_INK; c.lineWidth = 4 * hs; c.lineCap = 'round'; c.beginPath(); c.moveTo(-42 * hs, -3); c.quadraticCurveTo(0, 6 * hs, 37 * hs, -3); c.stroke(); }   // the fold of the hand over the shoulder's edge
+        c.restore(); };
     // each finger in the hand frame: [mid point, tip, angle, projected length] (AD_FING, as adHandOpen folds them)
     const fing = AD_FING.map(([bx, by, L1, L2, L3, w, fan], i) => { const c = curl[i], a1 = c * 1.05, a2 = a1 + c * 1.25, a3 = a2 + c * 0.85, L = L1 * Math.cos(a1) + L2 * Math.cos(a2) + L3 * Math.cos(a3), fa = fan * (0.45 + spread * 1.5), b = [bx, by + 16 + KY];
         return { mid: hpt(b[0] + Math.sin(fa) * L * 0.6, b[1] - Math.cos(fa) * L * 0.6), tip: hpt(b[0] + Math.sin(fa) * L, b[1] - Math.cos(fa) * L), a: hr + fa, L: L * hs, w: w * hs }; });
     // the sleeve ends at her wrist, just behind the top of his shoulder; the arm in HER frame: constant lengths, the elbow hangs
-    const Wg = hpt(4, (KY + 52) * fs), Wl = inv(mx, my, ms, mex, Wg), Lu = 300 * ms, Lf = 262 * ms;
-    const Sl = csShoulderPt(mx, my, ms, M, { twist: mex.twist, shrugL: (mex.shoulders || 0) + mex.shrugL, shrugR: (mex.shoulders || 0) + mex.shrugR }, -1);
+    const Wg = hpt(4, (KY + 52) * fs), Wl = inv(mx, my, ms, mex, Wg), Lu = 276 * ms, Lf = 240 * ms;   // (declared above the shoulder)
     const eA = ik(Sl[0], Sl[1], Wl[0], Wl[1], Lu, Lf, 1), eB = ik(Sl[0], Sl[1], Wl[0], Wl[1], Lu, Lf, -1), El = eA[1] > eB[1] ? eA : eB, hold = [];
-    if (MM_HAND.dbg) console.error('mmTwo', t.toFixed(2), 'reach', (Math.hypot(Wl[0] - Sl[0], Wl[1] - Sl[1]) / (Lu + Lf)).toFixed(3), 'Sl', Sl.map(v => v | 0), 'W', Wg.map(v => v | 0), 'E', El.map(v => v | 0), 'cap', cap.map(v => v | 0));
+    const over = touch > 0.001;   // until it starts down onto the shoulder the whole hand is still behind him
     const tearK = late ? 0.26 : 0.8, tearOn = !(wu > 0.5);
     ctx.save(); ctx.translate(540, 960); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y);
     mmRoom(ctx, t, -330, -250, 1.12, { open: 1.22, soft: 5, spill: 0.9 });
     // her, behind his shoulder line, in the door's light
     adShadow(ctx, mx - 60, my + 560, 420, 460, 0.3 * sit, 0, '8,10,30');
+    const handLight = c => { c.fillStyle = 'rgba(46,34,96,0.2)'; c.fillRect(-400, 0, 1600, 1920); c.fillStyle = rgr(c, Kg[0] + 240, Kg[1] - 120, 20, 420, [[0, 'rgba(255,196,124,0.2)'], [1, 'rgba(255,196,124,0)']]); c.fillRect(-400, 0, 1600, 1920); };
     const momLight = c => mmMomLight(c, mx, my, ms, t, { back: 0.16, rim: 0.6, cool: 1.2 });
     mmFig(ctx, M, mx, my, ms, mex, MM_LT.mom, t, { key: 'mmT1', hold,
         fig: { arms: [{ sd: -1, hand: adOpenArmH(Wl[0], Wl[1], hs, -1.75), defer: true, split: false, noHand: true, elbow: El, rU: [58, 48], rF: [44, 30] }] }, light: momLight });
     // her arm, going round behind him, and the back of her hand above his shoulder
     csAlphaGroup(ctx, 'mmT3', 1, c => {
         c.save(); adBody(mx, my, ms, mex).apply(c); for (const A of hold) csArm(c, A); c.restore();
-        hand(c, false);
-        c.save(); c.globalCompositeOperation = 'source-atop'; momLight(c); c.fillStyle = 'rgba(20,18,60,0.16)'; c.fillRect(0, 0, 700, 1920); c.restore();
+        c.save(); c.globalCompositeOperation = 'source-atop'; momLight(c); c.restore();
     }, 'blur(0px)');
+    csAlphaGroup(ctx, 'mmT3b', 1, c => { hand(c, false); if (!over) hand(c, true); c.save(); c.globalCompositeOperation = 'source-atop'; handLight(c); c.restore(); }, 'blur(0px)');
     // him
     const B2 = adBody(x, y, s, ex);
     adShadow(ctx, x + 30, y + 470, 520, 440, 0.3, 0, '8,10,30');
@@ -435,30 +443,30 @@ function mmTwo(ctx, t, cam) {
         // her hand on his hoodie: a soft shadow while it comes down, a tight one under each finger once it rests; the fabric dents and gathers
         if (touch > 0.02) { c.restore(); c.save(); c.globalCompositeOperation = 'source-atop';
             const pc = hpt(0, -62), off = (1 - touch) * 34;
-            adShadow(c, pc[0] + 8 + off * 0.3, pc[1] + 12 + off, 92 * hs, 70 * hs, 0.34 * touch, hr, '6,26,40');
+            adShadow(c, pc[0] + 8 + off * 0.3, pc[1] + 12 + off, 92 * hs, 70 * hs, 0.4 * touch, hr, '6,26,40');
             fing.forEach((f, i) => { const w = wrap(i); if (w < 0.02) return;
-                adShadow(c, f.mid[0] + 5, f.mid[1] + 7, f.w * 0.95, f.L * 0.62, 0.5 * w, f.a, '4,22,34');
-                adShadow(c, f.tip[0] + 3, f.tip[1] + 6, f.w * 0.8, f.w * 0.62, 0.42 * w, f.a, '4,20,30'); });
+                adShadow(c, f.mid[0] + 8, f.mid[1] + 13, f.w * 1.0, f.L * 0.62, 0.8 * w, f.a, '2,16,28');
+                adShadow(c, f.tip[0] + 4, f.tip[1] + 10, f.w * 0.8, f.w * 0.62, 0.6 * w, f.a, '2,14,24'); });
             if (wrapA > 0.05) { c.lineCap = 'round';
                 // the dent: a dark crescent below the fingertips, a lit ridge of pushed-up fabric under it, and creases pulling away
                 const d = [Math.sin(hr), -Math.cos(hr)], n = [hc, hn], tA = fing[0].tip, tD = fing[3].tip, mid = [(tA[0] + tD[0]) / 2 + d[0] * 22 * hs, (tA[1] + tD[1]) / 2 + d[1] * 22 * hs];
-                c.strokeStyle = `rgba(8,40,52,${0.42 * wrapA})`; c.lineWidth = 3.4 * s; c.beginPath(); c.moveTo(tA[0] + d[0] * 7 - n[0] * 12, tA[1] + d[1] * 7 - n[1] * 12); c.quadraticCurveTo(mid[0], mid[1], tD[0] + d[0] * 6 + n[0] * 12, tD[1] + d[1] * 6 + n[1] * 12); c.stroke();
+                c.strokeStyle = `rgba(8,40,52,${0.6 * wrapA})`; c.lineWidth = 3.4 * s; c.beginPath(); c.moveTo(tA[0] + d[0] * 7 - n[0] * 12, tA[1] + d[1] * 7 - n[1] * 12); c.quadraticCurveTo(mid[0], mid[1], tD[0] + d[0] * 6 + n[0] * 12, tD[1] + d[1] * 6 + n[1] * 12); c.stroke();
                 c.strokeStyle = `rgba(170,232,226,${0.2 * wrapA})`; c.lineWidth = 3 * s; c.beginPath(); c.moveTo(tA[0] + d[0] * 15 - n[0] * 6, tA[1] + d[1] * 15 - n[1] * 6); c.quadraticCurveTo(mid[0] + d[0] * 8, mid[1] + d[1] * 8, tD[0] + d[0] * 14 + n[0] * 6, tD[1] + d[1] * 14 + n[1] * 6); c.stroke();
-                c.strokeStyle = `rgba(10,46,58,${0.4 * wrapA})`; c.lineWidth = 2.6 * s;
+                c.strokeStyle = `rgba(10,46,58,${0.55 * wrapA})`; c.lineWidth = 2.6 * s;
                 fing.forEach((f, i) => { const sp2 = (i - 1.5) * 0.22, a = f.a + sp2, L = (30 + 8 * sqz + 5 * (i % 2)) * (0.6 + 0.4 * wrap(i)), p0 = [f.tip[0] + d[0] * 20, f.tip[1] + d[1] * 20];
                     c.beginPath(); c.moveTo(p0[0], p0[1]); c.quadraticCurveTo(p0[0] + Math.sin(a) * L * 0.5 + n[0] * sp2 * 16, p0[1] - Math.cos(a) * L * 0.5 + n[1] * sp2 * 16, p0[0] + Math.sin(a + sp2) * L, p0[1] - Math.cos(a + sp2) * L); c.stroke(); }); }
             c.restore(); c.save(); B2.apply(c); }
     }, light: c => mmBoyLight(c, x, y, s, t, 0.95, 0.35) });
     // her fingers, over the front of his shoulder
-    if (reach > 0.5) csAlphaGroup(ctx, 'mmT4', 1, c => {
+    if (over) csAlphaGroup(ctx, 'mmT4', 1, c => {
         hand(c, true);
-        c.save(); c.globalCompositeOperation = 'source-atop'; momLight(c); c.fillStyle = 'rgba(20,18,60,0.16)'; c.fillRect(0, 0, 700, 1920); c.restore();
+        c.save(); c.globalCompositeOperation = 'source-atop'; handLight(c); c.restore();
     }, 'blur(0px)');
     ctx.restore();
     mmLid(ctx, 1790 + (cam.z - 1) * 600);
     csDust(ctx, t, { x: 200, y: 300, w: 880, h: 1300, n: 30, seed: 19, a: 0.4, size: 2.5, col: '#ffd9a0' });
 }
-const MM_HAND = { dx: 52, dy: 12, rot: 0, dbg: 1 };
+const MM_HAND = { dx: 70, dy: -22, rot: 0 };
 shot(MM.h, MM.i, (ctx, u, t) => { const p = u / (MM.i - MM.h); mmTwo(ctx, t, { x: 556 + 8 * p, y: 900 - 12 * easeOut(p, 2), z: 1.03 + 0.03 * p }); },
     { post: { bloom: 0.32, grade: 'rgba(200,140,120,0.08)', vig: 0.72, grain: 0.05 } });
 shot(MM.j, MM.k, (ctx, u, t) => { const p = u / (MM.k - MM.j); mmTwo(ctx, t, { x: 548 - 8 * p, y: 830, z: 1.16 - 0.03 * easeOut(p, 2) }); },
@@ -502,7 +510,16 @@ shot(MM.i, MM.j, (ctx, u, t) => {
             c.strokeStyle = 'rgba(220,80,80,0.5)'; c.beginPath(); c.moveTo(-190, 22); c.lineTo(-190, 470); c.stroke();
             c.strokeStyle = 'rgba(120,96,40,0.5)'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-254, 236); c.lineTo(266, 232); c.stroke();
             const hx = 40, hy = 262, hs = 1.05, hr = 0.42;
-            adSleeve(c, hx - 330, hy + 300, hx - 6, hy + 34, 150, 96, { c0: CD.hi, c1: CD.c, c2: CD.d, lw: 5 });
+            { const x0 = hx - 330, y0 = hy + 300, x1 = hx - 6, y1 = hy + 34, w0 = 150, w1 = 96, L = Math.hypot(x1 - x0, y1 - y0), cw = 50;   // her cardigan sleeve, its ribbed cuff
+                c.save(); c.translate(x0, y0); c.rotate(Math.atan2(y1 - y0, x1 - x0)); c.lineJoin = 'round';
+                const sp = () => { c.beginPath(); c.moveTo(0, -w0 / 2); c.bezierCurveTo(L * 0.4, -w0 * 0.56, L * 0.7, -w1 * 0.6, L - cw, -w1 * 0.56); c.lineTo(L, -w1 * 0.5); c.lineTo(L, w1 * 0.5); c.lineTo(L - cw, w1 * 0.58); c.bezierCurveTo(L * 0.7, w1 * 0.66, L * 0.4, w0 * 0.6, 0, w0 / 2); c.closePath(); };
+                sp(); c.strokeStyle = CS_INK; c.lineWidth = 5; c.stroke(); c.fillStyle = lgr(c, 0, -w0 / 2, 0, w0 / 2, [[0, CD.hi], [0.45, CD.c], [1, CD.d]]); c.fill();
+                c.save(); sp(); c.clip(); c.strokeStyle = csA(CD.d, 0.2); c.lineWidth = 2; for (let k = -4; k <= 4; k++) { c.beginPath(); c.moveTo(0, k * w0 * 0.11); c.lineTo(L - cw, k * w1 * 0.115); c.stroke(); }
+                c.strokeStyle = csA(CD.d, 0.5); c.lineWidth = 3; for (let i = 0; i < 2; i++) { const u = 0.38 + i * 0.2; c.beginPath(); c.moveTo(L * u, -w0 * 0.3); c.quadraticCurveTo(L * (u + 0.05), 0, L * (u - 0.02), w0 * 0.42); c.stroke(); }
+                c.fillStyle = csA(CD.d, 0.32); c.fillRect(L - cw, -w1, cw, 2 * w1); c.strokeStyle = csA(CD.d, 0.6); c.lineWidth = 3.5; c.beginPath(); c.moveTo(L - cw, -w1 * 0.6); c.quadraticCurveTo(L - cw + 7, 0, L - cw, w1 * 0.6); c.stroke();
+                c.strokeStyle = csA(CD.d, 0.5); c.lineWidth = 2.6; for (let k = -5; k <= 5; k++) { c.beginPath(); c.moveTo(L - cw + 3, k * w1 * 0.095); c.lineTo(L, k * w1 * 0.09); c.stroke(); }
+                c.strokeStyle = csA(csMix(CD.d, '#000000', 0.4), 0.7); c.lineWidth = 3; c.beginPath(); c.moveTo(L, -w1 * 0.5); c.lineTo(L, w1 * 0.5); c.stroke();
+                c.restore(); c.restore(); }
             adShadow(c, hx + 44, hy - 70, 120, 100, 0.3, 0.5, '40,26,40');
             adHandOpen(c, hx, hy, hs, hr, { skin: M.skin, curl: [0.34 + 0.34 * lift - 0.1 * tap, 0.46, 0.54, 0.62], spread: 0.22, thumb: 0.5, thumbCurl: 0.3, press: [tap, 0.3, 0.3, 0.3], lx: 0.6 });
             c.restore(); c.restore();
