@@ -64,3 +64,22 @@ puppets moving individual body parts." Do not rebuild; improve the existing open
   poses, consistency, readable captions, music and narration unchanged, native 1080x1920 at 60 fps, inspect motion
   sequences and not only stills.
 Export `ADHD_V2_OPENING_PREVIEW_15S_1080P60.mp4`. Stop after the revised preview.
+
+## 2026-12-17 — V2 APPROVED → complete 62 s episode
+"V2 IS APPROVED. Proceed with the complete 62-second episode." Approved: music, narrator, character design, visual
+direction, eye transition. Preserve the opening; improve during full production (no further opening-only iteration):
+- occasional unnatural eye alignment; hand anatomy throughout; cylindrical, robotic-looking finger joints;
+- toothbrush interaction and wrist movement; the raised hand in the imagination sequence;
+- floating thoughts: more depth and independent animation.
+Sections: 15–22 inside his mind (reach for the homework island, another thought steals him, fly through worlds, one
+instrument per world; "Sometimes, everything feels important at once."); 22–31 classroom (straight from the miniature
+classroom; individually designed students; pen, clock, bird, bouncing leg, notebook drawing; "He wants to listen." /
+"His attention keeps drifting."); 31–40 losing track of time (5:00 PM → space video → solar-system drawing →
+spectacular bedroom/imagination transition → 11:47 PM, homework unfinished; "Hours felt like minutes."); 40–50 climax
+(mother, confusion → frustration, "Why didn't you even try?", he lowers his head, trembling, wet eyes; inside his
+mind he holds on to one task; "But he was trying."; TETANUS-level emotion); 50–58 understanding (hand on shoulder,
+smaller steps, first question; worlds organised but present; "Sometimes, a little support helps."); 58–62 ending
+(original close-up, relieved; "ADHD isn't laziness." / "It's a struggle you can't always see."; seamless loop).
+Requirements: soundtrack unchanged, narration only in the opening, no other speech, readable captions, 1080x1920 at
+60 fps, natural anatomy, sync to the real music, varied cameras, consistent quality, specialised agents for
+animation and independent QC, inspect the entire render. Export `ADHD_FINAL_1080P60.mp4`.
