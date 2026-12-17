@@ -102,3 +102,36 @@ function adRoomBokeh(ctx, t, k = 1) {
         ellipse(ctx, bx + Math.sin(t * 0.3 + ph) * 8, by, br, br); ctx.fill(); }
     ctx.restore();
 }
+
+// ---------------------------------------------------------------- a fist closed round a handle (the toothbrush grip)
+// Local frame: the handle runs along x through the origin; the wrist leaves toward +y. Draw adFist(..., 'back') first,
+// then the object, then adFist(..., 'front') (the four fingers and the thumb, which lie over the handle).
+// o: { skin, lx (light side -1/1), flip (mirror in x: thumb toward -x) }. Units: the hand is ~104 wide.
+function adFist(ctx, x, y, s, rot, part, o = {}) {
+    const S = o.skin || CS_SKIN.theo, gx = (o.lx ?? 0.6) < 0 ? -1 : 1;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * (o.flip ? -1 : 1), s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const skin = lgr(ctx, -60 * gx, -40, 60 * gx, 120, [[0, S.light], [0.5, S.base], [1, csMix(S.base, S.dark, 0.4)]]);
+    if (part === 'back') {
+        // the back of the hand and the wrist
+        const p = () => { ctx.beginPath(); ctx.moveTo(-52, -6); ctx.bezierCurveTo(-58, 30, -50, 74, -38, 132); ctx.lineTo(40, 132); ctx.bezierCurveTo(52, 80, 58, 34, 52, -6); ctx.bezierCurveTo(30, -22, -30, -22, -52, -6); ctx.closePath(); };
+        p(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = skin; ctx.fill();
+        ctx.save(); p(); ctx.clip(); ctx.fillStyle = lgr(ctx, 0, 60, 0, 132, [[0, csA(S.shadow, 0)], [1, csA(S.shadow, 0.4)]]); ctx.fillRect(-70, 40, 140, 100);
+        ctx.strokeStyle = csA(S.dark, 0.16); ctx.lineWidth = 2.5; for (const tx of [-28, -9, 10, 28]) { ctx.beginPath(); ctx.moveTo(tx * 0.5, 120); ctx.quadraticCurveTo(tx * 0.9, 60, tx, 14); ctx.stroke(); } ctx.restore();
+    } else {
+        // thumb: lies along the handle under the fingers, its tip showing on the thumb side
+        const th = () => { ctx.beginPath(); ctx.moveTo(-50, 40); ctx.bezierCurveTo(-64, 36, -72, 22, -72, 8); ctx.bezierCurveTo(-72, -8, -58, -12, -50, -4); ctx.bezierCurveTo(-44, 2, -38, 8, -30, 12); ctx.lineTo(-28, 42); ctx.closePath(); };
+        th(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = skin; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-62, 4, 6.5, 8, 0.1, 0, TAU); ctx.fillStyle = '#f8ddd0'; ctx.fill(); ctx.strokeStyle = csA(S.dark, 0.55); ctx.lineWidth = 1.6; ctx.stroke();
+        // four fingers curled over the handle: knuckle at the top, the tip tucked under
+        [[-36, 25, 58, -0.07], [-12, 26, 64, -0.02], [13, 25, 60, 0.03], [36, 22, 50, 0.09]].forEach(([fx, w, L, a], i) => {
+            ctx.save(); ctx.translate(fx, -26 + Math.abs(i - 1.5) * 3); ctx.rotate(a);
+            ctx.beginPath(); ctx.roundRect(-w / 2, 0, w, L, w / 2); ctx.strokeStyle = CS_INK; ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = lgr(ctx, -w / 2 * gx, 0, w / 2 * gx, 0, [[0, S.light], [0.55, S.base], [1, csMix(S.base, S.dark, 0.35)]]); ctx.fill();
+            ctx.fillStyle = csA(S.light, 0.6); ctx.beginPath(); ctx.ellipse(-1, 9, w * 0.3, 6, 0, 0, TAU); ctx.fill();                       // knuckle
+            ctx.strokeStyle = csA(S.dark, 0.35); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-w * 0.32, L * 0.5); ctx.quadraticCurveTo(0, L * 0.5 + 4, w * 0.32, L * 0.5); ctx.stroke();   // the fold of the middle joint
+            ctx.fillStyle = csA(S.shadow, 0.35); ctx.beginPath(); ctx.roundRect(-w / 2 + 2, L * 0.72, w - 4, L * 0.26, 8); ctx.fill();
+            ctx.restore(); });
+    }
+    ctx.restore();
+}
+// csArm hand record for a sleeve that ends at the fist's wrist (use with { noHand: true })
+function adFistArmH(x, y, s, rot) { const c = Math.cos(rot), sn = Math.sin(rot), cx = x - sn * 150 * s, cy = y + c * 150 * s; return { x: cx - (12 * s * c - 196 * s * sn), y: cy - (12 * s * sn + 196 * s * c), rot, s }; }

@@ -1,5 +1,5 @@
 // ============================================================================
-// COTARD SYNDROME · film driver. One shot per frame; the locked soundtrack is the clock (src/beat_map.js).
+// WHAT ADHD FEELS LIKE · film driver (from the Cotard V3 stack). One shot per frame; the locked soundtrack is the clock (src/beat_map.js).
 // Each shot draws into SCENE (local time u = t - a, global t, length d). Post: bloom (per shot), the shot's grade,
 // vignette, grain; flashes on chosen hits; captions last (Inter 800, CAP_Y); the title is drawn by its shot.
 // A shot may cross-blend in from the previous shot (sh.xin seconds; sh.xmode 'dissolve' | 'white').
@@ -41,5 +41,6 @@ window.renderFrame = function (t) {
     post(octx, t, { grade: fv(P.grade, t), vig: fv(P.vig, t), grain: fv(P.grain, t) });
     if (sh.over) { octx.save(); sh.over(octx, t - sh.a, t, sh.b - sh.a); octx.restore(); csReset(octx); }
     for (const [c, k, rgb, dec] of CS_FLASH) if (t >= c && t < c + 0.8) flash(octx, k * Math.exp(-(t - c) / (dec || 0.09)), rgb || '255,240,220');
+    if (typeof adTitle === 'function') adTitle(octx, t);
     for (const c of CAPS) drawCaption(octx, t, c);
 };

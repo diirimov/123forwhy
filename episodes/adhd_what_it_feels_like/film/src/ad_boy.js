@@ -23,8 +23,17 @@ CS_LT.mind   = { x: 0.3, y: -0.4, key: '#ffe0c0', amb: '#2a1c58', rim: '#7ce8ff'
 function adSkinExtra(ctx, F, lx) {
     const { P, ex, S, rot, Lt, out } = F;
     const xs = out.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), cx = (x0 + x1) / 2, hw = (x1 - x0) / 2;
+    const cool = Lt.cool || '#58b4b8', kd = Math.sign(lx || 1), sx = cx - kd * hw * 1.02;
+    // form: the far half of the face turns away from the key; the nose casts a soft shadow; sockets, lip and chin planes
+    ctx.fillStyle = lgr(ctx, cx + kd * hw * 0.1, 0, sx, 0, [[0, csA(S.shadow, 0)], [0.55, csA(S.shadow, 0.3)], [1, csA(S.dark, 0.5)]]); ctx.fillRect(-300, -300, 600, 600);
+    { const a = rot(-kd * 7, -26, csSurfZ(0, -26, P) + 6), b = rot(-kd * 13, 40, csSurfZ(0, 40, P) + 16), c = rot(-kd * 30, 66, csSurfZ(-kd * 30, 66, P) + 4), d = rot(-kd * 26, -6, csSurfZ(-kd * 26, -6, P));
+      { const mx = (a[0] + c[0]) / 2 - kd * 3, my = (a[1] + c[1]) / 2 + 6; ctx.save(); ctx.translate(mx, my); ctx.rotate(Math.atan2(c[1] - a[1], c[0] - a[0]) - Math.PI / 2); ctx.scale(0.36, 1); ctx.fillStyle = rgr(ctx, 0, 0, 2, 52, [[0, csA(S.shadow, 0.5)], [1, csA(S.shadow, 0)]]); ctx.beginPath(); ctx.arc(0, 0, 52, 0, TAU); ctx.fill(); ctx.restore(); }
+      const n = rot(-kd * 6, 84, csSurfZ(0, 84, P)); ctx.fillStyle = rgr(ctx, n[0], n[1], 2, 26, [[0, csA(S.dark, 0.32)], [1, csA(S.dark, 0)]]); ellipse(ctx, n[0], n[1], 30, 12); ctx.fill();
+      const l = rot(0, 128, csSurfZ(0, 128, P)); ctx.fillStyle = rgr(ctx, l[0], l[1], 2, 30, [[0, csA(S.shadow, 0.4)], [1, csA(S.shadow, 0)]]); ellipse(ctx, l[0], l[1], 34, 10); ctx.fill();
+      for (const sd of [-1, 1]) { const e = rot(sd * 52, -14, csSurfZ(sd * 52, -14, P)); ctx.fillStyle = rgr(ctx, e[0], e[1], 4, 44, [[0, csA(S.shadow, 0.26)], [1, csA(S.shadow, 0)]]); ellipse(ctx, e[0], e[1], 48, 22); ctx.fill(); }
+      const br = rot(kd * 4, 4, csSurfZ(0, 4, P) + 14), bt = rot(kd * 5, 56, csSurfZ(0, 56, P) + 22); ctx.strokeStyle = csA(S.light, 0.6); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(br[0], br[1]); ctx.lineTo(bt[0], bt[1]); ctx.stroke();
+      ctx.fillStyle = csA('#fff6ea', 0.6); ellipse(ctx, bt[0] + kd * 1, bt[1] + 5, 5, 4); ctx.fill(); }
     // cool bounce on the shadow side (teal against the amber key)
-    const cool = Lt.cool || '#58b4b8', sx = cx - Math.sign(lx || 1) * hw * 1.02;
     ctx.fillStyle = rgr(ctx, sx, 30, 4, hw * 0.85, [[0, csA(cool, 0.34)], [0.6, csA(cool, 0.1)], [1, csA(cool, 0)]]); ctx.fillRect(-300, -300, 600, 600);
     // a warmer nose and ears (blood under thin skin)
     const nt = rot(0, 62, csSurfZ(0, 62, P) + 22);
@@ -71,7 +80,13 @@ function adLocks(F, layer) {
     }
     return L;
 }
-function adHairBack(ctx, F, H) { csDrawLocks(ctx, F, adLocks(F, 'back'), H); }
+function adHairBack(ctx, F, H) {
+    // the hood lying behind the neck (drawn here: behind the neck and the bust)
+    if (!F.P.noHood) { const C = CS_OUTFIT.hoodie, kd = F.Lt.x > 0 ? 1 : -1, sh = () => { ctx.beginPath(); ctx.moveTo(-190, 300); ctx.bezierCurveTo(-176, 190, -110, 112, 0, 108); ctx.bezierCurveTo(110, 112, 176, 190, 190, 300); ctx.closePath(); };
+        sh(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = lgr(ctx, -190 * kd, 0, 190 * kd, 0, [[0, C.d], [0.6, C.c], [1, C.hi]]); ctx.fill();
+        ctx.save(); sh(); ctx.clip(); ctx.fillStyle = csA(csMix(C.d, '#000000', 0.35), 0.85); ctx.beginPath(); ctx.moveTo(-150, 300); ctx.bezierCurveTo(-140, 210, -90, 150, 0, 146); ctx.bezierCurveTo(90, 150, 140, 210, 150, 300); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = csA(F.Lt.rim, 0.5); ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(kd * 20, 110); ctx.bezierCurveTo(kd * 110, 114, kd * 174, 190, kd * 188, 296); ctx.stroke(); ctx.restore(); }
+    csDrawLocks(ctx, F, adLocks(F, 'back'), H); }
 function adHairFront(ctx, F, H) {
     const cap = csCap(ctx, F, H, [[-126, -34], [-118, -88], [-96, -116], [-58, -128], [-14, -124], [30, -128], [72, -122], [104, -104], [120, -84], [127, -34]], 20);
     csCapStrands(ctx, F, H, cap, csScalp(F, -6, -176, 14));
@@ -113,20 +128,9 @@ function adHoodCollar(ctx, G, C, Lt, cx, o) {
     edge(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 32; ctx.stroke();
     edge(); ctx.strokeStyle = lgr(ctx, bc - 90, 0, bc + 90, 0, lx > 0 ? [[0, C.d], [0.6, C.c], [1, C.hi]] : [[0, C.hi], [0.4, C.c], [1, C.d]]); ctx.lineWidth = 26; ctx.stroke();
     ctx.strokeStyle = csA(C.d, 0.5); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(bc - 78, 272); ctx.bezierCurveTo(bc - 46, 334, bc + 46, 334, bc + 78, 272); ctx.stroke();
-    // the hood lying on the shoulders: two soft folded lobes beside the neck
-    for (const sd of [-1, 1]) {
-        const lobe = () => { ctx.beginPath(); ctx.moveTo(bc + sd * 50, 250); ctx.bezierCurveTo(bc + sd * 60, 226, bc + sd * 86, 210, bc + sd * 118, 214);
-            ctx.bezierCurveTo(bc + sd * 168, 208, bc + sd * 204, 258, bc + sd * 200, 300); ctx.bezierCurveTo(bc + sd * 160, 324, bc + sd * 100, 334, bc + sd * 30, 330); ctx.closePath(); };
-        lobe(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = shade(sd); ctx.fill();
-        ctx.save(); lobe(); ctx.clip();
-        // the hood's inside (darker) showing at the neck, and two fold lines
-        ctx.fillStyle = csA(C.d, 0.6); ctx.beginPath(); ctx.moveTo(bc + sd * 50, 250); ctx.bezierCurveTo(bc + sd * 60, 232, bc + sd * 80, 218, bc + sd * 104, 218); ctx.bezierCurveTo(bc + sd * 88, 226, bc + sd * 78, 260, bc + sd * 76, 300); ctx.lineTo(bc + sd * 30, 330); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = csA(C.d, 0.4); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(bc + sd * 124, 206); ctx.bezierCurveTo(bc + sd * 152, 240, bc + sd * 152, 286, bc + sd * 124, 326); ctx.stroke();
-        ctx.strokeStyle = csA(C.hi, 0.3); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(bc + sd * 136, 210); ctx.bezierCurveTo(bc + sd * 166, 244, bc + sd * 166, 286, bc + sd * 140, 322); ctx.stroke();
-        ctx.strokeStyle = csA(C.d, 0.3); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(bc + sd * 172, 240); ctx.bezierCurveTo(bc + sd * 186, 266, bc + sd * 184, 290, bc + sd * 172, 312); ctx.stroke();
-        if (lx * sd > 0) { ctx.strokeStyle = csA(Lt.rim, 0.5 * Lt.rimK); ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(bc + sd * 100, 190); ctx.bezierCurveTo(bc + sd * 168, 208, bc + sd * 204, 258, bc + sd * 200, 300); ctx.stroke(); }
-        ctx.restore();
-    }
+    // small folds where the hood's edges meet the neckline
+    for (const sd of [-1, 1]) { ctx.strokeStyle = csA(C.d, 0.5); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(bc + sd * 104, 236); ctx.bezierCurveTo(bc + sd * 150, 262, bc + sd * 170, 300, bc + sd * 150, 350); ctx.stroke();
+        ctx.strokeStyle = csA(C.hi, 0.3); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bc + sd * 114, 236); ctx.bezierCurveTo(bc + sd * 162, 262, bc + sd * 182, 300, bc + sd * 162, 350); ctx.stroke(); }
     // eyelets and the two cream drawstrings (unequal lengths; they swing with a lag)
     for (const sd of [-1, 1]) {
         const ex0 = bc + sd * 46, ey0 = 318, len = sd < 0 ? 250 : 196, tx = ex0 + sd * 10 + sway * (sd < 0 ? 1 : 0.8), ty = ey0 + len;
