@@ -1,0 +1,681 @@
+{
+ "a": {
+  "file": "LAKE_NYOS_A_CURSED_LAKE.wav",
+  "duration_s": 15.2,
+  "channels": 2,
+  "lufs": -12.98,
+  "true_peak_dbtp": -1.35,
+  "short_term_lufs_min_max": [
+   -13.1,
+   -12.5
+  ],
+  "mono_foldown_loss_lu": -0.14,
+  "first_second_lufs_momentary": -12.8,
+  "kick_bloom_ms_to_-12dB": 225.0,
+  "bass_offbeat_vs_kick_db": -10.3,
+  "mid_space_frac(<-9dB)": 0.23,
+  "mid_step_std_db": 3.5,
+  "bass_distinct_per_bar": 2.5,
+  "bass_octave_jumps_per_bar": 0.0,
+  "side_to_mid_db": -17.5,
+  "octaves_db": {
+   "31": -28.7,
+   "63": -1.6,
+   "125": -6.7,
+   "250": -15.1,
+   "500": -17.2,
+   "1000": -14.3,
+   "2000": -23.9,
+   "4000": -20.7,
+   "8000": -28.1,
+   "16000": -30.9
+  },
+  "crest_db": 12.27,
+  "onsets_per_bar": {
+   "sub": 32.62,
+   "bass": 12.5,
+   "mid": 14.5,
+   "high": 16.62
+  },
+  "share_2k_5k_db": -18.3,
+  "share_5k_10k_db": -29.8,
+  "share_above_11k_db": -32.1,
+  "grit_median_worst_db": [
+   -23.3,
+   -18.3
+  ],
+  "phone_proxy_stem_rms_db": {
+   "balafon": -25.2,
+   "flute": -27.6,
+   "bass": -31.6,
+   "fx_returns": -31.8,
+   "kick": -33.8,
+   "bubble": -38.6,
+   "clap": -38.8,
+   "conga": -39.8,
+   "bongo": -43.0,
+   "marimba": -43.5,
+   "frame": -43.6,
+   "slit": -44.9,
+   "shaker": -48.3,
+   "flute_lo": -48.6,
+   "swell": -49.6,
+   "hand": -52.0,
+   "cabasa": -54.5,
+   "hat": -54.6,
+   "cajon": -54.9,
+   "impact": -63.6
+  },
+  "stem_clicks": {
+   "balafon": [
+    0.9,
+    2.81,
+    2.91,
+    4.48,
+    6.39,
+    6.5,
+    6.61,
+    8.06
+   ],
+   "bass": [
+    2.23,
+    4.02,
+    4.92,
+    5.82,
+    6.71,
+    7.61,
+    8.5,
+    9.4
+   ],
+   "bongo": [
+    3.7,
+    3.93,
+    4.15,
+    4.38,
+    4.6,
+    4.82,
+    5.05,
+    5.27
+   ],
+   "conga": [
+    0.22,
+    0.57,
+    0.67,
+    1.46,
+    2.18,
+    2.19,
+    2.23,
+    2.46
+   ],
+   "frame": [
+    4.05,
+    7.18,
+    8.53,
+    10.76,
+    11.21
+   ],
+   "kick": [
+    0.0,
+    0.42,
+    0.45,
+    0.87,
+    0.9,
+    1.32,
+    1.34,
+    1.35
+   ],
+   "marimba": [
+    0.0,
+    1.57,
+    3.58,
+    5.38,
+    7.17,
+    8.96
+   ]
+  },
+  "stem_grit_median_db": {
+   "balafon": -10.0,
+   "bass": -64.3,
+   "bongo": -31.3,
+   "bubble": -35.7,
+   "cabasa": -12.5,
+   "cajon": -36.5,
+   "clap": -11.9,
+   "conga": -38.8,
+   "flute": -22.9,
+   "flute_lo": -120.0,
+   "frame": -29.0,
+   "fx_returns": -16.9,
+   "hand": -45.3,
+   "hat": -10.7,
+   "impact": -120.0,
+   "kick": -55.7,
+   "marimba": -47.8,
+   "shaker": -16.6,
+   "slit": -41.7,
+   "swell": -120.0
+  },
+  "stem_rms_per_bar_db": {
+   "balafon": [
+    -23.7,
+    -30.7,
+    -23.8,
+    -30.7,
+    -23.9,
+    -30.7,
+    -23.4,
+    -24.0
+   ],
+   "bass": [
+    -19.4,
+    -19.2,
+    -19.2,
+    -19.3,
+    -19.3,
+    -19.3,
+    -19.4,
+    -20.9
+   ],
+   "flute": [
+    -240.0,
+    -25.2,
+    -240.0,
+    -25.5,
+    -240.0,
+    -25.8,
+    -28.2,
+    -23.8
+   ],
+   "marimba": [
+    -35.5,
+    -35.6,
+    -35.5,
+    -35.6,
+    -35.6,
+    -35.7,
+    -35.6,
+    -36.2
+   ]
+  },
+  "lead_pitch_vs_score": {
+   "flute": {
+    "n": 31,
+    "median_cents": 0.6,
+    "p90_abs_cents": 10.6
+   }
+  }
+ },
+ "b": {
+  "file": "LAKE_NYOS_B_MIDNIGHT_CAMEROON.wav",
+  "duration_s": 15.6,
+  "channels": 2,
+  "lufs": -12.98,
+  "true_peak_dbtp": -1.35,
+  "short_term_lufs_min_max": [
+   -13.6,
+   -12.6
+  ],
+  "mono_foldown_loss_lu": -0.28,
+  "first_second_lufs_momentary": -13.0,
+  "kick_bloom_ms_to_-12dB": 273.0,
+  "bass_offbeat_vs_kick_db": -13.7,
+  "mid_space_frac(<-9dB)": 0.03,
+  "mid_step_std_db": 2.7,
+  "bass_distinct_per_bar": 2.25,
+  "bass_octave_jumps_per_bar": 0.0,
+  "side_to_mid_db": -14.6,
+  "octaves_db": {
+   "31": -30.7,
+   "63": -2.1,
+   "125": -7.0,
+   "250": -14.0,
+   "500": -13.2,
+   "1000": -11.9,
+   "2000": -14.2,
+   "4000": -23.2,
+   "8000": -29.0,
+   "16000": -40.9
+  },
+  "crest_db": 12.32,
+  "onsets_per_bar": {
+   "sub": 33.12,
+   "bass": 14.5,
+   "mid": 15.38,
+   "high": 15.38
+  },
+  "share_2k_5k_db": -16.9,
+  "share_5k_10k_db": -28.4,
+  "share_above_11k_db": -41.5,
+  "grit_median_worst_db": [
+   -23.5,
+   -21.4
+  ],
+  "phone_proxy_stem_rms_db": {
+   "gtr_lead": -20.8,
+   "bass": -24.4,
+   "gtr_rhy": -25.8,
+   "fx_returns": -27.9,
+   "kick": -33.4,
+   "sax": -34.2,
+   "clap": -37.4,
+   "hat": -37.5,
+   "conga": -46.3,
+   "pluck": -46.7,
+   "pad": -48.8,
+   "rim": -56.3,
+   "impact": -61.0,
+   "shaker": -63.6
+  },
+  "stem_clicks": {
+   "bass": [
+    0.02,
+    0.04,
+    0.06,
+    0.08,
+    0.23,
+    0.36,
+    0.37,
+    0.38
+   ],
+   "conga": [
+    3.93,
+    4.85,
+    5.31,
+    5.77,
+    6.23,
+    6.36,
+    6.69,
+    7.16
+   ],
+   "gtr_rhy": [
+    3.82,
+    9.36
+   ],
+   "kick": [
+    0.0,
+    0.42,
+    0.46,
+    0.88,
+    0.92,
+    0.93,
+    1.34,
+    1.38
+   ],
+   "pad": [
+    7.83,
+    13.37
+   ]
+  },
+  "stem_grit_median_db": {
+   "bass": -33.9,
+   "clap": -11.3,
+   "conga": -39.9,
+   "fx_returns": -17.5,
+   "gtr_lead": -12.5,
+   "gtr_rhy": -20.6,
+   "hat": -9.3,
+   "impact": -120.0,
+   "kick": -55.7,
+   "pad": -31.2,
+   "pluck": -5.2,
+   "rim": -5.0,
+   "sax": -120.0,
+   "shaker": -16.3
+  },
+  "stem_rms_per_bar_db": {
+   "bass": [
+    -19.0,
+    -19.0,
+    -18.8,
+    -18.4,
+    -19.3,
+    -18.7,
+    -18.7,
+    -18.2
+   ],
+   "gtr_lead": [
+    -21.0,
+    -19.6,
+    -20.8,
+    -20.8,
+    -20.9,
+    -19.3,
+    -21.0,
+    -22.0
+   ],
+   "sax": [
+    -240.0,
+    -33.8,
+    -40.3,
+    -33.1,
+    -75.1,
+    -33.8,
+    -40.3,
+    -29.5
+   ]
+  },
+  "lead_pitch_vs_score": {
+   "sax": {
+    "n": 5,
+    "median_cents": 500.6,
+    "p90_abs_cents": 510.6
+   },
+   "gtr_lead": {
+    "n": 67,
+    "median_cents": 0.6,
+    "p90_abs_cents": 20.6
+   }
+  }
+ },
+ "c": {
+  "file": "LAKE_NYOS_C_INVISIBLE_DEATH.wav",
+  "duration_s": 15.0,
+  "channels": 2,
+  "lufs": -13.01,
+  "true_peak_dbtp": -1.35,
+  "short_term_lufs_min_max": [
+   -14.7,
+   -12.6
+  ],
+  "mono_foldown_loss_lu": -0.18,
+  "first_second_lufs_momentary": -12.8,
+  "kick_bloom_ms_to_-12dB": 193.0,
+  "bass_offbeat_vs_kick_db": -7.3,
+  "mid_space_frac(<-9dB)": 0.03,
+  "mid_step_std_db": 2.5,
+  "bass_distinct_per_bar": 2.62,
+  "bass_octave_jumps_per_bar": 0.0,
+  "side_to_mid_db": -17.5,
+  "octaves_db": {
+   "31": -29.6,
+   "63": -2.2,
+   "125": -6.0,
+   "250": -11.7,
+   "500": -14.4,
+   "1000": -16.2,
+   "2000": -21.6,
+   "4000": -23.6,
+   "8000": -25.1,
+   "16000": -36.1
+  },
+  "crest_db": 12.2,
+  "onsets_per_bar": {
+   "sub": 27.88,
+   "bass": 16.12,
+   "mid": 14.62,
+   "high": 9.38
+  },
+  "share_2k_5k_db": -22.8,
+  "share_5k_10k_db": -25.0,
+  "share_above_11k_db": -36.7,
+  "grit_median_worst_db": [
+   -28.0,
+   -22.8
+  ],
+  "phone_proxy_stem_rms_db": {
+   "bass": -26.3,
+   "flute": -26.7,
+   "marimba": -30.8,
+   "fx_returns": -31.8,
+   "wood": -31.8,
+   "kick": -33.7,
+   "hat": -34.6,
+   "oca": -37.9,
+   "clap": -38.3,
+   "balafon": -40.7,
+   "timp": -43.9,
+   "slit": -45.2,
+   "darbuka": -46.1,
+   "frame": -46.9,
+   "flute_lo": -47.3,
+   "tak": -47.7,
+   "tom": -50.4,
+   "tamb": -50.6,
+   "skin": -53.8,
+   "shaker": -55.3,
+   "swell": -57.6,
+   "impact": -60.8
+  },
+  "stem_clicks": {
+   "balafon": [
+    0.0,
+    0.33,
+    0.66,
+    0.98,
+    0.99,
+    1.31,
+    1.52,
+    1.74
+   ],
+   "bass": [
+    0.11,
+    0.12,
+    0.22,
+    0.23,
+    0.24,
+    0.33,
+    0.34,
+    0.42
+   ],
+   "frame": [
+    3.93,
+    4.8,
+    7.41,
+    8.28,
+    9.15
+   ],
+   "impact": [
+    8.56
+   ],
+   "kick": [
+    0.0,
+    0.43,
+    0.44,
+    0.87,
+    1.3,
+    1.31,
+    1.74,
+    2.17
+   ],
+   "marimba": [
+    0.0,
+    0.33,
+    1.31,
+    2.07,
+    3.05,
+    3.48,
+    3.81,
+    4.78
+   ],
+   "slit": [
+    0.0
+   ],
+   "tak": [
+    2.18,
+    12.61
+   ],
+   "tom": [
+    6.53
+   ],
+   "wood": [
+    0.0,
+    0.65,
+    1.74,
+    2.39,
+    3.48,
+    4.13,
+    4.14,
+    6.2
+   ]
+  },
+  "stem_grit_median_db": {
+   "balafon": -11.7,
+   "bass": -37.7,
+   "clap": -11.9,
+   "darbuka": -120.0,
+   "flute": -22.1,
+   "flute_lo": -120.0,
+   "frame": -28.3,
+   "fx_returns": -23.0,
+   "hat": -9.0,
+   "impact": -120.0,
+   "kick": -55.1,
+   "marimba": -19.8,
+   "oca": -120.0,
+   "shaker": -16.6,
+   "skin": -45.2,
+   "slit": -37.0,
+   "swell": -120.0,
+   "tak": -32.2,
+   "tamb": -6.5,
+   "timp": -120.0,
+   "tom": -120.0,
+   "wood": -36.8
+  },
+  "stem_rms_per_bar_db": {
+   "balafon": [
+    -39.3,
+    -39.5,
+    -40.1,
+    -42.2,
+    -39.5,
+    -39.4,
+    -40.1,
+    -43.9
+   ],
+   "bass": [
+    -15.3,
+    -15.3,
+    -15.3,
+    -16.3,
+    -15.3,
+    -15.2,
+    -15.4,
+    -18.5
+   ],
+   "flute": [
+    -27.2,
+    -51.9,
+    -26.4,
+    -26.4,
+    -24.8,
+    -26.8,
+    -25.3,
+    -25.4
+   ],
+   "marimba": [
+    -26.4,
+    -26.4,
+    -26.6,
+    -26.8,
+    -26.5,
+    -26.4,
+    -26.5,
+    -28.9
+   ],
+   "wood": [
+    -25.2,
+    -25.2,
+    -24.3,
+    -24.7,
+    -25.0,
+    -25.3,
+    -24.7,
+    -27.3
+   ]
+  },
+  "lead_pitch_vs_score": {
+   "flute": {
+    "n": 40,
+    "median_cents": 0.6,
+    "p90_abs_cents": 10.6
+   }
+  }
+ },
+ "refs": [
+  {
+   "name": "KURU V3 groove",
+   "lufs": -12.65,
+   "kick_bloom_ms_to_-12dB": 105.0,
+   "bass_offbeat_vs_kick_db": -6.5,
+   "mid_space_frac(<-9dB)": 0.05,
+   "side_to_mid_db": -17.3,
+   "octaves_db": {
+    "31": -25.8,
+    "63": -2.5,
+    "125": -5.4,
+    "250": -13.1,
+    "500": -13.7,
+    "1000": -13.2,
+    "2000": -19.2,
+    "4000": -23.3,
+    "8000": -27.3,
+    "16000": -31.0
+   },
+   "crest_db": 11.77
+  },
+  {
+   "name": "TETANUS groove",
+   "lufs": -13.08,
+   "kick_bloom_ms_to_-12dB": 244.0,
+   "bass_offbeat_vs_kick_db": -7.8,
+   "mid_space_frac(<-9dB)": 0.06,
+   "side_to_mid_db": -11.9,
+   "octaves_db": {
+    "31": -27.5,
+    "63": -2.2,
+    "125": -9.6,
+    "250": -14.8,
+    "500": -9.0,
+    "1000": -12.0,
+    "2000": -13.0,
+    "4000": -19.3,
+    "8000": -27.9,
+    "16000": -31.7
+   },
+   "crest_db": 12.53
+  },
+  {
+   "name": "POSSESSED NUNS",
+   "lufs": -10.36,
+   "kick_bloom_ms_to_-12dB": 336.0,
+   "bass_offbeat_vs_kick_db": -4.8,
+   "mid_space_frac(<-9dB)": 0.0,
+   "side_to_mid_db": -10.2,
+   "octaves_db": {
+    "31": -11.8,
+    "63": -5.1,
+    "125": -8.5,
+    "250": -12.4,
+    "500": -12.2,
+    "1000": -8.4,
+    "2000": -12.1,
+    "4000": -9.0,
+    "8000": -15.9,
+    "16000": -20.6
+   },
+   "crest_db": 10.95
+  },
+  {
+   "name": "DANCING PLAGUE drop",
+   "lufs": -9.05,
+   "kick_bloom_ms_to_-12dB": 231.0,
+   "bass_offbeat_vs_kick_db": -5.0,
+   "mid_space_frac(<-9dB)": 0.01,
+   "side_to_mid_db": -21.2,
+   "octaves_db": {
+    "31": -27.2,
+    "63": -0.8,
+    "125": -9.7,
+    "250": -16.0,
+    "500": -16.5,
+    "1000": -21.0,
+    "2000": -22.7,
+    "4000": -22.6,
+    "8000": -24.2,
+    "16000": -33.7
+   },
+   "crest_db": 8.56
+  }
+ ]
+}

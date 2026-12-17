@@ -1,0 +1,18 @@
+{
+  "slug": "lake_nyos_1986",
+  "title": "THE KILLER LAKE",
+  "subtitle": "Lake Nyos Disaster, Cameroon, 1986",
+  "year": 1986,
+  "status": "music: three 15 s hook previews delivered, waiting for the user's choice",
+  "branch": "claude/modest-faraday-byucdv",
+  "music": {
+    "hooks": [
+      "music/hooks/LAKE_NYOS_A_CURSED_LAKE.wav",
+      "music/hooks/LAKE_NYOS_B_MIDNIGHT_CAMEROON.wav",
+      "music/hooks/LAKE_NYOS_C_INVISIBLE_DEATH.wav"
+    ],
+    "chosen": null,
+    "final": null
+  },
+  "film": {"final": null}
+}

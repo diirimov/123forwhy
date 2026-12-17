@@ -1,0 +1,1718 @@
+{
+ "title": "LAKE NYOS C - THE INVISIBLE DEATH",
+ "bpm": 138.0,
+ "swing": 0.5,
+ "sr": 48000,
+ "duration_s": 15.0,
+ "bar_s": 1.73913,
+ "beat_s": 0.434783,
+ "downbeats": [
+  0.0,
+  1.7391,
+  3.4783,
+  5.2174,
+  6.9565,
+  8.6957,
+  10.4348,
+  12.1739,
+  13.913
+ ],
+ "sections": [
+  {
+   "t": 0.0,
+   "bar": 1,
+   "name": "bar 1 Fm"
+  },
+  {
+   "t": 1.7391,
+   "bar": 2,
+   "name": "bar 2 Fm"
+  },
+  {
+   "t": 3.4783,
+   "bar": 3,
+   "name": "bar 3 Db"
+  },
+  {
+   "t": 5.2174,
+   "bar": 4,
+   "name": "bar 4 C7b9"
+  },
+  {
+   "t": 6.9565,
+   "bar": 5,
+   "name": "bar 5 Fm"
+  },
+  {
+   "t": 8.6957,
+   "bar": 6,
+   "name": "bar 6 Gb"
+  },
+  {
+   "t": 10.4348,
+   "bar": 7,
+   "name": "bar 7 Db"
+  },
+  {
+   "t": 12.1739,
+   "bar": 8,
+   "name": "bar 8 C7b9"
+  },
+  {
+   "t": 13.913,
+   "bar": 9,
+   "name": "final impact Fm"
+  }
+ ],
+ "cues": [
+  {
+   "t": 5.7609,
+   "label": "octave jump Db5 -> Db6",
+   "strength": 2
+  },
+  {
+   "t": 6.7391,
+   "label": "GAP (1/8)",
+   "strength": 3
+  },
+  {
+   "t": 6.9565,
+   "label": "IMPACT after the gap",
+   "strength": 3
+  },
+  {
+   "t": 6.9565,
+   "label": "THE GAS: chromatic descent",
+   "strength": 3
+  },
+  {
+   "t": 9.2391,
+   "label": "octave cry F4 -> F5",
+   "strength": 3
+  },
+  {
+   "t": 10.4348,
+   "label": "THE GAS: chromatic descent",
+   "strength": 3
+  },
+  {
+   "t": 13.0435,
+   "label": "SILENCE (2 beats)",
+   "strength": 3
+  },
+  {
+   "t": 13.913,
+   "label": "FINAL IMPACT (F minor)",
+   "strength": 3
+  }
+ ],
+ "kicks": [
+  0.0,
+  0.4348,
+  0.8696,
+  1.3043,
+  1.7391,
+  2.1739,
+  2.6087,
+  3.0435,
+  3.4783,
+  3.913,
+  4.3478,
+  4.7826,
+  5.2174,
+  5.6522,
+  6.087,
+  6.5217,
+  6.9565,
+  7.3913,
+  7.8261,
+  8.2609,
+  8.6957,
+  9.1304,
+  9.5652,
+  10.0,
+  10.4348,
+  10.8696,
+  11.3043,
+  11.7391,
+  12.1739,
+  12.6087,
+  13.913
+ ],
+ "notes": [
+  {
+   "t": -0.0026,
+   "track": "wood",
+   "midi": 53,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 0.1079,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.762
+  },
+  {
+   "t": 0.216,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.951
+  },
+  {
+   "t": 0.3254,
+   "track": "wood",
+   "midi": 65,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 0.3265,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.784
+  },
+  {
+   "t": 0.5429,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.754
+  },
+  {
+   "t": 0.6515,
+   "track": "wood",
+   "midi": 60,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 0.6522,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.93
+  },
+  {
+   "t": 0.7604,
+   "track": "bass",
+   "midi": 53,
+   "dur": 0.0891,
+   "vel": 0.758
+  },
+  {
+   "t": 0.8696,
+   "track": "flute",
+   "midi": 72,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 0.9771,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.745
+  },
+  {
+   "t": 0.9798,
+   "track": "wood",
+   "midi": 56,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 1.0869,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.937
+  },
+  {
+   "t": 1.087,
+   "track": "flute",
+   "midi": 73,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 1.1952,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.744
+  },
+  {
+   "t": 1.1957,
+   "track": "flute",
+   "midi": 72,
+   "dur": 0.3261,
+   "vel": 0.95
+  },
+  {
+   "t": 1.3055,
+   "track": "wood",
+   "midi": 65,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 1.4134,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.756
+  },
+  {
+   "t": 1.5213,
+   "track": "wood",
+   "midi": 67,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 1.5217,
+   "track": "flute",
+   "midi": 68,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 1.5223,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.928
+  },
+  {
+   "t": 1.6317,
+   "track": "bass",
+   "midi": 53,
+   "dur": 0.0891,
+   "vel": 0.769
+  },
+  {
+   "t": 1.7383,
+   "track": "wood",
+   "midi": 53,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 1.8467,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.786
+  },
+  {
+   "t": 1.957,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.948
+  },
+  {
+   "t": 2.0657,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.741
+  },
+  {
+   "t": 2.0682,
+   "track": "wood",
+   "midi": 65,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 2.1739,
+   "track": "oca",
+   "midi": 80,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 2.282,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.746
+  },
+  {
+   "t": 2.3913,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.928
+  },
+  {
+   "t": 2.3913,
+   "track": "oca",
+   "midi": 79,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 2.3926,
+   "track": "wood",
+   "midi": 60,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 2.499,
+   "track": "bass",
+   "midi": 53,
+   "dur": 0.0891,
+   "vel": 0.796
+  },
+  {
+   "t": 2.5,
+   "track": "oca",
+   "midi": 77,
+   "dur": 0.4348,
+   "vel": 0.95
+  },
+  {
+   "t": 2.7166,
+   "track": "wood",
+   "midi": 56,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 2.7171,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.793
+  },
+  {
+   "t": 2.8258,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.935
+  },
+  {
+   "t": 2.9338,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.761
+  },
+  {
+   "t": 3.0445,
+   "track": "wood",
+   "midi": 65,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 3.1525,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.75
+  },
+  {
+   "t": 3.2605,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.917
+  },
+  {
+   "t": 3.2627,
+   "track": "wood",
+   "midi": 67,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 3.3693,
+   "track": "bass",
+   "midi": 53,
+   "dur": 0.0891,
+   "vel": 0.745
+  },
+  {
+   "t": 3.4782,
+   "track": "wood",
+   "midi": 49,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 3.587,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.749
+  },
+  {
+   "t": 3.6958,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.919
+  },
+  {
+   "t": 3.8043,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.784
+  },
+  {
+   "t": 3.8054,
+   "track": "wood",
+   "midi": 61,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 4.0205,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.798
+  },
+  {
+   "t": 4.1306,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.958
+  },
+  {
+   "t": 4.1322,
+   "track": "wood",
+   "midi": 56,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 4.238,
+   "track": "bass",
+   "midi": 49,
+   "dur": 0.0891,
+   "vel": 0.775
+  },
+  {
+   "t": 4.3478,
+   "track": "flute",
+   "midi": 77,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 4.4572,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.742
+  },
+  {
+   "t": 4.4597,
+   "track": "wood",
+   "midi": 53,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 4.5652,
+   "track": "flute",
+   "midi": 78,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 4.5658,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.956
+  },
+  {
+   "t": 4.6739,
+   "track": "flute",
+   "midi": 77,
+   "dur": 0.3261,
+   "vel": 0.95
+  },
+  {
+   "t": 4.6757,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.782
+  },
+  {
+   "t": 4.7812,
+   "track": "wood",
+   "midi": 61,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 4.8915,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.784
+  },
+  {
+   "t": 4.9997,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.941
+  },
+  {
+   "t": 5.0,
+   "track": "flute",
+   "midi": 73,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 5.0018,
+   "track": "wood",
+   "midi": 63,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 5.1097,
+   "track": "bass",
+   "midi": 49,
+   "dur": 0.0891,
+   "vel": 0.774
+  },
+  {
+   "t": 5.2166,
+   "track": "wood",
+   "midi": 48,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 5.3252,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.793
+  },
+  {
+   "t": 5.4348,
+   "track": "flute",
+   "midi": 76,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 5.4355,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.906
+  },
+  {
+   "t": 5.543,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.775
+  },
+  {
+   "t": 5.5432,
+   "track": "wood",
+   "midi": 60,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 5.6522,
+   "track": "flute",
+   "midi": 73,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 5.7609,
+   "track": "flute",
+   "midi": 85,
+   "dur": 0.3261,
+   "vel": 0.95
+  },
+  {
+   "t": 5.7622,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.761
+  },
+  {
+   "t": 5.8704,
+   "track": "wood",
+   "midi": 55,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 5.8708,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.911
+  },
+  {
+   "t": 5.9778,
+   "track": "bass",
+   "midi": 48,
+   "dur": 0.0891,
+   "vel": 0.765
+  },
+  {
+   "t": 6.087,
+   "track": "flute",
+   "midi": 84,
+   "dur": 0.4348,
+   "vel": 0.95
+  },
+  {
+   "t": 6.1952,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.78
+  },
+  {
+   "t": 6.1968,
+   "track": "wood",
+   "midi": 52,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 6.3025,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.949
+  },
+  {
+   "t": 6.4136,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.797
+  },
+  {
+   "t": 6.5209,
+   "track": "wood",
+   "midi": 58,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 6.5217,
+   "track": "flute",
+   "midi": 79,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 6.6309,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.769
+  },
+  {
+   "t": 6.9561,
+   "track": "wood",
+   "midi": 53,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 6.9565,
+   "track": "flute",
+   "midi": 84,
+   "dur": 0.2174,
+   "vel": 1.0
+  },
+  {
+   "t": 6.9565,
+   "track": "flute_lo",
+   "midi": 72,
+   "dur": 0.2174,
+   "vel": 0.5
+  },
+  {
+   "t": 7.0649,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.792
+  },
+  {
+   "t": 7.1739,
+   "track": "flute",
+   "midi": 83,
+   "dur": 0.1087,
+   "vel": 1.0
+  },
+  {
+   "t": 7.1739,
+   "track": "flute_lo",
+   "midi": 71,
+   "dur": 0.1087,
+   "vel": 0.5
+  },
+  {
+   "t": 7.1741,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.912
+  },
+  {
+   "t": 7.2824,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.793
+  },
+  {
+   "t": 7.2826,
+   "track": "flute",
+   "midi": 82,
+   "dur": 0.2174,
+   "vel": 1.0
+  },
+  {
+   "t": 7.2826,
+   "track": "flute_lo",
+   "midi": 70,
+   "dur": 0.2174,
+   "vel": 0.5
+  },
+  {
+   "t": 7.2828,
+   "track": "wood",
+   "midi": 65,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 7.5,
+   "track": "flute",
+   "midi": 81,
+   "dur": 0.1087,
+   "vel": 1.0
+  },
+  {
+   "t": 7.5,
+   "track": "flute_lo",
+   "midi": 69,
+   "dur": 0.1087,
+   "vel": 0.5
+  },
+  {
+   "t": 7.5002,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.766
+  },
+  {
+   "t": 7.6078,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.926
+  },
+  {
+   "t": 7.608,
+   "track": "wood",
+   "midi": 60,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 7.6087,
+   "track": "flute",
+   "midi": 80,
+   "dur": 0.2174,
+   "vel": 1.0
+  },
+  {
+   "t": 7.6087,
+   "track": "flute_lo",
+   "midi": 68,
+   "dur": 0.2174,
+   "vel": 0.5
+  },
+  {
+   "t": 7.7175,
+   "track": "bass",
+   "midi": 53,
+   "dur": 0.0891,
+   "vel": 0.792
+  },
+  {
+   "t": 7.8261,
+   "track": "flute",
+   "midi": 79,
+   "dur": 0.2174,
+   "vel": 1.0
+  },
+  {
+   "t": 7.8261,
+   "track": "flute_lo",
+   "midi": 67,
+   "dur": 0.2174,
+   "vel": 0.5
+  },
+  {
+   "t": 7.9344,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.772
+  },
+  {
+   "t": 7.9388,
+   "track": "wood",
+   "midi": 56,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 8.0435,
+   "track": "flute",
+   "midi": 78,
+   "dur": 0.1087,
+   "vel": 1.0
+  },
+  {
+   "t": 8.0435,
+   "track": "flute_lo",
+   "midi": 66,
+   "dur": 0.1087,
+   "vel": 0.5
+  },
+  {
+   "t": 8.0447,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.929
+  },
+  {
+   "t": 8.1522,
+   "track": "flute",
+   "midi": 77,
+   "dur": 0.4348,
+   "vel": 1.0
+  },
+  {
+   "t": 8.1522,
+   "track": "flute_lo",
+   "midi": 65,
+   "dur": 0.4348,
+   "vel": 0.5
+  },
+  {
+   "t": 8.1523,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.765
+  },
+  {
+   "t": 8.262,
+   "track": "wood",
+   "midi": 65,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 8.3699,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.773
+  },
+  {
+   "t": 8.4773,
+   "track": "bass",
+   "midi": 41,
+   "dur": 0.0891,
+   "vel": 0.905
+  },
+  {
+   "t": 8.4813,
+   "track": "wood",
+   "midi": 67,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 8.5861,
+   "track": "bass",
+   "midi": 53,
+   "dur": 0.0891,
+   "vel": 0.742
+  },
+  {
+   "t": 8.6964,
+   "track": "wood",
+   "midi": 54,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 8.8047,
+   "track": "bass",
+   "midi": 42,
+   "dur": 0.0891,
+   "vel": 0.775
+  },
+  {
+   "t": 8.9135,
+   "track": "bass",
+   "midi": 42,
+   "dur": 0.0891,
+   "vel": 0.923
+  },
+  {
+   "t": 9.0205,
+   "track": "wood",
+   "midi": 66,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 9.0215,
+   "track": "bass",
+   "midi": 42,
+   "dur": 0.0891,
+   "vel": 0.774
+  },
+  {
+   "t": 9.1304,
+   "track": "flute",
+   "midi": 65,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 9.239,
+   "track": "bass",
+   "midi": 42,
+   "dur": 0.0891,
+   "vel": 0.791
+  },
+  {
+   "t": 9.2391,
+   "track": "flute",
+   "midi": 77,
+   "dur": 0.3261,
+   "vel": 0.95
+  },
+  {
+   "t": 9.3485,
+   "track": "wood",
+   "midi": 61,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 9.3489,
+   "track": "bass",
+   "midi": 42,
+   "dur": 0.0891,
+   "vel": 0.923
+  },
+  {
+   "t": 9.4561,
+   "track": "bass",
+   "midi": 54,
+   "dur": 0.0891,
+   "vel": 0.764
+  },
+  {
+   "t": 9.5652,
+   "track": "flute",
+   "midi": 75,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 9.6728,
+   "track": "wood",
+   "midi": 58,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 9.6735,
+   "track": "bass",
+   "midi": 42,
+   "dur": 0.0891,
+   "vel": 0.76
+  },
+  {
+   "t": 9.6739,
+   "track": "flute",
+   "midi": 73,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 9.7822,
+   "track": "bass",
+   "midi": 42,
+   "dur": 0.0891,
+   "vel": 0.949
+  },
+  {
+   "t": 9.7826,
+   "track": "flute",
+   "midi": 72,
+   "dur": 0.4348,
+   "vel": 0.95
+  },
+  {
+   "t": 9.8912,
+   "track": "bass",
+   "midi": 42,
+   "dur": 0.0891,
+   "vel": 0.793
+  },
+  {
+   "t": 9.9998,
+   "track": "wood",
+   "midi": 66,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 10.1086,
+   "track": "bass",
+   "midi": 42,
+   "dur": 0.0891,
+   "vel": 0.742
+  },
+  {
+   "t": 10.217,
+   "track": "wood",
+   "midi": 65,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 10.2174,
+   "track": "bass",
+   "midi": 42,
+   "dur": 0.0891,
+   "vel": 0.969
+  },
+  {
+   "t": 10.3269,
+   "track": "bass",
+   "midi": 54,
+   "dur": 0.0891,
+   "vel": 0.792
+  },
+  {
+   "t": 10.4341,
+   "track": "wood",
+   "midi": 49,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 10.4348,
+   "track": "flute",
+   "midi": 82,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 10.4348,
+   "track": "flute_lo",
+   "midi": 70,
+   "dur": 0.2174,
+   "vel": 0.5
+  },
+  {
+   "t": 10.5434,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.778
+  },
+  {
+   "t": 10.6515,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.905
+  },
+  {
+   "t": 10.6522,
+   "track": "flute",
+   "midi": 81,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 10.6522,
+   "track": "flute_lo",
+   "midi": 69,
+   "dur": 0.1087,
+   "vel": 0.5
+  },
+  {
+   "t": 10.7591,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.756
+  },
+  {
+   "t": 10.7592,
+   "track": "wood",
+   "midi": 61,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 10.7609,
+   "track": "flute",
+   "midi": 80,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 10.7609,
+   "track": "flute_lo",
+   "midi": 68,
+   "dur": 0.2174,
+   "vel": 0.5
+  },
+  {
+   "t": 10.9783,
+   "track": "flute",
+   "midi": 79,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 10.9783,
+   "track": "flute_lo",
+   "midi": 67,
+   "dur": 0.1087,
+   "vel": 0.5
+  },
+  {
+   "t": 10.9795,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.784
+  },
+  {
+   "t": 11.0865,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.946
+  },
+  {
+   "t": 11.0868,
+   "track": "wood",
+   "midi": 56,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 11.087,
+   "track": "flute",
+   "midi": 78,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 11.087,
+   "track": "flute_lo",
+   "midi": 66,
+   "dur": 0.2174,
+   "vel": 0.5
+  },
+  {
+   "t": 11.1953,
+   "track": "bass",
+   "midi": 49,
+   "dur": 0.0891,
+   "vel": 0.797
+  },
+  {
+   "t": 11.3043,
+   "track": "flute",
+   "midi": 77,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 11.3043,
+   "track": "flute_lo",
+   "midi": 65,
+   "dur": 0.2174,
+   "vel": 0.5
+  },
+  {
+   "t": 11.4124,
+   "track": "wood",
+   "midi": 53,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 11.4131,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.773
+  },
+  {
+   "t": 11.5217,
+   "track": "flute",
+   "midi": 76,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 11.5217,
+   "track": "flute_lo",
+   "midi": 64,
+   "dur": 0.1087,
+   "vel": 0.5
+  },
+  {
+   "t": 11.5218,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.906
+  },
+  {
+   "t": 11.6301,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.782
+  },
+  {
+   "t": 11.6304,
+   "track": "flute",
+   "midi": 75,
+   "dur": 0.4348,
+   "vel": 0.95
+  },
+  {
+   "t": 11.6304,
+   "track": "flute_lo",
+   "midi": 63,
+   "dur": 0.4348,
+   "vel": 0.5
+  },
+  {
+   "t": 11.7394,
+   "track": "wood",
+   "midi": 61,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 11.847,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.757
+  },
+  {
+   "t": 11.9558,
+   "track": "bass",
+   "midi": 37,
+   "dur": 0.0891,
+   "vel": 0.917
+  },
+  {
+   "t": 11.956,
+   "track": "wood",
+   "midi": 63,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 12.0648,
+   "track": "bass",
+   "midi": 49,
+   "dur": 0.0891,
+   "vel": 0.799
+  },
+  {
+   "t": 12.1739,
+   "track": "flute",
+   "midi": 73,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 12.1746,
+   "track": "wood",
+   "midi": 48,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 12.283,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.757
+  },
+  {
+   "t": 12.3913,
+   "track": "flute",
+   "midi": 72,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 12.3915,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.933
+  },
+  {
+   "t": 12.4991,
+   "track": "wood",
+   "midi": 60,
+   "dur": 0.2826,
+   "vel": 0.9
+  },
+  {
+   "t": 12.5,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.78
+  },
+  {
+   "t": 12.5,
+   "track": "flute",
+   "midi": 73,
+   "dur": 0.2174,
+   "vel": 0.95
+  },
+  {
+   "t": 12.7174,
+   "track": "flute",
+   "midi": 76,
+   "dur": 0.1087,
+   "vel": 0.95
+  },
+  {
+   "t": 12.7175,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.743
+  },
+  {
+   "t": 12.8253,
+   "track": "wood",
+   "midi": 55,
+   "dur": 0.2826,
+   "vel": 0.72
+  },
+  {
+   "t": 12.8261,
+   "track": "flute",
+   "midi": 72,
+   "dur": 0.6522,
+   "vel": 0.95
+  },
+  {
+   "t": 12.8265,
+   "track": "bass",
+   "midi": 36,
+   "dur": 0.0891,
+   "vel": 0.925
+  },
+  {
+   "t": 12.9344,
+   "track": "bass",
+   "midi": 48,
+   "dur": 0.0891,
+   "vel": 0.75
+  },
+  {
+   "t": 13.913,
+   "track": "flute",
+   "midi": 77,
+   "dur": 0.4348,
+   "vel": 0.85
+  }
+ ],
+ "hits": [
+  {
+   "t": 0.0,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 0.4348,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 0.4348,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 0.8696,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 1.3043,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 1.3043,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 1.7391,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 2.1739,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 2.1739,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 2.6087,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 3.0435,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 3.0435,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 3.4783,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 3.913,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 3.913,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 4.3478,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 4.7826,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 4.7826,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 5.2174,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 5.6522,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 5.6522,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 6.087,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 6.5217,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 6.5217,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 6.9565,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 7.3913,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 7.3913,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 7.8261,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 8.2609,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 8.2609,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 8.6957,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 9.1304,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 9.1304,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 9.5652,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 10.0,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 10.0,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 10.4348,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 10.8696,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 10.8696,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 11.3043,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 11.7391,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 11.7391,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 12.1739,
+   "track": "kick",
+   "label": "kick"
+  },
+  {
+   "t": 12.6087,
+   "track": "clap",
+   "label": "clap"
+  },
+  {
+   "t": 12.6087,
+   "track": "kick",
+   "label": "kick"
+  }
+ ],
+ "master": {
+  "file": "LAKE_NYOS_C_INVISIBLE_DEATH.wav",
+  "lufs": -13.01,
+  "true_peak_dbtp": -1.35,
+  "duration_s": 15.0,
+  "glue_gr_max_db": 0.41,
+  "lim_gr_max_db": 2.83,
+  "lim_gr_p99_db": 0.93,
+  "render_s": 4.1
+ }
+}
