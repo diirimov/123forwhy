@@ -39,3 +39,28 @@ as quality references; "Do not compromise visual quality for speed."
 direction."
 
 Status (2026-12-17): soundtrack locked; 15 s preview delivered; waiting for approval of the visual direction.
+
+## 2026-12-17 — feedback on the 15 s preview (V1) → V2 quality pass
+Approved and locked: the music, the narrator, the title design, the eye transition, the overall direction.
+"The artwork is promising, but the character animation feels stiff and mechanical. Some scenes resemble illustrated
+puppets moving individual body parts." Do not rebuild; improve the existing opening.
+- 00–04 opening: overwhelmed but believable; brow tension, asymmetric expressions, natural blinks, head adjustments,
+  breathing, shoulders; fix eye anatomy and direction, no accidental cross-eyes. Thoughts "resemble decorative
+  stickers": give them animated content, perspective, depth, foreground occlusion, interaction with him, each on its
+  own musical phrase.
+- 04–06.5 bathroom: "currently the weakest scene". Rebuild hand and toothbrush: convincing fingers and thumb, wrist
+  rotation, elbow and shoulder, cheek deformation, real brushing, realistic foam, natural interruption when the phone
+  lights. Better lighting, shadows, materials, depth.
+- 06.5–09 phone: visible emotional reaction (surprise, realisation, raised brows, interrupted movement, posture
+  change); phone and toothbrush stay in the correct hands.
+- 09–12 bedroom: keep the overhead composition; better hand proportions and keyboard interaction; on the reverse keep
+  the bedroom behind him (no generic blurred gradient); laptop light across his face; the toothbrush realisation more
+  expressive and slightly funny.
+- 12–15 mind: keep the eye transition; far more ambitious world: larger living miniature worlds (teacher writing on a
+  chalkboard, children running through a memory, cars in an illuminated city, rotating planetary system, imagined
+  conversation, notebook with unfinished homework); move the camera THROUGH them; FG/MG/BG movement; he turns, reaches
+  toward something, gets distracted by another event. The most impressive sequence of the opening.
+- Global: less puppet-like, better facial anatomy and acting, lighting and contact shadows, movement between key
+  poses, consistency, readable captions, music and narration unchanged, native 1080x1920 at 60 fps, inspect motion
+  sequences and not only stills.
+Export `ADHD_V2_OPENING_PREVIEW_15S_1080P60.mp4`. Stop after the revised preview.
