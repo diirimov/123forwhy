@@ -83,3 +83,20 @@ smaller steps, first question; worlds organised but present; "Sometimes, a littl
 Requirements: soundtrack unchanged, narration only in the opening, no other speech, readable captions, 1080x1920 at
 60 fps, natural anatomy, sync to the real music, varied cameras, consistent quality, specialised agents for
 animation and independent QC, inspect the entire render. Export `ADHD_FINAL_1080P60.mp4`.
+
+## 2026-12-17 — complete film APPROVED (story, music, visual direction, structure) → final targeted polish
+"DO NOT rebuild the entire episode. Preserve all successful scenes and the existing soundtrack."
+1. Hand anatomy everywhere: toothbrush, phone, raised hand in the imagination, pen click, mother's hand on the
+   shoulder, writing homework together. "The mother's arm and hand around 51–54 seconds look particularly unnatural":
+   rebuild with believable shoulders, elbows, wrists, fingers and contact.
+2. Emotional acting 41–55: breathing, changing eye direction, shifting brows, trembling lips, body weight; the mother
+   gradually realises and softens BEFORE she approaches; sadness → relief more gradual; a small, exhausted, relieved
+   smile; "enough time to breathe".
+3. Classroom: background student animation; stronger subjective distraction in clock / pen / leg (selective focus,
+   subtle camera movement, precise sync).
+4. Continuity: laptop deadline 8:30 → 11:59 PM; all deadlines consistent; clocks, pages, positions, props.
+5. Polish: eye alignment, secondary character movement, contact shadows, no mechanical limb rotations; keep the eye
+   transition and imagination sequences. Music composition locked; "experiment with a subtle 1.5–2 dB music
+   reduction during the emotional climax around 'But he was trying.'" Keep narration and caption readability.
+   Inspect all 62 s incl. intermediate frames; no unnecessary effects, no style change.
+Export `ADHD_V2_FINAL_1080P60.mp4`.

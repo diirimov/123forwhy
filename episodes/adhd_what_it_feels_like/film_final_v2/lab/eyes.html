@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/stage.js"></script><script src="../src/cs_face.js"></script><script src="../src/cs_body.js"></script><script src="../src/cs_rig.js"></script><script src="../src/cs_fx.js"></script><script src="../src/ad_boy.js"></script>
+<script>
+window.ready = Promise.resolve();
+window.renderFrame = t => { if (t >= 8) { const c = document.getElementById('c'), ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#35606a'; ctx.fillRect(0,0,1080,1920); const E=[{},{yaw:0.3,lookX:0.5,smile:0.3},{yaw:-0.3,pitch:-0.15,lookX:-0.5,lookY:-0.5,wide:0.6,browUp:0.8,jaw:0.3,oh:0.4},{pitch:0.2,lookY:0.6,browIn:0.7,press:0.4}]; E.forEach((e,j)=>{ ctx.save(); ctx.beginPath(); ctx.rect((j%2)*540,(j>>1)*960,540,960); ctx.clip(); csFig(ctx, (j%2)*540+270, (j>>1)*960+520, 1.9, CS_PERS.theo, e, j%2?CS_LT.amberL:CS_LT.amber, 0.3, {outfit:'hoodie',t:0.3}); ctx.restore(); }); return; } if (t >= 5) { const c = document.getElementById('c'), ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#35606a'; ctx.fillRect(0,0,1080,1920); [[-1,0],[0,0],[1,0],[0.6,-0.7]].forEach(([lx,ly],j)=>{ ctx.save(); ctx.beginPath(); ctx.rect(0,j*480,1080,480); ctx.clip(); csFig(ctx, 540, j*480+330, 4.2, CS_PERS.theo, {lookX:lx,lookY:ly}, CS_LT.amber, 0.3, {outfit:'hoodie',t:0.3}); ctx.restore(); }); return; } const c = document.getElementById('c'), ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle = '#35606a'; ctx.fillRect(0,0,1080,1920); const P = CS_PERS.theo;
+  const LX = [-1,-0.5,0,0.5,1], ROWS = [{lookY:-0.8},{lookY:0},{lookY:0.7},{yaw:-0.3},{yaw:0.3, lookY:-0.5}];
+  ROWS.forEach((r, j) => LX.forEach((lx, i) => { ctx.save(); ctx.beginPath(); ctx.rect(i*216, j*384, 216, 384); ctx.clip();
+    csFig(ctx, i*216+108, j*384+230, 0.86, P, Object.assign({lookX: lx}, r, t > 1 ? {yaw:(r.yaw||0)+lx*0.12} : {}), CS_LT.amber, 0.3, { outfit: 'hoodie', t: 0.3 }); ctx.restore(); }));
+};
+</script></body></html>

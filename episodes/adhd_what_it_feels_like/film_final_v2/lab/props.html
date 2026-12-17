@@ -1,0 +1,8 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/stage.js"></script><script src="../src/cs_face.js"></script><script src="../src/cs_body.js"></script><script src="../src/cs_rig.js"></script><script src="../src/cs_fx.js"></script><script src="../src/ad_boy.js"></script><script src="../src/ad_props.js"></script><script src="../src/ad_hand.js"></script>
+<script>
+window.ready = (async()=>{ const f = new FontFace('Inter', 'url(../assets/fonts/Inter-VF.ttf)', { weight: '100 900' }); await f.load(); document.fonts.add(f); })();
+window.renderFrame = t => { const ctx = document.getElementById('c').getContext('2d'); ctx.setTransform(1,0,0,1,0,0);
+  adRoomBokeh(ctx, t); adPlanet(ctx, 540, 380, 170, t); adNotebook(ctx, 540, 1000, 1, -0.12, {glow:0.6}); adToothbrush(ctx, 200, 1600, 1.2, 0.5, {foam:1}); 
+  csFig(ctx, 760, 1560, 0.8, CS_PERS.theo, {yaw:-0.3,lookX:-0.5,browUpL:0.6}, CS_LT.screen, t, { outfit: 'hoodie', t }); };
+</script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/stage.js"></script><script src="../src/beat_map.js"></script>
+<script src="../src/cs_face.js"></script><script src="../src/cs_body.js"></script><script src="../src/cs_rig.js"></script><script src="../src/cs_fx.js"></script><script src="../src/cs_sets.js"></script>
+<script src="../src/ad_boy.js"></script><script src="../src/ad_props.js"></script><script src="../src/ad_hand.js"></script>
+<script>
+window.ready=(async()=>{for(const [n,u] of [['Inter','../assets/fonts/Inter-VF.ttf']]){const f=new FontFace(n,`url(${u})`,{weight:'100 900'});await f.load();document.fonts.add(f);}})();
+window.renderFrame=function(t){const c=document.getElementById('c'),ctx=c.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#31507e';ctx.fillRect(0,0,W,H);
+ const E=[{},{browIn:0.7,browDown:0.4,press:0.5,yaw:0.2},{browUp:0.6,sad:0.5,yaw:-0.25,lookX:-0.5},{smile:0.5,cheek:0.4,pitch:0.1}];
+ E.forEach((e,i)=>{const ex=Object.assign({},CS_EX0,e);csFig(ctx,290+(i%2)*500,430+Math.floor(i/2)*900,1.25,CS_PERS.mother,ex,CS_LT.amber,t,{outfit:'cardigan',t});});
+ csFig(ctx,540,1500,0.8,CS_PERS.theo,Object.assign({},CS_EX0),CS_LT.amber,t,{outfit:'hoodie',t});};
+</script></body></html>
