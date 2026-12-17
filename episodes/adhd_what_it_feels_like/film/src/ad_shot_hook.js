@@ -166,7 +166,7 @@ shot(0, HK.T1, (ctx, u, t) => {
     const push = easeOut(t / 4, 1.6), cam = { x: Math.sin(t * 0.8) * 5, y: -10 * push, z: 1 + 0.07 * push + 0.2 * easeIn(span(t, 3.72, 3.99), 2), r: Math.sin(t * 0.7) * 0.004 };
     const ex = hkActor(t), [gx, gy] = hkGaze(t);
     ex.lookX = gx * 0.95; ex.lookY = gy * 0.9; ex.yaw = (ex.yaw || 0) * 0.55 + gx * 0.1; ex.pitch = (ex.pitch || 0) + gy * 0.035;
-    ex.pupil = 0.25 + 0.5 * pulse(BM.t.pluck_X, t, 0.2); ex.wind = 0.25 + 0.5 * pulse(BM.kicks, t, 0.2);
+    ex.pupil = 0.25 + 0.5 * pulse(BM.t.pluck_X, t, 0.2); ex.wind = 0.12 + 0.14 * pulse(BM.kicks, t, 0.2);
     layer(ctx, cam, 0.35, () => { ctx.drawImage(hkRoom(), -60, -60, W + 120, H + 120);
         csShafts(ctx, t, [{ x0: 1100, y0: 200, x1: 160, y1: 1500, w0: 90, w1: 330, a: 0.34, col: '#ffd9a0' }, { x0: 1120, y0: 520, x1: 300, y1: 1900, w0: 70, w1: 280, a: 0.22, col: '#ffc88a', ph: 2 }]);
         csDust(ctx, t, { x: 0, y: 200, w: W, h: 1500, n: 70, seed: 3, a: 0.5, size: 2.6, lit: (x, y) => clamp(1.2 - Math.abs((x - 1100) * 0.8 + (y - 200) * 0.58) / 420) }); });

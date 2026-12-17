@@ -18,3 +18,24 @@ episodes. Deliver `ADHD_HOOK_A_BEAUTIFUL_CHAOS.wav`, `ADHD_HOOK_B_OVERACTIVE_MIN
 62-second soundtrack before starting animation."
 
 Status: three previews delivered, waiting for the user's choice.
+
+## 2026-12-15 — second brief: Hook A approved, full soundtrack, 15 s animated opening preview
+"I APPROVE HOOK A — BEAUTIFUL CHAOS." Complete the music first (62 s, locked before animation), then a polished
+15-second opening preview, 1080x1920, 60 fps, using the established pipeline; KURU V2, TETANUS and THE BLACK DEATH V3
+as quality references; "Do not compromise visual quality for speed."
+- Protagonist: original 16-year-old boy — messy dark brown hair in individual locks, warm brown eyes, freckles,
+  distinctive eyebrows, oversized muted teal hoodie. (In the source files he is called Theo.)
+- 00.0–04.0 hook close-up, thoughts in his pupils and round his head, narrator: "This is what ADHD can feel like."
+  (the only narration of the whole episode), title "ADHD" readable about 3.5 s.
+- 04.0–06.5 bathroom, brushing teeth, the phone lights up. 06.5–09.0 the homework message, the notebook thought,
+  he runs out still holding the toothbrush, match cut on the musical phrase.
+- 09.0–12.0 desk, laptop, the space picture, the toothbrush still in his hand; caption "One thought leads to another."
+- 12.0–15.0 into his eye and into an inner world of illustrated, independently animated miniature environments
+  (classroom, childhood memory, solar system, imaginary conversation, musical world, forgotten morning routine).
+- Respect: one possible experience of ADHD, not everyone's, and not literally seen worlds.
+- QC list of nine points before delivery; deliver `ADHD_BEAUTIFUL_CHAOS_FINAL.wav`,
+  `ADHD_OPENING_PREVIEW_15S_1080P60.mp4` and a contact sheet.
+"STOP after delivering the 15-second preview. Do not produce the remaining animation until I approve the visual
+direction."
+
+Status (2026-12-17): soundtrack locked; 15 s preview delivered; waiting for approval of the visual direction.
