@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/stage.js"></script><script src="../src/cs_face.js"></script><script src="../src/cs_body.js"></script><script src="../src/cs_rig.js"></script><script src="../src/cs_fx.js"></script><script src="../src/ad_boy.js"></script><script src="../src/ad_props.js"></script><script src="../src/ad_hand.js"></script>
+<script>
+window.ready = Promise.resolve();
+window.renderFrame = t => { const c = document.getElementById('c'), ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle = '#7fb0b0'; ctx.fillRect(0,0,1080,1920);
+  const g = (x,y,s,r,o={}) => { adGrip(ctx,x,y,s,r,'back',o); adToothbrush(ctx, x+Math.cos(r)*60*s, y+Math.sin(r)*60*s, s*0.8, r+Math.PI/2, {foam:1}); adGrip(ctx,x,y,s,r,'front',o); };
+  g(280, 300, 2.6, 0); g(800, 300, 1.6, -0.5, {squeeze:1}); g(800, 620, 1.6, 0.3, {thumbUp:0, lift:[1,0,0.5,0]});
+  adHandOpen(ctx, 200, 1180, 2.4, 0, {}); adHandOpen(ctx, 560, 1180, 2.4, 0, {curl:[0.5,0.7,0.9,1.1], spread:0.1}); adHandOpen(ctx, 900, 1180, 2.4, 0, {curl:1.2, thumb:0.2, thumbCurl:0.8});
+  adHandOpen(ctx, 200, 1800, 2.4, 0, {palm:1, flip:1, spread:1, thumb:1}); adHandOpen(ctx, 560, 1800, 2.4, 0.2, {palm:1, curl:[0.3,0.5,0.7,0.8]}); adHandOpen(ctx, 900, 1800, 2.4, -0.2, {flip:1, curl:[0.1,0.3,0.3,0.4], spread:0.6});
+};
+</script></body></html>

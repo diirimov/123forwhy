@@ -1,0 +1,14 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/stage.js"></script><script src="../src/cs_face.js"></script><script src="../src/cs_body.js"></script><script src="../src/cs_rig.js"></script><script src="../src/cs_fx.js"></script><script src="../src/ad_boy.js"></script>
+<script>
+window.ready = Promise.resolve();
+const EXS = [{}, {yaw:0.35,lookX:0.6,browUpR:0.6,smile:0.3}, {yaw:-0.4,lookX:-0.7,lookY:-0.4,wide:0.5,browUp:0.7,oh:0.4}, {pitch:0.15,lookY:0.7,browIn:0.6,sad:0.3,press:0.3},
+  {yaw:0.15,roll:0.08,smile:0.8,cheek:0.6,browUp:0.3}, {yaw:-0.2,browInL:0.7,browUpR:0.8,lookX:0.4,tense:0.4}];
+window.renderFrame = t => { const c = document.getElementById('c'), ctx = c.getContext('2d'); ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle = lgr(ctx,0,0,1080,1920,[[0,'#f2c98e'],[1,'#2d5a64']]); ctx.fillRect(0,0,1080,1920);
+  const P = CS_PERS.theo;
+  if (t < 1) { csFig(ctx, 540, 760, 1.9, P, EXS[0], CS_LT.amber, 0.3, { outfit: 'hoodie', t: 0.3 }); }
+  else if (t < 2) { EXS.forEach((e, i) => csFig(ctx, 280 + (i % 2) * 520, 300 + Math.floor(i / 2) * 640, 0.95, P, e, i % 2 ? CS_LT.amberL : CS_LT.amber, i, { outfit: 'hoodie', t: i })); }
+  else { csFig(ctx, 540, 900, 3.4, P, {lookX:0.5,browUpR:0.5,smile:0.2}, CS_LT.amber, 0.3, { outfit: 'hoodie', t: 0.3 }); }
+};
+</script></body></html>
