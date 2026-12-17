@@ -1,0 +1,157 @@
+{
+ "01_LOCKDOWN_GROOVE": {
+  "A_chosen_dotted_riff": {
+   "fit": 0.71,
+   "sync": 0.38,
+   "repeat": 0.44,
+   "motif": 2,
+   "range": 8,
+   "leap": 5,
+   "space": 1,
+   "density": 6.5,
+   "max_shared_run_with_refs": {
+    "DancingPlague_HOOK": 1,
+    "Tetanus_CALL_A+B": 2,
+    "Kuru_H1+H2": 1
+   },
+   "chosen": true
+  },
+  "B_16th_stutter": {
+   "fit": 0.6,
+   "sync": 0.33,
+   "repeat": 0.67,
+   "motif": 3,
+   "range": 10,
+   "leap": 5,
+   "space": 0,
+   "density": 7.5,
+   "max_shared_run_with_refs": {
+    "DancingPlague_HOOK": 1,
+    "Tetanus_CALL_A+B": 1,
+    "Kuru_H1+H2": 1
+   },
+   "chosen": false
+  },
+  "C_octave_call": {
+   "fit": 1.0,
+   "sync": 0.5,
+   "repeat": 0.67,
+   "motif": 2,
+   "range": 13,
+   "leap": 12,
+   "space": 2,
+   "density": 5.0,
+   "max_shared_run_with_refs": {
+    "DancingPlague_HOOK": 1,
+    "Tetanus_CALL_A+B": 1,
+    "Kuru_H1+H2": 1
+   },
+   "chosen": false
+  }
+ },
+ "02_NOSTALGIA_2020": {
+  "A_chosen_anticipation_cells": {
+   "fit": 0.88,
+   "sync": 0.47,
+   "repeat": 0.67,
+   "motif": 3,
+   "range": 10,
+   "leap": 5,
+   "space": 0,
+   "density": 7.5,
+   "max_shared_run_with_refs": {
+    "DancingPlague_HOOK": 2,
+    "Tetanus_CALL_A+B": 1,
+    "Kuru_H1+H2": 3
+   },
+   "chosen": true
+  },
+  "B_first_draft_3122": {
+   "fit": 0.71,
+   "sync": 0.46,
+   "repeat": 0.44,
+   "motif": 2,
+   "range": 8,
+   "leap": 3,
+   "space": 1,
+   "density": 6.5,
+   "max_shared_run_with_refs": {
+    "DancingPlague_HOOK": 2,
+    "Tetanus_CALL_A+B": 2,
+    "Kuru_H1+H2": 1
+   },
+   "chosen": false
+  },
+  "C_arp_pluck": {
+   "fit": 0.57,
+   "sync": 0.32,
+   "repeat": 0.58,
+   "motif": 2,
+   "range": 14,
+   "leap": 9,
+   "space": 0,
+   "density": 9.5,
+   "max_shared_run_with_refs": {
+    "DancingPlague_HOOK": 2,
+    "Tetanus_CALL_A+B": 1,
+    "Kuru_H1+H2": 1
+   },
+   "chosen": false
+  }
+ },
+ "03_PANDEMIC_BOUNCE": {
+  "A_chosen_fourth_motif": {
+   "fit": 1.0,
+   "sync": 0.5,
+   "repeat": 0.5,
+   "motif": 2,
+   "range": 8,
+   "leap": 8,
+   "space": 2,
+   "density": 6.0,
+   "max_shared_run_with_refs": {
+    "DancingPlague_HOOK": 1,
+    "Tetanus_CALL_A+B": 1,
+    "Kuru_H1+H2": 1
+   },
+   "chosen": true
+  },
+  "B_first_draft_tonic_third": {
+   "fit": 0.75,
+   "sync": 0.43,
+   "repeat": 0.56,
+   "motif": 3,
+   "range": 10,
+   "leap": 8,
+   "space": 2,
+   "density": 7.0,
+   "max_shared_run_with_refs": {
+    "DancingPlague_HOOK": 2,
+    "Tetanus_CALL_A+B": 1,
+    "Kuru_H1+H2": 1
+   },
+   "chosen": false
+  },
+  "C_332_stabs": {
+   "fit": 1.0,
+   "sync": 0.6,
+   "repeat": 0.67,
+   "motif": 0,
+   "range": 12,
+   "leap": 8,
+   "space": 0,
+   "density": 5.0,
+   "max_shared_run_with_refs": {
+    "DancingPlague_HOOK": 1,
+    "Tetanus_CALL_A+B": 1,
+    "Kuru_H1+H2": 2
+   },
+   "chosen": false
+  }
+ },
+ "cross_version_max_shared_run": {
+  "01_LOCKDOWN_GROOVE vs 02_NOSTALGIA_2020": 1,
+  "01_LOCKDOWN_GROOVE vs 03_PANDEMIC_BOUNCE": 2,
+  "02_NOSTALGIA_2020 vs 03_PANDEMIC_BOUNCE": 1
+ }
+}
