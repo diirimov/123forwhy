@@ -11,7 +11,7 @@ Targeted polish of the approved film (`../film_final/`, untouched). Story, cut s
 - Phone grab (6.3–6.6): arm swings out from his own shoulder instead of entering from the frame edge. Phone-holding fingers (7.3–8.8) wrap the phone edge with knuckles and contact shadows.
 - Imagination reach (15.3–17.0): arm rises from the shoulder with a bent elbow, sleeve creases, diagonal reach, head yields to the arm.
 - Pen click (27.3–28.3): rebuilt fist, thumb with two phalanges in proportion.
-- Mother's temple hand (44.4–44.9, 49.85–50.3): forearm rises from her own shoulder, hand clear of her eye.
+- Mother's temple hand (44.3–44.9, 49.85–50.3): one continuous arm that lifts from her side to her temple (no arm swap), hand clear of her eye.
 - Homework insert (52.06–52.94): her sleeve is the rust cardigan with ribbed cuff.
 
 **2 — Emotional acting, 41–55 s**

@@ -238,11 +238,11 @@ const mmMomB = csActor(csKeys([
 // her screen-right arm: k 0 (out of frame, right) .. 1 (fingers pressed to her brow/temple); chest 0..1 lets it fall to her breastbone
 function mmMomArm(x, y, s, ex, k, chest = 0, press = 0, chY = 596) {
     const M = MM_M, hs = s * 0.84, T = mmHeadPt(x, y, s, M, ex, 100, -84), hr0 = -0.42, d = [Math.sin(hr0), -Math.cos(hr0)];
-    const brow = [T[0] - d[0] * 150 * hs + 4 * s * press, T[1] - d[1] * 150 * hs], off = [x + 500 * s, y + 500 * s], ch = [x + 96 * s, y + chY * s];
+    const brow = [T[0] - d[0] * 150 * hs + 4 * s * press, T[1] - d[1] * 150 * hs], off = [x + 335 * s, y + 900 * s], ch = [x + 96 * s, y + chY * s];
     const a = k < 1 ? [lerp(off[0], brow[0], k) + 60 * s * Math.sin(k * Math.PI), lerp(off[1], brow[1], k)] : brow;
     const wx = lerp(a[0], ch[0], chest) + 50 * s * Math.sin(chest * Math.PI), wy = lerp(a[1], ch[1], chest), hr = lerp(lerp(0.25, hr0, k), -0.95, chest);
-    const elbow = [lerp(lerp(x + 520 * s, x + 272 * s, k), x + 318 * s, chest), lerp(lerp(y + 980 * s, y + 600 * s, k), y + (chY + 204) * s, chest)];
-    return { arms: k > 0.02 ? [{ sd: 1, hand: adOpenArmH(wx, wy, hs, hr), defer: true, noHand: true, elbow }] : [],
+    const elbow = [lerp(lerp(x + 322 * s, x + 272 * s, k), x + 318 * s, chest), lerp(lerp(y + 640 * s, y + 600 * s, k), y + (chY + 204) * s, chest)];
+    return { arms: [{ sd: 1, hand: adOpenArmH(wx, wy, hs, hr), defer: true, noHand: true, elbow }],
         draw: c => { if (k <= 0.02) return; adShadow(c, wx - 30 * s, wy - 70 * s, 110 * s, 90 * s, 0.26 * Math.max(k >= 1 ? 1 - chest : 0, chest), 0, '40,20,30');
             adHandOpen(c, wx, wy, hs, hr, { skin: M.skin, curl: [0.5, 0.56, 0.62, 0.7].map(v => v - 0.12 * press + 0.1 * chest), spread: 0.16, thumb: 0.34, thumbCurl: 0.4, press: [press, press, press * 0.6, 0], lx: 0.6 }); } };
 }
