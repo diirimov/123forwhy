@@ -403,7 +403,7 @@ shot(CL.t1, CL.t2, (ctx, u, t, d) => {
     // Theo
     const x = 540, y = 800, s = 1.25, ex = clTheo2(t), B = adBody(x, y, s, ex);
     const wk = span(t, 25.36, 25.62) * (1 - span(t, 25.62, 25.7)), wr = wk > 0 ? Math.sin((t - 25.36) * 30) * wk : 0, wr2 = wk > 0 ? Math.cos((t - 25.36) * 21) * wk : 0;
-    const hx = 392 + wr * 9 + 14 * wk, hy = 1812 + wr2 * 5, fr = Math.PI - 0.62 + wr * 0.04, fs = 1.02, HR = adGripArmH(hx, hy, fs, fr), lx2 = 800, ly2 = 1764, HL = adOpenArmH(lx2, ly2, 1.0, Math.PI + 0.62);
+    const pang = Math.PI + 0.3 + wr * 0.03, phs = 0.66, hx = 470 + wr * 8 + 12 * wk, hy = 1832 + wr2 * 4, pw = tmPenWrist(hx, hy, phs, pang), HR = adOpenArmH(pw[0] - 20, pw[1] - 14, 1.0, pang - 0.72);
     csAlphaGroup(ctx, 'clT2', 1, c => {
         c.save(); B.apply(c);
         const fig = { outfit: 'hoodie', t, arms: [{ sd: -1, hand: HR, defer: true, noHand: true, bend: 'out' }] };
@@ -417,11 +417,9 @@ shot(CL.t1, CL.t2, (ctx, u, t, d) => {
     // forearms and hands rest on the desk (in front of it)
     csAlphaGroup(ctx, 'clT2h', 1, c => {
         for (const A of window._clDef || []) csArm(c, A);
-        adShadow(c, hx - 20, hy + 60, 150, 46, 0.3);
-        adGrip(c, hx, hy, fs, fr, 'back', { lx: 0.6 });
-        clPencil(c, hx + Math.cos(fr) * 150, hy + Math.sin(fr) * 150, 330, fr + Math.PI, { w: 20 });
-        adGrip(c, hx, hy, fs, fr, 'front', { lx: 0.6, squeeze: 0.3 + 0.4 * wk });
-        clTheoLight(c, x, y, s);
+        c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(40,40,80,0.2)'; c.fillRect(0, 0, W, H); c.restore();   // the sleeve sits in the same low light as his chest
+        tmPenHand(c, hx, hy, phs, pang, { squeeze: 2 * wk, col: '#f2b632' });
+        c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = lgr(c, 700, 0, 300, 0, [[0, 'rgba(255,196,120,0.14)'], [1, 'rgba(255,196,120,0)']]); c.fillRect(0, 0, W, H); c.restore();
     }, 'blur(0px)');
     ctx.restore();
     csShafts(ctx, t, [{ x0: 1300, y0: 100, x1: 100, y1: 1300, w0: 140, w1: 460, a: 0.16, col: '#ffe6a8' }], 1);
@@ -433,6 +431,20 @@ function clWhip(ctx, u, dir = 1, col = '255,244,220') {   // a short directional
     const k = 1 - easeOut(span(u, 0, 0.12), 2); if (k <= 0.01) return; ctx.save(); ctx.globalCompositeOperation = 'screen';
     for (let i = 0; i < 14; i++) { const y = hash(i * 3.7) * H, h = 30 + hash(i * 9.1) * 160; ctx.fillStyle = lgr(ctx, dir > 0 ? 0 : W, 0, dir > 0 ? W : 0, 0, [[0, `rgba(${col},0)`], [0.5, `rgba(${col},${0.16 * k})`], [1, `rgba(${col},0)`]]); ctx.fillRect(0, y, W, h); }
     ctx.restore();
+}
+function clHairFg(c, x, y, s, t) {   // the top of his head from behind, as a soft foreground: a dome of overlapping tufts with light on the window side
+    const base = '#553220', hi = '#8e5c38', dk = '#27140e';
+    c.save(); c.translate(x, y + Math.sin(t * 1.9) * 3); c.scale(s, s); c.lineJoin = 'round';
+    c.fillStyle = rgr(c, -90, -230, 30, 420, [[0, csMix(base, hi, 0.5)], [0.6, base], [1, dk]]); c.beginPath(); c.ellipse(0, 0, 330, 300, 0, 0, TAU); c.fill();
+    const tuft = (a, r, L, w, bend, col, col2) => { c.save(); c.rotate(a); c.translate(0, -r); c.rotate(bend); c.beginPath(); c.moveTo(-w, 10); c.bezierCurveTo(-w * 1.25, -L * 0.45, -w * 0.5, -L * 0.85, w * 0.9, -L); c.bezierCurveTo(w * 0.5, -L * 0.7, w * 1.25, -L * 0.35, w, 10); c.closePath();
+        c.fillStyle = lgr(c, -w, 0, w, 0, [[0, col], [1, col2]]); c.fill(); c.strokeStyle = csA('#1a0c08', 0.85); c.lineWidth = 6; c.stroke();
+        c.lineWidth = 3.5; c.lineCap = 'round'; for (const k of [-0.45, 0.05, 0.5]) { c.strokeStyle = k > 0.3 ? csA('#1a0c08', 0.5) : csA('#c08a58', 0.45); c.beginPath(); c.moveTo(w * k, 0); c.quadraticCurveTo(w * (k - 0.25), -L * 0.45, w * (0.35 + k * 0.2), -L * 0.84); c.stroke(); } c.restore(); };
+    for (let ring = 0; ring < 4; ring++) { const n = [13, 11, 8, 5][ring], r = [290, 215, 135, 50][ring];
+        for (let i = 0; i < n; i++) { const h = hash(ring * 31 + i * 7.3), h2 = hash(ring * 17 + i * 3.1 + 5), a = lerp(-1.75, 1.75, (i + 0.5 * (ring % 2) + 0.7 * h) / n), lit = clamp(0.55 - a * 0.4 + 0.25 * h2 - ring * 0.02);
+            tuft(a, r, [215, 180, 150, 130][ring] * (0.7 + 0.7 * h), 36 + 20 * h2, (h - 0.5) * 1.5 + 0.12 * Math.sin(t * 2 + i), csMix(dk, hi, lit * 0.55), csMix(dk, base, lit * 0.5)); } }
+    c.restore();
+    c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = rgr(c, x - 200, y - 380, 20, 520, [[0, 'rgba(255,214,150,0.26)'], [1, 'rgba(255,200,130,0)']]); c.fillRect(0, 1200, W, 800);
+    c.fillStyle = lgr(c, 0, 1740, 0, 1920, [[0, 'rgba(40,20,30,0)'], [1, 'rgba(40,20,30,0.4)']]); c.fillRect(0, 1200, W, 800); c.restore();
 }
 shot(CL.t2, CL.t3, (ctx, u, t, d) => {
     const K = clClockState(t), tk = Math.exp(-Math.max(0, t - K.te) / 0.05) * (t >= 26.69 ? 1 : 0);
@@ -448,7 +460,7 @@ shot(CL.t2, CL.t3, (ctx, u, t, d) => {
     if (tk > 0.02) { const a = K.sec / 60 * TAU, tx = Math.sin(a) * 330, ty = -Math.cos(a) * 330; ctx.strokeStyle = `rgba(232,64,44,${0.8 * tk})`; ctx.lineWidth = 7; ctx.lineCap = 'round'; for (const k of [1, 2]) { ctx.beginPath(); ctx.arc(tx, ty, 26 + k * 30 * (1.4 - tk), a - Math.PI / 2 - 0.7, a - Math.PI / 2 + 0.7); ctx.stroke(); } }
     ctx.restore();
     // his own hair at the bottom of the frame, out of focus: this is where he is looking
-    csSoft(ctx, 'clHairFg', 16, c => dkBackTheo(c, 330 + 30 * u / d, 2090 - 20 * u / d, 1.8, t, { rot: 0.1 }), 0.33);
+    csSoft(ctx, 'clHairFg', 11, c => clHairFg(c, 380 + 26 * u / d, 1930 - 18 * u / d, 1, t), 0.5);
     csShafts(ctx, t, [{ x0: -200, y0: 100, x1: 1200, y1: 1100, w0: 120, w1: 400, a: 0.16, col: '#ffe6a8' }], 1);
     clDust(ctx, t, 0.3); clWhip(ctx, u, 1);
 }, { post: { bloom: t => 0.06 + 0.08 * pulseAt([26.691, 27.132], t, 0.08), grade: 'rgba(255,214,150,0.08)', vig: 0.75, grain: 0.045 } });
@@ -460,53 +472,59 @@ function clPress(t) {   // thumb press 0..1 (a small lift before each click, the
         c += v < -0.035 ? -0.3 * Math.sin(span(v, -0.1, -0.035) * Math.PI / 2) : v < 0 ? lerp(-0.3, 1, easeIn(span(v, -0.035, 0), 1.6)) : v < 0.06 ? 1 : 1 - backOut(span(v, 0.06, 0.2), 2.2); }
     return c;
 }
-// a fist holding a click pen upright, seen from the back of the hand; the forearm leaves to +x. Local units ~ px at s = 1.
+// a hand wrapped round a click pen held upright, seen from the back of the hand; the forearm leaves to +x. Local units ~ px at s = 1.
+// Fingers of different lengths fold away round the barrel; the thumb arches over the top and presses the clicker (c = press).
 function clPenFist(ctx, x, y, s, S, c, tipOut, o = {}) {
-    const cp = clamp(c), ink = CS_INK, lw = 5.5; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    const sk = (x0, y0, x1, y1) => lgr(ctx, x0, y0, x1, y1, [[0, S.light], [0.5, S.base], [1, csMix(S.base, S.dark, 0.36)]]);
+    const cp = clamp(c), ink = CS_INK, lw = 5.5, O = CS_OUTFIT[o.outfit || 'clRed']; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-0.05 + 0.012 * cp); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const sk = (x0, y0, x1, y1) => lgr(ctx, x0, y0, x1, y1, [[0, S.light], [0.5, S.base], [1, csMix(S.base, S.dark, 0.4)]]);
     const blob = (f, fill) => { ctx.beginPath(); f(); ctx.closePath(); ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke(); ctx.fillStyle = fill; ctx.fill(); };
+    const metal = () => lgr(ctx, -12, 0, 12, 0, [[0, '#f4f6fa'], [0.5, '#c0c8d4'], [1, '#7a8494']]);
     // --- the pen (behind everything): barrel, clip, the clicker under the thumb, the nib below the little finger
     const px = -34, top = -92, cy = -138 + 15 * cp;
     ctx.save(); ctx.translate(px, 0);
-    blob(() => { ctx.roundRect(-6.5, cy, 13, 40, 4); }, lgr(ctx, -7, 0, 7, 0, [[0, '#f4f6fa'], [0.5, '#c0c8d4'], [1, '#7a8494']]));
+    blob(() => { ctx.roundRect(-6.5, cy, 13, 40, 4); }, metal());
     blob(() => { ctx.roundRect(-12, top - 22, 24, 250, 6); }, lgr(ctx, -12, 0, 12, 0, [[0, '#6ab0ff'], [0.35, '#2a74e0'], [1, '#143a8a']]));
     ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(-7, top - 16, 4, 236);
-    blob(() => { ctx.roundRect(-12, top - 22, 24, 16, 3); }, lgr(ctx, -12, 0, 12, 0, [[0, '#f4f6fa'], [0.5, '#c0c8d4'], [1, '#7a8494']]));
+    blob(() => { ctx.roundRect(-12, top - 22, 24, 16, 3); }, metal());
     blob(() => { ctx.roundRect(10, top - 18, 9, 78, 3); }, '#c0c8d4');                                                       // clip
-    blob(() => { ctx.moveTo(-12, 128); ctx.lineTo(12, 128); ctx.lineTo(5, 168); ctx.lineTo(-5, 168); }, lgr(ctx, -12, 0, 12, 0, [[0, '#f4f6fa'], [0.5, '#c0c8d4'], [1, '#7a8494']]));
+    blob(() => { ctx.moveTo(-12, 128); ctx.lineTo(12, 128); ctx.lineTo(5, 168); ctx.lineTo(-5, 168); }, metal());
     if (tipOut > 0.02) { ctx.strokeStyle = ink; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, 166); ctx.lineTo(0, 166 + 16 * tipOut); ctx.stroke(); ctx.strokeStyle = '#d8dce4'; ctx.lineWidth = 3.4; ctx.stroke(); ctx.fillStyle = '#1a2a6a'; ellipse(ctx, 0, 168 + 16 * tipOut, 2.4, 2.4); ctx.fill(); }
     ctx.restore();
-    // --- thumb, proximal part (rises from behind the hand to the IP joint)
-    const ipx = 8, ipy = -150 + 5 * cp;
-    blob(() => { ctx.moveTo(98, -52); ctx.bezierCurveTo(92, -96, 56, -146, ipx + 10, ipy - 19); ctx.bezierCurveTo(ipx - 8, ipy - 24, ipx - 24, ipy - 4, ipx - 16, ipy + 14); ctx.bezierCurveTo(10, -112, 26, -92, 34, -60); }, sk(20, -160, 90, -60));
-    // --- back of the hand
-    const dors = () => { ctx.moveTo(188, -64); ctx.bezierCurveTo(140, -70, 70, -82, 30, -92); ctx.bezierCurveTo(8, -96, -6, -80, 0, -62); ctx.bezierCurveTo(-12, -50, -12, -32, -2, -22); ctx.bezierCurveTo(-12, -8, -10, 10, 0, 18); ctx.bezierCurveTo(-8, 30, -4, 46, 8, 54); ctx.bezierCurveTo(4, 70, 14, 84, 30, 84); ctx.bezierCurveTo(80, 82, 140, 76, 188, 72); };
-    blob(dors, sk(0, -100, 120, 90));
+    // --- four fingers (little finger first, the index on top): each leaves its knuckle, runs over the barrel and turns under it
+    const q = 3 * cp;   // the grip tightens a touch on the press
+    const F = [[20, 57, -46, 35, 31, 0.05], [6, 22, -72, 42, 37, 0.02], [-2, -20, -84, 45, 39, -0.02], [4, -62, -76, 43, 38, -0.06]];   // knuckle x, y, tip x, w0, w1, fan
+    for (const [kx, ky, tx, w0, w1, fan] of F) { const L = kx - tx + q, ty = ky + Math.sin(fan) * L;
+        tmFinger(ctx, [kx + 22, ky], [kx - L * 0.5, ky + (ty - ky) * 0.3 - 5], [tx - q, ty + 5], w0, w1, { S, flip: 1, lw });
+        ctx.fillStyle = rgr(ctx, tx - q - 6, ty + 8, 1, w1 * 0.62, [[0, csA(S.dark, 0.34)], [1, csA(S.dark, 0)]]); ellipse(ctx, tx - q + 2, ty + 5, w1 * 0.42, w1 * 0.46); ctx.fill();    // the turn under the barrel
+        ctx.fillStyle = csA('#fff6ea', 0.38); ellipse(ctx, kx - L * 0.5, ky + (ty - ky) * 0.4 - w0 * 0.24, L * 0.26, 4.5, fan); ctx.fill(); }
+    // --- thumb: rises behind the hand, bends at the IP joint and lies along the top of the pen, its pad on the clicker
+    const tipx = -46, tipy = -161 + 15 * cp, ipx = 44 - 5 * cp, ipy = -196 + 16 * cp;
+    tmFinger(ctx, [96, -36], [ipx + 22, ipy + 12], [tipx, tipy], 58, 42, { S, flip: 1, nail: 0.9, lw });
+    ctx.strokeStyle = csA(S.dark, 0.4); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ipx - 14, ipy + 34); ctx.quadraticCurveTo(ipx - 6, ipy + 46, ipx - 4, ipy + 60); ctx.stroke();   // the fold inside the bend
+    ctx.fillStyle = csA(S.blush, 0.2 + 0.35 * cp); ellipse(ctx, tipx + 8, tipy + 10, 16, 6); ctx.fill();
+    // --- back of the hand: the knuckle ridge (index highest and proudest), narrowing to the wrist
+    const dors = () => { ctx.moveTo(196, -48); ctx.bezierCurveTo(168, -60, 150, -70, 120, -76); ctx.bezierCurveTo(90, -84, 56, -90, 30, -92);
+        ctx.bezierCurveTo(8, -94, -4, -82, 4, -62); ctx.quadraticCurveTo(6, -44, 0, -38); ctx.bezierCurveTo(-10, -30, -10, -12, 0, -4); ctx.quadraticCurveTo(8, 0, 6, 6);
+        ctx.bezierCurveTo(-2, 14, -2, 30, 8, 36); ctx.quadraticCurveTo(16, 40, 18, 44); ctx.bezierCurveTo(12, 54, 16, 70, 32, 76); ctx.bezierCurveTo(70, 84, 130, 70, 196, 60); };
+    blob(dors, sk(20, -100, 110, 90));
     ctx.save(); ctx.beginPath(); dors(); ctx.closePath(); ctx.clip();
-    ctx.fillStyle = lgr(ctx, 0, 30, 0, 90, [[0, csA(S.dark, 0)], [1, csA(S.dark, 0.3)]]); ctx.fillRect(-20, 20, 220, 80);                 // underside
-    for (const [kx, ky] of [[22, -66], [16, -24], [18, 16], [28, 56]]) { ctx.fillStyle = rgr(ctx, kx, ky, 1, 22, [[0, csA('#fff6ea', 0.75)], [1, csA('#fff6ea', 0)]]); ctx.fillRect(kx - 24, ky - 24, 48, 48); ctx.fillStyle = csA(S.blush, 0.22 + 0.15 * cp); ellipse(ctx, kx + 4, ky + 3, 14, 11); ctx.fill();
-        ctx.strokeStyle = csA(S.dark, 0.12); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(kx + 18, ky); ctx.quadraticCurveTo(100, ky * 0.6, 180, ky * 0.3); ctx.stroke(); }   // tendons
+    ctx.fillStyle = lgr(ctx, 0, 20, 0, 90, [[0, csA(S.dark, 0)], [1, csA(S.dark, 0.34)]]); ctx.fillRect(-20, 10, 240, 90);                 // underside
+    for (const [kx, ky, r] of [[20, -64, 24], [10, -20, 25], [18, 22, 22], [32, 58, 18]]) { ctx.fillStyle = rgr(ctx, kx, ky - 3, 1, r, [[0, csA('#fff2e2', 0.6)], [1, csA('#fff2e2', 0)]]); ctx.fillRect(kx - r, ky - r, 2 * r, 2 * r); ctx.fillStyle = csA(S.blush, 0.2 + 0.14 * cp); ellipse(ctx, kx + 5, ky + 4, r * 0.55, r * 0.42); ctx.fill();
+        ctx.strokeStyle = csA(S.dark, 0.13); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(kx + 20, ky + 1); ctx.quadraticCurveTo(110, ky * 0.55, 190, ky * 0.25 + 4); ctx.stroke(); }   // tendons fanning to the wrist
+    ctx.fillStyle = rgr(ctx, 168, -50, 1, 26, [[0, csA('#fff2e2', 0.5)], [1, csA('#fff2e2', 0)]]); ctx.fillRect(140, -78, 56, 56);        // the wrist bone
+    ctx.strokeStyle = csA(S.dark, 0.25); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(150, -62); ctx.quadraticCurveTo(142, 0, 152, 62); ctx.stroke();   // the wrist crease (the hand is cocked up a little)
     ctx.restore();
-    // --- four fingers: the first phalanx of each runs away from the knuckle and tucks round the barrel
-    const F = [[-62, 40, -74], [-22, 42, -84], [18, 40, -80], [54, 34, -64]];
-    for (let i = 3; i >= 0; i--) { const [fy, fh, fx] = F[i], q = 1 + 0.04 * cp, x1 = fx * q;
-        blob(() => { ctx.moveTo(14, fy - fh / 2 + 2); ctx.bezierCurveTo(-10, fy - fh / 2 - 3, x1 + 26, fy - fh / 2 - 1, x1 + 12, fy - fh / 2 + 2); ctx.bezierCurveTo(x1 - 8, fy - fh / 2 + 6, x1 - 8, fy + fh / 2 - 6, x1 + 12, fy + fh / 2 - 2); ctx.bezierCurveTo(x1 + 26, fy + fh / 2 + 1, -10, fy + fh / 2 + 3, 14, fy + fh / 2 - 2); }, sk(x1, fy - fh / 2, 10, fy + fh / 2));
-        ctx.save(); ctx.beginPath(); ctx.rect(x1 - 12, fy - fh / 2, 100, fh); ctx.clip();
-        ctx.fillStyle = lgr(ctx, x1 - 8, 0, x1 + 26, 0, [[0, csA(S.dark, 0.42)], [1, csA(S.dark, 0)]]); ctx.fillRect(x1 - 10, fy - fh / 2 + 3, 40, fh - 6);      // the finger turning under
-        ctx.fillStyle = csA('#fff6ea', 0.4); ellipse(ctx, x1 + 44, fy - fh * 0.2, 22, 6); ctx.fill(); ctx.restore();
-        ctx.strokeStyle = csA(S.dark, 0.4); ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(x1 + 24, fy - fh * 0.3); ctx.quadraticCurveTo(x1 + 20, fy, x1 + 24, fy + fh * 0.3); ctx.stroke(); }   // PIP crease
-    // --- thumb, distal part: bends at the IP joint and presses the clicker with its pad
-    ctx.save(); ctx.translate(ipx, ipy); ctx.rotate(-0.1 + 0.22 * cp);
-    blob(() => { ctx.moveTo(8, -19); ctx.bezierCurveTo(-18, -24, -50, -20, -62, -6); ctx.bezierCurveTo(-70, 6, -60, 17, -44, 16); ctx.bezierCurveTo(-28, 15, -8, 18, 6, 15); ctx.bezierCurveTo(18, 8, 18, -12, 8, -19); }, sk(-30, -24, -20, 18));
-    ctx.beginPath(); ctx.moveTo(-58, -9); ctx.bezierCurveTo(-50, -19, -32, -21, -22, -19); ctx.bezierCurveTo(-20, -13, -22, -8, -26, -5); ctx.bezierCurveTo(-38, -3, -52, -3, -58, -9); ctx.closePath(); ctx.fillStyle = cp > 0.5 ? '#fff0ea' : '#f9dcd0'; ctx.fill(); ctx.strokeStyle = csA(S.dark, 0.55); ctx.lineWidth = 1.6; ctx.stroke();   // nail (blanches on the press)
-    ctx.fillStyle = 'rgba(255,255,255,0.6)'; ellipse(ctx, -42, -13, 9, 2.4, -0.1); ctx.fill();
-    ctx.strokeStyle = csA(S.dark, 0.36); ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(2, -16); ctx.quadraticCurveTo(-3, -4, 1, 10); ctx.moveTo(7, -14); ctx.quadraticCurveTo(3, -3, 6, 8); ctx.stroke();   // IP creases
-    ctx.fillStyle = csA(S.blush, 0.25 + 0.3 * cp); ellipse(ctx, -46, 8, 14, 6); ctx.fill();
+    // --- the sleeve: her knit, a ribbed cuff, the forearm dropping away to the desk edge
+    ctx.save(); ctx.translate(184, 4); ctx.rotate(0.13);
+    blob(() => { ctx.moveTo(18, -76); ctx.bezierCurveTo(120, -96, 220, -108, 380, -104); ctx.lineTo(380, 128); ctx.bezierCurveTo(220, 116, 120, 100, 18, 82); }, lgr(ctx, 0, -100, 0, 120, [[0, O.hi], [0.4, O.c], [1, O.d]]));
+    ctx.strokeStyle = csA(O.d, 0.45); ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(86 + i * 62, -88 - i * 3); ctx.quadraticCurveTo(100 + i * 62, 0, 80 + i * 62, 96 + i * 4); ctx.stroke(); }
+    blob(() => { ctx.moveTo(4, -58); ctx.bezierCurveTo(16, -72, 40, -74, 46, -62); ctx.bezierCurveTo(54, -20, 54, 30, 46, 72); ctx.bezierCurveTo(40, 82, 14, 80, 4, 66); ctx.bezierCurveTo(-4, 30, -4, -20, 4, -58); }, lgr(ctx, 0, -70, 0, 80, [[0, csMix(O.hi, '#ffffff', 0.25)], [0.45, O.c], [1, O.d]]));
+    ctx.strokeStyle = csA(O.d, 0.55); ctx.lineWidth = 2; for (let i = 0; i < 8; i++) { const yy = -50 + i * 16; ctx.beginPath(); ctx.moveTo(6, yy); ctx.quadraticCurveTo(26, yy + 3, 46, yy); ctx.stroke(); }
     ctx.restore();
     ctx.restore();
 }
 shot(CL.t3, CL.t4, (ctx, u, t, d) => {
-    const c = clPress(t), cp = clamp(c), hit = pulseAt(CL_PEN, t, 0.07), ding = pulseAt([27.794], t, 0.5) * (t >= 27.794 ? 1 : 0), S = CL_SK.fair;
+    const c = clPress(t), cp = clamp(c), hit = pulseAt(CL_PEN, t, 0.07), ding = pulseAt([27.794], t, 0.5) * (t >= 27.794 ? 1 : 0), S = CL_SK.brown;
     const z = (1 + 0.06 * u / d) * (1 + 0.035 * hit), cx = 470, cy = 930, sl = lerp(260, 0, easeOut(span(u, 0, 0.16), 3));
     // the room behind, far out of focus; a phone lights up under a desk on the ding
     ctx.save(); ctx.translate(540 - sl * 0.3, 960); ctx.scale(2.1, 2.1); ctx.translate(-540, -520); ctx.filter = 'blur(6px) brightness(0.8) saturate(0.9)'; ctx.drawImage(clBackWall(), -160, -40); ctx.restore();
@@ -519,17 +537,11 @@ shot(CL.t3, CL.t4, (ctx, u, t, d) => {
     ctx.save(); ctx.filter = 'blur(2.5px)'; ctx.fillStyle = '#fffaf0'; ctx.transform(1, 0, -0.5, 0.5, 300, 1440); ctx.fillRect(-200, 0, 760, 700); ctx.strokeStyle = 'rgba(90,140,200,0.5)'; ctx.lineWidth = 4; for (let i = 1; i < 9; i++) { ctx.beginPath(); ctx.moveTo(-170, i * 74); ctx.lineTo(520, i * 74); ctx.stroke(); } ctx.restore();
     const g = 2.3, fx = 470, fy = 930 + 5 * cp;
     adShadow(ctx, fx + 110, 1392, 330, 46, 0.4);
-    // sleeve: yellow knit with a ribbed cuff, the forearm resting toward the right edge
-    ctx.save(); ctx.translate(fx, fy); ctx.scale(g, g); ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(196, -78); ctx.bezierCurveTo(300, -92, 380, -100, 520, -96); ctx.lineTo(520, 120); ctx.bezierCurveTo(380, 110, 300, 96, 196, 86); ctx.closePath(); ctx.strokeStyle = CS_INK; ctx.lineWidth = 5.5; ctx.stroke(); ctx.fillStyle = lgr(ctx, 0, -100, 0, 120, [[0, '#ffe59a'], [0.4, '#f0c048'], [1, '#a87a1c']]); ctx.fill();
-    ctx.strokeStyle = 'rgba(150,100,20,0.35)'; ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(250 + i * 60, -84); ctx.quadraticCurveTo(262 + i * 60, 0, 244 + i * 60, 94); ctx.stroke(); }
-    ctx.beginPath(); ctx.roundRect(172, -76, 46, 160, 14); ctx.strokeStyle = CS_INK; ctx.lineWidth = 5.5; ctx.stroke(); ctx.fillStyle = lgr(ctx, 0, -76, 0, 84, [[0, '#fff0b8'], [0.4, '#e8b43c'], [1, '#96680c']]); ctx.fill(); ctx.strokeStyle = 'rgba(150,100,20,0.5)'; ctx.lineWidth = 2; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(176, -62 + i * 16.5); ctx.lineTo(214, -62 + i * 16.5); ctx.stroke(); }
-    ctx.restore();
     const tipOut = t < CL_PEN[0] ? 0 : t < CL_PEN[1] ? easeOut(span(t, CL_PEN[0], CL_PEN[0] + 0.05), 2) : 1 - easeOut(span(t, CL_PEN[1], CL_PEN[1] + 0.05), 2);
     csAlphaGroup(ctx, 'clPenH', 1, c2 => { clPenFist(c2, fx, fy, g, S, c, tipOut);
         c2.save(); c2.globalCompositeOperation = 'source-atop'; c2.fillStyle = lgr(c2, 900, 0, 300, 0, [[0, 'rgba(255,214,140,0.22)'], [1, 'rgba(255,214,140,0)']]); c2.fillRect(0, 0, W, H); c2.fillStyle = lgr(c2, 0, 1000, 0, 1350, [[0, 'rgba(90,50,60,0)'], [1, 'rgba(90,50,60,0.28)']]); c2.fillRect(0, 0, W, H); c2.restore(); }, 'blur(0px)');
     // click: three short lines thrown from the clicker
-    if (hit > 0.03) { const kx = fx + (-34) * g, ky = fy + (-150) * g; ctx.strokeStyle = `rgba(255,255,255,${hit})`; ctx.lineWidth = 9; ctx.lineCap = 'round'; for (const a of [-2.5, -1.9, -1.2, -0.6]) { const r0 = 70 + 90 * (1 - hit), r1 = r0 + 50; ctx.beginPath(); ctx.moveTo(kx - 40 + Math.cos(a) * r0, ky + Math.sin(a) * r0); ctx.lineTo(kx - 40 + Math.cos(a) * r1, ky + Math.sin(a) * r1); ctx.stroke(); } }
+    if (hit > 0.03) { const kx = fx + (-34) * g, ky = fy + (-166) * g; ctx.strokeStyle = `rgba(255,255,255,${hit})`; ctx.lineWidth = 9; ctx.lineCap = 'round'; for (const a of [-2.5, -1.9, -1.2, -0.6]) { const r0 = 70 + 90 * (1 - hit), r1 = r0 + 50; ctx.beginPath(); ctx.moveTo(kx - 40 + Math.cos(a) * r0, ky + Math.sin(a) * r0); ctx.lineTo(kx - 40 + Math.cos(a) * r1, ky + Math.sin(a) * r1); ctx.stroke(); } }
     ctx.restore();
     csShafts(ctx, t, [{ x0: 1300, y0: 0, x1: 0, y1: 1200, w0: 140, w1: 420, a: 0.14, col: '#ffe6a8' }], 1);
     clDust(ctx, t, 0.25); clWhip(ctx, u, -1);
@@ -777,9 +789,10 @@ shot(CL.t7, CL.b, (ctx, u, t, d) => {
     // his hand and pencil: the last stroke of the flame, then it lifts away and hovers (he is watching it now)
     { const fl0 = toS(N.p0[0] - hx * 96 + 8 * Math.sin(drawK * 9), N.p0[1] - hy * 96), away = easeInOut(span(t, 30.6, 30.95), 2), lift = Math.sin(clamp(away) * Math.PI / 2);
         const tipx = fl0[0] + 230 * away + 14 * Math.sin(drawK * 19) * (1 - away), tipy = fl0[1] + 330 * away - 20 * lift, hs = 1.32 * (1 + 0.06 * lift), rot = -0.62 + 0.14 * away + 0.03 * Math.sin(drawK * 16) * (1 - away);
-        const cr = Math.cos(rot), sr = Math.sin(rot), Hx = tipx - (cr * -50 * hs - sr * -92 * hs), Hy = tipy - (sr * -50 * hs + cr * -92 * hs);
-        adShadow(ctx, Hx + 30 + 40 * lift, Hy + 120 + 50 * lift, 250, 150, 0.3 - 0.1 * lift, rot);
-        csPenHand(ctx, { x: Hx, y: Hy, s: hs, rot, skin: CS_SKIN.theo, cuff: '#4d918c', armLen: 520, cuffLen: 420, lx: 0.6, grips: [0.44, 0.72, 0.9, 1.0], tcurl: 1.1, tang: 0.34, spread: -0.2 }, { col: '#f2b632', hi: '#ffe08a' }); }
+        const pa = 0.72 + rot + 0.62, ps = 1.0 * (1 + 0.06 * lift), wrp = tmPenWrist(tipx, tipy, ps, pa);
+        csAlphaGroup(ctx, 'clT8h', 1, c => { tmPenHand(c, tipx, tipy, ps, pa, { lift, squeeze: 2 * (1 - away) * Math.abs(Math.sin(drawK * 19)), col: '#f2b632' });
+            dkSleeve(c, wrp[0] + 430, wrp[1] + 660, wrp[0] - 4, wrp[1] - 6, 280, 136, { bend: 26 });
+            c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = lgr(c, 0, 1100, 0, 1920, [[0, 'rgba(60,40,60,0)'], [1, 'rgba(60,40,60,0.22)']]); c.fillRect(0, 0, W, H); c.restore(); }, 'blur(0px)'); }
     ctx.restore();
     // warm window light across the desk; the frame darkens to the doodle as it takes him
     csShafts(ctx, t, [{ x0: 1300, y0: -100, x1: 0, y1: 1500, w0: 160, w1: 520, a: 0.14 * (1 - glow), col: '#ffe6a8' }], 1);
