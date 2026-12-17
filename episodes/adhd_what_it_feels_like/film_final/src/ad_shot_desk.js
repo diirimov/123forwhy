@@ -306,7 +306,7 @@ function dkWorldA(ctx, t, k) {
         const wx = lerp(486, 508, toPad) + Math.sin(t * 1.4) * 2.5, wy = lerp(962, 1012, toPad) - hop * 5 - scr * 12, hrot = lerp(0.26, 0.34, toPad) + hop * 0.02;
         ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = rgr(ctx, wx + 44, wy - 66, 6, 86, [[0, 'rgba(30,34,60,0.42)'], [1, 'rgba(30,34,60,0)']]); ctx.fillRect(wx - 60, wy - 170, 220, 220); ctx.restore();
         dkSleeve(ctx, 150, 1760 - 30 * lean, wx - 6, wy + 16, 250, 84, { bend: -30, lit: 1, glow: sc, glowK: 0.25 * on });
-        adHandOpen(ctx, wx, wy, 0.8, hrot, { curl: [0.22 + 0.2 * pr[0], 0.2 + 0.2 * pr[1], 0.24 + 0.2 * pr[2], 0.3 + 0.2 * pr[3]], press: pr, spread: lerp(0.55, 0.35, toPad), thumb: 0.6 });
+        adHandOpen(ctx, wx, wy, 0.8, hrot, { curl: [0.4 + 0.22 * pr[0], 0.44 + 0.22 * pr[1], 0.48 + 0.22 * pr[2], 0.54 + 0.22 * pr[3]], press: pr, spread: lerp(0.32, 0.2, toPad), thumb: 0.42, thumbCurl: 0.35 });
         dkBackTheo(ctx, hx, hy, hs, t, { rim: sc, rimK: on * (0.65 + 0.35 * sk), rot: -0.02 + 0.03 * lean + Math.sin(t * 1.1) * 0.006, lag: Math.sin(t * 1.7) * 0.2 });
         // right hand: fist round the brush, resting at the desk's edge, forgotten
         const fx = 936 + Math.sin(t * 1.2) * 3, fy = 1230 + Math.cos(t * 1.5) * 4, fr = -0.5, fs = 1.2;
@@ -401,10 +401,10 @@ function adFrontClose(ctx, t, x, y, s, ex, o = {}) {
     csAlphaGroup(ctx, 'adFC', 1, c => {
         c.save(); B.apply(c);
         window.AD_REFL = dkRefl(t, o.refl ?? 1);
-        csFig(c, x, y, s, CS_PERS.theo, ex, CS_LT.screen, t, Object.assign({ outfit: 'hoodie', t }, o.fig || {}));
+        const fo = Object.assign({ outfit: 'hoodie', t }, o.fig || {});
+        csFig(c, x, y, s, CS_PERS.theo, ex, CS_LT.screen, t, fo);
         window.AD_REFL = null;
-        for (const A of (o.fig && o.fig.deferred) || []) csArm(c, A);
-        if (o.fig) o.fig.deferred = [];
+        for (const A of fo.deferred || []) csArm(c, A);
         if (o.mid) o.mid(c);
         c.restore();
         // light that lands only on him: the screen from below (it moves as the page moves), the lamp on his far cheek

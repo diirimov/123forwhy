@@ -78,7 +78,7 @@ shot(EN.a, EN.b, (ctx, u, t) => {
     layer(ctx, cam, 1, () => {
         csAlphaGroup(ctx, 'hkFig', 1, c => {
             window.AD_REFL = hkRefl(0);
-            c.save(); B.apply(c); csFig(c, HK.x, HK.y, HK.s, CS_PERS.theo, ex, CS_LT.amber, t, { outfit: 'hoodie', t }); c.restore();
+            c.save(); B.apply(c); csFig(c, HK.x, HK.y, HK.s, CS_PERS.theo, ex, CS_LT.amber, tl, { outfit: 'hoodie', t: tl });   // tl: hair and cloth arrive in the opening's phase c.restore();
             window.AD_REFL = null;
             c.save(); c.globalCompositeOperation = 'source-atop';
             P.forEach((p, i) => { const k = 0.085 * p.alpha * (1 + 0.6 * pulse(BM.t[EN_INST[i]], t, 0.16)) * clamp(0.6 + 0.5 * p.z, 0.25, 1.2); if (k < 0.004) return; c.fillStyle = rgr(c, p.x, p.y, 30, 600, [[0, col(HK_GC[i], k)], [1, col(HK_GC[i], 0)]]); c.fillRect(p.x - 600, p.y - 600, 1200, 1200); });
@@ -88,4 +88,8 @@ shot(EN.a, EN.b, (ctx, u, t) => {
     layer(ctx, cam, 1.12, () => { order.forEach(i => { if (P[i].z >= 0 && P[i].z < 0.6) enThought(ctx, i, t, P[i]); }); });
     layer(ctx, cam, 1.25, () => { order.forEach(i => { if (P[i].z >= 0.6) enThought(ctx, i, t, P[i]); }); });
     layer(ctx, cam, 1.5, () => csBokeh(ctx, tl, { x: -100, y: 1250, w: W + 200, h: 700, n: 9, r: 90, a: 0.16, cols: ['#ffc878', '#7fe0e8', '#ffb45a'], seed: 21 }));
+    // the loop: over the last half second the picture settles exactly onto the film's first frame (drawn by shot 1 itself)
+    const sp = smoother(span(t, 61.45, 61.985));
+    if (sp > 0.001) { if (!EN.c0) EN.c0 = mkCanvas(W, H); const cc = EN.c0.getContext('2d'); csReset(cc); cc.save(); SHOTS[0].fn(cc, 0, 0, SHOTS[0].b - SHOTS[0].a); cc.restore(); csReset(cc);
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = sp; ctx.drawImage(EN.c0, 0, 0); ctx.restore(); }
 }, { post: { bloom: t => 0.3 + 0.1 * pulse(BM.kicks, t, 0.18), grade: 'rgba(255,186,120,0.10)', vig: 0.62, grain: 0.05 } });
