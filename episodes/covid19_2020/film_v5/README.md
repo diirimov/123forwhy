@@ -77,7 +77,23 @@ could smell again." (1.62 s), and the fast-cut captions V4 already had.
 
 ## QC
 
-QC_TABLE_PLACEHOLDER
+Measured on the delivered file `../COVID19_THE_YEAR_THE_WORLD_STOPPED_V2_FINAL_1080P60.mp4` (2026-12-18):
+
+| Check | Result |
+|---|---|
+| Video | H.264 High, 1080×1920, yuv420p, `r_frame_rate` 60/1, **3600 frames counted** (`-count_frames`), 9.8 Mb/s |
+| Duration | 60.000 s (= the soundtrack, 3600 / 60) |
+| Audio | AAC 48 kHz stereo, 321 kb/s |
+| Loudness after AAC | **−14.1 LUFS** integrated, true peak **−1.4 dBFS**, LRA 1.1 LU |
+| Size | 75,972,706 bytes (76.0 MB, under the 100 MB limit) |
+| `blackdetect` (0.1 s, pix_th 0.05) | no black segments |
+| Stale segments | one encoded frame per render segment (3.0, 10.0, 18.0, 25.5, 33.5, 41.0, 46.0, 53.5 s) compared with a fresh lossless still: PSNR 36.2–37.2 dB in all eight, the same in every segment (film grain + CRF 19), so every segment is the current source |
+| Encoded contact sheet | 240 frames from the MP4 (every 0.25 s) reviewed: every V5 shot is present at its time, captions in place, no missing hands, no disconnected limbs, no layer errors |
+| Picture QC before render | 120 captioned stills (every 0.5 s) + close stills of every changed shot; one extra fix found and made (S20 cough, 21.6–23.0 s) |
+| Music | `music/full_v2/` = the locked V1 master with the percussion dip 43.45–47.26 s only; identical to V1 outside it (see its README) |
+| Film mix | bit-identical to the V2 music WAV from 3.389 s on (outside the narration duck); grit median −25.8 dB |
+| Captions | 17 captions; `subtitle_report.js` flags the same short ones as V4 ("Mom!" 1.4 s by design) plus "She could smell again." at 1.62 s (13.6 chars/s) |
+| Comparison | `../comparison_v5/` (13 V4 → V5 pairs at the fixed moments) and `../COMPARISON_V5.jpg` (overview) |
 
 ## Known weak spots (honest list)
 
