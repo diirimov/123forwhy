@@ -55,11 +55,33 @@ knit runs from the body into the sleeve. The seam line is fainter.
 
 ## QC
 
-QC_TABLE
+Measured on the encoded `COVID19_V3_OPENING_PREVIEW_15S_1080P60.mp4` (ffprobe, `tools/qc.sh`, ebur128):
+
+| Check | Result |
+|---|---|
+| Video | H.264 High (level 4.2), yuv420p, progressive, **1080×1920**, `r_frame_rate` **60/1** (native 60 fps CFR), **924 frames** (decoded and counted), 15.400 s |
+| Audio | AAC LC 320k, **48 kHz** stereo (the V1/V2 preview mix, unchanged) |
+| Loudness after AAC | −14.5 LUFS integrated, peak −3.1 dBFS |
+| Black frames (≥ 0.1 s) | none |
+| Size | 19.9 MB |
+| Stale-segment check | contact sheet of the encoded file matches the stills; encoded frames vs lossless renders at 0.55 / 7.45 / 9.35 / 10.25 / 13.30 s: PSNR 36.2–38.5 dB |
+| Regressions | pixel comparison of lossless stills against V2: S01 (0.55 s), S04 (2.85 s) and S13 (13.30, 13.50 s) are identical. S09, S12 and S14 differ in at most 14 pixels (the feathered armhole seam). S08a before the hug (7.95, 8.55 s) differs only across the shoulders (the seam) |
 
 ## Known weak spots (honest list)
 
-WEAK_SPOTS
+- **Café at the clink:** the arms now read as arms in front of the bodies (top-lit, with a cast shadow), but they
+  are still raised across the body, as in V2. Restaging the toast with the arms nearer each other was not tried.
+- **Maya's arm in the close-up** is foreshortened (it reaches forward to Lily), so the sleeve from her shoulder to
+  the cuff is short on screen.
+- **The hand's arrival (9.12–9.22 s, about 6 frames):** the hand rises behind Lily's head and turns over onto it.
+  In single frames of that turn it hangs in the air above her hair; at speed it is one quick motion.
+- **Shoulders:** with the seam feathered, the change of rib direction between body and sleeve is soft, but still
+  visible on the cardigan.
+- **Unchanged from V2:** in the S08a wide shot, Maya's pan arm is a long sleeve that changes shape little, and the
+  pan hand is a closed fist.
+- **What I checked, and what I can't:** every changed shot frame by frame as lossless stills (the hug at 0.03–0.05 s
+  steps through the arrival), and the encoded file as a contact sheet and against the stills. I cannot watch the motion
+  in real time or hear the audio.
 
 ## Rebuild
 
