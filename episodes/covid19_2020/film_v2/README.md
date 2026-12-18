@@ -83,7 +83,14 @@ The V2 cast is opted in per character with `P.v2`. `cvReshot(a, b, fn)` in `src/
 
 Measured on the encoded `COVID19_V2_OPENING_PREVIEW_15S_1080P60.mp4` (ffprobe, `tools/qc.sh`, ebur128):
 
-QC_TABLE
+| Check | Result |
+|---|---|
+| Video | H.264 High (level 4.2), yuv420p, progressive, **1080×1920**, `r_frame_rate` **60/1** (native 60 fps CFR), **924 frames** (decoded and counted), 15.400 s |
+| Audio | AAC LC 320k, **48 kHz** stereo (the V1 preview mix, unchanged) |
+| Loudness after AAC | −14.5 LUFS integrated, peak −3.1 dBFS, LRA 1.9 LU |
+| Black frames (≥ 0.1 s) | none |
+| Size | 20.0 MB |
+| Stale-segment check | contact sheet of the encoded file matches the stills; encoded frames vs lossless renders at 0.55 / 7.05 / 9.55 / 13.30 s: PSNR 36–38 dB |
 
 ## Known weak spots (honest list)
 
