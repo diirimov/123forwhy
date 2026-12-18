@@ -1,7 +1,6 @@
 # COVID-19: The Year the World Stopped (2020)
 
-Status: **music phase 1, three 15 s hook previews delivered, awaiting the user's choice** (2026-12-17).
-No full soundtrack and no animation until a version is selected.
+Status: **hook 01 LOCKDOWN GROOVE approved 2026-12-18; full soundtrack and 15 s opening preview in production.**
 
 - `music/hooks/`: the three previews, their source, cue/beat JSON, QA report and README (study findings,
   per-version breakdown, measurements, rebuild commands).
