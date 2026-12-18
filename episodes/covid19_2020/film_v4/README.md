@@ -93,7 +93,35 @@ fast cuts ("Pneumonia set in.", "Only a screen between them.", "She could smell 
 
 ## QC
 
-QC_PLACEHOLDER
+Measured on the encoded `../COVID19_THE_YEAR_THE_WORLD_STOPPED_FINAL_1080P60.mp4` (ffprobe, `tools/qc.sh`, ebur128):
+
+| Check | Result |
+|---|---|
+| Video | H.264 High (level 4.2), yuv420p, **1080×1920**, `r_frame_rate` **60/1** (native 60 fps CFR), **3600 frames**, 60.000 s |
+| Audio | AAC LC 320k, **48 kHz** stereo, 60.000 s; mix before AAC −14.05 LUFS, true peak −1.48 dBTP |
+| Loudness after AAC | **−14.0 LUFS** integrated, peak **−1.5 dBFS** |
+| Black frames (≥ 0.1 s) | none |
+| Size | 75.3 MB |
+| Stale-segment check | one encoded frame per render segment (5.0, 12.0, 20.5, 27.0, 35.0, 42.0, 50.0, 58.5 s) against a fresh lossless render: PSNR 34.9–37.7 dB |
+| Frame review | contact sheets of the **encoded** file at every 0.25 s (240 frames), plus lossless stills of every new shot, every caption and the end title, reviewed and fixed during the build (the reunion went through three rounds: the door hand, the running arm, the palm framing, the embrace rebuilt over the shoulder) |
+| Captions | `SUBTITLE_TIMING_REPORT.md`: 17 captions, no overlaps, none changes on a cut frame |
+| Audio checks | grit median −25.7 dB on the film mix; every SFX window ≥ 11.7 LU under the music (median 21.8) |
+
+## Known weak spots (honest list)
+
+- **What I checked, and what I can't:** single frames and contact sheets only. I cannot watch the motion in real time
+  or hear the mix, so timing feel, the SFX levels on a phone speaker and the loop seam are untested by ear.
+- **S38 (Lily runs, 51.6–52.3 s):** her reaching hand comes up in front of her chest, palm out. In a single frame it
+  can read as a raised hand rather than a forward reach; the run itself is a bob, a scale-up and a slight blur, not a
+  full running body.
+- **S40a (the embrace over Maya's shoulder):** Maya's hair from behind is fairly straight and even (her front view
+  has soft waves), and Lily's hand that rests on the coat hangs rather loosely.
+- **S41 (the smell returns)** reuses the S21 framing on purpose (the rhyme), so the first frames of the shot match the
+  loss-of-smell shot before she lifts the cup.
+- **S42a (the café shutter going up)** is a short, plain shot: the café behind the shutter is still empty.
+- **Caption lengths:** "Mom!" is on screen 1.4 s, and three captions on fast cuts run 1.9–2.1 s (house minimum 2.1 s).
+- **The loop:** the last half second dims to night and the SFX fades into the opening's rain, but the cut from the
+  dimmed street to the masked woman of frame 0 is a hard cut, not a match.
 
 ## Rebuild
 
