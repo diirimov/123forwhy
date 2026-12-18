@@ -92,7 +92,7 @@ function cvGlobe(ctx, t, o = {}) {
 // ---------------------------------------------------------------- the school gate
 function cvSchool(ctx, t, o = {}) {
     const C = cvCam({ f: 1300, hy: 760, Y: 1.2, X: o.camX ?? 0 }), M = { sun: '#dfe6ee', lit: 0.85, shade: '#5a6478', sky: ['#8e9cae', '#b4bec8', '#d4d6d6'], lamps: 0 };
-    cvSky(ctx, CV_MOOD.empty, t, -100, 900, 7);
+    cvSky(ctx, o.open ? CV_MOOD.day : CV_MOOD.empty, t, -100, 900, 7);
     // the school: a two-storey brick block with tall windows (paper cut-outs in them) and a covered entrance
     const Zs = 26; ctx.fillStyle = col('#a8644c'); cvFaceQ(ctx, C, Zs, -16, 16, 0, 9.5); ctx.fill();
     ctx.fillStyle = col('#8a4e3c'); cvFaceQ(ctx, C, Zs, -16, 16, 9.2, 9.8); ctx.fill(); ctx.fillStyle = col('#e8e0d0'); cvFaceQ(ctx, C, Zs, -16, 16, 4.3, 4.6); ctx.fill();
@@ -116,13 +116,15 @@ function cvSchool(ctx, t, o = {}) {
     // the fence and the gate in the foreground: green railings, the two gate leaves chained and padlocked
     const Zf = 4.2, rail = '#2f5a4a'; ctx.fillStyle = col(rail);
     const rp = (x) => { const a = cvP(C, x, 2.0, Zf), b = cvP(C, x, 0, Zf), s = C.f / Zf; ctx.fillRect(a[0] - s * 0.025, a[1], s * 0.05, b[1] - a[1]); ctx.beginPath(); ctx.moveTo(a[0] - s * 0.05, a[1] + s * 0.02); ctx.lineTo(a[0], a[1] - s * 0.08); ctx.lineTo(a[0] + s * 0.05, a[1] + s * 0.02); ctx.fill(); };
-    for (let x = -4.5; x <= 4.5; x += 0.14) rp(x);
-    for (const y of [0.15, 1.85]) { cvFaceQ(ctx, C, Zf, -4.6, 4.6, y, y + 0.06); ctx.fill(); }
+    for (let x = -4.5; x <= 4.5; x += 0.14) if (!o.open || Math.abs(x) > 1.25) rp(x);
+    for (const y of [0.15, 1.85]) { if (o.open) { cvFaceQ(ctx, C, Zf, -4.6, -1.25, y, y + 0.06); ctx.fill(); cvFaceQ(ctx, C, Zf, 1.25, 4.6, y, y + 0.06); ctx.fill(); } else { cvFaceQ(ctx, C, Zf, -4.6, 4.6, y, y + 0.06); ctx.fill(); } }
+    if (o.open) for (const sd of [-1, 1]) { const sw = o.open; for (let k = 0; k <= 8; k++) { const u = k / 8, X = sd * lerp(1.25, 1.25 - 0.25 * sw, u), Z = Zf + u * 1.2 * sw, a = cvP(C, X, 2.0, Z), b = cvP(C, X, 0, Z), s2 = C.f / Z; ctx.fillRect(a[0] - s2 * 0.022, a[1], s2 * 0.044, b[1] - a[1]); }
+        for (const y of [0.15, 1.85]) { const a = cvP(C, sd * 1.25, y, Zf), b = cvP(C, sd * (1.25 - 0.25 * sw), y, Zf + 1.2 * sw), s2 = C.f / Zf; ctx.strokeStyle = col(rail); ctx.lineWidth = s2 * 0.05; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); } }
     // the chain and padlock across the middle
-    { const p = cvP(C, 0, 1.05, Zf - 0.05), s = C.f / Zf; ctx.strokeStyle = '#8a8e94'; ctx.lineWidth = s * 0.018; for (let k = -6; k <= 6; k++) { ctx.beginPath(); ctx.ellipse(p[0] + k * s * 0.06, p[1] + Math.abs(k) * s * 0.004 + Math.sin(k) * s * 0.01, s * 0.04, s * 0.025, k % 2 ? 0 : Math.PI / 2, 0, TAU); ctx.stroke(); }
+    if (!o.open) { const p = cvP(C, 0, 1.05, Zf - 0.05), s = C.f / Zf; ctx.strokeStyle = '#8a8e94'; ctx.lineWidth = s * 0.018; for (let k = -6; k <= 6; k++) { ctx.beginPath(); ctx.ellipse(p[0] + k * s * 0.06, p[1] + Math.abs(k) * s * 0.004 + Math.sin(k) * s * 0.01, s * 0.04, s * 0.025, k % 2 ? 0 : Math.PI / 2, 0, TAU); ctx.stroke(); }
       ctx.fillStyle = lg(ctx, p[0] - s * 0.08, 0, p[0] + s * 0.08, 0, [[0, '#8a6a24'], [0.5, '#e8c060'], [1, '#6a4a14']]); const sw = Math.sin(t * 2.3) * 0.12; ctx.save(); ctx.translate(p[0], p[1] + s * 0.02); ctx.rotate(sw); ctx.strokeStyle = '#a8aeb4'; ctx.lineWidth = s * 0.02; ctx.beginPath(); ctx.arc(0, s * 0.06, s * 0.05, Math.PI, 0); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-s * 0.08, s * 0.06, s * 0.16, s * 0.14, s * 0.02); ctx.fill(); ctx.fillStyle = '#3a2a10'; ellipse(ctx, 0, s * 0.13, s * 0.015, s * 0.025); ctx.fill(); ctx.restore(); }
     // the notice: a laminated sheet zip-tied to the gate, fluttering
-    { const p = cvP(C, -1.4, 1.55, Zf - 0.06), s = C.f / Zf, fl = Math.sin(t * 7) * 0.04 + Math.sin(t * 2.6) * 0.03; ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(-0.04 + fl); ctx.transform(1, fl * 0.5, 0, 1, 0, 0);
+    if (!o.open) { const p = cvP(C, -1.4, 1.55, Zf - 0.06), s = C.f / Zf, fl = Math.sin(t * 7) * 0.04 + Math.sin(t * 2.6) * 0.03; ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(-0.04 + fl); ctx.transform(1, fl * 0.5, 0, 1, 0, 0);
       ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(s * 0.03, s * 0.03, s * 0.9, s * 0.62); ctx.fillStyle = '#fbfaf4'; ctx.fillRect(0, 0, s * 0.9, s * 0.62); ctx.fillStyle = '#d8241e'; ctx.fillRect(0, 0, s * 0.9, s * 0.12);
       ctx.fillStyle = '#1a1a20'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${s * 0.13}px Inter`; ctx.fillText('SCHOOL', s * 0.45, s * 0.25); ctx.fillText('CLOSED', s * 0.45, s * 0.39); ctx.font = `600 ${s * 0.045}px Inter`; ctx.fillText('until further notice', s * 0.45, s * 0.52);
       ctx.fillStyle = col('#ffffff', 0.25); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(s * 0.3, 0); ctx.lineTo(0, s * 0.3); ctx.fill(); ctx.strokeStyle = '#1a1a1e'; ctx.lineWidth = s * 0.01; for (const xx of [0.05, 0.85]) { ctx.beginPath(); ctx.moveTo(s * xx, -s * 0.02); ctx.lineTo(s * xx, s * 0.04); ctx.stroke(); } ctx.restore(); }
@@ -182,11 +184,11 @@ function cvAirport(ctx, t, o = {}) {
     const bx = 40, by = 120, bw = 1000, bh = 700; ctx.fillStyle = '#0c0e12'; ctx.fillRect(bx - 14, by - 14, bw + 28, bh + 28); ctx.fillStyle = '#16181e'; ctx.fillRect(bx, by, bw, bh);
     ctx.fillStyle = '#f2c84a'; ctx.font = '900 46px Inter'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('DEPARTURES', bx + 30, by + 46);
     ctx.fillStyle = '#8a8e94'; ctx.font = '700 22px Inter'; ctx.fillText('TIME', bx + 30, by + 100); ctx.fillText('DESTINATION', bx + 170, by + 100); ctx.fillText('FLIGHT', bx + 560, by + 100); ctx.fillText('STATUS', bx + 740, by + 100);
-    CV_DEST.forEach(([tm, ds, fl], i) => { const y = by + 150 + i * 54, ft = flipT[i] ?? 0, u = clamp((t - ft) / 0.12), can = t >= ft + 0.06;
+    CV_DEST.forEach(([tm, ds, fl], i) => { const y = by + 150 + i * 54, ft = flipT[i] ?? 0, u = clamp((t - ft) / 0.12), can = o.rev ? t < ft + 0.06 : t >= ft + 0.06;
         ctx.fillStyle = i % 2 ? '#1c1f26' : '#20232a'; ctx.fillRect(bx + 16, y - 24, bw - 32, 48);
         const cell = (x, w, txt, c) => { ctx.fillStyle = '#0c0e12'; for (let k = 0; k < txt.length; k++) ctx.fillRect(x + k * 26, y - 20, 24, 40); ctx.fillStyle = c; ctx.font = '700 28px Inter'; for (let k = 0; k < txt.length; k++) ctx.fillText(txt[k], x + k * 26 + 4, y + 1); ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(x, y - 1, txt.length * 26, 2); };
         cell(bx + 30, 0, tm, '#f2f0e8'); cell(bx + 170, 0, ds.padEnd(10, ' ').slice(0, 13), '#f2f0e8'); cell(bx + 560, 0, fl, '#f2f0e8');
-        if (u > 0 && u < 1) { ctx.fillStyle = '#f2f0e8'; ctx.save(); ctx.translate(0, y); ctx.scale(1, Math.max(0.05, Math.abs(Math.cos(u * Math.PI * 3)))); ctx.translate(0, -y); cell(bx + 740, 0, u < 0.5 ? 'BOARDING' : 'CANCELLED', u < 0.5 ? '#f2f0e8' : '#ff4a3a'); ctx.restore(); }
+        if (u > 0 && u < 1) { ctx.fillStyle = '#f2f0e8'; ctx.save(); ctx.translate(0, y); ctx.scale(1, Math.max(0.05, Math.abs(Math.cos(u * Math.PI * 3)))); ctx.translate(0, -y); if (o.rev) cell(bx + 740, 0, u < 0.5 ? 'CANCELLED' : 'ON TIME', u < 0.5 ? '#ff4a3a' : '#7ae08a'); else cell(bx + 740, 0, u < 0.5 ? 'BOARDING' : 'CANCELLED', u < 0.5 ? '#f2f0e8' : '#ff4a3a'); ctx.restore(); }
         else cell(bx + 740, 0, can ? 'CANCELLED' : 'ON TIME', can ? '#ff4a3a' : '#7ae08a'); });
     // a lone traveller with a wheeled case, looking up at the board (V2 draws its own: o.noTraveller)
     if (!o.noTraveller) { const P = Object.assign({}, cvPerson(512, { female: false, child: false, mask: true }), { facemask: 'surgical', outfit: 'coat' }); const x = 760, y = 1720, s = 0.78;

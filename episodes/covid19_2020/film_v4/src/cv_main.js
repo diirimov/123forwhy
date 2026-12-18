@@ -47,7 +47,7 @@ window.renderFrame = function (t) {
     octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalAlpha = 1; octx.globalCompositeOperation = 'source-over'; octx.filter = 'none'; octx.drawImage(SCENE, 0, 0);
     post(octx, t, Object.assign({ grade: 'rgba(40,60,110,0.2)', grain: 0.07, vig: 0.85 }, sh.post || {}));
     for (const [c, a, rgb] of CV_FLASH) if (t >= c && t < c + 0.4) flash(octx, a * Math.exp(-(t - c) / 0.07), rgb);
-    cvTitle(octx, t);
+    cvTitle(octx, t); cvEndTitle(octx, t);
     if (!window.__NOCAP) for (const c of CAPS) drawCaption(octx, t, c);
 };
 function cvCaptions() {
@@ -57,4 +57,18 @@ function cvCaptions() {
     cap(6.05, 8.3, ['Everything was normal.'], ['normal']);
     cap(11.02, 13.14, ['March 2020'], ['2020']);
     cap(13.28, 16.2, ['Much of the world', 'went into lockdown.'], ['lockdown'], { hlCol: R });
+    // the illness (V4): one idea each, entering just after a cut, never changing on one
+    cap(16.48, 19.3, ['Then, one night,', 'the cough began.'], ['cough'], { hlCol: R });
+    cap(19.66, 23.05, ['A fever that', "wouldn't break."], ['fever'], { hlCol: R });
+    cap(23.3, 25.42, ['No taste. No smell.'], ['smell']);
+    cap(25.6, 28.1, ['The virus reached her lungs.'], ['lungs'], { hlCol: R });
+    cap(29.2, 31.31, ['Pneumonia set in.'], ['Pneumonia'], { hlCol: R });
+    cap(31.45, 33.6, ['Her oxygen kept dropping.'], ['oxygen'], { hlCol: R });
+    cap(33.8, 36.25, ['Every breath was a fight.'], ['breath']);
+    cap(36.5, 39.0, ['She was rushed to hospital.'], ['hospital'], { hlCol: R });
+    cap(40.15, 43.45, ['Families stayed apart', 'to keep each other safe.'], ['apart']);
+    cap(45.1, 47.2, ['Only a screen between them.'], ['screen']);
+    cap(47.4, 49.5, ['Weeks later...'], []);
+    cap(51.25, 52.65, ['Mom!'], ['Mom!']);
+    cap(55.25, 57.18, ['She could smell again.'], ['smell']);
 }
