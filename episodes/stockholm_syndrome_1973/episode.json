@@ -1,0 +1,12 @@
+{
+ "slug": "stockholm_syndrome_1973",
+ "title": "STOCKHOLM SYNDROME - 1973",
+ "year": "1973",
+ "created": "2026-12-18",
+ "status": "music_phase1_hooks_delivered",
+ "soundtrack": {"approved": false, "file": null, "bpm": null,
+                "preview": ["music/hooks/STOCKHOLM_01_CRIMINAL_DISCO.wav", "music/hooks/STOCKHOLM_02_HOSTAGE.wav",
+                            "music/hooks/STOCKHOLM_03_TRUST_THE_ENEMY.wav"]},
+ "film": {"final": null, "frames": null, "duration_s": null},
+ "narration_voice": "bm_george"
+}
