@@ -1,0 +1,23 @@
+{
+ "glue_gr_db": 0.64,
+ "limiter_gr_db": -0.0,
+ "file": "COVID19_LOCKDOWN_GROOVE_V2_FILM.wav",
+ "lufs": -14.05,
+ "pre": 1.5881301073810605,
+ "scale": 0.358297054179384,
+ "max_diff_outside": 1.190247344573514e-07,
+ "max_diff_db_outside": -138.5,
+ "tail_diff_db_47_3_48_8": -49.7,
+ "lufs_40.0_43.45": {
+  "locked": -14.05,
+  "v2": -14.05
+ },
+ "lufs_43.7_46.9": {
+  "locked": -13.84,
+  "v2": -14.65
+ },
+ "lufs_47.3_49.1": {
+  "locked": -14.44,
+  "v2": -14.44
+ }
+}
