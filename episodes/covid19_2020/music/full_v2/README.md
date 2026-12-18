@@ -39,4 +39,4 @@ cd episodes/covid19_2020/music/full_v2/source
 python3 render_v2.py          # writes ../COVID19_LOCKDOWN_GROOVE_V2_FILM.wav and ../render_v2_report.json
 ```
 
-The WAV (17 MB) is not committed: it is rebuilt by the command above, and the delivered MP4 carries the final mix.
+The WAV `COVID19_LOCKDOWN_GROOVE_V2_FILM.wav` (17 MB) is committed next to this README, as the locked master and the hooks are; the command above rebuilds it.

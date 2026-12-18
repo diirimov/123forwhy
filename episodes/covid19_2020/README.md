@@ -11,7 +11,7 @@ the video call (43.45–47.26 s), as the brief asked. See `film_v5/README.md`.
 - `music/hooks/`: the three previews, their source, cue/beat JSON, QA report and README (study findings,
   per-version breakdown, measurements, rebuild commands).
 - `music/full_v2/`: the film version of the locked track: identical outside a percussion dip under the video call
-  (source, render report and README; the WAV is rebuilt from source, not committed).
+  (`COVID19_LOCKDOWN_GROOVE_V2_FILM.wav`, source, render report and README).
 - `film_v5/`: V2 FINAL: the polish pass (hug hand and hair stroke, GLOBAL SPREAD, thermometer, breathlessness,
   the nurse, the video-call hands, the reunion, the cough), README with the fix table, QC and known weak spots.
 - `music/full/`: the locked 60 s `COVID19_LOCKDOWN_GROOVE_FINAL.wav` and its beat map, cue sheet and source.
