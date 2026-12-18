@@ -48,7 +48,7 @@ window.renderFrame = function (t) {
     post(octx, t, Object.assign({ grade: 'rgba(40,60,110,0.2)', grain: 0.07, vig: 0.85 }, sh.post || {}));
     for (const [c, a, rgb] of CV_FLASH) if (t >= c && t < c + 0.4) flash(octx, a * Math.exp(-(t - c) / 0.07), rgb);
     cvTitle(octx, t);
-    for (const c of CAPS) drawCaption(octx, t, c);
+    if (!window.__NOCAP) for (const c of CAPS) drawCaption(octx, t, c);
 };
 function cvCaptions() {
     const R = '#ff5a46';

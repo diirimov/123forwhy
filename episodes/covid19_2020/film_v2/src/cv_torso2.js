@@ -67,12 +67,13 @@ function cv2Torso(ctx, P, e, Lt, t, o = {}) {
     ctx.save();
     { const r = F.rollBack, pv = F.pivot; ctx.translate(pv[0], pv[1]); ctx.rotate(r); ctx.translate(-pv[0], -pv[1]); }
     // ---- the neck: tapers into the trapezius; a soft shadow under the jaw, the sternocleidomastoid hinted
-    if (!o.capsOnly) { const n0 = 110, n1 = nb + 20, g = lg(ctx, -nk, 0, nk, 0, [[0, col(_dk(S.base, 0.3))], [0.5 + lx * 0.18, col(S.base)], [1, col(_dk(S.base, 0.34))]]);
+    const drawNeck = () => { const n0 = 110, n1 = nb + 20, g = lg(ctx, -nk, 0, nk, 0, [[0, col(_dk(S.base, 0.3))], [0.5 + lx * 0.18, col(S.base)], [1, col(_dk(S.base, 0.34))]]);
       ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-nk * 0.92, n0); ctx.quadraticCurveTo(-nk * 0.98, n1 - 60, -nk - 30, n1 + 10); ctx.lineTo(nk + 30, n1 + 10); ctx.quadraticCurveTo(nk * 0.98, n1 - 60, nk * 0.92, n0); ctx.closePath(); ctx.fill();
       ctx.save(); ctx.clip(); ctx.fillStyle = rg(ctx, 0, nb - 10, 10, 220, [[0, 'rgba(0,0,0,0.22)'], [1, 'rgba(0,0,0,0)']]); ctx.save(); ctx.scale(1.4, 0.7); ellipse(ctx, 0, (nb - 10) / 0.7, 200, 200); ctx.fill(); ctx.restore();   // the same occlusion the chest gets (no seam at the neckline)
       ctx.fillStyle = rg(ctx, 0, n0 + 50, 4, nk * 1.6, [[0, col(S.dark, 0.5)], [0.6, col(S.dark, 0.18)], [1, col(S.dark, 0)]]); ctx.save(); ctx.scale(1, 0.6); ellipse(ctx, 0, (n0 + 40 + 40 * (e.jaw || 0)) / 0.6, nk * 1.7, nk * 1.3); ctx.fill(); ctx.restore();
       if (!kid) for (const sd of [-1, 1]) { ctx.strokeStyle = col(S.dark, 0.12); ctx.lineWidth = 10; ctx.filter = 'blur(4px)'; ctx.beginPath(); ctx.moveTo(sd * nk * 0.75, n0 + 20); ctx.quadraticCurveTo(sd * nk * 0.4, n1 - 40, sd * 10, n1 + 4); ctx.stroke(); ctx.filter = 'none'; }
-      ctx.restore(); }
+      ctx.restore(); };
+    if (!o.capsOnly) drawNeck();
     // ---- the silhouette
     const sil = [];
     const side = sd => { const sx = x => cv2SilX(F, x, sd);
@@ -95,6 +96,7 @@ function cv2Torso(ctx, P, e, Lt, t, o = {}) {
         ctx.save(); silPath(); ctx.clip(); ctx.fillStyle = rg(ctx, 0, nb - 10, 10, 220, [[0, 'rgba(0,0,0,0.22)'], [1, 'rgba(0,0,0,0)']]); ctx.save(); ctx.scale(1.4, 0.7); ellipse(ctx, 0, (nb - 10) / 0.7, 200, 200); ctx.fill(); ctx.restore(); ctx.restore(); };
     const fold = (pts, c, w = 5, a = 0.3) => { ctx.save(); ctx.lineCap = 'round'; ctx.filter = 'blur(2px)'; ctx.strokeStyle = col(_dk(c, 0.55), a); ctx.lineWidth = w; smoothPath(ctx, pts, false, 0.6); ctx.stroke();
         ctx.strokeStyle = col(_lt(c, 0.25), a * 0.6); ctx.lineWidth = w * 0.6; ctx.translate(3, 4); smoothPath(ctx, pts, false, 0.6); ctx.stroke(); ctx.restore(); };
+    let hoodNeck = null;   // the hoodie's neck column: drawn after contact(), which would darken it twice
     if (T === 'cardigan') {
         const tee = P.tee || '#efe6d6', kn = P.knit || '#b8603e';
         // the knit fills the whole silhouette; the tee shows in the opening between the fronts: a scoop neck showing
@@ -144,9 +146,12 @@ function cv2Torso(ctx, P, e, Lt, t, o = {}) {
             ctx.strokeStyle = col(_dk(kn, 0.45), 0.45); ctx.lineWidth = 2; for (let k = 0; k < 60; k++) { const yy = nb - 14 + k * 20, q = fp(edgeAt(yy), yy); ctx.beginPath(); ctx.moveTo(q[0] - 12, yy - 2); ctx.lineTo(q[0] + 12, yy + 2); ctx.stroke(); }
             if (sd > 0) for (let k = 0; k < 5; k++) { const yy = nb + B.chest[1] - 40 + k * 150, q = fp(edgeAt(yy), yy); ctx.fillStyle = rg(ctx, q[0] - 3, q[1] - 3, 1, 14, [[0, '#f2e6d2'], [1, '#a89070']]); ellipse(ctx, q[0], q[1], 11, 11); ctx.fill(); ctx.strokeStyle = 'rgba(90,60,30,0.45)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.fillStyle = 'rgba(60,40,20,0.5)'; ellipse(ctx, q[0] - 3.5, q[1], 1.8, 1.8); ctx.fill(); ellipse(ctx, q[0] + 3.5, q[1], 1.8, 1.8); ctx.fill(); }
             // its outline on the outer side
-            ctx.strokeStyle = ink(kn); ctx.lineWidth = 2.6; ctx.beginPath(); for (let i = 0; i < pts.length; i++) i ? ctx.lineTo(pts[i][0] + sd * (i > 5 ? 10 : 2), pts[i][1]) : ctx.moveTo(pts[i][0] + sd * 4, pts[i][1] - 6); ctx.stroke();
+            // (not from the shoulder tip round to the armpit: the sleeve's root lies there, and a line across it reads as a cape)
+            ctx.strokeStyle = ink(kn); ctx.lineWidth = 2.6; ctx.beginPath(); for (let i = 0; i < pts.length; i++) { const q = [pts[i][0] + sd * (i > 5 ? 10 : 2), pts[i][1]]; if (!i) ctx.moveTo(pts[i][0] + sd * 4, pts[i][1] - 6); else if (i >= 4 && i <= 5) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); } ctx.stroke();
         }
-        contact(); rimLine();
+        contact();
+        { ctx.save(); ctx.beginPath(); ctx.rect(-nk - 30, nb - 400, 2 * nk + 60, 500); ctx.clip(); ctx.filter = 'blur(3px)'; ctx.strokeStyle = col(S.dark, 0.14); ctx.lineWidth = 7; smoothPath(ctx, [Lf[1], Lf[0], R[0], R[1]], false, 0.75); ctx.stroke(); ctx.restore(); }   // no light hairline across the neck
+        rimLine();
     } else if (T === 'pyjama') {
         const pj = P.pj || '#b9a2e0', pd = P.pjDark || '#6a54a8';
         silPath(); ctx.fillStyle = shadeTrunk(pj, 0.9); ctx.fill(); ctx.strokeStyle = ink(pj); ctx.lineWidth = 2.4; ctx.stroke();
@@ -168,11 +173,23 @@ function cv2Torso(ctx, P, e, Lt, t, o = {}) {
         contact(); rimLine();
     } else if (T === 'blazer' || T === 'shirt') {
         const bz = P.blazer || '#2a3448', shc = P.shirtCol || '#e8eef4', tie = P.tie;
-        silPath(); ctx.fillStyle = shadeTrunk(shc, 0.7); ctx.fill();
-        // the shirt collar points and the tie (or an open collar)
+        silPath(); ctx.fillStyle = shadeTrunk(T === 'blazer' ? bz : shc, T === 'blazer' ? 1 : 0.7); ctx.fill();
+        if (T === 'blazer') { const btn0 = nb + B.waist[1] - 40, ex_ = yy => yy < btn0 ? lerp(nk + 18, 16, clamp((yy - nb + 30) / (btn0 - nb + 30))) : 16 + (yy - btn0) * 0.05;
+            ctx.save(); silPath(); ctx.clip(); ctx.beginPath(); for (let i = 0; i <= 24; i++) { const yy = lerp(nb - 60, nb + 2400, i / 24), q = fp(-ex_(yy) - 4, yy); ctx.lineTo(q[0], q[1]); } for (let i = 24; i >= 0; i--) { const yy = lerp(nb - 60, nb + 2400, i / 24), q = fp(ex_(yy) + 4, yy); ctx.lineTo(q[0], q[1]); } ctx.closePath();
+            ctx.fillStyle = shadeTrunk(shc, 0.7); ctx.fill();
+            if (o.hem != null) { ctx.clip(); const yb = nb + B.waist[1] + 90, bq = fp(0, yb + 13); ctx.fillStyle = shadeTrunk(P.legs || '#2a2e36', 1); ctx.fillRect(-2000, yb, 4000, 3000); ctx.fillStyle = '#18120e'; ctx.fillRect(-2000, yb - 4, 4000, 34); ctx.fillStyle = '#9a8a62'; ctx.fillRect(bq[0] - 16, yb - 2, 32, 30); }   // full figures: the shirt tucks into the trousers at a belt
+            ctx.restore(); }
+        // an open collar: the neck runs on down into the V, drawn over the trunk's neckline so no seam shows there; the
+        // neck's occlusion is added where the V lies outside the trunk (contact() shades the part inside)
+        if (!tie) { const a = fp(0, nb + 70), V = () => { ctx.beginPath(); ctx.moveTo(-nk * 0.98, nb - 66); ctx.lineTo(-nk * 0.96, nb - 20); ctx.lineTo(a[0], a[1]); ctx.lineTo(nk * 0.96, nb - 20); ctx.lineTo(nk * 0.98, nb - 66); ctx.closePath(); };
+            V(); ctx.fillStyle = lg(ctx, -nk, 0, nk, 0, [[0, col(_dk(S.base, 0.3))], [0.5 + lx * 0.18, col(S.base)], [1, col(_dk(S.base, 0.34))]]); ctx.fill();
+            const sp = new Path2D(), px = { beginPath() {}, moveTo: (x, y) => sp.moveTo(x, y), lineTo: (x, y) => sp.lineTo(x, y), bezierCurveTo: (...q) => sp.bezierCurveTo(...q), closePath: () => sp.closePath() };
+            smoothPath(px, Lf.slice().reverse().concat(R), false, 0.75); sp.closePath(); const outside = new Path2D(); outside.rect(-6000, -6000, 12000, 12000); outside.addPath(sp);
+            ctx.save(); V(); ctx.clip(); ctx.clip(outside, 'evenodd'); ctx.fillStyle = rg(ctx, 0, nb - 10, 10, 220, [[0, 'rgba(0,0,0,0.22)'], [1, 'rgba(0,0,0,0)']]); ctx.save(); ctx.scale(1.4, 0.7); ellipse(ctx, 0, (nb - 10) / 0.7, 200, 200); ctx.fill(); ctx.restore(); ctx.restore();
+            ctx.save(); V(); ctx.clip(); ctx.fillStyle = rg(ctx, a[0], a[1] - 10, 4, 60, [[0, col(S.dark, 0.35)], [1, col(S.dark, 0)]]); ctx.fillRect(a[0] - 60, a[1] - 70, 120, 80); ctx.restore(); }
+        // the shirt collar points and the tie
         ctx.save(); silPath(); ctx.clip();
         if (tie) { const a = fp(0, nb + 20); ctx.fillStyle = lg(ctx, a[0] - 20, 0, a[0] + 20, 0, [[0, col(_dk(tie, 0.2))], [0.5, col(tie)], [1, col(_dk(tie, 0.3))]]); ctx.beginPath(); ctx.moveTo(a[0] - 16, nb + 18); ctx.lineTo(a[0] + 16, nb + 18); ctx.lineTo(a[0] + 10, nb + 50); ctx.lineTo(a[0] + 30, nb + 470); ctx.lineTo(a[0], nb + 520); ctx.lineTo(a[0] - 30, nb + 470); ctx.lineTo(a[0] - 10, nb + 50); ctx.closePath(); ctx.fill(); }
-        else { const a = fp(0, nb + 70); ctx.fillStyle = col(S.base); ctx.beginPath(); ctx.moveTo(a[0] - nk + 6, nb - 20); ctx.lineTo(a[0], a[1]); ctx.lineTo(a[0] + nk - 6, nb - 20); ctx.closePath(); ctx.fill(); }
         for (const sd of [-1, 1]) { const a = fp(sd * (nk + 4), nb - 30), b = fp(sd * 8, nb + (tie ? 40 : 90)), c2 = fp(sd * (nk + 40), nb + 50); ctx.fillStyle = sd * lx > 0 ? '#ffffff' : _dk(shc, 0.1); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c2[0], c2[1]); ctx.closePath(); ctx.fill(); ctx.strokeStyle = col(_dk(shc, 0.5), 0.6); ctx.lineWidth = 2; ctx.stroke(); }
         ctx.restore();
         if (T === 'blazer') for (const sd of [-1, 1]) {
@@ -206,11 +223,18 @@ function cv2Torso(ctx, P, e, Lt, t, o = {}) {
             ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(b[0], b[1] - 40, c2[0], c2[1]); ctx.quadraticCurveTo(d[0] + 10, d[1], e2[0], e2[1]); ctx.quadraticCurveTo(f[0] - 10, f[1], a[0], a[1]); ctx.closePath();
             ctx.fillStyle = lg(ctx, a[0], 0, c2[0], 0, [[0, col(_dk(hd, 0.3))], [0.5 + lx * 0.2, col(_lt(hd, 0.06))], [1, col(_dk(hd, 0.35))]]); ctx.fill(); ctx.strokeStyle = ink(hd); ctx.lineWidth = 2.4; ctx.stroke();
             ctx.save(); ctx.clip(); ctx.fillStyle = col(_dk(hd, 0.6), 0.6); ellipse(ctx, fp(0, nb + 6)[0], nb + 6, nk + 14, 30); ctx.fill(); ctx.restore();
+            hoodNeck = () => {
+            // the neck rises out of the opening (over the hood's back, under its front rim), shaded where it goes in
+            { const hx0 = fp(0, nb + 6)[0], rx = nk + 14, ry = 30; ctx.save(); ctx.beginPath(); ctx.moveTo(hx0 - rx, nb - 420); ctx.lineTo(hx0 + rx, nb - 420); ctx.lineTo(hx0 + rx, nb + 6); ctx.ellipse(hx0, nb + 6, rx, ry, 0, 0, Math.PI, false); ctx.closePath(); ctx.clip();
+              drawNeck(); ctx.fillStyle = lg(ctx, 0, nb - 24, 0, nb + 34, [[0, col(S.dark, 0)], [1, col(S.dark, 0.55)]]); ctx.fillRect(-400, nb - 24, 800, 64); ctx.restore();
+              ctx.strokeStyle = col(_lt(hd, 0.08)); ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(hx0, nb + 6, rx - 2, ry - 2, 0, 0.12, Math.PI - 0.12, false); ctx.stroke();
+              ctx.strokeStyle = ink(hd); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.ellipse(hx0, nb + 6, rx - 6, ry - 6, 0, 0.15, Math.PI - 0.15, false); ctx.stroke(); }
             for (const sd of [-1, 1]) { const q = fp(sd * 34, nb + 54); ctx.strokeStyle = '#ece6da'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.quadraticCurveTo(q[0] + sd * 6, q[1] + 120, q[0] - sd * 2, q[1] + 230); ctx.stroke(); ctx.fillStyle = '#c8c0b0'; ctx.fillRect(q[0] - sd * 2 - 4, q[1] + 226, 8, 20); }
+            };
         } else { // a crew neck
             ctx.strokeStyle = col(_dk(hd, 0.15)); ctx.lineWidth = 14; ctx.beginPath(); const a = fp(-nk - 16, nb - 26), b = fp(0, nb + 30), c2 = fp(nk + 16, nb - 26); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(b[0], b[1] + 6, c2[0], c2[1]); ctx.stroke();
         }
-        contact(); rimLine();
+        contact(); if (hoodNeck) hoodNeck(); rimLine();
     } else {
         silPath(); ctx.fillStyle = shadeTrunk(P.sleeveCol || '#6a5a4a', 1); ctx.fill(); ctx.strokeStyle = ink(P.sleeveCol || '#6a5a4a'); ctx.lineWidth = 2.6; ctx.stroke(); contact(); rimLine();
     } };
@@ -221,31 +245,41 @@ function cv2Torso(ctx, P, e, Lt, t, o = {}) {
     const caps = sides => { for (const sd of sides) { ctx.save(); ctx.beginPath(); const [a, m, b] = capPath(sd); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(cv2Layer(P, true), 0, 0); ctx.restore();
         const c0 = { cardigan: P.knit, pyjama: P.pj, blazer: P.blazer, shirt: P.shirtCol, hoodie: P.hoodCol, tee: P.topCol, top: P.topCol }[T] || '#6a5a4a';
         ctx.save(); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(m[0], m[1], b[0], b[1]);
-        ctx.save(); ctx.filter = 'blur(5px)'; ctx.strokeStyle = col(_dk(c0, 0.7), 0.22); ctx.lineWidth = 12; ctx.translate(0, 7); ctx.stroke(); ctx.restore();   // the shoulder's soft shadow on the sleeve
-        ctx.strokeStyle = col(_dk(c0, 0.72), 0.5); ctx.lineWidth = 2.4; ctx.stroke(); ctx.restore(); } };
-    if (!o.capsOnly) { const main = ctx, lay = cv2Layer(P); ctx = lay.getContext('2d'); ctx.setTransform(main.getTransform()); drawCloth(); ctx = main; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(lay, 0, 0); ctx.restore(); }
+        ctx.save(); ctx.filter = 'blur(6px)'; ctx.strokeStyle = col(_dk(c0, 0.7), 0.14); ctx.lineWidth = 12; ctx.translate(0, 7); ctx.stroke(); ctx.restore();   // the shoulder's soft shadow on the sleeve
+        ctx.filter = 'blur(1px)'; ctx.strokeStyle = col(_dk(c0, 0.6), 0.2); ctx.lineWidth = 2.4; ctx.stroke(); ctx.restore(); } };   // a soft seam, not an ink edge (a hard one reads as a cape)
+    // ---- the arms (drawn in the un-rolled frame: their points are rolled by hand). a.behind: the far arm, hung
+    // behind the trunk (drawn before the cloth, so only what passes beyond the silhouette shows)
+    const ao = o.arms || {}, sleeve = { cardigan: 'knit', pyjama: 'pj', blazer: 'blazer', shirt: 'shirt', hoodie: 'hoodie', tee: 'tee', top: 'tee' }[T] || 'knit';
+    const colS = { cardigan: P.knit, pyjama: P.pj, blazer: P.blazer, shirt: P.shirtCol, hoodie: P.hoodCol, tee: P.topCol, top: P.topCol }[T];
+    const armSide = (sd, a) => {
+        const hx = B.shX - B.sock[0], sx = cv2SilX(F, hx, sd), sy = nb + B.sock[1];
+        const r = F.rollBack, pv = F.pivot, rot = (px, py) => { const dx = px - pv[0], dy = py - pv[1]; return [pv[0] + dx * Math.cos(r) - dy * Math.sin(r), pv[1] + dx * Math.sin(r) + dy * Math.cos(r)]; };
+        const [qx, qy] = rot(sx, sy), A = CV2_ARM[cv2BodyKind(P)], L = (A.L1 + A.L2) * 0.97;
+        const sw = Math.sin(t * 1.3 + sd + (P.seed || 0)) * 0.03 + (a && a.swing || 0);
+        const wx = qx + sd * (L * (a && a.behind ? 0.02 : 0.07)) + Math.sin(sw) * L, wy = qy + Math.cos(sw) * L * 0.99;
+        const toLocal = p => { const d = CV2_BASE.transformPoint(new DOMPoint(p[0], p[1])), q = ctx.getTransform().inverse().transformPoint(d); return [q.x, q.y]; };   // shot space -> here
+        let tw = [wx, wy]; if (a && a.w) tw = toLocal(a.w);   // a.w and a.elbow are given in the shot's space
+        let el = a && a.elbow; if (el) el = toLocal(el);
+        const gshade = { p0: rot(GS0, nb), p1: rot(GS1, nb), litR: lx > 0 };
+        const shadowClip = a && a.shadow ? (c => { const M0 = c.getTransform(); c.translate(F.pivot[0], F.pivot[1]); c.rotate(F.rollBack); c.translate(-F.pivot[0], -F.pivot[1]); silPath(); c.setTransform(M0); c.clip(); }) : null;
+        const res = cvArm2(ctx, qx, qy, tw[0], tw[1], 1, sd, P, Lt, Object.assign({ sleeve, col: colS, bend: sd > 0 ? -1 : 1, hand: { pose: 'relaxed', roll: 1.35 }, gshade, shadowClip }, a || {}, { elbow: el }));
+        if (o.out) { const M = ctx.getTransform(), tp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; };
+            o.out[sd < 0 ? 'L' : 'R'] = { sh: tp(res.sh), el: tp(res.el), wr: tp(res.wr), hand: res.hand && { tips: res.hand.tips && res.hand.tips.map(tp), thumbTip: res.hand.thumbTip && tp(res.hand.thumbTip) }, handArgs: res.handArgs, M }; }
+    };
+    const behind = o.arms === false || o.capsOnly ? [] : [-1, 1].filter(sd => { const a = ao[sd < 0 ? 'L' : 'R']; return a && a.behind; });
+    if (behind.length) { const M = ctx.getTransform(); ctx.restore(); for (const sd of behind) armSide(sd, ao[sd < 0 ? 'L' : 'R']); ctx.save(); ctx.setTransform(M); }
+    if (!o.capsOnly) { const main = ctx, lay = cv2Layer(P); ctx = lay.getContext('2d'); ctx.setTransform(main.getTransform());
+        // o.hem (full figures): the garment ends at nb + o.hem with a soft curve; the arms are not cut
+        if (o.hem != null) { ctx.save(); const hy = nb + o.hem; ctx.beginPath(); ctx.moveTo(-3000, -3000); ctx.lineTo(3000, -3000); ctx.lineTo(3000, hy - 30); ctx.bezierCurveTo(400, hy - 10, 120, hy + 14, 0, hy + 14); ctx.bezierCurveTo(-120, hy + 14, -400, hy - 10, -3000, hy - 30); ctx.closePath(); ctx.clip(); drawCloth(); ctx.restore(); }
+        else drawCloth(); ctx = main; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(lay, 0, 0); ctx.restore(); }
     if (o.capsOnly) { caps(o.capsOnly === true ? [-1, 1] : o.capsOnly); ctx.restore(); return; }
     ctx.restore();
     // ---- arms hung by the torso itself (unless the shot draws its own)
     if (o.arms !== false) {
-        const ao = o.arms || {}, sleeve = { cardigan: 'knit', pyjama: 'pj', blazer: 'blazer', shirt: 'shirt', hoodie: 'hoodie', tee: 'tee', top: 'tee' }[T] || 'knit';
-        const colS = { cardigan: P.knit, pyjama: P.pj, blazer: P.blazer, shirt: P.shirtCol, hoodie: P.hoodCol, tee: P.topCol, top: P.topCol }[T];
-        for (const sd of [-1, 1]) { const a = ao[sd < 0 ? 'L' : 'R']; if (a === false) continue;
-            const hx = B.shX - B.sock[0], sx = cv2SilX(F, hx, sd), sy = nb + B.sock[1];
-            const r = F.rollBack, pv = F.pivot, rot = (px, py) => { const dx = px - pv[0], dy = py - pv[1]; return [pv[0] + dx * Math.cos(r) - dy * Math.sin(r), pv[1] + dx * Math.sin(r) + dy * Math.cos(r)]; };
-            const [qx, qy] = rot(sx, sy), A = CV2_ARM[cv2BodyKind(P)], L = (A.L1 + A.L2) * 0.97;
-            const sw = Math.sin(t * 1.3 + sd + (P.seed || 0)) * 0.03 + (a && a.swing || 0);
-            const wx = qx + sd * (L * 0.07) + Math.sin(sw) * L, wy = qy + Math.cos(sw) * L * 0.99;
-            const toLocal = p => { const d = CV2_BASE.transformPoint(new DOMPoint(p[0], p[1])), q = ctx.getTransform().inverse().transformPoint(d); return [q.x, q.y]; };   // shot space -> here
-            let tw = [wx, wy]; if (a && a.w) tw = toLocal(a.w);   // a.w and a.elbow are given in the shot's space
-            let el = a && a.elbow; if (el) el = toLocal(el);
-            const gshade = { p0: rot(GS0, nb), p1: rot(GS1, nb), litR: lx > 0 };
-            const res = cvArm2(ctx, qx, qy, tw[0], tw[1], 1, sd, P, Lt, Object.assign({ sleeve, col: colS, bend: sd > 0 ? -1 : 1, hand: { pose: 'relaxed', roll: 1.35 }, gshade }, a || {}, { elbow: el }));
-            if (o.out) { const M = ctx.getTransform(), tp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; };
-                o.out[sd < 0 ? 'L' : 'R'] = { sh: tp(res.sh), el: tp(res.el), wr: tp(res.wr), hand: res.hand && { tips: res.hand.tips && res.hand.tips.map(tp), thumbTip: res.hand.thumbTip && tp(res.hand.thumbTip) }, handArgs: res.handArgs, M }; }
-        }
+        const front = [-1, 1].filter(sd => { const a = ao[sd < 0 ? 'L' : 'R']; return a !== false && !(a && a.behind); });
+        for (const sd of front) armSide(sd, ao[sd < 0 ? 'L' : 'R']);
         // the armholes over the arms' roots
-        ctx.save(); { const r = F.rollBack, pv = F.pivot; ctx.translate(pv[0], pv[1]); ctx.rotate(r); ctx.translate(-pv[0], -pv[1]); } caps([-1, 1].filter(sd => !(ao[sd < 0 ? 'L' : 'R'] === false))); ctx.restore();
+        ctx.save(); { const r = F.rollBack, pv = F.pivot; ctx.translate(pv[0], pv[1]); ctx.rotate(r); ctx.translate(-pv[0], -pv[1]); } caps(front); ctx.restore();
     }
 }
 // P.v2 characters wear the V2 torso

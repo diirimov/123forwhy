@@ -186,10 +186,10 @@ function cvAirport(ctx, t, o = {}) {
         ctx.fillStyle = i % 2 ? '#1c1f26' : '#20232a'; ctx.fillRect(bx + 16, y - 24, bw - 32, 48);
         const cell = (x, w, txt, c) => { ctx.fillStyle = '#0c0e12'; for (let k = 0; k < txt.length; k++) ctx.fillRect(x + k * 26, y - 20, 24, 40); ctx.fillStyle = c; ctx.font = '700 28px Inter'; for (let k = 0; k < txt.length; k++) ctx.fillText(txt[k], x + k * 26 + 4, y + 1); ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(x, y - 1, txt.length * 26, 2); };
         cell(bx + 30, 0, tm, '#f2f0e8'); cell(bx + 170, 0, ds.padEnd(10, ' ').slice(0, 13), '#f2f0e8'); cell(bx + 560, 0, fl, '#f2f0e8');
-        if (u > 0 && u < 1) { ctx.fillStyle = '#f2f0e8'; ctx.save(); ctx.translate(bx + 740, y); ctx.scale(1, Math.abs(Math.cos(u * Math.PI * 3))); cell(0, 0, 'BOARDING', '#f2f0e8'); ctx.restore(); }
+        if (u > 0 && u < 1) { ctx.fillStyle = '#f2f0e8'; ctx.save(); ctx.translate(0, y); ctx.scale(1, Math.max(0.05, Math.abs(Math.cos(u * Math.PI * 3)))); ctx.translate(0, -y); cell(bx + 740, 0, u < 0.5 ? 'BOARDING' : 'CANCELLED', u < 0.5 ? '#f2f0e8' : '#ff4a3a'); ctx.restore(); }
         else cell(bx + 740, 0, can ? 'CANCELLED' : 'ON TIME', can ? '#ff4a3a' : '#7ae08a'); });
-    // a lone traveller with a wheeled case, looking up at the board
-    { const P = Object.assign({}, cvPerson(512, { female: false, child: false, mask: true }), { facemask: 'surgical', outfit: 'coat' }); const x = 760, y = 1720, s = 0.78;
+    // a lone traveller with a wheeled case, looking up at the board (V2 draws its own: o.noTraveller)
+    if (!o.noTraveller) { const P = Object.assign({}, cvPerson(512, { female: false, child: false, mask: true }), { facemask: 'surgical', outfit: 'coat' }); const x = 760, y = 1720, s = 0.78;
       ctx.fillStyle = '#2a3a5a'; ctx.beginPath(); ctx.roundRect(x - 250, y - 330, 160, 330, 18); ctx.fill(); ctx.fillStyle = '#1a2a44'; ctx.fillRect(x - 250, y - 170, 160, 10); ctx.strokeStyle = '#8a9298'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 210, y - 330); ctx.lineTo(x - 210, y - 520); ctx.lineTo(x - 130, y - 520); ctx.lineTo(x - 130, y - 330); ctx.stroke();
       ctx.fillStyle = '#141416'; for (const dx of [-230, -110]) { ellipse(ctx, x + dx, y + 4, 16, 16); ctx.fill(); }
       hbFig(ctx, x, y, s, P, hbPose({ turn: 0.25, dir: -1, ex: Object.assign({}, hx('worry'), { pitch: -0.18, lookY: -0.5, lookX: -0.2, blink: hxBlink(t, 5) }), aN: { to: [180, -540] } }), { x: -0.3, key: '#e8eef4', amb: '#2a3036', rim: '#c8e0ff', rimK: 1, k: 1 }, t); }

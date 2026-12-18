@@ -125,3 +125,32 @@ SHEETS.hhead2 = function (ctx, t, arg) {
         ctx.fillStyle = '#fff'; ctx.font = '22px sans-serif'; ctx.fillText(`r${rolls[i]} p${pitches[row]}`, cx - 70, cy + R + 40);
     }
 };
+// a takeaway cup held in a V2 hand: roll x side (behind parts, the cup, front parts)
+SHEETS.cupgrip = function (ctx, t, arg) {
+    const P = V2M(), Lt = LT_KIT, rolls = [2.6, 2.85, 3.14, 3.4, 3.7], zs = parseFloat(arg || '0');
+    ctx.fillStyle = '#5a4a44'; ctx.fillRect(0, 0, W, H);
+    for (let row = 0; row < 4; row++) for (let i = 0; i < 5; i++) {
+        const cx = 108 + i * 216, cy = 260 + row * 460, side = row % 2 ? -1 : 1, rotH = side > 0 ? Math.PI / 2 : -Math.PI / 2, pose = row < 2 ? 'cup' : 'hold';
+        const hx = cx - side * 70, hy = cy + 26, o = { pose, roll: side * rolls[i], zSplit: zs, size: 1.22 };
+        cvHand2(ctx, hx, hy, 0.62, rotH, side, P.skin, Lt, Object.assign({ only: 'behind' }, o));
+        cv2Cup(ctx, cx, cy, 1.25, 0, Lt);
+        cvHand2(ctx, hx, hy, 0.62, rotH, side, P.skin, Lt, Object.assign({ only: 'front' }, o));
+        ctx.fillStyle = '#fff'; ctx.font = '20px sans-serif'; ctx.fillText(`s${side} r${(side * rolls[i]).toFixed(1)} ${pose}`, cx - 90, cy + 150);
+    }
+};
+// the wrapped cup grip (cv2CupHold): side x elbow direction x tilt, at the café's scale
+SHEETS.cuphold = function (ctx, t, arg) {
+    const PA = Object.assign(cvPerson(701, { female: true, child: false }), { hair: 'curly', hairCol: '#2a1a12', top: 'hoodie', hoodCol: '#c8843a', age: 0.15, grey: 0, glasses: undefined, foreheadK: 0.12, stubble: 0, beard: 0 });
+    const PB = Object.assign(cvPerson(703, { female: false, child: false }), { hair: 'side', top: 'blazer', blazer: '#3e4a5e', shirtCol: '#e8eef4', age: 0.25, grey: 0, glasses: 'wire', foreheadK: 0.2, beard: 0, stubble: 0 });
+    const Lt = { x: -0.45, key: '#ffe2bc', amb: '#4a3428', rim: '#ffd8a0', rimK: 1.1, k: 1 };
+    ctx.fillStyle = '#5a4a44'; ctx.fillRect(0, 0, W, H);
+    const els = [[-160, 300], [-60, 320], [-200, 120]], rots = [0, -0.15];
+    for (let row = 0; row < 3; row++) for (let i = 0; i < 3; i++) {
+        const cx = 200 + i * 340, cy = 300 + row * 600, side = i === 2 ? 1 : -1, P = side > 0 ? PB : PA, E = els[row], el = [cx + side * -E[0] * (side > 0 ? -1 : 1), cy + E[1]];
+        const rot = i === 1 ? -0.15 : 0, s = 1.7;
+        const g = cv2CupHold(null, cx, cy, s, rot, side, P, Lt, { elbow: [cx + (side > 0 ? -E[0] : E[0]), cy + E[1]], geom: true });
+        cvArm2(ctx, cx + (side > 0 ? 80 : -80), cy + 420, g.wrist[0], g.wrist[1], 0.5, side > 0 ? 1 : -1, P, Lt, { sleeve: side > 0 ? 'blazer' : 'hoodie', col: side > 0 ? P.blazer : P.hoodCol, elbow: [cx + (side > 0 ? -E[0] : E[0]), cy + E[1]],
+            handFn: (c) => cv2CupHold(c, cx, cy, s, rot, side, P, Lt, { elbow: [cx + (side > 0 ? -E[0] : E[0]), cy + E[1]] }) });
+        ctx.fillStyle = '#fff'; ctx.font = '20px sans-serif'; ctx.fillText(`s${side} el${E} r${rot}`, cx - 110, cy + 250);
+    }
+};

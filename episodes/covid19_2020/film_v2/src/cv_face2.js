@@ -61,8 +61,9 @@ function cvFace2(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     const pf = e.pitch * 30;
     if (o.bust !== false) ttBust(ctx, PP, e, Lt, t, o);
     if (o.backHair !== false) ttHairBack(ctx, PP, e, Lt, t, fx);
-    // ---------------- ears (a child's sit a little lower and stand out a little more)
-    for (const sd of [-1, 1]) {
+    // ---------------- ears (a child's sit a little lower and stand out a little more). P.earsFront: the hair is tucked
+    // behind them (they are drawn over it, outside the head's contour)
+    const drawEars = () => { for (const sd of [-1, 1]) {
         if (sd === far && Math.abs(yaw) > 0.32) continue;
         const w_ = sd === far ? 0.7 : 1, ex_ = sd * (148 + kid * 6) * P.w - fx(sd === far ? 30 : 10), ey = 22 + kid * 12, eh = 44 - kid * 4;
         ctx.fillStyle = lg(ctx, ex_ - sd * 18, 0, ex_ + sd * 22, 0, [[0, col(_dk(S.base, 0.22))], [0.55, col(_dk(S.base, 0.08))], [1, col(_dk(S.base, 0.2))]]); ellipse(ctx, ex_ + sd * 2, ey, 22 * w_, eh); ctx.fill();
@@ -70,7 +71,8 @@ function cvFace2(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
         ctx.strokeStyle = col(_dk(S.base, 0.42), 0.8); ctx.lineWidth = 2.6; ctx.beginPath(); ctx.ellipse(ex_ + sd * 5, ey - 2, 11 * w_, eh * 0.66, 0, sd > 0 ? -1.9 : -1.2, sd > 0 ? 1.4 : 2.2 + 3.14, sd < 0); ctx.stroke();
         ctx.fillStyle = col(S.dark, 0.3); ellipse(ctx, ex_ + sd * 3, ey + 6, 5 * w_, 9); ctx.fill();
         ctx.strokeStyle = col(_dk(S.base, 0.5), 0.45); ctx.lineWidth = 1.8; ellipse(ctx, ex_ + sd * 2, ey, 22 * w_, eh); ctx.stroke();
-    }
+    } };
+    if (!P.earsFront) drawEars();
     // ---------------- the head
     const HP = cv2HeadPts(P, e, j, ck, fx, far), headPts = HP.pts, chinY = HP.chinY;
     const headPath = () => smoothPath(ctx, headPts, true, 0.9);
@@ -115,6 +117,7 @@ function cvFace2(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     ctx.strokeStyle = col(_dk(S.dark, 0.3), 0.42); ctx.lineWidth = 2.2 / Math.max(0.5, s * 0.6); headPath(); ctx.stroke();
     // ---------------- hair, brows, eyes, nose, mouth
     ttHair(ctx, PP, e, Lt, t, fx);
+    if (P.earsFront) { ctx.save(); ctx.beginPath(); ctx.rect(-600, -600, 1200, 1200); headPts.forEach((q, k) => k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.clip('evenodd'); drawEars(); ctx.restore(); }
     ctx.save(); ctx.translate(0, pf * 0.8);
     for (const sd of [-1, 1]) cv2Brow(ctx, PP, e, sd, fx, sd === far ? 0.86 : 1);
     for (const sd of [-1, 1]) cv2Eye(ctx, PP, e, sd, fx, Lt, t, sd === far ? Math.max(0.62, 1 - Math.abs(yaw) * 0.9) : 1);
@@ -177,7 +180,7 @@ function cv2Eye(ctx, P, e, sd, fx, Lt, t, w) {
         ctx.restore();
         ctx.fillStyle = '#0a0605'; ellipse(ctx, ix, iy, ir * pu, ir * pu); ctx.fill();
         // the upper lid's shadow across the top of the iris
-        ctx.fillStyle = lg(ctx, 0, iy - ir, 0, iy - ir * 0.2, [[0, 'rgba(20,8,4,0.5)'], [1, 'rgba(20,8,4,0)']]); ctx.fillRect(ix - ir, iy - ir, ir * 2, ir * 0.9);
+        ctx.save(); ellipse(ctx, ix, iy, ir, ir); ctx.clip(); ctx.fillStyle = lg(ctx, 0, iy - ir, 0, iy - ir * 0.2, [[0, 'rgba(20,8,4,0.5)'], [1, 'rgba(20,8,4,0)']]); ctx.fillRect(ix - ir, iy - ir, ir * 2, ir * 0.9); ctx.restore();
         // catchlights: the key (soft, upper, toward the light) and a small fill below
         const kx = ix + (lx >= 0 ? 1 : -1) * ir * 0.34, ky = iy - ir * 0.38;
         ctx.fillStyle = 'rgba(255,250,242,0.95)'; ellipse(ctx, kx, ky, ir * 0.2, ir * 0.17, -0.3); ctx.fill();
@@ -427,7 +430,10 @@ function cv2MayaHair(ctx, P, e, Lt, t, fx) {
     // a few flyaways
     ctx.strokeStyle = col(_lt(hc, 0.35), 0.3); ctx.lineWidth = 1.1; for (let k = 0; k < 7; k++) { const a0 = -2.5 + k * 0.32, x0 = Math.cos(a0) * 166 + fx(-8), y0 = -130 + Math.sin(a0) * 180; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x0 * 1.08 + fbm(t + k, k) * 6, y0 - 14, x0 * 1.14 + 6 * Math.sin(k), y0 - 4); ctx.stroke(); }
 }
-{ const _h = ttHair; ttHair = function (ctx, P, e, Lt, t, fx) { if (P.v2 && P.hair === 'wavy') return cv2MayaHair(ctx, P, e, Lt, t, fx); return _h(ctx, P, e, Lt, t, fx); }; }
+{ const _h = ttHair; ttHair = function (ctx, P, e, Lt, t, fx) { if (P.v2 && P.hair === 'wavy') return cv2MayaHair(ctx, P, e, Lt, t, fx);
+    // the V1 caps (side, crop, tousled, curly) were cut for the V1 skull: on the V2 skull they sit a little wide of it
+    if (P.v2 && !P.child && ['side', 'crop', 'tousled', 'curly'].includes(P.hair)) { ctx.save(); ctx.translate(0, -40 + (P.hairDY || 0)); ctx.scale(P.hairSX ?? 1.08, P.hairSY ?? 1.04); ctx.translate(0, 40); _h(ctx, P, e, Lt, t, fx); ctx.restore(); return; }
+    return _h(ctx, P, e, Lt, t, fx); }; }
 
 // the rim light along a hair mass on the key side: a stroke that fades across the head (never a clipped hard edge)
 function cv2HairRim(ctx, Lt, path) {

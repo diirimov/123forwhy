@@ -91,7 +91,6 @@ function cvHugArmDraw(ctx, g, A, BM_) {
         ctx.beginPath(); ctx.ellipse(c[0], c[1] + 16 * ms, 95 * ms, 44 * ms, A.phi + Math.PI / 2 + 0.3, 0, TAU); ctx.fill();
         ctx.lineCap = 'round'; ctx.strokeStyle = `rgba(30,12,4,${0.26 * k})`; ctx.lineWidth = 56 * ms; ctx.beginPath(); ctx.moveTo(A.el[0], A.el[1] + 34 * ms); ctx.lineTo(A.wr[0], A.wr[1] + 34 * ms); ctx.stroke(); ctx.restore(); }
     const R = cvArm2(ctx, A.sk[0], A.sk[1], A.wr[0], A.wr[1], ms, 1, M, g.Lt, { sleeve: 'knit', col: M.knit, gshade: BM_.gshade, elbow: A.el, handRot: A.rot, hand: A.hand, ease: 6 });
-    window.__dbgArm = { sk: A.sk, el: A.el, wr: A.wr, Lp: R.Lp.map(p => p.map(Math.round)), Rp: R.Rp.map(p => p.map(Math.round)) };
     cv2Caps(ctx, g.mx, g.my, ms, M, g.exM, g.Lt, g.t, {}, [1]);
     // her hair between and over the fingertips (the fingers sink into it), pushed along by the stroke
     if (A.front && A.u > 0.86 && R && R.hand && R.hand.tips) { const kk = smooth((A.u - 0.86) / 0.14), hcol = L.hairCol || '#4a2a1a', rr = rngFrom(907);
@@ -106,6 +105,115 @@ function cvHugArmDraw(ctx, g, A, BM_) {
 // Maya's hand, one motion across the cut: still while Lily lands in the hug; she looks down; it lifts from her side
 // (8.95, behind Lily, in the wide shot) and comes over onto Lily's head (9.33, in the close shot)
 function cvHugReach(t) { return t < 8.95 ? 0 : t < 9.091 ? 0.42 * smooth((t - 8.95) / 0.141) : lerp(0.42, 1, easeOut(clamp((t - 9.091) / 0.24), 2.4)); }
+
+// ---------------------------------------------------------------- 1 · "In 2020" (0 – 0.909): her eyes (V2)
+// The same ECU (wet night street, the ambulance's light bar off her right shoulder), now with the V2 face: her hair
+// tucked behind her ears so the mask's elastic visibly hooks over them; the red and blue bar mirrored in her wet eyes;
+// a quieter, more human dread -- brows drawn together and up in the middle, lower lids tense, eyes glistening -- and
+// a slow swallow (the mask pulls in) before her eyes snap to us on the clap (0.455) and widen a little.
+const CV_S01W = Object.assign({}, CV.maya, { facemask: 'surgical', top: 'parka', maskCol: '#a8cce4', foreheadK: 0.1, earsFront: true, v2: true });
+cvReshot(0, 0.909, (ctx, lt, t) => {
+    const st = cvStrobe(t), hd = { x: fbm(t * 1.4, 4) * 9, y: fbm(t * 1.2, 9) * 7 };
+    soft(ctx, 's01bg', 9, c => { const C = cvCam({ X: 4.2, Y: 1.7, hy: 760, f: 720 });
+        cvStreet(c, t, C, { mood: 'night', light: 0, zNear: 4, wind: 1.4 });
+        cvCar(c, C, CV_MOOD.night, { X: 6.5, Z: 10, ax: 'x', dir: -1, kind: 'amb', t, dist: 0, lightsOn: true }); });
+    cvBokeh(ctx, [[930, 520, 70, '#ff3a2a', st.r], [1010, 640, 46, '#3a6aff', st.b], [120, 380, 54, '#ffcf8a', 0.7], [260, 250, 36, '#ffd8a0', 0.5], [60, 760, 80, '#ffc070', 0.45], [840, 300, 40, '#ffe0b0', 0.4], [700, 180, 30, '#a8c0ff', 0.5]]);
+    cvStrobeWash(ctx, st, 1060, 560, 1300, 0.9);
+    const s = 1.74 + 0.07 * lt, x = 530 + hd.x, y = 830 + hd.y;
+    const snap = easeOut(clamp((t - 0.43) / 0.1), 3), gulp = Math.sin(clamp((t - 0.16) / 0.2) * Math.PI), blink = (t > 0.05 && t < 0.17) ? Math.sin((t - 0.05) / 0.12 * Math.PI) * 0.85 : 0;
+    const ex = Object.assign({}, CVX.maskDread, {
+        lookX: lerp(0.62, 0.0, snap), lookY: lerp(-0.1, 0.02, snap), yaw: lerp(0.2, 0.06, snap), roll: lerp(0.035, -0.01, snap), pitch: lerp(0.03, -0.02, snap) - 0.02 * gulp,
+        browIn: lerp(0.7, 0.85, snap), browUp: lerp(0.35, 0.6, snap), fearBrow: lerp(0.45, 0.6, snap), wide: lerp(0.08, 0.3, snap), open: lerp(1.0, 1.08, snap), squint: lerp(0.18, 0.04, snap),
+        tear: 0.4, blink, breath: 0.5 + 0.4 * Math.sin(t * 13) + 0.5 * gulp,
+        reflect: [{ x: 0.42, y: -0.34, col: '#ff4a3a', a: 0.25 + 0.6 * st.r }, { x: 0.78, y: -0.2, col: '#5a8aff', a: 0.25 + 0.6 * st.b }] });
+    const key = cvMixH('#a8b8e8', st.r > st.b ? '#ff8a80' : '#8aa8ff', 0.55 * Math.max(st.r, st.b));
+    const Lt = { x: 0.62, key, amb: '#0c0e1c', rim: st.r > st.b ? '#ff5040' : '#5a80ff', rimK: 0.7 + 0.8 * Math.max(st.r, st.b), k: 0.82 };
+    hvFace(ctx, x, y, s, CV_S01W, ex, Lt, t);
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = lg(ctx, x - 200, 0, x + 420, 0, [[0, 'rgba(0,0,0,0)'], [1, st.r > st.b ? col('#ff3020', 0.5 * st.r) : col('#3060ff', 0.5 * st.b)]]); ctx.fillRect(0, 0, W, H); ctx.restore();
+    cvRain(ctx, t, 70, st.r > st.b ? '#ffb0a8' : '#b8c8ff', 0.22, 5, 70, 0.22, 2200, 1.4);
+    soft(ctx, 's01rain', 3, c => cvRain(c, t, 14, '#e8ecff', 0.5, 9, 160, 0.22, 2600, 3), 0.8);
+}, { post: { grade: 'rgba(20,30,90,0.3)', vig: 1.0 }, name: 'S01 masked ECU, strobes (V2)' });
+
+// ---------------------------------------------------------------- 4 · the ambulance (2.5 – 3.182), rebuilt
+// A low camera on the empty night avenue. The ambulance swings out of the far lane and comes at the lens in three-
+// quarter view: the light bar strobing red and blue on the 16ths, the headlights flaring as they turn toward us, the
+// whole vehicle mirrored in the wet asphalt. The body leans a little into the swerve and rides the road. Same street,
+// moon and rain as V1; the shot is cut by the flatline stop at 3.182.
+function cvAmbPath(lt) {
+    const A_ = [-2.3, 12.6], B_ = [-2.08, 10.4], C_ = [0.15, 6.7], q = (s, i) => (1 - s) * (1 - s) * A_[i] + 2 * (1 - s) * s * B_[i] + s * s * C_[i];
+    const dq = (s, i) => 2 * (1 - s) * (B_[i] - A_[i]) + 2 * s * (C_[i] - B_[i]);
+    let dist = 0; for (let i = 0; i < 24; i++) { const s0 = lt * i / 24, s1 = lt * (i + 1) / 24; dist += Math.hypot(q(s1, 0) - q(s0, 0), q(s1, 1) - q(s0, 1)); }
+    return { X: q(lt, 0), Z: q(lt, 1), yaw: Math.atan2(dq(lt, 0), -dq(lt, 1)), dist };
+}
+cvReshot(2.5, 3.182, (ctx, lt, t) => {
+    const M = CV_MOOD.night, st = cvStrobe(t), pa = cvAmbPath(lt), pb = cvAmbPath(Math.min(1, lt + 0.02));
+    const turn = (pb.yaw - pa.yaw) / 0.02;   // the swerve's rate: the body leans out of it
+    const C = cvCam({ X: lerp(-0.85, 0.55, easeInOut(lt, 2)), Y: 0.85 + 0.012 * Math.sin(t * 31), hy: 1010, f: 1080 });
+    const o = { mood: 'night', light: 0, wind: 1.6, shutters: 1, extra: [], zNear: 2, zebra: 7.6, sky: (c) => cvMoon(c, 650 - lt * 70, 255, 58, t) };
+    let lamps = [];
+    o.extra.push({ z: pa.Z, f: () => { lamps = cvAmb2(ctx, C, { X: pa.X, Z: pa.Z, yaw: pa.yaw, t, dist: pa.dist, st, roll: clamp(turn * 0.05, -0.04, 0.04), heave: 0.012 * Math.sin(t * 27) + 0.006 * Math.sin(t * 61), pitch: 0.002 * Math.sin(t * 19), wet: 0.34, blur: 0.25 }); } });
+    cvStreet(ctx, t, C, o);
+    // the light bar on the facades and the street
+    for (const L_ of lamps) glow(ctx, L_.x, L_.y, 640, L_.c, 0.12 * L_.k);
+    cvStrobeWash(ctx, st, cvP(C, pa.X, 2, pa.Z)[0], 860, 1300, 0.4);
+    cvRain(ctx, t, 60, '#c8d4ff', 0.18, 11, 60, 0.15, 2100, 1.3);
+}, { post: { grade: 'rgba(20,30,100,0.26)', vig: 1.0 }, name: 'S04 ambulance night (V2)' });
+
+// ---------------------------------------------------------------- 7 · the café (6.818 – 7.727): two friends, the clink
+// Two friends at the counter, turned to each other. He is mid-story (talking, his free hand loose), she listens and
+// grins; she lifts her cup first (6.93, a small dip before it rises), he follows a beat later (7.0) and their cups meet
+// on the kick at 7.273 -- each hand wrapped round its own cup, the fingers curled across the sleeve. The cups knock back
+// and settle; she laughs (head back, shoulders bouncing on the beat), he grins at her. Nothing moves in unison: their
+// timing, glances and laughs are offset.
+const CV_FR_A2 = Object.assign({}, CV_FR_A, { v2: true }), CV_FR_B2 = Object.assign({}, CV_FR_B, { v2: true, hairSX: 1.13, hairSY: 1.0, hairDY: 22 });
+cvReshot(6.818, 7.727, (ctx, lt, t) => {
+    const C = cvCam({ X: 0.1 - lt * 0.15, Y: 1.45, hy: 760, f: 1000 }), LtC = { x: -0.45, key: '#ffe2bc', amb: '#4a3428', rim: '#ffd8a0', rimK: 0.75, k: 1 };
+    soft(ctx, 's7bg', 7, c => { cvCafe(c, t, C, {});
+        cvStand(c, C, CV_CAFE_P[4], 0.4, 5.2, hbPose({ turn: 0.4, dir: -1, ex: Object.assign({}, CVX.smile, { lookX: 0.3, lookY: -0.2 }) }), LtC, t, 0.25);
+        cvStand(c, C, CV_CAFE_P[3], -0.6, 5.6, hbPose({ turn: 0.3, dir: 1, ex: CVX.smile }), LtC, t, 0.25);
+        cvHighTable(c, C, 1.9, 4.1, t, 2);
+        cvStand(c, C, CV_CAFE_P[2], 1.45, 4.15, hbPose({ turn: 0.45, dir: 1, ex: hx('laughing'), aN: { to: [250, -620], curl: 0.75 } }), LtC, t, 0.3);
+        cvStand(c, C, CV_CAFE_P[1], 2.35, 4.2, hbPose({ turn: 0.45, dir: -1, ex: CVX.beam, aN: { to: [230, -640], curl: 0.75 } }), LtC, t, 0.3);
+        cvStand(c, C, CV_CAFE_P[0], -1.7, 4.4, hbPose({ turn: 0.5, dir: 1, ex: CVX.smile, aN: { to: [200, -600], curl: 0.7 } }), LtC, t, 0.3); });
+    glow(ctx, 160, 420, 700, '#fff0d0', 0.25);
+    const push = easeInOut(clamp(lt / 0.909), 2), zm = 1.12 + 0.035 * push; ctx.save(); ctx.translate(540, 880); ctx.scale(zm, zm); ctx.translate(-540, -880);
+    // ---- timing: she lifts first, he follows; the clink on the kick; the knock and the laugh
+    const clinkT = 7.273, dipA = Math.sin(clamp((t - 6.9) / 0.1) * Math.PI) * (t < 7.0 ? 1 : 0), upA = easeInOut(clamp((t - 6.95) / (7.235 - 6.95)), 2.2), upB = easeInOut(clamp((t - 7.0) / (clinkT - 7.0)), 1.8);
+    const knock = t >= clinkT ? Math.exp(-(t - clinkT) / 0.07) * Math.sin((t - clinkT) / 0.07 * 1.6) : 0, after = t >= clinkT ? 1 - Math.exp(-(t - clinkT) / 0.12) : 0;
+    const laughA = smooth(span(t, clinkT + 0.03, clinkT + 0.2)), bobA = Math.abs(Math.sin((t - clinkT - 0.03) / (BM.beat * 0.5) * Math.PI)) * laughA * (1 - 0.4 * smooth(span(t, 7.55, 7.727)));
+    const grinB = smooth(span(t, clinkT + 0.08, clinkT + 0.3)), nodB = Math.sin(clamp((t - clinkT - 0.1) / 0.32) * Math.PI) * grinB;
+    const talkB = t < 7.02 ? Math.abs(Math.sin((t - 6.818) * 17)) * (1 - smooth(span(t, 6.97, 7.02))) : 0;
+    const xa = 276, ya = 812 + 5 * bobA, sa = 0.86, xb = 812, yb = 826 + 3 * nodB, sb = 0.9;
+    // ---- the cups: held at the chest, then each raised across the body by the near arm to meet between them (hers
+    // arrives first and waits a moment for his)
+    const cupS = 1.45, settle = Math.exp(-Math.max(0, t - 7.235) / 0.06) * (t > 7.235 ? 1 : 0);
+    const ca = [lerp(318, 484, upA) - 10 * knock - 3 * settle, lerp(1262, 1006, upA) + 12 * dipA - 5 * settle + 4 * bobA + 6 * after];
+    const cb = [lerp(772, 594, upB) + 12 * knock, lerp(1282, 1014, upB) + 3 * nodB + 4 * after];
+    const rotA = lerp(0.14, -0.05, upA) - 0.1 * knock, rotB = lerp(-0.16, 0.07, upB) + 0.12 * knock;
+    // the elbows stay low by the waist; the forearm crosses the chest
+    const elA = [lerp(120, 206, upA), lerp(1590, 1470, upA) + 8 * bobA], elB = [lerp(990, 924, upB), lerp(1610, 1490, upB)];
+    // ---- faces: offset glances (at each other, to the cups as they rise, back to each other), the laugh
+    const glA = smooth(span(t, 7.02, 7.12)) * (1 - smooth(span(t, 7.24, 7.32))), glB = smooth(span(t, 7.1, 7.18)) * (1 - smooth(span(t, 7.27, 7.36)));
+    const exA = Object.assign({}, CVX.smile, { smile: lerp(0.9, 1, laughA), cheek: lerp(0.66, 0.92, laughA), squint: lerp(0.3, 0.55, laughA), shut: lerp(0.55, 0.2, laughA), jaw: 0.05 + 0.15 * laughA + 0.06 * bobA, flush: 0.1 + 0.08 * laughA,
+        browUp: 0.2 + 0.15 * laughA, yaw: 0.3 - 0.05 * laughA, bodyYaw: 0.28, lookX: lerp(0.62, 0.35, glA), lookY: lerp(0.05, 0.5, glA), pitch: -0.07 * laughA - 0.03 * bobA + 0.03 * glA, roll: 0.05 * laughA + 0.02 * Math.sin(t * 3),
+        closed: 0.6 * laughA * (0.6 + 0.4 * bobA), blink: t < 6.95 ? hxBlink(t, 74) : 0, breath: 0.3 + 0.4 * bobA, shoulders: 0.25 * bobA + 0.1 * upA, hairLag: 0.3 * bobA });
+    const exB = Object.assign({}, CVX.beam, { smile: lerp(0.7, 1, grinB), cheek: lerp(0.55, 0.85, grinB), squint: lerp(0.25, 0.45, grinB), shut: t < 7.02 ? 0.1 : lerp(0.45, 0.12, grinB), jaw: 0.16 * talkB + 0.12 * grinB + 0.03 * nodB, talk: talkB,
+        browUp: 0.3 + 0.25 * talkB * Math.sin(t * 9) ** 2 + 0.15 * grinB, yaw: -0.28 + 0.04 * nodB, bodyYaw: -0.25, lookX: lerp(-0.6, -0.4, glB), lookY: lerp(0.02, 0.5, glB), pitch: 0.06 * nodB + 0.02 * glB, roll: -0.04 * grinB,
+        blink: t < 7.0 ? hxBlink(t, 75) : 0, breath: 0.3 + 0.2 * nodB, shoulders: 0.12 * upB });
+    // ---- the cup arms end where cv2CupHold puts the wrist; the hand and cup are drawn under the cuff
+    const gA = cv2CupHold(null, ca[0], ca[1], cupS, rotA, -1, CV_FR_A2, LtC, { elbow: elA, geom: true }), gB = cv2CupHold(null, cb[0], cb[1], cupS, rotB, 1, CV_FR_B2, LtC, { elbow: elB, geom: true });
+    const holdA = c => { c.save(); c.setTransform(CV2_BASE); cv2CupHold(c, ca[0], ca[1], cupS, rotA, -1, CV_FR_A2, LtC, { elbow: elA, squeeze: 0.3 * upA }); c.restore(); };
+    const holdB = c => { c.save(); c.setTransform(CV2_BASE); cv2CupHold(c, cb[0], cb[1], cupS, rotB, 1, CV_FR_B2, LtC, { elbow: elB, squeeze: 0.3 * upB }); c.restore(); };
+    hvFace(ctx, xa, ya, sa, CV_FR_A2, exA, LtC, t, { arms: { L: { w: gA.wrist, elbow: elA, handFn: holdA, shadow: true, gshade: null }, R: { behind: true, swing: 0.05 } } });
+    hvFace(ctx, xb, yb, sb, CV_FR_B2, exB, LtC, t, { arms: { L: { behind: true, swing: -0.06 }, R: { w: gB.wrist, elbow: elB, handFn: holdB, shadow: true, gshade: null } } });
+    // the cups and hands again over everything but the cuffs (they are nearer the lens than the arms and the bodies)
+    cv2CupHold(ctx, ca[0], ca[1], cupS, rotA, -1, CV_FR_A2, LtC, { elbow: elA, squeeze: 0.3 * upA, over: true });
+    cv2CupHold(ctx, cb[0], cb[1], cupS, rotB, 1, CV_FR_B2, LtC, { elbow: elB, squeeze: 0.3 * upB, over: true });
+    if (t >= clinkT && t < clinkT + 0.3) { const d = t - clinkT, r = rngFrom(17), mx = (ca[0] + cb[0]) / 2, my = Math.min(ca[1], cb[1]) - 110;
+        glow(ctx, mx, my, 120, '#fff6e0', 0.5 * (1 - d / 0.3)); for (let k = 0; k < 8; k++) { const a = -Math.PI * (0.15 + 0.7 * r()), v = 220 + r() * 200; ctx.fillStyle = `rgba(150,100,60,${0.7 * (1 - d / 0.3)})`; ellipse(ctx, mx + Math.cos(a) * v * d, my + Math.sin(a) * v * d + 700 * d * d, 4, 4); ctx.fill(); } }
+    ctx.restore();
+    ttMotes(ctx, t, 0, 300, W, 900, 40, '#ffe8c0', 0.3, 7);
+}, { post: { grade: 'rgba(120,80,40,0.16)', vig: 0.85 }, name: 'S07 cafe V2: two friends, the clink' });
 
 // ---------------------------------------------------------------- 8a · the kitchen, wide (7.727 – 9.091)
 // Maya at the stove, humming, shaking the pan on the beats; the flip on the kick (8.182), the pancake turning over in

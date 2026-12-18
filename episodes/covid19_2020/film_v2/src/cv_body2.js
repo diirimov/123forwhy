@@ -267,7 +267,7 @@ function cvArm2(ctx, sx, sy, wx, wy, s, side, P, Lt, o = {}) {
     const handRot = o.handRot ?? (Math.atan2(fwdy, fwdx) + Math.PI / 2 + (o.wrist || 0) * side);
     const ho = Object.assign({ pose: 'relaxed', child: P.child, size: P.child ? 0.78 : (P.female ? 1 : 1.08) }, o.hand || {});
     const handArgs = [ctx, wx + fwdx * 6 * s, wy + fwdy * 6 * s, s, handRot, side, S, Lt, ho];
-    let hand = null; if (!o.noHand && o.handFirst !== false) hand = cvHand2(...handArgs);
+    let hand = null; if (o.handFn) hand = o.handFn(ctx, { wx, wy, fwdx, fwdy, el: [ex, ey] }); else if (!o.noHand && o.handFirst !== false) hand = cvHand2(...handArgs);
     // ---- skin (bare forearms, or the arm below a short sleeve)
     const path = (from, to, open) => { ctx.beginPath(); ctx.moveTo(Lp[from][0], Lp[from][1]); for (let i = from + 1; i <= to; i++) ctx.lineTo(Lp[i][0], Lp[i][1]);
         if (open === 'sides') { ctx.moveTo(Rp[to][0], Rp[to][1]); } else ctx.lineTo(Rp[to][0], Rp[to][1]);
@@ -276,6 +276,9 @@ function cvArm2(ctx, sx, sy, wx, wy, s, side, P, Lt, o = {}) {
     const litN = (() => { const tx = (C[C.length - 1][0] - C[0][0]), ty = (C[C.length - 1][1] - C[0][1]), tl = Math.hypot(tx, ty) || 1; return [-ty / tl, tx / tl]; })();
     const shadeG = (c, w0) => { if (o.gshade) { const g = o.gshade; return lg(ctx, g.p0[0], g.p0[1], g.p1[0], g.p1[1], cv2Stops(c, 1, g.litR)); }
         const m = C[Math.floor(C.length / 2)], k = (litN[0] * lx) > 0 ? -1 : 1; return lg(ctx, m[0] + litN[0] * w0 * k, m[1] + litN[1] * w0 * k, m[0] - litN[0] * w0 * k, m[1] - litN[1] * w0 * k, [[0, col(_dk(c, 0.3))], [0.55, col(c)], [0.88, col(_lt(c, 0.1))], [1, col(_dk(c, 0.08))]]); };
+    // o.shadowClip(ctx): the arm casts a soft shadow onto whatever that clip allows (the torso it lies across)
+    if (o.shadowClip) { const k0 = Math.round(C.length * 0.3), off = o.shadowOff || [-(Lt.x ?? 0.5) * 34 * s, 26 * s];
+        ctx.save(); o.shadowClip(ctx); ctx.filter = `blur(${Math.max(2, 12 * s)}px)`; ctx.translate(off[0], off[1]); path(k0, C.length - 1); ctx.fillStyle = 'rgba(24,12,6,0.4)'; ctx.fill(); ctx.restore(); }
     if (short || bare) {
         const from = bare ? 0 : Math.max(0, endI - 2), to = C.length - 1;
         ctx.save(); ctx.lineJoin = 'round'; path(from, to, 'sides'); ctx.strokeStyle = ink; ctx.lineWidth = lw * 2; ctx.stroke();
@@ -316,6 +319,14 @@ function cvArm2(ctx, sx, sy, wx, wy, s, side, P, Lt, o = {}) {
         // the lit edge
         { const lit = (litN[0] * lx) > 0 ? Lp : Rp; ctx.strokeStyle = col(Lt.rim || '#ffe0b0', 0.3 * Math.min(1.4, Lt.rimK ?? 0.6)); ctx.lineWidth = 6 * s; ctx.beginPath(); for (let i = 2; i <= to; i++) i > 2 ? ctx.lineTo(lit[i][0], lit[i][1]) : ctx.moveTo(lit[i][0], lit[i][1]); ctx.stroke(); }
         ctx.restore();
+        // a hard bend folds the forearm over the upper arm: one cloth shape would lose the forearm, so where it lies over
+        // the upper arm it gets its own edge and a soft shadow on the sleeve beside it
+        if (bendAmt > 0.5 && o.overlapEdge !== false) { const eI = N1 + 3, f0 = Math.min(to, eI + 2), k = clamp((bendAmt - 0.5) / 0.3);
+            const fore = () => { ctx.beginPath(); ctx.moveTo(Lp[f0][0], Lp[f0][1]); for (let i = f0 + 1; i <= to; i++) ctx.lineTo(Lp[i][0], Lp[i][1]); for (let i = to; i >= f0; i--) ctx.lineTo(Rp[i][0], Rp[i][1]); ctx.closePath(); };
+            ctx.save(); path(KD, eI - 2); ctx.clip();
+            ctx.save(); ctx.beginPath(); ctx.rect(-6000, -6000, 12000, 12000); ctx.moveTo(Lp[f0][0], Lp[f0][1]); for (let i = f0 + 1; i <= to; i++) ctx.lineTo(Lp[i][0], Lp[i][1]); for (let i = to; i >= f0; i--) ctx.lineTo(Rp[i][0], Rp[i][1]); ctx.closePath(); ctx.clip('evenodd');
+            ctx.filter = `blur(${Math.max(2, 7 * s)}px)`; ctx.strokeStyle = col(_dk(c0, 0.7), 0.4 * k); ctx.lineWidth = 20 * s; fore(); ctx.stroke(); ctx.restore();
+            ctx.lineJoin = 'round'; ctx.strokeStyle = col(_dk(c0, 0.72), 0.6 * k); ctx.lineWidth = lw * 1.1; fore(); ctx.stroke(); ctx.restore(); }
         // the cuff: a band at the sleeve's end, its opening a curve that bulges toward the hand; the wrist goes into it
         if (!short) { const a = Lp[to], b = Rp[to], m = C[to], k = 16 * s, tip = [m[0] + fwdx * k, m[1] + fwdy * k], a2 = Lp[to - 2], b2 = Rp[to - 2];
             const band = () => { ctx.beginPath(); ctx.moveTo(a2[0], a2[1]); ctx.lineTo(a[0], a[1]); ctx.quadraticCurveTo(tip[0] + (a[0] - m[0]) * 0.1, tip[1] + (a[1] - m[1]) * 0.1, b[0], b[1]); ctx.lineTo(b2[0], b2[1]); ctx.quadraticCurveTo(m[0] + fwdx * k * 0.3, m[1] + fwdy * k * 0.3, a2[0], a2[1]); ctx.closePath(); };
@@ -347,4 +358,109 @@ function cvArm2(ctx, sx, sy, wx, wy, s, side, P, Lt, o = {}) {
     }
     if (!o.noHand && o.handFirst === false) hand = cvHand2(...handArgs);
     return { sh: [sx, sy], el: [ex, ey], wr: [wx, wy], hand, handArgs, Lp, Rp, C };
+}
+
+// a takeaway cup (paper, kraft sleeve, white lid), centred at (x, y); for a V2 hand to hold (cvHand2 o.only behind/front)
+function cv2Cup(ctx, x, y, s, rot, Lt, o = {}) {
+    const lx = Lt.x ?? 0.5, w = 74 * s, h = 120 * s, tk = TT_INK;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0);
+    ctx.fillStyle = lg(ctx, -w * 0.5, 0, w * 0.5, 0, [[0, '#c8c4bc'], [0.45 + lx * 0.2, '#fbf9f4'], [1, '#bdb8ae']]); ctx.beginPath(); ctx.moveTo(-w * 0.5, -h * 0.5); ctx.lineTo(w * 0.5, -h * 0.5); ctx.lineTo(w * 0.38, h * 0.5); ctx.quadraticCurveTo(0, h * 0.56, -w * 0.38, h * 0.5); ctx.closePath(); ctx.fill(); ctx.strokeStyle = tk; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = lg(ctx, -w * 0.5, 0, w * 0.5, 0, [[0, '#8a6038'], [0.5, '#c0905a'], [1, '#7a5230']]); ctx.beginPath(); ctx.moveTo(-w * 0.47, -h * 0.18); ctx.lineTo(w * 0.47, -h * 0.18); ctx.lineTo(w * 0.42, h * 0.22); ctx.quadraticCurveTo(0, h * 0.27, -w * 0.42, h * 0.22); ctx.closePath(); ctx.fill();   // the kraft sleeve
+    ctx.strokeStyle = 'rgba(60,36,16,0.35)'; ctx.lineWidth = 1.4; for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(k * w * 0.13, -h * 0.17); ctx.lineTo(k * w * 0.12, h * 0.22); ctx.stroke(); }   // its corrugation
+    if (o.logo !== false) { ctx.fillStyle = 'rgba(255,240,220,0.7)'; ctx.beginPath(); ctx.arc(-w * 0.05, h * 0.02, w * 0.13, 0, TAU); ctx.fill(); ctx.fillStyle = '#7a5230'; ctx.beginPath(); ctx.arc(-w * 0.05, h * 0.02, w * 0.07, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = '#f4f2ee'; ctx.beginPath(); ctx.roundRect(-w * 0.56, -h * 0.62, w * 1.12, h * 0.14, 5 * s); ctx.fill(); ctx.strokeStyle = tk; ctx.lineWidth = 2; ctx.stroke();   // the lid
+    ctx.fillStyle = '#e8e6e0'; ctx.beginPath(); ctx.roundRect(-w * 0.4, -h * 0.7, w * 0.8, h * 0.1, 4 * s); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(40,30,20,0.5)'; ctx.beginPath(); ctx.ellipse(w * 0.12, -h * 0.66, w * 0.1, h * 0.018, 0, 0, TAU); ctx.fill();   // the sip hole
+    ctx.restore();
+}
+
+// ---------------------------------------------------------------- a hand wrapped round a takeaway cup
+// cv2CupHold(ctx, x, y, s, rot, side, P, Lt, o) -> {wrist, K}
+//   The cup (cv2Cup at (x, y), scale s, tilt rot) held round its sleeve: the palm against the cup's side (side -1 the
+//   left side, +1 the right), the back of the hand and its knuckles at that edge, four fingers curling round the front
+//   of the cylinder (their backs, knuckle wrinkles and nails toward us), the thumb tucked round the back. o.elbow
+//   [x, y] (same space) aims the back of the hand toward the forearm; the returned wrist is where the arm should end.
+//   o.size scales the hand (1 a woman's, ~1.08 a man's); o.squeeze 0..1 presses the fingers in; o.geom: no drawing.
+function cv2CupHold(ctx, x, y, s, rot, side, P, Lt, o = {}) {
+    const w = 74 * s, h = 120 * s, hs = o.size ?? (P.female ? 1 : 1.08), cm = 0.1 * w * hs;   // px per cm of hand
+    const rcAt = yy => w * lerp(0.5, 0.38, clamp((yy + h * 0.5) / h));
+    const e = 0.07, th0 = -0.22, wrapK = 1.22;
+    const FW = [1.62, 1.68, 1.58, 1.36].map(v => v * cm), FL = [9.0, 9.9, 9.3, 7.3].map(v => v * cm), PH = [[0.47, 0.29, 0.24], [0.46, 0.3, 0.24], [0.46, 0.3, 0.24], [0.45, 0.29, 0.26]];
+    // the fingers stack down the sleeve, the index on top
+    const yTop = -h * 0.17 + (o.gripY || 0) * h, F = []; let yy = yTop;
+    for (let k = 0; k < 4; k++) { const r = FW[k] / 2; yy += r; const rc = rcAt(yy) - (o.squeeze || 0) * 0.6 * cm, R = rc + r * 0.92, thT = th0 + FL[k] / R * wrapK;
+        F.push({ k, r, yc: yy, R, thT, j: [th0 + FL[k] * PH[k][0] / R * wrapK, th0 + FL[k] * (PH[k][0] + PH[k][1]) / R * wrapK] }); yy += r * 1.02; }
+    const K = [-(F[0].R + F[3].R) / 2 * Math.cos(th0) - 0.25 * cm, (F[0].yc + F[3].yc) / 2];   // the knuckles' centre (cup-local, left side)
+    // the forearm's direction (cup-local, the hand on the left): toward the elbow, or down and out
+    const toLocal = (px, py) => { const dx = px - x, dy = py - y, c = Math.cos(-rot), sn = Math.sin(-rot); let lx_ = dx * c - dy * sn, ly_ = dx * sn + dy * c; if (side > 0) lx_ = -lx_; return [lx_, ly_]; };
+    const toShot = (lx_, ly_) => { if (side > 0) lx_ = -lx_; const c = Math.cos(rot), sn = Math.sin(rot); return [x + lx_ * c - ly_ * sn, y + lx_ * sn + ly_ * c]; };
+    let dir = [-0.55, 0.84]; if (o.elbow) { const q = toLocal(o.elbow[0], o.elbow[1]), dx = q[0] - K[0], dy = q[1] - K[1], d = Math.hypot(dx, dy) || 1; dir = [dx / d, dy / d]; }
+    if (dir[0] > -0.25) { dir[0] = -0.25; const d = Math.hypot(dir[0], dir[1]); dir = [dir[0] / d, dir[1] / d]; }   // the wrist never crosses in front of the cup
+    const Lh = 5.6 * cm, Wc = [K[0] + dir[0] * Lh, K[1] + dir[1] * Lh], nrm = [-dir[1], dir[0]];
+    const out = { wrist: toShot(Wc[0] - dir[0] * 0.6 * cm, Wc[1] - dir[1] * 0.6 * cm), K: toShot(K[0], K[1]) };
+    if (o.geom || !ctx) return out;
+    const S = P.skin, base = S.base, lxw = (Lt.x ?? 0.5) * (side > 0 ? -1 : 1), ink = col(mix(S.dark, '#140804', 0.45), 0.62), lw = 2.2;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); if (side > 0) ctx.scale(-1, 1);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // o.over: a second pass drawn over the arm (the cup and the hand are nearer the lens than the upper arm), cut
+    // off short of the wrist so the cuff from the first pass still wraps it
+    if (o.over) { const c0 = [Wc[0] - dir[0] * 1.5 * cm, Wc[1] - dir[1] * 1.5 * cm], big = 4000, tx = -dir[1], ty = dir[0];
+        ctx.beginPath(); ctx.moveTo(c0[0] + tx * big, c0[1] + ty * big); ctx.lineTo(c0[0] - tx * big, c0[1] - ty * big); ctx.lineTo(c0[0] - tx * big - dir[0] * big, c0[1] - ty * big - dir[1] * big); ctx.lineTo(c0[0] + tx * big - dir[0] * big, c0[1] + ty * big - dir[1] * big); ctx.closePath(); ctx.clip(); }
+    // ---- the thumb, round the back of the cup: only its root shows between the hand and the cup's edge
+    { const a = [K[0] - 1.0 * cm, F[0].yc - F[0].r * 0.6], b = [K[0] + 0.4 * cm, F[0].yc - F[0].r * 2.0], c2 = [K[0] + 3.5 * cm, F[0].yc - F[0].r * 2.1];
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.9 * cm + lw * 2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(b[0], b[1], c2[0], c2[1]); ctx.stroke();
+      ctx.strokeStyle = col(_dk(base, 0.12)); ctx.lineWidth = 1.9 * cm; ctx.stroke(); }
+    // ---- the cup
+    ctx.save(); if (side > 0) ctx.scale(-1, 1); cv2Cup(ctx, 0, 0, s, 0, Lt, o.cup || {}); ctx.restore();
+    // the fingers ride a little diagonal round the cylinder (each its own way), tapering to soft pads
+    const Y = (f, th) => f.yc + e * f.R * Math.sin(th) + f.dg * (th - th0) * f.r;
+    const PQ = (f, th) => [-f.R * Math.cos(th), Y(f, th)], rAt = (f, th) => f.r * lerp(1, 0.84, clamp((th - th0) / (f.thT - th0)));
+    F.forEach((f, k) => { f.dg = [0.18, 0.26, 0.34, 0.46][k] + (o.dg || 0); });
+    // their shadow on the sleeve
+    ctx.save(); ctx.beginPath(); ctx.rect(-w * 0.5, -h * 0.5, w, h); ctx.clip(); ctx.filter = `blur(${2.5 * s}px)`; ctx.fillStyle = 'rgba(40,20,8,0.3)';
+    for (const f of F) { ctx.beginPath(); for (let i = 0; i <= 12; i++) { const th = lerp(0, f.thT, i / 12), q = PQ(f, th); ctx.lineTo(q[0] + 3 * s, q[1] + rAt(f, th) * 0.6); }
+        for (let i = 12; i >= 0; i--) { const th = lerp(0, f.thT, i / 12), q = PQ(f, th); ctx.lineTo(q[0] + 3 * s, q[1] + rAt(f, th) * 1.35); } ctx.fill(); }
+    ctx.restore();
+    const band = (f, a0, a1, k = 1, tipK = 1) => { const n = 16; ctx.beginPath(); for (let i = 0; i <= n; i++) { const th = lerp(a0, a1, i / n), q = PQ(f, th); ctx.lineTo(q[0], q[1] - rAt(f, th) * k); }
+        const qt = PQ(f, a1), rt = rAt(f, a1) * k, sx = Math.max(0.55, Math.sin(a1)) * tipK; ctx.ellipse(qt[0], qt[1], rt * sx, rt, 0, -Math.PI / 2, Math.PI / 2, false);
+        for (let i = n; i >= 0; i--) { const th = lerp(a0, a1, i / n), q = PQ(f, th); ctx.lineTo(q[0], q[1] + rAt(f, th) * k); } ctx.closePath(); };
+    const xL = -w * 0.5 - 3 * cm, xR = w * 0.5, a0 = -0.05;
+    for (let k = 3; k >= 0; k--) { const f = F[k], c0 = mix(base, '#e8a08a', 0.05);
+        band(f, a0, f.thT); ctx.strokeStyle = ink; ctx.lineWidth = lw * 2; ctx.stroke();
+        const qm = PQ(f, f.thT * 0.5); ctx.fillStyle = lg(ctx, 0, qm[1] - f.r, 0, qm[1] + f.r, [[0, col(_lt(c0, 0.12))], [0.3, col(c0)], [0.78, col(_dk(c0, 0.14))], [1, col(_dk(c0, 0.3))]]); ctx.fill();
+        ctx.save(); band(f, a0, f.thT); ctx.clip();
+        const tx = PQ(f, f.thT)[0]; ctx.fillStyle = lg(ctx, xL, 0, Math.max(tx + f.r, xL + 1), 0, lxw < 0 ? [[0, 'rgba(255,240,220,0.1)'], [0.55, 'rgba(0,0,0,0)'], [1, col(S.dark, 0.3)]] : [[0, col(S.dark, 0.18)], [0.5, 'rgba(0,0,0,0)'], [1, 'rgba(255,240,220,0.12)']]);
+        ctx.fillRect(xL - 50, qm[1] - f.r * 3, xR - xL + 200, f.r * 6);
+        // the finger above shades this one's top (they press together)
+        if (k > 0) { ctx.fillStyle = lg(ctx, 0, qm[1] - f.r, 0, qm[1] - f.r * 0.35, [[0, col(S.dark, 0.3)], [1, col(S.dark, 0)]]); ctx.fillRect(xL - 50, qm[1] - f.r * 3, xR - xL + 200, f.r * 3); }
+        // the knuckle wrinkles at the two finger joints, a soft light on each knuckle
+        for (const jt of f.j) { const q = PQ(f, jt), sq = Math.max(0.3, Math.sin(jt)), rr = rAt(f, jt);
+            ctx.fillStyle = rg(ctx, q[0], q[1] - rr * 0.25, 1, rr * 0.9, [[0, col(_lt(base, 0.14), 0.4)], [1, col(base, 0)]]); ellipse(ctx, q[0], q[1] - rr * 0.25, rr * 0.9 * sq, rr * 0.65); ctx.fill();
+            ctx.strokeStyle = col(_dk(base, 0.4), 0.3); ctx.lineWidth = 1.2; for (const dx of [-0.2, 0.06]) { ctx.beginPath(); ctx.moveTo(q[0] + dx * rr * sq, q[1] - rr * 0.5); ctx.quadraticCurveTo(q[0] + (dx + 0.14) * rr * sq, q[1] - rr * 0.05, q[0] + dx * rr * sq, q[1] + rr * 0.35); ctx.stroke(); } }
+        // the nail on the last joint, toward us: small, the same warm tone, a pale free edge and a glint
+        { const tl = (FL[k] * PH[k][2]) / f.R * wrapK, n0 = f.thT - tl * 0.55, n1 = f.thT - tl * 0.03;
+          if (Math.sin(n1) > 0.05) { ctx.save(); ctx.globalAlpha = clamp(Math.sin((n0 + n1) / 2) * 1.4) * 0.9; band(f, n0, n1, 0.56, 0.8); ctx.fillStyle = col(mix(base, '#f2cfc4', 0.32)); ctx.fill(); ctx.strokeStyle = col(_dk(base, 0.32), 0.4); ctx.lineWidth = 1.1; ctx.stroke();
+            const qe = PQ(f, n1 - (n1 - n0) * 0.12); ctx.fillStyle = col(_lt(base, 0.28), 0.5); ellipse(ctx, qe[0], qe[1], f.r * 0.22 * Math.sin(n1), f.r * 0.42); ctx.fill();
+            const qn = PQ(f, lerp(n0, n1, 0.42)); ctx.fillStyle = 'rgba(255,255,255,0.38)'; ellipse(ctx, qn[0], qn[1] - f.r * 0.22, f.r * 0.34 * Math.sin(n1), f.r * 0.1); ctx.fill(); ctx.restore(); } }
+        ctx.restore();
+        ctx.strokeStyle = ink; ctx.lineWidth = lw; band(f, a0, f.thT); ctx.stroke();
+    }
+    // ---- the back of the hand: smooth knuckle bumps at the cup's edge, the back running down to the wrist
+    { const kn = F.map(f => PQ(f, th0 + 0.12)), top = [kn[0][0] - 0.1 * cm, kn[0][1] - F[0].r * 1.0], bot = [kn[3][0] + 0.2 * cm, kn[3][1] + F[3].r * 0.95];
+      const ww = 2.8 * cm, up = nrm[1] < 0 ? 1 : -1, wT = [Wc[0] + nrm[0] * ww * up, Wc[1] + nrm[1] * ww * up], wB = [2 * Wc[0] - wT[0], 2 * Wc[1] - wT[1]];
+      const thenar = [lerp(top[0], wT[0], 0.42) - 1.1 * cm, lerp(top[1], wT[1], 0.42) - 0.4 * cm], hyp = [lerp(bot[0], wB[0], 0.45) + 0.2 * cm, lerp(bot[1], wB[1], 0.45) + 0.6 * cm];
+      const edge = []; for (let k = 0; k < 4; k++) { const q = kn[k], r = F[k].r; edge.push([q[0] + 0.62 * cm, q[1] - r * 0.15]); if (k < 3) edge.push([lerp(q[0], kn[k + 1][0], 0.5) + 0.38 * cm, lerp(q[1], kn[k + 1][1], 0.5) + (F[k].r - F[k + 1].r) * 0.5]); }
+      const outline = [top].concat(edge, [bot, hyp, wB, wT, thenar]);
+      const back = () => smoothPath(ctx, outline, true, 0.55);
+      back(); ctx.strokeStyle = ink; ctx.lineWidth = lw * 2; ctx.stroke();
+      ctx.fillStyle = lg(ctx, K[0] - 3.5 * cm, 0, K[0] + 0.8 * cm, 0, lxw < 0 ? [[0, col(_lt(base, 0.08))], [0.6, col(base)], [1, col(_dk(base, 0.1))]] : [[0, col(_dk(base, 0.2))], [0.65, col(base)], [1, col(_lt(base, 0.05))]]); ctx.fill();
+      ctx.save(); back(); ctx.clip();
+      ctx.fillStyle = lg(ctx, 0, top[1], 0, bot[1] + 1.5 * cm, [[0, 'rgba(255,240,220,0.08)'], [0.6, 'rgba(0,0,0,0)'], [1, col(S.dark, 0.25)]]); ctx.fillRect(-w * 2, -h, w * 4, h * 2);   // rounder: the little-finger side turns under
+      for (let k = 0; k < 4; k++) { const q = kn[k]; ctx.fillStyle = rg(ctx, q[0] + 0.25 * cm, q[1] - F[k].r * 0.25, 1, F[k].r * 1.15, [[0, col(_lt(base, 0.2), 0.45)], [1, col(base, 0)]]); ellipse(ctx, q[0] + 0.25 * cm, q[1] - F[k].r * 0.25, F[k].r * 1.1, F[k].r * 0.9); ctx.fill();
+          ctx.strokeStyle = col(_lt(base, 0.12), 0.2); ctx.lineWidth = 0.5 * cm; ctx.beginPath(); ctx.moveTo(q[0] - 0.3 * cm, q[1]); ctx.quadraticCurveTo(lerp(q[0], Wc[0], 0.4) - 0.2 * cm, lerp(q[1], Wc[1], 0.4), lerp(q[0], Wc[0], 0.8), lerp(q[1], Wc[1], 0.8)); ctx.stroke(); }
+      ctx.fillStyle = lg(ctx, Wc[0] + dir[0] * 0.4 * cm, Wc[1] + dir[1] * 0.4 * cm, Wc[0] - dir[0] * 2.4 * cm, Wc[1] - dir[1] * 2.4 * cm, [[0, col(S.dark, 0.38)], [1, col(S.dark, 0)]]); ctx.fillRect(-w * 2, -h, w * 4, h * 2);   // into the cuff
+      ctx.restore();
+      ctx.strokeStyle = col(_dk(base, 0.3), 0.3); ctx.lineWidth = 1.3; for (let k = 1; k < 4; k++) { const q = kn[k], r = F[k].r; ctx.beginPath(); ctx.moveTo(q[0] + 0.7 * cm, q[1] - r * 0.98); ctx.lineTo(q[0] + 1.6 * cm, q[1] - r * 0.98 + 0.1 * cm); ctx.stroke(); } }
+    ctx.restore();
+    return out;
 }

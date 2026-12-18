@@ -271,8 +271,23 @@ function cvMask(ctx, P, e, Lt, t, fx) {
     const ex = sd => sd * 150 * P.w - fx(sd === far ? 30 : 10);
     ctx.lineCap = 'round';
     if (kind === 'n95') { ctx.strokeStyle = 'rgba(120,150,200,0.95)'; ctx.lineWidth = 7; for (const sd of [-1, 1]) { if (sd === far && Math.abs(yaw) > 0.3) continue; ctx.beginPath(); ctx.moveTo(X(sd, 118), 80); ctx.quadraticCurveTo(ex(sd) + sd * 6, 60 - dy * 0.5, ex(sd) + sd * 12, -40 - dy * 0.4); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(sd, 112), 160); ctx.quadraticCurveTo(ex(sd) + sd * 8, 150, ex(sd) + sd * 14, 120 - dy * 0.3); ctx.stroke(); } }
-    else { ctx.strokeStyle = kind === 'cloth' ? shade(c, 0.1) : 'rgba(244,248,250,0.95)'; ctx.lineWidth = 4.5; for (const sd of [-1, 1]) { if (sd === far && Math.abs(yaw) > 0.32) continue; const ey = 18 - dy * (1 - on) * 0.4;
-        ctx.beginPath(); ctx.moveTo(X(sd, 132), 46); ctx.quadraticCurveTo(ex(sd) - sd * 6, 20 - dy * 0.6, ex(sd), ey - 24 - dy * 0.6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(sd, 126), 170); ctx.quadraticCurveTo(ex(sd) - sd * 2, 120 - dy * 0.5, ex(sd) + sd * 2, ey + 40 - dy * 0.6); ctx.stroke(); } }
+    else for (const sd of [-1, 1]) { if (sd === far && Math.abs(yaw) > 0.32) continue;
+        const pin = e.loopPinch && e.loopPinch[sd], hk = pin ? clamp((e.loopHook && e.loopHook[sd]) ?? 0) : 1, ex_ = ex(sd) - sd * 2;
+        const elastic = kind === 'cloth' ? shade(c, 0.1) : 'rgba(240,246,250,0.96)';
+        if (pin && hk < 1) {   // the loop held out by the fingers: two strands from the mask's corners, taut, to the pinch
+            const px = pin[0], py = pin[1] - dy, sag = (1 - hk) * 6;
+            const strand = (x0, y0) => { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + px) / 2 - sd * 4, (y0 + py) / 2 + sag, px, py); };
+            ctx.save(); ctx.filter = 'blur(3px)'; ctx.translate(sd * 3, 6); ctx.strokeStyle = col(P.skin.dark, 0.35); ctx.lineWidth = 6; strand(X(sd, 130), 48); ctx.stroke(); strand(X(sd, 124), 168); ctx.stroke(); ctx.restore();
+            ctx.strokeStyle = elastic; ctx.lineWidth = 3.6; strand(X(sd, 130), 48); ctx.stroke(); strand(X(sd, 124), 168); ctx.stroke();
+            ctx.strokeStyle = 'rgba(150,170,190,0.6)'; ctx.lineWidth = 1.4; ctx.save(); ctx.translate(0, 1.6); strand(X(sd, 130), 48); ctx.stroke(); strand(X(sd, 124), 168); ctx.stroke(); ctx.restore();
+        } else if (P.earsFront && on > 0.98) {   // the elastic loops hooked round the ears: over the top of each ear and under its lobe
+            const up = () => { ctx.beginPath(); ctx.moveTo(X(sd, 130), 48); ctx.bezierCurveTo(X(sd, 136) + sd * 2, 26, ex_ - sd * 18, 0, ex_ - sd * 10, -12); ctx.quadraticCurveTo(ex_ - sd * 2, -22, ex_ + sd * 9, -21); };
+            const lo = () => { ctx.beginPath(); ctx.moveTo(X(sd, 124), 168); ctx.bezierCurveTo(X(sd, 130) + sd * 6, 132, ex_ - sd * 14, 92, ex_ - sd * 6, 66); ctx.quadraticCurveTo(ex_ + sd * 4, 74, ex_ + sd * 12, 64); };
+            ctx.save(); ctx.filter = 'blur(2px)'; ctx.translate(sd * 2, 4); ctx.strokeStyle = col(P.skin.dark, 0.45); ctx.lineWidth = 6; up(); ctx.stroke(); lo(); ctx.stroke(); ctx.restore();   // their shadow on the skin
+            ctx.strokeStyle = elastic; ctx.lineWidth = 3.6; up(); ctx.stroke(); lo(); ctx.stroke();
+            ctx.strokeStyle = 'rgba(150,170,190,0.6)'; ctx.lineWidth = 1.4; ctx.save(); ctx.translate(0, 1.6); up(); ctx.stroke(); lo(); ctx.stroke(); ctx.restore();
+        } else { const ey = 18 - dy * (1 - on) * 0.4; ctx.strokeStyle = kind === 'cloth' ? shade(c, 0.1) : 'rgba(244,248,250,0.95)'; ctx.lineWidth = 4.5;
+            ctx.beginPath(); ctx.moveTo(X(sd, 132), 46); ctx.quadraticCurveTo(ex(sd) - sd * 6, 20 - dy * 0.6, ex(sd), ey - 24 - dy * 0.6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(sd, 126), 170); ctx.quadraticCurveTo(ex(sd) - sd * 2, 120 - dy * 0.5, ex(sd) + sd * 2, ey + 40 - dy * 0.6); ctx.stroke(); } }
     let out;
     if (kind === 'n95') {   // a moulded cup: rounded outline from the bridge of the nose to under the chin, a centre seam
         out = [[X(-1, 0), 12], [X(1, 70), 26], [X(1, 120), 82], [X(1, 118), 160], [X(1, 70), 218 + bh * 0.3], [X(1, 0), 236 + bh * 0.4], [X(-1, 70), 218 + bh * 0.3], [X(-1, 118), 160], [X(-1, 120), 82], [X(-1, 70), 26]];
