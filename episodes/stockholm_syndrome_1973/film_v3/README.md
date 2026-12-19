@@ -92,7 +92,7 @@ dial), the handset pickup, the gas hiss, a gun on the floor, camera shutters, fl
 window of the stem at least 12 LU under the music (9 LU for the focus events: gunshots, cup, alarm). The stops at
 21.36, 45.0 and 55.91 carry no effects and no beds.
 
-Film mix: −14.1 LUFS integrated, true peak −1.3 dBTP before AAC (see the delivery figures below for the encoded file).
+Film mix: −14.1 LUFS integrated, true peak −1.3 dBTP. Delivered file (after AAC, `qc.sh`): 60.000 s, 3600 frames, 60/1, −14.1 LUFS, −1.3 dBFS, no black frames, 68 MB.
 
 ## History notes
 
