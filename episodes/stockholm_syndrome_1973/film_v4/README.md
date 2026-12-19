@@ -15,6 +15,13 @@ ending (from 55.2 s). Only four shot files changed: `src/ss_v3_f.js`, `ss_v3_g.j
 |---|---|
 | `../STOCKHOLM_SYNDROME_V2_FINAL_1080P60.mp4` | the polished film: 3600 frames, 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz stereo |
 | `FILM_MIX.wav` | the film audio, **the same file as V3** (byte-identical copy): soundtrack + opening line + SFX stem |
+| `../STOCKHOLM_SYNDROME_V2_FINAL_1080P60_qc_sheet.png` | `qc.sh` contact sheet of the encoded file |
+
+Verified on the delivered file (`qc.sh`, ffprobe): 60.000 s, 3600 frames, 1080×1920, `r_frame_rate` 60/1, H.264 High
+yuv420p, AAC LC 320k 48 kHz stereo; −14.1 LUFS integrated, −1.3 dBFS peak after AAC; no black frames; 67.9 MB.
+The decoded audio is bit-identical to the V3 master's (same MD5), so the soundtrack and narration are untouched.
+Re-rendered segments that hold no changed shot (36, 45, 46, 53) decode frame-identical to V3; 26 stills taken from
+the reused segments' time ranges render pixel-identical from the V3 and V4 code.
 
 The master is assembled from 60 one-second segments. The 26 segments that contain a changed shot or a memory of one
 (25–26, 30–36, 39–55) were rendered again from this folder; the other 34 (the opening 0–24, 27–29, 37–38 and the
@@ -31,6 +38,8 @@ ending 56–59) are the V3 render's own segments, so those frames are the approv
 | 5 · whole-film check | 0–60 | all | 200 stills, one every 0.3 s, on 10 contact sheets, with zoomed crops of anything suspicious. Two more faults found and fixed (both in the police assault): **H7 (41.8–42.7)** the drill officer's fists hung below the feed wheel's knobs instead of holding them; now each fist closes round a knob (the wrist sits half a fist short of it along the forearm) and both hands turn with the wheel as it feeds. **H10 (43.76–43.99)** the masked officer's support hand was cut off by a vertical line (his layer box ended at x = 500) and dangled under the rifle like a claw; the layer now spans the frame and the hand cradles the fore-end from underneath, the fingers curled over its top. Nothing else was found: no detached limbs, floating objects or layer-order errors |
 
 The memory flashbacks at 53.9–55.2 s replay F4 and H frames, so they show the polished jacket and telephone moments.
+Segment 44 (44.28–45.0 s) also differs from V3, slightly: the soft foreground telephone in H13 is drawn by the
+same telephone function as the call scene, so its cradle edge reads a little lighter; nothing else in it changed.
 
 ## Rebuild
 
