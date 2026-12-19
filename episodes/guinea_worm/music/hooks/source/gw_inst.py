@@ -243,11 +243,32 @@ def djembe(kind="tone", vel=1.0, idx=0, tune=0.0):
     return _taper(_norm(y) * vel * 0.6)
 
 
+# ============================================================================ talking drum (A)
+QUINTO_MIDI = 56.6          # measured pitch of the VCSL quinto open tone (pYIN and spectral peak agree)
+
+
+def talking(start, end, vel=1.0, bend=0.09, delay=0.012, idx=0, length=0.42):
+    """A talking drum from a REAL hand-drum hit: the VCSL quinto open tone, played back at a varying speed so
+    its pitch moves from `start` to `end` (MIDI) the way a player squeezes the cords after the stroke: the
+    stroke rings at `start` for `delay` s, then glides to `end` with time constant `bend`/3. start == end is
+    a plain tuned stroke."""
+    y = perc("quinto", 1.0, idx, length=0.6, decay=0.22, hp=90)
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    m = np.where(t < delay, start, end + (start - end) * np.exp(-(t - delay) / max(bend / 3, 1e-4)))
+    pos = np.cumsum(2 ** ((m - QUINTO_MIDI) / 12.0)) - 1.0
+    ok = pos < len(y) - 1
+    out = np.zeros(n)
+    out[ok] = np.interp(pos[ok], np.arange(len(y)), y)
+    return _taper(_norm(out) * vel)
+
+
 # ============================================================================ water drops (tuned)
-def drop(midi, vel=1.0, size=1.0, decay=None, rise=4.0, seed=0, tick=0.25, second=0.18, drift=0.12):
+def drop(midi, vel=1.0, size=1.0, decay=None, rise=4.0, seed=0, tick=0.25, second=0.18, drift=0.12, second_iv=12):
     """A tuned water drop. The bubble's resonance starts `rise` semitones LOW and closes up onto `midi` in
     ~18 ms (the 'plink' upward chirp everyone recognises as water), then rings with a soft upward drift. A
-    small impact tick precedes it; a faint second, higher bubble trails 12-25 ms later. size > 1 = a bigger,
+    small impact tick precedes it; a faint second bubble `second_iv` semitones higher (an octave: it can never
+    clash with a chord) trails 12-25 ms later. size > 1 = a bigger,
     rounder, longer drop (the 'bloop'). `drift` (semitones) is the soft rise while it rings, centred on the
     note so the drop stays in tune with the instruments that double it."""
     r = _rng(seed)
@@ -260,7 +281,7 @@ def drop(midi, vel=1.0, size=1.0, decay=None, rise=4.0, seed=0, tick=0.25, secon
     env = np.minimum(t / 0.0015, 1) * np.exp(-t / dec)
     y = np.sin(ph) * env + 0.08 * np.sin(2 * ph) * env ** 2
     d2 = int(r.uniform(0.012, 0.025) * SR)
-    f2 = midi_hz(midi + 7 + r.uniform(-0.3, 0.3) - 3 * np.exp(-t[:-d2 or None] / 0.004)) if d2 else None
+    f2 = midi_hz(midi + second_iv + r.uniform(-0.3, 0.3) - 3 * np.exp(-t[:-d2 or None] / 0.004)) if d2 else None
     if d2 and second:
         ph2 = TAU * np.cumsum(f2) / SR
         e2 = np.minimum(t[:n - d2] / 0.001, 1) * np.exp(-t[:n - d2] / (dec * 0.45))

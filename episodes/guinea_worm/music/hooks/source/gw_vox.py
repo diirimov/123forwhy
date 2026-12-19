@@ -96,6 +96,25 @@ def f0_midi(key):
     return float(librosa.hz_to_midi(np.median(f0[ok])))
 
 
+@functools.lru_cache(maxsize=None)
+def loud_midi(key):
+    """Median voiced pitch of the frames within 3 dB of the syllable's peak level. For a gliding syllable (the
+    rising 'ah', the 'WOO' whoop) this is the pitch the ear takes from it, where the plain median is pulled
+    towards the quiet start of the glide."""
+    y = syl(key)
+    f0, _, _ = librosa.pyin(y, fmin=65, fmax=1000, sr=SR, frame_length=2048, hop_length=240)
+    e = librosa.feature.rms(y=y, frame_length=2048, hop_length=240, center=True)[0][:len(f0)]
+    m = librosa.hz_to_midi(f0)
+    ok = (~np.isnan(m)) & (e > db_lin(-3.0) * e.max())
+    if ok.sum() < 3:
+        return f0_midi(key)
+    return float(np.median(m[ok]))
+
+
+def db_lin(d):
+    return 10 ** (d / 20.0)
+
+
 def _rb(y, semis):
     """Formant-preserving pitch shift with Rubber Band R3 (CLI), cached on disk."""
     if abs(semis) < 1e-4:
@@ -122,11 +141,12 @@ def _resample_shift(y, semis):
     return np.interp(np.arange(n) * r, np.arange(len(y)), y)
 
 
-def voice(key, midi=None, shift=0.0, throat=0.0, gain=1.0):
-    """One human voice: syllable `key` tuned so its median pitch lands on `midi` (or shifted by `shift`
-    semitones if midi is None), with its formants scaled by `throat` semitones (+ = smaller/brighter)."""
+def voice(key, midi=None, shift=0.0, throat=0.0, gain=1.0, ref="median"):
+    """One human voice: syllable `key` tuned so its median pitch (ref='median') or the pitch of its loudest part
+    (ref='loud', for gliding syllables) lands on `midi` (or shifted by `shift` semitones if midi is None), with
+    its formants scaled by `throat` semitones (+ = smaller/brighter)."""
     y = syl(key)
-    m0 = f0_midi(key)
+    m0 = loud_midi(key) if ref == "loud" else f0_midi(key)
     semis = shift if (midi is None or m0 is None) else (midi - m0)
     semis = float(np.clip(semis, -9.0, 9.0))
     y = _rb(y, semis - throat)
@@ -135,7 +155,7 @@ def voice(key, midi=None, shift=0.0, throat=0.0, gain=1.0):
     return y * gain
 
 
-def group(parts, seed=0, width=0.8):
+def group(parts, seed=0, width=0.8, ref="median"):
     """Gang vocal. parts: list of (key, midi_or_None, gain). Each part becomes 2-3 voices with different
     pitch micro-offsets (cents), throats, delays and pans. Returns stereo, peak-normalised to 1."""
     r = np.random.default_rng(seed)
@@ -148,7 +168,7 @@ def group(parts, seed=0, width=0.8):
             d = 0.0 if (k == 0 and j == 0) else r.uniform(0.006, 0.032)
             pan = 0.0 if (k == 0 and j == 0) else float(np.clip(r.uniform(-1, 1) * width, -0.9, 0.9))
             y = voice(key, None if midi is None else midi + cents,
-                      shift=cents if midi is None else 0.0, throat=throat, gain=g * (1.0 if j == 0 else 0.7))
+                      shift=cents if midi is None else 0.0, throat=throat, gain=g * (1.0 if j == 0 else 0.7), ref=ref)
             layers.append((d, pan, y))
     n = max(int(d * SR) + len(y) for d, _, y in layers)
     out = np.zeros((n, 2))

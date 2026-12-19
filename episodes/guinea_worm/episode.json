@@ -4,12 +4,16 @@
  "year": "",
  "created": "2026-12-19",
  "production_rev": "e6ab698",
- "status": "research",
+ "status": "music: hook previews sent, awaiting the user's pick",
  "soundtrack": {
   "approved": false,
   "file": null,
   "bpm": null,
-  "preview": null
+  "preview": [
+   "music/hooks/GUINEA_WORM_A_PARASITE_GROOVE_15S.wav",
+   "music/hooks/GUINEA_WORM_B_CURSED_WATER_15S.wav",
+   "music/hooks/GUINEA_WORM_C_WORM_DANCE_15S.wav"
+  ]
  },
  "film": {
   "final": null,

@@ -28,7 +28,9 @@ claim; the Freesound pages below are the original uploads.
 * Cut into single syllables at measured boundaries (`SEG`): `hey_hi` (hey1), `hey_lo` (hey2), `ah` and `yeah`
   (yeah2), `go` (the "GO" of letsgo1), `woo` (woo1), `chop_a` to `chop_e` (chop1), `ooh` (ooh1).
 * Tuned to a chord tone with Rubber Band R3 **with formant preservation**, so each voice keeps its own timbre;
-  the syllable's median voiced pitch (pYIN) is moved to the target note, never more than 9 semitones.
+  the syllable's median voiced pitch (pYIN) is moved to the target note, never more than 9 semitones. For the
+  two gliding syllables (the rising "ah" and the "WOO" whoop) the pitch of their loudest part is used instead,
+  because that is the pitch the ear takes from a glide.
 * Stacked into gangs: two to five copies per shout, each a few cents apart, with a slightly different throat
   (a resample of a fraction of a semitone), 6-32 ms apart and panned. This is how studio gang vocals are made,
   and every layer is still the same human recording.
@@ -36,9 +38,9 @@ claim; the Freesound pages below are the original uploads.
 
 | Hook | Voices |
 |---|---|
-| A, The Parasite Groove | gang "HEY!" (hey1 on G4 and D4, hey2 on D3 and G3; over D7: A4, D4, D3); a leader's rising "AH" (yeah2) |
-| B, Cursed Water | sung "ah" fragments (chop1) on C4, Ab3, Db4, Bb3 and F4, with ping-pong echo; a reversed "ooh" swell |
-| C, The Worm Dance | gang "GO!" (letsgo1 on A2, C3, E3, E2; over E7: G#2, B2, E3, E2); group "WOO!" (woo1, two layers) |
+| A, The Parasite Groove | gang "HEY!" (hey1 on G4 and D4, hey2 on D3 and G3; over D7: A4, D4, D3); a leader's rising "AH" (yeah2, loudest part on G3) |
+| B, Cursed Water | sung "ah" fragments (chop1) on C4, Ab3, Db4, Bb3 and F4 (the last one on the push: Ab3), with ping-pong echo; a reversed "ooh" swell |
+| C, The Worm Dance | gang "GO!" (letsgo1 on A2, C3, E3, E2; over E7: G#2, B2, E3, E2); group "WOO!" (woo1, two layers, loudest part on F5 over Dm and E5 on the final Am) |
 
 The voice parts are separate stems (`vox_*.flac`). If you prefer your own recordings (for example chants you
 generate or record yourself), they can replace these syllables one for one: drop the files here, point `SEG` at

@@ -7,7 +7,7 @@ so the tune has a body on any speaker.
         bar 1  Fm   C6 . . Ab5 . . Bb5 . . G5 . . F5 (BLOOP F3) . . .     falling thirds: C-Ab, Bb-G, F
         bar 2  Db   C6 . . Ab5 . . Bb5 . . Gb5 . . F5 (BLOOP Db3)         the G turns Gb: the curse creeps in
         bar 3  Bbm  Db6 . . Bb5 . . C6 . . Ab5 . . F5 (BLOOP Bb2)
-        bar 4  Gb   Db6 . . Bb5 . . C6 . . Ab5 . . Gb5 (BLOOP Gb2)        C over Gb: the tritone, unsettling
+        bar 4  Gb   Db6 . . Bb5 . . C6 . . Ab5 . . Gb5 (BLOOP Db3)        C over Gb: the tritone, unsettling
   * Harmony i - VI - iv - bII (Fm Db Bbm Gb): the roots SINK by thirds and a semitone, the bass rolls down with
     them; the Neapolitan Gb is the 'wrong' chord that makes it uneasy.
   * Groove: tropical. Over the four-on-the-floor kick a rim + soft clap plays the dembow cells (3, 6, 11, 14), the
@@ -21,8 +21,9 @@ bars (1-based)  1    the drip hook from sample 0, kick, rolling bass, rim/clap c
                 2    beat 4 STOP: only the bloop and an echoing 'ah' fragment (water alone)
                 3    title accent: crash + sub, congas + rain enter; Bbm drip line
                 4    Gb (the Neapolitan), 'ah' fragments answer; reversed 'ooh' into bar 5
-                5-6  the drips doubled by a plucked string (glassy), bongos, the 'ah' answer in two voices
-                7    Bbm in octaves, the fullest bar
+                5    the drips doubled by a plucked string (glassy), bongos; the kalimba answers the bloop
+                6    a ripple before the bloop (Gb . Gb Ab | F); the 'ah' answer in two voices
+                7    Bbm: the drops in two-part harmony, the kalimba in octaves and answering: the fullest bar
                 8    Gb, a 32nd-note drip run, and the final PUSH on the '&' of 4 (14.318 s): F minor, bloop, crash,
                      ring-out to 15.000 s
 """
@@ -40,8 +41,16 @@ ROOT = {"Fm": F2, "Db": DB2, "Bbm": BB1, "Gb": GB1}
 # the drip line: (step, midi) on 0, 3, 6, 9 and the long drop on 12 (with the bloop on the chord root)
 DRIP = {"Fm": [84, 80, 82, 79, 77], "Db": [84, 80, 82, 78, 77], "Bbm": [85, 82, 84, 80, 77],
         "Gb": [85, 82, 84, 80, 78]}
-BLOOP = {"Fm": 53, "Db": 49, "Bbm": 46, "Gb": 42}
-PAD = {"Fm": [53, 56, 60, 65], "Db": [53, 56, 60, 61], "Bbm": [53, 58, 61, 65], "Gb": [54, 58, 61, 66]}
+# the bloop on the root, except on Gb: the bass already plays its leading note F2 on the '&' of 4 there, so the
+# bloop sits on the fifth (Db3) and no semitone rubs in the bass register
+BLOOP = {"Fm": 53, "Db": 49, "Bbm": 46, "Gb": 49}
+PAD = {"Fm": [53, 56, 60, 65], "Db": [49, 53, 56, 60], "Bbm": [53, 58, 61, 65], "Gb": [54, 58, 61, 66]}
+# the 'rain' hi-hat drops: chord tones only, around C7
+RAIN = {"Fm": [92, 96, 101, 104], "Db": [92, 97, 101, 104], "Bbm": [94, 97, 101, 106], "Gb": [94, 97, 102, 106]}
+# bars 5 and 7: the kalimba answers the bloop on the swung 16ths 13-15 (an echo of the falling thirds)
+KAL_ANSWER = {4: [72, 68, 67], 6: [73, 70, 68]}
+# bar 7: a second drop voice under the drip line (chord tones of Bbm)
+HARM7 = [82, 77, 80, 77, 73]
 KW = dict(tune=51.9, start=190, p_tau=0.026, hold=0.055, decay=0.19, drive=1.7, click=0.16, knock=0.12,
           knock_hz=1400)
 
@@ -96,12 +105,17 @@ def build():
                           s.t(b, x) + hum.ms(2.5), pan=0.4 if kd != "tumba" else -0.1)
             # rain: tiny high drops on the swung 16ths (a water hi-hat)
             rr = np.random.default_rng(500 + b)
+            line = DRIP[PLAN[b]]
             for x in (2, 5, 7, 10, 13, 15):
-                if x < stop:
-                    m = float(rr.choice([96, 98, 101, 103]))
-                    s.add("rain", G.drop(m, 0.5 * rr.uniform(0.6, 1.0), size=0.45, rise=3, seed=900 + b * 16 + x,
+                if x < stop and not (b == 7 and x > 10):     # bar 8: the drip run takes over the high register
+                    cur = line[min(x // 3, 4)]                # the drip note sounding at this 16th
+                    ok = [m for m in RAIN[PLAN[b]] if min((m - cur) % 12, (cur - m) % 12) > 1]
+                    m = float(rr.choice(ok))
+                    vr = 0.5 * rr.uniform(0.6, 1.0)
+                    s.add("rain", G.drop(m, vr, size=0.45, rise=3, seed=900 + b * 16 + x,
                                          tick=0.15, second=0.1), s.t(b, x) + hum.ms(3),
                           pan=float(rr.uniform(-0.7, 0.7)))
+                    s.note("rain", s.t(b, x), m, 0.05, vr)
         if b >= 4:
             for x, kd, v in ((1, "bongo_hm", 0.45), (2, "bongo_h", 0.7), (9, "bongo_hm", 0.45), (10, "bongo_l", 0.75),
                              (13, "bongo_h", 0.6)):
@@ -123,15 +137,12 @@ def build():
             riff = [x for x in riff if x[0] < 12]
         if b == 7:
             riff = [x for x in riff if x[0] < 12] + [(12, 1, 7, 0.75), (13, 1, 11, 0.8)]
-        prev = None
         for st, ln, iv, v in riff:
             m = r + iv
             t = s.t(b, st) + hum.ms(1.0)
             d = s.dur(b, st, ln) * 0.9
-            gl = prev if (prev is not None and st == 3 and abs(prev - m) <= 7) else None
-            s.add("bass", G.deep_roll(m, d, v, glide_from=gl), t)
+            s.add("bass", G.deep_roll(m, d, v), t)
             s.note("bass", t, m, d, v)
-            prev = m
 
     # ------------------------------------------------------------ the water hook
     for b, c in enumerate(PLAN):
@@ -156,11 +167,30 @@ def build():
             if b >= 4:      # bars 5-8: a glassy plucked string an octave ABOVE the kalimba (= the drops' octave)
                 s.add("pluck", X.ks_string(m, s.dur(b, st, 2), 0.6 * v, t60=0.7, bright=0.82, pick_pos=0.12,
                                            pick_tone=5000, seed=b * 16 + st), t + 0.006, pan=0.35)
+                s.note("pluck", t, m, s.dur(b, st, 2), 0.6 * v)
+            if b == 6:      # bar 7: the drops in two-part harmony (a second, smaller drop under each one)
+                hm = HARM7[k]
+                s.add("drip", G.drop(hm, 0.62 * v, size=0.9 if not last else 1.1, rise=4.0, seed=600 + st),
+                      t + 0.009, pan=-[-0.25, 0.25, -0.1, 0.2, 0.0][k])
+                s.note("drip", t, hm, s.dur(b, st, 3), 0.62 * v)
             if b == 6:      # bar 7: octaves
                 s.add("kalimba", G.kalimba(km - 12, s.dur(b, st, 3), v * 0.6, kind="tz"), t + 0.005, pan=0.15)
             if last:
                 s.add("bloop", G.drop(BLOOP[c], 1.0, size=2.6, rise=5.0, seed=300 + b, tick=0.1, second=0.12), t)
                 s.note("bloop", t, BLOOP[c], 0.45, 1.0)
+    # bar 6: a ripple before the bloop (Gb . Gb Ab | F): an echo drop and a grace drop
+    for st, m, v in ((10, 78, 0.5), (11, 80, 0.62)):
+        s.add("drip", G.drop(m, v, size=0.85, seed=650 + st), s.t(5, st), pan=0.3)
+        s.note("drip", s.t(5, st), m, s.s16, v)
+    # bars 5 and 7: the kalimba answers the bloop
+    for b, ms in KAL_ANSWER.items():
+        hum = Human(b * 5 + 300)
+        for k, m in enumerate(ms):
+            t = s.t(b, 13 + k) + hum.ms(2.0)
+            v = (0.62, 0.55, 0.6)[k] * hum.v(0.94, 1.03)
+            s.add("kalimba", G.kalimba(m, s.dur(b, 13 + k, 1) * 1.4, v, kind="tz"), t, pan=0.2)
+            s.note("kalimba", t, m, s.dur(b, 13 + k, 1), v)
+    s.cue(s.t(4, 13), "ANSWER", "the kalimba answers the bloop (bars 5 and 7)", 1)
     # bar 8: a 32nd drip run falling into the push
     run = [89, 87, 84, 82, 80, 77]
     for k, m in enumerate(run):
@@ -174,9 +204,11 @@ def build():
     # ------------------------------------------------------------ dark pad (from bar 3, low)
     for b in range(2, 8):
         c = PLAN[b]
-        ln = 14 if b == 7 else 16
+        ln = 10 if b == 7 else 16           # bar 8: the pad clears before the drip run falls onto F
         s.add("pad", I.pad(PAD[c], s.dur(b, 0, ln) * 0.97, 0.5, cutoff=900, attack=0.15, release=0.4,
                            seed=b * 3), s.t(b, 0))
+        for m in PAD[c]:
+            s.note("pad", s.t(b, 0), m, s.dur(b, 0, ln) * 0.97, 0.5)
 
     # ------------------------------------------------------------ voices: sung 'ah' fragments, a reversed crowd 'ooh'
     def frag(bar, step, key, midi, gain, label=None):
@@ -188,11 +220,11 @@ def build():
     frag(3, 13, "chop_c", 61, 0.9, "'ah' fragment over the Neapolitan")
     frag(3, 14.5, "chop_a", 58, 0.75)
     # bars 6 and 8: the fragment doubled by a second 'ah' on F4 (the 3rd of Db, the major 7th of Gb)
-    for bar, a, b_ in ((5, 60, 56), (7, 61, 58)):
+    for bar, a, b_ in ((5, 60, 56), (7, 61, 56)):     # bar 8's last fragment falls on the Fm push: Ab3
         frag(bar, 13, "chop_c", a, 0.85, "'ah' fragments in two voices")
         frag(bar, 13, "chop_d", 65, 0.55)
-        frag(bar, 14.5, "chop_a", b_, 0.7)
-    frag(7, 14, "chop_e", 65, 0.9, "the last 'ah' on the push")
+        frag(bar, 14.5, "chop_a", b_, 0.7 if bar == 5 else 0.5)
+    frag(7, 14, "chop_e", 65, 0.68, "the last 'ah' on the push")
 
     ooh = V.voice("ooh", shift=0.0)[::-1].copy()
     ooh = V.polish(ooh, hp=200, presence=1.0, air=1.5)
@@ -227,17 +259,17 @@ MIX = {
     "bass": dict(g=3.5, sc=4.0, rel=0.08, eq=((140, 0.9, -1.0), (280, 1.0, -3.0), (800, 1.0, 1.5))),
     "rim": dict(g=-6.0, room=-12, plate=-18),
     "clap": dict(g=-3.0, plate=-13, room=-14),
-    "shaker": dict(g=-12.0),
+    "shaker": dict(g=-12.0, ld=2.0),
     "cajon": dict(g=-12.0, room=-14),
     "conga": dict(g=-12.0, room=-12, hp=70),
     "bongo": dict(g=-14.0, room=-12),
-    "rain": dict(g=-12.0, plate=-14, hp=2000),
-    "drip": dict(g=-3.0, sc=1.5, rel=0.1, plate=-14, dly=-20, hp=250, eq=((1200, 0.9, 1.0),), tape=1.15),
-    "kalimba": dict(g=-4.0, sc=1.5, rel=0.1, room=-14, plate=-20, hp=140),
-    "pluck": dict(g=-7.0, plate=-16, hp=400),
-    "bloop": dict(g=-6.0, sc=2.0, rel=0.1, plate=-16, hp=90),
+    "rain": dict(g=-12.0, plate=-14, hp=2000, ld=3.0),
+    "drip": dict(g=-3.0, sc=1.5, rel=0.1, plate=-14, dly=-20, hp=250, eq=((1200, 0.9, 1.0),), tape=1.15, ld=3.0),
+    "kalimba": dict(g=-4.0, sc=1.5, rel=0.1, room=-14, plate=-20, hp=140, ld=3.0),
+    "pluck": dict(g=-7.0, plate=-16, hp=400, ld=3.0),
+    "bloop": dict(g=-6.0, sc=2.0, rel=0.1, plate=-16, hp=90, ld=2.0),
     "pad": dict(g=-17.0, sc=5.0, rel=0.18, chorus=0.4, hall=-14, hp=250, ld=3.0),
-    "vox_frag": dict(g=4.0, plate=-12, dly=-12, hp=150),
+    "vox_frag": dict(g=5.0, plate=-12, dly=-12, hp=150),
     "vox_swell": dict(g=0.0, plate=-13, hp=200),
     "impact": dict(g=-8.0),
     "crash": dict(g=-15.0, hall=-18),

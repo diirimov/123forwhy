@@ -8,25 +8,27 @@ Identity: a call-and-response INSIDE every bar.
         bar 2  Gm   G5 . F5  D5 . Eb5 D5 .          (falls into the same wriggle)
         bar 3  Eb   Bb4 . Eb5 G5 . Ab5 G5 .         (climbs, wriggles on top)
         bar 4  D7   A5 . F#5 D5 . Eb5 D5 .          (D7b9: the sinister turn)
-  * ANSWER (steps 9-15): the rubber bass rears up like the worm: a ghost on the 'e' of beat 3, an octave
-    'WOOP' that slides up on the '&', then it settles: 'da-WOOP . da-DUM .' = root, +12 (glide), b7, 5th.
-    It plays only between the kicks (Kuru's bounce), so the low end keeps bouncing.
+  * ANSWER (steps 9-15): the rubber bass is SILENT under the call and rears up like the worm only in the answer:
+    a ghost on the 'e' of beat 3, an octave 'WOOP' that slides up on the '&', then it settles: 'da-WOOP . da-DUM'
+    = root, +12 (glide), b7, 5th, always between the kicks. Call (wood) and answer (bass) never overlap.
   * VOICES (real CC0 recordings, tuned to the chord and stacked into a gang; no synthesis): 'HEY!' on the stop (bar 2
     beat 4), 'HEY!' pickups at bar 4, a leader's rising 'AH' that imitates the bass WOOP (bar 6), the gang
     joining the bass answer in bar 8 ('HEY! . HEY!'), and a last 'HEY!' on the final hit.
-  * Djembe (tones on '&-a', slaps on the backbeat and the last 'a'), clap + cajon on 2 and 4, a shaker that
-    leans on the '&', congas and an offbeat tambourine from bar 3, a kalimba interlocking part from bar 5,
-    balafon doubling the marimba from bar 5 (buzzing gourds: the bite on phone speakers).
+  * A TALKING DRUM from bar 3 (a real hand-drum stroke whose pitch the 'player' bends): low strokes on the 'a'
+    of beats 1 and 2, and a rising 'wooo-' bend on the last 16th of every bar that pulls into the next call.
+  * Djembe (tones on the '&-a' of beats 1 and 3, slaps on the 'a' of beats 2 and 4), clap + cajon on 2 and 4, a
+    shaker that leans on the '&', congas from bar 3, the marimba doubled an octave up from bar 5 and an octave
+    down in bars 7-8 (one wooden instrument family: the timbila/marimba-ensemble colour).
 
 bars (1-based)  1    the call from sample 0 over kick, bass, clap, djembe, shaker (narration bed)
                 2    the falling call; the bass WOOP; beat 4 STOP: the gang shouts 'HEY!' alone
-                3    title accent: crash + sub, full groove (congas, tambourine), Eb call
+                3    title accent: crash + sub, full groove (congas, talking drum), Eb call
                 4    D7b9 call, the gang 'HEY!' on the '&' of 4 into bar 5
-                5    the call doubled by balafon an octave up; kalimba interlock enters
+                5    the call doubled by a second marimba an octave up
                 6    Cm call; the leader sings the bass WOOP ('AH' rising)
                 7    Eb call in octaves, log-drum accents
                 8    D7b9 call; the band and the gang play the answer in unison: 'da-WOOP . HEY! HEY!' + djembe roll
-                9    FINAL HIT on Gm: kick + bass + marimba/balafon chord + crash + 'HEY!', ring-out to 15.000 s
+                9    FINAL HIT on Gm: kick + bass + marimba chord + crash + 'HEY!', ring-out to 15.000 s
 """
 import numpy as np
 import instruments as I
@@ -72,9 +74,9 @@ def build():
     s.chord(8, 0, "Gm")
     s.section(0, "call", "marimba call 'G Bb D-Eb-D' from sample 0; bass answers between the kicks")
     s.section(1, "stop", "falling call; beat 4 STOP: the gang shouts 'HEY!' alone")
-    s.section(2, "groove", "title accent: crash + sub; full groove, Eb call (G-Ab-G wriggle)")
+    s.section(2, "groove", "title accent: crash + sub; congas and the talking drum enter, Eb call (G-Ab-G wriggle)")
     s.section(3, "turn", "D7b9 call; 'HEY!' pickup into bar 5")
-    s.section(4, "double", "balafon doubles the call an octave up; kalimba interlock")
+    s.section(4, "double", "a second marimba doubles the call an octave up")
     s.section(5, "leader", "Cm call; the leader sings the bass WOOP ('AH' rising)")
     s.section(6, "octaves", "Eb call in octaves, log drum")
     s.section(7, "unison", "D7b9 call; band + gang play the answer together: 'da-WOOP . HEY! HEY!'")
@@ -94,7 +96,7 @@ def build():
                 t = s.t(b, x) + hum.ms(1.5)
                 s.add("clap", I.clap(hum.v(0.93, 1.02), idx=b * 2 + x, tail=0.1, tone=1300), t)
                 s.add("cajon", G.perc("cajon_slap", hum.v(0.85, 1.0), idx=b + x, length=0.3, hp=120), t, pan=0.1)
-        # djembe: tones on '&-a' of beats 1 and 3, slaps on 2 and 4 (with the clap) and the last 'a',
+        # djembe: tones on the '&-a' of beats 1 and 3, slaps on the 'a' of beats 2 and 4 (steps 7 and 15),
         # ghosts in between; bar 8 ends with a roll
         dj = [(2, "tone", 0.75), (3, "tone", 0.9), (6, "ghost", 0.5), (7, "slap", 0.7), (10, "tone", 0.75),
               (11, "tone", 0.85), (13, "ghost", 0.45), (15, "slap", 0.8)]
@@ -112,11 +114,7 @@ def build():
             v = acc[x % 4] * hum.v(0.88, 1.05)
             s.add("shaker", I.shaker(v, idx=b * 16 + x), s.t(b, x) + hum.ms(2.0), pan=0.35)
         if b >= 2:
-            for x in (2, 6, 10, 14):
-                s.add("tamb", I.tamb(0.8 if x in (6, 14) else 0.62, idx=b * 4 + x), s.t(b, x) + hum.ms(2.0),
-                      pan=-0.4)
-            cg = [(5, "conga", 0.55), (7, "tumba", 0.75), (13, "conga", 0.55), (14, "conga", 0.6),
-                  (15, "tumba", 0.8)]
+            cg = [(5, "conga", 0.55), (13, "conga", 0.55), (14, "conga", 0.6)]
             for k, (x, kd, v) in enumerate(cg):
                 if b == 7 and x >= 12:
                     continue
@@ -127,6 +125,19 @@ def build():
                 if b == 7 and x > 8:
                     continue
                 s.add("log", G.perc(kd, v, idx=b * 3 + x, length=0.4, hp=150), s.t(b, x) + hum.ms(1.5), pan=0.3)
+    # talking drum (bars 3-8): low strokes on the 'a' of beats 1 and 2, a rising bend on step 15 into the next bar
+    # (low stroke, high stroke = the bend's goal): chord tones of the bar it is played in (G3 over Gm, Cm and Eb;
+    # A3 over D7, where the bass holds F#2 under the bend)
+    TALK = {"Gm": (50, 55), "Cm": (51, 55), "Eb": (51, 55), "D7": (50, 57)}
+    for b in range(2, 8):
+        lo, hi = TALK[PLAN[b]]
+        hum = Human(b * 23 + 77)
+        for k, (x, a, z, v, bend) in enumerate(((3, lo, lo, 0.55, 0.0), (7, hi, hi, 0.62, 0.0),
+                                               (15, lo, hi, 0.85, 0.1))):
+            t = s.t(b, x) + hum.ms(2.0)
+            s.add("talk", G.talking(a, z, v * hum.v(0.92, 1.04), bend=bend or 0.09, idx=b * 3 + k), t, pan=-0.2)
+            s.note("talk", t, z, 0.2, v)
+    s.cue(s.t(2, 15), "TALK", "the talking drum bends up into the next call (every bar from bar 3)", 1)
     s.cue(s.t(1, 12), "STOP", "the band stops on beat 4; the gang shouts 'HEY!' alone", 3)
     s.cue(s.t(7, 12), "fill", "djembe roll under the unison answer into the final hit", 2)
 
@@ -134,8 +145,7 @@ def build():
     for b, c in enumerate(PLAN):
         root, (i9, i10, i13, i14) = CH[c]
         hum = Human(b * 29 + 5)
-        riff = [(2, 1, 0, 0.78, False, None), (6, 1, 0, 0.72, False, None), (7, 1, 12, 0.42, True, None),
-                (9, 1, i9, 0.62, False, None), (10, 2, i10, 1.0, True, i9),
+        riff = [(9, 1, i9, 0.62, False, None), (10, 2, i10, 1.0, True, i9),
                 (13, 1, i13, 0.85, False, None), (14, 2, i14, 0.95, False, None)]
         if b == 1:
             riff = [r for r in riff if r[0] < 12]          # the stop
@@ -155,6 +165,12 @@ def build():
                 vw = (0.8 if b >= 6 else 0.55) * v
                 s.add("marimba_bass", G.marimba(m2, d * 1.1, vw), t + 0.002, pan=0.12)
                 s.note("marimba_bass", t, m2, d, vw)
+        # under the call: no bass notes, only a held SUB pedal from the '&' of 1 to beat 3 (a pure low sine that
+        # pumps under the kick: felt on a big speaker, silent on a phone), so the floor keeps moving while the
+        # marimba calls alone
+        tp = s.t(b, 2) + hum.ms(1.0)
+        dp = s.t(b, 8) - tp - 0.01
+        s.add("sub", G.bounce(root, dp, 0.55, drive0=1.05, drive1=1.0, lp=180.0), tp)
     s.cue(s.t(0, 10), "ANSWER", "the bass answers the marimba: 'da-WOOP . da-DUM'", 3)
 
     # ------------------------------------------------------------ marimba CALL (the hook) + doubles
@@ -166,30 +182,18 @@ def build():
             vv = v * hum.v(0.94, 1.02)
             s.add("marimba", G.marimba(m, d * 1.3, vv), t, pan=-0.1)
             s.note("marimba", t, m, d, vv)
-            if b >= 2:      # balafon: at the unison from bar 3, an octave up from bar 5 (buzzing gourds)
-                mm = m + 12 if (b >= 4 and m + 12 <= 89) else m
-                s.add("balafon", G.balafon(mm, d, vv * (0.55 if b < 4 else 0.75)), t + 0.004, pan=0.28)
-                s.note("balafon", t, mm, d, vv)
+            if b >= 4:      # a second player an octave up from bar 5 (the whole phrase in one octave)
+                s.add("marimba_hi", G.marimba(m + 12, d * 1.1, vv * (0.5 if b < 6 else 0.6)), t + 0.004, pan=0.3)
+                s.note("marimba_hi", t, m + 12, d, vv * (0.5 if b < 6 else 0.6))
             if b in (6, 7):  # octave below on the marimba too (bars 7-8 fullest)
                 s.add("marimba2", G.marimba(m - 12, d * 1.2, vv * 0.7), t + 0.003, pan=-0.3)
+                s.note("marimba2", t, m - 12, d, vv * 0.7)
         for (tb, st, ln, m, v) in TAGS:
             if tb == b + 1:
                 t = s.t(b, st) + hum.ms(1.5)
                 s.add("marimba", G.marimba(m, s.dur(b, st, ln) * 1.3, v), t, pan=-0.1)
                 s.note("marimba", t, m, s.dur(b, st, ln), v)
     s.cue(0.0, "HOOK", "the marimba call starts at sample 0", 3)
-
-    # kalimba interlock from bar 5: chord tones on the offbeat 8ths, the second 'player' of the groove
-    KAL = {"Gm": [74, 70, 74, 79], "Cm": [75, 72, 75, 79], "Eb": [75, 70, 75, 79], "D7": [74, 72, 74, 78]}
-    for b in range(4, 8):
-        hum = Human(b * 7 + 70)
-        for k, x in enumerate((2, 6, 10, 14)):
-            if b == 7 and x >= 10:
-                continue
-            m = KAL[PLAN[b]][k] - 12
-            s.add("kalimba", G.kalimba(m, s.dur(b, x, 2), 0.7 * hum.v(0.9, 1.05), kind="ke"), s.t(b, x) + hum.ms(2),
-                  pan=0.4)
-            s.note("kalimba", s.t(b, x), m, s.dur(b, x, 2), 0.7)
 
     # ------------------------------------------------------------ voices (real, tuned, stacked)
     hey = V.polish(V.group([("hey_hi", 67, 1.0), ("hey_lo", 50, 0.85), ("hey_hi", 62, 0.7), ("hey_lo", 55, 0.6)],
@@ -200,9 +204,9 @@ def build():
     V.put(s, "vox_hey", hey, s.t(1, 12), "hey_hi", 1.0, "gang 'HEY!' alone on the stop", 3)
     V.put(s, "vox_hey", hey_d, s.t(3, 14), "hey_hi", 0.8, "gang 'HEY!' on the '&' of 4", 2)
     V.put(s, "vox_hey", hey2, s.t(5, 14), "hey_hi", 0.7, "gang 'HEY!'", 1)
-    # bar 6: the leader sings the bass WOOP (his 'ah' rises ~5 semitones; shifted +2.9 st so it lands on G3,
-    # the 5th of Cm)
-    ah = V.polish(V.voice("ah", shift=2.9, gain=1.0), hp=120)
+    # bar 6: the leader sings the bass WOOP (his 'ah' scoops up and swells; its LOUDEST part is tuned to G3, the
+    # 5th of Cm, so the scoop rises into the G)
+    ah = V.polish(V.voice("ah", midi=55, ref="loud"), hp=120)
     V.put(s, "vox_lead", ah, s.t(5, 10), "ah", 0.85, "the leader sings the WOOP: 'AH' rising", 2)
     # bar 8: the gang joins the bass answer
     V.put(s, "vox_hey", hey_d, s.t(7, 10), "hey_hi", 0.85, "gang 'HEY!' with the bass WOOP", 2)
@@ -222,11 +226,11 @@ def build():
     s.add("clap", I.clap(1.0, idx=99, tail=0.14, tone=1300), t8)
     s.add("djembe", G.djembe("bass", 0.9, idx=99), t8)
     for k, m in enumerate((67, 70, 74, 79)):
-        s.add("marimba", G.marimba(m, 0.7, 0.5), t8 + k * 0.018, pan=-0.1)
-        s.add("balafon", G.balafon(m + 12 if m + 12 <= 89 else m, 0.6, 0.5), t8 + k * 0.018 + 0.006, pan=0.28)
+        s.add("marimba", G.marimba(m, 0.7, 0.32), t8 + k * 0.018, pan=-0.1)
+        s.add("marimba_hi", G.marimba(m + 12, 0.6, 0.25), t8 + k * 0.018 + 0.006, pan=0.3)
     s.add("crash", I.crash(0.85, idx=8), t8)
     s.add("impact", I.sub_boom(0.55, f0=90, f1=44), t8)
-    V.put(s, "vox_hey", hey, t8, "hey_hi", 1.6, "final 'HEY!'", 3)
+    V.put(s, "vox_hey", hey, t8, "hey_hi", 1.9, "final 'HEY!'", 3)
     s.cue(t8, "FINAL", "final hit: Gm", 3)
     for b in range(8):
         s.cue(s.t(b, 0), "bar", f"bar {b + 1}", 0)
@@ -236,22 +240,23 @@ def build():
 MIX = {
     "kick": dict(g=-2.5),
     "bass": dict(g=2.5, sc=4.5, rel=0.07, eq=((130, 0.9, -1.5), (260, 1.0, -3.5), (900, 1.0, 1.5))),
+    "sub": dict(g=1.0, sc=6.0, rel=0.12, lp=160),
     "clap": dict(g=-3.5, plate=-14, room=-14),
     "cajon": dict(g=-10.0, room=-14, hp=90),
     "djembe": dict(g=-8.0, room=-13, hp=55, eq=((300, 1.0, -2.0),)),
-    "shaker": dict(g=-15.0, ld=2.0),
-    "tamb": dict(g=-13.5, ld=2.0),
+    "shaker": dict(g=-13.5, ld=2.0),
+    "talk": dict(g=-9.0, room=-12, plate=-18, hp=80, ld=3.0),
     "conga": dict(g=-12.0, room=-12, hp=70, ld=3.0),
     "log": dict(g=-12.0, room=-12),
-    "marimba": dict(g=-3.0, degrit=12, sc=1.5, rel=0.1, room=-14, plate=-19, hp=150, ld=2.0, eq=((2700, 0.9, 3.0), (5500, 0.8, 2.5))),
+    "marimba": dict(g=-3.0, degrit=12, sc=1.5, rel=0.1, room=-14, plate=-19, hp=150, ld=2.0, eq=((2700, 0.9, 3.0), (4500, 0.8, 3.5))),
     "marimba2": dict(g=-9.0, degrit=10, sc=2.0, rel=0.1, room=-14, hp=120, ld=2.0),
     "marimba_bass": dict(g=-8.0, degrit=10, sc=2.5, rel=0.08, room=-15, hp=140, ld=3.0),
-    "balafon": dict(g=-8.0, degrit=14, sc=1.5, room=-14, plate=-20, hp=200, ld=2.0),
-    "kalimba": dict(g=-13.0, plate=-15, dly=-19, hp=200, ld=4.0),
+    "marimba_hi": dict(g=-9.0, degrit=12, sc=1.5, rel=0.1, room=-14, plate=-18, hp=300, ld=3.0,
+                       eq=((3200, 0.9, 2.0),)),
     "vox_hey": dict(g=-6.5, plate=-13, hp=140),
     "vox_lead": dict(g=-6.0, plate=-14, dly=-19, hp=120),
     "impact": dict(g=-8.0),
-    "crash": dict(g=-15.0, hall=-18),
+    "crash": dict(g=-15.0, hall=-18, ld=4.0),
     "rev": dict(g=-13.0, hall=-14),
 }
 DELAY = 0.75 * 60 / 134
