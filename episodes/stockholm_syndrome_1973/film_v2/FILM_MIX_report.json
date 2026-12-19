@@ -1,0 +1,12 @@
+{
+ "music": "../music/full/STOCKHOLM_CRIMINAL_DISCO_FINAL.wav",
+ "voice": "assets/audio/narration.wav",
+ "voice_start": 0.045,
+ "voice_end": 3.565,
+ "duck_db": 5.0,
+ "music_identical_from_s": 3.635,
+ "identical": true,
+ "gain_db": 0.0,
+ "mix_lufs": -14.1,
+ "true_peak_dbtp": -1.35
+}
