@@ -405,7 +405,7 @@ function sGMajFig(C, t, o = {}) {
     const hL = (c, over) => cv2CupHold(c, mug[0], mug[1], sM * MK, mrot, -1, PM, LtM, { elbow: elM, size: 1 / MK, cup: mugO, squeeze: 0.15, over }), hR = (c, over) => cv2CupHold(c, mug[0], mug[1], sM * MK, mrot, 1, PM, LtM, { elbow: elM2, size: 1 / MK, gripY: 0.08, cup: { sgSkip: 1 }, squeeze: 0.15, over });
     const inBase = fn => c => { const M = c.getTransform(); c.setTransform(CV2_BASE); fn(c, false); c.setTransform(M); };
     gM.fo.arms = { L: { w: holdL.wrist, elbow: elM, handFn: inBase(hL) }, R: { w: holdR.wrist, elbow: elM2, handFn: inBase(hR) } };
-    return { g: gM, mug, s: sM, MK, Lt: LtM, P: PM, draw: c => { gM.draw(c, LtM, t, o.box); gM.inLean(c, () => { hL(c, true); hR(c, true); }); } };
+    return { g: gM, mug, s: sM, MK, Lt: LtM, P: PM, draw: c => { gM.draw(c, LtM, t, o.box); if (gM.lean) gM.inLean(c, () => { hL(c, true); hR(c, true); }); else { hL(c, true); hR(c, true); } } };
 }
 // ---------------------------------------------------------------- G2 · the thermos (30.000 – 31.136)
 // A two-shot past Karin (the soft shape of her blanketed shoulder and head at the lower left, watching): the partner,

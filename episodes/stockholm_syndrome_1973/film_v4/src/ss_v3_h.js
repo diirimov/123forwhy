@@ -852,8 +852,12 @@ shot2(41.8182, 42.7273, (ctx, lt, t) => {
     { const F = ssAt(C, -0.62, 0, 6.6 - C.Z0); sHLayer(ctx, 'h7o1', F.x - 520, F.y - 1250, 1040, 1320, c => sHStand(c, C, -0.62, 6.6, sH_COPS[8], Lt, t, { yaw: -0.4, weight: -0.2 - 0.3 * lean, shadow: true,
         ex: { yaw: -0.55, pitch: 0.42 + 0.06 * lean, roll: -0.06, lookX: -0.6, lookY: 0.75, browDown: 0.65, browIn: 0.5, press: 0.5 + 0.3 * bite, jaw: 0, blink: 0 },
         legs: { L: { th: 0.25, kn: 0.35, ab: 0.06, fd: -0.4 }, R: { th: 0.1, kn: 0.2, ab: 0.04, fd: 0.4 } },
-        arms: (sL, sR, sF) => ({ L: { w: [D.spokes[0][0] - 6, D.spokes[0][1] + 12], elbow: [sL[0] - 150 * sF, sL[1] + 380 * sF], hand: { pose: 'fist', roll: 1.0, size: 0.95 } },
-                                 R: { w: [D.hub[0] + 30 + jit[0], D.hub[1] - 10 + jit[1]], elbow: [sR[0] + 90 * sF, sR[1] + 400 * sF], hand: { pose: 'fist', roll: 1.2, size: 0.95 } } }) })); }
+        // both fists close round the wheel's knobs (spoke 0 sweeps the bottom, spoke 2 the top right) and turn it as it
+        // feeds: the wrist sits half a fist short of the knob along the forearm, so the knob is inside the fist
+        arms: (sL, sR, sF) => { const grip = (kn, el, g) => { const dx = kn[0] - el[0], dy = kn[1] - el[1], l = Math.hypot(dx, dy) || 1; return [kn[0] - dx / l * g * sF, kn[1] - dy / l * g * sF]; };
+            const eL = [sL[0] - 120 * sF, sL[1] + 400 * sF], eR = [sR[0] + 70 * sF, sR[1] + 420 * sF];
+            return { L: { w: grip(D.spokes[0], eL, 46), elbow: eL, hand: { pose: 'fist', roll: 1.0, size: 0.95 } },
+                     R: { w: grip(D.spokes[2], eR, 46), elbow: eR, hand: { pose: 'fist', roll: 1.2, size: 0.95 } } }; } })); }
     // dust: a fine spray from the bit from the start, a burst when it bites
     { const bp = D.base, rr = rngFrom(4441); ctx.save(); for (let k = 0; k < 46; k++) { const t0 = 41.82 + rr() * 0.9, age = t - t0; if (age < 0 || age > 0.8) continue; const burst = t0 > 42.27 && t0 < 42.4 ? 2.2 : 1;
         const a = -Math.PI / 2 + (rr() - 0.5) * 2.4, v = (60 + rr() * 140) * burst, x = bp[0] + Math.cos(a) * v * age, y = bp[1] - Math.abs(Math.sin(a)) * v * age + 120 * age * age, r = (4 + rr() * 10 + age * 40) * burst;
@@ -937,12 +941,14 @@ shot2(43.7591, 43.9864, (ctx, lt, t) => {
     sHDoorOut(ctx, 500, 700, 380 * (1 + 0.03 * u), t, Lt);
     // the officer at the right edge (masked, cap), his rifle at the shoulder, aimed at the door
     const s = 0.72, fx = 940, fy = 640, ex = { yaw: -0.62, pitch: 0.06, lookX: -0.8, browDown: 0.5, blink: 0 }, P = sH_COPS[5];
-    sHLayer(ctx, 'h10o', 500, 120, 580, 1400, c => { hvFace(c, fx, fy, s, P, ex, Lt, t, { arms: false }); sHMask(c, fx, fy, s, ex, Lt, { k: 1, refl: ['#ffd8a0', 0.7] }); sHCap(c, fx, fy, s, ex, Lt);
+    sHLayer(ctx, 'h10o', 0, 120, W, 1400, c => { hvFace(c, fx, fy, s, P, ex, Lt, t, { arms: false }); sHMask(c, fx, fy, s, ex, Lt, { k: 1, refl: ['#ffd8a0', 0.7] }); sHCap(c, fx, fy, s, ex, Lt);
         const g = [fx + 40 * s, fy + 300 * s], rot = Math.PI + 0.18, rs = 0.72 * 18.9;
-        sHRifle(c, g[0], g[1], rs, rot, Lt, { flip: true });
         const fore = [g[0] + Math.cos(rot) * 28 * rs, g[1] + Math.sin(rot) * 28 * rs];
-        c.strokeStyle = '#1c2436'; c.lineCap = 'round'; c.lineWidth = 120 * s; c.beginPath(); c.moveTo(fx + 420 * s, fy + 900 * s); c.quadraticCurveTo(fore[0] + 260 * s, fore[1] + 300 * s, fore[0] + 40 * s, fore[1] + 40 * s); c.stroke();
-        cvHand2(c, fore[0], fore[1] + 6 * s, s, -1.9, 1, P.skin, Lt, { pose: 'hold', roll: 1.6, size: 1.0 }); });
+        // the support arm comes up from below and its hand cradles the fore-end from underneath: drawn before the rifle,
+        // so the stock covers the curled fingers on its far side and only the heel of the hand and the thumb show
+        c.strokeStyle = '#1c2436'; c.lineCap = 'round'; c.lineWidth = 120 * s; c.beginPath(); c.moveTo(fx + 420 * s, fy + 900 * s); c.quadraticCurveTo(fore[0] + 240 * s, fore[1] + 330 * s, fore[0] + 46 * s, fore[1] + 110 * s); c.stroke();
+        cvHand2(c, fore[0] + 40 * s, fore[1] + 96 * s, s, -0.55, 1, P.skin, Lt, { pose: 'hold', roll: 0.35, size: 1.0 });
+        sHRifle(c, g[0], g[1], rs, rot, Lt, { flip: true }); });
     // a second barrel from the lower left, soft (another officer, off frame)
     cvBlurLayer(ctx, 'h10r', 6, c => { sHRifle(c, -40, 1250, 16, -0.28, Lt, {}); c.strokeStyle = '#1c2436'; c.lineCap = 'round'; c.lineWidth = 150; c.beginPath(); c.moveTo(-200, 1500); c.lineTo(180, 1110); c.stroke();
         cvHand2(c, 230, 1080, 0.9, 1.35, -1, sH_COPS[6].skin, Lt, { pose: 'hold', roll: 1.5, size: 1.0 }); });
