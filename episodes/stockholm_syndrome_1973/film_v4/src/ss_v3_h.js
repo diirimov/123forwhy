@@ -500,9 +500,9 @@ function sHFinger(t) {
 // her right hand on the dial: the index finger in a hole (a pointing hand from the lower right, the back of the hand
 // to the lens), the blouse's cuff; R the wheel radius at (x, y)
 function sHDialHand(ctx, x, y, R, t, Lt, o = {}) {
-    const fg = sHFinger(t), sk = sHKarinP(t).skin, hs = o.hs ?? R / 105, lift = fg.lift, rot = -0.72 + 0.12 * lift;
+    const fg = sHFinger(t), sk = sHKarinP(t).skin, hs = o.hs ?? R / 105, lift = fg.lift, rot = (o.rot0 ?? -0.72) + 0.12 * lift;
     const tip = [x + Math.cos(fg.a) * R * 0.78, y + Math.sin(fg.a) * R * 0.78 * (o.sq ?? 1) - lift * R * 0.18];
-    const ho = { pose: 'point', roll: 0.15, pitch: 0.55 - 0.25 * lift, size: 1.0 + 0.06 * lift };
+    const ho = { pose: 'point', roll: o.roll ?? 0.15, pitch: (o.pitch ?? 0.55) - 0.25 * lift, size: 1.0 + 0.06 * lift };
     const dry = cvHand2(pooled('sHDry', 4, 4).getContext('2d'), 0, 0, 1, rot, 1, sk, Lt, ho), off = [dry.tips[0][0] * hs, dry.tips[0][1] * hs];
     const wx = tip[0] - off[0], wy = tip[1] - off[1], dx = -Math.sin(rot), dy = Math.cos(rot);   // the forearm goes back from the wrist
     // the shadow of the hand on the dial (soft, offset away from the lamp)
@@ -511,8 +511,9 @@ function sHDialHand(ctx, x, y, R, t, Lt, o = {}) {
     ctx.lineWidth = 20 * hs; ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(tip[0], tip[1]); ctx.stroke(); ctx.restore();
     // the forearm in the blouse sleeve, the cuff
     const bl = SS.karin.blouse, aw = (o.armW ?? 78) * hs; ctx.strokeStyle = lg(ctx, wx - dy * aw * 0.6, wy + dx * aw * 0.6, wx + dy * aw * 0.6, wy - dx * aw * 0.6, [[0, sHlit(bl, -0.35)], [0.5, sHlit(bl, 0.05, Lt.key)], [1, sHlit(bl, -0.15)]]); ctx.lineCap = 'butt'; ctx.lineWidth = aw;
-    ctx.beginPath(); ctx.moveTo(wx + dx * 40 * hs, wy + dy * 40 * hs); ctx.lineTo(wx + dx * (o.arm ?? 900) * hs, wy + dy * (o.arm ?? 900) * hs); ctx.stroke();
-    ctx.strokeStyle = sHlit(bl, -0.3); ctx.lineWidth = 6 * hs; ctx.beginPath(); ctx.moveTo(wx + dx * 44 * hs - dy * aw * 0.5, wy + dy * 44 * hs + dx * aw * 0.5); ctx.lineTo(wx + dx * 44 * hs + dy * aw * 0.5, wy + dy * 44 * hs - dx * aw * 0.5); ctx.stroke();
+    const c0 = o.cuff ?? 40;   // where the sleeve starts back from the wrist (V4: H4 closes the gap at the wrist)
+    ctx.beginPath(); ctx.moveTo(wx + dx * c0 * hs, wy + dy * c0 * hs); ctx.lineTo(wx + dx * (o.arm ?? 900) * hs, wy + dy * (o.arm ?? 900) * hs); ctx.stroke();
+    ctx.strokeStyle = sHlit(bl, -0.3); ctx.lineWidth = 6 * hs; ctx.beginPath(); ctx.moveTo(wx + dx * (c0 + 4) * hs - dy * aw * 0.5, wy + dy * (c0 + 4) * hs + dx * aw * 0.5); ctx.lineTo(wx + dx * (c0 + 4) * hs + dy * aw * 0.5, wy + dy * (c0 + 4) * hs - dx * aw * 0.5); ctx.stroke();
     ctx.strokeStyle = sHlit(bl, -0.25); ctx.lineWidth = 3 * hs; ctx.beginPath(); ctx.moveTo(wx + dx * 120 * hs - dy * aw * 0.5, wy + dy * 120 * hs + dx * aw * 0.5); ctx.lineTo(wx + dx * 120 * hs + dy * aw * 0.5, wy + dy * 120 * hs - dx * aw * 0.5); ctx.stroke();
     cvHand2(ctx, wx, wy, hs, rot, 1, sk, Lt, ho);
     return { tip, fg };
@@ -521,7 +522,8 @@ function sHDialHand(ctx, x, y, R, t, Lt, o = {}) {
 function sHHandset(ctx, x, y, x2, y2, Lt, o = {}) {
     const L = Math.hypot(x2 - x, y2 - y), rot = Math.atan2(y2 - y, x2 - x), k = L / 18, key = Lt.key || '#ffe8c8', c = o.col || '#e4d8bc', bow = o.bow ?? 1;
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k * bow);
-    ctx.fillStyle = 'rgba(20,14,10,0.3)'; ctx.beginPath(); ctx.ellipse(9, 2.5, 11, 3.4, 0, 0, TAU); ctx.fill();
+    // its soft shadow on the cheek (V4: blurred and narrow; a hard ellipse split her face in two)
+    ctx.save(); ctx.filter = `blur(${Math.max(3, 0.9 * k)}px)`; ctx.fillStyle = 'rgba(20,14,10,0.16)'; ctx.beginPath(); ctx.ellipse(9, 1.8, 9.5, 2.2, 0, 0, TAU); ctx.fill(); ctx.restore();
     ctx.fillStyle = lg(ctx, 0, -4, 0, 3, [[0, sHlit(c, 0.2, key)], [0.5, c], [1, sHlit(c, -0.45)]]);
     ctx.beginPath(); ctx.moveTo(-1, -2.2); ctx.quadraticCurveTo(9, -4.2, 19, -2.2); ctx.lineTo(19, 1.4); ctx.quadraticCurveTo(9, -0.6, -1, 1.4); ctx.closePath(); ctx.fill();
     for (const [cx, r] of [[0, 3.7], [18, 3.4]]) { ctx.fillStyle = lg(ctx, cx - r, -r, cx + r, r, [[0, sHlit(c, 0.25, key)], [0.6, c], [1, sHlit(c, -0.5)]]); ctx.beginPath(); ctx.ellipse(cx, 0.4, r, r * 0.95, 0, 0, TAU); ctx.fill();
@@ -575,22 +577,68 @@ shot2(38.1818, 39.0909, (ctx, lt, t) => {
 // ---------------------------------------------------------------- Karin on the telephone (H4, H5, H9)
 // The handset at her left ear (screen right) in her left hand; ex the face; o.free the right arm ({w, elbow} plus
 // a late hand drawer) or none; o.cordEnd where the coiled cord leaves the frame. Returns the late hand info.
+// V4: the forearm that folds up in front of the upper arm drawn again over it, with its own edge, a soft shadow on the
+// sleeve and the body beneath and its cuff (cvArm2 draws the whole arm as one cloth shape: folded tight, the forearm
+// was lost in the upper arm and the hand seemed to hang from the shoulder). rec = sHKarinCall's late record {M, q};
+// k fades the fold's edge (0 for a straight arm). Returns the cuff drawer (call it after the hand: the wrist goes in).
+function sHForearm(ctx, rec, P, Lt, k = 1) {
+    if (!rec || k <= 0.01) return () => {};
+    const q = rec.q, el = q.el, wr = [q.wx, q.wy], dx = wr[0] - el[0], dy = wr[1] - el[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    const c0 = P.blouse || '#f2e7d2', lx = Lt.x ?? 0.5, N = 14, Lp = [], Rp = [], C = [];
+    const wU = u => lerp(66, 54, smooth(clamp((u - 0.25) / 0.75))) + 4 * Math.sin(Math.PI * clamp(u / 0.5)) * (1 - u);   // the elbow, the forearm's swell, the wrist
+    for (let i = 0; i <= N; i++) { const u = i / N, c = [el[0] + dx * u, el[1] + dy * u], w = wU(u); C.push(c); Lp.push([c[0] + nx * w, c[1] + ny * w]); Rp.push([c[0] - nx * w, c[1] - ny * w]); }
+    const a0 = Math.atan2(ny, nx), w0 = wU(0);
+    const shape = () => { ctx.beginPath(); ctx.moveTo(Lp[N][0], Lp[N][1]); for (let i = N - 1; i >= 0; i--) ctx.lineTo(Lp[i][0], Lp[i][1]);
+        ctx.arc(el[0], el[1], w0, a0, a0 + Math.PI, false); for (let i = 0; i <= N; i++) ctx.lineTo(Rp[i][0], Rp[i][1]); ctx.closePath(); };
+    ctx.save(); ctx.setTransform(rec.M); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // the soft shadow it casts on the sleeve and the blouse below it (away from the lamp)
+    ctx.save(); ctx.filter = 'blur(9px)'; ctx.translate(-lx * 26, 22); shape(); ctx.fillStyle = `rgba(30,24,40,${0.32 * k})`; ctx.fill(); ctx.restore();
+    // the sleeve: lit on the side toward the lamp, a crease or two from the inside of the elbow
+    const litL = nx * lx > 0, g0 = litL ? [el[0] + nx * 70, el[1] + ny * 70] : [el[0] - nx * 70, el[1] - ny * 70], g1 = litL ? [el[0] - nx * 70, el[1] - ny * 70] : [el[0] + nx * 70, el[1] + ny * 70];
+    shape(); ctx.fillStyle = lg(ctx, g0[0], g0[1], g1[0], g1[1], [[0, col(_lt(c0, 0.06))], [0.45, col(c0)], [0.85, col(_dk(c0, 0.22))], [1, col(_dk(c0, 0.3))]]); ctx.fill();
+    ctx.save(); shape(); ctx.clip(); ctx.filter = 'blur(2.5px)';
+    for (const [f, v, wd] of [[0.16, 0.35, 8], [0.3, -0.25, 6], [0.62, 0.2, 5]]) { const c = C[Math.round(f * N)]; ctx.strokeStyle = col(_dk(c0, 0.45), 0.35); ctx.lineWidth = wd;
+        ctx.beginPath(); ctx.moveTo(c[0] + nx * 50 * v - ux * 20, c[1] + ny * 50 * v - uy * 20); ctx.quadraticCurveTo(c[0] + ux * 8, c[1] + uy * 8, c[0] - nx * 40 * v + ux * 30, c[1] - ny * 40 * v + uy * 30); ctx.stroke(); }
+    ctx.restore();
+    // the edges: both sides and round the point of the elbow (the fold reads as a forearm in front)
+    ctx.strokeStyle = col(_dk(c0, 0.72), 0.75 * k); ctx.lineWidth = 3.4; shape(); ctx.stroke();
+    { const lit = litL ? Lp : Rp; ctx.strokeStyle = col(Lt.rim || '#ffe0b0', 0.28 * k); ctx.lineWidth = 5; ctx.beginPath(); for (let i = 1; i <= N - 1; i++) i > 1 ? ctx.lineTo(lit[i][0], lit[i][1]) : ctx.moveTo(lit[i][0], lit[i][1]); ctx.stroke(); }
+    ctx.restore();
+    // the cuff over the wrist: a band whose opening bulges toward the hand
+    return () => { ctx.save(); ctx.setTransform(rec.M); const a2 = Lp[N - 1], b2 = Rp[N - 1], a = Lp[N], b = Rp[N], m = C[N], tip = [m[0] + ux * 16, m[1] + uy * 16];
+        ctx.beginPath(); ctx.moveTo(a2[0], a2[1]); ctx.lineTo(a[0], a[1]); ctx.quadraticCurveTo(tip[0], tip[1], b[0], b[1]); ctx.lineTo(b2[0], b2[1]); ctx.quadraticCurveTo(m[0] - ux * 2, m[1] - uy * 2, a2[0], a2[1]); ctx.closePath();
+        ctx.fillStyle = lg(ctx, g0[0], g0[1], g1[0], g1[1], [[0, col(_dk(c0, 0.04))], [0.5, col(_dk(c0, 0.1))], [1, col(_dk(c0, 0.34))]]); ctx.fill();
+        ctx.strokeStyle = col(_dk(c0, 0.72), 0.7); ctx.lineWidth = 2.6; ctx.stroke(); ctx.restore(); };
+}
+// The handset at her left ear (screen right) in her left hand; ex the face; o.free the right arm ({w, elbow} plus
+// a late hand drawer) or, when none, the arm hanging at her side; o.cordEnd where the coiled cord leaves the frame.
+// V4: both arms are always drawn from their sockets; the handset arm's forearm rises in front of the upper arm from the
+// elbow (in front of her ribs) to the wrist under the handle; the hand closes round the handle's middle.
 function sHKarinCall(ctx, t, fx, fy, s, ex, Lt, o = {}) {
     const P = sHKarinP(t), yaw = ex.yaw || 0, pit = ex.pitch || 0;
     // the handset along her jaw: the ear cup over the hair at her left ear, the mouthpiece beside the chin
     const e = [fx + s * (180 + 95 * yaw), fy + s * (-4 - 40 * pit)], m = [fx + s * (96 + 125 * yaw), fy + s * (236 - 30 * pit)], hm = [lerp(e[0], m[0], 0.5), lerp(e[1], m[1], 0.5)];
     const late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
-    const arms = { R: { w: [hm[0] + (o.wx ?? 120) * s, hm[1] + (o.wy ?? 200) * s], elbow: [fx + 340 * s, fy + 720 * s], handFn: keep('R') }, L: false };
-    if (o.free) arms.L = { w: o.free.w, elbow: o.free.elbow, handFn: keep('L') };
+    const sR = cv2Socket(fx, fy, s, P, ex, {}, 1), sL = cv2Socket(fx, fy, s, P, ex, {}, -1);
+    const wR = [hm[0] + (o.wx ?? 118) * s, hm[1] + (o.wy ?? 200) * s], elR = [lerp(sR[0], wR[0], 0.35) + 62 * s, sR[1] + 380 * s];
+    const arms = { R: { w: wR, elbow: elR, handFn: keep('R'), overlapEdge: false }, L: null };
+    const fr = o.free || sHHangArm(sL, s, t);
+    arms.L = { w: fr.w, elbow: fr.elbow, handFn: keep('L'), overlapEdge: false };
     hvFace(ctx, fx, fy, s, P, ex, Lt, t, { arms, hem: o.hem });
     if (o.afterFace) o.afterFace();
+    const cuffL = sHForearm(ctx, late.L, P, Lt, fr.fold ?? 1), cuffR = sHForearm(ctx, late.R, P, Lt, 1);
     // the coiled cord from the mouthpiece's end down out of frame
     if (o.cordEnd) { const ce = o.cordEnd, sag = o.sag ?? 160; sHCord(ctx, [[m[0] + 4 * s, m[1] + 24 * s], [m[0] + 16 * s, m[1] + 130 * s], ...(o.cordVia || []), [lerp(m[0], ce[0], 0.5), Math.max(m[1], ce[1]) + sag * s * 0.3], ce], 9 * s, Lt, { ph: o.cordPh || 0 }); }
     sHHandset(ctx, e[0], e[1], m[0], m[1], Lt, { bow: 1 });
+    // the hand round the handle's middle: the back of the hand to the lens, the fingers curled over it toward her cheek
     const L = late.R; if (L) { ctx.save(); ctx.setTransform(L.M); cvHand2(ctx, L.q.wx + L.q.fwdx * 6, L.q.wy + L.q.fwdy * 6, 1, (o.hrot ?? -1.05) + 0.06 * Math.sin(t * 1.7), 1, P.skin, Lt, { pose: 'hold', roll: 0.15, size: 0.9 }); ctx.restore(); }
-    const F = late.L; if (F && o.free.hand) { ctx.save(); ctx.setTransform(F.M); o.free.hand(ctx, F.q); ctx.restore(); }
+    cuffR();
+    const F = late.L; if (F && fr.hand) { ctx.save(); ctx.setTransform(F.M); fr.hand(ctx, F.q); ctx.restore(); }
+    if (F && fr.hand) cuffL();
     return { late, e, m, P };
 }
+// the free arm hanging at her side (the hand below the frame), a slight sway with her breathing
+function sHHangArm(sL, s, t) { const sw = 6 * s * Math.sin(t * 1.4 + 0.6); return { w: [sL[0] + 26 * s + sw, sL[1] + 960 * s], elbow: [sL[0] - 14 * s + sw * 0.5, sL[1] + 520 * s], fold: 0 }; }
 // a tear track on the cheek (a glint running down from the lower lid), side -1/+1, u how far it has run
 function sHTear(ctx, fx, fy, s, ex, sd, u, Lt) {
     if (u <= 0) return; const ey = cvEyes(fx, fy, s, SS.karin, ex)[sd < 0 ? 0 : 1], x0 = ey[0] + sd * 6 * s, y0 = ey[1] + 22 * s, y1 = y0 + 170 * s * u;
@@ -643,12 +691,19 @@ shot2(39.0909, 40.0, (ctx, lt, t) => {
     const Lt = { x: -0.6, key: '#ffe2c0', amb: '#3a3446', rim: '#a8c0ff', rimK: 0.8, k: 1 }, px = 400, py = 1128, sc = 22, R = 4.2 * sc, S = sHDialState(t);
     sHDrawerTop(ctx, -60, 790, 1080, 1150, 30, Lt);
     ctx.save(); ctx.filter = 'blur(10px)'; ctx.fillStyle = 'rgba(10,8,6,0.5)'; ctx.beginPath(); ctx.ellipse(px + 30, py + 6, 300, 26, 0, 0, TAU); ctx.fill(); ctx.restore();
-    sHCord(ctx, [[px + 250, py - 90], [px + 330, py - 170], [760, 760], [880, 560], [980, 380], [1110, 240]], 12, Lt, { ph: t * 0.6 });
+    sHCord(ctx, [[px + 250, py - 90], [px + 330, py - 170], [760, 760], [880, 560], [990, 430], [1120, 360]], 12, Lt, { ph: t * 0.6 });
     sHPhone(ctx, px, py, sc, S.th, Lt, b, {});
-    sHDialHand(ctx, px, py - 5.2 * sc, R, t, Lt, { sq: 0.62, arm: 1500, armW: 130 });
-    // her knees in the blanket at the right edge, soft in the foreground
-    cvBlurLayer(ctx, 'h4fg', 12, c => { c.fillStyle = lg(c, 880, 0, 1100, 0, [[0, '#2a2e38'], [0.5, '#4a4e5c'], [1, '#353844']]); smoothPath(c, [[1160, 980], [1030, 1050], [960, 1250], [930, 1600], [900, 2000], [1200, 2000]], true, 0.5); c.fill();
-        c.strokeStyle = 'rgba(184,74,48,0.6)'; c.lineWidth = 22; c.beginPath(); c.moveTo(980, 1500); c.quadraticCurveTo(1040, 1470, 1120, 1490); c.stroke(); });
+    // V4: Karin kneels at the right edge, soft in the foreground: her hair over the shoulder (the handset at her ear
+    // above the frame), the blouse down to the blanket on her lap. Her dialling arm leaves that shoulder and comes
+    // down over the drawer to the dial (it used to rise from below the drawer's top and fade into the blanket).
+    cvBlurLayer(ctx, 'h4fg', 13, c => { const bl = SS.karin.blouse;
+        c.fillStyle = lg(c, 940, 0, 1090, 0, [[0, sHlit(bl, 0.18, Lt.key)], [0.45, sHlit(bl, -0.08)], [1, sHlit(bl, -0.38)]]);
+        smoothPath(c, [[1200, 640], [1080, 700], [990, 820], [962, 1040], [955, 1500], [945, 2000], [1200, 2000]], true, 0.5); c.fill();
+        c.strokeStyle = sHlit(bl, -0.45); c.lineWidth = 6; c.beginPath(); c.moveTo(1000, 900); c.quadraticCurveTo(1040, 1100, 1030, 1350); c.stroke();
+        c.fillStyle = lg(c, 990, 0, 1100, 0, [[0, '#c49a52'], [0.6, '#9a7034'], [1, '#6e4620']]); smoothPath(c, [[1200, 180], [1090, 260], [1046, 470], [1052, 700], [1088, 850], [1140, 920], [1200, 930]], true, 0.5); c.fill();
+        c.fillStyle = lg(c, 900, 0, 1100, 0, [[0, '#2a2e38'], [0.5, '#4a4e5c'], [1, '#353844']]); smoothPath(c, [[1200, 1520], [1040, 1540], [950, 1700], [915, 2000], [1200, 2000]], true, 0.5); c.fill();
+        c.strokeStyle = 'rgba(184,74,48,0.6)'; c.lineWidth = 22; c.beginPath(); c.moveTo(975, 1790); c.quadraticCurveTo(1050, 1760, 1130, 1780); c.stroke(); });
+    sHDialHand(ctx, px, py - 5.2 * sc, R, t, Lt, { sq: 0.62, arm: 1500, armW: 112, rot0: -1.92, roll: 0.9, pitch: 0.78, cuff: 8 });
     ssLightPass(ctx, '#5a5670', [{ x: 120, y: 250, r: 1300, c: '#ffe2c0', a: 0.85 }, { x: px, y: py - 120, r: 520, c: '#fff0dc', a: 0.65 }, { x: 600, y: 560, r: 650, c: '#a8b8ff', a: 0.2 + 0.4 * b }]);
     ctx.restore();
 }, { post: { grade: 'rgba(40,50,110,0.14)', vig: 1.0 }, name: 'H4 the last digit: the 5; the gunman stands over her' });
@@ -676,9 +731,12 @@ function sHCallCU(ctx, t, key, fx, fy, s, ex, o = {}) {
 // her free hand (her right, screen left) holding the coiled cord at her chest: k 0..1 brings it up from below the
 // frame; the fingers close round the cord and twist it (a slow roll of the wrist). Returns sHKarinCall's o.free.
 function sHCordHand(t, fx, fy, s, k) {
-    if (k <= 0.01) return null; const tw = 0.25 * Math.sin((t - 40.4) * 5.2) + 0.1 * Math.sin((t - 40.4) * 11.3);
-    const grip = [fx + 128 * s + 10 * s * tw, fy + 470 * s];
-    return { grip, w: [lerp(fx - 120 * s, grip[0] - 120 * s, k), lerp(fy + 1100 * s, grip[1] + 40 * s, k)], elbow: [fx - 280 * s, lerp(fy + 1300 * s, fy + 760 * s, k)],
+    const tw = 0.25 * Math.sin((t - 40.4) * 5.2) + 0.1 * Math.sin((t - 40.4) * 11.3), kk = clamp(k);
+    const sL = cv2Socket(fx, fy, s, sHKarinP(t), {}, {}, -1), hang = sHHangArm(sL, s, t);
+    const grip = [fx + 128 * s + 10 * s * tw, fy + 470 * s], wUp = [grip[0] - 120 * s, grip[1] + 40 * s], eUp = [fx - 280 * s, fy + 760 * s];
+    // the wrist swings up and in on an arc (the elbow bends as it comes forward)
+    const arc = Math.sin(Math.PI * kk) * 70 * s, w = [lerp(hang.w[0], wUp[0], kk) - arc * 0.4, lerp(hang.w[1], wUp[1], kk) + arc * 0.2], elbow = [lerp(hang.elbow[0], eUp[0], kk) - arc * 0.5, lerp(hang.elbow[1], eUp[1], kk)];
+    return { grip, w, elbow, fold: smooth(clamp((kk - 0.25) / 0.5)),
         hand: (c, q) => cvHand2(c, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, 1.25 + 0.25 * tw, -1, sHKarinP(t).skin, { x: -0.55, key: '#ffd8b0', amb: '#141a30', k: 0.9 }, { pose: 'hold', roll: 0.2 + 0.3 * tw, size: 0.88 }) };
 }
 // ---------------------------------------------------------------- H5 · 40.000–40.909 · the call
@@ -694,7 +752,10 @@ shot2(40.0, 40.9091, (ctx, lt, t) => {
         browUp: 0.5 + 0.3 * ring, browIn: 0.75, fearBrow: 0.8, sad: 0.55 + 0.2 * hd, tear: 0.9, jaw: 0.04 + 0.3 * sp + 0.06 * ring, lipQ: 0.65, shoulders: F.e.shoulders + 0.25 * ring, blink: (t > 40.2 && t < 40.3 ? Math.sin((t - 40.2) / 0.1 * Math.PI) : 0), still: true });
     // the free hand comes up and takes the cord at her chest (from 40.45), twisting it
     const free = sHCordHand(t, fx, fy, s, hd);
-    sHCallCU(ctx, t, 'h5', fx, fy, s, ex, { free, tear: [40.15, 40.9], cordVia: free ? [free.grip] : null });
+    // the cord hangs free until her fingers take it (then it runs through her hand)
+    const m0 = [fx + s * (96 + 125 * ex.yaw) + 16 * s, fy + s * (236 - 30 * ex.pitch) + 130 * s], ce = [fx + 300 * s, H + 60], uu = clamp((free.grip[1] - m0[1]) / (ce[1] - m0[1])), nat = [lerp(m0[0], ce[0], uu), free.grip[1]];
+    const kc = smooth(clamp((hd - 0.55) / 0.45));
+    sHCallCU(ctx, t, 'h5', fx, fy, s, ex, { free, tear: [40.15, 40.9], cordVia: kc > 0 ? [[lerp(nat[0], free.grip[0], kc), free.grip[1]]] : null });
     ctx.restore();
 }, { post: { grade: 'rgba(40,50,110,0.14)', vig: 1.0 }, name: 'H5 the call: the ring, she pleads, a tear, the cord in her fingers' });
 // ---------------------------------------------------------------- H6 · 40.909–41.818 · the men listen
