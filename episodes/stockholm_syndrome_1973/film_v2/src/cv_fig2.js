@@ -19,11 +19,16 @@ function cvFig2Solve(P, o) {
     const G = CV2_FULL[P.female ? 'adult' : 'man'], B = CV2_BODY[G.kind], by = clamp(o.bodyYaw ?? 0, -0.6, 0.6), c = Math.cos(by * 0.9), sxv = Math.sin(by * 1.15);
     const nb = B.nb + (P.bustDrop || 0), wgt = o.weight ?? 0, hjy = nb + B.hip[1] + G.hipJ, hcx = wgt * 44 + (o.hipX || 0), hh = (B.shX - B.hip[0]) * G.hx;
     const legs = {};
+    // V2 (Stockholm walk): o.hipYaw (the pelvis's own yaw, default the body's), o.twist (pelvis rotation: the hip on
+    // one side forward, units of the half hip width), o.floorTilt (perspective: a foot forward of the hip, toward the
+    // lens, lands lower on screen; Ycam/Z of the camera), l.hf (a leg's hip joint forward, units)
+    const cH = Math.cos((o.hipYaw ?? by) * 0.9), ft = (o.floorTilt || 0) * Math.cos(by * 1.15), tw = o.twist || 0;
     for (const sd of [-1, 1]) { const l = Object.assign({ th: 0, kn: 0, ab: 0.04, fa: 0, fd: sd * 0.25 }, (o.legs || {})[sd < 0 ? 'L' : 'R'] || {});
-        const Hy = hjy - sd * wgt * 38, Hx = hcx + sd * hh * c;
+        const hf = (l.hf || 0) + sd * tw * hh;
+        const Hy = hjy - sd * wgt * 38 + hf * ft, Hx = hcx + sd * hh * cH + hf * sxv;
         const a1 = l.th, a2 = l.th - l.kn, ab = l.ab * sd;
-        const K = [Hx + G.L1 * (Math.sin(ab) + Math.sin(a1) * sxv), Hy + G.L1 * Math.cos(a1) * Math.cos(ab)];
-        const A = [K[0] + G.L2 * (Math.sin(ab * 0.6) + Math.sin(a2) * sxv), K[1] + G.L2 * Math.cos(a2) * Math.cos(ab * 0.6)];
+        const K = [Hx + G.L1 * (Math.sin(ab) + Math.sin(a1) * sxv), Hy + G.L1 * (Math.cos(a1) * Math.cos(ab) + Math.sin(a1) * ft)];
+        const A = [K[0] + G.L2 * (Math.sin(ab * 0.6) + Math.sin(a2) * sxv), K[1] + G.L2 * (Math.cos(a2) * Math.cos(ab * 0.6) + Math.sin(a2) * ft)];
         // the foot: heel and toe in the foot's own plane, pitched by fa, seen with its direction on screen
         const fdS = Math.sign(l.fd || sd) || 1, fk = 0.28 + 0.72 * Math.abs(l.fd), ca = Math.cos(l.fa), sa = Math.sin(l.fa);
         const fp = (f, v) => [A[0] + (f * ca - v * sa) * G.foot * fk * fdS * (f >= 0 || true ? 1 : 1), A[1] + (f * G.foot * sa * 0.5 + v * G.ank * ca)];
@@ -35,7 +40,7 @@ function cvFig2Solve(P, o) {
 function cvFig2(ctx, x, y, s, P, o, Lt, t) {
     const S = cvFig2Solve(P, o), G = S.G, B = S.B, lx = Lt.x ?? 0.5;
     const fx = x, fy = y - S.low * s, M = p => [fx + p[0] * s, fy + p[1] * s];
-    const e = Object.assign({}, o.ex || {}, { bodyYaw: S.by });
+    const e = Object.assign({}, o.ex || {}, { bodyYaw: S.by + (o.chestYaw || 0) });   // V2: o.chestYaw, the shoulders' counter-rotation in a walk
     const trou = o.trousers || P.legs || '#2a2e36', shoe = o.shoe || P.shoeCol || '#1e1a18', ink = col(_dk(trou, 0.75), 0.6);
     // ---- the floor shadow (under both feet, longer under the weight foot)
     { const a = M(S.legs[-1].A), b = M(S.legs[1].A), cx = (a[0] + b[0]) / 2, w = Math.abs(a[0] - b[0]) + G.foot * 1.1 * s; ctx.save(); ctx.filter = `blur(${Math.max(2, 18 * s)}px)`; ctx.fillStyle = 'rgba(10,12,16,0.35)'; ellipse(ctx, cx, y + 4 * s, w * 0.62, Math.max(4, 60 * s)); ctx.fill(); ctx.restore(); }
@@ -88,4 +93,4 @@ function cvFig2(ctx, x, y, s, P, o, Lt, t) {
     return S;
 }
 // the socket of an arm on screen for a full figure (to aim w targets relative to the shoulder)
-function cvFig2Socket(x, y, s, P, o, sd) { const S = cvFig2Solve(P, o), G = S.G; return cv2Socket(x, y - S.low * s, s, P, Object.assign({}, o.ex || {}, { bodyYaw: S.by }), { kind: G.kind }, sd); }
+function cvFig2Socket(x, y, s, P, o, sd) { const S = cvFig2Solve(P, o), G = S.G; return cv2Socket(x, y - S.low * s, s, P, Object.assign({}, o.ex || {}, { bodyYaw: S.by + (o.chestYaw || 0) }), { kind: G.kind }, sd); }
