@@ -33,17 +33,40 @@ function sEHead(Q, P, fo) { const S = cvFig2Solve(P, fo); return [Q.F.x, Q.F.y -
 // a knee-length skirt over a full figure's thighs (cvFig2 draws trousers; the legs are then sheer stockings):
 // from the hips, flaring a little, its hem below the knees; lit from Lt.x, two soft folds, an inked edge
 function sESkirt(ctx, Q, P, fo, Lt, c0, o = {}) {
+    // a straight 70s skirt to just below the knee, continuing the torso's own skirt top (blouse70 paints waist to hip
+    // in P.skirt) at the full width of the hips, so the blouse is tucked into one garment: hips, side seams, two soft
+    // folds, a turned hem; o.avoid: [[elbow, wrist, r]] capsules (screen px) kept clear for an arm hanging over it
     const S = cvFig2Solve(P, fo), s = Q.s, M = p => [Q.F.x + p[0] * s, Q.F.y - S.low * s + p[1] * s], L = S.legs[-1], R = S.legs[1], lx = Lt.x ?? 0.5;
-    const hw = Math.max(110, (R.H[0] - L.H[0]) / 2 + 95), hc = (L.H[0] + R.H[0]) / 2, kc = (L.K[0] + R.K[0]) / 2, kw = Math.max(hw * 1.12, (R.K[0] - L.K[0]) / 2 + 80);
-    const hL = M([hc - hw, L.H[1] - 130]), hR = M([hc + hw, R.H[1] - 130]), kL = M([kc - kw, L.K[1] + (o.drop ?? 70)]), kR = M([kc + kw, R.K[1] + (o.drop ?? 70)]);
-    const mid = M([(L.K[0] + R.K[0]) / 2, (L.K[1] + R.K[1]) / 2 + (o.drop ?? 70) + 25]);
-    ctx.save(); ctx.beginPath(); ctx.moveTo(hL[0], hL[1]); ctx.lineTo(hR[0], hR[1]); ctx.quadraticCurveTo(kR[0] + 8 * s, (hR[1] + kR[1]) / 2, kR[0], kR[1]); ctx.quadraticCurveTo(mid[0], mid[1], kL[0], kL[1]); ctx.quadraticCurveTo(kL[0] - 8 * s, (hL[1] + kL[1]) / 2, hL[0], hL[1]); ctx.closePath();
-    ctx.fillStyle = lg(ctx, kL[0], 0, kR[0], 0, [[0, col(mix(c0, lx < 0 ? (Lt.key || '#fff') : '#06080e', lx < 0 ? 0.12 : 0.4))], [0.5, col(c0)], [1, col(mix(c0, lx < 0 ? '#06080e' : (Lt.key || '#fff'), lx < 0 ? 0.45 : 0.12))]]); ctx.fill();
-    ctx.clip(); ctx.strokeStyle = col(_dk(c0, 0.45), 0.5); ctx.lineWidth = Math.max(1, 5 * s);
-    for (const u of [0.35, 0.68]) { const a = [lerp(hL[0], hR[0], u), hL[1] + 60 * s], b = [lerp(kL[0], kR[0], u + (u - 0.5) * 0.3), lerp(kL[1], kR[1], u) + 10 * s]; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo((a[0] + b[0]) / 2 + 10 * s, (a[1] + b[1]) / 2, b[0], b[1]); ctx.stroke(); }
-    ctx.fillStyle = col(_dk(c0, 0.5), 0.35); ctx.fillRect(Math.min(hL[0], kL[0]) - 50, hL[1], Math.abs(kR[0] - kL[0]) + 100 * s + 100, 22 * s);
-    ctx.restore(); ctx.strokeStyle = 'rgba(30,14,10,0.7)'; ctx.lineWidth = Math.max(1, 3.5 * s); ctx.beginPath(); ctx.moveTo(kR[0], kR[1]); ctx.quadraticCurveTo(mid[0], mid[1], kL[0], kL[1]); ctx.stroke();
+    const c = Math.cos(clamp(fo.bodyYaw ?? 0, -0.6, 0.6) * 0.9), hc = (L.H[0] + R.H[0]) / 2, kc = (L.K[0] + R.K[0]) / 2, yH = (L.H[1] + R.H[1]) / 2, yK = (L.K[1] + R.K[1]) / 2 + (o.drop ?? 70);
+    const wT = 246 * c + 6, wK = Math.max(wT * 0.92, (R.K[0] - L.K[0]) / 2 + 80), yT = yH - (o.top ?? 45);
+    const tL = M([hc - wT, yT]), tR = M([hc + wT, yT]), bL = M([hc - wT - 12, yT + 120]), bR = M([hc + wT + 12, yT + 120]), kL = M([kc - wK, yK]), kR = M([kc + wK, yK - 6]), mid = M([kc, yK + 18]);
+    const outline = () => { ctx.beginPath(); ctx.moveTo(tL[0], tL[1]); ctx.quadraticCurveTo((tL[0] + tR[0]) / 2, tL[1] + 6 * s, tR[0], tR[1]); ctx.bezierCurveTo(bR[0], bR[1], kR[0] + 6 * s, (bR[1] + kR[1]) / 2, kR[0], kR[1]); ctx.quadraticCurveTo(mid[0], mid[1], kL[0], kL[1]); ctx.bezierCurveTo(kL[0] - 6 * s, (bL[1] + kL[1]) / 2, bL[0], bL[1], tL[0], tL[1]); ctx.closePath(); };
+    ctx.save();
+    if (o.avoid && o.avoid.length) { ctx.beginPath(); ctx.rect(-4000, -4000, 9000, 9000); for (const [A, B, r] of o.avoid) { const dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * r, ny = dx / l * r; ctx.moveTo(A[0] + nx, A[1] + ny); ctx.lineTo(B[0] + nx, B[1] + ny); ctx.arc(B[0], B[1], r, Math.atan2(ny, nx), Math.atan2(ny, nx) - Math.PI, true); ctx.lineTo(A[0] - nx, A[1] - ny); ctx.arc(A[0], A[1], r, Math.atan2(-ny, -nx), Math.atan2(-ny, -nx) - Math.PI, true); ctx.closePath(); } ctx.clip('evenodd'); }
+    // a soft shadow the hem throws on the legs
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.filter = `blur(${Math.max(1, 9 * s).toFixed(1)}px)`; ctx.fillStyle = 'rgba(70,50,50,0.55)'; ctx.beginPath(); ctx.ellipse(mid[0], mid[1] + 14 * s, Math.abs(kR[0] - kL[0]) * 0.46, 26 * s, 0, 0, TAU); ctx.fill(); ctx.restore();
+    outline();
+    const lit = lx < 0, dk = '#06080e', ky = Lt.key || '#fff';
+    ctx.fillStyle = lg(ctx, kL[0], 0, kR[0], 0, [[0, col(mix(c0, lit ? ky : dk, lit ? 0.14 : 0.42))], [0.22, col(mix(c0, lit ? ky : dk, lit ? 0.06 : 0.12))], [0.55, col(c0)], [0.85, col(mix(c0, lit ? dk : ky, lit ? 0.14 : 0.05))], [1, col(mix(c0, lit ? dk : ky, lit ? 0.45 : 0.14))]]); ctx.fill();
+    ctx.save(); ctx.clip();
+    // under the seat and toward the hem a little darker (the cloth turns under the knees)
+    ctx.fillStyle = lg(ctx, 0, tL[1], 0, mid[1], [[0, 'rgba(0,0,0,0.12)'], [0.25, 'rgba(0,0,0,0)'], [0.85, 'rgba(0,0,0,0.06)'], [1, 'rgba(0,0,0,0.2)']]); ctx.fillRect(kL[0] - 200 * s, tL[1] - 10, Math.abs(kR[0] - kL[0]) + 400 * s, mid[1] - tL[1] + 40);
+    // the side seams, near the silhouette, following it
+    ctx.lineWidth = Math.max(1, 3.2 * s); ctx.strokeStyle = col(_dk(c0, 0.5), 0.55);
+    for (const sd of [-1, 1]) { const a = M([hc + sd * (wT - 22), yT + 10]), b = M([hc + sd * (wT - 10), yT + 130]), e = M([kc + sd * (wK - 20), yK - 4]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(b[0], b[1], e[0], e[1]); ctx.stroke(); }
+    // two soft folds from the hips, and the front darts
+    ctx.lineWidth = Math.max(1, 5 * s); ctx.strokeStyle = col(_dk(c0, 0.35), 0.35);
+    for (const u of [-0.32, 0.3]) { const a = M([hc + u * wT, yT + 120]), b = M([kc + u * wK * 1.15, yK - 10]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo((a[0] + b[0]) / 2 + 6 * s, (a[1] + b[1]) / 2, b[0], b[1]); ctx.stroke(); }
+    ctx.lineWidth = Math.max(1, 2.5 * s); ctx.strokeStyle = col(_dk(c0, 0.45), 0.4);
+    for (const u of [-0.45, 0.45]) { const a = M([hc + u * wT, yT]), b = M([hc + u * wT * 0.95, yT + 90]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    // the turned hem: a band just above the edge, a light catch on its fold
+    ctx.lineWidth = Math.max(1, 2.5 * s); ctx.strokeStyle = col(_dk(c0, 0.4), 0.5); { const a = M([kc - wK + 6, yK - 26]), b = M([kc + wK - 6, yK - 32]), m = M([kc, yK - 8]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(m[0], m[1], b[0], b[1]); ctx.stroke(); }
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(30,14,10,0.75)'; ctx.lineWidth = Math.max(1, 3.5 * s); ctx.lineJoin = 'round'; outline(); ctx.stroke();
+    ctx.restore();
 }
+// the skirted figure needs its torso's skirt top in the same cloth
+const sESkirtP = (P, c0) => P.skirt === c0 ? P : Object.assign({}, P, { skirt: c0 });
 // the SMG gripped in the screen-left hand (the gunman's right): a fist round the pistol grip, the gun under it
 function sEGripArm(P, Lt, w, elbow, rot, gsc, o = {}) {
     return { w, elbow, hand: { pose: 'fist', roll: 1.25 }, handFn: (c, q) => { const BB = o.base || CV2_BASE, M = c.getTransform(), p_ = BB.inverse().transformPoint(M.transformPoint(new DOMPoint(q.wx + q.fwdx * 40, q.wy + q.fwdy * 40))), Gp = [p_.x, p_.y]; c.setTransform(BB); sDSmg(c, Gp[0], Gp[1], gsc, rot, Lt, { box: true, magK: o.magK ?? 0.8 }); c.setTransform(M);
@@ -61,6 +84,7 @@ const sEP = name => ssV3Cast(name, 15.5);
 // a hostage standing, full length, hands up (o.up 0..1 from hanging to raised, elbows out, palms to him), shaking;
 // o.mouth: the screen-right hand over the mouth instead (fingers together); o.collar: it clutches the collar
 function sEStandUp(ctx, C, X, Z, P, ex, Lt, t, o = {}) {
+    if (o.skirt) P = sESkirtP(P, o.skirt);
     const fo = { bodyYaw: o.yaw ?? -0.35, weight: o.weight ?? 0.2, hem: sDHem(P), trousers: o.skirt ? cvHex(mix(P.skin.base || '#e0b090', '#4a2c20', 0.3)) : o.trousers, legs: o.legs || { L: { th: 0.04, kn: 0.08, ab: 0.06, fd: 0.45 }, R: { th: 0.08, kn: 0.12, ab: 0.03, fa: 0.05, fd: 0.6 } },
         ex: Object.assign({ blink: hxBlink(t, (P.seed || 3) + 11, 2.7) }, ex) };
     const Q = sDFigAt(C, X, Z, P, fo), s = Q.s, sh = (o.shake ?? 1) * 7 * s, sd0 = (P.seed || 3);
@@ -70,7 +94,8 @@ function sEStandUp(ctx, C, X, Z, P, ex, Lt, t, o = {}) {
     const S = Q.sR, hd = sEHead(Q, P, fo);
     fo.arms = { L: up(-1), R: o.mouth ? { w: [hd[0] + 10 * s + tr(1)[0] * 0.4, hd[1] + 210 * s], elbow: [S[0] + 120 * s, S[1] + 330 * s], hand: { pose: 'flat', roll: 1.45, size: 0.86 } }
                 : o.collar ? { w: [hd[0] + 50 * s, hd[1] + 420 * s], elbow: [S[0] + 200 * s, S[1] + 380 * s], hand: { pose: 'fist', roll: 1.1, size: 0.88 } } : up(1) };
-    sDDraw(ctx, Q, P, fo, Lt, t, { shA: 0.4, after: o.skirt ? c => sESkirt(c, Q, P, fo, Lt, o.skirt) : null });
+    const hang = sd => { const A = fo.arms[sd]; return A && A.w[1] > Q.sL[1] + 500 * s ? [[A.elbow, A.w, 60 * s], [A.w, [A.w[0] + (A.w[0] - A.elbow[0]) * 0.5, A.w[1] + (A.w[1] - A.elbow[1]) * 0.5], 55 * s]] : []; };
+    sDDraw(ctx, Q, P, fo, Lt, t, { shA: 0.4, after: o.skirt ? c => sESkirt(c, Q, P, fo, Lt, o.skirt, { avoid: [...hang('L'), ...hang('R')] }) : null });
     return Q;
 }
 
@@ -272,10 +297,12 @@ function sEShaft(ctx, C, V, a = 0.22) {
 }
 // a hostage standing in the vault (sEStandUp's figure, arms as given): fo.arms built by armFn(Q, hd)
 function sEVStand(ctx, C, X, Z, P, ex, Lt, t, armFn, o = {}) {
+    if (o.skirt) P = sESkirtP(P, o.skirt);
     const fo = { bodyYaw: o.yaw ?? 0, weight: o.weight ?? 0.2, hem: sDHem(P), trousers: o.skirt ? cvHex(mix(P.skin.base || '#e0b090', '#4a2c20', 0.3)) : o.trousers,
         legs: o.legs || { L: { th: 0.03, kn: 0.07, ab: 0.06, fd: 0.45 }, R: { th: 0.07, kn: 0.1, ab: 0.03, fa: 0.05, fd: 0.6 } }, ex: Object.assign({ blink: hxBlink(t, (P.seed || 3) + 11, 2.7) }, ex) };
-    const Q = sDFigAt(C, X, Z, P, fo), hd = sEHead(Q, P, fo); fo.arms = armFn(Q, hd, Q.s);
-    sDDraw(ctx, Q, P, fo, Lt, t, { shA: 0.5, after: o.skirt ? c => sESkirt(c, Q, P, fo, Lt, o.skirt) : null });
+    const Q = sDFigAt(C, X, Z, P, fo), hd = sEHead(Q, P, fo), s = Q.s; fo.arms = armFn(Q, hd, Q.s);
+    const hang = sd => { const A = fo.arms[sd]; return A && A.w[1] > Q.sL[1] + 500 * s ? [[A.elbow, A.w, 60 * s], [A.w, [A.w[0] + (A.w[0] - A.elbow[0]) * 0.5, A.w[1] + (A.w[1] - A.elbow[1]) * 0.5], 55 * s]] : []; };
+    sDDraw(ctx, Q, P, fo, Lt, t, { shA: 0.5, after: o.skirt ? c => sESkirt(c, Q, P, fo, Lt, o.skirt, { avoid: [...hang('L'), ...hang('R')] }) : null });
     return { Q, hd };
 }
 // arms: hugging herself (forearms crossed, hands on the upper arms), hands at the mouth (fingers together), hands up

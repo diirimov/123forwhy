@@ -501,9 +501,10 @@ function sHDialHand(ctx, x, y, R, t, Lt, o = {}) {
     ctx.strokeStyle = '#2a1a0c'; ctx.lineCap = 'round'; ctx.lineWidth = 95 * hs; ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + dx * 700 * hs, wy + dy * 700 * hs); ctx.stroke();
     ctx.lineWidth = 20 * hs; ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(tip[0], tip[1]); ctx.stroke(); ctx.restore();
     // the forearm in the blouse sleeve, the cuff
-    const bl = SS.karin.blouse; ctx.strokeStyle = lg(ctx, wx - 60 * hs, wy, wx + 60 * hs, wy, [[0, sHlit(bl, -0.35)], [0.5, sHlit(bl, 0.05, Lt.key)], [1, sHlit(bl, -0.15)]]); ctx.lineCap = 'butt'; ctx.lineWidth = 78 * hs;
+    const bl = SS.karin.blouse, aw = (o.armW ?? 78) * hs; ctx.strokeStyle = lg(ctx, wx - dy * aw * 0.6, wy + dx * aw * 0.6, wx + dy * aw * 0.6, wy - dx * aw * 0.6, [[0, sHlit(bl, -0.35)], [0.5, sHlit(bl, 0.05, Lt.key)], [1, sHlit(bl, -0.15)]]); ctx.lineCap = 'butt'; ctx.lineWidth = aw;
     ctx.beginPath(); ctx.moveTo(wx + dx * 40 * hs, wy + dy * 40 * hs); ctx.lineTo(wx + dx * (o.arm ?? 900) * hs, wy + dy * (o.arm ?? 900) * hs); ctx.stroke();
-    ctx.strokeStyle = sHlit(bl, -0.3); ctx.lineWidth = 6 * hs; ctx.beginPath(); ctx.moveTo(wx + dx * 44 * hs - dy * 39 * hs, wy + dy * 44 * hs + dx * 39 * hs); ctx.lineTo(wx + dx * 44 * hs + dy * 39 * hs, wy + dy * 44 * hs - dx * 39 * hs); ctx.stroke();
+    ctx.strokeStyle = sHlit(bl, -0.3); ctx.lineWidth = 6 * hs; ctx.beginPath(); ctx.moveTo(wx + dx * 44 * hs - dy * aw * 0.5, wy + dy * 44 * hs + dx * aw * 0.5); ctx.lineTo(wx + dx * 44 * hs + dy * aw * 0.5, wy + dy * 44 * hs - dx * aw * 0.5); ctx.stroke();
+    ctx.strokeStyle = sHlit(bl, -0.25); ctx.lineWidth = 3 * hs; ctx.beginPath(); ctx.moveTo(wx + dx * 120 * hs - dy * aw * 0.5, wy + dy * 120 * hs + dx * aw * 0.5); ctx.lineTo(wx + dx * 120 * hs + dy * aw * 0.5, wy + dy * 120 * hs - dx * aw * 0.5); ctx.stroke();
     cvHand2(ctx, wx, wy, hs, rot, 1, sk, Lt, ho);
     return { tip, fg };
 }
@@ -540,7 +541,9 @@ function sHPhone(ctx, x, y, sc, th, Lt, b, o = {}) {
     ctx.fillStyle = 'rgba(10,8,6,0.45)'; ctx.beginPath(); ctx.ellipse(0, 1, 14, 3, 0, 0, TAU); ctx.fill();
     ctx.fillStyle = lg(ctx, -12, -12, 12, 0, [[0, sHlit(c, 0.15, key)], [0.6, c], [1, sHlit(c, -0.5)]]);
     ctx.beginPath(); ctx.moveTo(-12.5, 0); ctx.lineTo(-10, -9.5); ctx.quadraticCurveTo(0, -12.5, 10, -9.5); ctx.lineTo(12.5, 0); ctx.closePath(); ctx.fill();
-    if (!o.noCradle) { ctx.fillStyle = sHlit(c, -0.2); ctx.fillRect(-8, -12.5, 3, 3); ctx.fillRect(5, -12.5, 3, 3); }
+    if (!o.noCradle) for (const cx of [-6.5, 6.5]) { ctx.fillStyle = lg(ctx, cx - 2, 0, cx + 2, 0, [[0, sHlit(c, 0.2, key)], [0.6, c], [1, sHlit(c, -0.45)]]); ctx.beginPath(); ctx.moveTo(cx - 2.2, -11.2); ctx.quadraticCurveTo(cx - 2.2, -14.2, cx, -14.4); ctx.quadraticCurveTo(cx + 2.2, -14.2, cx + 2.2, -11.2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(40,30,20,0.55)'; ctx.fillRect(cx - 0.5, -13.4, 1, 2); }
+    ctx.fillStyle = 'rgba(255,250,236,0.35)'; ctx.beginPath(); ctx.moveTo(-9.6, -9.9); ctx.quadraticCurveTo(0, -12.6, 9.6, -9.9); ctx.quadraticCurveTo(0, -11.6, -9.6, -9.9); ctx.fill();
     ctx.restore();
     // the dial on its sloping front
     ctx.save(); ctx.translate(x, y - 5.2 * sc); ctx.scale(1, 0.62); const R = 4.2 * sc;
@@ -566,7 +569,7 @@ shot2(38.1818, 39.0909, (ctx, lt, t) => {
 function sHKarinCall(ctx, t, fx, fy, s, ex, Lt, o = {}) {
     const P = sHKarinP(t), yaw = ex.yaw || 0, pit = ex.pitch || 0;
     // the handset along her jaw: the ear cup over the hair at her left ear, the mouthpiece beside the chin
-    const e = [fx + s * (178 + 95 * yaw), fy + s * (6 - 40 * pit)], m = [fx + s * (112 + 125 * yaw), fy + s * (296 - 30 * pit)], hm = [lerp(e[0], m[0], 0.56), lerp(e[1], m[1], 0.56)];
+    const e = [fx + s * (180 + 95 * yaw), fy + s * (-4 - 40 * pit)], m = [fx + s * (96 + 125 * yaw), fy + s * (236 - 30 * pit)], hm = [lerp(e[0], m[0], 0.5), lerp(e[1], m[1], 0.5)];
     const late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
     const arms = { R: { w: [hm[0] + (o.wx ?? 120) * s, hm[1] + (o.wy ?? 200) * s], elbow: [fx + 340 * s, fy + 720 * s], handFn: keep('R') }, L: false };
     if (o.free) arms.L = { w: o.free.w, elbow: o.free.elbow, handFn: keep('L') };
@@ -575,7 +578,7 @@ function sHKarinCall(ctx, t, fx, fy, s, ex, Lt, o = {}) {
     // the coiled cord from the mouthpiece's end down out of frame
     if (o.cordEnd) { const ce = o.cordEnd, sag = o.sag ?? 160; sHCord(ctx, [[m[0] + 4 * s, m[1] + 24 * s], [m[0] + 16 * s, m[1] + 130 * s], ...(o.cordVia || []), [lerp(m[0], ce[0], 0.5), Math.max(m[1], ce[1]) + sag * s * 0.3], ce], 9 * s, Lt, { ph: o.cordPh || 0 }); }
     sHHandset(ctx, e[0], e[1], m[0], m[1], Lt, { bow: 1 });
-    const L = late.R; if (L) { ctx.save(); ctx.setTransform(L.M); cvHand2(ctx, L.q.wx + L.q.fwdx * 6, L.q.wy + L.q.fwdy * 6, 1, (o.hrot ?? -1.05) + 0.06 * Math.sin(t * 1.7), 1, P.skin, Lt, { pose: 'hold', roll: 0.15, size: 1.0 }); ctx.restore(); }
+    const L = late.R; if (L) { ctx.save(); ctx.setTransform(L.M); cvHand2(ctx, L.q.wx + L.q.fwdx * 6, L.q.wy + L.q.fwdy * 6, 1, (o.hrot ?? -1.05) + 0.06 * Math.sin(t * 1.7), 1, P.skin, Lt, { pose: 'hold', roll: 0.15, size: 0.9 }); ctx.restore(); }
     const F = late.L; if (F && o.free.hand) { ctx.save(); ctx.setTransform(F.M); o.free.hand(ctx, F.q); ctx.restore(); }
     return { late, e, m, P };
 }
@@ -633,7 +636,7 @@ shot2(39.0909, 40.0, (ctx, lt, t) => {
     ctx.save(); ctx.filter = 'blur(10px)'; ctx.fillStyle = 'rgba(10,8,6,0.5)'; ctx.beginPath(); ctx.ellipse(px + 30, py + 6, 300, 26, 0, 0, TAU); ctx.fill(); ctx.restore();
     sHCord(ctx, [[px + 250, py - 90], [px + 330, py - 170], [760, 760], [880, 560], [980, 380], [1110, 240]], 12, Lt, { ph: t * 0.6 });
     sHPhone(ctx, px, py, sc, S.th, Lt, b, {});
-    sHDialHand(ctx, px, py - 5.2 * sc, R, t, Lt, { sq: 0.62, arm: 1500 });
+    sHDialHand(ctx, px, py - 5.2 * sc, R, t, Lt, { sq: 0.62, arm: 1500, armW: 130 });
     // her knees in the blanket at the right edge, soft in the foreground
     cvBlurLayer(ctx, 'h4fg', 12, c => { c.fillStyle = lg(c, 880, 0, 1100, 0, [[0, '#2a2e38'], [0.5, '#4a4e5c'], [1, '#353844']]); smoothPath(c, [[1160, 980], [1030, 1050], [960, 1250], [930, 1600], [900, 2000], [1200, 2000]], true, 0.5); c.fill();
         c.strokeStyle = 'rgba(184,74,48,0.6)'; c.lineWidth = 22; c.beginPath(); c.moveTo(980, 1500); c.quadraticCurveTo(1040, 1470, 1120, 1490); c.stroke(); });
@@ -653,7 +656,7 @@ function sHCallBG(ctx) {
 function sHCallCU(ctx, t, key, fx, fy, s, ex, o = {}) {
     const BB = sHBeam(t), b = BB.b, sl = Math.sin(BB.ang) * 60 * s;
     const Lt = { x: -0.55, key: col(mix('#ffd8b0', '#dce6ff', 0.35 * b)), amb: '#141a30', rim: '#a8c0ff', rimK: 0.6 + 0.6 * b, k: 0.9 };
-    const FH = sHHalfRes(key, ctx.getTransform(), c => { sHKarinCall(c, t, fx, fy, s, ex, Lt, { free: o.free, cordEnd: [fx + 300 * s, H + 60], sag: 120, hrot: o.hrot });
+    const FH = sHHalfRes(key, ctx.getTransform(), c => { sHKarinCall(c, t, fx, fy, s, ex, Lt, { free: o.free, cordEnd: [fx + 300 * s, H + 60], sag: 120, hrot: o.hrot, cordVia: o.cordVia });
         if (o.tear) sHTear(c, fx, fy, s, ex, -1, smooth(span(t, o.tear[0], o.tear[1])), Lt); if (o.over) o.over(c, Lt); }, null, 0.7);
     sALit(ctx, key + 'L', c => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(FH, 0, 0); c.restore(); },
         { shade: ['#3a4060', [{ x: fx + 330 * s, y: fy - 120 * s, r: 520 * s, c: '#ffd0a0', a: 0.7 }, { x: fx - 260 * s + sl, y: fy + 40 * s, r: 420 * s, c: '#c8d4ff', a: 0.25 + 0.35 * b }, { x: fx, y: fy + 500 * s, r: 700 * s, c: '#8a90b8', a: 0.3 }]],
@@ -661,9 +664,17 @@ function sHCallCU(ctx, t, key, fx, fy, s, ex, o = {}) {
     const eyes = cvEyes(fx, fy, s, SS.karin, ex), op = 1 - clamp(Math.max(ex.blink || 0, ex.closed || 0));
     ssCatch(ctx, eyes, s, '#ffe0c0', 0.5, { dx: 6, dy: -2, open: op }); ssCatch(ctx, eyes, s, '#cfe0ff', 0.2 + 0.5 * b, { dx: -4, dy: 5, open: op });
 }
+// her free hand (her right, screen left) holding the coiled cord at her chest: k 0..1 brings it up from below the
+// frame; the fingers close round the cord and twist it (a slow roll of the wrist). Returns sHKarinCall's o.free.
+function sHCordHand(t, fx, fy, s, k) {
+    if (k <= 0.01) return null; const tw = 0.25 * Math.sin((t - 40.4) * 5.2) + 0.1 * Math.sin((t - 40.4) * 11.3);
+    const grip = [fx + 128 * s + 10 * s * tw, fy + 470 * s];
+    return { grip, w: [lerp(fx - 120 * s, grip[0] - 120 * s, k), lerp(fy + 1100 * s, grip[1] + 40 * s, k)], elbow: [fx - 280 * s, lerp(fy + 1300 * s, fy + 760 * s, k)],
+        hand: (c, q) => cvHand2(c, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, 1.25 + 0.25 * tw, -1, sHKarinP(t).skin, { x: -0.55, key: '#ffd8b0', amb: '#141a30', k: 0.9 }, { pose: 'hold', roll: 0.2 + 0.3 * tw, size: 0.88 }) };
+}
 // ---------------------------------------------------------------- H5 · 40.000–40.909 · the call
 // 40.000 the ring: the call connects; she straightens, a breath. From 40.452 she speaks on the lead's notes, pleading;
-// on 40.45 her free hand goes up to her forehead and stays there, the fingers in her hair; a tear runs.
+// on 40.45 her free hand comes up and takes the coiled cord at her chest, twisting it; a tear runs.
 shot2(40.0, 40.9091, (ctx, lt, t) => {
     const hh = ssHand(t, 3, 161), push = easeInOut(clamp(lt / 0.909), 2);
     ctx.save(); ctx.translate(hh.x, hh.y); sHCallBG(ctx);
@@ -672,9 +683,131 @@ shot2(40.0, 40.9091, (ctx, lt, t) => {
     const s = lerp(1.1, 1.16, push), fx = 545, fy = 690;
     const ex = sAMerge(F.e, { yaw: -0.14, pitch: 0.02 - 0.05 * ring + 0.07 * hd, roll: 0.03 + 0.04 * hd, lookX: -0.12 + F.dart[0] * 0.6, lookY: 0.1 + 0.12 * hd, wide: 0.3 + 0.35 * ring - 0.1 * hd,
         browUp: 0.5 + 0.3 * ring, browIn: 0.75, fearBrow: 0.8, sad: 0.55 + 0.2 * hd, tear: 0.9, jaw: 0.04 + 0.3 * sp + 0.06 * ring, lipQ: 0.65, shoulders: F.e.shoulders + 0.25 * ring, blink: (t > 40.2 && t < 40.3 ? Math.sin((t - 40.2) / 0.1 * Math.PI) : 0), still: true });
-    // the free hand: from below the frame up to her forehead, the palm on it, the fingers up into her hair
-    const free = hd > 0.01 ? { w: [lerp(fx - 300 * s, fx - 150 * s, hd), lerp(fy + 900 * s, fy - 120 * s, hd)], elbow: [fx - 430 * s, lerp(fy + 1100 * s, fy + 420 * s, hd)],
-        hand: (c, q) => cvHand2(c, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, lerp(-0.3, 0.55, hd), -1, sHKarinP(t).skin, { x: -0.55, key: '#ffd8b0', amb: '#141a30', k: 0.9 }, { pose: 'open', roll: 0.1, size: 1.0, fan: -0.25 }) } : null;
-    sHCallCU(ctx, t, 'h5', fx, fy, s, ex, { free, tear: [40.15, 40.9] });
+    // the free hand comes up and takes the cord at her chest (from 40.45), twisting it
+    const free = sHCordHand(t, fx, fy, s, hd);
+    sHCallCU(ctx, t, 'h5', fx, fy, s, ex, { free, tear: [40.15, 40.9], cordVia: free ? [free.grip] : null });
     ctx.restore();
 }, { post: { grade: 'rgba(40,50,110,0.14)', vig: 1.0 }, name: 'H5 the call: the ring, she pleads, the hand to her forehead' });
+// ---------------------------------------------------------------- H6 · 40.909–41.818 · the men listen
+// The other side of the call: the gunman (standing, the gun hanging in his hand) and the partner behind him listen to
+// her beg to go with them. Karin soft in the left foreground, the handset at her ear, her hand on the cord. On the
+// clap (41.364) the partner's eyes go to the gunman; the gunman's eyes flick to him and back to her (41.40).
+const SH_C6 = { f: 1250, cx: 560, hy: 640, X: 0.5, Y: 1.25 };
+shot2(40.9091, 41.8182, (ctx, lt, t) => {
+    const hh = ssHand(t, 2.5, 171), BB = sHBeam(t), b = BB.b, u = easeInOut(clamp(lt / 0.909), 2), C = cvCam(Object.assign({}, SH_C6, { f: SH_C6.f * (1 + 0.025 * u) })); C.near = 0.5;
+    ctx.save(); ctx.translate(hh.x, hh.y);
+    sHCached(ctx, 'h6bg', cvCam(SH_C6), C, (c, C0) => { const tc = 41.3; cvBlurLayer(c, 'h6bgb', 6, c2 => sHVaultBG(c2, tc, C0, { figs: (cc, CC) => sHNoBlur(cc, () => { sHSven(cc, CC, -1.6, 3.7, tc, { blink: 0 }); sHMaj(cc, CC, -0.95, 3.95, tc, { blink: 0 }); }) })); });
+    { ctx.save(); ctx.globalCompositeOperation = 'screen'; const d = cvP(C, 0.45, 1.1, 4.8); ctx.fillStyle = rg(ctx, d[0], d[1], 10, 500, [[0, col(SH_BLUE, 0.05 + 0.3 * b)], [1, col(SH_BLUE, 0)]]); ctx.fillRect(-50, -50, W + 100, H + 100); ctx.restore(); }
+    const glP = smooth(span(t, 41.36, 41.45)) * (1 - smooth(span(t, 41.72, 41.8))), glG = smooth(span(t, 41.42, 41.48)) * (1 - smooth(span(t, 41.62, 41.68)));
+    // the partner, behind and right
+    cvBlurLayer(ctx, 'h6pt', 2.5, c => sHNoBlur(c, () => sBStand(c, C, 1.3, 2.7, sHPartP(t), { x: -0.55, key: '#ffcf9a', amb: '#0c1020', rim: '#a8c0ff', rimK: 1.0 + 1.2 * b, k: 0.85 }, t,
+        { yaw: -0.3, weight: 0.5, ex: { yaw: lerp(-0.45, -0.2, glP), lookX: lerp(-0.7, -0.35, glP), lookY: lerp(0.35, 0.1, glP), browIn: 0.5, sad: 0.3, browUp: 0.2, blink: hxBlink(t, 181, 3.0) },
+          arms: (sL, sR, sF) => ({ L: { w: [sR[0] - 40 * sF, sL[1] + 560 * sF], elbow: [sL[0] - 60 * sF, sL[1] + 480 * sF], hand: { pose: 'relaxed', roll: 1.2, size: 0.9 } }, R: { w: [sL[0] + 60 * sF, sR[1] + 540 * sF], elbow: [sR[0] + 70 * sF, sR[1] + 460 * sF], hand: { pose: 'relaxed', roll: 1.2, size: 0.9 } } }) })));
+    // the gunman (sharp): he looks down at her, the jaw set; the gun hangs at his side
+    { const F = ssAt(C, 0.6, 0, 1.75); sHLayer(ctx, 'h6gm', F.x - 450, F.y - 1420, 900, 1480, c => ssGunmanFig(c, C, 0.6, 1.75, { x: -0.6, key: '#ffd4a4', amb: '#10141f', rim: '#a8c0ff', rimK: 1.2 + 1.2 * b, k: 0.95 }, t,
+        { P: sHGunP(t), yaw: -0.3, aim: 0, weight: -0.4, ex: { yaw: lerp(-0.45, 0.2, glG), pitch: 0.12, lookX: lerp(-0.65, 0.6, glG), lookY: lerp(0.5, 0.1, glG), browDown: 0.45, browIn: 0.55, press: 0.4, jaw: 0, sad: 0.15, blink: hxBlink(t, 77, 2.8), breath: 0.3 } })); }
+    // Karin, soft in the left foreground: her face to them (mirrored: the handset at her far ear), the cord in her hand
+    { const fx = 110, fy = 900, s = 1.0, F = sAKarinFear(t, { seed: 171, rate: 2.2, lipQ: 0.7, sh: 0.4 }), sp = sHSpeak(t);
+      const ex = sAMerge(F.e, { yaw: -0.38, pitch: 0.1, lookX: -0.3, lookY: 0.5, browUp: 0.5, browIn: 0.7, fearBrow: 0.8, sad: 0.6, tear: 0.9, jaw: 0.04 + 0.28 * sp, blink: 0, still: true });
+      const Lk = { x: 0.55, key: '#ffd8b0', amb: '#141a30', rim: '#a8c0ff', rimK: 0.8, k: 0.9 };
+      cvBlurLayer(ctx, 'h6k', 11, c => { c.save(); c.translate(2 * fx, 0); c.scale(-1, 1); sHNoBlur(c, () => sHKarinCall(c, t, fx, fy, s, ex, Lk, { free: sHCordHand(t, fx, fy, s, 1), cordVia: [[fx + 128 * s, fy + 470 * s]], cordEnd: [fx + 300 * s, H + 60] })); c.restore(); }); }
+    ssLightPass(ctx, '#545070', [{ x: 150, y: 250, r: 1300, c: '#ffe2c0', a: 0.8 }, { x: 560, y: 520, r: 600, c: '#fff0dc', a: 0.5 }, { x: 600, y: 700, r: 700, c: '#a8b8ff', a: 0.15 + 0.3 * b }]);
+    ctx.restore();
+}, { post: { grade: 'rgba(40,50,110,0.14)', vig: 1.0 }, name: 'H6 the men listen: the gunman, the partner; Karin soft in front' });
+// ---------------------------------------------------------------- the bank hall above, at night (H7, H9)
+// The police on the floor above the vault: the banking hall at night, the lamps off, a floodlight on a stand; the
+// street windows blue with the beacons outside. Cached, soft.
+const SH_CH = { f: 900, cx: 540, hy: 1000, X: -0.6, Y: 0.8, Z0: 4 }, SH_C7 = { f: 1550, cx: 540, hy: 880, X: -0.72, Y: 1.05, Z0: 4 };
+function sHHallBG(ctx, C, key = 'hhall', C00 = SH_CH) {
+    sHCached(ctx, key, cvCam(C00), C, (c, C0) => { C0.Z0 = C00.Z0; C0.near = 0.3;
+        cvBlurLayer(c, key + 'b', 7, c2 => { ssHall(c2, 42.0, C0, { sun: 0, doorOpen: 0 }); if (typeof ssCounter === 'function') ssCounter(c2, 42.0, C0, {}); if (typeof ssHallFinish === 'function') ssHallFinish(c2, 42.0, C0, { sun: 0 });
+            // night: the room dark, the windows (left) blue, a floodlight's pool on the floor
+            c2.save(); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalCompositeOperation = 'multiply'; c2.fillStyle = '#3a3650'; c2.fillRect(0, 0, W, H);
+            c2.globalCompositeOperation = 'screen'; c2.fillStyle = rg(c2, -100, 700, 0, 900, [[0, 'rgba(90,128,255,0.5)'], [1, 'rgba(90,128,255,0)']]); c2.fillRect(0, 0, W, H);
+            c2.fillStyle = rg(c2, 380, 1150, 0, 700, [[0, 'rgba(255,236,210,0.45)'], [1, 'rgba(255,236,210,0)']]); c2.fillRect(0, 0, W, H); c2.restore(); }); });
+}
+// a floodlight on a tripod: (X, Z) on the floor, head at Y; aimed down-right; its glare in the lens
+function sHFlood(ctx, C, X, Z, Y, Lt) {
+    const z = Z - (C.Z0 || 0), p = cvP(C, X, Y, z), f0 = cvP(C, X, 0, z), s = C.f / z;
+    ctx.strokeStyle = '#1a1c20'; ctx.lineWidth = 0.035 * s; ctx.lineCap = 'round';
+    for (const [dx, dz] of [[-0.35, 0.1], [0.3, 0.15], [0.02, -0.3]]) { const q = cvP(C, X + dx, 0, z + dz); ctx.beginPath(); ctx.moveTo(p[0], p[1] + 0.1 * s); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(0.5); ctx.fillStyle = '#26282c'; ctx.fillRect(-0.16 * s, -0.12 * s, 0.32 * s, 0.24 * s); ctx.fillStyle = '#fffbea'; ctx.fillRect(-0.13 * s, 0.08 * s, 0.26 * s, 0.05 * s); ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, p[0] + 0.05 * s, p[1] + 0.1 * s, 0, 0.9 * s, [[0, 'rgba(255,250,232,0.85)'], [0.15, 'rgba(255,240,210,0.35)'], [1, 'rgba(255,240,210,0)']]); ctx.fillRect(p[0] - s, p[1] - s, 2 * s, 2 * s); ctx.restore();
+    return p;
+}
+// the core drill: a base plate on the floor, a steel column, the motor carriage (fed down by a spoked wheel) and the
+// diamond core barrel going down into the floor. (X, Z) the base; feed 0..1 the carriage down the column; jit the
+// motor's shake (px). Returns the feed wheel's spoke tips and the motor handle (screen).
+function sHDrill(ctx, C, X, Z, feed, jit, Lt) {
+    const z = Z - (C.Z0 || 0), P = (x, y, dz = 0) => { const q = cvP(C, X + x, y, z + dz); return [q[0] + jit[0], q[1] + jit[1]]; }, s = C.f / z, key = Lt.key || '#fff';
+    const steel = '#5a6068', red = '#b0281c';
+    // base plate and its levelling screws
+    const b0 = P(-0.22, 0, -0.12), b1 = P(0.26, 0, -0.12), b2 = P(0.26, 0, 0.2), b3 = P(-0.22, 0, 0.2);
+    ctx.fillStyle = '#2a2c30'; ctx.beginPath(); ctx.moveTo(...b0); ctx.lineTo(...b1); ctx.lineTo(...b2); ctx.lineTo(...b3); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = sHlit(steel, 0.2, key); ctx.beginPath(); ctx.moveTo(b0[0], b0[1] - 0.03 * s); ctx.lineTo(b1[0], b1[1] - 0.03 * s); ctx.lineTo(...b1); ctx.lineTo(...b0); ctx.closePath(); ctx.fill();
+    // the column
+    const c0 = P(0.12, 0.02, 0.05), c1 = P(0.12, 1.18, 0.05); ctx.strokeStyle = lg(ctx, c0[0] - 0.03 * s, 0, c0[0] + 0.03 * s, 0, [[0, sHlit(steel, 0.4, key)], [0.5, steel], [1, sHlit(steel, -0.5)]]); ctx.lineWidth = 0.055 * s; ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.moveTo(...c0); ctx.lineTo(...c1); ctx.stroke(); ctx.fillStyle = '#202226'; ctx.fillRect(c1[0] - 0.04 * s, c1[1] - 0.02 * s, 0.08 * s, 0.04 * s);
+    // the carriage at height hc, the motor (a red housing) in front, the core barrel below it into the floor
+    const hc = lerp(0.78, 0.56, feed), m0 = P(-0.02, hc, 0.0), cb = P(-0.02, 0.0, 0.0);
+    ctx.strokeStyle = lg(ctx, m0[0] - 0.05 * s, 0, m0[0] + 0.05 * s, 0, [[0, '#9aa0a8'], [0.4, '#d8dce2'], [1, '#4a5058']]); ctx.lineWidth = 0.1 * s; ctx.beginPath(); ctx.moveTo(m0[0], m0[1]); ctx.lineTo(cb[0], cb[1] - 0.01 * s); ctx.stroke();
+    ctx.fillStyle = '#3a3c40'; ctx.beginPath(); ctx.ellipse(cb[0], cb[1], 0.07 * s, 0.022 * s, 0, 0, TAU); ctx.fill();
+    ctx.save(); ctx.translate(m0[0], m0[1]); ctx.fillStyle = lg(ctx, -0.13 * s, 0, 0.13 * s, 0, [[0, sHlit(red, 0.35, key)], [0.45, red], [1, sHlit(red, -0.55)]]); ctx.beginPath(); ctx.roundRect(-0.12 * s, -0.36 * s, 0.24 * s, 0.34 * s, 0.05 * s); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.4)'; for (let k = 0; k < 5; k++) ctx.fillRect(-0.09 * s, (-0.3 + k * 0.05) * s, 0.18 * s, 0.012 * s);
+    ctx.fillStyle = '#26282c'; ctx.fillRect(-0.06 * s, -0.02 * s, 0.12 * s, 0.06 * s); ctx.restore();
+    // the clamp to the column, the feed wheel (three spokes with knobs) on its right
+    const cl = P(0.12, hc - 0.1, 0.05); ctx.fillStyle = '#2a2c30'; ctx.fillRect(Math.min(m0[0], cl[0]), cl[1] - 0.05 * s, Math.abs(cl[0] - m0[0]) + 0.04 * s, 0.1 * s);
+    const hub = P(0.2, hc - 0.1, 0.0), sp = [], a0 = feed * 3.2; ctx.strokeStyle = '#1c1e22'; ctx.lineWidth = 0.022 * s;
+    for (let k = 0; k < 3; k++) { const a = a0 + k * TAU / 3, tip = [hub[0] + Math.cos(a) * 0.2 * s * 0.55, hub[1] + Math.sin(a) * 0.2 * s]; sp.push(tip); ctx.beginPath(); ctx.moveTo(...hub); ctx.lineTo(...tip); ctx.stroke(); ctx.fillStyle = '#101014'; ctx.beginPath(); ctx.arc(tip[0], tip[1], 0.022 * s, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = sHlit(steel, 0.3, key); ctx.beginPath(); ctx.arc(hub[0], hub[1], 0.03 * s, 0, TAU); ctx.fill();
+    return { spokes: sp, handle: P(-0.14, hc - 0.18, 0), hub, base: cb, s };
+}
+// ---------------------------------------------------------------- H7 · 41.818–42.727 · the drill
+// Bar 24: upstairs, in the dark banking hall, a policeman feeds a core drill down into the floor over the vault (the
+// floodlight behind him, a second officer with a rifle and the gas mask on his chest watching). 41.818 the motor
+// starts (the rig shakes); on the clap (42.273) the bit bites: a burst of grey dust, he leans on the wheel.
+shot2(41.8182, 42.7273, (ctx, lt, t) => {
+    const hh = ssHand(t, 2.5, 181), u = easeInOut(clamp(lt / 0.909), 2), C = cvCam(Object.assign({}, SH_C7, { f: SH_C7.f * (1 + 0.04 * u) })); C.Z0 = SH_C7.Z0; C.near = 0.3;
+    ctx.save(); ctx.translate(hh.x, hh.y);
+    sHHallBG(ctx, C, 'hhall7', SH_C7);
+    const on = smooth(span(t, 41.818, 41.9)), bite = ssGasp(t, 42.273, 0.04, 0.4), lean = smooth(span(t, 42.25, 42.4));
+    const jit = [on * (1.6 * Math.sin(t * 173) + 1.1 * Math.sin(t * 241)) + bite * 5 * Math.sin(t * 90), on * (1.4 * Math.sin(t * 199 + 1)) + bite * 3];
+    const Lt = { x: -0.7, key: '#fff2de', amb: '#1a1c2c', rim: '#a8c0ff', rimK: 1.2, k: 1.05 };
+    const fl = sHFlood(ctx, C, -2.35, 8.9, 1.75, Lt);
+    // the second officer, behind right: rifle at port arms, the gas mask on his chest, watching the bit
+    cvBlurLayer(ctx, 'h7o2', 2, c => sHNoBlur(c, () => sHStand(c, C, 0.25, 8.0, sH_COPS[7], Lt, t, { yaw: -0.35, weight: 0.3, rifle: { aim: 0, dir: 0 }, mask: { k: 0 }, shadow: true,
+        ex: { yaw: -0.45, pitch: 0.2, lookX: -0.6, lookY: 0.55 + 0.1 * bite, browDown: 0.4, browIn: 0.4, blink: hxBlink(t, 707, 3.0) } })));
+    // the drill and the officer feeding it (he stands bent over it, both hands on the wheel's spokes)
+    const D = sHDrill(ctx, C, -1.12, 6.5, 0.2 + 0.12 * lean + 0.25 * lt, jit, Lt);
+    { const F = ssAt(C, -0.62, 0, 6.6 - C.Z0); sHLayer(ctx, 'h7o1', F.x - 520, F.y - 1250, 1040, 1320, c => sHStand(c, C, -0.62, 6.6, sH_COPS[8], Lt, t, { yaw: -0.4, weight: -0.2 - 0.3 * lean, shadow: true,
+        ex: { yaw: -0.55, pitch: 0.42 + 0.06 * lean, roll: -0.06, lookX: -0.6, lookY: 0.75, browDown: 0.65, browIn: 0.5, press: 0.5 + 0.3 * bite, jaw: 0, blink: 0 },
+        legs: { L: { th: 0.25, kn: 0.35, ab: 0.06, fd: -0.4 }, R: { th: 0.1, kn: 0.2, ab: 0.04, fd: 0.4 } },
+        arms: (sL, sR, sF) => ({ L: { w: [D.spokes[0][0] - 6, D.spokes[0][1] + 12], elbow: [sL[0] - 150 * sF, sL[1] + 380 * sF], hand: { pose: 'fist', roll: 1.0, size: 0.95 } },
+                                 R: { w: [D.hub[0] + 30 + jit[0], D.hub[1] - 10 + jit[1]], elbow: [sR[0] + 90 * sF, sR[1] + 400 * sF], hand: { pose: 'fist', roll: 1.2, size: 0.95 } } }) })); }
+    // dust: a fine spray from the bit from the start, a burst when it bites
+    { const bp = D.base, rr = rngFrom(4441); ctx.save(); for (let k = 0; k < 46; k++) { const t0 = 41.82 + rr() * 0.9, age = t - t0; if (age < 0 || age > 0.8) continue; const burst = t0 > 42.27 && t0 < 42.4 ? 2.2 : 1;
+        const a = -Math.PI / 2 + (rr() - 0.5) * 2.4, v = (60 + rr() * 140) * burst, x = bp[0] + Math.cos(a) * v * age, y = bp[1] - Math.abs(Math.sin(a)) * v * age + 120 * age * age, r = (4 + rr() * 10 + age * 40) * burst;
+        ctx.fillStyle = `rgba(210,204,196,${0.35 * (1 - age / 0.8) * on})`; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); } ctx.restore(); }
+    if (bite > 0.01) sHPuff(ctx, D.base[0], D.base[1] - 30, 60 + 160 * (1 - bite), 1 - bite, 0.45 * bite, 7);
+    ssLightPass(ctx, '#3a3a52', [{ x: fl[0], y: fl[1], r: 1500, c: '#fff4e4', a: 0.95 }, { x: D.base[0], y: D.base[1], r: 400, c: '#ffe8d0', a: 0.5 }, { x: -200, y: 600, r: 900, c: '#8aa8ff', a: 0.35 }]);
+    ssMotes(ctx, t, 0, 200, W, 1200, 40, '#fff0dc', 0.25, 181, { rise: 0.05 });
+    ctx.restore();
+}, { post: { grade: 'rgba(30,40,90,0.16)', vig: 1.0 }, name: 'H7 the drill: upstairs, the bit goes into the floor over the vault' });
+// ---------------------------------------------------------------- H8 · 42.727–43.182 · she hears it
+// The snare build begins. Karin, the handset still at her ear, stops talking: her eyes go up to the ceiling; on each
+// 8th (42.727, 42.955) a sift of dust falls from above, onto her hair, through the lamp light.
+shot2(42.7273, 43.1818, (ctx, lt, t) => {
+    const hh = ssHand(t, 3.5, 191); ctx.save(); ctx.translate(hh.x, hh.y); sHCallBG(ctx);
+    { const bb = sHBeam(t).b; ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, 200, 640, 10, 600, [[0, col(SH_BLUE, 0.04 + 0.35 * bb)], [1, col(SH_BLUE, 0)]]); ctx.fillRect(-50, -50, W + 100, H + 100); ctx.restore(); }
+    const up = easeOut(clamp((t - 42.74) / 0.12), 2), j2 = ssGasp(t, 42.955, 0.04, 0.3), F = sAKarinFear(t, { seed: 191, rate: 2.8, hold: up, lipQ: 0.8, sh: 0.5 });
+    const s = 1.22, fx = 545, fy = 720;
+    const ex = sAMerge(F.e, { yaw: -0.1, pitch: -0.1 * up - 0.03 * j2, roll: 0.02, lookX: -0.05 + 0.1 * j2, lookY: 0.1 - 0.95 * up, wide: 0.45 + 0.3 * up + 0.2 * j2, browUp: 0.6 + 0.3 * up, browIn: 0.6, fearBrow: 0.85, sad: 0.4, tear: 0.9,
+        jaw: 0.08 * up + 0.05 * j2, shoulders: F.e.shoulders + 0.2 * up, blink: 0, still: true });
+    sHCallCU(ctx, t, 'h8', fx, fy, s, ex, { free: sHCordHand(t, fx, fy, s, 1), tear: [42.0, 42.8], cordVia: [[fx + 128 * s, fy + 470 * s]] });
+    // the dust: two sifts from above on the 8ths, specks catching the lamp
+    sHDust(ctx, t, 42.727, 180, 950, 34, 191, { a: 0.7, g: 520, v0: 60, size: 2.6, spread: 0.3, c: '#e8dccb' });
+    sHDust(ctx, t, 42.955, 260, 900, 30, 193, { a: 0.7, g: 520, v0: 60, size: 2.4, spread: 0.3, c: '#e8dccb' });
+    // a few specks settled on her hair
+    { const rr = rngFrom(1919); ctx.fillStyle = 'rgba(232,220,203,0.85)'; for (let k = 0; k < 26; k++) { const tk = 42.75 + rr() * 0.35; if (t < tk) { rr(); rr(); continue; } const x = fx + (rr() - 0.5) * 560 * s * 0.8, y = fy - 250 * s + rr() * 120 * s + Math.abs(x - fx) * 0.25; ctx.beginPath(); ctx.arc(x, y, 1.6 + rr() * 1.8, 0, TAU); ctx.fill(); } }
+    ctx.restore();
+}, { post: { grade: 'rgba(40,50,110,0.16)', vig: 1.05 }, name: 'H8 she hears the drill: eyes up, dust sifts on her hair' });

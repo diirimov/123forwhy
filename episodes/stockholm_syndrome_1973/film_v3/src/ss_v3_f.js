@@ -110,8 +110,14 @@ function sFSitter(ctx, C, X, Z, P, ex, Lt, t, o = {}) {
         ctx.fillStyle = tone(pants, -0.4); ctx.beginPath(); ctx.moveTo(N[0] - 0.05 * sa, N[1] - 0.03 * sa); ctx.lineTo(N[0] - 0.07 * sa, N[1] + 0.02 * sa); ctx.lineTo(N[0] + 0.07 * sa, N[1] + 0.02 * sa); ctx.lineTo(N[0] + 0.05 * sa, N[1] - 0.03 * sa); ctx.closePath(); ctx.fill(); }
     // ---- her hands over the jacket's front edges (on top of everything, in the bust's shivering frame)
     if (o.arms === 'lapels') { ctx.save(); ctx.setTransform(Mb);
-        for (const sd of ['L', 'R']) { const L = late[sd]; if (!L) continue; const q = L.q, a = Math.atan2(q.fwdy, q.fwdx);
-            ctx.save(); ctx.setTransform(L.M); cvHand2(ctx, q.wx, q.wy, 1, a + Math.PI / 2 + (sd === 'L' ? -0.35 : 0.35), sd === 'L' ? -1 : 1, P.skin, Lt, { poseA: 'clasp', poseB: 'fist', k: 0.55 + 0.3 * (o.close ?? 1), roll: 0.5, size: 0.95 }); ctx.restore(); }
+        for (const sd of ['L', 'R']) { const L = late[sd]; if (!L) continue; const q = L.q, a = Math.atan2(q.fwdy, q.fwdx), fl = Math.hypot(q.fwdx, q.fwdy) || 1, fx = q.fwdx / fl, fy = q.fwdy / fl;
+            ctx.save(); ctx.setTransform(L.M);
+            cvHand2(ctx, q.wx, q.wy, 1, a + Math.PI / 2 + (sd === 'L' ? -0.35 : 0.35), sd === 'L' ? -1 : 1, P.skin, Lt, { poseA: 'clasp', poseB: 'fist', k: 0.3 + 0.3 * (o.close ?? 1), roll: 0.7, size: 0.85 });
+            // the leather over her wrist: the hand comes out from under the jacket's front edge, holding it
+            { ctx.save(); ctx.translate(q.wx, q.wy); ctx.rotate(a); ctx.fillStyle = tone(SF_LEATHER, sd === 'L' ? -0.25 : -0.4); ctx.beginPath(); ctx.moveTo(-110, -78); ctx.lineTo(4, -70); ctx.quadraticCurveTo(18, 0, 6, 74); ctx.lineTo(-110, 80); ctx.closePath(); ctx.fill();
+              ctx.strokeStyle = tone(SF_LEATHER, -0.7); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(4, -70); ctx.quadraticCurveTo(18, 0, 6, 74); ctx.stroke();
+              ctx.setLineDash([7, 6]); ctx.strokeStyle = col(SF_STITCH, 0.4); ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-10, -68); ctx.quadraticCurveTo(4, 0, -8, 70); ctx.stroke(); ctx.restore(); }
+            ctx.restore(); }
         ctx.restore(); }
     out.hands = late;
     if (sFDbg() && out.B) { const B = out.B; for (const [p, c] of [[B.L, '#f00'], [B.R, '#f00'], [B.chestL, '#0f0'], [B.chestR, '#0f0'], [B.waistL, '#00f'], [B.waistR, '#00f'], [B.at(-1, 0), '#ff0'], [B.at(1, 0), '#ff0'], [B.at(-1, 60), '#f0f'], [B.at(1, 60), '#f0f'], [[A.x, A.y], '#fff']]) sFDot(ctx, p, c); }
@@ -248,14 +254,22 @@ function sFJacketSleeves(ctx, J, lc, Lt, s, tone, lit, up = 0) {
 shot2(22.7273, 23.6364, (ctx, lt, t) => {
     const hh = ssHand(t, 3, 23), BB = sABeam(t, 0.1), b = BB.b * SF_BK, lk = sFLamp(t);
     // the vault behind her, out of focus: the deposit boxes, the door and its blue gap far off
-    const Cb = cvCam({ f: 1500, cx: 600 + hh.x, hy: 760 + hh.y, X: -0.2, Y: 0.85 }); Cb.near = 0.6;
-    cvBlurLayer(ctx, 'sf2bg', 9, c => { sAVault(c, t, Cb, { ajar: 0.42, far: true, lamp: lk, beaconK: SF_BK }); sAVaultFinish(c, t, Cb, { amb: '#1c2340', lamp: lk, beaconK: SF_BK }); });
+    // ... and him by the door: the focus racks to him as he turns his head to her (23.12–23.36), he notices; back to her
+    const rack = smooth(span(t, 23.12, 23.3)) * (1 - smooth(span(t, 23.5, 23.62))), turn = smooth(span(t, 23.16, 23.34));
+    const Cb = cvCam({ f: 1500, cx: 600 + hh.x, hy: 760 + hh.y, X: -0.95, Y: 0.85 }); Cb.near = 0.6;
+    cvBlurLayer(ctx, 'sf2bg', lerp(9, 1.2, rack), c => { sAVault(c, t, Cb, { ajar: 0.42, far: true, lamp: lk, beaconK: SF_BK });
+        sFRifleAt(c, Cb, { x: -0.4, key: '#a8b0d0', amb: '#0a0e1c' });
+        const [X, Z] = SF_POS.gun, F = ssAt(Cb, X, 0, Z), P = ssV3Cast('gunmanBare', t);
+        const ex = { yaw: lerp(0.15, -0.38, turn), lookX: lerp(0.3, -0.75, turn), lookY: lerp(0, 0.4, turn), pitch: 0.05 + 0.08 * turn, browDown: 0.3, browIn: 0.2 + 0.15 * turn, blink: hxBlink(t, 311, 3.1), breath: 0.35 + 0.1 * Math.sin(t * 2) };
+        sALit(c, 'sf2g', cc => cvFig2(cc, F.x, F.y, F.s, P, { bodyYaw: 0.1, weight: -0.6, ex, legs: { L: { th: 0.0, kn: 0.02, ab: 0.06, fd: -0.4 }, R: { th: 0.08, kn: 0.16, ab: 0.03, fa: 0.06, fd: 0.35 } } }, { x: 0.7, key: '#8aa0e8', amb: '#05070d', rim: '#b0c8ff', rimK: 2.4 * (0.55 + 0.45 * b), k: 0.3 + 0.2 * lk }, t),
+            { rims: [{ dx: -3, dy: 0, c: SA_BLUE2, a: 0.25 + 0.6 * b, blur: 1.4 }] });
+        sAVaultFinish(c, t, Cb, { amb: '#1c2340', lamp: lk, beaconK: SF_BK }); });
     const C = cvCam({ f: 4300, cx: 560 + hh.x, hy: 300 + hh.y, X: -0.62, Y: 0.95 }); C.near = 0.6;
     const S = sFShiver(t, 1, 61), ex = sFE(sFColdEx(t, 1, S), { yaw: -0.18, pitch: 0.12, roll: 0.03, lookX: -0.35 + 0.05 * Math.sin(t * 1.3), lookY: 0.45, blink: hxBlink(t, 611, 2.6) });
     const Lt = { x: -0.45, key: '#e0c8b0', amb: '#0c1020', rim: '#8aa6ff', rimK: 1.0, k: 0.7 };
-    sALit(ctx, 'sf2el', c => sFSitter(c, C, -0.62, 2.7, ssV3Cast('elin', t), ex, Lt, t, window.__SFJK ? Object.assign({ arms: 'cross', rub: 0, rub2: 0, grip: 0.6, trem: S.tr, jacket: window.__SFJK }, window.__SFJK.so || {}) : { arms: 'cross', rub: S.rub, rub2: S.rub2, grip: 0.6, trem: S.tr }),
+    cvBlurLayer(ctx, 'sf2fg', 5 * rack, cf => sALit(cf, 'sf2el', c => sFSitter(c, C, -0.62, 2.7, ssV3Cast('elin', t), ex, Lt, t, { arms: 'cross', rub: S.rub, rub2: S.rub2, grip: 0.6, trem: S.tr }),
         { shade: ['#3a4262', [{ x: 300, y: 500, r: 700, c: '#ffd2a8', a: 0.35 * lk + 0.1 }, { x: 900, y: 420, r: 600, c: '#b8c8ff', a: 0.25 + 0.4 * b }]],
-          rims: [{ dx: -5, dy: 2, c: SA_BLUE2, a: 0.2 + 0.5 * b, blur: 3 }, { dx: 4, dy: 3, c: '#ffc890', a: 0.2 * lk + 0.06, blur: 2.5 }] });
+          rims: [{ dx: -5, dy: 2, c: SA_BLUE2, a: 0.2 + 0.5 * b, blur: 3 }, { dx: 4, dy: 3, c: '#ffc890', a: 0.2 * lk + 0.06, blur: 2.5 }] }));
 }, { post: { grade: 'rgba(40,60,130,0.2)', vig: 1.0 }, name: 'F2 Elin shivering' });
 
 // ---------------------------------------------------------------- his gun, propped against the wall (muzzle up)
@@ -576,9 +590,85 @@ shot2(21.8182, 22.7273, (ctx, lt, t) => {
             shawl: 700, pool: true, blanket: { col: '#6a4a36', stripe: '#d0a050', seed: 5, kx: 0.0, kh: 0.0 }, skirt: '#4a3a2a', pants: '#a88a74', shoe: '#5a2a1a', jacket: '#6c6a32', sleeve: '#6c6a32' }), { rims: [{ dx: -3, dy: 1, c: '#a8c0ff', a: 0.3 + 0.4 * b, blur: 1.5 }] }); }
     // Elin: sitting up, arms wrapped round herself, shivering
     { const S = sFShiver(t, 1, 61), ex = sFE(sFColdEx(t, 1, S), { yaw: 0.1, pitch: 0.14, lookX: -0.2, lookY: 0.4, blink: hxBlink(t, 611, 2.6) });
-      sALit(ctx, 'sf1e', c => sFSitter(c, C, SF_POS.elin[0], SF_POS.elin[1], ssV3Cast('elin', t), ex, LtH, t, { arms: 'cross', rub: S.rub, rub2: S.rub2, grip: 0.6, trem: S.tr }),
+      sALit(ctx, 'sf1e', c => sFSitter(c, C, SF_POS.elin[0], SF_POS.elin[1], ssV3Cast('elin', t), ex, LtH, t, { arms: 'cross', rub: S.rub, rub2: S.rub2, grip: 0.6, trem: S.tr,
+            legs: { kn: { L: [-0.13, 0.35, 0.28], R: [0.15, 0.34, 0.29] }, an: { L: [-0.11, 0.085, 0.38], R: [0.15, 0.085, 0.39] } } }),
         { rims: [{ dx: -3, dy: 1, c: '#a8c0ff', a: 0.3 + 0.45 * b, blur: 1.5 }, { dx: 2, dy: 2, c: '#ffc890', a: 0.25 * lk, blur: 1.5 }] }); }
     sAProps(ctx, t, C, 'near');
     const fp = (X, Y, Z, r, c, a) => { const p = cvP(C, X, Y, Z), s = C.f / Z; return { x: p[0], y: p[1], r: r * s, c, a }; };
     sAVaultFinish(ctx, t, C, { amb: '#1c2340', lamp: lk, beaconK: SF_BK, lights: [fp(-0.62, 0.75, 2.7, 0.5, '#ffd8b0', 0.3 + 0.3 * lk), fp(-1.22, 0.75, 3.0, 0.5, '#ffd8b0', 0.2 + 0.3 * lk), fp(1.0, 0.8, 3.45, 0.5, '#b8c8ff', 0.3 + 0.3 * b), fp(-0.3, 1.6, 4.4, 0.5, '#b8c8ff', 0.25 + 0.4 * b)] });
 }, { post: { grade: 'rgba(40,60,130,0.22)', vig: 1.05 }, name: 'F1 night falls: the lamp turned down' });
+
+// ---------------------------------------------------------------- F5 · she closes it round her; he stands back (26.364 – 27.273)
+// Medium on the two of them. He comes up off his knee behind her (26.36–26.6) and takes a step back, his hands
+// empty; she draws the jacket's fronts together, her hands crossing over them (26.45–26.85), and sinks her chin into
+// the collar; his eyes go to Karin, off right (26.95), the cut. His gun is on the wall behind them.
+shot2(26.3636, 27.2727, (ctx, lt, t) => {
+    const hh = ssHand(t, 2.5, 47), BB = sABeam(t, 0.1), b = BB.b * SF_BK, lk = sFLamp(t), u = easeInOut(span(t, 26.3636, 27.2727), 1.6);
+    const C = cvCam({ f: lerp(2150, 2250, u), cx: 520 + hh.x, hy: 760 + hh.y, X: -0.45, Y: 1.05 }); C.near = 0.5;
+    cvBlurLayer(ctx, 'sf5bg', 3, c => { sAVault(c, t, C, { ajar: 0.42, far: true, lamp: lk, beaconK: SF_BK }); sAVaultFinish(c, t, C, { amb: '#1c2340', lamp: lk, beaconK: SF_BK }); sFRifleAt(c, C, { x: -0.4, key: '#a8b0d0', amb: '#0a0e1c' }); });
+    const LtE = { x: -0.45, key: '#e0c8b0', amb: '#0c1020', rim: '#8aa6ff', rimK: 1.0, k: 0.7 }, LtG = { x: -0.5, key: '#d8c4b0', amb: '#0a0e1c', rim: '#9ab0ff', rimK: 1.4, k: 0.6 };
+    // ---- him: up off his knee, a step back, a look to Karin
+    const up = easeInOut(span(t, 26.3636, 26.62), 2), st = easeInOut(span(t, 26.6, 26.88), 2), look = smooth(span(t, 26.9, 27.06));
+    const PG = ssV3Cast('gunmanShirt', t), X = lerp(-0.2, -0.04, st), Z = lerp(3.25, 3.55, st), F = ssAt(C, X, 0, Z);
+    const exG = { yaw: lerp(-0.3, 0.35, look), pitch: lerp(0.25, 0.05, up) - 0.03 * look, lookX: lerp(-0.4, 0.75, look), lookY: lerp(0.5, 0.1, up) + 0.05 * look, browIn: 0.3 + 0.1 * look, browDown: 0.2,
+        press: 0.2, jaw: 0.02, breath: 0.35 + 0.1 * Math.sin(t * 2.1), blink: Math.max(hxBlink(t, 419, 3.1), t > 26.88 && t < 26.97 ? Math.sin((t - 26.88) / 0.09 * Math.PI) : 0), still: true };
+    const kb = lerp(0.95, 0.04, up), fo = { bodyYaw: -0.2 + 0.25 * look, weight: lerp(0, -0.5, st), ex: exG,
+        legs: { L: { th: 0.35 * kb, kn: kb * 1.1, ab: 0.06, fd: -0.4 }, R: { th: 0.08 + 0.4 * kb + 0.12 * Math.sin(st * Math.PI), kn: 0.12 + kb * 1.1 + 0.3 * Math.sin(st * Math.PI), ab: 0.03, fa: 0.05, fd: 0.35 } },
+        arms: { L: { swing: -0.05 }, R: { swing: 0.06 - 0.08 * Math.sin(st * Math.PI) } } };
+    sALit(ctx, 'sf5g', c => cvFig2(c, F.x, F.y, F.s, PG, fo, LtG, t),
+        { shade: ['#323a5a', [{ x: F.x - 300, y: F.y - 1200, r: 700, c: '#ffd2a8', a: 0.3 * lk + 0.08 }, { x: F.x + 300, y: F.y - 1000, r: 700, c: '#b8c8ff', a: 0.25 + 0.35 * b }]],
+          rims: [{ dx: -5, dy: 0, c: SA_BLUE2, a: 0.2 + 0.45 * b, blur: 2.4 }, { dx: 4, dy: 2, c: '#ffc890', a: 0.15 * lk + 0.05, blur: 2 }] });
+    { const SV = cvFig2Solve(PG, fo), A = [F.x, F.y - SV.low * F.s]; ssCatch(ctx, cvEyes(A[0], A[1], F.s, PG, exG), F.s, '#cfe0ff', 0.25 + 0.4 * b, { dx: 4, dy: 5, open: 1 - clamp(exG.blink || 0) }); }
+    // ---- her: the fronts drawn together, the chin down into the collar; the shivering is less
+    const cl = easeInOut(span(t, 26.45, 26.85), 2), dn = smooth(span(t, 26.7, 27.0)), k = lerp(0.32, 0.22, cl), Sh = sFShiver(t, k, 61);
+    const exE = sFE(sFColdEx(t, k, Sh), { yaw: -0.08 + 0.05 * dn, pitch: 0.12 + 0.14 * dn, roll: 0.03, lookX: lerp(0.3, -0.05, cl), lookY: lerp(0.35, 0.6, dn), sad: 0.4, browIn: 0.35, fearBrow: 0.2, press: 0.3,
+        blink: Math.max(hxBlink(t, 611, 2.6), t > 26.5 && t < 26.6 ? Math.sin((t - 26.5) / 0.1 * Math.PI) : 0) });
+    const PE = ssV3Cast('elin', t), A = ssAt(C, SF_POS.elin[0] - 0.02, 0.7, SF_POS.elin[1] + 0.04);
+    sALit(ctx, 'sf5e', c => sFSitter(c, C, SF_POS.elin[0], SF_POS.elin[1], PE, exE, LtE, t, { arms: 'lapels', close: cl, trem: Sh.tr, jacket: { lift: 0, wrap: 1, close: 0.15 + 0.6 * cl, land: SF_SETTLE } }),
+        { shade: ['#3a4262', [{ x: A.x - 300, y: A.y - 200, r: 700, c: '#ffd2a8', a: 0.35 * lk + 0.1 }, { x: A.x + 500, y: A.y, r: 700, c: '#b8c8ff', a: 0.25 + 0.4 * b }]],
+          rims: [{ dx: -5, dy: 2, c: SA_BLUE2, a: 0.2 + 0.5 * b, blur: 3 }, { dx: 4, dy: 3, c: '#ffc890', a: 0.2 * lk + 0.06, blur: 2.5 }] });
+    ssCatch(ctx, cvEyes(A.x, A.y, A.s, PE, exE), A.s, '#cfe0ff', 0.3 + 0.4 * b, { dx: 4, dy: 5, open: 1 - clamp(exE.blink || 0) });
+}, { post: { grade: 'rgba(40,60,130,0.2)', vig: 1.0 }, name: 'F5 she closes the jacket; he steps back' });
+
+// ---------------------------------------------------------------- F6 · Karin watching (27.273 – 28.636): E7#9
+// A close three-quarter on Karin, half her face in the dark (the lamp low on her left, the blue of the gap rimming the
+// other side). Her eyes go between them: to him (27.40), the countermelody slips G#->G (27.624) and her brow knits;
+// back to Elin (27.85); a slow blink (28.08); her lips part a little (28.3); to him again (28.48). Confusion and
+// unease, not admiration: no softening, no smile.
+shot2(27.2727, 28.6364, (ctx, lt, t) => {
+    const hh = ssHand(t, 2.5, 53), BB = sABeam(t, 0.1), b = BB.b * SF_BK, lk = sFLamp(t), u = easeInOut(span(t, 27.2727, 28.6364), 1.5);
+    const Cb = cvCam({ f: 1500, cx: 380 + hh.x, hy: 720 + hh.y, X: 0.8, Y: 1.0 }); Cb.near = 0.6;
+    cvBlurLayer(ctx, 'sf6bg', 10, c => { sAVault(c, t, Cb, { ajar: 0.42, far: true, lamp: lk, beaconK: SF_BK }); sAVaultFinish(c, t, Cb, { amb: '#1c2340', lamp: lk, beaconK: SF_BK }); });
+    const F = sAKarinFear(t, { seed: 37, rate: 1.6, sh: 0.36, lipQ: 0.45 });
+    const toHim = smooth(span(t, 27.36, 27.46)) * (1 - smooth(span(t, 27.8, 27.9))) + smooth(span(t, 28.44, 28.52)), knit = smooth(span(t, 27.6, 27.72)), part = smooth(span(t, 28.26, 28.4));
+    const blink = t > 28.06 && t < 28.24 ? Math.sin((t - 28.06) / 0.18 * Math.PI) : 0;
+    const ex = sAMerge(F.e, { yaw: -0.34 + 0.04 * toHim, pitch: 0.04 - 0.04 * toHim, roll: -0.03, lookX: lerp(-0.8, -0.62, toHim) + F.dart[0] * 0.5, lookY: lerp(0.12, -0.28, toHim) + F.dart[1] * 0.5,
+        browIn: 0.5 + 0.35 * knit, browDown: 0.1 + 0.3 * knit, fearBrow: 0.45 - 0.15 * knit, browUp: 0.12, browAsym: 0.3 * knit, wide: 0.15, sad: 0.15, press: 0.15 * (1 - part), jaw: 0.03 + 0.05 * part,
+        lipQ: 0.3, blink: Math.max(blink, hxBlink(t, 505, 2.9) * 0), still: true });
+    const s = lerp(1.02, 1.08, u), fx = 590 + hh.x - 10 * u, fy = 700 + hh.y;
+    const Lt = { x: -0.7, key: col(mix('#8a90b8', '#ffc890', 0.5 * lk + 0.2)), amb: '#060a18', rim: SA_BLUE2, rimK: 1.4, k: 0.72 };
+    sALit(ctx, 'sf6k', c => { c.save(); c.beginPath(); c.rect(-200, -200, W + 400, fy + 900 * s); c.clip(); hvFace(c, fx, fy, s, ssV3Cast('karin', t), ex, Lt, t, { arms: { L: false, R: false } }); c.restore();
+            ssBlanket(c, fx - 20 * s, fy + 296 * s - ex.shoulders * 30 * s, H + 200, 345 * s, Lt, t, { col: '#585c66', stripe: '#c86a2a', seed: 9, kx: -0.6, kh: 0.2, rim: '#8aa6ff', rimK: 0.3 + 0.4 * b, breath: ex.breath }); },
+        { shade: ['#262c48', [{ x: fx - 300 * s, y: fy - 40 * s, r: 380 * s, c: '#ffd0a0', a: 0.45 + 0.2 * lk }, { x: fx - 60 * s, y: fy, r: 240 * s, c: '#9098b8', a: 0.3 }]],
+          rims: [{ dx: Math.round(7 * s * 2), dy: 2, c: SA_BLUE2, a: 0.2 + 0.5 * b, blur: 3 }, { dx: -5, dy: 2, c: '#ffc890', a: 0.2, blur: 2 }] });
+    ssCatch(ctx, cvEyes(fx, fy, s, ssV3Cast('karin', t), ex), s, '#ffd8a8', 0.35, { dx: -5, dy: 5, open: 1 - clamp(ex.blink || 0) });
+}, { post: { grade: 'rgba(40,60,130,0.2)', vig: 1.1 }, name: 'F6 Karin watches: confusion' });
+
+// ---------------------------------------------------------------- F7 · Elin in the collar (28.636 – 29.091): the fill
+// Close on her, low: the leather up round her jaw, her hands holding the fronts closed under her chin. The shivering
+// has stopped; her eyes close; a slow breath out. No smile. The string rip runs into G's first downbeat.
+shot2(28.6364, 29.0909, (ctx, lt, t) => {
+    const hh = ssHand(t, 2.5, 59), BB = sABeam(t, 0.1), b = BB.b * SF_BK, lk = sFLamp(t), u = easeInOut(span(t, 28.6364, 29.0909), 1.4);
+    const Cb = cvCam({ f: 1500, cx: 560 + hh.x, hy: 740 + hh.y, X: -0.3, Y: 0.85 }); Cb.near = 0.6;
+    cvBlurLayer(ctx, 'sf7bg', 9, c => { sAVault(c, t, Cb, { ajar: 0.42, far: true, lamp: lk, beaconK: SF_BK }); sAVaultFinish(c, t, Cb, { amb: '#1c2340', lamp: lk, beaconK: SF_BK }); });
+    const C = cvCam({ f: lerp(5100, 5300, u), cx: 540 + hh.x, hy: 130 + hh.y, X: -0.62, Y: 0.95 }); C.near = 0.5;
+    const cls = easeInOut(span(t, 28.7, 28.92), 2), ex_ = ssGasp(t, 28.78, 0.12, 0.35), Sh = sFShiver(t, 0.06, 61);
+    const exE = sFE(sFColdEx(t, 0.15, Sh), { yaw: -0.1, pitch: 0.2 + 0.04 * cls, roll: 0.04, lookX: -0.1, lookY: 0.55, closed: 0.85 * cls, blink: 0, sad: 0.45, browIn: 0.3 - 0.1 * cls, fearBrow: 0.15, press: 0.25 * (1 - ex_), jaw: 0.02 + 0.03 * ex_,
+        shoulders: 0.2 - 0.12 * ex_, breath: 0.4 - 0.3 * ex_ });
+    const PE = ssV3Cast('elin', t), Lt = { x: -0.45, key: '#e0c8b0', amb: '#0c1020', rim: '#8aa6ff', rimK: 1.0, k: 0.72 };
+    const A = ssAt(C, SF_POS.elin[0] - 0.02, 0.7, SF_POS.elin[1] + 0.04);
+    sALit(ctx, 'sf7e', c => sFSitter(c, C, SF_POS.elin[0], SF_POS.elin[1], PE, exE, Lt, t, { arms: 'lapels', close: 1, trem: Sh.tr, jacket: { lift: 0, wrap: 1, close: 0.75, land: SF_SETTLE } }),
+        { shade: ['#3a4262', [{ x: 300, y: 500, r: 700, c: '#ffd2a8', a: 0.35 * lk + 0.12 }, { x: 900, y: 420, r: 600, c: '#b8c8ff', a: 0.25 + 0.4 * b }]],
+          rims: [{ dx: -5, dy: 2, c: SA_BLUE2, a: 0.2 + 0.5 * b, blur: 3 }, { dx: 4, dy: 3, c: '#ffc890', a: 0.2 * lk + 0.06, blur: 2.5 }] });
+    ssCatch(ctx, cvEyes(A.x, A.y, A.s, PE, exE), A.s, '#cfe0ff', 0.3 + 0.4 * b, { dx: 4, dy: 5, open: 1 - clamp(exE.closed || 0) });
+}, { post: { grade: 'rgba(40,60,130,0.2)', vig: 1.0 }, name: 'F7 Elin in the collar' });

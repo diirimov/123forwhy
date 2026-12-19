@@ -274,12 +274,12 @@ shot2(46.3636, 47.2727, (ctx, lt, t) => {
       const ex = sAMerge(G.ex, { yaw: 0.12 + 0.15 * peer * Math.sin((t - 46.52) * 9), pitch: G.ex.pitch + 0.04, roll: -0.04 + G.ex.roll, closed: lerp(G.ex.closed, 0.45, peer), squint: lerp(G.ex.squint, 0.95, peer),
           lookX: 0.4 * Math.sin((t - 46.5) * 7) * peer, lookY: 0.1, tear: 0.85, browIn: 0.85, fearBrow: 0.5, sad: 0.45, shoulders: G.ex.shoulders + 0.15, hairLag: -0.25 * KC.c });
       const late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
-      const arms = { R: { w: [fx + 85 * s, fy + lerp(195, 150, lift) * s], elbow: [fx + 300 * s, fy + 620 * s], hand: { pose: 'drape' }, handFn: keep('R'), topLit: true },
+      const arms = { R: { w: [fx + 118 * s, fy + lerp(195, 158, lift) * s], elbow: [fx + 300 * s, fy + 620 * s], hand: { pose: 'drape' }, handFn: keep('R'), topLit: true },
                      L: { w: [fx - 150 * s, fy + 1150 * s], elbow: [fx - 270 * s, fy + 640 * s], hand: { pose: 'relaxed' } } };
       const Lt = { x: -0.45, key: '#f0f4ff', amb: '#1a2038', rim: '#ffd0a0', rimK: 0.8, k: 0.92 }, P = ssV3Cast('karin', t);
       sALit(ctx, 'iK2', c => { hvFace(c, fx, fy, s, P, ex, Lt, t, { arms });
               const hand = (sd, pose, rot, roll, size) => { const L = late[sd]; if (!L) return; c.save(); c.setTransform(L.M); const q = L.q; cvHand2(c, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, rot, sd === 'L' ? -1 : 1, P.skin, Lt, { pose, roll, size }); c.restore(); };
-              hand('R', 'drape', -1.0 - 0.15 * (1 - lift) + 0.06 * KC.c, 1.35, 1.0); },
+              hand('R', 'drape', -1.08 - 0.15 * (1 - lift) + 0.06 * KC.c, 1.35, 0.9); },
           { shade: ['#5a6280', [{ x: fx - 300 * s, y: fy - 250 * s, r: 600 * s, c: '#f4f8ff', a: 0.75 }, { x: fx + 300 * s, y: fy + 150 * s, r: 320 * s, c: '#ffc890', a: 0.35 }]],
             rims: [{ dx: 10, dy: 8, c: '#f4f8ff', a: 0.55, blur: 3 }, { dx: -6, dy: 2, c: '#ffc890', a: 0.18, blur: 2 }] });
       ssCatch(ctx, cvEyes(fx, fy, s, SS.karin, ex), s, '#f4f8ff', 0.7, { dx: -4, dy: -4, open: 1 - clamp(Math.max(ex.blink || 0, ex.closed || 0)) }); }
@@ -491,7 +491,7 @@ shot2(48.1818, 49.0909, (ctx, lt, t) => {
 // the barrier, a police car, photographers (all out of focus: a long lens on her face).
 // the flashbulbs: [time, strength, side (-1 left of the lens .. 1 right)]
 const sI_POPS = [[49.091, 1.0, -0.4], [49.441, 0.7, 0.6], [49.773, 0.75, -0.6], [50.0, 0.5, 0.45], [50.364, 1.0, 0.0], [50.682, 0.85, -0.3], [50.909, 0.6, 0.5], [51.364, 0.5, -0.6], [51.818, 0.45, 0.5]];
-function sIPop(t, t0, a) { const d = t - t0; return d < 0 ? 0 : d < 0.015 ? a * d / 0.015 : a * Math.exp(-(d - 0.015) / 0.11); }
+function sIPop(t, t0, a, tau = 0.11) { const d = t - t0; return d < 0 ? 0 : d < 0.015 ? a * d / 0.015 : a * Math.exp(-(d - 0.015) / tau); }
 function sIFlash(t) { let a = 0, x = 0, last = -9; for (const [t0, k, sd] of sI_POPS) { const p = sIPop(t, t0, k); a += p; x += p * sd; if (t >= t0) last = t0; } return { a, x: a > 0.001 ? x / a : 0, last }; }
 // the flinch at a flash: the eyes shut hard for ~0.15 s, the head turns away and drops a little
 function sIFlinch(t, seed = 1) { const F = sIFlash(t), d = t - F.last; if (d < 0 || d > 0.6) return { k: 0, sd: 0 };
@@ -656,7 +656,7 @@ shot2(50.3636, 50.9091, (ctx, lt, t) => {
         { shade: ['#8a7a80', [{ x: W + 100, y: 700, r: 1200, c: '#fff0d4', a: 0.8 }, { x: 540, y: 900, r: 900, c: '#ffffff', a: 0.8 * fl }]] });
     ctx.restore();
     // the flashes straight into the lens: a white burst, a blue-green after-image ring
-    flash(ctx, 0.75 * sIPop(t, 50.3636, 1) + 0.6 * sIPop(t, 50.682, 1) + 0.25 * sIPop(t, 50.5, 0.6) + 0.2 * sIPop(t, 50.42, 0.5), '255,253,248');
+    flash(ctx, 0.55 * sIPop(t, 50.3636, 1, 0.07) + 0.45 * sIPop(t, 50.682, 1, 0.07) + 0.15 * sIPop(t, 50.5, 0.6, 0.06) + 0.12 * sIPop(t, 50.42, 0.5, 0.06), '255,253,248');
 }, { post: { grade: 'rgba(255,214,160,0.1)', vig: 0.9 }, name: 'I5b the press pack, flashes into the lens' });
 
 // ============================================================================ I6 · "Some defended their captors" (50.909 – 52.273)
@@ -723,3 +723,53 @@ shot2(50.9091, 52.2727, (ctx, lt, t) => {
     ctx.restore();
     flash(ctx, 0.3 * sIPop(t, 50.909, 0.6) + 0.25 * sIPop(t, 51.364, 0.5) + 0.25 * sIPop(t, 51.818, 0.45), '255,252,246');
 }, { post: { grade: 'rgba(255,214,160,0.1)', vig: 0.9 }, name: 'I6 Some defended their captors: Karin pleads as the men are taken to the car' });
+// ============================================================================ I7 · the flash (52.273 – 52.727)
+// The Syndrum fill: a press photographer close to the lens, the camera at his eye, fires his flash straight at us on
+// each hit (52.273, 52.395, 52.500, 52.623); the last flash blooms to white, out of which J's first shot (her face,
+// lit by the next flashbulb) comes.
+const sI_FILL = [52.2727, 52.3955, 52.5, 52.6227];
+function sISLR(c, x, y, s, pop, Lt) {   // a 1970s SLR seen from the front, the flash gun in the hot shoe; s: px per cm
+    c.save(); c.translate(x, y);
+    // the body: black leatherette with the chrome top plate, the prism hump
+    c.fillStyle = '#c8ccd2'; c.beginPath(); c.roundRect(-7.2 * s, -4.6 * s, 14.4 * s, 2.2 * s, 0.6 * s); c.fill();
+    c.fillStyle = '#b0b4ba'; c.beginPath(); c.moveTo(-2.4 * s, -4.6 * s); c.lineTo(-1.6 * s, -6.6 * s); c.lineTo(1.6 * s, -6.6 * s); c.lineTo(2.4 * s, -4.6 * s); c.closePath(); c.fill();
+    c.fillStyle = '#18181c'; c.beginPath(); c.roundRect(-7.2 * s, -2.6 * s, 14.4 * s, 6.4 * s, 0.7 * s); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.08)'; c.lineWidth = 1; for (let k = 0; k < 18; k++) { c.beginPath(); c.moveTo(-7 * s + k * 0.8 * s, -2.4 * s); c.lineTo(-7 * s + k * 0.8 * s, 3.6 * s); c.stroke(); }
+    c.fillStyle = '#d8dce2'; c.beginPath(); c.arc(5.6 * s, -5.2 * s, 0.7 * s, 0, TAU); c.fill(); c.fillStyle = '#2a2a2e'; c.beginPath(); c.arc(-5.4 * s, -5.0 * s, 0.9 * s, 0, TAU); c.fill();
+    // the lens: barrel rings, the front element (a reflection of the square, the flash's glint)
+    for (const [r, cc] of [[3.6, '#0e0e10'], [3.3, '#2a2a2e'], [2.9, '#111114'], [2.6, '#1a1e2a']]) { c.fillStyle = cc; c.beginPath(); c.arc(0, 0.6 * s, r * s, 0, TAU); c.fill(); }
+    c.fillStyle = rg(c, -0.8 * s, -0.2 * s, 0.1 * s, 2.6 * s, [[0, '#6a7aa0'], [0.5, '#2a3450'], [1, '#0a0c14']]); c.beginPath(); c.arc(0, 0.6 * s, 2.3 * s, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(255,240,220,0.55)'; c.beginPath(); c.ellipse(-0.9 * s, -0.3 * s, 0.7 * s, 0.35 * s, -0.6, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(220,220,230,0.35)'; c.lineWidth = Math.max(1, 0.12 * s); c.beginPath(); c.arc(0, 0.6 * s, 3.45 * s, 0, TAU); c.stroke();
+    // the flash gun: a foot in the shoe, the body, the white diffuser facing us
+    c.fillStyle = '#2a2a2e'; c.fillRect(-1.0 * s, -8.6 * s, 2.0 * s, 2.2 * s); c.fillStyle = '#1e1e22'; c.beginPath(); c.roundRect(-3.2 * s, -14.2 * s, 6.4 * s, 5.8 * s, 0.6 * s); c.fill();
+    c.fillStyle = col(mix('#d8dce4', '#ffffff', pop)); c.beginPath(); c.roundRect(-2.8 * s, -13.8 * s, 5.6 * s, 3.6 * s, 0.4 * s); c.fill();
+    c.strokeStyle = 'rgba(120,130,150,0.5)'; c.lineWidth = 1; for (let k = 1; k < 6; k++) { c.beginPath(); c.moveTo(-2.8 * s + k * 0.93 * s, -13.8 * s); c.lineTo(-2.8 * s + k * 0.93 * s, -10.2 * s); c.stroke(); }
+    if (pop > 0.01) { c.globalCompositeOperation = 'lighter'; c.fillStyle = rg(c, 0, -12 * s, 0, 40 * s * (0.6 + 0.4 * pop), [[0, `rgba(255,255,255,${pop})`], [0.12, `rgba(255,252,240,${0.8 * pop})`], [0.4, `rgba(220,230,255,${0.25 * pop})`], [1, 'rgba(200,220,255,0)']]);
+        c.beginPath(); c.arc(0, -12 * s, 40 * s, 0, TAU); c.fill();
+        c.strokeStyle = `rgba(255,255,255,${0.5 * pop})`; c.lineWidth = 0.4 * s; for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI + 0.3; c.beginPath(); c.moveTo(-Math.cos(a) * 28 * s, -12 * s - Math.sin(a) * 28 * s); c.lineTo(Math.cos(a) * 28 * s, -12 * s + Math.sin(a) * 28 * s); c.stroke(); } }
+    c.restore();
+}
+shot2(52.2727, 52.7273, (ctx, lt, t) => {
+    let pop = 0; for (const t0 of sI_FILL) pop = Math.max(pop, sIPop(t, t0, 1, 0.045));
+    const last = smooth(span(t, 52.64, 52.705)), kick = sI_FILL.reduce((a, t0) => a + (t >= t0 ? Math.exp(-(t - t0) / 0.05) : 0), 0), hh = ssHand(t, 7, 77);
+    ctx.save(); ctx.translate(hh.x + 4 * kick * noise1(t * 40, 2), hh.y + 6 * kick);
+    // the square behind him, far out of focus (the press background, softened)
+    { const B = sIPressBGCached(); ctx.save(); ctx.filter = 'blur(10px)'; ctx.translate(W / 2, H * 0.4); ctx.scale(1.25, 1.25); ctx.translate(-W / 2, -H * 0.4); ctx.drawImage(B.cv, 0, 0); ctx.restore(); }
+    // the photographer (the one from the press pack): his face behind the camera, his left eye shut, the right at the finder
+    const P = ssPerson70(5571, { female: false, over: { top: 'blazer', blazer: '#4a4a52' } }), s = 1.25, fx = 560, fy = 700;
+    const Lt = { x: 0.6, key: col(mix('#ffe0b8', '#ffffff', pop * 0.5)), amb: '#5a4a58', rim: '#ffd8a0', rimK: 1.0, k: 1 + 0.2 * pop };
+    const ex = { yaw: 0.08, lookX: 0.1, closed: 0.0, squint: 0.4, browDown: 0.3, press: 0.25, pitch: 0.02, blink: 0 };
+    const late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
+    const cam = [fx - 40 * s, fy + 60 * s], cs = 21 * s;   // the camera: over his right eye (screen left); px per cm
+    sALit(ctx, 'iP7', c => { hvFace(c, fx, fy, s, P, ex, Lt, t, { arms: { L: { w: [cam[0] - 6.2 * cs, cam[1] + 3.2 * cs], elbow: [fx - 380 * s, fy + 620 * s], hand: { pose: 'hold' }, handFn: keep('L') },
+                                                                          R: { w: [cam[0] + 6.6 * cs, cam[1] + 3.0 * cs], elbow: [fx + 420 * s, fy + 600 * s], hand: { pose: 'hold' }, handFn: keep('R') } }, hem: 2400 });
+            // his hands round the body (the camera covers all but the fingers at its ends), then the camera
+            for (const sd of ['L', 'R']) { const L = late[sd]; if (!L) continue; c.save(); c.setTransform(L.M); const q = L.q;
+                cvHand2(c, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, sd === 'L' ? 0.35 : -0.35, sd === 'L' ? -1 : 1, P.skin, Lt, { pose: 'hold', roll: sd === 'L' ? 0.5 : -0.5, size: 1.0 }); c.restore(); }
+            sISLR(c, cam[0], cam[1], cs, pop, Lt); },
+        { shade: ['#6a5a60', [{ x: W + 100, y: 500, r: 1100, c: '#fff0d4', a: 0.8 }, { x: fx, y: fy - 200, r: 900, c: '#ffffff', a: 0.9 * pop }]], rims: [{ dx: -5, dy: 0, c: '#ffd8a0', a: 0.45, blur: 2 }] });
+    ctx.restore();
+    // each hit: the flash into the lens; the last one blooms to white (J's first shot comes out of it)
+    flash(ctx, Math.max(0.6 * pop, last), '255,253,248');
+}, { post: { grade: 'rgba(255,214,160,0.08)', vig: 0.85 }, name: 'I7 the flash into the lens on the Syndrum fill' });
