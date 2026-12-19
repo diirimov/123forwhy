@@ -223,7 +223,7 @@ function sD1GunArms(t, Lt, P) {
             return cvHand2(c, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2 + 0.25, -1, P.skin, Lt, { pose: 'fist', roll: 1.25, size: 1.08 }); };
         // the free fist: elbow bent near 90, driving opposite the gun hand
         const fW = [sR[0] + 10 * s - 50 * s * pm, sR[1] + 560 * s + 250 * s * pm], fE = [sR[0] + 150 * s + 30 * s * pm, sR[1] + 380 * s - 30 * s * pm];
-        const R = { w: [lerp(fW[0], mag[0] - 20 * s, grab), lerp(fW[1], mag[1] - 30 * s, grab)], elbow: [lerp(fE[0], sR[0] + 110 * s, grab), lerp(fE[1], sR[1] + 470 * s, grab)], hand: grab > 0.5 ? { pose: 'hold', roll: 1.7, size: 1.05 } : { pose: 'fist', roll: 1.1, size: 1.0 } };
+        const R = { w: [lerp(fW[0], mag[0] - 20 * s, grab), lerp(fW[1], mag[1] - 30 * s, grab)], elbow: [lerp(fE[0], sR[0] + 110 * s, grab), lerp(fE[1], sR[1] + 470 * s, grab)], hand: { poseA: cv2PoseMix('fist', 'relaxed', smooth(span(grab, 0.08, 0.5))), poseB: 'cup', k: smooth(span(grab, 0.62, 1)), roll: lerp(1.1, 1.7, grab), size: lerp(1.0, 1.05, grab) } };   // the fist opens as it reaches, the fingers close round the jacket on contact
         return { L: { w: [gx - 30 * s, gy - 30 * s], elbow: [sL[0] - 70 * s + 30 * s * pm, lerp(sL[1] + 430 * s + 60 * s * pm, sL[1] + 470 * s, up)], hand: { pose: 'fist', roll: 1.25 }, handFn: grip }, R }; };
 }
 function sD1GunO(t, Lt) {

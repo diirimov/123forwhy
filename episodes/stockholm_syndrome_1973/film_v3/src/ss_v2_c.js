@@ -406,6 +406,8 @@ shot2(9.5455, 10.4545, (ctx, lt, t) => {
 // jaw drops a little), the shoulders staying up; the hands coming up to her collar (14.12 – 14.42) and trembling; the
 // lip trembling, the brows uneven; a note slipping out of her fingers (14.24).
 const SC_CHEST = { f: [0.12, 0.14, 0.17, 0.21], sp: -0.04, th: { abd: 0.22, opp: 0.12, flex: 0.15 } };   // a hand flat to the chest, the fingers together
+// V3: the hand pressed to the chest with the fingers closed together and a little curled (SC_CHEST showed gaps)
+const SC_CHEST2 = { f: [0.22, 0.24, 0.27, 0.32], sp: -0.16, th: { abd: 0.18, opp: 0.16, flex: 0.18 } };
 const SC_REACT_LT = { x: 0.3, key: '#ffd8a8', amb: '#2a1a14', rim: '#ffe8c0', rimK: 0.8, k: 0.95 };
 function sCCrouchBg(ctx, t, red) {
     // the inside of the counter: the teak panel and the drawer pedestal behind her; the counter top overhead, its
@@ -514,8 +516,8 @@ function sCKarinReact(ctx, t, fx, fy, s, Lt, o = {}) {
     // the hands, in front of the chin and chest (before the knees: at rest they are hidden behind them); they turn
     // upright while still low, so they rise fingers first: the left presses flat to her chest, the right a loose fist at the lips
     const hand = (sd, poseA, poseB, k, rot0, rot1, roll0, roll1, size) => { const L = late[sd]; if (!L) return; ctx.save(); ctx.setTransform(L.M);
-        const q = L.q, kr = smooth(clamp(k / 0.5)), rot = lerp(rot0, rot1, kr); cvHand2(ctx, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, rot, sd === 'L' ? -1 : 1, SS.karin.skin, Lt, { poseA, poseB, k, roll: lerp(roll0, roll1, kr), size, fan: sd === 'L' ? -0.08 * kr : 0 }); ctx.restore(); };
-    hand('L', 'clasp', SC_CHEST, rL, Math.PI - 0.3, 0.62, 0.2, 0.12, 0.84);
+        const q = L.q, kr = smooth(clamp(k / 0.5)), rot = lerp(rot0, rot1, kr); cvHand2(ctx, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, rot, sd === 'L' ? -1 : 1, SS.karin.skin, Lt, { poseA, poseB, k, roll: lerp(roll0, roll1, kr), size, fan: sd === 'L' ? -0.16 * kr : 0 }); ctx.restore(); };
+    hand('L', 'clasp', SC_CHEST2, rL, Math.PI - 0.3, 0.62, 0.2, 0.12, 0.84);
     hand('R', 'clasp', 'fist', rR, Math.PI + 0.3, Math.PI * 2 - 0.38, 0.2, 0.55, 0.86);
     sCKnees(ctx, t, Lt, A.shake + flinch, red);
     return { ex, wL, wR, rR, rL };

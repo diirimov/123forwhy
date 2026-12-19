@@ -352,7 +352,8 @@ function sBLeaves(ctx, C, t) { const r = rngFrom(4410);
         ctx.strokeStyle = 'rgba(80,70,30,0.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-0.03 * q, 0); ctx.lineTo(0.03 * q, 0); ctx.stroke(); ctx.restore(); } }
 // a dropped newspaper page sliding over the pavement in the gusts (5.95 and 6.75): the wind gets under its upwind
 // edge, which billows up in a curve and flutters while the gust lasts; the page skates to the left, fast at first and
-// then slowed by the friction of the stone, and its edge drops back flat. Its columns and photograph bend with it.
+// then slowed by the friction of the stone, and its edge drops back flat; each gust rolls a soft hump under the sheet
+// from the upwind edge to the downwind one. Its columns and photograph bend with it.
 function sBNewsPage(ctx, C, t) {
     // skid profile: starts from rest, peaks early, long friction tail (1-(1-s)^4(1+4s))
     const skid = s => { s = clamp(s); return 1 - Math.pow(1 - s, 4) * (1 + 4 * s); };
@@ -366,7 +367,9 @@ function sBNewsPage(ctx, C, t) {
     // the height of the sheet at (u, v): a billow rising toward the upwind (u = 1) edge, strongest at the near corner,
     // a travelling ripple along it while it flutters, the old fold ridge at u = 0.15
     const H = (u, v) => { const b = Math.pow(clamp((u - 0.42) / 0.58), 2.2) * (1 - 0.55 * v), rip = 0.006 * lift * Math.sin(2 * Math.PI * (3.2 * (t - 5.95) - 1.4 * v)) * b;
-        return 0.004 + bounce * b + 0.075 * fl * b + rip + 0.008 * Math.exp(-Math.pow((u - 0.15) / 0.06, 2)); };
+        // the gust rolling under the sheet: a soft hump that travels from the upwind edge to the downwind one
+        const roll = (sg, a) => sg > 0 && sg < 1 ? a * Math.sin(Math.PI * sg) * Math.exp(-Math.pow((u - (1.15 - 1.45 * sg)) / 0.17, 2)) * (1 - 0.35 * v) : 0;
+        return 0.004 + bounce * b + 0.075 * fl * b + rip + roll(s1, 0.032) + roll(s2, 0.024) + 0.008 * Math.exp(-Math.pow((u - 0.15) / 0.06, 2)); };
     const corner = (u, v) => { const x = (u - 0.5) * w, z = (v - 0.5) * d; return cvP(C, X + x * c - z * sn, H(u, v), Z + x * sn + z * c); };
     sBLongShadow(ctx, C, [[X - 0.2, Z - 0.12], [X + 0.2, Z - 0.12], [X + 0.2, Z + 0.12], [X - 0.2, Z + 0.12]], 0.05 + 0.1 * lift, 0.18);
     // the outline, sampled along each edge so the billow reads as a curve

@@ -20,6 +20,7 @@
 // ============================================================================
 'use strict';
 ssSection(36.3636, 45.4545, 'H');
+let SH_HI = false;   // lab switch: redraw the ECU faces' eye band at full resolution (+1.5 s a frame; barely visible)
 const SH_STOP = 45.0, SH_END = 45.4545, SH_BLUE = '#5a80ff', SH_BLUE2 = '#a8c0ff';
 const sHev = k => (BM.events[k] || []).map(e => e.t ?? e);
 const sHDIAL = sHev('dial'), sHLEAD = sHev('lead').filter(x => x > 40.3 && x < 45.1), sHSN = sHev('snare_build');
@@ -314,6 +315,10 @@ function sHCached(ctx, key, C0, C, draw, pad = 60) {
     if (!L) { L = SH_CACHE[key] = mkCanvas(W + 2 * pad, H + 2 * pad); const c = L.getContext('2d'); c.translate(pad, pad); draw(c, C0); }
     const k = C.f / C0.f; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(C.cx, C.hy); ctx.scale(k, k); ctx.translate(-C0.cx - pad, -C0.hy - pad); ctx.drawImage(L, 0, 0); ctx.restore();
 }
+// a still layer: drawn once (identity transform, fixed time), then under the shot's transform, overscaled 2% so the
+// hand-held drift never shows its edge
+function sHStill(ctx, key, draw) { let L = SH_CACHE[key]; if (!L) { L = SH_CACHE[key] = mkCanvas(W, H); draw(L.getContext('2d')); }
+    ctx.drawImage(L, -11, -19, W + 22, H + 38); }
 // a figure's blur filters cost a pass over the whole canvas: far figures are drawn with them switched off
 function sHNoBlur(ctx, fn) { Object.defineProperty(ctx, 'filter', { configurable: true, get() { return 'none'; }, set(v) {} }); try { return fn(); } finally { delete ctx.filter; } }
 // a near figure is drawn in a layer the size of its box (device px), where the blurs are cheap
@@ -321,6 +326,20 @@ function sHLayer(ctx, key, x0, y0, w, h, fn) {
     x0 = Math.floor(x0); y0 = Math.floor(y0); w = Math.ceil(w); h = Math.ceil(h); const L = pooled('sHL' + key, w, h), lc = L.getContext('2d'), M = ctx.getTransform();
     lc.setTransform(M.a, M.b, M.c, M.d, M.e - x0, M.f - y0); let r; try { r = fn(lc); } finally { lc.setTransform(1, 0, 0, 1, 0, 0); lc.filter = 'none'; }
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(L, 0, 0, w, h, x0, y0, w, h); ctx.restore(); return r;
+}
+// A face in ECU costs ~5 s a frame (its soft-shading blurs cost by their extent in device px). It is drawn at
+// reduced resolution k (half by default), and again at full resolution inside a band round the eyes, feathered into the half-resolution one.
+// draw(c) draws in the caller's user space (M its transform); band [y0, y1, feather] in device px. Returns a W×H
+// canvas holding the composite, to be drawn with the identity transform.
+function sHHalfRes(key, M, draw, band, k = 0.5) {
+    const w = Math.ceil(W * k), h = Math.ceil(H * k), lo = pooled('sHlo' + key, w, h), lc = lo.getContext('2d'); lc.setTransform(M.a * k, M.b * k, M.c * k, M.d * k, M.e * k, M.f * k);
+    lc.save(); try { draw(lc); } finally { lc.restore(); lc.setTransform(1, 0, 0, 1, 0, 0); lc.filter = 'none'; }
+    const out = pooled('sHout' + key, W, H), oc = out.getContext('2d'); oc.imageSmoothingEnabled = true; oc.imageSmoothingQuality = 'high'; oc.drawImage(lo, 0, 0, w, h, 0, 0, w / k, h / k);
+    if (band) { const [y0, y1, f] = band, a = y0 - f, h = y1 - y0 + 2 * f, hi = pooled('sHhi' + key, W, H), hc = hi.getContext('2d');
+        hc.save(); hc.beginPath(); hc.rect(0, a, W, h); hc.clip(); hc.setTransform(M); try { draw(hc); } finally { hc.restore(); hc.setTransform(1, 0, 0, 1, 0, 0); hc.filter = 'none'; }
+        hc.globalCompositeOperation = 'destination-in'; hc.fillStyle = lg(hc, 0, a, 0, a + h, [[0, 'rgba(0,0,0,0)'], [f / h, '#000'], [1 - f / h, '#000'], [1, 'rgba(0,0,0,0)']]); hc.fillRect(0, a, W, h); hc.globalCompositeOperation = 'source-over';
+        oc.drawImage(hi, 0, 0); }
+    return out;
 }
 // ---------------------------------------------------------------- H1 · 36.364–37.273 · the police line
 // The brass stabs (3+3+2): 36.364 the cut on a full flash of the near car's beacon; 36.714 the officer at the second
@@ -378,15 +397,17 @@ function sHVaultBG(c, t, C, o = {}) {
 }
 // ---------------------------------------------------------------- H2 · 37.273–38.182 · her eyes, again
 // The framing and the light of S01 (the film's first shot): Karin's face, the blue beacon sweeping it. Then she was
-// afraid of the man with the gun. Now he sits beside her (soft, right edge), and what she listens for is above and
-// outside: 37.273 the beacon flashes; 37.623 a heavy thump overhead (the police on the floor above), her eyes go up
-// to the ceiling and she holds her breath; 37.955 her eyes go to the door, where the police will come in.
+// afraid of the man with the gun. Now what she listens for is above and outside: 37.273 the beacon flashes;
+// 37.623 a heavy thump overhead (the police on the floor above), her eyes go up to the ceiling and she holds her
+// breath; 37.955 her eyes go to the door, where the police will come in.
 shot2(37.2727, 38.1818, (ctx, lt, t) => {
     const hh = ssHand(t, 3, 131), pull = easeInOut(clamp(lt / 0.909), 2), s = lerp(2.3, 2.14, pull), fx0 = lerp(640, 660, pull), fy0 = lerp(735, 712, pull), BB = sHBeam(t);
     ctx.save(); ctx.translate(hh.x, hh.y); ctx.rotate(hh.r);
     // the vault behind her toward the door: the partner stands where the gunman stood in S01
-    cvBlurLayer(ctx, 'h2bg', 15, c => { const C = cvCam({ f: 1150, cx: 120, hy: 690, X: 0.05, Y: 1.05 }); C.near = 0.6;
-        sHVaultBG(c, t, C, { props: false, figs: (cc, CC) => sHNoBlur(cc, () => sHRobber(cc, CC, 0.12, 3.5, t, { P: sHPartP(t), yaw: 0.2, aim: 0.05, ex: { yaw: 0.25, lookX: 0.5 } })) }); });
+    // (cached: drawn once at a fixed time, soft; the beacon's pulse on it is added live)
+    sHStill(ctx, 'h2bg', c => { const tc = 37.5; cvBlurLayer(c, 'h2bg', 15, c2 => { const C = cvCam({ f: 1150, cx: 120, hy: 690, X: 0.05, Y: 1.05 }); C.near = 0.6;
+        sHVaultBG(c2, tc, C, { props: false, figs: (cc, CC) => sHNoBlur(cc, () => sHRobber(cc, CC, 0.12, 3.5, tc, { P: sHPartP(tc), yaw: 0.2, aim: 0.05, ex: { yaw: 0.25, lookX: 0.5 } })) }); }); });
+    { const bb = sHBeam(t).b; ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, 110, 640, 10, 700, [[0, col(SH_BLUE, 0.05 + 0.4 * bb)], [1, col(SH_BLUE, 0)]]); ctx.fillRect(-50, -50, W + 100, H + 100); ctx.restore(); }
     const thump = ssGasp(t, 37.623, 0.05, 0.5), up = smooth(span(t, 37.64, 37.76)) * (1 - smooth(span(t, 37.955, 38.0))), door = smooth(span(t, 37.955, 38.02));
     const hold = smooth(span(t, 37.65, 37.72)) * (1 - smooth(span(t, 38.05, 38.15)));
     const F = sAKarinFear(t, { seed: 131, rate: 2.2, hold, lipQ: 0.6, sh: 0.44 });
@@ -396,7 +417,9 @@ shot2(37.2727, 38.1818, (ctx, lt, t) => {
         hairLag: 0.3 * thump * Math.cos((t - 37.623) * 22), blink: (t > 37.40 && t < 37.50 ? Math.sin((t - 37.40) / 0.1 * Math.PI) : 0), still: true });
     const fx = fx0 - 6 * door * s, fy = fy0 - 10 * thump * s, b = BB.b, sl = Math.sin(BB.ang) * 70 * s;
     const Lt = { x: -0.6 + 0.12 * b, key: col(mix('#7c8cc4', '#dce6ff', b)), amb: '#0c1228', rim: '#ffc890', rimK: 0.85, k: 0.78 + 0.12 * b };
-    sALit(ctx, 'h2k', c => { c.save(); c.beginPath(); c.rect(-200, -200, W + 400, fy + 900 * s); c.clip(); hvFace(c, fx, fy, s, sHKarinP(t), ex, Lt, t, { arms: { L: false, R: false } }); c.restore();
+    // the gunman beside her and a little behind (soft, right edge), his head turned to the door: she hides him
+    const FH = sHHalfRes('h2', ctx.getTransform(), c => { c.beginPath(); c.rect(-200, -200, W + 400, fy + 900 * s); c.clip(); hvFace(c, fx, fy, s, sHKarinP(t), ex, Lt, t, { arms: { L: false, R: false } }); }, SH_HI ? [fy - 95 * s, fy + 45 * s, 50] : null);
+    sALit(ctx, 'h2k', c => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(FH, 0, 0); c.restore();
             ssBlanket(c, fx + 10, fy + 296 * s - ex.shoulders * 30 * s, 3000, 345 * s, Lt, t, { col: '#585c66', stripe: null, seed: 9, kx: -0.4, rim: '#8aa6ff', rimK: 0.3 + 0.5 * b, breath: ex.breath }); },
         { shade: ['#2c3352', [{ x: fx - 250 * s + sl, y: fy - 50 * s, r: 430 * s, c: '#c8d4ff', a: 0.42 + 0.38 * b, core: 0.35 }, { x: fx + 280 * s, y: fy + 140 * s, r: 250 * s, c: '#ffc080', a: 0.5 },
                   { x: fx - 120 * s + 1.6 * sl, y: fy + 640 * s, r: 520 * s, c: '#8a98d0', a: 0.18 + 0.32 * b }]],
@@ -404,9 +427,6 @@ shot2(37.2727, 38.1818, (ctx, lt, t) => {
           rims: [{ dx: Math.round(8 * s), dy: Math.round(2 * s), c: SA_BLUE2, a: 0.12 + 0.48 * b, blur: 3.2 * s }, { dx: -Math.round(5 * s), dy: Math.round(2 * s), c: '#ffc890', a: 0.2, blur: 2.2 * s }] });
     const eyes = cvEyes(fx, fy, s, SS.karin, ex), op = 1 - clamp(Math.max(ex.blink || 0, ex.closed || 0));
     ssCatch(ctx, eyes, s, '#cfe0ff', 0.3 + 0.7 * b, { dx: -4, dy: 6, open: op }); ssCatch(ctx, eyes, s, '#ffd8a8', 0.22, { dx: 6, dy: 2, open: op });
-    // the gunman beside her, soft at the right edge: his shoulder in the striped shirt, his head turned to the door
-    cvBlurLayer(ctx, 'h2gm', 11, c => { const P = sHGunP(t), gs = 1.75, gx = 1130, gy = 560;
-        hvFace(c, gx, gy, gs, P, { yaw: -0.42, lookX: -0.7 - 0.2 * door, lookY: -0.3 * up, pitch: -0.05 * up, browDown: 0.4, browIn: 0.3, blink: hxBlink(t, 77, 2.8), breath: 0.4 }, { x: -0.6 + 0.1 * b, key: '#8aa0e8', amb: '#0a0e1c', rim: '#ffc890', rimK: 0.8, k: 0.7 }, t, { arms: { L: false, R: false } }); });
     // dust shaken loose by the thump, drifting down through the lamp light
     sHDust(ctx, t, 37.64, 200, 1000, 26, 131, { a: 0.55, g: 260, v0: 40, size: 2.4, spread: 0.35, c: '#d8ccbc' });
     ctx.restore();
@@ -420,7 +440,7 @@ function sHPull(d) { const n = d === 0 ? 10 : d; return 0.96 + (n - 1) * 0.5236 
 function sHDialFace(ctx, x, y, R, th, Lt, b) {
     const key = Lt.key || '#ffe8c8';
     // the body round the dial (moulded plastic, a recess ring)
-    ctx.fillStyle = rg(ctx, x + R * 0.6, y - R * 0.9, R * 0.2, R * 3.2, [[0, '#f2e8d2'], [0.45, '#d8caa8'], [1, '#6a5a44']]); ctx.fillRect(x - R * 3, y - R * 3, R * 6, R * 6);
+    ctx.fillStyle = rg(ctx, x + R * 0.6, y - R * 0.9, R * 0.2, R * 3.2, [[0, '#f2e8d2'], [0.45, '#d8caa8'], [1, '#6a5a44']]); ctx.fillRect(x - R * 4.5, y - R * 4.5, R * 9, R * 9);
     ctx.fillStyle = rg(ctx, x, y, R * 1.05, R * 1.32, [[0, '#8a7a5e'], [0.4, '#b8a888'], [1, 'rgba(230,220,196,0)']]); ctx.beginPath(); ctx.arc(x, y, R * 1.32, 0, TAU); ctx.fill();
     ctx.strokeStyle = 'rgba(255,248,230,0.55)'; ctx.lineWidth = R * 0.03; ctx.beginPath(); ctx.arc(x, y, R * 1.2, -2.6, -0.3); ctx.stroke();
     // the number plate (fixed): white, the digits under the holes' rest positions
@@ -472,7 +492,7 @@ function sHFinger(t) {
 // to the lens), the blouse's cuff; R the wheel radius at (x, y)
 function sHDialHand(ctx, x, y, R, t, Lt, o = {}) {
     const fg = sHFinger(t), sk = sHKarinP(t).skin, hs = o.hs ?? R / 105, lift = fg.lift, rot = -0.72 + 0.12 * lift;
-    const tip = [x + Math.cos(fg.a) * R * 0.78, y + Math.sin(fg.a) * R * 0.78 - lift * R * 0.18];
+    const tip = [x + Math.cos(fg.a) * R * 0.78, y + Math.sin(fg.a) * R * 0.78 * (o.sq ?? 1) - lift * R * 0.18];
     const ho = { pose: 'point', roll: 0.15, pitch: 0.55 - 0.25 * lift, size: 1.0 + 0.06 * lift };
     const dry = cvHand2(pooled('sHDry', 4, 4).getContext('2d'), 0, 0, 1, rot, 1, sk, Lt, ho), off = [dry.tips[0][0] * hs, dry.tips[0][1] * hs];
     const wx = tip[0] - off[0], wy = tip[1] - off[1], dx = -Math.sin(rot), dy = Math.cos(rot);   // the forearm goes back from the wrist
@@ -482,7 +502,7 @@ function sHDialHand(ctx, x, y, R, t, Lt, o = {}) {
     ctx.lineWidth = 20 * hs; ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(tip[0], tip[1]); ctx.stroke(); ctx.restore();
     // the forearm in the blouse sleeve, the cuff
     const bl = SS.karin.blouse; ctx.strokeStyle = lg(ctx, wx - 60 * hs, wy, wx + 60 * hs, wy, [[0, sHlit(bl, -0.35)], [0.5, sHlit(bl, 0.05, Lt.key)], [1, sHlit(bl, -0.15)]]); ctx.lineCap = 'butt'; ctx.lineWidth = 78 * hs;
-    ctx.beginPath(); ctx.moveTo(wx + dx * 40 * hs, wy + dy * 40 * hs); ctx.lineTo(wx + dx * 900 * hs, wy + dy * 900 * hs); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(wx + dx * 40 * hs, wy + dy * 40 * hs); ctx.lineTo(wx + dx * (o.arm ?? 900) * hs, wy + dy * (o.arm ?? 900) * hs); ctx.stroke();
     ctx.strokeStyle = sHlit(bl, -0.3); ctx.lineWidth = 6 * hs; ctx.beginPath(); ctx.moveTo(wx + dx * 44 * hs - dy * 39 * hs, wy + dy * 44 * hs + dx * 39 * hs); ctx.lineTo(wx + dx * 44 * hs + dy * 39 * hs, wy + dy * 44 * hs - dx * 39 * hs); ctx.stroke();
     cvHand2(ctx, wx, wy, hs, rot, 1, sk, Lt, ho);
     return { tip, fg };
@@ -545,16 +565,18 @@ shot2(38.1818, 39.0909, (ctx, lt, t) => {
 // a late hand drawer) or none; o.cordEnd where the coiled cord leaves the frame. Returns the late hand info.
 function sHKarinCall(ctx, t, fx, fy, s, ex, Lt, o = {}) {
     const P = sHKarinP(t), yaw = ex.yaw || 0, pit = ex.pitch || 0;
-    const e = [fx + s * (150 + 30 * yaw), fy + s * (30 - 30 * pit)], m = [fx + s * (62 + 95 * yaw), fy + s * (262 - 20 * pit)], hm = [lerp(e[0], m[0], 0.42), lerp(e[1], m[1], 0.42)];
+    // the handset along her jaw: the ear cup over the hair at her left ear, the mouthpiece beside the chin
+    const e = [fx + s * (178 + 95 * yaw), fy + s * (6 - 40 * pit)], m = [fx + s * (112 + 125 * yaw), fy + s * (296 - 30 * pit)], hm = [lerp(e[0], m[0], 0.56), lerp(e[1], m[1], 0.56)];
     const late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
-    const arms = { R: { w: [hm[0] + 70 * s, hm[1] + 92 * s], elbow: [fx + 330 * s, fy + 600 * s], handFn: keep('R') }, L: false };
+    const arms = { R: { w: [hm[0] + (o.wx ?? 120) * s, hm[1] + (o.wy ?? 200) * s], elbow: [fx + 340 * s, fy + 720 * s], handFn: keep('R') }, L: false };
     if (o.free) arms.L = { w: o.free.w, elbow: o.free.elbow, handFn: keep('L') };
     hvFace(ctx, fx, fy, s, P, ex, Lt, t, { arms, hem: o.hem });
     if (o.afterFace) o.afterFace();
-    // the cord from the mouthpiece's end down out of frame
-    if (o.cordEnd) { const ce = o.cordEnd, sag = o.sag ?? 160; sHCord(ctx, [[m[0] + 6 * s, m[1] + 22 * s], [m[0] + 10 * s, m[1] + 120 * s], ...(o.cordVia || []), [lerp(m[0], ce[0], 0.5), Math.max(m[1], ce[1]) + sag * s * 0.3], ce], 9 * s, Lt, { ph: o.cordPh || 0 }); }
+    // the coiled cord from the mouthpiece's end down out of frame
+    if (o.cordEnd) { const ce = o.cordEnd, sag = o.sag ?? 160; sHCord(ctx, [[m[0] + 4 * s, m[1] + 24 * s], [m[0] + 16 * s, m[1] + 130 * s], ...(o.cordVia || []), [lerp(m[0], ce[0], 0.5), Math.max(m[1], ce[1]) + sag * s * 0.3], ce], 9 * s, Lt, { ph: o.cordPh || 0 }); }
     sHHandset(ctx, e[0], e[1], m[0], m[1], Lt, { bow: 1 });
-    const L = late.R; if (L) { ctx.save(); ctx.setTransform(L.M); cvHand2(ctx, L.q.wx + L.q.fwdx * 6, L.q.wy + L.q.fwdy * 6, 1, -0.95 + 0.1 * Math.sin(t * 1.7), 1, P.skin, Lt, { pose: 'cup', roll: 0.12, size: 1.0, fan: -0.06 }); ctx.restore(); }
+    const L = late.R; if (L) { ctx.save(); ctx.setTransform(L.M); cvHand2(ctx, L.q.wx + L.q.fwdx * 6, L.q.wy + L.q.fwdy * 6, 1, (o.hrot ?? -1.05) + 0.06 * Math.sin(t * 1.7), 1, P.skin, Lt, { pose: 'hold', roll: 0.15, size: 1.0 }); ctx.restore(); }
+    const F = late.L; if (F && o.free.hand) { ctx.save(); ctx.setTransform(F.M); o.free.hand(ctx, F.q); ctx.restore(); }
     return { late, e, m, P };
 }
 // a tear track on the cheek (a glint running down from the lower lid), side -1/+1, u how far it has run
@@ -565,37 +587,94 @@ function sHTear(ctx, fx, fy, s, ex, sd, u, Lt) {
 }
 // her speech: the mouth opens on the lead's notes (she pleads), the jaw trembling between them
 function sHSpeak(t) { let o = 0; for (const n of sHLEAD) if (t >= n && t < n + 0.3) o = Math.max(o, Math.exp(-(t - n) / 0.09) * (0.6 + 0.4 * hash(n * 13))); return o; }
-// ---------------------------------------------------------------- H4 · 39.091–40.000 · the last digit
-// A medium shot: Karin kneels at the telephone (it stands on a deposit drawer turned over), the handset at her ear;
-// her finger pulls the 5 round on the wind (39.214) and lets it run back through five clicks. Behind her, soft: the
-// gunman standing over her, watching; the partner by the door; Maj and Sven against the boxes.
+// ---------------------------------------------------------------- H4 · 39.091–40.000 · the last digit, and who watches
+// Low, beside the telephone: it stands on a steel deposit drawer turned over; the handset is off (its coiled cord runs
+// up out of frame to Karin, kneeling off the right edge); her hand comes in from the lower right, pulls the 5 round
+// on the wind (39.214) and lets it run back through five clicks. Behind, against the door's blue gap, the gunman
+// stands over her watching the call (in his shirt: his jacket is on Elin); the partner by the door; Maj and Sven.
+const SH_C4 = { f: 1000, cx: 540, hy: 700, X: 0.3, Y: 0.55 };
+const SH_LTV = { x: -0.5, key: '#ffd2a2', amb: '#141a30', rim: '#8aa6ff', rimK: 1.1, k: 0.95 };   // a figure by the vault lamp
+function sHMaj(c, C, X, Z, t, ex = {}) {
+    return sAFloorSitter(c, C, X, Z, ssV3Cast('maj', t), Object.assign({ lookX: 0.6, lookY: 0.1, yaw: 0.3, fearBrow: 0.6, browIn: 0.5, wide: 0.3, sad: 0.3, blink: hxBlink(t, 503, 2.4), shoulders: 0.35, breath: 0.4, still: true }, ex), SH_LTV, t,
+        { seat: 0.74, k: 0.97, arms: 'hug', grip: 0.5, shawl: 700, blanket: { col: '#6a4a36', stripe: '#d0a050', seed: 5 }, skirt: '#4a3a2a', pants: '#a88a74', shoe: '#5a2a1a', jacket: '#6c6a32', sleeve: '#6c6a32' }); }
+function sHSven(c, C, X, Z, t, ex = {}) {
+    return sAFloorSitter(c, C, X, Z, ssV3Cast('sven', t), Object.assign({ lookX: 0.55, yaw: 0.28, browIn: 0.35, fearBrow: 0.3, blink: hxBlink(t, 501, 3.3), shoulders: 0.2, breath: 0.4, sad: 0.2 }, ex), SH_LTV, t,
+        { k: 1.08, seat: 0.7, blanket: { col: '#5a5e4c', stripe: '#b84a30', seed: 3 }, pants: '#3a3b42', shoe: '#2a1a10', jacket: '#6a4a2c' }); }
+// Elin in the gunman's leather jacket (F's drape when it is loaded, else a blanket in the jacket's leather)
+function sHElin(c, C, X, Z, t, ex = {}, Lt = SH_LTV) {
+    const PE = ssV3Cast('elin', t), e = Object.assign({ yaw: -0.3, lookX: -0.5, lookY: 0.05, pitch: 0.06, open: 0.8, sad: 0.3, browIn: 0.35, fearBrow: 0.4, blink: hxBlink(t, 541, 3.4), breath: 0.35, still: true }, ex);
+    if (typeof sFSitter === 'function' && typeof sFJacketDrape === 'function') return sFSitter(c, C, X, Z, PE, e, Lt, t, { arms: 'lapels', close: 1, jacket: { close: 1, col: '#5e3a22' } });
+    return sAFloorSitter(c, C, X, Z, PE, e, Lt, t, { seat: 0.72, arms: 'hug', grip: 0.5, shawl: 760, blanket: { col: '#5e3a22', stripe: null, seed: 4 }, pants: '#3a3240', shoe: '#2a1a10', jacket: '#c8902c', sleeve: '#5e3a22' });
+}
+// the deposit drawer as a table: its steel top (x0..x1 at y0, in perspective to y1) and front face down out of frame
+function sHDrawerTop(ctx, x0, x1, y0, y1, dx, Lt) {
+    ctx.fillStyle = lg(ctx, 0, y0, 0, y1, [[0, '#7c828c'], [1, '#a4aab2']]); ctx.beginPath(); ctx.moveTo(x0 + dx, y0); ctx.lineTo(x1 + dx, y0); ctx.lineTo(x1, y1); ctx.lineTo(x0, y1); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,248,236,0.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();
+    ctx.fillStyle = lg(ctx, 0, y1, 0, H, [[0, '#5c626c'], [0.35, '#40444c'], [1, '#1c1e24']]); ctx.fillRect(x0, y1, x1 - x0, H - y1 + 60);
+    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(x0, y1 + 3, x1 - x0, 10);
+    // the pull (a recessed steel lip) and the card holder (a blank brass frame)
+    const cx = (x0 + x1) / 2; ctx.fillStyle = '#23262c'; ctx.beginPath(); ctx.roundRect(cx - 120, y1 + 110, 240, 34, 12); ctx.fill(); ctx.fillStyle = 'rgba(220,226,236,0.45)'; ctx.fillRect(cx - 112, y1 + 140, 224, 3);
+    ctx.fillStyle = lg(ctx, 0, y1 + 200, 0, y1 + 250, [[0, '#e8c070'], [1, '#8a6624']]); ctx.fillRect(cx - 60, y1 + 200, 120, 50); ctx.fillStyle = '#d8ccb0'; ctx.fillRect(cx - 50, y1 + 208, 100, 34);
+}
 shot2(39.0909, 40.0, (ctx, lt, t) => {
-    const hh = ssHand(t, 3, 151), BB = sHBeam(t), b = BB.b, u = easeInOut(clamp(lt / 0.909), 2);
+    const hh = ssHand(t, 2.5, 151), BB = sHBeam(t), b = BB.b, C = cvCam(SH_C4); C.near = 0.5;
     ctx.save(); ctx.translate(hh.x, hh.y);
-    cvBlurLayer(ctx, 'h4bg', 7, c => { const C = cvCam({ f: 980, cx: 520, hy: 760, X: 0.2, Y: 1.0 }); C.near = 0.6;
-        sHVaultBG(c, t, C, { figs: (cc, CC) => sHNoBlur(cc, () => {
-            sALit(cc, 'h4mj', c3 => sAFloorSitter(c3, CC, -1.25, 3.4, SS.maj, { lookX: 0.6, lookY: 0.1, yaw: 0.3, fearBrow: 0.6, browIn: 0.5, wide: 0.3, sad: 0.3, blink: hxBlink(t, 503, 2.4), shoulders: 0.35, breath: 0.4, still: true }, { x: 0.5, key: '#ffd2a2', amb: '#141a30', rim: '#8aa6ff', rimK: 1.1, k: 0.95 }, t,
-                { seat: 0.74, k: 0.97, arms: 'hug', grip: 0.5, shawl: 700, pool: true, blanket: { col: '#6a4a36', stripe: '#d0a050', seed: 5 }, skirt: '#4a3a2a', pants: '#a88a74', shoe: '#5a2a1a', jacket: '#6c6a32', sleeve: '#6c6a32' }), {});
-            sAFloorSitter(cc, CC, -1.95, 3.6, ssV3Cast('sven', t), { lookX: 0.55, yaw: 0.28, browIn: 0.35, fearBrow: 0.3, blink: hxBlink(t, 501, 3.3), shoulders: 0.2, breath: 0.4, sad: 0.2 }, { x: 0.5, key: '#ffd2a2', amb: '#141a30', rim: '#8aa6ff', rimK: 1.1, k: 0.95 }, t,
-                { k: 1.08, seat: 0.7, blanket: { col: '#5a5e4c', stripe: '#b84a30', seed: 3 }, pants: '#3a3b42', shoe: '#2a1a10', jacket: '#6a4a2c' });
-            sHRobber(cc, CC, 0.05, 4.0, t, { P: sHPartP(t), yaw: 0.1, aim: 0.05, ex: { yaw: -0.1, lookX: -0.3, lookY: 0.3 } });
-            sHRobber(cc, CC, 1.05, 2.3, t, { yaw: -0.3, aim: 0.0, ex: { yaw: -0.35, lookX: -0.7, lookY: 0.45, pitch: 0.08, browDown: 0.2, browIn: 0.45, blink: hxBlink(t, 77, 2.8) } }); }) }); });
-    // Karin, kneeling, the handset at her ear, looking down at the dial; her right hand at the dial
-    const F = sAKarinFear(t, { seed: 151, rate: 2.0, lipQ: 0.6, sh: 0.4 }), s = 0.62, fx = 600, fy = 690;
-    const ex = sAMerge(F.e, { yaw: -0.22, pitch: 0.16, roll: -0.04, lookX: -0.5 + F.dart[0] * 0.3, lookY: 0.62, wide: 0.15, browUp: 0.35, tear: 0.6, blink: 0, still: true, breath: 0.3 + 0.4 * F.br });
-    const Lt = { x: -0.6 + 0.1 * b, key: col(mix('#c8b8d0', '#dce6ff', b)), amb: '#141a30', rim: '#ffc890', rimK: 0.9, k: 0.85 };
-    // the telephone in the foreground on its drawer; the dial's state; her fingertip in the hole
-    const px = 330, py = 1230, sc = 13, R = 4.2 * sc, dcx = px, dcy = py - 5.2 * sc, S = sHDialState(t), fg = sHFinger(t);
-    const tip = [dcx + Math.cos(fg.a) * R * 0.78, dcy + Math.sin(fg.a) * R * 0.78 * 0.62 - fg.lift * 40];
-    const ho = { pose: 'point', roll: 0.35, pitch: 0.5, size: 1.0 }, rot = -2.55, dry = cvHand2(pooled('sHDry', 4, 4).getContext('2d'), 0, 0, 1, rot, -1, SS.karin.skin, Lt, ho), hw = [tip[0] - dry.tips[0][0] * s, tip[1] - dry.tips[0][1] * s];
-    const r = sHKarinCall(ctx, t, fx, fy, s, ex, Lt, { free: { w: hw, elbow: [fx - 300 * s, fy + 640 * s] }, cordEnd: [px + 90, py - 120], sag: 120 });
-    // the blanket slipped down round her knees, the drawer, the phone
-    ctx.fillStyle = lg(ctx, 0, 1150, 0, 1600, [[0, '#4a4e5a'], [1, '#22242c']]); smoothPath(ctx, [[120, 1700], [180, 1270], [420, 1220], [700, 1250], [960, 1330], [1040, 1700]], true, 0.6); ctx.fill();
-    ctx.fillStyle = lg(ctx, 0, py, 0, py + 260, [[0, '#8a8e96'], [1, '#3a3e46']]); ctx.beginPath(); ctx.moveTo(px - 230, py + 4); ctx.lineTo(px + 230, py + 4); ctx.lineTo(px + 250, py + 300); ctx.lineTo(px - 250, py + 300); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#c8ccd2'; ctx.fillRect(px - 232, py - 4, 464, 12); ctx.fillStyle = '#d8b060'; ctx.fillRect(px - 40, py + 60, 80, 22);
-    sHPhone(ctx, px, py, sc, S.th, Lt, b, { noCradle: true });
-    const L = r.late.L; if (L) { ctx.save(); ctx.setTransform(L.M); cvHand2(ctx, L.q.wx + L.q.fwdx * 6, L.q.wy + L.q.fwdy * 6, 1, rot, -1, SS.karin.skin, Lt, ho); ctx.restore(); }
-    ssLightPass(ctx, '#4a4a66', [{ x: 860, y: 200, r: 1200, c: '#ffe8cc', a: 0.8 }, { x: fx, y: fy, r: 520, c: '#ffe2c4', a: 0.55 }, { x: px, y: py - 60, r: 420, c: '#fff0dc', a: 0.6 }, { x: -200, y: 700, r: 900, c: '#a8b8ff', a: 0.2 + 0.4 * b }]);
-    ssCatch(ctx, cvEyes(fx, fy, s, SS.karin, ex), s, '#cfe0ff', 0.25 + 0.5 * b, { dx: -4, dy: 6 });
+    // the room and its far figures: cached, soft
+    sHStill(ctx, 'h4bg', c => { const tc = 39.5; cvBlurLayer(c, 'h4bgb', 7, c2 => sHVaultBG(c2, tc, C, { figs: (cc, CC) => sHNoBlur(cc, () => {
+        sHSven(cc, CC, -1.75, 3.55, tc, { blink: 0 }); sHMaj(cc, CC, -1.05, 3.85, tc, { blink: 0 });
+        sBStand(cc, CC, -0.45, 4.25, sHPartP(tc), SH_LTV, tc, { yaw: 0.35, weight: 0.3, ex: { yaw: 0.45, lookX: 0.7, lookY: 0.3, blink: 0 } }); }) })); });
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, 600, 560, 10, 520, [[0, col(SH_BLUE, 0.05 + 0.32 * b)], [1, col(SH_BLUE, 0)]]); ctx.fillRect(-50, -50, W + 100, H + 100); ctx.restore();
+    // the gunman over her, the gun hanging in his hand, watching her talk (soft, a little less than the room)
+    cvBlurLayer(ctx, 'h4gm', 3, c => sHNoBlur(c, () => ssGunmanFig(c, C, 0.86, 2.45, { x: -0.6, key: '#ffcf9a', amb: '#0c1020', rim: '#a8c0ff', rimK: 1.0 + 1.4 * b, k: 0.8 }, t,
+        { P: sHGunP(t), yaw: -0.22, aim: 0, weight: 0.4, ex: { yaw: 0.42, pitch: 0.16, lookX: 0.62, lookY: 0.62, browDown: 0.35, browIn: 0.45, press: 0.3, blink: hxBlink(t, 77, 2.8) } })));
+    // the cord from the telephone up out of frame to her
+    const Lt = { x: -0.6, key: '#ffe2c0', amb: '#3a3446', rim: '#a8c0ff', rimK: 0.8, k: 1 }, px = 400, py = 1128, sc = 22, R = 4.2 * sc, S = sHDialState(t);
+    sHDrawerTop(ctx, -60, 790, 1080, 1150, 30, Lt);
+    ctx.save(); ctx.filter = 'blur(10px)'; ctx.fillStyle = 'rgba(10,8,6,0.5)'; ctx.beginPath(); ctx.ellipse(px + 30, py + 6, 300, 26, 0, 0, TAU); ctx.fill(); ctx.restore();
+    sHCord(ctx, [[px + 250, py - 90], [px + 330, py - 170], [760, 760], [880, 560], [980, 380], [1110, 240]], 12, Lt, { ph: t * 0.6 });
+    sHPhone(ctx, px, py, sc, S.th, Lt, b, {});
+    sHDialHand(ctx, px, py - 5.2 * sc, R, t, Lt, { sq: 0.62, arm: 1500 });
+    // her knees in the blanket at the right edge, soft in the foreground
+    cvBlurLayer(ctx, 'h4fg', 12, c => { c.fillStyle = lg(c, 880, 0, 1100, 0, [[0, '#2a2e38'], [0.5, '#4a4e5c'], [1, '#353844']]); smoothPath(c, [[1160, 980], [1030, 1050], [960, 1250], [930, 1600], [900, 2000], [1200, 2000]], true, 0.5); c.fill();
+        c.strokeStyle = 'rgba(184,74,48,0.6)'; c.lineWidth = 22; c.beginPath(); c.moveTo(980, 1500); c.quadraticCurveTo(1040, 1470, 1120, 1490); c.stroke(); });
+    ssLightPass(ctx, '#5a5670', [{ x: 120, y: 250, r: 1300, c: '#ffe2c0', a: 0.85 }, { x: px, y: py - 120, r: 520, c: '#fff0dc', a: 0.65 }, { x: 600, y: 560, r: 650, c: '#a8b8ff', a: 0.2 + 0.4 * b }]);
     ctx.restore();
-}, { post: { grade: 'rgba(40,50,110,0.16)', vig: 0.95 }, name: 'H4 the last digit: the handset at her ear, the 5' });
+}, { post: { grade: 'rgba(40,50,110,0.14)', vig: 1.0 }, name: 'H4 the last digit: the 5; the gunman stands over her' });
+// ---------------------------------------------------------------- Karin on the telephone: the close-ups (H5, H7)
+// The room behind her toward the door, soft (cached): the gunman standing at her right watching her, the partner by
+// the door. Her face is drawn at 0.7 resolution (its soft-shading blurs are costly at this size).
+const SH_CCU = { f: 1100, cx: 380, hy: 650, X: 0.9, Y: 1.0 };
+function sHCallBG(ctx) {
+    sHStill(ctx, 'hcubg', c => { const tc = 40.3, C = cvCam(SH_CCU); C.near = 0.6; cvBlurLayer(c, 'hcubgb', 12, c2 => sHVaultBG(c2, tc, C, { figs: (cc, CC) => sHNoBlur(cc, () => {
+        sBStand(cc, CC, -0.25, 4.25, sHPartP(tc), SH_LTV, tc, { yaw: 0.4, ex: { yaw: 0.5, lookX: 0.6, blink: 0 } });
+        ssGunmanFig(cc, CC, 2.0, 2.35, { x: -0.6, key: '#ffcf9a', amb: '#0c1020', rim: '#a8c0ff', rimK: 1.6, k: 0.8 }, tc, { P: sHGunP(tc), yaw: -0.45, aim: 0, ex: { yaw: -0.5, lookX: -0.7, lookY: 0.4, pitch: 0.1, browIn: 0.45, blink: 0 } }); }) })); });
+}
+// her face on the telephone: o.ex the expression on top of the fear, o.free the free hand, o.tear [t0, t1]
+function sHCallCU(ctx, t, key, fx, fy, s, ex, o = {}) {
+    const BB = sHBeam(t), b = BB.b, sl = Math.sin(BB.ang) * 60 * s;
+    const Lt = { x: -0.55, key: col(mix('#ffd8b0', '#dce6ff', 0.35 * b)), amb: '#141a30', rim: '#a8c0ff', rimK: 0.6 + 0.6 * b, k: 0.9 };
+    const FH = sHHalfRes(key, ctx.getTransform(), c => { sHKarinCall(c, t, fx, fy, s, ex, Lt, { free: o.free, cordEnd: [fx + 300 * s, H + 60], sag: 120, hrot: o.hrot });
+        if (o.tear) sHTear(c, fx, fy, s, ex, -1, smooth(span(t, o.tear[0], o.tear[1])), Lt); if (o.over) o.over(c, Lt); }, null, 0.7);
+    sALit(ctx, key + 'L', c => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(FH, 0, 0); c.restore(); },
+        { shade: ['#3a4060', [{ x: fx + 330 * s, y: fy - 120 * s, r: 520 * s, c: '#ffd0a0', a: 0.7 }, { x: fx - 260 * s + sl, y: fy + 40 * s, r: 420 * s, c: '#c8d4ff', a: 0.25 + 0.35 * b }, { x: fx, y: fy + 500 * s, r: 700 * s, c: '#8a90b8', a: 0.3 }]],
+          rims: [{ dx: -Math.round(4 * s), dy: Math.round(2 * s), c: SA_BLUE2, a: 0.15 + 0.4 * b, blur: 2.5 * s }] });
+    const eyes = cvEyes(fx, fy, s, SS.karin, ex), op = 1 - clamp(Math.max(ex.blink || 0, ex.closed || 0));
+    ssCatch(ctx, eyes, s, '#ffe0c0', 0.5, { dx: 6, dy: -2, open: op }); ssCatch(ctx, eyes, s, '#cfe0ff', 0.2 + 0.5 * b, { dx: -4, dy: 5, open: op });
+}
+// ---------------------------------------------------------------- H5 · 40.000–40.909 · the call
+// 40.000 the ring: the call connects; she straightens, a breath. From 40.452 she speaks on the lead's notes, pleading;
+// on 40.45 her free hand goes up to her forehead and stays there, the fingers in her hair; a tear runs.
+shot2(40.0, 40.9091, (ctx, lt, t) => {
+    const hh = ssHand(t, 3, 161), push = easeInOut(clamp(lt / 0.909), 2);
+    ctx.save(); ctx.translate(hh.x, hh.y); sHCallBG(ctx);
+    { const bb = sHBeam(t).b; ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, 200, 640, 10, 600, [[0, col(SH_BLUE, 0.04 + 0.35 * bb)], [1, col(SH_BLUE, 0)]]); ctx.fillRect(-50, -50, W + 100, H + 100); ctx.restore(); }
+    const ring = ssGasp(t, 40.0, 0.05, 0.4), sp = sHSpeak(t), F = sAKarinFear(t, { seed: 161, rate: 2.4, lipQ: 0.7, sh: 0.42 }), hd = easeInOut(clamp((t - 40.42) / 0.2), 2);
+    const s = lerp(1.1, 1.16, push), fx = 545, fy = 690;
+    const ex = sAMerge(F.e, { yaw: -0.14, pitch: 0.02 - 0.05 * ring + 0.07 * hd, roll: 0.03 + 0.04 * hd, lookX: -0.12 + F.dart[0] * 0.6, lookY: 0.1 + 0.12 * hd, wide: 0.3 + 0.35 * ring - 0.1 * hd,
+        browUp: 0.5 + 0.3 * ring, browIn: 0.75, fearBrow: 0.8, sad: 0.55 + 0.2 * hd, tear: 0.9, jaw: 0.04 + 0.3 * sp + 0.06 * ring, lipQ: 0.65, shoulders: F.e.shoulders + 0.25 * ring, blink: (t > 40.2 && t < 40.3 ? Math.sin((t - 40.2) / 0.1 * Math.PI) : 0), still: true });
+    // the free hand: from below the frame up to her forehead, the palm on it, the fingers up into her hair
+    const free = hd > 0.01 ? { w: [lerp(fx - 300 * s, fx - 150 * s, hd), lerp(fy + 900 * s, fy - 120 * s, hd)], elbow: [fx - 430 * s, lerp(fy + 1100 * s, fy + 420 * s, hd)],
+        hand: (c, q) => cvHand2(c, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, lerp(-0.3, 0.55, hd), -1, sHKarinP(t).skin, { x: -0.55, key: '#ffd8b0', amb: '#141a30', k: 0.9 }, { pose: 'open', roll: 0.1, size: 1.0, fan: -0.25 }) } : null;
+    sHCallCU(ctx, t, 'h5', fx, fy, s, ex, { free, tear: [40.15, 40.9] });
+    ctx.restore();
+}, { post: { grade: 'rgba(40,50,110,0.14)', vig: 1.0 }, name: 'H5 the call: the ring, she pleads, the hand to her forehead' });

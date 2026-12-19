@@ -4,15 +4,22 @@
 // a car, weapons, and that they bring his friend from prison); the police bring the friend; the four hostages are
 // herded out of the bright public hall into the vault; inside, the fear plain on every face; the stop: four lives in
 // his hands.
-//   E1  15.000 – 16.364  the hall, medium-wide from the customer side: the gunman at the counter on the telephone, the
-//                        SMG low on the four behind the counter, their hands up (Karin, Sven, Maj, Elin)
-//   E2  16.364 – 17.727  low-angle MCU: the demands on the brass 3+3+2: the gun jabs and his jaw on every stab
-//   E3  17.727 – 19.546  the hall toward the doors: constables in navy outside; the partner walks in on the kicks, the
-//                        camera backing before him; he looks the place over, finds the hostages (19.091), a nod (19.3)
-//   E5  19.546 – 20.909  inside the vault: the four come through the round door out of the warm hall light, the door
-//                        swings to (20.45 – 20.86), the light narrowing to a slit across their faces
-//   E6  20.909 – 21.364  Karin, close: interlaced trembling hands at her mouth, the thumb rubbing, eyes to the door
-//   E7  21.364 – 21.818  STOP (heartbeat alone): a held frame: his hand on the gun in the foreground, the four behind
+//   E1  15.000 – 16.364  the hall, long lens from the customer side: the gunman (left) has the four against the
+//                        counter front with the SMG, hands going up on the kicks (Sven 15.45, Elin 15.9), Maj clutching
+//                        her collar, Karin shaking; the panic's debris on the floor (post, rope, papers, a handbag)
+//   E2  16.364 – 17.727  low-angle MCU: the demands into the telephone on the brass 3+3+2: the gun jerks and he barks
+//                        on every stab, the aviators flaring
+//   E3  17.727 – 19.546  the hall toward the doors: two constables in navy and peaked caps stop outside; the partner
+//                        walks in on the kicks, the camera backing before him; he looks the place over, finds the
+//                        hostages (19.1), a nod (19.3)
+//   E5  19.546 – 20.909  inside the vault: the gunman (foreground left) holds the four against the wall, the round door
+//                        open on the warm hall with the partner out there; on 20.0 the gun jerks; from 20.454 the
+//                        partner swings the door to, the warm light dying to a slit (the door lands 20.86, rebounds)
+//   E6  20.909 – 21.364  Karin close, three-quarters: fist pressed to her lips, the other hand flat on her chest, both
+//                        trembling, short breath; eyes on the door, then back to him (21.2)
+//   E7  21.364 – 21.818  STOP (the heartbeat alone): one held frame (everything at 21.3636): the gunman in the
+//                        foreground with the gun on the four, the shut door behind; drained of colour, a small push and
+//                        the edges darkening on each heartbeat (21.364, 21.528)
 // Captions (ss_main.js): 15.0–15.62 tail, 16.55–19.95, 20.2–23.0; every cut is at least 0.18 s from a caption edge.
 // ============================================================================
 'use strict';
@@ -272,8 +279,6 @@ function sEVStand(ctx, C, X, Z, P, ex, Lt, t, armFn, o = {}) {
     return { Q, hd };
 }
 // arms: hugging herself (forearms crossed, hands on the upper arms), hands at the mouth (fingers together), hands up
-const sEArmHug = (Q, hd, s, t, k = 1) => ({ L: { w: [Q.sR[0] - 30 * s, Q.sR[1] + 250 * s + 6 * s * Math.sin(t * 40)], elbow: [Q.sL[0] + 20 * s, Q.sL[1] + 470 * s], hand: { pose: 'flat', roll: 1.2, size: 0.88 } },
-                                           R: { w: [Q.sL[0] + 40 * s, Q.sL[1] + 300 * s + 6 * s * Math.cos(t * 37)], elbow: [Q.sR[0] - 10 * s, Q.sR[1] + 500 * s], hand: { pose: 'flat', roll: 1.2, size: 0.88 } } });
 const sEArmMouth = (Q, hd, s, t) => ({ L: { w: [hd[0] - 30 * s + 4 * s * Math.sin(t * 43), hd[1] + 250 * s], elbow: [Q.sL[0] + 30 * s, Q.sL[1] + 420 * s], hand: { pose: 'flat', roll: 1.45, size: 0.86 } },
                                        R: { w: [hd[0] + 40 * s + 4 * s * Math.cos(t * 39), hd[1] + 290 * s], elbow: [Q.sR[0] - 20 * s, Q.sR[1] + 440 * s], hand: { pose: 'flat', roll: 1.45, size: 0.86 } } });
 const sEArmUp = (Q, hd, s, t, k = 1) => { const up = sd => { const S = sd < 0 ? Q.sL : Q.sR, q = 7 * s * Math.sin(t * 41 + sd); return { w: [S[0] + sd * lerp(90, 330, k) * s + q, S[1] + lerp(560, -230, k) * s], elbow: [S[0] + sd * lerp(70, 400, k) * s, S[1] + lerp(300, 240, k) * s], hand: { pose: k > 0.4 ? 'open' : 'relaxed', roll: 0.05, size: 0.9 } }; }; return { L: up(-1), R: up(1) }; };
@@ -292,20 +297,21 @@ const sEArmCollar = (Q, hd, s, t) => ({ L: { w: [Q.sL[0] - 10 * s, Q.sL[1] + 780
 // partner, a dark shape against the hall. 20.0 (brass) the gun jerks; 20.454 the partner swings the door to: the warm
 // light narrows across their faces to a slit, the heavy door lands on its stop (20.86) and rebounds.
 function sEVaultCast(ctx, C, t, tm, Lt, o = {}) {
+    const at = (n, d) => (o.pos && o.pos[n]) || d;
     const B = sd => ssFearBreath(tm, sd, 2.4, 0.5), g = sEGap(t), jk = ssGasp(tm, 20.0, 0.05, 0.35), sl = ssGasp(tm, 20.86, 0.03, 0.4);
     const look = (dx) => ({ lookX: dx, lookY: -0.05 });
     // Elin, back left against the boxes
     { const b = B(61), d = ssDart(tm, 61, 0.1, 3.0);
-      sEVStand(ctx, C, -0.62, 4.25, sEP('elin'), { yaw: 0.25, lookX: 0.8 + d.x - 0.5 * (1 - g), lookY: d.y, fearBrow: 0.9, browUp: 0.6 + 0.3 * sl, wide: 0.5 + 0.4 * sl, breath: 0.4 + 0.5 * b.br, shoulders: 0.5 + 0.3 * sl }, Lt, tm, (Q, hd, s) => sEArmMouth(Q, hd, s, tm), { yaw: 0.2, trousers: '#5a3a22' }); }
+      sEVStand(ctx, C, ...at('elin', [-0.62, 4.25]), sEP('elin'), { yaw: 0.25, lookX: 0.8 + d.x - 0.5 * (1 - g), lookY: d.y, fearBrow: 0.9, browUp: 0.6 + 0.3 * sl, wide: 0.5 + 0.4 * sl, breath: 0.4 + 0.5 * b.br, shoulders: 0.5 + 0.3 * sl }, Lt, tm, (Q, hd, s) => sEArmMouth(Q, hd, s, tm), { yaw: 0.2, trousers: '#5a3a22' }); }
     // Sven, right, by the boxes
     { const b = B(47);
-      sEVStand(ctx, C, 1.8, 4.25, sEP('sven'), { yaw: -0.35, lookX: -0.6, lookY: 0.05, fearBrow: 0.7, browUp: 0.6 + 0.3 * jk, wide: 0.4 + 0.4 * jk, jaw: 0.06 + 0.1 * jk, breath: 0.4 + 0.5 * b.br, shoulders: 0.5 + 0.3 * jk }, Lt, tm, (Q, hd, s) => sEArmUp(Q, hd, s, tm, 0.55 + 0.2 * jk), { yaw: -0.3 }); }
+      sEVStand(ctx, C, ...at('sven', [1.8, 4.25]), sEP('sven'), { yaw: -0.35, lookX: -0.6, lookY: 0.05, fearBrow: 0.7, browUp: 0.6 + 0.3 * jk, wide: 0.4 + 0.4 * jk, jaw: 0.06 + 0.1 * jk, breath: 0.4 + 0.5 * b.br, shoulders: 0.5 + 0.3 * jk }, Lt, tm, (Q, hd, s) => sEArmUp(Q, hd, s, tm, 0.55 + 0.2 * jk), { yaw: -0.3 }); }
     // Maj, right, nearer
     { const b = B(53);
-      sEVStand(ctx, C, 1.38, 3.7, sEP('maj'), { yaw: -0.4, lookX: -0.7 + 0.3 * (1 - g), lookY: 0.05, fearBrow: 0.9, browIn: 0.6, browUp: 0.5 + 0.3 * sl, wide: 0.3 + 0.4 * sl, press: 0.3, lipQ: 0.5, breath: 0.4 + 0.5 * b.br, shoulders: 0.6 }, Lt, tm, (Q, hd, s) => sEArmCollar(Q, hd, s, tm), { yaw: -0.35, skirt: '#4a3a2a' }); }
+      sEVStand(ctx, C, ...at('maj', [1.38, 3.7]), sEP('maj'), { yaw: -0.4, lookX: -0.7 + 0.3 * (1 - g), lookY: 0.05, fearBrow: 0.9, browIn: 0.6, browUp: 0.5 + 0.3 * sl, wide: 0.3 + 0.4 * sl, press: 0.3, lipQ: 0.5, breath: 0.4 + 0.5 * b.br, shoulders: 0.6 }, Lt, tm, (Q, hd, s) => sEArmCollar(Q, hd, s, tm), { yaw: -0.35, skirt: '#4a3a2a' }); }
     // Karin, centre, in front of the door's lower half
     { const F = sAKarinFear(tm, { seed: 37, rate: 2.6, sh: 0.5, lipQ: 0.6 });
-      sEVStand(ctx, C, 0.02, 3.0, sEP('karin'), sAMerge(F.e, { yaw: lerp(0.55, -0.35, smooth(span(tm, 20.5, 20.75))), lookX: lerp(0.7, -0.6, smooth(span(tm, 20.48, 20.7))) + F.dart[0], lookY: 0.05 + F.dart[1], wide: 0.5 + 0.4 * sl, browUp: 0.5 + 0.4 * sl, shoulders: F.e.shoulders + 0.3 * sl }), Lt, tm, (Q, hd, s) => sEArmClasp(Q, hd, s, tm, 0.3, sEP('karin'), Lt), { yaw: 0.1, skirt: '#6e1f2c' }); }
+      sEVStand(ctx, C, ...at('karin', [0.02, 3.0]), sEP('karin'), sAMerge(F.e, { yaw: lerp(0.55, -0.35, smooth(span(tm, 20.5, 20.75))), lookX: lerp(0.7, -0.6, smooth(span(tm, 20.48, 20.7))) + F.dart[0], lookY: 0.05 + F.dart[1], wide: 0.5 + 0.4 * sl, browUp: 0.5 + 0.4 * sl, shoulders: F.e.shoulders + 0.3 * sl }), Lt, tm, (Q, hd, s) => sEArmClasp(Q, hd, s, tm, 0.3, sEP('karin'), Lt), { yaw: 0.1, skirt: '#6e1f2c' }); }
 }
 shot2(SE_T.e, SE_T.f, (ctx, lt, t) => {
     const hh = ssHand(t, 3, 191), z = easeInOut(clamp(lt / 1.364), 2), sl = ssGasp(t, 20.86, 0.02, 0.25);
@@ -314,7 +320,7 @@ shot2(SE_T.e, SE_T.f, (ctx, lt, t) => {
         // the partner outside in the hall light: a dark shape, his arm out to the door's edge as he swings it to
         const P = ssV3Cast('partner', t), Lb = { x: 0.1, key: '#5a4a44', amb: '#1a120e', rim: '#fff0cc', rimK: 3.0, k: 0.4 }, push = smooth(span(t, 20.4, 20.8));
         const fo = { bodyYaw: -0.35, weight: 0.3, hem: CV2_BODY.manFull.hip[1] + 160, legs: { L: { th: 0.05, kn: 0.1, ab: 0.06, fd: -0.4 }, R: { th: -0.1, kn: 0.2, ab: 0.04, fa: 0.06, fd: 0.4 } }, ex: { yaw: -0.3, lookX: -0.4, browDown: 0.4 } };
-        const Q = sDFigAt(C, lerp(0.95, 0.55, push), 6.1, P, fo), s = Q.s, de = cvP(C, SS_VAULT.door.x - SS_VAULT.door.r + 2 * SS_VAULT.door.r * Math.cos(sEDoor(t)) * 0.95, 1.1, SS_VAULT.ZB + 2 * SS_VAULT.door.r * Math.sin(sEDoor(t)) * 0.95);
+        const Q = sDFigAt(C, lerp(0.95, 0.55, push), 6.1, P, fo), s = Q.s, de = cvP(C, SS_VAULT.door.x - SS_VAULT.door.r + 2 * SS_VAULT.door.r * Math.cos(sEDoor(t)) * 0.84, 1.1, SS_VAULT.ZB + 0.1 + 2 * SS_VAULT.door.r * Math.sin(sEDoor(t)) * 0.84);   // on the door's outer face, behind its edge
         fo.arms = { L: { w: [lerp(Q.sL[0] - 30 * s, de[0], push), lerp(Q.sL[1] + 780 * s, de[1], push)], elbow: [lerp(Q.sL[0] - 40 * s, Q.sL[0] - 200 * s, push), lerp(Q.sL[1] + 420 * s, Q.sL[1] + 330 * s, push)], hand: { pose: push > 0.4 ? 'flat' : 'relaxed', roll: 0.6 } }, R: { w: [Q.sR[0] + 20 * s, Q.sR[1] + 790 * s], elbow: [Q.sR[0] + 40 * s, Q.sR[1] + 420 * s], hand: { pose: 'relaxed', roll: 0.6 } } };
         sDDraw(c, Q, P, fo, Lb, t, { shA: 0.2 }); } });
     const Lt = { x: 0.35, key: '#ffd8b0', amb: '#1c2238', rim: '#ffcf98', rimK: 0.6 + 1.2 * V.g, k: 0.78 + 0.18 * V.g };
@@ -331,3 +337,89 @@ shot2(SE_T.e, SE_T.f, (ctx, lt, t) => {
       sEGunStand(ctx, C, -0.66, 2.5, P, LtG, t, { yaw: 0.45, aim: 0.6 + 0.12 * jk, rot: 0.1 + 0.1 * jk, dx: 30 * jk, dy: -25 * jk,
           ex: { yaw: 0.55, lookX: 0.8, lookY: 0.0, browDown: 0.85, browIn: 0.4, jaw: 0.22 * jk, teethOnly: 0.3, blink: hxBlink(t, 311, 3.1) * (1 - jk) } }); }
 }, { post: { grade: 'rgba(60,60,110,0.14)', vig: 1.0 }, name: 'E5 into the vault: the door swings to' });
+
+// a static layer rendered once and kept (E6's out-of-focus door, E7's frozen frame): fn draws at identity into a
+// W x H canvas; blur px is applied once. Every input is fixed, so the result is the same whichever frame asks first.
+const SE_CACHE = {};
+function sEStatic(key, px, fn) {
+    if (SE_CACHE[key]) return SE_CACHE[key];
+    const a = document.createElement('canvas'); a.width = W; a.height = H; const x = a.getContext('2d'); fn(x);
+    if (px > 0) { const b = document.createElement('canvas'); b.width = W; b.height = H; const y = b.getContext('2d'); y.filter = `blur(${px}px)`; y.drawImage(a, 0, 0); SE_CACHE[key] = b; return b; }
+    return (SE_CACHE[key] = a);
+}
+
+// ---------------------------------------------------------------- E6 · Karin, close (20.909 – 21.364)
+// The door is shut behind her (out of focus: the steel wheel, the last slit of hall light at its edge). Three-quarters
+// to the door, the right fist pressed to her lips and the left hand flat on her chest, both trembling; the breath short
+// and high; her eyes on the door (screen right), then back to him (screen left) just before the stop. A thin warm slit of the hall light
+// lies across the side of her face.
+// her hands as V2 left them in the hall (S09): the right a loose fist pressed to her lips, the left flat on her chest
+// below the collar, fingers together; both tremble (drawn after the face, in the arms' frames)
+function sEKarinHands(ctx, late, P, Lt, t, sh) {
+    const hand = (sd, pose, rot, roll, size, fan) => { const L = late[sd]; if (!L) return; ctx.save(); ctx.setTransform(L.M); const q = L.q;
+        cvHand2(ctx, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, rot, sd === 'L' ? -1 : 1, P.skin, Lt, { pose, roll, size, fan }); ctx.restore(); };
+    hand('L', SC_CHEST, 0.62 + 0.04 * sh * Math.sin(t * 31), 0.12, 0.84, -0.08);
+    hand('R', 'fist', Math.PI * 2 - 0.38 + 0.05 * sh * Math.sin(t * 37), 0.55, 0.86, 0);
+}
+function sEKarinClose(ctx, t, tm, fx, fy, s, o = {}) {
+    const P = sEP('karin'), F = sAKarinFear(tm, { seed: 37, rate: 2.9, sh: 0.7, lipQ: 0.8 });
+    // the head turned three-quarters to the door (screen right), the eyes on it; on 21.2 they snap back to him
+    const back = smooth(span(tm, 21.19, 21.28)), toDoor = smooth(span(tm, 20.96, 21.04)) * (1 - back);
+    const ex = sAMerge(F.e, { yaw: 0.26 - 0.2 * back, lookX: lerp(lerp(0.3, 0.9, toDoor), -0.7, back) + 0.4 * F.dart[0], lookY: 0.04 + F.dart[1], wide: 0.5 + 0.25 * back, browUp: 0.55 + 0.2 * back, fearBrow: 0.85, browIn: 0.55, tear: 0.25,
+        blink: o.still ? 0 : hxBlink(tm, 41, 2.2), roll: 0.03 });
+    if (o.still) ex.still = true;
+    const Lt = { x: 0.5, key: '#e6c6a6', amb: '#262c44', rim: '#ffcf98', rimK: 1.7, k: 0.82 };
+    const sh = o.still ? 0 : 1, late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
+    const trL = 4.5 * s * sh * Math.sin(tm * 43), trR = 4.5 * s * sh * Math.cos(tm * 39);
+    const arms = { L: { w: [fx - 140 * s + trL, fy + 470 * s], elbow: [fx - 185 * s, fy + 580 * s], hand: { pose: 'clasp' }, handFn: keep('L'), topLit: true },
+                   R: { w: [fx + 85 * s + trR, fy + 300 * s + trR * 0.5], elbow: [fx + 195 * s, fy + 580 * s], hand: { pose: 'fist' }, handFn: keep('R'), topLit: true } };
+    hvFace(ctx, fx, fy, s, P, ex, Lt, tm, { arms });
+    // the forearms' shadows on the blouse (white on white otherwise): a soft band along each forearm's shadow side
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.filter = `blur(${(7 * s).toFixed(1)}px)`; ctx.lineCap = 'round';
+    for (const [A, B, off] of [[arms.R.elbow, arms.R.w, -1], [arms.L.elbow, arms.L.w, -1]]) { const dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * off, ny = dx / l * off, o2 = 34 * s;
+        ctx.strokeStyle = 'rgba(120,112,140,0.55)'; ctx.lineWidth = 16 * s; ctx.beginPath(); ctx.moveTo(A[0] + nx * o2, A[1] + ny * o2 + 8 * s); ctx.lineTo(B[0] + nx * o2 * 0.6 + dx / l * -20 * s, B[1] + ny * o2 * 0.6 + 8 * s + dy / l * -20 * s); ctx.stroke(); }
+    ctx.restore();
+    sEKarinHands(ctx, late, P, Lt, tm, sh);
+    ssCatch(ctx, cvEyes(fx, fy, s, P, ex), s, '#ffe0b8', 0.5, { open: 1 - clamp(ex.blink || 0) });
+    return ex;
+}
+shot2(SE_T.f, SE_T.g, (ctx, lt, t) => {
+    const hh = ssHand(t, 2.5, 203), z = lerp(1.0, 1.035, easeInOut(clamp(lt / 0.455), 2));
+    // the door behind her, far out of focus (rendered once)
+    const bg = sEStatic('e6bg', 14, c => { const C = cvCam({ f: 2300, cx: 540, hy: 760, X: 0.62, Y: 1.45 }); C.near = 0.6; const V = sEVault(c, 21.05, C, {});
+        ssVaultFinish(c, 21.05, C, { amb: '#20283e', beaconK: 0, lamp: 0.55, lights: [] }); sEShaft(c, C, V, 0.25); });
+    ctx.save(); ctx.translate(540 + hh.x * 0.5, 900 + hh.y * 0.5); ctx.scale(1.06, 1.06); ctx.translate(-540, -900); ctx.drawImage(bg, 0, 0); ctx.restore();
+    ctx.save(); ctx.translate(540 + hh.x, 700 + hh.y); ctx.scale(z, z); ctx.translate(-540, -700);
+    sEKarinClose(ctx, t, t, 540, 560, 1.42);
+    // the slit of hall light across the side of her face (from the gap behind, screen right)
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(14px)'; ctx.fillStyle = lg(ctx, 600, 0, 720, 0, [[0, 'rgba(255,200,140,0)'], [0.45, 'rgba(255,200,140,0.22)'], [1, 'rgba(255,200,140,0)']]);
+    ctx.beginPath(); ctx.moveTo(640, 0); ctx.lineTo(740, 0); ctx.lineTo(700, 1920); ctx.lineTo(600, 1920); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.restore();
+}, { post: { grade: 'rgba(50,60,110,0.16)', vig: 1.1 }, name: 'E6 Karin: fist to her lips, eyes to the door' });
+
+// ---------------------------------------------------------------- E7 · the stop (21.364 – 21.818): held
+// The music stops; only the heartbeat. Total stillness: one held image, everything frozen at 21.3636. Low, past the
+// gunman's fist on the gun's grip (foreground, the leather cuff from the left), the four against the vault wall in
+// the cold light, the door shut behind them. The image breathes only with the two heartbeats (21.364, 21.528): a
+// small push and a darkening at the edges.
+const SE_TF = 21.3636;
+const SE_POS7 = { elin: [-0.35, 4.3], karin: [0.25, 3.05], sven: [0.95, 4.35], maj: [1.3, 3.5] };
+shot2(SE_T.g, SE_T.h, (ctx, lt, t) => {
+    const img = sEStatic('e7still', 0, c => {
+        const tF = SE_TF, C = cvCam({ f: 1400, cx: 540, hy: 940, X: 0.3, Y: 1.05 }); C.near = 0.6;
+        const V = sEVault(c, tF, C, {});
+        const Lt = { x: 0.35, key: '#e0d0c0', amb: '#1c2238', rim: '#ffcf98', rimK: 0.9, k: 0.78 };
+        sEVaultCast(c, C, tF, tF, Lt, { pos: SE_POS7 });
+        const fp = (X, Y, Z, r, cc, a) => { const p = cvP(C, X, Y, Z), s = C.f / Z; return { x: p[0], y: p[1], r: r * s, c: cc, a }; };
+        ssVaultFinish(c, tF, C, { amb: '#20283e', beaconK: 0, lamp: 0.55, lights: [fp(1.15, 1.1, 4.6, 1.2, '#ffd0a0', 0.3), fp(0.25, 1.65, 3.05, 0.45, '#ffd8b0', 0.25), fp(1.3, 1.55, 3.5, 0.45, '#ffd8b0', 0.22), fp(-0.35, 1.55, 4.3, 0.4, '#ffd8b0', 0.2)] });
+        sEShaft(c, C, V, 0.16);
+        // the gunman in the foreground, the gun on them, everything stopped (no blink, the mouth shut)
+        const P = ssV3Cast('gunman', tF), LtG = { x: 0.6, key: '#d8b898', amb: '#10141f', rim: '#c8d4f8', rimK: 1.3, k: 0.52 };
+        sEGunStand(c, C, -0.42, 2.15, P, LtG, tF, { yaw: 0.45, aim: 0.62, rot: 0.06, ex: { yaw: 0.5, lookX: 0.85, lookY: 0.02, browDown: 0.9, browIn: 0.45, jaw: 0.0, blink: 0, still: true } });
+    });
+    const hb = ssGasp(t, 21.3636, 0.02, 0.15) + 0.8 * ssGasp(t, 21.5284, 0.02, 0.15), z = 1 + 0.02 * smooth(clamp(lt / 0.4545)) + 0.014 * hb;
+    ctx.save(); ctx.translate(540, 820); ctx.scale(z, z); ctx.translate(-540, -820); ctx.drawImage(img, 0, 0); ctx.restore();
+    // the held breath: drained of colour, the edges closing in on each beat
+    ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = `rgba(128,128,128,${0.38 + 0.12 * hb})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+    ctx.save(); ctx.fillStyle = rg(ctx, 540, 820, 380, 1250, [[0, 'rgba(0,0,0,0)'], [1, `rgba(2,3,8,${0.25 + 0.3 * hb})`]]); ctx.fillRect(0, 0, W, H); ctx.restore();
+}, { post: { grade: 'rgba(40,50,100,0.16)', vig: 1.0 }, name: 'E7 the stop: held, the heartbeat' });

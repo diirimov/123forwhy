@@ -376,31 +376,33 @@ function sIDoorAjar(t) { return lerp(0.42, 1.52, easeInOut(clamp((t - sI_DOOR.t0
 function sIDoorK(t) { return smooth(span(t, sI_DOOR.t0 + 0.02, sI_DOOR.t0 + 0.42)); }
 // a police officer of 1973 (navy uniform jacket, light-blue shirt, dark tie, dark trousers): a crowd identity made over
 const sI_POL = {};
-function sIPoliceP(seed) { return sI_POL[seed] || (sI_POL[seed] = ssPerson70(seed, { female: false, over: { top: 'blazer', blazer: '#222a3c', shirtCol: '#a8c0d8', tie: '#141a26', legs: '#1c2232', shoeCol: '#0e0c0c', glasses: undefined, hair: 'crop', hairCol: '#3a2a1e' } })); }
+function sIPoliceP(seed) { return sI_POL[seed] || (sI_POL[seed] = ssPerson70(seed, { female: false, over: { top: 'blazer', blazer: '#222a3c', shirtCol: '#a8c0d8', tie: '#141a26', legs: '#1c2232', shoeCol: '#0e0c0c', glasses: undefined, hair: 'crop', hairCol: '#3a2a1e', sideburns: 0 } })); }
 // headgear drawn over a face at (fx, fy, s): 'helmet' (a riot helmet with a gas mask: round eyepieces, a filter canister
 // on the snout, straps) or 'cap' (a peaked uniform cap with a badge); yaw turns it with the face
 function sIHeadgear(c, fx, fy, s, kind, o = {}) {
-    const yaw = o.yaw || 0, dk = o.dark ?? '#141a26', mid = o.mid ?? '#2a3246', hi = o.hi ?? '#5a6478', sil = !!o.sil;
+    // face units: the eye line is y 0, the crown about -250, the chin about +215, the temples about +-150
+    const yaw = o.yaw || 0, dk = o.dark ?? '#141a26', mid = o.mid ?? '#2a3246', hi = o.hi ?? '#5a6478', sil = !!o.sil, X = k => yaw * k;
     c.save(); c.translate(fx, fy); c.scale(s, s);
     if (kind === 'helmet') {
-        // the mask: rubber face piece over the face, eyepieces, the canister
-        c.fillStyle = sil ? dk : '#2a2c30'; c.beginPath(); c.ellipse(yaw * 30, 40, 112, 150, 0, 0, TAU); c.fill();
-        for (const sd of [-1, 1]) { const ex = yaw * 40 + sd * 44 * (1 - Math.abs(yaw) * 0.4); c.fillStyle = sil ? mid : '#4a4e56'; c.beginPath(); c.arc(ex, 2, 34, 0, TAU); c.fill();
-            c.fillStyle = o.glint ? `rgba(230,240,255,${o.glint})` : (sil ? dk : '#1a2030'); c.beginPath(); c.arc(ex, 2, 25, 0, TAU); c.fill();
-            if (!sil) { c.fillStyle = 'rgba(220,235,255,0.5)'; c.beginPath(); c.ellipse(ex - 8, -6, 8, 5, -0.5, 0, TAU); c.fill(); } }
-        c.fillStyle = sil ? dk : '#3a3e46'; c.beginPath(); c.roundRect(yaw * 55 - 34, 96, 68, 82, 14); c.fill(); c.fillStyle = sil ? mid : '#5a5e66'; c.beginPath(); c.ellipse(yaw * 55, 178, 36, 14, 0, 0, TAU); c.fill();
-        // the helmet: a dome with a rim, a visor ridge
-        c.fillStyle = sil ? dk : mid; c.beginPath(); c.ellipse(yaw * 18, -84, 132, 118, 0, Math.PI, TAU); c.lineTo(132 + yaw * 18, -40); c.quadraticCurveTo(yaw * 18, -20, -132 + yaw * 18, -40); c.closePath(); c.fill();
-        c.fillStyle = sil ? mid : hi; c.beginPath(); c.ellipse(yaw * 18, -52, 146, 26, 0, 0, TAU); c.fill(); c.fillStyle = sil ? dk : '#1a2030'; c.beginPath(); c.ellipse(yaw * 18, -46, 140, 18, 0, 0, Math.PI); c.fill();
-        c.strokeStyle = sil ? dk : '#16181e'; c.lineWidth = 14; for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 104 + yaw * 20, -40); c.quadraticCurveTo(sd * 118, 60, sd * 70, 130); c.stroke(); }
+        // the gas mask: a black rubber face piece from the brow to under the chin, two round eyepieces, the canister
+        c.fillStyle = sil ? dk : '#24262a'; c.beginPath(); c.ellipse(X(40), 50, 150, 196, 0, 0, TAU); c.fill();
+        for (const sd of [-1, 1]) { const ex = X(55) + sd * 64 * (1 - Math.abs(yaw) * 0.35); c.fillStyle = sil ? dk : '#4a4e56'; c.beginPath(); c.arc(ex, 4, 48, 0, TAU); c.fill();
+            if (!sil) { c.fillStyle = '#141820'; c.beginPath(); c.arc(ex, 4, 36, 0, TAU); c.fill(); c.fillStyle = 'rgba(220,235,255,0.45)'; c.beginPath(); c.ellipse(ex - 12, -8, 11, 7, -0.5, 0, TAU); c.fill(); } }
+        c.fillStyle = sil ? dk : '#383c44'; c.beginPath(); c.roundRect(X(75) - 50, 150, 100, 118, 22); c.fill(); c.fillStyle = sil ? dk : '#5a5e66'; c.beginPath(); c.ellipse(X(75), 268, 52, 18, 0, 0, TAU); c.fill();
+        if (!sil) { c.strokeStyle = 'rgba(255,255,255,0.12)'; c.lineWidth = 6; for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(X(75) - 44, 176 + k * 22); c.lineTo(X(75) + 44, 176 + k * 22); c.stroke(); } }
+        // the helmet: a dome over the crown, a brim; its strap down past the mask
+        c.fillStyle = sil ? dk : mid; c.beginPath(); c.ellipse(X(20), -118, 192, 196, 0, Math.PI, TAU); c.closePath(); c.fill();
+        if (!sil) { c.fillStyle = 'rgba(255,255,255,0.14)'; c.beginPath(); c.ellipse(X(20) - 60, -210, 70, 40, -0.4, 0, TAU); c.fill(); }
+        c.fillStyle = sil ? dk : hi; c.beginPath(); c.ellipse(X(24), -116, 212, 34, 0, 0, TAU); c.fill();
+        c.strokeStyle = sil ? dk : '#16181e'; c.lineWidth = 16; for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 168 + X(20), -110); c.quadraticCurveTo(sd * 172 + X(30), 40, sd * 112 + X(40), 190); c.stroke(); }
     } else {
-        // the cap: a navy crown, a band, a black peak; the badge
-        c.fillStyle = mid; c.beginPath(); c.moveTo(-128 + yaw * 14, -78); c.quadraticCurveTo(-150 + yaw * 20, -170, yaw * 30, -186); c.quadraticCurveTo(150 + yaw * 40, -170, 128 + yaw * 14, -78); c.closePath(); c.fill();
-        c.fillStyle = dk; c.beginPath(); c.roundRect(-116 + yaw * 14, -100, 232, 34, 6); c.fill();
-        c.fillStyle = '#0a0c10'; c.beginPath(); c.moveTo(-104 + yaw * 30, -70); c.quadraticCurveTo(yaw * 40, -40, 104 + yaw * 30, -70); c.quadraticCurveTo(yaw * 40, -54, -104 + yaw * 30, -70); c.fill();
-        c.fillStyle = 'rgba(255,255,255,0.18)'; c.beginPath(); c.ellipse(-30 + yaw * 30, -60, 50, 6, 0, 0, TAU); c.fill();
-        c.fillStyle = '#d8b850'; c.beginPath(); c.arc(yaw * 26, -112, 15, 0, TAU); c.fill(); c.fillStyle = '#8a6a20'; c.beginPath(); c.arc(yaw * 26, -112, 7, 0, TAU); c.fill();
-        c.fillStyle = 'rgba(255,255,255,0.1)'; c.beginPath(); c.ellipse(-50 + yaw * 20, -150, 50, 18, -0.2, 0, TAU); c.fill();
+        // the peaked cap: a navy crown flaring over a band, a black peak, the gilt badge
+        c.fillStyle = mid; c.beginPath(); c.moveTo(-158 + X(14), -112); c.quadraticCurveTo(-200 + X(20), -280, X(30), -300); c.quadraticCurveTo(200 + X(40), -280, 158 + X(14), -112); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(255,255,255,0.1)'; c.beginPath(); c.ellipse(-60 + X(20), -250, 80, 26, -0.15, 0, TAU); c.fill();
+        c.fillStyle = dk; c.beginPath(); c.roundRect(-160 + X(14), -158, 320, 54, 8); c.fill();
+        c.fillStyle = '#0a0c10'; c.beginPath(); c.moveTo(-150 + X(34), -108); c.quadraticCurveTo(X(44), -60, 150 + X(34), -108); c.quadraticCurveTo(X(44), -88, -150 + X(34), -108); c.fill();
+        c.fillStyle = 'rgba(255,255,255,0.2)'; c.beginPath(); c.ellipse(-40 + X(34), -92, 70, 7, 0, 0, TAU); c.fill();
+        c.fillStyle = '#d8b850'; c.beginPath(); c.arc(X(30), -196, 22, 0, TAU); c.fill(); c.fillStyle = '#8a6a20'; c.beginPath(); c.arc(X(30), -196, 10, 0, TAU); c.fill();
     }
     c.restore();
 }
@@ -413,7 +415,7 @@ function sISil(ctx, key, draw, colr, a = 1, o = {}) {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; if (o.blur) ctx.filter = `blur(${o.blur}px)`; ctx.drawImage(L, 0, 0); ctx.restore();
 }
 function sI_C4(t) { const k = easeInOut(clamp((t - 48.1818) / 0.91), 2), hit = Math.exp(-Math.max(0, t - sI_DOOR.t0) / 0.25);
-    return cvCam({ f: lerp(1290, 1350, k), cx: 540 + 3 * hit * noise1(t * 30, 2), hy: 1000 + 3 * hit * noise1(t * 33, 4), X: 0.45, Y: 0.62 }); }
+    return cvCam({ f: lerp(1690, 1760, k), cx: 540 + 3 * hit * noise1(t * 30, 2), hy: 940 + 3 * hit * noise1(t * 33, 4), X: 0.45, Y: 0.62 }); }
 shot2(48.1818, 49.0909, (ctx, lt, t) => {
     const C = sI_C4(t); C.near = 0.45; const ajar = sIDoorAjar(t), K = sIDoorK(t), V = SS_VAULT, D = V.door;
     const dc = cvP(C, D.x, D.y, V.ZB), R = C.f * D.r / V.ZB;
@@ -429,10 +431,14 @@ shot2(48.1818, 49.0909, (ctx, lt, t) => {
       ctx.fillStyle = 'rgba(255,255,255,0.9)'; const d0 = q(0.15, 2.1, 8.5), d1 = q(1.05, 0, 8.5); ctx.fillRect(d0[0], d0[1], d1[0] - d0[0], d1[1] - d0[1]);
       ctx.fillStyle = 'rgba(90,100,120,0.4)'; const f0 = q(-1.2, 0, 8.5); ctx.beginPath(); ctx.moveTo(f0[0], f0[1]); ctx.lineTo(w1[0] + 200, f0[1]); ctx.lineTo(dc[0] + R, dc[1] + R); ctx.lineTo(dc[0] - R, dc[1] + R); ctx.fill();
       ctx.globalAlpha = 1; }
+    // gas pouring out of the hall through the opening, lit from behind
+    { const puffs = [], r = rngFrom(3141); for (let i = 0; i < 26; i++) { const t0 = sI_DOOR.t0 + r() * 0.9, a = t - t0; if (a < 0) continue; const X = 0.45 + (r() - 0.5) * 1.6, Y = 0.2 + r() * 1.6;
+          puffs.push({ X: X + (r() - 0.5) * a * 0.5, Y: Y + a * 0.1, Z: 6.2 - a * 1.4, R: 0.25 + 0.35 * a + 0.2 * r(), a: 0.2 * clamp(a / 0.2) * K, k: i % 3, rot: r() * TAU + a * 0.4 }); }
+      sIGasDraw(ctx, C, puffs, 4.8, 12, 'hall', { lights: [{ x: dc[0], y: dc[1], r: R * 1.6, c: '#ffffff', a: 1 }], amb: '#9aa4b8', blur: 2 }); }
     // the officers: masked silhouettes walking in (from 48.5), a torch beam from the first
-    const pol = [{ seed: 911, X0: 0.25, Z0: 8.0, t0: 48.42, v: 1.5, ph: 0.1, head: 0.04 }, { seed: 927, X0: 1.05, Z0: 8.4, t0: 48.5, v: 1.45, ph: 0.55, head: 0.1 }];
+    const pol = [{ seed: 911, X0: 0.3, Z0: 7.3, t0: 48.42, v: 1.4, ph: 0.1, head: 0.04 }, { seed: 927, X0: 0.95, Z0: 7.8, t0: 48.5, v: 1.35, ph: 0.3, head: 0.04 }];
     for (let i = pol.length - 1; i >= 0; i--) { const o = pol[i]; if (t < o.t0) continue; const P = sIPoliceP(o.seed), out = {};
-        const Z = sBWalkZ(Object.assign({ v: o.v, t0: o.t0, Z0: o.Z0, head: o.head }, {}), t), haze = clamp((Z - 6.2) / 2.4);
+        const Z = sBWalkZ(Object.assign({ v: o.v, t0: o.t0, Z0: o.Z0, head: o.head }, {}), t), haze = clamp((Z - 6.4) / 3.2);
         sISil(ctx, 'pol' + i, c => { const Wk = sBWalk(c, C, P, { x: 0, key: '#ffffff', amb: '#202430', rim: '#ffffff', rimK: 0, k: 0.5 }, t, { X0: o.X0, Z0: o.Z0, t0: o.t0, v: o.v, head: o.head, cad: 1.0, ph: o.ph, shadow: 0,
                 arms: W_ => { W_.fo.out = out; if (i === 0) return { R: { w: [W_.sockets.R[0] + 40 * W_.s, W_.sockets.R[1] + 520 * W_.s], elbow: [W_.sockets.R[0] + 70 * W_.s, W_.sockets.R[1] + 300 * W_.s], hand: { pose: 'fist', roll: 0.2, size: 0.9 } } }; } });
               if (out.eye) sIHeadgear(c, out.eye[0], out.eye[1] + 8 * out.s, out.s * 1.02, 'helmet', { sil: true }); },
@@ -443,10 +449,6 @@ shot2(48.1818, 49.0909, (ctx, lt, t) => {
             ctx.save(); ctx.globalCompositeOperation = 'screen'; const L = 900; ctx.fillStyle = lg(ctx, hx, hy, hx + Math.cos(ang) * L, hy + Math.sin(ang) * L, [[0, 'rgba(255,250,235,0.55)'], [1, 'rgba(255,250,235,0)']]);
             ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + Math.cos(ang - 0.14) * L, hy + Math.sin(ang - 0.14) * L); ctx.lineTo(hx + Math.cos(ang + 0.14) * L, hy + Math.sin(ang + 0.14) * L); ctx.fill(); ctx.restore();
             glow(ctx, hx, hy, 60 * out.s * 4, '#fff6e0', 0.8 * (1 - haze * 0.5)); } }
-    // gas pouring out of the hall through the opening, lit from behind
-    { const puffs = [], r = rngFrom(3141); for (let i = 0; i < 26; i++) { const t0 = sI_DOOR.t0 + r() * 0.9, a = t - t0; if (a < 0) continue; const X = 0.45 + (r() - 0.5) * 1.6, Y = 0.2 + r() * 1.6;
-          puffs.push({ X: X + (r() - 0.5) * a * 0.5, Y: Y + a * 0.1, Z: 6.2 - a * 1.4, R: 0.25 + 0.35 * a + 0.2 * r(), a: 0.35 * clamp(a / 0.2) * K, k: i % 3, rot: r() * TAU + a * 0.4 }); }
-      sIGasDraw(ctx, C, puffs, 4.8, 12, 'hall', { lights: [{ x: dc[0], y: dc[1], r: R * 1.6, c: '#ffffff', a: 1 }], amb: '#9aa4b8', blur: 2 }); }
     ssVaultDoor(ctx, t, C, { ajar }, 0.2, (c, X, Y, Z, k = 1) => mix(mix(c, '#04060c', 0.35), '#c8d2e8', 0.3 * K));
     ctx.restore();
     // ---- the light flooding into the vault: a bright pool on the floor from the door toward us, the robbers' shadows
@@ -454,31 +456,270 @@ shot2(48.1818, 49.0909, (ctx, lt, t) => {
         ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 0, A[0][1], 0, A[2][1], [[0, `rgba(235,242,255,${0.75 * K})`], [0.35, `rgba(220,230,250,${0.4 * K})`], [1, 'rgba(220,230,250,0)']]);
         ctx.beginPath(); A.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore();
         // the long shadows: from each robber's feet away from the opening's centre
-        ctx.save(); ctx.filter = 'blur(10px)'; for (const [X, Z] of [[-0.42, 3.3], [1.32, 3.3]]) { const dX = (X - D.x) / (V.ZB - Z), z1 = 0.8, X1 = X + dX * (Z - z1);
+        ctx.save(); ctx.filter = 'blur(10px)'; for (const [X, Z] of [[-0.25, 3.3], [1.15, 3.3]]) { const dX = (X - D.x) / (V.ZB - Z), z1 = 0.8, X1 = X + dX * (Z - z1);
             const p = [q(X - 0.22, Z), q(X + 0.22, Z), q(X1 + 0.75, z1), q(X1 - 0.75, z1)]; ctx.fillStyle = lg(ctx, 0, p[0][1], 0, p[2][1], [[0, `rgba(6,8,14,${0.7 * K})`], [1, `rgba(6,8,14,${0.25 * K})`]]);
             ctx.beginPath(); p.forEach((pp, i) => i ? ctx.lineTo(pp[0], pp[1]) : ctx.moveTo(pp[0], pp[1])); ctx.closePath(); ctx.fill(); } ctx.restore(); }
     // ---- the gas in the room (far layer), lit by the opening
-    const puffs = sIGasPuffs(t, { fogK: 1 }), gasLt = [{ x: dc[0], y: dc[1], r: R * (1.4 + 2.2 * K), c: '#ffffff', a: 0.35 + 0.65 * K }, sIL(C, -0.35, 2.2, 2.85, 1.1, '#ffffff', 0.7), sIL(C, 0.62, 2.2, 3.45, 1.1, '#ffffff', 0.7), sIL(C, ...V.lamp, 1.4, '#ffd6a8', 0.5)];
-    sIGasDraw(ctx, C, puffs, 3.4, 9, 'far', { lights: gasLt, amb: col(mix('#4a5264', '#6c7486', K)), blur: 2, k: 0.4 * (window.sIGK ?? 1) });
+    const puffs = sIGasPuffs(t, { fogK: 0.55 }), gasLt = [{ x: dc[0], y: dc[1], r: R * (1.2 + 1.0 * K), c: '#ffffff', a: 0.1 + 0.7 * K }, sIL(C, -0.35, 2.2, 2.85, 1.1, '#ffffff', 0.7), sIL(C, 0.62, 2.2, 3.45, 1.1, '#ffffff', 0.7), sIL(C, ...V.lamp, 1.4, '#ffd6a8', 0.5)];
+    sIGasDraw(ctx, C, puffs, 3.4, 9, 'far', { lights: gasLt, amb: col(mix('#4a5264', '#6c7486', K)), blur: 2, k: 0.2 * (window.sIGK ?? 1) });
     // ---- the robbers, hands up, either side of the opening: backlit, their heads turning to the light, squinting
     const turn = smooth(span(t, sI_DOOR.t0 + 0.08, sI_DOOR.t0 + 0.32));
-    for (const [who, X, sd, seed] of [['gunmanShirt', -0.42, 1, 131], ['partner', 1.32, -1, 147]]) {
+    for (const [who, X, sd, seed] of [['gunmanShirt', -0.25, 1, 131], ['partner', 1.15, -1, 147]]) {
         const P = ssV3Cast(who, t), G = sIGasFace(t, seed, 0.75, { from: 48.1 }), sq = 0.65 * K;
         const Lt = { x: sd * 0.5, key: '#eef2ff', amb: '#0c0e16', rim: '#f6f8ff', rimK: 2.6, k: 0.6 };
-        let ex = sAMerge({ yaw: sd * (0.08 + 0.32 * turn), pitch: 0.04, lookX: sd * (0.15 + 0.6 * turn), lookY: 0.05, browIn: 0.3, browUp: 0.25 * (1 - turn), wide: 0.25 * (1 - turn), shoulders: 0.35, blink: 0 }, G.c > 0.05 ? G.ex : {});
+        let ex = sAMerge({ yaw: sd * (0.08 + (sd > 0 ? 0.32 : 0.42) * turn), pitch: sd > 0 ? 0.04 : -0.03 - 0.05 * turn, lookX: sd * (0.15 + 0.6 * turn), lookY: 0.05, browIn: 0.3, browUp: 0.25 * (1 - turn), wide: 0.25 * (1 - turn), shoulders: 0.35, blink: 0 }, G.c > 0.05 ? G.ex : {});
         ex.squint = Math.max(ex.squint || 0, sq); ex.closed = Math.max(ex.closed || 0, 0.25 * sq);
         sALit(ctx, 'iR4' + who, c => sBStand(c, C, X, 3.3, P, Lt, t, { yaw: sd * 0.22, weight: 0.3 * sd, ex,
-            arms: (sL, sR, sF) => { const tr = 8 * G.c * sF; return { L: { w: [sL[0] + 30 * sF, sL[1] - 290 * sF + tr], elbow: [sL[0] - 220 * sF, sL[1] + 70 * sF + tr], hand: { pose: 'open', roll: 0.3, size: 0.9 } },
-                                                                 R: { w: [sR[0] - 30 * sF, sR[1] - 290 * sF + tr], elbow: [sR[0] + 220 * sF, sR[1] + 70 * sF + tr], hand: { pose: 'open', roll: 0.3, size: 0.9 } } }; } }),
+            arms: (sL, sR, sF) => { const tr = 8 * G.c * sF, lo = sd < 0 ? 70 * sF : 0; return { L: { w: [sL[0] - 120 * sF, sL[1] - 560 * sF + tr + lo * 1.4], elbow: [sL[0] - 210 * sF, sL[1] - 170 * sF + tr], hand: { pose: 'open', roll: 0.25, size: 0.9 } },
+                                                                 R: { w: [sR[0] + 120 * sF, sR[1] - 560 * sF + tr + lo * 0.6], elbow: [sR[0] + 210 * sF, sR[1] - 170 * sF + tr + lo * 0.5], hand: { pose: 'open', roll: 0.25, size: 0.9 } } }; } }),
             { shade: [col(mix('#3a4058', '#1a1e2c', K)), [sIL(C, ...V.lamp, 1.6, '#ffc890', 0.35 * (1 - K) + 0.12), sIL(C, X - sd * 0.6, 1.5, 1.0, 1.2, '#8090b0', 0.25)]],
               rims: [{ dx: sd * Math.round(3 + 6 * K), dy: -2, c: '#f6f8ff', a: 0.35 + 0.6 * K, blur: 2 + 3 * K }, { dx: sd * 2, dy: 0, c: '#ffffff', a: 0.5 * K, blur: 1 }] }); }
     // ---- light beams spreading from the opening through the gas, the mid and near gas, the bloom
     { ctx.save(); ctx.globalCompositeOperation = 'screen'; const rr = rngFrom(271);
-      for (let i = 0; i < 9; i++) { const ang = Math.PI / 2 + (rr() - 0.5) * 2.6, wd = 0.04 + rr() * 0.08, L = 900 + rr() * 900, a = (0.06 + 0.08 * rr()) * K * (0.8 + 0.2 * Math.sin(t * 2 + i));
+      for (let i = 0; i < 9; i++) { const ang = Math.PI / 2 + (rr() - 0.5) * 2.6, wd = 0.03 + rr() * 0.06, L = 900 + rr() * 900, a = (0.03 + 0.05 * rr()) * K * (0.8 + 0.2 * Math.sin(t * 2 + i));
           ctx.fillStyle = lg(ctx, dc[0], dc[1], dc[0] + Math.cos(ang) * L, dc[1] + Math.sin(ang) * L, [[0, `rgba(240,245,255,${a})`], [1, 'rgba(240,245,255,0)']]);
           ctx.beginPath(); ctx.moveTo(dc[0] + Math.cos(ang + Math.PI / 2) * R * 0.5, dc[1] + Math.sin(ang + Math.PI / 2) * R * 0.5); ctx.lineTo(dc[0] + Math.cos(ang - wd) * L, dc[1] + Math.sin(ang - wd) * L); ctx.lineTo(dc[0] + Math.cos(ang + wd) * L, dc[1] + Math.sin(ang + wd) * L); ctx.lineTo(dc[0] - Math.cos(ang + Math.PI / 2) * R * 0.5, dc[1] - Math.sin(ang + Math.PI / 2) * R * 0.5); ctx.fill(); }
       ctx.restore(); }
-    sIGasDraw(ctx, C, puffs.filter(p => p.Y > 1.3 || p.Z > 2.2), 1.2, 3.4, 'mid', { lights: gasLt, amb: col(mix('#4a5264', '#6c7486', K)), blur: 1.5, k: 0.3 * (window.sIGK ?? 1) });
-    sAVaultFinish(ctx, t, C, { amb: col(mix('#262d4c', '#6a7290', K * 0.5)), beaconK: 0.4 * (1 - K), lights: [{ x: dc[0], y: dc[1], r: R * (1.5 + 2.5 * K), c: '#f4f8ff', a: 0.8 * K }, { x: dc[0], y: dc[1] + R * 2.2, r: R * 2.6, c: '#e8eeff', a: 0.4 * K }] });
+    sAVaultFinish(ctx, t, C, { amb: col(mix('#262d4c', '#6a7290', K * 0.5)), beaconK: 0.4 * (1 - K), lights: [{ x: dc[0], y: dc[1], r: R * 1.5, c: '#f4f8ff', a: 0.5 * K }, { x: dc[0], y: dc[1] + R * 2.2, r: R * 2.0, c: '#e8eeff', a: 0.25 * K }] });
     glow(ctx, dc[0], dc[1], R * (1.3 + 0.5 * K), '#ffffff', 0.08 + 0.22 * K, 'screen');
 }, { post: { grade: 'rgba(140,155,190,0.14)', vig: 0.95 }, name: 'I4 the vault door opens: light floods in, masked police come through' });
+// ============================================================================ I5 · out into the daylight (49.091 – 50.364)
+// HARD CUT on the brass (49.091), on a flashbulb: the warm late-afternoon light of Norrmalmstorg. Karin comes out of the
+// bank toward the lens (the camera backs away in front of her), a grey blanket round her shoulders, an officer's hand
+// on her shoulder; Elin behind her in the leather jacket; she squints and flinches at each flash (the brass 3+3+2:
+// 49.091, 49.441, 49.773, 50.000). Behind them: the arched entrance of KREDITBANKEN, officers in caps, the crowd behind
+// the barrier, a police car, photographers (all out of focus: a long lens on her face).
+// the flashbulbs: [time, strength, side (-1 left of the lens .. 1 right)]
+const sI_POPS = [[49.091, 1.0, -0.4], [49.441, 0.7, 0.6], [49.773, 0.75, -0.6], [50.0, 0.5, 0.45], [50.364, 1.0, 0.0], [50.682, 0.85, -0.3], [50.909, 0.6, 0.5], [51.364, 0.5, -0.6], [51.818, 0.45, 0.5]];
+function sIPop(t, t0, a) { const d = t - t0; return d < 0 ? 0 : d < 0.015 ? a * d / 0.015 : a * Math.exp(-(d - 0.015) / 0.11); }
+function sIFlash(t) { let a = 0, x = 0, last = -9; for (const [t0, k, sd] of sI_POPS) { const p = sIPop(t, t0, k); a += p; x += p * sd; if (t >= t0) last = t0; } return { a, x: a > 0.001 ? x / a : 0, last }; }
+// the flinch at a flash: the eyes shut hard for ~0.15 s, the head turns away and drops a little
+function sIFlinch(t, seed = 1) { const F = sIFlash(t), d = t - F.last; if (d < 0 || d > 0.6) return { k: 0, sd: 0 };
+    const pop = sI_POPS.find(p => p[0] === F.last), k = (pop ? pop[1] : 0.5) * (d < 0.03 ? d / 0.03 : Math.exp(-(d - 0.03) / (0.16 + 0.04 * hash(seed)))); return { k, sd: pop ? pop[2] : 0 }; }
+// a photographer of the day: a crowd identity with a camera raised to the eye (a black 1970s SLR body, a lens, a
+// flash gun on top), drawn through sBStand; o.pop: the flash's brightness now
+function sIPhotog(c, C, X, Z, P, Lt, t, o = {}) {
+    const sd = o.sd ?? 1, out = {};
+    sBStand(c, C, X, Z, P, Lt, t, { yaw: -sd * (o.yaw ?? 0.35), ex: { lookX: -sd * 0.3, yaw: -sd * 0.3, closed: 0.6, blink: 0 },
+        arms: (sL, sR, s, fo) => { fo.out = out; return { L: { w: [sL[0] + 150 * s, sL[1] - 140 * s], elbow: [sL[0] - 70 * s, sL[1] + 170 * s], hand: { pose: 'hold', roll: 0.6 } }, R: { w: [sR[0] - 40 * s, sR[1] - 150 * s], elbow: [sR[0] + 110 * s, sR[1] + 170 * s], hand: { pose: 'hold', roll: -0.6 } } }; },
+        after: (sL, sR, s0) => { if (!out.eye) return; const s = s0 * 1.3, ex = out.eye[0] - sd * 30 * s0, ey = out.eye[1] + 10 * s0;
+            c.fillStyle = '#16161a'; c.beginPath(); c.roundRect(ex - 95 * s, ey - 55 * s, 190 * s, 110 * s, 12 * s); c.fill(); c.fillStyle = '#c8ccd2'; c.fillRect(ex - 95 * s, ey - 55 * s, 190 * s, 22 * s);
+            c.fillStyle = '#0c0c10'; c.beginPath(); c.ellipse(ex - sd * 20 * s, ey + 8 * s, 52 * s, 52 * s, 0, 0, TAU); c.fill(); c.fillStyle = '#3a4a6a'; c.beginPath(); c.arc(ex - sd * 20 * s, ey + 8 * s, 30 * s, 0, TAU); c.fill();
+            c.fillStyle = '#26262a'; c.fillRect(ex - 40 * s, ey - 150 * s, 80 * s, 96 * s); c.fillStyle = '#e8ecf2'; c.fillRect(ex - 34 * s, ey - 144 * s, 68 * s, 54 * s);
+            if (o.pop > 0.02) { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = rg(c, ex, ey - 117 * s, 0, 420 * s, [[0, `rgba(255,255,255,${o.pop})`], [0.2, `rgba(240,244,255,${0.5 * o.pop})`], [1, 'rgba(220,230,255,0)']]); c.beginPath(); c.arc(ex, ey - 117 * s, 420 * s, 0, TAU); c.fill(); c.restore(); } } });
+    return out;
+}
+// an officer of the day (cap): sBStand plus the cap at the face; returns the face's anchor
+function sICop(c, C, X, Z, P, Lt, t, o = {}) { const out = {};
+    sBStand(c, C, X, Z, P, Lt, t, Object.assign({}, o, { arms: (sL, sR, s, fo) => { fo.out = out; return o.arms ? o.arms(sL, sR, s, fo) : undefined; } }));
+    if (out.eye) sIHeadgear(c, out.eye[0], out.eye[1], out.s, 'cap', { yaw: (o.yaw ?? 0.3) * 0.85 }); return out; }
+function sIBarrier(c, C, X0, X1, Z) { if (typeof sJBarrier === 'function') return sJBarrier(c, C, X0, X1, Z);
+    const a = cvP(C, X0, 1.0, Z), b = cvP(C, X1, 1.0, Z), q = C.f / Z, h = 0.18 * q; c.fillStyle = '#e8e2d4'; c.fillRect(a[0], a[1], b[0] - a[0], h); c.fillStyle = '#b8302a'; for (let x = a[0]; x < b[0]; x += q * 0.8) c.fillRect(x, a[1], q * 0.4, h); }
+function sIPoliceCar(c, C, X, Z, t, dir = -1) {
+    if (typeof sJPoliceCar === 'function' && dir === -1) return sJPoliceCar(c, C, X, Z, t, { b: 0.6, k: 1 });
+    sBCar70(c, C, { X, Z, dir, col: '#1c1e24', dist: 0, seed: 7, ax: 'x' }); const p = cvP(C, X + 0.2 * dir, 1.52, Z), q = C.f / Z, door = cvP(C, X + 0.4 * dir, 0.75, Z);
+    c.fillStyle = '#f2f0ea'; c.fillRect(door[0] - q * 0.65, door[1] - q * 0.28, q * 1.3, q * 0.4); c.fillStyle = '#1c1e24'; c.font = `800 ${Math.max(6, q * 0.22)}px Inter`; c.textAlign = 'center'; c.fillText('POLIS', door[0], door[1] + q * 0.02);
+    c.fillStyle = '#2a50d8'; c.fillRect(p[0] - q * 0.09, p[1] - q * 0.12, q * 0.18, q * 0.12); }
+// the bank's entrance and the square in front of it, seen from just outside (warm light from the right)
+const sI_CROWD = (() => { const r = rngFrom(5521), L = []; for (let i = 0; i < 14; i++) { const left = i < 7; L.push({ X: (left ? -6.4 : 2.2) + (i % 7) * 0.62 + (r() - 0.5) * 0.25, Z: 9.0 + (i % 2) * 0.45 + r() * 0.2, P: ssPerson70(5530 + i), yaw: (left ? 0.45 : -0.45) + (r() - 0.5) * 0.3 }); } return L; })();
+function sIBankBG(c, t, C) {
+    const Lt = { x: 0.6, key: '#ffe0b8', amb: '#6a5a68', rim: '#ffd8a0', rimK: 1.0, k: 1 };
+    c.fillStyle = '#c8b8a0'; c.fillRect(0, 0, W, H);
+    ssFrontFacade(c, C, 10.5, -14, 14, 21, { col: '#e2d6c0', bay: 2.0, arch: true, letters: 'KREDITBANKEN' });
+    // the entrance: the arch behind them, its double doors open, the dim banking hall inside
+    { const a = cvP(C, -0.85, 3.4, 10.4), b = cvP(C, 0.95, 0, 10.4), q = C.f / 10.4; c.fillStyle = '#1e1a1a'; c.beginPath(); c.moveTo(a[0], b[1]); c.lineTo(a[0], a[1] + q * 0.9); c.arc((a[0] + b[0]) / 2, a[1] + q * 0.9, (b[0] - a[0]) / 2, Math.PI, TAU); c.lineTo(b[0], b[1]); c.closePath(); c.fill();
+      c.fillStyle = '#5a3a22'; c.fillRect(a[0] + q * 0.05, a[1] + q * 1.1, q * 0.32, b[1] - a[1] - q * 1.1); c.fillRect(b[0] - q * 0.37, a[1] + q * 1.1, q * 0.32, b[1] - a[1] - q * 1.1);
+      c.fillStyle = 'rgba(255,220,160,0.25)'; c.fillRect(a[0] + q * 0.5, a[1] + q * 1.4, b[0] - a[0] - q * 1.0, q * 1.2); }
+    // the pavement
+    cvQuad(c, C, [[-14, 0, 0.6], [14, 0, 0.6], [14, 0, 10.5], [-14, 0, 10.5]]); c.fillStyle = '#b8aa96'; c.fill(); ssTexY(c, C, 0, -14, 14, 0.6, 10.5, 'stone', 0.9, 'overlay', 0.6);
+    const items = [];
+    for (const m of sI_CROWD) items.push({ z: m.Z, f: () => sBStand(c, C, m.X, m.Z, m.P, Lt, t, { yaw: m.yaw, ex: { lookX: m.yaw, yaw: m.yaw * 0.8 } }) });
+    items.push({ z: 8.6, f: () => { sIBarrier(c, C, -7, -1.4, 8.6); sIBarrier(c, C, 1.6, 7, 8.6); } });
+    items.push({ z: 7.4, f: () => sIPoliceCar(c, C, 4.6, 7.4, t, -1) });
+    for (const [X, Z, yw, sd] of [[-1.5, 8.9, 0.4, 921], [1.7, 9.1, -0.4, 923], [-3.0, 6.8, 0.6, 925]]) items.push({ z: Z, f: () => sICop(c, C, X, Z, sIPoliceP(sd), Lt, t, { yaw: yw, ex: { lookX: yw } }) });
+    for (const [X, Z, sd, seed] of [[-2.2, 5.6, -1, 5561], [2.6, 5.9, 1, 5563], [3.5, 6.6, 1, 5565]]) items.push({ z: Z, f: () => sIPhotog(c, C, X, Z, ssPerson70(seed, { female: seed === 5565 }), Lt, t, { sd, pop: 0 }) });
+    items.sort((a, b) => b.z - a.z); for (const it of items) it.f();
+    ssLightPass(c, '#9a8a90', [{ x: W + 200, y: 400, r: 1500, c: '#fff0d4', a: 0.85 }, { x: 540, y: C.hy, r: 900, c: '#ffe8c8', a: 0.35 }]);
+}
+const sI_BGC = {};
+function sIBankBGCached(blur = 6) {
+    const key = 'bank' + blur; if (sI_BGC[key]) return sI_BGC[key];
+    const C = cvCam({ f: 900, cx: 540, hy: 900, X: 0.3, Y: 1.62 }); C.near = 0.6;
+    const h = mkCanvas(W / 2, H / 2), hc = h.getContext('2d'); hc.setTransform(0.5, 0, 0, 0.5, 0, 0); sIBankBG(hc, 49.5, C);
+    const cv = mkCanvas(W, H), c2 = cv.getContext('2d'); c2.fillStyle = '#8a7a70'; c2.fillRect(0, 0, W, H); c2.filter = `blur(${blur}px)`; c2.imageSmoothingQuality = 'high'; c2.drawImage(h, -20, -20, W + 40, H + 40); c2.filter = 'none';
+    return (sI_BGC[key] = { cv, C });
+}
+// Karin walking toward the lens in the blanket (a bust: bob, sway); o: {fx, fy, s, ex, Lt, F (flash), shade extra}
+function sIKarinDay(ctx, t, G, ex, Lt, F) {
+    const s = G.s, fx = G.fx, fy = G.fy, fl = clamp(F.a);
+    sALit(ctx, 'iK5' + (G.key || ''), c => { c.save(); c.beginPath(); c.rect(-200, -200, W + 400, fy + 900 * s); c.clip(); hvFace(c, fx, fy, s, SS.karin, ex, Lt, t, { arms: G.arms || { L: false, R: false } }); c.restore();
+            ssBlanket(c, fx + 10, fy + 296 * s - (ex.shoulders || 0) * 30 * s, 3000, 345 * s, Lt, t, { col: '#585c66', stripe: null, seed: 9, kx: 0.4, rim: '#ffd29a', rimK: 0.22, breath: ex.breath });
+            if (G.after) G.after(c, fx, fy, s); },
+        { shade: ['#5c5a64', [{ x: fx + 300 * s, y: fy - 60 * s, r: 520 * s, c: '#fff0dc', a: 0.85, core: 0.3 }, { x: fx - 120 * s, y: fy + 40 * s, r: 380 * s, c: '#b4b2b4', a: 0.45 },
+                { x: fx + F.x * 260 * s, y: fy - 20 * s, r: 620 * s, c: '#ffffff', a: 0.9 * fl }, { x: fx, y: fy + 560 * s, r: 520 * s, c: '#bcae9e', a: 0.4 }, { x: fx + 260 * s, y: fy + 720 * s, r: 820 * s, c: '#e0dcd4', a: 0.6 }].concat(G.lights || [])],
+          pools: [{ x: fx + F.x * 200 * s, y: fy, r: 420 * s, c: '#ffffff', a: 0.25 * fl }],
+          rims: [{ dx: -Math.round(7 * s), dy: Math.round(2 * s), c: '#ffd29a', a: 0.42, blur: 3 * s }] });
+    const eyes = cvEyes(fx, fy, s, SS.karin, ex), open = 1 - clamp(Math.max(ex.blink || 0, ex.closed || 0));
+    if (typeof sJBags === 'function') sJBags(ctx, eyes, s, open, ex);
+    ssCatch(ctx, eyes, s, '#fff0d8', 0.32, { dx: 5, dy: 6, open }); ssCatch(ctx, eyes, s, '#ffffff', 0.9 * fl, { dx: -3 + F.x * 5, dy: 4, open });
+    return { eyes };
+}
+// Karin's face in the daylight after the vault: exhausted, squinting at the light, wet eyes; the flinches at the flashes
+function sIKarinDayEx(t, o = {}) {
+    const fl = sIFlinch(t, 5), d = ssDart(t, 93, 0.03, 1.6), br = 0.5 + 0.5 * Math.sin(TAU * (t - 49) / 2.2);
+    return { open: 0.7, sad: 0.32, browIn: 0.45 + 0.3 * fl.k, browUp: 0.12, fearBrow: 0.15, tear: 0.5, squint: 0.45 + 0.5 * fl.k, closed: 0.85 * fl.k, jaw: 0.05 + 0.03 * br, breath: 0.3 + 0.3 * br,
+        shoulders: 0.35 + 0.2 * fl.k, lookX: (o.lookX ?? 0.1) + d.x, lookY: (o.lookY ?? 0.15) + d.y, yaw: (o.yaw ?? 0.05) - 0.22 * fl.k * Math.sign(fl.sd || 1), pitch: (o.pitch ?? 0.06) + 0.08 * fl.k, roll: 0.02 + 0.04 * fl.k,
+        blink: fl.k > 0.1 ? 0 : hxBlink(t, 77, 2.4), still: true, pallor: 0.12, hairLag: 0.12 * Math.sin(t * 11) };
+}
+shot2(49.0909, 50.3636, (ctx, lt, t) => {
+    const u = clamp(lt / 1.27), F = sIFlash(t), fl = clamp(F.a), walk = (t - 49.0909) * 1.9 * TAU;
+    // the background (out of focus), drifting as the camera backs away in front of them
+    { const B = sIBankBGCached(6), z = lerp(1.1, 1.03, u); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(W / 2 + 10 * Math.sin(walk / 2), H * 0.42); ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.42); ctx.drawImage(B.cv, 0, 0); ctx.restore();
+      // the photographers' flashbulbs in the crowd (bokeh), warm sun haze from the right
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [t0, x, y, r] of [[49.30, 180, 820, 70], [49.62, 930, 760, 60], [49.92, 300, 700, 55], [50.18, 860, 840, 75]]) { const a = sIPop(t, t0, 0.9); if (a < 0.01) continue;
+          ctx.fillStyle = rg(ctx, x, y, 0, r * 2.4, [[0, `rgba(255,255,255,${0.85 * a})`], [0.3, `rgba(240,244,255,${0.4 * a})`], [1, 'rgba(220,230,255,0)']]); ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, TAU); ctx.fill(); } ctx.restore();
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, W + 100, 260, 0, 900, [[0, 'rgba(255,214,160,0.42)'], [1, 'rgba(255,200,140,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    const Lt = { x: lerp(0.55, -0.2, fl), key: col(mix('#ffdcb0', '#ffffff', fl)), amb: '#3a3038', rim: '#ffd29a', rimK: 0.9, k: 0.92 + 0.25 * fl };
+    // ---- Elin behind, right: the leather jacket over her shoulders, held closed; blinking at the light
+    { const s = lerp(0.6, 0.64, u), fx = 760 + 6 * Math.sin(walk / 2 + 1), fy = 600 + 7 * Math.abs(Math.sin(walk / 2 + 1)), fe = sIFlinch(t - 0.03, 9), P = ssV3Cast('elin', t);
+      const ex = { yaw: -0.2 - 0.2 * fe.k, lookX: -0.25, lookY: 0.15, squint: 0.5 + 0.4 * fe.k, closed: 0.8 * fe.k, browIn: 0.5, sad: 0.3, tear: 0.4, shoulders: 0.5, pitch: 0.08, blink: fe.k > 0.1 ? 0 : hxBlink(t, 31, 2.1), still: true };
+      cvBlurLayer(ctx, 'iE5', 1.2, c => sALit(c, 'iE5', cc => { cc.save(); cc.beginPath(); cc.rect(-200, -200, W + 400, H + 400); cc.clip();
+              const jk = typeof sFJacketDrape === 'function';
+              if (jk) sFJacketDrape(cc, fx, fy, s, Lt, t, { P, ex, layer: 'back', close: 0.7 });
+              hvFace(cc, fx, fy, s, P, ex, Lt, t, { arms: { L: false, R: false }, hem: 2400 });
+              if (jk) sFJacketDrape(cc, fx, fy, s, Lt, t, { P, ex, layer: 'front', close: 0.7 }); else sIJacket(cc, fx, fy, s, ex, Lt, { up: 0 });
+              cc.restore(); },
+            { shade: ['#6a6068', [{ x: fx + 300 * s, y: fy - 60 * s, r: 600 * s, c: '#fff0dc', a: 0.8 }, { x: fx + F.x * 300 * s, y: fy, r: 700 * s, c: '#ffffff', a: 0.8 * fl }]], rims: [{ dx: -4, dy: 1, c: '#ffd29a', a: 0.4, blur: 2 }] }), 1); }
+    // ---- the officer at Karin's side, left, half out of frame, his hand on her shoulder; his cap
+    const k = { s: lerp(1.04, 1.12, u), fx: 430 + 8 * Math.sin(walk / 2), fy: 720 + 10 * Math.abs(Math.sin(walk / 2)) };
+    { const s = k.s * 0.74, fx = 70 + 6 * Math.sin(walk / 2 + 0.5), fy = 560 + 9 * Math.abs(Math.sin(walk / 2 + 0.5)), P = sIPoliceP(931);
+      const ex = { yaw: 0.35, lookX: 0.2, lookY: 0.1, browDown: 0.2, press: 0.2, blink: hxBlink(t, 13, 3.0), squint: 0.3 };
+      sALit(ctx, 'iC5', c => { hvFace(c, fx, fy, s, P, ex, Lt, t, { arms: { L: false, R: false }, hem: 2400 }); sIHeadgear(c, fx, fy, s, 'cap', { yaw: 0.3 }); },
+        { shade: ['#6a6068', [{ x: fx + 400 * s, y: fy - 60 * s, r: 600 * s, c: '#fff0dc', a: 0.75 }, { x: fx + F.x * 300 * s, y: fy, r: 700 * s, c: '#ffffff', a: 0.8 * fl }]], rims: [{ dx: -4, dy: 1, c: '#ffd29a', a: 0.35, blur: 2 }] }); }
+    // ---- Karin
+    const ex = sIKarinDayEx(t, { lookX: 0.05, yaw: 0.06 });
+    sIKarinDay(ctx, t, Object.assign({ key: 'a' }, k, { after: (c, fx, fy, s) => {
+        // the officer's hand on her (screen-left) shoulder, over the blanket: his navy sleeve from the left edge
+        const hx = fx - 330 * s, hy = fy + 300 * s, P = sIPoliceP(931), LtH = Object.assign({}, Lt);
+        cvArm2(c, -160, fy + 330 * s, hx, hy, s * 1.0, -1, P, LtH, { kind: 'man', sleeve: 'shirt', col: '#222a3c', elbow: [hx - 230 * s, hy + 150 * s], hand: { pose: 'drape', roll: 0.5, size: 1.0 }, handRot: 1.95, topLit: true }); } }), ex, Lt, F);
+    // the flash on the cut and each pop (from the lens side)
+    flash(ctx, 0.55 * sIPop(t, 49.0909, 1) + 0.18 * (fl - sIPop(t, 49.0909, 1)), '255,252,246');
+}, { post: { grade: 'rgba(255,214,160,0.1)', vig: 0.85 }, name: 'I5 out into the daylight: Karin in the blanket, the flashbulbs' });
+// ============================================================================ I5b · the press (50.364 – 50.909)
+// The reverse: what she walks into. The press pack behind the police line, facing the lens, cameras up; on the brass
+// (50.364, 50.682) their flashes fire straight at us; a television camera on a shoulder at the right; the crowd behind
+// the barrier, a police car's beacon. Faces above the caption.
+const sI_PRESSB = [[-0.32, 1.85, 5571, false, 0.2, 50.364], [0.88, 2.1, 5575, true, -0.22, 50.682], [0.22, 2.75, 5573, false, 0.05, 50.5], [1.3, 3.4, 5577, false, -0.15, 50.42]];
+function sIPressBG(c, t, C) {
+    const Lt = { x: 0.6, key: '#ffe0b8', amb: '#6a5a68', rim: '#ffd8a0', rimK: 1.0, k: 1 }, ex = [];
+    for (let i = 0; i < 16; i++) { const r = rngFrom(5600 + i), X = -4.6 + i * 0.62 + (r() - 0.5) * 0.3, Z = 6.6 + (i % 3) * 0.4 + r() * 0.2, P = ssPerson70(5610 + i), yw = (r() - 0.5) * 0.5;
+        ex.push({ z: Z, f: () => sBStand(c, C, X, Z, P, Lt, t, { yaw: yw, ex: { lookX: yw * 0.5, yaw: yw * 0.7 } }) }); }
+    ex.push({ z: 6.2, f: () => sIBarrier(c, C, -6, 6, 6.2) });
+    ex.push({ z: 9.0, f: () => sIPoliceCar(c, C, -3.6, 9.0, t, -1) });
+    for (const [X, Z, yw, sd] of [[2.6, 5.4, -0.3, 941], [-2.4, 5.6, 0.3, 943]]) ex.push({ z: Z, f: () => sICop(c, C, X, Z, sIPoliceP(sd), Lt, t, { yaw: yw, ex: { lookX: yw } }) });
+    sBSquare(c, t, C, { extra: ex });
+}
+function sIPressBGCached() {
+    if (sI_BGC.press) return sI_BGC.press; const C = cvCam({ f: 1300, cx: 540, hy: 760, X: 0.3, Y: 1.45 }); C.near = 0.6;
+    const h = mkCanvas(W / 2, H / 2), hc = h.getContext('2d'); hc.setTransform(0.5, 0, 0, 0.5, 0, 0); sIPressBG(hc, 50.5, C);
+    const cv = mkCanvas(W, H), c2 = cv.getContext('2d'); c2.filter = 'blur(5px)'; c2.imageSmoothingQuality = 'high'; c2.drawImage(h, -16, -16, W + 32, H + 32); c2.filter = 'none';
+    return (sI_BGC.press = { cv, C });
+}
+// a shoulder-borne TV camera of the time (a boxy body, a long lens with a hood, a handle; no maker's marks)
+function sITVCam(c, x, y, s, sd) { c.save(); c.translate(x, y); c.scale(s * sd, s);
+    c.fillStyle = '#2a2c30'; c.beginPath(); c.roundRect(-40, -150, 380, 210, 18); c.fill(); c.fillStyle = '#4a4e56'; c.fillRect(-40, -150, 380, 30);
+    c.fillStyle = '#1a1a1e'; c.beginPath(); c.roundRect(-260, -120, 230, 150, 10); c.fill(); c.fillStyle = '#0a0a0c'; c.beginPath(); c.ellipse(-262, -45, 34, 86, 0, 0, TAU); c.fill(); c.fillStyle = '#3a4a6a'; c.beginPath(); c.ellipse(-266, -45, 20, 56, 0, 0, TAU); c.fill();
+    c.strokeStyle = '#141416'; c.lineWidth = 22; c.beginPath(); c.moveTo(40, -150); c.quadraticCurveTo(150, -250, 260, -150); c.stroke();
+    c.fillStyle = '#c8302a'; c.beginPath(); c.arc(300, -100, 12, 0, TAU); c.fill(); c.restore(); }
+shot2(50.3636, 50.9091, (ctx, lt, t) => {
+    const B = sIPressBGCached(), u = clamp(lt / 0.55), F = sIFlash(t), fl = clamp(F.a), hh = ssHand(t, 4, 55), zm = lerp(1.0, 1.05, easeInOut(u, 2));
+    ctx.save(); ctx.translate(hh.x, hh.y); ctx.translate(W / 2, 760); ctx.scale(zm, zm); ctx.translate(-W / 2, -760);
+    { const z = 1.0; ctx.save(); ctx.translate(W / 2, H * 0.45); ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.45); ctx.drawImage(B.cv, 0, 0); ctx.restore(); }
+    const C = cvCam({ f: 1300, cx: 540, hy: 760, X: 0.3, Y: 1.45 }); C.near = 0.6;
+    const Lt = { x: 0.6, key: col(mix('#ffe0b8', '#ffffff', fl * 0.6)), amb: '#5a4a58', rim: '#ffd8a0', rimK: 1.0, k: 1 + 0.2 * fl };
+    // the beacon of the car behind, turning (bokeh)
+    { const b = sABeam(t, 0.3), p = cvP(B.C, -3.4, 1.46, 9.0); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, p[0], p[1], 0, 140, [[0, `rgba(150,175,255,${0.7 * b.b})`], [1, 'rgba(60,90,255,0)']]); ctx.beginPath(); ctx.arc(p[0], p[1], 140, 0, TAU); ctx.fill(); ctx.restore(); }
+    // the TV cameraman, right, the camera on his shoulder, its red tally light on
+    { const P = ssPerson70(5581, { female: false, over: { top: 'leather70', leather: '#3a2a1e', legs: '#2e3a4a' } }), out = {};
+      sALit(ctx, 'iTV', c => { sBStand(c, C, -0.72, 3.05, P, Lt, t, { yaw: 0.3, weight: 0.3, ex: { yaw: -0.25, lookX: -0.3, closed: 0.7, blink: 0 },
+            arms: (sL, sR, s, fo) => { fo.out = out; return { L: { w: [sL[0] + 60 * s, sL[1] - 120 * s], elbow: [sL[0] - 120 * s, sL[1] + 140 * s], hand: { pose: 'hold', roll: 0.5 } }, R: { w: [sR[0] + 20 * s, sR[1] - 80 * s], elbow: [sR[0] + 160 * s, sR[1] + 140 * s], hand: { pose: 'hold', roll: -0.5 } } }; },
+            after: (sL, sR, s) => { if (out.eye) sITVCam(c, out.eye[0] + 120 * s, out.eye[1] + 20 * s, s * 1.9, 1); } }); },
+        { shade: ['#7a6a70', [{ x: W + 100, y: 500, r: 1100, c: '#fff0d4', a: 0.8 }, { x: 540, y: 700, r: 900, c: '#ffffff', a: 0.7 * fl }]], rims: [{ dx: -5, dy: 0, c: '#ffd8a0', a: 0.45, blur: 2 }] }); }
+    // the photographers facing us, staggered, each firing on his beat
+    const order = sI_PRESSB.slice().sort((a, b) => b[1] - a[1]);
+    for (const [X, Z, seed, fem, yw, tp] of order) { const P = ssPerson70(seed, { female: fem, over: fem ? { top: 'blouse70', blouse: '#c8a878' } : { top: seed === 5573 ? 'knit70' : 'blazer', blazer: '#4a4a52', knitCol: '#6a5a3a' } });
+        const pop = sIPop(t, tp, 1), sd = X < 0.3 ? -1 : 1;
+        sALit(ctx, 'iPh' + seed, c => sIPhotog(c, C, X, Z, P, Lt, t, { sd: -sd, yaw: yw * -sd, pop }),
+            { shade: ['#7a6a70', [{ x: W + 100, y: 500, r: 1100, c: '#fff0d4', a: 0.8 }, { x: 540, y: 700, r: 900, c: '#ffffff', a: 0.7 * fl }]], rims: [{ dx: -5, dy: 0, c: '#ffd8a0', a: 0.45, blur: 2 }] }); }
+    // the police line in front of them: a wooden barrier on trestles, close to the lens
+    sALit(ctx, 'iBar5', c => { sIBarrier(c, C, -2.4, 3.0, 1.55); const q = C.f / 1.55; c.fillStyle = '#5a4a3a'; for (const X of [-0.55, 1.45]) { const a = cvP(C, X, 1.0, 1.55), b = cvP(C, X, 0, 1.55); c.save(); c.translate(a[0], a[1]); c.rotate(0.22); c.fillRect(-q * 0.035, 0, q * 0.07, b[1] - a[1]); c.rotate(-0.44); c.fillRect(-q * 0.035, 0, q * 0.07, b[1] - a[1]); c.restore(); } },
+        { shade: ['#8a7a80', [{ x: W + 100, y: 700, r: 1200, c: '#fff0d4', a: 0.8 }, { x: 540, y: 900, r: 900, c: '#ffffff', a: 0.8 * fl }]] });
+    ctx.restore();
+    // the flashes straight into the lens: a white burst, a blue-green after-image ring
+    flash(ctx, 0.75 * sIPop(t, 50.3636, 1) + 0.6 * sIPop(t, 50.682, 1) + 0.25 * sIPop(t, 50.5, 0.6) + 0.2 * sIPop(t, 50.42, 0.5), '255,253,248');
+}, { post: { grade: 'rgba(255,214,160,0.1)', vig: 0.9 }, name: 'I5b the press pack, flashes into the lens' });
+
+// ============================================================================ I6 · "Some defended their captors" (50.909 – 52.273)
+// The robbers, their hands cuffed in front, are walked by officers in caps to a police car on the left (its rear door
+// open); the gunman looks back over his shoulder (51.5). In the right foreground Karin, the blanket round her, steps
+// toward them with her hand out, palm open — don't hurt them — her mouth open on the words we don't hear; an officer
+// behind her holds her back by the shoulder. The press keeps firing (50.909, 51.364, 51.818). Not romantic: a plea.
+function sISquareBG6(c, t, C) {
+    const Lt = { x: 0.6, key: '#ffe0b8', amb: '#6a5a68', rim: '#ffd8a0', rimK: 1.0, k: 1 }, ex = [];
+    for (let i = 0; i < 14; i++) { const r = rngFrom(5700 + i), X = -2.0 + i * 0.6 + (r() - 0.5) * 0.3, Z = 11.5 + (i % 3) * 0.4 + r() * 0.2, P = ssPerson70(5710 + i), yw = -0.3 + (r() - 0.5) * 0.4;
+        ex.push({ z: Z, f: () => sBStand(c, C, X, Z, P, Lt, t, { yaw: yw, ex: { lookX: -0.5, yaw: yw } }) }); }
+    ex.push({ z: 11.0, f: () => sIBarrier(c, C, -3, 8, 11.0) });
+    for (const [X, Z, sd, seed] of [[3.6, 8.6, 1, 5761], [4.4, 9.4, 1, 5763], [5.3, 8.9, 1, 5765]]) ex.push({ z: Z, f: () => sIPhotog(c, C, X, Z, ssPerson70(seed, { female: seed === 5763 }), Lt, t, { sd: 1, yaw: 0.6, pop: 0 }) });
+    ex.push({ z: 6.4, f: () => sIPoliceCar(c, C, -2.3, 6.4, t, -1) });
+    ex.push({ z: 9.8, f: () => sIPoliceCar(c, C, 6.4, 9.8, t, -1) });
+    sBSquare(c, t, C, { extra: ex });
+}
+function sISquareBG6Cached() {
+    if (sI_BGC.sq6) return sI_BGC.sq6; const C = cvCam({ f: 1000, cx: 540, hy: 820, X: 0.6, Y: 1.62 }); C.near = 0.6;
+    const h = mkCanvas(W / 2, H / 2), hc = h.getContext('2d'); hc.setTransform(0.5, 0, 0, 0.5, 0, 0); sISquareBG6(hc, 51.5, C);
+    const cv = mkCanvas(W, H), c2 = cv.getContext('2d'); c2.filter = 'blur(3px)'; c2.imageSmoothingQuality = 'high'; c2.drawImage(h, -8, -8, W + 16, H + 16); c2.filter = 'none';
+    return (sI_BGC.sq6 = { cv, C });
+}
+// the walk to the car: [who, cast, X0, Z0, t0, v, head, phase]; the officers keep step beside their man
+const sI_LEAD = [['gun', 'gunmanShirt', 0.55, 6.5, 50.9, 1.05, -0.95, 0.1], ['copG', 931, 1.05, 6.85, 50.9, 1.05, -0.95, 0.55], ['copG2', 933, 0.0, 6.2, 50.9, 1.05, -0.95, 0.35],
+    ['pt', 'partner', 1.7, 7.7, 50.9, 1.0, -0.95, 0.7], ['copP', 935, 2.2, 8.0, 50.9, 1.0, -0.95, 0.25]];
+shot2(50.9091, 52.2727, (ctx, lt, t) => {
+    const B = sISquareBG6Cached(), u = clamp(lt / 1.364), F = sIFlash(t), fl = clamp(F.a), hh = ssHand(t, 6, 61);
+    ctx.save(); ctx.translate(hh.x, hh.y);
+    { const z = lerp(1.0, 1.035, easeInOut(u, 2)); ctx.save(); ctx.translate(W * 0.35, H * 0.42); ctx.scale(z, z); ctx.translate(-W * 0.35, -H * 0.42); ctx.drawImage(B.cv, 0, 0); ctx.restore(); }
+    const C = Object.assign({}, B.C); C.near = 0.6; const zC = lerp(1.0, 1.035, easeInOut(u, 2));
+    const Lt = { x: 0.6, key: col(mix('#ffe0b8', '#ffffff', fl * 0.5)), amb: '#5a4a58', rim: '#ffd8a0', rimK: 1.0, k: 1 + 0.15 * fl };
+    // bokeh pops in the press behind (right)
+    { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [t0, X, Z] of [[50.909, 3.6, 8.6], [51.364, 4.4, 9.4], [51.818, 5.3, 8.9], [51.1, 4.4, 9.4]]) { const a = sIPop(t, t0, 0.9); if (a < 0.01) continue; const p = cvP(C, X + 0.1, 1.85, Z), r = 60;
+        ctx.fillStyle = rg(ctx, p[0], p[1], 0, r * 2.4, [[0, `rgba(255,255,255,${0.85 * a})`], [0.3, `rgba(240,244,255,${0.4 * a})`], [1, 'rgba(220,230,255,0)']]); ctx.beginPath(); ctx.arc(p[0], p[1], r * 2.4, 0, TAU); ctx.fill(); } ctx.restore(); }
+    // ---- the walk to the car (mid-ground), sorted far to near
+    ctx.save(); ctx.translate(W * 0.35, H * 0.42); ctx.scale(zC, zC); ctx.translate(-W * 0.35, -H * 0.42);
+    const look = smooth(span(t, 51.42, 51.62)) * (1 - smooth(span(t, 52.05, 52.25)));
+    const walkers = sI_LEAD.map(([who, cast, X0, Z0, t0, v, head, ph]) => ({ who, cast, o: { X0, Z0, t0, v, head, ph, cad: 0.95 } })).map(w => Object.assign(w, { z: sBWalkZ(w.o, t) })).sort((a, b) => b.z - a.z);
+    for (const w of walkers) { const isCop = typeof w.cast === 'number', P = isCop ? sIPoliceP(w.cast) : ssV3Cast(w.cast, t), out = {};
+        const exO = w.who === 'gun' ? { yaw: lerp(-0.35, 0.5, look), lookX: lerp(-0.4, 0.85, look), lookY: 0.05, browIn: 0.35, sad: 0.25 * look, blink: hxBlink(t, 51, 2.8) } : (w.who === 'pt' ? { yaw: -0.4, lookX: -0.3, pitch: 0.12, browIn: 0.3 } : { yaw: -0.3, lookX: -0.2, press: 0.2 });
+        sALit(ctx, 'iW6' + w.who, c => { sBWalk(c, C, P, Lt, t, Object.assign({}, w.o, { ex: exO,
+                arms: W_ => { W_.fo.out = out; const S = W_.sockets, s = W_.s;
+                    if (!isCop) { const cx = (S.L[0] + S.R[0]) / 2, cy = S.L[1] + 560 * s;   // cuffed in front
+                        return { L: { w: [cx - 18 * s, cy], elbow: [S.L[0] - 30 * s, S.L[1] + 330 * s], hand: { pose: 'clasp', roll: 0.6, size: 0.86 } }, R: { w: [cx + 18 * s, cy + 6 * s], elbow: [S.R[0] + 30 * s, S.R[1] + 330 * s], hand: { pose: 'clasp', roll: -0.6, size: 0.86 } } }; }
+                    // an officer: the inner hand on the arm of the man beside him (toward the gunman / the partner)
+                    const sd = (w.who === 'copG2') ? 1 : -1, key = sd < 0 ? 'L' : 'R', S_ = S[key];
+                    return { [key]: { w: [S_[0] + sd * 150 * s, S_[1] + 330 * s], elbow: [S_[0] + sd * 60 * s, S_[1] + 300 * s], hand: { pose: 'hold', roll: 0.3 * sd, size: 0.86 } } }; } }));
+              if (isCop && out.eye) sIHeadgear(c, out.eye[0], out.eye[1], out.s, 'cap', { yaw: -0.3 });
+              if (!isCop && out.eye) { const cx = out.eye[0], cy = out.eye[1] + 1260 * out.s; c.strokeStyle = '#c8ccd4'; c.lineWidth = Math.max(1, 10 * out.s); c.beginPath(); c.ellipse(cx - 18 * out.s, cy, 22 * out.s, 12 * out.s, 0, 0, TAU); c.ellipse(cx + 18 * out.s, cy, 22 * out.s, 12 * out.s, 0, 0, TAU); c.stroke(); } },
+            { shade: ['#8a7a80', [{ x: W + 100, y: 500, r: 1300, c: '#fff0d4', a: 0.8 }, { x: 540, y: 700, r: 1000, c: '#ffffff', a: 0.5 * fl }]], rims: [{ dx: -4, dy: 0, c: '#ffd8a0', a: 0.4, blur: 1.5 }] }); }
+    ctx.restore();
+    // ---- Karin, right foreground: she steps toward them, her hand out, palm open; the officer's hand on her shoulder
+    {   const step = easeInOut(clamp((t - 51.0) / 0.4), 2), reach = easeOut(clamp((t - 51.05) / 0.35)), say = smooth(span(t, 51.32, 51.45)) * (1 - 0.6 * smooth(span(t, 51.95, 52.15)));
+        const pull = smooth(span(t, 51.6, 51.9)), fx = 800 - 70 * step + 25 * pull, fy = 760 + 18 * step, s = 1.0 + 0.04 * step, fl2 = sIFlinch(t, 7);
+        const ex = { open: 0.85, sad: 0.25 + 0.25 * say, browIn: 0.55, browUp: 0.45 + 0.2 * say, fearBrow: 0.55, tear: 0.55, squint: 0.15 + 0.4 * fl2.k, closed: 0.5 * fl2.k,
+            jaw: 0.05 + 0.32 * say * (0.75 + 0.25 * Math.sin((t - 51.3) * 19)), lipQ: 0.25 * say, yaw: -0.48, pitch: 0.02 - 0.05 * step, roll: -0.04, lookX: -0.8, lookY: 0.08, shoulders: 0.3, breath: 0.5,
+            blink: fl2.k > 0.1 ? 0 : hxBlink(t, 81, 2.6), still: true, pallor: 0.1, hairLag: 0.3 * Math.sin((t - 51.0) * 9) * Math.exp(-Math.max(0, t - 51.0) / 0.5) };
+        const arms = { L: { w: [fx - lerp(200, 470, reach) * s, fy + lerp(820, 400, reach) * s], elbow: [fx - lerp(260, 340, reach) * s, fy + lerp(560, 500, reach) * s], hand: { pose: reach > 0.5 ? 'open' : 'relaxed', roll: lerp(0.2, -0.35, reach), size: 1.0 }, topLit: true, handRot: lerp(-0.2, -1.25, reach) }, R: false };
+        sIKarinDay(ctx, t, { key: 'b', s, fx, fy, arms, lights: [{ x: fx - 500 * s, y: fy + 300 * s, r: 400 * s, c: '#fff0dc', a: 0.6 }], after: (c, fx_, fy_, s_) => {
+            const hx = fx_ + 330 * s_, hy = fy_ + 300 * s_, P = sIPoliceP(939);
+            cvArm2(c, W + 160, fy_ + 330 * s_ + 40 * pull, hx, hy, s_ * 1.0, 1, P, Lt, { kind: 'man', sleeve: 'shirt', col: '#222a3c', elbow: [hx + 230 * s_, hy + 150 * s_], hand: { pose: 'drape', roll: 0.5, size: 1.0 }, handRot: -1.95, topLit: true }); } }, ex, Lt, F);
+    }
+    ctx.restore();
+    flash(ctx, 0.3 * sIPop(t, 50.909, 0.6) + 0.25 * sIPop(t, 51.364, 0.5) + 0.25 * sIPop(t, 51.818, 0.45), '255,252,246');
+}, { post: { grade: 'rgba(255,214,160,0.1)', vig: 0.9 }, name: 'I6 Some defended their captors: Karin pleads as the men are taken to the car' });

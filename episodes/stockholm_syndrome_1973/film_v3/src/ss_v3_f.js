@@ -12,9 +12,11 @@
 // ============================================================================
 'use strict';
 ssSection(21.8182, 29.0909, 'F');
-const SF_LEATHER = '#5e3a22', SF_LINING = '#3a1f16', SF_STITCH = '#b08a60', SF_PANTS = '#46352a', SF_SHOE = '#2a1a10';
+const SF_LEATHER = '#5e3a22', SF_LINING = '#5a3a28', SF_STITCH = '#b08a60', SF_PANTS = '#46352a', SF_SHOE = '#2a1a10';
 // night 1 in the vault (metres; the door is at the back, x 0.45): who sleeps where
-const SF_POS = { gun: [-0.28, 4.05], rifle: [-0.86, 4.66], elin: [-0.62, 2.7], maj: [-1.32, 3.3], sven: [-2.0, 2.65], karin: [1.15, 1.55] };
+// (gun: where he stands by the door; rifle: his gun propped against the back wall, the butt on the floor; gunKneel:
+// where he knelt to lay the jacket on Elin)
+const SF_POS = { gun: [-0.3, 4.4], rifle: [-0.98, 4.74], elin: [-0.62, 2.7], maj: [-1.22, 3.0], sven: [-1.98, 3.05], karin: [1.0, 3.45], gunKneel: [-0.47, 2.98] };
 const SF_SETTLE = 25.4545;   // the jacket settles on her shoulders (A major 9, the string swell)
 // the lamp: turned down for the night on the downbeat (21.818), two flickers, then a low warm glow
 function sFLamp(t) { const u = clamp((t - 21.8182) / 0.3), fl = t > 21.82 && t < 22.12 ? 0.35 * Math.max(0, Math.sin((t - 21.82) * 52)) : 0; return lerp(0.9, 0.3, easeOut(u, 2)) - fl * (1 - u) * 0.6; }
@@ -45,7 +47,8 @@ function sFColdEx(t, k, S) {
 //   'cross' her arms crossed over her chest, each hand on the other upper arm (o.rub, o.rub2 -1..1 slide them; o.grip)
 //   'lapels' her forearms crossed under the jacket, the hands out over its front edges holding them closed (o.close)
 // o.jacket: sFJacketDrape's options (drawn round the bust: the lining and collar behind her, the front over her);
-// o.under(ctx, A, s): drawn after the jacket's back, before her (e.g. the arm of the man laying it on her).
+// o.under(ctx, A, s): drawn after the jacket's back, before her (e.g. the hands of the man laying it on her);
+// o.over(ctx, A, s, J): drawn after the jacket's front (his hands on her shoulders), in the bust's frame.
 // Returns {A, s, F, B (her body points), jk (the jacket's points), hands}.
 function sFSitter(ctx, C, X, Z, P, ex, Lt, t, o = {}) {
     const k = o.k ?? 1, W3 = q => cvP(C, X + k * q[0], k * q[1], Z - k * q[2]), Sz = dz => C.f / (Z - k * dz) * k, lx = Lt.x ?? 0.5;
@@ -88,6 +91,7 @@ function sFSitter(ctx, C, X, Z, P, ex, Lt, t, o = {}) {
         ctx.setTransform(L.M); cvHand2(ctx, q.wx, q.wy, 1, ed * (Math.PI / 2 - 0.55), sd === 'L' ? -1 : 1, P.skin, Lt, { pose: { f: [0.16 + 0.14 * g, 0.2 + 0.14 * g, 0.25 + 0.14 * g, 0.3 + 0.14 * g], sp: 0.06, th: { abd: 0.35, opp: 0.2, flex: 0.2 } }, roll: 0.45, size: 0.85 }); ctx.restore(); }
     // the jacket over her
     if (o.jacket) out.jk = sFJacketDrape(ctx, A.x, A.y, s, Lt, t, Object.assign({ P, ex: exF, layer: 'front' }, o.jacket));
+    if (o.over) o.over(ctx, A, s, out.jk);
     const Mb = ctx.getTransform();
     ctx.restore();
     // ---- the legs: thighs up to the knees, the shins down to the shoes; far (shadow-side) leg first
@@ -135,27 +139,27 @@ function sFJacketPts(x, y, s, o = {}) {
     const P = o.P || SS.elin, ex = Object.assign({}, TT_EX0, CV2_EX0, o.ex || {}), F = cv2BodyFrame(P, ex, {}), B = F.B, nb = F.nb + F.sh * 0.8;
     const lift = o.lift || 0, c = o.close || 0, land = o.land ?? -9, tau = t_ => t_ - land;
     const t = o.t ?? 0, bt = tau(t), bounce = bt > 0 ? Math.exp(-bt / 0.13) * Math.sin(bt * TAU * 3.3) : 0, sway = (bt > 0 ? Math.exp(-bt / 0.32) * Math.sin(bt * TAU * 2.1 + 0.4) * 0.05 : 0) + (o.swing || 0);
-    const kW = (B.shX / 272) * (o.fit ?? 1);   // a man's jacket on a man is wider still
-    const dy = -lift * 430 + bounce * 12 + (o.dy || 0), str = lift;   // str: the shape straightens as it is lifted off her
+    const str0 = clamp(o.lift || 0), kW = (B.shX / 272) * (o.fit ?? 1) * (1 + 0.16 * str0);   // a man's jacket on a man is wider still; held up, it is spread by the shoulders
+    const dy = -lift * 430 + bounce * 12 + (o.dy || 0), str = str0;   // str: the shape straightens as it is lifted off her
     const T = (xf, yy, half) => { const lx = cv2Tp(F, xf, nb + yy, Math.max(Math.abs(xf) * 1.02, half ?? B.shX))[0]; return cv2BodyPt(x, y, s, P, ex, {}, lx, nb + yy); };
     const S = {}; for (const sd of [-1, 1]) { const q = (k, dyk = 0) => [sd * SF_JK[k][0] * kW, SF_JK[k][1] + dyk];
         // the shoulder line rests on her (curved) or hangs straight when lifted
         const cp = q('cp'), sm = q('sm'), sh = q('sh'), shS = [lerp(sh[0], lerp(cp[0], sm[0], 0.55), str), lerp(sh[1], lerp(cp[1], sm[1], 0.55) - 20, str)];
         const nt = [lerp(sd * SF_JK.nt[0], -sd * 14, c), SF_JK.nt[1] - 25 * c], fe = [lerp(sd * SF_JK.fe[0] * kW, -sd * 30, c * 0.85), SF_JK.fe[1]];
-        const oe = [lerp(sd * SF_JK.oe[0] * kW, sm[0] + sd * 8, str), SF_JK.oe[1]], oh = [lerp(sd * SF_JK.oh[0] * kW, sm[0] + sd * 4, str), SF_JK.oh[1]];
+        const oe = [lerp(sd * SF_JK.oe[0] * kW, sm[0] + sd * 8, str), SF_JK.oe[1]], oh = [lerp(sd * SF_JK.oh[0] * kW, sm[0] + sd * 46, str), SF_JK.oh[1]];
         const lp = [lerp(sd * SF_JK.lp[0] * kW, sd * (SF_JK.lp[0] + 10) * kW, str) + (nt[0] - sd * SF_JK.nt[0]) * 0.4, SF_JK.lp[1]];
         // the hanging parts sway about the shoulder line (the settle's follow-through)
         const sw = p => { const r = p[1] - sm[1]; return [p[0] + Math.sin(sway * (sd > 0 ? 1 : 0.8)) * r, p[1]]; };
-        const all = { cp, sh: shS, sm, lp, nt: sw(nt), fe: sw(fe), oe: sw(oe), oh: sw(oh) };
+        const sag = 80 * str, all = { cp: [cp[0], cp[1] + sag], sh: [shS[0], shS[1] + sag * 0.45], sm, lp: [lp[0], lp[1] + sag * 0.6], nt: sw(nt), fe: sw(fe), oe: sw(oe), oh: sw(oh) };
         const out = {}; for (const k in all) out[k] = T(all[k][0], all[k][1] + dy); S[sd < 0 ? 'L' : 'R'] = out; }
-    const col_ = {}; for (const k of ['ct', 'cb', 'cn']) for (const sd of [-1, 1]) col_[k + (sd < 0 ? 'L' : 'R')] = T(sd * SF_JK[k][0], SF_JK[k][1] + dy, 120);
+    const col_ = {}; for (const k of ['ct', 'cb', 'cn']) for (const sd of [-1, 1]) col_[k + (sd < 0 ? 'L' : 'R')] = T(sd * SF_JK[k][0], SF_JK[k][1] + dy + 80 * str, 120);
     // the empty sleeves: from the seam down, a little out, swinging
-    const sl = {}; for (const sd of [-1, 1]) { const sm = [sd * SF_JK.sm[0] * kW, SF_JK.sm[1] + dy], a = sway * 1.4 + sd * 0.04 * (1 - str), L = 880;
-        sl[sd < 0 ? 'L' : 'R'] = [T(sm[0] + sd * 6, sm[1] + 10), T(sm[0] + sd * 22 + Math.sin(a) * L * 0.5, sm[1] + L * 0.5), T(sm[0] + sd * 30 + Math.sin(a) * L, sm[1] + L)]; }
+    const sl = {}; for (const sd of [-1, 1]) { const sm = [sd * SF_JK.sm[0] * kW, SF_JK.sm[1] + dy], a = sway * 1.4 + sd * (0.04 + 0.05 * str), L = 880;
+        sl[sd < 0 ? 'L' : 'R'] = [T(sm[0] + sd * (6 + 40 * str), sm[1] + 10), T(sm[0] + sd * (22 + 50 * str) + Math.sin(a) * L * 0.5, sm[1] + L * 0.5), T(sm[0] + sd * (30 + 60 * str) + Math.sin(a) * L, sm[1] + L)]; }
     return { L: S.L, R: S.R, col: col_, sl, s, lift, c, bounce, F, nb, dy };
 }
 function sFJacketDrape(ctx, x, y, s, Lt, t, o = {}) {
-    const J = sFJacketPts(x, y, s, Object.assign({ t }, o)), lc = o.col || SF_LEATHER, lx = Lt.x ?? 0.5, wrap = o.wrap ?? (o.lift > 0.01 ? 0 : 1);
+    const J = sFJacketPts(x, y, s, Object.assign({ t }, o)), lc = o.col || '#6a4228', lx = Lt.x ?? 0.5, wrap = o.wrap ?? (o.lift > 0.01 ? 0 : 1);
     const tone = (c_, q) => col(mix(c_, q >= 0 ? (Lt.key || '#ffffff') : '#05060c', Math.abs(q)));
     const L = J.L, R = J.R, C_ = J.col, sw = Math.max(1, 3.2 * s);
     const panel = (S, sd) => { const p = [S.cp, S.sh, S.sm, S.oe, S.oh, S.fe, S.nt]; smoothPath(ctx, p, true, 0.35); };
@@ -173,14 +177,27 @@ function sFJacketDrape(ctx, x, y, s, Lt, t, o = {}) {
         smoothPath(ctx, [L.cp, C_.ctL, C_.cbL, C_.ctR, R.cp, C_.cnR, C_.cnL], true, 0.4); ctx.fill();
         ctx.strokeStyle = tone(lc, 0.25); ctx.globalAlpha = 0.5; ctx.lineWidth = Math.max(1, 3 * s); ctx.beginPath(); ctx.moveTo(C_.ctL[0], C_.ctL[1]); ctx.quadraticCurveTo(C_.cbL[0], C_.cbL[1] - 12 * s, C_.ctR[0], C_.ctR[1]); ctx.stroke(); ctx.globalAlpha = 1;
         // while it is held up behind her the front panels hang behind her too
-        if (wrap < 0.999) for (const [S, sd] of [[L, -1], [R, 1]]) { panel(S, sd); ctx.fillStyle = lg(ctx, S.cp[0], 0, S.sm[0], 0, [[0, tone(lc, lit(sd) ? -0.15 : -0.4)], [1, tone(lc, lit(sd) ? 0.05 : -0.5)]]); ctx.fill(); }
-        if (wrap < 0.999) sFJacketSleeves(ctx, J, lc, Lt, s, tone, lit);
+        // (we see its inside: the lining, the leather facings along the front edges and the collar's underside)
+        if (wrap < 0.999) for (const [S, sd] of [[L, -1], [R, 1]]) { panel(S, sd); ctx.fillStyle = lg(ctx, S.cp[0], 0, S.sm[0], 0, [[0, tone(SF_LINING, lit(sd) ? 0.1 : -0.22)], [1, tone(SF_LINING, lit(sd) ? 0.2 : -0.35)]]); ctx.fill();
+            ctx.save(); ctx.clip();
+            // the quilting: a diamond grid stitched through the lining
+            ctx.strokeStyle = col(_dk(SF_LINING, 0.45), 0.45); ctx.lineWidth = Math.max(1, 2 * s); const g = 70 * s, x0 = Math.min(S.cp[0], S.oh[0]) - 200 * s, x1 = Math.max(S.cp[0], S.oh[0]) + 200 * s, y0 = S.cp[1] - 100 * s, y1 = S.fe[1] + 50 * s;
+            ctx.beginPath(); for (let xx = x0 - (y1 - y0); xx < x1; xx += g) { ctx.moveTo(xx, y0); ctx.lineTo(xx + (y1 - y0), y1); ctx.moveTo(xx + (y1 - y0), y0); ctx.lineTo(xx, y1); } ctx.stroke();
+            ctx.fillStyle = lg(ctx, 0, S.sm[1], 0, S.fe[1], [[0, col('#000', 0)], [1, col('#000', 0.3)]]); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+            // the leather facing inside the front edge, and the hem band
+            ctx.strokeStyle = tone(lc, lit(sd) ? 0.05 : -0.25); ctx.lineWidth = 110 * s; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(S.cp[0], S.cp[1]); ctx.lineTo(S.lp[0], S.lp[1]); ctx.lineTo(S.nt[0], S.nt[1]); ctx.lineTo(S.fe[0], S.fe[1]); ctx.stroke();
+            ctx.lineWidth = 70 * s; ctx.beginPath(); ctx.moveTo(S.fe[0], S.fe[1] - 20 * s); ctx.lineTo(S.oh[0], S.oh[1] - 20 * s); ctx.stroke();
+            ctx.restore(); ctx.strokeStyle = col(_dk(lc, 0.7), 0.7); ctx.lineWidth = Math.max(1, 2.5 * s); panel(S, sd); ctx.stroke(); }
+        if (wrap < 0.999) sFJacketSleeves(ctx, J, lc, Lt, s, tone, lit, 0.15 * clamp(J.lift));
         ctx.restore();
     }
     if (o.layer === 'front' || o.layer === 'both') { if (wrap <= 0.001) return J;
         ctx.save();
         // the front panels swing over her shoulders (wrap: the share of their length that has come round to the front)
-        if (wrap < 0.999) { const yTop = Math.min(L.sm[1], R.sm[1]) - 60 * s, yb = lerp(yTop + 120 * s, L.fe[1] + 40 * s, easeOut(wrap, 2)); ctx.beginPath(); ctx.moveTo(-4000, -4000); ctx.lineTo(4000, -4000); ctx.lineTo(4000, yb - 60 * s); ctx.quadraticCurveTo((L.fe[0] + R.fe[0]) / 2, yb + 50 * s, -4000, yb - 60 * s); ctx.closePath(); ctx.clip(); }
+        if (wrap < 0.999) { const yTop = Math.min(L.sm[1], R.sm[1]) - 40 * s, yb = lerp(yTop + 90 * s, L.fe[1] + 60 * s, easeOut(wrap, 1.6)), x0 = L.oe[0] - 160 * s, x1 = R.oe[0] + 160 * s, xm = (L.nt[0] + R.nt[0]) / 2;
+            // the fronts come round the shoulders: the outer edges and sleeves first, the front edges last (a soft arc)
+            ctx.beginPath(); ctx.moveTo(-4000, -4000); ctx.lineTo(4000, -4000); ctx.lineTo(4000, yb + 40 * s); ctx.lineTo(x1, yb + 40 * s); ctx.bezierCurveTo(x1 - 120 * s, yb + 40 * s, xm + 120 * s, yb - 110 * s * (1 - wrap), xm, yb - 110 * s * (1 - wrap));
+            ctx.bezierCurveTo(xm - 120 * s, yb - 110 * s * (1 - wrap), x0 + 120 * s, yb + 40 * s, x0, yb + 40 * s); ctx.lineTo(-4000, yb + 40 * s); ctx.closePath(); ctx.clip(); }
         sFJacketSleeves(ctx, J, lc, Lt, s, tone, lit);
         for (const [S, sd] of [[L, -1], [R, 1]]) {
             // the panel: lit toward the key, its front edge rolling under (a dark line), the drape folds from the shoulder
@@ -214,14 +231,18 @@ function sFJacketDrape(ctx, x, y, s, Lt, t, o = {}) {
     return J;
 }
 // the empty sleeves hanging from the seams (behind the panels' outer edges)
-function sFJacketSleeves(ctx, J, lc, Lt, s, tone, lit) {
+function sFJacketSleeves(ctx, J, lc, Lt, s, tone, lit, up = 0) {
     for (const sd of [-1, 1]) { const q = J.sl[sd < 0 ? 'L' : 'R'], w0 = 92 * s, w1 = 74 * s;
         const n = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; }, n0 = n(q[0], q[2]);
         const pts = [[q[0][0] + n0[0] * w0, q[0][1] + n0[1] * w0], [q[1][0] + n0[0] * (w0 + w1) / 2 + sd * 6 * s, q[1][1]], [q[2][0] + n0[0] * w1, q[2][1] + n0[1] * w1], [q[2][0] - n0[0] * w1, q[2][1] - n0[1] * w1], [q[1][0] - n0[0] * (w0 + w1) / 2, q[1][1]], [q[0][0] - n0[0] * w0, q[0][1] - n0[1] * w0]];
-        smoothPath(ctx, pts, true, 0.3); ctx.fillStyle = lg(ctx, q[0][0] - sd * w0, 0, q[0][0] + sd * w0, 0, [[0, tone(lc, -0.5)], [0.6, tone(lc, lit(sd) ? -0.12 : -0.38)], [1, tone(lc, lit(sd) ? -0.02 : -0.55)]]); ctx.fill();
+        smoothPath(ctx, pts, true, 0.3); ctx.fillStyle = lg(ctx, q[0][0] - sd * w0, 0, q[0][0] + sd * w0, 0, [[0, tone(lc, -0.5 + up)], [0.6, tone(lc, (lit(sd) ? -0.12 : -0.38) + up)], [1, tone(lc, (lit(sd) ? -0.02 : -0.55) + up)]]); ctx.fill();
         ctx.save(); ctx.clip(); ctx.strokeStyle = tone(lc, -0.65); ctx.globalAlpha = 0.5; ctx.lineWidth = Math.max(1, 3.5 * s);
         for (const u of [0.35, 0.5, 0.68]) { const a = [lerp(q[0][0], q[2][0], u), lerp(q[0][1], q[2][1], u)]; ctx.beginPath(); ctx.moveTo(a[0] - w0, a[1] - 12 * s); ctx.quadraticCurveTo(a[0], a[1] + 16 * s, a[0] + w0, a[1] - 8 * s); ctx.stroke(); }
-        ctx.restore(); ctx.globalAlpha = 1; }
+        // a long soft sheen down the sleeve, the cuff's band and its dark opening
+        ctx.globalAlpha = 1; ctx.filter = `blur(${Math.max(1, 6 * s).toFixed(1)}px)`; ctx.strokeStyle = col(mix(lc, Lt.key || '#fff', 0.5), lit(sd) ? 0.32 : 0.12); ctx.lineWidth = 16 * s; ctx.beginPath(); ctx.moveTo(q[0][0] + sd * 30 * s, q[0][1] + 60 * s); ctx.quadraticCurveTo(q[1][0] + sd * 34 * s, q[1][1], q[2][0] + sd * 26 * s, q[2][1] - 60 * s); ctx.stroke(); ctx.filter = 'none';
+        ctx.strokeStyle = tone(lc, -0.6); ctx.lineWidth = Math.max(1, 5 * s); ctx.beginPath(); ctx.moveTo(q[2][0] - w1, q[2][1] - 40 * s); ctx.lineTo(q[2][0] + w1, q[2][1] - 40 * s); ctx.stroke();
+        ctx.restore(); ctx.globalAlpha = 1;
+        ctx.strokeStyle = col(_dk(lc, 0.7), 0.6); ctx.lineWidth = Math.max(1, 2.4 * s); smoothPath(ctx, pts, true, 0.3); ctx.stroke(); }
 }
 // ---------------------------------------------------------------- F2 · Elin shivering (22.727 – 23.636)
 shot2(22.7273, 23.6364, (ctx, lt, t) => {
@@ -419,3 +440,145 @@ function sFGunPanels(ctx, x, y, s, P, e, Lt, t, S, oa, wL, wR) {
     }
     ctx.restore();
 }
+
+// ---------------------------------------------------------------- a man down on one knee (the legs only; F4)
+// (X, Z) his hips (world, metres); the screen-left knee on the floor with its shin back along it, the screen-right
+// knee up with that foot flat in front; o.hip the hips' height; drawn before his bust (cut at the belt)
+function sFKneel(ctx, C, X, Z, Lt, o = {}) {
+    const P3 = q => cvP(C, X + q[0], q[1], Z - q[2]), Sz = dz => C.f / (Z - dz), lx = Lt.x ?? 0.5, pants = o.pants || SF_PANTS, shoe = o.shoe || SF_SHOE, hy = o.hip ?? 0.5;
+    const tone = (c, q) => col(mix(c, q >= 0 ? (Lt.key || '#ffffff') : '#06080e', Math.abs(q)));
+    const legs = [{ hip: [-0.09, hy, 0.0], kn: [-0.12, 0.075, 0.16], an: [-0.11, 0.07, -0.26], down: true }, { hip: [0.09, hy, 0.0], kn: [0.3, 0.44, 0.24], an: [0.31, 0.085, 0.28] }];
+    // the shadows: under the knee on the floor, under the near foot
+    { const k0 = P3(legs[0].kn), a1 = P3([0.32, 0, 0.3]); contactShadow(ctx, k0[0], k0[1] + 0.03 * Sz(0.16), 0.13 * Sz(0.16), 0.7); contactShadow(ctx, a1[0], a1[1], 0.14 * Sz(0.3), 0.75);
+      const h0 = P3([0, 0, 0]); contactShadow(ctx, h0[0], h0[1], 0.3 * Sz(0), 0.45); }
+    for (const g of legs) { const H = P3(g.hip), K = P3(g.kn), N = P3(g.an), sh = Sz(g.hip[2]), sk = Sz(g.kn[2]), sa = Sz(g.an[2]);
+        const lit = (g.hip[0] > 0) === (lx >= 0);
+        // the thigh (a tapered quad, hip to knee), the shin (knee to ankle), the knee's round
+        const quad = (a, b, wa, wb, c0) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+            ctx.fillStyle = lg(ctx, a[0] - nx * wa, a[1] - ny * wa, a[0] + nx * wa, a[1] + ny * wa, [[0, tone(c0, lx >= 0 ? -0.55 : 0.05)], [0.55, tone(c0, -0.25)], [1, tone(c0, lx >= 0 ? 0.05 : -0.55)]]);
+            ctx.beginPath(); ctx.moveTo(a[0] + nx * wa, a[1] + ny * wa); ctx.lineTo(b[0] + nx * wb, b[1] + ny * wb); ctx.lineTo(b[0] - nx * wb, b[1] - ny * wb); ctx.lineTo(a[0] - nx * wa, a[1] - ny * wa); ctx.closePath(); ctx.fill(); };
+        quad(H, K, 0.085 * sh, 0.065 * sk, pants); ctx.fillStyle = tone(pants, lit ? -0.2 : -0.45); ctx.beginPath(); ctx.ellipse(K[0], K[1], 0.068 * sk, 0.062 * sk, 0, 0, TAU); ctx.fill();
+        quad(K, N, 0.06 * sk, 0.05 * sa, pants);
+        // a crease across the knee, the shoe (the toe toward us on the near foot; the sole up behind on the kneeling leg)
+        ctx.strokeStyle = tone(pants, -0.7); ctx.lineWidth = Math.max(1, 0.006 * sk); ctx.beginPath(); ctx.moveTo(K[0] - 0.05 * sk, K[1] + 0.01 * sk); ctx.quadraticCurveTo(K[0], K[1] + 0.04 * sk, K[0] + 0.05 * sk, K[1]); ctx.stroke();
+        if (g.down) { ctx.fillStyle = tone(shoe, -0.2); ctx.beginPath(); ctx.ellipse(N[0], N[1] - 0.03 * sa, 0.045 * sa, 0.04 * sa, 0, 0, TAU); ctx.fill(); }
+        else { const toe = P3([g.an[0] + 0.01, 0.035, g.an[2] + 0.13]), heel = P3([g.an[0], 0.04, g.an[2] - 0.03]), so = Sz(g.an[2] + 0.06);
+            ctx.fillStyle = tone(pants, -0.4); ctx.beginPath(); ctx.moveTo(N[0] - 0.05 * sa, N[1] - 0.02 * sa); ctx.lineTo(N[0] - 0.065 * sa, N[1] + 0.025 * sa); ctx.lineTo(N[0] + 0.065 * sa, N[1] + 0.025 * sa); ctx.lineTo(N[0] + 0.05 * sa, N[1] - 0.02 * sa); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = tone(shoe, -0.1); ctx.beginPath(); ctx.ellipse((toe[0] + heel[0]) / 2, (toe[1] + heel[1]) / 2, 0.058 * so, Math.abs(toe[1] - heel[1]) / 2 + 0.03 * so, 0, 0, TAU); ctx.fill();
+            ctx.fillStyle = tone(shoe, 0.3); ctx.beginPath(); ctx.ellipse(toe[0] + 0.01 * so * (lx >= 0 ? 1 : -1), toe[1] - 0.02 * so, 0.024 * so, 0.011 * so, 0, 0, TAU); ctx.fill(); } }
+    // the seat of the trousers between the hips (the belt line is the bust's)
+    const h0 = P3([-0.15, hy + 0.06, 0]), h1 = P3([0.15, hy + 0.06, 0]), hb = P3([0, hy - 0.05, 0.02]);
+    ctx.fillStyle = tone(pants, -0.35); ctx.beginPath(); ctx.moveTo(h0[0], h0[1]); ctx.lineTo(h1[0], h1[1]); ctx.quadraticCurveTo(h1[0], hb[1], hb[0], hb[1]); ctx.quadraticCurveTo(h0[0], hb[1], h0[0], h0[1]); ctx.closePath(); ctx.fill();
+}
+// the state of the placing over F4
+function sF4State(t) {
+    const crouch = easeOut(span(t, 25.0, 25.18), 2), lower = easeInOut(span(t, 25.02, 25.34), 2.2), wrap = easeOut(span(t, 25.33, 25.47), 2);
+    const tc = t - 25.34, flinch = tc > 0 ? (1 - Math.exp(-tc / 0.03)) * Math.exp(-tc / 0.17) : 0;
+    const press = smooth(span(t, 25.42, 25.48)) * (1 - smooth(span(t, 25.56, 25.66))), rel = smooth(span(t, 25.56, 25.7)), off = easeInOut(span(t, 25.66, 26.02), 2), rise = easeInOut(span(t, 26.0, 26.4), 2);
+    const up = smooth(span(t, 25.7, 25.8)) * (1 - smooth(span(t, 26.05, 26.18))), meet = smooth(span(t, 25.8, 25.86)) * (1 - smooth(span(t, 25.94, 26.0)));
+    const k = lerp(1, 0.1, smooth(span(t, 25.34, 25.4))) + 0.2 * smooth(span(t, 25.95, 26.35));   // her shivering stops dead at the touch, then a little comes back
+    return { crouch, lower, lift: 1.35 * (1 - lower), wrap, flinch, press, rel, off, rise, up, meet, k, swing: 0.07 * Math.sin((t - 25.0) * 9) * (1 - lower) * Math.min(1, (t - 24.95) * 8) };
+}
+// ---------------------------------------------------------------- F4 · the jacket laid over her shoulders (25.0 – 26.364)
+// A slow push-in on the two of them. He is down on one knee behind her right (screen-right) side, the jacket held open
+// by its shoulders above and behind her; he lowers it (25.04–25.34); it touches (25.34: her flinch, her shivering stops
+// dead), the fronts swing over her shoulders and it settles on the A major 9 (25.4545) with a bounce through the
+// leather; his hands rest a moment, the fingers open (25.62), lift away (25.86) and he starts to get up. Her eyes go to
+// her shoulder, then up to him (25.7); his meet hers for a beat (25.8) and drop. Nobody smiles.
+const SF4 = { el: [-0.62, 2.7], gm: [-0.47, 2.98] };
+shot2(25.0, 26.3636, (ctx, lt, t) => {
+    const hh = ssHand(t, 2.5, 41), BB = sABeam(t, 0.1), b = BB.b * SF_BK, lk = sFLamp(t), S = sF4State(t), push = easeInOut(span(t, 25.0, 26.3636), 1.6);
+    const f = lerp(3300, 3900, push), C = cvCam({ f, cx: 560 + 0.036 * f + hh.x, hy: 690 - 0.03 * f + hh.y, X: -0.5, Y: 0.95 }); C.near = 0.5;
+    cvBlurLayer(ctx, 'sf4bg', 5, c => { sAVault(c, t, C, { ajar: 0.42, far: true, lamp: lk, beaconK: SF_BK }); sAVaultFinish(c, t, C, { amb: '#1c2340', lamp: lk, beaconK: SF_BK }); });
+    const LtE = { x: -0.45, key: '#e0c8b0', amb: '#0c1020', rim: '#8aa6ff', rimK: 1.0, k: 0.7 }, LtG = { x: -0.5, key: '#d8c4b0', amb: '#0a0e1c', rim: '#9ab0ff', rimK: 1.3, k: 0.62 };
+    // ---- her
+    const Sh = sFShiver(t, S.k, 61), fl = S.flinch, gaze = smooth(span(t, 25.4, 25.5)) * (1 - S.up);
+    const exE = sFE(sFColdEx(t, S.k, Sh), { yaw: -0.12 + 0.14 * S.up + 0.06 * gaze, pitch: 0.14 - 0.06 * fl - 0.1 * S.up, roll: 0.03 - 0.03 * fl, lookX: lerp(lerp(-0.25, 0.45, gaze), 0.62, S.up), lookY: lerp(lerp(0.45, 0.55, gaze), -0.55, S.up),
+        shoulders: 0.5 * S.k + 0.12 * Sh.br + 0.42 * fl, open: 0.82 + 0.3 * fl + 0.08 * S.up, browUp: 0.12 + 0.35 * fl + 0.12 * S.up, jaw: Sh.chat + 0.08 * fl, breath: 0.25 + 0.45 * Sh.br * S.k + 0.35 * fl, sad: 0.3 + 0.15 * S.up,
+        blink: Math.max(hxBlink(t, 611, 2.6) * (1 - fl) * (1 - S.up), t > 26.2 && t < 26.3 ? Math.sin((t - 26.2) / 0.1 * Math.PI) : 0) });
+    const PE = ssV3Cast('elin', t), X = SF4.el[0], Z = SF4.el[1], k = 1, A = ssAt(C, X - 0.02 * k, 0.7, Z + 0.04 * k), sE = A.s;
+    const jk = { lift: S.lift, wrap: S.wrap, land: SF_SETTLE, dy: 14 * S.press, swing: S.swing };
+    const J = sFJacketPts(A.x, A.y, sE, Object.assign({ P: PE, ex: exE, t }, jk));
+    // ---- him: down on one knee behind her, leaning in
+    const gY = 1.04 - 0.06 * S.crouch + 0.05 * S.rise, G = ssAt(C, SF4.gm[0], gY, SF4.gm[1]), gs = G.s, PG = ssV3Cast('gunmanShirt', t);
+    const exG = { yaw: -0.3 + 0.08 * S.rise, bodyYaw: -0.25, pitch: 0.3 - 0.12 * S.meet - 0.15 * S.rise, roll: -0.04, lookX: -0.45 + 0.1 * S.meet, lookY: 0.6 - 0.35 * S.meet - 0.2 * S.rise, browIn: 0.32 + 0.1 * S.meet, browDown: 0.15, browUp: 0.05 * S.meet,
+        press: 0.22, jaw: 0.02, breath: 0.35 + 0.1 * Math.sin(t * 2.1), shoulders: 0.1, blink: Math.max(hxBlink(t, 419, 3.1), t > 25.97 && t < 26.07 ? Math.sin((t - 25.97) / 0.1 * Math.PI) : 0), still: true };
+    // his wrists: over the jacket's shoulder seams (the fingers curl over the shoulder toward us), then lifted off and back
+    const grip = (S2, sd) => [S2.sm[0] - sd * 18 * gs, S2.sm[1] - 112 * gs - 70 * gs * S.rel];
+    const rest = sd => [G.x + (sd < 0 ? -60 : 300) * gs, G.y + (sd < 0 ? 1150 : 1080) * gs];
+    const wOf = sd => { const g = grip(sd < 0 ? J.L : J.R, sd), r = rest(sd); return [lerp(g[0], r[0], S.off), lerp(g[1], r[1], S.off) - 60 * gs * Math.sin(S.off * Math.PI)]; };
+    const wL = wOf(-1), wR = wOf(1), late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
+    // the elbows: nearly straight arms reaching forward round her (foreshortened), a soft sag; the rig's own once he lets go
+    const BG = cv2Body(G.x, G.y, gs, PG, exG, {}), elb = (sh, w) => S.off > 0.5 ? undefined : [lerp(sh[0], w[0], 0.55), lerp(sh[1], w[1], 0.55) + 70 * gs];
+    const eL = elb(BG.L, wL), eR = elb(BG.R, wR);
+    const hands = c => { for (const sd of ['L', 'R']) { const L = late[sd]; if (!L) continue; const q = L.q, sg = sd === 'L' ? -1 : 1;
+        c.save(); c.setTransform(L.M);
+        // letting go: the fingers uncurl a little and the hand tips back (the fingertips leave the leather last)
+        const rot = lerp(Math.PI + sg * 0.12 - sg * 0.5 * S.rel, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2, S.off), hold = 1 - S.rel;
+        cvHand2(c, q.wx, q.wy, 1, rot, sg, PG.skin, LtG, { pose: { f: [lerp(0.3, 0.5, hold), lerp(0.32, 0.55, hold), lerp(0.36, 0.6, hold), lerp(0.4, 0.64, hold)], sp: 0.04, th: { abd: 0.4, opp: 0.25, flex: 0.3 } }, roll: lerp(0.25, 1.1, S.off), pitch: 0.5 * S.rel * (1 - S.off), size: 1.0 });
+        c.restore(); } };
+    sALit(ctx, 'sf4gm', c => {
+        const hipY = gY - 0.5; sFKneel(c, C, SF4.gm[0] + 0.02, SF4.gm[1] + 0.06, LtG, { hip: hipY });
+        const belt = Math.min(G.y + 960 * gs, cvP(C, SF4.gm[0], hipY + 0.07, SF4.gm[1] + 0.06)[1]); c.save(); c.beginPath(); c.rect(-400, -400, W + 800, belt + 400); c.clip();
+        hvFace(c, G.x, G.y, gs, PG, exG, LtG, t, { arms: { L: { w: wL, elbow: eL, handFn: keep('L') }, R: { w: wR, elbow: eR, handFn: keep('R') } } }); c.restore();
+        // the trousers' waistband and belt over the cut
+        { const a = BG.waistL, b_ = BG.waistR, y0 = belt - 14 * gs, x0 = Math.min(a[0], BG.hipL[0]) - 12 * gs, x1 = Math.max(b_[0], BG.hipR[0]) + 12 * gs; c.fillStyle = col(mix(SF_PANTS, '#06080e', 0.35)); c.beginPath(); c.roundRect(x0, y0, x1 - x0, 90 * gs, 20 * gs); c.fill();
+          c.fillStyle = col('#1a120c'); c.fillRect(x0, y0, x1 - x0, 34 * gs); c.fillStyle = col(mix('#a08a60', LtG.key, 0.3), 0.8); c.fillRect(lerp(x0, x1, 0.42), y0 + 4 * gs, 40 * gs, 26 * gs); }
+        if (S.off >= 0.45) hands(c);
+        ssCatch(c, cvEyes(G.x, G.y, gs, PG, exG), gs, '#cfe0ff', 0.25 + 0.4 * b, { dx: 4, dy: 5, open: 1 - clamp(exG.blink || 0) });
+    }, { shade: ['#323a5a', [{ x: G.x - 300, y: G.y - 100, r: 700, c: '#ffd2a8', a: 0.3 * lk + 0.08 }, { x: G.x + 300, y: G.y + 200, r: 700, c: '#b8c8ff', a: 0.25 + 0.35 * b }]],
+         rims: [{ dx: -5, dy: 0, c: SA_BLUE2, a: 0.18 + 0.45 * b, blur: 2.4 }, { dx: 4, dy: 2, c: '#ffc890', a: 0.15 * lk + 0.05, blur: 2 }] });
+    sALit(ctx, 'sf4el', c => {
+        const M0 = c.getTransform();
+        sFSitter(c, C, X, Z, PE, exE, LtE, t, { arms: 'cross', rub: Sh.rub * S.k, rub2: Sh.rub2 * S.k, grip: 0.6 + 0.3 * fl, trem: Sh.tr, jacket: jk,
+            under: cc => { if (S.wrap < 0.5) { cc.save(); cc.setTransform(M0); hands(cc); cc.restore(); } },
+            over: cc => { if (S.wrap >= 0.5 && S.off < 0.45) { cc.save(); cc.setTransform(M0); hands(cc); cc.restore(); } } });
+    }, { shade: ['#3a4262', [{ x: A.x - 300, y: A.y - 200, r: 700, c: '#ffd2a8', a: 0.35 * lk + 0.1 }, { x: A.x + 500, y: A.y, r: 700, c: '#b8c8ff', a: 0.25 + 0.4 * b }]],
+         rims: [{ dx: -5, dy: 2, c: SA_BLUE2, a: 0.2 + 0.5 * b, blur: 3 }, { dx: 4, dy: 3, c: '#ffc890', a: 0.2 * lk + 0.06, blur: 2.5 }] });
+    ssCatch(ctx, cvEyes(A.x, A.y, sE, PE, exE), sE, '#cfe0ff', 0.3 + 0.4 * b, { dx: 4, dy: 5, open: 1 - clamp(exE.blink || 0) });
+    if (sFDbg()) for (const [p, c] of [[J.L.sm, '#f00'], [J.R.sm, '#f00'], [wL, '#0f0'], [wR, '#0f0']]) sFDot(ctx, p, c);
+}, { post: { grade: 'rgba(40,60,130,0.2)', vig: 1.0 }, name: 'F4 the jacket over her shoulders' });
+
+// ---------------------------------------------------------------- shared night-1 helpers
+// his gun propped against the back wall at SF_POS.rifle, in any camera C (the butt on the floor, leaning back)
+function sFRifleAt(ctx, C, Lt, o = {}) { const [X, Z] = SF_POS.rifle, F = ssAt(C, X, 0, Z); if (Z < (C.near ?? 0.6)) return; sFRifle(ctx, F.x, F.y, F.s * 13, o.lean ?? 0.07, Lt, { sling: o.sling ?? 0.3 }); }
+// Karin awake on night 1 (SF_POS.karin): sitting against the boxes in her blanket; ex her face
+function sFKarinSit(ctx, C, Lt, t, ex, o = {}) { const [X, Z] = SF_POS.karin;
+    return ssSitter(ctx, C, X, Z, ssV3Cast('karin', t), ex, Lt, t, Object.assign({ seat: 0.84, hands: true, grip: 0.5, blanket: { col: '#585c66', stripe: '#c86a2a', seed: 9, kx: -0.3, kh: 0.2 } }, o)); }
+
+// ---------------------------------------------------------------- F1 · night falls (21.818 – 22.727)
+// High and wide from the front right, craning down: on the downbeat the lamp is turned down (two flickers, then a low
+// warm glow; the room goes blue). Maj and Sven asleep against the boxes; Elin sitting up, arms wrapped round herself,
+// shivering; the gunman by the door, his gun propped on the wall beside him; Karin awake at the right, watching.
+shot2(21.8182, 22.7273, (ctx, lt, t) => {
+    const hh = ssHand(t, 3, 17), BB = sABeam(t, 0.1), b = BB.b * SF_BK, lk = sFLamp(t), u = easeInOut(span(t, 21.8182, 22.7273), 1.6);
+    const C = cvCam({ f: lerp(1280, 1340, u), cx: 540 + hh.x, hy: lerp(285, 305, u) + hh.y, X: -0.2, Y: lerp(2.4, 2.25, u) }); C.near = 0.6;
+    sAVault(ctx, t, C, { ajar: 0.42, lamp: lk, beaconK: SF_BK });
+    sAProps(ctx, t, C, 'far');
+    const LtH = { x: -0.4, key: col(mix('#8a90b8', '#ffd2a2', lk)), amb: '#101628', rim: '#8aa6ff', rimK: 1.0, k: 0.7 + 0.2 * lk };
+    // the gunman by the door: weight on one leg, arms loose, his head turned toward the room; the gun on the wall
+    sALit(ctx, 'sf1r', c => sFRifleAt(c, C, LtH), { rims: [{ dx: -3, dy: 0, c: SA_BLUE2, a: 0.2 + 0.4 * b, blur: 1.2 }] });
+    { const [X, Z] = SF_POS.gun, F = ssAt(C, X, 0, Z), P = ssV3Cast('gunmanBare', t);
+      const ex = { yaw: -0.22, lookX: -0.45, lookY: 0.3, pitch: 0.06, browDown: 0.3, browIn: 0.2, blink: hxBlink(t, 311, 3.1), breath: 0.35 + 0.1 * Math.sin(t * 2) };
+      sALit(ctx, 'sf1g', c => cvFig2(c, F.x, F.y, F.s, P, { bodyYaw: 0.1, weight: -0.6, ex, legs: { L: { th: 0.0, kn: 0.02, ab: 0.06, fd: -0.4 }, R: { th: 0.08, kn: 0.16, ab: 0.03, fa: 0.06, fd: 0.35 } } }, { x: 0.7, key: '#8aa0e8', amb: '#05070d', rim: '#b0c8ff', rimK: 2.4 * (0.55 + 0.45 * b), k: 0.3 + 0.2 * lk }, t),
+        { rims: [{ dx: -3, dy: 0, c: SA_BLUE2, a: 0.25 + 0.6 * b, blur: 1.4 }] }); }
+    sAProps(ctx, t, C, 'mid');
+    // Karin, awake (the right): her eyes go from the lamp to Elin
+    { const F = sAKarinFear(t, { seed: 37, rate: 1.8, sh: 0.4 }), to = smooth(span(t, 22.25, 22.4));
+      sALit(ctx, 'sf1k', c => sFKarinSit(c, C, LtH, t, sAMerge(F.e, { yaw: -0.3, lookX: lerp(-0.4, -0.75, to) + F.dart[0], lookY: lerp(-0.35, 0.1, to), pitch: 0.04, blink: hxBlink(t, 505, 2.9) })),
+        { rims: [{ dx: -3, dy: 1, c: '#a8c0ff', a: 0.3 + 0.4 * b, blur: 1.5 }] }); }
+    // Maj asleep, her head fallen against the boxes; Sven asleep, chin on his chest
+    { const B = 0.5 + 0.5 * Math.sin(t * 1.4 + 1);
+      sALit(ctx, 'sf1s', c => sAFloorSitter(c, C, SF_POS.sven[0], SF_POS.sven[1], SS.sven, { closed: 1, blink: 1, yaw: 0.2, pitch: 0.35, roll: 0.12, sad: 0.1, breath: 0.3 + 0.3 * B, still: true }, LtH, t,
+          { k: 1.08, seat: 0.66, lean: -0.06, blanket: { col: '#5a5e4c', stripe: '#b84a30', seed: 3, kx: 0.0, kh: 0.0 }, pants: '#3a3b42', shoe: '#2a1a10', jacket: '#6a4a2c' }), { rims: [{ dx: -3, dy: 1, c: '#a8c0ff', a: 0.3 + 0.4 * b, blur: 1.5 }] });
+      sALit(ctx, 'sf1m', c => sAFloorSitter(c, C, SF_POS.maj[0], SF_POS.maj[1], SS.maj, { closed: 1, blink: 1, yaw: 0.25, roll: -0.22, pitch: 0.12, sad: 0.15, breath: 0.3 + 0.3 * (1 - B), still: true }, LtH, t,
+          { seat: 0.72, k: 0.97, arms: 'hug', grip: 0.2, lean: -0.08, legs: { kn: { L: [-0.07, 0.46, 0.21], R: [0.08, 0.46, 0.22] }, an: { L: [-0.07, 0.08, 0.3], R: [0.08, 0.08, 0.31] } },
+            shawl: 700, pool: true, blanket: { col: '#6a4a36', stripe: '#d0a050', seed: 5, kx: 0.0, kh: 0.0 }, skirt: '#4a3a2a', pants: '#a88a74', shoe: '#5a2a1a', jacket: '#6c6a32', sleeve: '#6c6a32' }), { rims: [{ dx: -3, dy: 1, c: '#a8c0ff', a: 0.3 + 0.4 * b, blur: 1.5 }] }); }
+    // Elin: sitting up, arms wrapped round herself, shivering
+    { const S = sFShiver(t, 1, 61), ex = sFE(sFColdEx(t, 1, S), { yaw: 0.1, pitch: 0.14, lookX: -0.2, lookY: 0.4, blink: hxBlink(t, 611, 2.6) });
+      sALit(ctx, 'sf1e', c => sFSitter(c, C, SF_POS.elin[0], SF_POS.elin[1], ssV3Cast('elin', t), ex, LtH, t, { arms: 'cross', rub: S.rub, rub2: S.rub2, grip: 0.6, trem: S.tr }),
+        { rims: [{ dx: -3, dy: 1, c: '#a8c0ff', a: 0.3 + 0.45 * b, blur: 1.5 }, { dx: 2, dy: 2, c: '#ffc890', a: 0.25 * lk, blur: 1.5 }] }); }
+    sAProps(ctx, t, C, 'near');
+    const fp = (X, Y, Z, r, c, a) => { const p = cvP(C, X, Y, Z), s = C.f / Z; return { x: p[0], y: p[1], r: r * s, c, a }; };
+    sAVaultFinish(ctx, t, C, { amb: '#1c2340', lamp: lk, beaconK: SF_BK, lights: [fp(-0.62, 0.75, 2.7, 0.5, '#ffd8b0', 0.3 + 0.3 * lk), fp(-1.22, 0.75, 3.0, 0.5, '#ffd8b0', 0.2 + 0.3 * lk), fp(1.0, 0.8, 3.45, 0.5, '#b8c8ff', 0.3 + 0.3 * b), fp(-0.3, 1.6, 4.4, 0.5, '#b8c8ff', 0.25 + 0.4 * b)] });
+}, { post: { grade: 'rgba(40,60,130,0.22)', vig: 1.05 }, name: 'F1 night falls: the lamp turned down' });
