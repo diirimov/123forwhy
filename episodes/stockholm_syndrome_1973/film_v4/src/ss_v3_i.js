@@ -303,6 +303,15 @@ function sIGunPos(t) {
 const sI_GS = 9.6;
 // gun-local (u along the gun from the grip toward the muzzle, v across) -> screen; the gun lies barrel-left (mirrored)
 function sIGunPt(g, u, v) { const c = Math.cos(g.rot), s_ = Math.sin(g.rot), k = sI_GS * g.sc; return [g.x + (-u * c - v * s_) * k, g.y + (-u * s_ + v * c) * k]; }
+// ---- V4 polish: the aftermath in the body
+// sITremor: the shakes once it is over: a physiological tremor (8-12 Hz, incommensurate sines and noise), in px
+function sITremor(t, seed, a) {
+    return [a * (0.55 * Math.sin(t * TAU * 9.1 + seed) + 0.35 * Math.sin(t * TAU * 11.7 + seed * 1.7) + 0.3 * noise1(t * 23, seed)),
+            a * (0.55 * Math.sin(t * TAU * 8.3 + seed * 2.3) + 0.35 * Math.sin(t * TAU * 12.3 + seed * 0.7) + 0.3 * noise1(t * 21, seed + 5))];
+}
+// sIGaze: uncertain eyes: a list of [t, lookX, lookY] fixations, each reached by a quick hop (~55 ms)
+function sIGaze(t, list) { let x = list[0][1], y = list[0][2];
+    for (let i = 1; i < list.length; i++) { const k = smooth(clamp((t - list[i][0]) / 0.055)); if (k <= 0) break; x = lerp(x, list[i][1], k); y = lerp(y, list[i][2], k); } return [x, y]; }
 function sIGunFloor(ctx, g, Lt) {
     // the shadow on the lino (offset while the gun is still in the air), then the gun on its side
     ctx.save(); ctx.translate(g.x + 40 * g.lift + 14, g.y + 70 * g.lift + 18); ctx.rotate(-g.rot); ctx.scale(-1, 1); ctx.filter = `blur(${3 + 14 * g.lift}px)`; ctx.globalAlpha = 0.55 - 0.25 * g.lift;
@@ -348,9 +357,11 @@ shot2(47.2727, 48.1818, (ctx, lt, t) => {
     if (t > sI_GUN.push) { const k = smooth(clamp((t - sI_GUN.push) / 0.14)); w = [w[0] - 300 * k, w[1] + 10 * k]; }
     const hs = 1.22 + 0.3 * up;   // the hand grows a little as it lifts toward the lens
     w = [lerp(w[0], 980, up), lerp(w[1], -200, up)];
+    // V4: the hand shakes: a little while it holds the gun, plainly once it has let go of it and opens empty
+    const trA = 1.8 + 4.2 * rel, tw = sITremor(t, 3.1, trA); w = [w[0] + tw[0], w[1] + tw[1]];
     const pose = t < 47.52 ? 'relaxed' : (t < sI_GUN.up ? 'flat' : 'open');
     const sh = [1200, -320], el = [lerp(w[0] + 300, w[0] + 260, toStock), lerp(w[1] - 260, w[1] - 330, toStock)];
-    const hRot = t < 47.6 ? -1.75 : lerp(-1.75, -1.45, toStock) - 0.2 * up;
+    const hRot = (t < 47.6 ? -1.75 : lerp(-1.75, -1.45, toStock) - 0.2 * up) + 0.012 * trA * Math.sin(t * TAU * 10.3 + 1.1);
     sIGunFloor(ctx, g, LtG);
     // the arm's shadow on the floor, then the arm (lit from above)
     ctx.save(); ctx.filter = 'blur(14px)'; ctx.globalAlpha = 0.35; ctx.strokeStyle = '#0a0c12'; ctx.lineWidth = 120; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sh[0] + 40, sh[1] + 80); ctx.lineTo(el[0] + 40, el[1] + 80); ctx.lineTo(w[0] + 40, w[1] + 80); ctx.stroke(); ctx.restore();
@@ -470,8 +481,9 @@ shot2(48.1818, 49.0909, (ctx, lt, t) => {
         let ex = sAMerge({ yaw: sd * (0.08 + (sd > 0 ? 0.32 : 0.42) * turn), pitch: sd > 0 ? 0.04 : -0.03 - 0.05 * turn, lookX: sd * (0.15 + 0.6 * turn), lookY: 0.05, browIn: 0.3, browUp: 0.25 * (1 - turn), wide: 0.25 * (1 - turn), shoulders: 0.35, blink: 0 }, G.c > 0.05 ? G.ex : {});
         ex.squint = Math.max(ex.squint || 0, sq); ex.closed = Math.max(ex.closed || 0, 0.25 * sq);
         sALit(ctx, 'iR4' + who, c => sBStand(c, C, X, 3.3, P, Lt, t, { yaw: sd * 0.22, weight: 0.3 * sd, ex,
-            arms: (sL, sR, sF) => { const tr = 8 * G.c * sF, lo = sd < 0 ? 70 * sF : 0; return { L: { w: [sL[0] - 120 * sF, sL[1] - 560 * sF + tr + lo * 1.4], elbow: [sL[0] - 210 * sF, sL[1] - 170 * sF + tr], hand: { pose: 'open', roll: 0.25, size: 0.9 } },
-                                                                 R: { w: [sR[0] + 120 * sF, sR[1] - 560 * sF + tr + lo * 0.6], elbow: [sR[0] + 210 * sF, sR[1] - 170 * sF + tr + lo * 0.5], hand: { pose: 'open', roll: 0.25, size: 0.9 } } }; } }),
+            arms: (sL, sR, sF) => { const tr = 8 * G.c * sF, lo = sd < 0 ? 70 * sF : 0, qL = sITremor(t, seed, 9 * sF), qR = sITremor(t, seed + 17, 9 * sF);   // V4: the raised hands shake
+                return { L: { w: [sL[0] - 120 * sF + qL[0], sL[1] - 560 * sF + tr + lo * 1.4 + qL[1]], elbow: [sL[0] - 210 * sF, sL[1] - 170 * sF + tr], hand: { pose: 'open', roll: 0.25, size: 0.9 } },
+                         R: { w: [sR[0] + 120 * sF + qR[0], sR[1] - 560 * sF + tr + lo * 0.6 + qR[1]], elbow: [sR[0] + 210 * sF, sR[1] - 170 * sF + tr + lo * 0.5], hand: { pose: 'open', roll: 0.25, size: 0.9 } } }; } }),
             { shade: [col(mix('#3a4058', '#1a1e2c', K)), [sIL(C, ...V.lamp, 1.6, '#ffc890', 0.35 * (1 - K) + 0.12), sIL(C, X - sd * 0.6, 1.5, 1.0, 1.2, '#8090b0', 0.25)]],
               rims: [{ dx: sd * Math.round(3 + 6 * K), dy: -2, c: '#f6f8ff', a: 0.35 + 0.6 * K, blur: 2 + 3 * K }, { dx: sd * 2, dy: 0, c: '#ffffff', a: 0.5 * K, blur: 1 }] }); }
     // ---- light beams spreading from the opening through the gas, the mid and near gas, the bloom
@@ -582,7 +594,9 @@ shot2(49.0909, 50.3636, (ctx, lt, t) => {
     const Lt = { x: lerp(0.55, -0.2, fl), key: col(mix('#ffdcb0', '#ffffff', fl)), amb: '#3a3038', rim: '#ffd29a', rimK: 0.9, k: 0.92 + 0.25 * fl };
     // ---- Elin behind, right: the leather jacket over her shoulders, held closed; blinking at the light
     { const s = lerp(0.6, 0.64, u), fx = 760 + 6 * Math.sin(walk / 2 + 1), fy = 600 + 7 * Math.abs(Math.sin(walk / 2 + 1)), fe = sIFlinch(t - 0.03, 9), P = ssV3Cast('elin', t);
-      const ex = { yaw: -0.2 - 0.2 * fe.k, lookX: -0.25, lookY: 0.15, squint: 0.5 + 0.4 * fe.k, closed: 0.8 * fe.k, browIn: 0.5, sad: 0.3, tear: 0.4, shoulders: 0.5, pitch: 0.08, blink: fe.k > 0.1 ? 0 : hxBlink(t, 31, 2.1), still: true };
+      // V4: her exhale comes a moment after Karin's (the shoulders drop, the eyes close), then her eyes go to Karin
+      const exE = smooth(span(t, 49.5, 49.68)) * (1 - smooth(span(t, 49.95, 50.25))), gE = sIGaze(t, [[49.09, -0.25, 0.15], [50.05, -0.5, 0.2], [50.24, -0.3, 0.32]]);
+      const ex = { yaw: -0.2 - 0.2 * fe.k, lookX: gE[0], lookY: gE[1], squint: (0.5 + 0.4 * fe.k) * (1 - 0.4 * exE), closed: Math.max(0.8 * fe.k, 0.5 * exE), browIn: 0.5 - 0.2 * exE, sad: 0.3, tear: 0.4, shoulders: 0.5 - 0.25 * exE, jaw: 0.07 * exE, pitch: 0.08 - 0.04 * exE, breath: 0.35 + 0.3 * (1 - exE), blink: fe.k > 0.1 ? 0 : hxBlink(t, 31, 2.1), still: true };
       cvBlurLayer(ctx, 'iE5', 1.2, c => sALit(c, 'iE5', cc => { cc.save(); cc.beginPath(); cc.rect(-200, -200, W + 400, H + 400); cc.clip();
               const jk = typeof sFJacketDrape === 'function';
               if (jk) sFJacketDrape(cc, fx, fy, s, Lt, t, { P, ex, layer: 'back', close: 0.7 });
@@ -597,7 +611,14 @@ shot2(49.0909, 50.3636, (ctx, lt, t) => {
       sALit(ctx, 'iC5', c => { hvFace(c, fx, fy, s, P, ex, Lt, t, { arms: { L: false, R: false }, hem: 2400 }); sIHeadgear(c, fx, fy, s, 'cap', { yaw: 0.3 }); },
         { shade: ['#6a6068', [{ x: fx + 400 * s, y: fy - 60 * s, r: 600 * s, c: '#fff0dc', a: 0.75 }, { x: fx + F.x * 300 * s, y: fy, r: 700 * s, c: '#ffffff', a: 0.8 * fl }]], rims: [{ dx: -4, dy: 1, c: '#ffd29a', a: 0.35, blur: 2 }] }); }
     // ---- Karin
-    const ex = sIKarinDayEx(t, { lookX: 0.05, yaw: 0.06 });
+    // V4: relief: between the first flashes she breathes in and lets it all out (49.2 - 49.75): the shoulders drop under
+    // the blanket, the eyes close, the lips part, the brows let go; then the eyes start to move (the officer, the
+    // crowd on either side, down), uncertain, and the tension comes back into the brows and the mouth
+    const inh = smooth(span(t, 49.17, 49.33)) * (1 - smooth(span(t, 49.33, 49.5))), exh = smooth(span(t, 49.33, 49.5)) * (1 - smooth(span(t, 49.8, 50.15)));
+    const gz = sIGaze(t, [[49.09, 0.05, 0.15], [49.86, -0.42, 0.08], [50.02, 0.32, 0.12], [50.16, 0.05, 0.34], [50.27, -0.2, 0.12]]), tens = smooth(span(t, 49.85, 50.1));
+    const ex = sIKarinDayEx(t, { lookX: gz[0], yaw: 0.06 + 0.06 * gz[0], lookY: gz[1], pitch: 0.06 - 0.05 * exh + 0.03 * inh });
+    ex.shoulders += 0.14 * inh - 0.22 * exh; ex.breath += 0.35 * inh - 0.15 * exh; ex.closed = Math.max(ex.closed, 0.55 * smooth(span(t, 49.4, 49.5)) * (1 - smooth(span(t, 49.7, 49.82))));
+    ex.jaw += 0.09 * exh; ex.browIn = ex.browIn - 0.25 * exh + 0.12 * tens; ex.fearBrow += 0.12 * tens; ex.press = 0.3 * tens * (1 - exh); ex.lipQ = 0.15 * tens; ex.squint *= 1 - 0.5 * exh;
     sIKarinDay(ctx, t, Object.assign({ key: 'a' }, k, { after: (c, fx, fy, s) => {
         // the officer's hand on her (screen-left) shoulder, over the blanket: his navy sleeve from the left edge
         const hx = fx - 330 * s, hy = fy + 300 * s, P = sIPoliceP(931), LtH = Object.assign({}, Lt);
@@ -713,10 +734,15 @@ shot2(50.9091, 52.2727, (ctx, lt, t) => {
     // ---- Karin, right foreground: she steps toward them, her hand out, palm open; the officer's hand on her shoulder
     {   const step = easeInOut(clamp((t - 51.0) / 0.4), 2), reach = easeOut(clamp((t - 51.05) / 0.35)), say = smooth(span(t, 51.32, 51.45)) * (1 - 0.6 * smooth(span(t, 51.95, 52.15)));
         const pull = smooth(span(t, 51.6, 51.9)), fx = 800 - 70 * step + 25 * pull, fy = 760 + 18 * step, s = 1.0 + 0.04 * step, fl2 = sIFlinch(t, 7);
-        const ex = { open: 0.85, sad: 0.25 + 0.25 * say, browIn: 0.55, browUp: 0.45 + 0.2 * say, fearBrow: 0.55, tear: 0.55, squint: 0.15 + 0.4 * fl2.k, closed: 0.5 * fl2.k,
-            jaw: 0.05 + 0.32 * say * (0.75 + 0.25 * Math.sin((t - 51.3) * 19)), lipQ: 0.25 * say, yaw: -0.48, pitch: 0.02 - 0.05 * step, roll: -0.04, lookX: -0.8, lookY: 0.08, shoulders: 0.3, breath: 0.5,
+        // V4: her eyes cannot settle: on the men, to the officer's hand on her shoulder as he holds her back (51.66), back,
+        // down (52.0), back; between the words the lips press and the jaw tightens; the shoulders heave a little
+        const gz = sIGaze(t, [[50.9, -0.8, 0.08], [51.66, 0.45, 0.3], [51.8, -0.75, 0.1], [52.0, -0.45, 0.38], [52.12, -0.82, 0.06]]), cl = smooth(span(t, 51.0, 51.2)) * (1 - say), hv = 0.5 + 0.5 * Math.sin(t * TAU * 1.3);
+        const ex = { open: 0.85, sad: 0.25 + 0.25 * say, browIn: 0.55 + 0.1 * cl, browUp: 0.45 + 0.2 * say, fearBrow: 0.55, tear: 0.55, squint: 0.15 + 0.4 * fl2.k, closed: 0.5 * fl2.k, press: 0.35 * cl, flare: 0.25 * cl,
+            jaw: 0.05 * (1 - cl) + 0.32 * say * (0.75 + 0.25 * Math.sin((t - 51.3) * 19)), lipQ: 0.25 * say + 0.15 * cl, yaw: -0.48 + 0.04 * (gz[0] + 0.8), pitch: 0.02 - 0.05 * step, roll: -0.04, lookX: gz[0], lookY: gz[1], shoulders: 0.3 + 0.08 * hv, breath: 0.45 + 0.25 * hv,
             blink: fl2.k > 0.1 ? 0 : hxBlink(t, 81, 2.6), still: true, pallor: 0.1, hairLag: 0.3 * Math.sin((t - 51.0) * 9) * Math.exp(-Math.max(0, t - 51.0) / 0.5) };
-        const arms = { L: { w: [fx - lerp(200, 470, reach) * s, fy + lerp(820, 400, reach) * s], elbow: [fx - lerp(260, 340, reach) * s, fy + lerp(560, 500, reach) * s], hand: { pose: reach > 0.5 ? 'open' : 'relaxed', roll: lerp(0.2, -0.35, reach), size: 1.0 }, topLit: true, handRot: lerp(-0.2, -1.25, reach) }, R: false };
+        // V4: the outstretched hand shakes (more as she speaks), the fingers never quite still
+        const tq = sITremor(t, 11.3, (2 + 5 * reach + 2 * say) * s);
+        const arms = { L: { w: [fx - lerp(200, 470, reach) * s + tq[0], fy + lerp(820, 400, reach) * s + tq[1]], elbow: [fx - lerp(260, 340, reach) * s + 0.3 * tq[0], fy + lerp(560, 500, reach) * s + 0.3 * tq[1]], hand: { pose: reach > 0.5 ? 'open' : 'relaxed', roll: lerp(0.2, -0.35, reach) + 0.04 * reach * Math.sin(t * TAU * 9.7), size: 1.0 }, topLit: true, handRot: lerp(-0.2, -1.25, reach) + 0.03 * reach * Math.sin(t * TAU * 10.9 + 0.6) }, R: false };
         sIKarinDay(ctx, t, { key: 'b', s, fx, fy, arms, lights: [{ x: fx - 500 * s, y: fy + 300 * s, r: 400 * s, c: '#fff0dc', a: 0.6 }], after: (c, fx_, fy_, s_) => {
             const hx = fx_ + 330 * s_, hy = fy_ + 300 * s_, P = sIPoliceP(939);
             cvArm2(c, W + 160, fy_ + 330 * s_ + 40 * pull, hx, hy, s_ * 1.0, 1, P, Lt, { kind: 'man', sleeve: 'shirt', col: '#222a3c', elbow: [hx + 230 * s_, hy + 150 * s_], hand: { pose: 'drape', roll: 0.5, size: 1.0 }, handRot: -1.95, topLit: true }); } }, ex, Lt, F);
