@@ -350,19 +350,39 @@ function sBLeaves(ctx, C, t) { const r = rngFrom(4410);
         ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(r() * 6 + (k % 5 === 0 ? t * 3 : gust * 0.4)); ctx.scale(1, 0.4 + 0.2 * r());
         ctx.fillStyle = ['#a8a040', '#c8a848', '#8a8a3a', '#b8803a'][k % 4]; ctx.beginPath(); ctx.moveTo(-0.035 * q, 0); ctx.quadraticCurveTo(0, -0.03 * q, 0.035 * q, 0); ctx.quadraticCurveTo(0, 0.03 * q, -0.035 * q, 0); ctx.fill();
         ctx.strokeStyle = 'rgba(80,70,30,0.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-0.03 * q, 0); ctx.lineTo(0.03 * q, 0); ctx.stroke(); ctx.restore(); } }
-// a dropped newspaper page sliding over the pavement in the gusts (5.95 and 6.75): it lifts at its leading corner,
-// skates a little to the left and settles, its columns and a photograph printed on it
+// a dropped newspaper page sliding over the pavement in the gusts (5.95 and 6.75): the wind gets under its upwind
+// edge, which billows up in a curve and flutters while the gust lasts; the page skates to the left, fast at first and
+// then slowed by the friction of the stone, and its edge drops back flat. Its columns and photograph bend with it.
 function sBNewsPage(ctx, C, t) {
-    const g1 = smooth(span(t, 5.95, 6.45)), g2 = smooth(span(t, 6.75, 7.2)), X = -0.35 - 0.28 * g1 - 0.22 * g2, Z = 1.72 - 0.05 * g1, lift = Math.sin(Math.PI * span(t, 5.95, 6.45)) + 0.8 * Math.sin(Math.PI * span(t, 6.75, 7.2)), rot = -0.25 - 0.18 * g1 - 0.1 * g2;
-    const w = 0.42, d = 0.3, c = Math.cos(rot), sn = Math.sin(rot), corner = (u, v) => { const x = (u - 0.5) * w, z = (v - 0.5) * d, h = (u > 0.7 && v < 0.35 ? lift * 0.06 * (u - 0.7) / 0.3 : 0) + 0.004 + (u < 0.15 ? 0.01 : 0); return cvP(C, X + x * c - z * sn, h, Z + x * sn + z * c); };
+    // skid profile: starts from rest, peaks early, long friction tail (1-(1-s)^4(1+4s))
+    const skid = s => { s = clamp(s); return 1 - Math.pow(1 - s, 4) * (1 + 4 * s); };
+    const s1 = span(t, 5.95, 6.45), s2 = span(t, 6.75, 7.2), g1 = skid(s1), g2 = skid(s2);
+    const X = -0.35 - 0.28 * g1 - 0.22 * g2, Z = 1.72 - 0.05 * g1, rot = -0.25 - 0.18 * g1 - 0.1 * g2;
+    // gust envelope: the edge rises quickly, holds while the page skates, drops as it slows (a little bounce on landing)
+    const env = s => s <= 0 || s >= 1 ? 0 : Math.pow(Math.sin(Math.PI * Math.pow(s, 0.7)), 1.3);
+    const e1 = env(s1), e2 = 0.8 * env(s2), lift = e1 + e2, fl = lift * (0.82 + 0.18 * Math.sin(2 * Math.PI * 6.5 * (t - 5.95)));
+    const land = (s, a) => s > 0.78 && s < 1 ? a * Math.sin(Math.PI * (s - 0.78) / 0.22) : 0, bounce = land(s1, 0.006) + land(s2, 0.004);
+    const w = 0.42, d = 0.3, c = Math.cos(rot), sn = Math.sin(rot);
+    // the height of the sheet at (u, v): a billow rising toward the upwind (u = 1) edge, strongest at the near corner,
+    // a travelling ripple along it while it flutters, the old fold ridge at u = 0.15
+    const H = (u, v) => { const b = Math.pow(clamp((u - 0.42) / 0.58), 2.2) * (1 - 0.55 * v), rip = 0.006 * lift * Math.sin(2 * Math.PI * (3.2 * (t - 5.95) - 1.4 * v)) * b;
+        return 0.004 + bounce * b + 0.075 * fl * b + rip + 0.008 * Math.exp(-Math.pow((u - 0.15) / 0.06, 2)); };
+    const corner = (u, v) => { const x = (u - 0.5) * w, z = (v - 0.5) * d; return cvP(C, X + x * c - z * sn, H(u, v), Z + x * sn + z * c); };
     sBLongShadow(ctx, C, [[X - 0.2, Z - 0.12], [X + 0.2, Z - 0.12], [X + 0.2, Z + 0.12], [X - 0.2, Z + 0.12]], 0.05 + 0.1 * lift, 0.18);
-    const pts = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([u, v]) => corner(u, v));
-    ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = '#ece6d6'; ctx.fill(); ctx.strokeStyle = 'rgba(90,80,60,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+    // the outline, sampled along each edge so the billow reads as a curve
+    const N = 10, edge = [];
+    for (let i = 0; i <= N; i++) edge.push(corner(i / N, 0)); for (let i = 1; i <= N; i++) edge.push(corner(1, i / N));
+    for (let i = N - 1; i >= 0; i--) edge.push(corner(i / N, 1)); for (let i = N - 1; i > 0; i--) edge.push(corner(0, i / N));
+    ctx.beginPath(); edge.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = '#ece6d6'; ctx.fill(); ctx.strokeStyle = 'rgba(90,80,60,0.35)'; ctx.lineWidth = 1; ctx.stroke();
     ctx.save(); ctx.clip();
-    const at = (u, v) => { const a = corner(u, v); return a; };
-    ctx.fillStyle = 'rgba(30,30,34,0.8)'; { const a = at(0.08, 0.08), b = at(0.92, 0.08), e = at(0.92, 0.2), f = at(0.08, 0.2); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(e[0], e[1]); ctx.lineTo(f[0], f[1]); ctx.fill(); }
-    ctx.fillStyle = 'rgba(110,106,100,0.7)'; { const a = at(0.08, 0.26), b = at(0.45, 0.26), e = at(0.45, 0.6), f = at(0.08, 0.6); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(e[0], e[1]); ctx.lineTo(f[0], f[1]); ctx.fill(); }
-    ctx.strokeStyle = 'rgba(40,40,46,0.45)'; ctx.lineWidth = 1.2; for (let i = 0; i < 9; i++) for (const [u0, u1] of [[0.52, 0.92], [0.08, 0.45]]) { const v = 0.28 + i * 0.075; if (u0 < 0.5 && v < 0.62) continue; const a = at(u0, v), b = at(u1, v); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    const quad = (u0, v0, u1, v1) => { ctx.beginPath(); for (let i = 0; i <= 4; i++) { const p = corner(lerp(u0, u1, i / 4), v0); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } for (let i = 4; i >= 0; i--) { const p = corner(lerp(u0, u1, i / 4), v1); ctx.lineTo(p[0], p[1]); } ctx.closePath(); };
+    ctx.fillStyle = 'rgba(30,30,34,0.8)'; quad(0.08, 0.08, 0.92, 0.2); ctx.fill();
+    ctx.fillStyle = 'rgba(110,106,100,0.7)'; quad(0.08, 0.26, 0.45, 0.6); ctx.fill();
+    ctx.strokeStyle = 'rgba(40,40,46,0.45)'; ctx.lineWidth = 1.2;
+    for (let i = 0; i < 9; i++) for (const [u0, u1] of [[0.52, 0.92], [0.08, 0.45]]) { const v = 0.28 + i * 0.075; if (u0 < 0.5 && v < 0.62) continue; ctx.beginPath(); for (let j = 0; j <= 5; j++) { const p = corner(lerp(u0, u1, j / 5), v); j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); }
+    // the billowed part turns its face from the low sun: a soft shade that grows with the lift, the crest catching light
+    if (lift > 0.02) { ctx.fillStyle = `rgba(70,60,50,${(0.22 * lift).toFixed(3)})`; quad(0.6, 0, 1, 1); ctx.fill();
+        ctx.strokeStyle = `rgba(255,248,230,${(0.5 * lift).toFixed(3)})`; ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= 6; i++) { const p = corner(0.985, i / 6); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); }
     ctx.restore();
 }
 // the pigeons of the near pavement: each walks a few steps (the head thrusting forward on each step, then held while

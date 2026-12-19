@@ -27,10 +27,25 @@
 //   o.arms(info) -> { L, R } to override one or both arms (info has the sockets, s, the swing angles)
 //   o.bag        { side: 'L'|'R', kind: 'hand'|'shoulder', col, w, h (metres), strap } a pendulum bag
 //   o.hem, o.shadow (contact shadow strength, default 0.32)
+// V3 (K, final pass: "natural weight transfer, anticipation, momentum and secondary movement"), on by default, o.nat
+// false restores the V2 walk exactly:
+//   * loading response: after each heel strike the stance knee gives (~10-14 deg) and straightens by mid-stance, so the
+//     pelvis dips on contact and rises at passing (from the leg geometry, the feet stay pinned);
+//   * the shoulders counter-rotate against the pelvis (~5-8 deg), the arms swing a little more, and the forearm trails
+//     the upper arm (the elbow lags), per person (ssWalkStyle: a seeded walking style from P.seed);
+//   * the body leans into the walk: a shear about the floor line (the feet do not move), more with speed, more while
+//     accelerating and less (back) while braking, a small surge at each push-off. o.lean: a number (rad) to set it,
+//     false for none (a caller that tips the figure itself, as the D1 gunman does)
+//   * o.style: {lr, chest, lean, arm} overrides the seeded style
 // ============================================================================
 'use strict';
 const SS_UPM = 435 / 0.23;   // figure units per metre (1891)
+// a person's walking style, seeded: lr the knee's give after the strike (fraction of the leg), chest the shoulders'
+// counter-rotation (x the pelvis twist), lean the base forward lean (rad), arm the arm swing scale
+function ssWalkStyle(P, o = {}) { const sd = (P && P.seed) || 7, r = k => hash(sd * 7.31 + k * 13.7);
+    return Object.assign({ lr: 0.012 + 0.008 * r(1), chest: 0.3 + 0.2 * r(2), lean: 0.022 + 0.022 * r(3), arm: 0.9 + 0.25 * r(4) }, o.style || {}); }
 function ssWalkPlan(C, P, t, o = {}) {
+    const nat = o.nat !== false, sty = nat ? ssWalkStyle(P, o) : null;
     const G = CV2_FULL[P.female ? 'adult' : 'man'], L1 = G.L1, L2 = G.L2, Lg = L1 + L2, U = SS_UPM;
     const cad = o.cad ?? 1 / BM.beat, t0 = o.t0 ?? 0, v = o.v ?? 1.3, head = o.head ?? 0.6;
     const dist = o.dist || (tt => v * (tt - t0));
@@ -57,7 +72,7 @@ function ssWalkPlan(C, P, t, o = {}) {
         feet[sd] = { k, s: s_, f: (s_ - dNow) * U, lift: lift * U, rise: rise * U, fa, planted, u, tL, tOff };
     }
     // the pelvis height: the stance leg near straight; in double support both legs must reach the floor
-    let h = Infinity; for (const sd of [-1, 1]) { const F = feet[sd]; if (!F.planted) continue; const reach = Lg * (F.fa > 0.05 ? 0.998 : 0.986);
+    let h = Infinity; for (const sd of [-1, 1]) { const F = feet[sd]; if (!F.planted) continue; const give = nat ? sty.lr * Math.sin(Math.PI * clamp((t - F.tL) * cad / 0.5)) : 0, reach = Lg * (F.fa > 0.05 ? 0.998 : 0.986) * (1 - give);
         h = Math.min(h, Math.sqrt(Math.max(0, reach * reach - F.f * F.f)) + F.rise); }
     if (!isFinite(h)) h = Lg * 0.98;
     h = lerp(Lg * 0.975, h, o.bounce ?? 1);
@@ -79,10 +94,10 @@ function ssWalkPlan(C, P, t, o = {}) {
     const wR = stW(1), wL = stW(-1), weight = (wR - wL) * 0.62;
     const twist = 0.22 * clamp((feet[-1].f - feet[1].f) / (U * 0.35), -1, 1);
     const P0 = at(dNow), Zr = P0.Z - Z0r;
-    const fo = { bodyYaw: by, hipYaw: by, chestYaw: -0.35 * twist * 0.25, weight, twist, hipX: weight * 34 * fr, floorTilt: (C.Y ?? 1.2) / Math.max(0.5, Zr), legs, hem: o.hem ?? (CV2_BODY[P.female ? 'adultFull' : 'manFull'].hip[1] + 40) };
+    const fo = { bodyYaw: by, hipYaw: by, chestYaw: nat ? -sty.chest * twist : -0.35 * twist * 0.25, weight, twist, hipX: weight * 34 * fr, floorTilt: (C.Y ?? 1.2) / Math.max(0.5, Zr), legs, hem: o.hem ?? (CV2_BODY[P.female ? 'adultFull' : 'manFull'].hip[1] + 40) };
     const sF = 0.23 * C.f / Math.max(0.5, Zr) / 435, S = cvFig2Solve(P, fo);
     const footW = (sd, k) => { const W_ = at(land(k)); return { X: W_.X + lat[0] * sd * hipW, Z: W_.Z + lat[1] * sd * hipW - Z0r }; };
-    return { G, S, fo, s: sF, feet, cyc, by, sxv, head, Zr, P0, kNow, dist: dNow, fr, ft: fo.floorTilt * Math.cos(by * 1.15), t, wR, wL, tk, sideOf, footW, cad, ds, Z0r };
+    return { G, S, fo, s: sF, feet, cyc, by, sxv, head, Zr, P0, kNow, dist: dNow, fr, ft: fo.floorTilt * Math.cos(by * 1.15), t, wR, wL, tk, sideOf, footW, cad, ds, Z0r, nat, sty };
 }
 // a planted foot's pinned point (rig units): the heel at the strike (toe up), the ball as the heel peels off, the middle
 // when flat; uc is where along the sole it is, so the flat-foot reference can be recovered on screen
@@ -116,8 +131,10 @@ function ssWalkPose(C, P, t, o = {}) {
 function ssWalkArm(W, sd, S_, k = 1, o = {}) {
     const G = W.G, s = W.s, F = W.feet[-sd], Fo = W.feet[sd], U = SS_UPM;
     const swing = clamp((F.f - Fo.f) / (U * 0.6), -1.2, 1.2);   // >0: this arm forward
-    const phi = (0.3 * swing + (o.base ?? 0.02)) * k, flex = 0.12 + 0.32 * Math.max(0, phi) / 0.3 + (o.flex ?? 0);
-    const f1 = Math.sin(phi), d1 = Math.cos(phi), f2 = Math.sin(phi + flex), d2 = Math.cos(phi + flex);
+    const phi = ((o.amp ?? 0.3) * swing + (o.base ?? 0.02)) * k, flex = 0.12 + 0.32 * Math.max(0, phi) / 0.3 + (o.flex ?? 0);
+    // o.lagW: a later walk info for the forearm (V3: the forearm trails the upper arm, the elbow lags)
+    let phF = phi; if (o.lagW) { const F2 = o.lagW.feet[-sd], Fo2 = o.lagW.feet[sd], sw2 = clamp((F2.f - Fo2.f) / (U * 0.6), -1.2, 1.2); phF = lerp(phi, ((o.amp ?? 0.3) * sw2 + (o.base ?? 0.02)) * k, o.lagK ?? 0.6); }
+    const f1 = Math.sin(phi), d1 = Math.cos(phi), f2 = Math.sin(phF + flex), d2 = Math.cos(phF + flex);
     const px = f => f * W.sxv - f * sd * 0.18 * (W.fr || 0), py = f => f * W.ft * 0.6 + Math.abs(f) * 0.05 * (W.fr || 0);
     const out = (o.out ?? 26) * sd * s;
     const El = [S_[0] + out + G.arm[0] * s * px(f1), S_[1] + G.arm[0] * s * (d1 + py(f1))];
@@ -136,7 +153,8 @@ function ssWalk(ctx, C, P, Lt, t, o = {}) {
     const hp = Math.sin(W.cyc * 2);   // twice a cycle: once a step
     fo.ex = Object.assign({ yaw: clamp(W.head / 1.3, -0.5, 0.5) * 0.85, lookX: clamp(W.head, -1, 1) * 0.35, pitch: 0.025 * hp, blink: hxBlink(t, (P.seed || 5) + 3, 2.9), breath: 0.45 + 0.1 * Math.sin(t * 3),
         hairLag: 0.22 * Math.sin(W.cyc * 2 - 1.1), hairBounce: 2.5 * Math.sin(W.cyc * 2 - 1.4), hairSwing: 0.05 * Math.sin(W.cyc - 0.8) + 0.04 * W.fo.weight * W.fr, roll: 0.012 * Math.sin(W.cyc) - 0.02 * W.fo.weight * W.fr }, o.ex || {});
-    const armK = o.armK ?? 1, mk = sd => { const A = ssWalkArm(lag, sd, sk[sd < 0 ? 'L' : 'R'], armK); return { w: A.w, elbow: A.elbow, hand: { pose: 'relaxed', roll: 0.25, size: 0.86 } }; };
+    const lag2 = W.nat ? ssWalkPlan(C, P, t - 0.1, o) : null;
+    const armK = (o.armK ?? 1) * (W.nat ? W.sty.arm : 1), mk = sd => { const A = ssWalkArm(lag, sd, sk[sd < 0 ? 'L' : 'R'], armK, lag2 ? { lagW: lag2, amp: 0.36, out: 26 + 26 * Math.abs(W.sxv) } : {}); return { w: A.w, elbow: A.elbow, hand: { pose: 'relaxed', roll: 0.25, size: 0.86 } }; };
     fo.arms = { L: mk(-1), R: mk(1) };
     // the bag
     if (o.bag) { const b = o.bag, bs = b.side === 'L' ? -1 : 1, key = bs < 0 ? 'L' : 'R', bw = (b.w ?? 0.25) * SS_UPM, bh = (b.h ?? 0.18) * SS_UPM;   // local (figure) units inside handFn
@@ -148,8 +166,19 @@ function ssWalk(ctx, C, P, Lt, t, o = {}) {
         }
     }
     if (o.arms) Object.assign(fo.arms, o.arms(Object.assign({ sockets: sk }, W)) || {});
+    const lean = ssWalkLean(W, o, t);
+    if (lean) { ctx.save(); const k = Math.tan(lean) * W.sxv; ctx.transform(1, 0, -k, 1, k * W.y, 0); }   // x' = x + k (y_floor - y)
     cvFig2(ctx, W.x, W.y, s, P, fo, Lt, t);
+    if (lean) ctx.restore();
+    W.lean = lean;
     return W;
+}
+// the forward lean (rad) of a walk: the style's base, more with speed, more while accelerating and back while braking
+// (from the distance curve), a small surge at each push-off; o.lean a number sets it, false (or o.nat false) none
+function ssWalkLean(W, o, t) {
+    if (o.lean === false || !W.nat) return 0; if (typeof o.lean === 'number') return o.lean;
+    const D = o.dist || (tt => (o.v ?? 1.3) * (tt - (o.t0 ?? 0))), v = (D(t + 0.04) - D(t - 0.04)) / 0.08, a = (D(t + 0.1) - 2 * D(t) + D(t - 0.1)) / 0.01;
+    return W.sty.lean + 0.05 * clamp((v - 1.2) / 1.5, -0.4, 1.6) + clamp(a * 0.025, -0.07, 0.07) + 0.01 * Math.sin(W.cyc * 2 - 0.6) * clamp(v / 1.3, 0, 1.5);
 }
 // the screen-plane position of a hand (metres; the pendulum's pivot): the walk's travel and the arm's forward swing,
 // projected by the body's turn, plus the sideways sway of the weight transfer

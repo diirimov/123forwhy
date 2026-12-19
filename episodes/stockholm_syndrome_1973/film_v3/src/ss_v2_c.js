@@ -212,7 +212,7 @@ function sCBackOffice(ctx, t, C) {
       // the slips under his left hand, the pile of stamped ones, the ink pad
       ctx.fillStyle = '#e8e0cc'; ctx.fillRect(A.x + 260 * s, deskY - 40 * s, 150 * s, 30 * s); ctx.fillStyle = '#2a2a3a'; ctx.fillRect(A.x - 330 * s, deskY - 18 * s, 110 * s, 16 * s);
       hvFace(ctx, A.x, A.y, s, SS.sven, exS, Lt, t, { hem: hemS, arms: {
-          L: { w: slip, elbow: [A.x - 330 * s, A.y + 620 * s], hand: { pose: 'flat', roll: 1.2, size: 1 } },
+          L: { w: slip, elbow: [A.x - 330 * s, A.y + 620 * s], hand: { pose: 'flat', roll: 1.2, size: 1, pitch: -0.95 } },
           R: { w: [stampP[0], stampP[1] + 40 * s], elbow: [A.x + 340 * s, A.y + 600 * s - lift * 90 * s], hand: { pose: 'fist', roll: 1.5, size: 1 }, handFn: (c, q) => { const M = c.getTransform(); c.setTransform(CV2_BASE);
               c.fillStyle = '#5a2e14'; c.beginPath(); c.roundRect(stampP[0] - 40 * s, stampP[1] - 120 * s, 80 * s, 140 * s, 26 * s); c.fill(); c.fillStyle = '#1a1a1e'; c.fillRect(stampP[0] - 80 * s, stampP[1] + 10 * s, 160 * s, 46 * s);
               c.setTransform(M); return cvHand2(c, q.wx, q.wy, 1, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2, 1, SS.sven.skin, Lt, { pose: 'fist', roll: 1.4 }); } } } });
@@ -234,7 +234,7 @@ function sCBackOffice(ctx, t, C) {
       ctx.fillStyle = '#2a2a28'; for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(m[0] - 70 * sm + k * 34 * sm, m[1] - 80 * sm + r * 26 * sm, 9 * sm, 0, TAU); ctx.fill(); }
       const crank = [m[0] + 165 * sm, m[1] - 60 * sm + pull * 120 * sm];
       ctx.strokeStyle = '#c8c8c0'; ctx.lineWidth = 12 * sm; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(m[0] + 115 * sm, m[1] - 60 * sm); ctx.lineTo(crank[0], crank[1] - 20 * sm); ctx.stroke();
-      for (const [sd, pose, roll] of [['L', 'relaxed', 0.9], ['R', 'fist', 1.5]]) { const h = lateM[sd]; if (!h) continue; ctx.save(); ctx.setTransform(h.M); cvHand2(ctx, h.q.wx, h.q.wy, 1, Math.atan2(h.q.fwdy, h.q.fwdx) + Math.PI / 2, sd === 'L' ? -1 : 1, SS.maj.skin, Lt, { pose, roll }); ctx.restore(); }
+      for (const [sd, pose, roll, pitch] of [['L', 'relaxed', 0.9, -0.9], ['R', 'fist', 1.5, -0.3]]) { const h = lateM[sd]; if (!h) continue; ctx.save(); ctx.setTransform(h.M); cvHand2(ctx, h.q.wx, h.q.wy, 1, Math.atan2(h.q.fwdy, h.q.fwdx) + Math.PI / 2, sd === 'L' ? -1 : 1, SS.maj.skin, Lt, { pose, roll, pitch }); ctx.restore(); }
       sCLuxo(ctx, C, X - 0.5, top, Z - 0.05, 1, true); }
 
     // ---- Elin on the telephone (right, Z 2.45): the receiver at her ear, talking, writing a note on the pad
@@ -249,7 +249,7 @@ function sCBackOffice(ctx, t, C) {
       const exE = { yaw: -0.2, lookY: 0.45, lookX: 0.25, pitch: 0.1 + nod, roll: -0.08, blink: hxBlink(t, 91, 3.3), breath: 0.3 + 0.15 * Math.sin(t * 2.2 + 2), talk, smile: 0.25 };
       hvFace(ctx, A.x, A.y, s, SS.elin, exE, Lt, t, { hem: sCHem(A.x, A.y, s, SS.elin, exE, P(X, top, Z + 0.35)[1]), arms: {
           L: { w: [ear[0] + 30 * s, ear[1] + 250 * s], elbow: [A.x - 380 * s, A.y + 500 * s], handFn: (c, q) => { lateE = { M: c.getTransform(), q }; return null; } },
-          R: { w: wr, elbow: [A.x + 330 * s, A.y + 600 * s], hand: { pose: 'pinch', roll: 1.3 }, handFn: (c, q) => { const M = c.getTransform(); c.setTransform(CV2_BASE); c.strokeStyle = '#c84a1a'; c.lineWidth = 9 * s; c.lineCap = 'round'; c.beginPath(); c.moveTo(wr[0] - 30 * s, wr[1] + 10 * s); c.lineTo(wr[0] + 40 * s, wr[1] - 90 * s); c.stroke(); c.setTransform(M); return cvHand2(c, q.wx, q.wy, 1, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2, 1, SS.elin.skin, Lt, { pose: 'pinch', roll: 1.3 }); } } } });
+          R: { w: wr, elbow: [A.x + 330 * s, A.y + 600 * s], hand: { pose: 'pinch', roll: 1.3 }, handFn: (c, q) => { const M = c.getTransform(); c.setTransform(CV2_BASE); c.strokeStyle = '#c84a1a'; c.lineWidth = 9 * s; c.lineCap = 'round'; c.beginPath(); c.moveTo(wr[0] - 30 * s, wr[1] + 10 * s); c.lineTo(wr[0] + 40 * s, wr[1] - 90 * s); c.stroke(); c.setTransform(M); return cvHand2(c, q.wx, q.wy, 1, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2, 1, SS.elin.skin, Lt, { pose: 'pinch', roll: 1.3, pitch: -0.8 }); } } } });
       // the receiver at her ear and the hand holding it, in front of her hair; the curly cord down to the telephone
       { const c = ctx; c.save(); c.translate(ear[0] + 50 * s, ear[1] + 150 * s); c.rotate(-0.38); c.fillStyle = '#c8902c'; c.beginPath(); c.roundRect(-34 * s, -200 * s, 68 * s, 420 * s, 34 * s); c.fill(); c.fillStyle = '#9a6a1c'; ellipse(c, 0, -190 * s, 62 * s, 40 * s); c.fill(); ellipse(c, 0, 210 * s, 62 * s, 40 * s); c.fill(); c.fillStyle = 'rgba(255,230,170,0.35)'; c.fillRect(-26 * s, -150 * s, 10 * s, 300 * s); c.restore();
         c.strokeStyle = '#a8761e'; c.lineWidth = 9 * s; c.beginPath(); const a0 = [ear[0] + 128 * s, ear[1] + 380 * s], a1 = [ph0[0] + 60 * s, ph0[1] - 60 * s]; for (let i = 0; i <= 40; i++) { const u = i / 40, x = lerp(a0[0], a1[0], u) + Math.sin(u * 60) * 10 * s, y = lerp(a0[1], a1[1], u) + 60 * s * Math.sin(u * Math.PI) + Math.cos(u * 60) * 6 * s; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
@@ -264,6 +264,27 @@ function sCBackOffice(ctx, t, C) {
 // beat she looks up and smiles at the customer; she slides the notes under the glass into the brass tray (9.62 –
 // 9.86) and says her line; the customer's hand (the mustard knit sleeve, a gold ring) comes in (9.84), takes the
 // notes (9.96) and draws them back; a small nod on 10.0; at 10.33 her eyes flick past the customer toward the doors.
+// V3 (K): a blouse cuff over a wrist (in the arm's own units): a band around the end of the forearm, centred a little
+// above the wrist (x, y) along the forearm direction (fx, fy), half-width w; it closes the gap a long sleeve leaves
+// before the hand and covers the hand's root, with a soft shadow of the cuff on the back of the hand and a button
+function sCCuff(ctx, x, y, fx, fy, w, c, Lt, o = {}) {
+    const L = Math.hypot(fx, fy) || 1, ux = fx / L, uy = fy / L, nx = -uy, ny = ux, back = o.gap ?? 26, len = o.len ?? 22, lx = Lt.x ?? 0.5;
+    const a0 = [x - ux * back, y - uy * back], a1 = [x + ux * (len * 0.55), y + uy * (len * 0.55)];
+    // the shadow on the hand, just past the cuff's edge
+    ctx.save(); ctx.filter = 'blur(5px)'; ctx.fillStyle = 'rgba(60,30,16,0.28)'; ctx.beginPath(); ctx.ellipse(a1[0] + ux * 8, a1[1] + uy * 8, w * 0.82, 9, Math.atan2(ny, nx), 0, TAU); ctx.fill(); ctx.restore();
+    const band = () => { ctx.beginPath(); ctx.moveTo(a0[0] + nx * w * 1.02, a0[1] + ny * w * 1.02); ctx.lineTo(a1[0] + nx * w * 0.96, a1[1] + ny * w * 0.96);
+        ctx.quadraticCurveTo(a1[0] + ux * 9, a1[1] + uy * 9, a1[0] - nx * w * 0.96, a1[1] - ny * w * 0.96); ctx.lineTo(a0[0] - nx * w * 1.02, a0[1] - ny * w * 1.02); ctx.closePath(); };
+    const litS = nx * lx > 0 ? 1 : -1;
+    band(); ctx.fillStyle = lg(ctx, x + nx * w * litS, y + ny * w * litS, x - nx * w * litS, y - ny * w * litS, [[0, col(_lt(c, 0.06))], [0.55, col(c)], [1, col(_dk(c, 0.24))]]); ctx.fill();
+    ctx.strokeStyle = col(_dk(c, 0.62), 0.55); ctx.lineWidth = 2.4; ctx.stroke();
+    // the cuff's seam (where it joins the sleeve) and its turned edge
+    const m = [lerp(a0[0], a1[0], 0.42), lerp(a0[1], a1[1], 0.42)];
+    ctx.strokeStyle = col(_dk(c, 0.35), 0.45); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(m[0] + nx * w * 0.98, m[1] + ny * w * 0.98); ctx.quadraticCurveTo(m[0] + ux * 5, m[1] + uy * 5, m[0] - nx * w * 0.98, m[1] - ny * w * 0.98); ctx.stroke();
+    ctx.strokeStyle = col('#ffffff', 0.45); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a1[0] + nx * w * 0.9 - ux * 3, a1[1] + ny * w * 0.9 - uy * 3); ctx.quadraticCurveTo(a1[0] + ux * 6, a1[1] + uy * 6, a1[0] - nx * w * 0.9 - ux * 3, a1[1] - ny * w * 0.9 - uy * 3); ctx.stroke();
+    // a small pearl button on the outer side
+    const bt = [lerp(m[0], a1[0], 0.5) - nx * w * 0.62 * litS, lerp(m[1], a1[1], 0.5) - ny * w * 0.62 * litS];
+    ctx.fillStyle = '#efe6d6'; ellipse(ctx, bt[0], bt[1], 4.5, 4.5); ctx.fill(); ctx.strokeStyle = 'rgba(90,70,50,0.5)'; ctx.lineWidth = 1.2; ctx.stroke();
+}
 function sCKarinWindow(ctx, t, fx, fy, s, Lt, yDB, glassY) {
     const up = smooth(span(t, 9.55, 9.68)), slide = smooth(span(t, 9.62, 9.86)), back = smooth(span(t, 9.9, 10.12)), sm = smooth(span(t, 9.6, 9.82)) * (1 - 0.3 * smooth(span(t, 10.32, 10.42)));
     const talk = t > 9.68 && t < 10.02 ? Math.abs(Math.sin((t - 9.68) / 0.34 * Math.PI * 3)) * 0.55 : 0, nod = t >= 10.0 ? Math.exp(-(t - 10.0) / 0.16) * Math.min(1, (t - 10.0) / 0.05) : 0, dr = smooth(span(t, 10.3, 10.39));
@@ -276,21 +297,34 @@ function sCKarinWindow(ctx, t, fx, fy, s, Lt, yDB, glassY) {
     // lies flat on the stack, the fingers together, the fingertips on the notes, and pushes it to the glass (it rides
     // the stack until the stack passes under, 60 % of the slide), then draws back; the other rests by the KVITTO pad,
     // the fingers loosely curled together
+    // V3 (K): the hands lie ON the desk, seen from above and in front: the fingers point toward the lens and are
+    // foreshortened (pitch about -1), the backs of the hands up, the fingers together; the forearms show on the desk
+    // between the elbows and the wrists, and each wrist goes into the blouse's cuff (sCCuff, drawn over the hand's root)
     const SC_REST = { f: [0.34, 0.4, 0.46, 0.52], sp: -0.04, th: { abd: 0.3, opp: 0.28, flex: 0.26 } };
-    const oR = { poseA: 'flat', poseB: SC_REST, k: back, fan: -0.1, roll: 0.15, size: 0.92, pitch: -0.3 }, rotR = Math.PI + 0.3;
-    const oL = { pose: SC_REST, fan: -0.08, roll: 0.25, size: 0.92, pitch: -0.35 }, rotL = Math.PI - 0.42;
+    const SC_PRESS = { f: [0.1, 0.12, 0.14, 0.17], sp: -0.06, th: { abd: 0.26, opp: 0.2, flex: 0.2 } };   // flat on the notes, the tips pressing
+    // each hand continues its forearm (the wrist bends at most a little): the hand's direction is solved from the
+    // elbow to the wrist (iterated, as the wrist depends on where the fingertips must land); the more the hand points
+    // toward the lens (down the screen), the more it is foreshortened
+    const oR = { poseA: SC_PRESS, poseB: SC_REST, k: back, fan: -0.14, roll: 0.12, size: 0.84 };
+    const oL = { pose: SC_REST, fan: -0.1, roll: 0.24, size: 0.84, wig: [0, 0.03 * Math.sin(t * 3.1), 0, 0.02 * Math.sin(t * 2.3 + 1)] };
     const tipOff = (rot, sd, o) => { const g = pooled('sCDry', 4, 4).getContext('2d'), h = cvHand2(g, 0, 0, 1, rot, sd, SS.karin.skin, Lt, o); return [(h.tips[1][0] + h.tips[2][0]) / 2 * s, (h.tips[1][1] + h.tips[2][1]) / 2 * s]; };
-    const sl = Math.min(slide, 0.6), stH = [lerp(st0[0], st1[0], sl), lerp(st0[1], st1[1], sl)], offR = tipOff(rotR, 1, oR), offL = tipOff(rotL, -1, oL);
-    const onStack = [stH[0] + 6 * s, stH[1] - 6 * s - 10 * s * (1 - sl / 0.6)], rest = [fx + 300 * s, glassY - 120 * s];
-    const tipR = [lerp(onStack[0], rest[0], back), lerp(onStack[1], rest[1], back) - 30 * s * Math.sin(back * Math.PI)];
-    const hRw = [tipR[0] - offR[0], tipR[1] - offR[1]], tipL = [fx - 250 * s, glassY - 50 * s], hL = [tipL[0] - offL[0], tipL[1] - offL[1]];
+    const solveHand = (tip, el, sd, o, dev, rot0) => { let rot = rot0, w = tip;
+        for (let it = 0; it < 4; it++) { const dy = Math.abs(Math.cos(rot)); o.pitch = -0.4 - 0.78 * dy * dy; const off = tipOff(rot, sd, o); w = [tip[0] - off[0], tip[1] - off[1]]; rot = Math.atan2(w[1] - el[1], w[0] - el[0]) + Math.PI / 2 + dev; }
+        const dy = Math.abs(Math.cos(rot)); o.pitch = -0.4 - 0.78 * dy * dy; const off = tipOff(rot, sd, o); return { w: [tip[0] - off[0], tip[1] - off[1]], rot }; };
+    const sl = Math.min(slide, 0.6), stH = [lerp(st0[0], st1[0], sl), lerp(st0[1], st1[1], sl)];
+    const onStack = [stH[0] + 6 * s, stH[1] - 6 * s - 10 * s * (1 - sl / 0.6)], rest = [fx + 250 * s, glassY - 48 * s];
+    const tipR = [lerp(onStack[0], rest[0], back), lerp(onStack[1], rest[1], back) - 30 * s * Math.sin(back * Math.PI)], tipL = [fx - 282 * s, glassY - 40 * s];
+    const elL = [fx - 345 * s, yDB - 22 * s], elR = [fx + 318 * s, yDB - 22 * s + 6 * s * back];
+    const HL = solveHand(tipL, elL, -1, oL, 0.16, Math.PI - 0.5), HR = solveHand(tipR, elR, 1, oR, -0.3 + 0.1 * back, Math.PI + 0.42);
+    const hL = HL.w, hRw = HR.w, rotL = HL.rot, rotR = HR.rot;
     // the stack on her side of the glass (under her fingers) before it passes under
     if (slide < 0.6) for (let i = 0; i < 6; i++) ssNote(ctx, stP[0] - i * 1.5, stP[1] - i * 3 * s, stS, 0.08 - 0.06 * slide, Lt, { col: i % 2 ? '#b8c4a0' : '#aebd9a' });
     const hem = sCHem(fx, fy, s, SS.karin, ex, yDB), late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
     hvFace(ctx, fx, fy, s, SS.karin, ex, Lt, t, { hem, arms: {
-        L: { w: hL, elbow: [fx - 370 * s, yDB + 0 * s], handFn: keep('L') },
-        R: { w: hRw, elbow: [fx + 380 * s, yDB + 0 * s], handFn: keep('R') } } });
-    for (const [sd, rot, o] of [['L', rotL, oL], ['R', rotR, oR]]) { const L = late[sd]; if (!L) continue; ctx.save(); ctx.setTransform(L.M); cvHand2(ctx, L.q.wx, L.q.wy, 1, rot, sd === 'L' ? -1 : 1, SS.karin.skin, Lt, o); ctx.restore(); }
+        L: { w: hL, elbow: elL, handFn: keep('L') },
+        R: { w: hRw, elbow: elR, handFn: keep('R') } } });
+    for (const [sd, rot, o] of [['L', rotL, oL], ['R', rotR, oR]]) { const L = late[sd]; if (!L) continue; ctx.save(); ctx.setTransform(L.M); cvHand2(ctx, L.q.wx, L.q.wy, 1, rot, sd === 'L' ? -1 : 1, SS.karin.skin, Lt, o);
+        sCCuff(ctx, L.q.wx, L.q.wy, L.q.fwdx, L.q.fwdy, 50, SS.karin.blouse, Lt, { gap: 30 }); ctx.restore(); }
     return { stP, stS, slide, ex };
 }
 // the customer in the foreground (over her shoulder, soft): the back of her head, the feathered brown hair, the

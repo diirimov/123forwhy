@@ -131,7 +131,7 @@ function sDGunDist(t) {
 }
 function sDGunWalkO(t, Lt, extra = {}) {
     const brake = smooth(span(t, 10.62, 10.9));
-    return Object.assign({ X0: SD_GW.X0, Z0: SD_GW.Z0, t0: SD_GW.t0, head: SD_GW.head, cad: SD_GW.cad, ph: SD_GW.ph, dist: sDGunDist, tRef: 10.25, lift: 0.11, armK: 0.4, shadow: 0.4,
+    return Object.assign({ X0: SD_GW.X0, Z0: SD_GW.Z0, t0: SD_GW.t0, head: SD_GW.head, cad: SD_GW.cad, ph: SD_GW.ph, dist: sDGunDist, tRef: 10.25, lean: false, lift: 0.11, armK: 0.4, shadow: 0.4,
         ex: { browDown: 0.75, browIn: 0.45, press: 0.25, jaw: 0.04, yaw: lerp(-0.2, 0.05, brake), lookX: lerp(-0.25, 0.15, brake), blink: 0, flare: 0.4, pitch: -0.04 },
         arms: info => { const g = sDGunArms(info, SS.gunman, Lt, lerp(0.2, 0.55, smooth(span(t, 10.64, 10.92))), { bob: 22 * info.s * Math.sin(info.cyc * 2 + 0.6) * (1 - brake * 0.7), rot: 0.07 * Math.sin(info.cyc * 2 + 1.2) * (1 - brake) }); return { L: g.L, R: g.R }; } }, extra);
 }
@@ -228,7 +228,7 @@ function sD1GunArms(t, Lt, P) {
 }
 function sD1GunO(t, Lt) {
     const brake = smooth(span(t, SD1.b0, SD1.b1)), run = 1 - brake, P = SS.gunman, cyc = ((t - SD1.t0) * SD1.cad + SD1.ph) * 0.5 * TAU, hp = Math.sin(cyc * 2 - 1.4);
-    return { X0: SD1.X0, Z0: SD1.Z0, t0: SD1.t0, head: SD1.head, cad: SD1.cad, ph: SD1.ph, dist: sD1Dist, tRef: 10.3, lift: lerp(0.3, 0.06, brake), bounce: 1, shadow: 0.45, persp: true,
+    return { X0: SD1.X0, Z0: SD1.Z0, t0: SD1.t0, head: SD1.head, cad: SD1.cad, ph: SD1.ph, dist: sD1Dist, tRef: 10.3, lean: false, lift: lerp(0.3, 0.06, brake), bounce: 1, shadow: 0.45, persp: true,
         ex: { browDown: 0.9, browIn: 0.6, press: 0.25 * brake, jaw: 0.14 * run + 0.08 * brake, teethOnly: 0.3 * run, yaw: lerp(0.06, 0.16, brake), lookX: lerp(-0.25, 0.35, brake), lookY: lerp(-0.45, -0.1, brake),
             pitch: lerp(0.16, 0.0, brake) - 0.12 * sD1Back(t), shoulders: lerp(0.75, 0.35, brake), flare: 0.7, blink: 0, neck: 0.4, hairBounce: (16 * hp) * run + 10 * sD1Back(t), hairLag: 0.7 * run - 0.4 * sD1Back(t), hairSwing: 0.06 * Math.sin(cyc - 0.8) * run },
         arms: sD1GunArms(t, Lt, P) };
@@ -522,15 +522,26 @@ function sDFall(d, o) {
     const Yd = s => o.Y - o.vt * s + (o.vt + (o.vy || 0)) * o.tau * (1 - Math.exp(-s / o.tau));
     let lo = 0, hi = 6; for (let i = 0; i < 28; i++) { const m = (lo + hi) / 2; if (Yd(m) > 0) lo = m; else hi = m; }
     const tl = lo, s = clamp(d, 0, tl), sw = 1 - Math.exp(-s / 0.18), ph = o.ph || 0, psi = (o.psi || 0) + (o.spin || 0) * s;
-    const glide = o.A * Math.sin(o.w * s + ph) * sw, gv = Math.cos(o.w * s + ph);
-    let X = o.X + (o.vx || 0) * s + glide * Math.cos(psi), Z = o.Z + (o.vz || 0) * s + glide * Math.sin(psi), Y = Math.max(0.004, Yd(s));
-    let phi = lerp(o.phi0 ?? Math.PI / 2, Math.PI / 2 + 0.5 * gv, smooth(clamp(s / (o.flip || 0.25))));
-    if (d > tl) { const e = d - tl, vxl = (o.vx || 0) + o.A * o.w * gv * Math.cos(psi) * 0.5, vzl = (o.vz || 0) + o.A * o.w * gv * Math.sin(psi) * 0.5, sk = 0.07 * (1 - Math.exp(-e / 0.07));
-        X += vxl * sk; Z += vzl * sk; Y = 0.004; phi = Math.PI / 2 + (phi - Math.PI / 2) * Math.exp(-e / 0.035); }
-    return { X, Y, Z, psi, phi, landed: d > tl, tl };
+    // V3 (K): the falling leaf as a pendulum. A sheet slides down an invisible arc: the swing angle th = th0 sin(w s),
+    // the sideways glide R sin(th) toward the sheet's lower edge (across its width axis), the sheet tangent to the arc (the
+    // edge on the outside of the swing tips up), and at each end of a swing it climbs a little and stalls (R(1 - cos th)),
+    // then swoops back; the swing settles in over the first 0.18 s and dies out just above the floor. bend: the sheet
+    // cups in the air stream (the trailing edges lift), strongest mid-swing. The descent and the landing time are the
+    // drag-limited fall of V2 (so the landing times do not change).
+    const th0 = o.th ?? 0.6, Rr = o.A / Math.sin(th0), near = clamp(Yd(s) / 0.12), wv = o.w * s + ph;
+    const th = th0 * Math.sin(wv) * sw * near, vth = th0 * Math.cos(wv) * sw * near, glide = Rr * Math.sin(th), un = [-Math.sin(psi), Math.cos(psi)];
+    let X = o.X + (o.vx || 0) * s + glide * un[0], Z = o.Z + (o.vz || 0) * s + glide * un[1], Y = Math.max(0.004, Yd(s) + 0.55 * Rr * (1 - Math.cos(th)));
+    let phi = lerp(o.phi0 ?? Math.PI / 2, Math.PI / 2 + 0.85 * th, smooth(clamp(s / (o.flip || 0.25)))), bend = 0.32 * vth / th0 * sw;
+    if (d > tl) { const e = d - tl, vg = Rr * Math.cos(th) * vth * o.w, vxl = (o.vx || 0) + vg * un[0] * 0.5, vzl = (o.vz || 0) + vg * un[1] * 0.5, sk = 0.07 * (1 - Math.exp(-e / 0.07));
+        X += vxl * sk; Z += vzl * sk; Y = 0.004; phi = Math.PI / 2 + (phi - Math.PI / 2) * Math.exp(-e / 0.035); bend *= Math.exp(-e / 0.03); }
+    return { X, Y, Z, psi, phi, landed: d > tl, tl, bend };
 }
 // draw a sheet (o.kind 'slip' | 'news'), lit flat from above, the back a little darker
 function sDSheet(ctx, C, S, w, h, Lt, o = {}) {
+    // V3 (K): a sheet in the air bends (S.bend from sDFall: the edges across its width lift, a cup); a flat or landed sheet
+    // is drawn exactly as before
+    const bend = S.landed ? 0 : (S.bend || 0);
+    if (Math.abs(bend) > 0.01) return sDSheetBent(ctx, C, S, w, h, Lt, o, bend);
     const q = sDQuad(C, S.X, S.Y, S.Z, w, h, S.psi, S.phi), at = (a, b) => { const u = (a + 1) / 2, v = (b + 1) / 2, top = [lerp(q[0][0], q[1][0], u), lerp(q[0][1], q[1][1], u)], bot = [lerp(q[3][0], q[2][0], u), lerp(q[3][1], q[2][1], u)]; return [lerp(top[0], bot[0], v), lerp(top[1], bot[1], v)]; };
     const area = (q[1][0] - q[0][0]) * (q[3][1] - q[0][1]) - (q[1][1] - q[0][1]) * (q[3][0] - q[0][0]), front = area > 0, lit = 0.72 + 0.28 * Math.abs(Math.sin(S.phi));
     const base = o.col || (o.kind === 'news' ? '#e8e0cc' : '#f4efe4');
@@ -543,6 +554,28 @@ function sDSheet(ctx, C, S, w, h, Lt, o = {}) {
         if (front) { line(-0.85, 0.85, -0.78, Math.max(1.5, span_ * 0.03), 'rgba(30,28,30,0.7)'); for (let k = 0; k < 3; k++) line(-0.85 + k * 0.6, -0.4 + k * 0.6, -0.5, Math.max(1, span_ * 0.012), 'rgba(40,40,46,0.4)'); }
         for (let r = 0; r < 8; r++) for (let c = 0; c < 3; c++) { if (front && r < 3 && c === 2) continue; const a0 = -0.85 + c * 0.58; line(a0, a0 + 0.48, -0.3 + r * 0.15, Math.max(0.8, span_ * 0.008), 'rgba(40,40,46,0.32)'); }
         line(0, 0, -1, 0, 'rgba(0,0,0,0)'); const m0 = at(0, -1), m1 = at(0, 1); ctx.strokeStyle = 'rgba(60,50,40,0.35)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(m0[0], m0[1]); ctx.lineTo(m1[0], m1[1]); ctx.stroke();
+    } else if (span_ > 30) { for (let r = 0; r < 5; r++) line(-0.75, 0.2 + 0.5 * hash(r + (o.seed || 1)), -0.55 + r * 0.25, Math.max(0.8, span_ * 0.012), 'rgba(42,42,58,0.35)'); }
+}
+// a bent sheet: the surface point P(a, b) (a across the width, b across the height, -1..1) lifted by bend (b^2: the two
+// long edges curl up together, cupping the air) and a little twist along a; drawn as a curved outline, shaded across
+// the curl, the print following the surface
+function sDSheetBent(ctx, C, S, w, h, Lt, o, bend) {
+    const u = [Math.cos(S.psi), Math.sin(S.psi)], n = [-Math.sin(S.psi), Math.cos(S.psi)], sp = Math.sin(S.phi), cp = Math.cos(S.phi);
+    const P = (a, b) => { const lift = Math.abs(bend) * h * 0.5 * (b * b - 0.35) + bend * w * 0.06 * a * b; return ssHP(C, S.X + u[0] * a * w / 2 + n[0] * sp * b * h / 2, S.Y - cp * b * h / 2 + lift, S.Z + u[1] * a * w / 2 + n[1] * sp * b * h / 2); };
+    const N = 8, out = []; for (let i = 0; i <= N; i++) out.push(P(-1 + 2 * i / N, -1)); for (let i = 1; i <= N; i++) out.push(P(1, -1 + 2 * i / N)); for (let i = N - 1; i >= 0; i--) out.push(P(-1 + 2 * i / N, 1)); for (let i = N - 1; i >= 1; i--) out.push(P(-1, -1 + 2 * i / N));
+    const q = [P(-1, -1), P(1, -1), P(1, 1), P(-1, 1)], area = (q[1][0] - q[0][0]) * (q[3][1] - q[0][1]) - (q[1][1] - q[0][1]) * (q[3][0] - q[0][0]), front = area > 0, lit = 0.72 + 0.28 * Math.abs(Math.sin(S.phi));
+    const base = o.col || (o.kind === 'news' ? '#e8e0cc' : '#f4efe4');
+    const path = () => { ctx.beginPath(); out.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); };
+    path(); ctx.fillStyle = col(mix(base, Lt.amb || '#5a4a3a', (front ? 0.08 : 0.3) + 0.4 * (1 - lit))); ctx.fill();
+    // the curl's shading: the trough lit, the lifted edges turning away into shade
+    { const m0 = P(0, -1), m1 = P(0, 1), k = clamp(Math.abs(bend) * 1.6); ctx.save(); path(); ctx.clip(); ctx.fillStyle = lg(ctx, m0[0], m0[1], m1[0], m1[1], [[0, col(Lt.amb || '#5a4a3a', 0.35 * k)], [0.5, col('#ffffff', 0.12 * k)], [1, col(Lt.amb || '#5a4a3a', 0.28 * k)]]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    path(); ctx.strokeStyle = 'rgba(70,56,40,0.35)'; ctx.lineWidth = 1.2; ctx.stroke();
+    const span_ = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) + Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]);
+    const line = (a0, a1, b, lw, c) => { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i <= 4; i++) { const p = P(lerp(a0, a1, i / 4), b); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); };
+    if (o.kind === 'news') {
+        if (front) { line(-0.85, 0.85, -0.78, Math.max(1.5, span_ * 0.03), 'rgba(30,28,30,0.7)'); for (let k = 0; k < 3; k++) line(-0.85 + k * 0.6, -0.4 + k * 0.6, -0.5, Math.max(1, span_ * 0.012), 'rgba(40,40,46,0.4)'); }
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 3; c++) { if (front && r < 3 && c === 2) continue; const a0 = -0.85 + c * 0.58; line(a0, a0 + 0.48, -0.3 + r * 0.15, Math.max(0.8, span_ * 0.008), 'rgba(40,40,46,0.32)'); }
+        const m0 = P(0, -1), m1 = P(0, 1); ctx.strokeStyle = 'rgba(60,50,40,0.35)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(m0[0], m0[1]); ctx.lineTo(m1[0], m1[1]); ctx.stroke();
     } else if (span_ > 30) { for (let r = 0; r < 5; r++) line(-0.75, 0.2 + 0.5 * hash(r + (o.seed || 1)), -0.55 + r * 0.25, Math.max(0.8, span_ * 0.012), 'rgba(42,42,58,0.35)'); }
 }
 // a brass queue post in the world, tipped by a (radians from upright) toward the floor heading dir (radians, 0 = +X)
@@ -813,6 +846,21 @@ function sDBounce(d, y0, vy, g, e) {
     for (let i = 0; i < 4; i++) { const tc = (v + Math.sqrt(v * v + 2 * g * y)) / g; if (tt < tc) return [y + v * tt - 0.5 * g * tt * tt, n, tt]; tt -= tc; v = (g * tc - v) * e; y = 0; n++; if (v < 0.05) return [0, n, tt]; }
     return [0, n, tt];
 }
+// V3 (K): an arm whose long sleeve always meets the hand. cvArm2 ends a long sleeve one centreline step short of the
+// wrist (a twelfth of the forearm) and draws the hand 6 units past it, so a forearm stretched by a forced elbow opens
+// a gap between the cuff and the hand (the 12.8 s complaint). Here the hand is drawn at its true root H, and the arm is
+// given a wrist pushed past H along the forearm so that the cuff's rounded end covers the hand's root by o.cover units.
+//   o.elbow (screen) or the IK elbow; o.hand: cvHand2 options; o.handRot: absolute; o.wrist: extra bend (rad, x side)
+function sDArmC(ctx, sx, sy, hx, hy, s, side, P, Lt, o = {}) {
+    const A = CV2_ARM[o.kind || (P.child ? 'child' : (P.female ? 'adult' : 'man'))];
+    const el = o.elbow || cv2Ik(sx, sy, hx, hy, A.L1 * s, A.L2 * s, o.bend ?? 1);
+    const l1 = Math.hypot(el[0] - sx, el[1] - sy), l2 = Math.hypot(hx - el[0], hy - el[1]) || 1, ux = (hx - el[0]) / l2, uy = (hy - el[1]) / l2;
+    let d = 0; for (let i = 0; i < 4; i++) { const L = l2 + d, step = (L - Math.min(l1, L) * 0.22) / 12; d = Math.max(0, step - 16 * s + (o.cover ?? 12) * s); }
+    const rot = o.handRot ?? (Math.atan2(uy, ux) + Math.PI / 2 + (o.wrist || 0) * side), ho = Object.assign({ pose: 'relaxed', size: P.female ? 1 : 1.08 }, o.hand || {});
+    let hand = null;
+    cvArm2(ctx, sx, sy, hx + ux * d, hy + uy * d, s, side, P, Lt, Object.assign({}, o, { elbow: el, handFn: c => (hand = cvHand2(c, hx, hy, s, rot, side, P.skin, Lt, ho)) }));
+    return { hand, el, rot, fwd: [ux, uy] };
+}
 const SD5 = { jolt: 12.733, slide: 12.736, tip: 12.778, off: 12.808, hit: SS_CUP_HIT, top: 0.75, Zc: 0.8, X0: -0.06, g: 9.81,
     v0: 1.6, mu: 8, vx: 0.7, vy: -0.12, w: 7.2, sTip: 12.8, sOff: 12.87, sLand: 13.262 };
 // the cup's centre (m), its tilt (rad, + tips it to the right, over the edge) and velocity; cup half-height 0.0425
@@ -889,17 +937,28 @@ function sD5Shoe(c, x, y, kf, dir) {
     c.restore();
 }
 // one porcelain shard: a convex-ish polygon (pts in mm), glaze with a highlight, the broken edge showing the clay
+// V3 (K): a porcelain shard: an irregular piece of a curved wall (pts in mm, the edges bowed a little, as the wall is
+// curved), the glaze with a highlight that turns as the shard spins, a bright clean break along one edge; rim pieces carry
+// the gold line, pieces from inside the cup a coffee wash (not a spot)
 function sD5Shard(ctx, x, y, k, rot, pts, flat, inner, seed) {
-    const u = k / 1000; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(u, u * flat);
-    ctx.beginPath(); pts.forEach(([a, b], i) => i ? ctx.lineTo(a, b) : ctx.moveTo(a, b)); ctx.closePath();
-    ctx.fillStyle = inner ? lg(ctx, -14, -14, 14, 14, [[0, '#f4efe4'], [1, '#c9bda6']]) : lg(ctx, -14, -14, 14, 14, [[0, '#ffffff'], [0.55, '#f1ebdf'], [1, '#bdb19b']]); ctx.fill();
-    if (inner) { ctx.fillStyle = 'rgba(70,34,12,0.55)'; ctx.beginPath(); ctx.ellipse(2, 3, 8, 5, 0.4, 0, TAU); ctx.fill(); }
-    ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(110,90,64,0.75)'; ctx.lineWidth = 1.8; ctx.stroke();
-    // the clean break: a bright edge along one side, and a glint
-    ctx.strokeStyle = '#fffdf6'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(pts[0][0] * 0.8, pts[0][1] * 0.8); ctx.lineTo(pts[1][0] * 0.8, pts[1][1] * 0.8); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.beginPath(); ctx.ellipse(-4 + (seed % 3) * 2, -5, 4, 1.6, -0.5, 0, TAU); ctx.fill();
+    const u = k / 1000; ctx.save(); ctx.translate(x, y); ctx.scale(1, flat); ctx.rotate(rot); ctx.scale(u, u);   // squashed in SCREEN y (lying on the floor), not along its own axis
+    const path = () => { ctx.beginPath(); pts.forEach(([a, b], i) => { if (!i) { ctx.moveTo(a, b); return; } const [pa, pb] = pts[i - 1], mx = (a + pa) / 2, my = (b + pb) / 2; ctx.quadraticCurveTo(mx + (my) * 0.08, my - (mx) * 0.08, a, b); });
+        const [a, b] = pts[0], [pa, pb] = pts[pts.length - 1], mx = (a + pa) / 2, my = (b + pb) / 2; ctx.quadraticCurveTo(mx + my * 0.08, my - mx * 0.08, a, b); ctx.closePath(); };
+    const g = Math.sin(rot * 2 + seed), gx = Math.cos(rot) * 14, gy = -Math.sin(rot) * 14;
+    path(); ctx.fillStyle = lg(ctx, -gx, -gy, gx, gy, inner ? [[0, '#f2ebde'], [1, '#c2b49a']] : [[0, '#ffffff'], [0.5, '#f1ebdf'], [1, '#b8ab94']]); ctx.fill();
+    ctx.save(); path(); ctx.clip();
+    if (inner) { ctx.fillStyle = lg(ctx, -20, 0, 20, 0, [[0, 'rgba(90,44,14,0.0)'], [0.5, 'rgba(90,44,14,0.38)'], [1, 'rgba(60,28,8,0.55)']]); ctx.fillRect(-40, -40, 80, 80); }
+    if (seed % 3 === 0) { const [a0, b0] = pts[0], [a1, b1] = pts[1]; ctx.strokeStyle = '#b07a2a'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(a0, b0 + 4); ctx.lineTo(a1, b1 + 4); ctx.stroke(); }
+    ctx.fillStyle = `rgba(255,255,255,${0.45 + 0.5 * Math.max(0, g)})`; ctx.beginPath(); ctx.ellipse(-3 + (seed % 3) * 2, -4, 7, 1.8, -0.5, 0, TAU); ctx.fill();
+    ctx.restore();
+    ctx.lineJoin = 'round'; path(); ctx.strokeStyle = 'rgba(110,90,64,0.7)'; ctx.lineWidth = 1.6; ctx.stroke();
+    // the clean break: the unglazed edge, bright and chalky, along two sides
+    ctx.strokeStyle = '#fffdf6'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(pts[1][0] * 0.9, pts[1][1] * 0.9); ctx.lineTo(pts[2][0] * 0.9, pts[2][1] * 0.9); ctx.lineTo(pts[3 % pts.length][0] * 0.9, pts[3 % pts.length][1] * 0.9); ctx.stroke();
     ctx.restore();
 }
+// irregular shard outlines (mm): 4-6 corners, elongated, seeded
+const SD5_SH = Array.from({ length: 9 }, (_, k) => { const r = rngFrom(310 + k), nv = 4 + Math.floor(r() * 3), el = 1.15 + r() * 1.1, sk = (r() - 0.5) * 0.6, out = [];
+    for (let i = 0; i < nv; i++) { const a = i / nv * TAU + (r() - 0.5) * 0.8, rad = 13 * (0.55 + 0.45 * r()); out.push([Math.cos(a) * rad * el + Math.sin(a) * rad * sk, Math.sin(a) * rad]); } return out; });
 shot2(12.7273, 13.6364, (ctx, lt, t) => {
     const P = SD5, g = P.g, hh = ssHand(t, 3, 81), cp = sD5Cup(t);
     const jolt = t >= P.jolt ? Math.exp(-(t - P.jolt) / 0.07) : 0, hit = t >= P.hit ? Math.exp(-(t - P.hit) / 0.08) : 0;
@@ -951,13 +1010,6 @@ shot2(12.7273, 13.6364, (ctx, lt, t) => {
     { const a = PP(-0.42, P.top, 1.25), b = PP(-0.1, P.top, 1.0); ctx.fillStyle = '#efe6d0'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], a[1]); ctx.lineTo(b[0] + 30, b[1]); ctx.lineTo(a[0] - 20, b[1]); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(80,60,40,0.4)'; ctx.lineWidth = 2; ctx.stroke(); ctx.strokeStyle = 'rgba(60,40,30,0.5)'; ctx.beginPath(); ctx.moveTo((a[0] + b[0]) / 2, a[1]); ctx.lineTo((a[0] + b[0]) / 2 + 5, b[1]); ctx.stroke(); }
     { const s0 = PP(-0.55, P.top, 0.9), kz = K(0.9); ctx.fillStyle = '#2a1a12'; ctx.fillRect(s0[0] - kz * 0.03, s0[1] - kz * 0.05, kz * 0.06, kz * 0.04); ctx.fillStyle = '#c89a50'; ctx.beginPath(); ctx.ellipse(s0[0], s0[1] - kz * 0.065, kz * 0.022, kz * 0.022, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#3a2418'; ctx.fillRect(s0[0] - kz * 0.008, s0[1] - kz * 0.065, kz * 0.016, kz * 0.02); }
     for (let j = 0; j < 3; j++) { if (j < 2 && t > 12.8 + 0.13 * j) continue; const a = PP(-0.3 + j * 0.03, P.top + 0.002 * j, 1.05 - j * 0.02), kz = K(1.05); ctx.fillStyle = j === 2 ? '#93a67e' : '#a9bb8e'; ctx.beginPath(); ctx.ellipse(a[0], a[1], kz * 0.075, kz * 0.012, -0.02, 0, TAU); ctx.fill(); }
-    // her forearm on the desk: the white blouse sleeve, her hand at the saucer; she drops and it's dragged off the edge
-    { const kdrop = smooth(span(t, P.jolt, P.jolt + 0.14)), fall = Math.max(0, t - 12.8);
-      const sh = [lerp(0.62, 0.5, kdrop) + 3 * fall * fall, lerp(1.06, 0.5, kdrop) - 3 * fall * fall, 1.45];
-      const wx = P.X0 + 0.08 + clamp((t - P.slide) / 0.05) * 0.07 + Math.max(0, t - 12.79) * 0.6, wy = P.top + 0.03 - Math.max(0, t - 12.792) * 2.0 - 8 * Math.max(0, t - 12.792) ** 2, wz = 0.86;
-      const a = PP(sh[0], sh[1], sh[2]), w_ = PP(wx, wy, wz), sA = K(1.1) / 1760;
-      if (w_[1] < H + 200) { const el = PP(lerp(sh[0], wx, 0.5) + 0.06, Math.min(lerp(sh[1], wy, 0.65), wy + 0.04) - 0.02, 1.15);
-        cvArm2(ctx, a[0], a[1], w_[0], w_[1], sA, -1, SS.karin, SS_DESK_LT, { sleeve: 'shirt', col: SS.karin.blouse, elbow: el, topLit: true, hand: { pose: t < 12.79 ? 'flat' : 'relaxed', roll: 0.4, size: 1 } }); } }
     // the saucer: dragged with the cup, it catches on the edge and teeters (12.80–12.87), then drops, turning over once,
     // and clatters onto the floor (13.262): a bounce, then it rocks flat like a dropped coin
     { let sx, sy, rot, sq, kz; const sz = 0.92;
@@ -993,10 +1045,20 @@ shot2(12.7273, 13.6364, (ctx, lt, t) => {
         const d = t - P.hit, r = rngFrom(41), X0 = cp.X, k0 = kd, base = PP(X0, 0, Zd);
         // the puddle: spreading with a ragged edge, a dark rim and the window's highlight across it
         const pr = 0.13 * (1 - Math.exp(-d / 0.16)), flatK = (C.Y) / Zd;
-        if (pr > 0.004) { ctx.fillStyle = '#2a1306'; ctx.beginPath(); for (let k = 0; k <= 64; k++) { const a = k / 64 * TAU, rr = pr * (1 + 0.16 * Math.sin(a * 5 + 1.3) + 0.07 * Math.sin(a * 13 + 0.4)); const x = base[0] + 0.02 * k0 + Math.cos(a) * rr * k0 * 1.2, y = base[1] + Math.sin(a) * rr * k0 * flatK * 1.3; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); ctx.fill();
-            ctx.save(); ctx.clip(); ctx.fillStyle = lg(ctx, base[0] - pr * k0, 0, base[0] + pr * k0, 0, [[0, 'rgba(255,236,206,0)'], [0.4, 'rgba(255,236,206,0.55)'], [0.55, 'rgba(255,236,206,0)']]); ctx.fillRect(base[0] - pr * k0 * 1.4, base[1] - pr * k0 * 0.5, pr * k0 * 2.8, pr * k0); ctx.restore(); }
+        // V3 (K): a glossy coffee puddle on terrazzo, not a hole: it spreads fast then creeps (the flow front slows as it
+        // thins), dark in the middle, amber where it is thin at the edge, a bright meniscus on the far edge, and the
+        // window's soft reflection lying on it (a blurred streak), drawn over a contact darkening of the floor
+        if (pr > 0.004) { const ring = (sc, dx = 0) => { ctx.beginPath(); for (let k = 0; k <= 72; k++) { const a = k / 72 * TAU, rr = pr * sc * (1 + 0.16 * Math.sin(a * 5 + 1.3) + 0.07 * Math.sin(a * 13 + 0.4) + 0.05 * Math.sin(a * 3 + d * 2)); const x = base[0] + 0.02 * k0 + dx + Math.cos(a) * rr * k0 * 1.2, y = base[1] + Math.sin(a) * rr * k0 * flatK * 1.3; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); };
+            const cx = base[0] + 0.02 * k0, ry = pr * k0 * flatK * 1.3;
+            ctx.save(); ctx.filter = 'blur(4px)'; ring(1.06); ctx.fillStyle = 'rgba(40,22,10,0.3)'; ctx.fill(); ctx.restore();
+            ring(1); ctx.fillStyle = rg(ctx, cx, base[1], pr * k0 * 0.2, pr * k0 * 1.25, [[0, '#1e0c04'], [0.6, '#2c1407'], [0.88, '#4a240c'], [1, '#7a4418']]); ctx.fill();
+            ctx.save(); ring(1); ctx.clip();
+            ctx.filter = 'blur(6px)'; ctx.fillStyle = 'rgba(255,238,212,0.42)'; ctx.beginPath(); ctx.ellipse(cx - pr * k0 * 0.25, base[1] - ry * 0.25, pr * k0 * 0.55, Math.max(2, ry * 0.22), -0.05, 0, TAU); ctx.fill();
+            ctx.filter = 'none'; ctx.fillStyle = 'rgba(255,246,230,0.55)'; ctx.beginPath(); ctx.ellipse(cx - pr * k0 * 0.32, base[1] - ry * 0.3, pr * k0 * 0.2, Math.max(1, ry * 0.07), -0.05, 0, TAU); ctx.fill();
+            ctx.restore();
+            ctx.save(); ring(1); ctx.clip(); ring(1); ctx.strokeStyle = 'rgba(255,214,160,0.35)'; ctx.lineWidth = 2.5; ctx.translate(0, 2); ctx.stroke(); ctx.restore(); }
         // the crown: a ring of coffee rising and falling back, a bead at each point that flies off
-        if (d < 0.24) { const u = clamp(d / 0.18), h = 0.034 * Math.sin(Math.PI * Math.pow(u, 0.7)), rr = 0.015 + 0.042 * (1 - Math.exp(-d / 0.04)), fade = 1 - smooth(clamp((d - 0.12) / 0.1)), n = 9;
+        if (d < 0.24) { const u = clamp(d / 0.17), h = 0.027 * Math.sin(Math.PI * Math.pow(u, 0.7)), rr = 0.014 + 0.032 * (1 - Math.exp(-d / 0.04)), fade = 1 - smooth(clamp((d - 0.07) / 0.09)), n = 9;
             // a thin, translucent amber sheet with a scalloped lip; a jet at each lobe ends in a round glossy bead
             const E = (a, r, hh) => [base[0] + Math.cos(a) * r * k0, base[1] + Math.sin(a) * r * k0 * flatK - hh * k0], lip = a => h * (0.72 + 0.28 * Math.pow(Math.abs(Math.cos(a * n / 2 + 0.3)), 3));
             const sheet = (a0, a1, f) => { ctx.fillStyle = f; ctx.beginPath(); for (let k = 0; k <= 36; k++) { const a = lerp(a0, a1, k / 36), p = E(a, rr, 0); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
@@ -1005,10 +1067,10 @@ shot2(12.7273, 13.6364, (ctx, lt, t) => {
                 const p0 = E(a, rr * 1.12, lip(a)), p = E(a, rr * 1.12 + 0.2 * fly, hB), sz = Math.max(2, k0 * 0.0034 * (0.75 + 0.5 * hash(k + 7)));
                 if (fly < 0.03 && h > 0.004) { ctx.strokeStyle = `rgba(120,62,22,${0.6 * fade})`; ctx.lineWidth = sz * 0.8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); }
                 sD5Drop(ctx, p[0], p[1], sz, 0, 0); } };
-            if (h > 0.002) { sheet(Math.PI, TAU, `rgba(120,62,22,${0.3 * fade})`); }
+            if (h > 0.002) { sheet(Math.PI, TAU, `rgba(64,30,10,${0.3 * fade})`); }
             beads(false);
-            if (h > 0.002) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0)'; sheet(0, Math.PI, `rgba(150,80,30,${0.42 * fade})`); ctx.restore();
-                ctx.strokeStyle = `rgba(255,230,196,${0.6 * fade})`; ctx.lineWidth = Math.max(1.2, k0 * 0.002); ctx.beginPath(); for (let k = 0; k <= 36; k++) { const a = lerp(0, Math.PI, k / 36), p = E(a, rr * 1.12, lip(a)); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); }
+            if (h > 0.002) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0)'; sheet(0, Math.PI, `rgba(92,46,16,${0.36 * fade})`); ctx.restore();
+                ctx.strokeStyle = `rgba(255,230,196,${0.32 * fade})`; ctx.lineWidth = Math.max(1, k0 * 0.0012); ctx.beginPath(); for (let k = 0; k <= 36; k++) { const a = lerp(0, Math.PI, k / 36), p = E(a, rr * 1.12, lip(a)); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); }
             beads(true); }
         { const r2 = rngFrom(53); for (let k = 0; k < 34; k++) { const a = Math.PI * (0.05 + 0.9 * r2()), v = 0.4 + r2() * 1.2, vy = 0.7 + r2() * 1.3, side = Math.cos(a), dd = d - 0.01 - 0.03 * r2(); if (dd < 0) continue; const tl = 2 * vy / g, s_ = Math.min(dd, tl);
             const X = X0 + side * v * s_ * 0.8, Y = Math.max(0, vy * s_ - 0.5 * g * s_ * s_), p = PP(X, Y, Zd + 0.1 * (r2() - 0.5) * s_), sz = 0.45 + 0.55 * r2();
@@ -1021,9 +1083,9 @@ shot2(12.7273, 13.6364, (ctx, lt, t) => {
         const sc = [1.9, 1.7, 1.55, 1.5, 1.35, 1.3, 1.2, 1.1, 1.0];
         for (let k = 0; k < 9; k++) { const a = Math.PI * (k / 8) + 0.25 * (r() - 0.5), v = 0.55 + 0.75 * r(), vy = 0.6 + 0.9 * r(), mu = 2.0 + 1.2 * r(), dz = (r() - 0.5) * 0.25;
             const [Y, n] = sDBounce(d, 0.03, vy, g, 0.3), tStop = v / mu, dd = Math.min(d, tStop), dist = v * dd - 0.5 * mu * dd * dd, X = X0 - Math.cos(a) * dist * 1.3, Z = Zd + dz * dist / Math.max(0.05, v * tStop * 0.5);
-            const p = PP(X, Y + 0.004, Z), spin = (r() - 0.5) * 26, rot = r() * TAU + spin * (1 - Math.exp(-d * 2.5)) / 2.5, flat = Y > 0.006 ? 1 - 0.3 * Math.abs(Math.sin(rot * 1.3)) : 0.45;
+            const p = PP(X, Y + 0.004, Z), spin = (r() - 0.5) * 26, rot = r() * TAU + spin * (1 - Math.exp(-d * 2.5)) / 2.5, flat = Y > 0.006 ? 1 - 0.55 * Math.abs(Math.sin(rot * 1.3 + k)) : 0.3;
             if (Y < 0.01) { ctx.fillStyle = 'rgba(30,16,8,0.3)'; ctx.beginPath(); ctx.ellipse(p[0] + 4, PP(X, 0, Z)[1] + 3, K(Z) * 0.02 * sc[k], K(Z) * 0.004 * sc[k], 0, 0, TAU); ctx.fill(); }
-            ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(sc[k], sc[k]); sD5Shard(ctx, 0, 0, K(Z), rot, SH[k], flat, k % 3 === 1, k); ctx.restore(); }
+            ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(sc[k], sc[k]); sD5Shard(ctx, 0, 0, K(Z), rot, SD5_SH[k], flat, k % 3 === 1, k); ctx.restore(); }
         for (let k = 0; k < 20; k++) { const a = Math.PI * r(), v = 0.6 + 1.2 * r(), vy = 0.5 + 1.2 * r(), mu = 3 + 2 * r(), [Y] = sDBounce(d, 0.02, vy, g, 0.3), tStop = v / mu, dd = Math.min(d, tStop), dist = v * dd - 0.5 * mu * dd * dd, p = PP(X0 - Math.cos(a) * dist * 1.4, Y, Zd + (r() - 0.5) * 0.2 * dist), sz = K(Zd) * (0.003 + 0.004 * r());
             ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(r() * TAU + d * 20 * Math.exp(-d * 3)); ctx.fillStyle = r() < 0.6 ? '#fbf8f0' : '#d8cfbe'; ctx.beginPath(); ctx.moveTo(-sz, -sz * 0.3); ctx.lineTo(sz * 0.6, -sz * 0.7); ctx.lineTo(sz, sz * 0.4); ctx.lineTo(-sz * 0.4, sz * 0.6); ctx.closePath(); ctx.fill(); ctx.restore(); }
         { const [Y] = sDBounce(d, 0.035, 1.0, g, 0.3), dd = Math.min(d, 0.55), dist = 0.75 * dd - 0.68 * dd * dd, p = PP(X0 - 0.03 - dist, Y + 0.012, Zd - 0.1 * dist), kz = K(Zd), u = kz / 1000;
@@ -1032,6 +1094,29 @@ shot2(12.7273, 13.6364, (ctx, lt, t) => {
         // a burst of light off the glaze and a puff of porcelain grit
         if (d < 0.3) { ctx.save(); ctx.filter = 'blur(8px)'; ctx.fillStyle = `rgba(250,244,232,${0.4 * Math.exp(-d / 0.1)})`; ctx.beginPath(); ctx.ellipse(base[0], base[1] - k0 * 0.02, k0 * (0.04 + d * 0.25), k0 * (0.02 + d * 0.08), 0, 0, TAU); ctx.fill(); ctx.restore(); }
     }
+    // ---- her hand (V3, K): her left forearm lies across the desk's corner, the hand in front of the saucer, the fingers
+    // curled onto its near rim. On the shot she flinches: the hand jerks toward her and drags the saucer and the cup with
+    // it (the skid), lets go as the cup tips (12.778), and the whole arm is pulled down and out of the frame as she ducks;
+    // the hand trails the forearm (the wrist lags, the fingers loosen); a faint smear when it is fast. The sleeve always
+    // covers the wrist (sDArmC).
+    if (t < 12.96) { ctx.save(); ctx.translate(0, dj);
+        const D5A = (tt) => { const kdrop = smooth(span(tt, P.jolt, P.jolt + 0.14)), fall = Math.max(0, tt - 12.8), sxS = tt < P.sTip ? sD5Cup(Math.min(tt, P.tip)).X : 0.005;
+            const rel = Math.max(0, tt - P.tip), dr = Math.max(0, tt - 12.785);
+            const HX = (tt < P.tip ? sxS + 0.112 : sD5Cup(P.tip).X + 0.112 + 1.1 * rel - 2.0 * rel * rel) + 0.003 * Math.sin(tt * 9),
+                HY = P.top + 0.028 + 0.012 * smooth(span(tt, P.jolt, P.jolt + 0.03)) * (1 - smooth(span(tt, P.jolt + 0.03, P.tip))) - 1.2 * dr - 18 * dr * dr, HZ = 0.735 + 0.25 * dr;
+            const sh = [lerp(0.62, 0.5, kdrop) + 3 * fall * fall, lerp(1.06, 0.5, kdrop) - 3 * fall * fall, 1.45];
+            const el = [lerp(sh[0], HX, 0.5) + 0.06, Math.min(lerp(sh[1], HY, 0.65), HY + 0.04) - 0.02, lerp(sh[2], HZ, 0.45)];
+            return { H: [HX, HY, HZ], sh, el, vy: -1.2 - 36 * dr, rel }; };
+        const draw = (tt, alpha) => { const S_ = D5A(tt), a = PP(...S_.sh), h = PP(...S_.H), e = PP(...S_.el), sA = K(S_.H[2]) / 2500;
+            if (h[1] > H + 260 * sA) return;
+            const grip = clamp(1 - S_.rel / 0.04), lag = clamp(-S_.vy / 6);   // the fingers hook the rim, then loosen; the hand trails a falling arm
+            const turn = smooth(clamp(S_.rel / 0.05)), hand = { poseA: { f: [0.72, 0.76, 0.8, 0.84], sp: -0.1, th: { abd: 0.3, opp: 0.32, flex: 0.34 } }, poseB: { f: [0.42, 0.48, 0.54, 0.6], sp: -0.06, th: { abd: 0.35, opp: 0.3, flex: 0.3 } }, k: 1 - grip,
+                roll: lerp(0.5, -0.5, turn), pitch: lerp(0.15, -0.15, turn), size: 1, fan: -0.12 };
+            if (alpha < 1) { ctx.save(); ctx.globalAlpha = alpha; ctx.filter = 'blur(6px)'; }
+            sDArmC(ctx, a[0], a[1], h[0], h[1], sA, -1, SS.karin, SS_DESK_LT, { sleeve: 'shirt', col: SS.karin.blouse, elbow: e, topLit: true, hand, wrist: -0.1 - 0.35 * lag, cover: 14 });
+            if (alpha < 1) ctx.restore(); };
+        const sp = -D5A(t).vy; if (sp > 2.5) draw(t - 0.009, clamp((sp - 2.5) / 6) * 0.35);
+        draw(t, 1); ctx.restore(); }
     // ---- the desk's front panel and drawer (in front of the falling cup), with a brass pull
     ctx.save(); ctx.translate(0, dj);
     Q([[-1.6, P.top, 0.62], [0, P.top, 0.62], [0, P.top - 0.03, 0.62], [-1.6, P.top - 0.03, 0.62]]); ctx.fillStyle = '#d49e5c'; ctx.fill();
