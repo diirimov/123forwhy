@@ -497,7 +497,7 @@ function sEKarinHands(ctx, late, P, Lt, t, sh) {
     cvHand2(ctx, q.wx + q.fwdx * 4, q.wy + q.fwdy * 4, 1, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2 + 0.1 + 0.05 * sh * Math.sin(t * 37), 1, P.skin, Lt, { pose: 'fist', roll: 0.6, size: 0.86 }); ctx.restore();
 }
 // the left hand round the right elbow, drawn inside its own arm (before the right arm, which covers the fingers)
-function sEKarinGrip(P, Lt, t, sh) { return (c, q) => { cvHand2(c, q.wx + q.fwdx * 2, q.wy + q.fwdy * 2, 1, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2 - 0.5 + 0.04 * sh * Math.sin(t * 33), -1, P.skin, Lt, { pose: 'hold', roll: 0.35, size: 0.84 }); return null; }; }
+function sEKarinGrip(P, Lt, t, sh) { return (c, q) => { cvHand2(c, q.wx + q.fwdx * 2, q.wy + q.fwdy * 2, 1, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2 - 0.95 + 0.04 * sh * Math.sin(t * 33), -1, P.skin, Lt, { pose: 'hold', roll: 0.35, size: 0.84 }); return null; }; }
 // the eyes: to the door (screen right), back to him (screen left), twice, the last one held into the stop
 const SE_DARTS = [[20.95, 1], [21.06, 0], [21.14, 1], [21.25, 0]];
 function sEDartAt(t) { let v = 0; for (const [t0, to] of SE_DARTS) { const k = smooth(span(t, t0, t0 + 0.045)); v = lerp(v, to, k); } return v; }
@@ -512,8 +512,9 @@ function sEKarinClose(ctx, t, tm, fx, fy, s, o = {}) {
     const Lt = { x: -0.55, key: '#e9c8a4', amb: '#262c44', rim: '#ffc890', rimK: 1.4, k: 0.85 };
     const sh = o.still ? 0 : 1, late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
     const trL = 3.5 * s * sh * Math.sin(tm * 43), trR = 4.0 * s * sh * Math.cos(tm * 39), up = -lift * 0.6;
-    const arms = { L: { w: [fx + 150 * s + trL, fy + 715 * s + up], elbow: [fx - 200 * s, fy + 735 * s + up * 0.5], hand: { pose: 'hold' }, handFn: sEKarinGrip(P, Lt, tm, sh), topLit: true },
-                   R: { w: [fx + 40 * s + trR, fy + 455 * s + up + trR * 0.4], elbow: [fx + 195 * s, fy + 712 * s + up * 0.7], hand: { pose: 'fist' }, handFn: keep('R'), topLit: true } };
+    // (the forearms keep clear of the armholes: the torso repaints its sleeve roots over whatever crosses them)
+    const arms = { L: { w: [fx + 120 * s + trL, fy + 800 * s + up], elbow: [fx - 205 * s, fy + 805 * s + up * 0.5], hand: { pose: 'hold' }, handFn: sEKarinGrip(P, Lt, tm, sh), topLit: true },
+                   R: { w: [fx + 35 * s + trR, fy + 475 * s + up + trR * 0.4], elbow: [fx + 215 * s, fy + 740 * s + up * 0.7], hand: { pose: 'fist' }, handFn: keep('R'), topLit: true } };
     hvFace(ctx, fx, fy, s, P, ex, Lt, tm, { arms });
     // the blouse gathered in her fist: a few folds pulled toward it from the collar and the placket
     { const fxp = arms.R.w[0] - 20 * s, fyp = arms.R.w[1] - 120 * s; ctx.save(); ctx.strokeStyle = 'rgba(110,100,120,0.35)'; ctx.lineCap = 'round'; ctx.lineWidth = 3 * s;
@@ -531,17 +532,13 @@ shot2(SE_T.f, SE_T.g, (ctx, lt, t) => {
         ssVaultFinish(c, 21.05, C, { amb: '#20283e', beaconK: 0, lamp: 0.95, lights: [] }); sEShaft(c, C, V, 0.18); });
     ctx.save(); ctx.translate(540 + hh.x * 0.5, 900 + hh.y * 0.5); ctx.scale(1.05, 1.05); ctx.translate(-540, -900); ctx.drawImage(bg, 0, 0); ctx.restore();
     ctx.save(); ctx.translate(540 + hh.x, 700 + hh.y); ctx.scale(z, z); ctx.translate(-540, -700);
-    sEKarinClose(ctx, t, t, 585, 400, 1.15);
+    sEKarinClose(ctx, t, t, 585, 380, 1.08);
     // the lamp's warm spill down the side of her face and shoulder (screen left), the cold vault on the other side
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(30px)'; ctx.fillStyle = rg(ctx, 300, 160, 20, 620, [[0, 'rgba(255,196,130,0.26)'], [1, 'rgba(255,196,130,0)']]);
     ctx.fillRect(0, 0, 1080, 1300); ctx.restore();
     ctx.restore();
-    // low down, the foreground falls into the dark; the gunman's SMG in from the bottom left, far out of focus, on her
-    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = lg(ctx, 0, 1300, 0, 1920, [[0, 'rgba(20,22,40,0)'], [1, 'rgba(20,22,40,0.85)']]); ctx.fillRect(0, 1300, 1080, 620); ctx.restore();
-    cvBlurLayer(ctx, 'sE6gun', 16, c => { const P = sEP('gunman'), LtG = { x: -0.6, key: '#ffd0a0', amb: '#1a1e30', rim: '#ffc890', rimK: 1.2, k: 0.7 }, gx = 150 + hh.x * 1.6, gy = 1760 + hh.y * 1.6, gr = -0.62;
-        c.lineCap = 'round'; c.strokeStyle = shade(P.leather, 0.55); c.lineWidth = 260; c.beginPath(); c.moveTo(-260, 2160); c.lineTo(gx - 40, gy + 120); c.stroke();
-        c.strokeStyle = col(LtG.rim, 0.25); c.lineWidth = 14; c.beginPath(); c.moveTo(-180, 1990); c.lineTo(gx - 110, gy - 8); c.stroke();
-        ssGun(c, gx, gy, 9, gr, LtG, {}); cvHand2(c, gx + 6, gy + 30, 2.3, gr + Math.PI / 2, 1, P.skin, LtG, { pose: 'fist', roll: 0.9, size: 1 }); });
+    // low down, the lamp's light falls off: her waist and the floor end of the frame sink into the dark
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = lg(ctx, 0, 1220, 0, 1600, [[0, 'rgba(14,16,30,0)'], [0.55, 'rgba(14,16,30,0.75)'], [1, 'rgba(14,16,30,0.96)']]); ctx.fillRect(0, 1220, 1080, 700); ctx.restore();
 }, { post: { grade: 'rgba(50,60,110,0.16)', vig: 1.1 }, name: 'E6 Karin, low: fist at her collar, eyes darting to the door' });
 
 // ---------------------------------------------------------------- E7 · the stop (21.364 – 21.818): held

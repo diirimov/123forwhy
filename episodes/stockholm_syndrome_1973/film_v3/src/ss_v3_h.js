@@ -3,19 +3,23 @@
 //   Outside, the police close in; inside, Karin is now afraid of THEM. She dials the Prime Minister on the vault's
 //   rotary telephone and begs to be let out with her captors, because she fears a police assault will kill them all.
 //   The cross-cutting tightens on the snare build and everything freezes on the stop (45.0).
-//   H1  36.364  brass 3+3+2: Norrmalmstorg in the late-day siege light, POLIS cars, beacons, rifles, the bank
-//   H2  37.273  Karin's eyes, framed as S01 (same beacon): a thump overhead, her eyes go UP, then to the door;
-//               the gunman sits beside her now (soft, right)
-//   H3  38.182  the dial (ECU): digits 3 and 2, the wheel pulled to the stop on each wind, returning through its clicks
-//   H4  39.091  medium: the handset at her ear, the last digit (5); the gunman and the partner watching
-//   H5  40.000  the call connects: she pleads (only her side), tears, a hand to her forehead, the cord in her fingers
-//   H6  41.818  the two men watching her; on 42.273 the gunman looks up at the ceiling: drilling, dust sifting down
-//   H7  42.727  the floor above the vault: police with a heavy drill (the snare 8ths)
-//   H8  43.182  outside: officers pull on gas masks, rifles aimed at the bank doors
-//   H9  43.759  Karin's eyes, dust in her hair (the 16ths)          H10 43.986  the bit breaks through the ceiling
-//   H11 44.214  his hand tightens on the grip                     H12 44.441  a row of gas-masked police
-//   H13 44.668  the hostages between the vault door and the robbers (the line of fire)
-//   H14 44.895  from the hole in the ceiling: six faces turned up; 45.000 STOP: the frame freezes, desaturated
+//   H1  36.364  brass 3+3+2: Norrmalmstorg in the evening siege light, POLIS cars, beacons, rifles, the bank
+//   H2  37.273  S01's framing again: Karin's eyes in the beacon; a thump overhead (37.623) and her eyes go UP, then
+//               (37.955) to the door: what she fears now is outside
+//   H3  38.182  the rotary dial, ECU: the 3 and the 2, the wheel pulled to the stop, returning through its clicks
+//   H4  39.091  low by the telephone: the last digit (5); the gunman stands over her, watching; Sven, Maj, the partner
+//   H5  40.000  the ring connects: Karin pleads into the handset (only her side), a tear, her hand twisting the cord
+//   H6  40.909  the men listen: the gunman and the partner, Karin soft in the foreground; glances on the clap
+//   H7  41.818  the floor above: police with the core drill; it bites on 42.273
+//   H8  42.727  she hears it: eyes up, dust sifting onto her hair (the snare's 8ths begin)
+//   H9  43.182  upstairs: an officer pulls his gas mask on, two masked officers raise rifles (43.409)
+//   H10 43.759  the vault door from outside: rifles levelled at it (the 16ths)
+//   H11 43.986  the ceiling gives: the core bit comes through
+//   H12 44.214  insert: the gunman's hand tightens on the grip
+//   H13 44.441  the line of fire: the hostages sit before the door, the robbers beside it, guns on the gap
+//   H14 44.668  Karin's eyes, ECU: from the door up to the ceiling (44.759)
+//   H15 44.895  I1's set-up: everyone looks up at the drilled hole; 45.000 STOP: the frame freezes, drains of colour,
+//               pushes in (a cold punch on the 45.123 rip) and lands on I1's framing for the gas (45.4545)
 // No text is added (the captions are the driver's); the Prime Minister stays off screen and unnamed.
 // ============================================================================
 'use strict';
@@ -687,7 +691,7 @@ shot2(40.0, 40.9091, (ctx, lt, t) => {
     const free = sHCordHand(t, fx, fy, s, hd);
     sHCallCU(ctx, t, 'h5', fx, fy, s, ex, { free, tear: [40.15, 40.9], cordVia: free ? [free.grip] : null });
     ctx.restore();
-}, { post: { grade: 'rgba(40,50,110,0.14)', vig: 1.0 }, name: 'H5 the call: the ring, she pleads, the hand to her forehead' });
+}, { post: { grade: 'rgba(40,50,110,0.14)', vig: 1.0 }, name: 'H5 the call: the ring, she pleads, a tear, the cord in her fingers' });
 // ---------------------------------------------------------------- H6 · 40.909–41.818 · the men listen
 // The other side of the call: the gunman (standing, the gun hanging in his hand) and the partner behind him listen to
 // her beg to go with them. Karin soft in the left foreground, the handset at her ear, her hand on the cord. On the
@@ -963,15 +967,15 @@ shot2(44.4409, 44.6682, (ctx, lt, t) => {
     sHStill(ctx, 'h13', c => { const tc = 44.55, C = cvCam(SH_C13); C.near = 0.5;
         sHVaultBG(c, tc, C, {});
         // their shadows thrown toward us by the light in the gap behind them
-        for (const [X, Z, w] of [[-0.4, 4.4, 0.5], [0.1, 4.35, 0.5], [0.68, 4.1, 0.5], [1.3, 3.95, 0.4], [2.0, 3.3, 0.4]]) { const a = cvP(C, X - 0.25, 0, Z), b2 = cvP(C, X - 0.45, 0, Z - 1.6), wa = w * C.f / Z, wb = w * 1.4 * C.f / (Z - 1.6);
+        for (const [X, Z, w] of [[-0.4, 4.4, 0.5], [0.1, 4.35, 0.5], [0.68, 4.1, 0.5]]) { const a = cvP(C, X - 0.25, 0, Z), b2 = cvP(C, X - 0.45, 0, Z - 1.6), wa = w * C.f / Z, wb = w * 1.4 * C.f / (Z - 1.6);
             c.save(); c.filter = 'blur(10px)'; c.fillStyle = lg(c, 0, a[1], 0, b2[1], [[0, 'rgba(4,6,14,0.6)'], [1, 'rgba(4,6,14,0)']]); c.beginPath(); c.moveTo(a[0] - wa / 2, a[1]); c.lineTo(a[0] + wa / 2, a[1]); c.lineTo(b2[0] + wb / 2, b2[1]); c.lineTo(b2[0] - wb / 2, b2[1]); c.closePath(); c.fill(); c.restore(); }
         // the figures backlit by the gap: their fronts in shadow, the light only on the faces turned to it
         const lf = (X, Y, Z, r, cl, a) => { const q = cvP(C, X, Y, Z); return { x: q[0], y: q[1], r: r * C.f / Z, c: cl, a }; };
-        sALit(c, 'h13f', c2 => sHLine(c2, C, tc, 'door'), { shade: ['#2a3050', [lf(0.2, 0.95, 4.3, 0.55, '#ffffff', 0.85), lf(1.4, 1.65, 3.95, 0.45, '#ffffff', 0.85), lf(2.0, 1.65, 3.3, 0.45, '#ffffff', 0.8), lf(1.6, 1.3, 3.6, 0.6, '#dfe6ff', 0.5)]],
+        sALit(c, 'h13f', c2 => sHLine(c2, C, tc, 'door'), { shade: ['#2a3050', [lf(-0.4, 0.88, 4.4, 0.32, '#ffffff', 0.8), lf(0.1, 0.88, 4.35, 0.32, '#ffffff', 0.85), lf(0.68, 0.88, 4.1, 0.32, '#ffffff', 0.85), lf(1.4, 1.65, 3.95, 0.45, '#ffffff', 0.85), lf(2.0, 1.65, 3.3, 0.45, '#ffffff', 0.8), lf(1.6, 1.3, 3.6, 0.6, '#dfe6ff', 0.5)]],
             rims: [{ dx: -3, dy: -2, c: SA_BLUE2, a: 0.55, blur: 2 }, { dx: 3, dy: -2, c: SA_BLUE2, a: 0.35, blur: 2 }] });
         // in the foreground, soft: the drawer she phoned from, the telephone on it, its cord
         const Lf = { x: -0.5, key: '#d8e0ff', amb: '#1a1e30', rim: '#a8c0ff', rimK: 0.8, k: 0.8 };
-        cvBlurLayer(c, 'h13fg', 9, c2 => { sHDrawerTop(c2, -80, 520, 1600, 1660, 40, Lf); sHCord(c2, [[300, 1590], [420, 1560], [560, 1640], [700, 1760], [760, 2000]], 12, Lf, { ph: 0 }); sHPhone(c2, 210, 1640, 20, 0, Lf, 0.3, {});
+        cvBlurLayer(c, 'h13fg', 9, c2 => { sHDrawerTop(c2, -80, 520, 1600, 1660, 40, Lf); sHCord(c2, [[300, 1590], [420, 1560], [560, 1640], [700, 1760], [760, 2000]], 12, Lf, { ph: 0 }); sHPhone(c2, 210, 1640, 20, 0, Lf, 0.3, {}); sHHandset(c2, 210 - 9.5 * 20, 1640 - 14.2 * 20, 210 + 9.5 * 20, 1640 - 14.2 * 20, Lf);
             c2.fillStyle = 'rgba(6,8,16,0.35)'; c2.fillRect(-80, 1660, 600, 400); }); });
     // the gap's light breathing with the corridor beacon
     { const C = cvCam(SH_C13), d = cvP(C, 0.45 + 0.55, 1.1, 4.78); ctx.save(); ctx.globalCompositeOperation = 'screen';
