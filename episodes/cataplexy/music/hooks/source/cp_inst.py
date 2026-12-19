@@ -452,6 +452,9 @@ def bass_upright(midi, dur, vel=1.0, glide=None, seed=0, slap=0.0):
     f = pitch_curve(midi, n, glide_from=glide, glide_t=0.03)
     sub = osc_sine(f, 0.0) * np.exp(-t / 0.35)
     y = ks * 0.85 + sub * 0.75
+    # a gentle tanh: rounds the KS attack spike (11 dB over the mix RMS otherwise, the master limiter's main
+    # customer) and adds a little low-mid harmonic 'wood' that phone speakers can reproduce
+    y = np.tanh(1.6 * y) / np.tanh(1.6)
     if slap:
         y += butter(r.standard_normal(n), "band", [1200, 4000], order=4) * np.exp(-t / 0.006) * slap * 0.4 \
             * np.minimum(t / 0.001, 1)

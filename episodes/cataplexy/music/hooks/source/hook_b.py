@@ -6,7 +6,9 @@ Identity: the music is trying NOT to laugh, and it fails.
     breath (steps 8-11: the piano stops, the groove keeps rolling), then a descending 16th BURST (12-15) - the
     laugh escaping: F#-E-D-C# over Bm, G-F#-E-D over C (the F# rubs: Lydian, uneasy), E-D-C#-A# over F#7.
   * Rolling bass 'K b b b': the kick on the beat and three dark 16ths after it, every beat, so the low end
-    never stops moving (C natural approaches into B).
+    never stops moving (C natural falls a half step into B; A# leads into B out of F#7).
+  * Hats: straight 16ths accented on the 'e' and 'a' (the ticking of a held breath), open hat only with the
+    stabs.
   * LAUGH_03_SUPPRESSED (bar 2): her nasal 'mmm' and a breath creep in over the riff, and her burst (0.908 s
     into the file) lands on bar 2 beat 3 - exactly inside the piano's held breath. Then the piano bursts.
   * LAUGH_04_INTERRUPTED (bar 4): she starts laughing on step 7 over the riff; on step 13 the ENTIRE band
@@ -18,11 +20,12 @@ Identity: the music is trying NOT to laugh, and it fails.
 bars (1-based)  1    full groove from sample 0: kick, rolling bass, the piano riff (Bm), hats, clap
                 2    riff (G|C); LAUGH_03 'mmm'... breath... BURST inside the piano's held breath
                      beat 3-4: a white-noise riser + reversed cymbal into
-                3    HOOK DOWNBEAT: crash + sub; brass accents enter; shaker, rim ticks
-                4    riff (C|F#7); LAUGH_04 from step 7; step 13-16: THE INTERRUPTION (326 ms, music muted)
+                3    HOOK DOWNBEAT: the brass enters (+ sub); shaker, rim ticks
+                4    riff (C|F#7), the third stab left out for her; LAUGH_04 from step 7;
+                     steps 13-16: THE INTERRUPTION (326 ms, music muted)
                 5    SLAM BACK: crash + sub + brass blast; octave bass, tambourine 16ths, floor toms
                 6-7  riff with the brass doubling the bursts
-                8    C|F#7, tom fill, brass + piano burst E-D-C#-A# into
+                8    C|F#7, 32nd snare roll, brass + piano burst E-D-C#-A# into
                 9    FINAL HIT on Bm: piano + brass + crash + sub, ring-out to 15.000 s
 """
 import numpy as np
@@ -63,14 +66,14 @@ def build():
     s.chord(8, 0, "Bm")
     s.section(0, "riff", "full groove from sample 0: kick, rolling bass, piano riff, hats, clap")
     s.section(1, "suppressed", "LAUGH_03: 'mmm', breath, burst inside the piano's held breath; riser")
-    s.section(2, "hook", "crash + sub; brass accents, shaker, rim ticks")
+    s.section(2, "hook", "brass accents enter (+ sub), shaker, rim ticks")
     s.section(3, "interrupted", "LAUGH_04 from step 7; steps 13-16 the whole band cuts out (326 ms)")
     s.section(4, "slam_back", "crash + sub + brass blast; octave bass, tambourine, floor toms")
-    s.section(6, "payoff", "brass doubles the bursts; tom fill")
+    s.section(6, "payoff", "brass doubles the bursts; 32nd snare roll")
     s.section(8, "final_hit", "Bm: piano + brass + crash + sub, ring-out")
 
     # ------------------------------------------------------------ the laughs (whole, untouched)
-    l3 = laughs.place(s, 3, s.t(1, 8), anchor=2, gain_db=4.0)
+    l3 = laughs.place(s, 3, s.t(1, 8), anchor=2, gain_db=6.5)
     s.cue(l3[0], "LAUGH", "LAUGH_03: her suppressed 'mmm'", 2)
     s.cue(l3[2], "LAUGH_HIT", "her burst, inside the piano's held breath (bar 2 beat 3)", 3)
     l4 = laughs.place(s, 4, s.t(3, 7), anchor=0, gain_db=0.5)
@@ -84,9 +87,9 @@ def build():
         kick4(s, b, (0, 4, 8, 12), vel=1.0, **KW)
         hits(s, "clap", I.clap, b, [(4, 1.0), (12, 1.0)], seed=1, tail=0.09, tone=1150)
         hits(s, "snare", I.snare_layer, b, [4, 12], vel=0.75, seed=2)
-        hits(s, "ohat", I.ohat, b, [(x, 0.8) for x in (2, 6, 10, 14)], seed=3, length=0.16)
-        hits(s, "hat", I.hat, b, [(x, 0.6 if x % 4 == 3 else (0.42 if x % 2 else 0.28)) for x in range(16)
-                                  if x % 4 != 2], seed=4)
+        hits(s, "ohat", I.ohat, b, [(x, 0.75) for x in (6, 14)], seed=3, length=0.14)
+        hits(s, "hat", I.hat, b, [(x, 0.62 if x % 2 else (0.4 if x % 4 == 2 else 0.22)) for x in range(16)
+                                  if x not in (6, 14)], seed=4)
         if b >= 2:
             hits(s, "shaker", I.shaker, b, [(x, 0.75 if x % 2 else 0.45) for x in range(16)], seed=5)
             hits(s, "rim", I.rim, b, [(x, 0.8) for x in (3, 6, 10, 13)], seed=6)
@@ -98,10 +101,11 @@ def build():
     s.add("riser", I.noise_sweep(s.t(2, 0) - s.t(1, 11), 0.8, f0=700, f1=6500, seed=3), s.t(1, 11))
     s.add("rev", I.reverse_cymbal(s.t(2, 0) - s.t(1, 12), 0.75), s.t(1, 12))
     s.cue(s.t(1, 11), "riser", "riser + reversed cymbal into the hook downbeat", 2)
-    # bar 8 beat 4: tom fill
-    for k, x in enumerate((12, 13, 14, 15)):
-        s.add("tom", I.tom(0.85, f=170 - 24 * k, dec=0.15, seed=20 + k), s.t(7, x), pan=0.3 - 0.2 * k)
-    s.cue(s.t(7, 12), "fill", "tom fill + brass/piano burst into the final hit", 2)
+    # bar 8 beat 4: a snare roll in 32nds, crescendo, under the brass/piano burst
+    for k in range(8):
+        x = 12 + 0.5 * k
+        s.add("snare", I.snare_layer(0.35 + 0.08 * k, idx=60 + k), s.t(7, x))
+    s.cue(s.t(7, 12), "fill", "32nd snare roll + brass/piano burst into the final hit", 2)
 
     # ------------------------------------------------------------ rolling bass: K b b b
     for b, c in enumerate(plan):
@@ -117,9 +121,9 @@ def build():
             if x == 14:
                 iv = 12
             if x == 15:
-                iv = 1 if nxt == "Bm" and nm != "Bm" else (13 if nxt == "Bm" else 7)   # C -> B: Phrygian pull
-                if nm == "Bm" and nxt == "Bm":
-                    iv = 1
+                # into Bm: from C the root itself is the Phrygian half-step pull (C -> B); out of F#7 the
+                # leading tone A# (-> B); anywhere else the fifth
+                iv = 0 if nm == "C" else (4 if nm == "F#7" else 7)
             m = root + iv
             t = s.t(b, x) + hum.ms(0.8)
             d = s.dur(b, x, 1) * 0.84
@@ -133,6 +137,8 @@ def build():
         stabs, burst = RIFF[c]
         hum = Human(b * 13 + 2)
         for k, x in enumerate((0, 3, 6)):
+            if b == 3 and x == 6:
+                continue                                  # bar 4: her laugh takes the third stab's place
             v = (0.82, 0.88, 0.98)[k]
             t = s.t(b, x) + hum.ms(1.2)
             d = s.dur(b, x, 1.6)
@@ -152,7 +158,7 @@ def build():
     # ------------------------------------------------------------ brass accents
     for b in range(2, 8):
         c = plan[b]
-        if b in (2, 4, 6):
+        if b in (2, 6):
             s.add("brass", C.brass(BRASS1[c], s.dur(b, 0, 1.5), 1.0 if b == 4 else 0.85, seed=b, fall=0.0,
                                    scoop=0.8), s.t(b, 0))
             s.note("brass", s.t(b, 0), BRASS1[c][-1], s.dur(b, 0, 1.5), 0.9)
@@ -170,16 +176,18 @@ def build():
     # ------------------------------------------------------------ a dark bed (very soft) from the hook on
     for b in range(2, 8):
         hs = halves(plan[b])
-        segs = [(0, 16, hs[0])] if hs[0] == hs[1] else [(0, 8, hs[0]), (8, 8, hs[1])]
+        segs = [(0, 16, hs[0])] if hs[0] == hs[1] else [(0, 8, hs[0]), (8, 5 if b == 3 else 8, hs[1])]
         for st, ln, nm in segs:
-            s.add("pad", I.pad(PAD[nm], s.dur(b, st, ln) * 0.95, 0.45, cutoff=1100, attack=0.1, release=0.25,
+            s.add("pad", I.pad(PAD[nm], s.dur(b, st, ln) * 0.95, 0.45, cutoff=1100, attack=0.1,
+                               release=0.06 if b == 3 and st == 8 else 0.25,
                                seed=b * 3 + st), s.t(b, st))
 
     # ------------------------------------------------------------ impacts
     for bar in (2, 4, 8):
         t = s.t(bar, 0)
-        s.add("impact", I.sub_boom(0.9 if bar != 2 else 0.8, f0=95, f1=42), t)
-        s.add("crash", I.crash(0.85, idx=bar), t)
+        s.add("impact", I.sub_boom(0.9 if bar != 2 else 0.7, f0=95, f1=42), t)
+        if bar != 2:                                      # the first crash is the slam-back (bar 5)
+            s.add("crash", I.crash(0.85, idx=bar), t)
     t8 = s.t(8, 0)
     s.final_t = t8
     s.add("kick", I.kick(1.0, **KW), t8)
@@ -190,7 +198,7 @@ def build():
     s.add("piano", C.chord_piano([47, 54, 59, 62, 66, 71], 0.9, 1.0, kind="grand", spread_ms=8, release=0.3,
                                  bright=1.5, seed=88), t8)
     s.add("brass", C.brass([59, 62, 66, 71], 0.55, 1.0, seed=99, scoop=0.9, fall=2.0), t8)
-    s.cue(s.t(2, 0), "HOOK", "hook downbeat: crash + sub + brass", 3)
+    s.cue(s.t(2, 0), "HOOK", "hook downbeat: brass enters + sub", 3)
     s.cue(t8, "FINAL", "final hit: Bm", 3)
     for b in range(8):
         s.cue(s.t(b, 0), "bar", f"bar {b + 1}", 0)

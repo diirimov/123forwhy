@@ -59,7 +59,6 @@ def render(k, stems=True):
                 sections=song.sections, chords=song.chords, cues=sorted(song.cues, key=lambda c: c["t"]),
                 kicks=[round(t, 4) for t in sorted(song.kicks)], beats=beats,
                 notes={k_: sorted(v, key=lambda z: z["t"]) for k_, v in song.notes.items()}, master=info)
-    json.dump(meta, open(os.path.join(OUT, "cues", song.name + "_BEATS.json"), "w"), indent=1)
     if stems:
         d = os.path.join(OUT, "stems", song.name)
         os.makedirs(d, exist_ok=True)
@@ -74,6 +73,7 @@ def render(k, stems=True):
             sf.write(os.path.join(d, f"{nm}.flac"), y[:N] * g, SR, subtype="PCM_24")
         sf.write(os.path.join(d, "premaster.flac"), m[:N] * g, SR, subtype="PCM_24")
         info["stems_gain_db"] = round(20 * np.log10(g), 2)
+    json.dump(meta, open(os.path.join(OUT, "cues", song.name + "_BEATS.json"), "w"), indent=1)
     print(json.dumps(info))
     return path, song
 

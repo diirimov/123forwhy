@@ -1,15 +1,23 @@
 {
  "slug": "cataplexy",
- "title": "CATAPLEXY \u2014 When Laughter Becomes Dangerous",
+ "title": "CATAPLEXY — When Laughter Becomes Dangerous",
  "year": "",
  "created": "2026-12-19",
  "production_rev": "e6ab698",
- "status": "research",
+ "status": "music: three hook previews delivered, awaiting the user's choice",
  "soundtrack": {
   "approved": false,
   "file": null,
-  "bpm": null,
-  "preview": null
+  "bpm": {
+   "A": 134,
+   "B": 138,
+   "C": 132
+  },
+  "preview": [
+   "music/hooks/CATAPLEXY_A_LAUGH_WITH_ME.wav",
+   "music/hooks/CATAPLEXY_B_DONT_LAUGH.wav",
+   "music/hooks/CATAPLEXY_C_HAPPY_LITTLE_NIGHTMARE.wav"
+  ]
  },
  "film": {
   "final": null,
@@ -17,5 +25,6 @@
   "duration_s": null
  },
  "engine": "gen2 (Dead Queen V2 stack)",
- "narration_voice": "bm_george"
+ "narration_voice": "bm_george",
+ "laugh_samples": "music/samples/ (the user's ElevenLabs laughs, trimmed only)"
 }

@@ -1,6 +1,7 @@
 # CATAPLEXY — When Laughter Becomes Dangerous
 
-Status: research · Created 2026-12-19 from the production template. Fill this README in as the episode progresses
+Status: **phase 1 (music only): three 15 s hook previews delivered 2026-12-19, awaiting the user's choice** (`music/hooks/README.md`; brief verbatim in `BRIEF_MUSIC.md`). No animation before approval.
+Created 2026-12-19 from the production template. Fill this README in as the episode progresses
 (CLAUDE.md §7.10). Keep every earlier version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 
 ## Deliverables and specs

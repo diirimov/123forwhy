@@ -1,0 +1,65 @@
+{
+ "A_LAUGH_WITH_ME": {
+  "notes": 19,
+  "range": 10,
+  "leap": 8,
+  "sync": 0.53,
+  "rests": 0,
+  "motif_ngram": 2,
+  "shared_run_with_reference": {
+   "DancingPlague": 1,
+   "Tetanus": 2,
+   "Kuru": 2,
+   "COVID_Lockdown": 1,
+   "COVID_Nostalgia": 1,
+   "STOCKHOLM_01": 2,
+   "COVID_Bounce": 2
+  },
+  "shared_run_with_other_versions": {
+   "B_DONT_LAUGH": 2,
+   "C_HAPPY_LITTLE_NIGHTMARE": 1
+  }
+ },
+ "B_DONT_LAUGH": {
+  "notes": 14,
+  "range": 12,
+  "leap": 6,
+  "sync": 0.57,
+  "rests": 2,
+  "motif_ngram": 2,
+  "shared_run_with_reference": {
+   "DancingPlague": 1,
+   "Tetanus": 0,
+   "Kuru": 1,
+   "COVID_Lockdown": 1,
+   "COVID_Nostalgia": 0,
+   "STOCKHOLM_01": 1,
+   "COVID_Bounce": 2
+  },
+  "shared_run_with_other_versions": {
+   "A_LAUGH_WITH_ME": 2,
+   "C_HAPPY_LITTLE_NIGHTMARE": 1
+  }
+ },
+ "C_HAPPY_LITTLE_NIGHTMARE": {
+  "notes": 14,
+  "range": 17,
+  "leap": 12,
+  "sync": 0.43,
+  "rests": 1,
+  "motif_ngram": 3,
+  "shared_run_with_reference": {
+   "DancingPlague": 1,
+   "Tetanus": 1,
+   "Kuru": 0,
+   "COVID_Lockdown": 1,
+   "COVID_Nostalgia": 2,
+   "STOCKHOLM_01": 2,
+   "COVID_Bounce": 1
+  },
+  "shared_run_with_other_versions": {
+   "A_LAUGH_WITH_ME": 1,
+   "B_DONT_LAUGH": 1
+  }
+ }
+}

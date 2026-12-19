@@ -1,5 +1,7 @@
 # CATAPLEXY — When Laughter Becomes Dangerous — soundtrack
 
+**Phase 1 (2026-12-19):** three 15 s hook previews in `hooks/` (A LAUGH WITH ME 134 BPM, B DON'T LAUGH 138 BPM, C HAPPY LITTLE NIGHTMARE 132 BPM), built around the user's laugh recordings in `samples/`. Read `hooks/README.md`. The full track comes only from the chosen preview's material. The hook engine lives in `hooks/source/`; `source/` stays empty until a version is chosen.
+
 Approval path (CLAUDE.md §4): 1–4 concepts or a groove lab → **15 s hook preview** → user approval → full track
 built **only from the preview's material** → LOCK. After approval, never re-time, re-pitch, re-arrange or
 replace it.

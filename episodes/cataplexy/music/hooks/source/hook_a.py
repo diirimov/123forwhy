@@ -35,12 +35,12 @@ from dsp import butter
 
 C2, AB1, BB1, G1, F1 = 36, 32, 34, 31, 29
 
-# chord -> (bass root, marimba ostinato notes (3-3-2 figure, an octave under the lead), pad voicing)
-CH = {"Cm": (C2, [72, 67, 75, 72, 67, 74], [60, 63, 67, 70]),
+# chord -> (bass root, marimba ostinato notes (3-3-2 figure, under the lead), pad voicing)
+CH = {"Cm": (C2, [72, 67, 75, 72, 67, 70], [60, 63, 67, 70]),
       "Ab": (AB1, [72, 68, 75, 72, 68, 70], [60, 63, 68, 72]),
       "Bb": (BB1, [74, 70, 77, 74, 70, 72], [62, 65, 70, 74]),
       "G7": (G1, [71, 67, 74, 71, 65, 68], [59, 62, 65, 68]),   # G7b9: B D F Ab
-      "Cm9": (C2, [60, 67, 72, 74, 75, 79], [60, 63, 67, 74])}
+      "Cm9": (C2, [60, 67, 72, 75, 79], [60, 63, 67, 74])}
 
 # ------------------------------------------------------------------ the lead (step, len16, midi[, vel])
 # the laugh's rhythm, quantised: HA . . ha-HA . ha ha . ha
@@ -50,8 +50,10 @@ HOOK_A = [(0, 3, 79), (4, 1, 75, 0.8), (5, 2, 79), (7, 1, 75, 0.78), (8, 2, 77, 
 HOOK_B = [(0, 3, 80), (4, 1, 75, 0.8), (5, 2, 80), (7, 1, 75, 0.78), (8, 2, 82, 0.92), (10, 2, 77, 0.85),
           (12, 1, 74, 0.75), (13, 1, 75, 0.78), (14, 1, 77, 0.82), (15, 1, 79, 0.86)]   # climbs into bar 5
 INTO_LAUGH = [(0, 2, 79, 0.9)]
-GALLOP = [(0, 2, 84), (2, 1, 80, 0.8), (3, 2, 84, 0.95), (5, 1, 80, 0.8), (6, 2, 82, 0.9),
-          (8, 1, 79, 0.85), (9, 2, 80, 0.95), (11, 1, 77, 0.8), (12, 2, 74, 0.88), (14, 2, 71, 0.85)]
+# her energetic laugh pulses every 0.17 s = a dotted 16th: the answer uses exactly that pulse (3 against 4)
+GALLOP = [(0, 1.5, 84), (1.5, 1.5, 80, 0.82), (3, 1.5, 84, 0.95), (4.5, 1.5, 80, 0.82), (6, 1.5, 82, 0.9),
+          (7.5, 1.5, 79, 0.86), (9, 1.5, 80, 0.95), (10.5, 1.5, 77, 0.84), (12, 2, 74, 0.88), (14, 2, 71, 0.85)]
+PICKUP = [(13, 1, 75, 0.72), (14, 1, 77, 0.78), (15, 1, 79, 0.84)]   # the lead jumps in as her laugh ends
 HOOK_A2 = [(0, 3, 79), (4, 1, 75, 0.8), (5, 2, 79), (7, 1, 75, 0.78), (8, 2, 77, 0.9), (10, 2, 74, 0.85),
            (12, 1, 74, 0.75), (13, 1, 75, 0.78), (14, 2, 77, 0.85)]           # over Bb: D Eb F
 RUN = [(0, 3, 80), (4, 1, 75, 0.8), (5, 2, 80), (7, 1, 75, 0.78),
@@ -62,7 +64,7 @@ RUN = [(0, 3, 80), (4, 1, 75, 0.8), (5, 2, 80), (7, 1, 75, 0.78),
 BASS = [(0, 1, 0, 0.85, 0, 0), (2, 1, 12, 1.0, 2.0, 0), (3, 1, 0, 0.55, 0, 0), (5, 1, 7, 0.7, 0, 0),
         (6, 2, 12, 0.98, 2.5, 0)]
 BASS_TURN = [(0, 1, 0, 0.85, 0, 0), (2, 1, 12, 1.0, 2.0, 0), (3, 1, 0, 0.55, 0, 0), (4, 1, 12, 0.7, 0, 0),
-             (5, 1, 10, 0.75, 0, 0), (6, 1, 7, 0.8, 0, 0), (7, 1, 3, 0.75, 0, 0)]
+             (5, 1, 10, 0.75, 0, 0), (6, 1, 7, 0.8, 0, 0), (7, 1, 4, 0.75, 0, 0)]
 
 
 def bongo(vel, idx, kind="bongo_h"):
@@ -145,10 +147,13 @@ def build():
             else:
                 riff = BASS
             hum = Human(b * 29 + h)
+            prev = halves(plan[b - 1])[1] if h == 0 and b > 0 else (hs[0] if h == 1 else None)
             for st, ln, iv, v, boing, bend in riff:
                 x = st + 8 * h
+                if st == 0 and nm == "Ab":
+                    continue                  # Ab1 (51.9 Hz) would beat against the 49 Hz kick: the kick owns it
                 # bend up into a new chord (an elastic pull) on the first note after a change
-                if st == 0 and (b > 0 or h > 0):
+                if st == 0 and prev is not None and prev != nm:
                     bend = 2.0
                 m = root + iv
                 t = s.t(b, x) + hum.ms(1.0)
@@ -183,6 +188,7 @@ def build():
     # ------------------------------------------------------------ the giggle lead (the response)
     hum = Human(211)
     L = dict(legato=0.8, hum=hum, vib_long=0.1, layer="lead", chirp=1.0)
+    melody(s, "lead", C.lead_giggle, 0, PICKUP, **L)
     melody(s, "lead", C.lead_giggle, 1, ECHO, **L)
     melody(s, "lead", C.lead_giggle, 2, HOOK_A, **L)
     melody(s, "lead", C.lead_giggle, 3, HOOK_B, **L)
@@ -192,6 +198,7 @@ def build():
     melody(s, "lead", C.lead_giggle, 7, RUN, **L)
     s.add("lead", C.lead_giggle(84, 0.62, 1.0, vib=0.12, chirp=1.5), s.t(8, 0))
     s.note("lead", s.t(8, 0), 84, 0.62, 1.0)
+    s.cue(s.t(0, 13), "ANSWER", "the lead jumps in as her laugh ends (pickup)", 2)
     s.cue(s.t(1, 0), "ANSWER", "the lead answers her laugh in its own rhythm", 3)
     s.cue(s.t(5, 0), "ANSWER", "the lead answers LAUGH_05 in its dotted pulse", 3)
     # marimba doubles the lead in the hook (softer in 3-4, full in 7-8), kalimba sparkles an octave down
@@ -199,6 +206,10 @@ def build():
         doubled(s, "marimba_lead", C.marimba, b, ph, vel=v, pan=0.15, layer="marimba_lead", length_scale=1.2)
     for b, ph in ((6, HOOK_A2), (7, RUN)):
         doubled(s, "kalimba", C.kalimba, b, [p for p in ph if p[1] >= 2], vel=0.7, pan=-0.35, transpose=-12)
+    # bar 5: under her laugh a quiet kalimba echo of the hook keeps the melody alive (it dips deep under her
+    # syllables and comes up between them), so the instrumental stands without the laugh
+    doubled(s, "echo", C.kalimba, 4, [p for p in HOOK_A if p[0] < 12], vel=0.6, pan=-0.3, transpose=-12,
+            layer="echo")
 
     # ------------------------------------------------------------ impacts
     for bar in (2, 8):
@@ -240,6 +251,7 @@ MIX = {
     "marimba": dict(g=-8.0, sc=2.5, rel=0.1, room=-13, plate=-20, hp=180, ld=6.0, eq=((260, 1.0, -3.0),)),
     "marimba_lead": dict(g=-9.0, sc=1.5, room=-13, plate=-18, hp=180, ld=3.0),
     "kalimba": dict(g=-14.0, plate=-14, dly=-18, hp=200),
+    "echo": dict(g=-13.0, plate=-13, dly=-17, hp=200, ld=9.0),
     "pad": dict(g=-15.0, sc=5.0, rel=0.18, chorus=0.4, hall=-12, hp=300, ld=5.0),
     "lead": dict(g=-4.0, sc=2.0, rel=0.12, dly=-16, plate=-15, hall=-22, tape=1.1, ld=4.0),
     "impact": dict(g=-7.0),
