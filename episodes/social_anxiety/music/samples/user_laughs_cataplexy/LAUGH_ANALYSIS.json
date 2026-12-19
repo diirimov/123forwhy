@@ -1,0 +1,381 @@
+{
+ "source": "original/Cataplexy_Laughs_48k.wav",
+ "source_format": "48 kHz / 16-bit PCM / stereo / 12.000 s",
+ "processing": "trim + 2 ms fade-in + 15 ms fade-out only; original sample values otherwise",
+ "samples": [
+  {
+   "file": "LAUGH_01_JOYFUL.wav",
+   "description": "Natural joyful laughter (MAIN SAMPLE)",
+   "source_start_s": 0.0038,
+   "source_end_s": 1.3266,
+   "duration_s": 1.3228,
+   "peak_dbfs": -2.05,
+   "rms_dbfs": -23.35,
+   "syllables": [
+    {
+     "attack_s": 0.04,
+     "peak_s": 0.083,
+     "level_db": 0.0,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.269,
+     "peak_s": 0.329,
+     "level_db": -13.0,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.447,
+     "peak_s": 0.464,
+     "level_db": -6.1,
+     "pitch_hz": 313.0,
+     "pitch_note": "D#4+11"
+    },
+    {
+     "attack_s": 0.606,
+     "peak_s": 0.628,
+     "level_db": -0.2,
+     "pitch_hz": 288.7,
+     "pitch_note": "D4-28"
+    },
+    {
+     "attack_s": 0.784,
+     "peak_s": 0.82,
+     "level_db": -12.3,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.967,
+     "peak_s": 1.013,
+     "level_db": -11.5,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 1.2,
+     "peak_s": 1.213,
+     "level_db": -12.2,
+     "pitch_hz": null
+    }
+   ],
+   "ioi_s": [
+    0.229,
+    0.178,
+    0.159,
+    0.178,
+    0.183,
+    0.233
+   ]
+  },
+  {
+   "file": "LAUGH_02_GIGGLE.wav",
+   "description": "Light playful giggle",
+   "source_start_s": 2.0027,
+   "source_end_s": 3.7246,
+   "duration_s": 1.7219,
+   "peak_dbfs": -3.48,
+   "rms_dbfs": -23.86,
+   "syllables": [
+    {
+     "attack_s": 0.014,
+     "peak_s": 0.052,
+     "level_db": -9.1,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.395,
+     "peak_s": 0.427,
+     "level_db": -3.5,
+     "pitch_hz": 361.7,
+     "pitch_note": "F#4-39"
+    },
+    {
+     "attack_s": 0.555,
+     "peak_s": 0.571,
+     "level_db": -5.3,
+     "pitch_hz": 357.5,
+     "pitch_note": "F4+41"
+    },
+    {
+     "attack_s": 0.726,
+     "peak_s": 0.75,
+     "level_db": 0.0,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.892,
+     "peak_s": 0.913,
+     "level_db": -2.9,
+     "pitch_hz": 283.8,
+     "pitch_note": "C#4+41"
+    },
+    {
+     "attack_s": 1.074,
+     "peak_s": 1.093,
+     "level_db": -5.3,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 1.248,
+     "peak_s": 1.283,
+     "level_db": -6.0,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 1.427,
+     "peak_s": 1.461,
+     "level_db": -7.3,
+     "pitch_hz": 227.8,
+     "pitch_note": "A#3-39"
+    },
+    {
+     "attack_s": 1.611,
+     "peak_s": 1.644,
+     "level_db": -6.9,
+     "pitch_hz": null
+    }
+   ],
+   "ioi_s": [
+    0.381,
+    0.16,
+    0.171,
+    0.166,
+    0.182,
+    0.174,
+    0.179,
+    0.184
+   ]
+  },
+  {
+   "file": "LAUGH_03_SUPPRESSED.wav",
+   "description": "Suppressed laughter and breathing",
+   "source_start_s": 4.0,
+   "source_end_s": 5.6619,
+   "duration_s": 1.6619,
+   "peak_dbfs": -3.41,
+   "rms_dbfs": -25.42,
+   "syllables": [
+    {
+     "attack_s": 0.09,
+     "peak_s": 0.171,
+     "level_db": -15.6,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.678,
+     "peak_s": 0.747,
+     "level_db": -13.1,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.908,
+     "peak_s": 0.923,
+     "level_db": 0.0,
+     "pitch_hz": 241.4,
+     "pitch_note": "B3-39"
+    },
+    {
+     "attack_s": 1.052,
+     "peak_s": 1.116,
+     "level_db": -6.1,
+     "pitch_hz": 258.0,
+     "pitch_note": "C4-24"
+    },
+    {
+     "attack_s": 1.148,
+     "peak_s": 1.313,
+     "level_db": -15.3,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 1.339,
+     "peak_s": 1.484,
+     "level_db": -26.5,
+     "pitch_hz": null
+    }
+   ],
+   "ioi_s": [
+    0.588,
+    0.23,
+    0.144,
+    0.096,
+    0.191
+   ]
+  },
+  {
+   "file": "LAUGH_04_INTERRUPTED.wav",
+   "description": "Strong interrupted laughter",
+   "source_start_s": 6.0,
+   "source_end_s": 7.0145,
+   "duration_s": 1.0145,
+   "peak_dbfs": -6.27,
+   "rms_dbfs": -23.9,
+   "syllables": [
+    {
+     "attack_s": 0.08,
+     "peak_s": 0.107,
+     "level_db": 0.0,
+     "pitch_hz": 491.2,
+     "pitch_note": "B4-9"
+    },
+    {
+     "attack_s": 0.348,
+     "peak_s": 0.372,
+     "level_db": -1.8,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.547,
+     "peak_s": 0.593,
+     "level_db": -3.0,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.754,
+     "peak_s": 0.777,
+     "level_db": -0.2,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.956,
+     "peak_s": 0.972,
+     "level_db": -3.2,
+     "pitch_hz": null
+    }
+   ],
+   "ioi_s": [
+    0.268,
+    0.199,
+    0.207,
+    0.202
+   ]
+  },
+  {
+   "file": "LAUGH_05_ENERGETIC.wav",
+   "description": "Energetic contagious laughter",
+   "source_start_s": 8.0,
+   "source_end_s": 9.4319,
+   "duration_s": 1.4319,
+   "peak_dbfs": -4.95,
+   "rms_dbfs": -25.28,
+   "syllables": [
+    {
+     "attack_s": 0.054,
+     "peak_s": 0.072,
+     "level_db": -9.4,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.222,
+     "peak_s": 0.239,
+     "level_db": -6.3,
+     "pitch_hz": 482.8,
+     "pitch_note": "B4-39"
+    },
+    {
+     "attack_s": 0.399,
+     "peak_s": 0.413,
+     "level_db": -11.0,
+     "pitch_hz": 482.8,
+     "pitch_note": "B4-39"
+    },
+    {
+     "attack_s": 0.552,
+     "peak_s": 0.57,
+     "level_db": -8.5,
+     "pitch_hz": 499.8,
+     "pitch_note": "B4+21"
+    },
+    {
+     "attack_s": 0.718,
+     "peak_s": 0.732,
+     "level_db": 0.0,
+     "pitch_hz": 442.7,
+     "pitch_note": "A4+11"
+    },
+    {
+     "attack_s": 0.909,
+     "peak_s": 0.927,
+     "level_db": -0.5,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 1.106,
+     "peak_s": 1.119,
+     "level_db": -2.1,
+     "pitch_hz": 469.0,
+     "pitch_note": "A#4+11"
+    },
+    {
+     "attack_s": 1.275,
+     "peak_s": 1.287,
+     "level_db": -5.1,
+     "pitch_hz": 488.4,
+     "pitch_note": "B4-19"
+    }
+   ],
+   "ioi_s": [
+    0.168,
+    0.177,
+    0.153,
+    0.166,
+    0.191,
+    0.197,
+    0.169
+   ]
+  },
+  {
+   "file": "LAUGH_06_WARM.wav",
+   "description": "Warm emotional laughter",
+   "source_start_s": 10.0119,
+   "source_end_s": 11.8658,
+   "duration_s": 1.854,
+   "peak_dbfs": -2.05,
+   "rms_dbfs": -24.99,
+   "syllables": [
+    {
+     "attack_s": 0.115,
+     "peak_s": 0.162,
+     "level_db": -10.2,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.636,
+     "peak_s": 0.679,
+     "level_db": -1.4,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 0.831,
+     "peak_s": 0.861,
+     "level_db": 0.0,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 1.05,
+     "peak_s": 1.118,
+     "level_db": -7.4,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 1.28,
+     "peak_s": 1.362,
+     "level_db": -8.9,
+     "pitch_hz": null
+    },
+    {
+     "attack_s": 1.583,
+     "peak_s": 1.594,
+     "level_db": -23.2,
+     "pitch_hz": null
+    }
+   ],
+   "ioi_s": [
+    0.521,
+    0.195,
+    0.219,
+    0.23,
+    0.303
+   ]
+  }
+ ]
+}
