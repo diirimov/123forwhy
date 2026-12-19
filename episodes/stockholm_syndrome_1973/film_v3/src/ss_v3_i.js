@@ -696,9 +696,10 @@ shot2(50.9091, 52.2727, (ctx, lt, t) => {
     ctx.save(); ctx.translate(W * 0.35, H * 0.42); ctx.scale(zC, zC); ctx.translate(-W * 0.35, -H * 0.42);
     const look = smooth(span(t, 51.42, 51.62)) * (1 - smooth(span(t, 52.05, 52.25)));
     const walkers = sI_LEAD.map(([who, cast, X0, Z0, t0, v, head, ph]) => ({ who, cast, o: { X0, Z0, t0, v, head, ph, cad: 1.5 } })).map(w => Object.assign(w, { z: sBWalkZ(w.o, t) })).sort((a, b) => b.z - a.z);
-    for (const w of walkers) { const isCop = typeof w.cast === 'number', P = isCop ? sIPoliceP(w.cast) : ssV3Cast(w.cast, t), out = {};
+    // all five in ONE lit layer (they share the light): one full-frame shade + rim pass instead of five
+    sALit(ctx, 'iW6', c => { for (const w of walkers) { const isCop = typeof w.cast === 'number', P = isCop ? sIPoliceP(w.cast) : ssV3Cast(w.cast, t), out = {};
         const exO = w.who === 'gun' ? { yaw: lerp(-0.35, 0.5, look), lookX: lerp(-0.4, 0.85, look), lookY: 0.05, browIn: 0.35, sad: 0.25 * look, blink: hxBlink(t, 51, 2.8) } : (w.who === 'pt' ? { yaw: -0.4, lookX: -0.3, pitch: 0.12, browIn: 0.3 } : { yaw: -0.3, lookX: -0.2, press: 0.2 });
-        sALit(ctx, 'iW6' + w.who, c => { sBWalk(c, C, P, Lt, t, Object.assign({}, w.o, { ex: exO,
+        sBWalk(c, C, P, Lt, t, Object.assign({}, w.o, { ex: exO,
                 arms: W_ => { W_.fo.out = out; const S = W_.sockets, s = W_.s;
                     if (!isCop) { const cx = (S.L[0] + S.R[0]) / 2, cy = S.L[1] + 560 * s;   // cuffed in front
                         return { L: { w: [cx - 18 * s, cy], elbow: [S.L[0] - 30 * s, S.L[1] + 330 * s], hand: { pose: 'clasp', roll: 0.6, size: 0.86 } }, R: { w: [cx + 18 * s, cy + 6 * s], elbow: [S.R[0] + 30 * s, S.R[1] + 330 * s], hand: { pose: 'clasp', roll: -0.6, size: 0.86 } } }; }
@@ -706,8 +707,8 @@ shot2(50.9091, 52.2727, (ctx, lt, t) => {
                     const sd = (w.who === 'copG2') ? 1 : -1, key = sd < 0 ? 'L' : 'R', S_ = S[key];
                     return { [key]: { w: [S_[0] + sd * 150 * s, S_[1] + 330 * s], elbow: [S_[0] + sd * 60 * s, S_[1] + 300 * s], hand: { pose: 'hold', roll: 0.3 * sd, size: 0.86 } } }; } }));
               if (isCop && out.eye) sIHeadgear(c, out.eye[0], out.eye[1], out.s, 'cap', { yaw: -0.3 });
-              if (!isCop && out.eye) { const cx = out.eye[0], cy = out.eye[1] + 1260 * out.s; c.strokeStyle = '#c8ccd4'; c.lineWidth = Math.max(1, 10 * out.s); c.beginPath(); c.ellipse(cx - 18 * out.s, cy, 22 * out.s, 12 * out.s, 0, 0, TAU); c.ellipse(cx + 18 * out.s, cy, 22 * out.s, 12 * out.s, 0, 0, TAU); c.stroke(); } },
-            { shade: ['#8a7a80', [{ x: W + 100, y: 500, r: 1300, c: '#fff0d4', a: 0.8 }, { x: 540, y: 700, r: 1000, c: '#ffffff', a: 0.5 * fl }]], rims: [{ dx: -4, dy: 0, c: '#ffd8a0', a: 0.4, blur: 1.5 }] }); }
+              if (!isCop && out.eye) { const cx = out.eye[0], cy = out.eye[1] + 1260 * out.s; c.strokeStyle = '#c8ccd4'; c.lineWidth = Math.max(1, 10 * out.s); c.beginPath(); c.ellipse(cx - 18 * out.s, cy, 22 * out.s, 12 * out.s, 0, 0, TAU); c.ellipse(cx + 18 * out.s, cy, 22 * out.s, 12 * out.s, 0, 0, TAU); c.stroke(); } } },
+        { shade: ['#8a7a80', [{ x: W + 100, y: 500, r: 1300, c: '#fff0d4', a: 0.8 }, { x: 540, y: 700, r: 1000, c: '#ffffff', a: 0.5 * fl }]], rims: [{ dx: -4, dy: 0, c: '#ffd8a0', a: 0.4, blur: 1.5 }] });
     ctx.restore();
     // ---- Karin, right foreground: she steps toward them, her hand out, palm open; the officer's hand on her shoulder
     {   const step = easeInOut(clamp((t - 51.0) / 0.4), 2), reach = easeOut(clamp((t - 51.05) / 0.35)), say = smooth(span(t, 51.32, 51.45)) * (1 - 0.6 * smooth(span(t, 51.95, 52.15)));

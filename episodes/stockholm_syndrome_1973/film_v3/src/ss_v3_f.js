@@ -371,10 +371,7 @@ shot2(23.6364, 25.0, (ctx, lt, t) => {
     cvBlurLayer(ctx, 'sf3bg', 6, c => { sAVault(c, t, Cb, { ajar: 0.42, far: true, lamp: lk, beaconK: SF_BK }); sAVaultFinish(c, t, Cb, { amb: '#1c2340', lamp: lk, beaconK: SF_BK }); });
     const Lt = { x: 0.5, key: '#c8cef0', amb: '#080a14', rim: '#b0c8ff', rimK: 1.5, k: 0.62 };
     // his gun propped on the wall beside him (screen left), the muzzle up
-    // (its soft shadow on the wall it leans on, thrown left by the key from the right: it rests on something)
     const LtR = Object.assign({}, Lt, { key: '#8a92b8', k: 0.45 });   // the gun in the shadow at his side: dull steel, no glare
-    cvBlurLayer(ctx, 'sf3gsh', 9, c => { c.save(); c.translate(-26, 12); sFRifle(c, 120 + hh.x, 2140 + hh.y, 0.66 * 13, 0.09, LtR, { sling: 0.8 }); c.restore();
-        c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.restore(); });
     sALit(ctx, 'sf3gun', c => sFRifle(c, 120 + hh.x, 2140 + hh.y, 0.66 * 13, 0.09, LtR, { sling: 0.8 }), { rims: [{ dx: -3, dy: 0, c: SA_BLUE2, a: 0.2 + 0.4 * b, blur: 1.5 }] });
     // ---- the acting
     const blink1 = t > 23.69 && t < 23.79 ? Math.sin((t - 23.69) / 0.1 * Math.PI) : 0, dropE = smooth(span(t, 23.74, 23.8)) * (1 - smooth(span(t, 23.84, 23.9)));

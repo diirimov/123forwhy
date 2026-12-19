@@ -595,3 +595,93 @@ shot2(32.5, 33.6364, (ctx, lt, t) => {
     if (flame > 0.01 && flamePt) lights.push({ x: flamePt[0], y: flamePt[1], r: 330, c: '#ffb868', a: 0.9 * flame });
     sAVaultFinish(ctx, t, C, { amb: '#544a58', beaconK: 0.2, lamp: 1.0, lights });
 }, { post: { grade: 'rgba(80,52,28,0.12)', vig: 0.95 }, name: 'G4 the card game: the slap, the light' });
+// ---------------------------------------------------------------- G5 · the cup (33.636 – 34.545)
+// Close on Karin, sitting up now, the blanket fallen loose round her shoulders (open at the front: her blouse, the
+// chain). The partner's arm comes in from the right, a mug held out by its handle (33.64 – 33.86). Her eyes: the mug,
+// up to him (33.88), the mug again; her hand lets go of the blanket and takes it, round the body, on the clap
+// (34.093) - only then does he let go of the handle and draw back (34.15 – 34.45); her other hand comes up to it and
+// she brings it in to her chest; a small nod (34.318). Guarded still: the brows never quite let go, no smile.
+// the blanket hanging loose from the shoulders, open down the front: (x, yS) the shoulder line's middle, w the
+// half-width, yB the bottom; o.slip lowers the right side (sliding off the shoulder)
+function sGShawl(ctx, x, yS, w, yB, Lt, t, o = {}) {
+    const c = o.col || '#585c66', st = o.stripe || '#c86a2a', lx = Lt.x ?? 0.5, br = (o.breath || 0) * w * 0.02, sl = (o.slip || 0) * w;
+    const panel = (sd) => { const y0 = yS - br + (sd > 0 ? sl : 0), op = (o.open ?? 0.5) + (sd > 0 ? 0.06 : 0);
+        return [[x + sd * 0.26 * w, y0 - 0.02 * w], [x + sd * 0.7 * w, y0 - 0.01 * w], [x + sd * 0.98 * w, y0 + 0.14 * w], [x + sd * 1.1 * w, y0 + 0.5 * w], [x + sd * 1.17 * w, y0 + 1.4 * w], [x + sd * 1.3 * w, yB],
+            [x + sd * op * w, yB], [x + sd * op * 0.9 * w, y0 + 1.6 * w], [x + sd * 0.4 * w, y0 + 0.75 * w], [x + sd * 0.3 * w, y0 + 0.3 * w]]; };
+    const fill = (pts, sd) => { ctx.save(); ctx.beginPath(); smoothPath(ctx, pts, true, 0.45); ctx.closePath();
+        const lit = sd * lx > 0 ? 1 : 0; ctx.fillStyle = lg(ctx, x + sd * 0.3 * w, 0, x + sd * 1.3 * w, 0, [[0, col(mix(c, Lt.key || '#fff', (0.1 + 0.12 * lit) * (Lt.k ?? 1)))], [0.6, c], [1, col(_dk(c, 0.45 - 0.2 * lit))]]); ctx.fill();
+        ctx.strokeStyle = col(_dk(c, 0.7), 0.55); ctx.lineWidth = Math.max(1.5, w * 0.012); ctx.stroke(); ctx.clip();
+        // light on the shoulder, the fall into shadow, folds hanging from the shoulder, the wool's speckle
+        ctx.fillStyle = lg(ctx, 0, yS, 0, yS + w * 0.7, [[0, col(mix(c, Lt.key || '#fff', 0.28 * (Lt.k ?? 1)), 0.55)], [1, col(c, 0)]]); ctx.fillRect(x - 3 * w, yS - w, 6 * w, 2 * w);
+        ctx.fillStyle = lg(ctx, 0, yS + w, 0, yB, [[0, col(_dk(c, 0.6), 0)], [1, col(_dk(c, 0.6), 0.5)]]); ctx.fillRect(x - 3 * w, yS, 6 * w, yB - yS);
+        const r = rngFrom((o.seed || 9) + sd * 7); ctx.lineCap = 'round';
+        for (let k = 0; k < 5; k++) { const a = (k + 0.3 + r() * 0.4) / 5, sx = x + sd * lerp(0.45, 1.05, a) * w, sy = yS + w * (0.25 + r() * 0.25), ex = sx + sd * (0.12 + r() * 0.1) * w, ey = yB, mx = lerp(sx, ex, 0.5) + (r() - 0.5) * w * 0.12;
+            ctx.strokeStyle = col(_dk(c, 0.55), 0.32); ctx.lineWidth = Math.max(1.5, w * 0.045); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, lerp(sy, ey, 0.5), ex, ey); ctx.stroke();
+            ctx.strokeStyle = col(mix(c, Lt.key || '#fff', 0.3), 0.14); ctx.lineWidth = Math.max(1, w * 0.02); ctx.beginPath(); ctx.moveTo(sx + sd * w * 0.035, sy); ctx.quadraticCurveTo(mx + sd * w * 0.035, lerp(sy, ey, 0.5), ex + sd * w * 0.035, ey); ctx.stroke(); }
+        const yy = yS + w * 2.5; for (const [dy, lw] of [[0, 0.045], [w * 0.09, 0.02]]) { ctx.strokeStyle = col(st, 0.75); ctx.lineWidth = Math.max(1.5, w * lw); ctx.beginPath(); ctx.moveTo(x - 1.5 * w, yy + dy); ctx.quadraticCurveTo(x, yy + dy + w * 0.1, x + 1.5 * w, yy + dy); ctx.stroke(); }
+        ctx.fillStyle = col(_dk(c, 0.3), 0.2); for (let k = 0; k < 50; k++) ctx.fillRect(x + sd * r() * 1.3 * w, yS + r() * (yB - yS), Math.max(1, w * 0.02), Math.max(1, w * 0.012));
+        ctx.restore();
+        // the turned-over inner edge: the blanket's thickness, lit
+        ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = col(mix(c, Lt.key || '#fff', 0.22)); ctx.lineWidth = Math.max(2, w * 0.05); ctx.beginPath(); const e = pts.slice(6).concat([pts[0]]); smoothPath(ctx, e, false, 0.45); ctx.stroke();
+        ctx.strokeStyle = col(_dk(c, 0.7), 0.5); ctx.lineWidth = Math.max(1, w * 0.012); ctx.stroke(); ctx.restore(); };
+    // the lap: the blanket gathered across her knees, under both hanging sides
+    ctx.save(); ctx.beginPath(); ctx.moveTo(x - 1.4 * w, yB + 10); ctx.lineTo(x - 1.25 * w, yS + 2.3 * w); ctx.quadraticCurveTo(x, yS + 2.05 * w, x + 1.25 * w, yS + 2.3 * w); ctx.lineTo(x + 1.4 * w, yB + 10); ctx.closePath();
+    ctx.fillStyle = lg(ctx, 0, yS + 2.1 * w, 0, yB, [[0, col(mix(c, Lt.key || '#fff', 0.12))], [1, col(_dk(c, 0.5))]]); ctx.fill(); ctx.restore();
+    fill(panel(-1), -1); fill(panel(1), 1);
+}
+shot2(33.6364, 34.5455, (ctx, lt, t) => {
+    const u = lt / 0.9091, hh = ssHand(t, 2.5, 61), BB = sABeam(t, 0.1), b = BB.b;
+    // ---- the room behind her, soft: the far end of the vault, the lamp over the card table
+    const Cb = cvCam({ f: 1150, cx: 380 + hh.x * 0.5, hy: 560 + hh.y * 0.5, X: -0.2, Y: 1.05 }); Cb.near = 0.6;
+    cvBlurLayer(ctx, 'g5bg', 10, c => { sAVault(c, t, Cb, { ajar: 0.42, far: true }); sAVaultFinish(c, t, Cb, { amb: '#4a4252', beaconK: 0.25, lamp: 0.95 }); });
+    // ---- the beats
+    const enter = easeOut(span(t, 33.64, 33.86), 2.5), toMug = smooth(span(t, 33.7, 33.78)), toHim = smooth(span(t, 33.86, 33.93)) * (1 - smooth(span(t, 33.98, 34.04)));
+    const reachL = smooth(span(t, 33.97, 34.093)), let_ = t >= 34.13, back = smooth(span(t, 34.15, 34.45)), reachR = smooth(span(t, 34.13, 34.22)), pull = easeInOut(span(t, 34.14, 34.42), 2);
+    const nod = ssGasp(t, 34.318, 0.07, 0.3), sitUp = smooth(span(t, 33.64, 34.3));
+    const P = ssV3Cast('karin', t), PP = ssV3Cast('partner', t);
+    const F = sAKarinFear(t, { seed: 61, rate: 1.4, sh: 0.3 - 0.12 * sitUp, lipQ: 0.3 });
+    const ex = sAMerge(F.e, { yaw: 0.24, pitch: 0.1 - 0.06 * sitUp + 0.1 * nod + 0.05 * toMug * (1 - toHim), roll: 0.02, lookX: lerp(lerp(-0.2, 0.42, toMug), 0.72, toHim) + F.dart[0] * 0.4, lookY: lerp(lerp(0.25, 0.35, toMug), -0.3, toHim) + 0.12 * pull + F.dart[1] * 0.4,
+        fearBrow: 0.28 - 0.1 * sitUp, browIn: 0.35 - 0.1 * sitUp, browUp: 0.1 + 0.08 * toHim, wide: 0.06 + 0.08 * toHim, tear: 0.15, sad: 0.12, press: 0.25 * (1 - nod), jaw: 0.02 + 0.03 * nod, lipQ: 0.2,
+        blink: Math.max(hxBlink(t, 507, 3.1), t > 34.33 && t < 34.47 ? Math.sin((t - 34.33) / 0.14 * Math.PI) : 0), still: true });
+    const s = lerp(0.8, 0.84, easeInOut(u, 2)), fx = 470 + hh.x, fy = 640 + hh.y + 14 * s * (1 - sitUp);
+    const Lt = { x: 0.55, key: '#ffd8aa', amb: '#141a2c', rim: col(mix('#8aa6ff', '#c8d6ff', b)), rimK: 0.8 + 0.5 * b, k: 0.95 };
+    // ---- the mug: held out to her, then in her hands, brought in to her chest
+    const MK = 2.3, sm = s * MK, mOff = [fx + 360 * s, fy + 640 * s], mIn = [fx + 60 * s, fy + 600 * s];
+    const ent = [(1 - enter) * (W + 200 - mOff[0]), (1 - enter) * 120 * s];   // it comes in with his hand
+    const m = [lerp(mOff[0], mIn[0], pull) + ent[0], lerp(mOff[1], mIn[1], pull) + 10 * s * nod + ent[1]], mrot = lerp(-0.06, 0.02, pull);
+    const mugO = { sgMug: 1, fill: 0.7, view: 0.42, handle: 1, steam: 0.7, t, seed: 11 };
+    const sL = cv2Socket(fx, fy, s, P, ex, { kind: 'adult' }, -1), sR = cv2Socket(fx, fy, s, P, ex, { kind: 'adult' }, 1);
+    const elL = [sL[0] + 40 * s, sL[1] + 470 * s], elR = [sR[0] + 20 * s, sR[1] + 480 * s];
+    const hL = (c, over) => cv2CupHold(c, m[0], m[1], sm, mrot, -1, P, Lt, { elbow: elL, size: 1 / MK, cup: mugO, squeeze: 0.12, over });
+    const hR = (c, over) => cv2CupHold(c, m[0], m[1], sm, mrot, 1, P, Lt, { elbow: elR, size: 1 / MK, gripY: 0.1, cup: { sgSkip: 1 }, squeeze: 0.12, over });
+    const wHL = cv2CupHold(null, m[0], m[1], sm, mrot, -1, P, Lt, { geom: true, elbow: elL, size: 1 / MK, cup: mugO }).wrist;
+    const wHR = cv2CupHold(null, m[0], m[1], sm, mrot, 1, P, Lt, { geom: true, elbow: elR, size: 1 / MK, gripY: 0.1, cup: { sgSkip: 1 } }).wrist;
+    // before: her left hand holds the blanket's edges together at her breastbone; the right lies in her lap (out of frame)
+    const clutch = [fx + 10 * s, fy + 560 * s], lapR = [sR[0] + 60 * s, sR[1] + 1250 * s];
+    const wL = reachL < 1 ? [lerp(clutch[0], wHL[0], reachL), lerp(clutch[1], wHL[1], reachL)] : wHL;
+    const wR = reachR < 1 ? [lerp(lapR[0], wHR[0], reachR), lerp(lapR[1], wHR[1], reachR)] : wHR;
+    const inBase = fn => c => { const M = c.getTransform(); c.setTransform(CV2_BASE); fn(c); c.setTransform(M); };
+    const handL = c => { if (reachL >= 1) hL(c, false); else { const d = [wHL[0] - clutch[0], wHL[1] - clutch[1]]; cvHand2(c, wL[0], wL[1], s, lerp(0.5, Math.atan2(d[1], d[0]) + Math.PI / 2, reachL), -1, P.skin, Lt, { pose: reachL > 0.05 ? 'cup' : 'fist', roll: 0.7, size: 1 }); } };
+    const handR = c => { if (reachR >= 1) hR(c, false); else if (reachR > 0) { const d = [wHR[0] - lapR[0], wHR[1] - lapR[1]]; cvHand2(c, wR[0], wR[1], s, Math.atan2(d[1], d[0]) + Math.PI / 2, 1, P.skin, Lt, { pose: 'cup', roll: 0.7, size: 1 }); } };
+    const arms = { L: { w: wL, elbow: reachL < 1 ? [lerp(sL[0] + 10 * s, elL[0], reachL), lerp(sL[1] + 500 * s, elL[1], reachL)] : elL, handFn: inBase(handL) },
+        R: { w: wR, elbow: elR, handFn: inBase(handR) } };
+    // ---- the partner's arm and hand (from beyond the right edge), his fingers through the handle
+    const hd = [m[0] + (31 + 30) * sm, m[1] - 30 * sm + 34 * sm];   // the handle's outer curve
+    const wP = [hd[0] + 138 * s + 520 * back, hd[1] + 6 * s + 120 * back];   // the fist's middle on the handle
+    const shP = [W + 230, fy + 260 * s], elP = [lerp(shP[0], wP[0], 0.5) + 40 * s, lerp(shP[1], wP[1], 0.5) + 190 * s];
+    const LtP = { x: 0.6, key: '#ffd8aa', amb: '#141a2c', k: 0.95 }, holding = !let_ && reachL < 1, stillHolds = !let_;
+    // ---- draw: her (the torso and arms), the loose blanket over the shoulders, her hands again over its edges, his arm
+    sALit(ctx, 'g5k', c => { hvFace(c, fx, fy, s, P, ex, Lt, t, { kind: 'adult', hem: CV2_BODY.adult.hip[1] + 60, arms });
+            sGShawl(c, fx - 6 * s, fy + 300 * s + 30 * s * (ex.shoulders - 0.3), 345 * s, H + 60, Lt, t, { open: 0.5 + 0.05 * sitUp, slip: 0.08 + 0.1 * sitUp, breath: ex.breath, seed: 9 });
+            if (reachL > 0 && reachL < 1) inBase(handL)(c); else if (reachL >= 1) hL(c, true); else inBase(handL)(c);
+            if (reachR >= 1) hR(c, true); else if (reachR > 0) inBase(handR)(c); },
+        { rims: [{ dx: 6, dy: 2, c: '#a8c0ff', a: 0.2 + 0.45 * b, blur: 2.5 }, { dx: -4, dy: 2, c: '#ffc890', a: 0.25, blur: 2 }] });
+    if (stillHolds) { if (holding) sGMug(ctx, m[0], m[1], sm, mrot, Lt, mugO); }
+    if (back < 0.999) sALit(ctx, 'g5p', c => {
+        if (!stillHolds && reachL < 1) sGMug(c, m[0], m[1], sm, mrot, Lt, mugO);
+        cvArm2(c, shP[0], shP[1], wP[0], wP[1], s, 1, PP, LtP, { sleeve: 'blazer', col: PP.leather || '#4e6680', elbow: elP, handFn: (cc, q) => {
+            cvHand2(cc, q.wx + q.fwdx * 6 * s, q.wy + q.fwdy * 6 * s, s, -Math.PI / 2 + 0.12 + 0.3 * back, -1, PP.skin, LtP, { pose: stillHolds ? 'fist' : 'relaxed', roll: 0.9, size: 1.08 }); } }); },
+        { rims: [{ dx: -4, dy: 2, c: '#ffc890', a: 0.2, blur: 2 }] });
+    ssCatch(ctx, cvEyes(fx, fy, s, P, ex), s, '#ffd8a8', 0.35, { dx: 5, dy: 5, open: 1 - clamp(ex.blink || 0) });
+}, { post: { grade: 'rgba(70,50,30,0.12)', vig: 1.0 }, name: 'G5 the cup: Karin takes it' });
+
