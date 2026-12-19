@@ -619,10 +619,13 @@ shot2(23.6364, 25.0, (ctx, lt, t) => {
 function sF4State(t) {
     const crouch = easeOut(span(t, 25.0, 25.18), 2), lower = easeInOut(span(t, 25.02, 25.34), 2.2), wrap = easeOut(span(t, 25.33, 25.47), 2);
     const tc = t - 25.34, flinch = tc > 0 ? (1 - Math.exp(-tc / 0.03)) * Math.exp(-tc / 0.17) : 0;
-    const press = smooth(span(t, 25.42, 25.48)) * (1 - smooth(span(t, 25.56, 25.66))), rel = smooth(span(t, 25.56, 25.7)), off = easeInOut(span(t, 25.66, 26.02), 2), rise = easeInOut(span(t, 26.0, 26.4), 2);
+    const press = smooth(span(t, 25.42, 25.48)) * (1 - smooth(span(t, 25.56, 25.66))), rel = smooth(span(t, 25.56, 25.7)), rise = easeInOut(span(t, 26.0, 26.4), 2);
+    // V4: letting go in three moves: the hands rise off the leather (hup), the fingers slip back over the crest of her
+    // shoulders (bk), then the arms come down behind her to his sides (off)
+    const hup = easeInOut(span(t, 25.62, 25.72), 2), bk = smooth(span(t, 25.66, 25.78)), off = easeInOut(span(t, 25.78, 26.1), 2);
     const up = smooth(span(t, 25.7, 25.8)) * (1 - smooth(span(t, 26.05, 26.18))), meet = smooth(span(t, 25.8, 25.86)) * (1 - smooth(span(t, 25.94, 26.0)));
     const k = lerp(1, 0.1, smooth(span(t, 25.34, 25.4))) + 0.2 * smooth(span(t, 25.95, 26.35));   // her shivering stops dead at the touch, then a little comes back
-    return { crouch, lower, lift: 1.05 * (1 - lower), tilt: -0.16, wrap, flinch, press, rel, off, rise, up, meet, k, swing: 0.07 * Math.sin((t - 25.0) * 9) * (1 - lower) * Math.min(1, (t - 24.95) * 8), slSwing: 0.12 * Math.sin((t - 25.0) * 7.5 + 0.8) * (1 - lower) };
+    return { crouch, lower, lift: 1.05 * (1 - lower), tilt: -0.16, wrap, flinch, press, rel, hup, bk, off, rise, up, meet, k, swing: 0.07 * Math.sin((t - 25.0) * 9) * (1 - lower) * Math.min(1, (t - 24.95) * 8), slSwing: 0.12 * Math.sin((t - 25.0) * 7.5 + 0.8) * (1 - lower) };
 }
 // ---------------------------------------------------------------- F4 · the jacket laid over her shoulders (25.0 – 26.364)
 // A slow push-in, tight on the two of them. He is down on one knee right behind her (his legs hidden by her; his arms
@@ -644,7 +647,10 @@ shot2(25.0, 26.3636, (ctx, lt, t) => {
         shoulders: 0.5 * S.k + 0.12 * Sh.br + 0.42 * fl, open: 0.82 + 0.3 * fl + 0.08 * S.up, browUp: 0.12 + 0.35 * fl + 0.12 * S.up, jaw: Sh.chat + 0.08 * fl, breath: 0.25 + 0.45 * Sh.br * S.k + 0.35 * fl, sad: 0.3 + 0.15 * S.up,
         blink: Math.max(hxBlink(t, 611, 2.6) * (1 - fl) * (1 - S.up), t > 26.2 && t < 26.3 ? Math.sin((t - 26.2) / 0.1 * Math.PI) : 0) });
     const PE = ssV3Cast('elin', t), X = SF4.el[0], Z = SF4.el[1], k = 1, A = ssAt(C, X - 0.02 * k, 0.7, Z + 0.04 * k), sE = A.s;
-    const jk = { lift: S.lift, tilt: S.tilt, wrap: S.wrap, land: SF_SETTLE, dy: 14 * S.press, swing: S.swing, slSwing: S.slSwing };
+    // V4: the leather settles: pressed under his hands, it springs up a little as they lift off (25.62) and sags the
+    // last few mm into place; a small sway runs through the fronts and sleeves after the release
+    const tr_ = t - 25.62, reb = tr_ > 0 ? Math.exp(-tr_ / 0.12) * Math.sin(tr_ * TAU * 3.0) : 0, swR = tr_ > 0 ? 0.016 * Math.exp(-tr_ / 0.3) * Math.sin(tr_ * TAU * 2.2) : 0;
+    const jk = { lift: S.lift, tilt: S.tilt, wrap: S.wrap, land: SF_SETTLE, dy: 14 * S.press - 6 * reb + 5 * smooth(span(t, 25.66, 26.2)), swing: S.swing + swR, slSwing: S.slSwing + swR * 1.4 };
     const J = sFJacketPts(A.x, A.y, sE, Object.assign({ P: PE, ex: exE, t }, jk));
     // ---- him: down on one knee behind her, leaning in
     const gY = 1.04 - 0.06 * S.crouch + 0.05 * S.rise, G = ssAt(C, SF4.gm[0], gY, SF4.gm[1]), gs = G.s, PG = ssV3Cast('gunmanShirt', t);
@@ -653,16 +659,30 @@ shot2(25.0, 26.3636, (ctx, lt, t) => {
     // his wrists: over the jacket's shoulder seams (the fingers curl over the shoulder toward us), then lifted off and back
     const grip = (S2, sd) => [S2.sm[0] - sd * 18 * gs, S2.sm[1] - 112 * gs - 70 * gs * S.rel];
     const rest = sd => [G.x + (sd < 0 ? -250 : 330) * gs, G.y + 1250 * gs];
-    const wOf = sd => { const g = grip(sd < 0 ? J.L : J.R, sd), r = rest(sd); return [lerp(g[0], r[0], S.off), lerp(g[1], r[1], S.off) - 60 * gs * Math.sin(S.off * Math.PI)]; };
+    const wOf = sd => { const g0 = grip(sd < 0 ? J.L : J.R, sd), g = [g0[0] - sd * (8 * S.hup + 16 * S.bk) * gs, g0[1] - (35 * S.hup + 30 * S.bk) * gs], r = rest(sd); return [lerp(g[0], r[0], S.off), lerp(g[1], r[1], S.off) - 60 * gs * Math.sin(S.off * Math.PI)]; };
     const wL = wOf(-1), wR = wOf(1), late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
     // the elbows: nearly straight arms reaching forward round her (foreshortened), a soft sag; the rig's own once he lets go
-    const BG = cv2Body(G.x, G.y, gs, PG, exG, {}), elb = (sh, w) => { if (S.off > 0.5) return undefined; const sd = sh === BG.R ? 1 : -1; return [lerp(sh[0], w[0], 0.5) + sd * 85 * gs, lerp(sh[1], w[1], 0.5) + 60 * gs]; };
+    // V4: the elbows bend out to the sides as he brings the jacket down round her (more while he lowers and presses
+    // it), ease in as the hands lift off, and hang by his sides as the arms come back (no straight tubes)
+    const BG = cv2Body(G.x, G.y, gs, PG, exG, {}), elb = (sh, w) => { const sd = sh === BG.R ? 1 : -1, out = (150 + 70 * S.lower + 25 * S.press - 45 * S.rel) * gs, dn = (70 + 60 * S.lower) * gs;
+        const bent = [lerp(sh[0], w[0], 0.5) + sd * out, lerp(sh[1], w[1], 0.5) + dn], hang = [sh[0] + sd * 60 * gs, sh[1] + 500 * gs]; return [lerp(bent[0], hang[0], S.off), lerp(bent[1], hang[1], S.off)]; };
     const eL = elb(BG.L, wL), eR = elb(BG.R, wR);
     const hands = c => { for (const sd of ['L', 'R']) { const L = late[sd]; if (!L) continue; const q = L.q, sg = sd === 'L' ? -1 : 1;
         c.save(); c.setTransform(L.M);
-        // letting go: the fingers uncurl a little and the hand tips back (the fingertips leave the leather last)
-        const rot = lerp(Math.PI + sg * 0.12 - sg * 0.5 * S.rel, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2, S.off), hold = 1 - S.rel;
-        cvHand2(c, q.wx, q.wy, 1, rot, sg, sFHandSkin(PG.skin, LtG), LtG, { pose: { f: [lerp(0.3, 0.5, hold), lerp(0.32, 0.55, hold), lerp(0.36, 0.6, hold), lerp(0.4, 0.64, hold)], sp: 0.04, th: { abd: 0.4, opp: 0.25, flex: 0.3 } }, roll: lerp(0.25, 1.1, S.off), pitch: 0.5 * S.rel * (1 - S.off), size: 1.0 });
+        // V4: the wrists turn through the move: turned out while the hands hold the jacket up by its shoulders, flat over
+        // her shoulders when it lands, rolling in a little as the hands lift off; letting go, the wrist rises first and
+        // the fingers straighten together (the fingertips leave the leather last), then the hands go back to his sides
+        const turn = sg * (0.38 * (1 - S.lower) + 0.12 - 0.3 * S.rel);
+        const rot = lerp(Math.PI + turn, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2, S.off), hold = 1 - S.rel, press = S.press;
+        const ho = { pose: { f: [lerp(0.26, 0.5 + 0.06 * press, hold), lerp(0.28, 0.55 + 0.06 * press, hold), lerp(0.32, 0.6 + 0.05 * press, hold), lerp(0.36, 0.64 + 0.04 * press, hold)], sp: lerp(0.015, 0.04, hold), th: { abd: lerp(0.25, 0.4, hold), opp: 0.25, flex: 0.3 } },
+            roll: lerp(lerp(0.55, 0.25, S.lower), 0.4, S.off), pitch: (0.38 * S.rel - 0.1 * press + 0.2 * S.hup) * (1 - S.off), size: 1.0 };
+        // where the fingertips touch the leather: a soft shadow under each and a few creases pulled toward them
+        const ct = clamp(S.wrap * 2 - 1) * (1 - smooth(span(t, 25.62, 25.74))) * (1 - S.off);
+        if (ct > 0.01) { const dry = cvHand2(pooled('sFDryHand', 4, 4).getContext('2d'), q.wx, q.wy, 1, rot, sg, PG.skin, LtG, ho);
+            c.save(); c.filter = 'blur(5px)'; c.fillStyle = `rgba(12,6,4,${(0.35 + 0.25 * press) * ct})`; for (const tp of dry.tips || []) { c.beginPath(); c.ellipse(tp[0] + sg * 2, tp[1] + 10, 15, 8, 0, 0, TAU); c.fill(); } c.restore();
+            c.save(); c.lineCap = 'round'; c.filter = 'blur(1.5px)'; c.strokeStyle = `rgba(14,8,6,${(0.3 + 0.35 * press) * ct})`; c.lineWidth = 4;
+            for (const [i, tp] of (dry.tips || []).entries()) { if (i === 0 || i === 3) continue; c.beginPath(); c.moveTo(tp[0] - sg * 40, tp[1] + 46); c.quadraticCurveTo(tp[0] - sg * 10, tp[1] + 30, tp[0], tp[1] + 12); c.stroke(); } c.restore(); }
+        cvHand2(c, q.wx, q.wy, 1, rot, sg, sFHandSkin(PG.skin, LtG), LtG, ho);
         c.restore(); } };
     sALit(ctx, 'sf4gm', c => {
         // kneeling right behind her: his hips and thighs are hidden by her and the jacket (only their dark mass behind
@@ -672,16 +692,26 @@ shot2(25.0, 26.3636, (ctx, lt, t) => {
           c.beginPath(); c.moveTo(wl[0], wl[1]); c.quadraticCurveTo(hl[0] - 30 * gs, hl[1], hl[0] - 60 * gs, bot); c.lineTo(hr[0] + 60 * gs, bot); c.quadraticCurveTo(hr[0] + 30 * gs, hr[1], wr[0], wr[1]); c.closePath(); c.fill();
           const b0 = BG.at(-1, 742), b1 = BG.at(1, 742); c.fillStyle = tn('#1c130c', 0.05); c.beginPath(); c.moveTo(b0[0] - 6 * gs, b0[1] - 18 * gs); c.quadraticCurveTo(bm[0], bm[1] - 18 * gs, b1[0] + 6 * gs, b1[1] - 18 * gs); c.lineTo(b1[0] + 6 * gs, b1[1] + 22 * gs); c.quadraticCurveTo(bm[0], bm[1] + 22 * gs, b0[0] - 6 * gs, b0[1] + 22 * gs); c.closePath(); c.fill(); }
         hvFace(c, G.x, G.y, gs, PG, exG, LtG, t, { hem: 740, arms: { L: { w: wL, elbow: eL, handFn: keep('L') }, R: { w: wR, elbow: eR, handFn: keep('R') } } });
-        if (S.off >= 0.45) hands(c);
         ssCatch(c, cvEyes(G.x, G.y, gs, PG, exG), gs, '#cfe0ff', 0.25 + 0.4 * b, { dx: 4, dy: 5, open: 1 - clamp(exG.blink || 0) });
     }, { shade: ['#4a5276', [{ x: G.x - 300, y: G.y - 100, r: 800, c: '#ffd4a8', a: 0.42 + 0.2 * lk }, { x: G.x + 400, y: G.y + 300, r: 700, c: '#b8c8ff', a: 0.25 + 0.35 * b },
                                 { x: wL[0], y: wL[1], r: 300, c: '#ffcfa0', a: 0.4 }, { x: wR[0], y: wR[1], r: 300, c: '#ffcfa0', a: 0.4 }]],
          rims: [{ dx: -5, dy: 0, c: SA_BLUE2, a: 0.18 + 0.45 * b, blur: 2.4 }, { dx: 4, dy: 2, c: '#ffc890', a: 0.15 * lk + 0.05, blur: 2 }] });
     sALit(ctx, 'sf4el', c => {
         const M0 = c.getTransform();
+        // V4: once they have gone back over her shoulders his hands are drawn here, behind all of her but in her light
+        // layer (the same light as when they lay on her shoulders, so nothing jumps when they pass behind her)
+        if (S.off > 0) { c.save(); hands(c); c.restore(); }
         sFSitter(c, C, X, Z, PE, exE, LtE, t, { arms: 'cross', rub: Sh.rub * S.k, rub2: Sh.rub2 * S.k, grip: 0.6 + 0.3 * fl, trem: Sh.tr, jacket: jk,
             under: cc => { if (S.wrap < 0.5) { cc.save(); cc.setTransform(M0); hands(cc); cc.restore(); } },
-            over: cc => { if (S.wrap >= 0.5 && S.off < 0.45) { cc.save(); cc.setTransform(M0); hands(cc); cc.restore(); } } });
+            over: (cc, A_, s_, JJ) => { if (S.wrap >= 0.5 && S.off <= 0) {
+                cc.save(); cc.setTransform(M0);
+                // the fingers going back over her shoulders: whatever of the hands is still below the line of her
+                // shoulders (lowered by D while they are still in front) is hidden behind them, so nothing pops when
+                // the hands move to his layer behind her
+                if (S.bk > 0) { const D = (1 - S.bk) * 200 * sE, d = p => [p[0], p[1] + D], BIG = 6000, JD = JJ || J, L = JD.L, R = JD.R, ow = 70 * s_;
+                    const pts = [[L.oh[0] - ow, BIG], d([L.oh[0] - ow, L.oh[1]]), d([L.oe[0] - ow, L.oe[1]]), d([L.sm[0] - ow, L.sm[1] + 30 * s_]), d(L.sm), d([lerp(L.sm[0], JD.col.ctL[0], 0.5) - 14 * s_, lerp(L.sm[1], JD.col.ctL[1], 0.5) - 22 * s_]), d(JD.col.ctL), d(JD.col.cbL), d(JD.col.cbR), d(JD.col.ctR), d([lerp(R.sm[0], JD.col.ctR[0], 0.5) + 14 * s_, lerp(R.sm[1], JD.col.ctR[1], 0.5) - 22 * s_]), d(R.sm), d([R.sm[0] + ow, R.sm[1] + 30 * s_]), d([R.oe[0] + ow, R.oe[1]]), d([R.oh[0] + ow, R.oh[1]]), [R.oh[0] + ow, BIG], [BIG, BIG], [BIG, -BIG], [-BIG, -BIG], [-BIG, BIG]];
+                    cc.beginPath(); pts.forEach((p, i) => i ? cc.lineTo(p[0], p[1]) : cc.moveTo(p[0], p[1])); cc.closePath(); cc.clip(); }
+                hands(cc); cc.restore(); } } });
     }, { shade: ['#4e5880', [{ x: A.x - 140, y: A.y - 60, r: 760, c: '#ffd4a8', a: 0.36 + 0.15 * lk }, { x: A.x, y: A.y + 520 * sE, r: 420, c: '#ffcfa0', a: 0.3 }, { x: A.x + 500, y: A.y, r: 700, c: '#b8c8ff', a: 0.25 + 0.4 * b },
                                 { x: wL[0], y: wL[1], r: 280, c: '#ffcfa0', a: 0.4 }, { x: wR[0], y: wR[1], r: 280, c: '#ffcfa0', a: 0.4 }]],
          rims: [{ dx: -5, dy: 2, c: SA_BLUE2, a: 0.2 + 0.5 * b, blur: 3 }, { dx: 4, dy: 3, c: '#ffc890', a: 0.2 * lk + 0.06, blur: 2.5 }] });
