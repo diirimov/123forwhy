@@ -3,7 +3,7 @@
  "title": "STOCKHOLM SYNDROME - 1973",
  "year": "1973",
  "created": "2026-12-18",
- "status": "polished_final_delivered",
+ "status": "approved",
  "soundtrack": {
   "approved": true,
   "file": "music/full/STOCKHOLM_CRIMINAL_DISCO_FINAL.wav",
@@ -42,5 +42,6 @@
    ]
   }
  },
- "narration_voice": "bm_george"
+ "narration_voice": "bm_george",
+ "approved": "2026-12-19"
 }

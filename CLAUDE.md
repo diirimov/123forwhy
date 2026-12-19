@@ -64,7 +64,9 @@ delivered films bit-exactly, and `--list REGEX` shows the rest. `archive/MANIFES
 commit per episode). `archive/reference_sheets/<slug>.jpg` shows 24 frames of each final film. Slugs:
 `dancing_plague_1518 possessed_nuns_1632 vampire_epidemic_1732 dead_queens_dance_1863 kuru_laughing_death
 yellow_fever_1793 english_sweat_1528 forgotten_religions pied_piper_1284 danse_macabre brazen_bull weirdest_jobs
-scariest_diseases medieval_medicine dark_christmas_legends`.
+scariest_diseases medieval_medicine dark_christmas_legends stockholm_syndrome_1973`. Episodes made from `production`
+(the new layout) keep their files under `episodes/<slug>/`, so their archive path is
+`archive/episodes/<slug>/episodes/<slug>/…`.
 
 ### The channel's historical episodes
 
@@ -85,6 +87,7 @@ scariest_diseases medieval_medicine dark_christmas_legends`.
 | `funny-euler-j4pqk3` | **3 Scariest Diseases of the Middle Ages** (90 s), `music/`, `video/` | `video/3_Scariest_Diseases_Middle_Ages_1080x1920_60fps.mp4` | Early canvas renderer. Natural Earth Europe map, medical book. |
 | `tender-dirac-c5xgik` | **Medieval Medicine**: `music/` (V3 master), `video/` | no MP4 committed | Music V3 was matched to DP's low-end weight. Word-timed narration caption. |
 | `christmas-dance-anthem-7le5k4` | **3 Dark Christmas Legends** (90 s) | `christmas_legends_animation/CHRISTMAS_LEGENDS_FINAL_90S.mp4` | Python and Skia. A seasonal one-off. |
+| `practical-bohr-emimkx` | **Stockholm Syndrome — 1973** (60 s), `episodes/stockholm_syndrome_1973/` | `STOCKHOLM_SYNDROME_V2_FINAL_1080P60.mp4` (`film_v4/`); V3 final kept | First modern-history episode: 132 BPM criminal disco (telephone-bell hook). Section-per-file film (`ss_v3_e…j.js`), event-driven SFX stem, the jacket and telephone scenes; the polish pass shows segment reuse with identity checks. |
 
 ### Off-genre branches (not part of the channel's identity; do not use as style references)
 `animation-soundtrack-pipeline-14turj` (Jackson 5 / Michael Jackson stories, silent masters; copyrighted recordings
@@ -382,6 +385,10 @@ bash tools/qc.sh ../<NAME>_FINAL_1080P60.mp4
   about 8.6 MB per call, so use multiply masks; NaN in gradients means a pose was built without `P({...})` defaults
   or a history sample went negative.
 - Deliver as `<NAME>_FINAL_1080P60.mp4` (or `_V2_FINAL_1080P60.mp4`), H.264 High, yuv420p, 60/1 CFR, AAC 320k 48 kHz.
+- **Polish passes** (Stockholm V4): copy the film folder, change only the shot files, re-render the segments that
+  hold a changed shot (or a flashback of one), and reuse the previous render's other segments only after stills from
+  both code versions are pixel-identical in those ranges. framemd5-compare re-rendered segments that should not have
+  changed (a shared helper ripples into other shots), and check that the decoded audio MD5 equals the previous master's.
 
 ---
 
@@ -428,6 +435,12 @@ bell are one rig; no cloned crowds and no rows of identical folded hands; both g
 shot; expressions match the beat; plausible lying, kneeling and sitting poses and furniture (beds have frames,
 chairs match the seated pose); full heads in back views; hoods drawn as full hoods in profile; clergy silhouettes
 that don't read as horned.
+
+**Arms and hands** (Stockholm V4): both arms always drawn from their sockets (a hand helper with nothing to hold must
+not skip the arm: that was the "disappearing arm"); a folded forearm drawn again over the upper arm; a grip with the
+handle or knob inside the fist, not under it; a figure's layer box wide enough for everything it holds (no hand cut by
+a straight edge); no one-frame pop when a hand changes layers. Before the final render, review a still every 0.3 s of
+the whole film with zoomed crops of every hand.
 
 **Captions:** large, outlined, banded, at most 2 lines, in the safe zone, never over a key face, never overlapping
 another text, held long enough (§5).
