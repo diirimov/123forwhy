@@ -369,8 +369,13 @@ shot2(36.3636, 37.2727, (ctx, lt, t) => {
     items.push({ z: 12, f: () => { sHLongShadow(ctx, C, 1.2, 12.4, 4.6, 1.4, 0.3); sHPoliceCar(ctx, C, { X: 1.2, Z: 12, ax: 'x', dir: -1, t, ph: 0.31 }); } });
     items.push({ z: 12.9, f: () => sHNoBlur(ctx, () => sHStand(ctx, C, 2.2, 12.9, sH_COPS[2], Lt, t, { yaw: 0.5, rifle: { aim: up, dir: 0.0 }, legs: { L: { th: 0.05 + 0.5 * s2, kn: 0.1 + 1.0 * s2, ab: 0.06, fd: -0.4 }, R: { th: 0.08 + 0.5 * s2, kn: 0.12 + 1.0 * s2, ab: 0.04, fd: 0.5 } }, ex: { yaw: 0.45, lookX: 0.8 }, shadow: false })) });
     items.push({ z: 13.4, f: () => sHNoBlur(ctx, () => sHStand(ctx, C, -1.3, 13.4, sH_COPS[3], Lt, t, { yaw: 0.45, ex: { yaw: 0.5, lookX: 0.9 }, long: 2.2, arms: (sL, sR, sF) => ({ R: { w: [sR[0] + 520 * sF, sR[1] - 200 * sF], elbow: [sR[0] + 250 * sF, sR[1] + 80 * sF], hand: { pose: 'point', roll: 1.2 } } }) })) });
+    // the near police line, right: a striped barrier on trestles receding toward the bank, an officer behind it
+    // bringing his rifle up at the doors with the others on 37.045 (fills the near ground)
+    items.push({ z: 2.3, f: () => sHBarrier(ctx, C, 0.35, 2.1, 2.6, 3.3, Lt) });
+    items.push({ z: 3.6, f: () => { const F = ssAt(C, 1.55, 0, 3.6), hp = F.px * 2.15; sHLayer(ctx, 'o2', F.x - hp * 0.5, F.y - hp, hp * 1.0, hp * 1.04, c => sHStand(c, C, 1.55, 3.6, sH_COPS[7], Lt, t, { yaw: 0.6, rifle: { aim: up, dir: 0.06 }, long: 2.2,
+        ex: { yaw: 0.55, lookX: 0.9, browDown: 0.6, blink: hxBlink(t, 77, 3.1) } })); } });
     // the big officer in the foreground, left: port arms; he turns his head to the doors on 36.714
-    items.push({ z: 2.5, f: () => { const F = ssAt(C, -0.75, 0, 2.5); sHLayer(ctx, 'o1', F.x - 260, F.y - 720, 520, 780, c => sHStand(c, C, -0.75, 2.5, sH_COPS[0], Lt, t, { yaw: lerp(0.15, 0.45, s2), weight: -0.3, rifle: { aim: 0, dir: 0 }, long: 2.2,
+    items.push({ z: 1.65, f: () => { const F = ssAt(C, -0.5, 0, 1.65), hp = F.px * 2.15; sHLayer(ctx, 'o1', F.x - hp * 0.42, F.y - hp, hp * 0.84, hp * 1.04, c => sHStand(c, C, -0.5, 1.65, sH_COPS[0], Lt, t, { yaw: lerp(0.15, 0.45, s2), weight: -0.3, rifle: { aim: 0, dir: 0 }, long: 2.2,
         ex: { yaw: lerp(0.1, 0.62, s2), lookX: lerp(0.3, 0.95, s2), browDown: 0.55, browIn: 0.35, blink: 0 } })); } });
     items.sort((a, b) => b.z - a.z); for (const it of items) it.f();
     // the light: the late sun from the left, the beacon's blue flooding the near ground and the facade as it turns
