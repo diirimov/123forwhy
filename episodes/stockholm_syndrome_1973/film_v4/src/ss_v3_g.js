@@ -48,6 +48,29 @@ function sGTalk(t, layer, k = 1, t0 = -1, t1 = 99) {
         const dur = Math.min(0.32, (e.d || 0.12) + 0.06); j = Math.max(j, d < 0 ? 0 : d < 0.035 ? d / 0.035 : Math.max(0, 1 - (d - 0.035) / dur)); }
     return k * j * (0.75 + 0.25 * noise1(t * 9, 3));
 }
+// ---- V4 polish: conversational life (pure functions of t, no state)
+// sGBr: a slow breath 0..1 (about 15 a minute), its own phase per person
+function sGBr(t, seed, rate = 1.55) { return 0.5 + 0.5 * Math.sin(t * rate + seed * 2.399); }
+// sGSac: micro-saccades: the eyes hop to a new fixation close to where they are aimed every ~0.5 s (each hop ~45 ms)
+function sGSac(t, seed, amp = 0.045) {
+    const per = 0.52, x = t / per + hash(seed * 7.3), i = Math.floor(x), f = x - i, k = smooth(clamp(f * per / 0.045));
+    const P = j => [(hash(j * 3.17 + seed * 11.3) - 0.5) * 2 * amp, (hash(j * 5.71 + seed * 13.9) - 0.5) * 1.2 * amp];
+    const a = P(i - 1), b = P(i); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+}
+// sGLive: what a face does between the acted beats: it breathes (chest, shoulders, the lips parting a little on the
+// in-breath), the head drifts slowly, the eyes make small hops; talking (o.lag: the talk envelope ~80 ms late) the head
+// dips on the stresses and the brows lift with them
+function sGLive(t, seed, o = {}) {
+    const br = sGBr(t, seed, o.rate), sc = sGSac(t, seed, o.sac ?? 0.045), lag = o.lag || 0, k = o.k ?? 1;
+    return { br, breath: 0.28 + 0.34 * br, shoulders: 0.07 * br * k, jaw: 0.012 * br,
+        yaw: 0.03 * k * fbm(t * 0.55, seed + 1), pitch: 0.018 * k * fbm(t * 0.5, seed + 2) + 0.07 * lag, roll: 0.014 * k * fbm(t * 0.45, seed + 3) + 0.025 * lag * (hash(seed) > 0.5 ? 1 : -1),
+        lookX: sc[0], lookY: sc[1], browUp: 0.14 * lag };
+}
+// adds a sGLive layer onto an expression (sums the angles, the gaze and the brows; the breath replaces the old one)
+function sGAddLive(ex, L, keep = {}) {
+    for (const key of ['yaw', 'pitch', 'roll', 'lookX', 'lookY', 'browUp', 'shoulders', 'jaw']) ex[key] = (ex[key] || 0) + L[key];
+    ex.breath = (keep.breath || 0) + L.breath; return ex;
+}
 // the tired eyes of the later days: soft shadows under the eyes (multiply), k = wear
 function sGWear(ctx, eyes, s, k, open = 1) {
     if (k < 0.05) return; ctx.save(); ctx.globalCompositeOperation = 'multiply';
@@ -382,7 +405,7 @@ function sGMajFig(C, t, o = {}) {
     const hL = (c, over) => cv2CupHold(c, mug[0], mug[1], sM * MK, mrot, -1, PM, LtM, { elbow: elM, size: 1 / MK, cup: mugO, squeeze: 0.15, over }), hR = (c, over) => cv2CupHold(c, mug[0], mug[1], sM * MK, mrot, 1, PM, LtM, { elbow: elM2, size: 1 / MK, gripY: 0.08, cup: { sgSkip: 1 }, squeeze: 0.15, over });
     const inBase = fn => c => { const M = c.getTransform(); c.setTransform(CV2_BASE); fn(c, false); c.setTransform(M); };
     gM.fo.arms = { L: { w: holdL.wrist, elbow: elM, handFn: inBase(hL) }, R: { w: holdR.wrist, elbow: elM2, handFn: inBase(hR) } };
-    return { g: gM, mug, s: sM, MK, Lt: LtM, P: PM, draw: c => { gM.draw(c, LtM, t, o.box); hL(c, true); hR(c, true); } };
+    return { g: gM, mug, s: sM, MK, Lt: LtM, P: PM, draw: c => { gM.draw(c, LtM, t, o.box); gM.inLean(c, () => { hL(c, true); hR(c, true); }); } };
 }
 // ---------------------------------------------------------------- G2 · the thermos (30.000 – 31.136)
 // A two-shot past Karin (the soft shape of her blanketed shoulder and head at the lower left, watching): the partner,
@@ -397,17 +420,27 @@ shot2(30.0, 31.1364, (ctx, lt, t) => {
     // the pour: the thermos tips from 30.04 to 30.14, pours to 30.70, rights itself by 30.84
     const tip = easeInOut(clamp((t - 30.03) / 0.13), 2) * (1 - easeInOut(clamp((t - 30.70) / 0.14), 2)), flow = clamp((t - 30.13) / 0.04) * (1 - clamp((t - 30.68) / 0.05)), lvl = t < 30.13 ? 0.1 : lerp(0.1, 0.78, smooth(clamp((t - 30.15) / 0.56)));
     const nod = ssGasp(t, 30.457, 0.07, 0.3), thx = ssGasp(t, 30.806, 0.06, 0.35), talkP = sGTalk(t, 'lead', 0.5, 29.9, 30.7), talkM = sGTalk(t, 'lead', 0.35, 30.78, 30.95);
-    const MJ = sGMajFig(C, t, { exAdd: { lookY: 0.3 - 0.15 * nod, pitch: 0.14 + 0.14 * nod - 0.04 * thx, smile: 0.18 + 0.25 * thx, cheek: 0.15 + 0.25 * thx, jaw: talkM + 0.02 }, nod, fill: lvl, ripple: flow, handle: 1 });
-    const mug = MJ.mug, sM = MJ.s, MK = MJ.MK;
+    // V4: who looks where. Maj watches his face while he talks, drops her eyes to the mug for the pour (gM), looks up to
+    // him again for the thanks; he glances up from the stream to her face on her nod (gU) and nods back to her thanks (nb)
+    const gM = smooth(span(t, 30.06, 30.15)) * (1 - smooth(span(t, 30.66, 30.76))), gU = smooth(span(t, 30.41, 30.46)) * (1 - smooth(span(t, 30.55, 30.62))), nb = ssGasp(t, 30.87, 0.08, 0.3);
+    const LM = sGLive(t, 71, { lag: sGTalk(t - 0.08, 'lead', 0.35, 30.78, 30.95) }), LP = sGLive(t, 72, { lag: sGTalk(t - 0.08, 'lead', 0.5, 29.9, 30.7) * (1 - 0.6 * flow) });
+    const exMj = sGAddLive({ yaw: -0.4, roll: 0.03, lookX: lerp(-0.56, -0.44, gM), lookY: lerp(0.06, 0.4, gM) - 0.12 * nod, pitch: 0.12 + 0.06 * gM + 0.14 * nod - 0.04 * thx, smile: 0.18 + 0.25 * thx, cheek: 0.15 + 0.25 * thx, jaw: talkM + 0.02, browUp: 0.06 + 0.08 * (1 - gM) }, LM);
+    const MJ = sGMajFig(C, t, { exAdd: exMj, nod, fill: lvl, ripple: flow, handle: 1 });
+    // her weight: she leans a little toward the pour, holding the mug out, and settles back after it
+    MJ.g.lean = -0.022 * gM + 0.008 * Math.sin(t * 0.8 + 2);
+    const mug = MJ.g.lp(MJ.mug), sM = MJ.s, MK = MJ.MK;
     // ---- the partner (on a drawer, turned to Maj; the thermos in his right hand, the left on his knee)
     const PP = ssV3Cast('partner', t), LtP = sGLt(SG.partner[0], SG.partner[1], t, { x: -0.6, k: 1.0 });
-    const exP = { yaw: 0.36, lookX: 0.5 + 0.3 * flow, lookY: 0.45 * flow + 0.12, pitch: 0.1 + 0.12 * tip, roll: -0.03, jaw: talkP * (1 - 0.6 * flow) + 0.03, smile: 0.05, open: 0.88, browDown: 0.05, browUp: 0.08 * talkP, blink: hxBlink(t, 533, 3.3), breath: 0.35 + 0.12 * Math.sin(t * 1.8), still: true };
+    const fl2 = flow * (1 - gU);
+    const exP = sGAddLive({ yaw: 0.36, lookX: 0.5 + 0.3 * fl2, lookY: 0.45 * fl2 + 0.12, pitch: 0.1 + 0.12 * tip + 0.09 * nb, roll: -0.03, jaw: talkP * (1 - 0.6 * flow) + 0.03, smile: 0.05 + 0.1 * nb, cheek: 0.06 * nb, open: 0.88, browDown: 0.05, browUp: 0.08 * talkP + 0.06 * gU, blink: hxBlink(t, 533, 3.3), still: true }, LP);
     const gP = sGSeat(C, SG.partner[0], SG.partner[1], PP, { bodyYaw: 0.42, ex: exP, trousers: '#384a66', shoe: '#2a1e16' });
+    // his weight: he leans in over the pour and sits back up after it (the thermos is placed in his leaning frame)
+    gP.lean = 0.035 * tip + 0.007 * Math.sin(t * 0.9 + 1);
     const sP = gP.s, sLp = gP.sock(-1), sRp = gP.sock(1), TK = 1.6;
     // the thermos (in cv2CupHold's frame, the hand over its middle): tipped from upright on his knee to the pour; his
     // far hand (on Maj's side) holds it, the near hand rests on his knee
     const rot = lerp(0.25, 2.05, tip), thY = 0.5, mo0 = sGThermosMouth(0, 0, sP * TK, rot, thY), target = [mug[0] - 4 * sM, mug[1] - 34 * sM * MK - 110 * sP];
-    const rest = [sRp[0] + 120 * sP, sRp[1] + 520 * sP], th = [lerp(rest[0], target[0] - mo0.mouth[0], tip), lerp(rest[1], target[1] - mo0.mouth[1], tip)];
+    const rest = [sRp[0] + 120 * sP, sRp[1] + 520 * sP], th0 = [lerp(rest[0], target[0] - mo0.mouth[0], tip), lerp(rest[1], target[1] - mo0.mouth[1], tip)], th = gP.li(th0);
     const elP = [sRp[0] + 10 * sP, sRp[1] + 420 * sP], thO = { sgThermos: 1, thY };
     const holdP = cv2CupHold(null, th[0], th[1], sP * TK, rot, -1, PP, LtP, { geom: true, elbow: elP, size: 1.08 / TK, cup: thO });
     const kL = [gP.F[0] + gP.S.legs[-1].K[0] * sP, gP.fy + gP.S.legs[-1].K[1] * sP];
@@ -416,7 +449,7 @@ shot2(30.0, 31.1364, (ctx, lt, t) => {
     // ---- draw, back to front: Maj, the partner, the stream (from his thermos into her mug)
     sALit(ctx, 'g2mj', c => MJ.draw(c), { rims: [{ dx: 3, dy: 1, c: '#a8c0ff', a: 0.25 + 0.3 * b, blur: 1.5 }] });
     sALit(ctx, 'g2pt', c => gP.draw(c, LtP, t), { rims: [{ dx: 3, dy: 1, c: '#a8c0ff', a: 0.3 + 0.3 * b, blur: 1.5 }, { dx: -2, dy: 2, c: '#ffc890', a: 0.25, blur: 1.5 }] });
-    if (flow > 0.01) { const m = sGThermosMouth(th[0], th[1], sP * TK, rot, thY).mouth, top = mug[1] - 30 * sM * MK + (1 - lvl) * 60 * sM * MK; sGStream(ctx, m[0] + 4, m[1] + 2, 40, 2600, top, 9 * sP, flow, t, 3); }
+    if (flow > 0.01) { const m = gP.lp(sGThermosMouth(th[0], th[1], sP * TK, rot, thY).mouth), top = mug[1] - 30 * sM * MK + (1 - lvl) * 60 * sM * MK; sGStream(ctx, m[0] + 4, m[1] + 2, 40, 2600, top, 9 * sP, flow, t, 3); }
     sGLitter(ctx, C, t, SG_LITTER.filter(q => q[1] <= 2.2));
     const fp = (X, Y, Z, r, c, a) => { const p = cvP(C, X, Y, Z), s = C.f / Z; return { x: p[0], y: p[1], r: r * s, c, a }; };
     sAVaultFinish(ctx, t, C, { amb: '#5a5060', beaconK: 0.45, lamp: 0.9, lights: [fp(1.2, 0.85, 2.05, 0.8, '#ffd8b0', 0.75), fp(SG.partner[0], 1.15, SG.partner[1], 0.55, '#ffe0c0', 0.6), fp(SG.maj[0], 1.1, SG.maj[1], 0.5, '#ffe0c0', 0.6)] });
@@ -441,9 +474,16 @@ shot2(31.1364, 32.5, (ctx, lt, t) => {
     sAVault(ctx, t, C, { ajar: 0.42 });
     sGLitter(ctx, C, t, SG_LITTER.filter(q => q[1] > 2.5));
     const nod = ssGasp(t, 31.364, 0.07, 0.3), laugh = ssGasp(t, 31.818, 0.05, 0.45), talk = sGTalk(t, 'strings_lead', 0.45, 31.1, 32.7), close = lerp(0.55, 1, easeInOut(clamp((t - 31.98) / 0.22), 2));
+    // V4: Maj talks to him (off left) and holds his eyes; with the laugh her eyes go to Elin (eL), who is already
+    // looking at her, and come back to him; a moment's look down into the mug before the last phrase (dn). Elin
+    // listens: small nods with Maj's stresses (the clap at 32.271), her lips parting with the laugh, the jacket closed
+    const eL = smooth(span(t, 31.86, 31.93)) * (1 - smooth(span(t, 32.1, 32.18))), dn = smooth(span(t, 32.2, 32.26)) * (1 - smooth(span(t, 32.36, 32.42))), en = ssGasp(t, 32.271, 0.08, 0.32);
+    const LM = sGLive(t, 73, { lag: sGTalk(t - 0.08, 'strings_lead', 0.45, 31.1, 32.7) }), LE = sGLive(t, 74, { k: 0.8 });
     // Elin (further back, right), then Maj
-    sGElin(ctx, C, t, { key: 'g3el', close, ex: { smile: 0.12 + 0.12 * laugh, cheek: 0.1 + 0.15 * laugh, lookX: -0.6, lookY: 0.12 - 0.05 * laugh, open: 0.76 - 0.06 * laugh, pitch: 0.08 + 0.04 * (close - 0.55) } });
-    const MJ = sGMajFig(C, t, { exAdd: { yaw: -0.38, lookX: -0.62, lookY: 0.05, pitch: 0.06 + 0.12 * nod - 0.05 * laugh, smile: 0.22 + 0.35 * laugh, cheek: 0.2 + 0.35 * laugh, open: 0.9 - 0.25 * laugh, jaw: talk + 0.06 * laugh, browUp: 0.1 + 0.15 * talk, shoulders: 0.25 * laugh }, nod: nod + 0.4 * laugh, fill: 0.74, steam: 0.9, mx: 230, my: 360 });
+    sGElin(ctx, C, t, { key: 'g3el', close, ex: sGAddLive({ yaw: -0.36, smile: 0.12 + 0.12 * laugh + 0.06 * eL, cheek: 0.1 + 0.15 * laugh, lookX: -0.6, lookY: 0.12 - 0.05 * laugh, open: 0.76 - 0.06 * laugh, jaw: 0.03 * laugh, pitch: 0.08 + 0.04 * (close - 0.55) + 0.07 * en, roll: -0.04 - 0.03 * eL, blink: hxBlink(t, 541, 3.4) }, LE) });
+    const MJ = sGMajFig(C, t, { exAdd: sGAddLive({ yaw: -0.38 + 0.1 * eL, roll: 0.03, lookX: lerp(-0.62, 0.5, eL), lookY: 0.05 + 0.04 * eL + 0.32 * dn, pitch: 0.06 + 0.12 * nod - 0.05 * laugh + 0.04 * dn, smile: 0.22 + 0.35 * laugh, cheek: 0.2 + 0.35 * laugh, open: 0.9 - 0.25 * laugh - 0.1 * dn, jaw: talk + 0.06 * laugh, browUp: 0.1 + 0.15 * talk, shoulders: 0.25 * laugh }, LM), nod: nod + 0.4 * laugh, fill: 0.74, steam: 0.9, mx: 230, my: 360 });
+    // her weight: back a little with the laugh, forward again into the last phrase
+    MJ.g.lean = 0.025 * smooth(span(t, 31.82, 31.95)) * (1 - smooth(span(t, 32.15, 32.45))) + 0.007 * Math.sin(t * 0.85 + 0.5);
     sALit(ctx, 'g3mj', c => MJ.draw(c), { rims: [{ dx: 3, dy: 1, c: '#a8c0ff', a: 0.25 + 0.3 * b, blur: 1.5 }] });
     const fp = (X, Y, Z, r, c, a) => { const p = cvP(C, X, Y, Z), s = C.f / Z; return { x: p[0], y: p[1], r: r * s, c, a }; };
     sAVaultFinish(ctx, t, C, { amb: '#5a5060', beaconK: 0.35, lamp: 0.9, lights: [fp(SG.maj[0], 1.05, SG.maj[1], 0.45, '#ffe0c0', 0.6), fp(SG.elin[0], 0.7, SG.elin[1], 0.45, '#ffe0c0', 0.5), fp(SG.maj[0] - 0.2, 0.8, SG.maj[1] - 0.2, 0.3, '#ffd8a8', 0.5)] });
@@ -507,13 +547,21 @@ shot2(32.5, 33.6364, (ctx, lt, t) => {
     // ---- the table: two drawers stood on end, a third laid across as the top (the caged lamp right above it)
     const pT = (dx, dz, y = top) => cvP(C, TX + dx, y, TZ + dz);
     const PS = ssV3Cast('sven', t), PG = ssV3Cast('gunmanShirt', t), LtS = sGLt(SG.sven[0], SG.sven[1], t, { x: 0.55, k: 1.0 }), LtG = sGLt(SG.gunman[0], SG.gunman[1], t, { x: -0.4, k: 1.0 });
-    const exS = { yaw: 0.5, lookX: 0.5 - 0.3 * raise * (1 - down) - 0.1 * lean, lookY: 0.4 + 0.3 * lean, pitch: 0.14 + 0.06 * raise * (1 - down) + 0.05 * lean, roll: 0.02, smile: 0.05 + 0.2 * slap + 0.14 * down * (1 - lean), cheek: 0.08 + 0.14 * down,
-        browUp: 0.12 * raise * (1 - down), jaw: 0.0, press: 0.3 * lit, open: 0.86 - 0.2 * drawK, blink: hxBlink(t, 551, 3.3), breath: 0.35 + 0.12 * Math.sin(t * 1.6) + 0.4 * drawK, still: true };
-    const exG = { yaw: -0.5, lookX: -0.5 + 0.1 * reach, lookY: 0.5 - 0.3 * slap - 0.1 * reach, pitch: 0.14, roll: -0.02, browUp: 0.1 + 0.35 * slap, browDown: 0.08, smile: 0.06 + 0.16 * down * (1 - reach), cheek: 0.05 + 0.1 * down * (1 - reach),
-        open: 0.84, blink: hxBlink(t, 553, 3.7), breath: 0.35 + 0.1 * Math.sin(t * 1.4), still: true };
+    // V4: the talk across the table. After the slap Sven looks up at him and says something short (sw: two syllables on
+    // the offbeats), the gunman meets his eyes (mG) with the half smile, answers with a word as he takes the lighter
+    // (gw); both watch the flame; Sven, drawing, lifts his eyes to him and gives a small nod of thanks (sn, 33.45), and
+    // the gunman holds the look a moment before his eyes go back down to his cards
+    const sU = smooth(span(t, 32.76, 32.81)) * (1 - smooth(span(t, 32.95, 33.0))), sw = 0.32 * ssGasp(t, 32.8, 0.035, 0.11) + 0.24 * ssGasp(t, 32.9, 0.03, 0.1);
+    const mG = smooth(span(t, 32.75, 32.8)) * (1 - smooth(span(t, 32.86, 32.9))), gw = 0.28 * ssGasp(t, 32.98, 0.035, 0.12);
+    const sU2 = smooth(span(t, 33.38, 33.44)), sn = ssGasp(t, 33.46, 0.07, 0.28), mG2 = smooth(span(t, 33.4, 33.46)) * (1 - smooth(span(t, 33.56, 33.62)));
+    const LS = sGLive(t, 75, { lag: 0.4 * ssGasp(t - 0.06, 32.8, 0.035, 0.2) }), LG = sGLive(t, 76, { lag: 0.5 * ssGasp(t - 0.06, 32.98, 0.035, 0.18) });
+    const exS = sGAddLive({ yaw: 0.5, lookX: 0.5 - 0.3 * raise * (1 - down) - 0.1 * lean + 0.12 * Math.max(sU, sU2), lookY: lerp(0.4 + 0.3 * lean, 0.05, Math.max(sU, sU2 * (1 - 0.5 * lean))), pitch: 0.14 + 0.06 * raise * (1 - down) + 0.05 * lean - 0.04 * sU + 0.08 * sn, roll: 0.02, smile: 0.05 + 0.2 * slap + 0.14 * down * (1 - lean), cheek: 0.08 + 0.14 * down,
+        browUp: 0.12 * raise * (1 - down) + 0.1 * sU, jaw: sw, press: 0.3 * lit, open: 0.86 - 0.2 * drawK, blink: hxBlink(t, 551, 3.3), still: true }, LS, { breath: 0.4 * drawK });
+    const exG = sGAddLive({ yaw: -0.5, lookX: -0.5 + 0.1 * reach - 0.08 * Math.max(mG, mG2), lookY: lerp(0.5 - 0.3 * slap - 0.1 * reach, 0.02, Math.max(mG, mG2)), pitch: 0.14 - 0.04 * mG, roll: -0.02, browUp: 0.1 + 0.35 * slap, browDown: 0.08, smile: 0.06 + 0.16 * down * (1 - reach) + 0.06 * mG2, cheek: 0.05 + 0.1 * down * (1 - reach),
+        jaw: gw, open: 0.84, blink: hxBlink(t, 553, 3.7), still: true }, LG);
     const gS = sGSeat(C, SG.sven[0], SG.sven[1] + 0.02, PS, { bodyYaw: 0.5, ex: exS, trousers: '#3a3b42', shoe: '#2a1a10' });
     const gG = sGSeat(C, SG.gunman[0], SG.gunman[1] + 0.02, PG, { bodyYaw: -0.5, ex: exG, trousers: '#46352a', shoe: '#2a1a10' });
-    gS.lean = 0.1 * lean; gG.lean = -0.05 * reach;
+    gS.lean = 0.1 * lean + 0.008 * Math.sin(t * 0.9 + 0.3) - 0.015 * slap; gG.lean = -0.05 * reach + 0.007 * Math.sin(t * 0.75 + 2.1) + 0.012 * slap;
     const sS = gS.s, sG = gG.s;
     // Sven's cigarette, unlit in his lips (in his leaning frame), its tip in the shot
     const mouth0 = [gS.F[0] + 70 * sS, gS.fy + 165 * sS], cr0 = 0.22, tip0 = [mouth0[0] + Math.cos(cr0) * 150 * sS, mouth0[1] + Math.sin(cr0) * 150 * sS], cigTip = gS.lp(tip0);
@@ -638,10 +686,12 @@ shot2(33.6364, 34.5455, (ctx, lt, t) => {
     const enter = easeOut(span(t, 33.64, 33.86), 2.5), toMug = smooth(span(t, 33.7, 33.78)), toHim = smooth(span(t, 33.86, 33.93)) * (1 - smooth(span(t, 33.98, 34.04)));
     const reachL = smooth(span(t, 33.97, 34.093)), let_ = t >= 34.13, back = smooth(span(t, 34.15, 34.45)), reachR = smooth(span(t, 34.13, 34.22)), pull = easeInOut(span(t, 34.14, 34.42), 2);
     const nod = ssGasp(t, 34.318, 0.07, 0.3), sitUp = smooth(span(t, 33.64, 34.3));
+    // V4: her lips part on a barely voiced word as she nods (kw, 'tack'), the head drifts a little, the shoulders breathe
+    const kw = ssGasp(t, 34.3, 0.04, 0.16), LK = sGLive(t, 77, { k: 0.7, sac: 0 });
     const P = ssV3Cast('karin', t), PP = ssV3Cast('partner', t);
     const F = sAKarinFear(t, { seed: 61, rate: 1.4, sh: 0.3 - 0.12 * sitUp, lipQ: 0.3 });
-    const ex = sAMerge(F.e, { yaw: 0.24, pitch: 0.1 - 0.06 * sitUp + 0.1 * nod + 0.05 * toMug * (1 - toHim), roll: 0.02, lookX: lerp(lerp(-0.2, 0.42, toMug), 0.72, toHim) + F.dart[0] * 0.4, lookY: lerp(lerp(0.25, 0.35, toMug), -0.3, toHim) + 0.12 * pull + F.dart[1] * 0.4,
-        fearBrow: 0.28 - 0.1 * sitUp, browIn: 0.35 - 0.1 * sitUp, browUp: 0.1 + 0.08 * toHim, wide: 0.06 + 0.08 * toHim, tear: 0.15, sad: 0.12, press: 0.25 * (1 - nod), jaw: 0.02 + 0.03 * nod, lipQ: 0.2,
+    const ex = sAMerge(F.e, { yaw: 0.24 + LK.yaw, pitch: 0.1 - 0.06 * sitUp + 0.1 * nod + 0.05 * toMug * (1 - toHim) + LK.pitch, roll: 0.02 + LK.roll, lookX: lerp(lerp(-0.2, 0.42, toMug), 0.72, toHim) + F.dart[0] * 0.4, lookY: lerp(lerp(0.25, 0.35, toMug), -0.3, toHim) + 0.12 * pull + F.dart[1] * 0.4,
+        fearBrow: 0.28 - 0.1 * sitUp, browIn: 0.35 - 0.1 * sitUp, browUp: 0.1 + 0.08 * toHim, wide: 0.06 + 0.08 * toHim, tear: 0.15, sad: 0.12, press: 0.25 * (1 - nod) * (1 - kw), jaw: 0.02 + 0.03 * nod + 0.07 * kw + 0.012 * sGBr(t, 77), lipQ: 0.2,
         blink: Math.max(hxBlink(t, 507, 3.1), t > 34.33 && t < 34.47 ? Math.sin((t - 34.33) / 0.14 * Math.PI) : 0), still: true });
     const s = lerp(0.8, 0.84, easeInOut(u, 2)), fx = 470 + hh.x, fy = 640 + hh.y + 14 * s * (1 - sitUp);
     const Lt = { x: 0.55, key: '#ffd8aa', amb: '#141a2c', rim: col(mix('#8aa6ff', '#c8d6ff', b)), rimK: 0.8 + 0.5 * b, k: 0.95 };
