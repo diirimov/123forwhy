@@ -350,6 +350,14 @@ shot2(9.5455, 10.4545, (ctx, lt, t) => {
     // her desk behind the glass (the top seen from above, its back edge at her waist), the KVITTO pad, a pen
     ctx.fillStyle = lg(ctx, 0, yDB - 14, 0, glassY, [[0, '#4a2a12'], [0.08, '#7a4824'], [1, '#a0643a']]); ctx.fillRect(0, yDB - 14, W, glassY - yDB + 14);
     ctx.fillStyle = 'rgba(255,220,170,0.35)'; ctx.fillRect(0, yDB - 14, W, 3);
+    // V3 (K): the desk's wood grain, clipped to her desk (before, the counter's grain pass ran 175 px up over her desk
+    // AFTER she was drawn, so her forearms, cuffs and hands showed the wood through them), and the glass's soft
+    // reflections, drawn here UNDER her (on the back office and her desk only, never over her body)
+    const cy0 = glassY + 10 * s;
+    ctx.save(); ctx.beginPath(); ctx.rect(-300, yDB - 14, W + 600, cy0 - 26 - (yDB - 14)); ctx.clip(); ssTexY(ctx, { f: 900, cx: 540, hy: cy0 - 400, X: 0, Y: 1 }, 0, -3, 3, 0.6, 5, 'wood', 0.9, 'overlay', 0.35); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(-300, -300, W + 600, cy0 - 26 + 300); ctx.clip(); ctx.globalCompositeOperation = 'screen';
+    for (const [x0, w0, a] of [[-160, 180, 0.12], [320, 60, 0.07], [880, 220, 0.09]]) { const x = x0 + lt * 60; ctx.fillStyle = lg(ctx, x, 0, x + w0, 0, [[0, 'rgba(255,246,226,0)'], [0.5, `rgba(255,246,226,${a})`], [1, 'rgba(255,246,226,0)']]); ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + w0, 0); ctx.lineTo(x + w0 - 360, cy0); ctx.lineTo(x - 360, cy0); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
     ctx.save(); ctx.translate(fx - 300 * s, glassY - 70 * s); ctx.rotate(-0.08); ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(-86 * s, -36 * s, 180 * s, 96 * s); ctx.fillStyle = '#f4ecd8'; ctx.fillRect(-90 * s, -40 * s, 180 * s, 96 * s); ctx.fillStyle = '#8a2a1a'; ctx.font = `800 ${22 * s}px Inter`; ctx.textAlign = 'left'; ctx.fillText('KVITTO', -78 * s, -14 * s);
     ctx.strokeStyle = 'rgba(60,40,30,0.35)'; ctx.lineWidth = 2; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(-78 * s, (4 + k * 14) * s); ctx.lineTo(78 * s, (4 + k * 14) * s); ctx.stroke(); } ctx.restore();
     ctx.save(); ctx.translate(fx - 140 * s, glassY - 40 * s); ctx.rotate(0.5); ctx.fillStyle = '#1e1e24'; ctx.fillRect(-70 * s, -5 * s, 140 * s, 10 * s); ctx.fillStyle = '#c8a050'; ctx.fillRect(40 * s, -5 * s, 30 * s, 10 * s); ctx.restore();
@@ -357,7 +365,8 @@ shot2(9.5455, 10.4545, (ctx, lt, t) => {
     // the glass's base: the brass rail and the tray recess cut under it; the customer's counter toward the lens
     const cy = glassY + 10 * s;
     ctx.fillStyle = lg(ctx, 0, cy, 0, H, [[0, '#7a4824'], [0.25, '#9a5e2e'], [1, '#5a3418']]); ctx.fillRect(0, cy, W, H - cy);
-    ssTexY(ctx, { f: 900, cx: 540, hy: cy - 400, X: 0, Y: 1 }, 0, -3, 3, 0.6, 4, 'wood', 0.9, 'overlay', 0.35);
+    ctx.save(); ctx.beginPath(); ctx.rect(-300, cy - 26, W + 600, H - cy + 700); ctx.clip();   // V3 (K): the counter only, never over her
+    ssTexY(ctx, { f: 900, cx: 540, hy: cy - 400, X: 0, Y: 1 }, 0, -3, 3, 0.6, 4, 'wood', 0.9, 'overlay', 0.35); ctx.restore();
     ctx.fillStyle = lg(ctx, 0, cy - 26, 0, cy + 20, [[0, '#f8dc90'], [0.45, '#c8963a'], [1, '#5a3a12']]); ctx.fillRect(0, cy - 26, W, 46);
     // the tray: a brass dish sunk in the counter, running under the glass
     const tx = fx - 30 * s, ty = cy + 120 * s;
@@ -385,10 +394,7 @@ shot2(9.5455, 10.4545, (ctx, lt, t) => {
         if (grab >= 0.5) { const a = rot - Math.PI / 2; for (let i = 0; i < 6; i++) ssNote(ctx, cw[0] + Math.cos(a) * 170 - i * 1.5, cw[1] + Math.sin(a) * 170 - i * 3, 1.45 * s, a + 0.15 - 0.1 * taken, SC_DESK, { col: i % 2 ? '#b8c4a0' : '#aebd9a', bend: 0.2 }); }
         cvHand2(ctx, cw[0], cw[1], 0.95, rot, 1, TT_SKIN.p1, SC_DESK, { poseA: 'relaxed', poseB: 'pinch', k: grab, roll: 0.3, pitch: 0.9 - 0.4 * taken });
     }
-    // the glass: a pane over everything behind the rail; long soft reflections drifting
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, cy - 26); ctx.clip(); ctx.globalCompositeOperation = 'screen';
-    for (const [x0, w0, a] of [[-160, 180, 0.12], [320, 60, 0.07], [880, 220, 0.09]]) { const x = x0 + lt * 60; ctx.fillStyle = lg(ctx, x, 0, x + w0, 0, [[0, 'rgba(255,246,226,0)'], [0.5, `rgba(255,246,226,${a})`], [1, 'rgba(255,246,226,0)']]); ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + w0, 0); ctx.lineTo(x + w0 - 360, cy); ctx.lineTo(x - 360, cy); ctx.closePath(); ctx.fill(); }
-    ctx.restore();
+    // (the glass's sheen is drawn under her, with her desk: see above)
     // the window's brass posts and the KASSA 1 sign on the glass
     ctx.fillStyle = lg(ctx, W - 56, 0, W, 0, [[0, '#8a6024'], [0.5, '#f0c878'], [1, '#5a3a12']]); ctx.fillRect(W - 56, 0, 56, cy);
     ctx.fillStyle = lg(ctx, 0, 0, 44, 0, [[0, '#5a3a12'], [0.5, '#f0c878'], [1, '#8a6024']]); ctx.fillRect(0, 0, 44, cy);
