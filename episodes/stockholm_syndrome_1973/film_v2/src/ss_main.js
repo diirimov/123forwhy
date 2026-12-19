@@ -6,7 +6,7 @@
 // ============================================================================
 'use strict';
 let OUT, octx, SCENE, sctx;
-const SS_FLASH = [[3.6364, 0.42, '226,236,255'], [10.9091, 0.5, '255,236,200']];
+const SS_FLASH = [[3.6364, 0.42, '226,236,255'], [10.9091, 0.2, '255,236,200']];   // V2: the shot draws its own muzzle flashes; a lighter white-out
 window.ready = (async () => {
     for (const [n, u] of [['Cinzel', 'assets/fonts/Cinzel-VF.ttf'], ['Inter', 'assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); }
     OUT = document.getElementById('c'); octx = OUT.getContext('2d'); SCENE = mkCanvas(W, H); sctx = SCENE.getContext('2d');

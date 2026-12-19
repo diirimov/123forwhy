@@ -35,7 +35,7 @@ ap.add_argument('--voice-extra', type=float, default=3.0, help='extra LU under t
 ap.add_argument('--voice-end', type=float, default=3.15)
 ap.add_argument('--stop-margin', type=float, default=6.0, help='margin inside the stop window (doors bang)')
 ap.add_argument('--stop', type=float, nargs=2, default=[10.40, 10.66])
-ap.add_argument('--master', type=float, default=0.0, help='overall dB trim before the limiter')
+ap.add_argument('--master', type=float, default=8.0, help='overall dB trim before the limiter')
 ap.add_argument('--report', default=None)
 A = ap.parse_args()
 
@@ -538,11 +538,17 @@ def section_of(src, t):
     return 'hall', 'stone'
 
 
+# balance trims (dB), set by measuring each section's stem against the music (tools: the report's margins)
+SYN_TRIM = {'s_bell': 3.0, 'step': 2.0, 's_stamp': 2.0, 's_typing_run': 3.0}
+SEC_TRIM = {'A': 0.0, 'B': 2.0, 'C': 3.0, 'D': 0.0}
+
+
 def render_event(ev, src):
     ev['_s'] = (ev.get('kind', '') + ' ' + ev.get('desc', '')).lower()
     room, surf = section_of(src, ev['t'])
     pan = float(ev.get('x', ev.get('pan', 0.0)))
-    trim = float(ev.get('g', 0.0))
+    fn0 = route(ev)
+    trim = float(ev.get('g', 0.0)) + SEC_TRIM.get(src, 0.0) + (5.0 if src == 'B' and ev['t'] >= 7.2727 else 0.0) + SYN_TRIM.get(fn0 if isinstance(fn0, str) else fn0.__name__, 0.0)
     fn = route(ev)
     if fn == 'step':
         x, g = s_step(ev, surf)
