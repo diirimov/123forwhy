@@ -57,7 +57,7 @@ function ssVault(ctx, t, C, o = {}) {
       ctx.clip(); ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 1.5; for (let y = 0.3; y < V.H; y += 0.3) { const p = P(V.X0, y, V.ZB), q = P(V.X1, y, V.ZB); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
       ctx.restore();
       // the steel frame round the opening (a thick ring, its depth showing as an inner band lit blue from outside)
-      ctx.save(); ctx.lineWidth = Rf - R; ctx.strokeStyle = lg(ctx, dc[0] - Rf, dc[1] - Rf, dc[0] + Rf, dc[1] + Rf, [[0, col(lightCol('#7a7c84', D.x - 1, D.y + 1, V.ZB))], [0.6, col(lightCol('#5a5c64', D.x, D.y, V.ZB))], [1, col(mix('#5a5c64', SS_BLUE, 0.4 + 0.3 * b))]]);
+      ctx.save(); ctx.lineWidth = Rf - R; ctx.strokeStyle = lg(ctx, dc[0] - Rf, dc[1] - Rf, dc[0] + Rf, dc[1] + Rf, [[0, col(lightCol('#7a7c84', D.x - 1, D.y + 1, V.ZB))], [0.6, col(lightCol('#5a5c64', D.x, D.y, V.ZB))], [1, col(mix('#5a5c64', SS_BLUE, (0.4 + 0.3 * b) * (o.beaconK ?? 1)))]]);
       ctx.beginPath(); ctx.arc(dc[0], dc[1], (R + Rf) / 2, 0, TAU); ctx.stroke();
       ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(dc[0], dc[1], R, 0, TAU); ctx.stroke(); ctx.beginPath(); ctx.arc(dc[0], dc[1], Rf, 0, TAU); ctx.stroke();
       for (let k = 0; k < 24; k++) { const a_ = k / 24 * TAU; ctx.fillStyle = 'rgba(200,210,230,0.35)'; ctx.beginPath(); ctx.arc(dc[0] + Math.cos(a_) * (Rf - (Rf - R) * 0.25), dc[1] + Math.sin(a_) * (Rf - (Rf - R) * 0.25), Math.max(1, (Rf - R) * 0.08), 0, TAU); ctx.fill(); }
@@ -140,7 +140,7 @@ function ssVaultDoor(ctx, t, C, o, b, lightCol) {
         ctx.fillStyle = col(stL); ctx.beginPath(); ctx.arc(Math.cos(a) * 0.42, Math.sin(a) * 0.42, 0.045, 0, TAU); ctx.fill(); }
     ctx.strokeStyle = col(stD); ctx.lineWidth = 0.035; ctx.beginPath(); ctx.arc(0, 0, 0.4, 0, TAU); ctx.stroke();
     // blue light catching the right edge of the face; warm lamp from the right too
-    ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, R * 0.4, 0, R, 0, [[0, col(SS_BLUE, 0)], [1, col(SS_BLUE2, 0.4 * (0.3 + 0.7 * b))]]); ctx.beginPath(); ctx.arc(0, 0, R * 0.985, 0, TAU); ctx.fill();
+    ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, R * 0.4, 0, R, 0, [[0, col(SS_BLUE, 0)], [1, col(SS_BLUE2, 0.4 * (0.3 + 0.7 * b) * (o.beaconK ?? 1))]]); ctx.beginPath(); ctx.arc(0, 0, R * 0.985, 0, TAU); ctx.fill();
     ctx.restore();
 }
 // the caged lamp hanging from the ceiling on its cord (a work lamp the police lowered in): a bare bulb in a wire guard,
