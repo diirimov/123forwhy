@@ -1,0 +1,17 @@
+[
+  {"t": 0.000, "kind": "blanket", "desc": "S01 the ring: Karin starts, the wool blanket rustles on her shoulders", "x": 0.15, "g": -2},
+  {"t": 0.915, "kind": "thump overhead", "desc": "S01 a heavy thump overhead, on the roof above the vault (the police up there)", "x": 0.2},
+  {"t": 0.940, "kind": "cloth", "desc": "S01 Karin freezes to listen, the blanket settles on her", "x": 0.15, "g": -7},
+  {"t": 1.400, "kind": "cloth", "desc": "S01 her head turns toward the gunman, hair and collar brush the blanket", "x": -0.1, "g": -4},
+  {"t": 1.700, "kind": "cloth", "desc": "S01 she looks away, a small shift of the blanket", "x": 0.1, "g": -8},
+  {"t": 2.273, "kind": "cloth", "desc": "S02 the stolen glance: a small shift of her shoulders under the wool", "x": 0.3, "g": -7},
+  {"t": 3.220, "kind": "cloth", "desc": "S02 in the stop: the gunman turns his head to her, his leather jacket shifts", "x": -0.35, "g": -3},
+  {"t": 3.640, "kind": "blanket", "desc": "S03 title hit: all four hostages flinch, blankets rustle", "x": -0.2},
+  {"t": 3.665, "kind": "scuff", "desc": "S03 Sven's shoe scuffs the concrete as his head comes off the deposit boxes", "x": -0.65, "g": -6},
+  {"t": 4.091, "kind": "cloth", "desc": "S03 the gunman snaps his head to the gap in the vault entrance, leather jacket and gun strap shift", "x": 0.15, "g": -2},
+  {"t": 4.320, "kind": "cloth", "desc": "S03 Elin's hand slides up the folded coat toward her face", "x": -0.1, "g": -7},
+  {"t": 4.545, "kind": "blanket", "desc": "S03 Maj tightens her hold on her legs, the blanket rustles", "x": -0.3, "g": -7},
+  {"t": 4.600, "kind": "cloth", "desc": "S03 Elin's head settles on the folded coat, her blanket settles as her shoulder sinks", "x": -0.05, "g": -6},
+  {"t": 4.997, "kind": "cloth", "desc": "S03 the gunman turns back to the room, to Karin: leather jacket", "x": 0.15, "g": -3},
+  {"t": 5.050, "kind": "blanket", "desc": "S03 Karin lowers her eyes and pulls the blanket closer", "x": 0.45, "g": -5}
+]

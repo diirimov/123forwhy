@@ -1,0 +1,56 @@
+[
+ {
+  "t": 52.7273,
+  "kind": "camera_shutter",
+  "desc": "J1 on the cut: a press photographer's flash fires close, left of the lens (focal-plane shutter clack + electronic flash pop; continues I7's last flash)",
+  "x": -0.55
+ },
+ {
+  "t": 52.7273,
+  "kind": "street_ambience",
+  "desc": "J1-J5 Norrmalmstorg after the release: distant traffic, wind across the square, no voices; under the face shots and the memories, faint (52.73-55.91, gone on the stop)",
+  "g": -14
+ },
+ {
+  "t": 52.962,
+  "kind": "camera_shutter",
+  "desc": "J1 a second flash, right of the lens, weaker",
+  "x": 0.7,
+  "g": -5
+ },
+ {
+  "t": 53.7,
+  "kind": "camera_shutter",
+  "desc": "J3 a flash among the photographers behind her (far, out of focus)",
+  "x": -0.2,
+  "g": -13
+ },
+ {
+  "t": 53.862,
+  "kind": "camera_shutter",
+  "desc": "J3 a flash near the lens, just left of centre, as her eyes close",
+  "x": -0.25,
+  "g": -6
+ },
+ {
+  "t": 54.705,
+  "kind": "camera_shutter",
+  "desc": "J5 a last close flash from the right as her wet eyes open",
+  "x": 0.6,
+  "g": -7
+ },
+ {
+  "t": 54.86,
+  "kind": "camera_shutter",
+  "desc": "J5 a far flash in the crowd beyond the barrier",
+  "x": -0.6,
+  "g": -15
+ },
+ {
+  "t": 58.2,
+  "kind": "blanket",
+  "desc": "J7 the dissolve into the vault (S01 at t-60): her eyes open, the wool blanket settles on her shoulders (leads into S01's ring rustle at 0.000)",
+  "x": 0.15,
+  "g": -9
+ }
+]
