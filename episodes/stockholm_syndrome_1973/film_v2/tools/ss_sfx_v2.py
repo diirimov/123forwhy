@@ -356,33 +356,179 @@ def s_generic(ev):
     return [(norm(mx(tick(800, 3000, 0.03, 0.006), 0.4 * thud(0.05, 140, 0.01))), 0.0, -42)]
 
 
-# ---------------------------------------------------------------- routing (kind + desc keywords -> synth)
-RULES = [
-    (r'alarm|bell', s_bell),
-    (r'door.*(rebound|bounce|swing back|settle)|rebound', s_door_rebound),
-    (r'door', s_door),
-    (r'casing|shell', s_casing),
-    (r'shot|round|gun ?fire|fire[sd]?\b|burst|muzzle', s_gun),
-    (r'plaster|dust|debris|ceiling', s_plaster),
-    (r'shard', s_shard),
-    (r'cup|ceramic|porcelain|shatter|saucer|coffee', s_cup),
-    (r'stanchion|post|rope|barrier|clank', s_stanchion),
-    (r'typ(e|ing)|typewriter', s_typing),
-    (r'bag|purse|spill|coin', s_bag),
-    (r'newspaper|paper|note|banknote|document|form|sheet|ledger|riffl|count', s_paper),
-    (r'stamp', s_stamp),
-    (r'phone|handset|receiver|dial', s_phone),
-    (r'\bbus\b|tram|truck', s_bus),
-    (r'car\b|cars|traffic|pass|moped|vehicle|taxi|volvo|saab', s_car),
-    (r'pigeon|bird|wing|flap', s_pigeons),
-    (r'thump|roof|overhead', s_thump),
-    (r'clock', s_clock),
-    (r'lamp|chain', s_lamp),
-    (r'desk|chair|drawer|counter|jolt|knock|table|ledge', s_desk),
-    (r'scuff|shuffle|slip|skid', s_scuff),
-    (r'knee|body|fall|drop|stumbl|sit|duck|crouch|thud|land|collapse|hit the floor', s_body),
-    (r'blanket|cloth|coat|rustl|breath|shoulder|start|flinch|jump|sleeve|shift|move|turn', s_cloth),
+# ---------------------------------------------------------------- more synths for the agents' event vocabulary
+def s_door_shove(ev):     # the push bars hit, the leaves start to swing, air
+    u = np.linspace(0, 1, int(0.3 * SR))
+    return [(norm(mx(tick(700, 2600, 0.04, 0.008), 0.6 * thud(0.06, 160, 0.012))), 0.0, -31),
+            (fade(norm(bp(noise(0.3), 300, 2000)) * u * (1 - u) * 4, 0.01, 0.05), 0.0, -40)]
+
+
+def s_glass(ev):          # the glass shivering in its frame
+    return [(norm(bp(noise(0.4), 1600, 5200) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 27 * tt(0.4)))) * decay(0.4, 0.09)), 0.0, -37)]
+
+
+def s_door_tap(ev):
+    return [(norm(mx(thud(0.1, 90, 0.02, 240), 0.3 * tick(500, 1800, 0.03, 0.008))), 0.0, -37)]
+
+
+def s_casing_air(ev):     # the casing flicked out (a tiny ring in the air)
+    f0 = 4300 + 250 * rng.random()
+    return [(ping([f0, f0 * 1.47], 0.08, 0.02), 0.0, -45)]
+
+
+def s_plaster_burst(ev):  # a round hitting the plaster ceiling: a dull crunch and a puff
+    return [(norm(mx(thud(0.08, 140, 0.015, 600), 0.7 * norm(bp(noise(0.12), 700, 3500) * decay(0.12, 0.025)))), 0.0, -33),
+            (fade(norm(bp(noise(0.4), 1500, 5000)) * np.linspace(1, 0, int(0.4 * SR)) ** 2, 0.01, 0.05), 0.02, -43)]
+
+
+def s_metal(ev):          # gun handling: a metal clack, a sling rattle, leather
+    return [(norm(mx(tick(1500, 5000, 0.02, 0.004), 0.5 * thud(0.03, 260, 0.006))), 0.0, -40),
+            (norm(bp(noise(0.12), 2500, 6000) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 22 * tt(0.12)))) * hann(0.12)), 0.02, -46),
+            (rustle(0.15, 400, 2500, 30, 0.5), 0.0, -45)]
+
+
+def s_coins(ev):
+    out = []
+    for k in range(7):
+        out.append((ping([3800 + 2200 * rng.random(), 6200 + 900 * rng.random()], 0.1, 0.025), 0.03 * k + 0.04 * rng.random(), -42 - 0.6 * k))
+    return out
+
+
+def s_bag_slip(ev):
+    return [(rustle(0.12, 500, 2500, 30, 0.4), 0.0, -43), (norm(tick(1800, 4500, 0.02, 0.004)), 0.03, -45)]
+
+
+def s_rope(ev):           # brass hooks rattling on the posts
+    return [(ping([1650, 2950], 0.12, 0.03), 0.0, -41), (ping([1720, 3100], 0.1, 0.025), 0.05, -43)]
+
+
+def s_post_tip(ev):       # the post's heavy base rocking (a low knock, never a scrape)
+    return [(norm(thud(0.1, 120, 0.02)), 0.0, -38), (ping([620, 1710], 0.2, 0.05), 0.0, -44)]
+
+
+def s_stanchion_small(ev):
+    return [(ping([640, 1750, 3200], 0.3, 0.07), 0.0, -40), (thud(0.05, 150, 0.01), 0.0, -40)]
+
+
+def s_handset(ev):        # bakelite handset hitting the desk
+    big = not re.search(r'bounce|second|settle', ev['_s'])
+    return [(norm(mx(tick(800, 3200, 0.03, 0.006), 0.7 * thud(0.05, 210, 0.01))), 0.0, -34 if big else -40),
+            (ping([2400, 3600], 0.25, 0.05), 0.004, -50)]
+
+
+def s_cord(ev):
+    return [(norm(bp(noise(0.15), 1500, 4000) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 26 * tt(0.15)))) * hann(0.15)), 0.0, -46)]
+
+
+def s_pen(ev):
+    return [(norm(tick(1500, 4500, 0.02, 0.004)), 0.0, -44), (norm(tick(1200, 4000, 0.015, 0.003)), 0.07, -48)]
+
+
+def s_crank(ev):          # adding machine: a ratchet (8 quick ticks) or the spring-back clack
+    if re.search(r'return|back', ev['_s']):
+        return [(norm(mx(tick(900, 3500, 0.025, 0.005), 0.4 * thud(0.03, 240, 0.006))), 0.0, -45)]
+    return [(norm(tick(1200, 4200, 0.012, 0.0025)), 0.018 * k, -48) for k in range(8)]
+
+
+def s_nail(ev):
+    return [(norm(tick(1500, 4500, 0.012, 0.0025)), 0.0, -50)]
+
+
+def s_writing(ev):        # pen or pencil on paper, soft, continuous to 'end'
+    end = ev.get('end')
+    m = re.search(r'(?:to|until|-)\s*(\d+\.\d+)', ev['desc'])
+    if end is None and m: end = float(m.group(1))
+    dur = min(1.6, max(0.3, (end or ev['t'] + 0.8) - ev['t']))
+    x = bp(noise(dur), 2500, 7000) * (0.3 + 0.7 * np.abs(np.sin(2 * np.pi * 5.5 * tt(dur)))) * hann(dur)
+    return [(norm(x), 0.0, -50)]
+
+
+def s_typing_run(ev):     # continuous typing until 'end': soft keys on an irregular 16th grid
+    m = re.search(r'until\s*(\d+\.\d+)', ev['desc']); end = float(ev.get('end', m.group(1) if m else ev['t'] + 1.0))
+    out = []; t = 0.0; k = 0
+    while ev['t'] + t < end - 0.05:
+        out.append((norm(mx(tick(900, 3200, 0.025, 0.004), 0.35 * thud(0.025, 220, 0.005))), t, -48 - 2 * (k % 3 == 2)))
+        t += 0.1136 * (0.5 if (k % 5) in (1, 3) else 1.0); k += 1
+    return out
+
+
+def s_bicycle(ev):        # a freewheel ticking past
+    dur = 0.9; out = []
+    for k in range(int(dur / 0.045)):
+        out.append((norm(tick(2500, 6000, 0.01, 0.002)), k * 0.045, -50 + 6 * np.sin(np.pi * k * 0.045 / dur)))
+    return out
+
+
+def s_cup_rattle(ev):
+    return [(ping([2900, 4300], 0.1, 0.02), 0.0, -40), (ping([3050, 4500], 0.08, 0.02), 0.045, -42), (ping([2950, 4380], 0.07, 0.02), 0.09, -44)]
+
+
+def s_slosh(ev):
+    return [(norm(lp(noise(0.2), 1100) * hann(0.2)), 0.0, -44)]
+
+
+def s_spatter(ev):
+    out = []
+    for k in range(6):
+        out.append((norm(lp(bp(noise(0.03), 300, 2500), 1500) * decay(0.03, 0.006)), 0.05 * k + 0.03 * rng.random(), -45))
+    return out
+
+
+def s_handle(ev):
+    return [(ping([3400 + 300 * k, 5200], 0.06, 0.015), 0.07 * k, -44 - k) for k in range(4)]
+
+
+def s_shards(ev):
+    out = []
+    for k in range(10):
+        out.append((ping([3000 + rng.random() * 3000, 5200 + rng.random() * 2000], 0.1, 0.02), k * 0.04 + rng.random() * 0.03, -40 - k * 0.7))
+    return out
+
+
+def s_skip(ev):
+    return []
+
+
+# ---------------------------------------------------------------- routing: the KIND decides (tokens of the agents'
+# snake_case kinds); the description only refines a few synths and is a word-bounded fallback for unknown kinds
+KIND = [  # (all of these tokens in the kind) -> synth, checked in order
+    (('ambience',), s_skip), (('reverb',), s_skip), (('silence',), s_skip),
+    (('alarm',), s_bell),
+    (('door', 'rebound'), s_door_rebound), (('door', 'tap'), s_door_tap), (('door', 'slam'), s_door),
+    (('door', 'shove'), s_door_shove), (('door',), s_door), (('glass',), s_glass),
+    (('gunshot',), s_gun), (('casing', 'eject'), s_casing_air), (('casing',), s_casing),
+    (('plaster', 'burst'), s_plaster_burst), (('plaster',), s_plaster), (('gun',), s_metal),
+    (('stanchion', 'bounce'), s_stanchion_small), (('stanchion',), s_stanchion), (('post',), s_post_tip), (('rope',), s_rope),
+    (('coins',), s_coins), (('bag', 'slip'), s_bag_slip), (('bag',), s_bag),
+    (('handset',), s_handset), (('cord',), s_cord), (('pen', 'drop'), s_pen),
+    (('pen',), s_writing), (('pencil',), s_writing), (('typewriter',), s_typing_run), (('typing',), s_typing),
+    (('crank',), s_crank), (('nail',), s_nail), (('stamp',), s_stamp),
+    (('cup', 'shatter'), s_cup), (('cup', 'rattle'), s_cup_rattle), (('cup', 'slide'), s_cup_rattle),
+    (('coffee', 'slosh'), s_slosh), (('coffee', 'spatter'), s_spatter), (('coffee', 'splash'), s_slosh),
+    (('shards',), s_shards), (('shard',), s_shard), (('handle',), s_handle), (('cup',), s_cup),
+    (('newspaper',), s_paper), (('paper',), s_paper), (('note',), s_paper), (('notes',), s_paper),
+    (('banknote',), s_paper), (('bundle',), s_paper), (('stack',), s_paper),
+    (('pigeon',), s_pigeons), (('bicycle',), s_bicycle), (('bus',), s_bus), (('car',), s_car),
+    (('thump',), s_thump), (('clock',), s_clock), (('lamp',), s_lamp),
+    (('chair',), s_desk), (('jolt', 'cloth'), s_cloth),
+    (('footstep',), 'step'), (('heel', 'step'), 'step'), (('step',), 'step'),
+    (('scuff',), s_scuff), (('shuffle',), s_scuff), (('skid',), s_scuff), (('scrape',), s_scuff), (('drag',), s_scuff),
+    (('chair',), s_desk), (('desk',), s_desk), (('jolt',), s_body), (('body',), s_body),
+    (('blanket',), s_cloth), (('cloth',), s_cloth),
 ]
+DESC = [  # fallback on the description, word-bounded
+    (r'\bshots?\b|\bgunfire\b', s_gun), (r'\bdoors?\b', s_door), (r'\bpaper|\bnotes?\b', s_paper), (r'\bcup\b', s_cup),
+    (r'\bknee|\bfall|\bdrop', s_body), (r'\brustl|\bsleeve|\bcoat\b|\bjacket\b', s_cloth),
+]
+
+
+def route(ev):
+    toks = set(re.split(r'[_\s\-]+', ev.get('kind', '').lower()))
+    for need, fn in KIND:
+        if all(n in toks for n in need): return fn
+    for pat, fn in DESC:
+        if re.search(pat, ev['_s']): return fn
+    return s_generic
 
 
 def section_of(src, t):
@@ -393,51 +539,51 @@ def section_of(src, t):
 
 
 def render_event(ev, src):
-    s = (ev.get('kind', '') + ' ' + ev.get('desc', '')).lower()
-    ev['_s'] = s
+    ev['_s'] = (ev.get('kind', '') + ' ' + ev.get('desc', '')).lower()
     room, surf = section_of(src, ev['t'])
     pan = float(ev.get('x', ev.get('pan', 0.0)))
     trim = float(ev.get('g', 0.0))
-    if re.search(r'\bstep|foot|footfall|heel|walk|stride|stomp', ev.get('kind', '').lower()) and not re.search(r'door|bag|cup|shot', s):
+    fn = route(ev)
+    if fn == 'step':
         x, g = s_step(ev, surf)
+        if re.search(r'distant|far\b|\(far', ev['_s']): g -= 6
+        if re.search(r'soft', ev['_s']): g -= 3
         place(x, ev['t'], g + trim, pan, room, -8 if room == 'hall' else -12)
+        if re.search(r'brake|skid', ev['_s']):
+            for x2, dt, g2 in s_scuff(ev): place(x2, ev['t'] + dt + 0.03, g2 + trim, pan, room, -10)
         return 'step'
-    for pat, fn in RULES:
-        if re.search(pat, s):
-            r = fn(ev)
-            send = {'hall': -6, 'vault': -12, 'street': -18}[room]
-            if fn is s_gun: send = 0
-            if fn is s_bell: send = -10
-            if isinstance(r, tuple) and r[0] == 'sweep':
-                _, x, p0, p1, g = r
-                steps = 10; n = len(x)
-                for q, pn in enumerate(np.linspace(p0, p1, steps)):
-                    y = np.zeros(n); seg = slice(q * n // steps, (q + 1) * n // steps); y[seg] = x[seg]
-                    place(fade(y, 0.0, 0.0), ev['t'], g + trim, pn, 'street', -20)
-                return fn.__name__
-            for x, dt, g in r:
-                place(x, ev['t'] + dt, g + trim, pan + 0.05 * rng.standard_normal(), room, send)
-            return fn.__name__
-    r = s_generic(ev)
+    r = fn(ev)
+    send = {'hall': -6, 'vault': -12, 'street': -18}[room]
+    if fn is s_gun: send = 0
+    if fn is s_bell: send = -10
+    if re.search(r'distant|far back|muffled|very soft|quiet', ev['_s']): trim -= 5
+    if isinstance(r, tuple) and r[0] == 'sweep':
+        _, x, p0, p1, g = r
+        steps = 10; n = len(x)
+        for q, pn in enumerate(np.linspace(p0, p1, steps)):
+            y = np.zeros(n); seg = slice(q * n // steps, (q + 1) * n // steps); y[seg] = x[seg]
+            place(y, ev['t'] - 0.5 * len(x) / SR, g + trim, pn, 'street', -20)   # the event time is the pass's centre
+        return fn.__name__
     for x, dt, g in r:
-        place(x, ev['t'] + dt, g + trim, pan, room, -10)
-    return 'generic'
+        place(x, ev['t'] + dt, g + trim, pan + 0.05 * rng.standard_normal(), room, send)
+    return fn.__name__
 
 
-# ---------------------------------------------------------------- read the events
+# ---------------------------------------------------------------- read the events (a list, or {"events": [...]})
 events = []
 for f in sorted(glob.glob(os.path.join(A.events, 'events_*.json'))):
     src = os.path.basename(f)[7:-5].upper()
-    for ev in json.load(open(f)):
+    d = json.load(open(f))
+    if isinstance(d, dict): d = d.get('events', [])
+    for ev in d:
         if not isinstance(ev, dict) or 't' not in ev: continue
         if not (0 <= float(ev['t']) < DUR): continue
-        ev = dict(ev); ev['t'] = float(ev['t'])
+        ev = dict(ev); ev['t'] = float(ev['t']); ev.setdefault('desc', '')
         events.append((src, ev))
-# number repeated gunshots so successive rounds step down a little
+# number the gunshots so successive rounds step down a little
 k = 0
 for src, ev in sorted(events, key=lambda e: e[1]['t']):
-    s = (ev.get('kind', '') + ' ' + ev.get('desc', '')).lower()
-    if re.search(r'shot|round|gun ?fire|burst|muzzle', s) and not re.search(r'casing|shell', s):
+    if 'gunshot' in ev.get('kind', '').lower():
         ev['_k'] = k; k += 1
 log = []
 for src, ev in sorted(events, key=lambda e: e[1]['t']):

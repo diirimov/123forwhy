@@ -66,8 +66,14 @@ function ssWalkPlan(C, P, t, o = {}) {
         return { th: phi + al, kn: al + be }; };
     const cyc = kNow * 0.5 * TAU;
     const legs = {};
+    // o.persp (opt-in; true = 1.35, or a number): perspective across the screen. A foot forward of the pelvis (toward the
+    // lens) lands further from the frame's centre line, by (X - Xcam) / Z per metre; the landing chain in ssWalkPose builds
+    // x from rig increments only, so without this term walkers drift toward the centre line (about 20 px a step near the
+    // lens, 70 px over 2 s for a far walker). Given to the rig as a sideways swing of the leg; 1.35 measured to null the drift.
+    const pK = o.persp === true ? 1.35 : (o.persp || 0), P0e = at(dNow), ftx = pK * ((P0e.X - (C.X ?? 0)) / Math.max(0.5, P0e.Z - Z0r)) * Math.cos(by * 1.15);
     for (const sd of [-1, 1]) { const F = feet[sd], q = ik(F.f, h - F.lift - F.rise), fd = clamp(sxv * 0.95 + sd * 0.1, -0.95, 0.95);
-        legs[sd < 0 ? 'L' : 'R'] = { th: q.th, kn: q.kn, ab: 0.03, fa: F.fa, fd: Math.abs(sxv) < 0.15 ? sd * 0.18 : fd }; }
+        const abx = pK ? (L1 * Math.sin(q.th) + L2 * Math.sin(q.th - q.kn)) * ftx / (L1 + 0.6 * L2) : 0;
+        legs[sd < 0 ? 'L' : 'R'] = { th: q.th, kn: q.kn, ab: 0.03 + sd * abx, fa: F.fa, fd: Math.abs(sxv) < 0.15 ? sd * 0.18 : fd }; }
     // weight over the stance foot (smooth through double support), the pelvis twist, the chest counter-rotation
     const stW = (sd) => { const F = feet[sd]; if (!F.planted) return 0; const a = smooth(clamp((t - F.tL) / (ds * 1.2))), b = 1 - smooth(clamp((t - (F.tOff - ds)) / ds)); return Math.min(a, b); };
     const wR = stW(1), wL = stW(-1), weight = (wR - wL) * 0.62;

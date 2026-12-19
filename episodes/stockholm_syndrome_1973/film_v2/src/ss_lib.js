@@ -29,6 +29,7 @@ function cvEyes(x, y, s, P, ex) {
 }
 // catchlights of a given colour (the blue beacon, a window), strength k
 function ssCatch(ctx, eyes, s, c, k, o = {}) {
+    k *= (o.open ?? 1);   // V2: the catchlight goes with the eye (closed lids hide it)
     if (k < 0.01) return;
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     for (const [ex_, ey_] of eyes) { const cx = ex_ + s * (o.dx ?? 5), cy = ey_ - s * (o.dy ?? 6);
