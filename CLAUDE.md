@@ -475,8 +475,11 @@ exactly those, re-render only the affected segments, and keep the previous final
   ```bash
   git fetch origin production && git checkout -b claude/production-update-<id> origin/production
   git checkout <episode-branch> -- PRODUCTION_MEMORY.md CLAUDE.md .claude/skills   # only what changed
-  # optionally archive the new episode: add it to EPISODES/APPROVED in tools/maintenance/build_archive.py, then
-  python3 tools/maintenance/build_archive.py && bash tools/maintenance/reference_sheets.sh
+  # optionally archive the new episode: add it to EPISODES/APPROVED in tools/maintenance/build_archive.py (a branch
+  # made from production needs the 4th field 'episodes/<slug>/', or the whole system is archived again), then
+  python3 tools/maintenance/build_archive.py --only <slug>    # or no flag: rebuild every episode (fetch all branches)
+  bash tools/maintenance/reference_sheets.sh                 # restores every final; for one film run its ffmpeg line
+  # and add the final to FINALS in tools/fetch_asset.sh
   bash setup/verify_env.sh && git add -A && git add -f archive && git commit -m "…" && git push origin HEAD:production
   ```
   If the push to `production` is refused (protected branch or no permission), push the update branch and ask the

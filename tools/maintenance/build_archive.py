@@ -9,14 +9,18 @@ Everything else (final MP4s, stems, alternate mixes, FLACs) is recorded in archi
 with branch, path, git blob sha and size, so tools/fetch_asset.sh can restore it bit-exactly.
 
 Usage:  git fetch --all && python3 tools/maintenance/build_archive.py
+        python3 tools/maintenance/build_archive.py --only <slug>   # refresh one episode, keep the others' records
 Re-running is idempotent. It never writes to any branch other than the working tree.
+
+Episodes made from `production` (since 2026-12-06) carry the whole production system on their branch; for them the
+EPISODES entry has a 4th field, the folder to archive (`episodes/<slug>/`), and only that folder is read.
 """
 import os, subprocess, sys, json, hashlib
 
 ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
 ARCH = os.path.join(ROOT, 'archive')
 
-EPISODES = [  # slug, branch, title
+EPISODES = [  # slug, branch, title[, path prefix for branches made from production]
  ('dancing_plague_1518',  'epic-darwin-hshpai',                  'The Dancing Plague of 1518 (benchmark)'),
  ('possessed_nuns_1632',  'possessed-nuns-soundtrack-gvnd6w',    'The Possessed Nuns, 1632'),
  ('vampire_epidemic_1732','ecstatic-planck-owitsf',              'The Vampire Epidemic, 1732'),
@@ -32,6 +36,7 @@ EPISODES = [  # slug, branch, title
  ('scariest_diseases',    'funny-euler-j4pqk3',                  '3 Scariest Diseases of the Middle Ages'),
  ('medieval_medicine',    'tender-dirac-c5xgik',                 'Medieval Medicine'),
  ('dark_christmas_legends','christmas-dance-anthem-7le5k4',      '3 Dark Christmas Legends'),
+ ('stockholm_syndrome_1973','practical-bohr-emimkx',             'Stockholm Syndrome, 1973', 'episodes/stockholm_syndrome_1973/'),
 ]
 
 # Approved soundtrack masters (the locked music). Kept on the branch in full.
@@ -53,6 +58,7 @@ APPROVED = {
  'funny-euler-j4pqk3': ['music/Craziest_Medieval_Diseases_128BPM_48k24.wav'],
  'tender-dirac-c5xgik': ['music/MEDIEVAL_MEDICINE_V3_MASTER.wav'],
  'christmas-dance-anthem-7le5k4': ['christmas_soundtrack/FINAL_CHRISTMAS_DANCE_MASTER.wav'],
+ 'practical-bohr-emimkx': ['episodes/stockholm_syndrome_1973/music/full/STOCKHOLM_CRIMINAL_DISCO_FINAL.wav'],
 }
 # Recordings the user supplied (irreplaceable): keep every file under these prefixes.
 USER_SUPPLIED_PREFIXES = ['kuru/v2/laughs_src/', 'brazen_bull/samples_original/']
@@ -62,8 +68,8 @@ TEXT_EXT = {'js','mjs','cjs','py','sh','md','json','html','htm','css','csv','txt
 SMALL_LIMIT = 2_000_000
 NEVER_KEEP_EXT = {'mp4','mp3','flac','mov','webm','onnx','bin'}
 
-def ls_tree(branch):
-    out = subprocess.check_output(['git','ls-tree','-r','-l','-z',f'origin/claude/{branch}'], cwd=ROOT)
+def ls_tree(branch, prefix=''):
+    out = subprocess.check_output(['git','ls-tree','-r','-l','-z',f'origin/claude/{branch}'] + (['--', prefix] if prefix else []), cwd=ROOT)
     for rec in out.split(b'\0'):
         if not rec: continue
         meta, path = rec.split(b'\t', 1)
@@ -87,11 +93,22 @@ def classify(branch, path, size):
 def main():
     os.makedirs(ARCH, exist_ok=True)
     index_rows, manifest = [], {}
-    for slug, branch, title in EPISODES:
+    only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
+    if only:   # keep every other episode's records as they are; their branches are not read
+        assert only in [e[0] for e in EPISODES], f'unknown slug {only}'
+        with open(os.path.join(ARCH, 'MANIFEST.json')) as f: old = json.load(f)
+        manifest = {k: v for k, v in old.items() if k != only}
+        with open(os.path.join(ARCH, 'ASSET_INDEX.tsv')) as f:
+            for line in f.read().splitlines()[1:]:
+                r = line.split('\t')
+                if r[0] != only: index_rows.append((r[0], r[1][len('claude/'):], r[2], r[3], r[4], int(r[5]), r[6]))
+    for ep in EPISODES:
+        slug, branch, title = ep[:3]; prefix = ep[3] if len(ep) > 3 else ''
+        if only and slug != only: continue
         head = subprocess.check_output(['git','rev-parse',f'origin/claude/{branch}'], cwd=ROOT, text=True).strip()
         dest = os.path.join(ARCH, 'episodes', slug)
         counts = {}; kept_bytes = 0; files = []
-        for path, sha, size in ls_tree(branch):
+        for path, sha, size in ls_tree(branch, prefix):
             cls = classify(branch, path, size)
             counts[cls] = counts.get(cls, 0) + 1
             if cls == 'index':
@@ -104,10 +121,11 @@ def main():
                 with open(out, 'wb') as f: f.write(data)
             kept_bytes += size
             files.append({'path': path, 'blob': sha, 'size': size, 'class': cls})
-        manifest[slug] = {'title': title, 'branch': f'claude/{branch}', 'commit': head,
+        manifest[slug] = {'title': title, 'branch': f'claude/{branch}', 'commit': head, **({'path_prefix': prefix} if prefix else {}),
                           'counts': counts, 'kept_bytes': kept_bytes,
                           'approved_masters': APPROVED.get(branch, []), 'files': files}
         print(f'{slug:26s} kept {sum(v for k,v in counts.items() if k!="index"):4d} files {kept_bytes/1e6:7.1f} MB | indexed {counts.get("index",0):3d}')
+    manifest = {e[0]: manifest[e[0]] for e in EPISODES if e[0] in manifest}   # the EPISODES order
     with open(os.path.join(ARCH, 'MANIFEST.json'), 'w') as f:
         json.dump(manifest, f, indent=1)
     with open(os.path.join(ARCH, 'ASSET_INDEX.tsv'), 'w') as f:
