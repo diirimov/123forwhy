@@ -24,7 +24,7 @@
 // ============================================================================
 'use strict';
 ssSection(15.0, 21.8182, 'E');
-const SE_T = { a: 15.0, b: 16.3636, c: 17.7273, e: 19.5455, f: 20.9091, g: 21.3636, h: 21.8182 };
+const SE_T = { a: 15.0, b: 16.3636, c: 17.7273, d: 18.6364, e: 19.5455, f: 20.9091, g: 21.3636, h: 21.8182 };
 const SE_BR = [16.3636, 16.7144, 17.0456, 17.2727, 17.6235, 17.9544, 20.0];   // the brass stabs (the demands)
 
 // ---------------------------------------------------------------- helpers
@@ -38,9 +38,11 @@ function sESkirt(ctx, Q, P, fo, Lt, c0, o = {}) {
     // folds, a turned hem; o.avoid: [[elbow, wrist, r]] capsules (screen px) kept clear for an arm hanging over it
     const S = cvFig2Solve(P, fo), s = Q.s, M = p => [Q.F.x + p[0] * s, Q.F.y - S.low * s + p[1] * s], L = S.legs[-1], R = S.legs[1], lx = Lt.x ?? 0.5;
     const c = Math.cos(clamp(fo.bodyYaw ?? 0, -0.6, 0.6) * 0.9), hc = (L.H[0] + R.H[0]) / 2, kc = (L.K[0] + R.K[0]) / 2, yH = (L.H[1] + R.H[1]) / 2, yK = (L.K[1] + R.K[1]) / 2 + (o.drop ?? 70);
-    const wT = 246 * c + 6, wK = Math.max(wT * 0.92, (R.K[0] - L.K[0]) / 2 + 80), yT = yH - (o.top ?? 45);
-    const tL = M([hc - wT, yT]), tR = M([hc + wT, yT]), bL = M([hc - wT - 12, yT + 120]), bR = M([hc + wT + 12, yT + 120]), kL = M([kc - wK, yK]), kR = M([kc + wK, yK - 6]), mid = M([kc, yK + 18]);
-    const outline = () => { ctx.beginPath(); ctx.moveTo(tL[0], tL[1]); ctx.quadraticCurveTo((tL[0] + tR[0]) / 2, tL[1] + 6 * s, tR[0], tR[1]); ctx.bezierCurveTo(bR[0], bR[1], kR[0] + 6 * s, (bR[1] + kR[1]) / 2, kR[0], kR[1]); ctx.quadraticCurveTo(mid[0], mid[1], kL[0], kL[1]); ctx.bezierCurveTo(kL[0] - 6 * s, (bL[1] + kL[1]) / 2, bL[0], bL[1], tL[0], tL[1]); ctx.closePath(); };
+    // tucked (blouse70: the skirt rises to the waistband over the torso's own skirt top) or under a cardigan's hem
+    const tuck = P.top === 'blouse70', yT = yH - (o.top ?? (tuck ? 318 : 45)), wT = (tuck ? 206 : 240) * c, wHp = 252 * c, yHp = yH - 80;
+    const wK = Math.max(222 * c, (R.K[0] - L.K[0]) / 2 + 78);
+    const tL = M([hc - wT, yT]), tR = M([hc + wT, yT]), bL = M([hc - wHp - 8, yHp]), bR = M([hc + wHp + 8, yHp]), kL = M([kc - wK, yK]), kR = M([kc + wK, yK - 6]), mid = M([kc, yK + 18]);
+    const outline = () => { ctx.beginPath(); ctx.moveTo(tL[0], tL[1]); ctx.quadraticCurveTo((tL[0] + tR[0]) / 2, tL[1] + 6 * s, tR[0], tR[1]); ctx.quadraticCurveTo(bR[0] + 4 * s, (tR[1] + bR[1]) / 2, bR[0], bR[1]); ctx.quadraticCurveTo(bR[0] + 2 * s, (bR[1] + kR[1]) / 2, kR[0], kR[1]); ctx.quadraticCurveTo(mid[0], mid[1], kL[0], kL[1]); ctx.quadraticCurveTo(bL[0] - 2 * s, (bL[1] + kL[1]) / 2, bL[0], bL[1]); ctx.quadraticCurveTo(bL[0] - 4 * s, (tL[1] + bL[1]) / 2, tL[0], tL[1]); ctx.closePath(); };
     ctx.save();
     if (o.avoid && o.avoid.length) { ctx.beginPath(); ctx.rect(-4000, -4000, 9000, 9000); for (const [A, B, r] of o.avoid) { const dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * r, ny = dx / l * r; ctx.moveTo(A[0] + nx, A[1] + ny); ctx.lineTo(B[0] + nx, B[1] + ny); ctx.arc(B[0], B[1], r, Math.atan2(ny, nx), Math.atan2(ny, nx) - Math.PI, true); ctx.lineTo(A[0] - nx, A[1] - ny); ctx.arc(A[0], A[1], r, Math.atan2(-ny, -nx), Math.atan2(-ny, -nx) - Math.PI, true); ctx.closePath(); } ctx.clip('evenodd'); }
     // a soft shadow the hem throws on the legs
@@ -51,14 +53,16 @@ function sESkirt(ctx, Q, P, fo, Lt, c0, o = {}) {
     ctx.save(); ctx.clip();
     // under the seat and toward the hem a little darker (the cloth turns under the knees)
     ctx.fillStyle = lg(ctx, 0, tL[1], 0, mid[1], [[0, 'rgba(0,0,0,0.12)'], [0.25, 'rgba(0,0,0,0)'], [0.85, 'rgba(0,0,0,0.06)'], [1, 'rgba(0,0,0,0.2)']]); ctx.fillRect(kL[0] - 200 * s, tL[1] - 10, Math.abs(kR[0] - kL[0]) + 400 * s, mid[1] - tL[1] + 40);
+    if (tuck) { ctx.fillStyle = col(_dk(c0, 0.3)); ctx.beginPath(); ctx.moveTo(tL[0], tL[1]); ctx.quadraticCurveTo((tL[0] + tR[0]) / 2, tL[1] + 6 * s, tR[0], tR[1]); const e1 = M([hc + wT + 2, yT + 34]), e0 = M([hc - wT - 2, yT + 34]); ctx.lineTo(e1[0], e1[1]); ctx.quadraticCurveTo((e0[0] + e1[0]) / 2, e1[1] + 6 * s, e0[0], e0[1]); ctx.closePath(); ctx.fill();
+        const bk = M([hc + wT * 0.55, yT + 17]); ctx.fillStyle = '#c8a050'; ctx.fillRect(bk[0] - 7 * s, bk[1] - 8 * s, 14 * s, 16 * s); }
     // the side seams, near the silhouette, following it
     ctx.lineWidth = Math.max(1, 3.2 * s); ctx.strokeStyle = col(_dk(c0, 0.5), 0.55);
-    for (const sd of [-1, 1]) { const a = M([hc + sd * (wT - 22), yT + 10]), b = M([hc + sd * (wT - 10), yT + 130]), e = M([kc + sd * (wK - 20), yK - 4]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(b[0], b[1], e[0], e[1]); ctx.stroke(); }
+    for (const sd of [-1, 1]) { const a = M([hc + sd * (wT - 20), yT + 36]), b = M([hc + sd * (wHp - 6), yHp]), e = M([kc + sd * (wK - 20), yK - 4]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(b[0], b[1], e[0], e[1]); ctx.stroke(); }
     // two soft folds from the hips, and the front darts
     ctx.lineWidth = Math.max(1, 5 * s); ctx.strokeStyle = col(_dk(c0, 0.35), 0.35);
-    for (const u of [-0.32, 0.3]) { const a = M([hc + u * wT, yT + 120]), b = M([kc + u * wK * 1.15, yK - 10]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo((a[0] + b[0]) / 2 + 6 * s, (a[1] + b[1]) / 2, b[0], b[1]); ctx.stroke(); }
+    for (const u of [-0.32, 0.3]) { const a = M([hc + u * wHp, yHp]), b = M([kc + u * wK * 1.15, yK - 10]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo((a[0] + b[0]) / 2 + 6 * s, (a[1] + b[1]) / 2, b[0], b[1]); ctx.stroke(); }
     ctx.lineWidth = Math.max(1, 2.5 * s); ctx.strokeStyle = col(_dk(c0, 0.45), 0.4);
-    for (const u of [-0.45, 0.45]) { const a = M([hc + u * wT, yT]), b = M([hc + u * wT * 0.95, yT + 90]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    for (const u of [-0.45, 0.45]) { const a = M([hc + u * wT, yT + 34]), b = M([hc + u * wT * 0.97, yT + 130]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
     // the turned hem: a band just above the edge, a light catch on its fold
     ctx.lineWidth = Math.max(1, 2.5 * s); ctx.strokeStyle = col(_dk(c0, 0.4), 0.5); { const a = M([kc - wK + 6, yK - 26]), b = M([kc + wK - 6, yK - 32]), m = M([kc, yK - 8]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(m[0], m[1], b[0], b[1]); ctx.stroke(); }
     ctx.restore();
@@ -208,23 +212,129 @@ function sESpill(ctx, C, k = 1) {
     const V = SS_HALL, D = V.door, q = [ssHP(C, D.x - D.w / 2, 0, V.Z1), ssHP(C, D.x + D.w / 2, 0, V.Z1), ssHP(C, D.x + D.w * 0.85, 0, V.Z1 - 5), ssHP(C, D.x - D.w * 0.85, 0, V.Z1 - 5)];
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(8px)'; ctx.fillStyle = lg(ctx, 0, q[0][1], 0, q[2][1], [[0, `rgba(255,232,190,${0.45 * k})`], [1, 'rgba(255,232,190,0)']]); ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore();
 }
-shot2(SE_T.c, SE_T.e, (ctx, lt, t) => {
-    const hh = ssHand(t, 3, 171), push = easeInOut(clamp(lt / 1.818), 1.6), Lt = SS_LT_DAY;
-    const C = { f: 1000, cx: 540 + hh.x, hy: 1240 + hh.y - 60 * push, X: -0.1 + 0.05 * push, Y: 0.42 + 0.15 * push, Z0: 15.1 - 0.75 * push };
+// ---------------------------------------------------------------- the bank's entrance, as it was built
+// A vestibule entrance: the inner pair of glass doors in the far wall (bronze frames, a straight head at 2.2 m and a
+// reeded-glass transom over it), a 1.4 m vestibule (teak-panelled sides, a coir mat), the outer pair at the street.
+// Both pairs stand wide open OUTWARD (the police propped them), so their leaves lie along the vestibule's sides and
+// against the outer jambs; through the outer doors the square. o.behind(ctx) draws figures out on the pavement (clipped
+// to the outer opening). Swapped in for ssHallDoors while ssHall draws (as sDHall does).
+const SE_VD = 1.4, SE_DH = 2.2;
+function sEBronze(ctx, q, s, hi = 0.5) { ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); const a = q[0], b = q[2];
+    ctx.fillStyle = lg(ctx, a[0], a[1], b[0], b[1], [[0, '#3e2610'], [0.35, col(mix('#6a4420', '#e0b060', hi))], [0.6, '#5a3a1a'], [1, '#2e1c0c']]); ctx.fill(); ctx.strokeStyle = 'rgba(24,12,4,0.8)'; ctx.lineWidth = Math.max(1, s * 0.012); ctx.stroke(); }
+function sELeaf(ctx, C, hx, sd, Z0_, ang, w, h, s, light) {
+    // a glass door leaf in a bronze frame, hinged at (hx, Z0_), swung outward (+Z) by ang; sd -1 hinge on the left
+    const pt = (u, y) => ssHP(C, hx - sd * u * Math.cos(ang), y, Z0_ + u * Math.sin(ang)), q = [pt(0, 0), pt(0, h), pt(w, h), pt(w, 0)];
+    ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
+    ctx.fillStyle = lg(ctx, q[0][0], q[1][1], q[2][0], q[0][1], [[0, `rgba(70,86,90,${0.45 + 0.2 * light})`], [0.5, `rgba(150,172,176,${0.3 + 0.25 * light})`], [1, `rgba(52,64,66,${0.5})`]]); ctx.fill();
+    ctx.save(); ctx.clip(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, q[0][0], q[1][1], q[2][0], q[0][1], [[0, 'rgba(255,255,255,0)'], [0.4, `rgba(255,250,235,${0.35 * light})`], [0.52, 'rgba(255,255,255,0)']]); ctx.fillRect(Math.min(q[0][0], q[2][0]) - 40, Math.min(q[1][1], q[2][1]) - 40, Math.abs(q[2][0] - q[0][0]) + 80, Math.abs(q[0][1] - q[1][1]) + 200); ctx.restore();
+    // the frame: stiles, rails, a bronze kick plate, the push bar
+    const bar = (u0, y0, u1, y1, wd) => { const a = pt(u0, y0), b = pt(u1, y1); ctx.strokeStyle = '#4a2e14'; ctx.lineWidth = Math.max(2, s * wd); ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.strokeStyle = 'rgba(232,192,112,0.5)'; ctx.lineWidth = Math.max(1, s * wd * 0.25); ctx.stroke(); };
+    bar(0.03, 0, 0.03, h, 0.07); bar(w - 0.03, 0, w - 0.03, h, 0.07); bar(0, h - 0.04, w, h - 0.04, 0.08); bar(0, 0.12, w, 0.12, 0.24);
+    { const a = pt(0.14, 1.02), b = pt(w - 0.14, 1.02); ctx.strokeStyle = '#d8b060'; ctx.lineWidth = Math.max(2, s * 0.045); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+}
+function sEDoors(ctx, t, C, o = {}) {
+    const V = SS_HALL, D = V.door, Z = V.Z1, Z2 = Z + SE_VD, z0 = C.Z0 || 0, P = (X, Y, ZZ = Z) => ssHP(C, X, Y, ZZ), s = C.f / (Z - z0), s2 = C.f / (Z2 - z0), hd = SE_DH;
+    ssHQ(ctx, C, [[V.X0, 0, Z], [V.X1, 0, Z], [V.X1, V.H, Z], [V.X0, V.H, Z]]); ctx.fillStyle = '#b8a688'; ctx.fill();
+    ssTexZ(ctx, { f: C.f, cx: C.cx, hy: C.hy, X: C.X, Y: C.Y }, Z - z0, V.X0, V.X1, 0, V.H, 'stone', 2.2, 'overlay', 0.5);
+    // a teak dado either side of the doors, and the skirting
+    ssHQ(ctx, C, [[V.X0, 0, Z], [V.X1, 0, Z], [V.X1, 0.95, Z], [V.X0, 0.95, Z]]); { const a = P(0, 0.95), b = P(0, 0); ctx.fillStyle = lg(ctx, 0, a[1], 0, b[1], [[0, '#7a4a28'], [1, '#4a2c18']]); ctx.fill(); }
+    ssTexZ(ctx, { f: C.f, cx: C.cx, hy: C.hy, X: C.X, Y: C.Y }, Z - z0, V.X0, V.X1, 0, 0.95, 'wood', 1.0, 'overlay', 0.5);
+    { const a = P(V.X0, 0.97), b = P(V.X1, 0.97); ctx.strokeStyle = '#3a2010'; ctx.lineWidth = Math.max(2, s * 0.04); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    // the bank's brass letters over the doors
+    { const a = P(D.x, 3.45); ctx.save(); ctx.font = `800 ${Math.round(Math.min(s * 0.36, 110))}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(40,24,10,0.45)'; ctx.fillText('KREDITBANKEN', a[0] + s * 0.02, a[1] + s * 0.025);
+      ctx.fillStyle = lg(ctx, 0, a[1] - s * 0.18, 0, a[1] + s * 0.18, [[0, '#fff0b8'], [0.5, '#c8963a'], [1, '#7a5420']]); ctx.fillText('KREDITBANKEN', a[0], a[1]); ctx.restore(); }
+    // signage on the far wall: a savings poster (left), the brass opening-hours plate and a wall clock (right)
+    { const a = P(-3.25, 2.35), b = P(-2.1, 1.15); ctx.fillStyle = '#3a2412'; ctx.fillRect(a[0] - s * 0.04, a[1] - s * 0.04, b[0] - a[0] + s * 0.08, b[1] - a[1] + s * 0.08); ctx.fillStyle = '#e0a83c'; ctx.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+      ctx.fillStyle = '#b84a22'; ctx.beginPath(); ctx.arc((a[0] + b[0]) / 2, a[1] + (b[1] - a[1]) * 0.42, s * 0.3, 0, TAU); ctx.fill(); ctx.fillStyle = '#f4e4c0'; ctx.beginPath(); ctx.arc((a[0] + b[0]) / 2, a[1] + (b[1] - a[1]) * 0.42, s * 0.13, 0, TAU); ctx.fill();
+      ctx.save(); ctx.font = `800 ${Math.round(s * 0.2)}px Inter`; ctx.textAlign = 'center'; ctx.fillStyle = '#3a1e10'; ctx.fillText('SPARA', (a[0] + b[0]) / 2, b[1] - s * 0.12); ctx.restore(); }
+    { const a = P(1.55, 1.75), b = P(2.15, 1.3); ctx.fillStyle = lg(ctx, a[0], a[1], b[0], b[1], [[0, '#e8c070'], [0.5, '#b08038'], [1, '#7a5420']]); ctx.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); ctx.strokeStyle = 'rgba(60,36,10,0.7)'; ctx.lineWidth = Math.max(1, s * 0.012);
+      for (let k = 0; k < 5; k++) { const y = lerp(a[1], b[1], 0.2 + k * 0.15), w = k === 0 ? 0.7 : 0.5 + 0.3 * ((k * 37) % 5) / 5; ctx.beginPath(); ctx.moveTo(a[0] + (b[0] - a[0]) * 0.12, y); ctx.lineTo(a[0] + (b[0] - a[0]) * (0.12 + 0.76 * w), y); ctx.stroke(); } }
+    { const p = P(2.6, 3.1), r = s * 0.3; ssClock(ctx, p[0], p[1], r, 15.3 + (t - 15) / 3600, { x: -0.5 }, { sec: t * 1.0 }); }
+    // the doorway: the vestibule beyond the inner doors
+    const x0 = D.x - D.w / 2, x1 = D.x + D.w / 2, A = P(x0, hd), B = P(x1, 0), ox0 = x0 + 0.1, ox1 = x1 - 0.1, oh = hd - 0.08, A2 = P(ox0, oh, Z2), B2 = P(ox1, 0, Z2);
+    ctx.save(); ctx.beginPath(); ctx.rect(A[0], A[1], B[0] - A[0], B[1] - A[1]); ctx.clip();
+    // its far wall (the outer frame's surround), soffit, side panels and floor
+    ssHQ(ctx, C, [[x0, 0, Z2], [x1, 0, Z2], [x1, hd, Z2], [x0, hd, Z2]]); ctx.fillStyle = '#5a3a20'; ctx.fill();
+    ssHQ(ctx, C, [[x0, hd, Z], [x1, hd, Z], [x1, hd, Z2], [x0, hd, Z2]]); ctx.fillStyle = '#8a7660'; ctx.fill();
+    for (const [xx, sd] of [[x0, -1], [x1, 1]]) { ssHQ(ctx, C, [[xx, 0, Z], [xx, hd, Z], [xx, hd, Z2], [xx, 0, Z2]]); const a = P(xx, 1, Z), b = P(xx, 1, Z2); ctx.fillStyle = lg(ctx, a[0], 0, b[0], 0, [[0, '#4a2c16'], [1, sd < 0 ? '#8a5a30' : '#6a4222']]); ctx.fill();
+        ctx.strokeStyle = 'rgba(30,16,6,0.6)'; ctx.lineWidth = Math.max(1, s * 0.012); for (const zz of [Z + 0.45, Z + 0.9]) { const p = P(xx, 0, zz), q = P(xx, hd, zz); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } }
+    ssHQ(ctx, C, [[x0, 0, Z], [x1, 0, Z], [x1, 0, Z2], [x0, 0, Z2]]); { const a = P(0, 0, Z), b = P(0, 0, Z2); ctx.fillStyle = lg(ctx, 0, a[1], 0, b[1], [[0, '#4a3826'], [1, '#8a7050']]); ctx.fill(); }
+    ssHQ(ctx, C, [[x0 + 0.15, 0.001, Z + 0.15], [x1 - 0.15, 0.001, Z + 0.15], [x1 - 0.15, 0.001, Z2 - 0.15], [x0 + 0.15, 0.001, Z2 - 0.15]]); ctx.fillStyle = 'rgba(60,40,22,0.75)'; ctx.fill();   // the coir mat
+    // the street through the outer doors, and whoever stands out there
+    ctx.save(); ctx.beginPath(); ctx.rect(A2[0], A2[1], B2[0] - A2[0], B2[1] - A2[1]); ctx.clip();
+    ctx.fillStyle = lg(ctx, 0, A2[1], 0, B2[1], [[0, '#fff8ea'], [1, '#c8b08c']]); ctx.fillRect(A2[0], A2[1], B2[0] - A2[0], B2[1] - A2[1]);
+    ssStreetView(ctx, A2, B2, s2, t, C);
+    if (o.behind) o.behind(ctx);
+    for (const sd of [-1, 1]) sELeaf(ctx, C, sd < 0 ? ox0 : ox1, sd, Z2, 1.38, (ox1 - ox0) / 2, oh - 0.02, s2, 1);
+    ctx.restore();
+    { const q = (X, Y) => P(X, Y, Z2); sEBronze(ctx, [q(ox0 - 0.07, 0), q(ox0 - 0.07, oh + 0.07), q(ox0, oh + 0.07), q(ox0, 0)], s2); sEBronze(ctx, [q(ox1, 0), q(ox1, oh + 0.07), q(ox1 + 0.07, oh + 0.07), q(ox1 + 0.07, 0)], s2); sEBronze(ctx, [q(ox0 - 0.07, oh + 0.07), q(ox0 - 0.07, oh), q(ox1 + 0.07, oh), q(ox1 + 0.07, oh + 0.07)], s2, 0.7); }
+    // daylight on the vestibule floor
+    { const a = P(ox0, 0, Z2), b = P(ox1, 0, Z2), c = P(x1, 0, Z + 0.1), d = P(x0, 0, Z + 0.1); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = `blur(${Math.max(4, s * 0.1).toFixed(1)}px)`; ctx.fillStyle = lg(ctx, 0, a[1], 0, d[1], [[0, 'rgba(255,236,200,0.5)'], [1, 'rgba(255,236,200,0.08)']]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    // the inner leaves, swung out against the vestibule's sides
+    for (const sd of [-1, 1]) sELeaf(ctx, C, sd < 0 ? x0 : x1, sd, Z, 1.36, D.w / 2 - 0.04, hd - 0.02, s, 0.7);
+    ctx.restore();
+    // the bloom of the bright street
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = `blur(${Math.max(6, s * 0.22).toFixed(1)}px)`; ctx.fillStyle = 'rgba(255,240,210,0.28)'; ctx.fillRect(A2[0], A2[1], B2[0] - A2[0], B2[1] - A2[1]); ctx.restore();
+    // the transom over the head: amber reeded glass in three lites, lit from the vestibule
+    { const a = P(x0, D.h), b = P(x1, hd); ctx.fillStyle = lg(ctx, 0, a[1], 0, b[1], [[0, '#d8b880'], [1, '#f0d8a8']]); ctx.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+      ctx.strokeStyle = 'rgba(120,80,40,0.22)'; ctx.lineWidth = Math.max(1, s * 0.01); for (let k = 0; k <= 40; k++) { const x = lerp(a[0], b[0], k / 40); ctx.beginPath(); ctx.moveTo(x, a[1]); ctx.lineTo(x, b[1]); ctx.stroke(); }
+      for (const u of [1 / 3, 2 / 3]) { const X = lerp(x0, x1, u); sEBronze(ctx, [P(X - 0.03, hd), P(X - 0.03, D.h), P(X + 0.03, D.h), P(X + 0.03, hd)], s); } }
+    // the inner frame: jambs, the head (a straight bronze transom bar), the lintel
+    sEBronze(ctx, [P(x0 - 0.09, 0), P(x0 - 0.09, D.h + 0.09), P(x0, D.h + 0.09), P(x0, 0)], s); sEBronze(ctx, [P(x1, 0), P(x1, D.h + 0.09), P(x1 + 0.09, D.h + 0.09), P(x1 + 0.09, 0)], s);
+    sEBronze(ctx, [P(x0 - 0.09, hd + 0.09), P(x0 - 0.09, hd - 0.02), P(x1 + 0.09, hd - 0.02), P(x1 + 0.09, hd + 0.09)], s, 0.75);
+    sEBronze(ctx, [P(x0 - 0.09, D.h + 0.09), P(x0 - 0.09, D.h), P(x1 + 0.09, D.h), P(x1 + 0.09, D.h + 0.09)], s, 0.6);
+}
+function sEHall(ctx, t, C, o = {}) { const orig = ssHallDoors; ssHallDoors = sEDoors; try { ssHall(ctx, t, C, o); } finally { ssHallDoors = orig; } }
+// the partner's walk in (one plan for both shots: through the outer doors on the kick, the vestibule, into the hall),
+// and his face: he looks the hall over (18.15), finds them by the counter (19.07, screen right), a nod to his friend (19.3)
+const SE_PW = { X0: -0.15, Z0: 21.25, t0: 17.7273, v: 1.25, head: 0.1 };
+function sEPartnerAt(t) { const d = SE_PW.v * Math.max(0, t - SE_PW.t0); return [SE_PW.X0 + d * Math.sin(SE_PW.head), SE_PW.Z0 - d * Math.cos(SE_PW.head)]; }
+function sEPartnerWalk(ctx, C, t, Lt) {
+    const look = smooth(span(t, 18.15, 18.3)), find = smooth(span(t, 19.07, 19.17)), nod = t > 19.28 ? Math.sin(Math.PI * clamp((t - 19.28) / 0.22)) : 0;
+    const P = ssV3Cast('partner', t);
+    return ssWalk(ctx, C, P, Lt, t, { X0: SE_PW.X0, Z0: SE_PW.Z0, t0: SE_PW.t0, v: SE_PW.v, head: SE_PW.head, persp: true, armK: 1.05, lift: 0.07, shadow: 0.45,
+        // hands hang palm to the thigh, fingers curled in (the default palm-forward 'relaxed' reads as a splayed fan this close)
+        arms: W => { for (const k of ['L', 'R']) { const sd = k === 'L' ? -1 : 1; W.fo.arms[k].handFn = (c, q) => { cvHand2(c, q.wx - q.fwdx * 9, q.wy - q.fwdy * 9, 1, Math.atan2(q.fwdy, q.fwdx) + Math.PI / 2, sd, P.skin, Lt, { pose: 'relaxed', roll: -1.1, size: 0.86 }); return null; }; } return {}; },
+        ex: { yaw: lerp(lerp(-0.42 + 0.22 * smooth(span(t, 17.75, 18.05)), 0.12, look), 0.42, find), lookX: lerp(lerp(-0.6, 0.2, look), 0.8, find), lookY: 0.05, pitch: 0.13 * nod, browDown: 0.35 + 0.25 * find, squint: 0.2 * find, press: 0.25 + 0.15 * nod, browAsym: 0.25, blink: hxBlink(t, 351, 3.3) * (1 - find) } });
+}
+// the two constables who brought him: one stops on the pavement just outside the outer doors, one further back by the car
+function sECops(C, t, LtS) { return c => { sECop(c, C, -0.75, 23.6, SE_COP2, LtS, t, { yaw: 0.2 }); sECop(c, C, 0.55, 21.75, SE_COP, LtS, t, { yaw: -0.2, ex: { lookX: -0.5, yaw: -0.25 } }); }; }
+
+// ---------------------------------------------------------------- E3a · the friend arrives (17.727 – 18.636)
+// From the customers' side, along the counter (KASSA screens receding on the right, foreground): the far wall, the
+// vestibule doors propped open, the square bright beyond; he steps in through the outer doors on the kick, a constable
+// stopping on the pavement behind him. A slow push.
+shot2(SE_T.c, SE_T.d, (ctx, lt, t) => {
+    const hh = ssHand(t, 3, 171), push = easeInOut(clamp(lt / 0.909), 1.5), Lt = SS_LT_DAY;
+    const C = { f: 1400, cx: 540 + hh.x, hy: 1060 + hh.y, X: 1.0 - 0.04 * push, Y: 1.0, Z0: 10.5 + 0.5 * push };
     const LtS = { x: 0.2, key: '#fff4e0', amb: '#8a7a70', rim: '#fff0cc', rimK: 1.2, k: 1 };
-    // the street through the open doors, the police outside (clipped to the opening: the wall hides the rest)
-    const behind = c => { const V = SS_HALL, D = V.door, A = ssHP(C, D.x - D.w / 2, D.h, V.Z1), B = ssHP(C, D.x + D.w / 2, 0, V.Z1); c.save(); c.beginPath(); c.rect(A[0], A[1], B[0] - A[0], B[1] - A[1]); c.clip();
-        sECop(c, C, -1.0, 23.8, SE_COP2, LtS, t, { yaw: 0.25 });
-        sECop(c, C, 0.42, 20.05, SE_COP, LtS, t, { yaw: -0.25, ex: { lookX: -0.6, yaw: -0.3 } }); c.restore(); };
-    sDHall(ctx, t, C, { doorOpen: 1, sun: 0.9, behind });
-    sESpill(ctx, C);
-    const LtP = { x: -0.45, key: '#fff0dc', amb: '#5a4a40', rim: '#fff2d0', rimK: 1.6, k: 0.98 }, look = smooth(span(t, 18.15, 18.3)), find = smooth(span(t, 19.07, 19.17)), nod = t > 19.28 ? Math.sin(Math.PI * clamp((t - 19.28) / 0.22)) : 0;
-    ssWalk(ctx, C, ssV3Cast('partner', t), LtP, t, { X0: -0.1, Z0: 18.95, t0: SE_T.c, v: 1.3, head: 0.04, persp: true, armK: 0.75, lift: 0.07, shadow: 0.45,
-        ex: { yaw: lerp(lerp(-0.45 + 0.25 * smooth(span(t, 17.75, 18.05)), 0.15, look), 0.45, find), lookX: lerp(lerp(-0.6, 0.2, look), 0.8, find), lookY: 0.05, pitch: 0.12 * nod, browDown: 0.35 + 0.25 * find, squint: 0.25 * find, press: 0.25, browAsym: 0.25, blink: hxBlink(t, 351, 3.3) * (1 - find) } });
+    sEHall(ctx, t, C, { doorOpen: 0, sun: 0.9, behind: sECops(C, t, LtS) });
+    sESpill(ctx, C, 0.7);
+    // two of the opal pendants over the customers' side (the hall's own row hangs further left, out of the frame)
+    for (const [X, Z] of [[0.4, 14.6], [1.55, 13.4]]) { const top = ssHP(C, X, SS_HALL.H, Z), sc = C.f / (Z - C.Z0); ssPendant(ctx, top[0], top[1], sc * 1.15, sc * 0.2, 0.01 * Math.sin(t * 1.3 + X), { x: 0.3 }, { on: 0.9 }); }
+    // what the panic left between him and the counter: a queue post knocked flat, its rope, deposit slips, a newspaper
+    { const fl = (X, Z, psi, w, h, kind, seed) => sDSheet(ctx, C, { X, Y: 0.004, Z, psi, phi: Math.PI / 2, landed: true }, w, h, Lt, { kind, seed });
+      fl(-0.2, 15.2, -0.3, 0.6, 0.4, 'news', 5); fl(0.95, 15.9, 1.1, 0.15, 0.1, 'slip', 11);
+      const np = sDPost(ctx, C, -1.15, 16.4, 0.02, 0), tp = sDPost(ctx, C, 0.15, 14.6, 1.48, 0.7); sDRope(ctx, C, tp, np, 30);
+      fl(0.6, 13.3, 0.5, 0.15, 0.1, 'slip', 9); fl(0.2, 12.6, 2.1, 0.15, 0.1, 'slip', 13); }
+    sEPartnerWalk(ctx, C, t, { x: -0.45, key: '#fff0dc', amb: '#5a4a40', rim: '#fff2d0', rimK: 2.0, k: 0.95 });
+    // the counter, starting just outside the right frame edge: ssCounter sizes its brass rails by the nearest end,
+    // so starting it at the camera would draw them as fat bars
+    { const z0 = SS_HALL.cZ0; SS_HALL.cZ0 = Math.max(z0, C.Z0 + 2.2); try { ssCounter(ctx, t, C, {}); } finally { SS_HALL.cZ0 = z0; } }
     ssHallFinish(ctx, t, C, { sun: 0.75 });
-    // the near queue post and its rope across the bottom of the frame, out of focus
-    cvBlurLayer(ctx, 'sE3fg', 7, c => { sDPost(c, C, -0.95, 16.55, 1.5, 0.25); const fl = (X, Z, psi, w, h, kind, seed) => sDSheet(c, C, { X, Y: 0.004, Z, psi, phi: Math.PI / 2, landed: true }, w, h, Lt, { kind, seed }); fl(0.55, 16.3, 0.6, 0.15, 0.1, 'slip', 9); fl(0.2, 16.9, -0.3, 0.6, 0.4, 'news', 5); });
-}, { post: { grade: 'rgba(150,110,60,0.12)', vig: 0.9 }, name: 'E3 the police bring the friend from prison' });
+}, { post: { grade: 'rgba(150,110,60,0.12)', vig: 0.9 }, name: 'E3a the friend arrives through the doors' });
+
+// ---------------------------------------------------------------- E3b · his face (18.636 – 19.546)
+// A medium shot, the camera backing before him at his pace: he comes through the inner doors into the hall, the
+// vestibule and the constables out on the pavement soft behind him; he looks the hall over, finds them by the counter
+// (19.07: eyes and head to screen right), and nods to his friend (19.28 – 19.5).
+shot2(SE_T.d, SE_T.e, (ctx, lt, t) => {
+    const hh = ssHand(t, 2.5, 181), pz = sEPartnerAt(t), dd = 2.85 - 0.2 * easeInOut(clamp(lt / 0.909), 2);
+    const C = { f: 2900, cx: 540 + hh.x, hy: 720 + hh.y, X: pz[0] + 0.06, Y: 1.55, Z0: pz[1] - dd };
+    const LtS = { x: 0.2, key: '#fff4e0', amb: '#8a7a70', rim: '#fff0cc', rimK: 1.2, k: 1 };
+    cvBlurLayer(ctx, 'sE3bbg', 6, c => { sEHall(c, t, C, { doorOpen: 0, sun: 0.9, behind: sECops(C, t, LtS) }); ssHallFinish(c, t, C, { sun: 0.6 }); });
+    sEPartnerWalk(ctx, C, t, { x: -0.35, key: '#fff0dc', amb: '#5a4a40', rim: '#fff2d0', rimK: 2.2, k: 0.96 });
+}, { post: { grade: 'rgba(150,110,60,0.12)', vig: 0.95 }, name: 'E3b the friend: a nod to the gunman' });
 
 // ---------------------------------------------------------------- the vault on the first afternoon
 // The vault as V2 built it (ssVault), but no police beacon yet: the round door stands open on the warm hall; the light

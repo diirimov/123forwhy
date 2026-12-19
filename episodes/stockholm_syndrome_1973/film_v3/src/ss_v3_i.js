@@ -252,15 +252,15 @@ shot2(46.3636, 47.2727, (ctx, lt, t) => {
         sIGasDraw(c, C, puffs, 1.7, 9, 'i2far', { lights: gl, amb: '#8a92a4' });
         const LtB = { x: -0.4, key: '#e8eeff', amb: '#202640', rim: '#f0f4ff', rimK: 1.2, k: 0.8 };
         // Sven, against the boxes at the back right: bent forward, coughing into his fist
-        { const G = sIGasFace(t, 71, 1), P = ssV3Cast('sven', t), p = ssAt(C, 0.6, 1.05, 3.4), s = p.s;
+        { const G = sIGasFace(t, 71, 1), P = ssV3Cast('sven', t), p = ssAt(C, 0.3, 0.9, 3.5), s = p.s;
           c.save(); c.beginPath(); c.rect(0, 0, W, p.y + 620 * s); c.clip(); hvFace(c, p.x, p.y + 30 * s * G.c, s, P, sAMerge(G.ex, { yaw: -0.3, pitch: 0.25 + G.ex.pitch, lookY: 0.4 }), LtB, t, { arms: { L: { w: [p.x - 60 * s, p.y + 200 * s], elbow: [p.x - 250 * s, p.y + 520 * s], hand: { pose: 'fist', roll: 0.5, size: 1 } }, R: { w: [p.x + 180 * s, p.y + 800 * s], elbow: [p.x + 280 * s, p.y + 520 * s], hand: { pose: 'relaxed' } } } }); c.restore(); }
         // Maj at the left, glasses fogged, coughing into her fist, shoulders hunched
-        { const G = sIGasFace(t, 73, 1), P = ssV3Cast('maj', t), p = ssAt(C, 1.3, 1.12, 3.0), s = p.s, late = {};
+        { const G = sIGasFace(t, 73, 1), P = ssV3Cast('maj', t), p = ssAt(C, 1.6, 1.2, 3.0), s = p.s, late = {};
           c.save(); c.beginPath(); c.rect(0, 0, W, p.y + 620 * s); c.clip(); hvFace(c, p.x, p.y + 25 * s * G.c, s, P, sAMerge(G.ex, { yaw: -0.3, pitch: 0.12 + G.ex.pitch, lookX: -0.2 }), LtB, t, { arms: { L: { w: [p.x - 170 * s, p.y + 800 * s], elbow: [p.x - 280 * s, p.y + 520 * s], hand: { pose: 'relaxed' } },
               R: { w: [p.x + 70 * s, p.y + 300 * s], elbow: [p.x + 240 * s, p.y + 560 * s], hand: { pose: 'fist' }, handFn: (cc, q) => { late.q = q; late.M = cc.getTransform(); return null; } } } });
           if (late.q) { c.save(); c.setTransform(late.M); const q = late.q; cvHand2(c, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, Math.PI * 2 - 0.35, 1, P.skin, LtB, { pose: 'fist', roll: 0.6, size: 0.9 }); c.restore(); } c.restore(); }
         // Elin, right of centre: the leather jacket over her shoulders, its collar pulled up over her nose
-        { const G = sIGasFace(t, 79, 1), P = ssV3Cast('elin', t), p = ssAt(C, 0.66, 1.15, 1.55), s = p.s, ex = sAMerge(G.ex, { yaw: -0.15, pitch: 0.06 + G.ex.pitch * 0.6, lookX: -0.3 }), up = 0.85 + 0.15 * G.c;
+        { const G = sIGasFace(t, 79, 1), P = ssV3Cast('elin', t), p = ssAt(C, 0.98, 1.05, 1.9), s = p.s, ex = sAMerge(G.ex, { yaw: -0.15, pitch: 0.06 + G.ex.pitch * 0.6, lookX: -0.3 }), up = 0.85 + 0.15 * G.c;
           c.save(); c.beginPath(); c.rect(0, 0, W, p.y + 640 * s); c.clip(); hvFace(c, p.x, p.y, s, P, ex, LtB, t, { arms: { L: { w: [p.x - 170 * s, p.y + 820 * s], elbow: [p.x - 270 * s, p.y + 540 * s], hand: { pose: 'relaxed' } }, R: { w: [p.x + 175 * s, p.y + 820 * s], elbow: [p.x + 275 * s, p.y + 540 * s], hand: { pose: 'relaxed' } } } });
           sIJacket(c, p.x, p.y, s, ex, LtB, { up, hand: w => cvHand2(c, w[0] + 40 * s, w[1] + 60 * s, s, Math.PI * 2 - 0.25, 1, P.skin, LtB, { pose: 'fist', roll: 0.5, size: 1.0 }) }); c.restore(); }
         // the gas lying on the floor: a bank of white over the lower half of the room, hiding everyone below the waist
@@ -274,12 +274,12 @@ shot2(46.3636, 47.2727, (ctx, lt, t) => {
       const ex = sAMerge(G.ex, { yaw: 0.12 + 0.15 * peer * Math.sin((t - 46.52) * 9), pitch: G.ex.pitch + 0.04, roll: -0.04 + G.ex.roll, closed: lerp(G.ex.closed, 0.45, peer), squint: lerp(G.ex.squint, 0.95, peer),
           lookX: 0.4 * Math.sin((t - 46.5) * 7) * peer, lookY: 0.1, tear: 0.85, browIn: 0.85, fearBrow: 0.5, sad: 0.45, shoulders: G.ex.shoulders + 0.15, hairLag: -0.25 * KC.c });
       const late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
-      const arms = { R: { w: [fx + 118 * s, fy + lerp(195, 158, lift) * s], elbow: [fx + 300 * s, fy + 620 * s], hand: { pose: 'drape' }, handFn: keep('R'), topLit: true },
+      const arms = { R: { w: [fx + 95 * s, fy + lerp(255, 215, lift) * s], elbow: [fx + 300 * s, fy + 620 * s], hand: { pose: 'fist' }, handFn: keep('R'), topLit: true },
                      L: { w: [fx - 150 * s, fy + 1150 * s], elbow: [fx - 270 * s, fy + 640 * s], hand: { pose: 'relaxed' } } };
       const Lt = { x: -0.45, key: '#f0f4ff', amb: '#1a2038', rim: '#ffd0a0', rimK: 0.8, k: 0.92 }, P = ssV3Cast('karin', t);
       sALit(ctx, 'iK2', c => { hvFace(c, fx, fy, s, P, ex, Lt, t, { arms });
               const hand = (sd, pose, rot, roll, size) => { const L = late[sd]; if (!L) return; c.save(); c.setTransform(L.M); const q = L.q; cvHand2(c, q.wx + q.fwdx * 6, q.wy + q.fwdy * 6, 1, rot, sd === 'L' ? -1 : 1, P.skin, Lt, { pose, roll, size }); c.restore(); };
-              hand('R', 'drape', -1.08 - 0.15 * (1 - lift) + 0.06 * KC.c, 1.35, 0.9); },
+              hand('R', 'fist', -0.9 - 0.12 * (1 - lift) + 0.05 * KC.c, 0.6, 1.0); },
           { shade: ['#5a6280', [{ x: fx - 300 * s, y: fy - 250 * s, r: 600 * s, c: '#f4f8ff', a: 0.75 }, { x: fx + 300 * s, y: fy + 150 * s, r: 320 * s, c: '#ffc890', a: 0.35 }]],
             rims: [{ dx: 10, dy: 8, c: '#f4f8ff', a: 0.55, blur: 3 }, { dx: -6, dy: 2, c: '#ffc890', a: 0.18, blur: 2 }] });
       ssCatch(ctx, cvEyes(fx, fy, s, SS.karin, ex), s, '#f4f8ff', 0.7, { dx: -4, dy: -4, open: 1 - clamp(Math.max(ex.blink || 0, ex.closed || 0)) }); }
@@ -439,7 +439,7 @@ shot2(48.1818, 49.0909, (ctx, lt, t) => {
     const pol = [{ seed: 911, X0: 0.3, Z0: 7.3, t0: 48.42, v: 1.4, ph: 0.1, head: 0.04 }, { seed: 927, X0: 0.95, Z0: 7.8, t0: 48.5, v: 1.35, ph: 0.3, head: 0.04 }];
     for (let i = pol.length - 1; i >= 0; i--) { const o = pol[i]; if (t < o.t0) continue; const P = sIPoliceP(o.seed), out = {};
         const Z = sBWalkZ(Object.assign({ v: o.v, t0: o.t0, Z0: o.Z0, head: o.head }, {}), t), haze = clamp((Z - 6.4) / 3.2);
-        sISil(ctx, 'pol' + i, c => { const Wk = sBWalk(c, C, P, { x: 0, key: '#ffffff', amb: '#202430', rim: '#ffffff', rimK: 0, k: 0.5 }, t, { X0: o.X0, Z0: o.Z0, t0: o.t0, v: o.v, head: o.head, cad: 1.0, ph: o.ph, shadow: 0,
+        sISil(ctx, 'pol' + i, c => { const Wk = sBWalk(c, C, P, { x: 0, key: '#ffffff', amb: '#202430', rim: '#ffffff', rimK: 0, k: 0.5 }, t, { X0: o.X0, Z0: o.Z0, t0: o.t0, v: o.v, head: o.head, cad: 1.75, ph: o.ph, shadow: 0,
                 arms: W_ => { W_.fo.out = out; if (i === 0) return { R: { w: [W_.sockets.R[0] + 40 * W_.s, W_.sockets.R[1] + 520 * W_.s], elbow: [W_.sockets.R[0] + 70 * W_.s, W_.sockets.R[1] + 300 * W_.s], hand: { pose: 'fist', roll: 0.2, size: 0.9 } } }; } });
               if (out.eye) sIHeadgear(c, out.eye[0], out.eye[1] + 8 * out.s, out.s * 1.02, 'helmet', { sil: true }); },
             col(mix('#1c2232', '#c8d0e0', haze * 0.85)), clamp((t - o.t0) / 0.12),
@@ -695,7 +695,7 @@ shot2(50.9091, 52.2727, (ctx, lt, t) => {
     // ---- the walk to the car (mid-ground), sorted far to near
     ctx.save(); ctx.translate(W * 0.35, H * 0.42); ctx.scale(zC, zC); ctx.translate(-W * 0.35, -H * 0.42);
     const look = smooth(span(t, 51.42, 51.62)) * (1 - smooth(span(t, 52.05, 52.25)));
-    const walkers = sI_LEAD.map(([who, cast, X0, Z0, t0, v, head, ph]) => ({ who, cast, o: { X0, Z0, t0, v, head, ph, cad: 0.95 } })).map(w => Object.assign(w, { z: sBWalkZ(w.o, t) })).sort((a, b) => b.z - a.z);
+    const walkers = sI_LEAD.map(([who, cast, X0, Z0, t0, v, head, ph]) => ({ who, cast, o: { X0, Z0, t0, v, head, ph, cad: 1.5 } })).map(w => Object.assign(w, { z: sBWalkZ(w.o, t) })).sort((a, b) => b.z - a.z);
     for (const w of walkers) { const isCop = typeof w.cast === 'number', P = isCop ? sIPoliceP(w.cast) : ssV3Cast(w.cast, t), out = {};
         const exO = w.who === 'gun' ? { yaw: lerp(-0.35, 0.5, look), lookX: lerp(-0.4, 0.85, look), lookY: 0.05, browIn: 0.35, sad: 0.25 * look, blink: hxBlink(t, 51, 2.8) } : (w.who === 'pt' ? { yaw: -0.4, lookX: -0.3, pitch: 0.12, browIn: 0.3 } : { yaw: -0.3, lookX: -0.2, press: 0.2 });
         sALit(ctx, 'iW6' + w.who, c => { sBWalk(c, C, P, Lt, t, Object.assign({}, w.o, { ex: exO,

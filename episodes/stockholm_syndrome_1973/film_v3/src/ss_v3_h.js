@@ -811,3 +811,218 @@ shot2(42.7273, 43.1818, (ctx, lt, t) => {
     { const rr = rngFrom(1919); ctx.fillStyle = 'rgba(232,220,203,0.85)'; for (let k = 0; k < 26; k++) { const tk = 42.75 + rr() * 0.35; if (t < tk) { rr(); rr(); continue; } const x = fx + (rr() - 0.5) * 560 * s * 0.8, y = fy - 250 * s + rr() * 120 * s + Math.abs(x - fx) * 0.25; ctx.beginPath(); ctx.arc(x, y, 1.6 + rr() * 1.8, 0, TAU); ctx.fill(); } }
     ctx.restore();
 }, { post: { grade: 'rgba(40,50,110,0.16)', vig: 1.05 }, name: 'H8 she hears the drill: eyes up, dust sifts on her hair' });
+// ---------------------------------------------------------------- H9 · 43.182–43.759 · the masks go on
+// Brass on 43.182: upstairs an officer pulls his gas mask up from his chest over his face (his hands on its rim),
+// the cap over the straps; behind him two officers, masked already, bring their rifles up on 43.409.
+const SH_C9 = { f: 1150, cx: 540, hy: 760, X: -0.2, Y: 1.45, Z0: 4 };
+shot2(43.1818, 43.7591, (ctx, lt, t) => {
+    const hh = ssHand(t, 3, 201), C = cvCam(SH_C9); C.Z0 = SH_C9.Z0; C.near = 0.3;
+    ctx.save(); ctx.translate(hh.x, hh.y);
+    sHHallBG(ctx, C, 'hhall9', SH_C9);
+    const Lt = { x: -0.65, key: '#fff2de', amb: '#1a1c2c', rim: '#a8c0ff', rimK: 1.3, k: 1.05 }, up = easeOut(clamp((t - 43.409) / 0.14), 2);
+    // the two behind, masked, rifles coming up (soft)
+    cvBlurLayer(ctx, 'h9bk', 2.5, c => sHNoBlur(c, () => { for (const [X, Z, i, yw] of [[-1.35, 7.2, 4, 0.25], [1.05, 7.6, 9, -0.2]])
+        sHStand(c, C, X, Z, sH_COPS[i], Lt, t, { yaw: yw, weight: 0.2, mask: { k: 1, refl: ['#ffffff', 0.7] }, rifle: { aim: up, dir: yw > 0 ? 0.08 : -0.08 }, ex: { yaw: yw * 1.4, lookX: yw, blink: 0 } }); }));
+    // the officer in front: the mask comes up on 43.182 (on by 43.40), his hands leave it at 43.55
+    const k = easeInOut(clamp((t - 43.19) / 0.2), 2), off = easeInOut(clamp((t - 43.46) / 0.14), 2), s = 0.8, fx = 545, fy = 640, P = sH_COPS[2];
+    const lift = (1 - easeOut(k, 2)) * 330 * s, my = fy + lift;
+    const ex = { yaw: 0.06, pitch: 0.04 - 0.06 * k, lookX: 0.05, lookY: 0.15 - 0.2 * k, browDown: 0.55, browIn: 0.45, press: 0.5, wide: 0.15, breath: 0.6, blink: k > 0.3 ? 0 : hxBlink(t, 211, 2.6) };
+    const late = {}, keep = sd => (c, q) => { late[sd] = { M: c.getTransform(), q }; return null; };
+    // once the mask is on his hands slide back to its straps by the ears and tug them tight on the 16ths
+    const tug = 0.5 - 0.5 * Math.cos(clamp((t - 43.62) / 0.1) * TAU) * (t > 43.62 ? 1 : 1);
+    const handAt = sd => [fx + sd * (186 + 62 * off) * s, my + (70 - 95 * off + 26 * tug * off) * s], elbowAt = sd => [fx + sd * (360 + 30 * off) * s, fy + 640 * s];
+    sHLayer(ctx, 'h9o', 0, 0, W, H, c => {
+        hvFace(c, fx, fy, s, P, ex, Lt, t, { arms: { L: { w: handAt(-1), elbow: elbowAt(-1), handFn: keep('L') }, R: { w: handAt(1), elbow: elbowAt(1), handFn: keep('R') } } });
+        sHMask(c, fx, fy, s, ex, Lt, { k, refl: ['#ffffff', 0.8] }); sHCap(c, fx, fy, s, ex, Lt);
+        for (const sd of ['L', 'R']) { const L = late[sd]; if (!L) continue; c.save(); c.setTransform(L.M); cvHand2(c, L.q.wx + L.q.fwdx * 6, L.q.wy + L.q.fwdy * 6, 1, (sd === 'L' ? 0.2 : -0.2), sd === 'L' ? -1 : 1, P.skin, Lt, { poseA: 'hold', poseB: 'fist', k: 0.55 * off, roll: 0.2 + 0.25 * off, size: 0.95 }); c.restore(); } });
+    ssLightPass(ctx, '#3a3a52', [{ x: -150, y: 300, r: 1400, c: '#fff4e4', a: 0.95 }, { x: 900, y: 500, r: 700, c: '#a8b8ff', a: 0.3 }]);
+    ssMotes(ctx, t, 0, 200, W, 1200, 30, '#fff0dc', 0.22, 201, { rise: 0.05 });
+    ctx.restore();
+}, { post: { grade: 'rgba(30,40,90,0.16)', vig: 1.0 }, name: 'H9 the masks go on; rifles come up' });
+// ---------------------------------------------------------------- H10 · 43.759–43.986 · the door, from outside
+// The snare's 16ths: the round steel door of the vault seen from the corridor outside, a thin warm line where it
+// stands ajar; rifle barrels come into frame from both sides, aimed at it; a masked officer at the right edge.
+function sHDoorOut(ctx, x, y, r, t, Lt) {
+    // the corridor's concrete around the door frame, the frame (a heavy steel ring), the door's face
+    ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#3c3a40'], [0.5, '#4a4850'], [1, '#26252a']]); ctx.fillRect(-60, -60, W + 120, H + 120);
+    const R2 = rngFrom(1001); ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 3; for (let k = 0; k < 14; k++) { const yy = k * 150 + 40; ctx.beginPath(); ctx.moveTo(-60, yy); ctx.lineTo(W + 60, yy + (R2() - 0.5) * 8); ctx.stroke(); }
+    ctx.fillStyle = rg(ctx, x, y, r * 1.0, r * 1.32, [[0, '#101014'], [1, 'rgba(16,16,20,0)']]); ctx.beginPath(); ctx.arc(x, y, r * 1.32, 0, TAU); ctx.fill();
+    ctx.fillStyle = lg(ctx, x - r, y - r, x + r, y + r, [[0, '#9aa0a8'], [0.5, '#6a7078'], [1, '#3a3e44']]); ctx.beginPath(); ctx.arc(x, y, r * 1.16, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#0c0c10'; ctx.beginPath(); ctx.arc(x, y, r * 1.02, 0, TAU); ctx.fill();
+    // the warm light inside, a thin crescent at the left where the door stands ajar
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,190,110,0.9)'; ctx.lineWidth = r * 0.025; ctx.beginPath(); ctx.arc(x + r * 0.03, y, r * 1.0, Math.PI * 0.62, Math.PI * 1.38); ctx.stroke();
+    ctx.fillStyle = rg(ctx, x - r, y, 0, r * 0.5, [[0, 'rgba(255,180,100,0.35)'], [1, 'rgba(255,180,100,0)']]); ctx.fillRect(x - r * 1.6, y - r, r, r * 2); ctx.restore();
+    ctx.fillStyle = lg(ctx, x - r, y - r, x + r, y + r, [[0, '#c8ccd2'], [0.45, '#8a9098'], [1, '#4a4e56']]); ctx.beginPath(); ctx.arc(x + r * 0.03, y, r * 0.99, 0, TAU); ctx.fill();
+    for (const [rr, a] of [[0.92, 0.35], [0.7, 0.25], [0.42, 0.3]]) { ctx.strokeStyle = `rgba(30,32,36,${a})`; ctx.lineWidth = r * 0.018; ctx.beginPath(); ctx.arc(x + r * 0.03, y, r * rr, 0, TAU); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.beginPath(); ctx.arc(x + r * 0.03, y - r * 0.01, r * rr, Math.PI, TAU); ctx.stroke(); }
+    for (let k = 0; k < 24; k++) { const a = k / 24 * TAU, bx = x + r * 0.03 + Math.cos(a) * r * 0.82, by = y + Math.sin(a) * r * 0.82; ctx.fillStyle = '#5a5e66'; ctx.beginPath(); ctx.arc(bx, by, r * 0.035, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.arc(bx - r * 0.008, by - r * 0.01, r * 0.014, 0, TAU); ctx.fill(); }
+    // the hub and the four-spoke wheel; the hinge block at the right
+    ctx.strokeStyle = '#2a2c30'; ctx.lineWidth = r * 0.05; ctx.lineCap = 'round'; for (let k = 0; k < 4; k++) { const a = 0.4 + k * Math.PI / 2; ctx.beginPath(); ctx.moveTo(x + r * 0.03, y); ctx.lineTo(x + r * 0.03 + Math.cos(a) * r * 0.34, y + Math.sin(a) * r * 0.34); ctx.stroke(); }
+    ctx.strokeStyle = '#3a3c42'; ctx.lineWidth = r * 0.035; ctx.beginPath(); ctx.arc(x + r * 0.03, y, r * 0.34, 0, TAU); ctx.stroke();
+    ctx.fillStyle = lg(ctx, x - r * 0.1, y - r * 0.1, x + r * 0.1, y + r * 0.1, [[0, '#e0e4e8'], [1, '#5a5e66']]); ctx.beginPath(); ctx.arc(x + r * 0.03, y, r * 0.1, 0, TAU); ctx.fill();
+    ctx.fillStyle = lg(ctx, x + r * 0.95, 0, x + r * 1.25, 0, [[0, '#7a8088'], [1, '#3a3e44']]); ctx.beginPath(); ctx.roundRect(x + r * 0.96, y - r * 0.55, r * 0.26, r * 1.1, r * 0.04); ctx.fill();
+}
+shot2(43.7591, 43.9864, (ctx, lt, t) => {
+    const hh = ssHand(t, 5, 211), u = lt / 0.227; ctx.save(); ctx.translate(hh.x, hh.y);
+    const Lt = { x: -0.6, key: '#fff4e4', amb: '#1a1c2c', rim: '#a8c0ff', rimK: 1.2, k: 1 };
+    sHDoorOut(ctx, 500, 700, 380 * (1 + 0.03 * u), t, Lt);
+    // the officer at the right edge (masked, cap), his rifle at the shoulder, aimed at the door
+    const s = 0.72, fx = 940, fy = 640, ex = { yaw: -0.62, pitch: 0.06, lookX: -0.8, browDown: 0.5, blink: 0 }, P = sH_COPS[5];
+    sHLayer(ctx, 'h10o', 500, 120, 580, 1400, c => { hvFace(c, fx, fy, s, P, ex, Lt, t, { arms: false }); sHMask(c, fx, fy, s, ex, Lt, { k: 1, refl: ['#ffd8a0', 0.7] }); sHCap(c, fx, fy, s, ex, Lt);
+        const g = [fx + 40 * s, fy + 300 * s], rot = Math.PI + 0.18, rs = 0.72 * 18.9;
+        sHRifle(c, g[0], g[1], rs, rot, Lt, { flip: true });
+        const fore = [g[0] + Math.cos(rot) * 28 * rs, g[1] + Math.sin(rot) * 28 * rs];
+        c.strokeStyle = '#1c2436'; c.lineCap = 'round'; c.lineWidth = 120 * s; c.beginPath(); c.moveTo(fx + 420 * s, fy + 900 * s); c.quadraticCurveTo(fore[0] + 260 * s, fore[1] + 300 * s, fore[0] + 40 * s, fore[1] + 40 * s); c.stroke();
+        cvHand2(c, fore[0], fore[1] + 6 * s, s, -1.9, 1, P.skin, Lt, { pose: 'hold', roll: 1.6, size: 1.0 }); });
+    // a second barrel from the lower left, soft (another officer, off frame)
+    cvBlurLayer(ctx, 'h10r', 6, c => { sHRifle(c, -40, 1250, 16, -0.28, Lt, {}); c.strokeStyle = '#1c2436'; c.lineCap = 'round'; c.lineWidth = 150; c.beginPath(); c.moveTo(-200, 1500); c.lineTo(180, 1110); c.stroke();
+        cvHand2(c, 230, 1080, 0.9, 1.35, -1, sH_COPS[6].skin, Lt, { pose: 'hold', roll: 1.5, size: 1.0 }); });
+    ssLightPass(ctx, '#3a3848', [{ x: 200, y: 150, r: 1400, c: '#fff2de', a: 0.95 }, { x: 500, y: 700, r: 500, c: '#ffe8d0', a: 0.4 }]);
+    ctx.restore();
+}, { post: { grade: 'rgba(40,40,80,0.16)', vig: 1.1 }, name: 'H10 the vault door from outside: rifles aimed at it' });
+// ---------------------------------------------------------------- H11 · 43.986–44.214 · the ceiling gives
+// Inside, looking up at the vault's concrete ceiling by the lamp: a crack runs, a piece falls away and the steel core
+// bit pushes through, spinning, chips and dust raining down at the lens.
+shot2(43.9864, 44.2136, (ctx, lt, t) => {
+    const hh = ssHand(t, 5, 221); ctx.save(); ctx.translate(hh.x, hh.y);
+    const x = 560, y = 760, cr = smooth(span(t, 43.99, 44.08)), br = smooth(span(t, 44.07, 44.12)), tip = easeOut(clamp((t - 44.08) / 0.12), 2);
+    // the concrete: board-formed (plank joints), stained; the lamp's warm pool at the left
+    ctx.fillStyle = lg(ctx, 0, 0, W, H, [[0, '#8a8278'], [0.5, '#6a645c'], [1, '#3a3632']]); ctx.fillRect(-60, -60, W + 120, H + 120);
+    if (typeof ssTexX === 'function') { /* flat plane: no world texture */ }
+    const R = rngFrom(2211); ctx.strokeStyle = 'rgba(30,26,22,0.35)'; ctx.lineWidth = 3;
+    for (let k = -6; k < 20; k++) { const yy = k * 120 + 30; ctx.beginPath(); ctx.moveTo(-60, yy); ctx.lineTo(W + 60, yy - 60); ctx.stroke(); }
+    for (let k = 0; k < 60; k++) { ctx.fillStyle = `rgba(${R() > 0.5 ? '40,34,28' : '200,190,176'},${0.06 + 0.08 * R()})`; ctx.beginPath(); ctx.ellipse(R() * W, R() * H, 20 + R() * 90, 10 + R() * 40, R() * 3, 0, TAU); ctx.fill(); }
+    // the crack network (grows), then the hole (dark), the bit's rim of teeth spinning
+    const Rc = rngFrom(2213); ctx.strokeStyle = 'rgba(20,16,12,0.85)'; ctx.lineCap = 'round';
+    for (let k = 0; k < 9; k++) { let a = k / 9 * TAU + Rc() * 0.5, px = x, py = y, L = (140 + Rc() * 260) * cr; ctx.lineWidth = 5 - k * 0.3; ctx.beginPath(); ctx.moveTo(px, py);
+        for (let j = 0; j < 6; j++) { a += (Rc() - 0.5) * 0.7; px += Math.cos(a) * L / 6; py += Math.sin(a) * L / 6; ctx.lineTo(px, py); } ctx.stroke(); }
+    if (br > 0) { const hr = 120 * br; ctx.fillStyle = '#0a0806'; ctx.beginPath(); for (let k = 0; k < 16; k++) { const a = k / 16 * TAU, rr = hr * (0.8 + 0.35 * hash(k * 3.3)); k ? ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : ctx.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill();
+        // the core bit: a steel tube end seen from below, its diamond segments turning
+        if (tip > 0) { const rb = 96 * (0.8 + 0.25 * tip), sp = t * 40; ctx.fillStyle = lg(ctx, x - rb, y - rb, x + rb, y + rb, [[0, '#e8ecf0'], [0.5, '#8a9098'], [1, '#3a3e44']]); ctx.beginPath(); ctx.arc(x, y, rb, 0, TAU); ctx.fill();
+            ctx.fillStyle = '#16181c'; ctx.beginPath(); ctx.arc(x, y, rb * 0.78, 0, TAU); ctx.fill();
+            for (let k = 0; k < 10; k++) { const a = sp + k / 10 * TAU; ctx.fillStyle = '#3a3c40'; ctx.save(); ctx.translate(x + Math.cos(a) * rb * 0.9, y + Math.sin(a) * rb * 0.9); ctx.rotate(a); ctx.fillRect(-rb * 0.1, -rb * 0.09, rb * 0.2, rb * 0.18); ctx.restore(); } } }
+    // chips and dust falling toward the lens (growing as they come)
+    { const rr = rngFrom(2219); for (let k = 0; k < 70; k++) { const t0 = 44.0 + rr() * 0.2, age = t - t0, a = rr() * TAU, sp = 0.3 + rr() * 1.2, big = rr();
+        if (age < 0) continue; const z = 1 + age * 6 * sp, px = x + Math.cos(a) * (30 + age * 900 * sp) , py = y + Math.sin(a) * (30 + age * 900 * sp) + age * age * 400, r = (big > 0.85 ? 10 : 3) * z;
+        ctx.fillStyle = big > 0.85 ? `rgba(110,100,88,${Math.min(1, 0.9)})` : `rgba(220,212,200,${0.5})`; ctx.beginPath(); ctx.ellipse(px, py, r, r * (big > 0.85 ? 0.7 : 1), a, 0, TAU); ctx.fill(); } }
+    if (br > 0) sHPuff(ctx, x, y, 140 + 260 * br, br, 0.5 * br, 11);
+    ssLightPass(ctx, '#4a4048', [{ x: 150, y: 1100, r: 1200, c: '#ffd8a8', a: 0.9 }, { x, y, r: 500, c: '#fff0e0', a: 0.4 }]);
+    // the lamp's cage at the left edge, swinging
+    { const sw = 0.12 * Math.sin(t * 6), lx = 150 + 200 * Math.sin(sw), ly = 1250; ctx.strokeStyle = '#141414'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(150, -60); ctx.lineTo(lx, ly - 60); ctx.stroke();
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, lx, ly, 0, 260, [[0, 'rgba(255,230,180,0.9)'], [0.3, 'rgba(255,190,110,0.35)'], [1, 'rgba(255,190,110,0)']]); ctx.fillRect(lx - 300, ly - 300, 600, 600); ctx.restore();
+      ctx.strokeStyle = '#18161a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(lx, ly, 62, 80, 0, 0, TAU); ctx.stroke(); for (const dx of [-30, 0, 30]) { ctx.beginPath(); ctx.ellipse(lx, ly, Math.abs(dx) + 4, 80, 0, -Math.PI / 2, Math.PI / 2, dx < 0); ctx.stroke(); } }
+    ctx.restore();
+}, { post: { grade: 'rgba(60,50,40,0.12)', vig: 1.1 }, name: 'H11 the ceiling gives: the core bit comes through' });
+// ---------------------------------------------------------------- H12 · 44.214–44.441 · his hand
+// Insert: the gunman's hand on the submachine gun's grip (the mustard striped cuff) closes tight.
+shot2(44.2136, 44.4409, (ctx, lt, t) => {
+    const hh = ssHand(t, 4, 231); ctx.save(); ctx.translate(hh.x, hh.y);
+    const Lt = { x: -0.55, key: '#ffd8a8', amb: '#141420', rim: '#a8c0ff', rimK: 1.0, k: 1 }, k = easeInOut(clamp((t - 44.24) / 0.12), 2), tr = 2 * Math.sin(t * 61) * k;
+    // the background: his trousers and the floor, soft and dark
+    ctx.fillStyle = lg(ctx, 0, 0, W, H, [[0, '#2a2420'], [0.6, '#1a1614'], [1, '#0c0a0a']]); ctx.fillRect(-60, -60, W + 120, H + 120);
+    cvBlurLayer(ctx, 'h12bg', 16, c => { c.fillStyle = '#3a2a22'; smoothPath(c, [[650, -100], [1150, -100], [1150, 2000], [760, 2000], [700, 900]], true, 0.4); c.fill(); c.fillStyle = 'rgba(255,210,160,0.12)'; c.fillRect(700, 0, 120, 2000); });
+    const gs = 22, gx = 430 + tr, gy = 1000 + tr * 0.5, grot = -0.5;
+    ssGun(ctx, gx, gy, gs, grot, Lt, {});
+    // the forearm in the striped sleeve from the lower left, the hand round the grip (as ssGunmanFig holds it)
+    const hs = gs / 13, Wr = [gx - gs, gy + 2 * gs], E = [Wr[0] - 650, Wr[1] + 760], L0 = Math.hypot(Wr[0] - E[0], Wr[1] - E[1]), fw = [(Wr[0] - E[0]) / L0, (Wr[1] - E[1]) / L0], ang = Math.atan2(fw[1], fw[0]);
+    ctx.save(); ctx.translate(Wr[0], Wr[1]); ctx.rotate(ang); const cw = 92 * hs;
+    ctx.fillStyle = lg(ctx, 0, -cw, 0, cw, [[0, '#4a300a'], [0.25, '#8a6424'], [0.6, '#c89a46'], [1, '#e2b45c']]); ctx.beginPath(); ctx.moveTo(-60 * hs, -cw * 0.8); ctx.lineTo(-1400, -cw * 1.15); ctx.lineTo(-1400, cw * 1.15); ctx.lineTo(-60 * hs, cw * 0.8); ctx.quadraticCurveTo(-40 * hs, 0, -60 * hs, -cw * 0.8); ctx.fill();
+    ctx.save(); ctx.clip(); for (let i = -7; i <= 7; i++) { const yy = cw * Math.sin(i / 7.5 * Math.PI / 2); ctx.strokeStyle = i % 3 === 0 ? 'rgba(96,54,14,0.55)' : 'rgba(255,236,180,0.2)'; ctx.lineWidth = i % 3 === 0 ? 9 : 4; ctx.beginPath(); ctx.moveTo(-60 * hs, yy * 0.8); ctx.lineTo(-1400, yy * 1.15); ctx.stroke(); } ctx.restore();
+    ctx.strokeStyle = 'rgba(50,28,6,0.6)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-60 * hs, -cw * 0.8); ctx.quadraticCurveTo(-40 * hs, 0, -60 * hs, cw * 0.8); ctx.stroke(); ctx.restore();
+    cvHand2(ctx, Wr[0] + fw[0] * 6 * hs, Wr[1] + fw[1] * 6 * hs, hs, ang + Math.PI / 2 + 0.25, -1, SS.gunmanShirt.skin, Lt, { poseA: 'hold', poseB: 'fist', k, roll: 1.25, size: 1.08 });
+    ssLightPass(ctx, '#4a4050', [{ x: 300, y: 500, r: 1100, c: '#ffe2c0', a: 0.9 }, { x: 900, y: 1400, r: 700, c: '#a8b8ff', a: 0.25 }]);
+    ctx.restore();
+}, { post: { grade: 'rgba(60,40,30,0.12)', vig: 1.15 }, name: 'H12 his hand tightens on the grip' });
+// ---------------------------------------------------------------- H13 · 44.441–44.668 · the line of fire
+// The vault toward its door (ajar, the corridor's blue-white light in the gap). The two robbers stand right of the
+// door, their guns levelled at the gap; the hostages sit on the floor in front of the door, in the line between the
+// police who will come through it and the guns. One image, held still under a push (cached; the light lives).
+const SH_C13 = { f: 1000, cx: 600, hy: 760, X: 0.55, Y: 1.18 };
+function sHMirror(ctx, x, fn) { ctx.save(); ctx.translate(2 * x, 0); ctx.scale(-1, 1); const r = fn(); ctx.restore(); return r; }
+// the hostages and the robbers as they are in the last seconds before the gas (H13, H15); look 'door' or 'up'
+function sHLine(cc, CC, tc, look) {
+    const up = look === 'up', LtD = { x: 0.6, key: '#cfdcff', amb: '#0a0c18', rim: '#e0eaff', rimK: 1.6, k: 0.62 };
+    // Sven and Maj against the deposit boxes (left), Elin in the leather jacket, Karin nearest the door's line
+    sHSven(cc, CC, -1.55, 3.75, tc, up ? { lookX: 0.2, lookY: -0.9, pitch: -0.12, yaw: 0.1, blink: 0 } : { lookX: 0.8, lookY: 0.1, yaw: 0.35, blink: 0 });
+    sHMaj(cc, CC, -0.9, 4.05, tc, up ? { lookX: 0.1, lookY: -0.95, pitch: -0.14, yaw: 0.05, blink: 0 } : { lookX: 0.75, yaw: 0.35, blink: 0 });
+    sHElin(cc, CC, -0.2, 3.25, tc, up ? { lookX: 0.3, lookY: -0.9, pitch: -0.12, yaw: 0.05, blink: 0 } : { lookX: 0.55, lookY: 0.05, yaw: 0.2, blink: 0 });
+    // the robbers: right of the door, mirrored so the guns point left at the gap (their key light from the door)
+    const G = cvP(CC, 1.3, 0, 3.95), Pt = cvP(CC, 2.0, 0, 3.3);
+    sHMirror(cc, Pt[0], () => sHRobber(cc, CC, 2.0, 3.3, tc, { P: sHPartP(tc), yaw: 0.35, aim: up ? 0.35 : 1, gunRot: up ? 0 : -0.05, weight: 0.3,
+        ex: up ? { yaw: 0.1, pitch: -0.16, lookX: 0.1, lookY: -0.9, browUp: 0.4, wide: 0.3, blink: 0 } : { yaw: 0.35, lookX: 0.7, lookY: 0.05, browDown: 0.5, browIn: 0.5, press: 0.5, blink: 0 } }));
+    sHMirror(cc, G[0], () => sHRobber(cc, CC, 1.3, 3.95, tc, { yaw: 0.28, aim: up ? 0.05 : 1, gunRot: up ? 0 : -0.02, weight: -0.4,
+        ex: up ? { yaw: 0.1, pitch: -0.18, lookX: 0.1, lookY: -0.85, browUp: 0.35, wide: 0.3, blink: 0 } : { yaw: 0.3, lookX: 0.75, lookY: 0.08, browDown: 0.6, browIn: 0.5, press: 0.6, blink: 0 } }));
+    void LtD;
+}
+shot2(44.4409, 44.6682, (ctx, lt, t) => {
+    const hh = ssHand(t, 3, 241), u = easeOut(clamp(lt / 0.227), 2), z = 1 + 0.035 * u, BB = sHBeam(t), b = BB.b;
+    ctx.save(); ctx.translate(hh.x, hh.y); ctx.translate(560, 820); ctx.scale(z, z); ctx.translate(-560, -820);
+    sHStill(ctx, 'h13', c => { const tc = 44.55, C = cvCam(SH_C13); C.near = 0.5;
+        sHVaultBG(c, tc, C, { figs: (cc, CC) => sHLine(cc, CC, tc, 'door') }); });
+    // the gap's light breathing with the corridor beacon, and a glare from it across the floor
+    { const C = cvCam(SH_C13), d = cvP(C, 0.45 + 0.6, 1.08, 4.78), f = cvP(C, 0.6, 0, 4.2); ctx.save(); ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = rg(ctx, d[0], d[1], 10, 520, [[0, col('#dce8ff', 0.25 + 0.35 * b)], [0.4, col(SH_BLUE, 0.12 + 0.2 * b)], [1, col(SH_BLUE, 0)]]); ctx.fillRect(-60, -60, W + 120, H + 120);
+      ctx.fillStyle = rg(ctx, f[0], f[1], 10, 420, [[0, col('#c8d8ff', 0.18 + 0.2 * b)], [1, col(SH_BLUE, 0)]]); ctx.save(); ctx.translate(f[0], f[1]); ctx.scale(1.8, 0.35); ctx.translate(-f[0], -f[1]); ctx.fillRect(-600, f[1] - 600, W + 1200, 1200); ctx.restore(); ctx.restore(); }
+    ssMotes(ctx, t, 0, 200, W, 1400, 30, '#dfe8ff', 0.2, 241, { rise: 0.04 });
+    ctx.restore();
+}, { post: { grade: 'rgba(40,60,140,0.18)', vig: 1.1 }, name: 'H13 the line of fire: the hostages between the door and the guns' });
+// ---------------------------------------------------------------- H15 · 44.895–45.4545 · the stop
+// The vault from low down, looking up: the ceiling, the drilled hole above them with the white light of the floor
+// above in it, dust running from two more places where the bits are breaking through. Everyone looks up: Karin close,
+// Elin, Maj, Sven against the boxes, the robbers by the door. On 45.000 the music stops and the picture freezes:
+// held, draining of colour, pushing in; on the string rip (45.123) a cold punch. On 45.4545 the gas comes (I1, the
+// same camera a little tighter).
+const SH_C15 = { f: 780, cx: 540, hy: 1090, X: 0.3, Y: 0.92 };
+const sH_HOLE = [0.62, 3.45], sH_DRILLS = [[-0.35, 2.85], [1.12, 2.35]];
+function sHCeilHoles(ctx, t, C) {
+    const V = SS_VAULT;
+    // the open hole (the middle one): a crater, the dark ring, the white floor-light core
+    { const [hx, hz] = sH_HOLE, p = cvP(C, hx, V.H, hz), rx = 0.075 * C.f / hz, ry = rx * clamp(Math.abs(V.H - C.Y) / hz * 1.1, 0.15, 1);
+      ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(1, ry / rx); const r = rngFrom(Math.round(hx * 100 + hz * 37)); ctx.strokeStyle = 'rgba(20,18,16,0.55)'; ctx.lineWidth = Math.max(1, rx * 0.06);
+      for (let i = 0; i < 7; i++) { const a = r() * TAU, L = rx * (1.6 + r() * 1.8); ctx.beginPath(); ctx.moveTo(Math.cos(a) * rx * 0.9, Math.sin(a) * rx * 0.9); ctx.lineTo(Math.cos(a + 0.2) * L * 0.6, Math.sin(a + 0.2) * L * 0.6); ctx.lineTo(Math.cos(a - 0.1) * L, Math.sin(a - 0.1) * L); ctx.stroke(); }
+      ctx.fillStyle = rg(ctx, 0, 0, rx * 0.5, rx * 1.7, [[0, 'rgba(30,28,26,0.9)'], [0.6, 'rgba(60,58,56,0.5)'], [1, 'rgba(90,88,86,0)']]); ctx.beginPath(); ctx.arc(0, 0, rx * 1.7, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#0e0c0a'; ctx.beginPath(); for (let i = 0; i <= 14; i++) { const a = i / 14 * TAU, rr = rx * (0.92 + 0.14 * hash(i * 3.1 + hx * 7)); ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill();
+      ctx.fillStyle = rg(ctx, 0, 0, 0, rx * 0.8, [[0, 'rgba(255,255,255,0.95)'], [0.5, 'rgba(232,240,255,0.7)'], [1, 'rgba(200,216,255,0)']]); ctx.beginPath(); ctx.arc(0, 0, rx * 0.8, 0, TAU); ctx.fill(); ctx.restore();
+      glow(ctx, p[0], p[1], rx * 4, '#e0ecff', 0.35); }
+    // the other two: the concrete cracking, a bulge of broken plaster, dust running
+    for (const [hx, hz] of sH_DRILLS) { const p = cvP(C, hx, V.H, hz), rx = 0.07 * C.f / hz, ry = rx * clamp(Math.abs(V.H - C.Y) / hz * 1.1, 0.15, 1), r = rngFrom(Math.round(hx * 131 + hz * 17));
+      ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(1, ry / rx); ctx.strokeStyle = 'rgba(18,16,14,0.7)'; ctx.lineCap = 'round';
+      for (let i = 0; i < 8; i++) { let a = r() * TAU, x = 0, y = 0; ctx.lineWidth = Math.max(1, rx * (0.07 - i * 0.005)); ctx.beginPath(); ctx.moveTo(0, 0); for (let j = 0; j < 4; j++) { a += (r() - 0.5) * 0.8; const L = rx * (0.5 + r() * 0.6); x += Math.cos(a) * L; y += Math.sin(a) * L; ctx.lineTo(x, y); } ctx.stroke(); }
+      ctx.fillStyle = rg(ctx, 0, 0, 0, rx * 1.2, [[0, 'rgba(28,26,24,0.85)'], [0.5, 'rgba(60,56,52,0.45)'], [1, 'rgba(90,86,80,0)']]); ctx.beginPath(); ctx.arc(0, 0, rx * 1.2, 0, TAU); ctx.fill(); ctx.restore(); }
+}
+// the light shaft from the open hole down through the dust (screen), and the dust running from all three
+function sHCeilDust(ctx, t, C, tl) {
+    const V = SS_VAULT, [hx, hz] = sH_HOLE, a = cvP(C, hx, V.H, hz), b = cvP(C, hx + 0.05, 0, hz - 0.2), r0 = 0.06 * C.f / hz;
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, a[0], a[1], b[0], b[1], [[0, 'rgba(230,238,255,0.55)'], [0.6, 'rgba(200,214,255,0.18)'], [1, 'rgba(200,214,255,0)']]);
+    ctx.beginPath(); ctx.moveTo(a[0] - r0, a[1]); ctx.lineTo(a[0] + r0, a[1]); ctx.lineTo(b[0] + r0 * 5, b[1]); ctx.lineTo(b[0] - r0 * 5, b[1]); ctx.closePath(); ctx.fill(); ctx.restore();
+    for (const [i, [x, z]] of [sH_HOLE, ...sH_DRILLS].entries()) { const p = cvP(C, x, V.H, z), s = C.f / z;
+        for (let k = 0; k < 22; k++) { const r1 = hash(i * 31 + k * 1.7), r2 = hash(i * 17 + k * 2.3), per = 0.5 + 0.4 * r2, age = ((tl + r1 * per) % per) / per, d = age * age;
+            const px = p[0] + (r2 - 0.5) * 0.12 * s + (r1 - 0.5) * 0.25 * s * age, py = p[1] + d * 1.9 * s, sz = (1.2 + 2.2 * hash(k * 5.1 + i)) * (0.6 + 0.6 * age);
+            ctx.fillStyle = `rgba(226,218,204,${(0.75 * (1 - age)).toFixed(3)})`; ctx.beginPath(); ctx.arc(px, py, sz, 0, TAU); ctx.fill(); }
+        sHPuff(ctx, p[0], p[1] + 0.05 * s, 0.14 * s, 0.6, 0.25, 70 + i); }
+}
+shot2(44.8955, SH_END, (ctx, lt, t) => {
+    // the stop: from 45.000 time stands still; the frame keeps only the push, the colour draining, the rip's punch
+    const tf = Math.min(t, SH_STOP), fz = smooth(span(t, SH_STOP, SH_STOP + 0.12)), drain = smooth(span(t, SH_STOP, SH_STOP + 0.3)), rip = t >= 45.123 ? easeOut(clamp((t - 45.123) / 0.05), 2) : 0;
+    const zoom = 1 + 0.02 * easeOut(clamp((tf - 44.8955) / 0.105)) + 0.045 * smooth(span(t, SH_STOP, SH_END)) + 0.03 * rip, hh = ssHand(tf, 3, 251);
+    ctx.save(); ctx.translate(hh.x, hh.y); ctx.translate(540, 760); ctx.scale(zoom, zoom); ctx.translate(-540, -760);
+    // the room, the ceiling, the figures (cached at the freeze instant: the shot is 0.105 s of motion, then held)
+    sHStill(ctx, 'h15', c => { const tc = SH_STOP, C = cvCam(SH_C15); C.near = 0.45;
+        sAVault(c, tc, C, { ajar: 0.42, bph: SH_BPH }); sHCeilHoles(c, tc, C); sAProps(c, tc, C, 'far');
+        sHLine(c, C, tc, 'up'); sAProps(c, tc, C, 'mid');
+        sAVaultFinish(c, tc, C, { bph: SH_BPH, lights: [(() => { const p = cvP(C, 0.62, 1.4, 3.45); return { x: p[0], y: p[1], r: 1.4 * C.f / 3.45, c: '#e8f0ff', a: 0.55 }; })()] });
+        // Karin close, sitting, her face turned up to the hole (above the caption band)
+        const F = sAKarinFear(tc, { seed: 251, rate: 2.2, sh: 0.4 }), P = ssAt(C, -0.45, 0.95, 1.55), s = P.s, fx = P.x, fy = P.y;
+        const ex = sAMerge(F.e, { yaw: 0.12, pitch: -0.2, roll: -0.03, lookX: 0.35, lookY: -0.95, wide: 0.55, browUp: 0.65, fearBrow: 0.8, browIn: 0.6, jaw: 0.12, tear: 0.7, blink: 0, still: true });
+        const Lt = { x: 0.5, key: '#e8eeff', amb: '#141a30', rim: '#ffd0a0', rimK: 0.8, k: 0.88 };
+        sALit(c, 'h15k', c2 => hvFace(c2, fx, fy, s, sHKarinP(tc), ex, Lt, tc, { arms: { R: { w: [fx + 60 * s, fy + 400 * s], elbow: [fx + 270 * s, fy + 650 * s], hand: { pose: 'clasp', roll: 0.4, size: 0.95 } }, L: { w: [fx - 170 * s, fy + 860 * s], elbow: [fx - 270 * s, fy + 560 * s], hand: { pose: 'relaxed', roll: 0.2, size: 0.95 } } } }),
+            { shade: ['#3c4462', [{ x: fx + 200 * s, y: fy - 300 * s, r: 520 * s, c: '#f2f6ff', a: 0.65 }, { x: fx - 300 * s, y: fy + 100 * s, r: 320 * s, c: '#ffc890', a: 0.4 }]],
+              rims: [{ dx: Math.round(5 * s), dy: -Math.round(3 * s), c: '#f4f8ff', a: 0.45, blur: 2.5 }] });
+        ssCatch(c, cvEyes(fx, fy, s, SS.karin, ex), s, '#f4f8ff', 0.8, { dx: 4, dy: -6, open: 1 }); });
+    const C = cvCam(SH_C15);
+    sHCeilDust(ctx, t, C, tf - 44.8955);
+    ctx.restore();
+    // the freeze: the colour drains (to a cold near-monochrome), a white edge on the rip
+    if (fz > 0) { ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = `rgba(128,128,128,${(0.82 * drain).toFixed(3)})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+        ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = `rgba(120,150,220,${(0.35 * drain).toFixed(3)})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+        if (rip > 0) { const e = Math.exp(-(t - 45.123) / 0.08); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(220,230,255,${(0.22 * e).toFixed(3)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
+}, { post: { grade: 'rgba(60,80,150,0.16)', vig: 1.15 }, name: 'H15 everyone looks up at the hole; 45.000 the frame freezes, desaturated' });

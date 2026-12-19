@@ -1,0 +1,660 @@
+[
+ {
+  "t": 45.4545,
+  "kind": "gas_hiss",
+  "desc": "I1 the climax hit: tear gas jets in through the left drilled hole in the vault ceiling, white plume (continues while the jets run, to 47.2)",
+  "x": -0.35,
+  "g": 0,
+  "end": 47.2,
+  "room": "vault"
+ },
+ {
+  "t": 45.46,
+  "kind": "plaster_crumbs",
+  "desc": "I1 concrete crumbs and dust knocked out of the drilled holes fall to the floor (light, short)",
+  "x": 0.0,
+  "g": -4,
+  "room": "vault"
+ },
+ {
+  "t": 45.465,
+  "kind": "jolt_cloth",
+  "desc": "I1 Karin (close, foreground) starts on the hit, her shoulders jump, blouse and collar",
+  "x": -0.1,
+  "g": -2,
+  "room": "vault"
+ },
+ {
+  "t": 45.4795,
+  "kind": "gas_hiss",
+  "desc": "I1 the second hole, centre: a second jet a hair later",
+  "x": 0.15,
+  "g": -3,
+  "end": 47.0,
+  "room": "vault"
+ },
+ {
+  "t": 45.48,
+  "kind": "cloth",
+  "desc": "I1 the partner (right, by the boxes) throws his hands up, shirt sleeves",
+  "x": 0.6,
+  "g": -6,
+  "room": "vault"
+ },
+ {
+  "t": 45.49,
+  "kind": "gun_handling",
+  "desc": "I1 the gunman by the door snaps his head up, the submachine gun dips on its sling (quiet metal clack, leather)",
+  "x": 0.45,
+  "g": -6,
+  "room": "vault"
+ },
+ {
+  "t": 45.5045,
+  "kind": "gas_hiss",
+  "desc": "I1 the third hole, right: a third jet",
+  "x": 0.45,
+  "g": -4,
+  "end": 46.9,
+  "room": "vault"
+ },
+ {
+  "t": 45.93,
+  "kind": "cloth",
+  "desc": "I1 Karin brings her hand up to her collar",
+  "x": -0.1,
+  "g": -4,
+  "room": "vault"
+ },
+ {
+  "t": 45.948,
+  "kind": "cough_body",
+  "desc": "I1 the gas reaches the gunman: his shoulders jerk with a cough (physical only, no voice)",
+  "x": 0.45,
+  "g": -5,
+  "room": "vault"
+ },
+ {
+  "t": 46.02,
+  "kind": "cough_body",
+  "desc": "I1 Karin coughs: her shoulders jerk, eyes screwed shut (physical only, no voice)",
+  "x": -0.1,
+  "g": -2,
+  "room": "vault"
+ },
+ {
+  "t": 46.099,
+  "kind": "cough_body",
+  "desc": "I1 the gunman coughs again, hunching (physical only)",
+  "x": 0.45,
+  "g": -6,
+  "room": "vault"
+ },
+ {
+  "t": 46.2,
+  "kind": "cough_body",
+  "desc": "I1 Karin coughs again, her head jerks forward (physical only)",
+  "x": -0.1,
+  "g": -3,
+  "room": "vault"
+ },
+ {
+  "t": 46.38,
+  "kind": "cough_body",
+  "desc": "I2 Karin coughs into her fist, shoulders jerking, eyes streaming (physical only, no voice)",
+  "x": -0.15,
+  "g": -1,
+  "room": "vault"
+ },
+ {
+  "t": 46.388,
+  "kind": "cough_body",
+  "desc": "I2 Maj (behind, right) coughs into her fist (soft, physical only)",
+  "x": 0.55,
+  "g": -9,
+  "room": "vault"
+ },
+ {
+  "t": 46.399,
+  "kind": "cough_body",
+  "desc": "I2 Elin (behind, right) coughs, a shoulder jerk (soft, physical only)",
+  "x": 0.4,
+  "g": -8,
+  "room": "vault"
+ },
+ {
+  "t": 46.45,
+  "kind": "leather_jacket",
+  "desc": "I2 Elin pulls the gunman's leather jacket collar up over her nose (soft leather rustle, no creak)",
+  "x": 0.4,
+  "g": -7,
+  "room": "vault"
+ },
+ {
+  "t": 46.573,
+  "kind": "cough_body",
+  "desc": "I2 Maj (behind, right) coughs into her fist (soft, physical only)",
+  "x": 0.55,
+  "g": -9,
+  "room": "vault"
+ },
+ {
+  "t": 46.83,
+  "kind": "cough_body",
+  "desc": "I2 Karin coughs into her fist, shoulders jerking, eyes streaming (physical only, no voice)",
+  "x": -0.15,
+  "g": -2,
+  "room": "vault"
+ },
+ {
+  "t": 46.84,
+  "kind": "cough_body",
+  "desc": "I2 Maj (behind, right) coughs into her fist (soft, physical only)",
+  "x": 0.55,
+  "g": -9,
+  "room": "vault"
+ },
+ {
+  "t": 46.86,
+  "kind": "cough_body",
+  "desc": "I2 Sven (far, left, bent over) coughs (very soft, physical only)",
+  "x": -0.3,
+  "g": -10,
+  "room": "vault"
+ },
+ {
+  "t": 47.003,
+  "kind": "cough_body",
+  "desc": "I2 Maj (behind, right) coughs into her fist (soft, physical only)",
+  "x": 0.55,
+  "g": -9,
+  "room": "vault"
+ },
+ {
+  "t": 47.017,
+  "kind": "cough_body",
+  "desc": "I2 Sven (far, left, bent over) coughs (very soft, physical only)",
+  "x": -0.3,
+  "g": -10,
+  "room": "vault"
+ },
+ {
+  "t": 47.06,
+  "kind": "cough_body",
+  "desc": "I2 Karin coughs into her fist, shoulders jerking, eyes streaming (physical only, no voice)",
+  "x": -0.15,
+  "g": -2,
+  "room": "vault"
+ },
+ {
+  "t": 47.2,
+  "kind": "cough_body",
+  "desc": "I2 Karin coughs into her fist, shoulders jerking, eyes streaming (physical only, no voice)",
+  "x": -0.15,
+  "g": -3,
+  "room": "vault"
+ },
+ {
+  "t": 47.29,
+  "kind": "cough_body",
+  "desc": "I3 the gunman crouched over the gun coughs, his knees and shoes jolt (physical only)",
+  "x": 0.1,
+  "g": -5,
+  "room": "vault"
+ },
+ {
+  "t": 47.45,
+  "kind": "gun_on_floor",
+  "desc": "I3 his hand lays the submachine gun down on the linoleum (metal knocks, short)",
+  "x": 0.05,
+  "g": 0,
+  "room": "vault"
+ },
+ {
+  "t": 47.52,
+  "kind": "cough_body",
+  "desc": "I3 the gunman crouched over the gun coughs, his knees and shoes jolt (physical only)",
+  "x": 0.1,
+  "g": -5,
+  "room": "vault"
+ },
+ {
+  "t": 47.727,
+  "kind": "gun_slide",
+  "desc": "I3 on the kick he shoves it away to the left: the gun slides a short way across the floor",
+  "x": -0.4,
+  "g": -1,
+  "room": "vault"
+ },
+ {
+  "t": 47.86,
+  "kind": "cloth",
+  "desc": "I3 his empty hand opens and rises out of frame (shirt sleeve)",
+  "x": 0.2,
+  "g": -6,
+  "room": "vault"
+ },
+ {
+  "t": 47.98,
+  "kind": "cough_body",
+  "desc": "I3 the gunman crouched over the gun coughs, his knees and shoes jolt (physical only)",
+  "x": 0.1,
+  "g": -5,
+  "room": "vault"
+ },
+ {
+  "t": 48.14,
+  "kind": "cough_body",
+  "desc": "I3 the gunman crouched over the gun coughs, his knees and shoes jolt (physical only)",
+  "x": 0.1,
+  "g": -5,
+  "room": "vault"
+ },
+ {
+  "t": 48.2,
+  "kind": "vault_door",
+  "desc": "I4 the vault door opens on the phone hit: the bolts clunk and the heavy round door swings open (to 48.8), air pushing in",
+  "x": 0.2,
+  "g": 0,
+  "room": "vault"
+ },
+ {
+  "t": 48.235,
+  "kind": "cough_body",
+  "desc": "I4 the partner, hands up, coughs (physical only)",
+  "x": 0.45,
+  "g": -6,
+  "room": "vault"
+ },
+ {
+  "t": 48.25,
+  "kind": "cloth",
+  "desc": "I4 the robbers, hands up, turn their heads to the light (shirt sleeves)",
+  "x": -0.2,
+  "g": -8,
+  "room": "vault"
+ },
+ {
+  "t": 48.329,
+  "kind": "footstep_boot",
+  "desc": "I4 police in gas masks walking in through the gas beyond the door (far, heavy boots on concrete)",
+  "x": 0.35,
+  "g": -8,
+  "room": "vault"
+ },
+ {
+  "t": 48.363,
+  "kind": "footstep_boot",
+  "desc": "I4 police in gas masks walking in through the gas beyond the door (far, heavy boots on concrete)",
+  "x": 0.15,
+  "g": -8,
+  "room": "vault"
+ },
+ {
+  "t": 48.712,
+  "kind": "cough_body",
+  "desc": "I4 the partner, hands up, coughs (physical only)",
+  "x": 0.45,
+  "g": -6,
+  "room": "vault"
+ },
+ {
+  "t": 48.9,
+  "kind": "footstep_boot",
+  "desc": "I4 police in gas masks walking in through the gas beyond the door (far, heavy boots on concrete)",
+  "x": 0.35,
+  "g": -8,
+  "room": "vault"
+ },
+ {
+  "t": 48.934,
+  "kind": "footstep_boot",
+  "desc": "I4 police in gas masks walking in through the gas beyond the door (far, heavy boots on concrete)",
+  "x": 0.15,
+  "g": -8,
+  "room": "vault"
+ },
+ {
+  "t": 49.0909,
+  "kind": "street_ambience",
+  "desc": "I5-I7 Norrmalmstorg: the square in daylight, wind, distant traffic, no voices (49.09-52.73; J continues it)",
+  "g": -12,
+  "room": "street"
+ },
+ {
+  "t": 49.091,
+  "kind": "camera_shutter",
+  "desc": "I5 a press photographer fires: SLR shutter and flash",
+  "x": -0.4,
+  "g": 0,
+  "room": "street"
+ },
+ {
+  "t": 49.091,
+  "kind": "flashbulb",
+  "desc": "I5 the flash unit pops (soft, no whine)",
+  "x": -0.4,
+  "g": 0,
+  "room": "street"
+ },
+ {
+  "t": 49.1,
+  "kind": "crowd_shuffle",
+  "desc": "I5 the crowd behind the barriers shifts (shoes on cobbles, soft; no voices)",
+  "x": 0.0,
+  "g": -8,
+  "room": "street"
+ },
+ {
+  "t": 49.441,
+  "kind": "camera_shutter",
+  "desc": "I5 a press photographer fires: SLR shutter and flash",
+  "x": 0.6,
+  "g": -3,
+  "room": "street"
+ },
+ {
+  "t": 49.441,
+  "kind": "flashbulb",
+  "desc": "I5 the flash unit pops (soft, no whine)",
+  "x": 0.6,
+  "g": -4,
+  "room": "street"
+ },
+ {
+  "t": 49.45,
+  "kind": "blanket",
+  "desc": "I5 Karin flinches at the flash, the grey blanket shifts on her shoulders",
+  "x": -0.05,
+  "g": -5,
+  "room": "street"
+ },
+ {
+  "t": 49.773,
+  "kind": "camera_shutter",
+  "desc": "I5 a press photographer fires: SLR shutter and flash",
+  "x": -0.6,
+  "g": -3,
+  "room": "street"
+ },
+ {
+  "t": 49.773,
+  "kind": "flashbulb",
+  "desc": "I5 the flash unit pops (soft, no whine)",
+  "x": -0.6,
+  "g": -4,
+  "room": "street"
+ },
+ {
+  "t": 49.78,
+  "kind": "blanket",
+  "desc": "I5 Karin flinches at the flash, the grey blanket shifts on her shoulders",
+  "x": -0.05,
+  "g": -5,
+  "room": "street"
+ },
+ {
+  "t": 50.0,
+  "kind": "camera_shutter",
+  "desc": "I5 a press photographer fires: SLR shutter and flash",
+  "x": 0.45,
+  "g": -5,
+  "room": "street"
+ },
+ {
+  "t": 50.364,
+  "kind": "camera_shutter",
+  "desc": "I5b the press pack fires into the lens (SLR shutter, lever wind)",
+  "x": -0.3,
+  "g": 1,
+  "room": "street"
+ },
+ {
+  "t": 50.364,
+  "kind": "flashbulb",
+  "desc": "I5b close flash pop into the lens",
+  "x": -0.3,
+  "g": 0,
+  "room": "street"
+ },
+ {
+  "t": 50.38,
+  "kind": "crowd_shuffle",
+  "desc": "I5b photographers jostle at the barrier (shoes, soft)",
+  "x": 0.2,
+  "g": -8,
+  "room": "street"
+ },
+ {
+  "t": 50.42,
+  "kind": "camera_shutter",
+  "desc": "I5b the press pack fires into the lens (SLR shutter, lever wind)",
+  "x": 0.6,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 50.5,
+  "kind": "camera_shutter",
+  "desc": "I5b the press pack fires into the lens (SLR shutter, lever wind)",
+  "x": 0.1,
+  "g": -3,
+  "room": "street"
+ },
+ {
+  "t": 50.682,
+  "kind": "camera_shutter",
+  "desc": "I5b the press pack fires into the lens (SLR shutter, lever wind)",
+  "x": 0.45,
+  "g": 0,
+  "room": "street"
+ },
+ {
+  "t": 50.682,
+  "kind": "flashbulb",
+  "desc": "I5b close flash pop into the lens",
+  "x": 0.45,
+  "g": -1,
+  "room": "street"
+ },
+ {
+  "t": 50.909,
+  "kind": "camera_shutter",
+  "desc": "I6 the press behind the barrier (right, mid-distance) keep firing",
+  "x": 0.8,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 51.05,
+  "kind": "blanket",
+  "desc": "I6 Karin steps toward them, her arm comes out of the blanket, palm open",
+  "x": 0.45,
+  "g": -3,
+  "room": "street"
+ },
+ {
+  "t": 51.1,
+  "kind": "camera_shutter",
+  "desc": "I6 the press behind the barrier (right, mid-distance) keep firing",
+  "x": 0.85,
+  "g": -10,
+  "room": "street"
+ },
+ {
+  "t": 51.1,
+  "kind": "footstep_shoe",
+  "desc": "I6 the partner walking to the police car (mid-ground, street, soft)",
+  "x": -0.05,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 51.2,
+  "kind": "footstep_shoe",
+  "desc": "I6 an officer walking to the police car (mid-ground, street, soft)",
+  "x": -0.1,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 51.333,
+  "kind": "footstep_shoe",
+  "desc": "I6 an officer walking to the police car (mid-ground, street, soft)",
+  "x": -0.35,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 51.364,
+  "kind": "camera_shutter",
+  "desc": "I6 the press behind the barrier (right, mid-distance) keep firing",
+  "x": 0.9,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 51.38,
+  "kind": "footstep_heel",
+  "desc": "I6 Karin's step forward on the cobbles (soft)",
+  "x": 0.45,
+  "g": -5,
+  "room": "street"
+ },
+ {
+  "t": 51.4,
+  "kind": "footstep_shoe",
+  "desc": "I6 an officer walking to the police car (mid-ground, street, soft)",
+  "x": 0.0,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 51.5,
+  "kind": "footstep_shoe",
+  "desc": "I6 the gunman walking to the police car (mid-ground, street, soft)",
+  "x": -0.2,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 51.65,
+  "kind": "blanket",
+  "desc": "I6 the officer's hand on her shoulder holds her back, the blanket pulls",
+  "x": 0.6,
+  "g": -4,
+  "room": "street"
+ },
+ {
+  "t": 51.767,
+  "kind": "footstep_shoe",
+  "desc": "I6 the partner walking to the police car (mid-ground, street, soft)",
+  "x": -0.1,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 51.818,
+  "kind": "camera_shutter",
+  "desc": "I6 the press behind the barrier (right, mid-distance) keep firing",
+  "x": 0.95,
+  "g": -8,
+  "room": "street"
+ },
+ {
+  "t": 51.867,
+  "kind": "footstep_shoe",
+  "desc": "I6 an officer walking to the police car (mid-ground, street, soft)",
+  "x": -0.15,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 52.0,
+  "kind": "footstep_shoe",
+  "desc": "I6 an officer walking to the police car (mid-ground, street, soft)",
+  "x": -0.4,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 52.067,
+  "kind": "footstep_shoe",
+  "desc": "I6 an officer walking to the police car (mid-ground, street, soft)",
+  "x": -0.05,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 52.167,
+  "kind": "footstep_shoe",
+  "desc": "I6 the gunman walking to the police car (mid-ground, street, soft)",
+  "x": -0.25,
+  "g": -6,
+  "room": "street"
+ },
+ {
+  "t": 52.2727,
+  "kind": "camera_shutter",
+  "desc": "I7 the photographer in close-up fires into the lens on the Syndrum fill",
+  "x": -0.15,
+  "g": -1,
+  "room": "street"
+ },
+ {
+  "t": 52.2727,
+  "kind": "flashbulb",
+  "desc": "I7 the flash gun pops into the lens",
+  "x": -0.15,
+  "g": -2,
+  "room": "street"
+ },
+ {
+  "t": 52.3955,
+  "kind": "camera_shutter",
+  "desc": "I7 the photographer in close-up fires into the lens on the Syndrum fill",
+  "x": 0.2,
+  "g": -1,
+  "room": "street"
+ },
+ {
+  "t": 52.3955,
+  "kind": "flashbulb",
+  "desc": "I7 the flash gun pops into the lens",
+  "x": 0.2,
+  "g": -2,
+  "room": "street"
+ },
+ {
+  "t": 52.5,
+  "kind": "camera_shutter",
+  "desc": "I7 the photographer in close-up fires into the lens on the Syndrum fill",
+  "x": -0.1,
+  "g": -1,
+  "room": "street"
+ },
+ {
+  "t": 52.5,
+  "kind": "flashbulb",
+  "desc": "I7 the flash gun pops into the lens",
+  "x": -0.1,
+  "g": -2,
+  "room": "street"
+ },
+ {
+  "t": 52.6227,
+  "kind": "camera_shutter",
+  "desc": "I7 the photographer in close-up fires into the lens on the Syndrum fill",
+  "x": 0.15,
+  "g": -1,
+  "room": "street"
+ },
+ {
+  "t": 52.6227,
+  "kind": "flashbulb",
+  "desc": "I7 the flash gun pops into the lens",
+  "x": 0.15,
+  "g": -2,
+  "room": "street"
+ }
+]

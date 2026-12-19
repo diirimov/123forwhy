@@ -28,7 +28,7 @@ ssSection(29.0909, 36.3636, 'G');
 // ---------------------------------------------------------------- where everyone is (vault metres; see SS_VAULT)
 const SG = {
     karin: [0.36, 1.05], partner: [0.92, 1.86], maj: [1.45, 2.25], elin: [1.85, 3.05],
-    table: [-1.16, 2.98], sven: [-1.53, 2.98], gunman: [-0.79, 2.98],
+    table: [-1.16, 2.88], sven: [-1.56, 2.98], gunman: [-0.76, 2.98],
     seatP: [0.86, 1.86], seatS: [-1.74, 3.0], seatG: [-0.58, 3.0],
 };
 const SG_LAMP = '#ffc690', SG_STEEL = '#59625e';
@@ -491,4 +491,107 @@ function sGQ(c, q) {   // an arm's wrist and elbow (handFn's local frame) in the
     const w = tp([q.wx, q.wy]), e = tp(q.el), dx = w[0] - e[0], dy = w[1] - e[1], l = Math.hypot(dx, dy) || 1;
     return { w, e, fx: dx / l, fy: dy / l, rot: Math.atan2(dy, dx) + Math.PI / 2 };
 }
-/*G4BODY*/
+shot2(32.5, 33.6364, (ctx, lt, t) => {
+    const u = lt / 1.1364, hh = ssHand(t, 3, 47), b = sABeam(t, 0.1).b, TX = SG.table[0], TZ = SG.table[1], top = 0.6;
+    const C = cvCam({ f: lerp(2300, 2380, easeInOut(u, 2)), cx: 540 + hh.x, hy: 330 + hh.y, X: TX + 0.02, Y: 1.7 }); C.near = 0.6;
+    sAVault(ctx, t, C, { ajar: 0.42 });
+    sGLitter(ctx, C, t, SG_LITTER.filter(q => q[1] > 3.2));
+    // ---- the beats: the card up (32.5 – 32.64), slapped down on the Fmaj7 downbeat (32.727); the gunman takes up his
+    // lighter (32.9), offers it (– 33.15), flicks it on the clap (33.18), Sven leans in, draws (33.28), sits back
+    const raise = smooth(span(t, 32.5, 32.64)), down = t >= 32.727 ? 1 : 0, slap = ssGasp(t, 32.727, 0.02, 0.25);
+    const jump = t > 32.727 ? Math.max(0, Math.sin(Math.min(1, (t - 32.727) / 0.16) * Math.PI)) * Math.exp(-(t - 32.727) * 4) : 0;
+    const take = smooth(span(t, 32.88, 32.97)), reach = smooth(span(t, 32.96, 33.15)) * (1 - smooth(span(t, 33.47, 33.62)));
+    const lean = smooth(span(t, 33.02, 33.18)) * (1 - smooth(span(t, 33.42, 33.6)));
+    const lidOpen = t >= 33.12 && t < 33.47, flame = t >= 33.18 ? 1 - smooth(span(t, 33.43, 33.47)) : 0, drawK = ssGasp(t, 33.28, 0.12, 0.35), lit = t > 33.3;
+    const tap = ssPulse('kick', t, 0.08, 0.01), held = take > 0.5;
+    // ---- the table: two drawers stood on end, a third laid across as the top (the caged lamp right above it)
+    const pT = (dx, dz, y = top) => cvP(C, TX + dx, y, TZ + dz);
+    const PS = ssV3Cast('sven', t), PG = ssV3Cast('gunmanShirt', t), LtS = sGLt(SG.sven[0], SG.sven[1], t, { x: 0.55, k: 1.0 }), LtG = sGLt(SG.gunman[0], SG.gunman[1], t, { x: -0.4, k: 1.0 });
+    const exS = { yaw: 0.5, lookX: 0.5 - 0.3 * raise * (1 - down) - 0.1 * lean, lookY: 0.4 + 0.3 * lean, pitch: 0.14 + 0.06 * raise * (1 - down) + 0.05 * lean, roll: 0.02, smile: 0.05 + 0.2 * slap + 0.14 * down * (1 - lean), cheek: 0.08 + 0.14 * down,
+        browUp: 0.12 * raise * (1 - down), jaw: 0.0, press: 0.3 * lit, open: 0.86 - 0.2 * drawK, blink: hxBlink(t, 551, 3.3), breath: 0.35 + 0.12 * Math.sin(t * 1.6) + 0.4 * drawK, still: true };
+    const exG = { yaw: -0.5, lookX: -0.5 + 0.1 * reach, lookY: 0.5 - 0.3 * slap - 0.1 * reach, pitch: 0.14, roll: -0.02, browUp: 0.1 + 0.35 * slap, browDown: 0.08, smile: 0.06 + 0.16 * down * (1 - reach), cheek: 0.05 + 0.1 * down * (1 - reach),
+        open: 0.84, blink: hxBlink(t, 553, 3.7), breath: 0.35 + 0.1 * Math.sin(t * 1.4), still: true };
+    const gS = sGSeat(C, SG.sven[0], SG.sven[1] + 0.02, PS, { bodyYaw: 0.5, ex: exS, trousers: '#3a3b42', shoe: '#2a1a10' });
+    const gG = sGSeat(C, SG.gunman[0], SG.gunman[1] + 0.02, PG, { bodyYaw: -0.5, ex: exG, trousers: '#46352a', shoe: '#2a1a10' });
+    gS.lean = 0.1 * lean; gG.lean = -0.05 * reach;
+    const sS = gS.s, sG = gG.s;
+    // Sven's cigarette, unlit in his lips (in his leaning frame), its tip in the shot
+    const mouth0 = [gS.F[0] + 70 * sS, gS.fy + 165 * sS], cr0 = 0.22, tip0 = [mouth0[0] + Math.cos(cr0) * 150 * sS, mouth0[1] + Math.sin(cr0) * 150 * sS], cigTip = gS.lp(tip0);
+    // ---- the hands' places (shot space). Sven's playing hand: at his chest with the card, up beside his head, slapped flat
+    // on the pile. The gunman's far hand: on the table by the gun, on the lighter, then up under the cigarette's tip.
+    const LH = 1.7;   // the lighter's scale (a petrol lighter is ~57 mm: two thirds of a palm)
+    const fdir = r => [Math.sin(r), -Math.cos(r)], fistC = (w, r, s) => { const d = fdir(r); return [w[0] + d[0] * 128 * s, w[1] + d[1] * 128 * s]; };
+    const rOffer = -Math.PI / 2 + 0.25, dO = fdir(rOffer), lightPt = pT(0.16, -0.14);
+    // the flame's upper half wraps the tip: the lighter's base 215 (x LH/1.7) under it, the fist 60 under the base
+    // (the lighter tilted toward him, so the fist stays clear of his chest: base = tip - 215 u, fist = base - 60 u)
+    const LR = -0.28, uL = [Math.sin(LR), -Math.cos(LR)], fcO = [cigTip[0] - uL[0] * (215 * LH / 1.7 + 60) * sG, cigTip[1] - uL[1] * (215 * LH / 1.7 + 60) * sG];
+    const wOffer = [fcO[0] - dO[0] * 128 * sG, fcO[1] - dO[1] * 128 * sG];
+    const dT = fdir(-Math.PI / 2 - 0.1), wTake = [lightPt[0] - dT[0] * 128 * sG, lightPt[1] + 10 * sG - dT[1] * 128 * sG];
+    const wRest = pT(0.25, -0.05);
+    const gHand = take < 1 ? [lerp(wRest[0], wTake[0], take), lerp(wRest[1], wTake[1], take)] : [lerp(wTake[0], wOffer[0], reach), lerp(wTake[1], wOffer[1], reach)];
+    const sPile = pT(-0.2, -0.09);
+    // ---- the drawers they sit on, the table, what lies on it
+    gS.box(ctx, t, { w: 0.42, num: '231' }); gG.box(ctx, t, { w: 0.42, num: '186' });
+    sGBox(ctx, C, TX, TZ, 0.44, 0.4, 0.3, t, { pullY: 0.35 }); sGBox(ctx, C, TX, TZ, 0.5, 0.44, top, t, { noShadow: true, pullY: 0.25, num: '209' });
+    sGOnFloor(ctx, C, TX, top + 0.002, TZ, () => { const Lt = { amb: '#2a2430', key: '#ffe0b8' };
+        ctx.strokeStyle = 'rgba(200,210,205,0.18)'; ctx.lineWidth = 0.002; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-0.21 + i * 0.07, -0.2); ctx.lineTo(-0.18 + i * 0.07, 0.19); ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(80,46,20,0.45)'; ctx.lineWidth = 0.005; ctx.beginPath(); ctx.ellipse(-0.15, 0.13, 0.035, 0.035, 0, 0, TAU); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0.1, 0.16, 0.035, 0.035, 0, 0, TAU); ctx.stroke();
+        ctx.save(); ctx.scale(1, -1);   // card space: up = away from the lens
+        sGCard(ctx, -0.06, 0.06, 0.09, 0.3, true, 'Q', '♣', Lt, {}); sGCard(ctx, -0.09, 0.04, 0.09, -0.2, true, '3', '♦', Lt, {});
+        if (down) sGCard(ctx, -0.08, 0.07 - 0.004 * jump, 0.09, 0.12 + 0.05 * jump, true, '7', '♥', Lt, {});
+        sGCard(ctx, -0.17, -0.08, 0.09, 1.4, false, '', '', Lt, {}); sGCard(ctx, -0.172, -0.077, 0.09, 1.42, false, '', '', Lt, {}); sGCard(ctx, -0.174, -0.074, 0.09, 1.43, false, '', '', Lt, {});
+        for (let i = 0; i < 9; i++) { const R = rngFrom(900 + i), x = (i < 4 ? -0.05 : 0.03) + R() * 0.06, y = (i < 4 ? 0.15 : 0.12) + R() * 0.05, j = jump * 0.012 * R(); ctx.strokeStyle = '#e8d8a8'; ctx.lineWidth = 0.004; ctx.beginPath(); ctx.moveTo(x, y + j); ctx.lineTo(x + Math.cos(R() * 6) * 0.04, y + j + Math.sin(R() * 6) * 0.04); ctx.stroke();
+            ctx.fillStyle = '#b8302a'; ctx.beginPath(); ctx.arc(x, y + j, 0.004, 0, TAU); ctx.fill(); }
+        ctx.restore();
+        // the gun lying on its side on his half, the muzzle to the wall; its thickness a darker copy toward the lens
+        const gun = (dy, f) => { ctx.save(); ctx.translate(0.07, 0.04 + dy); ctx.scale(1, -1); ctx.rotate(-0.7); if (f) ctx.filter = f; ssGun(ctx, 0, 0, 0.0058, 0, { x: -0.3, key: '#ffe0c0', amb: '#141418' }, {}); ctx.restore(); };
+        ctx.save(); ctx.filter = 'blur(0.012px)'; ctx.fillStyle = 'rgba(8,8,12,0.4)'; ctx.translate(0.09, 0.03); ctx.rotate(0.7); ctx.beginPath(); ctx.ellipse(0, 0, 0.28, 0.045, 0, 0, TAU); ctx.fill(); ctx.restore();
+        gun(-0.016, 'brightness(0.35)'); gun(0, null);
+        // the lighter on the table until he takes it up
+        if (!held) { ctx.save(); ctx.translate(0.16, -0.14); ctx.rotate(0.5); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-0.017, -0.026, 0.04, 0.06); ctx.fillStyle = lg(ctx, -0.02, 0, 0.02, 0, [[0, '#5a5e64'], [0.4, '#d8dce2'], [1, '#3a3e44']]); ctx.fillRect(-0.019, -0.029, 0.038, 0.058); ctx.restore(); }
+        // the hands' soft shadows on the top
+        ctx.fillStyle = 'rgba(10,8,12,0.3)'; ctx.filter = 'blur(0.01px)';
+        if (down) { ctx.beginPath(); ctx.ellipse(-0.13, -0.1, 0.08, 0.04, 0, 0, TAU); ctx.fill(); }
+        ctx.globalAlpha = 1 - clamp(reach * 2); ctx.beginPath(); ctx.ellipse(0.18, -0.06, 0.08, 0.04, 0, 0, TAU); ctx.fill(); ctx.filter = 'none'; ctx.globalAlpha = 1; });
+    // the tin-lid ashtray (Sven's corner) and a mug at the back
+    { const s = C.f / TZ, a = pT(-0.17, -0.16); ctx.fillStyle = '#4a4e52'; ctx.beginPath(); ctx.ellipse(a[0], a[1], 0.06 * s, 0.06 * s * 0.3, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#26262a'; ctx.beginPath(); ctx.ellipse(a[0], a[1] - 1, 0.047 * s, 0.047 * s * 0.27, 0, 0, TAU); ctx.fill();
+      for (let i = 0; i < 4; i++) { ctx.fillStyle = '#e8e0d0'; ctx.fillRect(a[0] - 0.035 * s + i * 0.018 * s, a[1] - 0.006 * s - jump * 3, 0.016 * s, 0.005 * s); }
+      const m = pT(-0.11, 0.15); contactShadow(ctx, m[0], m[1], 0.06 * s, 0.5); sGMug(ctx, m[0], m[1] - jump * 2, s * 0.0011, 0, { x: -0.3, key: '#ffe0b8', amb: '#201c28' }, { fill: 0.3, view: 0.3, handle: -1 }); }
+    // ---- Sven. Near hand (L): his cards, a fist at his chest; far hand (R): plays
+    const fl = flame > 0.01 ? { key: col(mix('#ffd4a4', '#ffb060', 0.5 * flame)), k: 1 + 0.25 * flame } : {};
+    { const s = sS, sL = gS.sock(-1), sR = gS.sock(1), rF = 1.2;
+      const wL = [sL[0] + 200 * s, sL[1] + 420 * s + 3 * s * Math.sin(t * 1.6)], eL = [sL[0] - 10 * s, sL[1] + 540 * s];
+      const wPre = [sR[0] + 120 * s, sR[1] + 400 * s], wUp = [sR[0] + 170 * s, sR[1] - 40 * s], wDn = gS.li(sPile);
+      const wR = down ? wDn : [lerp(wPre[0], wUp[0], raise), lerp(wPre[1], wUp[1], raise)];
+      const eR = down ? [sR[0] + 150 * s, sR[1] + 380 * s] : [lerp(sR[0] + 60 * s, sR[0] + 230 * s, raise), lerp(sR[1] + 540 * s, sR[1] + 330 * s, raise)];
+      gS.fo.arms = {
+          L: { w: wL, elbow: eL, handFn: (c, q0) => { const M = c.getTransform(); c.setTransform(CV2_BASE); const fc = fistC(wL, rF, s);
+              sGFan(c, fc[0], fc[1] - 20 * s, 165 * s, rF - Math.PI / 2, 5, 0.22, LtS, {}); cvHand2(c, wL[0], wL[1], s, rF, 1, PS.skin, LtS, { pose: 'fist', roll: 0.6, size: 1.08 }); c.setTransform(M); } },
+          R: { w: wR, elbow: eR, handFn: (c, q0) => { const q = sGQ(c, q0), M = c.getTransform(); c.setTransform(CV2_BASE);
+              if (down) cvHand2(c, wR[0], wR[1], s, Math.PI / 2 + 0.1, 1, PS.skin, LtS, { pose: 'flat', roll: -1.1, size: 1.08 });
+              else { const r = q.rot, d = fdir(r); sGCard(c, wR[0] + d[0] * 290 * s, wR[1] + d[1] * 290 * s, 165 * s, r, true, '7', '♥', LtS, { dim: 0.1 }); cvHand2(c, wR[0], wR[1], s, r, 1, PS.skin, LtS, { pose: 'pinch', roll: -0.5, size: 1.08 }); }
+              c.setTransform(M); } } }; }
+    // ---- the gunman. Near hand (R): his cards, tapped on the kicks; far hand (L): the table, the lighter, the flame
+    let flamePt = null;
+    { const s = sG, sL = gG.sock(-1), sR = gG.sock(1), rF = -1.2;
+      const wR = [sR[0] - 200 * s, sR[1] + 420 * s - 5 * s * tap], eR = [sR[0] + 10 * s, sR[1] + 540 * s];
+      const wL = gG.li(gHand), eL = [lerp(sL[0] - 130 * s, sL[0] - 110 * s, reach), lerp(sL[1] + 390 * s, sL[1] + 330 * s, reach)];
+      const rL = held ? lerp(-Math.PI / 2 - 0.1, rOffer, reach) : -Math.PI / 2 - 0.3;
+      gG.fo.arms = {
+          R: { w: wR, elbow: eR, handFn: (c) => { const M = c.getTransform(); c.setTransform(CV2_BASE); const fc = fistC(wR, rF, s);
+              sGFan(c, fc[0], fc[1] - 20 * s, 165 * s, rF + Math.PI / 2, 5, 0.22, LtG, {}); cvHand2(c, wR[0], wR[1], s, rF, -1, PG.skin, LtG, { pose: 'fist', roll: 0.6, size: 1.08 }); c.setTransform(M); } },
+          L: { w: wL, elbow: eL, handFn: (c) => { const M = c.getTransform(); c.setTransform(CV2_BASE);
+              if (held) { const fc = fistC(wL, rL, s), lr = LR * reach, k = (10 + 50 * reach) * s, lb = [fc[0] + Math.sin(lr) * k, fc[1] - Math.cos(lr) * k];
+                  const fp = sGLighter(c, lb[0], lb[1], s * LH, lr, flame, t, { open: lidOpen }); if (fp) flamePt = gG.lp(fp);
+                  cvHand2(c, wL[0], wL[1], s, rL, -1, PG.skin, LtG, { pose: 'fist', roll: 0.6, size: 1.08 }); }
+              else cvHand2(c, wL[0], wL[1], s, rL, -1, PG.skin, LtG, { pose: 'drape', roll: 1.1, size: 1.08 });
+              c.setTransform(M); } } }; }
+    // ---- draw: Sven, his cigarette, the gunman (his arm reaches in front of Sven), the smoke
+    sALit(ctx, 'g4sv', c => { gS.draw(c, Object.assign({}, LtS, fl), t, false); gS.inLean(c, () => sGCig(c, mouth0[0], mouth0[1], sS, cr0, lit ? 0.5 + 0.5 * drawK : 0, t, { lit })); }, { rims: [{ dx: -3, dy: 1, c: '#a8c0ff', a: 0.25 + 0.3 * b, blur: 1.5 }] });
+    sALit(ctx, 'g4gm', c => gG.draw(c, Object.assign({}, LtG, fl), t, false), { rims: [{ dx: 3, dy: 1, c: '#a8c0ff', a: 0.25 + 0.3 * b, blur: 1.5 }] });
+    if (lit) sGSmoke(ctx, cigTip[0], cigTip[1], sS, 0.9, t, 33.3, 5);
+    const fp = (X, Y, Z, r, c, a) => { const p = cvP(C, X, Y, Z), s = C.f / Z; return { x: p[0], y: p[1], r: r * s, c, a }; };
+    const lights = [fp(TX, 0.8, TZ - 0.1, 0.7, '#ffd8b0', 0.65), fp(SG.sven[0], 1.15, TZ, 0.4, '#ffe0c0', 0.5), fp(SG.gunman[0], 1.15, TZ, 0.4, '#ffe0c0', 0.5)];
+    if (flame > 0.01 && flamePt) lights.push({ x: flamePt[0], y: flamePt[1], r: 330, c: '#ffb868', a: 0.9 * flame });
+    sAVaultFinish(ctx, t, C, { amb: '#544a58', beaconK: 0.2, lamp: 1.0, lights });
+}, { post: { grade: 'rgba(80,52,28,0.12)', vig: 0.95 }, name: 'G4 the card game: the slap, the light' });
