@@ -647,7 +647,7 @@ shot2(50.3636, 50.9091, (ctx, lt, t) => {
         { shade: ['#7a6a70', [{ x: W + 100, y: 500, r: 1100, c: '#fff0d4', a: 0.8 }, { x: 540, y: 700, r: 900, c: '#ffffff', a: 0.7 * fl }]], rims: [{ dx: -5, dy: 0, c: '#ffd8a0', a: 0.45, blur: 2 }] }); }
     // the photographers facing us, staggered, each firing on his beat
     const order = sI_PRESSB.slice().sort((a, b) => b[1] - a[1]);
-    for (const [X, Z, seed, fem, yw, tp] of order) { const P = ssPerson70(seed, { female: fem, over: fem ? { top: 'blouse70', blouse: '#c8a878' } : { top: seed === 5573 ? 'knit70' : 'blazer', blazer: '#4a4a52', knitCol: '#6a5a3a' } });
+    for (const [X, Z, seed, fem, yw, tp] of order) { const P = ssPerson70(seed, { female: fem, over: fem ? { top: 'blouse70', blouse: '#3e5c74', skirt: '#2a2e3a', legs: '#2a2e3a' } : { top: seed === 5573 ? 'knit70' : 'blazer', blazer: '#4a4a52', knitCol: '#6a5a3a' } });
         const pop = sIPop(t, tp, 1), sd = X < 0.3 ? -1 : 1;
         sALit(ctx, 'iPh' + seed, c => sIPhotog(c, C, X, Z, P, Lt, t, { sd: -sd, yaw: yw * -sd, pop }),
             { shade: ['#7a6a70', [{ x: W + 100, y: 500, r: 1100, c: '#fff0d4', a: 0.8 }, { x: 540, y: 700, r: 900, c: '#ffffff', a: 0.7 * fl }]], rims: [{ dx: -5, dy: 0, c: '#ffd8a0', a: 0.45, blur: 2 }] }); }
