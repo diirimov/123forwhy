@@ -940,14 +940,14 @@ shot2(44.2136, 44.4409, (ctx, lt, t) => {
 function sHMirror(ctx, x, fn) { ctx.save(); ctx.translate(2 * x, 0); ctx.scale(-1, 1); const r = fn(); ctx.restore(); return r; }
 function sHLine(cc, CC, tc, look) {
     const up = look === 'up';
-    sHSven(cc, CC, -0.4, 4.4, tc, up ? { lookX: 0.2, lookY: -0.95, pitch: -0.14, yaw: 0.08, browUp: 0.5, wide: 0.35, blink: 0 } : { lookX: 0.6, lookY: 0.15, yaw: 0.2, blink: 0 });
-    sHMaj(cc, CC, 0.1, 4.35, tc, up ? { lookX: 0.15, lookY: -0.95, pitch: -0.16, yaw: 0.05, browUp: 0.55, wide: 0.4, blink: 0 } : { lookX: 0.7, lookY: 0.1, yaw: 0.3, fearBrow: 0.8, wide: 0.45, blink: 0 });
-    sHElin(cc, CC, 0.68, 4.1, tc, up ? { lookX: 0.1, lookY: -0.95, pitch: -0.15, yaw: 0.0, browUp: 0.5, wide: 0.35, blink: 0 } : { lookX: 0.85, lookY: 0.1, yaw: 0.35, wide: 0.4, blink: 0 });
+    sHSven(cc, CC, -0.4, 4.4, tc, up ? { lookX: 0.2, lookY: -1.5, pitch: -0.14, yaw: 0.08, browUp: 0.5, wide: 0.35, blink: 0 } : { lookX: 0.6, lookY: 0.15, yaw: 0.2, blink: 0 });
+    sHMaj(cc, CC, 0.1, 4.35, tc, up ? { lookX: 0.15, lookY: -1.5, pitch: -0.16, yaw: 0.05, browUp: 0.55, wide: 0.4, blink: 0 } : { lookX: 0.7, lookY: 0.1, yaw: 0.3, fearBrow: 0.8, wide: 0.45, blink: 0 });
+    sHElin(cc, CC, 0.68, 4.1, tc, up ? { lookX: 0.1, lookY: -1.5, pitch: -0.15, yaw: 0.0, browUp: 0.5, wide: 0.35, blink: 0 } : { lookX: 0.85, lookY: 0.1, yaw: 0.35, wide: 0.4, blink: 0 });
     // the robbers, mirrored for 'door' so their guns point left, at the gap (their key light from the door)
     const G = cvP(CC, 1.3, 0, 3.95), Pt = cvP(CC, 2.0, 0, 3.3);
     if (up) {
-        sHRobber(cc, CC, 2.0, 3.3, tc, { P: sHPartP(tc), yaw: -0.3, aim: 0.1, weight: 0.4, ex: { yaw: -0.15, pitch: -0.18, lookX: -0.3, lookY: -0.95, browUp: 0.45, wide: 0.35, jaw: 0.08, blink: 0 } });
-        sHRobber(cc, CC, 1.3, 3.95, tc, { yaw: -0.12, aim: 0.05, weight: -0.5, ex: { yaw: -0.12, pitch: -0.2, lookX: -0.35, lookY: -0.95, browUp: 0.35, wide: 0.3, browDown: 0.1, blink: 0 } });
+        sHRobber(cc, CC, 2.0, 3.3, tc, { P: sHPartP(tc), yaw: -0.3, aim: 0.1, weight: 0.4, ex: { yaw: -0.15, pitch: -0.18, lookX: -0.3, lookY: -1.5, browUp: 0.45, wide: 0.35, jaw: 0.08, blink: 0 } });
+        sHRobber(cc, CC, 1.3, 3.95, tc, { yaw: -0.12, aim: 0.05, weight: -0.5, ex: { yaw: -0.12, pitch: -0.2, lookX: -0.35, lookY: -1.5, browUp: 0.35, wide: 0.3, browDown: 0.1, blink: 0 } });
     } else {
         sHMirror(cc, Pt[0], () => sHRobber(cc, CC, 2.0, 3.3, tc, { P: sHPartP(tc), yaw: 0.35, aim: 1, gunRot: 0.08, weight: 0.3, ex: { yaw: 0.35, lookX: 0.7, lookY: 0.1, browDown: 0.5, browIn: 0.5, press: 0.5, blink: 0 } }));
         sHMirror(cc, G[0], () => sHRobber(cc, CC, 1.3, 3.95, tc, { yaw: 0.3, aim: 1, gunRot: 0.1, weight: -0.4, ex: { yaw: 0.3, lookX: 0.75, lookY: 0.1, browDown: 0.6, browIn: 0.5, press: 0.6, blink: 0 } }));
@@ -961,7 +961,18 @@ shot2(44.4409, 44.6682, (ctx, lt, t) => {
     const hh = ssHand(t, 3, 241), u = easeOut(clamp(lt / 0.227), 2), z = 1 + 0.035 * u, b = sHBeam(t).b;
     ctx.save(); ctx.translate(hh.x, hh.y); ctx.translate(560, 820); ctx.scale(z, z); ctx.translate(-560, -820);
     sHStill(ctx, 'h13', c => { const tc = 44.55, C = cvCam(SH_C13); C.near = 0.5;
-        sHVaultBG(c, tc, C, { figs: (cc, CC) => sHLine(cc, CC, tc, 'door') }); });
+        sHVaultBG(c, tc, C, {});
+        // their shadows thrown toward us by the light in the gap behind them
+        for (const [X, Z, w] of [[-0.4, 4.4, 0.5], [0.1, 4.35, 0.5], [0.68, 4.1, 0.5], [1.3, 3.95, 0.4], [2.0, 3.3, 0.4]]) { const a = cvP(C, X - 0.25, 0, Z), b2 = cvP(C, X - 0.45, 0, Z - 1.6), wa = w * C.f / Z, wb = w * 1.4 * C.f / (Z - 1.6);
+            c.save(); c.filter = 'blur(10px)'; c.fillStyle = lg(c, 0, a[1], 0, b2[1], [[0, 'rgba(4,6,14,0.6)'], [1, 'rgba(4,6,14,0)']]); c.beginPath(); c.moveTo(a[0] - wa / 2, a[1]); c.lineTo(a[0] + wa / 2, a[1]); c.lineTo(b2[0] + wb / 2, b2[1]); c.lineTo(b2[0] - wb / 2, b2[1]); c.closePath(); c.fill(); c.restore(); }
+        // the figures backlit by the gap: their fronts in shadow, the light only on the faces turned to it
+        const lf = (X, Y, Z, r, cl, a) => { const q = cvP(C, X, Y, Z); return { x: q[0], y: q[1], r: r * C.f / Z, c: cl, a }; };
+        sALit(c, 'h13f', c2 => sHLine(c2, C, tc, 'door'), { shade: ['#2a3050', [lf(0.2, 0.95, 4.3, 0.55, '#ffffff', 0.85), lf(1.4, 1.65, 3.95, 0.45, '#ffffff', 0.85), lf(2.0, 1.65, 3.3, 0.45, '#ffffff', 0.8), lf(1.6, 1.3, 3.6, 0.6, '#dfe6ff', 0.5)]],
+            rims: [{ dx: -3, dy: -2, c: SA_BLUE2, a: 0.55, blur: 2 }, { dx: 3, dy: -2, c: SA_BLUE2, a: 0.35, blur: 2 }] });
+        // in the foreground, soft: the drawer she phoned from, the telephone on it, its cord
+        const Lf = { x: -0.5, key: '#d8e0ff', amb: '#1a1e30', rim: '#a8c0ff', rimK: 0.8, k: 0.8 };
+        cvBlurLayer(c, 'h13fg', 9, c2 => { sHDrawerTop(c2, -80, 520, 1600, 1660, 40, Lf); sHCord(c2, [[300, 1590], [420, 1560], [560, 1640], [700, 1760], [760, 2000]], 12, Lf, { ph: 0 }); sHPhone(c2, 210, 1640, 20, 0, Lf, 0.3, {});
+            c2.fillStyle = 'rgba(6,8,16,0.35)'; c2.fillRect(-80, 1660, 600, 400); }); });
     // the gap's light breathing with the corridor beacon
     { const C = cvCam(SH_C13), d = cvP(C, 0.45 + 0.55, 1.1, 4.78); ctx.save(); ctx.globalCompositeOperation = 'screen';
       ctx.fillStyle = rg(ctx, d[0], d[1], 10, 360, [[0, col('#dce8ff', 0.08 + 0.2 * b)], [0.5, col(SH_BLUE, 0.05 + 0.1 * b)], [1, col(SH_BLUE, 0)]]); ctx.fillRect(-60, -60, W + 120, H + 120); ctx.restore(); }
@@ -976,7 +987,7 @@ function sHEyesECU(c, key, look, t) {
     c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#141a2c'], [0.5, '#1c2238'], [1, '#0c0e16']]); c.fillRect(0, 0, W, H);
     c.save(); c.filter = 'blur(40px)'; c.fillStyle = 'rgba(120,150,255,0.55)'; c.beginPath(); c.arc(1020, 820, 260, 0, TAU); c.fill(); c.fillStyle = 'rgba(255,200,140,0.45)'; c.beginPath(); c.arc(80, 300, 220, 0, TAU); c.fill(); c.restore();
     const F = sAKarinFear(44.75, { seed: 261, rate: 2.2, sh: 0.4 });
-    const ex = sAMerge(F.e, { yaw: 0.06, pitch: up ? -0.1 : 0.0, roll: -0.02, lookX: up ? 0.2 : 0.8, lookY: up ? -0.95 : 0.05, wide: up ? 0.65 : 0.5, browUp: up ? 0.7 : 0.45, fearBrow: 0.85, browIn: 0.65, jaw: 0.08, tear: 1, blink: 0, still: true });
+    const ex = sAMerge(F.e, { yaw: 0.06, pitch: up ? -0.14 : 0.0, roll: -0.02, lookX: up ? 0.15 : 0.8, lookY: up ? -1.75 : 0.05, wide: up ? 0.5 : 0.5, browUp: up ? 0.85 : 0.45, fearBrow: 0.85, browIn: 0.65, jaw: 0.08, tear: 1, blink: 0, still: true });
     const Lt = { x: 0.35, key: '#eef2ff', amb: '#141a30', rim: '#ffc890', rimK: 0.7, k: 0.86 };
     sALit(c, key + 'L', c2 => { hvFace(c2, fx, fy, s, sHKarinP(t), ex, Lt, t, { arms: { L: false, R: false } }); sHTear(c2, fx, fy, s, ex, -1, 0.75, Lt); },
         { shade: ['#323a58', [{ x: fx + 160 * s, y: fy - 330 * s, r: 520 * s, c: '#f2f6ff', a: 0.6 }, { x: fx - 330 * s, y: fy + 60 * s, r: 320 * s, c: '#ffc890', a: 0.45 }, { x: fx + 330 * s, y: fy + 40 * s, r: 260 * s, c: '#a8b8ff', a: 0.35 }]],
@@ -1020,7 +1031,7 @@ function sHCeilHoles(ctx, t, C) {
 // the light shaft from the open hole down through the dust (screen), and the dust running from all three
 function sHCeilDust(ctx, t, C, tl) {
     const V = SS_VAULT, [hx, hz] = sH_HOLE, a = cvP(C, hx, V.H, hz), b = cvP(C, hx + 0.05, 0, hz - 0.2), r0 = 0.06 * C.f / hz;
-    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, a[0], a[1], b[0], b[1], [[0, 'rgba(230,238,255,0.5)'], [0.6, 'rgba(200,214,255,0.14)'], [1, 'rgba(200,214,255,0)']]);
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, a[0], a[1], b[0], b[1], [[0, 'rgba(236,242,255,0.7)'], [0.55, 'rgba(205,218,255,0.24)'], [1, 'rgba(200,214,255,0)']]);
     ctx.beginPath(); ctx.moveTo(a[0] - r0, a[1]); ctx.lineTo(a[0] + r0, a[1]); ctx.lineTo(b[0] + r0 * 5, b[1]); ctx.lineTo(b[0] - r0 * 5, b[1]); ctx.closePath(); ctx.fill(); ctx.restore();
     for (const [i, [x, z]] of [sH_HOLE, ...sH_DRILLS].entries()) { const p = cvP(C, x, V.H, z), s = C.f / z;
         for (let k = 0; k < 22; k++) { const r1 = hash(i * 31 + k * 1.7), r2 = hash(i * 17 + k * 2.3), per = 0.5 + 0.4 * r2, age = ((tl + r1 * per) % per) / per, d = age * age;
@@ -1031,17 +1042,21 @@ function sHCeilDust(ctx, t, C, tl) {
 shot2(44.8955, SH_END, (ctx, lt, t) => {
     // the stop: from 45.000 time stands still; the frame keeps only the push, the colour draining, the rip's punch
     const tf = Math.min(t, SH_STOP), drain = smooth(span(t, SH_STOP, SH_STOP + 0.3)), rip = t >= 45.123 ? easeOut(clamp((t - 45.123) / 0.05), 2) : 0;
-    const zoom = 1 + 0.015 * easeOut(clamp((tf - 44.8955) / 0.105)) + 0.03 * smooth(span(t, SH_STOP, SH_END)) + 0.025 * rip, hh = ssHand(tf, 3, 251);
-    ctx.save(); ctx.translate(hh.x, hh.y); ctx.translate(540, 900); ctx.scale(zoom, zoom); ctx.translate(-540, -900);
+    // (the push ends on 820/780 about the optical centre: the last frame is I1's first framing, frozen)
+    const zoom = 1 + 0.012 * easeOut(clamp((tf - 44.8955) / 0.105)) + 0.024 * smooth(span(t, SH_STOP, SH_END)) + 0.0153 * rip, hh = ssHand(tf, 3, 251);
+    ctx.save(); ctx.translate(hh.x * (1 - smooth(span(t, 45.3, SH_END))), hh.y * (1 - smooth(span(t, 45.3, SH_END)))); ctx.translate(540, 1080); ctx.scale(zoom, zoom); ctx.translate(-540, -1080);
     // the room, the ceiling, the figures (cached at the freeze instant: the shot has 0.105 s of motion, then holds)
     sHStill(ctx, 'h15', c => { const tc = SH_STOP, C = cvCam(SH_C15); C.near = 0.45;
         sAVault(c, tc, C, { ajar: 0.42, bph: SH_BPH }); sHCeilHoles(c, tc, C); sAProps(c, tc, C, 'far');
-        sHLine(c, C, tc, 'up'); sAProps(c, tc, C, 'mid');
+        { const lf = (X, Y, Z, r, cl, a) => { const q = cvP(C, X, Y, Z); return { x: q[0], y: q[1], r: r * C.f / Z, c: cl, a }; };
+          sALit(c, 'h15f', c2 => sHLine(c2, C, tc, 'up'), { shade: ['#363c5a', [lf(0.6, 1.2, 3.9, 1.1, '#ffffff', 0.9), lf(1.3, 1.7, 3.95, 0.5, '#ffffff', 0.8), lf(2.0, 1.7, 3.3, 0.5, '#ffffff', 0.7)]],
+              rims: [{ dx: 0, dy: 3, c: '#eef4ff', a: 0.5, blur: 1.6 }] }); }
+        sAProps(c, tc, C, 'mid');
         const fp = (X, Y, Z, r, cl, a) => { const p = cvP(C, X, Y, Z); return { x: p[0], y: p[1], r: r * C.f / Z, c: cl, a }; };
         sAVaultFinish(c, tc, C, { bph: SH_BPH, lights: [fp(0.62, 1.2, 3.45, 1.3, '#e8f0ff', 0.5), fp(0.62, 2.5, 3.45, 0.9, '#dfe8ff', 0.4)] });
         // Karin close, sitting (where I1 has her), her face turned up to the hole
         const F = sAKarinFear(tc, { seed: 251, rate: 2.2, sh: 0.4 }), P = ssAt(C, 0.1, 1.0, 0.7), s = P.s, fx = P.x, fy = P.y;
-        const ex = sAMerge(F.e, { yaw: 0.2, pitch: -0.18, roll: -0.03, lookX: 0.5, lookY: -0.95, wide: 0.55, browUp: 0.65, fearBrow: 0.8, browIn: 0.6, jaw: 0.1, tear: 0.8, shoulders: F.e.shoulders + 0.2, blink: 0, still: true });
+        const ex = sAMerge(F.e, { yaw: 0.2, pitch: -0.2, roll: -0.03, lookX: 0.45, lookY: -1.6, wide: 0.5, browUp: 0.65, fearBrow: 0.8, browIn: 0.6, jaw: 0.1, tear: 0.8, shoulders: F.e.shoulders + 0.2, blink: 0, still: true });
         const Lt = { x: 0.4, key: '#eef2ff', amb: '#141a30', rim: '#ffd0a0', rimK: 0.8, k: 0.9 };
         const arms = { R: { w: [fx + 160 * s, fy + 760 * s], elbow: [fx + 250 * s, fy + 560 * s], hand: { pose: 'relaxed', roll: 0.4, size: 0.95 } }, L: { w: [fx - 170 * s, fy + 860 * s], elbow: [fx - 270 * s, fy + 560 * s], hand: { pose: 'relaxed', roll: 0.2, size: 0.95 } } };
         sALit(c, 'h15k', c2 => hvFace(c2, fx, fy, s, sHKarinP(tc), ex, Lt, tc, { arms }),

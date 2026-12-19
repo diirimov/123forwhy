@@ -681,7 +681,7 @@ function sISquareBG6Cached() {
     return (sI_BGC.sq6 = { cv, C });
 }
 // the walk to the car: [who, cast, X0, Z0, t0, v, head, phase]; the officers keep step beside their man
-const sI_LEAD = [['gun', 'gunmanShirt', 0.55, 6.5, 50.9, 1.05, -0.95, 0.1], ['copG', 931, 1.05, 6.85, 50.9, 1.05, -0.95, 0.55], ['copG2', 933, 0.0, 6.2, 50.9, 1.05, -0.95, 0.35],
+const sI_LEAD = [['gun', 'gunmanShirt', 0.55, 6.5, 50.9, 1.05, -0.95, 0.1], ['copG', 931, 0.95, 6.72, 50.9, 1.05, -0.95, 0.55], ['copG2', 933, 0.1, 6.3, 50.9, 1.05, -0.95, 0.35],
     ['pt', 'partner', 1.7, 7.7, 50.9, 1.0, -0.95, 0.7], ['copP', 935, 2.2, 8.0, 50.9, 1.0, -0.95, 0.25]];
 shot2(50.9091, 52.2727, (ctx, lt, t) => {
     const B = sISquareBG6Cached(), u = clamp(lt / 1.364), F = sIFlash(t), fl = clamp(F.a), hh = ssHand(t, 6, 61);
@@ -705,7 +705,7 @@ shot2(50.9091, 52.2727, (ctx, lt, t) => {
                         return { L: { w: [cx - 18 * s, cy], elbow: [S.L[0] - 30 * s, S.L[1] + 330 * s], hand: { pose: 'clasp', roll: 0.6, size: 0.86 } }, R: { w: [cx + 18 * s, cy + 6 * s], elbow: [S.R[0] + 30 * s, S.R[1] + 330 * s], hand: { pose: 'clasp', roll: -0.6, size: 0.86 } } }; }
                     // an officer: the inner hand on the arm of the man beside him (toward the gunman / the partner)
                     const sd = (w.who === 'copG2') ? 1 : -1, key = sd < 0 ? 'L' : 'R', S_ = S[key];
-                    return { [key]: { w: [S_[0] + sd * 150 * s, S_[1] + 330 * s], elbow: [S_[0] + sd * 60 * s, S_[1] + 300 * s], hand: { pose: 'hold', roll: 0.3 * sd, size: 0.86 } } }; } }));
+                    return { [key]: { w: [S_[0] + sd * 300 * s, S_[1] + 360 * s], elbow: [S_[0] + sd * 110 * s, S_[1] + 330 * s], hand: { pose: 'hold', roll: 0.3 * sd, size: 0.86 } } }; } }));
               if (isCop && out.eye) sIHeadgear(c, out.eye[0], out.eye[1], out.s, 'cap', { yaw: -0.3 });
               if (!isCop && out.eye) { const cx = out.eye[0], cy = out.eye[1] + 1260 * out.s; c.strokeStyle = '#c8ccd4'; c.lineWidth = Math.max(1, 10 * out.s); c.beginPath(); c.ellipse(cx - 18 * out.s, cy, 22 * out.s, 12 * out.s, 0, 0, TAU); c.ellipse(cx + 18 * out.s, cy, 22 * out.s, 12 * out.s, 0, 0, TAU); c.stroke(); } } },
         { shade: ['#8a7a80', [{ x: W + 100, y: 500, r: 1300, c: '#fff0d4', a: 0.8 }, { x: 540, y: 700, r: 1000, c: '#ffffff', a: 0.5 * fl }]], rims: [{ dx: -4, dy: 0, c: '#ffd8a0', a: 0.4, blur: 1.5 }] });

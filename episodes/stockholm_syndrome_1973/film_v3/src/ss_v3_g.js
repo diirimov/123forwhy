@@ -685,3 +685,117 @@ shot2(33.6364, 34.5455, (ctx, lt, t) => {
     ssCatch(ctx, cvEyes(fx, fy, s, P, ex), s, '#ffd8a8', 0.35, { dx: 5, dy: 5, open: 1 - clamp(ex.blink || 0) });
 }, { post: { grade: 'rgba(70,50,30,0.12)', vig: 1.0 }, name: 'G5 the cup: Karin takes it' });
 
+// ---------------------------------------------------------------- G6a · her eyes over the rim (34.545 – 34.997): E7#9
+// Close: the mug in both hands under her nose, the steam going up past her eyes. On the E7#9 her eyes slide off him,
+// left, to the card table (34.6 – 34.8); the head does not move; the brows tighten a little. Not trust yet.
+shot2(34.5455, 34.9973, (ctx, lt, t) => {
+    const hh = ssHand(t, 2, 67), b = sABeam(t, 0.1).b, slide = easeInOut(span(t, 34.6, 34.8), 2);
+    const Cb = cvCam({ f: 1300, cx: 640 + hh.x * 0.4, hy: 520 + hh.y * 0.4, X: 0.7, Y: 1.0 }); Cb.near = 0.6;
+    cvBlurLayer(ctx, 'g6abg', 14, c => { sAVault(c, t, Cb, { ajar: 0.42, far: true }); sAVaultFinish(c, t, Cb, { amb: '#3e3848', beaconK: 0.25, lamp: 0.9 }); });
+    const P = ssV3Cast('karin', t), F = sAKarinFear(t, { seed: 67, rate: 1.4, sh: 0.2, lipQ: 0.3 });
+    const ex = sAMerge(F.e, { yaw: 0.12, pitch: 0.06, roll: 0.01, lookX: lerp(0.3, -0.85, slide) + F.dart[0] * 0.2, lookY: lerp(0.22, 0.14, slide), fearBrow: 0.25 + 0.15 * slide, browIn: 0.3 + 0.22 * slide, browUp: 0.08,
+        wide: 0.05 + 0.1 * slide, tear: 0.15, sad: 0.1, press: 0.2, jaw: 0.02, lipQ: 0.2, blink: 0, still: true });
+    const s = lerp(1.8, 1.86, span(t, 34.545, 34.997)), fx = 540 + hh.x, fy = 640 + hh.y;
+    const Lt = { x: 0.55, key: '#ffd8aa', amb: '#141a2c', rim: col(mix('#8aa6ff', '#c8d6ff', b)), rimK: 0.8 + 0.5 * b, k: 0.95 };
+    const MK = 2.3, sm = s * MK, m = [fx + 30 * s, fy + 240 * s + 30 * sm], mrot = 0.02, mugO = { sgMug: 1, fill: 0.62, view: 0.22, handle: 1, steam: 0.9, t, seed: 13 };
+    const sL = cv2Socket(fx, fy, s, P, ex, { kind: 'adult' }, -1), sR = cv2Socket(fx, fy, s, P, ex, { kind: 'adult' }, 1), elL = [sL[0] + 40 * s, sL[1] + 470 * s], elR = [sR[0] + 20 * s, sR[1] + 480 * s];
+    const hL = (c, over) => cv2CupHold(c, m[0], m[1], sm, mrot, -1, P, Lt, { elbow: elL, size: 1 / MK, cup: mugO, squeeze: 0.14, over });
+    const hR = (c, over) => cv2CupHold(c, m[0], m[1], sm, mrot, 1, P, Lt, { elbow: elR, size: 1 / MK, gripY: 0.1, cup: { sgSkip: 1 }, squeeze: 0.14, over });
+    const wL = cv2CupHold(null, m[0], m[1], sm, mrot, -1, P, Lt, { geom: true, elbow: elL, size: 1 / MK, cup: mugO }).wrist, wR = cv2CupHold(null, m[0], m[1], sm, mrot, 1, P, Lt, { geom: true, elbow: elR, size: 1 / MK, gripY: 0.1, cup: { sgSkip: 1 } }).wrist;
+    const inBase = fn => c => { const M = c.getTransform(); c.setTransform(CV2_BASE); fn(c, false); c.setTransform(M); };
+    sALit(ctx, 'g6a', c => { hvFace(c, fx, fy, s, P, ex, Lt, t, { kind: 'adult', hem: CV2_BODY.adult.hip[1] + 60, arms: { L: { w: wL, elbow: elL, handFn: inBase(hL) }, R: { w: wR, elbow: elR, handFn: inBase(hR) } } });
+            sGShawl(c, fx - 6 * s, fy + 300 * s + 30 * s * (ex.shoulders - 0.3), 345 * s, H + 60, Lt, t, { open: 0.55, slip: 0.18, breath: ex.breath, seed: 9 }); hL(c, true); hR(c, true); },
+        { rims: [{ dx: 8, dy: 2, c: '#a8c0ff', a: 0.2 + 0.45 * b, blur: 3 }, { dx: -5, dy: 2, c: '#ffc890', a: 0.25, blur: 2 }] });
+    ssCatch(ctx, cvEyes(fx, fy, s, P, ex), s, '#ffd8a8', 0.35, { dx: 5, dy: 5, open: 1 });
+}, { post: { grade: 'rgba(70,50,30,0.12)', vig: 1.05 }, name: 'G6a her eyes over the rim slide to the gun' });
+
+// ---------------------------------------------------------------- G6b · what she looks at (34.997 – 35.455)
+// From above, close: the drawer-top table among the cards and matches, the submachine gun lying on its side, the
+// gunman's hand resting on the receiver (his mustard cuff in from the right). Out of focus, pulled sharp (35.0 – 35.2);
+// one finger taps the steel on the snare (35.227). The game goes on around it.
+shot2(34.9973, 35.4545, (ctx, lt, t) => {
+    const hh = ssHand(t, 2, 71), u = span(t, 34.997, 35.455), foc = 1 - easeOut(span(t, 35.0, 35.2), 2), tap = ssGasp(t, 35.227, 0.03, 0.16), b = sABeam(t, 0.1).b;
+    cvBlurLayer(ctx, 'g6b', 12 * foc, c => {
+        c.save(); c.translate(540 + hh.x, 900 + hh.y); c.scale(lerp(1.0, 1.05, u), lerp(1.0, 1.05, u)); c.rotate(-0.06); c.translate(-540, -900);
+        // the drawer's steel top: brushed, scratched, a coffee ring, the lamp's pool from above
+        c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#4e5852'], [0.5, '#68726c'], [1, '#3e4642']]); c.fillRect(-200, -200, W + 400, H + 400);
+        c.fillStyle = rg(c, 520, 760, 40, 1000, [[0, 'rgba(255,200,140,0.32)'], [1, 'rgba(255,200,140,0)']]); c.fillRect(-200, -200, W + 400, H + 400);
+        const R = rngFrom(77); c.lineCap = 'round'; for (let i = 0; i < 70; i++) { const x = R() * W, y = R() * H, l = 40 + R() * 160, a = 0.1 + R() * 0.3; c.strokeStyle = `rgba(210,220,214,${0.05 + 0.08 * R()})`; c.lineWidth = 1 + R() * 1.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
+        c.strokeStyle = 'rgba(80,46,20,0.4)'; c.lineWidth = 9; c.beginPath(); c.ellipse(860, 420, 95, 95, 0, 0, TAU); c.stroke();
+        c.strokeStyle = 'rgba(20,24,22,0.55)'; c.lineWidth = 6; c.strokeRect(-40, 120, W + 80, 1520);   // the drawer's rolled edge
+        const LtC = { amb: '#2a2430', key: '#ffe0b8' };
+        sGCard(c, 260, 470, 250, 0.35, true, 'Q', '♣', LtC, {}); sGCard(c, 330, 500, 250, -0.15, true, '3', '♦', LtC, {}); sGCard(c, 300, 455, 250, 0.12, true, '7', '♥', LtC, {});
+        sGCard(c, 120, 1180, 250, 1.3, false, '', '', LtC, {}); sGCard(c, 124, 1172, 250, 1.33, false, '', '', LtC, {});
+        for (let i = 0; i < 7; i++) { const r = rngFrom(300 + i), x = 600 + r() * 260, y = 300 + r() * 120, a = r() * 6; c.strokeStyle = '#e8d8a8'; c.lineWidth = 7; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 110, y + Math.sin(a) * 110); c.stroke(); c.fillStyle = '#b8302a'; c.beginPath(); c.arc(x, y, 9, 0, TAU); c.fill(); }
+        // the gun: its soft shadow, then the steel, lying across the frame (the muzzle to the upper left)
+        c.save(); c.filter = 'blur(18px)'; c.fillStyle = 'rgba(8,8,12,0.5)'; c.translate(560, 960); c.rotate(-0.55); c.beginPath(); c.ellipse(20, 40, 560, 80, 0, 0, TAU); c.fill(); c.restore();
+        ssGun(c, 560, 930, 11.5, Math.PI - 0.55, { x: 0.3, key: '#ffe0c0', amb: '#141418', k: 1.2 }, { flip: true });
+        // his hand on the receiver, the mustard cuff coming in from the right; the index lifts and taps on 35.227
+        const PG = ssV3Cast('gunmanShirt', t), LtG = { x: 0.3, key: '#ffe0c0', amb: '#1a1620', k: 1.0 }, wx = 760, wy = 770 - 6 * tap;
+        c.save(); c.translate(wx, wy); c.rotate(-0.42); c.fillStyle = 'rgba(10,8,10,0.35)'; c.filter = 'blur(14px)'; c.fillRect(-20, 30, 520, 200); c.filter = 'none';
+        c.fillStyle = lg(c, 0, -110, 0, 110, [[0, '#e0b040'], [0.5, '#c8902c'], [1, '#8a5e18']]); c.beginPath(); c.roundRect(-25, -105, 640, 210, 30); c.fill(); c.strokeStyle = 'rgba(40,24,8,0.6)'; c.lineWidth = 3; c.stroke();
+        c.strokeStyle = 'rgba(120,70,10,0.35)'; c.lineWidth = 4; for (let i = 0; i < 10; i++) { c.beginPath(); c.moveTo(0 + i * 60, -100); c.lineTo(0 + i * 60, 100); c.stroke(); }
+        c.fillStyle = '#e8d090'; c.beginPath(); c.arc(30, 50, 10, 0, TAU); c.fill(); c.restore();
+        cvHand2(c, wx - 34, wy + 14, 1.7, -Math.PI / 2 - 0.42 - 0.05 * tap, -1, PG.skin, LtG, { poseA: 'drape', poseB: 'point', k: 0.35 * tap, roll: -1.1, size: 1.08 });
+        c.restore();
+        c.fillStyle = rg(c, 540, 900, 300, 1200, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(6,6,12,0.55)']]); c.fillRect(0, 0, W, H);
+        c.fillStyle = `rgba(90,120,255,${0.08 * b})`; c.fillRect(0, 0, W, H); });
+}, { post: { grade: 'rgba(80,52,28,0.14)', vig: 1.1 }, name: 'G6b the gun on the table, his hand on it' });
+
+// ---------------------------------------------------------------- G7 · the room (35.455 – 36.364): the tom fill
+// High in the corner over the door side: the lived-in vault. Left, the card game under the lamp (Sven, the gunman, the
+// gun on the table); in front, Karin sitting up with her mug; right, the partner on his drawer, Maj, Elin in the
+// jacket. The litter of three days. On the tom fill (35.909) the heads come up one after another toward the ceiling,
+// toward the noise of the police outside; on 36.136 the gunman's hand closes on the gun.
+shot2(35.4545, 36.3636, (ctx, lt, t) => {
+    const u = lt / 0.9091, hh = ssHand(t, 2, 73), b = sABeam(t, 0.1).b, TX = SG.table[0], TZ = SG.table[1], top = 0.6;
+    const C = cvCam({ f: lerp(720, 760, easeInOut(u, 2)), cx: 540 + hh.x, hy: 330 + hh.y, X: 0.2, Y: 2.1 }); C.near = 0.6;
+    sAVault(ctx, t, C, { ajar: 0.42 });
+    sGLitter(ctx, C, t, SG_LITTER);
+    const up = d => smooth(span(t, 35.909 + d, 36.02 + d)), grab = smooth(span(t, 36.1, 36.16));
+    // ---- the card table and the men
+    const pT = (dx, dz, y = top) => cvP(C, TX + dx, y, TZ + dz);
+    const PS = ssV3Cast('sven', t), PG = ssV3Cast('gunmanShirt', t), LtS = sGLt(SG.sven[0], SG.sven[1], t, { x: 0.55, k: 1.0 }), LtG = sGLt(SG.gunman[0], SG.gunman[1], t, { x: -0.4, k: 1.0 });
+    const kS = up(0.0), kG = up(0.05);
+    const gS = sGSeat(C, SG.sven[0], SG.sven[1] + 0.02, PS, { bodyYaw: 0.5, ex: { yaw: 0.5 - 0.2 * kS, lookX: 0.4 - 0.2 * kS, lookY: 0.45 - 0.9 * kS, pitch: 0.12 - 0.22 * kS, blink: hxBlink(t, 551, 3.3), still: true }, trousers: '#3a3b42', shoe: '#2a1a10' });
+    const gG = sGSeat(C, SG.gunman[0], SG.gunman[1] + 0.02, PG, { bodyYaw: -0.5, ex: { yaw: -0.5 + 0.25 * kG, lookX: -0.4 + 0.3 * kG, lookY: 0.45 - 0.9 * kG, pitch: 0.12 - 0.22 * kG, browDown: 0.2 * kG, blink: hxBlink(t, 553, 3.7), still: true }, trousers: '#46352a', shoe: '#2a1a10' });
+    gS.box(ctx, t, { w: 0.42, num: '231' }); gG.box(ctx, t, { w: 0.42, num: '186' });
+    sGBox(ctx, C, TX, TZ, 0.44, 0.4, 0.3, t, { pullY: 0.35 }); sGBox(ctx, C, TX, TZ, 0.5, 0.44, top, t, { noShadow: true, pullY: 0.25, num: '209' });
+    sGOnFloor(ctx, C, TX, top + 0.002, TZ, () => { const Lt = { amb: '#2a2430', key: '#ffe0b8' }; ctx.save(); ctx.scale(1, -1);
+        sGCard(ctx, -0.06, 0.06, 0.09, 0.3, true, 'Q', '♣', Lt, {}); sGCard(ctx, -0.08, 0.07, 0.09, 0.12, true, '7', '♥', Lt, {}); sGCard(ctx, -0.17, -0.08, 0.09, 1.4, false, '', '', Lt, {}); ctx.restore();
+        const gun = (dy, f) => { ctx.save(); ctx.translate(0.07, 0.04 + dy); ctx.scale(1, -1); ctx.rotate(-0.7); if (f) ctx.filter = f; ssGun(ctx, 0, 0, 0.0058, 0, { x: -0.3, key: '#ffe0c0', amb: '#141418' }, {}); ctx.restore(); };
+        gun(-0.016, 'brightness(0.35)'); gun(0, null); });
+    { const s = C.f / TZ, mg = pT(-0.11, 0.15); sGMug(ctx, mg[0], mg[1], s * 0.0011, 0, { x: -0.3, key: '#ffe0b8', amb: '#201c28' }, { fill: 0.3, view: 0.45, handle: -1 }); }
+    { const s = gS.s, sL = gS.sock(-1), sR = gS.sock(1), wL = [sL[0] + 200 * s, sL[1] + 420 * s], wR = pT(-0.2, -0.09);
+      gS.fo.arms = { L: { w: wL, elbow: [sL[0] - 10 * s, sL[1] + 540 * s], handFn: c => { const M = c.getTransform(); c.setTransform(CV2_BASE); const d = [Math.sin(1.2), -Math.cos(1.2)];
+              sGFan(c, wL[0] + d[0] * 128 * s, wL[1] + d[1] * 128 * s - 20 * s, 165 * s, 1.2 - Math.PI / 2, 5, 0.22, LtS, {}); cvHand2(c, wL[0], wL[1], s, 1.2, 1, PS.skin, LtS, { pose: 'fist', roll: 0.6, size: 1.08 }); c.setTransform(M); } },
+          R: { w: wR, elbow: [sR[0] + 150 * s, sR[1] + 380 * s], handFn: c => { const M = c.getTransform(); c.setTransform(CV2_BASE); cvHand2(c, wR[0], wR[1], s, Math.PI / 2 + 0.1, 1, PS.skin, LtS, { pose: 'flat', roll: -1.1, size: 1.08 }); c.setTransform(M); } } }; }
+    { const s = gG.s, sL = gG.sock(-1), sR = gG.sock(1), wR = [sR[0] - 200 * s, sR[1] + 420 * s], wL0 = pT(0.25, -0.05), wL1 = pT(0.16, 0.0), wL = [lerp(wL0[0], wL1[0], grab), lerp(wL0[1], wL1[1], grab)];
+      gG.fo.arms = { R: { w: wR, elbow: [sR[0] + 10 * s, sR[1] + 540 * s], handFn: c => { const M = c.getTransform(); c.setTransform(CV2_BASE); const d = [Math.sin(-1.2), -Math.cos(-1.2)];
+              sGFan(c, wR[0] + d[0] * 128 * s, wR[1] + d[1] * 128 * s - 20 * s, 165 * s, -1.2 + Math.PI / 2, 5, 0.22, LtG, {}); cvHand2(c, wR[0], wR[1], s, -1.2, -1, PG.skin, LtG, { pose: 'fist', roll: 0.6, size: 1.08 }); c.setTransform(M); } },
+          L: { w: wL, elbow: [sL[0] - 120 * s, sL[1] + 380 * s], handFn: c => { const M = c.getTransform(); c.setTransform(CV2_BASE); cvHand2(c, wL[0], wL[1], s, -Math.PI / 2 - 0.3, -1, PG.skin, LtG, { poseA: 'drape', poseB: 'fist', k: grab, roll: 1.1, size: 1.08 }); c.setTransform(M); } } }; }
+    sALit(ctx, 'g7sv', c => gS.draw(c, LtS, t, false), { rims: [{ dx: -2, dy: 1, c: '#a8c0ff', a: 0.25 + 0.3 * b, blur: 1 }] });
+    sALit(ctx, 'g7gm', c => gG.draw(c, LtG, t, false), { rims: [{ dx: 2, dy: 1, c: '#a8c0ff', a: 0.25 + 0.3 * b, blur: 1 }] });
+    // ---- right: Elin in the jacket (far), Maj with her mug, the partner on his drawer
+    const kE = up(0.12), kM = up(0.08), kP = up(0.03);
+    sGElin(ctx, C, t, { key: 'g7el', ex: { lookY: 0.05 - 0.8 * kE, pitch: 0.08 - 0.2 * kE, yaw: -0.36 + 0.2 * kE } });
+    const MJ = sGMajFig(C, t, { exAdd: { lookY: 0.3 - 0.9 * kM, pitch: 0.14 - 0.24 * kM, smile: 0.08 * (1 - kM), cheek: 0.05 }, fill: 0.55, handle: 1 });
+    sALit(ctx, 'g7mj', c => MJ.draw(c), { rims: [{ dx: 2, dy: 1, c: '#a8c0ff', a: 0.25 + 0.3 * b, blur: 1 }] });
+    { const PP = ssV3Cast('partner', t), LtP = sGLt(SG.partner[0], SG.partner[1], t, { x: 0.4, k: 1.0 });
+      const gP = sGSeat(C, SG.partner[0], SG.partner[1], PP, { bodyYaw: -0.3, ex: { yaw: -0.3 + 0.15 * kP, lookX: -0.4 + 0.3 * kP, lookY: 0.3 - 0.9 * kP, pitch: 0.1 - 0.22 * kP, blink: hxBlink(t, 561, 3.1), still: true }, trousers: '#384a66', shoe: '#2a1a10' });
+      const s = gP.s, sL = gP.sock(-1), sR = gP.sock(1), kL = gP.sock(-1);
+      gP.fo.arms = { L: { w: [sL[0] + 40 * s, sL[1] + 700 * s], elbow: [sL[0] - 40 * s, sL[1] + 420 * s], hand: { pose: 'drape', roll: 1.1 } }, R: { w: [sR[0] - 30 * s, sR[1] + 710 * s], elbow: [sR[0] + 40 * s, sR[1] + 420 * s], hand: { pose: 'drape', roll: 1.1 } } };
+      sALit(ctx, 'g7pt', c => gP.draw(c, LtP, t, { w: 0.42, num: '117' }), { rims: [{ dx: -2, dy: 1, c: '#a8c0ff', a: 0.25 + 0.3 * b, blur: 1 }] }); }
+    // ---- Karin, nearest: sitting up against the drawers, the blanket round her, the mug at her chest; she looks up last
+    { const kK = up(0.17), P = ssV3Cast('karin', t), Lt = sGLt(SG.karin[0], SG.karin[1], t, { x: 0.5, k: 1.0 });
+      const ex = { yaw: 0.2 - 0.1 * kK, lookX: -0.3 + 0.2 * kK, lookY: 0.3 - 0.9 * kK, pitch: 0.12 - 0.24 * kK, fearBrow: 0.2 + 0.2 * kK, browIn: 0.3, wide: 0.1 * kK, press: 0.2, blink: hxBlink(t, 571, 3.0), breath: 0.35 + 0.1 * Math.sin(t * 1.8), still: true };
+      sALit(ctx, 'g7k', c => { const R = ssSitter(c, C, SG.karin[0], SG.karin[1], P, ex, Lt, t, { seat: 0.84, hands: false, blanket: { col: '#585c66', stripe: '#c86a2a', seed: 9, kx: -0.3, kh: 0.2 } });
+          const s = R.s, m = [R.A.x + 40 * s, R.A.y + 560 * s];
+          cv2CupHold(c, m[0], m[1], s * 2.3, 0.02, -1, P, Lt, { elbow: [m[0] - 200 * s, m[1] + 300 * s], size: 1 / 2.3, cup: { sgMug: 1, fill: 0.6, view: 0.5, handle: 1, steam: 0.6, t, seed: 17 }, squeeze: 0.12 });
+          cv2CupHold(c, m[0], m[1], s * 2.3, 0.02, 1, P, Lt, { elbow: [m[0] + 200 * s, m[1] + 300 * s], size: 1 / 2.3, gripY: 0.1, cup: { sgSkip: 1 }, squeeze: 0.12 }); },
+        { rims: [{ dx: 3, dy: 1, c: '#a8c0ff', a: 0.3 + 0.3 * b, blur: 1.5 }] }); }
+    const fp = (X, Y, Z, r, c, a) => { const p = cvP(C, X, Y, Z), s = C.f / Z; return { x: p[0], y: p[1], r: r * s, c, a }; };
+    sAVaultFinish(ctx, t, C, { amb: '#4e4656', beaconK: 0.35, lamp: 1.0, lights: [fp(TX, 0.8, TZ, 0.8, '#ffd8b0', 0.55), fp(SG.maj[0], 1.0, SG.maj[1], 0.6, '#ffe0c0', 0.4), fp(SG.karin[0], 0.8, SG.karin[1], 0.5, '#ffe0c0', 0.45)] });
+}, { post: { grade: 'rgba(70,50,30,0.12)', vig: 1.0 }, name: 'G7 the room: three days lived in; heads up on the tom fill' });
+
+
