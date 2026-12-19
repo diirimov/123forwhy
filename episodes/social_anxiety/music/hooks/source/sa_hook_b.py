@@ -10,7 +10,7 @@ Identity: one thought that will not stop looping, then a second one that creeps 
   * THE SECOND THOUGHT (soft three-saw lead) enters at the title accent, low and slow, and climbs every two
     bars until it lives in the loop's register:
         bars 3-4  Ab4 Bb4 Db5 | Bb4 Ab4 Gb4         long notes (4 4 8 | 6 2 8), under the loop
-        bars 5-6  Ab4 Bb4 Db5 Eb5 | Gb5 F5 Eb5 .. Cb5 Db5    the same climb, tighter, then over the top
+        bars 5-6  Ab4 Bb4 Db5 Eb5 | Gb5 F5 Eb5 [silence] Cb5 Db5    the same climb, tighter, then over the top
         bars 7-8  sixteenths in the loop's HOLES (steps 1 4 7 9 12 14): the two lines interlock in one register
   * BASS: deep rolling 'K . b b' on every beat (steps 2-3 of each beat), the 4th beat rolls up the octave and
     the fifth into the next bar.
@@ -18,7 +18,7 @@ Identity: one thought that will not stop looping, then a second one that creeps 
     ratchets at phrase ends; rim clicks in the loop's holes; an auto-panned shaker; from bar 5 a dry tick every
     THREE 16ths (3 against 4: thoughts out of phase with the beat).
   * INTERRUPTIONS: bar 2 beat 4 everything stops except the loop's last two notes stuttering in 32nds into a
-    dotted-8th echo; bar 6 beat 3 the whole track drops out for an 8th and slams back; bar 8 beat 4 a gated
+    dotted-8th echo; bar 6 beat 3 the whole track drops out for a beat and slams back on beat 4; bar 8 beat 4 a gated
     32nd stutter of the whole band, then the final hit.
 
 bars (1-based)  1    the loop + kick, rolling bass, clap, hats (narration bed)
@@ -26,7 +26,7 @@ bars (1-based)  1    the loop + kick, rolling bass, clap, hats (narration bed)
                 3    title accent: crash + sub; pad, snare, shaker; the second thought enters low (Db)
                 4    Gb; the second thought falls back; tom fill
                 5    Eb minor; 3-against-4 ticks; the second thought climbs again
-                6    Ab minor; beat 3 DROPOUT (an 8th of silence), slam back
+                6    Ab minor; beat 3 DROPOUT (a beat of silence), slam back on beat 4
                 7    C-flat (the loop's F becomes a #11): the two lines interlock, open hats
                 8    B-flat 7: the loop bends to D natural; beat 4 gated stutter
                 9    FINAL HIT on E-flat minor 9, ring-out to 15.000 s
@@ -46,16 +46,17 @@ LOOP_BB7 = (74, 82, 78, 77, 78, 77, 74)          # bar 8: Eb and Db bend to D na
 LOOP_VEL = (1.0, 0.86, 0.9, 0.8, 0.88, 0.72, 0.86)
 LOOP_PAN = (-0.18, 0.22, -0.1, 0.16, -0.22, 0.12, 0.2)
 ROOT = {"Ebm": 39, "Abm": 44, "Db": 37, "Gb": 42, "Cb": 35, "Bb7": 34}
-PAD = {"Ebm": (66, 70, 73), "Abm": (66, 71, 75), "Db": (65, 68, 75), "Gb": (65, 70, 73), "Cb": (66, 70, 75),
-       "Bb7": (65, 68, 74)}
+# the pad sits BELOW the second thought (B-flat 3 - G-flat 4) and avoids semitones against it and the loop
+PAD = {"Ebm": (58, 61, 66), "Abm": (59, 63, 66), "Db": (53, 56, 63), "Gb": (58, 61, 66), "Cb": (58, 63, 66),
+       "Bb7": (53, 56, 62)}
 # the second thought: (bar, step, length in 16ths, midi, vel)
 LEAD = [(2, 0, 4, 68, 0.85), (2, 4, 4, 70, 0.85), (2, 8, 8, 73, 0.95),
         (3, 0, 6, 70, 0.9), (3, 6, 2, 68, 0.8), (3, 8, 7, 66, 0.9),
         (4, 0, 4, 68, 0.9), (4, 4, 4, 70, 0.9), (4, 8, 4, 73, 0.95), (4, 12, 4, 75, 1.0),
-        (5, 0, 3, 78, 1.0), (5, 3, 3, 77, 0.9), (5, 6, 2, 75, 0.9), (5, 10, 3, 71, 0.9), (5, 13, 3, 73, 0.95),
+        (5, 0, 3, 78, 1.0), (5, 3, 3, 77, 0.9), (5, 6, 2, 75, 0.9), (5, 12, 2, 71, 0.95), (5, 14, 2, 73, 0.95),
         # bars 7-8: in the loop's holes, one register (Cbmaj7 then Bb7)
-        (6, 1, 1, 79, 0.85), (6, 4, 2, 80, 0.9), (6, 7, 1, 82, 0.9), (6, 9, 1, 83, 0.95), (6, 12, 1, 82, 0.9),
-        (6, 14, 2, 79, 0.9),
+        (6, 1, 1, 77, 0.85), (6, 4, 2, 80, 0.9), (6, 7, 1, 82, 0.9), (6, 9, 1, 83, 0.95), (6, 12, 1, 82, 0.9),
+        (6, 14, 2, 80, 0.9),
         (7, 1, 1, 77, 0.85), (7, 4, 2, 80, 0.9), (7, 7, 1, 82, 0.92), (7, 9, 1, 86, 1.0)]
 BASS = ((2, 0, 0.78), (3, 0, 0.62), (6, 0, 0.82), (7, 0, 0.64), (10, 0, 0.8), (11, 0, 0.62), (14, 12, 0.8),
         (15, 7, 0.66))
@@ -74,7 +75,7 @@ def build():
     s.section(2, "groove", "title accent: crash + sub; pad, snare, shaker; the second thought enters low")
     s.section(3, "fall", "Gb major 7; the second thought falls back; tom fill")
     s.section(4, "climb", "Eb minor; 3-against-4 ticks; the second thought climbs again")
-    s.section(5, "dropout", "Ab minor; beat 3: the whole track drops out for an 8th and slams back")
+    s.section(5, "dropout", "Ab minor; beat 3: the whole track drops out for a beat and slams back on beat 4")
     s.section(6, "tangle", "C-flat major 7: the two lines interlock in one register")
     s.section(7, "doubt", "B-flat 7: the loop bends to D natural; beat 4 gated stutter of the whole band")
     s.section(8, "final_hit", "E-flat minor 9 final hit, ring-out")
@@ -229,9 +230,11 @@ def build():
     s.cue(s.t(6, 1), "TANGLE", "the second thought interlocks with the loop in one register", 2)
 
     # ------------------------------------------------------------ interruptions
-    s.mute(s.t(5, 8), s.t(5, 10), "the whole track drops out for an 8th (bar 6 beat 3)")
-    s.add("impact", I.sub_boom(0.45, f0=110, f1=55, decay=0.25), s.t(5, 10))
-    s.add("crash", I.crash(0.35, idx=11, length=1.2), s.t(5, 10))
+    # a whole beat of silence; it slams back ON beat 4 with the kick, the clap, a sub hit and a crash
+    s.mute(s.t(5, 8), s.t(5, 12) - 0.004, "the whole track drops out for beat 3 (bar 6) and slams back on beat 4")
+    s.add("impact", I.sub_boom(0.55, f0=110, f1=55, decay=0.25), s.t(5, 12))
+    s.add("crash", I.crash(0.45, idx=11, length=1.2), s.t(5, 12))
+    s.add("clap", I.clap(1.0, idx=77, tail=0.12, tone=1300, synth=0.6, real=0.8), s.t(5, 12) + 0.004, pan=-0.15)
     # bar 8 beat 4: a gated 32nd stutter of the whole band; a 32nd snare roll and the loop's Bb drives it
     for k in range(8):
         a = s.t(7, 12) + k * s.s16 / 2

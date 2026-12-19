@@ -4,12 +4,27 @@
  "year": "",
  "created": "2026-12-19",
  "production_rev": "461e59c",
- "status": "research",
+ "status": "music phase 1: three hook previews delivered, awaiting the choice",
  "soundtrack": {
   "approved": false,
   "file": null,
   "bpm": null,
-  "preview": null
+  "preview": {
+   "folder": "music/hooks/",
+   "files": [
+    "SOCIAL_ANXIETY_A_EVERYONE_IS_WATCHING.wav",
+    "SOCIAL_ANXIETY_A_EVERYONE_IS_WATCHING_ALT_GIGGLE.wav",
+    "SOCIAL_ANXIETY_B_OVERTHINKING.wav",
+    "SOCIAL_ANXIETY_C_FAKE_A_SMILE.wav"
+   ],
+   "bpm": {
+    "A": 136,
+    "B": 138,
+    "C": 134
+   },
+   "lufs": -13.0,
+   "true_peak_dbtp": -1.35
+  }
  },
  "film": {
   "final": null,

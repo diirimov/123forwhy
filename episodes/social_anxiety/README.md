@@ -1,6 +1,7 @@
 # What Social Anxiety Feels Like
 
-Status: research · Created 2026-12-19 from the production template. Fill this README in as the episode progresses
+Status: **music phase 1**: three 15 s hook previews in `music/hooks/` (see its README), awaiting the user's
+choice; no full soundtrack, narration or animation before that. Created 2026-12-19 from the production template. Fill this README in as the episode progresses
 (CLAUDE.md §7.10). Keep every earlier version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 
 ## Deliverables and specs

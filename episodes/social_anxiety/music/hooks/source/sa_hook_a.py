@@ -13,19 +13,21 @@ Identity: someone is following you. High and low strings talk inside every bar.
     (a muffled lub-dub thump doubles it), the second pair imitates the call's drop-and-slip.
   * BASS: the double bass also plays the offbeat 8ths (steps 2 and 6) under the call: oom-pah under the tiptoes,
     then it joins the cellos' answer. With the kick on every beat, the low end bounces on all the off-16ths.
+    (Under G and F#7 the offbeat notes sit at G2 / F#2: an octave lower they would vanish on a phone.)
   * Bars 5-8: a viola section SHADOWS the call three 16ths late, an octave down, quieter (the follower is
     closer now); bar 7 sidesteps to the Neapolitan C (the C natural is the 'wrong' note); bar 8 ends in a
     unison run up the F# Phrygian-dominant scale into the final B minor.
-  * GIGGLES: two distant giggles from the user's own laugh recording (CATAPLEXY LAUGH_02_GIGGLE, an ElevenLabs
-    sample they supplied), far away in a room: one in the bar-2 stop, one behind bar 6. On their own stem.
+  * GIGGLES (alternate master only, SA_GIGGLE=1 -> ..._ALT_GIGGLE.wav): two distant giggles from the user's own
+    laugh sample (CATAPLEXY LAUGH_02_GIGGLE, an ElevenLabs sample they supplied), far away in a room: one in the
+    bar-2 stop, one in bar 6. On their own stem. The main A has none (the brief asks for authentic recordings).
 
 bars (1-based)  1    call + answer from sample 0; kick, clap, tambourine, woodblock (narration bed)
-                2    D call; beat 4 STOP: only the heartbeat lub-dub, then a distant giggle
+                2    D call; beat 4 STOP: only the heartbeat, lub-dub . LUB-DUB (alternate: a distant giggle)
                 3    title accent: crash + sub; shaker and snare join; G call
                 4    F#7 call (E# drop)
                 5    Bm call + the viola shadow
-                6    D call; a second distant giggle
-                7    C (Neapolitan) call doubled an octave up, fullest groove
+                6    D call (alternate: a second distant giggle)
+                7    C (Neapolitan) call led by the upper octave (G6), fullest groove
                 8    F#7 call, then the unison run + snare roll
                 9    FINAL HIT on Bm: kick + lub-dub + strings chord + crash, ring-out to 15.000 s
 """
@@ -48,7 +50,7 @@ CALL_VEL = (0.95, 0.6, 0.78, 0.86, 1.0, 0.82)
 CALL_DAMP = (0.09, 0.07, 0.09, 0.11, 0.12, 0.24)
 # answer root (octave 2-3) and the offbeat root (octave 1-2)
 ANS = {"Bm": 47, "D": 50, "G": 43, "F#7": 42, "C": 48}
-OFF = {"Bm": 35, "D": 38, "G": 31, "F#7": 30, "C": 36}
+OFF = {"Bm": 35, "D": 38, "G": 43, "F#7": 42, "C": 36}      # G and F# an octave up: G1/F#1 vanish on phones
 CHORD_NAME = {"Bm": "Bm", "D": "D", "G": "G", "F#7": "F#7", "C": "C (Neapolitan)"}
 
 KW = dict(tune=55.0, start=215, p_tau=0.022, hold=0.05, decay=0.17, drive=1.9, click=0.18, knock=0.16,
@@ -59,7 +61,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GIGGLE = os.path.join(HERE, "..", "..", "samples", "user_laughs_cataplexy", "LAUGH_02_GIGGLE.wav")
 
 
-NO_GIGGLE = os.environ.get("SA_NO_GIGGLE") == "1"
+# The main A has NO giggles: the only laugh in the repository is the user's ElevenLabs sample (CATAPLEXY), not an
+# authentic recording, which is what the brief asks for. SA_GIGGLE=1 renders the labelled alternate with it.
+NO_GIGGLE = os.environ.get("SA_GIGGLE") != "1"
 G_FROM = 0.36          # the giggle starts just before its second syllable (0.395 s); the first 'h' is cut
 
 
@@ -84,18 +88,18 @@ def _giggle(level=1.0, pan=0.0, seed=1):
 
 
 def build():
-    s = Song("SOCIAL_ANXIETY_A_EVERYONE_IS_WATCHING" + ("_NO_GIGGLE" if NO_GIGGLE else ""),
+    s = Song("SOCIAL_ANXIETY_A_EVERYONE_IS_WATCHING" + ("" if NO_GIGGLE else "_ALT_GIGGLE"),
              "EVERYONE IS WATCHING", 136, swing=0.55,
              key="B minor (harmonic minor A#; Neapolitan C in bar 7)", t0=0.0)
     for b, c in enumerate(PLAN):
         s.chord(b, 0, CHORD_NAME[c])
     s.chord(8, 0, "Bm")
     s.section(0, "call", "pizzicato call 'F# F# . D F# . A# B' from sample 0; cellos + bass answer 'dum-dum . da-DUM'")
-    s.section(1, "stop", "D call; beat 4 STOP: only the heartbeat lub-dub, then a distant giggle")
+    s.section(1, "stop", "D call; beat 4 STOP: only the heartbeat, lub-dub . LUB-DUB")
     s.section(2, "groove", "title accent: crash + sub; shaker and snare join; G call climbs")
     s.section(3, "turn", "F#7 call, the drop lands on E#")
     s.section(4, "shadow", "Bm call; a viola section shadows it three 16ths late, an octave down")
-    s.section(5, "giggle", "D call; a second distant giggle")
+    s.section(5, "shadow2", "D call, the shadow closer")
     s.section(6, "neapolitan", "C (Neapolitan) call doubled an octave up: the fullest bar")
     s.section(7, "run", "F#7 call, then all the strings run up the F# Phrygian-dominant scale + snare roll")
     s.section(8, "final_hit", "Bm final hit + lub-dub, ring-out")
@@ -160,8 +164,8 @@ def build():
         heart(s.t(b, 11), 0.38, lub=False)
     heart(s.t(1, 10), 0.6)
     heart(s.t(1, 11), 0.42, lub=False)
-    heart(s.t(1, 12), 1.0)                      # exposed in the stop
-    heart(s.t(1, 13), 0.72, lub=False)
+    heart(s.t(1, 14), 1.0)                      # exposed in the stop: lub-dub, rest, LUB-DUB (a beat apart)
+    heart(s.t(1, 15), 0.72, lub=False)
     s.cue(s.t(1, 12), "STOP", "the band stops on beat 4: only the heartbeat lub-dub", 3)
     s.cue(s.t(0, 10), "HEART", "the low answer's first pair is the heartbeat (every bar)", 2)
 
@@ -170,7 +174,7 @@ def build():
         hum = Human(b * 29 + 6)
         off, ans = OFF[c], ANS[c]
         # offbeat 8ths under the call (oom-pah)
-        for x, v in ((2, 0.72), (6, 0.82)):
+        for x, v in ((2, 0.62), (6, 0.72)):
             t = s.t(b, x) + hum.ms(1.0)
             d = s.dur(b, x, 1.2)
             s.add("bass", CP.bass_upright(off, d, v, seed=b * 3 + x), t)
@@ -197,13 +201,15 @@ def build():
         for k, (x, m, v, dm) in enumerate(zip(CALL_STEPS, CALL[c], CALL_VEL, CALL_DAMP)):
             t = s.t(b, x) + hum.ms(1.6)
             vv = v * hum.v(0.95, 1.03) * (0.8 if b < 2 else (1.1 if b >= 6 else 1.0))
-            s.add("violin", SA.pizz_section(m, vv, "vln", players=4, seed=b * 11 + k, damp=dm), t)
-            s.note("violin", t, m, dm, vv)
-            if b == 6:   # the Neapolitan bar doubled an octave up
-                s.add("violin_hi", SA.pizz_section(m + 12, vv * 0.7, "vln", players=3, seed=b * 13 + k,
+            vm = vv * (0.7 if b == 6 else 1.0)   # bar 7: the upper octave leads, the written octave supports
+            s.add("violin", SA.pizz_section(m, vm, "vln", players=4, seed=b * 11 + k, damp=dm), t)
+            s.note("violin", t, m, dm, vm)
+            if b == 6:   # the Neapolitan bar: the call an octave up (G6 at the top), the climax's top line
+                s.add("violin_hi", SA.pizz_section(m + 12, vv, "vln", players=4, seed=b * 13 + k,
                                                    damp=dm * 0.8, spread=0.7), t + 0.004)
-                s.note("violin_hi", t, m + 12, dm, vv * 0.7)
-            if b >= 4:   # the shadow: violas, three 16ths late, an octave down, quieter
+                s.note("violin_hi", t, m + 12, dm, vv)
+            if b >= 4 and not (b == 7 and x + 3 >= 8):   # the shadow: violas, 3 16ths late, an octave down
+                #                                         (not into bar 8's unison run)
                 ts = s.t(b, x + 3) + hum.ms(2.0)
                 vs = vv * (0.42 if b < 6 else 0.5)
                 y = SA.pizz_section(m - 12, vs, "vla", players=3, seed=b * 19 + k, damp=dm, spread=0.3)
@@ -244,7 +250,6 @@ def build():
     t3 = s.t(2, 0)
     s.add("impact", I.sub_boom(0.8, f0=92, f1=46), t3)
     s.add("crash", I.crash(0.7, idx=2), t3)
-    s.add("rev", I.reverse_cymbal(t3 - s.t(1, 13), 0.55), s.t(1, 13))
     s.cue(t3, "HOOK", "title accent: crash + sub, full groove", 3)
     s.add("crash", I.crash(0.45, idx=3), s.t(4, 0))
     s.add("crash", I.crash(0.6, idx=5), s.t(6, 0))
@@ -258,7 +263,7 @@ def build():
     s.add("bass", CP.bass_upright(35, 0.7, 1.0, seed=99, slap=0.3), t8 + 0.004)
     heart(t8, 0.9)
     heart(t8 + s.s16, 0.62, lub=False)
-    for k, m in enumerate((59, 62, 66, 71, 74, 78, 83)):     # strummed Bm: B3 D4 F#4 B4 D5 F#5 B5
+    for k, m in enumerate((59, 62, 66, 71, 74, 78, 83, 90, 95)):   # strummed Bm: B3 ... B5 F#6 B6 (tops the run)
         kind = "vc" if m < 64 else "vln"
         s.add("violin" if kind == "vln" else "cello",
               SA.pizz_section(m, 0.75, kind, players=3, seed=990 + k, spread=0.6), t8 + 0.012 * k)
@@ -280,13 +285,12 @@ MIX = {
     "shaker": dict(g=-17.0),
     "ohat": dict(g=-17.0, room=-16),
     "violin": dict(g=-2.5, sc=1.5, rel=0.08, room=-12, plate=-17, eq=((3000, 0.9, 1.5),)),
-    "violin_hi": dict(g=-7.0, room=-12, plate=-16, hp=400),
+    "violin_hi": dict(g=-3.5, room=-12, plate=-16, hp=400),      # bar 7: the upper octave is the main line
     "viola": dict(g=-6.0, room=-11, plate=-16, hp=150),
     "cello": dict(g=-4.5, sc=2.5, rel=0.08, room=-12, hp=80),
     "vox_giggle": dict(g=-14.0, plate=-30, hp=300, eq=((3000, 0.9, 0.0),)),
     "impact": dict(g=-8.0),
     "crash": dict(g=-16.0, hall=-18),
-    "rev": dict(g=-14.0, hall=-14),
 }
 DELAY = 0.75 * 60 / 136
 FADE_OUT = 0.15

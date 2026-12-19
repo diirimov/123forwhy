@@ -138,7 +138,10 @@ def lead_pitch(meta):
             continue
         y = st[stem].mean(axis=1)
         cents, lv = [], []
+        spans = [(i["start"] - 0.06, i["end"]) for i in meta.get("interruptions", [])]
         for n in meta["notes"][layer]:
+            if any(lo <= n["t"] < hi for lo, hi in spans):
+                continue                      # silenced on purpose (B's dropout and gated stutter)
             a = int((n["t"] + 0.025) * sr)
             L = int(min(0.085, max(0.04, n["dur"] - 0.03)) * sr)
             seg = y[a:a + L]
