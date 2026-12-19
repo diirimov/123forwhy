@@ -1,104 +1,141 @@
-# STOCKHOLM SYNDROME — 1973 · film V2, the opening (0–15 s), the quality pass
+# STOCKHOLM SYNDROME — 1973 · film V3, the complete film (0–60 s)
 
-Status: **V2 opening delivered for approval** (2026-12-19). The brief is `../BRIEF_V2_OPENING.md` (verbatim). V1 stays
-untouched in `../film/` and `../STOCKHOLM_OPENING_PREVIEW_15S_1080P60.mp4`; this folder started as a copy of it.
-Kept as approved: the soundtrack (locked), Karin's design, the typography, the palette, the narration and its level,
-the captions, the title and every cut that V1 put on the music.
+Status: **final film delivered for approval** (2026-12-19). The brief is `../BRIEF_FINAL.md` (verbatim). V1 (`../film/`)
+and V2 (`../film_v2/`) stay untouched with their previews; this folder started as a copy of `film_v2/`.
+Kept as approved: the soundtrack (locked, sample-identical outside the narration duck), the narrator and its level,
+Karin's design, the typography, the colour grading, the V2 opening and every cut V1/V2 put on the music.
 
 ## Deliverables
 
 | File | What |
 |---|---|
-| `../STOCKHOLM_V2_OPENING_PREVIEW_15S_1080P60.mp4` | the revised first 15 s: 900 frames, 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz |
-| `FILM_MIX.wav` | V2 film audio: the soundtrack + the opening line (unchanged) + the V2 SFX stem |
-| `FILM_MIX_NOSFX.wav` | music + narration only (identical to V1's; bit-identical to the approved WAV after 3.635 s) |
-| `sfx/events_{A,B,C,D}.json` | every sound-worthy event of the picture, written by the shot code's own timings |
-| `sfx/SFX_EVENTS.md` | the 160 events and the synth that voiced each |
+| `../STOCKHOLM_SYNDROME_FINAL_1080P60.mp4` | the film: 3600 frames, 1080×1920, 60/1 CFR, H.264 High, AAC 320k 48 kHz stereo |
+| `FILM_MIX.wav` | the film audio: the soundtrack + the opening line + the V3 SFX stem (48 kHz / 24-bit) |
+| `FILM_MIX_NOSFX.wav` | music + narration only (bit-identical to the approved WAV after the narration duck) |
+| `sfx/events_{A..J}.json` | every sound-worthy event of the picture, written from the shot code's own timings |
+| `sfx/beds_v3.json` | room tone per shot range after 15 s (hall, vault, street, gas; silent in the stops) |
+| `sfx/SFX_EVENTS.md` | the 345 events and the synth that voiced each |
+| `SUBTITLE_TIMING_REPORT.md` | the 18 captions against the caption rules |
 
-## What changed (brief → V2)
+## The opening (0–15 s): the V2 corrections from the brief
 
-| Brief | V2 |
+| Brief | V3 |
 |---|---|
-| 0–3 s: trembling lower lip, faster irregular breathing, nervous eye darts, brow asymmetry, shoulder tension, a frightened glance at the armed man | `cv_face2.js` gained `lipQ` (lower-lip quiver, chin strain), `browAsym`/`browTw`; `ss_v2_base.js` `ssFearBreath` (fast in-breaths with catches) and `ssDart` (held fixations, quick jumps). The glance: eyes snap to him on the clap (1.364), head turns 1.40–1.60, looks away 1.70 |
-| the blue light read as a vertical overlay | V1's screen band removed: a rotating beacon outside the door gap; the blue pool slides across her face, hair and blanket, a blue rim on the door side, a blue catchlight; each figure lit in its own layer (no spill on the frame) |
-| 3–6 s vault: hostages hard to read; detail, separation, fear, breathing, sitting poses, reflected light, contact shadows; the lying hostage alive | medium-wide with every face below the title: Sven and Maj seated on the floor (knees up, shins and shoes), Elin on her side on a coat, eyes open, slow blinks, breathing, her hand creeping up; water stains, the folded day gate, hinge knuckles, vent, cable, phone line, numbered box plates, thermos, cups, radio; warm and blue rims, contact shadows; each breathes on its own clock |
-| 6–8 s street: mannequins, walks, trees, storefronts, traffic, less blur | `ss_walk.js`: planted feet (heel at strike, ball at heel-off), weight transfer, pelvis twist and sway, alternating arm swing, hair and coat lag, different cadences and speeds; 10 walkers, standing people (reader, kiosk, a talking pair), cars with turning hubcaps both lanes, the bus, a cyclist, five lindens in the wind, six storefronts with awnings and signs, café foreground, parked bike, pigeons walking and taking off; **no foreground blur**; lower camera |
-| 8–10 s hall: the bag woman mechanical; more life; the protagonist's interaction | the bag woman walks toward the lens on the kicks with a pendulum handbag (stateless damped pendulum) and a natural free-arm swing; a queue that shifts weight, a man checking his watch, a reader on the bench, a porter, a clerk, Sven on the phone, Maj stamping on the beat, Elin typing; desk lamps, ledgers, forms. At the counter: an overhead of her hands drawing notes on the 8ths and tapping the stack square (9.517); through KASSA 1 she smiles, slides the notes under the glass, the customer's hand takes them; the back office alive |
-| 10–13 s robbery: energy, doors, momentum, recoil, staggered reactions, physics | see the D shots below: doors burst inward and rebound, he charges in, three recoiling rounds into the ceiling (flash, casings, plaster chunks, the lamp swinging), the newspaper man throws his forearms over his head, the old man stumbles back over the rope and sits down hard, a teller ducks, a woman hurries away, a bag spills, Sven drops and his handset falls; the cup skids, tips, pours, shatters on the clap with shards, crown and spreading puddle |
-| 13–15 s: freeze, eyes widen, sudden breath, raised shoulders, trembling hands, natural development | 13.64–13.95 frozen (no blink, lips apart), eyes widen 13.93–14.10, the sharp breath on the beat 14.091 (shoulders jump and stay up, jaw drops), fear builds 14.06–14.42, a fist to her mouth and a flat hand on her chest, both trembling; a banknote slides off her knee; the bell; back to her in the red light |
-| Sound: doors, gunshot with indoor reverb, paper, cup, brief human reactions, alarm | `tools/ss_sfx_v2.py` (below). Human reactions are **physical only** (bodies dropping, shoe scuffs, cloth, a bag, a post): no synthesised voices (house rule) |
+| ~10 s the cashier's hands unnatural while handling money | S06b: forearms rest on the desk in buttoned cuffs, the hands pitched and gripping; the right hand pushes the stack under the glass, the customer's hand closes over it. The desk grain and the glass streaks are now drawn under her (they had been washing through her sleeve) |
+| ~12.8 s the hand by the falling cup separates from the sleeve | D5: the cuff is drawn over the wrist, the hand holds the cup by its handle; D1: the second hand grips the barrel |
+| mechanical walks | `ss_walk.js` natural walk on by default: weight transfer, a pelvis drop over the stance leg, anticipation and a lean into the stride, arm swing with lag, hair and coat follow-through |
+| gunshot, cup, alarm slightly more audible | +3 dB on the "focus" events (`--focus-db 3`), their limiter window allowed to 9 LU under the music (others stay 12): rounds 13.1 → 10.0 LU under the music, cup 16.9 → 14.1, alarm 15.6 → 12.8. Music and narration untouched |
+| cup, liquid, fragments, notes, paper | the notes and papers fall like leaves (sway, flip, settle), flat spinning shards with a glint, a glossy spreading puddle, the newspaper flutters |
 
-## Shot list V2 (132 BPM, bar 1.818 s)
+## Shot list 15–60 s (132 BPM, bar 1.818 s)
 
 | Shot | Time (s) | Music | Picture |
 |---|---|---|---|
-| S01 | 0.000–1.818 | hook at 0, thump 0.909, clap 1.364 | Karin ECU in the vault, the beacon's blue sweeping her face; the ring jolts her; freeze on the thump; the glance at the gunman on the clap |
-| S02 | 1.818–3.636 | stop 3.182 | three-quarter, rack focus: a stolen glance 2.273; on the stop her eyes go to him, the focus pulls, he turns to her |
-| S03 | 3.636–5.455 | title accent 3.636 | the vault wide, everyone flinches on the title; he snaps to the gap 4.091; Elin's hand; Maj's flick 4.545 |
-| S04 | 5.455–7.273 | groove; pigeons 6.364 | Norrmalmstorg: walkers, traffic, the bank closing the street |
-| S05 | 7.273–9.091 | groove; stamps on the beats | the hall: the bag woman walking to the queue, the tellers at work |
-| S06a | 9.091–9.545 | 8ths | overhead: her hands count two notes and tap the stack |
-| S06b | 9.545–10.455 | beats | through KASSA 1: smile, notes under the glass, the customer takes them, her glance at the doors |
-| D1 | 10.455–10.909 | stop + Syndrum fill | low inside the doors: the leaves burst in (slams 10.497 / 10.520, rebound), he charges, footfalls 10.576 / 10.707 / 10.839 |
-| D2 | 10.909–11.364 | impact + crash | low angle: rounds 10.909 / 10.966 / 11.023 into the ceiling, shout 11.12, levels the gun 11.2 |
-| D3 | 11.364–12.273 | clap 11.364 | the hall reacts, staggered (11.39–12.27) |
-| D4 | 12.273–12.727 | clap 12.273 | Sven drops below the desk; the handset clacks down 12.59 |
-| D5 | 12.727–13.636 | clap 13.182 | the cup: skid 12.736, over the edge 12.808, shatter 13.182, notes land 13.55 / 13.59 |
-| S09b | 13.636–14.545 | rip 14.214 | the reaction, crouched behind the counter |
-| S10 | 14.545–14.773 | the drop | the alarm bell (striker at 32nd notes) |
-| S10b | 14.773–15.0 | drop | Karin in the red light |
+| E1 | 15.000–16.364 | after the drop | the hall: he gathers the four hostages against the counter |
+| E2 | 16.364–17.727 | brass 3+3+2 | low angle: the gunman on the handset, the demands on the brass stabs |
+| E3a/b | 17.727–19.546 | groove | the bank doors: two constables outside; the second criminal walks in and nods to the gunman (19.3) |
+| E5 | 19.546–20.909 | build | into the vault: the four against the wall, the door swings to and lands on 20.86 |
+| E6 | 20.909–21.364 | — | Karin low 3/4, a fist at her collar, eyes darting to the door |
+| E7 | 21.364–21.818 | STOP (heartbeat) | held, the heartbeat push; no sound effects |
+| F1 | 21.818–22.727 | night | high wide: the lamp turned down, Elin shivering on the floor, Karin awake |
+| F2 | 22.727–23.636 | the lead's call | Elin's arms wrapped, chattering; rack focus to him turning his head |
+| F3 | 23.636–25.000 | build | he decides; the leather jacket comes off, hangs from his fist by the collar |
+| F4 | 25.000–26.364 | **A major 9 swell, 25.4545** | he kneels behind her and lowers the jacket; it settles on her shoulders on the swell; their eyes meet; nobody smiles |
+| F5 | 26.364–27.273 | — | he steps back; she pulls the lapels closed |
+| F6 | 27.273–28.636 | E7#9, the G#→G slip 27.62 | Karin watches: her brow knits on the slip, confusion |
+| F7 | 28.636–29.091 | conga fill + rip | Elin's face in the collar, eyes close |
+| G1 | 29.091–30.000 | groove (trust) | the wristwatch: time-lapse on the card table, the gun beside it |
+| G2 | 30.000–31.136 | — | the partner pours from the thermos for Maj, past Karin |
+| G3 | 31.136–32.500 | strings answer the lead | Maj talks, the mug in both hands; Elin in the jacket listens |
+| G4 | 32.500–33.636 | — | the card game: Sven and the gunman, the slap of a card |
+| G5 | 33.636–34.545 | — | Karin takes a cup from the gunman's hand |
+| G6a/b | 34.545–35.455 | — | her eyes over the rim slide to the gun; his hand on it (the threat never left) |
+| G7 | 35.455–36.364 | tom fill | the room, three days lived in; heads come up on the fill |
+| H1 | 36.364–37.273 | brass (police) | Norrmalmstorg at the siege: the police line, the barrier, rifles come up at the bank on 37.045 |
+| H2 | 37.273–38.182 | — | her eyes in the framing and light of S01 (the parallel with the opening): a thump overhead, eyes up, then to the door |
+| H3–H4 | 38.182–40.000 | **rotary dial, 13 events** | the vintage telephone: her finger dials on the dial notes; the gunman stands over her |
+| H5 | 40.000–40.909 | the call connects | she pleads into the handset, a tear, the cord in her fingers |
+| H6 | 40.909–41.818 | — | the men listen; Karin soft in front |
+| H7 | 41.818–42.727 | snare build | upstairs: the police drill into the floor over the vault |
+| H8–H14 | 42.727–45.000 | build, 16ths | she hears the drill; masks go on, rifles come up; the core bit breaks through; his hand tightens; the hostages between the door and the guns |
+| H15 | 45.000–45.455 | STOP | everyone looks up at the hole; frozen, desaturated |
+| I1 | 45.455–46.364 | **climax** | white hit: tear gas bursts through the drilled holes |
+| I2 | 46.364–47.273 | — | Karin coughing in the gas (body only, no voice); Elin, Maj, Sven behind |
+| I3 | 47.273–48.182 | — | from above: his gun laid on the floor and shoved away on the kick, the empty hand rises |
+| I4 | 48.182–49.091 | the phone answers | the vault door opens, light floods in, masked police come through; hands up |
+| I5 | 49.091–50.364 | brass 3+3+2 | out into daylight: Karin in the blanket, an officer's hand on her shoulder; flashbulbs on the brass |
+| I5b | 50.364–50.909 | — | the press pack fires into the lens |
+| I6 | 50.909–52.273 | — | "Some defended their captors": the men led to the police car; Karin steps after them with an open palm, held back |
+| I7 | 52.273–52.727 | Syndrum fill | a photographer's flash into the lens on each hit; the last blooms to white |
+| J1–J5, M1–M3 | 52.727–55.227 | ending (the ring) | her face outside; carefully timed memories: the vault, the jacket, the telephone |
+| M4, J7 | 55.227–55.909 | — | the police lights; her face, the beacon crossing it |
+| stop | 55.909 | STOP, the ring alone | stillness; the quote enters |
+| final hit | 56.364 | final hit | a tear, eyes close |
+| loop | 58.182–60.000 | loop bed | match dissolve into the film's first frame (S01) |
 
-Captions, title, narration and flashes come from V1's driver unchanged, except the white flash at 10.9091 (0.5 → 0.2,
-because D2 now draws its own muzzle flashes).
+## Captions (English only; narration only in the opening)
 
-## Code (film_v2/src)
-
-V1's shots remain as a fallback: `ss_v2_base.js` lets a section claim a time range (`ssSection`), and `ss_main.js`
-drops the V1 shots that start inside a claimed range. Load order: V1 files, then `ss_v2_base.js`, `ss_walk.js`,
-`ss_v2_a.js` … `ss_v2_d.js`, `ss_main.js` (see `stockholm.html`).
-
-| File | What |
-|---|---|
-| `ss_v2_base.js` | section registry, `shot2`, `ssFearBreath`, `ssDart` |
-| `ss_walk.js` | the walk: `ssWalkPose` (planted-foot chain, heel/ball pinning, perspective option `o.persp`), `ssWalk` (arms, hair, face, `o.bag` pendulum handbag), `ssPendulum` |
-| `ss_v2_a.js` | S01–S03 (the vault, the beacon light, the hostages) |
-| `ss_v2_b.js` | S04–S05 (the square, the hall) |
-| `ss_v2_c.js` | S06a, S06b, S09b, S10, S10b (the counter, the reaction, the alarm) |
-| `ss_v2_d.js` | D1–D5 (the robbery) |
-| `cv_face2.js` (changed) | `lipQ`, brow asymmetry and twitch |
-| `cv_fig2.js` (changed, backward compatible) | `hipYaw`, `floorTilt`, `twist`, `chestYaw` for the walk |
-| `ss_lib.js` (changed) | `ssCatch(…, {open})`: catchlights close with the lids |
-| `lab/sw_walk.html` | walk test bench; `lab/sB_film.html` the section-B lab page |
+16.55 "He demanded money and / a prisoner's release." · 20.2 "Four lives were / in his hands." · 23.25 "Then something /
+unexpected happened." · 26.25 "He gave a freezing hostage / his jacket." · 29.6 "They began talking." · 32.7 "Fear
+slowly mixed / with trust." · 37.9 "She called / the Prime Minister." · 40.7 "She begged to leave / with her captors." ·
+43.6 "She feared a police assault / would kill them." · 47.0 "After six days, / they were freed." · 49.95 "Some
+defended / their captors." · 52.84 "The world called it / Stockholm Syndrome." · 55.93–60.0 "“It's not about love. /
+It's about surviving.”" (4.07 s, the longest hold in the film).
 
 ## Sound
 
-`tools/ss_sfx_v2.py` reads `sfx/events_*.json` and voices each event by its kind (door shove / slam / rebound,
-gunshot, casing, plaster, paper, cup, shards, coffee, footsteps by surface, body, scuff, cloth, stanchion, rope, bag,
-coins, handset, stamp, typing, crank, car, bus, bicycle, pigeons, alarm bell…). All synthesised and seeded, HP 70 Hz,
-LP 8.5 kHz. Rooms: a marble-hall reverb (RT60 1.35 s) for the bank (the gunshots go fully into it), a damp short room
-for the vault, open air for the square; beds: vault hush, the square's air and traffic, the hall's room tone. The
-alarm bell is an electric bell trilling at 32nd notes (17.6 Hz) on A-minor chord tones (A5 E6 C7 E7) so it sits in the
-track's key. **Level rule:** a down-only local limiter keeps every 0.4 s window of the stem at least 12 LU under the
-music (+3 LU more under the narration; 6 LU inside the 10.454 stop, where the doors are the sound). Measured per
-section (music → SFX): narration 28 LU under, vault 34, street 25, hall 31, counter 26, doors 7 (the stop), burst 13,
-panic 21, cup 17, reaction 27, alarm 15. Music identical outside the narration duck; narrator level unchanged.
+`tools/ss_sfx_v3.py` = V2's synth set plus the 15–60 s vocabulary: vault door and lock wheel, leather, a shiver,
+cards, a pour, a lighter, car doors, rifles, the drill (low-passed ≤ 1.2 kHz), a tiny dial tick (the music carries the
+dial), the handset pickup, the gas hiss, a gun on the floor, camera shutters, flashbulbs, cuffs, a distant siren
+(A4/E5, −48), an engine. Each event carries its room (hall / vault / street). Coughs are body and cloth movement only:
+**no voices of any kind** (house rule; vocal reactions need recordings supplied by the user). Level rule: every 0.4 s
+window of the stem at least 12 LU under the music (9 LU for the focus events: gunshots, cup, alarm). The stops at
+21.36, 45.0 and 55.91 carry no effects and no beds.
+
+Film mix: −14.1 LUFS integrated, true peak −1.3 dBTP before AAC (see the delivery figures below for the encoded file).
 
 ## History notes
 
-Unchanged from V1 (`../film/README.md`): Kreditbanken, Norrmalmstorg, Thursday 23 August 1973; fictional hostages
-(Karin, Elin, Maj, Sven); "Stockholm syndrome" is a popular term, not an established diagnosis; no romance; the jacket
-episode involved another hostage.
+- Thursday 23 August 1973, Kreditbanken, Norrmalmstorg, Stockholm. Jan-Erik Olsson took four bank employees hostage
+  and demanded money and the release of Clark Olofsson, who was brought to the bank. The siege lasted six days
+  (23–28 August) in the vault. The hostages here are fictional stand-ins (Karin, Elin, Maj, Sven); the robbers are
+  not named on screen.
+- The jacket: the robber put his jacket over a cold, shivering hostage, **another** hostage than the protagonist (as
+  the brief requires).
+- The call: a hostage telephoned Prime Minister Olof Palme and asked to be allowed to leave with the robbers; she
+  feared a police assault more than her captors. The Prime Minister stays off-screen.
+- The end: police drilled into the vault from above and released tear gas on 28 August; the robbers surrendered.
+  Afterwards some hostages defended their captors.
+- "Stockholm syndrome" is a popular term coined after the event; it is **not** an established psychiatric diagnosis.
+  The film presents it as "the world called it", and the closing quotation as the film's own reading
+  (dramatisation), not a documented statement. No romance is invented.
+
+## Code (film_v3/src)
+
+Load order (`stockholm.html`): V1 files → `ss_v2_base.js`, `ss_walk.js`, `ss_v2_a.js` … `ss_v2_d.js` →
+`ss_v3_base.js`, `ss_v3_e.js` … `ss_v3_j.js` → `ss_main.js`.
+
+| File | What |
+|---|---|
+| `ss_v3_base.js` | the second criminal (`SS.partner`: dark-blond, a side-swept fringe, a short beard, denim leather jacket), `SS.gunmanShirt` (the jacket off), the story clock `ssV3Day` (day, wear) and `ssV3Cast` (stubble grows, fatigue) |
+| `ss_v3_e.js` … `ss_v3_j.js` | the sections E (captivity), F (the jacket), G (trust), H (the reversal), I (the rescue), J (the ending and the loop) |
+| `cv_torso2.js` (changed) | `P.jacketOff` for `leather70` (the striped shirt alone) |
+| `ss_sets.js` (changed) | the vault's ring and door edge follow `beaconK` (no police blue before the police) |
+| `ss_v2_c.js`, `ss_v2_d.js`, `ss_walk.js` (changed) | the opening corrections above |
+| `ss_main.js` (changed) | the captions 15–60 s |
+| `tools/ss_sfx_v3.py` | the V3 SFX stem |
 
 ## Rebuild
 
 ```bash
 source ../../../setup/env.sh
-NOCAP=1 node tools/stills.js stockholm.html /tmp/st 0.5 4.6 6.4 8.2 9.8 10.6 11.0 11.6 13.2 14.3
-python3 tools/ss_sfx_v2.py --music FILM_MIX_NOSFX.wav --out /tmp/sfx_v2.wav --report sfx/SFX_EVENTS.md
-python3 tools/add_sfx.py --mix FILM_MIX_NOSFX.wav --sfx /tmp/sfx_v2.wav --out FILM_MIX.wav
-bash tools/render_segments.sh stockholm.html 900 /tmp/render 16
-ffmpeg -f concat -safe 0 -i /tmp/render/list.txt -i FILM_MIX.wav -map 0:v -map 1:a -t 15 -c:v libx264 -preset slower \
+NOCAP=1 node tools/stills.js stockholm.html /tmp/st 16 20 24.4 25.5 30 33 38.6 40.5 44 46.5 49.5 51.5 54 57
+python3 tools/ss_sfx_v3.py --music FILM_MIX_NOSFX.wav --out /tmp/sfx_v3.wav --report sfx/SFX_EVENTS.md
+python3 tools/add_sfx.py --mix FILM_MIX_NOSFX.wav --sfx /tmp/sfx_v3.wav --out FILM_MIX.wav
+node tools/subtitle_report.js stockholm.html
+bash tools/render_segments.sh stockholm.html 3600 /tmp/render 60
+ffmpeg -f concat -safe 0 -i /tmp/render/list.txt -i FILM_MIX.wav -map 0:v -map 1:a -c:v libx264 -preset slower \
   -crf 19 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -c:a aac -b:a 320k -ar 48000 \
-  -af "afade=t=out:st=14.9:d=0.1" -movflags +faststart ../STOCKHOLM_V2_OPENING_PREVIEW_15S_1080P60.mp4
-bash tools/qc.sh ../STOCKHOLM_V2_OPENING_PREVIEW_15S_1080P60.mp4
+  -movflags +faststart ../STOCKHOLM_SYNDROME_FINAL_1080P60.mp4
+bash tools/qc.sh ../STOCKHOLM_SYNDROME_FINAL_1080P60.mp4
 ```
