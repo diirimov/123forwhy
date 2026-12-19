@@ -13,8 +13,8 @@ SK=.claude/skills/historical-music-short; DQA=archive/episodes/dead_queens_dance
 MASTER=$DQA/THE_DEAD_QUEENS_DANCE_V2.wav
 
 hdr "1 layout: every path CLAUDE.md and the skill rely on"
-for p in CLAUDE.md PRODUCTION_MEMORY.md README.md $SK/SKILL.md $SK/references/{style_bible,music_sync,rig,story_and_captions,production,qc_checklist}.md \
-  $SK/scripts/{beatmap.py,choreo.js,narration.py,render.js,render_segments.sh,contact.js,montage.sh,qc.sh} \
+for p in CLAUDE.md PRODUCTION_MEMORY.md README.md $SK/SKILL.md $SK/references/{style_bible,music_sync,music_hooks,rig,acting_and_anatomy,story_and_captions,production,qc_checklist}.md \
+  $SK/scripts/{beatmap.py,choreo.js,narration.py,render.js,render_segments.sh,render_chunked.sh,contact.js,montage.sh,qc.sh} \
   engine/animation/gen2/{core,stage,motion,fx,rig,props,k2_base,k2_lib,k2_face,k2_body,k2_village,k2_text,mg_lib,mg_body,mg_dance}.js \
   engine/animation/gen1/{core,choreo,rig,sets,props,shots}.js engine/audio/{dp_engine/engine.py,vcsl_engine/instruments.py,yellow_fever_ext/yf_inst.py,vampire_degrit/render.py,grit_check.py} \
   tools/{new_episode.sh,new_soundtrack.sh,fetch_asset.sh,check_memory.sh,film/mix_film.py,film/subtitle_report.js} templates/episode/film/film.html \

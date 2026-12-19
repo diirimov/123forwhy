@@ -73,3 +73,27 @@ impacts.
 - Make transitions musical: a whip or flash on impacts, a match cut between sections, a cut to black just before
   the final question.
 - Check that captions don't change on a cut frame; let them enter just after it (+0.1–0.25 s).
+
+## 5. What the December 2026 films added
+- **Time cuts from the score's own timestamps:** a SYNC.json with every note and its 60 fps frame (COVID, Stockholm,
+  ADHD and PTSD `music/…_SYNC.json`). Never add up rounded frame counts, which drift (The Stroke `STORYBOARD.md`). Before keying a shot to a layer, check that this
+  bar actually has those events, because arrangements thin out.
+- **Story turns go on the one-beat stops.** Put no SFX inside a stop, and don't double the music's own blips with
+  SFX (COVID V4).
+- **One instrument per world or character** (ADHD): the listener learns who is speaking.
+- **When the hero can't dance, the music drives his body.** Tetanus: the hook's stutter notes drive single facial
+  muscle groups (brow, masseter, cheek, neck cord), and the track's signature hits are the spasms (cup drop, jolt,
+  arch, breath lock). The heartbeat and nervous-system animation lock to the rhythm (PTSD).
+- **Props as metronomes:** clock hands tick on kicks, lanterns swing on kicks, drips follow the water layer,
+  fluorescent tubes stutter on claps, relatives lean in on claps. The user asked for "the whole world… subtly
+  dancing" (Hydrophobia, The Boy Who Changed Medicine).
+- **Multiple reveals land one per beat** with a flash and a scale punch, and their number grows ("make the ghosts
+  appear on the beat, and more", The Family That Couldn't Sleep).
+- **A musical camera over the finished frame** (kick breathing, a heartbeat during illness, a punch on crashes,
+  dead still on stop-times) must stay gentle: "no extra shake/particles/blur".
+- **Action set pieces cut like a sports edit:** one shot per woodblock, kick or crash, and one framing per stop hit
+  (Christmas Truce V2's three-beat handshake).
+- **A music change the user asks for after the lock is a gain envelope only** (`music_hooks.md` §4). ADHD's was
+  −1.8 dB under the climax caption, with 0.6 s ramps.
+- **If the soundtrack is replaced mid-production,** keep the shots and re-time them from the new beat map (PTSD:
+  the V2 opening was re-synced to the V3 track).

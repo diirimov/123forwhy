@@ -111,9 +111,19 @@ Fever, Forgotten Religions) use **byte-identical copies** of `render.js`, `rende
 toolchain is stable. This CLAUDE.md adds what was learned **after** the skill was written: the audio lessons, the
 engine generation 2 modules and the newer projects.
 
-It is vendored on `production` at `.claude/skills/historical-music-short/` (byte-identical scripts; SKILL.md and
-two references updated to point at the production layout and the current loudness standard), so Claude Code loads it
-automatically in any session on this branch or a branch made from it.
+It is vendored on `production` at `.claude/skills/historical-music-short/` (byte-identical scripts; when it was
+vendored, SKILL.md and two references were updated to point at the production layout and the current loudness
+standard), so Claude Code loads it automatically in any session on this branch or a branch made from it.
+
+**2026-12-19 update:** the skill now also holds what the episodes from Tetanus to Stockholm 1973 learned:
+- the user's gates (hooks → locked track + 15 s opening preview → V2 opening → full film → polish pass) in
+  SKILL.md;
+- two new references, so there are now eight: `music_hooks.md` (hook rounds and danceability meters) and
+  `acting_and_anatomy.md` (acting, arms, hands, children, touch, nothing floating);
+- December additions in the other references, which rig lineage to fork for modern episodes (`rig.md`), and
+  `scripts/render_chunked.sh`.
+
+Read the skill before starting; where it is newer than this file, follow it.
 
 ---
 

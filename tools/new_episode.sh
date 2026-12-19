@@ -15,7 +15,7 @@ mkdir -p "$ROOT/episodes"; cp -r "$ROOT/templates/episode" "$DEST"
 # engine modules: always from engine/animation/gen2 (the single source of truth)
 for f in "$ROOT"/engine/animation/gen2/*.js; do b=$(basename "$f"); [ "$b" = k2_body.js ] && continue; cp "$f" "$DEST/film/src/$b"; done
 # toolchain: always from the skill (byte-identical in every delivered film since Possessed Nuns)
-for f in render.js render_segments.sh qc.sh contact.js montage.sh narration.py beatmap.py; do cp "$ROOT/.claude/skills/historical-music-short/scripts/$f" "$DEST/film/tools/$f"; done
+for f in render.js render_segments.sh render_chunked.sh qc.sh contact.js montage.sh narration.py beatmap.py; do cp "$ROOT/.claude/skills/historical-music-short/scripts/$f" "$DEST/film/tools/$f"; done
 cp "$ROOT/tools/film/mix_film.py" "$ROOT/tools/film/subtitle_report.js" "$DEST/film/tools/"
 # the music engines are copied in per episode by tools/new_soundtrack.sh (each soundtrack freezes its own engine copy)
 DATE=$(date -u +%F)
