@@ -1,0 +1,41 @@
+0.0000	0.0000	PHONE: ring on the first downbeat (attention grab)
+3.1818	3.1818	rip: string rip up into the title
+3.1818	3.1818	PHONE: stop: the ring alone before the title
+3.6364	3.6364	TITLE: title accent: rip -> crash + sub + string stab + lead call
+5.4545	5.4545	section: the 1973 morning
+6.3636	6.3636	PHONE: the phone answers the lead's call
+10.4545	10.4545	fill: Syndrum fill in the stop (the doors swing open)
+10.4545	10.4545	STOP: stop-time (0.45 s)
+10.9091	10.9091	GUNSHOT: gunshot accent: crash + sub + clap on the payoff downbeat
+14.2136	14.2136	rip: string rip into the drop
+14.5455	14.5455	PHONE: DROP: the ring (the alarm)
+14.5455	14.5455	DROP: drop: trapped
+16.3636	16.3636	brass: brass stabs 3+3+2: the demands
+21.3636	21.3636	STOP: stop: a heartbeat alone (four lives in his hands)
+21.8182	21.8182	section: night falls: lighter kit, the call in augmentation
+25.4545	25.4545	JACKET: A major 9 + string swell: the jacket
+27.2727	27.2727	CONFUSION: E7#9: the countermelody slips G# -> G
+28.6364	28.6364	fill: conga fill + string rip: the groove returns
+28.6364	28.6364	rip: string rip: the groove returns
+29.0909	29.0909	section: the groove returns: trust
+31.1364	31.1364	imitation: the strings answer the lead's call (the conversation)
+35.9091	35.9091	fill: tom fill down into the twist
+36.3636	36.3636	brass: brass stabs 3+3+2: the police prepare
+36.3636	36.3636	section: the twist: police brass
+38.1818	38.1818	dial: rotary dial on the 16th grid: she calls the Prime Minister
+40.0000	40.0000	PHONE: the call connects
+42.7273	42.7273	build: snare build (8ths -> 16ths) into the stop
+45.0000	45.0000	STOP: stop-time (0.45 s)
+45.1227	45.1227	rip: string rip in the stop -> the rescue
+45.4545	45.4545	CLIMAX: the rescue: crash + sub + stab + brass, everything
+48.1818	48.1818	PHONE: the phone answers the lead's call (climax)
+49.0909	49.0909	brass: brass stabs 3+3+2: the rescue (climax)
+52.2727	52.2727	fill: Syndrum fill (the band keeps going) into the ending
+52.7273	52.7273	PHONE: the ending: the ring on the downbeat, as at 0 s
+52.7273	52.7273	section: the ending: the opening bed returns
+55.9091	55.9091	rip: string rip into the final hit
+55.9091	55.9091	PHONE: stop: the ring alone before the final hit
+56.3636	56.3636	PHONE: final hit ring
+56.3636	56.3636	FINAL: final hit: Am(add9) + ring
+58.1818	58.1818	loop: the bed re-enters for the loop
+59.5455	59.5455	PHONE: stop: the ring alone -> loops into the ring at 0.000 s

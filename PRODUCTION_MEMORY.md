@@ -1,6 +1,7 @@
 # PRODUCTION_MEMORY.md — what this channel has learned
 
-Last updated: 2026-12-06 (production system created; covers all 15 episodes up to Yellow Fever 1793)
+Last updated: 2026-12-19 (Stockholm Syndrome 1973 approved and archived. Earlier entries cover the 15 episodes up to
+Yellow Fever 1793; the ledger entries of the other December episodes still live on their own branches)
 
 This file is the channel's memory across Claude accounts and conversations. CLAUDE.md is the **rulebook** (how to
 make an episode). This file is the **history behind the rules**: what the user asked for, what they rejected, what
@@ -80,6 +81,19 @@ At approval it is distilled into this file.
   the stops, the biggest event on each drop and a unison payoff at the end.
 - A human lead to follow (Jeanne, Rasoa, Thomas and Anne, Marcus, the Kuru women ageing across decades).
 - Restrained violence: silhouettes, fire, smoke and reactions. Legends are labelled as beliefs.
+- **Acting that feels alive** (Stockholm 2026-12-19, the polish brief): in conversations "subtle mouth movement,
+  eye contact, breathing, head gestures and natural weight shifts"; after a crisis "trembling hands, subtle facial
+  tension, uncertain eye movements and visible relief". A transformation should be gradual: "Do not rush this
+  transformation." Every figure must hold quality at every distance ("Maintain consistent character quality at every
+  distance").
+- **Modern history is in scope** (Stockholm 1973): a period-flavoured dance track can be a 1970s criminal disco
+  (132 BPM, a telephone bell as the hook's colour) as long as it keeps the house groove and the stops.
+- **Accuracy over drama** (Stockholm, in the user's words): "Do not invent a romantic relationship during the
+  siege." "Do not portray Stockholm Syndrome as an established psychiatric diagnosis." "The jacket incident involved
+  another female hostage. Keep this distinction accurate." "Keep the Prime Minister off-screen." "Avoid
+  romanticizing the situation." Popular terms are presented as what "the world called it".
+- **No shortcuts**: "Do not sacrifice quality to save tokens." (Stockholm final brief). The user called it a flagship
+  episode.
 
 **Text and voice**
 - One spoken line at the start, read by Kokoro `bm_george` in the form "In <YEAR>, <shocking claim>.", with the key
@@ -106,6 +120,7 @@ At approval it is distilled into this file.
 | Blackletter caption fonts, small text, captions without band or outline | early films | Captions are Inter 800 with stroke and band (CLAUDE.md §5). |
 | Establishing shots / slow intros | QC checklist | Frame 0 must be inside the story. |
 | Red cloth columns standing in for blood | Forgotten Religions V3, Day of Blood (7e38d01) | Rebuilt with torches, a litter, grief and mourners. |
+| Stiff, mechanical figures: mannequin pedestrians, synchronized crouching poses in a crowd reaction, a police light drawn as "a translucent vertical overlay", heavy foreground blur | Stockholm opening V1 (3301726) | The user: "several scenes still feel stiff, underpopulated and mechanically animated"; "Avoid synchronized crouching poses"; "Reduce excessive foreground blur". V2 (826266d) added a natural walk module, staggered individual reactions and real light pools. |
 
 ---
 
@@ -130,6 +145,10 @@ At approval it is distilled into this file.
 | Overhead spiral of dancers that reverses on the twist | Dead Queen V2 | Climax with the most people moving together. |
 | Living skylines (sunset cumulus, hills, aqueduct, braziers) instead of empty sky | Forgotten Religions V3 (7e38d01) | Fixed the "empty sky" complaint for good. |
 | Close-up portrait engine with acted illness (sweat, tears, a skull transform) | English Sweat V2/V3 | Emotional close-ups. |
+| A period object as the hook's colour: a telephone bell tuned to the key (A5/E6), ringing from 0 s; later the rotary dial plays on the music's dial notes (13 events) | Stockholm 1973 | The story's key prop is also the hook; the telephone scene syncs itself. |
+| One section per file (`ss_v3_e.js` … `ss_v3_j.js`), built by parallel fork agents that each own a file and a name prefix, then reviewed at full resolution | Stockholm V2/V3 | 45 s of film in one day; reviews caught mannequin bodies before render. |
+| An event-driven SFX stem written from the shot code's own timings (`sfx/events_*.json`), every 0.4 s window ≥ 12 LU under the music (9 LU for focus events: gunshots, cup, alarm), silent in the stops | Stockholm V2/V3 | Audible detail without touching the locked music. |
+| A polish pass with segment reuse: change only the shot files, re-render only the segments that hold a changed shot or a memory of one, reuse the rest after proving them identical | Stockholm V4 | Half the render time; the opening and ending stayed the approved frames. |
 
 ---
 
@@ -159,6 +178,15 @@ At approval it is distilled into this file.
 - **Lovestruck** (off-genre, but the same user; d0eefef, 069275f): **legs in every shot**, natural arms, cleaner
   hands, prettier faces. Full bodies in the TV and bed shots. Phone insert without hands. Ice cream actually held.
 - **Jackson 5 "Evolution"** (off-genre; f072c7d): a duplicated character in a spin was fixed.
+- **Stockholm Syndrome 1973** (verbatim in `episodes/stockholm_syndrome_1973/FEEDBACK_LOG.md` and `BRIEF_*.md`).
+  Opening V1: stiff acting, the police light "resembles a translucent vertical overlay", vault hostages "difficult to
+  distinguish", street pedestrians "resemble stiff mannequins", the robbery "THIS IS THE MOST IMPORTANT CORRECTION";
+  fixed in V2 (826266d). V2: "the cashier's hands look unnatural while handling money" (~10 s) and "the hand near the
+  falling coffee cup visibly separates from the sleeve" (~12.8 s); walks still mechanical; gunshot, cup and alarm
+  "slightly more audible"; fixed in V3 (d89b08f, +3 dB on focus events). V3 polish: the jacket placement, living
+  conversations, "**Fix the disappearing arm during the telephone scene**", the aftermath, and a whole-film hand check;
+  fixed in V4 (89c8c73, 521dd44, 36b06a2, 6f1643e, 68d6a74). The whole-film check also found a fist hanging below the
+  drill-wheel knob and a hand cut by a too-narrow layer box, which the user had not flagged.
 
 ---
 
@@ -181,6 +209,21 @@ At approval it is distilled into this file.
   words.
 - **Git.** Keep every file under 100 MB. Never commit render segments, CRF-15 masters, `node_modules` or model
   files. Identical blobs are stored once, so vendoring approved WAVs costs no repository growth.
+- **Arms and hands (Stockholm V4).** The telephone scene's "disappearing arm" came from a hand helper that returned
+  null when the hand held nothing, and the whole arm was skipped with it: always draw both arms from their sockets,
+  with a hanging default. A forearm folded in front of the upper arm vanishes inside one cloth shape: draw it again
+  over the upper arm with its own edge, shadow and cuff. A grip puts the knob or handle inside the fist (wrist half a
+  fist short of it along the forearm), not under it. A figure's offscreen layer box must cover everything it holds,
+  or a hand is cut by a straight line. Moving a hand between layers pops in one frame: lift it off, occlude it
+  progressively behind the cloth's real outline, then switch layers in the same light.
+- **Polish passes (Stockholm V4).** A shared helper change ripples into other shots (the foreground telephone in H13
+  changed too): framemd5-compare every re-rendered segment with the previous master. Reuse old segments only after
+  stills from both code versions are pixel-identical in those ranges, and check that the decoded audio MD5 equals the
+  previous master's. A still every 0.3 s over the whole film, with zoomed crops, finds faults no one has flagged.
+- **Agents and render cost (Stockholm).** Background agents can die on an API spend limit and cannot be resumed;
+  their edits survive, so commit WIP snapshots often. `cvHand2` paints daylight skin: light hands like faces under a
+  night light map. Catchlights must scale with eye openness. SFX routing needs event-kind tokens first (substring
+  matching turned "indoors" into a door). Frames cost 2.5–16 s each on 4 CPUs (3600 frames ≈ 1 h 40 min).
 - **Captions, observed vs rule.** Dead Queen V2 (approved) held captions 3.3–5.1 s at 7–12 chars/s. Forgotten
   Religions V3 (after the subtitle overhaul) used ~3–3.5 s at ≤ 14 chars/s. The rule in CLAUDE.md §5 follows the
   overhaul. `subtitle_report.js` flags deviations; long holds on slow passages are acceptable if the user accepted
@@ -302,6 +345,25 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   Caribbean-carnival dance, mosquito motif, de-gritted fiddle, −14.0 LUFS / −1.2 dBTP, `YELLOW_FEVER_FINAL.wav`.
   Line: "1793. A tiny mosquito terrorized an entire city." (music ducked 5 dB under the voice).
 - Final: `yellow_fever/YELLOW_FEVER_FINAL_1080P60.mp4`. Newest project; it has the cleanest music README and cue sheet.
+
+### stockholm_syndrome_1973
+- **Stockholm Syndrome — 1973** (approved 2026-12-19), branch `claude/practical-bohr-emimkx`, folder
+  `episodes/stockholm_syndrome_1973/`, 60.0 s. Music: 132 BPM, A minor (Dorian F#, the chromatic D#–E, E7#9), "Criminal
+  Disco": a telephone bell tuned to A5/E6 from 0 s, an analog lead "A C E D# E G" doubled by disco strings, wah
+  guitar, funky bass; `music/full/STOCKHOLM_CRIMINAL_DISCO_FINAL.wav` (−14.0 LUFS, −1.35 dBTP), chosen 2026-12-18
+  from three 15 s hooks (Hostage 134 and Trust the Enemy 130 were not chosen). Line: "In 1973, a hostage feared the
+  police more than her captor." (`bm_george`, speed 1.32, from 0.045 s, music ducked 5 dB under the line only).
+- Final: `episodes/stockholm_syndrome_1973/STOCKHOLM_SYNDROME_V2_FINAL_1080P60.mp4` (`film_v4/`, 3600 frames,
+  −14.1 LUFS / −1.3 dBFS after AAC, 67.9 MB). The V3 final `STOCKHOLM_SYNDROME_FINAL_1080P60.mp4` (`film_v3/`) is
+  kept as backup.
+- Path: hooks (f263c6d) → opening V1 (3301726) → opening V2 (826266d, "V2 is approved. The improvements are
+  substantial.") → full film V3 (d89b08f, "The final film is approved. Perform one final targeted polish pass.") →
+  V4 polish (81804c4) → "Одобрено" (approved). Fictional hostages Karin (lead), Elin, Maj and Sven; the robbers
+  unnamed; the Prime Minister off-screen; the jacket goes to Elin, not to Karin.
+- User feedback, in their words: see §2 (acting, accuracy, no shortcuts), §3 (stiff figures) and §5 (every round).
+- New lessons (also in §6 and CLAUDE.md §8/§10): both arms always drawn; grips with the knob inside the fist; layer
+  boxes that cover held props; progressive occlusion for hands that change layers; segment reuse after identity
+  checks; a whole-film still pass every 0.3 s.
 
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>

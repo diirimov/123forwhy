@@ -1,0 +1,292 @@
+[
+ {
+  "t": 5.4545,
+  "kind": "bus_far",
+  "desc": "S04 the bus beyond the square crossing right to left, a low diesel rumble far off (5.45-7.27)",
+  "x": 0.3,
+  "g": -14
+ },
+ {
+  "t": 5.4545,
+  "kind": "footstep_heel",
+  "desc": "S04 woman with the red handbag (near right) heel strike on the pavement, on the kick (step 0)",
+  "x": 0.8,
+  "g": -8
+ },
+ {
+  "t": 5.4545,
+  "kind": "street_ambience",
+  "desc": "S04 cut to Norrmalmstorg in the morning: light traffic bed, distant city, linden leaves in the wind (5.45-7.27)",
+  "g": -6
+ },
+ {
+  "t": 5.7716,
+  "kind": "footstep_shoe",
+  "desc": "S04 man with the briefcase (near left), leather soles, a quicker stride than hers (step 1)",
+  "x": -0.49,
+  "g": -8
+ },
+ {
+  "t": 5.909,
+  "kind": "footstep_heel",
+  "desc": "S04 woman with the red handbag (near right) heel strike on the pavement, on the kick (step 1)",
+  "x": 0.79,
+  "g": -8
+ },
+ {
+  "t": 5.96,
+  "kind": "paper_slide",
+  "desc": "S04 a dropped newspaper page on the near pavement catches a gust and slides a hand's width to the left, one corner lifting (5.95-6.45): soft paper scrape on stone",
+  "x": 0.43,
+  "g": -18
+ },
+ {
+  "t": 5.98,
+  "kind": "car_passby",
+  "desc": "S04 orange saloon in the near lane passes left to right behind the walkers (centre at ~5.98); tyres on cobbles, a 1970s petrol engine",
+  "g": -7
+ },
+ {
+  "t": 6.05,
+  "kind": "newspaper",
+  "desc": "S04 the man by the kiosk lowers his newspaper to watch the car",
+  "x": 0.86,
+  "g": -14
+ },
+ {
+  "t": 6.2,
+  "kind": "coins",
+  "desc": "S04 the man at the kiosk puts coins down on the counter",
+  "x": 0.54,
+  "g": -15
+ },
+ {
+  "t": 6.2594,
+  "kind": "footstep_shoe",
+  "desc": "S04 man with the briefcase (near left), leather soles, a quicker stride than hers (step 2)",
+  "x": -0.5,
+  "g": -8
+ },
+ {
+  "t": 6.3636,
+  "kind": "footstep_heel",
+  "desc": "S04 woman with the red handbag (near right) heel strike on the pavement, on the kick (step 2)",
+  "x": 0.78,
+  "g": -8
+ },
+ {
+  "t": 6.3636,
+  "kind": "pigeon_flutter",
+  "desc": "S04 pigeon 1 lifts off from the cobbles by the kiosk on the beat (wing claps)",
+  "x": 0.52,
+  "g": -11
+ },
+ {
+  "t": 6.4236,
+  "kind": "pigeon_flutter",
+  "desc": "S04 pigeon 2 lifts off from the cobbles by the kiosk on the beat (wing claps)",
+  "x": 0.61,
+  "g": -11
+ },
+ {
+  "t": 6.4836,
+  "kind": "pigeon_flutter",
+  "desc": "S04 pigeon 3 lifts off from the cobbles by the kiosk on the beat (wing claps)",
+  "x": 0.74,
+  "g": -11
+ },
+ {
+  "t": 6.7472,
+  "kind": "footstep_shoe",
+  "desc": "S04 man with the briefcase (near left), leather soles, a quicker stride than hers (step 3)",
+  "x": -0.5,
+  "g": -8
+ },
+ {
+  "t": 6.76,
+  "kind": "paper_slide",
+  "desc": "S04 the newspaper page slides again in a second, smaller gust (6.75-7.2)",
+  "x": 0.07,
+  "g": -19
+ },
+ {
+  "t": 6.78,
+  "kind": "car_passby",
+  "desc": "S04 pale blue saloon in the far lane passes right to left (centre at ~6.78), further than the first",
+  "g": -11
+ },
+ {
+  "t": 6.8181,
+  "kind": "footstep_heel",
+  "desc": "S04 woman with the red handbag (near right) heel strike on the pavement, on the kick (step 3)",
+  "x": 0.74,
+  "g": -8
+ },
+ {
+  "t": 6.85,
+  "kind": "newspaper",
+  "desc": "S04 the reader raises his paper again",
+  "x": 0.86,
+  "g": -15
+ },
+ {
+  "t": 7.11,
+  "kind": "bicycle",
+  "desc": "S04 the woman on the step-through bike crosses behind the near man: freewheel ticking, a chain (centre at ~7.11)",
+  "x": -0.2,
+  "g": -13
+ },
+ {
+  "t": 7.235,
+  "kind": "footstep_shoe",
+  "desc": "S04 man with the briefcase (near left), leather soles, a quicker stride than hers (step 4)",
+  "x": -0.52,
+  "g": -8
+ },
+ {
+  "t": 7.2727,
+  "kind": "footstep_heel",
+  "desc": "S05 the woman in the mustard knit, heel strike on terrazzo, on the kick (step 0); her handbag swings",
+  "x": -0.54,
+  "g": -7
+ },
+ {
+  "t": 7.2727,
+  "kind": "hall_ambience",
+  "desc": "S05 cut into the hall: room tone of a busy 1973 bank (paper, distant footsteps, murmur-free) (7.27-9.09)",
+  "g": -8
+ },
+ {
+  "t": 7.3,
+  "kind": "typewriter",
+  "desc": "S05 Elin (KASSA 5, far) types continuously until 9.09: soft key clacks, no bell",
+  "x": 0.35,
+  "g": -19
+ },
+ {
+  "t": 7.42,
+  "kind": "pen_scratch",
+  "desc": "S05 the man at the writing desk (behind its closed teak front) fills in a slip (pen on paper, 7.4-9.0)",
+  "x": -0.75,
+  "g": -20
+ },
+ {
+  "t": 7.5374,
+  "kind": "footstep_soft",
+  "desc": "S05 the served customer walking back along the counter (mid, centre-right), soft soles (step 1)",
+  "x": -0.09,
+  "g": -18
+ },
+ {
+  "t": 7.6616,
+  "kind": "footstep_shoe",
+  "desc": "S05 the man in the grey suit coming in from the doors (far, centre-left), leather soles (step 1)",
+  "x": -0.3,
+  "g": -16
+ },
+ {
+  "t": 7.7272,
+  "kind": "footstep_heel",
+  "desc": "S05 the woman in the mustard knit, heel strike on terrazzo, on the kick (step 1); her handbag swings",
+  "x": -0.48,
+  "g": -7
+ },
+ {
+  "t": 7.7272,
+  "kind": "stamp",
+  "desc": "S05 Maj (KASSA 3) brings the rubber stamp down on a form, on the beat",
+  "x": 0.45,
+  "g": -13
+ },
+ {
+  "t": 7.8,
+  "kind": "cloth",
+  "desc": "S05 the man at the head of the queue lifts his wrist to check his watch (sleeve rustle)",
+  "x": 0.2,
+  "g": -17
+ },
+ {
+  "t": 7.95,
+  "kind": "door_close",
+  "desc": "S05 the bronze-and-glass street doors at the far wall settle shut behind the man in the grey suit: a soft distant thud and latch click, no slam",
+  "x": -0.2,
+  "g": -20
+ },
+ {
+  "t": 8.02,
+  "kind": "newspaper",
+  "desc": "S05 the customer at the windows lowers his newspaper to look at the doors",
+  "x": 0.35,
+  "g": -18
+ },
+ {
+  "t": 8.1256,
+  "kind": "footstep_soft",
+  "desc": "S05 the served customer walking back along the counter (mid, centre-right), soft soles (step 2)",
+  "x": -0.08,
+  "g": -18
+ },
+ {
+  "t": 8.1818,
+  "kind": "footstep_heel",
+  "desc": "S05 the woman in the mustard knit, heel strike on terrazzo, on the kick (step 2); her handbag swings",
+  "x": -0.39,
+  "g": -7
+ },
+ {
+  "t": 8.1818,
+  "kind": "stamp",
+  "desc": "S05 Maj (KASSA 3) brings the rubber stamp down on a form, on the beat",
+  "x": 0.45,
+  "g": -13
+ },
+ {
+  "t": 8.2171,
+  "kind": "footstep_shoe",
+  "desc": "S05 the man in the grey suit coming in from the doors (far, centre-left), leather soles (step 2)",
+  "x": -0.31,
+  "g": -16
+ },
+ {
+  "t": 8.35,
+  "kind": "page_turn",
+  "desc": "S05 the man on the waiting bench (near left, cropped by the frame) turns a page of his bank brochure (glossy paper flip)",
+  "x": -0.9,
+  "g": -17
+ },
+ {
+  "t": 8.62,
+  "kind": "shoe_shuffle",
+  "desc": "S05 the man at the head of the queue turns to look round at her (a shoe scuff on terrazzo)",
+  "x": 0.2,
+  "g": -16
+ },
+ {
+  "t": 8.6363,
+  "kind": "footstep_heel",
+  "desc": "S05 the woman in the mustard knit, heel strike on terrazzo, on the kick (step 3); her handbag swings",
+  "x": -0.31,
+  "g": -7
+ },
+ {
+  "t": 8.6363,
+  "kind": "stamp",
+  "desc": "S05 Maj (KASSA 3) brings the rubber stamp down on a form, on the beat",
+  "x": 0.45,
+  "g": -13
+ },
+ {
+  "t": 8.7139,
+  "kind": "footstep_soft",
+  "desc": "S05 the served customer walking back along the counter (mid, centre-right), soft soles (step 3)",
+  "x": -0.09,
+  "g": -18
+ },
+ {
+  "t": 8.7727,
+  "kind": "footstep_shoe",
+  "desc": "S05 the man in the grey suit coming in from the doors (far, centre-left), leather soles (step 3)",
+  "x": -0.31,
+  "g": -16
+ }
+]

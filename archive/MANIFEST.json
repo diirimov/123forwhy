@@ -7990,5 +7990,3011 @@
     "class": "source"
    }
   ]
+ },
+ "stockholm_syndrome_1973": {
+  "title": "Stockholm Syndrome, 1973",
+  "branch": "claude/practical-bohr-emimkx",
+  "commit": "075e683bd125866142123c378d028f2f69cc3e61",
+  "path_prefix": "episodes/stockholm_syndrome_1973/",
+  "counts": {
+   "source": 462,
+   "index": 17,
+   "small_asset": 35,
+   "approved_master": 1
+  },
+  "kept_bytes": 44737881,
+  "approved_masters": [
+   "episodes/stockholm_syndrome_1973/music/full/STOCKHOLM_CRIMINAL_DISCO_FINAL.wav"
+  ],
+  "files": [
+   {
+    "path": "episodes/stockholm_syndrome_1973/BRIEF_FILM.md",
+    "blob": "1b45a80931c72c88bdf77f8b29aa045ee97bd2e1",
+    "size": 9942,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/BRIEF_FINAL.md",
+    "blob": "68d556e77925ad5beebe415f75b6047bb0282d38",
+    "size": 4710,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/BRIEF_MUSIC.md",
+    "blob": "aaf0bfce55f8362c39e083666b934f75d0069ef5",
+    "size": 2279,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/BRIEF_POLISH.md",
+    "blob": "0e8e7d338e08f7a8aacb83f3aa2a0d7e665c34dd",
+    "size": 1085,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/BRIEF_V2_OPENING.md",
+    "blob": "c9b82cd8ac9a3887bfe261514789eee632386ebb",
+    "size": 4806,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/FEEDBACK_LOG.md",
+    "blob": "94dbe6f4d3aa966695371e93fc04810a5a58a07f",
+    "size": 7025,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/README.md",
+    "blob": "6d139993fba986b77c6b0efc648abfff2240bc6d",
+    "size": 1383,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/episode.json",
+    "blob": "3628afa0786303f9b58f4a96a07653bf77f728e5",
+    "size": 1111,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/BEATMAP.md",
+    "blob": "20777b39f9f0908f90ff04b96a047e983930db9d",
+    "size": 833,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/FILM_MIX_report.json",
+    "blob": "d8ddfb44d94ebd9b321d27afa1da5aa40a05b0cf",
+    "size": 282,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/README.md",
+    "blob": "0d5180c70d6eca71cb9fe503615bfc09d3834fbf",
+    "size": 8385,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/SUBTITLE_TIMING_REPORT.csv",
+    "blob": "0c5c0d083b434949e072b337cd85b6a17f70207a",
+    "size": 543,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/SUBTITLE_TIMING_REPORT.md",
+    "blob": "23c3eeef64ea23fe100d83ac1f1314d12d3bca2c",
+    "size": 823,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/assets/audio/narration.wav",
+    "blob": "2c00fbac163da5eaf4c0fdf8a4df4b899738e5be",
+    "size": 253484,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/assets/fonts/Cinzel-VF.ttf",
+    "blob": "d218a0b9c8879fd5a708872cc0ef357e507b35ca",
+    "size": 125468,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/assets/fonts/CormorantGaramond-Italic-VF.ttf",
+    "blob": "0d914e7663b7a1429d06ec60a5c5bb026031a2ef",
+    "size": 715644,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/assets/fonts/CormorantGaramond-VF.ttf",
+    "blob": "d992a83ce525c330fad3a19087746bcb2dc038ee",
+    "size": 1195560,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/assets/fonts/Inter-VF.ttf",
+    "blob": "047c92f6e2212473dc436020afed689527076d44",
+    "size": 876576,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/lab/lab.js",
+    "blob": "1b63903646aa8cfbd70fd13d6110020d2f79b6c6",
+    "size": 9030,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/lab/ss.html",
+    "blob": "c7a388f7e7c8d5ced4fb453f3944a8c906639b3c",
+    "size": 2087,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/lab/sslab.js",
+    "blob": "d4ae3cedc4bf6116b217642f6d46214abfcaa3b1",
+    "size": 5639,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/LOAD_ORDER.txt",
+    "blob": "7d853186e8bc9a45ba1ff8d1170c745f98400aee",
+    "size": 399,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/bd2_look.js",
+    "blob": "24239fd556a39bc91216e5fc6871cf08465e8df5",
+    "size": 19639,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/bd5_hands.js",
+    "blob": "1a27e531a7a48b0cfe6509aa286290bbaf030ef7",
+    "size": 15702,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/beat_map.js",
+    "blob": "edd25417f35bc451f6593f072273e2fa687b46c0",
+    "size": 273142,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/core.js",
+    "blob": "9fc803509fb94fdef95b6f68ea5570771f0eb601",
+    "size": 11864,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_body2.js",
+    "blob": "90a9adc0bdc525f3d4cbeb1d8ffa08f0a9edd9d7",
+    "size": 54863,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_cast.js",
+    "blob": "0a0a0ba31a5ae1637afea63a5e2c393cbca073c3",
+    "size": 60802,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_city.js",
+    "blob": "64489f781adc1f6b44486d856b0ecaa62ca2d121",
+    "size": 44628,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_face2.js",
+    "blob": "7beb1c61bcf89d5d81bd5251b949577092fb617f",
+    "size": 51202,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_fig2.js",
+    "blob": "e32be2200200d21cde648b8e398fdfa33b21b240",
+    "size": 11652,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_home.js",
+    "blob": "eb9355e75ad3b2f5d82a7ed2dba2ee7a6b6692dd",
+    "size": 20331,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_land.js",
+    "blob": "b9ee3918d96430bd3694401c42e4153de77eaf9b",
+    "size": 66769,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_lib.js",
+    "blob": "b8858dc5402ad93e40c09d8fdbe3534e667322fa",
+    "size": 16600,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_torso2.js",
+    "blob": "0f0b3c2a13224fd7187939c6c8d7e769e7866024",
+    "size": 52848,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_traffic.js",
+    "blob": "d4a38a22efd1187ee18ec68bfc73c1e90f0b0855",
+    "size": 16044,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/cv_world.js",
+    "blob": "5eec5998103af7d31ac7ee3a3ea701c9332c7c84",
+    "size": 42108,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/fx.js",
+    "blob": "a821ecbdcc67cdd8a4167e0f8e428e8e276a455c",
+    "size": 10159,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/hv2_acting.js",
+    "blob": "5867b2a7402bac157805efac9ba550d4072e45ad",
+    "size": 4894,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/hv2_body.js",
+    "blob": "8d782c886e84d2cc747e50f75db7f784ec6ec363",
+    "size": 47230,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/hv2_cast.js",
+    "blob": "0f484f35db78ab98a85b2248b01a790815a73c78",
+    "size": 44879,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/hv2_desert.js",
+    "blob": "cdf3e8cf382b4ead7994d18b401a91ab7e6e652d",
+    "size": 32434,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/hv2_hosp.js",
+    "blob": "226facac807e09300db087908f75cae5cc430dff",
+    "size": 22006,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/hv2_land.js",
+    "blob": "a2d6a188d522be7c2cbadba67e96782549734450",
+    "size": 21709,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/hv2_med.js",
+    "blob": "054a6f6c1c3d10de49d6586612a20f025d3b27fb",
+    "size": 19381,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/hv2_sets.js",
+    "blob": "5ecb23f92293a2d886237a576aeca7cc2f6843fc",
+    "size": 50119,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/hv3_ex.js",
+    "blob": "d926b9635834877db22816e4c51be301b7a03992",
+    "size": 4661,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/k2_base.js",
+    "blob": "b5f93382468a343fa90726111ed84ce934661ccd",
+    "size": 7792,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/k2_face.js",
+    "blob": "59e338cbaf4b0380e047bf5cc73f7d4893e9150c",
+    "size": 45397,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/k2_lib.js",
+    "blob": "6bce3258eec163d2a99e6e5d5da59699964a1036",
+    "size": 681,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/motion.js",
+    "blob": "f2a47bd530fc5f6ad713a571f34feee22a0b15fb",
+    "size": 25647,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_cast.js",
+    "blob": "cc38cb3a1b0a90b595ddbdd78140b7ed612287f9",
+    "size": 41230,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_figs.js",
+    "blob": "a2b428b53d55d10f45e60a85ec65d0f8cfbfbead",
+    "size": 13611,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_hall.js",
+    "blob": "51e55fcc736dda67b559738a67845a5410afca71",
+    "size": 38476,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_lib.js",
+    "blob": "887a3181e2a42e019367a002c8481e0f410c78b7",
+    "size": 4842,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_main.js",
+    "blob": "dbf5e40ba24fbdd8c4cf457e0f13858af909986d",
+    "size": 5843,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_props.js",
+    "blob": "675378e78df77ae94c735b0d218c91dbcc1c93fb",
+    "size": 17083,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_sets.js",
+    "blob": "d4f155173909d7231132dce0d7d253619d6ca411",
+    "size": 23145,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_shots_open.js",
+    "blob": "b29031ee702e838b462a3dd27fff84242c8f787c",
+    "size": 26200,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_shots_open2.js",
+    "blob": "0e152f0335a65a189eaa66f06c9eb678c8c5e887",
+    "size": 47213,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_street.js",
+    "blob": "2f66a913c51a89100ef0a85ac43f8562985803f4",
+    "size": 28913,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/ss_tex.js",
+    "blob": "c0c53702aa78567577a79b799d370f17804fd4d7",
+    "size": 10421,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/stage.js",
+    "blob": "6c6e2921836c1f4f7ae19cada09a2009a17dfa61",
+    "size": 7814,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/tt_body.js",
+    "blob": "7e6c137980e0f99f2f1eb64a7aee8aa34d481a93",
+    "size": 45941,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/tt_expr.js",
+    "blob": "61a8b68fd3f10adbdb8c5db4e5931e1eeadee65c",
+    "size": 5929,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/tt_face.js",
+    "blob": "103c88025a4b9a41623b70a0106e696b0407b54e",
+    "size": 87492,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/tt_med.js",
+    "blob": "8f742361766f6b738d670a42a80576d3eb43c241",
+    "size": 25451,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/tt_sets.js",
+    "blob": "7e869fba8d30cfd307a00905d536834546b963c4",
+    "size": 65362,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/src/tt_world.js",
+    "blob": "310fbf0ada04e40e86c2c862646596d99cf64153",
+    "size": 91462,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/stockholm.html",
+    "blob": "82302b799d151d5826717d50891b82a5d8704455",
+    "size": 2061,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/add_sfx.py",
+    "blob": "58c80045e17affe6521e00297fd9bed835d359fa",
+    "size": 1060,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/before_after.py",
+    "blob": "5988349906f3b71c87d06231ea610f89054d6093",
+    "size": 2739,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/compare_refs.py",
+    "blob": "dec4951b7a40c5496d78653f38c98e766bb4d552",
+    "size": 2462,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/contact.js",
+    "blob": "f88a2b3b845370a2b2f973a1b7b30778b22bf799",
+    "size": 1005,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/grid.sh",
+    "blob": "68132a701556aa1b7684e7e1273221007dd8c2c8",
+    "size": 503,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/hv_stills.js",
+    "blob": "064a37c73f5cabbc323f8ee2d2cf11b144e01560",
+    "size": 1110,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/labnamed.js",
+    "blob": "aaefcc7daed6aecc55c55ad09c580fdb268b52c3",
+    "size": 1468,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/make_beatmap.py",
+    "blob": "69b4f47d28311a7115df1c576159966f560f01d0",
+    "size": 7573,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/mix_film.py",
+    "blob": "82fc90361ae715c742a62d566817b03aa259f600",
+    "size": 4650,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/montage.sh",
+    "blob": "c2a0f8b48d54a39e87a8f2512c1b5ef70c633058",
+    "size": 439,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/narration.py",
+    "blob": "fc3ef564e615823302561c4e772caa251e4fe79a",
+    "size": 6222,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/pair.sh",
+    "blob": "173d72b8cfee2adb02a68e50d998d106873f1eb1",
+    "size": 353,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/qc.sh",
+    "blob": "559386ce022a8894f5fe6536dfeb68f9966f3c64",
+    "size": 1079,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/render.js",
+    "blob": "5db9b04e506616011d96cbb2c10ea1e1ff795c3a",
+    "size": 1729,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/render_segments.sh",
+    "blob": "16d884eb9bb744816e106f3aeed08c5b19f881ed",
+    "size": 1212,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/score_events.py",
+    "blob": "89379ae752396c437821ce80590c0145685d9edd",
+    "size": 1116,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/sheet.js",
+    "blob": "02f76a89e00c8119df2c5b3ec47ed93e5f0ee257",
+    "size": 880,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/ss_sfx_open.py",
+    "blob": "8e24d5175ccbc1c069f6dd846ad4a6362951036d",
+    "size": 8713,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/still.js",
+    "blob": "ffb1228675fa0023c56d525ef95bc9538a6e87e5",
+    "size": 739,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/stills.js",
+    "blob": "e75b8d799c2066e21ff995e682f1edccef4ead5c",
+    "size": 1053,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/stills2.js",
+    "blob": "3c7b8786420cf949e3f0cc3aba64031a9e70a17c",
+    "size": 1443,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film/tools/subtitle_report.js",
+    "blob": "cb5f7031b84e87248de162fce051c3517342ff8a",
+    "size": 3444,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/BEATMAP.md",
+    "blob": "20777b39f9f0908f90ff04b96a047e983930db9d",
+    "size": 833,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/FILM_MIX_report.json",
+    "blob": "d8ddfb44d94ebd9b321d27afa1da5aa40a05b0cf",
+    "size": 282,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/README.md",
+    "blob": "bff6a5428253c63f70178d6218fd3740ac383564",
+    "size": 10277,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/SUBTITLE_TIMING_REPORT.csv",
+    "blob": "0c5c0d083b434949e072b337cd85b6a17f70207a",
+    "size": 543,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/SUBTITLE_TIMING_REPORT.md",
+    "blob": "23c3eeef64ea23fe100d83ac1f1314d12d3bca2c",
+    "size": 823,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/assets/audio/narration.wav",
+    "blob": "2c00fbac163da5eaf4c0fdf8a4df4b899738e5be",
+    "size": 253484,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/assets/fonts/Cinzel-VF.ttf",
+    "blob": "d218a0b9c8879fd5a708872cc0ef357e507b35ca",
+    "size": 125468,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/assets/fonts/CormorantGaramond-Italic-VF.ttf",
+    "blob": "0d914e7663b7a1429d06ec60a5c5bb026031a2ef",
+    "size": 715644,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/assets/fonts/CormorantGaramond-VF.ttf",
+    "blob": "d992a83ce525c330fad3a19087746bcb2dc038ee",
+    "size": 1195560,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/assets/fonts/Inter-VF.ttf",
+    "blob": "047c92f6e2212473dc436020afed689527076d44",
+    "size": 876576,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/lab/lab.js",
+    "blob": "1b63903646aa8cfbd70fd13d6110020d2f79b6c6",
+    "size": 9030,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/lab/sB_film.html",
+    "blob": "8996331e45f53fd5443eccc5a104340369134b41",
+    "size": 2198,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/lab/ss.html",
+    "blob": "c7a388f7e7c8d5ced4fb453f3944a8c906639b3c",
+    "size": 2087,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/lab/sslab.js",
+    "blob": "d4ae3cedc4bf6116b217642f6d46214abfcaa3b1",
+    "size": 5639,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/lab/sw_walk.html",
+    "blob": "4142e9df95669a2be1747fbdc72bef4f8cce0097",
+    "size": 2454,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/lab/sw_walktest.js",
+    "blob": "83d1ec10be0a6d2b9c89b473020c2699e5bb62b5",
+    "size": 1707,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/sfx/SFX_EVENTS.md",
+    "blob": "73cd803b78fa5314a8bdcb39717b76af070b5df7",
+    "size": 18592,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/sfx/events_A.json",
+    "blob": "3d9dd353abb9da787b25bcae833d957a305c9357",
+    "size": 1987,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/sfx/events_B.json",
+    "blob": "ffd533131ed437a24ecc4dc7db976adc3b0ac092",
+    "size": 7357,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/sfx/events_C.json",
+    "blob": "123a28056ac6364e47b870e51230b7e1d5ffddf8",
+    "size": 3773,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/sfx/events_D.json",
+    "blob": "f962c18e1c205711fb22ed4d49d9b9ad421451b3",
+    "size": 10547,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/LOAD_ORDER.txt",
+    "blob": "7d853186e8bc9a45ba1ff8d1170c745f98400aee",
+    "size": 399,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/bd2_look.js",
+    "blob": "24239fd556a39bc91216e5fc6871cf08465e8df5",
+    "size": 19639,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/bd5_hands.js",
+    "blob": "1a27e531a7a48b0cfe6509aa286290bbaf030ef7",
+    "size": 15702,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/beat_map.js",
+    "blob": "edd25417f35bc451f6593f072273e2fa687b46c0",
+    "size": 273142,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/core.js",
+    "blob": "9fc803509fb94fdef95b6f68ea5570771f0eb601",
+    "size": 11864,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_body2.js",
+    "blob": "90a9adc0bdc525f3d4cbeb1d8ffa08f0a9edd9d7",
+    "size": 54863,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_cast.js",
+    "blob": "0a0a0ba31a5ae1637afea63a5e2c393cbca073c3",
+    "size": 60802,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_city.js",
+    "blob": "64489f781adc1f6b44486d856b0ecaa62ca2d121",
+    "size": 44628,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_face2.js",
+    "blob": "80e4c31adc7ba3d90e6955678436501800dfa827",
+    "size": 52569,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_fig2.js",
+    "blob": "40b6068eadf5d1587769f8ff430f5f33b484e23a",
+    "size": 12319,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_home.js",
+    "blob": "eb9355e75ad3b2f5d82a7ed2dba2ee7a6b6692dd",
+    "size": 20331,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_land.js",
+    "blob": "b9ee3918d96430bd3694401c42e4153de77eaf9b",
+    "size": 66769,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_lib.js",
+    "blob": "b8858dc5402ad93e40c09d8fdbe3534e667322fa",
+    "size": 16600,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_torso2.js",
+    "blob": "0f0b3c2a13224fd7187939c6c8d7e769e7866024",
+    "size": 52848,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_traffic.js",
+    "blob": "d4a38a22efd1187ee18ec68bfc73c1e90f0b0855",
+    "size": 16044,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/cv_world.js",
+    "blob": "5eec5998103af7d31ac7ee3a3ea701c9332c7c84",
+    "size": 42108,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/fx.js",
+    "blob": "a821ecbdcc67cdd8a4167e0f8e428e8e276a455c",
+    "size": 10159,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/hv2_acting.js",
+    "blob": "5867b2a7402bac157805efac9ba550d4072e45ad",
+    "size": 4894,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/hv2_body.js",
+    "blob": "8d782c886e84d2cc747e50f75db7f784ec6ec363",
+    "size": 47230,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/hv2_cast.js",
+    "blob": "0f484f35db78ab98a85b2248b01a790815a73c78",
+    "size": 44879,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/hv2_desert.js",
+    "blob": "cdf3e8cf382b4ead7994d18b401a91ab7e6e652d",
+    "size": 32434,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/hv2_hosp.js",
+    "blob": "226facac807e09300db087908f75cae5cc430dff",
+    "size": 22006,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/hv2_land.js",
+    "blob": "a2d6a188d522be7c2cbadba67e96782549734450",
+    "size": 21709,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/hv2_med.js",
+    "blob": "054a6f6c1c3d10de49d6586612a20f025d3b27fb",
+    "size": 19381,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/hv2_sets.js",
+    "blob": "5ecb23f92293a2d886237a576aeca7cc2f6843fc",
+    "size": 50119,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/hv3_ex.js",
+    "blob": "d926b9635834877db22816e4c51be301b7a03992",
+    "size": 4661,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/k2_base.js",
+    "blob": "b5f93382468a343fa90726111ed84ce934661ccd",
+    "size": 7792,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/k2_face.js",
+    "blob": "59e338cbaf4b0380e047bf5cc73f7d4893e9150c",
+    "size": 45397,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/k2_lib.js",
+    "blob": "6bce3258eec163d2a99e6e5d5da59699964a1036",
+    "size": 681,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/motion.js",
+    "blob": "f2a47bd530fc5f6ad713a571f34feee22a0b15fb",
+    "size": 25647,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_cast.js",
+    "blob": "cc38cb3a1b0a90b595ddbdd78140b7ed612287f9",
+    "size": 41230,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_figs.js",
+    "blob": "a2b428b53d55d10f45e60a85ec65d0f8cfbfbead",
+    "size": 13611,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_hall.js",
+    "blob": "51e55fcc736dda67b559738a67845a5410afca71",
+    "size": 38476,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_lib.js",
+    "blob": "1091c6b1609bd6bba1390d8aac6e1e391205b99e",
+    "size": 4930,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_main.js",
+    "blob": "72b84beb48d3e1c45c93fdb1b314d6f3a0b94354",
+    "size": 6176,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_props.js",
+    "blob": "675378e78df77ae94c735b0d218c91dbcc1c93fb",
+    "size": 17083,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_sets.js",
+    "blob": "d4f155173909d7231132dce0d7d253619d6ca411",
+    "size": 23145,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_shots_open.js",
+    "blob": "b29031ee702e838b462a3dd27fff84242c8f787c",
+    "size": 26200,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_shots_open2.js",
+    "blob": "0e152f0335a65a189eaa66f06c9eb678c8c5e887",
+    "size": 47213,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_street.js",
+    "blob": "2f66a913c51a89100ef0a85ac43f8562985803f4",
+    "size": 28913,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_tex.js",
+    "blob": "c0c53702aa78567577a79b799d370f17804fd4d7",
+    "size": 10421,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_v2_a.js",
+    "blob": "57659afd3fb9bbeb91c1967127b18205e08bacb2",
+    "size": 58012,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_v2_b.js",
+    "blob": "1fb310e1e041cf9a2bbb6f41c03b448fdc62670b",
+    "size": 102661,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_v2_base.js",
+    "blob": "4133ed07669b4f7684e5d9e76db6559d448d1cd8",
+    "size": 1978,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_v2_c.js",
+    "blob": "b6503469047f096a656abc357a08454457b36e87",
+    "size": 71048,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_v2_d.js",
+    "blob": "bdbf237a6fcfe073d084b978661fcc504f9853d8",
+    "size": 137557,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/ss_walk.js",
+    "blob": "f56501109ac57290f00b52d8bee212b7104eb919",
+    "size": 16922,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/stage.js",
+    "blob": "6c6e2921836c1f4f7ae19cada09a2009a17dfa61",
+    "size": 7814,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/tt_body.js",
+    "blob": "7e6c137980e0f99f2f1eb64a7aee8aa34d481a93",
+    "size": 45941,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/tt_expr.js",
+    "blob": "61a8b68fd3f10adbdb8c5db4e5931e1eeadee65c",
+    "size": 5929,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/tt_face.js",
+    "blob": "103c88025a4b9a41623b70a0106e696b0407b54e",
+    "size": 87492,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/tt_med.js",
+    "blob": "8f742361766f6b738d670a42a80576d3eb43c241",
+    "size": 25451,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/tt_sets.js",
+    "blob": "7e869fba8d30cfd307a00905d536834546b963c4",
+    "size": 65362,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/src/tt_world.js",
+    "blob": "310fbf0ada04e40e86c2c862646596d99cf64153",
+    "size": 91462,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/stockholm.html",
+    "blob": "20909db61c0a3f24ac95825eab11b98f229111f2",
+    "size": 2298,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/add_sfx.py",
+    "blob": "58c80045e17affe6521e00297fd9bed835d359fa",
+    "size": 1060,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/before_after.py",
+    "blob": "5988349906f3b71c87d06231ea610f89054d6093",
+    "size": 2739,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/compare_refs.py",
+    "blob": "dec4951b7a40c5496d78653f38c98e766bb4d552",
+    "size": 2462,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/contact.js",
+    "blob": "f88a2b3b845370a2b2f973a1b7b30778b22bf799",
+    "size": 1005,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/grid.sh",
+    "blob": "68132a701556aa1b7684e7e1273221007dd8c2c8",
+    "size": 503,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/hv_stills.js",
+    "blob": "064a37c73f5cabbc323f8ee2d2cf11b144e01560",
+    "size": 1110,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/labnamed.js",
+    "blob": "aaefcc7daed6aecc55c55ad09c580fdb268b52c3",
+    "size": 1468,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/make_beatmap.py",
+    "blob": "69b4f47d28311a7115df1c576159966f560f01d0",
+    "size": 7573,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/mix_film.py",
+    "blob": "82fc90361ae715c742a62d566817b03aa259f600",
+    "size": 4650,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/montage.sh",
+    "blob": "c2a0f8b48d54a39e87a8f2512c1b5ef70c633058",
+    "size": 439,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/narration.py",
+    "blob": "fc3ef564e615823302561c4e772caa251e4fe79a",
+    "size": 6222,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/pair.sh",
+    "blob": "173d72b8cfee2adb02a68e50d998d106873f1eb1",
+    "size": 353,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/qc.sh",
+    "blob": "559386ce022a8894f5fe6536dfeb68f9966f3c64",
+    "size": 1079,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/render.js",
+    "blob": "5db9b04e506616011d96cbb2c10ea1e1ff795c3a",
+    "size": 1729,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/render_segments.sh",
+    "blob": "16d884eb9bb744816e106f3aeed08c5b19f881ed",
+    "size": 1212,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/score_events.py",
+    "blob": "89379ae752396c437821ce80590c0145685d9edd",
+    "size": 1116,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/sheet.js",
+    "blob": "02f76a89e00c8119df2c5b3ec47ed93e5f0ee257",
+    "size": 880,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/ss_sfx_open.py",
+    "blob": "8e24d5175ccbc1c069f6dd846ad4a6362951036d",
+    "size": 8713,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/ss_sfx_v2.py",
+    "blob": "7637db4214d978e7d8fac60c21e62700a6def303",
+    "size": 31409,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/still.js",
+    "blob": "ffb1228675fa0023c56d525ef95bc9538a6e87e5",
+    "size": 739,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/stills.js",
+    "blob": "e75b8d799c2066e21ff995e682f1edccef4ead5c",
+    "size": 1053,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/stills2.js",
+    "blob": "3c7b8786420cf949e3f0cc3aba64031a9e70a17c",
+    "size": 1443,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v2/tools/subtitle_report.js",
+    "blob": "cb5f7031b84e87248de162fce051c3517342ff8a",
+    "size": 3444,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/BEATMAP.md",
+    "blob": "20777b39f9f0908f90ff04b96a047e983930db9d",
+    "size": 833,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/FILM_MIX_report.json",
+    "blob": "d8ddfb44d94ebd9b321d27afa1da5aa40a05b0cf",
+    "size": 282,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/README.md",
+    "blob": "3848a22dbbb6c248d46e29a2f0d1c9a78b83037f",
+    "size": 11781,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/SUBTITLE_TIMING_REPORT.csv",
+    "blob": "40fd67c72f67971cb6eb653a0dba81abc1353797",
+    "size": 1749,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/SUBTITLE_TIMING_REPORT.md",
+    "blob": "529071a656b70579885ec26fbdcdac9dd6dae60e",
+    "size": 2275,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/assets/audio/narration.wav",
+    "blob": "2c00fbac163da5eaf4c0fdf8a4df4b899738e5be",
+    "size": 253484,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/assets/fonts/Cinzel-VF.ttf",
+    "blob": "d218a0b9c8879fd5a708872cc0ef357e507b35ca",
+    "size": 125468,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/assets/fonts/CormorantGaramond-Italic-VF.ttf",
+    "blob": "0d914e7663b7a1429d06ec60a5c5bb026031a2ef",
+    "size": 715644,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/assets/fonts/CormorantGaramond-VF.ttf",
+    "blob": "d992a83ce525c330fad3a19087746bcb2dc038ee",
+    "size": 1195560,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/assets/fonts/Inter-VF.ttf",
+    "blob": "047c92f6e2212473dc436020afed689527076d44",
+    "size": 876576,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/g_film.html",
+    "blob": "c3de72c9315dec81606bf47096a3c38c0ce1b650",
+    "size": 2435,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/h_lab.html",
+    "blob": "1013bde3d3562bd8e13a534e76fa4ea1999bf054",
+    "size": 2790,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/h_lab.js",
+    "blob": "3a6c74cb5ebedb00199e39c7b6b8088b0ca7f44b",
+    "size": 1632,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/i_lab.html",
+    "blob": "7d82c59f81092f557319c35558759d7688497525",
+    "size": 2823,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/i_lab.js",
+    "blob": "ccefa6566b7cf6e042071cddee2b86369d9c215c",
+    "size": 2647,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/k_lab.html",
+    "blob": "1948a26bef5330db84ba8d8839664aa3de3120c8",
+    "size": 2120,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/k_lab.js",
+    "blob": "6a1924cd0031b06db67d4f25025f789a4c541c86",
+    "size": 985,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/k_walk.html",
+    "blob": "609552c5b4deb5c0d803c19edd17f31a2b163e61",
+    "size": 2449,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/k_walk.js",
+    "blob": "c47d3c7cf65c5cb848d2211cd1a16e5d5f96327c",
+    "size": 2637,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/lab.js",
+    "blob": "1b63903646aa8cfbd70fd13d6110020d2f79b6c6",
+    "size": 9030,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/sB_film.html",
+    "blob": "8996331e45f53fd5443eccc5a104340369134b41",
+    "size": 2198,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/ss.html",
+    "blob": "c7a388f7e7c8d5ced4fb453f3944a8c906639b3c",
+    "size": 2087,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/sslab.js",
+    "blob": "d4ae3cedc4bf6116b217642f6d46214abfcaa3b1",
+    "size": 5639,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/sw_walk.html",
+    "blob": "4142e9df95669a2be1747fbdc72bef4f8cce0097",
+    "size": 2454,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/sw_walktest.js",
+    "blob": "83d1ec10be0a6d2b9c89b473020c2699e5bb62b5",
+    "size": 1707,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/v3.html",
+    "blob": "0242745d30b56105ed333b4c929aa2d68b55ee2e",
+    "size": 2165,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/lab/v3lab.js",
+    "blob": "0463adc2f15fa2a2b8906407298d7104d3a8d130",
+    "size": 979,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/SFX_EVENTS.md",
+    "blob": "f96406d07130feb4ddd76dc7d40a1049048c9b89",
+    "size": 39038,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/beds_v3.json",
+    "blob": "57757d861f968a17033c7fed8d2e3c02c1d667eb",
+    "size": 379,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/events_A.json",
+    "blob": "3d9dd353abb9da787b25bcae833d957a305c9357",
+    "size": 1987,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/events_B.json",
+    "blob": "ffd533131ed437a24ecc4dc7db976adc3b0ac092",
+    "size": 7357,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/events_C.json",
+    "blob": "123a28056ac6364e47b870e51230b7e1d5ffddf8",
+    "size": 3773,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/events_D.json",
+    "blob": "f962c18e1c205711fb22ed4d49d9b9ad421451b3",
+    "size": 10547,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/events_E.json",
+    "blob": "f207fd4df67c8ca600f499d64d0d57d87479353d",
+    "size": 2713,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/events_F.json",
+    "blob": "16434d97ee26c475d7ae79dc4449991141d23da5",
+    "size": 3458,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/events_G.json",
+    "blob": "7f7576ddc353a5161193112c8ba0f09483cf66f4",
+    "size": 3682,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/events_H.json",
+    "blob": "00255daa44d64cf8f2452521e726259605b62c7e",
+    "size": 4477,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/events_I.json",
+    "blob": "5532d568326b97f7297ac7306abccc2d9dfc0161",
+    "size": 14086,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/sfx/events_J.json",
+    "blob": "a952ae02733463cc5efad5937919fdee3581f3e4",
+    "size": 1404,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/LOAD_ORDER.txt",
+    "blob": "7d853186e8bc9a45ba1ff8d1170c745f98400aee",
+    "size": 399,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/bd2_look.js",
+    "blob": "24239fd556a39bc91216e5fc6871cf08465e8df5",
+    "size": 19639,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/bd5_hands.js",
+    "blob": "1a27e531a7a48b0cfe6509aa286290bbaf030ef7",
+    "size": 15702,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/beat_map.js",
+    "blob": "edd25417f35bc451f6593f072273e2fa687b46c0",
+    "size": 273142,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/core.js",
+    "blob": "9fc803509fb94fdef95b6f68ea5570771f0eb601",
+    "size": 11864,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_body2.js",
+    "blob": "90a9adc0bdc525f3d4cbeb1d8ffa08f0a9edd9d7",
+    "size": 54863,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_cast.js",
+    "blob": "0a0a0ba31a5ae1637afea63a5e2c393cbca073c3",
+    "size": 60802,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_city.js",
+    "blob": "64489f781adc1f6b44486d856b0ecaa62ca2d121",
+    "size": 44628,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_face2.js",
+    "blob": "80e4c31adc7ba3d90e6955678436501800dfa827",
+    "size": 52569,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_fig2.js",
+    "blob": "40b6068eadf5d1587769f8ff430f5f33b484e23a",
+    "size": 12319,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_home.js",
+    "blob": "eb9355e75ad3b2f5d82a7ed2dba2ee7a6b6692dd",
+    "size": 20331,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_land.js",
+    "blob": "b9ee3918d96430bd3694401c42e4153de77eaf9b",
+    "size": 66769,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_lib.js",
+    "blob": "b8858dc5402ad93e40c09d8fdbe3534e667322fa",
+    "size": 16600,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_torso2.js",
+    "blob": "917298100d5f727374658bc6f3f89d5f10a6a842",
+    "size": 53006,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_traffic.js",
+    "blob": "d4a38a22efd1187ee18ec68bfc73c1e90f0b0855",
+    "size": 16044,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/cv_world.js",
+    "blob": "5eec5998103af7d31ac7ee3a3ea701c9332c7c84",
+    "size": 42108,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/fx.js",
+    "blob": "a821ecbdcc67cdd8a4167e0f8e428e8e276a455c",
+    "size": 10159,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/hv2_acting.js",
+    "blob": "5867b2a7402bac157805efac9ba550d4072e45ad",
+    "size": 4894,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/hv2_body.js",
+    "blob": "8d782c886e84d2cc747e50f75db7f784ec6ec363",
+    "size": 47230,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/hv2_cast.js",
+    "blob": "0f484f35db78ab98a85b2248b01a790815a73c78",
+    "size": 44879,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/hv2_desert.js",
+    "blob": "cdf3e8cf382b4ead7994d18b401a91ab7e6e652d",
+    "size": 32434,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/hv2_hosp.js",
+    "blob": "226facac807e09300db087908f75cae5cc430dff",
+    "size": 22006,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/hv2_land.js",
+    "blob": "a2d6a188d522be7c2cbadba67e96782549734450",
+    "size": 21709,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/hv2_med.js",
+    "blob": "054a6f6c1c3d10de49d6586612a20f025d3b27fb",
+    "size": 19381,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/hv2_sets.js",
+    "blob": "5ecb23f92293a2d886237a576aeca7cc2f6843fc",
+    "size": 50119,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/hv3_ex.js",
+    "blob": "d926b9635834877db22816e4c51be301b7a03992",
+    "size": 4661,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/k2_base.js",
+    "blob": "b5f93382468a343fa90726111ed84ce934661ccd",
+    "size": 7792,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/k2_face.js",
+    "blob": "59e338cbaf4b0380e047bf5cc73f7d4893e9150c",
+    "size": 45397,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/k2_lib.js",
+    "blob": "6bce3258eec163d2a99e6e5d5da59699964a1036",
+    "size": 681,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/motion.js",
+    "blob": "f2a47bd530fc5f6ad713a571f34feee22a0b15fb",
+    "size": 25647,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_cast.js",
+    "blob": "cc38cb3a1b0a90b595ddbdd78140b7ed612287f9",
+    "size": 41230,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_figs.js",
+    "blob": "a2b428b53d55d10f45e60a85ec65d0f8cfbfbead",
+    "size": 13611,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_hall.js",
+    "blob": "51e55fcc736dda67b559738a67845a5410afca71",
+    "size": 38476,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_lib.js",
+    "blob": "1091c6b1609bd6bba1390d8aac6e1e391205b99e",
+    "size": 4930,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_main.js",
+    "blob": "78284ef2af002541f33848a692bbbc01cce1a384",
+    "size": 7881,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_props.js",
+    "blob": "675378e78df77ae94c735b0d218c91dbcc1c93fb",
+    "size": 17083,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_sets.js",
+    "blob": "09f007c72ec7699ccd46c8eb5383e9fa9e4d4a6b",
+    "size": 23185,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_shots_open.js",
+    "blob": "b29031ee702e838b462a3dd27fff84242c8f787c",
+    "size": 26200,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_shots_open2.js",
+    "blob": "0e152f0335a65a189eaa66f06c9eb678c8c5e887",
+    "size": 47213,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_street.js",
+    "blob": "2f66a913c51a89100ef0a85ac43f8562985803f4",
+    "size": 28913,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_tex.js",
+    "blob": "c0c53702aa78567577a79b799d370f17804fd4d7",
+    "size": 10421,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v2_a.js",
+    "blob": "57659afd3fb9bbeb91c1967127b18205e08bacb2",
+    "size": 58012,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v2_b.js",
+    "blob": "16e6eeae8beaaff7ed1894e32797a8fea274b9b9",
+    "size": 104908,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v2_base.js",
+    "blob": "4133ed07669b4f7684e5d9e76db6559d448d1cd8",
+    "size": 1978,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v2_c.js",
+    "blob": "9a2228b76d589d772f81ff905a87032733ebbf7e",
+    "size": 76113,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v2_d.js",
+    "blob": "4dba737bf03b2627b029c9cae9372c3268a7e947",
+    "size": 148219,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v3_base.js",
+    "blob": "76f127566ca2eacc4abd9e4e9f7e9bb2ece4832b",
+    "size": 8169,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v3_e.js",
+    "blob": "219d712402d9827e37965e432ffccf8d2215f9b2",
+    "size": 68289,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v3_f.js",
+    "blob": "048f371a351e15b1fb29512b9189f16c86efc13e",
+    "size": 101654,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v3_g.js",
+    "blob": "b996ef3de3ca993bad89752f5e3486f896ba51b8",
+    "size": 101842,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v3_h.js",
+    "blob": "9f51a34c153af7fab139affbd2952721f6706194",
+    "size": 129899,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v3_i.js",
+    "blob": "d663f15d81cff58e6d30c7d30e994469e82f7bf4",
+    "size": 96062,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_v3_j.js",
+    "blob": "495783747101a7cdb97d398c1a11e5ad5c77247f",
+    "size": 30478,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/ss_walk.js",
+    "blob": "8e9ca2bc562324cf4a3de631a7278e73f5ffbe84",
+    "size": 19959,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/stage.js",
+    "blob": "6c6e2921836c1f4f7ae19cada09a2009a17dfa61",
+    "size": 7814,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/tt_body.js",
+    "blob": "7e6c137980e0f99f2f1eb64a7aee8aa34d481a93",
+    "size": 45941,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/tt_expr.js",
+    "blob": "61a8b68fd3f10adbdb8c5db4e5931e1eeadee65c",
+    "size": 5929,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/tt_face.js",
+    "blob": "103c88025a4b9a41623b70a0106e696b0407b54e",
+    "size": 87492,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/tt_med.js",
+    "blob": "8f742361766f6b738d670a42a80576d3eb43c241",
+    "size": 25451,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/tt_sets.js",
+    "blob": "7e869fba8d30cfd307a00905d536834546b963c4",
+    "size": 65362,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/src/tt_world.js",
+    "blob": "310fbf0ada04e40e86c2c862646596d99cf64153",
+    "size": 91462,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/stockholm.html",
+    "blob": "7173f0e27847c3d3bf05d4c18c7ef858d891928b",
+    "size": 2574,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/add_sfx.py",
+    "blob": "58c80045e17affe6521e00297fd9bed835d359fa",
+    "size": 1060,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/before_after.py",
+    "blob": "5988349906f3b71c87d06231ea610f89054d6093",
+    "size": 2739,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/compare_refs.py",
+    "blob": "dec4951b7a40c5496d78653f38c98e766bb4d552",
+    "size": 2462,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/contact.js",
+    "blob": "f88a2b3b845370a2b2f973a1b7b30778b22bf799",
+    "size": 1005,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/grid.sh",
+    "blob": "68132a701556aa1b7684e7e1273221007dd8c2c8",
+    "size": 503,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/hv_stills.js",
+    "blob": "064a37c73f5cabbc323f8ee2d2cf11b144e01560",
+    "size": 1110,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/labnamed.js",
+    "blob": "aaefcc7daed6aecc55c55ad09c580fdb268b52c3",
+    "size": 1468,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/make_beatmap.py",
+    "blob": "69b4f47d28311a7115df1c576159966f560f01d0",
+    "size": 7573,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/mix_film.py",
+    "blob": "82fc90361ae715c742a62d566817b03aa259f600",
+    "size": 4650,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/montage.sh",
+    "blob": "c2a0f8b48d54a39e87a8f2512c1b5ef70c633058",
+    "size": 439,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/narration.py",
+    "blob": "fc3ef564e615823302561c4e772caa251e4fe79a",
+    "size": 6222,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/pair.sh",
+    "blob": "173d72b8cfee2adb02a68e50d998d106873f1eb1",
+    "size": 353,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/qc.sh",
+    "blob": "559386ce022a8894f5fe6536dfeb68f9966f3c64",
+    "size": 1079,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/render.js",
+    "blob": "5db9b04e506616011d96cbb2c10ea1e1ff795c3a",
+    "size": 1729,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/render_segments.sh",
+    "blob": "16d884eb9bb744816e106f3aeed08c5b19f881ed",
+    "size": 1212,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/score_events.py",
+    "blob": "89379ae752396c437821ce80590c0145685d9edd",
+    "size": 1116,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/sheet.js",
+    "blob": "02f76a89e00c8119df2c5b3ec47ed93e5f0ee257",
+    "size": 880,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/ss_sfx_open.py",
+    "blob": "8e24d5175ccbc1c069f6dd846ad4a6362951036d",
+    "size": 8713,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/ss_sfx_v2.py",
+    "blob": "7637db4214d978e7d8fac60c21e62700a6def303",
+    "size": 31409,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/ss_sfx_v3.py",
+    "blob": "f6209278d3065c188eb1cdcb4bc9190930157f33",
+    "size": 40896,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/still.js",
+    "blob": "ffb1228675fa0023c56d525ef95bc9538a6e87e5",
+    "size": 739,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/stills.js",
+    "blob": "e75b8d799c2066e21ff995e682f1edccef4ead5c",
+    "size": 1053,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/stills2.js",
+    "blob": "3c7b8786420cf949e3f0cc3aba64031a9e70a17c",
+    "size": 1443,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v3/tools/subtitle_report.js",
+    "blob": "cb5f7031b84e87248de162fce051c3517342ff8a",
+    "size": 3444,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/BEATMAP.md",
+    "blob": "20777b39f9f0908f90ff04b96a047e983930db9d",
+    "size": 833,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/FILM_MIX_report.json",
+    "blob": "d8ddfb44d94ebd9b321d27afa1da5aa40a05b0cf",
+    "size": 282,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/README.md",
+    "blob": "34e82eb8017489af91d2a761a964cd8169b2aa0f",
+    "size": 7353,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/SUBTITLE_TIMING_REPORT.md",
+    "blob": "529071a656b70579885ec26fbdcdac9dd6dae60e",
+    "size": 2275,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/assets/audio/narration.wav",
+    "blob": "2c00fbac163da5eaf4c0fdf8a4df4b899738e5be",
+    "size": 253484,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/assets/fonts/Cinzel-VF.ttf",
+    "blob": "d218a0b9c8879fd5a708872cc0ef357e507b35ca",
+    "size": 125468,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/assets/fonts/CormorantGaramond-Italic-VF.ttf",
+    "blob": "0d914e7663b7a1429d06ec60a5c5bb026031a2ef",
+    "size": 715644,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/assets/fonts/CormorantGaramond-VF.ttf",
+    "blob": "d992a83ce525c330fad3a19087746bcb2dc038ee",
+    "size": 1195560,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/assets/fonts/Inter-VF.ttf",
+    "blob": "047c92f6e2212473dc436020afed689527076d44",
+    "size": 876576,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/g_film.html",
+    "blob": "c3de72c9315dec81606bf47096a3c38c0ce1b650",
+    "size": 2435,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/h_lab.html",
+    "blob": "1013bde3d3562bd8e13a534e76fa4ea1999bf054",
+    "size": 2790,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/h_lab.js",
+    "blob": "3a6c74cb5ebedb00199e39c7b6b8088b0ca7f44b",
+    "size": 1632,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/i_lab.html",
+    "blob": "7d82c59f81092f557319c35558759d7688497525",
+    "size": 2823,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/i_lab.js",
+    "blob": "ccefa6566b7cf6e042071cddee2b86369d9c215c",
+    "size": 2647,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/k_lab.html",
+    "blob": "1948a26bef5330db84ba8d8839664aa3de3120c8",
+    "size": 2120,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/k_lab.js",
+    "blob": "6a1924cd0031b06db67d4f25025f789a4c541c86",
+    "size": 985,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/k_walk.html",
+    "blob": "609552c5b4deb5c0d803c19edd17f31a2b163e61",
+    "size": 2449,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/k_walk.js",
+    "blob": "c47d3c7cf65c5cb848d2211cd1a16e5d5f96327c",
+    "size": 2637,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/lab.js",
+    "blob": "1b63903646aa8cfbd70fd13d6110020d2f79b6c6",
+    "size": 9030,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/sB_film.html",
+    "blob": "8996331e45f53fd5443eccc5a104340369134b41",
+    "size": 2198,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/ss.html",
+    "blob": "c7a388f7e7c8d5ced4fb453f3944a8c906639b3c",
+    "size": 2087,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/sslab.js",
+    "blob": "d4ae3cedc4bf6116b217642f6d46214abfcaa3b1",
+    "size": 5639,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/sw_walk.html",
+    "blob": "4142e9df95669a2be1747fbdc72bef4f8cce0097",
+    "size": 2454,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/sw_walktest.js",
+    "blob": "83d1ec10be0a6d2b9c89b473020c2699e5bb62b5",
+    "size": 1707,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/v3.html",
+    "blob": "0242745d30b56105ed333b4c929aa2d68b55ee2e",
+    "size": 2165,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/lab/v3lab.js",
+    "blob": "0463adc2f15fa2a2b8906407298d7104d3a8d130",
+    "size": 979,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/SFX_EVENTS.md",
+    "blob": "f96406d07130feb4ddd76dc7d40a1049048c9b89",
+    "size": 39038,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/beds_v3.json",
+    "blob": "57757d861f968a17033c7fed8d2e3c02c1d667eb",
+    "size": 379,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/events_A.json",
+    "blob": "3d9dd353abb9da787b25bcae833d957a305c9357",
+    "size": 1987,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/events_B.json",
+    "blob": "ffd533131ed437a24ecc4dc7db976adc3b0ac092",
+    "size": 7357,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/events_C.json",
+    "blob": "123a28056ac6364e47b870e51230b7e1d5ffddf8",
+    "size": 3773,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/events_D.json",
+    "blob": "f962c18e1c205711fb22ed4d49d9b9ad421451b3",
+    "size": 10547,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/events_E.json",
+    "blob": "f207fd4df67c8ca600f499d64d0d57d87479353d",
+    "size": 2713,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/events_F.json",
+    "blob": "16434d97ee26c475d7ae79dc4449991141d23da5",
+    "size": 3458,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/events_G.json",
+    "blob": "7f7576ddc353a5161193112c8ba0f09483cf66f4",
+    "size": 3682,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/events_H.json",
+    "blob": "00255daa44d64cf8f2452521e726259605b62c7e",
+    "size": 4477,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/events_I.json",
+    "blob": "5532d568326b97f7297ac7306abccc2d9dfc0161",
+    "size": 14086,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/sfx/events_J.json",
+    "blob": "a952ae02733463cc5efad5937919fdee3581f3e4",
+    "size": 1404,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/LOAD_ORDER.txt",
+    "blob": "7d853186e8bc9a45ba1ff8d1170c745f98400aee",
+    "size": 399,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/bd2_look.js",
+    "blob": "24239fd556a39bc91216e5fc6871cf08465e8df5",
+    "size": 19639,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/bd5_hands.js",
+    "blob": "1a27e531a7a48b0cfe6509aa286290bbaf030ef7",
+    "size": 15702,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/beat_map.js",
+    "blob": "edd25417f35bc451f6593f072273e2fa687b46c0",
+    "size": 273142,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/core.js",
+    "blob": "9fc803509fb94fdef95b6f68ea5570771f0eb601",
+    "size": 11864,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_body2.js",
+    "blob": "90a9adc0bdc525f3d4cbeb1d8ffa08f0a9edd9d7",
+    "size": 54863,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_cast.js",
+    "blob": "0a0a0ba31a5ae1637afea63a5e2c393cbca073c3",
+    "size": 60802,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_city.js",
+    "blob": "64489f781adc1f6b44486d856b0ecaa62ca2d121",
+    "size": 44628,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_face2.js",
+    "blob": "80e4c31adc7ba3d90e6955678436501800dfa827",
+    "size": 52569,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_fig2.js",
+    "blob": "40b6068eadf5d1587769f8ff430f5f33b484e23a",
+    "size": 12319,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_home.js",
+    "blob": "eb9355e75ad3b2f5d82a7ed2dba2ee7a6b6692dd",
+    "size": 20331,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_land.js",
+    "blob": "b9ee3918d96430bd3694401c42e4153de77eaf9b",
+    "size": 66769,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_lib.js",
+    "blob": "b8858dc5402ad93e40c09d8fdbe3534e667322fa",
+    "size": 16600,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_torso2.js",
+    "blob": "917298100d5f727374658bc6f3f89d5f10a6a842",
+    "size": 53006,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_traffic.js",
+    "blob": "d4a38a22efd1187ee18ec68bfc73c1e90f0b0855",
+    "size": 16044,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/cv_world.js",
+    "blob": "5eec5998103af7d31ac7ee3a3ea701c9332c7c84",
+    "size": 42108,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/fx.js",
+    "blob": "a821ecbdcc67cdd8a4167e0f8e428e8e276a455c",
+    "size": 10159,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/hv2_acting.js",
+    "blob": "5867b2a7402bac157805efac9ba550d4072e45ad",
+    "size": 4894,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/hv2_body.js",
+    "blob": "8d782c886e84d2cc747e50f75db7f784ec6ec363",
+    "size": 47230,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/hv2_cast.js",
+    "blob": "0f484f35db78ab98a85b2248b01a790815a73c78",
+    "size": 44879,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/hv2_desert.js",
+    "blob": "cdf3e8cf382b4ead7994d18b401a91ab7e6e652d",
+    "size": 32434,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/hv2_hosp.js",
+    "blob": "226facac807e09300db087908f75cae5cc430dff",
+    "size": 22006,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/hv2_land.js",
+    "blob": "a2d6a188d522be7c2cbadba67e96782549734450",
+    "size": 21709,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/hv2_med.js",
+    "blob": "054a6f6c1c3d10de49d6586612a20f025d3b27fb",
+    "size": 19381,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/hv2_sets.js",
+    "blob": "5ecb23f92293a2d886237a576aeca7cc2f6843fc",
+    "size": 50119,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/hv3_ex.js",
+    "blob": "d926b9635834877db22816e4c51be301b7a03992",
+    "size": 4661,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/k2_base.js",
+    "blob": "b5f93382468a343fa90726111ed84ce934661ccd",
+    "size": 7792,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/k2_face.js",
+    "blob": "59e338cbaf4b0380e047bf5cc73f7d4893e9150c",
+    "size": 45397,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/k2_lib.js",
+    "blob": "6bce3258eec163d2a99e6e5d5da59699964a1036",
+    "size": 681,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/motion.js",
+    "blob": "f2a47bd530fc5f6ad713a571f34feee22a0b15fb",
+    "size": 25647,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_cast.js",
+    "blob": "cc38cb3a1b0a90b595ddbdd78140b7ed612287f9",
+    "size": 41230,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_figs.js",
+    "blob": "a2b428b53d55d10f45e60a85ec65d0f8cfbfbead",
+    "size": 13611,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_hall.js",
+    "blob": "51e55fcc736dda67b559738a67845a5410afca71",
+    "size": 38476,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_lib.js",
+    "blob": "1091c6b1609bd6bba1390d8aac6e1e391205b99e",
+    "size": 4930,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_main.js",
+    "blob": "78284ef2af002541f33848a692bbbc01cce1a384",
+    "size": 7881,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_props.js",
+    "blob": "675378e78df77ae94c735b0d218c91dbcc1c93fb",
+    "size": 17083,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_sets.js",
+    "blob": "09f007c72ec7699ccd46c8eb5383e9fa9e4d4a6b",
+    "size": 23185,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_shots_open.js",
+    "blob": "b29031ee702e838b462a3dd27fff84242c8f787c",
+    "size": 26200,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_shots_open2.js",
+    "blob": "0e152f0335a65a189eaa66f06c9eb678c8c5e887",
+    "size": 47213,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_street.js",
+    "blob": "2f66a913c51a89100ef0a85ac43f8562985803f4",
+    "size": 28913,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_tex.js",
+    "blob": "c0c53702aa78567577a79b799d370f17804fd4d7",
+    "size": 10421,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v2_a.js",
+    "blob": "57659afd3fb9bbeb91c1967127b18205e08bacb2",
+    "size": 58012,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v2_b.js",
+    "blob": "16e6eeae8beaaff7ed1894e32797a8fea274b9b9",
+    "size": 104908,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v2_base.js",
+    "blob": "4133ed07669b4f7684e5d9e76db6559d448d1cd8",
+    "size": 1978,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v2_c.js",
+    "blob": "9a2228b76d589d772f81ff905a87032733ebbf7e",
+    "size": 76113,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v2_d.js",
+    "blob": "4dba737bf03b2627b029c9cae9372c3268a7e947",
+    "size": 148219,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v3_base.js",
+    "blob": "76f127566ca2eacc4abd9e4e9f7e9bb2ece4832b",
+    "size": 8169,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v3_e.js",
+    "blob": "219d712402d9827e37965e432ffccf8d2215f9b2",
+    "size": 68289,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v3_f.js",
+    "blob": "8c59252558f0512a0428f891f140eec725d90d95",
+    "size": 105836,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v3_g.js",
+    "blob": "00924c9a745d4c7571097c3dd4e70ee076a746cc",
+    "size": 107634,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v3_h.js",
+    "blob": "8a2ecff13c10446a3a13e76a570596275a27a324",
+    "size": 137876,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v3_i.js",
+    "blob": "cf17aa87a4f76484ef906a2b61a1f215d51b4bef",
+    "size": 99658,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_v3_j.js",
+    "blob": "495783747101a7cdb97d398c1a11e5ad5c77247f",
+    "size": 30478,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/ss_walk.js",
+    "blob": "8e9ca2bc562324cf4a3de631a7278e73f5ffbe84",
+    "size": 19959,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/stage.js",
+    "blob": "6c6e2921836c1f4f7ae19cada09a2009a17dfa61",
+    "size": 7814,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/tt_body.js",
+    "blob": "7e6c137980e0f99f2f1eb64a7aee8aa34d481a93",
+    "size": 45941,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/tt_expr.js",
+    "blob": "61a8b68fd3f10adbdb8c5db4e5931e1eeadee65c",
+    "size": 5929,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/tt_face.js",
+    "blob": "103c88025a4b9a41623b70a0106e696b0407b54e",
+    "size": 87492,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/tt_med.js",
+    "blob": "8f742361766f6b738d670a42a80576d3eb43c241",
+    "size": 25451,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/tt_sets.js",
+    "blob": "7e869fba8d30cfd307a00905d536834546b963c4",
+    "size": 65362,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/src/tt_world.js",
+    "blob": "310fbf0ada04e40e86c2c862646596d99cf64153",
+    "size": 91462,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/stockholm.html",
+    "blob": "7173f0e27847c3d3bf05d4c18c7ef858d891928b",
+    "size": 2574,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/add_sfx.py",
+    "blob": "58c80045e17affe6521e00297fd9bed835d359fa",
+    "size": 1060,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/before_after.py",
+    "blob": "5988349906f3b71c87d06231ea610f89054d6093",
+    "size": 2739,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/compare_refs.py",
+    "blob": "dec4951b7a40c5496d78653f38c98e766bb4d552",
+    "size": 2462,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/contact.js",
+    "blob": "f88a2b3b845370a2b2f973a1b7b30778b22bf799",
+    "size": 1005,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/grid.sh",
+    "blob": "68132a701556aa1b7684e7e1273221007dd8c2c8",
+    "size": 503,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/hv_stills.js",
+    "blob": "064a37c73f5cabbc323f8ee2d2cf11b144e01560",
+    "size": 1110,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/labnamed.js",
+    "blob": "aaefcc7daed6aecc55c55ad09c580fdb268b52c3",
+    "size": 1468,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/make_beatmap.py",
+    "blob": "69b4f47d28311a7115df1c576159966f560f01d0",
+    "size": 7573,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/mix_film.py",
+    "blob": "82fc90361ae715c742a62d566817b03aa259f600",
+    "size": 4650,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/montage.sh",
+    "blob": "c2a0f8b48d54a39e87a8f2512c1b5ef70c633058",
+    "size": 439,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/narration.py",
+    "blob": "fc3ef564e615823302561c4e772caa251e4fe79a",
+    "size": 6222,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/pair.sh",
+    "blob": "173d72b8cfee2adb02a68e50d998d106873f1eb1",
+    "size": 353,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/qc.sh",
+    "blob": "559386ce022a8894f5fe6536dfeb68f9966f3c64",
+    "size": 1079,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/render.js",
+    "blob": "5db9b04e506616011d96cbb2c10ea1e1ff795c3a",
+    "size": 1729,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/render_segments.sh",
+    "blob": "16d884eb9bb744816e106f3aeed08c5b19f881ed",
+    "size": 1212,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/score_events.py",
+    "blob": "89379ae752396c437821ce80590c0145685d9edd",
+    "size": 1116,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/sheet.js",
+    "blob": "02f76a89e00c8119df2c5b3ec47ed93e5f0ee257",
+    "size": 880,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/ss_sfx_open.py",
+    "blob": "8e24d5175ccbc1c069f6dd846ad4a6362951036d",
+    "size": 8713,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/ss_sfx_v2.py",
+    "blob": "7637db4214d978e7d8fac60c21e62700a6def303",
+    "size": 31409,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/ss_sfx_v3.py",
+    "blob": "f6209278d3065c188eb1cdcb4bc9190930157f33",
+    "size": 40896,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/still.js",
+    "blob": "ffb1228675fa0023c56d525ef95bc9538a6e87e5",
+    "size": 739,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/stills.js",
+    "blob": "e75b8d799c2066e21ff995e682f1edccef4ead5c",
+    "size": 1053,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/stills2.js",
+    "blob": "3c7b8786420cf949e3f0cc3aba64031a9e70a17c",
+    "size": 1443,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/film_v4/tools/subtitle_report.js",
+    "blob": "cb5f7031b84e87248de162fce051c3517342ff8a",
+    "size": 3444,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/README.md",
+    "blob": "97aeb7d3dc8d616f0c96dedb919ef4a7f5780367",
+    "size": 6920,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/STOCKHOLM_CRIMINAL_DISCO_CUES.csv",
+    "blob": "720dd3b3ee1961f8db711051113c420d1d2b7ee5",
+    "size": 2539,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/STOCKHOLM_CRIMINAL_DISCO_FINAL.wav",
+    "blob": "69b40cbfdc39a5a0b8381ebe6abefa4c84591fbe",
+    "size": 17280044,
+    "class": "approved_master"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/STOCKHOLM_CRIMINAL_DISCO_MARKERS.txt",
+    "blob": "dea9d209e59d9418e8f0645209caf850f6459528",
+    "size": 2442,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/STOCKHOLM_CRIMINAL_DISCO_SYNC.json",
+    "blob": "cdda61c4b335aa8cb5d079803af5810eb61a3212",
+    "size": 169591,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/qa_full_report.json",
+    "blob": "63fdc7f59a66a54c9799aabe2251f7876b5519fe",
+    "size": 3742,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/criminal_disco_full.py",
+    "blob": "1eefb1bb389319f7d0fe9f5b6422097100613c7f",
+    "size": 30332,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/dsp.py",
+    "blob": "3d135cb67d7e778a7edcf6565181b79e2b848f42",
+    "size": 11310,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/groove.py",
+    "blob": "46ac2c261a6cd1df5c0dc3c3d044e95f6d01589f",
+    "size": 4672,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/hook_1_approved.py",
+    "blob": "f165194a5d03aa68152bcdf9c4e83e6192b45da2",
+    "size": 13203,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/instruments.py",
+    "blob": "d2f933d28e4060cead1ec3f3b1a47387339e0476",
+    "size": 14955,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/mix.py",
+    "blob": "e1f03c407343f8998bb47d9119bc3fc7a2f74a72",
+    "size": 4117,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/parts.py",
+    "blob": "ea81b967f1645239d6b7963c048cb5fd5395c70d",
+    "size": 3372,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/qa.py",
+    "blob": "ec92fbe7bbafc5a17d2aaeeba14d7351a1f9333b",
+    "size": 4538,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/qa_full.py",
+    "blob": "0bb6c3d6d341902b88a180838b70c6572aa49e25",
+    "size": 5755,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/render_full.py",
+    "blob": "f01a90912fe9684870e74e11f51cdb3aaafae1e6",
+    "size": 6908,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/samples.py",
+    "blob": "c1df2d006cf16540aceba1bce930a26566f32e95",
+    "size": 9457,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/song.py",
+    "blob": "3e8a78f34b6cb5746eb8d7b50cbae051912c1a1b",
+    "size": 3365,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/spectro.py",
+    "blob": "2c63ab0b3373404c055e73e242ea7c449dd5ddc9",
+    "size": 1199,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/ss_inst.py",
+    "blob": "c529c40a5ee7fb88459cbfb092871da18cd743ea",
+    "size": 19588,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/full/source/synthcore.py",
+    "blob": "2be0b44c7b05f9b740764314471c80738249185c",
+    "size": 7290,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/README.md",
+    "blob": "4dee3b50db59879b5793edbc1de5a78cda56c31b",
+    "size": 13767,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/cues/STOCKHOLM_01_CRIMINAL_DISCO_BEATS.json",
+    "blob": "4ada4c45ec53a8a7c8095729212812b9e8dbe52d",
+    "size": 18552,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/cues/STOCKHOLM_02_HOSTAGE_BEATS.json",
+    "blob": "de9d31f0f0a23b844873b075ddb92d2a627e976c",
+    "size": 20188,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/cues/STOCKHOLM_03_TRUST_THE_ENEMY_BEATS.json",
+    "blob": "f52aba5b8bbd4b932c9fc3850826f91999f840de",
+    "size": 18185,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/melody_lab.json",
+    "blob": "bf029712227b232141e51decbbff35f495b5f771",
+    "size": 1118,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/qa_report.json",
+    "blob": "a81e820f5e0100561e512a0551f65397371c5b88",
+    "size": 3975,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/dsp.py",
+    "blob": "3d135cb67d7e778a7edcf6565181b79e2b848f42",
+    "size": 11310,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/groove.py",
+    "blob": "46ac2c261a6cd1df5c0dc3c3d044e95f6d01589f",
+    "size": 4672,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/hook_1.py",
+    "blob": "f165194a5d03aa68152bcdf9c4e83e6192b45da2",
+    "size": 13203,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/hook_2.py",
+    "blob": "56a5df2cc64ec13c5de5d96be11a0922d9bf4c4e",
+    "size": 11185,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/hook_3.py",
+    "blob": "52d011541f10f6549284b53da8123c05f8ce730f",
+    "size": 12760,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/instruments.py",
+    "blob": "d2f933d28e4060cead1ec3f3b1a47387339e0476",
+    "size": 14955,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/melody_lab.py",
+    "blob": "55e0f8f170ed88f93394c1f1676e69712568352c",
+    "size": 3713,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/mix.py",
+    "blob": "e1f03c407343f8998bb47d9119bc3fc7a2f74a72",
+    "size": 4117,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/parts.py",
+    "blob": "d941b8c5ddf3f2d9d7c82d76dc2487009de98665",
+    "size": 3299,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/qa.py",
+    "blob": "ec92fbe7bbafc5a17d2aaeeba14d7351a1f9333b",
+    "size": 4538,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/render.py",
+    "blob": "f1cf4dd9e798021ef34e15132e646dfbd3f6c6a4",
+    "size": 3445,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/samples.py",
+    "blob": "c1df2d006cf16540aceba1bce930a26566f32e95",
+    "size": 9457,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/song.py",
+    "blob": "e692c625a90a1f46b2484a93b8b9f149e85e32be",
+    "size": 2948,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/spectro.py",
+    "blob": "2c63ab0b3373404c055e73e242ea7c449dd5ddc9",
+    "size": 1199,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/ss_inst.py",
+    "blob": "c529c40a5ee7fb88459cbfb092871da18cd743ea",
+    "size": 19588,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/music/hooks/source/synthcore.py",
+    "blob": "2be0b44c7b05f9b740764314471c80738249185c",
+    "size": 7290,
+    "class": "source"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/STOCKHOLM_vs_KURU_TETANUS.jpg",
+    "blob": "4c8a7ec7888345617a22b532aee4c702ef23c10b",
+    "size": 602641,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/01_t00.60_S01_vault_her_eyes.jpg",
+    "blob": "8107914e6fe5dbf677b32f54410ed768ac1c5e48",
+    "size": 228336,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/02_t03.00_S02_rack_focus.jpg",
+    "blob": "bc632455662fdb349bf8197f72a3a16a3f1bdea3",
+    "size": 188291,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/03_t04.60_S03_vault_wide_title.jpg",
+    "blob": "53638b0ba61a795db608683b8fe59870bc2660f1",
+    "size": 251656,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/04_t06.90_S04_norrmalmstorg.jpg",
+    "blob": "4135f3721427a4ce876d31c91fdee8c38b50357a",
+    "size": 364081,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/05_t08.20_S05_banking_hall.jpg",
+    "blob": "99c51b2611a58fc101b7eaebecaf33f3484f111c",
+    "size": 395158,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/06_t09.30_S06a_counting_notes.jpg",
+    "blob": "e6692ecb550a2a0fa343826da7e9f728e6bdeff2",
+    "size": 385877,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/07_t09.90_S06b_kassa1_smile.jpg",
+    "blob": "654091468a7b713bf47d01c9cd4f2226bfa39cb2",
+    "size": 309041,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/08_t10.70_S07_doors.jpg",
+    "blob": "2a9ab56163c048e2263c688c655a207ff9bec78c",
+    "size": 257792,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/09_t10.95_S08a_shots_into_ceiling.jpg",
+    "blob": "40079f4c39bba124e2a08a35c03e7b0ca52b7d57",
+    "size": 176467,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/10_t11.90_S08b_everyone_down.jpg",
+    "blob": "8ed2cf213c925e24ba4b79701e49ff8ec1730b74",
+    "size": 333477,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/11_t13.05_S09a_cup_falling.jpg",
+    "blob": "17c81ff5913c3790aa8f9d1ca3f5c6286a46f78c",
+    "size": 206730,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/12_t13.45_S09a_cup_shattered.jpg",
+    "blob": "3abb997e4c110af3757b8a290d49ee5476b6b17b",
+    "size": 209579,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/13_t13.95_S09b_frozen.jpg",
+    "blob": "a6216d18bda302caf7fccc0006cc96d206aa3b4b",
+    "size": 265177,
+    "class": "small_asset"
+   },
+   {
+    "path": "episodes/stockholm_syndrome_1973/review/frames/14_t14.80_S10_alarm.jpg",
+    "blob": "9c9a13ef8c3b0042358adc94e205393b8a1ee79a",
+    "size": 213142,
+    "class": "small_asset"
+   }
+  ]
  }
 }

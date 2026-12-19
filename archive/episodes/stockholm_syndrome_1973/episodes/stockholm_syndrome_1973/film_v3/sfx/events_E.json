@@ -1,0 +1,20 @@
+[
+ {"t": 15.0,   "kind": "gun_jab",          "desc": "E1 on the cut: the gunman jabs the SMG at the four (metal clack, sling)", "x": -0.55, "g": -4, "room": "hall"},
+ {"t": 15.44,  "kind": "cloth",            "desc": "E1 Sven's arms go up (sleeve rustle)", "x": 0.2, "g": -8, "room": "hall"},
+ {"t": 15.86,  "kind": "leather",          "desc": "E1 the gunman's leather sleeve as the muzzle swings to Elin", "x": -0.45, "g": -6, "room": "hall"},
+ {"t": 15.92,  "kind": "cloth",            "desc": "E1 Elin's hands fly up (sleeve rustle)", "x": -0.05, "g": -7, "room": "hall"},
+ {"t": 16.3636,"kind": "handset",          "desc": "E2 on the first brass stab: the handset shifts against his ear (small settle, not a drop)", "x": 0.35, "g": -8, "room": "hall"},
+ {"t": 16.3636,"kind": "gun_jerk",         "desc": "E2 the gun jerks on the stab (sling rattle)", "x": -0.3, "g": -7, "room": "hall"},
+ {"t": 17.2727,"kind": "gun_jerk",         "desc": "E2 the gun jerks on the second phrase's stab", "x": -0.3, "g": -8, "room": "hall"},
+ {"t": 17.7273,"kind": "street_ambience",  "desc": "E3 17.73-19.55 the open bank doors: the square outside, distant traffic and air, faint, no voices", "g": -16, "room": "street"},
+ {"t": 17.7273,"kind": "footstep",         "desc": "E3 the partner's leather soles on the terrazzo, on the kick", "x": 0.0, "g": -3, "room": "hall"},
+ {"t": 18.1818,"kind": "footstep",         "desc": "E3 the partner, step", "x": 0.0, "g": -3, "room": "hall"},
+ {"t": 18.6364,"kind": "footstep",         "desc": "E3 the partner, step", "x": 0.0, "g": -3, "room": "hall"},
+ {"t": 19.0909,"kind": "footstep",         "desc": "E3 the partner, step (he has found the hostages)", "x": 0.0, "g": -3, "room": "hall"},
+ {"t": 19.5455,"kind": "shuffle",          "desc": "E5 on the cut: the four shuffle back against the vault wall (shoes on concrete)", "x": 0.3, "g": -7, "room": "vault"},
+ {"t": 20.0,   "kind": "gun_jerk",         "desc": "E5 the gun jerks on the brass hit (metal clack)", "x": -0.6, "g": -6, "room": "vault"},
+ {"t": 20.4545,"kind": "vault_door",       "desc": "E5 the partner swings the round door to: the hinge's heavy clunk and the slow air push (no creak, no scrape)", "x": 0.1, "g": -4, "room": "vault"},
+ {"t": 20.86,  "kind": "vault_door",       "desc": "E5 the door lands on its stop, nearly shut: a deep boom, a low steel ring (slam)", "x": 0.1, "g": 0, "room": "vault"},
+ {"t": 20.95,  "kind": "cloth",            "desc": "E6 Karin's hand presses to her chest (blouse, very soft)", "x": -0.1, "g": -12, "room": "vault"},
+ {"t": 21.3636,"kind": "silence",          "desc": "E7 the STOP 21.364-21.818: no SFX at all, the music's heartbeat alone (total stillness)", "room": "vault"}
+]

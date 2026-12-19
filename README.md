@@ -30,7 +30,7 @@ bash tools/new_soundtrack.sh <slug> dp          # then: 15 s hook preview -> app
 | `tools/` | `new_episode.sh`, `new_soundtrack.sh`, `fetch_asset.sh`, `check_memory.sh`; `film/` (generic `mix_film.py`, `subtitle_report.js`, reference SFX/beat-map scripts); `maintenance/` (archive builder, reference sheets) |
 | `setup/` | `setup_env.sh` (idempotent installer), `verify_env.sh` (end-to-end check), requirements, `checks/` |
 | `assets/fonts/` | Inter, Cinzel and Cormorant Garamond variable fonts (OFL) used by every film |
-| `archive/episodes/<slug>/` | all 15 episodes: every source file of every version, approved masters, narration, user-supplied recordings, model sheets, small assets (original paths kept) |
+| `archive/episodes/<slug>/` | all 16 archived episodes (the 15 up to Yellow Fever 1793, then Stockholm Syndrome 1973): every source file of every version, approved masters, narration, user-supplied recordings, model sheets, small assets (original paths kept) |
 | `archive/ASSET_INDEX.tsv` | the 171 large files left on the episode branches (final MP4s, stems, alternate mixes), restorable with `tools/fetch_asset.sh` |
 | `archive/MANIFEST.json` | provenance: source branch and commit per episode, every vendored file with blob sha and size |
 | `archive/reference_sheets/` | 24-frame contact sheet of each delivered final film (the visual identity at a glance) |

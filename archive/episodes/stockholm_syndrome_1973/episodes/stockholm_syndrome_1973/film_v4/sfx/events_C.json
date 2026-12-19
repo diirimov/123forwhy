@@ -1,0 +1,32 @@
+{
+  "section": "C",
+  "ranges": [[9.0909, 10.4545], [13.6364, 15.0]],
+  "note": "Sound-worthy picture events in section C (ss_v2_c.js). No synthesised voices: Karin's line at the window (9.68-10.02) and Elin's phone talk stay silent under the music; Karin's sharp in-breath at 14.091 is listed only as a body/cloth movement cue.",
+  "events": [
+    {"t": 9.0909, "kind": "note_riffle", "desc": "S06a: the right thumb pushes the top note off the bundle (paper flick)"},
+    {"t": 9.2209, "kind": "note_lay", "desc": "S06a: the right hand lays the note on the counted pile (soft paper slap)"},
+    {"t": 9.247, "kind": "nail_tap", "desc": "S06a: the customer's fingers tap the counter beyond the glass (very soft, her own rhythm)"},
+    {"t": 9.3182, "kind": "note_riffle", "desc": "S06a: second note pushed off on the next 8th"},
+    {"t": 9.336, "kind": "nail_tap", "desc": "S06a: the customer's second finger tap (very soft)"},
+    {"t": 9.4482, "kind": "note_lay", "desc": "S06a: second note laid on the pile"},
+    {"t": 9.475, "kind": "bundle_drop", "desc": "S06a: the left hand sets the rest of the bundle on the pile (soft paper thud)"},
+    {"t": 9.517, "kind": "stack_tap", "desc": "S06a: both hands grip the short edges, lift and tap the stack square on the desk (one firm paper-edge tap)"},
+    {"t": 9.5455, "kind": "stamp_thump", "desc": "S06b back office: Sven's rubber stamp on a slip (quiet, distant, muffled by the glass)"},
+    {"t": 9.55, "kind": "pencil_scratch", "desc": "S06b back office: Elin writing a phone note (very soft, continuous to 10.45)", "dur": 0.9},
+    {"t": 9.62, "kind": "notes_slide_brass", "desc": "S06b: Karin slides the stack under the glass into the brass tray (paper on brass, 9.62-9.86)", "dur": 0.24},
+    {"t": 9.8, "kind": "cloth_rustle", "desc": "S06b: the customer's knit sleeve as her hand comes in over the counter"},
+    {"t": 9.95, "kind": "notes_pickup", "desc": "S06b: the customer's fingers close on the notes in the tray (paper crinkle, a slide on brass)"},
+    {"t": 10.0, "kind": "cloth_rustle", "desc": "S06b: the customer draws the notes back toward herself (10.0-10.34)", "dur": 0.34},
+    {"t": 10.1654, "kind": "stamp_thump", "desc": "S06b back office: Sven's next stamp (quiet, distant)"},
+    {"t": 10.172, "kind": "adding_machine_crank", "desc": "S06b back office: Maj pulls the adding machine's crank (quiet mechanical ratchet)"},
+    {"t": 10.357, "kind": "adding_machine_crank_return", "desc": "S06b back office: the crank springs back (quiet clack)"},
+    {"t": 13.6364, "kind": "silence_hold", "desc": "S09b: frozen disbelief 13.64-13.95, no added sound (papers still drifting down are very soft)", "dur": 0.31},
+    {"t": 13.6364, "kind": "paper_flutter", "desc": "S09b: two sheets settling down past the counter edge (very soft, to 14.3)", "dur": 0.66},
+    {"t": 14.091, "kind": "body_jolt_cloth", "desc": "S09b: the sharp in-breath beat, played as body and cloth only: the shoulders jump, the blouse jolts, her back bumps the drawer pedestal (soft wood knock). NOT a vocal sound."},
+    {"t": 14.1, "kind": "cloth_rustle", "desc": "S09b: right hand flies up to her mouth (sleeve rustle, 14.10-14.32)", "dur": 0.22},
+    {"t": 14.15, "kind": "paper_slide", "desc": "S09b: a banknote slips off her knee and slides down the skirt (14.15-14.55)", "dur": 0.4},
+    {"t": 14.16, "kind": "cloth_rustle", "desc": "S09b: left hand presses flat to her chest (14.16-14.42), then trembles", "dur": 0.26},
+    {"t": 14.5455, "kind": "alarm_bell_start", "desc": "S10: the electric alarm bell starts ringing on the drop (continuous, runs past 15.0 into the next section)"},
+    {"t": 14.7727, "kind": "cloth_rustle", "desc": "S10b: Karin flinches in the red light, pressing her fist to her mouth (small)"}
+  ]
+}

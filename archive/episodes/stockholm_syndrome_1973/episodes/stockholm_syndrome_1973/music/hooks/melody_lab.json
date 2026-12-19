@@ -1,0 +1,62 @@
+{
+ "01_CRIMINAL_DISCO": {
+  "notes": 16,
+  "range": 10,
+  "leap": 4,
+  "sync": 0.44,
+  "rests": 1,
+  "motif_ngram": 0,
+  "shared_run_with_reference": {
+   "DancingPlague": 1,
+   "Tetanus": 1,
+   "Kuru": 3,
+   "COVID_Lockdown": 2,
+   "COVID_Nostalgia": 2,
+   "COVID_Bounce": 2
+  },
+  "shared_run_with_other_versions": {
+   "02_HOSTAGE": 1,
+   "03_TRUST_THE_ENEMY": 1
+  }
+ },
+ "02_HOSTAGE": {
+  "notes": 17,
+  "range": 12,
+  "leap": 5,
+  "sync": 0.47,
+  "rests": 0,
+  "motif_ngram": 3,
+  "shared_run_with_reference": {
+   "DancingPlague": 1,
+   "Tetanus": 1,
+   "Kuru": 1,
+   "COVID_Lockdown": 1,
+   "COVID_Nostalgia": 1,
+   "COVID_Bounce": 2
+  },
+  "shared_run_with_other_versions": {
+   "01_CRIMINAL_DISCO": 1,
+   "03_TRUST_THE_ENEMY": 1
+  }
+ },
+ "03_TRUST_THE_ENEMY": {
+  "notes": 22,
+  "range": 11,
+  "leap": 4,
+  "sync": 0.55,
+  "rests": 0,
+  "motif_ngram": 5,
+  "shared_run_with_reference": {
+   "DancingPlague": 2,
+   "Tetanus": 1,
+   "Kuru": 1,
+   "COVID_Lockdown": 1,
+   "COVID_Nostalgia": 1,
+   "COVID_Bounce": 1
+  },
+  "shared_run_with_other_versions": {
+   "01_CRIMINAL_DISCO": 1,
+   "02_HOSTAGE": 1
+  }
+ }
+}

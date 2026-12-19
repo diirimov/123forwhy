@@ -1,0 +1,47 @@
+{
+ "slug": "stockholm_syndrome_1973",
+ "title": "STOCKHOLM SYNDROME - 1973",
+ "year": "1973",
+ "created": "2026-12-18",
+ "status": "approved",
+ "soundtrack": {
+  "approved": true,
+  "file": "music/full/STOCKHOLM_CRIMINAL_DISCO_FINAL.wav",
+  "bpm": 132,
+  "preview": [
+   "music/hooks/STOCKHOLM_01_CRIMINAL_DISCO.wav",
+   "music/hooks/STOCKHOLM_02_HOSTAGE.wav",
+   "music/hooks/STOCKHOLM_03_TRUST_THE_ENEMY.wav"
+  ],
+  "selected_hook": "music/hooks/STOCKHOLM_01_CRIMINAL_DISCO.wav"
+ },
+ "film": {
+  "final": "STOCKHOLM_SYNDROME_V2_FINAL_1080P60.mp4",
+  "folder": "film_v4/",
+  "frames": 3600,
+  "duration_s": 60.0,
+  "fps": 60,
+  "loudness_lufs": -14.1,
+  "peak_dbfs": -1.3,
+  "size_mb": 67.9,
+  "previews": [
+   "STOCKHOLM_OPENING_PREVIEW_15S_1080P60.mp4",
+   "STOCKHOLM_V2_OPENING_PREVIEW_15S_1080P60.mp4"
+  ],
+  "v3_final_backup": "STOCKHOLM_SYNDROME_FINAL_1080P60.mp4",
+  "polish": {
+   "brief": "BRIEF_POLISH.md",
+   "v3_folder": "film_v3/",
+   "changed_shots": [
+    "F4",
+    "G2-G5",
+    "H4-H8",
+    "H7",
+    "H10",
+    "I3-I7"
+   ]
+  }
+ },
+ "narration_voice": "bm_george",
+ "approved": "2026-12-19"
+}

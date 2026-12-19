@@ -1,0 +1,476 @@
+[
+ {
+  "t": 10.4545,
+  "kind": "door_shove",
+  "desc": "D1 on the stop: both glass door leaves shoved open at once (push-bar clack, hinges)",
+  "x": 0.0
+ },
+ {
+  "t": 10.497,
+  "kind": "door_slam",
+  "desc": "D1 the right leaf slams its brass stop (heavy glass door, loud)",
+  "x": 0.55
+ },
+ {
+  "t": 10.5,
+  "kind": "glass_shudder",
+  "desc": "D1 the door glass and frame shudder; dust jumps off the frame (short dry hiss)",
+  "x": 0.05
+ },
+ {
+  "t": 10.515,
+  "kind": "shoe_scuff",
+  "desc": "D1 the woman walking to the counter stops dead mid-step: heel scuff, her bag swings on its strap",
+  "x": 0.6
+ },
+ {
+  "t": 10.52,
+  "kind": "door_slam",
+  "desc": "D1 the left leaf slams its stop, a hair after the right",
+  "x": -0.45
+ },
+ {
+  "t": 10.562,
+  "kind": "door_rebound",
+  "desc": "D1 the right leaf rebounds off the stop (glass rattle in the frame)",
+  "x": 0.55
+ },
+ {
+  "t": 10.576,
+  "kind": "footstep_heavy",
+  "desc": "D1 running footfall inside the doors, heel-to-ball (leather sole on stone, on the Syndrum)",
+  "x": -0.05
+ },
+ {
+  "t": 10.578,
+  "kind": "door_rebound",
+  "desc": "D1 the left leaf rebounds (glass rattle)",
+  "x": -0.45
+ },
+ {
+  "t": 10.6,
+  "kind": "cloth",
+  "desc": "D1 his leather coat tails flap behind him as he runs (short leather flutter, under the doors)",
+  "x": 0.0
+ },
+ {
+  "t": 10.627,
+  "kind": "door_tap",
+  "desc": "D1 the right leaf knocks back onto its stop, small",
+  "x": 0.55
+ },
+ {
+  "t": 10.635,
+  "kind": "door_tap",
+  "desc": "D1 the left leaf knocks back onto its stop, small",
+  "x": -0.45
+ },
+ {
+  "t": 10.707,
+  "kind": "footstep_heavy",
+  "desc": "D1 the next running footfall, between the two Syndrum steps (leather sole on stone, a little lighter)",
+  "x": 0.02
+ },
+ {
+  "t": 10.8,
+  "kind": "gun_handling",
+  "desc": "D1 the braking step: his left hand slaps onto the magazine and the SMG comes up to fire (metal clack, leather creak)",
+  "x": 0.0
+ },
+ {
+  "t": 10.839,
+  "kind": "footstep_brake",
+  "desc": "D1 the braking step, heel first, leaning back: sole skid and scuff on stone (on the Syndrum)",
+  "x": 0.0
+ },
+ {
+  "t": 10.9091,
+  "kind": "gunshot",
+  "desc": "D2 round 1 into the ceiling (SMG indoors, very loud, on the impact)",
+  "x": 0.05
+ },
+ {
+  "t": 10.921,
+  "kind": "casing_eject",
+  "desc": "D2 casing 1 flicked out of the port to screen left (tiny brass ping in the air)",
+  "x": -0.4
+ },
+ {
+  "t": 10.944,
+  "kind": "plaster_burst",
+  "desc": "D2 round 1 blows a chunk of plaster out of the coffered ceiling, upper right (crunch, dust)",
+  "x": 0.8
+ },
+ {
+  "t": 10.9659,
+  "kind": "gunshot",
+  "desc": "D2 round 2",
+  "x": 0.05
+ },
+ {
+  "t": 10.978,
+  "kind": "casing_eject",
+  "desc": "D2 casing 2 flicked out",
+  "x": -0.4
+ },
+ {
+  "t": 11.001,
+  "kind": "plaster_burst",
+  "desc": "D2 plaster burst from round 2, a little nearer the lamp",
+  "x": 0.78
+ },
+ {
+  "t": 11.0227,
+  "kind": "gunshot",
+  "desc": "D2 round 3",
+  "x": 0.05
+ },
+ {
+  "t": 11.03,
+  "kind": "room_reverb",
+  "desc": "D2 the marble hall's tail of the burst, about 1.2 s, decaying under the hats",
+  "x": 0.0
+ },
+ {
+  "t": 11.035,
+  "kind": "casing_eject",
+  "desc": "D2 casing 3 flicked out",
+  "x": -0.4
+ },
+ {
+  "t": 11.058,
+  "kind": "plaster_burst",
+  "desc": "D2 plaster burst from round 3, above the lamp",
+  "x": 0.7
+ },
+ {
+  "t": 11.2,
+  "kind": "cloth",
+  "desc": "D2 he swings the gun down onto the room from 11.2: leather jacket creak, sling rattle (his shout at 11.12 stays silent, no voices)",
+  "x": 0.0
+ },
+ {
+  "t": 11.2,
+  "kind": "plaster_patter",
+  "desc": "D2 plaster chunks and grit rain down through the frame and patter on the floor (to about 11.6)",
+  "x": 0.7
+ },
+ {
+  "t": 11.26,
+  "kind": "gun_settle",
+  "desc": "D2 the gun settles level (small sling and metal rattle)",
+  "x": 0.0
+ },
+ {
+  "t": 11.395,
+  "kind": "newspaper_drop",
+  "desc": "D3 the newspaper man lets go of his paper (sharp broadsheet rustle)",
+  "x": -0.7
+ },
+ {
+  "t": 11.4,
+  "kind": "cloth",
+  "desc": "D3 his arms whip up over his head (coat sleeves)",
+  "x": -0.7
+ },
+ {
+  "t": 11.405,
+  "kind": "cloth",
+  "desc": "D3 the far woman's hand flies to her collar (soft)",
+  "x": 0.25
+ },
+ {
+  "t": 11.42,
+  "kind": "shoe_scuff",
+  "desc": "D3 the old man's first step back (shoe scuff)",
+  "x": 0.1
+ },
+ {
+  "t": 11.44,
+  "kind": "paper_flutter",
+  "desc": "D3 two deposit slips knocked off the ledge, fluttering down",
+  "x": 0.3
+ },
+ {
+  "t": 11.5,
+  "kind": "casing_land",
+  "desc": "D3 casing 1 tinkles on the stone floor far back by the doors (quiet)",
+  "x": -0.1
+ },
+ {
+  "t": 11.523,
+  "kind": "heel_step",
+  "desc": "D3 a woman hurrying away: heel on stone (distant)",
+  "x": -0.15
+ },
+ {
+  "t": 11.53,
+  "kind": "chair_scrape",
+  "desc": "D3 Elin sinks behind the counter: chair rolls back (distant, muffled by the counter)",
+  "x": 0.75
+ },
+ {
+  "t": 11.56,
+  "kind": "casing_land",
+  "desc": "D3 casing 2 tinkles (quiet)",
+  "x": -0.1
+ },
+ {
+  "t": 11.585,
+  "kind": "shoe_scuff",
+  "desc": "D3 the old man's second step back",
+  "x": 0.05
+ },
+ {
+  "t": 11.6,
+  "kind": "shoe_scrape",
+  "desc": "D3 the newspaper man drops into a crouch: shoes scrape, coat folds",
+  "x": -0.7
+ },
+ {
+  "t": 11.63,
+  "kind": "casing_land",
+  "desc": "D3 casing 3 tinkles and rolls (quiet)",
+  "x": -0.1
+ },
+ {
+  "t": 11.655,
+  "kind": "bag_slip",
+  "desc": "D3 the far woman's handbag slips from her arm (strap and clasp)",
+  "x": 0.25
+ },
+ {
+  "t": 11.75,
+  "kind": "rope_snag",
+  "desc": "D3 the old man backs into the velvet rope: brass hooks rattle on the posts",
+  "x": 0.0
+ },
+ {
+  "t": 11.8,
+  "kind": "post_scrape",
+  "desc": "D3 the far brass post starts to tip (base scrapes on stone)",
+  "x": -0.1
+ },
+ {
+  "t": 11.84,
+  "kind": "shoe_skid",
+  "desc": "D3 he loses his footing over the rope (shoe skid)",
+  "x": 0.0
+ },
+ {
+  "t": 11.845,
+  "kind": "heel_step",
+  "desc": "D3 the hurrying woman's next step (distant)",
+  "x": -0.2
+ },
+ {
+  "t": 12.045,
+  "kind": "bag_hit",
+  "desc": "D3 the handbag hits the floor; the clasp pops",
+  "x": 0.25
+ },
+ {
+  "t": 12.045,
+  "kind": "body_hit_floor",
+  "desc": "D3 the old man sits down hard on the stone floor (heavy thud, coat, a puff of dust)",
+  "x": 0.0
+ },
+ {
+  "t": 12.06,
+  "kind": "coins_spill",
+  "desc": "D3 coins and a lipstick spill from the bag, rolling and spinning (to about 12.25)",
+  "x": 0.3
+ },
+ {
+  "t": 12.12,
+  "kind": "stanchion_clank",
+  "desc": "D3 the brass post hits the floor: clank and ring",
+  "x": -0.1
+ },
+ {
+  "t": 12.16,
+  "kind": "stanchion_bounce",
+  "desc": "D3 the post's small bounce and settle",
+  "x": -0.1
+ },
+ {
+  "t": 12.168,
+  "kind": "heel_step",
+  "desc": "D3 the hurrying woman's last step (distant)",
+  "x": -0.25
+ },
+ {
+  "t": 12.267,
+  "kind": "newspaper_land",
+  "desc": "D3 the broadsheet slaps flat on the floor",
+  "x": -0.6
+ },
+ {
+  "t": 12.2727,
+  "kind": "cloth",
+  "desc": "D4 Sven flinches on the clap (jacket jolt, chair creak)",
+  "x": 0.0
+ },
+ {
+  "t": 12.2727,
+  "kind": "coins_rattle",
+  "desc": "D4 on the clap the coins in the brass money tray jump and rattle; the call bell on the ledge shivers (faint)",
+  "x": -0.2
+ },
+ {
+  "t": 12.29,
+  "kind": "chair_scrape",
+  "desc": "D4 he drops below the desk: chair shoved back",
+  "x": 0.1
+ },
+ {
+  "t": 12.3,
+  "kind": "cord_rattle",
+  "desc": "D4 the handset leaves his hand; the coiled cord rattles",
+  "x": 0.15
+ },
+ {
+  "t": 12.33,
+  "kind": "hands_drag",
+  "desc": "D4 his palms drag across the blotter and slips to the edge (to 12.43)",
+  "x": -0.1
+ },
+ {
+  "t": 12.36,
+  "kind": "paper_flick",
+  "desc": "D4 a slip caught by his sleeve is lifted and sails down",
+  "x": -0.15
+ },
+ {
+  "t": 12.52,
+  "kind": "pen_drop",
+  "desc": "D4 his pen rolls off the desk edge (tiny click)",
+  "x": -0.2
+ },
+ {
+  "t": 12.59,
+  "kind": "handset_clack",
+  "desc": "D4 the handset hits the desk: hard bakelite clack; the bell gives a faint ting",
+  "x": 0.15
+ },
+ {
+  "t": 12.6,
+  "kind": "body_bump",
+  "desc": "D4 his knees and back bump under the desk (muffled thump)",
+  "x": 0.0
+ },
+ {
+  "t": 12.65,
+  "kind": "handset_bounce",
+  "desc": "D4 the handset's smaller second clack as it settles",
+  "x": 0.15
+ },
+ {
+  "t": 12.733,
+  "kind": "cup_rattle",
+  "desc": "D5 the cup chatters on its saucer",
+  "x": 0.0
+ },
+ {
+  "t": 12.733,
+  "kind": "desk_jolt",
+  "desc": "D5 Karin drops and her knee hits the desk (wooden thump)",
+  "x": 0.0
+ },
+ {
+  "t": 12.736,
+  "kind": "cup_slide",
+  "desc": "D5 her hand yanks the saucer: the cup skids across the wood to the edge (short scrape, to 12.778)",
+  "x": 0.0
+ },
+ {
+  "t": 12.74,
+  "kind": "shoe_shuffle",
+  "desc": "D5 her shoes shuffle under the desk",
+  "x": 0.3
+ },
+ {
+  "t": 12.778,
+  "kind": "coffee_slosh",
+  "desc": "D5 the cup tips over the edge; the coffee sloshes",
+  "x": 0.0
+ },
+ {
+  "t": 12.8,
+  "kind": "paper_whisper",
+  "desc": "D5 a banknote slides off the desk",
+  "x": -0.15
+ },
+ {
+  "t": 12.8,
+  "kind": "saucer_rattle",
+  "desc": "D5 the saucer catches on the desk edge and teeters (china rattle, to 12.87)",
+  "x": 0.05
+ },
+ {
+  "t": 12.808,
+  "kind": "cup_leaves",
+  "desc": "D5 the cup leaves the desk edge (a last tick of china on wood)",
+  "x": 0.05
+ },
+ {
+  "t": 12.84,
+  "kind": "paper_whisper",
+  "desc": "D5 a second banknote slides off the desk",
+  "x": 0.2
+ },
+ {
+  "t": 13.12,
+  "kind": "coffee_spatter",
+  "desc": "D5 the first coffee drops from the tumbling cup spatter on the terrazzo (to 13.18)",
+  "x": 0.0
+ },
+ {
+  "t": 13.1818,
+  "kind": "coffee_splash",
+  "desc": "D5 the coffee splashes out in a crown",
+  "x": 0.0
+ },
+ {
+  "t": 13.1818,
+  "kind": "cup_shatter",
+  "desc": "D5 the china cup shatters on the terrazzo, exactly on the clap (sharp, bright)",
+  "x": 0.0
+ },
+ {
+  "t": 13.19,
+  "kind": "shoe_scuff",
+  "desc": "D5 Karin's shoes jerk back, the heels lift and scuff",
+  "x": 0.3
+ },
+ {
+  "t": 13.2,
+  "kind": "shards_skitter",
+  "desc": "D5 shards bounce and skitter across the floor (small china tinkles, to 13.6)",
+  "x": 0.0
+ },
+ {
+  "t": 13.25,
+  "kind": "handle_spin",
+  "desc": "D5 the handle, whole, spins away to the left and bounces (china tick, tick)",
+  "x": -0.3
+ },
+ {
+  "t": 13.262,
+  "kind": "saucer_land",
+  "desc": "D5 the saucer clatters onto the floor: a bright china knock, a small bounce, then a coin-like wobble rattle (to 13.45)",
+  "x": -0.25
+ },
+ {
+  "t": 13.549,
+  "kind": "banknote_land",
+  "desc": "D5 the first banknote lands flat (soft paper slap)",
+  "x": -0.1
+ },
+ {
+  "t": 13.587,
+  "kind": "banknote_land",
+  "desc": "D5 the second banknote lands by the puddle (soft paper slap)",
+  "x": 0.1
+ }
+]
