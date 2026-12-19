@@ -1,0 +1,124 @@
+"""CATAPLEXY mix: the shared hook mix (mix.py) extended for the laughter.
+
+* Tracks named `laugh*` form the VOICE group: their own short plate, never gated, never kick-ducked.
+* `ld` (dB) on a music track: it dips by up to that much under the laughs (an envelope follower on the voice
+  group, 5 ms attack, 140 ms release), so the instruments make room for her instead of masking her.
+* song.mutes: the MUSIC bus (dry and its reverbs/delays) is silenced over each span, with 2 ms edges, while the
+  voice group continues (version B's interruption).
+* Stems: every track after its channel processing, plus `fx_music` and `fx_voice` (the reverb/delay returns),
+  each with the same low-end mono fold as the bus, so the stems sum to the pre-master mix sample for sample.
+"""
+import numpy as np
+from numba import njit
+from dsp import SR, db, butter, filt, convolve_st, sidechain_env, make_ir
+from synthcore import pingpong, tape, chorus
+import mix as M
+
+
+@njit(cache=True)
+def _follow(v, a, r):
+    out = np.zeros_like(v)
+    e = 0.0
+    for i in range(v.shape[0]):
+        c = a if v[i] > e else r
+        e = c * e + (1 - c) * v[i]
+        out[i] = e
+    return out
+
+
+def _env_follow(x, att=0.005, rel=0.14):
+    return _follow(np.abs(x), np.exp(-1 / (att * SR)), np.exp(-1 / (rel * SR)))
+
+
+def _fold(y):
+    lo = butter(y, "low", 120, order=4)
+    return y - lo + lo.mean(axis=1, keepdims=True)
+
+
+def mix(song, spec, delay_s):
+    if M._IR is None:
+        M._IR = M._irs()
+    IR = M._IR
+    voice_ir = make_ir(0.8, predelay=0.018, bright=0.9, seed=61, er_density=20, er_time=0.022, width=0.9)
+    n = song.n
+    kicks = sorted(song.kicks)
+    voice = {k: v for k, v in song.tracks.items() if k.startswith("laugh")}
+    music = {k: v for k, v in song.tracks.items() if not k.startswith("laugh")}
+    # ---------------------------------------------------------------- voice group
+    vdry = np.zeros((n, 2))
+    vsend = np.zeros((n, 2))
+    vdly = np.zeros((n, 2))
+    stems = {}
+    for name, x in voice.items():
+        p = spec.get(name, spec.get("laugh", {}))
+        y = x * db(p.get("g", 0.0))
+        y = butter(y, "high", p.get("hp", 110), order=2)
+        for f0, q, gdb in p.get("eq", ((3200, 0.9, 1.5), (240, 1.0, -1.0))):
+            y = filt(y, "peak", f0, q, gdb)
+        vdry += y
+        stems[name] = y
+        vsend += y * db(p.get("plate", -15))
+        if p.get("dly") is not None:
+            vdly += y * db(p["dly"])
+    vwet = convolve_st(vsend, voice_ir)
+    if np.any(vdly):
+        vwet += pingpong(vdly, delay_s, fb=0.3, lp=3800, hp=500) * 0.8
+    vwet = butter(vwet, "high", 300, order=2)
+    duck_key = _env_follow(vdry.mean(axis=1))
+    ref = np.percentile(duck_key[duck_key > 1e-4], 95) if np.any(duck_key > 1e-4) else 1.0
+    duck_key = np.clip(duck_key / (ref + 1e-9), 0, 1)
+    # ---------------------------------------------------------------- music group
+    sends = {k: np.zeros((n, 2)) for k in ("plate", "hall", "room", "dly")}
+    dry = np.zeros((n, 2))
+    sc_cache = {}
+    for name, x in music.items():
+        p = spec.get(name, {})
+        y = x * db(p.get("g", 0.0))
+        if p.get("hp"):
+            y = butter(y, "high", p["hp"], order=2)
+        if p.get("lp"):
+            y = butter(y, "low", p["lp"], order=2)
+        for f0, q, gdb in p.get("eq", ()):
+            y = filt(y, "peak", f0, q, gdb)
+        if p.get("tape"):
+            y = tape(y, p["tape"])
+        if p.get("chorus"):
+            y = chorus(y, mix=p["chorus"], seed=sum(map(ord, name)) % 7)
+        if p.get("sc"):
+            key = (p["sc"], p.get("rel", 0.14))
+            if key not in sc_cache:
+                sc_cache[key] = sidechain_env(kicks, n, p["sc"], release=p.get("rel", 0.14), hold=0.006)
+            y = y * sc_cache[key][:, None]
+        if p.get("ld"):
+            y = y * db(-p["ld"] * duck_key)[:, None]
+        dry += y
+        stems[name] = y
+        for s in sends:
+            if p.get(s) is not None:
+                sends[s] += y * db(p[s])
+    wet = np.zeros((n, 2))
+    for s in ("plate", "hall", "room"):
+        if np.any(sends[s]):
+            wet += convolve_st(sends[s], IR[s])
+    if np.any(sends["dly"]):
+        wet += pingpong(sends["dly"], delay_s, fb=0.38, lp=4200, hp=350) * 0.9
+    wet = butter(wet, "high", 250, order=2)
+    wet *= sidechain_env(kicks, n, 4.0, release=0.2)[:, None]
+    # ---------------------------------------------------------------- the interruption (B)
+    gate = np.ones(n)
+    for a, b in song.mutes:
+        i0, i1 = int(round(a * SR)), int(round(b * SR))
+        e = int(0.002 * SR)
+        gate[i0:i1] = 0.0
+        gate[i0 - e:i0] = np.cos(np.linspace(0, np.pi / 2, e)) ** 2
+        gate[i1:i1 + e] = np.sin(np.linspace(0, np.pi / 2, e)) ** 2
+    if song.mutes:
+        dry *= gate[:, None]
+        wet *= gate[:, None]
+        for k in music:
+            stems[k] = stems[k] * gate[:, None]
+    stems = {k: _fold(v) for k, v in stems.items()}
+    stems["fx_music"] = _fold(wet)
+    stems["fx_voice"] = _fold(vwet)
+    out = _fold(dry + wet + vdry + vwet)
+    return out, stems

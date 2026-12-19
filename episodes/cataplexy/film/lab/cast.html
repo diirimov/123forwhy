@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script>
+<script src="../src/rig.js"></script><script src="../src/props.js"></script><script src="../src/fx.js"></script><script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script>
+<script src="../src/mg_cast.js"></script>
+<script>
+window.ready=Promise.resolve();
+window.renderFrame=function(t){const c=document.getElementById('c'),x=c.getContext('2d');
+ x.fillStyle=lg(x,0,0,0,H,[[0,'#2a1a30'],[1,'#120a10']]);x.fillRect(0,0,W,H);
+ const Lt={ x: -0.6, warm: '#ffc27a', rim: '#ffd8a0', k: 1, cool: '#0b1230' };
+ const row=(list,y,s)=>list.forEach((ch,i)=>{const P0=persona(i+3,{moveset:'possess'}); const pose=tt=>{const p=dancer(tt,P0,{x:130+i*(820/(list.length-1)),y,s,light:Lt,move:['wings','stamp','possessed','clap','tremble'][i%5]});return p;}; x.fillStyle='rgba(0,0,0,0.4)';ellipse(x,130+i*(820/(list.length-1)),y,80*s*2,14);x.fill(); fig(x,ch,pose,t);});
+ row([MGC.queen,MGC.king,MGC.rasoa,MGC.elder,MGC.missionary],880,0.95);
+ row([mg(1),mg(2),mg(3),mg(4),mg(5),mg(6)],1500,0.82);
+ row([MGC.officer,MGC.trader,MUS.sodina,MUS.valiha,MGC.elder2,MGC.minister],1900,0.7);
+};
+</script></body></html>
