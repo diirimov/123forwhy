@@ -182,12 +182,13 @@ function s3bNoahFig(ctx, C, t, ex, Lt, o = {}) {
 // palm out, the hand beside his shoulder) -> held in the air -> into his hair (elbow out, fingers into the fringe from
 // the side, the wrist clear of the head) -> the back of his head (behind it) -> down
 const S3B_ARM = {   // [wrist x, y, elbow x, y, handRot, roll, pose k (0 hang .. 1 wave .. 2 stroke)] relative to the socket
-    hang: [-14, 905, -40, 480, 0.0, 1.5, 0],
+    hang: [-14, 905, -40, 480, -Math.PI - 0.08, 1.5, 0],   // the fingers down (rot 0 points them up); -pi, so the rise turns the hand out and up
     chest: [-230, 520, -60, 500, -0.55, 1.9, 0.45],
     wave: [-150, 20, -64, 455, -0.08, Math.PI - 0.35, 1],
     hold: [-140, 60, -60, 470, -0.02, Math.PI - 0.5, 1],
     hair: [-60, -470, -400, -110, 0.95, 0.35, 2],
     back: [84, -350, -320, -250, 1.38, 0.2, 2],
+    drop: [-280, 260, -160, 480, 4.08, 1.35, 0.3],   // on the way down: the elbow drops first, the hand passes outside the shoulder, the fingers down (4.08 = -2.2 + 2pi: they turn down, never up)
 };
 function s3bArmPose(key) { return S3B_ARM[key].slice(); }
 function s3bArmMix(A, B, k) { return A.map((v, i) => lerp(v, B[i], k)); }
@@ -210,7 +211,8 @@ function s3bArmAt(t) {
     else if (t < 20.45) { v = s3bArmPose('hair'); v[1] += 14 * Math.sin((t - 20.3) * 30); }
     else if (t < 20.72) v = s3bArmMix(A.hair, A.back, easeInOut((t - 20.45) / 0.27, 2));
     else if (t < 21.25) { v = s3bArmPose('back'); const r = Math.sin((t - 20.72) * TAU / 0.21); v[0] += 10 * r; v[1] += 18 * r; v[4] += 0.06 * r; }
-    else v = s3bArmMix(A.back, A.hang, easeInOut(clamp((t - 21.25) / 0.28), 2));
+    else if (t < 21.4) v = s3bArmMix(A.back, A.drop, easeInOut((t - 21.25) / 0.15, 2));   // the hand leaves the head outside the shoulder,
+    else { const H = A.hang.slice(); H[4] += TAU; v = s3bArmMix(A.drop, H, easeInOut(clamp((t - 21.4) / 0.2), 2)); }   // then hangs
     return v;
 }
 // his face through b3-b5: hope (a lopsided smile, brows up) -> the boy passes -> the smile dies -> the cringe -> down
@@ -238,7 +240,8 @@ function s3bEthanFig(ctx, C, t, Lt, o = {}) {
     const e = Object.assign(saLife(P.seed, t, {}), { smile: 0.65 + 0.25 * op, cheek: 0.4 + 0.3 * op, squint: 0.15 + 0.3 * op, jaw: 0.1 * sp + 0.08 * op * (1 - hgE), shut: hgE > 0.5 ? 1 : 0, browUp: 0.3, lookX: 0.05, lookY: 0.0,
         pitch: -0.02 + 0.05 * sp * Math.sin(TAU * ph * 2) + 0.08 * hgE, roll: 0.2 * hgE + 0.05 * sw, yaw: 0.18 * hgE - 0.06 * sw, bodyYaw: 0.2 * sw, lean: 0.18 * sp + 0.25 * hgE, breath: 0.6 * sp }, shutE ? { blink: 1 } : {}, o.ex || {});
     const arms = (hp, s) => {
-        const pump = sd => { const k = sd * sw; return { w: [hp[0] + sd * (240 - 70 * k) * s, hp[1] + (740 - 270 * k) * s], elbow: [hp[0] + sd * (370 + 40 * k) * s, hp[1] + (900 + 130 * k) * s], hand: { pose: 'fist', roll: 0.6 }, handRot: sd * (0.3 + 0.4 * k) }; };
+        const pump = sd => { const k = sd * sw, wx = sd * (250 - 35 * k), wy = 790 - 150 * k, ex = sd * (395 + 20 * k), ey = 905 + 55 * k;   // forearms angled in across the belly, the fist along them
+            return { w: [hp[0] + wx * s, hp[1] + wy * s], elbow: [hp[0] + ex * s, hp[1] + ey * s], hand: { pose: 'fist', roll: 0.2 }, handRot: Math.atan2(wy - ey, wx - ex) + Math.PI / 2 + 0.25 * sd }; };
         const open = sd => ({ w: [hp[0] + sd * 470 * s, hp[1] + 600 * s], elbow: [hp[0] + sd * 420 * s, hp[1] + 820 * s], hand: { pose: 'open', roll: 1.2 }, handRot: sd * 1.1 });
         const hold = sd => ({ w: [hp[0] + sd * 330 * s, hp[1] + 760 * s], elbow: [hp[0] + sd * 400 * s, hp[1] + 820 * s], hand: { pose: 'relaxed', roll: 1.3 }, handRot: sd * 1.4 });
         const mixA = (A, B, k) => ({ w: [lerp(A.w[0], B.w[0], k), lerp(A.w[1], B.w[1], k)], elbow: [lerp(A.elbow[0], B.elbow[0], k), lerp(A.elbow[1], B.elbow[1], k)], hand: k < 0.5 ? A.hand : B.hand, handRot: lerp(A.handRot, B.handRot, k), noHand: k > 0.6 && B.noHand });
@@ -351,7 +354,7 @@ shot(20.435, 21.739, (ctx, lt, t) => {
     const ex = s3bNoahEx(t);
     // the turn away: head first (21.38), then the body; the first step on the kick 21.739 (b6)
     const tn = easeInOut(clamp((t - 21.38) / 0.3), 2);
-    ex.yaw = (ex.yaw || 0) - 0.38 * tn; ex.bodyYaw = (ex.bodyYaw || 0) - 0.25 * clamp((t - 21.5) / 0.25);
+    ex.yaw = (ex.yaw || 0) - 0.12 * tn; ex.bodyYaw = (ex.bodyYaw || 0) - 0.16 * easeInOut(clamp((t - 21.48) / 0.26), 2);   // only the start of the turn (the eyes lead; this close the rig's 3/4 head distorts): the cut to b6 completes it
     s3bNoahFig(ctx, C, t, ex, Lt, { wk: 0, X: go[0], Z: go[1], hd: Math.PI + 0.1, armL: (hp, s, e, sk) => s3bArmSpec(s3bArmAt(t), sk, s, Lt), grip: { sq: 0.7 + 0.2 * (1 - hit) * clamp((t - 20.44) / 0.1), tremor: 0.8 } });
     saKeyWash(ctx, Math.PI, 0.3, '#ffe8c8', '#1c2030');
     saTunnel(ctx, 0.45 + 0.2 * hit, { cx: 520, cy: 640, r: 620, blur: 10 });
@@ -418,6 +421,14 @@ function s3bDoorway(ctx, C, t) {
     const f0 = saP(C, x, 0, za), f1 = saP(C, x + 0.9, 0, (za + zb) / 2), f2 = saP(C, x, 0, zb);
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = 'rgba(255,236,200,0.18)'; ctx.beginPath(); ctx.moveTo(f0[0], f0[1]); ctx.lineTo(f1[0], f1[1]); ctx.lineTo(f2[0], f2[1]); ctx.closePath(); ctx.fill(); ctx.restore();
 }
+// loose walking arms for a figure coming toward us: nearly straight, the elbows soft and close, the hands relaxed by
+// the thighs (the thumb side to the lens), a small swing against the stride (k = -1..1)
+function s3bLooseArms(k) {
+    return (hp, s) => { const arm = sd => { const q = sd * k, wx = sd * (290 + 8 * q), wy = 1330 - 25 * Math.abs(q) - 20 * q, ex = sd * 325, ey = 880;
+        return { w: [hp[0] + wx * s, hp[1] + wy * s], elbow: [hp[0] + ex * s, hp[1] + ey * s], hand: { pose: cv2PoseMix('relaxed', 'drape', 0.6), roll: 1.35 }, handRot: Math.atan2(wy - ey, wx - ex) + Math.PI / 2 + 0.16 * sd }; };
+        return { L: arm(-1), R: arm(1) }; };
+}
+
 // ---------------------------------------------------------------- b6 (21.739-22.609): OBJECTIVE. High and wide behind
 // him, natural colour, deep focus: nobody noticed. The pair by the door talk on, the boy at the lockers packs his bag,
 // the boy at the window scrolls, Maya and Ethan walk off talking; he slips through the door of B10 (gone by 22.55)
@@ -429,7 +440,7 @@ shot(21.739, 22.6087, (ctx, lt, t) => {
     const L = s3bAhead(t, { subj: 0, maya: false, a7: false });
     const mZ = s3bOffZ(t, S3B_MAYA.Z), eZ = s3bOffZ(t, S3B_EHUG.Z + 0.25);
     L.push({ P: S3B_CAST.maya, X: S3B_MAYA.X, Z: mZ, hd: 0.15, life: { listen: 1 }, arms: SA_ARMS.phone(), phone: '#f2d6c8', walk: { dir: 1, v: S3B_OFF.v, t0: S3B_OFF.t0, z0: S3B_MAYA.Z, ref: S3B_OFF.t0 }, ex: (tt, life) => ({ smile: 0.6, cheek: 0.35, lookX: -0.5, lookY: 0.1, pitch: 0.05 }) });
-    L.push({ P: S3B_CAST.ethan, X: 0.5, Z: eZ, hd: -0.15, life: { talk: 1 }, arms: SA_ARMS.hang(0.15 * Math.sin(Math.PI * (t - S3B_OFF.t0) / BM.beat)), walk: { dir: 1, v: S3B_OFF.v, t0: S3B_OFF.t0 + BM.beat, z0: S3B_EHUG.Z + 0.25, ref: S3B_OFF.t0 }, ex: (tt, life) => ({ smile: 0.5, lookX: 0.5, pitch: 0.02 }) });
+    L.push({ P: S3B_CAST.ethan, X: 0.5, Z: eZ, hd: -0.15, life: { talk: 1 }, arms: s3bLooseArms(Math.sin(Math.PI * (t - S3B_OFF.t0) / BM.beat)), walk: { dir: 1, v: S3B_OFF.v, t0: S3B_OFF.t0 + BM.beat, z0: S3B_EHUG.Z + 0.25, ref: S3B_OFF.t0 }, ex: (tt, life) => ({ smile: 0.5, lookX: 0.5, pitch: 0.02 }) });
     saBlurLayer(ctx, 's3b6', 0.6, x => {
         saCorridor(x, C, t, {}); s3bDoorway(x, C, t); sa2cSunPools(x, C, t, 1.15); sa2cFalloff(x, C, 0.8); sa2cBeams(x, C, t, 0.8);
         // depth order: people further than him, him, the nearer ones
