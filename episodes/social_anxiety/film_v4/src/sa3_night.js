@@ -398,11 +398,12 @@ shot(S3E_T.n1, S3E_T.n2, (ctx, lt, t) => {
 // on his face: the phone's light from under his chin, his eyes scanning the screen (saccades on the 16ths), the thumb
 // flicks (the phone nudges), the brows knit on the thought; a swallow; the frame turns slowly (the thoughts spin)
 shot(S3E_T.n2, S3E_T.m1, (ctx, lt, t) => {
-    const C = s3eTopCam(lerp(0.95, 0.88, s3eSm(t, S3E_T.n2, S3E_T.m1, 1.4)), -0.15, 2000);
+    // V4 QC: part of the move is linear (the eases ran out 48.07-48.25 and the frame held)
+    const v2 = clamp((t - S3E_T.n2) / (S3E_T.m1 - S3E_T.n2)), C = s3eTopCam(lerp(0.95, 0.88, 0.8 * s3eSm(t, S3E_T.n2, S3E_T.m1, 1.4) + 0.2 * v2), -0.15, 2000);
     const sc = [46.96, 47.07, 47.18, 47.28, 47.39, 47.5, 47.61, 47.72, 47.83, 47.93, 48.04, 48.15].map((x, i) => [x, 0.08 * Math.sin(i * 2.3), 1.0 + 0.25 * ((i * 7) % 3) / 2]);
     const g = saGaze(t, [[46.9, 0, 1.2]].concat(sc)), sw = saSwallow(t, 47.95), knit = s3eSm(t, 47.3, 47.7);
     const ex = { still: true, browIn: 0.35 + 0.35 * knit, browUp: 0.2 + 0.15 * knit, press: 0.15 + 0.3 * knit + sw.press, neck: sw.neck, lookX: g[0], lookY: Math.min(g[1], 0.6), open: 0.82 - 0.2 * clamp(g[1] / 2), pitch: 0.16 + sw.pitch, breath: saBreath(t, 0.5), blink: saBlink(t, [47.22, 48.08]), frown: 0.2 * knit };
-    ctx.save(); s3eRoll(ctx, lerp(-0.035, 0.03, s3eSm(t, S3E_T.n2, S3E_T.m1, 1.2)));
+    ctx.save(); s3eRoll(ctx, lerp(-0.035, 0.03, 0.8 * s3eSm(t, S3E_T.n2, S3E_T.m1, 1.2) + 0.2 * v2));
     const nud = 6 * Math.exp(-((t - 47.39) % 0.43) / 0.08);
     s3eRoom(ctx, C, t, { ex, glow: 0.95 + 0.05 * Math.sin(t * 6.1), hold: s3eHold({ pu: 0, pv: 385 + nud * 0.3, fore: 0.7, rot: 0.03 }) }, { grade: S3E_TOPGRADE });
     ctx.restore();
@@ -714,8 +715,8 @@ shot(S3E_T.n8, S3E_T.n9, (ctx, lt, t) => {
 // phone face down onto his chest; at 55.217 (the STOP) its light dies; the dark, the moon on his face, his eyes open
 // at the ceiling: a blink, a breath, the heart (55.27)
 shot(S3E_T.n9, S3E_T.reveal, (ctx, lt, t) => {
-    const C = s3eTopCam(lerp(1.05, 1.0, s3eSm(t, S3E_T.n9, S3E_T.reveal, 1.4)), -0.2, 1750), dn = easeInOut(clamp((t - 55.0) / 0.21), 2), off = t >= S3E_T.stop ? 0 : 1, hb = saHeart(t);
-    const ex = { still: true, browIn: 0.3, browUp: 0.4, press: 0.2, open: 1.0, lookX: 0.02 * Math.sin(t * 3), lookY: lerp(0.9, 0.05, easeInOut(clamp((t - 55.15) / 0.2), 2)), pitch: lerp(0.14, 0.02, dn), breath: saBreath(t, 0.6), blink: saBlink(t, [55.36]), neck: 0.15 * hb };
+    const v9 = clamp((t - S3E_T.n9) / (S3E_T.reveal - S3E_T.n9)), C = s3eTopCam(lerp(1.05, 1.0, 0.8 * s3eSm(t, S3E_T.n9, S3E_T.reveal, 1.4) + 0.2 * v9), -0.2, 1750), dn = easeInOut(clamp((t - 55.0) / 0.21), 2), off = t >= S3E_T.stop ? 0 : 1, hb = saHeart(t);
+    const ex = { still: true, browIn: 0.3, browUp: 0.4, press: 0.2, open: 1.0, lookX: 0.02 * Math.sin(t * 3) + 0.14 * s3eSm(t, 55.47, 55.55), lookY: lerp(0.9, 0.05, easeInOut(clamp((t - 55.15) / 0.2), 2)), pitch: lerp(0.14, 0.02, dn), breath: saBreath(t, 0.6), blink: saBlink(t, [55.36]), neck: 0.15 * hb };
     ctx.save(); ctx.translate(540, 900); ctx.scale(1 + 0.012 * hb, 1 + 0.012 * hb); ctx.translate(-540, -900); s3eRoll(ctx, -0.02);
     s3eRoom(ctx, C, t, { ex, glow: off * (1 - 0.6 * dn), hold: s3eHold({ pu: lerp(0, -10, dn), pv: lerp(390, 610, dn), fore: lerp(0.7, 1.0, dn), rot: lerp(0.03, 0.18, dn), ps: 1.2 }), moonLit: { k: 0.4 * (1 - off * (1 - dn)), r: 400, v: -10 } }, { grade: off ? S3E_TOPGRADE : S3E_DARKGRADE });
     ctx.restore();
@@ -724,14 +725,16 @@ shot(S3E_T.n9, S3E_T.reveal, (ctx, lt, t) => {
 // ---------------------------------------------------------------- E1 (57.391-59.130): the wide from the foot again,
 // 4:12, the first grey at the window; awake, the phone face down under his hand. On the 58.696 stutter the night
 // skips forward in 8 jumps: the clock runs to 7:38, the grey turns to morning sun, his eyes finally close
-function s3eE1Cam(t) { const u = s3eSm(t, S3E_T.e1, S3E_T.stut, 1.3); return s3eCamLook([lerp(-1.1, -1.12, u), lerp(1.8, 1.74, u), lerp(2.84, 2.95, u)], [-1.14, 0.84, 3.9], lerp(1240, 1290, u), { cy: 900 }); }
+// V4 QC: 57.42-57.77 and 58.20-58.68 read as held pictures: part of the camera move is linear, and he is restless
+function s3eE1Cam(t) { const u = 0.75 * s3eSm(t, S3E_T.e1, S3E_T.stut, 1.3) + 0.25 * clamp((t - S3E_T.e1) / (S3E_T.stut - S3E_T.e1)); return s3eCamLook([lerp(-1.1, -1.12, u), lerp(1.8, 1.74, u), lerp(2.84, 2.95, u)], [-1.14, 0.84, 3.9], lerp(1240, 1290, u), { cy: 900 }); }
 shot(S3E_T.e1, S3E_T.e2, (ctx, lt, t) => {
     const k = t >= S3E_T.stut ? Math.min(8, Math.floor((t - S3E_T.stut) / 0.05435) + 1) : 0, day = k / 8, C = s3eE1Cam(t);
     const asleep = k >= 4, buzz = k >= 7 ? Math.sin(t * 140) * 1.5 : 0;
+    const turn = Math.sin(Math.PI * clamp((t - 57.43) / 0.8)), sigh = Math.sin(Math.PI * clamp((t - 57.98) / 0.62)), heavy = Math.sin(Math.PI * clamp((t - 58.2) / 0.46)), hs = k ? 0 : 1;
     const ex = asleep ? { still: true, blink: 1, shut: 1, browIn: 0.1, press: 0.05, roll: 0.06 * clamp((k - 4) / 3), yaw: 0.08 * clamp((k - 4) / 3), pitch: 0.02, breath: saBreath(t, 0.35) }
-        : { still: true, browIn: 0.35, browUp: 0.35, press: 0.2, open: 0.9 - 0.12 * k, lookX: 0.03 * Math.sin(t * 0.7), lookY: -0.1, pitch: 0.04, breath: saBreath(t, 0.5), blink: saBlink(t, [57.9, 58.45]) };
+        : { still: true, browIn: 0.35 + 0.08 * sigh, browUp: 0.35, press: 0.2 + 0.1 * sigh, open: 0.9 - 0.12 * k - 0.28 * heavy * hs, yaw: 0.17 * turn * hs, lookX: 0.03 * Math.sin(t * 0.7) + 0.35 * turn * hs, lookY: -0.1, pitch: 0.04, shoulders: -0.1 * sigh * hs, breath: saBreath(t, 0.5) + (0.35 * Math.sin(Math.PI * clamp((t - 57.8) / 0.22)) - 0.55 * sigh) * hs, blink: saBlink(t, [57.9, 58.45]) };
     ctx.save(); ctx.translate(540, 900); ctx.scale(1 + 0.015 * k, 1 + 0.015 * k); ctx.translate(-540 + buzz * 0.3, -900);
-    s3eRoom(ctx, C, t, { ex, glow: 0, hold: s3eHold({ pu: -10 + buzz, pv: 600, fore: 1.0, rot: 0.18, ps: 1.2 }), moonLit: { k: 0.38 * (1 - day), tint: '#9aa4c8' } },
+    s3eRoom(ctx, C, t, { ex, glow: 0, hold: s3eHold({ pu: -10 + buzz + 5 * turn * hs, pv: 600 + 8 * sigh * hs, fore: 1.0, rot: 0.18 + 0.03 * sigh * hs, ps: 1.2 }), moonLit: { k: 0.38 * (1 - day), tint: '#9aa4c8' } },
         { night: 1 - 0.97 * day, dawn: 0.32 + 0.68 * day, moon: 0.8 * (1 - day), clock: 1 - 0.3 * day, winA: 1 - day * day });
     ctx.restore();
     if (k >= 7) { const p = 0.5 + 0.5 * Math.sin(t * 40); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,236,200,${0.05 * p})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
