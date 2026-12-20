@@ -384,8 +384,8 @@ function sa2DoorAct(t) {
 }
 shot(0, 0.8696, (ctx, lt, t) => {
     const A = sa2DoorAct(t), M = sa2HandModel(A);
-    // the camera: a slow creep in, a breath (rise 0.1-0.33, held, out after the press), the latch's knock at 0.765
-    const z = 1.0 + 0.05 * easeInOut(clamp(t / 0.87), 2), br = -5 * easeInOut(clamp((t - 0.08) / 0.25), 2) + 6 * easeInOut(clamp((t - 0.66) / 0.2), 2), dr = saDrift(t, 7, 3);
+    // the camera: a slow creep in (V3: already moving on frame 0), a breath (rise 0.1-0.33, held, out after the press), the latch's knock at 0.765
+    const z = 1.0 + 0.05 * (0.35 * clamp(t / 0.87) + 0.65 * easeInOut(clamp(t / 0.87), 2)), br = -5 * easeInOut(clamp((t - 0.08) / 0.25), 2) + 6 * easeInOut(clamp((t - 0.66) / 0.2), 2), dr = saDrift(t, 7, 3);
     ctx.save(); ctx.translate(W / 2, H * 0.55); ctx.scale(z, z); ctx.rotate(-0.01 + 0.004 * Math.sin(t * 1.3)); ctx.translate(-W / 2 + dr.x, -H * 0.55 + dr.y + br + 5 * A.clunk);
     ctx.drawImage(sa2DoorBack(), 0, 0);
     sa2CastShadow(ctx, M, A);
@@ -458,13 +458,13 @@ shot(3.0435, 3.4783, (ctx, lt, t) => {
 // keeps its size and the back rows and walls loom forward (a dolly-out / zoom-in); a slow dutch tilt. Every face
 // stays on him; each stare hardens on its own clock (no two together): brows lower, heads tip, some lean in.
 function sa2Cam4(t) {
-    const u = easeInOut(clamp((t - 3.4783) / 1.74), 2.2), T = [0.05, 1.12, 4.0];
+    const k = clamp((t - 3.4783) / 1.74), u = 0.82 * easeInOut(k, 2.2) + 0.18 * k, T = [0.05, 1.12, 4.0];   // V3: still drifting into the cut
     const pos = svM([2.6, 1.6, 0.25], [3.95, 1.66, -1.7], u), sc = lerp(520, 600, u);
     return sa2LookCam(svA(pos, [0.005 * Math.sin(t * 1.3), 0.004 * Math.sin(t * 1.7), 0]), T, sc * svL(svS(T, pos)), 0, { cy: 1010 });
 }
 function sa2Hard4(S, t) { const j = hash(S.seed * 3.7 + 11), d0 = 3.42 + 0.55 * j; return easeInOut(clamp((t - d0) / (0.9 + 0.5 * hash(S.seed + 2))), 2); }
 shot(3.4783, 5.2174, (ctx, lt, t) => {
-    const C = sa2Cam4(t), Lt = LT_SA_SCHOOL, u = easeInOut(clamp(lt / 1.74), 2);
+    const C = sa2Cam4(t), Lt = LT_SA_SCHOOL, u = 0.82 * easeInOut(clamp(lt / 1.74), 2) + 0.18 * clamp(lt / 1.74);
     ctx.save(); sa2Pump(ctx, t, 0.008, 540, 1000);
     ctx.translate(540, 1000); ctx.rotate(-0.04 * u); ctx.translate(-540, -1000);
     // depth of field: focus between the middle rows, pulled a little toward the back as they loom; people stay

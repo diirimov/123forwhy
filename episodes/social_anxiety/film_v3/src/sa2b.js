@@ -711,21 +711,23 @@ function s3aMix(A, B, k) {
         cuffOver: lerp(A.cuffOver ?? 24, B.cuffOver ?? 24, k), sh: lerp(A.sh || 0, B.sh || 0, k) };
 }
 // the free (keyed) paths of each arm, in face units from the eye point: [t, wx, wy, ex, ey, handRot, roll, soft->stroke, ->fist]
-const S3A_RFREE = [s3aKs(8.50, 142, 730, 280, 936, -0.2, 0.3, 0, 0), s3aK(8.56, 190, 668, 318, 908, -0.05, 0.6, 0, 0), s3aK(8.62, 280, 540, 410, 800, 0.02, 0.78, 0, 0), s3aK(8.70, 352, 380, 482, 660, -0.14, 0.82, 0.2, 0),
-    s3aK(8.78, 360, 150, 520, 450, -0.5, 0.75, 0.6, 0), s3aK(8.83, 300, 0, 496, 320, -0.85, 0.66, 0.9, 0), s3aK(8.86, 262, -85, 476, 250, -1.05, 0.6, 1, 0), s3aK(9.06, 232, -145, 476, 250, -1.2, 0.6, 1, 0), s3aKs(9.13, 228, -150, 478, 252, -1.22, 0.6, 1, 0),
-    s3aK(9.20, 300, -40, 490, 340, -0.9, 0.7, 0.6, 0), s3aK(9.28, 390, 200, 470, 560, -0.35, 0.85, 0.2, 0), s3aK(9.36, 440, 560, 400, 800, 0.35, 1.05, 0, 0), s3aK(9.44, 410, 900, 330, 910, 2.0, 1.25, 0, 0),
+const S3A_RFREE = [s3aKs(8.50, 142, 730, 280, 936, -0.2, 0.3, 0, 0), s3aK(8.56, 190, 668, 318, 908, -0.05, 0.6, 0, 0), s3aK(8.62, 280, 540, 410, 800, 0.02, 0.95, 0, 0), s3aK(8.70, 352, 380, 482, 660, -0.14, 1.1, 0.15, 0),
+    s3aK(8.78, 360, 150, 520, 450, -0.5, 1.0, 0.5, 0), s3aK(8.83, 300, 0, 496, 320, -0.85, 0.72, 0.9, 0), s3aK(8.86, 262, -85, 476, 250, -1.05, 0.6, 1, 0), s3aK(9.06, 232, -145, 476, 250, -1.2, 0.6, 1, 0), s3aKs(9.13, 228, -150, 478, 252, -1.22, 0.6, 1, 0),
+    s3aK(9.20, 300, -40, 490, 340, -0.9, 0.85, 0.6, 0), s3aK(9.28, 390, 200, 470, 560, -0.35, 1.1, 0.2, 0), s3aK(9.36, 440, 560, 400, 800, 0.35, 1.05, 0, 0), s3aK(9.44, 410, 900, 330, 910, 2.0, 1.25, 0, 0),
     s3aK(9.54, 330, 1300, 296, 960, 2.75, 1.33, 0, 0), s3aK(9.64, 306, 1442, 290, 966, 3.3, 1.35, 0, 0), s3aK(9.78, 296, 1424, 290, 965, 3.08, 1.35, 0, 0), s3aKs(9.95, 300, 1430, 290, 965, 3.14, 1.35, 0, 0),
     s3aKs(10.86, 300, 1430, 290, 965, 3.14, 1.35, 0, 0), s3aK(10.95, 322, 1220, 310, 960, 3.53, 1.3, 0, 0.2), s3aK(11.03, 250, 900, 304, 954, 4.98, 1.15, 0, 0.6), s3aKs(11.12, 173, 700, 300, 950, 5.94, 1.0, 0, 0.9)];
 const S3A_LFREE = [s3aKs(8.50, -142, 740, -276, 930, 0.2, 0.3, 0, 0), s3aK(8.56, -196, 850, -292, 955, 1.3, 1.15, 0, 0), s3aK(8.66, -262, 1150, -294, 962, 2.6, 1.32, 0, 0),
     s3aK(8.78, -304, 1446, -290, 966, 3.3, 1.35, 0, 0), s3aK(8.90, -293, 1422, -290, 965, 3.06, 1.36, 0, 0), s3aKs(9.03, -300, 1430, -290, 965, 3.14, 1.35, 0, 0),
     s3aKs(10.90, -300, 1430, -290, 965, 3.14, 1.35, 0, 0), s3aK(10.99, -322, 1220, -310, 960, 2.75, 1.3, 0, 0.2), s3aK(11.07, -246, 892, -300, 950, 1.3, 1.15, 0, 0.6), s3aKs(11.16, -167, 692, -296, 946, 0.34, 1.0, 0, 0.9)];
 // a soft, closed hand for the free paths: the fingers together and a little curled, the thumb in (no fan, no "V")
-const S3A_SOFT = { f: [0.24, 0.28, 0.34, 0.4], sp: 0.02, th: { abd: 0.26, opp: 0.3, flex: 0.28 } };
+const S3A_SOFT = { f: [0.24, 0.26, 0.28, 0.31], sp: 0.0, th: { abd: 0.06, opp: 0.42, flex: 0.4 } };
+// fingers together and soft on the hair (the stock 'stroke' spreads them into a fan beside his eye)
+const S3A_STROKE = { f: [0.13, 0.14, 0.16, 0.19], sp: 0.02, th: { abd: 0.12, opp: 0.3, flex: 0.36 } };   // the thumb tucked in, not at his eye
 function s3aFree(K, t, hp, s, sd, P) {
     const v = s3aSpl(t, K), F = (x, y) => [hp[0] + x * s, hp[1] + y * s];
     // hanging: a slow pendulum sway, never quite still
     const hang = clamp((v[1] - 1200) / 230), sw = hang * (5 * Math.sin(t * 1.27 + sd * 1.7) + 2.5 * Math.sin(t * 2.3 + sd));
-    const relx = S3A_SOFT, str = CV2_POSES.stroke, fist = cv2PoseMix('hold', 'fist', 0.9);
+    const relx = S3A_SOFT, str = S3A_STROKE, fist = cv2PoseMix('hold', 'fist', 0.9);
     return { w: F(v[0] + sw, v[1]), elbow: F(v[2] + 0.4 * sw, v[3]), handRot: v[4] + 0.02 * sw, hand: { pose: cv2PoseMix(cv2PoseMix(relx, str, clamp(v[6])), fist, clamp(v[7] / 0.9)), roll: v[5], size: lerp(1.08, 0.84, clamp((v[7] - 0.5) / 0.4)) }, cuffOver: 24, sh: 0 };
 }
 const S3A_FACE = [   // [t, smile, asym, browIn, browUp, press, shoulders, hunch, roll, yaw, pitch, frown]
