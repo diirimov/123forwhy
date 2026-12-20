@@ -133,7 +133,7 @@ function saDeskThings(ctx, C, X, Zd, kind, t, seed) {
     ctx.strokeStyle = 'rgba(80,110,160,0.35)'; ctx.lineWidth = 1; for (let k = 0; k < 6; k++) { const z = nz - 0.1 + k * 0.04; if (saPath(ctx, C, [[nx - 0.18, h + 0.001, z], [nx + 0.18, h + 0.001, z], [nx + 0.18, h + 0.001, z + 0.002], [nx - 0.18, h + 0.001, z + 0.002]])) ctx.stroke(); }
     if (saPath(ctx, C, [[nx - 0.002, h + 0.001, nz - 0.13], [nx + 0.002, h + 0.001, nz - 0.13], [nx + 0.002, h + 0.001, nz + 0.13], [nx - 0.002, h + 0.001, nz + 0.13]])) { ctx.fillStyle = 'rgba(100,90,80,0.4)'; ctx.fill(); }
     if (kind === 0) saBox(ctx, C, X + 0.2, X + 0.3, h, h + 0.05, Zd - 0.12, Zd + 0.05, { top: '#3a6aa8', front: '#2a5088', side: '#1e3a66' });
-    if (kind === 1) { const p = saP(C, X - 0.25, h, Zd - 0.05), s = C.f / p[2]; ctx.fillStyle = lg(ctx, p[0] - 0.035 * s, 0, p[0] + 0.035 * s, 0, [[0, '#7ab0c8'], [0.4, '#d8f0f8'], [1, '#5a8aa0']]); ctx.beginPath(); ctx.roundRect(p[0] - 0.035 * s, p[1] - 0.22 * s, 0.07 * s, 0.22 * s, 0.015 * s); ctx.fill(); ctx.fillStyle = '#2a3a4a'; ctx.fillRect(p[0] - 0.03 * s, p[1] - 0.25 * s, 0.06 * s, 0.035 * s); }
+    if (kind === 1 && saP(C, X - 0.25, h, Zd - 0.05)[2] > 0.15) { const p = saP(C, X - 0.25, h, Zd - 0.05), s = C.f / p[2]; ctx.fillStyle = lg(ctx, p[0] - 0.035 * s, 0, p[0] + 0.035 * s, 0, [[0, '#7ab0c8'], [0.4, '#d8f0f8'], [1, '#5a8aa0']]); ctx.beginPath(); ctx.roundRect(p[0] - 0.035 * s, p[1] - 0.22 * s, 0.07 * s, 0.22 * s, 0.015 * s); ctx.fill(); ctx.fillStyle = '#2a3a4a'; ctx.fillRect(p[0] - 0.03 * s, p[1] - 0.25 * s, 0.06 * s, 0.035 * s); }
     if (kind === 2) saBox(ctx, C, X - 0.3, X - 0.14, h, h + 0.035, Zd - 0.1, Zd + 0.12, { top: '#c84a3a', front: '#a03a2c', side: '#80301e' });   // a textbook
 }
 function saChair(ctx, C, X, Zs) {
@@ -375,6 +375,19 @@ function sa2Busy(S, a, t) {
             B.props.page = { th, nx, nz, sd };
             B.arms = [{ sd, w: svA(ex2, [sd * 0.03 * Math.cos(th), -0.035, 0.04]), e: [X + sd * 0.26, h + 0.03, Zd + 0.2], pose: { f: [0.25, 0.3, 0.4, 0.5], sp: 0.05, th: { abd: 0.3, opp: 0.6, flex: 0.4 } }, roll: -0.6 * sd + 0.8 * Math.sin(th) * -sd, pitch: lerp(1.0, 0.2, Math.sin(th)) },
                 Object.assign(restHand(-sd, 0.0, 0.13), { pose: 'flat', pitch: 1.12, w: [nx - sd * 0.12, h + 0.02, nz] })];
+            break; }
+        case 'raise': {   // (V3) a hand up to answer from V.ra; called on, it sinks at V.rb; she answers from V.say
+            const sd = -1, up = easeOut(clamp((a - V.ra) / 0.28), 2) * (1 - easeInOut(clamp((a - V.rb) / 0.42), 2)), say = clamp((a - V.say) / 0.75), talking = say > 0 && say < 1, arc = Math.sin(Math.PI * up);
+            B.look = V.look || [-1.6, 1.5, 1.0]; B.hk = 0.85; B.hp = 0.6; B.off = [0, 0.015 * up, -0.03 - 0.02 * up];
+            B.ex = { browUp: 0.2 + 0.2 * up, smile: 0.22 + 0.18 * smooth(clamp((a - V.say - 0.7) / 0.3)), talk: talking ? 0.5 : 0, jaw: talking ? 0.24 * Math.max(0, Math.sin(a * 12.5 + ph)) : 0, roll: -0.05 * up };
+            const wd = [X + sd * 0.12, h + 0.03, Zd + 0.06], wu = [X + sd * 0.14 + 0.01 * Math.sin(a * 2.4), 1.6 + 0.01 * Math.sin(a * 3.1), Zs - 0.04];
+            // on the way up and down the hand swings out to the side and forward, never across her face
+            B.arms = [{ sd, w: svA(svM(wd, wu, up), [sd * 0.16 * arc, 0, -0.08 * arc]), e: svA(svM([X + sd * 0.25, h + 0.03, Zd + 0.2], [X + sd * 0.27, 1.3, Zs + 0.02], up), [sd * 0.1 * arc, 0, 0]), pose: 'flat', roll: lerp(-0.4 * sd, 0, up), pitch: lerp(0.9, -0.4, up) }, restHand(-sd, 0.05)];
+            break; }
+        case 'doodle': {   // (V3) slow loops in the margin, the head on one side, miles away
+            const sd = V.side || -1, th = a * 2.1 + ph, w = [nx + sd * 0.06 + 0.024 * Math.cos(th), h + 0.028, nz + 0.02 + 0.017 * Math.sin(th)];
+            B.look = [w[0], h, w[2]]; B.hk = 0.65; B.hp = 0.62; B.off = [sd * 0.02, -0.05, -0.06]; B.ex = { smile: 0.12, squint: 0.18, roll: -sd * 0.13 + 0.02 * Math.sin(a * 0.7), open: 0.85 };
+            B.arms = [{ sd, w, e: [X + sd * 0.25, h + 0.03, Zd + 0.19], pose: 'pinch', roll: 0.35 * -sd, pitch: 0.75, pen: 1 }, Object.assign(restHand(-sd, 0.0, 0.12), { pose: 'flat', roll: 0.1 * sd, pitch: 1.12, w: [nx - sd * 0.12, h + 0.02, nz] })];
             break; }
         case 'tap': {
             const sd = V.side || -1, bt = 0.2174, u = ((a + 0.02) % bt) / bt, up = Math.pow(Math.sin(u * Math.PI), 0.7);

@@ -24,7 +24,7 @@ saClearShots(22.6087, 34.7826);
 saClearShots(55.6522, 57.3913);
 const S3C = { hit: 22.6087, frz: 23.0435, rst: 23.9131, b15: 24.3478, b16: 26.087, muf: 27.8261, b18: 29.5652, open: 31.3043, b20: 33.0435, stut: 34.3478, end: 34.7826, rv0: 55.6522, rv1: 57.3913 };
 // his seat (r3 c2, the empty one in the opening): desk centre and chair
-const S3C_NX = SA_COLS[2], S3C_NZ = SA_ROWS[3], S3C_NZS = SA_ROWS[3] + 0.42, S3C_NEYE = 1.19;
+const S3C_NX = SA_COLS[2], S3C_NZ = SA_ROWS[3], S3C_NZS = SA_ROWS[3] + 0.42, S3C_NEYE = 1.19, S3C_NBZ = 5.47;
 // Ms Hale: the teacher with the books in the corridor; warm, a little tired, kind
 const S3C_TEACH = Object.assign({}, SA_COR_CAST.teach, { name: 'Ms Hale', legs: '#3a3642', shoeCol: '#5a3a24', trousers: '#3a3642' });
 // the one who answers: Maya (row 1, col 1), a quick girl with a pony and a teal hoodie
@@ -392,7 +392,7 @@ function s3cTurned(ctx, C, S, t, Lt, o = {}) {
     const seat = saP(C, S.X, 0.5, Zs + 0.1);
     ctx.save(); ctx.beginPath(); ctx.rect(-50, -50, W + 100, seat[1] + 50); ctx.clip();
     const sk = o.stretch ? o.stretch(S, t) : 0;
-    if (sk) { ctx.translate(hp[0], hp[1]); ctx.scale(1 - sk * 0.25, 1 + sk); ctx.translate(-hp[0], -hp[1]); }
+    if (sk) { const kw = o.skew ? o.skew(S, t) : 0; ctx.translate(hp[0], hp[1]); ctx.transform(1, 0, kw, 1, 0, 0); ctx.scale(1 - sk * 0.25, 1 + sk); ctx.translate(-hp[0], -hp[1]); }
     hvFace(ctx, hp[0], hp[1], s, S.P, ex, Lt, t, { arms: false });
     ctx.restore();
     s3cChairBack(ctx, C, S.X, Zs);
@@ -404,23 +404,39 @@ function s3cTurned(ctx, C, S, t, Lt, o = {}) {
 // ---------------------------------------------------------------- his own desk from his eyes (POV): the notebook, his
 // forearms coming in from the bottom of the frame, the pen in his right hand (a tremor on o.tremor)
 function s3cNotebookFlat(ctx, C, X, Z, o = {}) {
-    const h = 0.746, hw = 0.21, hd = 0.15, a = o.ang || 0.06, ca = Math.cos(a), sa = Math.sin(a), P = (u, v) => [X - u * ca + v * sa, h, Z + u * sa + v * ca];   // u: across (reads left to right seen from his seat), v: down the page (toward him)
-    // a soft shadow, the cover's edge (a closed notebook would be all cover), two pages, the rings
-    if (saPath(ctx, C, [P(-hw - 0.01, -hd - 0.012), P(hw + 0.012, -hd - 0.012), P(hw + 0.012, hd + 0.01), P(-hw - 0.01, hd + 0.01)])) { ctx.save(); ctx.fillStyle = 'rgba(40,30,20,0.25)'; ctx.filter = 'blur(4px)'; ctx.fill(); ctx.restore(); }
-    saFill(ctx, C, [P(-hw - 0.006, -hd - 0.006), P(hw + 0.006, -hd - 0.006), P(hw + 0.006, hd + 0.006), P(-hw - 0.006, hd + 0.006)], '#2a5a8a');
-    for (const sd of [-1, 1]) { const q = [P(sd < 0 ? -hw : 0.004, -hd), P(sd < 0 ? -0.004 : hw, -hd), P(sd < 0 ? -0.004 : hw, hd), P(sd < 0 ? -hw : 0.004, hd)];
-        if (saPath(ctx, C, q)) { const p0 = saP(C, ...P(sd * hw, 0)), p1 = saP(C, ...P(0, 0)); ctx.fillStyle = lg(ctx, p0[0], p0[1], p1[0], p1[1], [[0, '#fbf9f2'], [0.85, '#f2eee2'], [1, '#d8d2c2']]); ctx.fill(); }
-        ctx.save(); if (saPath(ctx, C, q)) { ctx.clip(); ctx.strokeStyle = 'rgba(90,130,190,0.4)'; ctx.lineWidth = 1;
-            for (let k = 0; k < 11; k++) { const v = -hd + 0.03 + k * 0.026, a0 = saP(C, ...P(sd < 0 ? -hw : 0, v)), a1 = saP(C, ...P(sd < 0 ? 0 : hw, v)); ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke(); }
-            ctx.strokeStyle = 'rgba(210,90,90,0.4)'; const m0 = saP(C, ...P(sd < 0 ? -hw + 0.03 : 0.03, -hd)), m1 = saP(C, ...P(sd < 0 ? -hw + 0.03 : 0.03, hd)); ctx.beginPath(); ctx.moveTo(m0[0], m0[1]); ctx.lineTo(m1[0], m1[1]); ctx.stroke(); } ctx.restore(); }
-    // his working on the right page (ballpoint), x = 5 circled
-    const mapR = (row) => (u, v) => { const g = 0.019, p = saP(C, ...P(0.045 + u * g, -hd + 0.02 + row * 0.04 + v * g)); return [p[0], p[1]]; };
+    // u: across (reads left to right seen from his seat: world -x), v: down the page (toward him: +z). The right half
+    // (u > 0, his working) can be closed: o.flip 0..PI turns it about the spine over onto the left half
+    const h = 0.746, hw = 0.21, hd = 0.15, a = o.ang || 0.06, ca = Math.cos(a), sa = Math.sin(a), fl = clamp(o.flip || 0, 0, Math.PI);
+    const P = (u, v) => [X - u * ca + v * sa, h, Z + u * sa + v * ca];
+    const R = fl > 0 ? (u, v, e = 0) => { const uc = u * Math.cos(fl), up = u * Math.sin(fl); return [X - uc * ca + v * sa, h + up + e, Z + uc * sa + v * ca]; } : (u, v) => P(u, v);
     const p0 = saP(C, ...P(0.05, 0)), lw = Math.max(1, C.f * 0.0012 / Math.max(0.1, p0[2]));
-    S3C_NB.forEach((L, i) => s3cInk(ctx, L, mapR(i), o.ink ?? 1, lw, '#2a3a8a'));
-    if ((o.circle ?? 1) > 0) { const c = P(0.045 + S3C_NB[2].w * 0.019 * 0.5, -hd + 0.02 + 2 * 0.04 + 0.6 * 0.019), n = 26, k = o.circle ?? 1; ctx.save(); ctx.strokeStyle = '#2a3a8a'; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath();
-        for (let i = 0; i <= n * k * 1.1; i++) { const th = -2.2 + i / n * TAU * 1.06, rr = 1 + 0.06 * Math.sin(i * 0.9), q = saP(C, c[0] - Math.cos(th) * 0.068 * rr, h, c[2] + Math.sin(th) * 0.026 * rr); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); ctx.restore(); }
-    // a doodle on the left page (a little spiral and a cube), half finished
+    // a soft shadow, the cover's edge, the left page (lines, the margin)
+    if (saPath(ctx, C, [P(-hw - 0.01, -hd - 0.012), P(fl > 1.2 ? 0.012 : hw + 0.012, -hd - 0.012), P(fl > 1.2 ? 0.012 : hw + 0.012, hd + 0.01), P(-hw - 0.01, hd + 0.01)])) { ctx.save(); ctx.fillStyle = 'rgba(40,30,20,0.25)'; ctx.filter = 'blur(4px)'; ctx.fill(); ctx.restore(); }
+    saFill(ctx, C, [P(-hw - 0.006, -hd - 0.006), P(fl > 0 ? 0.004 : hw + 0.006, -hd - 0.006), P(fl > 0 ? 0.004 : hw + 0.006, hd + 0.006), P(-hw - 0.006, hd + 0.006)], '#2a5a8a');
+    const page = (M, u0, u1, shade) => { const q = [M(u0, -hd), M(u1, -hd), M(u1, hd), M(u0, hd)]; if (!saPath(ctx, C, q)) return;
+        const pa = saP(C, ...M(u1 > 0 ? u1 : u0, 0)), pb = saP(C, ...M(0, 0)); ctx.fillStyle = lg(ctx, pa[0], pa[1], pb[0], pb[1], [[0, col(mix('#fbf9f2', '#b8b2a4', shade))], [0.85, col(mix('#f2eee2', '#aaa496', shade))], [1, '#d8d2c2']]); ctx.fill();
+        ctx.save(); if (saPath(ctx, C, q)) { ctx.clip(); ctx.strokeStyle = 'rgba(90,130,190,0.4)'; ctx.lineWidth = 1;
+            for (let k = 0; k < 11; k++) { const v = -hd + 0.03 + k * 0.026, a0 = saP(C, ...M(u0, v)), a1 = saP(C, ...M(u1, v)); ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke(); }
+            ctx.strokeStyle = 'rgba(210,90,90,0.4)'; const mu = u0 < 0 ? -hw + 0.03 : 0.03, m0 = saP(C, ...M(mu, -hd)), m1 = saP(C, ...M(mu, hd)); ctx.beginPath(); ctx.moveTo(m0[0], m0[1]); ctx.lineTo(m1[0], m1[1]); ctx.stroke(); } ctx.restore(); };
+    page(P, -hw, -0.004, 0);
+    // a doodle on the left page (a little spiral), half finished
     { const c = P(-0.12, 0.06); ctx.save(); ctx.strokeStyle = 'rgba(42,58,138,0.7)'; ctx.lineWidth = lw * 0.9; ctx.beginPath(); for (let i = 0; i < 40; i++) { const th = i * 0.4, rr = 0.002 + i * 0.0007, q = saP(C, c[0] - Math.cos(th) * rr, h, c[2] + Math.sin(th) * rr * 0.9); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); ctx.restore(); }
+    if (fl > Math.PI / 2) {   // past upright: the back cover's outside faces up, landing on the left half
+        const M = (u, v) => R(u, v, 0.004 * Math.sin(fl)); if (saPath(ctx, C, [M(0, -hd - 0.006), M(hw + 0.006, -hd - 0.006), M(hw + 0.006, hd + 0.006), M(0, hd + 0.006)])) { ctx.fillStyle = col(mix('#2a5a8a', '#1a3a5a', 0.4 * Math.sin(fl))); ctx.fill(); ctx.strokeStyle = 'rgba(12,24,40,0.6)'; ctx.lineWidth = 1.5; ctx.stroke(); }
+        const lb = saP(C, ...M(hw * 0.5, -hd * 0.55)), lb2 = saP(C, ...M(hw * 0.5, -hd * 0.25)); if (lb[2] > 0.1) { ctx.fillStyle = 'rgba(240,236,224,0.85)'; ctx.beginPath(); const q = [M(hw * 0.25, -hd * 0.6), M(hw * 0.75, -hd * 0.6), M(hw * 0.75, -hd * 0.3), M(hw * 0.25, -hd * 0.3)].map(w => saP(C, ...w)); ctx.moveTo(q[0][0], q[0][1]); for (const z of q.slice(1)) ctx.lineTo(z[0], z[1]); ctx.closePath(); ctx.fill(); }
+        // the spiral rings along the spine
+        ctx.save(); ctx.strokeStyle = '#9aa0a8'; ctx.lineWidth = Math.max(1.5, lw * 1.6); for (let k = 0; k < 9; k++) { const v = -hd + 0.02 + k * 0.033, a0 = saP(C, ...P(-0.006, v)), a1 = saP(C, ...P(0.006, v)); ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.quadraticCurveTo((a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2 - lw * 4, a1[0], a1[1]); ctx.stroke(); } ctx.restore();
+        return;
+    }
+    // the right page (his working): flat, or lifting about the spine (darkening as it stands up)
+    page(R, 0.004, hw, 0.35 * Math.sin(fl));
+    const mapR = (row) => (u, v) => { const q = saP(C, ...R(0.045 + u * 0.019, -hd + 0.02 + row * 0.04 + v * 0.019)); return [q[0], q[1]]; };
+    S3C_NB.forEach((L, i) => s3cInk(ctx, L, mapR(i), o.ink ?? 1, lw, '#2a3a8a'));
+    const uc = 0.045 + S3C_NB[2].w * 0.019 * 0.5, vc = -hd + 0.02 + 2 * 0.04 + 0.6 * 0.019;
+    const ring = (k, du, dv, r0, ph, sc, wl) => { const n = 26; ctx.save(); ctx.strokeStyle = '#2a3a8a'; ctx.lineWidth = lw * wl; ctx.lineCap = 'round'; ctx.beginPath();
+        for (let i = 0; i <= n * k * sc; i++) { const th = ph + i / n * TAU * 1.05, rr = r0 + 0.05 * Math.sin(i * (sc > 1.12 ? 1.3 : 0.9)), q = saP(C, ...R(uc + du + Math.cos(th) * 0.068 * rr, vc + dv + Math.sin(th) * 0.026 * rr)); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); ctx.restore(); };
+    if ((o.circle ?? 1) > 0) ring(o.circle ?? 1, 0, 0, 1, -2.2, 1.1, 1);
+    if ((o.circle2 ?? 0) > 0) ring(o.circle2, 0.004, 0.002, 1.06, -1.6, 1.15, 0.9);
 }
 // a classmate turning round: their back (the cheek leading the turn) until the head passes the profile, then the face
 // rig finishes the turn to the lens; side = the screen side the face swings through
@@ -437,13 +453,16 @@ function s3cTurnStudent(ctx, C, S, t, Lt, o = {}) {
 // notebook): the left hand resting on the page, the right holding the pen (o.tremor shakes it; o.pen 0..1 lifts it)
 function s3cPovHands(ctx, C, t, Lt, o = {}) {
     const tr = saTremor(t, o.tremor ?? 0.3, 3), b = 0.004 * Math.sin(t * 1.7), X = S3C_NX, h = 0.765, sgn = Math.sign(Math.cos(C.yaw)) || -1;
-    const arm = (sd, W, E, Sk, hand, rot) => { const w = saP(C, ...W), e = saP(C, ...E), k = saP(C, ...Sk), s = (saScaleAt(C, ...W) + saScaleAt(C, ...E)) * 0.5;
+    const arm = (sd, W, E, Sk, hand, rot) => { const w = saP(C, ...W), e = saP(C, ...E), k = saP(C, ...Sk), s = saScaleAt(C, ...W) * (o.hs ?? 1);
         if (w[2] < 0.08 || e[2] < 0.08) return null;
         return cvArm2(ctx, k[0], k[1], w[0], w[1], s, sd, SA_NOAH, Lt, { sleeve: 'hoodie', col: SA_NOAH.hoodCol, elbow: [e[0], e[1]], hand, handRot: rot, kind: 'teen' }); };
     // screen left / right -> world: sd * sgn (looking -z, screen left is world +x)
-    const L = arm(-1, [X - sgn * 0.17, h + b, 5.41], [X - sgn * 0.25, h + 0.01, 5.66], [X - sgn * 0.22, 0.98, 5.86], { pose: 'relaxed', roll: 0.2, pitch: 1.15 }, -0.2);
-    const lift = o.pen ?? 0, R = arm(1, [X + sgn * 0.1 + tr.x * 0.01, h + 0.012 + 0.03 * lift + tr.y * 0.006, 5.42], [X + sgn * 0.24, h + 0.01, 5.66], [X + sgn * 0.22, 0.98, 5.86], { pose: 'pinch', roll: 0.5, pitch: 0.7 }, 0.3);
-    if (R && R.hand && R.hand.tips) { const a = R.hand.tips[0], c = R.hand.thumbTip || a, m = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], s = saScaleAt(C, X, h, 5.42); s3cMarker(ctx, m[0], m[1], -2.0 + tr.r * 30, 260 * s, 15 * s, '#1e2a5a'); }
+    const L = o.noL ? null : arm(-1, o.wL || [X - sgn * 0.17, h + b, S3C_NBZ + 0.01], o.eL || [X - sgn * 0.25, h + 0.01, 5.66], [X - sgn * 0.22, 0.98, 5.86], o.handL || { pose: 'flat', roll: 0.1, pitch: 0.35 }, o.rotL ?? -0.1);
+    const lift = o.lift ?? 0, Wr = o.wR || [X + sgn * 0.1, h + 0.012, S3C_NBZ + 0.02], Wr2 = [Wr[0] + tr.x * 0.01, Wr[1] + lift * 0.6 + tr.y * 0.004, Wr[2]], Er = o.eR || [X + sgn * 0.24, h + 0.01, 5.66];
+    const pen = { sd: -1, lift: lift + 0.0015 * Math.max(0, tr.y) }, sol = { W: Wr2, E: Er };
+    if (o.pen !== false) s3cPenW(ctx, C, sol, pen, 'top');
+    const R = arm(1, Wr2, Er, [X + sgn * 0.22, 0.98, 5.86], { pose: o.poseR || 'hold', roll: o.rollR ?? 0.5, pitch: o.pitchR ?? 0.7 }, o.rotR ?? 0.3);
+    if (o.pen !== false) s3cPenW(ctx, C, sol, pen, 'nib');
     return { L, R };
 }
 // ---------------------------------------------------------------- C2 · FREEZE 23.043-23.913: every head turns (his POV)
@@ -464,7 +483,219 @@ shot(S3C.frz, S3C.rst, (ctx, lt, t) => {
         for (const S of list) s3cTurnStudent(x, C, S, t, Lt, { lx: -1, ta0: 0.08 });
     });
     // his desk, the notebook and his hands at the bottom of the frame (soft: the focus is on them)
-    if (C.f < 1400) saBlurLayer(ctx, 's3cPov', 4, x => { saDesk(x, C, S3C_NX, S3C_NZ); s3cNotebookFlat(x, C, S3C_NX, 5.4, { circle: 1 }); s3cPovHands(x, C, t, Lt, { tremor: 0.4 }); });
+    if (C.f < 1400) saBlurLayer(ctx, 's3cPov', 4, x => { saDesk(x, C, S3C_NX, S3C_NZ); s3cNotebookFlat(x, C, S3C_NX, S3C_NBZ, { circle: 1 }); s3cPovHands(x, C, t, Lt, { tremor: 1 }); });
     if (w > 0.02) { const c = pooled('s3cW', W, H), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.drawImage(ctx.canvas, 0, 0); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); smear(ctx, c, 260 * w, 0, 9); ctx.restore(); }
     saTunnel(ctx, 0.25 + 0.2 * clamp((t - 23.3) / 0.5) + 0.15 * saHeart(t), { cy: 760, r: 560, blur: 6 });
 }, { post: (lt, t) => ({ grade: saGradeMix(0.45 + 0.25 * clamp(lt / 0.8)), vig: 1.05 + 0.3 * saHeart(t), grain: 0.072 }) });
+
+// ================================================================ Noah at his desk (r3 c2), any camera
+// the chair, the bust (V2 face, his hoodie torso) cut at the seat, the desk and the notebook in front of him, then
+// his forearms on the desk solved in metres from the bust's shoulder sockets (the student IK), the pen in his right
+// hand, the shoulder caps. ex: his face; o.R / o.L: {w: wrist (world), pose, roll, pitch, pen, e: elbow hint}
+const S3C_NS = { X: S3C_NX, Zd: S3C_NZ, P: SA_NOAH, seed: 317, r: 3, c: 2 };
+function s3cNoahSeated(ctx, C, t, Lt, ex, o = {}) {
+    const H = [S3C_NX + (o.dx || 0), S3C_NEYE + (o.dy || 0), S3C_NZS + 0.06 + (o.dz || 0)], front = saToCam(C, S3C_NX, 1, S3C_NZ)[2] < saToCam(C, S3C_NX, 1, S3C_NZS + 0.2)[2];
+    if (front) saChair(ctx, C, S3C_NX, S3C_NZS);
+    const seat = saP(C, S3C_NX, 0.47, S3C_NZS - 0.1);
+    ctx.save(); ctx.beginPath(); ctx.rect(-50, -50, W + 100, seat[1] + 50); ctx.clip();
+    const N = saNoahAt(ctx, C, H[0], H[1], H[2], Math.PI + (o.hd || 0), ex, Lt, t, { arms: false });
+    ctx.restore();
+    if (!N) return null;
+    if (o.desk !== false) { saDesk(ctx, C, S3C_NX, S3C_NZ); s3cNotebookFlat(ctx, C, S3C_NX, S3C_NBZ, o.nb || {}); }
+    if (!front) saChair(ctx, C, S3C_NX, S3C_NZS);
+    const st = { H, ex: N.e }, A = { hp: N.hp, s: N.s }, h = 0.765, sides = [];
+    for (const [k, sd] of [['L', 1], ['R', -1]]) { const a = o[k]; if (!a) continue;
+        const arm = Object.assign({ sd, pose: 'relaxed', roll: 0, pitch: 0.9 }, a, { w: a.w || [S3C_NX - sd * -0.17, h, S3C_NBZ + 0.07] }), sol = sa2ArmSolve(C, S3C_NS, st, A, arm);
+        if (arm.pen) { // the pen first, its top under the fingers; the nib drawn again over them
+            s3cPenW(ctx, C, sol, arm, 'top'); sa2StuArm(ctx, C, S3C_NS, st, A, arm, Lt, sol); s3cPenW(ctx, C, sol, arm, 'nib'); }
+        else sa2StuArm(ctx, C, S3C_NS, st, A, arm, Lt, sol);
+        sides.push(sd); }
+    if (sides.length) cv2Caps(ctx, N.hp[0], N.hp[1], N.s, SA_NOAH, N.e, Lt, t, {}, sides);
+    return N;
+}
+// a ballpoint held in the hand (world): the grip just ahead of the wrist, the nib on (or a lift above) the paper,
+// the top over the knuckles; part = 'top' | 'nib' | 'all'
+function s3cPenW(ctx, C, sol, arm, part = 'all') {
+    const fd = svN([sol.W[0] - sol.E[0], 0, sol.W[2] - sol.E[2]]), G = svA(sol.W, svA(svK(fd, 0.07), [0, 0.012, 0])), lift = arm.lift || 0;
+    const tip = [G[0] + fd[0] * 0.045, 0.747 + lift, G[2] + fd[2] * 0.045], dir = svN(svS(G, tip)), top = svA(G, svK(svN(svA(dir, [arm.sd * 0.2 * fd[2], 0.06, -arm.sd * 0.2 * fd[0]])), 0.075));
+    const seg = (a, b, cap) => { const p = saP(C, ...a), q = saP(C, ...b); if (p[2] < 0.05 || q[2] < 0.05) return; const w = Math.max(1.4, C.f * 0.0075 / Math.max(0.15, p[2]));
+        ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(18,14,16,0.9)'; ctx.lineWidth = w + 1.6; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+        ctx.strokeStyle = '#2a3a7a'; ctx.lineWidth = w; ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = w * 0.28; ctx.beginPath(); ctx.moveTo(p[0] - w * 0.2, p[1] - w * 0.15); ctx.lineTo(q[0] - w * 0.2, q[1] - w * 0.15); ctx.stroke();
+        if (cap) { ctx.fillStyle = '#c8ccd2'; ctx.beginPath(); ctx.arc(p[0], p[1], w * 0.42, 0, TAU); ctx.fill(); } ctx.restore(); };
+    if (part !== 'nib') seg(top, G, false);
+    if (part !== 'top') seg(tip, svA(G, svK(dir, -0.012)), true);
+    return { tip, G, top };
+}
+// Noah's face through the classroom section: frightened, the eyes darting, swallows; o merges in
+function s3cNoahEx(t, o = {}) {
+    const ph = 1.3, gz = saGaze(t, o.gaze || [[0, 0, 0.1]]), sw = o.swallow != null ? saSwallow(t, o.swallow) : { press: 0, neck: 0, pitch: 0 };
+    return Object.assign({ browIn: 0.55, browUp: 0.45, fearBrow: 0.3, press: 0.3 + sw.press, neck: sw.neck, pitch: 0.04 + sw.pitch, shoulders: 0.35,
+        lookX: gz[0], lookY: gz[1], breath: 0.4 * Math.sin(t * 2.6 + ph), blink: saBlink(t, o.blinks || []), roll: 0.015 * Math.sin(t * 1.1) }, o.ex || {});
+}
+// the rest of the back of the room behind a camera that looks at him from the front: the class at his sides staring
+function s3cBackRow(ctx, C, t, Lt, o = {}) {
+    for (const S of SA_CLASS.filter(S => S.r === 3 && S.c !== 2 && saToCam(C, S.X, 1.1, S.Zd + 0.42)[2] > 0.4).sort((a, b) => saToCam(C, b.X, 1, b.Zd)[2] - saToCam(C, a.X, 1, a.Zd)[2])) {
+        const b = o.blur ? o.blur(S) : 0, Sx = Object.assign(Object.create(S), { v2: Object.assign({}, S.v2, { t0: S3C.frz + 0.2 + 0.05 * S.c, tHead: S3C.frz + 0.2 + 0.05 * S.c, dur: 0.3 }) });
+        saBlurLayer(ctx, 's3cBR', b, x => sa2DrawStudentGroup(x, C, Sx, t, Lt, { hard: 0.3 }));
+    }
+}
+
+// ---------------------------------------------------------------- C3 · 23.913-24.348: his face, close (the band is back)
+// 3/4 from his left, his eyes jump from face to face, a swallow; the back wall soft behind him
+function s3cCam3(t) { const u = easeOut(clamp((t - S3C.rst) / 0.44), 2), h = saHeart(t); return s3cLook([0.88, 1.22, 4.92 + 0.04 * u], [0.66, 1.19, 5.95], 3500 * (1 + 0.05 * u) * (1 + 0.014 * h), { cy: 700 }); }
+shot(S3C.rst, S3C.b15, (ctx, lt, t) => {
+    const C = s3cCam3(t), Lt = LT_SA_ANX;
+    saBlurLayer(ctx, 's3cBg', 7, x => { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#c8c0b0'; x.fillRect(0, 0, W, H); x.restore(); saClassShell(x, C, t, { sun: 0.7 }); sa2RoomLight(x, C, t, 0.7); });
+    const ex = s3cNoahEx(t, { gaze: [[0, -0.5, 0.05], [23.98, 0.55, 0.0], [24.09, -0.2, -0.05], [24.2, 0.35, 0.02], [24.29, -0.1, 0.25]], swallow: 24.02, blinks: [24.15], ex: { wide: 0.25 } });
+    s3cNoahSeated(ctx, C, t, Lt, ex, { R: { w: [S3C_NX - 0.1, 0.77, S3C_NBZ + 0.07], pose: 'hold', roll: 0.5, pitch: 0.6, pen: 1 }, L: { w: [S3C_NX + 0.18, 0.766, S3C_NBZ + 0.1], pose: 'relaxed', roll: -0.2, pitch: 1.1 } });
+    sa2Falloff(ctx, C, 0.7);
+}, { post: (lt, t) => ({ grade: saGradeMix(0.55), vig: 1.0 + 0.25 * saHeart(t), grain: 0.072 }) });
+
+// ---------------------------------------------------------------- C4 · 24.348-26.087: the notebook, from his eyes
+// his working, x = 5 circled; the nib trembles on the circle and taps on the poly ticks (every three 16ths); at 25.1
+// he goes round the circle again; on 25.75 the pen lifts off, the hand gives up
+const S3C_POLY = (() => { const a = []; for (let k = 0; k < 6; k++) a.push(S3C.b15 + k * 3 * BM.s16); return a; })();
+function s3cTap(t) { let v = 0; for (const t0 of S3C_POLY) { const u = (t - t0 + 0.06) / 0.12; if (u > 0 && u < 1) v = Math.max(v, Math.sin(u * Math.PI)); } return v; }
+function s3cCam4(t) { const u = easeInOut(clamp((t - S3C.b15) / 1.74), 2), h = saHeart(t), d = saDrift(t, 0.004, 5);
+    return s3cLook([0.62 + d.x, 1.34 + d.y, 5.71 - 0.02 * u], [0.6, 0.746, 5.46], (1450 + 160 * u) * (1 + 0.014 * h), { cy: 820, roll: -0.04 }); }
+// the things on his desk around the notebook: a pencil case, an eraser, a ruler, his phone face down, a pencil
+function s3cDeskStuff(ctx, C, t) {
+    const h = 0.746, X = S3C_NX;
+    saBox(ctx, C, X - 0.32, X - 0.2, h, h + 0.035, 5.21, 5.27, { top: '#3a3a44', front: '#2a2a32', side: '#24242a', back: '#2a2a32' });   // the pencil case's end (zipped)
+    saBox(ctx, C, X - 0.3, X - 0.255, h, h + 0.012, 5.58, 5.605, { top: '#f0e8e0', front: '#e09090', side: '#d08080', back: '#e09090' });   // an eraser
+    saFill(ctx, C, [[X + 0.235, h + 0.001, 5.22], [X + 0.305, h + 0.001, 5.22], [X + 0.305, h + 0.001, 5.36], [X + 0.235, h + 0.001, 5.36]], '#1a1c22');   // the phone, face down
+    saFill(ctx, C, [[X + 0.245, h + 0.002, 5.23], [X + 0.275, h + 0.002, 5.23], [X + 0.275, h + 0.002, 5.26], [X + 0.245, h + 0.002, 5.26]], '#3a3c44');
+    saFill(ctx, C, [[X - 0.28, h + 0.001, 5.63], [X + 0.02, h + 0.001, 5.655], [X + 0.02, h + 0.001, 5.672], [X - 0.28, h + 0.001, 5.647]], 'rgba(220,235,255,0.55)');   // a clear ruler
+    for (let k = 0; k < 15; k++) { const x = X - 0.27 + k * 0.02, a = saP(C, x, h + 0.002, 5.633 + k * 0.0017), b = saP(C, x, h + 0.002, 5.64 + k * 0.0017 + (k % 5 ? 0 : 0.006)); ctx.strokeStyle = 'rgba(40,50,70,0.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    { const a = saP(C, X + 0.12, h + 0.004, 5.6), b = saP(C, X + 0.3, h + 0.004, 5.66); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(30,20,10,0.7)'; ctx.lineWidth = C.f * 0.009 / a[2] + 1.5; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.strokeStyle = '#e0b030'; ctx.lineWidth = C.f * 0.009 / a[2]; ctx.stroke(); }   // a yellow pencil
+}
+shot(S3C.b15, S3C.b16, (ctx, lt, t) => {
+    const C = s3cCam4(t), Lt = LT_SA_SCHOOL, rc = easeInOut(clamp((t - 25.1) / 0.55), 1.6), off = easeInOut(clamp((t - 25.75) / 0.3), 2);
+    ctx.fillStyle = '#5a5248'; ctx.fillRect(0, 0, W, H);
+    saBlurLayer(ctx, 's3cFl', 6, x => { saClassShell(x, C, t, { sun: 0.8 }); sa2RoomLight(x, C, t, 0.8); });
+    saDesk(ctx, C, S3C_NX, S3C_NZ); sa2DeskSun(ctx, C, S3C_NX, S3C_NZ, 0.8);
+    s3cDeskStuff(ctx, C, t); s3cNotebookFlat(ctx, C, S3C_NX, S3C_NBZ, { circle: 1, circle2: rc });
+    // the nib follows the second ring while it is drawn, else rests on the circle's right edge
+    const cc = [S3C_NX - (0.045 + S3C_NB[2].w * 0.019 * 0.5), S3C_NBZ - 0.15 + 0.02 + 0.08 + 0.011], th = -1.6 + rc * TAU * 1.04;
+    const nib = rc > 0 && rc < 1 ? [cc[0] - Math.cos(th) * 0.072, cc[1] + Math.sin(th) * 0.029] : [cc[0] - 0.072, cc[1] + 0.004];
+    const wR = [nib[0] - 0.035 + 0.03 * off, 0.765, nib[1] + 0.085 + 0.02 * off];
+    // a soft shadow of the hand and forearm on the page (the sun from the left)
+    { const a = saP(C, wR[0] + 0.03, 0.747, wR[2] + 0.02), b = saP(C, wR[0] - 0.14, 0.747, wR[2] + 0.26), r = C.f * 0.05 / a[2]; ctx.save(); ctx.filter = `blur(${r * 0.5}px)`; ctx.strokeStyle = 'rgba(50,40,30,0.28)'; ctx.lineCap = 'round'; ctx.lineWidth = r * 1.4; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.restore(); }
+    s3cPovHands(ctx, C, t, Lt, { noL: 1, wR, eR: [wR[0] - 0.13, 0.775, 5.66], lift: 0.004 * s3cTap(t) * (1 - rc * (1 - rc) * 4) + 0.02 * off, tremor: 1.1 + 0.6 * saHeart(t), rollR: 0.55, pitchR: 0.75, rotR: 0.2 });
+    sa2Falloff(ctx, C, 0.8);
+}, { post: (lt, t) => ({ grade: saGradeMix(0.35), vig: 0.95 + 0.25 * saHeart(t), grain: 0.07 }) });
+
+// ---------------------------------------------------------------- C5 · 26.087-27.826: from the window side, the lips part
+// on the lead's notes the mouth opens a little (a breath for the word), nothing comes; again, smaller; a swallow; the
+// eyes drop back to the page. Behind him the back row still holds its stare (his imagination keeps them turned)
+function s3cCam5(t) { const u = easeInOut(clamp((t - S3C.b16) / 1.74), 2), h = saHeart(t); return s3cLook([0.36 + 0.03 * u, 0.98 + 0.02 * u, 4.86 + 0.08 * u], [0.63, 1.1, 5.93], (1950 + 300 * u) * (1 + 0.012 * h), { cy: 640 }); }
+function s3cMouth(t) {   // the mouth: a breath, parting, nothing; a second smaller try; trembling lips
+    const o1 = smooth(clamp((t - 26.06) / 0.14)) * (1 - smooth(clamp((t - 26.5) / 0.22))), o2 = smooth(clamp((t - 26.72) / 0.12)) * (1 - smooth(clamp((t - 27.08) / 0.2)));
+    return { jaw: 0.36 * o1 + 0.2 * o2 + 0.02 * Math.sin(t * 31) * (o1 + o2), talk: 0.08 * o1, press: 0.35 * (1 - Math.max(o1, o2)) };
+}
+shot(S3C.b16, S3C.muf, (ctx, lt, t) => {
+    const C = s3cCam5(t), Lt = LT_SA_SCHOOL, m = s3cMouth(t);
+    ctx.fillStyle = '#c8c0b0'; ctx.fillRect(0, 0, W, H);
+    saBlurLayer(ctx, 's3cBg', 5, x => { saClassShell(x, C, t, { sun: 1 }); sa2RoomLight(x, C, t, 1); s3cBackRow(x, C, t, Lt); });
+    const ex = s3cNoahEx(t, { gaze: [[0, 0.35, 0.05], [26.6, 0.1, 0.1], [27.55, 0.2, 0.75]], swallow: 27.2, blinks: [26.45, 27.5], ex: { jaw: m.jaw, talk: m.talk, press: m.press, browUp: 0.5, browIn: 0.6 } });
+    const lift = 0.01 * smooth(clamp((t - 26.06) / 0.2)) * (1 - smooth(clamp((t - 27.3) / 0.3)));
+    s3cNoahSeated(ctx, C, t, Lt, ex, { R: { w: [S3C_NX - 0.1, 0.77 + lift, S3C_NBZ + 0.07], pose: 'hold', roll: 0.5, pitch: 0.6, pen: 1, lift: 0.004 + lift }, L: { w: [S3C_NX + 0.18, 0.766, S3C_NBZ + 0.1], pose: 'relaxed', roll: -0.2, pitch: 1.1 }, nb: { circle: 1, circle2: 1 } });
+    sa2Falloff(ctx, C, 1); sa2SunAir(ctx, C, t, 0.8);
+}, { post: (lt, t) => ({ grade: saGradeMix(0.4 + 0.15 * clamp(lt / 1.7)), vig: 0.95 + 0.25 * saHeart(t), grain: 0.07 }) });
+
+// ---------------------------------------------------------------- the muffle (27.826-31.304): under water
+// the frame redrawn in thin horizontal strips, each slid sideways on a slow sine (and a faster small one), the whole
+// image breathing vertically; k 0..1
+function s3cWarp(ctx, t, k, o = {}) {
+    if (k < 0.01) return; const c = pooled('s3cWp', W, H), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.drawImage(ctx.canvas, 0, 0);
+    const st = 6, A = (o.amp ?? 16) * k, sy = 1 + 0.012 * k * Math.sin(t * 2.1);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (let y = 0; y < H; y += st) { const dx = A * Math.sin(y * 0.011 + t * 3.1) + A * 0.35 * Math.sin(y * 0.047 - t * 5.3), ys = H / 2 + (y - H / 2) / sy;
+        ctx.drawImage(c, 0, ys, W, st / sy, dx, y, W, st); }
+    // the sides fill: a soft copy behind the shifted strips' gaps
+    ctx.restore();
+}
+// ---------------------------------------------------------------- C6 · 27.826-29.565: MUFFLE, the push into his eyes
+// from between the turned heads at the front: the room goes soft and swims, the push lands on his eyes on 29.565
+function s3cCam6(t) {
+    const u = easeInOut(clamp((t - S3C.muf) / 1.74), 2.2), h = saHeart(t), d = saDrift(t, 0.008, 21);
+    const pos = svM([0.32, 1.23, 3.9], [0.6, 1.2, 5.28], u), T = [0.655 - 0.01 * u, 1.19 + 0.012 * u, 5.95];
+    return s3cLook([pos[0] + d.x * (1 - u), pos[1] + d.y * (1 - u), pos[2]], T, lerp(1500, 3400, Math.pow(u, 1.3)) * (1 + 0.02 * h), { cy: 760, roll: 0.02 * Math.sin(t * 0.9) * (1 - u) });
+}
+shot(S3C.muf, S3C.b18, (ctx, lt, t) => {
+    const C = s3cCam6(t), Lt = LT_SA_ANX, u = clamp(lt / 1.74), bl = 2 + 7 * u;
+    ctx.fillStyle = '#8a8478'; ctx.fillRect(0, 0, W, H);
+    saBlurLayer(ctx, 's3cBg', bl, x => { saClassShell(x, C, t, { sun: 0.6 }); sa2RoomLight(x, C, t, 0.6); s3cBackRow(x, C, t, Lt, { blur: () => 0 }); });
+    const ex = s3cNoahEx(t, { gaze: [[0, 0.3, 0.05], [28.35, -0.25, 0.02], [28.9, 0.05, 0.0], [29.3, 0.0, -0.02]], blinks: [28.62], ex: { wide: 0.35, browUp: 0.6, browIn: 0.7, fearBrow: 0.45, jaw: 0.06, press: 0.15, breath: 0.7 * Math.sin(t * 4.2) } });
+    s3cNoahSeated(ctx, C, t, Lt, ex, { R: { w: [S3C_NX - 0.1, 0.77, S3C_NBZ + 0.07], pose: 'hold', roll: 0.5, pitch: 0.6, pen: 1 }, L: { w: [S3C_NX + 0.18, 0.766, S3C_NBZ + 0.1], pose: 'relaxed', roll: -0.2, pitch: 1.1 }, nb: { circle: 1, circle2: 1 } });
+    // the turned heads in front of the lens (their backs, looking at him): huge and soft, sliding out as we pass
+    const fg = SA_CLASS.filter(S => !S.empty && S.r >= 1 && S.r <= 2 && saToCam(C, S.X, 1.17, S.Zd + 0.48)[2] > 0.25).sort((a, b) => saToCam(C, b.X, 1, b.Zd)[2] - saToCam(C, a.X, 1, a.Zd)[2]);
+    for (const S of fg) { const z = saToCam(C, S.X, 1.17, S.Zd + 0.48)[2], b = clamp(26 / z, 4, 30);
+        saBlurLayer(ctx, 's3cFg', b, x => { const hp = saP(C, S.X, 1.17 - S.slouch * 0.05, S.Zd + 0.48), s = saScaleAt(C, S.X, 1.17, S.Zd + 0.48); s3cBackBust(x, hp[0], hp[1], s, S.P, { turn: 0, pitch: -0.05, lx: 1, t, breath: Math.sin(t * 1.7 + S.seed), rim: Lt.rim, rimK: 0.6 }); }, 0.95); }
+    s3cWarp(ctx, t, 0.35 + 0.65 * u, { amp: 14 });
+    saTunnel(ctx, 0.35 + 0.4 * u + 0.2 * saHeart(t), { cy: 760, r: 520 - 120 * u, blur: 10 });
+}, { post: (lt, t) => ({ grade: saGradeMix(0.7 + 0.3 * clamp(lt / 1.74)), vig: 1.15 + 0.3 * saHeart(t), grain: 0.078 }) });
+
+// ---------------------------------------------------------------- C7 · 29.565-31.304: their stares, stretched and swimming
+// back to his eyes' view: a long lens drifting across the turned faces, each face drawn longer than it is and
+// swaying; nothing is sharp but the eyes; the heart in the dark
+// the long lens slides from face to face: the girl in front of him, then Maya's row, then the boy beyond; each face
+// pulled taller than it is and swaying, the eyes locked on him
+const S3C_C7K = [[29.565, [0, 1]], [30.2, [1, 1]], [30.85, [0, 1, -0.3]]];   // [t, [row, col, extra x]] the pan's stops
+function s3cCam7(t) {
+    const h = saHeart(t), d = saDrift(t, 0.006, 31), tg = k => { const S = sa2Seat(k[0] === 0 ? 2 : 1, k[0] === 0 ? 2 : 1); return [S.X + (k[2] || 0), 1.16, S.Zd + 0.48]; };
+    const A = [sa2Seat(2, 2), sa2Seat(1, 1), sa2Seat(0, 1)].map(S => [S.X, 1.16, S.Zd + 0.48]);
+    const k1 = easeInOut(clamp((t - 30.05) / 0.4), 2.4), k2 = easeInOut(clamp((t - 30.72) / 0.4), 2.4);
+    const T = svM(svM(A[0], A[1], k1), A[2], k2), f = lerp(lerp(2900, 4700, k1), 6300, k2);
+    return s3cLook([0.58 + d.x, 1.22 + d.y, 5.9], T, f * (1 + 0.03 * h), { cy: 720, roll: 0.035 * Math.sin(t * 1.3) });
+}
+shot(S3C.b18, S3C.open, (ctx, lt, t) => {
+    const C = s3cCam7(t), Lt = LT_SA_ANX, h = saHeart(t);
+    ctx.fillStyle = '#6a6862'; ctx.fillRect(0, 0, W, H);
+    saBlurLayer(ctx, 's3cBg', 12, x => { saClassShell(x, C, t, { sun: 0.4 }); sa2RoomLight(x, C, t, 0.4); s3cFrontWall(x, C, t, {}); s3cHale(x, C, t, Lt, { ex: { smile: 0.2, browUp: 0.1 } }); });
+    const fz = saToCam(C, ...svA(C.pos, [0, 0, 0]))[2], list = SA_CLASS.filter(S => S.r <= 2 && saToCam(C, S.X, 1, S.Zd + 0.42)[2] > 0.5).sort((a, b) => saToCam(C, b.X, 1, b.Zd)[2] - saToCam(C, a.X, 1, a.Zd)[2]);
+    const focus = svL(svS([C.pos[0], C.pos[1], C.pos[2]], [0, 0, 0])) * 0 + Math.hypot(...svS(C.pos, svM(svM([sa2Seat(2, 2).X, 1.16, sa2Seat(2, 2).Zd + 0.48], [sa2Seat(1, 1).X, 1.16, sa2Seat(1, 1).Zd + 0.48], easeInOut(clamp((t - 30.05) / 0.4), 2.4)), [sa2Seat(0, 1).X, 1.16, sa2Seat(0, 1).Zd + 0.48], easeInOut(clamp((t - 30.72) / 0.4), 2.4))));
+    for (const S of list) { const z = saToCam(C, S.X, 1.17, S.Zd + 0.48)[2], b = clamp(Math.abs(z - focus) * 7, 0, 14);
+        saBlurLayer(ctx, 's3cSt', b, x => s3cTurned(x, C, S, t, Lt, { hard: 0.8, noArm: 1, stretch: (S, t) => 0.2 + 0.08 * Math.sin(t * 2.3 + S.seed) + 0.08 * h, skew: (S, t) => 0.07 * Math.sin(t * 1.7 + S.seed * 0.3) })); }
+    s3cWarp(ctx, t, 1, { amp: 18 });
+    saTunnel(ctx, 0.7 + 0.2 * h, { cy: 720, r: 470, blur: 12 });
+}, { post: (lt, t) => ({ grade: SA_GRADE.anx, vig: 1.3 + 0.3 * saHeart(t), grain: 0.08 }) });
+
+// ================================================================ C8 · 31.304-33.043: OBJECTIVE, what actually happens
+// the same corner the class stared into this morning, now neutral and bright: nobody is looking at him. Half of them
+// are elsewhere (a doodle, the window, a whisper about something else, a phone, chewing gum); Maya's hand goes up,
+// Ms Hale turns to her with an open hand, Maya answers, Ms Hale nods. Noah at the back, head down over his notebook.
+const S3C_OBJ = {   // per seat: the business in the objective view
+    '0,0': { act: 'window' }, '0,1': { act: 'doodle', side: -1 }, '0,2': { act: 'phone' }, '0,3': { act: 'chin' },
+    '1,0': { act: 'lean' }, '1,1': { act: 'raise', ra: 31.36, rb: 31.98, say: 32.05, look: [-1.85, 1.52, 1.0] }, '1,2': { act: 'whisper', to: [1, 3] }, '1,3': { act: 'listen', to: [1, 2] },
+    '2,1': { act: 'book' }, '2,2': { act: 'tap', side: -1 }, '2,3': { act: 'doodle', side: 1 },
+    '3,0': { act: 'chin' }, '3,1': { act: 'phone' }, '3,3': { act: 'write', side: -1 },
+};
+const S3C_OBJC = new Map();
+function s3cObjStudent(S) { let Q = S3C_OBJC.get(S); if (Q) return Q; const V = S3C_OBJ[S.r + ',' + S.c] || { act: 'write' };
+    Q = Object.create(S); Q.v2 = Object.assign({ t0: 1e4, tHead: 1e4, dur: 0.4, tilt: 0, fl: 'cold' }, V); S3C_OBJC.set(S, Q); return Q; }
+// the whole room from a front camera: everyone at their own business, Noah at his desk (o.noah(ctx) draws him)
+function s3cObjClass(ctx, C, t, Lt, o = {}) {
+    const list = SA_CLASS.slice().sort((a, b) => saToCam(C, b.X, 1, b.Zd)[2] - saToCam(C, a.X, 1, a.Zd)[2]);
+    for (const S of list) { const bb = sa2GroupBox(C, S); if (bb[2] < -50 || bb[0] > W + 50 || bb[3] < -50 || bb[1] > H + 50) continue;
+        if (S.r === 3 && S.c === 2) { if (o.noah) o.noah(ctx); continue; }
+        const Q = S.empty ? S : s3cObjStudent(S), b = o.dof ? o.dof(saToCam(C, S.X, 1.1, S.Zd + 0.3)[2]) : 0;
+        if (b < 0.6) sa2Scoped(ctx, bb, () => sa2DrawStudentGroup(ctx, C, Q, t, Lt, o));
+        else saBlurLayer(ctx, 's3cOb', b, x => sa2Scoped(x, bb, () => sa2DrawStudentGroup(x, C, Q, t, Lt, o))); }
+}
+// over Ms Hale's shoulder at the front (her back soft at the left edge): Maya in the middle of the room, Noah small at
+// the back with his head down; the class around them at their own business
+function s3cCam8(t) { const u = easeInOut(clamp((t - S3C.open) / 1.74), 2), d = saDrift(t, 0.004, 41); return s3cLook([-1.5 + 0.06 * u + d.x, 1.7 + d.y, 0.42 + 0.1 * u], [-0.55, 1.12, 3.9], 1300 + 70 * u, { cy: 680 }); }
+shot(S3C.open, S3C.b20, (ctx, lt, t) => {
+    const C = s3cCam8(t), Lt = LT_SA_SCHOOL, M = sa2Seat(1, 1), call = easeInOut(clamp((t - 31.55) / 0.35), 2), nod = Math.max(0, Math.sin(clamp((t - 32.62) / 0.5) * Math.PI * 2));
+    ctx.fillStyle = '#c8c0b0'; ctx.fillRect(0, 0, W, H);
+    saBlurLayer(ctx, 's3cShell', 1.2, x => { saClassShell(x, C, t, { sun: 1 }); sa2RoomLight(x, C, t, 1); });
+    const fz = saToCam(C, M.X, 1.1, M.Zd + 0.3)[2];
+    s3cObjClass(ctx, C, t, Lt, { dof: z => clamp(Math.abs(1 / z - 1 / fz) * 20, 0, 6), noah: x => s3cNoahSeated(x, C, t, Lt, s3cNoahEx(t, { ex: { pitch: 0.3, lookY: 0.75, browUp: 0.3, browIn: 0.4 }, blinks: [31.9, 32.8] }), { R: { w: [S3C_NX - 0.1, 0.77, S3C_NBZ + 0.07], pose: 'hold', roll: 0.5, pitch: 0.6, pen: 1 }, L: { w: [S3C_NX + 0.18, 0.766, S3C_NBZ + 0.1], pose: 'relaxed', roll: -0.2, pitch: 1.1 }, nb: { circle: 1, circle2: 1 } }) });
+    sa2Falloff(ctx, C, 1); sa2SunAir(ctx, C, t, 1);
+    // Ms Hale's back, soft in the foreground: she turns her head to Maya as the hand goes up, a nod when she answers
+    saBlurLayer(ctx, 's3cFg', 7, x => {
+        const P = S3C_TEACH, hp = saP(C, -1.62, 1.58 - 0.02 * nod, 0.98), s = saScaleAt(C, -1.62, 1.53, 0.98);
+        s3cBackBust(x, hp[0], hp[1], s, P, { turn: 0.55 * call + 0.1, pitch: 0.05 + 0.15 * nod, lx: -1, t, breath: Math.sin(t * 1.5), shift: 0.3 * Math.sin(t * 0.9), rim: Lt.rim, rimK: 0.7 });
+    });
+}, { post: { grade: SA_GRADE.real, vig: 0.75, grain: 0.06 } });
