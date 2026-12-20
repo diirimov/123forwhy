@@ -35,5 +35,25 @@ const LAB = [
     // 7: bedroom from the corner by the mirror (shot 5)
     ctx => { const C = saCam({ pos: [1.6, 1.3, 0.2], yaw: -0.62, pitch: -0.2, f: 900 }); saBedroom(ctx, C, 6.0, {});
         saNoahFig(ctx, C, 0.62, 0.95, Math.PI, Object.assign({}, SA_EX.tense, { blink: 0 }), LT_SA_ROOM, 6.0, {}); },
+    // 8: Noah, the model sheet: the whole figure from the front (backpack on) and in 3/4 (the tee he gets up in),
+    // four expressions below; the corridor students' line-up is page 9
+    ctx => { bg(ctx, '#e6dccb', '#a89884'); const Lt = LT_SA_HOME, C = saCam({ pos: [0, 1.0, -4.2], yaw: 0, pitch: 0, f: 2050, cy: 560 });
+        const fl = saP(C, 0, 0, 0); ctx.fillStyle = 'rgba(60,40,30,0.12)'; ctx.fillRect(0, fl[1] - 6, W, 12);
+        saNoahFig(ctx, C, -0.48, 0, Math.PI, Object.assign({ blink: 0 }, SA_EX.neutral), Lt, 1.0, { pack: true, fo: { legs: { L: { th: 0.0, kn: 0.03, fd: -0.3 }, R: { th: 0.0, kn: 0.05, fd: 0.3 } }, weight: 0.2 } });
+        saNoahFig(ctx, C, 0.5, 0, Math.PI - 0.4, Object.assign({ blink: 0 }, SA_EX.tense), Lt, 1.0, { P: Object.assign({}, SA_NOAH, { top: 'tee', topCol: '#eeeae2', hoodCol: '#eeeae2', sleeveCol: '#eeeae2' }) });
+        label(ctx, 300, fl[1] + 60, 'front · hoodie + backpack'); label(ctx, 790, fl[1] + 60, '3/4 · the white tee');
+        ctx.save(); ctx.font = '900 54px Inter'; ctx.fillStyle = '#1a1410'; ctx.textAlign = 'center'; ctx.fillText('NOAH, 17', W / 2, 1210); ctx.font = '600 25px Inter'; ctx.fillText('messy dark-brown hair · brown eyes · tired under-eyes · a mole on his cheek', W / 2, 1252); ctx.fillText('muted blue oversized hoodie · dark trousers · white sneakers · a backpack', W / 2, 1288); ctx.restore();
+        const ex = [[SA_EX.neutral, 'neutral', -0.2], [SA_EX.anxious, 'anxious', 0.0], [SA_EX.forced, 'practised smile', 0.15], [SA_EX.fear, 'fear', 0.25]];
+        ex.forEach(([e, l, yaw], i) => { const x = 140 + i * 267, y = 1530, s = 0.4, ee = Object.assign({ blink: 0 }, e, { yaw });
+            saPackTop(ctx, x, y, s, SA_NOAH, ee, Lt); hvFace(ctx, x, y, s, SA_NOAH, ee, Lt, 1.0, {}); saStraps(ctx, x, y, s, SA_NOAH, ee, Lt, 1.0); label(ctx, x, 1385, l); });
+    },
+    // 9: the corridor cast (who shares the school with him): ten of them standing, seeded faces and clothes
+    ctx => { bg(ctx, '#e6dccb', '#a89884'); const Lt = LT_SA_COR, C = saCam({ pos: [0, 1.0, -6.4], yaw: 0, pitch: 0, f: 1900, cy: 560 }); const K = SA_COR_CAST;
+        const row1 = [K.zoe, K.lily, K.b1, K.g3, K.b2], row2 = [K.g5, K.b6, K.g7, K.b8, K.teach];
+        row1.forEach((P, i) => saFigAt(ctx, C, -1.3 + i * 0.65, 0, Math.PI + (i - 2) * 0.12, P, { blink: 0, smile: 0.2 }, Lt, 1.0, { armsFn: SA_ARMS.hang() }));
+        const C2 = saCam({ pos: [0, 1.0, -6.4], yaw: 0, pitch: 0, f: 1900, cy: 1440 });
+        row2.forEach((P, i) => saFigAt(ctx, C2, -1.3 + i * 0.65, 0, Math.PI + (i - 2) * 0.12, P, { blink: 0, smile: 0.15 }, Lt, 1.0, { armsFn: SA_ARMS.hang() }));
+        label(ctx, W / 2, 1900, 'corridor students (Zoe and Lily first) · seeded faces, no clones');
+    },
 ];
 window.renderFrame = function (t) { const p = Math.round(t); octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, W, H); octx.save(); LAB[p](octx); octx.restore(); };

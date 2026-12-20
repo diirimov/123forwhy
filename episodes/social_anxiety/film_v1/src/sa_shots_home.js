@@ -93,7 +93,12 @@ shot(8.6957, 9.5652, (ctx, lt, t) => {
     const up = easeInOut(clamp((t - 8.74) / 0.18), 2), push = easeInOut(clamp((t - 8.86) / 0.2), 2), down = easeInOut(clamp((t - 9.15) / 0.2), 2), fall = easeOut(clamp((t - 9.22) / 0.22), 2);
     const ex = Object.assign({}, SA_EX.tense, { fringe: push * (1 - 0.65 * fall), lookY: -0.45 * up * (1 - down) + 0.1, lookX: 0.05, browUp: 0.4 * up, pitch: -0.06 * up, breath: saBreath(t), blink: saBlink(t, [9.3]), press: 0.3 + 0.2 * fall, browIn: 0.4 + 0.25 * fall });
     const armsFn = (hp, s) => { const a = up * (1 - down); if (a < 0.02) return undefined;
-        return { R: { w: [lerp(hp[0] + 300 * s, hp[0] + 250 * s - 40 * s * push, a), lerp(hp[1] + 1000 * s, hp[1] - 40 * s - 60 * s * push, a)], elbow: [lerp(hp[0] + 360 * s, hp[0] + 470 * s, a), lerp(hp[1] + 820 * s, hp[1] + 300 * s, a)], hand: { poseA: 'relaxed', poseB: 'stroke', k: a, roll: 0.35 }, handRot: lerp(-Math.PI, -1.15 - 0.2 * push, a) } }; };
+        // the hand rises out at the side (never across the throat): the wrist arcs outward, the fingers follow the
+        // forearm until the last third, then turn in over the brow
+        const w = [lerp(hp[0] + 300 * s, hp[0] + 250 * s - 40 * s * push, a) + 170 * s * Math.sin(Math.PI * a), lerp(hp[1] + 1000 * s, hp[1] - 40 * s - 60 * s * push, a)];
+        const el = [lerp(hp[0] + 360 * s, hp[0] + 470 * s, a) + 60 * s * Math.sin(Math.PI * a), lerp(hp[1] + 820 * s, hp[1] + 300 * s, a)];
+        const along = Math.atan2(w[1] - el[1], w[0] - el[0]) + Math.PI / 2, kk = smooth((a - 0.55) / 0.45);
+        return { R: { w, elbow: el, hand: { poseA: 'relaxed', poseB: 'stroke', k: a, roll: 0.35 }, handRot: lerp(along, -1.15 - 0.2 * push, kk) } }; };
     saMirrorPOV(ctx, t, { f: 1950, pitch: -0.16 }, ex, { P: saFit(4), armsFn, blur: 2.4 });
 }, { post: { grade: SA_GRADE.home, vig: 0.95, grain: 0.06 } });
 // ---------------------------------------------------------------- shot 8: DROPOUT, the practised smile, stillness

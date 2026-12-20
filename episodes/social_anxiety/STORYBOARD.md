@@ -12,6 +12,11 @@ Protagonist: **Noah**, 17 (name for the sources only; never shown on screen). Na
 
 ## Opening preview, 0–15 s (the gate: rendered at final quality)
 
+Built in `film_v1/` (see its README for the shot-by-shot sync as rendered). As built: shot 5 holds a shirt on a
+hanger and flings it; shot 6's outfits are rust shirt, cream tee, mustard cardigan, navy shirt, hoodie; the girls
+in shot 11 are Zoe (dark curls, mustard cardigan) and Lily (auburn ponytail, lilac top, phone in hand — the
+plant for the reality cut).
+
 | # | Time (s) | Frames | Bar.beat | Music | Picture | Text |
 |---|---|---|---|---|---|---|
 | 1 | 0.000–0.870 | 0–52 | 1.1–1.3 | the loop from sample 0, kicks | **ECU, his hand on the classroom door lever** (blue hoodie cuff, bitten nails). The fingers tighten on the kicks, the thumb rubs the lever, a breath; the lever goes down on the loop's G♭ (0.65) | narration "Ever feel like…" (0.10) |

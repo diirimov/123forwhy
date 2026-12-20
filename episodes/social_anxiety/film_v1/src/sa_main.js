@@ -44,7 +44,7 @@ window.renderFrame = function (t) {
     octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalAlpha = 1; octx.globalCompositeOperation = 'source-over'; octx.filter = 'none'; octx.drawImage(SCENE, 0, 0);
     post(octx, t, Object.assign({ grade: SA_GRADE.school, grain: 0.065, vig: 0.8 }, typeof sh.post === 'function' ? sh.post(t - sh.a, t) : (sh.post || {})));
     for (const [c, a, rgb] of SA_FLASH) if (t >= c && t < c + 0.4) flash(octx, a * Math.exp(-(t - c) / 0.07), rgb);
-    saTitle(octx, t);
+    if (!window.__NOTITLE) saTitle(octx, t);
     if (!window.__NOCAP) for (const c of CAPS) drawCaption(octx, t, c);
 };
 function saCaptions() {

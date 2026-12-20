@@ -67,7 +67,7 @@ function saNoahWalk(ctx, C, t, ex, Lt, o = {}) {
     const grip = o.grip ?? 0.7, sw = 0.05 * Math.sin((t - SA_WALK_T0) / BM.beat * Math.PI);
     const armsFn = (hp, s, ee) => { const G = saStrapGeo(hp[0], hp[1], s, SA_NOAH, ee, { kind: 'teenFull' }, -1), sk = cv2Socket(hp[0], hp[1], s, SA_NOAH, ee, { kind: 'teenFull' }, -1);
         const w = [G.mid[0] - 8 * s, G.mid[1] + 130 * s - 25 * s * (o.sq || 0)];
-        return { L: { w, elbow: [sk[0] - 120 * s, sk[1] + 470 * s], hand: { pose: 'fist', k: grip, roll: 0.85 }, handRot: -0.2 }, R: { swing: sw } }; };
+        return { L: { w, elbow: [sk[0] - 120 * s, sk[1] + 470 * s], hand: { pose: 'fist', k: grip, roll: 0.85 }, handRot: 0.95 }, R: { swing: sw } }; };
     return saFigAt(ctx, C, SA_NX, Z, Math.PI, SA_NOAH, e, Lt, t, { eyeY: 1.6 + 0.022 * (b - 0.5), fo: { legs: W.legs, weight: W.weight }, armsFn, pack: true, straps: { pull: { L: 0.3 + 0.3 * (o.sq || 0), R: 0 } } });
 }
 // ---------------------------------------------------------------- shot 10: the walk
