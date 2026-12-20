@@ -617,6 +617,7 @@ function saMirror2(ctx, t, cam, ex, o = {}) {
     const hp = saP(C, X, Y, Z), s = saScaleAt(C, X, Y, Z);
     // the window behind him: warm light wrapping round his head and shoulders (on the window side, screen left here)
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, hp[0] - 260 * s, hp[1] + 60 * s, 10, 820 * s, [[0, 'rgba(255,210,150,0.26)'], [0.5, 'rgba(255,210,150,0.1)'], [1, 'rgba(255,210,150,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
+    if (o.before) o.before(ctx, C, hp, s, P, Lt);
     const arms = o.arms ? o.arms(hp, s, P, Lt) : undefined;
     const r = saNoahAt(ctx, C, X, Y, Z, Math.PI, ex, Lt, t, Object.assign({ P }, arms !== undefined ? { arms } : {}, o.pack ? { pack: true, straps: o.straps } : {}));
     if (r && o.after) o.after(ctx, r, C, hp, s, P, Lt);
@@ -638,6 +639,8 @@ const sbPitch = (ly, base = 0.04) => base + 0.1 * clamp(ly / 2, -0.5, 1);
 // of the head, the hem tugged down; the hoodie (the clap 8.261): he pulls the sleeves down over his hands and lets
 // the held breath go, his shoulders dropping a little
 const SA6_TICK = [6.9565, 7.2826, 7.6087, 7.9348, 8.2609];
+// V4: the navy-shirt hem tug's hands (k 3): a hooked grip
+const S3A_HEMH = { pose: { f: [0.6, 0.66, 0.72, 0.78], sp: 0.04, th: { abd: 0.3, opp: 0.6, flex: 0.45 } }, roll: 0.9, size: 1.0, rot: 0.4, at: 'tips', dx: 0 };
 shot(6.9565, 8.2609, (ctx, lt, t) => {
     let k = 0; for (let i = 0; i < SA6_TICK.length; i++) if (t >= SA6_TICK[i] - 1e-6) k = i;
     const lk = t - SA6_TICK[k], P = saFit(k);
@@ -670,8 +673,11 @@ shot(6.9565, 8.2609, (ctx, lt, t) => {
         const tg = Math.sin(Math.PI * clamp((t - 7.95) / 0.15)), u = 1 - smooth(clamp((t - 8.12) / 0.12));
         const g = saGaze(t, [[7.9, 0.0, -0.04], [8.12, -0.25, 0.6], [8.2, 0.12, 0.4]]);
         ex = saMirEx(t, { lookX: g[0], lookY: g[1], pitch: sbPitch(g[1]), yaw: 0.11 * shk, smile: 0.5 * sm, asym: 0.55 * sm, cheek: 0.04 * sm, jaw: 0.03 * sm, shut: 1, browIn: 0.4 + 0.25 * (1 - sm), browUp: 0.35, browAsym: 0.22, press: 0.2 + 0.3 * (1 - sm), blink: saBlink(t, [8.2]), shoulders: 0.45 });
-        arms = (hp, s, P, Lt) => ({ L: saMirArm(hp, s, -1, P, Lt, u, [-150, 1225 + 45 * tg], [-272, 875], { poseA: 'hold', poseB: 'fist', k: 0.7, roll: 0.2 }, Math.PI - 0.25, 'knuckles', 0.25),
-            R: saMirArm(hp, s, 1, P, Lt, u, [152, 1235 + 45 * tg], [276, 880], { poseA: 'hold', poseB: 'fist', k: 0.7, roll: 0.2 }, Math.PI + 0.25, 'knuckles', 0.25) });
+        // V4: the hem tug reads as hands (the 'knuckles' fist from the back read as blobs): fingers hooked over the hem's
+        // edge, the knuckles and the thumb turned a little to the lens, the wrists in line with the forearms
+        const H = S3A_HEMH, hh = { pose: H.pose, roll: H.roll, size: H.size };
+        arms = (hp, s, P, Lt) => ({ L: saMirArm(hp, s, -1, P, Lt, u, [-150 + H.dx, 1225 + 45 * tg], [-272, 875], hh, Math.PI - H.rot, H.at, 0.25),
+            R: saMirArm(hp, s, 1, P, Lt, u, [152 - H.dx, 1235 + 45 * tg], [276, 880], hh, Math.PI + H.rot, H.at, 0.25) });
     }
     saMirror2(ctx, t, { f: 1450, pitch: -0.24 }, ex, { P, arms });
 }, { post: { grade: SA_GRADE.home, vig: 0.9, grain: 0.06 } });
@@ -690,6 +696,11 @@ shot(6.9565, 8.2609, (ctx, lt, t) => {
 // corner last (10.7-11.2), a swallow (10.92), the eyes drop, and both hands come up to his chest pulling the sleeves
 // over them (sweater paws, now at the chest, clear of the caption). Micro-life throughout: breathing, head sway,
 // a slow weight shift, planned blinks and saccades.
+// V4 polish: the hand comes down from the fringe smoothing the side of his hair and brushing down the hoodie (no wave);
+// the held breath lifts chest and shoulders; the smile is smaller and lopsided, in two tries (9.74, then the practised
+// one held 10.48-10.62 for the night memory M4), with a glance away and a swallow (10.80); no sweater paws: he bends
+// for the backpack (10.84), lifts it on its strap with the elbow leading out (the pack swinging under the fist) and
+// slings it; shot 9b opens on the same arm settling (a match on action at 11.3043).
 // keyed splines: s3aK(t, ...values); s3aKs marks a stop (zero velocity at that key)
 function s3aK(t, ...v) { return [t, ...v]; }
 function s3aKs(t, ...v) { const a = [t, ...v]; a.s = true; return a; }
@@ -710,62 +721,161 @@ function s3aPoseObj(h) { return h.poseA ? cv2PoseMix(h.poseA, h.poseB, h.k ?? 0)
 function s3aMix(A, B, k) {
     if (k <= 0) return A; if (k >= 1) return B;
     return { w: [lerp(A.w[0], B.w[0], k), lerp(A.w[1], B.w[1], k)], elbow: [lerp(A.elbow[0], B.elbow[0], k), lerp(A.elbow[1], B.elbow[1], k)], handRot: s3aAng(A.handRot, B.handRot, k),
-        hand: { pose: cv2PoseMix(s3aPoseObj(A.hand), s3aPoseObj(B.hand), k), roll: lerp(A.hand.roll ?? 0, B.hand.roll ?? 0, k), size: lerp(A.hand.size ?? 1.08, B.hand.size ?? 1.08, k) },
+        hand: { pose: cv2PoseMix(s3aPoseObj(A.hand), s3aPoseObj(B.hand), k), roll: lerp(A.hand.roll ?? 0, B.hand.roll ?? 0, k), size: lerp(A.hand.size ?? 1.08, B.hand.size ?? 1.08, k), pitch: lerp(A.hand.pitch ?? 0, B.hand.pitch ?? 0, k) },
         cuffOver: lerp(A.cuffOver ?? 24, B.cuffOver ?? 24, k), sh: lerp(A.sh || 0, B.sh || 0, k) };
 }
-// the free (keyed) paths of each arm, in face units from the eye point: [t, wx, wy, ex, ey, handRot, roll, soft->stroke, ->fist]
-const S3A_RFREE = [s3aKs(8.50, 142, 730, 280, 936, -0.2, 0.3, 0, 0), s3aK(8.56, 190, 668, 318, 908, -0.05, 0.6, 0, 0), s3aK(8.62, 280, 540, 410, 800, 0.02, 0.95, 0, 0), s3aK(8.70, 352, 380, 482, 660, -0.14, 1.1, 0.15, 0),
-    s3aK(8.78, 360, 150, 520, 450, -0.5, 1.0, 0.5, 0), s3aK(8.83, 300, 0, 496, 320, -0.85, 0.72, 0.9, 0), s3aK(8.86, 262, -85, 476, 250, -1.05, 0.6, 1, 0), s3aK(9.06, 232, -145, 476, 250, -1.2, 0.6, 1, 0), s3aKs(9.13, 228, -150, 478, 252, -1.22, 0.6, 1, 0),
-    s3aK(9.20, 300, -40, 490, 340, -0.9, 0.85, 0.6, 0), s3aK(9.28, 390, 200, 470, 560, -0.35, 1.1, 0.2, 0), s3aK(9.36, 440, 560, 400, 800, 0.35, 1.05, 0, 0), s3aK(9.44, 410, 900, 330, 910, 2.0, 1.25, 0, 0),
-    s3aK(9.54, 330, 1300, 296, 960, 2.75, 1.33, 0, 0), s3aK(9.64, 306, 1442, 290, 966, 3.3, 1.35, 0, 0), s3aK(9.78, 296, 1424, 290, 965, 3.08, 1.35, 0, 0), s3aKs(9.95, 300, 1430, 290, 965, 3.14, 1.35, 0, 0),
-    s3aKs(10.86, 300, 1430, 290, 965, 3.14, 1.35, 0, 0), s3aK(10.95, 322, 1220, 310, 960, 3.53, 1.3, 0, 0.2), s3aK(11.03, 250, 900, 304, 954, 4.98, 1.15, 0, 0.6), s3aKs(11.12, 173, 700, 300, 950, 5.94, 1.0, 0, 0.9)];
-const S3A_LFREE = [s3aKs(8.50, -142, 740, -276, 930, 0.2, 0.3, 0, 0), s3aK(8.56, -196, 850, -292, 955, 1.3, 1.15, 0, 0), s3aK(8.66, -262, 1150, -294, 962, 2.6, 1.32, 0, 0),
-    s3aK(8.78, -304, 1446, -290, 966, 3.3, 1.35, 0, 0), s3aK(8.90, -293, 1422, -290, 965, 3.06, 1.36, 0, 0), s3aKs(9.03, -300, 1430, -290, 965, 3.14, 1.35, 0, 0),
-    s3aKs(10.90, -300, 1430, -290, 965, 3.14, 1.35, 0, 0), s3aK(10.99, -322, 1220, -310, 960, 2.75, 1.3, 0, 0.2), s3aK(11.07, -246, 892, -300, 950, 1.3, 1.15, 0, 0.6), s3aKs(11.16, -167, 692, -296, 946, 0.34, 1.0, 0, 0.9)];
-// a soft, closed hand for the free paths: the fingers together and a little curled, the thumb in (no fan, no "V")
-const S3A_SOFT = { f: [0.24, 0.26, 0.28, 0.31], sp: 0.0, th: { abd: 0.06, opp: 0.42, flex: 0.4 } };
+// the free (keyed) paths of each arm, in face units from the eye point: [t, wx, wy, ex, ey, handRot, roll, soft->stroke, ->fist, ->flat]
+// V4: the hand goes up and comes down loosely closed and turned edge-on (no open palm beside his face). From the fringe
+// it does not wave down through the air: it smooths the side of his hair down over the ear (in contact, the fingers
+// trailing), turns flat at his neck and brushes down the front of the hoodie (one more check of how he looks), the elbow
+// leading out by his ribs, and drops off the bottom of the frame to hang; the hand follows the forearm's line through
+// the drop (S3A_RTRAIL), the wrist bent only a little toward the body (never back). The right arm hangs until 10.8,
+// when the backpack pickup takes it over (S3A_RPICK)
+const S3A_RFREE = [s3aKs(8.50, 142, 730, 280, 936, -0.2, 0.3, 0, 0, 0), s3aK(8.56, 190, 668, 318, 908, -0.05, 0.55, 0, 0, 0), s3aK(8.62, 280, 540, 410, 800, 0.02, 0.75, 0, 0, 0), s3aK(8.70, 352, 380, 482, 660, -0.14, 0.85, 0.1, 0, 0),
+    s3aK(8.78, 360, 150, 520, 450, -0.5, 0.9, 0.45, 0, 0), s3aK(8.83, 300, 0, 496, 320, -0.85, 0.72, 0.9, 0, 0), s3aK(8.86, 262, -85, 476, 250, -1.05, 0.6, 1, 0, 0), s3aK(9.06, 232, -145, 476, 250, -1.2, 0.6, 1, 0, 0), s3aKs(9.13, 228, -150, 478, 252, -1.22, 0.6, 1, 0, 0),
+    s3aK(9.21, 270, 70, 430, 512, -0.32, 1.0, 1, 0, 0), s3aK(9.29, 282, 234, 416, 685, -0.25, 1.3, 0.95, 0, 0), s3aK(9.35, 280, 418, 355, 878, -0.15, 1.3, 0.7, 0, 0.2),
+    s3aK(9.41, 180, 640, 420, 960, -1.2, 0.15, 0, 0, 1), s3aK(9.48, 170, 860, 440, 1000, -1.4, 0.15, 0, 0, 1), s3aK(9.55, 232, 1150, 380, 1000, 2.2, 0.6, 0, 0, 0.5),
+    s3aK(9.65, 304, 1440, 290, 966, 3.25, 1.2, 0, 0, 0), s3aK(9.78, 296, 1424, 290, 965, 3.08, 1.35, 0, 0, 0), s3aKs(9.95, 300, 1430, 290, 965, 3.14, 1.35, 0, 0, 0),
+    s3aKs(11.4, 300, 1430, 290, 965, 3.14, 1.35, 0, 0, 0)];
+// the hand along the forearm through the drop: [t, 0 = the keyed direction .. 1 = the forearm's line, + the wrist's bend (- toward the body)]
+const S3A_RTRAIL = [s3aKs(9.14, 0, 0), s3aK(9.21, 1, 0.0), s3aK(9.35, 1, 0.0), s3aK(9.41, 1, -0.5), s3aK(9.5, 1, -0.4), s3aK(9.6, 1, 0.0), s3aKs(9.7, 0, 0)];
+const S3A_LFREE = [s3aKs(8.50, -142, 740, -276, 930, 0.2, 0.3, 0, 0, 0), s3aK(8.56, -196, 850, -292, 955, 1.3, 1.15, 0, 0, 0), s3aK(8.66, -262, 1150, -294, 962, 2.6, 1.32, 0, 0, 0),
+    s3aK(8.78, -304, 1446, -290, 966, 3.3, 1.35, 0, 0, 0), s3aK(8.90, -293, 1422, -290, 965, 3.06, 1.36, 0, 0, 0), s3aKs(9.03, -300, 1430, -290, 965, 3.14, 1.35, 0, 0, 0),
+    s3aKs(10.92, -300, 1430, -290, 965, 3.14, 1.35, 0, 0, 0), s3aK(11.04, -318, 1440, -296, 968, 3.2, 1.35, 0, 0, 0), s3aK(11.18, -286, 1415, -286, 962, 3.05, 1.35, 0, 0, 0), s3aKs(11.4, -300, 1430, -290, 965, 3.14, 1.35, 0, 0, 0)];
+// a soft, closed hand for the free paths: the fingers together and loosely curled, the thumb tucked in behind the
+// index (V4: with it out the rising hand read as an open "C" beside his face)
+const S3A_SOFT = { f: [0.36, 0.42, 0.48, 0.55], sp: 0.0, th: { abd: 0.0, opp: 0.55, flex: 0.5 } };
 // fingers together and soft on the hair (the stock 'stroke' spreads them into a fan beside his eye)
 const S3A_STROKE = { f: [0.13, 0.14, 0.16, 0.19], sp: 0.02, th: { abd: 0.12, opp: 0.3, flex: 0.36 } };   // the thumb tucked in, not at his eye
-function s3aFree(K, t, hp, s, sd, P) {
+// a flat hand brushing down the hoodie (the cream-tee smooth of shot 6)
+const S3A_FLAT = cv2PoseMix('flat', 'drape', 0.6);
+function s3aFree(K, t, hp, s, sd, P, trail) {
     const v = s3aSpl(t, K), F = (x, y) => [hp[0] + x * s, hp[1] + y * s];
     // hanging: a slow pendulum sway, never quite still
     const hang = clamp((v[1] - 1200) / 230), sw = hang * (5 * Math.sin(t * 1.27 + sd * 1.7) + 2.5 * Math.sin(t * 2.3 + sd));
     const relx = S3A_SOFT, str = S3A_STROKE, fist = cv2PoseMix('hold', 'fist', 0.9);
-    return { w: F(v[0] + sw, v[1]), elbow: F(v[2] + 0.4 * sw, v[3]), handRot: v[4] + 0.02 * sw, hand: { pose: cv2PoseMix(cv2PoseMix(relx, str, clamp(v[6])), fist, clamp(v[7] / 0.9)), roll: v[5], size: lerp(1.08, 0.84, clamp((v[7] - 0.5) / 0.4)) }, cuffOver: 24, sh: 0 };
+    const w = F(v[0] + sw, v[1]), el = F(v[2] + 0.4 * sw, v[3]);
+    let rot = v[4] + 0.02 * sw;
+    if (trail) { const [k, fl] = s3aSpl(t, trail); if (k > 0) rot = s3aAng(rot, Math.atan2(w[1] - el[1], w[0] - el[0]) + Math.PI / 2 + sd * fl, k); }
+    const pose = cv2PoseMix(cv2PoseMix(cv2PoseMix(relx, str, clamp(v[6])), fist, clamp(v[7] / 0.9)), S3A_FLAT, clamp(v[8]));
+    return { w, elbow: el, handRot: rot, hand: { pose, roll: v[5], size: lerp(1.08, 0.84, clamp((v[7] - 0.5) / 0.4)) }, cuffOver: 24, sh: 0, flat: clamp(v[8]) };
+}
+// V4: the backpack pickup (his right arm): [t, wx, wy, ex, ey, wrist offset from the forearm's line, roll, ->fist]. He
+// reaches down past the frame's edge (10.84-11.01) and takes the pack by its shoulder strap; he straightens and lifts it
+// with the elbow leading out and up (the forearm comes in from the frame's edge, the pack swinging under the fist beside
+// him), then slings it: the elbow drops, the fist whips up to the front of his shoulder and the pack swings round behind
+// him; the cut (11.3043) lands as the strap reaches the shoulder (shot 9b goes on from there). The arm keeps its lengths
+// (upper ~560, forearm ~465 units from the socket at 246,404), so the forearm never shortens into a stalk
+const S3A_RPICK = [s3aKs(10.84, 300, 1430, 290, 965, 0, 1.35, 0), s3aK(10.93, 330, 1475, 312, 1005, 0, 1.3, 0.25), s3aKs(11.01, 342, 1500, 322, 1030, 0.05, 1.25, 0.9),
+    s3aK(11.09, 400, 1380, 470, 900, 0.05, 1.15, 0.9), s3aK(11.16, 430, 1150, 650, 760, 0.08, 1.0, 0.9), s3aK(11.23, 400, 860, 770, 580, 0.1, 0.9, 0.9),
+    s3aK(11.3043, 300, 560, 700, 760, 0.12, 0.8, 0.9), s3aK(11.36, 270, 540, 600, 840, 0.12, 0.8, 0.9)];
+const S3A_FORE = 465, S3A_PSG = 1;   // the forearm's full length (face units, rest pose); the side the hand pitches to
+function s3aPickV(t) { const v = s3aSpl(t, S3A_RPICK), dx = v[0] - v[2], dy = v[1] - v[3], l = Math.hypot(dx, dy) || 1;
+    // the hand pitches toward the lens as much as the forearm is shortened (a short forearm with a full-length hand read as a stalk)
+    const pit = S3A_PSG * Math.acos(clamp(l / (S3A_FORE * 0.92), 0.25, 1)) * clamp((t - 11.02) / 0.04) * (1 - clamp((t - 11.4) / 0.1));
+    return { v, dx: dx / l, dy: dy / l, pit }; }
+function s3aPick(t, hp, s, sd, P) {
+    const { v, pit } = s3aPickV(t), F = (x, y) => [hp[0] + x * s, hp[1] + y * s], w = F(v[0], v[1]), el = F(v[2], v[3]);
+    const fk = clamp(v[6] / 0.9), rot = Math.atan2(w[1] - el[1], w[0] - el[0]) + Math.PI / 2 + sd * v[4];
+    return { w, elbow: el, handRot: rot, hand: { pose: cv2PoseMix(S3A_SOFT, cv2PoseMix('hold', 'fist', 0.9), fk), roll: v[5], size: lerp(1.08, 0.92, fk), pitch: pit }, cuffOver: 24, sh: 0 };
+}
+// the fist's centre on the strap (face units): along the forearm past the wrist, nearer when the hand points at us
+function s3aPickGrip(t) { const { v, dx, dy, pit } = s3aPickV(t), k = 105 * Math.cos(pit); return [v[0] + dx * k, v[1] + dy * k]; }
+// the pack on its strap is a pendulum hung from the fist (its centre of mass ~450 units below), integrated from the grab
+// (11.01) to t in fixed steps every frame (stateless): it lags as he lifts, swings out as the fist turns in, floats as the
+// fist stops at his shoulder. Returns the strap's angle from straight down (+ toward his side)
+function s3aPackSwing(t) {
+    const g = 18600, L = 450, dt = 1 / 240, c = 3.0; let th = 0.0, om = 0.0;
+    const acc = (u) => { const a = s3aPickGrip(u - dt), b = s3aPickGrip(u), d = s3aPickGrip(u + dt); return [(a[0] - 2 * b[0] + d[0]) / (dt * dt), (a[1] - 2 * b[1] + d[1]) / (dt * dt)]; };
+    for (let u = 11.01; u < t; u += dt) { const h = Math.min(dt, t - u), [ax, ay] = acc(u);
+        const al = (-ax * Math.cos(th) - (g - ay) * Math.sin(th)) / L - c * om; om += al * h; th += om * h; }
+    return clamp(th, -1.4, 1.4);
+}
+// the backpack hanging by one shoulder strap (x, y the strap's root on the pack, ang its hang direction - pi/2), in
+// face units (s); drawn in his space (behind him in the reflection)
+function s3aPackBody(ctx, x, y, s, ang, Lt) {
+    const lx = (Lt && Lt.x) ?? 0.5;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
+    ctx.save(); ctx.filter = 'blur(10px)'; ctx.fillStyle = 'rgba(10,8,8,0.25)'; ctx.beginPath(); ctx.ellipse(24, 260, 170, 250, 0, 0, TAU); ctx.fill(); ctx.restore();
+    const body = new Path2D(); body.moveTo(-148, 60); body.bezierCurveTo(-150, -6, -92, -28, 0, -28); body.bezierCurveTo(92, -28, 150, -6, 148, 60); body.lineTo(160, 432); body.quadraticCurveTo(162, 482, 112, 484); body.lineTo(-112, 484); body.quadraticCurveTo(-162, 482, -160, 432); body.closePath();
+    ctx.fillStyle = lg(ctx, -160, 0, 160, 0, [[0, '#1d2025'], [0.5 + 0.2 * (lx - 0.5), '#363b45'], [1, '#202329']]); ctx.fill(body);
+    ctx.save(); ctx.clip(body);
+    // the front pocket, a sagging dome of fabric with its own zip
+    ctx.fillStyle = lg(ctx, 0, 230, 0, 470, [[0, '#2e333c'], [1, '#22252c']]); ctx.beginPath(); ctx.moveTo(-122, 470); ctx.lineTo(-126, 268); ctx.quadraticCurveTo(0, 226, 126, 268); ctx.lineTo(122, 470); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(12,14,18,0.7)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = 'rgba(150,156,168,0.35)'; ctx.lineWidth = 2; ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(-110, 286); ctx.quadraticCurveTo(0, 248, 110, 286); ctx.stroke(); ctx.setLineDash([]);
+    // the main zip round the top, its mustard pull swinging
+    ctx.strokeStyle = 'rgba(10,12,16,0.75)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-138, 120); ctx.bezierCurveTo(-132, 10, 132, 10, 138, 120); ctx.stroke();
+    ctx.strokeStyle = 'rgba(170,176,186,0.28)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-132, 116); ctx.bezierCurveTo(-126, 18, 126, 18, 132, 116); ctx.stroke();
+    // a soft key on the window side, the far edge in shadow
+    ctx.fillStyle = lg(ctx, -160, 0, 160, 0, [[0, 'rgba(255,230,190,0.10)'], [0.4, 'rgba(255,230,190,0)'], [0.8, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.28)']]); ctx.fillRect(-170, -40, 340, 540);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(14,16,22,0.9)'; ctx.lineWidth = 3.2; ctx.stroke(body);
+    ctx.fillStyle = '#d8a83a'; ctx.save(); ctx.translate(-70, 52); ctx.rotate(0.25); ctx.beginPath(); ctx.roundRect(-7, 0, 14, 30, 4); ctx.fill(); ctx.strokeStyle = '#6a4a10'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.restore();
+    // the other shoulder strap hanging loose down the back panel's edge
+    ctx.strokeStyle = '#363b46'; ctx.lineWidth = 44; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(92, 10); ctx.bezierCurveTo(150, 120, 188, 260, 150, 400); ctx.stroke();
+    ctx.strokeStyle = 'rgba(14,16,22,0.7)'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(92, 10); ctx.bezierCurveTo(150, 120, 188, 260, 150, 400); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+}
+// the pack on its strap from his fist, swinging (drawn in his space, behind him in the reflection)
+function s3aPackOnStrap(ctx, t, hp, s, Lt) {
+    if (t < 11.01) return;
+    const g0 = s3aPickGrip(t), G = [hp[0] + g0[0] * s, hp[1] + g0[1] * s], th = s3aPackSwing(t), Ls = 200 * s, d = [Math.sin(th), Math.cos(th)];
+    const R = [G[0] + d[0] * Ls, G[1] + d[1] * Ls];
+    s3aPackBody(ctx, R[0], R[1], s, -th, Lt);
+    // the strap from the pack's top up into his fist (a little slack in it)
+    const m = [(G[0] + R[0]) / 2 - d[1] * 14 * s, (G[1] + R[1]) / 2 + d[0] * 14 * s];
+    ctx.save(); ctx.lineCap = 'butt'; ctx.strokeStyle = '#363b46'; ctx.lineWidth = 40 * s; ctx.beginPath(); ctx.moveTo(R[0], R[1]); ctx.quadraticCurveTo(m[0], m[1], G[0], G[1]); ctx.stroke();
+    ctx.strokeStyle = 'rgba(14,16,22,0.65)'; ctx.lineWidth = 2.2 * s; ctx.setLineDash([6 * s, 5 * s]); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
 }
 const S3A_FACE = [   // [t, smile, asym, browIn, browUp, press, shoulders, hunch, roll, yaw, pitch, frown]
     s3aKs(8.2609, 0, 0, 0.5, 0.32, 0.2, 0.52, 0.2, 0, 0, 0, 0), s3aK(8.50, 0, 0, 0.44, 0.32, 0.2, 0.46, 0.18, 0, 0, 0, 0), s3aK(8.70, 0, 0, 0.4, 0.3, 0.22, 0.3, 0.16, 0.005, 0, 0, 0),
     s3aK(8.86, 0, -0.05, 0.42, 0.55, 0.2, 0.36, 0.15, 0.02, 0, -0.06, 0), s3aK(9.06, 0, -0.05, 0.42, 0.6, 0.22, 0.38, 0.15, 0.03, 0, -0.07, 0), s3aK(9.20, 0, -0.1, 0.55, 0.45, 0.3, 0.4, 0.15, 0.02, 0, -0.03, 0.1),
-    s3aK(9.36, 0, -0.2, 0.72, 0.3, 0.52, 0.42, 0.16, 0, -0.02, 0.03, 0.22), s3aK(9.52, 0, -0.1, 0.6, 0.32, 0.45, 0.46, 0.16, -0.005, 0, 0.01, 0.15),
-    s3aK(9.62, 0.02, 0.2, 0.5, 0.34, 0.25, 0.52, 0.17, 0, 0, 0, 0.05), s3aK(9.76, 0.14, 0.55, 0.46, 0.36, 0.1, 0.53, 0.17, 0.03, 0.02, -0.01, 0), s3aK(9.92, 0.4, 0.35, 0.42, 0.38, 0.02, 0.53, 0.16, 0.045, 0.02, -0.015, 0),
-    s3aK(10.0, 0.44, 0.32, 0.42, 0.38, 0, 0.52, 0.16, 0.045, 0.015, -0.015, 0), s3aK(10.1, 0.27, 0.4, 0.45, 0.34, 0.1, 0.36, 0.14, 0.02, 0, 0.01, 0), s3aK(10.217, 0.36, 0.35, 0.44, 0.34, 0.05, 0.38, 0.14, 0, -0.01, 0, 0),
-    s3aK(10.30, 0.62, 0.3, 0.4, 0.38, 0, 0.4, 0.14, -0.025, -0.01, -0.01, 0), s3aK(10.55, 0.72, 0.28, 0.45, 0.44, 0, 0.42, 0.14, -0.03, 0, -0.01, 0), s3aK(10.72, 0.68, 0.32, 0.55, 0.52, 0, 0.46, 0.15, -0.02, 0.03, 0, 0),
-    s3aK(10.88, 0.48, 0.42, 0.6, 0.5, 0.1, 0.5, 0.2, 0, 0.02, 0.02, 0.1), s3aK(11.04, 0.2, 0.4, 0.66, 0.4, 0.3, 0.56, 0.27, 0.015, 0, 0.04, 0.25), s3aK(11.18, 0.06, 0.1, 0.64, 0.34, 0.42, 0.58, 0.3, 0.02, 0, 0.05, 0.3),
-    s3aKs(11.3043, 0.02, 0, 0.6, 0.3, 0.45, 0.58, 0.3, 0.02, 0, 0.05, 0.3)];
-// the glass's path: [t, f, pitch, camera x]
-const S3A_CAM = [s3aKs(8.2609, 1450, -0.24, 0.62), s3aK(8.95, 1585, -0.16, 0.672), s3aK(9.6, 1680, -0.135, 0.655), s3aK(10.3, 1775, -0.145, 0.63), s3aKs(11.3043, 1790, -0.185, 0.625)];
+    s3aK(9.36, 0, -0.2, 0.72, 0.3, 0.52, 0.42, 0.16, 0, -0.02, 0.03, 0.22),
+    // V4: the held breath lifts the chest and shoulders; the first try at a smile is one corner, small, and it holds
+    // while his eyes check it; it slips when the breath goes out; on the lead the second try (and "hi"), a practised,
+    // lopsided smile that never reaches his eyes, held a beat too long (the brows creep up); a glance away; one more
+    // try; it fades one corner last, a swallow, and his eyes drop to the backpack
+    s3aK(9.52, 0, -0.1, 0.6, 0.32, 0.45, 0.5, 0.16, -0.005, 0, 0.0, 0.15), s3aK(9.62, 0.0, 0.2, 0.52, 0.34, 0.3, 0.58, 0.16, 0, 0, -0.01, 0.06),
+    s3aK(9.74, 0.16, 0.8, 0.48, 0.36, 0.14, 0.59, 0.16, 0.025, 0.015, -0.01, 0.02), s3aK(9.86, 0.24, 0.75, 0.46, 0.37, 0.1, 0.58, 0.16, 0.035, 0.02, -0.015, 0),
+    s3aK(9.95, 0.2, 0.68, 0.5, 0.36, 0.16, 0.57, 0.16, 0.03, 0.0, 0.0, 0.03), s3aK(10.08, 0.06, 0.5, 0.5, 0.33, 0.24, 0.36, 0.15, 0.012, 0, 0.015, 0.06),
+    s3aK(10.217, 0.16, 0.55, 0.46, 0.34, 0.1, 0.38, 0.14, 0.0, -0.01, 0, 0.0), s3aK(10.32, 0.42, 0.52, 0.42, 0.38, 0.0, 0.4, 0.14, -0.02, -0.01, -0.01, 0),
+    s3aK(10.48, 0.56, 0.5, 0.44, 0.44, 0.0, 0.42, 0.14, -0.03, 0, -0.01, 0), s3aK(10.62, 0.55, 0.5, 0.5, 0.5, 0.0, 0.44, 0.15, -0.025, 0.01, 0, 0),
+    s3aK(10.70, 0.36, 0.58, 0.54, 0.46, 0.08, 0.46, 0.16, -0.01, 0.04, 0.02, 0.05), s3aK(10.78, 0.42, 0.55, 0.56, 0.47, 0.05, 0.47, 0.17, -0.01, 0.02, 0.01, 0.02),
+    s3aK(10.88, 0.16, 0.5, 0.6, 0.36, 0.25, 0.5, 0.2, 0.005, 0.02, 0.04, 0.18), s3aK(10.98, 0.03, 0.2, 0.58, 0.28, 0.4, 0.52, 0.24, 0.02, 0.05, 0.08, 0.26),
+    s3aK(11.08, 0.0, 0.0, 0.6, 0.24, 0.55, 0.5, 0.28, 0.03, 0.07, 0.1, 0.32), s3aK(11.2, 0.0, 0.0, 0.62, 0.24, 0.58, 0.6, 0.26, 0.015, 0.05, 0.06, 0.34),
+    s3aK(11.3043, 0.0, 0.0, 0.6, 0.26, 0.5, 0.64, 0.26, 0.0, 0.03, 0.05, 0.3), s3aK(11.36, 0.0, 0.0, 0.6, 0.26, 0.48, 0.64, 0.26, 0.0, 0.03, 0.05, 0.3)];
+// the glass's path: [t, f, pitch, camera x]; V4: it eases back a little as he bends for the backpack (no stop at the cut)
+const S3A_CAM = [s3aKs(8.2609, 1450, -0.24, 0.62), s3aK(8.95, 1585, -0.16, 0.672), s3aK(9.6, 1680, -0.135, 0.655), s3aK(10.3, 1765, -0.145, 0.63), s3aK(10.86, 1785, -0.16, 0.628),
+    s3aK(11.3043, 1600, -0.2, 0.678), s3aK(11.36, 1578, -0.205, 0.684)];
 shot(8.2609, 11.3043, (ctx, lt, t) => {
     const P = saFit(4), Lt = LT_SA_MIR;
     // ---- the drawstrings (8.29-8.5), then the breath let out (8.46-8.72)
     const pull = smooth(clamp((t - 8.29) / 0.14)) * (1 - 0.5 * smooth(clamp((t - 8.5) / 0.12))), ex2 = Math.sin(Math.PI * clamp((t - 8.46) / 0.26));
     // ---- the fringe: pushed 8.86-9.06, falls back 9.22-9.44
     const push = easeInOut(clamp((t - 8.86) / 0.2), 2), fall = easeOut(clamp((t - 9.22) / 0.22), 2);
-    // ---- the held breath (in 9.45-9.6, held to 10.0, out 10.0-10.18), "hi", the swallow, the paws
+    // ---- the held breath (in 9.45-9.6, held to 10.0, out 10.0-10.18): the chest stays up, a faint tremor in it
     const inh = smooth(clamp((t - 9.45) / 0.15)), outh = smooth(clamp((t - 10.0) / 0.18)), hold = inh * (1 - outh), rec = smooth(clamp((t - 10.18) / 0.4));
-    const breath = saBreath(t, 0.6) * (1 - hold) + 0.5 * hold + 0.02 * Math.sin(t * 23) * hold - 0.35 * outh * (1 - rec) + 0.6 * ex2;
-    const hS = t >= 10.29 && t < 10.39 ? 1 : 0, iS = t >= 10.39 && t < 10.55 ? 1 : 0, ehx = Math.sin(Math.PI * clamp((t - 10.0) / 0.17));
-    const sw = saSwallow(t, 10.92), cuff = smooth(clamp((t - 11.0) / 0.16));
-    const jaw = 0.07 * ex2 + 0.06 * ehx + 0.22 * hS + 0.1 * iS;
+    // ---- the pickup: he bends toward the pack (10.9-11.05), straightens with its weight (11.06-11.26)
+    const bend = easeInOut(clamp((t - 10.86) / 0.15), 2) * (1 - easeInOut(clamp((t - 11.02) / 0.2), 2)), lift = Math.sin(Math.PI * clamp((t - 11.02) / 0.3));
+    const breath = saBreath(t, 0.9) * (1 - hold) + 0.75 * hold + 0.025 * Math.sin(t * 23) * hold - 0.4 * outh * (1 - rec) + 0.6 * ex2 + 0.4 * lift;
+    // "hi" mouthed small on the lead; the swallow as the smile fades
+    const hi = Math.sin(Math.PI * clamp((t - 10.29) / 0.16)), ehx = Math.sin(Math.PI * clamp((t - 10.0) / 0.17));
+    const sw = saSwallow(t, 10.8);
+    const jaw = 0.07 * ex2 + 0.06 * ehx + 0.1 * hi + 0.03 * lift;
     const [smile, asym, browIn, browUp, press, shoulders, hunch, roll, yaw, pitchA, frown] = s3aSpl(t, S3A_FACE);
+    // the eyes: his own eyes, the hair, his mouth (checking the smile), away, back; down to the backpack
     const g = saGaze(t, [[8.25, -0.05, 1.7], [8.5, 0.02, -0.02], [8.6, -0.12, 0.2], [8.7, 0.04, -0.4], [8.9, 0.06, -1.25], [9.16, 0.0, -0.9], [9.27, -0.08, 0.35], [9.36, -0.2, 0.9],
-        [9.52, 0.0, 0.05], [9.72, 0.14, 0.0], [9.84, 0.02, 0.35], [9.93, -0.06, 0.0], [10.08, 0.12, 0.25], [10.2, 0.0, -0.02], [10.62, -0.07, 0.05], [10.72, 0.16, 0.1], [10.84, 0.08, 0.3], [11.05, -0.35, 1.6], [11.2, -0.28, 1.5]]);
-    // micro-life: the head never parks (slow sway), the weight shifts from foot to foot under the frame
+        [9.52, 0.0, 0.05], [9.63, 0.12, 0.04], [9.72, 0.02, 0.42], [9.82, -0.05, 0.02], [9.9, -0.26, 0.72], [9.98, 0.0, 0.1], [10.08, 0.1, 0.32], [10.2, 0.0, -0.02], [10.34, 0.04, 0.36],
+        [10.42, -0.03, 0.0], [10.55, 0.1, -0.04], [10.66, -0.4, 0.45], [10.79, 0.02, 0.06], [10.82, 0.06, 0.42], [10.92, 0.0, 1.3], [11.03, 0.3, 1.7], [11.15, 0.24, 1.25], [11.25, 0.12, 0.85]]);
+    // micro-life: the head never parks; the weight moves from foot to foot (the hips under the frame, the shoulders tilt)
+    const ws = 0.8 * Math.sin(t * 1.1 + 0.6) + 0.5 * smooth(clamp((t - 10.02) / 0.3)) - 0.5 * smooth(clamp((t - 10.82) / 0.3));
     const lyaw = 0.016 * Math.sin(t * 0.83 + 0.4) + 0.006 * Math.sin(t * 2.1), lroll = 0.01 * Math.sin(t * 0.61 + 1.1), lpit = 0.008 * Math.sin(t * 0.97 + 2), mic = 0.012 * Math.sin(t * 9.1) + 0.008 * Math.sin(t * 14.3);
     const open = jaw > 0.03;
-    const ex = saMirEx(t, { lookX: g[0] + mic, lookY: g[1] + mic * 0.6, open: 1 - 0.4 * clamp(g[1] / 2) + 0.05 * clamp((smile - 0.6) / 0.1) * clamp((t - 10.55) / 0.2),
-        pitch: sbPitch(g[1]) + pitchA + lpit + sw.pitch, yaw: yaw + lyaw, roll: roll + lroll, bodyYaw: 0.025 * Math.sin(t * 0.7 + 0.3) + 0.3 * yaw, lean: 0.05 * Math.sin(t * 0.55 + 1),
-        smile, asym, cheek: 0.1 * smile, jaw, shut: open ? 0 : 1, press: press + sw.press, frown, neck: sw.neck, browIn, browUp, browAsym: 0.22,
-        fringe: push * (1 - 0.65 * fall), blink: saBlink(t, [8.48, 9.3, 10.1, 11.22]), breath, shoulders, hunch, strPull: { L: 26 * pull, R: 26 * pull } });
+    const ex = saMirEx(t, { lookX: g[0] + mic, lookY: g[1] + mic * 0.6, open: 1 - 0.4 * clamp(g[1] / 2) + 0.04 * clamp(smile / 0.4),
+        pitch: sbPitch(g[1]) + pitchA + lpit + sw.pitch + 0.1 * bend, yaw: yaw + lyaw + 0.1 * bend, roll: roll + lroll + 0.05 * bend, bodyYaw: 0.025 * Math.sin(t * 0.7 + 0.3) + 0.3 * yaw + 0.12 * bend, lean: 0.28 * ws + 0.5 * bend,
+        smile, asym, cheek: 0.03 * smile, jaw, shut: open ? 0 : 1, press: press + sw.press, frown, neck: sw.neck, browIn, browUp, browAsym: 0.22,
+        fringe: push * (1 - 0.65 * fall), blink: saBlink(t, [8.48, 9.3, 9.99, 10.76, 10.95]), breath, shoulders: shoulders + 0.05 * Math.sin(t * 1.9) * (1 - hold), hunch: hunch + 0.08 * bend, strPull: { L: 26 * pull, R: 26 * pull } });
     const [f, pitch, cx] = s3aSpl(t, S3A_CAM);
     const recd = {};
     const arms = (hp, s, P, Lt) => {
@@ -773,16 +883,10 @@ shot(8.2609, 11.3043, (ctx, lt, t) => {
         const build = sd => {
             const str = saGripSpec(F(sd * 36, (sd > 0 ? 578 : 590) + 26 * pull), F(sd * (sd > 0 ? 280 : 276), sd > 0 ? 936 : 930), s, sd, P, Lt, { poseA: 'pinch', poseB: 'fist', k: 0.45, roll: 0.3 }, -sd * 0.2, 'pinch');
             str.sh = 0.22; str.cuffOver = 24;
-            const fr = s3aFree(sd > 0 ? S3A_RFREE : S3A_LFREE, t, hp, s, sd, P);
-            if (sd > 0) fr.sh = 0.22 * push * (1 - smooth(clamp((t - 9.13) / 0.12)));
+            const fr = s3aFree(sd > 0 ? S3A_RFREE : S3A_LFREE, t, hp, s, sd, P, sd > 0 ? S3A_RTRAIL : null);
+            if (sd > 0) fr.sh = 0.22 * push * (1 - smooth(clamp((t - 9.13) / 0.12))) + 0.26 * (fr.flat || 0);
             let sp = s3aMix(str, fr, smooth(clamp((t - 8.47) / 0.09)));
-            // sweater paws: the free path brings each hand up the side to the chest (the left a beat later), then the fist
-            // closes round its cuff and pulls the sleeve down over it; it never parks (a small tremor, the breath)
-            const paw = smooth(clamp((t - (sd > 0 ? 11.06 : 11.1)) / 0.08));
-            fr.cuffOver = lerp(24, 70, smooth(clamp((t - 10.98) / 0.14)));
-            if (paw > 0) { const tr = saTremor(t, 2.2, sd > 0 ? 3 : 4), pl = cuff * (sd > 0 ? 1 : smooth(clamp((t - 11.04) / 0.16)));
-                const pw = saGripSpec(F(sd * ((sd > 0 ? 122 : 116) + 4 * pl) + tr.x, (sd > 0 ? 560 : 552) + 14 * pl + tr.y), F(sd * (sd > 0 ? 300 : 296), sd > 0 ? 950 : 946), s, sd, P, Lt, { poseA: 'hold', poseB: 'fist', k: 0.9, roll: 1.0, size: 0.84 }, -sd * 0.34, 'knuckles');
-                pw.sh = 0.25; pw.cuffOver = lerp(70, 120, pl); sp = s3aMix(sp, pw, paw); }
+            if (sd > 0) sp = s3aMix(sp, s3aPick(t, hp, s, sd, P), smooth(clamp((t - 10.8) / 0.08)));
             const hf = saHandSh(sp.handRot, sd, P, Lt, sp.hand, 1, { a: sp.sh || 0, dx: sd > 0 ? 6 : 12, dy: sd > 0 ? 22 : 18 });
             const spec = { w: sp.w, elbow: sp.elbow, hand: sp.hand, handRot: sp.handRot, cuffOver: sp.cuffOver, handFn: hf };
             // the right hand over his shoulder, hair, ear and jaw: drawn again after the head (the torso's arms are behind it)
@@ -792,37 +896,57 @@ shot(8.2609, 11.3043, (ctx, lt, t) => {
     };
     // the hand and its cuff drawn again over the head and the shoulder cap (the cuff over the back of the hand, as drawn first)
     const after = (c) => { if (!recd.fn) return; c.save(); c.setTransform(recd.M); recd.fn(c, recd.q); if (recd.cuff) { c.setTransform(recd.cuffM); recd.cuff(); } c.restore(); };
-    saMirror2(ctx, t, { f, pitch, pos: [cx, 1.5, 0.04] }, ex, { P, arms, after, blur: lerp(3.0, 2.2, clamp((t - 8.26) / 2.5)), key: 's3aMir', dx: 0.003 * Math.sin(t * 1.05) });
+    // the pack swings up on its strap behind him (only the part beside him shows)
+    const before = (c, C, hp, s, P, Lt) => s3aPackOnStrap(c, t, hp, s, Lt);
+    saMirror2(ctx, t, { f, pitch, pos: [cx, 1.5, 0.04] }, ex, { P, arms, after, before, blur: lerp(3.0, 2.2, clamp((t - 8.26) / 2.5)), key: 's3aMir', dx: 0.006 * ws + 0.018 * bend, dy: -0.05 * bend + 0.008 * lift });
 }, { post: (lt, t) => { const hold = smooth(clamp((t - 9.5) / 0.15)) * (1 - smooth(clamp((t - 10.0) / 0.2)));
     return { grade: SA_GRADE.home, vig: 0.9 + 0.05 * clamp((t - 8.6) / 0.4) + 0.1 * hold, grain: 0.06 }; } });
 
 // ---------------------------------------------------------------- shot 9b (11.3043-12.1739): his real face, the straps
-// off the mirror's axis (a gentle 3/4 from his left, the room soft behind him), the backpack on; his eyes down; on the
-// clap (11.739) both hands come up and grip the straps at the chest, elbows down by the ribs, dorsal fists round the
-// webbing; the grip tightens, a held breath, a small nod (11.98), planned blinks
+// off the mirror's axis (a gentle 3/4 from his left, the room soft behind him). V4: the cut lands on the sling: the pack
+// drops onto his back, his shoulders shrug up and settle under it (the pack's top bounces and settles), his right hand
+// slides down the strap it just slung, the left comes up from his side; on the clap (11.739) both hands grip the straps
+// at the chest; then he stays alive to the cut: the grip tightens again, a breath, a glance up toward the door and
+// back down, a small nod, the pack still settling, the camera easing in
 shot(11.3043, 12.1739, (ctx, lt, t) => {
-    const Lt = LT_SA_ROOM, C = saCam({ pos: [0.9 - 0.02 * lt, 1.5, 0.16 + 0.04 * lt], yaw: -0.3, pitch: -0.06, f: 1450, cy: 860 });
+    const Lt = LT_SA_ROOM, pin = easeInOut(clamp(lt / 0.87), 1.6), C = saCam({ pos: [0.9 - 0.02 * lt - 0.03 * pin, 1.5 - 0.006 * pin, 0.16 + 0.04 * lt + 0.05 * pin], yaw: -0.3, pitch: -0.06, f: 1450 + 50 * pin, cy: 860 });
     saBlurLayer(ctx, 'room9b2', 5, x => saBedroom(x, C, t, {}));
-    const g = easeInOut(clamp((t - 11.6) / 0.16), 2), sq = clamp((t - 11.739) / 0.1) * (1 - 0.3 * clamp((t - 11.95) / 0.2)), nod = Math.sin(clamp((t - 11.98) / 0.25) * Math.PI);
-    const gz = saGaze(t, [[11.3, 0.25, 0.6], [11.5, 0.15, 1.2], [11.74, 0.2, 1.7], [12.0, 0.1, 1.4]]);
-    const ex = saMirEx(t, { lookX: gz[0], lookY: Math.min(gz[1], 0.6) - 0.25 * nod, open: 1 - 0.45 * clamp(gz[1] / 2), pitch: 0.1 + 0.08 * nod + 0.07 * clamp(gz[1] - 0.6), shoulders: 0.4 + 0.2 * sq, hunch: 0.15 + 0.1 * sq, press: 0.45 + 0.25 * sq, frown: 0.15, browIn: 0.55, browUp: 0.25,
-        breath: saBreath(t, 0.4) * (1 - sq), blink: saBlink(t, [11.42, 12.04]) });
+    const g = easeInOut(clamp((t - 11.58) / 0.18), 2), sq = clamp((t - 11.739) / 0.1) * (1 - 0.3 * clamp((t - 11.92) / 0.14)) + 0.35 * Math.sin(Math.PI * clamp((t - 12.0) / 0.16)), nod = Math.sin(clamp((t - 11.98) / 0.25) * Math.PI);
+    // the pack landing: a shrug up as it drops on (11.30-11.40), down under its weight with an overshoot, settling
+    const land = clamp((t - 11.3043) / 0.5), bnc = Math.exp(-land * 4.5) * Math.cos(land * 14), shrug = 0.32 * Math.sin(Math.PI * clamp((t - 11.3043) / 0.22)) - 0.12 * Math.sin(Math.PI * clamp((t - 11.42) / 0.2));
+    const pdy = -46 * bnc, br = saBreath(t, 0.6) * (1 - 0.6 * sq) + 0.5 * Math.sin(Math.PI * clamp((t - 11.86) / 0.3));
+    const gz = saGaze(t, [[11.3, 0.3, 0.9], [11.42, 0.18, 1.4], [11.6, 0.2, 1.7], [11.86, -0.32, 0.15], [11.97, -0.28, 0.25], [12.06, 0.14, 1.3]]);
+    const ex = saMirEx(t, { lookX: gz[0], lookY: Math.min(gz[1], 0.6) - 0.25 * nod, open: 1 - 0.45 * clamp(gz[1] / 2), pitch: 0.1 + 0.08 * nod + 0.07 * clamp(gz[1] - 0.6) - 0.03 * Math.sin(Math.PI * clamp((t - 11.84) / 0.2)),
+        shoulders: 0.4 + 0.2 * sq + shrug + 0.04 * Math.sin(t * 1.9), hunch: 0.15 + 0.1 * sq + 0.05 * bnc, press: 0.45 + 0.25 * clamp(sq), frown: 0.15, browIn: 0.55 + 0.08 * Math.sin(Math.PI * clamp((t - 12.0) / 0.16)), browUp: 0.25 + 0.1 * Math.sin(Math.PI * clamp((t - 11.84) / 0.2)),
+        roll: 0.015 * Math.sin(t * 0.9 + 0.4) + 0.02 * shrug, breath: br, blink: saBlink(t, [11.4, 11.97]) });
     const X = 0.62, Y = 1.58, Z = 0.9, hp = saP(C, X, Y, Z), s = saScaleAt(C, X, Y, Z);
-    const hc = saHead(C.pos[0] - X, C.pos[2] - Z), rel = clamp(-saWrap(Math.PI - hc) * 0.85, -0.4, 0.4), e = Object.assign({}, ex, { yaw: rel * 0.8, bodyYaw: rel * 0.9 });
+    const hc = saHead(C.pos[0] - X, C.pos[2] - Z), rel = clamp(-saWrap(Math.PI - hc) * 0.85, -0.4, 0.4), e = Object.assign({}, ex, { yaw: rel * 0.8 + 0.06 * Math.sin(Math.PI * clamp((t - 11.84) / 0.24)), bodyYaw: rel * 0.9 });
     // a soft shadow of him on the wall behind (the window key from screen right)
     ctx.save(); ctx.filter = 'blur(40px)'; ctx.fillStyle = 'rgba(30,16,12,0.22)'; ctx.beginPath(); ctx.ellipse(hp[0] - 260 * s, hp[1] + 700 * s, 420 * s, 900 * s, 0.05, 0, TAU); ctx.fill(); ctx.restore();
-    saPackTop(ctx, hp[0], hp[1], s, SA_NOAH, e, Lt);
+    ctx.save(); ctx.translate(0, pdy * s); saPackTop(ctx, hp[0], hp[1], s, SA_NOAH, e, Lt); ctx.restore();
     hvFace(ctx, hp[0], hp[1], s, SA_NOAH, e, Lt, t, { arms: { L: false, R: false } });
-    saStraps(ctx, hp[0], hp[1], s, SA_NOAH, e, Lt, t, { pull: { L: 0.5 * sq, R: 0.5 * sq } });
-    // the arms: hanging at rest, then up to the straps (elbows down by the ribs, fists round the webbing, the backs of
-    // the hands to the lens); a contact shadow of each fist on the strap and the chest
+    const pl = clamp(-bnc) * 0.6 + 0.15 * clamp(land * 3) * (1 - clamp(land * 1.5));
+    saStraps(ctx, hp[0], hp[1], s, SA_NOAH, e, Lt, t, { pull: { L: 0.5 * clamp(sq) + pl, R: 0.5 * clamp(sq) + pl } });
+    // the arms: the right forearm comes in level from the frame's edge (as the mirror left it, slinging the pack), the
+    // elbow drops and the fist settles down the strap; the left comes up from his side; on the clap both grip the straps at the chest (elbows down by the ribs, fists round
+    // the webbing, the backs of the hands to the lens); a contact shadow of each fist on the strap and the chest
     for (const sd of [-1, 1]) { const G = saStrapGeo(hp[0], hp[1], s, SA_NOAH, e, {}, sd), sk = cv2Socket(hp[0], hp[1], s, SA_NOAH, e, {}, sd);
-        // V3: the cut comes from the mirror with his sleeves pulled over his fists at his chest (sweater paws), so here they
-        // start there (a small tremor, never parked) and on the clap move out onto the straps and grip them
-        const tg = [G.mid[0] + sd * 6 * s, G.mid[1] + 150 * s - 20 * s * sq], tr = saTremor(t, 1.6, sd > 0 ? 5 : 6), rest = [tg[0] - sd * 50 * s + tr.x * s, tg[1] + 112 * s + tr.y * s];
-        const w = [lerp(rest[0], tg[0], g), lerp(rest[1], tg[1], g)], el = [sk[0] + sd * lerp(70, 120, g) * s, sk[1] + lerp(520, 470, g) * s];
-        const hand = { poseA: 'hold', poseB: 'fist', k: lerp(0.9, 0.62 + 0.35 * sq, g), roll: lerp(1.0, 0.55, g), size: lerp(0.84, 1.0, g) };
-        const rot = s3aAng(-sd * 0.3, sd * 0.25, g);
-        cvArm2(ctx, sk[0], sk[1], w[0], w[1], s, sd, SA_NOAH, Lt, { sleeve: 'hoodie', col: SA_NOAH.hoodCol, elbow: el, hand, handRot: rot, rootFade: 0.0, cuffOver: lerp(120, 50, g),
+        const tg = [G.mid[0] + sd * 6 * s, G.mid[1] + 150 * s - 20 * s * clamp(sq)], tr = saTremor(t, 1.6, sd > 0 ? 5 : 6);
+        let w, el, base, r0;
+        if (sd > 0) {   // the sling goes on: the fist still rising onto the front of his shoulder (the elbow out, as the mirror
+            // left it), then it slides down the strap and the elbow drops to his ribs, the fist landing on the grip on the clap
+            const a0 = easeOut(clamp((t - 11.3043) / 0.06), 2), a = easeInOut(clamp((t - 11.37) / 0.369), 1.8);
+            const w0 = [sk[0] + sd * lerp(54, 24, a0) * s, sk[1] + lerp(156, 136, a0) * s], e0 = [sk[0] + sd * lerp(454, 354, a0) * s, sk[1] + lerp(356, 436, a0) * s];
+            w = [lerp(w0[0], tg[0], a) + tr.x * s * 0.5 * a, lerp(w0[1], tg[1], a) + tr.y * s * 0.5 * a];
+            el = [lerp(e0[0], sk[0] + sd * 120 * s, a), lerp(e0[1], sk[1] + 470 * s, a)]; base = cv2PoseMix('hold', 'fist', 0.92); r0 = 0.8;
+        } else {        // up from his side
+            const a = easeInOut(clamp((t - 11.36) / 0.3), 2), low = [sk[0] + sd * 70 * s, sk[1] + 760 * s], up = [tg[0] - sd * 40 * s, tg[1] + 130 * s];
+            const start = [lerp(low[0], up[0], a) + tr.x * s, lerp(low[1], up[1], a) + tr.y * s];
+            w = [lerp(start[0], tg[0], g), lerp(start[1], tg[1], g)];
+            el = [sk[0] + sd * lerp(lerp(85, 110, a), 120, g) * s, sk[1] + lerp(lerp(420, 480, a), 470, g) * s]; base = cv2PoseMix(S3A_SOFT, cv2PoseMix('hold', 'fist', 0.6), a); r0 = lerp(1.3, 0.9, a);   // a soft hand, closing as it nears the strap
+        }
+        const hand = { pose: cv2PoseMix(base, cv2PoseMix('hold', 'fist', 0.62 + 0.35 * clamp(sq)), g), roll: lerp(r0, 0.55, g), size: lerp(sd > 0 ? 0.92 : 1.0, 1.0, g) };
+        const rot = Math.atan2(w[1] - el[1], w[0] - el[0]) + Math.PI / 2 + sd * lerp(0.1, 0.18, g);
+        cvArm2(ctx, sk[0], sk[1], w[0], w[1], s, sd, SA_NOAH, Lt, { sleeve: 'hoodie', col: SA_NOAH.hoodCol, elbow: el, hand, handRot: rot, rootFade: 0.0, cuffOver: lerp(sd > 0 ? 30 : 40, 50, g),
             handFn: saHandSh(rot, sd, SA_NOAH, Lt, hand, s, { a: 0.25 + 0.05 * g, dx: -10, dy: 20 }) }); }
 }, { post: { grade: SA_GRADE.home, vig: 1.0, grain: 0.06 } });
