@@ -275,6 +275,12 @@ function s3dTable(ctx, C, xc, zc, o = {}) {
         saBox(ctx, C, x - 0.035, x + 0.035, 0, 0.03, zc - D * 0.8, zc + D * 0.8, { top: leg, front: legD, side: legD });
         saBox(ctx, C, x - 0.03, x + 0.03, 0.03, h - 0.03, zc - 0.03, zc + 0.03, { front: leg, side: legD, back: leg });
         saBox(ctx, C, x - 0.03, x + 0.03, h - 0.06, h - 0.03, zc - D * 0.8, zc + D * 0.8, { front: legD, side: legD, bottom: legD }); }
+    if (C.pos[1] > 0.3) {   // the shade under the top (legs, shins and the floor seen beneath it go dim)
+        const veil = Q => { const a = saP(C, Q[0][0], h - 0.03, Q[0][2]), b = saP(C, Q[0][0], 0, Q[0][2]); if (a[2] < 0.2 || b[2] < 0.2 || !saPath(ctx, C, Q)) return;
+            ctx.fillStyle = lg(ctx, 0, a[1], 0, b[1], [[0, 'rgba(16,12,24,0.42)'], [0.55, 'rgba(16,12,24,0.22)'], [1, 'rgba(16,12,24,0.06)']]); ctx.fill(); };
+        const zn = zc + D * 0.92 * (Math.sign(C.pos[2] - zc) || 1); veil([[xc - L, h - 0.03, zn], [xc + L, h - 0.03, zn], [xc + L, 0, zn], [xc - L, 0, zn]]);
+        if (Math.abs(C.pos[0] - xc) > L) { const xn = xc + L * 0.96 * Math.sign(C.pos[0] - xc); veil([[xn, h - 0.03, zc - D], [xn, h - 0.03, zc + D], [xn, 0, zc + D], [xn, 0, zc - D]]); }
+    }
     const top = col(mix('#ece6da', '#8a8a9a', 0.45 * k));
     saBox(ctx, C, xc - L, xc + L, h - 0.03, h, zc - D, zc + D, { top, front: '#4a443e', back: '#4a443e', side: '#3a352f', bottom: '#5a544c' });
     // a faint sheen from the lamps and the sun on the top
@@ -312,7 +318,17 @@ function s3dTrayFood(ctx, C, x, y, z, rot, seed, o = {}) {
     // the plate
     const pc = T(-0.06, 0.0, h); saFill(ctx, C, s3dDisc(C, pc[0], pc[1], pc[2], 0.11, 0.11), '#f4f2ec'); saFill(ctx, C, s3dDisc(C, pc[0], pc[1] + 0.002, pc[2], 0.08, 0.08), '#e6e2d8');
     const fk = 1 - ea * 0.8;
-    if (kind === 'pasta') { s3dBlob(ctx, C, pc[0], pc[1], pc[2], 0.065 * fk, '#e0a848', '#ffe0a0'); s3dBlob(ctx, C, pc[0] + 0.01, pc[1] + 0.02 * fk, pc[2], 0.03 * fk, '#c0402a', '#ff7050'); }
+    if (kind === 'pasta') { s3dBlob(ctx, C, pc[0], pc[1], pc[2], 0.068 * fk, '#e2ae58', '#ffe6a8');
+        const p = saP(C, pc[0], pc[1] + 0.022 * fk, pc[2]); if (p[2] > 0.1) { const rr = C.f * 0.06 * fk / p[2], sq = clamp((C.pos[1] - pc[1]) / Math.max(0.3, p[2]), 0.25, 1), j = rngFrom(seed * 5 + 3);
+            ctx.save(); ctx.beginPath(); ellipse(ctx, p[0], p[1] + rr * 0.05, rr * 1.02, rr * (0.58 + 0.34 * sq)); ctx.clip(); ctx.lineCap = 'round';
+            for (let i = 0; i < 16; i++) { const a = j() * TAU, r0 = j() * 0.8, x0 = p[0] + Math.cos(a) * rr * r0, y0 = p[1] + Math.sin(a) * rr * r0 * (0.6 + 0.3 * sq), b2 = j() * TAU;
+                ctx.strokeStyle = i % 3 ? 'rgba(160,100,30,0.45)' : 'rgba(255,240,190,0.7)'; ctx.lineWidth = Math.max(0.8, rr * 0.07); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(x0 + Math.cos(b2) * rr * 0.5, y0 + Math.sin(b2) * rr * 0.3, x0 + Math.cos(b2 + 2) * rr * 0.4, y0 + Math.sin(b2 + 2) * rr * 0.25, x0 + Math.cos(b2 + 1) * rr * 0.6, y0 + Math.sin(b2 + 1) * rr * 0.3); ctx.stroke(); }
+            ctx.restore();
+            // the sauce: an irregular spoonful on top, a meatball, a basil leaf
+            ctx.fillStyle = '#b8381e'; ctx.beginPath(); for (let i = 0; i <= 10; i++) { const a = i / 10 * TAU, r = rr * (0.42 + 0.1 * Math.sin(i * 2.7 + seed)); const x = p[0] + rr * 0.08 + Math.cos(a) * r, y = p[1] - rr * 0.12 + Math.sin(a) * r * (0.5 + 0.3 * sq); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); ctx.fill();
+            ctx.fillStyle = 'rgba(255,140,110,0.5)'; ellipse(ctx, p[0] - rr * 0.05, p[1] - rr * 0.22, rr * 0.16, rr * 0.07); ctx.fill();
+            ctx.fillStyle = rg(ctx, p[0] + rr * 0.28, p[1] - rr * 0.28, 1, rr * 0.2, [[0, '#a8603a'], [1, '#5a2a14']]); ellipse(ctx, p[0] + rr * 0.25, p[1] - rr * 0.2, rr * 0.19, rr * 0.16); ctx.fill();
+            ctx.fillStyle = '#3a8a3a'; ctx.beginPath(); ctx.ellipse(p[0] - rr * 0.18, p[1] - rr * 0.32, rr * 0.13, rr * 0.06, -0.5, 0, TAU); ctx.fill(); } }
     else if (kind === 'rice') { s3dBlob(ctx, C, pc[0] - 0.02, pc[1], pc[2], 0.05 * fk, '#f2ece0', '#ffffff'); s3dBlob(ctx, C, pc[0] + 0.035, pc[1], pc[2] + 0.01, 0.04 * fk, '#a05a2a', '#d08a4a'); }
     else if (kind === 'salad') { for (let i = 0; i < 6; i++) { const a = i * 1.1 + seed; s3dBlob(ctx, C, pc[0] + Math.cos(a) * 0.035, pc[1], pc[2] + Math.sin(a) * 0.03, 0.03 * fk, i % 3 ? '#6aa04a' : '#c84a3a', i % 3 ? '#a8d878' : '#ff8070'); } }
     else if (kind === 'pizza') { const n = Math.max(1, Math.round(2 * fk)); for (let i = 0; i < n; i++) { const a0 = i * 0.9 + 0.2, q = [T(-0.06, 0, h + 0.004), T(-0.06 + Math.cos(a0) * 0.1, Math.sin(a0) * 0.1, h + 0.004), T(-0.06 + Math.cos(a0 + 0.7) * 0.1, Math.sin(a0 + 0.7) * 0.1, h + 0.004)];
@@ -461,6 +477,7 @@ const S3D_WSEATS = (() => { const out = []; for (let z = 3.5; z < 15.4; z += 0.7
 function s3dWindowCounter(ctx, C, t) {
     const Q = S3D_WC, k = S3D_DUSK;
     for (let z = Q.z0 + 0.3; z < Q.z1; z += 2.4) saBox(ctx, C, Q.x1 - 0.12, Q.x1 - 0.08, 0, Q.h - 0.04, z - 0.02, z + 0.02, { front: '#5a5e66', side: '#44474e' });
+    saBox(ctx, C, Q.x0 + 0.03, Q.x0 + 0.05, 0.12, Q.h - 0.04, Q.z0, Q.z1, { front: '#6a4a2e', side: '#5a3e26', back: '#6a4a2e', top: '#6a4a2e' });
     saBox(ctx, C, Q.x0, Q.x1, Q.h - 0.04, Q.h, Q.z0, Q.z1, { top: col(mix('#d8b88a', '#7a7080', 0.45 * k)), front: '#7a5a3a', side: '#6a4a2e', back: '#7a5a3a', bottom: '#5a4028' });
     if (C.pos[1] > Q.h) { const tq = [[Q.x0, Q.h + 0.001, Q.z0], [Q.x1, Q.h + 0.001, Q.z0], [Q.x1, Q.h + 0.001, Q.z1], [Q.x0, Q.h + 0.001, Q.z1]];
         if (saPath(ctx, C, tq)) { ctx.save(); ctx.clip(); const sun = s3dSunAmt(); if (sun > 0.01) { ctx.globalCompositeOperation = 'screen'; for (const [za, zb] of S3D_WIN) for (const P of s3dSunPanes(za, zb, Q.h + 0.001)) saFill(ctx, C, P, col('#ffd8a0', 0.45 * sun)); } ctx.restore(); } }
@@ -472,17 +489,17 @@ function s3dTableSet(ctx, C, t, xc, zc, o = {}) {
     const fzCam = Math.sign(C.pos[2] - zc) || 1, seats = [-0.99, -0.33, 0.33, 0.99], j = rngFrom(Math.round(xc * 31 + zc * 7) + 900);
     const chairs = [];
     for (const sz of [-1, 1]) for (const sx of seats) { const cz = zc + sz * 0.6, ci = Math.floor(j() * S3D_CHAIRC.length), push = j() * 0.12; chairs.push({ x: xc + sx, z: cz, fz: -sz, c: S3D_CHAIRC[ci], push, near: sz === fzCam }); }
-    for (const ch of chairs) if (!ch.near && !(o.skip && o.skip(ch))) { s3dChair(ctx, C, ch.x, ch.z, ch.fz, ch.c, { push: ch.push }); if (o.afterChair) o.afterChair(ch); }
+    for (const ch of chairs) if (!ch.near && !(o.skip && o.skip(ch))) { if (o.beforeChair) o.beforeChair(ch); s3dChair(ctx, C, ch.x, ch.z, ch.fz, ch.c, { push: ch.push }); if (o.afterChair) o.afterChair(ch); }
     if (o.farPeople) o.farPeople();
     s3dTable(ctx, C, xc, zc);
     if (o.onTable) o.onTable();
     if (o.farArms) o.farArms();
     if (o.nearPeople) o.nearPeople();
-    for (const ch of chairs) if (ch.near && !(o.skip && o.skip(ch))) { s3dChair(ctx, C, ch.x, ch.z, ch.fz, ch.c, { push: ch.push }); if (o.afterChair) o.afterChair(ch); }
+    for (const ch of chairs) if (ch.near && !(o.skip && o.skip(ch))) { if (o.beforeChair) o.beforeChair(ch); s3dChair(ctx, C, ch.x, ch.z, ch.fz, ch.c, { push: ch.push }); if (o.afterChair) o.afterChair(ch); }
     if (o.afterNear) o.afterNear();
 }
-function s3dBack(ctx, C, t) {   // everything fixed to the walls: shell, kitchen, counter, right wall, window ledge, lamps
-    s3dShell(ctx, C, t); s3dKitchenWall(ctx, C, t); s3dCounter(ctx, C, t); s3dRightWall(ctx, C, t); s3dWindowCounter(ctx, C, t); s3dLamps(ctx, C, t);
+function s3dBack(ctx, C, t, o = {}) {   // everything fixed to the walls: shell, kitchen, (the staff,) counter, right wall, window ledge, lamps
+    s3dShell(ctx, C, t); s3dKitchenWall(ctx, C, t); if (o.staff !== false && C.pos[0] < 5.2) s3dStaff(ctx, C, t, o.LtStaff || LT_S3D_B); s3dCounter(ctx, C, t); s3dRightWall(ctx, C, t); s3dWindowCounter(ctx, C, t); s3dLamps(ctx, C, t);
 }
 function s3dRoom(ctx, C, t, o = {}) {
     s3dBack(ctx, C, t);
@@ -589,8 +606,15 @@ function s3dFacade(ctx, C, t, za, zb) {
     bar([[S3D_R.x0 - 0.02, 2.87, za], [S3D_R.x0 - 0.02, 2.87, zb], [S3D_R.x0 - 0.02, 2.93, zb], [S3D_R.x0 - 0.02, 2.93, za]]);
     for (const [q0, q1] of [[za - 0.06, za], [zb, zb + 0.06]]) bar([[S3D_R.x0 - 0.02, S3D_GY0 - 0.06, q0], [S3D_R.x0 - 0.02, S3D_GY0 - 0.06, q1], [S3D_R.x0 - 0.02, S3D_GY1 + 0.06, q1], [S3D_R.x0 - 0.02, S3D_GY1 + 0.06, q0]]);
     bar([[S3D_R.x0 - 0.02, S3D_GY1, za], [S3D_R.x0 - 0.02, S3D_GY1, zb], [S3D_R.x0 - 0.02, S3D_GY1 + 0.06, zb], [S3D_R.x0 - 0.02, S3D_GY1 + 0.06, za]]);
+    bar([[S3D_R.x0 - 0.02, S3D_GY0 - 0.06, za], [S3D_R.x0 - 0.02, S3D_GY0 - 0.06, zb], [S3D_R.x0 - 0.02, S3D_GY0, zb], [S3D_R.x0 - 0.02, S3D_GY0, za]]);   // the bottom rail
+    {   // the stone sill under the bay, sticking out of the brick: a lit top, a shaded front
+        const sx0 = X - 0.07, sy = y0, st = s3dDuskCol('#e2d8c6', '#d0b49a', '#4a4866', k);
+        saFill(ctx, C, [[sx0, sy, z0 - 0.04], [S3D_R.x0, sy, z0 - 0.04], [S3D_R.x0, sy, z1 + 0.04], [sx0, sy, z1 + 0.04]], st);
+        saFill(ctx, C, [[sx0, sy, z0 - 0.04], [sx0, sy, z1 + 0.04], [sx0, sy - 0.07, z1 + 0.04], [sx0, sy - 0.07, z0 - 0.04]], col(_dk(st, 0.28)));
+    }
     // the brick face round the opening (even-odd: a big quad with the opening cut out), mortar courses
-    const big = [[X, -0.5, za - 9], [X, -0.5, zb + 9], [X, 6, zb + 9], [X, 6, za - 9]], hole = [[X, y0, z0], [X, y1, z0], [X, y1, z1], [X, y0, z1]];
+    let ext = 9; while (ext > 0.3 && [za - ext, zb + ext].some(z => saToCam(C, X, 1, z)[2] < 0.15)) ext *= 0.8;
+    const big = [[X, -0.5, za - ext], [X, -0.5, zb + ext], [X, 6, zb + ext], [X, 6, za - ext]], hole = [[X, y0, z0], [X, y1, z0], [X, y1, z1], [X, y0, z1]];
     ctx.save(); ctx.beginPath(); const add = pts => { const V = pts.map(p => saP(C, ...p)); if (V.some(p => p[2] < 0.1)) return false; V.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); return true; };
     if (add(big) && add(hole)) { ctx.fillStyle = col(brick); ctx.fill('evenodd'); ctx.clip('evenodd');
         ctx.strokeStyle = col(mort, 0.55); ctx.lineWidth = 1.4; for (let y = -0.4; y < 6; y += 0.075) { const a = saP(C, X - 0.001, y, za - 9), b = saP(C, X - 0.001, y, zb + 9); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
@@ -657,6 +681,11 @@ const S3D_DINERS = (() => {
     // the window ledge: a few on their own (facing the glass, -x)
     { const r = rngFrom(991); for (const z of S3D_WSEATS) { if (r() < 0.62 || (z > 4.4 && z < 8.2)) continue; const seed = 4600 + n++, P = saStudent(seed, { female: r() < 0.5, over: { name: 'd' + seed } });
         out.push({ P, X: S3D_WC.x1 + 0.38, Zs: z, ledge: true, fx: -1, fz: 0, Zd: z, act: r() < 0.5 ? 'phone' : 'fork', seed, kind: 'pasta', slouch: r(), laughs: [], ph: r() * 6, sp: 1, hand: 'R', to: null }); } }
+    // the aisle by the girls' table (D2's foreground, D4's middle ground): set seats, their own business
+    for (let i = out.length - 1; i >= 0; i--) { const d = out[i]; if (!d.ledge && d.zc === 7.4 && ((d.xc === 0.4 && d.sx > 0.5) || (d.xc === 3.7 && d.sx < -0.5))) out.splice(i, 1); }
+    [[0.4, 7.4, 0.99, -1, 4801, true, 'phone'], [0.4, 7.4, 0.99, 1, 4802, false, 'talk'], [3.7, 7.4, -0.99, 1, 4803, true, 'listen'], [3.7, 7.4, -0.99, -1, 4804, false, 'fork']].forEach(([xc, zc, sx, sz, seed, female, act], i, A) => {
+        const P = saStudent(seed, { female, over: { name: 'd' + seed } }); out.push({ P, X: xc + sx, Zs: zc + sz * 0.6, fz: -sz, Zd: zc + sz * 0.18, xc, zc, sx, seed, kind: ['pasta', 'pizza', 'burger', 'salad'][i], slouch: 0.3 + 0.1 * i, act, to: null, laughs: [36.9 + i * 0.13, 40.9 + i * 0.1], ph: i * 1.7, sp: 1, hand: 'R' }); });
+    { const q = out.slice(-4); q[1].to = q[0]; q[0].to = q[1]; q[2].to = q[3]; q[3].to = q[2]; q[0].act = 'listen'; }
     return out;
 })();
 // the girls' table: Priya, Zoe, Lily on the far side (facing -z), the chair with Lily's bag, Marcus at the end
@@ -665,16 +694,16 @@ const S3D_GT = { xc: 0.4, zc: 9.8, Zs: 10.4, priya: -0.59, zoe: 0.07, lily: 0.73
 function s3dChuckle(t, list) { let k = 0; for (const t0 of list || []) { const u = t - t0; if (u > -0.05 && u < 1.6) k = Math.max(k, easeOut(clamp((u + 0.05) / 0.18), 2) * (1 - easeInOut(clamp((u - 0.5) / 1.1), 2))); } return k; }
 // what a diner is doing at t: look target, head shares, expression, body aim, the bust's offset, arms
 // arms: [{ hand 'R'|'L', w (world wrist), e (elbow hint), pose, roll, pitch, prop }]
-function s3dRight(d) { return d.ledge ? [0, 0, -1] : [-d.fz, 0, 0]; }   // the diner's own right, world (facing +-z: right = -fz x)
-function s3dFwd(d) { return d.ledge ? [-1, 0, 0] : [0, 0, d.fz]; }
+function s3dRight(d) { return d.R || (d.ledge ? [0, 0, -1] : [-d.fz, 0, 0]); }   // the diner's own right, world (facing +-z: right = -fz x)
+function s3dFwd(d) { return d.F || (d.ledge ? [-1, 0, 0] : [0, 0, d.fz]); }
 function s3dBusy(d, t) {
-    const R = s3dRight(d), F = s3dFwd(d), h = d.ledge ? S3D_WC.h : S3D_TH, P0 = d.ledge ? [d.X - 0.42, h, d.Zs] : [d.X, h, d.Zd];   // their place on the table
+    const R = s3dRight(d), F = s3dFwd(d), h = d.ledge ? S3D_WC.h : S3D_TH, P0 = d.P0 || (d.ledge ? [d.X - 0.42, h, d.Zs] : [d.X, h, d.Zd]);   // their place on the table
     const at = (r, f, y) => [P0[0] + R[0] * r + F[0] * f, y, P0[2] + R[2] * r + F[2] * f];
     const H0 = [d.X + F[0] * 0.06, 1.17 - (d.slouch || 0) * 0.05, d.Zs + F[2] * 0.06];
     const mouth = s3dA(H0, [F[0] * 0.1, -0.11, F[2] * 0.1]);
     const B = { look: at(0, 0.02, h), hk: 0.55, hp: 0.6, ex: {}, body: null, bk: 0, off: [F[0] * 0.04, -0.03, F[2] * 0.04], arms: [], props: {} };
     const ph = d.ph || 0, sp = d.sp || 1, laugh = s3dChuckle(t, d.laughs), hs = d.hand === 'L' ? -1 : 1;
-    const rest = (hand, r, f, pose = 'flat') => { const sd = hand === 'R' ? 1 : -1; return { hand, w: at(sd * r, f, h + 0.022), e: at(sd * 0.3, -0.18, h + 0.03), pose, roll: -0.15, pitch: 1.05 }; };
+    const rest = (hand, r, f, pose = 'flat') => { const sd = hand === 'R' ? 1 : -1; return { hand, w: at(sd * r, f, h + 0.022), e: at(sd * 0.23, -0.2, h + 0.03), pose, roll: -0.15, pitch: 1.05 }; };
     const chew = (u0) => Math.max(0, Math.sin(t * 8.5 * sp + ph)) * u0;
     const toH = d.to ? [d.to.X, 1.12, d.to.Zs] : at(0.6, 0.6, 1.1);
     switch (d.act) {
@@ -721,6 +750,7 @@ function s3dBusy(d, t) {
     // a laugh at the table's joke: a chuckle with the head tipping back and the shoulders going
     if (laugh > 0.01) { const b = Math.abs(Math.sin((t - (d.laughs[0] || 0)) * 13)); Object.assign(B.ex, { smile: lerp(B.ex.smile || 0, 0.62, laugh), cheek: lerp(B.ex.cheek || 0, 0.5, laugh), squint: 0.3 * laugh, jaw: (B.ex.jaw || 0) * (1 - laugh) + laugh * (0.1 + 0.08 * b), shut: laugh > 0.3 ? 0 : B.ex.shut, browUp: 0.15 * laugh, pitch: (B.ex.pitch || 0) - 0.06 * laugh, shoulders: 0.15 * laugh * b });
         B.off = s3dA(B.off, [0, 0.01 * laugh * b, 0]); }
+    if (d.script) d.script(B, t, d);
     B.H0 = H0; B.laugh = laugh;
     return B;
 }
@@ -732,10 +762,10 @@ function s3dState(d, C, t, o = {}) {
     const dn = clamp((pb - 0.12) / 0.7), lx = clamp((yb - yH) * 3.2, -1.6, 1.6) + (B.ex.lookX || 0), ly = 2.2 * dn + clamp(pb - pH, -0.4, 0) * 2;
     const F = s3dFwd(d), front = s3dAim(C, [d.X, 1.17, d.Zs], s3dA([d.X, 1.17, d.Zs], s3dK(F, 3)))[0], bt = B.body ? s3dAim(C, H, B.body)[0] : front;
     const j = rngFrom(d.seed * 7), per = 2.6 + j() * 2, off = j() * per;
-    const ex = Object.assign({}, B.ex, { yaw: yH, pitch: pH, lookX: lx, lookY: ly, bodyYaw: clamp(lerp(front, bt, B.bk), -0.6, 0.6), breath: 0.3 * Math.sin(t * 1.6 + d.seed), blink: (() => { const tb = Math.floor((t + off) / per) * per - off; return saBlink(t, [tb, tb + per]); })() });
+    const ex = Object.assign({}, B.ex, { open: (B.ex.open ?? 1) * (1 - 0.3 * clamp(ly / 2.2)), yaw: yH, pitch: pH, lookX: lx, lookY: Math.min(ly, 1.5), bodyYaw: clamp(lerp(front, bt, B.bk), -0.6, 0.6), breath: 0.3 * Math.sin(t * 1.6 + d.seed), blink: (() => { const tb = Math.floor((t + off) / per) * per - off; return saBlink(t, [tb, tb + per]); })() });
     // the stare: k from st.t0 (the eyes first, the head 0.11 s later, the shoulders after)
     const S = o.stare; if (S && S.k > 0) {
-        const kE = S.kE, kH = S.kH, kS = S.kS, fl = S3D_FL[d.seed % S3D_FL.length], hard = S.hard || 0;
+        const kE = S.kE, kH = S.kH, kS = S.kS, fl = d.fl || S3D_FL[d.seed % S3D_FL.length], hard = S.hard || 0;
         ex.yaw = lerp(ex.yaw, ex.yaw * 0.06, kH); ex.pitch = lerp(ex.pitch, 0.02 + 0.03 * hard, kH); ex.lookX = lerp(ex.lookX, clamp(-ex.yaw * 3.4, -1.7, 1.7), kE); ex.lookY = lerp(ex.lookY, -0.12, kE);
         ex.bodyYaw = lerp(ex.bodyYaw, ex.bodyYaw * 0.5, kH * 0.8);
         ex.smile = lerp(ex.smile || 0, fl === 'smirk' ? 0.42 : 0, kE); ex.cheek = lerp(ex.cheek || 0, fl === 'smirk' ? 0.22 : 0, kE); ex.jaw = lerp(ex.jaw || 0, fl === 'blank' ? 0.08 : 0.01, kE); ex.talk = lerp(ex.talk || 0, 0, kE); ex.shut = 1;
@@ -747,6 +777,7 @@ function s3dState(d, C, t, o = {}) {
         else if (fl === 'smirk') { ex.asym = 0.8 * kE; ex.press *= 0.3; }
         ex.blink = 0;
     }
+    if (d.post) d.post(ex, t, S, B);
     return { B, H, ex };
 }
 // the stare's clock for one person: t0 when their eyes land
@@ -759,13 +790,13 @@ function s3dArmSolve(C, d, st, A, arm) {
     const sd = s3dSide(C, d, st.H, arm.hand), sk = cv2Socket(A.hp[0], A.hp[1], A.s, d.P, st.ex, {}, sd), vz = saToCam(C, ...st.H)[2], Sw = s3dUnproj(C, sk[0], sk[1], vz);
     const mid = s3dM(Sw, arm.w, 0.5), pole = arm.e ? s3dS(arm.e, mid) : [0, -1, 0];
     let [E, Wt] = s3dIK(Sw, arm.w, 0.29, 0.27, pole);
-    const h = d.ledge ? S3D_WC.h : S3D_TH; if (E[1] < h + 0.025 && Math.abs(E[2] - d.Zd) < 0.45 && !d.ledge) E = [E[0], h + 0.025, E[2]];
+    const h = d.ledge ? S3D_WC.h : S3D_TH; if (E[1] < h + 0.025 && Math.abs(E[2] - d.Zd) < 0.45 && !d.ledge && !d.F) E = [E[0], h + 0.025, E[2]];
     return { sd, sk, E, W: Wt, Sw };
 }
 function s3dStuArm(ctx, C, d, A, arm, Lt, sol) {
     const Es = saP(C, ...sol.E), Ws = saP(C, ...sol.W), s = (A.s + saScaleAt(C, ...sol.W)) / 2;
     cvArm2(ctx, sol.sk[0], sol.sk[1], Ws[0], Ws[1], s, sol.sd, s3dHandP(d.P), Lt, { sleeve: S3D_SLEEVE[d.P.top] || 'knit', col: s3dSleeveCol(d.P), elbow: [Es[0], Es[1]],
-        hand: { pose: arm.pose || 'relaxed', roll: (arm.roll || 0) * sol.sd, pitch: arm.pitch || 0, size: arm.size || 1 }, noHand: !!arm.noHand, kind: 'teen' });
+        hand: { pose: arm.pose || 'relaxed', roll: (arm.roll || 0) * sol.sd, pitch: arm.pitch || 0, size: arm.size || 1 }, handRot: arm.handRot, noHand: !!arm.noHand, kind: 'teen' });
 }
 function s3dProps(ctx, C, d, st, sols) {
     const B = st.B;
@@ -782,13 +813,13 @@ function s3dProps(ctx, C, d, st, sols) {
 function s3dDinerLegs(ctx, C, d, t) {
     if (d.ledge) return; const j = rngFrom(d.seed * 11), lc = SA_LEGCOL[Math.floor(j() * SA_LEGCOL.length)], shoe = [['#ecebe6', '#b8b4aa'], ['#2a2c34', '#141418'], ['#5a6a8a', '#2a3448'], ['#8a5a3a', '#4a2e1a']][Math.floor(j() * 4)];
     const F = s3dFwd(d), R = s3dRight(d), spread = 0.07 + j() * 0.05, tap = 0.012 * Math.max(0, Math.sin(t * 7 + d.seed)) * (j() < 0.3 ? 1 : 0);
-    for (const sd of [-1, 1]) { const kx = d.X + R[0] * sd * spread, kz = d.Zs + F[2] * 0.36, az = d.Zs + F[2] * 0.4, ay = 0.09 + (sd > 0 ? tap : 0);
-        const q = [[kx - 0.055, 0.48, kz], [kx + 0.055, 0.48, kz], [kx + 0.042, ay, az], [kx - 0.042, ay, az]];
+    for (const sd of [-1, 1]) { const ay = 0.09 + (sd > 0 ? tap : 0), at = (r, f, y) => [d.X + R[0] * (sd * spread + r) + F[0] * f, y, d.Zs + R[2] * (sd * spread + r) + F[2] * f];
+        const q = [at(-0.055, 0.36, 0.48), at(0.055, 0.36, 0.48), at(0.042, 0.4, ay), at(-0.042, 0.4, ay)];
         if (saPath(ctx, C, q)) { ctx.fillStyle = col(_dk(lc, 0.1)); ctx.fill(); ctx.strokeStyle = 'rgba(20,16,20,0.45)'; ctx.lineWidth = 1.1; ctx.stroke(); }
-        const h = saP(C, kx, ay - 0.02, az), toe = saP(C, kx, 0.035, az + F[2] * 0.14); if (h[2] < 0.2) continue; const sw = C.f * 0.046 / h[2];
+        const h = saP(C, ...at(0, 0.4, ay - 0.02)), toe = saP(C, ...at(0, 0.54, 0.035)); if (h[2] < 0.2) continue; const sw = C.f * 0.046 / h[2];
         ctx.fillStyle = '#f2f0ea'; ctx.beginPath(); ctx.ellipse((h[0] + toe[0]) / 2, (h[1] + toe[1]) / 2 + sw * 0.2, sw * 1.02, sw * 0.6, 0, 0, TAU); ctx.fill();
         ctx.fillStyle = shoe[0]; ctx.beginPath(); ctx.ellipse((h[0] + toe[0]) / 2, (h[1] + toe[1]) / 2, sw * 0.95, sw * 0.55, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(20,16,20,0.4)'; ctx.lineWidth = 1; ctx.stroke(); }
-    const p = saP(C, d.X, 0.002, d.Zs + F[2] * 0.3); if (p[2] > 0.2) { const r = C.f * 0.2 / p[2]; saContactShadow(ctx, p[0], p[1], r, r * 0.25, 0.22, Math.max(2, r * 0.12)); }
+    const p = saP(C, d.X + F[0] * 0.3, 0.002, d.Zs + F[2] * 0.3); if (p[2] > 0.2) { const r = C.f * 0.2 / p[2]; saContactShadow(ctx, p[0], p[1], r, r * 0.25, 0.22, Math.max(2, r * 0.12)); }
 }
 // a diner seen from behind: the back of the head (hair by style), ears, the neck, the garment's back, shoulders and
 // upper arms going forward to the table; laughing shakes the shoulders, chewing bobs the head
@@ -822,16 +853,16 @@ function s3dBackBust(ctx, C, d, st, Lt) {
     const hairG = lg(ctx, hx - hr, hy - 190 * s, hx + hr, hy + 100 * s, [[0, lx < 0 ? hl : hd2], [0.5, hc], [1, lx < 0 ? hd2 : hl]]), hs = P.hair;
     ctx.fillStyle = hairG; ctx.strokeStyle = 'rgba(20,12,10,0.55)'; ctx.lineWidth = Math.max(1, 5 * s);
     const cap = (bot, puff = 1) => { ctx.beginPath(); ctx.ellipse(hx, hy - 20 * s, hr * 1.06 * puff, 182 * s * puff, 0, Math.PI * 0.98, Math.PI * 2.02); ctx.lineTo(hx + hr * 1.02 * puff, hy + bot * s); ctx.quadraticCurveTo(hx, hy + (bot + 30) * s, hx - hr * 1.02 * puff, hy + bot * s); ctx.closePath(); ctx.fill(); ctx.stroke(); };
-    if (hs === 'buzz') { ctx.save(); ctx.globalAlpha = 0.82; cap(95); ctx.restore(); }
+    if (hs === 'buzz') { ctx.save(); ctx.globalAlpha = 0.85; cap(140); ctx.restore(); }
     else if (hs === 'long' || (hs === 'curls' && P.female)) { const L = hs === 'curls' ? 260 : 380, pf = hs === 'curls' ? 1.18 : 1.04; ctx.beginPath(); ctx.ellipse(hx, hy - 20 * s, hr * 1.08 * pf, 186 * s * pf, 0, Math.PI, TAU); ctx.lineTo(hx + hr * 1.12 * pf, hy + L * s); ctx.quadraticCurveTo(hx, hy + (L + 50) * s, hx - hr * 1.12 * pf, hy + L * s); ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.strokeStyle = col(_dk(hc, 0.4), 0.5); ctx.lineWidth = Math.max(1, 3 * s); for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(hx + i * 40 * s, hy - 120 * s); ctx.quadraticCurveTo(hx + i * 55 * s, hy + 80 * s, hx + i * 48 * s, hy + (L - 20) * s); ctx.stroke(); } }
-    else if (hs === 'pony') { cap(60); const sw = Math.sin(st.t * 2.1 + d.seed) * 14 * s; ctx.fillStyle = hairG; ctx.beginPath(); ctx.moveTo(hx - 40 * s, hy - 60 * s); ctx.quadraticCurveTo(hx - 70 * s + sw, hy + 200 * s, hx + sw * 1.5, hy + 360 * s); ctx.quadraticCurveTo(hx + 70 * s + sw, hy + 200 * s, hx + 40 * s, hy - 60 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+    else if (hs === 'pony') { cap(150); const sw = Math.sin(st.t * 2.1 + d.seed) * 14 * s; ctx.fillStyle = hairG; ctx.beginPath(); ctx.moveTo(hx - 40 * s, hy - 60 * s); ctx.quadraticCurveTo(hx - 70 * s + sw, hy + 200 * s, hx + sw * 1.5, hy + 360 * s); ctx.quadraticCurveTo(hx + 70 * s + sw, hy + 200 * s, hx + 40 * s, hy - 60 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#2a2a32'; ctx.fillRect(hx - 30 * s, hy - 70 * s, 60 * s, 22 * s); }
-    else if (hs === 'bun') { cap(55); ctx.fillStyle = hairG; ctx.beginPath(); ctx.arc(hx, hy - 150 * s, 72 * s, 0, TAU); ctx.fill(); ctx.stroke(); }
+    else if (hs === 'bun') { cap(150); ctx.fillStyle = hairG; ctx.beginPath(); ctx.arc(hx, hy - 150 * s, 72 * s, 0, TAU); ctx.fill(); ctx.stroke(); }
     else if (hs === 'bob') { cap(150, 1.08); }
     else if (hs === 'curls') { ctx.beginPath(); for (let i = 0; i <= 16; i++) { const a = Math.PI + i / 16 * Math.PI, r = hr * (1.12 + 0.07 * Math.sin(i * 2.7 + d.seed)); const x = hx + Math.cos(a) * r, y = hy - 20 * s + Math.sin(a) * 190 * s * 1.06; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
         ctx.lineTo(hx + hr * 1.08, hy + 80 * s); ctx.quadraticCurveTo(hx, hy + 120 * s, hx - hr * 1.08, hy + 80 * s); ctx.closePath(); ctx.fill(); ctx.stroke(); }
-    else { cap(hs === 'quiff' ? 70 : 100); ctx.strokeStyle = col(_dk(hc, 0.4), 0.55); ctx.lineWidth = Math.max(1, 3 * s); for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(hx + i * 25 * s, hy - 150 * s); ctx.quadraticCurveTo(hx + i * 38 * s, hy - 20 * s, hx + i * 34 * s, hy + 70 * s); ctx.stroke(); } }
+    else { cap(hs === 'quiff' ? 135 : 150); ctx.strokeStyle = col(_dk(hc, 0.4), 0.55); ctx.lineWidth = Math.max(1, 3 * s); for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(hx + i * 25 * s, hy - 150 * s); ctx.quadraticCurveTo(hx + i * 38 * s, hy - 20 * s, hx + i * 34 * s, hy + 70 * s); ctx.stroke(); } }
     // the window light on their back (rim on the lit side)
     const k = s3dSunAt(H); if (k > 0.02) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const rx = sx + (lx < 0 ? -1 : 1) * shW; ctx.fillStyle = rg(ctx, rx, shY, 1, shW, [[0, `rgba(255,210,150,${0.3 * k})`], [1, 'rgba(255,210,150,0)']]); ctx.fillRect(rx - shW, shY - shW, shW * 2, shW * 2); ctx.restore(); }
 }
@@ -839,7 +870,7 @@ function s3dBackBust(ctx, C, d, st, Lt) {
 function s3dDinerBody(ctx, C, d, st, Lt, t) {
     const hp = saP(C, ...st.H); if (hp[2] < 0.2) return null; const A = { hp, s: saScaleAt(C, ...st.H) };
     s3dDinerLegs(ctx, C, d, t);
-    const seat = saP(C, d.X, 0.47, d.Zs - (d.fz || 0) * 0.12);
+    const Fq = s3dFwd(d), seat = d.seatY != null ? [0, d.seatY] : saP(C, d.X - (d.F ? Fq[0] * 0.12 : 0), 0.47, d.Zs - (d.F ? Fq[2] : (d.fz || 0)) * 0.12);
     ctx.save(); ctx.beginPath(); ctx.rect(-50, -50, W + 100, seat[1] + 50); ctx.clip(); hvFace(ctx, hp[0], hp[1], A.s, d.P, st.ex, Lt, t, { arms: false }); ctx.restore();
     s3dSunOn(ctx, C, st.H, A.s);
     return A;
@@ -858,14 +889,14 @@ function s3dDinerBox(C, d) { const F = s3dFwd(d), R = s3dRight(d); let x0 = 1e9,
     return [x0 - 30, y0 - 30, x1 + 30, y1 + 30]; }
 // ---------------------------------------------------------------- one table's people as hooks for s3dTableSet
 const S3D_BY = (() => { const m = {}; for (const d of S3D_DINERS) { if (d.ledge) continue; const k = d.xc + ',' + d.zc; (m[k] = m[k] || []).push(d); } return m; })();
-function s3dFacing(C, d) { return d.ledge ? C.pos[0] < d.X : (C.pos[2] - d.Zs) * d.fz > 0; }
+function s3dFacing(C, d) { if (d.F) return (C.pos[0] - d.X) * d.F[0] + (C.pos[2] - d.Zs) * d.F[2] > 0; return d.ledge ? C.pos[0] < d.X : (C.pos[2] - d.Zs) * d.fz > 0; }
 // o.stare(d) -> stare clock or null; o.extra: { far: [], near: [] } custom people for this table ({draw, arms, d})
 function s3dTableHooks(ctx, C, t, xc, zc, Lt, o = {}) {
-    const ds = S3D_BY[xc + ',' + zc] || [], far = [], near = [];
+    const ds = (S3D_BY[xc + ',' + zc] || []).filter(d => !o.keep || o.keep(d)), far = [], near = [];
     for (const d of ds) (s3dFacing(C, d) ? far : near).push(d);
     const byX = (a, b) => saToCam(C, b.X, 1, b.Zs)[2] - saToCam(C, a.X, 1, a.Zs)[2];
     far.sort(byX); near.sort(byX);
-    const st = new Map(), A = new Map(), so = d => ({ stare: o.stare ? o.stare(d) : null });
+    const st = new Map(), A = new Map(), so = d => ({ stare: o.stare ? o.stare(d) : null, freezeT: o.freeze ? o.freeze(d) : null });
     const occupied = ch => ds.some(d => Math.abs(d.X - ch.x) < 0.2 && Math.abs(d.Zs - ch.z) < 0.2);
     return {
         farPeople: () => { for (const d of far) { const S = s3dState(d, C, t, so(d)); S.t = t; st.set(d, S); const bb = s3dDinerBox(C, d); if (!s3dOnScreen(bb)) continue; s3dScoped(ctx, bb, () => A.set(d, s3dDinerBody(ctx, C, d, S, Lt, t))); }
@@ -880,14 +911,20 @@ function s3dTableHooks(ctx, C, t, xc, zc, Lt, o = {}) {
 }
 // the room with everyone at the tables; o.tables: { 'x,z': hooks-override fn(ctx, C, t, Lt) -> hooks }
 function s3dScene(ctx, C, t, Lt, o = {}) {
-    s3dBack(ctx, C, t); s3dRoomLight(ctx, C, t);
+    // everything that stands in the room, sorted far to near; each fn(c) draws into the context it is given
     const items = (o.list || []).slice();
     for (const z of S3D_ROWS) for (const x of S3D_TX) { if (x > 3 && z < 6) continue; const v = saToCam(C, x, 0.7, z); if (v[2] < -1.6) continue;
         const key = x + ',' + z, fn = o.tables && o.tables[key];
-        items.push({ d: v[2], fn: () => s3dTableSet(ctx, C, t, x, z, fn ? fn(ctx, C, t, Lt) : s3dTableHooks(ctx, C, t, x, z, Lt, { stare: o.stare })) }); }
-    // the ledge diners (backs to the room)
-    for (const d of S3D_DINERS) if (d.ledge) { const v = saToCam(C, d.X, 1, d.Zs); if (v[2] < 0.3) continue; items.push({ d: v[2], fn: () => s3dLedgeDiner(ctx, C, d, t, Lt, o) }); }
-    items.sort((a, b) => b.d - a.d); for (const it of items) it.fn();
+        items.push({ d: v[2], fn: c => s3dTableSet(c, C, t, x, z, fn ? fn(c, C, t, Lt) : s3dTableHooks(c, C, t, x, z, Lt, { stare: o.stare, freeze: o.freeze, keep: o.keep })) }); }
+    for (const d of S3D_DINERS) if (d.ledge) { if (o.keep && !o.keep(d)) continue; const v = saToCam(C, d.X, 1, d.Zs); if (v[2] < 0.3) continue; items.push({ d: v[2], fn: c => s3dLedgeDiner(c, C, d, t, Lt, o) }); }
+    if (o.serve !== false) items.push(...s3dServeList(C, t, Lt, o));
+    items.sort((a, b) => b.d - a.d);
+    // depth of field: o.dof = { far: [depth, blur], near: [depth, blur] } (metres along the lens, pixels)
+    const F = o.dof && o.dof.far, N = o.dof && o.dof.near, inFar = it => F && it.d > F[0], inNear = it => N && it.d < N[0];
+    const back = c => { s3dBack(c, C, t, o); s3dRoomLight(c, C, t); if (o.afterRoom) o.afterRoom(c); for (const it of items) if (inFar(it)) it.fn(c); };
+    if (F) saBlurLayer(ctx, 'farD', F[1], back); else back(ctx);
+    for (const it of items) if (!inFar(it) && !inNear(it)) it.fn(ctx);
+    if (N && items.some(inNear)) saBlurLayer(ctx, 'nearD', N[1], c => { for (const it of items) if (inNear(it)) it.fn(c); });
 }
 function s3dLedgeDiner(ctx, C, d, t, Lt, o = {}) {
     const S = s3dState(d, C, t, { stare: o.stare ? o.stare(d) : null }); S.t = t;
@@ -977,12 +1014,370 @@ function s3dTrayShadowOnBody(ctx, C, fr) {   // the tray's soft shadow on the be
     const a = saP(C, ...s3dTP(fr, -0.2, -0.24, -0.06)), b = saP(C, ...s3dTP(fr, 0.2, -0.24, -0.06)); if (a[2] < 0.2) return; const r = C.f * 0.05 / a[2];
     ctx.save(); ctx.filter = `blur(${Math.max(2, r * 0.6)}px)`; ctx.strokeStyle = 'rgba(30,22,30,0.28)'; ctx.lineWidth = r; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.restore();
 }
-// ---------------------------------------------------------------- TEMP review shot
-shot(34.78, 45.2174, (ctx, lt, t) => {
-    const i = Math.floor((t - 34.78) / 1.5);
-    const C = i === 0 ? saCam({ pos: [2.95, 1.42, 5.5], yaw: Math.PI - 0.05, pitch: -0.03, f: 1500, cy: 700 }) : saCam({ pos: [3.1, 1.3, 4.6], yaw: Math.PI - 0.02, pitch: -0.05, f: 2400, cy: 700 });
-    const Lt = LT_S3D_B; ctx.fillStyle = '#888'; ctx.fillRect(0, 0, W, H);
-    const N = { P: SA_NOAH, X: 3.2, Z: 3.55, hd: 0.0, pack: true, ex: Object.assign({}, SA_EX.anxious, { lookX: 0.3, lookY: 0.1 }), tray: { tc: '#3a6a9a', kind: 'pasta', seed: 77 } };
-    s3dScene(ctx, C, t, Lt, { list: [{ d: saToCam(C, N.X, 1, N.Z)[2], fn: () => s3dCarry(ctx, C, N, t, Lt) }] });
-    s3dSunAir(ctx, C, t);
-}, { post: { grade: SA_GRADE.school, grain: 0.04, vig: 0.6 } });
+// ============================================================================ Noah's path, the girls' table, Lily's bag
+// Noah on the floor: the spot he steps out to from the line (34.78), the walk toward the girls' table (a step on every
+// kick from 40.435), the stop mid-stride on the dropout (42.609), the turn away to the windows on the clap (43.043)
+const S3D_N0 = [3.05, 3.72], S3D_NDIR = (() => { const a = [-0.4, 0.92], l = Math.hypot(a[0], a[1]); return [a[0] / l, a[1] / l]; })();
+const S3D_NHD = Math.atan2(S3D_NDIR[0], S3D_NDIR[1]), S3D_NV = 0.5 / BM.beat, S3D_WALK0 = 40.435, S3D_STOP = 42.6087, S3D_TURN = 43.0435;
+function s3dNoahDist(t) {   // metres walked along S3D_NDIR (eased start, a stop with a small settle)
+    const v = S3D_NV, ta = 0.22, f = u => u <= 0 ? 0 : u < ta ? v * u * u / (2 * ta) : v * (u - ta / 2);
+    if (t <= S3D_STOP) return f(t - S3D_WALK0);
+    const d0 = f(S3D_STOP - S3D_WALK0), u = t - S3D_STOP; return d0 + 0.07 * easeOut(clamp(u / 0.12), 2) - 0.03 * easeInOut(clamp((u - 0.12) / 0.3), 2);
+}
+function s3dNoahAt(t) {   // { X, Z, hd } on the floor
+    const d = s3dNoahDist(t); let X = S3D_N0[0] + S3D_NDIR[0] * d, Z = S3D_N0[1] + S3D_NDIR[1] * d, hd = S3D_NHD;
+    if (t > S3D_TURN - 0.06) { const k = easeInOut(clamp((t - (S3D_TURN - 0.06)) / 0.3), 2); hd = lerp(S3D_NHD, -Math.PI / 2 - 0.12, k); const s = 0.36 * easeInOut(clamp((t - S3D_TURN - 0.05) / 0.36), 2); X -= s * 0.99; Z -= s * 0.12; }
+    return { X, Z, hd };
+}
+const s3dNoahHead = t => { const n = s3dNoahAt(t); return [n.X + Math.sin(n.hd) * 0.05, 1.55, n.Z + Math.cos(n.hd) * 0.05]; };
+
+// Lily's bag: on the empty chair (the seat saved), lifted onto the corner of her own chair back for him (41.95-42.5),
+// put back on the empty chair after he turns away (44.40-44.72)
+const S3D_BAGP = { seat: { base: [1.385, 0.47, 10.47], top: [1.375, 0.86, 10.55] }, hang: { base: [1.04, 0.49, 10.66], top: [1.03, 0.85, 10.61] } };
+const S3D_BAGT = { grab: 42.13, lift: 42.48, back0: 44.42, back1: 44.72 };
+function s3dBagPath(t, a, b, mid, t0, t1) {   // the handle carried from a to b through mid
+    const u = easeInOut(clamp((t - t0) / (t1 - t0)), 2), p = u < 0.5 ? s3dM(a, mid, easeOut(u * 2, 2)) : s3dM(mid, b, easeInOut((u - 0.5) * 2, 2));
+    return p;
+}
+function s3dBagState(t) {
+    const S = S3D_BAGP, T = S3D_BAGT, hang = (top, amp, t0) => { const u = t - t0, sw = amp * Math.exp(-u * 3.2) * Math.sin(u * 13); return { base: [top[0] + sw, top[1] - 0.375, top[2] + 0.04], top }; };
+    if (t < T.grab) return Object.assign({ on: 'seat' }, S.seat);
+    if (t < T.lift) { const h = s3dBagPath(t, S.seat.top, S.hang.top, [1.2, 1.0, 10.52], T.grab, T.lift), u = t - T.grab; return Object.assign({ on: 'hand', hand: h }, { top: h, base: [h[0] + 0.05 * Math.sin(u * 9) * Math.exp(-u * 2) + 0.03, h[1] - 0.375, h[2] + 0.02] }); }
+    if (t < T.back0) return Object.assign({ on: 'hang' }, hang(S.hang.top, 0.035, T.lift));
+    if (t < T.back1) { const h = s3dBagPath(t, S.hang.top, S.seat.top, [1.19, 0.98, 10.54], T.back0, T.back1), u = t - T.back0; return { on: 'hand', hand: h, top: h, base: [h[0] - 0.05 * Math.sin(u * 9) * Math.exp(-u * 2) - 0.02, h[1] - 0.375, h[2] - 0.01] }; }
+    const u = t - T.back1, set = easeOut(clamp(u / 0.12), 2); return { on: 'seat', base: S.seat.base, top: [S.seat.top[0], S.seat.top[1] - 0.012 * (1 - set), S.seat.top[2]] };
+}
+function s3dDrawBag(ctx, C, B) { s3dBagAt(ctx, C, B.base, B.top, 0.3); }
+
+// the four at the table. The diners' own right is mirrored by convention (s3dRight): +x for those facing -z.
+const S3D_GIRLS = (() => {
+    const G = S3D_GT, base = (P, X, seed, o) => Object.assign({ P, X, Zs: G.Zs, fz: -1, Zd: G.zc + 0.18, xc: G.xc, zc: G.zc, seed, kind: 'pasta', slouch: 0.25, ph: 0, sp: 1, hand: 'R', laughs: [] }, o);
+    const priya = base(S3D_CAST.priya, G.priya, 4502, { act: 'fork', kind: 'salad', ph: 1.3, sp: 0.95, laughs: [37.95, 40.62], fl: 'wary', st0: 38.45, slouch: 0.1 });
+    const zoe = base(SA2C_ZOE, G.zoe, 4101, { act: 'listen', kind: 'pizza', ph: 2.2, laughs: [37.88, 40.56], fl: 'judge', st0: 38.3 });
+    const lily = base(SA2C_LILY, G.lily, 4102, { act: 'listen', kind: 'rice', ph: 0.7, laughs: [37.92, 40.6], fl: 'cold', st0: 38.261, slouch: 0.15 });
+    const marcus = base(S3D_CAST.marcus, G.mX, 4501, { act: 'talk', kind: 'burger', Zs: G.mZ, Zd: G.mZ, fz: 0, F: [1, 0, 0], R: [0, 0, 1], P0: [G.mX + 0.4, S3D_TH, G.mZ], ph: 0.4, sp: 1.05, laughs: [37.86, 40.5], fl: 'smirk', st0: 38.696, slouch: 0.35 });
+    priya.to = zoe; zoe.to = marcus; lily.to = marcus; marcus.to = zoe;
+    // Marcus: the story with the punchline on 37.83 (a big open-hand beat), then he sits back grinning
+    marcus.script = (B, t) => {
+        const p = easeInOut(clamp((t - 37.45) / 0.3), 2) * (1 - easeInOut(clamp((t - 37.95) / 0.4), 2)), R = s3dRight(marcus), F = s3dFwd(marcus), h = S3D_TH, P0 = marcus.P0;
+        if (p > 0.01 && B.arms[0]) { const a = B.arms[0], sd = a.hand === 'R' ? 1 : -1; a.w = s3dM(a.w, [P0[0] - 0.06, h + 0.3, P0[2] + sd * R[2] * 0.2], p); a.pose = { f: [0.06, 0.08, 0.12, 0.18], sp: 0.34, th: { abd: 0.7, opp: 0.05, flex: 0.05 } }; a.roll = lerp(a.roll, -1.2, p); }
+        if (t > 37.84 && t < 39) { const k = easeOut(clamp((t - 37.84) / 0.2), 2) * (1 - clamp((t - 38.4) / 0.6)); B.off = s3dA(B.off, s3dK(F, -0.05 * k)); B.ex.smile = Math.max(B.ex.smile || 0, 0.55 * k); }
+        // the looks round the table while he tells it (Zoe, Lily, Priya, Zoe)
+        const who = [[34.6, zoe], [35.9, lily], [36.7, priya], [37.3, zoe], [37.84, lily], [38.9, zoe], [40.2, priya], [41.0, zoe], [42.2, lily], [43.2, zoe]];
+        let to = zoe; for (const [t0, q] of who) if (t >= t0) to = q; B.look = [to.X, 1.12, to.Zs]; B.body = B.look;
+    };
+    // Zoe: listens to Marcus, glances at Lily when she moves the bag, and again when she puts it back
+    zoe.script = (B, t) => { if ((t > 41.98 && t < 42.75) || (t > 43.3 && t < 44.95)) { B.look = [lily.X, 1.14, lily.Zs]; B.hk = 0.8; B.ex.smile = (B.ex.smile || 0) * 0.6; if (t > 43.3) { B.ex.browUp = 0.12; B.ex.browIn = 0.18; B.ex.smile = 0.08; } } };
+    // Lily: notices him (41.739), smiles, lifts the bag off the chair for him, waits; the smile goes when he turns away,
+    // and the bag goes back
+    lily.script = (B, t) => {
+        const R = s3dRight(lily), F = s3dFwd(lily), h = S3D_TH, P0 = [lily.X, h, lily.Zd], at = (r, f, y) => [P0[0] + R[0] * r + F[0] * f, y, P0[2] + R[2] * r + F[2] * f];
+        const Nh = s3dNoahHead(t), T = S3D_BAGT, bag = s3dBagState(t);
+        const see = clamp((t - 41.739) / 0.12), smile = easeInOut(clamp((t - 41.82) / 0.3), 2) * (1 - easeInOut(clamp((t - 43.15) / 0.9), 2));
+        if (t > 41.739 - 0.02 && t < 44.95) {
+            B.look = Nh; B.hk = 0.85; B.hp = 0.7; B.body = Nh; B.bk = 0.2 * see;
+            if (t > 41.95 && t < 42.22) { const g = Math.sin(clamp((t - 41.95) / 0.27) * Math.PI); B.look = s3dM(Nh, S3D_BAGP.seat.top, g * 0.85); B.hk = 0.85 - 0.3 * g; }   // a glance at the bag as she grabs it
+            if (t > 44.05) { const dn = easeInOut(clamp((t - 44.05) / 0.25), 2); B.look = s3dM(Nh, t < 44.8 ? bag.top : at(0, 0.05, h), dn); B.hp = 0.55; B.hk = 0.85 - 0.35 * dn; }
+            B.ex = Object.assign({}, B.ex, { smile: 0.06 + 0.42 * smile, cheek: 0.25 * smile, browUp: 0.22 * see * (1 - smile * 0.4) + (t > 43.15 ? 0.1 : 0), browIn: t > 43.15 ? 0.2 * clamp((t - 43.15) / 0.5) : 0, jaw: 0.04 * smile, talk: 0, press: t > 43.6 ? 0.18 * clamp((t - 43.6) / 0.4) : 0 });
+            if (t > 42.45 && t < 43.1) B.ex.pitch = -0.04 * Math.sin(clamp((t - 42.45) / 0.65) * Math.PI);   // a little 'come on' tilt
+        }
+        // the hand on the bag side (+x: her own 'R' by the mirrored convention)
+        const rest = at(0.16, 0.06, h + 0.022), lean = (u) => { B.off = s3dA(B.off, s3dA(s3dK(R, 0.1 * u), [0, -0.035 * u, 0])); };
+        let w = null, pose = 'flat', roll = -0.15, pitch = 1.05, k = 0, hr = null;
+        const reach = (t0, t1, grab, path) => { if (t < t0 || t > t1 + 0.16) return false; const a = clamp((t - t0) / (grab - t0)); k = t < grab ? easeInOut(a, 2) : t < t1 ? 1 : 1 - easeInOut(clamp((t - t1) / 0.16), 2);
+            const H = t < grab ? path(grab) : path(Math.min(t, t1)); w = s3dM(rest, s3dA(H, [0, 0.075, 0]), k); pose = t < grab - 0.05 ? 'relaxed' : 'hold'; roll = lerp(-0.15, -0.6, k); pitch = lerp(1.05, 0.5, k); hr = k > 0.4 ? Math.PI * 0.94 : null; lean(k * (H[0] > 1.15 ? 1 : 0.4)); return true; };
+        reach(41.95, T.lift, T.grab, tt => s3dBagState(tt).top) || reach(44.2, T.back1, T.back0, tt => s3dBagState(tt).top);
+        if (w) B.arms = [{ hand: 'R', w, e: at(0.44, -0.06, h + 0.08 + 0.08 * k), pose, roll, pitch, handRot: hr ?? undefined }, { hand: 'L', w: at(-0.14, 0.05, h + 0.022), e: at(-0.23, -0.2, h + 0.03), pose: 'flat', roll: -0.15, pitch: 1.05 }];
+    };
+    return { priya, zoe, lily, marcus, all: [priya, zoe, lily, marcus] };
+})();
+// a chair facing +-x (its back on the -fx side): Marcus's at the table end
+function s3dChairX(ctx, C, X, Z, fx, c) {
+    const m = '#9aa0a8', mD = '#5a6068', b = -fx, sh = col(_dk(c, 0.22)), sh2 = col(_dk(c, 0.34));
+    for (const sz of [-1, 1]) { const z = Z + sz * 0.19; saBox(ctx, C, X - 0.21, X + 0.21, 0, 0.02, z - 0.01, z + 0.01, { top: m, front: mD, side: mD });
+        for (const sx of [-1, 1]) { const x = X + sx * 0.19; saBox(ctx, C, x - 0.01, x + 0.01, 0.02, 0.44, z - 0.01, z + 0.01, { front: m, side: mD, top: m }); } }
+    saBox(ctx, C, X - 0.21, X + 0.21, 0.44, 0.47, Z - 0.215, Z + 0.215, { top: c, front: sh, back: sh, side: sh2 });
+    const xb = X + b * 0.2; saBox(ctx, C, xb - 0.015, xb + 0.015, 0.56, 0.84, Z - 0.2, Z + 0.2, { front: sh, back: sh, side: c, top: sh });
+    for (const sz of [-1, 1]) saBox(ctx, C, xb - 0.008, xb + 0.008, 0.47, 0.57, Z + sz * 0.17 - 0.008, Z + sz * 0.17 + 0.008, { front: m, side: mD });
+}
+// hooks for s3dTableSet at the girls' table. o.stare(d) -> stare clock | null; o.freeze(d) -> a time to freeze their
+// business at (the imagined stare: talk stops, forks stop)
+function s3dCondiments(ctx, C, x, z) {   // a steel napkin dispenser with napkins showing, a salt and a pepper shaker
+    const h = S3D_TH, st = '#b8bec6', stD = '#7a8088', stL = '#e2e6ea';
+    s3dShadowQuad(ctx, C, x - 0.1, x + 0.22, z - 0.06, z + 0.06, 0.22, 4, h + 0.002);
+    saBox(ctx, C, x - 0.075, x + 0.075, h, h + 0.12, z - 0.045, z + 0.045, { top: stL, front: st, back: st, side: stD });
+    saBox(ctx, C, x - 0.06, x + 0.06, h + 0.035, h + 0.1, z - 0.047, z - 0.045, { front: '#f6f4ee' });
+    saBox(ctx, C, x - 0.06, x + 0.06, h + 0.035, h + 0.1, z + 0.045, z + 0.047, { back: '#f6f4ee' });
+    for (const [dx, c, cap] of [[0.13, '#f4f2ec', '#c8ccd2'], [0.18, '#3a3a40', '#c8ccd2']]) {
+        saBox(ctx, C, x + dx - 0.016, x + dx + 0.016, h, h + 0.07, z - 0.016, z + 0.016, { top: cap, front: c, back: c, side: col(_dk(c, 0.2)) });
+        saBox(ctx, C, x + dx - 0.017, x + dx + 0.017, h + 0.07, h + 0.085, z - 0.017, z + 0.017, { top: stL, front: cap, back: cap, side: stD }); }
+}
+function s3dGirlsHooks(ctx, C, t, Lt, o = {}) {
+    const all = S3D_GIRLS.all.filter(d => !o.keep || o.keep(d)), far = [], near = [], st = new Map(), A = new Map(), bag = s3dBagState(t), G = S3D_GT;
+    for (const d of all) (s3dFacing(C, d) ? far : near).push(d);
+    const dep = d => saToCam(C, d.X, 1, d.Zs)[2]; far.sort((a, b) => dep(b) - dep(a)); near.sort((a, b) => dep(b) - dep(a));
+    const so = d => ({ stare: o.stare ? o.stare(d) : null, freezeT: o.freeze ? o.freeze(d) : null });
+    const camFront = ch => (C.pos[2] - ch.z) * ch.fz > 0;   // the lens on the seat side of a chair
+    const isBag = ch => Math.abs(ch.x - (G.xc + 0.99)) < 0.05 && ch.z > G.zc, isLily = ch => Math.abs(ch.x - (G.xc + 0.33)) < 0.05 && ch.z > G.zc;
+    const chairBag = (ch, after) => { if (isBag(ch) && bag.on === 'seat' && camFront(ch) === after) s3dDrawBag(ctx, C, bag); if (isLily(ch) && bag.on === 'hang' && camFront(ch) !== after) s3dDrawBag(ctx, C, bag); };
+    const body = d => { const S = s3dState(d, C, t, so(d)); S.t = t; st.set(d, S); const bb = s3dDinerBox(C, d); if (!s3dOnScreen(bb)) return; s3dScoped(ctx, bb, () => A.set(d, s3dDinerBody(ctx, C, d, S, Lt, t))); };
+    return {
+        beforeChair: ch => chairBag(ch, false), afterChair: ch => chairBag(ch, true),
+        farPeople: () => { const m = S3D_GIRLS.marcus; if (o.noMarcusChair !== true) s3dChairX(ctx, C, m.X - 0.06, m.Zs, 1, S3D_CHAIRC[2]); for (const d of far) body(d); },
+        onTable: () => { for (const d of all) s3dTrayFood(ctx, C, d.F ? d.P0[0] - 0.02 : d.X, S3D_TH + 0.001, d.F ? d.P0[2] : d.Zd, d.F ? -Math.PI / 2 : (d.fz > 0 ? Math.PI : 0), d.seed * 3 + 1, { kind: d.kind, eaten: 0.35 });
+            s3dCondiments(ctx, C, G.xc + 0.62, G.zc - 0.06); if (bag.on === 'hand') s3dDrawBag(ctx, C, bag); if (o.onTable) o.onTable(); },
+        farArms: () => { for (const d of far) { if (!A.get(d)) continue; const bb = s3dDinerBox(C, d); s3dScoped(ctx, bb, () => s3dDinerArms(ctx, C, d, st.get(d), A.get(d), Lt, t)); } },
+        nearPeople: () => { for (const d of near) { const S = s3dState(d, C, t, so(d)); S.t = t; s3dBackBust(ctx, C, d, S, Lt); } },
+        afterNear: o.afterNear, skip: o.skip,
+    };
+}
+// ============================================================================ the serving side's people: the line, the staff, walkers
+// the line along the tray rail: trays resting on the rail, each with their own business (deciding, being served,
+// paying, a phone on the tray, two friends talking); the line shuffles up one place at its own times
+const S3D_LINE = [
+    { P: S3D_CAST.l1, X: 3.8, Z: 1.95, hd: 0.62, tc: '#c84a3a', kind: 'burger', act: 'pay', seed: 11 },
+    { P: S3D_CAST.l2, X: 3.74, Z: 1.2, hd: 0.9, tc: '#3a8a6a', kind: 'salad', act: 'look', seed: 12, shuffle: 39.2 },
+    { P: S3D_CAST.l3, X: 3.8, Z: 0.45, hd: 0.95, tc: '#e0a030', kind: 'pasta', act: 'served', seed: 13 },
+    { P: S3D_CAST.l4, X: 3.72, Z: -0.32, hd: 0.55, tc: '#5a6ab8', kind: 'pizza', act: 'phone', seed: 14, shuffle: 41.0 },
+    { P: S3D_CAST.l5, X: 3.78, Z: -1.08, hd: 0.7, tc: '#3a6a9a', kind: 'rice', act: 'talk', seed: 15 },
+    { P: S3D_CAST.l6, X: 3.7, Z: -1.85, hd: 0.45, tc: '#c84a3a', kind: 'salad', act: 'listen', seed: 16, shuffle: 37.4 },
+];
+function s3dLineGuy(ctx, C, t, Lt, q) {
+    const sh = q.shuffle ? 0.32 * easeInOut(clamp((t - q.shuffle) / 0.55), 2) : 0, Z = q.Z + sh;
+    const life = saLife(q.P.seed, t), r = q.seed, e = {};
+    if (q.act === 'look') Object.assign(e, { pitch: 0.18, lookY: 0.9, yaw: 0.3 + 0.12 * Math.sin(t * 0.7 + r), lookX: 0.5 * Math.sin(Math.floor(t / 1.1) * 2.3 + r), press: 0.1 });
+    else if (q.act === 'served') { const nod = Math.max(0, Math.sin((t - 35.9) * 9)) * (t > 35.9 && t < 36.3 ? 1 : 0); Object.assign(e, { yaw: 0.42, lookX: 0.9, pitch: -0.04 + 0.08 * nod, smile: 0.32, cheek: 0.15, talk: t > 35.7 && t < 36.0 ? 0.4 : 0 }); }
+    else if (q.act === 'pay') { const v = Math.max(0, Math.sin(t * 9 + r)); Object.assign(e, { yaw: 0.45, lookX: 0.8, smile: 0.25, talk: 0.35 * v, jaw: 0.12 * v }); }
+    else if (q.act === 'phone') Object.assign(e, { pitch: 0.3, lookY: 1.4, lookX: -0.1, smile: 0.1 + 0.15 * Math.max(0, Math.sin(t * 0.8)) });
+    else if (q.act === 'talk') { const v = Math.max(0, Math.sin(t * 10 + r) * 0.6 + Math.sin(t * 6.1) * 0.4), lg2 = s3dChuckle(t, [36.48, 40.1]); Object.assign(e, { yaw: -0.5, lookX: -1.2, talk: 0.5 * v * (1 - lg2), jaw: 0.18 * v, browUp: 0.2 * Math.max(0, Math.sin(t * 2.3)), smile: 0.3 + 0.4 * lg2, cheek: 0.3 * lg2 }); }
+    else { const lg2 = s3dChuckle(t, [36.55, 40.16]); Object.assign(e, { yaw: 0.35, lookX: 0.9, smile: 0.3 + 0.4 * lg2, cheek: 0.15 + 0.3 * lg2, squint: 0.2 * lg2, pitch: 0.04 * Math.sin(t * 3.3) }); }
+    const p = { P: q.P, X: q.X, Z, hd: q.hd, ex: Object.assign({}, life, e, { blink: life.blink }), headK: 0.35, idleK: 0.55, tray: { y: 0.885, fwd: 0.34, tc: q.tc, kind: q.kind, seed: q.seed * 31 } };
+    if (q.act === 'phone') p.after = (hp, s, e2, out, fr) => { const c = saP(C, ...s3dTP(fr, -0.1, 0.05, 0.012)); if (c[2] > 0.2) { const k = C.f * SA_U / c[2]; saPhoneAt(ctx, c[0], c[1], k * 0.85, 0.3, '#e85a8a'); } };
+    return s3dCarry(ctx, C, p, t, Lt);
+}
+// the staff behind the counter: Mrs Ortiz serving with a ladle, Mr Bell at the till
+function s3dStaff(ctx, C, t, Lt) {
+    const cook = S3D_CAST.cook, cash = S3D_CAST.cash;
+    {   // the cook: scoop from the well, lift over the guard, tip onto the plate, back (1.75 s a portion)
+        const T = 1.75, u = (((t - 34.2) / T) % 1 + 1) % 1, X = 5.32, Z = 0.5, lift = Math.sin(clamp(u / 0.7) * Math.PI);
+        const e = Object.assign(saLife(cook.seed, t), { pitch: 0.16 - 0.12 * lift, lookY: 0.6 - 0.5 * lift, smile: 0.22, cheek: 0.12, yaw: 0.05 });
+        saFigAt(ctx, C, X, Z, -Math.PI / 2, cook, e, Lt, t, { headK: 0.3, fo: { weight: 0.3 * Math.sin(t * 0.9), hipX: 0 }, armsFn: (hp, s) => ({
+            R: { w: [hp[0] + (150 + 120 * lift) * s, hp[1] + (820 - 260 * lift) * s], elbow: [hp[0] + 300 * s, hp[1] + 760 * s], hand: { pose: 'hold', roll: 0.6 }, handRot: -0.4 - 0.5 * lift },
+            L: { w: [hp[0] - 120 * s, hp[1] + 900 * s], elbow: [hp[0] - 300 * s, hp[1] + 780 * s], hand: { pose: 'relaxed', roll: 0.3 } } }),
+            after: (hp, s) => { const a = [hp[0] + (150 + 120 * lift) * s, hp[1] + (820 - 260 * lift) * s]; ctx.strokeStyle = '#c8ccd2'; ctx.lineWidth = Math.max(1.5, 14 * s); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(a[0] + 40 * s, a[1] + 220 * s); ctx.stroke();
+                ctx.fillStyle = '#b8bcc2'; ctx.beginPath(); ctx.ellipse(a[0] + 46 * s, a[1] + 240 * s, 46 * s, 26 * s, 0, 0, TAU); ctx.fill(); if (lift > 0.3) { ctx.fillStyle = '#e0a848'; ctx.beginPath(); ctx.ellipse(a[0] + 46 * s, a[1] + 228 * s, 36 * s, 14 * s, 0, 0, TAU); ctx.fill(); } } });
+    }
+    {   // the cashier: rings up the tray in front, looks up to say the price, smiles
+        const X = 5.3, Z = 2.05, look = t % 3.2 < 1.6, v = Math.max(0, Math.sin(t * 9.5)) * (t % 3.2 > 1.7 && t % 3.2 < 2.5 ? 1 : 0);
+        const e = Object.assign(saLife(cash.seed, t), { pitch: look ? 0.25 : 0.02, lookY: look ? 1.1 : 0, yaw: -0.1, talk: 0.4 * v, jaw: 0.14 * v, smile: 0.2, cheek: 0.1 });
+        saFigAt(ctx, C, X, Z, -Math.PI / 2 - 0.3, cash, e, Lt, t, { headK: 0.3, fo: { weight: -0.2, hipX: 0 }, armsFn: (hp, s) => ({
+            R: { w: [hp[0] + 160 * s, hp[1] + (960 + 25 * Math.sin(t * 7)) * s], elbow: [hp[0] + 320 * s, hp[1] + 820 * s], hand: { pose: 'relaxed', roll: 0.8 }, handRot: -0.9 },
+            L: { w: [hp[0] - 140 * s, hp[1] + 980 * s], elbow: [hp[0] - 310 * s, hp[1] + 800 * s], hand: { pose: 'relaxed', roll: 0.5 } } }) });
+    }
+}
+// students crossing with trays: { P, p0, dir, v, t0 (at p0), t1 (gone), tc, kind }
+const S3D_WALKERS = [
+    { P: S3D_CAST.w1, p0: [2.25, 1.3], dir: [-0.12, 0.99], v: 1.05, t0: 34.4, tc: '#d0a040', kind: 'pizza', seed: 21 },      // D1: from the till toward the tables
+    { P: S3D_CAST.w2, p0: [0.9, 6.4], dir: [0.92, 0.39], v: 1.3, t0: 36.3, tc: '#3a8a6a', kind: 'burger', seed: 22 },     // D2: the wipe across the POV
+    { P: S3D_CAST.w3, p0: [3.1, 0.6], dir: [-0.3, 0.95], v: 1.0, t0: 39.6, tc: '#c84a3a', kind: 'rice', seed: 23 },       // D4: another from the line
+    { P: S3D_CAST.w4, p0: [3.6, 2.4], dir: [-0.12, 0.99], v: 0.95, t0: 41.75, tc: '#5a6ab8', kind: 'salad', seed: 24 },   // D6: behind Noah's stop
+];
+function s3dWalkerAt(w, t) { const d = w.v * (t - w.t0); return [w.p0[0] + w.dir[0] * d, w.p0[1] + w.dir[1] * d]; }
+function s3dWalker(ctx, C, t, Lt, w) {
+    const [X, Z] = s3dWalkerAt(w, t), hd = Math.atan2(w.dir[0], w.dir[1]), life = saLife(w.P.seed, t);
+    return s3dCarry(ctx, C, { P: w.P, X, Z, hd, ex: Object.assign(life, { pitch: 0.06, lookY: 0.3 }), headK: 0.7, walk: { t0: w.t0 + (w.seed % 3) * 0.1, v: w.v, dir: w.dir, p0: w.p0, ref: w.t0 }, tray: { tc: w.tc, kind: w.kind, seed: w.seed * 13 } }, t, Lt);
+}
+// the drawables of the serving side for a camera: [{d, fn(c)}] to mix into s3dScene's list
+function s3dServeList(C, t, Lt, o = {}) {
+    const out = [];
+    for (const q of S3D_LINE) { const v = saToCam(C, q.X, 1, q.Z); if (v[2] < 0.6) continue; out.push({ d: v[2], fn: c => s3dLineGuy(c, C, t, Lt, q) }); }
+    for (const w of S3D_WALKERS) { if (o.walkers && !o.walkers.includes(w.seed)) continue; const [X, Z] = s3dWalkerAt(w, t), v = saToCam(C, X, 1, Z); if (v[2] < 0.5 || X < -5.5 || X > 5.6 || Z < -2.8 || Z > 16.5) continue; out.push({ d: v[2], fn: c => s3dWalker(c, C, t, Lt, w) }); }
+    return out;
+}
+// ============================================================================ Noah in the lunch scene
+const S3D_NTRAY = { tc: '#3a6a9a', kind: 'pasta', seed: 77 };
+const S3D_GIRLS_LOOK = [0.45, 1.15, 10.3];
+// where his eyes go (world points; 'tray' is his own tray): down at the tray, up and scanning, the girls, down again
+const S3D_NGAZE = [[0, 'tray'], [35.24, [1.4, 1.3, 13.5]], [35.66, [-2.7, 1.15, 8.4]], [35.92, [3.6, 1.2, 10.6]], [36.09, 'girls'], [36.75, 'girls'],
+    [40.02, 'girls'], [40.9, [0.73, 1.15, 10.4]], [41.3, 'tray'], [43.06, [-1.5, 0.9, 5.2]]];
+function s3dNoahTarget(t, key, n) {
+    if (key === 'girls') return S3D_GIRLS_LOOK; if (key !== 'tray') return key;
+    const F = [Math.sin(n.hd), Math.cos(n.hd)]; return [n.X + F[0] * 0.3, 1.1, n.Z + F[1] * 0.3];
+}
+// ex fields for a head at H (on a figure facing hd) looking at the eased target: the head carries ~70 %, the eyes the rest
+function s3dGazeEx(C, H, Th, Te, k = 0.7) {
+    const [yh, ph] = s3dAim(C, H, Th), [ye, pe] = s3dAim(C, H, Te), yH = clamp(yh * k, -0.5, 0.5), pH = clamp(ph * 0.62, -0.2, 0.42);
+    const ly = clamp(2.3 * clamp((pe - 0.1) / 0.7) + clamp(pe - pH, -0.4, 0) * 2, -0.8, 2.3);
+    return { yaw: yH, pitch: pH + 0.12 * clamp(ly / 2.3), lookX: clamp((ye - yH) * 3.2, -1.7, 1.7), lookY: Math.min(ly, 1.45), open: 1 - 0.32 * clamp(ly / 2.3) };
+}
+function s3dNoahGaze(C, t, n, H, keys = S3D_NGAZE) {
+    let i = 0; for (let j = 0; j < keys.length; j++) if (t >= keys[j][0]) i = j;
+    const T1 = s3dNoahTarget(t, keys[i][1], n), T0 = i > 0 ? s3dNoahTarget(t, keys[i - 1][1], n) : T1, u = t - keys[i][0];
+    const Th = s3dM(T0, T1, easeInOut(clamp(u / 0.24), 2)), Te = s3dM(T0, T1, easeOut(clamp(u / 0.05), 2));
+    return s3dGazeEx(C, H, Th, Te);
+}
+// his face through the scene: worried in the line, held breath on the stop, ashamed on the turn
+function s3dNoahFace(t) {
+    const A = SA_EX.anxious, k = t < 40 ? 0.6 : t < 42.6 ? 0.7 : 1, e = { browIn: A.browIn * k, browUp: A.browUp * k, fearBrow: A.fearBrow * k, press: A.press * k, shoulders: A.shoulders * k };
+    const sw = saSwallow(t, 36.3), sw2 = saSwallow(t, 41.0); e.press += sw.press + sw2.press * 0.6; e.neck = sw.neck + sw2.neck * 0.6; e.pitch = sw.pitch + sw2.pitch * 0.5;
+    e.blink = saBlink(t, [35.2, 35.68, 36.12, 37.9, 40.3, 41.28, 41.95, 43.02, 43.62, 44.5]);
+    e.breath = 0.45 * Math.sin((t - 34) * 2.6) + 0.5 * easeOut(clamp((t - 34.78) / 0.3), 2) * (1 - clamp((t - 35.3) / 0.5));
+    if (t > 42.6 && t < 43.1) { const h = clamp((t - 42.62) / 0.12); Object.assign(e, { press: 0.55 * h + e.press * (1 - h), shut: 1, browIn: 0.75, browUp: 0.55, fearBrow: 0.45, wide: 0.12 * h, breath: 0.05 * Math.sin(t * 9), shoulders: 0.55 }); }
+    if (t >= 43.04) { const h = easeInOut(clamp((t - 43.04) / 0.25), 2); Object.assign(e, { browIn: lerp(0.75, 0.55, h), browUp: lerp(0.55, 0.42, h), fearBrow: 0.3, press: 0.32, shoulders: lerp(0.55, 0.62, h), shut: 1 }); }
+    return e;
+}
+// Noah standing or walking with the tray. o.n: { X, Z, hd } override; o.tremor: tray shake amount
+function s3dNoahStand(c, C, t, Lt, o = {}) {
+    const n = o.n || s3dNoahAt(t), H = [n.X, 1.6, n.Z], e = Object.assign(s3dNoahFace(t), s3dNoahGaze(C, t, n, H, o.gaze));
+    const walking = !o.n && t > S3D_WALK0 - 0.02 && t < S3D_STOP + 0.25, stopK = clamp((t - S3D_STOP) / 0.2), tr = o.tremor ? saTremor(t, o.tremor, 7) : { x: 0, y: 0, r: 0 };
+    const p = { P: SA_NOAH, X: n.X, Z: n.Z, hd: n.hd, pack: true, ex: e, headK: 0, idleK: 0.5, tray: Object.assign({}, S3D_NTRAY, { tr: [tr.x * 0.004, tr.y * 0.003, 0], roll: tr.r * 2.5, tilt: o.tilt || 0 }) };
+    if (walking) p.walk = { t0: S3D_WALK0, v: S3D_NV, dir: [S3D_NDIR[0], S3D_NDIR[1]], p0: S3D_N0, ref: S3D_WALK0 + 0.11, amp: 1 - stopK * 0.85 };
+    if (t > S3D_STOP + 0.25 && t < S3D_TURN) p.fo = { weight: -0.35, hipX: 0, legs: { L: { th: 0.16, kn: 0.08, fd: -0.25 }, R: { th: -0.14, kn: 0.12, fd: 0.3, fa: 0.25 } } };   // the split stance he stopped in
+    if (t >= S3D_TURN) { const u = (t - S3D_TURN) / BM.beat; p.walk = { t0: S3D_TURN - BM.beat * 0.5, v: 0.75, dir: [-0.99, -0.12], p0: [n.X, n.Z], ref: t, amp: 0.7 * Math.sin(clamp(u, 0, 1) * Math.PI * 0.5 + 0.3) }; }
+    return s3dCarry(c, C, p, t, Lt);
+}
+// Noah sitting at the window ledge (a diner seen through the glass): lowers onto the stool, sets the tray down, stays
+const S3D_NSEAT = { X: -5.15, Z: 5.62 };
+const S3D_NDINER = { P: SA_NOAH, X: S3D_NSEAT.X, Zs: S3D_NSEAT.Z, Zd: S3D_NSEAT.Z, ledge: true, fx: -1, fz: 0, seed: 4499, kind: 'pasta', slouch: 0.6, laughs: [], ph: 0, sp: 1, hand: 'R', to: null, act: 'noah' };
+S3D_NDINER.script = (B, t) => {
+    const R = s3dRight(S3D_NDINER), F = s3dFwd(S3D_NDINER), h = S3D_WC.h, P0 = [S3D_NSEAT.X - 0.4, h, S3D_NSEAT.Z], at = (r, f, y) => [P0[0] + R[0] * r + F[0] * f, y, P0[2] + R[2] * r + F[2] * f];
+    const sit = easeInOut(clamp((t - 43.42) / 0.36), 2), set = easeInOut(clamp((t - 43.5) / 0.3), 2);
+    B.off = s3dA(B.off, [0, 0.3 * (1 - sit), 0]); B.look = at(0.02, 0.06, h); B.hk = 0.75; B.hp = 0.85;
+    if (t > 44.86) { const u = easeInOut(clamp((t - 44.86) / 0.28), 2); B.look = s3dM(B.look, [-8, 1.6, S3D_NSEAT.Z + 0.6], u); B.hp = lerp(0.85, 0.5, u); }   // he lifts his eyes to the window at the end
+    const tr = (sd) => s3dA(at(sd * 0.2, -0.02, h + 0.02 + 0.22 * (1 - set)), [0, 0, 0]);
+    B.arms = [-1, 1].map(sd => ({ hand: sd > 0 ? 'R' : 'L', w: tr(sd), e: at(sd * 0.3, -0.22, h - 0.02), pose: 'hold', roll: -0.7, pitch: 0.6 }));
+    B.props.tray = at(0, 0.04, h + 0.001 + 0.22 * (1 - set));
+    B.ex = Object.assign({}, B.ex, { browIn: 0.5, browUp: 0.35, press: 0.3, shut: 1, smile: 0, talk: 0, jaw: 0, shoulders: 0.5, blink: saBlink(t, [43.62, 44.25, 44.82]) });
+};
+// ============================================================================ the shots (34.78-45.22)
+// D1 34.783 he stands with his tray (the warm drop) | D2 36.522 his POV: the table, Lily's bag on the empty chair |
+// D3a 38.261 IMAGINED: he arrives, every face turns | D3a2 39.130 Lily and Zoe stare | D3b 39.565 Noah ECU, swallow |
+// D4 40.0 REAL: high wide, he is still standing there, then steps toward them | D5 41.739 Lily notices, smiles, lifts
+// the bag off the chair | D6 42.609 dropout: he stops mid-step, eyes on the tray | D7 43.043 he turns to the windows |
+// D8a 43.478 through the window: he sits alone | D8b 44.348 Lily puts the bag back | D8c 44.783 dusk: blue glass
+const S3D_CUT = { d1: 34.7826, d2: 36.5217, d3: 38.2609, d3b: 39.1304, d3c: 39.5652, d4: 40.0, d5: 41.7391, d6: 42.6087, d7: 43.0435, d8: 43.4783, d8b: 44.3478, d8c: 44.7826, end: 45.2174 };
+saClearShots(34.78, 45.2174 - 1e-3);
+const s3dDuskAt = t => easeInOut(clamp((t - 43.75) / 1.42), 1.6);
+// the room empties in the time-lapse: everyone has their own leave time (the girls go last)
+const s3dLeave = d => 44.0 + ((d.seed * 2654435761 >>> 0) % 1000) / 1000 * 0.95;
+const s3dKeep = t => d => t < 43.9 || (d === S3D_NDINER) || (S3D_GIRLS.all.includes(d) ? t < 44.98 : t < s3dLeave(d));
+function s3dSetDusk(t) { S3D_DUSK = s3dDuskAt(t); }
+const s3dHand = (t, a = 5, s = 1) => saDrift(t, a, s);   // a hand-held drift in px
+function s3dCamAt(o, t, drift = 0, seed = 1) { const d = drift ? s3dHand(t, drift, seed) : { x: 0, y: 0 }; return saCam(Object.assign({}, o, { cx: (o.cx ?? W / 2) + d.x, cy: (o.cy ?? H / 2) + d.y })); }
+const s3dLerpCam = (a, b, k) => ({ pos: s3dM(a.pos, b.pos, k), yaw: lerp(a.yaw, b.yaw, k), pitch: lerp(a.pitch, b.pitch, k), f: lerp(a.f, b.f, k), cy: lerp(a.cy ?? H / 2, b.cy ?? H / 2, k), cx: lerp(a.cx ?? W / 2, b.cx ?? W / 2, k) });
+const s3dGirlsT = (o = {}) => ({ '0.4,9.8': (c, C, t, Lt) => s3dGirlsHooks(c, C, t, Lt, o) });
+// a light rig for a lens looking along +x (front light from the windows behind it) and its dusk
+const LT_S3D_X = { x: 0.15, key: '#fff0d8', amb: '#3a3646', rim: '#ffe6c0', rimK: 0.7, k: 1 };
+function s3dLtDusk(L, k) { if (k <= 0) return L; return Object.assign({}, L, { key: col(mix(L.key, '#a8b8ff', k)), amb: col(mix(L.amb, '#141a34', k)), rim: col(mix(L.rim, '#8aa0ff', k)), k: lerp(L.k ?? 1, 0.85, k) }); }
+
+// ---------------------------------------------------------------- D1 34.783-36.522: in the line's mouth, tray in hands
+shot(S3D_CUT.d1, S3D_CUT.d2, (ctx, lt, t, dur) => {
+    s3dSetDusk(t); const k = easeInOut(clamp(lt / dur), 1.6);
+    const C = s3dCamAt(s3dLerpCam({ pos: [2.86, 1.43, 5.55], yaw: Math.PI - 0.07, pitch: -0.035, f: 1480, cy: 700 }, { pos: [2.92, 1.45, 5.12], yaw: Math.PI - 0.06, pitch: -0.03, f: 1520, cy: 690 }, k), t, 4, 3);
+    const Lt = LT_S3D_B, n = { X: S3D_N0[0], Z: S3D_N0[1], hd: S3D_NHD + 0.12 };
+    s3dScene(ctx, C, t, Lt, { tables: s3dGirlsT(), list: [{ d: saToCam(C, n.X, 1, n.Z)[2], fn: c => s3dNoahStand(c, C, t, Lt, { n }) }], walkers: [21], dof: { far: [6.5, 2.2] } });
+    s3dSunAir(ctx, C, t, 0.8); saKeyWash(ctx, 0.25, 0.35);
+}, { post: { grade: SA_GRADE.school, grain: 0.06, vig: 0.75 } });
+
+// ---------------------------------------------------------------- D2 36.522-38.261: his POV, long lens on their table
+shot(S3D_CUT.d2, S3D_CUT.d3, (ctx, lt, t, dur) => {
+    s3dSetDusk(t); const k = easeInOut(clamp(lt / dur), 1.4);
+    const C = s3dCamAt(s3dLerpCam({ pos: [3.06, 1.6, 3.78], yaw: -0.418, pitch: -0.07, f: 2750, cy: 760 }, { pos: [3.04, 1.6, 3.86], yaw: -0.414, pitch: -0.068, f: 2980, cy: 760 }, k), t, 7, 9);
+    s3dScene(ctx, C, t, LT_S3D, { tables: s3dGirlsT(), walkers: [22], dof: { far: [9.0, 2.6], near: [4.8, 9] } });
+    s3dSunAir(ctx, C, t, 0.7); saTunnel(ctx, 0.12, { r: 640 });
+}, { post: { grade: SA_GRADE.school, grain: 0.065, vig: 0.85 } });
+
+// ---------------------------------------------------------------- D3a 38.261-39.130: IMAGINED, he arrives; they turn
+const S3D_IMG0 = 38.2609;
+const s3dStareFn = t => d => s3dStareK(t, d.st0 || (38.52 + ((d.seed * 7919) % 23) * 0.024), 0.26);
+const s3dFreezeFn = d => (d.st0 || 38.6) - 0.02;
+shot(S3D_CUT.d3, S3D_CUT.d3b, (ctx, lt, t, dur) => {
+    s3dSetDusk(t); const k = easeInOut(clamp(lt / dur), 1.3), step = Math.abs(Math.sin(lt / BM.beat * Math.PI)) * 0.012;
+    const C = s3dCamAt(s3dLerpCam({ pos: [0.45, 1.62, 8.48], yaw: 0.0, pitch: -0.16, f: 960, cy: 640 }, { pos: [0.44, 1.6, 8.78], yaw: 0.0, pitch: -0.15, f: 1010, cy: 640 }, k), t, 3, 5);
+    C.pos[1] -= step; const stare = s3dStareFn(t);
+    s3dScene(ctx, C, t, LT_S3D_ANX, { tables: s3dGirlsT({ stare, freeze: s3dFreezeFn }), stare, freeze: s3dFreezeFn, walkers: [], dof: { far: [4.4, 3] } });
+    saTunnel(ctx, 0.25 + 0.35 * k, { r: 560, blur: 9 });
+}, { post: (lt, t) => ({ grade: saGradeMix(0.55 + 0.3 * clamp(lt / 0.8)), grain: 0.075, vig: 1.0 + 0.25 * saHeart(t) }) });
+// ---------------------------------------------------------------- D3a2 39.130-39.565: Lily and Zoe, staring, cold
+shot(S3D_CUT.d3b, S3D_CUT.d3c, (ctx, lt, t, dur) => {
+    s3dSetDusk(t); const k = easeInOut(clamp(lt / dur), 1.2);
+    const C = s3dCamAt(s3dLerpCam({ pos: [0.55, 1.4, 9.0], yaw: -0.035, pitch: -0.05, f: 1560, cy: 640 }, { pos: [0.55, 1.39, 9.08], yaw: -0.03, pitch: -0.05, f: 1680, cy: 640 }, k), t, 2, 6);
+    const stare = s3dStareFn(t);
+    s3dScene(ctx, C, t, LT_S3D_ANX, { tables: s3dGirlsT({ stare, freeze: s3dFreezeFn }), stare, freeze: s3dFreezeFn, walkers: [], dof: { far: [2.6, 5] } });
+    saTunnel(ctx, 0.55, { r: 520, blur: 11 });
+}, { post: (lt, t) => ({ grade: saGradeMix(0.85), grain: 0.08, vig: 1.15 + 0.3 * saHeart(t) }) });
+// ---------------------------------------------------------------- D3b 39.565-40.0: Noah ECU in the imagined light: the swallow
+shot(S3D_CUT.d3c, S3D_CUT.d4, (ctx, lt, t, dur) => {
+    s3dSetDusk(t); const n = { X: 0.45, Z: 8.42, hd: -0.05 }, k = easeInOut(clamp(lt / dur), 1.5);
+    const C = s3dCamAt({ pos: [0.47, 1.6, 9.02 - 0.05 * k], yaw: Math.PI - 0.04, pitch: 0.0, f: 1150 + 60 * k, cy: 760 }, t, 3, 8);
+    const gaze = [[0, [0.73, 1.15, 10.4]], [39.68, [0.07, 1.15, 10.4]], [39.8, [-0.59, 1.15, 10.4]], [39.9, [0.73, 1.15, 10.4]]];
+    s3dScene(ctx, C, t, LT_S3D_ANX, { tables: s3dGirlsT(), serve: false, staff: false, list: [{ d: 0.6, fn: c => s3dNoahStand(c, C, t, LT_S3D_ANX, { n, gaze }) }], dof: { far: [1.2, 7] } });
+    saTunnel(ctx, 0.5, { r: 600, blur: 10 });
+}, { post: (lt, t) => ({ grade: saGradeMix(0.8), grain: 0.08, vig: 1.1 + 0.3 * saHeart(t) }) });
+
+// ---------------------------------------------------------------- D4 40.0-41.739: REAL, high wide: he is still standing there
+shot(S3D_CUT.d4, S3D_CUT.d5, (ctx, lt, t, dur) => {
+    s3dSetDusk(t); const k = easeInOut(clamp(lt / dur), 1.4);
+    const C = s3dCamAt(s3dLerpCam({ pos: [0.5, 1.75, 12.0], yaw: 2.871, pitch: -0.087, f: 1880, cy: 800 }, { pos: [0.52, 1.74, 11.85], yaw: 2.868, pitch: -0.085, f: 1960, cy: 800 }, k), t, 2, 4);
+    const Lt = LT_S3D_B; let nd = 0; { const v = saToCam(C, ...s3dNoahHead(t)); nd = v[2]; }
+    s3dScene(ctx, C, t, Lt, { tables: s3dGirlsT(), list: [{ d: nd, fn: c => s3dNoahStand(c, C, t, Lt) }], walkers: [21, 23], dof: { near: [2.7, 6], far: [11, 2] } });
+    s3dSunAir(ctx, C, t, 0.6); saKeyWash(ctx, 0.3, 0.3);
+}, { post: { grade: SA_GRADE.real, grain: 0.06, vig: 0.7 } });
+
+// ---------------------------------------------------------------- D5 41.739-42.609: Lily sees him, smiles, frees the seat
+shot(S3D_CUT.d5, S3D_CUT.d6, (ctx, lt, t, dur) => {
+    s3dSetDusk(t); const k = easeInOut(clamp(lt / dur), 1.4);
+    const C = s3dCamAt(s3dLerpCam({ pos: [1.03, 1.3, 8.62], yaw: 0.02, pitch: -0.06, f: 1350, cy: 760 }, { pos: [1.0, 1.3, 8.72], yaw: 0.025, pitch: -0.06, f: 1390, cy: 760 }, k), t, 3, 2);
+    s3dScene(ctx, C, t, LT_S3D, { tables: s3dGirlsT({ skip: ch => ch.z < S3D_GT.zc }), walkers: [], dof: { far: [3.0, 3.2] } });
+    s3dSunAir(ctx, C, t, 0.6);
+}, { post: { grade: SA_GRADE.real, grain: 0.06, vig: 0.7 } });
+
+// ---------------------------------------------------------------- D6 42.609-43.043: the dropout: he stops, eyes on the tray
+shot(S3D_CUT.d6, S3D_CUT.d7, (ctx, lt, t, dur) => {
+    s3dSetDusk(t); const n = s3dNoahAt(t), hb = saHeart(t), F = [Math.sin(S3D_NHD), Math.cos(S3D_NHD)];
+    const C = s3dCamAt({ pos: [n.X + F[0] * 1.22, 1.47, n.Z + F[1] * 1.22], yaw: S3D_NHD + Math.PI + 0.06, pitch: -0.075, f: 1480 * (1 + 0.035 * hb), cy: 600 }, t, 2, 11);
+    const Lt = LT_S3D_ANX;
+    s3dScene(ctx, C, t, Lt, { tables: s3dGirlsT(), list: [{ d: saToCam(C, n.X, 1, n.Z)[2], fn: c => s3dNoahStand(c, C, t, Lt, { tremor: 1 }) }], walkers: [24], dof: { far: [2.4, 6] } });
+    saTunnel(ctx, 0.55 + 0.2 * hb, { r: 560, blur: 10 });
+}, { post: (lt, t) => ({ grade: saGradeMix(0.7), grain: 0.08, vig: 1.1 + 0.35 * saHeart(t) }) });
+
+// ---------------------------------------------------------------- D7 43.043-43.478: he turns away, toward the windows
+shot(S3D_CUT.d7, S3D_CUT.d8, (ctx, lt, t, dur) => {
+    s3dSetDusk(t); const k = easeInOut(clamp(lt / dur), 1.5), n0 = s3dNoahAt(S3D_TURN);
+    const C = s3dCamAt({ pos: [n0.X - 2.38 + 0.12 * k, 1.42, n0.Z + 0.38], yaw: Math.PI / 2 + 0.16, pitch: -0.04, f: 1650, cy: 720 }, t, 3, 12);
+    const Lt = LT_S3D_X, n = s3dNoahAt(t);
+    s3dScene(ctx, C, t, Lt, { tables: s3dGirlsT(), list: [{ d: saToCam(C, n.X, 1, n.Z)[2], fn: c => s3dNoahStand(c, C, t, Lt) }], walkers: [], dof: { far: [3.6, 3.5] } });
+    saTunnel(ctx, 0.25 * (1 - k), { r: 600 });
+}, { post: (lt, t) => ({ grade: saGradeMix(0.35 * (1 - lt / 0.43)), grain: 0.065, vig: 0.85 }) });
+
+// ---------------------------------------------------------------- D8: through the window, the light sinking toward night
+function s3dWindowShot(ctx, C, t, o = {}) {
+    s3dSetDusk(t); const dk = S3D_DUSK, Lt = s3dLtDusk(LT_S3D_X, dk), keep = s3dKeep(t), d = S3D_NDINER;
+    const za = 5.0, zb = 7.8;
+    // the room seen through the glass (soft), Noah sharp at his seat, then the ledge, his tray and arms, the facade
+    s3dScene(ctx, C, t, Lt, { tables: s3dGirlsT({ keep }), keep, walkers: [], serve: t < 44.1, staff: t < 44.3, dof: { far: [3.6, o.farBlur ?? 4] } });
+    const S = s3dState(d, C, t, {}); S.t = t; const bb = s3dDinerBox(C, d); let A = null;
+    s3dScoped(ctx, bb, () => { A = s3dDinerBody(ctx, C, d, S, s3dLtDusk(LT_S3D_X, dk * 0.9), t); });
+    s3dWindowCounter(ctx, C, t);
+    const tp = S.B.props.tray; if (tp) s3dTrayFood(ctx, C, tp[0], tp[1], tp[2], -Math.PI / 2, 77, { tc: S3D_NTRAY.tc, kind: 'pasta', eaten: 0, tw: S3D_RIM, td: 0.15, thick: S3D_TRAYT });
+    if (A) s3dScoped(ctx, [bb[0] - 60, bb[1], bb[2] + 60, bb[3] + 200], () => s3dDinerArms(ctx, C, d, S, A, s3dLtDusk(LT_S3D_X, dk * 0.9), t));
+    s3dFacade(ctx, C, t, za, zb);
+    // the evening coming on: a cool wash from the sky side, the glass going blue
+    if (dk > 0.01) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = col(mix('#ffffff', '#5a6cc8', 0.55 * dk)); ctx.fillRect(-W, -H, 3 * W, 3 * H); ctx.restore(); }
+}
+shot(S3D_CUT.d8, S3D_CUT.d8b, (ctx, lt, t, dur) => {
+    const k = easeInOut(clamp(lt / dur), 1.4);
+    const C = s3dCamAt(s3dLerpCam({ pos: [-8.1, 1.3, 5.7], yaw: Math.PI / 2, pitch: -0.02, f: 1400, cy: 700 }, { pos: [-7.98, 1.3, 5.69], yaw: Math.PI / 2, pitch: -0.02, f: 1450, cy: 700 }, k), t, 2, 13);
+    s3dWindowShot(ctx, C, t);
+}, { post: (lt, t) => ({ grade: SA_GRADE.real, grain: 0.065, vig: 0.85 }) });
+shot(S3D_CUT.d8b, S3D_CUT.d8c, (ctx, lt, t, dur) => {
+    s3dSetDusk(t); const k = easeInOut(clamp(lt / dur), 1.4);
+    const C = s3dCamAt(s3dLerpCam({ pos: [1.02, 1.3, 8.7], yaw: 0.025, pitch: -0.06, f: 1400, cy: 760 }, { pos: [1.02, 1.3, 8.76], yaw: 0.025, pitch: -0.06, f: 1430, cy: 760 }, k), t, 2, 2);
+    const keep = s3dKeep(t);
+    s3dScene(ctx, C, t, s3dLtDusk(LT_S3D, S3D_DUSK * 0.6), { tables: s3dGirlsT({ keep, skip: ch => ch.z < S3D_GT.zc }), keep, walkers: [], serve: t < 44.1, dof: { far: [3.2, 3.6] } });
+}, { post: (lt, t) => ({ grade: saGradeMix(0.25), grain: 0.065, vig: 0.85 }) });
+shot(S3D_CUT.d8c, S3D_CUT.end, (ctx, lt, t, dur) => {
+    const k = easeInOut(clamp(lt / dur), 1.2);
+    const C = s3dCamAt(s3dLerpCam({ pos: [-7.62, 1.3, 5.66], yaw: Math.PI / 2, pitch: -0.02, f: 1750, cy: 690 }, { pos: [-7.5, 1.3, 5.65], yaw: Math.PI / 2, pitch: -0.02, f: 1820, cy: 690 }, k), t, 1.5, 14);
+    s3dWindowShot(ctx, C, t, { farBlur: 5 });
+}, { post: (lt, t) => ({ grade: SA_GRADE.night, grain: 0.07, vig: 0.95 + 0.15 * clamp(lt / 0.4) }) });
