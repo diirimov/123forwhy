@@ -20,7 +20,7 @@ const S3E_T = { n1: 45.2174, n2: 46.9565, m1: 48.2609, n3: 48.6957, m2: 49.5652,
 const s3eMEM = {
     corridor: { t: 20.60, dev: 13.75, fx: 620, fy: 700, z0: 1.12, z1: 1.34, sp: 0.35 },   // the giggle (48.261): the hallway laugh
     classStare: { t: 23.50, dev: 2.95, fx: 540, fy: 760, z0: 1.06, z1: 1.26, sp: 0.3 },  // the muffle dip (49.565): every head turned on him
-    lunchTurn: { t: 43.20, dev: 4.90, fx: 540, fy: 780, z0: 1.1, z1: 1.3, sp: 0.3 },     // the lunch recall (50.435): he turns away from the table
+    lunchTurn: { t: 43.635, dev: 4.90, fx: 540, fy: 780, z0: 1.1, z1: 1.3, sp: 0.3 },    // the lunch recall (50.435): he turns away from the table (V4: D6/D7 re-timed, 43.20 -> 43.635)
     mirror: { t: 10.45, dev: 10.45, fx: 540, fy: 620, z0: 1.16, z1: 1.36, sp: 0.4 },     // 50.870: his own practised smile
 };
 // the source time of a memory: its own frame once a shot covers it, else the stand-in from the opening
