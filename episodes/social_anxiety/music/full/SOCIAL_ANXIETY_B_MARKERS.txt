@@ -1,0 +1,75 @@
+0.000000	0.000000	bar 1
+1.739100	1.739100	bar 2
+3.478300	3.478300	bar 3
+5.217400	5.217400	bar 4
+6.956500	6.956500	bar 5
+8.695700	8.695700	bar 6
+10.434800	10.434800	bar 7
+12.173900	12.173900	bar 8
+13.913000	13.913000	bar 9
+15.652200	15.652200	bar 10
+17.391300	17.391300	bar 11
+19.130400	19.130400	bar 12
+20.869600	20.869600	bar 13
+22.608700	22.608700	bar 14
+24.347800	24.347800	bar 15
+26.087000	26.087000	bar 16
+27.826100	27.826100	bar 17
+29.565200	29.565200	bar 18
+31.304300	31.304300	bar 19
+33.043500	33.043500	bar 20
+34.782600	34.782600	bar 21
+36.521700	36.521700	bar 22
+38.260900	38.260900	bar 23
+40.000000	40.000000	bar 24
+41.739100	41.739100	bar 25
+43.478300	43.478300	bar 26
+45.217400	45.217400	bar 27
+46.956500	46.956500	bar 28
+48.695600	48.695600	bar 29
+50.434800	50.434800	bar 30
+52.173900	52.173900	bar 31
+53.913000	53.913000	bar 32
+55.652200	55.652200	bar 33
+57.391300	57.391300	bar 34
+59.130400	59.130400	bar 35
+0.000000	0.000000	HOOK: the pluck loop starts at sample 0
+3.043500	3.043500	STOP: bar 2 beat 4: the band stops; only the loop's last two notes stutter
+3.478300	3.478300	LEAD: the second thought enters, low and slow
+3.478300	3.478300	HOOK: title accent: crash + sub, pad + snare + shaker join
+6.521700	6.521700	fill: tom fill into bar 5
+6.956500	6.956500	POLY: a dry tick every three 16ths: 3 against 4
+9.565200	9.565200	INTERRUPT: bar 6: the whole track drops out for beat 3, slams back on beat 4
+10.546700	10.546700	TANGLE: the second thought interlocks with the loop in one register
+13.478300	13.478300	INTERRUPT: bar 8 beat 4: gated 32nd stutter of the whole band
+13.913000	13.913000	SECTION: bar 9: the corridor groove
+16.956500	16.956500	GIGGLE: bar 10: the glock giggle (laughter without voices)
+20.434800	20.434800	GIGGLE: bar 12: the glock giggle (laughter without voices)
+20.869600	20.869600	DOUBT: bar 13: the loop bends to D natural over B-flat 7
+22.608700	22.608700	HIT: bar 14: the teacher's call: hit, then a 2-beat freeze, restart on beat 4
+23.043500	23.043500	FREEZE: freeze: only the ring of the hit (beats 2-3 of bar 14)
+23.913000	23.913000	RESTART: the groove restarts on beat 4 of bar 14
+24.347800	24.347800	POLY: a dry tick every three 16ths: 3 against 4
+27.826100	27.826100	MUFFLE: bars 17-18: the whole band low-passes; the loop loses notes
+31.304300	31.304300	OPEN: bar 19: the filter opens again
+33.043500	33.043500	DOUBT: bar 20: the loop bends to D natural over B-flat 7
+34.347800	34.347800	INTERRUPT: bar 20 beat 4: gated 32nd stutter of the whole band
+34.782600	34.782600	DROP: bar 21: the warm lunch drop
+41.304300	41.304300	fill: tom fill into bar 25
+42.608700	42.608700	INTERRUPT: bar 25: the whole track drops out for beat 3, slams back on beat 4
+43.478300	43.478300	DOUBT: bar 26: the loop bends to D natural over B-flat 7
+45.217400	45.217400	POLY: a dry tick every three 16ths: 3 against 4
+45.217400	45.217400	DROP: bar 27: night, the climax
+48.260900	48.260900	GIGGLE: bar 28: the glock giggle (laughter without voices)
+48.807600	48.807600	TANGLE: night: the interlock returns, climbing to the climax
+49.565200	49.565200	MEMORY: bar 29 beat 3: a one-beat muffle dip (the classroom memory)
+50.434800	50.434800	MEMORY: bar 30: the glock recalls the lunch melody
+51.739100	51.739100	fill: tom fill into bar 31
+53.913000	53.913000	DOUBT: bar 32: the loop bends to D natural over B-flat 7
+55.217400	55.217400	STOP: bar 32 beat 4: the band stops; only the loop's last two notes stutter
+55.652200	55.652200	SECTION: bar 33: the opening texture again (the reveal)
+57.391300	57.391300	DOUBT: bar 34: the loop bends to D natural over B-flat 7
+58.695700	58.695700	INTERRUPT: bar 34 beat 4: gated 32nd stutter of the whole band
+59.130400	59.130400	FINAL: final hit: E-flat minor 9
+60.434800	60.434800	STOP: bar 35 beat 4: the band stops; only the loop's last two notes stutter
+60.434800	60.434800	LOOP: the loop's stutter runs back into bar 1 (seamless loop)
