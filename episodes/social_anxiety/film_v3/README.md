@@ -1,107 +1,203 @@
-# What Social Anxiety Feels Like — film V2: the rebuilt 15 s opening preview
+# What Social Anxiety Feels Like — film V3: the complete 60-second film
 
-The opening 15 seconds again, rebuilt after the V1 review (`../BRIEF_V2_REVIEW.md`, logged in `../FEEDBACK_LOG.md`):
-the same soundtrack, narration line, hook, captions, story and look, with the animation rebuilt shot by shot for
-anatomy, acting, cloth, light and depth. 1080×1920, 60 fps, 900 frames, on the locked track
-`../music/full/SOCIAL_ANXIETY_B_FINAL.wav` (track B "Overthinking", 138 BPM, bar = 1.739 s). `../film_v1/` is kept
-untouched as the previous version.
+The whole film (`../BRIEF_FULL_FILM.md`, logged in `../FEEDBACK_LOG.md`): the approved V2 opening polished, then
+the rest of the story told as **what he imagines vs what actually happens** in four everyday situations — the
+corridor, the classroom, lunch, the night after — ending on the objective truth ("They forgot in seconds. / He
+replayed it for hours.") and a loop back to the door. 1080×1920, 60 fps, 3652 frames, on the **locked** track
+`../music/full/SOCIAL_ANXIETY_B_FINAL.wav` (track B "Overthinking", 138 BPM, bar = 1.739 s, 60.870 s), unchanged.
+`../film_v1/` and `../film_v2/` are kept untouched as the previous versions. Plan and rules: `V3_PLAN.md`.
 
 ## Deliverables
 
 | File | What |
 |---|---|
-| `SOCIAL_ANXIETY_V2_OPENING_PREVIEW_15S_1080P60.mp4` | the preview: H.264 High, yuv420p, 60/1 CFR, AAC 320k 48 kHz (specs below) |
-| `FILM_MIX_V2_15S.wav` | its audio: V1's `FILM_MIX_15S.wav` (locked track + narration, ducked 5 dB under the line only) plus the heartbeat stem; sample-identical to V1's mix outside 2.174–5.183 s |
-| `assets/sfx_heart_15s.wav` | the heartbeat stem alone (`tools/sfx_heart.py`) |
-| `frames/` | full-resolution V2 stills and V1 → V2 side-by-side pairs of the same moments |
+| `SOCIAL_ANXIETY_FINAL_1080P60.mp4` | the film: H.264 High, yuv420p, 60/1 CFR, AAC 320k 48 kHz (specs below) |
+| `FILM_MIX_FULL.wav` | its audio: the locked track + the narration line (ducked 5 dB under the line only, `FILM_MIX_NARR_FULL.wav`) + the heartbeat stem |
+| `assets/sfx_heart_full.wav` | the heartbeat stem alone (`tools/sfx_heart.py`) |
 | `SUBTITLE_TIMING_REPORT.md` | caption timing vs CLAUDE.md §5 |
+| `frames/` | 16 key stills of every scene, taken from the final MP4 (`v3_<time>_<what>.jpg`) |
 
-## Verified specs (`tools/qc.sh` on the delivered MP4)
+## Verified specs
 
 | Check | Result |
 |---|---|
-| video | H.264 High, 1080×1920, yuv420p, `r_frame_rate = avg_frame_rate = 60/1`, `nb_frames = 900` (12 segments × 75, each counted) |
-| duration | 15.000000 s (= 900 / 60) |
-| size | 17,750,317 bytes (17.8 MB) |
-| loudness after AAC | −14.3 LUFS integrated, true peak −1.9 dBFS |
-| `FILM_MIX_V2_15S.wav` | −14.32 LUFS (music + narration alone −14.40), sample peak −1.88 dBFS; differs from V1's mix only in 2.174–5.183 s (checked sample by sample) |
-| black frames | none |
-| encoded contact sheet | `SOCIAL_ANXIETY_V2_OPENING_PREVIEW_15S_1080P60_qc_sheet.png` and 18 frames pulled from the MP4 match the code stills, including the last fixes (no stale segments) |
-| captions | 3 captions, 0 issues (`SUBTITLE_TIMING_REPORT.md`); no caption fade crosses a cut |
-| review | a still every 0.3 s of the whole preview (50 frames) on contact sheets, then dense strips and face/hand crops around every fix, before the render |
+| Video | H.264 High, 1080×1920, `r_frame_rate` 60/1, avg 60/1, **3652 frames** (= round(60.870 × 60)) |
+| Audio | AAC 320k, 48 kHz stereo |
+| Duration | 60.869 s (the locked track is 60.870 s) |
+| Loudness after AAC | **−14.0 LUFS** integrated, LRA 1.9 LU, peak **−1.4 dBFS** |
+| Black frames (≥ 0.1 s) | none |
+| Size | 70.7 MB (70,657,658 bytes), under GitHub's 100 MB |
+| Encoded-file contact sheet | one frame per second, matches the source stills (no stale segments) |
+| Loop seam | last frame vs frame 0: mean change 3.14/255, the same as frame 0 vs frame 1 (3.23) |
+| Audio identity | outside the heartbeat windows, `FILM_MIX_FULL.wav` = locked track + narration, sample for sample; its first 14.8 s = the approved V2 preview's audio |
 
-## What changed from V1, by the review's points
+## The story: imagined vs real
 
-| Review point | V2 |
-|---|---|
-| **0–1 s door:** disconnected wrist and sleeve, fingers, no nerves | The hand is a small 3D model (capsule phalanges, thumb, dorsum) wrapped round a real lever and seen from his eye, so the wrap, foreshortening, occlusion by the bar and cast shadow on the door come from geometry. The ribbed hoodie cuff is bunched over the wrist and the sleeve runs back toward him. Acting: the hand rests lightly, the fingers loosen and lift (index first) and come back, re-grip hard on the 0.330 pluck, a held breath (tremor, knuckles paling), press on 0.653; the latch gives at 0.75. |
-| **1–5 s classroom:** stiff mannequins | Every student has their own business before the turn (writing, talking to a neighbour, a phone under the desk, chin on hand, turning a page, reading). The turn starts on the bar-2 downbeat (1.739) and spreads in groups on the loop notes 2.070 / 2.392 / 2.608, stragglers on 2.825 / 2.938. In shot 4 each stare hardens on its own clock (brows lower, heads tip, some lean in). Sun shafts through the blinds, desk sun patches, light falloff, contact shadows, depth of field. All figures but Noah now have sloped, unpadded shoulders (the V1 "mannequin" shoulder flare and arm domes removed). |
-| **Make the viewer feel it** | Psychological compression: from the first eyes (1.74) the lens lengthens while he drifts half a step back, so the room flattens and the class looms closer (shot 2); in shot 4 a dolly-out / zoom-in plus a slow dutch tilt. Peripheral darkness and edge blur close in with the heartbeat (`saTunnel`); the frame pumps on each beat. |
-| **A brief heartbeat under the beat** | Seven beats, 2.174–4.783 s, on the beat grid (lub + dub 0.17 s later), building into the STOP and fading after the title. Low (70–84 Hz thumps, low-passed at 420 Hz), each beat 11 LU under the music in its window; the lone beat inside the STOP (3.06) is the loud one (−14 dBFS peak, the music there is only the pluck echo). Integrated loudness moves from −14.40 to −14.32 LUFS. |
-| **5–7 s bedroom:** the shirt was a board | The shirt is a simulated cloth (Verlet): collar, button strip, plaid that follows the folds, sleeves that hang and trail. His hand grips the collar in front of it. The throw is a full action (wind-up over the shoulder, release, whip pan, flight, landing and settling on a heap of folded clothes). Sun shafts and dust motes, floor sun patches, ambient occlusion and contact shadows, a warm lamp. |
-| **7–11 s mirror:** facial acting, adjusting clothes, shoulders | Outfit changes stay on the ticks (6.957 + k·0.326), each with its own adjustment: collar tug (rust shirt), flat hand smoothing the stomach in profile (tee), cardigan pinched shut (eyes down, then up), forced half-smile and hem tug (navy shirt), drawstrings pulled even and an exhale (hoodie). Planned eye movements and blinks (no random drift), asymmetric brow tension, raised shoulders. Fringe push with the whole arm in the glass; the practised lopsided smile frozen in the DROPOUT with eyes that don't join it; "hi" mouthed (h held 6 frames, i held 9); the smile held too long, then collapsing; a swallow; fists closing on the cuffs. New mirror: oak frame with grain, glass sheen and smudges, a photo strip, the room soft behind him. |
-| **12–15 s hallway:** walk, backpack, hands, the girls | Walk with planted steps on the kicks, shoulder counter-swing and strap/pack follow-through. The girls were rebuilt (faces, hands, Zoe's ringlets) and their laugh is acted per syllable on the gated stutter (head kick and shoulder hop, Lily one 32nd behind Zoe). |
-| **They laugh at the phone; he thinks it's him** | 11a, over Lily's shoulder: the clip on her phone (an original cartoon cat misjudging a jump onto a fridge); Zoe points on the lead note, the cat slips on the pluck, they crack up. 11b: the burst, at the phone; at 13.745 Lily's eyes happen to flick up toward the corridor. 12: his eyes dart to them, catch that glance, snap away and down; the corridor narrows and cools behind him. |
-| **Close-up: grip tightens, gaze lowers** | 13 (14.348–15.0): his fist big on the strap below his face; on the clap the grip tightens finger by finger, the strap creases and pulls his shoulder up, a tremor; focus racks from the hand to his face; the gaze drops, the lids lower, the head goes down on the kick (14.783). |
-| **Global** | Motivated key light per set, contact shadows under hands, props and people, light pools, depth of field; arms drawn continuously from the shoulder (no floating hands); the V1 look (palette, grade, captions, title) kept. |
+Each situation has the same shape — a relatable moment, the overthinking (SUBJECTIVE look: colder grade, tunnel
+vignette, shallow focus, faces turned to camera), then what is really happening (OBJECTIVE look: natural colour,
+deep focus, people busy with their own lives). Captions follow the same rule: **his thoughts** in first person with
+the key word in cold blue (`#9ab4ff`, the narration's colour), **what was really happening** in third person with
+the key word in gold.
+
+| Section | Time (s) | He imagines | What actually happens |
+|---|---|---|---|
+| Opening (V2, polished) | 0–15.2 | everyone at the door turns to stare; the mirror; the girls laugh at him | they laugh at a cat clip on Lily's phone |
+| Corridor | 15.2–22.6 | the hallway whispers about him; Maya waves at him | the wave was for Ethan behind him; nobody noticed his wave |
+| Classroom | 22.6–34.8 | every head turns when Ms Hale calls on him; the room swims and stares | half the class was doodling or gazing out; Maya answers x = 5 — his answer, written in his notebook |
+| Lunch | 34.8–45.2 | the table falls silent and stares when he arrives | Lily sees him, smiles and lifts her bag off the empty chair for him; he is looking at his tray and misses it, turns away, eats alone |
+| Night | 45.2–55.7 | 2:47 AM: every moment replays, worse each time | he types "hey can I sit with you guys tomorrow?" to Lily and deletes it; the phone goes face down |
+| Reveal | 55.7–57.4 | — | the same morning door, seen from the class: two or three glance up for a second and go back to their own things |
+| End | 57.4–60.9 | — | awake till dawn; the next morning his hand is on the door lever again (the last frame flows into frame 0) |
 
 ## Shots (every cut on the music)
 
 | # | Time (s) | Music | Picture |
 |---|---|---|---|
-| 1 | 0.000–0.870 | the loop from sample 0; pluck 0.330, kick 0.653 | ECU his hand on the door lever: hesitation, re-grip, press, the latch gives |
-| 2 | 0.870–3.043 | downbeat 1.739, loop notes 2.070 / 2.392 / 2.608 | POV: the door swings in on a busy class; the turn spreads in groups; the room compresses on him; heartbeat from 2.174 |
-| 3 | 3.043–3.478 | STOP (pluck echoes), heartbeat 3.06 | ECU his eye, the class reflected in the cornea; the lone heartbeat in the silence; a double blink on the echoes |
-| 4 | 3.478–5.217 | title accent | dolly-out / zoom-in, every stare hardening; title **SOCIAL ANXIETY** 3.478–6.05 |
-| 5 | 5.217–6.957 | pad and lead, tom fill 6.522 | bedroom: the shirt against his chest, a doubtful look, the throw on the fill, it lands on the heap |
-| 6 | 6.957–8.696 | the ticks 6.957 + k·0.326 | mirror match cuts: rust shirt, cream tee, cardigan, navy shirt, hoodie. "What if I look weird?" |
-| 7 | 8.696–9.565 | lead 8.696 / 9.025, clap 9.13 | the fringe pushed up, held, dropped; it falls back; lips press on 9.348 |
-| 8 | 9.565–9.996 | DROPOUT | the practised smile, frozen |
-| 9a | 9.996–11.304 | the band returns 10.0, lead 10.217 | lets the smile go, puts it back, mouths "hi"; it collapses; a swallow; fists on the cuffs. "What if they laugh?" |
-| 9b | 11.304–12.174 | clap 11.739 | his real face, 3/4, backpack on, eyes down; both fists grip the straps |
-| 10 | 12.174–13.043 | kicks 12.174 / 12.609 | the hallway walk; the girls at the lockers behind him over a phone |
-| 11a | 13.043–13.478 | lead 13.155, pluck 13.371 | over Lily's shoulder: the cat clip; Zoe points; they crack up |
-| 11b | 13.478–13.913 | the gated stutter | the two-shot laugh at the phone; Lily's glance at 13.745 |
-| 12 | 13.913–14.348 | the groove returns | his face: the dart, the catch, away and down; swallow; the corridor narrows |
-| 13 | 14.348–15.000 | clap 14.348, kick 14.783 | the strap grip close-up, rack focus, the gaze drops |
+| 1 | 0.000–0.870 | the loop from sample 0 | ECU his hand on the door lever: hesitation, re-grip, press |
+| 2 | 0.870–3.043 | downbeat 1.739, loop notes | POV: the door swings in on a busy class; the turn spreads; every background student now has their own breathing, weight shifts, eye flicks and business |
+| 3 | 3.043–3.478 | STOP, heartbeat | ECU his eye, the class reflected in it |
+| 4 | 3.478–5.217 | title accent | dolly-out / zoom-in, the stares harden (independent blinks, a mutter, a phone glance); title SOCIAL ANXIETY |
+| 5 | 5.217–6.957 | tom fill 6.522 | bedroom: the shirt thrown; it opens in the air, lands on the heap on the clap, the duvet gives, a sleeve slides over the bed's edge and hangs, it settles by ~6.8 |
+| 6 | 6.957–8.261 | the ticks | mirror match cuts through the outfits |
+| 7 | 8.261–11.304 | lead, clap, DROPOUT 9.565, band back 10.0 | **one continuous eased take** (V2's three shots and the punch-in merged): the hoodie, string pull, fringe push with follow-through, the hand drops and settles; a held breath through the dropout (alive: breathing, blinks, eye darts, a small head tilt); a hesitant lopsided smile forms, mouths "hi", fades by 11.0; a swallow; sweater paws |
+| 8 | 11.304–12.174 | clap 11.739 | his real face, backpack on; the hands go to the straps on the clap |
+| 9–13 | 12.174–15.217 | kicks, gated stutter | the hallway walk; the girls laugh at the phone — now smaller, natural, on their own timing, glancing at each other, Zoe's hand to her mouth; his dart; the strap grip |
+| b1 | 15.217–17.826 | glock giggle 16.956 | his POV down the corridor: slow push, the corridor narrows; pairs seem to turn and whisper; a giggle; eyes drop |
+| b2 | 17.826–18.696 | | long lens: Maya by the window smiles and waves his way |
+| b3 | 18.696–19.130 | | reverse: his hopeful lopsided smile, a shy wave rising; Ethan soft behind him |
+| b4 | 19.130–20.435 | bar 12 | over Maya's shoulder: Ethan jogs past him into her hug; his smile dies, the wave turns into a hair fix |
+| b5 | 20.435–21.739 | giggle 20.435, heartbeat | close: the cringe, a hand to the back of his head, it lifts off and falls to his side |
+| b6 | 21.739–22.609 | | OBJECTIVE wide: nobody noticed; he slips into B10 |
+| C1 | 22.609–23.043 | HIT | Ms Hale turns from "3x + 6 = 21" and calls on him |
+| C2 | 23.043–23.913 | FREEZE (band silent), heartbeat | his POV: the heads turn one after another; push-in on the 23.52 beat |
+| C3 | 23.913–24.348 | | his face: eye darts, a swallow |
+| C4 | 24.348–26.087 | | notebook from above: x = 5 circled, the pen trembles |
+| C5 | 26.087–27.826 | lead | low front: his lips part, nothing comes |
+| C6 | 27.826–29.565 | MUFFLE (underwater), heartbeat | push into his eyes past the turned heads |
+| C7 | 29.565–31.304 | | stretched, swimming stares on a long lens |
+| C8 | 31.304–33.043 | the filter opens | OBJECTIVE, over Ms Hale's shoulder: the class busy with other things; Maya raises her hand and answers |
+| C9 | 33.043–33.913 | doubt motif | Ms Hale writes x = 5 ✓ "Correct!"; focus racks to him |
+| C10 | 33.913–34.783 | stutter 34.348 | he shuts the notebook |
+| D1 | 34.783–36.522 | warm drop | at the mouth of the lunch line, tray in both hands |
+| D2 | 36.522–38.261 | bar 22 | his POV: Lily, Zoe, Priya and Marcus, Lily's bag on the empty chair; a walker wipes across |
+| D3a | 38.261–39.130 | bar 23, heartbeat | IMAGINED: he arrives, the talk stops, the faces turn in a stagger |
+| D3a2 | 39.130–39.565 | | Lily and Zoe stare, cold |
+| D3b | 39.565–40.000 | | his face: the swallow |
+| D4 | 40.000–41.739 | bar 24 | REAL, high wide over Lily's shoulder: he is still standing there, then steps toward them on the kicks |
+| D5 | 41.739–42.609 | bar 25 | Lily notices him, smiles, lifts her bag off the chair and hangs it on her own |
+| D6 | 42.609–43.043 | DROPOUT, heartbeat | he stops mid-step, eyes on his tray, the tray trembles |
+| D7 | 43.043–43.478 | slam back | he turns away toward the windows |
+| D8a–c | 43.478–45.217 | sweep to night | through the window: he eats alone; Lily's smile fades, the bag goes back; blue glass at dusk |
+| N1 | 45.217–46.957 | night drop | the bedroom at 2:47 AM, moonlight and the phone's glow, he lies awake |
+| N2 | 46.957–48.261 | | top-down: eyes moving on the 16ths, a swallow |
+| M1–M4 | 48.261–51.304 | glock memory 48.261, muffle dip 49.565, lunch recall 50.435 | memory fragments, cold and warped (the film's own frames replayed): the cringe, the classroom stare, the turn away, the mirror smile; between them his eye (the phone in it) and a hand dragged over his face |
+| N5 | 51.304–52.174 | | from the ceiling by the nightstand, 3:12; he lifts the phone again |
+| N6 | 52.174–53.478 | ticks | his view: a chat with Lily, "No messages yet"; "hey can I sit with you guys tomorrow?" typed in bursts |
+| N7 | 53.478–54.348 | | doubt: brows, a swallow, a small head shake |
+| N8 | 54.348–55.000 | | the thumb hovers over send, then backspace, faster, to empty |
+| N9 | 55.000–55.652 | STOP 55.217 | the phone face down; dark; his eyes open in the moonlight |
+| R | 55.652–57.391 | the opening texture again | the reveal (see above) |
+| E1 | 57.391–59.130 | stutter 58.696 | 4:12; the clock runs to morning, he finally sleeps |
+| E2 | 59.130–60.870 | final hit; stutter 60.435 into bar 1 | his hand on the door lever again: the opening shot, flowing into frame 0 |
 
-## Narration and captions (unchanged except one end time)
+## Captions (15)
 
-One spoken line (Kokoro `bm_george`, 0.10–2.69 s): "Ever feel like everyone is watching you?", subtitled word by word
-on the voice, then "What if I look weird?" 7.07–9.44 and "What if they laugh?" 10.12–12.42. Caption ends were moved
-so no fade crosses a cut (2.98 → 2.94 before the 3.043 cut; 9.50 → 9.44 before the 9.565 cut).
+| Time (s) | Caption | Voice |
+|---|---|---|
+| 0.12–2.94 | Ever feel like everyone / is watching you? (word by word on the narration) | his |
+| 7.07–9.44 | What if I look weird? | his |
+| 10.12–12.42 | What if they laugh? | his |
+| 15.33–17.72 | Are they laughing at me? | his |
+| 19.25–21.60 | Oh. That wasn't for me. | his |
+| 24.45–26.75 | I knew the answer. | his |
+| 28.00–30.35 | Why can't I say it? | his |
+| 32.50–34.65 | That was my answer. | his |
+| 34.93–37.60 | Just go sit with them. | his |
+| 38.40–41.20 | What if they / don't want me? | his |
+| 41.87–44.20 | She was saving / him a seat. | reality |
+| 45.40–47.95 | Did I look stupid today? | his |
+| 51.00–53.60 | Why didn't I just / say something? | his |
+| 55.80–57.95 | They forgot in seconds. | reality |
+| 58.10–60.75 | He replayed it for hours. | reality |
+
+No caption starts or ends on a cut (`tools/shotlist.js`), every caption is in the band at y ≈ 1300–1420 with the key
+faces, hands, phone text and board text above it.
+
+## Audio
+
+`FILM_MIX_FULL.wav` = the locked track, untouched, + the one narration line (ducked 5 dB under the line only) + a
+synthesised heartbeat (never a voice): a low lub-dub on the beat grid, 11 LU under the band, 7 LU under the
+underwater bars, and alone at −14 dBFS peak inside each musical stop. Heartbeats: the opening classroom (2.17–4.78),
+the corridor cringe (20.43, 20.87), the classroom freeze and after (23.10–24.78), the muffle (28.26–30.87), the
+imagined lunch stare (38.70–39.57), the lunch dropout (42.66) and the night stop (55.27). The picture pulses on the
+same clock (`SA_HEART` in `src/sa2_shared.js`). Checked sample by sample: outside the heartbeat windows the mix is
+identical to music + narration, and its first 14.8 s are identical to the approved V2 preview's audio.
+
+## Integration review
+
+A still every 0.3 s of the whole film on contact sheets, dense strips through every action, 100 % crops of hands and
+faces, `tools/shotlist.js` (58 shots, no gaps or overlaps, captions vs cuts) and `tools/freeze_scan.js` (the whole
+film every 0.1 s with the grain off, 641 samples). The scan found two near-holds, both now alive: the cardigan beat of
+the fitting montage (7.70–7.80 s, mean change 0.11/255 → 1.0–4.5 per 0.05 s: a second tighter tug on the fronts, the
+shoulders and head with it, the eyes moving over the buttons) and the start of N5 (51.4–51.65 s, 0.03 → 0.66–0.88 per
+0.05 s: the camera creeps from the first frame, a breath in before the long breath out, the eyes reading the clock in
+small saccades, the phone rocking on the breath). The mirror take 8.26–11.30 s never drops below 1.0 per 0.1 s. The
+quietest moments left are deliberate held breaths inside musical stops, still alive (breathing, blinks, a camera
+crawl): the classroom freeze 23.7–23.8 s (0.60) and the night stop 55.4–55.6 s (0.39–0.73). The loop seam: the last
+frame (60.85 s) differs from frame 0 by 3.14 (mean), the same as frame 0 from frame 1 (3.23). Fixes made at integration: the corridor cringe hand crossed
+his throat at 21.3 (now lifts off outward and falls to his side); a lunch walker from D1 had walked into the line of
+sight in D4 and hid him (removed); the imagined lunch stare was re-framed tighter (an empty under-table band filled
+the bottom third); Lily's elbow cocked above her hand as she lifted the bag (it now follows the reach); heartbeats
+added under the cringe and the imagined stare.
+
+## Known weak spots (seen on the review sheets, not fixed)
+
+- Corridor b1 (15.2–17.8 s): the far figures are small and move little (pairs turning and whispering on a long lens).
+- b4 (19.1–20.4 s), N1 (45.2 s) and E1 (57.4 s): Noah is small in frame, so his face reads less than in the close shots.
+- Night shots from above: his hands on the phone are dark and simple (mitten-like) in the moonlight.
+- C7 (29.6–31.3 s): the stretched stares are busts without arms (it is a warped, imagined image, but still visible).
+- N6 (52.2–53.5 s): the caption sits over the keyboard (both stay readable).
+- The shirt drape (6.5–7.0 s): the hanging cuff comes to a slight point.
+- Lily's laugh at ~13.5 s is still a little toothy, though smaller than in V2.
+- "I knew the answer." reads at 7.8 chars/s, a little under the house 10–15 (a short line held 2.3 s).
+
+I can't watch the motion in real time or listen to the audio. Motion was judged from stills every 0.3 s, dense strips
+and the freeze scan; audio from sample comparisons and loudness measurements.
 
 ## Source map (`src/`)
 
-V2 keeps the V1 file set and adds per-scene ownership files loaded after it. `saClearShots(a, b)` (in
-`sa2_shared.js`) drops V1's shots in a range before a V2 file registers its own, so V1's shot files stay as they were.
+V3 keeps the V1/V2 file set and adds one file per new scene, loaded after them (`saClearShots(a, b)` drops older shots
+in a range before a newer file registers its own).
 
 | File | What |
 |---|---|
-| `sa2_shared.js` | shared V2 toolkit: `saClearShots`, the heartbeat clock `SA_HEART` / `saHeart` (shared with `tools/sfx_heart.py`), contact shadows, light pools, key wash, `saTunnel` (peripheral blur and darkness), tremor and drift; natural shoulders for every figure but Noah |
-| `sa2_noah.js` | Noah's rebuilt torso (`saNoahTorso`): hoodie, tee, shirt, cardigan; sloped shoulders, drape folds, hood roll, drawstrings, pocket, fleece, ribbed cuffs; channels `shoulders`, `hunch`, `strPull`, `wrap` |
-| `sa2a.js` | shots 1–4: the 3D door hand and sleeve, the classroom cameras (compression, dolly zoom), the eye reflection |
-| `sa_class.js` | the classroom set and students; V2 section (`sa2*`): seating, per-student business and turn clocks, arm IK, pens, pages, books, room light, sun on desks, ground shadows |
-| `sa2b.js` | shots 5–9b: cloth shirt and throw, the clothes heap, grip arms, the mirror (`saMirror2`), mirror acting |
-| `sa_bedroom.js` | the bedroom set; V2 sun, ambient occlusion, contact shadows, the heap hook |
-| `sa2c.js` | shots 10–13: the walk, the strap and fist, the girls (laugh mouths, eye smiles, Zoe's ringlets), the phone clip, corridor sun pools, beams and motes |
-| `sa_main.js` | driver: shot lookup, post, title, captions |
-| `tools/sfx_heart.py` | synthesises the heartbeat stem from `SA_HEART` and mixes it under the music |
-| `tools/pairs_v1v2.py` | V1 → V2 side-by-side stills |
+| `sa2_shared.js` | shared toolkit (V2) + V3: the full heartbeat clock `SA_HEART`, `SA_STOPS`, `saShotAt` / `saReplay` (draw the film's own frame at another time: the night memories, the loop) |
+| `sa2a.js`, `sa2b.js`, `sa2_noah.js` | the opening (door, classroom cameras, eye, bedroom shirt, mirror take), Noah's torso (V3: shoulder caps clear raised hands) |
+| `sa_class.js` | the classroom set and students (V3: independent idles for every background student) |
+| `sa2c.js` | the hallway (V3: the natural laugh, background idles) |
+| `sa3_corridor.js` | the corridor scene b1–b6 (Maya, Ethan, ten extras) |
+| `sa3_class.js` | the classroom scene C1–C10 and the reveal (Ms Hale) |
+| `sa3_cafe.js` | the cafeteria set and lunch scene D1–D8 (Priya, Marcus, the line, staff, ~60 diners, walkers, the tray carry rig) |
+| `sa3_night.js` | the night and the end: the lying pose, phone light, memories, POV typing, dawn time-lapse, the door loop |
+| `sa_main.js` | driver: shot lookup, post, title, the 15 captions |
+| `tools/shotlist.js` | the registered shot list: gaps, overlaps, captions vs cuts |
+| `tools/freeze_scan.js` | frozen-picture scan (grain off) |
+| `tools/sfx_heart.py` | the heartbeat stem from `SA_HEART` / `SA_STOPS`, mixed under the music |
 
 ## Rebuild
 
 ```bash
-cd episodes/social_anxiety/film_v2
+cd episodes/social_anxiety/film_v3
 export NODE_PATH=$(npm root -g)
-python3 tools/sfx_heart.py --music FILM_MIX_15S.wav --out assets/sfx_heart_15s.wav --mix FILM_MIX_V2_15S.wav --stop-peak -14
+python3 tools/mix_film.py --music ../music/full/SOCIAL_ANXIETY_B_FINAL.wav --voice assets/narration.wav --start 0.10 \
+  --duck 5 --out FILM_MIX_NARR_FULL.wav
+python3 tools/sfx_heart.py --music FILM_MIX_NARR_FULL.wav --out assets/sfx_heart_full.wav --mix FILM_MIX_FULL.wav --stop-peak -14
 node tools/subtitle_report.js film.html
-node tools/contact.js film.html /tmp/st 0.5 2.9 3.3 …          # stills (film_clean.html: no captions or title)
-bash tools/render_segments.sh film.html 900 /tmp/render_v2 12
-ffmpeg -f concat -safe 0 -i /tmp/render_v2/list.txt -i FILM_MIX_V2_15S.wav -map 0:v -map 1:a -c:v libx264 -preset slower \
+node tools/shotlist.js film.html
+node tools/freeze_scan.js film_clean.html 0 60.85 0.1 > scan.tsv
+bash tools/render_segments.sh film.html 3652 /tmp/render_v3 16
+ffmpeg -f concat -safe 0 -i /tmp/render_v3/list.txt -i FILM_MIX_FULL.wav -map 0:v -map 1:a -c:v libx264 -preset slower \
   -crf 19 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -c:a aac -b:a 320k -ar 48000 \
-  -movflags +faststart SOCIAL_ANXIETY_V2_OPENING_PREVIEW_15S_1080P60.mp4
-bash tools/qc.sh SOCIAL_ANXIETY_V2_OPENING_PREVIEW_15S_1080P60.mp4
+  -movflags +faststart SOCIAL_ANXIETY_FINAL_1080P60.mp4
+bash tools/qc.sh SOCIAL_ANXIETY_FINAL_1080P60.mp4
 ```
-
-Render cost: about 2–9 s per frame per worker (the hallway shots are the heaviest); 4 workers.
