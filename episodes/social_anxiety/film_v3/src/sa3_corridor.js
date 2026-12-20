@@ -188,6 +188,7 @@ const S3B_ARM = {   // [wrist x, y, elbow x, y, handRot, roll, pose k (0 hang ..
     hold: [-140, 60, -60, 470, -0.02, Math.PI - 0.5, 1],
     hair: [-60, -470, -400, -110, 0.95, 0.35, 2],
     back: [84, -350, -320, -250, 1.38, 0.2, 2],
+    out: [-330, -170, -430, 70, 0.55, 0.3, 0.3],   // (integration fix) the hand leaves the back of the head outward, beside the ear, never across the throat
     drop: [-280, 260, -160, 480, 4.08, 1.35, 0.3],   // on the way down: the elbow drops first, the hand passes outside the shoulder, the fingers down (4.08 = -2.2 + 2pi: they turn down, never up)
 };
 function s3bArmPose(key) { return S3B_ARM[key].slice(); }
@@ -211,7 +212,8 @@ function s3bArmAt(t) {
     else if (t < 20.45) { v = s3bArmPose('hair'); v[1] += 14 * Math.sin((t - 20.3) * 30); }
     else if (t < 20.72) v = s3bArmMix(A.hair, A.back, easeInOut((t - 20.45) / 0.27, 2));
     else if (t < 21.25) { v = s3bArmPose('back'); const r = Math.sin((t - 20.72) * TAU / 0.21); v[0] += 10 * r; v[1] += 18 * r; v[4] += 0.06 * r; }
-    else if (t < 21.4) v = s3bArmMix(A.back, A.drop, easeInOut((t - 21.25) / 0.15, 2));   // the hand leaves the head outside the shoulder,
+    else if (t < 21.34) { const e = easeInOut((t - 21.25) / 0.09, 2); v = s3bArmMix(A.back, A.out, e); v[4] = lerp(A.back[4], A.out[4], e); }   // the hand lifts off the head outward, the fingers up beside the ear (never pointing across the face),
+    else if (t < 21.4) { const e = easeInOut((t - 21.34) / 0.06, 2); v = s3bArmMix(A.out, A.drop, e); v[4] = lerp(A.out[4] + TAU, A.drop[4], e); }   // then falls outside the shoulder, the fingers swinging outward and down,
     else { const H = A.hang.slice(); H[4] += TAU; v = s3bArmMix(A.drop, H, easeInOut(clamp((t - 21.4) / 0.2), 2)); }   // then hangs
     return v;
 }
