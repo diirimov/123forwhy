@@ -1,0 +1,1101 @@
+{
+ "files": [
+  {
+   "file": "SOCIAL_ANXIETY_V2_1_TETANUS_GROOVE.wav",
+   "sr": 48000,
+   "subtype": "PCM_24",
+   "channels": 2,
+   "seconds": 15.0,
+   "lufs_integrated": -13.0,
+   "lufs_first_2s": -13.51,
+   "lufs_sections": {
+    "HOOK": -13.02,
+    "HOOK+": -12.22,
+    "LIFT": -12.76,
+    "STOP": -16.09,
+    "FINAL HIT": -12.56
+   },
+   "lufs_short_term_max": -12.1,
+   "true_peak_dbtp": -1.35,
+   "clipped_samples": 0,
+   "first_audible_ms": 0.38,
+   "peak_in_first_50ms_dbfs": -10.3,
+   "mono_foldown_lu": -0.39,
+   "stereo_correlation": 0.874,
+   "phone_lufs_drop": -0.67,
+   "click_candidates": 0,
+   "click_times": [],
+   "grit_median_db": -19.4,
+   "grit_worst_db": -17.0,
+   "grit_worst_at_s": 4,
+   "groove_bars_1_8": {
+    "lufs": -13.03,
+    "off_gap": -4.1,
+    "bass_gap": -4.7,
+    "bass_8off": -3.5,
+    "kick_bloom_ms": 107.0,
+    "bands": {
+     "31": -22.8,
+     "63": 0.0,
+     "125": -5.0,
+     "250": -9.2,
+     "500": -4.6,
+     "1000": -7.2,
+     "2000": -5.6,
+     "4000": -16.7,
+     "8000": -21.2,
+     "16000": -25.5
+    },
+    "side_mid": -11.6,
+    "side_mid_lo": -41.8,
+    "crest": 14.12,
+    "sub16": [
+     0.0,
+     -2.0,
+     -1.4,
+     -5.5,
+     -0.5,
+     -2.2,
+     -2.0,
+     -6.3,
+     -0.6,
+     -2.4,
+     -2.6,
+     -7.0,
+     -0.5,
+     -2.4,
+     -4.4,
+     -8.0
+    ],
+    "hi16": [
+     -10.6,
+     -1.9,
+     -0.8,
+     -3.0,
+     -2.8,
+     -5.2,
+     -0.5,
+     -2.4,
+     -4.1,
+     -4.7,
+     -4.5,
+     -6.6,
+     0.0,
+     -1.3,
+     -1.5,
+     -7.9
+    ]
+   },
+   "groove_drop": {
+    "lufs": -12.86,
+    "off_gap": -5.0,
+    "bass_gap": -5.6,
+    "bass_8off": -4.2,
+    "kick_bloom_ms": 107.0,
+    "bands": {
+     "31": -22.6,
+     "63": 0.0,
+     "125": -5.1,
+     "250": -8.2,
+     "500": -3.3,
+     "1000": -6.2,
+     "2000": -5.4,
+     "4000": -15.7,
+     "8000": -20.2,
+     "16000": -23.8
+    },
+    "side_mid": -11.0,
+    "side_mid_lo": -39.7,
+    "crest": 14.2,
+    "sub16": [
+     0.0,
+     -2.0,
+     -2.6,
+     -6.9,
+     -0.5,
+     -2.3,
+     -3.9,
+     -8.9,
+     -1.3,
+     -3.1,
+     -3.5,
+     -8.1,
+     -1.1,
+     -3.1,
+     -6.4,
+     -8.5
+    ],
+    "hi16": [
+     -9.6,
+     -1.5,
+     -0.3,
+     -2.0,
+     -2.3,
+     -5.8,
+     0.0,
+     -1.3,
+     -4.2,
+     -4.3,
+     -4.7,
+     -6.0,
+     -0.7,
+     -1.3,
+     -0.4,
+     -7.5
+    ]
+   },
+   "phone_mid16": [
+    -8.1,
+    -5.9,
+    0.0,
+    -8.0,
+    -10.8,
+    -11.7,
+    -0.5,
+    -7.4,
+    -7.9,
+    -9.8,
+    -3.4,
+    -9.4,
+    -7.4,
+    -13.2,
+    -4.6,
+    -11.0
+   ],
+   "tetanus_compare": {
+    "sub16": [
+     -0.1,
+     -0.7,
+     -1.6,
+     -6.9,
+     -0.5,
+     -0.9,
+     -1.7,
+     -7.0,
+     0.0,
+     -0.5,
+     -2.1,
+     -7.3,
+     -0.0,
+     -0.5,
+     -3.5,
+     -8.1
+    ],
+    "low16": [
+     -0.1,
+     -11.8,
+     -2.2,
+     -7.4,
+     -1.0,
+     -13.5,
+     -1.1,
+     -7.4,
+     0.0,
+     -10.5,
+     -3.0,
+     -8.2,
+     -0.4,
+     -12.8,
+     -2.9,
+     -5.1
+    ],
+    "hi16": [
+     -11.5,
+     -2.9,
+     -0.8,
+     -3.1,
+     -3.6,
+     -5.4,
+     -0.6,
+     -2.9,
+     -4.0,
+     -4.6,
+     -4.6,
+     -6.5,
+     0.0,
+     -1.4,
+     -1.7,
+     -9.3
+    ],
+    "pah": -1.9,
+    "low_e": -9.2,
+    "hi_flat": 11.5,
+    "lufs": -12.9,
+    "crest": 13.6,
+    "kick_bloom_ms": 29.0,
+    "bands": {
+     "63": 0.0,
+     "125": -4.8,
+     "250": -9.0,
+     "500": -4.6,
+     "1000": -7.0,
+     "2000": -5.4,
+     "4000": -16.8,
+     "8000": -21.5
+    }
+   },
+   "lead_pitch": {
+    "lead": {
+     "notes": 58,
+     "median_cents": -2.6,
+     "p90_abs_cents": 5.8,
+     "level_sd_db": 4.59
+    },
+    "fiddle2": {
+     "notes": 22,
+     "median_cents": -2.2,
+     "p90_abs_cents": 5.5,
+     "level_sd_db": 4.45
+    },
+    "bass": {
+     "notes": 32,
+     "median_cents": 2.6,
+     "p90_abs_cents": 4.9,
+     "level_sd_db": 2.63
+    }
+   },
+   "kick_stem_bloom_ms": 98.0
+  },
+  {
+   "file": "SOCIAL_ANXIETY_V2_2_DARK_DANCE.wav",
+   "sr": 48000,
+   "subtype": "PCM_24",
+   "channels": 2,
+   "seconds": 15.0,
+   "lufs_integrated": -13.01,
+   "lufs_first_2s": -12.93,
+   "lufs_sections": {
+    "HOOK": -13.13,
+    "BREAK": -14.28,
+    "HOOK+": -12.57,
+    "FREEZE": -13.29
+   },
+   "lufs_short_term_max": -12.18,
+   "true_peak_dbtp": -1.35,
+   "clipped_samples": 0,
+   "first_audible_ms": 0.33,
+   "peak_in_first_50ms_dbfs": -5.3,
+   "mono_foldown_lu": -0.07,
+   "stereo_correlation": 0.986,
+   "phone_lufs_drop": -2.7,
+   "click_candidates": 0,
+   "click_times": [],
+   "grit_median_db": -19.9,
+   "grit_worst_db": -18.3,
+   "grit_worst_at_s": 4,
+   "groove_bars_1_8": {
+    "lufs": -13.03,
+    "off_gap": -5.0,
+    "bass_gap": -3.2,
+    "bass_8off": -3.5,
+    "kick_bloom_ms": 83.0,
+    "bands": {
+     "31": -13.5,
+     "63": 0.0,
+     "125": -4.6,
+     "250": -9.4,
+     "500": -11.2,
+     "1000": -13.8,
+     "2000": -10.2,
+     "4000": -13.0,
+     "8000": -16.4,
+     "16000": -21.0
+    },
+    "side_mid": -21.3,
+    "side_mid_lo": -40.5,
+    "crest": 12.55,
+    "sub16": [
+     0.0,
+     -2.2,
+     -6.0,
+     -3.2,
+     -0.4,
+     -2.7,
+     -6.0,
+     -9.2,
+     -0.7,
+     -2.8,
+     -6.6,
+     -5.0,
+     -1.6,
+     -3.9,
+     -7.3,
+     -12.0
+    ],
+    "hi16": [
+     -3.4,
+     -0.9,
+     -6.2,
+     -4.4,
+     -2.0,
+     -3.3,
+     -0.9,
+     0.0,
+     -1.7,
+     -1.9,
+     -6.8,
+     -7.0,
+     -2.4,
+     -2.4,
+     -5.7,
+     -8.0
+    ]
+   },
+   "groove_drop": {
+    "lufs": -12.69,
+    "off_gap": -4.7,
+    "bass_gap": -3.0,
+    "bass_8off": -3.1,
+    "kick_bloom_ms": 83.0,
+    "bands": {
+     "31": -13.5,
+     "63": 0.0,
+     "125": -4.3,
+     "250": -9.0,
+     "500": -10.0,
+     "1000": -12.4,
+     "2000": -9.8,
+     "4000": -13.1,
+     "8000": -16.0,
+     "16000": -20.8
+    },
+    "side_mid": -20.2,
+    "side_mid_lo": -37.4,
+    "crest": 12.53,
+    "sub16": [
+     0.0,
+     -2.2,
+     -6.0,
+     -3.7,
+     -0.4,
+     -2.7,
+     -5.6,
+     -7.4,
+     -1.4,
+     -3.5,
+     -7.2,
+     -5.3,
+     -1.6,
+     -3.8,
+     -6.9,
+     -10.9
+    ],
+    "hi16": [
+     -3.6,
+     -0.7,
+     -5.8,
+     -4.1,
+     -1.9,
+     -3.1,
+     -0.8,
+     0.0,
+     -2.3,
+     -2.4,
+     -6.9,
+     -6.9,
+     -2.9,
+     -2.9,
+     -7.3,
+     -16.3
+    ]
+   },
+   "phone_mid16": [
+    -5.9,
+    -10.4,
+    -16.6,
+    -2.3,
+    -5.7,
+    -10.1,
+    0.0,
+    -1.7,
+    -5.7,
+    -10.6,
+    -16.2,
+    -0.8,
+    -5.9,
+    -8.3,
+    -0.8,
+    -2.4
+   ],
+   "tetanus_compare": {
+    "sub16": [
+     0.0,
+     -0.9,
+     -4.9,
+     -4.7,
+     -0.4,
+     -1.3,
+     -5.4,
+     -9.4,
+     -0.1,
+     -0.9,
+     -4.9,
+     -6.7,
+     -1.1,
+     -2.0,
+     -6.1,
+     -11.5
+    ],
+    "low16": [
+     -2.5,
+     -23.1,
+     -24.7,
+     -8.8,
+     -2.9,
+     -23.3,
+     0.0,
+     -4.4,
+     -2.5,
+     -17.6,
+     -14.8,
+     -8.6,
+     -3.5,
+     -22.9,
+     -0.9,
+     -4.7
+    ],
+    "hi16": [
+     -2.8,
+     -0.9,
+     -7.1,
+     -4.4,
+     -2.2,
+     -3.3,
+     -0.7,
+     0.0,
+     -0.9,
+     -1.3,
+     -6.8,
+     -6.3,
+     -1.6,
+     -1.7,
+     -5.4,
+     -7.4
+    ],
+    "pah": -7.2,
+    "low_e": -11.3,
+    "hi_flat": 7.4,
+    "lufs": -13.03,
+    "crest": 12.7,
+    "kick_bloom_ms": 22.0,
+    "bands": {
+     "63": 0.0,
+     "125": -4.6,
+     "250": -9.3,
+     "500": -11.4,
+     "1000": -13.9,
+     "2000": -10.4,
+     "4000": -13.0,
+     "8000": -16.5
+    }
+   },
+   "lead_pitch": {
+    "lead": {
+     "notes": 56,
+     "median_cents": -5.5,
+     "p90_abs_cents": 10.2,
+     "level_sd_db": 1.5
+    },
+    "tiptoe": {
+     "notes": 12,
+     "median_cents": 15.1,
+     "p90_abs_cents": 18.6,
+     "level_sd_db": 3.44
+    },
+    "bass": {
+     "notes": 29,
+     "median_cents": 2.9,
+     "p90_abs_cents": 4.9,
+     "level_sd_db": 1.38
+    }
+   },
+   "kick_stem_bloom_ms": 92.0
+  },
+  {
+   "file": "SOCIAL_ANXIETY_V2_3_VIRAL_DANCE.wav",
+   "sr": 48000,
+   "subtype": "PCM_24",
+   "channels": 2,
+   "seconds": 15.0,
+   "lufs_integrated": -13.0,
+   "lufs_first_2s": -13.4,
+   "lufs_sections": {
+    "HOOK": -13.29,
+    "RUN": -12.55,
+    "HOOK+": -13.13,
+    "RUN+STOP": -12.67,
+    "FINAL HIT": -11.66
+   },
+   "lufs_short_term_max": -12.38,
+   "true_peak_dbtp": -1.35,
+   "clipped_samples": 0,
+   "first_audible_ms": 0.33,
+   "peak_in_first_50ms_dbfs": -3.7,
+   "mono_foldown_lu": -0.08,
+   "stereo_correlation": 0.98,
+   "phone_lufs_drop": -3.68,
+   "click_candidates": 0,
+   "click_times": [],
+   "grit_median_db": -21.1,
+   "grit_worst_db": -19.6,
+   "grit_worst_at_s": 12,
+   "groove_bars_1_8": {
+    "lufs": -13.06,
+    "off_gap": -6.2,
+    "bass_gap": -6.3,
+    "bass_8off": -5.7,
+    "kick_bloom_ms": 107.0,
+    "bands": {
+     "31": -22.4,
+     "63": 0.0,
+     "125": -5.1,
+     "250": -11.0,
+     "500": -9.0,
+     "1000": -11.9,
+     "2000": -14.4,
+     "4000": -18.6,
+     "8000": -21.9,
+     "16000": -27.0
+    },
+    "side_mid": -20.0,
+    "side_mid_lo": -43.4,
+    "crest": 12.38,
+    "sub16": [
+     0.0,
+     -1.8,
+     -3.5,
+     -6.0,
+     -0.6,
+     -1.6,
+     -5.1,
+     -9.2,
+     0.3,
+     -2.1,
+     -3.7,
+     -10.1,
+     -1.1,
+     -3.1,
+     -6.8,
+     -9.9
+    ],
+    "hi16": [
+     -7.6,
+     -9.7,
+     -7.2,
+     -2.8,
+     0.0,
+     -3.7,
+     -7.7,
+     -6.0,
+     -7.4,
+     -6.9,
+     -9.4,
+     -5.9,
+     -1.5,
+     -7.2,
+     -7.8,
+     -12.0
+    ]
+   },
+   "groove_drop": {
+    "lufs": -12.97,
+    "off_gap": -6.1,
+    "bass_gap": -6.1,
+    "bass_8off": -5.8,
+    "kick_bloom_ms": 107.0,
+    "bands": {
+     "31": -22.3,
+     "63": 0.0,
+     "125": -5.2,
+     "250": -10.5,
+     "500": -8.9,
+     "1000": -11.6,
+     "2000": -14.3,
+     "4000": -18.5,
+     "8000": -21.5,
+     "16000": -26.2
+    },
+    "side_mid": -19.9,
+    "side_mid_lo": -44.5,
+    "crest": 12.48,
+    "sub16": [
+     0.0,
+     -2.0,
+     -3.5,
+     -5.3,
+     -0.6,
+     -1.6,
+     -5.4,
+     -10.3,
+     -0.1,
+     -2.3,
+     -4.0,
+     -10.4,
+     -1.9,
+     -3.8,
+     -7.6,
+     -10.1
+    ],
+    "hi16": [
+     -7.6,
+     -9.1,
+     -7.1,
+     -2.5,
+     0.0,
+     -3.5,
+     -7.4,
+     -4.8,
+     -7.2,
+     -6.7,
+     -10.0,
+     -5.6,
+     -2.0,
+     -7.3,
+     -8.2,
+     -12.0
+    ]
+   },
+   "phone_mid16": [
+    -0.5,
+    -7.1,
+    -5.3,
+    -1.5,
+    0.0,
+    -2.1,
+    -4.8,
+    -2.1,
+    -1.8,
+    -1.5,
+    -8.8,
+    -1.2,
+    -7.8,
+    -12.4,
+    -11.6,
+    -10.5
+   ],
+   "tetanus_compare": {
+    "sub16": [
+     -0.2,
+     -0.8,
+     -3.9,
+     -9.1,
+     -0.7,
+     -1.0,
+     -4.6,
+     -10.1,
+     0.0,
+     -0.9,
+     -3.8,
+     -10.9,
+     -0.7,
+     -1.3,
+     -5.1,
+     -9.9
+    ],
+    "low16": [
+     0.0,
+     -7.8,
+     -4.2,
+     -5.3,
+     -1.2,
+     -8.6,
+     -3.1,
+     -5.4,
+     -0.2,
+     -12.2,
+     -5.9,
+     -9.9,
+     -1.3,
+     -15.6,
+     -16.1,
+     -11.5
+    ],
+    "hi16": [
+     -8.2,
+     -11.4,
+     -7.1,
+     -2.5,
+     0.0,
+     -3.2,
+     -7.2,
+     -5.6,
+     -7.0,
+     -6.9,
+     -8.2,
+     -5.3,
+     -0.9,
+     -6.7,
+     -7.0,
+     -11.5
+    ],
+    "pah": -6.7,
+    "low_e": -8.9,
+    "hi_flat": 11.5,
+    "lufs": -13.11,
+    "crest": 12.5,
+    "kick_bloom_ms": 29.0,
+    "bands": {
+     "63": 0.0,
+     "125": -5.3,
+     "250": -11.3,
+     "500": -9.2,
+     "1000": -11.9,
+     "2000": -14.4,
+     "4000": -18.6,
+     "8000": -21.8
+    }
+   },
+   "lead_pitch": {
+    "lead": {
+     "notes": 45,
+     "median_cents": -7.7,
+     "p90_abs_cents": 19.3,
+     "level_sd_db": 10.06
+    },
+    "giggle": {
+     "notes": 35,
+     "median_cents": -13.9,
+     "p90_abs_cents": 20.3,
+     "level_sd_db": 3.92
+    },
+    "bass": {
+     "notes": 52,
+     "median_cents": 3.6,
+     "p90_abs_cents": 7.5,
+     "level_sd_db": 2.31
+    }
+   },
+   "kick_stem_bloom_ms": 98.0
+  }
+ ],
+ "tetanus_reference": {
+  "sub16": [
+   -0.2,
+   -0.7,
+   -0.2,
+   -3.8,
+   -0.7,
+   -1.2,
+   0.0,
+   -3.1,
+   -0.2,
+   -0.8,
+   -1.9,
+   -7.5,
+   -0.6,
+   -1.2,
+   -1.4,
+   -5.9
+  ],
+  "low16": [
+   0.0,
+   -14.8,
+   -2.9,
+   -7.2,
+   -0.5,
+   -14.5,
+   -3.3,
+   -7.9,
+   -0.2,
+   -13.8,
+   -6.2,
+   -11.1,
+   -0.4,
+   -13.9,
+   -6.2,
+   -11.0
+  ],
+  "hi16": [
+   -3.3,
+   -3.7,
+   -1.9,
+   -1.8,
+   0.0,
+   -2.4,
+   -3.0,
+   -4.6,
+   -3.0,
+   -3.9,
+   -2.9,
+   -4.2,
+   -1.6,
+   -5.4,
+   -1.9,
+   -2.0
+  ],
+  "pah": -4.4,
+  "low_e": -11.5,
+  "hi_flat": 5.4,
+  "lufs": -13.09,
+  "crest": 13.3,
+  "kick_bloom_ms": 29.0,
+  "bands": {
+   "63": 0.0,
+   "125": -7.2,
+   "250": -13.3,
+   "500": -7.8,
+   "1000": -8.9,
+   "2000": -9.8,
+   "4000": -17.2,
+   "8000": -25.1
+  }
+ },
+ "hook_figures": {
+  "1": [
+   [
+    5,
+    1
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -2,
+    1
+   ],
+   [
+    -3,
+    2
+   ],
+   [
+    -3,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "2": [
+   [
+    1,
+    3
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    -4,
+    5
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    -3,
+    5
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "3": [
+   [
+    12,
+    2
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    -2,
+    1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    -12,
+    2
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    1
+   ]
+  ]
+ },
+ "melodic_distance": {
+  "1-2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "1-3": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "2-3": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "1-TETANUS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "1-TETANUS_ANS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "1-KURU_V2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "1-DANCING_PLAGUE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "1-SA_FULL_B_LOOP": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "1-SOCIAL_ANXIETY_A_EVERYONE_IS_WATCHING": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "1-SOCIAL_ANXIETY_B_OVERTHINKING": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "1-SOCIAL_ANXIETY_C_FAKE_A_SMILE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "2-TETANUS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "2-TETANUS_ANS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "2-KURU_V2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "2-DANCING_PLAGUE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "2-SA_FULL_B_LOOP": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "2-SOCIAL_ANXIETY_A_EVERYONE_IS_WATCHING": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "2-SOCIAL_ANXIETY_B_OVERTHINKING": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "2-SOCIAL_ANXIETY_C_FAKE_A_SMILE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "3-TETANUS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.14
+  },
+  "3-TETANUS_ANS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.14
+  },
+  "3-KURU_V2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "3-DANCING_PLAGUE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "3-SA_FULL_B_LOOP": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "3-SOCIAL_ANXIETY_A_EVERYONE_IS_WATCHING": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "3-SOCIAL_ANXIETY_B_OVERTHINKING": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "3-SOCIAL_ANXIETY_C_FAKE_A_SMILE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  }
+ }
+}

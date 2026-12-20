@@ -1,0 +1,68 @@
+{
+ "slug": "social_anxiety",
+ "title": "What Social Anxiety Feels Like",
+ "year": "",
+ "created": "2026-12-19",
+ "production_rev": "461e59c",
+ "status": "music V2: three TETANUS-based 15 s demos delivered (music/hooks_v2/), awaiting the choice; animation paused",
+ "soundtrack": {
+  "approved": false,
+  "file": null,
+  "bpm": null,
+  "preview": {
+   "folder": "music/hooks/",
+   "files": [
+    "SOCIAL_ANXIETY_A_EVERYONE_IS_WATCHING.wav",
+    "SOCIAL_ANXIETY_A_EVERYONE_IS_WATCHING_ALT_GIGGLE.wav",
+    "SOCIAL_ANXIETY_B_OVERTHINKING.wav",
+    "SOCIAL_ANXIETY_C_FAKE_A_SMILE.wav"
+   ],
+   "bpm": {
+    "A": 136,
+    "B": 138,
+    "C": 134
+   },
+   "lufs": -13.0,
+   "true_peak_dbtp": -1.35,
+   "branch": "claude/upbeat-bell-m2ttp9"
+  },
+  "rejected": [
+   {
+    "file": "music/full/SOCIAL_ANXIETY_B_FINAL.wav",
+    "branch": "claude/upbeat-bell-m2ttp9",
+    "date": "2026-12-20",
+    "reason": "missing the addictive dance groove of TETANUS"
+   }
+  ],
+  "preview_v2": {
+   "folder": "music/hooks_v2/",
+   "branch": "claude/relaxed-meitner-v704r9",
+   "files": [
+    "SOCIAL_ANXIETY_V2_1_TETANUS_GROOVE.wav",
+    "SOCIAL_ANXIETY_V2_2_DARK_DANCE.wav",
+    "SOCIAL_ANXIETY_V2_3_VIRAL_DANCE.wav"
+   ],
+   "bpm": {
+    "1": 136,
+    "2": 132,
+    "3": 134
+   },
+   "key": {
+    "1": "G harmonic minor",
+    "2": "F minor (Phrygian Gb)",
+    "3": "E Freygish"
+   },
+   "seconds": 15.0,
+   "lufs": -13.0,
+   "true_peak_dbtp": -1.35,
+   "primary_reference": "TETANUS (claude/festive-mendel-i3r3yb:tetanus/)"
+  }
+ },
+ "film": {
+  "final": null,
+  "frames": null,
+  "duration_s": null
+ },
+ "engine": "gen2 (Dead Queen V2 stack)",
+ "narration_voice": "bm_george"
+}
