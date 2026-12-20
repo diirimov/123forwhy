@@ -76,7 +76,7 @@ function saClassShell(ctx, C, t, o = {}) {
     for (let i = 0; i < 8; i++) { const x = -3.4 + i * 0.5; saBox(ctx, C, x, x + 0.48, 0, 0.95, Z - 0.42, Z, { top: '#c8a47a', front: '#b08a60', side: '#8a6a48' });
         saFill(ctx, C, [[x + 0.04, 0.08, Z - 0.42], [x + 0.44, 0.08, Z - 0.42], [x + 0.44, 0.88, Z - 0.42], [x + 0.04, 0.88, Z - 0.42]], '#5a4430');
         const bc = ['#2a3a5a', '#7a2a24', '#c8a050', '#3a6a4a', '#d06a4a', '#2a2a30', '#5a6a8a', '#8a3a5a'][i];
-        if (i !== 5) { const p = saP(C, x + 0.24, 0.42, Z - 0.44), s = C.f / p[2]; ctx.fillStyle = bc; ctx.beginPath(); ctx.roundRect(p[0] - 0.17 * s, p[1] - 0.3 * s, 0.34 * s, 0.6 * s, 0.07 * s); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(p[0] - 0.12 * s, p[1], 0.24 * s, 0.16 * s); } }
+        if (i !== 5 && saP(C, x + 0.24, 0.42, Z - 0.44)[2] > 0.2) { const p = saP(C, x + 0.24, 0.42, Z - 0.44), s = C.f / p[2]; ctx.fillStyle = bc; ctx.beginPath(); ctx.roundRect(p[0] - 0.17 * s, p[1] - 0.3 * s, 0.34 * s, 0.6 * s, 0.07 * s); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(p[0] - 0.12 * s, p[1], 0.24 * s, 0.16 * s); } }
 }
 // a window in the left wall (X = x0): frame, sky and trees outside (soft), half-lowered blinds, the sill
 function saWindowL(ctx, C, t, za, zb, sun) {
@@ -97,7 +97,7 @@ function saWindowL(ctx, C, t, za, zb, sun) {
     for (const y of [y0, y1]) { const p0 = saP(C, X, y, za), p1 = saP(C, X, y, zb); ctx.lineWidth = Math.max(2, C.f * 0.06 / p0[2]); ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke(); }
     saBox(ctx, C, SA_ROOM.x0, SA_ROOM.x0 + 0.22, 0.88, 0.95, za - 0.05, zb + 0.05, { top: '#f2efe6', side: '#d6d0c2' });   // the sill
     // a plant on one sill
-    if (za > 3 && za < 3.6) { const p = saP(C, SA_ROOM.x0 + 0.12, 0.95, (za + zb) / 2), s = C.f / p[2]; ctx.fillStyle = '#b8603e'; ctx.fillRect(p[0] - 0.08 * s, p[1] - 0.14 * s, 0.16 * s, 0.14 * s);
+    if (za > 3 && za < 3.6 && saP(C, SA_ROOM.x0 + 0.12, 0.95, (za + zb) / 2)[2] > 0.2) { const p = saP(C, SA_ROOM.x0 + 0.12, 0.95, (za + zb) / 2), s = C.f / p[2]; ctx.fillStyle = '#b8603e'; ctx.fillRect(p[0] - 0.08 * s, p[1] - 0.14 * s, 0.16 * s, 0.14 * s);
         for (let k = 0; k < 9; k++) { const a = -Math.PI / 2 + (k - 4) * 0.28; ctx.strokeStyle = k % 2 ? '#3a7a3a' : '#5a9a4a'; ctx.lineWidth = 0.035 * s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p[0], p[1] - 0.14 * s); ctx.quadraticCurveTo(p[0] + Math.cos(a) * 0.1 * s, p[1] - 0.3 * s, p[0] + Math.cos(a) * 0.2 * s, p[1] - 0.14 * s - Math.abs(Math.sin(a)) * 0.24 * s); ctx.stroke(); } }
 }
 // the sun through the windows: soft slanted shafts and bright patches on desks and floor (screen blend)
