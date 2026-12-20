@@ -40,6 +40,8 @@ const S3B_CAST = (() => {
         a8: mk(4418, false, { hair: 'curls', hairCol: '#120c0a', skin: TT_SKIN.s3, top: 'cardigan', knit: '#384050', tee: '#e8e2d6' }),
         a9: mk(4419, true, { hair: 'long', hairCol: '#8a6240', skin: TT_SKIN.s4, top: 'top', topCol: '#7a9a6a', hoodCol: '#7a9a6a' }),
         a10: mk(4420, false, { hair: 'quiff', hairCol: '#2a2420', skin: TT_SKIN.s6, top: 'tee', topCol: '#f0eadc', hoodCol: '#f0eadc' }),
+        // V4: the friend a3 shows his clip to (b1, by the window)
+        a11: mk(4421, true, { hair: 'long', hairCol: '#2a1a12', skin: TT_SKIN.s5, top: 'hoodie', hoodCol: '#a8c890' }),
     };
 })();
 // ---------------------------------------------------------------- his path: walking on (15.2-17.4), slowing to a stop
@@ -97,8 +99,195 @@ function s3bAhead(t, o = {}) {
     { const k = look(15.9, 0.3); add(K.a10, 0.95, -6.7, -0.5, { phone: 1 }, SA_ARMS.phone(), { phone: '#c83a36', headK: tt => 1 - k(tt), ex: (tt, life) => Object.assign(stare(k)(tt, life), { pitch: lerp(0.3, 0.02, k(tt)), lookY: lerp(0.75, 0, k(tt)) }) }); }
     // Maya by the near window, on her phone (smiling at it): the wave is shot b2
     if (o.maya !== false) add(K.maya, S3B_MAYA.X, S3B_MAYA.Z, 0.5, { phone: 1 }, SA_ARMS.phone(), { phone: '#f2d6c8', ex: (tt, life) => ({ smile: 0.3 + 0.08 * Math.sin(tt * 1.7) }) });
+    if (o.rich) s3b4Enrich(L, t, subj);   // V4: b1 and b2 only
     return L;
 }
+
+// ============================================================================ V4 polish (BRIEF_POLISH.md, point 2)
+// "Add subtle independent movements to background students. Include blinking, head turns, conversations, phone
+// interaction and natural weight shifting." Used by b1 and b2 only (s3bAhead(t, { rich: true })), so the later corridor
+// shots keep their V3 pixels. Every student runs on their own seeded clocks:
+//   blinks 1.0-2.6 s apart, some doubled; glances (the eyes jump first, the head follows ~0.3 s later: a friend, down
+//   the corridor, a locker, the floor); a weight shift from foot to foot every 1.3-2.6 s (the hip rides over, the free
+//   knee eases, a small dip as the weight passes); conversations in phrases (the speaker's mouth on syllables, brows
+//   and a beat gesture on the stressed word, the listener nodding at the end of each phrase, a laugh at a punchline);
+//   phones (lids lowered to the screen; each thumb flick tips the phone and sends the eyes back up it; typing with
+//   glances up; a friend leaning in over a shoulder to watch a clip). The imagined turns of b1 (headK / ex) still win over all of it.
+const S3B4_W = [14.6, 19.0];
+const s3b4R = (seed, salt) => rngFrom(seed * 977 + salt * 131 + 7);
+function s3b4Blinks(seed) {
+    const r = s3b4R(seed, 1), L = []; let tt = S3B4_W[0] + r() * 1.2;
+    while (tt < S3B4_W[1]) { L.push(tt); if (r() < 0.28) L.push(tt + 0.21 + 0.05 * r()); tt += 1.0 + 1.6 * r(); }
+    return L;
+}
+// gaze targets [lookX, lookY] relative to where the body faces; o.min/o.span the dwell; yawK/pitchK how far the head goes
+function s3b4Look(seed, t, o = {}) {
+    const r = s3b4R(seed, 2), T = o.targets || [[0, 0.05], [0.32, 0.04], [-0.3, 0.1], [0.12, 0.45], [-0.12, -0.06]], keys = [[S3B4_W[0], T[0][0], T[0][1]]];
+    let tt = S3B4_W[0] + 0.2 + r() * 0.9, last = 0;
+    while (tt < S3B4_W[1]) { let i = Math.floor(r() * T.length); if (i === last) i = (i + 1) % T.length; last = i; keys.push([tt, T[i][0] + 0.06 * (r() - 0.5), T[i][1] + 0.05 * (r() - 0.5)]); tt += (o.min ?? 0.5) + (o.span ?? 0.9) * r(); }
+    const g = saGaze(t, keys); let hx = keys[0][1], hy = keys[0][2];
+    for (let i = 1; i < keys.length; i++) { const k = easeInOut(clamp((t - keys[i][0] - 0.05) / 0.32), 2); hx = lerp(hx, keys[i][1], k); hy = lerp(hy, keys[i][2], k); }
+    return { lookX: g[0], lookY: g[1], yaw: (o.yawK ?? 0.6) * hx, pitch: (o.pitchK ?? 0.3) * hy };
+}
+// the weight passing from foot to foot (v -1 .. +1), with a small dip of the hips as it passes
+function s3b4Idle(seed, t, k = 1) {
+    const r = s3b4R(seed, 3), ph = r() * TAU, fr = 0.8 + 0.5 * r(); let side = r() < 0.5 ? -1 : 1, v = side, dip = 0, tt = S3B4_W[0] + r() * 1.4;
+    while (tt <= t && tt < S3B4_W[1]) { const u = (t - tt) / 0.55; side = -side; v = lerp(v, side, easeInOut(clamp(u), 2)); dip = Math.max(dip, Math.sin(Math.PI * clamp(u))); tt += 1.3 + 1.3 * r(); }
+    const sw = Math.sin(t * fr + ph);
+    return { weight: k * 0.42 * v, hipX: k * (13 * v + 3 * sw), bodyYaw: k * (0.035 * v + 0.03 * sw), roll: k * (-0.02 * v + 0.012 * sw), pitch: k * 0.015 * Math.sin(t * 1.3 + ph), dip: k * dip, v };
+}
+// a speaker's phrases (0.45-1.3 s, pauses 0.2-0.7 s): on, syl (the mouth), stress (the stressed word), nod (just after
+// each phrase ends: what a listener nods to)
+function s3b4Phr(seed, t) {
+    const r = s3b4R(seed, 4); let tt = S3B4_W[0] + r() * 0.6, on = 0, stress = 0, nod = 0, gest = 0;
+    while (tt < S3B4_W[1] && tt < t + 0.6) {
+        const d = 0.45 + 0.85 * r(), gap = 0.2 + 0.5 * r(), ts = tt + d * (0.25 + 0.5 * r());
+        on = Math.max(on, clamp((t - tt) / 0.06) * clamp((tt + d - t) / 0.08));
+        stress = Math.max(stress, Math.exp(-Math.abs(t - ts) / 0.13));
+        gest = Math.max(gest, t < ts - 0.16 ? 0 : t < ts ? easeOut((t - ts + 0.16) / 0.16, 2) : Math.exp(-(t - ts) / 0.45));
+        nod = Math.max(nod, Math.sin(Math.PI * clamp((t - tt - d - 0.05) / 0.4)));
+        tt += d + gap;
+    }
+    const syl = on * Math.pow(Math.abs(Math.sin(t * Math.PI * 5.2 + seed)), 0.7) * (0.72 + 0.28 * Math.sin(t * TAU * 1.7 + seed * 3));
+    return { on, syl, stress, nod, gest };
+}
+function s3b4Laugh(t, tp, d = 0.7) {
+    const u = t - tp; if (u < -0.06) return { v: 0, kick: 0 };
+    const v = clamp((u + 0.06) / 0.09) * Math.exp(-Math.max(0, u - 0.22) / (d * 0.6));
+    return { v, kick: v * Math.max(0, Math.sin(u * TAU * 4.3)) };
+}
+// thumb flicks every a..a+b s: tip (the phone tips on the flick), read (0 just after a flick, eyes at the top of the
+// screen .. 1 down it)
+function s3b4Flicks(seed, t, a = 0.32, b = 0.55) {
+    const r = s3b4R(seed, 5); let tt = S3B4_W[0] + r() * 0.5, tip = 0, since = 1;
+    while (tt <= t && tt < S3B4_W[1]) { const u = t - tt; tip = u < 0.18 ? Math.sin(Math.PI * u / 0.18) : 0; since = u; tt += a + b * r(); }
+    return { tip, read: clamp(since / 0.65) };
+}
+// glances up from a phone (typing / reading): 0..1 bumps of ~0.45 s, every 1.1-2.2 s
+function s3b4Ups(seed, t) {
+    const r = s3b4R(seed, 6); let tt = S3B4_W[0] + 0.4 + r() * 1.2, up = 0;
+    while (tt < S3B4_W[1] && tt < t + 0.1) { const d = 0.35 + 0.25 * r(); up = Math.max(up, easeInOut(clamp((t - tt) / 0.1), 2) * (1 - easeInOut(clamp((t - tt - d) / 0.14), 2))); tt += 1.1 + 1.1 * r(); }
+    return up;
+}
+// the face layers (they add to life; the imagined turn blends them away later)
+function s3b4TalkFace(life, seed, t, w = 1) {
+    const P = s3b4Phr(seed, t), v = P.syl * w;
+    life.jaw = 0.03 + 0.2 * v; life.talk = 0.55 * v; life.shut = v > 0.06 ? 0 : 1; life.browUp = (life.browUp || 0) * 0.3 + 0.3 * P.stress * w;
+    life.pitch = (life.pitch || 0) + 0.06 * P.stress * w - 0.02 * P.on * w; life.roll = (life.roll || 0) + 0.025 * Math.sin(t * 2.1 + seed) * P.on * w;
+    return P;
+}
+function s3b4ListenFace(life, spSeed, t, w = 1) {
+    const P = s3b4Phr(spSeed, t);
+    life.pitch = (life.pitch || 0) + 0.1 * P.nod * w; life.smile = (life.smile || 0.2) + 0.1 * P.nod * w; life.browUp = (life.browUp || 0) + 0.12 * P.stress * w;
+    return P;
+}
+function s3b4LaughFace(life, L, k = 1) {
+    const v = L.v * k, kk = L.kick * k;
+    Object.assign(life, { smile: clamp(Math.max(life.smile || 0, 0.3 + 0.62 * v)), cheek: clamp(Math.max(life.cheek || 0, 0.62 * v)), squint: clamp(0.42 * v), eyeSm: clamp(0.45 * v), lg: clamp(0.8 * v),
+        jaw: clamp(Math.max(life.jaw || 0, 0.08 * v + 0.14 * kk)), talk: 0, shut: v > 0.12 ? 0 : life.shut, shoulders: clamp((life.shoulders || 0) + 0.3 * kk), browUp: (life.browUp || 0) + 0.15 * v });
+    life.pitch = (life.pitch || 0) - 0.07 * v + 0.03 * kk;
+}
+// arms: a phone in two hands at the chest, moved by q = {dx, dy, rot} (face units)
+function s3b4PhoneArms(q) {
+    return (hp, s) => { const cx = hp[0] + q.dx * s, cy = hp[1] + (760 + q.dy) * s;
+        return { L: { w: [cx - 50 * s, cy - 50 * q.rot * s], elbow: [hp[0] - 270 * s + 0.45 * q.dx * s, hp[1] + (900 + 0.3 * q.dy) * s], hand: { pose: 'hold', roll: 0.7 }, handRot: 0.3 + q.rot },
+            R: { w: [cx + 50 * s, cy + 50 * q.rot * s], elbow: [hp[0] + 270 * s + 0.45 * q.dx * s, hp[1] + (900 + 0.3 * q.dy) * s], hand: { pose: 'hold', roll: 0.7 }, handRot: -0.3 + q.rot } }; };
+}
+// the phone in the hands (its back to us: the screen faces the holder), tipped by q
+function s3b4Phone(ctx, hp, s, q, caseCol) { saPhoneAt(ctx, hp[0] + q.dx * s, hp[1] + (690 + q.dy) * s, s, q.rot, caseCol); }
+// one student of b1/b2 (sa2cPerson with the V4 clocks; p.biz says what they are doing)
+function s3b4Person(ctx, C, p, t, Lt) {
+    const B = p.biz || {}, seed = p.P.seed, hk = p.headK === undefined ? 1 : typeof p.headK === 'function' ? p.headK(t) : p.headK;
+    const life = saLife(seed, t, p.life), lf = p.life || {};
+    life.blink = saBlink(t, s3b4Blinks(seed));
+    if (!lf.phone) { const G = s3b4Look(seed, t, B.look); life.lookX = G.lookX; life.lookY = (life.lookY || 0) + G.lookY; life.pitch = (life.pitch || 0) + G.pitch; life.yaw = (life.yaw || 0) + G.yaw * hk; }
+    if (B.talk) s3b4TalkFace(life, seed, t, typeof B.talk === 'function' ? B.talk(t) : 1);
+    if (B.listen) s3b4ListenFace(life, B.listen, t, B.listenW ? B.listenW(t) : 1);
+    let q = null;
+    if (B.phone) { q = B.phone(t, life); }
+    if (B.laugh) for (const [tp, d, k] of B.laugh) { const L = s3b4Laugh(t, tp, d); if (L.v > 0.01) s3b4LaughFace(life, L, k ?? 1); }
+    const o = { armsFn: B.arms ? B.arms(t) : q ? s3b4PhoneArms(q) : p.arms, pack: p.pack };
+    if (!p.walk && p.idle !== false) {
+        const I = s3b4Idle(seed, t, B.idleK ?? 1), wP = Math.max(0, I.weight), wN = Math.max(0, -I.weight);
+        o.fo = { weight: I.weight, hipX: I.hipX, legs: { L: { th: 0.02, kn: 0.04 + 0.16 * wP + 0.05 * I.dip, fd: -0.35, fa: 0.12 * wP }, R: { th: -0.04, kn: 0.04 + 0.16 * wN + 0.05 * I.dip, fd: 0.4, fa: 0.12 * wN } } };
+        life.bodyYaw = (life.bodyYaw || 0) + I.bodyYaw; life.roll = (life.roll || 0) + I.roll; life.pitch = (life.pitch || 0) + I.pitch; life.breath = (life.breath || 0) + 0.15 * I.dip;
+    }
+    if (B.body) B.body(t, life, o);
+    const ef = B.ex || p.ex; if (ef) Object.assign(life, ef(t, life));
+    if (B.post) B.post(t, life, 1 - hk);
+    if (p.headK !== undefined) o.headK = hk;
+    if (p.walk) { const Wl = saWalkLegs(t, p.walk.t0), b = Wl.bob; o.fo = { legs: Wl.legs, weight: Wl.weight, hipX: 0 }; life.breath = 0.3 * b;
+        const kk = Math.floor((t - p.walk.t0) / BM.beat), tc = p.walk.t0 + kk * BM.beat, zc = p.walk.z0 + p.walk.dir * p.walk.v * (tc - (p.walk.ref ?? SA2C_T0)) + p.walk.dir * 0.32;
+        const fb = saP(C, p.X, 0, p.Z), fc = saP(C, p.X, 0, zc); o.anchor = [fb[0], fc[1]]; o.eyeY = (p.P.female ? 1.53 : 1.6) + 0.02 * b; }
+    if (q) o.after = (hp, s) => s3b4Phone(ctx, hp, s, q, p.phone);
+    else if (p.phone) o.after = (hp, s) => saPhoneAt(ctx, hp[0], hp[1] + 690 * s, s, 0, p.phone);
+    return saFigAt(ctx, C, p.X, p.Z, B.hd ?? p.hd, p.P, life, Lt, t, o);
+}
+// phone business: 'scroll' (flicks), 'type' (thumbs, glances up); returns the hold q and sets the face
+function s3b4PhoneUse(seed, mode, o = {}) {
+    return (t, life) => {
+        const F = s3b4Flicks(seed, t), up = mode === 'type' || o.ups ? s3b4Ups(seed, t) : 0, typ = mode === 'type' ? Math.sin(t * TAU * 7.3 + seed) * Math.sin(t * TAU * 1.1 + seed) : 0;
+        life.lookY = lerp(mode === 'scroll' ? 0.58 + 0.26 * F.read : 0.78 + 0.04 * typ, -0.04, up); life.lookX = 0.04 * Math.sin(t * 9 + seed) * (1 - up) + (o.upX || 0) * up;
+        life.pitch = lerp(0.36, 0.06, up) + 0.02 * F.tip; life.yaw = (life.yaw || 0) + (o.upYaw || 0) * up;
+        life.open = lerp(mode === 'scroll' ? 0.56 + 0.12 * (1 - F.read) : 0.55, 1, up);   // lids drop to the screen
+        if (o.smile !== undefined) life.smile = o.smile;
+        return { dx: 0, dy: mode === 'scroll' ? -10 * F.tip : 4 * typ, rot: mode === 'scroll' ? 0.07 * F.tip : 0.02 * typ };
+    };
+}
+// a talker's beat gesture: the free hand (screen side sd) lifts and opens on the stressed word
+function s3b4GestArms(seed, sd = 1, other) {
+    return t => { const P = s3b4Phr(seed, t), g = P.gest * (0.55 + 0.45 * P.on), dr = 0.25 * Math.sin(t * 1.9 + seed) * P.on;
+        return (hp, s, e) => { const side = sd > 0 ? 'R' : 'L', o2 = sd > 0 ? 'L' : 'R';
+            const w = [hp[0] + sd * (225 + 120 * g + 30 * dr) * s, hp[1] + (930 - 230 * g - 40 * dr) * s], el = [hp[0] + sd * (320 + 30 * g) * s, hp[1] + (860 - 10 * g) * s];
+            const A = { [side]: { w, elbow: el, hand: { poseA: 'relaxed', poseB: 'open', k: clamp(0.3 + g), roll: 0.6 + 0.3 * g }, handRot: sd * (-0.45 - 0.35 * g) } };
+            A[o2] = other ? other(hp, s, e)[o2] : { swing: 0 };
+            return A; }; };
+}
+// what each student of s3bAhead is doing (V4; b1 and b2 only). The near pair by the window (a11 peeks at a3's clip, she
+// leans in, both laugh) is new; a3 now faces her
+function s3b4Enrich(L, t, subj) {
+    const K = S3B_CAST, kOf = p => tt => p.headK === undefined ? 0 : 1 - (typeof p.headK === 'function' ? p.headK(tt) : p.headK);
+    const keepMax = (p, keys) => (tt, life) => { const r = p.ex(tt, life); for (const k of keys) if (life[k] !== undefined) r[k] = Math.max(r[k] ?? 0, life[k]); return r; };
+    const stareFrom = p => { const k = kOf(p); return (tt, life) => { const kk = k(tt); return { lookX: lerp(life.lookX || 0, 0, kk), lookY: lerp(life.lookY || 0, -0.02, kk), pitch: lerp(life.pitch || 0, 0.02, kk), open: lerp(life.open ?? 1, 1, kk) }; }; };
+    for (const p of L) {
+        const P = p.P, k = kOf(p);
+        if (P === K.a1) p.biz = { talk: tt => 1 - clamp((tt - 15.5) / 0.12), look: { targets: [[-0.22, 0.04], [-0.04, 0.12], [-0.3, 0.1], [0.14, 0.28]], min: 0.45, span: 0.6 },
+            ex: (tt, life) => { const r = p.ex(tt, life); r.talk = Math.max(r.talk || 0, (life.talk || 0) * (1 - k(tt))); return r; } };
+        else if (P === K.a2) p.biz = { listen: K.a1.seed, laugh: [[15.42, 0.55, 0.7]], look: { targets: [[0.25, 0.04], [0.05, 0.1], [0.3, 0.14]], min: 0.5, span: 0.7 },
+            post: (tt, life, kk) => { const g = Math.sin(Math.PI * clamp((tt - 16.42) / 0.42)); life.lookX = (life.lookX || 0) + 0.38 * g * kk; life.yaw = (life.yaw || 0) + 0.1 * g * kk; } };
+        else if (P === K.a6) p.biz = { look: { targets: [[0, 0.35], [0.12, 0.5], [-0.12, 0.28], [0.05, 0.6]], min: 0.4, span: 0.6, pitchK: 0.4 },
+            arms: tt => { const rv = Math.pow(Math.max(0, Math.sin(TAU * (tt - 15.05) / 1.15)), 0.8) * (1 - k(tt)), base = SA_ARMS.books();
+                return (hp, s, e) => { const A = base(hp, s, e); A.R = { w: [hp[0] + (270 + 170 * rv) * s, hp[1] + (900 - 300 * rv) * s], hand: { poseA: 'relaxed', poseB: 'hold', k: rv, roll: 1.2 - 0.4 * rv } }; return A; }; },
+            ex: (tt, life) => { const kk = k(tt), r = p.ex(tt, life); r.pitch = lerp(0.12 + (life.pitch || 0), 0.02, kk); r.lookY = lerp(0.2 + (life.lookY || 0), -0.02, kk); return r; } };
+        else if (P === K.a3) {
+            // he grins at a clip; tips the phone toward his friend as she leans in over his shoulder; both crack up; he
+            // glances round at her, grinning, and back to the screen
+            const tilt = tt => easeInOut(clamp((tt - 15.5) / 0.22), 2) * (1 - easeInOut(clamp((tt - 16.25) / 0.3), 2)), use = s3b4PhoneUse(P.seed, 'scroll');
+            const atHer = tt => easeInOut(clamp((tt - 15.98) / 0.14), 2) * (1 - easeInOut(clamp((tt - 16.3) / 0.16), 2));
+            p.biz = { hd: -0.1, laugh: [[15.84, 0.7, 0.7]], ex: stareFrom(p),
+                phone: (tt, life) => { const k2 = tilt(tt), b = use(tt, life), h = atHer(tt);
+                    life.smile = Math.max(life.smile || 0, 0.3 + 0.12 * k2); life.lookX = lerp(life.lookX, -0.42, h); life.lookY = lerp(life.lookY, 0.1, h); life.pitch = lerp(life.pitch, 0.12, h); life.yaw = (life.yaw || 0) - 0.16 * h;
+                    return { dx: b.dx - 25 * k2, dy: b.dy - 40 * k2, rot: b.rot - 0.14 * k2 }; } };
+        }
+        else if (P === K.a4) p.biz = { listen: K.a5.seed, laugh: [[15.95, 0.5, 0.5]], look: { targets: [[0.25, 0.05], [0.05, 0.12], [-0.2, 0.06]] }, ex: keepMax(p, ['smile', 'cheek', 'squint']) };
+        else if (P === K.a5) p.biz = { talk: tt => 1 - 0.8 * k(tt), arms: s3b4GestArms(P.seed, 1), look: { targets: [[-0.22, 0.04], [0, 0.1], [-0.3, 0.12], [0.2, 0.05]], min: 0.45, span: 0.7 } };
+        else if (P === K.a7) p.biz = { look: { targets: [[0.35, 0.12], [-0.3, 0.06], [0, 0.2], [0.1, 0.4]], min: 0.4, span: 0.6 } };
+        else if (P === K.a8) p.biz = { talk: 1, arms: s3b4GestArms(P.seed, 1), look: { targets: [[0.2, 0.06], [0, 0.1], [0.32, 0.12]] } };
+        else if (P === K.a9) p.biz = { listen: K.a8.seed, laugh: [[16.55, 0.6, 0.8]], look: { targets: [[-0.22, 0.06], [0, 0.12], [-0.3, 0.1]] } };
+        else if (P === K.a10) p.biz = { phone: (tt, life) => s3b4PhoneUse(P.seed, 'type', { upYaw: 0.12 })(tt, life), ex: stareFrom(p) };
+        else if (P === K.maya) p.biz = { phone: s3b4PhoneUse(P.seed, 'scroll', { ups: false }), laugh: [[16.42, 0.55, 0.45]], ex: keepMax(p, ['smile', 'cheek', 'squint']) };
+        p.draw = (ctx, C, tt, Lt) => s3b4Person(ctx, C, p, tt, Lt);
+    }
+    // the friend at his side by the window: looks round, sees him grinning at the phone, leans in for the clip, laughs
+    const lean = tt => easeInOut(clamp((tt - 15.47) / 0.24), 2) * (1 - easeInOut(clamp((tt - 16.22) / 0.3), 2));
+    const f = { P: K.a11, X: 1.4, Z: -1.68, hd: -0.6, life: { listen: 1 }, arms: SA_ARMS.pockets(),
+        biz: { look: { targets: [[-0.25, 0.08], [0.3, 0.06], [0.05, 0.25], [0.35, 0.3]], min: 0.35, span: 0.5 }, laugh: [[15.78, 0.9, 1]],
+            body: (tt, life, o) => { const l = lean(tt); life.bodyYaw = (life.bodyYaw || 0) + 0.3 * l; life.roll = (life.roll || 0) + 0.08 * l; life.pitch = (life.pitch || 0) + 0.12 * l;
+                life.lookY = lerp(life.lookY || 0, 0.55, l); life.lookX = lerp(life.lookX || 0, 0.3, l); life.yaw = (life.yaw || 0) + 0.12 * l; if (o.fo) o.fo.hipX = (o.fo.hipX || 0) - 18 * l; } } };
+    f.draw = (ctx, C, tt, Lt) => s3b4Person(ctx, C, f, tt, Lt);
+    L.push(f);
+}
+
 
 // ---------------------------------------------------------------- b1 (15.217-17.826): his POV, subjective
 shot(S3B_T0, 17.826, (ctx, lt, t) => {
@@ -108,7 +297,7 @@ shot(S3B_T0, 17.826, (ctx, lt, t) => {
     const C = saCam({ pos: [X - 0.02, 1.6 - 0.022 * g.h * wk, Z - 0.1], yaw: Math.PI - 0.025 + 0.018 * g.latF + 0.012 * Math.sin(t * 0.9), pitch: -0.035 - 0.26 * down + 0.006 * g.hit, f: 1150 + 420 * pushK, cy: 880, roll: 0.007 * g.latF * wk });
     C.nw = { z0: Z - 0.6, len: -7, n: 0.24 * pushK, xc: 0, yc: 1.4 };
     saBlurLayer(ctx, 's3b1', 1.3 + 0.8 * sub, x => { saCorridor(x, C, t, {}); sa2cSunPools(x, C, t, 1.25); sa2cFalloff(x, C, 0.7); sa2cBeams(x, C, t, 1.0);
-        sa2cPeople(x, C, s3bAhead(t), t, Lt); });
+        sa2cPeople(x, C, s3bAhead(t, { rich: true }), t, Lt); });
     sa2cMotes(ctx, C, t, 55, 0.7);
     saKeyWash(ctx, 0, 0.28, '#ffe8c8', '#1c2030');
     saTunnel(ctx, 0.22 + 0.38 * sub + 0.1 * down, { cx: 540, cy: 860, r: 600, blur: 9 });
@@ -137,7 +326,7 @@ shot(17.826, 18.696, (ctx, lt, t) => {
     const eye = [X, 1.6 - 0.02 * g.h * wk, Z - 0.1], M = S3B_MAYA, yaw = saHead(M.X - eye[0], M.Z - eye[2]);
     const C = saCam({ pos: eye, yaw: yaw + 0.012 * Math.sin(t * 1.3) + 0.004 * g.latF * wk, pitch: -0.045 + 0.004 * g.hit * wk, f: 2350 + 120 * lt, cy: 860 });
     saBlurLayer(ctx, 's3b2bg', 7, x => { saCorridor(x, C, t, {}); sa2cSunPools(x, C, t, 1.3); sa2cBeams(x, C, t, 1.2);
-        sa2cPeople(x, C, s3bAhead(t, { maya: false, subj: 0 }).filter(p => p.Z < M.Z - 0.6), t, Lt); });
+        sa2cPeople(x, C, s3bAhead(t, { maya: false, subj: 0, rich: true }).filter(p => p.Z < M.Z - 0.6), t, Lt); });
     saLightPool(ctx, 760, 560, 560, 760, '#fff0d8', 0.22);   // the window's bloom behind her (screen right, toward the window wall)
     const ex = s3bMayaEx(t);
     saFigAt(ctx, C, M.X, M.Z, 0.5, S3B_CAST.maya, ex, Lt, t, { armsFn: s3bMayaWaveArms(t), after: (hp, s) => { const up = s3bWaveAmt(t); saPhoneAt(ctx, hp[0] + 60 * s, hp[1] + lerp(700, 820, up) * s, s, -0.1, '#f2d6c8'); } });
