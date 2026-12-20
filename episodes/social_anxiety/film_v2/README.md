@@ -18,7 +18,17 @@ untouched as the previous version.
 
 ## Verified specs (`tools/qc.sh` on the delivered MP4)
 
-QC_TABLE
+| Check | Result |
+|---|---|
+| video | H.264 High, 1080×1920, yuv420p, `r_frame_rate = avg_frame_rate = 60/1`, `nb_frames = 900` (12 segments × 75, each counted) |
+| duration | 15.000000 s (= 900 / 60) |
+| size | 17,750,317 bytes (17.8 MB) |
+| loudness after AAC | −14.3 LUFS integrated, true peak −1.9 dBFS |
+| `FILM_MIX_V2_15S.wav` | −14.32 LUFS (music + narration alone −14.40), sample peak −1.88 dBFS; differs from V1's mix only in 2.174–5.183 s (checked sample by sample) |
+| black frames | none |
+| encoded contact sheet | `SOCIAL_ANXIETY_V2_OPENING_PREVIEW_15S_1080P60_qc_sheet.png` and 18 frames pulled from the MP4 match the code stills, including the last fixes (no stale segments) |
+| captions | 3 captions, 0 issues (`SUBTITLE_TIMING_REPORT.md`); no caption fade crosses a cut |
+| review | a still every 0.3 s of the whole preview (50 frames) on contact sheets, then dense strips and face/hand crops around every fix, before the render |
 
 ## What changed from V1, by the review's points
 
