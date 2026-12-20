@@ -370,17 +370,21 @@ function sa2DoorAct(t) {
     // hesitation: resting lightly (curl ~0.55), the fingers loosen and lift one after another (index first) 0.07-0.22
     // and settle back 0.22-0.31; the grip on the 0.330 pluck (a hard squeeze, a small overshoot); held 0.33-0.65
     const lagI = [0, 0.03, 0.05, 0.085];
+    // V4 (the loop's run-up, t < 0 only, drawn by E2 at 59.13-60.87): the hand on the lever is not held still; the
+    // fingers loosen one after another and settle back (-1.15..-0.45, index first, a small rise of the hand with it),
+    // so frame 0 and everything after it are exactly as before
+    const pre = i => t < -0.45 ? Math.pow(Math.sin(Math.PI * clamp((t + 1.15 - 0.05 * i) / 0.65)), 2) : 0;
     const curl = lagI.map((lg_, i) => {
         const up = easeInOut(clamp((t - 0.07 - lg_) / 0.12), 2), down = easeInOut(clamp((t - 0.22 - lg_ * 0.6) / 0.09), 2), grip = backOut(clamp((t - 0.318 - lg_ * 0.4) / 0.1), 1.6);
         const lifted = lerp(0.55, i === 0 ? 0.05 : 0.22, up), settled = lerp(lifted, 0.6, down);
-        return lerp(settled, 1.0, grip) - 0.025 * Math.sin(t * 31 + i * 1.7) * clamp((t - 0.4) / 0.2);
+        return lerp(settled, 1.0, grip) - 0.025 * Math.sin(t * 31 + i * 1.7) * clamp((t - 0.4) / 0.2) - (i === 0 ? 0.16 : 0.09) * pre(i);
     });
-    const lift = easeInOut(clamp((t - 0.07) / 0.14), 2) * (1 - easeInOut(clamp((t - 0.22) / 0.1), 2));
+    const lift = easeInOut(clamp((t - 0.07) / 0.14), 2) * (1 - easeInOut(clamp((t - 0.22) / 0.1), 2)) + 0.35 * pre(0);
     const tense = clamp(0.15 + 0.85 * easeOut(clamp((t - 0.32) / 0.12), 2)), white = 0.8 * easeInOut(clamp((t - 0.36) / 0.3), 2);
     const press = easeOut(clamp((t - 0.653) / 0.13), 2.2), clunk = t > 0.765 ? Math.exp(-(t - 0.765) / 0.05) : 0;
-    const thumb = lerp(0.35, 1, easeOut(clamp((t - 0.3) / 0.1), 2)) - 0.5 * lift;
+    const thumb = lerp(0.35, 1, easeOut(clamp((t - 0.3) / 0.1), 2)) - 0.5 * lift + 0.12 * pre(1);
     const tr = saTremor(t, (0.7 + 1.6 * easeInOut(clamp((t - 0.33) / 0.3), 2)) * (1 - 0.6 * press), 5);
-    return { curl, lift, tense, white, press, clunk, thumb, th: 0.46 * press + 0.006 * clunk, tx: tr.x / 58, ty: -tr.y / 58, tr };
+    return { curl, lift, tense, white, press, clunk, thumb, th: 0.46 * press + 0.006 * clunk - 0.012 * pre(0), tx: tr.x / 58, ty: -tr.y / 58 + 0.008 * pre(1), tr };
 }
 shot(0, 0.8696, (ctx, lt, t) => {
     const A = sa2DoorAct(t), M = sa2HandModel(A);

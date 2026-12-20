@@ -713,9 +713,10 @@ function s3cObjClass(ctx, C, t, Lt, o = {}) {
 }
 // over Ms Hale's shoulder at the front (her back soft at the left edge): Maya in the middle of the room, Noah small at
 // the back with his head down; the class around them at their own business
-function s3cCam8(t) { const u = easeInOut(clamp((t - S3C.open) / 1.74), 2), d = saDrift(t, 0.004, 41); return s3cLook([-1.5 + 0.06 * u + d.x, 1.7 + d.y, 0.42 + 0.1 * u], [-0.55, 1.12, 3.9], 1300 + 70 * u, { cy: 680 }); }
+// V4 (final QC: the ease ran out 32.83-33.04 and the frame held): part of the move is linear, so the camera still drifts into the cut
+function s3cCam8(t) { const v = clamp((t - S3C.open) / 1.74), u = 0.82 * easeInOut(v, 2) + 0.18 * v, d = saDrift(t, 0.004, 41); return s3cLook([-1.5 + 0.06 * u + d.x, 1.7 + d.y, 0.42 + 0.1 * u], [-0.55, 1.12, 3.9], 1300 + 70 * u, { cy: 680 }); }
 shot(S3C.open, S3C.b20, (ctx, lt, t) => {
-    const C = s3cCam8(t), Lt = LT_SA_SCHOOL, M = sa2Seat(1, 1), call = easeInOut(clamp((t - 31.55) / 0.35), 2), nod = Math.max(0, Math.sin(clamp((t - 32.62) / 0.5) * Math.PI * 2));
+    const C = s3cCam8(t), Lt = LT_SA_SCHOOL, M = sa2Seat(1, 1), call = easeInOut(clamp((t - 31.55) / 0.35), 2), nod = Math.max(0, Math.sin(clamp((t - 32.62) / 0.5) * Math.PI * 2)) + 0.55 * Math.max(0, Math.sin(clamp((t - 32.86) / 0.36) * Math.PI * 2)), lean = Math.sin(Math.PI * clamp((t - 32.55) / 0.6));
     ctx.fillStyle = '#c8c0b0'; ctx.fillRect(0, 0, W, H);
     s3cBlurBg(ctx, 's3cShell', 1.2, x => { saClassShell(x, C, t, { sun: 1 }); sa2RoomLight(x, C, t, 1); });
     const fz = saToCam(C, M.X, 1.1, M.Zd + 0.3)[2];
@@ -724,7 +725,7 @@ shot(S3C.open, S3C.b20, (ctx, lt, t) => {
     // Ms Hale's back, soft in the foreground: she turns her head to Maya as the hand goes up, a nod when she answers
     s3cBlurBg(ctx, 's3cFg', 7, x => {
         const P = S3C_TEACH, hp = saP(C, -1.62, 1.58 - 0.02 * nod, 0.98), s = saScaleAt(C, -1.62, 1.53, 0.98);
-        s3cBackBust(x, hp[0], hp[1], s, P, { turn: 0.55 * call + 0.1, pitch: 0.05 + 0.15 * nod, lx: -1, t, breath: Math.sin(t * 1.5), shift: 0.3 * Math.sin(t * 0.9), rim: Lt.rim, rimK: 0.7 });
+        s3cBackBust(x, hp[0], hp[1], s, P, { turn: 0.55 * call + 0.1 + 0.06 * lean, pitch: 0.05 + 0.15 * nod, lx: -1, t, breath: Math.sin(t * 1.5), shift: 0.3 * Math.sin(t * 0.9), rim: Lt.rim, rimK: 0.7 });
     });
 }, { post: { grade: SA_GRADE.real, vig: 0.75, grain: 0.06 } });
 
