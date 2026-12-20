@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Social Anxiety V2 opening: the classroom heartbeat (the user's V2 review asked for "a brief heartbeat under the
+"""Social Anxiety V2 opening (V3: the whole film): the heartbeat (the user's V2 review asked for "a brief heartbeat under the
 beat"). Synthesised, never a voice: a muffled chest thump ("lub") on a kick and a softer "dub" 0.17 s later, the
 same times the picture pulses on (src/sa2_shared.js SA_HEART). Deterministic (seeded noise).
 
@@ -8,10 +8,12 @@ so its 2nd/3rd harmonics (100-250 Hz) survive a phone speaker, low-passed at 420
 high-passed at 28 Hz.
 
 Level rule: under the band every 0.4 s window of the stem sits at least --margin LU under the narration-mixed music in
-the same window (the music stays energetic and clearly audible); inside the STOP (3.0435-3.4783, the band is silent by
-design) the one full beat stands alone at --stop-peak dBFS.
+the same window (the music stays energetic and clearly audible); inside a STOP (SA_STOPS in the JS file: the band is
+silent by design) each beat stands alone at --stop-peak dBFS. V3: under the classroom MUFFLE (the band goes underwater,
+--muffle) the margin is --muffle-margin, so his heart sits closer to the muffled band.
 
     python3 tools/sfx_heart.py --music FILM_MIX_15S.wav --out assets/sfx_heart_15s.wav --mix FILM_MIX_V2_15S.wav
+    python3 tools/sfx_heart.py --music FILM_MIX_NARR_FULL.wav --out assets/sfx_heart_full.wav --mix FILM_MIX_FULL.wav
 """
 import argparse
 import re
@@ -27,13 +29,21 @@ ap.add_argument('--out', required=True)
 ap.add_argument('--mix', required=True)
 ap.add_argument('--margin', type=float, default=11.0)
 ap.add_argument('--stop-peak', type=float, default=-17.0)
+ap.add_argument('--muffle', default='27.8261,31.3043', help='a,b of the muffled bars')
+ap.add_argument('--muffle-margin', type=float, default=7.0)
 ap.add_argument('--times', default='src/sa2_shared.js', help='JS file holding SA_HEART and SA_HEART_DUB')
 A = ap.parse_args()
 
 js = open(A.times).read()
 HEART = [(float(a), float(b)) for a, b in re.findall(r'\[\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\]', re.search(r'const SA_HEART\s*=\s*\[(.*?)\];', js, re.S).group(1))]
 DUB = float(re.search(r'const SA_HEART_DUB\s*=\s*([0-9.]+)', js).group(1))
-STOP = (3.0435, 3.4783)
+m = re.search(r'const SA_STOPS\s*=\s*\[(.*?)\];', js, re.S)
+STOPS = [(float(a), float(b)) for a, b in re.findall(r'\[\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\]', m.group(1))] if m else [(3.0435, 3.4783)]
+MUF = tuple(float(v) for v in A.muffle.split(','))
+
+
+def in_stop(t):
+    return any(a - 0.03 <= t < b - 0.03 for a, b in STOPS)
 
 music, sr = sf.read(A.music, always_2d=True)
 assert sr == SR
@@ -94,15 +104,16 @@ for t0, k in HEART:
     a = int(round((t0 - 0.02) * SR))
     b = min(N, a + int(0.42 * SR))
     seg = stem[a:b].copy()
-    if STOP[0] - 0.03 <= t0 < STOP[1] - 0.03:
+    if in_stop(t0):
         g = 10 ** (A.stop_peak / 20) / (np.abs(seg).max() + 1e-12)
         note = 'stop: peak %.1f dBFS' % A.stop_peak
     else:
         mu = lufs(music[a:b])
         s1 = lufs(np.stack([seg, seg], 1))
-        kmax = max(kk for tt, kk in HEART if not (STOP[0] - 0.03 <= tt < STOP[1] - 0.03))
-        g = (10 ** ((mu - A.margin - s1) / 20) if s1 > -100 else 1.0) * (k / kmax)
-        note = 'music %.1f LUFS -> stem %.1f LUFS' % (mu, mu - A.margin + 20 * np.log10(k / kmax))
+        kmax = max(kk for tt, kk in HEART if not in_stop(tt))
+        mg = A.muffle_margin if MUF[0] <= t0 < MUF[1] else A.margin
+        g = (10 ** ((mu - mg - s1) / 20) if s1 > -100 else 1.0) * (k / kmax)
+        note = 'music %.1f LUFS -> stem %.1f LUFS (margin %.0f)' % (mu, mu - mg + 20 * np.log10(k / kmax), mg)
     out[a:b] += seg * g
     if note.startswith('stop'):
         note += ', stem %.1f LUFS vs music %.1f LUFS in the stop' % (lufs(np.stack([seg * g, seg * g], 1)), lufs(music[a:b]))

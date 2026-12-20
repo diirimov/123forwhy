@@ -49,3 +49,9 @@ face) and 13 (14.348–15.0: the strap grip tightening, the gaze dropping). See 
 | 21–26 | 34.8–45.2 | Lunchtime | warm cafeteria drop; the empty seat by a friendly group; he walks over; one student looks up; bar 25 dropout = he hesitates, rehearses, turns away; sits alone; wide shot. "I wanted to join them." / "I just couldn't." |
 | 27–32 | 45.2–55.7 | Overthinking | night, 2:47 AM, moonlight and phone glow; memories replayed on the loop (hallway with the giggle 48.26, classroom with the muffle dip 49.57, cafeteria with the lunch melody 50.44, his awkward smile); the clock advances. "Why did I say that?" / "Did I look stupid?" |
 | 33–35 | 55.7–60.9 | The reveal | bar 33 = the opening texture again: the same classroom moment from an objective camera (a few glance, most carry on; the girls laugh at their phone; the teacher writes); back to him awake. "They forgot in seconds." / "He replayed it for hours."; the last frame leads back to the hand on the door lever (loop) |
+
+## As built for the full film (film_v3, after the V2 approval of 2026-12-20)
+
+The plan above was adapted into "imagined vs what actually happens" (the user's brief, `BRIEF_FULL_FILM.md`): the
+section table, caption list, colour rule (blue key word = his thought, gold = reality) and scene ownership are in
+`film_v3/V3_PLAN.md`; the shot list as rendered goes into `film_v3/README.md`.
