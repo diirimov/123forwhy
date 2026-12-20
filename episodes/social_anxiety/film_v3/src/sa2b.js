@@ -656,9 +656,12 @@ shot(6.9565, 8.2609, (ctx, lt, t) => {
     } else if (k === 2) {
         // the cardigan: he pinches both button bands at the chest and pulls the fronts together, eyes down at it; up to
         // his own face on the lead (7.826); then he lets them part a little
-        const cl = easeOut(clamp((lk + 0.03) / 0.12), 2) * (1 - 0.4 * smooth(clamp((t - 7.85) / 0.08))), rch = 1;
-        const g = saGaze(t, [[7.58, -0.04, 1.9], [7.7, 0.08, 1.75], [7.826, 0.03, 0.0], [7.9, -0.1, 0.25]]);
-        ex = saMirEx(t, { lookX: g[0], lookY: g[1], pitch: sbPitch(g[1], 0.05), open: 1 - 0.4 * clamp(g[1] / 2), blink: saBlink(t, [7.77]), browIn: 0.6, browUp: 0.3, browAsym: 0.18, press: 0.42, shoulders: 0.5, hunch: 0.25 + 0.1 * cl, wrap: cl });
+        // V3 integration (freeze scan: 7.70-7.80 held still): a second, tighter tug on the fronts as he checks them, the
+        // shoulders lifting with it, the eyes moving over the buttons and the head dipping after them
+        const tug2 = Math.sin(Math.PI * clamp((t - 7.70) / 0.14));
+        const cl = easeOut(clamp((lk + 0.03) / 0.12), 2) * (1 - 0.4 * smooth(clamp((t - 7.85) / 0.08))) + 0.14 * tug2, rch = 1;
+        const g = saGaze(t, [[7.58, -0.04, 1.9], [7.7, 0.08, 1.75], [7.75, -0.12, 1.88], [7.826, 0.03, 0.0], [7.9, -0.1, 0.25]]);
+        ex = saMirEx(t, { lookX: g[0], lookY: g[1], pitch: sbPitch(g[1], 0.05) + 0.03 * tug2, roll: 0.018 * tug2, open: 1 - 0.4 * clamp(g[1] / 2), blink: saBlink(t, [7.77]), browIn: 0.6 + 0.08 * tug2, browUp: 0.3, browAsym: 0.18, press: 0.42 + 0.1 * tug2, shoulders: 0.5 + 0.08 * tug2, hunch: 0.25 + 0.1 * cl, wrap: Math.min(1, cl) });
         const hs = { poseA: 'pinch', poseB: 'fist', k: 0.42, roll: 0.85, size: 0.96 };
         arms = (hp, s, P, Lt) => ({ L: saMirArm(hp, s, -1, P, Lt, rch, [-78 + 30 * cl, 486 + 8 * cl], [-300, 930], hs, 0.4 - 0.15 * cl, 'pinch', 0.28),
             R: saMirArm(hp, s, 1, P, Lt, rch, [80 - 30 * cl, 494 + 8 * cl], [304, 936], hs, -0.4 + 0.15 * cl, 'pinch', 0.28) });

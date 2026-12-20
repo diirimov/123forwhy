@@ -638,13 +638,18 @@ shot(S3E_T.m4, S3E_T.n5, (ctx, lt, t) => s3eMemory(ctx, s3eMEM.mirror, t, S3E_T.
 // red digits, a long breath out; on the 51.739 clap he lifts the phone again and its light comes back up his face
 // while the camera drifts back over him
 shot(S3E_T.n5, S3E_T.n6, (ctx, lt, t) => {
-    const u = s3eSm(t, 51.6, S3E_T.n6, 1.6), C = s3eTopCam(lerp(1.08, 1.0, u), lerp(-0.12, -0.16, u), lerp(1220, 1380, u), 0, lerp(0.28, 0.17, u));
-    const up = easeInOut(clamp((t - 51.739) / 0.26), 2), lit = easeOut(clamp((t - 51.8) / 0.12), 2), sigh = Math.sin(clamp((t - 51.4) / 0.38) * Math.PI);
-    const look = easeInOut(clamp((t - 51.31) / 0.18), 2) * (1 - easeInOut(clamp((t - 51.72) / 0.18), 2));
-    const g = saGaze(t, [[51.3, 0.1, 0.3], [51.36, 0.75, 0.05], [51.6, 0.7, 0.08], [51.76, 0.1, 0.9], [51.95, 0.02, 1.1]]);
-    const ex = { still: true, yaw: 0.3 * look, lookX: g[0], lookY: Math.min(g[1], 0.6), browIn: 0.35 + 0.15 * lit, browUp: 0.35 + 0.1 * sigh, press: 0.25 - 0.15 * sigh, open: 0.85 - 0.12 * clamp(g[1]), jaw: 0.07 * sigh, pitch: 0.04 + 0.1 * up, shoulders: -0.12 * sigh, breath: saBreath(t, 0.5) - 0.5 * sigh, blink: saBlink(t, [51.52, 51.99]) };
+    // V3 integration (freeze scan): the camera creeps from the shot's first frame (it used to wait for 51.6, and with
+    // the head already turned 51.5-51.6 read as a held picture); a breath in before the long breath out, the shoulders
+    // with it; the eyes read the digits in small saccades; the turned head drifts on a little and settles; the phone
+    // rocks under his hand on the breath
+    const u = 0.3 * clamp((t - S3E_T.n5) / (S3E_T.n6 - S3E_T.n5)) + 0.7 * s3eSm(t, 51.6, S3E_T.n6, 1.6), C = s3eTopCam(lerp(1.08, 1.0, u), lerp(-0.12, -0.16, u), lerp(1220, 1380, u), 0, lerp(0.28, 0.17, u));
+    const bump = (a, b) => Math.sin(clamp((t - a) / (b - a)) * Math.PI);
+    const up = easeInOut(clamp((t - 51.739) / 0.26), 2), lit = easeOut(clamp((t - 51.8) / 0.12), 2), inh = bump(51.31, 51.47), sigh = bump(51.44, 51.86);
+    const look = easeInOut(clamp((t - 51.31) / 0.18), 2) * (1 - easeInOut(clamp((t - 51.72) / 0.18), 2)) * (1 + 0.12 * bump(51.42, 51.72));
+    const g = saGaze(t, [[51.3, 0.1, 0.3], [51.36, 0.75, 0.05], [51.45, 0.84, 0.02], [51.55, 0.72, 0.09], [51.63, 0.81, 0.04], [51.76, 0.1, 0.9], [51.95, 0.02, 1.1]]);
+    const ex = { still: true, yaw: 0.3 * look, lookX: g[0], lookY: Math.min(g[1], 0.6), browIn: 0.35 + 0.15 * lit + 0.06 * inh, browUp: 0.35 + 0.1 * sigh, press: 0.25 - 0.15 * sigh, open: 0.85 - 0.12 * clamp(g[1]) - 0.06 * sigh, jaw: 0.07 * sigh, pitch: 0.04 + 0.1 * up - 0.03 * inh, shoulders: 0.1 * inh - 0.14 * sigh, breath: saBreath(t, 0.5) + 0.45 * inh - 0.6 * sigh, blink: saBlink(t, [51.52, 51.99]) };
     ctx.save(); s3eRoll(ctx, lerp(0.03, -0.01, u));
-    const F = s3eRoom(ctx, C, t, { ex, glow: lit, hold: s3eHold({ pu: lerp(-10, 0, up), pv: lerp(600, 390, up), fore: lerp(1.0, 0.72, up), rot: lerp(0.2, 0.04, up), ps: 1.2 }), moonLit: { k: 0.34 * (1 - lit) } }, { grade: S3E_TOPGRADE });
+    const F = s3eRoom(ctx, C, t, { ex, glow: lit, hold: s3eHold({ pu: lerp(-10 + 3 * inh - 4 * sigh, 0, up), pv: lerp(600 - 8 * inh + 10 * sigh, 390, up), fore: lerp(1.0, 0.72, up), rot: lerp(0.2 + 0.03 * inh - 0.04 * sigh, 0.04, up), ps: 1.2 }), moonLit: { k: 0.34 * (1 - lit) } }, { grade: S3E_TOPGRADE });
     // the digits' red on the cheek turned to them
     if (F) s3eInFrame(ctx, F, () => { ctx.globalCompositeOperation = 'screen'; const R2 = 300 * F.s; ctx.fillStyle = rg(ctx, 230 * F.s, 20 * F.s, 10, R2, [[0, `rgba(255,70,50,${0.18 * look + 0.06})`], [1, 'rgba(255,70,50,0)']]); ctx.fillRect(230 * F.s - R2, 20 * F.s - R2, 2 * R2, 2 * R2); });
     ctx.restore();
