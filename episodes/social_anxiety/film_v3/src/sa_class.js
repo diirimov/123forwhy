@@ -390,7 +390,10 @@ function sa2Busy(S, a, t) {
             B.arms = [{ sd, w, e: [X + sd * 0.25, h + 0.03, Zd + 0.19], pose: 'pinch', roll: 0.35 * -sd, pitch: 0.75, pen: 1 }, Object.assign(restHand(-sd, 0.0, 0.12), { pose: 'flat', roll: 0.1 * sd, pitch: 1.12, w: [nx - sd * 0.12, h + 0.02, nz] })];
             break; }
         case 'tap': {
-            const sd = V.side || -1, bt = 0.2174, u = ((a + 0.02) % bt) / bt, up = Math.pow(Math.sin(u * Math.PI), 0.7);
+            const sd = V.side || -1, bt = 0.2174, u = ((a + 0.02) % bt) / bt, up0 = Math.pow(Math.sin(u * Math.PI), 0.7);
+            // (V3) the tapping stops dead on the turn and hangs; then it starts again, slowly, on the beat, the eyes never leaving him
+            const rs = Math.ceil((V.t0 + 1.0) / 0.434783) * 0.434783, u2 = (((t - rs) % 0.434783) + 0.434783) % 0.434783 / 0.434783;
+            const up = lerp(up0, 0.75 * Math.pow(Math.sin(u2 * Math.PI), 0.7), smooth(clamp((t - rs) / 0.25)));
             B.look = [SA_BOARD[0], 1.45, SA_BOARD[1]]; B.hk = 0.7; B.hp = 0.6; B.off = [0, 0, 0.02]; B.ex = { browDown: 0.06, press: 0.1, roll: 0.03 * Math.sin(a * 0.6) };
             B.arms = [{ sd, w: [X + sd * 0.14, h + 0.05 + 0.025 * up, Zd + 0.02], e: [X + sd * 0.27, h + 0.03, Zd + 0.21], pose: 'fist', roll: -0.9 * sd, pitch: 0.4, tapPen: up }, restHand(-sd, 0.05)];
             break; }
@@ -414,6 +417,14 @@ function sa2Busy(S, a, t) {
     }
     return B;
 }
+// ---------------------------------------------------------------- (V3) scripted beats of the opening, per seat
+// tuck [t, dur, hand side], glance [t, dur, 'up' | down], mutter [t, dur, seat], lend (the listener) [t, dur, seat]
+const SA2_LIFE = {
+    '1,2': { tuck: [1.0, 0.95, 1], lend: [4.08, 0.95, [1, 1]] },   // tucks her hair while listening; tips her head in to the mutter
+    '3,1': { glance: [1.0, 0.62, 'up'] },                           // looks up from the book at the board, back down
+    '3,3': { glance: [4.3, 0.5] },                                   // in the stare: the eyes drop to the phone, back up
+    '1,1': { mutter: [4.0, 1.0, [1, 2]] },                           // mutters to her neighbour, still staring at him
+};
 // ---------------------------------------------------------------- busy -> turn -> stare
 function sa2State(S, C, t, o = {}) {
     const V = S.v2, j = rngFrom(S.seed * 7), ph = j() * 6, hard = typeof o.hard === 'function' ? o.hard(S, t) : (o.hard || 0), FL = SA2_FL[V.fl || 'cold'];
@@ -424,12 +435,20 @@ function sa2State(S, C, t, o = {}) {
     const kB = easeInOut(clamp((t - (tH + 0.03)) / (dur + 0.32)), 2), kS = clamp((t - t0 - 0.15) / 1.1);
     const ey = 1.17 - S.slouch * 0.05, Zs = S.Zd + 0.42;
     const offS = [B.off[0] * 0.3, -0.012 - 0.01 * hard + FL.dy * hard, -(V.lean || 0) * (0.4 + 0.6 * kS) - 0.03 * hard + FL.dz * hard + (V.act === 'lean' ? 0.04 * (1 - hard) : 0)];
-    const off = svM(B.off, offS, kB), H = [S.X + off[0], ey + off[1], Zs + off[2]];
+    // (V3) each student lives on their own clock (SA2_LIFE below): a slow sway of the weight, and in the stare one shift
+    // onto the other hip; scripted beats (a hair tuck, a glance away, a mutter to the neighbour) add on top
+    const LF = rngFrom(S.seed * 13), f1 = 0.5 + LF() * 0.45, f2 = 0.3 + LF() * 0.3, p1 = LF() * 6, p2 = LF() * 6, p3 = LF() * 6;
+    const ts = t0 + 0.75 + LF() * 1.7, sdw = LF() < 0.5 ? -1 : 1, ws = easeInOut(clamp((t - ts) / 0.6), 2), wsb = Math.sin(Math.PI * clamp((t - ts) / 0.6));
+    const sway = [0.006 * Math.sin(t * f1 + p1) + sdw * 0.011 * ws, 0.0025 * Math.sin(t * f1 * 2 + p2) - 0.005 * wsb, 0.005 * Math.sin(t * f2 + p3) + 0.004 * ws];
+    const LS = SA2_LIFE[S.r + ',' + S.c] || {}, lk = (q, i, o2) => !q ? 0 : smooth(clamp((t - q[0]) / i)) * (1 - smooth(clamp((t - q[0] - q[1] + o2) / o2)));
+    const kMu = lk(LS.mutter, 0.25, 0.3), kTk = lk(LS.tuck, 0.3, 0.35), kGl = lk(LS.glance, 0.08, 0.14), kLi = lk(LS.lend, 0.3, 0.3);
+    const muS = LS.mutter ? Math.sign(sa2Seat(...LS.mutter[2]).X - S.X) : 0, liS = LS.lend ? Math.sign(sa2Seat(...LS.lend[2]).X - S.X) : 0;
+    const off = svA(svM(B.off, offS, kB), svA(sway, [muS * 0.03 * kMu + liS * 0.012 * kLi, -0.006 * kMu, -0.004 * kMu])), H = [S.X + off[0], ey + off[1], Zs + off[2]];
     // the head and the eyes, busy and staring
     const [yb, pb] = sa2Aim(C, H, B.look), yHb = clamp(yb * B.hk, -0.5, 0.5), pHb = clamp(pb * B.hp, -0.2, 0.5) + (B.ex.pitch || 0);
     const dn = clamp((pb - 0.12) / 0.7), lxb = clamp((yb - yHb) * 3.2, -1.6, 1.6) + (B.ex.lookX || 0), lyb = 2.2 * dn + clamp(pb - pHb, -0.4, 0) * 2;
     const sh = V.eyeOnly ?? 0.94, yHs = yHb * (1 - sh), pHs = pHb * (1 - sh) + 0.03 * hard - 0.015;
-    const yaw = lerp(yHb, yHs, kH), pitch = lerp(pHb, pHs, kH);
+    const dr = kE * (1 - 0.5 * kGl), yaw = lerp(yHb, yHs, kH) + dr * (0.014 * Math.sin(t * 0.9 + p1) + 0.007 * Math.sin(t * 2.3 + p2)), pitch = lerp(pHb, pHs, kH) + dr * 0.01 * Math.sin(t * 0.7 + p3) + 0.07 * kGl * (LS.glance && LS.glance[2] === 'up' ? -1.6 : 1);
     const lookX = lerp(lxb, clamp(-yaw * 3.4, -1.7, 1.7), kE), lookY = lerp(lyb, -0.15 + 0.2 * hard, kE);
     // the torso: busy (the desk, or turned to a neighbour) -> half-way to the lens
     const front = sa2Aim(C, [S.X, ey, Zs], [S.X, ey, Zs - 3])[0], bt = B.body ? sa2Aim(C, H, B.body)[0] : front, byb = clamp(lerp(front, bt, B.bk), -0.6, 0.6);
@@ -443,7 +462,7 @@ function sa2State(S, C, t, o = {}) {
         talk: lerp(e.talk || 0, keep ? (e.talk || 0) * 0.8 : 0, keep ? kE : kS), jaw: lerp(e.jaw || 0, keep ? (e.jaw || 0) : 0.02, keep ? kE : kS), chew: lerp(e.chew || 0, (e.chew || 0) * 0.5, kS),
         browUp: lerp(e.browUp || 0, 0.12 * (1 - kS) + 0.02, kE), browIn: lerp(e.browIn || 0, 0.06 + 0.12 * kS + 0.2 * hard, kE), browDown: lerp(e.browDown || 0, 0.06 + 0.2 * kS + 0.42 * hard, kE),
         press: lerp(e.press || 0, keep ? 0.05 : 0.12 + 0.26 * kS + 0.2 * hard, kE), squint: lerp(e.squint || 0, 0.04 + 0.08 * kS + 0.24 * hard, kE), frown: lerp(0, 0.08 * kS + 0.22 * hard, kE),
-        open: lerp((e.open ?? 1) * (1 - 0.55 * dn), 1.07 - 0.1 * kS - 0.06 * hard, kE), shoulders: lerp(0, 0.1, kB), breath: 0.3 * Math.sin(t * 1.6 + ph) * (1 - 0.6 * kS),
+        open: lerp((e.open ?? 1) * (1 - 0.55 * dn), 1.07 - 0.1 * kS - 0.06 * hard, kE), shoulders: lerp(0, 0.1, kB) + 0.04 * Math.max(0, Math.sin(t * (1.3 + 0.4 * f2) + ph)), breath: 0.3 * Math.sin(t * (1.3 + 0.4 * f2) + ph) * (1 - 0.3 * kS),
         blink: 0,
     };
     // each stare has its own flavour, growing as it hardens: cold, blank, judging (one brow, a lopsided mouth),
@@ -455,9 +474,35 @@ function sa2State(S, C, t, o = {}) {
     else if (fl === 'smirk') { ex.smile = Math.max(ex.smile, 0.45 * kF); ex.asym = 0.85 * kF; ex.cheek = 0.25 * kF; ex.browDown *= 0.6; ex.squint += 0.14 * kF; ex.press *= 0.3; ex.frown = 0; }
     else if (fl === 'wary') { ex.browIn += 0.28 * kF; ex.browDown += 0.14 * kF; ex.lookY -= 0.35 * kF; ex.press += 0.1 * kF; }
     else { ex.browDown += 0.08 * kF * hard; ex.open -= 0.03 * kF * hard; }
-    // blinks: their own while busy; one blink on a fast turn (the eyes move while shut); none in the stare
+    // blinks: their own while busy; one blink on a fast turn (the eyes move while shut); in the stare (V3) one late,
+    // slow blink each, on their own clock (a few blink twice), so the stare never turns to stone
     const plan = [0.35 + j() * 1.2, 1.5 + j() * 1.6, 2.7 + j() * 1.2].filter(x => x < hs - 0.25); if (V.fast) plan.push(hs - 0.01);
+    const tb = Math.max(t0 + 0.9, 3.55) + LF() * 1.55; plan.push(tb); if (LF() < 0.35) plan.push(tb + 0.75 + LF() * 0.5);
     ex.blink = saBlink(t, plan);
+    // micro-saccades in the stare: the eyes flick between his eyes and mouth every half second or so (45 ms moves)
+    const sP = 0.5 + LF() * 0.5, sq = (t + p1) / sP, si = Math.floor(sq), sk = easeOut(clamp((sq - si) * sP / 0.045), 2);
+    const sac = i => [hash(S.seed * 3.1 + i * 7.7) - 0.5, hash(S.seed * 5.3 + i * 3.9) - 0.5];
+    const s0 = sac(si - 1), s1 = sac(si), kSc = kE * (1 - kGl);
+    ex.lookX += kSc * 0.16 * lerp(s0[0], s1[0], sk); ex.lookY += kSc * 0.1 * lerp(s0[1], s1[1], sk);
+    // the scripted beats: a glance away (down to the phone, or up from the book to the board) and back
+    if (kGl > 0) { if (LS.glance[2] === 'up') { ex.lookY = lerp(ex.lookY, -0.2, kGl); ex.open = Math.max(ex.open, lerp(ex.open, 0.95, kGl)); } else { ex.lookY += 1.05 * kGl; ex.lookX *= 1 - 0.6 * kGl; ex.open -= 0.08 * kGl; } }
+    // a mutter to the neighbour without taking the eyes off him; the neighbour tips her head in, a small smirk
+    if (kMu > 0) { ex.roll += muS * 0.07 * kMu; ex.talk = Math.max(ex.talk, 0.32 * kMu); ex.jaw += 0.14 * kMu * Math.max(0, Math.sin(t * 13 + ph)); ex.smile += 0.1 * kMu; }
+    if (kLi > 0) { ex.roll += liS * 0.06 * kLi; ex.smile += 0.12 * kLi; ex.asym = Math.max(ex.asym || 0, 0.5 * kLi); }
+    // the hands are never welded: a slow drift of every resting wrist once the busy motion stops; pens tap twice;
+    // a hair tuck behind the ear (the near hand, so it is drawn over the head on the right side)
+    const kD = clamp((t - t0 + 0.04) / 0.3), tp = t0 + 0.55 + LF() * 1.4, pu = clamp((t - tp) / 0.5), tap = 0.012 * Math.max(0, Math.sin(pu * Math.PI * 2)) * (pu < 1 ? 1 : 0);
+    for (const A of B.arms) {
+        if (A.chin || A.mouth || A.under || A.book) continue;
+        A.w = svA(A.w, svK([0.003 * Math.sin(t * 1.1 + p1 + A.sd), 0.0015 * Math.sin(t * 1.7 + p2), 0.003 * Math.sin(t * 0.8 + p3 - A.sd)], kD));
+        if (A.pen) A.w = svA(A.w, [0, tap, 0]);
+        if (kTk > 0 && A.sd === LS.tuck[2]) { const tw = 0.012 * Math.sin((t - LS.tuck[0]) * 9) * kTk;
+            // (H is at eye level) the elbow out at shoulder height, the wrist well out beside the ear, so the fingers only
+            // brush the side of the hair at the temple and never cross the face
+            const kR = smooth(clamp((kTk - 0.1) / 0.55));   // the hand turns edge-on as it rises (no pop)
+            A.ear = kTk; A.earOff = [A.sd * 0.175, -0.045 + tw, 0.08]; A.e = svM(A.e, svA(H, [A.sd * 0.45, -0.2, 0.12]), kTk);
+            A.pose = 'flat'; A.roll = lerp(A.roll || 0, -A.sd * 1.25, kR); A.pitch = lerp(A.pitch ?? 1, 0.35, kR); A.size = lerp(1, 0.85, kR); }
+    }
     return { B, H, ex, a, kE, kH, kB, kS, t0 };
 }
 // ---------------------------------------------------------------- drawing one student group (chair, body, desk, arms, props)
@@ -467,6 +512,7 @@ function sa2ArmSolve(C, S, st, A, arm) {
     let w = arm.w;
     if (arm.chin) w = svA(st.H, [0.0, -0.235, -0.03]);
     if (arm.mouth) w = svA(st.H, [arm.sd * 0.07, -0.19, -0.05]);
+    if (arm.ear) w = svA(svM(w, svA(st.H, arm.earOff), arm.ear), [arm.sd * 0.15 * Math.sin(Math.PI * arm.ear), 0, -0.04 * Math.sin(Math.PI * arm.ear)]);   // swings out, never across the chin
     const mid = svM(Sw, w, 0.5), pole = arm.e ? svS(arm.e, mid) : [arm.sd * 0.8, -0.5, 0.4];
     let [E, Wt] = sa2IK(Sw, w, 0.29, 0.27, pole);
     const inDesk = Math.abs(E[0] - S.X) < 0.34 && E[2] > S.Zd - 0.26 && E[2] < S.Zd + 0.26;

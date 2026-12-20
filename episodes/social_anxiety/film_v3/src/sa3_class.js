@@ -10,13 +10,17 @@
 //   C5 26.087-27.826  from the window side: he draws a breath, the lips part on the lead note... nothing; they press
 //   C6 27.826-29.565  MUFFLE (the band under water): a slow push into his eyes past the backs of turned heads
 //   C7 29.565-31.304  still under: his POV, the staring faces stretched and swimming, the board unreadable
-//   C8 31.304-33.043  the filter opens: OBJECTIVE, high and wide from the front: half the class doodling, gazing out,
-//                     whispering about something else; Ms Hale kindly moves on to Maya, whose hand is up
-//   C9 33.043-34.348  from his seat, low: Ms Hale writes x = 5 on the board, a tick; his own x = 5 in the foreground
-//   C10 34.348-34.783 the gated stutter: his hand closes the notebook
-//   R  55.652-57.391  the reveal (the opening texture again): the opening moment seen objectively from the back of the
-//                     room: the door opens, Noah slips in; two or three glance up for a second and go straight back
-//                     to their own things; Ms Hale keeps writing
+//   C8 31.304-33.043  the filter opens: OBJECTIVE, over Ms Hale's shoulder (her back soft in the foreground): half the
+//                     class doodling, gazing out, whispering about something else; Noah small at the back; she kindly
+//                     moves on to Maya, whose hand is up, and Maya answers
+//   C9 33.043-33.913  over the back of his head: Ms Hale writes x = 5 under the sum, a tick, "Correct!"; the focus racks
+//                     from the board to his head as it sinks
+//   C10 33.913-34.783 low, from the front: he lifts the cover and slams the notebook shut on the gated stutter (34.348),
+//                     the pen still in his hand, the eyes down
+//   R1 55.652-56.522  the reveal, OBJECTIVE, from the back corner: the door opens on the kick, Noah slips in; two or three
+//                     glance up for a second and go straight back to their own things; Ms Hale keeps writing the sum
+//   R2 56.522-57.391  down the side aisle: he walks to his seat and looks up at the room; nobody is looking
+//                     (from the back, not the front: the face rig cannot draw the backs of full seated figures)
 // Globals are prefixed s3c / S3C. Uses sa_class.js (the room, the class, sa2* student drawing), sa2_shared.js.
 // ============================================================================
 'use strict';
