@@ -203,8 +203,10 @@ function s3cHairBack(ctx, P, g, hw, t, o) {
         ctx.save(); ctx.clip(); strands(st === 'buzz' ? 0 : 16, -240, 80, hw * 2.1, 0.32);
         if (st === 'buzz') { ctx.fillStyle = col(P.skin.base, 0.22); ctx.fillRect(-400, -400, 800, 600); }
         ctx.restore();
-        if (st === 'messy' || st === 'noah') { const r = rngFrom((P.seed || 5) * 3); for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (r() - 0.5) * 2.2, x0 = g * 14 + Math.cos(a) * hw * 0.8, y0 = -34 + Math.sin(a) * 210;
-            ctx.fillStyle = r() < 0.5 ? hc : dk; ctx.beginPath(); ctx.moveTo(x0 - 22, y0 + 14); ctx.quadraticCurveTo(x0 + Math.cos(a) * 30, y0 + Math.sin(a) * 34, x0 + Math.cos(a) * 46 + 10, y0 + Math.sin(a) * 50); ctx.quadraticCurveTo(x0 + 10, y0, x0 + 22, y0 + 14); ctx.closePath(); ctx.fill(); } }
+        if (st === 'messy' || st === 'noah') {   // tousled: soft round bumps breaking the outline a little (no points)
+            const r = rngFrom((P.seed || 5) * 3), rx = hw * 1.05, ry = 238, cx = g * 14, cy = -34;
+            for (let i = 0; i < 12; i++) { const a = -Math.PI / 2 + (r() - 0.5) * 2.6, e = 0.97 + r() * 0.04, R = 20 + r() * 12;
+                ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * rx * e, cy + Math.sin(a) * ry * e, R * 1.3, R, a + Math.PI / 2, 0, TAU); fillHair(); } }
         // the tapered nape and the hairline over the neck
         ctx.fillStyle = hc; ctx.beginPath(); ctx.moveTo(g * 12 - hw * 0.62, 70); ctx.quadraticCurveTo(g * 10 - 40, 150, g * 10, 140 + (st === 'buzz' ? -20 : 0)); ctx.quadraticCurveTo(g * 10 + 40, 150, g * 12 + hw * 0.62, 70); ctx.closePath(); ctx.fill();
     }
@@ -502,6 +504,7 @@ function s3cNoahSeated(ctx, C, t, Lt, ex, o = {}) {
     ctx.restore();
     if (!N) return null;
     if (o.desk !== false) { saDesk(ctx, C, S3C_NX, S3C_NZ); s3cNotebookFlat(ctx, C, S3C_NX, S3C_NBZ, o.nb || {}); }
+    if (o.before) o.before(ctx);
     if (!front) saChair(ctx, C, S3C_NX, S3C_NZS);
     const st = { H, ex: N.e }, A = { hp: N.hp, s: N.s }, h = 0.765, sides = [];
     for (const [k, sd] of [['L', 1], ['R', -1]]) { const a = o[k]; if (!a) continue;
@@ -699,3 +702,100 @@ shot(S3C.open, S3C.b20, (ctx, lt, t) => {
         s3cBackBust(x, hp[0], hp[1], s, P, { turn: 0.55 * call + 0.1, pitch: 0.05 + 0.15 * nod, lx: -1, t, breath: Math.sin(t * 1.5), shift: 0.3 * Math.sin(t * 0.9), rim: Lt.rim, rimK: 0.7 });
     });
 }, { post: { grade: SA_GRADE.real, vig: 0.75, grain: 0.06 } });
+
+// ================================================================ C9 · 33.043-33.913: his answer, in her hand, on the board
+// from the back of the room past his shoulder: Ms Hale writes Maya's answer under the sum, x = 5, a green tick, steps
+// back and turns to the class ("Correct!", a warm open hand toward Maya off screen right). The focus pulls back from the
+// board onto the back of his head as it drops to his notebook
+// where the nib is along a laid-out string at progress k (0..1 by stroke length): [u, v, lift]; between strokes the
+// pen travels lifted from the end of one to the start of the next
+function s3cInkPt(L, k) {
+    const upto = clamp(k, 0, 1) * L.len; let prev = null;
+    for (const st of L.strokes) {
+        const s0 = st.S[0];
+        if (upto < st.a) { if (!prev) return [s0[0], s0[1], 1]; const g = clamp((upto - (st.a - 0.25)) / 0.25); return [lerp(prev[0], s0[0], g), lerp(prev[1], s0[1], g), Math.sin(g * Math.PI)]; }
+        if (upto <= st.a + st.L) { const lim = upto - st.a; let acc = 0;
+            for (let i = 1; i < st.S.length; i++) { const a = st.S[i - 1], b = st.S[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (acc + d >= lim) { const f = d > 0 ? (lim - acc) / d : 0; return [lerp(a[0], b[0], f), lerp(a[1], b[1], f), 0]; } acc += d; }
+            return [st.S[st.S.length - 1][0], st.S[st.S.length - 1][1], 0]; }
+        prev = st.S[st.S.length - 1];
+    }
+    return prev ? [prev[0], prev[1], 0] : [0, 0, 0];
+}
+const S3C_W9 = { a0: 33.06, a1: 33.44, k0: 33.475, k1: 33.565, turn: 33.56 };
+function s3cAnsAt(t) { return { ans: clamp((t - S3C_W9.a0) / (S3C_W9.a1 - S3C_W9.a0)), tick: clamp((t - S3C_W9.k0) / (S3C_W9.k1 - S3C_W9.k0)) }; }
+// the marker's nib in the world at time t (on the answer, travelling to the tick, on the tick, then away)
+function s3cNibAt(t) {
+    const h = S3C_TH, Y1 = S3C_TY - 0.3, Xa = S3C_TX - 0.04, Xt = Xa - S3C_ANS.w * h - 0.12, z = S3C_WB.z + 0.003, A = s3cAnsAt(t);
+    const W = (X1, q) => [X1 - q[0] * h, Y1 - q[1] * h, z + 0.035 * q[2]];
+    if (t < S3C_W9.a1) return W(Xa, s3cInkPt(S3C_ANS, A.ans));
+    if (t < S3C_W9.k0) { const g = smooth(clamp((t - S3C_W9.a1) / (S3C_W9.k0 - S3C_W9.a1))), a = W(Xa, s3cInkPt(S3C_ANS, 1)), b = W(Xt, s3cInkPt(S3C_TICK, 0)); return [lerp(a[0], b[0], g), lerp(a[1], b[1], g) + 0.03 * Math.sin(g * Math.PI), z + 0.04 * Math.sin(g * Math.PI)]; }
+    return W(Xt, s3cInkPt(S3C_TICK, A.tick));
+}
+function s3cHaleWrite(x, C, t, Lt) {
+    // she stands at the board's near end (screen left of the sum) and writes away from herself with the screen-right
+    // hand; then a step back from the board and the turn to the class, the marker hand opening toward Maya
+    const tn = easeInOut(clamp((t - S3C_W9.turn) / 0.3), 2), lean = easeInOut(clamp((t - S3C_W9.a0) / 0.5), 2), X = lerp(lerp(0.8, 0.73, lean), 0.86, tn), Z = lerp(0.45, 0.6, tn), open = easeOut(clamp((t - 33.63) / 0.26), 2);
+    const talk = (t > 33.6 && t < 33.84) ? Math.max(0, Math.sin((t - 33.6) / 0.24 * Math.PI * 2)) : 0, nod = Math.max(0, Math.sin(clamp((t - 33.78) / 0.3) * Math.PI));
+    const ex = { smile: lerp(0.15, 0.5, tn), cheek: 0.3 * tn, browUp: lerp(0.12, 0.36, tn) - 0.08 * talk, browIn: lerp(0.15, 0, tn), talk: 0.7 * talk, jaw: 0.22 * talk, lookX: lerp(-0.9, -0.3, easeOut(clamp((t - S3C_W9.turn + 0.04) / 0.12), 2)), lookY: lerp(0.1, 0.05, tn),
+        blink: saBlink(t, [33.58]), roll: lerp(0.03, -0.05, tn), pitch: 0.06 * nod, breath: Math.sin(t * 1.4) * 0.5, still: true };
+    const hd = s3cHdFor(C, X, Z, lerp(0.7, 0.12, tn)), nib = saP(C, ...s3cNibAt(t)), drop = easeInOut(clamp((t - S3C_W9.turn - 0.02) / 0.26), 2);
+    return s3cFigAt(x, C, X, Z, hd, S3C_TEACH, ex, Lt, t, { fo: { weight: lerp(-0.45, 0.25, tn) + 0.03 * Math.sin(t * 0.9), legs: { L: { th: lerp(0.06, -0.02, tn), kn: lerp(0.12, 0.03, tn), fd: -0.3 }, R: { th: lerp(-0.05, 0.05, tn), kn: lerp(0.02, 0.14, tn), fd: 0.45 } } },
+        armsFn: (hp, s, e) => {
+            const sw = 8 * Math.sin(t * 1.3);
+            // the marker hand (screen right): the wrist below and behind the nib, the fingers up to the board; then
+            // down and out toward the class, the marker loose in the fingers
+            const wR = [lerp(nib[0] - 95 * s, hp[0] + 420 * s, drop), lerp(nib[1] + 150 * s, hp[1] + 780 * s - sw * s, drop)];
+            const elR = [lerp(lerp(hp[0] + 250 * s, wR[0], 0.45) - 30 * s, hp[0] + 360 * s, drop), lerp(Math.max(lerp(hp[1] + 380 * s, wR[1], 0.5), hp[1] + 420 * s) + 210 * s, hp[1] + 900 * s, drop)];
+            const wL = [hp[0] - 240 * s, hp[1] + 1005 * s + sw * s * 0.5];
+            return { R: { w: wR, elbow: elR, hand: { pose: 'pinch', roll: lerp(0.4, 1.9, drop), pitch: lerp(0.2, 0.5, drop) }, handRot: lerp(0.85, 0.9, drop) },
+                     L: { w: wL, elbow: [hp[0] - 330 * s, hp[1] + 740 * s], hand: { pose: 'relaxed', roll: 1.3, pitch: 0 }, handRot: -0.1 } }; },
+        after: (hp, s, e, out) => { const R = out.R; if (!(R && R.hand && R.hand.tips)) return; const a = R.hand.tips[0], b = R.hand.thumbTip || a, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+            if (drop < 0.5) { const d = [nib[0] - m[0], nib[1] - m[1]], len = clamp(Math.hypot(d[0], d[1]) / 0.45, 70 * s, 175 * s); s3cMarker(x, m[0], m[1], Math.atan2(d[1], d[0]), len, 22 * s); }
+            else { const d = [m[0] - R.wr[0], m[1] - R.wr[1]]; s3cMarker(x, m[0], m[1], Math.atan2(d[1], d[0]) + 0.9, 120 * s, 22 * s); } } });
+}
+// Noah from behind, at his desk (the class's back-view drawing with his hair, his hoodie)
+const S3C_NBK = { X: S3C_NX, Zd: S3C_NZ, P: SA_NOAH, seed: 317, r: 3, c: 2, desk: 1, lean: 0.03, slouch: 0.45, v2: { act: 'write' } };
+function s3cDof(ctx, key, b, fn) { if (b < 0.5) fn(ctx); else saBlurLayer(ctx, key, b, fn); }
+function s3cCam9(t) { const u = easeInOut(clamp((t - S3C.b20) / 0.87), 2), d = saDrift(t, 0.003, 17); return s3cLook([0.85 + d.x, 1.36 + d.y, 7.2 - 0.06 * u], [0.15, 1.36, 0], 2750 + 160 * u, { cy: 720 }); }
+shot(S3C.b20, 33.9131, (ctx, lt, t) => {
+    const C = s3cCam9(t), Lt = LT_SA_SCHOOL, A = s3cAnsAt(t), rack = easeInOut(clamp((t - 33.66) / 0.22), 2), down = easeInOut(clamp((t - 33.62) / 0.26), 2);
+    const zB = saToCam(C, 0.1, 1.4, 0.02)[2], zN = saToCam(C, S3C_NX, 1.15, S3C_NZS)[2], fz = 1 / lerp(1 / zB, 1 / zN, rack);
+    const blurAt = z => clamp(C.f * Math.abs(1 / fz - 1 / z) * 0.011, 0, 16);
+    s3cRoomFront(ctx, C, t, { sun: 1, ans: A.ans, tick: A.tick, bgBlur: blurAt(zB), inShell: x => { saTeacherDesk(x, C, t); s3cHaleWrite(x, C, t, Lt); } }, x => {
+        s3cBackClass(x, C, t, Lt, { only: S => !S.empty, blur: S => blurAt(saToCam(C, S.X, 1.1, S.Zd + 0.42)[2]), lx: -1 });
+        s3cDof(x, 's3cNb', blurAt(zN), y => s3cBackStudent(y, C, S3C_NBK, t, Lt, { lx: -1, turn: () => -0.12 + 0.06 * down, pitch: () => lerp(0.12, 0.5, down) }));
+    });
+}, { post: { grade: SA_GRADE.real, vig: 0.8, grain: 0.062 } });
+
+// ================================================================ C10 · 33.913-34.783: he closes the notebook
+// low across his desk from the front (his face above, the notebook below): x = 5 circled; he puts the pen down, takes
+// the page's edge and, on the gated stutter, slaps the notebook shut; the cover bounces on the stutter, his flat hand
+// holds it down; a breath out, the eyes stay down
+const S3C_FL = { lift: 34.2, slam: 34.338, shut: 34.39 };
+function s3cFlipAt(t) {
+    if (t < S3C_FL.lift) return 0;
+    if (t < S3C_FL.slam) return 0.34 * Math.PI * easeInOut(clamp((t - S3C_FL.lift) / (S3C_FL.slam - S3C_FL.lift)), 2);
+    if (t < S3C_FL.shut) return lerp(0.34 * Math.PI, Math.PI, easeIn(clamp((t - S3C_FL.slam) / (S3C_FL.shut - S3C_FL.slam)), 2));
+    const u = t - S3C_FL.shut; return Math.PI - 0.09 * Math.abs(Math.sin(u / BM.s16 * Math.PI)) * Math.exp(-u / 0.12);
+}
+// a point on the right half of the notebook (u across from the spine, v down the page) folded by fl (as s3cNotebookFlat)
+function s3cPageW(u, v, fl, e = 0) { const a = 0.06, ca = Math.cos(a), sa = Math.sin(a), uc = u * Math.cos(fl), up = u * Math.sin(fl); return [S3C_NX - uc * ca + v * sa, 0.746 + up + e, S3C_NBZ + uc * sa + v * ca]; }
+function s3cCam10(t) { const sl = easeOut(clamp((t - S3C_FL.shut) / 0.05), 2) * (1 - easeInOut(clamp((t - S3C_FL.shut - 0.05) / 0.35), 2)), u = clamp((t - S3C.b20 - 0.87) / 0.87), d = saDrift(t, 0.003, 23);
+    return s3cLook([0.6 + d.x, 0.9 + d.y + 0.003 * sl, 4.6], [0.64, 0.98 - 0.004 * sl, 5.8], 1600 * (1 + 0.025 * u + 0.03 * sl), { cy: 760, roll: 0.006 * sl }); }
+shot(33.9131, S3C.end, (ctx, lt, t) => {
+    const C = s3cCam10(t), Lt = LT_SA_SCHOOL, fl = s3cFlipAt(t), hw = 0.21, X = S3C_NX, h = 0.765;
+    const reach = easeInOut(clamp((t - 34.1) / 0.1), 2), press = easeOut(clamp((t - S3C_FL.shut) / 0.08), 2), sigh = smooth(clamp((t - 34.44) / 0.3));
+    ctx.fillStyle = '#c8c0b0'; ctx.fillRect(0, 0, W, H);
+    saBlurLayer(ctx, 's3cBg', 6, x => { saClassShell(x, C, t, { sun: 1 }); sa2RoomLight(x, C, t, 1); });
+    // the right wrist (the pen still in the fingers): on the circle, to the page's free edge, riding it up and over,
+    // then down on the closed cover; the left hand holds the notebook's near corner
+    const W0 = [X - 0.1, 0.77, S3C_NBZ + 0.07], edge = s3cPageW(hw * 0.94, 0.07, fl), We = [edge[0] + 0.01, edge[1] + 0.022, edge[2] + 0.075];
+    const cv = s3cPageW(hw * 0.55, 0.06, Math.PI), Wc = [cv[0] - 0.01, 0.778, cv[2] + 0.08];
+    let wR = svM(W0, We, reach); if (t >= S3C_FL.shut) wR = svM(We, Wc, press);
+    const ex = s3cNoahEx(t, { gaze: [[0, 0.05, 1.1], [34.06, -0.25, 1.15], [34.2, 0.15, 1.05], [34.5, 0.3, 1.2]], blinks: [33.98, S3C_FL.shut - 0.02], ex: { open: 0.68 - 0.06 * sigh, pitch: 0.3 + 0.06 * sigh, browIn: 0.6, browUp: 0.38 - 0.1 * sigh, fearBrow: 0.2, press: 0.45 + 0.15 * press - 0.2 * sigh, shoulders: 0.35 - 0.2 * sigh, jaw: 0.05 * sigh, squint: 0.1 + 0.05 * press } });
+    s3cNoahSeated(ctx, C, t, Lt, ex, {
+        nb: { circle: 1, circle2: 1, flip: fl },
+        R: { w: wR, pose: 'hold', roll: 0.5, pitch: lerp(0.6, 0.85, reach), pen: 1, lift: Math.max(0.004, wR[1] - 0.766) + 0.002 * saTremor(t, 1, 3).y },
+        L: { w: [X + 0.2, h, S3C_NBZ + 0.24], pose: 'relaxed', roll: -0.15, pitch: 1.0 } });
+    sa2Falloff(ctx, C, 1);
+}, { post: (lt, t) => ({ grade: saGradeMix(0.25), vig: 0.9, grain: 0.066 }) });
