@@ -17,6 +17,14 @@ hanger and flings it; shot 6's outfits are rust shirt, cream tee, mustard cardig
 in shot 11 are Zoe (dark curls, mustard cardigan) and Lily (auburn ponytail, lilac top, phone in hand — the
 plant for the reality cut).
 
+**V2 (`film_v2/`, after the 2026-12-20 review):** same cuts, music and captions; rebuilt animation. As built: shot 1
+is a 3D hand on the lever (hesitation, re-grip on 0.330, press on 0.653); shot 2 shows a busy class (writing,
+talking, a phone, a page turned) turning in groups on the loop notes, with lens compression and a heartbeat
+(2.174–4.783, loudest alone in the STOP at 3.06); shot 5's shirt is simulated cloth thrown onto a heap; shots 6–9
+add per-outfit clothing adjustments and planned facial acting; the hallway splits into 10 (walk), 11a (over Lily's
+shoulder: they laugh at a cat clip on her phone), 11b (the laugh, Lily's accidental glance at 13.745), 12 (his
+face) and 13 (14.348–15.0: the strap grip tightening, the gaze dropping). See `film_v2/README.md`.
+
 | # | Time (s) | Frames | Bar.beat | Music | Picture | Text |
 |---|---|---|---|---|---|---|
 | 1 | 0.000–0.870 | 0–52 | 1.1–1.3 | the loop from sample 0, kicks | **ECU, his hand on the classroom door lever** (blue hoodie cuff, bitten nails). The fingers tighten on the kicks, the thumb rubs the lever, a breath; the lever goes down on the loop's G♭ (0.65) | narration "Ever feel like…" (0.10) |
