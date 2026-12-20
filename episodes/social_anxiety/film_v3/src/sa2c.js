@@ -315,6 +315,15 @@ const SA2C_HANG = { f: [0.3, 0.35, 0.4, 0.46], sp: 0.035, th: { abd: 0.26, opp: 
 function sa2cHandFn(S, Lt, o = {}) {
     return (c, A) => cvHand2(c, A.wx + A.fwdx * 6 * (o.s ?? 1), A.wy + A.fwdy * 6 * (o.s ?? 1), o.s ?? 1, o.rot ?? (Math.atan2(A.fwdx, -A.fwdy) + (o.bend || 0)), o.side ?? 1, S, Lt, Object.assign({ size: 1 }, o));
 }
+// V3: a giggle hand (fingers loosely curled and together, the thumb tucked) and a placer: the wrist position that puts
+// the hand's chosen point ('knuckles' | 'tips' | 'palm' | 'pinch') on a target, for a hand drawn with rot/side/o
+const S3B_CURL = { f: [0.16, 0.18, 0.22, 0.28], sp: 0.0, th: { abd: 0.25, opp: 0.3, flex: 0.3 } };
+function s3bHandPlace(target, at, s, rot, side, S, Lt, ho) {
+    const sc = pooled('s3bHandScr', 8, 8).getContext('2d'), h = cvHand2(sc, 0, 0, s, rot, side, S, Lt, ho);
+    const g = at === 'palm' ? h.palm : at === 'knuckles' ? sbAvg3(h.knuckles) : at === 'tips' ? sbAvg3(h.tips) : h.pinch;
+    return [target[0] - g[0], target[1] - g[1]];
+}
+const sbAvg3 = a => [a.reduce((q, p) => q + p[0], 0) / a.length, a.reduce((q, p) => q + p[1], 0) / a.length];
 // ---------------------------------------------------------------- the walk (stateless): Noah walks toward -z down the
 // corridor, a step on every kick from 12.174; he has just passed the girls at the lockers (they are behind him)
 const SA2C_T0 = 12.1739, SA2C_NX = 0.22, SA2C_GZ = 7.55;   // the girls stand at the left lockers around z = 7.15
@@ -351,11 +360,20 @@ function sa2cBackPeople(t) {
     return L;
 }
 // one person of a station list (as V1's saCorPerson, with this sequence's clock for the walkers)
+// V3: everyone standing has their own idle (s3bIdle): a slow weight shift from foot to foot with the hip following,
+// a small turn of the chest, a head that tips and settles, each on its own seeded clock (never in sync)
+function s3bIdle(seed, t, k = 1) {
+    const r = rngFrom(seed * 53 + 11), per = 3.2 + r() * 2.6, ph = r() * TAU, w = Math.sin(TAU * t / per + ph), sh = smooth(clamp(0.5 + 0.9 * w));
+    return { weight: k * (lerp(-0.45, 0.45, sh)), hipX: k * 10 * (sh - 0.5), bodyYaw: k * 0.05 * Math.sin(t * (0.7 + 0.4 * r()) + ph * 2), roll: k * 0.025 * Math.sin(t * (0.9 + 0.5 * r()) + ph), pitch: k * 0.03 * Math.sin(t * (1.1 + 0.6 * r()) + ph * 3) };
+}
 function sa2cPerson(ctx, C, p, t, Lt) {
     const life = Object.assign(saLife(p.P.seed, t, p.life), p.lookX !== undefined ? { lookX: p.lookX } : {}, p.life2 ? saLife(p.P.seed, t, p.life2) : {});
     const o = { armsFn: p.arms, pack: p.pack };
+    if (!p.walk && p.idle !== false) { const I = s3bIdle(p.P.seed, t, p.idleK ?? 1); o.fo = { weight: I.weight, hipX: I.hipX, legs: { L: { th: 0.02, kn: 0.04 + 0.14 * Math.max(0, I.weight), fd: -0.35, fa: 0.1 * Math.max(0, I.weight) }, R: { th: -0.04, kn: 0.04 + 0.14 * Math.max(0, -I.weight), fd: 0.4, fa: 0.1 * Math.max(0, -I.weight) } } }; life.bodyYaw = (life.bodyYaw || 0) + I.bodyYaw; life.roll = (life.roll || 0) + I.roll; life.pitch = (life.pitch || 0) + I.pitch; }
+    if (p.ex) Object.assign(life, p.ex(t, life));
+    if (p.headK !== undefined) o.headK = typeof p.headK === 'function' ? p.headK(t) : p.headK;
     if (p.walk) { const Wl = saWalkLegs(t, p.walk.t0), b = Wl.bob; o.fo = { legs: Wl.legs, weight: Wl.weight, hipX: 0 }; life.breath = 0.3 * b;
-        const k = Math.floor((t - p.walk.t0) / BM.beat), tc = p.walk.t0 + k * BM.beat, zc = p.walk.z0 + p.walk.dir * p.walk.v * (tc - SA2C_T0) + p.walk.dir * 0.32;
+        const k = Math.floor((t - p.walk.t0) / BM.beat), tc = p.walk.t0 + k * BM.beat, zc = p.walk.z0 + p.walk.dir * p.walk.v * (tc - (p.walk.ref ?? SA2C_T0)) + p.walk.dir * 0.32;
         const fb = saP(C, p.X, 0, p.Z), fc = saP(C, p.X, 0, zc); o.anchor = [fb[0], fc[1]]; o.eyeY = (p.P.female ? 1.53 : 1.6) + 0.02 * b; }
     if (p.phone) o.after = (hp, s) => saPhoneAt(ctx, hp[0], hp[1] + 690 * s, s, 0, p.phone);
     return saFigAt(ctx, C, p.X, p.Z, p.hd, p.P, life, Lt, t, o);
@@ -373,22 +391,26 @@ function sa2cPeople(ctx, C, list, t, Lt) {
 // 13.9-15 the laugh decays into giggles, Lily back to the screen, Zoe wiping an eye.
 const SA2C_STUT = 13.4783, SA2C_32 = BM.s16 / 2;
 function sa2cLaughEnv(t, who) {
-    const off = who === 'lily' ? SA2C_32 : 0, syl = [];
-    for (let k = 0; k < 14; k++) syl.push(SA2C_STUT + off + k * BM.s16 * (k < 8 ? 1 : 1.25 + 0.1 * (k - 8)));
-    let kick = 0; for (const s0 of syl) { const u = t - s0; if (u > -0.02 && u < 0.3) kick = Math.max(kick, u < 0 ? (u + 0.02) / 0.02 : Math.exp(-u / 0.075)); }
+    // V3 (the brief: "more natural and less exaggerated"): the burst is a few shaking breaths, not a machine-gun "ha";
+    // the syllables thin out and drift off the grid (each girl on her own clock), the strength settles into giggles
+    const off = who === 'lily' ? SA2C_32 : 0, syl = [], sp = who === 'lily' ? [0, 1, 2, 3.4, 5, 7, 9.6, 12.5] : [0, 1, 2.2, 3.5, 5.2, 7.4, 10, 13.2];
+    for (const k of sp) syl.push(SA2C_STUT + off + k * BM.s16);
+    let kick = 0; for (let i = 0; i < syl.length; i++) { const u = t - syl[i], g = 1 - 0.07 * i; if (u > -0.02 && u < 0.3) kick = Math.max(kick, g * (u < 0 ? (u + 0.02) / 0.02 : Math.exp(-u / 0.085))); }
     const pre = who === 'zoe' ? clamp((t - 13.2) / 0.25) : clamp((t - 13.28) / 0.22);          // cracking up before the burst
-    const burst = easeOut(clamp((t - (SA2C_STUT + off)) / 0.05), 2);
-    const decay = 1 - 0.55 * clamp((t - 13.95) / 0.9);
-    const v = clamp(Math.max(0.35 * pre, burst * decay));                                          // the laugh's strength
+    const burst = easeOut(clamp((t - (SA2C_STUT + off)) / 0.06), 2);
+    const decay = 1 - 0.5 * clamp((t - 13.85) / 0.9);
+    const v = clamp(Math.max(0.35 * pre, 0.85 * burst * decay));                                   // the laugh's strength
     return { v, kick: kick * burst * decay, pre };
 }
 function sa2cGirlEx(t, who, o = {}) {
     const P = who === 'zoe' ? SA2C_ZOE : SA2C_LILY, L = sa2cLaughEnv(t, who), v = L.v, kk = L.kick, side = who === 'zoe' ? 1 : -1;
     const e = saLife(P.seed, t, {});
     const giggle = t < 13.2 ? clamp((t - 12.75) / 0.3) * 0.3 * (0.5 + 0.5 * Math.sin((t - 12.75) * 19 + side)) : 0;   // a first giggle at the clip's set-up
-    Object.assign(e, { smile: clamp(0.3 + 0.7 * v + giggle), cheek: clamp(0.2 + 0.8 * v), squint: clamp(0.15 + 0.55 * v), jaw: clamp(0.08 * giggle + v * (0.45 + 0.35 * kk)), shut: 0, lg: clamp(v * 1.2 + giggle),
-        eyeSm: clamp(v * (0.55 + 0.35 * kk)), browUp: 0.15 + 0.25 * v, browIn: 0.05, talk: 0, shoulders: clamp(0.15 * v + 0.55 * kk),
-        pitch: (o.pitch0 ?? 0.45) * (1 - v) - 0.16 * v * (0.6 + 0.4 * kk) + 0.05 * kk, roll: side * 0.05 * v + 0.012 * side * kk, lookY: (o.lookY0 ?? 0.85) * (1 - 0.4 * v), lookX: o.lookX0 ?? 0, blink: 0 });
+    // a real laugh at a phone: the smile and the cheeks do the work, the mouth opens only a little on each breath,
+    // the head stays down toward the screen (their attention is the clip and each other)
+    Object.assign(e, { smile: clamp(0.3 + 0.62 * v + giggle), cheek: clamp(0.2 + 0.6 * v), squint: clamp(0.12 + 0.42 * v), jaw: clamp(0.06 * giggle + v * (0.13 + 0.14 * kk)), shut: 0, lg: clamp(v * 0.85 + giggle),
+        eyeSm: clamp(v * (0.42 + 0.2 * kk)), browUp: 0.12 + 0.16 * v, browIn: 0.05, talk: 0, shoulders: clamp(0.1 * v + 0.32 * kk),
+        pitch: (o.pitch0 ?? 0.45) * (1 - 0.45 * v) - 0.05 * v + 0.035 * kk, roll: side * 0.04 * v + 0.01 * side * kk, lookY: (o.lookY0 ?? 0.85) * (1 - 0.15 * v), lookX: o.lookX0 ?? 0, blink: 0 });
     if (t > 13.62 && t < 13.68) e.blink = Math.sin((t - 13.62) / 0.06 * Math.PI) * 0.6;
     return e;
 }
@@ -487,7 +509,10 @@ function sa2cNoahWalk(ctx, C, t, ex, Lt, o = {}) {
 // the girls as figures (background in 10 and 12): Lily holds the phone low, Zoe leans in to see it
 function sa2cGirlsFig(ctx, C, t, Lt) {
     const lilyEx = sa2cGirlEx(t, 'lily'), zoeEx = sa2cGirlEx(t, 'zoe');
-    if (t > 13.72 && t < 14.4) { const k = easeOut(clamp((t - 13.74) / 0.06), 2) * (1 - clamp((t - 14.25) / 0.1)); lilyEx.lookX = lerp(lilyEx.lookX, -0.5, k); lilyEx.lookY = lerp(lilyEx.lookY, -0.05, k); lilyEx.pitch = lerp(lilyEx.pitch, 0, k * 0.6); }
+    // V3: they look up at each other mid-laugh (13.70-14.05), then back to the screen; never toward the corridor
+    { const k = easeOut(clamp((t - 13.70) / 0.08), 2) * (1 - easeInOut(clamp((t - 14.02) / 0.16), 2));
+      lilyEx.lookX = lerp(lilyEx.lookX, 0.75, k); lilyEx.lookY = lerp(lilyEx.lookY, 0.05, k); lilyEx.yaw = (lilyEx.yaw || 0) + 0.22 * k; lilyEx.pitch = lerp(lilyEx.pitch, 0.08, k * 0.7);
+      zoeEx.lookX = lerp(zoeEx.lookX, -0.7, k); zoeEx.lookY = lerp(zoeEx.lookY, 0.05, k); zoeEx.yaw = (zoeEx.yaw || 0) - 0.2 * k; zoeEx.pitch = lerp(zoeEx.pitch, 0.1, k * 0.7); }
     const list = [
         { P: SA2C_LILY, X: -0.85, Z: SA2C_GZ - 0.2, draw: (c, CC, tt, L) => saFigAt(c, CC, -0.85, SA2C_GZ - 0.2, 2.5, SA2C_LILY, lilyEx, L, tt, { armsFn: SA_ARMS.phone(), after: (hp, s) => saPhoneAt(c, hp[0], hp[1] + 690 * s, s, 0.05, '#bfe3c8') }) },
         { P: SA2C_ZOE, X: -0.55, Z: SA2C_GZ + 0.25, draw: (c, CC, tt, L) => saFigAt(c, CC, -0.55, SA2C_GZ + 0.25, 2.9, SA2C_ZOE, zoeEx, L, tt, { armsFn: (hp, s) => ({ L: { w: [hp[0] - 120 * s, hp[1] + 800 * s], elbow: [hp[0] - 300 * s, hp[1] + 860 * s], hand: { pose: 'point', roll: 0.6 }, handRot: 1.2 }, R: { w: [hp[0] + 150 * s, hp[1] + 1020 * s], elbow: [hp[0] + 320 * s, hp[1] + 760 * s], noHand: true } }) }) } ];
@@ -793,10 +818,10 @@ shot(13.4783, 13.913, (ctx, lt, t) => {
     ctx.save(); ctx.translate(W / 2, 760); ctx.scale(pun, pun); ctx.translate(-W / 2, -760);   // a slow push in
     const LL = sa2cLaughEnv(t, 'lily'), LZ = sa2cLaughEnv(t, 'zoe');
     // Lily: 3/4 toward Zoe and the phone, then the glance
-    const le = sa2cGirlEx(t, 'lily', { pitch0: 0.2, lookY0: 0.6, lookX0: 0.35 });
-    const g = easeOut(clamp((t - 13.745) / 0.05), 2);
-    le.yaw = lerp(0.3, 0.16, g); le.lookX = lerp(le.lookX, -0.8, g); le.lookY = lerp(le.lookY, -0.08, g); le.pitch = lerp(le.pitch, le.pitch * 0.4, g);
-    if (g > 0.5) le.blink = 0; le.browUp = (le.browUp || 0) + 0.15 * g; le.squint *= 1 - 0.55 * g; le.eyeSm *= 1 - 0.7 * g; le.cheek *= 1 - 0.25 * g;
+    const le = sa2cGirlEx(t, 'lily', { pitch0: 0.3, lookY0: 0.95, lookX0: 0.3 });
+    // V3: 13.70 they look up at each other, still laughing (the clip shared), then back down to the screen (13.86)
+    const g = easeOut(clamp((t - 13.70) / 0.07), 2) * (1 - easeInOut(clamp((t - 13.86) / 0.12), 2));
+    le.yaw = lerp(0.3, 0.44, g); le.lookX = lerp(le.lookX, 0.95, g); le.lookY = lerp(le.lookY, 0.1, g); le.pitch = lerp(le.pitch, 0.05, g); le.roll = (le.roll || 0) + 0.05 * g;
     const ls = 0.78, lx = 290 + LL.kick * 5, ly = 720 - LL.kick * 14 - 14 * LL.v;
     // the phone at her chest, tilted up toward their faces; it shakes with her
     const ph = [lx + 128 + LL.kick * 2, ly + 545 + LL.kick * 16], pr = 0.26 + 0.03 * LL.kick, pss = 0.95;
@@ -806,17 +831,22 @@ shot(13.4783, 13.913, (ctx, lt, t) => {
     sa2cBackGrip(ctx, ph[0], ph[1], pss, pr, -1, SA2C_LILY.skin, Lt, { sq: 0.2 + 0.2 * LL.kick });
     sa2cBackGrip(ctx, ph[0], ph[1], pss, pr, 1, SA2C_LILY.skin, Lt, { sq: 0.2 + 0.2 * LL.kick, dy: 14 });
     saLightPool(ctx, lx + 40, ly + 140, 200, 160, '#e8f0ff', 0.1);   // the screen's glow under her chin
-    // Zoe: folds toward the phone, her left hand flat on her chest
-    const ze = sa2cGirlEx(t, 'zoe', { pitch0: 0.2, lookY0: 0.55, lookX0: -0.35 });
-    const fold = easeInOut(clamp((t - 13.66) / 0.2), 2);
-    ze.yaw = -0.3; ze.pitch = (ze.pitch || 0) + 0.22 * fold; ze.lookY = lerp(ze.lookY, 0.35, fold);
-    const zs = 0.82, zx = 820 - 22 * fold + LZ.kick * 4, zy = 655 + 36 * fold - LZ.kick * 15 - 8 * LZ.v * (1 - fold);
-    const hk = easeOut(clamp((t - 13.5) / 0.1), 2), hb = LZ.kick * 16;
-    // her left hand goes flat to her chest (laughing too hard), the right hangs
-    const chest = [zx + 150 * zs, zy + 800 * zs + hb];
-    hvFace(ctx, zx, zy, zs, SA2C_ZOE, ze, Lt, t, { arms: {
-        L: { handFn: sa2cHandFn(SA2C_ZOE.skin, Lt, { pose: SA2C_HANG, roll: 1.45, size: 1, bend: -0.08 }) },
-        R: { w: [lerp(zx + 330 * zs, chest[0], hk), lerp(zy + 1000 * zs, chest[1], hk)], elbow: [zx + 340 * zs, zy + 960 * zs], handFn: sa2cHandFn(SA2C_ZOE.skin, Lt, { poseA: SA2C_HANG, poseB: SA2C_FLAT, k: hk, fan: 0, roll: lerp(1.3, 0.1, hk), pitch: 0.2 * hk, side: -1, rot: lerp(Math.PI, -1.2, hk), size: 0.96 }) } } });
+    // Zoe: her left hand comes up to her mouth (fingers together, the back of the hand to us) as the laugh breaks,
+    // she bends a little toward the phone; 13.70 she looks across at Lily, back to the screen at 13.86
+    const ze = sa2cGirlEx(t, 'zoe', { pitch0: 0.24, lookY0: 0.7, lookX0: -0.4 });
+    const fold = easeInOut(clamp((t - 13.6) / 0.2), 2) * 0.5, gz = easeOut(clamp((t - 13.715) / 0.07), 2) * (1 - easeInOut(clamp((t - 13.87) / 0.12), 2));
+    ze.yaw = lerp(-0.3, -0.4, gz); ze.pitch = (ze.pitch || 0) + 0.18 * fold - 0.12 * gz; ze.lookY = lerp(lerp(ze.lookY, 0.45, fold), 0.12, gz); ze.lookX = lerp(ze.lookX, -0.9, gz); ze.roll = (ze.roll || 0) - 0.04 * gz;
+    const zs = 0.82, zx = 820 - 22 * fold + LZ.kick * 3, zy = 655 + 36 * fold - LZ.kick * 10 - 6 * LZ.v * (1 - fold);
+    const hk = easeOut(clamp((t - 13.478) / 0.1), 2), hb = LZ.kick * 8;   // the hand was already up from pointing at the clip
+    hvFace(ctx, zx, zy, zs, SA2C_ZOE, ze, Lt, t, { arms: { L: { handFn: sa2cHandFn(SA2C_ZOE.skin, Lt, { pose: SA2C_HANG, roll: 1.45, size: 1, bend: -0.08 }) }, R: false } });
+    // the arm drawn after the face (the hand is in front of her mouth): socket -> elbow by her ribs -> the wrist under
+    // the chin; the curled fingers' backs at her lips
+    { const fxz = k => clamp(ze.yaw, -0.5, 0.5) * k * 3.0, mouth = [zx + (fxz(46) + 30) * zs, zy + 150 * zs + hb * 0.4];
+      const rest = [zx + 190 * zs, zy + 560 * zs], rot = lerp(-0.7, -1.22, hk), ho = { poseA: 'relaxed', poseB: S3B_CURL, k: hk, roll: lerp(0.5, 0.08, hk), pitch: 0.1 * hk, size: 0.86 };
+      const at = s3bHandPlace(mouth, 'palm', zs * 1.0, rot, -1, SA2C_ZOE.skin, Lt, ho), wr = [lerp(rest[0], at[0], hk), lerp(rest[1], at[1], hk)];
+      const sk = cv2Socket(zx, zy, zs, SA2C_ZOE, ze, {}, 1), el = [lerp(zx + 250 * zs, zx + 215 * zs, hk), lerp(zy + 860 * zs, zy + 800 * zs, hk)];
+      cvArm2(ctx, sk[0], sk[1], wr[0], wr[1], zs, 1, SA2C_ZOE, Lt, { sleeve: 'knit', col: SA2C_ZOE.knit, elbow: el, handFn: (c, A) => cvHand2(c, A.wx + A.fwdx * 6 * zs, A.wy + A.fwdy * 6 * zs, zs, rot, -1, SA2C_ZOE.skin, Lt, ho) });
+      cv2Caps(ctx, zx, zy, zs, SA2C_ZOE, ze, Lt, t, {}, [1]); }
     ctx.restore();
     saKeyWash(ctx, 0.15, 0.3, '#ffe8c8', '#1c2030');
 }, { post: { grade: SA_GRADE.school, vig: 0.95, grain: 0.06 } });
