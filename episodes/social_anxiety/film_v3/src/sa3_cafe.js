@@ -1095,7 +1095,8 @@ const S3D_GIRLS = (() => {
         const reach = (t0, t1, grab, path) => { if (t < t0 || t > t1 + 0.16) return false; const a = clamp((t - t0) / (grab - t0)); k = t < grab ? easeInOut(a, 2) : t < t1 ? 1 : 1 - easeInOut(clamp((t - t1) / 0.16), 2);
             const H = t < grab ? path(grab) : path(Math.min(t, t1)); w = s3dM(rest, s3dA(H, [0, 0.075, 0]), k); pose = t < grab - 0.05 ? 'relaxed' : 'hold'; roll = lerp(-0.15, -0.6, k); pitch = lerp(1.05, 0.5, k); hr = k > 0.4 ? Math.PI * 0.94 : null; lean(k * (H[0] > 1.15 ? 1 : 0.4)); return true; };
         reach(41.95, T.lift, T.grab, tt => s3dBagState(tt).top) || reach(44.2, T.back1, T.back0, tt => s3dBagState(tt).top);
-        if (w) B.arms = [{ hand: 'R', w, e: at(0.44, -0.06, h + 0.08 + 0.08 * k), pose, roll, pitch, handRot: hr ?? undefined }, { hand: 'L', w: at(-0.14, 0.05, h + 0.022), e: at(-0.23, -0.2, h + 0.03), pose: 'flat', roll: -0.15, pitch: 1.05 }];
+        // (integration) the elbow follows the reach (between shoulder and hand, hanging low), never cocked above the hand
+        if (w) B.arms = [{ hand: 'R', w, e: s3dM(at(0.44, -0.06, h + 0.08 + 0.08 * k), s3dA(s3dM(at(0.19, -0.04, h + 0.42), w, 0.5), [0, -0.13, 0]), k), pose, roll, pitch, handRot: hr ?? undefined }, { hand: 'L', w: at(-0.14, 0.05, h + 0.022), e: at(-0.23, -0.2, h + 0.03), pose: 'flat', roll: -0.15, pitch: 1.05 }];
     };
     return { priya, zoe, lily, marcus, all: [priya, zoe, lily, marcus] };
 })();
@@ -1303,7 +1304,7 @@ const s3dStareFn = t => d => s3dStareK(t, d.st0 || (38.52 + ((d.seed * 7919) % 2
 const s3dFreezeFn = d => (d.st0 || 38.6) - 0.02;
 shot(S3D_CUT.d3, S3D_CUT.d3b, (ctx, lt, t, dur) => {
     s3dSetDusk(t); const k = easeInOut(clamp(lt / dur), 1.3), step = Math.abs(Math.sin(lt / BM.beat * Math.PI)) * 0.012;
-    const C = s3dCamAt(s3dLerpCam({ pos: [0.45, 1.62, 8.48], yaw: 0.0, pitch: -0.16, f: 960, cy: 640 }, { pos: [0.44, 1.6, 8.78], yaw: 0.0, pitch: -0.15, f: 1010, cy: 640 }, k), t, 3, 5);
+    const C = s3dCamAt(s3dLerpCam({ pos: [0.45, 1.62, 8.48], yaw: 0.0, pitch: -0.16, f: 1400, cy: 780 }, { pos: [0.44, 1.6, 8.78], yaw: 0.0, pitch: -0.15, f: 1315, cy: 700 }, k), t, 3, 5);   // (integration) tighter: the empty under-table band left the frame
     C.pos[1] -= step; const stare = s3dStareFn(t);
     s3dScene(ctx, C, t, LT_S3D_ANX, { tables: s3dGirlsT({ stare, freeze: s3dFreezeFn }), stare, freeze: s3dFreezeFn, walkers: [], dof: { far: [4.4, 3] } });
     saTunnel(ctx, 0.25 + 0.35 * k, { r: 560, blur: 9 });
@@ -1330,7 +1331,7 @@ shot(S3D_CUT.d4, S3D_CUT.d5, (ctx, lt, t, dur) => {
     s3dSetDusk(t); const k = easeInOut(clamp(lt / dur), 1.4);
     const C = s3dCamAt(s3dLerpCam({ pos: [0.5, 1.75, 12.0], yaw: 2.871, pitch: -0.087, f: 1880, cy: 800 }, { pos: [0.52, 1.74, 11.85], yaw: 2.868, pitch: -0.085, f: 1960, cy: 800 }, k), t, 2, 4);
     const Lt = LT_S3D_B; let nd = 0; { const v = saToCam(C, ...s3dNoahHead(t)); nd = v[2]; }
-    s3dScene(ctx, C, t, Lt, { tables: s3dGirlsT(), list: [{ d: nd, fn: c => s3dNoahStand(c, C, t, Lt) }], walkers: [21, 23], dof: { near: [2.7, 6], far: [11, 2] } });
+    s3dScene(ctx, C, t, Lt, { tables: s3dGirlsT(), list: [{ d: nd, fn: c => s3dNoahStand(c, C, t, Lt) }], walkers: [23], dof: { near: [2.7, 6], far: [11, 2] } });   // (integration) walker 21 from D1 had walked into his line of sight here and hid him
     s3dSunAir(ctx, C, t, 0.6); saKeyWash(ctx, 0.3, 0.3);
 }, { post: { grade: SA_GRADE.real, grain: 0.06, vig: 0.7 } });
 
