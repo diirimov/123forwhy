@@ -1,0 +1,11 @@
+These audio files are Creative Commons Zero (CC0 1.0 Universal):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+You can copy, modify, distribute, and use them for any purpose, including
+commercially, with no attribution required.
+
+Each file's original source is listed in README.md. The copies here were
+converted to mono 44.1 kHz 16-bit WAV and trimmed of leading and trailing
+silence from the publicly available Freesound HQ previews (original WAV
+downloads on Freesound require an account). The underlying works are CC0,
+so these derivatives are also CC0.
