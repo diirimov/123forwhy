@@ -20,10 +20,11 @@ rubber-band snap on every note), with octave pops; in bars 5-7 it bounces root /
 FORM (8 bars + final hit = 15.000 s; the groove is there from sample 0 - no build-up)
   1-2   HOOK        call | answer + 'PAH!'          kick, bass, pizz, clap, frame drum, hats, shaker, crash
   3-4   HOOK        call | answer 2 (question)      + tambourine, snare fill
-  5-6   HOOK+       call | answer + 'PAH!'          second fiddle a third below, cello pizz on 1 and 3,
-                                                    tambourine 16ths, open hats, octave-bouncing bass
-  7     LIFT        the call over Eb (up to Eb6, the top of the tune)
-  8     STOP        D7 hit; the fiddle alone runs the answer down to F#5; FREEZE on beat 3; snare pickup
+  5-6   HOOK+       call | answer + 'PAH!'          second fiddle in harmony below (chord tones), cello pizz on 1
+                                                    and 3, tambourine 16ths, open hats, octave-bouncing bass
+  7     LIFT        the call over Eb (Bb5 C6 Bb5, up to Eb6, the top of the tune); second fiddle still on
+  8     STOP        the answer over D7 (down to F#5) with the band for two beats, then a total FREEZE on
+                    beat 3 (0.44 s) and a snare pickup
   9     FINAL HIT   G minor: everything + crash + sub, decays to 15.000 s
 """
 import numpy as np
@@ -42,7 +43,7 @@ CALL = [(1, 1, 74, .78, "detache"), (2, 2, 79, 1.0, "accent"), (5, 1, 78, .8, "d
         (9, 1, 82, .84, "detache"), (10, 1, 81, .8, "detache"), (11, 1, 82, .88, "detache"),
         (12, 3, 86, 1.0, "accent")]
 CALL_BB = [(1, 1, 75, .78, "detache"), (2, 2, 79, 1.0, "accent"), (5, 1, 77, .8, "detache"),
-           (6, 2, 79, 1.0, "accent"), (9, 1, 82, .84, "detache"), (10, 1, 81, .8, "detache"),
+           (6, 2, 79, 1.0, "accent"), (9, 1, 82, .84, "detache"), (10, 1, 84, .8, "detache"),
            (11, 1, 82, .88, "detache"), (12, 3, 87, 1.0, "accent")]
 ANS = [(0, 1, 87, 1.0, "marcato"), (1, 1, 86, .84, "detache"), (2, 2, 84, .92, "detache"), (4, 2, 81, .9, "detache"),
        (6, 2, 78, .92, "detache"), (8, 3, 79, 1.0, "accent")]
@@ -60,11 +61,17 @@ TRIAD = {"Gm": (62, 67, 70), "D7": (62, 66, 72), "Cm": (63, 67, 72), "Eb": (63, 
 STOP_BAR = 7
 
 
+CT = {"Gm": (7, 10, 2), "D7": (2, 6, 9, 0), "Cm": (0, 3, 7), "Eb": (3, 7, 10)}     # chord tones (pitch classes)
+SCALE = {"Gm": (7, 9, 10, 0, 2, 3, 6), "D7": (7, 9, 10, 0, 2, 3, 6), "Cm": (7, 9, 10, 0, 2, 3, 6),
+         "Eb": (7, 9, 10, 0, 2, 3, 5)}                                         # harmonic minor; natural over Eb
+
+
 def harmony_below(m, chord):
-    """The second fiddle: the nearest scale tone a third below (G harmonic minor)."""
-    scale = [7, 9, 10, 0, 2, 3, 6]
-    cand = [x for x in range(m - 5, m - 2) if x % 12 in scale]
-    return max(cand) if cand else m - 3
+    """The second fiddle: the highest tone of the half bar's chord at least a minor third below the tune."""
+    for x in range(m - 3, m - 10, -1):
+        if x % 12 in CT[chord]:
+            return x
+    return m - 12
 
 
 def build():
@@ -77,7 +84,7 @@ def build():
     s.section(2, "HOOK", "call | answer 2 (the question); tambourine, snare fill")
     s.section(4, "HOOK+", "second fiddle in thirds, cello pizz, tambourine 16ths, octave bass")
     s.section(6, "LIFT", "the call over Eb (up to Eb6, top of the tune)")
-    s.section(7, "STOP", "D7 hit, fiddle alone, freeze on beat 3, snare pickup")
+    s.section(7, "STOP", "the answer over D7, the band stops on beat 3: freeze, snare pickup")
     s.section(8, "FINAL HIT", "G minor")
 
     for bar, (ph, c1, c2) in enumerate(PLAN):
@@ -87,14 +94,16 @@ def build():
         notes = PHR[ph]
         vel = 0.84 if bar < 4 else 0.9
         fiddle_events(s, E["fiddle"], bar, notes, vel, hum=hum, grace=(12,) if (ph.startswith("CALL") and bar >= 4)
-                      else ())
+                      else (), scale=SCALE[c1])
         # the dulcimer doubles the lead in unison (bars 1-4), an octave below in bars 5-7 (the fiddle takes the top)
         tr = 0 if bar < 4 else -12
         if ph != "ANS_STOP":
             pluck_events(s, E["dulcimer"], bar, [(n[0], n[1], n[2], n[3] * 0.85) for n in notes], 0.62 if bar < 4
-                         else 0.66, hum=hum, transpose=tr)
+                         else 0.66, hum=hum, transpose=tr, ring=0.75, layer="dulcimer")   # shorter ring than the
+            # dulcimer's default 1.4 s, so a passing note does not keep sounding under the next one
         if 4 <= bar <= 6:
-            fiddle_events(s, E["fiddle2"], bar, [(n[0], n[1], harmony_below(n[2], c1), n[3], n[4]) for n in notes],
+            fiddle_events(s, E["fiddle2"], bar, [(n[0], n[1], harmony_below(n[2], c1 if n[0] < 8 else c2), n[3],
+                                                  n[4]) for n in notes],
                           0.7, hum=hum, layer="fiddle2", log=True)
         s.cue(s.t(bar, 0), "PHRASE", ph, 2 if ph.startswith("CALL") else 1)
 
@@ -136,14 +145,16 @@ def build():
                 continue                                   # the 'PAH!' owns beat 4 (the sub)
             if bar < 4:
                 if p % 4 == 2:
-                    E["bass"].append(dict(t=s.t(bar, p), dur=s.s16 * 1.45, midi=r, vel=1.0, snap=2.5))
+                    ln = 0.9 if (p == 14 and bar % 2 == 0) else 1.45        # never overlaps the octave pop
+                    E["bass"].append(dict(t=s.t(bar, p), dur=s.s16 * ln, midi=r, vel=1.0, snap=2.5))
                 elif p == 15 and bar % 2 == 0:
                     E["bass"].append(dict(t=s.t(bar, p), dur=s.s16 * 0.7, midi=r + 12, vel=0.72, snap=4.0))
             else:
                 if p in (2, 10):
                     E["bass"].append(dict(t=s.t(bar, p), dur=s.s16 * 1.45, midi=r, vel=1.0, snap=2.5))
                 elif p in (6, 14):
-                    E["bass"].append(dict(t=s.t(bar, p), dur=s.s16 * 1.2, midi=r + 12, vel=0.86, snap=3.5))
+                    ln = 0.9 if (p == 14 and bar in (4, 6)) else 1.2        # never overlaps the ghost on 15
+                    E["bass"].append(dict(t=s.t(bar, p), dur=s.s16 * ln, midi=r + 12, vel=0.86, snap=3.5))
                 elif p == 15 and bar in (4, 6):
                     E["bass"].append(dict(t=s.t(bar, p), dur=s.s16 * 0.6, midi=r, vel=0.7, snap=2.0))
     for e in E["bass"]:
@@ -179,10 +190,10 @@ def build():
     for bar in (0, 4):
         drum(s, "cymbal", T.cymbal, bar, [0], 0.7 if bar == 0 else 0.8, hum_ms=0)
         s.cue(s.t(bar, 0), "CRASH", f"crash bar {bar + 1}", 2)
-    # the STOP: D7 hit on the downbeat, the fiddle runs the answer alone, total freeze on beat 3
+    # the STOP: the answer over D7 with the band for two beats, then total freeze on beat 3, snare pickup
     t_stop = s.t(STOP_BAR, 8)
     s.stop_marks.append((t_stop, s.t(STOP_BAR, 12)))
-    s.cue(s.t(STOP_BAR, 0), "STOP_HIT", "D7 hit, band drops out", 3)
+    s.cue(s.t(STOP_BAR, 0), "LAST_ANSWER", "the answer over D7; the band plays two beats, then stops", 2)
     s.cue(t_stop, "FREEZE", "total stillness (0.44 s)", 3)
     s.cue(s.t(STOP_BAR, 12), "PICKUP", "snare pickup into the final hit", 2)
 
@@ -195,6 +206,8 @@ def build():
     drum(s, "cymbal", T.cymbal, NBARS, [0], 0.9, hum_ms=0)
     drum(s, "clap", T.clap, NBARS, [0], 1.0, hum_ms=0)
     E["bass"].append(dict(t=tf, dur=0.7, midi=43, vel=1.0, snap=2.5))
+    s.note("bass", tf, 43, 0.7, 1.0)
+    s.chord(NBARS, 0, "Gm")
     for m in (43, 50, 55):
         E["cello_pizz"].append(dict(t=tf, midi=m, vel=0.45, decay=0.8))
     for k, m in enumerate((62, 67, 70, 74)):
@@ -205,6 +218,10 @@ def build():
         E["fiddle"].append(dict(t=tf, dur=0.8, midi=m, vel=v, art="accent"))
     s.cue(tf, "FINAL", "final hit: G minor", 3)
     s.note("lead", tf, 79, 0.8, 0.95)
+
+    for lay in ("pizz", "cello_pizz"):                     # the beat map also gets the plucked chords
+        for e in E[lay]:
+            s.note(lay, e["t"], e["midi"], 0.25, e["vel"])
 
     # ------------------------------------------------------------------ render the TETANUS instruments
     render_events(s, "fiddle", T.render_fiddle, E["fiddle"], pan=-0.08, seed=3)

@@ -17,14 +17,14 @@ THE HOOK - the sly turn ('DUM . . ta-ta-ta-DAAA . ta-DUM')
   It sequences up a semitone on Gb (Db5 D5 Db5 C5 Db5 ... Bb4 C5: the C in the turn is the tritone against the Gb
   in the bass - the sinister colour), returns on Fm, and on C7 (E in the bass) it turns around E5 and climbs
   G5 Ab5 Bb5 alone while the band drops out (bar 4). From bar 5 a clarinet joins the trumpet in unison and a
-  second, lower answer ('tip-toe' chromatic clarinet steps: Ab4 G4 Gb4 F4) creeps down in the gaps.
+  second clarinet creeps down chromatically under the held note ('tip-toe': Ab4 G4 Gb4 F4 on steps 7-10).
 
 FORM (8 bars + final hit = 15.000 s; groove from sample 0)
   1-3   HOOK      Fm | Gb | Fm      trumpet, bassoon + bass riff, kick, clap + rim, hats, wood tick
   4     BREAK     C7: the band stops on beat 4, the trumpet climbs alone
   5-7   HOOK+     Fm | Gb | Db      + clarinet unison, tip-toe answers, shaker 16ths, congas, low tom on the 'a' of 3
-  8     FREEZE    C7: the last turn, then total stillness
-  9     FINAL HIT F minor: trumpet fall, clarinet, bassoon, bass, kick, sub
+  8     FREEZE    C7: the last turn, then total stillness (0.68 s) and a wood 'tick-tock' pickup
+  9     FINAL HIT F minor: bass F2, bassoon F3, clarinet Ab4, trumpet F5 with a fall, kick, sub
 """
 import numpy as np
 import tet_inst as T
@@ -54,9 +54,11 @@ PHR = {   # the turn is chromatic (upper neighbour, note, LOWER CHROMATIC neighb
 }
 PLAN = [("A", "Fm"), ("B", "Gb"), ("A", "Fm"), ("D", "C7"), ("A", "Fm"), ("B", "Gb"), ("AB", "Db"), ("END", "C7")]
 ROOT = {"Fm": 41, "Gb": 42, "C7": 40, "Db": 37}           # F2, Gb2, E2 (C7 over its third), Db2
-TIPTOE = {"Fm": [(10, 1, 68), (11, 1, 67), (12, 1, 66), (13, 1, 65)],
-          "Gb": [(10, 1, 70), (11, 1, 69), (12, 1, 68), (13, 1, 66)],
-          "Db": [(10, 1, 68), (11, 1, 67), (12, 1, 66), (13, 1, 65)]}
+# the tip-toe line creeps down UNDER the hook's held note (steps 7-10), ending on the chord's root or third just
+# before the hook moves again on step 11 (on steps 10-13 it collided with the hook's Ab4 / Bb4 in minor 9ths)
+TIPTOE = {"Fm": [(7, 1, 68), (8, 1, 67), (9, 1, 66), (10, 1, 65)],
+          "Gb": [(7, 1, 70), (8, 1, 69), (9, 1, 68), (10, 1, 66)],
+          "Db": [(7, 1, 68), (8, 1, 67), (9, 1, 66), (10, 1, 65)]}
 BREAK_BAR, STOP_BAR = 3, 7
 RIFF = [(3, 1, 0, .9), (6, 1.5, 12, 1.0), (11, 1, 0, .9), (14, 1.5, 12, 1.0)]    # (step, len, interval, vel)
 
@@ -69,7 +71,7 @@ def build():
     s.section(0, "HOOK", "trumpet turn over the tresillo riff, groove from sample 0")
     s.section(3, "BREAK", "C7: band stops on beat 4, trumpet climbs alone")
     s.section(4, "HOOK+", "clarinet unison, tip-toe answers, shaker, congas")
-    s.section(7, "FREEZE", "half bar, then total stillness")
+    s.section(7, "FREEZE", "the last turn, total stillness, a wood tick-tock pickup")
     s.section(8, "FINAL HIT", "F minor")
     kidx = [0]
 
@@ -97,9 +99,9 @@ def build():
         if bar >= 4 and ch in TIPTOE and ph != "END":
             for st, l, m in TIPTOE[ch]:
                 t = s.t(bar, st) + hum.ms(3)
-                y = A.vsco("clar_stac", m - 12, s.dur(bar, st, l) * 0.6, 0.62 * hum.v(), idx=ix(), rel=0.03)
+                y = A.vsco("clar_stac", m, s.dur(bar, st, l) * 0.6, 0.62 * hum.v(), idx=ix(), rel=0.03)
                 s.add("tiptoe", y, t, pan=0.35)
-                s.note("tiptoe", t, m - 12, s.dur(bar, st, l), 0.62)
+                s.note("tiptoe", t, m, s.dur(bar, st, l), 0.62)
 
     # ------------------------------------------------------------------ the double-tresillo riff (bass + bassoon)
     bass = np.zeros(s.n)
@@ -111,7 +113,8 @@ def build():
             if bar == STOP_BAR and st >= 8:
                 continue
             t = s.t(bar, st)
-            d = s.dur(bar, st, l) * 0.92
+            ghost = bar >= 4 and bar != STOP_BAR and st in (6, 14)      # a ghost follows: never overlap it
+            d = s.dur(bar, st, 0.9 if ghost else l) * 0.92
             y = A.rubber(r + iv, d, v, snap=3.5 if iv else 2.0, tau=0.04, bright=0.8, sub=0.85,
                          seed=bar * 16 + st)
             i0 = int(round(t * 48000))
@@ -125,6 +128,7 @@ def build():
                 y = A.rubber(r, s.dur(bar, st, 0.7), 0.62, snap=1.5, tau=0.03, bright=0.7, sub=0.8, seed=bar + st)
                 i0 = int(round(t * 48000))
                 bass[i0:i0 + len(y)] += y[: max(0, min(len(y), s.n - i0))]
+                s.note("bass", t, r, s.dur(bar, st, 0.7), 0.62)
     s.add("bass", bass, 0.0)
 
     # ------------------------------------------------------------------ DRUMS
@@ -150,6 +154,8 @@ def build():
             drum(s, "hat", hatf, bar, [(p, 1.0 if acc else (0.55 if p % 2 == 0 else 0.4))], 0.9, pan=0.28)
         if not stop:
             drum(s, "tick", tick, bar, [7, 15] if not brk else [7, 13, 14, 15], 0.7, pan=-0.3)
+        else:                                              # 'tick-tock' out of the freeze into the final hit
+            drum(s, "tick", tick, bar, [(14, 0.75), (15, 1.0)], 0.8, pan=-0.3)
         if bar >= 4 and not stop:
             drum(s, "shaker", shk, bar, [(p, 0.8 if p % 2 == 0 else 0.55) for p in range(16)], 0.8, pan=-0.4)
             drum(s, "ohat", ohatf, bar, [14], 0.7, pan=0.3)
@@ -159,9 +165,10 @@ def build():
     t_brk = s.t(BREAK_BAR, 12)
     s.cue(t_brk, "BREAK", "band stops: trumpet climbs G5 Ab5 Bb5 alone over the wood tick", 3)
     t_stop = s.t(STOP_BAR, 8)
-    s.stop_marks.append((t_stop, s.t(NBARS, 0)))
+    s.stop_marks.append((t_stop, s.t(STOP_BAR, 14)))
     s.cue(s.t(STOP_BAR, 0), "LAST_TURN", "the turn on C7, then the band drops", 2)
-    s.cue(t_stop, "FREEZE", "total stillness", 3)
+    s.cue(t_stop, "FREEZE", "total stillness (0.68 s)", 3)
+    s.cue(s.t(STOP_BAR, 14), "PICKUP", "wood tick-tock into the final hit", 2)
     drum(s, "crash", lambda v, r: I.crash(v, idx=0, length=2.0), 4, [0], 0.55, hum_ms=0)
     s.cue(s.t(4, 0), "RETURN", "the band crashes back in", 3)
 
@@ -177,7 +184,8 @@ def build():
     s.add("bass", y, tf)
     s.add("bassoon", A.vsco("bsn_stac", 53, 0.3, 0.9, idx=3, rel=0.08), tf, pan=0.12)
     s.add("trumpet", A.vsco("tpt_harmon", 77, 0.38, 0.95, idx=5, rel=0.08, fall=2.0, fall_t=0.25), tf, pan=-0.06)
-    s.add("clarinet", A.vsco("clar_sus", 65, 0.38, 0.8, idx=6, rel=0.08), tf, pan=0.22)
+    s.add("clarinet", A.vsco("clar_sus", 68, 0.38, 0.8, idx=6, rel=0.08), tf, pan=0.22)   # Ab4: the minor third
+    s.chord(NBARS, 0, "Fm")
     s.note("lead", tf, 77, 0.38, 0.95)
     s.cue(tf, "FINAL", "final hit: F minor, trumpet fall", 3)
     return s

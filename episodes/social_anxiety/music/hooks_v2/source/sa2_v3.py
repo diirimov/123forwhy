@@ -7,23 +7,26 @@ LEAP - fall - HIT HIT - (giggle).
 
 THE HOOK ('dum DEE da-da-DUM  . PAH . PAH  hihihi')
   bar on E    steps  0   2~~   4  5  6~    | 8     10    | 12 - 14.5 (32nds)
-                     E4  E5    D5 C5 B4    | brass brass | C5 B4 C5 B4 C5 B4   (the giggle: b2 against B)
+                     E4  E5    D5 C5 B4    | brass brass | C5 B4 C5 B4 C5 B4   (the giggle: ONE slurred clarinet
+                                                              note trilling on the semitone, b2 against B)
   on Am                A5  A4    B4  C5 E5   ...  giggle F5 E5 (the Freygish b2 of the key): the leap turned
                                                   upside down - it falls an octave and climbs back up
-  on F                 F4  F5    E5 D5 C5
-  bar 4 / 8: the whole band in unison runs down the scale B4 C5 B4 A4 G#4 F4 E4 and hits the E chord on beat 3.
+  on F                 F4  F5    E5 D5 C5   ...  giggle A5 G#5 (the giggle climbs bar by bar: C/B, F/E, A/G#)
+  bar 4 / 8: the whole band in unison runs down the scale B4 C5 B4 A4 G#4 F4 E4 (nearly straight 16ths, swing
+  0.54) and hits the E chord on beat 3.
 The swing (0.60) is the rhythmic identity: the leap's top note, the second hit and the bass pops all land late,
 on the swung 'and' - the bounce of electro-swing, with a four-on-the-floor kick that never stops.
 
 BASS (tuba + the elastic TETANUS-voice bass in unison): never on beat 1 - it answers the kick on the swung 'and'
 (step 2), ghosts on step 5, pops the octave on step 6, punches WITH the brass hits (8, 10) and slides up into
-the next bar on step 15.
+the next bar on step 15. It ducks to the kick except where it plays with it (beat 3, the run), so the punch lands.
 
 FORM (8 bars + final hit = 15.000 s; groove from sample 0)
   1-3   HOOK      E | Am | F        clarinet, brass hits, tuba + bass, kick, clap + snare, swung hats,
                                     tambourine 8ths, darbuka 'tek' on the swung 'a's
   4     RUN       E: unison run down + hit; the giggle answers
-  5-7   HOOK+     E | Am | F        + muted-trumpet doubling (octave below), open hats, tambourine 16ths
+  5-7   HOOK+     E | Am | F        + muted-trumpet doubling (octave below, not under the E4/F4 pickups),
+                                    open hats, tambourine 16ths
   8     RUN+STOP  E: unison run, hit, then TOTAL stillness (0.76 s)
   9     FINAL HIT E: brass, tuba, clarinet E5 with a scoop, kick, sub, crash
 """
@@ -50,7 +53,9 @@ CALL = {  # (step, len16, midi, vel, kind, extra)
           (5, 1, 74, .84, "stac", {}), (6, 2, 72, .95, "sus", {"vib": 10})],
 }
 RUN = [(0, 1, 71), (1, 1, 72), (2, 1, 71), (3, 1, 69), (4, 1, 68), (5, 1, 65), (6, 2, 64)]
-GIGGLE = {"E": (72, 71), "Am": (77, 76), "F": (74, 72), "RUN": (72, 71)}
+GIGGLE = {"E": (72, 71), "Am": (77, 76), "F": (81, 80), "RUN": (72, 71)}   # (upper, lower): always a semitone;
+# it climbs bar by bar (C/B, F/E, A/G#) and returns on the run
+RUN_SWING = 0.54     # the run's 16ths: nearly straight (at the groove's 0.60 they limped long-long-short-short)
 PLAN = [("E", "E"), ("Am", "Am"), ("F", "F"), ("RUN", "E"), ("E", "E"), ("Am", "Am"), ("F", "F"), ("RUN", "E")]
 ROOT = {"E": 40, "Am": 45, "F": 41}
 HIT = {"E": (52, 59, 64, 68), "Am": (57, 60, 64, 69), "F": (53, 60, 65, 69)}
@@ -74,8 +79,15 @@ def build():
         k[0] += 1
         return k[0]
 
-    def clar(bar, st, l, m, v, kind, ex, track="clarinet", pan=0.08, gain=1.0):
-        t = s.t(bar, st) + hum.ms(4)
+    def t_run(bar, st):
+        """A 16th of the unison run, swung at RUN_SWING instead of the groove's 0.60."""
+        beat, u = divmod(st, 4)
+        u /= 4.0
+        u2 = u * (RUN_SWING / 0.5) if u <= 0.5 else RUN_SWING + (u - 0.5) * ((1 - RUN_SWING) / 0.5)
+        return s.t(bar, 0) + (beat + u2) * s.beat
+
+    def clar(bar, st, l, m, v, kind, ex, track="clarinet", pan=0.08, gain=1.0, at=None):
+        t = (s.t(bar, st) if at is None else at) + hum.ms(4)
         d = s.dur(bar, st, l) * (0.9 if kind == "sus" else 0.7)
         y = A.vsco("clar_sus" if kind == "sus" else "clar_stac", m, d, v * hum.v(), idx=ix(),
                    rel=0.06 if kind == "sus" else 0.035, **ex)
@@ -84,8 +96,8 @@ def build():
         s.add(track, y, t, pan=pan, gain=gain * (1.3 if kind == "sus" else 1.0))
         return t, d
 
-    def bass_note(bar, st, l, m, v, glide=None):
-        t = s.t(bar, st) + hum.ms(1.5)
+    def bass_note(bar, st, l, m, v, glide=None, at=None):
+        t = (s.t(bar, st) if at is None else at) + hum.ms(1.5)
         d = s.dur(bar, st, l) * 0.9
         y = A.rubber(m, d, v, snap=3.0 if glide is None else 0.0, glide=glide, glide_t=0.05, tau=0.045, sub=0.8,
                      seed=bar * 16 + int(st))
@@ -100,15 +112,16 @@ def build():
         r = ROOT[ch]
         if ph == "RUN":
             for st, l, m in RUN:
-                t, d = clar(bar, st, l, m, 0.95 if st in (0, 6) else 0.85, "stac" if l == 1 else "sus", {})
+                tr = t_run(bar, st)
+                t, d = clar(bar, st, l, m, 0.95 if st in (0, 6) else 0.85, "stac" if l == 1 else "sus", {}, at=tr)
                 s.note("lead", t, m, d, 0.9)
                 s.add("brass", A.brass((m - 12, m), d * 0.8, 0.7 * hum.v(), idx=ix()), t + 0.004, pan=-0.12)
-                bass_note(bar, st, l, m - 24 if m - 24 >= 40 else m - 12, 0.95)
+                bass_note(bar, st, l, m - 24 if m - 24 >= 40 else m - 12, 0.95, at=tr)
         else:
             for st, l, m, v, kind, ex in CALL[ph]:
                 t, d = clar(bar, st, l, m, v, kind, ex)
                 s.note("lead", t, m, d, v)
-                if bar >= 4:
+                if bar >= 4 and m - 12 >= 57:          # the harmon samples start at Bb3: no E3 / F3 pickups
                     yt = A.vsco("tpt_harmon", m - 12, d, v * 0.8 * hum.v(), idx=ix(), rel=0.05)
                     s.add("mute_tpt", yt, t + 0.006, pan=-0.25)
             for st, l, iv, v in BASS:
@@ -123,16 +136,28 @@ def build():
             s.cue(t, "HIT", f"brass hit ({ch})", 3)
         if ph == "RUN":
             bass_note(bar, 8, 1.0, 40, 1.0)
-        # the giggle on beat 4 (32nds), except in the stop bar
+        # the giggle on beat 4, except in the stop bar: ONE slurred clarinet note trilling on the semitone in 32nds
+        # (upper, lower, upper ...), like a player's fingers, not six tongued notes; a small level dip at each change
         if bar != STOP_BAR:
             a, b = GIGGLE[ph]
+            t0 = s.t(bar, 12) + hum.ms(2)
+            bounds = np.array([s.t(bar, 12 + 0.5 * j) for j in range(7)]) - s.t(bar, 12)
+            dur = bounds[-1]
+            wlen = int(0.006 * 48000)
+            win = np.hanning(wlen) / np.hanning(wlen).sum()
+
+            def trill(tt, bounds=bounds, up=float(a - b)):
+                j = np.searchsorted(bounds[:-1], tt, side="right") - 1
+                return np.convolve(np.where(j % 2 == 0, up, 0.0), win, mode="same")
+
+            y = A.vsco("clar_sus", b, dur, 0.7 * hum.v(), idx=ix(), rel=0.04, bend=trill, skip=0.12, layer_vel=0.6)
+            tt = np.arange(len(y)) / 48000.0
+            dip = np.ones(len(y))
+            for tb in bounds[1:-1]:
+                dip -= 0.22 * np.exp(-0.5 * ((tt - tb - 0.004) / 0.004) ** 2)
+            s.add("giggle", y * dip, t0, pan=0.3)
             for j in range(6):
-                st = 12 + 0.5 * j
-                t = s.t(bar, st) + hum.ms(2)
-                y = A.vsco("clar_stac", a if j % 2 == 0 else b, 0.045, (0.78 if j == 0 else 0.62) * hum.v(), idx=ix(),
-                           rel=0.02)
-                s.add("giggle", y, t, pan=0.3)
-                s.note("giggle", t, a if j % 2 == 0 else b, 0.045, 0.7)
+                s.note("giggle", t0 + bounds[j], a if j % 2 == 0 else b, bounds[j + 1] - bounds[j], 0.7)
             s.cue(s.t(bar, 12), "GIGGLE", "clarinet giggle (semitone trill)", 2)
 
     # ------------------------------------------------------------------ DRUMS
@@ -143,7 +168,7 @@ def build():
     for bar in range(NBARS):
         stop = bar == STOP_BAR
         kicks(s, bar, (0, 4, 8) if stop else (0, 4, 8, 12))
-        drum(s, "tapan", lambda v, r: T.frame_drum(v, r, f=92), bar, [0, 8] if not stop else [0, 8], 0.55, pan=0.0)
+        drum(s, "tapan", lambda v, r: T.frame_drum(v, r, f=92), bar, [0, 8], 0.55, pan=0.0)
         for p in (4, 12):
             if stop and p == 12:
                 continue
@@ -160,8 +185,8 @@ def build():
         drum(s, "tamb", tambf, bar, [(p, 0.85 if p % 4 == 2 else (0.5 if p % 2 == 0 else 0.35)) for p in steps], 0.9,
              pan=0.45)
         drum(s, "tek", tek, bar, [(p, 0.8) for p in (3, 7, 11, 15) if p < lim], 0.85, pan=-0.35)
-        if bar in (3, 7):
-            drum(s, "doum", doum, bar, [(13, 0.8), (14, 1.0)] if bar == 3 else [], 0.9, pan=-0.1)
+        if bar == 3:
+            drum(s, "doum", doum, bar, [(13, 0.8), (14, 1.0)], 0.9, pan=-0.1)
     for bar in (0, 4):
         drum(s, "crash", lambda v, r: I.crash(v, idx=0, length=2.0), bar, [0], 0.6 if bar == 0 else 0.7, hum_ms=0)
         s.cue(s.t(bar, 0), "CRASH", f"crash bar {bar + 1}", 2)
@@ -182,7 +207,12 @@ def build():
     s.add("tuba", A.vsco("tuba_stac", 40, 0.4, 0.95, idx=2, rel=0.1), tf, pan=-0.05)
     s.add("clarinet", A.vsco("clar_sus", 76, 0.5, 1.0, idx=9, rel=0.12, scoop=0.8, vib=14), tf, pan=0.08)
     s.note("lead", tf, 76, 0.5, 1.0)
+    s.note("bass", tf, 40, 0.5, 1.0)
+    s.chord(NBARS, 0, "E")
     s.cue(tf, "FINAL", "final hit: E", 3)
+    # the bass and tuba duck to the kick except where they punch WITH it (beat 3 with the brass hits, the run)
+    bt = [n["t"] for n in s.notes["bass"]]
+    s.bass_kicks = [k for k in s.kicks if not any(abs(k - b) < 0.03 for b in bt)]
     return s
 
 
@@ -190,10 +220,10 @@ _I = dict(sc=2.5, rel=0.16)
 MIX = {
     "kick": dict(g=-2.0),
     "boom": dict(g=-9.0),
-    "bass": dict(g=-4.5, sc=9.0, rel=0.13),
-    "tuba": dict(g=-4.0, hp=50, room=-20, sc=4.0, rel=0.13),
+    "bass": dict(g=-4.5, sc=9.0, rel=0.13, sc_key="bass_kicks"),
+    "tuba": dict(g=-4.0, hp=50, room=-20, sc=4.0, rel=0.13, sc_key="bass_kicks"),
     "clarinet": dict(g=5.5, hp=180, plate=-14, room=-20, **_I),
-    "giggle": dict(g=2.5, hp=250, plate=-16, dly=-18, **_I),
+    "giggle": dict(g=0.5, hp=250, plate=-16, dly=-18, **_I),
     "mute_tpt": dict(g=-3.0, hp=200, plate=-16, **_I),
     "brass": dict(g=3.0, hp=120, lp=9500, plate=-15, room=-18, **_I),
     "tapan": dict(g=-10.0, room=-18),

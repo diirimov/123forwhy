@@ -212,13 +212,14 @@ def vsco(key, midi, dur, vel=0.8, idx=0, rel=0.05, scoop=0.0, scoop_t=0.05, fall
 
 
 def brass(midis, dur, vel=0.85, idx=0, rel=0.04, parts=("tpt_stac", "horn_stac", "tbn_stac")):
-    """A brass-section stab: each chord tone on the instrument whose range suits it (high = trumpet,
-    middle and low = French horn, only below C3 the trombone: the loud low trombone staccato takes carry crackle
-    spikes in the recordings), slightly spread in time like players, levelled per part."""
+    """A brass-section stab: each chord tone on the instrument whose range suits it (D4 and up = trumpet, whose
+    samples lie within ~1 semitone there; below = French horn, whose upper zones are 4-6 semitones apart; only below
+    C3 the trombone: the loud low trombone staccato takes carry crackle spikes in the recordings), slightly spread in
+    time like players, levelled per part."""
     ms = sorted(midis)
     y = None
     for k, m in enumerate(ms):
-        part = parts[2] if m < 48 else (parts[1] if m < 67 else parts[0])
+        part = parts[2] if m < 48 else (parts[1] if m < 62 else parts[0])
         z = vsco(part, m, dur, vel * (0.92 if part != parts[0] else 1.0), idx=idx + k, rel=rel)
         z = np.concatenate([np.zeros(int((0.002 + 0.0035 * ((k * 5 + idx) % 3)) * SR)), z])
         y = z if y is None else _sum(y, z)

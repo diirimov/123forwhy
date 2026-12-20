@@ -113,9 +113,12 @@ def mix(song, spec, delay_s):
         if p.get("chorus"):
             y = chorus(y, mix=p["chorus"], seed=sum(map(ord, name)) % 7)
         if p.get("sc"):
-            key = (p["sc"], p.get("rel", 0.14))
+            # SOCIAL ANXIETY V2: "sc_key" names a song attribute holding the kick times this track ducks to (e.g. the
+            # kicks a bass does NOT play with, so a bass note meant to punch together with a kick is not ducked)
+            kl = sorted(getattr(song, p["sc_key"])) if p.get("sc_key") else kicks
+            key = (p["sc"], p.get("rel", 0.14), p.get("sc_key"))
             if key not in sc_cache:
-                sc_cache[key] = sidechain_env(kicks, n, p["sc"], release=p.get("rel", 0.14), hold=0.006)
+                sc_cache[key] = sidechain_env(kl, n, p["sc"], release=p.get("rel", 0.14), hold=0.006)
             y = y * sc_cache[key][:, None]
         if p.get("ld"):
             y = y * db(-p["ld"] * duck_key)[:, None]

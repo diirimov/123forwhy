@@ -22,9 +22,11 @@ class Hum:
         return float(self.r.uniform(lo, hi))
 
 
-def fiddle_events(song, ev, bar, phrase, vel=0.85, hum=None, layer="lead", transpose=0, log=True, grace=()):
+def fiddle_events(song, ev, bar, phrase, vel=0.85, hum=None, layer="lead", transpose=0, log=True, grace=(),
+                  scale=None):
     """TETANUS play_phrase for the bowed fiddle with explicit articulations. `grace`: steps that get a folk
-    grace note from above (TETANUS's ornament on the hook's leap)."""
+    grace note from above (TETANUS's ornament on the hook's leap): the next tone of `scale` (pitch classes) above
+    the note; without a scale, the old D-minor rule."""
     hum = hum or Hum(bar * 11 + 5)
     prev = None
     for it in phrase:
@@ -35,7 +37,10 @@ def fiddle_events(song, ev, bar, phrase, vel=0.85, hum=None, layer="lead", trans
         d = song.dur(bar, s, l) * DUR_SCALE[art]
         vv = vel * v * hum.v()
         if s in grace:
-            g = m + (1 if (m % 12) in (4, 9, 11) else 2)
+            if scale:
+                g = next(x for x in range(m + 1, m + 4) if x % 12 in scale)
+            else:
+                g = m + (1 if (m % 12) in (4, 9, 11) else 2)
             ev.append(dict(t=t - 0.045, dur=0.04, midi=g, vel=vv * 0.8, art="detache"))
             ev.append(dict(t=t, dur=d, midi=m, vel=vv, art="legato", glide=g))
         else:
