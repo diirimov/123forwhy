@@ -1,13 +1,15 @@
 """KONZO V2 - B  THE CURSED HARVEST.  136 BPM, E minor with a Phrygian F, 16th swing 0.54.
 
-Identity: a mischievous balafon tune that limps, answered every bar by four notes of a breathy flute that creep up
-a semitone at a time - the 'wrong step'. The pestles that pound the cassava keep time underneath.
+Identity: a mischievous balafon tune that limps, answered every bar by four notes of a breathy flute that
+creep up chromatically to the fifth - the 'wrong step'. The pestles that pound the cassava keep time underneath.
         steps    0  1  .  3  .  5  6  .  8  .  | 10   11    12~~   14~~
-        balafon  E5 E5    G5    B4 F#5   E5    |
-        flute                                  | G5   A#5   B5     E5      (b3, #4, 5, 1: the chromatic creep)
+        balafon  E5 G5    E5    B4 F#5   E5    |
+        flute                                  | G5   A#5   B5     E5      (b3, #4, 5, 1: A# B is the creep)
    rhythm of the call: 1+2+2+1+2+2 ('da-DA . da . da-DA . da'), then the flute in the gap.
+The bass limps with the call (root, root, fifth, octave pop, root) and walks b7-5-root under the flute.
 The flute figure keeps its shape on every chord (Am: G5 G#5 A5 E5; F: A5 B5 C6 F5 - lydian, diatonic to the key;
-B7: A5 A#5 B5 held), so the same four notes sound innocent on E minor and wrong on B7.
+B7: A5 A#5 B5 D#5, the B5 held over the bar line in bar 4), so the same four notes sound innocent on E minor
+and wrong on B7.
 Harmony: i - iv - bII - V (Em Am F B7): the F major chord a semitone above home is the curse, the B7 with its C
 (b9) in the balafon the sting; no Andalusian descent (that was Kuru's).
 Flute phrasing is Kuru V2's wind model (scoops, slurs, delayed breath vibrato, falls, breath), on a real flute.
@@ -40,10 +42,10 @@ STOP_BAR = 7
 FLUTE_LEAD = (4, 5)
 CVEL = (0.82, 1.0, 0.9, 0.78, 0.95, 0.86)
 CELL = {   # (step, len16, midi): the balafon call
-    "Em": [(0, 1, 76), (1, 2, 76), (3, 2, 79), (5, 1, 71), (6, 2, 78), (8, 2, 76)],
-    "Am": [(0, 1, 76), (1, 2, 76), (3, 2, 81), (5, 1, 72), (6, 2, 79), (8, 2, 76)],
-    "F": [(0, 1, 77), (1, 2, 77), (3, 2, 81), (5, 1, 72), (6, 2, 79), (8, 2, 77)],
-    "B7": [(0, 1, 75), (1, 2, 75), (3, 2, 78), (5, 1, 69), (6, 2, 72), (8, 2, 71)],
+    "Em": [(0, 1, 76), (1, 2, 79), (3, 2, 76), (5, 1, 71), (6, 2, 78), (8, 2, 76)],
+    "Am": [(0, 1, 76), (1, 2, 81), (3, 2, 76), (5, 1, 72), (6, 2, 79), (8, 2, 76)],
+    "F": [(0, 1, 77), (1, 2, 81), (3, 2, 77), (5, 1, 72), (6, 2, 79), (8, 2, 77)],
+    "B7": [(0, 1, 75), (1, 2, 78), (3, 2, 75), (5, 1, 69), (6, 2, 72), (8, 2, 71)],
 }
 TAG = {    # the flute answer: (step, len16, midi, extra)
     "Em": [(10, 1, 79, {}), (11, 1, 82, {"scoop": 0.3}), (12, 2, 83, {"vib": 18}), (14, 2, 76, {"fall": 0.4})],
@@ -65,13 +67,18 @@ SEV = {"Em": 10, "Am": 10, "F": 7, "B7": 10, "C": 7}
 NYU = {"Em": (64, 71, 76), "Am": (69, 72, 76), "F": (69, 72, 77), "B7": (69, 75, 78), "C": (67, 72, 76)}
 KW = dict(tune=52.0, start=220.0, p_tau=0.024, hold=0.032, decay=0.19, click=0.16, knock=0.18, knock_hz=1250.0,
           drive=1.9, length=0.55)
-HEY_B = [("hey_lo", 47, 1.0), ("hey_hi", 59, 0.7), ("hey_lo", 54, 0.6)]
+HEY_B = [("hey_lo", 47, 1.0), ("hey_lo", 54, 0.7), ("hey_hi", 66, 0.55)]   # shifts within ~3.7 st of the takes
+LP = 1700.0                        # the bounce bass filter: dark, but with enough harmonics for a phone
+LATE = 0.007                       # the hand drums sit a little behind the kick
 
 
 def bass_bar(c):
+    """The bass limps WITH the call (0 1 3 6 8: root, root, fifth, octave pop, root), then walks under the
+    flute (11 12 14: seventh or third, fifth, root)."""
     r = ROOT[c]
-    return [(0, r, 1.5, 1.0, 0), (3, r + 12, 0.8, 0.88, 1), (5, r, 0.8, 0.82, 0), (7, r + 7, 1.2, 0.9, 0),
-            (10, r, 1.5, 0.95, 0), (13, r + 12, 0.8, 0.88, 1), (14, r + SEV[c], 0.8, 0.8, 0)]
+    s11 = r + SEV[c] if SEV[c] != 7 else r + 4
+    return [(0, r, 1.0, 1.0, 0), (1, r, 1.5, 0.8, 0), (3, r + 7, 1.5, 0.88, 0), (6, r + 12, 1.0, 0.9, 1),
+            (8, r, 1.5, 0.95, 0), (11, s11, 0.8, 0.82, 0), (12, r + 7, 0.8, 0.8, 0), (14, r, 1.5, 0.9, 0)]
 
 
 def talk(a, e, v, bend=0.1, idx=0, length=0.42):
@@ -122,7 +129,7 @@ def build():
         for x in range(16):              # shaker 16ths + a large shaker on the offbeat 8ths
             if cut(b, x):
                 continue
-            v = (0.46, 0.26, 0.7, 0.36)[x % 4]
+            v = (0.3, 0.22, 0.5, 0.7)[x % 4]     # leaning on the last 16th of each beat: a forward pull
             s.add("shaker", I.shaker(v * h.v(0.9, 1.06), idx=b * 16 + x), s.t(b, x) + h.ms(1.8), pan=-0.32)
             if x % 4 == 2:
                 s.add("lshaker", GW.perc("lshaker", 0.45 * h.v(0.9, 1.05), idx=b * 4 + x, length=0.18),
@@ -134,17 +141,20 @@ def build():
             s.add("pestle", Z.pestle(v * h.v(0.92, 1.04), idx=b * 16 + x, tune=tn), s.t(b, x) + h.ms(2.0),
                   pan=-0.12 if tn == 0 else 0.25)
         # congas (mute-open pairs, tumba on 6 and 13, quinto pickup) and fast bongo chatter
-        for x, nm, v in ((2, "conga_m", 0.3), (3, "conga", 0.6), (6, "tumba", 0.5), (10, "conga_m", 0.3),
-                         (11, "conga", 0.62), (13, "tumba", 0.52), (15, "quinto", 0.48)):
+        cg = [(2, "conga_m", 0.3), (3, "conga", 0.6), (6, "tumba", 0.5), (10, "conga_m", 0.3),
+              (11, "conga", 0.62), (13, "tumba", 0.52), (15, "quinto", 0.48)]
+        if b % 2 == 1:                   # every second bar the congas add a muted pickup
+            cg += [(7, "conga_m", 0.28), (9, "conga_m", 0.26)]
+        for x, nm, v in cg:
             if cut(b, x):
                 continue
-            s.add("conga", GW.perc(nm, v * h.v(0.9, 1.05), idx=b * 16 + x, length=0.4), s.t(b, x) + h.ms(2.3),
+            s.add("conga", GW.perc(nm, v * h.v(0.9, 1.05), idx=b * 16 + x, length=0.4), s.t(b, x) + LATE + h.ms(2.3),
                   pan={"conga": -0.3, "conga_m": -0.3, "tumba": -0.45, "quinto": 0.1}[nm])
         for x in range(16):
             if cut(b, x) or (b < 4 and x % 2 == 0):
                 continue
             nm, v = ("bongo_h", 0.42) if x in (5, 13) else (("bongo_l", 0.36) if x in (7, 15) else ("bongo_hm", 0.2))
-            s.add("bongo", GW.perc(nm, v * h.v(0.86, 1.08), idx=b * 16 + x, length=0.22), s.t(b, x) + h.ms(2.6),
+            s.add("bongo", GW.perc(nm, v * h.v(0.86, 1.08), idx=b * 16 + x, length=0.22), s.t(b, x) + LATE + h.ms(2.6),
                   pan=0.42)
         # rumba clave (3-2): 0 3 7 | 4 8
         for x in ((0, 3, 7) if b % 2 == 0 else (4, 8)):
@@ -159,14 +169,15 @@ def build():
     s.add("pestle", Z.pestle(1.0, idx=777), s.t(STOP_BAR, 14) + hum.ms(1.0), pan=-0.12)
     s.add("talk", talk(59, 52, 0.55, bend=0.1, idx=9), s.t(10, 14) + hum.ms(1.0), pan=0.15)
     s.cue(s.t(STOP_BAR, 8), "STOP", "bar 8 beat 3: the band hits B and stops; talking drum calls, pestle answers", 3)
+    s.stop_marks = [(s.t(STOP_BAR, 8) + 0.12, s.t(STOP_BAR + 1, 0))]     # after the hit on B
 
     # low gang 'HEY' (real voices) on the B chord
     def hey_at(b, x, gain, label, strength, seed):
-        y = V.polish(V.group(HEY_B, seed=seed, width=0.7), hp=110)
+        y = V.tame(V.polish(V.group(HEY_B, seed=seed, width=0.7), hp=110))
         V.put(s, "vox_hey", y, s.t(b, x), "hey_lo", gain, label, strength)
 
-    hey_at(STOP_BAR, 14, 0.95, "low gang 'HEY' with the pestle, alone in the stop", 3, 51)
-    hey_at(10, 12, 0.75, "low gang 'HEY' on B7", 2, 53)
+    hey_at(STOP_BAR, 14, 0.5, "low gang 'HEY' with the pestle, alone in the stop", 3, 51)
+    hey_at(10, 14, 0.75, "low gang 'HEY' on B7 (after the flute's B5)", 2, 53)
 
     # ------------------------------------------------------------------ balafon call (+ low marimba 8vb at the end)
     for b, c in enumerate(PLAN):
@@ -184,7 +195,7 @@ def build():
                 s.add("marimba", Z.marimba(m - 12, d, 0.6 * CVEL[k], seed=400 + b * 16 + k, bright=-0.4), t + 0.004,
                       pan=0.15)
                 s.note("marimba", t, m - 12, d, 0.6 * CVEL[k])
-    s.cue(0.0, "HOOK", "balafon E5 E5 G5 B4 F#5 E5 from sample 0", 3)
+    s.cue(0.0, "HOOK", "balafon E5 G5 E5 B4 F#5 E5 from sample 0", 3)
 
     # ------------------------------------------------------------------ the flute
     fl = []
@@ -232,12 +243,12 @@ def build():
             t = s.t(b, x) + h.ms(1.0)
             d = s.dur(b, x, ln) * 0.88
             vv = v * h.v(0.95, 1.03)
-            s.add("bass", GW.bounce(m, d, vv, pop=bool(pop), lp=1300.0), t)
+            s.add("bass", GW.bounce(m, d, vv, pop=bool(pop), lp=LP), t)
             s.note("bass", t, m, d, vv)
     # the hit on B (bar 8, beat 3): bass, balafon, marimba, kick together
     th = s.t(STOP_BAR, 8)
-    s.add("bass", GW.bounce(35, 0.32, 1.0, lp=1300.0), th)
-    s.add("bass", GW.bounce(47, 0.2, 0.55, pop=True, lp=1300.0), th + 0.003)
+    s.add("bass", GW.bounce(35, 0.32, 1.0, lp=LP), th)
+    s.add("bass", GW.bounce(47, 0.2, 0.55, pop=True, lp=LP), th + 0.003)
     s.note("bass", th, 35, 0.32, 1.0)
     s.add("balafon", Z.balafon(71, 0.3, 1.0, seed=880), th, pan=-0.06)
     s.add("balafon", Z.balafon(75, 0.3, 0.8, seed=881), th + 0.006, pan=-0.06)
@@ -251,8 +262,8 @@ def build():
     s.final_t = tf
     s.add("kick", Z.kick_l(1.0, idx=999, frame=0.4, **KW), tf)
     s.kicks.append(tf)
-    s.add("bass", GW.bounce(40, 0.65, 1.0, lp=1300.0), tf)
-    s.add("bass", GW.bounce(52, 0.3, 0.5, pop=True, lp=1300.0), tf + 0.004)
+    s.add("bass", GW.bounce(40, 0.65, 1.0, lp=LP), tf)
+    s.add("bass", GW.bounce(52, 0.3, 0.5, pop=True, lp=LP), tf + 0.004)
     s.note("bass", tf, 40, 0.65, 1.0)
     for j, m in enumerate((71, 76, 79)):
         s.add("balafon", Z.balafon(m, 0.6, 0.95 - 0.06 * j, seed=990 + j), tf + 0.012 * j, pan=-0.06)
@@ -276,7 +287,7 @@ MIX = {
     "bass": dict(g=-5.0, sc=3.0, rel=0.07, eq=((650, 1.2, 1.5), (230, 1.0, -1.0))),
     "balafon": dict(g=-3.5, room=-16, plate=-20, hp=180, degrit=(10, 1800), eq=((2600, 1.0, 1.0),)),
     "marimba": dict(g=-9.0, room=-16, hp=110),
-    "flute": dict(g=-2.0, plate=-14, dly=-22, hp=300, eq=((3600, 1.0, -1.0),)),
+    "flute": dict(g=1.5, plate=-14, dly=-22, hp=300, eq=((3600, 1.0, -1.0),)),
     "nyunga": dict(g=-12.5, room=-15, dly=-24, hp=250, degrit=(8, 2000)),
     "clap": dict(g=-6.5, room=-15, plate=-18, hp=200, eq=((3200, 1.0, 1.5),)),
     "pestle": dict(g=-8.0, room=-15, hp=45),
@@ -287,7 +298,7 @@ MIX = {
     "bongo": dict(g=-12.0, room=-16, hp=200),
     "clave": dict(g=-16.0, room=-16, hp=700),
     "crash": dict(g=-21.0, hall=-18, lp=10500),
-    "vox_hey": dict(g=-8.0, plate=-13, hp=110),
+    "vox_hey": dict(g=-2.5, plate=-13, hp=110),
 }
 DELAY = 0.75 * 60 / BPM
 FADE_OUT = 0.22

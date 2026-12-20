@@ -291,10 +291,12 @@ def leslie(x, horn_hz=6.4, drum_hz=5.7, split=800.0, horn_depth_ms=0.42, drum_de
 
 
 # ============================================================================ basses
-def fbass(midi, dur, vel=1.0, pop=False, glide_from=None, glide_t=0.045, seed=0, bright=1.0, dead=False):
+def fbass(midi, dur, vel=1.0, pop=False, glide_from=None, glide_t=0.045, seed=0, bright=1.0, dead=False, sub_from=40):
     """A: the funk synth bass. Saw + square (pw 0.38) through the ladder; the cutoff snaps open and closes in
     ~90 ms (the 'wow'), a clean sine sub an octave below the oscillators for pitches above E2. `pop`: an octave
-    'pop' (shorter, brighter, more resonance). `dead`: a muted ghost note (pitchless thump)."""
+    'pop' (shorter, brighter, more resonance). `dead`: a muted ghost note (pitchless thump). `sub_from`: the
+    lowest MIDI note whose sine goes an octave down (KONZO V2 C passes 52, so every root up to D#3 keeps its
+    sine on the fundamental and no chord drops a 41-46 Hz sub)."""
     n = int((dur + 0.06) * SR)
     t = np.arange(n) / SR
     nd = min(int(dur * SR), n)
@@ -314,7 +316,7 @@ def fbass(midi, dur, vel=1.0, pop=False, glide_from=None, glide_t=0.045, seed=0,
     peak = (2200.0 if not pop else 3600.0) * bright * (0.6 + 0.4 * vel)
     fc = base + peak * np.exp(-t / (0.085 if not pop else 0.05))
     y = ladder(x * 0.6, fc, 0.18 if not pop else 0.34, 1.5)
-    sub_m = midi - 12 if midi >= 40 else midi
+    sub_m = midi - 12 if midi >= sub_from else midi
     sub = osc_sine(midi_hz(np.maximum(m - (midi - sub_m), 12)), 0.25)
     y = y + (0.75 if not pop else 0.35) * sub
     env = env_adsr(n, nd, a=0.002, d=0.16, s=0.72 if not pop else 0.45, r=0.025)

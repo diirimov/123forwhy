@@ -54,7 +54,7 @@ def render(k, stems=True):
                 first_downbeat_s=round(song.t0, 4), sample_rate=SR, bit_depth=24, channels=2,
                 duration_s=round(song.length, 4), beat_s=round(song.beat, 6), bar_s=round(song.bar, 6),
                 final_hit_s=round(getattr(song, "final_t", 0.0), 4),
-                stops=[dict(start=round(a, 4), end=round(b, 4), ms=round((b - a) * 1000)) for a, b in song.mutes],
+                stops=[dict(start=round(a, 4), end=round(b, 4), ms=round((b - a) * 1000)) for a, b in (getattr(song, "stop_marks", None) or song.mutes)],
                 sections=song.sections, chords=sorted(song.chords, key=lambda c: c["t"]), cues=sorted(song.cues, key=lambda c: c["t"]),
                 kicks=[round(t, 4) for t in sorted(song.kicks)], beats=beats,
                 notes={k_: sorted(v, key=lambda z: z["t"]) for k_, v in song.notes.items()}, master=info)

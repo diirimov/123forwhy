@@ -189,6 +189,29 @@ def polish(y, hp=140.0, presence=2.5, air=2.0):
     return y
 
 
+def tame(y, depth_db=5.0, att=0.001, rel=0.02):
+    """A peak compressor for a gang-vocal group (what a mix engineer puts on shouted vocals): the shout's first
+    transient is held to `depth_db` below its raw peak by a gain computer with `att` look-ahead and `rel`
+    release, then made up to the group's original RMS: the same loudness with ~3 dB less crest, so the master
+    limiter no longer has to catch the consonant spike."""
+    x = np.abs(y) if y.ndim == 1 else np.abs(y).max(axis=1)
+    thr = x.max() * 10 ** (-depth_db / 20.0)
+    r = np.exp(-1.0 / (rel * SR))
+    env = np.empty_like(x)
+    e = 0.0
+    for i, v in enumerate(x):
+        e = v if v > e else e * r + v * (1.0 - r)
+        env[i] = e
+    g = np.minimum(1.0, thr / np.maximum(env, 1e-9))
+    la = max(1, int(att * SR))
+    g = np.concatenate([g[la:], np.full(la, g[-1])])                       # look-ahead
+    g = np.minimum(g, np.concatenate([np.ones(la), g[:-la]]))              # hold through the attack
+    k = np.hanning(2 * la + 1)
+    g = np.convolve(g, k / k.sum(), "same")
+    z = y * (g if y.ndim == 1 else g[:, None])
+    return z * np.sqrt(np.mean(y ** 2) / max(np.mean(z ** 2), 1e-12))
+
+
 @functools.lru_cache(maxsize=None)
 def anchor(key):
     """Seconds from the syllable's first sample to its perceptual hit (the smoothed level first reaching 50 % of

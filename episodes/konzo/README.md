@@ -1,7 +1,8 @@
 # KONZO
 
-Status: music phase 1 · Created 2026-12-20 from the production template. Three ~20 s hook previews
-(`music/hooks/`, see its README) are waiting for the user's choice; no full soundtrack and no animation yet. Fill this README in as the episode progresses
+Status: music phase 2 · Created 2026-12-20 from the production template. The phase 1 previews (`music/hooks/`) were
+rejected; three new ~20 s African dance-hit previews (`music/hooks_v2/`, see its README) are waiting for the user's
+choice; no full soundtrack and no animation yet. Fill this README in as the episode progresses
 (CLAUDE.md §7.10). Keep every earlier version in its own folder (`film_v2/`, `music_v2/`); never overwrite.
 
 ## Deliverables and specs

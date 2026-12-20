@@ -1,0 +1,841 @@
+{
+ "files": [
+  {
+   "file": "KONZO_V2_A_VILLAGE_DANCE.wav",
+   "sr": 48000,
+   "subtype": "PCM_24",
+   "channels": 2,
+   "seconds": 20.5015,
+   "lufs_integrated": -13.0,
+   "lufs_first_2s": -13.16,
+   "lufs_sections": {
+    "hook": -13.09,
+    "around_the_fire": -13.35,
+    "everybody": -12.49,
+    "final_hit": -14.52
+   },
+   "lufs_short_term_max": -12.23,
+   "true_peak_dbtp": -1.35,
+   "clipped_samples": 0,
+   "first_audible_ms": 0.25,
+   "peak_in_first_50ms_dbfs": -1.7,
+   "mono_foldown_lu": -0.12,
+   "stereo_correlation": 0.965,
+   "phone_lufs_drop": -4.23,
+   "click_candidates": 0,
+   "click_times": [],
+   "grit_median_db": -29.1,
+   "grit_worst_db": -21.0,
+   "grit_worst_at_s": 14,
+   "groove_bars_1_8": {
+    "lufs": -13.21,
+    "off_gap": -6.8,
+    "bass_gap": -6.3,
+    "bass_8off": -6.2,
+    "kick_bloom_ms": 133.0,
+    "bands": {
+     "31": -31.2,
+     "63": 0.0,
+     "125": -4.6,
+     "250": -11.8,
+     "500": -12.5,
+     "1000": -7.0,
+     "2000": -20.4,
+     "4000": -25.2,
+     "8000": -25.3,
+     "16000": -30.9
+    },
+    "side_mid": -17.9,
+    "side_mid_lo": -25.4,
+    "crest": 12.69,
+    "sub16": [
+     0.0,
+     -2.5,
+     -7.3,
+     -9.2,
+     -1.2,
+     -3.3,
+     -5.0,
+     -12.1,
+     -1.4,
+     -4.0,
+     -6.7,
+     -8.2,
+     -1.9,
+     -3.3,
+     -6.9,
+     -11.0
+    ],
+    "hi16": [
+     -3.5,
+     -12.6,
+     -9.3,
+     -12.1,
+     -1.6,
+     -11.0,
+     -3.3,
+     -12.4,
+     -6.2,
+     -13.4,
+     -9.5,
+     -10.4,
+     0.0,
+     -8.7,
+     -2.6,
+     -11.9
+    ]
+   },
+   "groove_drop": {
+    "lufs": -12.49,
+    "off_gap": -6.8,
+    "bass_gap": -6.3,
+    "bass_8off": -6.5,
+    "kick_bloom_ms": 133.0,
+    "bands": {
+     "31": -29.6,
+     "63": 0.0,
+     "125": -5.1,
+     "250": -10.8,
+     "500": -9.0,
+     "1000": -7.6,
+     "2000": -14.8,
+     "4000": -25.1,
+     "8000": -25.5,
+     "16000": -31.1
+    },
+    "side_mid": -16.8,
+    "side_mid_lo": -26.7,
+    "crest": 12.11,
+    "sub16": [
+     0.0,
+     -2.2,
+     -7.6,
+     -9.4,
+     -1.4,
+     -3.5,
+     -5.4,
+     -12.6,
+     -0.9,
+     -3.9,
+     -7.1,
+     -8.0,
+     -1.9,
+     -2.7,
+     -5.7,
+     -10.0
+    ],
+    "hi16": [
+     -1.7,
+     -12.2,
+     -11.8,
+     0.0,
+     -3.9,
+     -13.5,
+     -4.1,
+     -16.8,
+     -8.5,
+     -15.3,
+     -12.0,
+     -8.3,
+     -1.7,
+     -11.0,
+     -10.7,
+     -13.7
+    ]
+   },
+   "phone_mid16": [
+    -1.9,
+    -7.0,
+    -2.6,
+    -0.3,
+    -1.4,
+    -6.2,
+    -2.8,
+    -9.0,
+    -1.2,
+    -15.8,
+    -1.3,
+    -7.2,
+    0.0,
+    -4.1,
+    -0.7,
+    -7.2
+   ],
+   "lead_pitch": {
+    "marimba": {
+     "notes": 64,
+     "median_cents": 1.0,
+     "p90_abs_cents": 4.3,
+     "level_sd_db": 1.25
+    },
+    "mar_lo": {
+     "notes": 18,
+     "median_cents": 0.2,
+     "p90_abs_cents": 6.5,
+     "level_sd_db": 0.9
+    },
+    "kalimba": {
+     "notes": 52,
+     "median_cents": -0.8,
+     "p90_abs_cents": 2.3,
+     "level_sd_db": 1.56
+    },
+    "bass": {
+     "notes": 63,
+     "median_cents": -2.2,
+     "p90_abs_cents": 6.0,
+     "level_sd_db": 0.53
+    }
+   },
+   "kick_stem_bloom_ms": 101.0
+  },
+  {
+   "file": "KONZO_V2_B_CURSED_HARVEST.wav",
+   "sr": 48000,
+   "subtype": "PCM_24",
+   "channels": 2,
+   "seconds": 20.2618,
+   "lufs_integrated": -13.0,
+   "lufs_first_2s": -12.91,
+   "lufs_sections": {
+    "hook": -13.09,
+    "the_field": -13.27,
+    "the_curse": -13.35,
+    "harvest": -12.64,
+    "final_hit": -13.06
+   },
+   "lufs_short_term_max": -12.4,
+   "true_peak_dbtp": -1.35,
+   "clipped_samples": 0,
+   "first_audible_ms": 0.29,
+   "peak_in_first_50ms_dbfs": -1.4,
+   "mono_foldown_lu": -0.07,
+   "stereo_correlation": 0.982,
+   "phone_lufs_drop": -5.77,
+   "click_candidates": 0,
+   "click_times": [],
+   "grit_median_db": -26.6,
+   "grit_worst_db": -23.9,
+   "grit_worst_at_s": 2,
+   "groove_bars_1_8": {
+    "lufs": -13.16,
+    "off_gap": -5.2,
+    "bass_gap": -6.3,
+    "bass_8off": -6.4,
+    "kick_bloom_ms": 91.0,
+    "bands": {
+     "31": -27.6,
+     "63": 0.0,
+     "125": -5.6,
+     "250": -12.7,
+     "500": -13.8,
+     "1000": -12.0,
+     "2000": -19.6,
+     "4000": -19.8,
+     "8000": -25.7,
+     "16000": -32.6
+    },
+    "side_mid": -21.0,
+    "side_mid_lo": -29.8,
+    "crest": 12.3,
+    "sub16": [
+     0.0,
+     -1.8,
+     -5.0,
+     -5.1,
+     -1.3,
+     -2.9,
+     -4.1,
+     -11.3,
+     -0.6,
+     -1.7,
+     -5.6,
+     -6.8,
+     -1.0,
+     -3.4,
+     -2.7,
+     -9.1
+    ],
+    "hi16": [
+     -1.2,
+     -2.8,
+     -10.1,
+     -0.5,
+     -1.5,
+     0.0,
+     -0.6,
+     -5.6,
+     -0.1,
+     -10.2,
+     -11.0,
+     -6.6,
+     -2.7,
+     -10.7,
+     -8.5,
+     -6.3
+    ]
+   },
+   "groove_drop": {
+    "lufs": -12.64,
+    "off_gap": -5.1,
+    "bass_gap": -5.9,
+    "bass_8off": -6.0,
+    "kick_bloom_ms": 157.0,
+    "bands": {
+     "31": -28.9,
+     "63": 0.0,
+     "125": -5.0,
+     "250": -9.7,
+     "500": -10.8,
+     "1000": -12.1,
+     "2000": -17.6,
+     "4000": -18.4,
+     "8000": -24.8,
+     "16000": -32.2
+    },
+    "side_mid": -19.5,
+    "side_mid_lo": -28.8,
+    "crest": 11.85,
+    "sub16": [
+     0.0,
+     -1.2,
+     -4.9,
+     -5.0,
+     -1.3,
+     -2.6,
+     -4.1,
+     -11.1,
+     -1.0,
+     -1.7,
+     -5.9,
+     -6.3,
+     -0.2,
+     -2.5,
+     -2.5,
+     -8.5
+    ],
+    "hi16": [
+     -1.7,
+     -1.8,
+     -10.5,
+     -0.5,
+     -2.2,
+     0.0,
+     -0.2,
+     -6.5,
+     -1.3,
+     -11.3,
+     -10.4,
+     -7.8,
+     -2.5,
+     -10.3,
+     -6.8,
+     -7.1
+    ]
+   },
+   "phone_mid16": [
+    -2.8,
+    -13.1,
+    -12.6,
+    -7.1,
+    -4.0,
+    -1.9,
+    -1.2,
+    -6.9,
+    -0.8,
+    -7.4,
+    -5.7,
+    -4.9,
+    -2.0,
+    -9.5,
+    0.0,
+    -7.4
+   ],
+   "lead_pitch": {
+    "balafon": {
+     "notes": 55,
+     "median_cents": -2.1,
+     "p90_abs_cents": 4.7,
+     "level_sd_db": 1.51
+    },
+    "flute": {
+     "notes": 49,
+     "median_cents": -1.2,
+     "p90_abs_cents": 10.7,
+     "level_sd_db": 2.4
+    },
+    "nyunga": {
+     "notes": 98,
+     "median_cents": -0.7,
+     "p90_abs_cents": 3.1,
+     "level_sd_db": 2.2
+    },
+    "bass": {
+     "notes": 86,
+     "median_cents": -0.2,
+     "p90_abs_cents": 4.3,
+     "level_sd_db": 0.69
+    }
+   },
+   "kick_stem_bloom_ms": 68.0
+  },
+  {
+   "file": "KONZO_V2_C_MOZAMBIQUE_GROOVE.wav",
+   "sr": 48000,
+   "subtype": "PCM_24",
+   "channels": 2,
+   "seconds": 20.8,
+   "lufs_integrated": -13.0,
+   "lufs_first_2s": -13.42,
+   "lufs_sections": {
+    "hook": -13.05,
+    "timbila": -13.3,
+    "guitar_break": -13.14,
+    "the_street": -12.93,
+    "final_hit": -13.22
+   },
+   "lufs_short_term_max": -12.65,
+   "true_peak_dbtp": -1.35,
+   "clipped_samples": 0,
+   "first_audible_ms": 0.31,
+   "peak_in_first_50ms_dbfs": -1.4,
+   "mono_foldown_lu": -0.06,
+   "stereo_correlation": 0.984,
+   "phone_lufs_drop": -5.57,
+   "click_candidates": 0,
+   "click_times": [],
+   "grit_median_db": -26.0,
+   "grit_worst_db": -17.3,
+   "grit_worst_at_s": 12,
+   "groove_bars_1_8": {
+    "lufs": -13.1,
+    "off_gap": -4.5,
+    "bass_gap": -3.2,
+    "bass_8off": -1.9,
+    "kick_bloom_ms": 65.0,
+    "bands": {
+     "31": -26.0,
+     "63": 0.0,
+     "125": -4.2,
+     "250": -12.7,
+     "500": -12.6,
+     "1000": -11.2,
+     "2000": -15.1,
+     "4000": -22.4,
+     "8000": -28.0,
+     "16000": -38.5
+    },
+    "side_mid": -20.8,
+    "side_mid_lo": -34.8,
+    "crest": 12.4,
+    "sub16": [
+     0.0,
+     -2.6,
+     -7.1,
+     -6.9,
+     -2.6,
+     -4.7,
+     -2.7,
+     -12.2,
+     -1.2,
+     -4.9,
+     -5.7,
+     -8.8,
+     -3.7,
+     -2.9,
+     -3.1,
+     -8.2
+    ],
+    "hi16": [
+     -1.1,
+     -7.1,
+     -3.1,
+     -5.3,
+     0.0,
+     -7.9,
+     -5.7,
+     -4.7,
+     -6.3,
+     -4.8,
+     -2.5,
+     -6.0,
+     -1.9,
+     -7.8,
+     -3.7,
+     -3.2
+    ]
+   },
+   "groove_drop": {
+    "lufs": -12.93,
+    "off_gap": -4.5,
+    "bass_gap": -3.2,
+    "bass_8off": -1.6,
+    "kick_bloom_ms": 70.0,
+    "bands": {
+     "31": -25.5,
+     "63": 0.0,
+     "125": -3.6,
+     "250": -13.5,
+     "500": -11.8,
+     "1000": -10.5,
+     "2000": -15.5,
+     "4000": -21.4,
+     "8000": -26.4,
+     "16000": -37.3
+    },
+    "side_mid": -20.3,
+    "side_mid_lo": -34.7,
+    "crest": 12.22,
+    "sub16": [
+     0.0,
+     -2.9,
+     -8.3,
+     -8.5,
+     -2.9,
+     -5.2,
+     -2.8,
+     -12.3,
+     -0.4,
+     -4.0,
+     -4.9,
+     -8.3,
+     -3.0,
+     -2.2,
+     -2.4,
+     -6.9
+    ],
+    "hi16": [
+     -1.4,
+     -7.6,
+     -4.2,
+     -11.1,
+     0.0,
+     -11.1,
+     -10.1,
+     -4.7,
+     -11.1,
+     -6.0,
+     -3.9,
+     -10.6,
+     -2.0,
+     -10.2,
+     -7.2,
+     -8.2
+    ]
+   },
+   "phone_mid16": [
+    -0.0,
+    -6.6,
+    -6.7,
+    -6.1,
+    -3.8,
+    -10.1,
+    -4.8,
+    -7.9,
+    -2.2,
+    -2.4,
+    0.0,
+    -3.1,
+    -1.2,
+    -0.1,
+    -1.0,
+    -3.0
+   ],
+   "lead_pitch": {
+    "gtr_lead": {
+     "notes": 57,
+     "median_cents": 0.5,
+     "p90_abs_cents": 13.6,
+     "level_sd_db": 1.45
+    },
+    "bal": {
+     "notes": 32,
+     "median_cents": -1.4,
+     "p90_abs_cents": 3.6,
+     "level_sd_db": 2.43
+    },
+    "mar": {
+     "notes": 33,
+     "median_cents": -0.6,
+     "p90_abs_cents": 6.6,
+     "level_sd_db": 1.4
+    },
+    "bass": {
+     "notes": 84,
+     "median_cents": -2.2,
+     "p90_abs_cents": 4.1,
+     "level_sd_db": 1.19
+    }
+   },
+   "kick_stem_bloom_ms": 50.0
+  }
+ ],
+ "hook_figures": {
+  "A": [
+   [
+    -3,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    -3,
+    2
+   ],
+   [
+    -2,
+    1
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    -4,
+    3
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    -3,
+    2
+   ],
+   [
+    -2,
+    1
+   ],
+   [
+    -2,
+    5
+   ]
+  ],
+  "B": [
+   [
+    3,
+    1
+   ],
+   [
+    -3,
+    2
+   ],
+   [
+    -5,
+    2
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    -5,
+    2
+   ],
+   [
+    -4,
+    2
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    -3,
+    2
+   ],
+   [
+    1,
+    8
+   ]
+  ],
+  "C": [
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    -3,
+    3
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    -3,
+    1
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    -3,
+    3
+   ],
+   [
+    -4,
+    2
+   ],
+   [
+    -5,
+    1
+   ],
+   [
+    2,
+    6
+   ]
+  ],
+  "B_flute": [
+   [
+    3,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    -7,
+    2
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    -5,
+    2
+   ]
+  ]
+ },
+ "melodic_distance": {
+  "A-B": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "A-C": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "B-C": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "A-B_flute": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "C-B_flute": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "A-KURU_V2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.25
+  },
+  "A-KONZO_A_THE_BOUNCE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "A-KONZO_B_DANCE_ADDICTION": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "A-KONZO_C_THE_UNEXPECTED_HIT": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "B-KURU_V2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "B-KONZO_A_THE_BOUNCE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "B-KONZO_B_DANCE_ADDICTION": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "B-KONZO_C_THE_UNEXPECTED_HIT": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "C-KURU_V2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "C-KONZO_A_THE_BOUNCE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "C-KONZO_B_DANCE_ADDICTION": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "C-KONZO_C_THE_UNEXPECTED_HIT": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "B_flute-KURU_V2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "B_flute-KONZO_A_THE_BOUNCE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "B_flute-KONZO_B_DANCE_ADDICTION": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "B_flute-KONZO_C_THE_UNEXPECTED_HIT": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  }
+ }
+}
