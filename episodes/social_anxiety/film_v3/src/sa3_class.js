@@ -27,7 +27,7 @@ const S3C = { hit: 22.6087, frz: 23.0435, rst: 23.9131, b15: 24.3478, b16: 26.08
 const S3C_NX = SA_COLS[2], S3C_NZ = SA_ROWS[3], S3C_NZS = SA_ROWS[3] + 0.42, S3C_NEYE = 1.19, S3C_NBZ = 5.47;
 // Ms Hale: the teacher with the books in the corridor; warm, a little tired, kind
 const S3C_TEACH = Object.assign({}, SA_COR_CAST.teach, { name: 'Ms Hale', legs: '#3a3642', shoeCol: '#5a3a24', trousers: '#3a3642' });
-// the one who answers: Maya (row 1, col 1), a quick girl with a pony and a teal hoodie
+// the one who answers: Maya (row 1, col 1), a quick girl with long black hair and an orange hoodie
 const S3C_MAYA = [1, 1];
 
 // ---------------------------------------------------------------- camera
@@ -132,7 +132,7 @@ function s3cFrontWall(ctx, C, t, o = {}) {
         const dp = saP(C, B.x0 + 0.42, B.y1 - 0.1, B.z + 0.002); if (dp[2] > 0.2) { const fs = C.f * 0.06 / dp[2]; ctx.fillStyle = '#2a3a6a'; ctx.font = `700 ${Math.round(fs)}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Tue 14 Oct', dp[0], dp[1]); ctx.fillStyle = '#a83a2a'; ctx.fillText('HW p.52', dp[0], dp[1] + fs * 1.3); }
         // the sum (written before the lesson's question); x = 5 and the tick written on cue
         const h = S3C_TH, X0 = S3C_TX, Y0 = S3C_TY, map = (X1, Y1) => (u, v) => { const p = s3cBoardPt(C, u, v, X1, Y1, h); return [p[0], p[1]]; }, lw = Math.max(1.5, C.f * 0.011 / Math.max(0.3, saP(C, X0, Y0, B.z)[2]));
-        s3cInk(ctx, S3C_EQ, map(X0, Y0), 1, lw, '#1f3a8a');
+        s3cInk(ctx, S3C_EQ, map(X0, Y0), o.eq ?? 1, lw, '#1f3a8a');
         if (o.ans > 0) s3cInk(ctx, S3C_ANS, map(X0 - 0.04, Y0 - 0.3), o.ans, lw, '#1f3a8a');
         if (o.tick > 0) s3cInk(ctx, S3C_TICK, map(X0 - 0.04 - S3C_ANS.w * h - 0.12, Y0 - 0.3), o.tick, lw * 1.15, '#2a8a4a');
         // the heading over the sum, in the same marker (a quick slanted 'Solve:')
@@ -274,7 +274,7 @@ function s3cBackStudent(ctx, C, S, t, Lt, o = {}) {
         const seat = saP(C, S.X, 0.47, Zs); ctx.save(); ctx.beginPath(); ctx.rect(-50, -50, W + 100, seat[1] + 50); ctx.clip();
         const j = rngFrom(S.seed * 17), ph = j() * 6, br = Math.sin(t * (1.5 + j() * 0.5) + ph);
         const g = o.turn ? o.turn(S, t) : 0, pt = o.pitch ? o.pitch(S, t) : (S.v2 && (S.v2.act === 'write' || S.v2.act === 'phone' || S.v2.act === 'flip') ? 0.6 : 0.1);
-        const sx = (j() - 0.5) * 30 + 6 * Math.sin(t * 0.7 + ph), roll = S.lean * 0.6 + 0.02 * Math.sin(t * 0.9 + ph);
+        const sx = (j() - 0.5) * 30 + 6 * Math.sin(t * 0.7 + ph) + 28 * g, roll = S.lean * 0.6 + 0.02 * Math.sin(t * 0.9 + ph) + 0.05 * g;
         s3cBackBust(ctx, hp[0], hp[1] + pt * 18 * s * 10, s, S.P, { turn: g, pitch: pt, roll, lx: o.lx ?? 1, t, breath: br, shift: sx, rim: Lt.rim, rimK: o.rimK ?? 1 });
         ctx.restore();
     }
@@ -731,14 +731,14 @@ function s3cNibAt(t) {
     if (t < S3C_W9.k0) { const g = smooth(clamp((t - S3C_W9.a1) / (S3C_W9.k0 - S3C_W9.a1))), a = W(Xa, s3cInkPt(S3C_ANS, 1)), b = W(Xt, s3cInkPt(S3C_TICK, 0)); return [lerp(a[0], b[0], g), lerp(a[1], b[1], g) + 0.03 * Math.sin(g * Math.PI), z + 0.04 * Math.sin(g * Math.PI)]; }
     return W(Xt, s3cInkPt(S3C_TICK, A.tick));
 }
-function s3cHaleWrite(x, C, t, Lt) {
+function s3cHaleWrite(x, C, t, Lt, o = {}) {
     // she stands at the board's near end (screen left of the sum) and writes away from herself with the screen-right
     // hand; then a step back from the board and the turn to the class, the marker hand opening toward Maya
-    const tn = easeInOut(clamp((t - S3C_W9.turn) / 0.3), 2), lean = easeInOut(clamp((t - S3C_W9.a0) / 0.5), 2), X = lerp(lerp(0.8, 0.73, lean), 0.86, tn), Z = lerp(0.45, 0.6, tn), open = easeOut(clamp((t - 33.63) / 0.26), 2);
-    const talk = (t > 33.6 && t < 33.84) ? Math.max(0, Math.sin((t - 33.6) / 0.24 * Math.PI * 2)) : 0, nod = Math.max(0, Math.sin(clamp((t - 33.78) / 0.3) * Math.PI));
+    const TN = o.turn === undefined ? S3C_W9.turn : o.turn, tn = TN == null ? 0 : easeInOut(clamp((t - TN) / 0.3), 2), lean = o.lean ?? easeInOut(clamp((t - S3C_W9.a0) / 0.5), 2), X = lerp(lerp(0.8, 0.73, lean), 0.86, tn), Z = lerp(0.45, 0.6, tn), open = TN == null ? 0 : easeOut(clamp((t - 33.63) / 0.26), 2);
+    const talk = TN != null && (t > 33.6 && t < 33.84) ? Math.max(0, Math.sin((t - 33.6) / 0.24 * Math.PI * 2)) : 0, nod = Math.max(0, Math.sin(clamp((t - 33.78) / 0.3) * Math.PI));
     const ex = { smile: lerp(0.15, 0.5, tn), cheek: 0.3 * tn, browUp: lerp(0.12, 0.36, tn) - 0.08 * talk, browIn: lerp(0.15, 0, tn), talk: 0.7 * talk, jaw: 0.22 * talk, lookX: lerp(-0.9, -0.3, easeOut(clamp((t - S3C_W9.turn + 0.04) / 0.12), 2)), lookY: lerp(0.1, 0.05, tn),
-        blink: saBlink(t, [33.58]), roll: lerp(0.03, -0.05, tn), pitch: 0.06 * nod, breath: Math.sin(t * 1.4) * 0.5, still: true };
-    const hd = s3cHdFor(C, X, Z, lerp(0.7, 0.12, tn)), nib = saP(C, ...s3cNibAt(t)), drop = easeInOut(clamp((t - S3C_W9.turn - 0.02) / 0.26), 2);
+        blink: saBlink(t, o.blinks || [33.58]), roll: lerp(0.03, -0.05, tn), pitch: 0.06 * nod, breath: Math.sin(t * 1.4) * 0.5, still: true };
+    const hd = s3cHdFor(C, X, Z, lerp(0.7, 0.12, tn)), nib = saP(C, ...(o.nib ? o.nib(t) : s3cNibAt(t))), drop = TN == null ? 0 : easeInOut(clamp((t - TN - 0.02) / 0.26), 2);
     return s3cFigAt(x, C, X, Z, hd, S3C_TEACH, ex, Lt, t, { fo: { weight: lerp(-0.45, 0.25, tn) + 0.03 * Math.sin(t * 0.9), legs: { L: { th: lerp(0.06, -0.02, tn), kn: lerp(0.12, 0.03, tn), fd: -0.3 }, R: { th: lerp(-0.05, 0.05, tn), kn: lerp(0.02, 0.14, tn), fd: 0.45 } } },
         armsFn: (hp, s, e) => {
             const sw = 8 * Math.sin(t * 1.3);
@@ -799,3 +799,79 @@ shot(33.9131, S3C.end, (ctx, lt, t) => {
         L: { w: [X + 0.2, h, S3C_NBZ + 0.24], pose: 'relaxed', roll: -0.15, pitch: 1.0 } });
     sa2Falloff(ctx, C, 1);
 }, { post: (lt, t) => ({ grade: saGradeMix(0.25), vig: 0.9, grain: 0.066 }) });
+
+// ================================================================ R · 55.652-57.391: THE REVEAL (what really happened that morning)
+// the opening's door moment again, objectively, from the back of the room (the class seen from behind: the rig draws no
+// backs of whole figures, so the camera stands where the faces are away from us): on the section's kick the door opens,
+// Noah slips in with his head down, his fist on the strap, and walks up the side aisle toward us. Three of them look up
+// for a moment (a cheek turning to the door) and go straight back to their own things; one doesn't look at all. Ms Hale
+// keeps writing the sum on the board. Halfway he risks a look up at the class: nobody is looking at him
+const S3C_RV = { door: S3C.rv0, in: 55.72, look: 56.84 };
+const S3C_GLANCE = { '2,3': [55.8, 56.16, -0.9], '1,3': [55.74, 56.3, -0.85], '0,2': [55.95, 56.42, -0.82] };   // [up, back down, turn]
+// Noah walking (whole figure) at X, Z with heading hd: the V2 gait, pack and strap fist (sa2cNoahWalk, placed anywhere)
+function s3cNoahWalk(ctx, C, t, X0, Z, hd, ex, Lt) {
+    const P = SA_NOAH, g = sa2cGait(t), X = X0 + 0.018 * g.lat, Wl = saWalkLegs(t, SA2C_T0, { amp: 0.92 });
+    const e = Object.assign({ breath: 0.25 * g.h, roll: 0.022 * g.latF + 0.008 * g.hit, bodyYaw: 0.07 * g.yawB, yaw: -0.03 * g.yawB }, ex);
+    e.pitch = (ex.pitch || 0) + 0.025 * g.hit - 0.01 * g.h;
+    const ft = saP(C, X, 0, Z), ey = saP(C, X, 1.6 - 0.017 * g.h, Z); if (ft[2] < 0.25) return null;
+    const hc = saHead(C.pos[0] - X, C.pos[2] - Z), rel = -saWrap(hd - hc) * 0.85;
+    e.yaw = clamp(rel + (e.yaw || 0), -0.5, 0.5);
+    const fo = { bodyYaw: clamp(rel * 0.9 + e.bodyYaw, -0.6, 0.6), legs: Wl.legs, weight: Wl.weight * 0.8, hipX: 10 * g.lat, ex: e };
+    const S = cvFig2Solve(P, fo), s = (ft[1] - ey[1]) / S.low, fx = ft[0] + g.lat * 6 * s, fy = ft[1], hp = [fx, fy - S.low * s];
+    e.bodyYaw = S.by;
+    const sw = g.arm, sk = cv2Socket(hp[0], hp[1], s, P, e, { kind: S.G.kind }, -1);
+    fo.arms = { L: { w: [sk[0] - (14 - 14 * sw) * s, sk[1] + (905 - 90 * Math.max(0, sw) - 30 * Math.max(0, -sw)) * s], elbow: [sk[0] - (40 - 12 * sw) * s, sk[1] + (480 - 30 * Math.max(0, sw)) * s], handFn: sa2cHandFn(P.skin, Lt, { pose: SA2C_HANG, roll: 1.5 - 0.15 * sw, pitch: 0.2 * sw, size: 1.08, bend: 0.1 }) }, R: false };
+    ctx.save(); ctx.translate((g.latF - g.lat) * 14 * s, g.packD * 16 * s); saPackTop(ctx, hp[0], hp[1], s, P, e, Lt, { kind: S.G.kind }); ctx.restore();
+    const out = {}; fo.out = out; cvFig2(ctx, fx, fy, s, P, fo, Lt, t);
+    saStraps(ctx, hp[0], hp[1], s, P, e, Lt, t, { kind: S.G.kind, pull: { L: 0.15 + 0.35 * clamp(g.packD), R: 0 } }, [-1]);
+    sa2cNoahGrip(ctx, hp, s, e, Lt, t, { kind: S.G.kind, sq: 0.6, pull: 4 + 14 * clamp(g.packD) });
+    return { s, e, hp, out };
+}
+function s3cNoahPath(t) {   // in at the door, a half step to clear the swinging leaf, then up the side aisle toward the back
+    const u = Math.max(0, t - S3C_RV.in), Z = 0.05 + 1.12 * u - 0.12 * (1 - Math.exp(-u / 0.25)), X = lerp(3.48, 3.02, smooth(clamp(u / 0.7)));
+    return { X, Z, hd: saHead(lerp(-0.6, -0.08, smooth(clamp(u / 0.7))), 1) };
+}
+// the class from behind and Noah walking among them (far to near), the room, Ms Hale writing the sum's start
+function s3cRevealScene(ctx, C, t, Lt, o = {}) {
+    const N = s3cNoahPath(t), eq = lerp(0.1, 0.52, clamp((t - S3C.rv0) / 1.74));
+    const nibEq = tt => { const q = s3cInkPt(S3C_EQ, lerp(0.1, 0.52, clamp((tt - S3C.rv0) / 1.74))); return [S3C_TX - q[0] * S3C_TH, S3C_TY - q[1] * S3C_TH, S3C_WB.z + 0.003 + 0.035 * q[2]]; };
+    s3cRoomFront(ctx, C, t, { sun: 1, door: o.door, eq, bgBlur: o.bgBlur || 0, inShell: o.bgBlur ? x => { saTeacherDesk(x, C, t); s3cHaleWrite(x, C, t, Lt, { turn: null, lean: 0.3 + 0.2 * Math.sin(t * 0.8), nib: nibEq, blinks: [56.2, 57.05] }); } : null }, x => {
+        if (!o.bgBlur) { saTeacherDesk(x, C, t); s3cHaleWrite(x, C, t, Lt, { turn: null, lean: 0.3 + 0.2 * Math.sin(t * 0.8), nib: nibEq, blinks: [56.2, 57.05] }); }
+        const items = SA_CLASS.map(S => ({ z: saToCam(C, S.X, 1.1, S.Zd + 0.42)[2], S })).filter(q => q.z > 0.3);
+        items.push({ z: saToCam(C, N.X, 1.1, N.Z)[2], noah: 1 });
+        items.sort((a, b) => b.z - a.z);
+        for (const q of items) {
+            if (q.noah) { if (t < S3C_RV.in) continue;
+                const lk = smooth(clamp((t - S3C_RV.look) / 0.1)) * (1 - smooth(clamp((t - S3C_RV.look - 0.42) / 0.16))), sweep = smooth(clamp((t - S3C_RV.look - 0.12) / 0.22));
+                const ex = { browIn: 0.45, browUp: 0.3 + 0.15 * lk, press: 0.35, shoulders: 0.3, open: lerp(0.75, 1, lk), pitch: lerp(0.18, 0.04, lk), lookX: lerp(0.05, lerp(-0.35, 0.3, sweep), lk), lookY: lerp(1.0, -0.05, lk), blink: saBlink(t, [55.9, S3C_RV.look - 0.06, 57.12]) };
+                // the doorway: until he is clear of the wall, only the opening (and the floor in front) shows him
+                const clipK = N.Z < 0.3; if (clipK) { x.save(); const D = SA_DOOR; x.beginPath(); saPath(x, C, [[D.xa, -0.05, 0.01], [D.xb, -0.05, 0.01], [D.xb, D.h, 0.01], [D.xa, D.h, 0.01]]); const f0 = saP(C, D.xa, 0, 1.5), f1 = saP(C, D.xb, 0, 1.5); x.rect(Math.min(f0[0], f1[0]) - 200, Math.max(f0[1], f1[1]) - 10, Math.abs(f1[0] - f0[0]) + 400, H); x.clip(); }
+                s3cNoahWalk(x, C, t, N.X, N.Z, N.hd, ex, Lt);
+                if (clipK) x.restore();
+                continue; }
+            const S = q.S, G = S3C_GLANCE[S.r + ',' + S.c];
+            const gk = G ? easeOut(clamp((t - G[0]) / 0.12), 2) * (1 - easeInOut(clamp((t - G[1]) / 0.26), 2)) : 0;
+            const busy = S.act === 'phone' || S.act === 'write' ? 0.6 : (S.act === 'board' ? 0.12 : 0.35);
+            const b = o.dof ? o.dof(q.z) : 0;
+            s3cDof(x, 's3cRv', b, y => s3cBackStudent(y, C, S, t, Lt, { lx: -1, turn: () => (G ? G[2] : 0) * gk + 0.03 * Math.sin(t * 0.7 + S.seed), pitch: () => lerp(busy, 0.02, gk) }));
+        }
+    });
+}
+// the door: open on the section's kick, a small bounce off the stop, then its closer eases it shut behind him
+function s3cDoorAt(t) { const a = 1.35 * easeOut(clamp((t - S3C_RV.door) / 0.22), 2.4) + 0.03 * Math.sin(clamp((t - S3C_RV.door - 0.22) / 0.5) * Math.PI) * Math.exp(-(t - S3C_RV.door) / 0.6);
+    return a * (1 - 0.92 * easeInOut(clamp((t - 56.35) / 1.0), 2)); }
+// R1 55.652-56.522: wide from the back of the room: the door, Ms Hale at the board, the class's backs; the glances
+function s3cCamR(t) { const u = easeInOut(clamp((t - S3C.rv0) / 0.87), 2), d = saDrift(t, 0.004, 29);
+    return s3cLook([1.7 + d.x - 0.05 * u, 1.65 + d.y, 6.9 - 0.12 * u], [lerp(2.0, 2.1, u), 1.15, 0.2 + 0.2 * u], 1500 + 80 * u, { cy: 720 }); }
+shot(S3C.rv0, 56.5217, (ctx, lt, t) => {
+    const C = s3cCamR(t);
+    s3cRevealScene(ctx, C, t, LT_SA_SCHOOL, { door: s3cDoorAt(t), dof: z => z < 1.6 ? clamp((1.6 - z) * 6, 0, 7) : 0 });
+}, { post: { grade: SA_GRADE.real, vig: 0.78, grain: 0.062 } });
+// R2 56.522-57.391: down the side aisle: he comes toward us past the backs of the c3 column, all at their own business;
+// he risks a look up at them (56.42+): nobody is looking. Ms Hale soft at the board, still writing; the door swings shut
+function s3cCamR2(t) { const u = easeInOut(clamp((t - 56.5217) / 0.87), 2), d = saDrift(t, 0.004, 31), N = s3cNoahPath(t);
+    return s3cLook([2.55 + d.x, 1.5 + d.y, 5.6 - 0.08 * u], [lerp(2.02, 2.12, u) + 0.1 * (N.Z - 1.3), 1.3, 0.6], 1500 + 120 * u, { cy: 700 }); }
+shot(56.5217, S3C.rv1, (ctx, lt, t) => {
+    const C = s3cCamR2(t), N = s3cNoahPath(t), fz = saToCam(C, N.X, 1.4, N.Z)[2];
+    s3cRevealScene(ctx, C, t, LT_SA_SCHOOL, { door: s3cDoorAt(t), bgBlur: 2.2, dof: z => clamp(C.f * Math.abs(1 / fz - 1 / z) * 0.006, 0, 9) });
+}, { post: { grade: SA_GRADE.real, vig: 0.8, grain: 0.062 } });
