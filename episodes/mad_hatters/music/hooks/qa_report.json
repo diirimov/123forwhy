@@ -1,0 +1,545 @@
+{
+ "files": [
+  {
+   "file": "MAD_HATTERS_V1_VICTORIAN_DANCE",
+   "ver": "V1",
+   "sr": 48000,
+   "subtype": "PCM_24",
+   "channels": 2,
+   "seconds": 15.2055,
+   "lufs_integrated": -13.0,
+   "lufs_first_2s": -13.09,
+   "lufs_sections": {
+    "hook": -13.05,
+    "answer": -13.5,
+    "hook_full": -12.96,
+    "slip": -12.52,
+    "run": -12.35
+   },
+   "lufs_short_term_max": -12.24,
+   "true_peak_dbtp": -1.59,
+   "clipped_samples": 0,
+   "first_audible_ms": 0.33,
+   "peak_first_50ms_dbfs": -5.8,
+   "mono_foldown_lu": -0.1,
+   "stereo_corr": 0.976,
+   "phone_lufs_drop": -4.19,
+   "click_candidates": 0,
+   "click_times": [],
+   "grit_median_db": -23.9,
+   "grit_worst_db": -19.4,
+   "groove": {
+    "lufs": -13.07,
+    "off_gap": -3.9,
+    "bass_gap": -3.6,
+    "bass_8off": -3.9,
+    "kick_bloom_ms": 107.0,
+    "bands": {
+     "31": -21.0,
+     "63": 0.0,
+     "125": -5.5,
+     "250": -13.2,
+     "500": -8.4,
+     "1000": -13.5,
+     "2000": -13.8,
+     "4000": -20.1,
+     "8000": -27.3,
+     "16000": -37.5
+    },
+    "side_mid": -19.0,
+    "side_mid_lo": -47.3,
+    "crest": 11.81,
+    "hi16": [
+     -5.4,
+     -8.1,
+     -3.6,
+     -8.1,
+     0.0,
+     -9.0,
+     -2.8,
+     -6.1,
+     -6.2,
+     -9.0,
+     -3.8,
+     -6.2,
+     -0.4,
+     -7.0,
+     -4.4,
+     -6.1
+    ]
+   },
+   "phone_mid16": [
+    -3.4,
+    -12.8,
+    -1.0,
+    -3.0,
+    -2.4,
+    -2.6,
+    -1.0,
+    -2.7,
+    -5.9,
+    -10.7,
+    -2.4,
+    -3.1,
+    -3.0,
+    -3.4,
+    0.0,
+    -2.6
+   ],
+   "lead_pitch": {
+    "lead": {
+     "notes": 69,
+     "median_cents": -4.6,
+     "p90_abs_cents": 15.7,
+     "level_sd_db": 2.44
+    },
+    "pizz": {
+     "notes": 47,
+     "median_cents": 5.1,
+     "p90_abs_cents": 22.5,
+     "level_sd_db": 1.67
+    },
+    "bass": {
+     "notes": 55,
+     "median_cents": 0.7,
+     "p90_abs_cents": 5.9,
+     "level_sd_db": 3.01
+    }
+   },
+   "kick_stem_bloom_ms": 98.0
+  },
+  {
+   "file": "MAD_HATTERS_V2_POISONED_WALTZ",
+   "ver": "V2",
+   "sr": 48000,
+   "subtype": "PCM_24",
+   "channels": 2,
+   "seconds": 15.72,
+   "lufs_integrated": -13.0,
+   "lufs_first_2s": -13.25,
+   "lufs_sections": {
+    "music_box": -13.4,
+    "climb": -13.9,
+    "drop": -12.54,
+    "neapolitan": -12.56
+   },
+   "lufs_short_term_max": -12.43,
+   "true_peak_dbtp": -1.35,
+   "clipped_samples": 0,
+   "first_audible_ms": 0.35,
+   "peak_first_50ms_dbfs": -6.0,
+   "mono_foldown_lu": -0.13,
+   "stereo_corr": 0.97,
+   "phone_lufs_drop": -4.65,
+   "click_candidates": 0,
+   "click_times": [],
+   "grit_median_db": -26.0,
+   "grit_worst_db": -22.3,
+   "groove": {
+    "lufs": -13.07,
+    "off_gap": -4.7,
+    "bass_gap": -4.5,
+    "bass_8off": -3.4,
+    "kick_bloom_ms": 75.0,
+    "bands": {
+     "31": -18.1,
+     "63": 0.0,
+     "125": -5.0,
+     "250": -10.0,
+     "500": -12.1,
+     "1000": -9.5,
+     "2000": -17.0,
+     "4000": -19.6,
+     "8000": -26.6,
+     "16000": -37.5
+    },
+    "side_mid": -18.3,
+    "side_mid_lo": -48.4,
+    "crest": 11.93,
+    "hi16": [
+     -6.6,
+     -6.4,
+     -7.8,
+     -10.4,
+     -0.2,
+     -8.2,
+     -8.3,
+     -8.8,
+     -6.0,
+     -7.1,
+     -7.8,
+     -10.4,
+     0.0,
+     -5.6,
+     -8.6,
+     -8.5
+    ]
+   },
+   "phone_mid16": [
+    -2.0,
+    0.0,
+    -1.3,
+    -3.0,
+    -2.6,
+    -2.7,
+    -2.0,
+    -0.1,
+    -1.1,
+    -1.4,
+    -2.0,
+    -3.0,
+    -1.8,
+    -0.1,
+    -1.9,
+    -0.7
+   ],
+   "lead_pitch": {
+    "lead": {
+     "notes": 37,
+     "median_cents": 0.8,
+     "p90_abs_cents": 4.5,
+     "level_sd_db": 1.35
+    },
+    "answer": {
+     "notes": 24,
+     "median_cents": -9.4,
+     "p90_abs_cents": 13.9,
+     "level_sd_db": 1.61
+    },
+    "bass": {
+     "notes": 93,
+     "median_cents": 16.5,
+     "p90_abs_cents": 19.6,
+     "level_sd_db": 0.33
+    }
+   },
+   "kick_stem_bloom_ms": 106.0
+  },
+  {
+   "file": "MAD_HATTERS_V3_MERCURY_MADNESS",
+   "ver": "V3",
+   "sr": 48000,
+   "subtype": "PCM_24",
+   "channels": 2,
+   "seconds": 14.9996,
+   "lufs_integrated": -13.0,
+   "lufs_first_2s": -12.84,
+   "lufs_sections": {
+    "motif": -13.09,
+    "windup": -13.94,
+    "drop": -12.6,
+    "madness": -12.89
+   },
+   "lufs_short_term_max": -12.43,
+   "true_peak_dbtp": -1.35,
+   "clipped_samples": 0,
+   "first_audible_ms": 0.35,
+   "peak_first_50ms_dbfs": -6.4,
+   "mono_foldown_lu": -0.18,
+   "stereo_corr": 0.952,
+   "phone_lufs_drop": -2.95,
+   "click_candidates": 0,
+   "click_times": [],
+   "grit_median_db": -23.7,
+   "grit_worst_db": -20.2,
+   "groove": {
+    "lufs": -13.02,
+    "off_gap": -2.2,
+    "bass_gap": -2.3,
+    "bass_8off": -4.9,
+    "kick_bloom_ms": 129.0,
+    "bands": {
+     "31": -17.0,
+     "63": 0.0,
+     "125": -4.4,
+     "250": -11.4,
+     "500": -8.9,
+     "1000": -7.6,
+     "2000": -11.9,
+     "4000": -18.0,
+     "8000": -25.3,
+     "16000": -36.9
+    },
+    "side_mid": -16.1,
+    "side_mid_lo": -52.7,
+    "crest": 12.27,
+    "hi16": [
+     -5.6,
+     0.0,
+     -6.1,
+     -6.2,
+     -0.4,
+     -9.8,
+     -4.1,
+     -2.9,
+     -3.6,
+     -3.1,
+     -10.0,
+     -7.9,
+     -1.6,
+     -9.4,
+     -7.4,
+     -10.1
+    ]
+   },
+   "phone_mid16": [
+    -6.0,
+    -1.2,
+    -5.5,
+    -2.3,
+    -0.7,
+    -14.5,
+    -2.6,
+    0.0,
+    -4.5,
+    -7.2,
+    -8.6,
+    -4.8,
+    -2.9,
+    -12.0,
+    -5.8,
+    -5.7
+   ],
+   "lead_pitch": {
+    "lead": {
+     "notes": 32,
+     "median_cents": -5.0,
+     "p90_abs_cents": 46.1,
+     "level_sd_db": 0.69
+    },
+    "violin_run": {
+     "notes": 20,
+     "median_cents": 0.0,
+     "p90_abs_cents": 6.3,
+     "level_sd_db": 1.15
+    },
+    "bass": {
+     "notes": 62,
+     "median_cents": -0.5,
+     "p90_abs_cents": 6.0,
+     "level_sd_db": 1.4
+    }
+   },
+   "kick_stem_bloom_ms": 113.0
+  }
+ ],
+ "reference_groove": {
+  "TETANUS": {
+   "off_gap": -2.9,
+   "bass_8off": -4.5,
+   "bloom": 107
+  },
+  "KURU_V2": {
+   "off_gap": -1.8,
+   "bass_8off": -4.0,
+   "bloom": 96
+  },
+  "VAMP_V2": {
+   "off_gap": -5.0,
+   "bass_8off": -4.7,
+   "bloom": 119
+  }
+ },
+ "hook_figures": {
+  "V1": [
+   [
+    5,
+    2
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    -5,
+    2
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -3,
+    2
+   ],
+   [
+    8,
+    4
+   ]
+  ],
+  "V2": [
+   [
+    1,
+    6
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -2,
+    4
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    -2,
+    4
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    -3,
+    2
+   ],
+   [
+    8,
+    4
+   ]
+  ],
+  "V3": [
+   [
+    -1,
+    3
+   ],
+   [
+    -2,
+    3
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    -4,
+    8
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    -2,
+    3
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    -3,
+    8
+   ]
+  ]
+ },
+ "melodic_distance": {
+  "V1-V2": {
+   "shared_interval_rhythm_trigrams": 0.14,
+   "shared_interval_trigrams": 0.29
+  },
+  "V1-V3": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "V1-TETANUS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "V1-TETANUS_ANS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "V1-KURU_V2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "V1-DANCING_PLAGUE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "V2-V3": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "V2-TETANUS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.14
+  },
+  "V2-TETANUS_ANS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.14
+  },
+  "V2-KURU_V2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.25
+  },
+  "V2-DANCING_PLAGUE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "V3-TETANUS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "V3-TETANUS_ANS": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "V3-KURU_V2": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  },
+  "V3-DANCING_PLAGUE": {
+   "shared_interval_rhythm_trigrams": 0.0,
+   "shared_interval_trigrams": 0.0
+  }
+ }
+}

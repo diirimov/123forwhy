@@ -1,0 +1,1404 @@
+{
+ "title": "THE MAD HATTERS : MERCURY MADNESS",
+ "file": "MAD_HATTERS_V3_MERCURY_MADNESS.wav",
+ "bpm": 136.0,
+ "key": "B minor (harmonic A#; Phrygian bII C major)",
+ "swing_16th": 0.5,
+ "swing_8th": 0.5,
+ "time_signature": "4/4",
+ "first_downbeat_s": 0.0,
+ "sample_rate": 48000,
+ "bit_depth": 24,
+ "channels": 2,
+ "duration_s": 14.9996,
+ "beat_s": 0.441176,
+ "bar_s": 1.764706,
+ "final_hit_s": 14.1176,
+ "stops": [
+  {
+   "start": 6.6176,
+   "end": 7.0588,
+   "ms": 441
+  }
+ ],
+ "sections": [
+  {
+   "bar": 1,
+   "t": 0.0,
+   "name": "motif",
+   "description": "Signature motif (strings spiccato) from sample 0, orchestra answers, factory groove"
+  },
+  {
+   "bar": 4,
+   "t": 5.2941,
+   "name": "windup",
+   "description": "F#7; kick drop on beat 4 while the factory winds up"
+  },
+  {
+   "bar": 5,
+   "t": 7.0588,
+   "name": "drop",
+   "description": "Motif doubled by brass + anvil, denser stabs, tambourine 16ths"
+  },
+  {
+   "bar": 7,
+   "t": 10.5882,
+   "name": "madness",
+   "description": "Phrygian bII C major; bar 8 F#7 violin run up into the final Bm hit"
+  }
+ ],
+ "chords": [
+  {
+   "t": 0.0,
+   "bar": 1,
+   "step": 0,
+   "chord": "Bm"
+  },
+  {
+   "t": 1.7647,
+   "bar": 2,
+   "step": 0,
+   "chord": "G"
+  },
+  {
+   "t": 3.5294,
+   "bar": 3,
+   "step": 0,
+   "chord": "Em"
+  },
+  {
+   "t": 5.2941,
+   "bar": 4,
+   "step": 0,
+   "chord": "F#7"
+  },
+  {
+   "t": 7.0588,
+   "bar": 5,
+   "step": 0,
+   "chord": "Bm"
+  },
+  {
+   "t": 8.8235,
+   "bar": 6,
+   "step": 0,
+   "chord": "G"
+  },
+  {
+   "t": 10.5882,
+   "bar": 7,
+   "step": 0,
+   "chord": "C"
+  },
+  {
+   "t": 12.3529,
+   "bar": 8,
+   "step": 0,
+   "chord": "F#7"
+  }
+ ],
+ "cues": [
+  {
+   "t": 0.0,
+   "kind": "kick",
+   "label": "kick bar 1 step 0",
+   "strength": 1
+  },
+  {
+   "t": 0.4412,
+   "kind": "kick",
+   "label": "kick bar 1 step 4",
+   "strength": 1
+  },
+  {
+   "t": 0.8824,
+   "kind": "kick",
+   "label": "kick bar 1 step 8",
+   "strength": 1
+  },
+  {
+   "t": 1.2132,
+   "kind": "stab",
+   "label": "orchestral stab Bm",
+   "strength": 2
+  },
+  {
+   "t": 1.3235,
+   "kind": "kick",
+   "label": "kick bar 1 step 12",
+   "strength": 1
+  },
+  {
+   "t": 1.5441,
+   "kind": "stab",
+   "label": "orchestral stab Bm",
+   "strength": 2
+  },
+  {
+   "t": 1.7647,
+   "kind": "kick",
+   "label": "kick bar 2 step 0",
+   "strength": 1
+  },
+  {
+   "t": 2.2059,
+   "kind": "kick",
+   "label": "kick bar 2 step 4",
+   "strength": 1
+  },
+  {
+   "t": 2.6471,
+   "kind": "kick",
+   "label": "kick bar 2 step 8",
+   "strength": 1
+  },
+  {
+   "t": 2.9779,
+   "kind": "stab",
+   "label": "orchestral stab G",
+   "strength": 2
+  },
+  {
+   "t": 3.0882,
+   "kind": "kick",
+   "label": "kick bar 2 step 12",
+   "strength": 1
+  },
+  {
+   "t": 3.5294,
+   "kind": "kick",
+   "label": "kick bar 3 step 0",
+   "strength": 1
+  },
+  {
+   "t": 3.9706,
+   "kind": "kick",
+   "label": "kick bar 3 step 4",
+   "strength": 1
+  },
+  {
+   "t": 4.4118,
+   "kind": "kick",
+   "label": "kick bar 3 step 8",
+   "strength": 1
+  },
+  {
+   "t": 4.7426,
+   "kind": "stab",
+   "label": "orchestral stab Em",
+   "strength": 2
+  },
+  {
+   "t": 4.8529,
+   "kind": "kick",
+   "label": "kick bar 3 step 12",
+   "strength": 1
+  },
+  {
+   "t": 5.0735,
+   "kind": "stab",
+   "label": "orchestral stab Em",
+   "strength": 2
+  },
+  {
+   "t": 5.2941,
+   "kind": "kick",
+   "label": "kick bar 4 step 0",
+   "strength": 1
+  },
+  {
+   "t": 5.7353,
+   "kind": "kick",
+   "label": "kick bar 4 step 4",
+   "strength": 1
+  },
+  {
+   "t": 6.1765,
+   "kind": "kick",
+   "label": "kick bar 4 step 8",
+   "strength": 1
+  },
+  {
+   "t": 6.5074,
+   "kind": "stab",
+   "label": "orchestral stab F#7",
+   "strength": 2
+  },
+  {
+   "t": 6.6176,
+   "kind": "FREEZE",
+   "label": "kick drops on beat 4 of bar 4: the factory winds up (ratchet run, double piston)",
+   "strength": 3
+  },
+  {
+   "t": 7.0588,
+   "kind": "kick",
+   "label": "kick bar 5 step 0",
+   "strength": 1
+  },
+  {
+   "t": 7.0588,
+   "kind": "DROP",
+   "label": "bar 5: brass + anvil join the motif, tambourine 16ths, more stabs",
+   "strength": 3
+  },
+  {
+   "t": 7.5,
+   "kind": "kick",
+   "label": "kick bar 5 step 4",
+   "strength": 1
+  },
+  {
+   "t": 7.9412,
+   "kind": "kick",
+   "label": "kick bar 5 step 8",
+   "strength": 1
+  },
+  {
+   "t": 8.2721,
+   "kind": "stab",
+   "label": "orchestral stab Bm",
+   "strength": 2
+  },
+  {
+   "t": 8.3824,
+   "kind": "kick",
+   "label": "kick bar 5 step 12",
+   "strength": 1
+  },
+  {
+   "t": 8.4926,
+   "kind": "stab",
+   "label": "orchestral stab Bm",
+   "strength": 2
+  },
+  {
+   "t": 8.6029,
+   "kind": "stab",
+   "label": "orchestral stab Bm",
+   "strength": 2
+  },
+  {
+   "t": 8.8235,
+   "kind": "kick",
+   "label": "kick bar 6 step 0",
+   "strength": 1
+  },
+  {
+   "t": 9.2647,
+   "kind": "kick",
+   "label": "kick bar 6 step 4",
+   "strength": 1
+  },
+  {
+   "t": 9.7059,
+   "kind": "kick",
+   "label": "kick bar 6 step 8",
+   "strength": 1
+  },
+  {
+   "t": 10.0368,
+   "kind": "stab",
+   "label": "orchestral stab G",
+   "strength": 2
+  },
+  {
+   "t": 10.1471,
+   "kind": "kick",
+   "label": "kick bar 6 step 12",
+   "strength": 1
+  },
+  {
+   "t": 10.5882,
+   "kind": "kick",
+   "label": "kick bar 7 step 0",
+   "strength": 1
+  },
+  {
+   "t": 10.5882,
+   "kind": "MADNESS",
+   "label": "bar 7: Phrygian bII C major",
+   "strength": 2
+  },
+  {
+   "t": 11.0294,
+   "kind": "kick",
+   "label": "kick bar 7 step 4",
+   "strength": 1
+  },
+  {
+   "t": 11.4706,
+   "kind": "kick",
+   "label": "kick bar 7 step 8",
+   "strength": 1
+  },
+  {
+   "t": 11.8015,
+   "kind": "stab",
+   "label": "orchestral stab C",
+   "strength": 2
+  },
+  {
+   "t": 11.9118,
+   "kind": "kick",
+   "label": "kick bar 7 step 12",
+   "strength": 1
+  },
+  {
+   "t": 12.0221,
+   "kind": "stab",
+   "label": "orchestral stab C",
+   "strength": 2
+  },
+  {
+   "t": 12.1324,
+   "kind": "stab",
+   "label": "orchestral stab C",
+   "strength": 2
+  },
+  {
+   "t": 12.3529,
+   "kind": "kick",
+   "label": "kick bar 8 step 0",
+   "strength": 1
+  },
+  {
+   "t": 12.7941,
+   "kind": "kick",
+   "label": "kick bar 8 step 4",
+   "strength": 1
+  },
+  {
+   "t": 13.2353,
+   "kind": "kick",
+   "label": "kick bar 8 step 8",
+   "strength": 1
+  },
+  {
+   "t": 13.5662,
+   "kind": "stab",
+   "label": "orchestral stab F#7",
+   "strength": 2
+  },
+  {
+   "t": 13.6765,
+   "kind": "kick",
+   "label": "kick bar 8 step 12",
+   "strength": 1
+  },
+  {
+   "t": 14.1176,
+   "kind": "FINAL_HIT",
+   "label": "final hit B minor (bar 9 downbeat)",
+   "strength": 3
+  }
+ ],
+ "kicks": [
+  0.0,
+  0.4412,
+  0.8824,
+  1.3235,
+  1.7647,
+  2.2059,
+  2.6471,
+  3.0882,
+  3.5294,
+  3.9706,
+  4.4118,
+  4.8529,
+  5.2941,
+  5.7353,
+  6.1765,
+  7.0588,
+  7.5,
+  7.9412,
+  8.3824,
+  8.8235,
+  9.2647,
+  9.7059,
+  10.1471,
+  10.5882,
+  11.0294,
+  11.4706,
+  11.9118,
+  12.3529,
+  12.7941,
+  13.2353,
+  13.6765,
+  14.1176
+ ],
+ "beats": [
+  {
+   "i": 0,
+   "t": 0.0,
+   "bar": 1,
+   "beat": 1,
+   "downbeat": true,
+   "frame60": 0
+  },
+  {
+   "i": 1,
+   "t": 0.4412,
+   "bar": 1,
+   "beat": 2,
+   "downbeat": false,
+   "frame60": 26
+  },
+  {
+   "i": 2,
+   "t": 0.8824,
+   "bar": 1,
+   "beat": 3,
+   "downbeat": false,
+   "frame60": 53
+  },
+  {
+   "i": 3,
+   "t": 1.3235,
+   "bar": 1,
+   "beat": 4,
+   "downbeat": false,
+   "frame60": 79
+  },
+  {
+   "i": 4,
+   "t": 1.7647,
+   "bar": 2,
+   "beat": 1,
+   "downbeat": true,
+   "frame60": 106
+  },
+  {
+   "i": 5,
+   "t": 2.2059,
+   "bar": 2,
+   "beat": 2,
+   "downbeat": false,
+   "frame60": 132
+  },
+  {
+   "i": 6,
+   "t": 2.6471,
+   "bar": 2,
+   "beat": 3,
+   "downbeat": false,
+   "frame60": 159
+  },
+  {
+   "i": 7,
+   "t": 3.0882,
+   "bar": 2,
+   "beat": 4,
+   "downbeat": false,
+   "frame60": 185
+  },
+  {
+   "i": 8,
+   "t": 3.5294,
+   "bar": 3,
+   "beat": 1,
+   "downbeat": true,
+   "frame60": 212
+  },
+  {
+   "i": 9,
+   "t": 3.9706,
+   "bar": 3,
+   "beat": 2,
+   "downbeat": false,
+   "frame60": 238
+  },
+  {
+   "i": 10,
+   "t": 4.4118,
+   "bar": 3,
+   "beat": 3,
+   "downbeat": false,
+   "frame60": 265
+  },
+  {
+   "i": 11,
+   "t": 4.8529,
+   "bar": 3,
+   "beat": 4,
+   "downbeat": false,
+   "frame60": 291
+  },
+  {
+   "i": 12,
+   "t": 5.2941,
+   "bar": 4,
+   "beat": 1,
+   "downbeat": true,
+   "frame60": 318
+  },
+  {
+   "i": 13,
+   "t": 5.7353,
+   "bar": 4,
+   "beat": 2,
+   "downbeat": false,
+   "frame60": 344
+  },
+  {
+   "i": 14,
+   "t": 6.1765,
+   "bar": 4,
+   "beat": 3,
+   "downbeat": false,
+   "frame60": 371
+  },
+  {
+   "i": 15,
+   "t": 6.6176,
+   "bar": 4,
+   "beat": 4,
+   "downbeat": false,
+   "frame60": 397
+  },
+  {
+   "i": 16,
+   "t": 7.0588,
+   "bar": 5,
+   "beat": 1,
+   "downbeat": true,
+   "frame60": 424
+  },
+  {
+   "i": 17,
+   "t": 7.5,
+   "bar": 5,
+   "beat": 2,
+   "downbeat": false,
+   "frame60": 450
+  },
+  {
+   "i": 18,
+   "t": 7.9412,
+   "bar": 5,
+   "beat": 3,
+   "downbeat": false,
+   "frame60": 476
+  },
+  {
+   "i": 19,
+   "t": 8.3824,
+   "bar": 5,
+   "beat": 4,
+   "downbeat": false,
+   "frame60": 503
+  },
+  {
+   "i": 20,
+   "t": 8.8235,
+   "bar": 6,
+   "beat": 1,
+   "downbeat": true,
+   "frame60": 529
+  },
+  {
+   "i": 21,
+   "t": 9.2647,
+   "bar": 6,
+   "beat": 2,
+   "downbeat": false,
+   "frame60": 556
+  },
+  {
+   "i": 22,
+   "t": 9.7059,
+   "bar": 6,
+   "beat": 3,
+   "downbeat": false,
+   "frame60": 582
+  },
+  {
+   "i": 23,
+   "t": 10.1471,
+   "bar": 6,
+   "beat": 4,
+   "downbeat": false,
+   "frame60": 609
+  },
+  {
+   "i": 24,
+   "t": 10.5882,
+   "bar": 7,
+   "beat": 1,
+   "downbeat": true,
+   "frame60": 635
+  },
+  {
+   "i": 25,
+   "t": 11.0294,
+   "bar": 7,
+   "beat": 2,
+   "downbeat": false,
+   "frame60": 662
+  },
+  {
+   "i": 26,
+   "t": 11.4706,
+   "bar": 7,
+   "beat": 3,
+   "downbeat": false,
+   "frame60": 688
+  },
+  {
+   "i": 27,
+   "t": 11.9118,
+   "bar": 7,
+   "beat": 4,
+   "downbeat": false,
+   "frame60": 715
+  },
+  {
+   "i": 28,
+   "t": 12.3529,
+   "bar": 8,
+   "beat": 1,
+   "downbeat": true,
+   "frame60": 741
+  },
+  {
+   "i": 29,
+   "t": 12.7941,
+   "bar": 8,
+   "beat": 2,
+   "downbeat": false,
+   "frame60": 768
+  },
+  {
+   "i": 30,
+   "t": 13.2353,
+   "bar": 8,
+   "beat": 3,
+   "downbeat": false,
+   "frame60": 794
+  },
+  {
+   "i": 31,
+   "t": 13.6765,
+   "bar": 8,
+   "beat": 4,
+   "downbeat": false,
+   "frame60": 821
+  },
+  {
+   "i": 32,
+   "t": 14.1176,
+   "bar": 9,
+   "beat": 1,
+   "downbeat": true,
+   "frame60": 847
+  },
+  {
+   "i": 33,
+   "t": 14.5588,
+   "bar": 9,
+   "beat": 2,
+   "downbeat": false,
+   "frame60": 874
+  }
+ ],
+ "notes": {
+  "bass": [
+   {
+    "t": 0.2199,
+    "midi": 35,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 0.3298,
+    "midi": 47,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 0.6616,
+    "midi": 35,
+    "dur": 0.0926,
+    "vel": 0.95
+   },
+   {
+    "t": 0.7724,
+    "midi": 47,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 1.1039,
+    "midi": 35,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 1.2133,
+    "midi": 47,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 1.5437,
+    "midi": 42,
+    "dur": 0.0926,
+    "vel": 0.9
+   },
+   {
+    "t": 1.6538,
+    "midi": 47,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 1.9853,
+    "midi": 31,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 2.0964,
+    "midi": 43,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 2.4271,
+    "midi": 31,
+    "dur": 0.0926,
+    "vel": 0.95
+   },
+   {
+    "t": 2.5373,
+    "midi": 43,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 2.8689,
+    "midi": 31,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 2.977,
+    "midi": 43,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 3.3083,
+    "midi": 38,
+    "dur": 0.0926,
+    "vel": 0.9
+   },
+   {
+    "t": 3.4181,
+    "midi": 43,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 3.7497,
+    "midi": 40,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 3.8611,
+    "midi": 52,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 4.1915,
+    "midi": 40,
+    "dur": 0.0926,
+    "vel": 0.95
+   },
+   {
+    "t": 4.301,
+    "midi": 52,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 4.6329,
+    "midi": 40,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 4.7415,
+    "midi": 52,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 5.074,
+    "midi": 47,
+    "dur": 0.0926,
+    "vel": 0.9
+   },
+   {
+    "t": 5.1834,
+    "midi": 52,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 5.5132,
+    "midi": 30,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 5.6226,
+    "midi": 42,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 5.9568,
+    "midi": 30,
+    "dur": 0.0926,
+    "vel": 0.95
+   },
+   {
+    "t": 6.0674,
+    "midi": 42,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 6.3981,
+    "midi": 30,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 6.507,
+    "midi": 42,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 7.2797,
+    "midi": 35,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 7.3893,
+    "midi": 47,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 7.7211,
+    "midi": 35,
+    "dur": 0.0926,
+    "vel": 0.95
+   },
+   {
+    "t": 7.8309,
+    "midi": 47,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 8.1605,
+    "midi": 35,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 8.2729,
+    "midi": 47,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 8.6029,
+    "midi": 42,
+    "dur": 0.0926,
+    "vel": 0.9
+   },
+   {
+    "t": 8.7137,
+    "midi": 47,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 9.0432,
+    "midi": 31,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 9.1536,
+    "midi": 43,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 9.4847,
+    "midi": 31,
+    "dur": 0.0926,
+    "vel": 0.95
+   },
+   {
+    "t": 9.5962,
+    "midi": 43,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 9.9256,
+    "midi": 31,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 10.0359,
+    "midi": 43,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 10.3673,
+    "midi": 38,
+    "dur": 0.0926,
+    "vel": 0.9
+   },
+   {
+    "t": 10.4791,
+    "midi": 43,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 10.8083,
+    "midi": 36,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 10.9192,
+    "midi": 48,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 11.2485,
+    "midi": 36,
+    "dur": 0.0926,
+    "vel": 0.95
+   },
+   {
+    "t": 11.3587,
+    "midi": 48,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 11.69,
+    "midi": 36,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 11.8008,
+    "midi": 48,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 12.1318,
+    "midi": 43,
+    "dur": 0.0926,
+    "vel": 0.9
+   },
+   {
+    "t": 12.2423,
+    "midi": 48,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 12.5728,
+    "midi": 30,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 12.6837,
+    "midi": 42,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 13.0157,
+    "midi": 30,
+    "dur": 0.0926,
+    "vel": 0.95
+   },
+   {
+    "t": 13.1264,
+    "midi": 42,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 13.4555,
+    "midi": 30,
+    "dur": 0.0926,
+    "vel": 1.0
+   },
+   {
+    "t": 13.5672,
+    "midi": 42,
+    "dur": 0.0926,
+    "vel": 0.8
+   },
+   {
+    "t": 13.8966,
+    "midi": 37,
+    "dur": 0.0926,
+    "vel": 0.9
+   },
+   {
+    "t": 14.0074,
+    "midi": 42,
+    "dur": 0.0926,
+    "vel": 0.8
+   }
+  ],
+  "lead": [
+   {
+    "t": 0.0,
+    "midi": 74,
+    "dur": 0.3309,
+    "vel": 0.917
+   },
+   {
+    "t": 0.3247,
+    "midi": 73,
+    "dur": 0.3309,
+    "vel": 0.88
+   },
+   {
+    "t": 0.655,
+    "midi": 71,
+    "dur": 0.2206,
+    "vel": 0.886
+   },
+   {
+    "t": 0.8756,
+    "midi": 78,
+    "dur": 0.2206,
+    "vel": 0.851
+   },
+   {
+    "t": 1.7599,
+    "midi": 74,
+    "dur": 0.3309,
+    "vel": 0.911
+   },
+   {
+    "t": 2.0941,
+    "midi": 73,
+    "dur": 0.3309,
+    "vel": 0.898
+   },
+   {
+    "t": 2.4217,
+    "midi": 71,
+    "dur": 0.2206,
+    "vel": 0.852
+   },
+   {
+    "t": 2.6406,
+    "midi": 79,
+    "dur": 0.2206,
+    "vel": 0.903
+   },
+   {
+    "t": 3.5268,
+    "midi": 76,
+    "dur": 0.3309,
+    "vel": 0.863
+   },
+   {
+    "t": 3.851,
+    "midi": 74,
+    "dur": 0.3309,
+    "vel": 0.899
+   },
+   {
+    "t": 4.1862,
+    "midi": 71,
+    "dur": 0.2206,
+    "vel": 0.86
+   },
+   {
+    "t": 4.3985,
+    "midi": 79,
+    "dur": 0.2206,
+    "vel": 0.869
+   },
+   {
+    "t": 5.2899,
+    "midi": 78,
+    "dur": 0.3309,
+    "vel": 0.924
+   },
+   {
+    "t": 5.6166,
+    "midi": 76,
+    "dur": 0.3309,
+    "vel": 0.906
+   },
+   {
+    "t": 5.95,
+    "midi": 73,
+    "dur": 0.2206,
+    "vel": 0.863
+   },
+   {
+    "t": 6.1749,
+    "midi": 82,
+    "dur": 0.2206,
+    "vel": 0.925
+   },
+   {
+    "t": 7.0541,
+    "midi": 74,
+    "dur": 0.3309,
+    "vel": 0.919
+   },
+   {
+    "t": 7.384,
+    "midi": 73,
+    "dur": 0.3309,
+    "vel": 0.912
+   },
+   {
+    "t": 7.7151,
+    "midi": 71,
+    "dur": 0.2206,
+    "vel": 0.916
+   },
+   {
+    "t": 7.9359,
+    "midi": 78,
+    "dur": 0.2206,
+    "vel": 0.915
+   },
+   {
+    "t": 8.8179,
+    "midi": 74,
+    "dur": 0.3309,
+    "vel": 0.901
+   },
+   {
+    "t": 9.1476,
+    "midi": 73,
+    "dur": 0.3309,
+    "vel": 0.964
+   },
+   {
+    "t": 9.4813,
+    "midi": 71,
+    "dur": 0.2206,
+    "vel": 0.967
+   },
+   {
+    "t": 9.6992,
+    "midi": 79,
+    "dur": 0.2206,
+    "vel": 0.926
+   },
+   {
+    "t": 10.5813,
+    "midi": 76,
+    "dur": 0.3309,
+    "vel": 0.923
+   },
+   {
+    "t": 10.912,
+    "midi": 74,
+    "dur": 0.3309,
+    "vel": 0.895
+   },
+   {
+    "t": 11.2436,
+    "midi": 72,
+    "dur": 0.2206,
+    "vel": 0.929
+   },
+   {
+    "t": 11.4639,
+    "midi": 79,
+    "dur": 0.2206,
+    "vel": 0.918
+   },
+   {
+    "t": 12.3466,
+    "midi": 78,
+    "dur": 0.3309,
+    "vel": 0.903
+   },
+   {
+    "t": 12.6779,
+    "midi": 76,
+    "dur": 0.3309,
+    "vel": 0.924
+   },
+   {
+    "t": 13.0113,
+    "midi": 73,
+    "dur": 0.2206,
+    "vel": 0.924
+   },
+   {
+    "t": 13.2252,
+    "midi": 82,
+    "dur": 0.2206,
+    "vel": 0.896
+   }
+  ],
+  "violin_run": [
+   {
+    "t": 3.0843,
+    "midi": 78,
+    "dur": 0.1103,
+    "vel": 0.836
+   },
+   {
+    "t": 3.1937,
+    "midi": 79,
+    "dur": 0.1103,
+    "vel": 0.816
+   },
+   {
+    "t": 3.3018,
+    "midi": 81,
+    "dur": 0.1103,
+    "vel": 0.871
+   },
+   {
+    "t": 3.4166,
+    "midi": 83,
+    "dur": 0.1103,
+    "vel": 0.82
+   },
+   {
+    "t": 6.6127,
+    "midi": 70,
+    "dur": 0.1103,
+    "vel": 0.848
+   },
+   {
+    "t": 6.7241,
+    "midi": 73,
+    "dur": 0.1103,
+    "vel": 0.835
+   },
+   {
+    "t": 6.833,
+    "midi": 76,
+    "dur": 0.1103,
+    "vel": 0.854
+   },
+   {
+    "t": 6.9436,
+    "midi": 78,
+    "dur": 0.1103,
+    "vel": 0.814
+   },
+   {
+    "t": 10.1442,
+    "midi": 78,
+    "dur": 0.1103,
+    "vel": 0.802
+   },
+   {
+    "t": 10.2504,
+    "midi": 79,
+    "dur": 0.1103,
+    "vel": 0.867
+   },
+   {
+    "t": 10.3654,
+    "midi": 81,
+    "dur": 0.1103,
+    "vel": 0.822
+   },
+   {
+    "t": 10.4721,
+    "midi": 83,
+    "dur": 0.1103,
+    "vel": 0.8
+   },
+   {
+    "t": 13.2305,
+    "midi": 78,
+    "dur": 0.1103,
+    "vel": 0.821
+   },
+   {
+    "t": 13.3409,
+    "midi": 79,
+    "dur": 0.1103,
+    "vel": 0.872
+   },
+   {
+    "t": 13.4529,
+    "midi": 81,
+    "dur": 0.1103,
+    "vel": 0.82
+   },
+   {
+    "t": 13.5602,
+    "midi": 82,
+    "dur": 0.1103,
+    "vel": 0.867
+   },
+   {
+    "t": 13.6732,
+    "midi": 83,
+    "dur": 0.1103,
+    "vel": 0.839
+   },
+   {
+    "t": 13.7856,
+    "midi": 85,
+    "dur": 0.1103,
+    "vel": 0.866
+   },
+   {
+    "t": 13.8928,
+    "midi": 86,
+    "dur": 0.1103,
+    "vel": 0.855
+   },
+   {
+    "t": 14.0031,
+    "midi": 88,
+    "dur": 0.1103,
+    "vel": 0.86
+   }
+  ]
+ },
+ "master": {
+  "glue_gr_db": 0.41,
+  "limiter_gr_db": 0.53,
+  "file": "MAD_HATTERS_V3_MERCURY_MADNESS.wav",
+  "lufs": -13.0,
+  "seconds": 14.9996,
+  "stems_gain_db": -7.52
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "mad_hatters",
+ "title": "The Mad Hatters",
+ "year": "",
+ "created": "2026-12-20",
+ "production_rev": "461e59c",
+ "status": "music phase 1: three hook previews sent, awaiting selection",
+ "soundtrack": {
+  "approved": false,
+  "file": null,
+  "bpm": null,
+  "preview": "music/hooks/ (V1 132, V2 128, V3 136 BPM)"
+ },
+ "film": {
+  "final": null,
+  "frames": null,
+  "duration_s": null
+ },
+ "engine": "gen2 (Dead Queen V2 stack)",
+ "narration_voice": "bm_george"
+}
