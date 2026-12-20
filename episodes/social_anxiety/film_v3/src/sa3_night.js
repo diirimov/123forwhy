@@ -353,7 +353,9 @@ function s3eRoom(ctx, C, t, act, o = {}) {
         xb.globalCompositeOperation = 'destination-in'; xb.drawImage(A, 0, 0); xb.globalCompositeOperation = 'source-over';
     }
     s3eGrade(ctx, C, t, o.night ?? 1, o.grade || {});
-    s3eWindowNight(ctx, C, t, o.dawn || 0);
+    if ((o.winA ?? 1) >= 0.999) s3eWindowNight(ctx, C, t, o.dawn || 0);
+    else if (o.winA > 0.001) { const Wc = pooled('s3eWin', W, H), xw = Wc.getContext('2d'); xw.setTransform(1, 0, 0, 1, 0, 0); xw.clearRect(0, 0, W, H); xw.setTransform(ctx.getTransform()); s3eWindowNight(xw, C, t, o.dawn || 0); xw.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = o.winA; ctx.drawImage(Wc, 0, 0); ctx.restore(); }
     s3eMoonlight(ctx, C, t, (o.moon ?? 1));
     s3eShafts(ctx, C, t, 0.07 * (o.moon ?? 1));
     s3eSheer(ctx, C, t);
@@ -384,7 +386,7 @@ function s3eScreenLit(ctx, snap, F, glow, o = {}) {
 // from the foot of the bed: the room in moonlight, the pane patches across the duvet, the window over the bed's head
 // with the moon; he lies awake; on the downbeat the phone wakes in his hands and lights his face. A slow crane down.
 function s3eN1Cam(t) { const u = s3eSm(t, S3E_T.n1, S3E_T.n2, 1.6);
-    return s3eCamLook([lerp(-1.04, -1.1, u), lerp(2.05, 1.8, u), lerp(2.5, 2.98, u)], [-1.22, lerp(0.9, 0.84, u), 3.9], lerp(1150, 1250, u), { cy: 930 }); }
+    return s3eCamLook([lerp(-1.04, -1.12, u), lerp(2.05, 1.76, u), lerp(2.5, 2.92, u)], [lerp(-1.22, -1.18, u), lerp(0.9, 0.84, u), 3.9], lerp(1150, 1300, u), { cy: 930 }); }
 shot(S3E_T.n1, S3E_T.n2, (ctx, lt, t) => {
     const C = s3eN1Cam(t), wake = easeOut(clamp((t - 45.225) / 0.08), 2), flick = 0.06 * Math.sin(t * 7.3) * wake;
     const g = saGaze(t, [[45.2, 0.05, 1.2], [45.5, 0.15, 1.45], [45.9, -0.1, 1.3], [46.3, 0.12, 1.5], [46.6, 0.0, 1.35]]);
@@ -468,7 +470,7 @@ function s3ePovScreen(ctx, t, o) {
     const bx = x + 40 * u, bw = w - 190 * u, fs = 40 * u, lh = 52 * u; ctx.font = `500 ${fs}px Inter`;
     const words = typ.s.split(' '), lines = ['']; for (const wd of words) { const tr = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + wd : wd; if (ctx.measureText(tr).width > bw - 70 * u && lines[lines.length - 1]) lines.push(wd); else lines[lines.length - 1] = tr; }
     if (typ.s.endsWith(' ') && lines[lines.length - 1]) lines[lines.length - 1] += ' ';
-    const nl = Math.max(1, lines.length), bb = o.boxBottom ?? (y + 1120 * u), bt = bb - (40 * u + nl * lh);
+    const nl = Math.max(1, lines.length), bb = o.boxBottom ?? (y + 1095 * u), bt = bb - (40 * u + nl * lh);
     ctx.fillStyle = '#20242d'; ctx.beginPath(); ctx.roundRect(bx, bt, bw, bb - bt, 44 * u); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 2; ctx.stroke();
     if (!typ.s) { ctx.fillStyle = '#6c7282'; ctx.fillText('Message...', bx + 36 * u, bt + 20 * u + lh * 0.5); }
     else lines.forEach((ln, i) => { ctx.fillStyle = '#f4f6fa'; ctx.fillText(ln, bx + 36 * u, bt + 20 * u + lh * (i + 0.5)); });
@@ -487,7 +489,7 @@ function s3ePovScreen(ctx, t, o) {
         ctx.fillStyle = '#eef0f6'; if (k === 'BS') { ctx.strokeStyle = '#eef0f6'; ctx.lineWidth = 4 * u; ctx.beginPath(); ctx.moveTo(cx - 34 * u, cy); ctx.lineTo(cx - 14 * u, cy - 20 * u); ctx.lineTo(cx + 30 * u, cy - 20 * u); ctx.lineTo(cx + 30 * u, cy + 20 * u); ctx.lineTo(cx - 14 * u, cy + 20 * u); ctx.closePath(); ctx.stroke(); }
         else if (k === ' ') { ctx.font = `500 ${34 * u}px Inter`; ctx.fillText('space', cx, cy + 2); ctx.font = `500 ${46 * u}px Inter`; } else ctx.fillText(k, cx, cy + 2); }
     // the pressed key's bubble
-    if (pressed && pressed !== ' ' && pressed !== 'BS' && K[pressed]) { const [cx, cy] = K[pressed]; ctx.fillStyle = '#626a7e'; ctx.beginPath(); ctx.roundRect(cx - kw * 0.55, cy - kh * 1.35, kw * 1.1, kh * 1.05, 16 * u); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.font = `600 ${64 * u}px Inter`; ctx.fillText(pressed, cx, cy - kh * 0.82); }
+    if (pressed && pressed !== ' ' && pressed !== 'BS' && K[pressed]) { const [cx, cy] = K[pressed]; ctx.fillStyle = '#626a7e'; ctx.beginPath(); ctx.roundRect(cx - kw * 0.5, cy - kh * 1.12, kw * 1.0, kh * 0.86, 16 * u); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.font = `600 ${58 * u}px Inter`; ctx.fillText(pressed, cx, cy - kh * 0.68); }
     ctx.textAlign = 'left';
     ctx.restore();
     return { K, kw, kh, pressed, typ };
@@ -620,7 +622,7 @@ function s3eN4Hold(t) {
 }
 shot(S3E_T.n4, S3E_T.m3, (ctx, lt, t) => {
     const C = s3eTopCam(lerp(1.02, 0.97, lt / 0.435), -0.22, 1750), drag = easeInOut(clamp(lt / 0.4), 1.7);
-    const ex = { still: true, shut: clamp(1 - (drag - 0.45) / 0.25), browIn: 0.7, browUp: 0.55, press: 0.55, asym: 0.25, frown: 0.3, lookY: 0.1, open: 0.95, pitch: 0.05, breath: saBreath(t, 0.6), shoulders: 0.15 };
+    const sq = clamp(1 - (drag - 0.45) / 0.25), ex = { still: true, blink: 0.92 * sq, squint: 0.6 * sq, shut: 1, browIn: 0.7, browUp: 0.55, press: 0.55, asym: 0.25, frown: 0.3, lookY: 0.1, open: 0.95, pitch: 0.05, breath: saBreath(t, 0.6), shoulders: 0.15 };
     ctx.save(); s3eRoll(ctx, -0.05 + 0.03 * lt);
     s3eRoom(ctx, C, t, { ex, glow: 0.7, light: { v: 420, r: 520, tint: '#a8b8f0' }, hold: s3eN4Hold(t) }, { grade: S3E_TOPGRADE });
     ctx.restore();
@@ -680,7 +682,7 @@ shot(S3E_T.n8, S3E_T.n9, (ctx, lt, t) => {
 // at the ceiling: a blink, a breath, the heart (55.27)
 shot(S3E_T.n9, S3E_T.reveal, (ctx, lt, t) => {
     const C = s3eTopCam(lerp(1.05, 1.0, s3eSm(t, S3E_T.n9, S3E_T.reveal, 1.4)), -0.2, 1750), dn = easeInOut(clamp((t - 55.0) / 0.21), 2), off = t >= S3E_T.stop ? 0 : 1, hb = saHeart(t);
-    const ex = { still: true, browIn: 0.3, browUp: 0.4, press: 0.2, open: 0.92 + 0.06 * (1 - off), lookX: 0.02 * Math.sin(t * 3), lookY: lerp(0.9, 0.05, easeInOut(clamp((t - 55.15) / 0.2), 2)), pitch: lerp(0.14, 0.02, dn), breath: saBreath(t, 0.6), blink: saBlink(t, [55.47]), neck: 0.15 * hb };
+    const ex = { still: true, browIn: 0.3, browUp: 0.4, press: 0.2, open: 1.0, lookX: 0.02 * Math.sin(t * 3), lookY: lerp(0.9, 0.05, easeInOut(clamp((t - 55.15) / 0.2), 2)), pitch: lerp(0.14, 0.02, dn), breath: saBreath(t, 0.6), blink: saBlink(t, [55.36]), neck: 0.15 * hb };
     ctx.save(); ctx.translate(540, 900); ctx.scale(1 + 0.012 * hb, 1 + 0.012 * hb); ctx.translate(-540, -900); s3eRoll(ctx, -0.02);
     s3eRoom(ctx, C, t, { ex, glow: off * (1 - 0.6 * dn), hold: s3eHold({ pu: lerp(0, -10, dn), pv: lerp(390, 610, dn), fore: lerp(0.7, 1.0, dn), rot: lerp(0.03, 0.18, dn), ps: 1.2 }), moonLit: { k: 0.4 * (1 - off * (1 - dn)), r: 400, v: -10 } }, { grade: off ? S3E_TOPGRADE : S3E_DARKGRADE });
     ctx.restore();
@@ -689,15 +691,15 @@ shot(S3E_T.n9, S3E_T.reveal, (ctx, lt, t) => {
 // ---------------------------------------------------------------- E1 (57.391-59.130): the wide from the foot again,
 // 4:12, the first grey at the window; awake, the phone face down under his hand. On the 58.696 stutter the night
 // skips forward in 8 jumps: the clock runs to 7:38, the grey turns to morning sun, his eyes finally close
-function s3eE1Cam(t) { return s3eCamLook([lerp(-1.06, -1.08, s3eSm(t, S3E_T.e1, S3E_T.stut, 1.3)), lerp(1.95, 1.9, s3eSm(t, S3E_T.e1, S3E_T.stut, 1.3)), lerp(2.7, 2.78, s3eSm(t, S3E_T.e1, S3E_T.stut, 1.3))], [-1.22, 0.86, 3.9], 1200, { cy: 930 }); }
+function s3eE1Cam(t) { const u = s3eSm(t, S3E_T.e1, S3E_T.stut, 1.3); return s3eCamLook([lerp(-1.1, -1.12, u), lerp(1.8, 1.74, u), lerp(2.84, 2.95, u)], [-1.14, 0.84, 3.9], lerp(1240, 1290, u), { cy: 900 }); }
 shot(S3E_T.e1, S3E_T.e2, (ctx, lt, t) => {
     const k = t >= S3E_T.stut ? Math.min(8, Math.floor((t - S3E_T.stut) / 0.05435) + 1) : 0, day = k / 8, C = s3eE1Cam(t);
     const asleep = k >= 4, buzz = k >= 7 ? Math.sin(t * 140) * 1.5 : 0;
-    const ex = asleep ? { still: true, shut: 1, browIn: 0.1, press: 0.05, roll: 0.06 * clamp((k - 4) / 3), yaw: 0.08 * clamp((k - 4) / 3), pitch: 0.02, breath: saBreath(t, 0.35) }
+    const ex = asleep ? { still: true, blink: 1, shut: 1, browIn: 0.1, press: 0.05, roll: 0.06 * clamp((k - 4) / 3), yaw: 0.08 * clamp((k - 4) / 3), pitch: 0.02, breath: saBreath(t, 0.35) }
         : { still: true, browIn: 0.35, browUp: 0.35, press: 0.2, open: 0.9 - 0.12 * k, lookX: 0.03 * Math.sin(t * 0.7), lookY: -0.1, pitch: 0.04, breath: saBreath(t, 0.5), blink: saBlink(t, [57.9, 58.45]) };
     ctx.save(); ctx.translate(540, 900); ctx.scale(1 + 0.015 * k, 1 + 0.015 * k); ctx.translate(-540 + buzz * 0.3, -900);
     s3eRoom(ctx, C, t, { ex, glow: 0, hold: s3eHold({ pu: -10 + buzz, pv: 600, fore: 1.0, rot: 0.18, ps: 1.2 }), moonLit: { k: 0.38 * (1 - day), tint: '#9aa4c8' } },
-        { night: 1 - 0.97 * day, dawn: 0.32 + 0.68 * day, moon: 0.8 * (1 - day), clock: 1 - 0.3 * day });
+        { night: 1 - 0.97 * day, dawn: 0.32 + 0.68 * day, moon: 0.8 * (1 - day), clock: 1 - 0.3 * day, winA: 1 - day * day });
     ctx.restore();
     if (k >= 7) { const p = 0.5 + 0.5 * Math.sin(t * 40); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,236,200,${0.05 * p})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 }, { post: (lt, t) => { const k = t >= S3E_T.stut ? Math.min(8, Math.floor((t - S3E_T.stut) / 0.05435) + 1) / 8 : 0; return { grade: k > 0.5 ? SA_GRADE.home || SA_GRADE.night : SA_GRADE.night, vig: 1.05, grain: 0.07 }; } });
@@ -708,7 +710,7 @@ shot(S3E_T.e1, S3E_T.e2, (ctx, lt, t) => {
 // tilted) eases to rest with no velocity left by 60.43, so the last frame flows into frame 0
 shot(S3E_T.e2, S3E_T.end, (ctx, lt, t) => {
     const D = saShotAt(0), x = t - S3E_T.end, u = clamp(lt / 1.3), e = 1 - Math.pow(1 - u, 3);
-    const z = 1 + 0.07 * (1 - e), r = -0.025 * (1 - e), dy = 26 * (1 - e);
+    const v = clamp(lt / (S3E_T.end - S3E_T.e2)), br = Math.pow(Math.sin(Math.PI * v), 2), z = 1 + 0.07 * (1 - e) + 0.006 * br, r = -0.025 * (1 - e) + 0.004 * br, dy = 26 * (1 - e) - 5 * br;
     ctx.save(); ctx.translate(560, 1000); ctx.scale(z, z); ctx.rotate(r); ctx.translate(-560, -1000 + dy);
     D.fn(ctx, x, x, D.b - D.a);
     ctx.restore();
