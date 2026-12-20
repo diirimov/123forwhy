@@ -18,11 +18,14 @@ function saClearShots(a, b) { for (let i = SHOTS.length - 1; i >= 0; i--) { cons
 // lub on a kick, dub 0.17 s later; in the STOP (3.043-3.478, the band is silent) one full beat stands alone.
 // [lub time, strength 0..1]
 const SA_HEART = [[2.1739, 0.45], [2.6087, 0.6], [3.0600, 1.0], [3.4783, 0.85], [3.9130, 0.75], [4.3478, 0.6], [4.7826, 0.4],
-    // V3: the teacher's call (HIT 22.609) and the 2-beat freeze (23.043-23.913: the band silent), then the breath
+    // V3: the corridor cringe (the wave wasn't for him)
+    [20.4348, 0.5], [20.8696, 0.4],
+    // the teacher's call (HIT 22.609) and the 2-beat freeze (23.043-23.913: the band silent), then the breath
     [23.1000, 1.0], [23.5200, 0.9], [23.9130, 0.7], [24.3478, 0.55], [24.7826, 0.4],
     // the muffle (27.826-31.304): under the water he hears his own heart
     [28.2609, 0.5], [29.1304, 0.6], [30.0000, 0.6], [30.8696, 0.45],
-    // lunch: the DROPOUT (42.609-43.043), he stops mid-step
+    // lunch: the imagined stare (38.261-40.0), then the DROPOUT (42.609-43.043), he stops mid-step
+    [38.6957, 0.5], [39.1304, 0.65], [39.5652, 0.6],
     [42.6600, 1.0],
     // night: the STOP (55.217-55.652), the phone face down
     [55.2700, 0.9]];
