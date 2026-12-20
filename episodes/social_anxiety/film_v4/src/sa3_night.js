@@ -13,7 +13,7 @@
 'use strict';
 // ---------------------------------------------------------------- the night's clock (the cuts, on the music)
 const S3E_T = { n1: 45.2174, n2: 46.9565, m1: 48.2609, n3: 48.6957, m2: 49.5652, n4: 50.0, m3: 50.4348, m4: 50.8696, n5: 51.3043, n6: 52.1739,
-    n7: 53.4783, n8: 54.3478, n9: 55.0, stop: 55.2174, reveal: 55.6522, e1: 57.3913, stut: 58.6957, e2: 59.1304, end: 60.8696 };
+    n7: 53.9130, n8: 54.3478, n9: 55.0, stop: 55.2174, reveal: 55.6522, e1: 57.3913, stut: 58.6957, e2: 59.1304, end: 60.8696 };
 // the memories: t = the frame of the film replayed (once the scene that owns it exists), dev = a time in the opening
 // used until then; fx, fy the point the memory pushes into; z0 -> z1 the push; sp the playback speed (slowed: it
 // keeps moving, like something remembered); the integrator retunes these after forks B, C and D land.
@@ -434,12 +434,20 @@ const S3E_MEMPOST = { grade: 'rgba(30,40,110,0.28)', vig: 1.35, grain: 0.09 };
 // ================================================================ the phone's own screen (POV inserts and lying face up)
 const S3E_MSG = 'hey can I sit with you guys tomorrow?';
 // what the message box holds at t: typed in bursts on the night's dry ticks (every three 16ths from 45.217), the
-// letters of each burst 0.04 s apart; then deleted (the backspace held: slow, then faster)
-const S3E_BURSTS = [[51.80, 'hey '], [52.07, 'can I '], [52.391, 'sit '], [52.717, 'with you '], [53.043, 'guys '], [53.37, 'tomorrow?']];
-function s3eTyped(t) {
-    if (t >= 54.39) { const n = Math.round(S3E_MSG.length * Math.pow(clamp((t - 54.39) / 0.56), 1.8)); return { s: S3E_MSG.slice(0, S3E_MSG.length - n), del: true, last: 54.39 + 0.56 * Math.pow(n / S3E_MSG.length, 1 / 1.8) }; }
+// letters of each burst dt apart (the third field, 0.04 s if absent); then deleted (the backspace held: slow, then
+// faster). V4 (the polish brief: "the completed message clearly readable for at least 0.8 seconds before deleting
+// it"): he types "hey can I sit with" while lifting the phone (N5), and N6 opens on it stalled there, the caret
+// blinking; on the 52.391 tick "you guys", on the 52.717 tick "tomorrow?" (done at 52.997); then the whole message
+// holds, still, to the cut at 53.913 (0.91 s) while his thumb creeps up to send and backs away (s3eHoverAt).
+// The deletion (N8) starts at 54.50 and has the box empty by 54.95
+const S3E_BURSTS = [[51.80, 'hey can I sit with ', 0.018], [52.391, 'you guys ', 0.035], [52.717, 'tomorrow?', 0.035]];
+const S3E_DONE = 52.717 + 8 * 0.035, S3E_DEL = [54.50, 0.45];
+// V3's typing, kept for the phone mirrored in his eye in N3 (that shot does not change)
+const S3E_BURSTS_V3 = [[51.80, 'hey '], [52.07, 'can I '], [52.391, 'sit '], [52.717, 'with you '], [53.043, 'guys '], [53.37, 'tomorrow?']], S3E_DEL_V3 = [54.39, 0.56];
+function s3eTyped(t, B = S3E_BURSTS, D = S3E_DEL) {
+    if (t >= D[0]) { const n = Math.round(S3E_MSG.length * Math.pow(clamp((t - D[0]) / D[1]), 1.8)); return { s: S3E_MSG.slice(0, S3E_MSG.length - n), del: true, last: D[0] + D[1] * Math.pow(n / S3E_MSG.length, 1 / 1.8) }; }
     let out = '', last = -9, key = '';
-    for (const [b, w] of S3E_BURSTS) for (let i = 0; i < w.length; i++) { const ti = b + i * 0.04; if (t >= ti) { out += w[i]; last = ti; key = w[i]; } }
+    for (const [b, w, dt = 0.04] of B) for (let i = 0; i < w.length; i++) { const ti = b + i * dt; if (t >= ti) { out += w[i]; last = ti; key = w[i]; } }
     return { s: out, del: false, last, key };
 }
 // the keyboard's key centres (screen px within the screen rect: x0, y0 its top-left, kw the key pitch)
@@ -467,7 +475,7 @@ function s3ePovScreen(ctx, t, o) {
     ctx.textAlign = 'center'; ctx.fillStyle = '#f2f4f8'; ctx.font = `700 ${46 * u}px Inter`; ctx.fillText('Lily', x + w / 2, y + 620 * u);
     ctx.fillStyle = '#7e8494'; ctx.font = `500 ${32 * u}px Inter`; ctx.fillText('No messages yet', x + w / 2, y + 676 * u); ctx.textAlign = 'left';
     // the message box: the text wraps, the box grows upward; the caret blinks when he stops
-    const bx = x + 40 * u, bw = w - 190 * u, fs = 40 * u, lh = 52 * u; ctx.font = `500 ${fs}px Inter`;
+    const bx = x + 40 * u, bw = w - 190 * u, fs = (o.v3 ? 40 : 52) * u, lh = (o.v3 ? 52 : 66) * u; ctx.font = `500 ${fs}px Inter`;
     const words = typ.s.split(' '), lines = ['']; for (const wd of words) { const tr = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + wd : wd; if (ctx.measureText(tr).width > bw - 70 * u && lines[lines.length - 1]) lines.push(wd); else lines[lines.length - 1] = tr; }
     if (typ.s.endsWith(' ') && lines[lines.length - 1]) lines[lines.length - 1] += ' ';
     const nl = Math.max(1, lines.length), bb = o.boxBottom ?? (y + 1095 * u), bt = bb - (40 * u + nl * lh);
@@ -516,7 +524,7 @@ function s3ePov(ctx, t, o = {}) {
     // the case, then the glass and its glow on the dark around it
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(60px)'; ctx.fillStyle = 'rgba(110,140,255,0.28)'; ctx.fillRect(60, 40, 960, 1960); ctx.restore();
     ctx.fillStyle = '#16171c'; ctx.beginPath(); ctx.roundRect(52, 18, 976, 2100, 96); ctx.fill(); ctx.strokeStyle = 'rgba(160,170,200,0.35)'; ctx.lineWidth = 3; ctx.stroke();
-    const R = s3ePovScreen(ctx, t, { x: 74, y: 40, w: 932, h: 2060, hover: o.hover, sendGlow: o.sendGlow, typed: o.typed });
+    const R = s3ePovScreen(ctx, t, { x: 74, y: 40, w: 932, h: 2060, hover: o.hover, sendGlow: o.sendGlow, typed: o.typed, v3: o.v3 });
     ctx.fillStyle = '#05060a'; ctx.beginPath(); ctx.roundRect(470, 58, 140, 40, 20); ctx.fill();
     // the glass: a faint sheen and smudges
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 74, 40, 1006, 900, [[0, 'rgba(255,255,255,0.05)'], [0.5, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,0.03)']]); ctx.fillRect(74, 40, 932, 2060); ctx.restore();
@@ -528,14 +536,28 @@ function s3ePov(ctx, t, o = {}) {
     ctx.restore();
 }
 // where the working thumb is at t: on the key it just pressed (dipped), drifting toward the next while it waits
-function s3eThumbAt(t) {
-    return K => { const typ = s3eTyped(t);
+function s3eThumbAt(t, B = S3E_BURSTS, D = S3E_DEL) {
+    return K => { const typ = s3eTyped(t, B, D);
         if (typ.del) { const k = K.BS, pr = Math.max(0, Math.sin((t - typ.last) / 0.06 * Math.PI)); return [k[0], k[1] + 6, 0.6 + 0.4 * pr]; }
         const k = K[typ.key === ' ' ? ' ' : typ.key] || K.h, dt = t - typ.last, pr = clamp(1 - dt / 0.08);
         // the next letter's key: lean toward it after a beat
-        let nx = null; for (const [b, w] of S3E_BURSTS) for (let i = 0; i < w.length; i++) { const ti = b + i * 0.04; if (ti > t && !nx) nx = K[w[i] === ' ' ? ' ' : w[i]]; }
+        let nx = null; for (const [b, w, dt = 0.04] of B) for (let i = 0; i < w.length; i++) { const ti = b + i * dt; if (ti > t && !nx) nx = K[w[i] === ' ' ? ' ' : w[i]]; }
         const lean = nx ? 0.25 * clamp((dt - 0.05) / 0.2) : 0, kk = nx ? [lerp(k[0], nx[0], lean), lerp(k[1], nx[1], lean)] : k;
         return [kk[0], kk[1] - 18 * (1 - pr), pr]; };
+}
+// V4: the finished message held (S3E_DONE -> the 53.913 cut). The thumb rests off the "?", then creeps up toward send
+// (53.10-53.40) and hangs under it with a tremor; at 53.42 a small twitch toward it (the button brightens) that stops
+// short; from 53.58 it backs away down the glass and hovers there, unsure, the caret blinking in the box
+function s3eHoverK(t) {
+    const a1 = easeInOut(clamp((t - 53.10) / 0.30), 2), tw = Math.sin(Math.PI * clamp((t - 53.42) / 0.15)), a2 = easeInOut(clamp((t - 53.58) / 0.26), 2);
+    return { a1, tw, a2, glow: 0.22 * a1 * (1 - 0.6 * a2) + 0.6 * tw };
+}
+function s3eHoverAt(t) {
+    return K => { const q = K['?'], S = K.SEND, h = s3eHoverK(t), p0 = [q[0], q[1] - 18], hv = [S[0] - 34, S[1] + 98], bk = [S[0] - 150, S[1] + 310];
+        let x = lerp(lerp(p0[0], hv[0], h.a1), bk[0], h.a2), y = lerp(lerp(p0[1], hv[1], h.a1), bk[1], h.a2);
+        x += 10 * h.tw; y -= 48 * h.tw;
+        const tr = clamp((t - 53.2) / 0.25); x += tr * (2.6 * Math.sin(t * 23.1) + 1.6 * Math.sin(t * 37.7)); y += tr * (2.2 * Math.sin(t * 19.3 + 1) + 1.3 * Math.sin(t * 41.9));
+        return [x, y, 0.2 * h.tw]; };
 }
 
 // ================================================================ the shots after N2
@@ -548,7 +570,7 @@ shot(S3E_T.m1, S3E_T.n3, (ctx, lt, t) => s3eMemory(ctx, s3eMEM.corridor, t, S3E_
 const S3E_R = { img: null };
 function s3eReflPhone() {
     if (S3E_R.img) return S3E_R.img;
-    const big = mkCanvas(W, H), b = big.getContext('2d'); s3ePov(b, 52.6, { thumbAt: s3eThumbAt(52.6) });
+    const big = mkCanvas(W, H), b = big.getContext('2d'); s3ePov(b, 52.6, { thumbAt: s3eThumbAt(52.6, S3E_BURSTS_V3, S3E_DEL_V3), typed: s3eTyped(52.6, S3E_BURSTS_V3, S3E_DEL_V3), v3: true });
     const N = 256, src = mkCanvas(N, N), x = src.getContext('2d'); x.fillStyle = '#04050a'; x.fillRect(0, 0, N, N); x.fillStyle = 'rgba(70,90,160,0.6)'; x.fillRect(0, 0, 40, N);
     x.drawImage(big, 0, 0, W, H, 76, 24, 104, 185);
     const pass = (from, horiz) => { const c = mkCanvas(N, N), y = c.getContext('2d'), S = 64;
@@ -655,31 +677,37 @@ shot(S3E_T.n5, S3E_T.n6, (ctx, lt, t) => {
     ctx.restore();
 }, { post: { grade: SA_GRADE.night, vig: 1.08, grain: 0.07 } });
 
-// ---------------------------------------------------------------- N6 (52.174-53.478): his POV, the chat with Lily. The
-// message typed in bursts on the ticks, hesitating between them; the caret blinking when he stops
+// ---------------------------------------------------------------- N6 (52.174-53.913): his POV, the chat with Lily. V4:
+// it opens on "hey can I sit with", stalled, the caret blinking; "you guys" on the 52.391 tick, "tomorrow?" on 52.717;
+// then the whole message holds, readable, 0.91 s (53.0-53.913): the thumb creeps to send, twitches, backs away, while
+// the lens eases in on the words (z 1 -> ~1.065 about the box)
 shot(S3E_T.n6, S3E_T.n7, (ctx, lt, t) => {
-    s3ePov(ctx, t, { thumbAt: s3eThumbAt(t), z: 1 + 0.025 * easeInOut(clamp(lt / 1.3), 1.5), rot: 0.014 - 0.01 * lt });
+    // the hover takes over once the "?" key's press has released (s3eThumbAt lifts the thumb 18 px over 0.08 s)
+    const done = t >= S3E_DONE + 0.08, h = s3eHoverK(t), hold = easeInOut(clamp((t - 52.95) / 0.96), 1.6);
+    s3ePov(ctx, t, { thumbAt: done ? s3eHoverAt(t) : s3eThumbAt(t), sendGlow: done ? h.glow : 0, z: 1 + 0.02 * easeInOut(clamp(lt / 1.0), 1.5) + 0.045 * hold, rot: 0.014 - 0.01 * lt });
 }, { post: { grade: SA_GRADE.night, vig: 1.0, grain: 0.065 } });
 
-// ---------------------------------------------------------------- N7 (53.478-54.348): from the ceiling, closer: he
-// reads what he wrote; on the 53.913 bar the doubt comes in (the brows, the mouth pressed, the eyes flicking back over
-// it), a swallow, a small shake of the head
+// ---------------------------------------------------------------- N7 (53.913-54.348, V4: cut on the bar): from the
+// ceiling, closer: the doubt comes in as we cut (the brows, the mouth pressed, the eyes flicking back over it), a
+// swallow, a small shake of the head
 shot(S3E_T.n7, S3E_T.n8, (ctx, lt, t) => {
-    const C = s3eTopCam(lerp(0.66, 0.6, s3eSm(t, S3E_T.n7, S3E_T.n8, 1.5)), -0.07, 2050), d = easeInOut(clamp((t - 53.913) / 0.2), 2), sw = saSwallow(t, 54.02);
+    const C = s3eTopCam(lerp(0.63, 0.6, s3eSm(t, S3E_T.n7, S3E_T.n8, 1.5)), -0.07, 2050), d = easeInOut(clamp((t - 53.913) / 0.2), 2), sw = saSwallow(t, 54.02);
     const g = saGaze(t, [[53.47, 0.0, 1.0], [53.62, 0.18, 1.05], [53.8, -0.1, 1.1], [53.95, 0.22, 0.95], [54.05, -0.2, 1.0], [54.15, 0.15, 1.05], [54.27, -0.05, 1.1]]);
     const shake = Math.sin(clamp((t - 54.12) / 0.22) * Math.PI * 2) * 0.09 * clamp((t - 54.12) / 0.05);
-    const ex = { still: true, browIn: 0.25 + 0.55 * d, browUp: 0.35 - 0.1 * d + 0.25 * (1 - d) * clamp(lt / 0.2), press: 0.15 + 0.45 * d + sw.press, frown: 0.35 * d, asym: 0.15 * d, neck: sw.neck, pitch: 0.14 + sw.pitch, yaw: shake, lookX: g[0], lookY: Math.min(g[1], 0.6), open: 0.78 - 0.1 * d, smile: 0.12 * (1 - d) * clamp(lt / 0.15), breath: saBreath(t, 0.5), blink: saBlink(t, [53.9]) };
-    ctx.save(); s3eRoll(ctx, lerp(0.04, -0.02, s3eSm(t, S3E_T.n7, S3E_T.n8, 1.3)));
+    const ex = { still: true, browIn: 0.25 + 0.55 * d, browUp: 0.35 - 0.1 * d + 0.25 * (1 - d) * clamp(lt / 0.2), press: 0.15 + 0.45 * d + sw.press, frown: 0.35 * d, asym: 0.15 * d, neck: sw.neck, pitch: 0.14 + sw.pitch, yaw: shake, lookX: g[0], lookY: Math.min(g[1], 0.6), open: 0.78 - 0.1 * d, smile: 0.12 * (1 - d) * clamp(lt / 0.15), breath: saBreath(t, 0.5), blink: saBlink(t, [54.24]) };
+    ctx.save(); s3eRoll(ctx, lerp(0.01, -0.02, s3eSm(t, S3E_T.n7, S3E_T.n8, 1.3)));
     s3eRoom(ctx, C, t, { ex, glow: 0.97 + 0.03 * Math.sin(t * 5.3), hold: s3eHold({ pu: 0, pv: 390, fore: 0.7, rot: 0.03 }) }, { grade: S3E_TOPGRADE });
     ctx.restore();
 }, { post: { grade: SA_GRADE.night, vig: 1.12, grain: 0.07 } });
 
-// ---------------------------------------------------------------- N8 (54.348-55.0): POV: the thumb over send... then
-// the backspace, held: the letters go one by one, then faster, until the box is empty again
+// ---------------------------------------------------------------- N8 (54.348-55.0): POV: the whole message again, the
+// thumb back under send... V4: at 54.43 it slides down to the backspace; held from 54.50: the letters go one by one,
+// then faster, until the box is empty again (54.95)
 shot(S3E_T.n8, S3E_T.n9, (ctx, lt, t) => {
-    const hov = clamp(1 - (t - 54.37) / 0.03);
-    const thumb = K => { if (t < 54.39) { const k = K.SEND, a = easeOut(clamp(lt / 0.04), 2); return [lerp(K.m[0], k[0], a), k[1] + 40 - 30 * a, 0]; } return s3eThumbAt(t)(K); };
-    s3ePov(ctx, t, { thumbAt: thumb, hover: t < 54.39 ? 'SEND' : null, sendGlow: 0.6 * hov + 0.25, z: 1.03 + 0.02 * easeInOut(clamp(lt / 0.65), 1.5), rot: 0.002 - 0.008 * lt });
+    const go = easeInOut(clamp((t - 54.43) / 0.07), 2), hov = 1 - go;
+    const thumb = K => { if (t < S3E_DEL[0]) { const S = K.SEND, B = K.BS, hv = [S[0] - 30 + 3 * Math.sin(t * 23.1), S[1] + 84 + 2.5 * Math.sin(t * 19.3)];
+        return [lerp(hv[0], B[0], go), lerp(hv[1], B[1] + 6, go), 0.6 * go]; } return s3eThumbAt(t)(K); };
+    s3ePov(ctx, t, { thumbAt: thumb, sendGlow: 0.45 * hov + 0.25, z: 1.05 + 0.02 * easeInOut(clamp(lt / 0.65), 1.5), rot: 0.002 - 0.008 * lt });
 }, { post: { grade: SA_GRADE.night, vig: 1.04, grain: 0.065 } });
 
 // ---------------------------------------------------------------- N9 (55.0-55.652): from the ceiling: he lowers the
