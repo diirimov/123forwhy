@@ -74,20 +74,30 @@ function saShirtStep(S, st) {
         cx /= n; cy /= n; cz /= n; vx /= n * dt; vy /= n * dt; vz /= n * dt; const tau = Math.max(0.05, S.guide.t1 - t1), T = S.guide.T, k = S.guide.k ?? 0.85;
         const ar = [2 * (T[0] - cx - vx * tau) / (tau * tau), 2 * (T[1] - cy - vy * tau) / (tau * tau) + 9.8, 2 * (T[2] - cz - vz * tau) / (tau * tau)].map(v => clamp(v * k, -60, 60));
         for (let i = 0; i < n; i++) { acc[i * 3] += ar[0]; acc[i * 3 + 1] += ar[1]; acc[i * 3 + 2] += ar[2]; } }
+    // V3: an optional art-directed landing (S.lay): each free particle is steered by a critically damped spring toward
+    // a target layout that drops with the music's landing, its gain ramped by S.lay.w(t) and weighted per particle
+    // (the sleeves follow loosely, so they lag and flop down after the body), so the sheet opens and lays itself down
+    if (S.lay) { const Tg = S.lay.at(t1);
+        for (let i = 0; i < n; i++) { const wi = S.lay.wi[i] * S.lay.w(t1, i); if (!(wi > 0)) continue; const kp = S.lay.kp * wi, kd = S.lay.kd * wi;
+            for (let c = 0; c < 3; c++) { const j = i * 3 + c, v = (p[j] - q[j]) / dt; acc[j] += kp * (Tg.p[j] - p[j]) + kd * ((c === 1 ? Tg.vy[i] : 0) - v); } } }
     // after it lands, the cloth's own friction and weight kill its motion quickly (it slumps instead of skating on)
-    const damp = S.settle && t1 > S.settle.t ? lerp(S.damp ?? 0.996, S.settle.damp, clamp((t1 - S.settle.t) / 0.05)) : (S.damp ?? 0.996);
+    let damp = S.settle && t1 > S.settle.t ? lerp(S.damp ?? 0.996, S.settle.damp, clamp((t1 - S.settle.t) / 0.05)) : (S.damp ?? 0.996);
+    if (S.settle && S.settle.t2 != null && t1 > S.settle.t2) damp = lerp(damp, S.settle.damp2, clamp((t1 - S.settle.t2) / 0.15));
     for (let i = 0; i < n; i++) { if (pinned[i]) continue; for (let c = 0; c < 3; c++) { const j = i * 3 + c, v = (p[j] - q[j]) * damp; q[j] = p[j]; p[j] += v + acc[j] * dt * dt; } }
     for (const [i, P] of pins) for (let c = 0; c < 3; c++) { q[i * 3 + c] = p[i * 3 + c]; p[i * 3 + c] = P[c]; }
+    const p0 = S.stick ? Float64Array.from(q) : null;   // where each particle started this step (static friction)
     // constraints
-    const it = S.iters ?? 5, cons = L.cons;
+    const it = S.iters ?? 5, cons = L.cons, bk = S.bendK ? S.bendK(t1) : 1;   // V3: optional limpness (bending links scaled)
     for (let r = 0; r < it; r++) {
-        for (const [a, b, rest, k] of cons) { const ia = a * 3, ib = b * 3, dx = p[ib] - p[ia], dy = p[ib + 1] - p[ia + 1], dz = p[ib + 2] - p[ia + 2], d = Math.hypot(dx, dy, dz) || 1e-9;
-            let diff = (d - rest) / d; if (k < 0.3 && diff < 0) diff *= 0.4;   // bending resists stretching more than buckling
+        for (const [a, b, rest, k0] of cons) { const k = k0 < 0.3 ? k0 * bk : k0; const ia = a * 3, ib = b * 3, dx = p[ib] - p[ia], dy = p[ib + 1] - p[ia + 1], dz = p[ib + 2] - p[ia + 2], d = Math.hypot(dx, dy, dz) || 1e-9;
+            let diff = (d - rest) / d; if (k0 < 0.3 && diff < 0) diff *= 0.4;   // bending resists stretching more than buckling
             const wa = pinned[a] ? 0 : 1, wb = pinned[b] ? 0 : 1, ws = wa + wb; if (!ws) continue; const g = diff * k / ws;
             p[ia] += dx * g * wa; p[ia + 1] += dy * g * wa; p[ia + 2] += dz * g * wa; p[ib] -= dx * g * wb; p[ib + 1] -= dy * g * wb; p[ib + 2] -= dz * g * wb; }
         // collisions: the ground (the heap, the bed, the floor), his body while he holds it
-        for (let i = 0; i < n; i++) { if (pinned[i]) continue; const j = i * 3;
-            if (S.ground) { const gy = S.ground(p[j], p[j + 2]) + 0.006 + (S.gOff ? S.gOff[i] : 0); if (p[j + 1] < gy) { p[j + 1] = gy; const fr = S.fric ?? 0.8; q[j] = lerp(q[j], p[j], fr); q[j + 2] = lerp(q[j + 2], p[j + 2], fr); q[j + 1] = p[j + 1]; } }
+        for (let i = 0; i < n; i++) { if (pinned[i]) continue; const j = i * 3, ks = S.stick ? S.stick(t1 - (S.lay ? S.lay.dw[i] : 0)) : 0;
+            if (S.collide) S.collide(p, q, j);
+            if (S.ground) { const gy = S.ground(p[j], p[j + 2], t1) + 0.006 + (S.gOff ? S.gOff[i] : 0); if (p[j + 1] < gy) { p[j + 1] = gy; const fr = S.fric ?? 0.8; if (ks > 0) { p[j] = lerp(p[j], p0[j], ks); p[j + 2] = lerp(p[j + 2], p0[j + 2], ks); } q[j] = lerp(q[j], p[j], fr); q[j + 2] = lerp(q[j + 2], p[j + 2], fr); q[j + 1] = p[j + 1]; }
+                else if (ks > 0 && p[j + 1] < gy + 0.012) { p[j] = lerp(p[j], p0[j], ks); p[j + 2] = lerp(p[j + 2], p0[j + 2], ks); } }
             const pl = S.body && S.body(t1); if (pl && p[j + 1] > pl.yMin) { const ex_ = (p[j] - pl.o[0]) / pl.rx, ez_ = (p[j + 2] - pl.o[2]) / pl.rz, rr = Math.hypot(ex_, ez_);
                 if (rr < 1 && rr > 1e-6) { const yk = p[j + 1] > pl.yMax ? clamp(1 - (p[j + 1] - pl.yMax) / 0.06) : 1, f_ = lerp(1, 1 / rr, yk); p[j] = pl.o[0] + ex_ * pl.rx * f_; p[j + 2] = pl.o[2] + ez_ * pl.rz * f_; } } }
     }
@@ -343,11 +353,48 @@ function sa5Hands(t) {
             const thr = [-0.31, 1.3, 0.05]; R = [lerp(wind[0], thr[0], e), lerp(wind[1], thr[1], e) + 0.05 * Math.sin(Math.PI * e), lerp(wind[2], thr[2], e)]; } }
     return { R: sa5W(...R), L: sa5W(...Lh), Rfree, Lfree, Rl: R, Ll: Lh, cw };
 }
+// V3: where the shirt comes to lie (world): the shoulders on the front of the heap, the body sloping down toward the
+// side of the bed and the hem past its edge (so it drapes over it once the steering lets go), the sleeves spread and
+// following loosely (they lag and flop down after the body); laid a little gathered so it buckles into folds, with a
+// soft crumple, its middle billowing on the air under it until it touches down (the edges land first)
+const S3A_LAY = (() => {
+    const L = SA_SHL, B = SA_SH, n = L.n, D = [0.5, -0.866], A = [0.866, 0.5], S0 = [-1.2, 2.85], base = new Float64Array(n * 3), bel = new Float64Array(n), wi = new Float64Array(n), dl = new Float64Array(n), dw = new Float64Array(n), ov = new Float64Array(n), cen = [0, 0, 0];
+    for (let i = 0; i < n; i++) { let [u, v] = L.UV[i]; const sl = i >= B.cols * B.rows, sd = Math.sign(u) || 1;
+        // the right sleeve (toward the bed's edge) flung out sideways, its cuff past the edge; the left one down along the
+        // body, bent a little at the elbow
+        if (sl) { const R = L.UV[L.id['s' + sd + 't0']], du = u - R[0], dv = v - R[1], f = Math.hypot(du, dv) / B.sl, th = sd > 0 ? -0.15 - 0.1 * f : -0.35 * f * f;
+            u = R[0] + du * Math.cos(th) - dv * Math.sin(th); v = R[1] + du * Math.sin(th) + dv * Math.cos(th); }
+        const uu = u * 0.95, vv = v * 0.96, z = S0[1] + vv * D[1] + uu * A[1], cr = 0.018 * Math.sin(u * 23 + v * 9 + 1.3) * Math.sin(v * 17 - u * 7) + 0.01 * Math.sin(u * 41 - v * 33);
+        let x = S0[0] + vv * D[0] + uu * A[0], y = saBedTopY(Math.min(x, -0.875), Math.max(z, 2.175)) + 0.022 + cr;
+        base[i * 3] = x; base[i * 3 + 1] = y; base[i * 3 + 2] = z; ov[i] = Math.max(0, x + 0.875);
+        bel[i] = Math.exp(-(u * u / 0.012 + (v - 0.3) * (v - 0.3) / 0.03)); wi[i] = sl ? (sd < 0 ? 0.6 : 0.55) : 1; dl[i] = sl && sd > 0 ? 0.07 * Math.hypot(L.UV[i][0] - L.UV[L.id['s1t0']][0], L.UV[i][1] - L.UV[L.id['s1t0']][1]) / B.sl : 0; dw[i] = dl[i] + (ov[i] > 0 ? 0.15 : 0); for (let c = 0; c < 3; c++) cen[c] += base[i * 3 + c] / n; }
+    const tl = SA5.land, ta = tl - 0.035, vd = 1.3, P = new Float64Array(n * 3), VY = new Float64Array(n);
+    return { kp: 1600, kd: 80, wi, dl, dw, cen, c: [-1.1, 2.6],
+        w: (t, i) => smooth(clamp((t - dl[i] - 6.34) / 0.1)) * (1 - smooth(clamp((t - dw[i] - tl + 0.01) / 0.04))),
+        at: t => { const b = 0.06 * clamp((ta - t) / 0.12);
+            for (let i = 0; i < n; i++) { const h = vd * Math.max(0, ta + dl[i] - t); P[i * 3] = base[i * 3]; P[i * 3 + 1] = base[i * 3 + 1] + h + b * bel[i]; P[i * 3 + 2] = base[i * 3 + 2]; VY[i] = t < ta + dl[i] ? -vd : 0;
+                // what lies past the bed's side tips over the edge once it is down and hangs against it
+                if (ov[i] > 0) { const hg = easeIn(clamp((t - tl - dl[i] + 0.01) / 0.15), 1.6); P[i * 3] = lerp(P[i * 3], -0.852 + 0.02 * ov[i], hg); P[i * 3 + 1] -= 0.95 * ov[i] * hg; } }
+            return { p: P, vy: VY }; } };
+})();
+// the duvet gives under it and springs back a little (the shirt's secondary bounce); the bed's side and foot are walls
+// (what hangs over the edge stays outside them instead of popping up onto the top)
+function s3aGround5(x, z, t) {
+    const u = t - SA5.land; if (!(u > 0)) return saBedTopY(x, z);
+    const dx = x - S3A_LAY.c[0], dz = z - S3A_LAY.c[1];
+    return saBedTopY(x, z) - 0.018 * Math.exp(-u / 0.1) * Math.sin(TAU * Math.min(u, 0.34) / 0.17) * Math.exp(-(dx * dx + dz * dz) / 0.09);
+}
+function s3aBedWalls(p, q, j) {
+    const x = p[j], y = p[j + 1], z = p[j + 2];
+    if (!(x > -1.92 && x < -0.86 && z > 2.16 && z < 4.42) || y > saBedTopY(x, z) - 0.015) return;
+    const dS = -0.86 - x, dF = z - 2.16; if (Math.min(dS, dF) > 0.07) return;
+    if (dS < dF) { p[j] = -0.856; q[j] = lerp(q[j], p[j], 0.8); } else { p[j + 2] = 2.156; q[j + 2] = lerp(q[j + 2], p[j + 2], 0.8); }
+}
 const SA5_SIM = { id: 'sa5', t0: 4.1, dt: 1 / 180, tEnd: 7.0, origin: sa5W(0, 1.4, -0.05), fwd: [0, -1], left: [1, 0], iters: 5, damp: 0.995, air: 1, fric: 0.85,
     pins: t => { const h = sa5Hands(t), out = []; if (!h.Rfree) { out.push([SA_SHL.b(3, 0), [h.R[0] - h.cw, h.R[1], h.R[2]]]); out.push([SA_SHL.b(5, 0), [h.R[0] + h.cw, h.R[1], h.R[2]]]); }
         if (!h.Lfree) out.push([SA_SHL.b(7, 5), h.L]); return out; },
-    guide: { t0: SA5.rel, t1: SA5.land, T: [SA5.heap[0] + 0.06, saBedTopY(SA5.heap[0] + 0.06, SA5.heap[2] - 0.12) + 0.1, SA5.heap[2] - 0.12], k: 0.9 }, settle: { t: SA5.land - 0.01, damp: 0.955 },
-    ground: sa5Ground,
+    guide: { t0: SA5.rel, t1: SA5.land, T: S3A_LAY.cen, k: 0.9 }, lay: S3A_LAY, settle: { t: SA5.land, damp: 0.992, t2: 6.74, damp2: 0.972 },
+    ground: s3aGround5, collide: s3aBedWalls, stick: t => 0.92 * smooth(clamp((t - SA5.land - 0.03) / 0.12)), bendK: t => 1 - 0.7 * smooth(clamp((t - SA5.land) / 0.1)),
     body: t => t < 6.15 ? { o: sa5W(0, 0, -0.03), rx: 0.165, rz: 0.1, yMin: 0.86, yMax: 1.36 } : null };
 
 // ---------------------------------------------------------------- arms that hold things
