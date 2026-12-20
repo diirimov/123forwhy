@@ -1,5 +1,9 @@
 # KONZO — soundtrack
 
+**Phase 1 (2026-12-20):** three ~20 s hook previews in `hooks/` (A THE BOUNCE, B DANCE ADDICTION, C THE UNEXPECTED
+HIT), each with its score, stems, beat JSON and QA; see `hooks/README.md`. The full track is built from the
+winner only after the user chooses.
+
 Approval path (CLAUDE.md §4): 1–4 concepts or a groove lab → **15 s hook preview** → user approval → full track
 built **only from the preview's material** → LOCK. After approval, never re-time, re-pitch, re-arrange or
 replace it.

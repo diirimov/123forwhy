@@ -322,16 +322,21 @@ def fbass(midi, dur, vel=1.0, pop=False, glide_from=None, glide_t=0.045, seed=0,
     return _taper(y) * vel
 
 
-def ebass(midi, dur, vel=1.0, seed=0, cut=1.0, glide_from=None):
+def ebass(midi, dur, vel=1.0, seed=0, cut=1.0, glide_from=None, bend=None):
     """B: the offbeat Eurodance bass ('pah'): two saws 7 cents apart + a square on the note, the ladder
     opening on each note and closing in ~120 ms (pluck), a pure sine on the fundamental for weight (B plays it
-    between Bb1 and F2, so the sine is the sub)."""
+    between Bb1 and F2, so the sine is the sub). bend=(target_midi, start_s, time_s): a smooth slide at the
+    end of the note (the slide into B's drop)."""
     n = int((dur + 0.05) * SR)
     t = np.arange(n) / SR
     nd = min(int(dur * SR), n)
     m = np.full(n, float(midi))
     if glide_from is not None:
         m += (glide_from - midi) * np.exp(-t / 0.012)
+    if bend is not None:
+        tgt, t0, tb = bend
+        u = np.clip((t - t0) / tb, 0.0, 1.0)
+        m += (tgt - midi) * u * u * (3.0 - 2.0 * u)
     f = midi_hz(m)
     x = 0.5 * osc_saw(f * 2 ** (3.5 / 1200), 0.13) + 0.5 * osc_saw(f * 2 ** (-3.5 / 1200), 0.61)
     x += 0.4 * osc_pulse(f, np.full(n, 0.5), 0.29)

@@ -27,7 +27,7 @@ from qa import true_peak, phone, clicks  # noqa: E402
 PH = os.path.join(os.environ.get("TMPDIR", "/tmp"), "_kz_phone.wav")
 # melodic layers measured on their own stems: (layer in BEATS notes, stem file)
 LEADS = {"A": [("organ", "organ"), ("lead", "lead"), ("guitar_lead", "guitar_lead"), ("bass", "bass")],
-         "B": [("lead", "lead"), ("lead_hi", "lead_hi"), ("piano", "piano"), ("bass", "bass")],
+         "B": [("lead", "lead"), ("lead_lo", "lead_lo"), ("piano", "piano"), ("bass", "bass")],
          "C": [("tpt", "tpt"), ("tbn", "tbn"), ("clar", "clar"), ("tuba", "tuba")]}
 HOOK_LAYER = {"A": "organ", "B": "lead", "C": "tpt"}
 

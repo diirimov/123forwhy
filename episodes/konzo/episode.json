@@ -4,12 +4,16 @@
  "year": "",
  "created": "2026-12-20",
  "production_rev": "461e59c",
- "status": "research",
+ "status": "music phase 1: three hook previews delivered, awaiting the choice",
  "soundtrack": {
   "approved": false,
   "file": null,
   "bpm": null,
-  "preview": null
+  "preview": [
+   "music/hooks/KONZO_A_THE_BOUNCE.wav",
+   "music/hooks/KONZO_B_DANCE_ADDICTION.wav",
+   "music/hooks/KONZO_C_THE_UNEXPECTED_HIT.wav"
+  ]
  },
  "film": {
   "final": null,
