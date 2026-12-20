@@ -50,6 +50,6 @@ window.renderFrame = function (t) {
 function saCaptions() {
     // the narrated line, word by word on the voice ("Ever feel like everyone is watching you?", 0.10 s)
     cap(0.12, 2.94, ['Ever feel like everyone', 'is watching you?'], ['watching'], { hlCol: '#9ab4ff', wordTimes: [[0.12, 0.42, 0.66, 1.28], [1.82, 1.94, 2.28]] });
-    cap(7.07, 9.5, ['What if I look weird?'], ['weird?']);
+    cap(7.07, 9.44, ['What if I look weird?'], ['weird?']);
     cap(10.12, 12.42, ['What if they laugh?'], ['laugh?']);
 }

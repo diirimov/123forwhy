@@ -4,8 +4,8 @@
 
 | # | section | in | out | dur | lines | words | chars | chars/s | gap | text | issues |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | hook | 0.12 | 2.98 | 2.86 | 2 | 7 | 40 | 14.0 | 0.12 | Ever feel like everyone is watching you? | ok |
-| 2 | hook | 7.07 | 9.50 | 2.43 | 1 | 5 | 21 | 8.6 | 4.09 | What if I look weird? | ok |
-| 3 | hook | 10.12 | 12.42 | 2.30 | 1 | 4 | 19 | 8.3 | 0.62 | What if they laugh? | ok |
+| 1 | hook | 0.12 | 2.94 | 2.82 | 2 | 7 | 40 | 14.2 | 0.12 | Ever feel like everyone is watching you? | ok |
+| 2 | hook | 7.07 | 9.44 | 2.37 | 1 | 5 | 21 | 8.9 | 4.13 | What if I look weird? | ok |
+| 3 | hook | 10.12 | 12.42 | 2.30 | 1 | 4 | 19 | 8.3 | 0.68 | What if they laugh? | ok |
 
 0 caption(s) with issues.

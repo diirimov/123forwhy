@@ -56,3 +56,17 @@ function saTunnel(ctx, k, o = {}) {
 }
 function saTremor(t, amp = 1, seed = 1) { return { x: amp * (0.6 * fbm(t * 9.0, seed) + 0.4 * Math.sin(t * 47 + seed)), y: amp * (0.6 * fbm(t * 8.3, seed + 4) + 0.4 * Math.sin(t * 53 + seed * 2)), r: amp * 0.004 * fbm(t * 7.1, seed + 9) }; }
 function saDrift(t, a = 6, seed = 1) { return { x: fbm(t * 0.35, seed) * a, y: fbm(t * 0.3, seed + 7) * a * 0.7 }; }
+
+// ---- V2: natural shoulders for every figure except Noah (who has his own torso in sa2_noah.js) ----
+// V1's 'adult' and 'man' torso kinds flared out past the shoulder joint (dx1/dx2) and cut back in under the arm (ax):
+// on teenagers that read as padded, square "mannequin" shoulders. Slope them, and slim the boys' frame and arms a little.
+(function () {
+    const slim = (k, v) => { if (CV2_BODY[k]) Object.assign(CV2_BODY[k], v); };
+    const F = { s0: 98, s1: 152, d1: 232, dx1: 22, dx2: 26, ax: 28 }, M = { shX: 314, s0: 80, s1: 142, d1: 230, dx1: 26, dx2: 30, ax: 34 };
+    slim('adult', F); slim('adultFull', F); slim('man', M); slim('manFull', M);
+    CV2_ARM.man.w = [80, 72, 58, 63, 47]; CV2_ARM.adult.w = [68, 61, 50, 54, 41];
+    // the arm's shoulder dome (its rounded top over the socket) stood up above the shoulder line like a pad: lower it
+    const _a = cvArm2; cvArm2 = function (ctx, sx, sy, wx, wy, s, side, P, Lt, o = {}) {
+        if (o.domeH === undefined && !P.child && !/^teen/.test(o.kind || P.bodyKind || '')) o = Object.assign({}, o, { domeH: 24 });
+        return _a(ctx, sx, sy, wx, wy, s, side, P, Lt, o); };
+})();

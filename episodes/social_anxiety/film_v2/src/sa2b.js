@@ -658,7 +658,7 @@ shot(8.6957, 9.5652, (ctx, lt, t) => {
     };
     // the hand over the hair and brow: the same hand, drawn again after the head
     const after = (c) => { if (!rec.fn) return; c.save(); c.setTransform(rec.M); rec.fn(c, rec.q); c.restore(); };
-    saMirror2(ctx, t, { f: 1950, pitch: -0.16 }, ex, { P: saFit(4), arms, after, blur: 2.6, key: 'mir7' });
+    saMirror2(ctx, t, { f: 1640, pitch: -0.14 }, ex, { P: saFit(4), arms, after, blur: 2.6, key: 'mir7', dx: -0.075 });
 }, { post: { grade: SA_GRADE.home, vig: 0.95, grain: 0.06 } });
 
 // ---------------------------------------------------------------- shot 8 (9.5652-9.9957): DROPOUT, the practised smile
@@ -685,9 +685,10 @@ shot(9.9957, 11.3043, (ctx, lt, t) => {
     const ex = saMirEx(t, { smile, asym: 0.28 * (1 - rl) + 0.3 * on * (1 - coll) - 0.25 * coll, cheek: 0.08 * smile, jaw, shut: open ? 0 : 1, press: 0.2 * (1 - on) * rl + 0.45 * coll + sw.press, frown: 0.35 * coll, neck: sw.neck,
         browIn: 0.3 + 0.2 * creep + 0.25 * coll, browUp: 0.3 + 0.2 * creep, browAsym: 0.25, lookX: g[0], lookY: g[1], open: 1 - 0.4 * clamp(g[1] / 2), pitch: sbPitch(g[1]) + sw.pitch,
         blink: saBlink(t, [10.1, 11.22]), breath: saBreath(t, 0.6) + 0.5 * ehx, shoulders: 0.5 + 0.1 * coll + 0.08 * paw, hunch: 0.15 + 0.15 * paw });
-    const hs = { poseA: 'hold', poseB: 'fist', k: 0.55, roll: 1.0, size: 0.94 };
-    const arms = paw < 0.001 ? undefined : (hp, s, P, Lt) => ({ L: saMirArm(hp, s, -1, P, Lt, paw, [-70 - 6 * pull, 660 + 14 * pull], [-300, 960], hs, 0.55, 'knuckles', 0.25, { cuffOver: lerp(24, 150, pull) }),
-        R: saMirArm(hp, s, 1, P, Lt, paw, [72 + 6 * pull, 668 + 14 * pull], [304, 966], hs, -0.55, 'knuckles', 0.25, { cuffOver: lerp(24, 150, pull) }) });
+    // V2 integration: each fist closes round its own cuff at the stomach, apart (the knuckles no longer meet in a "heart")
+    const hs = { poseA: 'hold', poseB: 'fist', k: 0.9, roll: 1.0, size: 0.84 };
+    const arms = paw < 0.001 ? undefined : (hp, s, P, Lt) => ({ L: saMirArm(hp, s, -1, P, Lt, paw, [-150 - 4 * pull, 790 + 18 * pull], [-310, 1000], hs, 0.3, 'knuckles', 0.25, { cuffOver: lerp(24, 120, pull) }),
+        R: saMirArm(hp, s, 1, P, Lt, paw, [156 + 4 * pull, 800 + 18 * pull], [312, 1006], hs, -0.3, 'knuckles', 0.25, { cuffOver: lerp(24, 120, pull) }) });
     saMirror2(ctx, t, { f: 1750, pitch: -0.2 }, ex, { P: saFit(4), arms, blur: 2.2, key: 'mir9' });
 }, { post: { grade: SA_GRADE.home, vig: 0.95, grain: 0.06 } });
 
@@ -700,7 +701,7 @@ shot(11.3043, 12.1739, (ctx, lt, t) => {
     saBlurLayer(ctx, 'room9b2', 5, x => saBedroom(x, C, t, {}));
     const g = easeInOut(clamp((t - 11.6) / 0.16), 2), sq = clamp((t - 11.739) / 0.1) * (1 - 0.3 * clamp((t - 11.95) / 0.2)), nod = Math.sin(clamp((t - 11.98) / 0.25) * Math.PI);
     const gz = saGaze(t, [[11.3, 0.25, 0.6], [11.5, 0.15, 1.2], [11.74, 0.2, 1.7], [12.0, 0.1, 1.4]]);
-    const ex = saMirEx(t, { lookX: gz[0], lookY: gz[1] - 0.25 * nod, open: 1 - 0.35 * clamp(gz[1] / 2), pitch: 0.1 + 0.08 * nod, shoulders: 0.4 + 0.2 * sq, hunch: 0.15 + 0.1 * sq, press: 0.45 + 0.25 * sq, frown: 0.15, browIn: 0.55, browUp: 0.25,
+    const ex = saMirEx(t, { lookX: gz[0], lookY: Math.min(gz[1], 0.6) - 0.25 * nod, open: 1 - 0.45 * clamp(gz[1] / 2), pitch: 0.1 + 0.08 * nod + 0.07 * clamp(gz[1] - 0.6), shoulders: 0.4 + 0.2 * sq, hunch: 0.15 + 0.1 * sq, press: 0.45 + 0.25 * sq, frown: 0.15, browIn: 0.55, browUp: 0.25,
         breath: saBreath(t, 0.4) * (1 - sq), blink: saBlink(t, [11.42, 12.04]) });
     const X = 0.62, Y = 1.58, Z = 0.9, hp = saP(C, X, Y, Z), s = saScaleAt(C, X, Y, Z);
     const hc = saHead(C.pos[0] - X, C.pos[2] - Z), rel = clamp(-saWrap(Math.PI - hc) * 0.85, -0.4, 0.4), e = Object.assign({}, ex, { yaw: rel * 0.8, bodyYaw: rel * 0.9 });

@@ -170,7 +170,7 @@ const SA2C_ZOE_HAIR = (() => {   // the ringlets, generated once: [x0, y0, x1, y
         L.push([x0, y0, Math.cos(a) * (hw + 34 + r() * 22) - 10, -40 + Math.sin(a) * (225 + r() * 30), 28 + r() * 5, 'top', 500 + i, (r() - 0.5) * 0.8]); }
     // framing the face: coils from the temples falling past the cheeks to the jaw and shoulders
     for (const sd of [-1, 1]) for (let i = 0; i < 5; i++) { const k = i / 4;
-        L.push([sd * (hw - 14 + 16 * k), -170 + 34 * k, sd * (hw + 30 + 26 * k + r() * 10), 60 + 130 * k + r() * 40, 26 + r() * 5, 'side', 600 + i + (sd > 0 ? 10 : 0), sd * 0.5]); }
+        L.push([sd * (hw + 4 + 16 * k), -170 + 34 * k, sd * (hw + 40 + 26 * k + r() * 10), 60 + 130 * k + r() * 40, 26 + r() * 5, 'side', 600 + i + (sd > 0 ? 10 : 0), sd * 0.5]); }
     // the fringe: three coils springing from the part onto the forehead (they stop above the brows)
     for (let i = 0; i < 3; i++) L.push([-40 + i * 34, -215, -76 + i * 60 + r() * 10, -138 + r() * 10 - i * 4, 22 + r() * 3, 'fringe', 700 + i, (i - 1) * 0.6]);
     return L;
