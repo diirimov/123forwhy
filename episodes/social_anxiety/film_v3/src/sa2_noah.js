@@ -164,8 +164,9 @@ function saNoahTorso(ctx, P, e, Lt, t, o = {}) {
         // front of the shoulder (a hand at the collar, arms folded): those are cut out of it
         const M0 = ctx.getTransform(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
         for (const f of fore) { if (f.wr[1] > f.el[1] - 30 * f.k) continue; const dx = f.wr[0] - f.el[0], dy = f.wr[1] - f.el[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = -uy, ny = ux, e0 = [f.el[0] + dx * 0.1, f.el[1] + dy * 0.1], k = f.k, hc = [f.wr[0] + ux * 92 * k, f.wr[1] + uy * 92 * k];
-            ctx.beginPath(); ctx.rect(-10, -10, W + 20, H + 20); ctx.moveTo(e0[0] + nx * 66 * k, e0[1] + ny * 66 * k); ctx.lineTo(f.wr[0] + nx * 64 * k, f.wr[1] + ny * 64 * k); ctx.lineTo(f.wr[0] - nx * 64 * k, f.wr[1] - ny * 64 * k); ctx.lineTo(e0[0] - nx * 66 * k, e0[1] - ny * 66 * k); ctx.closePath(); ctx.clip('evenodd');
-            ctx.beginPath(); ctx.rect(-10, -10, W + 20, H + 20); ctx.moveTo(hc[0] + 138 * k, hc[1]); ctx.arc(hc[0], hc[1], 138 * k, 0, TAU); ctx.clip('evenodd'); }
+            ctx.beginPath(); ctx.rect(-10, -10, W + 20, H + 20); ctx.moveTo(e0[0] + nx * 84 * k, e0[1] + ny * 84 * k); ctx.lineTo(f.wr[0] + nx * 84 * k, f.wr[1] + ny * 84 * k); ctx.lineTo(f.wr[0] - nx * 84 * k, f.wr[1] - ny * 84 * k); ctx.lineTo(e0[0] - nx * 84 * k, e0[1] - ny * 84 * k); ctx.closePath(); ctx.clip('evenodd');
+            ctx.beginPath(); ctx.rect(-10, -10, W + 20, H + 20); ctx.moveTo(hc[0] + 138 * k, hc[1]); ctx.arc(hc[0], hc[1], 138 * k, 0, TAU); ctx.clip('evenodd');
+            if (f.hd) { const h2 = [f.wr[0] + f.hd[0] * 100 * k, f.wr[1] + f.hd[1] * 100 * k]; ctx.beginPath(); ctx.rect(-10, -10, W + 20, H + 20); ctx.moveTo(h2[0] + 140 * k, h2[1]); ctx.arc(h2[0], h2[1], 140 * k, 0, TAU); ctx.clip('evenodd'); } }
         ctx.drawImage(mk, 0, 0); ctx.setTransform(M0);
         ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(m[0], m[1], b[0], b[1]);
         ctx.save(); ctx.filter = 'blur(7px)'; ctx.strokeStyle = col(_dk(hd, 0.7), 0.16); ctx.lineWidth = 14; ctx.translate(0, 8); ctx.stroke(); ctx.restore();
@@ -184,7 +185,9 @@ function saNoahTorso(ctx, P, e, Lt, t, o = {}) {
         const gshade = { p0: rot(GS0, nb), p1: rot(GS1, nb), litR: lx > 0 };
         const shadowClip = a && a.shadow ? (c => { const M0 = c.getTransform(); c.translate(F.pivot[0], F.pivot[1]); c.rotate(F.rollBack); c.translate(-F.pivot[0], -F.pivot[1]); silPath(); c.setTransform(M0); c.clip(); }) : null;
         const res = cvArm2(ctx, qx, qy, tw[0], tw[1], 1, sd, P, Lt, Object.assign({ sleeve: G === 'tee' ? 'tee' : G === 'shirt' ? 'shirt' : G === 'cardigan' ? 'knit' : 'hoodie', col: hd, bend: sd > 0 ? -1 : 1, hand: { pose: 'relaxed', roll: 1.35 }, gshade, shadowClip }, a || {}, { elbow: el }));
-        if (res && res.el && res.wr) { const M = ctx.getTransform(), tp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; }; fore.push({ el: tp(res.el), wr: tp(res.wr), k: Math.hypot(M.a, M.b) }); }
+        if (res && res.el && res.wr) { const M = ctx.getTransform(), tp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; };
+            const hr = res.handArgs ? res.handArgs[4] : null, hd = hr == null ? null : (() => { const dx = M.a * Math.sin(hr) - M.c * Math.cos(hr), dy = M.b * Math.sin(hr) - M.d * Math.cos(hr), l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; })();
+            fore.push({ el: tp(res.el), wr: tp(res.wr), k: Math.hypot(M.a, M.b), hd }); }
         if (o.out) { const M = ctx.getTransform(), tp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; };
             o.out[sd < 0 ? 'L' : 'R'] = { sh: tp(res.sh), el: tp(res.el), wr: tp(res.wr), hand: res.hand && { tips: res.hand.tips && res.hand.tips.map(tp), thumbTip: res.hand.thumbTip && tp(res.hand.thumbTip) }, handArgs: res.handArgs, M }; }
     };
@@ -311,6 +314,7 @@ function saNoahNeckline(ctx, G, P, fp, nk, nb, rz, c, lx, sdL, drawNeck, e = {})
     const w0 = Math.hypot(Lp[to][0] - Rp[to][0], Lp[to][1] - Rp[to][1]) / 2, base = C[to], cw = w0 * 0.86, c1 = [base[0] - ux * 30 * s, base[1] - uy * 30 * s], c2 = [base[0] + ux * over, base[1] + uy * over];
     const band = () => { ctx.beginPath(); ctx.moveTo(c1[0] + nx * w0 * 0.97, c1[1] + ny * w0 * 0.97); ctx.lineTo(c2[0] + nx * cw, c2[1] + ny * cw); ctx.quadraticCurveTo(c2[0] + ux * 12 * s, c2[1] + uy * 12 * s, c2[0] - nx * cw, c2[1] - ny * cw); ctx.lineTo(c1[0] - nx * w0 * 0.97, c1[1] - ny * w0 * 0.97); ctx.closePath(); };
     const litS = (nx * lx) > 0 ? 1 : -1;
+    const drawCuff = () => {
     ctx.save(); ctx.filter = `blur(${Math.max(1, 5 * s)}px)`; ctx.fillStyle = 'rgba(20,10,6,0.3)'; ctx.translate(ux * 6 * s, uy * 6 * s); band(); ctx.fill(); ctx.restore();
     band(); ctx.fillStyle = lg(ctx, c1[0] - nx * w0 * litS, c1[1] - ny * w0 * litS, c1[0] + nx * w0 * litS, c1[1] + ny * w0 * litS, [[0, col(_dk(c0, 0.34))], [0.55, col(_dk(c0, 0.06))], [1, col(_lt(c0, 0.1))]]); ctx.fill();
     ctx.save(); band(); ctx.clip(); ctx.strokeStyle = col(_dk(c0, 0.45), 0.5); ctx.lineWidth = 2 * s;
@@ -320,5 +324,10 @@ function saNoahNeckline(ctx, G, P, fp, nk, nb, rz, c, lx, sdL, drawNeck, e = {})
     ctx.lineCap = 'round'; for (let k = 0; k < 2; k++) { const b0 = [base[0] - ux * (44 + k * 30) * s, base[1] - uy * (44 + k * 30) * s], ww = w0 * (1.02 - k * 0.02);
         ctx.strokeStyle = col(_dk(c0, 0.55), 0.42); ctx.lineWidth = 3.4 * s; ctx.beginPath(); ctx.moveTo(b0[0] + nx * ww, b0[1] + ny * ww); ctx.quadraticCurveTo(b0[0] + ux * 14 * s, b0[1] + uy * 14 * s, b0[0] - nx * ww * 0.8, b0[1] - ny * ww * 0.8); ctx.stroke();
         ctx.strokeStyle = col(_lt(c0, 0.3), 0.3); ctx.lineWidth = 2.2 * s; ctx.beginPath(); ctx.moveTo(b0[0] + nx * ww - ux * 6 * s, b0[1] + ny * ww - uy * 6 * s); ctx.quadraticCurveTo(b0[0] + ux * 8 * s, b0[1] + uy * 8 * s, b0[0] - nx * ww * 0.8 - ux * 6 * s, b0[1] - ny * ww * 0.8 - uy * 6 * s); ctx.stroke(); }
+    };
+    drawCuff();
+    // V3: o.rec (an object) receives the cuff's drawing and its transform, so a shot can draw the hand and its cuff again
+    // over the head (a hand in the hair) without the wrist looking cut off at the cuff
+    if (o.rec) { o.rec.cuffM = ctx.getTransform(); o.rec.cuff = drawCuff; }
     return res;
 }; }

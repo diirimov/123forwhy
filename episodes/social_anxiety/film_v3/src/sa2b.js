@@ -591,7 +591,7 @@ const sbPitch = (ly, base = 0.04) => base + 0.1 * clamp(ly / 2, -0.5, 1);
 // of the head, the hem tugged down; the hoodie (the clap 8.261): he pulls the sleeves down over his hands and lets
 // the held breath go, his shoulders dropping a little
 const SA6_TICK = [6.9565, 7.2826, 7.6087, 7.9348, 8.2609];
-shot(6.9565, 8.6957, (ctx, lt, t) => {
+shot(6.9565, 8.2609, (ctx, lt, t) => {
     let k = 0; for (let i = 0; i < SA6_TICK.length; i++) if (t >= SA6_TICK[i] - 1e-6) k = i;
     const lk = t - SA6_TICK[k], P = saFit(k);
     let ex, arms;
@@ -622,75 +622,127 @@ shot(6.9565, 8.6957, (ctx, lt, t) => {
         ex = saMirEx(t, { lookX: g[0], lookY: g[1], pitch: sbPitch(g[1]), yaw: 0.11 * shk, smile: 0.5 * sm, asym: 0.55 * sm, cheek: 0.04 * sm, jaw: 0.03 * sm, shut: 1, browIn: 0.4 + 0.25 * (1 - sm), browUp: 0.35, browAsym: 0.22, press: 0.2 + 0.3 * (1 - sm), blink: saBlink(t, [8.2]), shoulders: 0.45 });
         arms = (hp, s, P, Lt) => ({ L: saMirArm(hp, s, -1, P, Lt, u, [-150, 1225 + 45 * tg], [-272, 875], { poseA: 'hold', poseB: 'fist', k: 0.7, roll: 0.2 }, Math.PI - 0.25, 'knuckles', 0.25),
             R: saMirArm(hp, s, 1, P, Lt, u, [152, 1235 + 45 * tg], [276, 880], { poseA: 'hold', poseB: 'fist', k: 0.7, roll: 0.2 }, Math.PI + 0.25, 'knuckles', 0.25) });
-    } else {
-        // the hoodie: he pinches both drawstrings and pulls them even (8.29-8.45), lets them go and lets the held breath
-        // out, the shoulders coming down a little; eyes on the strings, then back to his own face
-        const pull = smooth(clamp((t - 8.29) / 0.14)) * (1 - 0.5 * smooth(clamp((t - 8.5) / 0.12))), rel = smooth(clamp((t - 8.5) / 0.14)), ex2 = Math.sin(Math.PI * clamp((t - 8.46) / 0.26)), relx = smooth(clamp((t - 8.46) / 0.2));
-        const g = saGaze(t, [[8.25, -0.05, 1.7], [8.5, 0.02, -0.02], [8.62, -0.12, 0.2]]);
-        ex = saMirEx(t, { lookX: g[0], lookY: g[1], pitch: sbPitch(g[1]), open: 1 - 0.38 * clamp(g[1] / 2), blink: saBlink(t, [8.48]), browIn: 0.5 - 0.12 * relx, browUp: 0.32, press: 0.2, jaw: 0.07 * ex2, shut: ex2 > 0.3 ? 0 : 1,
-            shoulders: 0.52 - 0.28 * relx, hunch: 0.2, breath: saBreath(t, 0.6) + 0.7 * ex2, strPull: { L: 26 * pull, R: 26 * pull } });
-        const u = 1 - 0.55 * rel;
-        arms = (hp, s, P, Lt) => ({ L: saMirArm(hp, s, -1, P, Lt, u, [-36, 590 + 26 * pull], [-276, 930], { poseA: 'pinch', poseB: 'fist', k: 0.45, roll: 0.3 }, 0.2, 'pinch', 0.22),
-            R: saMirArm(hp, s, 1, P, Lt, u, [36, 578 + 26 * pull], [280, 936], { poseA: 'pinch', poseB: 'fist', k: 0.45, roll: 0.3 }, -0.2, 'pinch', 0.22) });
     }
     saMirror2(ctx, t, { f: 1450, pitch: -0.24 }, ex, { P, arms });
 }, { post: { grade: SA_GRADE.home, vig: 0.9, grain: 0.06 } });
 
-// ---------------------------------------------------------------- shot 7 (8.6957-9.5652): the fringe
-// closer in the glass: his right hand rises out at the side (never across the throat), the fingers together push the
-// fringe off his brow (8.86-9.06), his eyes go up to it; held on the lead (9.025); the hand drops on the clap (9.13)
-// and the fringe falls straight back (9.22-9.44); a blink, the brows knit, a tight press of the lips on the lead 9.348.
-// The hand is drawn again over his hair (the arm itself is behind the head, like every torso arm)
-shot(8.6957, 9.5652, (ctx, lt, t) => {
-    const up = easeInOut(clamp((t - 8.74) / 0.18), 2), push = easeInOut(clamp((t - 8.86) / 0.2), 2), down = easeInOut(clamp((t - 9.13) / 0.2), 2), fall = easeOut(clamp((t - 9.22) / 0.22), 2);
-    const a = up * (1 - down), lead = Math.sin(Math.PI * clamp((t - 9.348) / 0.18));
-    const g = saGaze(t, [[8.7, -0.04, 0.1], [8.9, 0.06, -1.25], [9.16, 0.0, -0.9], [9.27, -0.08, 0.35], [9.36, -0.2, 0.9]]);
-    const ex = saMirEx(t, { fringe: push * (1 - 0.65 * fall), lookX: g[0], lookY: g[1], browUp: 0.22 + 0.38 * up * (1 - fall), browIn: 0.42 + 0.3 * fall, browAsym: 0.25, pitch: -0.07 * up * (1 - down) + 0.04 * fall, roll: 0.03 * a,
-        press: 0.3 + 0.25 * fall + 0.25 * lead, frown: 0.2 * fall, asym: -0.2 * fall, blink: saBlink(t, [9.3]), shoulders: 0.48 + 0.08 * a, hunch: 0.15 });
-    const rec = {};
+// ---------------------------------------------------------------- V3: shots 7-9a as ONE continuous take (8.2609-11.3043)
+// The V2 cut to a held ECU smile (one frozen frame at f 2500) and back read as the film freezing after the hair fix.
+// Now the hoodie fit (the last tick of shot 6) runs on without a cut: the glass eases in from f 1450 to ~1790 on a
+// Catmull-Rom path and never resets. He evens the drawstrings and lets the held breath out (8.29-8.72); the left hand
+// drops to his side with follow-through (the wrist trails, the fingers swing past and settle); the right hand goes
+// straight up beside his face to the fringe (8.62-8.86), pushes it back (8.86-9.06), holds on the lead, and comes down
+// on the clap (9.13) elbow first, the hand trailing past his jaw and chest before it swings to his side and settles
+// (9.13-9.95); the fringe falls straight back; brows knit, lips press on the lead 9.348. The musical breath
+// (9.565-10.0): he breathes in and holds it, his eyes dart between his eyes and mouth, one corner of the mouth tries a
+// smile, then the other, the head tilts a little; on 10.0 the breath goes out and the smile slips, he puts it back on
+// the lead (10.217) and mouths "hi"; the smile stays on a beat too long (the brows creep up), then fades slowly, one
+// corner last (10.7-11.2), a swallow (10.92), the eyes drop, and both hands come up to his chest pulling the sleeves
+// over them (sweater paws, now at the chest, clear of the caption). Micro-life throughout: breathing, head sway,
+// a slow weight shift, planned blinks and saccades.
+// keyed splines: s3aK(t, ...values); s3aKs marks a stop (zero velocity at that key)
+function s3aK(t, ...v) { return [t, ...v]; }
+function s3aKs(t, ...v) { const a = [t, ...v]; a.s = true; return a; }
+function s3aSpl(t, K) {
+    const n = K.length; if (t <= K[0][0]) return K[0].slice(1); if (t >= K[n - 1][0]) return K[n - 1].slice(1);
+    let i = 0; while (i < n - 2 && t >= K[i + 1][0]) i++;
+    const a = K[i], b = K[i + 1], h = b[0] - a[0], u = (t - a[0]) / h, u2 = u * u, u3 = u2 * u;
+    const h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2, out = [];
+    for (let j = 1; j < a.length; j++) {
+        const m0 = (a.s || i === 0) ? 0 : (b[j] - K[i - 1][j]) / (b[0] - K[i - 1][0]);
+        const m1 = (b.s || i + 2 >= n) ? 0 : (K[i + 2][j] - a[j]) / (K[i + 2][0] - a[0]);
+        out.push(h00 * a[j] + h10 * h * m0 + h01 * b[j] + h11 * h * m1); }
+    return out;
+}
+function s3aAng(a, b, k) { let d = b - a; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; return a + d * k; }
+function s3aPoseObj(h) { return h.poseA ? cv2PoseMix(h.poseA, h.poseB, h.k ?? 0) : (typeof h.pose === 'object' ? h.pose : CV2_POSES[h.pose || 'relaxed']); }
+// blend two arm specs (screen space): wrist, elbow, the hand's direction, its pose, roll, size, the cuff, the shadow
+function s3aMix(A, B, k) {
+    if (k <= 0) return A; if (k >= 1) return B;
+    return { w: [lerp(A.w[0], B.w[0], k), lerp(A.w[1], B.w[1], k)], elbow: [lerp(A.elbow[0], B.elbow[0], k), lerp(A.elbow[1], B.elbow[1], k)], handRot: s3aAng(A.handRot, B.handRot, k),
+        hand: { pose: cv2PoseMix(s3aPoseObj(A.hand), s3aPoseObj(B.hand), k), roll: lerp(A.hand.roll ?? 0, B.hand.roll ?? 0, k), size: lerp(A.hand.size ?? 1.08, B.hand.size ?? 1.08, k) },
+        cuffOver: lerp(A.cuffOver ?? 24, B.cuffOver ?? 24, k), sh: lerp(A.sh || 0, B.sh || 0, k) };
+}
+// the free (keyed) paths of each arm, in face units from the eye point: [t, wx, wy, ex, ey, handRot, roll, soft->stroke, ->fist]
+const S3A_RFREE = [s3aKs(8.50, 142, 730, 280, 936, -0.2, 0.3, 0, 0), s3aK(8.56, 190, 668, 318, 908, -0.05, 0.6, 0, 0), s3aK(8.62, 280, 540, 410, 800, 0.02, 0.78, 0, 0), s3aK(8.70, 352, 380, 482, 660, -0.14, 0.82, 0.2, 0),
+    s3aK(8.78, 360, 150, 520, 450, -0.5, 0.75, 0.6, 0), s3aK(8.83, 300, 0, 496, 320, -0.85, 0.66, 0.9, 0), s3aK(8.86, 262, -85, 476, 250, -1.05, 0.6, 1, 0), s3aK(9.06, 232, -145, 476, 250, -1.2, 0.6, 1, 0), s3aKs(9.13, 228, -150, 478, 252, -1.22, 0.6, 1, 0),
+    s3aK(9.20, 300, -40, 490, 340, -0.9, 0.7, 0.6, 0), s3aK(9.28, 390, 200, 470, 560, -0.35, 0.85, 0.2, 0), s3aK(9.36, 440, 560, 400, 800, 0.35, 1.05, 0, 0), s3aK(9.44, 410, 900, 330, 910, 2.0, 1.25, 0, 0),
+    s3aK(9.54, 330, 1300, 296, 960, 2.75, 1.33, 0, 0), s3aK(9.64, 306, 1442, 290, 966, 3.3, 1.35, 0, 0), s3aK(9.78, 296, 1424, 290, 965, 3.08, 1.35, 0, 0), s3aKs(9.95, 300, 1430, 290, 965, 3.14, 1.35, 0, 0),
+    s3aKs(10.86, 300, 1430, 290, 965, 3.14, 1.35, 0, 0), s3aK(10.95, 322, 1220, 310, 960, 3.53, 1.3, 0, 0.2), s3aK(11.03, 250, 900, 304, 954, 4.98, 1.15, 0, 0.6), s3aKs(11.12, 173, 700, 300, 950, 5.94, 1.0, 0, 0.9)];
+const S3A_LFREE = [s3aKs(8.50, -142, 740, -276, 930, 0.2, 0.3, 0, 0), s3aK(8.56, -196, 850, -292, 955, 1.3, 1.15, 0, 0), s3aK(8.66, -262, 1150, -294, 962, 2.6, 1.32, 0, 0),
+    s3aK(8.78, -304, 1446, -290, 966, 3.3, 1.35, 0, 0), s3aK(8.90, -293, 1422, -290, 965, 3.06, 1.36, 0, 0), s3aKs(9.03, -300, 1430, -290, 965, 3.14, 1.35, 0, 0),
+    s3aKs(10.90, -300, 1430, -290, 965, 3.14, 1.35, 0, 0), s3aK(10.99, -322, 1220, -310, 960, 2.75, 1.3, 0, 0.2), s3aK(11.07, -246, 892, -300, 950, 1.3, 1.15, 0, 0.6), s3aKs(11.16, -167, 692, -296, 946, 0.34, 1.0, 0, 0.9)];
+// a soft, closed hand for the free paths: the fingers together and a little curled, the thumb in (no fan, no "V")
+const S3A_SOFT = { f: [0.24, 0.28, 0.34, 0.4], sp: 0.02, th: { abd: 0.26, opp: 0.3, flex: 0.28 } };
+function s3aFree(K, t, hp, s, sd, P) {
+    const v = s3aSpl(t, K), F = (x, y) => [hp[0] + x * s, hp[1] + y * s];
+    // hanging: a slow pendulum sway, never quite still
+    const hang = clamp((v[1] - 1200) / 230), sw = hang * (5 * Math.sin(t * 1.27 + sd * 1.7) + 2.5 * Math.sin(t * 2.3 + sd));
+    const relx = S3A_SOFT, str = CV2_POSES.stroke, fist = cv2PoseMix('hold', 'fist', 0.9);
+    return { w: F(v[0] + sw, v[1]), elbow: F(v[2] + 0.4 * sw, v[3]), handRot: v[4] + 0.02 * sw, hand: { pose: cv2PoseMix(cv2PoseMix(relx, str, clamp(v[6])), fist, clamp(v[7] / 0.9)), roll: v[5], size: lerp(1.08, 0.84, clamp((v[7] - 0.5) / 0.4)) }, cuffOver: 24, sh: 0 };
+}
+const S3A_FACE = [   // [t, smile, asym, browIn, browUp, press, shoulders, hunch, roll, yaw, pitch, frown]
+    s3aKs(8.2609, 0, 0, 0.5, 0.32, 0.2, 0.52, 0.2, 0, 0, 0, 0), s3aK(8.50, 0, 0, 0.44, 0.32, 0.2, 0.46, 0.18, 0, 0, 0, 0), s3aK(8.70, 0, 0, 0.4, 0.3, 0.22, 0.3, 0.16, 0.005, 0, 0, 0),
+    s3aK(8.86, 0, -0.05, 0.42, 0.55, 0.2, 0.36, 0.15, 0.02, 0, -0.06, 0), s3aK(9.06, 0, -0.05, 0.42, 0.6, 0.22, 0.38, 0.15, 0.03, 0, -0.07, 0), s3aK(9.20, 0, -0.1, 0.55, 0.45, 0.3, 0.4, 0.15, 0.02, 0, -0.03, 0.1),
+    s3aK(9.36, 0, -0.2, 0.72, 0.3, 0.52, 0.42, 0.16, 0, -0.02, 0.03, 0.22), s3aK(9.52, 0, -0.1, 0.6, 0.32, 0.45, 0.46, 0.16, -0.005, 0, 0.01, 0.15),
+    s3aK(9.62, 0.02, 0.2, 0.5, 0.34, 0.25, 0.52, 0.17, 0, 0, 0, 0.05), s3aK(9.76, 0.14, 0.55, 0.46, 0.36, 0.1, 0.53, 0.17, 0.03, 0.02, -0.01, 0), s3aK(9.92, 0.4, 0.35, 0.42, 0.38, 0.02, 0.53, 0.16, 0.045, 0.02, -0.015, 0),
+    s3aK(10.0, 0.44, 0.32, 0.42, 0.38, 0, 0.52, 0.16, 0.045, 0.015, -0.015, 0), s3aK(10.1, 0.27, 0.4, 0.45, 0.34, 0.1, 0.36, 0.14, 0.02, 0, 0.01, 0), s3aK(10.217, 0.36, 0.35, 0.44, 0.34, 0.05, 0.38, 0.14, 0, -0.01, 0, 0),
+    s3aK(10.30, 0.62, 0.3, 0.4, 0.38, 0, 0.4, 0.14, -0.025, -0.01, -0.01, 0), s3aK(10.55, 0.72, 0.28, 0.45, 0.44, 0, 0.42, 0.14, -0.03, 0, -0.01, 0), s3aK(10.72, 0.68, 0.32, 0.55, 0.52, 0, 0.46, 0.15, -0.02, 0.03, 0, 0),
+    s3aK(10.88, 0.48, 0.42, 0.6, 0.5, 0.1, 0.5, 0.2, 0, 0.02, 0.02, 0.1), s3aK(11.04, 0.2, 0.4, 0.66, 0.4, 0.3, 0.56, 0.27, 0.015, 0, 0.04, 0.25), s3aK(11.18, 0.06, 0.1, 0.64, 0.34, 0.42, 0.58, 0.3, 0.02, 0, 0.05, 0.3),
+    s3aKs(11.3043, 0.02, 0, 0.6, 0.3, 0.45, 0.58, 0.3, 0.02, 0, 0.05, 0.3)];
+// the glass's path: [t, f, pitch, camera x]
+const S3A_CAM = [s3aKs(8.2609, 1450, -0.24, 0.62), s3aK(8.95, 1585, -0.16, 0.672), s3aK(9.6, 1680, -0.135, 0.655), s3aK(10.3, 1775, -0.145, 0.63), s3aKs(11.3043, 1790, -0.185, 0.625)];
+shot(8.2609, 11.3043, (ctx, lt, t) => {
+    const P = saFit(4), Lt = LT_SA_MIR;
+    // ---- the drawstrings (8.29-8.5), then the breath let out (8.46-8.72)
+    const pull = smooth(clamp((t - 8.29) / 0.14)) * (1 - 0.5 * smooth(clamp((t - 8.5) / 0.12))), ex2 = Math.sin(Math.PI * clamp((t - 8.46) / 0.26));
+    // ---- the fringe: pushed 8.86-9.06, falls back 9.22-9.44
+    const push = easeInOut(clamp((t - 8.86) / 0.2), 2), fall = easeOut(clamp((t - 9.22) / 0.22), 2);
+    // ---- the held breath (in 9.45-9.6, held to 10.0, out 10.0-10.18), "hi", the swallow, the paws
+    const inh = smooth(clamp((t - 9.45) / 0.15)), outh = smooth(clamp((t - 10.0) / 0.18)), hold = inh * (1 - outh), rec = smooth(clamp((t - 10.18) / 0.4));
+    const breath = saBreath(t, 0.6) * (1 - hold) + 0.5 * hold + 0.02 * Math.sin(t * 23) * hold - 0.35 * outh * (1 - rec) + 0.6 * ex2;
+    const hS = t >= 10.29 && t < 10.39 ? 1 : 0, iS = t >= 10.39 && t < 10.55 ? 1 : 0, ehx = Math.sin(Math.PI * clamp((t - 10.0) / 0.17));
+    const sw = saSwallow(t, 10.92), cuff = smooth(clamp((t - 11.0) / 0.16));
+    const jaw = 0.07 * ex2 + 0.06 * ehx + 0.22 * hS + 0.1 * iS;
+    const [smile, asym, browIn, browUp, press, shoulders, hunch, roll, yaw, pitchA, frown] = s3aSpl(t, S3A_FACE);
+    const g = saGaze(t, [[8.25, -0.05, 1.7], [8.5, 0.02, -0.02], [8.6, -0.12, 0.2], [8.7, 0.04, -0.4], [8.9, 0.06, -1.25], [9.16, 0.0, -0.9], [9.27, -0.08, 0.35], [9.36, -0.2, 0.9],
+        [9.52, 0.0, 0.05], [9.72, 0.14, 0.0], [9.84, 0.02, 0.35], [9.93, -0.06, 0.0], [10.08, 0.12, 0.25], [10.2, 0.0, -0.02], [10.62, -0.07, 0.05], [10.72, 0.16, 0.1], [10.84, 0.08, 0.3], [11.05, -0.35, 1.6], [11.2, -0.28, 1.5]]);
+    // micro-life: the head never parks (slow sway), the weight shifts from foot to foot under the frame
+    const lyaw = 0.016 * Math.sin(t * 0.83 + 0.4) + 0.006 * Math.sin(t * 2.1), lroll = 0.01 * Math.sin(t * 0.61 + 1.1), lpit = 0.008 * Math.sin(t * 0.97 + 2), mic = 0.012 * Math.sin(t * 9.1) + 0.008 * Math.sin(t * 14.3);
+    const open = jaw > 0.03;
+    const ex = saMirEx(t, { lookX: g[0] + mic, lookY: g[1] + mic * 0.6, open: 1 - 0.4 * clamp(g[1] / 2) + 0.05 * clamp((smile - 0.6) / 0.1) * clamp((t - 10.55) / 0.2),
+        pitch: sbPitch(g[1]) + pitchA + lpit + sw.pitch, yaw: yaw + lyaw, roll: roll + lroll, bodyYaw: 0.025 * Math.sin(t * 0.7 + 0.3) + 0.3 * yaw, lean: 0.05 * Math.sin(t * 0.55 + 1),
+        smile, asym, cheek: 0.1 * smile, jaw, shut: open ? 0 : 1, press: press + sw.press, frown, neck: sw.neck, browIn, browUp, browAsym: 0.22,
+        fringe: push * (1 - 0.65 * fall), blink: saBlink(t, [8.48, 9.3, 10.1, 11.22]), breath, shoulders, hunch, strPull: { L: 26 * pull, R: 26 * pull } });
+    const [f, pitch, cx] = s3aSpl(t, S3A_CAM);
+    const recd = {};
     const arms = (hp, s, P, Lt) => {
         const F = (x, y) => [hp[0] + x * s, hp[1] + y * s];
-        const w = F(lerp(300, 262 - 30 * push, a) + 170 * Math.sin(Math.PI * a) + 150 * Math.sin(Math.PI * clamp(down / 0.7)), lerp(1430, -85 - 60 * push, a)), el = F(lerp(290, 476, a) + 60 * Math.sin(Math.PI * a), lerp(965, 250, a));
-        const along = Math.atan2(w[1] - el[1], w[0] - el[0]) + Math.PI / 2, kk = down > 0 ? 1 - smooth(clamp(down / 0.4)) : smooth(clamp((a - 0.55) / 0.45)), rot = lerp(along, -1.05 - 0.15 * push, kk);
-        const hand = { poseA: 'relaxed', poseB: 'stroke', k: a, roll: lerp(1.35, 0.6, smooth(a)), size: 1.0 };
-        const hf = saHandSh(rot, 1, P, Lt, hand, 1, { a: 0.22 * push * (1 - down), dx: 6, dy: 22 });
-        return { R: { w, elbow: el, hand, handRot: rot, cuffOver: 0, handFn: (c, q) => { if (a > 0.3) { rec.M = c.getTransform(); rec.q = Object.assign({}, q); rec.fn = hf; } return hf(c, q); } } };
+        const build = sd => {
+            const str = saGripSpec(F(sd * 36, (sd > 0 ? 578 : 590) + 26 * pull), F(sd * (sd > 0 ? 280 : 276), sd > 0 ? 936 : 930), s, sd, P, Lt, { poseA: 'pinch', poseB: 'fist', k: 0.45, roll: 0.3 }, -sd * 0.2, 'pinch');
+            str.sh = 0.22; str.cuffOver = 24;
+            const fr = s3aFree(sd > 0 ? S3A_RFREE : S3A_LFREE, t, hp, s, sd, P);
+            if (sd > 0) fr.sh = 0.22 * push * (1 - smooth(clamp((t - 9.13) / 0.12)));
+            let sp = s3aMix(str, fr, smooth(clamp((t - 8.47) / 0.09)));
+            // sweater paws: the free path brings each hand up the side to the chest (the left a beat later), then the fist
+            // closes round its cuff and pulls the sleeve down over it; it never parks (a small tremor, the breath)
+            const paw = smooth(clamp((t - (sd > 0 ? 11.06 : 11.1)) / 0.08));
+            fr.cuffOver = lerp(24, 70, smooth(clamp((t - 10.98) / 0.14)));
+            if (paw > 0) { const tr = saTremor(t, 2.2, sd > 0 ? 3 : 4), pl = cuff * (sd > 0 ? 1 : smooth(clamp((t - 11.04) / 0.16)));
+                const pw = saGripSpec(F(sd * ((sd > 0 ? 122 : 116) + 4 * pl) + tr.x, (sd > 0 ? 560 : 552) + 14 * pl + tr.y), F(sd * (sd > 0 ? 300 : 296), sd > 0 ? 950 : 946), s, sd, P, Lt, { poseA: 'hold', poseB: 'fist', k: 0.9, roll: 1.0, size: 0.84 }, -sd * 0.34, 'knuckles');
+                pw.sh = 0.25; pw.cuffOver = lerp(70, 120, pl); sp = s3aMix(sp, pw, paw); }
+            const hf = saHandSh(sp.handRot, sd, P, Lt, sp.hand, 1, { a: sp.sh || 0, dx: sd > 0 ? 6 : 12, dy: sd > 0 ? 22 : 18 });
+            const spec = { w: sp.w, elbow: sp.elbow, hand: sp.hand, handRot: sp.handRot, cuffOver: sp.cuffOver, handFn: hf };
+            // the right hand over his shoulder, hair, ear and jaw: drawn again after the head (the torso's arms are behind it)
+            if (sd > 0 && t > 8.52 && t < 9.42) { spec.rec = recd; spec.handFn = (c, q) => { recd.M = c.getTransform(); recd.q = Object.assign({}, q); recd.fn = hf; return hf(c, q); }; }
+            return spec; };
+        return { L: build(-1), R: build(1) };
     };
-    // the hand over the hair and brow: the same hand, drawn again after the head
-    const after = (c) => { if (!rec.fn) return; c.save(); c.setTransform(rec.M); rec.fn(c, rec.q); c.restore(); };
-    saMirror2(ctx, t, { f: 1640, pitch: -0.14 }, ex, { P: saFit(4), arms, after, blur: 2.6, key: 'mir7', dx: -0.075 });
-}, { post: { grade: SA_GRADE.home, vig: 0.95, grain: 0.06 } });
-
-// ---------------------------------------------------------------- shot 8 (9.5652-9.9957): DROPOUT, the practised smile
-// the music drops out and so does he: one frame held (no breath, no blink, no hair), right up into the glass, the
-// smile he practises: wide, lopsided, the cheeks barely lifting, the brows still tight (the eyes do not join it)
-shot(9.5652, 9.9957, (ctx, lt, t) => {
-    const T = 9.6;
-    const ex = saMirEx(T, { smile: 0.8, asym: 0.28, cheek: 0.08, jaw: 0.06, shut: 0, browIn: 0.3, browUp: 0.3, browAsym: 0.25, press: 0, wide: 0.12, lookX: 0.02, lookY: -0.05, breath: 0, blink: 0, shoulders: 0.5 });
-    saMirror2(ctx, T, { f: 2500, pitch: -0.1 }, ex, { P: saFit(4), blur: 3.4, key: 'mir8', frame: false });
-}, { post: { grade: 'rgba(110,80,60,0.12)', vig: 1.15, grain: 0.05 } });
-
-// ---------------------------------------------------------------- shot 9a (9.9957-11.3043): rehearsing "hi"
-// the band slams back on 10.0: he lets the held smile go (an exhale, a blink), presses his lips, puts the smile back
-// on the lead (10.217) and mouths "hi" ("h" 10.29-10.39, "i" 10.39-10.55, each shape held 6+ frames); the smile stays
-// on too long, the brows creep up and in; it collapses (10.80-10.98), a swallow (10.92), the eyes drop off his own
-// face (11.05); his hands come up to his chest pulling the sleeves down over them (sweater paws), a last blink
-shot(9.9957, 11.3043, (ctx, lt, t) => {
-    const rl = smooth(clamp((t - 10.08) / 0.08)), on = smooth(clamp((t - 10.217) / 0.06)), coll = easeInOut(clamp((t - 10.8) / 0.18), 2), sw = saSwallow(t, 10.92);
-    const smile = 0.8 * (1 - rl) + 0.75 * on * (1 - coll), creep = smooth(clamp((t - 10.55) / 0.25));
-    const hS = t >= 10.29 && t < 10.39 ? 1 : 0, iS = t >= 10.39 && t < 10.55 ? 1 : 0, ehx = Math.sin(Math.PI * clamp((t - 10.06) / 0.16));
-    const jaw = 0.06 * (1 - rl) + 0.22 * hS + 0.1 * iS + 0.06 * ehx, open = hS || iS || ehx > 0.25 || t < 10.08;
-    const g = saGaze(t, [[10.0, 0.02, -0.05], [10.62, -0.07, 0.05], [10.84, 0.08, 0.3], [11.05, -0.35, 1.6], [11.2, -0.28, 1.5]]);
-    const paw = easeInOut(clamp((t - 10.86) / 0.22), 2), pull = smooth(clamp((t - 11.0) / 0.16));
-    const ex = saMirEx(t, { smile, asym: 0.28 * (1 - rl) + 0.3 * on * (1 - coll) - 0.25 * coll, cheek: 0.08 * smile, jaw, shut: open ? 0 : 1, press: 0.2 * (1 - on) * rl + 0.45 * coll + sw.press, frown: 0.35 * coll, neck: sw.neck,
-        browIn: 0.3 + 0.2 * creep + 0.25 * coll, browUp: 0.3 + 0.2 * creep, browAsym: 0.25, lookX: g[0], lookY: g[1], open: 1 - 0.4 * clamp(g[1] / 2), pitch: sbPitch(g[1]) + sw.pitch,
-        blink: saBlink(t, [10.1, 11.22]), breath: saBreath(t, 0.6) + 0.5 * ehx, shoulders: 0.5 + 0.1 * coll + 0.08 * paw, hunch: 0.15 + 0.15 * paw });
-    // V2 integration: each fist closes round its own cuff at the stomach, apart (the knuckles no longer meet in a "heart")
-    const hs = { poseA: 'hold', poseB: 'fist', k: 0.9, roll: 1.0, size: 0.84 };
-    const arms = paw < 0.001 ? undefined : (hp, s, P, Lt) => ({ L: saMirArm(hp, s, -1, P, Lt, paw, [-150 - 4 * pull, 790 + 18 * pull], [-310, 1000], hs, 0.3, 'knuckles', 0.25, { cuffOver: lerp(24, 120, pull) }),
-        R: saMirArm(hp, s, 1, P, Lt, paw, [156 + 4 * pull, 800 + 18 * pull], [312, 1006], hs, -0.3, 'knuckles', 0.25, { cuffOver: lerp(24, 120, pull) }) });
-    saMirror2(ctx, t, { f: 1750, pitch: -0.2 }, ex, { P: saFit(4), arms, blur: 2.2, key: 'mir9' });
-}, { post: { grade: SA_GRADE.home, vig: 0.95, grain: 0.06 } });
+    // the hand and its cuff drawn again over the head and the shoulder cap (the cuff over the back of the hand, as drawn first)
+    const after = (c) => { if (!recd.fn) return; c.save(); c.setTransform(recd.M); recd.fn(c, recd.q); if (recd.cuff) { c.setTransform(recd.cuffM); recd.cuff(); } c.restore(); };
+    saMirror2(ctx, t, { f, pitch, pos: [cx, 1.5, 0.04] }, ex, { P, arms, after, blur: lerp(3.0, 2.2, clamp((t - 8.26) / 2.5)), key: 's3aMir', dx: 0.003 * Math.sin(t * 1.05) });
+}, { post: (lt, t) => { const hold = smooth(clamp((t - 9.5) / 0.15)) * (1 - smooth(clamp((t - 10.0) / 0.2)));
+    return { grade: SA_GRADE.home, vig: 0.9 + 0.05 * clamp((t - 8.6) / 0.4) + 0.1 * hold, grain: 0.06 }; } });
 
 // ---------------------------------------------------------------- shot 9b (11.3043-12.1739): his real face, the straps
 // off the mirror's axis (a gentle 3/4 from his left, the room soft behind him), the backpack on; his eyes down; on the
@@ -713,12 +765,12 @@ shot(11.3043, 12.1739, (ctx, lt, t) => {
     // the arms: hanging at rest, then up to the straps (elbows down by the ribs, fists round the webbing, the backs of
     // the hands to the lens); a contact shadow of each fist on the strap and the chest
     for (const sd of [-1, 1]) { const G = saStrapGeo(hp[0], hp[1], s, SA_NOAH, e, {}, sd), sk = cv2Socket(hp[0], hp[1], s, SA_NOAH, e, {}, sd);
-        const tg = [G.mid[0] + sd * 6 * s, G.mid[1] + 150 * s - 20 * s * sq], rest = [sk[0] + sd * 60 * s, sk[1] + 1050 * s];
-        const w = [lerp(rest[0], tg[0], g), lerp(rest[1], tg[1], g)], el = [sk[0] + sd * lerp(40, 120, g) * s, sk[1] + lerp(540, 470, g) * s];
-        // the hand follows the forearm on the way up (no fingers pointing out sideways) and only turns onto the strap at the end
-        const gt = smooth(clamp((g - 0.35) / 0.65)), nat = Math.atan2(w[1] - el[1], w[0] - el[0]) + Math.PI / 2; let dr = sd * 0.25 - nat; while (dr > Math.PI) dr -= TAU; while (dr < -Math.PI) dr += TAU;
-        const hand = { poseA: 'clasp', poseB: 'fist', k: gt * (0.62 + 0.35 * sq), roll: lerp(1.35, 0.55, gt), size: 1.08 };
-        const rot = g > 0.01 ? nat + dr * gt : undefined;
-        cvArm2(ctx, sk[0], sk[1], w[0], w[1], s, sd, SA_NOAH, Lt, { sleeve: 'hoodie', col: SA_NOAH.hoodCol, elbow: el, hand, handRot: rot, rootFade: 0.0,
-            handFn: rot === undefined ? undefined : saHandSh(rot, sd, SA_NOAH, Lt, hand, s, { a: 0.3 * g, dx: -10, dy: 20 }) }); }
+        // V3: the cut comes from the mirror with his sleeves pulled over his fists at his chest (sweater paws), so here they
+        // start there (a small tremor, never parked) and on the clap move out onto the straps and grip them
+        const tg = [G.mid[0] + sd * 6 * s, G.mid[1] + 150 * s - 20 * s * sq], tr = saTremor(t, 1.6, sd > 0 ? 5 : 6), rest = [tg[0] - sd * 50 * s + tr.x * s, tg[1] + 112 * s + tr.y * s];
+        const w = [lerp(rest[0], tg[0], g), lerp(rest[1], tg[1], g)], el = [sk[0] + sd * lerp(70, 120, g) * s, sk[1] + lerp(520, 470, g) * s];
+        const hand = { poseA: 'hold', poseB: 'fist', k: lerp(0.9, 0.62 + 0.35 * sq, g), roll: lerp(1.0, 0.55, g), size: lerp(0.84, 1.0, g) };
+        const rot = s3aAng(-sd * 0.3, sd * 0.25, g);
+        cvArm2(ctx, sk[0], sk[1], w[0], w[1], s, sd, SA_NOAH, Lt, { sleeve: 'hoodie', col: SA_NOAH.hoodCol, elbow: el, hand, handRot: rot, rootFade: 0.0, cuffOver: lerp(120, 50, g),
+            handFn: saHandSh(rot, sd, SA_NOAH, Lt, hand, s, { a: 0.25 + 0.05 * g, dx: -10, dy: 20 }) }); }
 }, { post: { grade: SA_GRADE.home, vig: 1.0, grain: 0.06 } });
