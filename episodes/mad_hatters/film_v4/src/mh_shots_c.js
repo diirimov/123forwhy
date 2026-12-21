@@ -231,23 +231,48 @@ shot(MH_B(17), MH_B(18), (ctx, lt, t) => {
     bd2Light(ctx, '#1a2240', [{ x: 300, y: 300, r: 1300, c: '#c8d4ff', k: 0.8 }, { x: 560, y: 760, r: 600, c: '#dfe6ff', k: 0.35 }]);
 }, { post: { grade: 'rgba(20,30,80,0.2)', vig: 1.0 } });
 // ---------------------------------------------------------------- D5 · the memory fades (30.909 – 32.727)
+// At the bench he is brushing the felt on a hat block; mid-stroke he stops. He lifts the brush and turns it in his
+// hand as if it were a strange object, looks back at the half-finished hat, then along the tools on the bench, lost:
+// he has forgotten the next step. No freeze on the musical stop (32.27): he stays live, breathing, eyes searching.
 shot(MH_B(18), MH_B(19), (ctx, lt, t) => {
-    const fz0 = BM.freezes[2].t0, still = t >= fz0, tv = still ? fz0 : t, S = MH_SKIN.hatter;
-    const u = clamp((tv - 30.909) / 1.36), cam = { x: 0, y: 0, z: 1.0 + 0.07 * u + (still ? 0.03 * easeOut(clamp((t - fz0) / 0.45), 2) : 0), r: 0 };
-    soft(ctx, 'd5bg', Math.round(6 + 6 * u), c => mhDayShop(c, tv, { x: -120, y: 100, z: 1.35, r: 0 }, {}));
-    ctx.save(); ctx.fillStyle = `rgba(230,225,215,${0.18 * u})`; ctx.fillRect(0, 0, W, H); ctx.restore();
-    const search = Math.sin((tv - 30.9) * 3.2), touch = easeInOut(span(tv, 30.95, 31.4), 2), tr = mhTremor(tv, 0.6, 0.5, 9);
+    const S = MH_SKIN.hatter, u = clamp(lt / 1.818);
+    const stop = easeInOut(span(t, 31.22, 31.42), 2), insp = easeInOut(span(t, 31.42, 31.85), 2), toHat = smooth(span(t, 31.95, 32.15)), toTools = smooth(span(t, 32.3, 32.5));
+    const cam = { x: lerp(-30, 10, u), y: lerp(0, -30, u), z: 1.02 + 0.08 * u, r: 0 };
+    soft(ctx, 'd5bg', 6, c => mhDayShop(c, t, { x: -120, y: 100, z: 1.35, r: 0 }, {}));
+    const tr = mhTremor(t, 0.55, 0.3 + 0.5 * insp, 9), ws = (t - 30.909) * TAU / (BM.beat * 1.0);
     layer(ctx, cam, 1, () => {
-        // his daughter's face, a memory beside him, smiling; it blurs and fades away
-        const ga = 0.45 * smooth(span(tv, 31.0, 31.35)) * (1 - smooth(span(tv, 31.7, 32.25)));
-        if (ga > 0.01) soft(ctx, 'd5ghost', Math.round(3 + 8 * smooth(span(tv, 31.5, 32.2))), c => { c.save(); c.globalAlpha = ga; glow(c, 820, 520, 380, '#ffe0b0', 0.5); mhKidHead(c, 820, 560, 0.85, { yaw: -0.3, smile: 0.9, squint: 0.3, cheek: 0.8, hat: 1, hairLag: 0.2 * Math.sin(tv * 2) }, MH_LT_WARM, tv); c.restore(); });
-        const ex = Object.assign({}, TT_EX.tired, { yaw: 0.1 + 0.22 * search, lookX: 0.5 * search + (still ? 0 : 0), lookY: -0.1, browIn: 0.75, browUp: 0.55, open: 1.0, press: 0.2, frown: 0.25, still: still });
-        ttFace(ctx, 420, 820, 1.25, MH_H2, ex, Object.assign({}, MH_LT_DAY, { x: -0.6 }), tv, { still });
-        // the fingertips pressed to his temple, as if to hold the thought
-        const hx = lerp(80, 128, touch) + tr.wristY, hy = lerp(1600, 960, touch) + tr.wristY * 0.6, ang = lerp(-1.1, -1.22, touch) + tr.wrist;
-        MH_ARM(ctx, hx, hy, ang, 360, S, 900);
-        b5Hand(ctx, { x: hx, y: hy, ang, s: 1.35, flip: false, skin: S, curl: [0.55, 0.4, 0.25, 0.18].map((c, i) => c + tr.fingers[i] * 1.5), tcurl: 0.35, tang: 0.35, spread: 0.02 });
+        let ARM, RE;
+        // the brush in his fist: brushing strokes on the felt, the stop, then held up and turned over
+        const a = lerp(-0.45, -1.0, insp) + 0.3 * insp * Math.sin((t - 31.42) * 4.2) + tr.wrist;
+        const strokeX = 60 * Math.sin(ws) * (1 - stop);
+        const wx = lerp(660 + strokeX, 640, insp) + tr.wristY, wy = lerp(1010, 930, insp) + tr.wristY * 0.8;
+        const br = a + Math.PI / 2, d = [Math.cos(br), Math.sin(br)], hs = 1.25, o = [Math.cos(a) * 150 * hs - Math.sin(a) * 35 * hs, Math.sin(a) * 150 * hs + Math.cos(a) * 35 * hs];
+        const g = [wx + o[0], wy + o[1]], bx = g[0] - d[0] * 30, by = g[1] - d[1] * 30;
+        // the arm from his near shoulder (shirt sleeve rolled to the elbow), the elbow dropping below, bare forearm
+        const sh = [520, 1060], j1 = ttIk2(sh[0], sh[1], wx, wy, 240, 230, 1), j2 = ttIk2(sh[0], sh[1], wx, wy, 240, 230, -1), bend = j1[1] > j2[1] ? 1 : -1;
+        const el = mhLimb(ctx, sh, [wx, wy], 240, 230, bend, 50, 44, 36, '#ece6d8', MH_LT_DAY);
+        ARM = { el, wx, wy };
+        RE = () => { mhSeg(ctx, [lerp(el[0], wx, 0.22), lerp(el[1], wy, 0.22)], [wx, wy], 34, 28, S.base, MH_LT_DAY);
+        ctx.fillStyle = '#f4eee2'; const ca = Math.atan2(wy - el[1], wx - el[0]); ellipse(ctx, lerp(el[0], wx, 0.2), lerp(el[1], wy, 0.2), 46, 24, ca + Math.PI / 2); ctx.fill(); ctx.strokeStyle = 'rgba(120,100,80,0.5)'; ctx.lineWidth = 2; ctx.stroke(); };
+        // him, three-quarters to the bench; the expression goes from work to a frozen, searching confusion
+        const look = [lerp(0.45, 0.9, insp), lerp(0.55, 0.15, insp)];
+        const lx = lerp(lerp(look[0], 0.75, toHat), 0.35, toTools), ly = lerp(lerp(look[1], 0.7, toHat), 0.85, toTools);
+        const ex = Object.assign({}, TT_EX.focus, { yaw: 0.3 + 0.08 * toHat - 0.1 * toTools, pitch: 0.12 + 0.12 * toHat + 0.08 * toTools, roll: 0.05 * insp - 0.04 * toTools, lookX: lx, lookY: ly,
+            browIn: 0.25 + 0.5 * stop, browUp: 0.15 + 0.55 * insp, browAsym: 0.25 * insp, asym: 0.2 * insp, press: 0.15 + 0.2 * stop, jaw: 0.07 * toTools, open: 1 + 0.1 * insp, sweat: 0.25,
+            blink: 0.9 * smooth(span(t, 31.88, 31.94)) * (1 - smooth(span(t, 31.98, 32.04))), breath: 0.2 * Math.sin(t * 2.6) });
+        ttFace(ctx, 330, 740, 1.15, MH_H2, ex, Object.assign({}, MH_LT_DAY, { x: 0.6 }), t);
+        // the bench: the felt on its block (half finished: the brim still raw), the tools laid out in a row
+        ctx.fillStyle = lg(ctx, 0, 1200, 0, 1920, [[0, '#8a5a32'], [0.06, '#5a3820'], [1, '#22140a']]); ctx.fillRect(-200, 1180, 1500, 800); ttGrime(ctx, -200, 1180, 1500, 700, 0.3, 6); ctx.fillStyle = '#9a6a3e'; ctx.fillRect(-200, 1172, 1500, 10);
+        mhHatBlock(ctx, 830, 1250, 1.3, { felt: '#4a3a32', lx: 0.3 });
+        ctx.fillStyle = '#4a3a32'; ctx.beginPath(); ctx.ellipse(830, 1252, 180, 32, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(30,20,14,0.7)'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.stroke(); ctx.setLineDash([]);
+        mhShears(ctx, 200, 1420, 1.0, 0.15, 0.12);
+        ctx.save(); ctx.translate(470, 1470); ctx.fillStyle = lg(ctx, -70, -40, 70, 20, [[0, '#2a2a30'], [0.5, '#6a6a74'], [1, '#1a1a20']]); ctx.beginPath(); ctx.moveTo(-80, 20); ctx.lineTo(-60, -30); ctx.lineTo(70, -30); ctx.quadraticCurveTo(100, -10, 90, 20); ctx.closePath(); ctx.fill();   // the hatter's iron
+        ctx.strokeStyle = '#3a2414'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-40, -36); ctx.quadraticCurveTo(0, -90, 50, -36); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = '#c8b898'; ctx.beginPath(); ctx.roundRect(620, 1530, 260, 18, 6); ctx.fill(); ctx.fillStyle = '#2a2018'; for (let k = 0; k < 12; k++) ctx.fillRect(630 + k * 21, 1530, 2, 10);   // a ruler
+        mhBasin(ctx, 1040, 1520, 0.4, t, { vapour: 0.4 });
+        RE();
+        mhBrush(ctx, bx, by, 1.1, br, 0.4);
+        b5Hand(ctx, { x: wx, y: wy, ang: a, s: hs, flip: false, skin: S, curl: [1.4, 1.5, 1.5, 1.4].map((c, i) => c + tr.fingers[i]), tcurl: 0.65, tang: -0.2, spread: 0 });
     });
-    bd2Light(ctx, '#a08070', [{ x: 0, y: 500, r: 1500, c: '#fff0d8', k: 0.6 }]);
-    if (still) { const q = (t - fz0) / (BM.freezes[2].t1 - fz0); ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = `rgba(128,128,128,${0.35 * Math.sin(q * Math.PI)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-}, { post: { grade: 'rgba(100,90,80,0.2)', vig: 0.9 } });
+    bd2Light(ctx, '#a08070', [{ x: 900, y: 400, r: 1500, c: '#fff0d8', k: 0.65 }, { x: 600, y: 1300, r: 700, c: '#ffe0b0', k: 0.2 }]);
+}, { post: { grade: 'rgba(100,90,80,0.18)', vig: 0.9 } });
