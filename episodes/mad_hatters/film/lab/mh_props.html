@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/mh_cast.js"></script><script src="../src/mh_props.js"></script>
+<script src="tt_sheet.js"></script>
+<script>
+window.ready = sheetFonts();
+window.renderFrame = function (t) {
+  const c = document.getElementById('c').getContext('2d');
+  c.fillStyle = '#3a2c22'; c.fillRect(0, 0, 1080, 1920);
+  mhSaucer(c, 200, 300, { s: 1 }); mhCup(c, 200, 300, { s: 1, tea: 0.8, slosh: 0.3, t, steam: 0.5 });
+  mhCup(c, 500, 300, { s: 1, rot: -0.6, tea: 0.6, slosh: 0.8, t });
+  mhOilLamp(c, 850, 420, 1, t);
+  mhShatter(c, 300, 760, t, t - 0.12); mhShatter(c, 800, 760, t, t - 1.5, { seed: 7 });
+  mhHatBlock(c, 140, 1060, 0.8); mhHatBlock(c, 340, 1060, 0.8, { felt: '#5a3a26' });
+  c.save(); c.translate(600, 1060); mhGirlHat(c, 0.6, { x: -0.5 }, t, {}); c.restore();
+  mhBottle(c, 900, 1100, 0.6, t);
+  mhHatShelf(c, 40, 1260, 1000, 0.9, 4);
+  mhPelt(c, 300, 1500, 0.8, t, { strokes: [[-200, -40, 200, -20, 0.7], [-200, 50, 100, 60, 0.3]] });
+  mhBrush(c, 600, 1450, 0.8, 0.3, 1);
+  mhBasin(c, 820, 1700, 0.6, t);
+  mhShears(c, 150, 1800, 0.8, -0.2, 0.2); mhPocketWatch(c, 420, 1800, 0.8, 37);
+  mhRibbons(c, 560, 1150, 0.5, t);
+};
+</script></body></html>

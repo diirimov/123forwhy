@@ -171,7 +171,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     // forehead + nose-bridge highlight
     ctx.fillStyle = rg(ctx, lx * 30 + fx(20), -140, 4, 110, [[0, col(S.light, 0.35)], [1, col(S.light, 0)]]); ctx.fillRect(-300, -300, 600, 600);
     // forehead lines: age, the knotted brows of fear, and the frontalis cramp of the sardonic face (deep, wavy)
-    const fl = clamp(P.age * 0.8 + e.browIn * 0.8 + e.browUp * 0.6 + rs * 0.6) * (P.child ? 0.25 : 1);
+    const fl = clamp(P.age * 0.8 + e.browIn * 0.8 + e.browUp * 0.6 + rs * 0.6) * (P.child ? 0.25 * (1 - (P.smoothFace || 0)) : 1);
     if (fl > 0.05) for (let k = 0; k < 4; k++) {
         const yy = -88 - k * 17 - e.browUp * 4, a = 0.3 * fl * (k === 3 ? 0.5 : 1);
         ctx.strokeStyle = col(S.dark, a); ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(-64 + fx(20), yy + 5);
@@ -189,7 +189,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     const mcx0 = 46 + 22 * sm + 46 * rs + 6 * j, mcy0 = 124 - 14 * sm - 22 * rs + 6 * j * (1 - sm);
     for (const sd of [-1, 1]) {
         const aS_ = (P.asymSide ?? 1) * sd * rs, mcx = mcx0 * (1 + 0.08 * aS_), mcy = mcy0 - 7 * aS_;
-        const a = (1 + 0.3 * aS_) * (0.08 + 0.26 * smF + 0.14 * P.age + 0.12 * rs) * (o.small ? (P.child ? 0.25 : 0.45) : 1) * (P.child ? 0.18 : 1);   // V3: a child's smile has no adult folds
+        const a = (1 + 0.3 * aS_) * (0.08 + 0.26 * smF + 0.14 * P.age + 0.12 * rs) * (o.small ? (P.child ? 0.25 : 0.45) : 1) * (P.child ? 0.18 * (1 - (P.smoothFace || 0)) : 1);   // V3: a child's smile has no adult folds
         ctx.strokeStyle = col(S.dark, a); ctx.lineWidth = 3 + 1.5 * smF + 1.5 * rs; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(sd * 36 + fx(48), 78); ctx.quadraticCurveTo(sd * (mcx + 22 - 10 * rs) + fx(44), 94 - 6 * smF, sd * (mcx + 10 + 6 * smF) + fx(42), mcy + 8 + 12 * j); ctx.stroke();
         ctx.strokeStyle = col(S.light, 0.18 * smF); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(sd * 44 + fx(48), 70); ctx.quadraticCurveTo(sd * (mcx + 36) + fx(44), 88, sd * (mcx + 24) + fx(42), mcy + 8); ctx.stroke();
@@ -198,7 +198,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
         }
     }
     if (ck > 0.25) for (const sd of [-1, 1]) {
-        const a = (ck - 0.25) * (o.small ? 0.5 : 1) * (P.child ? 0.15 : 1);
+        const a = (ck - 0.25) * (o.small ? 0.5 : 1) * (P.child ? 0.15 * (1 - (P.smoothFace || 0)) : 1);
         ctx.strokeStyle = col(S.dark, 0.32 * a); ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(sd * 30 + fx(40), 30 - 10 * ck); ctx.quadraticCurveTo(sd * 66 + fx(38), 46 - 22 * ck, sd * 106 + fx(34), 22 - 8 * ck); ctx.stroke();
         ctx.fillStyle = rg(ctx, sd * 92 + fx(34), 60 - 24 * ck, 2, 46, [[0, col(S.light, 0.22 * a)], [1, col(S.light, 0)]]); ctx.fillRect(-300, -300, 600, 600);
     }
@@ -422,7 +422,7 @@ function ttEye(ctx, P, e, sd, fx, Lt, t, w) {
     ctx.strokeStyle = col(S.dark, 0.6); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(xi + sd * 4, cy - 2); ctx.bezierCurveTo(cx - sd * ew * 0.4, cy + ih * 1.25 - 13 - op * 4, cx + sd * ew * 0.5, cy + ih * 1.2 - 12 - op * 4, xo + sd * 3, cy - 6); ctx.stroke();
     // lash line
     ctx.strokeStyle = '#0c0606'; ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.beginPath(); upper(); ctx.stroke();
-    ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xo, oc); ctx.lineTo(xo + sd * 6, cy - 7 + sq * 3); ctx.stroke();
+    if (!P.smoothFace) { ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xo, oc); ctx.lineTo(xo + sd * 6, cy - 7 + sq * 3); ctx.stroke(); }
     // lower lid: pushed up by the cheek; a soft bag below
     ctx.strokeStyle = col(S.dark, 0.45); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xo, oc); lower(); ctx.stroke();
     ctx.strokeStyle = col(S.dark, 0.18 + 0.3 * sq); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xi + sd * 2, cy + 8 + lo * 0.4); ctx.quadraticCurveTo(cx, cy + 22 + lo * 0.5 - sq * 2, xo - sd * 2, cy + 6 + lo * 0.3); ctx.stroke();

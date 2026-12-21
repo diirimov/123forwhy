@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/mh_cast.js"></script><script src="../src/mh_body.js"></script>
+<script src="tt_sheet.js"></script>
+<script>
+window.ready = sheetFonts();
+const floor = (c, cx, cy, w) => { c.fillStyle = rg(c, cx, cy, 4, w * 0.5, [[0, 'rgba(0,0,0,0.45)'], [1, 'rgba(0,0,0,0)']]); c.save(); c.translate(cx, cy); c.scale(1, 0.16); c.beginPath(); c.arc(0, 0, w * 0.5, 0, TAU); c.fill(); c.restore(); };
+window.renderFrame = function (t) {
+  const Lt = Object.assign({}, LIGHTS.fire, { x: -0.6 });
+  const x = sheetInit('THE HATTER · HIS DAUGHTER · DANBURY', 'full body, 3/4 views, period costume (1880s)');
+  const H = mhHatterBody(1), H3 = mhHatterBody(3), G = mhGirl({ redHat: 1 });
+  cell(x, 540, 700, 1000, 1000, 'line-up', c => {
+    floor(c, 220, 1170, 240); ttFigure(c, 220, 1175, 0.8, H, ttIdlePose(1, { turn: 0.45, ex: TT_EX.proud }), Lt, 1);
+    floor(c, 470, 1170, 200); ttFigure(c, 470, 1175, 0.8, G, ttIdlePose(2, { turn: 0.45, ex: TT_EX.delight }), Lt, 2);
+    floor(c, 700, 1170, 240); ttFigure(c, 700, 1175, 0.8, Object.assign({}, H, { topHat: true }), ttWalkPose(0.3, { ex: TT_EX.neutral }), Lt, 3);
+    floor(c, 930, 1170, 240); ttFigure(c, 930, 1175, 0.8, H3, ttIdlePose(3, { turn: 0.45, dir: -1, ex: TT_EX.tired, tremor: 0.3 }), Lt, 4);
+  }, { note: 'hatter healthy · daughter · hatter outdoors · hatter stage 3', bg: [[0, '#40301e'], [0.7, '#1c120c'], [1, '#0c0806']] });
+  cell(x, 540, 1560, 1000, 620, 'townspeople & workers (seeded)', c => {
+    for (let i = 0; i < 8; i++) { const P = i < 5 ? mhTownsperson(i + 1, { adult: true }) : mhTownsperson(i + 10, { worker: true, sex: 'm' }); const fx_ = 110 + i * 120; floor(c, fx_, 1840, 120); ttFigure(c, fx_, 1845, 0.5, P, i % 2 ? ttWalkPose(0.2 + i * 0.1, {}) : ttIdlePose(i, { turn: 0.45 }), Lt, i); }
+  });
+};
+</script></body></html>

@@ -37,7 +37,7 @@ function mhHatter(stage = 1, o = {}) {
 }
 function mhGirl(o = {}) {
     return Object.assign({ name: 'daughter', girl: true, skin: MH_SKIN.girl, hair: 'long', hairCol: MH_GIRL_HAIR, female: true, child: true,
-        w: 1.0, jawW: 0.83, chin: 0.84, eyeS: 1.18, eyeTilt: -0.25, noseW: 0.84, noseLong: 0.2, lipT: 1.0, age: 0, neck: 0.78,
+        w: 1.0, jawW: 0.86, chin: 0.78, eyeS: 1.3, eyeTilt: -0.1, noseW: 0.76, noseLong: 0.05, lipT: 0.85, smoothFace: 1, age: 0, neck: 0.78,
         iris: '#6b3d1c', freckles: 0.55, seed: 233, collar: '#4e6a4a', outfit: 'girl', redHat: 1 }, o);
 }
 // ---------------------------------------------------------------- expressions for this film
@@ -77,7 +77,7 @@ function mhWaveStrands(ctx, P, hc, key, lx, fx, n, seed, partX) {
         const x0 = partX + sd * (2 + r() * 10), y0 = lerp(-276, -196, Math.pow(r(), 0.7));
         const ex = partX + sd * (100 + 80 * span_) * (0.65 + 0.45 * r()), ey = lerp(-210, 10, u);
         const amp = 10 + r() * 9, ph = r() * TAU, light = r() < 0.32 && sd * lx > -0.3;
-        ctx.strokeStyle = light ? col(tint(hc, 0.34), 0.18 + r() * 0.2) : col(shade(hc, 0.4), 0.2 + r() * 0.28); ctx.lineWidth = 0.8 + r() * 1.4;
+        ctx.strokeStyle = light ? col(tint(hc, 0.3), 0.14 + r() * 0.16) : col(shade(hc, 0.3), 0.1 + r() * 0.16); ctx.lineWidth = 1 + r() * 1.6;
         ctx.beginPath(); ctx.moveTo(x0, y0);
         for (let q = 1; q <= 10; q++) { const v = q / 10, px = lerp(x0, ex, Math.pow(v, 0.8)) + Math.sin(v * 5.2 + ph) * amp * v * 0.5, py = lerp(y0, ey, v * v) - Math.sin(v * Math.PI) * 30 + Math.cos(v * 5.2 + ph) * amp * 0.35 * v; ctx.lineTo(px + fx(v * 6), py); }
         ctx.stroke();
@@ -102,25 +102,25 @@ function mhHairWavy(ctx, P, e, Lt, t, fx) {
         for (let x = -200; x <= 200; x += 20) ctx.lineTo(x + fx(4), y0 + Math.sin(x * 0.028 + b * 1.7) * 12 + (x - px) * 0.18);
         ctx.lineTo(200, y0 + 30); for (let x = 200; x >= -200; x -= 20) ctx.lineTo(x + fx(4), y0 + 24 + Math.sin(x * 0.028 + b * 1.7 + 0.6) * 12 + (x - px) * 0.18); ctx.closePath(); ctx.fill();
     }
-    mhWaveStrands(ctx, P, hc, key, lx, fx, 300, (P.seed || 1) * 5, px);
-    ctx.strokeStyle = col(shade(hc, 0.65), 0.7); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(px, -282); ctx.lineTo(px + 4, -176); ctx.stroke();   // the parting
+    mhWaveStrands(ctx, P, hc, key, lx, fx, 90, (P.seed || 1) * 5, px);
+    { ctx.save(); ctx.filter = 'blur(3px)'; ctx.strokeStyle = col(shade(hc, 0.5), 0.45); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(px - 2, -270); ctx.quadraticCurveTo(px + 1, -230, px + 6, -186); ctx.stroke();
+      ctx.strokeStyle = col(tint(hc, 0.3), 0.25); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px + 6, -268); ctx.quadraticCurveTo(px + 9, -230, px + 13, -190); ctx.stroke(); ctx.restore(); }   // a soft parting
     ctx.fillStyle = rg(ctx, lx * 60, -210, 4, 150, [[0, col(key, 0.14 * (Lt.k ?? 1))], [1, col(key, 0)]]); ctx.fillRect(-220, -320, 440, 360);
     ctx.fillStyle = lg(ctx, 0, -60, 0, -10, [[0, col(shade(hc, 0.6), 0)], [1, col(shade(hc, 0.6), 0.5)]]); ctx.fillRect(-220, -60, 440, 60);
-    if (P.grey > 0.02) { const r2 = rngFrom(19); ctx.lineCap = 'round'; ctx.lineWidth = 1.5; for (let k = 0; k < 160; k++) { const qx = -160 + r2() * 320, qy = -280 + r2() * 250; ctx.strokeStyle = `rgba(222,218,210,${(0.25 + 0.3 * r2()) * P.grey})`; ctx.beginPath(); ctx.moveTo(qx, qy); ctx.quadraticCurveTo(qx + 12, qy + 10 + Math.sin(qx) * 6, qx + 18, qy + 30); ctx.stroke(); }
+    if (P.grey > 0.02) { ctx.fillStyle = `rgba(150,140,130,${0.32 * P.grey})`; ctx.fillRect(-220, -320, 440, 360); const r2 = rngFrom(19); ctx.lineCap = 'round'; ctx.lineWidth = 1; for (let k = 0; k < 220; k++) { const qx = -160 + r2() * 320, qy = -280 + r2() * 250; ctx.strokeStyle = `rgba(222,218,210,${(0.12 + 0.18 * r2()) * P.grey})`; ctx.beginPath(); ctx.moveTo(qx, qy); ctx.quadraticCurveTo(qx + 12, qy + 10 + Math.sin(qx) * 6, qx + 18, qy + 30); ctx.stroke(); }
         // the temples go grey first
         for (const sd of [-1, 1]) { ctx.fillStyle = rg(ctx, sd * 150, -80, 4, 90, [[0, `rgba(205,200,192,${0.5 * P.grey})`], [1, 'rgba(205,200,192,0)']]); ctx.fillRect(-220, -320, 440, 360); } }
     ctx.restore();
     // soft broken outer edge
     ctx.save(); ctx.filter = 'blur(2px)'; ctx.strokeStyle = col(hc, 0.5); ctx.lineWidth = 5; path(); ctx.stroke(); ctx.restore();
-    // two wavy locks escaping onto the forehead on the long side (they bounce: hairLag)
-    ctx.lineCap = 'round';
-    const rr = rngFrom(77);
-    for (const [x0, y0, x1, y1, w] of [[40, -196, 70, -126, 16], [86, -190, 104, -136, 11]]) {
-        const sw = fall * 1.1;
-        for (let q = 0; q < 8; q++) { const o = (q / 7 - 0.5) * w, ex_ = x1 + sw + fx(4) + (rr() - 0.5) * 6 - o * 0.2, ey_ = y1 - rr() * 10;
-            ctx.globalAlpha = 0.85; ctx.strokeStyle = q % 3 ? shade(hc, 0.05 + rr() * 0.14) : tint(hc, 0.2); ctx.lineWidth = 2 + rr() * 2;
-            ctx.beginPath(); ctx.moveTo(x0 + o + fx(-6), y0 - 8); ctx.bezierCurveTo(x0 + o + 26 + fx(-2), lerp(y0, y1, 0.3), x0 + o - 18, lerp(y0, y1, 0.7), ex_, ey_); ctx.stroke(); }
-    }
+    // one soft wave lock falling onto the forehead on the long side (it bounces: hairLag)
+    { const sw = fall * 1.1, L = [[18, -182], [72, -200], [112, -176], [118 + sw, -150], [104 + sw, -128], [96 + sw * 0.8, -146], [80 + sw * 0.5, -160], [52, -164], [24, -166]].map(([x, y]) => [x + fx(-4), y]);
+      ctx.save(); ctx.filter = 'blur(0.6px)'; smoothPath(ctx, L, true, 0.8); ctx.fillStyle = lg(ctx, 0, -200, 0, -130, [[0, hc], [1, tint(hc, 0.06)]]); ctx.fill(); ctx.restore();
+      ctx.save(); smoothPath(ctx, L, true, 0.8); ctx.clip(); ctx.lineCap = 'round'; const rr = rngFrom(77);
+      for (let q = 0; q < 9; q++) { const o = 4 + rr() * 14; ctx.strokeStyle = q % 3 ? col(shade(hc, 0.2), 0.18) : col(tint(hc, 0.35), 0.3); ctx.lineWidth = 1.2 + rr();
+        ctx.beginPath(); ctx.moveTo(20 + fx(-4), -176 + o * 0.4); ctx.quadraticCurveTo(80 + fx(-4), -196 + o, 112 + sw, -150 + o * 0.4); ctx.stroke(); }
+      ctx.restore();
+      ctx.strokeStyle = col(shade(hc, 0.4), 0.3); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(52 + fx(-4), -164); ctx.quadraticCurveTo(92 + sw * 0.6, -152, 104 + sw, -128); ctx.stroke(); }
     ctx.globalAlpha = 1;
     if (P.topHat) mhTopHatOnHead(ctx, P, e, Lt, t, fx);
 }
@@ -141,6 +141,7 @@ function mhHairLong(ctx, P, e, Lt, t, fx) {   // the girl: middle parting, the h
     if (P.redHat && (e.hat ?? 1) > 0.01) mhGirlHatOnHead(ctx, P, e, Lt, t, fx);
 }
 function mhHairLongBack(ctx, P, e, Lt, t, fx) {   // the long hair behind the shoulders, swinging (hairLag) with soft waves
+    if (P.redHat && (e.hat ?? 1) > 0.01) { const h = e.hat ?? 1; ctx.save(); ctx.translate(fx(-4) - 30, -214 - (1 - h) * 260 + 20); ctx.rotate(-0.06 + (e.hatTilt || 0)); mhGirlHat(ctx, 0.98, Lt, t, { lag: e.hairLag || 0, tails: 'only' }); ctx.restore(); }
     const hc = P.hairCol, sw = (e.hairLag || 0) * 34 + fbm(t * 0.8, 7) * 5, lx = Lt.x ?? 0.5;
     for (const sd of [-1, 1]) {
         const pts = [[sd * 120, -200], [sd * 168, -100], [sd * 176 + sw * 0.3, 60], [sd * 186 + sw * 0.7, 200], [sd * 170 + sw, 330], [sd * 120 + sw, 360], [sd * 108 + sw * 0.6, 240], [sd * 116, 80], [sd * 104, -60]];
@@ -165,22 +166,35 @@ ttHairBack = function (ctx, P, e, Lt, t, fx) {
 };
 // ---------------------------------------------------------------- the curled moustache (waxed handlebar)
 function mhHandlebar(ctx, P, e, fx) {
-    const hc = shade(P.hairCol, 0.08), sm = clamp(e.smile), rs = clamp(e.risus), mx = fx(46), up = 6 * sm;
-    const lip = (e.lipTrem || 0) * 3;   // the upper lip trembles a little (advanced stage)
+    // a groomed, waxed Victorian moustache: full at the philtrum, tapering along the lip, the tips turned up in a small neat curl
+    const hc = shade(P.hairCol, 0.12), sm = clamp(e.smile), mx = fx(46), up = 5 * sm;
+    const lip = (e.lipTrem || 0) * 2.5;
     ctx.save(); ctx.globalAlpha = P.moustache;
     for (const sd of [-1, 1]) {
-        // the body: thick at the philtrum, tapering along the upper lip, then sweeping out past the corner and curling up
-        const y0 = 94 + lip * sd, wE = 70 + 14 * sm;
-        const body = [[mx + sd * 4, y0 - 8], [mx + sd * 34, y0 - 6 - up * 0.3], [mx + sd * wE, y0 + 8 - up], [mx + sd * (wE + 26), y0 + 2 - up * 1.4], [mx + sd * (wE + 40), y0 - 20 - up * 1.4],
-            [mx + sd * (wE + 30), y0 - 34 - up * 1.4], [mx + sd * (wE + 20), y0 - 26 - up], [mx + sd * (wE + 30), y0 - 18 - up], [mx + sd * (wE + 26), y0 - 6 - up], [mx + sd * wE, y0 + 22 - up * 0.7], [mx + sd * 40, y0 + 22 - up * 0.3], [mx + sd * 6, y0 + 16]];
-        smoothPath(ctx, body, true, 0.55);
-        ctx.fillStyle = rg(ctx, mx + sd * 30, y0, 4, 110, [[0, tint(hc, 0.12)], [0.6, hc], [1, shade(hc, 0.45)]]); ctx.fill();
-        ctx.save(); smoothPath(ctx, body, true, 0.55); ctx.clip(); const r = rngFrom(sd + 300); ctx.lineCap = 'round';
-        for (let k = 0; k < 70; k++) { const u = r(), x0 = mx + sd * (6 + u * (wE + 20)), y0_ = y0 - 6 + r() * 26 - u * up; ctx.strokeStyle = r() < 0.35 ? col(tint(hc, 0.35), 0.45) : col(shade(hc, 0.5), 0.45); ctx.lineWidth = 1.1 + r() * 1.2; ctx.beginPath(); ctx.moveTo(x0, y0_); ctx.quadraticCurveTo(x0 + sd * 10, y0_ + 2, x0 + sd * 18, y0_ - 2 - u * 6); ctx.stroke(); }
-        // a waxed sheen along the top of the curl
-        ctx.strokeStyle = 'rgba(255,230,200,0.22)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(mx + sd * 20, y0 - 4); ctx.quadraticCurveTo(mx + sd * (wE - 4), y0 + 4 - up, mx + sd * (wE + 30), y0 - 10 - up * 1.4); ctx.stroke();
+        const y0 = 104 + lip * sd;
+        // centre line (u 0..1) and half-width profile
+        const C = u => {
+            if (u < 0.62) { const v = u / 0.62; return [mx + sd * lerp(3, 66 + 6 * sm, v), y0 + Math.sin(v * Math.PI * 0.9) * 8 - v * up]; }
+            const v = (u - 0.62) / 0.38, a = 0.5 - v * 3.0, R = lerp(12, 5, v);   // the curl: an inward spiral
+            const cx = mx + sd * (62 + 6 * sm), cy = y0 - 8 - up;
+            return [cx + sd * Math.cos(a) * R * 1.1, cy + Math.sin(a) * R];
+        };
+        const W = u => u < 0.45 ? lerp(13, 10, u / 0.45) : u < 0.68 ? lerp(10, 3.4, (u - 0.45) / 0.23) : lerp(3.4, 1, (u - 0.68) / 0.32);
+        const N = 40, L = [], R_ = [];
+        for (let i = 0; i <= N; i++) {
+            const u = i / N, p = C(u), q = C(Math.min(1, u + 0.01)), p0 = C(Math.max(0, u - 0.01));
+            let dx = q[0] - p0[0], dy = q[1] - p0[1]; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
+            const w = W(u) * (u < 0.15 ? 1.15 : 1);
+            L.push([p[0] - dy * w, p[1] + dx * w - (u < 0.5 ? 2 : 0)]); R_.push([p[0] + dy * w, p[1] - dx * w]);
+        }
+        const shape = () => { ctx.beginPath(); ctx.moveTo(...L[0]); for (const p of L) ctx.lineTo(...p); for (let i = R_.length - 1; i >= 0; i--) ctx.lineTo(...R_[i]); ctx.closePath(); };
+        shape(); ctx.fillStyle = lg(ctx, mx, y0 - 12, mx, y0 + 14, [[0, tint(hc, 0.1)], [0.55, hc], [1, shade(hc, 0.45)]]); ctx.fill();
+        ctx.save(); shape(); ctx.clip(); const r = rngFrom(sd + 300); ctx.lineCap = 'round';
+        for (let k = 0; k < 46; k++) { const u = r() * 0.62, p = C(u), o = (r() - 0.5) * W(u) * 1.6; ctx.strokeStyle = r() < 0.3 ? col(tint(hc, 0.3), 0.35) : col(shade(hc, 0.45), 0.35); ctx.lineWidth = 0.9 + r() * 0.8;
+            ctx.beginPath(); ctx.moveTo(p[0], p[1] + o - 3); ctx.quadraticCurveTo(p[0] + sd * 7, p[1] + o, p[0] + sd * 14, p[1] + o + 2); ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(255,232,205,0.2)'; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 3; i <= 30; i++) { const p = C(i / N); ctx.lineTo(p[0], p[1] - W(i / N) * 0.45); } ctx.stroke();   // waxed sheen
         ctx.restore();
-        ctx.strokeStyle = col(shade(hc, 0.6), 0.55); ctx.lineWidth = 1.6; smoothPath(ctx, body, true, 0.55); ctx.stroke();
+        ctx.strokeStyle = col(shade(hc, 0.6), 0.5); ctx.lineWidth = 1.3; shape(); ctx.stroke();
     }
     ctx.restore();
 }
@@ -202,7 +216,7 @@ function mhTopHatShape(ctx, w, h, brim, c, lx, key, o = {}) {   // drawn with th
     ctx.strokeStyle = 'rgba(10,6,4,0.6)'; ctx.lineWidth = 2.5; ctx.stroke();
 }
 function mhTopHatOnHead(ctx, P, e, Lt, t, fx) {
-    ctx.save(); ctx.translate(fx(-6), -196); ctx.rotate(-0.05);
+    ctx.save(); ctx.translate(fx(-6), -178); ctx.rotate(-0.05);
     ctx.fillStyle = 'rgba(0,0,0,0.35)'; ellipse(ctx, 0, 30, 160, 26); ctx.fill();   // the hat's shadow on the brow
     mhTopHatShape(ctx, 140, 250, 196, P.hatCol || '#18141a', Lt.x ?? 0.5, Lt.key || '#ffe0b0');
     ctx.restore();
@@ -229,11 +243,12 @@ function mhBonnetOnHead(ctx, P, e, Lt, t, fx) {
 function mhGirlHat(ctx, s, Lt, t, o = {}) {
     const lx = Lt.x ?? 0.5, key = Lt.key || '#ffe0b0', felt = o.felt || '#c49a6a', red = o.red || '#c8202c', sw = (o.lag || 0) * 24 + Math.sin(t * 3 + 1) * 3 * (o.flutter ?? 1);
     ctx.save(); ctx.scale(s, s);
-    // ribbon tails behind (back-left)
-    for (const [dx, L_, a] of [[-118, 150, 0.25], [-96, 130, 0.55]]) {
+    // ribbon tails behind (back-left): on a head they are drawn with the back hair (o.tails 'only'), not over the face
+    if (o.tails !== false) for (const [dx, L_, a] of [[-118, 150, 0.25], [-96, 130, 0.55]]) {
         ctx.fillStyle = lg(ctx, dx, 0, dx - 20, L_, [[0, red], [1, shade(red, 0.45)]]);
         ctx.beginPath(); ctx.moveTo(dx, -40); ctx.bezierCurveTo(dx - 30 + sw * 0.3, 20, dx - 10 + sw * 0.7, L_ * 0.6, dx - 20 + sw, L_); ctx.lineTo(dx - 4 + sw, L_ - 22); ctx.lineTo(dx + 8 + sw, L_ + 4); ctx.bezierCurveTo(dx + 6 + sw * 0.7, L_ * 0.6, dx - 2 + sw * 0.3, 20, dx + 22, -40); ctx.closePath(); ctx.fill();
     }
+    if (o.tails === 'only') { ctx.restore(); return; }
     // brim (back half)
     ctx.fillStyle = shade(felt, 0.35); ctx.beginPath(); ctx.ellipse(0, 0, 210, 52, 0, Math.PI, TAU); ctx.fill();
     // crown
@@ -243,9 +258,9 @@ function mhGirlHat(ctx, s, Lt, t, o = {}) {
     ctx.fillStyle = col(key, 0.14); ellipse(ctx, lx * 60, -96, 60, 18); ctx.fill();
     // the red band and bow
     ctx.fillStyle = lg(ctx, 0, -46, 0, -8, [[0, tint(red, 0.2)], [1, shade(red, 0.35)]]); ctx.beginPath(); ctx.moveTo(-134, -44); ctx.quadraticCurveTo(0, -56, 134, -44); ctx.lineTo(132, -8); ctx.quadraticCurveTo(0, -18, -132, -8); ctx.closePath(); ctx.fill();
-    ctx.save(); ctx.translate(-96, -28); ctx.rotate(-0.15);
+    const bw = o.bow ?? 1; if (bw > 0.01) { ctx.save(); ctx.translate(-96, -28); ctx.rotate(-0.15); ctx.scale(lerp(0.3, 1, bw), lerp(0.3, 1, bw));
     for (const sd of [-1, 1]) { ctx.fillStyle = lg(ctx, 0, 0, sd * 46, 0, [[0, shade(red, 0.3)], [0.6, tint(red, 0.15)], [1, shade(red, 0.2)]]); ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(sd * 20, -40, sd * 56, -34, sd * 52, -4); ctx.bezierCurveTo(sd * 56, 24, sd * 22, 30, 0, 0); ctx.fill(); }
-    ctx.fillStyle = shade(red, 0.2); ellipse(ctx, 0, 0, 13, 15); ctx.fill(); ctx.restore();
+    ctx.fillStyle = shade(red, 0.2); ellipse(ctx, 0, 0, 13, 15); ctx.fill(); ctx.restore(); }
     // brim (front half), soft and slightly turned down at the front
     ctx.fillStyle = lg(ctx, -210, 0, 210, 0, [[0, shade(felt, 0.5)], [0.5 + lx * 0.3, tint(felt, 0.08)], [1, shade(felt, 0.55)]]);
     ctx.beginPath(); ctx.ellipse(0, 0, 210, 52, 0, 0, Math.PI); ctx.quadraticCurveTo(-120, -10, 0, -14); ctx.quadraticCurveTo(120, -10, 210, 0); ctx.closePath(); ctx.fill();
@@ -256,7 +271,7 @@ function mhGirlHatOnHead(ctx, P, e, Lt, t, fx) {
     const h = e.hat ?? 1;   // 0..1: placed (a shot can lower it onto her head)
     ctx.save(); ctx.translate(fx(-4), -214 - (1 - h) * 260); ctx.rotate(-0.06 + (e.hatTilt || 0));
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ellipse(ctx, 0, 40, 150, 26); ctx.fill();
-    mhGirlHat(ctx, 0.98, Lt, t, { lag: e.hairLag || 0 });
+    mhGirlHat(ctx, 0.98, Lt, t, { lag: e.hairLag || 0, tails: false });
     ctx.restore();
 }
 // ---------------------------------------------------------------- busts: the hatter's waistcoat, the girl's dress
@@ -319,7 +334,7 @@ ttBust = function (ctx, P, e, Lt, t, o) {
     }
 };
 // ---------------------------------------------------------------- 1880s townspeople (seeded)
-const MH_TOWN_COL = ['#3a2a24', '#2a3038', '#4a3a2a', '#3e3a30', '#2e2a34', '#5a4632', '#283028', '#4a2e2a'];
+const MH_TOWN_COL = ['#3a2a24', '#27324a', '#5a5a5e', '#2f4a3a', '#2e2a34', '#6a5236', '#4a1e26', '#8a7a62'];
 const MH_DRESS_COL = ['#4a3a5a', '#5a2e34', '#2e4a4a', '#6a4a2a', '#3a4a6a', '#5a5a3a', '#7a5a5a', '#2a3a2e'];
 function mhTownsperson(seed, o = {}) {
     const r = rngFrom(seed * 6113 + 7), f = o.sex ? o.sex === 'f' : r() < 0.45, kid = o.adult ? false : r() < 0.1, age = kid ? 0 : r() * 0.75;
@@ -329,10 +344,10 @@ function mhTownsperson(seed, o = {}) {
         w: 0.9 + r() * 0.16, jawW: f ? 0.84 + r() * 0.08 : 0.98 + r() * 0.14, chin: 0.9 + r() * 0.2, eyeS: 0.94 + r() * 0.16, noseW: 0.88 + r() * 0.28, noseLong: r() * 0.6,
         lipT: 0.85 + r() * 0.25, age, neck: f ? 0.88 : 1.0 + r() * 0.1, iris: ['#5a3a22', '#4a5a6a', '#5a6a48', '#3a2a1a'][Math.floor(r() * 4)], seed: seed * 3 + 1, victorian: true };
     if (kid) Object.assign(P, { hair: f ? 'braids' : 'tousled', outfit: 'child', jawW: 0.82, chin: 0.84, eyeS: 1.16, collar: MH_DRESS_COL[Math.floor(r() * 8)], colors: { dress: MH_DRESS_COL[Math.floor(r() * 8)], apron: '#e0d6c2', stockings: '#3a3434', boots: '#1a120c' } });
-    else if (f) { const dc = MH_DRESS_COL[Math.floor(r() * 8)]; Object.assign(P, { hair: 'bun', bonnet: r() < 0.6, hatCol: shade(dc, 0.2), trim: ['#c8b080', '#a84a4a', '#e8e0d0'][Math.floor(r() * 3)], outfit: 'victDress', collar: dc, colors: { dress: dc, apron: dc, shawl: shade(dc, 0.3), boots: '#1a120c' } }); }
+    else if (f) { const dc = MH_DRESS_COL[Math.floor(r() * 8)]; Object.assign(P, { hair: 'bun', bonnet: r() < 0.6, hatCol: shade(dc, 0.2), trim: ['#c8b080', '#a84a4a', '#e8e0d0'][Math.floor(r() * 3)], outfit: 'dress', collar: dc, colors: { dress: dc, apron: dc, shawl: shade(dc, 0.3), boots: '#1a120c' } }); }
     else { const cc = MH_TOWN_COL[Math.floor(r() * 8)], hat = r(); Object.assign(P, { hair: r() < 0.5 ? 'side' : 'tousled', topHat: hat < 0.3, bowler: hat >= 0.3 && hat < 0.75, hatCol: hat < 0.3 ? '#16121a' : ['#2a2018', '#3a2a1e', '#1e1a18'][Math.floor(r() * 3)],
-        moustache: r() < 0.55 ? 0.6 + r() * 0.4 : 0, chops: r() < 0.25 ? 0.7 : 0, beard: r() < 0.15 ? 0.8 : 0, stubble: r() * 0.4, outfit: 'suit', collar: cc, colors: { coat: cc, vest: shade(cc, 0.25), shirt: '#e8e2d4', trousers: r() < 0.5 ? shade(cc, 0.15) : '#4a4440', shoes: '#120e0c' } }); }
-    if (o.worker) Object.assign(P, { topHat: false, bowler: false, outfit: 'worker', colors: { shirt: ['#d8ccb4', '#b8b0a0', '#c8bca4', '#a8b0b8'][Math.floor(r() * 4)], trousers: '#3a3430', boots: '#1e1610', apron: ['#6a4428', '#5a4030', '#7a5a3a'][Math.floor(r() * 3)], vest: r() < 0.5 ? MH_TOWN_COL[Math.floor(r() * 8)] : null } });
+        moustache: r() < 0.55 ? 0.6 + r() * 0.4 : 0, chops: r() < 0.25 ? 0.7 : 0, beard: r() < 0.15 ? 0.8 : 0, stubble: r() * 0.4, outfit: 'coat', collar: cc, colors: { coat: cc, vest: shade(cc, 0.25), shirt: '#e8e2d4', trousers: r() < 0.5 ? shade(cc, 0.15) : '#4a4440', shoes: '#120e0c' } }); }
+    if (o.worker) Object.assign(P, { topHat: false, bowler: false, outfit: 'smith', colors: { noScarf: r() < 0.6, scarf: ['#7a3a2a', '#3a4a5a', '#6a5a3a'][Math.floor(r() * 3)], shirt: ['#d8ccb4', '#b8b0a0', '#c8bca4', '#a8b0b8'][Math.floor(r() * 4)], trousers: '#3a3430', boots: '#1e1610', apron: ['#6a4428', '#5a4030', '#7a5a3a'][Math.floor(r() * 3)], vest: r() < 0.5 ? MH_TOWN_COL[Math.floor(r() * 8)] : null } });
     if (o.cap) P.flatCap = true;
     return P;
 }
