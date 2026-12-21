@@ -180,15 +180,25 @@ shot(MH_B(23), MH_B(24), (ctx, lt, t) => {
           if (t >= st) { pose.lean = -0.12 * back; pose.footN = [70 - 60 * back, 0]; }
           pose.ex = Object.assign({}, TT_EX.grave, { yaw: -0.4, lookX: -0.7, browUp: 0.6 * back + 0.2, open: 1 + 0.15 * back, jaw: 0.08 * back, press: 0.3 * (1 - back) });
           ttFigure(ctx, xw, 1950, 0.68, P, pose, Lt, t + 62); contactShadow(ctx, xw, 1952, 100, 0.35); }
-        // him: the weight swings off the line, the arms hover out for balance, the trip, the catch step, the post
-        const sway = fbm(t * 1.3, 7), pose = ttWalkPose(pw, { dir: 1, cad: 1, step: 170, turn: 0.45, limp: 0.15, hy: -22 + 30 * trip,
-            ex: Object.assign({}, TT_EX.unease, { yaw: 0.25 - 0.2 * trip, pitch: 0.2 * grab, lookX: 0.3 + 0.3 * sway, lookY: 0.4 + 0.3 * grab, browIn: 0.85, browUp: 0.5 + 0.3 * trip, open: 1 + 0.25 * trip, jaw: 0.12 * trip, sweat: 0.55, smile: 0 }) });
-        if (t >= st + 0.55) { const f = smooth(span(t, st + 0.34, 41.3)); pose.footN = [lerp(pose.footN[0], 90, f), lerp(pose.footN[1], 0, f)]; pose.footF = [lerp(pose.footF[0], -70, f), lerp(pose.footF[1], 0, f)]; }
-        pose.lean = 0.05 + 0.08 * sway + 0.45 * trip + 0.12 * grab; pose.tilt = 0.09 * fbm(t * 1.1, 13) - 0.08 * trip; pose.hx = 26 * sway + 40 * trip;
-        const hN = [150 + 60 * sway, 150 + 30 * Math.sin(t * 2.1)], hF = [-90, 180 + 25 * Math.sin(t * 2.7)];
-        const postH = [(780 - 22 - x) / s, 110];
-        pose.handN = [lerp(lerp(hN[0], 260, trip), postH[0], grab), lerp(lerp(hN[1], -40, trip), postH[1], grab)];
-        pose.handF = [lerp(hF[0], -220, trip), lerp(hF[1], 40, trip) + 120 * grab];
+        // V4: him. No balancing arms, no bounce: the arms hang heavy at his sides with small involuntary jerks; the
+        // steps are short and placed wrong (the near foot lands across the far foot's line); at 40.91 the toe catches,
+        // the body drops forward and sideways over the crossed feet, the near hand shoots out by reflex and grabs the
+        // lamp post; he hangs on it, bent, the far hand pressed to his chest; ashamed, he looks down and away.
+        const sway = fbm(t * 1.3, 7), jerk = Math.max(0, Math.sin(t * 7.3 + 1) * Math.sin(t * 2.3)) ** 3, hang = smooth(span(t, 41.35, 41.8));
+        const shame = smooth(span(t, 41.3, 41.7));
+        const pose = ttWalkPose(pw, { dir: 1, cad: 1, step: 118, turn: 0.45, limp: 0.2, hy: -34 + 30 * trip + 16 * hang,
+            ex: Object.assign({}, TT_EX.unease, { yaw: 0.25 - 0.25 * trip - 0.15 * shame, pitch: 0.15 * grab + 0.2 * shame, lookX: lerp(0.3 + 0.3 * sway, -0.4, shame), lookY: lerp(0.45, 0.9, shame), browIn: 0.85, browUp: 0.5 + 0.4 * trip,
+                open: 1 + 0.3 * trip - 0.15 * shame, jaw: 0.14 * trip, sweat: 0.55, smile: 0, down: 0.5 + 0.3 * shame, press: 0.5 * shame, flush: 0.45 * shame }) });
+        // wrong foot placement: before the trip the near foot crosses over; at the trip the far foot is caught behind
+        if (t < st) { const cross = 0.5 + 0.5 * Math.sin(pw * 6.1); pose.footN = [pose.footN[0] - 24 * cross, pose.footN[1]]; }
+        else { const f = smooth(span(t, st + 0.3, 41.4));
+            pose.footN = [lerp(pose.footN[0] - 40 * trip, 70, f), lerp(pose.footN[1], 0, f)];
+            pose.footF = [lerp(pose.footF[0] - 60 * trip, -90, f), lerp(pose.footF[1] + 30 * trip * (1 - f), 0, f)]; }
+        pose.lean = 0.04 + 0.05 * sway + 0.5 * trip + 0.22 * grab * (1 - 0.3 * hang); pose.tilt = 0.06 * fbm(t * 1.1, 13) - 0.16 * trip + 0.05 * grab; pose.hx = 18 * sway + 50 * trip;
+        const hN = [34 + 22 * jerk + 10 * sway, 348 - 30 * jerk], hF = [-22 - 8 * jerk, 352];
+        const postH = [(780 - 22 - x) / s, 130];
+        pose.handN = [lerp(lerp(hN[0], 200, trip), postH[0], grab), lerp(lerp(hN[1], 210, trip), postH[1], grab)];
+        pose.handF = [lerp(lerp(hF[0], 70, trip), 50, shame), lerp(lerp(hF[1], 250, trip), 70, shame)];   // the far hand comes to his chest
         ttFigure(ctx, x, 1880, s, Object.assign({}, MH_H3, { outfit: 'hatter', topHat: true, colors: Object.assign({}, MH_HATTER_COL, { apron: null, noApron: true }) }), pose, Lt, t); contactShadow(ctx, x, 1882, 200, 0.4);
     });
     bd2Light(ctx, '#a08e88', [{ x: 0, y: 500, r: 1800, c: '#ffe8c8', k: 0.55 }]);
