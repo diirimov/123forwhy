@@ -40,61 +40,84 @@ shot(MH_B(10) + 0.2, MH_B(11), (ctx, lt, t) => {
     if (rush > 0) flash(ctx, 0.9 * rush * rush, '225,232,245');
 }, { post: { grade: 'rgba(110,70,30,0.2)', vig: 0.95 } });
 // ---------------------------------------------------------------- C2 · into the lungs (18.182 – 20.0)
+// One continuous camera move: from C1's rush into his breath we arrive at the top of the windpipe, ride the vapour
+// down it as the camera pulls back to the whole chest (ribs rising, heart beating, lungs breathing on the half bars),
+// then dive into the lower right lobe, towards an air sac and the capillary beside it (C3).
+const mhAim = (px, py, z, r = 0) => ({ x: px - 540, y: py - 960, z, r });
 shot(MH_B(11), MH_B(12), (ctx, lt, t) => {
-    const b = 0.5 + 0.45 * Math.sin(TAU * (t - MH_B(11)) / (MH_BAR / 2) - Math.PI / 2), into = easeIn(span(t, 19.55, 20.0), 2.5);
-    const cam = { x: 160 * into, y: 120 + 260 * into - 120 * easeOut(clamp(lt / 0.6), 2), z: 1.12 - 0.12 * easeOut(clamp(lt / 0.5), 3) + 1.6 * into, r: 0 };
-    ttChestM(ctx, t, cam, { breath: b });
+    const b = 0.5 + 0.45 * Math.sin(TAU * (t - MH_B(11)) / (MH_BAR / 2) - Math.PI / 2), hb = mhPulse('kick', t, 18.1, 20.1, 0.16);
+    const pull = easeInOut(span(t, 18.182, 19.1), 2), dive = easeIn(span(t, 19.45, 20.0), 2.4);
+    let px = lerp(540, 540, pull), py = lerp(160, 860, pull), z = lerp(2.6, 1.0, pull);
+    px = lerp(px, 790, dive); py = lerp(py, 1150, dive); z = z * (1 + 5.5 * dive * dive);
+    const cam = mhAim(px, py, z, 0.03 * (1 - pull) - 0.05 * dive);
     layer(ctx, cam, 1, () => {
-        // breathed in on each inhale: down the windpipe, then into the branches of both lungs
-        for (let k = 0; k < 90; k++) { const r = rngFrom(300 + k), sd = r() < 0.5 ? -1 : 1, tx = 540 + sd * (110 + r() * 220), ty = 620 + r() * 560, ph = (t * (0.5 + r() * 0.2) + r()) % 1;
-            const p = ph < 0.45 ? [540 + Math.sin(ph * 20 + k) * 10, lerp(-60, 470, ph / 0.45)] : [lerp(540, tx, easeOut((ph - 0.45) / 0.55, 2)), lerp(470, ty, (ph - 0.45) / 0.55)];
-            mhHgDot(ctx, p[0], p[1], 3 + r() * 3, 0.85 * Math.min(1, ph * 6, (1 - ph) * 6)); }
-        // what stays behind: grey specks building up in the lungs
-        const n = Math.floor(10 + 70 * clamp(lt / 1.6)); for (let k = 0; k < n; k++) { const r = rngFrom(700 + k), sd = r() < 0.5 ? -1 : 1; mhHgDot(ctx, 540 + sd * (100 + r() * 240), 640 + r() * 560, 2 + r() * 2, 0.5); }
+        mhThorax(ctx, t, { breath: b, hb, tox: 0.35 * clamp(lt / 1.8) });
+        // the vapour breathed in on each inhale: down the windpipe, then along the branches to the air sacs
+        for (let k = 0; k < 110; k++) { const r = rngFrom(300 + k), ph = (t * (0.42 + r() * 0.2) + r()) % 1, p = mhBronchPath(300 + k, ph, b);
+            mhHgDot(ctx, p[0] + Math.sin(ph * 20 + k) * 4, p[1], 3 + r() * 3, 0.9 * Math.min(1, ph * 6, (1 - ph) * 4)); }
+        // what stays behind: grey specks settling in the tissue
+        const n = Math.floor(10 + 80 * clamp(lt / 1.6)); for (let k = 0; k < n; k++) { const r = rngFrom(700 + k), sd = r() < 0.5 ? -1 : 1; mhHgDot(ctx, 540 + sd * (100 + r() * 300), 560 + r() * 680, 2 + r() * 2, 0.55); }
     });
-    if (lt < 0.25) flash(ctx, 0.8 * (1 - lt / 0.25), '225,232,245');
-}, { post: { grade: 'rgba(30,40,70,0.18)', vig: 1.0 } });
+    ttMotes(ctx, t, 0, 0, 1080, 1920, 40, '#ffc0c0', 0.3, 41);
+    if (lt < 0.2) flash(ctx, 0.6 * (1 - lt / 0.2), '225,232,245');
+    if (dive > 0.6) { ctx.save(); ctx.fillStyle = `rgba(200,40,50,${0.9 * (dive - 0.6) / 0.4})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+}, { post: { grade: 'rgba(60,20,30,0.12)', vig: 1.0 } });
 // ---------------------------------------------------------------- C3 · the bloodstream (20.0 – 21.818)
+// Out of the red of the air sac into a vessel: we fly with the stream among tumbling red cells; quicksilver beads ride
+// along; the wall swells on each heartbeat (kick). The vessel turns upward (towards the head) and we accelerate (C4).
 shot(MH_B(12), MH_B(13), (ctx, lt, t) => {
-    const kick = mhPulse('kick', t, 20, 21.9, 0.12), cam = { x: 0, y: -40 * clamp(lt / 1.8), z: 1.15 + 0.04 * kick - 0.08 * clamp(lt / 1.8), r: 0.01 * Math.sin(t) };
-    ttMicroM(ctx, t, cam, { u: 0.5 + 0.3 * clamp(lt / 1.8) });
-    layer(ctx, cam, 1, () => {
-        // silver particles carried along with the red cells, surging on each heartbeat
-        for (let k = 0; k < 60; k++) { const r = rngFrom(1300 + k), lane = r(), sp = 0.55 + r() * 0.3, ph = (t * sp + r() + kick * 0.02) % 1;
-            const x = lerp(190, 420, lane) + Math.sin(ph * 6 + k) * 14, y = lerp(-80, 2000, ph); mhHgDot(ctx, x, y, 3 + r() * 4, 0.9); }
-    });
-    if (lt < 0.2) flash(ctx, 0.5 * (1 - lt / 0.2), '255,200,200');
-}, { post: { grade: 'rgba(80,20,30,0.16)', vig: 1.0 } });
+    const kick = mhPulse('kick', t, 20, 21.9, 0.12), turn = easeInOut(span(t, 21.0, 21.818), 2);
+    const vp = [540 + 60 * Math.sin(t * 1.1), lerp(820, 420, turn)];
+    const sk = { x: 4 * kick * Math.sin(t * 60), y: 0 };
+    ctx.save(); ctx.translate(sk.x, 0);
+    mhVesselFlight(ctx, t, { vp, pulse: kick, fly: 2.0 + 1.6 * turn, hg: 0.5 + 0.4 * clamp(lt / 1.8) });
+    ctx.restore();
+    if (lt < 0.18) { ctx.save(); ctx.fillStyle = `rgba(200,40,50,${0.9 * (1 - lt / 0.18)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    if (turn > 0.75) flash(ctx, 0.5 * (turn - 0.75) / 0.25, '210,225,255');
+}, { post: { grade: 'rgba(80,20,30,0.12)', vig: 1.0 } });
 // ---------------------------------------------------------------- C4 · into the brain (21.818 – 23.636)
+// The camera follows the particles up the carotid in the neck of a glassy head, cranes up and pulls back to reveal the
+// brain as it greys; misfires crackle along the folds on the claps; then we push into the cortex (C5).
 shot(MH_B(13), MH_B(14), (ctx, lt, t) => {
-    const u = clamp(lt / 1.818), push = easeInOut(span(t, 22.9, 23.636), 2), kick = mhPulse('kick', t, 21.8, 23.7, 0.14), clap = mhPulse('clap', t, 21.8, 23.7, 0.12);
-    const cam = { x: -30 * push, y: -200 * push, z: 1.0 + 0.06 * u + 0.75 * push, r: 0 };
-    layer(ctx, cam, 0.4, () => { ctx.fillStyle = lg(ctx, 0, -400, 0, 2300, [[0, '#0a0e22'], [0.5, '#141a36'], [1, '#08091a']]); ctx.fillRect(-800, -800, 2700, 3600); ttMedSpecks(ctx, t, 60, '#8aa0ff', 0.25, 4); });
+    const u = clamp(lt / 1.818), kick = mhPulse('kick', t, 21.8, 23.7, 0.14), clap = mhPulse('clap', t, 21.8, 23.7, 0.12);
+    const X = 520, Y = 900, S = 1.05, hp = (x, y) => [X + x * S, Y + y * S];
+    const up = easeInOut(span(t, 21.818, 22.75), 2), push = easeIn(span(t, 23.05, 23.636), 2.4);
+    const n0 = hp(40, 520), b0 = hp(-40, -150), tg = hp(60, -230);
+    let px = lerp(n0[0], b0[0], up), py = lerp(n0[1], b0[1] + 120, up), z = lerp(2.2, 1.05, up);
+    px = lerp(px, tg[0], push); py = lerp(py, tg[1], push); z = z * (1 + 4.5 * push * push);
+    const cam = mhAim(px, py, z, 0);
+    layer(ctx, cam, 0.35, () => { ctx.fillStyle = lg(ctx, 0, -400, 0, 2300, [[0, '#0a0e22'], [0.5, '#141a36'], [1, '#08091a']]); ctx.fillRect(-900, -900, 2900, 3800); ttMedSpecks(ctx, t, 70, '#8aa0ff', 0.3, 4); });
     layer(ctx, cam, 1, () => {
-        const X = 560, Y = 860, S = 1.55, hp = (x, y) => [X + x * S, Y + y * S];
-        mhXrayHead(ctx, X, Y, S, t, { tox: 0.15 + 0.65 * u, fire: clamp(clap) * u, pulse: kick });
-        // up the carotid (a cubic from the neck to the brain base), then out through the brain
-        for (let k = 0; k < 50; k++) { const r = rngFrom(1700 + k), ph = (t * (0.5 + r() * 0.25) + r()) % 1, q = ph / 0.6;
-            let p; if (ph < 0.6) { const a = [40, 660], b = [50, 420], c = [20, 250], d = [-30, 60], m = 1 - q;
-                p = [m * m * m * a[0] + 3 * m * m * q * b[0] + 3 * m * q * q * c[0] + q * q * q * d[0], m * m * m * a[1] + 3 * m * m * q * b[1] + 3 * m * q * q * c[1] + q * q * q * d[1]]; }
-            else { const ang = r() * TAU, dd = Math.sqrt(r()) * easeOut((ph - 0.6) / 0.4, 2); p = [-30 + Math.cos(ang) * 180 * dd, 60 + (-190 + Math.sin(ang) * 130) * dd]; }
+        mhGlassHead(ctx, X, Y, S, t, { tox: 0.1 + 0.7 * u, fire: clamp(clap) * (0.3 + 0.7 * u), pulse: kick });
+        // particles up the carotid, then spreading through the brain
+        for (let k = 0; k < 60; k++) { const r = rngFrom(1700 + k), ph = (t * (0.5 + r() * 0.25) + r()) % 1, q = ph / 0.55;
+            let p; if (ph < 0.55) { const a = [40, 560], b = [50, 420], c = [20, 250], d = [-40, 60], m = 1 - q; p = [m * m * m * a[0] + 3 * m * m * q * b[0] + 3 * m * q * q * c[0] + q * q * q * d[0], m * m * m * a[1] + 3 * m * m * q * b[1] + 3 * m * q * q * c[1] + q * q * q * d[1]]; }
+            else { const ang = r() * TAU, dd = Math.sqrt(r()) * easeOut((ph - 0.55) / 0.45, 2); p = [-40 + Math.cos(ang) * 300 * dd, -100 + (-60 + Math.sin(ang) * 170) * dd]; }
             const w = hp(p[0], p[1]); mhHgDot(ctx, w[0], w[1], 3 + r() * 3, 0.9 * Math.min(1, ph * 8, (1 - ph) * 5)); }
     });
-}, { post: { grade: 'rgba(20,30,70,0.2)', vig: 1.0 } });
+    if (lt < 0.2) flash(ctx, 0.5 * (1 - lt / 0.2), '210,225,255');
+    if (push > 0.7) { ctx.save(); ctx.fillStyle = `rgba(40,20,60,${0.85 * (push - 0.7) / 0.3})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+}, { post: { grade: 'rgba(20,30,70,0.16)', vig: 1.0 } });
 // ---------------------------------------------------------------- C5 · the nerves misfire (23.636 – 25.455)
+// Inside the cortex: a field of neurons in depth. We arrive close on one cell and drift back; signals run down its
+// axon on the beats, cleanly at first, then stuttering, red and doubled on the claps as the quicksilver builds up; we
+// finish travelling down the axon towards the muscle (D1, his hands).
 shot(MH_B(14), MH_B(15), (ctx, lt, t) => {
-    const u = clamp(lt / 1.818), clap = mhPulse('clap', t, 23.6, 25.5, 0.1), down = easeIn(span(t, 25.0, 25.455), 2);
-    const sk = shake(t, 3 + 5 * u, 31), cam = { x: 40 * down + sk.x * u, y: 260 * down + sk.y * u, z: 1.05 + 0.08 * u + 0.5 * down, r: 0 };
-    ttNerveM(ctx, t, cam, { u: lerp(0.35, 1, u), mode: u > 0.75 ? 'runaway' : undefined });
+    const u = clamp(lt / 1.818), clap = mhPulse('clap', t, 23.6, 25.5, 0.1), down = easeIn(span(t, 24.95, 25.455), 2.2);
+    const back = easeOut(clamp(lt / 0.9), 2);
+    const cam = mhAim(lerp(520, 560, back) + 300 * down, lerp(760, 900, back) + 600 * down, lerp(1.9, 1.0, back) * (1 + 1.2 * down), 0);
+    layer(ctx, cam, 0.3, () => { ctx.fillStyle = rg(ctx, 540, 900, 100, 1600, [[0, '#2a1440'], [0.6, '#120822'], [1, '#06030c']]); ctx.fillRect(-900, -900, 2900, 3800); ttMedSpecks(ctx, t, 90, '#c8a0ff', 0.3, 6); });
+    // far neurons, soft (out of focus), a fog of glia between the layers
+    layer(ctx, cam, 0.55, () => soft(ctx, 'c5far', 4, c => { mhNeuron(c, 150, 400, 0.55, t, 61, { rot: 0.6, hue: ['#a8b8ff', '#5a68b0', '#1a2050'] }); mhNeuron(c, 900, 1300, 0.6, t, 67, { rot: -2.2, hue: ['#a8b8ff', '#5a68b0', '#1a2050'] }); mhNeuron(c, 960, 300, 0.45, t, 71, { rot: 2.4, hue: ['#c0a8ff', '#6a58b0', '#20184a'] }); }));
+    bd2Fog(ctx, t, 900, 1400, '#a080d0', 0.08, 12, 5, 1.3);
     layer(ctx, cam, 1, () => {
-        // quicksilver lodged on the cell body and along the axon
-        const r = rngFrom(51); for (let k = 0; k < 34; k++) { const a = r() * TAU, d = 60 + r() * 70; mhHgDot(ctx, 520 + Math.cos(a) * d * 1.2, 760 + Math.sin(a) * d * 0.9, 4 + r() * 4, 0.85 * clamp(u * 2 - r())); }
-        for (let k = 0; k < 10; k++) { const q = (k + 0.5) / 10; mhHgDot(ctx, lerp(560, 900, q) + Math.sin(k) * 8, lerp(900, 1620, q), 4, 0.8 * clamp(u * 2 - q)); }
-        // misfires: a burst at the cell body on each clap
-        if (clap > 0.02) { glow(ctx, 520, 760, 260 * clap, '#ff8a60', 0.7 * clap); const r2 = rngFrom(Math.floor(t * 20)); ctx.strokeStyle = `rgba(255,170,120,${0.8 * clamp(clap)})`; ctx.lineWidth = 4;
-            for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(520, 760); let x = 520, y = 760; for (let q = 0; q < 4; q++) { x += (r2() - 0.5) * 140; y += (r2() - 0.5) * 140; ctx.lineTo(x, y); } ctx.stroke(); } }
+        const beats = MH_EV('beat').filter(e => e > 23.5 && e < 25.5), last = beats.filter(e => e <= t).pop();
+        const sig = last != null ? (t - last) / 0.42 : -1, mis = clamp(clap) * (0.25 + 0.75 * u), stut = u > 0.45 ? 0.08 * Math.sin(t * 70) * u : 0;
+        mhNeuron(ctx, 520, 760, 1.0, t, 53, { sig: sig + stut, mis, hg: u });
+        mhNeuron(ctx, 210, 1250, 0.7, t, 57, { rot: -0.8, sig: last != null ? (t - last - 0.12) / 0.42 : -1, mis: mis * 0.6, hg: u * 0.8, hue: ['#ffb0d8', '#c05090', '#40102c'] });
     });
-}, { post: { grade: 'rgba(20,30,70,0.2)', vig: 1.0 } });
+    layer(ctx, { x: cam.x * 1.4, y: cam.y * 1.4, z: cam.z, r: 0 }, 1.4, () => soft(ctx, 'c5near', 6, c => mhNeuron(c, 980, 1700, 1.3, t, 79, { rot: 2.8, hue: ['#d8b0ff', '#8050b0', '#2a1050'] })));
+}, { post: { grade: 'rgba(30,20,60,0.14)', vig: 1.0 } });
 // ---------------------------------------------------------------- D1 · threading the needle (25.455 – 27.273)
 shot(MH_B(15), MH_B(16), (ctx, lt, t) => {
     const S = MH_SKIN.hatter, cam = { x: 0, y: 0, z: 1.0 + 0.06 * clamp(lt / 1.8), r: 0 };
