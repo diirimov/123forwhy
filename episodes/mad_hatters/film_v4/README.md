@@ -8,6 +8,11 @@ and their MP4s are kept untouched. This folder began as a copy of `../film_v3/`.
 (`tools/mh_sfx.py --gain-db -6`). The SFX are synthesised and contain no voices. Its events were updated for the new actions (the
 spoon clatter at 48.80 s, drips, one clap, one thrown cap). The mux uses `sfx/FILM_MIX_SFX.wav`.
 
+## Verified (ffprobe / ebur128 on the encoded MP4)
+1080×1920, r_frame_rate 60/1, **3600 frames** (counted), 60.000 s, H.264 High yuv420p, AAC 48 kHz; **−14.0 LUFS
+integrated, peak −1.2 dBFS** after AAC; no black frames; 59.0 MB. Contact sheet of the encoded file:
+`../MAD_HATTERS_V3_CONTACT_SHEET.jpg`.
+
 ## What changed, by note
 | # | Note | Change (files in `src/`) |
 |---|---|---|
