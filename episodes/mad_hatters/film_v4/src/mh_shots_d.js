@@ -33,18 +33,19 @@ shot(MH_B(19), MH_B(20), (ctx, lt, t) => {
         if (come < 1) mhSteam(ctx, cx, cy - 40, t, 0.35, 5, 50, 160);
         for (const sd of [-1, 1]) b5Hand(ctx, { x: cx + sd * 75, y: cy + 20, ang: sd < 0 ? -0.3 : Math.PI + 0.3, s: 0.62, flip: sd > 0, skin: MH_KID.skin, curl: [0.7, 0.75, 0.8, 0.85], tcurl: 0.3, tang: 0.3, spread: 0.02 });
         // him at the bench, his hands fighting the brim; the head snaps round at her
-        const ex = Object.assign({}, TT_EX.strainH, { yaw: lerp(-0.15, 0.4, snap), lookX: lerp(-0.2, 0.75, snap), lookY: lerp(0.6, 0.15, snap), jaw: 0.28 * snap * (1 - back * 0.7), browDown: 0.6, browIn: 0.9, flush: 0.3 * snap, sweat: 0.4 });
+        const ex = Object.assign({}, TT_EX.strainH, { yaw: lerp(-0.15, 0.4, snap), lookX: lerp(-0.2, 0.75, snap), lookY: lerp(0.6, 0.15, snap), jaw: 0.28 * snap * (1 - back * 0.7), browDown: 0.6 + 0.3 * snap - 0.4 * back, browIn: 0.9, browUp: 0.35 * back, flush: 0.3 * snap, sweat: 0.4, smile: 0, frown: 0.5 + 0.2 * snap, press: 0.75 * (1 - snap) + 0.5 * back, squint: 0.3 + 0.25 * snap * (1 - back), clench: 0.6 * (1 - snap), flare: 0.3 + 0.5 * snap });
         ttFace(ctx, 380, 760, 1.15, MH_H3, ex, MH_LT_GREY, t);
         ctx.fillStyle = lg(ctx, 0, 1460, 0, 1920, [[0, '#7a5434'], [0.08, '#4a3020'], [1, '#1a100a']]); ctx.fillRect(-200, 1460, 1500, 600);
         ctx.save(); ctx.translate(385, 1560); mhHatSide(ctx, 'top', 1.1, '#3a3038', -0.5); ctx.restore();
-        // arms from his shoulders: upper arm down to an elbow at his side, the forearm forward and down to the brim
-        for (const [sd, ox] of [[-1, 250], [1, 520]]) { const hx = ox + tr.wristY * 3 * sd, hy = 1560 + tr.wristY * 2;
-            const shx = 380 + sd * 215, shy = 1120, elx = 380 + sd * 300 + 6 * Math.sin(t * 3 + sd), ely = 1390 + 4 * snap;
-            b5Sleeve(ctx, shx, shy, elx, ely, 70, 58, '#e8e0d0', '#f4eee2', 1);
-            b5Sleeve(ctx, elx, ely, hx, hy, 70, 50, S.base, S.base, 1);
-            ctx.fillStyle = '#ece4d4'; ellipse(ctx, elx + (hx - elx) * 0.12, ely + (hy - ely) * 0.12, 46, 30, Math.atan2(hy - ely, hx - elx) + Math.PI / 2); ctx.fill();
-            const a = Math.atan2(hy - ely, hx - elx);
-            b5Hand(ctx, { x: hx, y: hy, ang: a + tr.wrist * 2, s: 1.3, flip: sd > 0, skin: S, curl: [1.1, 1.15, 1.2, 1.1].map((c, i) => c + tr.fingers[i] * 2.5), tcurl: 0.5, tang: 0, spread: 0 }); }
+        // his arms, not mirrored: the near (right) hand grips the brim, its elbow out to the side; the far hand holds the
+        // crown lower down, its elbow tucked in; both hands shake, the near one jerks off the brim on the snap
+        const arms = [[[175, 1130], [250 + tr.wristY * 2, 1600 + tr.wristY * 2], -1, 0.55], [[590, 1140], [520 + tr.wristY * 3 + 40 * snap * (1 - back), 1555 + tr.wristY * 2 - 70 * snap * (1 - back)], 1, 0]];
+        for (const [sh, w, sd, tuck] of arms) {
+            const j1 = ttIk2(sh[0], sh[1], w[0], w[1], 250, 250, 1), j2 = ttIk2(sh[0], sh[1], w[0], w[1], 250, 250, -1), bend = (j1[0] - j2[0]) * sd > 0 ? 1 : -1;
+            const el = mhLimb(ctx, sh, w, 250, 250, bend, 64, 56, 44, '#e8e0d0', MH_LT_GREY);
+            mhSeg(ctx, [lerp(el[0], w[0], 0.2), lerp(el[1], w[1], 0.2)], w, 40, 32, S.base, MH_LT_GREY);
+            const ca = Math.atan2(w[1] - el[1], w[0] - el[0]); ctx.fillStyle = '#ece4d4'; ellipse(ctx, lerp(el[0], w[0], 0.18), lerp(el[1], w[1], 0.18), 50, 28, ca + Math.PI / 2); ctx.fill();
+            b5Hand(ctx, { x: w[0], y: w[1], ang: ca + tr.wrist * 2, s: 1.25, flip: sd > 0, skin: S, curl: [1.1, 1.15, 1.2, 1.1].map((c, i) => c - 0.4 * tuck + tr.fingers[i] * 2.5), tcurl: 0.5, tang: 0, spread: 0.04 * sd }); }
     });
     bd2Light(ctx, '#8a7670', [{ x: 0, y: 400, r: 1500, c: '#f0e0c8', k: 0.6 }]);
 }, { post: { grade: 'rgba(70,70,80,0.2)', vig: 0.9 } });
@@ -127,12 +128,22 @@ shot(MH_B(22), MH_B(23), (ctx, lt, t) => {
     soft(ctx, 'e6bg', 8, c => mhDayShop(c, t, { x: 100, y: 100, z: 1.5, r: 0 }, {}));
     layer(ctx, cam, 1, () => {
         const ex = ttMix(Object.assign({}, TT_EX.strainH, { flush: 0.4 }), Object.assign({}, TT_EX.grief, { stream: 0.3 * toHer }), melt);
-        Object.assign(ex, { yaw: lerp(0.1, -0.05, hand) + 0.3 * toHer, lookX: lerp(0.3, -0.35, hand) + 0.9 * toHer, lookY: lerp(0.2, 0.6, hand) - 0.5 * toHer, tear: 0.4 + 0.5 * toHer, sweat: 0.5 });
+        Object.assign(ex, { yaw: lerp(0.1, -0.05, hand) + 0.3 * toHer, lookX: lerp(0.3, -0.35, hand) + 0.9 * toHer, lookY: lerp(0.2, 0.55, hand) - 0.45 * toHer, tear: 0.4 + 0.5 * toHer, sweat: 0.5,
+            smile: 0, frown: lerp(0.55, 0.3, toHer), press: lerp(0.5, 0.1, toHer), jaw: 0.07 * toHer, browUp: lerp(ex.browUp ?? 0.5, 0.8, toHer), browDown: 0, squint: 0.25 * (1 - toHer), clench: 0, open: lerp(1, 1.12, toHer), blink: 0, wide: 0.15 * toHer });
         ttFace(ctx, 560, 800, 1.35, MH_H3, ex, MH_LT_GREY, t);
-        const hx = lerp(330, 300, hand) + tr.wristY * 3, hy = lerp(2000, 1300, hand) + tr.wristY * 2, ang = -1.45 + tr.wrist * 2;
-        MH_ARM(ctx, hx, hy, ang, 360, S, 900);
-        b5Hand(ctx, { x: hx, y: hy, ang, s: 1.5, flip: true, skin: S, curl: [0.55, 0.5, 0.45, 0.4].map((c, i) => c + tr.fingers[i] * 2.5), tcurl: 0.25, tang: 0.5, spread: 0.18 });
+        // his own hand, raised from his side to look at it (the fist that hit the table), opening and trembling;
+        // as he turns to her it sinks, palm open towards her
+        const sh = [260, 1290], hx = lerp(210, 300, hand) - 30 * toHer + tr.wristY * 3, hy = lerp(1900, 1180, hand) + 320 * toHer + tr.wristY * 2;
+        const el = mhLimb(ctx, sh, [hx, hy], 250, 240, 'low', 64, 54, 40, '#e8e0d0', MH_LT_GREY);
+        mhSeg(ctx, [lerp(el[0], hx, 0.2), lerp(el[1], hy, 0.2)], [hx, hy], 38, 30, S.base, MH_LT_GREY);
+        const ang = Math.atan2(hy - el[1], hx - el[0]) + tr.wrist * 2;
+        ctx.fillStyle = '#ece4d4'; ellipse(ctx, lerp(el[0], hx, 0.18), lerp(el[1], hy, 0.18), 48, 26, ang + Math.PI / 2); ctx.fill();
+        b5Hand(ctx, { x: hx, y: hy, ang, s: 1.45, flip: true, skin: S, curl: [0.55, 0.5, 0.45, 0.4].map((c, i) => lerp(c + 0.6, c, hand) + tr.fingers[i] * 2.5), tcurl: 0.25, tang: 0.5, spread: 0.1 + 0.1 * toHer });
     });
+    // she is there, in the soft foreground on the right, still frightened: the reason he softens
+    const her = smooth(span(t, 39.1, 39.5));
+    if (her > 0.01) layer(ctx, { x: cam.x * 1.3, y: cam.y, z: cam.z, r: 0 }, 1.3, () => soft(ctx, 'e6her', 5, c => { c.save(); c.globalAlpha = her;
+        mhKidBust(c, lerp(1260, 1060, her), 980, 1.25, { yaw: -0.45, open: 0.12, browUp: 0.9, sad: 0.8, smile: 0, lookX: -0.6, lookY: -0.2, hat: 0, hairLag: 0.1 }, MH_LT_GREY, t); c.restore(); }));
     bd2Light(ctx, '#8a7670', [{ x: 0, y: 500, r: 1400, c: '#f0e0c8', k: 0.55 }]);
 }, { post: { grade: 'rgba(70,70,90,0.22)', vig: 0.95 } });
 // ---------------------------------------------------------------- F1 · the unsteady walk (40.0 – 41.818)
