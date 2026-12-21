@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/bd2_look.js"></script><script src="../src/bd5_hands.js"></script><script src="../src/mh_cast.js"></script><script src="../src/mh_body.js"></script><script src="../src/mh_props.js"></script><script src="../src/mh_child.js"></script>
+<script>
+window.ready = Promise.resolve();
+const LT = { x: -0.6, key: '#ffd8a0', amb: '#3a2418', rim: '#fff0c8', rimK: 0.85 };
+window.renderFrame = function (t) {
+  const c = document.getElementById('c').getContext('2d'); c.fillStyle = '#5a4a44'; c.fillRect(0, 0, 1080, 1920);
+  const mode = 'figs';
+  if (mode === 'busts') {
+    const E = [{ yaw: 0, smile: 0.5, blinkSet: 1 }, { yaw: -0.35, smile: 1, open: 0.6, squint: 0.2, cheek: 0.8, blinkSet: 1 }, { yaw: 0.35, smile: 0.9, squint: 1, cheek: 1, blinkSet: 1 }, { yaw: -0.2, smile: 0.2, browUp: 0.8, lookY: -0.6, hat: 0.3, blinkSet: 1 }];
+    E.forEach((e, i) => { c.save(); c.beginPath(); c.rect((i % 2) * 540, Math.floor(i / 2) * 760, 540, 760); c.clip(); mhKidBust(c, 270 + (i % 2) * 540, 330 + Math.floor(i / 2) * 760, 0.95, e, LT, 1.0); c.restore(); });
+    [-0.5, -0.2, 0.2, 0.5].forEach((y, i) => mhKidFigure(c, 140 + i * 265, 1880, 0.36, { yaw: y, ex: { smile: 0.8 } }, LT, 1.0));
+    ttFigure(c, 990, 1880, 0.36 * 1, Object.assign({}, mhHatter(1), { outfit: 'hatter' }), ttIdlePose(1, {}), LT, 1);
+  } else {
+    [-0.6, -0.3, 0, 0.3, 0.6].forEach((y, i) => mhKidFigure(c, 110 + i * 215, 900, 0.62, { yaw: y, skirtV: i === 2 ? 1 : 0, handN: i === 2 ? [-150, 40] : null, handF: i === 2 ? [150, 40] : null, ex: { smile: 0.9, squint: i === 2 ? 1 : 0 } }, LT, 1.0));
+    mhKidFigure(c, 300, 1850, 0.85, { yaw: 0.4, hop: 60, sq: 0, skirtV: -0.8, handN: [-160, -40], handF: [170, -60], footN: [60, 40], footF: [-40, 10], ex: { smile: 1, open: 0.7, cheek: 0.8 } }, LT, 1.0);
+    ttFigure(c, 800, 1850, 0.85, Object.assign({}, mhHatter(1), { outfit: 'hatter' }), ttIdlePose(1, {}), LT, 1);
+  }
+};
+</script></body></html>

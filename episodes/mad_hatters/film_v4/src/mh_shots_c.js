@@ -1,0 +1,212 @@
+// ============================================================================
+// THE MAD HATTERS · the poison inside, and the first symptoms (16.564 – 32.727 s)
+//  C1 16.564 – 18.182 The factory, time-lapse: day after day the light sweeps over him at the bench while the vapour
+//                     rises from the basin; he breathes it in on the beats; the camera rushes into his breath.
+//  C2 18.182 – 20.000 Inside: silver vapour pours down the windpipe into the lungs, which breathe on the half bars.
+//  C3 20.000 – 21.818 The bloodstream: silver particles ride among the red cells; the vessel pulses on the kicks.
+//  C4 21.818 – 23.636 The translucent head: the particles climb the carotid and settle in the brain, which greys;
+//                     misfires flicker on the claps.
+//  C5 23.636 – 25.455 A nerve cell misfires: signals stutter down the axon and the muscle trembles.
+//  D1 25.455 – 27.273 ECU: he tries to thread a needle; his hands shake and the thread misses the eye, twice.
+//  D2 27.273 – 29.091 By the window, the seasons pass: the shears slip and fall (28.18); he stares at his hand.
+//  D3 29.091 – 30.000 Night: the wall clock ticks (pendulum on the beats).
+//  D4 30.000 – 30.909 His face on the pillow, eyes open in the moonlight; a lid twitch.
+//  D5 30.909 – 32.727 Memory: his fingers at his temple, his daughter's face drifts by and dissolves; on the stop
+//                     (32.27) he is utterly still, only the watch ticks.
+// ============================================================================
+'use strict';
+const MH_LT_FAC = { x: -0.55, key: '#ffd8a0', amb: '#3a2a24', rim: '#ffe0b0', rimK: 0.75, k: 1 };
+const MH_LT_MOON = { x: 0.6, key: '#a9bcff', amb: '#0b1230', rim: '#c8d4ff', rimK: 0.9, k: 1 };
+const mhPulse = (k, t, a, b, tau = 0.18) => MH_EV(k).filter(e => e > a - 0.5 && e < b).reduce((s, e) => s + (t >= e ? Math.exp(-(t - e) / tau) * (1 - Math.exp(-(t - e) / 0.02)) : 0), 0);
+// ---------------------------------------------------------------- C1 · day after day (16.564 – 18.182)
+shot(MH_B(10) + 0.2, MH_B(11), (ctx, lt, t) => {
+    const T0 = MH_B(10) + 0.2, u = clamp((t - T0) / (MH_B(11) - T0)), day = (t - T0) / 0.8;          // two "days" pass
+    const sun = 0.5 - 0.5 * Math.cos(TAU * day), rush = easeIn(span(t, 17.86, 18.18), 3);
+    const cam = { x: -60 * rush, y: 60 * rush, z: 1.0 + 0.08 * u + 2.2 * rush, r: 0 };
+    soft(ctx, 'c1bg', 7, c => mhFactory(c, t, { x: -100 + 120 * u, y: 250, z: 1.35, r: 0 }, {}));
+    ctx.save(); ctx.fillStyle = `rgba(10,14,30,${0.55 * (1 - sun)})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+    const inh = mhPulse('beat', t, T0, 18.2, 0.3);
+    const Lt = Object.assign({}, MH_LT_FAC, { x: lerp(-0.8, 0.6, (day % 1)), key: sun > 0.4 ? '#ffd8a0' : '#c8b0ff' });
+    layer(ctx, cam, 1, () => {
+        mhBasin(ctx, 250, 1560, 0.9, t, { vapour: 0.9 });
+        const ex = Object.assign({}, TT_EX.work, { yaw: -0.28, pitch: 0.24, lookY: 0.7, lookX: -0.3, breath: 0.45 * inh, flare: 0.55 * inh, jaw: 0.05 + 0.05 * inh, squint: 0.25 + 0.2 * inh, sweat: 0.3 + 0.3 * u });
+        ttFace(ctx, 600, 760, 1.32, MH_H1, ex, Lt, t);
+        mhVapour(ctx, 320, 1500, t, 0.7, 420, 900, 21, 80);
+        // the vapour drawn into his nose on each breath
+        for (let k = 0; k < 46; k++) { const r = rngFrom(900 + k), ph = (t * (0.45 + r() * 0.25) + r()) % 1, sx = 220 + r() * 220, sy = 1420 - r() * 100, ex2 = 520, ey2 = 820;
+            const px = lerp(sx, ex2, easeIn(ph, 1.8)) + Math.sin(ph * 8 + k) * 40 * (1 - ph), py = lerp(sy, ey2, ph); mhHgDot(ctx, px, py, 2 + r() * 2.5, 0.75 * Math.sin(ph * Math.PI)); }
+    });
+    bd2Light(ctx, '#5a4440', [{ x: lerp(-100, 1100, day % 1), y: 400, r: 1500, c: sun > 0.4 ? '#ffe0b0' : '#b8c4ff', k: 0.35 + 0.45 * sun }, { x: 280, y: 1500, r: 700, c: '#ff9a40', k: 0.3 }]);
+    if (rush > 0) flash(ctx, 0.9 * rush * rush, '225,232,245');
+}, { post: { grade: 'rgba(110,70,30,0.2)', vig: 0.95 } });
+// ---------------------------------------------------------------- C2 · into the lungs (18.182 – 20.0)
+shot(MH_B(11), MH_B(12), (ctx, lt, t) => {
+    const b = 0.5 + 0.45 * Math.sin(TAU * (t - MH_B(11)) / (MH_BAR / 2) - Math.PI / 2), into = easeIn(span(t, 19.55, 20.0), 2.5);
+    const cam = { x: 160 * into, y: 120 + 260 * into - 120 * easeOut(clamp(lt / 0.6), 2), z: 1.12 - 0.12 * easeOut(clamp(lt / 0.5), 3) + 1.6 * into, r: 0 };
+    ttChestM(ctx, t, cam, { breath: b });
+    layer(ctx, cam, 1, () => {
+        // breathed in on each inhale: down the windpipe, then into the branches of both lungs
+        for (let k = 0; k < 90; k++) { const r = rngFrom(300 + k), sd = r() < 0.5 ? -1 : 1, tx = 540 + sd * (110 + r() * 220), ty = 620 + r() * 560, ph = (t * (0.5 + r() * 0.2) + r()) % 1;
+            const p = ph < 0.45 ? [540 + Math.sin(ph * 20 + k) * 10, lerp(-60, 470, ph / 0.45)] : [lerp(540, tx, easeOut((ph - 0.45) / 0.55, 2)), lerp(470, ty, (ph - 0.45) / 0.55)];
+            mhHgDot(ctx, p[0], p[1], 3 + r() * 3, 0.85 * Math.min(1, ph * 6, (1 - ph) * 6)); }
+        // what stays behind: grey specks building up in the lungs
+        const n = Math.floor(10 + 70 * clamp(lt / 1.6)); for (let k = 0; k < n; k++) { const r = rngFrom(700 + k), sd = r() < 0.5 ? -1 : 1; mhHgDot(ctx, 540 + sd * (100 + r() * 240), 640 + r() * 560, 2 + r() * 2, 0.5); }
+    });
+    if (lt < 0.25) flash(ctx, 0.8 * (1 - lt / 0.25), '225,232,245');
+}, { post: { grade: 'rgba(30,40,70,0.18)', vig: 1.0 } });
+// ---------------------------------------------------------------- C3 · the bloodstream (20.0 – 21.818)
+shot(MH_B(12), MH_B(13), (ctx, lt, t) => {
+    const kick = mhPulse('kick', t, 20, 21.9, 0.12), cam = { x: 0, y: -40 * clamp(lt / 1.8), z: 1.15 + 0.04 * kick - 0.08 * clamp(lt / 1.8), r: 0.01 * Math.sin(t) };
+    ttMicroM(ctx, t, cam, { u: 0.5 + 0.3 * clamp(lt / 1.8) });
+    layer(ctx, cam, 1, () => {
+        // silver particles carried along with the red cells, surging on each heartbeat
+        for (let k = 0; k < 60; k++) { const r = rngFrom(1300 + k), lane = r(), sp = 0.55 + r() * 0.3, ph = (t * sp + r() + kick * 0.02) % 1;
+            const x = lerp(190, 420, lane) + Math.sin(ph * 6 + k) * 14, y = lerp(-80, 2000, ph); mhHgDot(ctx, x, y, 3 + r() * 4, 0.9); }
+    });
+    if (lt < 0.2) flash(ctx, 0.5 * (1 - lt / 0.2), '255,200,200');
+}, { post: { grade: 'rgba(80,20,30,0.16)', vig: 1.0 } });
+// ---------------------------------------------------------------- C4 · into the brain (21.818 – 23.636)
+shot(MH_B(13), MH_B(14), (ctx, lt, t) => {
+    const u = clamp(lt / 1.818), push = easeInOut(span(t, 22.9, 23.636), 2), kick = mhPulse('kick', t, 21.8, 23.7, 0.14), clap = mhPulse('clap', t, 21.8, 23.7, 0.12);
+    const cam = { x: -30 * push, y: -200 * push, z: 1.0 + 0.06 * u + 0.75 * push, r: 0 };
+    layer(ctx, cam, 0.4, () => { ctx.fillStyle = lg(ctx, 0, -400, 0, 2300, [[0, '#0a0e22'], [0.5, '#141a36'], [1, '#08091a']]); ctx.fillRect(-800, -800, 2700, 3600); ttMedSpecks(ctx, t, 60, '#8aa0ff', 0.25, 4); });
+    layer(ctx, cam, 1, () => {
+        const X = 560, Y = 860, S = 1.55, hp = (x, y) => [X + x * S, Y + y * S];
+        mhXrayHead(ctx, X, Y, S, t, { tox: 0.15 + 0.65 * u, fire: clamp(clap) * u, pulse: kick });
+        // up the carotid (a cubic from the neck to the brain base), then out through the brain
+        for (let k = 0; k < 50; k++) { const r = rngFrom(1700 + k), ph = (t * (0.5 + r() * 0.25) + r()) % 1, q = ph / 0.6;
+            let p; if (ph < 0.6) { const a = [40, 660], b = [50, 420], c = [20, 250], d = [-30, 60], m = 1 - q;
+                p = [m * m * m * a[0] + 3 * m * m * q * b[0] + 3 * m * q * q * c[0] + q * q * q * d[0], m * m * m * a[1] + 3 * m * m * q * b[1] + 3 * m * q * q * c[1] + q * q * q * d[1]]; }
+            else { const ang = r() * TAU, dd = Math.sqrt(r()) * easeOut((ph - 0.6) / 0.4, 2); p = [-30 + Math.cos(ang) * 180 * dd, 60 + (-190 + Math.sin(ang) * 130) * dd]; }
+            const w = hp(p[0], p[1]); mhHgDot(ctx, w[0], w[1], 3 + r() * 3, 0.9 * Math.min(1, ph * 8, (1 - ph) * 5)); }
+    });
+}, { post: { grade: 'rgba(20,30,70,0.2)', vig: 1.0 } });
+// ---------------------------------------------------------------- C5 · the nerves misfire (23.636 – 25.455)
+shot(MH_B(14), MH_B(15), (ctx, lt, t) => {
+    const u = clamp(lt / 1.818), clap = mhPulse('clap', t, 23.6, 25.5, 0.1), down = easeIn(span(t, 25.0, 25.455), 2);
+    const sk = shake(t, 3 + 5 * u, 31), cam = { x: 40 * down + sk.x * u, y: 260 * down + sk.y * u, z: 1.05 + 0.08 * u + 0.5 * down, r: 0 };
+    ttNerveM(ctx, t, cam, { u: lerp(0.35, 1, u), mode: u > 0.75 ? 'runaway' : undefined });
+    layer(ctx, cam, 1, () => {
+        // quicksilver lodged on the cell body and along the axon
+        const r = rngFrom(51); for (let k = 0; k < 34; k++) { const a = r() * TAU, d = 60 + r() * 70; mhHgDot(ctx, 520 + Math.cos(a) * d * 1.2, 760 + Math.sin(a) * d * 0.9, 4 + r() * 4, 0.85 * clamp(u * 2 - r())); }
+        for (let k = 0; k < 10; k++) { const q = (k + 0.5) / 10; mhHgDot(ctx, lerp(560, 900, q) + Math.sin(k) * 8, lerp(900, 1620, q), 4, 0.8 * clamp(u * 2 - q)); }
+        // misfires: a burst at the cell body on each clap
+        if (clap > 0.02) { glow(ctx, 520, 760, 260 * clap, '#ff8a60', 0.7 * clap); const r2 = rngFrom(Math.floor(t * 20)); ctx.strokeStyle = `rgba(255,170,120,${0.8 * clamp(clap)})`; ctx.lineWidth = 4;
+            for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(520, 760); let x = 520, y = 760; for (let q = 0; q < 4; q++) { x += (r2() - 0.5) * 140; y += (r2() - 0.5) * 140; ctx.lineTo(x, y); } ctx.stroke(); } }
+    });
+}, { post: { grade: 'rgba(20,30,70,0.2)', vig: 1.0 } });
+// ---------------------------------------------------------------- D1 · threading the needle (25.455 – 27.273)
+shot(MH_B(15), MH_B(16), (ctx, lt, t) => {
+    const S = MH_SKIN.hatter, cam = { x: 0, y: 0, z: 1.0 + 0.06 * clamp(lt / 1.8), r: 0 };
+    soft(ctx, 'd1bg', 8, c => mhDayShop(c, t, { x: 100, y: 200, z: 1.5, r: 0 }, {}));
+    // attempts: approach, miss, pull back; then he gives up and lowers the hands (after the clap at 26.82)
+    const att = (a, b, c) => t < a ? 0 : t < b ? easeInOut((t - a) / (b - a), 2) : t < c ? 1 - easeInOut((t - b) / (c - b), 2) * 0.8 : 0.2;
+    const k1 = att(25.5, 25.98, 26.3), k2 = t < 26.3 ? 0 : att(26.32, 26.76, 27.0), reach = t < 26.3 ? k1 : k2, giveUp = easeInOut(span(t, 26.95, 27.27), 2);
+    const trR = mhTremor(t, 0.55, reach, 3), trL = mhTremor(t, 0.45, reach * 0.8, 7), clap = mhPulse('clap', t, 25.4, 27.3, 0.08);
+    // the needle hand (left, fingers up), the needle's eye at the top
+    const L = Object.assign({ x: 330 + trL.wristY * 2, y: 1250 + trL.wristY * 3 + 120 * giveUp, ang: -1.35 + trL.wrist, s: 2.1, flip: false, skin: S }, MH_PINCH);
+    const tl = mhHandTips(L), eye = [tl.pinch[0] + 6, tl.pinch[1] - 250];
+    // the thread hand (right) aims the stiff thread end at the eye; it lands beside it
+    const miss = t < 26.3 ? [26, -34] : [-40, 30], tgt = [eye[0] + 70 + miss[0] * reach, eye[1] + 2 + miss[1] * reach];
+    const far = [tgt[0] + 260, tgt[1] + 160], P = [lerp(far[0], tgt[0], reach) + trR.wristY * 4 + 12 * clap, lerp(far[1], tgt[1], reach) + trR.wristY * 3 + 200 * giveUp];
+    const R0 = Object.assign({ x: 0, y: 0, ang: Math.PI + 0.3 + trR.wrist * 1.5, s: 2.1, flip: true, skin: S }, MH_PINCH), p0 = mhHandTips(R0).pinch;
+    const R = Object.assign({}, R0, { x: P[0] - p0[0], y: P[1] - p0[1] });
+    layer(ctx, cam, 1, () => {
+        MH_ARM(ctx, L.x, L.y, L.ang, 380, S); MH_ARM(ctx, R.x, R.y, R.ang, 380, S);
+        b5Hand(ctx, Object.assign({}, L, { only: 'body' }));
+        // the needle: steel, a long eye near the top, a glint
+        ctx.save(); ctx.translate(tl.pinch[0], tl.pinch[1]); ctx.rotate(L.ang + 1.35 - 0.02); ctx.fillStyle = lg(ctx, -5, 0, 5, 0, [[0, '#606068'], [0.5, '#f0f0f8'], [1, '#70707a']]);
+        ctx.beginPath(); ctx.moveTo(-5, 60); ctx.lineTo(-5, -250); ctx.quadraticCurveTo(0, -262, 5, -250); ctx.lineTo(5, 60); ctx.lineTo(0, 90); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#3a3028'; ellipse(ctx, 0, -228, 1.8, 14); ctx.fill(); ctx.restore();
+        b5Hand(ctx, Object.assign({}, L, { only: 'thumb' }));
+        // the thread: a stiff licked end beyond the fingers, the rest hanging down out of frame
+        const tp = mhHandTips(R).pinch, dx = Math.cos(R.ang), dy = Math.sin(R.ang), tip = [tp[0] + dx * 70, tp[1] + dy * 70];
+        ctx.strokeStyle = '#c8202c'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(tp[0], tp[1]); ctx.lineTo(tip[0], tip[1]); ctx.stroke();
+        ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(tp[0], tp[1]); ctx.bezierCurveTo(tp[0] + 60, tp[1] + 200, tp[0] - 40 + 20 * Math.sin(t * 3), tp[1] + 500, tp[0] + 30, tp[1] + 900); ctx.stroke();
+        b5Hand(ctx, R);
+    });
+    bd2Light(ctx, '#b08868', [{ x: 900, y: 300, r: 1500, c: '#fff0d0', k: 0.75 }]);
+}, { post: { grade: 'rgba(120,80,40,0.18)', vig: 0.85 } });
+// ---------------------------------------------------------------- D2 · the seasons pass; the shears fall (27.273 – 29.091)
+shot(MH_B(16), MH_B(17), (ctx, lt, t) => {
+    const S = MH_SKIN.hatter, u = clamp(lt / 1.818), slip = 28.18, fall = clamp((t - slip) / 0.3), look = easeInOut(span(t, 28.35, 28.75), 2);
+    const cam = { x: 20 * u, y: -20 * u, z: 1.02 + 0.06 * u + 0.05 * look, r: 0 };
+    const tw = mhLidTwitch(t, 0.4, [27.73, 28.64], 1), tr = mhTremor(t, 0.6, 0.4 + 0.6 * look, 11);
+    layer(ctx, cam, 0.85, () => {
+        ctx.fillStyle = lg(ctx, 0, 0, 0, 1920, [[0, '#4a3020'], [1, '#2a180c']]); ctx.fillRect(-300, -300, 1700, 2600); mhPanel(ctx, -300, 1000, 1700, 600, undefined, 4);
+        mhSeasonWindow(ctx, 540, 180, 480, 720, lerp(0.15, 0.98, u), t);
+        mhHatShelf(ctx, -60, 560, 520, 0.8, 9, -0.5);
+    });
+    layer(ctx, cam, 1, () => {
+        const ex = Object.assign({}, TT_EX.focus, { yaw: 0.24 - 0.18 * look, pitch: 0.28 - 0.18 * look, lookY: lerp(0.7, 0.35, look), lookX: lerp(0.5, 0.15, look), browIn: 0.35 + 0.5 * look, browUp: 0.4 * look, open: 1 + 0.15 * look, press: 0.3,
+            openR: 1 - 0.85 * tw, squint: 0.15, sweat: 0.2 });
+        ttFace(ctx, 380, 820, 1.22, MH_H2, ex, Object.assign({}, MH_LT_DAY, { x: 0.6 }), t);
+        // the bench in front
+        ctx.fillStyle = lg(ctx, 0, 1420, 0, 1920, [[0, '#8a5a32'], [0.08, '#5a3820'], [1, '#22140a']]); ctx.fillRect(-200, 1420, 1500, 600); ttGrime(ctx, -200, 1420, 1500, 500, 0.3, 6);
+        ctx.save(); ctx.translate(180, 1500); mhHatSide(ctx, 'bowler', 1.4, '#4a3a30', 0.6); ctx.restore();
+        // his right hand: working the shears at the bench, the shears slip out, the hand comes up and he looks at it
+        const lift = easeInOut(span(t, 28.3, 28.8), 2), hx = lerp(700, 770, lift) + tr.wristY * (1 + 2 * lift), hy = lerp(1500, 1250, lift) + tr.wristY * 2, cut = t < slip ? Math.sin(t * 14) * 0.08 : 0;
+        const ang = lerp(-0.35, -1.75, lift) + tr.wrist * 2;
+        MH_ARM(ctx, hx, hy, ang, 360, S, 900);
+        if (t < slip + 0.35) { const sx = hx + 150 + 300 * fall * fall * 0.2, sy = hy + 30 + 700 * fall * fall, rot = 0.2 + 2.5 * fall;
+            if (fall < 1) mhShears(ctx, sx, sy, 1.0, rot, 0.2 + cut); }
+        b5Hand(ctx, { x: hx, y: hy, ang, s: 1.5, flip: true, skin: S, curl: (t < slip ? [1.2, 1.3, 1.3, 1.2] : [0.5, 0.45, 0.4, 0.35]).map((c, i) => c + tr.fingers[i] * 2), tcurl: t < slip ? 0.6 : 0.2, tang: t < slip ? -0.2 : 0.5, spread: t < slip ? 0 : 0.15 });
+    });
+    bd2Light(ctx, '#8a6a54', [{ x: 800, y: 500, r: 1400, c: '#fff0d8', k: 0.6 }, { x: 200, y: 1600, r: 700, c: '#ffd8a0', k: 0.2 }]);
+}, { post: { grade: 'rgba(90,70,50,0.18)', vig: 0.9 } });
+// ---------------------------------------------------------------- D3 · the clock at night (29.091 – 30.0)
+shot(MH_B(17), MH_B(17) + MH_BAR / 2, (ctx, lt, t) => {
+    const cam = { x: 0, y: 0, z: 1.08 + 0.05 * lt, r: 0 };
+    soft(ctx, 'd3bg', 6, c => ttRoomW(c, t, { x: 200, y: 0, z: 1.2, r: 0 }, { candle: 0 }));
+    ctx.save(); ctx.fillStyle = 'rgba(8,12,34,0.3)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    layer(ctx, cam, 1, () => {
+        mhWallClock(ctx, 540, 640, 1.5, t, { hours: 3, mins: 7 + Math.floor((t - 29) / BM.beat) * 0 });
+        // a band of moonlight across the clock
+        ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 200, 200, 900, 1300, [[0, 'rgba(169,188,255,0)'], [0.5, 'rgba(169,188,255,0.25)'], [1, 'rgba(169,188,255,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
+    });
+    bd2Light(ctx, '#1a2240', [{ x: 760, y: 420, r: 1100, c: '#c8d4ff', k: 0.8 }, { x: 540, y: 640, r: 420, c: '#fff0d0', k: 0.25 }]);
+}, { post: { grade: 'rgba(20,30,80,0.2)', vig: 1.0 } });
+// ---------------------------------------------------------------- D4 · awake (30.0 – 30.909)
+shot(MH_B(17) + MH_BAR / 2, MH_B(18), (ctx, lt, t) => {
+    const cam = { x: 0, y: 0, z: 1.05 + 0.04 * lt, r: 0 }, tw = mhLidTwitch(t, 0.5, [30.45], -1), toward = easeInOut(span(t, 30.3, 30.7), 2);
+    layer(ctx, cam, 1, () => {
+        // the pillow and the sheet, seen from above
+        ctx.fillStyle = '#10142a'; ctx.fillRect(-100, -100, 1300, 2200);
+        ctx.fillStyle = '#2a2018'; ctx.fillRect(-100, 150, 1300, 90); ctx.fillStyle = rg(ctx, 480, 700, 40, 700, [[0, '#c8cee0'], [0.6, '#8a92ae'], [1, '#3a405a']]); ctx.beginPath(); ctx.roundRect(-40, 300, 1120, 860, 180); ctx.fill();
+        ctx.strokeStyle = 'rgba(60,70,100,0.4)'; ctx.lineWidth = 3; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(100 + k * 30, 420 + k * 60); ctx.quadraticCurveTo(300, 500 + k * 70, 420 + k * 20, 520 + k * 70); ctx.stroke(); }
+        const ex = Object.assign({}, TT_EX.tired, { yaw: 0.05 - 0.25 * toward, roll: -0.12, lookX: lerp(0, 0.6, toward), lookY: -0.2, open: 1.05, wide: 0.15, browIn: 0.5, browUp: 0.3, openL: 1.05 - 0.9 * tw, breath: 0.2 * Math.sin(t * 2.2) });
+        ttFace(ctx, 520, 760, 1.25, MH_H2, ex, Object.assign({}, MH_LT_MOON, { key: '#dfe6ff', amb: '#2a3050' }), t, { bust: false });
+        // the quilt up to his chin
+        ctx.fillStyle = lg(ctx, 0, 1080, 0, 1920, [[0, '#5a4a6a'], [1, '#2a2238']]); ctx.beginPath(); ctx.moveTo(-100, 1080); ctx.bezierCurveTo(200, 1010, 760, 1040, 1200, 1100); ctx.lineTo(1200, 2100); ctx.lineTo(-100, 2100); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(200,190,230,0.25)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-100, 1086); ctx.bezierCurveTo(200, 1016, 760, 1046, 1200, 1106); ctx.stroke();
+        // his hand on the quilt, fingers twitching
+        // his hand gripping the quilt's edge below his chin, the fingers twitching; the wrist disappears under the quilt
+        const tr = mhTremor(t, 0.5, 0.2, 5); b5Hand(ctx, { x: 780, y: 1215, ang: -1.5 + tr.wrist, s: 1.1, flip: false, skin: MH_SKIN.hatter, curl: [1.45, 1.5, 1.5, 1.45].map((c, i) => c + tr.fingers[i] * 2), tcurl: 0.6, tang: 0.2, spread: 0.02 });
+        ctx.fillStyle = lg(ctx, 0, 1150, 0, 1300, [[0, '#4e4060'], [1, '#3a2e4c']]); ctx.beginPath(); ctx.moveTo(650, 1320); ctx.bezierCurveTo(680, 1150, 870, 1140, 910, 1320); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(200,190,230,0.2)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(652, 1316); ctx.bezierCurveTo(682, 1152, 868, 1142, 908, 1316); ctx.stroke();
+    });
+    // a band of moonlight across his eyes
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 0, 560, 0, 900, [[0, 'rgba(169,188,255,0)'], [0.5, 'rgba(169,188,255,0.22)'], [1, 'rgba(169,188,255,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
+    bd2Light(ctx, '#1a2240', [{ x: 640, y: 640, r: 1000, c: '#c8d4ff', k: 0.85 }]);
+}, { post: { grade: 'rgba(20,30,80,0.2)', vig: 1.0 } });
+// ---------------------------------------------------------------- D5 · the memory fades (30.909 – 32.727)
+shot(MH_B(18), MH_B(19), (ctx, lt, t) => {
+    const fz0 = BM.freezes[2].t0, still = t >= fz0, tv = still ? fz0 : t, S = MH_SKIN.hatter;
+    const u = clamp((tv - 30.909) / 1.36), cam = { x: 0, y: 0, z: 1.0 + 0.07 * u + (still ? 0.03 * easeOut(clamp((t - fz0) / 0.45), 2) : 0), r: 0 };
+    soft(ctx, 'd5bg', Math.round(6 + 6 * u), c => mhDayShop(c, tv, { x: -120, y: 100, z: 1.35, r: 0 }, {}));
+    ctx.save(); ctx.fillStyle = `rgba(230,225,215,${0.18 * u})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+    const search = Math.sin((tv - 30.9) * 3.2), touch = easeInOut(span(tv, 30.95, 31.4), 2), tr = mhTremor(tv, 0.6, 0.5, 9);
+    layer(ctx, cam, 1, () => {
+        // his daughter's face, a memory beside him, smiling; it blurs and fades away
+        const ga = 0.45 * smooth(span(tv, 31.0, 31.35)) * (1 - smooth(span(tv, 31.7, 32.25)));
+        if (ga > 0.01) soft(ctx, 'd5ghost', Math.round(3 + 8 * smooth(span(tv, 31.5, 32.2))), c => { c.save(); c.globalAlpha = ga; glow(c, 820, 520, 380, '#ffe0b0', 0.5); mhKidHead(c, 820, 560, 0.85, { yaw: -0.3, smile: 0.9, squint: 0.3, cheek: 0.8, hat: 1, hairLag: 0.2 * Math.sin(tv * 2) }, MH_LT_WARM, tv); c.restore(); });
+        const ex = Object.assign({}, TT_EX.tired, { yaw: 0.1 + 0.22 * search, lookX: 0.5 * search + (still ? 0 : 0), lookY: -0.1, browIn: 0.75, browUp: 0.55, open: 1.0, press: 0.2, frown: 0.25, still: still });
+        ttFace(ctx, 420, 820, 1.25, MH_H2, ex, Object.assign({}, MH_LT_DAY, { x: -0.6 }), tv, { still });
+        // the fingertips pressed to his temple, as if to hold the thought
+        const hx = lerp(80, 128, touch) + tr.wristY, hy = lerp(1600, 960, touch) + tr.wristY * 0.6, ang = lerp(-1.1, -1.22, touch) + tr.wrist;
+        MH_ARM(ctx, hx, hy, ang, 360, S, 900);
+        b5Hand(ctx, { x: hx, y: hy, ang, s: 1.35, flip: false, skin: S, curl: [0.55, 0.4, 0.25, 0.18].map((c, i) => c + tr.fingers[i] * 1.5), tcurl: 0.35, tang: 0.35, spread: 0.02 });
+    });
+    bd2Light(ctx, '#a08070', [{ x: 0, y: 500, r: 1500, c: '#fff0d8', k: 0.6 }]);
+    if (still) { const q = (t - fz0) / (BM.freezes[2].t1 - fz0); ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = `rgba(128,128,128,${0.35 * Math.sin(q * Math.PI)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+}, { post: { grade: 'rgba(100,90,80,0.2)', vig: 0.9 } });
