@@ -32,47 +32,130 @@ function mhSpoonHand(ctx, t, k, o = {}) {
     b5Hand(ctx, Object.assign({}, H, { only: 'thumb' }));
     return { H, bowl, tr };
 }
+// ---------------------------------------------------------------- the meal: shared layout for G1 and G4
+// Him left (face 300,800), her right (face 820,820), the table edge at 1430, the bowl in front of him. His arm is one
+// IK limb from his shoulder (elbow on the table), in his shirt sleeve, a fist round the spoon (an old man's power grip).
+const MH_MEAL = { off: 262, sh: [470, 1185], bowl: [690, 1462], mouth: [334, 966], her: [700, 1200], shirt: '#e4dccb', dress: '#4e6a4a', cuff: '#f2ead8' };
+// his hand state at lift u (0: in the bowl, 1: at his mouth); tremor added by the caller
+// the wrist is placed so that the spoon's bowl sits in the soup (u = 0) and at his lips (u = 1)
+const MH_MEAL_POSE = [{ ang: 0.12, sdir: 1.66 }, { ang: -1.42, sdir: Math.PI + 0.32 }];
+function mhMealWrist(k) { const P = MH_MEAL_POSE[k], M = MH_MEAL, tr0 = { wrist: 0, wristY: 0, fingers: [0, 0, 0, 0, 0] };
+    const g = mhMealGeo({ W: [0, 0], ang: P.ang, sdir: P.sdir, tr: tr0 }), tgt = k ? M.mouth : [M.bowl[0] - 20, M.bowl[1] - 4];
+    return [tgt[0] - g.bw[0], tgt[1] - g.bw[1]]; }
+function mhMealHand(u, tr, extra = {}) {
+    const A = mhMealWrist(0), B = mhMealWrist(1), arc = Math.sin(Math.PI * u) * 40;   // the hand swings out a little on the way up
+    const W = [lerp(A[0], B[0], u) + arc + tr.wristY * 6 + (extra.dx || 0), lerp(A[1], B[1], u) + tr.wristY * 4 + (extra.dy || 0)];
+    const ang = lerp(MH_MEAL_POSE[0].ang, MH_MEAL_POSE[1].ang, u) + tr.wrist * 3 + (extra.da || 0), sdir = lerp(MH_MEAL_POSE[0].sdir, MH_MEAL_POSE[1].sdir, u) + tr.wrist * 4 + (extra.sa || 0);
+    return { W, ang, sdir };
+}
+function mhMealGeo(st) {
+    const H = { x: st.W[0], y: st.W[1], ang: st.ang, s: 1.18, flip: true, skin: MH_SKIN.hatterOld, curl: [1.25, 1.35, 1.4, 1.3].map((c, i) => c - (st.open || 0) * (0.55 + 0.1 * i) + st.tr.fingers[i] * 1.6), tcurl: 0.62 - 0.3 * (st.open || 0), tang: -0.1, spread: 0.02 };
+    const p = mhHandTips(H).pinch, bw = [p[0] + Math.cos(st.sdir) * 168, p[1] + Math.sin(st.sdir) * 168];
+    return { H, p, bw, rot: st.sdir };   // mhSpoon's handle runs to -x from the bowl, so rot = the bowl's direction
+}
+function mhMealArm(ctx, st, Lt, spoon) {
+    const g = mhMealGeo(st), M = MH_MEAL, j1 = ttIk2(M.sh[0], M.sh[1], st.W[0], st.W[1], 250, 232, 1), j2 = ttIk2(M.sh[0], M.sh[1], st.W[0], st.W[1], 250, 232, -1);
+    const el = mhLimb(ctx, M.sh, st.W, 250, 232, j1[1] + 0.6 * j1[0] > j2[1] + 0.6 * j2[0] ? 1 : -1, 50, 44, 36, M.shirt, Lt);   // the elbow down and out to the side, on the table
+    const ca = Math.atan2(st.W[1] - el[1], st.W[0] - el[0]);
+    // shirt-sleeve creases gathered at the elbow, the cuff button
+    ctx.strokeStyle = col(shade(M.shirt, 0.45), 0.5); ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    for (let k = 0; k < 4; k++) { const f = 0.12 + k * 0.1, px = lerp(el[0], st.W[0], f), py = lerp(el[1], st.W[1], f), n = ca + Math.PI / 2, L = 26 - k * 3;
+        ctx.beginPath(); ctx.moveTo(px - Math.cos(n) * L, py - Math.sin(n) * L); ctx.quadraticCurveTo(px + Math.cos(ca) * 10, py + Math.sin(ca) * 10, px + Math.cos(n) * L * 0.7, py + Math.sin(n) * L * 0.7); ctx.stroke(); }
+    ctx.fillStyle = shade(M.shirt, 0.15); ellipse(ctx, st.W[0] - Math.cos(ca) * 14, st.W[1] - Math.sin(ca) * 14, 18, 40, ca); ctx.fill();   // the cuff
+    b5Hand(ctx, Object.assign({}, g.H, { only: 'body' }));
+    if (spoon) mhSpoon(ctx, g.bw[0], g.bw[1], 0.95, g.rot, spoon.soup);
+    b5Hand(ctx, Object.assign({}, g.H, { only: 'thumb' }));
+    return { g, el };
+}
+function mhMealTable(ctx, t, o = {}) {
+    ctx.fillStyle = lg(ctx, 0, 1430, 0, 2300, [[0, '#e8dcc0'], [0.08, '#c8b890'], [1, '#5a4a30']]); ctx.fillRect(-200, 1430, 1500, 900);
+    ctx.strokeStyle = 'rgba(120,100,70,0.25)'; ctx.lineWidth = 2; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(-200, 1470 + k * 62 + k * k * 4); ctx.lineTo(1300, 1470 + k * 62 + k * k * 4); ctx.stroke(); }   // the cloth's weave folds
+    // a candle stick and a plate of bread on her side: the lived-in table
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ellipse(ctx, 960, 1520, 120, 22); ctx.fill(); ctx.fillStyle = '#efe6d2'; ellipse(ctx, 960, 1508, 118, 26); ctx.fill();
+    ctx.fillStyle = '#c8904a'; ellipse(ctx, 935, 1490, 52, 22); ctx.fill(); ctx.fillStyle = '#e0b070'; ellipse(ctx, 995, 1494, 40, 18); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ellipse(ctx, 200, 1590, 150, 26); ctx.fill(); ctx.fillStyle = lg(ctx, 70, 0, 330, 0, [[0, '#a89880'], [0.4, '#efe8d8'], [1, '#8a8270']]); ellipse(ctx, 200, 1576, 150, 34); ctx.fill();   // his side plate, a crust
+    ctx.fillStyle = '#b8803e'; ellipse(ctx, 180, 1564, 60, 20); ctx.fill(); ctx.fillStyle = 'rgba(255,240,210,0.3)'; ellipse(ctx, 165, 1556, 30, 6); ctx.fill();
+    // the near edge of the table: a lace runner, a water glass catching the lamp, a folded napkin
+    ctx.fillStyle = 'rgba(250,244,230,0.55)'; ctx.fillRect(-200, 1880, 1500, 120); ctx.strokeStyle = 'rgba(160,140,110,0.5)'; ctx.lineWidth = 2;
+    for (let k = 0; k < 30; k++) { ctx.beginPath(); ctx.arc(-200 + k * 52, 1880, 26, 0, Math.PI); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(0,0,0,0.22)'; ellipse(ctx, 830, 1800, 80, 16); ctx.fill();
+    ctx.fillStyle = lg(ctx, 770, 0, 890, 0, [[0, 'rgba(200,210,220,0.35)'], [0.3, 'rgba(255,255,255,0.55)'], [0.6, 'rgba(180,190,200,0.25)'], [1, 'rgba(120,130,140,0.4)']]);
+    ctx.beginPath(); ctx.moveTo(770, 1620); ctx.lineTo(890, 1620); ctx.lineTo(875, 1800); ctx.lineTo(785, 1800); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.stroke();
+    ctx.fillStyle = 'rgba(190,210,220,0.3)'; ctx.fillRect(782, 1690, 96, 105); ctx.fillStyle = 'rgba(255,230,190,0.8)'; ctx.fillRect(790, 1630, 8, 150);
+    ctx.fillStyle = lg(ctx, 0, 1720, 0, 1860, [[0, '#f4ecdc'], [1, '#cfc4ae']]); ctx.beginPath(); ctx.moveTo(60, 1730); ctx.lineTo(330, 1712); ctx.lineTo(352, 1850); ctx.lineTo(40, 1862); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(120,100,80,0.4)'; ctx.beginPath(); ctx.moveTo(52, 1790); ctx.lineTo(342, 1778); ctx.stroke();
+    mhBowl(ctx, MH_MEAL.bowl[0], MH_MEAL.bowl[1], 1.0, t, o);
+}
+// his old face, her grown face (the shared look of the scene)
+function mhMealFaces(ctx, t, exH, exD, o = {}) {
+    ttFace(ctx, 820 + (o.daX || 0), 820 + (o.daY || 0), 1.05, MH_DA, Object.assign({}, TT_EX.tender, { yaw: -0.38, smile: 0, cheek: 0, squint: 0, blink: 0 }, exD), MH_LT_EVE, t + 3.1);
+    ttFace(ctx, 300, 800, 1.12, MH_H4, Object.assign({}, TT_EX.tired, { yaw: 0.32, smile: 0 }, exH), MH_LT_EVE, t);
+}
+// her arm: an IK limb from her shoulder to the wrist W, the hand at ang
+function mhMealHerArm(ctx, W, ang, curl, Lt, o = {}) {
+    const M = MH_MEAL, el = mhLimb(ctx, M.her, W, 230, 215, 'low', 44, 38, 30, M.dress, Lt);
+    const ca = Math.atan2(W[1] - el[1], W[0] - el[0]); ctx.fillStyle = M.cuff; ellipse(ctx, W[0] - Math.cos(ca) * 12, W[1] - Math.sin(ca) * 12, 14, 34, ca); ctx.fill();
+    b5Hand(ctx, { x: W[0], y: W[1], ang, s: 1.0, flip: o.flip ?? false, skin: MH_SKIN.girl, curl, tcurl: o.tcurl ?? 0.3, tang: o.tang ?? 0.4, spread: 0.03 });
+}
 // ---------------------------------------------------------------- G1 · the table, years later (47.273 – 49.091)
+// He grips the spoon; the lift starts, the tremor grows with the effort (intention tremor), the soup slops over the
+// rim; at 48.56 the spoon slips out of his fist, falls with gravity and clatters into the bowl (splash). He looks
+// down, ashamed, his fingers still shaking; she reaches her hand across the table.
+const MH_G1_DROP = 48.56;
 shot(MH_B(27), MH_B(28), (ctx, lt, t) => {
-    const u = clamp(lt / 1.818), rack = easeInOut(span(t, 47.5, 48.3), 2), lift = easeInOut(span(t, 47.9, 48.5), 2), spill = clamp((t - 48.45) / 0.5), tr = mhTremor(t, 1, lift, 63);
-    const cam = { x: 0, y: 0, z: 1.02 + 0.05 * u, r: 0 };
+    const u = clamp(lt / 1.818), rack = easeInOut(span(t, 47.5, 48.3), 2), lift = easeInOut(span(t, 47.75, 48.5), 2) * 0.62, drop = MH_G1_DROP, dd = t - drop;
+    const shame = smooth(span(t, 48.62, 48.95)), reach = easeInOut(span(t, 48.7, 49.09), 2);
+    const cam = { x: 0, y: 0, z: 0.97 + 0.04 * u, r: 0 };
     soft(ctx, 'g1bg', 6, c => ttHomeW(c, t, { x: 100, y: -60, z: 1.3, r: 0 }, { fire: 0.9 }));
-    // the shelf with the little hat: sharp first, then soft as focus moves to them
-    soft(ctx, 'g1hat', Math.round(1 + 6 * rack), c => { c.save(); c.translate(-cam.x, 0); c.fillStyle = lg(c, 0, 470, 0, 510, [[0, '#6a4428'], [1, '#2a180c']]); c.fillRect(380, 300, 420, 36);
-        c.translate(590, 230); c.rotate(-0.08); mhGirlHat(c, 1.05, MH_LT_EVE, t, { bow: 1, tails: true, flutter: 0 }); c.restore(); });
-    const people = () => { ctx.save(); ctx.translate(0, -230);
-        // the grown daughter, right, watching him with a worried tenderness
-        ttFace(ctx, 820, 930, 1.0, MH_DA, Object.assign({}, TT_EX.tender, { yaw: -0.35, lookX: -0.7, lookY: 0.35 + 0.2 * lift, browIn: 0.5 + 0.3 * spill, browUp: 0.4, smile: 0.25 - 0.2 * spill, press: 0.2 }), MH_LT_EVE, t);
-        // him, left, old and grey, eyes on the spoon
-        ttFace(ctx, 300, 880, 1.1, MH_H4, Object.assign({}, TT_EX.strainH, { yaw: 0.3, lookX: 0.5, lookY: 0.7 - 0.3 * lift, browIn: 0.9, browUp: 0.4 + 0.4 * spill, press: 0.5, sweat: 0.3, pallor: 0.2, jaw: 0.05 + 0.05 * spill }), MH_LT_EVE, t);
-        // the table
-        ctx.fillStyle = lg(ctx, 0, 1430, 0, 1920, [[0, '#e8dcc0'], [0.1, '#c8b890'], [1, '#6a5a40']]); ctx.fillRect(-200, 1430, 1500, 600);
-        mhBowl(ctx, 560, 1560, 1.0, t, { ripple: spill, rx: 0 });
-        // his trembling hand and the spoon: up from the bowl, shaking, the soup falling back
-        const hx = 470 + tr.wristY * 6, hy = lerp(1600, 1380, lift) + tr.wristY * 4, ang = -0.9 + tr.wrist * 3, S = MH_SKIN.hatterOld;
-        // his arm from his shoulder: the elbow rests on the table, the forearm rises in the shirt sleeve to the cuff
-        const elx = 200 + 10 * lift, ely = 1540 - 30 * lift, fa = Math.atan2(hy - ely, hx - elx);
-        b5Sleeve(ctx, 90, 1220, elx, ely, 92, 80, '#e4dccb', '#efe8da', 1);
-        b5Sleeve(ctx, elx, ely, hx - Math.cos(fa) * 60, hy - Math.sin(fa) * 60, 74, 56, '#e4dccb', '#f4eee2', 1);
-        const H = { x: hx, y: hy, ang, s: 1.2, flip: false, skin: S, curl: [1.25, 1.35, 1.4, 1.3].map((c, i) => c + tr.fingers[i]), tcurl: 0.6, tang: -0.15, spread: 0 }, p = mhHandTips(H).pinch;
-        b5Hand(ctx, Object.assign({}, H, { only: 'body' })); const bw = [p[0] + 150, p[1] - 90]; mhSpoon(ctx, bw[0], bw[1], 0.95, Math.atan2(p[1] - bw[1], p[0] - bw[0]) + Math.PI, 0.8 * (1 - spill)); b5Hand(ctx, Object.assign({}, H, { only: 'thumb' }));
-        for (let k = 0; k < 6; k++) { const q = spill * 1.6 - k * 0.12; if (q > 0 && q < 1) { ctx.fillStyle = 'rgba(200,138,58,0.9)'; ellipse(ctx, bw[0] + (k - 3) * 6, lerp(bw[1] + 10, 1560, q * q), 6, 9); ctx.fill(); } }
-        // her hand reaches a little towards him on the table
-        b5Hand(ctx, { x: 1060, y: 1500, ang: Math.PI + 0.2, s: 1.0, flip: true, skin: MH_SKIN.girl, curl: [0.4, 0.4, 0.35, 0.3], tcurl: 0.2, tang: 0.5, spread: 0.05 });
+    soft(ctx, 'g1hat', Math.round(1 + 6 * rack), c => { c.save(); c.translate(-cam.x, 0); c.fillStyle = lg(c, 0, 175, 0, 211, [[0, '#6a4428'], [1, '#2a180c']]); c.fillRect(400, 175, 380, 36);
+        c.translate(590, 120); c.rotate(-0.08); mhGirlHat(c, 0.85, MH_LT_EVE, t, { bow: 1, tails: true, flutter: 0 }); c.restore(); });
+    const people = () => { ctx.save(); ctx.translate(0, -MH_MEAL.off);
+        const tr = mhTremor(t, 1.0, clamp(0.3 + lift * 1.3), 63), held = t < drop;
+        const st = Object.assign(mhMealHand(lift, tr, { dy: dd > 0 ? 60 * smooth(clamp(dd / 0.35)) : 0, da: dd > 0 ? 0.25 * smooth(clamp(dd / 0.3)) : 0 }), { tr, open: dd > 0 ? 0.75 * smooth(clamp(dd / 0.12)) : 0 });
+        mhMealFaces(ctx, t,
+            { lookX: lerp(0.5, 0.35, shame), lookY: lerp(0.75 - 0.25 * lift / 0.62, 0.95, shame), yaw: lerp(0.32, 0.12, shame), browIn: 0.85 - 0.25 * shame, browUp: 0.35 + 0.45 * shame, press: 0.55, frown: 0.35 * (1 - shame), sweat: 0.3, pallor: 0.2, flush: 0.35 * shame, squint: 0.25 * lift, jaw: 0.04 + 0.08 * clamp(dd / 0.2) * (1 - shame), blink: dd > 0 && dd < 0.12 ? 1 : 0 },
+            { lookX: lerp(-0.7, -0.55, shame), lookY: 0.4 + 0.25 * lift + 0.15 * shame, browIn: 0.45 + 0.4 * clamp(dd / 0.2), browUp: 0.4 + 0.3 * shame, press: 0.25, sad: 0.6 * shame, jaw: 0.1 * clamp(dd / 0.15) * (1 - shame), wide: 0.4 * clamp(dd / 0.12) * (1 - shame) },
+            { daX: -24 * reach, daY: 10 * reach });
+        mhMealTable(ctx, t, { ripple: dd > 0 ? Math.exp(-dd / 0.5) + 0.2 : 0.2 * lift, rx: -20 });
+        // her hand comes across the table cloth towards his, palm down, fingers soft
+        mhMealHerArm(ctx, [lerp(930, 770, reach), lerp(1440, 1455, reach)], Math.PI - 0.05, [0.35, 0.38, 0.42, 0.5], MH_LT_EVE, { flip: true, tcurl: 0.25, tang: 0.5 });
+        const A = mhMealArm(ctx, st, MH_LT_EVE, held ? { soup: 0.85 - 0.5 * lift } : null);
+        // the soup slops over the rim while he lifts: drops fall from the spoon bowl under gravity (time-sampled)
+        for (let k = 0; k < 5; k++) { const tk = 48.08 + k * 0.09 + hash(k + 7) * 0.05; if (t < tk || tk > drop) continue;
+            const s0 = mhMealGeo(Object.assign(mhMealHand(easeInOut(span(tk, 47.75, 48.5), 2) * 0.62, mhTremor(tk, 1.0, 1, 63)), { tr: mhTremor(tk, 1.0, 1, 63) })).bw, a = t - tk;
+            const y = s0[1] + 30 * a + 0.5 * 2600 * a * a; if (y > MH_MEAL.bowl[1]) continue; ctx.fillStyle = 'rgba(200,138,58,0.9)'; ellipse(ctx, s0[0] + 8 * (hash(k) - 0.5), y, 6, 8 + Math.min(10, a * 40)); ctx.fill(); }
+        if (!held) {   // the spoon falls: from its pose at the slip into the bowl, turning; a clink, a splash, a little rock
+            const g0 = mhMealGeo(Object.assign(mhMealHand(lift, mhTremor(drop, 1, 1, 63)), { tr: mhTremor(drop, 1, 1, 63) })), B = MH_MEAL.bowl, land = 0.24;
+            const q = clamp(dd / land), x = lerp(g0.bw[0], B[0] - 30, q), y = dd < land ? g0.bw[1] + 0.5 * ((B[1] - 18 - g0.bw[1]) * 2 / (land * land)) * dd * dd : B[1] - 18;
+            const rest = Math.PI + 0.5, rock = dd > land ? 0.12 * Math.exp(-(dd - land) / 0.18) * Math.sin((dd - land) * 34) : 0;
+            mhSpoon(ctx, x, y, 0.95, lerp(g0.rot, rest, smooth(q)) + rock, 0);
+            if (dd > land) { const e = dd - land; for (let k = 0; k < 9; k++) { const vx = (hash(k + 30) - 0.5) * 420, vy = -260 - hash(k + 40) * 360, px = B[0] - 30 + vx * e, py = B[1] - 10 + vy * e + 0.5 * 2600 * e * e;
+                if (py < B[1] + 10 && e < 0.5) { ctx.fillStyle = `rgba(210,150,70,${0.9 - e})`; ellipse(ctx, px, py, 5, 6); ctx.fill(); } }
+                ctx.strokeStyle = `rgba(255,230,180,${0.6 * Math.exp(-e / 0.2)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(B[0] - 30, B[1] + 2, 40 + 160 * e, 10 + 30 * e, 0, 0, TAU); ctx.stroke(); }
+        }
         ctx.restore(); };
     layer(ctx, cam, 1, () => { if (rack < 0.98) { soft(ctx, 'g1ppl', Math.round(6 - 5 * rack), c => { const o = ctx; ctx = c; c.save(); c.translate(W / 2, H / 2); const z = cam.z; c.scale(z, z); c.translate(-W / 2, -H / 2); people(); c.restore(); ctx = o; }); } else people(); });
     bd2Light(ctx, '#7a5a48', [{ x: 120, y: 900, r: 1300, c: '#ffc888', k: 0.7 }, { x: 600, y: 420, r: 500, c: '#ffe0b0', k: 0.3 * (1 - rack) }]);
 }, { post: { grade: 'rgba(140,80,30,0.22)', vig: 0.9 } });
-// ---------------------------------------------------------------- G2 · the trembling spoon (49.091 – 50.0)
+// ---------------------------------------------------------------- G2 · the hand tries again (49.091 – 50.0)
+// ECU framed like B1's right hand: the trembling fingers try to close round the spoon lying in the bowl; each finger
+// twitches on its own; the handle lifts, slips and drops back (49.62), the fingers clench on nothing.
 shot(MH_B(28), MH_B(28) + MH_BAR / 2, (ctx, lt, t) => {
-    const cam = { x: 0, y: 0, z: 1.05, r: 0 };
+    const cam = { x: 0, y: 0, z: 1.05 + 0.03 * clamp(lt / 0.9), r: 0 };
     soft(ctx, 'g2bg', 8, c => ttHomeW(c, t, { x: 300, y: 300, z: 1.6, r: 0 }, { fire: 0.9 }));
-    layer(ctx, cam, 1, () => {
-        ctx.fillStyle = lg(ctx, 0, 1180, 0, 1920, [[0, '#e8dcc0'], [0.08, '#c8b890'], [1, '#5a4a30']]); ctx.fillRect(-200, 1180, 1500, 800);
-        mhBowl(ctx, 380, 1420, 1.6, t, { ripple: 1, rx: 30 });
-        const r = mhSpoonHand(ctx, t, 1.0, { soup: 0.5 + 0.2 * Math.sin(t * 9) });
-        for (let k = 0; k < 4; k++) { const q = ((t * 1.8 + k * 0.25) % 1); ctx.fillStyle = `rgba(200,138,58,${0.9 * (1 - q)})`; ellipse(ctx, r.bowl[0] + (k - 1.5) * 10, lerp(r.bowl[1] + 20, 1420, q * q), 7, 10); ctx.fill(); }
-    });
+    layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(0, -300);
+        ctx.fillStyle = lg(ctx, 0, 1180, 0, 2220, [[0, '#e8dcc0'], [0.08, '#c8b890'], [1, '#5a4a30']]); ctx.fillRect(-200, 1180, 1500, 1100);
+        mhBowl(ctx, 380, 1420, 1.6, t, { ripple: 0.6, rx: 30 });
+        const S = MH_SKIN.hatterOld, R = mhB1RightHand(), tr = mhTremor(t, 1.2, 1, 61), slip = 49.62, ds = t - slip;
+        const grasp = smooth(span(t, 49.2, 49.5)), clench = smooth(span(t, 49.7, 49.85));
+        const x = R.x - 40 + tr.wristY * 7, y = R.y + 330 - 40 * grasp + tr.wristY * 5, ang = R.ang + tr.wrist * 3.5;
+        // the spoon lies in the bowl, its handle on the rim; lifted a little by the closing fingers, then it slips back
+        const lift = t < slip ? 30 * grasp : 30 * Math.max(0, 1 - ds / 0.1) - (ds > 0.1 ? 6 * Math.exp(-(ds - 0.1) / 0.12) * Math.sin((ds - 0.1) * 40) : 0);
+        mhSpoon(ctx, 330, 1415 - lift * 0.3, 1.3, Math.PI - 0.45 + lift * 0.004, 0.3);
+        if (ds > 0) for (let k = 0; k < 6; k++) { const e = ds - 0.08; if (e < 0 || e > 0.45) continue; ctx.fillStyle = `rgba(210,150,70,${0.9 - 2 * e})`; ellipse(ctx, 330 + (hash(k + 3) - 0.5) * 500 * e, 1400 - (240 + hash(k + 9) * 200) * e + 1300 * e * e, 6, 7); ctx.fill(); }
+        MH_ARM(ctx, x, y, ang, 140, S);
+        b5Hand(ctx, { x, y, ang, s: R.s, flip: true, skin: S, curl: [0.5, 0.55, 0.6, 0.7].map((c, i) => c + 0.5 * grasp * (1 - (ds > 0 && ds < 0.12 ? 0.6 : 0)) + 0.55 * clench + tr.fingers[i] * 3.2 + 0.18 * Math.max(0, Math.sin(t * (17 + i * 3.7) + i * 2))), tcurl: 0.35 + 0.3 * grasp, tang: 0.1, spread: 0.06 * (1 - clench) });
+        ctx.restore(); });
     bd2Light(ctx, '#7a5a48', [{ x: 100, y: 800, r: 1300, c: '#ffc888', k: 0.7 }]);
 }, { post: { grade: 'rgba(140,80,30,0.22)', vig: 0.95 } });
 // ---------------------------------------------------------------- G3 · MATCH CUT: the young steady hands (50.0 – 50.909)
@@ -83,33 +166,26 @@ shot(MH_B(28) + MH_BAR / 2, MH_B(29), (ctx, lt, t) => {
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,200,120,0.35)'; ctx.fillRect(0, 0, W, H); ctx.restore();
 }, { post: { grade: 'rgba(150,100,40,0.26)', vig: 0.8 } });
 // ---------------------------------------------------------------- G4 · she helps him eat (50.909 – 52.727)
+// He takes the spoon again; it shakes. Her hand comes under his fist and closes round it; the tremor quietens;
+// together they lift it to his mouth, he eats, his eyes close; then he looks at her, and she at him.
 shot(MH_B(29), MH_B(30), (ctx, lt, t) => {
-    const u = clamp(lt / 1.818), take = easeInOut(span(t, 51.0, 51.35), 2), up = easeInOut(span(t, 51.25, 51.95), 2), eat = smooth(span(t, 51.85, 52.05)) * (1 - smooth(span(t, 52.3, 52.55)));
-    const cam = { x: 0, y: 0, z: 1.0 + 0.06 * u, r: 0 };
+    const u = clamp(lt / 1.818), take = easeInOut(span(t, 51.0, 51.4), 2), up = easeInOut(span(t, 51.35, 52.0), 2), eat = smooth(span(t, 51.95, 52.12)) * (1 - smooth(span(t, 52.3, 52.5)));
+    const look = smooth(span(t, 52.3, 52.6)), closed = smooth(span(t, 52.0, 52.12)) * (1 - smooth(span(t, 52.3, 52.42)));
+    const cam = { x: 10 * u, y: -20 * up, z: 0.97 + 0.06 * u, r: 0 };
     soft(ctx, 'g4bg', 7, c => ttHomeW(c, t, { x: -100, y: 0, z: 1.4, r: 0 }, { fire: 0.9 }));
-    layer(ctx, cam, 1, () => {
-        const steady = 1 - 0.75 * take, tr = mhTremor(t, steady, 1, 65);
-        ttFace(ctx, 820, 820, 1.05, MH_DA, Object.assign({}, TT_EX.tender, { yaw: -0.38, lookX: -0.75, lookY: 0.3 - 0.3 * up, smile: 0.35 + 0.35 * eat, tear: 0.7, browIn: 0.45, browUp: 0.45, press: 0.1 }), MH_LT_EVE, t);
-        const hm = [330, 960];
-        ttFace(ctx, 300, 800, 1.12, MH_H4, Object.assign({}, TT_EX.tired, { yaw: 0.32, lookX: lerp(0.5, 0.2, up) + 0.5 * smooth(span(t, 52.3, 52.6)), lookY: lerp(0.7, 0.4, up), jaw: 0.2 * smooth(span(t, 51.6, 51.85)) * (1 - eat), squint: 0.6 * eat, browIn: 0.7, browUp: 0.5, tear: 0.5 * u, press: 0.3 * eat }), MH_LT_EVE, t);
-        ctx.fillStyle = lg(ctx, 0, 1430, 0, 1920, [[0, '#e8dcc0'], [0.1, '#c8b890'], [1, '#6a5a40']]); ctx.fillRect(-200, 1430, 1500, 600);
-        mhBowl(ctx, 560, 1580, 1.0, t, {});
-        // his fist with the spoon rises from the bowl to his mouth, her hand wrapped round it
-        const S = MH_SKIN.hatterOld, hx = lerp(560, 520, up) + tr.wristY * 6, hy = lerp(1560, 1180, up) + tr.wristY * 4, ang = lerp(-0.6, -1.3, up) + tr.wrist * 3;
-        // his arm from his shoulder: the elbow rests on the table, the forearm rises in the shirt sleeve to the cuff
-        const elx = 200 + 10 * up, ely = 1540 - 30 * up, fa = Math.atan2(hy - ely, hx - elx);
-        b5Sleeve(ctx, 90, 1220, elx, ely, 92, 80, '#e4dccb', '#efe8da', 1);
-        b5Sleeve(ctx, elx, ely, hx - Math.cos(fa) * 60, hy - Math.sin(fa) * 60, 74, 56, '#e4dccb', '#f4eee2', 1);
-        const H = { x: hx, y: hy, ang, s: 1.2, flip: true, skin: S, curl: [1.25, 1.35, 1.4, 1.3].map((c, i) => c + tr.fingers[i]), tcurl: 0.6, tang: -0.15, spread: 0 }, p = mhHandTips(H).pinch;
-        b5Hand(ctx, Object.assign({}, H, { only: 'body' }));
-        const bw = [lerp(p[0] - 140, hm[0] + 40, up), lerp(p[1] - 120, hm[1] + 20, up)]; mhSpoon(ctx, bw[0], bw[1], 0.95, Math.atan2(p[1] - bw[1], p[0] - bw[0]) + Math.PI, 0.8 * (1 - eat));
-        b5Hand(ctx, Object.assign({}, H, { only: 'thumb' }));
-        // her hand: from the right, it closes over his and holds it steady
-        const sx = lerp(780, hx + 70, take), sy = lerp(1480, hy + 40, take), gex = 900, gey = 1560 - 20 * take, ga = Math.atan2(sy - gey, sx - gex);
-        b5Sleeve(ctx, 980, 1180, gex, gey, 80, 70, '#4e6a4a', '#55724f', 1);
-        b5Sleeve(ctx, gex, gey, sx - Math.cos(ga) * 50, sy - Math.sin(ga) * 50, 62, 46, '#4e6a4a', '#f2ead8', 1);
-        b5Hand(ctx, { x: sx, y: sy, ang: ga, s: 1.05, flip: true, skin: MH_SKIN.girl, curl: [0.75, 0.8, 0.85, 0.8], tcurl: 0.35, tang: 0.4, spread: 0.02 });
-    });
+    layer(ctx, cam, 1, () => { ctx.save(); ctx.translate(0, -MH_MEAL.off);
+        const tr = mhTremor(t, 1 - 0.78 * take, 1, 65), st = Object.assign(mhMealHand(up, tr), { tr });
+        mhMealFaces(ctx, t,
+            { lookX: lerp(0.5, 0.2, up) + 0.55 * look, lookY: lerp(0.75, 0.35, up) - 0.25 * look, yaw: 0.32 + 0.12 * look, jaw: 0.22 * smooth(span(t, 51.78, 51.95)) * (1 - eat * 0.6), blink: closed, browIn: 0.7 - 0.3 * look, browUp: 0.45 + 0.2 * look, tear: 0.35 + 0.4 * u, press: 0.3 * eat, frown: 0, sweat: 0.2 },
+            { lookX: lerp(-0.75, -0.6, look), lookY: lerp(0.45, 0.25, up), browIn: 0.5 - 0.2 * look, browUp: 0.45, tear: 0.7, smile: 0.32 * look, sad: 0.4 * (1 - look), press: 0.1 },
+            { daX: -40 * take, daY: 14 * take });
+        mhMealTable(ctx, t, {});
+        // her arm reaches; her hand closes under his fist from his little-finger side and holds it
+        const g = mhMealGeo(st), fc = [g.H.x + Math.cos(g.H.ang) * 95, g.H.y + Math.sin(g.H.ang) * 95], tw = [fc[0] + 120, fc[1] + 60], hx = lerp(860, tw[0], take), hy = lerp(1420, tw[1], take), ha = lerp(Math.PI - 0.05, Math.PI - 0.38, take);
+        const herBehind = () => mhMealHerArm(ctx, [hx, hy], ha, [0.45, 0.5, 0.55, 0.6].map(c => c - 0.15 * take), MH_LT_EVE, { flip: true, tcurl: 0.3, tang: 0.5 });
+        mhMealArm(ctx, st, MH_LT_EVE, { soup: 0.8 * (1 - smooth(span(t, 51.98, 52.15))) });
+        herBehind();
+        ctx.restore(); });
     bd2Light(ctx, '#7a5a48', [{ x: 120, y: 900, r: 1300, c: '#ffc888', k: 0.7 }]);
 }, { post: { grade: 'rgba(140,80,30,0.22)', vig: 0.9 } });
 // ---------------------------------------------------------------- G5 · the hat in the foreground (52.727 – 53.636)

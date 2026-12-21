@@ -287,11 +287,17 @@ function ttComb(ctx, P, hc, key, lx, style, fx, seed = 1) {
 // behind the head: the bun's mass, long hair at the back, the skull's back mass for short hair
 function ttHairBack(ctx, P, e, Lt, t, fx) {
     const hc = P.hairCol || '#2a1a12';
-    if (P.hair === 'bun') {
+    if (P.hair === 'bun' || P.hair === 'bunFringe') {
         const bx = 40 + fx(-30), by = -250;
         ctx.fillStyle = rg(ctx, bx - 10, by - 16, 4, 70, [[0, tint(hc, 0.12)], [1, shade(hc, 0.45)]]); ellipse(ctx, bx, by, 74, 52, 0.2); ctx.fill();
         ctx.save(); ellipse(ctx, bx, by, 74, 52, 0.2); ctx.clip(); ctx.strokeStyle = col(shade(hc, 0.5), 0.6); ctx.lineWidth = 2;
         for (let k = 0; k < 9; k++) { ctx.beginPath(); ctx.ellipse(bx, by, 70 - k * 7, 48 - k * 5, 0.2 + k * 0.4, 0.4, 2.8); ctx.stroke(); } ctx.restore();
+        if (P.ribbon) {   // the red ribbon tied round the bun, two tails hanging behind (her childhood colour)
+            const rc = P.ribbon, sw = fbm(t * 0.9, 41) * 5 + (e.hairLag || 0) * 14; ctx.save(); ctx.translate(bx + 10, by + 34);
+            ctx.fillStyle = shade(rc, 0.25); for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 6, 4); ctx.quadraticCurveTo(sd * 22 + sw, 50, sd * 14 + sw * 1.6, 96); ctx.lineTo(sd * 30 + sw * 1.6, 90); ctx.quadraticCurveTo(sd * 30 + sw, 46, sd * 14, 2); ctx.closePath(); ctx.fill(); }
+            ctx.fillStyle = lg(ctx, -50, -20, 50, 20, [[0, shade(rc, 0.3)], [0.5, rc], [1, shade(rc, 0.35)]]);
+            for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(sd * 30, -34, sd * 64, -26, sd * 58, 2); ctx.bezierCurveTo(sd * 60, 24, sd * 30, 24, 0, 0); ctx.fill(); ctx.strokeStyle = col(shade(rc, 0.55), 0.7); ctx.lineWidth = 2; ctx.stroke(); }
+            ctx.fillStyle = shade(rc, 0.15); ellipse(ctx, 0, 0, 12, 14); ctx.fill(); ctx.restore(); }
     }
     if (P.hair === 'braids') {
         const hc_ = hc, fall = fbm(t * 0.6, (P.seed || 1) * 3) * 4; { const hc = hc_;
@@ -317,6 +323,9 @@ function ttHair(ctx, P, e, Lt, t, fx) {
     if (P.hair === 'tousled') {
         pts = [[-154, -36], [-166, -150], [-130, -246], [-50, -288], [60, -290], [140, -232], [166, -130], [154, -40], [140, -66], [134, -112], [110, -142], [68, -146], [30, -126 + fall * 0.5], [-6, -142], [-46, -150], [-92, -152], [-124, -126], [-138, -76]];
         flow = 0.5;
+    } else if (P.hair === 'bunFringe') {   // hair up in a bun, with the straight fringe she wore as a girl
+        pts = [[-150, -10], [-164, -130], [-120, -236], [0, -266], [120, -236], [164, -130], [150, -10], [138, -46], [132, -96], [118, -112], [96, -100], [74, -114], [50, -102], [26, -114], [2, -102], [-22, -114], [-46, -102], [-70, -114], [-94, -100], [-118, -112], [-132, -96], [-138, -46]];
+        flow = 0.2;
     } else if (P.hair === 'bun' || P.hair === 'braids') {
         pts = [[-150, -10], [-164, -130], [-120, -236], [0, -266], [120, -236], [164, -130], [150, -10], [136, -40], [128, -104], [96, -146], [44, -162], [4, -158], [-44, -162], [-96, -146], [-128, -104], [-136, -40]];
         part = [[fx(4), -262], [fx(4), -158]]; flow = 0;
