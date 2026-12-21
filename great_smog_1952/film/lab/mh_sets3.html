@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/tt_sets.js"></script><script src="../src/tt_world.js"></script><script src="../src/tt_med.js"></script><script src="../src/bd2_look.js"></script><script src="../src/bd5_hands.js"></script>
+<script src="../src/mh_cast.js"></script><script>const MH_H3 = mhHatter(3), MH_H1 = mhHatter(1);</script><script src="../src/mh_body.js"></script><script src="../src/mh_props.js"></script><script src="../src/mh_sets.js"></script><script src="../src/mh_child.js"></script><script src="../src/mh_cast3.js"></script>
+<script>
+window.ready = Promise.resolve().then(async () => { for (const [n, u] of [['Cinzel', '../assets/fonts/Cinzel-VF.ttf'], ['Inter', '../assets/fonts/Inter-VF.ttf']]) { const f = new FontFace(n, `url(${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); } });
+window.renderFrame = function (t) {
+  const c = document.getElementById('c').getContext('2d'), i = Math.floor(t), tt = 20 + (t - i) * 10, cam = { x: 0, y: 0, z: 1, r: 0 };
+  c.fillStyle = '#000'; c.fillRect(0, 0, 1080, 1920);
+  const Lt = { x: -0.6, key: '#ffd8a0', amb: '#3a2418', rim: '#fff0c8', rimK: 0.8, k: 1 };
+  if (i >= 10) { c.fillStyle = '#5a4030'; c.fillRect(0, 0, 1080, 1920); }
+  if (i === 10) ttFace(c, 540, 800, 1.4, MH_DA, Object.assign({}, TT_EX.tender, { yaw: 0.15, smile: 0.45, press: 0.2 }), Lt, tt);
+  if (i === 11) ttFace(c, 540, 800, 1.4, MH_DA, Object.assign({}, TT_EX.tender, { yaw: -0.3, tear: 0.6, smile: 0.4 }), Lt, tt);
+  if (i === 12) ttFace(c, 540, 800, 1.4, MH_H2, Object.assign({}, TT_EX.tired, { yaw: 0.2 }), Lt, tt);
+  if (i === 13) ttFace(c, 540, 800, 1.4, MH_H3, Object.assign({}, TT_EX.strainH, { yaw: -0.2 }), Lt, tt);
+  if (i === 14) ttFace(c, 540, 800, 1.4, MH_H4, Object.assign({}, TT_EX.tired, { yaw: 0.25 }), Lt, tt);
+  if (i === 15) { ttFigure(c, 540, 1800, 1.0, Object.assign({}, MH_DA), ttIdlePose(tt, { turn: 0.3 }), Lt, tt); }
+};
+</script></body></html>

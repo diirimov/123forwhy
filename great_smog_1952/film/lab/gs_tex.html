@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/tt_sets.js"></script><script src="../src/tt_world.js"></script><script src="../src/tt_med.js"></script><script src="../src/bd2_look.js"></script><script src="../src/bd5_hands.js"></script>
+<script src="../src/mh_cast.js"></script><script src="../src/mh_body.js"></script><script src="../src/mh_props.js"></script><script src="../src/mh_sets.js"></script><script src="../src/mh_child.js"></script><script src="../src/mh_cast3.js"></script><script src="../src/mh_kit3.js"></script><script src="../src/mh_arm.js"></script>
+<script src="../src/gs_cast.js"></script><script src="../src/gs_sets.js"></script>
+<script src="tt_sheet.js"></script>
+<script>
+window.ready = sheetFonts();
+window.renderFrame = function (t) {
+  const page = location.hash.slice(1) || 'tex';
+  const c = document.getElementById('c').getContext('2d');
+  c.fillStyle = '#5a8a5a'; c.fillRect(0, 0, 1080, 1920);
+  const Lt = { x: 0.45, key: '#f4ecdc', amb: '#3a4050', rim: '#dfe8f4', rimK: 0.6, k: 1 };
+  if (page === 'tex') { c.drawImage(gsBusFrontTex({}), 20, 20); c.drawImage(gsBusSideTex({}), 200, 20, 586, 306); c.drawImage(gsK6Tex(false), 20, 400); c.drawImage(gsTaxiSideTex(), 200, 400); c.drawImage(gsTaxiRearTex(), 600, 400); }
+  if (page === 'fist') { const cs = [1.2, 1.5, 1.8, 2.1], ts = [0.3, 0.8, 1.3];
+    for (let i = 0; i < 12; i++) { const cu = cs[i % 4], tc = ts[Math.floor(i / 4)], x = 140 + (i % 4) * 250, y = 400 + Math.floor(i / 4) * 560;
+      for (const only of ['body', 'thumb']) b5Hand(c, { x, y, ang: -Math.PI / 2, s: 1.3, flip: i % 2 === 1, skin: GS_SKIN.harry, curl: [cu, cu * 1.03, cu * 1.06, cu * 1.08], tcurl: tc, tang: 1.0, spread: 0, only });
+      c.fillStyle = '#fff'; c.font = '22px Inter'; c.fillText('c' + cu + ' t' + tc + (i % 2 ? ' flip' : ''), x - 60, y + 60); } }
+  if (page === 'walk') { const turns = [0, 0.18, 0.35, 0.6, 0.8, 1.0];
+    for (let i = 0; i < 12; i++) { const x = 100 + (i % 6) * 175, y = 900 + Math.floor(i / 6) * 900, P = gsLondoner(i + 5);
+      ttFigure(c, x, y, 0.5, P, Object.assign(ttWalkPose(1 + i * 0.13, { step: P.female ? 150 : 175, hy: -14, armK: 0.6 }), { turn: turns[i % 6], dir: i < 6 ? 1 : -1 }), Lt, 1); c.fillStyle = '#fff'; c.font = '20px Inter'; c.fillText('turn ' + turns[i % 6], x - 40, y + 40); } }
+};
+</script></body></html>
