@@ -147,21 +147,46 @@ shot(MH_B(22), MH_B(23), (ctx, lt, t) => {
     bd2Light(ctx, '#8a7670', [{ x: 0, y: 500, r: 1400, c: '#f0e0c8', k: 0.55 }]);
 }, { post: { grade: 'rgba(70,70,90,0.22)', vig: 0.95 } });
 // ---------------------------------------------------------------- F1 · the unsteady walk (40.0 – 41.818)
+// Not a dance: uneven, hesitant steps with irregular timing, the weight swaying off the line; at 40.91 his toe catches,
+// he pitches forward, arms thrown out, a quick catch step, and he grabs a lamp post to steady himself, head down.
+// Passers-by react individually: a woman walking towards him stops and steps back, a man stops and stares, two women
+// by the shop window lean together and whisper. Framed tight (waist-height camera, little facade above them).
 shot(MH_B(23), MH_B(24), (ctx, lt, t) => {
-    const cam = { x: 120 * clamp(lt / 1.8), y: 0, z: 1.0 + 0.04 * clamp(lt / 1.8), r: 0 }, Lt = { x: -0.7, key: '#f0d8b8', amb: '#3a3034', rim: '#ffe0c0', rimK: 0.7, k: 1 };
+    const u = clamp(lt / 1.818), cam = { x: lerp(-60, 120, easeInOut(u, 2)), y: 260, z: 1.32, r: 0 }, Lt = { x: -0.7, key: '#f0d8b8', amb: '#3a3034', rim: '#ffe0c0', rimK: 0.7, k: 1 };
     mhStreet(ctx, t, cam, {});
     ctx.save(); ctx.fillStyle = 'rgba(60,60,70,0.1)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    const st = 40.91, trip = smooth(span(t, st, st + 0.12)) * (1 - smooth(span(t, st + 0.3, st + 0.55))), grab = easeInOut(span(t, 41.2, 41.45), 2);
+    // his walk clock: slow and irregular, it stalls when the toe catches, jumps on the catch step, stops at the post
+    const irr = (q) => 0.62 * q + 0.07 * Math.sin(q * 3.1) + 0.05 * Math.sin(q * 5.7 + 1);
+    const lt0 = st - 40.0, pw = t < st ? irr(lt) : irr(lt0) + 0.45 * easeOut(span(t, st + 0.14, st + 0.34), 2) + 0.1 * smooth(span(t, st + 0.34, 41.2));
+    const s = 1.05, x = 120 + pw * 383 * s * 0.92;
     layer(ctx, cam, 1, () => {
-        // passers-by behind him, both ways
-        for (const [sd, x0, dir, sp, y, s] of [[61, -100, 1, 0.9, 1560, 0.5], [62, 1250, -1, 1.0, 1575, 0.52], [63, 300, -1, 0.85, 1590, 0.55], [64, 900, 1, 0.95, 1555, 0.48]]) {
-            const P = mhTownsperson(sd, { adult: true }), x = x0 + dir * ttWalkDist(lt + sd, { cad: sp }) * s - dir * ttWalkDist(sd, { cad: sp }) * s;
-            ttFigure(ctx, x, y, s, P, ttWalkPose(lt + sd, { dir, cad: sp, turn: 0.35, ex: { lookX: (sd % 2 ? 0.5 : -0.5) } }), Lt, t + sd); contactShadow(ctx, x, y + 2, 90 * s, 0.3); }
-        // him: a lurching walk, arms out for balance, a stumble on the beat at 40.91
-        const st = 40.91, stumble = t > st ? Math.exp(-(t - st) / 0.3) * Math.sin((t - st) * 9) : 0;
-        const x = 60 + ttWalkDist(lt, { cad: 0.75 }) * 0.95, pose = ttWalkPose(lt, { dir: 1, cad: 0.75, turn: 0.45, limp: 0.4, handN: [140 + 40 * Math.sin(t * 2.3), 160], handF: [-60, 200 + 30 * Math.sin(t * 3)],
-            ex: Object.assign({}, TT_EX.unease, { yaw: 0.3, lookX: 0.4 + 0.3 * Math.sin(t * 1.7), browIn: 0.8, sweat: 0.5 }) });
-        pose.lean = 0.06 + 0.1 * Math.sin(t * 2.6) + 0.25 * stumble; pose.tilt = 0.08 * Math.sin(t * 1.9) - 0.1 * stumble; pose.hx = (pose.hx || 0) + 30 * Math.sin(t * 2.6);
-        ttFigure(ctx, x, 1880, 0.95, Object.assign({}, MH_H3, { outfit: 'hatter', topHat: true, colors: Object.assign({}, MH_HATTER_COL, { apron: null, noApron: true }) }), pose, Lt, t); contactShadow(ctx, x, 1882, 190, 0.4);
+        // a man across the street stops dead and stares
+        { const P = mhTownsperson(64, { adult: true, sex: 'm' }), stop = smooth(span(t, 40.6, 40.9)), xm = 620 - ttWalkDist(Math.min(lt, 0.9), { cad: 0.9 }) * 0.45;
+          const pose = stop < 1 && t < 40.9 ? ttWalkPose(lt, { dir: -1, cad: 0.9, turn: 0.35 }) : ttIdlePose(t, { seed: 64, dir: -1, turn: 0.15, handN: [40, 260], handF: [-30, 270] });
+          pose.ex = Object.assign({}, TT_EX.grave, { yaw: -0.4, lookX: -0.8, browDown: 0.3, press: 0.5 }); ttFigure(ctx, xm, 1640, 0.5, P, pose, Lt, t + 64); contactShadow(ctx, xm, 1642, 70, 0.3); }
+        // two women at the shop window, leaning together and whispering behind a hand
+        for (const [sd, xw, dir, hand] of [[91, 930, 1, 1], [93, 1070, -1, 0]]) { const P = mhTownsperson(sd, { adult: true, sex: 'f' }), lean = 0.08 + 0.04 * Math.sin(t * 2 + sd);
+            const pose = ttIdlePose(t + sd, { seed: sd, dir, turn: 0.55, handN: hand ? [120, -60] : [60, 200], ex: Object.assign({}, TT_EX.grave, { yaw: 0.45 * dir, lookX: 0.8, lookY: 0.1, press: 0.4, jaw: hand ? 0.06 * Math.abs(Math.sin(t * 9)) : 0 }) }); pose.lean = lean;
+            ttFigure(ctx, xw, 1690, 0.55, P, pose, Lt, t + sd); contactShadow(ctx, xw, 1692, 80, 0.3); }
+        // the lamp post he reaches for
+        mhGasLamp(ctx, 780, 1990, 1.35, t, 0);
+        // a woman walking towards him: she stops when he lurches and steps back, a hand to her chest
+        { const P = mhTownsperson(62, { adult: true, sex: 'f' }), back = easeOut(span(t, 40.95, 41.35), 2), xw0 = 1330 - ttWalkDist(Math.min(lt, lt0), { cad: 0.85 }) * 0.68, xw = xw0 + 120 * back;
+          const pose = t < st ? ttWalkPose(lt, { dir: -1, cad: 0.85, turn: 0.4 }) : ttIdlePose(t, { seed: 62, dir: -1, turn: 0.3, handN: [60, -10], handF: [-20, 240] });
+          if (t >= st) { pose.lean = -0.12 * back; pose.footN = [70 - 60 * back, 0]; }
+          pose.ex = Object.assign({}, TT_EX.grave, { yaw: -0.4, lookX: -0.7, browUp: 0.6 * back + 0.2, open: 1 + 0.15 * back, jaw: 0.08 * back, press: 0.3 * (1 - back) });
+          ttFigure(ctx, xw, 1950, 0.68, P, pose, Lt, t + 62); contactShadow(ctx, xw, 1952, 100, 0.35); }
+        // him: the weight swings off the line, the arms hover out for balance, the trip, the catch step, the post
+        const sway = fbm(t * 1.3, 7), pose = ttWalkPose(pw, { dir: 1, cad: 1, step: 170, turn: 0.45, limp: 0.15, hy: -22 + 30 * trip,
+            ex: Object.assign({}, TT_EX.unease, { yaw: 0.25 - 0.2 * trip, pitch: 0.2 * grab, lookX: 0.3 + 0.3 * sway, lookY: 0.4 + 0.3 * grab, browIn: 0.85, browUp: 0.5 + 0.3 * trip, open: 1 + 0.25 * trip, jaw: 0.12 * trip, sweat: 0.55, smile: 0 }) });
+        if (t >= st + 0.55) { const f = smooth(span(t, st + 0.34, 41.3)); pose.footN = [lerp(pose.footN[0], 90, f), lerp(pose.footN[1], 0, f)]; pose.footF = [lerp(pose.footF[0], -70, f), lerp(pose.footF[1], 0, f)]; }
+        pose.lean = 0.05 + 0.08 * sway + 0.45 * trip + 0.12 * grab; pose.tilt = 0.09 * fbm(t * 1.1, 13) - 0.08 * trip; pose.hx = 26 * sway + 40 * trip;
+        const hN = [150 + 60 * sway, 150 + 30 * Math.sin(t * 2.1)], hF = [-90, 180 + 25 * Math.sin(t * 2.7)];
+        const postH = [(780 - 22 - x) / s, 110];
+        pose.handN = [lerp(lerp(hN[0], 260, trip), postH[0], grab), lerp(lerp(hN[1], -40, trip), postH[1], grab)];
+        pose.handF = [lerp(hF[0], -220, trip), lerp(hF[1], 40, trip) + 120 * grab];
+        ttFigure(ctx, x, 1880, s, Object.assign({}, MH_H3, { outfit: 'hatter', topHat: true, colors: Object.assign({}, MH_HATTER_COL, { apron: null, noApron: true }) }), pose, Lt, t); contactShadow(ctx, x, 1882, 200, 0.4);
     });
     bd2Light(ctx, '#a08e88', [{ x: 0, y: 500, r: 1800, c: '#ffe8c8', k: 0.55 }]);
 }, { post: { grade: 'rgba(80,80,90,0.18)', vig: 0.9 } });
@@ -213,13 +238,13 @@ shot(MH_B(26), MH_B(27), (ctx, lt, t) => {
         for (let i = 0; i < 4; i++) {
             const wx = -320 + i * 520, wy = 520, ww = 420, wh = 760;
             ctx.save(); ctx.beginPath(); ctx.rect(wx, wy, ww, wh); ctx.clip();
-            ctx.fillStyle = rg(ctx, wx + ww / 2, wy + wh * 0.6, 20, 500, [[0, '#8a5a30'], [1, '#2a180c']]); ctx.fillRect(wx, wy, ww, wh);
-            mhHatShelf(ctx, wx - 40, wy + 150, ww + 80, 0.6, 30 + i, -0.4);
-            const P = Object.assign(mhTownsperson(120 + i * 7, { adult: true, worker: true, sex: 'm' }), { skin: MH_SKIN.hatterSick, topHat: false, bowler: false });
-            const tr = mhTremor(t, 0.9, 0.8, 40 + i), ex = Object.assign({}, TT_EX.work, { yaw: (i % 2 ? -0.25 : 0.25), lookY: 0.6, browIn: 0.8, sweat: 0.5, jaw: 0.03 + 0.04 * Math.abs(Math.sin(t * 11 + i)) });
-            ttFace(ctx, wx + ww / 2 + tr.wristY, wy + 380, 0.75, P, ex, Lt, t + i);
-            ctx.fillStyle = '#4a3020'; ctx.fillRect(wx, wy + 640, ww, 130);
-            const hx = wx + ww / 2 + 60 + tr.wristY * 3, hy = wy + 650; b5Hand(ctx, { x: hx, y: hy, ang: -1.2 + tr.wrist * 2, s: 0.8, flip: i % 2 === 1, skin: MH_SKIN.hatterSick, curl: [0.8, 0.8, 0.8, 0.7].map((c, k) => c + tr.fingers[k] * 2.5), tcurl: 0.4, tang: 0.2, spread: 0.05 });
+            // a working interior: back wall with shelves of hat blocks, a hanging lamp, then one or two whole workers
+            // at a bench (their legs behind it), each on their own trembling work cycle
+            ctx.fillStyle = rg(ctx, wx + ww / 2, wy + wh * 0.45, 20, 520, [[0, '#9a6a3a'], [0.6, '#5a3820'], [1, '#2a180c']]); ctx.fillRect(wx, wy, ww, wh);
+            mhHatShelf(ctx, wx - 40, wy + 120, ww + 80, 0.55, 30 + i, -0.4); mhHatShelf(ctx, wx - 40, wy + 250, ww + 80, 0.5, 50 + i, -0.4);
+            { const lx = wx + ww * (0.3 + 0.4 * (i % 2)), sw = 0.05 * Math.sin(t * 1.4 + i); ctx.save(); ctx.translate(lx, wy); ctx.rotate(sw); ctx.strokeStyle = '#1a100a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 150); ctx.stroke(); ctx.fillStyle = '#2a2020'; ctx.beginPath(); ctx.moveTo(-34, 170); ctx.lineTo(34, 170); ctx.lineTo(16, 140); ctx.lineTo(-16, 140); ctx.closePath(); ctx.fill(); glow(ctx, 0, 176, 200, '#ffc070', 0.5); ctx.restore(); }
+            const xs = i % 2 ? [wx + ww * 0.5] : [wx + ww * 0.3, wx + ww * 0.74], tasks = [['brush', 'shears'], ['inspect'], ['shears', 'stir'], ['crank']][i];
+            mhWorkRow2(ctx, t, wy + 560, 0.5, xs, 60 + i * 9, Lt, { women: i === 2 ? 1 : 0.25, tasks });
             ctx.restore();
             ctx.strokeStyle = '#1a100a'; ctx.lineWidth = 26; ctx.strokeRect(wx, wy, ww, wh); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh); ctx.moveTo(wx, wy + wh * 0.42); ctx.lineTo(wx + ww, wy + wh * 0.42); ctx.stroke();
             ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.beginPath(); ctx.moveTo(wx + 14, wy + 14); ctx.lineTo(wx + ww * 0.4, wy + 14); ctx.lineTo(wx + 14, wy + wh * 0.3); ctx.closePath(); ctx.fill();
