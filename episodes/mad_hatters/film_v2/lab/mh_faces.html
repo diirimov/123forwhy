@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/core.js"></script><script src="../src/beat_map.js"></script><script src="../src/motion.js"></script><script src="../src/stage.js"></script><script src="../src/fx.js"></script>
+<script src="../src/k2_base.js"></script><script src="../src/k2_lib.js"></script><script src="../src/k2_face.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/tt_body.js"></script>
+<script src="../src/mh_cast.js"></script>
+<script src="tt_sheet.js"></script>
+<script>
+window.ready = sheetFonts();
+window.renderFrame = function (t) {
+  const page = location.hash.slice(1) || 'stages';
+  const c = document.getElementById('c').getContext('2d');
+  const Lt = { x: 0.55, key: '#ffc890', amb: '#1a1020', rim: '#9ab0e0', rimK: 0.8, k: 1 };
+  c.fillStyle = '#2a2026'; c.fillRect(0, 0, 1080, 1920);
+  if (page === 'stages') {
+    const ex = [TT_EX.proud, TT_EX.tired, Object.assign({}, TT_EX.strainH, { openL: 0.4 }), TT_EX.tired];
+    for (let i = 0; i < 4; i++) { const x = 270 + (i % 2) * 540, y = 380 + Math.floor(i / 2) * 900;
+      c.save(); c.beginPath(); c.rect(x - 268, y - 378, 536, 896); c.clip(); c.fillStyle = ['#3a2a22', '#30282a', '#22202a', '#2a2422'][i]; c.fillRect(x - 270, y - 380, 540, 900);
+      ttFace(c, x, y, 1.15, mhHatter(i + 1), ex[i], Lt, 1.3 + i, { still: true }); c.restore();
+      c.fillStyle = '#fff'; c.font = '700 30px Inter'; c.fillText('STAGE ' + (i + 1), x - 250, y + 490); }
+  } else if (page === 'girl') {
+    ttFace(c, 300, 560, 1.1, mhGirl(), TT_EX.delight, Lt, 1, { still: true });
+    ttFace(c, 800, 560, 1.1, mhGirl(), Object.assign({}, TT_EX.fear, { hat: 0 }), Lt, 1, { still: true });
+    ttFace(c, 300, 1400, 1.1, mhHatter(1, { topHat: true }), Object.assign({}, TT_EX.content, { yaw: 0.25 }), Lt, 1, { still: true });
+    ttFace(c, 800, 1400, 1.1, mhHatter(3), Object.assign({}, TT_EX.alarm, { yaw: -0.2 }), Lt, 1, { still: true });
+  }
+};
+</script></body></html>
