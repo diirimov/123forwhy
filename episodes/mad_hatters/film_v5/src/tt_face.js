@@ -244,6 +244,7 @@ function ttFace(ctx, x, y, s, P, ex, Lt, t = 0, o = {}) {
     ctx.strokeStyle = col(shade(S.dark, 0.45), 0.55); ctx.lineWidth = 2.4 / Math.max(0.5, s * 0.6); headPath(); ctx.stroke();
     // ---------------- hair
     ttHair(ctx, PP, e, Lt, t, fx);
+    if (PP.ribbon && PP.hair === 'bunFringe') ttHeadRibbon(ctx, PP, e, Lt, t, fx);
     ctx.save(); ctx.translate(0, pf * 0.8);
     for (const sd of [-1, 1]) ttBrow(ctx, PP, e, sd, fx, sd === far ? 0.86 : 1);
     if (P.scar) { const sx = P.scar * 76 + fx(38); ctx.lineCap = 'round';   // an old cut through the brow: it parts the hairs, a pale seam with a darker edge
@@ -760,5 +761,21 @@ function ttHand(ctx, x, y, s, rot, side, S, Lt, o = {}) {
         const a2 = a1 + 0.5 + c * 0.6, rx = qx + Math.cos(a2) * L2, ry = qy + Math.sin(a2) * L2; ctx.fillStyle = shade(S.base, 0.1); tube(ctx, qx, qy, rx, ry, 12, 10); ctx.fill(); }
     // knuckle highlights / tendon lines on the back
     if (back) { ctx.strokeStyle = col(S.light, 0.25); ctx.lineWidth = 3; F.forEach(([fx_, fy]) => { ctx.beginPath(); ctx.moveTo(fx_ * 0.6, 40); ctx.lineTo(fx_, fy + 8); ctx.stroke(); }); }
+    ctx.restore();
+}
+
+// V4: the adult daughter's red ribbon, tied over the crown behind her fringe with a small bow above the ear, so it reads
+// from the front (the bun's bow is behind her head)
+function ttHeadRibbon(ctx, P, e, Lt, t, fx) {
+    const rc = P.ribbon, lx = Lt.x ?? 0.5, y0 = -128, top = -292, sw = fbm(t * 0.8, 77) * 3;
+    ctx.save(); ctx.lineCap = 'round';
+    ctx.strokeStyle = shade(rc, 0.45); ctx.lineWidth = 19; ctx.beginPath(); ctx.moveTo(-156 + fx(-8), y0); ctx.quadraticCurveTo(fx(-14), top, 156 + fx(-8), y0); ctx.stroke();
+    ctx.strokeStyle = rc; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(-154 + fx(-8), y0); ctx.quadraticCurveTo(fx(-14), top, 154 + fx(-8), y0); ctx.stroke();
+    ctx.strokeStyle = col(tint(rc, 0.45), 0.55); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-120 + fx(-8), y0 - 46); ctx.quadraticCurveTo(fx(-14) - 20 * lx, top + 6, 110 + fx(-8), y0 - 50); ctx.stroke();
+    // the bow, on the side away from the light
+    const bx = 112 + fx(-8), by = -196; ctx.translate(bx, by); ctx.rotate(0.5);
+    for (const sd of [-1, 1]) { ctx.fillStyle = lg(ctx, 0, -20, sd * 40, 20, [[0, shade(rc, 0.2)], [0.6, rc], [1, shade(rc, 0.4)]]); ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(sd * 18, -26, sd * 44, -20, sd * 40, 2); ctx.bezierCurveTo(sd * 40, 18, sd * 18, 18, 0, 0); ctx.fill(); ctx.strokeStyle = col(shade(rc, 0.6), 0.7); ctx.lineWidth = 1.5; ctx.stroke(); }
+    ctx.fillStyle = shade(rc, 0.3); ctx.beginPath(); ctx.moveTo(-4, 4); ctx.quadraticCurveTo(-12 + sw, 30, -8 + sw, 50); ctx.lineTo(2 + sw, 48); ctx.quadraticCurveTo(-2, 26, 4, 4); ctx.fill();
+    ctx.fillStyle = shade(rc, 0.15); ellipse(ctx, 0, 0, 8, 9); ctx.fill();
     ctx.restore();
 }
