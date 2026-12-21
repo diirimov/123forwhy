@@ -51,7 +51,7 @@ shot(MH_B(27), MH_B(28), (ctx, lt, t) => {
         // his trembling hand and the spoon: up from the bowl, shaking, the soup falling back
         const hx = 470 + tr.wristY * 6, hy = lerp(1600, 1380, lift) + tr.wristY * 4, ang = -0.9 + tr.wrist * 3, S = MH_SKIN.hatterOld;
         // his arm from his shoulder: the elbow rests on the table, the forearm rises in the shirt sleeve to the cuff
-        const elx = 200 + 10 * up, ely = 1540 - 30 * up, fa = Math.atan2(hy - ely, hx - elx);
+        const elx = 200 + 10 * lift, ely = 1540 - 30 * lift, fa = Math.atan2(hy - ely, hx - elx);
         b5Sleeve(ctx, 90, 1220, elx, ely, 92, 80, '#e4dccb', '#efe8da', 1);
         b5Sleeve(ctx, elx, ely, hx - Math.cos(fa) * 60, hy - Math.sin(fa) * 60, 74, 56, '#e4dccb', '#f4eee2', 1);
         const H = { x: hx, y: hy, ang, s: 1.2, flip: false, skin: S, curl: [1.25, 1.35, 1.4, 1.3].map((c, i) => c + tr.fingers[i]), tcurl: 0.6, tang: -0.15, spread: 0 }, p = mhHandTips(H).pinch;

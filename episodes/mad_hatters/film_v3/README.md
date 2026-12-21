@@ -10,6 +10,11 @@ the opening there is no narration.
 
 V1 (`../film/`) and V2 (`../film_v2/`) are kept untouched. V3 started as a copy of V2.
 
+## Verified (ffprobe / ebur128 on the encoded MP4)
+1080×1920, r_frame_rate 60/1, avg 60/1, **3600 frames** (counted), duration 60.000 s, H.264 High yuv420p, AAC 48 kHz
+stereo; **−14.0 LUFS integrated, peak −1.2 dBFS** after AAC; no black frames; 56.7 MB. The contact sheet of the
+encoded file is `../MAD_HATTERS_FINAL_CONTACT_SHEET.jpg`.
+
 ## Fixes requested after V2 approval (0–16 s)
 | # | Note | Change |
 |---|---|---|
