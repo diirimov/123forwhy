@@ -1,5 +1,5 @@
 """
-THE MAD HATTERS — scene sound effects for the opening (0 - 16.364 s). Synthesised and non-vocal (no breaths, no
+THE MAD HATTERS — scene sound effects for the whole film (0 - 60 s; V3 adds 16.4 - 60 s). Synthesised and non-vocal (no breaths, no
 voices), placed on picture actions and the beat map, high-passed at 90 Hz and kept well under the music.
 Writes sfx/SFX_STEM.wav and sfx/FILM_MIX_SFX.wav = FILM_MIX.wav (approved music + narration) + the stem.
 Run from film/:  python3 tools/mh_sfx.py [--gain-db X]
@@ -86,6 +86,39 @@ put(splash(0.35, 0.3), 12.82); put(tink(0.6, 0.25, 0.18), 12.83)
 put(swish(0.5, 0.22, 900, 5000), 13.17, pan=0.2); put(swish(0.5, 0.22, 900, 5000), 13.41, pan=0.2)
 put(hiss(0.9, 1.2, 1800, 6000, 0.5, 0.3), 13.64)
 put(ring(1.0), 14.546); put(thump(0.4, 60), 14.546)
+
+# ==== V3: 16.4 - 60 s =========================================================================================
+# ---- C1: the factory years go by (belts, steam); C2-C5: the body - soft glassy mercury shimmers, never voices
+put(belts(1.7, 0.9), 16.56); put(hiss(1.5, 0.5, a=0.3, r=0.5), 16.6, pan=-0.2)
+put(swish(0.35, 0.5, 300, 2000), 17.9)
+for t0, g in ((18.30, 0.35), (20.05, 0.3), (21.9, 0.35), (23.7, 0.3)): put(ring(g, 1.4), t0)
+for t in ev('clap'):
+    if 23.6 < t < 25.4: put(tink(0.75, 0.12, 0.12), t + 0.01, pan=0.2)          # the neuron misfires
+# ---- D1: the needle misses the eye twice; D2: the shears slip and fall; D3: the clock ticks at night
+for t0 in (25.98, 26.76): put(tink(1.7, 0.09, 0.16), t0, pan=0.15)
+put(swish(0.3, 0.25, 600, 3000), 28.2, pan=0.3); put(thump(0.4, 180), 28.48, pan=0.3); put(tink(0.55, 0.3, 0.3), 28.49, pan=0.3)
+for t in ev('beat'):
+    if 29.09 < t < 30.9: put(clop(0.32), t + 0.005, pan=-0.15)
+# ---- E1: the cup rattles when he snaps; E2: the hat falls; E4: the slam and the tools jumping
+for k in range(6): put(tink(rng.uniform(0.95, 1.15), 0.14, 0.4 * (1 - k / 7)), 33.18 + k * 0.03, pan=0.3)
+put(swish(0.3, 0.3, 400, 2200), 34.8); put(thump(0.35, 120), 35.2)
+put(thump(1.0, 70), 36.38); put(thump(0.5, 140), 36.385)
+for k, dt in enumerate((0.05, 0.11, 0.19, 0.3)): put(tink(rng.uniform(0.5, 0.8), 0.12, 0.25 * (1 - k / 5)), 36.38 + dt, pan=rng.uniform(-0.4, 0.4))
+# ---- F: the street - a soft wheel rumble and distant hooves; F5 the cart passing the workshops
+n = int(7.2 * SR); tt = np.arange(n) / SR; put(lp(noise(n), 200) * np.minimum(1, tt / 0.4) * np.minimum(1, (7.2 - tt) / 0.4) * 0.04, 40.0, pan=0.2)
+for t in ev('eighth'):
+    if 43.7 < t < 45.4 and rng.random() < 0.7: put(clop(rng.uniform(0.25, 0.4)), t + 0.01, pan=-0.4)
+n = int(1.8 * SR); tt = np.arange(n) / SR; put(lp(noise(n), 260) * np.sin(np.pi * tt / 1.8) * 0.07, 45.46, pan=0.0)
+# ---- G: years later - the spoon in the bowl, the spill, the help; the match cut tink
+put(tink(1.3, 0.15, 0.2), 47.95); put(splash(0.25, 0.35), 48.5, pan=-0.1)
+for t in ev('watch'):
+    if 49.1 < t < 49.95: put(tink(rng.uniform(1.25, 1.4), 0.1, 0.12), t, pan=0.1)   # the spoon chatters on the rim
+put(tink(1.3, 0.15, 0.16), 51.0); put(swish(0.2, 0.4, 300, 1500), 51.3)
+# ---- H1: the newspaper spins in and slaps down on the crash; H2 the hats fly; H3 the watch ticks into the loop
+put(swish(0.45, 0.85, 900, 6000), 53.7); put(thump(0.6, 110), 54.545); put(swish(0.5, 0.08, 1500, 7000), 54.545)
+for k in range(5): put(swish(0.3, 0.25, 700, 4000), 56.45 + k * 0.07, pan=-0.5 + k * 0.25)
+for t in ev('beat'):
+    if 57.3 < t < 60.0: put(tink(1.5, 0.06, 0.1 * (1 - (t - 57.3) / 3)), t, pan=0.3)
 
 OUT = np.stack([hp(OUT[:, 0], 90), hp(OUT[:, 1], 90)], 1) * 10 ** (GAIN / 20)
 os.makedirs(os.path.join(ROOT, 'sfx'), exist_ok=True)

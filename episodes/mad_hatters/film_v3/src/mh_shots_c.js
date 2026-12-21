@@ -145,7 +145,7 @@ shot(MH_B(16), MH_B(17), (ctx, lt, t) => {
         ctx.fillStyle = lg(ctx, 0, 1420, 0, 1920, [[0, '#8a5a32'], [0.08, '#5a3820'], [1, '#22140a']]); ctx.fillRect(-200, 1420, 1500, 600); ttGrime(ctx, -200, 1420, 1500, 500, 0.3, 6);
         ctx.save(); ctx.translate(180, 1500); mhHatSide(ctx, 'bowler', 1.4, '#4a3a30', 0.6); ctx.restore();
         // his right hand: working the shears at the bench, the shears slip out, the hand comes up and he looks at it
-        const lift = easeInOut(span(t, 28.3, 28.8), 2), hx = lerp(700, 640, lift) + tr.wristY * (1 + 2 * lift), hy = lerp(1500, 1180, lift) + tr.wristY * 2, cut = t < slip ? Math.sin(t * 14) * 0.08 : 0;
+        const lift = easeInOut(span(t, 28.3, 28.8), 2), hx = lerp(700, 770, lift) + tr.wristY * (1 + 2 * lift), hy = lerp(1500, 1250, lift) + tr.wristY * 2, cut = t < slip ? Math.sin(t * 14) * 0.08 : 0;
         const ang = lerp(-0.35, -1.75, lift) + tr.wrist * 2;
         MH_ARM(ctx, hx, hy, ang, 360, S, 900);
         if (t < slip + 0.35) { const sx = hx + 150 + 300 * fall * fall * 0.2, sy = hy + 30 + 700 * fall * fall, rot = 0.2 + 2.5 * fall;
@@ -180,7 +180,10 @@ shot(MH_B(17) + MH_BAR / 2, MH_B(18), (ctx, lt, t) => {
         ctx.fillStyle = lg(ctx, 0, 1080, 0, 1920, [[0, '#5a4a6a'], [1, '#2a2238']]); ctx.beginPath(); ctx.moveTo(-100, 1080); ctx.bezierCurveTo(200, 1010, 760, 1040, 1200, 1100); ctx.lineTo(1200, 2100); ctx.lineTo(-100, 2100); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = 'rgba(200,190,230,0.25)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-100, 1086); ctx.bezierCurveTo(200, 1016, 760, 1046, 1200, 1106); ctx.stroke();
         // his hand on the quilt, fingers twitching
-        const tr = mhTremor(t, 0.5, 0.2, 5); b5Hand(ctx, { x: 820, y: 1300, ang: -2.6 + tr.wrist, s: 1.3, flip: false, skin: MH_SKIN.hatter, curl: [0.5, 0.5, 0.45, 0.4].map((c, i) => c + tr.fingers[i] * 2), tcurl: 0.3, tang: 0.4, spread: 0.05 });
+        // his hand gripping the quilt's edge below his chin, the fingers twitching; the wrist disappears under the quilt
+        const tr = mhTremor(t, 0.5, 0.2, 5); b5Hand(ctx, { x: 780, y: 1215, ang: -1.5 + tr.wrist, s: 1.1, flip: false, skin: MH_SKIN.hatter, curl: [1.45, 1.5, 1.5, 1.45].map((c, i) => c + tr.fingers[i] * 2), tcurl: 0.6, tang: 0.2, spread: 0.02 });
+        ctx.fillStyle = lg(ctx, 0, 1150, 0, 1300, [[0, '#4e4060'], [1, '#3a2e4c']]); ctx.beginPath(); ctx.moveTo(650, 1320); ctx.bezierCurveTo(680, 1150, 870, 1140, 910, 1320); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(200,190,230,0.2)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(652, 1316); ctx.bezierCurveTo(682, 1152, 868, 1142, 908, 1316); ctx.stroke();
     });
     // a band of moonlight across his eyes
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 0, 560, 0, 900, [[0, 'rgba(169,188,255,0)'], [0.5, 'rgba(169,188,255,0.22)'], [1, 'rgba(169,188,255,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();

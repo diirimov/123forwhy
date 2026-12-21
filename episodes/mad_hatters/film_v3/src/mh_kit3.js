@@ -33,7 +33,7 @@ function mhSeasonWindow(ctx, x, y, w, h, u, t) {
     ctx.strokeStyle = '#3a2a20'; ctx.lineCap = 'round'; ctx.lineWidth = w * 0.05; ctx.beginPath(); ctx.moveTo(x + w * 0.7, y + h); ctx.lineTo(x + w * 0.66, y + h * 0.35); ctx.stroke();
     ctx.lineWidth = w * 0.02; for (const [a, l] of [[-2.2, 0.3], [-1.0, 0.28], [-2.7, 0.22], [-0.5, 0.2]]) { ctx.beginPath(); ctx.moveTo(x + w * 0.66, y + h * 0.42); ctx.lineTo(x + w * 0.66 + Math.cos(a) * w * l, y + h * 0.42 + Math.sin(a) * w * l); ctx.stroke(); }
     const leaf = i === 2 ? (f > 0 ? B.leaf : null) : M('leaf'), la = i === 2 ? f : i === 1 ? 1 - f * 1 : 1;
-    if (leaf && la > 0.02) { const r = rngFrom(41); for (let k = 0; k < 70; k++) { const px = x + w * (0.66 + (r() - 0.5) * 0.6), py = y + h * (0.22 + r() * 0.3); ctx.fillStyle = col(r() < 0.5 ? leaf : shade(leaf, 0.25), 0.85 * la); ellipse(ctx, px + Math.sin(t * 1.5 + k) * 2, py, w * 0.03, w * 0.022, r() * 3); ctx.fill(); } }
+    if (leaf && la > 0.02) { const r = rngFrom(41); for (let k = 0; k < 70; k++) { const px = x + w * (0.66 + (r() - 0.5) * 0.6), py = y + h * (0.22 + r() * 0.3); ctx.fillStyle = col(r() < 0.5 ? leaf : mix(leaf, '#1a2010', 0.25), 0.85 * la); ellipse(ctx, px + Math.sin(t * 1.5 + k) * 2, py, w * 0.03, w * 0.022, r() * 3); ctx.fill(); } }
     // falling leaves (autumn) and snow (winter)
     const fallA = i === 1 ? 1 : i === 0 ? f : 0, snowA = i === 2 ? 1 : i === 1 ? f : i === 3 ? 1 - f : 0;
     for (let k = 0; k < 26; k++) { const r = rngFrom(k + 500), sp = 0.15 + r() * 0.15, ph = (t * sp + r()) % 1, px = x + w * (r() + Math.sin(t * 1.3 + k) * 0.05), py = y + ph * h;

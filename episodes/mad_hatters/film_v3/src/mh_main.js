@@ -80,9 +80,9 @@ function mhEndTitle(ctx, t) {
 window.renderFrame = function (t) {
     renderShotPost(octx, t);
     // dissolves: memory in (4.545) as a warm bloom crossfade
-    const XF = [[4.545, 0.22, '255,214,150'], [47.273, 0.3, '255,214,150'], [57.273, 0.25, '200,200,255']];
-    for (const [tc, d, c] of XF) if (t >= tc && t < tc + d) { const sh0 = findShot(tc - 1 / 60); renderShotPost(hctx, tc - 1 / 60, sh0); const q = (t - tc) / d;
-        octx.save(); octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalAlpha = 1 - smooth(q); octx.drawImage(HOLD, 0, 0); octx.restore(); flash(octx, 0.45 * Math.sin(q * Math.PI), c); }
+    const XF = [[4.545, 0.22, '255,214,150', 0.45], [47.273, 0.3, '255,214,150', 0.16], [57.273, 0.25, '200,200,255', 0.12]];
+    for (const [tc, d, c, fk] of XF) if (t >= tc && t < tc + d) { const sh0 = findShot(tc - 1 / 60); renderShotPost(hctx, tc - 1 / 60, sh0); const q = (t - tc) / d;
+        octx.save(); octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalAlpha = 1 - smooth(q); octx.drawImage(HOLD, 0, 0); octx.restore(); flash(octx, fk * Math.sin(q * Math.PI), c); }
     for (const [c, k, colr] of MH_FLASH) if (t >= c && t < c + 0.4) flash(octx, k * Math.exp(-(t - c) / 0.07), colr);
     mhTitle(octx, t);
     mhMercuryWord(octx, t);

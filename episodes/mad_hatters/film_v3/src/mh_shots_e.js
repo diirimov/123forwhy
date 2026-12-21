@@ -50,7 +50,10 @@ shot(MH_B(27), MH_B(28), (ctx, lt, t) => {
         mhBowl(ctx, 560, 1560, 1.0, t, { ripple: spill, rx: 0 });
         // his trembling hand and the spoon: up from the bowl, shaking, the soup falling back
         const hx = 470 + tr.wristY * 6, hy = lerp(1600, 1380, lift) + tr.wristY * 4, ang = -0.9 + tr.wrist * 3, S = MH_SKIN.hatterOld;
-        MH_ARM(ctx, hx, hy, ang, 360, S, 900);
+        // his arm from his shoulder: the elbow rests on the table, the forearm rises in the shirt sleeve to the cuff
+        const elx = 200 + 10 * up, ely = 1540 - 30 * up, fa = Math.atan2(hy - ely, hx - elx);
+        b5Sleeve(ctx, 90, 1220, elx, ely, 92, 80, '#e4dccb', '#efe8da', 1);
+        b5Sleeve(ctx, elx, ely, hx - Math.cos(fa) * 60, hy - Math.sin(fa) * 60, 74, 56, '#e4dccb', '#f4eee2', 1);
         const H = { x: hx, y: hy, ang, s: 1.2, flip: false, skin: S, curl: [1.25, 1.35, 1.4, 1.3].map((c, i) => c + tr.fingers[i]), tcurl: 0.6, tang: -0.15, spread: 0 }, p = mhHandTips(H).pinch;
         b5Hand(ctx, Object.assign({}, H, { only: 'body' })); const bw = [p[0] + 150, p[1] - 90]; mhSpoon(ctx, bw[0], bw[1], 0.95, Math.atan2(p[1] - bw[1], p[0] - bw[0]) + Math.PI, 0.8 * (1 - spill)); b5Hand(ctx, Object.assign({}, H, { only: 'thumb' }));
         for (let k = 0; k < 6; k++) { const q = spill * 1.6 - k * 0.12; if (q > 0 && q < 1) { ctx.fillStyle = 'rgba(200,138,58,0.9)'; ellipse(ctx, bw[0] + (k - 3) * 6, lerp(bw[1] + 10, 1560, q * q), 6, 9); ctx.fill(); } }
@@ -93,15 +96,19 @@ shot(MH_B(29), MH_B(30), (ctx, lt, t) => {
         mhBowl(ctx, 560, 1580, 1.0, t, {});
         // his fist with the spoon rises from the bowl to his mouth, her hand wrapped round it
         const S = MH_SKIN.hatterOld, hx = lerp(560, 520, up) + tr.wristY * 6, hy = lerp(1560, 1180, up) + tr.wristY * 4, ang = lerp(-0.6, -1.3, up) + tr.wrist * 3;
-        MH_ARM(ctx, hx, hy, ang, 360, S, 900);
+        // his arm from his shoulder: the elbow rests on the table, the forearm rises in the shirt sleeve to the cuff
+        const elx = 200 + 10 * up, ely = 1540 - 30 * up, fa = Math.atan2(hy - ely, hx - elx);
+        b5Sleeve(ctx, 90, 1220, elx, ely, 92, 80, '#e4dccb', '#efe8da', 1);
+        b5Sleeve(ctx, elx, ely, hx - Math.cos(fa) * 60, hy - Math.sin(fa) * 60, 74, 56, '#e4dccb', '#f4eee2', 1);
         const H = { x: hx, y: hy, ang, s: 1.2, flip: true, skin: S, curl: [1.25, 1.35, 1.4, 1.3].map((c, i) => c + tr.fingers[i]), tcurl: 0.6, tang: -0.15, spread: 0 }, p = mhHandTips(H).pinch;
         b5Hand(ctx, Object.assign({}, H, { only: 'body' }));
         const bw = [lerp(p[0] - 140, hm[0] + 40, up), lerp(p[1] - 120, hm[1] + 20, up)]; mhSpoon(ctx, bw[0], bw[1], 0.95, Math.atan2(p[1] - bw[1], p[0] - bw[0]) + Math.PI, 0.8 * (1 - eat));
         b5Hand(ctx, Object.assign({}, H, { only: 'thumb' }));
         // her hand: from the right, it closes over his and holds it steady
-        const sx = lerp(1200, hx + 70, take), sy = lerp(1700, hy + 40, take);
-        MH_ARM(ctx, sx, sy, Math.PI + 0.35, 330, MH_SKIN.girl, 900);
-        b5Hand(ctx, { x: sx, y: sy, ang: Math.PI + 0.35, s: 1.05, flip: true, skin: MH_SKIN.girl, curl: [0.75, 0.8, 0.85, 0.8], tcurl: 0.35, tang: 0.4, spread: 0.02 });
+        const sx = lerp(780, hx + 70, take), sy = lerp(1480, hy + 40, take), gex = 900, gey = 1560 - 20 * take, ga = Math.atan2(sy - gey, sx - gex);
+        b5Sleeve(ctx, 980, 1180, gex, gey, 80, 70, '#4e6a4a', '#55724f', 1);
+        b5Sleeve(ctx, gex, gey, sx - Math.cos(ga) * 50, sy - Math.sin(ga) * 50, 62, 46, '#4e6a4a', '#f2ead8', 1);
+        b5Hand(ctx, { x: sx, y: sy, ang: ga, s: 1.05, flip: true, skin: MH_SKIN.girl, curl: [0.75, 0.8, 0.85, 0.8], tcurl: 0.35, tang: 0.4, spread: 0.02 });
     });
     bd2Light(ctx, '#7a5a48', [{ x: 120, y: 900, r: 1300, c: '#ffc888', k: 0.7 }]);
 }, { post: { grade: 'rgba(140,80,30,0.22)', vig: 0.9 } });

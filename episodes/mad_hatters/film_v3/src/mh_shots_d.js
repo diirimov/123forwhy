@@ -37,8 +37,14 @@ shot(MH_B(19), MH_B(20), (ctx, lt, t) => {
         ttFace(ctx, 380, 760, 1.15, MH_H3, ex, MH_LT_GREY, t);
         ctx.fillStyle = lg(ctx, 0, 1460, 0, 1920, [[0, '#7a5434'], [0.08, '#4a3020'], [1, '#1a100a']]); ctx.fillRect(-200, 1460, 1500, 600);
         ctx.save(); ctx.translate(385, 1560); mhHatSide(ctx, 'top', 1.1, '#3a3038', -0.5); ctx.restore();
-        for (const [sd, ox] of [[-1, 250], [1, 520]]) { const hx = ox + tr.wristY * 3 * sd, hy = 1560 + tr.wristY * 2; MH_ARM(ctx, hx, hy, sd < 0 ? -1.1 : Math.PI + 1.1, 340, S, 800);
-            b5Hand(ctx, { x: hx, y: hy, ang: (sd < 0 ? -1.1 : Math.PI + 1.1) + tr.wrist * 2, s: 1.3, flip: sd > 0, skin: S, curl: [1.1, 1.15, 1.2, 1.1].map((c, i) => c + tr.fingers[i] * 2.5), tcurl: 0.5, tang: 0, spread: 0 }); }
+        // arms from his shoulders: upper arm down to an elbow at his side, the forearm forward and down to the brim
+        for (const [sd, ox] of [[-1, 250], [1, 520]]) { const hx = ox + tr.wristY * 3 * sd, hy = 1560 + tr.wristY * 2;
+            const shx = 380 + sd * 215, shy = 1120, elx = 380 + sd * 300 + 6 * Math.sin(t * 3 + sd), ely = 1390 + 4 * snap;
+            b5Sleeve(ctx, shx, shy, elx, ely, 70, 58, '#e8e0d0', '#f4eee2', 1);
+            b5Sleeve(ctx, elx, ely, hx, hy, 70, 50, S.base, S.base, 1);
+            ctx.fillStyle = '#ece4d4'; ellipse(ctx, elx + (hx - elx) * 0.12, ely + (hy - ely) * 0.12, 46, 30, Math.atan2(hy - ely, hx - elx) + Math.PI / 2); ctx.fill();
+            const a = Math.atan2(hy - ely, hx - elx);
+            b5Hand(ctx, { x: hx, y: hy, ang: a + tr.wrist * 2, s: 1.3, flip: sd > 0, skin: S, curl: [1.1, 1.15, 1.2, 1.1].map((c, i) => c + tr.fingers[i] * 2.5), tcurl: 0.5, tang: 0, spread: 0 }); }
     });
     bd2Light(ctx, '#8a7670', [{ x: 0, y: 400, r: 1500, c: '#f0e0c8', k: 0.6 }]);
 }, { post: { grade: 'rgba(70,70,80,0.2)', vig: 0.9 } });
@@ -84,16 +90,16 @@ shot(MH_B(21), MH_B(21) + MH_BAR / 2, (ctx, lt, t) => {
     const sk = shake(t, 26 * imp, 9), cam = { x: sk.x, y: sk.y, z: 1.0 + 0.04 * imp, r: 0.01 * imp };
     soft(ctx, 'e4bg', 8, c => mhDayShop(c, t, { x: -200, y: 700, z: 1.6, r: 0 }, {}));
     layer(ctx, cam, 1, () => {
-        ctx.fillStyle = lg(ctx, 0, 1080, 0, 1920, [[0, '#8a5e3a'], [0.1, '#6a4428'], [1, '#2a180c']]); ctx.fillRect(-200, 1080, 1500, 900); ttGrime(ctx, -200, 1080, 1500, 800, 0.35, 8);
+        ctx.fillStyle = lg(ctx, 0, 960, 0, 1920, [[0, '#8a5e3a'], [0.1, '#6a4428'], [1, '#2a180c']]); ctx.fillRect(-200, 960, 1500, 1000); ttGrime(ctx, -200, 960, 1500, 900, 0.35, 8);
         // the tools jump on the impact and settle
         const jump = (k, x, y) => { const h = d > 0 ? Math.abs(Math.sin(d * 18 + k)) * Math.exp(-d / (0.12 + k * 0.02)) * (60 + k * 20) : 0; return [x, y - h]; };
-        { const p = jump(1, 820, 1500); mhShears(ctx, p[0], p[1], 1.1, 0.4 + (d > 0 ? Math.sin(d * 20) * 0.3 * Math.exp(-d / 0.15) : 0), 0.15); }
-        for (const [k, x, c] of [[2, 230, '#c8202c'], [3, 330, '#2a4a8a'], [4, 1000, '#d8b040']]) { const p = jump(k, x, 1420); ctx.fillStyle = shade(c, 0.3); ctx.fillRect(p[0] - 40, p[1] - 70, 80, 70); ctx.fillStyle = c; ellipse(ctx, p[0], p[1] - 70, 40, 14); ctx.fill(); ctx.fillStyle = '#d8c8a0'; ellipse(ctx, p[0], p[1] - 70, 12, 5); ctx.fill(); }
-        if (d > 0) ttMotes(ctx, t, 300, 1150, 500, 300, 40, '#e8d8b8', 0.7 * Math.exp(-d / 0.4), 11);
+        { const p = jump(1, 840, 1180); mhShears(ctx, p[0], p[1], 1.1, 0.4 + (d > 0 ? Math.sin(d * 20) * 0.3 * Math.exp(-d / 0.15) : 0), 0.15); }
+        for (const [k, x, c] of [[2, 230, '#c8202c'], [3, 330, '#2a4a8a'], [4, 1000, '#d8b040']]) { const p = jump(k, x, k === 3 ? 1130 : 1160); ctx.fillStyle = shade(c, 0.3); ctx.fillRect(p[0] - 40, p[1] - 70, 80, 70); ctx.fillStyle = c; ellipse(ctx, p[0], p[1] - 70, 40, 14); ctx.fill(); ctx.fillStyle = '#d8c8a0'; ellipse(ctx, p[0], p[1] - 70, 12, 5); ctx.fill(); }
+        if (d > 0) ttMotes(ctx, t, 300, 900, 500, 300, 40, '#e8d8b8', 0.7 * Math.exp(-d / 0.4), 11);
         // the fist on the table, the arm down from the top
-        const fx = 560 + tr.wristY * (1 - imp), fy = lerp(700, 1230, down) + 8 * imp;
-        MH_ARM(ctx, fx, fy, 1.45 + tr.wrist * 0.5, 380, S, 900);
-        b5Hand(ctx, { x: fx, y: fy, ang: 1.45 + tr.wrist, s: 1.9, flip: false, skin: S, curl: [1.45, 1.5, 1.5, 1.45], tcurl: 0.7, tang: -0.2, spread: 0 });
+        const fx = 560 + tr.wristY * (1 - imp), fy = lerp(480, 1060, down) + 8 * imp;
+        MH_ARM(ctx, fx, fy, 1.32 + tr.wrist * 0.5, 380, S, 900);
+        b5Hand(ctx, { x: fx, y: fy, ang: 1.32 + tr.wrist, s: 1.9, flip: false, skin: S, curl: [1.45, 1.5, 1.5, 1.45], tcurl: 0.7, tang: -0.2, spread: 0 });
     });
     if (d > 0) flash(ctx, 0.5 * Math.exp(-d / 0.06), '255,220,200');
     bd2Light(ctx, '#7a6460', [{ x: 540, y: 900, r: 1300, c: '#f0d8c0', k: 0.6 }]);
@@ -106,10 +112,11 @@ shot(MH_B(21) + MH_BAR / 2, MH_B(22), (ctx, lt, t) => {
     layer(ctx, cam, 1, () => {
         const ge = { yaw: -0.15, open: 1.2, browUp: 1, squint: 0, smile: 0, sad: 0.8, tear: 0.8 * well, lookX: -0.45, lookY: 0.1, hat: 0, hairLag: 0.5 * fl, roll: 0.06 * fl };
         mhKidBust(ctx, 540 + 20 * fl, 760 - 30 * fl, 1.25, ge, MH_LT_GREY, t, { head: true });
-        // both hands over her mouth, fingers together
-        const my = 760 + 160 * 1.25 - 30 * fl, ry = lerp(1700, my, hands);
-        b5Hand(ctx, { x: 360 + 20 * fl, y: ry + 150, ang: -0.35, s: 1.0, flip: false, skin: MH_KID.skin, curl: [0.25, 0.2, 0.18, 0.15], tcurl: 0.3, tang: 0.5, spread: 0 });
-        b5Hand(ctx, { x: 720 + 20 * fl, y: ry + 40, ang: Math.PI + 0.25, s: 1.0, flip: true, skin: MH_KID.skin, curl: [0.15, 0.12, 0.1, 0.1], tcurl: 0.2, tang: 0.6, spread: 0 });
+        // both hands come up over her mouth, fingers together; forearms in her green sleeves from the elbows
+        const by = (1 - hands) * 520, sx = 20 * fl;
+        const hands2 = [[-1, 452 + sx, 1062 + by, -1.1, 300 + sx, 1430 + by * 0.6], [1, 622 + sx, 1074 + by, Math.PI + 1.1, 760 + sx, 1440 + by * 0.6]];
+        for (const [sd, wx, wy, a, ex2, ey2] of hands2) { b5Sleeve(ctx, ex2, ey2, wx - Math.cos(a) * 30, wy - Math.sin(a) * 30, 62, 44, '#3e5a40', '#e8e0d0', 1);
+            b5Hand(ctx, { x: wx, y: wy, ang: a, s: 1.0, flip: sd > 0, skin: MH_KID.skin, curl: [0.18, 0.15, 0.14, 0.12], tcurl: 0.35, tang: 0.4, spread: 0 }); }
     });
     bd2Light(ctx, '#8a7670', [{ x: 100, y: 400, r: 1400, c: '#f0e0c8', k: 0.6 }]);
 }, { post: { grade: 'rgba(70,70,90,0.2)', vig: 0.95 } });
@@ -210,7 +217,18 @@ shot(MH_B(26), MH_B(27), (ctx, lt, t) => {
             ctx.fillStyle = '#2a1a12'; ctx.fillRect(wx, wy - 150, ww, 90); ctx.fillStyle = '#d8b060'; ctx.font = '700 40px Cinzel'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(['HATTER', 'HATS & CAPS', 'FELT WORKS', 'HATTER'][i], wx + ww / 2, wy - 105);
         }
         ctx.fillStyle = lg(ctx, 0, 1360, 0, 1920, [[0, '#4a4440'], [1, '#2a2622']]); ctx.fillRect(-600, 1360, 2400, 600);
-        ttGrime(ctx, -600, 1360, 2400, 560, 0.4, 13);
+        // flagstones, a kerb and cobbles, with the warm spill of each window on the wet pavement
+        ctx.strokeStyle = 'rgba(20,14,10,0.55)'; ctx.lineWidth = 4;
+        for (let r = 0; r < 4; r++) { const y0 = 1360 + r * 70; ctx.beginPath(); ctx.moveTo(-600, y0); ctx.lineTo(1800, y0); ctx.stroke(); for (let k = 0; k < 18; k++) { const x0 = -600 + k * 150 + (r % 2) * 75; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y0 + 70); ctx.stroke(); } }
+        ctx.fillStyle = '#5a524a'; ctx.fillRect(-600, 1640, 2400, 26); ctx.fillStyle = '#1e1a16'; ctx.fillRect(-600, 1666, 2400, 14);
+        { const r = rngFrom(77); for (let row = 0; row < 6; row++) for (let k = 0; k < 40; k++) { const cx = -600 + k * 62 + (row % 2) * 31 + r() * 6, cy = 1700 + row * 40 + r() * 4;
+            ctx.fillStyle = col(mix('#3a3632', '#5a544c', r()), 1); ellipse(ctx, cx, cy, 27, 15, 0); ctx.fill(); ctx.fillStyle = 'rgba(255,220,170,0.08)'; ellipse(ctx, cx - 4, cy - 5, 14, 5, 0); ctx.fill(); } }
+        for (let i = 0; i < 4; i++) { const wx = -320 + i * 520; ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 0, 1320, 0, 1900, [[0, 'rgba(255,190,110,0.32)'], [1, 'rgba(255,190,110,0)']]);
+            ctx.beginPath(); ctx.moveTo(wx, 1320); ctx.lineTo(wx + 420, 1320); ctx.lineTo(wx + 560, 1900); ctx.lineTo(wx - 140, 1900); ctx.closePath(); ctx.fill(); ctx.restore(); }
     });
+    // a gas lamp sliding past in the foreground (parallax)
+    layer(ctx, cam, 1.5, () => { const lx = 1180; ctx.fillStyle = '#16100c'; ctx.fillRect(lx - 16, 600, 32, 1400); ctx.fillRect(lx - 40, 1840, 80, 80);
+        ctx.fillRect(lx - 50, 470, 100, 20); ctx.beginPath(); ctx.moveTo(lx - 44, 490); ctx.lineTo(lx + 44, 490); ctx.lineTo(lx + 30, 600); ctx.lineTo(lx - 30, 600); ctx.closePath(); ctx.fillStyle = '#ffd890'; ctx.fill(); ctx.strokeStyle = '#16100c'; ctx.lineWidth = 8; ctx.stroke();
+        glow(ctx, lx, 545, 220, '#ffc870', 0.45); });
     bd2Light(ctx, '#6a5e70', [{ x: 540, y: 900, r: 1500, c: '#ffd8a0', k: 0.5 }]);
 }, { post: { grade: 'rgba(60,60,80,0.22)', vig: 0.95 } });
