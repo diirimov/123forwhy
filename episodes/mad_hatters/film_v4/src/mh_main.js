@@ -47,8 +47,8 @@ function mhTitle(ctx, t) {
 }
 // ---------------------------------------------------------------- MERCURY. (bar 9 tutti hit 14.546; held through the stop)
 function mhMercuryWord(ctx, t) {
-    const t0 = 14.546, t1 = 16.9; if (t < t0 - 0.01 || t > t1) return;
-    const q = easeOut(clamp((t - t0) / 0.12), 3), sc = lerp(1.6, 1, backOut(clamp((t - t0) / 0.28), 1.6)), out = easeIn(clamp((t - t1 + 0.2) / 0.2), 2);
+    const t0 = 14.546, t1 = 15.40; if (t < t0 - 0.01 || t > t1) return;
+    const q = easeOut(clamp((t - t0) / 0.12), 3), sc = lerp(1.6, 1, backOut(clamp((t - t0) / 0.28), 1.6)), out = easeIn(clamp((t - t1 + 0.14) / 0.14), 2);
     const y = 1330, shk = t - t0 < 0.3 ? (1 - (t - t0) / 0.3) * 18 * Math.sin((t - t0) * 80) : 0;
     ctx.save(); ctx.globalAlpha = q * (1 - out); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     const gb = ctx.createLinearGradient(0, y - 170, 0, y + 170); gb.addColorStop(0, 'rgba(0,0,0,0)'); gb.addColorStop(0.3, 'rgba(0,0,0,0.6)'); gb.addColorStop(0.7, 'rgba(0,0,0,0.6)'); gb.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gb; ctx.fillRect(0, y - 170, W, 340);
@@ -61,7 +61,7 @@ function mhMercuryWord(ctx, t) {
     const sx = lerp(-520, 520, clamp((t - t0) / 0.7)); const sg = ctx.createLinearGradient(sx - 60, 0, sx + 60, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,0.8)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sg; ctx.fillText('MERCURY.', 0, 0);
     ctx.restore();
 }
-const MH_FLASH = [[3.636, 0.2, '255,240,220'], [7.273, 0.35, '255,230,190'], [14.546, 0.75, '230,240,255'], [32.727, 0.4, '240,240,255'], [36.38, 0.3, '255,220,200'], [40.0, 0.3, '255,240,220'], [50.0, 0.45, '255,220,160'], [50.909, 0.3, '255,220,160']];
+const MH_FLASH = [[3.636, 0.2, '255,240,220'], [7.273, 0.35, '255,230,190'], [14.546, 0.4, '230,240,255'], [32.727, 0.4, '240,240,255'], [36.38, 0.3, '255,220,200'], [40.0, 0.3, '255,240,220'], [50.0, 0.45, '255,220,160'], [50.909, 0.3, '255,220,160']];
 // ---------------------------------------------------------------- MAD AS A HATTER (the end title: in on the final run, slams on the final hit)
 function mhEndTitle(ctx, t) {
     const t0 = 57.65, hit = 58.182; if (t < t0) return;

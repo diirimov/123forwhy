@@ -211,36 +211,58 @@ shot(MH_B(6), MH_B(7), (ctx, lt, t) => {
     ttMotes(ctx, t, 0, 200, 1080, 1300, 50, '#ffe8c0', 0.5, 16);
 }, { post: { grade: 'rgba(130,80,30,0.22)', vig: 0.8 } });
 // ---------------------------------------------------------------- B5 · the factory (10.909 – 12.727)
+// A slow lateral dolly along the benches at waist height: three rows of workers, each on their own work cycle and
+// tempo (brushing, shearing, inspecting, cranking, stirring, a short rest); an overhead line shaft drives the
+// machines through slapping leather belts; sun shafts through the steam; a lit near bench fills the bottom of frame.
+function mhLineShaft(ctx, t, y, x0, x1, pulleys, s = 1) {
+    const rot = t * 5.2;
+    ctx.fillStyle = '#1e1a1c'; ctx.fillRect(x0, y - 9 * s, x1 - x0, 18 * s); ctx.fillStyle = 'rgba(255,220,170,0.25)'; ctx.fillRect(x0, y - 7 * s, x1 - x0, 3 * s);
+    for (let x = x0 + 80; x < x1; x += 420) { ctx.fillStyle = '#2a2224'; ctx.fillRect(x - 10 * s, y - 120 * s, 20 * s, 110 * s); ctx.fillRect(x - 30 * s, y - 20 * s, 60 * s, 30 * s); }   // hangers
+    for (const [px, by, r] of pulleys) {
+        // the belt down to its machine (two runs), its stitched joint travelling
+        ctx.strokeStyle = '#3a2416'; ctx.lineWidth = 12 * s; ctx.beginPath(); ctx.moveTo(px - r * s, y); ctx.lineTo(px - 22 * s, by); ctx.moveTo(px + r * s, y); ctx.lineTo(px + 22 * s, by); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,210,150,0.3)'; ctx.lineWidth = 3 * s; ctx.stroke();
+        const q = ((t * 1.7 + px * 0.01) % 1), jx = lerp(px - r * s, px - 22 * s, q), jy = lerp(y, by, q); ctx.fillStyle = '#c8a070'; ctx.fillRect(jx - 7 * s, jy - 2 * s, 14 * s, 4 * s);
+        const qb = 1 - q, kx = lerp(px + r * s, px + 22 * s, qb), ky = lerp(y, by, qb); ctx.fillRect(kx - 7 * s, ky - 2 * s, 14 * s, 4 * s);
+        ctx.fillStyle = '#2e2628'; ellipse(ctx, px, y, r * s, r * s); ctx.fill(); ctx.strokeStyle = '#5a4a40'; ctx.lineWidth = 4 * s; ctx.stroke();
+        ctx.strokeStyle = '#6a5a50'; ctx.lineWidth = 5 * s; for (let k = 0; k < 5; k++) { const aa = rot + k * TAU / 5; ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px + Math.cos(aa) * r * 0.9 * s, y + Math.sin(aa) * r * 0.9 * s); ctx.stroke(); }
+        ctx.fillStyle = '#8a7a6a'; ellipse(ctx, px, y, 8 * s, 8 * s); ctx.fill();
+        // the machine it drives: a felting drum turning on the bench behind the workers
+        ctx.fillStyle = '#2a2224'; ctx.fillRect(px - 60 * s, by, 120 * s, 70 * s); ctx.fillStyle = lg(ctx, px - 60 * s, 0, px + 60 * s, 0, [[0, '#3a3032'], [0.5, '#7a6a5a'], [1, '#2a2224']]); ctx.fillRect(px - 50 * s, by - 46 * s, 100 * s, 46 * s);
+        ctx.strokeStyle = 'rgba(20,10,6,0.6)'; ctx.lineWidth = 3 * s; for (let k = 0; k < 4; k++) { const xx = px - 50 * s + (((rot * 18 + k * 25) % 100) * s); ctx.beginPath(); ctx.moveTo(xx, by - 46 * s); ctx.lineTo(xx, by); ctx.stroke(); }
+    }
+}
 shot(MH_B(7), MH_B(8), (ctx, lt, t) => {
-    const u = easeInOut(clamp(lt / 1.8), 2);
-    const cam = { x: lerp(260, -40, u), y: lerp(-40, 20, u), z: lerp(1.0, 1.1, u), r: 0 };
+    const u = easeInOut(clamp(lt / 1.82), 2);
+    const cam = { x: lerp(200, -60, u), y: lerp(180, 230, u), z: lerp(1.16, 1.22, u), r: 0 };
     mhFactory(ctx, t, cam, {});
     const Lt = { x: -0.5, key: '#ffe0b0', amb: '#2a2026', rim: '#ffe8c8', rimK: 0.7, k: 1 };
-    layer(ctx, cam, 0.55, () => { // a far row at the vats; a carrier crossing behind it
+    layer(ctx, cam, 0.5, () => mhLineShaft(ctx, t, 330, -500, 1700, [[-160, 820, 44], [420, 840, 52], [980, 820, 40], [1420, 830, 48]], 0.9));
+    layer(ctx, cam, 0.55, () => { // a far row; a carrier crossing behind it
         { const x = -300 + ((t - 10.6) * 140) % 1700; mhCarrier(ctx, t, x, 880 + 420 * 0.33, 0.33, 77, 1, 0.8, Lt, 'cones'); }
         mhWorkRow2(ctx, t, 880, 0.32, [-300, -140, 30, 200, 360, 520, 700, 860, 1040, 1220], 11, Lt, { women: 0.45, tasks: ['stir', 'brush', 'inspect', 'shears', 'brush', 'crank', 'rest', 'brush', 'shears', 'inspect'] });
-});
-    layer(ctx, cam, 0.65, () => { mhVat(ctx, -200, 1180, 0.8, t, 3);
-        // a man stirring the near vat with a long paddle, leaning into it on his own slow rhythm
-        { const a = t * TAU / (BM.beat * 3.1), P = mhTownsperson(88, { worker: true, adult: true, sex: 'm' }); P.beard = 0.8; P.hairCol = '#9a948a';
-          ttFigure(ctx, -40, 1240, 0.46, P, { dir: -1, turn: 0.45, lean: 0.2 + 0.06 * Math.sin(a), bend: 0.1, handN: [90 + 40 * Math.cos(a), 150 + 30 * Math.sin(a)], handF: [40 + 40 * Math.cos(a), 60 + 30 * Math.sin(a)], ex: Object.assign({}, TT_EX.work || {}, { lookY: 0.5, lookX: -0.2 }), headTurn: 0.4, tilt: 0.06 }, Lt, t);
-          ctx.strokeStyle = '#6a4426'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-150 + 20 * Math.cos(a), 900 + 20 * Math.sin(a)); ctx.lineTo(-190 + 10 * Math.cos(a), 1150); ctx.stroke(); }
-        { const x = 1300 - ((t - 10.6) * 190) % 1800; mhCarrier(ctx, t, x, 1060 + 420 * 0.46, 0.46, 31, -1, 1.1, Lt, 'pelts'); }   // behind the bench: it hides his legs
+    });
+    layer(ctx, cam, 0.7, () => { mhVat(ctx, -200, 1180, 0.8, t, 3);
+        { const x = 1300 - ((t - 10.6) * 190) % 1800; mhCarrier(ctx, t, x, 1060 + 420 * 0.46, 0.46, 31, -1, 1.1, Lt, 'pelts'); }
         mhWorkRow2(ctx, t, 1060, 0.44, [80, 280, 470, 660, 860, 1060], 3, Lt, { women: 0.5, tasks: ['inspect', 'shears', 'brush', 'rest', 'crank', 'brush'] }); mhVat(ctx, 1300, 1200, 0.9, t, 5); });
-    layer(ctx, cam, 0.85, () => { mhWorkRow2(ctx, t, 1400, 0.58, [-360, -100, 160, 680, 940, 1200], 7, Lt, { women: 0.35, tasks: ['shears', 'brush', 'inspect', 'brush', 'stir', 'shears'] });
-        // the hatter at the front bench (centre), working a pelt with the brush, in his waistcoat
-        const act = (t / (BM.beat * 2)) % 1, wk = Math.sin(act * TAU);
-        ttFigure(ctx, 420, 1400 + 420 * 0.62, 0.62, Object.assign({}, MH_H1, { outfit: 'hatter' }), { dir: 1, turn: 0.45, lean: 0.15, bend: 0.1, handN: [110 + 60 * wk, 300], handF: [-10, 310], ex: Object.assign({}, TT_EX.work, { lookY: 0.55, yaw: 0.15 }), headTurn: 0.35, tilt: 0.05 }, Lt, t);
-        ctx.fillStyle = lg(ctx, 0, 1400, 0, 1700, [[0, '#6a4426'], [0.15, '#3a2414'], [1, '#1a0e08']]); ctx.fillRect(250, 1400, 330, 600); ctx.fillStyle = '#7a5232'; ctx.fillRect(250, 1392, 330, 10);
-        mhPelt(ctx, 470, 1395, 0.42, t, { seed: 9, strokes: [[-200, 0, 200, 0, 0.5 + 0.5 * Math.sin(t)]] }); mhBasin(ctx, 330, 1400, 0.25, t, { vapour: 0.5 }); });
-    // sun shafts through the high windows, steam crossing them
-    layer(ctx, cam, 0.5, () => { ctx.save(); ctx.globalCompositeOperation = 'screen';
-        for (const [x0, a] of [[-300, 0.16], [0, 0.2], [300, 0.14], [600, 0.18], [900, 0.12]]) { ctx.fillStyle = lg(ctx, x0, 100, x0 + 600, 1800, [[0, `rgba(255,225,170,${a})`], [1, 'rgba(255,225,170,0)']]); ctx.beginPath(); ctx.moveTo(x0, 100); ctx.lineTo(x0 + 140, 100); ctx.lineTo(x0 + 760, 1800); ctx.lineTo(x0 + 520, 1800); ctx.closePath(); ctx.fill(); }
+    // volumetric sun shafts through the high windows, steam drifting through them
+    layer(ctx, cam, 0.6, () => { ctx.save(); ctx.globalCompositeOperation = 'screen';
+        for (const [x0, a] of [[-300, 0.16], [0, 0.22], [300, 0.14], [600, 0.2], [900, 0.12]]) { const fl = a * (0.85 + 0.15 * Math.sin(t * 0.9 + x0)); ctx.fillStyle = lg(ctx, x0, 100, x0 + 600, 1800, [[0, `rgba(255,225,170,${fl})`], [1, 'rgba(255,225,170,0)']]); ctx.beginPath(); ctx.moveTo(x0, 100); ctx.lineTo(x0 + 140, 100); ctx.lineTo(x0 + 760, 1800); ctx.lineTo(x0 + 520, 1800); ctx.closePath(); ctx.fill(); }
         ctx.restore(); });
-    bd2Fog(ctx, t, 900, 700, '#e8d8c0', 0.18, 14, 3, 1.4);
-    bd2Light(ctx, '#584848', [{ x: 300, y: 300, r: 1700, c: '#ffe8c0', k: 0.7 }, { x: 500, y: 1500, r: 800, c: '#ffd8a8', k: 0.25 }]);
-    ttMotes(ctx, t, 0, 200, 1080, 1500, 90, '#ffe8c0', 0.5, 21);
-}, { post: { grade: 'rgba(90,70,40,0.22)', vig: 0.9 } });
+    layer(ctx, cam, 0.9, () => { mhWorkRow2(ctx, t, 1330, 0.6, [-380, -120, 140, 640, 900, 1160], 7, Lt, { women: 0.4, tasks: ['shears', 'brush', 'inspect', 'brush', 'stir', 'shears'] });
+        // the hatter at the front bench (centre), working a pelt with the brush in long strokes, on his own rhythm
+        const act = (t / (BM.beat * 2)) % 1, wk = Math.sin(act * TAU);
+        ttFigure(ctx, 400, 1330 + 420 * 0.64, 0.64, Object.assign({}, MH_H1, { outfit: 'hatter' }), { dir: 1, turn: 0.45, lean: 0.15 + 0.03 * wk, bend: 0.1, handN: [110 + 60 * wk, 300], handF: [-10, 310], ex: Object.assign({}, TT_EX.work, { lookY: 0.55, yaw: 0.15 }), headTurn: 0.35, tilt: 0.05 }, Lt, t);
+        ctx.fillStyle = lg(ctx, 0, 1330, 0, 1640, [[0, '#6a4426'], [0.15, '#3a2414'], [1, '#1a0e08']]); ctx.fillRect(230, 1330, 340, 600); ctx.fillStyle = '#7a5232'; ctx.fillRect(230, 1322, 340, 10);
+        mhPelt(ctx, 450, 1325, 0.42, t, { seed: 9, strokes: [[-200, 0, 200, 0, 0.5 + 0.5 * Math.sin(t)]] }); mhBasin(ctx, 310, 1330, 0.25, t, { vapour: 0.5 }); });
+    bd2Fog(ctx, t, 900, 700, '#e8d8c0', 0.16, 14, 3, 1.4);
+    // the near bench (out of focus, warm): felt cones, a hat block, shears and a basin, sliding past faster than the room
+    layer(ctx, { x: cam.x * 1.5, y: cam.y, z: cam.z, r: 0 }, 1.3, () => soft(ctx, 'b5fg', 4, c => {
+        c.fillStyle = lg(c, 0, 1640, 0, 2300, [[0, '#9a6a40'], [0.06, '#6a4428'], [1, '#2a180c']]); c.fillRect(-600, 1640, 2400, 700); c.fillStyle = '#b07a48'; c.fillRect(-600, 1632, 2400, 12);
+        mhHatBlock(c, -120, 1660, 1.1, { felt: '#6a5446' }); mhHatBlock(c, 260, 1665, 0.95, { felt: '#3a3a44' }); mhBasin(c, 700, 1660, 0.6, t, { vapour: 0.7, seed: 4 }); mhShears(c, 1040, 1700, 1.2, 0.3, 0.2); mhPelt(c, 1360, 1680, 0.8, t, { seed: 21 }); mhHatBlock(c, 1700, 1660, 1.0, { felt: '#7a3a2a' }); }));
+    bd2Light(ctx, '#5a4a4a', [{ x: 300, y: 300, r: 1700, c: '#ffe8c0', k: 0.7 }, { x: 540, y: 1700, r: 900, c: '#ffc890', k: 0.35 }]);
+    ttMotes(ctx, t, 0, 150, 1080, 1700, 130, '#ffe8c0', 0.55, 21);
+}, { post: { grade: 'rgba(90,70,40,0.2)', vig: 0.85 } });
 // ---------------------------------------------------------------- B6 · the brush (12.727 – 13.636)
 shot(MH_B(8), MH_T(8, 3), (ctx, lt, t) => {
     const cam = { x: 0, y: 0, z: 1.02 + 0.04 * clamp(lt / 0.9), r: 0 };
@@ -285,24 +307,81 @@ shot(MH_T(8, 3), MH_B(9), (ctx, lt, t) => {
     });
     bd2Light(ctx, '#5a4440', [{ x: 200, y: 500, r: 1500, c: '#ffe0b0', k: 0.75 }, { x: 650, y: 1500, r: 800, c: '#ff9a40', k: 0.4 }]);
 }, { post: { grade: 'rgba(110,70,30,0.24)', vig: 0.95 } });
-// ---------------------------------------------------------------- B8 · MERCURY (14.546 – 16.364)
-shot(MH_B(9), MH_B(10) + 0.2, (ctx, lt, t) => {
-    const fz0 = BM.freezes[1].t0, fz1 = BM.freezes[1].t1;
-    const tv = t < fz0 ? t : t < fz1 ? fz0 : t - (fz1 - fz0);   // the world's clock stops on the musical stop
-    const hit = Math.exp(-lt / 0.12), cam = { x: 0, y: 0, z: 1.12 - 0.06 * easeOut(clamp(lt / 0.5), 3) + 0.03 * clamp((t - fz1) / 0.9), r: 0 };
-    const sk = shake(t, 12 * hit, 5); cam.x += sk.x; cam.y += sk.y;
-    soft(ctx, 'b8bg', 7, c => mhFactory(c, tv, { x: 300, y: 600, z: 1.4, r: 0 }, {}));
-    ctx.save(); ctx.fillStyle = 'rgba(10,14,24,0.45)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+// ---------------------------------------------------------------- B8a · MERCURY: the bottle in macro (14.546 – 15.455)
+// A quick push-in on the bottle on the tutti hit (no freeze): reflections of the windows slide over the glass as the
+// camera moves, the quicksilver beads roll inside, vapour drifts across, the background workshop breathes out of focus.
+function mhGlassSheen(ctx, s, t, u) {
+    const body = () => { ctx.beginPath(); ctx.moveTo(-120, 0); ctx.lineTo(-124, -300); ctx.quadraticCurveTo(-124, -360, -46, -390); ctx.lineTo(-40, -470); ctx.lineTo(40, -470); ctx.lineTo(46, -390); ctx.quadraticCurveTo(124, -360, 124, -300); ctx.lineTo(120, 0); ctx.quadraticCurveTo(0, 14, -120, 0); ctx.closePath(); };
+    ctx.save(); body(); ctx.clip(); ctx.globalCompositeOperation = 'screen';
+    // two window reflections (tall bright panes with a mullion) sliding across with the camera
+    for (const [x0, w, a] of [[-150 + 230 * u, 34, 0.55], [-60 + 170 * u, 14, 0.35]]) {
+        ctx.fillStyle = lg(ctx, x0 - w, 0, x0 + w, 0, [[0, 'rgba(255,240,215,0)'], [0.5, `rgba(255,240,215,${a})`], [1, 'rgba(255,240,215,0)']]);
+        ctx.fillRect(x0 - w, -460, 2 * w, 450); ctx.fillStyle = 'rgba(40,20,8,0.5)'; ctx.fillRect(x0 - 2, -460, 4, 450); ctx.fillRect(x0 - w, -260, 2 * w, 4); }
+    // a cold specular glint that rolls round the shoulder, flaring on the hit
+    const gx = lerp(-80, 70, u), gk = 0.6 + 0.4 * Math.exp(-(t - 14.546) / 0.15);
+    const gr = ctx.createRadialGradient(gx, -350, 0, gx, -350, 60); gr.addColorStop(0, `rgba(235,245,255,${gk})`); gr.addColorStop(1, 'rgba(235,245,255,0)'); ctx.fillStyle = gr; ctx.fillRect(gx - 60, -410, 120, 120);
+    ctx.restore();
+    // the quicksilver beads, rolling along the bottom as the bottle settles from the hit
+    ctx.save(); body(); ctx.clip();
+    for (let k = 0; k < 9; k++) { const r = rngFrom(k + 501), rr = 5 + r() * 12, x = -95 + r() * 190 + 22 * Math.sin(t * 3.1 + k) * Math.exp(-(t - 14.546) / 0.6), y = -8 - rr * 0.5;
+        ctx.fillStyle = lg(ctx, x, y - rr, x, y + rr, [[0, '#ffffff'], [0.45, '#b8c0cc'], [1, '#2a3038']]); ellipse(ctx, x, y, rr, rr * 0.62); ctx.fill(); }
+    ctx.restore();
+}
+shot(MH_B(9), MH_T(9, 3), (ctx, lt, t) => {
+    const u = clamp(lt / 0.91), hit = Math.exp(-lt / 0.1);
+    // the push: a fast start on the hit (the bottle rushes in), then a slow creep, never stopping
+    const z = 0.9 + 0.32 * easeOut(clamp(lt / 0.22), 3) + 0.1 * u, cam = { x: lerp(-40, 30, u), y: lerp(60, -20, u), z, r: lerp(-0.035, 0.02, u) };
+    soft(ctx, 'b8bg', 9, c => mhFactory(c, t, { x: 200 + 60 * u, y: 520, z: 1.5, r: 0 }, {}));
+    // warm bokeh of the workshop lamps, drifting with the camera
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let k = 0; k < 14; k++) { const r = rngFrom(k + 610), x = ((r() * 1300 - 110 - 90 * u * (0.5 + r())) % 1300 + 1300) % 1300 - 110, y = 120 + r() * 900, rr = 30 + r() * 60;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, `rgba(255,200,130,${0.25 + 0.15 * r()})`); g.addColorStop(0.7, `rgba(255,190,120,${0.12})`); g.addColorStop(1, 'rgba(255,190,120,0)'); ctx.fillStyle = g; ctx.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); } ctx.restore();
+    ctx.save(); ctx.fillStyle = 'rgba(16,12,20,0.35)'; ctx.fillRect(0, 0, W, H); ctx.restore();
     layer(ctx, cam, 1, () => {
-        ctx.fillStyle = lg(ctx, 0, 1120, 0, 1920, [[0, '#4a3020'], [0.06, '#2e1c10'], [1, '#120a06']]); ctx.fillRect(-200, 1120, 1500, 900);
-        mhBasin(ctx, 860, 1180, 0.5, tv, { vapour: 0.4 });
-        mhBottle(ctx, 500, 1170, 1.25, tv, { lx: 0.5, key: '#e8f0ff' });
-        mhPelt(ctx, 160, 1200, 0.45, tv, { seed: 13, strokes: [[-200, 0, 200, 0, 1]] });
-        // a few beads of quicksilver on the bench, trembling
-        for (let k = 0; k < 6; k++) { const r = rngFrom(k + 70), x = 300 + r() * 500, y = 1240 + r() * 120, rr = 6 + r() * 10; ctx.fillStyle = lg(ctx, x, y - rr, x, y + rr, [[0, '#ffffff'], [0.5, '#a8b0bc'], [1, '#2a3038']]); ellipse(ctx, x + Math.sin(tv * 20 + k) * 0.8, y, rr, rr * 0.6); ctx.fill(); }
-        mhVapour(ctx, 520, 600, tv, 0.55, 600, 600, 12);
+        // the bench top in macro: worn planks, a felt pelt and a basin out of focus behind, quicksilver drops on the wood
+        ctx.fillStyle = lg(ctx, 0, 1080, 0, 2100, [[0, '#8a5c36'], [0.1, '#6a4428'], [0.6, '#4a2e1a'], [1, '#2a180c']]); ctx.fillRect(-300, 1080, 1700, 1100); ttGrime(ctx, -300, 1080, 1700, 1100, 0.5, 9);
+        ttPool(ctx, 560, 1300, 900, 300, '#e8f0ff', 0.25); ttPool(ctx, 860, 1250, 700, 220, '#ff9a50', 0.3);
+        ctx.strokeStyle = 'rgba(20,10,4,0.45)'; ctx.lineWidth = 3; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(-300, 1130 + k * 70 + k * k * 12); ctx.lineTo(1400, 1110 + k * 72 + k * k * 12); ctx.stroke(); }
+        soft(ctx, 'b8basin', 4, c => { mhBasin(c, 900, 1060, 0.7, t, { vapour: 0.6 }); mhPelt(c, 140, 1090, 0.6, t, { seed: 13 }); });
+        const bob = 6 * hit * Math.sin(lt * 40);
+        ctx.save(); ctx.translate(540, 1130 + bob); ctx.rotate(0.012 * Math.sin(lt * 30) * hit);
+        mhBottle(ctx, 0, 0, 1.55, t, { lx: lerp(-0.4, 0.6, u), key: '#e8f0ff' });
+        ctx.scale(1.55, 1.55); mhGlassSheen(ctx, 1.55, t, u); ctx.restore();
+        for (let k = 0; k < 7; k++) { const r = rngFrom(k + 70), x = 180 + r() * 760, y = 1190 + r() * 200, rr = 7 + r() * 13, wob = Math.sin(t * 22 + k) * 1.2 * (0.3 + hit);
+            ctx.fillStyle = 'rgba(0,0,0,0.35)'; ellipse(ctx, x + 3, y + rr * 0.5, rr, rr * 0.3); ctx.fill();
+            ctx.fillStyle = lg(ctx, x, y - rr, x, y + rr, [[0, '#ffffff'], [0.45, '#a8b0bc'], [1, '#2a3038']]); ellipse(ctx, x + wob, y, rr, rr * 0.6); ctx.fill(); }
+        mhVapour(ctx, 860, 1060, t, 0.5, 700, 900, 12, -260);
     });
-    // a hard cold key from above right on the hit, decaying into a sickly warm-cold split
-    bd2Light(ctx, '#2a2a3a', [{ x: 800, y: 300, r: 1500, c: '#e8f0ff', k: 0.55 + 0.4 * hit }, { x: 300, y: 1300, r: 800, c: '#ff8a40', k: 0.3 }]);
-    if (t >= fz0 && t < fz1) { const q = (t - fz0) / (fz1 - fz0); ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = `rgba(128,128,128,${0.45 * Math.sin(q * Math.PI)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-}, { post: { grade: 'rgba(40,60,90,0.24)', vig: 1.0 } });
+    // out-of-focus foreground on the near edge of the bench: a felt cone and a pair of shears, sliding past with the push
+    layer(ctx, { x: cam.x * 1.6, y: cam.y, z: cam.z * 1.1, r: cam.r }, 1.35, () => soft(ctx, 'b8fg', 5, c => {
+        mhHatBlock(c, lerp(60, -60, u), 1820, 1.5, { felt: '#5a4a3a' }); mhShears(c, lerp(900, 820, u), 1760, 1.6, 0.4, 0.2); mhPelt(c, lerp(980, 900, u), 1900, 1.0, t, { seed: 4 }); }));
+    ttMotes(ctx, t, 0, 0, 1080, 1300, 70, '#e8f0ff', 0.55, 23);
+    bd2Light(ctx, '#4a4250', [{ x: 820, y: 260, r: 1400, c: '#e8f0ff', k: 0.55 + 0.45 * hit }, { x: 560, y: 1400, r: 900, c: '#ffb070', k: 0.45 }]);
+}, { post: { grade: 'rgba(40,60,90,0.2)', vig: 0.95 } });
+// ---------------------------------------------------------------- B8b · he breathes the fumes (15.455 – 16.564)
+// Low angle from across the steaming basin: he leans over it brushing, the vapour climbs through the light shaft into
+// his face; two slow breaths (shoulders rise, nostrils flare, the steam is drawn in), the eyes heavy.
+shot(MH_T(9, 3), MH_B(10) + 0.2, (ctx, lt, t) => {
+    const u = clamp(lt / 1.11), cam = { x: lerp(-20, 20, u), y: lerp(30, -20, u), z: 1.0 + 0.06 * u, r: 0 };
+    soft(ctx, 'b8bbg', 7, c => mhFactory(c, t, { x: -100, y: 200, z: 1.3, r: 0 }, {}));
+    ctx.save(); ctx.fillStyle = 'rgba(30,16,10,0.3)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    // breath: in 15.50–16.05 (a long pull), out 16.05–16.40, a second pull starting
+    const inh = smooth(span(t, 15.5, 16.0)) * (1 - smooth(span(t, 16.05, 16.4))) + 0.6 * smooth(span(t, 16.4, 16.7));
+    const brush = Math.sin((t - 15.455) * TAU / (BM.beat * 2));
+    layer(ctx, cam, 1, () => {
+        // god-ray through the steam behind him
+        ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 300, 0, 700, 1400, [[0, 'rgba(255,225,170,0.28)'], [1, 'rgba(255,225,170,0)']]); ctx.beginPath(); ctx.moveTo(220, -50); ctx.lineTo(520, -50); ctx.lineTo(980, 1400); ctx.lineTo(560, 1400); ctx.closePath(); ctx.fill(); ctx.restore();
+        const sh = 14 * inh, ex = Object.assign({}, TT_EX.work, { yaw: -0.42, pitch: 0.32 - 0.1 * inh, lookY: 0.75, lookX: -0.1, breath: 0.6 * inh, flare: 0.8 * inh, jaw: 0.05 + 0.05 * (1 - inh), sweat: 0.55, squint: 0.35 + 0.25 * inh, browIn: 0.35, blink: 0.4 * smooth(span(t, 16.1, 16.2)) * (1 - smooth(span(t, 16.3, 16.4))) });
+        ttFace(ctx, 560 + 4 * brush, 640 - sh, 1.18, MH_H1, ex, Object.assign({}, MH_LT_WARM, { x: 0.3, key: '#ffb070', rim: '#fff0d0' }), t);
+        // the vapour climbing from the basin into his nose and mouth: drawn in on the breath, pushed out after
+        const nx = 560 - 1.18 * 60, ny = 640 - sh + 1.18 * 95;
+        ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let k = 0; k < 60; k++) { const r = rngFrom(900 + k), ph = (t * (0.45 + r() * 0.35) + r()) % 1, sx = 380 + r() * 420, sy = 1330;
+            const pull = 0.25 + 0.75 * inh, tx = lerp(sx + (r() - 0.5) * 300, nx, pull), ty = lerp(sy - 900, ny, pull);
+            const px = lerp(sx, tx, easeIn(ph, 1.5)) + Math.sin(ph * 8 + k) * 28 * (1 - ph), py = lerp(sy, ty, ph);
+            ctx.fillStyle = `rgba(${r() < 0.5 ? '255,205,140' : '230,236,245'},${0.6 * Math.sin(ph * Math.PI)})`; ellipse(ctx, px, py, 2.5 + r() * 3, 2.5 + r() * 3); ctx.fill(); } ctx.restore();
+        mhVapour(ctx, 560, 1330, t, 0.85, 560, 900, 17, -60 - 80 * inh);
+        // the basin rim in the foreground (big, low), the orange liquid catching the light, the brush working in it
+        mhBasin(ctx, 540, 1560, 1.45, t, { vapour: 0.9, dip: 8 + 6 * brush });
+    });
+    ttMotes(ctx, t, 0, 300, 1080, 1100, 60, '#ffe0b0', 0.5, 29);
+    bd2Light(ctx, '#4a3838', [{ x: 600, y: 1500, r: 900, c: '#ff9a40', k: 0.5 }, { x: 300, y: 200, r: 1300, c: '#ffe0b0', k: 0.55 }]);
+}, { post: { grade: 'rgba(110,60,30,0.22)', vig: 0.95 } });
