@@ -209,6 +209,7 @@ shot(MH_B(24), MH_B(24) + MH_BAR / 2, (ctx, lt, t) => {
     soft(ctx, 'f2bg', 8, c => mhStreet(c, t, { x: 300, y: 300, z: 1.5, r: 0 }, {}));
     layer(ctx, cam, 1, () => {
         const st = mhStutter(t, 1), ex = Object.assign({}, TT_EX.unease, { yaw: 0.32, lookX: 0.55, lookY: 0.1, jaw: 0.04 + 0.14 * st, press: 0.3 * (1 - st), browIn: 0.9, browUp: 0.55, sweat: 0.6, flare: 0.3, lip: 0.3 + 0.4 * st });
+        Object.assign(ex, { clench: 0, smile: 0, cheek: 0, down: 0.65, flush: 0.4, lip: 0, jaw: 0.03 + 0.1 * st, press: 0.5 * (1 - st) });   // v5: distress and embarrassment, no grin
         ttFace(ctx, 480, 820, 1.4, Object.assign({}, MH_H3, { topHat: true }), ex, MH_LT_GREY, t);
     });
     bd2Light(ctx, '#94827c', [{ x: 1000, y: 400, r: 1500, c: '#ffe8c8', k: 0.55 }]);
@@ -238,7 +239,8 @@ shot(MH_B(25), MH_B(26), (ctx, lt, t) => {
         { const P = mhTownsperson(95, { adult: true, sex: 'm' }), x = 760; const pose = ttIdlePose(t, { seed: 95, dir: -1, turn: 0.4, handN: [260, -20], handF: [40, 220], ex: Object.assign({}, TT_EX.laugh, { yaw: -0.3, jaw: 0.25 + 0.15 * laughs, lookX: -0.6 }) });
           pose.lean = -0.06 - 0.05 * laughs; pose.hy = (pose.hy || 0) + 10 * laughs; ttFigure(ctx, x, 1660, 0.72, P, pose, Lt, t + 95); contactShadow(ctx, x, 1662, 120, 0.35); }
         // him, foreground left, his back half to us, turning his head, lost
-        { const x = 900 + 0 * u, pose = ttIdlePose(t, { seed: 5, dir: -1, turn: 0.9, handN: [60, 240], handF: [-40, 240], tremor: 0.6, ex: Object.assign({}, TT_EX.unease, { yaw: -0.5 + 0.2 * Math.sin(t * 1.5), lookX: -0.6, browIn: 0.9, browUp: 0.6 }) });
+        { const x = 900 + 0 * u, pose = ttIdlePose(t, { seed: 5, dir: -1, turn: 0.9, handN: null, handF: null, tremor: 0.6, ex: Object.assign({}, TT_EX.unease, { yaw: -0.5 + 0.2 * Math.sin(t * 1.5), lookX: -0.6, lookY: 0.35, browIn: 0.9, browUp: 0.6, clench: 0, smile: 0, down: 0.6, flush: 0.35 }) });
+          pose.lean = (pose.lean || 0) + 0.06;   // v5: arms hanging, shoulders hunched, eyes down (no hand on the hip)
           ttFigure(ctx, x, 1920, 0.92, Object.assign({}, MH_H3, { outfit: 'hatter', topHat: true, colors: Object.assign({}, MH_HATTER_COL, { apron: null, noApron: true }) }), pose, Lt, t); }
     });
     bd2Light(ctx, '#a08e88', [{ x: 0, y: 500, r: 1800, c: '#ffe8c8', k: 0.55 }]);

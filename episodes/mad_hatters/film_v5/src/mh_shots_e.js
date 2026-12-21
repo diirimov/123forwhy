@@ -271,20 +271,24 @@ shot(MH_B(32), MH_B(32) + MH_BAR / 2, (ctx, lt, t) => {
     const cam = { x: 14 * lt, y: -20 * lt, z: 1.0 + 0.04 * lt, r: 0 }, Lt = { x: -0.5, key: '#ffe0b0', amb: '#3a2a24', rim: '#fff0d0', rimK: 0.8, k: 1 };
     soft(ctx, 'h2bg', 5, c => mhFactory(c, t, { x: 0, y: 200, z: 1.2, r: 0 }, {}));
     layer(ctx, cam, 1, () => {
-        const ease = (a, b) => easeInOut(span(t, a, b), 2);
+        const ease = (a, b) => easeInOut(span(t, a, b), 2), hang = () => null;   // the rig's own relaxed hanging arm (beside the hip, with its own sway)
+        // two staggered rows; arms hang naturally unless a worker is doing something; every reaction has its own timing
         const W = [
-            { x: 130, y: 1700, s: 0.74, seed: 151, sex: 'm', dir: 1, act: () => { const u = ease(56.42, 56.6), dn = ease(57.0, 57.25); return { handN: [70, lerp(230, -430, u) + 300 * dn], handF: [-80, lerp(230, -60, u) + 120 * dn], ex: { smile: 0.8, cheek: 0.6, jaw: 0.22, lookY: -0.6 * u, yaw: 0.2 } }; }, toss: 56.6 },
-            { x: 340, y: 1630, s: 0.68, seed: 154, sex: 'f', dir: 1, act: () => { const u = ease(56.5, 56.9); return { handN: [40, lerp(230, 60, u)], handF: [10, lerp(230, 70, u)], ex: { smile: 0.25 * u, browUp: 0.6, blink: smooth(span(t, 56.75, 56.85)), tear: 0.6 * u, sad: 0.2, yaw: 0.1, lookY: 0.3 } }; } },
-            { x: 560, y: 1720, s: 0.76, seed: 157, sex: 'm', dir: -1, act: () => { const c = Math.max(0, Math.sin((t - 56.45) * 15)) ** 2, on = t > 56.45 ? 1 : 0; return { handN: [lerp(40, 70, c * on), 70], handF: [lerp(-40, -70, c * on), 72], ex: { smile: 0.6 * on, cheek: 0.4, jaw: 0.1 + 0.1 * c, yaw: -0.2, lookX: 0.4 } }; } },
-            { x: 790, y: 1640, s: 0.69, seed: 160, sex: 'm', dir: -1, old: true, act: () => { const u = ease(56.55, 57.0); return { handN: [lerp(30, 20, u), lerp(230, 10, u)], handF: [-20, 230], ex: { smile: 0.15, browUp: 0.5, browIn: 0.3, lookY: 0.2 + 0.4 * u, tear: 0.4, yaw: -0.25 } }; } },
-            { x: 980, y: 1730, s: 0.74, seed: 163, sex: 'f', dir: -1, act: () => { const u = ease(56.4, 56.75); return { handN: [lerp(30, -140, u), lerp(230, 40, u)], handF: [lerp(-30, -170, u), lerp(230, -10, u)], lean: -0.08 * u, ex: { smile: 0.7 * u, cheek: 0.5, jaw: 0.15 * u, squint: 0.3 * u, yaw: -0.3 } }; } },
+            // back row
+            { x: 250, y: 1500, s: 0.6, seed: 166, sex: 'm', dir: 1, act: () => { const u = ease(56.85, 57.15); return { handN: hang(1, 1), handF: hang(-1, 2), ex: { smile: 0.5 * u, browUp: 0.5 * (1 - u), lookX: lerp(-0.6, 0.3, u), yaw: lerp(-0.3, 0.15, u), jaw: 0.08 * u } }; } },
+            { x: 470, y: 1530, s: 0.63, seed: 154, sex: 'f', dir: 1, act: () => { const u = ease(56.5, 56.85); return { handN: hang(1, 3), handF: u > 0.01 ? [lerp(-110, 45, u), lerp(350, 75, u)] : null, ex: { smile: 0.2 * u, browUp: 0.6, browIn: 0.4, blink: smooth(span(t, 56.75, 56.9)), tear: 0.6 * u, yaw: 0.1, lookY: 0.3 } }; } },
+            { x: 700, y: 1515, s: 0.62, seed: 157, sex: 'm', dir: -1, act: () => { const on = smooth(span(t, 56.45, 56.55)), c = Math.max(0, Math.sin((t - 56.45) * 13)) ** 2 * on; return { handN: on > 0.01 ? [lerp(130, 70 - 40 * c, on), lerp(350, 95, on)] : null, handF: on > 0.01 ? [lerp(-110, -45 + 35 * c, on), lerp(350, 100, on)] : null, ex: { smile: 0.6 * on, cheek: 0.4, jaw: 0.1 + 0.08 * c, yaw: -0.2, lookX: 0.4 } }; } },
+            { x: 960, y: 1545, s: 0.6, seed: 163, sex: 'f', dir: -1, act: () => { const u = ease(56.42, 56.62), d = ease(56.95, 57.25); return { handN: u > 0.01 ? [lerp(130, 30 - 10 * d, u), lerp(350, -20 + 330 * d, u) + 0 * d] : null, handF: u > 0.01 ? [lerp(-110, -10, u), lerp(350, -15, u)] : null, ex: { wide: 0.6 * u * (1 - d), jaw: 0.2 * u, smile: 0.7 * d, cheek: 0.5 * d, browUp: 0.7 * u, yaw: -0.25 } }; } },
+            // front row
+            { x: 175, y: 1900, s: 0.9, seed: 151, sex: 'm', dir: 1, act: () => { const u = ease(56.42, 56.6), dn = ease(57.0, 57.27); return { handN: u > 0.01 ? [lerp(130, 240, u) - 110 * dn, lerp(350, -400, u) + 750 * dn] : null, handF: null, lean: -0.05 * u, ex: { smile: 0.85, cheek: 0.6, jaw: 0.25, lookY: -0.7 * u, yaw: 0.2 } }; }, toss: 56.6 },
+            { x: 890, y: 1890, s: 0.88, seed: 160, sex: 'm', dir: -1, old: true, act: () => { const u = ease(56.55, 57.0); return { handN: [lerp(40, 50, u), lerp(-380, 40, u)], handF: null, pitch: 0.12 * u, ex: { smile: 0.15, browUp: 0.5, browIn: 0.4, lookY: 0.3 + 0.4 * u, tear: 0.45, yaw: -0.25 } }; } },
         ];
         W.forEach((w, i) => { const P = mhTownsperson(w.seed, { adult: true, worker: true, sex: w.sex }), A = w.act(); if (w.old) Object.assign(P, { age: 0.8, hairCol: '#a8a096', skin: TT_SKIN.old });
             const pose = ttIdlePose(t + i * 1.7, { seed: w.seed, dir: w.dir, turn: 0.3, handN: A.handN, handF: A.handF, ex: Object.assign({}, A.ex) });
             if (A.lean) pose.lean = (pose.lean || 0) + A.lean;
-            ttFigure(ctx, w.x, w.y, w.s, P, pose, Lt, t + i * 1.7); contactShadow(ctx, w.x, w.y + 2, 110, 0.35);
-            if (w.toss) { const h = t - w.toss; if (h > 0) { const hx = w.x + 40 * h, hy = w.y - 600 * w.s * 1.5 - 1100 * h + 1400 * h * h; ctx.save(); ctx.translate(hx, hy); ctx.rotate(h * 7); mhHatSide(ctx, 'derby', 1.0, '#5a4030', -0.5); ctx.restore(); } }
-            if (w.old) { const u = clamp((t - 56.55) / 0.45); ctx.save(); ctx.translate(lerp(w.x + 10, w.x + 20, u), lerp(w.y - 1000 * w.s * 0.93, w.y - 600 * w.s, smooth(u))); ctx.rotate(lerp(0, 1.2, smooth(u))); mhHatSide(ctx, 'top', 0.75, '#1a1418', -0.5); ctx.restore(); }
+            ttFigure(ctx, w.x, w.y, w.s, P, pose, Lt, t + i * 1.7); contactShadow(ctx, w.x, w.y + 2, 150 * w.s, 0.35);
+            if (w.toss) { const h = t - w.toss; if (h > 0) { const hx = w.x + 60 * h, hy = w.y - 1450 * w.s - 800 * h + 1400 * h * h; ctx.save(); ctx.translate(hx, hy); ctx.rotate(h * 5); mhHatSide(ctx, 'derby', 0.85 * w.s / 0.74, '#5a4030', -0.5); ctx.restore(); } }
+            if (w.old) { const u = smooth(clamp((t - 56.55) / 0.45)); ctx.save(); ctx.translate(w.x + 20 * u, lerp(w.y - 1000 * w.s * 0.93, w.y - 640 * w.s, u)); ctx.rotate(lerp(0, 1.2, u)); mhHatSide(ctx, 'top', 0.75 * w.s / 0.69, '#1a1418', -0.5); ctx.restore(); }
         });
         ttMotes(ctx, t, 0, 300, 1080, 1200, 70, '#fff0d0', 0.5, 41);
     });

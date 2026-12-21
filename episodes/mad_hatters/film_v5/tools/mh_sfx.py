@@ -110,11 +110,10 @@ for t in ev('eighth'):
     if 43.7 < t < 45.4 and rng.random() < 0.7: put(clop(rng.uniform(0.25, 0.4)), t + 0.01, pan=-0.4)
 n = int(1.8 * SR); tt = np.arange(n) / SR; put(lp(noise(n), 260) * np.sin(np.pi * tt / 1.8) * 0.07, 45.46, pan=0.0)
 # ---- G: years later - the spoon in the bowl, the spill, the help; the match cut tink
-for k, td in enumerate((48.13, 48.24, 48.33, 48.45)): put(splash(0.06, 0.08), td + 0.12, pan=-0.1)   # drips back into the bowl
-put(tink(1.25, 0.2, 0.32), 48.80, pan=-0.05); put(tink(1.4, 0.12, 0.14), 48.86, pan=-0.05); put(splash(0.2, 0.3), 48.80, pan=-0.05)   # the spoon clatters into the bowl
-for t in ev('watch'):
-    if 49.1 < t < 49.95: put(tink(rng.uniform(1.25, 1.4), 0.1, 0.12), t, pan=0.1)   # the spoon chatters on the rim
-put(tink(1.3, 0.15, 0.16), 51.0); put(swish(0.2, 0.4, 300, 1500), 51.3)
+for k, td in enumerate((48.0, 48.08, 48.17, 48.25, 48.33)): put(splash(0.06, 0.08), td + 0.2, pan=-0.1)   # drips back into the bowl
+put(tink(1.25, 0.2, 0.32), 48.67, pan=-0.05); put(tink(1.4, 0.12, 0.14), 48.73, pan=-0.05); put(splash(0.2, 0.3), 48.67, pan=-0.05)   # v5: the drop at 48.45 lands at 48.67   # the spoon clatters into the bowl
+# v5: the spoon lies still in the bowl in G2 (no rim chatter)
+put(tink(1.3, 0.15, 0.16), 51.25, pan=0.15); put(splash(0.08, 0.15), 51.36, pan=0.1); put(swish(0.2, 0.4, 300, 1500), 51.55)   # v5: she picks the spoon up, dips, carries
 # ---- H1: the newspaper spins in and slaps down on the crash; H2 the hats fly; H3 the watch ticks into the loop
 put(swish(0.45, 0.85, 900, 6000), 53.7); put(thump(0.6, 110), 54.545); put(swish(0.5, 0.08, 1500, 7000), 54.545)
 put(swish(0.35, 0.3, 700, 4000), 56.55, pan=-0.6)                 # the cap thrown up
