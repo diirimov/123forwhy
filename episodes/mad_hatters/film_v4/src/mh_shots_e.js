@@ -203,31 +203,73 @@ shot(MH_B(30), MH_B(30) + MH_BAR / 2, (ctx, lt, t) => {
     bd2Light(ctx, '#6a4a3a', [{ x: 500, y: 1100, r: 900, c: '#ffc888', k: 0.7 }, { x: 300, y: 1650, r: 500, c: '#ffe0b0', k: 0.35 }]);
 }, { post: { grade: 'rgba(140,80,30,0.24)', vig: 1.0 } });
 // ---------------------------------------------------------------- H1 · 1941 (53.636 – 56.364)
+// The paper is tossed onto the workbench under the lamp: it falls flat (its shadow closes in as it drops), lands on
+// the drop (54.545) with a puff of felt dust and a little slide; then the camera reads it, as a person would: from
+// the masthead down to the headline, pushing in on MERCURY. Paper fibre, a fold, a curled corner, the lamp's falloff.
+function mhPaperTex(ctx, w, h, seed) {   // grain, fibres and foxing over a paper rectangle centred at the origin
+    const r = rngFrom(seed); ctx.save(); ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h); ctx.clip();
+    ttGrime(ctx, -w / 2, -h / 2, w, h, 0.18, seed, 0.6);
+    ctx.lineWidth = 1; for (let k = 0; k < 160; k++) { const x = (r() - 0.5) * w, y = (r() - 0.5) * h, a = r() * TAU, L = 6 + r() * 16; ctx.strokeStyle = `rgba(${r() < 0.5 ? '90,70,40' : '255,250,235'},${0.06 + r() * 0.08})`; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); ctx.stroke(); }
+    // the centre fold: a soft valley (dark on the lamp's far side, a highlight on the near)
+    ctx.fillStyle = lg(ctx, -30, 0, 30, 0, [[0, 'rgba(0,0,0,0)'], [0.45, 'rgba(60,40,20,0.18)'], [0.55, 'rgba(255,250,235,0.25)'], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(-30, -h / 2, 60, h);
+    ctx.fillStyle = lg(ctx, 0, -40, 0, 40, [[0, 'rgba(0,0,0,0)'], [0.5, 'rgba(60,40,20,0.12)'], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(-w / 2, -40, w, 80);
+    ctx.restore();
+}
 shot(MH_B(30) + MH_BAR / 2, MH_B(32), (ctx, lt, t) => {
-    const land = 54.545, q = clamp((t - 53.636) / (land - 53.636)), d = t - land, imp = d > 0 ? Math.exp(-d / 0.12) : 0;
-    const sk = shake(t, 22 * imp, 13), cam = { x: sk.x, y: sk.y + (d > 0 ? -60 * easeInOut(clamp(d / 1.8), 2) : 0), z: 1.0 + (d > 0 ? 0.1 * easeInOut(clamp(d / 1.8), 2) : 0), r: 0 };
-    layer(ctx, cam, 0.6, () => { ctx.fillStyle = lg(ctx, 0, -300, 0, 2300, [[0, '#6a4a30'], [1, '#2a1a0e']]); ctx.fillRect(-400, -400, 1900, 2800); ttGrime(ctx, -400, -400, 1900, 2800, 0.5, 21); });
+    const land = 54.545, d = t - land, fall = clamp((t - 53.85) / (land - 53.85)), hgt = d < 0 ? 1 - easeIn(fall, 2.2) : 0, imp = d > 0 ? Math.exp(-d / 0.1) : 0;
+    const read = easeInOut(clamp((t - 54.75) / 1.55), 2);
+    const cam = { x: lerp(0, 20, read), y: lerp(-40, 120, read) + 6 * imp, z: lerp(0.94, 1.16, read) + 0.012 * imp, r: 0 };
+    // the bench under the lamp: worn planks, a hat block, shears, a felt pelt, a cold teacup
     layer(ctx, cam, 1, () => {
-        const sc = d < 0 ? lerp(0.15, 1.08, easeIn(q, 2)) : 1, rot = d < 0 ? lerp(TAU * 2.25, -0.04, easeOut(q, 1.6)) : -0.04;
-        if (d > 0) { ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(140, 380, 820, 1100); }
-        mhNewspaper(ctx, 540, 900, sc, rot, t);
-        if (d > 0) ttMotes(ctx, t, 100, 300, 900, 1300, 50, '#e8d8b8', 0.8 * Math.exp(-d / 0.6), 17);
+        ctx.fillStyle = lg(ctx, 0, -300, 0, 2300, [[0, '#4a3020'], [0.5, '#6a4428'], [1, '#2a1a0e']]); ctx.fillRect(-400, -400, 1900, 2800);
+        ctx.strokeStyle = 'rgba(30,18,10,0.6)'; ctx.lineWidth = 3; for (let k = -2; k < 14; k++) { ctx.beginPath(); ctx.moveTo(-400, k * 190 + 40); ctx.lineTo(1500, k * 190 + 10); ctx.stroke(); }
+        ttGrime(ctx, -400, -400, 1900, 2800, 0.55, 21);
+        ctx.save(); ctx.translate(-40, 260); mhHatBlock(ctx, 0, 0, 1.3, t); ctx.restore();
+        ctx.save(); ctx.translate(980, 1500); ctx.rotate(-0.6); mhShears(ctx, 0, 0, 1.2, 0.1); ctx.restore();
+        ctx.fillStyle = '#7a6048'; ctx.beginPath(); ctx.ellipse(1040, 380, 200, 120, 0.4, 0, TAU); ctx.fill(); ttGrime(ctx, 840, 260, 400, 240, 0.5, 33);
+        ctx.fillStyle = 'rgba(0,0,0,0.3)'; ellipse(ctx, 70, 1720, 120, 40); ctx.fill(); ctx.fillStyle = '#e8e0d0'; ellipse(ctx, 60, 1700, 110, 38); ctx.fill(); ctx.fillStyle = '#5a3a1a'; ellipse(ctx, 60, 1694, 70, 22); ctx.fill();
+        // the paper: its shadow is wide and soft while it is in the air, tight once it lies flat
+        const sc = 1.0 + 0.22 * hgt, rot = lerp(-0.04, -0.32, hgt) + 0.03 * Math.sin(t * 9) * hgt - (d > 0 ? 0.03 * (1 - Math.exp(-d / 0.15)) : 0), slide = d > 0 ? 26 * (1 - Math.exp(-d / 0.12)) : 0;
+        const px = 540 + 40 * hgt + slide, py = 900 - 80 * hgt;
+        ctx.save(); ctx.globalAlpha = lerp(0.55, 0.22, hgt); ctx.filter = `blur(${Math.round(4 + 30 * hgt)}px)`; ctx.fillStyle = '#000';
+        ctx.translate(px + 18 + 160 * hgt, py + 24 + 120 * hgt); ctx.rotate(rot); ctx.fillRect(-380 * sc, -500 * sc, 760 * sc, 1000 * sc); ctx.restore();
+        ctx.save(); ctx.translate(px, py); ctx.rotate(rot); ctx.scale(sc, sc * (1 - 0.05 * hgt * Math.sin(t * 14)));   // a slight flutter in the air
+        mhNewspaper(ctx, 0, 0, 1, 0, t); mhPaperTex(ctx, 760, 1000, 77);
+        // the lower-right corner curls up off the bench; the lamp falls off across the sheet
+        ctx.fillStyle = lg(ctx, 300, 420, 380, 500, [[0, '#d8c8a2'], [1, '#f4ead0']]); ctx.beginPath(); ctx.moveTo(380, 380); ctx.quadraticCurveTo(330, 430, 290, 500); ctx.lineTo(380, 500); ctx.closePath(); ctx.fillStyle = '#3a2414'; ctx.fill();
+        ctx.fillStyle = lg(ctx, 380, 380, 290, 500, [[0, '#cbb88e'], [1, '#f2e6c8']]); ctx.beginPath(); ctx.moveTo(380, 380); ctx.quadraticCurveTo(340, 470, 290, 500); ctx.quadraticCurveTo(330, 440, 380, 380); ctx.fill();
+        ctx.fillStyle = rg(ctx, -260, -400, 50, 1100, [[0, 'rgba(255,240,200,0.18)'], [0.6, 'rgba(0,0,0,0)'], [1, 'rgba(30,15,5,0.35)']]); ctx.fillRect(-380, -500, 760, 1000);
+        ctx.restore();
+        if (d > 0) { for (let k = 0; k < 26; k++) { const a = (k / 26) * TAU + hash(k) * 0.3, v = 180 + hash(k + 5) * 260, e = d, r = 1 - Math.exp(-e / 0.35);   // felt dust blown out from under the sheet
+            const x = px + Math.cos(a) * (420 + v * r), y = py + Math.sin(a) * (540 + v * r) - 40 * e; ctx.fillStyle = `rgba(230,210,180,${0.35 * Math.exp(-e / 0.7)})`; ellipse(ctx, x, y, 5 + 10 * r, 5 + 10 * r); ctx.fill(); }
+            ttMotes(ctx, t, 100, 300, 900, 1300, 50, '#e8d8b8', 0.7 * Math.exp(-d / 0.9), 17); }
     });
-    if (d > 0) flash(ctx, 0.55 * Math.exp(-d / 0.07), '255,240,210');
-    bd2Light(ctx, '#9a8070', [{ x: 300, y: 500, r: 1500, c: '#fff0d0', k: 0.6 }]);
-}, { post: { grade: 'rgba(130,100,60,0.22)', vig: 0.9 } });
-// ---------------------------------------------------------------- H2 · the hats go up (56.364 – 57.273)
+    bd2Light(ctx, '#6a5040', [{ x: 260, y: 360, r: 1400, c: '#fff0d0', k: 0.75 }, { x: 900, y: 1500, r: 700, c: '#ffc888', k: 0.2 }]);
+}, { post: { grade: 'rgba(130,100,60,0.22)', vig: 0.95 } });
+// ---------------------------------------------------------------- H2 · the news on the factory floor (56.364 – 57.273)
+// Not a chorus line: each worker takes the news their own way, on their own time. One throws his cap up, one claps,
+// one presses her hand to her chest and closes her eyes, an old man takes his hat off and holds it, a young woman
+// hugs her friend. Out of focus behind them the machines keep running.
 shot(MH_B(32), MH_B(32) + MH_BAR / 2, (ctx, lt, t) => {
-    const cam = { x: 0, y: -30 * lt, z: 1.0 + 0.04 * lt, r: 0 }, Lt = { x: -0.5, key: '#ffe0b0', amb: '#3a2a24', rim: '#fff0d0', rimK: 0.8, k: 1 };
+    const cam = { x: 14 * lt, y: -20 * lt, z: 1.0 + 0.04 * lt, r: 0 }, Lt = { x: -0.5, key: '#ffe0b0', amb: '#3a2a24', rim: '#fff0d0', rimK: 0.8, k: 1 };
     soft(ctx, 'h2bg', 5, c => mhFactory(c, t, { x: 0, y: 200, z: 1.2, r: 0 }, {}));
-    const toss = 56.45, beats = mhPulse('kick', t, 56.3, 57.3, 0.15);
     layer(ctx, cam, 1, () => {
-        const xs = [80, 300, 540, 780, 1000];
-        xs.forEach((x, i) => { const P = mhTownsperson(150 + i * 3, { adult: true, worker: true, sex: i === 2 ? 'f' : (i === 4 ? 'f' : 'm') }), up = easeOut(span(t, toss + i * 0.04, toss + 0.2 + i * 0.04), 2);
-            const pose = ttIdlePose(t + i, { seed: 150 + i, dir: i < 2 ? 1 : -1, turn: 0.3, handN: [80 + 40 * up, lerp(220, -420, up)], handF: [-60 - 40 * up, lerp(220, -380, up)], ex: Object.assign({}, TT_EX.laugh, { yaw: (i - 2) * -0.15, jaw: 0.25 + 0.1 * beats, lookY: -0.6 * up }) });
-            pose.hy = (pose.hy || 0) - 30 * beats * up; ttFigure(ctx, x, 1540 - (i % 2) * 50, 0.62, P, pose, Lt, t + i); contactShadow(ctx, x, 1542 - (i % 2) * 50, 110, 0.35);
-            // the hat thrown up, spinning
-            const h = t - toss - i * 0.04; if (h > 0.05) { const hx = x + (i - 2) * 30 * h, hy = 1540 - (i % 2) * 50 - 600 * 0.62 * 1.4 - 900 * h + 700 * h * h; ctx.save(); ctx.translate(hx, hy); ctx.rotate(h * 6 * (i % 2 ? 1 : -1)); mhHatSide(ctx, ['bowler', 'top', 'derby', 'bowler', 'felt'][i], 1.0, ['#3a3038', '#1a1418', '#5a4030', '#2a2a30', '#6a5040'][i], -0.5); ctx.restore(); } });
+        const ease = (a, b) => easeInOut(span(t, a, b), 2);
+        const W = [
+            { x: 130, y: 1700, s: 0.74, seed: 151, sex: 'm', dir: 1, act: () => { const u = ease(56.42, 56.6), dn = ease(57.0, 57.25); return { handN: [70, lerp(230, -430, u) + 300 * dn], handF: [-80, lerp(230, -60, u) + 120 * dn], ex: { smile: 0.8, cheek: 0.6, jaw: 0.22, lookY: -0.6 * u, yaw: 0.2 } }; }, toss: 56.6 },
+            { x: 340, y: 1630, s: 0.68, seed: 154, sex: 'f', dir: 1, act: () => { const u = ease(56.5, 56.9); return { handN: [40, lerp(230, 60, u)], handF: [10, lerp(230, 70, u)], ex: { smile: 0.25 * u, browUp: 0.6, blink: smooth(span(t, 56.75, 56.85)), tear: 0.6 * u, sad: 0.2, yaw: 0.1, lookY: 0.3 } }; } },
+            { x: 560, y: 1720, s: 0.76, seed: 157, sex: 'm', dir: -1, act: () => { const c = Math.max(0, Math.sin((t - 56.45) * 15)) ** 2, on = t > 56.45 ? 1 : 0; return { handN: [lerp(40, 70, c * on), 70], handF: [lerp(-40, -70, c * on), 72], ex: { smile: 0.6 * on, cheek: 0.4, jaw: 0.1 + 0.1 * c, yaw: -0.2, lookX: 0.4 } }; } },
+            { x: 790, y: 1640, s: 0.69, seed: 160, sex: 'm', dir: -1, old: true, act: () => { const u = ease(56.55, 57.0); return { handN: [lerp(30, 20, u), lerp(230, 10, u)], handF: [-20, 230], ex: { smile: 0.15, browUp: 0.5, browIn: 0.3, lookY: 0.2 + 0.4 * u, tear: 0.4, yaw: -0.25 } }; } },
+            { x: 980, y: 1730, s: 0.74, seed: 163, sex: 'f', dir: -1, act: () => { const u = ease(56.4, 56.75); return { handN: [lerp(30, -140, u), lerp(230, 40, u)], handF: [lerp(-30, -170, u), lerp(230, -10, u)], lean: -0.08 * u, ex: { smile: 0.7 * u, cheek: 0.5, jaw: 0.15 * u, squint: 0.3 * u, yaw: -0.3 } }; } },
+        ];
+        W.forEach((w, i) => { const P = mhTownsperson(w.seed, { adult: true, worker: true, sex: w.sex }), A = w.act(); if (w.old) Object.assign(P, { age: 0.8, hairCol: '#a8a096', skin: TT_SKIN.old });
+            const pose = ttIdlePose(t + i * 1.7, { seed: w.seed, dir: w.dir, turn: 0.3, handN: A.handN, handF: A.handF, ex: Object.assign({}, A.ex) });
+            if (A.lean) pose.lean = (pose.lean || 0) + A.lean;
+            ttFigure(ctx, w.x, w.y, w.s, P, pose, Lt, t + i * 1.7); contactShadow(ctx, w.x, w.y + 2, 110, 0.35);
+            if (w.toss) { const h = t - w.toss; if (h > 0) { const hx = w.x + 40 * h, hy = w.y - 600 * w.s * 1.5 - 1100 * h + 1400 * h * h; ctx.save(); ctx.translate(hx, hy); ctx.rotate(h * 7); mhHatSide(ctx, 'derby', 1.0, '#5a4030', -0.5); ctx.restore(); } }
+            if (w.old) { const u = clamp((t - 56.55) / 0.45); ctx.save(); ctx.translate(lerp(w.x + 10, w.x + 20, u), lerp(w.y - 1000 * w.s * 0.93, w.y - 600 * w.s, smooth(u))); ctx.rotate(lerp(0, 1.2, smooth(u))); mhHatSide(ctx, 'top', 0.75, '#1a1418', -0.5); ctx.restore(); }
+        });
+        ttMotes(ctx, t, 0, 300, 1080, 1200, 70, '#fff0d0', 0.5, 41);
     });
     bd2Light(ctx, '#9a8070', [{ x: 300, y: 300, r: 1600, c: '#fff0d0', k: 0.6 }]);
 }, { post: { grade: 'rgba(120,90,50,0.2)', vig: 0.85 } });
@@ -240,12 +282,13 @@ shot(MH_B(32) + MH_BAR / 2, 60.5, (ctx, lt, t) => {
     layer(ctx, cam, 1, () => {
         ctx.fillStyle = lg(ctx, 0, 1280, 0, 1920, [[0, '#6a4428'], [0.06, '#3a2414'], [1, '#120a06']]); ctx.fillRect(-200, 1280, 1500, 700); ttGrime(ctx, -200, 1280, 1500, 600, 0.4, 25);
         ctx.fillStyle = 'rgba(0,0,0,0.35)'; ellipse(ctx, 520, 1330, 300, 40); ctx.fill();
-        ctx.save(); ctx.translate(520, 1210); ctx.rotate(-0.04); mhGirlHat(ctx, 1.5, MH_LT_NIGHT, t, { bow: 1, tails: true, flutter: 0, felt: '#a88860', red: '#a81c26' }); ctx.restore();
+        ctx.save(); ctx.translate(520, 1210); ctx.rotate(-0.04); mhGirlHat(ctx, 1.5, MH_LT_NIGHT, t, { bow: 1, tails: true, flutter: 0.15 + 0.1 * Math.sin(t * 0.9), felt: '#a88860', red: '#a81c26' }); ctx.restore();   // a draught from the window stirs the ribbon tails
         ctx.fillStyle = 'rgba(190,180,160,0.1)'; ellipse(ctx, 520, 1160, 260, 70); ctx.fill();
         const secs = Math.floor(t / BM.beat); mhPocketWatch(ctx, 850, 1420, 0.85, secs, {});
         ctx.strokeStyle = '#c8a050'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(850, 1320); ctx.bezierCurveTo(800, 1260, 700, 1380, 640, 1340); ctx.stroke();
     });
     bd2Light(ctx, '#2a3050', [{ x: 300, y: 1150, r: 1000, c: '#ffb060', k: 0.95 * (1 - 0.6 * dark) }, { x: 760, y: 500, r: 700, c: '#a9bcff', k: 0.35 }]);
     if (dark > 0) { ctx.save(); ctx.fillStyle = `rgba(6,8,20,${0.55 * dark})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-    if (d > 0) flash(ctx, 0.5 * Math.exp(-d / 0.08), '255,230,200');
+    ttMotes(ctx, t, 150, 700, 800, 700, 40, '#ffd8a0', 0.55 * (1 - dark), 57);   // dust turning in the lamp light
+    if (d > 0) flash(ctx, 0.14 * Math.exp(-d / 0.08), '255,200,150');
 }, { post: { grade: 'rgba(40,40,80,0.2)', vig: 1.0 } });
