@@ -61,17 +61,32 @@ function mhMercuryWord(ctx, t) {
     const sx = lerp(-520, 520, clamp((t - t0) / 0.7)); const sg = ctx.createLinearGradient(sx - 60, 0, sx + 60, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,0.8)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sg; ctx.fillText('MERCURY.', 0, 0);
     ctx.restore();
 }
-const MH_FLASH = [[3.636, 0.5, '255,240,220'], [7.273, 0.35, '255,230,190'], [14.546, 0.75, '230,240,255']];
-const MH_PREVIEW_END = 16.364;
+const MH_FLASH = [[3.636, 0.5, '255,240,220'], [7.273, 0.35, '255,230,190'], [14.546, 0.75, '230,240,255'], [32.727, 0.4, '240,240,255'], [36.38, 0.3, '255,220,200'], [40.0, 0.3, '255,240,220'], [50.0, 0.45, '255,220,160'], [50.909, 0.3, '255,220,160']];
+// ---------------------------------------------------------------- MAD AS A HATTER (the end title: in on the final run, slams on the final hit)
+function mhEndTitle(ctx, t) {
+    const t0 = 57.65, hit = 58.182; if (t < t0) return;
+    const q = easeOut(clamp((t - t0) / 0.3), 3), d = t - hit, pop = d > 0 ? backOut(clamp(d / 0.3), 1.8) : 0, sc = d > 0 ? lerp(1.25, 1, pop) : lerp(0.9, 0.96, q);
+    const shk = d > 0 && d < 0.3 ? (1 - d / 0.3) * 14 * Math.sin(d * 90) : 0, y = 560;
+    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    const g0 = ctx.createLinearGradient(0, y - 260, 0, y + 260); g0.addColorStop(0, 'rgba(0,0,0,0)'); g0.addColorStop(0.3, `rgba(8,4,8,${0.55 * q})`); g0.addColorStop(0.7, `rgba(8,4,8,${0.55 * q})`); g0.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g0; ctx.fillRect(0, y - 260, W, 520);
+    ctx.globalAlpha = q; ctx.translate(W / 2 + shk, y); ctx.scale(sc, sc);
+    ctx.font = '700 132px Cinzel'; ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(0,0,0,0.92)'; ctx.strokeText('MAD', 0, -120);
+    const gr = ctx.createLinearGradient(0, -180, 0, -60); gr.addColorStop(0, '#ff8a70'); gr.addColorStop(0.5, '#d8202c'); gr.addColorStop(1, '#7a0a14'); ctx.fillStyle = gr; ctx.fillText('MAD', 0, -120);
+    ctx.font = '800 58px Inter'; ctx.lineWidth = 10; ctx.strokeText('AS A', 0, -20); ctx.fillStyle = '#f4ead6'; ctx.fillText('AS A', 0, -20);
+    ctx.font = '700 124px Cinzel'; ctx.lineWidth = 16; ctx.strokeText('HATTER', 0, 92);
+    const g2 = ctx.createLinearGradient(0, 40, 0, 150); g2.addColorStop(0, '#fff2c8'); g2.addColorStop(0.5, '#f2c063'); g2.addColorStop(1, '#a86a20'); ctx.fillStyle = g2; ctx.fillText('HATTER', 0, 92);
+    ctx.restore();
+}
 window.renderFrame = function (t) {
     renderShotPost(octx, t);
     // dissolves: memory in (4.545) as a warm bloom crossfade
-    const XF = [[4.545, 0.22, '255,214,150']];
+    const XF = [[4.545, 0.22, '255,214,150'], [47.273, 0.3, '255,214,150'], [57.273, 0.25, '200,200,255']];
     for (const [tc, d, c] of XF) if (t >= tc && t < tc + d) { const sh0 = findShot(tc - 1 / 60); renderShotPost(hctx, tc - 1 / 60, sh0); const q = (t - tc) / d;
         octx.save(); octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalAlpha = 1 - smooth(q); octx.drawImage(HOLD, 0, 0); octx.restore(); flash(octx, 0.45 * Math.sin(q * Math.PI), c); }
     for (const [c, k, colr] of MH_FLASH) if (t >= c && t < c + 0.4) flash(octx, k * Math.exp(-(t - c) / 0.07), colr);
     mhTitle(octx, t);
     mhMercuryWord(octx, t);
+    mhEndTitle(octx, t);
     for (const c of CAPS) drawCaption(octx, t, c);
 };
 // ---------------------------------------------------------------- captions (one idea each; after the cuts)
@@ -83,4 +98,16 @@ function mhCaptions() {
     cap(4.78, 7.10, ['He made hats', 'for a living.'], ['hats']);
     cap(7.45, 10.50, ['This one was', 'for his daughter.'], ['daughter.']);
     cap(11.08, 14.36, ['But hat makers used', 'a dangerous chemical.'], ['dangerous', 'chemical.'], { hlCol: R });
+    cap(17.00, 19.95, ['Every day,', 'he breathed it in.'], ['breathed']);
+    cap(20.30, 23.90, ['It slowly damaged', 'his nervous system.'], ['nervous', 'system.'], { hlCol: R });
+    cap(25.65, 28.30, ['His hands', 'began to shake.'], ['shake.']);
+    cap(29.20, 31.35, ["He couldn't sleep."], ['sleep.']);
+    cap(31.55, 34.30, ['His memory', 'began to fade.'], ['fade.']);
+    cap(34.60, 37.20, ['His personality', 'changed.'], ['changed.'], { hlCol: R });
+    cap(37.50, 40.40, ['He became anxious', 'and irritable.'], ['anxious', 'irritable.'], { hlCol: R });
+    cap(40.75, 43.40, ['People thought', 'he was drunk.'], ['drunk.']);
+    cap(43.80, 47.00, ['Others called', 'him mad.'], ['mad.'], { hlCol: R });
+    cap(47.55, 50.65, ['The hands that once', 'made her hats...'], ['hats...']);
+    cap(51.05, 53.55, ['Could no longer', 'feed him.'], ['feed']);
+    cap(53.85, 57.55, ['In 1941, 26 US states ended', 'mercury use in hat making.'], ['1941,', 'mercury']);
 }
