@@ -122,18 +122,24 @@ shot(MH_B(14), MH_B(15), (ctx, lt, t) => {
 shot(MH_B(15), MH_B(16), (ctx, lt, t) => {
     const S = MH_SKIN.hatter, cam = { x: 0, y: 0, z: 1.0 + 0.06 * clamp(lt / 1.8), r: 0 };
     soft(ctx, 'd1bg', 8, c => mhDayShop(c, t, { x: 100, y: 200, z: 1.5, r: 0 }, {}));
-    // attempts: approach, miss, pull back; then he gives up and lowers the hands (after the clap at 26.82)
+    // three attempts (approach, miss, pull back), each a little worse; then he gives up and lowers the hands (27.0)
     const att = (a, b, c) => t < a ? 0 : t < b ? easeInOut((t - a) / (b - a), 2) : t < c ? 1 - easeInOut((t - b) / (c - b), 2) * 0.8 : 0.2;
-    const k1 = att(25.5, 25.98, 26.3), k2 = t < 26.3 ? 0 : att(26.32, 26.76, 27.0), reach = t < 26.3 ? k1 : k2, giveUp = easeInOut(span(t, 26.95, 27.27), 2);
-    const trR = mhTremor(t, 0.55, reach, 3), trL = mhTremor(t, 0.45, reach * 0.8, 7), clap = mhPulse('clap', t, 25.4, 27.3, 0.08);
+    const ai = t < 26.02 ? 0 : t < 26.52 ? 1 : 2, A = [[25.48, 25.8, 26.0], [26.04, 26.34, 26.5], [26.54, 26.82, 26.98]][ai];
+    const reach = att(A[0], A[1], A[2]), giveUp = easeInOut(span(t, 26.98, 27.27), 2);
+    const trR = mhTremor(t, 0.55 + 0.15 * ai, reach, 3), trL = mhTremor(t, 0.45 + 0.12 * ai, reach * 0.8, 7), clap = mhPulse('clap', t, 25.4, 27.3, 0.08);
+    // every finger trembles on its own: a slow irregular drift plus sudden small jerks at seeded moments
+    const jit = (i, sd, k) => { let j = 0.09 * fbm(t * 7.3 + i * 3.7, sd + i * 5); for (let n = 0; n < 9; n++) { const r = rngFrom(sd * 31 + i * 13 + n), t0 = 25.45 + r() * 1.8, x = t - t0; if (x > 0 && x < 0.2) j += (r() < 0.5 ? -1 : 1) * 0.22 * Math.exp(-x / 0.05) * Math.sin(x * 90); } return j * k; };
+    const kj = 0.5 + 0.8 * reach + 0.3 * ai;
     // the needle hand (left, fingers up), the needle's eye at the top
     const L = Object.assign({ x: 330 + trL.wristY * 2, y: 1250 + trL.wristY * 3 + 120 * giveUp, ang: -1.35 + trL.wrist, s: 2.1, flip: false, skin: S }, MH_PINCH);
+    L.curl = MH_PINCH.curl.map((c, i) => c + (i === 0 ? 0.25 * jit(i, 11, kj) : jit(i, 11, kj))); L.tcurl = MH_PINCH.tcurl + 0.3 * jit(4, 11, kj);
     const tl = mhHandTips(L), eye = [tl.pinch[0] + 6, tl.pinch[1] - 250];
-    // the thread hand (right) aims the stiff thread end at the eye; it lands beside it
-    const miss = t < 26.3 ? [26, -34] : [-40, 30], tgt = [eye[0] + 70 + miss[0] * reach, eye[1] + 2 + miss[1] * reach];
+    // the thread hand (right) aims the stiff thread end at the eye; it lands beside it (high, low, then just short)
+    const miss = [[26, -34], [-40, 30], [34, 18]][ai], tgt = [eye[0] + 70 + miss[0] * reach, eye[1] + 2 + miss[1] * reach];
     const far = [tgt[0] + 260, tgt[1] + 160], P = [lerp(far[0], tgt[0], reach) + trR.wristY * 4 + 12 * clap, lerp(far[1], tgt[1], reach) + trR.wristY * 3 + 200 * giveUp];
-    const R0 = Object.assign({ x: 0, y: 0, ang: Math.PI + 0.3 + trR.wrist * 1.5, s: 2.1, flip: true, skin: S }, MH_PINCH), p0 = mhHandTips(R0).pinch;
-    const R = Object.assign({}, R0, { x: P[0] - p0[0], y: P[1] - p0[1] });
+    const R0 = Object.assign({ x: 0, y: 0, ang: Math.PI + 0.3 + trR.wrist * 1.5, s: 2.1, flip: true, skin: S }, MH_PINCH);
+    R0.curl = MH_PINCH.curl.map((c, i) => c + (i === 0 ? 0.2 : 1) * jit(i, 23, kj)); R0.tcurl = MH_PINCH.tcurl + 0.2 * jit(4, 23, kj);
+    const p0 = mhHandTips(R0).pinch, R = Object.assign({}, R0, { x: P[0] - p0[0], y: P[1] - p0[1] });
     layer(ctx, cam, 1, () => {
         MH_ARM(ctx, L.x, L.y, L.ang, 380, S); MH_ARM(ctx, R.x, R.y, R.ang, 380, S);
         b5Hand(ctx, Object.assign({}, L, { only: 'body' }));
@@ -177,40 +183,52 @@ shot(MH_B(16), MH_B(17), (ctx, lt, t) => {
     });
     bd2Light(ctx, '#8a6a54', [{ x: 800, y: 500, r: 1400, c: '#fff0d8', k: 0.6 }, { x: 200, y: 1600, r: 700, c: '#ffd8a0', k: 0.2 }]);
 }, { post: { grade: 'rgba(90,70,50,0.18)', vig: 0.9 } });
-// ---------------------------------------------------------------- D3 · the clock at night (29.091 – 30.0)
-shot(MH_B(17), MH_B(17) + MH_BAR / 2, (ctx, lt, t) => {
-    const cam = { x: 0, y: 0, z: 1.08 + 0.05 * lt, r: 0 };
-    soft(ctx, 'd3bg', 6, c => ttRoomW(c, t, { x: 200, y: 0, z: 1.2, r: 0 }, { candle: 0 }));
-    ctx.save(); ctx.fillStyle = 'rgba(8,12,34,0.3)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+// ---------------------------------------------------------------- D3 · he can't sleep (29.091 – 30.909)
+// One shot in the bedroom at night, from high above the bed: the wall clock ticking over the headboard (pendulum on
+// the beats), moonlight through the window; he lies on his back staring at the ceiling (at us). His eyes slide to the
+// clock and back; the camera creeps down to his face; a lid twitch; his fingers worry the edge of the quilt.
+shot(MH_B(17), MH_B(18), (ctx, lt, t) => {
+    const u = clamp(lt / 1.818), push = easeInOut(span(t, 29.6, 30.909), 2);
+    const cam = { x: lerp(0, -10, push), y: lerp(-200, -120, push), z: lerp(0.98, 1.3, push), r: 0 };
+    const glance = smooth(span(t, 29.62, 29.78)) * (1 - smooth(span(t, 30.12, 30.3))), tw = mhLidTwitch(t, 0.5, [30.5], -1);
+    const breath = 0.5 + 0.5 * Math.sin((t - 29) * TAU / 3.4);
     layer(ctx, cam, 1, () => {
-        mhWallClock(ctx, 540, 640, 1.5, t, { hours: 3, mins: 7 + Math.floor((t - 29) / BM.beat) * 0 });
-        // a band of moonlight across the clock
-        ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 200, 200, 900, 1300, [[0, 'rgba(169,188,255,0)'], [0.5, 'rgba(169,188,255,0.25)'], [1, 'rgba(169,188,255,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
+        // the wall: dark striped paper, the window with the moon (curtain moving in a draught), the clock
+        ctx.fillStyle = lg(ctx, 0, -300, 0, 520, [[0, '#141a34'], [1, '#202848']]); ctx.fillRect(-300, -400, 1700, 900);
+        ctx.strokeStyle = 'rgba(120,130,180,0.12)'; ctx.lineWidth = 10; for (let x = -280; x < 1400; x += 46) { ctx.beginPath(); ctx.moveTo(x, -400); ctx.lineTo(x, 500); ctx.stroke(); }
+        mhNightSky(ctx, 60, -120, 320, 380, t, {});
+        ctx.strokeStyle = '#2a1a10'; ctx.lineWidth = 16; ctx.strokeRect(60, -120, 320, 380); ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(220, -120); ctx.lineTo(220, 260); ctx.moveTo(60, 70); ctx.lineTo(380, 70); ctx.stroke();
+        for (const [cx, d] of [[50, 1], [390, -1]]) { const sw = 10 * Math.sin(t * 0.9 + cx) * d; ctx.fillStyle = lg(ctx, cx - 60, 0, cx + 60, 0, [[0, '#2a2240'], [0.5, '#4a3a64'], [1, '#2a2240']]); ctx.beginPath(); ctx.moveTo(cx - 60, -150); ctx.lineTo(cx + 60, -150); ctx.quadraticCurveTo(cx + 40 + sw, 120, cx + 70 * d + sw * 2, 300); ctx.lineTo(cx - 50 * d + sw, 300); ctx.quadraticCurveTo(cx - 40, 120, cx - 60, -150); ctx.fill(); }
+        mhWallClock(ctx, 800, 20, 0.62, t, { hours: 3, mins: 7 });
+        // the headboard and the bed frame
+        ctx.fillStyle = lg(ctx, 0, 380, 0, 500, [[0, '#5a3820'], [0.5, '#3a2210'], [1, '#22140a']]); ctx.beginPath(); ctx.roundRect(110, 380, 860, 110, 18); ctx.fill(); ctx.strokeStyle = '#8a6040'; ctx.lineWidth = 4; ctx.stroke();
+        for (const x of [110, 970]) { ctx.fillStyle = lg(ctx, x - 26, 0, x + 26, 0, [[0, '#2a1608'], [0.5, '#7a5030'], [1, '#2a1608']]); ctx.beginPath(); ctx.roundRect(x - 26, 330, 52, 1700, 10); ctx.fill(); ctx.fillStyle = '#8a6040'; ellipse(ctx, x, 330, 32, 24); ctx.fill(); }
+        // floorboards beside the bed, a nightstand with a snuffed candle and his pocket watch
+        ctx.fillStyle = '#16121e'; ctx.fillRect(-300, 490, 384, 1600); ctx.fillRect(996, 490, 400, 1600);
+        ctx.fillStyle = lg(ctx, 0, 600, 0, 900, [[0, '#4a2e1a'], [1, '#2a180c']]); ctx.fillRect(-140, 620, 230, 280);
+        ctx.fillStyle = '#e8dcc0'; ctx.fillRect(-60, 520, 34, 100); ctx.strokeStyle = 'rgba(200,200,220,0.4)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-43, 520); ctx.bezierCurveTo(-30 + 10 * Math.sin(t * 2), 470, -60, 430, -40 + 14 * Math.sin(t * 1.4), 360); ctx.stroke();
+        // the sheet and the pillow
+        ctx.fillStyle = '#3a4060'; ctx.fillRect(136, 490, 808, 1600);
+        ctx.fillStyle = rg(ctx, 520, 700, 40, 520, [[0, '#c8cee0'], [0.6, '#8a92ae'], [1, '#3a405a']]); ctx.beginPath(); ctx.roundRect(170, 500, 740, 480, 120); ctx.fill();
+        ctx.strokeStyle = 'rgba(60,70,100,0.45)'; ctx.lineWidth = 3; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(220 + k * 26, 580 + k * 50); ctx.quadraticCurveTo(320, 640 + k * 60, 400 + k * 14, 660 + k * 60); ctx.stroke(); }
+        // he lies on his back staring up; the eyes slide to the clock and back
+        const ex = Object.assign({}, TT_EX.tired, { yaw: 0.04 + 0.1 * glance, roll: -0.06, lookX: lerp(0.02, 0.65, glance), lookY: lerp(-0.25, -0.75, glance), open: 1.08, wide: 0.2, browIn: 0.55, browUp: 0.35 + 0.15 * glance, openL: 1.08 - 0.9 * tw, press: 0.25, breath: 0.25 * breath });
+        ttFace(ctx, 540, 770, 0.92, MH_H2, ex, Object.assign({}, MH_LT_MOON, { key: '#dfe6ff', amb: '#2a3050', x: -0.5 }), t, { bust: false });
+        // the quilt up to his chest, rising and falling with the breath
+        const qy = 1000 - 8 * breath;
+        ctx.fillStyle = lg(ctx, 0, qy, 0, 1920, [[0, '#6a5a80'], [0.5, '#4a3c60'], [1, '#2a2238']]); ctx.beginPath(); ctx.moveTo(130, qy + 40); ctx.bezierCurveTo(330, qy - 30, 760, qy - 20, 950, qy + 50); ctx.lineTo(950, 2100); ctx.lineTo(130, 2100); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(200,190,230,0.25)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(130, qy + 46); ctx.bezierCurveTo(330, qy - 24, 760, qy - 14, 950, qy + 56); ctx.stroke();
+        { const r = rngFrom(88); ctx.save(); ctx.beginPath(); ctx.moveTo(130, qy + 40); ctx.bezierCurveTo(330, qy - 30, 760, qy - 20, 950, qy + 50); ctx.lineTo(950, 2100); ctx.lineTo(130, 2100); ctx.closePath(); ctx.clip();
+          for (let gy = 0; gy < 9; gy++) for (let gx = 0; gx < 6; gx++) { const x0 = 130 + gx * 140 + (gy % 2) * 30, y0 = qy + 60 + gy * 120; ctx.fillStyle = ['rgba(150,110,140,0.22)', 'rgba(90,110,160,0.2)', 'rgba(170,150,110,0.16)', 'rgba(0,0,0,0)'][Math.floor(r() * 4)]; ctx.fillRect(x0, y0, 136, 116); ctx.strokeStyle = 'rgba(230,220,250,0.12)'; ctx.setLineDash([8, 8]); ctx.strokeRect(x0 + 4, y0 + 4, 128, 108); ctx.setLineDash([]); } ctx.restore(); }
+        ctx.strokeStyle = 'rgba(30,24,44,0.5)'; ctx.lineWidth = 4; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(200 + k * 180, qy + 120); ctx.quadraticCurveTo(260 + k * 180, qy + 500, 220 + k * 190, qy + 900); ctx.stroke(); }
+        // his hand on the quilt's edge, the fingers worrying it, twitching
+        const tr = mhTremor(t, 0.5, 0.3, 5), fid = 0.12 * Math.sin(t * 5.3) + 0.08 * Math.sin(t * 8.1);
+        b5Hand(ctx, { x: 700, y: qy + 30, ang: 1.5 + tr.wrist, s: 0.95, flip: true, skin: MH_SKIN.hatter, curl: [0.55, 0.5, 0.55, 0.6].map((c, i) => c + tr.fingers[i] * 2.5 + (i % 2 ? fid : -fid)), tcurl: 0.3, tang: 0.3, spread: 0.05 });
+        ctx.fillStyle = '#5a4a6a'; ctx.beginPath(); ctx.ellipse(700, qy + 10, 70, 30, 0, 0, TAU); ctx.fill();
     });
-    bd2Light(ctx, '#1a2240', [{ x: 760, y: 420, r: 1100, c: '#c8d4ff', k: 0.8 }, { x: 540, y: 640, r: 420, c: '#fff0d0', k: 0.25 }]);
-}, { post: { grade: 'rgba(20,30,80,0.2)', vig: 1.0 } });
-// ---------------------------------------------------------------- D4 · awake (30.0 – 30.909)
-shot(MH_B(17) + MH_BAR / 2, MH_B(18), (ctx, lt, t) => {
-    const cam = { x: 0, y: 0, z: 1.05 + 0.04 * lt, r: 0 }, tw = mhLidTwitch(t, 0.5, [30.45], -1), toward = easeInOut(span(t, 30.3, 30.7), 2);
-    layer(ctx, cam, 1, () => {
-        // the pillow and the sheet, seen from above
-        ctx.fillStyle = '#10142a'; ctx.fillRect(-100, -100, 1300, 2200);
-        ctx.fillStyle = '#2a2018'; ctx.fillRect(-100, 150, 1300, 90); ctx.fillStyle = rg(ctx, 480, 700, 40, 700, [[0, '#c8cee0'], [0.6, '#8a92ae'], [1, '#3a405a']]); ctx.beginPath(); ctx.roundRect(-40, 300, 1120, 860, 180); ctx.fill();
-        ctx.strokeStyle = 'rgba(60,70,100,0.4)'; ctx.lineWidth = 3; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(100 + k * 30, 420 + k * 60); ctx.quadraticCurveTo(300, 500 + k * 70, 420 + k * 20, 520 + k * 70); ctx.stroke(); }
-        const ex = Object.assign({}, TT_EX.tired, { yaw: 0.05 - 0.25 * toward, roll: -0.12, lookX: lerp(0, 0.6, toward), lookY: -0.2, open: 1.05, wide: 0.15, browIn: 0.5, browUp: 0.3, openL: 1.05 - 0.9 * tw, breath: 0.2 * Math.sin(t * 2.2) });
-        ttFace(ctx, 520, 760, 1.25, MH_H2, ex, Object.assign({}, MH_LT_MOON, { key: '#dfe6ff', amb: '#2a3050' }), t, { bust: false });
-        // the quilt up to his chin
-        ctx.fillStyle = lg(ctx, 0, 1080, 0, 1920, [[0, '#5a4a6a'], [1, '#2a2238']]); ctx.beginPath(); ctx.moveTo(-100, 1080); ctx.bezierCurveTo(200, 1010, 760, 1040, 1200, 1100); ctx.lineTo(1200, 2100); ctx.lineTo(-100, 2100); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = 'rgba(200,190,230,0.25)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-100, 1086); ctx.bezierCurveTo(200, 1016, 760, 1046, 1200, 1106); ctx.stroke();
-        // his hand on the quilt, fingers twitching
-        // his hand gripping the quilt's edge below his chin, the fingers twitching; the wrist disappears under the quilt
-        const tr = mhTremor(t, 0.5, 0.2, 5); b5Hand(ctx, { x: 780, y: 1215, ang: -1.5 + tr.wrist, s: 1.1, flip: false, skin: MH_SKIN.hatter, curl: [1.45, 1.5, 1.5, 1.45].map((c, i) => c + tr.fingers[i] * 2), tcurl: 0.6, tang: 0.2, spread: 0.02 });
-        ctx.fillStyle = lg(ctx, 0, 1150, 0, 1300, [[0, '#4e4060'], [1, '#3a2e4c']]); ctx.beginPath(); ctx.moveTo(650, 1320); ctx.bezierCurveTo(680, 1150, 870, 1140, 910, 1320); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = 'rgba(200,190,230,0.2)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(652, 1316); ctx.bezierCurveTo(682, 1152, 868, 1142, 908, 1316); ctx.stroke();
-    });
-    // a band of moonlight across his eyes
-    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 0, 560, 0, 900, [[0, 'rgba(169,188,255,0)'], [0.5, 'rgba(169,188,255,0.22)'], [1, 'rgba(169,188,255,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
-    bd2Light(ctx, '#1a2240', [{ x: 640, y: 640, r: 1000, c: '#c8d4ff', k: 0.85 }]);
+    // moonlight from the window, falling across the bed and his eyes
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(ctx, 100, 200, 900, 1300, [[0, 'rgba(169,188,255,0.0)'], [0.45, 'rgba(169,188,255,0.22)'], [0.7, 'rgba(169,188,255,0.06)'], [1, 'rgba(169,188,255,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore();
+    bd2Light(ctx, '#1a2240', [{ x: 300, y: 300, r: 1300, c: '#c8d4ff', k: 0.8 }, { x: 560, y: 760, r: 600, c: '#dfe6ff', k: 0.35 }]);
 }, { post: { grade: 'rgba(20,30,80,0.2)', vig: 1.0 } });
 // ---------------------------------------------------------------- D5 · the memory fades (30.909 – 32.727)
 shot(MH_B(18), MH_B(19), (ctx, lt, t) => {
