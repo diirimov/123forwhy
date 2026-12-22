@@ -25,12 +25,11 @@ function renderShotPost(dst, t, sh) {
     post(dst, t, Object.assign({ grade: 'rgba(120,100,40,0.18)', grain: 0.08, vig: 0.85 }, P || {})); return sh;
 }
 // ---------------------------------------------------------------- THE GREAT SMOG / OF LONDON / 1952
-// Rises as the pull-back begins (3.36 s), held ~2.9 s over the pull-back (the picture keeps moving),
-// letters settle out of a sooty haze; the year is set between two rules. Top third: the tower and the bus stay clear.
-const GS_TITLE = { t0: 3.36, t1: 6.25 };
+// On screen, complete, from the first frame of the bus shot to its last (1.343 - 3.582 s); the picture keeps moving; the year is set between two rules. Top third: the tower and the bus stay clear.
+const GS_TITLE = { t0: GS_T(1, 4), t1: GS_T(3, 1) };
 function gsTitle(ctx, t) {
-    const { t0, t1 } = GS_TITLE; if (t < t0 - 0.02 || t > t1 + 0.5) return;
-    const q = easeOut(clamp((t - t0) / 0.45), 3), out = easeIn(clamp((t - t1) / 0.4), 2), a = q * (1 - out);
+    const { t0, t1 } = GS_TITLE; if (t < t0 - 1e-6 || t >= t1 - 1e-6) return;
+    const q = easeOut(clamp((t - t0 + 0.06) / 0.14), 2), out = 0, a = q;
     const y = 360, sc = lerp(1.08, 1, easeOut(clamp((t - t0) / 1.2), 3)) * (1 + out * 0.04), blur = (1 - q) * 14 + out * 10;
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     const g0 = ctx.createLinearGradient(0, y - 300, 0, y + 330); g0.addColorStop(0, 'rgba(0,0,0,0)'); g0.addColorStop(0.3, `rgba(14,10,4,${0.5 * a})`); g0.addColorStop(0.72, `rgba(14,10,4,${0.5 * a})`); g0.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g0; ctx.fillRect(0, y - 300, W, 630);
@@ -44,7 +43,7 @@ function gsTitle(ctx, t) {
     // soot drifting across the big word (clipped to the glyphs)
     ctx.save(); ctx.globalCompositeOperation = 'source-atop'; const dx = (t - t0) * 60; for (let k = 0; k < 7; k++) { const g = ctx.createRadialGradient(-300 + k * 110 + dx, Math.sin(k * 2.1) * 40, 4, -300 + k * 110 + dx, Math.sin(k * 2.1) * 40, 90); g.addColorStop(0, 'rgba(40,30,10,0.35)'); g.addColorStop(1, 'rgba(40,30,10,0)'); ctx.fillStyle = g; ctx.fillRect(-500, -120, 1000, 240); } ctx.restore();
     ctx.shadowBlur = 22; ctx.font = '700 112px Cinzel'; ctx.lineWidth = 14; ctx.strokeText('OF LONDON', 0, 150); ctx.shadowBlur = 0; ctx.fillStyle = gold(100, 200); ctx.fillText('OF LONDON', 0, 150);
-    const rq = easeOut(clamp((t - t0 - 0.35) / 0.5), 3); ctx.shadowBlur = 10; ctx.strokeStyle = '#d8b060'; ctx.lineWidth = 3;
+    const rq = easeOut(clamp((t - t0 + 0.08) / 0.2), 3); ctx.shadowBlur = 10; ctx.strokeStyle = '#d8b060'; ctx.lineWidth = 3;
     for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 120, 262); ctx.lineTo(sd * (120 + 200 * rq), 262); ctx.stroke(); }
     ctx.font = '800 72px Inter'; ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(10,6,2,0.9)'; ctx.globalAlpha = a * rq;
     ctx.save(); ctx.letterSpacing = '10px'; ctx.strokeText('1952', 6, 264); ctx.shadowBlur = 0; ctx.fillStyle = '#fff4dc'; ctx.fillText('1952', 6, 264); ctx.restore();
@@ -53,7 +52,7 @@ function gsTitle(ctx, t) {
 window.renderFrame = function (t) {
     renderShotPost(octx, t);
     // soft cuts where the story turns back in time (5 Dec): a smoke dissolve into the cold morning
-    const XF = [[GS_T(4, 4), 0.3]];
+    const XF = [];
     for (const [tc, d] of XF) if (t >= tc && t < tc + d) { const sh0 = findShot(tc - 1 / 60); renderShotPost(hctx, tc - 1 / 60, sh0); const q = (t - tc) / d;
         octx.save(); octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalAlpha = 1 - smooth(q); octx.drawImage(HOLD, 0, 0); octx.restore(); }
     gsTitle(octx, t);
@@ -62,9 +61,21 @@ window.renderFrame = function (t) {
 // ---------------------------------------------------------------- captions (one idea each; after the cuts)
 function gsCaptions() {
     const G = '#f2c063', R = '#ff5a46';
-    // the narration "In 1952, | a deadly fog killed thousands in London." (voice 0.70 - 4.14 s, pause 1.74 - 2.00)
-    cap(0.70, 1.86, ['In 1952,'], ['1952']);
-    cap(1.96, 4.40, ['a deadly fog killed', 'thousands in London.'], ['deadly', 'thousands'], { hlCol: R });
-    cap(6.95, 9.95, ['December 5, 1952.', 'London was freezing.'], ['freezing'], { hlCol: '#9cd4ff' });
-    cap(10.95, 14.25, ['Londoners burned more coal', 'to stay warm.'], ['coal'], { hlCol: G });
+    const B = '#9cd4ff', Y = '#e8c24a';
+    // the narration "In 1952, | London's air killed thousands." (times measured by tools/gs_mix.py)
+    cap(0.02, 1.12, ['In 1952,'], ['1952']);
+    cap(1.22, 3.5, ["London's air", 'killed thousands.'], ['killed', 'thousands'], { hlCol: R });
+    cap(3.75, 6.6, ['December 5, 1952.', 'London was freezing.'], ['freezing'], { hlCol: B });
+    cap(8.25, 11.6, ['Londoners burned more coal', 'to stay warm.'], ['coal'], { hlCol: G });
+    cap(12.75, 15.95, ['Warm air trapped the smoke', 'close to the ground.'], ['trapped'], { hlCol: R });
+    cap(18.1, 21.3, ['The fog turned', 'poisonous.'], ['poisonous'], { hlCol: Y });
+    cap(23.0, 26.65, ["People couldn't even", 'see their own feet.'], ['feet'], { hlCol: Y });
+    cap(28.85, 33.75, ['Some buses had to be', 'guided on foot.'], ['on', 'foot'], { hlCol: G });
+    cap(34.25, 39.1, ['Even their homes', "weren't safe."], ['homes'], { hlCol: R });
+    cap(40.5, 42.75, ['Pollution irritated', 'their airways.'], ['irritated'], { hlCol: R });
+    cap(42.9, 44.6, ['Breathing', 'became harder.'], ['harder'], { hlCol: R });
+    cap(45.0, 48.95, ['Thousands struggled', 'to breathe.'], ['Thousands'], { hlCol: R });
+    cap(49.5, 53.05, ['After five days,', 'the smog finally lifted.'], ['lifted'], { hlCol: B });
+    cap(54.75, 60.2, ['An estimated 12,000 people', 'died from the smog.'], ['12000'], { hlCol: G });
+    cap(56.0, 60.2, ['Including the months that followed.'], [], { size: 44, y: 1530, weight: 600 });
 }

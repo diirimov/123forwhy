@@ -459,7 +459,7 @@ function gsSky(ctx, t, sm) {
     const c0 = mix('#7d96b4', '#3e3624', sm), c1 = mix('#c8d2dc', '#6a5c36', sm), c2 = mix('#e8e2d6', '#8a7a48', sm);
     ctx.fillStyle = lg(ctx, 0, 0, 0, GSV.vy, [[0, col(c0)], [0.6, col(c1)], [1, col(c2)]]); ctx.fillRect(0, 0, W, GSV.vy + 2);
     // a pale winter sun low over the roofs (clear) / a dull copper disc (smog)
-    const sx = 860, sy = 430; glow(ctx, sx, sy, 520, sm > 0.5 ? '#c09040' : '#fff2d8', 0.35 * (1 - 0.6 * sm)); ctx.fillStyle = sm > 0.5 ? `rgba(220,150,60,${0.0})` : 'rgba(255,250,236,0.9)'; if (sm < 0.5) { ellipse(ctx, sx, sy, 26, 26); ctx.fill(); }
+    const sx = 860, sy = 430; glow(ctx, sx, sy, 520, sm > 0.5 ? '#c09040' : '#fff2d8', 0.35 * (1 - 0.6 * sm)); ctx.fillStyle = sm > 0.5 ? `rgba(220,150,60,${0.0})` : 'rgba(255,250,236,0.9)'; if (sm < 0.5 && !GSV.noSun) { ellipse(ctx, sx, sy, 26, 26); ctx.fill(); }
     if (sm < 0.5) gsStratus(ctx, t);
 }
 // a winter sky over London: long stratocumulus bands, lit on top by the low sun, grey underneath, thinning toward the
@@ -476,14 +476,14 @@ function gsStratus(ctx, t) {
 }
 function gsStreet(ctx, t, o = {}) {
     const sm = o.smog || 0;
-    GSAIR = sm > 0 ? { col: '#8a7c52', vis: lerp(700, o.vis || 20, sm), k: 1 } : { col: '#c4ccd6', vis: 520, k: 0.85 };
+    GSAIR = sm > 0 ? { col: o.air || '#8a7c52', vis: lerp(700, o.vis || 20, sm), k: 1 } : { col: '#c4ccd6', vis: 520, k: 0.85 };
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
     gsSky(ctx, t, sm);
     // the far end: Westminster, the tower, the square's bare trees
     gsFront(ctx, gsPalaceTex(), 30, 380, 160, 30);
     if (o.ben) { // the pull-back: the tower as a looming silhouette with its lit dial, a denser shape in the murk
         const s_ = gsS(340) * 1.5, x0 = gsX(16, 340), y0 = GSV.vy, tw = 18 * s_, th = 98 * s_, c = pooled('gsBen', W, H), x = c.getContext('2d'); x.drawImage(gsBigBenTex(), x0 - tw / 2, y0 - th, tw, th); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(70,58,28,0.8)'; x.fillRect(0, 0, W, H);
-        ctx.save(); ctx.globalAlpha = 0.85; ctx.filter = 'blur(1.6px)'; ctx.drawImage(c, 0, 0); ctx.restore(); glow(ctx, x0, y0 - th * 0.655, tw * 0.9, '#ffe2a0', 0.55); glow(ctx, x0, y0 - th * 0.655, tw * 0.22, '#fff4d0', 0.8); }
+        ctx.save(); ctx.globalAlpha = 0.85 * o.ben; ctx.filter = 'blur(1.6px)'; ctx.drawImage(c, 0, 0); ctx.restore(); glow(ctx, x0, y0 - th * 0.655, tw * 0.9, '#ffe2a0', 0.55 * o.ben); glow(ctx, x0, y0 - th * 0.655, tw * 0.22, '#fff4d0', 0.8 * o.ben); }
     else gsFront(ctx, gsBigBenTex(), 10, 340, 18, 98);
     for (let k = 0; k < 7; k++) gsTree(ctx, -14 + k * 6.5, 255 + (k % 3) * 12, 16 + (k % 2) * 5, k + 3);
     // the road

@@ -36,9 +36,9 @@ function gsFrost(ctx, k) { if (!GS_FROST) GS_FROST = gsFrostBuild(); const c = p
     const rim = x.createRadialGradient(W / 2, H * 0.47, lerp(860, 330, k), W / 2, H * 0.47, lerp(1080, 620, k)); rim.addColorStop(0, 'rgba(255,255,255,0)'); rim.addColorStop(1, 'rgba(255,255,255,1)');
     x.fillStyle = rim; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-in'; x.drawImage(GS_FROST, 0, 0); x.globalCompositeOperation = 'source-over';
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const g = ctx.createRadialGradient(W / 2, H * 0.47, lerp(1000, 560, k), W / 2, H * 0.47, 1180); g.addColorStop(0, 'rgba(214,232,248,0)'); g.addColorStop(1, 'rgba(222,238,252,0.6)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 0.95; ctx.drawImage(c, 0, 0); ctx.restore(); }
-// ---------------------------------------------------------------- S4 · 6.716 - 8.060 · THE COLD (four days earlier: 5 December)
+// ---------------------------------------------------------------- S4 · 3.582 - 4.925 · THE COLD (four days earlier: 5 December)
 // The same street, clear and bitterly cold, seen through the family's upstairs window as the frost grows across the glass.
-shot(GS_T(4, 4), GS_T(5, 3), (ctx, lt, t, dur) => {
+shot(GS_T(3, 1), GS_T(3, 4), (ctx, lt, t, dur) => {
     const gv = Object.assign({}, GSV), u = lt / dur; Object.assign(GSV, { camZ: lerp(-1.4, -0.2, u), eye: 3.1, vy: 1010, camX: lerp(-2.7, -2.3, u) }); let L = [];
     gsStreet(ctx, t, { smog: 0, street: c => { L = gsStreetLife(c, t, { smog: 0 }); } }); gsHalos(ctx, L, 0);
     // rime on the roadway and the pavements, breath smoking from the people on the crossing
@@ -91,12 +91,12 @@ function gsHearth(ctx, t, cx, k = 1) {
 // a sleeved forearm that ends square at the wrist: cloth, hem shadow, a narrow band of shirt cuff
 function gsArm(ctx, x0, y0, x1, y1, r0, r1, c, cuff) { const L = Math.hypot(x1 - x0, y1 - y0); ctx.save(); ctx.translate(x0, y0); ctx.rotate(Math.atan2(y1 - y0, x1 - x0)); ctx.strokeStyle = TT_INK; ctx.lineWidth = 4; ctx.lineJoin = 'round';
     if (cuff) { ctx.fillStyle = lg(ctx, 0, -r1, 0, r1, [[0, cuff], [1, gsCol(shade(cuff, 0.35))]]); ctx.beginPath(); ctx.roundRect(L - 10, -r1 * 0.84, 30, r1 * 1.68, 8); ctx.fill(); ctx.stroke(); }
-    ctx.beginPath(); ctx.moveTo(0, -r0); ctx.quadraticCurveTo(L * 0.55, -lerp(r0, r1, 0.4), L, -r1); ctx.quadraticCurveTo(L + 12, 0, L, r1); ctx.quadraticCurveTo(L * 0.5, lerp(r0, r1, 0.35) * 1.12, 0, r0); ctx.closePath(); ctx.fillStyle = lg(ctx, 0, -r0, 0, r0, [[0, gsCol(tint(c, 0.3))], [0.4, c], [1, gsCol(shade(c, 0.5))]]); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -r0); ctx.quadraticCurveTo(L * 0.55, -lerp(r0, r1, 0.4), L, -r1); ctx.quadraticCurveTo(L + 12, 0, L, r1); ctx.quadraticCurveTo(L * 0.5, lerp(r0, r1, 0.35) * 1.12, 0, r0); ctx.bezierCurveTo(-r0 * 1.1, r0, -r0 * 1.1, -r0, 0, -r0); ctx.closePath(); ctx.fillStyle = lg(ctx, 0, -r0, 0, r0, [[0, gsCol(tint(c, 0.3))], [0.4, c], [1, gsCol(shade(c, 0.5))]]); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = 'rgba(6,8,14,0.4)'; ctx.lineWidth = 3; for (const u of [0.45, 0.62, 0.8]) { const r = lerp(r0, r1, u); ctx.beginPath(); ctx.moveTo(L * u, -r * 0.85); ctx.quadraticCurveTo(L * u + 24, -r * 0.1, L * u - 8, r * 0.45); ctx.stroke(); }
     ctx.restore(); }
-// ---------------------------------------------------------------- S5a · 8.060 - 9.403 · THE HEARTH
+// ---------------------------------------------------------------- S5a · 4.925 - 6.716 · THE HEARTH
 // Harry, hunched and shivering, holds his hands out to the grate and rubs them; the shiver eases.
-shot(GS_T(5, 3), GS_T(6, 2), (ctx, lt, t, dur) => {
+shot(GS_T(3, 4), GS_T(4, 4), (ctx, lt, t, dur) => {
     const u = lt / dur, fl = gsFlick(t), cam = { x: lerp(-12, 14, u), y: 0, z: lerp(1.01, 1.07, u), r: 0 }, Lt = { x: 0.6, key: '#ffcf98', amb: '#3a2c30', rim: '#ffd8a0', rimK: 1, k: 1 }, ease = smooth(span(lt, 0.4, 1.2));
     layer(ctx, cam, 0.75, () => gsHearth(ctx, t, 730, 0.75 + 0.1 * fl));
     glow(ctx, 730, 1120, 640, '#ff9a40', 0.32 * fl);
@@ -114,9 +114,9 @@ shot(GS_T(5, 3), GS_T(6, 2), (ctx, lt, t, dur) => {
     bd2Light(ctx, '#8f7d86', [{ x: 730, y: 1100, r: 1200, c: '#ffc080', k: 0.85 * fl }, { x: 330, y: 640, r: 460, c: '#ffdcb0', k: 0.5 * fl }]);
     ttMotes(ctx, t, 300, 500, 600, 800, 22, '#ffd8a0', 0.3, 23);
 }, { post: GSP.family });
-// ---------------------------------------------------------------- S5b · 9.403 - 10.746 · MORE COAL
+// ---------------------------------------------------------------- S5b · 6.716 - 8.060 · MORE COAL
 // Meg leans in and tips a shovel of coal on the fire; Rosie, close by, lights up as the flames jump.
-shot(GS_T(6, 2), GS_T(7, 1), (ctx, lt, t, dur) => {
+shot(GS_T(4, 4), GS_T(5, 3), (ctx, lt, t, dur) => {
     gsRosieOn(); const u = lt / dur, fl = gsFlick(t), cam = { x: lerp(12, -10, u), y: 0, z: lerp(1.02, 1.07, u), r: 0 }, Lt = { x: -0.6, key: '#ffcf98', amb: '#3a2c30', rim: '#ffd8a0', rimK: 1, k: 1 }, Rt = Object.assign({}, Lt, { x: 0.55 });
     const pour = easeInOut(clamp((lt - 0.12) / 0.42), 2), back = smooth(span(lt, 0.95, 1.3)), flare = lt < 0.62 ? 0 : Math.exp(-(lt - 0.62) / 0.4) * smooth((lt - 0.62) / 0.08);
     layer(ctx, cam, 0.75, () => gsHearth(ctx, t, 400, 0.85 + 0.45 * flare));
@@ -136,9 +136,9 @@ shot(GS_T(6, 2), GS_T(7, 1), (ctx, lt, t, dur) => {
     bd2Light(ctx, '#8f7d86', [{ x: 400, y: 1100, r: 1200, c: '#ffc080', k: 0.85 * fl + 0.35 * flare }, { x: 740, y: 600, r: 460, c: '#ffdcb0', k: 0.5 * fl + 0.25 * flare }]);
     ttMotes(ctx, t, 300, 500, 600, 800, 22, '#ffd8a0', 0.3, 29);
 }, { post: GSP.family });
-// ---------------------------------------------------------------- S6 · 10.746 - 11.642 · THE COAL (macro)
+// ---------------------------------------------------------------- S6 · 8.060 - 8.955 · THE COAL (macro)
 // Coal thunders off the shovel on the downbeat; the bed bursts into sparks and the flames leap.
-shot(GS_T(7, 1), GS_T(7, 3), (ctx, lt, t, dur) => {
+shot(GS_T(5, 3), GS_T(6, 1), (ctx, lt, t, dur) => {
     const cam = { x: 0, y: -10 * gsHit(lt - 0.24, 0.05, 0.03, 0.12), z: 1 + 0.05 * lt / dur, r: 0 }, leap = smooth(span(lt, 0.25, 0.6));
     layer(ctx, cam, 1, () => {
         ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#0c0808'], [0.5, '#2a120a'], [1, '#120806']]); ctx.fillRect(-60, -60, W + 120, H + 120);
@@ -154,9 +154,9 @@ shot(GS_T(7, 1), GS_T(7, 3), (ctx, lt, t, dur) => {
     });
     glow(ctx, 540, 1350, 900, '#ff8a30', 0.25 + 0.3 * leap);
 }, { post: GSP.family });
-// ---------------------------------------------------------------- S7 · 11.642 - 12.537 · WARMTH (close-up)
+// ---------------------------------------------------------------- S7 · 8.955 - 9.851 · WARMTH (close-up)
 // The flames light his face from below; the cold goes out of it; his eyes follow the smoke up the chimney.
-shot(GS_T(7, 3), GS_T(8, 1), (ctx, lt, t, dur) => {
+shot(GS_T(6, 1), GS_T(6, 3), (ctx, lt, t, dur) => {
     const u = lt / dur, fl = gsFlick(t * 1.3), up = smooth(span(lt, 0.42, 0.8)), cam = { x: 0, y: -26 * u, z: lerp(1.03, 1.08, u), r: 0.01 };
     layer(ctx, cam, 0.5, () => { ctx.save(); ctx.translate(-260, -200); ctx.scale(1.5, 1.5); soft(ctx, 'warmBg', 6, c => gsParlour(c, t)); ctx.restore(); });
     ctx.fillStyle = 'rgba(20,8,8,0.22)'; ctx.fillRect(0, 0, W, H);
@@ -164,9 +164,9 @@ shot(GS_T(7, 3), GS_T(8, 1), (ctx, lt, t, dur) => {
     bd2Light(ctx, '#93808a', [{ x: 860, y: 1400, r: 1500, c: '#ffb468', k: 0.9 * fl }, { x: 640, y: 800, r: 620, c: '#ffe0b4', k: 0.45 * fl }]);
     { const r = rngFrom(9); for (let k = 0; k < 26; k++) { const q = (t * (0.35 + r() * 0.3) + r()) % 1, x = 500 + r() * 600 + Math.sin(t * 3 + k) * 20; ctx.globalAlpha = 0.8 * Math.sin(q * Math.PI); ctx.fillStyle = '#ffb050'; ellipse(ctx, x, 1800 - q * 1500, 2.4, 3.6); ctx.fill(); } ctx.globalAlpha = 1; }
 }, { post: GSP.family });
-// ---------------------------------------------------------------- S8 · 12.537 - 15.000 · A CITY OF CHIMNEYS
+// ---------------------------------------------------------------- S8 · 9.851 - 12.537 · A CITY OF CHIMNEYS
 // Out of the family's own chimney pot with the smoke, then up and back: roofs without end, every stack smoking, the
-// smoke flattening into one brown lid over London. The full reveal lands on the A2 downbeat (14.328).
+// smoke flattening into one brown lid over London. The full reveal opens over the last bar.
 const GS_ROOF = { rows: null };
 function gsRoofRows() { if (GS_ROOF.rows) return GS_ROOF.rows; const R = [], r = rngFrom(1905); let Z = 15;
     for (let j = 0; j < 17; j++) { const H_ = [], w = Z * 0.75 + 14, base = 8.5 + (r() - 0.5) * 2; let X = -w - r() * 5; const kind = r();
@@ -196,7 +196,7 @@ function gsRoofRow(ctx, t, row, air, wind) { const Z = row.Z, s = gsS(Z), pl = [
     // this row's smoke, tinted toward the air with depth
     const sc = mix('#5a5450', air.col, Math.round(fogK * 5) / 6); for (const [x, y, sd] of pl) gsPlume(ctx, t, x, y, s, { seed: sd, n: s > 14 ? 13 : 8, h: 8 + hash(sd) * 7, wind: wind, col: ttHex(sc), a: 0.72 * (1 - fogK * 0.45), spread: 1.7, life: 4 + hash(sd + 1) * 2 });
 }
-shot(GS_T(8, 1), 15.2, (ctx, lt, t, dur) => {
+shot(GS_T(6, 3), GS_T(8, 1), (ctx, lt, t, dur) => {
     const u = easeInOut(clamp((lt - 0.45) / 1.85), 2.2), gv = Object.assign({}, GSV), low = smooth(span(lt, 0.9, 2.3));
     // the crane: from just above the family's pots to high over the roofs, drawing back all the while
     Object.assign(GSV, { f: 1000, vx: 540, vy: lerp(1010, 800, u), camX: lerp(0.35, 0, u), camZ: lerp(5.4, -6, u) - 0.25 * Math.max(0, lt - 2.3), eye: lerp(13.6, 20.5, u) });

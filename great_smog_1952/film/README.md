@@ -26,7 +26,38 @@ side by side with frames from the KURU V2 and TETANUS V4 final renders in `still
 Render one still (from this folder):
     NODE_PATH=$(npm root -g) node tools/labh.js "stills.html#family" out.png 0.3
 
-## Opening preview, 0-15 s (awaiting approval; the other 45 s are not rendered)
+## Full film, 60 s (`full_v1/`)
+`full_v1/GREAT_SMOG_OF_LONDON_FULL_V1_1080P60.mp4`. Page `film.html`, driver `src/gs_main.js` (title, captions).
+The hook is 3.58 s instead of 6.72 s: one cough, the soot, then straight to the bus with the complete title. The second
+close-up of the conductor is gone. The sources in this folder now draw this film; the first preview stays as a file.
+
+| Time (s) | Scene | Shots | File |
+|---|---|---|---|
+| 0.00-3.58 | hook: cough 0-0.75, soot 0.75-1.34, bus into the smog with title 1.34-3.58 | 3 | `gs_shots_a.js` |
+| 3.58-8.06 | the cold: street, hearth, Meg and Rosie | 3 | `gs_shots_b.js` |
+| 8.06-12.54 | the coal: macro, his face, rooftops | 3 | `gs_shots_b.js` |
+| 12.54-16.12 | the trap: cutaway city under the warm lid; above the lid | 2 | `gs_shots_c.js` |
+| 16.12-17.91 | Rosie gives him the clean handkerchief (new) | 1 | `gs_shots_c.js` |
+| 17.91-21.49 | the poison: locked street turns, lamps die on the beat; his eyes | 2 | `gs_shots_c.js` |
+| 21.49-26.87 | zero visibility: steps down, his shoes, near collision, first person | 4 | `gs_shots_d.js` |
+| 26.87-34.03 | the blind city: torch and headlamps, guiding on foot, driver, abandoned taxi | 4 | `gs_shots_d.js` |
+| 34.03-39.40 | nowhere to hide: door, window, under the door, Rosie coughs | 4 | `gs_shots_e.js` |
+| 39.40-44.78 | the lungs: inhalation, airway, both lungs, one small airway narrowing | 4 | `gs_shots_e.js` |
+| 44.78-49.25 | the hospitals: corridor, oxygen, the family | 3 | `gs_shots_f.js` |
+| 49.25-53.28 | the wind: newspaper of 9 December, the tower returns | 2 | `gs_shots_f.js` |
+| 53.28-60.00 | the human cost: the opening street again, the cemetery | 2 | `gs_shots_f.js` |
+
+Accuracy: buses led on foot by conductors are documented. Harry's family is fiction, and he is alive in the last shot. The
+12,000 figure is the later estimate that includes the following months, and the film says so. The airway shots show
+irritation, swelling and mucus, not lungs being destroyed. The newspaper is invented.
+
+    bash tools/render_segments.sh film.html 3600 OUT 120
+    python3 tools/gs_mix.py --music ../music/output/full/TOXIC_LONDON_FINAL.wav --voice assets/narr_v2/narration.wav --coughs COSWARA/20200604 --out assets/narr_v2
+Narration: "In 1952, London's air killed thousands." (Kokoro `bm_george`, speed 1.08, starts at 0.00). The music dips 7 dB
+only while words are spoken and is back at full level at 3.4 s; after that it is the approved track with a constant 1.7 dB trim.
+All coughs are real Coswara recordings from several participants (CC BY 4.0).
+
+## First opening preview, 0-15 s (style approved, pacing replaced by the full film below)
 `opening_v1/GREAT_SMOG_OPENING_PREVIEW_15S_1080P60.mp4`, page `film.html`, driver `src/gs_main.js` (title, captions).
 Cuts sit on beats of the 134 BPM grid (`GS_T(bar, beat)`, 1-based), except S1 to S2, which is on the half beat.
 

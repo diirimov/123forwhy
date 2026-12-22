@@ -1,0 +1,24 @@
+{
+ "words": [
+  [
+   0.002,
+   1.22
+  ],
+  [
+   1.482,
+   3.357
+  ]
+ ],
+ "music_back_to_full_s": 3.402,
+ "duck_db": 7.0,
+ "trim_db": -1.7,
+ "music_untouched_after_hook": true,
+ "voice_over_music_db": {
+  "300-4000": 4.6,
+  "1000-4000": 11.8
+ },
+ "sfx_under_music_db": -23.7,
+ "lufs": -11.69,
+ "true_peak_dbtp": -1.72,
+ "seconds": 60.0
+}

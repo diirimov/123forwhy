@@ -13,11 +13,11 @@ function gsHit(d, ant = 0.12, att = 0.07, tau = 0.22) { if (d < -ant) return 0; 
 // Three coughs from the recording (0.04, 0.59, 1.02 s; the third, smaller one under "In 1952"): each one an
 // inhale (head lifts, shoulders rise), the spasm (head pitched down into the fist, lids screwed shut, the cap peak
 // dips, the fist presses and shakes), then a watery-eyed recovery. On the last beat his eyes open and drop to the cloth.
-const GS_COUGHS = [[0.04, 1], [0.59, 0.95], [1.02, 0.5]];
+const GS_COUGHS = [[0.1, 1]];   // one short cough
 function gsCoughSpasm(t) { let s = 0; for (const [c, a] of GS_COUGHS) s += a * gsHit(t - c, 0.14, 0.06, 0.2); return s; }
 const GS_S1BG = { done: false, c: null };
-shot(0, GS_T(1, 4) + 0.224, (ctx, lt, t, dur) => {
-    const sp = gsCoughSpasm(lt), spP = Math.max(0, sp), look = smooth(span(lt, 1.24, 1.5));
+shot(0, 0.75, (ctx, lt, t, dur) => {
+    const sp = gsCoughSpasm(lt), spP = Math.max(0, sp), look = smooth(span(lt, 0.5, 0.72));
     const cam = { x: Math.sin(lt * 1.3) * 4, y: -spP * 20, z: 1 + 0.035 * lt / dur + 0.03 * spP, r: -0.015 + fbm(lt * 3, 4) * 0.004 };
     // the background (the smog street, rendered once, thrown far out of focus) drifting with the platform's sway
     if (!GS_S1BG.done) { const c = GS_S1BG.c = mkCanvas(W, H), x = c.getContext('2d');
@@ -64,9 +64,9 @@ function gsPuff(ctx, x, y, rad, a, colr, seed) { if (a < 0.004) return; const r 
 // ---------------------------------------------------------------- S2 · 1.567 - 2.687 · THE SOOT (his point of view)
 // He lowers the cloth from his mouth and opens it between his hands: a black-brown stain where he coughed, flecks
 // sprayed round it. Below, out of focus, the platform's slatted floor and the road. The hands tremble as he understands.
-shot(GS_T(1, 4) + 0.224, GS_T(2, 2), (ctx, lt, t, dur) => {
-    const up = easeOut(clamp(lt / 0.24), 3), spread = lerp(0.72, 1, easeInOut(clamp(lt / 0.36), 2)), fear = smooth(span(lt, 0.25, 0.6));
-    const cam = { x: 0, y: lerp(30, 0, up), z: 1 + 0.1 * easeInOut(clamp((lt - 0.12) / 0.6), 2), r: 0.02 };
+shot(0.75, GS_T(1, 4), (ctx, lt, t, dur) => {
+    const up = easeOut(clamp((lt + 0.07) / 0.24), 3), spread = lerp(0.8, 1, easeInOut(clamp(lt / 0.25), 2)), fear = smooth(span(lt, 0.12, 0.4));
+    const cam = { x: 0, y: lerp(30, 0, up), z: 1 + 0.1 * easeInOut(clamp(lt / 0.6), 2), r: 0.02 };
     layer(ctx, cam, 0.5, () => gsPlatformFloorPOV(ctx, lt));
     layer(ctx, cam, 1, () => {
         const sh = k => fbm(lt * 16, k) * (1.2 + 5 * fear);
@@ -218,32 +218,14 @@ function gsPlatformBack(ctx, cam, lt) {
         gsStreet(x, 0, { smog: 1, vis: 16, street: c2 => { L = gsStreetLife(c2, 0, { smog: 1 }); } }); gsHalos(x, L, 1); Object.assign(GSV, gv); GS_S1BG.done = true; }
     layer(ctx, cam, 0.4, () => { ctx.save(); ctx.filter = 'blur(9px)'; ctx.drawImage(GS_S1BG.c, -160 - lt * 30, -420, W * 1.35, H * 1.35); ctx.filter = 'none'; ctx.restore(); gsDriftSmog(ctx, lt, 0.22, 11); });
 }
-// ---------------------------------------------------------------- S2b · 2.239 - 3.134 · FEAR (close-up)
-// Watery eyes on the cloth; a blink; they come up and past us into the street, and widen: he understands what he is breathing.
-shot(GS_T(2, 2), GS_T(2, 4), (ctx, lt, t, dur) => {
-    const rise = smooth(span(lt, 0.2, 0.5)), fear = smooth(span(lt, 0.25, 0.7)), bl = Math.exp(-Math.pow((lt - 0.2) / 0.05, 2)), br = Math.sin(lt * 8) * 0.5;
-    const cam = { x: 0, y: 0, z: 1.02 - 0.13 * easeIn(clamp(lt / dur), 1.6), r: -0.01 };
-    gsPlatformBack(ctx, cam, 1.5 + lt);
-    layer(ctx, cam, 0.8, () => soft(ctx, 'cpole', 3, c => { c.fillStyle = lg(c, 900, 0, 1080, 0, [[0, 'rgba(120,40,30,0)'], [0.3, '#5a1c16'], [1, '#2a0c0a']]); c.fillRect(930, -200, 400, H + 400);
-        c.fillStyle = lg(c, 985, 0, 1200, 0, [[0, '#d8c8a0'], [1, '#8a7a58']]); c.fillRect(1000, -200, 300, H + 400); glow(c, 1030, 380, 260, '#ffc070', 0.6);
-        c.fillStyle = lg(c, 926, 0, 980, 0, [[0, '#4a4a50'], [0.35, '#f4f4f0'], [0.6, '#9a9aa0'], [1, '#3a3a40']]); c.fillRect(926, -200, 54, H + 400); }));
-    layer(ctx, cam, 1, () => {
-        const ex = Object.assign({}, TT_EX0, { yaw: lerp(0.02, -0.16, rise), roll: -0.03 + fbm(lt * 3, 5) * 0.01, pitch: lerp(0.34, -0.03, rise), lookX: lerp(0.05, -0.35, rise), lookY: lerp(0.85, -0.1, rise),
-            open: lerp(0.42, 1.12, fear), wide: 0.75 * fear, blink: clamp(bl), browIn: lerp(0.5, 0.95, fear), browUp: lerp(0.15, 0.9, fear), browDown: 0.2 * (1 - fear), jaw: 0.05 + 0.16 * fear + br * 0.015, frown: lerp(0.5, 0.7, fear), tear: 0.7, pallor: lerp(0.2, 0.5, fear), sweat: 0.45, nostril: 0.5 * fear, shoulders: 0.15 + 0.1 * br, breath: br });
-        const fx = 520 + fbm(lt * 9, 2) * 2, fy = 720 - 14 * rise, fs = 1.9;
-        ttFace(ctx, fx, fy, fs, gsHarry(), ex, GS_LT_COUGH, t);
-        ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = lg(ctx, 300, 0, 900, 0, [[0, '#ffffff'], [0.55, 'rgb(250,246,236)'], [1, 'rgb(165,155,145)']]); ctx.fillRect(-300, -300, 1700, 2600); ctx.restore();
-    });
-    bd2Light(ctx, '#8a8064', [{ x: 160, y: 600, r: 1500, c: '#e8dcae', k: 0.75 }, { x: 1080, y: 600, r: 900, c: '#ffb860', k: 0.45 }]);
-    gsSootSpecks(ctx, t, 90);
-}, { post: GSP.cough });
-// ---------------------------------------------------------------- S3 · 3.134 - 6.716 · THE PULL-BACK (main title)
-// A true dolly: the camera leaves him on the rear platform of his bus and climbs backwards over the crossing. The bus,
-// the lamps with their halos, the terraces, then Big Ben fading in the murk; smog rolls in between, at several depths.
-const GS_S3 = { xL: -3.75, Z: 9 };
-shot(GS_T(2, 4), GS_T(4, 4), (ctx, lt, t, dur) => {
-    const u = easeOut(clamp(lt / dur), 2.1), q = GS_S3, gv = Object.assign({}, GSV);
-    Object.assign(GSV, { camZ: lerp(q.Z - 1.4, -1.5, u), eye: lerp(1.95, 3.0, u), camX: lerp(-3.2, -2.2, u), vx: lerp(500, 520, u), vy: lerp(800, 1130, u) });
+// ---------------------------------------------------------------- S3 · 1.343 - 3.582 · THE BUS GOES INTO THE SMOG (main title)
+// The camera stands on the crossing. The bus, with him on its rear platform, draws away up the street while the smog closes
+// in behind it: first the tower goes, then the terraces, the lamps, the bus itself, until only its lights are left.
+const gsS2 = (Z, cz) => 1000 / Math.max(0.05, Z - cz);
+const GS_S3 = { xL: -3.55, Z: 8 };
+shot(GS_T(1, 4), GS_T(3, 1), (ctx, lt, t, dur) => {
+    const u = clamp(lt / dur), q = { xL: GS_S3.xL + 0.5 * u, Z: 8.2 + 3 * u + 13 * u * u }, gv = Object.assign({}, GSV), thick = easeInOut(u, 1.6);
+    Object.assign(GSV, { camZ: lerp(0.4, -0.5, u), eye: lerp(2.5, 2.8, u), camX: -2.3, vx: 520, vy: 1130 });
     let L = []; const P = gsHarryFig(), X = q.xL + 0.5, Z = q.Z + 0.22, look = smooth(span(lt, 0.3, 1.2)), br = Math.sin(t * 7) * 0.5;
     const bus = (c, lights) => {
         let F = null; const s = gsS(Z) * 1.55 / 990, sway = Math.sin(t * 1.7) * 3;
@@ -254,12 +236,15 @@ shot(GS_T(2, 4), GS_T(4, 4), (ctx, lt, t, dur) => {
     };
     const walk = (P, X, Z, dir, ph) => ({ z: Z, fn: c => gsWalker(c, t, P, X, Z, { ph, dir, turn: 0.75, pose: { lean: 0.1, ex: { squint: 0.5, browIn: 0.8 } } }) });
     const ppl = [walk(gsLondoner(41, { sex: 'm', P: { mask: true } }), -7.6, 11.5 - lt * 0.5, 1, 0.1), walk(gsLondoner(52, { sex: 'f', P: { mask: true } }), -8.4, 13.5 - lt * 0.45, 1, 0.6), walk(gsLondoner(63, { sex: 'm', P: { mask: true } }), 7.4, 14 - lt * 0.5, -1, 0.3), walk(gsLondoner(74, { sex: 'f' }), 8.2, 17 - lt * 0.5, -1, 0.9), walk(gsLondoner(85, { sex: 'm' }), 7.3, 21 + lt * 0.5, -1, 0.5)];
-    gsStreet(ctx, t, { smog: 1, vis: lerp(40, 23, smooth(lt / dur)), ben: 1, street: c => { L = gsStreetLife(c, t, { smog: 1, mainBus: false, crossers: false, banks: c2 => gsSmogBanks(c2, t), banksZ: 14, extra: [{ z: q.Z, fn: bus }, ...ppl] }); } });
+    gsStreet(ctx, t, { smog: 1, vis: lerp(34, 8.5, thick), ben: 1 - smooth(span(lt, 0.7, 1.7)), street: c => { L = gsStreetLife(c, t, { smog: 1, mainBus: false, crossers: false, banks: c2 => gsSmogBanks(c2, t), banksZ: 14, extra: [{ z: q.Z, fn: bus }, ...ppl] }); } });
     // lamps beyond the bus are hidden by it: no halo over its body
     const bx0 = gsX(q.xL, q.Z), bx1 = gsX(q.xL + 2.29, q.Z), by0 = gsY(4.37, q.Z), by1 = gsY(0, q.Z);
     gsHalos(ctx, L.filter(l => l.z <= q.Z || l.x < bx0 || l.x > bx1 || l.y < by0 || l.y > by1), 1);
     Object.assign(GSV, gv);
-    gsRollSmog(ctx, t, smooth(span(lt, 0.2, dur)));
+    gsFogSprites(ctx, t, { n: 34, a: 0.1 + 0.5 * thick, seed: 60, y0: 620, y1: 1500, r0: 220, r1: 460, v: 60, col: '#93824e' });
+    gsRollSmog(ctx, t, 0.4 + 0.8 * thick);
+    // the last of the bus: its windows and tail lamps burning on as smears after the body has gone
+    { const s = gsS2(q.Z, lerp(0.4, -0.5, u)), k = 0.25 + 0.75 * thick, bx = 520 + (q.xL + 2.3) * s, by = h => 1130 + (lerp(2.5, 2.8, u) - h) * s; glow(ctx, bx + 1.1 * s, by(3.1), s * 2.2, '#ffc868', 0.42 * k); glow(ctx, bx + 0.6 * s, by(1.4), s * 1.3, '#ffd890', 0.4 * k); for (const x of [1.24, 2.18]) glow(ctx, bx + x * s, by(0.9), s * 0.55, '#ff3010', 0.8 * k); }
     gsSootSpecks(ctx, t, 110);
 }, { post: GSP.smog });
 // smog rolling in past the camera: ragged-edged banks low on both sides and overhead, each moving at its own speed
@@ -270,3 +255,8 @@ function gsRollSmog(ctx, t, k) {
             g.addColorStop(0, `rgba(${c},${a * (0.5 + 0.5 * r())})`); g.addColorStop(0.55, `rgba(${c},${a * 0.3})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2); } }
     ctx.restore();
 }
+
+// a volume of smog out of soft noise puffs, each drifting at its own speed; used between and in front of the figures
+function gsFogSprites(ctx, t, o = {}) { const r = rngFrom(o.seed || 1), n = o.n || 24, v = o.v ?? 40, wr = W + 2 * (o.r1 || 400); ctx.save(); if (!o.local) ctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (let k = 0; k < n; k++) { const rad = lerp(o.r0 || 180, o.r1 || 400, r()), sp = v * (0.5 + r()) * (o.dir || (r() < 0.75 ? 1 : -1)), x = (((r() * wr + t * sp) % wr) + wr) % wr - (o.r1 || 400), y = lerp(o.y0 ?? 0, o.y1 ?? H, r()) + Math.sin(t * (0.5 + r()) + k) * 24, a = (o.a ?? 0.3) * (0.45 + 0.55 * r()) * (0.8 + 0.2 * Math.sin(t * (0.7 + r()) + k * 2));
+        ctx.globalAlpha = clamp(a); const f = o.flat || 0.7; ctx.drawImage(gsPuffSprite(o.col || '#8a7a4a', k % 3), x - rad, y - rad * f, rad * 2, rad * 2 * f); } ctx.restore(); }
