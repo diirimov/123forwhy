@@ -31,8 +31,9 @@ never played for laughs, and there are no cartoon sounds. Each step's time, foot
 | Grit, median (dB) | −21.0 | −21.1 | −23.9 | target ≈ −21 or lower |
 | Lead tuning, median (cents) | −4 | −3 | +2 | ±5 |
 
-A second render gave bit-identical files. In A, two low A1 bass notes read 38 and 51 cents sharp; all other notes are within
-35 cents. **Nobody has listened yet**: these are measurements only.
+A second render gave bit-identical files. In A, two short low A1 bass notes read 38 and
+51 cents sharp in the stem, but the same sample measures +3 cents on a longer note, so this is probably a measuring limit.
+**Nobody has listened yet**: these are measurements only.
 
 ## Sources (all CC0)
 VCSL and VSCO-2 CE (Versilian Studios), double bass (D. Smolken), Shinyguitar and Swirly Drums (Karoryfer), ganjo
