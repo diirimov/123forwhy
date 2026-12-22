@@ -10,7 +10,7 @@
 // ============================================================================
 'use strict';
 const JL_FT = { ank: 0.088, toe: 0.205, ball: 0.13, heel: -0.058 };
-function jlContacts(times, first, per) { const T = times.slice(); while (T[0] > -3) T.unshift(T[0] - per); while (T[T.length - 1] < 20) T.push(T[T.length - 1] + per); const k = T.indexOf(times[0]), o = first === 'L' ? ['L', 'R'] : ['R', 'L']; return T.map((t, i) => ({ t, f: o[((i - k) % 2 + 2) % 2], n: i - k })); }
+function jlContacts(times, first, per) { const T = times.slice(); while (T[0] > -3) T.unshift(T[0] - per); while (T[T.length - 1] < 20) T.push(T[T.length - 1] + per); for (let j = 0; j < 9; j++) T.push(T[T.length - 1] + per); const k = T.indexOf(times[0]), o = first === 'L' ? ['L', 'R'] : ['R', 'L']; return T.map((t, i) => ({ t, f: o[((i - k) % 2 + 2) % 2], n: i - k })); }
 // ankle position (along, up) relative to the point on the ground under the flat ankle, for a foot pitched toe-down by q
 // round the toe tip / the ball / the heel
 const jlPiv = (q, al) => [al - al * Math.cos(q) + JL_FT.ank * Math.sin(q), al * Math.sin(q) + JL_FT.ank * Math.cos(q)];
