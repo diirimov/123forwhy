@@ -46,9 +46,9 @@ Cuts sit on beats of the 134 BPM grid (`GS_T(bar, beat)`, 1-based), except S1 to
 The street has a real camera depth (`GSV.camZ`): S3, S4 and S8 are dollies through the set, not zooms.
 
 ### Sound
-    python3 tools/mix_film.py --music ../music/output/full/TOXIC_LONDON_FINAL.wav --voice assets/narr/narration.wav --start 0.70 --duck 5 --release 0.3 --out assets/narr/FILM_MIX.wav
+    python3 tools/mix_film.py --music ../music/output/full/TOXIC_LONDON_FINAL.wav --voice assets/narr/narration.wav --start 0.70 --duck 9 --voice-rms -10 --release 0.35 --out assets/narr/FILM_MIX.wav
     python3 tools/gs_sfx.py --cough COUGH.wav --mix assets/narr/FILM_MIX.wav --out assets/narr/FILM_MIX_SFX.wav --stem assets/narr/SFX_STEM.wav
-The approved music is ducked 5 dB under the voice, trimmed 1 dB overall for headroom, and otherwise unchanged.
+The approved music is ducked 9 dB under the voice, trimmed 1 dB overall for headroom, and otherwise unchanged.
 
 ### Render
     bash tools/render_segments.sh film.html 900 OUT 30     # then ffmpeg concat, see the end of that script
