@@ -11,13 +11,14 @@
 // The same street with { smog: 0 } (a cold clear morning) and { smog: 1 } (Friday 5 December, the smog).
 // ============================================================================
 'use strict';
-const GSV = { vx: 520, vy: 1230, f: 1000, eye: 1.6, camX: -2.4 };
-const gsX = (X, Z) => GSV.vx + (X - GSV.camX) * GSV.f / Z;
-const gsY = (h, Z) => GSV.vy + (GSV.eye - h) * GSV.f / Z;     // h = height above the ground (m)
-const gsS = Z => GSV.f / Z;                                     // pixels per metre at depth Z
+const GSV = { vx: 520, vy: 1230, f: 1000, eye: 1.6, camX: -2.4, camZ: 0 };   // camZ: the camera's own depth (a dolly)
+const gsZv = Z => Math.max(0.05, Z - GSV.camZ);                 // view depth
+const gsX = (X, Z) => GSV.vx + (X - GSV.camX) * GSV.f / gsZv(Z);
+const gsY = (h, Z) => GSV.vy + (GSV.eye - h) * GSV.f / gsZv(Z);     // h = height above the ground (m)
+const gsS = Z => GSV.f / gsZv(Z);                                     // pixels per metre at depth Z
 // ---------------------------------------------------------------- the air
 let GSAIR = { col: '#b8c4d0', vis: 700, k: 1 };
-function gsFogA(Z) { return clamp(1 - Math.exp(-Math.max(0, Z) / GSAIR.vis)) * GSAIR.k; }
+function gsFogA(Z) { return clamp(1 - Math.exp(-Math.max(0, Z - GSV.camZ) / GSAIR.vis)) * GSAIR.k; }
 // draw fn into a scratch layer, fog it by depth (zOf(x) gives the depth of a screen column, or a constant), composite
 function gsFogged(ctx, zOf, fn, o = {}) {
     const c = pooled('gsfog' + (o.slot || 0), W, H), x = c.getContext('2d');
@@ -172,7 +173,7 @@ function gsFacade(ctx, tex, Xf, z0, z1, o = {}) {
     const lo = Math.max(-40, Math.min(xs0, xs1)), hi = Math.min(W + 40, Math.max(xs0, xs1)); if (hi <= lo) return;
     gsFogged(ctx, cols, x => {
         const step = 2; for (let sx = lo; sx < hi; sx += step) {
-            const za = (Xf - GSV.camX) * GSV.f / (sx - GSV.vx), zb = (Xf - GSV.camX) * GSV.f / (sx + step - GSV.vx), zn = Math.min(za, zb), zf = Math.max(za, zb);
+            const za = (Xf - GSV.camX) * GSV.f / (sx - GSV.vx) + GSV.camZ, zb = (Xf - GSV.camX) * GSV.f / (sx + step - GSV.vx) + GSV.camZ, zn = Math.min(za, zb), zf = Math.max(za, zb);
             if (zf < z0 - 0.01 || zn > z1 + 0.01) continue;
             let u0 = (za - z0) / (z1 - z0), u1 = (zb - z0) / (z1 - z0); if (o.flip) { u0 = 1 - u0; u1 = 1 - u1; }
             const ua = clamp(Math.min(u0, u1)) * tex.width, ub = clamp(Math.max(u0, u1)) * tex.width, zm = (za + zb) / 2;
@@ -189,11 +190,11 @@ function gsFront(ctx, tex, X, Z, wM, hM, o = {}) {
 }
 // ---------------------------------------------------------------- the street surface (tarmac, kerbs, pavements, a zebra)
 function gsRoad(ctx, t, o = {}) {
-    const wet = o.wet ?? 0.5, sm = o.smog || 0, kerbL = -6.2, kerbR = 6.2, faceL = -9.6, faceR = 9.6;
+    const zn = GSV.camZ + 1.6, wet = o.wet ?? 0.5, sm = o.smog || 0, kerbL = -6.2, kerbR = 6.2, faceL = -9.6, faceR = 9.6;
     const c = pooled('gsroad', W, H), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
     // per scanline (each row is one depth)
     for (let sy = Math.ceil(GSV.vy + 1); sy < H; sy += 2) {
-        const Z = GSV.eye * GSV.f / (sy - GSV.vy), xl = gsX(faceL, Z), xkl = gsX(kerbL, Z), xkr = gsX(kerbR, Z), xr = gsX(faceR, Z);
+        const Z = GSV.eye * GSV.f / (sy - GSV.vy) + GSV.camZ, xl = gsX(faceL, Z), xkl = gsX(kerbL, Z), xkr = gsX(kerbR, Z), xr = gsX(faceR, Z);
         const tar = mix('#3a3a3c', '#262628', clamp(1 - 10 / Z)); x.fillStyle = col(tar); x.fillRect(xkl, sy, xkr - xkl, 2);
         x.fillStyle = col(mix('#8a8680', '#6a6662', clamp(Z / 60))); x.fillRect(xl, sy, xkl - xl, 2); x.fillRect(xkr, sy, xr - xkr, 2);
     }
@@ -201,27 +202,27 @@ function gsRoad(ctx, t, o = {}) {
     const Zs = [2, 3, 4, 6, 8, 11, 15, 20, 28, 40, 60, 90, 140, 220, 400];
     x.lineCap = 'butt';
     for (const k of [kerbL, kerbR]) { const sd = Math.sign(k);
-        x.fillStyle = '#b4aea4'; x.beginPath(); x.moveTo(gsX(k, 1.6), gsY(0.13, 1.6)); x.lineTo(gsX(k, 600), gsY(0.13, 600)); x.lineTo(gsX(k + sd * 0.3, 600), gsY(0.13, 600)); x.lineTo(gsX(k + sd * 0.3, 1.6), gsY(0.13, 1.6)); x.closePath(); x.fill();
-        x.fillStyle = '#5e5a56'; x.beginPath(); x.moveTo(gsX(k, 1.6), gsY(0.13, 1.6)); x.lineTo(gsX(k, 600), gsY(0.13, 600)); x.lineTo(gsX(k, 600), gsY(0, 600)); x.lineTo(gsX(k, 1.6), gsY(0, 1.6)); x.closePath(); x.fill();
+        x.fillStyle = '#b4aea4'; x.beginPath(); x.moveTo(gsX(k, zn), gsY(0.13, zn)); x.lineTo(gsX(k, 600), gsY(0.13, 600)); x.lineTo(gsX(k + sd * 0.3, 600), gsY(0.13, 600)); x.lineTo(gsX(k + sd * 0.3, zn), gsY(0.13, zn)); x.closePath(); x.fill();
+        x.fillStyle = '#5e5a56'; x.beginPath(); x.moveTo(gsX(k, zn), gsY(0.13, zn)); x.lineTo(gsX(k, 600), gsY(0.13, 600)); x.lineTo(gsX(k, 600), gsY(0, 600)); x.lineTo(gsX(k, zn), gsY(0, zn)); x.closePath(); x.fill();
         x.strokeStyle = 'rgba(30,28,26,0.6)'; x.lineWidth = 1.2; for (let z = 1.8; z < 200; z += 0.9) { x.beginPath(); x.moveTo(gsX(k, z), gsY(0.13, z)); x.lineTo(gsX(k + sd * 0.3, z), gsY(0.13, z)); x.stroke(); }
         // the gutter: a darker wet strip
-        x.fillStyle = 'rgba(10,10,12,0.35)'; x.beginPath(); x.moveTo(gsX(k, 1.6), gsY(0, 1.6)); x.lineTo(gsX(k, 600), gsY(0, 600)); x.lineTo(gsX(k - sd * 0.45, 600), gsY(0, 600)); x.lineTo(gsX(k - sd * 0.45, 1.6), gsY(0, 1.6)); x.closePath(); x.fill();
+        x.fillStyle = 'rgba(10,10,12,0.35)'; x.beginPath(); x.moveTo(gsX(k, zn), gsY(0, zn)); x.lineTo(gsX(k, 600), gsY(0, 600)); x.lineTo(gsX(k - sd * 0.45, 600), gsY(0, 600)); x.lineTo(gsX(k - sd * 0.45, zn), gsY(0, zn)); x.closePath(); x.fill();
     }
     // pavement flags: lines across (every 0.9 m) and along
     x.strokeStyle = 'rgba(40,38,36,0.45)'; x.lineWidth = 1;
-    for (const [a, b] of [[faceL, kerbL - 0.3], [kerbR + 0.3, faceR]]) { for (let z = 1.6; z < 300; z += 0.9) { x.beginPath(); x.moveTo(gsX(a, z), gsY(0.13, z)); x.lineTo(gsX(b, z), gsY(0.13, z)); x.stroke(); }
-        for (let xx = a; xx <= b; xx += 0.9) { x.beginPath(); x.moveTo(gsX(xx, 1.6), gsY(0.13, 1.6)); x.lineTo(gsX(xx, 600), gsY(0.13, 600)); x.stroke(); } }
-    { const r = rngFrom(5); for (let k = 0; k < 900; k++) { const z = 1.6 + Math.pow(r(), 2) * 60, xx = (r() < 0.5 ? lerp(faceL, kerbL, r()) : lerp(kerbR, faceR, r())), s = gsS(z); x.fillStyle = `rgba(${r() < 0.5 ? '20,18,16' : '230,226,216'},${0.12 + r() * 0.12})`; x.fillRect(gsX(xx, z), gsY(0.13, z), Math.max(1, s * 0.12 * r()), Math.max(1, s * 0.05)); } }
+    for (const [a, b] of [[faceL, kerbL - 0.3], [kerbR + 0.3, faceR]]) { for (let z = zn; z < 300; z += 0.9) { x.beginPath(); x.moveTo(gsX(a, z), gsY(0.13, z)); x.lineTo(gsX(b, z), gsY(0.13, z)); x.stroke(); }
+        for (let xx = a; xx <= b; xx += 0.9) { x.beginPath(); x.moveTo(gsX(xx, zn), gsY(0.13, zn)); x.lineTo(gsX(xx, 600), gsY(0.13, 600)); x.stroke(); } }
+    { const r = rngFrom(5); for (let k = 0; k < 900; k++) { const z = zn + Math.pow(r(), 2) * 60, xx = (r() < 0.5 ? lerp(faceL, kerbL, r()) : lerp(kerbR, faceR, r())), s = gsS(z); x.fillStyle = `rgba(${r() < 0.5 ? '20,18,16' : '230,226,216'},${0.12 + r() * 0.12})`; x.fillRect(gsX(xx, z), gsY(0.13, z), Math.max(1, s * 0.12 * r()), Math.max(1, s * 0.05)); } }
     // the centre line (dashed white), the zebra crossing (black and white stripes, studs), tram-era setts at the edge
-    x.fillStyle = 'rgba(232,230,222,0.85)'; for (let z = 3; z < 400; z += 6) { const a = z, b = z + 3; x.beginPath(); x.moveTo(gsX(-0.06, a), gsY(0, a)); x.lineTo(gsX(0.06, a), gsY(0, a)); x.lineTo(gsX(0.06, b), gsY(0, b)); x.lineTo(gsX(-0.06, b), gsY(0, b)); x.closePath(); x.fill(); }
-    if (o.zebra) { const [za, zb] = o.zebra; for (let k = 0; k < 14; k++) { const xa = kerbL + k * (kerbR - kerbL) / 14 + 0.05, xb = xa + (kerbR - kerbL) / 14 - 0.1; x.fillStyle = k % 2 ? 'rgba(24,24,26,0.95)' : 'rgba(236,234,228,0.92)'; x.beginPath(); x.moveTo(gsX(xa, za), gsY(0.005, za)); x.lineTo(gsX(xb, za), gsY(0.005, za)); x.lineTo(gsX(xb, zb), gsY(0.005, zb)); x.lineTo(gsX(xa, zb), gsY(0.005, zb)); x.closePath(); x.fill(); }
+    x.fillStyle = 'rgba(232,230,222,0.85)'; for (let z = 3 + Math.max(0, Math.ceil((GSV.camZ - 2) / 6)) * 6; z < 400; z += 6) { const a = z, b = z + 3; x.beginPath(); x.moveTo(gsX(-0.06, a), gsY(0, a)); x.lineTo(gsX(0.06, a), gsY(0, a)); x.lineTo(gsX(0.06, b), gsY(0, b)); x.lineTo(gsX(-0.06, b), gsY(0, b)); x.closePath(); x.fill(); }
+    if (o.zebra && o.zebra[1] > GSV.camZ + 1.2) { const zb = o.zebra[1], za = Math.max(o.zebra[0], GSV.camZ + 0.8); for (let k = 0; k < 14; k++) { const xa = kerbL + k * (kerbR - kerbL) / 14 + 0.05, xb = xa + (kerbR - kerbL) / 14 - 0.1; x.fillStyle = k % 2 ? 'rgba(24,24,26,0.95)' : 'rgba(236,234,228,0.92)'; x.beginPath(); x.moveTo(gsX(xa, za), gsY(0.005, za)); x.lineTo(gsX(xb, za), gsY(0.005, za)); x.lineTo(gsX(xb, zb), gsY(0.005, zb)); x.lineTo(gsX(xa, zb), gsY(0.005, zb)); x.closePath(); x.fill(); }
         x.fillStyle = '#d8d4c8'; for (const z of [za - 0.4, zb + 0.4]) for (let xx = kerbL + 0.3; xx < kerbR; xx += 0.5) { ellipse(x, gsX(xx, z), gsY(0, z), gsS(z) * 0.06, gsS(z) * 0.02); x.fill(); } }
     // tarmac texture and the wet sheen (reflections of the sky and lamps are added by the scene)
-    { const r = rngFrom(9); for (let k = 0; k < 2600; k++) { const z = 1.6 + Math.pow(r(), 2.2) * 80, xx = lerp(kerbL, kerbR, r()), s = gsS(z); x.fillStyle = `rgba(${r() < 0.5 ? '10,10,12' : '120,120,126'},${0.1 + r() * 0.15})`; x.fillRect(gsX(xx, z), gsY(0, z), Math.max(1, s * 0.08 * r()), Math.max(1, s * 0.02)); }
-      for (let k = 0; k < 40; k++) { const z = 2 + Math.pow(r(), 1.5) * 40, xx = lerp(kerbL + 0.3, kerbR - 0.3, r()), s = gsS(z), pw = s * (0.4 + r() * 1.6); x.fillStyle = `rgba(150,160,175,${0.12 * wet})`; ellipse(x, gsX(xx, z), gsY(0, z), pw, pw * 0.06 * (GSV.eye * 2 / z + 0.2)); x.fill(); } }
+    { const r = rngFrom(9); for (let k = 0; k < 2600; k++) { const z = zn + Math.pow(r(), 2.2) * 80, xx = lerp(kerbL, kerbR, r()), s = gsS(z); x.fillStyle = `rgba(${r() < 0.5 ? '10,10,12' : '120,120,126'},${0.1 + r() * 0.15})`; x.fillRect(gsX(xx, z), gsY(0, z), Math.max(1, s * 0.08 * r()), Math.max(1, s * 0.02)); }
+      for (let k = 0; k < 40; k++) { const z = zn + 0.4 + Math.pow(r(), 1.5) * 40, xx = lerp(kerbL + 0.3, kerbR - 0.3, r()), s = gsS(z), pw = s * (0.4 + r() * 1.6); x.fillStyle = `rgba(150,160,175,${0.12 * wet})`; ellipse(x, gsX(xx, z), gsY(0, z), pw, pw * 0.06 * (GSV.eye * 2 / z + 0.2)); x.fill(); } }
     x.fillStyle = lg(x, 0, GSV.vy, 0, H, [[0, `rgba(170,180,195,${0.25 * wet})`], [0.25, `rgba(170,180,195,${0.08 * wet})`], [1, 'rgba(170,180,195,0)']]); x.fillRect(gsX(kerbL, 3), GSV.vy, gsX(kerbR, 3) - gsX(kerbL, 3), H - GSV.vy);
     // fog by row
-    x.globalCompositeOperation = 'source-atop'; for (let sy = Math.ceil(GSV.vy + 1); sy < H; sy += 2) { const Z = GSV.eye * GSV.f / (sy - GSV.vy), a = gsFogA(Z); x.globalAlpha = a; x.fillStyle = GSAIR.col; x.fillRect(0, sy, W, 2); }
+    x.globalCompositeOperation = 'source-atop'; for (let sy = Math.ceil(GSV.vy + 1); sy < H; sy += 2) { const Z = GSV.eye * GSV.f / (sy - GSV.vy) + GSV.camZ, a = gsFogA(Z); x.globalAlpha = a; x.fillStyle = GSAIR.col; x.fillRect(0, sy, W, 2); }
     x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c, 0, 0); ctx.restore();
 }
@@ -300,7 +301,7 @@ function gsFacadeQuad(ctx, tex, Xf, z0, z1, hM, o = {}) {
     const xs0 = gsX(Xf, z0), xs1 = gsX(Xf, z1), cols = [];
     const lo = Math.max(-40, Math.min(xs0, xs1)), hi = Math.min(W + 40, Math.max(xs0, xs1)); if (hi - lo < 0.5) return;
     gsFogged(ctx, cols, x => { const step = 1.5; for (let sx = lo; sx < hi; sx += step) {
-        const za = (Xf - GSV.camX) * GSV.f / (sx - GSV.vx), zb = (Xf - GSV.camX) * GSV.f / (sx + step - GSV.vx);
+        const za = (Xf - GSV.camX) * GSV.f / (sx - GSV.vx) + GSV.camZ, zb = (Xf - GSV.camX) * GSV.f / (sx + step - GSV.vx) + GSV.camZ;
         let u0 = clamp((za - z0) / (z1 - z0)), u1 = clamp((zb - z0) / (z1 - z0)); if (o.flip) { u0 = 1 - u0; u1 = 1 - u1; }
         const zm = (za + zb) / 2, y0 = gsY(hM + (o.base || 0), zm), y1 = gsY(o.base || 0, zm);
         x.drawImage(tex, Math.min(u0, u1) * tex.width, 0, Math.max(1, Math.abs(u1 - u0) * tex.width), tex.height, sx, y0, step + 0.6, y1 - y0); cols.push([sx, sx + step, zm]); } }, { slot: 3, tint: o.tint });
@@ -480,7 +481,10 @@ function gsStreet(ctx, t, o = {}) {
     gsSky(ctx, t, sm);
     // the far end: Westminster, the tower, the square's bare trees
     gsFront(ctx, gsPalaceTex(), 30, 380, 160, 30);
-    gsFront(ctx, gsBigBenTex(), 10, 340, 18, 98);
+    if (o.ben) { // the pull-back: the tower as a looming silhouette with its lit dial, a denser shape in the murk
+        const s_ = gsS(340) * 1.5, x0 = gsX(16, 340), y0 = GSV.vy, tw = 18 * s_, th = 98 * s_, c = pooled('gsBen', W, H), x = c.getContext('2d'); x.drawImage(gsBigBenTex(), x0 - tw / 2, y0 - th, tw, th); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(70,58,28,0.8)'; x.fillRect(0, 0, W, H);
+        ctx.save(); ctx.globalAlpha = 0.85; ctx.filter = 'blur(1.6px)'; ctx.drawImage(c, 0, 0); ctx.restore(); glow(ctx, x0, y0 - th * 0.655, tw * 0.9, '#ffe2a0', 0.55); glow(ctx, x0, y0 - th * 0.655, tw * 0.22, '#fff4d0', 0.8); }
+    else gsFront(ctx, gsBigBenTex(), 10, 340, 18, 98);
     for (let k = 0; k < 7; k++) gsTree(ctx, -14 + k * 6.5, 255 + (k % 3) * 12, 16 + (k % 2) * 5, k + 3);
     // the road
     gsRoad(ctx, t, { zebra: [2.7, 5.9], wet: sm > 0.5 ? 0.9 : 0.55, smog: sm });
@@ -500,7 +504,7 @@ function gsStreet(ctx, t, o = {}) {
 // o.smog: lamps lit, headlights on, faces masked with scarves and handkerchiefs
 function gsStreetLife(ctx, t, o = {}) {
     const sm = o.smog || 0, items = [], lights = [];
-    const add = (z, fn) => items.push({ z, fn });
+    const add = (z, fn) => { if (z - GSV.camZ > 0.6) items.push({ z, fn }); };
     // lamp columns along both kerbs; Belisha beacons at the zebra (2.2 - 5.2)
     for (let k = 0; k < 9; k++) { const z = 9 + k * 16; add(z, () => { const p = gsLampPost(ctx, t, -6.7, z, { on: sm > 0.5 }); lights.push({ x: p[0], y: p[1], z, c: '#ffd890', k: 1 }); }); }
     for (let k = 0; k < 8; k++) { const z = 17 + k * 16; add(z, () => { const p = gsLampPost(ctx, t, 6.7, z, { on: sm > 0.5 }); lights.push({ x: p[0], y: p[1], z, c: '#ffd890', k: 1 }); }); }
@@ -509,7 +513,7 @@ function gsStreetLife(ctx, t, o = {}) {
     add(10.2, () => gsK6(ctx, -7.4, 10.2, { lit: sm > 0.5 }));
     add(19, () => gsTaxi(ctx, -4.4, 19));
     add(62, () => gsBus(ctx, t, 1.2, 62, { lamps: sm > 0.5, route: 24, dest: 'PIMLICO' }));
-    add(7.2, () => { gsBus(ctx, t, -0.1, 7.2, { lamps: sm > 0.5 }); if (sm > 0.5) for (const hx of [-0.1 + 2.29 * 0.17, -0.1 + 2.29 * 0.83]) lights.push({ x: gsX(hx, 7.2), y: gsY(0.82, 7.2), z: 7.2, c: '#fff0c8', k: 0.75, head: 1 }); });
+    if (o.mainBus !== false) add(7.2, () => { gsBus(ctx, t, -0.1, 7.2, { lamps: sm > 0.5 }); if (sm > 0.5) for (const hx of [-0.1 + 2.29 * 0.17, -0.1 + 2.29 * 0.83]) lights.push({ x: gsX(hx, 7.2), y: gsY(0.82, 7.2), z: 7.2, c: '#fff0c8', k: 0.75, head: 1 }); });
     // pavement people (seeded Londoners, walking both ways)
     const r = rngFrom(31);
     for (let k = 0; k < 12; k++) { const left = k % 2 === 0, Z = 11 + Math.pow(r(), 0.8) * 60, X = left ? -7.2 - r() * 1.8 : 7.2 + r() * 1.8, toward = r() < 0.5, P = gsLondoner(100 + k, { P: sm > 0.5 && r() < 0.6 ? { mask: true } : {} });
@@ -522,8 +526,9 @@ function gsStreetLife(ctx, t, o = {}) {
         { P: gsLondoner(21, { sex: 'm', P: { bowler: true, trilby: false, flatCap: false, hatCol: '#16141a', colors: { coat: '#26282c', vest: '#1a1a1e', shirt: '#f0ece4', trousers: '#2a2a2e', shoes: '#0e0c0c' }, mask: sm > 0.5 } }), X: -4.2, Z: 4.7, dir: -1, ph: 0.55 },
         { P: gsLondoner(33, { sex: 'm', P: { flatCap: true, trilby: false, bowler: false, hatCol: '#5a5046', colors: { coat: '#5a4a3a', vest: '#3a3024', shirt: '#d8ccb4', trousers: '#3a3430', shoes: '#1a120c' }, mask: sm > 0.5 } }), X: -0.4, Z: 5.4, dir: 1, ph: 1.4 },
     ];
-    for (const c of crossers) add(c.Z, () => gsWalker(ctx, t, c.P, c.X, c.Z, { ph: c.ph, dir: c.dir, turn: 0.15, pose: sm > 0.5 ? { lean: 0.13, headY: 24, ex: { squint: 0.55, browIn: 0.8, browDown: 0.35, pitch: 0.12 } } : {} }));
+    if (o.crossers !== false) for (const c of crossers) add(c.Z, () => gsWalker(ctx, t, c.P, c.X, c.Z, { ph: c.ph, dir: c.dir, turn: 0.15, pose: sm > 0.5 ? { lean: 0.13, headY: 24, ex: { squint: 0.55, browIn: 0.8, browDown: 0.35, pitch: 0.12 } } : {} }));
     if (o.banks) add(o.banksZ ?? 6.1, () => o.banks(ctx));
+    if (o.extra) for (const it of o.extra) add(it.z, () => it.fn(ctx, lights));
     items.sort((a, b) => b.z - a.z); for (const it of items) it.fn();
     return lights;
 }
@@ -549,7 +554,7 @@ function gsSmogBanks(ctx, t, o = {}) {
     const col0 = hex2rgb(o.col || '#6e6236'), drift = t * 0.05;
     for (let py = 0; py < lh; py++) { const sy = py * 4, below = sy > GSV.vy;
         // depth of this row on the ground (below the horizon) or a notional depth for the air above it
-        const Z = below ? Math.max(2, GSV.eye * GSV.f / (sy - GSV.vy + 1)) : 30 + (GSV.vy - sy) * 0.04;
+        const Z = (below ? Math.max(2, GSV.eye * GSV.f / (sy - GSV.vy + 1)) : 30 + (GSV.vy - sy) * 0.04) + GSV.camZ;
         for (let px = 0; px < lw; px++) { const sx = px * 4;
             const nx = below ? (sx - GSV.vx) / GSV.f * Z * 0.22 + drift : sx * 0.0028 + drift, ny = below ? Z * 0.35 : sy * 0.011;
             let n = gsN2(nx, ny, 3) * 0.55 + gsN2(nx * 2.3, ny * 2.1, 7) * 0.3 + gsN2(nx * 5.1, ny * 4.7, 11) * 0.15;

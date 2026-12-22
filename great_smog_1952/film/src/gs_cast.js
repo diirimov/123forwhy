@@ -482,7 +482,7 @@ ttTorsoClothes = function (ctx, W_) {
 { let src = _mhFigure0.toString();
   const a = "if (P.outfit === 'coat') { ctx.fillStyle = '#121012';", b = "const cc = P.outfit === 'coat' ? O.shirt";
   if (src.includes(a) && src.includes(b)) {
-      src = src.replace(a, "if (P.outfit === 'coat' && !P.gsCoat) { ctx.fillStyle = '#121012';").replace(b, "const cc = P.gsCoat ? O.coat : P.outfit === 'coat' ? O.shirt");
+      src = src.replace(a, "if (P.outfit === 'coat' && !P.gsCoat) { ctx.fillStyle = '#121012';").replace(b, "const cc = P.gsCoat && !P.uniform ? O.coat : P.outfit === 'coat' ? O.shirt").replace("P.outfit === 'coat' && !P.gsCoat) { ctx.fillStyle = '#121012';", "P.outfit === 'coat' && (!P.gsCoat || P.uniform)) { ctx.fillStyle = '#121012';").replace("tube(ctx, nkX - 4, nkY + 24,", "tube(ctx, nkX - 4, nkY + (P.uniform ? -8 : 24),");
       const _gsFig = (0, eval)('(' + src.replace(/^function ttFigure/, 'function') + ')'), _gsFigPrev = ttFigure;
       ttFigure = function (ctx, x, y, s, P, pose, Lt, t) { return P.gsCoat ? _gsFig(ctx, x, y, s, P, pose, Lt, t) : _gsFigPrev(ctx, x, y, s, P, pose, Lt, t); };
   } else console.warn('gs_cast: ttFigure neck patch skipped'); }
