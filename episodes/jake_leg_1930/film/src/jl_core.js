@@ -13,7 +13,7 @@ const jC = p => { const dx = p[0] - JC.x, dz = p[2] - JC.z; return [dx * JC.cs -
 const jS = c => { const z = Math.max(0.05, c[2]), s = JC.f / z; return [JC.cx + c[0] * s, JC.cy + (JC.y - c[1]) * s, s]; };      // camera space -> screen
 const jP = p => jS(jC(p));
 // ---------------------------------------------------------------- the air: a warm haze that eats distance
-const JAIR = { col: '#c79a6a', vis: 95, max: 0.92 };
+const JAIR = { col: '#cfa884', vis: 95, max: 0.92 };
 const jHaze = z => Math.min(JAIR.max, 1 - Math.exp(-Math.max(0, z - 6) / JAIR.vis));
 const jHazeC = (c, z) => ttHex(mix(c, JAIR.col, jHaze(z)));
 // a polygon in the world, clipped at the near plane
@@ -36,3 +36,8 @@ function jCard(ctx, tex, p, wM, hM, o = {}) { const q = jP(p), z = jC(p)[2]; if 
 function jKey(K, u) { if (u <= K[0][0]) return K[0][1]; for (let i = 0; i < K.length - 1; i++) { const [a, va] = K[i], [b, vb] = K[i + 1]; if (u <= b) { const m = i2 => { if (i2 <= 0 || i2 >= K.length - 1) return 0; const d0 = (K[i2][1] - K[i2 - 1][1]) / (K[i2][0] - K[i2 - 1][0]), d1 = (K[i2 + 1][1] - K[i2][1]) / (K[i2 + 1][0] - K[i2][0]); return d0 * d1 <= 0 ? 0 : 2 * d0 * d1 / (d0 + d1); }; const h = b - a, x = (u - a) / h, x2 = x * x, x3 = x2 * x; return (2 * x3 - 3 * x2 + 1) * va + (x3 - 2 * x2 + x) * h * m(i) + (-2 * x3 + 3 * x2) * vb + (x3 - x2) * h * m(i + 1); } } return K[K.length - 1][1]; }
 // draw fn through a blur (depth of field), one offscreen per slot
 function jBlur(ctx, px, slot, fn) { if (px < 0.4) { fn(ctx); return; } const c = pooled('jblur' + slot, W, H), x = c.getContext('2d'); fn(x); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = `blur(${px.toFixed(2)}px)`; ctx.drawImage(c, 0, 0); ctx.filter = 'none'; ctx.restore(); }
+
+// aim: put the world point [x, y, z] at screen (sx, sy), seen from distance d at camera height eye
+function jlAim(o) { const { p, d, f, yaw = 0, eye = 1.5, sx = 540, sy = 900 } = o; const z = d, x = p[0] - Math.sin(yaw) * z, zz = p[2] - Math.cos(yaw) * z; jlCam({ x, y: eye, z: zz, yaw, f, cx: sx, cy: sy - (eye - p[1]) * f / d }); }
+// a solid box, lit from the left: faces turned to us only
+function jBox(ctx, x0, x1, y0, y1, z0, z1, c, o = {}) { const F = [[[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], 0.24, JC.y > y1], [[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1], 0.12, JC.x < x0], [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], -0.42, JC.x > x1], [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], -0.05, JC.z < z0]]; const lw = o.lw ?? clamp(jP([x0, y0, z0])[2] * 0.004, 0.8, 3); for (const [a, b, d, e, k, v] of F) if (v) jPoly(ctx, [a, b, d, e], gsCol(k > 0 ? tint(c, k, '#ffdca8') : shade(c, -k)), o.ink === false ? null : 'rgba(22,10,8,0.85)', lw); }
