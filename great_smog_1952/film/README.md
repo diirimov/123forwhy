@@ -3,6 +3,27 @@
 The approved music (`../music/output/full/TOXIC_LONDON_FINAL.wav`, VERSION 2 "TOXIC LONDON") and the story are locked.
 The earlier skia prototype (`../anim/`) was rejected; this folder rebuilds the visuals on the house engine.
 
+## Full film V2, character animation rebuilt
+`full_v2/GREAT_SMOG_OF_LONDON_FULL_V2_1080P60.mp4`, page `film_v2.html`. Same soundtrack file, narration, hook, cuts and captions as V1.
+V1 stays as delivered: V2 loads its sources unchanged and replaces shots on top (`gsReshoot`, `gsRewrite` in `gs_v2.js`).
+
+| Time (s) | What changed | File |
+|---|---|---|
+| all | body rig with weight, planted feet, IK arms, breathing, blinking, gaze; hands with real finger joints | `gs_actor.js`, `gs_hand3.js` |
+| all | women's lips, noses and hair; the child can now look sad and frightened | `gs_v2.js` |
+| 4.93-8.06 | hearth and coal: hands, elbows, shovel kept low and away from Rosie | `gs_v2_home.js` |
+| 12.54-14.78 | particle smoke that rises, curls and spreads under the warm lid | `gs_v2_smoke.js` |
+| 16.12-17.91 | the handkerchief: she offers, he takes it, touches her cheek; fog carries the cut | `gs_v2_home.js` |
+| 21.49-26.87, 34.03-39.40 | stepping down, hands in the fog, door, window, Rosie coughing | `gs_v2_rest.js` |
+| 26.87-31.34 | the conductor's walk, front and side cameras | `gs_v2_guide.js` |
+| 32.24-34.03 | frightened pedestrians, each with own action and timing | `gs_v2_ped.js` |
+| 44.78-49.25 | working ward, oxygen mask, the family | `gs_v2_ward.js` |
+| 54.63-60.00 | grieving family, pullback kept, larger second caption | `gs_v2_grave.js` |
+| street shots | background walkers | `gs_v2_walk.js` |
+
+    bash tools/render_segments.sh film_v2.html 3600 OUT 120
+    bash tools/verify_segments.sh OUT WORK        # compares every segment with an independent render before encoding
+
 ## Where the engine comes from
 This folder began as a copy of `episodes/mad_hatters/film_v5` (branch `claude/gracious-ptolemy-5v3mvt`), the latest
 version of the house Canvas2D engine that also drew TETANUS V4 (`tt_face.js`, `tt_body.js`, `tt_expr.js`, `tt_sets.js`)
