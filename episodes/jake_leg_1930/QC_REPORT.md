@@ -12,6 +12,8 @@
 | Soundtrack | `music/full/JAKE_LEG_C_FINAL.wav` unchanged; ducked only under the narration |
 
 ## Independent review, and what was done
+The reviewer saw the version before these fixes; the final version was checked by the maker only.
+
 A separate reviewer who had not made the film went through frames, close crops and frame differences of the first full version.
 
 | Finding | Fix |
@@ -26,7 +28,7 @@ A separate reviewer who had not made the film went through frames, close crops a
 | The strain in the office was hard to read | stronger face and lean, the camera moves in |
 | Star-shaped knee folds and belt spikes in the first frame; a newspaper crossing the walkers; wires behind the date | redrawn; removed; darker band |
 
-Found afterwards: the body dropped 32 px in a single frame on a slap (now spread over several frames), and Walter stood too close to the edge in the office.
+Found afterwards: on the slap at 4.22 s Walter's head jumped 33 px in one frame; it now falls 21 + 13 px over two frames and rises back over several. It is still the sharpest movement of that shot, on the music. Walter also stood too close to the edge in the office; both men are now in frame.
 Not taken up: a foreground element for the plain brick in the lower part of the wide street shot.
 
 ## Side by side with KURU V2 and TETANUS
