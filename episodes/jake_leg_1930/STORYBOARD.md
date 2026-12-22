@@ -12,7 +12,7 @@
 | E | 10.313–11.719 | hook | The doctor's office; Walter, cap off, foot bare, strains to lift his toes. | – |
 | F | 11.719–12.656 | groove | The doctor pushes the foot up; on 12.188 he lets go and it drops. The toes only tremble. | – |
 | G | 12.656–13.594 | slap 12.656 | The doctor looks up from the foot; a slap sounds in the corridor; his eyes go first, then his head. | "Then another patient arrived." |
-| H | 13.594–15.000 | slaps 14.063, 14.766 | The door swings in: another man with the same walk holds the frame, and someone behind him. | (held) |
+| H | 13.594–15.000 | slaps 14.063, 14.766 | The door swings in: another man with the same walk, one arm out for balance, and someone behind him. | (held) |
 
 ## Planned: 15–60 s (wait for approval)
 | Time | Bars | Picture | Caption |

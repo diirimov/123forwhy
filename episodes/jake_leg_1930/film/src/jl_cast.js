@@ -27,7 +27,7 @@ const JLP = {
     joe: { name: 'Joe', seed: 72, skin: JL_SKIN.hank, hair: 'short50', hairCol: '#1c1412', female: false, w: 1.0, jawW: 1.1, chin: 1.1, eyeS: 0.94, noseW: 1.0, noseLong: 0.6, lipT: 0.64, gsSoftNose: true, age: 0.3, neck: 1.1, iris: '#4a3220', browW: 1.5, stubble: 0.9,
         cap30: true, hatCol: '#3c4656', fit: 'vest', shW: 0.178, girth: 1.0, openNeck: true, colors: { shirt: '#b8a888', vest: '#38424e', trousers: '#45403c', shoes: '#33211a', socks: '#6a5a44' } },
     // the doctor: about sixty, long intelligent face, silver hair combed back, round tortoiseshell glasses, white coat
-    doc: { name: 'the doctor', seed: 34, skin: JL_SKIN.doc, hair: 'short50', hairCol: '#8a8078', female: false, w: 0.94, jawW: 0.92, chin: 1.08, eyeS: 0.95, noseW: 0.98, noseLong: 0.75, noseBump: 0.35, lipT: 0.6, gsSoftNose: true, age: 0.55, neck: 0.98, iris: '#3e566a', browW: 1.15, glasses: 'round', stubble: 0,
+    doc: { name: 'the doctor', seed: 34, skin: JL_SKIN.doc, hair: 'wavy', hairCol: '#8a8078', female: false, w: 0.94, jawW: 0.92, chin: 1.08, eyeS: 0.95, noseW: 0.98, noseLong: 0.75, noseBump: 0.35, lipT: 0.6, gsSoftNose: true, age: 0.55, neck: 0.98, iris: '#3e566a', browW: 1.15, glasses: 'round', stubble: 0,
         fit: 'jacket', shW: 0.168, girth: 0.95, colors: { jacket: '#e4dccb', shirt: '#dfe4e2', tie: '#5e2226', trousers: '#3a3a44', shoes: '#241812', socks: '#2a2a30' } },
 };
 const JL_LT = { street: { x: -0.55, key: '#ffd49a', amb: '#3a2230', rim: '#ffcf94', rimK: 0.95, k: 1 }, office: { x: -0.5, key: '#ffdca4', amb: '#1e1a24', rim: '#ffd9a0', rimK: 0.75, k: 1 } };
