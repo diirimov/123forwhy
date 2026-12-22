@@ -9,6 +9,7 @@
 | Cause: TOCP (tri-ortho-cresyl phosphate), an adulterant; nerves damaged | Supported ([47-year follow-up](https://pubmed.ncbi.nlm.nih.gov/666613/)). That follow-up is known to me only from its abstract; check the wording on upper motor neurons before the medical shot is final. |
 | Hands affected too; feet recovered rarely | Supported ([TIME, 1930](https://time.com/archive/6748063/medicine-united-jakers)). |
 | "Two sellers. Suspended sentences." | Supported: Harry Gross and Max Reisman of Hub Products were each fined $1,000 and given a two-year suspended sentence ([Wikipedia](https://en.wikipedia.org/wiki/Jamaica_ginger)). Gross was later charged with breaking probation and ordered to serve the two years (1932, [CDC](https://stacks.cdc.gov/view/cdc/64212/cdc_64212_DS1.pdf)), so the film never says that they "went free". |
+| "Only one went to prison." (V3, the user's wording; replaces the line above on screen) | Supported by the same two sources: both men got suspended sentences; only Gross was later ordered to serve his two years. The full court record was not read. |
 | "But one batch was poisoned." | A simplification: the adulterated extract was shipped in quantity by one maker. Whether the maker knew TOCP was toxic is disputed; the caption claims no intent. |
 | "Many never walked normally again." | Supported in general terms (TIME 1930 and the 47-year follow-up above). |
 | Songs | Supported: "Jake Leg Blues", "Alcohol and Jake Blues", "Jake Liquor Blues", "Jake Walk Blues". |
