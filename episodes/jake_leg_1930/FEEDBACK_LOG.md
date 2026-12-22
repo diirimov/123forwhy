@@ -8,3 +8,4 @@
 - 2026-12-22: `JAKE_LEG_FULL_V2_1080P60.mp4` (60 s) delivered. **Waiting for the user's review.**
 - 2026-12-22: **"JAKE LEG V2 — FINAL ANIMATION POLISH PASS."** Brief saved verbatim in `BRIEF_V3.md` (12 scene fixes, frame-by-frame QC). Built in `film_v3/`; V2 untouched. `JAKE_LEG_FULL_V3_FINAL_1080P60.mp4` delivered. **Waiting for the user's review.**
 - 2026-12-22, V3 review (screenshot at 0:10): "исправь ногу она должна вверх смотреть как обычная человеческая нога"
+- 2026-12-22: `JAKE_LEG_FULL_V3_1_FINAL_1080P60.mp4` delivered: foot points up in the office shot (10.3-11.7 s), held by the doctor; the close-up starts from the same position. V3 kept. **Waiting for review.**
