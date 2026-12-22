@@ -4,3 +4,4 @@
 - Three hook previews delivered (`music/hooks/`). **Waiting for the user's selection.** Nothing else starts before it.
 - 2026-12-22: **"VERSION C — THE CROOKED STEP IS APPROVED."** Full production brief saved verbatim in `BRIEF_PRODUCTION.md`: 60 s track (locked), then a 15 s opening preview, then wait.
 - 2026-12-22: opening preview (0-15 s) delivered with the locked 60 s track, QC report, comparison and the plan for 15-60 s (`STORYBOARD.md`). **Waiting for the user's approval; nothing beyond 15 s is rendered.**
+- 2026-12-22: **"THE OVERALL VISUAL DIRECTION IS APPROVED."** Brief saved verbatim in `BRIEF_FULL_V2.md`. Asked for: walking physics with real weight transfer, first two shoe impacts slightly more audible, independent crowd actions (5-10 s), a better face (3-4 s) and bare foot (11-12 s), a stronger patient reveal, then the whole 60 s film without another approval step. Built in `film_v2/`; `film/` and the opening preview are untouched.
