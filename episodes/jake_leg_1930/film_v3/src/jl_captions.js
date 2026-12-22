@@ -14,7 +14,7 @@ function jlCaptions() { cap(0.06, 1.8, ['In 1930, thousands', 'of Americans'], [
     cap(39.95, 42.12, ['Simple things', 'became impossible.'], ['impossible.']);
     cap(42.4, 44.9, ['He could not', 'go back to work.'], ['not']);
     cap(45.08, 47.26, ['Tens of thousands', 'were paralyzed.'], ['thousands']);
-    cap(47.42, 49.62, ['Two sellers.', 'Suspended sentences.'], ['Suspended']);
+    cap(47.42, 49.62, ['Only one', 'went to prison.'], ['one']);
     cap(49.8, 51.96, ['Musicians turned', 'pain into blues.'], ['blues.']);
     cap(52.12, 54.28, ['Their songs', 'outlived them.'], ['songs']);
     cap(54.62, 57.0, ['Many never walked', 'normally again.'], ['never']);

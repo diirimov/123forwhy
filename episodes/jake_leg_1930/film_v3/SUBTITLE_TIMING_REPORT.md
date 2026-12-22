@@ -20,10 +20,10 @@
 | 14 | CONSEQUENCES | 39.95 | 42.12 | 2.17 | 2 | 4 | 32 | 14.7 | 0.19 | Simple things became impossible. | ok |
 | 15 | CONSEQUENCES | 42.40 | 44.90 | 2.50 | 2 | 7 | 29 | 11.6 | 0.28 | He could not go back to work. | ok |
 | 16 | CLIMAX | 45.08 | 47.26 | 2.18 | 2 | 5 | 33 | 15.1 | 0.18 | Tens of thousands were paralyzed. | fast>15cps |
-| 17 | CLIMAX | 47.42 | 49.62 | 2.20 | 2 | 4 | 33 | 15.0 | 0.16 | Two sellers. Suspended sentences. | fast>15cps |
+| 17 | CLIMAX | 47.42 | 49.62 | 2.20 | 2 | 5 | 24 | 10.9 | 0.16 | Only one went to prison. | ok |
 | 18 | CLIMAX | 49.80 | 51.96 | 2.16 | 2 | 5 | 33 | 15.3 | 0.18 | Musicians turned pain into blues. | fast>15cps |
 | 19 | CLIMAX | 52.12 | 54.28 | 2.16 | 2 | 4 | 26 | 12.0 | 0.16 | Their songs outlived them. | ok |
 | 20 | LEGACY | 54.62 | 57.00 | 2.38 | 2 | 5 | 33 | 13.9 | 0.34 | Many never walked normally again. | ok |
 | 21 | LEGACY | 57.35 | 59.70 | 2.35 | 2 | 4 | 22 | 9.4 | 0.35 | But they kept walking. | ok |
 
-4 caption(s) with issues.
+3 caption(s) with issues.

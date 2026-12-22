@@ -228,7 +228,7 @@ function jlActor(ctx, A, Lt, t) {
     if (A.legs !== 'only' && !A.noArms) for (const q of ord) if (!front(q)) drawArm(q);
     if (fit === 'dress') { if (!A.noLegs) jlSkirt(ctx, { A, P, K, leg, order, T, rp, u, V, U, k, s, lw, lx, Lt, t, LAG, E, big }); } else if (!A.noLegs) { pelvis(); order.forEach((q, i) => drawLeg(q, i === 0)); } if (A.legs === 'only') return { s };
     if (Math.cos(h) < -0.25) { head(); torso(); } else { torso(); if (A.onChest) A.onChest(ctx, { surf, s, k, u, T }); head(); }
-    if (A.midArms) A.midArms(ctx); if (!A.noArms) for (const q of ord) if (front(q)) drawArm(q);
+    if (A.midArms) A.midArms(ctx); if (!A.noArms) for (const q of (A.armOrder || ord)) if (front(q)) drawArm(q);
     return { head: u(hc), s, handL: u(arm.L.wr), handR: u(arm.R.wr), K: K0 };
 }
 // the sleeve head melts into the shoulder
@@ -296,3 +296,6 @@ function jlSkirt(ctx, o) { const { A, P, K, leg, order, T, rp, u, V, U, k, s, lw
     const hA = u(h1), hB = u(h2); for (let i = 0; i < 9; i++) { const f = (i + 0.5) / 9, x = lerp(wa[0] - wa[2] * 0.9, wa[0] + wa[2] * 0.9, f), ex = lerp(Math.min(hA[0], hB[0]) - 0.1 * k * s, Math.max(hA[0], hB[0]) + 0.1 * k * s, f), ey = Math.max(hA[1], hB[1]) + 0.1 * k * s; jlFold(ctx, x, wa[1] + wa[2] * (0.2 + 0.4 * r()), lerp(x, ex, 0.5) + LAG.L[1][0] * s, (wa[1] + ey) / 2, ex, ey, 0.007 * k * s * (0.7 + r()), c, 0.5); }
     ctx.fillStyle = lg(ctx, 0, F[1][1], 0, Math.max(hA[1], hB[1]), [[0, 'rgba(30,10,14,0)'], [1, 'rgba(30,10,14,0.28)']]); ctx.fillRect(x0, F[0][1], x1 - x0, 4000); if (O.apron) { const ac = ttHexOf(O.apron), a = rp(T[4].c, 0.1), b = [(hA[0] + hB[0]) / 2, Math.max(hA[1], hB[1])]; ctx.beginPath(); ctx.moveTo(a[0] - a[2], a[1]); ctx.quadraticCurveTo(a[0] - a[2] * 1.7, (a[1] + b[1]) / 2, b[0] - a[2] * 1.5, b[1] - a[2] * 0.3); ctx.quadraticCurveTo(b[0], b[1] + a[2] * 0.2, b[0] + a[2] * 1.5, b[1] - a[2] * 0.3); ctx.quadraticCurveTo(a[0] + a[2] * 1.7, (a[1] + b[1]) / 2, a[0] + a[2], a[1]); ctx.closePath(); ctx.fillStyle = lx > 0 ? lg(ctx, a[0] - a[2] * 1.6, 0, a[0] + a[2] * 1.6, 0, [[0, gsCol(shade(ac, 0.4))], [0.6, ac], [1, gsCol(tint(ac, 0.2))]]) : lg(ctx, a[0] + a[2] * 1.6, 0, a[0] - a[2] * 1.6, 0, [[0, gsCol(shade(ac, 0.4))], [0.6, ac], [1, gsCol(tint(ac, 0.2))]]); ctx.fill(); ctx.strokeStyle = JL_INK; ctx.lineWidth = lw * 0.8; ctx.stroke(); }
     ctx.restore(); }
+
+// V3: in a three-quarter view the far corner of a woman's mouth stays inside the cheek (it used to run past the outline)
+{ let s = ttMouth.toString(); const a = 'const S = P.skin, mx = fx(46)', b = "* (P.child ? 0.92 : 1);"; if (!s.includes(a) || !s.includes(b)) console.error('jl: mouth patch'); s = s.replace(a, 'const S = P.skin; let mx = fx(46); const').replace('const, lt', 'const lt').replace('const cw = (', 'let cw = (').replace(b, b + " if (P.female) { const y_ = clamp(Math.abs(fx(1)) * 1.0, 0, 0.6), c0 = cw; cw *= 1 - 0.55 * y_; mx -= Math.sign(fx(1)) * (c0 - cw); }"); ttMouth = (0, eval)('(' + s.replace(/^function ttMouth/, 'function') + ')'); }

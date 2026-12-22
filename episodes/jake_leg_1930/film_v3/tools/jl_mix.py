@@ -17,10 +17,11 @@ for n in range(N):
     e = e+(k[n]-e)*att if k[n]>e else max(k[n], e*rel); g[n]=e if e>1e-3 else 0.0
 duck=10**(-DUCK*g/20)
 fx=np.zeros((N,2))
-def add(path,t,db,pan=0.0,lp=None):
+def add(path,t,db,pan=0.0,lp=None,pitch=1.0,hp=90):
     x,sr=sf.read(path); x=x if x.ndim==1 else x.mean(1)
     if sr!=SR: x=signal.resample_poly(x,SR,sr)
-    x=signal.sosfilt(signal.butter(2,90,'hp',fs=SR,output='sos'),x)
+    if pitch!=1: x=np.interp(np.arange(0,len(x)-1,pitch),np.arange(len(x)),x)
+    x=signal.sosfilt(signal.butter(2,hp,'hp',fs=SR,output='sos'),x)
     if lp: x=signal.sosfilt(signal.butter(2,lp,fs=SR,output='sos'),x)
     x=x/np.abs(x).max()*10**(db/20); on=int(np.argmax(np.abs(x)>0.25*np.abs(x).max())); s=int(t*SR)-on
     for j in range(max(0,s),min(N,s+len(x))): fx[j]+=x[j-s]*np.array([1-pan,1+pan])*0.707
@@ -31,7 +32,10 @@ add(H[0],13.60,-22,0.15,2500)
 B=sorted(glob.glob('../music/samples/bottles/**/*.wav',recursive=True))
 if B:
     for t in (23.4375,24.84375): add(B[0],t,-24,0.2,7000)   # the toast
-add(H[0],38.8031,-22,-0.3,1800)   # the cup lands
+add(H[0],38.8031,-22,-0.15,1800)   # the cup lands ...
+# ... and breaks: recorded glass impacts (CC0) high-passed to the dry crack of earthenware, then a few shards settling
+G=lambda n:'../music/samples/bottles/cut/impactGlass_'+n+'.wav'
+for n,dt,db,pan,lp,pt,hp in (('light_004',0,-13,-0.15,7000,0.9,1100),('medium_004',0.006,-17,-0.1,6000,1.25,700),('light_001',0.018,-17,-0.25,8000,1.45,1600),('light_003',0.085,-21,-0.35,8000,1.7,1800),('light_000',0.16,-23,0.05,8000,1.95,2000),('light_002',0.27,-26,-0.4,8000,2.2,2200)): add(G(n),38.8031+dt,db,pan,lp,pt,hp)
 bed=mus*duck[:,None]; out=bed+V[:,None]+fx
 # no fades: the track loops into its own first sample
 # transparent safety: a look-ahead limiter touching only peaks above -1.25 dBTP
