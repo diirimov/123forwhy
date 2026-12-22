@@ -1,0 +1,4 @@
+n,section,in,out,dur,lines,words,chars,cps,gap,text,issues
+1,HOOK,0.060,1.800,1.740,2,5,31,17.82,0.060,"In 1930, thousands of Americans","short<2.1s; fast>15cps"
+2,HOOK,1.930,4.050,2.120,2,4,26,12.26,0.130,"started walking like this.",""
+3,HOOK2,12.780,15.200,2.420,2,4,29,11.98,8.730,"Then another patient arrived.",""
