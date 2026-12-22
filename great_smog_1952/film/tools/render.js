@@ -6,9 +6,13 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
   const [,, a, b, out, page = 'index.html'] = process.argv; const s = +a, e = +b;
   const br = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const p = await br.newPage({ viewport: { width: 1080, height: 1920 } });
-  p.on('pageerror', er => console.log('ERR', er.message));
+  const bad = []; p.on('pageerror', er => bad.push('pageerror ' + er.message)); p.on('requestfailed', r => bad.push('requestfailed ' + r.url())); p.on('console', m => { if (m.type() === 'error') bad.push('console ' + m.text()); });
+  const guard = where => { if (bad.length) { console.log('ERR', out, where, bad.join(' | ')); process.exit(1); } };
   await p.goto('file://' + path.resolve(page));
-  await p.evaluate(async () => { await window.ready; });
+  await p.evaluate(async () => { await window.ready; }); guard('load');
+  // the shot table must tile the film without gaps: a page that lost a script would silently show the wrong shot
+  const gap = await p.evaluate(() => { if (typeof SHOTS === 'undefined') return ''; for (let i = 1; i < SHOTS.length; i++) if (Math.abs(SHOTS[i].a - SHOTS[i - 1].b) > 0.002) return SHOTS[i - 1].b + ' -> ' + SHOTS[i].a; return ''; });
+  if (gap) { console.log('ERR', out, 'gap in shot table', gap); process.exit(1); }
   const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', '60', '-c:v', 'png', '-i', '-',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-tune', 'grain', '-x264-params', 'keyint=60', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now();
@@ -18,6 +22,6 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if ((f - s) % 120 === 0) console.log(out, f, ((Date.now() - t0) / (f - s + 1)).toFixed(0), 'ms/frame');
   }
-  ff.stdin.end(); await new Promise(r => ff.on('close', r)); await br.close();
+  guard('frames'); ff.stdin.end(); await new Promise(r => ff.on('close', r)); await br.close();
   console.log('done', out, ((Date.now() - t0) / 1000).toFixed(0), 's');
 })();

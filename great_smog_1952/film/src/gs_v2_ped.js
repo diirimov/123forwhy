@@ -21,11 +21,11 @@ function gsTaxiFrontTex() {
 function gsTaxiFacing(ctx, t, xL, z0) { gsFacadeQuad(ctx, gsTaxiSideTex(), xL + 0.08, z0 + 0.15, z0 + 4.4, 1.75, { flip: true }); gsFront(ctx, gsTaxiFrontTex(), xL + 0.85, z0, 1.7, 1.75); }
 function gsHankyIn(c, x, y, a, s, sd) { c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); c.fillStyle = '#e9e4d6'; c.strokeStyle = 'rgba(60,50,40,0.85)'; c.lineWidth = 0.006; smoothPath(c, [[0.05, -0.02], [0.08, -0.052], [0.13, -0.05], [0.175, -0.028], [0.172, 0.03], [0.15, 0.066], [0.12, 0.05], [0.1, 0.105], [0.066, 0.088], [0.048, 0.03]], true, 0.2); c.fill(); c.stroke(); c.strokeStyle = 'rgba(90,80,66,0.5)'; for (const q of [-0.02, 0.012, 0.04]) { c.beginPath(); c.moveTo(0.07, q * 0.6); c.quadraticCurveTo(0.11, q * 1.3, 0.16, q * 1.1); c.stroke(); } c.restore(); }
 gsReshoot(GS_T(19, 1), GS_T(20, 1), (ctx, lt, t, dur) => {
-    const u = lt / dur, gv = Object.assign({}, GSV), hh = gsHandheld(t, 1.6); Object.assign(GSV, { f: 1270, camX: -8.32 + 0.05 * u + hh[0], camZ: 26.6 - 0.26 * lt, eye: 1.5 + hh[1], vx: 540, vy: 790 }); const cz = 26.1; let L = [];
+    const u = lt / dur, gv = Object.assign({}, GSV), hh = gsHandheld(t, 1.6); Object.assign(GSV, { f: 1270, camX: -8.32 + 0.05 * u + hh[0], camZ: 26.72 - 0.2 * lt, eye: 1.5 + hh[1], vx: 540, vy: 790 }); const cz = 26.1; let L = [];
     gsStreet(ctx, t, { smog: 1, vis: 5.2, air: '#7c6832', smoke: false, street: c => { L = gsStreetLife(c, t, { smog: 1, mainBus: false, crossers: false, extra: [] }); } });
-    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(172,150,106)'; ctx.fillRect(0, 0, W, H); ctx.restore(); gsHalos(ctx, L.filter(l => l.z > cz + 6 && l.z < cz + 40 && !l.small), 1);
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(214,190,142)'; ctx.fillRect(0, 0, W, H); ctx.restore(); gsHalos(ctx, L.filter(l => l.z > cz + 6 && l.z < cz + 40 && !l.small), 1);
     GSAIR = { col: '#76622f', vis: 7.5, k: 0.95 };
-    const Lt = { x: 0.45, key: '#f0d69c', amb: '#2e2614', rim: '#ffe6ac', rimK: 1.1, k: 1 }, act = (A, z, slot = 5) => gsFogged(ctx, z, c => { contactShadow(c, gsX(A.X, A.Z), gsY(0, A.Z), 0.42 * gsS(A.Z), 0.5); if (A.pre) A.pre(c); gsActor(c, A, Lt, t); if (A.post) A.post(c); }, { slot });
+    const Lt = { x: 0.45, key: '#ffe6b0', amb: '#40351e', rim: '#ffeebe', rimK: 1.4, k: 1 }, act = (A, z, slot = 5) => gsFogged(ctx, z, c => { contactShadow(c, gsX(A.X, A.Z), gsY(0, A.Z), 0.42 * gsS(A.Z), 0.5); if (A.pre) A.pre(c); gsActor(c, A, Lt, t); if (A.post) A.post(c); }, { slot });
     const zt = cz + 5.4;
     // 1 · far: the mother and child
     { const s = 0.36 * lt, Z = cz + 6.6 - s, X = -8.35, M = gsLondoner(12, { sex: 'f', P: { headscarf: true, ladyHat: false, hatCol: '#7a3a34', bag: false, colors: { coat: '#4a5a4a', trousers: '#a88a78', shoes: '#1a100c', shirt: '#e8e0d4', scarfCol: '#c8b8a0' } } });
@@ -51,5 +51,5 @@ gsReshoot(GS_T(19, 1), GS_T(20, 1), (ctx, lt, t, dur) => {
       gsFogged(ctx, Z, c => { wom(c); man(c);  }, { slot: 5 }); }
     // the air: banks between the depths and a low roll over the pavement
     gsFogSprites(ctx, t, { n: 30, a: 0.34, seed: 24, y0: 1330, y1: 1980, r0: 220, r1: 420, v: 80, flat: 0.55, col: '#7e6a34' }); gsFogSprites(ctx, t, { n: 12, a: 0.22, seed: 61, y0: -60, y1: 480, r0: 240, r1: 440, v: 50, col: '#8a7438' });
-    glow(ctx, gsX(-6.1, zt), gsY(0.9, zt), 700, '#ffdc90', 0.16); Object.assign(GSV, gv); gsSootSpecks(ctx, t, 34);
+    glow(ctx, gsX(-6.1, zt), gsY(0.9, zt), 700, '#ffdc90', 0.16); Object.assign(GSV, gv); gsSootSpecks(ctx, t, 12);
 }, { post: GSP.dark });
