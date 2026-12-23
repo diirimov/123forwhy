@@ -12,14 +12,14 @@ def rd(f): x,sr=sf.read(f); x=x if x.ndim==1 else x.mean(1); return signal.resam
 B,A,F=E+'boy_9yo.wav',E+'boy_strained.wav',E+'family.wav'
 # who, file, from, to, film time, level against the music 400-6000 Hz (dB), pan, place, fade in/out s, what
 LAUGHS=[
- ('boy',B,.300,1.010, 0.00, 7.0, 0.00,'near',.004,.12,'opening burst'),
+ ('boy',B,13.640,14.385, 0.00, 7.0, 0.00,'near',.004,.12,'opening burst'),
  ('boy',B,1.735,2.350, 5.64, 4.0, 0.00,'room',.01,.06,'at the table: it starts'),
  ('sister',F,2.990,3.780, 6.46, 4.0,-.35,'room',.02,.08,'the sister cracks up'),
  ('mother',F,3.950,4.650, 8.20, 4.0, .35,'room',.03,.08,'the mother joins in'),
  ('boy',B,2.850,3.740,10.90, 4.0, 0.00,'room',.01,.05,'he cannot stop'),
  ('all',F,4.860,5.900, 9.48, 5.0,-.05,'room',.03,.16,'everybody together'),
  ('boy',B,6.790,8.200,12.35, 6.0, 0.00,'near',.01,.08,'and he goes on, alone'),
- ('boy',B,13.640,14.440,20.86, 4.0, 0.00,'room',.01,.08,'school'),
+ ('boy',B,.300,1.120,20.86, 4.0, 0.00,'room',.01,.08,'school'),
  ('boy',B,8.960,9.860,29.70, 0.0,-.25,'far',.02,.10,'night: from the other room'),
  ('boy',B,11.380,11.980,32.42, 1.0,-.15,'hall',.02,.10,'nearer, through the door'),
  ('boy',A,1.265,2.560,49.66, 5.5, 0.00,'hands',.01,.12,'pressed back with both hands')]
@@ -38,7 +38,7 @@ for who,f,x0,x1,t,lv,pan,pl,fi,fo,what in LAUGHS:
     x=rd(f)[int(x0*SR):int(x1*SR)].copy(); x=f_(x,'hp',170,2)
     n=int(fi*SR); x[:n]*=np.sin(np.linspace(0,np.pi/2,n)); n=int(fo*SR); x[-n:]*=np.cos(np.linspace(0,np.pi/2,n))**1.5
     lv_=np.sqrt(uniform_filter1d(x**2,int(.03*SR))); lv_/=np.percentile(lv_,75); x*=uniform_filter1d(np.maximum(lv_,.25)**(-.08 if f==F else -.4),int(.02*SR))      # even the syllables a little, so quiet ones are heard and loud ones do not hit the limiter
-    e0=np.sqrt(uniform_filter1d(x**2,int(.022*SR))); e0/=e0.max(); e0=np.clip(e0*1.6,0,1); e0=np.where(e0<.12,e0*.6,e0**.62)
+    e0=np.sqrt(uniform_filter1d(x**2,int(.022*SR))); e0/=e0.max(); sl_=np.sqrt(uniform_filter1d(e0**2,int(.16*SR)))+.04; e0=np.clip(e0*1.6,0,1)**.6*np.clip(.62+.75*(e0/sl_-.85),.12,1); e0=uniform_filter1d(e0,int(.03*SR)); e0/=e0.max()      # the jaw: how loud it is, and a clear beat on every syllable
     s=int(t*SR); ir,wet,lp=IR[pl]; wet*=.5 if f==F else 1; bb=bed.mean(1)[s:s+len(x)]; q=lambda z:rms(f_(z,'bp',[400,6000],4)); x*=lin(lv)*q(bb)/q(x)
     PK=.62; nd=np.minimum(1,PK/np.maximum(np.abs(x),1e-9)); w_=int(.005*SR); x*=uniform_filter1d(minimum_filter1d(nd,2*w_+1),w_)      # its own peaks are held here, so the master limiter never pulls the music down for a laugh
     if pl=='hands':
