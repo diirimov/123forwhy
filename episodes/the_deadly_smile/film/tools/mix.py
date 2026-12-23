@@ -28,7 +28,7 @@ def beep(): n = int(.4 * SR); k = np.arange(n) / SR; return bp(nz(n), 200, 900) 
 for x in (T(3, 0), T(5, 0), T(5, 6), T(5, 12), T(35, 0)): put(x, flash(), -14.5, 0, "flash")
 for x in (T(7, 6), T(8, 6)): put(x, shutter(), -14, .1, "shutter")
 put(T(3, 2), slosh(1.1), -17, -.2, "developer tray"); put(T(17, 0) + .05, slosh(1.0), -15, .1, "developer tray"); [put(T(18, s), drip(f), -17, .35, "drip") for s, f in ((3, 820), (7, 940), (10, 760), (13, 1010))]
-put(T(8, 8) + .24, bp(nz(int(.3 * SR)), 120, 900) * e(int(.3 * SR), .05), -13, 0, "hand on earth"); put(T(23, 6), switch(), -12.5, .2, "light switch"); put(T(23, 14), tray(), -13, -.3, "tray falls"); put(T(24, 0), switch(), -12.5, .2, "light switch")
+put(14.90, bp(nz(int(.3 * SR)), 120, 900) * e(int(.3 * SR), .05), -13, 0, "hand on earth"); put(T(23, 6), switch(), -12.5, .2, "light switch"); put(T(23, 14), tray(), -13, -.3, "tray falls"); put(T(24, 0), switch(), -12.5, .2, "light switch")
 put(T(25, 0), wheels(3.75), -16, 0, "stretcher"); [put(T(b, 8), beep(), -18, -.2, "bellows") for b in (29, 30)]
 rel = lambda y: np.concatenate([y[:-int(.004 * SR)], y[-int(.004 * SR):] * np.linspace(1, 0, int(.004 * SR))[:, None]])
 x = mus * g + nar + rel(fx); G = db(-14.0 - M.integrated_loudness(x)); x = x * G; up = resample_poly(x, 4, 1, axis=0); pk = 20 * np.log10(np.abs(up).max()); print('peak at %.3f s' % (np.abs(up).max(1).argmax() / 4 / SR))
