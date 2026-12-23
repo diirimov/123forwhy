@@ -48,3 +48,8 @@ She carried it across town by bus. / The needle hit the end of the scale. / It w
 | `src/db_yard.js` | painter 2 | A1, A3, A4, A5, G3 |
 | `src/db_rooms.js` | painter 3 | B1, B3, C2, C4, D1, E1, E2, E4, F1, F2 |
 | `src/db_macro.js`, `src/db_micro.js` | painter 4 | H1, H3, B2, C3, G1, D2, E3, J2, J3 and the capsule, the sack, the meter |
+
+## Changed while staging
+- A3: the young man who found the machine pierces the capsule (not the owner): that is the order of events in the reports.
+- D2 has its own caption ("Inside the body, it broke DNA."); captions follow the cuts. The final list with times is in `../README.md`.
+- G1 shows the needle first, then the man who reads it. G4 ends on the doll from the living room going into the drum.
