@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c width=1080 height=1920></canvas><script>window.BM_ROOT='../';</script>
+<script src=../src/core.js></script><script src=../src/k2_base.js></script><script src=../src/bm_base.js></script><script src=../src/g3.js></script><script src=../src/bm_head.js></script><script>
+window.ready=(async()=>{await bmFonts();G3.init({texLayers:2});G3.paint((x,s)=>{x.fillStyle='#fff';x.fillRect(0,0,s,s);});G3.mips();})();
+window.HP={who:'perrin',yaws:[0,-.5,.7,0],exps:[{},{smile:1,open:.45,cheek:.7,upper:.5,lidL:.3},{browIn:1.1,browPinch:.8,lidU:1.6,open:.9,wide:.4,pupil:.7},{browIn:-.8,browPinch:1,lidU:.8,press:.7}]};
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');const G=G3.beginFrame({eye:[0,0,260],at:[0,0,0],f:2600});
+ HP.yaws.forEach((yw,i)=>{const P=HEADS[Array.isArray(HP.who)?HP.who[i]:HP.who],e=el(E0,HP.exps[i]||{}),F=fr.ypr([(i%2?1:-1)*26,(i<2?1:-1)*44+ (HP.dy||0),0],yw,HP.pitch||0,0);G3.decal(i,x=>headPaint(x,P,e,t,{hi:1}));headMesh(G,P,F,e,{slot:i,q:1,id:G3.nid(),k:1.55,hairline:(s,th,X,Y)=>smooth((-150-Y+20*Math.cos(th))/14)});});
+ c.drawImage(G3.render({key:{p:[120,130,220],c:[1.0,.82,.62],k:1.05,r:4000,shadow:{at:[0,0,0],near:40,far:700,fov:.7}},lights:[{p:[-140,20,60],r:420,c:[.35,.4,.8],k:.5}],amb:[[.34,.30,.34],[.24,.17,.17]],rim:[.5,.36,.24],bg:['#5a4030','#2a1a18'],bloom:.5,ink:2.6,hatch:.14},t),0,0);};
+</script>

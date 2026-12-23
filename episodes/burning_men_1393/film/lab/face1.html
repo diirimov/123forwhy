@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c width=1080 height=1920></canvas><script>window.BM_ROOT='../';</script>
+<script src=../src/core.js></script><script src=../src/k2_base.js></script><script src=../src/bm_base.js></script><script src=../src/g3.js></script><script src=../src/bm_head.js></script><script>
+window.ready=(async()=>{await bmFonts();G3.init({texLayers:2});G3.paint((x,s)=>{x.fillStyle='#fff';x.fillRect(0,0,s,s);});G3.mips();})();
+window.HP={who:'perrin',yaw:0,pitch:0,roll:0,e:{},z:60,f:1600,y:0,fire:0};
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');const G=G3.beginFrame({eye:[0,HP.y,HP.z],at:[0,HP.y,0],f:HP.f});
+ const P=HEADS[HP.who],e=el(E0,HP.e),F=fr.ypr([0,0,0],HP.yaw,HP.pitch,HP.roll);const sl=G3.decal('hero',x=>headPaint(x,P,e,t,{hi:1}));headMesh(G,P,F,e,{slot:sl,q:1.3,id:G3.nid(),hairline:(s,th,X,Y)=>smooth((-150-Y+20*Math.cos(th))/14)});
+ const fire=HP.fire;const o=fire?{key:{p:[26,-14,26],c:[1.0,.46,.14],k:1.5,r:60,shadow:{at:[0,0,4],near:6,far:120,fov:1.5}},lights:[{p:[-24,10,20],r:70,c:[1,.42,.1],k:.9},{p:[0,40,-10],r:80,c:[1,.3,.06],k:.8}],amb:[[.16,.10,.13],[.20,.08,.05]],rim:[1,.45,.12],bg:['#1a0806','#3a1406'],bloom:.6}:{key:{p:[45,50,85],c:[.98,.84,.68],k:.82,r:4000,shadow:{at:[0,0,0],near:20,far:300,fov:.6}},lights:[{p:[-50,5,20],r:160,c:[.35,.42,.8],k:.45}],amb:[[.34,.30,.34],[.22,.16,.17]],rim:[.5,.36,.24],bg:['#5a4030','#2a1a18'],bloom:.4};
+ c.drawImage(G3.render(Object.assign({ink:3,hatch:.13},o),t),0,0);};
+</script>

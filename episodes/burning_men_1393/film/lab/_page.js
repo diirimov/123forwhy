@@ -1,0 +1,2 @@
+// lab pages: <script src=_page.js data-mods="bm_head,bm_body"></script> loads the common modules, then the listed ones
+'use strict'; window.BM_ROOT = '../'; { const mods = ['core', 'k2_base', 'bm_base', 'g3', ...(document.currentScript.dataset.mods || '').split(',').filter(Boolean)]; document.write('<style>body{margin:0;background:#000}</style><canvas id=c width=1080 height=1920></canvas>' + mods.map(m => `<script src="../src/${m}.js"><\/script>`).join('')); }
