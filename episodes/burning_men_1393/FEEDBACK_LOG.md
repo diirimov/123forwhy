@@ -23,3 +23,4 @@
 > The opening preview looks excellent. The visual direction is officially approved. [...] I especially love the character design, detailed costumes, golden palace environment, lighting, opening transition, music and facial expressions. Preserve this exact artistic direction. [...] The fire test is a very good foundation.
 
 - Full text: `BRIEF_FULL_FILM.md`. The opening (0:00-0:15), the soundtrack and the narrator stay as they are.
+- Full film V1: 35 new shots. An independent review before delivery found the chain ending in straw or air, hands pasted over cuffs, a tub that looked empty, a breaking point nobody could read and captions that outlived their picture; these were repaired and rendered again.
