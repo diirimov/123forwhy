@@ -187,7 +187,7 @@ function gzHead(ctx, who, x, y, s, ex, Lt, t, o = {}) {
     gzNose(ctx, P, C, e, Lt); ctx.save(); head(); ctx.clip(); gzMouth(ctx, P, C, e, Lt, t); ctx.restore();
     for (const sd of order) gzBrow(ctx, P, C, e, sd);
     gzDrop(ctx, P, C, e, -1, e.dropL, t); gzDrop(ctx, P, C, e, 1, e.dropR, t);
-    if (o.over) o.over(ctx, C, e, H);
+    if (P.glasses) gzGlasses(ctx, P, C, e, Lt); if (o.over) o.over(ctx, C, e, H);
     GZ_HAIR[P.hairFn].front(ctx, P, C, e, Lt, t, H);
     ctx.restore();
 }

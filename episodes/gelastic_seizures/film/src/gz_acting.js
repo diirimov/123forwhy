@@ -2,7 +2,7 @@
 // everything else is keyed per person with its own reaction time, so nobody moves on anybody else's cue.
 'use strict';
 const kf = (t, K, e = smooth) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t <= K[i][0]) return lerp(K[i - 1][1], K[i][1], e((t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))); return K[K.length - 1][1]; };
-const gvAt = (w, t) => { const A = GV[w], x = clamp(t, 0, 14.99) * 120, i = Math.floor(x), a = A[i] || 0; return lerp(a, A[i + 1] ?? a, x - i); };
+const gvAt = (w, t) => { const A = GV[w], x = clamp(t, 0, 59.99) * 120, i = Math.floor(x), a = A[i] || 0; return lerp(a, A[i + 1] ?? a, x - i); };
 // the body's answer to the laugh: a slower, heavier copy of the same curve
 const gvBody = (w, t) => { let v = 0; for (let i = 0; i < 8; i++) v += gvAt(w, t - 0.05 - i * 0.022); return v / 8; };
 const gaGaze = (t, K) => { let x = K[0][1], y = K[0][2]; for (let i = 1; i < K.length; i++) { const u = smooth(clamp((t - K[i][0]) / 0.055)); x = lerp(x, K[i][1], u); y = lerp(y, K[i][2], u); } return [x, y]; };
