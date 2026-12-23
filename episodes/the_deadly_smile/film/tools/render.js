@@ -6,7 +6,7 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
   const [,, a, b, out, page = 'index.html'] = process.argv; const s = +a, e = +b;
   const br = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const p = await br.newPage({ viewport: { width: 1080, height: 1920 } });
-  const bad = []; p.on('pageerror', er => bad.push('pageerror ' + er.message)); p.on('requestfailed', r => bad.push('requestfailed ' + r.url())); p.on('console', m => { if (m.type() === 'error') bad.push('console ' + m.text()); });
+  p.setDefaultTimeout(240000); const bad = []; p.on('pageerror', er => bad.push('pageerror ' + er.message)); p.on('requestfailed', r => bad.push('requestfailed ' + r.url())); p.on('console', m => { if (m.type() === 'error') bad.push('console ' + m.text()); });
   const guard = where => { if (bad.length) { console.log('ERR', out, where, bad.join(' | ')); process.exit(1); } };
   await p.goto('file://' + path.resolve(page));
   await p.evaluate(async () => { await window.ready; }); guard('load');

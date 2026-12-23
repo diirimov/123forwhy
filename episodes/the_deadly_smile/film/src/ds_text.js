@@ -15,6 +15,6 @@ cap(42.30, 45.40, ['Every light, every sound,', 'set off another.'], ['light', '
 cap(46.05, 49.10, ['Tetanus is a', 'medical emergency.'], ['Tetanus', 'emergency'], { hlCol: RD });
 cap(49.85, 53.05, ['Some patients get this', 'grin. Many never do.'], ['grin'], { hlCol: RD });
 cap(53.92, 56.98, ['Antitoxin. Muscle relaxants.', 'A dark, quiet room.'], ['Antitoxin'], { hlCol: GD });
-cap(57.50, 60.40, ['Weeks later,', 'his face let go.'], ['go'], { hlCol: GD });
-cap(61.02, 62.74, ['Vaccination prevents it.'], ['Vaccination'], { hlCol: GD });
+cap(57.26, 59.22, ['Weeks later,', 'his face let go.'], ['go'], { hlCol: GD });
+cap(61.02, 62.74, ['Vaccination prevents it.'], ['Vaccination'], { hlCol: GD, y: 1430 });
 cap(63.00, 65.95, ['Not every smile', 'means happiness.'], ['smile'], { hlCol: RD, size: 78 });

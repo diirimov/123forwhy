@@ -35,5 +35,5 @@ The narration is Kokoro `bm_george`, speed 1.1, 0.10-3.35 s; the song is ducked 
 | 42.62, 43.57 | the reach | light, then noise: two spasms |
 | 45.71-50.24 | the band hits only 0 3 5 6 | one event in his body per hit; then the doctor's eyes |
 | 57.86, 58.81 | the chords lift | brow, jaw, one corner, the other let go |
-| 59.76 | F major, the third unbent for the only time | the first real smile |
+| 59.76 | F major (since 59.05), the third unbent for the only time | the first real smile |
 | 64.76-66.40 | last hit, held bend | the photograph's eyes become frame 0 |
