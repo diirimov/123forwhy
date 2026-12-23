@@ -1,0 +1,506 @@
+{
+ "hey_00.wav": {
+  "src": "eight/becd5a53_nohash_1.wav",
+  "h_src": "happy/becd5a53_nohash_1.wav",
+  "f0": 142.9,
+  "lead": 0.0585,
+  "tilt": 8.2,
+  "snr": 70.4,
+  "len": 0.212
+ },
+ "hey_01.wav": {
+  "src": "eight/0f46028a_nohash_0.wav",
+  "h_src": "happy/0f46028a_nohash_0.wav",
+  "f0": 110.3,
+  "lead": 0.081,
+  "tilt": 7.4,
+  "snr": 46.9,
+  "len": 0.26
+ },
+ "hey_02.wav": {
+  "src": "eight/b0ae6326_nohash_0.wav",
+  "h_src": "happy/b0ae6326_nohash_0.wav",
+  "f0": 122.1,
+  "lead": 0.081,
+  "tilt": 2.7,
+  "snr": 68.6,
+  "len": 0.355
+ },
+ "hey_03.wav": {
+  "src": "eight/0f7266cf_nohash_1.wav",
+  "h_src": "happy/0f7266cf_nohash_0.wav",
+  "f0": 137.4,
+  "lead": 0.081,
+  "tilt": 2.7,
+  "snr": 64.6,
+  "len": 0.31
+ },
+ "hey_04.wav": {
+  "src": "eight/333784b7_nohash_3.wav",
+  "h_src": "house/333784b7_nohash_0.wav",
+  "f0": 132.2,
+  "lead": 0.081,
+  "tilt": 0.8,
+  "snr": 76.1,
+  "len": 0.35
+ },
+ "hey_05.wav": {
+  "src": "eight/8eb4a1bf_nohash_1.wav",
+  "h_src": "happy/8eb4a1bf_nohash_0.wav",
+  "f0": 131.7,
+  "lead": 0.081,
+  "tilt": 0.3,
+  "snr": 70.9,
+  "len": 0.36
+ },
+ "hey_06.wav": {
+  "src": "eight/61abbf52_nohash_1.wav",
+  "h_src": "house/61abbf52_nohash_0.wav",
+  "f0": 120.3,
+  "lead": 0.081,
+  "tilt": -2.2,
+  "snr": 99.5,
+  "len": 0.33
+ },
+ "hey_07.wav": {
+  "src": "eight/742d6431_nohash_0.wav",
+  "h_src": "happy/742d6431_nohash_0.wav",
+  "f0": 135.6,
+  "lead": 0.081,
+  "tilt": 0.8,
+  "snr": 61.2,
+  "len": 0.285
+ },
+ "hey_08.wav": {
+  "src": "eight/8931f494_nohash_2.wav",
+  "h_src": "happy/8931f494_nohash_1.wav",
+  "f0": 129.6,
+  "lead": 0.081,
+  "tilt": 2.0,
+  "snr": 38.5,
+  "len": 0.245
+ },
+ "hey_09.wav": {
+  "src": "eight/3d53244b_nohash_0.wav",
+  "h_src": "house/3d53244b_nohash_0.wav",
+  "f0": 121.7,
+  "lead": 0.081,
+  "tilt": -1.0,
+  "snr": 70.8,
+  "len": 0.28
+ },
+ "hey_10.wav": {
+  "src": "eight/2fcb6397_nohash_2.wav",
+  "h_src": "house/2fcb6397_nohash_0.wav",
+  "f0": 96.4,
+  "lead": 0.081,
+  "tilt": 1.6,
+  "snr": 51.4,
+  "len": 0.245
+ },
+ "hey_11.wav": {
+  "src": "eight/a7acbbeb_nohash_0.wav",
+  "h_src": "house/a7acbbeb_nohash_0.wav",
+  "f0": 125.0,
+  "lead": 0.081,
+  "tilt": -1.0,
+  "snr": 66.2,
+  "len": 0.27
+ },
+ "hey_12.wav": {
+  "src": "eight/bfd26d6b_nohash_0.wav",
+  "h_src": "house/bfd26d6b_nohash_0.wav",
+  "f0": 123.1,
+  "lead": 0.081,
+  "tilt": -2.0,
+  "snr": 73.6,
+  "len": 0.255
+ },
+ "hey_13.wav": {
+  "src": "eight/f0659908_nohash_2.wav",
+  "h_src": "house/f0659908_nohash_0.wav",
+  "f0": 140.4,
+  "lead": 0.081,
+  "tilt": 0.1,
+  "snr": 53.0,
+  "len": 0.25
+ },
+ "hey_14.wav": {
+  "src": "eight/ace072ba_nohash_4.wav",
+  "h_src": "happy/ace072ba_nohash_0.wav",
+  "f0": 124.0,
+  "lead": 0.081,
+  "tilt": -2.1,
+  "snr": 69.5,
+  "len": 0.245
+ },
+ "hey_15.wav": {
+  "src": "eight/f4c77b26_nohash_0.wav",
+  "h_src": "happy/f4c77b26_nohash_0.wav",
+  "f0": 113.5,
+  "lead": 0.081,
+  "tilt": 0.7,
+  "snr": 42.7,
+  "len": 0.255
+ },
+ "hey_16.wav": {
+  "src": "eight/cd85758f_nohash_0.wav",
+  "h_src": "house/cd85758f_nohash_0.wav",
+  "f0": 158.4,
+  "lead": 0.081,
+  "tilt": -0.5,
+  "snr": 61.2,
+  "len": 0.26
+ },
+ "hey_17.wav": {
+  "src": "eight/82305c3a_nohash_0.wav",
+  "h_src": "happy/82305c3a_nohash_0.wav",
+  "f0": 161.6,
+  "lead": 0.081,
+  "tilt": 1.0,
+  "snr": 45.2,
+  "len": 0.245
+ },
+ "hey_18.wav": {
+  "src": "eight/eeaf97c3_nohash_3.wav",
+  "h_src": "house/eeaf97c3_nohash_0.wav",
+  "f0": 129.0,
+  "lead": 0.081,
+  "tilt": 0.7,
+  "snr": 35.8,
+  "len": 0.235
+ },
+ "hey_19.wav": {
+  "src": "eight/c93d5e22_nohash_2.wav",
+  "h_src": "happy/c93d5e22_nohash_0.wav",
+  "f0": 156.1,
+  "lead": 0.081,
+  "tilt": -0.9,
+  "snr": 63.4,
+  "len": 0.275
+ },
+ "hey_20.wav": {
+  "src": "eight/617de221_nohash_4.wav",
+  "h_src": "happy/617de221_nohash_0.wav",
+  "f0": 150.9,
+  "lead": 0.081,
+  "tilt": -0.3,
+  "snr": 52.6,
+  "len": 0.285
+ },
+ "hey_21.wav": {
+  "src": "eight/a527cb3c_nohash_0.wav",
+  "h_src": "house/a527cb3c_nohash_1.wav",
+  "f0": 163.3,
+  "lead": 0.081,
+  "tilt": -0.5,
+  "snr": 59.3,
+  "len": 0.245
+ },
+ "hey_22.wav": {
+  "src": "eight/31f01a8d_nohash_0.wav",
+  "h_src": "house/31f01a8d_nohash_0.wav",
+  "f0": 153.8,
+  "lead": 0.081,
+  "tilt": -0.3,
+  "snr": 49.9,
+  "len": 0.235
+ },
+ "hey_23.wav": {
+  "src": "eight/06f6c194_nohash_4.wav",
+  "h_src": "house/06f6c194_nohash_0.wav",
+  "f0": 124.0,
+  "lead": 0.081,
+  "tilt": -5.8,
+  "snr": 100.6,
+  "len": 0.245
+ },
+ "hey_24.wav": {
+  "src": "eight/f2898d06_nohash_0.wav",
+  "h_src": "happy/f2898d06_nohash_0.wav",
+  "f0": 131.2,
+  "lead": 0.081,
+  "tilt": -2.3,
+  "snr": 61.6,
+  "len": 0.245
+ },
+ "hey_25.wav": {
+  "src": "eight/9a69672b_nohash_2.wav",
+  "h_src": "house/9a69672b_nohash_0.wav",
+  "f0": 130.1,
+  "lead": 0.081,
+  "tilt": -1.8,
+  "snr": 54.0,
+  "len": 0.26
+ },
+ "hey_26.wav": {
+  "src": "eight/71d0ded4_nohash_2.wav",
+  "h_src": "happy/71d0ded4_nohash_0.wav",
+  "f0": 124.0,
+  "lead": 0.081,
+  "tilt": -1.5,
+  "snr": 51.2,
+  "len": 0.25
+ },
+ "hey_27.wav": {
+  "src": "eight/a05a90c1_nohash_0.wav",
+  "h_src": "house/a05a90c1_nohash_0.wav",
+  "f0": 150.9,
+  "lead": 0.081,
+  "tilt": 0.0,
+  "snr": 39.8,
+  "len": 0.27
+ },
+ "ho_00.wav": {
+  "src": "go/0f46028a_nohash_1.wav",
+  "h_src": "happy/0f46028a_nohash_0.wav",
+  "f0": 119.4,
+  "lead": 0.081,
+  "tilt": 6.8,
+  "snr": 50.3,
+  "len": 0.315
+ },
+ "ho_01.wav": {
+  "src": "go/4e6902d0_nohash_4.wav",
+  "h_src": "house/4e6902d0_nohash_0.wav",
+  "f0": 118.5,
+  "lead": 0.081,
+  "tilt": 7.5,
+  "snr": 41.9,
+  "len": 0.29
+ },
+ "ho_02.wav": {
+  "src": "go/61abbf52_nohash_3.wav",
+  "h_src": "house/61abbf52_nohash_0.wav",
+  "f0": 117.6,
+  "lead": 0.081,
+  "tilt": -0.5,
+  "snr": 102.5,
+  "len": 0.395
+ },
+ "ho_03.wav": {
+  "src": "go/becd5a53_nohash_0.wav",
+  "h_src": "happy/becd5a53_nohash_1.wav",
+  "f0": 150.9,
+  "lead": 0.0585,
+  "tilt": 3.5,
+  "snr": 44.3,
+  "len": 0.418
+ },
+ "ho_04.wav": {
+  "src": "go/742d6431_nohash_3.wav",
+  "h_src": "happy/742d6431_nohash_0.wav",
+  "f0": 148.1,
+  "lead": 0.081,
+  "tilt": 1.0,
+  "snr": 69.6,
+  "len": 0.335
+ },
+ "ho_05.wav": {
+  "src": "go/ff2b842e_nohash_3.wav",
+  "h_src": "happy/ff2b842e_nohash_0.wav",
+  "f0": 133.3,
+  "lead": 0.081,
+  "tilt": 0.9,
+  "snr": 53.2,
+  "len": 0.26
+ },
+ "ho_06.wav": {
+  "src": "go/a527cb3c_nohash_0.wav",
+  "h_src": "house/a527cb3c_nohash_1.wav",
+  "f0": 143.5,
+  "lead": 0.081,
+  "tilt": 0.1,
+  "snr": 49.3,
+  "len": 0.365
+ },
+ "ho_07.wav": {
+  "src": "go/62641b88_nohash_1.wav",
+  "h_src": "happy/62641b88_nohash_0.wav",
+  "f0": 111.9,
+  "lead": 0.081,
+  "tilt": 0.1,
+  "snr": 47.4,
+  "len": 0.315
+ },
+ "ho_08.wav": {
+  "src": "go/96105282_nohash_0.wav",
+  "h_src": "house/96105282_nohash_0.wav",
+  "f0": 114.3,
+  "lead": 0.081,
+  "tilt": 0.6,
+  "snr": 41.4,
+  "len": 0.31
+ },
+ "ho_09.wav": {
+  "src": "go/0d6d7360_nohash_1.wav",
+  "h_src": "happy/0d6d7360_nohash_0.wav",
+  "f0": 127.0,
+  "lead": 0.081,
+  "tilt": -0.4,
+  "snr": 39.3,
+  "len": 0.235
+ },
+ "ho_10.wav": {
+  "src": "go/10f2bb12_nohash_0.wav",
+  "h_src": "house/10f2bb12_nohash_0.wav",
+  "f0": 132.8,
+  "lead": 0.081,
+  "tilt": -1.7,
+  "snr": 54.1,
+  "len": 0.265
+ },
+ "ho_11.wav": {
+  "src": "go/4ec7d027_nohash_0.wav",
+  "h_src": "house/4ec7d027_nohash_0.wav",
+  "f0": 141.0,
+  "lead": 0.081,
+  "tilt": 0.3,
+  "snr": 34.8,
+  "len": 0.365
+ },
+ "ho_12.wav": {
+  "src": "go/9151f184_nohash_1.wav",
+  "h_src": "house/9151f184_nohash_0.wav",
+  "f0": 146.8,
+  "lead": 0.081,
+  "tilt": -1.1,
+  "snr": 52.2,
+  "len": 0.44
+ },
+ "ho_13.wav": {
+  "src": "go/65c73b55_nohash_0.wav",
+  "h_src": "happy/65c73b55_nohash_0.wav",
+  "f0": 126.5,
+  "lead": 0.081,
+  "tilt": -6.1,
+  "snr": 100.6,
+  "len": 0.27
+ },
+ "ho_14.wav": {
+  "src": "go/0f7266cf_nohash_4.wav",
+  "h_src": "happy/0f7266cf_nohash_0.wav",
+  "f0": 166.7,
+  "lead": 0.081,
+  "tilt": -1.9,
+  "snr": 67.0,
+  "len": 0.37
+ },
+ "ho_15.wav": {
+  "src": "go/f4c77b26_nohash_2.wav",
+  "h_src": "happy/f4c77b26_nohash_0.wav",
+  "f0": 118.1,
+  "lead": 0.081,
+  "tilt": -1.0,
+  "snr": 45.2,
+  "len": 0.255
+ },
+ "ho_16.wav": {
+  "src": "go/8931f494_nohash_0.wav",
+  "h_src": "happy/8931f494_nohash_1.wav",
+  "f0": 113.9,
+  "lead": 0.081,
+  "tilt": -0.5,
+  "snr": 40.1,
+  "len": 0.285
+ },
+ "ho_17.wav": {
+  "src": "go/9b8a7439_nohash_0.wav",
+  "h_src": "house/9b8a7439_nohash_0.wav",
+  "f0": 144.2,
+  "lead": 0.081,
+  "tilt": -1.9,
+  "snr": 56.7,
+  "len": 0.245
+ },
+ "ho_18.wav": {
+  "src": "go/02ade946_nohash_2.wav",
+  "h_src": "happy/02ade946_nohash_0.wav",
+  "f0": 143.5,
+  "lead": 0.081,
+  "tilt": -2.3,
+  "snr": 59.9,
+  "len": 0.305
+ },
+ "ho_19.wav": {
+  "src": "go/365908bd_nohash_0.wav",
+  "h_src": "house/365908bd_nohash_0.wav",
+  "f0": 108.1,
+  "lead": 0.081,
+  "tilt": -3.9,
+  "snr": 78.6,
+  "len": 0.265
+ },
+ "ho_20.wav": {
+  "src": "go/f2e59fea_nohash_2.wav",
+  "h_src": "house/f2e59fea_nohash_0.wav",
+  "f0": 135.6,
+  "lead": 0.081,
+  "tilt": -4.4,
+  "snr": 75.5,
+  "len": 0.235
+ },
+ "ho_21.wav": {
+  "src": "go/3ed3e49a_nohash_0.wav",
+  "h_src": "house/3ed3e49a_nohash_0.wav",
+  "f0": 140.4,
+  "lead": 0.081,
+  "tilt": -3.0,
+  "snr": 61.2,
+  "len": 0.365
+ },
+ "ho_22.wav": {
+  "src": "go/f953e1af_nohash_0.wav",
+  "h_src": "house/f953e1af_nohash_0.wav",
+  "f0": 160.0,
+  "lead": 0.081,
+  "tilt": -2.6,
+  "snr": 62.5,
+  "len": 0.375
+ },
+ "ho_23.wav": {
+  "src": "go/ac9dee0e_nohash_0.wav",
+  "h_src": "house/ac9dee0e_nohash_0.wav",
+  "f0": 119.9,
+  "lead": 0.081,
+  "tilt": -3.1,
+  "snr": 58.4,
+  "len": 0.305
+ },
+ "ho_24.wav": {
+  "src": "go/39a12648_nohash_1.wav",
+  "h_src": "house/39a12648_nohash_0.wav",
+  "f0": 141.6,
+  "lead": 0.081,
+  "tilt": -4.7,
+  "snr": 76.4,
+  "len": 0.441
+ },
+ "ho_25.wav": {
+  "src": "go/d8c52371_nohash_0.wav",
+  "h_src": "happy/d8c52371_nohash_3.wav",
+  "f0": 120.3,
+  "lead": 0.081,
+  "tilt": -1.3,
+  "snr": 33.9,
+  "len": 0.27
+ },
+ "ho_26.wav": {
+  "src": "go/eb3f7d82_nohash_3.wav",
+  "h_src": "happy/eb3f7d82_nohash_0.wav",
+  "f0": 106.7,
+  "lead": 0.081,
+  "tilt": -3.7,
+  "snr": 66.3,
+  "len": 0.255
+ },
+ "ho_27.wav": {
+  "src": "go/fb24c826_nohash_1.wav",
+  "h_src": "house/fb24c826_nohash_0.wav",
+  "f0": 170.2,
+  "lead": 0.081,
+  "tilt": 0.1,
+  "snr": 32.2,
+  "len": 0.37
+ }
+}
