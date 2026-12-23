@@ -1,6 +1,37 @@
 # SLEEP PARALYSIS: storyboard, 0-60 s
 
-> **Opening V2 replaces every 0-15 s row below.** 15-60 s is still the plan only.
+> **As built (full film V1).** The older plan is kept below for reference.
+>
+> | Time | Shot | Caption |
+> |---|---|---|
+> | 0.00-15.00 | Opening V2, approved | see next table |
+> | 15.00-16.76 | The corner is empty. The door opens; a shadow falls in with nobody to cast it | |
+> | 16.76-18.53 | The clock at 3:33; out of focus behind it, someone bends down to read the time; four fingers over the edge | YOU FEEL SOMEONE WATCHING YOU. |
+> | 18.53-20.74 | Under the bed: it lies below him, palm flat against his weight; it turns its head to us | YOU FEEL SOMEONE WATCHING YOU. |
+> | 20.74-22.94 | It rises beside the pillow, a step a beat | AND YOU ARE WIDE AWAKE. |
+> | 22.94-24.71 | His view: one more figure on every beat | SOME PEOPLE SEE FIGURES. |
+> | 24.71-26.47 | On the ceiling, its back to us; the head turns all the way round | SOME PEOPLE SEE FIGURES. |
+> | 26.47-28.24 | Mouth at his ear | OTHERS HEAR VOICES. |
+> | 28.24-30.00 | He looks at his wife for help; her eyes open | OTHERS HEAR VOICES. |
+> | 30.00-31.76 | Mattress height: two feet step on, the ticking bends round the load | SOME FEEL A CRUSHING WEIGHT ON THEIR CHEST. |
+> | 31.76-35.29 | From the foot of the bed: it crouches on him, then looks back at us | SOME FEEL A CRUSHING WEIGHT ON THEIR CHEST. |
+> | 35.29-37.06 | His own view down his chest | |
+> | 37.06-38.82 | One finger to his lips | |
+> | 38.82-41.03 | Through the pupil: the dreaming brain, the brainstem starts the REM signal | DURING REM SLEEP, YOUR MUSCLES RELAX. |
+> | 41.03-43.68 | The body: muscles go quiet group by group; eyes and breathing stay on | DURING REM SLEEP, YOUR MUSCLES RELAX. |
+> | 43.68-45.44 | One motor neuron: the order "move" is blocked | SOMETIMES, YOUR MIND WAKES UP FIRST. |
+> | 45.44-46.76 | Mind awake, body asleep | SOMETIMES, YOUR MIND WAKES UP FIRST. |
+> | 46.76-47.65 | Music stop: his eyes in the dark | SOMETIMES, YOUR MIND WAKES UP FIRST. |
+> | 47.65-49.41 | The hands again: one finger, then he reaches her; the shadow dissolves | |
+> | 49.41-51.62 | He sits up and breathes | IT CAN LAST SECONDS OR MINUTES. |
+> | 51.62-52.50 | The figure was a chair with clothes | IT CAN LAST SECONDS OR MINUTES. |
+> | 52.50-54.71 | Lamp on; she holds him | |
+> | 54.71-56.25 | The next night, 3:32 becomes 3:33 | NOW YOU'RE AFRAID TO FALL ASLEEP. |
+> | 56.25-57.57 | He fights sleep and loses | NOW YOU'RE AFRAID TO FALL ASLEEP. |
+> | 57.57-59.78 | His shadow turns, opens its eyes, raises a hand; push in | |
+> | 59.78-60.00 | His lids begin to open: frame 0 | |
+
+> **Opening V2 replaces every 0-15 s row below.**
 >
 > | Time | Shot | Caption |
 > |---|---|---|

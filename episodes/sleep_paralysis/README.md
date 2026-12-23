@@ -1,11 +1,12 @@
 # SLEEP PARALYSIS (V2, THE SHADOW)
 
-**Status (2026-12-23): 15 s opening preview delivered, waiting for approval. The full animation is not rendered.**
+**Status (2026-12-23): full 60 s film V1 rendered. The opening was approved before it.**
 
-- `SLEEP_PARALYSIS_OPENING_PREVIEW_15S_1080P60.mp4`: the preview
+- `SLEEP_PARALYSIS_FULL_V1_1080P60.mp4`: the full film
+- `SLEEP_PARALYSIS_OPENING_PREVIEW_15S_1080P60.mp4`: the first (V1) preview
 - `music/SLEEP_PARALYSIS_V2_FULL_60S.wav`: the full 60.000 s track (stage 1 hooks and sources: `music/README.md`)
 - `comparison/`: preview frames beside approved episodes
-- `STORYBOARD.md`: all 60 s; 15-60 s is a plan
+- `STORYBOARD.md`: all 60 s, as built
 
 ## Film (`film/`)
 `film.html` exposes `window.ready` and `window.renderFrame(t)`. Reused from approved episodes (one added switch in `tt_face`: `mentK`): `core, stage, fx, k2_base, tt_face, tt_expr,
@@ -27,7 +28,7 @@ Preview audio = the first 15.000 s of the full track, dipped only while the narr
 "Demon Face Syndrome" is not on any branch of this repository; Kuru V2, Tetanus, Jake Leg and PTSD were used as references.
 
 
-## Opening V2 (awaiting approval)
+## Opening V2 (approved)
 
 `SLEEP_PARALYSIS_OPENING_V2_15S_1080P60.mp4`: 15.000 s, 1080x1920, 60 fps, H.264 High, 48 kHz stereo, -11.5 LUFS, -1.2 dB peak.
 
@@ -36,3 +37,14 @@ Preview audio = the first 15.000 s of the full track, dipped only while the narr
 - Voice: `film/tools/sp_voice_v2.py 1.24 .335` (Kokoro bm_george), 0.13-2.05 s.
 - Breath samples: Coswara (CC BY 4.0), credit required when published.
 - Render: `tools/render_segments.sh film_v2.html 900 OUT 12`, then `python3 tools/mix_v2.py mix.wav 0`, then mux as for V1.
+
+## Full film V1
+
+- Page `film/film_full.html` = opening V2 + `sp3_haunt.js` (15-38.8 s), `sp3_brain.js` (brain plate adapted from Gelastic Seizures), `sp3_science.js` (38.8-47.6 s), `sp3_release.js` (47.6-60 s).
+- 0-15 s is the approved V2 render, frame for frame, except the overhead (3.75-7.5 s segments), re-rendered with joined shoulders and thicker forearms.
+- Mix `film/tools/mix_full.py OUT.wav 0`: the approved track untouched after the two narration lines. Added sounds: one gasp (7 dB under V2) one softened impact at 1.32 s and nine quiet mattress/creak sounds. All added breaths, laughs and growls of V2 are gone.
+- Voice: only 0.13-2.05 s. Nothing spoken after that.
+- Loop: the last frames are the opening's framing with his lids starting to open; the track has no fade.
+- Render: `bash film/tools/render_segments.sh film/film_full.html 3600 OUT 48`, mix, then mux (see the comment at the end of that script).
+- Gasp: from the user's Medieval Medicine episode samples. Breaths inside the approved music: Coswara, CC BY 4.0, credit required when published.
+- Checked on the delivered file: 3600 frames, 60.000 s, no identical neighbouring frames, no freeze or black gap, -12.3 LUFS, -1.2 dB peak. After the narration every section is within 0.05 dB of the approved track (correlation 0.992-0.9999).
