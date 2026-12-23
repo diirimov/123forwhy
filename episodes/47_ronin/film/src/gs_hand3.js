@@ -47,7 +47,7 @@ function gsHand3(ctx, x, y, size, o = {}) {
     for (const D of digits) { const Q = D.J.map(T); D.Q = Q; const seg = k => ({ a: Q[k], b: Q[k + 1], ra: D.r[k] * size, rb: D.r[k + 1] * size, k }); const st = D.thumb ? 1 : 0;
         if (D.bend < 0.95 || D.thumb) parts.push({ kind: 'dig', D, S: [seg(0), seg(1), seg(2)].slice(0), z: (Q[1][2] + Q[2][2] + Q[3][2]) / 3 + (D.thumb ? 0.0 : 0) });
         else { parts.push({ kind: 'dig', D, S: [seg(0)], z: (Q[0][2] + Q[1][2]) / 2 }); parts.push({ kind: 'dig', D, S: [seg(1), seg(2)], z: (Q[1][2] + Q[2][2] + Q[3][2]) / 3 }); } }
-    parts.sort((q, w) => q.z - w.z); const only = o.only; if (only) for (let i = parts.length - 1; i >= 0; i--) if (!only(parts[i].kind === 'palm' ? -1 : parts[i].D.f)) parts.splice(i, 1);   // -1 palm, 0..3 index..little, 4 thumb: a held thing can lie between them
+    parts.sort((q, w) => q.z - w.z); const only = o.only; if (only) for (let i = parts.length - 1; i >= 0; i--) if (!only(parts[i].kind === 'palm' ? -1 : parts[i].D.f, parts[i].S ? parts[i].S[0].k : 0)) parts.splice(i, 1);   // -1 palm, 0..3 index..little, 4 thumb: a held thing can lie between them
     const cap = (s, g) => b5Cap(ctx, s.a[0], s.a[1], s.ra, s.b[0], s.b[1], s.rb, g);
     for (const q of parts) {
         if (q.kind === 'palm') { gsHullPath(ctx, palmC, lw); ctx.fillStyle = ink; ctx.fill(); gsHullPath(ctx, palmC, 0); const c0 = T([0.28, 0, 0]); ctx.fillStyle = grad(c0[0], c0[1], size * 0.3, palmUp); ctx.fill(); ctx.save(); ctx.clip();
