@@ -10,7 +10,7 @@ const WCAPS = [
     [wt(10, 1), wt(11, 0), ['No one could', 'explain it.'], ['explain'], { y: 1480 }],
     [wt(11, 2), wt(12, 12), ['Doctors suspected', 'a rare disorder.'], ['rare', 'disorder'], { y: 1480 }],
     [wt(13, 1), wt(14, 1), ['Then more children', 'arrived.'], ['more', 'children'], { y: 1470 }],
-    [wt(15, 1), wt(16, 5), ['Something was waking', 'their hair follicles.'], ['waking'], { y: 1480 }],
+    [wt(15, 1), wt(16, 5), ['Something was waking', 'their hair follicles.'], ['waking'], { y: 1560 }],
     [wt(17, 1), wt(18, 5), ['Resting hairs', 'began to grow.'], ['grow'], { y: 1500 }],
     [wt(19, 2), wt(20, 0), ['The cases crossed', 'three regions of Spain.'], ['three', 'regions'], { y: 1500 }],
     [wt(20, 2), wt(21, 0) - 0.12, ['Every child had taken', 'the same syrup.'], ['same', 'syrup'], { y: 1560 }],
