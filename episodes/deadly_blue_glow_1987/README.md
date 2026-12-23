@@ -14,6 +14,8 @@ A 65-second vertical animated film told by its own disco track. One spoken line 
 
 The sound of the film is `THE_DEADLY_BLUE_GLOW.wav` plus a quiet stem of effects (`film/tools/sfx.py`, about 16 dB under the music): steps, the wheelbarrow, crickets, the matchbox, the lamp switch, the bus, the needle, the falling house. All of it is synthesised; there are no voices except the narrator.
 
+**Checked on the encoded file:** 3900 frames at 60/1, 65.000 s picture and sound, 92.4 MB; -12.0 LUFS, peak -1.5 dBFS after AAC; sound aligned with the mix to the sample; every cut on the grid; no flicker, no black gaps (the picture sinks to near-black once, on purpose, at 1:03). The film was checked on stills, contact sheets and measurements, not by watching or listening.
+
 ## The film, shot by shot, on the music
 | Time | Music | Picture | Caption |
 |---|---|---|---|
