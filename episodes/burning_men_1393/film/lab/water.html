@@ -4,5 +4,5 @@ function tub(c,cam){const P=camPr(cam),T=W2T;const s=P(220,66,0)[2];const A=[];f
 window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';c.fillStyle=lg(c,0,0,0,H,[[0,'#1c1014'],[1,'#4a2a1c']]);c.fillRect(0,0,W,H);_litN=0;
  if(t<48.15){const cam={x:215,y:92,z:520,f:2100,hy:820};w2Splash(c,cam,t,47.273,{part:'back'});tub(c,cam);w2Splash(c,cam,t,47.273,{part:'front'});w2Splash(c,cam,t,47.273,{part:'steam'});}
  else if(t<49.09){c.fillStyle='#b07850';ellipse(c,540,700,150*1.7,226*1.7);c.fill();w2Wet(c,[540,700,1.7],t,{t0:48.25,line:1210});}
- else if(t<50.909)w2Gown(c,t,(t-49.091)/1.818);else w2Under(c,t,(t-50.909)/1.818);post(c,t,{vig:.7});};
+ else if(t<50.909)w2Gown(c,t,(t-49.091)/1.818,{under:x=>{x.fillStyle=lg(x,0,0,0,H,[[0,'#3a1c18'],[1,'#7a4a34']]);x.fillRect(0,0,W,H);x.fillStyle='#2a1a14';ellipse(x,540,1010,260,280);x.fill();},hand:(x,i,X,Y,a,s)=>gsHand3(x,X,Y,s,{ang:a,side:i?-1:1,pose:DN_HP.grip,skin:GZ_CAST.colin.skin,lw:4,ink:'#2a1410'})});else w2Under(c,t,(t-50.909)/1.818);post(c,t,{vig:.7});};
 </script>

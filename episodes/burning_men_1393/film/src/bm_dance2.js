@@ -3,15 +3,16 @@
 // (a fall, a leap into water, a crouch) the poses are written key by key with d2Keyed: feet are given in the WORLD, so a planted
 // foot cannot slide; legs and arms have a length. t = film time in seconds, i: 0 Perrin, 1 Gaultier, 2 Anselme, 3 Colin, 4 Josse, 5 sixth.
 //   D1 d2Vee(i)     D2 d2Feet(k)    D3 d2Pair(k)   D4 d2Wheel(i, t)  D6 d2Spin()
-//   W2 d2Servant(k) W3 d2Laugh()    W5 d2Hold(k)   T1/T2 d2Noble()   T3 d2Knee()
+//   W2 d2Servant(k: 0 page in front, 1 far man, 2 page behind the dancers)  W3 d2Laugh()    W5 d2Hold(k)   T1/T2 d2Noble()   T3 d2Knee()
 //   F1 d2Notice()   F3 d2Panic(i)   F4 d2Tug(i)    F6 d2Bow()        F9 d2Break()   E1 d2Run()
 //   E2 d2Plunge()   E3 d2Surface()  E4/E5 d2Crouch()                 Z1/Z2 d2Memory(i)
 // ============================================================================
 'use strict';
 const D2_DT = [0, 0.030, -0.010, 0.052, 0.012, 0.045];                 // how late each man is
 // ---------------------------------------------------------------- helpers
-// world point of the belt at the angle a round the waist (0 front, +PI/2 his left, PI back)
-function d2Belt(p, a = 0, r = 15.5) { const P = fr.ypr(p.pel, ...p.pelR), k = p.k || 1, q = fr.p(P, [Math.sin(a) * r, 5.5, Math.cos(a) * r * 0.78]), [X, Z] = dnRot(q[0] * k, q[2] * k, p.yaw); return [p.x + X, (p.y || 0) + q[1] * k, p.z + Z]; }
+const D2_K = [1, 1.07, 0.99, 0.96, 1.0, 0.98];                          // the size WM() gives each man (F.k): needed where two bodies must really touch
+// world point of the belt at the angle a round the waist (0 front, +PI/2 his left, PI back). F: size of the drawn figure beside p.k
+function d2Belt(p, a = 0, r = 15.5, F = 1) { const P = fr.ypr(p.pel, ...p.pelR), k = (p.k || 1) * F, q = fr.p(P, [Math.sin(a) * r, 5.5, Math.cos(a) * r * 0.78]), [X, Z] = dnRot(q[0] * k, q[2] * k, p.yaw); return [p.x + X, (p.y || 0) + q[1] * k, p.z + Z]; }
 const d2W = (p, q) => { const k = p.k || 1, [X, Z] = dnRot(q[0] * k, q[2] * k, p.yaw); return [p.x + X, (p.y || 0) + q[1] * k, p.z + Z]; };          // figure -> world
 const d2F = (p, w) => { const k = p.k || 1, [X, Z] = dnRot(w[0] - p.x, w[2] - p.z, -p.yaw); return [X / k, (w[1] - (p.y || 0)) / k, Z / k]; };       // world -> figure
 const d2Ch = p => dnChest(p.pel, p.pelR, p.chest);
@@ -35,6 +36,10 @@ function d2Keyed(keys, o = {}) { let cur = Object.assign({}, D2_REST, o.base || 
         for (const [i, fn, wf, back] of o.hold || []) { const w = typeof wf === 'function' ? wf(t) : wf ?? 1; if (w > 0) d2Reach(p, i, fn(t, p), w, back); }
         if (o.post) o.post(t, p); return p; };
     const mem = new Map(), pf = t => { let p = mem.get(t); if (!p) { p = run(t); if (mem.size > 40) mem.clear(); mem.set(t, p); } return p; }; return pf; }
+// the true world point w, as a figure drawn at the size F has to aim at it; and a point of his own body, as drawn
+const d2Aim = (p, w, F) => [p.x + (w[0] - p.x) / F, w[1] / F, p.z + (w[2] - p.z) / F], d2Drawn = (p, q, F) => { const [X, Z] = dnRot(q[0], q[2], p.yaw), k = (p.k || 1) * F; return [p.x + X * k, (p.y || 0) + q[1] * k, p.z + Z * k]; };
+// a bigger man takes bigger steps: his path is scaled with him (about X, Z), or his planted feet would creep. F as above
+function d2True(pf, F = 1, X = 0, Z = 0) { const f = t => { const p = pf(t), k = (p.k || 1) * F; return k === 1 ? p : Object.assign({}, p, { x: X + (p.x - X) * k, z: Z + (p.z - Z) * k }); }; if (pf.contacts) { const k = (pf.score?.k ?? 1) * F; f.contacts = pf.contacts.map(L => L.map(c => Object.assign({}, c, { x: X + (c.x - X) * k, z: Z + (c.z - Z) * k }))); } return f; }
 // bring hand i to a world point (back: cm short of it, for the length of the hand)
 function d2Reach(p, i, w, k = 1, back = 0) { const Ch = d2Ch(p), sh = fr.p(Ch, [(i ? 1 : -1) * DN.shx, p.sho[i], 0]); let g = d2F(p, w); if (back) g = v3.add(g, v3.nrm(v3.sub(sh, g)), back); let h = v3.mix(p.arms[i].h, g, k); const d = v3.sub(h, sh), l = v3.len(d); if (l > DN.arm) h = v3.add(sh, d, DN.arm / l); p.arms[i] = Object.assign({}, p.arms[i], { h }); return p; }
 // hands in the world laid over a finished pose function: H = [[hand, fn(t) world, w(t), back], ...]
@@ -79,7 +84,7 @@ function d2Vee(i) { return dnMemo('d2vee' + i, () => {
         u(4.2, { h: -8, c: [0, 0.08, 0], R: [-38, -28, 18], L: [38, -28, 18], rh: 'claw', lh: 'claw' })];
     const cam = [20, 145, 470], look = [[b(-2), cam, 0.55], [b(0), cam, 0.7], [b(3), cam, 0.8]], [X, Z] = D2_VEE[i];
     const add = (t, U) => { const s = Math.sin(t * 2.7 + i * 2.1); U[9] += 0.04 * s; U[8] += 0.012 * Math.sin(t * 3.3 + i); };
-    return dnAt(dnScore({ ref, steps, up, look, add, w: m.w, H: m.H, heavy: m.heavy, dip: m.dip, lag: m.lag, sway: 0.75, k: m.k, out: 0.32 }), X, Z, 0); }); }
+    return dnAt(d2True(dnScore({ ref, steps, up, look, add, w: m.w, H: m.H, heavy: m.heavy, dip: m.dip, lag: m.lag, sway: 0.75, k: m.k, out: 0.32 }), D2_K[i]), X, Z, 0); }); }
 
 // ============================================================================
 // D2  FEET, 16.364-17.273. A fast crossing step to screen right: before, side, behind, side, stamp. Feet do the talking; the bodies ride quietly on top
@@ -91,15 +96,15 @@ function d2Feet(k) { return dnMemo('d2feet' + k, () => {
     // one pattern lasts two beats and is repeated the other way round before and after, so it never starts from nothing
     for (const n of [-1, 0, 1]) { const D = n ? -1 : 1, T = q => b(n * 2 + q), a = D > 0 ? 0 : 1, c = 1 - a, X = q => D * q;      // a: the foot that crosses
         ref.push([T(-0.12), X(-46), 0, X(0.16), 0.3], [T(0.5), X(-14), 0, X(0.10), 0], [T(1.0), X(14), 0, X(-0.14), 0], [T(1.36), X(36), 0, X(0.0), 0.2], [T(1.7), X(44), 2, 0, 0.8]);
-        steps.push([T(0), a, X(2 * w + 9), 13, X(0.30), { sw: 0.235, h: 8, v: [X(4), 15 * G, 15], pt: 0.75, lp: 0.40, dip: 1.6, off: T(0.66), rise: 0.8 }],       // crosses before
-            [T(0.5), c, X(9), -2, X(0.22), { sw: 0.20, h: 7, v: [0, 9 * G, 0], pt: 0.5, lp: 0.30, dip: 1.4, off: T(1.14), rise: 0.7 }],                               // side
-            [T(1.0), a, X(2 * w + 7), -14, X(-0.10), { sw: 0.15, h: 6, v: [X(-3), 8 * G, -9], pt: 0.9, lp: 0.50, dip: 1.6, off: T(1.42), rise: 0.8, ball: 0.28 }],        // crosses behind
-            [T(1.333), c, X(6), 0, X(0.24), { sw: 0.088, h: 5, v: [0, 6 * G, 0], pt: 0.5, lp: 0.26, dip: 1.4, off: T(1.76), rise: 0.5 }],                                 // side
-            [T(1.667), a, X(-4), 5, X(-0.05), { sw: 0.108, h: 8, v: [0, 15 * G, 6], pt: 0.15, lp: 0.0, dip: 4.5 + m.dip * 0.6, off: T(1.93), rise: 0.3 }]);               // stamp, flat
-        const u = (q, o) => up.push([T(q), d2ManU(i, D > 0 ? o : null) , 0]);
-        for (const [q, o] of [[0, { h: -8, p: [0.22, 0.06, 0.05], c: [-0.30, 0.08, -0.05], R: [-44, -8, 20], L: [48, -14, 6], rh: 'open', lh: 'open' }], [0.5, { h: -5, p: [0.05, 0.03, -0.03], c: [-0.06, 0.02, 0.04], R: [-46, 0, 14], L: [48, -4, 12], rh: 'open', lh: 'open' }], [1.0, { h: -9, p: [-0.24, 0.06, 0.05], c: [0.30, 0.08, -0.05], R: [-48, -10, 4], L: [44, -6, 22], rh: 'open', lh: 'open' }], [1.36, { h: -5, p: [0, 0, 0], c: [0, 0.02, 0], R: [-46, 2, 14], L: [46, 2, 14], rh: 'open', lh: 'open' }], [1.70, { h: -13, p: [0.06, 0.12, 0], c: [-0.10, 0.18, 0.04], n: [0, -0.2, 0], R: [-46, -22, 16], L: [46, -22, 16], rh: 'fist', lh: 'fist' }]]) { const U = d2ManU(i, o); up.push([T(q), D > 0 ? U : dnMirU(U), 0]); } }
-    up.splice(0, up.length, ...up.filter(q => q[1])); ref.sort((p, q) => p[0] - q[0]); up.sort((p, q) => p[0] - q[0]);
-    return dnAt(dnScore({ ref, steps, up, w, H: m.H, heavy: m.heavy * 0.8, dip: 1.5, lag: 0.04, sway: 0.55, k: m.k, out: 0.16 }), (k - 1) * 55, [-8, 6, -14][k], 0); }); }
+        steps.push([T(0), a, X(2 * w + 9), 13, X(0.30), { sw: 0.235, h: 8, v: [X(4), 27 * G, 22], pt: 0.75, lp: 0.40, dip: 1.6, off: T(0.66), rise: 0.8 }],       // crosses before
+            [T(0.5), c, X(9), -2, X(0.22), { sw: 0.20, h: 7, v: [X(4), 17 * G, 3], pt: 0.5, lp: 0.30, dip: 1.4, off: T(1.14), rise: 0.7 }],                               // side
+            [T(1.0), a, X(2 * w + 7), -14, X(-0.10), { sw: 0.15, h: 6, v: [X(-3), 15 * G, -13], pt: 0.9, lp: 0.50, dip: 1.6, off: T(1.42), rise: 0.8, ball: 0.28 }],        // crosses behind
+            [T(1.333), c, X(6), 0, X(0.24), { sw: 0.088, h: 5, v: [0, 9 * G, 2], pt: 0.5, lp: 0.26, dip: 1.4, off: T(1.76), rise: 0.5 }],                                 // side
+            [T(1.667), a, X(-4), 5, X(-0.05), { sw: 0.108, h: 8, v: [0, 24 * G, 10], pt: 0.15, lp: 0.0, dip: 4.5 + m.dip * 0.6, off: T(1.93), rise: 0.3 }]);               // stamp, flat
+        const hip = { R: [-32, -37, 4], L: [32, -37, 4], rp: [-1, 0.1, -0.35], lp: [1, 0.1, -0.35], rh: 'fist', lh: 'fist' };
+        for (const [q, o] of [[0, { h: -8, p: [0.22, 0.06, 0.05], c: [-0.30, 0.08, -0.05] }], [0.5, { h: -5, p: [0.05, 0.03, -0.03], c: [-0.06, 0.02, 0.04] }], [1.0, { h: -9, p: [-0.24, 0.06, 0.05], c: [0.30, 0.08, -0.05] }], [1.36, { h: -5, p: [0, 0, 0], c: [0, 0.02, 0] }], [1.70, { h: -13, p: [0.06, 0.12, 0], c: [-0.10, 0.18, 0.04], n: [0, -0.2, 0] }]]) { const U = dnU(Object.assign({}, hip, o)); up.push([T(q), D > 0 ? U : dnMirU(U), 0]); } }
+    ref.sort((p, q) => p[0] - q[0]); up.sort((p, q) => p[0] - q[0]);
+    return dnAt(d2True(dnScore({ ref, steps, up, w, H: m.H, heavy: m.heavy * 0.8, dip: 1.5, lag: 0.04, sway: 0.55, k: m.k, out: 0.16 }), D2_K[i]), (k - 1) * 55, [-8, 6, -14][k], 0); }); }
 
 // ============================================================================
 // D3  ARM OVER SHOULDER, 17.273-18.182. Gaultier (k 0, left) and Josse (k 1) lean on each other and roar; the outer arms go up, the outer legs kick by turns
@@ -112,9 +117,9 @@ function d2Pair0(k) { return dnMemo('d2pair0' + k, () => {
         up.push([q, dnU({ h: mine ? -8 : -14, d: [S * sw * 5, 0], p: [0, 0.05, 0.03 * sw * S], c: [0.10 * S, 0.10, S * 0.06 * sw], n: [0.16 * S, -0.10, S * 0.13 * sw], s: k ? [7, 2] : [2, 7], R: k ? [-44, 4, -12] : [-44, 12, 18], L: k ? [44, 12, 18] : [44, 4, -12], rp: k ? [-0.4, -0.5, -0.8] : [-0.8, -0.6, 0], lp: k ? [0.8, -0.6, 0] : [0.4, -0.5, -0.8], rh: 'fist', lh: 'fist' }), 0.1],
             [q + BT * 0.5, dnU({ h: mine ? -2 : -7, d: [S * sw * 9, mine ? -4 : 0], p: [0, mine ? -0.16 : 0.02, 0.05 * sw * S], c: [0.05 * S, mine ? -0.14 : -0.02, S * 0.10 * sw], n: [0.05 * S, mine ? -0.26 : -0.12, S * 0.20 * sw], s: k ? [7, 6] : [6, 7], R: k ? [-44, 4, -12] : [-38, 42, 8], L: k ? [38, 42, 8] : [44, 4, -12], rp: k ? [-0.4, -0.5, -0.8] : [-0.8, -0.6, 0], lp: k ? [0.8, -0.6, 0] : [0.4, -0.5, -0.8], rh: k ? 'relax' : 'fist', lh: k ? 'open' : 'relax' }), 0.1]); }
     const add = (t, U) => { const q = t / BT; U[9] += 0.10 * Math.sin(q * Math.PI + k * 1.4); U[11] += 0.05 * Math.sin(q * TAU + k); U[7] += 0.02 * Math.sin(t * 23 + k); };                                        // the laugh shakes them
-    return dnAt(dnScore({ ref, steps, up, add, w: 11, H: m.H, heavy: m.heavy, dip: m.dip, lag: 0.05, sway: 0.8, k: m.k, out: 0.3 }), k ? 29 : -29, k ? -3 : 3, 0); }); }
-function d2Pair(k) { return dnMemo('d2pair' + k, () => { const me = d2Pair0(k), he = d2Pair0(1 - k); // the inner hand lies on the far side of the other's neck, on the shoulder
-    return d2With(me, [[k ? 0 : 1, t => { const p = he(t), C = d2Ch(p); return d2W(p, fr.p(C, [(k ? -1 : 1) * 9.5, 5.2 + (p.sho[k ? 0 : 1] || 0) * 0.7, -1.5])); }, null, 5]], (t, p) => { const i = k ? 0 : 1; p.arms[i] = Object.assign({}, p.arms[i], { pole: fr.d(d2Ch(p), [k ? -0.1 : 0.1, 0.2, -1]), pose: DN_HP.hold, wr: [0.25, 0, 0] }); }); }); }
+    return dnAt(dnScore({ ref, steps, up, add, w: 11, H: m.H, heavy: m.heavy, dip: m.dip, lag: 0.05, sway: 0.8, k: m.k, out: 0.3 }), k ? 29 : -29, k ? 6 : -7, 0); }); }
+function d2Pair(k) { return dnMemo('d2pair' + k, () => { const me = d2Pair0(k), he = d2Pair0(1 - k); // Gaultier, the bigger, stands half a step back: his arm goes behind Josse's neck to the far shoulder; Josse's hand lies on Gaultier's near shoulder
+    return d2With(me, [[k ? 0 : 1, t => { const p = he(t), C = d2Ch(p), M = [1, 4]; return d2Aim(me(t), d2Drawn(p, fr.p(C, k ? [20, 1.5 + (p.sho[1] || 0) * 0.8, 0] : [11, 4.5 + (p.sho[1] || 0) * 0.7, -3]), D2_K[M[1 - k]]), D2_K[M[k]]); }, null, 5]], (t, p) => { const i = k ? 0 : 1; p.arms[i] = Object.assign({}, p.arms[i], { pole: fr.d(d2Ch(p), k ? [-0.5, -0.8, -0.5] : [0.1, 0.2, -1]), pose: DN_HP.hold, wr: [k ? 1.1 : 0.25, 0, 0] }); }); }); }
 
 // ============================================================================
 // D4  THE WHEEL, 18.182-20.0, for the view from straight above. World cm round (0, 0), x right, z toward the viewer's foot of the frame.
@@ -148,7 +153,7 @@ function d2Spin() { return dnMemo('d2spin', () => {
         [b(1.333), dnU({ p: [0.04, 0.08, 0.05], h: -11, d: [4, 0], c: [-0.06, 0.06, 0.08], n: [0.05, -0.16, 0.12], R: [-4, -8, 32], L: [4, -8, 32], rh: 'flat', lh: 'flat' })],
         [b(1.667), dnU({ p: [-0.04, 0.02, -0.05], h: -7, d: [-4, 0], c: [0.06, -0.10, -0.08], n: [-0.05, -0.30, -0.13], R: [-4, -6, 32], L: [4, -6, 32], rh: 'flat', lh: 'flat' })],
         [b(2.1), dnU({ p: [0, -0.02, 0.03], h: -8, d: [2, 0], c: [0, -0.10, 0.05], n: [0, -0.18, 0.06], R: [-44, -6, 18], L: [44, -6, 18], rh: 'open', lh: 'open' })], [b(4), dnU({ h: -5, R: [-30, -36, 14], L: [30, -36, 14] })]];
-    const cl = dnClapTo([sl(12, 10), sl(12, 11)], { y: -7, z: 32, a: 13, w: t => d2Win(t, sl(12, 9.15), sl(12, 11.5), 0.11) }), cam = [0, 152, 400];
+    const cl = dnClapTo([sl(12, 10), sl(12, 11)], { y: -18, z: 32, a: 13, w: t => d2Win(t, sl(12, 9.15), sl(12, 11.5), 0.11) }), cam = [0, 152, 400];
     const add = (t, U) => { cl(t, U); const e = d2Win(t, 21.42, 22.2, 0.15); U[7] += 0.03 * e * Math.sin(t * 33); U[12] += 1.2 * e * Math.sin(t * 33 + 1); U[13] += 1.2 * e * Math.sin(t * 33 + 1.4); };
     return dnScore({ ref, steps, up, add, look: [[b(-2), cam, 0.8], [b(-1), cam, 0.95], [b(0.9), cam, 0.95], [b(1.3), cam, 0.7]], w: 9, H: 92.5, heavy: 0.11, lag: 0.03, sway: 0.8, out: 0.24, counter: 0.4 }); }); }
 
@@ -216,12 +221,12 @@ function d2Page() { return dnMemo('d2page', () => { const Y = 1.12, ref = [[21.6
     A(24.72, { h: -7, d: [4, -6], p: [0, -0.08, 0.06], c: [-0.44, -0.12, 0.20], n: [-0.3, 0.14, -0.10], s: [4, 9], R: [21, -6, 35], L: [47, -13, -9] }, 0.4); A(24.95, { h: -4, p: [0, 0.10, 0.02], c: [-0.30, 0.10, 0.10], s: [4, 8], L: [48, -16, 10] }); A(25.27, { h: -3, L: [48, -18, 15], p: [0, 0.10, 0], c: [-0.36, 0.08, 0.08] }); A(25.63, { h: -3, L: [48, -18, 15], p: [0, 0.10, 0], c: [-0.30, 0.08, 0.08] }); A(26.2, { h: -3, p: [0, 0.10, 0] });
     const at = (dx, y, z) => t => { const r = RF(t); return [r[0] + dx, y, r[1] + z]; }, strawA = t => [10 + 78 * Math.sin(t * 3.4 + 2.2), 128, 60], near1 = at(-14, 128, 80), flame = t => { const r = RF(t); return [r[0] + 34, 176, r[1] - 6]; };
     return dnScore({ ref, steps, up, add: (t, U) => { const e = d2Win(t, 24.44, 24.95, 0.08); U[6] += 0.012 * e * Math.sin(t * 41); U[9] += 0.03 * e * Math.sin(t * 37); U[12] += 0.5 * Math.sin(t * 5); }, look: [[22, strawA, 0.85], [23.85, strawA, 0.85], [24.0, flame, 0.55], [24.14, flame, 0.55], [24.34, near1, 1], [24.86, near1, 1], [25.1, at(60, 130, 60), 0.8], [26, at(60, 130, 60), 0.8]], w, H: 94.5, lag: 0.02, sway: 0.5, out: 0.14, drag: 0.15 }); }); }
-/* W5, 27.273-29.091. k 0..3 from the left, backs to us, torches held out to the edges of the picture; k 2 looks over his shoulder at us (28.0-28.6) */
+/* W5, 27.273-29.091. k 0..3 from the left, backs to us, torches held out to the edges of the picture; k 2 looks over his shoulder at us (28.0-28.4) */
 function d2Hold(k) { return dnMemo('d2hold' + k, () => {
-    const b = q => d2B(60 + q), P = [[-128, 236, Math.PI - 0.16], [-74, 190, Math.PI - 0.05], [76, 196, Math.PI + 0.08], [130, 240, Math.PI + 0.2]][k], left = k < 2, s = left ? 1 : -1, up = [], steps = [], look = [[b(-3), [0, 110, -420], 0.7], [b(1.2), [0, 110, -420], 0.7]];
-    const A = (h, o) => { const arm = left ? { L: [50, 8 + h, 14], lp: [0.5, -0.8, -0.2], R: [-26, -46, 8], rh: 'relax', lh: 'grip' } : { R: [-50, 8 + h, 14], rp: [-0.5, -0.8, -0.2], L: [26, -46, 8], lh: 'relax', rh: 'grip' }; return dnU(Object.assign({ h: -1, c: [0.05 * s, 0, -0.06 * s], s: left ? [0, 6] : [6, 0] }, arm, o || {})); };
+    const b = q => d2B(60 + q), P = [[-150, 236, Math.PI - 0.16], [-76, 190, Math.PI - 0.05], [78, 196, Math.PI + 0.08], [152, 240, Math.PI + 0.2]][k], left = k < 2, s = left ? 1 : -1, up = [], steps = [], look = [[b(-3), [0, 110, -420], 0.7], [b(1.2), [0, 110, -420], 0.7]];
+    const A = (h, o) => { const arm = left ? { L: [57, 4 + h, 8], lp: [0.4, -0.9, -0.1], R: [-26, -46, 8], rh: 'relax', lh: 'grip' } : { R: [-57, 4 + h, 8], rp: [-0.4, -0.9, -0.1], L: [26, -46, 8], lh: 'relax', rh: 'grip' }; return dnU(Object.assign({ h: -1, c: [0.05 * s, 0, -0.06 * s], s: left ? [0, 6] : [6, 0] }, arm, o || {})); };
     for (let q = -3; q < 7; q += 1.5) { const w = (Math.round((q + 3) / 1.5) % 2 ? 1 : -1); up.push([b(q) + 0.09 * k, A(2 * w + (k % 2 ? 5 : 0), { d: [4.5 * w, 0], p: [0, 0, 0.045 * w], c: [0.05 * s + 0.05 * w, 0.02, -0.07 * w - 0.05 * s] }), 0.4]); }
-    if (k === 2) look.push([b(1.5), [40, 150, 460], 0.95], [b(2.9), [40, 150, 460], 0.95], [b(3.4), [0, 110, -420], 0.7]); else if (k === 1) look.push([b(2.2), [-190, 130, 100], 0.8], [b(3.2), [0, 110, -420], 0.7]);
+    if (k === 2) { const o = { d: [-3, 0], p: [0.18, 0, -0.04], c: [0.46, 0.02, 0.06], n: [1.28, 0.02, 0], R: [-49, 5, -20], rp: [-0.3, -0.9, -0.3] }; up.splice(up.findIndex(q => q[0] > b(1.4)), 1, [b(1.62), A(3, o), 0.5], [b(2.45), A(2, o), 0.5]); look.length = 0; look.push([b(-3), [0, 110, -420], 0.7], [b(1.0), [0, 110, -420], 0.7], [b(1.55), 0], [b(2.5), 0], [b(3.2), [0, 110, -420], 0.7]); } else if (k === 1) look.push([b(2.2), [-190, 130, 100], 0.8], [b(3.2), [0, 110, -420], 0.7]);
     if (k === 0) steps.push([b(1.5), 0, -5, 0, 0, { sw: 0.26, h: 5 }]); if (k === 3) steps.push([b(2.4), 1, 5, -3, 0, { sw: 0.26, h: 5 }]);
     return dnScore({ ref: [[b(-4), P[0], P[1], P[2]], [b(9), P[0], P[1], P[2]]], steps, up, look, add: dnLife(41 + k, 0.8), w: 10.5, H: 92.5, lag: 0.05, sway: 0.3, out: 0.2, drag: 0.2 }); }); }
 
@@ -230,7 +235,7 @@ function d2Hold(k) { return dnMemo('d2hold' + k, () => {
 // ============================================================================
 function d2Noble() { return dnMemo('d2noble', () => { const step = 66, t0 = d2B(60), n = 14, dt = BT, v = step / dt, z = t => -1440 + v * (t - d2B(64)), ref = [], up = [];
     for (let i = -1; i <= n + 1; i++) { const t = t0 + i * dt, s = i % 2 ? 1 : -1; ref.push([t, 4 * Math.sin(i * 0.7), z(t), 0.02 * s, 0]); up.push([t + 0.02, dnU({ h: 0, p: [-0.06 * s, 0, 0.02 * s], c: [0.12, -0.06, 0.03], n: [0.0, -0.03, 0], s: [9, 0], R: [-25, 40 + 1.2 * s, 25], L: [27, -44, 8 + 13 * s], rp: [-0.9, -0.4, 0.1], lp: [0.7, -0.1, -0.7], rh: 'grip', lh: 'relax' }), 0]); }
-    return dnScore({ ref, steps: dnWalk(t0, n, dt, 0, { step, sw: 0.62, h: 6, lp: -0.32, dip: 1.6 }), up, add: dnLife(77, 0.25), w: 6.5, H: 92.5, k: 1.04, lag: 0.03, sway: 0.42, out: 0.16, drag: 0.3 }); }); }
+    return d2True(dnScore({ ref, steps: dnWalk(t0, n, dt, 0, { step, sw: 0.62, h: 6, lp: -0.32, dip: 1.6 }), up, add: dnLife(77, 0.25), w: 6.5, H: 92.5, k: 1.04, lag: 0.03, sway: 0.42, out: 0.16, drag: 0.3 }), 1, 0, -1440); }); }
 
 // ============================================================================
 // F1  HE NOTICES, 36.364-38.636, Perrin on his spot. One beat of dance; the step fails; he looks at his left shoulder (screen right);
@@ -282,13 +287,13 @@ function d2Panic(i) { return dnMemo('d2panic' + i, () => {
     if (i === 1) {   // beats out the straw on his chest, staggering round
         const T = [39.05, 39.27, 39.44, 39.66, 39.80, 40.01, 40.15, 40.37, 40.58, 40.71, 40.93, 41.12, 41.3]; T.forEach((t, j) => steps.push([t, j % 2, j % 2 ? 6 : -6, 4 + 6 * (r() - 0.5), 0, { sw: 0.13, h: 8, v: [0, 6, 0], lp: 0.05, dip: 4.5 }]));
         const B = [39.20, 39.36, 39.55, 39.68, 39.85, 39.96, 40.14, 40.30, 40.41, 40.60, 40.72, 40.90, 41.05, 41.2]; B.forEach((t, j) => { const R0 = j % 2 === 0, a = [R0 ? 2 : 34, R0 ? -16 : 8, R0 ? 17 : 22], b = [R0 ? -34 : -2, R0 ? 8 : -16, R0 ? 22 : 17]; up.push([t, dnU({ h: -14 - 3 * r(), d: [(R0 ? 3 : -3), 0], p: [0, 0.10, 0], c: [(R0 ? 0.26 : -0.26), 0.30 - 0.36 * smooth((t - 39.9) / 0.5) * (j % 3 ? 0.4 : 1), (R0 ? 0.10 : -0.10)], n: [(R0 ? 0.12 : -0.12), 0.24 - 0.5 * (j % 4 === 3 ? 1 : 0), 0], R: R0 ? a.map((q, n) => n ? q : -2) : [-36, 12, 22], L: R0 ? [36, 12, 22] : [2, -16, 17], rp: [-1, -0.1, 0], lp: [1, -0.1, 0], rh: 'open', lh: 'open', s: [4, 4] })]); });
-        return dnScore({ ref: [[38.6, X, Z, Y], [39.5, X, Z, Y - 0.1], [39.9, X + 6, Z + 5, Y - 1.5], [40.3, X - 3, Z + 3, Y - 3.5], [40.75, X + 4, Z - 4, Y - 5.7], [41.4, X, Z, Y - 6.8]], steps, up, add: shake(2, 0.8), w: 14, H: 91.5, heavy: 0.15, lag: 0.02, sway: 0.75, k: 1.06, out: 0.3 });
+        return d2True(dnScore({ ref: [[38.6, X, Z, Y], [39.5, X, Z, Y - 0.1], [39.9, X + 6, Z + 5, Y - 1.5], [40.3, X - 3, Z + 3, Y - 3.5], [40.75, X + 4, Z - 4, Y - 5.7], [41.4, X, Z, Y - 6.8]], steps, up, add: shake(2, 0.8), w: 14, H: 91.5, heavy: 0.15, lag: 0.02, sway: 0.75, k: 1.06, out: 0.3 }), D2_K[i], X, Z);
     }
     if (i === 3) {   // runs, and stays where he is: the chain holds him by the belt, everything else goes forward
         const T = [38.95, 39.14, 39.31, 39.50, 39.665, 39.83, 40.03, 40.19, 40.35, 40.55, 40.70, 40.87, 41.05, 41.22, 41.4]; T.forEach((t, j) => steps.push([t, j % 2, 0, -5 + 5 * r(), 0, { sw: 0.21, h: 9, v: [0, 24, 14], vk: 1.1, pt: 0.7, lp: 0.34, dip: 2.6, rise: 0.95 }]));
         T.forEach((t, j) => { const s = j % 2 ? 1 : -1, e = 1 - 0.5 * r(); up.push([t + 0.03, dnU({ h: -9, d: [2 * s, -4], p: [0.10 * s, 0.16, 0.04 * s], c: [-0.18 * s, 0.34, -0.05 * s], n: [0.06 * s, -0.42, 0.10 * s], R: [-46, 4 + 18 * (s > 0 ? e : -0.4), 24], L: [46, 4 + 18 * (s < 0 ? e : -0.4), 24], rp: [-0.7, -0.7, 0], lp: [0.7, -0.7, 0], rh: 'open', lh: 'open', s: [6, 6] })]); });
         const tug = [39.75, 40.28, 40.79], add = (t, U) => { shake(3)(t, U); for (const q of tug) { const e = dnEnv(t, q, 0.05, 0.13); U[5] -= 8 * e; U[7] += 0.22 * e; U[10] += 0.16 * e; U[16] += 6 * e; U[19] += 6 * e; } };
-        return dnScore({ ref: [[38.6, X, Z, Y], [39.74, X - 2, Z + 8, Y], [39.9, X + 2, Z - 2, Y + 0.1], [40.27, X - 1, Z + 7, Y - 0.1], [40.42, X + 3, Z - 3, Y], [40.78, X, Z + 6, Y - 0.12], [40.95, X + 3, Z - 4, Y], [41.6, X, Z, Y]], steps, up, add, w: 8.5, H: 92, heavy: 0.12, lag: 0.03, sway: 0.5, k: 0.96, out: 0.12, fly: 1.4 });
+        return d2True(dnScore({ ref: [[38.6, X, Z, Y], [39.74, X - 2, Z + 8, Y], [39.9, X + 2, Z - 2, Y + 0.1], [40.27, X - 1, Z + 7, Y - 0.1], [40.42, X + 3, Z - 3, Y], [40.78, X, Z + 6, Y - 0.12], [40.95, X + 3, Z - 4, Y], [41.6, X, Z, Y]], steps, up, add, w: 8.5, H: 92, heavy: 0.12, lag: 0.03, sway: 0.5, k: 0.96, out: 0.12, fly: 1.4 }), D2_K[i], X, Z);
     }
     if (i === 4) {   // low as a dray horse, one long hard step after another, hands clawing for a hold
         const x = t => 46 * clamp((t - 39.35) / 1.75) ** 1.15, T = [39.10, 39.42, 39.70, 40.02, 40.27, 40.60, 40.86, 41.16, 41.4]; T.forEach((t, j) => steps.push([t, j % 2, j % 2 ? 3 : -3, 16, 0, { sw: 0.19, h: 7, v: [0, 9, 4], lp: 0.20, dip: 4, rise: 0.95 }]));
@@ -297,15 +302,15 @@ function d2Panic(i) { return dnMemo('d2panic' + i, () => {
         return dnScore({ ref, steps, up, add: shake(4, 0.7), w: 11, H: 92.5, heavy: 0.1, lag: 0.03, sway: 0.6, out: 0.2 });
     }
     // Anselme: the knees go; he folds up and covers his head
-    const F = (x, y, z, a, q) => { const [dx, dz] = dnRot(x, z, Y); return [X + dx, y, Z + dz, Y + a, q]; }, stR = F(-11, 0, -2, -0.2, 0), stL = F(11, 0, 4, 0.2, 0), bkR = F(-13, 7, -40, -0.12, 0.6), bkL = F(12, 7, -38, 0.12, 0.6), cover = { rh: 'relax', lh: 'relax', rp: [-0.9, 0.1, 0.8], lp: [0.9, 0.1, 0.8] };
+    const F = (x, y, z, a, q) => { const [dx, dz] = dnRot(x, z, Y); return [X + dx, y, Z + dz, Y + a, q]; }, stR = F(-11, 0, -2, -0.2, 0), stL = F(11, 0, 4, 0.2, 0), bkR = F(-13, 7, -40, -0.12, 0.6), bkL = F(12, 7, -38, 0.12, 0.6), cover = { rh: 'hold', lh: 'hold', rw: [0.8, 0, 0], lw: [0.8, 0, 0], rp: [-0.9, 0.1, 0.8], lp: [0.9, 0.1, 0.8] };
     return d2Keyed([
         [38.9, { x: X, z: Z, yaw: Y, pel: [0, 87, 0], c: [0.1, 0.05, 0], n: [0.2, 0, 0], fR: stR, fL: stL, R: [-46, 0, 18], L: [46, 4, 16], rh: 'claw', lh: 'claw', rp: [-0.6, -0.7, -0.3], lp: [0.6, -0.7, -0.3], s: [5, 5] }],
         [39.42, { pel: [3, 84, -2], c: [-0.16, -0.16, 0.10], n: [-0.10, -0.32, 0.12], R: [-44, 14, 16], L: [47, 10, 12] }],
         [39.62, { pel: [-2, 78, 0], pelR: [0, 0.05, 0], c: [0.12, 0.20, -0.06], n: [0, 0.10, -0.05], R: [-28, 22, 18], L: [28, 22, 18], ...cover }],
         [39.80, { pel: [-3, 62, 6], pelR: [0, 0.10, -0.05], c: [0.05, 0.34, -0.05], n: [0, 0.30, 0], R: [-14, 32, 8], L: [16, 32, 8], fR: F(-12, 4, -16, -0.15, 0.35), ld: [0, 1] }],
         [39.94, { pel: [-2, 51, 1], pelR: [0, 0.06, -0.04], c: [0, 0.30, 0.03], n: [0, 0.32, 0.05], fR: bkR, fL: F(11, 0, 4, 0.2, 0.1) }],                                             // the right knee is down
-        [40.12, { pel: [2, 50, -2], pelR: [0, 0.12, 0.04], c: [0, 0.40, 0], n: [0, 0.30, 0], fL: bkL, ld: [0, 0], R: [-5, 35, 0], L: [7, 36, 2] }],                                         // and the left
-        [40.36, { pel: [0, 40, -14], pelR: [0, 0.26, 0], c: [0.04, 0.58, 0.04], n: [0, 0.36, 0.04], R: [-4, 35, -1], L: [6, 36, 1], s: [8, 8] }],
+        [40.12, { pel: [2, 50, -2], pelR: [0, 0.12, 0.04], c: [0, 0.40, 0], n: [0, 0.30, 0], fL: bkL, ld: [0, 0], R: [-9, 30, 0], L: [11, 32, 2] }],                                         // and the left
+        [40.36, { pel: [0, 40, -14], pelR: [0, 0.26, 0], c: [0.04, 0.58, 0.04], n: [0, 0.36, 0.04], R: [-8, 30, -1], L: [10, 32, 1], s: [8, 8] }],
         [40.62, { pel: [0, 36, -18], pelR: [0, 0.32, 0], c: [-0.05, 0.68, -0.05], n: [0.05, 0.40, -0.05] }],
         [40.9, { pel: [0, 37, -17], c: [0.04, 0.60, 0.06], n: [-0.04, 0.34, 0.05] }], [41.5, { pel: [0, 36, -18], c: [0, 0.68, 0], n: [0, 0.4, 0] }]],
         { k: 1.03, add: (t, V) => { const I = D2_IX, e = smooth((t - 39.9) / 0.3); V[I.c + 2] += 0.02 * Math.sin(t * 25); V[I.c + 1] += 0.02 * e * Math.sin(t * 17); V[I.n] += 0.05 * Math.sin(t * 29); V[I.s] += 0.8 * e * Math.sin(t * 17 + 1); V[I.s + 1] += 0.8 * e * Math.sin(t * 17 + 1.4); } }); }); }
@@ -318,7 +323,8 @@ function d2Panic(i) { return dnMemo('d2panic' + i, () => {
 // ============================================================================
 const D2_TUG = { L: 150, taut: 41.364, down: { 1: 41.80, 4: 41.84 }, knee: 41.86 };
 const D2T_S0 = D2_TUG.L + 28.2, D2T_YW = 1.30;                                                   // pelvis of a runner at the taut moment, cm from Perrin
-function d2TugRun(i) { return dnMemo('d2tugrun' + i, () => { const G = i === 1, D = G ? -1 : 1, yw = D * D2T_YW, hy = -0.42 * D, T = D2_TUG.taut, go = 40.87, a = 2 * 84 / (T - go) ** 2, s = t => D2T_S0 - 84 + (t < go ? 0 : t < T ? 0.5 * a * (t - go) ** 2 : 84 + a * (T - go) * (t - T)), ref = [], up = [], lead = G ? 1 : 0, tr = 1 - lead, dt = G ? 0.012 : 0;
+function d2TugS(i) { return dnMemo('d2tugs' + i, () => { let S = D2T_S0; for (let n = 0; n < 5; n++) { const T = D2_TUG.taut; S += D2_TUG.L - v3.dist(d2Belt(d2TugRun(i, S)(T), Math.PI, 15.5, D2_K[i]), d2Belt(d2Tug0()(T), (i === 1 ? -1 : 1) * Math.PI / 2)); } return S; }); }          // where he is when the chain is straight
+function d2TugRun(i, S0 = d2TugS(i)) { return dnMemo('d2tugrun' + i + '_' + S0.toFixed(4), () => { const G = i === 1, D = G ? -1 : 1, yw = D * D2T_YW, hy = -0.42 * D, T = D2_TUG.taut, go = 40.87, a = 2 * 84 / (T - go) ** 2, s = t => S0 - 84 + (t < go ? 0 : t < T ? 0.5 * a * (t - go) ** 2 : 84 + a * (T - go) * (t - T)), ref = [], up = [], lead = G ? 1 : 0, tr = 1 - lead, dt = G ? 0.012 : 0;
     for (let t = 39.8; t < 42.2; t += 0.045) ref.push([t, D * s(t), G ? -4 : 6, yw, 0]);
     const steps = [[40.40, lead, 0, 14, 0, { sw: 0.2, h: 5 }], [40.62, tr, 0, -22, 0, { sw: 0.2, h: 5, off: 40.93 }],
         [41.045 + dt, tr, 0, 28, 0, { sw: 0.115, h: 9, v: [0, 10, 4], lp: 0.25, pt: 0.6, dip: 3, rise: 1.0, off: 41.215 + dt }], [41.20 + dt, lead, 0, 30, 0, { sw: 0.18, h: 10, v: [0, 20, 4], lp: 0.25, pt: 0.8, dip: 3, rise: 1.0, off: T + 0.01 }], [41.352 + dt, tr, 0, 33, 0, { sw: 0.125, h: 10, v: [0, 18, 4], lp: 0.2, pt: 0.8, dip: 2, rise: 1.0, off: T + 0.05 }], [41.52, lead, 0, 36, 0, { sw: 0.14, h: 10, v: [0, 20, 6], lp: 0.2, pt: 0.6 }], [41.9, tr, 0, 30, 0, { sw: 0.2 }]];
@@ -330,7 +336,7 @@ function d2TugRun(i) { return dnMemo('d2tugrun' + i, () => { const G = i === 1, 
     u(41.20 + dt, { h: -7, p: [-0.10 * sg, 0.28, 0], c: [0.2 * sg, 0.28, 0], n: [hy - 0.2 * sg, -0.42, 0], ...arm(-sg, 1), rh: 'fist', lh: 'fist', s: [3, 3] });
     u(41.352 + dt, { h: -4, p: [0.10 * sg, 0.24, 0], c: [-0.2 * sg, 0.22, 0], n: [hy + 0.2 * sg, -0.38, 0], ...arm(sg, 1), rh: 'fist', lh: 'open', s: [4, 4] });
     u(41.55, { h: -3, p: [0, 0.22, 0], c: [0, 0.2, 0], n: [hy, -0.35, 0], ...arm(-sg, 1), rh: 'open', lh: 'open', s: [4, 4] });
-    return dnScore({ ref, steps, up, w: 7, H: G ? 91 : 92.5, heavy: 0.1, lag: 0.01, sway: 0.35, out: 0.10, counter: 0.6, k: 1, stance: null }); }); }
+    return d2True(dnScore({ ref, steps, up, w: 7, H: G ? 91 : 92.5, heavy: 0.1, lag: 0.01, sway: 0.35, out: 0.10, counter: 0.6, k: 1, stance: null }), D2_K[i], D * S0, G ? -4 : 6); }); }
 function d2Tug0() { return dnMemo('d2tug0', () => { const T = D2_TUG.taut, R0 = [-14, 0, -2, -0.35, 0], L0 = [14, 0, 4, 0.35, 0], R1 = [-46, 0, 2, -0.6, 0], L1 = [40, 0, 16, 0.9, 0], Rk = [-40, 7, -22, 0.75, 0.6];
     return d2Keyed([
         [40.2, { pel: [0, 86, 0], c: [-0.2, 0.05, 0], n: [-0.6, 0, 0], fR: R0, fL: L0, R: [-42, -14, 20], L: [40, -18, 22], rh: 'open', lh: 'claw', rp: [-0.6, -0.5, -0.5], lp: [0.6, -0.5, -0.5], s: [4, 4] }],
@@ -347,7 +353,7 @@ function d2Tug0() { return dnMemo('d2tug0', () => { const T = D2_TUG.taut, R0 = 
         [T + 0.86, { x: 6, pel: [0, 48.5, 0], pelR: [0, 0.30, -0.04], c: [-0.10, 0.52, 0.0], n: [-0.55, -0.34, -0.04], R: [-18, -48, 20], L: [22, -30, 34] }, 0.4],
         [T + 1.5, { pel: [0, 49, 0], c: [-0.06, 0.55, 0.02], n: [-0.45, -0.36, 0.04] }]],
         { lag: 0.012, add: (t, V) => { const I = D2_IX, k = 1 + 0.4 * dnEnv(t, T + 0.08, 0.05, 0.3); V[I.n] += 0.05 * k * Math.sin(t * 27); V[I.n + 2] += 0.03 * Math.sin(t * 31); V[I.c] += 0.02 * k * Math.sin(t * 23); } }); }); }
-function d2Tug(i) { if (i === 0) return d2Tug0(); return dnMemo('d2tug' + i, () => { const G = i === 1, D = G ? -1 : 1, yw = D * D2T_YW, T = D2_TUG.taut, L = D2_TUG.L, run = d2TugRun(i), S0 = D2T_S0, z0 = G ? -4 : 6, W3 = (x, y, f, a, q) => { const [X, Z] = dnRot(x, f, yw); return [D * S0 + X, y, z0 + Z, yw + a, q]; }, at = f => ({ x: D * (S0 + f), z: z0 }), kA = d2Key(run(T - 0.045)), kB = d2Key(run(T));
+function d2Tug(i) { if (i === 0) return d2Tug0(); return dnMemo('d2tug' + i, () => { const G = i === 1, D = G ? -1 : 1, yw = D * D2T_YW, T = D2_TUG.taut, L = D2_TUG.L, run = d2TugRun(i), S0 = d2TugS(i), z0 = G ? -4 : 6, W3 = (x, y, f, a, q) => { const [X, Z] = dnRot(x, f, yw); return [D * S0 + X, y, z0 + Z, yw + a, q]; }, at = f => ({ x: D * (S0 + f), z: z0 }), kA = d2Key(run(T - 0.045)), kB = d2Key(run(T));
     const Kf = G ? [   // Gaultier: folds in two, flies, comes down flat on his back
         [T + 0.055, { ...at(24), pel: [0, 91, 0], pelR: [0, 0.06, 0], c: [0.05, 0.86, 0], n: [0.25, 0.50, 0], fR: W3(-8, 20, 30, 0, 0.45), fL: W3(8, 30, 40, 0, 0.35), ld: [0, 0], R: [-20, -4, 48], L: [20, 0, 48], rp: [-0.8, -0.4, 0], lp: [0.8, -0.4, 0], rh: 'open', lh: 'open', s: [6, 6] }],
         [T + 0.135, { ...at(26), pel: [0, 86, 0], pelR: [0, -0.46, 0], c: [0.05, 0.76, 0], n: [0.35, 0.30, 0], fR: W3(-9, 58, 58, 0, 0.35), fL: W3(9, 70, 62, 0, 0.25), R: [-22, 14, 46], L: [24, 18, 44] }],
@@ -370,13 +376,13 @@ function d2Tug(i) { if (i === 0) return d2Tug0(); return dnMemo('d2tug' + i, () 
         [T + 0.74, { fR: W3(-31, 0, 37, -0.5, 0), fL: W3(-15, 0, 16, -0.4, 0) }, 0.4],
         [T + 0.95, { ...at(-50), pel: [0, 17, 0], pelR: [0, -0.70, -0.90], c: [0.1, 0.30, 0.56], n: [0.2, -0.10, 0.20], R: [-42, -28, 16], L: [20, -18, 38], lh: 'claw' }, 0.4],
         [T + 1.6, { c: [0.05, 0.36, 0.50], n: [0.0, 0.0, 0.14], L: [24, -22, 36] }]];
-    const an = (p, side) => side ? d2Belt(p, Math.PI, 15.5) : null, fall = d2Keyed([[T - 0.045, kA], [T, kB, 0], ...Kf], { lag: 0, k: 1, add: (t, V) => { const e = dnEnv(t, T + 0.44, 0.02, 0.2), q = smooth((t - T - 0.6) / 0.2), I = D2_IX; V[I.n + 1] += 0.05 * e * Math.sin(t * 60); V[I.n] += 0.05 * q * Math.sin(t * 22 + i); V[I.c + 1] += 0.03 * q * Math.sin(t * 14 + i); } });
+    const fall = d2Keyed([[T - 0.045, kA], [T, kB, 0], ...Kf], { lag: 0, k: 1, add: (t, V) => { const e = dnEnv(t, T + 0.44, 0.02, 0.2), q = smooth((t - T - 0.6) / 0.2), I = D2_IX; V[I.n + 1] += 0.05 * e * Math.sin(t * 60); V[I.n] += 0.05 * q * Math.sin(t * 22 + i); V[I.c + 1] += 0.03 * q * Math.sin(t * 14 + i); } });
     const raw = t => t < T ? run(t) : fall(t), mem = new Map();
     // iron does not stretch: the man is pulled back by exactly what is missing
-    return t => { let p = mem.get(t); if (p) return p; const q = raw(t); p = q; if (t > T - 0.1) { const P0 = d2Tug0()(t), B = d2Belt(P0, G ? -Math.PI / 2 : Math.PI / 2); for (let n = 0; n < 4; n++) { const A = d2Belt(p, d2TugRing(i, t)), e = v3.dist(A, B); if (e <= L) break; const h = Math.hypot(A[0] - B[0], A[2] - B[2]), hy = A[1] - B[1], w = Math.sqrt(Math.max(1, L * L - hy * hy)) - 0.02, m = (h - w) / h; p = Object.assign({}, p, { x: p.x - (A[0] - B[0]) * m, z: p.z - (A[2] - B[2]) * m }); } } if (mem.size > 60) mem.clear(); mem.set(t, p); return p; }; }); }
+    return t => { let p = mem.get(t); if (p) return p; const q = raw(t); p = q; if (t > T - 0.1) { const P0 = d2Tug0()(t), B = d2Belt(P0, G ? -Math.PI / 2 : Math.PI / 2); for (let n = 0; n < 4; n++) { const A = d2Belt(p, d2TugRing(i, t), 15.5, D2_K[i]), e = v3.dist(A, B); if (e <= L) break; const h = Math.hypot(A[0] - B[0], A[2] - B[2]), hy = A[1] - B[1], w = Math.sqrt(Math.max(1, L * L - hy * hy)) - 0.02, m = (h - w) / h; p = Object.assign({}, p, { x: p.x - (A[0] - B[0]) * m, z: p.z - (A[2] - B[2]) * m }); } } if (mem.size > 60) mem.clear(); mem.set(t, p); return p; }; }); }
 // where round the waist the ring sits: at the small of the back while he runs; it stays on the side of the chain when he is spun
 function d2TugRing(i, t) { return i === 1 ? Math.PI : i === 4 ? Math.PI + 0.9 * smooth((t - D2_TUG.taut - 0.05) / 0.3) : 0; }
-function d2TugChain(t) { const p1 = d2Tug(1)(t), p0 = d2Tug(0)(t), p4 = d2Tug(4)(t); return [[d2Belt(p1, d2TugRing(1, t)), d2Belt(p0, -Math.PI / 2)], [d2Belt(p0, Math.PI / 2), d2Belt(p4, d2TugRing(4, t))]]; }
+function d2TugChain(t) { const p1 = d2Tug(1)(t), p0 = d2Tug(0)(t), p4 = d2Tug(4)(t); return [[d2Belt(p1, d2TugRing(1, t), 15.5, D2_K[1]), d2Belt(p0, -Math.PI / 2)], [d2Belt(p0, Math.PI / 2), d2Belt(p4, d2TugRing(4, t), 15.5, D2_K[4])]]; }
 
 // ============================================================================
 // F6  THE MUSIC DIES, 43.0-43.75: the vielle player. The bow stops in the middle of a stroke (43.16), the arm sinks, the fingers open (43.42), he backs away.
@@ -403,8 +409,8 @@ function d2Break() { return dnMemo('d2break', () => { const B = D2_BREAK.t, R = 
     H.forEach((t, j) => { const s = j % 2 ? 1 : -1, w = 0.7 + 0.15 * j; K.push([t - 0.07, { pel: [2 * s, 82, 2], pelR: [0.06 * s, 0.14, 0], c: [0.10 * s, 0.30, 0.04 * s], n: [0.05 * s, -0.05, 0.05 * s], R: [-7, -17, 32], L: [8, -23, 35], s: [3, 3] }], [t + 0.055, { pel: [-3 * s, 75 - 2 * j, -9 - 2 * j], pelR: [-0.10 * s, -0.05 * w, 0.03 * s], c: [-0.22 * s * w, -0.06 * w, -0.08 * s], n: [-0.10 * s, -0.12 * j, -0.12 * s], R: [-14 - 2 * j, -9, 21], L: [13 + 2 * j, -13, 25], s: [8, 8] }, 0.3]); });
     K.push([B - 0.035, { pel: [-1, 69, -16], pelR: [0.05, -0.12, 0], c: [0.12, -0.10, 0.04], n: [0, -0.20, 0.10], R: [-19, -7, 19], L: [18, -9, 24], s: [10, 10] }, 0.5],                              // everything he has
         [B + 0.05, { pel: [-3, 72, -30], pelR: [-0.10, -0.22, 0.05], c: [-0.26, -0.30, 0.10], n: [0.2, 0.05, 0.05], R: [-42, 4, 8], L: [40, 14, 6], rp: [-0.8, -0.5, -0.3], lp: [0.8, -0.5, -0.3], s: [6, 6], fL: [19, 7, -26, 0.4, 0.3], ld: [1, 0] }, 0.1],                       // and nothing holds him any more
-        [B + 0.11, { fL: [20, 0, -46, 0.4, 0.2], pel: [0, 74, -36], ld: [1, 1], c: [-0.15, -0.14, 0.04], n: [0.1, 0.0, 0], R: [-46, 0, 14], L: [44, 8, 14] }, 0.2],
-        [B + 0.20, { pel: [2, 76, -28], pelR: [0, 0.10, 0], c: [0.05, 0.22, 0], n: [0, -0.10, 0], R: [-34, -20, 26], L: [34, -12, 26], rh: 'fist', fL: [20, 0, -46, 0.4, 0] }], [B + 0.30, { pel: [0, 80, -10], pelR: [0, 0.24, 0], c: [-0.2, 0.34, 0], n: [0.1, -0.30, 0], R: [-28, -30, -10], L: [16, -12, 34], fL: [20, 4, -46, 0.3, 0.5] }], [B + 0.9, { pel: [0, 82, -4] }]);
+        [B + 0.11, { fL: [20, 2.5, -46, 0.4, 0.2], pel: [0, 74, -36], ld: [1, 1], c: [-0.15, -0.14, 0.04], n: [0.1, 0.0, 0], R: [-46, 0, 14], L: [44, 8, 14] }, 0.2],
+        [B + 0.20, { pel: [2, 76, -28], pelR: [0, 0.10, 0], c: [0.05, 0.22, 0], n: [0, -0.10, 0], R: [-34, -20, 26], L: [34, -12, 26], rh: 'fist', fL: [20, 0, -46, 0.4, 0] }], [B + 0.30, { pel: [0, 80, -10], pelR: [0, 0.24, 0], c: [-0.2, 0.34, 0], n: [0.1, -0.30, 0], R: [-28, -30, -10], L: [16, -12, 34], fL: [20, 6, -46, 0.4, 0.5] }], [B + 0.9, { pel: [0, 82, -4] }]);
     return d2Keyed(K, { lag: 0.01, add: (t, V) => { const I = D2_IX, e = 0.35 + 0.65 * Math.max(...H.map(h => d2Win(t, h - 0.02, h + 0.11, 0.05)), d2Win(t, B - 0.16, B, 0.08)); if (t < B) { V[I.c + 2] += 0.02 * e * Math.sin(t * 47); V[I.n] += 0.03 * e * Math.sin(t * 53); for (const q of ['R', 'L']) { V[I[q]] += 0.7 * e * Math.sin(t * 61); V[I[q] + 1] += 0.6 * e * Math.sin(t * 67); } } } }); }); }
 
 // ============================================================================
@@ -427,12 +433,12 @@ function d2Plunge() { return dnMemo('d2plunge', () => { const run = d2PlungeRun(
     // his left foot is on the far side (z < 0). dx: from the pelvis
     const at = (u, dx1, y1, dx2, y2, o) => { const t = k(u), x = X(t); return [t, Object.assign({ x, z: 0, yaw: yw, pel: [0, Y(t), 0], fR: F(x + dx1, y1, 9, 0, o.q ?? 0.3), fL: F(x + dx2, y2, -7, 0, o.q2 ?? 0.3), ld: [0, 0] }, o.u)]; };
     const keys = [[T - 0.04, d2Key(run(T - 0.04))], [T, d2Key(run(T))],
-        at(0.20, -52, 32, 36, 78, { q: 0.62, q2: 0.1, u: { pelR: [0, 0.08, 0], c: [0.05, 0.16, 0], n: [-0.48, -0.24, 0], R: [-30, 24, 36], L: [32, 28, 34], rp: [-0.8, -0.5, 0], lp: [0.8, -0.5, 0], rh: 'open', lh: 'open', s: [7, 7] } }),              // the left knee goes over first
-        at(0.42, -36, 70, 46, 96, { q: 0.62, q2: 0.1, u: { pelR: [0, -0.02, 0], c: [0, 0.34, 0], n: [-0.50, -0.14, 0], R: [-36, 34, 22], L: [38, 38, 20] } }),
-        at(0.55, -13, 79, 44, 98, { q: 0.62, q2: 0.15, u: { pelR: [0, -0.10, 0], c: [0, 0.48, 0], n: [-0.52, -0.08, 0] } }),
-        at(0.66, 13, 88, 42, 98, { q: 0.5, q2: 0.2, u: { pelR: [0, -0.18, 0], c: [0, 0.60, 0], n: [-0.55, 0.0, 0], R: [-40, 38, 8], L: [42, 42, 6] } }),                                                                        // both feet are past the rim: a ball
-        at(0.84, 32, 94, 42, 92, { q: 0.4, q2: 0.3, u: { pelR: [0, -0.34, 0], c: [0, 0.62, 0], n: [-0.55, 0.05, 0], R: [-38, 42, 6], L: [40, 44, 4] } }),
-        at(1.0, 38, 82, 44, 78, { q: 0.4, q2: 0.3, u: { pelR: [0, -0.46, 0], c: [0, 0.56, 0], n: [-0.55, 0.05, 0], R: [-36, 44, 6], L: [38, 45, 4] } }),
+        at(0.20, -52, 32, 36, 78, { q: 0.62, q2: 0.1, u: { pelR: [0, 0.08, 0], c: [0.05, 0.16, 0], n: [-0.48, -0.24, 0], R: [-46, 4, -10], L: [32, 28, 34], rp: [-0.5, -0.6, -0.6], lp: [0.8, -0.5, 0], rh: 'open', lh: 'open', s: [7, 7] } }),              // the left knee goes over first
+        at(0.42, -36, 70, 46, 96, { q: 0.62, q2: 0.1, u: { pelR: [0, -0.02, 0], c: [0, 0.34, 0], n: [-0.50, -0.14, 0], R: [-44, 20, -24], L: [38, 38, 20] } }),
+        at(0.55, -13, 79, 44, 98, { q: 0.62, q2: 0.15, u: { pelR: [0, -0.10, 0], c: [0, 0.48, 0], n: [-0.52, -0.08, 0], R: [-42, 26, -24] } }),
+        at(0.66, 13, 88, 42, 98, { q: 0.5, q2: 0.2, u: { pelR: [0, -0.18, 0], c: [0, 0.60, 0], n: [-0.55, 0.0, 0], R: [-42, 30, -20], L: [42, 42, 6] } }),                                                                        // both feet are past the rim: a ball
+        at(0.84, 32, 94, 42, 92, { q: 0.4, q2: 0.3, u: { pelR: [0, -0.34, 0], c: [0, 0.62, 0], n: [-0.55, 0.05, 0], R: [-42, 34, -12], L: [40, 44, 4] } }),
+        at(1.0, 38, 82, 44, 78, { q: 0.4, q2: 0.3, u: { pelR: [0, -0.46, 0], c: [0, 0.56, 0], n: [-0.55, 0.05, 0], R: [-42, 38, -4], L: [38, 45, 4] } }),
         [Hh + 0.07, { x: 220, pel: [0, 54, 0], pelR: [0, -0.62, 0], c: [0, 0.42, 0], n: [-0.5, -0.10, 0], fR: F(258, 66, 9, 0, 0.3), fL: F(262, 60, -9, 0, 0.3), R: [-34, 45, 6], L: [36, 46, 4], s: [10, 10] }],
         [Hh + 0.157, { x: 232, pel: [0, 26, 0], pelR: [0, -0.88, 0], c: [0, 0.06, 0], n: [-0.4, -0.05, 0], fR: F(268, 46, 10, 0, 0.3), fL: F(270, 38, -10, 0, 0.3), R: [-34, 34, 16], L: [36, 38, 14] }],
         [Hh + 0.30, { x: 238, pel: [0, 17, 0], pelR: [0, -0.98, 0], c: [0, 0.02, 0], n: [-0.3, 0.05, 0], fR: F(273, 34, 11, 0, 0.2), fL: F(273, 28, -11, 0, 0.2), R: [-38, 10, 26], L: [40, 14, 24] }],
@@ -441,13 +447,13 @@ function d2Plunge() { return dnMemo('d2plunge', () => { const run = d2PlungeRun(
 
 // ============================================================================
 // E3  HE COMES UP, 48.182-49.091, facing us. Origin = the middle of the tub on the floor (rim D2_TUB.rim, water D2_TUB.water, radius D2_TUB.r).
-// Breaks the surface at 48.20, highest at 48.34, hands on the rim from 48.42, then he can only breathe
+// Breaks the surface at 48.20, highest at 48.36, hands on the rim from 48.42, then he can only breathe
 // ============================================================================
 function d2Surface() { return dnMemo('d2surface', () => { const gr = i => [(i ? 1 : -1) * 34, D2_TUB.rim + 3.5, 61], kn = { fR: [-13, 7, -34, -0.1, 0.6], fL: [13, 7, -34, 0.1, 0.6], ld: [0, 0] };
-    const base = d2Keyed([[47.7, { x: 0, z: 8, yaw: 0.04, pel: [0, 26, -16], pelR: [0, 0.75, 0], c: [0, 0.70, 0], n: [0, 0.2, 0], ...kn, R: [-20, 0, 30], L: [20, 0, 30] }], [48.10, { pel: [0, 22, -12], pelR: [0, 0.62, 0], c: [0, 0.52, 0], n: [0, 0, 0], R: [-24, 12, 34], L: [24, 16, 34] }],
-        [48.24, { pel: [0, 38, 2], pelR: [0, -0.08, 0], c: [0.05, -0.16, 0.04], n: [0, -0.46, 0.08], R: [-40, 30, 12], L: [42, 34, 8], rp: [-0.7, -0.5, 0.2], lp: [0.7, -0.5, 0.2], rh: 'open', lh: 'open', s: [8, 8] }],
-        [48.34, { pel: [0, 50, 3], c: [0.06, -0.22, 0.05], n: [0.05, -0.50, 0.10], R: [-48, 12, 22], L: [48, 18, 20], s: [6, 6] }, 0.4],                                                                                                            // the first gulp of air
-        [48.50, { pel: [0, 43, 7], pelR: [0, 0.12, 0], c: [-0.03, 0.14, -0.04], n: [0, -0.08, -0.06], R: [-34, -26, 34], L: [34, -26, 34], rp: [-0.72, -0.72, -0.1], lp: [0.72, -0.72, -0.1], rh: 'grip', lh: 'grip', s: [8, 8] }, 0.2],
+    const base = d2Keyed([[47.7, { x: 0, z: 8, yaw: 0.04, pel: [0, 26, -16], pelR: [0, 0.75, 0], c: [0, 0.70, 0], n: [0, 0.2, 0], ...kn, R: [-20, 0, 30], L: [20, 0, 30] }], [48.165, { pel: [0, 9, -16], pelR: [0, 0.85, 0], c: [0, 0.62, 0], n: [0, 0, 0], R: [-24, 12, 34], L: [24, 16, 34] }],
+        [48.27, { pel: [0, 38, 2], pelR: [0, -0.08, 0], c: [0.05, -0.16, 0.04], n: [0, -0.46, 0.08], R: [-40, 30, 12], L: [42, 34, 8], rp: [-0.7, -0.5, 0.2], lp: [0.7, -0.5, 0.2], rh: 'open', lh: 'open', s: [8, 8] }],
+        [48.36, { pel: [0, 50, 3], c: [0.06, -0.22, 0.05], n: [0.05, -0.50, 0.10], R: [-48, 12, 22], L: [48, 18, 20], s: [6, 6] }, 0.4],                                                                                                            // the first gulp of air
+        [48.50, { pel: [0, 43, 7], pelR: [0, 0.12, 0], c: [-0.03, 0.14, -0.04], n: [0, -0.08, -0.06], R: [-34, -26, 34], L: [34, -26, 34], rp: [-0.72, -0.72, -0.1], lp: [0.72, -0.72, -0.1], rh: 'hold', lh: 'hold', rw: [0.8, 0, 0], lw: [0.8, 0, 0], s: [8, 8] }, 0.2],
         [48.66, { pel: [0, 41, 9], pelR: [0, 0.18, 0], c: [-0.02, 0.30, -0.03], n: [0.04, 0.16, -0.05], s: [5, 5] }, 0.2], [48.90, { pel: [0, 43.5, 8], pelR: [0, 0.12, 0], c: [0.03, 0.18, 0.02], n: [0, -0.24, 0.04], s: [8, 8] }, 0.2], [49.09, { pel: [0, 42, 8], c: [0.02, 0.26, 0.02], n: [0, -0.18, 0.02], s: [6, 6] }], [49.6, { pel: [0, 43, 8], c: [0, 0.22, 0], n: [0, -0.2, 0] }]],
         { lag: 0.01, add: (t, V) => { const I = D2_IX, e = smooth((t - 48.4) / 0.15), b = Math.sin((t - 48.40) * TAU * 2.1); V[I.c + 1] -= 0.055 * e * b; V[I.s] += 2.4 * e * b; V[I.s + 1] += 2.4 * e * b; V[I.pel + 1] += 1.2 * e * b; V[I.n + 1] -= 0.05 * e * b; V[I.c + 2] += 0.012 * e * Math.sin(t * 41); },
           hold: [0, 1].map(i => [i, () => gr(i), t => smooth((t - 48.34 - 0.03 * i) / 0.10), 5]) }); return base; }); }
@@ -457,12 +463,12 @@ function d2Surface() { return dnMemo('d2surface', () => { const gr = i => [(i ? 
 // hand comes down and holds the cloth before his chest (it grips at 50.98); he breathes fast. D2_CROUCH.grip(t) = the fist in the world
 // ============================================================================
 const D2_CROUCH = { grip: 50.98, at: t => { const p = d2Crouch()(t); return d2W(p, p.arms[1].h); } };
-function d2Crouch() { return dnMemo('d2crouch', () => { const wrapR = { R: [-3, 35, 0], rp: [-0.9, 0.0, 0.8], rh: 'relax' }, wrapL = { L: [6, 36.5, 3], lp: [0.9, 0.0, 0.8], lh: 'relax' };
+function d2Crouch() { return dnMemo('d2crouch', () => { const wrapR = { R: [-9, 29, 0], rp: [-0.9, 0.0, 0.8], rh: 'hold', rw: [0.9, 0, 0] }, wrapL = { L: [10, 31, 2], lp: [0.9, 0.0, 0.8], lh: 'hold', lw: [0.9, 0, 0] };
     return d2Keyed([[48.4, { yaw: 0.22, pel: [0, 33, -10], pelR: [0, 0.30, 0], c: [0.04, 0.62, 0.02], n: [0, 0.26, 0], fR: [-15, 2.6, 6, -0.2, 0.2], fL: [15, 2.6, 12, 0.42, 0.2], ld: [1, 1], ...wrapR, ...wrapL, s: [9, 9] }],
         [49.35, { pel: [1, 32, -10], c: [0.0, 0.66, -0.02], n: [0.05, 0.28, 0.03] }], [49.75, { pel: [-1, 31, -10], c: [0.05, 0.72, 0.05], n: [-0.05, 0.32, 0], s: [11, 11] }, 0.3], [50.3, { pel: [0, 32, -10], c: [0.02, 0.66, 0], n: [0, 0.26, 0.02], s: [9, 9] }],
-        [50.72, { pel: [0, 32, -11], c: [0.02, 0.60, 0], n: [0, 0.08, 0], ...wrapL }], [50.90, { c: [0, 0.54, 0], n: [0, -0.10, -0.02], L: [22, -2, 38], lp: [0.95, -0.4, 0.1], lh: 'open' }],
-        [D2_CROUCH.grip, { pel: [0, 33, -12], c: [-0.02, 0.50, 0], n: [0, -0.22, -0.03], L: [10, -9, 35], lh: 'fist', s: [9, 6] }, 0.3], [51.06, { L: [8, -11, 30] }, 0.3],                                                                                    // takes hold and pulls it close
-        [51.6, { c: [0.02, 0.52, 0.02], n: [0.16, -0.24, 0.04], L: [8, -11, 30] }, 0.3], [52.2, { c: [-0.02, 0.50, -0.02], n: [-0.10, -0.26, -0.04], L: [8, -10.5, 30] }, 0.3], [52.9, { n: [0, -0.28, 0] }], [53.4, {}]],
+        [50.72, { pel: [0, 32, -11], c: [0.02, 0.60, 0], n: [0, 0.08, 0], ...wrapL }], [50.90, { c: [0, 0.54, 0], n: [0, -0.10, -0.02], L: [22, 6, 38], lp: [0.95, -0.4, 0.1], lh: 'open', lw: [0, 0, 0], R: [-30, 14, 26], rw: [0.3, 0, 0], rp: [-1, -0.3, 0.1], rh: 'relax' }],
+        [D2_CROUCH.grip, { pel: [0, 33, -12], c: [-0.02, 0.50, 0], n: [0, -0.22, -0.03], L: [10, 4, 34], lh: 'fist', s: [6, 7], R: [-26, -14, 30] }, 0.3], [51.10, { L: [8, 1, 29], R: [-17, -30, 28], s: [5, 7] }, 0.3],                                                                                    // takes hold and pulls it close
+        [51.6, { c: [0.02, 0.52, 0.02], n: [0.16, -0.24, 0.04], L: [8, 1, 29] }, 0.3], [52.2, { c: [-0.02, 0.50, -0.02], n: [-0.10, -0.26, -0.04], L: [8, 1.5, 29] }, 0.3], [52.9, { n: [0, -0.28, 0] }], [53.4, {}]],
         { k: 1.05, lag: 0.02, add: (t, V) => { const I = D2_IX, b = Math.sin(t * TAU * 1.75), e = 1 - 0.35 * smooth((t - 51.6) / 1); V[I.c + 1] -= 0.035 * e * b; V[I.s] += 1.5 * e * b; V[I.s + 1] += 1.2 * e * b; V[I.pel + 1] += 0.5 * e * b; V[I.n + 1] += 0.02 * e * b; V[I.c + 2] += 0.007 * Math.sin(t * 43); V[I.n + 2] += 0.008 * Math.sin(t * 39); } }); }); }
 
 // ============================================================================
@@ -472,18 +478,19 @@ function d2Crouch() { return dnMemo('d2crouch', () => { const wrapR = { R: [-3, 
 // ============================================================================
 const D2_MEM = { gap: 88, slot: { 4: 0, 0: 1, 1: 2, 3: 3, 5: 4, 2: 5 }, fall: { 2: 56.515, 4: 56.970, 3: 57.424, 1: 57.879 } };
 function d2MemX(i) { return (D2_MEM.slot[i] - 2.5) * D2_MEM.gap; }
-function d2MemHand(n, t) { const T = t - 0.012 * n, q = T / BT, a = Math.sin(Math.PI * q - 0.5), p = 0.5 - 0.5 * Math.cos(Math.PI * (q - 120) / 4), hop = Math.abs(Math.sin(Math.PI * q)); return [(n - 2) * D2_MEM.gap + d2MemRef(T)[0], 106 + 15 * p + 3.5 * hop + 2 * a, 20 + 7 * a]; }          // hand point n between slots n and n + 1
+function d2MemHand(n, t) { const T = t - 0.018 * n, q = T / BT, p = 0.5 + 0.5 * Math.cos(TAU * (q - 0.75) / 4), hop = Math.abs(Math.sin(Math.PI * q)); return [(n - 2) * D2_MEM.gap + d2MemRef(T)[0], 97 + 60 * smooth(p) + 4 * hop, 17 - 5 * p]; }          // hand point n between slots n and n + 1: up for the hops, down for the run
 const d2MemRef = t => dnMemo('d2memref', () => { const K = []; for (let n = 26; n < 36; n++) { const D = n % 2 ? 1 : -1, b = q => d2B(n * 4 + q); K.push([b(0), [-D * 15, 0], 0.6], [b(1.75), [-D * 13, 0], 0.4], [b(3.1), [D * 15, 0], 0.5]); } return u => dnCR(K, u); })(t);
 function d2Memory(i) { return dnMemo('d2mem' + i, () => { const m = DN_MEN[i], sl0 = D2_MEM.slot[i], dl = D2_DT[i] * 0.45, ref = [], steps = [], up = [], kn = [1, 0.8, 1.05, 1.15, 0.9, 0.72][i], lo = [0, -3, 1, 0, 0, 0][i];
     for (let n = 26; n < 36; n++) { const D = n % 2 ? 1 : -1, f = D > 0 ? 0 : 1, g = 1 - f, b = q => d2B(n * 4 + q) + dl, X = d2MemRef;     // f: the foot he hops on first (the trailing one)
         for (const q of [0, 1, 2, 3]) { const r = X(b(q)); ref.push([b(q), r[0], 0, D * [0.10, -0.12, 0.16, 0][q]]); }
-        steps.push([b(0), f, 0, 2, 0, { sw: 0.24, h: 8, lp: 0.32, dip: 2.2, off: b(0.30), rise: 0.9 }], [b(0.62), f, 0, 2, 0, { sw: 0.13, h: 3, lp: 0.32, dip: 2, off: b(1.27) }],
-            [b(1), g, 0, 2, 0, { sw: 0.42, h: 6, v: [-13 * D, 30 * kn, 30 * kn], vk: 1.2, pt: 0.85, lp: 0.30, dip: 2.2, off: b(1.30), rise: 0.9 }], [b(1.62), g, 0, 2, 0, { sw: 0.13, h: 3, lp: 0.32, dip: 2, off: b(2.34) }],
-            [b(2), f, 3 * D, 5, 0, { sw: 0.34, h: 6, v: [-15 * D, 24 * kn, 16 * kn], vk: 1.2, pt: 0.85, lp: 0.30, dip: 2 }],
-            [b(2.5), g, 6 * D, 0, 0, { sw: 0.17, h: 7, lp: 0.28, dip: 1.6 }], [b(3), f, 0, 0, 0, { sw: 0.17, h: 7, lp: 0.28, dip: 2.4 }], [b(3.34), g, 0, 0, 0, { sw: 0.13, h: 6, v: [0, 6, 0], lp: 0.28, dip: 2.2, off: b(3.66) }]);
+        // hop and swing the free leg out to the side, hop and swing the other, three running steps, together. (Seen as shadows: everything happens sideways)
+        steps.push([b(0), f, -3 * D, 2, 0, { sw: 0.24, h: 8, lp: 0.32, dip: 2.6, off: b(0.27), rise: 0.95 }], [b(0.64), f, -1 * D, 2, 0, { sw: 0.13, h: 3, lp: 0.32, dip: 2.4, off: b(1.24) }],
+            [b(1), g, 1 * D, 2, 0, { sw: 0.46, h: 6, v: [39 * D * kn, 24 * kn, 8], vk: 0.95, pt: 0.8, lp: 0.30, dip: 2.6, off: b(1.27), rise: 0.95 }], [b(1.64), g, 3 * D, 2, 0, { sw: 0.13, h: 3, lp: 0.32, dip: 2.4, off: b(2.20) }],
+            [b(2), f, 15 * D, 9, 0, { sw: 0.46, h: 6, v: [-40 * D * kn, 24 * kn, 6], vk: 0.95, pt: 0.8, lp: 0.30, dip: 2.2, off: b(2.62) }],
+            [b(2.5), g, 7 * D, -4, 0, { sw: 0.135, h: 8, v: [3 * D, 6, -6], lp: 0.28, dip: 1.8, off: b(3.06) }], [b(3), f, 2 * D, 3, 0, { sw: 0.17, h: 9, v: [0, 9, 4], lp: 0.22, dip: 2.6 }], [b(3.34), g, 0, 0, 0, { sw: 0.125, h: 8, v: [2 * D, 9, 0], lp: 0.20, dip: 3, off: b(3.70) }]);
         const u = (q, o) => { const U = dnU(o); U[3] += lo; up.push([b(q), D > 0 ? U : dnMirU(U), 0]); };
-        u(0.05, { h: -6, p: [0.08, 0.02, 0.02], c: [-0.08, 0.04, 0.05], n: [0.12, -0.04, -0.10] }); u(0.5, { h: 0, p: [0.12, -0.06, 0.05], c: [-0.12, -0.08, -0.06], n: [0.14, -0.08, 0.08] }); u(1.05, { h: -6, p: [-0.08, 0.02, -0.02], c: [0.08, 0.04, -0.05], n: [-0.08, -0.04, 0.10] }); u(1.5, { h: 0, p: [-0.12, -0.06, -0.05], c: [0.12, -0.08, 0.06], n: [-0.10, -0.10, -0.08] }); u(2.2, { h: -5, d: [2, 0], p: [0.10, 0.04, 0.03], c: [-0.05, 0.05, 0.05], n: [0.25, -0.03, 0] }); u(3.35, { h: -8, p: [0, 0.05, 0], c: [0, 0.07, 0], n: [0, -0.02, 0.05] }); }
+        u(0.05, { h: -7, p: [0, 0.03, 0.02], c: [0, 0.04, -0.03], n: [0.10, -0.04, -0.06] }); u(0.5, { h: 0, d: [-3, 0], p: [0.04, -0.04, 0.12], c: [-0.04, -0.06, -0.20], n: [0.06, -0.10, 0.14] }); u(1.05, { h: -7, p: [0, 0.03, -0.02], c: [0, 0.04, 0.03], n: [-0.06, -0.04, 0.06] }); u(1.5, { h: 0, d: [3, 0], p: [-0.04, -0.04, -0.12], c: [0.04, -0.06, 0.20], n: [-0.06, -0.10, -0.14] }); u(2.15, { h: -8, d: [3, 0], p: [0.14, 0.07, 0.04], c: [-0.12, 0.10, 0.07], n: [0.28, -0.06, 0] }); u(2.75, { h: -5, p: [0.10, 0.04, 0.02], c: [-0.08, 0.05, 0.04], n: [0.2, -0.04, 0] }); u(3.38, { h: -11, p: [0, 0.07, 0], c: [0, 0.10, 0], n: [0, -0.06, 0.05] }); }
     const arms = { R: [-34, -26, 24], L: [34, -26, 24], rp: [-0.7, -0.6, -0.3], lp: [0.7, -0.6, -0.3] }; for (const k of up) { const v = dnU(arms); for (let j = 14; j < 26; j++) k[1][j] = v[j]; k[1].hp = ['hold', 'hold']; }
-    steps.sort((a, b) => a[0] - b[0]); const base = dnAt(dnScore({ ref, steps, up, w: 8.5, H: 92.5, heavy: 0.095, dip: 2, lag: 0.03, sway: 0.6, out: 0.24, k: 1, fly: 1.7, drag: 0.2, add: (t, U) => { U[9] += 0.08 * Math.sin(t * 1.7 + i * 2.4); U[8] += 0.012 * Math.sin(t * 2.9 + i); } }), d2MemX(i), 0, 0);
+    steps.sort((a, b) => a[0] - b[0]); const base = dnAt(d2True(dnScore({ ref, steps, up, w: 8.5, H: 92.5, heavy: 0.095, dip: 2, lag: 0.03, sway: 0.6, out: 0.24, k: 1, fly: 1.7, drag: 0.2, add: (t, U) => { U[9] += 0.08 * Math.sin(t * 1.7 + i * 2.4); U[8] += 0.012 * Math.sin(t * 2.9 + i); } }), D2_K[i]), d2MemX(i), 0, 0);
     const side = h => h ? sl0 : sl0 - 1, nb = h => { const s = sl0 + (h ? 1 : -1); for (const j in D2_MEM.slot) if (D2_MEM.slot[j] === s) return +j; return -1; }, held = h => t => { const j = nb(h); if (j < 0) return 0; const T = D2_MEM.fall[j]; return T === undefined ? 1 : 1 - smooth((t - T - 0.25) / 1.1); };
-    return d2With(base, [0, 1].map(h => [h, t => d2MemHand(side(h), t), held(h)]), (t, p) => { p.arms = p.arms.map((a, h) => { const w = held(h)(t); return w > 0.98 ? a : Object.assign({}, a, { pose: dnHandMix('grace', 'hold', w) }); }); }); }); }
+    return d2With(base, [0, 1].map(h => [h, t => d2Aim(base(t), d2MemHand(side(h), t), D2_K[i]), held(h)]), (t, p) => { p.arms = p.arms.map((a, h) => { const w = held(h)(t); return w > 0.98 ? a : Object.assign({}, a, { pose: dnHandMix('grace', 'hold', w) }); }); }); }); }

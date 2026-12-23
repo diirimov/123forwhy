@@ -2,8 +2,8 @@
 'use strict';
 const TXE = {}; function txInit2() { TXE.a = txWord('BAL DES', 128, 14, 21, 800); TXE.b = txWord('ARDENTS', 164, 10, 23); }
 // ---------------------------------------------------------------- the closing title: cooler than the first one, its edge still smoulders and goes out
-const ENDT = { t0: bt(124), t1: 59.60 };
-function drawEndTitle(ctx, t) { const T = ENDT; if (t < T.t0 - 0.02 || t > T.t1 + 0.32) return; const out = easeIn(span(t, T.t1, T.t1 + 0.30), 1.6), Y0 = 330, d = t - T.t0, die = 1 - 0.75 * smooth(d / 2.6); ctx.save();
+const ENDT = { t0: bt(124), t1: 59.30 };
+function drawEndTitle(ctx, t) { const T = ENDT; if (t < T.t0 - 0.02 || t > T.t1 + 0.32) return; const out = easeIn(span(t, T.t1, T.t1 + 0.24), 1.6), Y0 = 330, d = t - T.t0, die = 1 - 0.75 * smooth(d / 2.6); ctx.save();
     { const a = 0.66 * smooth(d / 0.5) * (1 - out); ctx.fillStyle = lg(ctx, 0, 130, 0, 900, [[0, 'rgba(6,5,10,0)'], [0.22, `rgba(6,5,10,${a})`], [0.72, `rgba(6,5,10,${a * 0.9})`], [1, 'rgba(6,5,10,0)']]); ctx.fillRect(0, 130, W, 770); }
     const put = (w, Y, t0, k) => { const u = span(t, t0, t0 + 0.42); if (u <= 0) return; const s = lerp(1.06, 1, easeOut(u, 3)) * (1 + 0.004 * (t - t0)), hot = Math.exp(-(t - t0) / 0.8); ctx.save(); ctx.globalAlpha = (1 - out) * smooth(u); ctx.translate(540, Y - 26 * out); ctx.scale(s, s); ctx.translate(-540, -w.my); ctx.drawImage(w.plate, 0, 0); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= (0.25 + 0.6 * hot) * die + 0.05 * Math.sin(t * 6 + k); ctx.drawImage(w.glow, 0, 0); ctx.restore(); ctx.drawImage(w.gold, 0, 0);
         const E = pooled('txE2', 1080, w.h), y = E.getContext('2d'); y.drawImage(w.edge, 0, 0); y.globalCompositeOperation = 'destination-in'; const ox = (t * 46 + k * 170) % 540; for (const q of [-540, 0, 540, 1080]) y.drawImage(TX.noise, q - ox, 0, 540, w.h); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = (1 - out) * smooth(u) * (0.35 + 0.65 * die); ctx.drawImage(E, 0, 0, 1080, w.h, 0, 0, 1080, w.h); ctx.restore(); };
