@@ -1,0 +1,106 @@
+2880000 samples = 60.000 s, -14.00 LUFS, true peak -1.50 dBTP, song gain -0.31 dB, deepest safety limiting -0.40 dB on 0.02 % of the time
+song untouched where nothing is laid over it (39 % of the film): max deviation 2.78e-17
+narration 0.30-3.77 s, song ducked 4.5 dB there; voice over song 300-4000 Hz: 14.5 dB
+    0.020  night air on the porch  -15.0 LU
+    1.700  a porch board, he leans in  -13.0 LU
+    4.070  the bulb  -10.0 LU
+    4.390  the bulb  -10.0 LU
+    4.600  drawn breath before the door  -9.0 LU
+    4.620  the bulb  -10.0 LU
+    5.290  the door  -5.0 LU
+    7.279  glasses  -15.0 LU
+    8.824  the handshake  -9.0 LU
+    9.485  again  -12.0 LU
+    9.926  the grip tightens  -13.0 LU
+   10.809  a hand on a shoulder  -9.0 LU
+   11.250  keys  -14.0 LU
+   12.350  a balloon bursts  -4.0 LU
+   12.413  balloon rubber  -14.0 LU
+   13.075  balloon rubber  -14.0 LU
+   13.516  balloon rubber  -14.0 LU
+   13.957  balloon rubber  -14.0 LU
+   17.647  the brush, left corner  -13.0 LU
+   18.309  the brush, right corner  -13.0 LU
+   19.412  neon  -15.0 LU
+   20.074  the shop bell  -14.0 LU
+   20.294  steps in snow  -13.0 LU
+   20.625  steps in snow  -13.0 LU
+   20.956  steps in snow  -13.0 LU
+   21.176  the engine  -13.0 LU
+   21.176  wipers  -14.0 LU
+   22.059  wipers  -14.0 LU
+   22.941  the car goes away  -14.0 LU
+   24.485  a clock  -12.0 LU
+   24.706  wind over snow  -13.0 LU
+   28.456  knuckles on the car window  -7.0 LU
+   28.897  again  -7.0 LU
+   29.338  the window goes down  -14.0 LU
+   30.662  a fork is put down  -13.0 LU
+   31.103  another one stops  -14.0 LU
+   31.765  the furnace starts  -8.0 LU
+   31.985  warm air in the duct  -12.0 LU
+   33.130  the floor under his shoes  -8.0 LU
+   33.529  through the grille  -9.0 LU
+   33.640  down  -10.0 LU
+   35.515  the hatch  -9.0 LU
+   35.956  it falls open  -9.0 LU
+   36.838  a torch  -9.0 LU
+   37.059  a stake  -10.0 LU
+   37.500  a stake  -10.0 LU
+   37.941  a stake  -10.0 LU
+   38.382  a stake  -10.0 LU
+   38.824  a stake  -10.0 LU
+   39.265  a stake  -10.0 LU
+   39.706  a stake  -10.0 LU
+   40.147  a stake  -10.0 LU
+   40.588  a light  -17.0 LU
+   40.809  a light  -17.0 LU
+   41.029  a light  -17.0 LU
+   41.250  a light  -17.0 LU
+   41.471  a light  -17.0 LU
+   41.691  a light  -17.0 LU
+   41.912  a light  -17.0 LU
+   42.132  a light  -17.0 LU
+   44.118  the pen  -12.0 LU
+   44.559  the pen  -12.0 LU
+   44.779  the pen  -12.0 LU
+   45.000  the pen  -13.0 LU
+   45.221  the pen  -13.0 LU
+   45.331  the pen  -13.0 LU
+   45.441  the pen  -13.0 LU
+   45.551  the pen  -13.0 LU
+   45.662  the pen  -13.0 LU
+   45.772  the pen  -13.0 LU
+   46.224  the lamp on its cord  -15.0 LU
+   47.106  the lamp on its cord  -15.0 LU
+   47.988  the lamp on its cord  -15.0 LU
+   48.871  the lamp on its cord  -15.0 LU
+   49.577  the cloth  -9.0 LU
+   50.239  the cloth  -9.0 LU
+   51.176  the cloth  -9.0 LU
+   51.838  the cloth  -9.0 LU
+   52.610  a bulb dies  -12.0 LU
+   52.743  a bulb dies  -12.0 LU
+   52.853  a bulb dies  -12.0 LU
+   52.941  the cell door runs  -10.0 LU
+   53.603  and shuts  -4.0 LU
+   54.044  the second  -7.0 LU
+   54.485  the third  -7.0 LU
+   54.706  wind on the empty lot  -11.0 LU
+   55.809  a curtain is drawn  -13.0 LU
+   56.411  a door goes by  -14.0 LU
+   56.852  a door goes by  -14.0 LU
+   57.303  doors  -14.0 LU
+   57.413  doors  -14.0 LU
+   57.524  doors  -14.0 LU
+   57.634  doors  -14.0 LU
+   57.744  doors  -14.0 LU
+   57.854  doors  -14.0 LU
+   57.965  doors  -14.0 LU
+   58.075  doors  -14.0 LU
+   58.235  the light in the hall  -8.0 LU
+   58.450  the dark hall  -13.0 LU
+   58.700  a board outside  -7.0 LU
+   59.280  knock  +5.5 LU
+   59.500  knock  +5.5 LU
+   59.720  knock  +5.5 LU

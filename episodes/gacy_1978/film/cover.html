@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_flesh','jf_head','ds_face','jf_body','ds_cast','jf_act','gc_beats','gc_base','gc_cast','gc_open','gc_text'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''));</script><script>
+// the cover: one head, two faces. Everything that matters lies between y = 240 and y = 1680
+window.ready=(async()=>{await jfFonts();initPost();vapInit();textInit();TT.big=ttGlyphs('GACY',400,6,TC.blood);TT.sm=ttGlyphs('A TRUE STORY',76,14,TC.bone);})();
+window.renderFrame=t=>{const ctx=document.getElementById('c').getContext('2d');ctx.setTransform(1,0,0,1,0,0);const lab=!!window.SAFE;
+ ctx.fillStyle=lg(ctx,0,0,W,0,[[0,'#4a2410'],[0.48,'#241010'],[0.52,'#0c1226'],[1,'#16264a']]);ctx.fillRect(0,0,W,H);
+ // wood panels, warm on his side, cold on the other
+ const r=rngFrom(5);for(let i=0;i<13;i++){const x=i*90-20;ctx.fillStyle=i%2?'rgba(255,190,120,0.05)':'rgba(0,0,0,0.24)';ctx.fillRect(x,0,86,H);line(ctx,[[x,0],[x,H]],6,'rgba(0,0,0,0.6)');for(let j=0;j<16;j++){const X=x+86*r(),Y=H*r();line(ctx,[[X,Y],[X+4*(r()-0.5),Y+160*r()+60]],1.6,r()<0.5?'rgba(0,0,0,0.30)':'rgba(255,220,180,0.05)');}}
+ glow(ctx,250,760,820,'#ff9a48',0.42);glow(ctx,900,760,820,'#4a78d8',0.40);
+ const F={x:0,z:0,yaw:0,noLegs:1,Lt:Object.assign({},LT.porch,{x:0.02}),pose:PZ({nk:1,lean:[0.06,0],shr:[1,1],R:{h:[-31,86,8]},L:{h:[31,86,8]}})},hs=1.98,cam=headCam(Object.assign({id:'gacy'},F),hs,540,770,{d:340});
+ const man=Object.assign({},GF.watch,{blink:0,lookX:0,lookY:0.02,smile:0.42,cheek:0.25}),cl=Object.assign({},GF.grin,{blink:0,lookX:0,lookY:0.02,ris:1.08});let R;
+ litLayer(ctx,c=>{R=gcGacy(c,cam,Object.assign({},F,{wear:'suit',face:man}),0);},{mul:'#a07a64',warm:[[330,760,1100,'#fff6e6',1],[430,900,700,'#ffffff',0.7]],rims:[[6,2,'#ffb060',0.55,1.2]]});
+ const C=pooled('cvC',W,H),c=C.getContext('2d');litLayer(c,d=>gcGacy(d,cam,Object.assign({},F,{wear:'clown',face:cl}),0),{mul:'#7a88ac',warm:[[760,760,1100,'#ffffff',1],[640,900,700,'#ffffff',0.6]],rims:[[-6,2,'#8ab4ff',0.6,1.2]]});c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-in';
+ const M=pooled('cvM',W,H),m=M.getContext('2d'),edge=[];const q=rngFrom(9);for(let y=0;y<=H;y+=22)edge.push([540+7*(q()-0.5)*1.4,y]);m.beginPath();m.moveTo(W,0);edge.forEach(p=>m.lineTo(p[0],p[1]));m.lineTo(W,H);m.closePath();m.fillStyle='#fff';m.fill();c.drawImage(M,0,0);ctx.drawImage(C,0,0);
+ // the tear between the two
+ ctx.save();ctx.globalAlpha=0.9;line(ctx,edge,5,'#0a0406');ctx.restore();line(ctx,edge.map(p=>[p[0]+3.5,p[1]]),1.6,'rgba(255,240,220,0.55)');
+ eyeGlints(ctx,'gacy',R.head[0],R.head[1],R.hs,man,1,'#fff6e4');
+ ctx.fillStyle=lg(ctx,0,1080,0,H,[[0,'rgba(4,2,6,0)'],[0.28,'rgba(4,2,6,0.72)'],[0.6,'rgba(4,2,6,0.94)'],[1,'rgba(4,2,6,1)']]);ctx.fillRect(0,1080,W,H-1080);ctx.globalAlpha=0.55;ctx.drawImage(VIGNETTE,0,0);ctx.globalAlpha=1;
+ ttWord(ctx,TT.big,1532,{max:940});ttWord(ctx,TT.sm,1648,{max:640});
+ {const g=GRAIN[0];ctx.globalAlpha=0.05;ctx.globalCompositeOperation='overlay';for(let y=0;y<H;y+=540)for(let x=0;x<W;x+=540)ctx.drawImage(g,x,y);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
+ if(lab){ctx.strokeStyle='#0f0';ctx.lineWidth=4;ctx.strokeRect(2,240,W-4,1440);}
+};</script></body></html>
