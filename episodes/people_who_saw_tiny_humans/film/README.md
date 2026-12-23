@@ -7,7 +7,7 @@ Story, rules and the shot table: `FILM_PLAN.md`. How the drawing engine works: `
 |---|---|
 | `film.html`, `scripts.js` | the film page and its load order |
 | `src/th_base th_beats th_cast th_tiny th_text` | light, clock, Clara and the doctor, the tiny humans, title and captions |
-| `src/th_open th_end` | kitchen shots 1-4, 7 and the finale 27-31 |
+| `src/th_open th_mid th_end` | kitchen shots 1-4, 7, the march, the giant shadow and the pointing (10, 12, 13), the finale 27-31 |
 | `src/ki_* be_* in_* mi_*` | sets and shots: kitchen / corridor and bedroom / inside the eye and the causes / mirror and clinic |
 | `src/` everything else | the house rig, carried over from The Deadly Smile |
 | `lab/film.html` | the whole film in a page that tolerates unfinished parts; other `lab/` pages are model sheets |
@@ -34,7 +34,9 @@ node tools/still.js cover.html cover.png 0
 | 3.87 | full groove | title |
 | 7.74 / 8.71 | clapping game: call / answer | her spoon on the cup / he claps the same rhythm |
 | 10.65 / 11.13 | the band stops / one clap | nobody moves / they clap once, all together |
-| 21.29-22.26 | four climbing notes | four groups point at her |
+| 15.48 | canon: a voice and its echo | two files march, each on its own voice |
+| 19.35-20.32 | low brass | one candle; his shadow is three metres tall and points at her |
+| 21.29-22.26 | four climbing notes | shelf by shelf they point at her; on the held note his face fills the frame |
 | 30.00 / 30.48 | slam / four taps in the silence | the door / four small shadows in the light under it |
 | 30.97 | drop | they already sit on the end of her bed |
 | 41.61 | a held note | her reflection smiles; she does not |

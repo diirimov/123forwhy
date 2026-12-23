@@ -23,7 +23,7 @@ cap(st(7, 0) + 0.10, st(8, 0) - 0.02, ['Then there', 'were more.'], ['more'], { 
 cap(st(8, 2), st(9, 0) - 0.14, ['Her hand went', 'right through.'], ['through'], { hlCol: GD });
 cap(st(9, 1), st(10, 0) - 0.06, ['They moved as one.'], ['one'], { hlCol: RD });
 cap(st(10, 1), st(11, 0) - 0.06, ['Everywhere', 'she looked.'], ['Everywhere'], { hlCol: GD });
-cap(st(12, 0) + 0.10, st(13, 0) + 0.02, ['They never blinked.'], ['never'], { hlCol: RD });
+cap(st(12, 1), st(13, 0) - 0.16, ['They never blinked.'], ['never'], { hlCol: RD });
 cap(st(14, 0) - 0.06, st(15, 0) - 0.10, ['Closing her eyes', "didn't help."], ['eyes'], { hlCol: GD });
 cap(st(15, 0) + 0.12, st(16, 6), ['So she ran.'], ['ran'], { hlCol: GD });
 cap(st(17, 0) + 0.16, st(18, 6), ['They were', 'already there.'], ['already'], { hlCol: RD });
