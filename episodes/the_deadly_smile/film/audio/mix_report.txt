@@ -1,10 +1,10 @@
-3187200 samples = 66.400 s, -14.01 LUFS, true peak -1.60 dBTP, song gain -0.74 dB
-narration 0.10-3.35 s, music ducked 4 dB there; voice over music 300-4000 Hz: 8.5 dB; music under the voice -18.5 LUFS, after it -14.6 LUFS
-    3.810  flash  -12.5 LU under/over the song there
+3187200 samples = 66.400 s, -14.00 LUFS, true peak -2.75 dBTP, song gain -0.64 dB
+narration 0.10-3.35 s, music ducked 5 dB there; voice over music 300-4000 Hz: 7.7 dB; music under the voice -19.4 LUFS, after it -14.5 LUFS
+    3.810  flash  -14.5 LU under/over the song there
     4.048  developer tray  -17 LU under/over the song there
-    7.619  flash  -12.5 LU under/over the song there
-    8.333  flash  -12.5 LU under/over the song there
-    9.048  flash  -12.5 LU under/over the song there
+    7.619  flash  -14.5 LU under/over the song there
+    8.333  flash  -14.5 LU under/over the song there
+    9.048  flash  -14.5 LU under/over the song there
    12.143  shutter  -14 LU under/over the song there
    14.048  shutter  -14 LU under/over the song there
    14.526  hand on earth  -13 LU under/over the song there
@@ -16,9 +16,7 @@ narration 0.10-3.35 s, music ducked 4 dB there; voice over music 300-4000 Hz: 8.
    42.619  light switch  -12.5 LU under/over the song there
    43.571  tray falls  -13 LU under/over the song there
    43.810  light switch  -12.5 LU under/over the song there
-   45.238  breath through teeth  -14.5 LU under/over the song there
-   45.476  breath through teeth  -14.5 LU under/over the song there
    45.714  stretcher  -16 LU under/over the song there
    54.286  bellows  -18 LU under/over the song there
    56.190  bellows  -18 LU under/over the song there
-   64.762  flash  -12.5 LU under/over the song there
+   64.762  flash  -14.5 LU under/over the song there
