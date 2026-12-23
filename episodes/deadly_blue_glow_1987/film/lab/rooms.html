@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="db_rooms"></script><script>
+// lab page of the rooms: ?s=day|bulb|glow|sick|door|mirror|ward|bus|desk  &table=1 &fig=1  (still.js: pass the scene as JS: "SC='glow';OP={table:1}")
+var SC='day',OP={table:1,fig:1},CAM={};
+window.ready=(async()=>{await bmFonts();initPost();})();
+function fig(c,cam,x,z,h=170,col1='rgba(30,20,30,0.55)',sit=0){const p=camPr(cam)(x,0,z),s=p[2]*h/170,y=p[1]-(sit?0:0);c.save();c.translate(p[0],y);c.scale(s,s);c.fillStyle=col1;c.strokeStyle='rgba(240,240,255,0.6)';c.lineWidth=1.2;c.beginPath();c.ellipse(0,-158,9.5,12,0,0,TAU);c.moveTo(-20,-140);c.quadraticCurveTo(0,-150,20,-140);c.lineTo(24,-90);c.lineTo(15,-88);c.lineTo(15,0);c.lineTo(3,0);c.lineTo(0,-75);c.lineTo(-3,0);c.lineTo(-15,0);c.lineTo(-15,-88);c.lineTo(-24,-90);c.closePath();c.fill();c.stroke();c.restore();}
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#f0f';c.fillRect(0,0,W,H);const o=OP;
+ if(['day','bulb','glow','sick'].includes(SC)){const cam={x:0,y:125,z:430,f:1450,hy:860,...CAM},q={light:SC,...o};if(SC==='glow'&&o.fig&&!o.people)q.people=[[-62,-112,165],[0,-116,172],[60,-110,160]];const A=rmLiving(c,cam,t,q);if(o.fig){for(const [x,z,h] of [[-62,-112,165],[0,-116,172],[60,-110,160]])fig(c,cam,x,z,h);}if(o.table&&window.rmTable)rmTable(c,cam,t,q);rmLivingAir(c,cam,t,q);if(o.dots)for(const k in A){c.fillStyle='#f0f';c.beginPath();c.arc(A[k][0],A[k][1],7,0,TAU);c.fill();c.font='26px Inter';c.fillText(k,A[k][0]+9,A[k][1]);}}
+ if(SC==='door'){const cam={x:0,y:130,z:260,f:1400,hy:880,...CAM};const A=rmDoor(c,cam,t,o);if(o.fig){fig(c,cam,-45,-215,168);fig(c,cam,20,-235,172);fig(c,cam,56,-200,158);}if(window.rmDoorFront)rmDoorFront(c,cam,t,o);}
+ if(SC==='mirror'){rmMirror(c,t,{...o,inside:x=>{x.fillStyle='#b9a890';x.fillRect(200,200,700,900);if(o.fig){x.fillStyle='rgba(60,40,40,.6)';x.beginPath();x.ellipse(540,640,150,200,0,0,TAU);x.fill();}}});}
+ if(SC==='ward'){const cam={x:0,y:130,z:520,f:1450,hy:860,...CAM};rmWard(c,cam,t,o);if(o.fig){fig(c,cam,-40,-60);fig(c,cam,45,60);}if(window.rmWardFront)rmWardFront(c,cam,t,o);}
+ if(SC==='bus'){const cam={x:-6,y:128,z:330,f:1400,hy:840,...CAM};const R=rmBus(c,cam,t,{x:t*600,...o});if(o.fig){for(const s of R.seats)fig(c,R.cam,s[0],s[2],130);}rmBusFront(c,cam,t,{x:t*600,...o});}
+ if(SC==='desk'){rmDesk(c,t,o);if(o.fig){c.fillStyle='rgba(230,230,240,.7)';c.fillRect(330,690,420,320);}}
+ if(o.post)post(c,t,{grade:{day:'rgba(255,220,170,0.10)',bulb:'rgba(255,170,90,0.12)',glow:'rgba(20,40,110,0.2)',sick:'rgba(150,160,90,0.14)'}[SC]||'rgba(120,120,90,0.1)',vig:.55,grain:.075});};
+</script>

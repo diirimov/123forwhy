@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="db_cast,db_act,db_body,db_move"></script><script>
+window.ready=(async()=>{await bmFonts();initPost();})();
+window.renderFrame=t=>{_litN=0;const c=document.getElementById('c').getContext('2d');c.fillStyle='#4a5a54';c.fillRect(0,0,W,H);let i=0;for(const pose of ['cup','dish','hold','claw','flat'])for(const roll of [-1.2,-0.6,0,0.6,1.2,2.2,3.1]){const X=80+(i%7)*140,Y=160+Math.floor(i/7)*380;gsHand3(c,X-10,Y,120,{ang:-0.2,pitch:0,roll,side:-1,pose:DN_HP[pose],skin:BMC.davi.skin,lx:.3,lw:2,ink:'#2a1410'});gsHand3(c,X+40,Y+190,120,{ang:Math.PI+0.2,pitch:0,roll,side:1,pose:DN_HP[pose],skin:BMC.davi.skin,lx:.3,lw:2,ink:'#2a1410'});c.fillStyle='#fff';c.font='24px Inter';c.fillText(pose+' '+roll,X-30,Y+110);i++;}};
+</script>

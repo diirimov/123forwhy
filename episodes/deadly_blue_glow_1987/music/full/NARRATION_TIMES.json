@@ -1,0 +1,48 @@
+{
+ "line": "People found a beautiful glowing powder. It was radioactive.",
+ "voice": "Kokoro bm_george, en-gb, speed 1.05",
+ "words": [
+  [
+   "People",
+   0.1
+  ],
+  [
+   "found",
+   0.39
+  ],
+  [
+   "a",
+   0.76
+  ],
+  [
+   "beautiful",
+   0.81
+  ],
+  [
+   "glowing",
+   1.39
+  ],
+  [
+   "powder.",
+   1.83
+  ],
+  [
+   "It",
+   2.555
+  ],
+  [
+   "was",
+   2.665
+  ],
+  [
+   "radioactive.",
+   2.895
+  ]
+ ],
+ "end": 3.915,
+ "duck_db": {
+  "above_190hz": 6.0,
+  "below": 2.0
+ },
+ "duck_over_s": 4.015
+}

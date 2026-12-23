@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="db_street"></script><script>
+window.ready=(async()=>{await bmFonts();initPost();stInit();})();
+// a rough 170 cm person to check the scale. In the lab only.
+function dummy(c,cam,x,y,z,k=1){const p=camPr(cam)(x,y,z),s=p[2]*k;c.save();c.translate(p[0],p[1]);c.scale(s,s);c.beginPath();c.roundRect(-20,-140,40,72,10);c.rect(-15,-70,12,70);c.rect(3,-70,12,70);c.moveTo(12,-157);c.arc(0,-157,12,0,7);c.fillStyle='rgba(200,40,90,.8)';c.fill();c.strokeStyle='#200';c.lineWidth=1.5/s;c.stroke();c.restore();}
+window.LB={scene:'street',cam:{x:30,y:120,z:620,f:1500,hy:900},o:{light:'day'},post:1,who:[]};
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d'),L=LB;c.setTransform(1,0,0,1,0,0);let r;
+ if(L.scene==='street')r=stStreet(c,L.cam,t,L.o);if(L.scene==='clinic')r=stClinic(c,L.cam,t,L.o);if(L.scene==='run')r=stWheelRun(c,t,L.o);if(L.scene==='demo')r=stDemolish(c,L.cam,t,L.o);
+ if(L.scene!=='run')for(const w of L.who)dummy(c,L.cam,...w);if(L.after)L.after(c,t,r);if(L.front)stStreetFront(c,L.cam,t,L.o);
+ if(L.post)post(c,t,{grade:L.grade||'rgba(70,40,50,0.12)',vig:L.vig??.55,grain:.07});};
+</script>

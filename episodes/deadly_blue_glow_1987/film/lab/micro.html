@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="db_micro"></script><script>
+var WHAT = 'dive', OPT = {}, POST = 1;
+window.ready = (async () => { await bmFonts(); initPost(); const a = performance.now(); miInit(); console.log('init', (performance.now() - a).toFixed(0)); })();
+window.renderFrame = t => { const c = document.getElementById('c').getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); if (WHAT[0] === '@') { const I = MI[WHAT.slice(1)], s = OPT.s || 1; c.drawImage(I, (OPT.x || 0) * -s, (OPT.y || 0) * -s, I.width / I.k * s, I.height / I.k * s); return; } ({ dive: window.miDive, marrow: window.miMarrow })[WHAT](c, t, OPT); if (POST) post(c, t, { grade: 'rgba(90,40,30,0.10)', vig: 0.45, grain: 0.07 }); };
+</script>
