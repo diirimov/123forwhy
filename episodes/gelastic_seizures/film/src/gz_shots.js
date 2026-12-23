@@ -27,7 +27,7 @@ function dinner(ctx, t, cam, o = {}) {
         gdFar(ctx, t); ps.forEach(q => q.front()); gdDishes(ctx, t); ps.forEach(q => q.over()); gsMotes(ctx, t, 20, 0.35);
     });
     gdLight(ctx, cam, t, 0.7);
-    if (o.fg !== false) layer(ctx, cam, 1.7, () => { if (!GD.fg) { const c = mkCanvas(560, 560), x = c.getContext('2d'); x.filter = 'blur(11px)'; gdGlass(x, 170, 460, 2.5, 0, '#a8342a', 0.55); GD.fg = c; } ctx.drawImage(GD.fg, -90, 1360, 560, 560); });
+    if (o.fg) layer(ctx, cam, 1.7, () => { if (!GD.fg) { const c = mkCanvas(560, 560), x = c.getContext('2d'); x.filter = 'blur(11px)'; gdGlass(x, 170, 460, 2.5, 0, '#a8342a', 0.55); GD.fg = c; } ctx.drawImage(GD.fg, -90, 1360, 560, 560); });
 }
 // ---------------------------------------------------------------- a portrait: the boy alone, close
 function portrait(ctx, t, o) {
