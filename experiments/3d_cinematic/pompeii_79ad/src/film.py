@@ -8,7 +8,7 @@ def transitions(x, f):
     if 258 <= f < 270: x = x * float(1 - .93 * smooth(259, 269, f))
     if 270 <= f < 276: x = x * float(smooth(268, 276, f))
     g = float(smooth(341, 359.5, f)) ** 1.6 if f < 360 else float(smooth(381, 360, f)) ** 1.4 if f < 382 else 0.
-    if f >= 270 and g > 0: h, w = x.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx - w * .62) / w, (yy - h * .34) / h); m = np.clip(g * 1.9 - r * .85, 0, 1)[..., None]; gold = np.array([1., .93, .76]); x = 1 - (1 - x) * (1 - gold * m * .97); x = x * (1 - g * .15) + gold * g * .15
+    if f >= 270 and g > 0: h, w = x.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx - w * .62) / w, (yy - h * .34) / h); m = np.clip(g * 1.9 - r * .85, 0, 1)[..., None]; gold = np.array([1., .87, .60]); x = 1 - (1 - x) * (1 - gold * m * .97); x = x * (1 - g * .15) + gold * g * .15
     return np.clip(x, 0, 1)
 def one(f):
     cv2.setNumThreads(1); x = post.finish(f'{A.src}/{f:04d}.exr', f, post.kind_of(f), f / 60); x = transitions(x, f); rg = np.random.default_rng(f); return ((x + (rg.random(x.shape) - .5) / 255) * 255 + .5).clip(0, 255).astype(np.uint8)

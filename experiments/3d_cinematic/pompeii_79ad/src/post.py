@@ -28,7 +28,7 @@ def film(x, c=1.):
 def srgb(x): x = np.clip(x, 0, 1); return np.where(x <= .0031308, 12.92 * x, 1.055 * x ** (1 / 2.4) - .055)
 GRADE = {
  'erupt': dict(ev=.30, ink=.50, inkc=(.055, .022, .020), haze=(.22, .085, .038), hz=(26, 190, .60), bloom=.15, thr=1.15, sat=1.04, lift=(.008, .005, .014), gain=(1.03, 1., .98), con=1.10, vig=.34),
- 'title': dict(ev=0., ink=0, inkc=(0, 0, 0), haze=(0, 0, 0), hz=(1, 2, 0), bloom=.28, thr=.8, sat=1., lift=(.006, .005, .010), gain=(1, 1, 1), con=1.05, vig=.30),
+ 'title': dict(ev=.55, ink=0, inkc=(0, 0, 0), haze=(0, 0, 0), hz=(1, 2, 0), bloom=.28, thr=.8, sat=1., lift=(.006, .005, .010), gain=(1, 1, 1), con=1.05, vig=.30),
  'morning': dict(ev=.50, ink=.36, inkc=(.10, .055, .045), haze=(.95, .80, .60), hz=(10, 260, .34), bloom=.13, thr=1.0, sat=1.14, lift=(.012, .012, .016), gain=(1.03, 1.0, .965), con=1.10, vig=.20)}
 _FOG = {}
 def fog(kind, h, w):
@@ -48,7 +48,7 @@ def air(C, D, f, kind):
     N = fog('air', h, w); s_ = (ax * .62 + ay * .78) * 900                                      # sun shafts fall from the right
     n = cv2.remap(N, np.mod(s_ + t * 6, 1023).astype(np.float32), np.mod(s_ * .02 + t * 3, 1023).astype(np.float32), cv2.INTER_LINEAR); n = cv2.resize(cv2.GaussianBlur(n, (0, 0), 3), (w, h), interpolation=cv2.INTER_CUBIC); top = np.clip(1.15 - np.arange(h)[:, None] / h * .8, .2, 1)
     a = (smooth(.50, .95, n) * .30 * smooth(4., 16., D) * (D < 5e3) * top)[..., None]; return C + np.array([1.0, .78, .48], np.float32) * a * .42
-def ink_gain(f): return float(smooth(212, 236, f) * smooth(263, 254, f)) if f < 270 else 1.
+def ink_gain(f): return float(smooth(212, 236, f) * smooth(263, 254, f)) if f < 270 else float(.30 + .70 * smooth(842, 862, f)) if f >= 786 else .55 if 498 <= f < 630 else 1.
 def finish(p, f, kind, t, out=None):
     G = GRADE[kind]; C, D, N = load(p); h, w = D.shape; k = w / 1080.; C = np.maximum(C, 0) * 2 ** (G['ev'] + (.32 * float(smooth(155, 225, f)) if f < 270 else .30 if 498 <= f < 630 else .22 if 630 <= f < 714 else .30 * float(smooth(852, 828, f)) if f >= 786 else 0)); C = np.minimum(C, 60)
     if G['ink']: e = ink(N, D, max(k, .5)) * G['ink'] * ink_gain(f) * (1 - .78 * smooth(6, 30, D) - .22 * smooth(60, 400, D)); C = C * (1 - e[..., None]) + np.asarray(G['inkc']) * C.clip(0, 1) * e[..., None] * 1.4 + np.asarray(G['inkc']) * .05 * e[..., None]
@@ -57,6 +57,7 @@ def finish(p, f, kind, t, out=None):
     if kind != 'title': C = air(C, D, f, kind)
     B = np.maximum(C - G['thr'], 0); B = np.minimum(B, 14); bl = blur(B, 6 * k) * .5 + blur(B, 22 * k) * .32 + blur(B, 80 * k) * .30 + blur(B, 220 * k) * .16; C = C + bl * G['bloom'] * 4
     x = film(C); x = srgb(x); L = (x * [.299, .587, .114]).sum(-1, keepdims=True); x = L + (x - L) * G['sat']; x = np.clip(x, 0, 1); s = x * x * (3 - 2 * x); x = x + (s - x) * (G['con'] - 1) * 2.4; x = x * G['gain'] + np.asarray(G['lift']) * (1 - x)
+    if f >= 846: u = float(smooth(850, 896, f)); L = (x * [.299, .587, .114]).sum(-1, keepdims=True); x = (L + (x - L) * (1 - .26 * u)) * (1 - .17 * u) * (1 + u * np.array([-.035, .0, .045]))      # the colour drains a little
     yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx / w - .5) * 1.05, (yy / h - .5) * .92); x = x * (1 - G['vig'] * smooth(.30, .74, r))[..., None]
     rg = np.random.default_rng(1000 + f); g = rg.normal(0, 1, (h // 2 + 1, w // 2 + 1)).astype(np.float32); g = cv2.resize(g, (w, h), interpolation=cv2.INTER_LINEAR); x = x + (g * .011)[..., None] * (1 - .5 * x); return np.clip(x, 0, 1).astype(np.float32)
 def kind_of(f): return 'erupt' if f < 270 else 'title' if f < 360 else 'morning'

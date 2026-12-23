@@ -41,7 +41,7 @@ class Eruption(Shot):
     def build(s, only=None):
         s.S, s.M, em, hz = street(True); em.inputs[0].default_value = (.20, .085, .045, 1); hz.outputs[0].default_value = .55
         s.w = sky('eruption', .8, (.42, .25, .24), .62); s.key = sun('key', (.16, -.80, -.36), 1.9, (1, .44, .17), .07); s.fill = sun('fill', (-.25, .80, -.34), .42, (1, .52, .32), .25); s.vent = [bl.light('POINT', 'v1', (0, VD - 420, 1200), None, 1.3e8, (1, .30, .07), 90), bl.light('POINT', 'v2', (0, VD - 900, 430), None, 3.2e7, (1, .30, .08), 90), bl.light('POINT', 'v3', (-900, VD - 1500, 2600), None, 1.6e8, (.55, .60, 1.), 200)]
-        s.col = Column(); s.col.heat = 2.6; s.bombs = Bombs(); s.ash = Flakes(1500, (.0035, .011)); s.ember = Flakes(170, (.0018, .005), glow=11, seed=4, name='ember'); s.near = Flakes(90, (.0010, .0030), (.62, .55, .50), seed=9, name='near'); s.nemb = Flakes(26, (.0007, .0018), glow=9, seed=12, name='nemb')
+        s.col = Column(); s.col.heat = 2.6; s.bombs = Bombs(); s.ash = Flakes(1500, (.0030, .0095), (.58, .52, .48)); s.ember = Flakes(170, (.0018, .005), glow=11, seed=4, name='ember'); s.near = Flakes(90, (.0010, .0030), (.62, .55, .50), seed=9, name='near'); s.nemb = Flakes(26, (.0007, .0018), glow=9, seed=12, name='nemb')
         s.cam = bl.camera(62, 2.2); L = look.HERO; h = s.hero = Person(L, level=2, fine=2, build=False); h.make(1, sss=.10); H = h.H; s.sweat = Sweat(H); s.card = FireCard(); H.nGlow.outputs[0].default_value = .42; s.fires = Fires()
         c = clip(h.h, '79_73'); 
         def fn(t):
@@ -53,7 +53,7 @@ class Eruption(Shot):
         s.act = Actor(h, fn, s.expr, s.gaze, (.55, .5), [face], wind=lambda f, x: np.array([.3 * np.sin(f / 9.), -2.2 * sm(130, 170, f) - .3 + .5 * np.sin(f / 7.), .2]), pupil=s.pupil, hair=lambda t: dict(wind=np.array([.002 * np.sin(t * 9), -.004 - .016 * sm(2.2, 2.9, t), .003]), sway=.0006)); s.act.prepare(s.f0, s.f1, s.tag); s.head = head_track(s.act, s.f0, s.f1)
         # the crowd: running for their lives, down the street and past the camera
         s.crowd = []; J = look.CAST; T1 = 4.5
-        spec = [('man4', '09_01', 'run', (-.75, -3.2), (-.05, -1), 1.0, .1, SCREAM), ('woman1', '16_35', 'run', (1.30, 1.7), (.04, -1), 1.08, .5, FEAR), ('man2', '09_05', 'run', (1.55, 5.0), (-.02, -1), 1.0, .8, SCREAM), ('woman3', '35_22', 'run', (-.85, 2.7), (.06, -1), 1.05, .3, SCREAM), ('boy2', '09_03', 'run', (.55, 5.3), (-.10, -1), 1.05, .6, FEAR), ('man6', '16_45', 'run', (.05, 7.6), (.22, -1), 1.05, .2, SCREAM), ('clothwoman', '16_36', 'run', (-1.5, 9.4), (.10, -1), 1.05, .7, FEAR), ('man1', '09_09', 'run', (.95, 10.8), (.0, -1), 1.0, .4, SCREAM), ('man3', '35_18', 'run', (-.45, 12.5), (.05, -1), 1.05, .9, FEAR), ('woman2', '16_35', 'run', (1.7, 14.), (-.05, -1), 1.0, .15, FEAR), ('man5', '35_24', 'run', (-1.35, 15.5), (.1, -1), 1.0, .55, SCREAM)]
+        spec = [('man4', '09_01', 'run', (1.02, -2.9), (.03, -1), 1.0, .1, SCREAM), ('woman1', '16_35', 'run', (1.30, 1.7), (.04, -1), 1.08, .5, FEAR), ('man2', '09_05', 'run', (1.55, 5.0), (-.02, -1), 1.0, .8, SCREAM), ('woman3', '35_22', 'run', (-.85, 2.7), (.06, -1), 1.05, .3, SCREAM), ('boy2', '09_03', 'run', (.55, 5.3), (-.10, -1), 1.05, .6, FEAR), ('man6', '16_45', 'run', (.05, 7.6), (.22, -1), 1.05, .2, SCREAM), ('clothwoman', '16_36', 'run', (-1.5, 9.4), (.10, -1), 1.05, .7, FEAR), ('man1', '09_09', 'run', (.95, 10.8), (.0, -1), 1.0, .4, SCREAM), ('man3', '35_18', 'run', (-.45, 12.5), (.05, -1), 1.05, .9, FEAR), ('woman2', '16_35', 'run', (1.7, 14.), (-.05, -1), 1.0, .15, FEAR), ('man5', '35_24', 'run', (-1.35, 15.5), (.1, -1), 1.0, .55, SCREAM)]
         for nm, cl, kd, st, tw, rate, ph, ex in spec:
             if only is not None and nm not in only: continue
             P = Person(J[nm], level=1); fn_ = gait(P.h, cl, kd, st, tw, T1, rate, ph); sd = hash(nm) % 97; rg = np.random.default_rng(len(nm) * 7 + ord(nm[-1])); lk = rg.random() < .35
@@ -76,21 +76,21 @@ class Eruption(Shot):
     def flick(s, t): return 1 + .13 * wob(t, 31, 4.2) + .07 * wob(t, 32, 9.)
     def blast(s, t): return key(t, (0, .42), (.22, .45), (.29, 2.6), (.5, 1.25), (1.2, 1.0), (2.45, 1.0), (2.62, 1.9), (3.1, 1.15), (4.5, 1.0))
     def camera(s, t):
-        C = s.head(t); u = sm(2.44, 4.32, t); u = u ** .80; a = np.radians(key(t, (0, 17), (2.44, 14)) + 160 * u ** 1.05); r = key(t, (0, .455), (2.44, .400)) + (2.65) * sm(0, 1, u) ** 1.5 + .35 * np.sin(np.pi * u); shake = sm(2.45, 2.7, t) * (1 - .45 * sm(2.9, 4.4, t)); hh = .0022 * np.array([wob(t, 41, .8), wob(t, 42, .7), wob(t, 43, .9)]) + shake * .018 * np.array([wob(t, 44, 5.5), wob(t, 45, 6.1), wob(t, 46, 5.)])
+        C = s.head(t); u = sm(2.42, 3.80, t); u = u ** .86; a = np.radians(key(t, (0, 17), (2.44, 14)) + 160 * u ** 1.05); r = key(t, (0, .455), (2.44, .400)) + (2.65) * sm(0, 1, u) ** 1.5 + .35 * np.sin(np.pi * u); shake = sm(2.45, 2.7, t) * (1 - .45 * sm(2.9, 4.4, t)); hh = .0022 * np.array([wob(t, 41, .8), wob(t, 42, .7), wob(t, 43, .9)]) + shake * .018 * np.array([wob(t, 44, 5.5), wob(t, 45, 6.1), wob(t, 46, 5.)])
         eye = C + np.array([-np.sin(a) * r, np.cos(a) * r, key(u, (0, -.045), (.4, .10), (1, -.42))]) + hh; at = C + np.array([-.012, 0, key(t, (0, -.014), (2.4, -.024))]); far = np.array([.02, 40., 13.8]); w = sm(.42, 1., u); d0 = (at - eye) / np.linalg.norm(at - eye); d1 = (far - eye) / np.linalg.norm(far - eye); lens = float(key(u, (0, 60), (.35, 34), (1, 23.5))); xs = key(u, (0, .42), (.25, .47), (.55, .60), (.8, .645), (1, .62)); off = np.arctan((xs - .5) * 36 * 9 / 16 / lens)
         ya = np.arctan2(C[0] - eye[0], C[1] - eye[1]) - off; pi_ = np.arcsin(d0[2]) * (1 - w) + np.arcsin(d1[2]) * w; d = np.array([np.sin(ya) * np.cos(pi_), np.cos(ya) * np.cos(pi_), np.sin(pi_)]); at = eye + d * 3 + hh * .6
         return eye, at, lens, 1.5 * wob(t, 47, .5) - 7 * np.sin(np.pi * u) * (u < 1), float(np.linalg.norm(eye - C) - .030 * (1 - u) + 1.5 * w)
     def frame(s, f):
         t = f / 60; b = s.blast(t) * s.flick(t); s.act.set(f); s.sweat.set(t); C = s.act.p.H.TH + s.act.p.H.RH @ ((s.act.p.H.eyeC['l'] + s.act.p.H.eyeC['r']) / 2)
-        wide = sm(2.44, 3.0, t)
+        wide = sm(2.44, 2.95, t)
         if not hasattr(s, 'L'):
             s.L = [bl.light('AREA', 'fire', (0, 0, 0), (0, 1, 0), 1, (1, .47, .17), .26), bl.light('AREA', 'fire2', (0, 0, 0), (0, 1, 0), 1, (1, .52, .20), .55), bl.light('AREA', 'cool', (0, 0, 0), (0, 1, 0), 1, (.42, .36, .95), .45), bl.light('AREA', 'rim', (0, 0, 0), (0, 1, 0), 1, (1, .46, .16), .25)]
         for o, d, p in zip(s.L, ((-.44, .16, -.24), (.10, .75, .10), (.50, .22, .26), (-.20, -.46, .30)), (2.1 * b, .22 * b, 1.7, 3.6 * (.6 + .4 * b))): l = C + np.array(d); o.matrix_world = Matrix_look(l, C + np.array([0, 0, -.03])); o.data.energy = p * (1 - .55 * wide)
         s.card.o.location = tuple(C + np.array([0., 1.25, .15])); s.card.set(t, .55 + .45 * min(b, 1.8)); s.key.data.energy = 1.9 * b * (.55 + .45 * wide); s.fill.data.energy = .42 * (.3 + .7 * wide); [setattr(l.data, 'energy', e * b) for l, e in zip(s.vent[:2], (1.3e8, 3.2e7))]
         s.fires.set(t)
-        gate = .15 + .85 * sm(2.3, 2.9, t); s.S.animate(t, .25 + 1.0 * gate); s.M.animate(t, .3 + 1.0 * gate); chaos(s.M, t - 2.35); s.col.set(t + 6, rise=.075, grow=1.5); fl = s.bolt.set(t); s.col.fl.outputs[0].default_value = .9 * fl; s.vent[2].data.energy = 1.6e8 * (1 + 3.5 * fl); fy = float(key(t, (3.70, 58), (4.05, 33), (4.32, 10.5), (4.50, -3.4))); s.surge.set(t, None if t < 3.70 else fy); s.sg.location = (-1.6, fy - 7.5, 6.5); s.sg.data.energy = 0 if t < 3.7 else 5200 * (1 + .25 * wob(t, 55, 6));  s.bombs.set(t - 1.2)
+        gate = .15 + .85 * sm(2.3, 2.9, t); s.S.animate(t, .25 + 1.0 * gate); s.M.animate(t, .3 + 1.0 * gate); chaos(s.M, t - 2.35); s.col.set(t + 6, rise=.075, grow=1.5); fl = s.bolt.set(t); s.col.fl.outputs[0].default_value = .16 * fl; s.vent[2].data.energy = 1.6e8 * (1 + 3.5 * fl); fy = float(key(t, (3.82, 60), (4.12, 34), (4.35, 10.5), (4.50, -3.4))); s.surge.set(t, None if t < 3.82 else fy); s.sg.location = (-1.6, fy - 7.5, 6.5); s.sg.data.energy = 0 if t < 3.82 else 5200 * (1 + .25 * wob(t, 55, 6));  s.bombs.set(t - 1.2)
         e, at, *_ = s.camera(t); e = np.array(e); fw = np.array(at) - e; fw /= np.linalg.norm(fw); m = e + fw * 2.6; s.ash.set(t, m - 2.7, m + 2.7, (.35, -1.2, -.75), .10); s.ember.set(t, m - 2.7, m + 2.7, (.2, -.9, .25), .25)
-        q = C * .55 + e * .45; s.near.set(t, q - [.24, .22, .26], q + [.24, .22, .26], (.10, -.10, -.16), .012); s.nemb.set(t, q - [.25, .2, .3], q + [.25, .2, .3], (.08, -.05, .14), .03); s.near.o.hide_render = s.nemb.o.hide_render = t > 2.6
+        q = C * .55 + e * .45; s.near.set(t, q - [.24, .22, .26], q + [.24, .22, .26], (.10, -.10, -.16), .012); s.nemb.set(t, q - [.25, .2, .3], q + [.25, .2, .3], (.08, -.05, .14), .03); s.near.o.hide_render = s.nemb.o.hide_render = t > 2.6; s.ash.o.hide_render = t < 2.46
         for A in s.crowd:
             A.show(f >= 148)
             if f >= 148: A.set(f)
@@ -123,7 +123,7 @@ class Title(Shot):
         for txt, z, sz in (('6 HOURS', .235, .50), ('EARLIER', -.02, .50)):
             c = bpy.data.curves.new(txt, 'FONT'); c.body = txt; c.font = f; c.size = sz; c.extrude = .035; c.bevel_depth = .006; c.bevel_resolution = 2; c.align_x = 'CENTER'; c.space_character = 1.06; o = bl.link(bpy.data.objects.new(txt, c)); o.rotation_euler = (math.pi / 2, 0, 0); c.materials.append(m); bpy.context.view_layer.update(); w = o.dimensions.x; k = (1.10 if txt[0] == '6' else 1.02) / w; o.scale = (k, k, k); o.location = (0, 0, z - .16); s.t.append(o)
         s.bg = Column(n=60, seed=31); rg = np.random.default_rng(5); s.bp = np.stack([rg.uniform(-2.2, 2.2, 60), rg.uniform(1.9, 4.2, 60), rg.uniform(-2.6, 2.6, 60)], 1); s.bk = rg.uniform(.45, .95, 60); s.bg.hz.inputs[0].default_value = 0.
-        s.ash = Flakes(1500, (.0022, .0085), (.62, .56, .52), seed=21, name='tash'); s.em = Flakes(120, (.0015, .004), glow=7, seed=22, name='tem'); s.near = Flakes(60, (.002, .006), (.7, .64, .58), seed=23, name='tnear')
+        s.ash = Flakes(2200, (.0030, .0115), (.80, .74, .68), seed=21, name='tash'); s.em = Flakes(120, (.0015, .004), glow=7, seed=22, name='tem'); s.near = Flakes(60, (.002, .006), (.7, .64, .58), seed=23, name='tnear')
         s.b1 = bl.light('POINT', 'bge', (-1.4, .15, -1.75), None, 60, (1, .26, .07), .3); s.b2 = bl.light('POINT', 'bgd', (1.55, .10, 2.0), None, 60, (1, .74, .44), .3)
         s.k1 = bl.light('AREA', 'ember', (-1.6, -1.3, -1.0), (0, 0, 0), 60, (1, .26, .07), .7); s.k2 = bl.light('AREA', 'dawn', (1.5, -1.5, 1.7), (0, 0, 0), 60, (1, .80, .52), .5); s.k3 = bl.light('AREA', 'back', (.3, 1.6, 1.3), (0, 0, 0), 60, (1, .70, .42), .9); s.key_camera(s.f0, s.f1)
     def camera(s, t): u = t - 4.5; return (.03 * np.sin(u), -3.25 + .20 * u, .02), (0, 0, -.02), 50., 0., 3.22 - .20 * u
@@ -162,19 +162,26 @@ class Walk(Morning):
         def m2(p, t): q = key(t, (6, .9), (7.0, .7), (7.35, .1), (8.3, .85)); return aim_head(p, np.array([.55 * q, -.84, .42 * q + .03]), .92, np.radians(5 * q))
         A = Actor(P, g, lambda t: {**ex(SMILE, t, 3, 1.25), 'mouthOpen': max(0, .10 + .16 * wob(t, 9, 3.2)) * sm(6.0, 6.4, t), 'closeL': blink(t, (6.7, 8.0)), 'closeR': blink(t, (6.7, 8.0))}, lambda t: (-9 * key(t, (6, .9), (7.6, .2), (8.3, .8)), -5), (.35, .14), [m1], hair=lambda t: dict(wind=(.001 * np.sin(t * 2), .0025, 0), sway=.0006)); A.prepare(s.f0, s.f1, s.tag)
         B = Actor(bro, g2, lambda t: {**ex(SMILE_BOY, t, 13, 1.35), 'mouthOpen': .12 + .10 * wob(t, 19, 2.4), 'closeL': blink(t, (6.45, 7.7)), 'closeR': blink(t, (6.45, 7.7))}, lambda t: (9 * key(t, (6, .9), (7.35, .0), (8.3, .8)), 5), (.35, .4), [m2], hair=lambda t: dict(wind=(.001 * np.sin(t * 2.4), .003, 0), sway=.0008)); B.prepare(s.f0, s.f1, s.tag); s.people += [A, B]; s.track = lambda t: g(t)['at'][1] + (g(t)['yaw'] @ g(t)['root'])[1]
-        if ok('fruitman'): H_ = Person(C['fruitman'], level=1, build=False); H_.make(1); s.add(H_, stand(H_.h, '18_08', (-2.62, 1.95, 0), 62, 3.), lambda t: talk(t, 4), [lambda p, t: aim_head(p, np.array([.8, -.35 + .2 * wob(t, 8, .4), -.05]), .8)])
-        if ok('baker'): H_ = Person(C['baker'], level=1, build=False); H_.make(1); s.add(H_, stand(H_.h, '19_08', (2.68, 4.4, 0), -70, 6.), lambda t: talk(t, 7), [lambda p, t: aim_head(p, np.array([-.85, -.3, -.05]), .75)])
+        if ok('fruitman'): H_ = Person(C['fruitman'], level=1, build=False); H_.make(1); s.add(H_, stand(H_.h, '18_08', (-1.30, 3.55, 0), 22, 3., .7), lambda t: talk(t, 4), [lambda p, t: aim_head(p, np.array([.55, -.85 + .2 * wob(t, 8, .4), -.12]), .85)], tray='apple')
+        if ok('baker'): H_ = Person(C['baker'], level=1, build=False); H_.make(1); s.add(H_, stand(H_.h, '19_08', (1.22, 4.55, 0), -24, 6., .7), lambda t: talk(t, 7), [lambda p, t: aim_head(p, np.array([-.45 + .3 * wob(t, 9, .3), -.9, -.10]), .85)], tray='loaf')
         if ok('clothwoman'): H_ = Person(C['clothwoman'], level=1, build=False); H_.make(1); s.add(H_, stand(H_.h, '18_08', (1.15, 8.4, 0), 20, 9.), lambda t: talk(t, 5))
         if ok('man3'): H_ = Person(C['man3'], level=1, build=False); H_.make(1); s.add(H_, stand(H_.h, '19_08', (-.95, 7.0, 0), 95, 2.), lambda t: talk(t, 6))
         if ok('man4'): H_ = Person(C['man4'], level=1, build=False); H_.make(1); s.add(H_, stand(H_.h, '18_08', (-.10, 7.35, 0), -70, 12.), lambda t: talk(t, 8))
-        if ok('woman1'): H_ = Person(C['woman1'], level=1, build=False); H_.make(1); s.add(H_, gait(H_.h, '07_04', 'walk', (1.18, 2.6), (.02, 1), 6., 1., .4), lambda t: talk(t, 9), carry=True)
+        if ok('woman1'): H_ = Person(C['woman1'], level=1, build=False); H_.make(1); s.add(H_, gait(H_.h, '07_04', 'walk', (1.30, 1.2), (.02, 1), 6., .9, .4), lambda t: talk(t, 9), carry=True)
         if ok('woman3'): H_ = Person(C['woman3'], level=1, build=False); H_.make(1); s.add(H_, gait(H_.h, '08_04', 'walk', (.95, 12.2), (-.04, -1), 6., 1., .1), lambda t: talk(t, 10), jar=True)
         if ok('man1'): H_ = Person(C['man1'], level=1, build=False); H_.make(1); s.add(H_, gait(H_.h, '07_06', 'walk', (-.9, 11.), (.02, 1), 6., 1., .7), lambda t: talk(t, 11))
-        if ok('boy2'): H_ = Person(C['boy2'], level=1, build=False); H_.make(1); s.add(H_, gait(H_.h, '09_03', 'run', (1.05, 1.0), (.05, -1), 7.15, .92, .2), lambda t: ex(SMILE, t, 40, 1.2), win=8)
-        if ok('girl'): H_ = Person(C['girl'], level=1, build=False); H_.make(1); s.add(H_, gait(H_.h, '16_35', 'run', (1.22, 2.25), (.04, -1), 7.15, .92, .6), lambda t: ex(SMILE, t, 50, 1.2), win=8)
+        if ok('boy2'): H_ = Person(C['boy2'], level=1, build=False); H_.make(1); s.add(H_, gait(H_.h, '09_03', 'run', (-.80, .15), (.01, 1), 7.2, .92, .2), lambda t: ex(SMILE, t, 40, 1.2), win=8)
+        if ok('girl'): H_ = Person(C['girl'], level=1, build=False); H_.make(1); s.add(H_, gait(H_.h, '16_35', 'run', (-.62, -1.15), (-.02, 1), 7.2, .95, .6), lambda t: ex(SMILE, t, 50, 1.2), win=8)
         from creatures import Birds; s.birds = Birds(9, (.07, .07, .09), .17, seed=1); s.key_camera(s.f0, s.f1)
-    def add(s, H_, fn, expr, mods=(), carry=False, jar=False, win=12):
+    def add(s, H_, fn, expr, mods=(), carry=False, jar=False, win=12, tray=None):
         mods = list(mods)
+        if tray:
+            if not hasattr(s, 'trays'): s.trays = []
+            q0 = fn(6.5); F = q0['yaw'] @ q0['RW']['root'] @ np.array([0, -1., 0]); F[2] = 0; F /= np.linalg.norm(F); Sd = np.array([-F[1], F[0], 0]); zc = H_.hgt * .585
+            cen = lambda t: (lambda q: q['at'] + q['yaw'] @ (q['root'] * [1, 1, 0]) + F * .37 + np.array([0, 0, zc + .008 * np.sin(t * 2.1)]))(fn(t)); T = [(s.M.put('basket', (0, 0, 0), (0, 0, 0), .92), np.zeros(3), 0.)]; rg = np.random.default_rng(len(tray))
+            if tray == 'apple': T += [(s.M.put('apple', (0, 0, 0), (0, 0, 0), 1.05), np.array([.075 * a + (b % 2) * .037, .066 * b, .125 + (.052 if abs(a) + abs(b) < 2 else 0)]), rg.uniform(0, 6)) for a in (-1, 0, 1) for b in (-1, 0, 1)] + [(s.M.put('pomeg', (0, 0, 0), (0, 0, 0), .9), np.array([.02, .01, .225]), 1.)]
+            else: T += [(s.M.put('loaf', (0, 0, 0), (0, 0, 0), .92), np.array([a, b, z]), i) for i, (a, b, z) in enumerate(((-.07, -.06, .10), (.09, .03, .11), (-.03, .10, .14), (.01, -.02, .19)))]
+            s.trays.append((cen, T)); mods += [lambda p, t: reach(H_.h, p, 'L', cen(t) + Sd * .215 * sgn + np.array([0, 0, .055]), 1., (.7, .5, -.7), hand=look_hand(H_.h, 'L', F + np.array([0, 0, -.2]), -Sd * sgn)), lambda p, t: reach(H_.h, p, 'R', cen(t) - Sd * .215 * sgn + np.array([0, 0, .055]), 1., (.7, .5, -.7), hand=look_hand(H_.h, 'R', F + np.array([0, 0, -.2]), Sd * sgn))]; sgn = 1.
         if jar:
             T = s.M.put('jug', (0, 0, 0), (0, 0, 0), .42); s.jar = (H_, T); mods.append(lambda p, t: reach(H_.h, p, 'R', p['at'] + p['yaw'] @ (p['root'] * [1, 1, 0]) + np.array([.17, -.02, H_.hgt + .10]), 1., (1., .1, .2)))
         A = Actor(H_, fn, expr, lambda t: (0, 0), (.45, .45), mods); A.prepare(s.f0, s.f1, s.tag, win=win); s.people.append(A)
@@ -185,6 +192,8 @@ class Walk(Morning):
     def frame(s, f):
         t = f / 60; s.common(f)
         if hasattr(s, 'jar'): H_, T = s.jar; H = H_.H; T.set(H.TH + H.RH @ (H.top + [0, 0, .012]), (0, 0, 1))
+        for cen, T in getattr(s, 'trays', []):
+            for o, d, a in T: o.set(cen(t) + d, (0, 0, a))
         if hasattr(s, 'basket'): H_, T = s.basket; j = H_.h.ix['spine02']; T.set(H_.P[j] + H_.R[j] @ np.array([-.27, -.06, -.02]), (0, 0, 0))
         for i in range(9): a = t * .9 + i * .75; r = 7 + i * 1.1; p = np.array([r * np.sin(a) * .8, 17 + r * np.cos(a), 9.5 + 1.2 * np.sin(a * 1.7 + i)]); d = np.array([np.cos(a) * .8, -np.sin(a), .2 * np.cos(a * 1.7 + i)]); s.birds.set(i, p, d, t, 5.5, .7, .5)
 
@@ -201,11 +210,12 @@ class Fruit(Morning):
         f1 = stand(P.h, '18_08', (*s.HP, 0), -88, 14., .6); f2 = stand(B.h, '19_08', (*s.BP, 0), -84, 15., .6); hb = B.hgt
         hand2 = lambda t: key(t, (8.2, (-1.50, 2.02, 1.02)), (8.50, a0 + [.085, .02, .085]), (8.66, a0 + [.080, .02, .050]), (8.78, a0 + [.080, .02, .055]), (9.12, (-1.58, 2.02, 1.10)), (9.55, (-1.56, 1.99, 1.16)), (10.6, (-1.55, 2.0, 1.14)))
         def m2(p, t): p = lean(p, x=key(t, (8.2, 6), (8.62, 13), (9.15, 0), (10.6, -2))); q = key(t, (8.2, 0), (8.72, 0), (9.10, 1), (10.6, 1)); d = np.array([-.72, -.20, -.42]) * (1 - q) + np.array([-.62, -.62, .42]) * q + [0, .05 * wob(t, 82, .8), .07 * blink(t, (9.5, 9.9, 10.25), .25)]; p = aim_head(p, d, .97, np.radians(-9 * q)); return reach(B.h, p, 'L', hand2(t), 1., (.45, .3, -.9), hand=slerp(look_hand(B.h, 'L', (-.75, .0, -.55), (.1, 0, -1)), look_hand(B.h, 'L', (-.25, -.35, .9), (-.45, -.75, .35)), sm(8.80, 9.15, t)))
-        def top(t): w = t - 9.1; return np.array([s.BP[0] + .075 + .022 * np.cos(w * 14), s.BP[1] - .055 + .035 * np.sin(w * 14), hb + .045 + .010 * np.sin(w * 28)])
-        def m1(p, t): p = lean(p, x=key(t, (8.2, 3), (9.1, 5), (10.6, 4)), z=5, y=3); q = sm(8.65, 9.05, t); d = np.array([-.86, .22, -.30]) * (1 - q) + np.array([-.74, .52, -.26]) * q + [0, .04 * wob(t, 83, .7), .05 * blink(t, (9.4, 9.75, 10.1), .22)]; p = aim_head(p, d, .97, np.radians(8)); w = sm(8.80, 9.14, t); return reach(P.h, p, 'R', key(t, (8.2, (-1.34, 1.93, .97)), (8.62, (-1.33, 1.94, .99)), (8.92, (-1.20, 1.96, 1.36)), (9.14, top(9.14))) * (1 - w) + top(t) * w, 1., (.9, .5, -.3), hand=look_hand(P.h, 'R', (-.35, .75, -.35), (0, 0, -1)))
+        crown = B.H.top - (B.H.eyeC['l'] + B.H.eyeC['r']) / 2; s.bh = lambda t: np.array([-1.3, 2.2, 1.2])
+        def top(t): w = t - 9.1; return s.bh(t) + np.array([.075 + .018 * np.cos(w * 14), -.085 + .030 * np.sin(w * 14), crown[2] + .030 + .010 * np.sin(w * 28)])
+        def m1(p, t): p = lean(p, x=key(t, (8.2, 3), (9.1, 5), (10.6, 4)), z=5, y=3); q = sm(8.65, 9.05, t); d = np.array([-.86, .22, -.30]) * (1 - q) + np.array([-.74, .52, -.26]) * q + [0, .04 * wob(t, 83, .7), .05 * blink(t, (9.4, 9.75, 10.1), .22)]; p = aim_head(p, d, .97, np.radians(8)); w = sm(8.80, 9.14, t); return reach(P.h, p, 'R', key(t, (8.2, (-1.34, 1.93, .97)), (8.62, (-1.33, 1.94, .99)), (8.92, (-1.20, 1.96, 1.36)), (9.14, top(9.14))) * (1 - w) + top(t) * w, 1., (.9, .5, -.3), hand=look_hand(P.h, 'R', (-.30, .85, -.30), (0, -.25, -1)))
         laugh = lambda t, k: max(0, .16 + .16 * np.sin(t * 17 + k)) * sm(9.0, 9.3, t)
-        s.people += [Actor(P, f1, lambda t: {**ex(SMILE, t, 61, .80 + .30 * sm(8.8, 9.2, t)), 'mouthOpen': laugh(t, 0), 'closeL': blink(t, (8.65, 10.2)), 'closeR': blink(t, (8.65, 10.2))}, lambda t: (4, -5), (.4, .16), [m1]), Actor(B, f2, lambda t: {**ex(SMILE_BOY, t, 62, .65 + .45 * sm(8.8, 9.2, t)), 'mouthOpen': laugh(t, 2.) + .06, 'closeL': blink(t, (8.45, 9.5)), 'closeR': blink(t, (8.45, 9.5))}, lambda t: (key(t, (8.2, 0), (9.1, -5)), key(t, (8.2, -8), (9.1, 5))), (.95, .35), [m2], hair=lambda t: dict(wind=np.array([.006 * np.sin(t * 14), .006 * np.cos(t * 14), -.002]) * sm(9.05, 9.2, t), sway=.0006))]
-        [A.prepare(s.f0, s.f1, s.tag) for A in s.people]
+        Ab = Actor(B, f2, lambda t: {**ex(SMILE_BOY, t, 62, .65 + .45 * sm(8.8, 9.2, t)), 'mouthOpen': laugh(t, 2.) + .06, 'closeL': blink(t, (8.45, 9.5)), 'closeR': blink(t, (8.45, 9.5))}, lambda t: (key(t, (8.2, 0), (9.1, -5)), key(t, (8.2, -8), (9.1, 5))), (.95, .35), [m2], hair=lambda t: dict(wind=np.array([.006 * np.sin(t * 14), .006 * np.cos(t * 14), -.002]) * sm(9.05, 9.2, t), sway=.0006)); Ab.prepare(s.f0, s.f1, s.tag); s.bh = head_track(Ab, s.f0, s.f1, 5.)
+        Ap = Actor(P, f1, lambda t: {**ex(SMILE, t, 61, .80 + .30 * sm(8.8, 9.2, t)), 'mouthOpen': laugh(t, 0), 'closeL': blink(t, (8.65, 10.2)), 'closeR': blink(t, (8.65, 10.2))}, lambda t: (4, -5), (.4, .16), [m1]); Ap.prepare(s.f0, s.f1, s.tag); s.people += [Ap, Ab]
         def add(nm, fn, e, mods=(), fg=(.4, .4)): s.cast(C[nm], fn, e, mods=mods, fingers=fg)
         H = lambda nm: Human_of(C[nm])
         if ok('baker'): add('baker', stand(H('baker'), '19_08', (2.68, 3.9, 0), -110, 7.), lambda t: talk(t, 7))
