@@ -1,0 +1,46 @@
+KURU_V3@7 LUFS -12.7 crest 11.8 | off -2.1 bas -2.7 b8 -3.9 bloom 100 | clar 15.0 steady 0.62 mud 2.7 | pulse 0.38/0.74/0.77 | phone -6.8 mono -0.14 side -17.2 harsh -21.8 grit -24.8/-21.5
+      bands -17 0 -4 -13 -13 -11 -16 -20 -25 -30  sub16 0 -2 -0 -5 -0 -3 -0 -5 -0 -3 -0 -6 -1 -3 -2 -6  hi16 -1 -10 -6 -2 -0 -10 -5 -9 -2 -11 -2 -4 0 -6 -2 -7
+KURU_V3@48 LUFS -11.9 crest 11.1 | off -2.5 bas -3.1 b8 -6.0 bloom 104 | clar 12.5 steady 0.42 mud 3.3 | pulse 0.35/0.72/0.76 | phone -6.1 mono -0.15 side -17.0 harsh -21.0 grit -21.9/-18.0
+      bands -14 0 -4 -14 -12 -10 -15 -19 -25 -30  sub16 0 -2 -1 -4 -1 -3 -0 -4 -0 -3 -1 -5 -1 -3 -6 -6  hi16 -2 -10 -2 -1 -0 -8 -4 -9 -5 -6 0 -4 -0 -4 -1 -7
+TETANUS@4 LUFS -13.0 crest 12.5 | off -2.8 bas -5.5 b8 -4.6 bloom 107 | clar 12.4 steady 0.61 mud 1.2 | pulse 0.82/0.72/0.67 | phone -3.0 mono -0.43 side -11.7 harsh -21.1 grit -22.9/-20.5
+      bands -23 0 -7 -14 -8 -8 -10 -17 -25 -29  sub16 0 -2 -1 -4 -0 -2 -1 -4 -0 -2 -2 -6 -0 -2 -1 -4  hi16 -4 -4 -2 -3 0 -1 -3 -5 -4 -5 -4 -4 -2 -6 -3 -3
+TETANUS@39 LUFS -11.8 crest 12.5 | off -3.4 bas -7.2 b8 -6.1 bloom 102 | clar 11.7 steady 0.55 mud 1.4 | pulse 0.41/0.63/0.55 | phone -2.4 mono -0.53 side -10.3 harsh -20.5 grit -21.6/-19.4
+      bands -22 0 -7 -12 -5 -7 -8 -16 -23 -26  sub16 0 0 -1 -6 -0 -0 -2 -4 -0 0 -1 -4 -0 -1 -3 -6  hi16 -4 -4 -4 -4 0 -2 -3 -5 -4 -5 -4 -3 -2 -8 -4 -4
+JF_V2@0 LUFS -12.5 crest 12.5 | off -2.3 bas -4.0 b8 -2.7 bloom 154 | clar 11.7 steady 0.27 mud 2.5 | pulse 0.39/0.57/0.55 | phone -3.9 mono -0.12 side -17.7 harsh -19.0 grit -20.3/-17.8
+      bands -23 0 -6 -9 -8 -9 -12 -16 -25 -33  sub16 0 -1 -0 -5 -1 -2 -3 -8 -0 -0 -1 -4 -2 -3 -2 -4  hi16 -5 -9 -5 -8 -1 -5 -2 -4 -4 -8 -3 -2 0 -2 -3 -7
+BM_V3@0 LUFS -12.5 crest 12.4 | off -2.1 bas -2.7 b8 -3.7 bloom 162 | clar 13.2 steady 0.47 mud 2.5 | pulse 0.40/0.57/0.77 | phone -3.2 mono -0.19 side -15.4 harsh -18.4 grit -22.4/-19.7
+      bands -18 0 -6 -10 -6 -7 -12 -16 -20 -32  sub16 0 2 1 -3 1 1 -2 -2 0 3 2 -3 1 1 -1 -1  hi16 -8 -9 -7 -8 -1 -6 -7 -11 -8 -8 -6 -7 0 -3 -4 -6
+DANCING_DEAD_V1_FORBIDDEN_DANCE
+LUFS -12.5 crest 11.1 | off -2.7 bas -3.5 b8 -2.2 bloom 81 | clar 15.6 steady 0.32 mud 2.5 | pulse 0.42/0.60/0.69 | phone -4.5 mono -0.17 side -16.0 harsh -20.0 grit -23.0/-18.2
+      bands -15 0 -4 -8 -10 -7 -15 -19 -19 -29  sub16 0 -2 0 -4 0 -3 -2 -5 -0 -3 -0 -5 -2 -3 -2 -7  hi16 -5 -15 -2 -14 -2 -10 -3 -6 -9 -8 0 -14 -1 -14 -4 -15
+      per bar LUFS -13.1 -13.1 -12.5 -12.7 -12.6 -12.5 -11.5 -12.3   voice band 300-3k -18.7 -16.4 -18.0 -18.0 -18.0 -17.1 -17.2 -15.8   first 0.5 s -11.9
+      stems re kick kick:0.0 bass:-0.8 vox_sing:-3.2 lead:-4.3 cajon:-8.0 clap:-8.5 fx_music:-8.8 talk:-9.4 low:-10.5 boom:-10.7 lead_bk:-12.1 lead_fl:-12.7 lead_lo:-12.9 vox_men:-13.0 fx_voice:-13.5 bob2:-13.5 bob:-14.1 shek:-15.5 hat:-16.5 fx:-17.2 lead_hi:-17.2 vox_pad:-17.7 conga:-17.8 shk:-18.5 bubble:-18.7 crash:-21.7 clave:-21.9
+      lead pitch: median +0 c, beyond 35 c: 0 of 50 []
+      bass pitch: median +2 c, beyond 35 c: 1 of 48 [(8.2836, 30, 37)]
+      stranger's ear: hears 98 % of the lead notes, ranks 84 % first
+      720000 frames, first sound 0.5 ms, true peak -2.38 dBTP, sharpest HF step 0.232 at 1.35 s, final hit 14.33 s
+DANCING_DEAD_V2_THE_DEAD_ARE_DANCING
+LUFS -12.6 crest 11.6 | off -3.2 bas -3.5 b8 -2.8 bloom 79 | clar 11.9 steady 0.45 mud 3.3 | pulse 0.25/0.63/0.74 | phone -4.3 mono -0.17 side -15.4 harsh -19.1 grit -23.5/-21.1
+      bands -24 0 -4 -9 -8 -8 -14 -16 -21 -32  sub16 0 -4 -1 -3 0 -1 -2 -4 0 -4 -2 -4 -0 -3 -3 -4  hi16 -4 -13 -7 -4 0 -12 -0 -12 -4 -13 -2 -8 -1 -10 -4 -7
+      per bar LUFS -12.8 -13.6 -12.4 -12.7 -12.3 -12.8 -11.8 -11.6   voice band 300-3k -17.8 -18.3 -17.2 -17.3 -16.9 -17.7 -16.1 -15.3   first 0.5 s -13.4
+      stems re kick kick:0.0 bass:-0.6 lead:-4.4 fx_music:-7.9 vox_eh:-8.0 lead_gt:-8.5 clap:-9.1 boom:-11.9 conga:-12.5 comp:-12.5 lead_th:-12.9 lead_pz:-13.0 bob:-13.0 log:-14.0 lead_oct:-14.0 snap:-14.0 stomp:-14.9 fx_voice:-17.2 fx:-18.2 ghost:-18.5 hat:-18.5 body:-18.5 shk:-19.5 crash:-21.8 clave:-22.9
+      lead pitch: median +0 c, beyond 35 c: 0 of 43 []
+      bass pitch: median +3 c, beyond 35 c: 1 of 67 [(11.2568, 33, 45)]
+      stranger's ear: hears 100 % of the lead notes, ranks 100 % first
+      720000 frames, first sound 0.5 ms, true peak -2.35 dBTP, sharpest HF step 0.194 at 5.91 s, final hit 14.55 s
+DANCING_DEAD_V3_LAST_CELEBRATION
+LUFS -12.6 crest 11.1 | off -2.2 bas -2.9 b8 -3.7 bloom 60 | clar 11.6 steady 0.22 mud 3.2 | pulse 0.17/0.41/0.60 | phone -5.0 mono -0.14 side -17.1 harsh -17.8 grit -22.0/-21.2
+      bands -16 0 -6 -11 -11 -10 -15 -16 -23 -34  sub16 0 -1 -2 -6 -1 -0 0 -3 -0 -0 -1 -4 -0 -1 -0 -2  hi16 -2 -6 -7 -4 -1 -13 0 -12 -2 -6 -8 -3 -2 -12 -0 -10
+      per bar LUFS -13.6 -13.8 -12.6 -12.9 -12.6 -12.7 -11.9 -11.2   voice band 300-3k -19.9 -19.8 -19.1 -18.7 -18.4 -18.9 -17.2 -15.4   first 0.5 s -14.0
+      stems re kick kick:0.0 bass:-0.4 lead:-4.3 clap:-8.4 fx_music:-9.8 vox_ho:-9.9 feet:-10.1 iron:-11.4 low:-11.5 lead_hi:-11.5 boom:-11.8 answer:-12.0 bob:-13.5 bob2:-13.6 snare:-13.6 tom:-14.2 fx_voice:-14.4 lead_lo:-15.0 lead_vc:-15.5 hat:-16.5 djem:-16.6 vox_sw:-18.3 shk:-19.1 bell:-20.0 crash:-21.7
+      lead pitch: median -1 c, beyond 35 c: 0 of 79 []
+      bass pitch: median -4 c, beyond 35 c: 2 of 69 [(6.7312, 31, 71), (8.496, 36, -36)]
+      stranger's ear: hears 97 % of the lead notes, ranks 91 % first
+      720000 frames, first sound 0.6 ms, true peak -2.39 dBTP, sharpest HF step 0.160 at 11.25 s, final hit 14.12 s
+== DANCING_DEAD_V1_FORBIDDEN_DANCE.mid
+  b7 step 10  C#2-D4  [('bass/vox_sing', 97)]
+  bass on kick: [(8, 0.0, 'F#1')] runs into kick: []
+== DANCING_DEAD_V2_THE_DEAD_ARE_DANCING.mid
+  bass on kick: [(8, 0.0, 'A1')] runs into kick: []
+== DANCING_DEAD_V3_LAST_CELEBRATION.mid
+  bass on kick: [(7, 8.0, 'F1'), (7, 11.0, 'F#1'), (7, 14.0, 'G1'), (8, 0.0, 'C2')] runs into kick: []
