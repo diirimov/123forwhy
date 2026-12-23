@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_flesh','jf_head','ds_face','jf_body','ds_cast','jf_act','ds_beats','ds_base','ds_dark','ds_studio','ds_inside','ds_nora','ds_ward','ds_end','ds_text'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();dsPrintsInit();darkInit();for(const f of ['studioInit','insideInit','noraInit','wardInit','endInit','textInit'])if(typeof window[f]==='function')window[f]();})();
+</script></body></html>

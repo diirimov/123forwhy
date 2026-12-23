@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2400" height="1500"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_flesh','jf_head','ds_face'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+const fear={browIn:1,browPinch:.8,lidU:1.4,pupil:.7,wet:.6,lookX:.2};
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1500,[[0,'#6c6a60'],[1,'#8a7a66']]);x.fillRect(0,0,2400,1500);
+const L={x:.6,rim:'#ffd9a0',rimK:.8,amb:'#203038',sh:1};
+const E=[['leo',{smile:.8,open:.25,cheek:.8,lidL:.4}],['leo',{ris:.45,mass:.6,browIn:.5,browPinch:.6,lidU:1.2}],['leo',Object.assign({ris:1,mass:1,sweat:.7,fas:1,rR:.2},fear)],['leo',Object.assign({ris:1.1,mass:1,sweat:.7,fas:1,rL:.2,yaw:.35},fear)],['nora',{smile:.9,open:.4,cheek:.8,lidL:.4,yaw:-.1}],
+['nora',{browIn:1,browPinch:.7,lidU:1.4,open:.3,sad:.3,yaw:.2}],['okafor',{yaw:-.15,browPinch:.4,browIn:.2}],['nurse',{yaw:.1}],['girl',{smile:.7,open:.2,cheek:.6}],['boy',{smile:.5,yaw:.15}],['dancerM',{smile:.9,open:.4,cheek:.8,yaw:-.2}],['dancerF',{smile:.9,open:.35,cheek:.7,yaw:.2}],['father',{smile:.5,yaw:.1}]];
+E.forEach(([id,e],i)=>{const r=i<5?0:1,c=r?i-5:i;const X=r?150+c*300:240+c*480,Y=r?1160:420,s=r?.6:1.1;dsHead(x,id,X,Y,s,Object.assign({wind:.3},e),L,t);});}
+</script></body></html>
