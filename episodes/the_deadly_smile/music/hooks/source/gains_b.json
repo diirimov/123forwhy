@@ -1,0 +1,23 @@
+{
+ "bass": 12.82,
+ "boom": -6.32,
+ "clap": 7.96,
+ "clap3": 11.78,
+ "comp": -1.42,
+ "crash": -7.12,
+ "frame": -0.03,
+ "hat": -0.02,
+ "kick": 0.0,
+ "lead": 3.58,
+ "lead_rd": -2.03,
+ "lead_th": -5.48,
+ "lead_vn": -6.04,
+ "ohat": -0.9,
+ "pah": -1.07,
+ "snare": 5.85,
+ "stomp": 3.3,
+ "strings": -4.06,
+ "swirl": -3.49,
+ "tamb": -2.23,
+ "tom": 1.8
+}

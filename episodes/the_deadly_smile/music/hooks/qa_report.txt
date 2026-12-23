@@ -1,0 +1,32 @@
+THE_DEADLY_SMILE_A
+LUFS -12.6 crest 11.2 | off -3.4 bas -2.6 b8 -0.4 bloom 99 | clar 10.5 steady 0.45 mud 0.5 | pulse 0.29/0.51/0.68 | phone -5.1 mono -0.31 side -14.4 harsh -19.0 grit -23.5/-21.1
+      bands -16 0 -5 -12 -12 -11 -15 -17 -23 -32  sub16 0 -1 -4 -6 -2 -0 -3 -5 -2 -2 -4 -5 -4 -4 -6 -7  hi16 -3 -2 0 -2 -1 -6 -0 -4 -4 -4 -0 -1 -0 -3 -1 -3
+      GROOVE bars 3-5: between-vs-on kicks -3.6 dB | one-beat pulse low 0.44 full 0.72
+      per bar LUFS -12.9 -13.6 -12.4 -12.4 -12.5 -13.3 -11.5 -11.7   voice band 300-3k -19.4 -19.2 -17.7 -18.3 -18.0 -18.6 -16.3 -17.5   first 0.5 s -12.4
+      stems re kick bass:0.9 kick:0.0 lead:-3.8 vox_hum:-5.4 vox_ha:-6.8 lead_hp:-7.1 rip:-7.4 clap:-9.1 snare:-9.2 answer:-9.4 lead_lo:-9.6 tom:-9.7 lead_hi:-9.8 fx_music:-10.0 clav:-11.1 boom:-11.5 conga:-12.6 jaw:-13.7 fx_voice:-14.2 ohat:-14.2 trem:-17.7 crash:-18.5 tamb:-19.5 ghost:-19.6 hat:-19.7
+      lead pitch: median +3 c, beyond 35 c: 0 of 57 []
+      bass pitch: median -1 c, beyond 35 c: 0 of 95 []
+      stranger's ear: hears 98 % of the lead notes, ranks 96 % first
+      756000 frames, first sound 0.6 ms, true peak -2.40 dBTP, sharpest HF step 0.216 at 13.39 s, final hit 14.77 s
+--
+THE_DEADLY_SMILE_B
+LUFS -12.5 crest 11.0 | off -3.5 bas -3.6 b8 -5.9 bloom 50 | clar 10.2 steady 0.54 mud -0.7 | pulse 0.33/0.53/0.65 | phone -4.8 mono -0.15 side -17.1 harsh -18.9 grit -22.3/-18.9
+      bands -16 0 -5 -12 -12 -10 -12 -17 -23 -34  sub16 0 -2 -5 -6 -2 -3 -4 -5 -2 -3 -4 -5 -3 -4 -5 -4  hi16 -1 -3 -1 -0 -1 -2 -2 -2 -2 -3 -1 -1 0 -1 -1 -2
+      GROOVE bars 3-5: between-vs-on kicks -2.7 dB | one-beat pulse low 0.41 full 0.78
+      per bar LUFS -13.1 -13.8 -12.7 -12.6 -12.6 -12.7 -11.3 -12.4   voice band 300-3k -19.4 -19.0 -18.1 -17.9 -17.9 -17.9 -16.7 -16.8   first 0.5 s -12.3
+      stems re kick bass:1.2 kick:0.0 lead:-4.4 clap3:-5.3 lead_rd:-6.5 fx_music:-8.0 tom:-8.1 stomp:-9.5 snare:-10.1 lead_vn:-10.8 lead_th:-10.9 clap:-11.1 swirl:-11.1 strings:-11.5 boom:-11.9 frame:-12.1 pah:-12.4 comp:-12.9 tamb:-15.1 ohat:-16.6 crash:-18.9 hat:-21.1
+      lead pitch: median +3 c, beyond 35 c: 0 of 49 []
+      bass pitch: median +1 c, beyond 35 c: 0 of 62 []
+      stranger's ear: hears 100 % of the lead notes, ranks 96 % first
+      739200 frames, first sound 0.5 ms, true peak -2.41 dBTP, sharpest HF step 0.178 at 9.54 s, final hit 14.55 s
+--
+THE_DEADLY_SMILE_C
+LUFS -12.5 crest 11.3 | off -3.1 bas -4.5 b8 -3.8 bloom 117 | clar 10.1 steady 0.54 mud -1.2 | pulse 0.28/0.55/0.49 | phone -5.4 mono -0.13 side -18.1 harsh -18.7 grit -21.9/-19.4
+      bands -14 0 -5 -11 -13 -11 -12 -17 -24 -33  sub16 0 -3 -4 -3 -1 -1 -2 -4 -1 -1 -3 -4 -3 -2 -4 -5  hi16 -4 -4 -2 -0 0 -3 -0 -3 -4 -3 -1 -3 -0 -4 -1 -5
+      GROOVE bars 3-5: between-vs-on kicks -3.2 dB | one-beat pulse low 0.36 full 0.65
+      per bar LUFS -12.8 -13.2 -12.5 -12.4 -12.5 -12.4 -11.7 -12.6   voice band 300-3k -19.8 -18.9 -19.1 -18.6 -19.0 -18.1 -16.7 -17.9   first 0.5 s -13.3
+      stems re kick bass:0.6 kick:0.0 lead:-3.8 horns:-7.5 lead_tp:-9.3 snare:-9.5 clap:-10.0 snap:-10.1 fx_music:-10.6 lead_oct:-10.8 syn:-10.9 boom:-11.9 strings:-12.1 rhodes:-12.5 clav:-13.4 conga:-14.5 ohat:-15.5 bongo:-16.0 crash:-18.9 ghost:-19.0 hat:-19.5 cow:-19.9 tamb:-20.4
+      lead pitch: median +0 c, beyond 35 c: 0 of 49 []
+      bass pitch: median +1 c, beyond 35 c: 2 of 85 [(7.5143, 28, -78), (12.0381, 33, -52)]
+      stranger's ear: hears 100 % of the lead notes, ranks 90 % first
+      768000 frames, first sound 0.5 ms, true peak -2.44 dBTP, sharpest HF step 0.218 at 4.28 s, final hit 15.24 s
