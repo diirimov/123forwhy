@@ -13,7 +13,7 @@ pad = SR; q = np.concatenate([m[-pad:], m, m[:pad]]); lo = signal.sosfiltfilt(si
 bed = m.copy(); bed[:w1] = (lo * lin(-DLOW * d)[:, None] + (m - lo) * lin(-DUCK * d)[:, None])[:w1]; mix = bed + V[:, None]
 x = sf.read(F + "/assets/sfx/SFX_FULL.wav", always_2d=True)[0][:N]
 # the moments that may be heard: (from, to, dB). The first three are the approved opening's
-L = [(.88, 1.10, 8.5), (12.25, 12.45, 9), (14.54, 14.80, 5), (29.08, 29.50, 5), (29.52, 32.0, 3), (36.18, 36.9, 5), (38.62, 39.2, 3), (41.35, 41.75, 9), (41.96, 42.3, 6), (43.2, 43.62, 5), (43.63, 44.05, 7), (44.3, 45.0, 6), (45.67, 46.0, 8), (47.25, 48.6, 8), (49.1, 50.4, 6), (54.85, 55.3, 3), (56.5, 58.1, 3), (59.2, 60, 2)]
+L = [(.88, 1.10, 8.5), (12.25, 12.45, 9), (14.54, 14.80, 5), (29.08, 29.50, 5), (29.52, 32.0, 3), (36.18, 36.9, 5), (38.62, 39.2, 3), (41.35, 41.75, 9), (41.96, 42.3, 6), (43.2, 43.62, 5), (43.73, 44.09, 7), (44.45, 45.0, 6), (45.67, 46.0, 8), (47.25, 48.6, 8), (49.1, 50.4, 6), (54.85, 55.3, 3), (56.5, 58.1, 3), (59.2, 60, 2)]
 ev = np.zeros(N); tt = np.arange(N) / SR
 for t0, t1, g in L: ev = np.maximum(ev, np.interp(tt, [t0 - .05, t0, t1, t1 + .2], [0, g, g, 0]))
 x = x * lin(ev)[:, None] * lin(a.sfx_gain - DSFX * d)[:, None]; pk4 = lambda y: np.abs(signal.resample_poly(y, 4, 1, axis=0)).max(1).reshape(-1, 4).max(1)

@@ -15,6 +15,8 @@ const VIEW={
  kitchen(c,t){const m=window.M||2,cam=window.CAM||[0,{x:-70,y:128,z:300,f:1250,hy:930,r:0.01},{x:118,y:146,z:430,f:1320,hy:900,r:0},{x:205,y:142,z:250,f:1450,hy:820,r:-0.01}][m];s2Kitchen(c,cam,t,{spill:window.SP||0});s2TubBack(c,cam,t,{});s2TubFront(c,cam,t,{wet:window.SP||0});s2KitchenAir(c,cam,t,{steam:window.SP||0});},
  ruin(c,t){s2Ruin(c,window.CAM||cam04(7.27),t+52.7,{warm:window.WA||0,still:1});return{grade:'rgba(96,100,122,0.18)',vig:0.5};},
  debris(c,t){s2Debris(c,t+53.636,t/1.82);return{grade:'rgba(96,100,122,0.18)',vig:0.5};},
+ goblet(c,t){s2Goblet(c,t+43.436,43.636);return{grade:'rgba(120,40,24,0.16)',vig:0.6};},
+ table(c,t){const T=t+44.0,t0=44.091,k=s2FallShake(T,t0),cam=window.CAM||{x:4+0.10*k[0],y:122,z:lerp(372,344,t/0.9),f:1500,hy:770+k[1],r:0.012+0.0004*k[0]};fireHall(c,{...cam,x:cam.x-30,z:cam.z+60},T,window.BL??5);s2TableFall(c,cam,T,t0,{});return{grade:'rgba(120,40,24,0.16)',vig:0.6};},
 };
 window.renderFrame=t=>{_litN=0;const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';c.fillStyle='#000';c.fillRect(0,0,W,H);c.save();const P=VIEW[window.S2V||'gallery'](c,t)||{};c.restore();post(c,t,Object.assign({grade:'rgba(120,64,40,0.16)',vig:.5,grain:.075},P));};
 </script>
