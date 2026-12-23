@@ -49,3 +49,13 @@ node tools/still.js cover.html cover.png 0
 ## Facts
 Lilliputian hallucinations are real: people see small, detailed human figures. The film follows J. D. Blom's systematic review (Neuroscience & Biobehavioral Reviews, 2021, 226 cases).
 Named causes: vision loss (Charles Bonnet syndrome), migraine, dementia with Lewy bodies, an undercooked mushroom from Yunnan (*Lanmaoa asiatica*). Clara and her doctor are invented.
+
+## Checked on the delivered file
+3948 frames, 60/1 fps, 65.800 s, H.264 High + AAC 320k, 94.2 MB; -14.0 LUFS, peak -1.7 dBFS after AAC, sound offset 0 samples against `audio/film_mix.wav`; no black or frozen stretch, no jump inside a shot except on a musical hit; the last frame joins frame 0.
+Contact sheets, zoomed hands and frame strips were reviewed as stills. Nobody has watched it in motion or listened to it yet.
+
+## Lessons
+- Four neon blinks in half a second were a strobe: dark, blue, magenta, dark says the same and is safer for photosensitive viewers.
+- Things that somebody holds need the arm drawn once more over the table, with a clip large enough for the whole hand; look at every held object at full size (the spoon hung outside the cup).
+- Anything that loops through negative time needs a positive modulo (steam).
+- Four render workers fill 16 GB: no extra stills while they run (one worker was killed).
