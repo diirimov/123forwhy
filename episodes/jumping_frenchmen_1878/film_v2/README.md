@@ -23,3 +23,8 @@ Brief: `../BRIEF_PREVIEW_V2.md`. The sound is V1's own AAC stream, copied packet
 
 ## Tools
 `tools/render_segments.sh film.html 900 OUT 15`, then `tools/finish.sh OUT`. `tools/checks.js` measures feet, contacts and landings. `lab/*.html`: heads, bodies, hands. Fonts are read from `../film/assets/fonts`.
+
+## Checks on the delivered file
+900 frames, 60 fps, 15.000 s, no two neighbouring frames alike, no black; H.264 High 25 Mbit/s, BT.709. Audio packets MD5 `5ff232da07c7439277279b1f70b6e2e5` in V1 and in V2.
+`tools/checks.js`: planted feet move 0.6 cm or less from frame to frame; palms close on the three claps to the millisecond; hat, cup and pails land on their sounds within 1 ms.
+Not verified by me: how it feels at full speed with sound; I look at frames and measure.
