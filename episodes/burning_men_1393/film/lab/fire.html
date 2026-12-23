@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="bm_cast,bm_fire"></script><script>
+window.ready=(async()=>{await bmFonts();initPost();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.fillStyle='#140a0e';c.fillRect(0,0,W,H);const R=[];for(let i=0;i<46;i++){const u=i/45;R.push({x:150+780*u,y:1500+60*Math.sin(u*9),h:360+330*hash(i),w:90+60*hash(i+7),s:i,k:1,lx:40*Math.sin(i)});}fiSmoke(c,t,[200,900,900,1200],16,3);fiGlow(c,R,.9);fiTongues(c,R,t);fiSparks(c,t,[150,1300,930,1500],60,5);const Q=[];for(let i=0;i<9;i++)Q.push({x:300+i*14,y:520+Math.abs(i-4)*8,h:150+90*hash(i),w:46,s:i+90,k:1,lx:20});fiGlow(c,Q,.8);fiTongues(c,Q,t);};
+</script>

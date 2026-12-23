@@ -1,0 +1,347 @@
+[
+{
+"t": 0.0,
+"kind": "fire_whoosh",
+"len": 0.75,
+"attack": 0.02,
+"stop": 1.3636,
+"gain": -2.0
+},
+{
+"t": 0.0,
+"kind": "fire_crackle",
+"end": 1.3636,
+"dense": 1.4
+},
+{
+"t": 0.62,
+"kind": "cloth",
+"len": 0.35,
+"pan": -0.1
+},
+{
+"t": 0.909,
+"kind": "chain_taut",
+"stop": 1.3636,
+"gain": -2.0
+},
+{
+"t": 1.3636,
+"kind": "chain_rattle",
+"len": 0.22
+},
+{
+"t": 1.3636,
+"kind": "footstep",
+"pan": -0.15
+},
+{
+"t": 1.6667,
+"kind": "footstep",
+"pan": 0.15,
+"gain": -3
+},
+{
+"t": 1.8182,
+"kind": "footstep",
+"pan": 0.15
+},
+{
+"t": 2.1212,
+"kind": "footstep",
+"pan": -0.15,
+"gain": -3
+},
+{
+"t": 2.2727,
+"kind": "footstep",
+"pan": -0.15
+},
+{
+"t": 2.5758,
+"kind": "footstep",
+"pan": 0.15,
+"gain": -3
+},
+{
+"t": 2.7273,
+"kind": "footstep",
+"pan": 0.15
+},
+{
+"t": 3.0303,
+"kind": "footstep",
+"pan": -0.15,
+"gain": -3
+},
+{
+"t": 1.3636,
+"kind": "crowd_clap",
+"n": 16
+},
+{
+"t": 2.2727,
+"kind": "crowd_clap",
+"n": 16
+},
+{
+"t": 3.1818,
+"kind": "crowd_clap",
+"n": 16
+},
+{
+"t": 1.4,
+"kind": "crowd_laugh",
+"len": 1.9
+},
+{
+"t": 1.8182,
+"kind": "chain_rattle",
+"len": 0.14,
+"gain": -3
+},
+{
+"t": 2.7273,
+"kind": "chain_rattle",
+"len": 0.14,
+"gain": -3
+},
+{
+"t": 2.72,
+"kind": "cloth",
+"len": 0.4
+},
+{
+"t": 3.1818,
+"kind": "footstep",
+"pan": -0.1
+},
+{
+"t": 3.6364,
+"kind": "footstep",
+"pan": 0.1
+},
+{
+"t": 4.0909,
+"kind": "footstep",
+"pan": -0.1
+},
+{
+"t": 4.5455,
+"kind": "footstep",
+"pan": 0.1
+},
+{
+"t": 5.0,
+"kind": "footstep",
+"pan": -0.1
+},
+{
+"t": 5.4545,
+"kind": "footstep",
+"pan": 0.1
+},
+{
+"t": 5.9091,
+"kind": "footstep",
+"pan": -0.1
+},
+{
+"t": 6.3636,
+"kind": "footstep",
+"pan": 0.1
+},
+{
+"t": 6.8182,
+"kind": "footstep",
+"pan": -0.1
+},
+{
+"t": 3.9394,
+"kind": "footstep",
+"pan": 0.2,
+"gain": -4
+},
+{
+"t": 4.3939,
+"kind": "footstep",
+"pan": -0.2,
+"gain": -4
+},
+{
+"t": 4.8485,
+"kind": "footstep",
+"pan": 0.2,
+"gain": -4
+},
+{
+"t": 5.303,
+"kind": "footstep",
+"pan": -0.2,
+"gain": -4
+},
+{
+"t": 5.7576,
+"kind": "footstep",
+"pan": 0.2,
+"gain": -4
+},
+{
+"t": 6.2121,
+"kind": "footstep",
+"pan": -0.2,
+"gain": -4
+},
+{
+"t": 6.6667,
+"kind": "footstep",
+"pan": 0.2,
+"gain": -4
+},
+{
+"t": 7.1212,
+"kind": "footstep",
+"pan": -0.2,
+"gain": -4
+},
+{
+"t": 4.0909,
+"kind": "crowd_clap",
+"n": 14,
+"gain": -1
+},
+{
+"t": 5.0,
+"kind": "crowd_clap",
+"n": 14,
+"gain": -1
+},
+{
+"t": 5.9091,
+"kind": "crowd_clap",
+"n": 14,
+"gain": -1
+},
+{
+"t": 6.8182,
+"kind": "crowd_clap",
+"n": 14,
+"gain": -1
+},
+{
+"t": 3.5,
+"kind": "cloth",
+"len": 0.5,
+"pan": -0.2
+},
+{
+"t": 4.6,
+"kind": "goblet",
+"pan": 0.35
+},
+{
+"t": 5.35,
+"kind": "cloth",
+"len": 0.45,
+"pan": 0.2
+},
+{
+"t": 6.2,
+"kind": "goblet",
+"pan": -0.4,
+"gain": -3
+},
+{
+"t": 6.7,
+"kind": "cloth",
+"len": 0.5
+},
+{
+"t": 7.45,
+"kind": "cloth",
+"len": 0.5,
+"pan": 0.3
+},
+{
+"t": 7.9,
+"kind": "flax",
+"len": 0.5,
+"gain": -2,
+"pan": -0.3
+},
+{
+"t": 8.6,
+"kind": "cloth",
+"len": 0.4,
+"pan": -0.3
+},
+{
+"t": 9.3,
+"kind": "flax",
+"len": 0.4,
+"gain": -3
+},
+{
+"t": 10.1,
+"kind": "cloth",
+"len": 0.45,
+"pan": 0.15
+},
+{
+"t": 10.95,
+"kind": "flax",
+"len": 0.8,
+"n": 3,
+"gain": 2,
+"read": true
+},
+{
+"t": 11.86,
+"kind": "chain_rattle",
+"len": 0.26
+},
+{
+"t": 12.2727,
+"kind": "chain_lock"
+},
+{
+"t": 12.8,
+"kind": "cloth",
+"len": 0.7,
+"gain": 1
+},
+{
+"t": 12.86,
+"kind": "flax",
+"len": 0.5,
+"gain": -1
+},
+{
+"t": 13.35,
+"kind": "chain_rattle",
+"len": 0.2,
+"gain": -2
+},
+{
+"t": 14.0909,
+"kind": "door",
+"gain": -2.0
+},
+{
+"t": 14.5455,
+"kind": "stomp",
+"n": 9,
+"gain": 2
+},
+{
+"t": 14.5455,
+"kind": "chain_rattle",
+"len": 0.2,
+"gain": 1
+},
+{
+"t": 14.62,
+"kind": "cloth",
+"len": 0.38
+}
+]

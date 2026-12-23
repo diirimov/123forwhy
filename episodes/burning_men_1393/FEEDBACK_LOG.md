@@ -5,3 +5,13 @@
 - Delivered: V1 The Royal Madness, V2 Dance Until You Burn, V3 The King's Last Ball (`music/hooks/`).
 - "Demon Face Syndrome" was named as a reference but is not in this repository, so it was not studied.
 - Status: waiting for the selection. No 60 s track, narration or animation before that.
+
+## 2026-12-23, phase 2: Version 3 approved, animation starts
+- "APPROVED MUSIC: VERSION 3 – THE KING'S LAST BALL". Full brief: `BRIEF_ANIMATION.md`.
+- Soundtrack extended to 60 s with beat map: `music/full/`. The approved hook file in `music/hooks/` is untouched.
+
+## 2026-12-23, phase 2: visual direction corrected (the 3D look is rejected)
+> STOP. We need to correct the visual direction completely. I want 2D ANIMATION. The character models you just showed me look like outdated 3D video game characters. This is completely wrong for our channel. We have already created many successful 2D animations in THIS SAME GITHUB REPOSITORY. [...] REUSE THE EXISTING PROVEN 2D ANIMATION CODE. Do not build a completely new rendering engine. Do not use 3D character models. Do not use low-poly geometry. Do not use realistic 3D human heads. Do not use Blender-style character rendering. Do not create generic game assets. I want our signature detailed, expressive, illustrated 2D animation style with beautiful shading, atmospheric lighting and smooth character movement. [...] Discard the current 3D-looking character direction. Keep the approved VERSION 3 soundtrack unchanged. Keep the original Burning Men storyline and storyboard.
+
+- Done: the 3D renderer, its heads, bodies and sets were removed from the episode. The film is rebuilt on the 2D canvas engine of the earlier episodes (faces: Gelastic Seizures / 47 Ronin line; cloth tubes: Jake Leg; painted perspective sets and light: 47 Ronin).
+- Searched all branches, file names and commit messages: "Demon Face Syndrome" is not in this repository, and Dancing Plague exists only as music. The other named films are there.

@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="bm_hall"></script><script>
+window.ready=(async()=>{await bmFonts();initPost();hlInit();})();window.HP_={cam:{x:20,y:165,z:560,f:1150,hy:800},o:{},post:1};
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');if(HP_.fn){HP_.fn(c,t);return;}const a=performance.now();hall(c,HP_.cam,t,HP_.o);c.getImageData(0,0,1,1);window.MS_=performance.now()-a;if(HP_.log)console.log('hall ms',MS_.toFixed(0));if(HP_.post)post(c,t,{grade:'rgba(70,40,50,0.18)',vig:0.6,grain:0.075});};
+</script>
