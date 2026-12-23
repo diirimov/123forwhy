@@ -2,7 +2,7 @@
 
 | Date | Stage | Delivered | User's verdict |
 |---|---|---|---|
-| 2026-12-23 | 1, music only (`BRIEF_MUSIC.md`) | `music/demos_abc/`: A One Clap Too Many, B Still Asleep, C The Tablecloth Tango (15 to 16 s each) | waiting for the selection |
+| 2026-12-23 | 1, music only (`BRIEF_MUSIC.md`) | `music/demos_abc/`: A One Clap Too Many, B Still Asleep, C The Tablecloth Tango (15 to 16 s each) | **"Version A is approved."** (2026-12-23). Full soundtrack and finished film ordered in one go, "No intermediate approval. No extra previews." (`BRIEF_FULL_PRODUCTION.md`) |
 
 Rules from the brief: exactly three demos, no animation yet, stop after the demos.
 The opening line is locked word for word: "Some people see tiny humans that don't actually exist."
