@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_beats','th_base','th_cast','th_tiny','ki_set','ki_shots'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#456';x.fillRect(0,0,1080,1920);const pg=Math.floor(t);
+if(pg===9){const cam={x:17,y:87.5,z:12,f:1980*.5,hy:800};const F={x:0,z:-84};const p=ksSit({lean:[.24,.03]});kiTouch(cam,F,p,1,[26.7,88.9,-36.4],{ang:2.55,pose:'pinch',roll:-.35,pitch:.15});thClara(x,cam,{x:0,z:-84,pose:p,face:CF.calm,Lt:LT.lamp},0);const q=camPr(cam)(26.7,88.9,-36.4);x.fillStyle='#f00';x.fillRect(q[0]-5,q[1]-5,10,10);}
+if(pg<9){ // hands: pose x ang x roll
+ const poses=['pinch','point','fist','tap','relax','flat'];const ps=poses[pg%6];for(let i=0;i<4;i++)for(let j=0;j<6;j++){const X=180+i*250,Y=170+j*310;gsHand3(x,X,Y,190,{pose:ps,ang:[2.55,1.05,1.57,0][i],roll:[-1.2,-.35,.4,1.2,2.2,3.1][j],side:t%1>.5?-1:1,skin:{base:SKD.clara.base,light:SKD.clara.light,dark:SKD.clara.dark}});x.fillStyle='#fff';x.font='18px sans-serif';x.fillText(ps+' a'+[2.55,1.05,1.57,0][i]+' r'+[-1.2,-.35,.4,1.2,2.2,3.1][j],X-90,Y-100);}}
+};
+</script></body></html>
