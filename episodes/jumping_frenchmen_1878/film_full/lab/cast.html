@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2400" height="1400"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_flesh','jf_head','jf_body'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1400,[[0,'#5c7a80'],[1,'#8a8a70']]);x.fillRect(0,0,2400,1400);
+const cam={x:0,y:0,z:1200,f:6000,hy:960};const hip=PZ({R:{h:[-17,98,12],el:[-1,-.1,-.5],pose:'fist'},L:{h:[17,98,12],el:[1,-.1,-.5],pose:'fist'}}), fold=PZ({R:{h:[8,116,24],el:[-.8,-.8,.1],pose:'rest',roll:1.2},L:{h:[-8,121,25],el:[.8,-.8,.1],pose:'rest',roll:-1.2}});
+[['etienne',.15,P0(),{},1,1],['anselme',-.3,P0(),{},.95,.94],['joseph',.2,P0(),{smile:.4},.99,.86],['rourke',-.15,hip,{smile:.3,skew:.4},1.08,1.24],['moise',.3,P0(),{},.98,1],['pike',-.2,fold,{},1.03,.88],['noel',.25,P0(),{},1,1],['tom',-.25,P0(),{},.97,1.08],['lucien',.1,P0(),{},.96,.92]].forEach(([id,yw,p,e,k,b],i)=>{x.save();x.translate(140+i*265-540,1160-960);contactShadow(x,540,960,150,.5);jfFig(x,cam,{id,x:0,z:0,yaw:yw,pose:p,face:e,lx:.6,k,bulk:b,belly:id=='rourke'?1.18:0},t);x.restore();});}
+</script></body></html>
