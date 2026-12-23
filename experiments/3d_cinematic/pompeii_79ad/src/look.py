@@ -1,7 +1,7 @@
 """The cast: shape, colouring and grooming of every character. sRGB colours."""
 OLIVE = (.80, .55, .40)
 HERO = dict(
-    name='marcus',
+    name='marcus', lashLen=.50, lashThick=.72,
     shape=dict(gender=1, age=.47, muscle=.52, weight=.38, height=.5, race={'caucasian': .8, 'african': .12, 'asian': .08}, detail={
         '*eyes/?-eye-scale-incr': 1.0, '*eyes/?-eye-height2-incr': .55, '*eyes/?-eye-height1-incr': .25, '*eyes/?-eye-height3-incr': .25,
         '*eyes/?-eye-trans-out': .15,

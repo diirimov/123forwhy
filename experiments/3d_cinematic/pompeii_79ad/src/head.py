@@ -280,15 +280,15 @@ class Head:
             p = r[grp(g)]; yF, yB, hw = p[:, 1].min() + (.0016 if jaw == 'up' else .0030) * U, p[:, 1].max(), np.ptp(p[:, 0]) / 2 * .80; zt = p[:, 2].min() - .0036 * U if jaw == 'up' else p[:, 2].max() - .0032 * U; sg = 1 if jaw == 'up' else -1
             fi = np.linspace(-np.pi / 2, np.pi / 2, 400); cx, cy = hw * np.sin(fi), yB - (yB - yF) * np.cos(fi) ** .85; ar = np.concatenate([[0], np.cumsum(np.hypot(np.diff(cx), np.diff(cy)))]); mid = ar[200]
             wd = np.array([8.4, 6.6, 7.4, 6.8, 6.8, 9.5, 9.5] if jaw == 'up' else [5.4, 5.9, 6.7, 6.8, 7, 10, 10]) * MM * U * .96; ht = np.array([10.2, 8.8, 9.8, 8.0, 7.4, 6.8, 6.5] if jaw == 'up' else [8.4, 8.4, 9.2, 8, 7.5, 7, 6.5]) * MM * U
-            u, w = np.meshgrid(np.linspace(0, 2 * np.pi, 20, endpoint=False), np.linspace(0, 1, 9), indexing='ij'); V, Fq, no = [], [], 0; q = np.arange(180).reshape(20, 9); fq = np.stack([q[:, :-1], np.roll(q, -1, 0)[:, :-1], np.roll(q, -1, 0)[:, 1:], q[:, 1:]], -1).reshape(-1, 4)
+            u, w = np.meshgrid(np.linspace(0, 2 * np.pi, 32, endpoint=False), np.linspace(0, 1, 16) ** 1.9, indexing='ij'); V, Fq, no = [], [], 0; q = np.arange(512).reshape(32, 16); fq = np.stack([q[:, :-1], np.roll(q, -1, 0)[:, :-1], np.roll(q, -1, 0)[:, 1:], q[:, 1:]], -1).reshape(-1, 4)
             for side in (1, -1):
                 acc = 0
                 for i in range(7):
                     c = mid + side * (acc + wd[i] / 2); acc += wd[i] * 1.01; x, y = np.interp(c, ar, cx), np.interp(c, ar, cy); tx, ty = np.interp(c + .001, ar, cx) - x, np.interp(c + .001, ar, cy) - y; l = np.hypot(tx, ty); tx, ty = tx / l, ty / l
-                    e = 3.2; cu, su = np.cos(u), np.sin(u); sx, sy = np.sign(cu) * abs(cu) ** (2 / e), np.sign(su) * abs(su) ** (2 / e); tap = 1 - .16 * w ** 2 - .55 * smooth(.80, 1.0, 1 - w) * .30; end = np.sqrt(np.clip(1 - np.clip(1 - w / .10, 0, 1) ** 2, 0, 1)) * .30 + .70
+                    e = 2.7; cu, su = np.cos(u), np.sin(u); sx, sy = np.sign(cu) * abs(cu) ** (2 / e), np.sign(su) * abs(su) ** (2 / e); tap = 1 - .16 * w ** 2 - .55 * smooth(.80, 1.0, 1 - w) * .30; end = np.sqrt(np.clip(1 - np.clip(1 - w / .16, 0, 1) ** 2, 0, 1)) * .42 + .58
                     dp = (3.6 if i < 3 else 6.5) * MM * U; lx = sx * wd[i] / 2 * .985 * tap * end; ly = sy * dp / 2 * (.35 + .65 * smooth(0, .5, w)); jz = rg.normal(0, .28) * MM; z = zt + sg * (w * ht[i] + jz + (.8 * MM if i == 1 else 0) - .4 * MM); an = rg.normal(0, .05); ca, sa = np.cos(an), np.sin(an)
-                    X = np.stack([x + tx * (lx * ca - ly * sa) - ty * (lx * sa + ly * ca), y + ty * (lx * ca - ly * sa) + tx * (lx * sa + ly * ca), z], -1).reshape(-1, 3); V.append(X); Fq.append(fq + no); no += 180
-                    cap = X.reshape(20, 9, 3)[:, 0]; V.append(cap.mean(0, keepdims=True)); base_i = no; no += 1; Fq.append(np.array([[q[a, 0] + base_i - 180, base_i, base_i, q[(a + 1) % 20, 0] + base_i - 180] for a in range(20)]))
+                    X = np.stack([x + tx * (lx * ca - ly * sa) - ty * (lx * sa + ly * ca), y + ty * (lx * ca - ly * sa) + tx * (lx * sa + ly * ca), z], -1).reshape(-1, 3); V.append(X); Fq.append(fq + no); no += 512
+                    cap = X.reshape(32, 16, 3)[:, 0]; V.append(cap.mean(0, keepdims=True)); base_i = no; no += 1; Fq.append(np.array([[q[a, 0] + base_i - 512, base_i, base_i, q[(a + 1) % 32, 0] + base_i - 512] for a in range(32)]))
             v = np.concatenate(V); f = np.concatenate(Fq); f2 = [list(dict.fromkeys(a)) for a in f.tolist()]; o = bl.mesh('teeth_' + jaw, v, f2, mats=mt, coll=coll); out[jaw] = (o, v)
             t = np.linspace(-1.35, 1.35, 60); gx, gy = hw * np.sin(t), yB - (yB - yF) * np.cos(t) ** .85; ph = np.linspace(0, 2 * np.pi, 12, endpoint=False); GV = np.stack([(gx[:, None] - np.sin(t)[:, None] * 0 + np.sin(t)[:, None] * .0052 * U * np.cos(ph)), gy[:, None] - np.cos(t)[:, None] * .0052 * U * np.cos(ph), np.broadcast_to(zt + sg * (11.6 * MM * U) + .0052 * U * np.sin(ph) * 1.1 + .0006 * np.cos(t[:, None] * 26), (60, 12))], -1).reshape(-1, 3)
             q2 = np.arange(720).reshape(60, 12); gf = np.stack([q2[:-1], np.roll(q2, -1, 1)[:-1], np.roll(q2, -1, 1)[1:], q2[1:]], -1).reshape(-1, 4); out['gum' + jaw] = (bl.mesh('gum_' + jaw, GV, gf, mats=mg, coll=coll), GV)
@@ -301,10 +301,12 @@ class Head:
         for k, up, ro in s.lash:
             C, R = s.eyeC[k], s.eyeR[k]; sg = 1 if k == 'l' else -1; line = ndi.gaussian_filter1d(s.rest[ro], 1.0, axis=0, mode='nearest'); t = np.linspace(0, 1, len(ro)); n = 84 if up > 0 else 46; tt = np.sort(np.clip(.10 + .90 * (np.arange(n) + rg.uniform(-.4, .4, n)) / n, 0, 1))
             P = np.stack([np.interp(tt, t, line[:, a]) for a in range(3)], 1); P[:, 1] -= .0004 * U
-            o = (P - C); o[:, 2] = 0; o /= np.linalg.norm(o, axis=1, keepdims=True) + 1e-9; ln = (np.interp(tt, [0, .35, .8, 1], [4.0, 7.2, 9.8, 7.5]) if up > 0 else np.interp(tt, [0, .5, .85, 1], [2, 3.6, 4.6, 3.2])) * MM * U * rg.uniform(.75, 1.12, n) * s.look.get('lashLen', 1 if s.look['shape'].get('gender', 1) < .5 or s.look['name'] == 'marcus' else .7)
+            o = (P - C); o[:, 2] = 0; o /= np.linalg.norm(o, axis=1, keepdims=True) + 1e-9; ln = (np.interp(tt, [0, .35, .8, 1], [4.0, 7.2, 9.8, 7.5]) if up > 0 else np.interp(tt, [0, .5, .85, 1], [2, 3.6, 4.6, 3.2])) * MM * U * rg.uniform(.75, 1.12, n) * s.look.get('lashLen', .85 if s.look['shape'].get('gender', 1) < .5 else .55)
             fan = np.stack([np.sign(P[:, 0] - C[0]) * np.clip(abs(P[:, 0] - C[0]) / .012 / U, 0, 1) * .55 + sg * .12 + rg.normal(0, .10, n), np.full(n, -.95), np.full(n, .12 * up)], 1); u = np.linspace(0, 1, 7)[None, :, None]
             Q = P[:, None] + fan[:, None] * ln[:, None, None] * u + np.array([0, 0, 1.]) * up * (ln[:, None, None] * u ** 2 * (.95 if up > 0 else .6)); allp.append(Q); allr.append((np.linspace(1, .18, 7)[None] * (.20 if up > 0 else .13) * MM * U * s.look.get('lashThick', 1)).repeat(n, 0))
-        Q = np.concatenate(allp); s.aLash = Attach(s.rest, s.T, Q[:, 0]); s.aLash.store(s.rest, Q); s.oLash = bl.strands('lashes', Q, np.concatenate(allr), m, coll=coll); s.objs.append(s.oLash)
+        Q = np.concatenate(allp); s.aLash = Attach(s.rest, s.T, Q[:, 0]); s.lashD = Q - Q[:, :1] + np.array([0, -.0006, 0]) * U; n0_ = 0; s.lashS = []
+        for (k, up, _), q_ in zip(s.lash, allp): s.lashS.append((k, up, slice(n0_, n0_ + len(q_)))); n0_ += len(q_)
+        s.oLash = bl.strands('lashes', Q, np.concatenate(allr), m, coll=coll); s.objs.append(s.oLash)
 
     def _brows(s, rg, coll):
         B = s.look['brows']; U = s.U; allq, allr = [], []; K = 8; eL = np.array([s.eyeC['l'][0], s.eyeC['l'][2]]) / MM / U
@@ -334,7 +336,12 @@ class Head:
             bl.update(s.oBall[k], X((s.ballv * q) @ G.T + C)); bl.update(s.oCor[k], X((s.corv * q) @ G.T + C))
         lo0 = h.rest[s.idLo]; lo1 = v[s.idLo]; c0, c1 = lo0.mean(0), lo1.mean(0); Um, _, Vt = np.linalg.svd((lo0 - c0).T @ (lo1 - c1)); D = np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ Um.T))]); Rj = Vt.T @ D @ Um.T
         for k, (o, q) in s.teeth.items(): bl.update(o, X((q - c0) @ Rj.T + c1 if k.endswith('lo') else q))
-        tg = s.St @ h.rest; tg = tg + [0, .004 * s.U, -.0055 * s.U]; bl.update(s.oTongue, X((tg - c0) @ Rj.T + c1)); bl.update_strands(s.oLash, s.aLash.apply(W)); bl.update_strands(s.oBrow, s.aBrow.apply(W))
+        tg = s.St @ h.rest; tg = tg + [0, .004 * s.U, -.0055 * s.U]; bl.update(s.oTongue, X((tg - c0) @ Rj.T + c1)); o_, _ = s.aLash.frame(W); D_ = s.lashD.copy()                          # lashes keep their own direction: up with the open lid, down with the closed one
+        eL_ = expand(e)
+        for k_, up_, sl in s.lashS:
+            c_ = eL_.get('close' + k_.upper(), 0) + .35 * eL_.get('slit' + k_.upper(), 0); a_ = (np.radians(62) * np.clip(c_, 0, 1.1) + np.radians(5) * np.clip(eL_.get('wide' + k_.upper(), 0), 0, 3)) if up_ > 0 else 0.
+            if a_: D_[sl] = D_[sl] @ rot((1, 0, 0), a_).T
+        bl.update_strands(s.oLash, o_[:, None] + D_ @ RH.T); bl.update_strands(s.oBrow, s.aBrow.apply(W))
         if s.beard: bl.update_strands(s.beard.o, s.aBeard.apply(W))
         s.nPupil.outputs[0].default_value = pupil; s.nFear.outputs[0].default_value = e.get('fear', w); s.nWet.outputs[0].default_value = e.get('wet', 0)
     def _w(s):

@@ -6,7 +6,7 @@ FPS = 60; END = 900
 def sun(name, d, power, col, ang):
     o = bl.light('SUN', name, (0, 0, 9), None, power, col, ang); o.rotation_euler = mathutils.Vector(d).to_track_quat('-Z', 'Y').to_euler(); return o
 class Shot:
-    spp, bounces = 8, 2; mist = (20, 900)
+    spp, bounces = 5, 2; mist = (20, 900)
     def key_camera(s, f0, f1):
         c = s.cam; c.rotation_mode = 'QUATERNION'; last = None
         for f in range(f0 - 1, f1 + 2):
@@ -36,7 +36,7 @@ class Fires:
         for i, o in enumerate(s.o): k = .75 + .35 * wob(t, 60 + i, 3.5); o.color = (max(k, .1), 0, 0, 1); o.scale = (.9 + .2 * wob(t, 80 + i, 4), 1, .8 + .5 * k)
 class Eruption(Shot):
     """0.00-4.50: the face, the pull-away, the street, the mountain."""
-    f0, f1 = 0, 269; tag = 'erupt'; spp = 8; mist = (4, 160)
+    f0, f1 = 0, 269; tag = 'erupt'; spp = 5; mist = (4, 160)
     H0 = np.array([.25, 1.15])
     def build(s, only=None):
         s.S, s.M, em, hz = street(True); em.inputs[0].default_value = (.20, .085, .045, 1); hz.outputs[0].default_value = .55
@@ -116,7 +116,7 @@ def chaos(M, t):
 
 class Title(Shot):
     """4.50-6.00: the wall of ash has hit. Silence. The ash hangs, then falls upwards, and the light turns from ember to morning."""
-    f0, f1 = 270, 359; tag = 'title'; spp = 12; bounces = 2
+    f0, f1 = 270, 359; tag = 'title'; spp = 5; bounces = 2
     def build(s, only=None):
         bl.world((.012, .009, .012), 1.); s.cam = bl.camera(50, 2.4); f = bpy.data.fonts.load(f'{ROOT}/assets/Cinzel-Bold.ttf'); s.t = []
         m, n, out = bl.material('stone'); r = n('TexCoord').outputs['Object']; a, b_, h = paint.sample(n, r, 1.3); g = n('NewGeometry'); c = n.mix(n.ramp(a, [(.15, 0), (.85, 1)]), (.52, .47, .40), (.86, .80, .70)); c = n.mix(n.ramp(b_, [(.05, .7), (.35, 0)]), c, (.16, .13, .11)); b = n('BsdfPrincipled', Base_Color=c, Roughness=.7); n.set(b, 'Normal', n('Bump', Height=h, Strength=.5, Distance=.01)); n.t.links.new(b.outputs[0], out.inputs[0])
@@ -136,7 +136,7 @@ class Title(Shot):
 
 SUND = (-.38, .62, -.72)
 class Morning(Shot):
-    tag = 'm'; spp = 8; bounces = 2; focus = None
+    tag = 'm'; spp = 5; bounces = 2; focus = None
     def base(s):
         s.S, s.M, s.em, s.hz = street(False); s.em.inputs[0].default_value = (.62, .70, .80, 1); s.hz.outputs[0].default_value = .34; s.w = sky('morning', 1.0, (.56, .67, .90), .80); s.sun = sun('sun', SUND, 5.2, (1, .80, .55), .011); s.cam = bl.camera(40, 5.6); s.dust = Flakes(260, (.0006, .0016), (.95, .85, .65), seed=31, name='motes'); s.people = []; s.S.animate(0, .16); s.M.animate(0, .12)
         [T.set(T.loc, T.rot) for T in s.M.things]
@@ -242,7 +242,7 @@ def Human_of(L):
 
 class Cup(Morning):
     """10.50-11.90: a cup of water on the stall begins to tremble."""
-    f0, f1 = 630, 713; tag = 'cup'; spp = 12
+    f0, f1 = 630, 713; tag = 'cup'; spp = 7
     def build(s, only=None):
         s.base(); T = s.M.cup; s.c = T.loc.copy(); k = T.k; n, m = 90, 46; an = np.linspace(0, 2 * np.pi, n, endpoint=False); rr = np.linspace(0.002, .0425 * k, m); R, A = np.meshgrid(rr, an, indexing='ij'); s.wR, s.wA = R, A; q = np.arange(n * m).reshape(m, n); f = np.stack([q[:-1], q[1:], np.roll(q[1:], -1, 1), np.roll(q[:-1], -1, 1)], -1).reshape(-1, 4)
         mt, N, out = bl.material('water'); g = N('BsdfGlossy', Color=(1, 1, 1), Roughness=.02); tr = N('BsdfTransparent', Color=(.55, .50, .46)); mx = N('MixShader'); lw = N('Fresnel', IOR=1.33); N.t.links.new(N.math('ADD', N.math('MULTIPLY', lw.outputs[0], 1.5), .04), mx.inputs[0]); N.t.links.new(tr.outputs[0], mx.inputs[1]); N.t.links.new(g.outputs[0], mx.inputs[2]); N.t.links.new(mx.outputs[0], out.inputs[0]); s.wz = .0575 * k; s.water = bl.mesh('water', np.stack([R * np.cos(A), R * np.sin(A), 0 * R], -1).reshape(-1, 3), f, mats=mt); s.water.visible_shadow = False
@@ -263,7 +263,7 @@ class Cup(Morning):
 
 class DogShot(Morning):
     """11.90-13.10: the dog stops and looks back at the mountain; the pigeons go up."""
-    f0, f1 = 714, 785; tag = 'dog'; spp = 8
+    f0, f1 = 714, 785; tag = 'dog'; spp = 5
     def build(s, only=None):
         s.base(); from creatures import Dog, Birds; s.dog = Dog(); s.b1 = Birds(16, (.36, .36, .40), .17, seed=3); s.b2 = Birds(12, (.16, .15, .17), .17, seed=4); rg = np.random.default_rng(6); s.g = np.stack([rg.uniform(-1.6, 1.9, 28), rg.uniform(4.2, 9.5, 28), np.full(28, .035)], 1); s.t0 = 12.36 + .05 * (s.g[:, 1] - 4.) * .6 + rg.uniform(0, .10, 28); s.v = np.stack([rg.normal(0, 1.5, 28), rg.uniform(-4.2, -1.0, 28), rg.uniform(3.4, 5.4, 28)], 1); s.hd = rg.uniform(0, 360, 28); C = look.CAST
         if only is None or 'man3' in only:
@@ -280,7 +280,7 @@ class DogShot(Morning):
 
 class Turn(Morning):
     """13.10-15.00: his smile goes. Past his shoulder, the mountain."""
-    f0, f1 = 786, 899; tag = 'turn'; spp = 10
+    f0, f1 = 786, 899; tag = 'turn'; spp = 5
     def build(s, only=None):
         s.base(); C = look.CAST; P = Person(look.HERO, level=2, fine=2, build=False); P.make(1, sss=.0); B = Person(look.BROTHER, level=2, fine=2, build=False); B.make(1); HP, BP = Fruit.HP, Fruit.BP
         fh = lambda t: key(t, (13., -88), (13.45, -92), (14.3, -135), (15.1, -155)); f1 = stand(P.h, '18_08', (*HP, 0), fh, 19., .35); f2 = stand(B.h, '19_08', (*BP, 0), lambda t: key(t, (13, -84), (13.7, -88), (14.6, -140), (15.1, -150)), 15., .5)

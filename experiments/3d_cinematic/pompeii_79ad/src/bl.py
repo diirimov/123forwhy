@@ -138,8 +138,8 @@ def world(color=(.05, .05, .06), strength=1.0):
 def quality(w, h, spp=16, bounces=3, denoise=True, threads=0, view='AgX', look='None', exposure=0):
     s = bpy.context.scene; r = s.render; r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, 100
     c = s.cycles; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .02; c.use_denoising = denoise; c.denoiser = 'OPENIMAGEDENOISE'
-    c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'FAST'
-    try: c.denoising_quality = 'BALANCED'
+    c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'
+    try: c.denoising_quality = 'HIGH'
     except Exception: pass
     c.max_bounces = bounces; c.diffuse_bounces = min(bounces, 2); c.glossy_bounces = 2; c.transmission_bounces = 4; c.transparent_max_bounces = 12; c.volume_bounces = 0
     c.caustics_reflective = False; c.caustics_refractive = False; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 20; c.blur_glossy = 1
