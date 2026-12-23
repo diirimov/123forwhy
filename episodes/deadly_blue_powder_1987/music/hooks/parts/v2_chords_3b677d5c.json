@@ -1,0 +1,25 @@
+{
+"scale": 0.5439741015434265,
+"patch": {
+"a_osc_1_shape": 0,
+"a_osc_1_unison_voices": "3 voices",
+"a_osc_1_unison_detune": 13,
+"a_osc_2_type": "Classic",
+"a_osc_2_shape": -100,
+"a_osc_2_mute": false,
+"a_osc_2_volume": -6,
+"a_filter_configuration": "Serial 1",
+"a_filter_1_type": "LP OB-Xd 24 dB",
+"a_filter_1_cutoff": 520,
+"a_filter_1_resonance": 20,
+"a_filter_1_feg_mod_amount": 24,
+"a_filter_eg_decay": 300,
+"a_filter_eg_sustain": 25,
+"a_highpass": 160,
+"a_amp_eg_attack": 4,
+"a_amp_eg_decay": 700,
+"a_amp_eg_sustain": 60,
+"a_amp_eg_release": 120
+},
+"init": "Init Saw"
+}
