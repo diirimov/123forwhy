@@ -25,3 +25,12 @@ JUMP! falls at 59.559 and the axe comes down with it. While it falls, the evenin
 
 ## Tools
 `tools/film_mix_full.py`, `tools/render_segments.sh film.html 3600 OUT 60`, `tools/finish_full.sh OUT`, `tools/checks.js`. `lab/faces2.html`: the faces side by side.
+
+## Checks on the delivered file
+ffprobe: H.264 High, 1080 x 1920, 60/1 fps (average 60/1), 3600 frames counted, 60.000 s, 12.2 Mbit/s, BT.709, AAC 48 kHz stereo. Every frame was drawn once at full size; no two neighbouring frames are alike, no single-frame faults, same cuts as V1. Picture 39.4-42.8 dB PSNR against the masters in nine different seconds.
+
+Loop, measured on the finished file joined three times (10800 frames): the change between the last frame and the first is 5.9 on a scale where ordinary frames around it change by 3.3 to 7.3. In V1 the same step was 57.7 (measured on the masters, where V2 has 6.6). `qc/loop_join.jpg` shows the nine frames before and after it. The sound has no click at the join; the last 18 ms are nearly silent before the blow. The blow is seen at 59.945 and heard at 0.000, because the approved sound of the opening was not moved.
+
+Sound: -13.2 LUFS, peak -1.3 dBFS, no offset against the mix; 0-14.80 s equal to the approved mix before encoding. `tools/checks.js`: claps, hat, cup and pails on their sounds.
+
+`qc/v1_vs_v2.jpg`, `qc/contact_sheet.jpg`. Not verified by me: how it feels at full speed with sound; I look at frames and measure.
