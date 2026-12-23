@@ -33,14 +33,14 @@ const s1Cam = t => { const u = K(t, [0.10, 0], [0.56, 1, eIO]), v = span(t, 0.9,
 const bump = (t, t0, a, d = 0.16) => t < t0 ? 0 : a * Math.exp(-(t - t0) / d) * Math.cos((t - t0) * 40);
 function sJump(ctx, t) { const cam = s1Cam(t), pr = camPr(cam), F = S1F(t), p = s1Pose(t), hat = s1Hat(t), hf = q => headW(S1F(q), s1Pose(q)), BL = toWorld({ x: 0, z: 0, yaw: 0.84 }, [2, 0, 66]); Object.assign(F, { pose: p, face: s1Face(t), lx: 0.6, wind: wind(t) * 0.7, sway: swayOf(hf, t), noHat: hat ? 1 : 0, preTop: t < 0.165 ? (c => axe3(c, pr, ax, Hd)) : null });
     // the axe: in his hands, then alone in the block
-    const wob = damp(t, 0.20, 1, 7.5, 0.16), F0 = S1F(0), Hd = toWorld(F0, S1_HEAD), ax = V.add(V.mix(toWorld(F0, S1_BUTT), V.add(Hd, [-6, 47, -44]), smooth(span(t, 0.2, 0.5))), [6 * wob, 4 * wob, 0]);
+    const wob = damp(t, 0.20, 1, 7.5, 0.16), F0 = S1F(0), Hd = toWorld(F0, S1_HEAD), ax = V.add(V.mix(toWorld(F0, S1_BUTT), V.add(Hd, [16, 46, -40]), easeOut(span(t, 0.16, 0.30))), [6 * wob, 4 * wob, 0]);
     const pickup = t < 0.0;
     camp(ctx, cam, t, [{ z: -560, draw: c => sawPair(c, cam, t, -330, -560) }, { z: 0, draw: c => { footShadow(c, pr, F, p); } },
         { z: 1, draw: c => lit(c, x => { jfFig(x, cam, F, t); }) },
         { z: BL[2], draw: c => { const g = pr(BL[0], 0, BL[2]); c.save(); c.translate(g[0] - 14 * g[2], g[1]); c.scale(1, 0.22); c.fillStyle = rg(c, 0, 0, 8, 60 * g[2], [[0, 'rgba(10,5,6,0.75)'], [1, 'rgba(10,5,6,0)']]); c.fillRect(-70 * g[2], -70 * g[2], 140 * g[2], 140 * g[2]); c.restore(); putSpr(c, pr, 'block', BL[0], 0, BL[2]);
-            for (const s of [-1, 1]) { const v = clamp(t / 0.34), a = s * (0.10 + 1.45 * easeIn(v, 1.7)), X = BL[0] + s * (8 + 30 * easeOut(v, 1.6)), Y = 46 - 46 * easeIn(clamp((t - 0.05) / 0.33), 2.2) + 6 * arc4(clamp((t - 0.38) / 0.16)); putSpr(c, pr, 'half', X, Math.max(4, Y), BL[2] + 2, { r: a, flip: s > 0 }); }
-            if (t >= 0.165) axe3(c, pr, ax, Hd); } },
-        { z: BL[2] + 4, draw: c => { burst(c, cam, t, { t0: -0.02, o: [BL[0], 60, BL[2]], n: 46, v: 210, up: 300, life: 1.5, sz: 3.4, kind: 'chip', seed: 4, floor: 0.6 }); } },
+            for (const s of [-1, 1]) { const v = clamp((t + 0.03) / 0.37), a = s * (0.10 + 1.45 * easeIn(v, 1.7)), X = BL[0] + s * (9 + 29 * easeOut(v, 1.6)), Y = 46 - 46 * easeIn(clamp((t - 0.05) / 0.33), 2.2) + 6 * arc4(clamp((t - 0.38) / 0.16)); putSpr(c, pr, 'half', X, Math.max(4, Y), BL[2] + 2, { r: a, flip: s > 0 }); }
+            if (t >= 0.165) axe3(c, pr, ax, [Hd[0], lerp(Hd[1], 48, smooth(span(t, 0.165, 0.24))), Hd[2]]); else { const m = pr(...V.mix(ax, Hd, 0.45)); c.save(); c.beginPath(); c.rect(0, m[1], W, H); c.clip(); axe3(c, pr, ax, Hd); c.restore(); } } },
+        { z: BL[2] + 4, draw: c => { burst(c, cam, t, { t0: -0.055, o: [BL[0], 66, BL[2]], n: 46, v: 230, up: 300, life: 1.5, sz: 3.4, kind: 'chip', seed: 4, floor: 0.6 }); } },
         ...(hat ? [{ z: hat.p[2] + 2, draw: c => { if (t > T_HAT) { const g = pr(hat.p[0], 0, hat.p[2]); c.fillStyle = rg(c, g[0], g[1], 2, 26 * g[2], [[0, 'rgba(10,5,6,0.5)'], [1, 'rgba(10,5,6,0)']]); c.fillRect(g[0] - 30 * g[2], g[1] - 8 * g[2], 60 * g[2], 16 * g[2]); } lit(c, x => hatAt(x, cam, hat)); } }] : []),
         { z: 70, draw: c => { dust(c, cam, t, T_DN, [F.x, 0, 8], 1.15); burst(c, cam, t, { t0: T_DN, o: [-22, 1, 0], n: 16, v: 260, up: 330, spread: 0.05, life: 0.8, sz: 2.8, seed: 8 }); burst(c, cam, t, { t0: T_DN + 0.01, o: [22, 1, 10], n: 16, v: 260, up: 320, spread: 0.05, life: 0.8, sz: 2.8, seed: 12 }); const h = pr(...headW(F, p)), s = h[2]; breaths(c, h[0] + 6 * s, h[1] + 9 * s, 13 * s, t, [[0.90, 1, 0.8], [1.24, 0.8, 0.8], [1.62, 0.7, 0.9]]); } }]);
     rays(ctx, t, 0.22); motes(ctx, t); }

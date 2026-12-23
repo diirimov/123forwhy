@@ -73,8 +73,8 @@
 | 14.118 | two men land | -14.0 | +0.02 |
 | 14.138 | water comes down | -21.0 | +0.15 |
 | 14.160 | the shouter laughs | -19.5 | +0.45 |
-| 14.400 | a pail | -22.0 | -0.40 |
+| 14.420 | a pail | -22.0 | -0.40 |
 | 14.450 | breath | -26.0 | +0.05 |
-| 14.470 | the other pail | -23.0 | +0.50 |
+| 14.546 | the other pail | -23.0 | +0.50 |
 | 14.559 | crosscut saw | -38.0 | +0.12 |
 | 14.620 | a pail rolls | -30.0 | -0.40 |

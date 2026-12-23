@@ -53,8 +53,7 @@ function drawCaption(ctx, t, c) {
     let size2 = size; ctx.font = `${c.weight || 800} ${size2}px ${c.font || 'Inter'}`; const maxW = Math.max(...c.lines.map(l => ctx.measureText(l).width)); if (maxW > W - 230) { size2 = size * (W - 230) / maxW; ctx.font = `${c.weight || 800} ${size2}px ${c.font || 'Inter'}`; }
     const sc = 1 + 0.035 * (1 - inA);
     ctx.translate(W / 2, y0 + lh * (c.lines.length - 1) / 2); ctx.scale(sc, sc); ctx.translate(-W / 2, -(y0 + lh * (c.lines.length - 1) / 2));
-    const bh = lh * c.lines.length + 80, by = y0 - lh / 2 - 40, g = ctx.createLinearGradient(0, by, 0, by + bh);
-    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.25, `rgba(0,0,0,${0.55 * a})`); g.addColorStop(0.75, `rgba(0,0,0,${0.55 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    const bh = lh * c.lines.length + 200, by = y0 - lh / 2 - 100, g = ctx.createLinearGradient(0, by, 0, by + bh); for (let i = 0; i <= 10; i++) { const u = i / 10, k = Math.sin(Math.PI * u) ** 1.6; g.addColorStop(u, `rgba(0,0,0,${0.52 * a * Math.min(1, k * 1.25)})`); }
     ctx.fillStyle = g; ctx.fillRect(0, by, W, bh);
     c.lines.forEach((ln, li) => {
         const words = ln.split(' '), sp = ctx.measureText(' ').width, ws = words.map(w => ctx.measureText(w).width), tot = ws.reduce((x, y) => x + y, 0) + sp * (words.length - 1);

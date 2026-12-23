@@ -4,7 +4,7 @@ Everything below is a real recording. No speech synthesis, voice model or MIDI s
 
 | Folder | What | Source | Licence |
 |---|---|---|---|
-| `voices/` | JUMP! AGAIN! HEY!: ten different men per word, 48 kHz | **Multilingual Spoken Words Corpus** (MLCommons), English; words cut from Mozilla Common Voice. File names in `voices/voices.json` | **CC BY 4.0: credit needed** |
+| `voices/` | JUMP! AGAIN! HEY!: ten different men per word; for the full track CLAP! (three men) and HELLO! (eight takes, plus three tighter ones for the man who repeats it), 48 kHz | **Multilingual Spoken Words Corpus** (MLCommons), English; words cut from Mozilla Common Voice. File names in `voices/voices.json` | **CC BY 4.0: credit needed** |
 | `breath/` | out-breaths, in-breaths, one gasp | **Coswara** (IISc Bangalore, github.com/iiscleap/Coswara-Data @4942c97), as cut for the Sleep Paralysis episode | **CC BY 4.0: credit needed** |
 | `vox_cc0/hey1.wav` | one real shouted HEY! | Freesound 345083 (metrostock99), via `vladmihaiP/strudel-samples` | CC0 |
 | `accordion/` | Hohner button accordion, 17 notes | FreePats "Button Accordion HN" (Jeff Stauffer, michael02022), `freepats/button-accordion-HN` @d70d164 | CC0 |

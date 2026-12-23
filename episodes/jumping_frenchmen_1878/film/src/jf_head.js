@@ -22,7 +22,7 @@ const JF = {
     tom: jfP({ age: 54, skin: SKJ.old, hair: HRJ.salt, hw: 150, chin: 208, jaw: 1.04, ex: 62, ew: 31, eh: 0.76, by: -44, bw: 13, ny: 84, nw: 1.24, my: 137, mw: 51 }, { cut: 'short', beard: 'strap', hat: 'felt', hatC: ['#2e2c30', '#5a565e', '#121014'], old: 0.8 }),
     lucien: jfP({ age: 24, skin: SKJ.fair, hair: HRJ.black, hw: 141, chin: 208, jaw: 0.92, ex: 59, ew: 35, eh: 0.9, by: -50, bw: 11, ny: 82, nw: 1.0, my: 136, mw: 45 }, { cut: 'curly', stub: 0.35 }),
 };
-const gzH = (C, x, y, z = 0) => [x + z * C.sa, y * (0.5 + 0.5 * C.cp) + z * C.sp * 0.75, z];
+const gzH = (C, x, y, z = 0) => [x + z * C.sa - (x * C.sa > 0 ? Math.sign(x) * 24 * Math.abs(C.sa) : 0), y * (0.5 + 0.5 * C.cp) + z * C.sp * 0.75, z];
 const jqH = (C, L) => L.map(([x, y, z]) => gzH(C, x, y, z));
 const jq = (C, L) => L.map(([x, y, z]) => gzP(C, x, y, z));
 const hairFillJ = (ctx, hc, x0, y0, x1, y1) => { ctx.fillStyle = lg(ctx, x0, y0, x1, y1, [[0, cm(hc[1], hc[2], 0.5)], [0.42, hc[1]], [1, hc[0]]]); ctx.fill(); };
