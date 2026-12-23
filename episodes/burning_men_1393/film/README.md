@@ -17,7 +17,7 @@ New for this film: `bm_cast.js` (cast, hair, headdresses, flax hoods), `bm_body.
 bash tools/render_segments.sh film.html 900 OUT 12
 python3 tools/mix_preview.py
 ```
-Then concat `OUT/list.txt` with `assets/voice/PREVIEW_MIX.wav` (command at the end of `render_segments.sh`; never `-shortest`). Stills: `node tools/still.js film.html out.png "1.0,6.4"`.
+Then `bash tools/deliver.sh OUT/list.txt assets/voice/PREVIEW_MIX.wav FINAL.mp4 900` (never `-shortest`: it drops the last frame). Stills: `node tools/still.js film.html out.png "1.0,6.4"`. Where a frame spends its time: `node tools/profile.js 6.4`. Fire-scene test: `lab/firetest.html`, 240 frames, sound from `tools/mix_firetest.sh`.
 
 ## Sound
 Music: the approved `../music/hooks/BURNING_MEN_V3_KINGS_LAST_BALL.wav`, unchanged file; it dips only under the narration (0.1-3.1 s). Effects sit under it and give way when the music needs the room. The HEY! shouts in the music come from the Speech Commands dataset by Pete Warden / Google, CC BY 4.0: credit it in the video description.
