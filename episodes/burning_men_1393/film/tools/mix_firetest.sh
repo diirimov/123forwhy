@@ -1,0 +1,3 @@
+#!/bin/bash
+# sound for the 4 s fire test: bars 21-22 of the full soundtrack (its fire section), with the fire's own crackle under it.  mix_firetest.sh OUT.wav
+F=$(cd "$(dirname "$0")/.." && pwd); ffmpeg -v error -y -ss 36.3636 -t 4 -i "$F/../music/full/BURNING_MEN_V3_FULL_60S.wav" -f lavfi -t 4 -i "anoisesrc=color=brown:seed=3:sample_rate=48000:amplitude=0.6" -filter_complex "[1]highpass=f=90,lowpass=f=1400,tremolo=f=9:d=0.5,afade=t=in:st=0.45:d=1.8,volume=0.16,aformat=channel_layouts=stereo[n];[0][n]amix=inputs=2:normalize=0,afade=t=in:d=0.02,afade=t=out:st=3.8:d=0.2,alimiter=limit=0.86[a]" -map "[a]" -ar 48000 -c:a pcm_s24le "$1"
