@@ -7,10 +7,10 @@ cap(jb(20) + 0.16, jb(25) - 0.12, ['AND HE WASN’T', 'THE ONLY ONE.'], ['ONLY',
 
 // 0:15 - 1:00, the brief's own words, one phrase at a time
 cap(15.60, 19.25, ['IN THE FORESTS OF MAINE,', 'SOMETHING STRANGE', 'WAS HAPPENING.'], ['STRANGE'], { size: 66, y: 1560 });
-cap(22.72, 26.00, ['SOME MEN REPEATED WORDS', 'AGAINST THEIR WILL.'], ['AGAINST', 'THEIR', 'WILL'], { size: 64, y: 1520 });
+cap(22.72, 26.00, ['SOME MEN REPEATED WORDS', 'AGAINST THEIR WILL.'], ['AGAINST', 'THEIR', 'WILL'], { size: 64, y: 1560 });
 cap(28.62, 32.35, ['OTHER WORKERS DISCOVERED', 'THEY COULD PROVOKE IT.'], ['PROVOKE'], { size: 62, y: 1530 });
 cap(37.18, 40.05, ['ONE MAN THREW A KNIFE', 'THE INSTANT', 'HE WAS ORDERED TO.'], ['THE', 'INSTANT'], { size: 66, y: 1470 });
 cap(43.86, 46.24, ['DOCTORS BEGAN STUDYING', 'THE STRANGE REACTIONS.'], ['STUDYING'], { size: 66, y: 1540 });
-cap(49.95, 51.98, ['THE EXACT CAUSE', 'REMAINS UNCERTAIN.'], ['UNCERTAIN'], { size: 74, y: 1500 });
+cap(49.95, 51.92, ['THE EXACT CAUSE', 'REMAINS UNCERTAIN.'], ['UNCERTAIN'], { size: 74, y: 1500 });
 cap(52.70, 55.70, ['IMAGINE BEING AFRAID...'], ['AFRAID'], { size: 78, y: 1560 });
 cap(56.05, 59.50, ['OF WHAT YOUR OWN BODY', 'MIGHT DO NEXT.'], ['YOUR', 'OWN', 'BODY'], { size: 72, y: 1530 });
