@@ -11,6 +11,5 @@ for i in $(seq 0 $((S-1))); do
 done | xargs -P 4 -I{} sh -c "{}"
 for i in $(seq 0 $((S-1))); do echo "file '$OUT/seg_$i.mp4'"; done > "$OUT/list.txt"
 echo "segments per $per frames; concat list: $OUT/list.txt"
-# deliver:  ffmpeg -f concat -safe 0 -i OUT/list.txt -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset slower -crf 19 \
-#   -maxrate 10M -bufsize 20M -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -c:a aac -b:a 320k -ar 48000 -movflags +faststart FINAL.mp4
+# deliver (full film): see README, "Render"
 # (no -shortest: it drops the last frame when the mix is a frame longer — Kuru lesson)

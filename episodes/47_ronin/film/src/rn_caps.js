@@ -4,7 +4,7 @@ const nc = (i, j, br, hl, t1) => { const w = NW.slice(i, j), L = [], T = []; let
 nc(0, 2, [2], ['1701']); nc(2, 4, [1, 1], ['forty-seven']); nc(4, 6, [2], ['revenge']); nc(6, 12, [3, 3], ['death'], NARR.end + 0.06);
 cap(rb(19) + 0.04, rb(22) + 0.02, 'JAPAN, 1701', ['1701'], { size: 92 });
 cap(rb(24) + 0.2, rb(30) - 0.1, ['Lord Asano attacked', 'a court official.'], ['attacked']);
-cap(rb(30) + 0.2, 15.2, ['His punishment', 'was death.'], ['death'], { hlCol: '#ff5a46', size: 80 });
+cap(rb(30) + 0.2, 15.5, ['His punishment', 'was death.'], ['death'], { hlCol: '#ff5a46', size: 80 });
 // ---- 0:15 - 1:00: no narrator, so every line stays up long enough to be read twice
 cap(rb(36) + 0.12, rb(40) - 0.12, ['He was ordered', 'to commit seppuku.'], ['seppuku'], { hlCol: '#ff5a46', size: 78 });
 cap(rb(40) + 0.06, rb(43) - 0.12, ['Kira went', 'unpunished.'], ['unpunished'], { size: 80 });
