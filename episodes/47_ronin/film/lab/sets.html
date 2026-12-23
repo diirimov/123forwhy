@@ -1,0 +1,11 @@
+<!doctype html><html><body style="margin:0"><canvas id="c" width="1080" height="1920"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','rn_fonts','rn_base','rn_head','rn_body','rn_act','rn_hold','rn_street','rn_march','rn_castle','rn_title','rn_close','rn_narr','rn_sets','rn_fight'].map(f=>`<script src="../src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{const o=FontFace.prototype.load;await Promise.all([['Cinzel','Cinzel-VF.ttf'],['Inter','Inter-VF.ttf']].map(async([n,u])=>{const f=new FontFace(n,`url(../assets/fonts/${u})`);await f.load();document.fonts.add(f)}));initPost();vapInit();stInit();csInit();setInit();})();
+const F0=()=>({browPinch:.3,press:.4});
+const D=[c=>{const cam={x:0,y:120,z:420,f:1300,hy:820};room(c,cam,0,{});cast(c,cam,0,[folk('oishiC','clanO',-40,0,.3,PZ({}),F0()),folk('w1','wm1',50,20,-.4,PZ({}),F0(),{front:hood('#c8c0d0',-2)})],DAY)},
+c=>{const cam={x:0,y:130,z:600,f:1300,hy:900};nightSky(c,cam.hy,0);houseF(c,cam,0,{z:-700});snowField(c,cam,{zE:-690});const pr=camPr(cam);toro(c,pr,-150,-200,1);snowPine(c,0,900,1150,900,3,1);cast(c,cam,0,[folk('horibe','ronin',-60,100,1,duel(DU.jo),FACE_.a),folk('g1','gd1',50,106,-1,duel(DU.par),FACE_.a)],NIGHT)},
+c=>{const cam={x:0,y:130,z:620,f:1300,hy:900};nightSky(c,cam.hy,0);const pr=camPr(cam);wallF(c,pr,-10,-900,-150,240);wallF(c,pr,-10,150,900,240);gateF(c,cam,0,{open:.9});snowField(c,cam,{zE:-10});cast(c,cam,0,[folk('g2','gd2',-60,100,1,duel(DU.bind),FACE_.a),folk('chikara','ronin2',10,106,-1,duel(DU.has),FACE_.a)],NIGHT)},
+c=>{const cam={x:0,y:130,z:500,f:1300,hy:760};nightSky(c,cam.hy,0,{sky:TX.dawn,nomoon:1,cl:['#ffd8c0','#8a7cb0']});snowField(c,cam,{zE:-1500,mul:['#e8c8d0','#b8a8d0','#7c80b8']});const pr=camPr(cam);snowPine(c,1,150,900,900,3,1);for(const[x,z,b]of[[-120,-200,0],[120,-200,0],[0,-60,1],[-60,100,0]])grave(c,pr,x,z,{big:b,flowers:b});incense(c,540,1100,400,1)}];
+const FACE_={a:{browIn:-1,browPinch:1,lidU:1}};
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,H);_litN=0;D[Math.floor(t)](x)};
+</script></body></html>
