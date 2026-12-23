@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_flesh','jf_head','jf_body','jf_camp'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();campInit();console.log('init',performance.now()-a);})();
+const CAMS=[{x:0,y:210,z:900,f:1300,hy:820},{x:0,y:135,z:460,f:3300,hy:900},{x:-30,y:120,z:560,f:2400,hy:860}];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const cam=CAMS[Math.floor(t)];const F={id:'etienne',x:0,z:0,yaw:.1,pose:P0(),face:{noHat:0},lx:.6};
+camp(x,cam,t,[{z:0,draw:c=>{footShadow(c,camPr(cam),F,F.pose);jfFig(c,cam,F,t);}}]);rays(x,t);motes(x,t);post(x,t,{grade:'rgba(120,90,50,0.18)',vig:.55});}
+</script></body></html>

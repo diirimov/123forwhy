@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2000" height="1200"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_flesh','jf_head','jf_body','jf_act'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.fillStyle='#6a8080';x.fillRect(0,0,2000,1200);x.fillStyle='#fff';x.font='22px Inter';const P=['open','spread','claw','look','flat','haft'];
+P.forEach((p,i)=>{gsHand3(x,170+i*330,540,420,{ang:-1.5,roll:.3,side:1,pose:p,skin:SKJ.weather,lx:.6});gsHand3(x,170+i*330,1080,420,{ang:-1.5,roll:i%2?1.5:-2.8,side:i%3?1:-1,pose:p,skin:SKJ.weather,lx:.6});});}
+</script></body></html>
