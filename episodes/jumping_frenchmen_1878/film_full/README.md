@@ -36,3 +36,7 @@ The approved soundtrack runs through unchanged, with every shout and laugh. 0.00
 
 ## Tools
 `tools/film_mix_full.py` (sound), `tools/throw_it.py` (voice), `tools/render_segments.sh film.html 3600 OUT 60`, `tools/finish_full.sh OUT`, `tools/checks.js` (feet, contacts, landings of the opening). Handwriting: La Belle Aurore (OFL).
+
+## Checks on the delivered file
+3600 frames, 60 fps, 60.000 s, H.264 High 12.2 Mbit/s, BT.709, AAC 48 kHz; no two neighbouring frames alike, no black, no single-frame faults (`pops` test on all 60 rendered seconds). Picture 34.5-39.8 dB PSNR against the masters at twelve moments. Sound: -13.2 LUFS, peak -1.4 dBFS, no offset against the mix. `tools/checks.js`: planted feet in the opening 0.6 cm per frame or less, claps, hat, cup and pails on their sounds.
+Not verified by me: how it feels at full speed with sound; I look at frames and measure.
