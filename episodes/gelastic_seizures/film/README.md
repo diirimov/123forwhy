@@ -1,6 +1,6 @@
-# Gelastic Seizures: film (opening preview, 0-15 s)
+# Gelastic Seizures: film
 
-Status: **waiting for approval of the 15 s preview. Do not render the rest before that.**
+Status: **opening approved (V2); full 60 s film rendered.** Full-film rebuild steps are in `../README.md`; below are the notes from the 15 s previews.
 
 - Page: `film.html`. `window.renderFrame(t)` is deterministic; cuts and acting use `src/gz_beats.js` (from `music/full/BEATMAP.json`).
 - `gz_face.js` face rig, independent brows, lids, gaze, mouth, jaw, cheeks, tears. `gz_hair.js` locks. `gz_body.js` neck, knitwear, one-piece sleeves.
