@@ -1,0 +1,14 @@
+-12.50 LUFS, true peak -2.90, 3240000 frames, first/last sample 0.1261 0.2106
+demo 1-2      -13.7 LUFS | off_gap -3.7 | tune over band -1.4 dB (worst -6.9) | heard 12/12
+demo 3-7      -12.5 LUFS | off_gap -3.1 | tune over band +1.9 dB (worst -2.4) | heard 26/26
+verse 8-11    -13.1 LUFS | off_gap -2.9 | tune over band +0.8 dB (worst -2.7) | heard 22/24
+chorus 12-15  -12.3 LUFS | off_gap -3.6 | tune over band +1.3 dB (worst -2.4) | heard 19/24
+bridge 16-19  -12.2 LUFS | off_gap -2.5 | tune over band +0.2 dB (worst -4.3) | heard 21/29
+break 20-21   -12.5 LUFS | off_gap -3.7 | tune over band -5.3 dB (worst -7.0) | heard 2/5
+drop 22-27    -12.3 LUFS | off_gap -3.5 | tune over band +1.3 dB (worst -3.5) | heard 15/39
+major 28-31   -12.1 LUFS | off_gap -2.4 | tune over band +1.5 dB (worst -3.5) | heard 14/24
+howl: median -1 c, beyond 45 c 0/22 []
+riff: median -0 c, beyond 45 c 0/78 []
+solo: median +0 c, beyond 45 c 0/24 []
+tip: median -0 c, beyond 45 c 0/12 []
+bass: median +1 c, beyond 45 c 0/322 []

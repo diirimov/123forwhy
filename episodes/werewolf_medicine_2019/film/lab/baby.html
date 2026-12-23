@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="2160" height="1300"></canvas><script src="_scripts.js"></script><script>document.write(WM_SRC.map(f=>`<script src="../src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{initPost();})();
+window.renderFrame=t=>{const ctx=document.getElementById('c').getContext('2d');ctx.fillStyle='#4a5a62';ctx.fillRect(0,0,2160,1300);
+[0.3,0.65,1].forEach((g,i)=>wmHead(ctx,'mateo',270+i*480,360,1.2,{yaw:[-0.1,0.2,0][i],smile:[0.3,0,0][i],open:[0.15,0,0.1][i],browIn:[0,0.3,0.4][i]},[WL.day,WL.day,WL.moon][i],t,{g}));
+[['noa',.9],['leo',.9],['alba',.9]].forEach(([w,g],i)=>wmHead(ctx,w,200+i*300,900,0.72,{yaw:0.1*(i-1),smile:0.2},WL.clinic,t,{g}));
+wmPerson(ctx,'mateo',1180,960,0.95,{g:0.9,e:{yaw:0.15,smile:0.6,open:0.3},L:{w:[-150,190],bend:1,z:'mid',hand:{pose:'open'}},R:{w:[130,170],bend:-1,z:'mid',hand:{pose:'open',side:-1}}},WL.day,t);
+['carmen','par1','par2'].forEach((w,i)=>wmPerson(ctx,w,1500+i*230,960,0.42,{e:{}},WL.clinic,t));['par3','farma','calvo'].forEach((w,i)=>wmPerson(ctx,w,1700+i*180,300,0.4,{e:{}},WL.clinic,t));};
+</script></body></html>

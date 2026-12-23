@@ -1,0 +1,1 @@
+const WM_FILM = ['core','stage','k2_base','fx','bd5_hands','gz_face','gs_hand3','gz_hair','gz_body','gz_cast2','wm_paint','gz_set0','gz_acting','bm_ink','bm_cast','wm_base','wm_beats','wm_narr','wm_cast','wm_props','wm_text','wm_main','wm_home','wm_town','wm_clinic','wm_skin','wm_map','wm_cause','wm_end','wm_table'];

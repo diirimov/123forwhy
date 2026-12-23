@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="2160" height="1920"></canvas><script src="_scripts.js"></script><script>document.write(WM_SRC.map(f=>`<script src="../src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{initPost();})();
+window.renderFrame=t=>{const ctx=document.getElementById('c').getContext('2d');ctx.fillStyle='#4a5a62';ctx.fillRect(0,0,2160,1920);const G=[0,0.35,0.7,1];
+G.forEach((g,i)=>{wmHead(ctx,'mateo',270+i*540,420,1.25,{yaw:[-0.1,0.15,0.3,0][i],smile:[0.5,0,0,0][i],open:[0.25,0,0.1,0][i],lookX:0.1},i>1?WL.moon:WL.day,t,{g});});
+['mateo','lucia','dani','ines'].forEach((w,i)=>wmPerson(ctx,w,270+i*540,w==='mateo'?1330:1340,w==='mateo'?1.1:0.9,{g:0.8,e:{yaw:[0,0.2,-0.2,0.1][i],browIn:[0,0.6,0.3,0][i],smile:[0.3,0,0.2,0][i]},L:{w:[-120,330],z:'mid',hand:{pose:'relax'}},R:{w:[90,300],z:'mid',hand:{pose:'relax'}}},WL.day,t));};
+</script></body></html>
