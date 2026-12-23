@@ -21,3 +21,24 @@ Then `bash tools/deliver.sh OUT/list.txt assets/voice/PREVIEW_MIX.wav FINAL.mp4 
 
 ## Sound
 Music: the approved `../music/hooks/BURNING_MEN_V3_KINGS_LAST_BALL.wav`, unchanged file; it dips only under the narration (0.1-3.1 s). Effects sit under it and give way when the music needs the room. The HEY! shouts in the music come from the Speech Commands dataset by Pete Warden / Google, CC BY 4.0: credit it in the video description.
+
+## The full film (0:00-1:00)
+`full.html` is the whole minute. The first 15 s are the approved opening: `film.html` and its files are unchanged, and the full film uses its master segments as they were rendered. New files, all loaded after the old ones:
+
+| file | what is in it |
+|---|---|
+| `src/bm_shots2.js` | the 35 shots from beat 33 to 132: staging, light, faces, captions' room, hands, sleeves, heads from behind, silhouettes, loop |
+| `src/bm_dance2.js` | choreography: wedge, footwork, duo, wheel, double spin, servants, the king's brother, the take, five panics, the chain pull, break, run, plunge, crouch, memory line |
+| `src/bm_sets2.js` | gallery close, floor and chandelier from above, torch bracket, doors, near floor, buttery with the tub, the ruined hall, debris, goblet, falling table |
+| `src/bm_fire2.js` | flames that never repeat, fire that creeps over straw, smoke, torch, a figure that breaks into embers |
+| `src/bm_macro2.js`, `src/bm_water.js` | candle and fibres, the spark, fire over the chain; water, wet face, the gown from outside and inside |
+| `src/bm_main2.js` | captions 15-60 s, closing title, grade, loop (the last shot is the first one, run at t - 60) |
+
+Shot plan on the music: `STORYBOARD_FULL.md`. Music, voice and ducking are those of the opening; effects: `sfx_events.json` + `sfx_events_full.json`.
+```
+bash tools/render_shots.sh full.html OUT all 4                 # one segment per shot; name shots to redo only those
+bash tools/list_shots.sh OPENING/list.txt OUT > list.txt
+VCSL_DIR=... VSCO2_DIR=... python3 tools/sfx_full.py && python3 tools/mix_full.py
+bash tools/deliver.sh list.txt assets/voice/FULL_MIX.wav BURNING_MEN_FULL_V1_1080P60.mp4 3600
+```
+Motion check in a few minutes: `node tools/draft.js 900 3600 6 OUT full.html`.
