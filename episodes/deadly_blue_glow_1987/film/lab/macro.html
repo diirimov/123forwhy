@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="db_macro"></script><script>
+// still.js ... "t" 1080 1920 "WHAT='powder';OPT={k:1}"
+var WHAT = 'powder', OPT = {}, POST = 1;
+window.ready = (async () => { await bmFonts(); initPost(); mcInit(); })();
+window.renderFrame = t => { const c = document.getElementById('c').getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); const f = { powder: mcPowder, xray: window.mcXray, grains: window.mcGrains, heart: window.mcHeart, dial: window.mcDial, drums: window.mcDrums }[WHAT] || window[WHAT]; f(c, t, OPT); if (POST) post(c, t, { grade: 'rgba(20,40,90,0.10)', vig: 0.5, grain: 0.07 }); };
+</script>

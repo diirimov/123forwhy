@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="db_cast,db_act,db_body"></script><script>
+window.ready=(async()=>{await bmFonts();initPost();})();
+window.DBP={cam:{x:0,y:112,z:560,f:1500,hy:900},L:[['davi','davi',-90,0,.2],['celeste','celeste',0,20,-.15],['beto','beto',90,0,-.3]],e:{}};
+window.renderFrame=t=>{_litN=0;const c=document.getElementById('c').getContext('2d');c.fillStyle=lg(c,0,0,0,H,[[0,'#6a7a70'],[1,'#3a3a34']]);c.fillRect(0,0,W,H);DBP.L.forEach(([id,co,x,z,yaw,p,wear],i)=>dbFig(c,DBP.cam,Object.assign({id,co,wear:wear||(id==='wado'?'cap':'none'),e:Object.assign({smile:.3},DBP.e),Lt:DLT.day,lx:.6,pf:dbStand(Object.assign({x,z,yaw,seed:i},p||{}))},DBP.F||{}),t));post(c,t,{grade:'rgba(120,60,30,0.08)',vig:.35,grain:.06});};
+</script>

@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="db_cast"></script><script>
+window.ready=(async()=>{await bmFonts();initPost();})();
+window.HP={L:['davi','celeste','beto','wado','rita','ivone','toninho','lucia','joao','medico','fisico','enfermeira'],cols:3,s:.62,e:[{},{smile:.8,open:.35,cheek:.6}],yaw:[-.12,.16,.3],Lt:{x:.6,rim:'#ffcf8a',rimK:.6,amb:'#3a2034',sh:.9,glint:'#ffd9a0'}};
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.fillStyle=lg(c,0,0,0,H,[[0,'#4a5a5a'],[1,'#22282c']]);c.fillRect(0,0,W,H);const n=HP.L.length,R=Math.ceil(n/HP.cols);HP.L.forEach((w,i)=>{const x=W*(i%HP.cols+.5)/HP.cols,y=H*(Math.floor(i/HP.cols)+.5)/R+(HP.dy||0);dbHead(c,w,x,y,HP.s,Object.assign({yaw:HP.yaw[i%HP.yaw.length]},HP.e[i%HP.e.length],HP.ex||{}),HP.Lt,t,{wear:w==='wado'?'cap':'none',hi:HP.s>1.2});});post(c,t,{grade:'rgba(120,60,30,0.10)',vig:.4,grain:.07});};
+</script>

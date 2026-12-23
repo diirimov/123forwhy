@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="db_cast,db_act"></script><script>
+window.ready=(async()=>{await bmFonts();initPost();})();
+window.GP={who:'celeste',s:1.55,x:540,y:820,e:{smile:.42,open:.22,browOut:.6,browIn:.45,lidU:1.2,pupil:1.15,lookY:.5,pitch:.16,yaw:.1},src:[540,1500]};
+window.renderFrame=t=>{_litN=0;const c=document.getElementById('c').getContext('2d');c.fillStyle='#03061a';c.fillRect(0,0,W,H);dbGlow(c,GP.src[0],GP.src[1],900,.8);dbLitBlue(c,a=>dbHead(a,GP.who,GP.x,GP.y,GP.s,Object.assign({blue:1},GP.e),DLT.blue,t,{hi:1}),GP.src,1,{});post(c,t,{grade:'rgba(20,40,90,0.10)',vig:.5,grain:.07});};
+</script>

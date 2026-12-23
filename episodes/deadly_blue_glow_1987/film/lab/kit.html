@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods=""></script><script>
+window.ready=(async()=>{await bmFonts();initPost();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.fillStyle=lg(c,0,0,0,H,[[0,'#050a24'],[1,'#02040e']]);c.fillRect(0,0,W,H);dbGlow(c,540,800,620,1);const r=rngFrom(3),P=[];for(let i=0;i<260;i++){const a=r()*TAU,q=Math.sqrt(r());P.push([540+Math.cos(a)*q*230,860+Math.sin(a)*q*80,5+8*r()]);}P.sort((a,b)=>a[1]-b[1]);dbGrains(c,P,t);dbClicks(t,.55,(i,q,age,s)=>{const a=hash(s)*TAU;dbTrack(c,540-Math.cos(a)*900,900-Math.sin(a)*900,540+Math.cos(a)*900,900+Math.sin(a)*900,age,s);});post(c,t,{grade:'rgba(20,40,90,0.12)',vig:.5,grain:.07});};
+</script>

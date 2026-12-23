@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="db_yard"></script><script>
+// YV = view, set from tools/still.js: node tools/still.js lab/yard.html out.jpg "0.5" 1080 1920 "window.YV='night';window.YG=1"
+const V0 = {
+    items(c, t) { c.fillStyle = '#b98d64'; c.fillRect(0, 0, W, H); const N = Object.keys(YD_IT), s = window.YS || 1.9; N.forEach((n, i) => { const X = 115 + (i % 5) * 212, Y = 130 + Math.floor(i / 5) * 300, q = ydPiece(n, i + (window.YSD || 1), s, 0, 1); const k = Math.min(1, 210 / q.width * (window.YK || 1.2)); c.drawImage(q, X - q.width * k / 2, Y - q.height * k / 2, q.width * k, q.height * k); c.fillStyle = '#000'; c.font = '20px Inter'; c.fillText(n, X - 60, Y + 140); }); },
+    yard(c, t) { const cam = Object.assign({ x: 0, y: 130, z: 560, f: 1500, hy: 880, r: 0 }, window.CAM), o = Object.assign({ light: 'day', glow: 0 }, window.YO); const R = ydYard(c, cam, t, o); if (window.MAN !== 0) man(c, cam, ...(window.MAN || [-60, -60]), o); if (window.FRONT !== 0) ydYardFront(c, cam, t, o); if (window.AN) { c.fillStyle = '#f0f'; c.fillRect(R.sx - 5, R.sy - 5, 10, 10); } return o.light === 'day' ? { grade: 'rgba(150,100,50,0.14)', vig: 0.4 } : { grade: 'rgba(20,40,110,0.16)', vig: 0.5 }; },
+};
+// a rough 170 cm figure, only for the scale
+function man(c, cam, X, Z, o = {}) { const p = camPr(cam), P = (x, y) => p(X + x, y, Z), s = p(X, 0, Z)[2]; c.fillStyle = o.light === 'night' ? '#0a1026' : '#4a5a78'; for (const [a, b, w] of [[P(-9, 0), P(-7, 85), 13], [P(9, 0), P(7, 85), 13], [P(0, 88), P(0, 132), 34], [P(-22, 80), P(-18, 136), 9], [P(22, 80), P(18, 136), 9]]) { c.lineCap = 'round'; c.strokeStyle = c.fillStyle; c.lineWidth = w * s; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } const h = P(0, 157); c.beginPath(); c.arc(h[0], h[1], 13 * s, 0, 7); c.fill(); }
+window.ready=(async()=>{await bmFonts();initPost();if(window.ydInit)ydInit();})();
+window.renderFrame=t=>{_litN=0;const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';c.fillStyle='#000';c.fillRect(0,0,W,H);c.save();const P=V0[window.YV||'items'](c,t)||{};c.restore();if(P.post!==false)post(c,t,Object.assign({grade:'rgba(120,90,60,0.10)',vig:.45,grain:.07},P));};
+</script>
