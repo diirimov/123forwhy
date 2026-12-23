@@ -185,3 +185,22 @@ def kick(vel=1.0, decay=.16, tune=50., drive=2.4):
 
 def rise(d, vel=1.0, seed=0):
     return I.noise_sweep(d, vel, 500, 8000, seed)
+
+
+# --------------------------------------------------------------------------------------------- full track (3:33 AM)
+def garage_punch(m, d, vel=1.0, glide=None):
+    """the D3 bass, same voice, hit harder: a pitch thump and a short knock on the front, a faster drop after it, more second and
+    third harmonic so the line is heard on a phone"""
+    n = int((d + .03) * SR); t = np.arange(n) / SR
+    mm = np.full(n, float(m)) + 7 * np.exp(-t / .007) + ((glide - m) * np.exp(-t / .02) if glide is not None else 0)
+    ph = TAU * np.cumsum(midi_hz(mm)) / SR
+    q = ph if m < 43 else ph / 2
+    x = np.sin(ph + 2.5 * np.exp(-t / .075) * np.sin(2 * ph) + .8 * np.exp(-t / .045) * np.sin(3 * ph)) + .4 * np.sin(2 * ph) * np.exp(-t / .1) + .35 * np.sin(3 * ph) * np.exp(-t / .09)
+    e = env_adsr(n, int(d * SR), a=.0012, d=.085, s=.6, r=.014)
+    y = np.tanh(1.9 * (.7 * x + .8 * np.sin(q)) * (.8 + .5 * np.exp(-t / .03))) * e
+    k = np.sin(TAU * 1150 * t) * np.exp(-t / .005) * .22
+    return butter(y + k, "low", 3800) * vel * .5
+
+
+def sawlead(m, d, vel=1.0, glide=None, seed=0):
+    return K.supersaw(m, d, .85, glide_from=glide, detune=.8, bright=.7, seed=seed, release=.05, vib=.12) * vel
