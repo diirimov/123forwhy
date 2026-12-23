@@ -7,7 +7,7 @@ narration 0.10-3.35 s, music ducked 5 dB there; voice over music 300-4000 Hz: 7.
     9.048  flash  -14.5 LU under/over the song there
    12.143  shutter  -14 LU under/over the song there
    14.048  shutter  -14 LU under/over the song there
-   14.526  hand on earth  -13 LU under/over the song there
+   14.900  hand on earth  -13 LU under/over the song there
    30.526  developer tray  -15 LU under/over the song there
    32.752  drip  -17 LU under/over the song there
    33.229  drip  -17 LU under/over the song there
