@@ -1,6 +1,6 @@
 // THE DEADLY SMILE · the narration's subtitle (word by word, as spoken) and the captions
 'use strict';
-{ const o = 0.10, w = q => q.map(v => o + v); cap(0.10, 3.36, ['This disease can force you', 'to smile against your will.'], ['smile', 'will'], { hlCol: '#ff5a46', size: 66, wordTimes: [w([0.02, 0.18, 0.92, 1.10, 1.38]), w([1.54, 1.72, 2.27, 2.62, 2.84])] }); }
+{ const o = 0.10, w = q => q.map(v => o + v); cap(0.10, 3.36, ['This disease can force you', 'to smile against your will.'], ['smile'], { hlCol: '#ff5a46', size: 66, y: 1480, wordTimes: [w([0.02, 0.18, 0.92, 1.10, 1.38]), w([1.54, 1.72, 2.27, 2.62, 2.84])] }); }
 const RD = '#ff5a46', GD = '#f2c063', BL = '#7cc4ff';
 cap(6.62, 9.30, ['1978. Leo made people', 'smile for a living.'], ['smile', '1978'], { hlCol: GD });
 cap(12.35, 15.02, ['Then, one small,', 'dirty wound.'], ['wound'], { hlCol: RD });
