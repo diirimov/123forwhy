@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2400" height="1500"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_flesh','jf_head','jf_body','jf_act'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1500,[[0,'#5c4a40'],[1,'#3a2a20']]);x.fillRect(0,0,2400,1500);
+const cam={x:0,y:128,z:400,f:4600,hy:640};[[0,0,{}],[.5,.3,{lidU:1.3,browIn:.8,open:.2,lookX:.5}],[-.4,-.2,{lookY:.8,glY:14}]].forEach(([yw,hy,e],i)=>{x.save();x.translate(400+i*760-540,0);jfFig(x,cam,{id:'doctor',x:0,z:0,yaw:yw,pose:PZ({hyaw:hy,R:{h:[-14,104,28],el:[-1,-.5,-.1],pose:'pinch',ang:.3},L:{h:[14,100,28],el:[1,-.5,-.1],pose:'rest',ang:2.9}}),face:e,lx:.6},t);x.restore();});}
+</script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2400" height="1300"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_flesh','jf_laugh','jf_head','jf_body','jf_act'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1300,[[0,'#7a9488'],[1,'#c0b8a0']]);x.fillRect(0,0,2400,1300);
+const cam={x:0,y:150,z:230,f:3600,hy:600};[['rourke',0,{smile:1,open:.75,cheek:.9,cheekR:.25,mR:.35,mL:-.1,lidL:.75,lidU:.7,noLow:1,browOut:.4,blinkL:.35}],['rourke',.25,{smile:.7,open:.1,cheek:.6,lidL:.5,lookX:-.6}],['lucien',0,{browIn:1,open:.1,lidU:1.4,sad:.8,flush:.5}],['anselme',-.1,{browIn:.8,lidU:.8,sad:1,open:.2,wet:.5}],['pike',.1,{smile:.9,cheek:.7,open:.35,lidL:.6,mL:.4,noLow:1}],['joseph',-.1,{smile:.6,open:.3,cheek:.6,noLow:1}]].forEach(([id,yw,e],i)=>{x.save();x.translate(200+i*400-540,0);jfFig(x,cam,{id,x:0,z:0,yaw:0,pose:PZ({hyaw:yw}),face:e,lx:.6},t);x.restore();});}
+</script></body></html>
