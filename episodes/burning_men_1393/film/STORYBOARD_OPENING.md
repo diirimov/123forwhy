@@ -1,4 +1,4 @@
-# Opening, 0:00-0:15 (132 BPM, bar = 1.81818 s, slot = 0.15152 s)
+# Opening, 0:00-0:15 (132 BPM, bar = 1.81818 s, slot = 0.15152 s), as drawn in 2D
 
 | shot | time | music | picture | text |
 |---|---|---|---|---|

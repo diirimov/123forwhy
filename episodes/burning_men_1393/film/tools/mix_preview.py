@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Opening narration + 0-15 s preview mix.   python3 tools/mix_preview.py [--sfx assets/sfx/SFX_STEM.wav] [--no-sfx]
-Music: the first 15.000 s of ../music/full/BURNING_MEN_V3_FULL_60S.wav, touched only under the line (a smooth duck: the voice's band
+Music: the approved hook itself, ../music/hooks/BURNING_MEN_V3_KINGS_LAST_BALL.wav (15.000 s), touched only under the line (a smooth duck: the voice's band
 dips, the kick and bass keep dancing) and in the last 40 ms (safety fade). Raw voice: Kokoro bm_george, en-gb, speed 1.05, one take.
 Writes assets/voice/narration.wav, assets/voice/PREVIEW_MIX.wav, src/bm_narr.js and prints the checks."""
 import os, sys, json, argparse
@@ -9,8 +9,8 @@ from scipy import signal
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
 from pedalboard import Pedalboard, HighpassFilter, LowShelfFilter, PeakFilter, HighShelfFilter, Compressor, Limiter
 F = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); SR = 48000; N = 15 * SR; db = lambda x: 20 * np.log10(np.maximum(x, 1e-9)); lin = lambda d: 10 ** (d / 20)
-A = argparse.ArgumentParser(); A.add_argument("--music", default=F + "/../music/full/BURNING_MEN_V3_FULL_60S.wav"); A.add_argument("--sfx", default=F + "/assets/sfx/SFX_STEM.wav"); A.add_argument("--no-sfx", action="store_true"); A.add_argument("--out", default=F + "/assets/voice/PREVIEW_MIX.wav")
-A.add_argument("--duck", type=float, default=6.5); A.add_argument("--duck-low", type=float, default=2.5); A.add_argument("--duck-sfx", type=float, default=3.); A.add_argument("--voice-lufs", type=float, default=-12.3); a = A.parse_args()
+A = argparse.ArgumentParser(); A.add_argument("--music", default=F + "/../music/hooks/BURNING_MEN_V3_KINGS_LAST_BALL.wav"); A.add_argument("--sfx", default=F + "/assets/sfx/SFX_STEM.wav"); A.add_argument("--no-sfx", action="store_true"); A.add_argument("--out", default=F + "/assets/voice/PREVIEW_MIX.wav")
+A.add_argument("--duck", type=float, default=6.5); A.add_argument("--duck-low", type=float, default=2.5); A.add_argument("--duck-sfx", type=float, default=3.); A.add_argument("--sfx-gain", type=float, default=-5.); A.add_argument("--voice-lufs", type=float, default=-12.3); a = A.parse_args()
 # ------------------------------------------------------------------ the voice: both sentences from one take, placed on the picture
 raw, sr = sf.read(F + "/assets/voice/narration_raw_24k.wav"); assert sr == 24000
 CUT = 1.30; S1, S2 = .100, .070                                      # the pause is cut at 1.30 s of the take; sentence 1 shifted by S1, sentence 2 by S2
@@ -27,7 +27,7 @@ d[s0:s1] = 1; d[s0 - at_:s0] = .5 - .5 * np.cos(np.linspace(0, np.pi, at_)); d[s
 pad = SR; q = np.concatenate([m[pad:0:-1], m, m[-2:-pad - 2:-1]]); lo = signal.sosfiltfilt(signal.butter(2, 190, "low", fs=SR, output="sos"), q, axis=0)[pad:pad + N]
 bed = m.copy(); bed[:w1] = (lo * lin(-a.duck_low * d)[:, None] + (m - lo) * lin(-a.duck * d)[:, None])[:w1]
 mix = bed + V[:, None]; sfx = None
-if not a.no_sfx and os.path.exists(a.sfx): sfx = sf.read(a.sfx, always_2d=True)[0][:N]; sfx = sfx * lin(-a.duck_sfx * d[:len(sfx)])[:, None]; mix[:len(sfx)] += sfx
+if not a.no_sfx and os.path.exists(a.sfx): sfx = sf.read(a.sfx, always_2d=True)[0][:N]; sfx = sfx * lin(a.sfx_gain - a.duck_sfx * d[:len(sfx)])[:, None]; h_ = int(.012 * SR); room = lin(-1.36) - np.abs(signal.resample_poly(mix, 4, 1, axis=0)).max(1).reshape(-1, 4).max(1)[:len(sfx)]; pk = np.abs(signal.resample_poly(sfx, 4, 1, axis=0)).max(1).reshape(-1, 4).max(1); q_ = np.clip(np.maximum(room, 0) / np.maximum(pk, 1e-9), 0, 1); sg = uniform_filter1d(minimum_filter1d(q_, 2 * h_ + 1), h_); sfx = sfx * np.maximum(sg, .25)[:, None]; mix[:len(sfx)] += sfx      # the effects make room for the music, never the other way round
 # local true-peak safety: exactly 1.0 wherever nothing was added
 tp = np.abs(signal.resample_poly(mix, 4, 1, axis=0)).max(1).reshape(-1, 4).max(1); need = np.minimum(1, lin(-1.32) / np.maximum(tp, 1e-9)); w = int(.004 * SR); g = uniform_filter1d(minimum_filter1d(need, 2 * w + 1), w)
 if sfx is None: g[w1 + w:] = 1
