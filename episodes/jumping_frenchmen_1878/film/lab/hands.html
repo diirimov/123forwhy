@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2000" height="1000"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_head','jf_body'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.fillStyle='#6a8080';x.fillRect(0,0,2000,1000);x.fillStyle='#fff';x.font='22px Inter';
+[1,-1].forEach((sd,r)=>{for(let i=0;i<9;i++){const ro=-Math.PI+i*Math.PI/4;gsHand3(x,130+i*215,240+r*250,170,{ang:-1.45,roll:ro,side:sd,pose:'flat',skin:SKJ.weather,lx:.6});x.fillText(`side ${sd} roll ${ro.toFixed(2)}`,40+i*215,268+r*250);}});
+[1,-1].forEach((sd,r)=>{for(let i=0;i<9;i++){const p=-1.2+i*.3;gsHand3(x,130+i*215,740+r*230,150,{ang:-1.45,pitch:p,roll:sd*1.35,side:sd,pose:'flat',skin:SKJ.weather,lx:.6});x.fillText(`pitch ${p.toFixed(1)} s${sd}`,40+i*215,765+r*230);}});}
+</script></body></html>

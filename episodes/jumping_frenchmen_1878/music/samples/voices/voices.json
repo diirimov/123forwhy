@@ -298,5 +298,145 @@
   "hnr": 0.725,
   "anchor": 0.0481,
   "len": 0.56
+ },
+ "hello_00.wav": {
+  "src": "hello/common_voice_en_18491980__2.opus",
+  "f0_read": 141.6,
+  "up_semitones": 6.4,
+  "vtl_cm": 17.0,
+  "tilt": -6.7,
+  "hnr": 0.72,
+  "anchor": 0.1339,
+  "len": 0.526
+ },
+ "hello_01.wav": {
+  "src": "hello/common_voice_en_18491980.opus",
+  "f0_read": 161.6,
+  "up_semitones": 5.1,
+  "vtl_cm": 17.1,
+  "tilt": -8.0,
+  "hnr": 0.748,
+  "anchor": 0.1085,
+  "len": 0.418
+ },
+ "hello_02.wav": {
+  "src": "hello/common_voice_en_681465.opus",
+  "f0_read": 158.4,
+  "up_semitones": 4.3,
+  "vtl_cm": 17.9,
+  "tilt": -8.7,
+  "hnr": 0.75,
+  "anchor": 0.1445,
+  "len": 0.432
+ },
+ "hello_03.wav": {
+  "src": "hello/common_voice_en_17264388.opus",
+  "f0_read": 126.5,
+  "up_semitones": 8.5,
+  "vtl_cm": 18.2,
+  "tilt": -9.1,
+  "hnr": 0.721,
+  "anchor": 0.1379,
+  "len": 0.496
+ },
+ "hello_04.wav": {
+  "src": "hello/common_voice_en_17370148.opus",
+  "f0_read": 137.9,
+  "up_semitones": 7.2,
+  "vtl_cm": 20.9,
+  "tilt": -9.5,
+  "hnr": 0.774,
+  "anchor": 0.3081,
+  "len": 0.504
+ },
+ "hello_05.wav": {
+  "src": "hello/common_voice_en_481098.opus",
+  "f0_read": 125.0,
+  "up_semitones": 7.7,
+  "vtl_cm": 17.8,
+  "tilt": -10.8,
+  "hnr": 0.743,
+  "anchor": 0.1278,
+  "len": 0.444
+ },
+ "hello_06.wav": {
+  "src": "hello/common_voice_en_17910684.opus",
+  "f0_read": 149.5,
+  "up_semitones": 4.3,
+  "vtl_cm": 17.8,
+  "tilt": -13.5,
+  "hnr": 0.746,
+  "anchor": 0.1123,
+  "len": 0.38
+ },
+ "hello_07.wav": {
+  "src": "hello/common_voice_en_137557.opus",
+  "f0_read": 145.5,
+  "up_semitones": 5.4,
+  "vtl_cm": 18.4,
+  "tilt": -13.7,
+  "hnr": 0.755,
+  "anchor": 0.1521,
+  "len": 0.581
+ },
+ "helloe_00.wav": {
+  "src": "hello/common_voice_en_18491980__2.opus",
+  "f0_read": 141.6,
+  "up_semitones": 10.6,
+  "vtl_cm": 17.0,
+  "tilt": -6.7,
+  "hnr": 0.72,
+  "anchor": 0.1297,
+  "len": 0.512
+ },
+ "helloe_01.wav": {
+  "src": "hello/common_voice_en_18491980.opus",
+  "f0_read": 161.6,
+  "up_semitones": 9.2,
+  "vtl_cm": 17.1,
+  "tilt": -8.0,
+  "hnr": 0.748,
+  "anchor": 0.1093,
+  "len": 0.406
+ },
+ "helloe_02.wav": {
+  "src": "hello/common_voice_en_681465.opus",
+  "f0_read": 158.4,
+  "up_semitones": 8.6,
+  "vtl_cm": 17.9,
+  "tilt": -8.7,
+  "hnr": 0.75,
+  "anchor": 0.1367,
+  "len": 0.419
+ },
+ "clap_00.wav": {
+  "src": "clap/common_voice_en_610227.opus",
+  "f0_read": 127.5,
+  "up_semitones": 5.9,
+  "vtl_cm": 15.9,
+  "tilt": -8.0,
+  "hnr": 0.661,
+  "anchor": 0.0517,
+  "len": 0.4
+ },
+ "clap_01.wav": {
+  "src": "clap/common_voice_en_18061336.opus",
+  "f0_read": 142.2,
+  "up_semitones": 4.0,
+  "vtl_cm": 16.0,
+  "tilt": -9.0,
+  "hnr": 0.715,
+  "anchor": 0.074,
+  "len": 0.365
+ },
+ "clap_02.wav": {
+  "src": "clap/common_voice_en_2896658.opus",
+  "f0_read": 117.6,
+  "up_semitones": 8.5,
+  "vtl_cm": 15.7,
+  "tilt": -11.1,
+  "hnr": 0.701,
+  "anchor": 0.0851,
+  "len": 0.34
  }
 }

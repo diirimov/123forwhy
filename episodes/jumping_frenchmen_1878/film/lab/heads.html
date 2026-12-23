@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2400" height="1500"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_head'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1500,[[0,'#5c7a80'],[1,'#8a8a70']]);x.fillRect(0,0,2400,1500);
+const L={x:.6,rim:'#ffd9a0',rimK:.8,amb:'#203038',sh:1,glint:'#ffe2b0'};
+const E=[['etienne',{browIn:.1,browPinch:.3,lidU:.95,yaw:.18,lookX:.1,noHat:1}],['etienne',{browIn:1,browPinch:.7,browOut:.6,lidU:1.45,open:.5,wide:.4,yaw:-.15,pupil:.6,sad:.4,sway:[10,-26]}],['etienne',{browIn:.9,browPinch:.8,lidU:1.05,lidL:.2,sad:.7,press:.2,yaw:.3,lookX:-.4,lookY:.3,wet:.5}],['anselme',{browIn:.2,yaw:-.2,lidU:.9}],['anselme',{browIn:1,browOut:.7,lidU:1.45,open:.6,yaw:.2,pupil:.6}],
+['joseph',{smile:.7,open:.35,cheek:.8,lidL:.6,lidU:.85,yaw:.2}],['rourke',{smile:1,open:.75,cheek:1,lidL:.8,lidU:.7,browOut:.3,yaw:-.25}],['rourke',{smile:.3,skew:.4,yaw:.25,browOut:.4,lookX:.3}],['moise',{yaw:.1}],['pike',{yaw:-.3,smile:.4}],['noel',{yaw:.2}],['tom',{yaw:-.1}],['lucien',{yaw:.25,smile:.6,open:.2,cheek:.5}]];
+E.forEach(([id,e],i)=>{const c=i<5?i:(i-5)%8,r=i<5?0:1;const X=r?150+c*300:240+c*480,Y=r?1180:420,s=r?.62:1.15;jfHead(x,id,X,Y,s,Object.assign({wind:.5},e),L,t);});}
+</script></body></html>
