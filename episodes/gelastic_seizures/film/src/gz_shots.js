@@ -20,18 +20,18 @@ function dinner(ctx, t, cam, o = {}) {
     gdBack(ctx, cam, t, { blur: o.blur }); if (o.dim) grade(ctx, '#3a2c50', o.dim); layer(ctx, cam, 0.85, () => gdLamp(ctx, t, 560, o.lampY ?? -58));
     // a fork hand, solved from the tines: (px,py) on the pasta, (mx,my) at the lips. h 0..1; tw winds the pasta
     const forkArm = (who, s, h, ex, px, py, mx, my, tw, bite, tr = 0) => { const wob = tw * (1 - smooth(clamp(h * 4))), a = lerp(2.62, 3.98, smooth(h)) + 0.1 * Math.sin(t * 8.5) * wob, sz = GZ_OUTFIT[who].hand, T = gzForkTip(a, sz), tx = lerp(px, mx, h) + 24 * Math.sin(Math.PI * h) + 6 * Math.sin(t * 8.5) * wob + tr * gaDrift(t, 41, 7, 2.2), ty = lerp(py, my, h) + 4 * Math.cos(t * 8.5) * wob + tr * gaDrift(t, 42, 6, 2.2);
-        return { W: [tx - T[0] * s, ty - T[1] * s], E: [ex + 8 * h, TY + 8 - 6 * (1 - h)], z: 'over', hand: { abs: a, pose: GZ_FORKP, side: 1, roll: 0.9, pitch: 0.15, held: (c, X, Y, an) => { const d = an - 0.71, qx = X + Math.cos(an - 0.385) * 0.82 * sz, qy = Y + Math.sin(an - 0.385) * 0.82 * sz; fkEat(c, qx + Math.cos(d) * 34, qy + Math.sin(d) * 34, d + Math.PI / 2, bite); } } }; };
+        return { W: [tx - T[0] * s, ty - T[1] * s], E: [ex + 8 * h, TY - 8 - 4 * (1 - h)], z: 'over', hand: { abs: a, pose: GZ_FORKP, side: 1, roll: 0.9, pitch: 0.15, held: (c, X, Y, an) => { const d = an - 0.71, qx = X + Math.cos(an - 0.385) * 0.82 * sz, qy = Y + Math.sin(an - 0.385) * 0.82 * sz; fkEat(c, qx + Math.cos(d) * 34, qy + Math.sin(d) * 34, d + Math.PI / 2, bite); } } }; };
     layer(ctx, cam, 1, () => {
         gdChair(ctx, 194, 772, 1); gdChair(ctx, 540, 822, 0.96); gdChair(ctx, 880, 742, 1.08);
         const late = t >= 15, sf = late ? SF2(t) : SF(t), mf = late ? MF2(t) : MF(t), stw = kf(t, [[7.3, 1], [7.4, 0], [13.7, 0]]) + 0, mtw = t < 10.2 ? kf(t, [[7.4, 0], [7.7, 1], [9.5, 1], [9.7, 0]]) : kf(t, [[12.3, 0], [12.45, 1], [12.6, 0]]);
-        const Sp = Object.assign({ tableY: TY }, S, { L: rest(-1, 70 + gaDrift(t, 51, 0.5, 8), 1096 + 3 * S.sl, { pose: gsPoseMix('rest', 'relax', 0.5 + 0.5 * Math.sin(t * 0.9)) }), R: forkArm('sister', 0.67, sf, 344, 180, 1120, 222, 884, stw, t < 8.12 ? kf(t, [[6.9, 0], [7.3, 1]]) : 0) });
+        const Sp = Object.assign({ tableY: TY }, S, { L: rest(-1, 70 + gaDrift(t, 51, 0.5, 8), 1096 + 3 * S.sl, { pose: gsPoseMix('rest', 'relax', 0.5 + 0.5 * Math.sin(t * 0.9)) }), R: forkArm('sister', 0.67, sf, late ? 256 : 298, 180, 1120, 222, 884, stw, t < 8.12 ? kf(t, [[6.9, 0], [7.3, 1]]) : 0) });
         // her free hand: a word with the fingers, then down in her lap; at the laugh it goes to her chest
         const mc = kf(t, [[6.62, 0.7], [7.1, 1], [7.5, 0]]), ch = t > 10.58 && t < 12.36 ? kf(t, [[11.1, 0], [11.5, 1], [12.1, 1], [12.36, 0.6]]) : 0;
         const Mp = Object.assign({ tableY: TY }, M, { L: { w: [lerp(lerp(-150, -128, mc), -72, ch) + 4 * M.sl, lerp(lerp(330, 150, smooth(mc)), 92, ch) + 4 * M.sl], bend: 1, f: 0.8, z: 'mid', hand: { pose: gsPoseMix('rest', 'open', 0.5 * mc), side: 1, roll: 0.2 + 0.3 * mc * Math.sin(t * 6), pitch: 0.3, da: -0.45 - 0.75 * ch + 0.2 * mc * Math.sin(t * 7) } }, R: forkArm('mother', 0.76, mf, 1064, 922, 1122, 880, 846, mtw, kf(t, [[8.6, 0], [9.2, 1], [11.0, 1], [11.5, 0.2], [12.5, 0.4], [12.75, 1]]), kf(t, [[13.3, 0], [13.6, 1]])) }); if (late) lateHands(t, M, S, Mp, Sp);
         const { arms, gk } = boyHands(t, B);
         if (t > 50) holdHands(t, arms); const Bp = Object.assign({ tableY: TY }, B, arms);
         const ps = [gzPerson(ctx, 'sister', 192, 946, 0.67, Sp, Lt, t), gzPerson(ctx, 'mother', 880, 930, 0.76, Mp, Lt, t), gzPerson(ctx, 'boy', 540, 962, 0.66, Bp, Lt, t)];
-        gdCloth(ctx); gdBunch(ctx, 540 - 176, 1140, 0.62, gk[0], -1, t); gdBunch(ctx, 540 + 178, 1158, 0.74, gk[1], 1, t);
+        gdCloth(ctx); ctx.save(); ctx.globalAlpha = 0.55; gdBunch(ctx, 540 - 176, 1140, 0.62, gk[0], -1, t); gdBunch(ctx, 540 + 178, 1158, 0.74, gk[1], 1, t); ctx.restore(); gdShadow(ctx, late ? 262 : 306, TY + 16, 40, 10, 0.5);
         for (const [x, y] of [[394, 1126], [686, 1126], [72, 1112], [752, 1108]]) gdShadow(ctx, x, y, 60, 17, 0.55);
         gdFar(ctx, t); ps.forEach(q => q.front()); gdDishes(ctx, t); if (t > 50) motherHold(ctx, t, Lt); ps.forEach(q => q.over()); gsMotes(ctx, t, 20, 0.35);
     });

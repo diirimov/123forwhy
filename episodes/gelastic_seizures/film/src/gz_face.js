@@ -12,7 +12,8 @@ function gsCol(c, a = 1) { if (typeof c === 'string' && c[0] === 'r') { const v 
 const cm = (a, b, k) => ttHex(mix(a, b, k));                     // hex in, hex out
 const GS_SKIN = { harry: { light: '#f6d2b2', base: '#e0a983', dark: '#8a4a34' } };
 const GZE0 = { yaw: 0, pitch: 0, roll: 0, browIn: 0, browOut: 0, browPinch: 0, browInL: 0, browInR: 0, lidU: 1, lidL: 0, blink: 0, lookX: 0, lookY: 0, pupil: 1,
-    smile: 0, wide: 0, open: 0, upper: 0, press: 0, sad: 0, tremble: 0, cheek: 0, nose: 0, tearL: 0, tearR: 0, dropL: 0, dropR: 0, wet: 0, swallow: 0, flush: 0, breath: 0, hair: 0, clench: 0, skew: 0 };
+    smile: 0, wide: 0, open: 0, upper: 0, press: 0, sad: 0, tremble: 0, cheek: 0, nose: 0, tearL: 0, tearR: 0, dropL: 0, dropR: 0, wet: 0, swallow: 0, flush: 0, breath: 0, hair: 0, clench: 0, skew: 0,
+    asym: 0, jawX: 0, lidUL: 0, lidUR: 0, lidLL: 0, lidLR: 0, tense: 0, sweat: 0 };   // V2: one side pulls harder than the other; the jaw slides; the lids are tight
 // ---------------------------------------------------------------- the cast. hw: half width, crown, chin; e*: eyes; all in head units (boy's head = 420 high)
 const GZ_CAST = {   // hs: head size against the body. V2: house proportions (longer face, squarer jaw, small hooded eyes, modelled nose)
     boy: { age: 8, hs: 0.92, skin: { light: '#eec29c', base: '#d2966e', dark: '#6a3524', blush: '#b8503e' }, hair: ['#1a0f0a', '#35200f', '#6f4726'], iris: ['#241107', '#5e3416', '#a86a30'], hw: 150, crown: -232, chin: 199, jaw: 0.93, ex: 64, ew: 37, eh: 1.04, ir: 18.5, by: -52, bw: 11, bl: 0.92, ny: 74, nw: 0.92, my: 121, mw: 50, lip: ['#b06a5c', '#8a4a42'], lipT: 0.9, freckles: 34, lash: 0.2, hairFn: 'boy', ear: 1, neck: 60 },
@@ -32,15 +33,15 @@ function gzRib(ctx, P, w0, wm, w1) {           // a tapered brush stroke through
 function gzOutline(P, C, e) {
     const j = P.jaw, w = P.hw, oy = 30 * e.open + 5 * e.smile * 0, ck = 9 * e.cheek, ch = P.chin + oy, a = C.sa, f = a >= 0 ? 1 : -1, ay = Math.abs(a);
     const R = [[0, P.crown, 0], [w * 0.52, P.crown + 14, 0], [w * 0.88, P.crown + 74, 0], [w * 1.0, -76, 0], [w * 0.985, -8, 12], [w * 0.975 + ck * 0.8, 50, 24], [w * (0.45 + 0.475 * j) + ck * 0.6 + 4 * e.clench, 100 + oy * 0.25, 42], [w * 0.75 * j + ck * 0.2 + 5 * e.clench, 148 + (P.chin - 190) * 0.7 + oy * 0.62, 64], [w * 0.41 * j, ch - 9, 86], [0, ch, 94]];
-    const pt = ([x, y, z], s) => { const far = s === f; let X = s * x * (1 - (far ? 0.03 : 0.0) * ay) + z * a; if (far) { X -= s * ay * 9 * Math.exp(-(((y + 14) / 26) ** 2)); X += s * ay * 7 * Math.exp(-(((y - 50) / 34) ** 2)); } return [X, y * (0.5 + 0.5 * C.cp) + z * C.sp * 0.75 - (y < 0 ? 0 : 0)]; };
+    const pt = ([x, y, z], s) => { const far = s === f; let X = s * x * (1 - (far ? 0.03 : 0.0) * ay) + z * a; if (far) { X -= s * ay * 9 * Math.exp(-(((y + 14) / 26) ** 2)); X += s * ay * 7 * Math.exp(-(((y - 50) / 34) ** 2)); } X += (e.jawX || 0) * clamp((y - 55) / 130) ** 1.3; return [X, y * (0.5 + 0.5 * C.cp) + z * C.sp * 0.75]; };
     const L = R.slice(1, -1).map(q => pt(q, -1)).reverse(); return [pt(R[0], 1), ...R.slice(1, -1).map(q => pt(q, 1)), pt(R[9], 1), ...L];
 }
 // ---------------------------------------------------------------- eye
 function gzEye(ctx, P, C, e, s, Lt, t) {
     const S = P.skin, cx = s * P.ex, ew = P.ew, bl = clamp(e.blink), far = s * C.sa > 0 ? Math.abs(C.sa) : 0;
-    const lk = e.lookY * 5, kk = ew / 43, hu = kk * (26 * P.eh * e.lidU - Math.max(0, lk) * 0.9), hl = kk * (15.5 * P.eh * (1 - 0.82 * e.lidL) + 1.5), cheekUp = 5 * e.cheek;
+    const lk = e.lookY * 5, kk = ew / 43, lU = e.lidU + (s < 0 ? e.lidUL : e.lidUR), lL = clamp(e.lidL + (s < 0 ? e.lidLL : e.lidLR), 0, 1), hu = kk * (26 * P.eh * lU - Math.max(0, lk) * 0.9), hl = kk * (15.5 * P.eh * (1 - 0.82 * lL) + 1.5), cheekUp = 5 * e.cheek;
     const yb = u => (s * u > 0 ? -2.5 * Math.abs(u) : 5 * Math.abs(u)) - cheekUp * 0.4;       // the outer corner sits a little higher
-    const lowY = u => yb(u) + hl * (1 - Math.abs(u) ** 2.3) - (e.lidL * 3) * (1 - u * u);
+    const lowY = u => yb(u) + hl * (1 - Math.abs(u) ** 2.3) - (lL * 3) * (1 - u * u);
     const upO = u => yb(u) - hu * (1 - Math.abs(u + s * 0.1) ** 2.3 / (1.1 ** 2.3)) - (e.browIn > 0 ? s * -u * 2.6 * e.browIn : 0);
     const upY = u => lerp(upO(u), lowY(u) - 1.2, bl);
     const N = 12, up = [], lo = [], cr = [], q = (u, y, dz = 0) => gzP(C, cx + u * ew, y, gzZ(cx + u * ew, y) * 0.96 + dz);
@@ -71,9 +72,12 @@ function gzEye(ctx, P, C, e, s, Lt, t) {
     // the lid itself: a plane of darker skin between the crease and the lashes, and the bag beneath
     { const F = [], fo = 10 * kk + 3; for (let i = 0; i <= N; i++) { const u = -1 + 2 * i / N; F.push(q(u * 1.04, lerp(upO(u), upY(u), 0.5) - fo * (0.35 + 0.65 * (1 - u * u)))); } gzPath(ctx, F.concat(up.slice().reverse()), true, 0.5); ctx.fillStyle = col(cm(S.dark, '#7a2f2a', 0.35), 0.5); ctx.fill(); const c2 = q(0, lowY(0) + 13); ctx.save(); ctx.filter = 'blur(4px)'; ctx.fillStyle = col(cm(S.dark, '#5a2030', 0.4), 0.3 + 0.12 * e.wet); ellipse(ctx, c2[0], c2[1], ew * 0.8, 6.5); ctx.fill(); ctx.restore(); }
     // lids: crease, lower rim, the lash line with weight
-    ctx.lineCap = 'round'; const fold = 9 * kk + 3 + 5 * (1 - clamp(e.lidU, 0, 1.3)) + 6 * bl; ctx.fillStyle = col(cm(S.dark, '#1a0806', 0.35), 0.85);
+    ctx.lineCap = 'round'; const fold = 9 * kk + 3 + 5 * (1 - clamp(lU, 0, 1.3)) + 6 * bl; ctx.fillStyle = col(cm(S.dark, '#1a0806', 0.35), 0.85);
     { const F = []; for (let i = 1; i < N; i++) { const u = -1 + 2 * i / N; F.push(q(u * 1.02, lerp(upO(u), upY(u), 0.55) - fold * (0.5 + 0.5 * (1 - u * u)))); } gzRib(ctx, F, 0.8, 3.2, 0.8); }
-    { const F = []; for (let i = 2; i <= N - 1; i++) { const u = -1 + 2 * i / N; F.push(q(u, lowY(u) + 9 + 5 * e.cheek + 2 * (1 - u * u))); } ctx.fillStyle = col(S.dark, 0.2 + 0.25 * e.lidL + 0.1 * e.wet); gzRib(ctx, F, 0.6, 2.6, 0.6); }
+    { const F = []; for (let i = 2; i <= N - 1; i++) { const u = -1 + 2 * i / N; F.push(q(u, lowY(u) + 9 + 5 * e.cheek + 2 * (1 - u * u))); } ctx.fillStyle = col(S.dark, 0.2 + 0.25 * lL + 0.1 * e.wet); gzRib(ctx, F, 0.6, 2.6, 0.6);
+      // a lid held tight: short creases run out from its outer half, and the skin under it bunches
+      const tn = e.tense * (0.55 + 0.9 * lL); if (tn > 0.04) for (let i = 0; i < 3; i++) { ctx.fillStyle = col(S.dark, 0.34 * clamp(tn) * (1 - i * 0.2)); const a = q(s * (0.98 + i * 0.03), lowY(s * 0.98) + 1 + i * 6, 0), b = q(s * (1.2 + i * 0.02), lowY(s * 0.98) + 1 + i * 9, -4), c = q(s * (1.36 - i * 0.06), lowY(s * 0.98) + 6 + i * 11, -10); gzRib(ctx, [a, b, c], 0.6, 2.2, 0.4); }
+      if (tn > 0.04) for (let i = 0; i < 2; i++) { ctx.fillStyle = col(S.dark, 0.2 * clamp(tn)); gzRib(ctx, [q(-0.55 + i * 0.35, lowY(0) + 17 + i * 5), q(0.1, lowY(0) + 20 + i * 6), q(0.6, lowY(0) + 15 + i * 6)], 0.4, 1.9, 0.4); } }
     ctx.strokeStyle = cm(S.dark, '#1a0806', 0.45); ctx.lineWidth = 2; gzPath(ctx, lo); ctx.stroke();
     ctx.fillStyle = cm(P.hair[0], '#000000', 0.35); const U = s > 0 ? up : up.slice().reverse(); gzRib(ctx, U.concat([[U[N][0] + s * (P.lash > 0.3 ? 7 : 4.5), U[N][1] - (P.lash > 0.3 ? 4 : 1)]]), 2.4, P.lash > 0.3 ? 5.8 : 5.2, 2);
     { const tr = s < 0 ? e.tearL : e.tearR; if (tr > 0.12) { const b = q(s * 0.34, lowY(s * 0.34) + 1.5, 5), r = 2.5 + 6.2 * tr; ctx.save(); ctx.translate(b[0], b[1]); ctx.fillStyle = 'rgba(120,50,44,0.30)'; ellipse(ctx, 1, r * 0.55, r * 1.5, r * 0.75); ctx.fill(); ctx.beginPath(); ctx.moveTo(-r * 1.9, -1); ctx.bezierCurveTo(-r, 0, -r * 1.05, r * 1.05, 0, r * 1.1); ctx.bezierCurveTo(r * 1.05, r * 1.05, r, 0, r * 1.9, -1); ctx.quadraticCurveTo(0, -r * 0.55, -r * 1.9, -1); ctx.closePath(); ctx.fillStyle = lg(ctx, 0, -r * 0.4, 0, r * 1.1, [[0, 'rgba(255,255,255,0.35)'], [0.5, 'rgba(226,240,250,0.55)'], [1, 'rgba(255,255,255,0.95)']]); ctx.fill(); ctx.strokeStyle = 'rgba(130,70,60,0.4)'; ctx.lineWidth = 0.9; ctx.stroke(); ctx.fillStyle = '#fff'; ellipse(ctx, (Lt.x ?? 0.5) * r * 0.7, r * 0.18, r * 0.27, r * 0.22); ctx.fill(); ctx.restore(); } }
@@ -108,10 +112,10 @@ function gzMouth(ctx, P, C, e, Lt, t) {
     const S = P.skin, sm = e.smile, op = clamp(e.open, 0, 1.2), tr = e.tremble * Math.sin(t * 47) * 1.6, my = P.my - 4 * Math.max(0, sm), w = P.mw * (1 + 0.42 * Math.max(0, sm) + 0.12 * e.wide - 0.14 * e.sad - 0.1 * e.press) + 3 * op, adult = clamp((P.age - 8) / 25);
     const cY = my - 15 * Math.max(0, sm) + 11 * Math.max(0, -sm) + 9 * e.sad + 7 * op * (sm > 0 ? 0.4 : 1), T = (x, y, dz = 0) => gzP(C, x, y, gzZ(x, y) * 0.86 + 21 + dz), lt = P.lipT;
     const N = 14, us = [...Array(N + 1)].map((_, i) => -1 + 2 * i / N), prof = (u, k) => 1 - Math.abs(u) ** k;
-    const upE = u => e.skew * u * 5 + lerp(cY, my + 1 - 6 * e.upper - 3 * op + 3 * Math.max(0, sm) + tr, prof(u, 1.9));                         // lower edge of the upper lip
+    const pull = u => -11 * e.asym * u * Math.abs(u) ** 1.2, upE = u => e.skew * u * 5 + pull(u) + lerp(cY, my + 1 - 6 * e.upper - 3 * op + 3 * Math.max(0, sm) + tr, prof(u, 1.9));                         // lower edge of the upper lip
     const upT = u => { const bow = 4.4 * Math.exp(-((u / 0.16) ** 2)) - 1.8 * Math.exp(-(((Math.abs(u) - 0.27) / 0.16) ** 2)); return upE(u) - (9.5 * lt * (1 - 0.35 * Math.max(0, sm) - 0.4 * e.press)) * prof(u, 1.5) + bow * prof(u, 3); };
     const dn = 54 * op, loE = u => upE(u) + 0.8 + dn * prof(u, 2 + 0.9 * op) * (op > 0.02 ? 1 : 0) + tr * 0.5, loB = u => Math.max(loE(u), upE(u)) + (11.5 * lt * (1 - 0.22 * Math.max(0, sm) - 0.4 * e.press)) * prof(u, 2.2);
-    const X = u => u * w, line = (f, dz) => us.map(u => T(X(u), f(u), dz)), A = line(upE), B = line(loE), A2 = line(upT), B2 = line(loB);
+    const X = u => u * w * (1 + 0.09 * e.asym * Math.sign(u)), jx = e.jawX || 0, line = (f, dz) => us.map(u => T(X(u), f(u), dz)), A = line(upE), low = L => L.map((p, i) => [p[0] + jx * prof(us[i], 2.4), p[1]]), B = low(line(loE)), A2 = line(upT), B2 = low(line(loB));
     // the soft shadow below the lower lip, and the chin's ball
     { const c = T(0, loB(0) + 12); ctx.fillStyle = rg(ctx, c[0], c[1], 2, 40, [[0, col(S.dark, 0.3)], [1, col(S.dark, 0)]]); ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(1, 0.42); ctx.translate(-c[0], -c[1]); ctx.fillRect(c[0] - 44, c[1] - 44, 88, 88); ctx.restore(); }
     if (op > 0.02) {
@@ -124,7 +128,7 @@ function gzMouth(ctx, P, C, e, Lt, t) {
         for (const s of [-1, 1]) { let x = 0; for (let i = 0; i < 7; i++) { const ww = wd[i] * sc, x0 = x, x1 = x + ww; x = x1; const gy = q => upE(clamp(q / w, -1, 1)) - 7, h = hh[i] * sc * show + 7 + (P.age < 13 && s > 0 && i === 0 ? 1.3 : 0) - (P.age < 13 && s < 0 && i === 2 ? 2 : 0);
             const a = T(s * (x0 + 0.5), gy(s * x0), -3), b = T(s * (x1 - 0.5), gy(s * x1), -3), c = T(s * (x1 - 1.2), gy(s * x1) + h, -3), d = T(s * (x0 + 0.8), gy(s * x0) + h, -3); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1] - 3); ctx.quadraticCurveTo(c[0], c[1], (c[0] * 0.8 + d[0] * 0.2), c[1]); ctx.lineTo(d[0] * 0.8 + c[0] * 0.2, d[1]); ctx.quadraticCurveTo(d[0], d[1], d[0], d[1] - 3); ctx.closePath();
             const dk = i * 0.085 + 0.02; ctx.fillStyle = lg(ctx, 0, a[1], 0, c[1], [[0, cm('#a8958a', '#2a1210', dk + 0.2)], [0.5, cm('#ddd2c4', '#2a1210', dk)], [1, cm('#e8dfd2', '#2a1210', dk)]]); ctx.fill(); ctx.strokeStyle = 'rgba(60,30,26,0.75)'; ctx.lineWidth = 1.3; ctx.stroke(); } }
-        if (op > 0.1) { for (let i = -5; i <= 5; i++) { const x = i * 7.4 * sc; if (Math.abs(x) > w * 0.86) continue; const p = T(x, loE(x / w) + 1), h = 5 + 5 * clamp(op * 1.6); ctx.fillStyle = cm('#cfc2b3', '#2a1210', 0.08 + Math.abs(i) * 0.07); ctx.beginPath(); ctx.roundRect(p[0] - 3.5 * sc, p[1] - h, 7 * sc, h + 6, 2); ctx.fill(); ctx.strokeStyle = 'rgba(60,30,26,0.7)'; ctx.lineWidth = 1.1; ctx.stroke(); } }
+        if (op > 0.1) { for (let i = -5; i <= 5; i++) { const x = i * 7.4 * sc; if (Math.abs(x) > w * 0.86) continue; const p = T(x, loE(x / w) + 1), h = 5 + 5 * clamp(op * 1.6); p[0] += jx; ctx.fillStyle = cm('#cfc2b3', '#2a1210', 0.08 + Math.abs(i) * 0.07); ctx.beginPath(); ctx.roundRect(p[0] - 3.5 * sc, p[1] - h, 7 * sc, h + 6, 2); ctx.fill(); ctx.strokeStyle = 'rgba(60,30,26,0.7)'; ctx.lineWidth = 1.1; ctx.stroke(); } }
         // the lip's shadow over the teeth
         ctx.save(); ctx.filter = 'blur(3px)'; ctx.strokeStyle = 'rgba(40,8,8,0.55)'; ctx.lineWidth = 9; gzPath(ctx, A); ctx.stroke(); ctx.restore(); ctx.restore();
     }
@@ -136,7 +140,7 @@ function gzMouth(ctx, P, C, e, Lt, t) {
     ctx.lineCap = 'round'; ctx.strokeStyle = '#2a0e0b'; ctx.lineWidth = 3; gzPath(ctx, A); ctx.stroke(); if (op > 0.02) { ctx.lineWidth = 2; ctx.strokeStyle = col(cm(S.dark, '#200808', 0.4), 0.8); gzPath(ctx, B); ctx.stroke(); }
     ctx.strokeStyle = col(S.dark, 0.32); ctx.lineWidth = 1.6; gzPath(ctx, B2.slice(3, -3)); ctx.stroke();
     // corners: the pull of the zygomatic, dimple, nasolabial fold; or the downward pull of sadness
-    for (const s of [-1, 1]) { const x = s * w; if (sm > 0.05) { ctx.fillStyle = col(S.dark, 0.6 * clamp(sm + 0.2)); gzRib(ctx, [T(x - s * 3, cY + 3), T(x + s * 6, cY - 3), T(x + s * 11, cY - 11), T(x + s * 9, cY - 19)], 1, 4.2, 0.8);
+    const cY0 = cY, w0 = w; for (const s of [-1, 1]) { const w = w0 * (1 + 0.09 * e.asym * s), cY = cY0 + pull(s) + e.skew * s * 5, x = s * w, sm = Math.max(0, e.smile) * (1 + 0.45 * e.asym * s) + Math.min(0, e.smile); if (sm > 0.05) { ctx.fillStyle = col(S.dark, 0.6 * clamp(sm + 0.2)); gzRib(ctx, [T(x - s * 3, cY + 3), T(x + s * 6, cY - 3), T(x + s * 11, cY - 11), T(x + s * 9, cY - 19)], 1, 4.2, 0.8);
             const c = T(x + s * 15, cY - 2); ctx.fillStyle = rg(ctx, c[0], c[1], 1, 24, [[0, col(S.dark, 0.26 * sm)], [1, col(S.dark, 0)]]); ctx.fillRect(c[0] - 26, c[1] - 26, 52, 52); }
         else { ctx.fillStyle = col(S.dark, 0.5); gzRib(ctx, [T(x - s * 2, cY), T(x + s * 5, cY + 3 + 5 * e.sad), T(x + s * 7, cY + 9 + 7 * e.sad)], 1, 3, 0.6); }
         const nf = clamp(Math.max(sm * 0.85, e.cheek * 0.6, adult * 0.4) + 0.4 * e.nose); if (nf > 0.05) { ctx.fillStyle = col(S.dark, (0.42 + 0.25 * adult) * nf); gzRib(ctx, [T(s * lerp(46, 32, adult), P.ny + lerp(12, 0, adult)), T(s * lerp(50, 60, clamp(sm)), P.ny + lerp(20, 12, clamp(sm))), T(x + s * (12 + 4 * op), cY - 13), T(x + s * (16 + 4 * op), cY + 6 + 8 * op)], 0.6, 3.2, 0.6); } }
@@ -179,6 +183,8 @@ function gzHead(ctx, who, x, y, s, ex, Lt, t, o = {}) {
     { const c = gzP(C, lx * 20, P.chin - 24 + 28 * e.open); ctx.fillStyle = rg(ctx, c[0], c[1], 1, 34, [[0, col('#fff0dc', 0.14)], [1, col('#fff0dc', 0)]]); ctx.fillRect(c[0] - 40, c[1] - 40, 80, 80); const f = gzP(C, lx * 48, -118); ctx.fillStyle = rg(ctx, f[0], f[1], 3, 90, [[0, col('#fff0dc', 0.2)], [1, col('#fff0dc', 0)]]); ctx.fillRect(f[0] - 100, f[1] - 90, 200, 180); }
     if (P.freckles) { const r = rngFrom(233); for (let k = 0; k < P.freckles; k++) { const sd = k % 2 ? 1 : -1, u = r(), px = sd * (12 + u * 88), py = 30 + r() * 34 + (u < 0.3 ? 2 : 0) - 9 * e.cheek * u, q = gzP(C, px, py), a = 0.22 + r() * 0.24; ctx.fillStyle = col('#7e452a', a); ellipse(ctx, q[0], q[1], 1.7 + r() * 1.6, 1.5 + r() * 1.2, r() * 3); ctx.fill(); } }
     ctx.restore();
+    // a cold film of sweat at the temples and over the lip
+    if (e.sweat > 0.03) { const r = rngFrom(83); for (let i = 0; i < 15; i++) { const sd = i % 2 ? 1 : -1, k = clamp(e.sweat * 1.5 - r() * 0.6), x = i < 11 ? sd * (66 + 58 * r()) : (r() - 0.5) * 50, y = i < 11 ? -96 + 50 * r() : P.my - 24 + 6 * r(), q = gzP(C, x, y), z = (1.1 + 1.3 * r()) * k; if (z < 0.4) continue; ctx.fillStyle = col(S.dark, 0.3); ellipse(ctx, q[0] + 0.7, q[1] + 1, z * 1.15, z * 1.25); ctx.fill(); ctx.fillStyle = 'rgba(255,240,224,0.26)'; ellipse(ctx, q[0], q[1], z, z * 1.12); ctx.fill(); ctx.fillStyle = '#ffffff'; ellipse(ctx, q[0] + lx * z * 0.5, q[1] - z * 0.4, z * 0.3, z * 0.3); ctx.fill(); } }
     // rim light on the shadow side, then the ink
     { const g = lx >= 0 ? -1 : 1; ctx.save(); head(); ctx.clip(); ctx.globalCompositeOperation = 'screen'; for (const [w, a] of [[26, 0.1], [12, 0.18], [5, 0.3]]) { ctx.lineWidth = w; const rc = Lt.rim || '#ffd6a0', ra = a * (Lt.rimK ?? 0.7); ctx.strokeStyle = lg(ctx, g * 40, 90, g * 160, 0, [[0, col(rc, 0)], [1, col(rc, ra)]]); head(); ctx.stroke(); } ctx.restore(); }
     ctx.strokeStyle = cm(S.dark, '#140705', 0.72); ctx.lineWidth = 3.4; ctx.lineJoin = 'round'; head(); ctx.stroke();

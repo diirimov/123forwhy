@@ -9,14 +9,25 @@ const gaGaze = (t, K) => { let x = K[0][1], y = K[0][2]; for (let i = 1; i < K.l
 const gaBl = (t, L) => { let v = 0; for (const [b, h = 0] of L) { const d = t - b; v = Math.max(v, d < 0 || d > 0.2 + h ? 0 : d < 0.07 ? smooth(d / 0.07) : d < 0.07 + h ? 1 : 1 - smooth((d - 0.07 - h) / 0.13)); } return v; };
 const chew = (t, a, b, r = 11) => t < a || t > b ? 0 : (0.5 - 0.5 * Math.cos((t - a) * r)) * smooth(clamp((t - a) / 0.15)) * smooth(clamp((b - t) / 0.25));
 const gaDrift = (t, seed, f, a) => a * 2 * (fbm(t * f + seed * 13.1, seed) - 0.5);
+// a muscle that fires by itself: single twitches at uneven times, never in step with another seed
+const gaTw = (t, sd, cell = 0.62, p = 0.7) => { let v = 0; for (let j = -1; j <= 0; j++) { const k = Math.floor(t / cell) + j, h = hash(k * 2.13 + sd * 7.7); if (h > p) continue; const d = t - (k + 0.8 * hash(k * 5.1 + sd)) * cell, L = 0.10 + 0.2 * hash(k + sd * 3.3); if (d > 0 && d < 0.05 + L) v = Math.max(v, (0.5 + 0.5 * hash(k * 1.7 + sd)) * (d < 0.05 ? smooth(d / 0.05) : 1 - smooth((d - 0.05) / L))); } return v; };
+// the face that is not his: fear above, a pulled mouth below. f 0..1 how far it has gone, ep the seizure itself
+function gaUncanny(t, e, f, ep = 1, hold = 0) {
+    const k = f * ep, a = gaTw(t, 3), b = gaTw(t, 5, 0.83), c = gaTw(t, 8, 0.47, 0.6), d = gaTw(t, 12, 0.94), j = gaTw(t, 15, 0.71);
+    e.asym = k * (0.46 + 0.5 * a - 0.42 * b + gaDrift(t, 81, 1.3, 0.12)); e.jawX = k * (gaDrift(t, 82, 2.1, 5) + 6.5 * j - 4.5 * c) * (1 - 0.4 * hold); e.open = Math.max(0, e.open + k * (1 - hold) * (0.05 * j - 0.05 * b + gaDrift(t, 83, 4.2, 0.03)));
+    // real fear: the upper lids are pulled up AND the lower ones go tight; one eye always more than the other
+    e.lidUL += k * (0.05 + 0.10 * a); e.lidUR += k * (-0.07 - 0.16 * c); e.lidLL += k * (0.14 + 0.16 * b); e.lidLR += k * (0.26 + 0.42 * c); e.tense = k * (0.75 + 0.25 * c);
+    e.browInL += k * (0.12 + 0.14 * a); e.browInR += k * (-0.10 + 0.16 * d); e.browOut = lerp(e.browOut, -0.22 - 0.1 * d, k); e.browPinch += k * (0.18 + 0.25 * d);
+    e.cheek = lerp(e.cheek, 0.24 + 0.14 * a, 0.75 * k); e.nose += 0.12 * k * b; e.clench = Math.max(e.clench || 0, k * (0.6 + 0.4 * j)); e.pupil = lerp(e.pupil ?? 1, 0.8 + 0.06 * Math.sin(t * 6.1), k); e.sweat = 0.7 * clamp((k - 0.45) / 0.55); return e;
+}
 // ------------------------------------------------------------------------------------------------ the boy
 // 0-1 s an ordinary giggle · 1-2 the brows start to disagree · 2-3.5 the eyes hunt for his mother, the shoulders climb, the tear gathers
 // 3.5-4.7 the burst has no joy in it · 4.7-5.6 he shuts his mouth on it and holds his breath · 5.6 it breaks through, the tear falls
 function gaBoy(t) {
     if (t >= 15) return gaBoy2(t);
     const hook = t < 6.6177, v = gvAt('boy', t), sl = gvBody('boy', t);
-    const f = hook ? kf(t, [[0.8, 0], [1.7, 0.3], [2.5, 0.68], [3.4, 0.92], [4.6, 1]]) : kf(t, [[8.6, 0], [10.3, 0.18], [11.6, 0.42], [12.6, 0.68], [13.3, 0.9], [14.12, 1]]);
-    const pinch = hook ? kf(t, [[0.75, 0], [1.5, 0.45], [2.4, 0.75], [3.5, 0.95]]) : kf(t, [[9.4, 0], [10.6, 0.3], [12.4, 0.7], [13.4, 1]]);
+    const f = hook ? kf(t, [[0, 0.34], [0.8, 0.42], [1.7, 0.6], [2.5, 0.82], [3.4, 0.95], [4.6, 1]]) : kf(t, [[8.6, 0], [10.3, 0.18], [11.6, 0.42], [12.6, 0.68], [13.3, 0.9], [14.12, 1]]);
+    const pinch = hook ? kf(t, [[0, 0.3], [0.75, 0.38], [1.5, 0.6], [2.4, 0.85], [3.5, 1]]) : kf(t, [[9.4, 0], [10.6, 0.3], [12.4, 0.7], [13.4, 1]]);
     const hold = hook ? kf(t, [[4.66, 0], [4.84, 1], [5.44, 1], [5.6, 0]]) : 0.3 * kf(t, [[13.86, 0], [13.98, 1], [14.16, 1], [14.28, 0]]), ep = hook ? 1 : kf(t, [[8.28, 0], [8.4, 1]]);
     // breath: easy at first, then caught, held, dropped
     const br = hook ? kf(t, [[0, 0.3], [0.6, 0.1], [0.95, 0.5], [1.5, 0.15], [1.95, 0.7], [2.45, 0.6], [3.1, 0.05], [3.45, 0.85], [3.9, 0.8], [4.6, 0], [4.85, 0.55], [5.3, 0.6], [5.5, 1], [5.72, 0.7], [6.6, -0.1]]) : t < 13.2 ? 0.5 - 0.5 * Math.cos(t * 2.7) + 0.2 * f : kf(t, [[13.2, 0.8], [13.85, 0], [14.02, 0.9], [14.24, 1], [14.85, 0.1], [15, 0.4]]);
@@ -32,7 +43,7 @@ function gaBoy(t) {
         cheek: ep * lerp(0.75, 0.45, f) + 0.18 * v + 0.2 * hold, nose: ep * (0.12 + 0.3 * f + 0.2 * v + 0.35 * hold), clench: hook ? kf(t, [[1.6, 0], [3.2, 0.4], [4.6, 0.5], [4.85, 1], [5.45, 1], [5.7, 0.55]]) : 0.85 * f * ep,
         lidU: lerp(lerp(1, 0.84 - 0.1 * v, ep), 1.3 + gaDrift(t, 7, 3, 0.04), f) - 0.12 * hold, lidL: ep * lerp(0.62 + 0.2 * v, 0.1 + 0.12 * v, f) + 0.38 * hold, browIn: 0.12 * ep + f * (1.0 + 0.1 * Math.sin(t * 2.3)) + 0.12 * hold, browInL: 0.1 * f * Math.sin(t * 1.7), browOut: (1 - f) * 0.3 * ep, browPinch: pinch + 0.35 * hold, pupil: 1.05 - 0.2 * f,
         wet: hook ? kf(t, [[1.2, 0], [3, 0.6], [5.5, 0.95]]) : 0.85 * f, tearR: hook ? kf(t, [[1.7, 0], [3.5, 0.62], [5.0, 1], [5.66, 1], [5.85, 0.25], [6.6, 0.4]]) : kf(t, [[12.8, 0], [14.12, 0.7], [14.56, 1], [14.64, 0.3]]), tearL: hook ? kf(t, [[2.6, 0], [5.4, 0.55], [6.6, 0.8]]) : kf(t, [[13.2, 0], [15, 0.85]]), dropR: hook ? kf(t, [[5.68, 0], [5.95, 0.34], [6.25, 0.45], [6.62, 0.8]], x => x) : kf(t, [[14.58, 0], [14.78, 0.3], [15, 0.42]], x => x), flush: 0.1 + 0.25 * f + 0.45 * hold, tremble: f * 0.35 + 1.1 * hold, hair: 0.3 * sl + gaDrift(t, 9, 1.4, 0.14) - (yaw * 0.4) };
-    const shr = hook ? kf(t, [[1.3, 0], [2.4, 0.22], [3.4, 0.46], [4.6, 0.5], [4.85, 0.95], [5.45, 1.0], [5.75, 0.6], [6.6, 0.7]]) : ep * (0.12 + 0.5 * f);
+    gaUncanny(t, Object.assign(e, { lidUL: 0, lidUR: 0, lidLL: 0, lidLR: 0, browInR: 0 }), f, ep, hold); const shr = hook ? kf(t, [[1.3, 0], [2.4, 0.22], [3.4, 0.46], [4.6, 0.5], [4.85, 0.95], [5.45, 1.0], [5.75, 0.6], [6.6, 0.7]]) : ep * (0.12 + 0.5 * f);
     return { e, breath: br + 0.35 * sl, shrug: shr + 0.3 * sl * ep, shL: gaDrift(t, 11, 0.7, 0.35) + 0.25 * f, shR: gaDrift(t, 12, 0.6, 0.35) - 0.1 * f, swallow: t > 5.0 && t < 5.4 ? (t - 5.0) / 0.4 : t > 14.02 && t < 14.3 ? (t - 14.02) / 0.28 : 0, strain: 0.7 * f + 0.6 * hold, turn: yaw * 0.7, lean: gaDrift(t, 13, 0.5, 0.02) + yaw * 0.05 - 0.012 * sl, dx: gaDrift(t, 14, 0.45, 8), dy: -5 * sl * ep + 10 * f * 0.5, head: [yaw * 24 + gaDrift(t, 15, 0.8, 4), -3 * sl + 5 * shr], f, ep, v, sl, hold };
 }
 // ------------------------------------------------------------------------------------------------ the sister: twirls, lifts, bites; hears him with her mouth full; loses it; stops first and does not understand

@@ -80,14 +80,14 @@ function gdCloth(ctx, o = {}) {
     ctx.restore(); ctx.strokeStyle = GD_INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(a[0] - 16, a[1] + 22); ctx.quadraticCurveTo(a[0] - 4, a[1], a[0] + 26, a[1]); ctx.lineTo(b[0] - 26, b[1]); ctx.quadraticCurveTo(b[0] + 4, b[1], b[0] + 16, b[1] + 22); ctx.stroke(); ctx.strokeStyle = 'rgba(255,250,230,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(a[0] + 20, a[1] + 5); ctx.lineTo(b[0] - 20, b[1] + 5); ctx.stroke();
 }
 // dishes in depth order; o.boyFork: the boy's fork lies on his plate (he has put it down)
-const gdFar = (ctx, t) => { for (const [u, l, d] of [[-0.325, 0.55, 0], [0.335, 0.7, 0.4]]) { const [x, y, k] = gdT(u, 0.045); gdGlass(ctx, x, y, 0.84 * k, t + d, '#e08a2a', l); } };   // the glasses beyond the hands
+const gdFar = (ctx, t) => { for (const [u, l, d] of [[-0.43, 0.55, 0]]) { const [x, y, k] = gdT(u, 0.49); gdGlass(ctx, x, y, 0.84 * k, t + d, '#e08a2a', l); } };   // his glass: on open cloth, clear of every arm
 function gdDishes(ctx, t, o = {}) {
     const at = (u, v, f) => { const [x, y, k] = gdT(u, v); f(x, y, k); };
     at(-0.655, 0.2, (x, y, k) => { gdPlate(ctx, x, y, 0.92 * k); gdPasta(ctx, x, y, 0.92 * k, 5, 0.86); gdFork(ctx, x + 131 * k, y + 2, 0.06, 0.9 * k, true); });
     at(0.69, 0.2, (x, y, k) => { gdPlate(ctx, x, y, 0.95 * k); gdPasta(ctx, x, y, 0.95 * k, 9, 0.95); });
     at(0.02, 0.2, (x, y, k) => { gdPlate(ctx, x, y, 0.95 * k, '#b8503c'); gdPasta(ctx, x, y, 0.95 * k, 3, 0.9); gdFork(ctx, x + 70 * k, y + 14, -0.95, 0.95 * k); });
     at(0.985, 0.17, (x, y, k) => gdGlass(ctx, x, y, 0.95 * k, t + 0.2, null, 0.62));
-    at(-0.74, 0.55, (x, y, k) => gdSalad(ctx, x, y, 1.0 * k)); at(0.03, 0.52, (x, y, k) => { gdPot(ctx, x, y, 0.98 * k); }); at(0.8, 0.56, (x, y, k) => gdBread(ctx, x, y, 1.0 * k)); at(-0.33, 0.7, (x, y, k) => { gdFork(ctx, x, y, 0.9, k * 1.1); }); at(0.44, 0.74, (x, y, k) => gdGlass(ctx, x, y, k, t + 0.9, null, 0.5));
+    at(-0.74, 0.55, (x, y, k) => gdSalad(ctx, x, y, 1.0 * k)); at(0.03, 0.52, (x, y, k) => { gdPot(ctx, x, y, 0.98 * k); }); at(0.8, 0.56, (x, y, k) => gdBread(ctx, x, y, 1.0 * k)); at(-0.33, 0.7, (x, y, k) => { gdFork(ctx, x, y, 0.9, k * 1.1); }); at(0.44, 0.74, (x, y, k) => gdGlass(ctx, x, y, k, t + 0.9, '#e08a2a', 0.6));
     { const [x, y, k] = gdT(0.03, 0.52); gdSteam(ctx, x, y - 60 * k, 1.25 * k, t, 3, 0.42); const q = gdT(0.02, 0.2); gdSteam(ctx, q[0], q[1] - 30, 0.7, t + 3, 8, 0.2); }
 }
 // the pendant lamp hangs into the top of the frame, swinging very slightly; warm light pours over the table
