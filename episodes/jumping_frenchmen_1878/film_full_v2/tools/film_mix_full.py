@@ -65,10 +65,16 @@ put(51.30, cloth(.2), -33, .3, "a sleeve on paper"); put(51.36, pen(.28, 31), -2
 # ---- 12 after work (52.059-60.000)
 put(52.0, wind(8.0, 91), -37, 0, "wind"); put(52.15, lp(laugh("group_laugh", 3.2, 5.3, 1), 900), -27, .3, "they are having a good evening, inside"); put(53.10, breath("puff6", .6, -1), -25, 0, "he lets go")
 put(54.265, F._w("plank", 0, -9, .3), -14.5, .5, "a door"); put(54.268, F._w("cajon", 5, -10, .25), -17, .5, "a door"); put(54.31, creak(.3, 210, 41), -27, .5, "its hinge"); put(54.50, breath("gasp_m", .26), -20, 0, "gasp"); put(54.50, cloth(.18), -26, 0, "his whole body"); put(54.72, snow(61), -25, -.1, "his heel in the snow")
-for t, k in ((54.98, "puff2"), (55.30, "min1"), (55.62, "puff4"), (56.02, "min2"), (56.62, "puff6")): put(t, breath(k, .24), -26, 0, "his breath")
+for t, k in ((54.98, "puff2"), (55.30, "min1"), (55.62, "puff4"), (56.14, "min2"), (56.62, "puff6")): put(t, breath(k, .24), -26, 0, "his breath")
 put(57.353, F._w("mid", 1, -6, .08), -23, 0, "his hands on the haft"); put(57.62, F._w("light", 6, -6, .1), -28, .1, "the bit leaves the block"); put(58.05, whoosh(.6, 200, 1500), -29, 0, "the axe goes up")
 for i, t in enumerate((58.62, 58.87, 59.10)): put(t, snow(70 + i), -26, -.55 + .05 * i, "somebody steps up behind him")
-put(58.90, breath("min2", .3), -28, 0, "he holds his breath"); put(59.64, whoosh(.36, 450, 6000), -15.5, .15, "the axe comes down")
+put(58.90, breath("min2", .3), -28, 0, "he holds his breath"); put(59.60, whoosh(.36, 450, 6000), -15.5, .15, "the axe comes down")
+# ---- V2: only what the new pictures need. Music, voices and laughter are the approved ones, at their places and levels
+put(15.60, cloth(.10), -30, -.1, "an elbow in the ribs"); [put(t, breath(k, .16, -1), -31, .3, "a big man laughs without a sound") for t, k in ((16.02, "puff2"), (16.22, "puff4"), (16.41, "puff2"))]
+for i, t in enumerate((16.66, 17.07, 17.36, 17.60)): put(t, snow(80 + i), -31, -.25 + .08 * i, "Pike goes, on the balls of his feet")
+put(16.80, snow(88), -30, .5, "snow slides off a bough"); put(19.425, F.clang(1., -9, 6, .16), -27, .35, "his kettle")
+put(27.44, F.clang(1., 12, 7, .07), -33, -.1, "a fingertip on the file"); put(27.93, F.clang(1., 10, 8, .09), -31, -.1, "he has it")
+for t in (49.36, 51.02): put(t, F.clang(1., 11, 2, .20), -28, .2, "the file, out of the drawn hand")
 # ---------------------------------------------------------------- mix: the opening's own chain
 SRm = f"{HF}/../music/full"; NAME = "JUMPING_FRENCHMEN_V2_FULL_SOUNDTRACK"; m, _ = sf.read(f"{SRm}/{NAME}.wav"); v, _ = sf.read(f"{SRm}/{NAME.replace('SOUNDTRACK', 'VOICES')}.wav"); m, v = m[:N], v[:N]; nar, _ = sf.read(f"{OLD}/assets/voice/narration.wav"); I = json.load(open(f"{OLD}/assets/voice/narration.json"))
 g = np.zeros(N); s0, s1 = int((I["start"] - .02) * SR), int(I["end"] * SR); at, rl = int(.10 * SR), int(.13 * SR); g[s0:s1] = 1; g[s0 - at:s0] = .5 - .5 * np.cos(np.linspace(0, np.pi, at)); g[s1:s1 + rl] = .5 + .5 * np.cos(np.linspace(0, np.pi, rl)); DUCK = 6.0

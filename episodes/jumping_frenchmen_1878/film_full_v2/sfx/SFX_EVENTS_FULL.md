@@ -86,23 +86,32 @@
 | 15.330 | the team, far off | -33.0 | +0.10 |
 | 15.441 | crosscut saw | -36.0 | -0.50 |
 | 15.441 | two men in step | -31.0 | +0.30 |
+| 15.600 | an elbow in the ribs | -30.0 | -0.10 |
 | 15.610 | the team, far off | -33.0 | +0.10 |
 | 15.882 | crosscut saw | -36.0 | -0.50 |
 | 15.882 | the man at the block | -24.0 | +0.35 |
 | 15.882 | two men in step | -31.0 | +0.30 |
 | 15.890 | the team, far off | -33.0 | +0.10 |
+| 16.020 | a big man laughs without a sound | -31.0 | +0.30 |
 | 16.170 | the team, far off | -33.0 | +0.10 |
+| 16.220 | a big man laughs without a sound | -31.0 | +0.30 |
 | 16.324 | crosscut saw | -36.0 | -0.50 |
 | 16.324 | two men in step | -31.0 | +0.30 |
+| 16.410 | a big man laughs without a sound | -31.0 | +0.30 |
 | 16.450 | the team, far off | -33.0 | +0.10 |
+| 16.660 | Pike goes, on the balls of his feet | -31.0 | -0.25 |
 | 16.730 | the team, far off | -33.0 | +0.10 |
 | 16.765 | crosscut saw | -36.0 | -0.50 |
 | 16.765 | two men in step | -31.0 | +0.30 |
+| 16.800 | snow slides off a bough | -30.0 | +0.50 |
 | 17.010 | the team, far off | -33.0 | +0.10 |
+| 17.070 | Pike goes, on the balls of his feet | -31.0 | -0.17 |
 | 17.206 | crosscut saw | -36.0 | -0.50 |
 | 17.206 | two men in step | -31.0 | +0.30 |
 | 17.290 | the team, far off | -33.0 | +0.10 |
+| 17.360 | Pike goes, on the balls of his feet | -31.0 | -0.09 |
 | 17.500 | a horse breathes out | -31.0 | +0.10 |
+| 17.600 | Pike goes, on the balls of his feet | -31.0 | -0.01 |
 | 17.647 | the man at the block | -24.0 | +0.35 |
 | 17.660 | hooves | -25.5 | -0.20 |
 | 17.750 | harness | -37.0 | +0.10 |
@@ -122,6 +131,7 @@
 | 19.070 | harness | -37.0 | +0.10 |
 | 19.160 | the runners | -36.0 | -0.30 |
 | 19.354 | hooves | -26.5 | +0.00 |
+| 19.425 | his kettle | -27.0 | +0.35 |
 | 19.432 | the file | -26.0 | +0.00 |
 | 19.620 | somebody comes up behind him | -33.0 | +0.35 |
 | 19.652 | the file comes back | -33.0 | +0.00 |
@@ -161,6 +171,8 @@
 | 26.120 | they laugh | -18.5 | +0.10 |
 | 26.620 | his breath | -27.0 | +0.00 |
 | 27.420 | his breath | -29.0 | +0.00 |
+| 27.440 | a fingertip on the file | -33.0 | -0.10 |
+| 27.930 | he has it | -31.0 | -0.10 |
 | 28.235 | a pan | -18.5 | -0.35 |
 | 28.260 | gasp | -24.0 | -0.10 |
 | 28.550 | they laugh | -20.5 | +0.20 |
@@ -265,6 +277,7 @@
 | 48.971 | the whole man at once | -18.0 | +0.00 |
 | 49.191 | sinew | -23.0 | +0.00 |
 | 49.191 | the whole man at once | -18.0 | +0.00 |
+| 49.360 | the file, out of the drawn hand | -28.0 | +0.20 |
 | 49.500 | one after another | -31.0 | +0.00 |
 | 49.500 | one after another | -26.0 | -0.10 |
 | 49.800 | one after another | -31.0 | +0.00 |
@@ -275,6 +288,7 @@
 | 50.330 | one after another | -26.0 | +0.20 |
 | 50.630 | one after another | -31.0 | +0.00 |
 | 50.630 | one after another | -26.0 | +0.30 |
+| 51.020 | the file, out of the drawn hand | -28.0 | +0.20 |
 | 51.300 | a sleeve on paper | -33.0 | +0.30 |
 | 51.360 | the pen | -22.0 | +0.10 |
 | 51.720 | a dot | -25.0 | +0.10 |
@@ -290,7 +304,7 @@
 | 54.980 | his breath | -26.0 | +0.00 |
 | 55.300 | his breath | -26.0 | +0.00 |
 | 55.620 | his breath | -26.0 | +0.00 |
-| 56.020 | his breath | -26.0 | +0.00 |
+| 56.140 | his breath | -26.0 | +0.00 |
 | 56.620 | his breath | -26.0 | +0.00 |
 | 57.353 | his hands on the haft | -23.0 | +0.00 |
 | 57.620 | the bit leaves the block | -28.0 | +0.10 |
@@ -299,4 +313,4 @@
 | 58.870 | somebody steps up behind him | -26.0 | -0.50 |
 | 58.900 | he holds his breath | -28.0 | +0.00 |
 | 59.100 | somebody steps up behind him | -26.0 | -0.45 |
-| 59.640 | the axe comes down | -15.5 | +0.15 |
+| 59.600 | the axe comes down | -15.5 | +0.15 |
