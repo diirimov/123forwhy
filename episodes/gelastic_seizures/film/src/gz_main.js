@@ -12,13 +12,13 @@ cap(19.56, 21.95, ['It happened again.'], ['again']);
 cap(22.2, 24.12, ['And again.'], ['again']);
 cap(27.05, 29.0, ['Even in his sleep.'], ['sleep']);
 cap(35.6, 36.98, ['Mom… I’m scared.'], ['scared'], { y: 1500, wordTimes: [[35.6, 36.02, 36.14]] });
-cap(37.3, 39.05, ['These were seizures.'], ['seizures']);
-cap(39.2, 41.05, ['A rare form', 'of epilepsy.'], ['epilepsy']);
+cap(37.25, 38.72, ['These were seizures.'], ['seizures']);
+cap(38.95, 41.05, ['A rare form of epilepsy.'], ['epilepsy'], { y: 225 });
 cap(41.3, 44.85, ['In his case, a small growth', 'deep inside his brain', 'caused them.'], ['small', 'growth'], { size: 64, y: 1410 });
 cap(46.15, 47.6, ['He was awake.'], ['awake']);
 cap(48.0, 50.15, ['He felt no joy.'], ['no', 'joy'], { y: 1500 });
 cap(50.5, 53.6, ['He couldn’t', 'stop laughing.'], ['laughing'], { y: 1430 });
-cap(56.35, 59.8, ['Sometimes, laughter', 'is a cry for help.'], ['cry', 'help']);
+cap(56.35, 59.8, ['Sometimes, laughter', 'is a cry for help.'], ['cry', 'help'], { y: 1470 });
 // title: GELASTIC lands on the bar, SEIZURES on the next beat; it holds until the dinner
 const TT0 = gb(8), TT1 = gb(15);
 function gzTitle(ctx, t) { if (t < TT0 - 1e-6 || t >= TT1 - 1e-6) return; const u = t - TT0, out = easeIn(clamp((t - TT1 + 0.16) / 0.16), 2), sc = lerp(1.09, 1, easeOut(clamp(u / 0.8), 3)) + u * 0.007; ctx.save(); ctx.globalAlpha = 1 - out; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const q0 = clamp((u + 0.05) / 0.14);

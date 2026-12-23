@@ -3,13 +3,13 @@
 const GZ_CLIN = { x: 0.35, rim: '#e6f6ff', amb: '#2c3448', rimK: 0.8, sh: 0.9 };
 const CL_SCR = [404, 226, 560, 400];    // the wall screen
 function clWall(c) {
-    c.fillStyle = lg(c, 0, -300, 0, 1000, [[0, '#9ab4b4'], [0.7, '#c4d2c6'], [1, '#a8b8b0']]); c.fillRect(-600, -600, 2300, 1800); const r = rngFrom(9); c.fillStyle = lg(c, 0, 760, 0, 1100, [[0, '#6a8e92'], [1, '#4a6a70']]); c.fillRect(-600, 760, 2300, 500); gdWood(c, -600, 744, 2300, 20, '#e0dccc', 5); gdBox(c, -600, 744, 2300, 20, 2);
+    c.fillStyle = lg(c, 0, -300, 0, 1000, [[0, '#9ab4b4'], [0.7, '#c4d2c6'], [1, '#a8b8b0']]); c.fillRect(-600, -600, 2300, 2300); const r = rngFrom(9); c.fillStyle = lg(c, 0, 760, 0, 1100, [[0, '#6a8e92'], [1, '#4a6a70']]); c.fillRect(-600, 760, 2300, 900); gdWood(c, -600, 744, 2300, 20, '#e0dccc', 5); gdBox(c, -600, 744, 2300, 20, 2);
     // the screen's housing and arm
     c.save(); c.shadowColor = 'rgba(10,20,30,0.55)'; c.shadowBlur = 30; c.shadowOffsetY = 14; gsRR(c, CL_SCR[0] - 24, CL_SCR[1] - 24, CL_SCR[2] + 48, CL_SCR[3] + 60, 20, '#23282e', 0); c.restore(); gsRR(c, CL_SCR[0] - 24, CL_SCR[1] - 24, CL_SCR[2] + 48, CL_SCR[3] + 60, 20, lg(c, 0, 200, 0, 680, [[0, '#3a4148'], [1, '#1c2024']]), 3.4); ellipse(c, CL_SCR[0] + CL_SCR[2] / 2, CL_SCR[1] + CL_SCR[3] + 18, 6, 6); c.fillStyle = '#7ae0a0'; c.fill();
     // diplomas, nerve-cell poster, sink cabinet, plant shelf
     const dip = (x, y, w, h) => { gdWood(c, x, y, w, h, '#5a3a24', x + 500); gdBox(c, x, y, w, h, 2); c.fillStyle = '#f6f0de'; c.fillRect(x + 12, y + 12, w - 24, h - 24); c.fillStyle = 'rgba(60,50,60,0.6)'; for (let i = 0; i < 4; i++) c.fillRect(x + 28 + 6 * i, y + 34 + i * 17, w - 56 - 12 * i, 5); ellipse(c, x + w / 2, y + h - 32, 11, 11); c.fillStyle = '#c84a3a'; c.fill(); gsInk(c, 1.6); }; dip(190, 176, 150, 124); dip(206, 322, 130, 110);
     c.save(); c.translate(86, 330); c.fillStyle = 'rgba(20,30,40,0.35)'; c.fillRect(-92, -140, 184, 300); c.fillStyle = '#f0e6d2'; c.fillRect(-100, -150, 184, 300); c.strokeStyle = GD_INK; c.lineWidth = 3; c.strokeRect(-100, -150, 184, 300); c.strokeStyle = '#7a4a8a'; c.lineCap = 'round'; const br = (x, y, a, l, w, d) => { const X = x + Math.cos(a) * l, Y = y + Math.sin(a) * l; c.lineWidth = w; c.beginPath(); c.moveTo(x, y); c.lineTo(X, Y); c.stroke(); if (d) { br(X, Y, a - 0.5, l * 0.66, w * 0.6, d - 1); br(X, Y, a + 0.5, l * 0.66, w * 0.6, d - 1); } }; for (let i = 0; i < 6; i++) br(-8, -74, i * 1.05 + 0.4, 26, 7, 2); c.lineWidth = 9; c.beginPath(); c.moveTo(-8, -60); c.quadraticCurveTo(10, 20, -10, 104); c.stroke(); c.strokeStyle = '#e8b84a'; c.lineWidth = 17; c.setLineDash([26, 14]); c.stroke(); c.setLineDash([]); ellipse(c, -8, -74, 20, 20); c.fillStyle = '#b87ac0'; c.fill(); gsInk(c, 2.6); ellipse(c, -8, -74, 7, 7); c.fillStyle = '#4a2050'; c.fill(); c.restore();
-    c.fillStyle = rg(c, 680, 420, 150, 1100, [[0, 'rgba(210,240,255,0.22)'], [1, 'rgba(16,28,44,0.5)']]); c.fillRect(-600, -600, 2300, 1800);
+    c.fillStyle = rg(c, 680, 420, 150, 1100, [[0, 'rgba(210,240,255,0.22)'], [1, 'rgba(16,28,44,0.5)']]); c.fillRect(-600, -600, 2300, 2300);
 }
 function clScreen(ctx, t, pt = 0) { const [x, y, w, h] = CL_SCR; ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.clip(); ctx.fillStyle = '#05080c'; ctx.fillRect(x, y, w, h); ctx.save(); ctx.translate(x + 226, y + 200); const s = 0.375; ctx.scale(s, s); brSec(ctx, 'mri', 1); brHam(ctx, 0, 0, true); ctx.restore();
     // small slices and the EEG strip beside it
@@ -19,7 +19,7 @@ function clScreen(ctx, t, pt = 0) { const [x, y, w, h] = CL_SCR; ctx.save(); ctx
     ctx.fillStyle = 'rgba(255,255,255,0.05)'; pathPts(ctx, [[x, y], [x + 200, y], [x + 60, y + h], [x, y + h]]); ctx.fill(); ctx.restore(); }
 function clinic(ctx, t, cam, o = {}) {
     const Lt = GZ_CLIN, TY = 1210, pt = kf(t, [[gb(88.2), 0], [gb(89), 1]]);
-    layer(ctx, cam, 0.8, () => { gsSet(ctx, 'cl', [-600, -600, 2300, 1800], 1.4, clWall); clScreen(ctx, t, pt); glow(ctx, 684, 430, 420, '#a8dcff', 0.16); });
+    layer(ctx, cam, 0.8, () => { gsSet(ctx, 'cl', [-600, -600, 2300, 2200], 1.4, clWall); clScreen(ctx, t, pt); glow(ctx, 684, 430, 420, '#a8dcff', 0.16); });
     layer(ctx, cam, 0.88, () => { // examination couch, plant, reflex hammer jar
         gsRR(ctx, 760, 820, 520, 60, 22, lg(ctx, 0, 820, 0, 880, [[0, '#7ab0b4'], [1, '#3a666c']]), 3.2); gsRR(ctx, 780, 876, 480, 300, 8, '#c8ccc8', 3); ctx.save(); ctx.translate(-10, 860); gdLeaves(ctx, 30, 0, 15, 190, t, 8, '#4a8a52'); gsRR(ctx, -28, -8, 118, 122, 14, lg(ctx, -28, 0, 90, 0, [[0, '#f0e8d8'], [1, '#a89a88']]), 3.2); ctx.restore(); });
     layer(ctx, cam, 1, () => {

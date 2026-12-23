@@ -29,12 +29,12 @@ function gaMother2(t) {
 function lateHands(t, M, S, Mp, Sp) {
     if (t < 50) { const k = kf(t, [[15, 0], [16.3, 1]]), y = lerp(330, 150, k); Mp.L = { w: [lerp(-150, -92, k), y + 4 * Math.sin(t * 3)], bend: 1, f: 0.8, z: 'mid', hand: { pose: gsPoseMix('rest', 'open', 0.3), side: 1, roll: 0.25, pitch: 0.2, abs: lerp(1, -0.78, k) } }; }
 }
-const HOLD = t => kf(t, [[56.24, 0], [56.7, 1]], x => easeOut(x, 3));
+const HOLD = t => kf(t, [[56.4, 0], [56.84, 1]], x => easeInOut(x, 2)), RISE = t => kf(t, [[56.2, 0], [56.42, 1]], x => easeOut(x, 2));
 // his right hand turns over into hers
-function holdHands(t, arms) { const k = kf(t, [[56.62, 0], [57.3, 1]]); arms.R.hand = Object.assign({}, arms.R.hand, { pose: gsPoseMix(arms.R.hand.pose, { c: [[0.5, 0.6], [0.55, 0.62], [0.6, 0.62], [0.64, 0.6]], sp: 0.02, th: [0.6, 0.6, 0.2, 0.3] }, k) }); }
+function holdHands(t, arms) { const k = kf(t, [[56.8, 0], [57.35, 1]]); arms.R.hand = Object.assign({}, arms.R.hand, { pose: gsPoseMix(arms.R.hand.pose, { c: [[0.5, 0.6], [0.55, 0.62], [0.6, 0.62], [0.64, 0.6]], sp: 0.02, th: [0.6, 0.6, 0.2, 0.3] }, k) }); }
 // her near hand crosses the cloth and closes over his; the thumb strokes his knuckles
 function motherHold(ctx, t, Lt) {
-    const k = HOLD(t); if (k <= 0) return; const cl = kf(t, [[56.55, 0], [56.95, 1]]), O = GZ_OUTFIT.mother, s = 0.76, E = [838 - 30 * k, 1066], W = [lerp(846, 782, k), lerp(1100, 1112, k) - 22 * Math.sin(Math.PI * k)], G = { S: E, E, W, a: Math.atan2(W[1] - E[1], W[0] - E[0]) }; ctx.save(); gdShadow(ctx, W[0] - 24, W[1] + 22, 82 * k, 22, 0.5 * k); ctx.translate(E[0], E[1]); ctx.scale(s, s); const w = [(W[0] - E[0]) / s, (W[1] - E[1]) / s], g = { S: [0, 0], E: [0, 0], W: w, a: G.a };
+    const TY = GD.back, k = HOLD(t), up = RISE(t); if (up <= 0) return; const cl = kf(t, [[56.74, 0], [57.1, 1]]), O = GZ_OUTFIT.mother, s = 0.76, E = [lerp(912, 808, k), lerp(TY + 150, TY - 14, up) + (1066 - TY + 14) * k], W = [lerp(868, 782, k), lerp(TY + 110, TY - 34, up) + (1112 - TY + 34) * k - 26 * Math.sin(Math.PI * k)], G = { S: E, E, W, a: Math.atan2(W[1] - E[1], W[0] - E[0]) }; ctx.save(); if (k <= 0) { ctx.beginPath(); ctx.rect(0, 0, 1400, TY); ctx.clip(); } gdShadow(ctx, W[0] - 24, W[1] + 22, 82 * k, 22, 0.5 * k); ctx.translate(E[0], E[1]); ctx.scale(s, s); const w = [(W[0] - E[0]) / s, (W[1] - E[1]) / s], g = { S: [0, 0], E: [0, 0], W: w, a: G.a };
     gzSleeve(ctx, Object.assign({}, O, { arm: [O.arm[1], lerp(O.arm[1], O.arm[2], 0.45), O.arm[2]] }), { S: [0, 0], E: [w[0] / 2, w[1] / 2 - 4], W: w, a: G.a }, Lt, t, { seed: 6, cap: 1 });
     gzHand(ctx, 'mother', g, { abs: Math.PI - 0.12 + 0.02 * Math.sin(t * 2), pose: gsPoseMix('relax', { c: [[0.52, 0.62], [0.55, 0.66], [0.58, 0.68], [0.6, 0.66]], sp: 0.02, th: [0.5 + 0.12 * Math.sin(t * 3.4) * cl, 0.5, 0.2, 0.3] }, cl), side: 1, roll: 0.15, pitch: 0.42 }, Lt); ctx.restore();
 }
