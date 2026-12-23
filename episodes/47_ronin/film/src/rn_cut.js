@@ -1,0 +1,8 @@
+// THE 47 RONIN · V2 · the cut. Every change of shot sits on a beat of the approved march (138 BPM).
+'use strict';
+const SH = (a, b, fn, gr, top) => shot(rb(a), rb(b), fn, { gr, top });
+SH(19, 21, sCastle, 'day'); SH(21, 22.5, sTaunt, 'day'); SH(22.5, 24, sGrip, 'day'); SH(24, 27, sStrike, 'day'); SH(27, 30, sSeize, 'day'); SH(30, 33, sHeld, 'day'); SH(33, 36, sSentence, 'dusk');
+if (typeof sRobe !== 'undefined') { SH(36, 38, sRobe, 'dusk'); SH(38, 40, sWhite, 'dusk'); SH(40, 42.5, sFree, 'warm'); SH(42.5, 45, sRead, 'cold'); SH(45, 46.5, sFingers, 'cold'); SH(46.5, 48, sRow, 'cold'); SH(48, 51, sLower, 'cold'); SH(51, 53, sHelm, 'cold'); SH(53, 55, sFamilies, 'cold'); SH(55, 59, sGates, 'cold', topRonin); SH(59, 64, sOath, 'warm'); }
+if (typeof sSpring !== 'undefined') { SH(64, 68, sSpring, 'clear'); SH(68, 72, sSummer, 'clear'); SH(72, 76, sAutumn, 'clear'); SH(76, 80, sWinter, 'clear'); }
+if (typeof sRunFeet !== 'undefined') { SH(80, 82, sRunFeet, 'raid'); SH(82, 83, sWallRun, 'raid'); SH(83, 85, sBrazier, 'raid'); SH(85, 87, sRam, 'raid'); SH(87, 90, sGate, 'raid'); SH(90, 91, sOver, 'raid'); SH(91, 95, sSteel, 'raid'); SH(95, 97, sThrough, 'raid'); SH(97, 100, sShadow, 'warm'); SH(100, 102, sDisarm2, 'raid'); }
+if (typeof sDoor !== 'undefined') { SH(102, 104.5, sDoor, 'warm'); SH(104.5, 106, sFound, 'warm'); SH(106, 108, sSilence, 'warm'); SH(108, 111, sProcession, 'dawn'); SH(111, 113.5, sGraveside, 'dawn'); SH(113.5, 116, sBow, 'dawn'); SH(116, 119, sGiveUp, 'dawn'); SH(119, 123, sKneelers, 'cold'); SH(123, 128, sCandles, 'warm'); SH(128, 131, sEyes2, 'dawn'); shot(rb(131), rb(138) + 0.05, sTemple, { gr: 'dawn', top: topEnd }); }

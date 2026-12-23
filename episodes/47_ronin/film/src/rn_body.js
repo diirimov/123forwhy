@@ -130,6 +130,7 @@ function figure(ctx, cam, F, t) {
     // ---- back half of the coat, seen between the legs
     function coatBack() { if (!raid) return; const J = RN1.length - 1, Q = []; for (let i = 0; i <= 10; i++) Q.push(pr(GP(J, aC + Math.PI / 2 + Math.PI * i / 10))); const T = [pr(GP(3.8, aC - 1.57)), pr(GP(3.8, aC + 1.57))]; poly(ctx, [T[1], ...Q, T[0]]); ctx.fillStyle = cm(O.dk, '#000000', 0.3); ctx.fill(); ink(ctx, iw); }
     function neckHead() { const N = pr(neck), n0 = pr(at(46, 0, 3)), HC = pr(headC), hs = 0.0735 * HC[2] * K * (P.hs || 1) * (F.hsK ?? 1), hy = clamp(p.cyaw + p.hyaw + yaw, -0.74, 0.74);
+        { const ty = p.cyaw + p.hyaw + yaw, ay = Math.abs(Math.atan2(Math.sin(ty), Math.cos(ty))); if (F.prof && ay > 0.98 && ay < 2.25) { const e = Object.assign({ wind: wd, snow: F.snow }, F.face || {}); e.pitch = (p.hpit || 0) + (e.pitch || 0) - (p.lean[0] || 0) * 0.35; e.roll = (e.roll || 0); const f = neckHeadSide(ctx, F, P, HC, N, n0, hs, e, lx, s, iw, t, Math.sin(ty) > 0 ? 1 : -1); if (back) { f(); return; } return f; } }
         const e = Object.assign({ wind: wd }, F.face || {}); e.yaw = hy + (e.yaw || 0); e.pitch = (p.hpit || 0) + (e.pitch || 0); e.roll = (p.hrol || 0) + p.lean[1] * 0.6 + (e.roll || 0);
         if (back) { rnHeadBack(ctx, P, HC[0], HC[1], hs, e, lx, t, Math.sin(yaw)); return; }
         const nw = P.neck * hs, y0 = HC[1] + (P.chin - 70) * hs; rnHead(ctx, P, HC[0], HC[1], hs, e, F.Lt || { x: lx, rim: '#ffb060', rimK: 0.5, amb: '#202a50', sh: 1 }, t, { only: 'back' });
@@ -140,7 +141,7 @@ function figure(ctx, cam, F, t) {
     ctx.lineJoin = 'round'; if (F.behind) F.behind(ctx, { pr, s, at, iw });
     const zL = legS.map((L, i) => zv(L.kn) + zv(L.an)), lo = zL[0] < zL[1] ? [0, 1] : [1, 0], za = armS.map(A => (zv(A.el) + zv(A.wr) * 2) / 3 - zv(at(28)) * 1), behind = i => za[i] < -5 || (p.arms[i].behind);
     if (!back) saya(); coatBack(); if (!p.kneel) for (const i of lo) leg(i); for (const i of [0, 1]) if (behind(i)) arm(i);
-    if (p.kneel) kneelSkirt(ctx, { pr, at, pel, s, iw, O, cg, lx, back, V });
+    if (p.kneel) { if (F.prof && Math.abs(Math.sin(yaw)) > 0.75) kneelSide(ctx, { pr, pel, s, iw, O, cg, lx, sg: Math.sin(yaw) > 0 ? 1 : -1, open: p.kneelUp || 0 }); else kneelSkirt(ctx, { pr, at, pel, s, iw, O, cg, lx, back, V }); }
     let hd = null; if (!back) hd = neckHead(); torso(); if (back) shoulderWings(); if (back) { saya(); neckHead(); } if (!back) hilts(); if (F.mid) F.mid(ctx, { pr, pr0, s, at, iw, w3 });
     const fr = [0, 1].filter(i => !behind(i)).sort((a, b) => za[a] - za[b]); if (p.headLast === false) hd && hd(); for (const i of fr) if (!p.arms[i].top) arm(i); if (!back) shoulderWings(); if (hd && p.headLast !== false) hd(); for (const i of fr) if (p.arms[i].top) arm(i); if (F.front) F.front(ctx, { pr, s, at, iw, headC: pr(headC), armS });
     return { pr, s, head: pr(headC) };
@@ -160,4 +161,5 @@ function rnHeadBack(ctx, P, x, y, s, e, lx, t, sa = 0) { const j = P.j, hc = P.h
     for (const d of [-1, 1]) { ellipse(ctx, d * (w + 4), 18, 17, 40, d * 0.1); ctx.fillStyle = cm(S.base, S.dark, d * lx > 0 ? 0.1 : 0.45); ctx.fill(); ink(ctx, 3); }
     smoothPath(ctx, [[0, P.crown - 4], [w * 0.62, P.crown + 14], [w * 0.98, -130], [w * 1.04, -40], [w * 0.94, 60], [w * 0.62, 132], [0, 158], [-w * 0.62, 132], [-w * 0.94, 60], [-w * 1.04, -40], [-w * 0.98, -130], [-w * 0.62, P.crown + 14]], true, 0.5); hairFill(ctx, hc, P.crown, 150, lx); for (let i = 0; i < 34; i++) { const u = (i / 33 - 0.5) * 2; line(ctx, [[u * w * 0.95, 118 - 80 * u * u * 0.6], [u * w * 0.86, -40], [u * 12, P.crown + 46]], 1.6, i % 3 ? 'rgba(0,0,0,0.4)' : col(hc[2], 0.4)); }
     { smoothPath(ctx, [[-20, P.crown + 60], [-26, P.crown - 6], [0, P.crown - 34], [26, P.crown - 6], [20, P.crown + 60]], true, 0.4); hairFill(ctx, hc, P.crown - 40, P.crown + 60, lx); line(ctx, [[-24, P.crown + 34], [0, P.crown + 39], [24, P.crown + 34]], 9, '#d9d4ca'); }
+    if (e.hatB) { const cr = P.crown; smoothPath(ctx, [[-w * 0.86, -104], [-w * 0.84, cr - 30], [-w * 0.5, cr - 116], [0, cr - 150], [w * 0.5, cr - 116], [w * 0.84, cr - 30], [w * 0.86, -104], [0, -84]], true, 0.4); ctx.fillStyle = lg(ctx, lx * 150, 0, -lx * 170, 0, [[0, '#4a4654'], [0.3, '#26222c'], [0.7, '#100d14'], [1, '#050408']]); ctx.fill(); ink(ctx, 3); for (const d of [-1, 1]) line(ctx, [[d * w * 0.84, -108], [d * w * 0.96, 0], [d * w * 0.8, 110]], 4.6, '#e8e2d6'); }
     ctx.restore(); }
