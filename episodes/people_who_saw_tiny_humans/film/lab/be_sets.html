@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_beats','th_base','th_cast','th_tiny','be_set'];</script><script src="lab/_page.js"></script><script>
+// t = page number + fraction: 0 door, 1 gap, 2 room, 3 corner, 4 glass, 5 under
+window.ready=(async()=>{await jfFonts();initPost();})();
+const P={
+0:(x,u)=>{const o=u<0.3?{open:1-u/0.3}:{slam:(u-0.3)*2};beDoor(x,{x:0,y:122,z:215,f:1700,hy:930,r:0},u,o);return'moon';},
+1:(x,u)=>{beDoorGap(x,u,{feet:[0,1,2,3].map(i=>clamp((u-0.1-i*0.2)/0.12))});return'moon';},
+2:(x,u)=>{const c=window.CAM||{x:-6,y:196,z:292,f:1900,hy:330,r:0};const o=Object.assign({lamp:u<0.5?1:0},window.OPT||{});beRoomBack(x,c,u*3,o);if(window.QUILT!==0&&typeof beQuilt==='function'){beQuilt(x,c,u*3,o);beRoomFront(x,c,u*3,o);}return'moon';},
+3:(x,u)=>{const R=beCorner(x,u*3,{climb:u<0.95?u/0.9:1});if(window.DOTS)for(const a of beCornerAnchors()){const q=beCornerPt(R.pr,a);if(q.d<30)continue;x.save();x.translate(q.x,q.y);x.rotate(q.rot);x.fillStyle={back:'#f55',left:'#5f5',ceil:'#5af'}[a.on];x.fillRect(-q.h*.17,-q.h,q.h*.34,q.h);x.restore();}return'moon';},
+4:(x,u)=>{const o={x:540,y:820,tilt:0.10*Math.sin(u*9),level:-250,ripple:u<0.4?1-u*2:0.1,s:1};beGlassBack(x,u,o);beGlassIn(x,u,o,(c,wet)=>{if(window.thTinyFig){c.save();thTinyFig(c,0,1150,1500,{who:'tGent',pose:TP.palms(1)});c.restore();}});beGlassFront(x,u,o);return'moon';},
+5:(x,u)=>{const R=beUnder(x,u,{lift:clamp(u/0.5)});if(window.thTiny)for(const [s,z,w] of [[-1,-84,'tOld'],[1,-70,'tRound'],[-1,-52,'tWoman'],[1,-36,'tGent'],[-1,-28,'tYoung']]){const p=R.at(s,z);thTiny(x,p[0],p[1],14*p[2],{who:w,L:TL.moon,nod:-0.15,pose:TP.stand(),shadow:0.8},u);}R.front();return'moon';},
+};
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const n=Math.floor(t+1e-6),a=performance.now();const g=P[n](x,t-n);x.setTransform(1,0,0,1,0,0);x.getImageData(0,0,1,1);if(!window.RAW)finish(x,t,{grade:g});};
+</script></body></html>

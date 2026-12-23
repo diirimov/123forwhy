@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_beats','th_base','ki_set'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#41695c';x.fillRect(0,0,1080,1920);
+if(t<1){const cam={x:0,y:92,z:46,f:1900,hy:500},pr=camPr(cam);x.fillStyle='#6a4a38';x.fillRect(0,900,1080,1020);
+ kiSugar(x,pr,[-9,75,-6],{w:.11});kiSaucer(x,pr,[7,75,0],{w:.11});kiCup(x,pr,[7,75.7,0],{w:.11,ha:1.2,stain:true});kiSpoon(x,pr,[2,75.6,9],[13,76,8],{w:.08,flat:.6});kiPlateFlat(x,pr,[-9,75,14],{w:.09});kiCake(x,pr,[-9,75.6,14],{w:.09});kiSalt(x,pr,[13.5,75,14],{w:.09});}
+else if(t<2){const pr=(X,Y,Z)=>[540+X*30,700-Y*30+Z*30*.1,30,1000],pr2=(X,Y,Z)=>[540+X*30,1250-Y*30+Z*30*.1,30,1000];
+ kiTin(x,pr,[-11,0,0],{w:.14});kiTin(x,pr,[1,0,0],{w:.14,n:'BISCUITS',size:[12,11,10]});kiTin(x,pr,[13,0,0],{w:.14,n:'COFFEE',size:[9,17,8],lx:-.4});kiPhoto(x,pr2,[-12,0,0],{w:.14,i:0,size:[13,16]});kiPhoto(x,pr2,[0,0,0],{w:.14,i:1,oval:1,size:[10,13]});kiPhoto(x,pr2,[12,0,0],{w:.14,i:4,size:[11,15],c:'#8a8a86'});
+ const s=17,pr3=(X,Y,Z)=>[540+X*s,1850-Y*s,s,1000];kiPlateUp(x,pr3,[-23,0,0],{w:.2});kiPlateUp(x,pr3,[0,0,0],{w:.2,kind:'rose'});kiPlateUp(x,pr3,[23,0,0],{w:.2,kind:'leaf',lx:-1});}
+};
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_beats','th_base','th_cast','th_tiny','in_set'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();const a=performance.now();inInit();console.error('init ms '+Math.round(performance.now()-a));})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#07050f';x.fillRect(0,0,1080,1920);x.save();[
+()=>{inVault(x,{p:[0,0,-.3],f:760});},
+()=>{inVault(x,{p:[0,.3,.1],f:760,pitch:.1});inRoomLight(x,{x:0,y:112,z:330,f:1080,hy:900},1,t,{wob:4});},
+()=>{x.fillStyle='#181030';x.fillRect(0,0,1080,1920);inNeuron(x,0,500,500,.8,0,0);inNeuron(x,1,500,1300,.8,0,.5)},
+()=>{inVault(x,{p:[0,0,-.3],f:760});inGoldMan(x,540,1700,1300,.5,t)},
+()=>{inGoldMan(x,540,1700,1300,1,t)},
+()=>{inGoldMan(x,540,1700,1300,1,t,{look:1})},
+()=>{inGoldMan(x,540,1700,1300,1,t,{look:1,ink:1})},
+()=>inHead(x,t,(t%1)*5,{s:1,x:560,y:830}),
+][Math.floor(t)]();x.restore();x.setTransform(1,0,0,1,0,0);finish(x,t,{grade:'inside'});};
+</script></body></html>

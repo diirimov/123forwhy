@@ -1,0 +1,24 @@
+KITCHEN, ready to use (src/ki_set.js). MORE: th_beats, th_base, th_cast, th_tiny, ki_set. kiInit() paints everything once (~2 s), otherwise it is painted on first use.
+Order in a shot: kiBack -> people (litLayer) -> kiTable -> kiLamp -> kiLight -> (kiFront). About 65-110 + 60 + 15 + 10 ms.
+
+kiBack(ctx, cam, t, o)   room, dresser, window, door, fridge, cooker, her chair. RETURNS anchors (see below)
+kiTable(ctx, cam, t, o)  table and what lies on it.   kiLamp(ctx, cam, t, o)  RETURNS 24 standing points on the brass ring [x, y, z]
+kiLight(ctx, cam, t, o)  lamp cone, dust, haze of the sign, morning shafts: last, over people.   kiFront(ctx, cam, t, { front: 'chair' | 'jars' | 'both' })  dark blurred foreground
+Common o: lamp 0..1 (1) | neon 0..1 or [magenta, blue] (neonK) | morning 0..1 | swing rad (lamp swings, its light travels too)
+kiBack o: blur 0..1 (focus pull, 26 px at 1, with bokeh discs; it is CHEAPER than sharp) | drawer 0..1 (right drawer, x 46..110, y 71..85.5, slides 6 cm; drawerCm; inDrawer(ctx, pr)) | curtain 0..1 parted (0.8)
+  | fig 1 / 0 / [1, 0, 1, 1] china figurines at x 34 48 62 76 | chair 0 or { x, z, yaw, pitch 0..1.5 (falls backwards) } | time (clock, hours; default 23.2, morning 8.35) | pend rad | radio 0 (dial off)
+  | skip: i => bool leaves out dresser objects (i = [painter, x, shelf y, ...] of KI_ITEMS) | room(ctx, cam, pr) drawn before the dresser, unlit | after(ctx, cam, pr) after the light
+kiTable o: cup { at: [x, z], y (lifted cm), off: 1 (saucer only) } | 0;  stir 0..1: the cup stands at (19.5, 75, -35) near her hand and the spoon goes round exactly like opStir (hand: [x, y, z] where it is held)
+  | spoon 'saucer' | { A: tip of bowl, B: end of handle } (world) | 0;  book 0 | 1 or 'open' (lies at (-5, 75, -45), readable from z -84) | 'closed' (0, 75, 6) | { at, open, yaw, y }
+  | sugar { at, lift cm, tilt } | 0;  cake, salt, glasses, letter 0 to remove;  steam 0..1;  jolt cm (everything hops: slam, rap);  tblur 0..1;  extra(x, pr, add)
+kiLamp o: lblur 0..1 (use 0.3-0.5 in a medium close-up, there it is very near the lens)
+Free-standing: kiChair(ctx, cam, { x, z, yaw, pitch, c }), kiCup / kiSaucer / kiSugar / kiSpoon / kiBook / kiSalt / kiGlasses / kiCake (ctx, pr, [x, y, z], o) in any camera.
+
+Anchors kiAnchors(cam): fig (4 points), shelf [{ y 122, 158, 192; x0 -88, x1 108, z -150 }], worktop y 88 z -126, sill y 95 z -155 (x -178..-110), clock top [-34, 148.6, -156], cornice y 241 z -145, clara [0, 0, -84], ring, table { c: [0, 75, -20], r: 54 }
+
+Cameras that look good (lab/ki_room.html, t = 0.5, 1.5 ...):
+  medium close-up  { x 4, y 118, z 60, f 1250, hy 860 }  or long lens { x 0, y 119, z 150, f 4100, hy 820 }
+  wide             { x 0, y 120, z 330, f 1150, hy 900 };  high { x 0, y 210, z 250, f 1250, hy 420 };  window { x -90, y 135, z 60, f 1500, hy 900 }
+  figurines        { x 55, y 132, z -10, f 1800, hy 900 };  from the left { x 60, y 110, z 180, f 1500, hy 900, r .05 }
+Keep cam.z > -10 for the table, > 40 for the lamp. Grade 'lamp', in the morning 'morning'.
+kiMacroShelf, kiMacroTable and the other macros follow within the hour; kiMacroShelf(ctx, t, { x }) will return { y: ground line, k: px per cm (about 42), at(X, Z) -> [sx, sy, s] }.

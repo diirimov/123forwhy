@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_beats','th_base','ki_set'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#41695c';x.fillRect(0,0,1080,1920);
+const mk=(s,cx,y,e=.1)=>(X,Y,Z)=>[cx+X*s,y-Y*s+Z*s*e,s,1000];
+if(t<1){const a=mk(34,540,960);kiClock(x,a,[-4.5,0,0],{w:.12,pend:.12});const b=mk(48,540,1800);for(let i=0;i<4;i++)kiFig(x,b,[-8.4+i*5.6,0,0],{i,w:.09});kiGlasses(x,mk(40,900,860,.3),[0,0,0],{});}
+else if(t<2){const a=mk(20,540,520),b=mk(20,540,1000),c=mk(20,540,1500),d=mk(20,540,1880);kiRadio(x,a,[-9,0,0],{w:.18});kiVase(x,a,[17,0,0],{w:.18});kiBin(x,b,[-8,0,0],{w:.18});kiTeapot(x,b,[17,0,0],{w:.18});kiJar(x,c,[-20,0,0],{w:.18,label:'RICE'});kiJar(x,c,[-9,0,0],{w:.18,label:'BEANS',c:'#7a3a26',r:4.8,h:17});kiJug(x,c,[3,0,0],{w:.18});kiMill(x,c,[17,0,0],{w:.18});kiMould(x,d,[-18,0,0],{w:.18});kiCandle(x,d,[-5,0,0],{w:.18});kiBooks(x,d,[12,0,0],{w:.18});}
+};
+</script></body></html>

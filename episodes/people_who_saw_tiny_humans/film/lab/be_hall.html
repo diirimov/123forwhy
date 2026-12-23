@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_beats','th_base','be_set'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.CAM=t=>({x:4*Math.sin(t*3),y:128,z:lerp(-440,60,clamp(t/1.93)),f:1080,hy:900,r:0.012*Math.sin(t*4)});
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const c=window.CAM(t);const a=performance.now();beHall(x,c,t,window.OPT||{});
+if(window.DOTS){const pr=camPr(c),A=beHallAnchors();for(const [k,cl] of [['skirt','#f55'],['rail','#5f5'],['knobs','#ff5'],['frames','#5ff'],['fins','#f5f']])for(const q of A[k]){const p=pr(...q.p);if(p[3]<60)continue;x.fillStyle=cl;x.fillRect(p[0]-2.5*p[2],p[1]-14*p[2],5*p[2],14*p[2]);}}
+x.getImageData(0,0,1,1);if(!window.RAW)finish(x,t,{grade:'lamp'});};
+</script></body></html>

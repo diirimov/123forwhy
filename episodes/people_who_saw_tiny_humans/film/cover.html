@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>
+document.write(FILM_SCRIPTS.filter(f=>!/^(be|mi|in|ki)_shots|^(be|mi|in)_set/.test(f)).map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of ['kiInit','openInit','endInit','textInit'])if(typeof window[f]==='function')window[f]();})();
+// the cover: he stands in her open hand and smiles at us; she looks down at him
+window.renderFrame=()=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d'),t=2.0;const rs=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';};rs();_litN=0;
+ const cam=opCam({x:5.6,y:122,z:150,f:5300,hy:1040});kiBack(ctx,opCam({x:6,y:128,f:3300,hy:900}),t,{blur:.55,lamp:.60,fig:0});ctx.fillStyle='rgba(2,8,8,0.12)';ctx.fillRect(0,0,W,H);
+ const cp=camPr(opCam({x:6,y:128,f:3300,hy:900}));ctx.save();ctx.filter='blur(5px)';thCrowd(ctx,opPlace(cp,opShelfPts(-88,108,15,4),17),{pose:TP.stand(),L:TL.lamp},t);ctx.restore();
+ const face=Object.assign({},CF.panic,{open:.34,wide:.1,lookX:.62,lookY:.34,lidU:1.5,blink:0,pupil:.5,sweat:.9,wet:.9,tearL:.6});let R;
+ litLayer(ctx,c=>{R=thClara(c,cam,{x:-3,z:-84,pose:opSit({hpit:.06,hyaw:.16,hrol:.05,shr:[6,6],lean:[.06,0],R:{h:[-30,40,20]},L:{h:[30,40,20]}}),face,mess:.34,Lt:Object.assign({},LT.lamp,{sh:1.0})},t);},LIGHT.lamp(t,{x:560,y:900,r:1700,mul:'#7c8278',c:'#fff4de'}));
+ // the hand
+ ctx.fillStyle=lg(ctx,0,1330,0,1920,[[0,'rgba(3,6,6,0)'],[.5,'rgba(3,6,6,0.55)'],[1,'rgba(3,6,6,0.9)']]);ctx.fillRect(0,1300,W,620);
+ litLayer(ctx,c=>{const sl=[[470,1690],[400,1668],[250,1720],[60,1850],[-60,2000],[300,2100],[430,1960],[492,1900]];smoothPath(c,sl,true,.3);c.fillStyle=lg(c,300,1680,340,1990,[[0,'#f0c864'],[.4,'#c8962e'],[1,'#5c3a0e']]);c.fill();ink(c,5);c.save();smoothPath(c,sl,true,.3);c.clip();for(let i=0;i<26;i++)line(c,[[470-i*22,1660+i*9],[486-i*16,1780+i*6],[470-i*18,1960+i*9]],2.4,'rgba(80,48,10,0.45)');c.restore();c.fillStyle='#2a1608';c.beginPath();c.ellipse(474,1796,34,106,.1,0,TAU);c.fill();c.lineWidth=18;c.strokeStyle='#d8a840';c.beginPath();c.ellipse(470,1796,36,108,.1,0,TAU);c.stroke();c.lineWidth=3.5;c.strokeStyle=INK;c.beginPath();c.ellipse(470,1796,46,118,.1,0,TAU);c.stroke();gsHand3(c,470,1800,520,{skin:JF.clara.skin,ang:-.10,roll:Math.PI*.80,pitch:.30,side:-1,pose:gsPoseMix('open','cup',.35),lx:.4,lw:4,ink:'#2a1410'});},LIGHT.lamp(t,{x:620,y:1500,r:1100,mul:'#5a5a50'}));
+ litLayer(ctx,c=>{thTinyFig(c,850,1800,830,{who:'tGent',yaw:-.16,tilt:.10,pose:TP.clasp(),face:{ris:1.1,lookX:0,lookY:0},lx:.4});},LIGHT.lamp(t,{x:900,y:1080,r:1150,mul:'#7a7e74',c:'#fff8ea'}));
+ ctx.fillStyle=lg(ctx,0,0,0,800,[[0,'rgba(2,4,5,0.93)'],[.55,'rgba(2,4,5,0.66)'],[1,'rgba(2,4,5,0)']]);ctx.fillRect(0,0,W,800);finish(ctx,1,{grade:'lamp',grain:.05,vig:.6});drawTitleTH(ctx,{y:-126,k:.86},t);};
+</script></body></html>

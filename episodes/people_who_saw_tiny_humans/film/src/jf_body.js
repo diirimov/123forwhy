@@ -159,7 +159,7 @@ if (O.flare) { ctx.restore(); const hw = lerp(7.2, 11.6, O.flare) * s; line(ctx,
     // ================================================================ order: far things first
     ctx.lineJoin = 'round'; if (F.behind) F.behind(ctx, { pr, s, at, iw, w3, armS, legS });
     const zL = legS.map(L => zv(L.kn) + zv(L.an)), lo = zL[0] < zL[1] ? [0, 1] : [1, 0], za = armS.map(A => (zv(A.el) + zv(A.wr) * 2) / 3 - zv(at(28))), behind = i => p.arms[i].behind ?? (za[i] < -5);
-    if (F.armsAll) { for (const i of [0, 1].sort((a, b) => za[a] - za[b])) arm(i, 2); return { pr, s, armS }; }
+    if (F.armsAll) { for (const i of [0, 1].sort((a, b) => za[a] - za[b])) arm(i, F.armPh ?? 2); return { pr, s, armS }; }
     if (F.armOnly) { for (const i of [0, 1]) if (!p.arms[i].off) arm(i, 2); return { pr, s }; }
     if (!F.noLegs) { for (const i of lo) leg(i); } for (const i of [0, 1]) if (behind(i)) arm(i);
     let hd = null; if (!back) hd = neckHead(); torso(); seat(); waist(); braces(); if (back) neckHead(); if (F.mid) F.mid(ctx, { pr, pr0, s, at, iw, w3, armS });

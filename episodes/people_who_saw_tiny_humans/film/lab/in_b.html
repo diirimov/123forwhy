@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_beats','th_base','in_set'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();const a=performance.now();inInit();console.error('init ms '+Math.round(performance.now()-a));})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#07050f';x.fillRect(0,0,1080,1920);x.save();[
+()=>{inEye(x,t,{s:2.2,light:'clinic',pupil:.3,crowd:null,lid:1.2,x:540,y:950});},
+()=>{inEye(x,t,{s:4.2,light:'clinic',pupil:.3,crowd:null,lid:1.2,x:540,y:950});inIrisPass(x,4.2*300*.3,t,1,540,850);},
+()=>{inRetinaView(x,{p:[0,0,-.75],f:900});inLens(x,300,t);inIrisPass(x,520,t,1)},
+()=>{inRetinaView(x,{p:[0,0,-.55],f:900});inLens(x,700,t);},
+()=>{inRetinaView(x,{p:[0,0,-.45],f:900});inFloaters(x,t,.2);},
+()=>{inNerve(x,t,0,{});},
+()=>{inNerve(x,t,2.3,{end:.5});},
+()=>inRetina(x,{p:[-.50,0,.55],yaw:-.05,f:1000}),
+][Math.floor(t)]();x.restore();x.setTransform(1,0,0,1,0,0);finish(x,t,{grade:'inside'});};
+</script></body></html>

@@ -1,0 +1,31 @@
+3158400 samples = 65.800 s, -14.00 LUFS, true peak -2.14 dBTP, song gain -1.65 dB
+narration 0.10-3.66 s, music ducked 5.5 dB there; voice over music 300-4000 Hz: 6.2 dB; music under the voice -20.4 LUFS, after it -13.5 LUFS
+    0.620  spoon in the cup  -17 LU to the song there
+    1.420  spoon in the cup  -18 LU to the song there
+    7.742  spoon on the cup  -10.5 LU to the song there
+    7.984  spoon on the cup  -10.5 LU to the song there
+    8.112  spoon on the cup  -10.5 LU to the song there
+    8.468  spoon on the cup  -10.5 LU to the song there
+    9.677  knuckles on the table  -9.5 LU to the song there
+    9.919  knuckles on the table  -9.5 LU to the song there
+   10.048  knuckles on the table  -9.5 LU to the song there
+   11.633  the chair falls  -11 LU to the song there
+   14.516  her hand  -16 LU to the song there
+   17.369  drawer  -12.5 LU to the song there
+   17.903  sugar lid  -14 LU to the song there
+   18.871  curtain  -14 LU to the song there
+   30.000  the door  -5 LU to the song there
+   30.968  quilt  -16 LU to the song there
+   33.771  quilt  -13 LU to the song there
+   36.874  glass from the night table  -13 LU to the song there
+   37.742  nails on glass  -13 LU to the song there
+   42.581  her ring on the basin  -11 LU to the song there
+   42.823  her ring on the basin  -11 LU to the song there
+   42.951  her ring on the basin  -11 LU to the song there
+   44.516  the doctor's light  -13 LU to the song there
+   52.308  chair  -17 LU to the song there
+   60.000  both palms on the table  -4 LU to the song there
+   62.064  she opens her book  -15 LU to the song there
+   63.031  spoon  -15 LU to the song there
+   63.629  spoon  -16 LU to the song there
+   65.303  a jacket is straightened  -16 LU to the song there

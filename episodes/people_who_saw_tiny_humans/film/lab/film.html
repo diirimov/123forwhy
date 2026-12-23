@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>window.addEventListener('error',e=>console.error(e.message,e.filename));
+document.write(FILM_SCRIPTS.map(f=>`<script src="src/${f}.js" onerror="console.error('missing ${f}')"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of FILM_INITS)if(typeof window[f]==='function')window[f]();window.TILE=SH.map(s=>[+s.a.toFixed(3),+s.b.toFixed(3)]);})();
+</script></body></html>

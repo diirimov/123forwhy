@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_beats','th_base','th_cast','th_tiny','ki_set'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();if(window.kiInit)kiInit();})();
+const V0=[ // cam, o
+ [{x:4,y:118,z:60,f:1250,hy:860},{}],[{x:0,y:120,z:330,f:1150,hy:900},{}],[{x:0,y:210,z:250,f:1250,hy:420},{}],[{x:4,y:118,z:60,f:1250,hy:860},{blur:.8}],[{x:0,y:120,z:330,f:1150,hy:900},{morning:1}],[{x:4,y:118,z:60,f:1250,hy:860},{morning:1}],[{x:-90,y:135,z:60,f:1500,hy:900},{}],[{x:55,y:132,z:-10,f:1800,hy:900},{}],[{x:60,y:110,z:180,f:1500,hy:900,r:.05},{drawer:1}],
+ [{x:0,y:119,z:150,f:4100,hy:820},{blur:.75,stir:1,book:1,clara:1,lamp:.6}],[{x:0,y:150,z:300,f:1500,hy:760},{chair:{x:20,z:-100,yaw:.5,pitch:1.45},swing:.12}]];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';_litN=0;const [cam,o]=V0[Math.floor(t)%V0.length];
+kiBack(x,cam,t,o);if(o.clara)litLayer(x,c=>thClara(c,cam,{z:-84,pose:PZ({pel:[0,50,0],legs:[{f:[-10,0,34],kp:[0,.3,1]},{f:[10,0,34],kp:[0,.3,1]}],lean:[.1,0],R:{h:[-14,80.5,42],pose:'rest',ang:.35},L:{h:[16,86.5,47],el:[.9,-.5,-.2],pose:'pinch',ang:2.6}}),face:CF.tired,Lt:LT.lamp},t),LIGHT.lamp(t,{}));kiTable(x,cam,t,o);kiLamp(x,cam,t,o);kiLight(x,cam,t,o);if(o.front)kiFront(x,cam,t,o);
+finish(x,t,{grade:o.morning?'morning':'lamp'});};
+</script></body></html>

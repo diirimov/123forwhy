@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_beats','th_base','th_cast','th_tiny','mi_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=tt=>{const ctx=document.getElementById('c').getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';_litN=0;const sc=Math.floor(tt+1e-6),t=(tt-sc)*10;
+ let cam={x:0,y:122,z:170,f:1650,hy:760};
+ if(sc===3){for(let i=0;i<1;i++){ctx.fillStyle='#16302e';ctx.fillRect(0,0,W,H);miCircle(ctx,t,{k:t/10,from:[230,300,92]});}return;}
+ if(sc===2){cam={x:30,y:112,z:120,f:1500,hy:820,r:.03};}
+ miClinic(ctx,cam,t,{shoes:1});
+ if(sc===0||sc===2){litLayer(ctx,c=>{thClara(c,cam,{x:-26,z:-14,yaw:.45,noLegs:1,night:0,mess:.7,Lt:LT.clinic,pose:PZ({pel:[0,56,-6],lean:[.22,0],hyaw:0,R:{h:[-14,80,20],pose:'rest'},L:{h:[14,80,20],pose:'rest'}}),face:CF.exhaust},t);dsFig(c,cam,{id:'doc',x:46,z:-12,yaw:-1.0,noLegs:1,Lt:LT.clinic,pose:PZ({pel:[0,58,0],lean:[.2,0],R:{h:[-14,84,24],pose:'rest'},L:{h:[14,84,24],pose:'rest'}}),face:{smile:.1}},t);},LIGHT.clinic(t,{}));}
+ miClinicTable(ctx,cam,t,{});miSlit(ctx,cam,t,{light:sc===1?0:1});miClinicFront(ctx,cam,t,{});
+ finish(ctx,t,{grade:'clinic',vig:.35});};
+</script></body></html>
