@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c width=1080 height=1920></canvas>
+<script src="../src/core.js"></script><script src="../src/stage.js"></script><script src="../src/k2_base.js"></script><script src="../src/bd5_hands.js"></script><script src="../src/gz_face.js"></script><script src="../src/gz_hair.js"></script><script src="../src/gs_hand3.js"></script><script src="../src/gz_body.js"></script><script src="../src/gz_dining.js"></script>
+<script>window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d'),cam={x:0,y:0,z:1,r:0},Lt={x:.45,rim:'#ffcf98',amb:'#3a2438'};x.fillStyle='#000';x.fillRect(0,0,1080,1920);gdBack(x,cam,t);layer(x,cam,.8,()=>gdLamp(x,t));
+layer(x,cam,1,()=>{gdChair(x,215,760,1);gdChair(x,545,800,1);gdChair(x,860,740,1.05);
+const f=[];f.push(gzPerson(x,'sister',205,935,.62,{e:{smile:.8,open:.4,cheek:.7,lidL:.6,yaw:.4,lookX:.4},L:{w:[-90,250],bend:1,z:'front',hand:{pose:'relax',roll:.3}},R:{w:[90,240],bend:-1,z:'front',hand:{pose:'grip',roll:.5,side:-1}}},Lt,t));
+f.push(gzPerson(x,'mother',865,925,.66,{e:{smile:.6,yaw:-.4,lookX:-.4},L:{w:[-120,260],bend:1,z:'front',hand:{pose:'relax'}},R:{w:[90,270],bend:-1,z:'front',hand:{pose:'rest',side:-1}}},Lt,t));
+f.push(gzPerson(x,'boy',545,965,.62,{e:{smile:.9,open:.6,cheek:.6},L:{w:[-150,215],bend:1,z:'front',hand:{pose:'rest',da:.4}},R:{w:[150,215],bend:-1,z:'front',hand:{pose:'rest',side:-1}}},Lt,t));
+gdCloth(x);gdDishes(x,t);f.forEach(q=>q());});gdLight(x,cam,t);}</script>

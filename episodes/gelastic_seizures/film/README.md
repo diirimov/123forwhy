@@ -1,0 +1,21 @@
+# Gelastic Seizures: film (opening preview, 0-15 s)
+
+Status: **waiting for approval of the 15 s preview. Do not render the rest before that.**
+
+- Page: `film.html`. `window.renderFrame(t)` is deterministic; cuts and acting use `src/gz_beats.js` (from `music/full/BEATMAP.json`).
+- `gz_face.js` face rig, independent brows, lids, gaze, mouth, jaw, cheeks, tears. `gz_hair.js` locks. `gz_body.js` neck, knitwear, one-piece sleeves.
+  `gz_dining.js` the room. `gz_acting.js` performances. `gz_shots.js` cameras. `gz_main.js` title, captions, driver.
+- From Jake Leg film_v3, unmodified: `core.js stage.js k2_base.js bd5_hands.js gs_hand3.js`, `tools/render*.`, fonts.
+
+Rebuild:
+
+    python3 tools/gz_mix.py                                  # assets/PREVIEW_MIX.wav
+    bash tools/render_segments.sh film.html 900 /tmp/seg 12  # about 8 minutes
+    ffmpeg -f concat -safe 0 -i /tmp/seg/list.txt -i assets/PREVIEW_MIX.wav -map 0:v -map 1:a -c:v libx264 -preset slower -crf 17 \
+      -maxrate 16M -bufsize 32M -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -c:a aac -b:a 320k -ar 48000 -movflags +faststart OUT.mp4
+
+Laughter: the boy's is in the soundtrack. The film mix adds one burst on frame 1, the sister (9.43 s) and the mother (11.62 s), all from
+the recordings already in `music/samples`. To use new ones, change the three `add(...)` lines in `tools/gz_mix.py` and the attack times `GA_SIS`, `GA_MUM`.
+
+Lessons: arms resting on a table are drawn twice, behind the torso and clipped in front of the table; a lock of hair needs a pointed root;
+fear against a laugh is sclera above the iris plus raised, knitted inner brows, with the lower lid relaxed.

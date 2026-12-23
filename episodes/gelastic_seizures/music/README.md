@@ -21,3 +21,9 @@ consecutive (interval, rhythm) steps with an earlier channel hook. Open point: V
 
 Rebuild: `pip install numpy scipy numba soundfile pyloudnorm`, clone the CC0 library github.com/sgossner/VCSL, then
 `cd hooks/source && VCSL_DIR=... GS_STEMS=/tmp/stems python3 render_gs.py && GS_STEMS=/tmp/stems python3 qa_gs.py 1`.
+
+## Full soundtrack (Version 1 approved)
+
+`full/GELASTIC_SEIZURES_FULL_SOUNDTRACK.wav`: 60.000 s, 34 bars, 136 BPM, loops. Bars 1-8 are the approved preview. `full/stems/` has the laughter
+and the laugh-free instrumental; `full/LAUGH_INSERTION_POINTS.csv` lists every laugh with its attack times; `full/BEATMAP.json` drives the animation.
+Rebuild: `VCSL_DIR=... GS_STEMS=<scratch> python3 full/source/render_full.py`, then `qa_full.py`.

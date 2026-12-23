@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c width=1620 height=1800></canvas>
+<script src="../src/core.js"></script><script src="../src/stage.js"></script><script src="../src/k2_base.js"></script><script src="../src/bd5_hands.js"></script><script src="../src/gz_face.js"></script><script src="../src/gz_hair.js"></script><script src="../src/gs_hand3.js"></script>
+<script>
+const Q=new URLSearchParams(location.search);
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.fillStyle='#5a4a40';x.fillRect(0,0,1620,1800);const Lt={x:.55,rim:'#ffcf98',amb:'#3a2438'};
+const laughFear={smile:.95,open:.62,upper:.6,cheek:.85,nose:.5,lidU:1.22,lidL:.42,browIn:.95,browPinch:.7,wet:.6,tearL:.7,flush:.4,lookX:.1};
+const set=window.SET||[['boy',{}],['boy',laughFear],['boy',Object.assign({},laughFear,{yaw:.45,lookX:.6})],['mother',{smile:.5}],['mother',{smile:.9,open:.4,upper:.5,cheek:.8,lidL:.6,yaw:-.35}],['mother',{browIn:.8,browPinch:.8,sad:.5,open:.12,lidU:1.1,yaw:.3}],['sister',{smile:.4}],['sister',{smile:1,open:.7,upper:.5,cheek:1,lidL:.9,lidU:.75,yaw:.4}],['sister',{browIn:.6,open:.1,lidU:1.15,yaw:-.4,lookX:-.4}]];
+set.forEach(([w,e],i)=>gzHead(x,w,270+540*(i%3),300+600*Math.floor(i/3),1.05,e,Lt,1));};
+</script>
