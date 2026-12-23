@@ -13,10 +13,10 @@ function drawEndTitle(ctx, t) { const T = ENDT; if (t < T.t0 - 0.02 || t > T.t1 
     ctx.restore(); }
 // ---------------------------------------------------------------- captions, every one on screen at least 2.3 s
 function bmCaptions2() { const red = '#ff5a46';
-    cap(15.10, 17.98, ['Their costumes were covered', 'in flax and pitch.'], ['flax', 'pitch'], { size: 72 }); cap(18.30, 21.55, ['They were', 'chained together.'], ['chained', 'together'], { size: 84 });
+    cap(15.10, 17.98, ['Their costumes were covered', 'in flax and pitch.'], ['flax', 'pitch'], { size: 72 }); cap(18.22, 20.42, ['They were', 'chained together.'], ['chained', 'together'], { size: 84 });
     cap(21.98, 25.10, ['The costumes could catch fire', 'in seconds.'], ['fire', 'seconds'], { size: 72 }); cap(25.52, 28.92, ['Torches were forbidden', 'near them.'], ['forbidden'], { size: 78 });
     cap(29.26, 31.92, ['Then the king’s brother', 'arrived.'], ['brother'], { size: 80 }); cap(32.06, 34.50, ['He wanted to see', 'who the dancers were.'], ['see'], { size: 78 });
-    cap(36.80, 39.18, ['One costume', 'caught fire.'], ['caught', 'fire'], { size: 88, hlCol: red }); cap(39.38, 42.20, ['The flames', 'spread.'], ['spread'], { size: 92, hlCol: red });
+    cap(36.76, 38.62, ['One costume', 'caught fire.'], ['caught', 'fire'], { size: 88, hlCol: red }); cap(38.80, 41.95, ['The flames', 'spread.'], ['spread'], { size: 92, hlCol: red });
     cap(46.02, 48.95, ['One dancer escaped', 'into a tub of water.'], ['escaped', 'water'], { size: 78, hlCol: '#8fd0ff' }); cap(49.22, 52.55, ['A duchess saved the king', 'with her gown.'], ['duchess', 'gown'], { size: 76, y: 1440, hlCol: '#8fd0ff' });
     cap(52.95, 56.20, ['Four dancers died', 'from their burns.'], ['Four'], { size: 82, hlCol: red }); }
 const BM_GRADE2 = t => t < 15 ? BM_GRADE(t) : t < 21.8 ? { grade: 'rgba(120,64,40,0.13)', vig: 0.52, grain: 0.07 } : t < 36.36 ? { grade: 'rgba(120,56,36,0.14)', vig: 0.60, grain: 0.072 } : t < 45.9 ? { grade: 'rgba(130,34,18,0.17)', vig: 0.68, grain: 0.075 } : t < 49.09 ? { grade: 'rgba(40,70,110,0.12)', vig: 0.66, grain: 0.075 } : t < 52.72 ? { grade: 'rgba(40,50,120,0.12)', vig: 0.66, grain: 0.075 } : t < 59.09 ? { grade: 'rgba(60,84,120,0.13)', vig: 0.66, grain: 0.08 } : { grade: 'rgba(120,30,20,0.18)', vig: 0.72, grain: 0.075 };
