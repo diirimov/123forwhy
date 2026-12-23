@@ -1,4 +1,4 @@
-"""python3 render_sp.py [1 2 3 full] [--stems DIR]: writes ../SLEEP_PARALYSIS_V*.wav (48 kHz / 24-bit stereo, 15.000 s) and
+"""python3 render_sp.py [1 2 3 full full_r2] [--stems DIR]: writes ../SLEEP_PARALYSIS_V*.wav (48 kHz / 24-bit stereo, 15.000 s) and
 ../cues/*_BEATS.json. Needs VCSL_DIR and VSCO2_DIR (see ../README.md). Deterministic."""
 import os, sys, json, importlib
 import numpy as np, soundfile as sf, pyloudnorm as pyln
@@ -15,11 +15,11 @@ def tone(x):
 
 
 def render(k, stems=None):
-    mod = importlib.import_module("sp_v2_full" if k == "full" else f"sp_v{k}")
+    mod = importlib.import_module({"full": "sp_v2_full", "full_r2": "sp_v2_full_r2"}.get(k, f"sp_v{k}"))
     s = mod.build()
     m, st = mix(s, mod.MIX, mod.DELAY)
-    out, info = master(m, s.N, TARGET, tone=tone, fade_out=.004 if k == "full" else .12)   # the full track loops: no fade
-    sf.write(f"{OUT}/{s.name}.wav", dither24(out, seed=2 if k == "full" else int(k)), SR, subtype="PCM_24")
+    out, info = master(m, s.N, TARGET, tone=tone, fade_out=.004 if k.startswith("full") else .12)   # the full track loops: no fade
+    sf.write(f"{OUT}/{s.name}.wav", dither24(out, seed=2 if k.startswith("full") else int(k)), SR, subtype="PCM_24")
     info["lufs"] = round(pyln.Meter(SR).integrated_loudness(out), 2)
     meta = dict(title=s.title, file=s.name + ".wav", bpm=s.bpm, key=s.key, swing_16th=s.swing, beat_s=s.beat, bar_s=s.bar,
                 duration_s=s.length, final_hit_s=round(s.final_t, 4), stops=s.stop_marks, sections=s.sections, chords=s.chords,

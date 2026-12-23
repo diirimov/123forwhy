@@ -1,5 +1,25 @@
 # SLEEP PARALYSIS: storyboard, 0-60 s
 
+> **As built (full film V2), 11.9-60 s.** 0-11.9 s and the science are as in V1.
+>
+> | Time | Picture | Caption |
+> |---|---|---|
+> | 11.90-13.22 | His eyes leave the hands, search, and stop | |
+> | 13.22-15.87 | His view of the far corner. A tall figure has been standing there from the first frame; our eyes adapt to it | YOU FEEL SOMEONE WATCHING YOU. |
+> | 15.87-17.63 | He blinks: it is nearer | same |
+> | 17.63-19.40 | He blinks: gone. His gaze searches; the door closes by itself | |
+> | 19.40-21.16 | Something takes the light from her side of his face | |
+> | 21.16-24.69 | She sleeps; a profile leans in over her; last, one eye looks at us | SOME PEOPLE SEE FIGURES. |
+> | 24.69-26.90 | His hand will not go; its shadow crosses the sheet | same |
+> | 26.90-29.10 | His eye; in the pupil a silhouette comes closer | OTHERS HEAR VOICES. |
+> | 29.10-30.87 | Lips at his ear on the whisper (29.23), then one eye | same |
+> | 30.87-32.19 | Mattress and quilt sink under nothing | SOME FEEL A CRUSHING WEIGHT ON THEIR CHEST. |
+> | 32.19-34.84 | His chest pressed in, tears, cords in the neck | same |
+> | 34.84-37.05 | Looking up: a head rises until the moonlight is gone | |
+> | 37.05-38.81 | On the downbeat, its face; the stare holds, a closed mouth slowly widens | |
+> | 51.60-52.48 | The same figure dissolves into the chair and clothes | IT CAN LAST SECONDS OR MINUTES. |
+> | 57.56-59.77 | He sleeps; his shadow stays up and turns its head; its dark fills the frame and opens as frame 0 | |
+
 > **As built (full film V1).** The older plan is kept below for reference.
 >
 > | Time | Shot | Caption |

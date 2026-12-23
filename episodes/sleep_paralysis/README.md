@@ -1,8 +1,9 @@
 # SLEEP PARALYSIS (V2, THE SHADOW)
 
-**Status (2026-12-23): full 60 s film V1 rendered. The opening was approved before it.**
+**Status (2026-12-23): full 60 s film V2 (director's revision) rendered. V1 is kept for comparison.**
 
-- `SLEEP_PARALYSIS_FULL_V1_1080P60.mp4`: the full film
+- `SLEEP_PARALYSIS_FULL_V2_1080P60.mp4`: the current film
+- `SLEEP_PARALYSIS_FULL_V1_1080P60.mp4`: the first full film, before the revision
 - `SLEEP_PARALYSIS_OPENING_PREVIEW_15S_1080P60.mp4`: the first (V1) preview
 - `music/SLEEP_PARALYSIS_V2_FULL_60S.wav`: the full 60.000 s track (stage 1 hooks and sources: `music/README.md`)
 - `comparison/`: preview frames beside approved episodes
@@ -37,6 +38,12 @@ Preview audio = the first 15.000 s of the full track, dipped only while the narr
 - Voice: `film/tools/sp_voice_v2.py 1.24 .335` (Kokoro bm_george), 0.13-2.05 s.
 - Breath samples: Coswara (CC BY 4.0), credit required when published.
 - Render: `tools/render_segments.sh film_v2.html 900 OUT 12`, then `python3 tools/mix_v2.py mix.wav 0`, then mux as for V1.
+
+## Full film V2 (director's revision)
+- Page `film/film_full2.html`: `sp4_figure.js` (the presence as one silhouette), `sp4_dread.js` (11.9-38.8 s), `sp4_release.js` (as V1, plus the new corner figure and last shadow). `film_full.html` still builds V1.
+- Only segments 9-31, 41, 46 and 47 of 48 differ from V1; the rest reuse the V1 frames.
+- Music: `music/SLEEP_PARALYSIS_V2_FULL_60S_R2.wav`, from `music/source/sp_v2_full_r2.py` (`render_sp.py full_r2`). Same score with 4 of 10 spoken whispers and 16 of 53 breathed "huh"s removed, all after 11.9 s. The approved file is unchanged.
+- Mix: `film/tools/mix_full_v2.py OUT.wav 0`. Room sounds only, 14 dB or more below the music.
 
 ## Full film V1
 
