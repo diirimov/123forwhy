@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="bm_hall,bm_chamber"></script><script>
+window.ready=(async()=>{await bmFonts();initPost();cbInit();})();
+const CAMS={wide:{x:0,y:150,z:330,f:1150,hy:900},mirror:{x:52,y:146,z:120,f:1450,hy:880},tub:{x:-110,y:120,z:170,f:1300,hy:820},push:{x:-20,y:150,z:240,f:1150,hy:860,r:0.012}};
+window.HP_={cam:CAMS.wide,o:{},post:1};
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');const a=performance.now(),cam=HP_.cams?CAMS[HP_.cams[Math.round(t)]]:HP_.cam;chamber(c,cam,t,HP_.os?HP_.os[Math.round(t)]:HP_.o);if(HP_.after)HP_.after(c,cam,t);c.getImageData(0,0,1,1);if(HP_.log)console.log('chamber ms',(performance.now()-a).toFixed(0));if(HP_.post)post(c,t,{grade:'rgba(70,40,50,0.18)',vig:0.6,grain:0.075});};
+</script>

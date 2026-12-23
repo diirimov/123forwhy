@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="bm_beats,bm_cast,bm_fire,bm_dance,bm_body"></script><script>
+window.ready=(async()=>{await bmFonts();initPost();})();
+window.BP={cam:{x:0,y:110,z:560,f:2300,hy:900},L:()=>[{id:'perrin',co:'perrin',pf:dnPerrinCourtFn(),e:{smile:.7,open:.3},fix:[0,0,.2]}]};
+const fixPf=(pf,[x,z,yaw])=>t=>{const p=pf(t);return Object.assign({},p,{x:x??p.x,z:z??p.z,yaw:yaw??p.yaw});};
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.fillStyle=lg(c,0,0,0,H,[[0,'#6a4a38'],[1,'#2a1a1c']]);c.fillRect(0,0,W,H);const t0=performance.now();for(const F of BP.L()){if(F.fix)F.pf=fixPf(F.pf,F.fix);bmFig(c,BP.cam,F,t);}console.log('fig ms',Math.round(performance.now()-t0));post(c,t,{grade:'rgba(120,60,30,0.12)',vig:.4,grain:.06});};
+</script>

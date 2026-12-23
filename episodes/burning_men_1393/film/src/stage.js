@@ -53,8 +53,8 @@ function drawCaption(ctx, t, c) {
     let size2 = size; ctx.font = `${c.weight || 800} ${size2}px ${c.font || 'Inter'}`; const maxW = Math.max(...c.lines.map(l => ctx.measureText(l).width)); if (maxW > W - 230) { size2 = size * (W - 230) / maxW; ctx.font = `${c.weight || 800} ${size2}px ${c.font || 'Inter'}`; }
     const sc = 1 + 0.035 * (1 - inA);
     ctx.translate(W / 2, y0 + lh * (c.lines.length - 1) / 2); ctx.scale(sc, sc); ctx.translate(-W / 2, -(y0 + lh * (c.lines.length - 1) / 2));
-    const bh = lh * c.lines.length + 80, by = y0 - lh / 2 - 40, g = ctx.createLinearGradient(0, by, 0, by + bh);
-    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.25, `rgba(0,0,0,${0.55 * a})`); g.addColorStop(0.75, `rgba(0,0,0,${0.55 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    const bh = lh * c.lines.length + 190, by = y0 - lh / 2 - 95, g = ctx.createLinearGradient(0, by, 0, by + bh), sm = u => u * u * (3 - 2 * u);
+    for (let i = 0; i <= 16; i++) { const q = i / 16, e = sm(Math.min(1, Math.min(q, 1 - q) / 0.42)); g.addColorStop(q, `rgba(10,4,6,${(c.band ?? 0.5) * a * e})`); }
     ctx.fillStyle = g; ctx.fillRect(0, by, W, bh);
     c.lines.forEach((ln, li) => {
         const words = ln.split(' '), sp = ctx.measureText(' ').width, ws = words.map(w => ctx.measureText(w).width), tot = ws.reduce((x, y) => x + y, 0) + sp * (words.length - 1);

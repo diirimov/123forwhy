@@ -1,4 +1,9 @@
 <!doctype html><meta charset=utf-8><script src=_page.js data-mods="bm_hall"></script><script>
-window.ready=(async()=>{await bmFonts();initPost();hlInit();})();window.HP_={cam:{x:20,y:165,z:560,f:1150,hy:800},o:{},post:1};
-window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');if(HP_.fn){HP_.fn(c,t);return;}const a=performance.now();hall(c,HP_.cam,t,HP_.o);c.getImageData(0,0,1,1);window.MS_=performance.now()-a;if(HP_.log)console.log('hall ms',MS_.toFixed(0));if(HP_.post)post(c,t,{grade:'rgba(70,40,50,0.18)',vig:0.6,grain:0.075});};
+window.ready=(async()=>{await bmFonts();initPost();hlInit();})();
+const CAMS={wide:{x:20,y:165,z:560,f:1150,hy:800},track:{x:-60,y:190,z:420,f:1150,hy:800},med:{x:0,y:125,z:330,f:1500,hy:900},doors:{x:0,y:120,z:-900,f:1100,hy:1050},side:{x:160,y:150,z:-100,f:900,hy:900,r:0.02}};
+// stand-ins for people, only to test the layers: ?p=1
+const dummy=(layer,ctx,cam,t)=>{const pr=camPr(cam),D=(p,h0,h1,c)=>{const a=pr(p[0],p[1]+h0,p[2]),b=pr(p[0],p[1]+h1,p[2]),s=a[2];if(a[3]<60)return;smoothPath(ctx,[[a[0]-24*s,a[1]],[a[0]-20*s,b[1]+34*s],[a[0]-9*s,b[1]+26*s],[a[0]-10*s,b[1]+4*s],[a[0],b[1]],[a[0]+10*s,b[1]+4*s],[a[0]+9*s,b[1]+26*s],[a[0]+20*s,b[1]+34*s],[a[0]+24*s,a[1]]],true,.4);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.stroke();};
+ if(layer==='gallery')HL.gallery.forEach((g,i)=>D(g.p,0,170,['#3a4a7a','#7a2a3a'][i%2]));if(layer==='seats')[...HL.seats].sort((a,b)=>a.p[2]-b.p[2]).forEach((g,i)=>D(g.p,30,128,['#5a2a44','#2a4a5a','#7a5a2a'][i%3]));if(layer==='floor')[...HL.stand].sort((a,b)=>a.p[2]-b.p[2]).forEach((g,i)=>D(g.p,0,172,['#6a2a34','#2a3a6a','#5a5a3a'][i%3]));};
+window.HP_={cam:CAMS.wide,o:{},post:1};
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');if(HP_.fn){HP_.fn(c,t);return;}const a=performance.now(),cam=HP_.cams?CAMS[HP_.cams[Math.round(t)]]:HP_.cam;hall(c,cam,t,HP_.os?HP_.os[Math.round(t)]:HP_.o);if(HP_.after)HP_.after(c,cam,t);c.getImageData(0,0,1,1);window.MS_=performance.now()-a;if(HP_.log)console.log('hall ms',MS_.toFixed(0));if(HP_.post)post(c,t,{grade:'rgba(70,40,50,0.18)',vig:0.6,grain:0.075});};
 </script>
