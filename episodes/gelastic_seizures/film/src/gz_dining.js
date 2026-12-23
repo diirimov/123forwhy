@@ -83,8 +83,8 @@ function gdCloth(ctx, o = {}) {
 const gdFar = (ctx, t) => { for (const [u, l, d] of [[-0.325, 0.55, 0], [0.335, 0.7, 0.4]]) { const [x, y, k] = gdT(u, 0.045); gdGlass(ctx, x, y, 0.84 * k, t + d, '#e08a2a', l); } };   // the glasses beyond the hands
 function gdDishes(ctx, t, o = {}) {
     const at = (u, v, f) => { const [x, y, k] = gdT(u, v); f(x, y, k); };
-    at(-0.62, 0.2, (x, y, k) => { gdPlate(ctx, x, y, 0.92 * k); gdPasta(ctx, x, y, 0.92 * k, 5, 0.86); gdFork(ctx, x + 134 * k, y - 4, 0.1, 0.9 * k, true); });
-    at(0.66, 0.2, (x, y, k) => { gdPlate(ctx, x, y, 0.95 * k); gdPasta(ctx, x, y, 0.95 * k, 9, 0.95); });
+    at(-0.655, 0.2, (x, y, k) => { gdPlate(ctx, x, y, 0.92 * k); gdPasta(ctx, x, y, 0.92 * k, 5, 0.86); gdFork(ctx, x + 131 * k, y + 2, 0.06, 0.9 * k, true); });
+    at(0.69, 0.2, (x, y, k) => { gdPlate(ctx, x, y, 0.95 * k); gdPasta(ctx, x, y, 0.95 * k, 9, 0.95); });
     at(0.02, 0.2, (x, y, k) => { gdPlate(ctx, x, y, 0.95 * k, '#b8503c'); gdPasta(ctx, x, y, 0.95 * k, 3, 0.9); gdFork(ctx, x + 70 * k, y + 14, -0.95, 0.95 * k); });
     at(0.985, 0.17, (x, y, k) => gdGlass(ctx, x, y, 0.95 * k, t + 0.2, null, 0.62));
     at(-0.74, 0.55, (x, y, k) => gdSalad(ctx, x, y, 1.0 * k)); at(0.03, 0.52, (x, y, k) => { gdPot(ctx, x, y, 0.98 * k); }); at(0.8, 0.56, (x, y, k) => gdBread(ctx, x, y, 1.0 * k)); at(-0.33, 0.7, (x, y, k) => { gdFork(ctx, x, y, 0.9, k * 1.1); }); at(0.44, 0.74, (x, y, k) => gdGlass(ctx, x, y, k, t + 0.9, null, 0.5));
