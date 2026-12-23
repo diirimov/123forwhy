@@ -1,5 +1,16 @@
 # SLEEP PARALYSIS: storyboard, 0-60 s
 
+> **As built (full film V3), what changed from V2.** Everything else is V2.
+>
+> | Time | Picture | Caption |
+> |---|---|---|
+> | 30.87-32.19 | Two knees and a hand come down under the quilt, one after another: pits, pinched rays, cloth drawn tight between them | SOME FEEL A CRUSHING WEIGHT ON THEIR CHEST. |
+> | 37.05-38.81 | Its face: the head tilts slowly, the eyes travel over him and stop, the closed mouth lengthens | |
+> | 38.81-41.03 | From his eye back to his head on the pillow; the crown opens on the brain: folds, vessels, layered bone and scalp | DURING REM SLEEP, YOUR MUSCLES RELAX. |
+> | 41.03-43.68 | Same take, down over his body in bed: the signal runs down the cord, muscle groups go dark; lungs and diaphragm stay warm, eyes move, hands do not | same |
+> | 43.68-46.09 | One motor neuron: the order to move arrives (amber), inhibitory terminals (cyan) put it out, the axon stays dark | SOMETIMES, YOUR MIND WAKES UP FIRST. |
+> | 46.09-46.76 | Back to his head: the cortex lights up; the push-in lands on his eyes | same |
+
 > **As built (full film V2), 11.9-60 s.** 0-11.9 s and the science are as in V1.
 >
 > | Time | Picture | Caption |

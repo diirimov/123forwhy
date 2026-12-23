@@ -1,8 +1,9 @@
 # SLEEP PARALYSIS (V2, THE SHADOW)
 
-**Status (2026-12-23): full 60 s film V2 (director's revision) rendered. V1 is kept for comparison.**
+**Status (2026-12-23): full 60 s film V3 (new medical sequence) rendered. V1 and V2 are kept for comparison.**
 
-- `SLEEP_PARALYSIS_FULL_V2_1080P60.mp4`: the current film
+- `SLEEP_PARALYSIS_FULL_V3_1080P60.mp4`: the current film
+- `SLEEP_PARALYSIS_FULL_V2_1080P60.mp4`: the director's revision before it
 - `SLEEP_PARALYSIS_FULL_V1_1080P60.mp4`: the first full film, before the revision
 - `SLEEP_PARALYSIS_OPENING_PREVIEW_15S_1080P60.mp4`: the first (V1) preview
 - `music/SLEEP_PARALYSIS_V2_FULL_60S.wav`: the full 60.000 s track (stage 1 hooks and sources: `music/README.md`)
@@ -38,6 +39,11 @@ Preview audio = the first 15.000 s of the full track, dipped only while the narr
 - Voice: `film/tools/sp_voice_v2.py 1.24 .335` (Kokoro bm_george), 0.13-2.05 s.
 - Breath samples: Coswara (CC BY 4.0), credit required when published.
 - Render: `tools/render_segments.sh film_v2.html 900 OUT 12`, then `python3 tools/mix_v2.py mix.wav 0`, then mux as for V1.
+
+## Full film V3 (medical sequence)
+- Page `film/film_full3.html`. New: `sp5_science.js` (38.81-47.64 s; replaces `sp3_brain.js` and `sp3_science.js`) and `sp5_dread.js` (a copy of `sp4_dread.js` with two shots changed: mattress 30.87-32.19 s, its face 37.05-38.81 s). `film_full2.html` still builds V2.
+- `film/med/`: the anatomy is sculpted by code (numpy + numba): height maps lit from his window. `python3 brain.py`, `python3 body.py`, `python3 neuron.py m`, `python3 neuron.py t` write the plates to `med/out/` (about 1 min; `LAB=<dir>` also writes PNGs). No outside images or models.
+- Only segments 24, 25 and 29-38 of 48 were rendered again; the rest reuse the V2 frames. Captions, timing and the audio mix are those of V2.
 
 ## Full film V2 (director's revision)
 - Page `film/film_full2.html`: `sp4_figure.js` (the presence as one silhouette), `sp4_dread.js` (11.9-38.8 s), `sp4_release.js` (as V1, plus the new corner figure and last shadow). `film_full.html` still builds V1.
