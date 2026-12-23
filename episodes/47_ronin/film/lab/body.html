@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#222"><canvas id="c" width="2160" height="1500"></canvas><script>
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','rn_fonts','rn_base','rn_head','rn_body'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await rnFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#46506c';x.fillRect(0,0,2160,1500);
+const ids=['oishi','horibe','chikara','yahei','akabane','sugino'];
+ids.forEach((id,i)=>{x.save();x.translate(-540+180+i*360,-960+430);const cam={x:0,y:100,z:900,f:3600,hy:960};figure(x,cam,{id,x:0,z:0,yaw:[0,0,-.5,.5,0,.9][i],out:['oishi','ronin','ronin2','ronin3','ronin','ronin2'][i],wind:1,snow:1,pose:marchPose(t*2.3+[0,.25,.5,.75,1,1.4][i])},t);x.restore();});
+const S=['asano','kira','kajikawa','off1','off2','asano'];S.forEach((id,i)=>{x.save();x.translate(-540+180+i*360,-960+1130);const cam={x:0,y:100,z:900,f:3600,hy:960},p=P0();p.arms[0].h=[-5,92,22];p.arms[1].h=[6,90,23];if(i==1)p.arms[0].h=[-34,110,16];if(i==5)p.arms[0].h=[-14,26,24],p.arms[1].h=[14,26,24],p.kneel=1,p.pel=[0,26,0];figure(x,cam,{id,x:0,z:0,yaw:[.5,-.5,0,.3,-.2,Math.PI][i],out:i==5?'white':id,pose:p},t);x.restore();});}
+</script></body></html>

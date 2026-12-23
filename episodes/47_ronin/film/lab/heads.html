@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#222"><canvas id="c" width="2100" height="1500"></canvas>
+<script src="src/core.js"></script><script src="src/stage.js"></script><script src="src/k2_base.js"></script><script src="src/bd5_hands.js"></script><script src="src/gz_face.js"></script><script src="src/gs_hand3.js"></script><script>
+document.write(['gz_lock','rn_fonts','rn_base','rn_head'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.fillStyle='#3a4258';x.fillRect(0,0,2100,1500);const E={oishi:{browIn:-.45,browPinch:.7,lidU:.8,lidL:.35,press:.5,smile:-.15},asano:{browIn:-.2,browPinch:.3},kira:{browIn:.1,browOut:.4,smile:.18,skew:.5,lidU:.8},kajikawa:{browIn:-.2}};
+Object.keys(RN).forEach((k,i)=>{const c=i%7,r=Math.floor(i/7);rnHead(x,k,160+c*297,250+r*490,.72,Object.assign({browIn:-.25,browPinch:.4,press:.3,lidU:.9,yaw:[0,-.35,.3,0,.2,-.2,.4][c],wind:1},E[k]),{x:.55,rim:'#ffb060',rimK:.8,amb:'#202a50',sh:1},t);x.fillStyle='#fff';x.font='22px sans-serif';x.fillText(k,110+c*297,480+r*490)})}
+</script></body></html>

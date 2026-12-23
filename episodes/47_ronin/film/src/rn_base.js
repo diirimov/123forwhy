@@ -1,0 +1,27 @@
+// THE 47 RONIN · base: the music's clock, ink-and-gradient helpers, image-space figure lighting, wind.
+'use strict';
+const RB = 60 / 138, rb = n => n * RB;                              // beat n in seconds
+async function rnFonts() { const L = [['Cinzel', 'Cinzel-VF.ttf', {}], ['Inter', 'Inter-VF.ttf', {}]]; for (const f in RN_FONTS) L.push(['Yuji', f, { unicodeRange: RN_FONTS[f] }]); await Promise.all(L.map(async ([n, u, o]) => { const f = new FontFace(n, `url(assets/fonts/${u})`, Object.assign(n === 'Yuji' ? {} : { weight: '100 900' }, o)); await f.load(); document.fonts.add(f); })); }
+const INK = '#160d10';
+function ink(ctx, w = 2.4, c = INK, a = 0.9) { ctx.strokeStyle = col(c, a); ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+function poly(ctx, P) { ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); }
+function line(ctx, P, w, c) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; if (P.length > 2) smoothPath(ctx, P, false, 0.5); else { ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]); ctx.lineTo(P[1][0], P[1][1]); } ctx.stroke(); }
+const v2 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+// the wind blows from the left of the street; gusts are shared by snow, cloth, lanterns and breath
+const wind = (t, ph = 0) => 0.62 + 0.3 * Math.sin(t * 1.7 + ph) + 0.22 * Math.sin(t * 3.1 + 1.3 + ph * 1.7) + 0.1 * Math.sin(t * 7.3 + ph * 2.3);
+// Light a finished drawing in image space: draw(x) paints figures on a transparent layer; then moonlight and fire are laid on it
+// L: { mul: multiply colour, mulA, grads: [[x,y,r,colour,a,mode]], rims: [[dx,dy,colour,a]] }
+let _litN = 0;
+function litLayer(ctx, draw, L) {
+    const id = _litN++, A = pooled('litA' + id, W, H), a = A.getContext('2d'); a.save(); draw(a); a.restore(); a.setTransform(1, 0, 0, 1, 0, 0); a.filter = 'none'; a.globalAlpha = 1;
+    const rims = (L.rims || []).map(([dx, dy, c, al, bl], i) => { const B = pooled('litB' + i, W, H), b = B.getContext('2d'); b.drawImage(A, 0, 0); b.globalCompositeOperation = 'destination-out'; if (bl) b.filter = `blur(${bl}px)`; b.drawImage(A, dx, dy); b.filter = 'none'; b.globalCompositeOperation = 'source-in'; b.fillStyle = c; b.fillRect(0, 0, W, H); const mx = Math.abs(dx) + 2 * (bl || 0) + 1, my = Math.abs(dy) + 2 * (bl || 0) + 1; if (dx > 0) b.clearRect(0, 0, mx, H); else if (dx < 0) b.clearRect(W - mx, 0, mx, H); if (dy > 0) b.clearRect(0, 0, W, my); else if (dy < 0) b.clearRect(0, H - my, W, my); return [B, al]; });
+    a.globalCompositeOperation = 'source-atop';
+    if (L.mul) { const M = pooled('litM', W, H), m = M.getContext('2d'); m.fillStyle = L.mul; m.fillRect(0, 0, W, H); for (const [x, y, r, c, al] of L.warm || []) { m.globalAlpha = al; m.drawImage(glowSprite(c, 256, 1.6), x - r, y - r, r * 2, r * 2); } m.globalAlpha = 1; const C = pooled('litC', W, H), cc = C.getContext('2d'); cc.drawImage(A, 0, 0); cc.globalCompositeOperation = 'multiply'; cc.drawImage(M, 0, 0); cc.globalCompositeOperation = 'destination-in'; cc.drawImage(A, 0, 0); a.globalCompositeOperation = 'copy'; a.drawImage(C, 0, 0); a.globalCompositeOperation = 'source-atop'; }
+    if (L.fog) { a.globalAlpha = L.fog[1]; a.fillStyle = L.fog[0]; a.fillRect(0, 0, W, H); a.globalAlpha = 1; } if (L.ground) { const [y0, y1, c] = L.ground; a.fillStyle = lg(a, 0, y0, 0, y1, [[0, col(c, 0)], [1, col(c, 0.55)]]); a.fillRect(0, 0, W, H); }
+    a.globalCompositeOperation = 'lighter'; for (const [B, al] of rims) { a.globalAlpha = al; a.drawImage(B, 0, 0); } a.globalAlpha = 1; a.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); if (L.blur) ctx.filter = `blur(${L.blur}px)`; ctx.globalAlpha = L.a ?? 1; ctx.drawImage(A, 0, 0); ctx.restore();
+}
+// a puff of breath: born at (x,y), drifts with the wind and dissolves. u: 0..1
+function breath(ctx, x, y, s, u, seed = 1, dir = 1, a = 0.5, up = 1) { if (u <= 0 || u >= 1) return; const sp = fogSprite(), r = rngFrom(seed * 91), al = a * Math.sin(Math.PI * Math.pow(u, 0.55)) ** 1.3; ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 7; i++) { const v = i / 6, w = s * (0.5 + 2.6 * u) * (0.6 + 0.6 * r()), px = x + dir * s * (0.05 + 1.3 * easeOut(u, 2) * (0.25 + v)) + (r() - 0.5) * s * u, py = y - s * 0.9 * u * u * up + (r() - 0.35) * s * 0.9 * u; ctx.globalAlpha = al * (0.4 + 0.5 * r()); ctx.save(); ctx.translate(px, py); ctx.rotate(r() * 6 + u * (r() - 0.5) * 2); ctx.drawImage(sp, -w / 2, -w / 2, w, w); ctx.restore(); } ctx.restore(); }
+// falling snow in screen space. layers near to far; cam drift dx, dy moves it with the lens
+function snow(ctx, t, o = {}) { const n = o.n ?? 110, r = rngFrom(o.seed ?? 7), k = o.k ?? 1; ctx.save(); for (let i = 0; i < n; i++) { const d = r(), sz = k * lerp(1.4, 6.4, d ** 3), vy = lerp(90, 330, d) * (o.v ?? 1), x0 = r() * 1400, y0 = r() * 2200, ph = r() * 9, sw = lerp(10, 34, d); const x = ((x0 + t * lerp(40, 150, d) * (o.wx ?? 1) + Math.sin(t * (0.9 + r()) + ph) * sw + (o.dx || 0) * d) % 1400 + 1400) % 1400 - 160, y = ((y0 + t * vy + (o.dy || 0) * d) % 2200 + 2200) % 2200 - 140; const a = lerp(0.35, 0.95, d) * (o.a ?? 1); if (sz > 3.4) { ctx.globalAlpha = a * 0.8; ctx.drawImage(glowSprite('#e8f0ff', 64, 1.1), x - sz * 1.7, y - sz * 1.9, sz * 3.4, sz * 3.8); } else { ctx.globalAlpha = a; ctx.fillStyle = '#e6eeff'; ellipse(ctx, x, y, sz, sz * 1.15); ctx.fill(); } } ctx.restore(); }
