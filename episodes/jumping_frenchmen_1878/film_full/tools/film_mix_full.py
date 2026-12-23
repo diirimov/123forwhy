@@ -68,7 +68,7 @@ put(54.265, F._w("plank", 0, -9, .3), -14.5, .5, "a door"); put(54.268, F._w("ca
 for t, k in ((54.98, "puff2"), (55.30, "min1"), (55.62, "puff4"), (56.02, "min2"), (56.62, "puff6")): put(t, breath(k, .24), -26, 0, "his breath")
 put(57.353, F._w("mid", 1, -6, .08), -23, 0, "his hands on the haft"); put(57.62, F._w("light", 6, -6, .1), -28, .1, "the bit leaves the block"); put(58.05, whoosh(.6, 200, 1500), -29, 0, "the axe goes up")
 for i, t in enumerate((58.62, 58.87, 59.10)): put(t, snow(70 + i), -26, -.55 + .05 * i, "somebody steps up behind him")
-put(58.90, breath("min2", .3), -28, 0, "he holds his breath"); put(59.70, whoosh(.34, 500, 6000), -17, .1, "the axe comes down")
+put(58.90, breath("min2", .3), -28, 0, "he holds his breath"); put(59.64, whoosh(.36, 450, 6000), -15.5, .15, "the axe comes down")
 # ---------------------------------------------------------------- mix: the opening's own chain
 SRm = f"{HF}/../music/full"; NAME = "JUMPING_FRENCHMEN_V2_FULL_SOUNDTRACK"; m, _ = sf.read(f"{SRm}/{NAME}.wav"); v, _ = sf.read(f"{SRm}/{NAME.replace('SOUNDTRACK', 'VOICES')}.wav"); m, v = m[:N], v[:N]; nar, _ = sf.read(f"{OLD}/assets/voice/narration.wav"); I = json.load(open(f"{OLD}/assets/voice/narration.json"))
 g = np.zeros(N); s0, s1 = int((I["start"] - .02) * SR), int(I["end"] * SR); at, rl = int(.10 * SR), int(.13 * SR); g[s0:s1] = 1; g[s0 - at:s0] = .5 - .5 * np.cos(np.linspace(0, np.pi, at)); g[s1:s1 + rl] = .5 + .5 * np.cos(np.linspace(0, np.pi, rl)); DUCK = 6.0

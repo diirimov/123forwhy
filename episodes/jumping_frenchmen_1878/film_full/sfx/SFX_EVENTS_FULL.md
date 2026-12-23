@@ -299,4 +299,4 @@
 | 58.870 | somebody steps up behind him | -26.0 | -0.50 |
 | 58.900 | he holds his breath | -28.0 | +0.00 |
 | 59.100 | somebody steps up behind him | -26.0 | -0.45 |
-| 59.700 | the axe comes down | -17.0 | +0.10 |
+| 59.640 | the axe comes down | -15.5 | +0.15 |
