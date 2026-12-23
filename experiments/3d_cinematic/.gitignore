@@ -1,0 +1,7 @@
+*.exr
+__pycache__/
+*.blend
+*.onnx
+*.bin
+frames/
+pompeii_79ad/audio/stem_*.wav
