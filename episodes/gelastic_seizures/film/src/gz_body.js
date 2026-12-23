@@ -43,7 +43,14 @@ function gzSleeve2(ctx, O, G, Lt, t, o = {}) {
     if (!o.fore) gzSleeve(ctx, Object.assign({}, O, { arm: [w0, lerp(w0, r, 0.6), r] }), { S, E: md(S, E), W: E, a: 0 }, Lt, t, { seed: o.seed, noCuff: 1 });
     gzSleeve(ctx, Object.assign({}, O, { arm: [r, lerp(r, w2, 0.45), w2] }), { S: E, E: md(E, W), W, a: G.a }, Lt, t, { seed: (o.seed || 0) + 2, cap: 1 });
 }
-function gzHand(ctx, who, G, h, Lt) { const P = GZ_CAST[who], O = GZ_OUTFIT[who], a = h.aim ? Math.atan2(h.aim[1] - G.W[1], h.aim[0] - G.W[0]) : G.a + (h.da || 0); gsHand3(ctx, G.W[0] + Math.cos(G.a) * 7, G.W[1] + Math.sin(G.a) * 7, O.hand * (h.k || 1), Object.assign({ skin: P.skin, ang: a, lx: Lt.x ?? 0.5, ink: cm(P.skin.dark, '#200a08', 0.45), lw: 2.4 }, h)); }
+function gzHand(ctx, who, G, h, Lt) {
+    const P = GZ_CAST[who], O = GZ_OUTFIT[who], a = h.abs ?? (h.aim ? Math.atan2(h.aim[1] - G.W[1], h.aim[0] - G.W[0]) : G.a + (h.da || 0)), sz = O.hand * (h.k || 1), X = G.W[0] + Math.cos(G.a) * 7, Y = G.W[1] + Math.sin(G.a) * 7, o = Object.assign({ skin: P.skin, ang: a, lx: Lt.x ?? 0.5, ink: cm(P.skin.dark, '#200a08', 0.45), lw: 2.4 }, h);
+    if (!h.held) { gsHand3(ctx, X, Y, sz, o); return; }
+    // a held tool lies on the fingers and under the thumb
+    gsHand3(ctx, X, Y, sz, Object.assign({}, o, { only: f => f !== 4 })); ctx.save(); h.held(ctx, X, Y, a, sz); ctx.restore(); gsHand3(ctx, X, Y, sz, Object.assign({}, o, { only: f => f === 4 }));
+}
+// the fork hold: index along the handle, thumb below it. Where the tines are, seen from the wrist, for a hand at angle a (local units)
+const GZ_FORKP = { c: [[0.42, 0.62], [0.62, 0.85], [0.95, 1.1], [1.05, 1.2]], sp: 0.02, th: [0.42, 0.85, 0.1, 0.25] }, gzForkTip = (a, sz, l = 108) => [Math.cos(a - 0.385) * 0.82 * sz + Math.cos(a - 0.71) * l, Math.sin(a - 0.385) * 0.82 * sz + Math.sin(a - 0.71) * l];
 // ---------------------------------------------------------------- neck and torso
 function gzTorso(ctx, who, p, Lt, t) {
     const P = GZ_CAST[who], O = GZ_OUTFIT[who], S = P.skin, lx = Lt.x ?? 0.5, br = p.breath || 0, up = p.shrug || 0, tw = (p.turn || 0) * 46, w = O.sw, h = p.h || 620, sL = O.drop - up * 26 - br * 5 - (p.shL || 0) * 20, sR = O.drop - up * 26 - br * 5 - (p.shR || 0) * 20, nk = P.neck, nh = p.head || [0, 0];
