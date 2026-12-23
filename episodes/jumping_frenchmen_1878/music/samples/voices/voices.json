@@ -1,0 +1,302 @@
+{
+ "jump_00.wav": {
+  "src": "jump/common_voice_en_18728026.opus",
+  "f0_read": 142.2,
+  "up_semitones": 7.9,
+  "vtl_cm": 17.2,
+  "tilt": -6.0,
+  "hnr": 0.744,
+  "anchor": 0.1006,
+  "len": 0.536
+ },
+ "jump_01.wav": {
+  "src": "jump/common_voice_en_17953705.opus",
+  "f0_read": 142.9,
+  "up_semitones": 7.4,
+  "vtl_cm": 17.6,
+  "tilt": -5.1,
+  "hnr": 0.736,
+  "anchor": 0.085,
+  "len": 0.377
+ },
+ "jump_02.wav": {
+  "src": "jump/common_voice_en_90511.opus",
+  "f0_read": 164.9,
+  "up_semitones": 2.8,
+  "vtl_cm": 24.2,
+  "tilt": -6.0,
+  "hnr": 0.802,
+  "anchor": 0.0279,
+  "len": 0.335
+ },
+ "jump_03.wav": {
+  "src": "jump/common_voice_en_635356.opus",
+  "f0_read": 144.1,
+  "up_semitones": 8.5,
+  "vtl_cm": 17.4,
+  "tilt": -4.5,
+  "hnr": 0.724,
+  "anchor": 0.0746,
+  "len": 0.289
+ },
+ "jump_04.wav": {
+  "src": "jump/common_voice_en_104571.opus",
+  "f0_read": 149.5,
+  "up_semitones": 6.2,
+  "vtl_cm": 17.2,
+  "tilt": -5.2,
+  "hnr": 0.764,
+  "anchor": 0.0319,
+  "len": 0.297
+ },
+ "jump_05.wav": {
+  "src": "jump/common_voice_en_510960.opus",
+  "f0_read": 163.3,
+  "up_semitones": 6.7,
+  "vtl_cm": 18.4,
+  "tilt": -7.8,
+  "hnr": 0.814,
+  "anchor": 0.0921,
+  "len": 0.387
+ },
+ "jump_06.wav": {
+  "src": "jump/common_voice_en_37038.opus",
+  "f0_read": 163.3,
+  "up_semitones": 5.3,
+  "vtl_cm": 18.8,
+  "tilt": -7.6,
+  "hnr": 0.744,
+  "anchor": 0.0812,
+  "len": 0.298
+ },
+ "jump_07.wav": {
+  "src": "jump/common_voice_en_624337.opus",
+  "f0_read": 126.0,
+  "up_semitones": 5.4,
+  "vtl_cm": 19.3,
+  "tilt": -6.0,
+  "hnr": 0.738,
+  "anchor": 0.0692,
+  "len": 0.246
+ },
+ "jump_08.wav": {
+  "src": "jump/common_voice_en_18101076.opus",
+  "f0_read": 149.5,
+  "up_semitones": 7.6,
+  "vtl_cm": 18.2,
+  "tilt": -9.3,
+  "hnr": 0.765,
+  "anchor": 0.0953,
+  "len": 0.257
+ },
+ "jump_09.wav": {
+  "src": "jump/common_voice_en_212637__2.opus",
+  "f0_read": 158.4,
+  "up_semitones": 5.8,
+  "vtl_cm": 16.9,
+  "tilt": -10.0,
+  "hnr": 0.733,
+  "anchor": 0.0464,
+  "len": 0.413
+ },
+ "again_00.wav": {
+  "src": "again/common_voice_en_669646.opus",
+  "f0_read": 153.8,
+  "up_semitones": 5.9,
+  "vtl_cm": 18.4,
+  "tilt": 0.3,
+  "hnr": 0.741,
+  "anchor": 0.1112,
+  "len": 0.419
+ },
+ "again_01.wav": {
+  "src": "again/common_voice_en_156617.opus",
+  "f0_read": 159.2,
+  "up_semitones": 3.6,
+  "vtl_cm": 20.2,
+  "tilt": 0.7,
+  "hnr": 0.737,
+  "anchor": 0.3135,
+  "len": 0.514
+ },
+ "again_02.wav": {
+  "src": "again/common_voice_en_17273999.opus",
+  "f0_read": 147.5,
+  "up_semitones": 7.2,
+  "vtl_cm": 17.4,
+  "tilt": 0.1,
+  "hnr": 0.736,
+  "anchor": 0.0783,
+  "len": 0.296
+ },
+ "again_03.wav": {
+  "src": "again/common_voice_en_612633.opus",
+  "f0_read": 140.4,
+  "up_semitones": 5.6,
+  "vtl_cm": 17.0,
+  "tilt": -1.0,
+  "hnr": 0.721,
+  "anchor": 0.095,
+  "len": 0.473
+ },
+ "again_04.wav": {
+  "src": "again/common_voice_en_19588715.opus",
+  "f0_read": 151.7,
+  "up_semitones": 8.5,
+  "vtl_cm": 16.9,
+  "tilt": -2.5,
+  "hnr": 0.753,
+  "anchor": 0.1086,
+  "len": 0.439
+ },
+ "again_05.wav": {
+  "src": "again/common_voice_en_17578781.opus",
+  "f0_read": 142.9,
+  "up_semitones": 5.7,
+  "vtl_cm": 18.9,
+  "tilt": -2.1,
+  "hnr": 0.766,
+  "anchor": 0.1299,
+  "len": 0.349
+ },
+ "again_06.wav": {
+  "src": "again/common_voice_en_21161791.opus",
+  "f0_read": 155.3,
+  "up_semitones": 8.4,
+  "vtl_cm": 18.0,
+  "tilt": -4.9,
+  "hnr": 0.802,
+  "anchor": 0.1084,
+  "len": 0.426
+ },
+ "again_07.wav": {
+  "src": "again/common_voice_en_18667196.opus",
+  "f0_read": 152.4,
+  "up_semitones": 7.0,
+  "vtl_cm": 20.0,
+  "tilt": -5.1,
+  "hnr": 0.793,
+  "anchor": 0.2889,
+  "len": 0.509
+ },
+ "again_08.wav": {
+  "src": "again/common_voice_en_512631.opus",
+  "f0_read": 140.4,
+  "up_semitones": 5.2,
+  "vtl_cm": 18.6,
+  "tilt": -3.2,
+  "hnr": 0.756,
+  "anchor": 0.1516,
+  "len": 0.581
+ },
+ "again_09.wav": {
+  "src": "again/common_voice_en_644386.opus",
+  "f0_read": 158.4,
+  "up_semitones": 6.6,
+  "vtl_cm": 19.6,
+  "tilt": -5.2,
+  "hnr": 0.801,
+  "anchor": 0.0942,
+  "len": 0.411
+ },
+ "hey_00.wav": {
+  "src": "hey/common_voice_en_22171315.opus",
+  "f0_read": 147.5,
+  "up_semitones": 6.7,
+  "vtl_cm": 18.6,
+  "tilt": 2.7,
+  "hnr": 0.734,
+  "anchor": 0.0219,
+  "len": 0.524
+ },
+ "hey_01.wav": {
+  "src": "hey/common_voice_en_22201625.opus",
+  "f0_read": 160.0,
+  "up_semitones": 3.5,
+  "vtl_cm": 17.0,
+  "tilt": 1.7,
+  "hnr": 0.737,
+  "anchor": 0.0491,
+  "len": 0.394
+ },
+ "hey_02.wav": {
+  "src": "hey/common_voice_en_21965300.opus",
+  "f0_read": 142.9,
+  "up_semitones": 7.8,
+  "vtl_cm": 17.1,
+  "tilt": -0.2,
+  "hnr": 0.738,
+  "anchor": 0.1303,
+  "len": 0.555
+ },
+ "hey_03.wav": {
+  "src": "hey/common_voice_en_22069606.opus",
+  "f0_read": 144.1,
+  "up_semitones": 7.2,
+  "vtl_cm": 17.3,
+  "tilt": -2.5,
+  "hnr": 0.759,
+  "anchor": 0.0681,
+  "len": 0.619
+ },
+ "hey_04.wav": {
+  "src": "hey/common_voice_en_21990386.opus",
+  "f0_read": 155.3,
+  "up_semitones": 3.8,
+  "vtl_cm": 17.0,
+  "tilt": -2.7,
+  "hnr": 0.762,
+  "anchor": 0.0767,
+  "len": 0.366
+ },
+ "hey_05.wav": {
+  "src": "hey/common_voice_en_22136894.opus",
+  "f0_read": 150.2,
+  "up_semitones": 3.8,
+  "vtl_cm": 19.0,
+  "tilt": -3.6,
+  "hnr": 0.753,
+  "anchor": 0.1572,
+  "len": 0.576
+ },
+ "hey_06.wav": {
+  "src": "hey/common_voice_en_21965335.opus",
+  "f0_read": 161.6,
+  "up_semitones": 5.5,
+  "vtl_cm": 16.9,
+  "tilt": -5.9,
+  "hnr": 0.784,
+  "anchor": 0.1071,
+  "len": 0.414
+ },
+ "hey_07.wav": {
+  "src": "hey/common_voice_en_21954326.opus",
+  "f0_read": 164.9,
+  "up_semitones": 7.3,
+  "vtl_cm": 17.0,
+  "tilt": -6.0,
+  "hnr": 0.755,
+  "anchor": 0.0397,
+  "len": 0.439
+ },
+ "hey_08.wav": {
+  "src": "hey/common_voice_en_22080447.opus",
+  "f0_read": 148.1,
+  "up_semitones": 2.6,
+  "vtl_cm": 17.7,
+  "tilt": -6.2,
+  "hnr": 0.774,
+  "anchor": 0.0751,
+  "len": 0.492
+ },
+ "hey_09.wav": {
+  "src": "hey/common_voice_en_21928500.opus",
+  "f0_read": 151.7,
+  "up_semitones": 3.9,
+  "vtl_cm": 17.5,
+  "tilt": -6.0,
+  "hnr": 0.725,
+  "anchor": 0.0481,
+  "len": 0.56
+ }
+}
