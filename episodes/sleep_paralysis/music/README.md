@@ -1,6 +1,6 @@
 # SLEEP PARALYSIS: three 15 s music hooks (stage 1)
 
-**Status (2026-12-23): waiting for the user's selection.** No full track, narration or animation until then.
+**Status (2026-12-23): V2 THE SHADOW selected. Full track: `SLEEP_PARALYSIS_V2_FULL_60S.wav` (see `../README.md`).**
 
 | File | BPM / key | Hook | Bass | Signature |
 |---|---|---|---|---|

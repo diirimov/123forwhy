@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c width=1080 height=1920></canvas>
+<script src="../src/core.js"></script><script>const BM={beat:60/136,env:{}};const evsIn=()=>[];</script><script src="../src/stage.js"></script><script src="../src/k2_base.js"></script><script src="../src/tt_face.js"></script><script src="../src/tt_expr.js"></script><script src="../src/bd5_hands.js"></script><script src="../src/gs_hand3.js"></script><script src="../src/sp_cast.js"></script><script src="../src/sp_shadow.js"></script>
+<script>window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.fillStyle='#34406a';x.fillRect(0,0,1080,1920);x.fillStyle='#7d92c8';x.fillRect(0,0,420,1920);
+spWallShadow(x,170,250,.5,{turn:1,tilt:.3,hand:1,eyes:.9},t);spWallShadow(x,210,900,.5,{turn:0},t);
+spEntity(x,560,1180,.68,{tilt:0,eyes:.7},t);spEntity(x,850,1180,.68,{tilt:.42,eyes:1,smile:.4,shL:14,shR:-6,sway:8},t);
+spEntity(x,250,4200,2.1,{tilt:-.12,eyes:1,smile:1},t);
+spFace(x,800,1560,.75,SP_MAYA,Object.assign({},SP_EX.asleep,{still:1}),SP_LT.moon,t);}</script>
