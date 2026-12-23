@@ -1,5 +1,7 @@
 # SLEEP PARALYSIS: storyboard, 0-60 s
 
+> **Film V4 uses the same shots on a new clock (132 BPM). The times below are V3 times;** `film/src/sp7_time.js` holds the map, README lists the new reveal times.
+
 > **As built (full film V3), what changed from V2.** Everything else is V2.
 >
 > | Time | Picture | Caption |

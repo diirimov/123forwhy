@@ -14,7 +14,7 @@ def follow(x, thr, up=.012, dn=.16):
     for k, q in enumerate(on): y = q + (y - q) * np.exp(-.001 / (up if q > y else dn)); a[k] = y
     return np.interp(np.arange(len(x)), np.arange(len(a)) * 48, a), e
 # ---- narration
-v, _ = rd(R + '/film/assets/voice/narration_v2.wav'); v = bf(v, 90, 'hp'); x = np.zeros(n); i = int(.13 * SR); x[i:i + len(v)] = v; x = np.tanh(x * 10 ** (arg(2, 1.8) / 20) / .8) * .8
+v, _ = rd(R + '/film/assets/voice/narration_v2.wav'); v = bf(v, 90, 'hp'); x = np.zeros(n); i = int(.13 * SR); x[i:i + len(v)] = v; x = np.tanh(x * 10 ** (arg(2, -1) / 20) / .8) * .8
 a, env = follow(x, .16)
 # ---- whispers: (take, old time of its first sound, side, level trim)
 W = np.zeros((n, 2)); H = R + '/music/samples/'; WT = []

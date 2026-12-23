@@ -1,6 +1,6 @@
 # SLEEP PARALYSIS: three replacement soundtrack concepts (20 s previews)
 
-**Status: waiting for the user's selection.** The film and the current soundtrack are unchanged. No full track until a concept is picked.
+**Status: D3 selected** and grown into `../SLEEP_PARALYSIS_333AM_FINAL.wav`.
 
 | File | BPM, key, swing | Signature melody | Groove | Development in 20 s |
 |---|---|---|---|---|

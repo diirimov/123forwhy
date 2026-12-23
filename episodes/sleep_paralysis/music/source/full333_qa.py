@@ -1,3 +1,4 @@
+# needs the stems of render_333.py --stems DIR
 import json,glob,os,sys,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfiltfilt
 R='/home/user/123forwhy/episodes/sleep_paralysis/music/'; f=sys.argv[1] if len(sys.argv)>1 else R+'SLEEP_PARALYSIS_333AM_FINAL.wav'
