@@ -1112,9 +1112,9 @@
   ]
  },
  "master": {
-  "glue_gr_db": 0.16,
+  "glue_gr_db": 0.17,
   "limiter_gr_db": 0.34,
-  "clip_over_db": 3.66,
+  "clip_over_db": 3.7,
   "clipped_pct": 0.36,
   "lufs": -9.5
  }

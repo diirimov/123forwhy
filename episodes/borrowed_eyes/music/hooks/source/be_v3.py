@@ -56,7 +56,7 @@ def build():
         s.add("hollow", B.hollow(m, d, v, glide=prev if k == 2 else None, scoop=.8 if k != 2 else 0, seed=k), t, pan=-.05)
         s.note(layer, t, m, d, v)
         if k == 2:                                         # a real cat, in tune, hidden inside the longest note
-            y = B.sing("low" if m < 74 else "five_4", m, d, 1.0, keep=.15, start=.12, scoop=1.0, att=.02, lead=False)[0]
+            y = B.sing("ami", m, d, 1.0, keep=.15, start=.05, scoop=1.0, att=.02, lead=False)[0]
             s.add("animal", y, t, pan=.05)
 
     for b, (p, q) in enumerate(HARM):
