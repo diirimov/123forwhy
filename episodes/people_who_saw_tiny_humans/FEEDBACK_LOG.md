@@ -1,0 +1,10 @@
+# Feedback log: THE PEOPLE WHO SAW TINY HUMANS
+
+| Date | Stage | Delivered | User's verdict |
+|---|---|---|---|
+| 2026-12-23 | 1, music only (`BRIEF_MUSIC.md`) | `music/demos_abc/`: A One Clap Too Many, B Still Asleep, C The Tablecloth Tango (15 to 16 s each) | waiting for the selection |
+
+Rules from the brief: exactly three demos, no animation yet, stop after the demos.
+The opening line is locked word for word: "Some people see tiny humans that don't actually exist."
+The tiny humans are never cute, comedic or fantasy side-characters: uncanny, intrusive, psychologically horrifying (strange smiles, unnatural eye contact, tiny synchronized
+movements, sudden stillness, impossible places: furniture, dishes, shelves, windows, bedframes, shoulders).
