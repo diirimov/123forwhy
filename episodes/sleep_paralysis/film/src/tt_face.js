@@ -484,8 +484,8 @@ function ttNose(ctx, P, e, fx, Lt) {
         ctx.fillStyle = rg(ctx, nx - sd * 34, 56, 4, 46, [[0, col(S.dark, 0.3 * k)], [1, col(S.dark, 0)]]); ellipse(ctx, nx - sd * 34, 56, 40, 40); ctx.fill(); }
     // alae (wings) and tip
     const fl = 1 + 0.22 * clamp(e.flare + e.jaw * 0.4 + e.smile * 0.2);
-    for (const sd of [-1, 1]) { ctx.fillStyle = rg(ctx, nx + sd * 30 * nw * fl, 74, 2, 22, [[0, shade(S.base, 0.05)], [1, shade(S.base, 0.3)]]); ellipse(ctx, nx + sd * 28 * nw * fl, 76, 17 * nw, 15); ctx.fill(); }
-    ctx.fillStyle = rg(ctx, nx + lx * 6, 62, 2, 30, [[0, S.light], [0.6, S.base], [1, shade(S.base, 0.2)]]); ellipse(ctx, nx, 70, 24 * nw, 20); ctx.fill();
+    for (const sd of [-1, 1]) { ctx.fillStyle = rg(ctx, nx + sd * 30 * nw * fl, 74, 2, 22, P.terror ? [[0, col(S.dark, 0.22)], [1, col(S.dark, 0)]] : [[0, shade(S.base, 0.05)], [1, shade(S.base, 0.3)]]); ellipse(ctx, nx + sd * 28 * nw * fl, 76, (P.terror ? 26 : 17) * nw, P.terror ? 24 : 15); ctx.fill(); }
+    ctx.fillStyle = rg(ctx, nx + lx * 6, 62, 2, 30, P.terror ? [[0, col(S.light, 0.75)], [0.5, col(S.light, 0.3)], [1, col(S.light, 0)]] : [[0, S.light], [0.6, S.base], [1, shade(S.base, 0.2)]]); ellipse(ctx, nx, 70, (P.terror ? 40 : 24) * nw, P.terror ? 38 : 20); ctx.fill();
     ctx.fillStyle = `rgba(255,236,210,0.28)`; ellipse(ctx, nx + lx * 7, 62, 7, 5); ctx.fill();
     // nostrils
     for (const sd of [-1, 1]) { ctx.fillStyle = col(S.dark, 0.62); ellipse(ctx, nx + sd * 15 * nw * fl, 86, 6.2 * nw * fl, 3.4, sd * 0.35); ctx.fill(); }   // THE STROKE: softer, smaller nostrils (the near-black pair read as a moustache)

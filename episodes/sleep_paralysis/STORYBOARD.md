@@ -1,5 +1,19 @@
 # SLEEP PARALYSIS: storyboard, 0-60 s
 
+> **Opening V2 replaces every 0-15 s row below.** 15-60 s is still the plan only.
+>
+> | Time | Shot | Caption |
+> |---|---|---|
+> | 0.00-0.43 | His eyes snap open; the figure is reflected in the pupils | YOU'RE AWAKE. |
+> | 0.43-1.18 | His view: it stands in the corner, looking at him; he blinks | YOU'RE AWAKE. |
+> | 1.18-2.20 | It is inches away, hands in the pillow (reveal on the 1.32 knock) | YOU CAN'T MOVE. |
+> | 2.20-4.41 | Title; it tilts its head and slowly smiles | title |
+> | 4.41-7.05 | Overhead; only his eyes move, following a shadow | YOU TRY TO SCREAM. |
+> | 7.05-9.70 | Close-up, silent scream | BUT NOTHING COMES OUT. |
+> | 9.70-11.90 | Two hands, centimetres apart; a long shadow hand | YOU'RE NOT ALONE. |
+> | 11.90-14.11 | It climbs over the footboard, one limb a beat | |
+> | 14.11-15.00 | Its face | |
+
 Picture is cut to `music/cues/SLEEP_PARALYSIS_V2_FULL_60S_BEATS.json` (136 BPM, bar = 1.7647 s). **0-15 s is built (preview).
 15-60 s is a plan only: nothing is rendered until the opening is approved.** Rule for every shot until 47.6 s: nothing below his
 neck moves except his breath. The figure is shown as his hallucination, never as a cause.
