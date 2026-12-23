@@ -1,0 +1,65 @@
+# wm_qa.py: same meters for the references and the three demos
+KURU_V3@7 LUFS -12.7 crest 11.8 | off -2.1 bas -2.7 b8 -3.9 bloom 100 | clar 15.0 steady 0.62 mud 2.7 | pulse 0.38/0.74/0.77 | phone -6.8 mono -0.14 side -17.2 harsh -21.8 grit -24.8/-21.5
+      bands -17 0 -4 -13 -13 -11 -16 -20 -25 -30  sub16 0 -2 -0 -5 -0 -3 -0 -5 -0 -3 -0 -6 -1 -3 -2 -6  hi16 -1 -10 -6 -2 -0 -10 -5 -9 -2 -11 -2 -4 0 -6 -2 -7
+DISCO@4 LUFS -13.8 crest 12.9 | off -3.0 bas -2.1 b8 -0.7 bloom 65 | clar 11.0 steady 0.64 mud 2.1 | pulse 0.31/0.66/0.46 | phone -5.4 mono -0.12 side -18.1 harsh -20.2 grit -21.6/-20.5
+      bands -19 0 -3 -9 -11 -10 -11 -18 -20 -28  sub16 0 -2 -3 -3 -1 -1 -3 -6 -1 -2 -4 -4 -1 -3 -5 -3  hi16 -5 -7 -1 -6 0 -1 -0 -6 -7 -8 -1 -6 -1 -2 -1 -6
+DP@7 LUFS -10.6 crest 10.2 | off -3.6 bas -4.5 b8 -5.6 bloom 34 | clar 15.9 steady 0.92 mud 5.0 | pulse 0.16/0.59/0.70 | phone -6.5 mono -0.16 side -17.4 harsh -19.1 grit -26.1/-24.0
+      bands -17 0 -6 -12 -13 -15 -16 -18 -20 -30  sub16 0 -1 -2 -5 -0 -2 -3 -6 0 -1 -3 -4 -1 -3 -3 -4  hi16 -4 -5 -1 -5 0 -4 -1 -6 -5 -5 -1 -6 -0 -5 -1 -5
+WEREWOLF_V1_LULLABY_GONE_WRONG
+LUFS -12.4 crest 10.9 | off -2.3 bas -1.9 b8 -0.2 bloom 44 | clar 13.2 steady 0.70 mud 0.3 | pulse 0.59/0.67/0.69 | phone -5.1 mono -0.17 side -16.2 harsh -21.1 grit -26.2/-24.0
+      bands -14 0 -4 -12 -10 -8 -16 -20 -21 -28  sub16 0 -4 -2 -4 -0 -5 -2 -3 -1 -5 -2 -4 -2 -6 -3 -3  hi16 -7 -10 -2 -7 0 -7 -2 -7 -7 -10 -2 -6 -0 -7 -2 -7
+      per bar LUFS -12.9 -14.2 -12.0 -12.5 -12.1 -12.1 -11.5 -12.0   voice band 300-3k -19.1 -20.9 -16.8 -17.8 -17.0 -16.7 -16.0 -17.4   first 0.5 s -13.4
+      stems re kick bass:1.4 kick:0.0 lead:-5.2 lead_sy:-5.9 fx_music:-8.3 clap:-8.5 lead_st:-10.2 boom:-11.8 lead_pz:-11.9 pad:-12.5 comp:-12.5 str:-13.9 hat:-14.0 snare:-14.4 sprout:-15.4 rip:-16.7 rattle:-17.0 fx:-17.8 sprout_pz:-18.3 patty:-19.0 key:-19.8 ghost:-20.1 crash:-20.8 fill:-20.9 hatc:-20.9
+      lead pitch: median +0 c, beyond 35 c: 0 of 45 []
+      bass pitch: median +2 c, beyond 35 c: 0 of 74 []
+      stranger's ear: hears 100 % of the lead notes, ranks 93 % first
+      816000 frames, first sound 0.5 ms, true peak -2.36 dBTP, sharpest HF step 0.155 at 15.26 s, final hit 15.48 s
+WEREWOLF_V2_SIDE_EFFECTS
+LUFS -12.5 crest 10.9 | off -2.6 bas -1.6 b8 -0.3 bloom 49 | clar 12.7 steady 0.71 mud 0.4 | pulse 0.37/0.71/0.61 | phone -5.3 mono -0.12 side -18.3 harsh -20.3 grit -22.4/-21.5
+      bands -12 0 -3 -11 -10 -10 -12 -18 -20 -30  sub16 0 -0 -2 -2 -0 -0 -3 -2 -0 -0 -2 -2 -1 -0 -3 -3  hi16 -4 -4 0 -5 -1 -4 -1 -5 -2 -5 -3 -2 -0 -7 -1 -5
+      per bar LUFS -13.5 -14.0 -12.3 -12.4 -12.1 -12.1 -12.0 -11.7   voice band 300-3k -20.8 -20.2 -17.5 -17.9 -17.7 -17.5 -17.3 -16.8   first 0.5 s -13.3
+      stems re kick bass:1.4 kick:0.0 lead:-5.8 lead_an:-6.2 clap:-8.5 fx_music:-8.6 horns:-9.4 lead_st:-10.7 boom:-11.9 snare:-12.4 pad:-13.5 comp:-13.9 hat:-14.5 rip:-15.2 lead_oc:-15.2 timp:-15.8 arp:-16.0 trem:-17.3 pills:-17.5 fx:-19.0 crash:-19.9 fill:-20.0 hatc:-20.9 tick:-21.1
+      lead pitch: median +0 c, beyond 35 c: 1 of 66 [(14.3182, 85, 35)]
+      bass pitch: median -17 c, beyond 35 c: 0 of 125 []
+      stranger's ear: hears 100 % of the lead notes, ranks 98 % first
+      777600 frames, first sound 0.4 ms, true peak -2.41 dBTP, sharpest HF step 0.157 at 5.91 s, final hit 14.55 s
+WEREWOLF_V3_MALA_MEDICINA
+LUFS -12.4 crest 11.1 | off -3.2 bas -3.5 b8 -2.0 bloom 52 | clar 13.5 steady 0.63 mud 3.5 | pulse 0.19/0.51/0.62 | phone -5.6 mono -0.11 side -18.1 harsh -19.7 grit -25.3/-21.1
+      bands -22 0 -4 -11 -10 -11 -15 -18 -21 -30  sub16 0 -2 -4 -1 1 -2 -3 -3 0 -2 -3 -1 2 -3 -2 -3  hi16 -3 -7 -4 -3 0 -2 -0 -7 -3 -4 -2 -2 -1 -5 -2 -6
+      per bar LUFS -12.6 -14.1 -11.8 -12.3 -12.4 -12.2 -11.8 -12.1   voice band 300-3k -19.4 -21.8 -18.0 -20.0 -18.1 -18.1 -16.9 -17.5   first 0.5 s -13.3
+      stems re kick bass:1.5 kick:0.0 lead:-4.4 clap:-8.9 lead_st:-9.2 fx_music:-9.3 lead_tp:-10.2 boom:-11.8 lead_sy:-12.9 comp:-13.0 lead_oc:-13.9 cajon:-14.0 answer:-14.9 hat:-15.0 palmas:-15.0 rasg:-15.1 pad:-15.4 cajon_h:-16.9 rip:-17.3 trem:-18.0 str:-18.9 cast:-18.9 fx:-19.0 ghost:-20.0 crash:-20.8 shk:-21.0
+      lead pitch: median +1 c, beyond 35 c: 0 of 64 []
+      bass pitch: median -0 c, beyond 35 c: 2 of 63 [(1.7719, 36, -40), (13.5938, 34, -40)]
+      stranger's ear: hears 100 % of the lead notes, ranks 98 % first
+      796800 frames, first sound 0.5 ms, true peak -2.45 dBTP, sharpest HF step 0.220 at 15.03 s, final hit 15.00 s
+
+# voice_test.py
+WEREWOLF_V1_LULLABY_GONE_WRONG.wav           speech minus music dB 250:+9 500:+8 1000:-1 2000:+7 4000:+9  index duck0:0.59 duck3:0.69 duck5:0.76  | AAC 128k peak -1.35 dBFS
+WEREWOLF_V2_SIDE_EFFECTS.wav                 speech minus music dB 250:+8 500:+6 1000:+3 2000:+2 4000:+7  index duck0:0.54 duck3:0.64 duck5:0.70  | AAC 128k peak -1.90 dBFS
+WEREWOLF_V3_MALA_MEDICINA.wav                speech minus music dB 250:+7 500:+3 1000:+5 2000:+4 4000:+7  index duck0:0.56 duck3:0.66 duck5:0.73  | AAC 128k peak -1.96 dBFS
+DISCO.wav                                    speech minus music dB 250:+10 500:+11 1000:+4 2000:+2 4000:+8  index duck0:0.61 duck3:0.71 duck5:0.77  | AAC 128k peak -1.84 dBFS
+
+# wm_clash.py (semitone / minor-ninth overlaps of 90 ms or more)
+== WEREWOLF_V1_LULLABY_GONE_WRONG.mid
+  b3 step 15  F6-F#6  [('ghost/sprout', 100)]
+== WEREWOLF_V2_SIDE_EFFECTS.mid
+  b0 step 5  F4-F#4  [('lead_an/pad', 102)]
+  b1 step 5  F4-F#4  [('lead_an/pad', 102)]
+  b2 step 5  F4-F#4  [('lead_an/pad', 103)]
+  b3 step 5  F4-F#4  [('lead_an/pad', 102)]
+  b4 step 5  G#4-A4  [('lead_an/pad', 103)]
+  b5 step 5  G#4-A4  [('lead_an/pad', 103)]
+  b5 step 11  C#2-D4  [('bass/horns', 97)]
+  b6 step 5  F4-F#4  [('lead_an/pad', 102)]
+== WEREWOLF_V3_MALA_MEDICINA.mid
+  b1 step 12  A2-Bb4  [('rasg/rasg', 421)]
+  b1 step 12  A3-Bb4  [('rasg/rasg', 421)]
+  b8 step 0  A2-Bb4  [('lead/rasg', 669)]
+  b8 step 0  A3-Bb4  [('lead/rasg', 669)]
+  b8 step 0  A4-Bb4  [('lead/rasg', 669)]
+
+# melody search against every lead line stored in the repository
+84 stored melodic lines
+V1 longest shared run of steps: [(3, 'KONZO_V2_A_VILLAGE_DANCE_BEATS.json:marimba'), (3, 'KONZO_V2_A_VILLAGE_DANCE_BEATS.json:mar_lo'), (2, 'STOCKHOLM_CRIMINAL_DISCO_SYNC.json:strings_lead')] | vs other versions: {'2': 1, '3': 1}
+V2 longest shared run of steps: [(3, 'SOCIAL_ANXIETY_V2_1_TETANUS_GROOVE_BEATS.json:lead'), (3, 'SOCIAL_ANXIETY_V2_1_TETANUS_GROOVE_BEATS.json:dulcimer'), (3, 'JUMPING_FRENCHMEN_V2_OBEY_THE_RHYTHM_BEATS.json:lead')] | vs other versions: {'1': 1, '3': 1}
+V3 longest shared run of steps: [(3, 'STOCKHOLM_CRIMINAL_DISCO_SYNC.json:strings_lead'), (3, 'STOCKHOLM_CRIMINAL_DISCO_SYNC.json:lead'), (3, 'STOCKHOLM_01_CRIMINAL_DISCO_BEATS.json:lead')] | vs other versions: {'1': 1, '2': 1}
