@@ -3,10 +3,10 @@
 // [in, out, lines, accent words, options]
 const WRED = '#ff6a50';
 const WCAPS = [
-    [wt(3, 9), wt(4, 13), ['The syrup was meant', 'for acid reflux.'], ['acid', 'reflux'], { y: 1450 }],
+    [wt(3, 9), wt(4, 13), ['The syrup was meant', 'for acid reflux.'], ['acid', 'reflux'], { y: 1530 }],
     [wt(5, 1), wt(6, 7), ['About three weeks later,', 'something changed.'], ['three', 'weeks'], { y: 1500 }],
     [wt(7, 1), wt(8, 5), ['It often began', 'on the face.'], ['face']],
-    [wt(8, 7), wt(9, 7), ['Then the arms', 'and the legs.'], ['arms', 'legs'], { y: 1500 }],
+    [wt(8, 7), wt(9, 4), ['Then the arms', 'and the legs.'], ['arms', 'legs'], { y: 1500 }],
     [wt(10, 1), wt(11, 0), ['No one could', 'explain it.'], ['explain'], { y: 1480 }],
     [wt(11, 2), wt(12, 12), ['Doctors suspected', 'a rare disorder.'], ['rare', 'disorder'], { y: 1480 }],
     [wt(13, 1), wt(14, 1), ['Then more children', 'arrived.'], ['more', 'children'], { y: 1470 }],
@@ -18,7 +18,7 @@ const WCAPS = [
     [wt(22, 8), wt(23, 5), ['A drug for', 'hair loss.'], ['hair', 'loss'], { y: 1540 }],
     [wt(23, 7), wt(24, 5), ['A supplier had put', 'the wrong label on it.'], ['wrong', 'label'], { y: 1550, hlCol: WRED }],
     [wt(24, 6.5), wt(25, 1), ['Pharmacies mixed it', 'into babies’ syrup.'], ['babies’', 'syrup'], { y: 1550 }],
-    [wt(25, 3), wt(26, 1), ['July 2019: Spain', 'recalled the batches.'], ['recalled'], { y: 1570 }],
+    [wt(25, 3), wt(26, 1), ['July 2019: Spain', 'recalled the batches.'], ['recalled'], { y: 1580 }],
     [wt(26, 3), wt(27, 3), ['At least 23 children', 'grew excess hair.'], ['23', 'children'], { y: 1560 }],
     [wt(27, 5), wt(28, 6), ['Without the drug,', 'the hair began to go.'], ['began', 'to', 'go'], { y: 1520 }],
     [wt(28, 8), wt(29, 13), ['No lasting harm', 'was expected.'], ['No', 'lasting', 'harm'], { y: 1540 }],

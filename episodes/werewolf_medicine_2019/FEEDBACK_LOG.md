@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 2026-12-23 | 1, music only | V1 Lullaby Gone Wrong, V2 Side Effects, V3 Mala Medicina (16-17 s each) | not approved (the new brief of the same day says "None of the musical versions have been approved yet") |
 | 2026-12-23 | 1, music only, second round (`BRIEF_MUSIC_V2.md`) | `music/demos_abc/`: A nightmare disco, B werewolf funk, C sunny Latin disco (15 s each) | **"Version B is approved."** Full soundtrack and finished film ordered in one go (`BRIEF_FULL_PRODUCTION.md`) |
+| 2026-12-23 | full production | `THE_WEREWOLF_MEDICINE.wav / .mp4 / .jpg` (67.5 s) | waiting for the user's verdict |
 
 Rules from the brief: no full soundtrack before one version is approved; no narration, animation or film render at this stage.
 The opening line is locked word for word: "In Spain, a medicine made babies grow hair all over their bodies."
