@@ -58,7 +58,7 @@ def needle(r): o = new(.4); put(o, clank(r, 1500, .02, .7)[:, 0], 0, 1.); put(o,
 def events():
     r = np.random.default_rng(1987); L = []; e = lambda t, x, lu, p=0.: L.append((t, x, lu, p)); tk = lambda t0, t1: [q for q in EV["tick"] if t0 - 1e-3 <= q < t1 - 1e-3]
     e(0., fade(grains(r, 1.25), .05), -17); e(bt(8), birds(r, 1.9), -17); [e(bt(b), step(r), -15, .3) for b in (8, 9, 10, 11)]; e(bt(9.5), creak(r, .35, 700), -18, .3)
-    e(bt(12.2), creak(r, .55, 300), -13, -.2); [e(q, rattle(r, .03), -17, .2) for q in tk(bt(12), bt(16))[::3]]; e(bt(14.4), creak(r, .6, 240), -12, .2); e(bt(16), clank(r, 190, .30), -9); e(bt(16), thud(r, 50, .2), -8)
+    e(bt(12.2), creak(r, .55, 300), -13, -.2); [e(q, rattle(r, .03), -17, .2) for q in tk(bt(12), bt(16))[::3]]; e(bt(14.4), creak(r, .6, 240), -12, .2); e(bt(16), clank(r, 190, .30), -9); e(bt(16), thud(r, 50, .2), -8); e(bt(16) + .16, clank(r, 210, .12), -15)
     [e(bt(b), rattle(r), -13, .1) for b in (16.5, 17.5, 18.5, 19.5)]; e(bt(17), creak(r, .3, 820), -18, -.3); e(bt(18.8), creak(r, .3, 860), -18, -.3)
     [e(bt(b), scrape(r, .28, (1500, 7000)), -14, .15) for b in (20.5, 21.5, 22.5)]; [e(bt(b), china(r, 3100, .02), -17, .15) for b in (22.8, 23, 23.3)]
     e(bt(24), crickets(r, bt(8)), -17); [e(bt(b), step(r), -9, -.1) for b in (24, 25, 26, 27, 27.75)]; e(bt(27.9), rattle(r, .1), -15, .2)
@@ -67,10 +67,10 @@ def events():
     e(bt(40), creak(r, .5, 380), -15, .4); e(bt(41.5), scrape(r, .13, (900, 5000), 90), -14); e(bt(43), scrape(r, .13, (900, 5000), 90), -14); e(bt(44), crickets(r, bt(4)), -18)
     [e(bt(b), step(r, .6), -15, p) for b, p in zip(range(52, 56), (-.3, .3, -.2, .2))]; e(bt(56.3), fade(grains(r, 1.3, 90), .1), -16); e(bt(62), switch(r), -6, .3)
     e(bt(64), birds(r, 1.9, 2.6), -15); e(bt(65), china(r, 1900, .09), -13, -.2); [e(bt(b), drip(r), -14, .4) for b in (64.5, 66, 67.4)]
-    e(bt(74), smash(r), -7, .1); [e(bt(b), scrape(r, .5, (1800, 8000), 70), -14, .2) for b in (76.4, 78.2)]; [e(bt(b), drip(r), -15, .5) for b in (77.2, 79.1)]
-    e(bt(84), fan(r, bt(4)), -11, .1); e(bt(90), cloth(r, .5), -10); e(bt(92), bus(r, bt(3.5)), -10); e(bt(95.5), thud(r, 70, .10), -7); e(bt(95.52), cloth(r, .4), -11)
-    e(bt(96), needle(r), -8); [e(bt(b), thud(r, 260, .02), -12, .1) for b in (97.5, 98, 98.5)]; [e(bt(b), step(r), -13, p) for b, p in ((100.5, -.6), (101, .5), (101.5, -.3), (102, .6), (102.5, -.5), (103, .3))]; e(bt(100), creak(r, .3, 400), -15, -.4)
-    e(bt(104), wind(r, bt(4), (240, 1300)), -15); e(bt(108), rubble(r), -7); [e(bt(b), clank(r, f, .28), -10, p) for b, f, p in ((110, 170, -.2), (111, 160, .25))]
+    e(bt(74) + .13, clank(r, 840, .05, .8), -7, -.1); e(bt(74) + .27, clank(r, 900, .035, .8), -12, -.1); e(bt(74) + .16, cloth(r, .5), -14); [e(bt(b), scrape(r, .42, (1800, 8000), 70), -14, .1) for b in (76.35, 77.75)]; [e(bt(b), drip(r), -15, .5) for b in (77.2, 79.1)]
+    e(bt(84), fan(r, bt(4)), -11, .1); e(bt(90), cloth(r, .5), -10); e(bt(92), bus(r, bt(3.2)), -10); e(bt(95.5), thud(r, 70, .10), -7); e(bt(95.52), cloth(r, .4), -11)
+    e(bt(96), needle(r), -8); [e(bt(b), thud(r, 260, .02), -12, .1) for b in (97, 97.5)]; [e(bt(b), step(r), -13, p) for b, p in ((100.5, -.6), (101, .5), (101.5, -.3), (102, .6), (102.5, -.5), (103, .3))]; e(bt(100), creak(r, .3, 400), -15, -.4)
+    e(bt(104), wind(r, bt(4), (240, 1300)), -15); e(bt(108.35), rubble(r), -7)
     e(bt(112), crickets(r, bt(8)), -14); [e(q, switch(r), -5, p) for q, p in zip((57.0492, 57.541, 58.0328, 58.5246), (-.5, .4, -.2, .5))]; e(bt(124), wind(r, bt(4), (120, 520)), -13); e(bt(126), clank(r, 120, .5), -13); e(bt(129.5), fade(grains(r, 1.0), .1), -14); return L
 def lufs(x): b1, a1 = signal.butter(2, 60 / (SR / 2), "high"); y = signal.lfilter(b1, a1, x, axis=0); return 10 * np.log10(np.mean(np.sum(y ** 2, 1)) + 1e-12)
 def main():

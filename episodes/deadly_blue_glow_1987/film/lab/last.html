@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="db_macro,db_yard"></script><script>
+var WHAT='dial';window.ready=(async()=>{await bmFonts();initPost();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#665';c.fillRect(0,0,W,H);({dial:()=>mcDial(c,t,{n:0.95,tap:0.5}),sack:()=>{mcSack(c,540,1000,16,{});mcCapsule(c,540,1500,14,0.2,{});},drums:()=>mcDrums(c,t,{}),st:()=>ydStadium(c,{x:0,y:150,z:500,f:1500,hy:760},t,{})})[WHAT]();post(c,t,{grade:'rgba(120,110,90,0.08)',vig:.45,grain:.07});};
+</script>

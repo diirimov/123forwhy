@@ -13,30 +13,31 @@ function dtInit() { DT.the = dtWord('THE', 74, 30, 'gold', 700); DT.deadly = dtW
 // T: { t0, td, tb, tg, ts, t1, place }   Y0: centre line of THE
 function drawGlowTitle(ctx, t, T) { if (t < T.t0 - 0.02 || t > T.t1 + 0.32) return; const out = easeIn(span(t, T.t1, T.t1 + 0.28), 2), Y0 = T.y ?? 250; ctx.save();
     { const a = (T.band ?? 0.5) * span(t, T.t0, T.t0 + 0.12) * (1 - out); ctx.fillStyle = lg(ctx, 0, Y0 - 130, 0, Y0 + 700, [[0, 'rgba(6,6,18,0)'], [0.2, `rgba(6,6,18,${a})`], [0.75, `rgba(6,6,18,${a * 0.9})`], [1, 'rgba(6,6,18,0)']]); ctx.fillRect(0, Y0 - 130, W, 830); }
-    const put = (w, Y, t0, s0, k) => { const u = span(t, t0, t0 + 0.15); if (u <= 0) return; const s = lerp(s0, 1, easeOut(u, 4)) * (1 + 0.006 * (t - t0)), hot = Math.exp(-(t - t0) / 0.45), beat = dbPulse('stab', t, 0.22); ctx.save(); ctx.globalAlpha = (1 - out) * clamp(u * 3.5); ctx.translate(540, Y - 30 * out); ctx.scale(s, s); ctx.translate(-540, -w.my); if (w.blue) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= clamp(0.55 + 0.5 * hot + 0.35 * beat); ctx.drawImage(w.glow, 0, 0); ctx.drawImage(w.glow, 0, 0); ctx.restore(); } ctx.drawImage(w.plate, 0, 0); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= w.blue ? clamp(0.35 + 0.65 * hot + 0.4 * beat) : 0.18 + 0.6 * hot; ctx.drawImage(w.glow, 0, 0); ctx.restore(); ctx.drawImage(w.face, 0, 0); if (hot > 0.02) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = (1 - out) * hot * 0.8; ctx.drawImage(w.edge, 0, 0); } ctx.restore(); };
+    const put = (w, Y, t0, s0, k) => { const u = span(t, t0, t0 + 0.15); if (u <= 0) return; const s = lerp(s0, 1, easeOut(u, 4)) * (1 + 0.006 * (t - t0)), hot = Math.exp(-(t - t0) / 0.45), beat = dbPulse('stab', t, 0.22); ctx.save(); ctx.globalAlpha = (1 - out) * clamp(u * 3.5); ctx.translate(540, Y - 30 * out); ctx.scale(s, s); ctx.translate(-540, -w.my); if (w.blue) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= clamp(0.34 + 0.5 * hot + 0.30 * beat); ctx.drawImage(w.glow, 0, 0); ctx.restore(); } ctx.drawImage(w.plate, 0, 0); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= w.blue ? clamp(0.35 + 0.65 * hot + 0.4 * beat) : 0.18 + 0.6 * hot; ctx.drawImage(w.glow, 0, 0); ctx.restore(); ctx.drawImage(w.face, 0, 0); if (hot > 0.02) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = (1 - out) * hot * 0.8; ctx.drawImage(w.edge, 0, 0); } ctx.restore(); };
     put(DT.the, Y0, T.t0, 1.35, 1); put(DT.deadly, Y0 + 128, T.td, 1.6, 2); put(DT.blue, Y0 + 316, T.tb, 1.6, 3); put(DT.glow, Y0 + 510, T.tg, 1.6, 4);
     // grains thrown off the blue words, sinking slowly
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [t0, Y, w, n] of [[T.tb, Y0 + 316, DT.blue.tot, 46], [T.tg, Y0 + 510, DT.glow.tot, 52]]) { const d = t - t0; if (d < 0) continue; const r = rngFrom(Math.round(Y)); for (let i = 0; i < n; i++) { const x0 = 540 + (r() - 0.5) * w, a = -Math.PI * r(), v = 120 + 520 * r() * r(), life = 0.8 + 1.4 * r(), u = d / life, z = (1.6 + 3 * r()) * (1 - u); if (u > 1) continue; const x = x0 + Math.cos(a) * v * d * (1 - 0.4 * u), y = Y + Math.sin(a) * v * d * 0.6 + 210 * d * d; ctx.globalAlpha = (1 - out) * (1 - u); ctx.drawImage(glowSprite(DB.body), x - z * 4, y - z * 4, z * 8, z * 8); ctx.fillStyle = '#eafaff'; ellipse(ctx, x, y, z * 0.8, z * 0.8); ctx.fill(); } } ctx.restore();
     if (T.place) { const u = easeOut(span(t, T.ts, T.ts + 0.25), 3); if (u > 0) { const y = Y0 + 660 - 30 * out, s = T.place, sp = 4.5; ctx.save(); ctx.globalAlpha = (1 - out) * u; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.font = '700 46px Inter'; ctx.lineJoin = 'round'; ctx.lineWidth = 11; ctx.strokeStyle = 'rgba(8,4,6,0.92)'; const ch = [...s], ws = ch.map(q => ctx.measureText(q).width + sp), tot = ws.reduce((a, b) => a + b, 0), rw = (tot / 2 + 16) * u; for (const pass of [0, 1]) { let X = 540 - tot / 2; ch.forEach((q, i) => { const cx = X + ws[i] / 2; if (pass) { ctx.fillStyle = i > ch.length - 5 ? '#f2c063' : '#f7ecd6'; ctx.fillText(q, cx, y); } else ctx.strokeText(q, cx, y); X += ws[i]; }); } ctx.strokeStyle = '#e0a94c'; ctx.lineWidth = 2.5; for (const yy of [y - 44, y + 44]) { ctx.beginPath(); ctx.moveTo(540 - rw, yy); ctx.lineTo(540 + rw, yy); ctx.stroke(); for (const sx of [-1, 1]) { ctx.save(); ctx.translate(540 + sx * rw, yy); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#f2c063'; ctx.fillRect(-5, -5, 10, 10); ctx.restore(); } } ctx.restore(); } }
     ctx.restore(); }
 // ---------------------------------------------------------------- the spoken line, word by word, in the caption place
-function dbNarration() { const Wd = NARR.words, a = Wd.slice(0, 6), b = Wd.slice(6), blue = '#7fd6ff', red = '#ff5a46'; cap(a[0][1] - 0.04, b[0][1] - 0.05, ['People found a', 'beautiful glowing powder.'], ['beautiful', 'glowing'], { size: 82, hlCol: blue, wordTimes: [[a[0][1], a[1][1], a[2][1]], [a[3][1], a[4][1], a[5][1]]].map(l => l.map(q => q - 0.04)), nar: 1 }); cap(b[0][1] - 0.04, NARR.end + 0.02, ['It was', 'RADIOACTIVE.'], ['RADIOACTIVE'], { size: 108, hlCol: red, wordTimes: [[b[0][1] - 0.04, b[1][1] - 0.04], [b[2][1] - 0.04]], nar: 1, y: 1400 }); }
+function dbNarration() { const Wd = NARR.words, a = Wd.slice(0, 6), b = Wd.slice(6), blue = '#7fd6ff', red = '#ff5a46'; cap(a[0][1] - 0.04, b[0][1] - 0.13, ['People found a', 'beautiful glowing powder.'], ['beautiful', 'glowing'], { size: 82, hlCol: blue, wordTimes: [[a[0][1], a[1][1], a[2][1]], [a[3][1], a[4][1], a[5][1]]].map(l => l.map(q => q - 0.04)), nar: 1 }); cap(b[0][1] - 0.04, 3.80, ['It was', 'RADIOACTIVE.'], ['RADIOACTIVE'], { size: 108, hlCol: red, wordTimes: [[b[0][1] - 0.04, b[1][1] - 0.04], [b[2][1] - 0.04]], nar: 1, y: 1400 }); }
 function dbCaptions() { const red = '#ff5a46', blue = '#7fd6ff';
-    cap(6.02, 8.36, ['Two men searched', 'an abandoned clinic for scrap.'], ['abandoned', 'clinic'], { size: 72 });
+    cap(6.02, 8.24, ['Two men searched', 'an abandoned clinic for scrap.'], ['abandoned', 'clinic'], { size: 72 });
     cap(8.52, 11.40, ['They sold part of', 'a cancer machine.'], ['cancer', 'machine'], { size: 82 });
     cap(11.98, 14.90, ['That night, the scrapyard owner', 'saw a blue light.'], ['blue', 'light'], { size: 72, hlCol: blue });
     cap(16.20, 19.40, ['He shared it with', 'family and friends.'], ['family', 'friends'], { size: 80 });
     cap(23.78, 27.10, ['Some rubbed it on their skin', 'like carnival glitter.'], ['skin', 'glitter'], { size: 72, hlCol: blue });
-    cap(27.70, 30.10, ['A little girl', 'played with it.'], ['little', 'girl'], { size: 86 });
-    cap(31.66, 34.90, ['By day,', 'nobody could see it.'], ['nobody', 'see'], { size: 84 });
+    cap(27.62, 29.42, ['A little girl', 'played with it.'], ['little', 'girl'], { size: 86 });
+    cap(31.62, 33.32, ['By day,', 'nobody could see it.'], ['nobody', 'see'], { size: 84 });
+    cap(33.56, 35.28, ['Inside the body,', 'it broke DNA.'], ['DNA'], { size: 86, hlCol: red });
     cap(35.58, 38.10, ['Then people', 'began to fall ill.'], ['ill'], { size: 86, hlCol: red });
-    cap(39.40, 41.26, ['It was destroying', 'their blood.'], ['destroying', 'blood'], { size: 86, hlCol: red });
-    cap(41.36, 43.22, ['Doctors suspected', 'a tropical disease.'], ['tropical', 'disease'], { size: 80 });
-    cap(43.38, 45.18, ['She suspected', 'the powder.'], ['powder'], { size: 88 });
-    cap(45.32, 47.16, ['She carried it across', 'town by bus.'], ['bus'], { size: 82 });
-    cap(47.36, 49.50, ['The needle hit', 'the end of the scale.'], ['end', 'scale'], { size: 82, hlCol: red });
-    cap(49.62, 51.10, ['It was', 'cesium-137.'], ['cesium-137'], { size: 94, hlCol: red });
-    cap(51.24, 53.06, ['112,000 people', 'were checked.'], ['112000'], { size: 88 });
-    cap(53.20, 55.40, ['Whole houses', 'were torn down.'], ['torn', 'down'], { size: 86 });
-    cap(55.90, 59.00, ['Four people', 'died.'], ['Four'], { size: 104, hlCol: red });
+    cap(39.40, 41.18, ['It was destroying', 'their blood.'], ['destroying', 'blood'], { size: 86, hlCol: red });
+    cap(41.36, 43.14, ['Doctors suspected', 'a tropical disease.'], ['tropical', 'disease'], { size: 80 });
+    cap(43.34, 45.12, ['She suspected', 'the powder.'], ['powder'], { size: 88 });
+    cap(45.30, 47.08, ['She carried it across', 'town by bus.'], ['bus'], { size: 82 });
+    cap(47.30, 49.06, ['The needle hit', 'the end of the scale.'], ['end', 'scale'], { size: 82, hlCol: red });
+    cap(49.24, 51.02, ['It was', 'cesium-137.'], ['cesium-137'], { size: 94, hlCol: red });
+    cap(51.20, 52.98, ['112,000 people', 'were checked.'], ['112000'], { size: 88 });
+    cap(53.16, 54.95, ['Whole houses', 'were torn down.'], ['torn', 'down'], { size: 86 });
+    cap(55.80, 58.90, ['Four people', 'died.'], ['Four'], { size: 104, hlCol: red });
     cap(61.20, 64.30, ['It had looked', 'like magic.'], ['magic'], { size: 92, hlCol: blue }); }

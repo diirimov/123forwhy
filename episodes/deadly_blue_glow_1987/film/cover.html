@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>
+document.write(['core','stage','k2_base','fx','bd5_hands','gz_face','gs_hand3','gz_hair','gz_body','gz_cast2','bm_ink','db_beats','db_narr','bm_cast','bm_act','bm_dance','bm_dance2','bm_body','bm_props','db_kit','db_cast','db_act','db_body','db_move','db_text','db_street','db_yard','db_rooms','db_macro','db_micro','db_shots1','db_shots2','db_shots3','db_shots4','db_main'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+// the cover: her face over the powder, and the title in two lines
+window.ready=(async()=>{await bmFonts();initPost();dtInit();DT.c1=dtWord('THE DEADLY',128,6,'gold');DT.c2=dtWord('BLUE GLOW',148,6,'blue');})();
+window.renderFrame=()=>{const t=0.62,ctx=document.getElementById('c').getContext('2d');_litN=0;_dbN=0;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#02030c';ctx.fillRect(0,0,W,H);const dy=560;
+ ctx.save();ctx.translate(0,dy);mcPowder(ctx,t,{k:1.12,pour:1,open:1,behind:c=>{c.save();c.translate(0,-dy);const src=[540,1400];dbNightBack(c,src,1,{r:1500});
+  for(const [id,x,y,z,yaw,e] of [['rita',120,760,0.95,0.35,Object.assign({},DEX.stare,{smile:.75})],['davi',965,740,0.95,-0.35,DEX.stare]])dbPortrait(c,{id,co:id,nohand:true,e:Object.assign({blue:1,lookX:-yaw*1.1},e,{yaw})},t,z,x,y,src,0.62,{r:1000,blur:5});
+  dbPortrait(c,{id:'celeste',co:'celeste',nohand:true,e:Object.assign({blue:1},DEX.stare,{smile:0.34,open:0.12,browIn:0.35,lidU:1.4,pitch:0.03,roll:-0.02})},t,1.62,540,862,src,1.06,{r:1250});
+  c.fillStyle=lg(c,0,1180,0,1460,[[0,'rgba(2,4,18,0)'],[1,'rgba(2,4,18,0.9)']]);c.fillRect(0,1180,W,800);c.restore();}});ctx.restore();
+ dbMotes(ctx,t,60,'#9fe4ff',{a:.6});ctx.fillStyle=lg(ctx,0,0,0,500,[[0,'rgba(2,3,14,0.95)'],[0.6,'rgba(2,3,14,0.6)'],[1,'rgba(2,3,14,0)']]);ctx.fillRect(0,0,W,500);
+ post(ctx,t,{grade:'rgba(16,34,96,0.08)',vig:.4,grain:.05});
+ const put=(w,y,blue)=>{const s=Math.min(1,990/w.tot);ctx.save();ctx.translate(540,y);ctx.scale(s,s);ctx.translate(-540,-w.my);if(blue){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.75;ctx.drawImage(w.glow,0,0);ctx.drawImage(w.glow,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;}ctx.drawImage(w.plate,0,0);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=blue?.35:.15;ctx.drawImage(w.glow,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(w.face,0,0);ctx.restore();};put(DT.c1,168,0);put(DT.c2,330,1);};
+</script></body></html>

@@ -1,6 +1,6 @@
 // node render.js START END OUT.mp4 [page.html]
 // Renders frames [START, END) at 60 fps from a page exposing window.ready and window.renderFrame(t) on <canvas id="c">,
-// and pipes lossless PNG frames into x264 (CRF 15 master segment; re-encode the concatenation for delivery).
+// and pipes JPEG 97 frames into x264 (CRF 12 master segment; re-encode the concatenation for delivery).
 const { chromium } = require('playwright'); const { spawn } = require('child_process'); const path = require('path');
 (async () => {
   const [,, a, b, out, page = 'index.html'] = process.argv; const s = +a, e = +b;
@@ -13,11 +13,11 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
   // the shot table must tile the film without gaps: a page that lost a script would silently show the wrong shot
   const gap = await p.evaluate(() => { if (typeof SHOTS === 'undefined') return ''; for (let i = 1; i < SHOTS.length; i++) if (Math.abs(SHOTS[i].a - SHOTS[i - 1].b) > 0.002) return SHOTS[i - 1].b + ' -> ' + SHOTS[i].a; return ''; });
   if (gap) { console.log('ERR', out, 'gap in shot table', gap); process.exit(1); }
-  const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', '60', '-c:v', 'png', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-tune', 'grain', '-x264-params', 'keyint=60', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', '60', '-c:v', 'mjpeg', '-i', '-',
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', '-tune', 'grain', '-x264-params', 'keyint=60', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now();
   for (let f = s; f < e; f++) {
-    const url = await p.evaluate(t => { window.renderFrame(t); return document.getElementById('c').toDataURL('image/png'); }, f / 60);
+    const url = await p.evaluate(t => { window.renderFrame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.97); }, f / 60);
     const buf = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if ((f - s) % 120 === 0) console.log(out, f, ((Date.now() - t0) / (f - s + 1)).toFixed(0), 'ms/frame');
