@@ -30,12 +30,13 @@ function dbCaptions() { const red = '#ff5a46', blue = '#7fd6ff';
     cap(27.70, 30.10, ['A little girl', 'played with it.'], ['little', 'girl'], { size: 86 });
     cap(31.66, 34.90, ['By day,', 'nobody could see it.'], ['nobody', 'see'], { size: 84 });
     cap(35.58, 38.10, ['Then people', 'began to fall ill.'], ['ill'], { size: 86, hlCol: red });
-    cap(39.50, 41.90, ['It was destroying', 'their blood.'], ['destroying', 'blood'], { size: 86, hlCol: red });
-    cap(42.06, 43.24, [''], [], { size: 10, off: 1 });
-    cap(41.98, 44.10, ['Doctors suspected', 'a tropical disease.'], ['tropical', 'disease'], { size: 80 });
-    cap(44.34, 46.72, ['She suspected', 'the powder.'], ['powder'], { size: 88 });
-    cap(47.40, 50.20, ['A physicist’s needle hit', 'the end of the scale.'], ['end', 'scale'], { size: 76, hlCol: red });
-    cap(50.36, 52.90, ['More than 100,000 people', 'had to be checked.'], ['100000'], { size: 76 });
-    cap(53.14, 55.40, ['Whole houses', 'were torn down.'], ['torn', 'down'], { size: 86 });
+    cap(39.40, 41.26, ['It was destroying', 'their blood.'], ['destroying', 'blood'], { size: 86, hlCol: red });
+    cap(41.36, 43.22, ['Doctors suspected', 'a tropical disease.'], ['tropical', 'disease'], { size: 80 });
+    cap(43.38, 45.18, ['She suspected', 'the powder.'], ['powder'], { size: 88 });
+    cap(45.32, 47.16, ['She carried it across', 'town by bus.'], ['bus'], { size: 82 });
+    cap(47.36, 49.50, ['The needle hit', 'the end of the scale.'], ['end', 'scale'], { size: 82, hlCol: red });
+    cap(49.62, 51.10, ['It was', 'cesium-137.'], ['cesium-137'], { size: 94, hlCol: red });
+    cap(51.24, 53.06, ['112,000 people', 'were checked.'], ['112000'], { size: 88 });
+    cap(53.20, 55.40, ['Whole houses', 'were torn down.'], ['torn', 'down'], { size: 86 });
     cap(55.90, 59.00, ['Four people', 'died.'], ['Four'], { size: 104, hlCol: red });
-    cap(61.20, 64.30, ['It had looked', 'like magic.'], ['magic'], { size: 92, hlCol: blue }); for (let i = CAPS.length - 1; i >= 0; i--) if (CAPS[i].off) CAPS.splice(i, 1); }
+    cap(61.20, 64.30, ['It had looked', 'like magic.'], ['magic'], { size: 92, hlCol: blue }); }
