@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><script src=_page.js data-mods="bm_beats,bm_cast,bm_act,bm_fire,bm_dance,bm_body,bm_chain,bm_props,bm_fire2"></script><script>
+window.ready=(async()=>{await bmFonts();initPost();})();window.LM=0;
+function wall(){const R=[];for(let i=0;i<15;i++){const h=300+330*hash(i+3);fiFamily(R,20+i*76,1500+30*Math.sin(i*2),h,h*.30,i+50,1,0,4);}return R;}
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';c.fillStyle=lg(c,0,0,0,H,[[0,'#160c10'],[1,'#3a1a12']]);c.fillRect(0,0,W,H);_litN=0;const t0=performance.now();
+ if(LM===0||LM===1){const R=wall(),S=[];for(let i=0;i<9;i++)fiFamily(S,330+i*52,520+Math.abs(i-4)*10,90+90*hash(i),40,i+190,1,14,3);if(LM){fiGlow(c,R,.7);fiTongues(c,R,t);fiTongues(c,S,t);}else{fiGlow(c,R,.7);f2Tongues(c,R,t);f2Tongues(c,S,t);}}
+ if(LM===2&&typeof burnTest==='function')burnTest(c,t);if(LM===3&&typeof f2Torch==='function'){f2Torch(c,540,1500,14,t,{ang:-1.4});f2Torch(c,200,700,4,t,{ang:-1.75});f2Torch(c,860,620,1.6,t,{ang:-1.5});}if(LM===4)embTest(c,t);if(LM===5){fiGlow(c,wall(),.7);f2Smoke(c,t,[200,1100,900,1300],16,3,{up:1100,s:560});f2Tongues(c,wall(),t);f2Smoke(c,t,[0,60,1080,220],12,8,{up:120,s:700,ceil:1,a:.9});}
+ console.log('draw',Math.round(performance.now()-t0));};
+</script>
+<script>
+// one man, the fire creeping over him; and a silhouette in embers
+function burnTest(c,t){const cam={x:0,y:112,z:430,f:3000,hy:900};const F={id:'perrin',co:'wild',wear:'flax',flax:'straw',seed:1,belt:0,Lt:LTF,pf:tt=>{const p=dnWildFn(0)(36.4+tt);return Object.assign({},p,{x:0,z:0,yaw:0});},e:el(EX.terror,{fire:1}),shadow:0};const K=bmSk(cam,F.pf,t,F),Kp=bmSk(cam,F.pf,t-.05,F);const hc=K.pr(K.hc);K.hd=[hc[0],hc[1],hc[2]*.071];const src=K.w3(fr.p(K.C,[15,1,6])),R=14+150*Math.pow(clamp(t/1.6),1.3);
+const B=f2Spread(K,Kp,1,src,R,{back:1,d:.40,h:44,t}),A=f2Spread(K,Kp,1,src,R,{d:.26,h:24,t});f2Smoke(c,t,[300,300,780,560],10,3,{up:700,s:420,a:.8});fiGlow(c,B.roots,.8);f2Tongues(c,B.roots,t);F.char=A.char;litLayer(c,x=>bmFig(x,cam,F,t),{mul:'#a8746a',warm:[[540,700,700,'#ffb070',.9],[700,1100,600,'#ff9a50',.8]],rims:[[-4,2,'#ff8c32',.55,1],[4,2,'#ffb04e',.6,1]]});const fc=K.hd[2]*300;f2Front(c,A.front,t);f2Tongues(c,A.roots.filter(r=>Math.abs(r.x-K.hd[0])>fc||r.y-r.h*1.1>K.hd[1]+240*K.hd[2]),t);}
+function embTest(c,t){const q=pooled('sil',W,H),x=q.getContext('2d');const cam={x:0,y:112,z:640,f:2300,hy:900};const F={id:'gaultier',co:'wild',wear:'flax',flax:'honey',seed:2,pf:tt=>{const p=dnWildFn(1)(56+tt);return Object.assign({},p,{x:0,z:0,yaw:0});},e:{},shadow:0};bmFig(x,cam,F,t);x.globalCompositeOperation='source-in';x.fillStyle='#140a0c';x.fillRect(0,0,W,H);glow(c,540,900,900,'#ff9a40',.8,'screen');f2Embers(c,t,q,[200,300,880,1500],.5,{dir:1,seed:3});}
+</script>

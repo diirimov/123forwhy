@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><canvas id=c width=1080 height=1920></canvas><script>window.BM_ROOT='../';
+document.write(['core','stage','k2_base','fx','bd5_hands','gz_face','gs_hand3','gz_hair','gz_body','gz_cast2','bm_ink','bm_beats','bm_narr','bm_cast','bm_act','bm_fire','bm_fire2','bm_dance','bm_dance2','bm_body','bm_chain','bm_props','bm_hall','bm_chamber','bm_sets2','bm_macro2','bm_water','bm_text','bm_shots','bm_shots2'].map(f=>`<script src="../src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await bmFonts();initPost();hlInit();cbInit();for(const f of ['s2Init','m2Init','w2Init','f2Init'])if(typeof window[f]==='function')await window[f]();SHOTS.length=0;})();
+window.FN='shT5';window.renderFrame=t=>{_litN=0;const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';c.fillStyle='#000';c.fillRect(0,0,W,H);c.save();eval(FN)(c,t);c.restore();post(c,t,{grade:'rgba(120,40,24,0.16)',vig:.66,grain:.075});};
+</script>

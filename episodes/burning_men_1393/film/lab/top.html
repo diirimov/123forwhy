@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><canvas id=c width=1080 height=1920></canvas><script>window.BM_ROOT='../';
+document.write(['core','stage','k2_base','fx','bd5_hands','gz_face','gs_hand3','gz_hair','gz_body','gz_cast2','bm_ink','bm_beats','bm_narr','bm_cast','bm_act','bm_fire','bm_dance','bm_body','bm_chain','bm_props','bm_hall','bm_chamber','bm_text','bm_shots','bm_shots2'].map(f=>`<script src="../src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await bmFonts();initPost();hlInit();SHOTS.length=0;})();
+const mk=(i,t)=>{const a=i/6*TAU+t*.9,R=95,p=k=>[Math.cos(a+k)*R,Math.sin(a+k)*R],[x,z]=p(0),yaw=Math.atan2(-Math.cos(a),-Math.sin(a)),h1=p(TAU/12),h0=p(-TAU/12);return{x,z,yaw,handL:h0.map(v=>v*.98),handR:h1.map(v=>v*.98),foot:[[x*1.5,z*1.5,i%2]],head:[x*.97,z*.97],lean:0};};
+window.FN='';window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.fillStyle='#8a5a38';c.fillRect(0,0,W,H);const V={x:0,z:0,s:4.3,rot:t*.2},M=[0,1,2,3,4,5].map(i=>[mk(i,t),mk(i,t-.05),i]);for(const p of ['shadow','feet','arms','body'])for(const [m,m0,i] of M)topMan(c,V,m,m0,i,t,p);post(c,t,{grade:'rgba(120,64,40,0.13)',vig:.5,grain:.07});};
+</script>
