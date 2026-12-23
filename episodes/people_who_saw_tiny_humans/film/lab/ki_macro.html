@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_beats','th_base','th_cast','th_tiny','ki_set'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';_litN=0;const p=Math.floor(t);
+if(p===0){const M=kiMacroShelf(x,t,{x:55});KI_FIGX.forEach((X,i)=>{const q=M.at(X);thTiny(x,q[0],q[1],14.5*q[2],{who:TINY[i],pose:TP.stand()},t);});}
+if(p===1)kiMacroShelf(x,t,{x:-45});
+if(p===2)kiMacroShelf(x,t,{view:'out',x:20,behind:(c,cam)=>litLayer(c,g=>thClara(g,cam,{x:15,y:-122,z:-80,pose:PZ({}),face:CF.dread,Lt:LT.lamp},t),LIGHT.lamp(t,{})),march:(c,pr)=>{for(let i=0;i<9;i++){const q=pr(-60+i*13,0,-15);thTiny(c,q[0],q[1],14*q[2],{who:TINY[i%6],yaw:1.1,turn:-0.8,pose:TP.step(0),L:TL.back},t);}}});
+if(p===3)kiMacroTable(x,t,{between:[[2,(c,pr)=>{const q=pr(2.5,75,0);thTiny(c,q[0],q[1],14.6*q[2],{who:'tGent',pose:TP.clap(1)},t);}]]});
+if(p===4)kiMacroSugar(x,t,{lift:3.2,tilt:.1,inside:(c,u)=>{}});
+if(p===5)kiMacroDrawer(x,t,{open:6});
+if(p===6)kiMacroKeyhole(x,t,{eye:(c,a,b,k)=>thTinyHead(c,'tGent',0.1*k,0.1*k,k/120*.95,{},LT.lamp,t)});
+if(p===7)kiMacroCurtain(x,t,{stand:(c,at,k)=>{const q=at(0,-1);thTiny(c,q[0],q[1],14.5*k,{who:'tGent',L:TL.back,pose:TP.stand()},t);}});
+if(p===8){const o={shadow:(c)=>{thTiny(c,560,1640,1330,{who:'tGent',pose:TP.point(1),shadow:0},t);}};const R=kiWallShadow(x,t,o);litLayer(x,c=>thClara(c,R.cam,{x:48,z:18,yaw:-.3,pose:PZ({pel:[0,40,0],cmp:.1}),face:CF.dread,Lt:LT.lamp},t),LIGHT.lamp(t,{x:250,y:1400}));kiWallLamp(x,t,o);}
+finish(x,t,{grade:'lamp'});};
+</script></body></html>

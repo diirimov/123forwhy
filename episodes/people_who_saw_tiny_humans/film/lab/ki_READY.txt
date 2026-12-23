@@ -21,4 +21,9 @@ Cameras that look good (lab/ki_room.html, t = 0.5, 1.5 ...):
   wide             { x 0, y 120, z 330, f 1150, hy 900 };  high { x 0, y 210, z 250, f 1250, hy 420 };  window { x -90, y 135, z 60, f 1500, hy 900 }
   figurines        { x 55, y 132, z -10, f 1800, hy 900 };  from the left { x 60, y 110, z 180, f 1500, hy 900, r .05 }
 Keep cam.z > -10 for the table, > 40 for the lamp. Grade 'lamp', in the morning 'morning'.
-kiMacroShelf, kiMacroTable and the other macros follow within the hour; kiMacroShelf(ctx, t, { x }) will return { y: ground line, k: px per cm (about 42), at(X, Z) -> [sx, sy, s] }.
+MACROS (all ready; lab/ki_macro.html). They return screen helpers so that tiny people can be placed in cm.
+kiMacroShelf(ctx, t, { x -75..95 (55), k 42 px/cm, gy 1600 screen y of the standing line, h 13 lens over the shelf, fig 0, hang 1, skip, fblur .12, near 1, lamp, neon, gain, time, pend }) -> { y, k, at(X, Z?, Y?) -> [sx, sy, s], edge }
+   view: 'out' looks from inside the dresser into the room: { x, k, gy, blur 17, behind(ctx, cam) people in the blurred room, march(ctx, pr) tiny people behind the cups }
+kiMacroTable(ctx, t, { cam, cup, sugar, cake, salt, book, glasses, spoon {A, B}, steam, jolt, between: [[z, fn(ctx, pr)]] tiny people at that depth, people(ctx, cam) the woman in the blurred room, blurPx }) -> { k, ground, at(X, Z, Y) }
+kiMacroSugar(ctx, t, { lift cm, tilt, inside(ctx, mouth) });  kiMacroDrawer(ctx, t, { open cm, heads(ctx, at, gap) });  kiMacroKeyhole(ctx, t, { eye(ctx, 0, 0, k), zoom });  kiMacroCurtain(ctx, t, { part cm, stand(ctx, at, k) })
+kiWallShadow(ctx, t, { shadow(ctx) drawn in any colour, sk, soft }) then people, then kiWallLamp(ctx, t, o)

@@ -1,6 +1,6 @@
 # THE PEOPLE WHO SAW TINY HUMANS: three music demos (A, B, C)
 
-Stage 1, music only (`../../BRIEF_MUSIC.md`). **Waiting for the user's selection.** No full track and no animation exists.
+Stage 1, music only (`../../BRIEF_MUSIC.md`). Demo A was approved on 2026-12-23; the full song is in `../full/`.
 
 | File (48 kHz, 24-bit stereo, -12.5 LUFS, loops without a seam) | BPM | Key | Length | Full groove | In one line |
 |---|---|---|---|---|---|

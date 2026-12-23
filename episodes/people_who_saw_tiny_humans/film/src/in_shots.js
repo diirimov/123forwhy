@@ -77,3 +77,7 @@ function inShot25(ctx, t) { const N = IN25.n, k = stepAt(t, N) - 1, at = i => i 
     const n2 = 1 + 1.1 * smooth(pu); inNeuron(ctx, 0, W / 2 + (1090 - W / 2) * n2, 760 + (1700 - 760) * n2, 1.25 * n2, 0.7, 0.35 * fire([8, 12, 15]), 0.85, 1); inNeuron(ctx, 1, W / 2 + (-30 - W / 2) * n2, 760 + (30 - 760) * n2, 1.0 * n2, 3.9, 0.3 * fire([5, 9, 13]), 0.8, 1); inFloaters(ctx, t, 0.5 * pu, 0.8, W / 2, 760, '#ffd9a0');
     inAdd(ctx, 0.8 * Math.exp(-(t - N[4]) / 0.05), '#ff9a30'); if (t >= N[15]) inAdd(ctx, 0.22 * Math.exp(-(t - N[15]) / 0.05), '#ffc060'); }
 sh(st(26, 0), st(27, 0), inShot25, { grade: 'inside', vig: 0.6 });
+// ============================================================================ 26 · 27.0-28.0 · four causes, one on each beat
+const IN26 = mv('BLOW').concat([st(28, 0)]);
+sh(st(27, 0), st(28, 0), function inShot26(ctx, t) { const T = IN26, k = clamp(stepAt(t + 1e-4, T) - 1, 0, 3), u = span(t, T[k], T[k + 1]), hit = Math.exp(-(t - T[k]) / 0.07), z = 1.035 + 0.05 * u + 0.05 * hit, sk = shake(t, 9 * hit, 3 + k, 14); ctx.save(); ctx.translate(W / 2 + sk.x, 860 + sk.y); ctx.rotate([0.012, -0.014, 0.010, -0.012][k] * (1 - 2 * u)); ctx.scale(z, z); ctx.translate(-W / 2, -860); [inC1, inC2, inC3, inC4][k](ctx, t, u); ctx.restore(); inAdd(ctx, 0.5 * Math.exp(-(t - T[k]) / 0.035), ['#fff0c8', '#c8d0ff', '#ffc88a', '#ffb060'][k]); }, { grade: 'clinic', vig: 0.5 });
+['VISION LOSS', 'MIGRAINE', 'DEMENTIA', 'A MUSHROOM'].forEach((w, i) => cap(IN26[i] + 0.02, IN26[i + 1] - 0.11, [w], [], { size: 70, y: 1390 }));
