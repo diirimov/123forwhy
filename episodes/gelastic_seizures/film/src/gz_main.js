@@ -10,7 +10,7 @@ cap(gb(16), 9.95, ['At first, his family', 'laughed with him.'], ['laughed']);
 cap(13.36, 15.6, ['Then they noticed', 'his eyes.'], ['eyes']);
 cap(19.56, 21.95, ['It happened again.'], ['again']);
 cap(22.2, 24.12, ['And again.'], ['again']);
-cap(27.05, 29.0, ['Even in his sleep.'], ['sleep']);
+cap(27.05, 29.0, ['Even in his sleep.'], ['sleep'], { y: 225 });
 cap(35.6, 36.98, ['Mom… I’m scared.'], ['scared'], { y: 1500, wordTimes: [[35.6, 36.02, 36.14]] });
 cap(37.25, 38.72, ['These were seizures.'], ['seizures']);
 cap(38.95, 41.05, ['A rare form of epilepsy.'], ['epilepsy'], { y: 225 });
