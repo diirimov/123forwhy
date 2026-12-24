@@ -11,8 +11,9 @@ NAME, BPM, SW, UP, LENGTH = "SCURVY_V1_MEDIEVAL_RAVE", 136, .5, 10, 60.
 T1 = ["0 2 F#5 1. | 2 1 E5 .8 | 3 1 F#5 .85 | 4 2 D5 1. | 6 1 E5 .8 | 7 1 C#5 .85 | 8 2 B4 1. | 10 1 F#5 .85 | 11 5 G#5 1.", "0 2 A5 1. | 2 1 G#5 .8 | 3 1 F#5 .85 | 4 2 G#5 1. | 6 1 E5 .8 | 7 1 F#5 .85 | 8 2 D5 1. | 10 1 E5 .85 | 11 5 C#5 1."]
 T1 += [T1[0], "0 2 F#5 1. | 2 1 G#5 .8 | 3 1 F#5 .85 | 4 2 A5 1. | 6 1 G#5 .85 | 7 5 B5 1."]
 T1B = "0 1 F#5 1. | 1 1 G#5 .75 | 2 1 F#5 .85 | 3 1 E5 .8 | 4 1 A5 1. | 5 1 B5 .75 | 6 1 G#5 .85 | 7 4 B5 1. | 12 1 F#5 .8 | 13 1 G#5 .85 | 14 1 A5 .9 | 15 1 B5 .95"           # the ending, with the fingers running
+T1C = T1B.replace("12 1 F#5 .8 | 13 1 G#5 .85 | 14 1 A5 .9 | 15 1 B5 .95", "12 1 B4 .8 | 13 1 C#5 .85 | 14 1 D5 .9 | 15 1 E5 .95")          # the second time it runs back to where the tune starts
 T2 = ["0 3 B5 1. | 3 3 B5 .9 | 6 2 A5 .95 | 8 3 F#5 1. | 11 5 A5 1.", "0 3 A5 1. | 3 3 A5 .9 | 6 2 G#5 .95 | 8 3 E5 1. | 11 5 G#5 1.", "0 3 G#5 1. | 3 3 G#5 .9 | 6 2 F#5 .95 | 8 2 E5 .9 | 10 2 F#5 .9 | 12 2 G#5 .95 | 14 2 A5 1.", "0 6 F#5 1. | 6 2 E5 .9 | 8 2 D5 .95 | 10 2 C#5 .9 | 12 4 B4 1."]
-CT = {24: "0 3 B5 1. | 3 3 B5 .9 | 6 2 A5 .95 | 8 3 F#5 1. | 11 5 B5 1.", 25: "0 3 C#6 1. | 3 3 B5 .9 | 6 2 G#5 .95 | 8 3 A5 1. | 11 5 C#6 1.", 26: "0 3 B5 1. | 3 3 B5 .9 | 6 2 A5 .95 | 8 3 F#5 1. | 11 5 B5 1.", 27: T1B}
+CT = {24: "0 3 B5 1. | 3 3 B5 .9 | 6 2 A5 .95 | 8 3 F#5 1. | 11 5 B5 1.", 25: "0 3 C#6 1. | 3 3 B5 .9 | 6 2 G#5 .95 | 8 3 A5 1. | 11 5 C#6 1.", 26: "0 3 B5 1. | 3 3 B5 .9 | 6 2 A5 .95 | 8 3 F#5 1. | 11 5 B5 1.", 27: T1C}
 CM = ["0 6 D4 | 6 5 F#4 | 11 5 E4", "0 4 C#4 | 4 4 B3 | 8 3 D4 | 11 5 C#4", "0 6 D4 | 6 5 F#4 | 11 5 E4", "0 4 D4 | 4 3 E4 | 7 9 F#4"]
 CH = {"Bm": "B3 D4 F#4 B4", "E": "B3 E4 G#4 B4", "A": "A3 C#4 E4 A4", "D": "A3 D4 F#4 A4", "F#m": "A3 C#4 F#4 A4"}
 P1 = [[(0, "Bm"), (11, "E")], [(0, "A"), (4, "E"), (8, "D"), (11, "F#m")], [(0, "Bm"), (11, "E")], [(0, "Bm"), (4, "A"), (6, "E"), (7, "Bm")]]; P2 = [[(0, "D")], [(0, "E")], [(0, "F#m")], [(0, "Bm"), (10, "F#m"), (12, "Bm")]]
@@ -41,6 +42,7 @@ def rhythm(D):
         if hot: hits(D, b, cut((".... ...4 .6.3 ...5", ".... ...4 .5.3 .456")[int(b) % 2]), "sn_g", "brk", 1., -.1); hits(D, b, cut("8... .... ..6. ...."), "kick_r", "brk", .5); hits(D, b, cut("8363 7363 8363 7365"), "hh_c", "brk", .35, -.3); hits(D, b, cut("...." "9..." "...." "9..."), "sn", "brk", .8, -.05)
         hat909(D, b, cut("..9. ..9. ..9. ..9."), .9 if hot else .7, .085, .12)
         tick909(D, b, cut("5.36 5.36 5.36 5.36" if hot else "4..5 4..5 4..5 4..5"))
+        if hot: hits(D, b, cut("6475 6475 6475 6475"), "maraca", "shk", 1., -.4)
         if hot: hits(D, b, cut("..8. ..8. ..8. ..85" if k[0] != "B" and k != "E2" else "5385 5385 5385 5385"), "tamb2", "tamb", 1., .4)
         if k in ("E1", "E2", "B2"): hits(D, b, cut("7.5. 7.5. 7.5. 7.5."), "ride", "ride", 1., -.35)
     for b, v in ((0, 1.), (4, .5), (8, .9), (12, .5), (16, .6), (20, .8), (24, 1.), (28, .7), (31, .9)): D.add("crash", S.drum("crash", .95) * 10, D.t(b), v, -.1); D.add("boom", S.drum("gran", .9, idx=5) * 10, D.t(b), v)
@@ -77,7 +79,7 @@ def song():
     for b in range(-2, 31):
         k = KIND[b]; c = CYC[b]; u = UPK.get(b, 0)
         if k in ("in", "A1", "A2", "teeth", "acid", "E1", "E2"):
-            tx = T1[c] if not (b in (7, 27)) else T1B; tx = W(tx, u - 12 * (u > 0 and False)); lutes(D, b, tx, 1., GAPS.get(b, ()), second=k in ("A1", "A2", "teeth", "acid", "E1", "E2") and b not in (18, 19))
+            tx = {7: T1B, 27: T1C}.get(b, T1[c]); tx = W(tx, u - 12 * (u > 0 and False)); lutes(D, b, tx, 1., GAPS.get(b, ()), second=k in ("A1", "A2", "teeth", "acid", "E1", "E2") and b not in (18, 19))
         if k in ("A1", "A2", "E1", "E2") and c == 3 and b not in (7, 27): stabs(D, b, ((12, 1.1, 1.), (14, 1.3, 1.)))
         if k in ("A2", "E1", "E2") and c != 3: stabs(D, b, ((13, .8, .8), (15, .8, .9)), .85)
         if k in ("A2", "B1", "teeth", "E1", "E2", "acid"):                                       # off the beat: the lute as a rhythm guitar
@@ -120,9 +122,10 @@ def song():
 
 
 INTRO = dict(kick=-1., sub=-1.5, donk=-3.5, lute=-2.5, hat=-1.5, ohat=-1.5, clap=-1.5, tabor=-1.5)
-T = dict(kick=-11.8, sub=-14.6, donk=-17.8, clap=-17.6, snare=-21.5, tabor=-23.5, brk=-22., ohat=-23.5, hat=-28., tamb=-27.5, ride=-28., crash=-26., boom=-23., toms=-22., rise=-26., tooth=-22.,
+T = dict(kick=-11.3, sub=-14.1, donk=-17.8, clap=-17.6, snare=-21.5, tabor=-23.5, brk=-22., ohat=-22.6, hat=-28., shk=-28.5, tamb=-27.5, ride=-28., crash=-26., boom=-23., toms=-22., rise=-26., tooth=-22.,
          lute=-15.6, rave=-19.0, strum=-23., arp=-22.5, stab=-18.5, pipe=-15.6, pipe2=-20.5, rec=-24., drone=-24., count=-21., acid=-20.5, wall=-21.)
-FX = dict(kick=dict(mono=1, soft=-1), sub=dict(mono=1, lp=300, pump=.7, hold=.03, rel=.07), donk=dict(hp=100, mono=1, pump=.55, hold=.02, rel=.06, lp=6500), clap=dict(soft=-4, room=.26, hp=380), snare=dict(soft=-3, room=.2), tabor=dict(hp=170, room=.14, punch=2), brk=dict(hp=160, lp=9500, squash=(-24., 6., .002, .08, .6, 8.), room=.05), ohat=dict(hp=4200, lp=11500, soft=-6, pump=.25), hat=dict(hp=5500, lp=12000, soft=-5), tamb=dict(hp=3500, lp=11000), ride=dict(hp=2500, lp=10500), crash=dict(hp=350, lp=10000, pump=.3), boom=dict(hp=28, lp=900, mono=1, pump=.5), toms=dict(soft=-2, room=.25, punch=2), rise=dict(hp=700, lp=9000), tooth=dict(hp=400, room=.3, echo=.25),
+FX = dict(kick=dict(mono=1, soft=-1), sub=dict(mono=1, lp=300, pump=.7, hold=.03, rel=.07), donk=dict(hp=100, mono=1, pump=.55, hold=.02, rel=.06, lp=6500), clap=dict(soft=-4, room=.26, hp=380), snare=dict(soft=-3, room=.2), tabor=dict(hp=170, room=.14, punch=2), brk=dict(hp=160, lp=9500, squash=(-24., 6., .002, .08, .6, 8.), room=.05), ohat=dict(hp=4200, lp=11500, soft=-6, pump=.25), hat=dict(hp=5500, lp=12000, soft=-5), shk=dict(hp=2500, lp=11000), tamb=dict(hp=3500, lp=11000), ride=dict(hp=2500, lp=10500), crash=dict(hp=350, lp=10000, pump=.3), boom=dict(hp=28, lp=900, mono=1, pump=.5), toms=dict(soft=-2, room=.25, punch=2), rise=dict(hp=700, lp=9000), tooth=dict(hp=400, room=.3, echo=.25),
           lute=dict(hp=170, soft=-3, punch=2, room=.16, plate=.12, echo=.05, eq=[("peak", 2600, .9, 2.), ("peak", 350, .9, -1.5)]), rave=dict(hp=170, pump=.35, room=.06, plate=.08, wide=.3), strum=dict(hp=350, room=.12, pump=.2), arp=dict(hp=350, plate=.14, echo=.08, pump=.35), stab=dict(hp=170, soft=-3, pump=.3, room=.18, plate=.16, wide=.25), pipe=dict(hp=250, room=.22, plate=.16, soft=-4, eq=[("peak", 3200, 1., -2.5)]), pipe2=dict(hp=250, room=.2, plate=.18, eq=[("peak", 3200, 1., -2.5)]), rec=dict(hp=500, lp=9000, room=.2, plate=.2), drone=dict(hp=180, lp=4500, pump=.6, room=.1), count=dict(hp=130, plate=.16, room=.2, pump=.3, eq=[("peak", 1500, .9, 2.)]), wall=dict(hp=240, lp=9000, pump=.92, hold=.045, rel=.17, plate=.10), acid=dict(hp=150, lp=7500, pump=.4, echo=.07, room=.05, wide=.2))
 TONE = house(-3., 1.5); LUFS, CEIL = -12.5, -2.0
+RIDES = dict(lute=[(20, 1.), (24, 1.5)], rave=[(20, 1.), (24, 1.5)], pipe=[(24, -2.5), (28, 0.)], wall=[(24, -1.)], acid=[(24, -2.5)], drone=[(24, -3.)], count=[(28, -1.)])            # the tune stays the loudest thing when the others join
 LEADS = ["lute", "rave", "pipe", "pipe2", "rec"]

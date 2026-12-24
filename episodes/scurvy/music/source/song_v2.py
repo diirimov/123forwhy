@@ -23,7 +23,7 @@ HUNT = {8: "C6 Bb5 Ab5 Gb5 F5", 9: "Bb5 C6 Gb5 Ab5 F5", 10: "C6 Bb5 Ab5 Gb5 F5",
 WEDGE = "Gb4 G4 Ab4 A4 Bb4 B4 C5 Db5".split()
 KIND = {-2.5: "in", -1.5: "in", -.5: "toll", **{b: "A1" for b in range(4)}, **{b: "A2" for b in range(4, 8)}, **{b: "bells" for b in range(8, 12)}, **{b: "iv" for b in range(12, 16)}, **{b: "P" for b in range(16, 20)}, **{b: "wedge" for b in range(20, 24)}, **{b: "C1" for b in range(24, 28)}, **{b: "C2" for b in range(28, 32)}, 32: "end"}
 CH = {"F5": "F3 C4 F4", "Gb": "Gb3 Db4 Gb4", "Db": "Ab3 Db4 F4", "Bb5": "F3 Bb3 F4"}
-PLAN = {b: [(0, "F5")] for b in range(-3, 33)}; PLAN.update({b: [(0, "Bb5")] for b in range(12, 16)}); PLAN.update({9: [(0, "Gb")], 11: [(0, "Gb"), (8, "F5")], 17: [(0, "Gb")], 18: [(0, "Db")], 19: [(0, "Gb"), (8, "F5")]})
+PLAN = {b: [(0, "F5")] for b in range(-3, 33)}; PLAN.update({b: [(0, "Bb5")] for b in range(12, 16)}); PLAN.update({9: [(0, "Gb")], 11: [(0, "Gb"), (8, "F5")], 17: [(0, "Gb")], 18: [(0, "Db"), (12, "Gb")], 19: [(0, "Gb"), (8, "F5")]})
 BASS = {-2.5: RB[0], -1.5: RB[1], -.5: "0 2.7 F1 1. | 3 2.7 F1 1. | 6 1.7 Gb1 1.", 32: "0 2.6 F1 1. | 3 .8 F1 .8 | 5 .8 F1 .8 | 6 .8 F1 1. | 7 .8 E2 .85", **DEM}
 for b in (0, 1, 2, 3, 4, 5, 6, 7, 24, 25, 26, 27, 28, 29, 30, 31): BASS[b] = RB[b % 2]
 _v = {3: "B1:Db2", 7: "B1:F2", 5: "B1:Eb2"}
@@ -33,7 +33,7 @@ for b in (7, 31): BASS[b] = "1 .8 F1 .75 | 2 .8 F1 .9 | 3 .9 F2 1. | 5 .8 F2 .8 
 for b in (4, 28): BASS[b] = RB[0].replace("11 1.7 Ab1 .95 | 13 .8 F1 .75", "11 1.7 B1 .95 | 13 .8 C2 .85")
 for b in range(12, 16): BASS[b] = W((RB[0] if b % 2 == 0 else BASS[1 if b == 13 else 3]), 5)
 for b in (16, 17, 18): r = ROOT[b]; BASS[b] = gal(r, NAME_(nn(r) + 12) if False else r[:-1] + str(int(r[-1]) + 1))
-BASS[19] = gal("Gb1", "Gb2", "F1", "F2")
+BASS[18] = BASS[18].replace("14 .9 Db2 .95 | 15 .9 Db3 .85", "14 .9 Gb1 .95 | 15 .9 Gb2 .85"); BASS[19] = gal("Gb1", "Gb2", "F1", "F2")
 for b in range(20, 24): BASS[b] = " | ".join(f"{s} .8 F1 {v}" for s, v in ((1, .75), (2, 1.), (3, .9), (5, .75), (6, 1.), (7, .9), (9, .75), (10, 1.), (11, .9), (13, .75), (14, 1.), (15, .9)) if not (b == 23 and s in (2, 6, 10, 13, 14, 15)) and not (b == 22 and s == 14))
 ROT = dict(a_play_mode="Mono", a_portamento=10, a_osc_1_shape=0, a_osc_1_unison_voices="3 voices", a_osc_1_unison_detune=12, a_osc_1_retrigger=True, a_osc_2_type="Classic", a_osc_2_shape=-100, a_osc_2_width_1=30, a_osc_2_mute=False, a_osc_2_volume=-2, a_osc_2_retrigger=True, a_filter_configuration="Serial 1", a_filter_1_type="LP OB-Xd 24 dB", a_filter_1_cutoff=330, a_filter_1_resonance=46, a_filter_1_feg_mod_amount=50,
            a_filter_eg_attack=2, a_filter_eg_decay=95, a_filter_eg_sustain=18, a_filter_eg_release=40, a_waveshaper_type="OJD", a_waveshaper_drive=13, a_amp_eg_attack=1, a_amp_eg_decay=260, a_amp_eg_sustain=72, a_amp_eg_release=12, a_velocity_vca_gain=-8)
@@ -41,14 +41,16 @@ ROT = dict(a_play_mode="Mono", a_portamento=10, a_osc_1_shape=0, a_osc_1_unison_
 
 def rhythm(D):
     for b, k in KIND.items():
-        end = 8 if b in (-.5, 32) else 16; hot = b >= 0; cut = lambda p: "".join(c if i < end else "." for i, c in enumerate(p.replace(" ", "")))
+        end = {-.5: 8, 32: 8, 23: 12}.get(b, 16); hot = b >= 0; cut = lambda p: "".join(c if i < end else "." for i, c in enumerate(p.replace(" ", "")))
         ks = {-.5: (0,), 23: (0, 2, 4, 6, 8, 10), 22: (0, 4, 8, 12, 14)}.get(b, tuple(range(0, end, 4))); club(D, b, ks, 1., 47, dec=.09, g=2.5, click=.65)
         if k == "bells":                                                          # the groove turns: hips instead of feet, the kick stays
             for st, v in ((3, .8), (6, 1.), (11, .8), (14, 1.)): smack(D, b, [st], v, .8, .55, 0., .4, .45); D.add("davul", davul(.95, D.k("dv"), 3., .6), D.t(b, st), v * .8, -.2)
             davuls(D, b, "9..8 ..8. 9..8 ..8.", "davul", 1., .1); hits(D, b, "5364 5364 5364 5365", "sleigh" if False else "maraca", "shk", 1., -.4); hits(D, b, "..6. .6.. ..6. .6.7", "dar_t", "dar", 1., .35)
         else:
             if k in ("C1", "C2"):                                                 # the hips again: the riff's wounds (3, 11) and the bells' answers (6, 14) are hit
-                for st, v in ((3, .95), (6, 1.), (11, .95), (14, 1.)): smack(D, b, [st], v, .40, .75, 0., .7, .5); D.add("davul", davul(.95, D.k("dv"), 3., .6), D.t(b, st), v * .6, -.2)
+                for st, v in ((3, .95), (6, 1.), (11, .95), (14, 1.)):
+                    D.add("davul", davul(.95, D.k("dv"), 3., .6), D.t(b, st), v * (.6 if k == "C1" else .8), -.2)
+                    if k == "C1" or st in (6, 14): smack(D, b, [st], v * (1. if k == "C1" else .75), .40, .75, 0., .7, .5)
                 if k == "C2": bigclap(D, b, (4, 12), 1., .8, .6)                    # the last four bars have both grooves at once
             elif k != "toll" and b != 23: bigclap(D, b, [s for s in (4, 12) if s < end], 1., .8, .75 if hot else .4)
             if b == 23: [smack(D, b, [s], .8, .8, .7) for s in (4, 8, 10)]
@@ -85,10 +87,10 @@ def song():
     for y, t in pipe([(t, d, m - 5, v, f) for t, d, m, v, f in q + p if at_(t, 12, 16) or at_(t, 18, 20)], idx=2, bag=.5): D.add("pipe2", y, t, 1., .4)       # parallel fourths below
     # the hurdy-gurdy: a wheel that never stops, a bridge that barks on the accents. It plays the riff with the pipes, two octaves at once, and holds chords in the bells' section
     for b in range(32):
-        g = [z for z in q + p if D.t(b) - .02 <= z[0] < D.t(b + 1) - .02]; c = [nn(x) for x in CH[PLAN[b][0][1]].split()]
-        if g: g = [(t, (g[i + 1][0] if i + 1 < len(g) else D.t(b + 1)) - t, m, v, f) for i, (t, d, m, v, f) in enumerate(g)]
-        for u, vv in ((0, 1.), (-12, .8)):
-            n_ = [(t, d, m + u, v, f) for t, d, m, v, f in g] if g else [(D.t(b), D.d(b, 0, 15.9), c[1] + 12 + u, .8, [])]; gurdy(D, "gurdy", D.t(b), D.d(b, 0, 16) * .995, n_, [(t, 1. if v > .95 else .6) for t, d, m, v, f in g] or [(D.t(b, s), 1.) for s in (2, 5, 7, 10, 13, 15)], f_dr=(c[0], c[0] + 7) if u == 0 else None, buzz=.6 if u == 0 else .3, dr=.25)
+        for i, (st, ch) in enumerate(PLAN[b]):                                    # one turn of the wheel per chord
+            en = PLAN[b][i + 1][0] if i + 1 < len(PLAN[b]) else 16; t0, t1 = D.t(b, st), D.t(b, en); g = [z for z in q + p if t0 - .02 <= z[0] < t1 - .02]; c = [nn(x) for x in CH[ch].split()]
+            g = [(t, (g[k + 1][0] if k + 1 < len(g) else t1) - t, m, v, f) for k, (t, d, m, v, f) in enumerate(g)]
+            for u in (0, -12): gurdy(D, "gurdy", t0, (t1 - t0) * .995, [(t, d, m + u, v, f) for t, d, m, v, f in g] or [(t0, (t1 - t0) * .99, c[1] + 12 + u, .8, [])], [(t, 1. if v > .95 else .6) for t, d, m, v, f in g] or [(D.t(b, k), 1.) for k in (2, 5, 7, 10, 13, 15) if st <= k < en], f_dr=c[:2] if u == 0 else None, buzz=.6 if u == 0 else .3, dr=.25)
     for a, z, u in ((0, 9, 0), (10, 11, 0), (12, 16, 5), (16, 17, 0), (19.5, 23.75, 0), (24, 32.4, 0)): drone(D, "drone", D.t(a), D.t(z) - D.t(a) - .03, [nn("F3") + u, nn("C4") + u], .7)
     # change ringing: one bell every three 16ths
     for b, row in HUNT.items():
@@ -97,7 +99,7 @@ def song():
     # in the last eight bars the bells know the tune too; in the procession they walk with it
     for b in range(24, 32):
         for st, l, m, v, fl in line(lead[b]):
-            if b % 2 or st in (3, 11): D.add("bell", bell(m + 12, .75, .34, D.k("be")), D.t(b, st), 1., .2)
+            if b % 2 and st in (3, 6, 8) or st in (3, 11): D.add("bell", bell(m + 12, .5, .30, D.k("be")), D.t(b, st), 1., .2)
     for b in range(16, 20):
         for st, l, m, v, fl in line(P[b - 16]):
             if l >= 3 and st in (0, 6, 12, 8): D.add("bell", bell(m + 12, .8, .6, D.k("be")), D.t(b, st), 1., -.2)
@@ -117,4 +119,5 @@ T = dict(kick=-11.7, sub=-14.6, synb=-16.4, clap=-17.8, snare=-22.5, davul=-21.,
 FX = dict(kick=dict(mono=1, soft=-1), sub=dict(mono=1, lp=300, pump=.8, hold=.03, rel=.06), synb=dict(hp=95, mono=1, pump=.6, hold=.02, rel=.05, eq=[("peak", 900, .9, 2.)], lp=6000), clap=dict(soft=-4, room=.26, hp=380), snare=dict(soft=-3, room=.22), davul=dict(hp=60, soft=-3, punch=3, room=.22, pump=.3), dar=dict(hp=200, room=.15), tabor=dict(hp=200, room=.1), shk=dict(hp=2500, lp=11000), tamb=dict(hp=3500, lp=11000), roll=dict(hp=170, room=.18), ohat=dict(hp=4200, lp=11500, soft=-6, pump=.25), hat=dict(hp=5500, lp=12000, soft=-5), ride=dict(hp=2500, lp=10500), crash=dict(hp=350, lp=10000, pump=.3), boom=dict(hp=28, lp=900, mono=1, pump=.5), rise=dict(hp=700, lp=9000),
           pipe=dict(hp=220, room=.22, plate=.16, soft=-4, eq=[("peak", 3200, 1., -2.5), ("peak", 800, .8, 1.5)]), pipehi=dict(hp=450, lp=9000, room=.2, plate=.2, eq=[("peak", 3200, 1., -3.)]), pipe2=dict(hp=220, room=.2, plate=.18, eq=[("peak", 3200, 1., -2.5)]), gurdy=dict(hp=170, lp=7000, pump=.35, room=.10, soft=-4, eq=[("peak", 1400, .9, 2.)]), drone=dict(hp=150, lp=4500, pump=.6, room=.1), bell=dict(hp=350, lp=10500, soft=-4, room=.12, plate=.16, echo=.10), harp=dict(hp=400, plate=.15), brass=dict(hp=120, room=.2, plate=.12, pump=.3, eq=[("peak", 1500, .9, 2.)]))
 TONE = house(-3., 1.5); LUFS, CEIL = -12.5, -2.0
+RIDES = dict(pipe=[(16, 1.), (20, .5), (24, 1.)], brass=[(24, -2.)], drone=[(24, -1.5)])                                                  # the tune stays the loudest thing when the others join
 LEADS = ["pipe", "pipehi", "pipe2", "gurdy", "bell"]

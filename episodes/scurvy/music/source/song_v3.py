@@ -15,15 +15,16 @@ ROUND = [M[0].replace("11 2 B4", "11 2 A4"), M[1], M[2].replace("11 2 B4", "11 2
 N = ["0 3 A5 .95 | 3 5 D6 1. | 8 3 C#6 .95 | 11 5 A5 1.", "0 3 G#5 .95 | 3 5 C#6 1. | 8 3 B5 .95 | 11 5 G#5 1.", "0 3 F#5 .95 | 3 5 B5 1. | 8 3 A5 .95 | 11 2 F#5 .9 | 13 3 G#5 1.", "0 3 E5 .95 | 3 5 G#5 1. | 8 3 F#5 .95 | 11 5 G#5 1."]
 N += [N[0], N[1], "0 3 F#5 .95 | 3 5 B5 1. | 8 3 A5 .95 | 11 5 G#5 1.", "0 3 F#5 1. | 3 2 E5 .9 | 5 9 F#5 1."]
 DOT = "F#5 E5 F#5 A5 C#5 B4 C#5 D5 C#5 D5 F#5 E5 C#5 E5 A5 G#5".split(); DOTB = "F#1 F#1 F#1 F#1 A1 A1 A1 D2 D2 D2 D2 A1 A1 A1 D2 C#2".split()
-REEL = ["F#5 F#5 E5 F#5 A5 F#5 E5 C#5 C#5 B4 C#5 E5 F#5 E5 C#5 B4", "D5 D5 C#5 D5 F#5 D5 C#5 A4 E5 D5 C#5 E5 A5 E5 C#5 E5", "F#5 F#5 E5 F#5 A5 F#5 E5 C#5 C#5 E5 F#5 A5 B5 A5 F#5 E5", "A5 G#5 F#5 E5 F#5 A5 G#5 E5 F#5 C#5 F#5 G#5 A5 B5 C#6 E6"]
+REEL = ["F#5 F#5 E5 F#5 A5 F#5 E5 C#5 C#5 B4 C#5 E5 F#5 E5 C#5 B4", "D5 D5 C#5 D5 F#5 D5 C#5 A4 E5 D5 C#5 E5 A5 E5 C#5 E5", "F#5 F#5 E5 F#5 A5 F#5 E5 C#5 C#5 E5 F#5 A5 B5 A5 F#5 E5", "A5 G5 F#5 E5 F#5 A5 G5 E5 F#5 C#5 F#5 G#5 A5 B5 C#6 E6"]
 CH = {"F#m": "F#3 C#4 F#4 A4", "D": "F#3 D4 A4 D5", "A": "E3 A3 E4 C#5", "E": "E3 B3 E4 G#4", "C#m": "E3 C#4 G#4 C#5", "G": "G3 D4 G4 B4", "Bm": "F#3 B3 F#4 D5"}
 KIND = {-2.5: "pick", -2: "in", -1: "in", **{b: "A1" for b in range(4)}, **{b: "A2" for b in range(4, 8)}, **{b: "dot" for b in range(8, 11)}, **{b: "N" for b in range(11, 19)}, **{b: "reel" for b in range(19, 23)}, **{b: "round" for b in range(23, 31)}}
 PM = [[(0, "F#m")], [(0, "D"), (8, "A")], [(0, "F#m")], [(0, "A"), (3, "G"), (8, "F#m")]]
-PLAN = {-2.5: [(0, "F#m")], -2: PM[0], -1: PM[1], **{b: PM[b % 4] for b in range(8)}, 8: [(0, "F#m"), (12, "A")], 9: [(0, "A"), (5, "D")], 10: [(0, "D"), (1, "A"), (10, "D"), (13, "C#m")], **{b: [(0, c)] for b, c in zip(range(11, 19), ("D", "C#m", "Bm", "C#m", "D", "C#m", "Bm", "F#m"))}, **{b: PM[b - 19] for b in range(19, 23)}, 23: PM[0], 24: PM[1], 25: PM[1], 26: PM[3], 27: PM[0], 28: PM[1], 29: PM[1], 30: PM[3]}
+PLAN = {-2.5: [(0, "F#m")], -2: PM[0], -1: PM[1], **{b: PM[b % 4] for b in range(8)}, 8: [(0, "F#m"), (12, "A")], 9: [(0, "A"), (5, "D")], 10: [(0, "D"), (1, "A"), (10, "D"), (13, "C#m")], **{b: [(0, c)] for b, c in zip(range(11, 19), ("D", "C#m", "Bm", "C#m", "D", "C#m", "Bm", "F#m"))}, **{b: PM[b - 19] for b in range(19, 23)}, 23: PM[0], 24: PM[1], 25: PM[1], 26: PM[3], 27: PM[3], 28: PM[1], 29: PM[1], 30: PM[3]}
 hy = lambda r, a, c, r2=None: f"2 1.7 {r} 1. | 5 1.2 {r} .8 | 7 .8 {a} .85 | 10 1.7 {r2 or r} 1. | 13 1.2 {c} .85 | 15 .8 {r2 or r} .8"
 BM = [hy("F#1", "C#2", "E2"), hy("D2", "D2", "C#2", "A1"), hy("F#1", "C#2", "E2"), "2 .9 A1 1. | 3 1.6 G1 1. | 5 1.2 G1 .8 | 7 .8 G1 .85 | 10 1.7 F#1 1. | 13 1.6 E2 .85"]; BM[1] = BM[1].rsplit(" | ", 1)[0]
 BASS = {-2.5: "2 1.7 F#1 1. | 5 1.2 F#1 .8 | 7 .8 E2 .85", -2: BM[0], -1: " | ".join(BM[1].split(" | ")[:4]), **{b: BM[b % 4] for b in range(8)}, **{b: hy(*x) if b % 2 == 0 else hy(*x).rsplit(" | ", 1)[0] for b, x in zip(range(11, 19), (("D2", "A2", "D2"), ("C#2", "G#2", "B1"), ("B1", "F#2", "A1"), ("C#2", "G#2", "B1"), ("D2", "A2", "D2"), ("C#2", "G#2", "B1"), ("B1", "F#2", "A1"), ("F#1", "C#2", "E2")))},
-        **{b: BM[b - 19] for b in range(19, 23)}, 23: BM[0], 24: BM[1], 25: BM[1], 26: BM[3], 27: BM[0], 28: BM[1], 29: BM[1], 30: BM[3] + " | 15 .8 E2 .85"}
+        **{b: BM[b - 19] for b in range(19, 23)}, 23: BM[0], 24: BM[1], 25: BM[1], 26: BM[3], 27: BM[3], 28: BM[1], 29: BM[1], 30: BM[3] + " | 15 .8 E2 .85"}
+for b in (19, 21, 23): BASS[b] = BASS[b].rsplit(" | ", 1)[0]                                                                    # the half step of the kick stands there
 for i, n in enumerate(DOTB): b, st = 8 + 3 * i // 16, 3 * i % 16; BASS[b] = (BASS[b] + " | " if b in BASS else "") + f"{st} 2.2 {n} {1. if i % 2 == 0 else .9}"
 
 
@@ -43,8 +44,9 @@ def rhythm(D):
         for i in range(4): D.add("feet", S.drum("stomp2", .95, pitch=-2, idx=i + b) * 10, D.t(b) + .006 * i, v * .6, (-.6, .5, -.2, .3)[i])
         for i in range(3): D.add("sleigh", S.drum("sleigh", .95, idx=i) * 10, D.t(b, i * 2), v * (1.4, 1., .7)[i], (-.5, .5, 0.)[i])
         D.add("crash", S.drum("piatti", .9) * 10, D.t(b), v * .8, .2)
-    for b, st0, n in ((-1, 12, 6), (7, 12, 6), (10, 12, 6), (22, 8, 12), (30, 12, 6)):                                                     # the skip in triplets: heels and frame drum
+    for b, st0, n in ((-1, 12, 6), (7, 12, 6), (10, 12, 6), (30, 12, 6)):                                                     # the skip in triplets: heels and frame drum
         for i in range(n): st = st0 + i * 2 / 3; tm = D.t(b) + st * D.beat / 4; D.add("heel", S.drum("heel", .6 + .35 * i / n) * 10, tm, 1.2 + .6 * i / n, (-.4, .4)[i % 2]); D.add("frame", S.drum("fr_s", .5 + .45 * i / n, pitch=i % 3) * 10, tm, .6 + .3 * i / n, .1)
+    for i in range(8): D.add("heel", S.drum("heel", .6 + .045 * i) * 10, D.t(22, 8 + i), 1.2 + .08 * i, (-.4, .4)[i % 2]); D.add("frame", S.drum("fr_s", .5 + .06 * i, pitch=i % 3) * 10, D.t(22, 8 + i), .6 + .04 * i, .1)
     for b, L in ((3, ((11, .8, 3), (13, .85, 1), (15, .9, 0))), (14, ((13, .85, 2), (15, .9, 0))), (18, ((10, .8, 4), (11, .7, 4), (13, .85, 2), (14, .8, 1), (15, .95, 0))), (26, ((11, .8, 3), (13, .85, 1), (15, .9, 0)))):
         for st, v, q in L: D.add("frame", davul(v, D.k("dv"), q + 1.), D.t(b, st), .9, .3 if q else -.2)
     for b, d, v in ((0, .43, .7), (11, .40, .6), (23, .85, .9)): D.add("rise", swell(d, b + 5, 1500, 11000), D.t(b) - d - .004, v)
@@ -121,4 +123,5 @@ T = dict(kick=-11.8, sub=-14.4, bass=-17.6, tagel=-21.5, clap=-17.8, snare=-23.,
 FX = dict(kick=dict(mono=1, soft=-1), sub=dict(mono=1, lp=300, pump=.75, hold=.03, rel=.07), bass=dict(hp=95, lp=5000, mono=1, pump=.55, hold=.02, rel=.06), tagel=dict(hp=130, lp=7000, mono=1, pump=.3), clap=dict(soft=-4, room=.28, hp=380), snare=dict(soft=-3, room=.2), sleigh=dict(hp=3000, lp=12000, soft=-5, room=.08), frame=dict(hp=70, soft=-3, punch=3, room=.2, pump=.3), tabor=dict(hp=200, room=.1), heel=dict(hp=150, room=.15), shk=dict(hp=2500, lp=11000), tamb=dict(hp=3500, lp=11000), roll=dict(hp=170, room=.18), ohat=dict(hp=4200, lp=11500, soft=-6, pump=.25), hat=dict(hp=5500, lp=12000, soft=-5), ride=dict(hp=2500, lp=10500), crash=dict(hp=350, lp=10000, pump=.3), boom=dict(hp=28, lp=900, mono=1, pump=.5), rise=dict(hp=1200, lp=11000),
           fid=dict(hp=230, soft=-3, punch=2, room=.22, plate=.18, eq=[("peak", 2900, 1., -2.)]), frost=dict(hp=170, lp=9000, pump=.35, plate=.14, echo=.06), low=dict(hp=130, room=.15, plate=.12, soft=-4, pump=.2), feet=dict(hp=45, room=.25, punch=2, soft=-3), ice=dict(hp=450, lp=11000, soft=-4, plate=.22, echo=.14, room=.08), rec=dict(hp=350, lp=9500, room=.2, plate=.26, echo=.10), sing=dict(hp=170, plate=.25, room=.2, eq=[("peak", 2900, 1., -2.)]), pipe=dict(hp=250, room=.2, plate=.2, soft=-4, eq=[("peak", 3200, 1., -2.5)]), pad=dict(hp=200, lp=5000, pump=.9, hold=.05, rel=.2, plate=.2), pah=dict(hp=300, room=.12, plate=.12, pump=.2), drone=dict(hp=180, lp=4500, pump=.6, room=.1))
 TONE = house(-4.5, 1.5); LUFS, CEIL = -12.5, -2.0
+RIDES = dict(fid=[(19, 1.), (23, .5)], low=[(23, -1.)], ice=[(19, -1.), (23, -.5)], rec=[(28, -1.)])
 LEADS = ["fid", "frost", "ice", "rec", "low"]
