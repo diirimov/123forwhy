@@ -10,14 +10,14 @@ const TTL = { a: st(3, 0), out: 6.50 };
 POSTFN.push((ctx, t) => { if (t < TTL.a - 0.001 || t > TTL.out + 0.2) return; const u = t - TTL.a, out = 1 - smooth(span(t, TTL.out, TTL.out + 0.17)), pop = (q, d = 0.012) => i => easeOut(clamp((t - q + 0.014 - i * d) / 0.14), 3), k = 1 + 0.018 * Math.min(1, u / 2.7) + 0.012 * kickE(t, 0.10);
     ctx.save(); ctx.translate(W / 2, 560); ctx.scale(k, k); ctx.translate(-W / 2, -560); { const g = ctx.createRadialGradient(540, 560, 60, 540, 560, 640); g.addColorStop(0, `rgba(10,2,12,${0.50 * out * smooth(u / 0.2)})`); g.addColorStop(1, 'rgba(10,2,12,0)'); ctx.fillStyle = g; ctx.fillRect(-100, -100, W + 200, 1400); }
     const fl = i => 3.0 * Math.sin(t * 1.9 + i * 0.55);
-    // one of them drills past behind the letters, one in front
-    const g1 = span(t, 4.0, 6.7), g2 = span(t, 4.75, 6.75); if (out > 0.02 && g1 > 0 && g1 < 1) { ctx.save(); ctx.globalAlpha = out; tpGerm(ctx, lerp(-260, 1240, g1), lerp(700, 470, g1) + 10 * Math.sin(t * 3), -0.16, 430, { ph: t * 1.7, flex: 0.10, fl: t * 0.4, coils: 10 }); ctx.restore(); }
+    // two of them drill past, under the letters and between the lines
+    const g1 = span(t, 4.0, 6.7), g2 = span(t, 4.75, 6.75); if (out > 0.02 && g1 > 0 && g1 < 1) { ctx.save(); ctx.globalAlpha = out; tpGerm(ctx, lerp(-260, 1240, g1), lerp(948, 892, g1) + 8 * Math.sin(t * 3), -0.04, 430, { ph: t * 1.7, flex: 0.10, fl: t * 0.4, coils: 10 }); ctx.restore(); }
     ttWord(ctx, TT.a, 512, { a: out, in: pop(st(3, 0), 0.010), max: 968, big: 0.45, dy: fl }); ttWord(ctx, TT.b, 660, { a: out, in: pop(st(3, 6)), max: 620, dy: i => 2 * Math.sin(t * 1.7 + i) }); ttWord(ctx, TT.c, 806, { a: out, in: pop(st(3, 8)), max: 850, dy: i => 2 * Math.sin(t * 1.6 + i + 2) });
-    if (out > 0.02 && g2 > 0 && g2 < 1) { ctx.save(); ctx.globalAlpha = out; tpGerm(ctx, lerp(1330, -240, g2), lerp(560, 742, g2) + 12 * Math.sin(t * 2.6), Math.PI - 0.12, 300, { ph: t * 1.8, flex: 0.12, fl: t * 0.5, coils: 9 }); ctx.restore(); }
+    if (out > 0.02 && g2 > 0 && g2 < 1) { ctx.save(); ctx.globalAlpha = out; tpGerm(ctx, lerp(1330, -240, g2), lerp(560, 556, g2) + 4 * Math.sin(t * 2.6), Math.PI, 260, { ph: t * 1.8, flex: 0.12, fl: t * 0.5, coils: 9 }); ctx.restore(); }
     ctx.restore(); });
 // ---------------------------------------------------------------- the one spoken line
 const NARR = { t0: 0.10, len: 3.51 }, RD = '#ff5a46', GD = '#f2c063';
-{ const w = q => q.map(v => NARR.t0 + v - 0.03); cap(0.06, 1.50, ['In the 1800s,'], ['1800s'], { hlCol: GD, size: 74, wordTimes: [w([0.0, 0.12, 0.26])] }); cap(1.53, 3.62, ['syphilis was spreading', 'across Europe.'], ['syphilis'], { hlCol: RD, size: 70, wordTimes: [w([1.48, 1.98, 2.12]), w([2.62, 2.96])] }); }
+{ const w = q => q.map(v => NARR.t0 + v - 0.03); cap(0.06, 1.42, ['In the 1800s,'], ['1800s'], { hlCol: GD, size: 74, wordTimes: [w([0.0, 0.12, 0.26])] }); cap(1.55, 3.62, ['syphilis was spreading', 'across Europe.'], ['syphilis'], { hlCol: RD, size: 70, wordTimes: [w([1.48, 1.98, 2.12]), w([2.62, 2.96])] }); }
 cap(7.50, 10.40, ['Syphilis spreads', 'through sexual contact.'], ['Syphilis'], { hlCol: RD });
-cap(10.70, 12.14, ['Weeks later...'], ['later'], { hlCol: GD });
+cap(10.70, 12.07, ['Weeks later...'], ['later'], { hlCol: GD });
 cap(12.36, 14.06, ['A painless', 'sore appeared.'], ['painless'], { hlCol: RD, y: 1520 });

@@ -1,0 +1,11 @@
+720000 samples = 15.000 s, -14.00 LUFS, true peak -3.22 dBTP, song gain -2.42 dB
+narration 0.10-3.40 s, music ducked 5.0 dB there; voice over music 300-4000 Hz: 6.7 dB; music under the voice -21.7 LUFS, voice -13.4 LUFS, music after the drop -14.6 LUFS
+    1.100  a gown passes  -13 LU to the song there
+    2.320  a gown passes  -13 LU to the song there
+    2.800  a gown passes  -14 LU to the song there
+    3.600  the mirror  -9.5 LU to the song there
+    8.120  a gown passes  -13 LU to the song there
+    9.020  a gown passes  -14 LU to the song there
+   10.330  the door closes  -5.5 LU to the song there
+   11.180  his sleeve  -14 LU to the song there
+   12.800  his sleeve  -14 LU to the song there
