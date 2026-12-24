@@ -1,7 +1,7 @@
-720000 samples = 15.000 s, -14.00 LUFS, true peak -2.67 dBTP, song gain -2.58 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
-song untouched where nothing is laid over it (8 % of the preview): max deviation 5.55e-17
+720000 samples = 15.000 s, -14.00 LUFS, true peak -2.61 dBTP, song gain -2.60 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
+song untouched where nothing is laid over it (6 % of the preview): max deviation 5.55e-17
 narration 0.04-3.55 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +7.7 dB, weakest tenth +1.9 dB
-effects as a whole -14.2 dB against the song
+effects as a whole -13.8 dB against the song
 
   0.000 s  -21.0 dB  light rain
   0.000 s  -15.0 dB  her heels
@@ -31,14 +31,14 @@ effects as a whole -14.2 dB against the song
   5.850 s  -17.0 dB  dawn wind
   6.269 s   -9.0 dB  the carman's boots
   6.716 s   -9.0 dB  the carman's boots
-  6.780 s  -13.0 dB  his breath stops
-  7.960 s  -11.0 dB  the constable's boots
+  6.860 s  -14.0 dB  his breath stops
+  7.700 s  -12.0 dB  the carman, horror
   8.050 s  -16.0 dB  the lantern's handle
-  8.408 s  -11.0 dB  the constable's boots
+  8.060 s  -11.0 dB  the constable's boots
   8.410 s  -16.0 dB  the lantern's handle
+  8.508 s  -11.0 dB  the constable's boots
   8.800 s  -16.0 dB  the lantern's handle
-  8.855 s  -11.0 dB  the constable's boots
-  9.050 s  -10.0 dB  he kneels
+  9.140 s  -10.0 dB  he kneels
   9.860 s  -13.0 dB  he breathes in
   9.900 s  -16.0 dB  the lantern's handle
  10.300 s  -16.0 dB  the lantern's handle
@@ -48,9 +48,9 @@ effects as a whole -14.2 dB against the song
  11.755 s   -7.0 dB  the paper lands
  12.090 s  -11.0 dB  it trembles
  12.600 s  -12.0 dB  the clerk
- 13.095 s   -6.0 dB  the door
- 13.330 s   -9.0 dB  the key
- 13.550 s   -7.0 dB  the bolt
+ 13.142 s   -6.0 dB  the door
+ 13.325 s   -9.0 dB  the key
+ 13.545 s   -7.0 dB  the bolt
  13.790 s  -18.0 dB  rain
  13.881 s   -9.0 dB  running
  13.993 s   -9.0 dB  running

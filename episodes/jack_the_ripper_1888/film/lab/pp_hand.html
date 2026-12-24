@@ -1,9 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['pp_set']</script><script src="lab/_page.js"></script><script>
-window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=ppFrontInk(),b=ppInsideInk(1);PPC.front=ppPage(a,3,b);})();
-window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#77808a';c.fillRect(0,0,W,H);
- const V_=[{ang:-0.6,roll:Math.PI-0.8,pitch:0.1,th:[0.6,0.9,0.1,0.15]},{ang:-0.6,roll:Math.PI-1.1,pitch:0.1,th:[0.6,0.9,0.05,0.15]},{ang:-0.8,roll:Math.PI-1.4,pitch:0.1,th:[0.5,0.9,0.05,0.1]},{ang:-0.6,roll:Math.PI-1.1,pitch:0,th:[0.45,1.1,0.0,0.1]},{ang:-0.5,roll:Math.PI-1.25,pitch:0.2,th:[0.7,0.8,-0.05,-0.1]},{ang:-0.9,roll:Math.PI-1.0,pitch:0.2,th:[0.5,1.2,-0.05,-0.1]}];
- const only=t%1>.5;
- V_.forEach((v,i)=>{const X=40+(i%2)*540,Y=430+Math.floor(i/2)*600,o={ang:v.ang,roll:v.roll,pitch:v.pitch,side:-1,pose:{c:[[0.12,0.3],[0.12,0.32],[0.16,0.34],[0.2,0.4]],sp:0.05,th:v.th},skin:SKD.clerk,lx:-0.4,ink:'#2a1410'};
-  gsHand3(c,X+60,Y,360,o);ppSleeve(c,X+60-20*Math.cos(v.ang),Y-20*Math.sin(v.ang),X-150,Y+260,19);
-  if(only){c.save();c.beginPath();c.rect(X+140,Y-420,400,560);c.clip();c.drawImage(PPC.front,X+140,Y-900,880,1173);c.restore();c.save();tubePath(c,ppThumb(X+60,Y,360,o),4);c.clip();gsHand3(c,X+60,Y,360,o);c.restore();}});
-};</script></body></html>

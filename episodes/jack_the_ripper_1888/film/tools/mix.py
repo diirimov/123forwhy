@@ -64,17 +64,17 @@ for i in range(9): put(3.20 + i * B / 2 + (.055 if i % 2 else 0), hoof(1 + .05 *
 put(3.582 - .004, add(1.1, (0, 1, boom(44, 1., .6)), (0, .5, knock(.6))), -7, 0, "the title", .30); put(4.365, add(.7, (0, .8, whoosh(.16, 2500, 11000, .7)), (.03, .7, ring(2300, .55))), -13, .1, "the blade"); put(4.930, add(.5, (0, 1, heel(.60, .4, 31)), (0, .8, boom(56, .3, .2))), -6, .1, "his one step", .30)
 # 5 Buck's Row
 for i, q in enumerate((5.821, 6.269, 6.716)): put(q, heel(.80, .35, 40 + i), -9, 0, "the carman's boots")
-put(6.78, breath_(.36, 8), -13, 0, "his breath stops"); put(5.85, wind(1.9, 6), -17, 0, "dawn wind")
+put(6.86, breath_(.30, 8), -14, 0, "his breath stops"); put(7.70, breath_(.34, 18), -12, 0, "the carman, horror"); put(5.85, wind(1.9, 6), -17, 0, "dawn wind")
 # 6-9 the lantern
 for i, q in enumerate((8.05, 8.41, 8.80, 9.90, 10.30)): put(q, add(.4, (0, 1, squeak(520 + 60 * (i % 2), .13, i)), (.03, .5, modal([(880, 1, .05), (1730, .6, .04)], .25, .3, 300))), -16, (-1) ** i * .2, "the lantern's handle")
-for i, q in enumerate((7.96, 8.408, 8.855)): put(q, heel(.74, .35, 50 + i), -11, -.1, "the constable's boots")
-put(9.05, add(.5, (0, 1, cloth(.34, 300, 2600)), (.20, .9, knock(.9))), -10, 0, "he kneels"); put(9.86, breath_(.40, 9), -13, 0, "he breathes in")
+for i, q in enumerate((8.06, 8.508)): put(q, heel(.74, .35, 50 + i), -11, -.1, "the constable's boots")
+put(9.14, add(.6, (0, 1, cloth(.34, 300, 2600)), (.28, .9, knock(.9))), -10, 0, "he kneels"); put(9.86, breath_(.40, 9), -13, 0, "he breathes in")
 # 10-12 the press and the paper
 put(10.746, machine(1.03, 4.4667 / 2 * 2), -8, 0, "the press", .24)
 for q in (10.746 + B, 11.35): put(q, paper(.22, int(q * 10)), -13, .3, "papers fly out")
 put(11.755, add(.5, (0, 1, paper(.3, 3)), (0, .9, knock(1.3))), -7, 0, "the paper lands", .26); put(12.09, paper(.34, 6), -11, 0, "it trembles"); put(12.60, breath_(.34, 12), -12, 0, "the clerk")
 # 13 the lock
-put(13.095, slam(), -6, 0, "the door", .30); put(13.33, add(.25, (0, 1, metal(2.1, .16)), (.07, .8, click(260))), -9, .15, "the key"); put(13.55, add(.3, (0, .7, squeak(300, .05, 3)), (.04, 1, metal(1.3, .24)), (.04, .8, knock(1.6))), -7, .15, "the bolt", .26)
+put(13.142, slam(), -6, 0, "the door", .30); put(13.325, add(.25, (0, 1, metal(2.1, .16)), (.07, .8, click(260))), -9, .15, "the key"); put(13.545, add(.3, (0, .7, squeak(300, .05, 3)), (.04, 1, metal(1.3, .24)), (.04, .8, knock(1.6))), -7, .15, "the bolt", .26)
 # 14 he runs
 for i, q in enumerate((13.881, 13.993, 14.104, 14.216)): put(q, add(.3, (0, 1, heel(.78, .6, 60 + i)), (0, .5, splash(.25, 9 + i))), -9, (-1) ** i * .15, "running")
 put(13.79, rain(.56, 8), -18, 0, "rain")
