@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1800" height="1900"></canvas><script>window.LAB=1;window.MORE=['fb_set']</script><script src="lab/_page.js"></script><script>window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+const HH=[
+ {n:'pinchA r.42',pose:fbPinch,roll:.42,pitch:-.3,ang:-1.2},
+ {n:'B',pose:{c:[[.45,.55],[.72,.8],[.95,1.05],[1.05,1.1]],sp:0,th:[.22,1.05,.25,.4]},roll:.42,pitch:-.3,ang:-1.2},
+ {n:'C',pose:{c:[[.45,.55],[.72,.8],[.95,1.05],[1.05,1.1]],sp:0,th:[.15,1.2,.1,.5]},roll:.8,pitch:-.3,ang:-1.2},
+ {n:'D',pose:{c:[[.55,.55],[.72,.8],[.95,1.05],[1.05,1.1]],sp:0,th:[.3,1.2,.3,.2]},roll:1.1,pitch:-.2,ang:-1.2},
+ {n:'E',pose:'pinch',roll:1.1,pitch:-.2,ang:-1.2},
+ {n:'F',pose:'pinch',roll:.7,pitch:-.4,ang:-1.2},
+ {n:'point',pose:{c:[[.06,.12],[1.15,1.45],[1.25,1.5],[1.3,1.5]],sp:0,th:[.4,1.0,.4,.5]},roll:.1,pitch:0,ang:-1.2},
+ {n:'point side -',pose:{c:[[.06,.12],[1.15,1.45],[1.25,1.5],[1.3,1.5]],sp:0,th:[.4,1.0,.4,.5]},roll:.2,pitch:-.1,ang:2.9,side:-1},
+ {n:'point+',pose:{c:[[.10,.18],[1.0,1.3],[1.15,1.45],[1.2,1.45]],sp:0,th:[.5,.9,.3,.3]},roll:-.35,pitch:-.1,ang:2.9,side:1},
+ {n:'rest0',pose:'rest',roll:0,pitch:0,ang:.2},{n:'flat',pose:'flat',roll:0,pitch:0,ang:.2},{n:'cup pi',pose:'cup',roll:3.14,pitch:0,ang:.2},
+ {n:'hold paper',pose:{c:[[.35,.35],[.4,.4],[.45,.42],[.5,.45]],sp:.02,th:[.4,.9,.1,.1]},roll:2.4,pitch:0,ang:-1.9},
+ {n:'relax down',pose:'relax',roll:0,pitch:0,ang:1.57},{n:'relax down pi',pose:'relax',roll:3.14,pitch:0,ang:1.57},{n:'grip',pose:'grip',roll:0,pitch:0,ang:-1.57}];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8a8f86';x.fillRect(0,0,1800,1900);HH.forEach((h,i)=>{const X=225+(i%4)*450,Y=300+Math.floor(i/4)*460,o=Object.assign({side:1,skin:SKD.pale,lx:.4},h);const c=Math.cos(o.ang),s=Math.sin(o.ang),wx=X-c*150,wy=Y-s*150-40;gsHand3(x,wx,wy,300,o);const T=fbHT(wx,wy,300,o),hp=typeof o.pose==='string'?GS_HP[o.pose]:o.pose,a=T(fbTipOf(hp,0)),b=T(fbThumbTip(hp));x.fillStyle='#f00';fbE(x,a[0],a[1],5);x.fill();x.fillStyle='#00f';fbE(x,b[0],b[1],5);x.fill();x.fillStyle='#000';x.font='22px Inter';x.fillText(h.n,X-200,Y-250);});};</script></body></html>

@@ -1,0 +1,125 @@
+3264000 samples = 68.000 s, -14.00 LUFS, true peak -2.78 dBTP, song gain -1.70 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
+song untouched where nothing is laid over it (32 % of the film): max deviation 2.78e-17
+narration 0.20-4.29 s, song ducked 5 dB there; voice over song 300-4000 Hz: 6.3 dB
+    0.000  a button on the controller  -17.0 LU
+    0.326  a button on the controller  -17.0 LU
+    0.435  a button on the controller  -17.0 LU
+    0.652  a button on the controller  -17.0 LU
+    0.870  a button on the controller  -17.0 LU
+    1.522  a button on the controller  -17.0 LU
+    1.620  into the glass  -9.0 LU
+    1.630  a button on the controller  -17.0 LU
+    1.739  a button on the controller  -17.0 LU
+    2.065  a button on the controller  -17.0 LU
+    2.260  the pixels let go  -15.0 LU
+    2.500  water at the jetty  -13.0 LU
+    4.345  the title  -9.0 LU
+    4.348  a neon tube strikes  -13.0 LU
+    4.674  a neon tube strikes  -13.0 LU
+    4.783  a neon tube strikes  -13.0 LU
+    5.000  a neon tube strikes  -13.0 LU
+    5.326  a car passes  -13.0 LU
+    6.413  tiles  -15.0 LU
+    6.739  tiles  -15.0 LU
+    6.957  a domino is slammed down  -8.0 LU
+    7.609  tiles  -15.0 LU
+    7.826  a photograph  -11.0 LU
+    8.596  twenty years  -13.0 LU
+   10.385  the tarpaulin slides off  -8.0 LU
+   11.087  a slap on the deck  -13.0 LU
+   11.324  two engines idle  -8.0 LU
+   11.630  a drop  -12.0 LU
+   12.174  a hull comes down  -12.0 LU
+   12.174  hull 11  -15.0 LU
+   12.174  hull 7  -15.0 LU
+   13.043  a hull comes down  -12.0 LU
+   13.913  a hull comes down  -12.0 LU
+   14.783  a hull comes down  -12.0 LU
+   15.652  a hull comes down  -12.0 LU
+   15.652  the cockpit  -15.0 LU
+   16.522  a ship's horn  -17.0 LU
+   16.522  the finish  -12.0 LU
+   17.826  a cork  -11.0 LU
+   18.696  into the cup  -13.0 LU
+   19.130  tyres on wet asphalt  -13.0 LU
+   20.326  a shoe in a puddle  -13.0 LU
+   20.870  a parcel, high as a house  -13.0 LU
+   21.196  a parcel, high as a house  -13.0 LU
+   21.304  a parcel, high as a house  -13.0 LU
+   21.522  a parcel, high as a house  -13.0 LU
+   22.174  a parcel, high as a house  -13.0 LU
+   22.391  a parcel, high as a house  -13.0 LU
+   23.043  glasses  -17.0 LU
+   23.913  glasses  -17.0 LU
+   24.674  ice  -13.0 LU
+   25.652  a group of lamps goes out  -9.0 LU
+   25.761  a group of lamps goes out  -9.0 LU
+   25.870  a group of lamps goes out  -9.0 LU
+   25.978  a group of lamps goes out  -9.0 LU
+   26.087  one tube still buzzes  -14.0 LU
+   26.304  wind  -12.0 LU
+   27.826  the sea at night  -11.0 LU
+   29.130  a glass is set on the wall  -13.0 LU
+   29.565  rain  -11.0 LU
+   29.565  the cooling unit  -10.0 LU
+   31.630  a spoon  -15.0 LU
+   32.065  a spoon  -15.0 LU
+   33.261  a typewriter  -13.0 LU
+   33.370  a typewriter  -13.0 LU
+   33.696  a typewriter  -13.0 LU
+   33.804  a typewriter  -13.0 LU
+   34.130  a typewriter  -13.0 LU
+   34.239  a typewriter  -13.0 LU
+   34.783  a pin  -10.0 LU
+   35.109  a pin  -10.0 LU
+   35.217  a pin  -10.0 LU
+   35.435  a pin  -10.0 LU
+   35.652  thread  -15.0 LU
+   36.522  the shutter  -8.0 LU
+   36.848  the shutter  -8.0 LU
+   36.956  the shutter  -8.0 LU
+   37.174  the shutter  -8.0 LU
+   38.261  cars without lights  -11.0 LU
+   39.130  a car door  -10.0 LU
+   39.348  a car door  -10.0 LU
+   39.565  a car door  -10.0 LU
+   39.783  a car door  -10.0 LU
+   40.030  leaves  -7.0 LU
+   40.652  nobody breathes  -10.0 LU
+   41.196  chalk  -14.0 LU
+   41.522  chalk  -14.0 LU
+   41.957  chalk  -14.0 LU
+   42.174  chalk  -14.0 LU
+   43.261  a turn on the heel  -14.0 LU
+   46.087  a sheet of paper  -11.0 LU
+   46.739  it unfolds  -12.0 LU
+   47.826  a flashbulb  -15.0 LU
+   48.043  papers in the air  -17.0 LU
+   48.696  a flashbulb  -15.0 LU
+   49.565  a flashbulb  -15.0 LU
+   50.435  a flashbulb  -15.0 LU
+   51.354  a drawer  -2.0 LU
+   52.174  one lamp  -17.0 LU
+   52.609  banknotes  -13.0 LU
+   52.826  banknotes  -13.0 LU
+   53.913  a pin  -12.0 LU
+   54.239  a pin  -12.0 LU
+   54.348  a pin  -12.0 LU
+   54.783  a hand on a shoulder  -11.0 LU
+   55.652  rain on tall windows  -15.0 LU
+   56.522  the gavel  -4.0 LU
+   57.717  a pen  -12.0 LU
+   57.826  a pen  -12.0 LU
+   58.043  a pen  -12.0 LU
+   58.261  a pen  -12.0 LU
+   58.696  the pen is laid down  -12.0 LU
+   59.654  the door runs  -9.0 LU
+   59.783  and shuts  -4.0 LU
+   61.393  the door runs  -9.0 LU
+   61.522  and shuts  -4.0 LU
+   62.935  the little man falls  -14.0 LU
+   63.478  he stands up again  -11.0 LU
+   64.022  into the glass  -10.0 LU
+   64.348  the hum of a building  -19.0 LU
+   65.000  a far door  -17.0 LU
+   66.957  the picture is switched off  -9.0 LU

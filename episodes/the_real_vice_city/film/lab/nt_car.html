@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['nt_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1920,[[0,'#1c1040'],[0.5,'#3a1c60'],[1,'#140a30']]);x.fillRect(0,0,1080,1920);
+const V=[[0,0.35,-560,150,480,1000],[0,0,-560,150,1050,1000],[30,Math.PI/2,-900,150,1500,1900]];
+if(t<1)V.forEach(([X,yaw,Z,cy,hy,f])=>{const C={x:40,y:cy,z:0,f,hy:hy-100};ntCarDraw(x,ntCarQ(C,X,Z,yaw),{lamps:1,on:0});});
+else {const Q=[[0,0.6,-520,1.0],[0,-0.45,-520,1],[0,2.6,-560,1]];Q.forEach(([X,yaw,Z],i)=>{const C={x:0,y:130,z:0,f:1050,hy:300+i*600};ntCarDraw(x,ntCarQ(C,X,Z,yaw),{lamps:1-(i%2),on:0});});}
+};
+</script></body></html>
