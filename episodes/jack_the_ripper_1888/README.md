@@ -1,9 +1,9 @@
 # JACK THE RIPPER (1888)
 
-Historical horror animation for TikTok, 2D, 1080x1920, 60 fps. **Phase 2: the 15-second opening preview is delivered and waits for the user's review. The full episode is not to be rendered before the opening is approved.**
+Historical horror animation for TikTok, 2D, 1080x1920, 60 fps, 60 seconds.
 
-- `BRIEF_MUSIC.md`, `BRIEF_OPENING.md`: the two briefs, word for word (the second holds the roadmap of the whole episode)
-- `music/hooks/`: the three music previews; **V1 The Devil's Violin** is the approved one
-- `film/`: the opening as code (`film/README.md` says how to render it)
-- `JACK_THE_RIPPER_OPENING_PREVIEW_15S_1080P60.mp4`: the preview
-- `FEEDBACK_LOG.md`: what the user said
+- `BRIEF_MUSIC.md`, `BRIEF_OPENING.md`, `BRIEF_FULL.md`: the three briefs, word for word; `FEEDBACK_LOG.md`: what the user said
+- `music/hooks/`: the three music previews (V1 The Devil's Violin was approved); `music/full/`: the whole song, 60 s, which begins with the approved V1
+- `film/`: the film as code (`film/README.md` says how to render it; `film/FULL_PLAN.md` is the shot plan)
+- `JACK_THE_RIPPER_OPENING_PREVIEW_15S_1080P60.mp4`: the approved opening preview (kept as delivered)
+- `JACK_THE_RIPPER_FULL_V1_1080P60.mp4`: the complete episode, version 1

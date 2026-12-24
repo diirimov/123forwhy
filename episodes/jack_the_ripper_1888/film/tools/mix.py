@@ -1,9 +1,9 @@
-"""python3 tools/mix.py : the preview's sound = the approved V1 track, ducked only under the narrator's one line, + quiet effects made here, placed on the track's own hits.
-Outside the ducked window and the effects the track is sample-identical to the approved WAV times one fixed gain. -> audio/film_mix.wav, audio/mix_report.txt"""
+"""python3 tools/mix.py : the film's sound = the full song (music/full), ducked only under the narrator's one line, + quiet effects made here, placed on the track's own hits.
+Outside the ducked window and the effects the track is sample-identical to that WAV times one fixed gain. -> audio/film_mix.wav, audio/mix_report.txt"""
 import os, json, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import butter, sosfilt, resample_poly, fftconvolve
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
-H = os.path.dirname(os.path.abspath(__file__)); F = H + "/.."; SR = 48000; mus, sr_ = sf.read(F + "/../music/hooks/JACK_THE_RIPPER_V1_DEVILS_VIOLIN.wav"); N = 15 * SR; assert sr_ == SR and len(mus) == N
+H = os.path.dirname(os.path.abspath(__file__)); F = H + "/.."; SR = 48000; mus, sr_ = sf.read(F + "/../music/full/JACK_THE_RIPPER_FULL_THE_DEVILS_VIOLIN.wav"); N = 60 * SR; assert sr_ == SR and len(mus) == N
 M = pyln.Meter(SR); db = lambda x: 10 ** (x / 20); t = np.arange(N) / SR; r = np.random.default_rng(1888); nz = lambda n: r.standard_normal(n); e = lambda n, d: np.exp(-np.arange(n) / (d * SR))
 bp = lambda x, lo=None, hi=None, o=2: sosfilt(butter(o, [lo, hi] if lo and hi else (lo or hi), "band" if lo and hi else "high" if lo else "low", fs=SR, output="sos"), x, axis=0)
 lufs = lambda x: M.integrated_loudness(np.pad(x, ((0, max(0, int(.42 * SR) - len(x))), (0, 0))) if x.ndim == 2 else np.pad(x, (0, max(0, int(.42 * SR) - len(x)))))
@@ -61,7 +61,7 @@ for i, q in enumerate((1.587, 2.035)): put(q, add(.4, (0, 1, heel(.66, .4, 20 + 
 put(2.24, cloth(.30, 500, 3600), -13, 0, "the shawl"); put(2.49, breath_(.34, 5), -11, .1, "she breathes in")
 # 4 the shape under the lamp
 for i in range(9): put(3.20 + i * B / 2 + (.055 if i % 2 else 0), hoof(1 + .05 * (i % 3)), -21, -.5, "a horse far off")
-put(3.582 - .004, add(1.1, (0, 1, boom(44, 1., .6)), (0, .5, knock(.6))), -7, 0, "the title", .30); put(4.365, add(.7, (0, .8, whoosh(.16, 2500, 11000, .7)), (.03, .7, ring(2300, .55))), -13, .1, "the blade"); put(4.930, add(.5, (0, 1, heel(.60, .4, 31)), (0, .8, boom(56, .3, .2))), -6, .1, "his one step", .30)
+put(3.582 - .004, add(1.1, (0, 1, boom(44, 1., .6)), (0, .5, knock(.6))), -7, 0, "the title", .30); put(4.365, add(.7, (0, .8, whoosh(.16, 2500, 11000, .7)), (.03, .7, ring(2300, .55))), -13, .1, "the blade"); [put(q, add(.5, (0, 1, heel(.60, .4, 31 + n)), (0, .8, boom(56, .3, .2))), -8, .1, "his steps", .28) for n, q in enumerate((3.590, 4.478, 5.373))]
 # 5 Buck's Row
 for i, q in enumerate((5.821, 6.269, 6.716)): put(q, heel(.80, .35, 40 + i), -9, 0, "the carman's boots")
 put(6.86, breath_(.30, 8), -14, 0, "his breath stops"); put(7.70, breath_(.34, 18), -12, 0, "the carman, horror"); put(5.85, wind(1.9, 6), -17, 0, "dawn wind")
@@ -78,8 +78,10 @@ put(13.142, slam(), -6, 0, "the door", .30); put(13.325, add(.25, (0, 1, metal(2
 # 14 he runs
 for i, q in enumerate((13.881, 13.993, 14.104, 14.216)): put(q, add(.3, (0, 1, heel(.78, .6, 60 + i)), (0, .5, splash(.25, 9 + i))), -9, (-1) ** i * .15, "running")
 put(13.79, rain(.56, 8), -18, 0, "rain")
-# 15 the window
-put(14.328, boom(40, .66, .5), -8, 0, "the window", .28); put(14.36, whoosh(.60, 110, 800, .5), -12, 0, "the shape passes")
+# 15 the window: no closing hit here, the song simply goes on (CLAUDE.md)
+put(14.45, whoosh(.60, 110, 800, .5), -14, 0, "the shape passes")
+# --- 15-60 s: times from the painters' reports
+exec(open(H + "/mix_part2.py").read())
 fx *= 1.0; x = mus * g + nar + fx; G = db(-14.0 - M.integrated_loudness(x)); x = x * G; up = resample_poly(x, 4, 1, axis=0); pk = np.abs(up).max(1); hot = pk.reshape(-1, 4).max(1)
 lim = np.minimum(1, db(-1.5) / np.maximum(hot, 1e-9)); lim = uniform_filter1d(minimum_filter1d(lim, 385), 193); redu = 20 * np.log10(lim.min()); x = x * lim[:, None]; tp = 20 * np.log10(np.abs(resample_poly(x, 4, 1, axis=0)).max()); assert tp <= -1.3, tp
 out = np.ones(N, bool); out[:int((J["end"] + .8) * SR)] = False; out &= np.abs(fx).max(1) == 0; out &= lim > .99999; same = np.abs(x[out] - mus[out] * G).max() if out.any() else 0; sf.write(F + "/audio/film_mix.wav", x, SR, subtype="PCM_24")
