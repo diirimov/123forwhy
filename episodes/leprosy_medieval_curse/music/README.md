@@ -1,7 +1,7 @@
 # LEPROSY: The Medieval Curse. Three soundtracks to choose from
 
 Phase 1, music only (`../BRIEF_MUSIC.md`). Three complete songs of exactly 60.000 s, 48 kHz / 24-bit stereo, all at -12.2 LUFS so that none wins by being louder. No narration is in the files.
-**Nothing goes on (narration, sound effects, animation) before one of them is approved.**
+**Approved by the owner on 2026-12-24: V1, The Cursed Dance (`LEPROSY_V1_THE_CURSED_DANCE.wav`, md5 5490557f08ac105288986bf46480b046). It is locked.** V2 and V3 stay here as they are.
 
 | File | BPM | Key | The idea |
 |---|---|---|---|

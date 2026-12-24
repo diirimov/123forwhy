@@ -1,0 +1,55 @@
+720000 samples = 15.000 s, -12.14 LUFS, true peak -1.90 dBTP, song gain -1.00 dB, deepest safety limiting -0.31 dB on 0.07 % of the time
+from 4.62 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 2.2e-16; before that only the duck
+narration 0.05-4.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +10.1 dB, weakest tenth +3.9 dB
+effects -14.0 dB under the song; the last half second is +0.01 dB against the song alone (no fade, no closing sound)
+  0.000  -17 dB  the water settles
+  0.334  -6 dB  a drop
+  0.360  -16 dB  rings
+  0.860  -16 dB  his hand comes up
+  1.343  -20 dB  the hearth
+  1.760  -19 dB  fingertips over the skin
+  2.400  -16 dB  he turns
+  2.800  -13 dB  his step
+  3.100  -11 dB  she pulls the child behind her
+  3.578  -8 dB  backs against the table, a cup falls
+  3.830  -9 dB  the leaves swing
+  4.100  -13 dB  air through the gap
+  4.474  -2 dB  the gate shuts
+  4.490  -12 dB  dust and air pushed out
+  4.600  -9 dB  the bar falls
+  4.750  -17 dB  wind along the wall
+  5.369  -8 dB  the title
+  5.400  -14 dB  the crows go up
+  5.620  -18 dB  and past us
+  6.045  -21 dB  gold leaf comes off
+  6.269  -21 dB  gold leaf comes off
+  6.493  -21 dB  gold leaf comes off
+  6.716  -21 dB  gold leaf comes off
+  7.160  -10 dB  the gate flies open
+  7.180  -10 dB  in through the arch
+  7.612  -14 dB  the dancers' feet
+  7.700  -16 dB  pigeons
+  7.930  -19 dB  a crate, a cup, a scale
+  8.060  -14 dB  the dancers' feet
+  8.370  -19 dB  a crate, a cup, a scale
+  8.507  -14 dB  the dancers' feet
+  8.720  -19 dB  a crate, a cup, a scale
+  8.955  -14 dB  the dancers' feet
+  9.403  -14 dB  the dancers' feet
+  9.851  -14 dB  the dancers' feet
+  9.980  -17 dB  the bow comes down
+ 10.520  -13 dB  a finger presses
+ 10.746  -13 dB  a finger presses
+ 10.860  -9 dB  through the skin
+ 11.389  -20 dB  a signal runs up
+ 11.613  -20 dB  a signal runs up
+ 11.866  -12 dB  this one stops
+ 12.061  -21 dB  a signal runs up
+ 12.250  -13 dB  into the nerve
+ 12.873  -14 dB  a sheath gives, a light goes out
+ 13.209  -14 dB  a sheath gives, a light goes out
+ 13.433  -14 dB  a sheath gives, a light goes out
+ 13.657  -14 dB  a sheath gives, a light goes out
+ 13.880  -14 dB  a sheath gives, a light goes out
+ 14.328  -21 dB  the candle
+ 14.657  -9 dB  hot wax on his hand
