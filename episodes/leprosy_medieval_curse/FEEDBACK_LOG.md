@@ -1,0 +1,7 @@
+# Feedback log: LEPROSY, The Medieval Curse
+
+| Date | Stage | Delivered | Owner's verdict |
+|---|---|---|---|
+| 2026-12-24 | 1, music only (`BRIEF_MUSIC.md`) | `music/`: V1 The Cursed Dance (134), V2 The Forgotten Village (138), V3 The Outcast (132), 60.000 s each | waiting |
+
+Rules from the brief: danceable above all, from the first second; no fake ending at 0:15; bells, voices and effects used sparingly; room for the opening line, but no line in the files; stop after the three versions.

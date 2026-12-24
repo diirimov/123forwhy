@@ -1,0 +1,34 @@
+== LEPROSY_V1_THE_CURSED_DANCE.wav
+   48000 Hz, PCM_24, 2 channels, 2880000 samples = 60.000 s
+   loudness -12.2 LUFS; true peak -2.52 dB, after AAC 128k -1.81 dB; clipped samples 0; DC 0.00003
+   in mono -0.26 LU; on a phone speaker (above 350 Hz) -4.5 LU; side against middle above 300 Hz -7.8 dB
+   groove, first and second drop: low end between the kicks against on them -3.6 / -3.8 dB (approved tracks -1.4 to -4.0); octaves 63 Hz to 8 kHz 0 -7 -7 -8 -9 -13 -16 -20 / 0 -6 -7 -8 -8 -11 -15 -19
+   tempo measured 133.9 BPM (written 134)
+   key measured F# min, then F# maj (written F sharp minor (aeolian, with the flat second G and the leading note E sharp))
+   quietest bar after the drop: 7.2 s, -12.9 LUFS (-0.7 against the median bar); quietest bar of the opening -14.0
+   around 15 s: 13-15 s -12.4, 15-17 s -12.4 LUFS; last 0.5 s before 15 s -0.5 dB, next 0.5 s -0.5 dB; kicks between 14 and 16 s: 4
+   loop: jump at the seam 0.0000 (typical step 0.142); last 50 ms -39 dB; bar 1 after the end falls on the beat: True
+== LEPROSY_V2_THE_FORGOTTEN_VILLAGE.wav
+   48000 Hz, PCM_24, 2 channels, 2880000 samples = 60.000 s
+   loudness -12.2 LUFS; true peak -2.53 dB, after AAC 128k -0.50 dB; clipped samples 0; DC 0.00001
+   in mono -0.26 LU; on a phone speaker (above 350 Hz) -4.5 LU; side against middle above 300 Hz -7.5 dB
+   groove, first and second drop: low end between the kicks against on them -2.4 / -2.4 dB (approved tracks -1.4 to -4.0); octaves 63 Hz to 8 kHz 0 -7 -10 -10 -11 -14 -18 -20 / 0 -7 -10 -10 -9 -13 -17 -19
+   tempo measured 138.0 BPM (written 138)
+   key measured B min, then G maj (written B minor, phrygian (flat second C natural))
+   quietest bar after the drop: 23.5 s, -12.8 LUFS (-0.7 against the median bar); quietest bar of the opening -13.0
+   around 15 s: 13-15 s -12.3, 15-17 s -12.0 LUFS; last 0.5 s before 15 s -0.4 dB, next 0.5 s +0.3 dB; kicks between 14 and 16 s: 5
+   loop: jump at the seam 0.0000 (typical step 0.180); last 50 ms -32 dB; bar 1 after the end falls on the beat: True
+== LEPROSY_V3_THE_OUTCAST.wav
+   48000 Hz, PCM_24, 2 channels, 2880000 samples = 60.000 s
+   loudness -12.2 LUFS; true peak -2.91 dB, after AAC 128k -0.37 dB; clipped samples 0; DC 0.00004
+   in mono -0.21 LU; on a phone speaker (above 350 Hz) -5.1 LU; side against middle above 300 Hz -8.3 dB
+   groove, first and second drop: low end between the kicks against on them -3.9 / -4.6 dB (approved tracks -1.4 to -4.0); octaves 63 Hz to 8 kHz 0 -7 -12 -10 -11 -16 -20 -20 / 0 -7 -11 -9 -11 -16 -19 -20
+   tempo measured 131.9 BPM (written 132)
+   key measured C min, then G min (written C dorian (minor with a natural A))
+   quietest bar after the drop: 30.9 s, -12.6 LUFS (-0.4 against the median bar); quietest bar of the opening -13.3
+   around 15 s: 13-15 s -12.0, 15-17 s -12.4 LUFS; last 0.5 s before 15 s +0.0 dB, next 0.5 s -0.4 dB; kicks between 14 and 16 s: 5
+   loop: jump at the seam 0.0000 (typical step 0.111); last 50 ms -45 dB; bar 1 after the end falls on the beat: True
+== grit (house limit: median about -21 dB or lower)
+   ok    grit median  -23.0 dB  worst  -21.0 dB @ 54 s  LEPROSY_V1_THE_CURSED_DANCE.wav
+   ok    grit median  -23.8 dB  worst  -21.4 dB @ 41 s  LEPROSY_V2_THE_FORGOTTEN_VILLAGE.wav
+   ok    grit median  -24.3 dB  worst  -21.5 dB @ 51 s  LEPROSY_V3_THE_OUTCAST.wav
