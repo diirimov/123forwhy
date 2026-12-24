@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['nt_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const ctx=document.getElementById('c').getContext('2d');const flush=()=>ctx.getImageData(0,0,1,1);const C={x:0,y:135,z:0,f:1000,hy:880};
+const T=(n,f)=>{flush();const a=performance.now();for(let i=0;i<4;i++)f(i);flush();console.error(n,((performance.now()-a)/4).toFixed(1));};
+for(let k=0;k<2;k++){
+for(const lod of [undefined,0.3,0.1,0]) T('fig800 lod '+lod,i=>gcFig(ctx,C,{id:'chico',out:'chico',x:0,z:-800-i,lod,Lt:LT.neon,pose:PZ({}),face:PF.happy},1+i));
+T('coat',i=>gcFig(ctx,C,{id:'agentB',out:'judge',x:0,z:-800-i,lod:0.3,Lt:LT.neon,pose:PZ({}),face:PF.happy},1+i));
+T('skirt',i=>gcFig(ctx,C,{id:'bella',out:'bella',skirt:['#e83a7a','#ff9cc0','#6a0c34'],x:0,z:-800-i,lod:0.3,Lt:LT.neon,pose:PZ({}),face:PF.happy},1+i));
+T('head',i=>dsHead(ctx,'bella',500,500,0.1,PF.happy,LT.neon,1+i));
+T('head1',i=>dsHead(ctx,'willy',500,500,1,PF.happy,LT.neon,1+i));
+T('dsfig father',i=>gcFig(ctx,C,{id:'dancerM',x:0,z:-800-i,lod:0.3,Lt:LT.neon,pose:PZ({}),face:PF.happy},1+i));
+T('fig 300',i=>gcFig(ctx,C,{id:'chico',x:0,z:-300-i,Lt:LT.neon,pose:PZ({}),face:PF.happy},1+i));
+T('fast',i=>ntFast(()=>gcFig(ctx,C,{id:'bella',out:'bella',skirt:['#e83a7a','#ff9cc0','#6a0c34'],x:0,z:-800-i*0.01,Lt:LT.neon,pose:PZ({}),face:PF.happy},1+i)));T('fast big',i=>ntFast(()=>gcFig(ctx,C,{id:'chico',out:'chico',x:0,z:-300-i*0.01,Lt:LT.neon,pose:PZ({}),face:PF.happy},1+i)));T('flush',i=>flush());T('lit empty',i=>litLayer(ctx,c=>{},LIGHT.neon(1)));
+}};
+</script></body></html>

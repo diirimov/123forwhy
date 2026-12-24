@@ -1,0 +1,13 @@
+// node tools/cover.js : draws cover.html, inspects the central 3:4 crop (TikTok profile grid: y 240..1680) and writes ../THE_REAL_VICE_CITY.jpg. Refuses to write a cover whose title or faces leave the safe zone.
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); (async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage(); await p.goto('file://' + path.resolve(__dirname, '../cover.html')); await p.evaluate(() => window.ready);
+  const r = await p.evaluate(() => { window.renderFrame(0); const full = document.getElementById('c').toDataURL('image/png');
+    // what the title really covers: the four words alone on an empty canvas (letters and their block, without the glow)
+    const box = fn => { const c = mkCanvas(W, H), x = c.getContext('2d'); fn(x); const d = x.getImageData(0, 0, W, H).data; let a = W, e = 0, t = H, o = 0; for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) if (d[(y * W + X) * 4 + 3] > 200) { a = Math.min(a, X); e = Math.max(e, X); t = Math.min(t, y); o = Math.max(o, y); } return [a, t, e, o]; };
+    const B = { title: box(x => { txWord(x, TX.real, 1000, { max: 600 }); txWord(x, TX.vice, 1278, { max: 880 }); txWord(x, TX.city, 1553, { max: 880 }); }) };
+    // the heads: the figures alone, everything above their chins
+    for (const id of ['willy', 'sal']) { const L = document.createElement('canvas'); B[id] = box(x => { x.save(); x.beginPath(); x.rect(0, 0, W, window.COVER[id][0][1] + 250 * window.COVER[id][1]); x.clip(); window.COVER.fn[id](x); x.restore(); }); }
+    return { full, B }; });
+  let bad = 0; const M = { x0: 40, x1: 1040, y0: 240 + 40, y1: 1680 - 60 }; for (const [k, q] of Object.entries(r.B)) { const ok = q[0] >= M.x0 && q[2] <= M.x1 && q[1] >= M.y0 && q[3] <= M.y1; if (!ok) bad++; console.log(k.padEnd(6), 'x', q[0], '-', q[2], ' y', q[1], '-', q[3], ok ? 'inside the 3:4 crop with margin' : '<<< OUTSIDE'); }
+  const pin = [0, 240, 330, 340], view = [0, 1610, 330, 1680], hit = (a, c) => a[0] < c[2] && a[2] > c[0] && a[1] < c[3] && a[3] > c[1]; const T = r.B.title; console.log('title under the Pinned badge:', hit(T, pin), ' title under the view count:', hit(T, view)); if (hit(T, pin) || hit(T, view)) bad++;
+  const png = Buffer.from(r.full.split(',')[1], 'base64'), tmp = path.join(require('os').tmpdir(), 'rv_cover.png'); fs.writeFileSync(tmp, png); await b.close(); if (bad) { console.log('cover NOT written'); process.exit(1); }
+  const O = path.resolve(__dirname, '../../THE_REAL_VICE_CITY.jpg'); require('child_process').execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', tmp, '-q:v', '1', '-pix_fmt', 'yuvj444p', O]); console.log('written', O); })();
