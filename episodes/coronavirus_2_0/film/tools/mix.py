@@ -8,9 +8,9 @@ M = pyln.Meter(SR); db = lambda x: 10 ** (x / 20); B = 60 / 134; T0 = .6716; T =
 bp = lambda x, lo=None, hi=None, o=2: sosfilt(butter(o, [lo, hi] if lo and hi else (lo or hi), "band" if lo and hi else "high" if lo else "low", fs=SR, output="sos"), x, axis=0)
 lufs = lambda x: M.integrated_loudness(np.pad(x, ((0, max(0, int(.42 * SR) - len(x))), (0, 0))) if x.ndim == 2 else np.pad(x, (0, max(0, int(.42 * SR) - len(x)))))
 # ---- the narrator (tools/narrator.py): the take as it came from the model, brought to level; no whisper, no room, no effect
-v24, r24 = sf.read(F + "/audio/narration_raw_24k.wav"); J = json.loads(open(F + "/src/cv_narr.js").read().split("NARR = ")[1].strip().rstrip(";")); v = np.pad(resample_poly(v24, SR // r24, 1), (round(J["start"] * SR), 0)); v = np.pad(v, (0, N))[:N]; v *= db(-12.6 - lufs(v[int(J["start"] * SR):int(J["end"] * SR)]))
+v24, r24 = sf.read(F + "/audio/narration_raw_24k.wav"); J = json.loads(open(F + "/src/cv_narr.js").read().split("NARR = ")[1].strip().rstrip(";")); v = np.pad(resample_poly(v24, SR // r24, 1), (round(J["start"] * SR), 0)); v = np.pad(v, (0, N))[:N]; v *= db(-11.9 - lufs(v[int(J["start"] * SR):int(J["end"] * SR)]))
 for _ in range(2): need = np.minimum(1, .50 / (np.abs(v) + 1e-9)); v = v * uniform_filter1d(minimum_filter1d(need, 481), 241)
-nar = np.stack([v, v], 1); DUCK = 6.0
+nar = np.stack([v, v], 1); DUCK = 7.0
 duck = np.interp(t, [0, .12, .30, J["end"] - .05, J["end"] + .30, 99], [0, 0, 1, 1, 0, 0]); duck = duck * duck * (3 - 2 * duck); g = db(-DUCK * duck)[:, None]
 # ---- effects
 fx = np.zeros((N, 2)); log = []
@@ -40,7 +40,51 @@ def snip(s=1.): return add(.16, (0, .6, bp(nz(int(.03 * SR)), 2500, 9000) * e(in
 def pan_(s=1.): return modal([(620 * s, 1, .10), (1370 * s, .8, .13), (2240 * s, .5, .09), (3350 * s, .3, .06)], .5, .5, 300, 8000)
 def roll_(d=.6, seed=0): n = int(d * SR); u = np.arange(n) / n; q = np.random.default_rng(seed); return bp(q.standard_normal(n), 500, 4200) * (.35 + .65 * np.abs(np.sin(2 * np.pi * (6 * u + 9 * u * u)))) * np.minimum(1, u / .06) * np.minimum(1, (1 - u) / .15)
 def fizz(d=.5, seed=0): n = int(d * SR); q = np.random.default_rng(seed); y = np.zeros(n); [y.__setitem__(slice(i, i + len(b)), y[i:i + len(b)] + a * b) for i, a, b in ((int(p * (n - 3000)), .3 + .7 * w, blip(700 + 2600 * z, .05)[:2400]) for p, w, z in q.random((26, 3)))]; return y
-#FXLIST
+# 1 the crate. Everything here stays low and soft: the word "dropped" is on the same instant
+put(.30, glass(1.5), -20, 0, "the spoon against the bowl"); put(.80, add(.5, (0, 1, boom(70, .3, .9)), (.02, .6, crunch(3))), -11, 0, "the ceiling gives way"); put(1.000, add(.9, (0, 1, boom(44, .8, .35)), (.01, .5, knock(.7)), (.05, .2, wood(.7))), -6, 0, "the crate lands on the table"); put(1.10, bp(dust(1.1, 2), None, 4200), -20, .1, "plaster comes down"); put(2.36, glass(1.35), -19, 0, "the spoon goes back into the bowl")
+put(T(3, 0) - .004, add(1.1, (0, 1, boom(50, .7, .7)), (.0, .8, crunch(5)), (.03, .8, wood(.6)), (.07, .6, wood(.8)), (.12, .4, wood(1.1)), (.16, .5, crunch(6))), -6, 0, "the crate bursts", .30); put(T(3, 3), boom(60, .4, .4), -9, 0, "2.0 is stamped"); put(4.95, add(.6, (0, 1, wood(.9)), (.11, .6, wood(1.1)), (.19, .5, wood(1.3)), (.33, .3, wood(1.0))), -17, .3, "planks land"); put(T(3, 8), add(.4, (0, 1, glass(1.1)), (.05, .5, glass(1.5))), -14, .2, "the crown is back on")
+put(T(4, 0) + .02, add(.35, (0, 1, modal([(520, 1, .05), (1240, .5, .06), (2100, .2, .04)], .3, .4, 200)), (.05, .3, wood(1.4))), -9, -.4, "a bowl becomes a helmet"); put(6.60, dust(.5, 8), -20, -.4, "cereal")
+# the painters' scenes
+# the character select
+for s in (0, 3, 6, 8): put(T(5, s), add(.25, (0, 1, wood(1.2)), (.01, .5, blip(660 + 40 * s, .12))), -14, .35, "a stat fills up")
+# one headline, zero reading
+put(T(6, 3), boom(58, .4, .3), -13, 0, "2.0, says the headline"); put(T(6, 4), whoosh(.42, 300, 3800, .8), -13, 0, "through the telephone"); put(T(6, 8), add(.6, (0, 1, click(230)), (.02, .7, whoosh(.45, 700, 5200, .25))), -8, .1, "shared"); 
+for s in (11, 14): put(T(6, s), pop(), -17, -.3, "a heart")
+# the block of flats
+for i, s in enumerate((0, 3, 6, 8, 10, 11, 12, 13, 14)): put(T(7, s), click(150 + 12 * i), -14, -.5 + .12 * i, "a light goes on")
+# the bus stop
+put(T(8, 0) + .06, hum(1.4, 100, (1, .4, .3, .2)), -16, .1, "the lamp of the bus stop"); put(T(8, 10), add(.4, (0, 1, cloth(.3, 260, 2200)), (.06, .6, knock(1.1)), (.13, .4, knock(1.2))), -10, 0, "six people step away"); put(T(8, 13), cloth(.16, 400, 3000), -13, 0, "six heads")
+# the supermarket
+put(T(9, 0), squeak(1150, .42, 3), -15, -.3, "the wheels of the cart"); put(T(9, 0) + .35, roll_(.75, 4), -13, -.1, "it drifts"); put(T(9, 8), add(.6, (0, 1, metal(1.4, .6)), (.05, .4, metal(1.7, .5))), -11, -.3, "the cart stops")
+for q in (11, 12, 13): put(T(9, q), glass(1.0 + .06 * (q - 11)), -14, .4, "legendary")
+for i in range(4): put(T(10, 4 * i + 2), cloth(.22, 260, 1700), -12, (-1) ** i * .25, "tug of war")
+for i in range(8): put(T(11 + i // 4, 4 * (i % 4)), add(.2, (0, 1, boom(74, .2, .3)), (.0, .3, cloth(.08, 400, 2600))), -15, (-1) ** i * .2, "the conga")
+put(T(12, 6), add(.4, (0, 1, boom(120, .14, .6)), (.14, .6, boom(130, .12, .6)), (.24, .4, boom(140, .1, .6))), -15, .1, "a roll hops"); put(T(12, 9), roll_(.70, 9), -10, 0, "it unrolls")
+# 2020
+put(T(13, 0) - .02, add(.4, (0, 1, click(90)), (.04, .5, metal(2.2, .2)), (.0, .4, whoosh(.3, 400, 3000, .1))), -9, 0, "the tape goes in"); put(T(13, 8), blip(440, .2), -15, 0, "somebody stands up"); put(T(13, 14), click(200), -14, .1, "leave the meeting")
+for i, (b, s) in enumerate(((14, 0), (14, 3), (14, 6), (14, 8), (14, 10), (14, 12), (14, 14))): put(T(b, s) + (.0, .03, .012, .04, .02, .035, .01)[i], pan_((1, 1.26, .84, 1.5, 1.12, .94, 1.33)[i]), -14, (-.4, .4, .1, -.2, .5, -.5, 0)[i], "pots and pans")
+for i, s in enumerate((0, 3, 6, 8)): put(T(15, s), snip(1 + .04 * i), -9, .1, "snip")
+put(T(16, 3), cloth(.14, 1200, 6000), -11, .2, "a coat pocket"); put(T(16, 8), add(.2, (0, 1, squeak(900, .06, 5)), (.06, .6, pop())), -14, .1, "the elastic")
+put(T(17, 0) - .02, add(.35, (0, 1, click(80)), (.0, .6, boom(60, .3, .4))), -8, 0, "the tape stops")
+# the store
+for i, (b, a1, a2) in enumerate(((19, 2, 5), (19, 10, 13), (20, 2, 5))): put(T(b, a1), add(.4, (0, 1, knock(1.1)), (.0, .5, wood(1.5))), -9, -.1, "an offer"); put(T(b, a2), add(.4, (0, 1, glass(.9)), (.06, .5, glass(1.2))), -13, .3, "its price")
+put(T(20, 8), add(.8, (0, 1, creak(.3, 300, 420, 71)), (.12, .8, glass(.8)), (.2, .6, glass(1.0))), -8, 0, "all of 2020")
+# the doctor
+put(T(25, 0), click(120), -8, .4, "the light switch"); put(T(25, 8), add(.3, (0, 1, cloth(.2, 900, 5200)), (.08, .5, knock(1.2))), -11, 0, "the actual report"); 
+for s in (0, 3, 6, 8): put(T(26, s), wood(1.9), -14, .2, "her pen")
+put(T(27, 0), knock(1.0), -10, -.4, "one picture"); put(T(27, 3), knock(1.08), -10, .4, "another picture"); put(T(27, 8), wood(.9), -11, 0, "not the same"); put(T(28, 0), add(.3, (0, 1, cloth(.12, 600, 4200)), (.02, .8, boom(90, .2, .5))), -9, 0, "the folder is closed")
+# the street
+for b in (29, 30, 31): [put(T(b, s), add(.2, (0, 1, boom(82, .2, .5)), (.012, .5, knock(1.5)), (.02, .4, knock(1.7))), -13, 0, "twelve pairs of shoes") for s in (0, 6)]
+for i, s in enumerate((10, 11, 12, 13)): put(T(32, s), blip(988 * (1, 1.122, 1, 1.26)[i], .12), -15, (-.5, .3, -.1, .5)[i], "telephones")
+# the dance
+put(T(21, 0), add(.8, (0, 1, click(90)), (.0, .5, whoosh(.7, 200, 3000, .1))), -11, 0, "the living room is a dance floor")
+for s in (0, 6): put(T(23, s), add(.3, (0, 1, knock(.8)), (.004, .4, cloth(.12, 300, 2200))), -11, -.3, "his feet")
+put(T(24, 0) + .05, cloth(.3, 300, 2600), -14, 0, "everybody ducks"); put(T(24, 12), creak(.34, 210, 330, 61), -10, .6, "a door"); 
+# uninstall
+for s, q in ((3, 0), (6, 1)): put(T(33, s), blip(523 * 2 ** (q * 2 / 12), .09), -12, 0, "down the list")
+put(T(33, 8), add(.3, (0, 1, blip(392, .16)), (0, .5, click(160))), -10, 0, "it finds 2020"); put(T(34, 0) + .02, add(.25, (0, 1, blip(330, .12)), (.07, 1, blip(294, .16))), -11, 0, "are you sure"); put(T(34, 6) + .1, blip(660, .07), -16, -.3, "yes, says the cursor"); put(T(34, 8), add(.4, (0, 1, click(120)), (0, .8, boom(70, .3, .3))), -7, -.2, "click")
+for i, s in enumerate((0, 3, 6, 8, 11, 14)): put(T(35, s), fizz(.42, 40 + i), -17, .35, "pixels")
+put(T(36, 8), add(.5, (0, 1, blip(784, .3)), (.0, .7, blip(1047, .3))), -13, 0, "a hundred percent"); put(T(36, 8) + .32, add(.6, (0, 1, glass(.95)), (.24, .5, glass(1.0)), (.42, .3, glass(1.05))), -8, .35, "the crown lands on the rug"); put(65.95, glass(1.5), -18, 0, "the spoon")
 fx *= 1.0; x = mus * g + nar + fx; G = db(-14.0 - M.integrated_loudness(x)); x = x * G; up = resample_poly(x, 4, 1, axis=0); pk = np.abs(up).max(1); hot = pk.reshape(-1, 4).max(1)
 lim = np.minimum(1, db(-1.5) / np.maximum(hot, 1e-9)); lim = uniform_filter1d(minimum_filter1d(lim, 385), 193); redu = 20 * np.log10(lim.min()); x = x * lim[:, None]; tp = 20 * np.log10(np.abs(resample_poly(x, 4, 1, axis=0)).max()); assert tp <= -1.3, tp
 out = np.ones(N, bool); out[:int((J["end"] + .8) * SR)] = False; out &= np.abs(fx).max(1) == 0; out &= lim > .99999; same = np.abs(x[out] - mus[out] * G).max(); sf.write(F + "/audio/film_mix.wav", x, SR, subtype="PCM_24"); sf.write(os.environ.get("CORONA_TMP", "/tmp") + "/fx_only.wav", np.clip(fx * G, -1, 1), SR, subtype="PCM_24")

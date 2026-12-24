@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ct_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#50507a';ctx.fillRect(0,0,W,H);const n=Math.floor(t);
+const F={c:[[0.42,1.0],[0.42,1.05],[0.46,1.08],[0.5,1.1]],sp:0.10};
+const V=[{th:[0.30,0.25,0.1,0.2],a:0.42,ta:0.42,ro:2.75},{th:[0.15,0.25,0.05,0.1],a:0.42,ta:0.42,ro:2.75},{th:[0.30,0.25,0.3,0.4],a:0.5,ta:0.45,ro:2.9},{th:[0.4,0.1,0.35,0.35],a:0.5,ta:0.35,ro:2.75},{th:[0.2,0.0,0.2,0.3],a:0.35,ta:0.35,ro:2.6},{th:[0.3,0.4,0.15,0.6],a:0.42,ta:0.42,ro:3.0}][n];
+const X=985,Y=1330,sz=840,o={ang:Math.PI+V.a,skin:SKD.amber,lx:-0.3,roll:V.ro,side:1,pose:Object.assign({th:V.th},F)};
+gsHand3(ctx,X,Y,sz,Object.assign({},o,{only:(f,k)=>f<4}));
+cvPhone(ctx,430,850,1.25,-0.07,c=>ctNews(c,{t}));
+ctx.save();ctx.translate(430,850);ctx.rotate(-0.07);ctx.beginPath();ctx.rect(-600,-600,600-150*1.25+16,1300);ctx.rotate(0.07);ctx.translate(-430,-850);ctx.clip();gsHand3(ctx,X,Y,sz,Object.assign({},o,{only:(f,k)=>f<4&&f>=0&&k>=1}));ctx.restore();
+gsHand3(ctx,X,Y,sz,Object.assign({},o,{ang:Math.PI+V.ta,only:(f,k)=>f===4}));};
+</script></body></html>

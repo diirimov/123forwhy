@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['sh_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();shInit();console.error('init '+(performance.now()-a).toFixed(0));})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);const n=Math.floor(t);shpPut(ctx,'ABCD'[n]);finish(ctx,t,{grade:n==1?'loot':'shop',vig:.4});};
+</script></body></html>
