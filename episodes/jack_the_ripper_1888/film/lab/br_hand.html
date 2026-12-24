@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#566';c.fillRect(0,0,1920,1920);const P=t<1?'fist':t<2?'grip':'haft';
+ for(let i=0;i<5;i++)for(let j=0;j<4;j++){const roll=[-1.5,-.9,-.3,.3,.9][i]+(t%1>.5?3.14:0),pit=[-.5,0,.5,.9][j],x=200+i*380,y=110+j*470;gsHand3(c,x,y,300,{ang:Math.PI/2,roll,pitch:pit,side:-1,pose:P,skin:JF.pc.skin,lx:-.4,lw:3.4,ink:'#2a1410',tense:.6});c.fillStyle='#fff';c.font='22px sans-serif';c.fillText(roll.toFixed(1)+' p'+pit,x-150,y+20);}};
+</script></body></html>

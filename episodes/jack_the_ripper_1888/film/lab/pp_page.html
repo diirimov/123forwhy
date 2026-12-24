@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['pp_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=ppFrontInk(),b=ppInsideInk(1),d=ppInsideInk(3);PPC.f=ppPage(a,3,b);PPC.i=ppPage(b,4,a);PPC.b=ppPage(d,5,a);})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#2a3140';c.fillRect(0,0,W,H);
+ if(t<1)c.drawImage(PPC.f,60,200,960,1280); else if(t<2){c.drawImage(PPC.i,0,0,540,720);c.drawImage(PPC.b,540,0,540,720);c.drawImage(PPC.f,0,800,1200,1600,0,760,1080,1440);} else {const R=ppSheet(c,'pg',PPC.f,(u,v)=>[100+880*u+20*Math.sin(v*3),300+1170*v+40*Math.sin(u*Math.PI),60*Math.sin(u*Math.PI)+30*Math.sin(v*5)],22,28,{});poly(c,R.edge);ink(c,3);}
+};</script></body></html>

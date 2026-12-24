@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1400"></canvas><script>window.LAB=1;window.MORE=['br_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();brProps();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#6a7888';c.fillRect(0,0,1920,1400);c.drawImage(BR.wo.c,0,0);c.drawImage(BR.bon.c,20,640,920,520);
+ for(const [x,k,d] of [[1250,1,.3],[1650,0,-.5]]){const L=brLantern(c,x,700,26,{k,dir:d,rot:.06});if(k)brLampGlow(c,L,26,.8);}};
+</script></body></html>
