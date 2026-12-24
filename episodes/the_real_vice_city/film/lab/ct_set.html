@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ct_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#223';x.fillRect(0,0,W,H);const n=Math.floor(t+1e-6);
+if(n===0){const M=ctGet('wN',ctWallN);x.drawImage(M.c,0,0,1080,675);const w=ctGet('wW',ctWallW);x.drawImage(w.c,0,700,1080,420);const e=ctGet('wE',ctWallE);x.drawImage(e.c,0,1130,1080,420);const s=ctGet('wS',ctWallS);x.drawImage(s.c,0,1560,576,360);x.drawImage(ctFloorFor('N',1).c,600,1560,224,360);x.drawImage(ctCeilFor('N').c,840,1560,224,360);}
+if(n===1){const M=ctGet('wN',ctWallN);x.drawImage(M.c,800,250,1080*1.9,1920*1.9*0.55,0,0,1080,1056);x.drawImage(ctPan('bench').c,0,1070,1080,386);x.drawImage(ctPan('evid',0).c,0,1470,290,440);x.drawImage(ctPan('pewEnd').c,300,1470,236,440);x.drawImage(ctPan('rail').c,550,1470,530,122);x.drawImage(ctPan('pewBack').c,550,1600,530,122);x.drawImage(ctPan('box6').c,550,1730,530,120);}
+if(n>=2){const v=['N','E','S','W'][n-2],P={N:{x:20,y:120,z:420,f:1100,hy:1010},E:{x:-200,y:150,z:-380,f:1000,hy:900},S:{x:0,y:150,z:-560,f:1000,hy:900},W:{x:200,y:150,z:-300,f:1000,hy:900}}[v];const cam=ctCam(v,P);ctShell(x,cam,t,{rain:t%1>0.4});
+const list=Object.entries(CTF).filter(q=>!(v==='S'&&/judge|clerk|witness|flags/.test(q[0]))&&!(v==='E'&&/tableD/.test(q[0]))&&!(v==='W'&&/jury|tableP|evid|witness/.test(q[0])));
+const dep=q=>({N:q[1].z,S:-q[1].z}[v]??0);list.sort((a,b)=>dep(a)-dep(b));for(const[,q]of list)q.draw(x,cam,t,{});
+if(v==='N'||v==='S'){ctBar(x,cam);const I=[0,1,2,3,4,5,6,7];for(const i of (v==='N'?I:I.reverse()))ctPew(x,cam,i);}ctFan(x,cam,-180,-200,t);ctFan(x,cam,180,-200,t,{ph:1});ctBeams(x,cam,t);}
+};
+</script></body></html>

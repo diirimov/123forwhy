@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['bt_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();btInit();})();
+window.renderFrame=T=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,1080,1920);const m=Math.floor(T),t=(T-m)*10;
+ if(m===0){const C={x:0,y:110,z:900,f:1300,hy:1050};x.drawImage(BT.skyDay,-200,1050-1300);x.drawImage(BT.city,-500,1050-230,1900,332*0.7);const B={id:'A',x:60,y:20,z:-500,yaw:-0.45,pitch:0.12,roll:0.05};
+  btSea(x,C,t,{pal:'day',tz:t*900,items:[{z:-300,draw:c=>{btWash(c,C,B,t,BTSEA.day,{part:'tail'});btBoat(c,C,B,t,{lp:'day'});btWash(c,C,B,t,BTSEA.day,{part:'bow'});}}]});}
+ if(m===1){const C={x:0,y:330,z:1100,f:1500,hy:760,r:-0.08};x.save();x.translate(540,960);x.rotate(C.r);x.translate(-540,-960);x.drawImage(BT.skyDay,-200,760-1300);x.drawImage(BT.city,-600,760-300,2400*0.8,420*0.8);x.restore();const B={id:'A',x:0,y:20,z:-300,yaw:-1.2,pitch:0.09,roll:0.03},B2={id:'B',x:120,y:20,z:-1000,yaw:-1.2,pitch:0.06,roll:0.03};
+  btSea(x,C,t,{pal:'day',tx:t*1500,items:[{z:-800,draw:c=>{btWash(c,C,B2,t,BTSEA.day,{part:'tail'});btBoat(c,C,B2,t,{lp:'day'});btWash(c,C,B2,t,BTSEA.day,{part:'bow'});}},{z:-100,draw:c=>{btWash(c,C,B,t,BTSEA.day,{part:'tail'});btBoat(c,C,B,t,{lp:'day'});btWash(c,C,B,t,BTSEA.day,{part:'bow'});}}]});}
+ if(m===2){x.fillStyle='#8fd6e6';x.fillRect(0,0,1080,1920);btPalm(x,400,1700,1300,t,{seed:3});btPalm(x,900,1700,500,t,{seed:8,lean:-0.2});btGull(x,200,300,90,t);btGull(x,700,200,60,t+0.3);btHeli(x,700,900,2,t);}
+};
+</script></body></html>

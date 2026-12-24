@@ -1,4 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['fb_set']</script><script src="lab/_page.js"></script><script>window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();fbInit();console.error('init',Math.round(performance.now()-a));})();
 window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);
 if(t<1){const s=t<0.5?3:20,C={x:t<0.5?-28:-90,y:t<0.5?150:160,z:420,f:420*s,hy:960};const R=fbWall(x,C);const K=['boat','bank','house','willy','sal'],P=K.map(k=>{const p=fbPinAt(k);return[R.X(p[0]),R.Y(p[1])]});fbThread(x,P,R.s,{sag:[0.02,0,0,0]});P.forEach(p=>{fbLoop(x,p[0],p[1],R.s);fbPin(x,p[0],p[1],R.s)});}
+else if(t<2)fbTestO(x,t);
 };</script></body></html>
