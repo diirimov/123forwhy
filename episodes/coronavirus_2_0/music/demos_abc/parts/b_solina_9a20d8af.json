@@ -1,0 +1,23 @@
+{
+"scale": 0.53841233253479,
+"patch": {
+"a_osc_1_shape": 0,
+"a_osc_1_unison_voices": "4 voices",
+"a_osc_1_unison_detune": 11,
+"a_osc_2_type": "Classic",
+"a_osc_2_shape": 0,
+"a_osc_2_octave": 1.0,
+"a_osc_2_mute": false,
+"a_osc_2_volume": -9,
+"a_filter_configuration": "Serial 1",
+"a_filter_1_type": "LP 12 dB",
+"a_filter_1_cutoff": 2600,
+"a_filter_1_keytrack": 30,
+"a_highpass": 260,
+"a_amp_eg_attack": 30,
+"a_amp_eg_decay": 500,
+"a_amp_eg_sustain": 80,
+"a_amp_eg_release": 140
+},
+"init": "Init Saw"
+}
