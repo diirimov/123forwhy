@@ -1,0 +1,138 @@
+2880000 samples = 60.000 s, -14.00 LUFS, true peak -1.50 dBTP, song gain -0.40 dB, deepest safety limiting -0.19 dB on 0.01 % of the time
+song untouched where nothing is laid over it (20 % of the film): max deviation 4.16e-17
+narration 0.50-4.66 s, song ducked 4.5 dB there; voice over song 300-4000 Hz: 7.7 dB
+    0.020  night wind on the glass  -15.0 LU
+    1.360  the wire of the lamp  -15.0 LU
+    2.270  the flame leaps: the first shadow  -10.0 LU
+    2.730  the second  -11.0 LU
+    3.180  the third  -14.0 LU
+    4.550  he blows out the lamp  -4.0 LU
+    4.985  a hand on the glass  +2.0 LU
+    5.020  skin on glass  -9.0 LU
+    5.220  breath before the drop  -6.0 LU
+    5.451  the drop  -7.0 LU
+    5.455  crows go up  -8.0 LU
+    5.598  a crow  -13.0 LU
+    6.053  a crow  -13.0 LU
+    6.507  a crow  -13.0 LU
+    7.727  a shop door  -15.0 LU
+    8.182  a car goes by  -15.0 LU
+    9.545  forks and plates  -14.0 LU
+   10.455  he still laughs  -13.0 LU
+   11.591  the door falls to  -9.0 LU
+   11.818  a page  -12.0 LU
+   12.045  a page  -12.0 LU
+   12.273  a page  -12.0 LU
+   12.723  the hammer  -1.5 LU
+   13.178  the hammer  -1.5 LU
+   13.632  the hammer  -1.5 LU
+   14.087  the hammer  -1.5 LU
+   14.545  the rocking chair  -4.0 LU
+   15.341  it stops  -5.0 LU
+   15.864  somebody behind the boards  -5.0 LU
+   16.364  the newspaper  -11.0 LU
+   16.798  his fingernail  -10.0 LU
+   17.253  his fingernail  -10.0 LU
+   17.727  it stops at a name  -7.0 LU
+   18.182  his car  -12.0 LU
+   18.977  lights out  -8.0 LU
+   19.091  the gate  -4.0 LU
+   19.318  the lantern  -5.0 LU
+   19.545  the spade  -2.0 LU
+   19.990  digging  -5.0 LU
+   20.000  wind over the field  -14.0 LU
+   20.445  digging  -5.0 LU
+   20.899  digging  -5.0 LU
+   21.354  digging  -5.0 LU
+   21.818  a jar falls  -9.0 LU
+   22.045  a jar falls  -9.0 LU
+   22.273  a jar falls  -9.0 LU
+   22.500  a jar falls  -9.0 LU
+   22.727  a jar falls  -9.0 LU
+   22.955  a jar falls  -9.0 LU
+   23.182  a jar falls  -9.0 LU
+   23.409  a jar falls  -9.0 LU
+   23.636  a jar falls  -9.0 LU
+   23.636  morning  -14.0 LU
+   24.318  she pats the stone  -11.0 LU
+   24.545  she pats the stone  -11.0 LU
+   24.602  down through the earth  -6.0 LU
+   25.000  the lid  -6.0 LU
+   25.455  low voices  -15.0 LU
+   26.364  a stool turns  -8.0 LU
+   26.591  a stool turns  -8.0 LU
+   26.818  a stool turns  -8.0 LU
+   27.727  a cup  -14.0 LU
+   29.088  a hand on the bar  -4.0 LU
+   29.111  they laugh  -5.0 LU
+   30.909  the bell over the shop door  -9.0 LU
+   31.364  her pencil  -13.0 LU
+   32.243  she tears off the slip  -5.0 LU
+   32.727  the bell still moves  -9.0 LU
+   32.727  the bulb  -17.0 LU
+   33.068  her pencil rolls  -12.0 LU
+   33.636  nearer  -7.0 LU
+   33.864  nearer  -7.0 LU
+   34.091  nearer  -7.0 LU
+   34.261  the bulb on its cord  -5.0 LU
+   34.545  the receipt  -9.0 LU
+   35.909  he breathes in  -10.0 LU
+   36.364  two cars  -11.0 LU
+   36.705  steps in the snow  -12.0 LU
+   36.932  steps in the snow  -12.0 LU
+   37.045  car doors  -10.0 LU
+   37.159  steps in the snow  -12.0 LU
+   37.273  the shed door  -6.0 LU
+   37.386  steps in the snow  -12.0 LU
+   37.614  steps in the snow  -12.0 LU
+   38.182  the beam jumps  -10.0 LU
+   38.409  the floor  -10.0 LU
+   38.636  the beam jumps  -10.0 LU
+   39.091  the beam jumps  -10.0 LU
+   39.318  something small falls over  -11.0 LU
+   39.545  the beam jumps  -10.0 LU
+   40.000  he breathes  -11.0 LU
+   40.909  a heart  -6.0 LU
+   41.136  a heart  -6.0 LU
+   41.364  a heart  -6.0 LU
+   41.537  the flashlight falls  +1.0 LU
+   41.591  one breath in the silence  -2.0 LU
+   41.814  a flashbulb  -4.0 LU
+   42.496  a flashbulb  -4.0 LU
+   43.178  a flashbulb  -4.0 LU
+   43.636  a crowbar, the lid  -5.0 LU
+   44.091  frost and wind  -13.0 LU
+   44.545  nothing in it  -8.0 LU
+   45.451  a flashbulb  -6.0 LU
+   45.905  a flashbulb  -6.0 LU
+   46.360  a flashbulb  -6.0 LU
+   47.273  the crowd  -12.0 LU
+   48.178  a flashbulb  -4.0 LU
+   48.405  a flashbulb  -4.0 LU
+   48.632  a flashbulb  -4.0 LU
+   49.088  the house burns  -6.0 LU
+   49.545  a window bursts  -6.0 LU
+   50.000  the porch  -7.0 LU
+   50.455  the roof  -4.0 LU
+   50.903  a typewriter  -9.0 LU
+   51.017  a typewriter  -9.0 LU
+   51.130  a typewriter  -9.0 LU
+   51.244  a typewriter  -9.0 LU
+   51.364  its bell and carriage  -9.0 LU
+   51.471  a typewriter  -9.0 LU
+   51.585  a typewriter  -9.0 LU
+   51.699  a typewriter  -9.0 LU
+   51.812  a typewriter  -9.0 LU
+   51.818  the house on the hill  -7.0 LU
+   51.926  a typewriter  -9.0 LU
+   52.039  a typewriter  -9.0 LU
+   52.153  a typewriter  -9.0 LU
+   53.182  the door  -7.0 LU
+   53.636  an engine, far away  -13.0 LU
+   55.435  a moth  -8.0 LU
+   55.662  a moth  -8.0 LU
+   55.889  a moth  -8.0 LU
+   56.364  the projector  -14.0 LU
+   56.818  the audience jumps  -9.0 LU
+   58.179  the film burns  -6.0 LU
+   58.409  the same night  -9.0 LU

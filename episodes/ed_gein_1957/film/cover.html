@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_flesh','jf_head','ds_face','jf_body','ds_cast','jf_act','eg_beats','eg_base','gc_cast','eg_cast','eg_open','eg_text'].map(f=>`<script src="src/${f}.js"><\/script>`).join(''));</script><script>
+// the cover: the man, his lamp, the three shadows. Everything that matters lies between y = 240 and y = 1680 (TikTok 3:4 profile crop); window.SAFE = 1 draws the crop and the badge zones
+window.ready=(async()=>{await jfFonts();initPost();vapInit();openInit();textInit();TT.big=ttGlyphs('ED GEIN',300,6,TC.blood);})();
+window.renderFrame=v=>{const ctx=document.getElementById('c').getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;_litN=0;const var2=v>=1;
+ const hs=1.80,fx=560,fy=842,lamp=[196,1150];
+ ctx.fillStyle='#0a0709';ctx.fillRect(0,0,W,H);ctx.drawImage(_opRoom,540-760,-60,OR.w,OR.h);
+ // the three
+ opShDraw(ctx,'B',566,318,0.98,0.90,{r:-0.02});opShDraw(ctx,'A',150,560,0.92,0.90,{r:-0.06});opShDraw(ctx,'C',944,604,0.56,0.90,{r:0.16});
+ ctx.globalCompositeOperation='multiply';ctx.fillStyle=rg(ctx,430,640,60,1080,[[0,'#ffe0ac'],[0.32,'#f0a862'],[0.62,'#8a4626'],[1,'#1c0e12']]);ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
+ const p=PZ({nk:1.6,lean:[0.12,0],bend:0.10,hrol:0.075,hpit:-0.02,shr:[2,1],R:{h:[-26,90,6]},L:{h:[27,88,8]}}),f=Object.assign({},var2?EF.leer:EF.grin,{blink:0,low:0.50,noStr:1,lookX:0.0,lookY:0.03,sock:0.9});
+ const F={id:'gein',x:0,z:0,yaw:0,noLegs:1,pose:p,face:f,Lt:Object.assign({},LT.lamp,{x:-0.35}),sway:[4,0]},cam=headCam(F,hs,fx,fy,{d:230});let R;
+ litLayer(ctx,c=>{R=egGein(c,cam,F,0.3);},{mul:'#1c1c30',warm:[[250,1060,1150,'#ffe0b4',1],[540,1000,760,'#fff2e0',0.75]],rims:[[-5,-2,'#ffc878',0.50,1.0],[6,2,'#86a8f0',0.50,1.4]]});
+ // darkness for the title, the lamp in front of it
+ ctx.fillStyle=lg(ctx,0,1150,0,H,[[0,'rgba(8,4,8,0)'],[0.24,'rgba(8,4,8,0.72)'],[0.5,'rgba(6,3,6,0.95)'],[1,'rgba(4,2,4,1)']]);ctx.fillRect(0,1150,W,H-1150);ctx.fillStyle=lg(ctx,0,0,0,300,[[0,'rgba(6,3,6,0.88)'],[1,'rgba(6,3,6,0)']]);ctx.fillRect(0,0,W,300);
+ // the sill the lamp stands on
+ {const y=1348;ctx.fillStyle=rg(ctx,lamp[0],y,20,900,[[0,'#c88a4c'],[0.25,'#7a4c28'],[0.6,'#2e1a12'],[1,'#120a0a']]);ctx.fillRect(0,y,W,30);ctx.fillStyle=rg(ctx,lamp[0],y+30,10,700,[[0,'#6a4022'],[0.4,'#2a170e'],[1,'#0c0607']]);ctx.fillRect(0,y+30,W,26);line(ctx,[[0,y],[W,y]],4,INK);line(ctx,[[0,y+30],[W,y+30]],3,'rgba(8,3,3,0.8)');const r=rngFrom(6);for(let i=0;i<60;i++){const X=W*r(),Y=y+3+24*r();line(ctx,[[X,Y],[X+60+90*r(),Y+2*(r()-0.5)]],1.2,r()<0.6?'rgba(20,8,6,0.45)':'rgba(255,210,150,0.16)');}ellipse(ctx,lamp[0],y+11,96,9);ctx.fillStyle='rgba(10,4,4,0.55)';ctx.fill();}
+ egLamp(ctx,lamp[0],lamp[1]-8,11.5,0.35,1,{r:0});
+ ctx.globalAlpha=0.55;ctx.drawImage(VIGNETTE,0,0);ctx.globalAlpha=1;ttWord(ctx,TT.big,1574,{max:930});
+ {const g=GRAIN[0];ctx.globalAlpha=0.05;ctx.globalCompositeOperation='overlay';for(let y=0;y<H;y+=540)for(let x=0;x<W;x+=540)ctx.drawImage(g,x,y);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
+ if(window.SAFE){ctx.strokeStyle='#0f0';ctx.lineWidth=4;ctx.strokeRect(2,240,W-4,1440);ctx.strokeStyle='#ff0';ctx.strokeRect(24,264,230,76);ctx.strokeRect(24,1590,260,70);}
+};</script></body></html>
