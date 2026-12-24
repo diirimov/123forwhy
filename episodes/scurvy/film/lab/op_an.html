@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['op_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();opInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#2a3048';x.fillRect(0,0,1080,1920);_litN=0;const m=Math.floor(t);x.save();
+ if(m===0){opRoom(x,t,{x:-60,y:-80,s:0.8,set:'mid',open:0});opCandle(x,250,1300,26,t);opTooth(x,800,1500,120,0);opTooth(x,980,1500,120,1.4);}
+ else if(m===1){opRoom(x,t,{x:-160,y:-80,s:0.9,set:'mid',open:t-1,blue:0});}
+ else if(m===2){litLayer(x,g=>{g.translate(540,860);opMouth(g,t,{gap:0.55,pull:0,th:0});},LIGHT.candle(t,{x:240,y:1340,r:1300}));}
+ else if(m===3){litLayer(x,g=>{g.translate(540,860);opMouth(g,t,{gap:0.9,pull:1,th:0.22,up:14,tr:3});const o={ang:Math.PI+0.22,side:-1,roll:0.2,pose:OP_POINT,skin:OPSK,lx:-0.5,ink:INK};opHandAt(g,250,40,1500,o);},LIGHT.candle(t,{x:240,y:1340,r:1300}));}
+ else if(m===4||m===5){const s=m===4?33:74,rot=-0.72;x.drawImage(OPC.table,-200,-100);litLayer(x,g=>{const p=m===4?[150,1190]:[540,800];g.translate(p[0],p[1]);g.rotate(rot);if(m===5)g.translate(-13*s,0.2*s);opArm(g,t,s,rot,{cuff:m===4?4:undefined,red:m===4?0.2:0.9,O:m===5?[0,0.2,0.7,1,1,1,1,0.6,0.1,0]:[]});},LIGHT.candle(t,{x:180,y:420,r:1300}));}
+ x.restore();};</script></body></html>

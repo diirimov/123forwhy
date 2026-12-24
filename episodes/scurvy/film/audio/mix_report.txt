@@ -1,0 +1,41 @@
+720000 samples = 15.000 s, -13.29 LUFS, true peak -2.55 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
+song untouched where nothing is laid over it (41 % of the preview): max deviation 5.55e-17
+narration 0.03-3.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +9.6 dB, weakest tenth +3.6 dB
+effects -16.4 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
+  0.000  -22 dB  the candle
+  0.100  -17 dB  his tongue at the tooth
+  0.240  -17 dB  his tongue at the tooth
+  0.300  -17 dB  his tongue at the tooth
+  0.400  -17 dB  the hand comes up
+  0.882  -14 dB  it moves
+  0.993  -13 dB  it moves
+  1.103  -12 dB  it moves
+  1.213  -11 dB  it moves
+  1.323  -8 dB  it is out
+  1.765  -7 dB  it lands in the palm
+  1.915  -12 dB  bounces
+  2.005  -15 dB  and again
+  2.660  -11 dB  the sleeve
+  3.100  -20 dB  a finger along the seam
+  3.980  -13 dB  it leaps away
+  4.412  -11 dB  a stitch gives
+  4.632  -11 dB  a stitch gives
+  4.743  -11 dB  a stitch gives
+  4.853  -11 dB  a stitch gives
+  5.074  -11 dB  a stitch gives
+  5.184  -11 dB  a stitch gives
+  5.600  -13 dB  the shutters rattle
+  5.730  -8 dB  the gust
+  5.731  -6 dB  they burst open
+  5.980  -9 dB  out of the window
+  6.000  -13 dB  the candle is out
+  6.600  -18 dB  high air
+  7.055  -7 dB  the title
+  7.120  -17 dB  crows go up
+  7.500  -18 dB  the loose letter
+  7.941  -16 dB  the loose letter
+  8.160  -15 dB  the loose letter
+  8.270  -13 dB  the loose letter
+  8.382  -8 dB  it is out
+  8.400  -13 dB  it falls
+  8.600  -8 dB  into the snow
