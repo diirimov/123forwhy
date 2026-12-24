@@ -1,7 +1,7 @@
-2880000 samples = 60.000 s, -13.55 LUFS, true peak -2.17 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
+2880000 samples = 60.000 s, -13.54 LUFS, true peak -2.17 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
 from 15.00 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 2.2e-16; before that the approved opening mix, sample for sample
 narration 0.03-3.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +9.6 dB, weakest tenth +3.6 dB
-effects -16.1 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
+effects -16.0 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
   0.000  -22 dB  the candle
   0.100  -17 dB  his tongue at the tooth
   0.240  -17 dB  his tongue at the tooth
@@ -196,6 +196,9 @@ effects -16.1 dB under the song; the last half second is +0.00 dB against the so
  48.190  -21 dB  timbers
  48.400  -11 dB  water over us
  48.600  -18 dB  it drains
+ 48.970  -14 dB  the rope runs through his hands
+ 49.070  -14 dB  he holds it
+ 49.410  -16 dB  spray over the rail
  49.410  -10 dB  the sail cracks
  49.960  -10 dB  ship's biscuit in the bowl
  50.000  -17 dB  the hull works

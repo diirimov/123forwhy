@@ -35,7 +35,7 @@ for q in (45.00, 45.22, 45.33, 45.44, 45.66, 45.77): put(q, nib(.13, int(q * 100
 put(45.90, surf(1.5, 77, .58), -9, 0, "ink becomes water"); put(46.70, add(1.9, (0, 1, surf(1.8, 78, .06)), (0, .6, boom(38, .8, .15))), -6, 0, "the wave breaks")
 put(47.0, wind(4.1, 79, .4, .5), -17, 0, "the storm")
 for q in (47.21, 47.65, 48.09): put(q, add(1.0, (0, 1, surf(.9, int(q * 10), .10)), (0, .5, thump(.8))), -8, .3, "the bow slams"); put(q + .1, timber(.5, int(q * 10)), -19, 0, "timbers")
-put(48.40, surf(.7, 80, .2), -9, 0, "water over us"); put(48.60, drops(1.3, 22, 81), -16, 0, "it drains"); put(49.41, add(.4, (0, 1, cloth(.22, 200, 1800)), (0, .7, boom(70, .2, .3))), -8, .1, "the sail cracks")
+put(48.40, surf(.7, 80, .2), -9, 0, "water over us"); put(48.60, drops(1.3, 22, 81), -16, 0, "it drains"); put(48.97, cloth(.14, 900, 4200), -12, -.3, "the rope runs through his hands"); put(49.07, add(.3, (0, 1, thump(1.1)), (0, .5, timber(.22, 97))), -12, -.3, "he holds it"); put(49.41, surf(.6, 98, .12), -14, .1, "spray over the rail"); put(49.41, add(.4, (0, 1, cloth(.22, 200, 1800)), (0, .7, boom(70, .2, .3))), -8, .1, "the sail cracks")
 put(49.96, add(.3, (0, 1, wood(.9)), (0, .7, knock(1.1))), -8, 0, "ship's biscuit in the bowl"); put(50.0, timber(.9, 82), -15, -.3, "the hull works"); put(50.18, tick(.7), -13, 0, "the lantern jerks"); put(50.62, timber(.5, 83), -17, .3, "the hull"); put(51.05, cloth(.12, 200, 900), -15, 0, "the flame goes out")
 # 56.03-60.0 vitamin C (mc)
 for i, q in enumerate((56.250, 56.471, 56.691, 57.022, 57.243, 57.574, 57.794, 58.015, 58.235)): put(q, glassy(1900 + 70 * i, .34), -15, .3 * np.sin(q * 8), "a light ties the strands")
