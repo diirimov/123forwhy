@@ -1,0 +1,18 @@
+THE_REAL_VICE_CITY_A               lufs -12.5 crest 10.8 tp -2.24 aac -1.80 | off -3.2 pulse 0.85/0.85/0.71 | phone -5.1 mono -0.21 side -15 | harsh -21.0 | oct 0 -5 -8 -7 -11 -15 -18 -22
+THE_REAL_VICE_CITY_B               lufs -12.5 crest 10.6 tp -2.77 aac -0.96 | off -4.8 pulse 0.53/0.62/0.59 | phone -4.7 mono -0.13 side -17 | harsh -17.8 | oct 0 -6 -8 -9 -9 -11 -15 -23
+THE_REAL_VICE_CITY_C               lufs -12.5 crest 11.2 tp -2.38 aac -1.57 | off -4.0 pulse 0.80/0.83/0.69 | phone -3.5 mono -0.27 side -14 | harsh -18.9 | oct 0 -8 -9 -10 -7 -11 -16 -22
+ok    grit median  -25.6 dB  worst  -22.8 dB @ 11 s  THE_REAL_VICE_CITY_A.wav
+ok    grit median  -21.1 dB  worst  -19.1 dB @ 5 s  THE_REAL_VICE_CITY_B.wav
+ok    grit median  -21.6 dB  worst  -20.8 dB @ 2 s  THE_REAL_VICE_CITY_C.wav
+THE_REAL_VICE_CITY_A         voice over music: median +1.1 dB, weakest tenth -9.8 dB | voice 0.12-4.27 s, drop 4.478 s
+THE_REAL_VICE_CITY_B         voice over music: median +2.8 dB, weakest tenth -10.2 dB | voice 0.12-4.27 s, drop 4.615 s
+THE_REAL_VICE_CITY_C         voice over music: median -0.7 dB, weakest tenth -9.6 dB | voice 0.12-4.27 s, drop 4.348 s
+THE_REAL_VICE_CITY_A.wav                 dance 28 club 11 viral 20 | background 24 game 19 cine 16 midi 10 | SCORE +2.2 | hears: party 26, br. phonk 25, latin 24, nu-disco 23, edm 23, afro house 22, techno 21
+THE_REAL_VICE_CITY_B.wav                 dance 34 club 10 viral 11 | background 29 game 20 cine 11 midi 13 | SCORE -0.0 | hears: latin 43, funk70 34, funk carioca 33, br. phonk 32, afro house 29, party 24, reggaeton 20
+THE_REAL_VICE_CITY_C.wav                 dance 27 club 8 viral 13 | background 29 game 26 cine 13 midi 20 | SCORE -6.3 | hears: br. phonk 31, latin 28, party 25, afro house 22, funk carioca 21, reggaeton 19, horror disco 19
+pcm_s24le,48000,2,15.800000,24
+pcm_s24le,48000,2,15.800000,24
+pcm_s24le,48000,2,15.800000,24
+A lift of the drop 1.9 LU
+B lift of the drop 1.8 LU
+C lift of the drop 1.9 LU
