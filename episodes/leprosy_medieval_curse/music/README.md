@@ -50,7 +50,7 @@ These are measurements, a classifier, a listener model and score reading. **The 
 | One-beat pulse | .80 | .80 | .77 | .63 to .90 |
 | Quietest bar after the drop against the median bar | -0.7 LU | -0.7 | -0.4 | |
 | Loss on a phone speaker / in mono | -4.5 / -0.25 LU | -4.5 / -0.26 | -5.1 / -0.21 | -3.0 to -8.3 / -0.1 to -0.3 |
-| True peak, WAV / after 128k AAC | -2.5 / -1.6 dB | -2.5 / -0.5 | -2.9 / -0.4 | |
+| True peak, WAV / after 128k AAC | -2.5 / -1.8 dB | -2.5 / -0.5 | -2.9 / -0.4 | |
 | Grit, median (house limit about -21) | -23.0 dB | -23.8 | -24.3 | |
 | Listener model: "makes you dance" minus "background music", five places | +0.6 to +2.8 | +2.3 to +4.3 | +0.6 to +6.0 | -16.5 to -0.3 |
 
