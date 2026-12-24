@@ -33,6 +33,7 @@ node tools/look.js film.html out.jpg "0,2.4,4.2,5.2" 360 4    # stills
 bash tools/render_segments.sh film.html 3600 OUT 20           # four workers
 bash tools/deliver.sh OUT                                     # ../ED_GEIN.mp4
 python3 tools/qc_film.py ../ED_GEIN.mp4                       # pops, freezes, black frames, loop
+python3 tools/flash.py ../ED_GEIN.mp4                         # flashes per second (photosensitive viewers): stay under 3
 node tools/still.js cover.html cover.png 0                    # the cover
 ```
 Story, shot table and rules: `film/FILM_PLAN.md`. The engine: `film/ENGINE_GUIDE.md`. Reusable from this episode: `eg_cast.js` (the plaid cap from every side, light from below on a face `low`, the kerosene lamp `egLamp`, 1950s wardrobe), the window and the film burn in `eg_open.js`, sheets, cards and flashbulbs in `eg_mid.js`, the sets `fa_ to_ ho_ ce_ ta_ mo_`.
@@ -68,3 +69,7 @@ Checked against several published accounts by web search on 2026-12-24 (Wikipedi
 **Documented:** a farm outside Plainfield, Wisconsin; odd jobs, often babysat for neighbours; mother died 29 December 1945, her rooms boarded up and left untouched; read death notices; opened graves at night; Mary Hogan, who ran a tavern, disappeared 8 December 1954; he said she was at his house and people took it as a joke; Bernice Worden, 58, disappeared from her hardware store on 16 November 1957; her son was a deputy; the last receipt was for antifreeze; no electricity in the farmhouse; investigators opened graves and found them empty; household things made from remains were found; he confessed to killing the two women; the house burned down 20 March 1958, cause never settled; the three films took part of their inspiration from the case.
 **Accounts differ:** the number of graves ("as many as nine"; his own statements were not consistent), the wording of the joke (so the film does not quote it), the legal wording of the 1968 verdict (not in the film), how many people came to look ("thousands").
 **Invented for the film:** every face (nobody is a likeness), the rooms and their light, the widow at the grave, the men at the bar, the receipt's layout, the shadows, the sheeted evidence, the writer's study, the cinema.
+
+## Checked on the delivered file (2026-12-24)
+3600 frames, 60/1 fps, 60.000 s video and audio, 1080x1920, H.264 High + AAC 320k, 85 MB. -14.0 LUFS, true peak -1.4 dBTP after AAC, sound offset 0 samples against `ED_GEIN.wav`. A speech recogniser reads the hook word for word out of the finished mix. No one-frame pops, no frozen stretch; sudden changes fall on cuts, musical hits and caption fades. At most 2.5 flashes in any one second (limit 3). The last frame joins frame 0 (difference 1.1 of 255). All captions stand at least 1.5 s.
+Reviewed as stills, strips and contact sheets, and by measurement. Nobody has watched it in motion or listened to it yet.
