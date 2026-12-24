@@ -23,7 +23,7 @@ Clock: 136 BPM, `bt(n)` = n x 0.441176 s, beat 34 = 15.000. `BEATMAP.md` lists e
 | 23 | 30.882-32.647 | 70-74 | sy | bruises: he cannot lift his arms; Maud draws the shirt over his head; his back, bruises blooming on it like ink; her hand stops above them; she covers him | bar 18 |
 | 24 | 32.647-34.412 | 74-78 | vl | low, close: his feet and a staff in the slush of the village street; every step another kind of wrong | ACID LINE 32.647 |
 | 25 | 34.412-36.176 | 78-82 | vl | he stops, bent over his knee; the leg turns to glass for two beats: the joint inside, swollen and dark | bar 20 |
-| 26 | 36.176-37.941 | 82-86 | vl | the whole street and one bent man; people stop; the street begins to swim; he reaches for the well | bar 21, the tune has holes |
+| 26 | 36.176-37.941 | 82-86 | vl | at eye level: a mother draws her boy close, behind them the bent man on his staff, people stop; then his own view: the street begins to swim, he reaches for the well | bar 21, the tune has holes |
 | 27 | 37.941-38.824 | 86-88 | vl | his legs give; he sinks into the snow; the staff falls on 38.38; Elin runs | 37.94 38.38 38.71 |
 | 28 | 38.824-39.706 | 88-90 | ph | darkness; a taper lights one candle, a second, a third: a room full of books grows out of the dark | beats 38.82, 39.26 |
 | 29 | 39.706-41.471 | 90-94 | ph | Master Anselm's study: shelves, manuscripts, flasks, an astrolabe; he walks round Aldric, who sits wrapped in a blanket | ACID WIDE OPEN 39.706 |

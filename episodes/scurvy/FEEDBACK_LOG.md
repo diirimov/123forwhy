@@ -19,3 +19,11 @@
 - **The 15 s opening preview is APPROVED** ("The opening looks very good. Maintain and, wherever possible, exceed its visual quality throughout the remaining 45 seconds."). It is locked: picture, sound, narration, cast, colours. No redesign.
 - Brief: `BRIEF_FULL.md` (verbatim), with the user's own timeline and captions for 15-60 s. Deliverable: `SCURVY_FULL_V1_1080P60.mp4`.
 
+- Built in one pass as ordered, no approval in between: 29 new shots (13b-41), table in `film/FILM_PLAN_FULL.md`, sync in `film/README.md`.
+- Corrected during review, before delivery (lessons in brackets):
+  - the deck of the ship was staged as small full figures on bare planks; redone from the hips up with a real storm sea (keep a crowd shot at portrait distance when it lasts under 1.5 s);
+  - the village from above: floating feet, a head hidden behind another figure, a third of the picture empty; redone at eye level (the front-view figures of this rig do not work under a high camera);
+  - candle flames in 15-60 s were triangles hovering over the wick: `scFlame` in `film/src/sc_more.js` (the locked opening keeps the old flame);
+  - the missing tooth: the hook is a flash-forward, so he has the tooth until 29.56 s, it hangs loose in the close-up at 28.5 s and lands in his palm at 30.44 s;
+  - three light sweeps between the winter meals were near the limit of three flashes a second and looked like glowing rods: broad, soft, less than half as bright;
+  - scraps of sleeves over the table edge in the last meal (one mask per arm, not one per figure).

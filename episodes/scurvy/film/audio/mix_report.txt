@@ -1,4 +1,4 @@
-2880000 samples = 60.000 s, -13.54 LUFS, true peak -2.17 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
+2880000 samples = 60.000 s, -13.54 LUFS, true peak -2.23 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
 from 15.00 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 2.2e-16; before that the approved opening mix, sample for sample
 narration 0.03-3.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +9.6 dB, weakest tenth +3.6 dB
 effects -16.0 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
@@ -153,7 +153,10 @@ effects -16.0 dB under the song; the last half second is +0.00 dB against the so
  34.850  -18 dB  the other hand
  35.270  -15 dB  inside the joint
  35.735  -16 dB  again
- 36.550  -19 dB  people stop
+ 36.420  -17 dB  the staff
+ 36.510  -21 dB  people stop
+ 36.618  -13 dB  a heavy step
+ 36.790  -15 dB  her hand on his shoulder
  37.020  -15 dB  the street swims
  37.390  -14 dB  his hand slips off the ice
  38.075  -10 dB  his knees
