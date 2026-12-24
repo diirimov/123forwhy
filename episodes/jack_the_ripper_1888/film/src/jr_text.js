@@ -27,9 +27,9 @@ cap(5.93, 7.92, ['August 31, 1888'], ['31', '1888', 'August'], { hlCol: GLD, siz
 cap(8.40, 10.62, ['A woman was', 'found dead.'], ['dead'], { hlCol: RD, size: 78 });
 cap(10.84, 12.44, ['Eight days later...'], ['Eight'], { hlCol: GLD, size: 80 });
 cap(12.60, 14.30, ['Another woman', 'was murdered.'], ['murdered'], { hlCol: RD, size: 78 });
-cap(15.36, 17.80, ['Fear spread', 'through Whitechapel.'], ['Fear'], { hlCol: RD, size: 76 });
-cap(17.96, 19.18, ['Police patrolled', 'the streets.'], ['Police'], { hlCol: GLD, size: 76 });
-cap(19.34, 21.38, ['But the killings', 'continued.'], ['killings'], { hlCol: RD, size: 78 });
+cap(15.36, 17.70, ['Fear spread', 'through Whitechapel.'], ['Fear'], { hlCol: RD, size: 76 });
+cap(17.82, 19.27, ['Police patrolled', 'the streets.'], ['Police'], { hlCol: GLD, size: 76 });
+cap(19.40, 21.38, ['But the killings', 'continued.'], ['killings'], { hlCol: RD, size: 78 });
 cap(21.62, 23.70, ['September 30, 1888.'], ['September', '30', '1888'], { hlCol: GLD, size: 80 });
 cap(23.86, 26.72, ['1:30 AM', 'The square was empty.'], ['130', 'AM'], { hlCol: GLD, size: 76 });
 cap(28.72, 30.34, ['1:44 AM'], ['144', 'AM'], { hlCol: GLD, size: 96 });

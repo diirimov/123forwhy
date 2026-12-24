@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['jr_street','jr_open','br_set','br_shots','pp_set','pp_shots','pn_set','pn_shots','fv_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#403038';c.fillRect(0,0,W,H);const A=[()=>fvWallArt().c,()=>fvGlaze().c,()=>fvUpperArt().c,()=>fvGround().wet[0],()=>fvGround().c[0],()=>fvPassArt().c][Math.floor(t)]();const f=t%1; if(f<0.05){const k=Math.min(1080/A.width,1920/A.height);c.drawImage(A,0,0,A.width*k,A.height*k);}else{const sx=(f-0.1)/0.8*(A.width-1080);c.drawImage(A,-Math.max(0,sx),0);}};
+</script></body></html>

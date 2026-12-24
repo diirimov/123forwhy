@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['br_set','br_shots','ms_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();msInit();console.error('init',Math.round(performance.now()-a));})();
+const CAMS=[
+ [{x:0,y:1050,z:420,f:1300,pt:0.62,hy:960},{}],
+ [{x:1300,y:150,z:-655,f:1250,yw:-Math.PI/2-0.05,hy:900},{lan:{p:[1100,90,-650],d:V.nrm([-1,-0.25,0]),k:1.6,co:Math.cos(0.5),ci:Math.cos(0.3)}}],
+ [{x:60,y:9,z:-260,f:900,pt:-0.45,hy:960,r:0.05},{}],
+ [{x:500,y:22,z:-640,f:1200,yw:Math.PI/2,hy:980},{lan:{p:[850,70,-660],d:V.nrm([-1,-0.35,0]),k:1.6,co:Math.cos(0.5),ci:Math.cos(0.3)}}],
+ [{x:-560,y:150,z:-1190,f:1500,pt:0.62,yw:-0.1,hy:960},{lan:{p:[-520,80,-1210],d:V.nrm([-0.4,-0.6,-1]),k:1.6,co:Math.cos(0.42),ci:Math.cos(0.25)}}],
+ [{x:-330,y:95,z:-1230,f:1500,yw:-Math.PI/2,hy:1000},{lan:{p:[-560,80,-1270],d:V.nrm([-0.5,-0.5,-1]),k:1.6,co:Math.cos(0.5),ci:Math.cos(0.3)}}]];
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);const i=Math.round(t),[cam,S]=CAMS[i];const a=performance.now();msSquare(x,cam,25+i*0.3,S);finish(x,t,{grade:'gas'});};
+</script></body></html>

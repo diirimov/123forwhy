@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['cr_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();crInit();console.error('init',performance.now()-a|0);})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';_litN=0;
+ const hi=t>=10,k=hi?(t%1>.45?1:0):t%1>.45?1:0,cam=hi?{x:-10,y:330,z:200,f:1250,hy:560}:{x:-14,y:122,z:220-(t%1)*100,f:1250,hy:900};
+ crStreet(c,cam,t,{k,lampK:k,refK:k,figs:[{z:-1500,draw:(g,pr)=>crBus(g,pr,185,-1500,t*100,t)},{z:-900,draw:(g,pr)=>crHansom(g,pr,-110,-900,t*200,t)}]});finish(c,t,{grade:k?'gas':['rgba(255,190,150,0.20)','rgba(150,90,110,0.10)','rgba(30,14,50,0.30)'],vig:.45});
+};</script></body></html>

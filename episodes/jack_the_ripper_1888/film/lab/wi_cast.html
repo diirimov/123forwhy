@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['wi_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';_litN=0;c.fillStyle='#39425a';c.fillRect(0,0,W,H);const I3=['wiYou','wiWit','wiOld'];
+ if(t<1){I3.forEach((id,i)=>[-.0,.55].forEach((y,k)=>jrHead(c,id,270+k*540,340+i*620,1.05,Object.assign({},t>.5?PF.watchful:PF.happy,{yaw:y*(t>.7?-1:1),lookX:t>.5?.5:0}),LT.gas,.3,)));}
+ else if(t<2){jrHead(c,'wiWit',540,880,2.1,Object.assign({},t>1.5?PF.uneasy:PF.calm,{yaw:t>1.3?-.4:0,noHat:t>1.7?1:0}),LT.gas,.3);}
+ else {const y=[0,.6,1.15,2.6,-.6,-1.15][Math.floor((t%1)*10)]||0;litLayer(c,g=>I3.forEach((id,i)=>wiFig(g,{x:0,y:95,z:700,f:3300,hy:900},{id,x:(i-1)*62,z:0,yaw:y,collar:t>=3?1:0,pose:t>=4?walkPose(t>4.5?1.2:.6,40):PZ({}),face:PF.calm,Lt:LT.gas},t)),LIGHT.gas(t));}
+};</script></body></html>

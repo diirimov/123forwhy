@@ -64,11 +64,12 @@ for i in range(9): put(3.20 + i * B / 2 + (.055 if i % 2 else 0), hoof(1 + .05 *
 put(3.582 - .004, add(1.1, (0, 1, boom(44, 1., .6)), (0, .5, knock(.6))), -7, 0, "the title", .30); put(4.365, add(.7, (0, .8, whoosh(.16, 2500, 11000, .7)), (.03, .7, ring(2300, .55))), -13, .1, "the blade"); [put(q, add(.5, (0, 1, heel(.60, .4, 31 + n)), (0, .8, boom(56, .3, .2))), -8, .1, "his steps", .28) for n, q in enumerate((3.590, 4.478, 5.373))]
 # 5 Buck's Row
 for i, q in enumerate((5.821, 6.269, 6.716)): put(q, heel(.80, .35, 40 + i), -9, 0, "the carman's boots")
-put(6.86, breath_(.30, 8), -14, 0, "his breath stops"); put(7.70, breath_(.34, 18), -12, 0, "the carman, horror"); put(5.85, wind(1.9, 6), -17, 0, "dawn wind")
+put(6.86, breath_(.30, 8), -14, 0, "his breath stops"); put(7.735, breath_(.34, 18), -12, 0, "the carman, horror"); put(5.85, wind(1.9, 6), -17, 0, "dawn wind")
+put(6.90, cloth(.12, 500, 3800), -12, 0, "his rear foot scuffs"); put(7.11, heel(.84, .3, 47), -12, 0, "half a step nearer")
 # 6-9 the lantern
 for i, q in enumerate((8.05, 8.41, 8.80, 9.90, 10.30)): put(q, add(.4, (0, 1, squeak(520 + 60 * (i % 2), .13, i)), (.03, .5, modal([(880, 1, .05), (1730, .6, .04)], .25, .3, 300))), -16, (-1) ** i * .2, "the lantern's handle")
 for i, q in enumerate((8.06, 8.508)): put(q, heel(.74, .35, 50 + i), -11, -.1, "the constable's boots")
-put(9.14, add(.6, (0, 1, cloth(.34, 300, 2600)), (.28, .9, knock(.9))), -10, 0, "he kneels"); put(9.86, breath_(.40, 9), -13, 0, "he breathes in")
+put(9.14, add(.6, (0, 1, cloth(.34, 300, 2600)), (.28, .9, knock(.9))), -10, 0, "he kneels"); put(10.475, breath_(.30, 9), -13, 0, "he lets the breath go")
 # 10-12 the press and the paper
 put(10.746, machine(1.03, 4.4667 / 2 * 2), -8, 0, "the press", .24)
 for q in (10.746 + B, 11.35): put(q, paper(.22, int(q * 10)), -13, .3, "papers fly out")

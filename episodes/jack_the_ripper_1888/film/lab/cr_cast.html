@@ -1,7 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['cr_set']</script><script src="lab/_page.js"></script><script>
 window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
 const MAIN=['crBut','crDoc','crSai','crGen'];
-window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';_litN=0;c.fillStyle='#4a4660';c.fillRect(0,0,W,H);const L=window.CRL?CRL.lt:LT.gas;
- if(t<1){litLayer(c,g=>MAIN.forEach((id,i)=>jrHead(g,id,i%2?800:280,i<2?480:1380,1.05,Object.assign({},PF.calm,{yaw:t<.5?0:(i%2?-.3:.3)}),L,.3)),window.CRL?CRL.dusk(t):LIGHT.gas(t));}
- else if(t<2){litLayer(c,g=>MAIN.forEach((id,i)=>jrFig(g,{x:0,y:95,z:700,f:2600,hy:1000},{id,x:(i-1.5)*66,z:0,yaw:0,pose:walkPose(t*2+i*.4),face:PF.calm,Lt:L},t)),window.CRL?CRL.dusk(t):LIGHT.gas(t));}
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';_litN=0;c.fillStyle='#4a4660';c.fillRect(0,0,W,H);const L=typeof CRL!=='undefined'?CRL.lt:LT.gas;
+ if(t<1){litLayer(c,g=>MAIN.forEach((id,i)=>jrHead(g,id,i%2?800:280,i<2?480:1380,1.05,Object.assign({},PF.calm,{yaw:t<.5?0:(i%2?-.3:.3)}),L,.3)),typeof CRL!=='undefined'?CRL.dusk(t):LIGHT.gas(t));}
+ else if(t>=2&&t<4){const ids=t<2.5?['crNews','crLam','crCos','crPor','crClk']:t<3?['crOldM','crNavvy','crFlo','crOldW','crMum']:['crLad','crMai','crKid','crClk','crDoc'],yw=t<3.5?(t%.5>.3?.45:0):Math.PI;litLayer(c,g=>ids.forEach((id,i)=>crFig(g,{x:0,y:95,z:700,f:2100,hy:1000},{id,x:(i-2)*66,z:0,yaw:yw,pose:walkPose(t*2+i*.4),face:PF.calm},t)),CRL.dusk(t));}
+ else if(t>=4){litLayer(c,g=>['crNews','crLam','crCos','crPor','crClk','crOldM','crNavvy','crFlo','crOldW','crMum','crLad','crMai','crKid'].forEach((id,i)=>jrHead(g,id,190+(i%4)*235,230+Math.floor(i/4)*460,.5,Object.assign({},PF.calm,{yaw:t<4.5?0:.35}),CRL.lt,.3)),CRL.dusk(t));}
+ else if(t<2){litLayer(c,g=>MAIN.forEach((id,i)=>(window.crFig||jrFig)(g,{x:0,y:95,z:700,f:2600,hy:1000},{id,x:(i-1.5)*66,z:0,yaw:0,pose:walkPose(t*2+i*.4),face:PF.calm,Lt:L},t)),typeof CRL!=='undefined'?CRL.dusk(t):LIGHT.gas(t));}
 };</script></body></html>
