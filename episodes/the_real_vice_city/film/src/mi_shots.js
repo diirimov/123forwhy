@@ -3,7 +3,7 @@
 // ============================================================================
 'use strict';
 // a camera for the figures (gcFig knows no shifted lens: the layer is moved instead)
-const miFigs = (ctx, C, L, t, light) => litLayer(ctx, c => { c.save(); c.translate(C.sx || 0, 0); for (const F of L) gcFig(c, C, F, t); c.restore(); }, light);
+const miFigs = (ctx, C, L, t, light, o) => miLit(ctx, c => { c.save(); c.translate(C.sx || 0, 0); for (const F of L) gcFig(c, C, F, t); c.restore(); }, light, o);
 const miSoftSh = (ctx, x, y, rx, ry, a, c = '#12061f') => { ctx.save(); ctx.globalAlpha *= a; ctx.drawImage(glowSprite(c, 256, 1.05), x - rx * 1.5, y - ry * 1.5, rx * 3, ry * 3); ctx.restore(); };
 // ================================================================ SHOT 2 · bar 3 · OCEAN DRIVE. The lens rises from the asphalt while they come towards us, one step on every kick; the street lights up on the tune
 const MI2 = { a: st(3), b: st(4) };
@@ -39,13 +39,12 @@ function miParasolTop(c, X, Y, R, C, rot) { const n = 8, e = 0.34, rim = i => { 
 const mi2Cam = t => { const u = t - MI2.a; return { cy: track(t, [[MI2.a, 134], [MI2.a + 1.6, 179, u => smooth(u)], [MI2.b, 181, lin]]), zoom: 1 + 0.045 * smooth(u / 1.74) + 0.010 * hitEnv(t, [st(3, 0)], 0.16) }; };
 sh(st(3), st(4), (ctx, t, u) => { const n = i => st(3, i), S = miStrikes(), { cy, zoom } = mi2Cam(t), C = miCam(cy, zoom), pr = miPr(C), [FW, FS, zm] = miMen(t);
     const carZ = track(t, [[n(0), -2150], [n(14), -180, u => 0.55 * u + 0.45 * u * u], [n(16), 200, lin]]), bob = 1.4 * hitEnv(t, [n(4), n(8), n(12)], 0.10) - 0.4, car = c => miCar(c, C, -222, carZ, { t, lamps: 1, roll: t * 22, bob: -bob });
-    miSunset(ctx, t, { cy, zoom, neon: i => miStrike(t, S[i] ?? S[6]), mid: () => { const P = miStreetPeople(t); for (const F of P) { const q = pr(F.x, 0, F.z); miSoftSh(ctx, q[0], q[1], 34 * q[2], 6 * q[2], 0.6); } miFigs(ctx, C, P, t, LIGHT.sunset(t, { x: 900, y: 900, x2: 200, y2: 900, mul: '#7a5488', rims: [[4, 1, '#ffd08a', 0.75, 0.6], [-3, 2, '#ff6ab8', 0.35, 0.8]] })); } });
-    if (carZ < zm - 40) car(ctx);
+    miSunset(ctx, t, { cy, zoom, neon: i => miStrike(t, S[i] ?? S[6]), mid: () => { const P = miStreetPeople(t); for (const F of P) { const q = pr(F.x, 0, F.z); miSoftSh(ctx, q[0], q[1], 34 * q[2], 6 * q[2], 0.6); } miFigs(ctx, C, P, t, LIGHT.sunset(t, { x: 900, y: 900, x2: 200, y2: 900, mul: '#7a5488', rims: [[4, 1, '#ffd08a', 0.75, 0.6], [-3, 2, '#ff6ab8', 0.35, 0.8]] }), { key: 'st', box: [0, 960, W, 1330], nof: 1 }); } });
+    car(ctx);
     // the shadows of the two run towards us, longer than the street is wide
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; for (const F of [FW, FS]) { const far = -118, L0 = far - F.z; if (L0 < 8) continue; const w = F.id === 'sal' ? 21 : 18, A = [], B = []; for (let i = 0; i <= 10; i++) { const s = L0 * i / 10, [a, b] = miSh(F.x, F.z, s), h = s * 0.096, ww = h < 80 ? lerp(10, w * 0.7, h / 80) : w; A.push(pr(a - ww, 0, b)); B.push(pr(a + ww, 0, b)); } miQ(ctx, A.concat(B.reverse()), 'rgba(96,52,132,0.80)'); } ctx.restore();
     for (const F of [FW, FS]) for (const l of F.pose.legs) { const w = toWorld(Object.assign({ k: 1 }, F), l.f), q = pr(w[0], 0, w[2]); miSoftSh(ctx, q[0], q[1], 13 * q[2], 4 * q[2], 0.75 * clamp(1 - l.f[1] / 14)); }
-    miFigs(ctx, C, [FW, FS], t, LIGHT.sunset(t, { mul: '#8a5c86', x: 800, y: 1050, r: 1000, c: '#ffcb94', x2: 160, y2: 1150, r2: 900, c2: '#ff8ac0', rims: [[6, 3, '#ffdc9c', 0.95, 0.8], [-5, 3, '#ff8ab4', 0.62, 0.9]] }));
-    if (carZ >= zm - 40) car(ctx);
+    miFigs(ctx, C, [FW, FS], t, LIGHT.sunset(t, { mul: '#b088a0', x: 760, y: 1050, r: 1150, c: '#ffe2ba', x2: 200, y2: 1150, r2: 950, c2: '#ffb0c4', warm: [[540, 1160, 520, '#fff0d8', 0.55]], rims: [[6, 3, '#ffdc9c', 0.95, 0.8], [-5, 3, '#ff8ab4', 0.62, 0.9]] }), { key: 'men', box: [150, 830, W, H] });
     // what the car throws up as it passes: warm dust and two sheets of paper
     { const v = t - n(11.4); if (v > 0) { const r = rngFrom(4); ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 9; i++) { const w = v - i * 0.02; if (w <= 0) continue; const q = pr(-150 + 60 * r() + 60 * w, 14 + 60 * w * r(), -560 + 240 * r() - 200 * w), a = 0.30 * Math.exp(-w / 0.5) * smooth(w / 0.08); vapour(ctx, q[0], q[1], (150 + 260 * w) * q[2] * 0.4, (70 + 120 * w) * q[2] * 0.4, r() * 6, i, 0.2 + w, a); } ctx.restore(); } }
     // glare of the sun between us and them

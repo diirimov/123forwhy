@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>
+const HAVE=(new URLSearchParams(location.search)).get('have')||'op,mi,bt,nt';
+document.write(FILM_SCRIPTS.filter(f=>!/^(mi|bt|nt|co|fb|ct|op)_/.test(f)||HAVE.split(',').includes(f.slice(0,2))).map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of FILM_INITS)if(typeof window[f]==='function')window[f]();})();
+</script></body></html>
