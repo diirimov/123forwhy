@@ -35,7 +35,7 @@ function ctRoom22(ctx, t) { const u = clamp((t - CT22.m + 0.10) / (CT22.b - CT22
     for (const [X, Z] of [[PX, -190], [28, -104]]) ctSh(ctx, cam, X, Z, 40, 26, 0.5);
     const cx = PX - 72; CTF.evid.draw(ctx, cam, t, { evid: [[cx, -190, 58, 104, 4]] }); { const a = pr(cx + 34, 12, -190), b = pr(cx + 38, 102, -190); ctL(ctx, [[a[0], a[1]], [b[0], b[1]]], 3.4 * a[2], INK); ctL(ctx, [[a[0], a[1]], [b[0], b[1]]], 2 * a[2], '#a8b0b8'); }
     ctChair(ctx, cam, -66, -108); ctChair(ctx, cam, -150, -104);
-    litLayer(ctx, c => { ctFig(c, cam, pw, t); ctFig(c, cam, sa, t); ctFig(c, cam, wi, t); ctFig(c, cam, df, t); }, LIGHT.court(t, { x: 60, y: 560, r: 1100, mul: '#6a4638' }));
+    ctLitF(ctx, c => { ctFig(c, cam, pw, t); ctFig(c, cam, sa, t); ctFig(c, cam, wi, t); ctFig(c, cam, df, t); }, LIGHT.court(t, { x: 60, y: 560, r: 1100, mul: '#6a4638' }));
     ctBar(ctx, cam); const soft = i => i > 1 ? 9 : i > 0 ? 4 : 1; for (let i = 0; i < 4; i++) ctPew(ctx, cam, i, { sit: (c, cm_, k, sd) => ctGallery(c, cm_, k, sd, t, { soft, empty: 0.1 }) }); ctBeams(ctx, cam, t, 1.15);
     ctx.fillStyle = lg(ctx, 0, 1080, 0, H, [[0, 'rgba(24,6,4,0)'], [1, 'rgba(24,6,4,0.62)']]); ctx.fillRect(0, 1080, W, 840); }
 function ctChairBig() { return ctGet('chairBig', () => { const c = mkCanvas(400, 710), x = c.getContext('2d'); x.scale(5, 5); x.beginPath(); x.roundRect(4, 4, 72, 150, 20); x.fillStyle = '#5a2a14'; x.fill(); ctS(x, 1.4); x.beginPath(); x.roundRect(10, 11, 60, 140, 14); x.fillStyle = lg(x, 10, 0, 70, 0, [[0, '#a8483a'], [0.4, '#7c2822'], [1, '#380e0e']]); x.fill(); ctS(x, 1); for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) { ctE(x, 17 + i * 15.4 + 0, 22 + j * 15, 1.3); ctF(x, '#e0b070'); ctS(x, 0.4); } return c; }); }
