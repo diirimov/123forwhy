@@ -21,7 +21,8 @@ python3 tools/mix.py                                   # audio/film_mix.wav, aud
 node tools/audit.js                                    # shots tile 0-68 s, captions readable
 bash tools/render_segments.sh film.html 4080 OUT 12    # four workers
 bash tools/deliver.sh OUT                              # ../THE_REAL_VICE_CITY.mp4
-python3 tools/qc_film.py ../THE_REAL_VICE_CITY.mp4
+python3 tools/qc_film.py ../THE_REAL_VICE_CITY.mp4      # jumps, freezes, black frames
+python3 tools/flash_check.py ../THE_REAL_VICE_CITY.mp4   # photosensitivity
 node tools/cover.js                                    # ../THE_REAL_VICE_CITY.jpg
 ```
 Fonts (SIL Open Font License): Limelight for the title and the numbers, Inter for captions, Cinzel, Cormorant Garamond.

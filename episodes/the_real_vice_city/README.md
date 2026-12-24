@@ -44,5 +44,12 @@ The picture is seductive only as long as the two men believe in it. Each time th
 | 62.61 | the first theme returns | "In a game, you start again." |
 | 66.96 | last chord | the picture collapses to a line, a dot; the whip takes the dot |
 
+## Checks on the delivered file (measurements and stills; nobody has listened to it or watched it play)
+- 4080 frames, picture and sound both 68.000 s, no decoding errors; the film's sound is the WAV (offset 0 samples, correlation 0.9999).
+- -14.0 LUFS, peak -2.7 dBFS after AAC. A speech recogniser hears the opening line word for word, over the music.
+- At most 2.5 flashes in any second (limit 3; `film/tools/flash_check.py`). The first render reached 3 at the long-lens photographs, which were then made darker.
+- No one-frame jumps except the prison gate, which runs. One hand that jumped (the court artist, 41.5 s) was corrected.
+- `film/CONTACT_SHEET.jpg`: 48 frames of the delivered film.
+
 ## Rebuild
 See `film/README.md` and `music/full/README.md`. Nothing needs a download except the narrator's voice model (Kokoro).
