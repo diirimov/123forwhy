@@ -11,3 +11,7 @@
 - **Approved: `music/SCURVY_V1_MEDIEVAL_RAVE.wav`** ("The selected soundtrack is approved. Lock it and proceed to animation"). Locked from now on, md5 `01eb41ea1db18071ae9cd737bf0f9048`: only the duck under the opening line and one fixed overall gain are allowed.
 - Brief: `BRIEF_ANIMATION.md` (verbatim). First only the opening, 0-15 s; the full 60 s only after the user approves it.
 - Named references: Demon Face (on no branch, cannot be studied), Kuru, Tetanus (`the_deadly_smile`), Jake Leg. Studied in addition: Jack the Ripper, Burning Men 1393, Syphilis, 47 Ronin, The Black Death.
+- **Delivered 2026-12-24: `SCURVY_OPENING_PREVIEW_15S_1080P60.mp4`** (900 frames, 15.000 s, 60 fps, -13.2 LUFS, true peak -2.6 dBTP after AAC). 13 shots, table in `film/FILM_PLAN.md`, sync in `film/README.md`. Checked on the encoded file: no one-frame jumps, no frozen stretches, at most two brightness flashes in any second, the spoken line recognised word for word, the song sample-exact at one gain outside the duck.
+- Weak spots known at delivery: motion and sound were judged from frames, strips and measurements, never watched or heard; Aldric is seen only from behind in shot 11; the captions are the user's four, without extra subtitles for the narrator's own words.
+- Prepared, not rendered: `STORYBOARD_FULL.md` (15-60 s). Status: waiting for the user's approval of the preview.
+
