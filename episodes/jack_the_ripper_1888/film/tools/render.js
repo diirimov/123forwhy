@@ -8,7 +8,7 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
   const p = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   p.setDefaultTimeout(240000); const bad = []; p.on('pageerror', er => bad.push('pageerror ' + er.message)); p.on('requestfailed', r => bad.push('requestfailed ' + r.url())); p.on('console', m => { if (m.type() === 'error') bad.push('console ' + m.text()); });
   const guard = where => { if (bad.length) { console.log('ERR', out, where, bad.join(' | ')); process.exit(1); } };
-  await p.goto('file://' + path.resolve(page));
+  await p.goto('file://' + path.resolve(page) + (/film\.html$/.test(page) ? `#${s / 60},${e / 60}` : ''));          // only the sets of this stretch
   await p.evaluate(async () => { await window.ready; }); guard('load');
   // the shot table must tile the film without gaps: a page that lost a script would silently show the wrong shot
   const gap = await p.evaluate(() => { if (typeof SH === 'undefined') return ''; for (let i = 1; i < SH.length; i++) if (Math.abs(SH[i].a - SH[i - 1].b) > 0.002) return SH[i - 1].b + ' -> ' + SH[i].a; return ''; });

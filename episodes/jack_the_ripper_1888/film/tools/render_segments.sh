@@ -9,6 +9,13 @@ for i in $(seq 0 $((S-1))); do
   a=$((i*per)); b=$(( (i+1)*per )); [ $b -gt $N ] && b=$N
   echo "node $HERE/render.js $a $b $OUT/seg_$i.mp4 $PAGE"
 done | xargs -P 4 -I{} sh -c "{}"
+# every segment must be complete: a page that crashed leaves a short file behind and xargs would not say so
+bad=""; for i in $(seq 0 $((S-1))); do
+  a=$((i*per)); b=$(( (i+1)*per )); [ $b -gt $N ] && b=$N
+  if [ -n "$ONLY" ] && ! echo " $ONLY " | grep -q " $i "; then continue; fi
+  n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$OUT/seg_$i.mp4" 2>/dev/null || echo 0); [ "${n:-0}" = "$((b-a))" ] || bad="$bad $i(${n:-0}/$((b-a)))"
+done
+if [ -n "$bad" ]; then echo "INCOMPLETE SEGMENTS:$bad"; rm -f "$OUT/list.txt"; exit 1; fi
 for i in $(seq 0 $((S-1))); do echo "file '$OUT/seg_$i.mp4'"; done > "$OUT/list.txt"
 echo "segments per $per frames; concat list: $OUT/list.txt"
 # deliver:  ffmpeg -f concat -safe 0 -i OUT/list.txt -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset slower -crf 19 \
