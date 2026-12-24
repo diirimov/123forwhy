@@ -1,7 +1,7 @@
-720000 samples = 15.000 s, -13.29 LUFS, true peak -2.55 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
-song untouched where nothing is laid over it (41 % of the preview): max deviation 5.55e-17
+720000 samples = 15.000 s, -13.22 LUFS, true peak -2.55 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
+song untouched where nothing is laid over it (0 % of the preview): max deviation 0.00e+00
 narration 0.03-3.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +9.6 dB, weakest tenth +3.6 dB
-effects -16.4 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
+effects -14.5 dB under the song; the last half second is +0.04 dB against the song alone (no fade, no closing sound)
   0.000  -22 dB  the candle
   0.100  -17 dB  his tongue at the tooth
   0.240  -17 dB  his tongue at the tooth
@@ -39,3 +39,31 @@ effects -16.4 dB under the song; the last half second is +0.00 dB against the so
   8.382  -8 dB  it is out
   8.400  -13 dB  it falls
   8.600  -8 dB  into the snow
+  8.820  -19 dB  the open street
+  8.950  -14 dB  steps in the snow
+  9.100  -15 dB  crows leave the snow
+  9.360  -14 dB  steps in the snow
+  9.620  -14 dB  steps in the snow
+  9.706  -9 dB  the basket is turned over
+  9.930  -12 dB  she knocks on it
+ 10.000  -14 dB  steps in the snow
+ 10.147  -9 dB  the scoop on the bottom of the barrel
+ 10.200  -20 dB  wind
+ 10.588  -10 dB  again
+ 10.700  -8 dB  a last handful
+ 11.029  -14 dB  he coughs into his sleeve
+ 11.250  -15 dB  the boy shifts his feet
+ 11.471  -8 dB  the door gives way
+ 11.500  -13 dB  snow blows in
+ 11.750  -18 dB  the hearth
+ 12.050  -15 dB  he moves round the bench
+ 12.100  -17 dB  the knife in the hard loaf
+ 12.360  -17 dB  the knife in the hard loaf
+ 12.620  -17 dB  the knife in the hard loaf
+ 12.897  -10 dB  his weight on the bench
+ 13.400  -16 dB  a slice across the board
+ 13.500  -15 dB  her fingers in the empty bowl
+ 13.680  -14 dB  her fingers in the empty bowl
+ 13.840  -15 dB  her fingers in the empty bowl
+ 14.280  -11 dB  he bites on the crust
+ 14.500  -15 dB  he takes it away
