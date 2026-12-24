@@ -38,5 +38,5 @@ const opNoteT = t => hitEnv(t, LEAD, 0.12, 0.015);
 const RD = '#ff5a46', GLD = '#f2c063';
 cap(0.06, 2.56, ['YOUR TEETH', 'FALL OUT'], ['FALL', 'OUT'], { hlCol: RD, size: 92, y: 1392 });
 cap(2.72, 5.62, ['OLD WOUNDS', 'REOPEN'], ['REOPEN'], { hlCol: RD, size: 92, y: 1392 });
-cap(9.00, 11.74, ['MEDIEVAL EUROPE'], ['EUROPE'], { hlCol: GLD, size: 92, y: 1392 });
+cap(9.00, 11.34, ['MEDIEVAL EUROPE'], ['EUROPE'], { hlCol: GLD, size: 92, y: 1392 });
 cap(12.06, 15.60, ['NO FRESH FOOD'], ['FRESH'], { hlCol: RD, size: 96, y: 1392 });
