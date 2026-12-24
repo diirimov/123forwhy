@@ -68,7 +68,7 @@
 ```bash
 python3 tools/mix.py                                                 # needs numpy scipy soundfile pyloudnorm
 bash tools/render_segments.sh film.html 3600 /tmp/scurvy_render 48   # 1080x1920, 60 fps; 48 parts of 75 frames, parts 0-11 are the opening
-MAXRATE=11500k bash tools/deliver.sh /tmp/scurvy_render ../SCURVY_FULL_V1_1080P60.mp4
+BITRATE=12300k BUFSIZE=30M bash tools/deliver.sh /tmp/scurvy_render ../SCURVY_FULL_V1_1080P60.mp4
 python3 tools/qc_film.py ../SCURVY_FULL_V1_1080P60.mp4
 node tools/same.js OLD/film.html film.html "1,5,9,14.9"             # proves that approved moments have not changed
 ```
