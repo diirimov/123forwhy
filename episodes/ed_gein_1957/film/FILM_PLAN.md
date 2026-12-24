@@ -43,7 +43,7 @@ TOWN: thin November sun on 1950s colour film, dusty reds and creams. KITCHEN: th
 | 25 | 28 | 49.091 | 50.909 | fa | FIRE. March 1958: the farmhouse burns, the town stands and watches, nobody runs | "Then his house / burned down." |
 | 26 | 29 | 50.909 | 52.727 | mo | PSYCHO. A writer at his typewriter at night; the keys hit on the music; out of the sheet grows a black house on a hill, one lit window | "It inspired / Psycho." |
 | 27 | 30 | 52.727 | 54.545 | mo | THE TEXAS CHAIN SAW MASSACRE. Heat, a burning sky, a lonely house, a huge shadow in an apron falls out of the door over the grass | "The Texas / Chain Saw Massacre." |
-| 28 | 31 | 54.545 | 56.364 | mo | THE SILENCE OF THE LAMBS. Black; a pale death's-head moth opens its wings; on the three hits it settles over a woman's lips | "The Silence / of the Lambs." |
+| 28 | 31 | 54.545 | 56.364 | mo | THE SILENCE OF THE LAMBS. Black; a pale death's-head moth opens its wings; on the three hits it comes nearer and settles over one eye of a woman; the other eye turns to us | "The Silence / of the Lambs." |
 | 29 | 32 | 56.364 | 58.182 | mo | THE CINEMA. Rows of people, popcorn, screams, laughter; on the screen the giant shadow; we fly over the heads into the screen | "The movies / were fiction." |
 | 30 | 33 | 58.182 | 60.000 | eg_open | THE FILM BURNS THROUGH. The picture melts from the middle; behind it is the window, the lamp, the man: frame 0 | "THE HORROR / WAS REAL." |
 
