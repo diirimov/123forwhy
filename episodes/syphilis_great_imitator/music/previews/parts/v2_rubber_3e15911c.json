@@ -1,0 +1,32 @@
+{
+"scale": 0.16915744543075562,
+"patch": {
+"a_play_mode": "Mono",
+"a_portamento": 18,
+"a_osc_1_shape": -100,
+"a_osc_1_width_1": 50,
+"a_osc_1_retrigger": true,
+"a_osc_2_type": "Classic",
+"a_osc_2_shape": 0,
+"a_osc_2_mute": false,
+"a_osc_2_volume": -7,
+"a_osc_2_retrigger": true,
+"a_filter_configuration": "Serial 1",
+"a_filter_1_type": "LP Vintage Ladder",
+"a_filter_1_cutoff": 190,
+"a_filter_1_resonance": 48,
+"a_filter_1_feg_mod_amount": 36,
+"a_filter_eg_attack": 3,
+"a_filter_eg_decay": 150,
+"a_filter_eg_sustain": 8,
+"a_filter_eg_release": 60,
+"a_waveshaper_type": "Soft",
+"a_waveshaper_drive": 6,
+"a_amp_eg_attack": 1,
+"a_amp_eg_decay": 360,
+"a_amp_eg_sustain": 45,
+"a_amp_eg_release": 30,
+"a_velocity_vca_gain": -9
+},
+"init": "Init Saw"
+}
