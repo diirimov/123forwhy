@@ -16,7 +16,7 @@ import re
 from corona import *
 import song_a_approved as A
 BPM, SW, UP, LUFS, CEIL, LOOP = 134, .53, 1.5, -12.5, -2.4, True
-NAME = "CORONAVIRUS_2_0_FULL"; BARS = 37; LENGTH = BARS * 240 / BPM; IBARS = 2; FINAL = (35, 8)
+NAME = "CORONAVIRUS_2_0_MUSIC"; BARS = 37; LENGTH = BARS * 240 / BPM; IBARS = 2; FINAL = (35, 8)
 N_ = "C C# D D# E F F# G G# A A# B".split(); nm = lambda m: N_[m % 12] + str(m // 12 - 1)
 tr = lambda tx, k: re.sub(r"(?<![\w.])([A-G][#b]?\d)\b", lambda q: nm(nn(q.group(1)) + k), tx) if tx else tx
 AH, S1, S2, S3, S4 = A.AH, A.S1, A.S2, A.S3, A.S4

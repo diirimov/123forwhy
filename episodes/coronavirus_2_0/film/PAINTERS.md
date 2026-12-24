@@ -19,3 +19,10 @@ What makes those frames good: ink contours of varying weight (`INK`), painted gr
 - What this client rejects: stiff puppet acting, frozen shots, empty or gradient backgrounds, floating or malformed hands, props that do not touch the hand, an arm passing behind its own head by mistake, sliding feet, cloned crowds, glossy "3D plastic" shading, repeated framings, captions over hands, excessive camera motion. Lettering inside pictures (signs, screens) is in English and spelled correctly; no real brands, no real apps.
 - **Content limits:** satire of internet panic and of 2020 nostalgia. No flags, maps of China, Asian caricature, bats, laboratories, hospital suffering, dead people, politicians; no invented infection numbers, no lockdown orders, no "it was made on purpose". Fictional statistics must be obviously game nonsense (rolls, vibes, bread). The virus never touches or infects anybody. Blue is reserved for the doctor's real information.
 - When you finish, answer with: the shots done, ms per frame, anything unfinished or that you are not happy with, and every shared function you had to copy or found broken. Keep the answer under 250 words.
+
+## Added 2026-12-24, 12:35
+- Save early: write a complete first version of ALL your shots (even rough) within your first half hour of work, then improve. A stop must never leave a hole in the film. Aim for at most five or six look-and-fix rounds per shot.
+- `litLayer` over the whole screen costs most of the frame time. For one or two figures light only a box: copy `hsLit` (GACY `hs_shots.js`) or `moLit` / `ceLit` / `taLit` (ED GEIN, `gein/episodes/ed_gein_1957/film/src/`) under your prefix.
+- `toWorld` / `toLoc` ignore a cast member's scale unless `F.k` is set (`DSK[id].k`).
+- The living room set for reference of tone and density: `src/op_set.js`, picture `st/op1.jpg`.
+- In a shell wait loop never use `pgrep -f name`: it finds itself.
