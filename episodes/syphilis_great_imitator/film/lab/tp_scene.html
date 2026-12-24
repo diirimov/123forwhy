@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_micro'];</script><script src="lab/_page.js"></script><script>
+// t is film time; shot 4 starts at st(3,0) = 3.806
+window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();tpInit();window.INITMS=performance.now()-a;})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;tpScene(x,t,t-st(3,0));finish(x,t,{grade:'micro',vig:.5});};
+</script></body></html>

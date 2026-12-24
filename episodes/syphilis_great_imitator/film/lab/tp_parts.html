@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_micro'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();if(window.tpInit)tpInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle=lg(x,0,0,0,1920,[[0,'#4a1230'],[.5,'#22081f'],[1,'#120618']]);x.fillRect(0,0,W,H);
+ tpGerm(x,540,190,0.06,1000,{ph:t*1.6,coils:10,bend:.35,fine:1,p0:.75,p1:1.2});
+ tpGerm(x,300,420,-0.3,420,{ph:t*1.6,coils:9,bend:-.6});
+ tpGerm(x,800,420,0.5,300,{ph:t*1.6,coils:11,bend:.3,blur:3});
+ tpGerm(x,150,560,0.1,160,{ph:t*1.6,coils:9,bend:.3});tpGerm(x,400,570,0.1,110,{ph:t*1.6,coils:9,bend:.3,K:TP_K.germF});
+ tp_bundle(x,[[-60,760],[300,690],[640,790],[1140,700]],70,TP_K.col,{sd:3,m:13});
+ tp_bundle(x,[[-60,960],[300,900],[700,960],[1140,880]],46,TP_K.colP,{sd:5,flare:u=>1+2.4*smooth((u-.6)/.4)});
+ tp_bundle(x,[[700,1040],[850,1200],[1140,1240]],30,TP_K.colD,{sd:8,m:8});
+ for(let i=0;i<7;i++)tp_rbc(x,90+150*i,1390,70,i*.27+t*0,i*.3);
+ tp_cell(x,180,1640,130,TP_CELL.fib,{sd:2});tp_cell(x,520,1640,140,TP_CELL.wbc,{sd:4,k:.09,nuc:[[-.25,-.1,.3],[.12,-.22,.27],[.25,.18,.28]]});tp_cell(x,850,1640,120,TP_CELL.epi,{sd:9,sq:.8});
+ finish(x,t,{grade:'micro',vig:.2});};
+</script></body></html>

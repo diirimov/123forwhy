@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB = 1; window.MORE = ['sy_beats', 'sy_base', 'sy_room'];</script><script src="lab/_page.js"></script><script>
+// how a person and his reflection are drawn with roRoom: the same F, the same pose, once from behind and once in the glass
+window.ready = (async () => { await jfFonts(); initPost(); if (window.vapInit) vapInit(); roInit(); })();
+window.renderFrame = t => { const ctx = document.getElementById('c').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); _litN = 0; const cam = { x: -30, y: 160, z: 215, f: 1300, hy: 860 }; if (t >= 10) return;
+    const F = { id: 'leo', x: 22, y: 0, z: 58, yaw: Math.PI + 0.12, pose: PZ({ R: { h: [-22, 95, 12] }, L: { h: [22, 95, 12] } }), face: { lookX: 0.1 }, Lt: LT.room };
+    const R = roRoom(ctx, cam, t, { drawInGlass: (c, RC) => litLayer(c, x => RC.flip(x, () => dsFig(x, RC.cam, RC.fig(F), t)), LIGHT.room(t, { x: 200, y: 500 })) }); litLayer(ctx, x => dsFig(x, cam, F, t), LIGHT.room(t, { x: 100, y: 500, mul: '#4c5a5c' })); roFront(ctx, cam, t, {}); finish(ctx, t, { grade: 'room', vig: 0.5 }); };
+</script></body></html>

@@ -1,0 +1,19 @@
+# Working rules (read `FILM_PLAN.md` first, then `ENGINE_GUIDE.md`, then this)
+
+Film folder: `/home/user/123forwhy/episodes/syphilis_great_imitator/film`. HTML5 canvas 2D, 1080 x 1920, headless Chromium; every frame is a pure function of `t`: no Math.random, no Date, no state between frames (use `rngFrom(seed)`, `hash`, `fbm`).
+
+**The benchmark** (same studio, same hand; the client will compare): `/tmp/claude-0/s/237496147353/scratchpad/sheets/*.jpg` are contact sheets of finished films, the films themselves are `/tmp/claude-0/s/237496147353/scratchpad/refs/f_*/episodes/*/*.mp4` (Burning Men in `final/`): extract frames with ffmpeg, full size, and LOOK at them with the Read tool before you write a line.
+Painted interiors to match or beat: Burning Men `-ss 9.5`, `-ss 13`, `-ss 50`; Tiny Humans `-ss 8.9`, `-ss 30.5`, `-ss 41.8`; Blue Glow `-ss 30.3`, `-ss 41.5`; Gacy `-ss 12`, `-ss 40`. Inside the body: Smile `-ss 18`, `-ss 21`, `-ss 24`; Werewolf `-ss 33`, `-ss 39`. Their code is beside them in `film/src/` (`bm_hall.js`, `bm_sets2.js`, `ki_set.js`, `be_set.js`, `mi_set.js`, `ds_inside.js` ...): copy helpers and techniques from it into your own file under your own prefix.
+What makes those frames good: ink contours of varying weight (`INK`), painted gradients inside them, a clear light source with falloff, real perspective, at least four depth planes, ornament and material on every surface, twenty or more small believable objects, a dark foreground element out of focus, coloured light against shadow, dust in the beam. A gradient box with a few rectangles is a failure. Glossy "3D plastic" is a failure too.
+
+- Write ONLY your own files in `src/` (your prefix) and your own lab pages in `lab/`. Never edit other files, never use git. Every global starts with your prefix (one shared scope: a clash kills the page). If a shared function is wrong for you, copy it under your prefix.
+- `<prefix>Init()` paints cached textures once (`mkCanvas(w, h)`); `pooled(key, w, h)` gives a cleared per-frame canvas (your own keys). No `ctx.filter = 'blur()'` over a whole live scene per frame: blur into a cache once, or use small canvases.
+- Space: centimetres, x right, y up, z towards the viewer, floor y = 0; `camPr({x, y, z, f, hy, r})` -> `(X, Y, Z) => [sx, sy, pxPerCm, depth]`. Clip what comes nearer than 20 cm. Overscan 6 %.
+- Real sizes: door 230 cm, table 75, chair seat 45, candle 20, a person 170-180, a woman's ball skirt 110 wide.
+- The caption band is y 1290-1490: nothing important there.
+- Budget: under 1500 ms per frame at 1080 x 1920. A static surface should be a cached picture used in perspective or in parallax layers, with live layers over it.
+- Lab page: copy `lab/_page.js` usage: `window.LAB=1; window.MORE=['sy_beats','sy_base','yourfile']`, `<base href="../">`, then `window.ready` (await jfFonts(); initPost(); yourInit()) and `window.renderFrame=t=>{...}`; finish your lab frames with `finish(ctx, t, {grade:'ball', vig:.5})` so that you judge them with the film's grade.
+- Look at your work all the time: `node tools/look.js lab/yourpage.html OUT.jpg "0.5,1.5" 420`, one full-size frame with `node tools/still.js lab/yourpage.html OUT.png 0.5`. Save pictures under `/tmp/claude-0/s/237496147353/scratchpad/st/<prefix>/`. Read them, judge them against the benchmark at full size, and iterate until they are beautiful. Check motion in strips of 6-8 frames 0.08 s apart.
+- The machine has 4 cores shared by four people: one browser at a time, no videos, never leave a process running; keep every command under a minute.
+- What this client rejects: frozen shots, empty or gradient backgrounds, obvious geometric primitives, "3D plastic" shading, cheap medical illustration, text that is not English, gore.
+- When you are done, report in under 200 words: the final signatures, the options, what each costs in ms, and what is still weak.

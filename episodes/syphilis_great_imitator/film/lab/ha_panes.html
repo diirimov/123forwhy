@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_hall'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+const HAV_LAB=[
+ x=>{const M=haWallPane(-1);x.drawImage(M.c,0,0,1.45*650,M.h,0,0,1080,1080*M.h/(1.45*650));},
+ x=>{const M=haEndPane();x.drawImage(M.c,0,0,1080,1080*900/1240);const C=haCeilPane();x.drawImage(C.c,0,0,C.w,C.w*1.1,0,800,1000,1100);},
+ x=>{const M=haEndPane();x.drawImage(M.c,M.w*.2,M.h*.2,M.w*.6,M.h*.8,0,0,1080,1080*(M.h*.8)/(M.w*.6));const C=haFloorPane();x.drawImage(C.c,0,0,1200,1200,0,960,960,960);},
+ x=>{const M=haColPane(1);x.drawImage(M.c,0,0,M.w,M.h,0,0,290,1890);x.drawImage(M.c,0,0,M.w,420,300,0,780,780*420/M.w);x.drawImage(M.c,0,M.h-420,M.w,420,300,1000,400,400*420/M.w*1);const S=haSconPane();x.drawImage(S.c,720,1300,330,500);const E=haEntPane();x.drawImage(E.c,0,0,1100,E.h,300,830,780,780*E.h/1100);const K=haCorPane();x.drawImage(K.c,0,0,900,K.h,300,900,780,780*K.h/900);},
+ x=>{const A=haCoveArt();x.drawImage(A,0,0,900,A.height,0,0,1080,1080*A.height/900);const F=haFlowPane();x.drawImage(F.c,0,0,800,F.h,0,500,1080,1080*F.h/800);const D=haDaisPane();x.drawImage(D.c,0,0,700,D.h,0,680,1080,1080*D.h/700);const E=haEndPane();x.drawImage(E.c,E.w*.3,0,E.w*.4,E.h*.42,0,900,1080,1080*(E.h*.42)/(E.w*.4));},
+];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#222';x.fillRect(0,0,1080,1920);HAV_LAB[Math.floor(t)](x);};
+</script></body></html>

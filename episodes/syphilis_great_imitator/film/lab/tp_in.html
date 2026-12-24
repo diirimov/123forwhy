@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_micro'];</script><script src="lab/_page.js"></script><script>
+// film time 3.5 .. 4.2 over a stand-in for the mirror
+window.ready=(async()=>{await jfFonts();initPost();vapInit();tpInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
+ if(t<3.806){x.fillStyle=lg(x,0,0,0,H,[[0,'#5a6a5c'],[.6,'#3a4a48'],[1,'#1a2424']]);x.fillRect(0,0,W,H);x.fillStyle='#c9b8a0';ellipse(x,560,760,230,310);x.fill();x.fillStyle='#1c1410';ellipse(x,560,500,260,140);x.fill();x.fillStyle='#16161c';x.fillRect(180,1080,760,900);x.fillStyle='#2a1a14';ellipse(x,480,740,26,14);x.fill();ellipse(x,640,740,26,14);x.fill();}
+ else tpScene(x,t,t-st(3,0));
+ tpIn(x,t,(t-3.6)/.456,{c:[590,700]});finish(x,t,{grade:t<3.806?'ball':'micro',vig:.5});};
+</script></body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_hall'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();haInit();})();
+const HA_MC=t=>t<10?{x:lerp(-150,90,smooth(span(t,2.46,3.8))),y:150,z:lerp(300,190,smooth(span(t,2.46,3.8))),f:1300,hy:900,r:0}:[{x:0,y:150,z:330,f:1100,hy:900},{x:0,y:150,z:200,f:1400,hy:900},{x:160,y:150,z:260,f:1300,hy:900},{x:-160,y:150,z:260,f:1300,hy:900},{x:30,y:168,z:170,f:2000,hy:900}][Math.floor(t)-10];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const c=HA_MC(t),fr=t%1;window.R=haMirrorWall(x,c,t<10?t:2+fr,{omen:t<10?span(t,3,3.8):fr},null);x.getImageData(0,0,1,1);if(!window.RAW)finish(x,t,{grade:'ball',vig:.5});};
+</script></body></html>

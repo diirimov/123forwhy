@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_head','sy_cast','sy_dress','sy_hall','sy_micro','sy_corr','sy_room'];</script><script src="lab/_page.js"></script><script>
+// loads every painter's file next to this one (name clashes), checks that frames are pure, shows a stand-in title over shot 4
+window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();tpInit();window.INITMS=Math.round(performance.now()-a);})();
+const D=(t,T)=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;if(t>=14)tpUnder(x,t,t-14.2);else tpScene(x,t,t-st(3,0));if(t>3.6&&t<4.056)tpIn(x,t,(t-3.6)/.456,{c:[590,700]});if(t>=6.62&&t<6.95)tpOut(x,t,(t-6.62)/.33,{to:[640,760],a:1.45,s:330});finish(x,t,{grade:'micro',vig:.5});if(T){x.textAlign='center';x.font='700 150px Cinzel';for(const [s,y] of [['SYPHILIS',470]]){x.lineWidth=16;x.strokeStyle='rgba(0,0,0,.85)';x.strokeText(s,540,y);x.fillStyle=lg(x,0,y-110,0,y,[[0,'#fff2c8'],[.5,'#f2c063'],[1,'#a86a20']]);x.fillText(s,540,y);}x.font='700 74px Cinzel';x.strokeText('THE GREAT IMITATOR',540,620);x.fillStyle='#f3e6cc';x.fillText('THE GREAT IMITATOR',540,620);}return c;};
+window.renderFrame=t=>D(t,1);
+window.PURE=()=>{const h=t=>{const d=D(t).getContext('2d').getImageData(0,0,1080,1920).data;let a=0;for(let i=0;i<d.length;i+=7)a=(a*31+d[i])|0;return a;};const T=[3.75,3.9,5.1,6.5,6.75,14.8],A=T.map(h),B=[...T].reverse().map(h).reverse();return {init:INITMS,same:T.map((t,i)=>t+':'+(A[i]===B[i])).join(' ')};};
+</script></body></html>
