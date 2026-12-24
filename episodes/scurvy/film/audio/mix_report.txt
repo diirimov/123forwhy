@@ -1,7 +1,7 @@
-720000 samples = 15.000 s, -13.22 LUFS, true peak -2.55 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
-from 3.62 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 2.2e-16; before that only the duck
+2880000 samples = 60.000 s, -13.65 LUFS, true peak -2.55 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
+from 15.00 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 1.1e-16; before that the approved opening mix, sample for sample
 narration 0.03-3.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +9.6 dB, weakest tenth +3.6 dB
-effects -14.4 dB under the song; the last half second is +0.05 dB against the song alone (no fade, no closing sound)
+effects -21.4 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
   0.000  -22 dB  the candle
   0.100  -17 dB  his tongue at the tooth
   0.240  -17 dB  his tongue at the tooth
@@ -68,3 +68,4 @@ effects -14.4 dB under the song; the last half second is +0.05 dB against the so
  13.840  -15 dB  her fingers in the empty bowl
  14.280  -11 dB  he bites on the crust
  14.500  -15 dB  he takes it away
+ 15.050  -19 dB  the hearth

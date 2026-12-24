@@ -6,7 +6,7 @@ put(10.147, scrape(.30, 1), -9, -.2, "the scoop on the bottom of the barrel"); p
 put(10.2, wind(1.5, 24, .3, .3), -20, 0, "wind"); put(11.0294, cloth(.24, 400, 2600), -14, .3, "he coughs into his sleeve"); put(11.25, snowstep(47), -15, -.2, "the boy shifts his feet")
 put(11.4706, add(.6, (0, 1, knock(1.0)), (.03, .5, creak(.42, 150, 230, 9))), -8, 0, "the door gives way"); put(11.50, wind(.6, 27, .05, .3), -13, 0, "snow blows in")
 # the room
-n_ = fire(LEN - 11.75 + .3, 15, 31); put(11.75, n_, -18, -.5, "the hearth"); put(12.05, cloth(.4, 300, 2200), -15, 0, "he moves round the bench")
+n_ = fire(15. - 11.75 + .3, 15, 31); put(11.75, n_, -18, -.5, "the hearth"); put(12.05, cloth(.4, 300, 2200), -15, 0, "he moves round the bench")
 for q in (12.10, 12.36, 12.62): put(q, scrape(.16, int(q * 50)), -17, .0, "the knife in the hard loaf")
 put(12.8971, add(.5, (0, 1, knock(.8)), (.02, .5, creak(.25, 130, 170, 3))), -10, .2, "his weight on the bench"); put(13.40, scrape(.14, 71), -16, .2, "a slice across the board")
 for q, a in ((13.50, -15), (13.68, -14), (13.84, -15)): put(q, add(.14, (0, 1, wood(1.35)), (0, .4, cloth(.12, 700, 3000))), a, 0, "her fingers in the empty bowl")
