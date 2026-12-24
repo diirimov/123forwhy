@@ -1,0 +1,3 @@
+// load order of the film (one shared scope) and the functions that paint cached pictures once
+const FILM_SCRIPTS = ['core', 'stage', 'k2_base', 'bd5_hands', 'gz_face', 'gs_hand3', 'gz_lock', 'jf_base', 'jf_flesh', 'jf_head', 'ds_face', 'jf_body', 'ds_cast', 'jf_act', 'cv_beats', 'cv_narr', 'gc_base', 'gc_cast', 'cv_cast', 'cv_virus', 'cv_dance', 'cv_ui', 'op_set', 'op_shots', 'mn_shots', 'ct_set', 'ct_shots', 'sh_set', 'sh_shots', 'no_set', 'no_shots', 'dr_set', 'dr_shots', 'gr_set', 'gr_shots', 'un_shots', 'cv_text'];
+const FILM_INITS = ['vapInit', 'opInit', 'mnInit', 'ctInit', 'shInit', 'noInit', 'drInit', 'grInit', 'unInit', 'textInit'];

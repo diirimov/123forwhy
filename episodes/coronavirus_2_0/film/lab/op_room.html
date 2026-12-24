@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['op_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();opInit();})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);_litN=0;const n=Math.floor(t),cam={x:0,y:112,z:430,f:1500,hy:905};
+opRoom(ctx,cam,t,{disco:n==2?1:0});if(n>0)opHole(ctx,cam,t,1);opLampF(ctx,cam,t);opSofa(ctx,cam,t,{disco:n==2});
+if(n<2){const F={id:'den',x:0,z:-22,yaw:0,pose:PZ({pel:[0,50,0],lean:[-.05,0],legs:[{f:[-13,0,38],kp:[-.1,.3,1]},{f:[13,0,38],kp:[.1,.3,1]}],R:{h:[-6,84,28]},L:{h:[8,82,30]}}),face:CF.dead,Lt:LT.tv};litLayer(ctx,c=>cvFig(c,cam,F,t),LIGHT.tv(t));}
+if(n<2)opTable(ctx,cam,t,{crash:n});if(n==1)opCrate(ctx,cam,t,{});if(n==2){opBall(ctx,cam,t);opSpots(ctx,cam,t);}finish(ctx,t,{grade:n==2?'disco':'tv'});};
+</script></body></html>

@@ -1,0 +1,2 @@
+// lab pages: set window.MORE = ['sh_set', ...] and window.LAB = 1 before loading this; loads the engine, the beats, the base, the cast, the virus, the dance and the interface kit
+document.write(['core','stage','k2_base','bd5_hands','gz_face','gs_hand3','gz_lock','jf_base','jf_flesh','jf_head','ds_face','jf_body','ds_cast','jf_act','cv_beats','cv_narr','gc_base','gc_cast','cv_cast','cv_virus','cv_dance','cv_ui'].concat(window.MORE||[]).map(f=>`<script src="src/${f}.js" onerror="console.log('missing ${f}')"><\/script>`).join(''));

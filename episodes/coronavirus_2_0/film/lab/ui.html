@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();window.LG1=uiLogo('CORONAVIRUS',150);window.LG2=uiLogo('2.0',300,{c:[[0,'#ffe9c0'],[.4,'#ff9a4a'],[.55,'#ff4d3a'],[1,'#a80c3c']],side:'#4c0424'});})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);uiBack(ctx,t);ctx.drawImage(LG1,540-LG1.width/2,170);ctx.drawImage(LG2,540-LG2.width/2,300);
+uiPanel(ctx,90,760,900,330,{title:'PATCH NOTES 2.0',tone:'green'});uiBar(ctx,130,900,820,34,.67,{label:'PANIC',value:'67%',tone:'red'});uiBar(ctx,130,1020,820,34,.99,{label:'INSTALLING',value:'99%'});
+uiCard(ctx,90,1130,900,210,'bread','Sourdough Starter Pack',{tone:'gold',rarity:'LEGENDARY',sub:'Two hours of personality',price:'4 ROLLS',on:1});uiToast(ctx,300,1370,740,'tp','Edna acquired: 1 roll',1,{tone:'violet',sub:'Mythic. Cannot be traded.'});
+['tp','mask','virus','bread','scissors','mute','warn','x','ok','cross','pad'].forEach((n,i)=>uiIcon(ctx,n,80+i*92,1590,40));uiBtn(ctx,90,1680,420,110,'UNINSTALL',{on:1,tone:'red'});uiBtn(ctx,560,1680,420,110,'LATER',{tone:'violet'});uiCursor(ctx,430,1750,1);cvRoll(ctx,960,1840,60,{tail:60,glow:.4});uiScan(ctx,t);};
+</script></body></html>

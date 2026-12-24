@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);_litN=0;ctx.fillStyle='#8a90a0';ctx.fillRect(0,0,W,H);const cam={x:0,y:100,z:900,f:2200,hy:1020};const page=Math.floor(t);const ids=page===0?['den','edna','marc']:page===1?['zoe','pav','doc']:page===2?['lena','tomas','rosa','bill']:['ines','theo','may','kit'];const P=[CF.dead,CF.resolve,CF.pride,CF.dread];ids.forEach((id,i)=>{const n=ids.length;litLayer(ctx,c=>cvFig(c,cam,{id,x:(i-(n-1)/2)*(n>3?98:125),z:0,yaw:(i-1)*0.12,pose:PZ({fr:[-13,0,2],fl:[13,0,-2]}),face:P[(i+page)%4],Lt:LT.shop},t),LIGHT.shop(t));});};
+</script></body></html>
