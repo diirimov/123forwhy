@@ -20,3 +20,11 @@ Strictly 2D illustration: no 3D look, no plastic shading, no geometric shapes st
 - Restraint: no gore, no sores, nothing monstrous. The disease is shown by pale patches, redness, thickened brows, missing eyebrows. Fear is in the people around him.
 - Dark must stay readable on a phone at arm's length: after grading, a face's lit side should sit well above mid-grey, and the key object of each shot must separate clearly from its background in a 200-pixel-wide thumbnail. Check that thumbnail.
 - When you finish, answer with: the shots done, ms per frame, anything unfinished or that you are not happy with, and every shared function you had to copy or found broken. Keep the answer under 250 words.
+
+# For 0:15-1:00 (phase 3)
+Read `FILM_PLAN_FULL.md` as well: it holds your shots. Everything above stays valid, plus:
+- **The opening is approved and locked, frame by frame.** Do not touch any existing file (`ct_*, op_*, gt_*, mk_*, nv_*, lp_*, jf_*, sc_*` ...). You own only the two files of your new prefix and your lab pages. You may CALL existing functions of other sets when your set is loaded with them, but the film loads only the sets near the time being rendered: so copy what you need from other sets under your prefix instead of calling it.
+- `src/lp_cast2.js` (picture `cast2.jpg` in the scratchpad): the stages of the man (`jehW`, `jehM`, `jehI`, `jehH`, `jehR`, `JEHAT(k)`), Brother Remi `bro`, Sister Agnes `sis`, linen strips on hands `lpWrap` / `lpWrapOver`, the stiff hand `LP_CLAW(k)`, faces `PF.kind numb moved`. Read its header. The page `lab/_page.js` loads it.
+- The benchmark is now also our own opening: `../LEPROSY_OPENING_PREVIEW_15S_1080P60.mp4`, pictures in the scratchpad `bench2/*.png`. Your shots will stand next to it. The owner's words: "it must not happen that the opening looks expensive and the rest consists of simple static illustrations"; "no uniform zooms instead of real animation"; "avoid repeating backgrounds, compositions and movements"; "every 2-4 seconds a new angle, movement, detail, symptom, emotional reaction or turn of the story".
+- Do not repeat compositions of the opening unless the plan asks for an echo.
+- After the first good version of ALL your shots, look at them as a stranger would, at full size and as 200 px thumbnails, write down the three weakest things, and fix them. Then once more.

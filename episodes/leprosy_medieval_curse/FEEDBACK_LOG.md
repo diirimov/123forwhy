@@ -3,6 +3,7 @@
 | Date | Stage | Delivered | Owner's verdict |
 |---|---|---|---|
 | 2026-12-24 | 1, music only (`BRIEF_MUSIC.md`) | `music/`: V1 The Cursed Dance (134), V2 The Forgotten Village (138), V3 The Outcast (132), 60.000 s each | "leprosy v1 the cursed dance is approved" (2026-12-24): **V1 is locked** |
-| 2026-12-24 | 2, opening preview 0:00-0:15 (`BRIEF_OPENING.md`) | `LEPROSY_OPENING_PREVIEW_15S_1080P60.mp4` (13 shots, 1080x1920, 60 fps, 15.000 s, -11.4 LUFS, peak -1.7 dB) | waiting. The full film is not started before approval |
+| 2026-12-24 | 2, opening preview 0:00-0:15 (`BRIEF_OPENING.md`) | `LEPROSY_OPENING_PREVIEW_15S_1080P60.mp4` (13 shots, 1080x1920, 60 fps, 15.000 s, -11.4 LUFS, peak -1.7 dB) | **"FULL APPROVAL"** (2026-12-24): opening, hero, style, narration, light, captions locked; the full film is ordered, no further approvals before rendering |
+| 2026-12-24 | 3, full film 0:00-1:00 (`BRIEF_FULL.md`) | in production | |
 
 Rules from the brief: danceable above all, from the first second; no fake ending at 0:15; bells, voices and effects used sparingly; room for the opening line, but no line in the files; stop after the three versions.

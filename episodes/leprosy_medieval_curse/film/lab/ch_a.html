@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ch_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();let a=performance.now();const lap=n=>{const b=performance.now();console.error(n,Math.round(b-a));a=b};
+const R=chRosePaint();lap('rose');const A=chWallPaint();lap('wall');const B=chButtPaint();lap('butt');const C=chPorchPaint();lap('porch');const S=chScaffPaint();lap('scaff');A.top=7150;B.top=5100;C.top=1960;S.top=6750;S.cx=1220;
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8c9098';x.fillRect(0,0,1080,1920);x.imageSmoothingQuality='high';
+if(t<4){const s=t<1?0.23:0.46,oy=t<1?1850:t<2?1880:t<3?3000:3300,ox=t<3?540:200;const put=(I,cx)=>x.drawImage(I,ox+(cx-I.width/I.k/2)*s,oy-I.top*s,I.width/I.k*s,I.height/I.k*s);put(A,0);x.drawImage(R,ox-620*s,oy-(3015+620)*s,1240*s,1240*s);put(B,0);if(t<3||t>=3)put(S,1220);put(C,0);}
+};})();
+</script></body></html>
