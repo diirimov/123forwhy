@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['mc_set']</script><script src="lab/_page.js"></script><script>window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();mcInit();})();
+window.renderFrame=t=>{const ctx=document.getElementById('c').getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillRect(0,0,W,H);const k=t%10;
+if(t<10)mcNave(ctx,k,mcCam(0,-40,560-k*260,1000,900,0),{});else mcNave(ctx,k,mcCam(0,-40,560-k*260,1000,900,0),{warm:0,lit:()=>0,hp:()=>0,F:mc_FC});
+ctx.save();ctx.globalCompositeOperation='soft-light';ctx.globalAlpha=.5;ctx.drawImage(MC.paper,0,0);ctx.restore();finish(ctx,t,{grade:'micro'});};</script></body></html>
