@@ -23,6 +23,6 @@ narration 0.10-3.40 s, music ducked 5.0 dB there; voice over music 300-4000 Hz: 
    34.550  a gown passes  -14 LU to the song there
    43.950  a toast  -13 LU to the song there
    46.791  the wine glass breaks  -5.5 LU to the song there
-   47.300  his hand finds the sideboard  -10 LU to the song there
+   47.400  his hand finds the sideboard  -10 LU to the song there
    56.400  his fingertips on the old glass  -14 LU to the song there
    60.050  the vial on the tray  -15 LU to the song there

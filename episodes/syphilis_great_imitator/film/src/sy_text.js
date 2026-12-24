@@ -24,9 +24,9 @@ cap(12.36, 14.06, ['A painless', 'sore appeared.'], ['painless'], { hlCol: RD, y
 // ---------------------------------------------------------------- 15 to 62 seconds
 cap(16.50, 18.95, ['The sore healed', 'on its own.'], ['healed'], { hlCol: GD });
 cap(19.25, 21.60, ['He thought', 'he was fine.'], ['fine'], { hlCol: GD });
-cap(23.60, 25.22, ['Then came', 'the rash.'], ['rash'], { hlCol: RD });
-cap(26.28, 27.48, ['Fever.'], ['Fever'], { hlCol: RD, size: 92 });
-cap(27.62, 28.82, ['Fatigue.'], ['Fatigue'], { hlCol: '#c9d6dc', size: 92 });
+cap(23.60, 25.18, ['Then came', 'the rash.'], ['rash'], { hlCol: RD });
+cap(26.28, 27.42, ['Fever.'], ['Fever'], { hlCol: RD, size: 92 });
+cap(27.62, 28.76, ['Fatigue.'], ['Fatigue'], { hlCol: '#c9d6dc', size: 92 });
 cap(29.00, 30.54, ['Patchy', 'hair loss.'], ['hair', 'loss'], { hlCol: RD, size: 84 });
 cap(31.00, 33.90, ['Then the symptoms', 'disappeared.'], ['disappeared'], { hlCol: GD });
 cap(36.12, 38.66, ['BUT THE INFECTION', 'REMAINED.'], ['REMAINED'], { hlCol: RD, size: 88 });
@@ -34,10 +34,10 @@ cap(38.92, 40.44, ['Years passed.'], ['Years'], { hlCol: GD, size: 78 });
 cap(40.70, 43.00, ['He felt', 'completely healthy.'], ['healthy'], { hlCol: GD });
 cap(43.28, 45.70, ['20 YEARS LATER'], ['20'], { hlCol: GD, size: 96 });
 cap(46.05, 48.60, ['Without treatment,', 'syphilis can damage...'], ['damage'], { hlCol: RD });
-cap(48.76, 49.88, ['The brain.'], ['brain'], { hlCol: RD, size: 92 });
-cap(50.02, 51.44, ['The nervous', 'system.'], ['nervous', 'system'], { hlCol: RD, size: 88 });
-cap(51.60, 53.00, ['The heart.'], ['heart'], { hlCol: RD, size: 92 });
+cap(48.76, 49.82, ['The brain.'], ['brain'], { hlCol: RD, size: 92 });
+cap(50.02, 51.38, ['The nervous', 'system.'], ['nervous', 'system'], { hlCol: RD, size: 88 });
+cap(51.60, 52.94, ['The heart.'], ['heart'], { hlCol: RD, size: 92 });
 cap(53.30, 55.50, ['He thought', 'he was cured.'], ['cured'], { hlCol: GD });
-cap(55.76, 57.44, ['HE WAS WRONG.'], ['WRONG'], { hlCol: RD, size: 96 });
+cap(55.76, 57.42, ['HE WAS WRONG.'], ['WRONG'], { hlCol: RD, size: 96 });
 cap(57.72, 59.52, ['Today, syphilis', 'is curable.'], ['curable'], { hlCol: '#7fe0c0' });
-cap(59.64, 61.62, ['Penicillin can cure', 'the infection.'], ['Penicillin'], { hlCol: '#7fe0c0' });
+cap(59.64, 61.50, ['Penicillin can cure', 'the infection.'], ['Penicillin'], { hlCol: '#7fe0c0' });
