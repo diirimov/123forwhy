@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB = 1; window.MORE = ['sy_beats', 'sy_base', 'sy_head', 'sy_dress', 'sy_cast', 'sy_corr', 'sy_room', 'sy_room2'];</script><script src="lab/_page.js"></script><script>
+window.ready = (async () => { await jfFonts(); initPost(); if (window.vapInit) vapInit(); roInit(); rbInit(); })();
+// him: the standing figure, laid down by turning the sheet round his neck
+window.renderFrame = t => { const ctx = document.getElementById('c').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); _litN = 0; const o = { breath: 0.5 + 0.5 * Math.sin(t * 4), toss: window.TOSS ?? Math.sin(t * 1.4) * 0.8, fever: 0.8, zoom: window.ZOOM ?? 1 }, A = rbBedBack(ctx, t, o);
+    if (window.GHOST !== 0) litLayer(ctx, c => { const f = 300 * A.s, q = 300, cam = { x: 0, y: 150, z: q, f, hy: 960 }; c.translate(A.neck[0], A.neck[1]); c.rotate(A.axis); c.translate(-540, -960); const F = { id: 'julian', out: 'home', x: 0, y: 0, z: 0, yaw: 0, pose: PZ({ hyaw: -o.toss * 0.6, hrol: o.toss * 0.35, pel: [0, 92.6, 0] }), noLegs: true, noTails: true, k: 1.02, Lt: { ...LT.room, x: 0.6 }, face: { lidU: 0.5, open: 0.2, browPinch: 0.3, sad: 0.3 } }; syFig(c, cam, F, t); }, rbBedLight(t, o)); rbBedFront(ctx, t, o); finish(ctx, t, { grade: ['rgba(120,140,210,0.14)', 'rgba(150,110,120,0.06)', 'rgba(16,16,60,0.34)'], vig: 0.45 }); };
+</script></body></html>

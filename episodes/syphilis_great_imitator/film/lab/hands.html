@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_head','sy_dress','sy_cast','sy_hands']</script><script src="lab/_page.js"></script><script>
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_head','sy_dress','sy_cast','sy_hands','sy_hall','sy_dine']</script><script src="lab/_page.js"></script><script>
 window.ready=(async()=>{await jfFonts();initPost();})();
 window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1920,[[0,'#5a2a2c'],[1,'#8a5a3c']]);x.fillRect(0,0,1080,1920);const pg=Math.floor(t),f=t-pg;
-if(pg<6)litLayer(x,c=>{if(pg===0)hdPalms(c,t,{k:f});if(pg===1)hdGloveOff(c,t,f,{});if(pg===2){hdComb(c,540,700,-0.1,620,{hair:f,t});}},LIGHT.ball(t,{mul:'#b09088'}));};
+if(pg<6)litLayer(x,c=>{if(pg===0)hdPalms(c,t,{k:f});if(pg===1)hdGloveOff(c,t,f,{});if(pg===3)hdGlass(c,t,{x:470,y:900,size:600,tr:f>.5?0:f*2,slip:f>.5?f-.5:0});if(pg===2){hdComb(c,540,700,-0.1,620,{hair:f,t});}},LIGHT.ball(t,{mul:'#b09088'}));};
 </script></body></html>
