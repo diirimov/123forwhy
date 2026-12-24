@@ -2,7 +2,7 @@
 // JACK THE RIPPER · shared: the song's events, the light of each world, the cut, the finish. From GACY gc_base.js (same functions, new worlds).
 // ============================================================================
 'use strict';
-const DUR = 15.0;
+const DUR = 60.0;
 // ---------------------------------------------------------------- the song (GB, written by tools/make_beats.py). 134 BPM; LEAD = the violin's notes
 const hitEnv = (t, T, d = 0.18, att = 0.02) => { let v = 0; for (const q of T) { const u = t - q; if (u > -att && u < d * 8) v = Math.max(v, u < 0 ? 1 + u / att : Math.exp(-u / d)); } return v; };
 const kickE = (t, d = 0.12) => hitEnv(t, GB.kicks, d), snareE = (t, d = 0.10) => hitEnv(t, GB.snares, d);

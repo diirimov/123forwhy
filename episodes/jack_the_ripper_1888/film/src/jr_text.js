@@ -6,7 +6,7 @@ const TINK = { bone: [[0, '#fffdf4'], [0.42, '#f3e4c4'], [0.60, '#d0ae78'], [1, 
 function ttWood(word, px, sp, c, font, wear = 1) { const f = `400 ${px}px '${font}'`, m = mkCanvas(8, 8).getContext('2d'); m.font = f; let x = 0; const G = []; for (const ch of word) { const w = m.measureText(ch).width; if (ch !== ' ') { const pad = 70, k = mkCanvas(Math.ceil(w) + 2 * pad, Math.ceil(px * 1.4) + 2 * pad), g = k.getContext('2d'), by = pad + px; g.font = f; g.lineJoin = 'round'; g.shadowColor = 'rgba(0,0,0,0.95)'; g.shadowBlur = 38; g.shadowOffsetY = 12; g.lineWidth = Math.max(10, px * 0.075); g.strokeStyle = '#07040a'; g.strokeText(ch, pad, by); g.strokeText(ch, pad, by); g.shadowColor = 'transparent'; for (let i = 7; i > 0; i--) { g.fillStyle = i > 5 ? '#12060a' : '#2a0a10'; g.fillText(ch, pad + i * 0.9, by + i * 1.1); } g.fillStyle = c[0][1]; g.fillText(ch, pad - 2.6, by - 2.8); g.fillStyle = lg(g, 0, by - px * 0.74, 0, by + px * 0.02, c); g.fillText(ch, pad, by);
         // the wear of the type: grain across the wood, chips on the edges
         const z = mkCanvas(k.width, k.height), y = z.getContext('2d'), r = rngFrom(ch.charCodeAt(0) * 7 + px + G.length); for (let i = 0; i < px * 0.42 * wear; i++) { const Y = by - px * 0.76 * r(), X = pad + w * r(), l = px * (0.05 + 0.22 * r()); line(y, [[X, Y], [X + l * 0.5, Y + 1.4 * (r() - 0.5)], [X + l, Y + 2 * (r() - 0.5)]], 0.7 + 1.3 * r(), r() < 0.6 ? 'rgba(18,4,8,0.34)' : 'rgba(255,236,214,0.22)'); } for (let i = 0; i < px * 0.16 * wear; i++) { y.fillStyle = 'rgba(12,4,8,0.55)'; ellipse(y, pad + w * r(), by - px * 0.76 * r(), 0.8 + px * 0.010 * r(), 0.6 + px * 0.006 * r(), r() * 3); y.fill(); } y.globalCompositeOperation = 'destination-in'; y.font = f; y.fillStyle = '#000'; y.fillText(ch, pad, by); g.drawImage(z, 0, 0); G.push({ k, x, w, pad, by }); } x += w + sp; } const tot = x - sp; G.forEach(q => { q.cx = q.x + q.w / 2 - tot / 2; }); G.tot = tot; G.px = px; return G; }
-function textInit() { TT.j = ttWood('JACK THE', 132, 9, TINK.bone, 'Abril Fatface', 0.9); TT.r = ttWood('RIPPER', 300, 4, TINK.blood, 'Abril Fatface', 1); TT.s = ttWood('LONDON', 58, 13, TINK.bone, 'Playfair SC', 0.5); TT.y = ttWood('1888', 58, 13, TINK.bone, 'Playfair SC', 0.5); }
+function textInit() { TT.w = ttWood('WHO WAS', 118, 10, TINK.bone, 'Abril Fatface', 0.9); TT.rq = ttWood('RIPPER?', 300, 4, TINK.blood, 'Abril Fatface', 1); TT.j = ttWood('JACK THE', 132, 9, TINK.bone, 'Abril Fatface', 0.9); TT.r = ttWood('RIPPER', 300, 4, TINK.blood, 'Abril Fatface', 1); TT.s = ttWood('LONDON', 58, 13, TINK.bone, 'Playfair SC', 0.5); TT.y = ttWood('1888', 58, 13, TINK.bone, 'Playfair SC', 0.5); }
 function ttRow(ctx, G, x0, y, o = {}) { const n = G.length, fit = o.w ? Math.min(1.3, o.w / G.tot) : 1; G.forEach((q, i) => { const a = o.in ? o.in(i, n) : 1; if (a <= 0.01) return; const s = fit * (1 + (o.grow ?? 0.42) * (1 - a)), j = o.jolt ? o.jolt(i) : [0, 0, 0]; ctx.save(); ctx.globalAlpha = clamp(a * 1.5) * (o.a ?? 1); ctx.translate(x0 + q.cx * fit + j[0], y + j[1]); ctx.rotate(j[2]); ctx.scale(s, s); ctx.drawImage(q.k, -q.w / 2 - q.pad, -q.by); ctx.restore(); }); return fit; }
 POSTFN.push((ctx, t) => { const T = TTA; if (t < T.t - 0.02 || t > T.out + 0.13) return; const out = 1 - smooth(span(t, T.out, T.out + 0.11)), Y = 1262, br = 1 + 0.010 * smooth(span(t, T.t, T.out)), L = pooled('ttA', W, H), x = L.getContext('2d');
     { const g = ctx.createLinearGradient(0, Y - 190, 0, Y + 400); for (let i = 0; i <= 10; i++) g.addColorStop(i / 10, `rgba(4,5,16,${0.60 * Math.sin(Math.PI * i / 10) ** 1.2 * out * smooth(span(t, T.t - 0.02, T.t + 0.1))})`); ctx.fillStyle = g; ctx.fillRect(0, Y - 190, W, 590); }
@@ -27,3 +27,30 @@ cap(5.93, 7.92, ['August 31, 1888'], ['31', '1888', 'August'], { hlCol: GLD, siz
 cap(8.40, 10.62, ['A woman was', 'found dead.'], ['dead'], { hlCol: RD, size: 78 });
 cap(10.84, 12.44, ['Eight days later...'], ['Eight'], { hlCol: GLD, size: 80 });
 cap(12.60, 14.30, ['Another woman', 'was murdered.'], ['murdered'], { hlCol: RD, size: 78 });
+cap(15.36, 17.80, ['Fear spread', 'through Whitechapel.'], ['Fear'], { hlCol: RD, size: 76 });
+cap(17.96, 19.18, ['Police patrolled', 'the streets.'], ['Police'], { hlCol: GLD, size: 76 });
+cap(19.34, 21.38, ['But the killings', 'continued.'], ['killings'], { hlCol: RD, size: 78 });
+cap(21.62, 23.70, ['September 30, 1888.'], ['September', '30', '1888'], { hlCol: GLD, size: 80 });
+cap(23.86, 26.72, ['1:30 AM', 'The square was empty.'], ['130', 'AM'], { hlCol: GLD, size: 76 });
+cap(28.72, 30.34, ['1:44 AM'], ['144', 'AM'], { hlCol: GLD, size: 96 });
+cap(30.50, 32.14, ['Another woman', 'was found dead.'], ['dead'], { hlCol: RD, size: 78 });
+cap(32.30, 34.36, ['Two women were', 'murdered that night.'], ['Two'], { hlCol: RD, size: 78 });
+cap(34.60, 37.50, ['A witness may have', 'seen the killer.'], ['witness', 'killer'], { hlCol: RD, size: 76 });
+cap(37.66, 39.28, ['Just minutes', 'before the murder.'], ['minutes'], { hlCol: RD, size: 78 });
+cap(39.50, 41.08, ['\u201CWould you know', 'him again?\u201D'], [], { size: 80, font: 'Playfair SC', weight: 900 });
+cap(41.36, 43.74, ['\u201CI doubt it.\u201D'], [], { size: 92, font: 'Playfair SC', weight: 900 });
+cap(44.02, 46.20, ['November 9, 1888.'], ['November', '9', '1888'], { hlCol: GLD, size: 80 });
+cap(47.56, 49.18, ['Mary Jane Kelly.'], [], { size: 84 });
+cap(49.36, 50.96, ['The fifth victim.'], ['fifth'], { hlCol: RD, size: 82 });
+cap(51.16, 52.72, ['Five victims.'], ['Five'], { hlCol: RD, size: 88 });
+cap(52.92, 54.72, ['His identity', 'remains unknown.'], ['unknown'], { hlCol: RD, size: 78 });
+cap(54.90, 56.34, ['He was', 'never caught.'], ['never'], { hlCol: RD, size: 82 });
+// ---------------------------------------------------------------- the last question, in the same wood type; it falls on bar 33 and stays until the woman is there
+const TQ = { t: 56.418, q: 56.98, out: 59.60 };
+POSTFN.push((ctx, t) => { const T = TQ; if (t < T.t - 0.02 || t > T.out + 0.16) return; const out = 1 - smooth(span(t, T.out, T.out + 0.15)), Y = 1180, br = 1 + 0.012 * smooth(span(t, T.t, T.out)), L = pooled('ttA', W, H), x = L.getContext('2d'), inn = smooth(span(t, T.t - 0.02, T.t + 0.1));
+    { const g = ctx.createLinearGradient(0, Y - 200, 0, Y + 560); for (let i = 0; i <= 10; i++) g.addColorStop(i / 10, `rgba(4,5,16,${0.66 * Math.sin(Math.PI * i / 10) ** 1.1 * out * inn})`); ctx.fillStyle = g; ctx.fillRect(0, Y - 200, W, 760); }
+    const hit = (i, t0) => easeOut(clamp((t - t0 - i * 0.016) / 0.13), 3), k1 = hitEnv(t, [T.t + 0.10], 0.10, 0.01), k2 = hitEnv(t, [T.q + 0.06], 0.10, 0.01), sg = i => (i % 2 ? 1 : -1);
+    ttRow(x, TT.w, W / 2, Y, { w: 560, in: i => hit(i * 0.5, T.t), jolt: i => [0, 5 * k1 * sg(i), 0.012 * k1 * sg(i)] }); ttRow(x, TT.j, W / 2, Y + 168, { w: 700, in: i => hit(4 + i * 0.6, T.t), jolt: i => [0, 5 * k1 * sg(i), 0.010 * k1 * sg(i)] });
+    ttRow(x, TT.rq, W / 2, Y + 398, { w: 950, in: i => i < 6 ? hit(9 + i, T.t) : hit(0, T.q), jolt: i => [4 * k1 * sg(i), 6 * k1, i === 6 ? 0.10 * k2 : 0.010 * k1 * sg(i)] });
+    ctx.save(); ctx.globalAlpha = out; ctx.translate(W / 2, Y + 180); ctx.scale(br, br); ctx.translate(-W / 2, -Y - 180); ctx.drawImage(L, 0, 0); const u = easeOut(span(t, T.t + 0.30, T.t + 0.66), 3), ys = Y + 470; if (u > 0) { ctx.globalAlpha = out * u; for (const s of [-1, 1]) { ctx.fillStyle = '#d9bd8a'; gzRib(ctx, [[W / 2 + s * 400 * u, ys], [W / 2 + s * 210 * u, ys], [W / 2 + s * 34, ys]], 1, 5, 2); } ctx.translate(W / 2, ys); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#c9302a'; ctx.fillRect(-9, -9, 18, 18); ctx.strokeStyle = '#1a070a'; ctx.lineWidth = 2; ctx.strokeRect(-9, -9, 18, 18); }
+    ctx.restore(); });

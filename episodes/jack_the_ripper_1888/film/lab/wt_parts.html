@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['pn_set','wt_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();window.dial=wtDialArt();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#223';c.fillRect(0,0,1080,1920);const s=t<1?0.5:1.0;const px=1000*s;c.save();c.translate(540,t<1?540:300);c.drawImage(dial,-1040*s,-1040*s,2080*s,2080*s);const map=(u,v,h)=>[u*px,v*px-h*px*0];const o={h:0.05,L:[-0.9,1.0],lit:[0.6,-0.6],px};
+for(const [k,a,h] of [['sec',2.2,0.03],['hour',(1.5)/12*TAU,0.045],['min',30/60*TAU,0.065]]){wtHandShadow(c,map,k,a,{...o,h});}
+for(const [k,a,h] of [['sec',2.2,0.03],['hour',(1.5)/12*TAU,0.045],['min',30/60*TAU,0.065]]){wtHand(c,map,k,a,{...o,h});} wtPin(c,map,0.07,px,[0.6,-0.6]);c.restore();};
+</script></body></html>

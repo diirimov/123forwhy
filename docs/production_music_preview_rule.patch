@@ -1,0 +1,113 @@
+From c234285b165bffaa597cddd1622db7d020aa3f88 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 12:46:13 +0000
+Subject: [PATCH] Permanent rule: a 15-second music preview is an excerpt,
+ never a song
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01S2etM2G2UjAcvCK3ad4h5m
+---
+ CLAUDE.md                         | 14 +++++++++++---
+ templates/episode/music/README.md |  4 +++-
+ tools/check_music_preview.py      | 22 ++++++++++++++++++++++
+ tools/new_soundtrack.sh           |  2 ++
+ 4 files changed, 38 insertions(+), 4 deletions(-)
+ create mode 100644 tools/check_music_preview.py
+
+diff --git a/CLAUDE.md b/CLAUDE.md
+index c5aba5b..91cef27 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -51,6 +51,14 @@ the user's feedback, creative preferences, rejected techniques, successful exper
+    file in the same commit.
+ 8. **Never merge episode branches into `main` or wholesale into `production`.** `production` only receives the
+    system itself (engine, tools, docs, memory, archive refreshes).
++9. **A 15-second music preview is an excerpt, never a song** (permanent rule, set by the user on 2026-12-24 for all
++   future episodes; it wins over any older text here). A preview is always cut out of a continuous soundtrack: no
++   artificial ending at 15 s, no final hit, no outro effect, no ending transition, no fade-out, no slowing rhythm, no
++   unnecessary pause, no resolution written for the preview, no instrument that drops out because the preview ends, and
++   no special ending for the opening animation preview. The music must feel as if it goes on: it simply cuts at exactly
++   15 seconds while it is still playing at full energy. In practice: compose at least 4 bars past 15 s before exporting,
++   export `track[: 15 * SR]` with nothing applied to the last samples, and run
++   `python3 tools/check_music_preview.py PREVIEW.wav [FULL.wav]` before sending anything.
+ 
+ ---
+ 
+@@ -192,8 +200,8 @@ copies one into `episodes/<slug>/music/source/` (each soundtrack freezes its own
+   marimba, harp, ocarina and balafon files are labelled an **octave off** their sounding pitch: measure and retune
+   every zone at load.
+ 
+-**How a soundtrack gets approved:** propose 1–4 concepts (or a "groove lab"), render a **15 s hook preview**, get
+-approval, then extend to full length **using only the preview's material**. Rejections on record: Forgotten Gods v1
++**How a soundtrack gets approved:** propose 1–4 concepts (or a "groove lab"), render a **15 s hook preview** (a plain cut out of a
++longer track, never a closed piece with an ending: §0.9), get approval, then extend to full length **using only the preview's material**. Rejections on record: Forgotten Gods v1
+ (mbira, no four-on-the-floor), v2 and v3; Dead Queen V1 (valiha, 142 BPM); Pied Piper V1 (synth voices); Brazen
+ Bull V1 (synth screams and chants); Vampire V2's grinding (the user went back to V1's groove, cleaned).
+ 
+@@ -314,7 +322,7 @@ Watch for `const` name clashes between scripts: a clash silently empties the sho
+ 
+ 1. **Research the story.** Real names, dates and places; legends labelled as legends. Write the history notes for
+    the README first.
+-2. **Soundtrack** (§4): concepts → 15 s hook preview → approval → full track + stems + beat map + cue sheet.
++2. **Soundtrack** (§4): concepts → 15 s hook preview (an excerpt, §0.9) → approval → full track + stems + beat map + cue sheet.
+    Lock it.
+ 3. **Beat map, the film's clock.** Two proven routes:
+    - The score is code (normal case): re-run the composition to log every placed note (`tools/score_events.py`), and
+diff --git a/templates/episode/music/README.md b/templates/episode/music/README.md
+index 0148b3f..bc856a5 100644
+--- a/templates/episode/music/README.md
++++ b/templates/episode/music/README.md
+@@ -1,6 +1,8 @@
+ # {{TITLE}} — soundtrack
+ 
+-Approval path (CLAUDE.md §4): 1–4 concepts or a groove lab → **15 s hook preview** → user approval → full track
++Approval path (CLAUDE.md §4): 1–4 concepts or a groove lab → **15 s hook preview** (a plain cut from a
++continuous track at full energy, no ending of any kind: CLAUDE.md §0.9, check it with
++`python3 tools/check_music_preview.py`) → user approval → full track
+ built **only from the preview's material** → LOCK. After approval, never re-time, re-pitch, re-arrange or
+ replace it.
+ 
+diff --git a/tools/check_music_preview.py b/tools/check_music_preview.py
+new file mode 100644
+index 0000000..66af78f
+--- /dev/null
++++ b/tools/check_music_preview.py
+@@ -0,0 +1,22 @@
++#!/usr/bin/env python3
++"""check_music_preview.py PREVIEW.wav [FULL.wav] : the permanent rule of CLAUDE.md. A 15-second preview is a plain cut out of a continuous track, at full energy. Exit code 1 if it is not."""
++import sys
++import numpy as np, soundfile as sf
++
++y, sr = sf.read(sys.argv[1], always_2d=True); bad = []; db = lambda v: 20 * np.log10(max(float(v), 1e-9)); rms = lambda a: np.sqrt(np.mean(a ** 2))
++n = len(y)
++if n != 15 * sr: bad.append(f"length is {n / sr:.4f} s, not exactly 15")
++w = sr // 2; body = np.array([db(rms(y[i:i + w])) for i in range(0, n - w + 1, w // 2)]); ref = np.median(body); last = db(rms(y[-w:]))
++print(f"half-second level: median {ref:.1f} dB, quietest {body.min():.1f} dB, last {last:.1f} dB")
++if last < ref - 3: bad.append(f"the last half second is {ref - last:.1f} dB under the median: the music dies away before the cut")
++s = int(.06 * sr); steps = [db(rms(y[n - (k + 1) * s: n - k * s])) for k in range(12)][::-1]                       # 12 steps of 60 ms up to the cut
++if all(b < a + .3 for a, b in zip(steps[5:], steps[6:])) and steps[-1] < steps[5] - 9: bad.append("the level falls steadily into the cut: a ring-out or a fade")
++e = np.abs(y).max(1); tail = e[-int(.012 * sr):].max(); before = e[-int(.13 * sr):-int(.03 * sr)].max()
++if db(tail) < db(before) - 24: bad.append("the last 12 ms are almost silent: a taper or fade at the cut")
++if len(sys.argv) > 2:
++    f, sf_ = sf.read(sys.argv[2], always_2d=True)
++    if sf_ != sr or len(f) < n + 4 * sr: bad.append("the full track is not at least 4 s longer than the preview")
++    else:
++        g = float((f[:n] * y).sum() / (f[:n] ** 2).sum()); d = np.abs(y - g * f[:n]).max(); print(f"against the full track: gain {db(g):+.2f} dB, largest difference {d:.2e}")
++        if d > 4e-6: bad.append("not a plain cut of the full track")
++print("\n".join("FAIL  " + b for b in bad) if bad else "OK: a plain excerpt at full energy"); sys.exit(bool(bad))
+diff --git a/tools/new_soundtrack.sh b/tools/new_soundtrack.sh
+index cdaa831..6b72b41 100755
+--- a/tools/new_soundtrack.sh
++++ b/tools/new_soundtrack.sh
+@@ -10,6 +10,8 @@
+ #                 clicks.py, chordcheck.py, spec.py, the newest qa.py.
+ #   vampire       vcsl + vamp_inst.py + render.py with degrit() and the VAMP_* switches (+ diagnostics/).
+ # Whatever the engine: render a 15 s hook preview first and get approval (CLAUDE.md §0.5), and run the grit check.
++# The preview is a plain cut out of a longer track, never a piece with its own ending (CLAUDE.md §0.9):
++#   python3 tools/check_music_preview.py PREVIEW.wav [FULL.wav]
+ set -euo pipefail
+ ROOT="$(git rev-parse --show-toplevel)"; SLUG="${1:?usage: new_soundtrack.sh SLUG [dp|vcsl|yellow_fever|vampire]}"; ENG="${2:-dp}"
+ D="$ROOT/episodes/$SLUG/music/source"; [ -d "$ROOT/episodes/$SLUG" ] || { echo "run tools/new_episode.sh first"; exit 1; }
+-- 
+2.43.0
+

@@ -11,7 +11,7 @@ def run(x, only=None, stems=False, out=OUT):
     t0 = time.time(); m = importlib.import_module(MOD[x]); samp.reset(); D = m.song(only); P = mixdown(D, m.T, m.FX, getattr(m, "INTRO", None)); P = m.post(P, D) if hasattr(m, "post") else P; mix = sum(P.values())
     if getattr(m, "LOOP", False): mix[: D.n - D.N] += mix[D.N:].copy()               # the tail of the last bar rings over the first: a seamless loop
     y, info = master(mix, D.N, m.LUFS, m.CEIL, getattr(m, "TONE", None))
-    if not getattr(m, "LOOP", False): k = int(.06 * SR); y[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None] ** 2
+    # nothing happens to the last samples: a preview is a plain cut (CLAUDE.md, permanent rule of 2026-12-24). The 60 ms fade that stood here until then is gone
     r = np.random.default_rng(7); y = np.clip(y + (r.random(y.shape) - r.random(y.shape)) / 2 ** 23, -1, 1); assert len(y) == 15 * SR; f = f"{out}/{m.NAME}{'_DB' if only else ''}.wav"; os.makedirs(out, exist_ok=True); sf.write(f, y, SR, subtype="PCM_24")
     if stems:
         d = f"{TMP}/stems/{m.NAME}"; os.makedirs(d, exist_ok=True); [os.remove(f"{d}/{q}") for q in os.listdir(d)]; [sf.write(f"{d}/{b}.wav", v[:D.N], SR, subtype="FLOAT") for b, v in P.items()]

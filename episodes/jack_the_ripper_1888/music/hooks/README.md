@@ -1,6 +1,8 @@
 # JACK THE RIPPER (1888): three 15-second music previews
 
-Phase 1, music only (`../../BRIEF_MUSIC.md`). **Waiting for the user's selection.** No full soundtrack and no animation exists.
+> **Superseded method (2026-12-24).** These three were written as closed 15-second pieces with an ending. The user has ruled that out for good: a preview is a plain cut out of a continuous track (`/CLAUDE.md`). V1 was approved and is now the opening of the whole song in `../full/`, without its last hit and fade. The export script no longer fades; the three WAV files here stay as they were delivered.
+
+Phase 1, music only (`../../BRIEF_MUSIC.md`). **V1 was selected on 2026-12-24.**
 All three are exactly 15.000 s, 48 kHz / 24-bit stereo, at the same loudness (-12.5 LUFS), so none wins by being louder. No narration.
 
 | File | Tempo, key | The groove | The hook | Form |
@@ -52,7 +54,7 @@ All of that was rewritten; the second reading found no known tune in the new mat
 ## Rebuild
 ```bash
 pip install numpy scipy soundfile numba pyloudnorm
-cd source && python3 render.py 1 2 3        # about 15 s, the same files bit for bit; every recording needed is in ../samples
+cd source && python3 render.py 1 2 3        # about 15 s, the same files except for the last 60 ms, which are no longer faded; every recording needed is in ../samples
 ```
 `v1_devils_violin.py` `v2_midnight.py` `v3_rippers_dance.py` are the scores and mixes, `ripper.py` the players of this episode, `band.py` `tiny.py` `samp.py` `studio.py` `dsp.py` `synthcore.py` the studio
 (from THE PEOPLE WHO SAW TINY HUMANS). `look.py` `ears.py` `ablate.py` `clicks.py` `grit_check.py` `qa.py` are the checks. To use notes that are not packed yet, delete `../samples/*.flac *.json` and fetch the libraries in

@@ -1,0 +1,308 @@
+THE DEVIL'S VIOLIN, the whole song. 134 BPM, G minor, 134 beats = 60.000 s. No ending: the last beat is the run that leads back into bar 1.
+Bars 1-8 are the approved V1. What was only there because the preview stopped at 15 s is gone (the ring-out chord, the fade, the holes in bar 8).
+bars  1-8    0.00  the approved opening                                          the tune, the one-beat stop, the drop
+bars  9-12  14.33  FEAR          violin calls, low brass and cellos answer        full drums, the bass gallops in octaves
+bars 13-19  21.49  THE WATCH     the tune's tritone becomes tick and tock (3+3+2); a low line for the empty square; the tune comes back at 1:44 (28.66)
+bars 20-24  34.03  THE WITNESS   one beat of tape running backwards, then C minor and a tango accent; a question that rises, an answer that falls
+bar  25     42.99  half a bar    the run up
+bars 26-29  43.88  THE FIFTH     the tune in running sixteenths over a bass that sinks G F# F E Eb D
+bars 30-34  51.05  THE QUESTION  everything: tune, its second voice, trumpets, the high line now climbs; bar 34 hangs on D7 and runs into bar 1
+
+each cell is a 16th; '-' = the note goes on; bar | beat 1 | beat 2 | beat 3 | beat 4
+
+bar 1   0.00 s   chop chord G3 D4 Bb4   bass G1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | G1   -    G1   G1   | .    .    G1   G1   | .    .    G1   G1   | .    .    G1   Ab1 
+  lead    | G5   -    G5   C#5  | -    D5   -    Bb4  | -    D5   -    -    | G5   -    Bb5  -   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | .    .    .    .   
+bar 2   1.79 s   chop chord F#3 C4 A4   bass A1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | A1   -    A1   A1   | .    .    A1   A1   | .    .    A1   A1   | .    .    A1   A1  
+  lead    | F#5  -    F#5  C5   | -    D5   -    A4   | -    D5   -    -    | F#5  -    A5   -   
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+bar 3   3.58 s   chop chord G3 Db4 Bb4   bass Bb1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | Bb1  -    Bb1  Bb1  | .    .    Bb1  Bb1  | .    .    Bb1  Bb1  | .    .    Bb1  B1  
+  lead    | G5   -    G5   C#5  | -    Eb5  -    Bb4  | -    Eb5  -    -    | G5   -    Bb5  .   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+bar 4   5.37 s   chop chord F#3 C4 A4   bass C2
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | .    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | .    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   tk   tk   tk  
+  bass    | C2   -    C2   C2   | .    .    C2   C2   | .    .    C2   C2   | .    .    .    .   
+  lead    | A5   -    A5   Eb5  | -    F#5  -    C5   | -    D5   -    .    | .    .    .    .   
+  run     | .    .    .    .    | .    .    .    .    | .    .    .    .    | D4+F#4 A4+C5 Eb5+F#5 A5+C6
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    .    .   
+  brass   | D4   -    .    Eb4  | -    .    .    .    | .    .    .    .    | .    .    .    .   
+bar 5   7.16 s   chop chord G3 D4 Bb4   bass G1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | G1   -    G1   G2   | .    .    G1   G1   | .    .    G1   G2   | .    .    G1   Ab1 
+  lead    | G5   -    G5   C#5  | -    D5   -    Bb4  | -    D5   -    -    | G5   -    -    -   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | D6   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | G4   -    Bb4  .   
+bar 6   8.96 s   chop chord F#3 C4 A4   bass A1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | A1   -    A1   A2   | .    .    A1   A1   | .    .    A1   A2   | .    .    A1   A1  
+  lead    | F#5  -    F#5  C5   | -    D5   -    A4   | -    D5   -    -    | F#5  -    A5   -   
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  top     | C6   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | F#4  -    .    .    | .    .    .    .    | .    .    .    .    | F#4  -    A4   .   
+bar 7   10.75 s   chop chord G3 Db4 Bb4   bass Bb1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | Bb1  -    Bb1  Bb2  | .    .    Bb1  Bb1  | .    .    Bb1  Bb2  | .    .    Bb1  B1  
+  lead    | G5   -    G5   C#5  | -    Eb5  -    Bb4  | -    Eb5  -    -    | G5   -    Bb5  .   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | Bb5  -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | G4   -    Bb4  .   
+bar 8   12.54 s   chop chord F#3 C4 A4   bass C2
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    x    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | C2   -    C2   C3   | .    .    C2   C2   | .    .    C2   C#2  | .    .    D2   F#1 
+  lead    | A5   -    A5   Eb5  | -    F#5  -    C5   | -    D5   -    D5   | F#5  A5   C6   F#6 
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  top     | A5   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | D4   -    .    Eb4  | -    .    .    .    | .    .    .    .    | F#4  .    .    .   
+bar 9   14.33 s   chop chord G3 D4 Bb4   bass G1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | G1   -    G1   G2   | .    .    G1   G1   | .    .    G1   G2   | .    .    G1   Ab1 
+  lead    | G5   -    G5   C#5  | -    D5   -    -    | .    .    .    .    | .    .    .    .   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | G5   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | .    .    .    .   
+  answer  | .    .    .    .    | .    .    .    .    | D4   C#4  D4   -    | Bb3  -    G3   -   
+bar 10   16.12 s   chop chord F#3 C4 A4   bass A1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | A1   -    A1   A2   | .    .    A1   A1   | .    .    A1   A2   | .    .    A1   A1  
+  lead    | F#5  -    F#5  C5   | -    D5   -    -    | .    .    .    .    | .    .    .    .   
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  top     | F#5  -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | F#4  -    .    .    | .    .    .    .    | .    .    .    .    | .    .    .    .   
+  answer  | .    .    .    .    | .    .    .    .    | D4   C4   D4   -    | A3   -    F#3  -   
+bar 11   17.91 s   chop chord G3 Db4 Bb4   bass Bb1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | Bb1  -    Bb1  Bb2  | .    .    Bb1  Bb1  | .    .    Bb1  Bb2  | .    .    Bb1  B1  
+  lead    | G5   -    G5   C#5  | -    Eb5  -    -    | .    .    .    .    | .    .    .    .   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | G5   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | .    .    .    .   
+  answer  | .    .    .    .    | .    .    .    .    | Eb4  C#4  Eb4  -    | Bb3  -    G3   -   
+bar 12   19.70 s   chop chord F#3 C4 A4   bass C2
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | C2   -    C2   C3   | .    .    C2   C2   | .    .    C2   C3   | .    .    C2   F#1 
+  lead    | A5   -    A5   Eb5  | -    F#5  -    C5   | -    D5   F#5  A5   | C6   A5   F#5  D5  
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  top     | A5   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | D4   -    .    Eb4  | -    .    .    .    | .    .    .    .    | .    .    .    .   
+bar 13   21.49 s   chop chord G3 D4 Bb4   bass G1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   tk   tk   tk   | tk   tk   tk   tk   | tk   tk   tk   tk   | tk   tk   tk   tk  
+  bass    | G1   -    G1   G2   | .    .    G1   G1   | .    .    G1   G2   | .    .    G1   G1  
+  lead    | G5   .    .    C#5  | .    .    G5   .    | C#5  .    .    G5   | .    .    C#5  .   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | .    .    .    .   
+bar 14   23.28 s   chop chord Ab3 Eb4 C5   bass Ab1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   tk   tk   tk   | tk   tk   tk   tk   | tk   tk   tk   tk   | tk   tk   tk   tk  
+  bass    | Ab1  -    Ab1  Ab2  | .    .    Ab1  Ab1  | .    .    Ab1  Ab2  | .    .    Ab1  Ab1 
+  lead    | Ab5  .    .    D5   | .    .    Ab5  .    | D5   .    .    Ab5  | .    .    D5   .   
+  chops   | .    .    C5   .    | .    .    C5   .    | .    .    C5   .    | .    .    C5   .   
+  brass   | Ab4  -    .    .    | .    .    .    .    | .    .    .    .    | .    .    .    .   
+bar 15   25.07 s   chop chord G3 D4 Bb4   bass G1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | G1   -    G1   G2   | .    .    G1   G1   | .    .    G1   G2   | .    .    G1   Ab1 
+  lead    | D4   -    -    -    | Eb4  -    D4   -    | C#4  -    -    -    | D4   -    G4   -   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+bar 16   26.87 s   chop chord F#3 C4 A4   bass A1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    x    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | A1   -    A1   A2   | .    .    A1   A1   | .    .    A1   A2   | .    .    A1   F#1 
+  lead    | F#4  -    -    -    | G4   -    F#4  -    | Eb4  -    -    -    | F#4  A4   C5   F#5 
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+bar 17   28.66 s   chop chord G3 D4 Bb4   bass G1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | G1   -    G1   G2   | .    .    G1   G1   | .    .    G1   G2   | .    .    G1   Ab1 
+  lead    | G5   -    G5   C#5  | -    D5   -    Bb4  | -    D5   -    -    | G5   -    -    -   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | .    .    .    .    | .    D6   -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | G4   -    Bb4  .   
+bar 18   30.45 s   chop chord F#3 C4 A4   bass A1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | A1   -    A1   A2   | .    .    A1   A1   | .    .    A1   A2   | .    .    A1   A1  
+  lead    | F#5  -    F#5  C5   | -    D5   -    A4   | -    D5   -    -    | F#5  -    A5   -   
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  top     | C6   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | F#4  -    .    .    | .    .    .    .    | .    .    .    .    | F#4  -    A4   .   
+bar 19   32.24 s   chop chord G3 Db4 Bb4   bass Bb1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | Bb1  -    Bb1  Bb2  | .    .    Bb1  Bb1  | .    .    Bb1  Bb2  | .    .    D2   B1  
+  lead    | G5   -    G5   C#5  | -    Eb5  -    Bb4  | -    Eb5  -    -    | .    .    .    .   
+  run     | .    .    .    .    | .    .    .    .    | .    .    .    .    | C6+A5 F#5+Eb5 C5+A4 F#4+D4
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    A4   .   
+  top     | Bb5  -    -    -    | -    -    -    -    | -    -    -    -    | .    .    .    .   
+  brass   | G4   -    .    .    | .    .    .    .    | G4   -    .    .    | .    .    .    .   
+bar 20   34.03 s   chop chord G3 Eb4 C5   bass C2
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | C2   -    .    C2   | C2   .    G1   G1   | C2   -    .    C2   | C2   .    G1   B1  
+  lead    | Eb5  -    -    D5   | -    -    C5   -    | F#4  -    -    G4   | -    -    C5   -   
+  chops   | C5   .    .    C5   | .    .    C5   .    | C5   .    .    C5   | .    .    C5   .   
+  brass   | Eb4  -    .    .    | .    .    .    .    | .    .    .    .    | .    .    .    .   
+bar 21   35.82 s   chop chord G3 D4 Bb4   bass Bb1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | Bb1  -    .    Bb2  | Bb1  .    D2   D2   | Bb1  -    .    Bb2  | Bb1  .    D2   Bb1 
+  lead    | D5   -    -    C#5  | -    -    D5   -    | Bb4  -    A4   G4   | -    Bb4  C#5  D5  
+  chops   | Bb4  .    .    Bb4  | .    .    Bb4  .    | Bb4  .    .    Bb4  | .    .    Bb4  .   
+bar 22   37.61 s   chop chord F#3 C4 A4   bass A1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | A1   -    .    A2   | A1   .    D2   D2   | A1   -    .    A2   | A1   .    D2   Ab1 
+  lead    | C5   -    -    Bb4  | -    -    A4   -    | F#4  -    -    A4   | -    -    D5   -   
+  chops   | A4   .    .    A4   | .    .    A4   .    | A4   .    .    A4   | .    .    A4   .   
+bar 23   39.40 s   chop chord G3 D4 Bb4   bass G1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | G1   -    G1   G1   | .    .    G1   G1   | .    .    G1   G1   | .    .    G1   C#2 
+  lead    | Bb4  -    Bb4  C#5  | -    D5   -    -    | -    -    -    .    | .    .    .    .   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  answer  | .    .    .    .    | .    .    .    .    | .    .    .    .    | D4   D4   C#4  C#4 
+bar 24   41.19 s   chop chord F#3 C4 A4   bass D2
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | D2   -    D2   D2   | .    .    D2   D2   | .    .    D2   D2   | .    .    D2   C#2 
+  lead    | D5   -    D5   C5   | -    Bb4  -    -    | A4   -    -    -    | -    -    D4   F#4 
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  answer  | D4   -    D4   C4   | -    Bb3  -    -    | A3   -    -    -    | F#3  -    -    -   
+bar 25   42.99 s   chop chord F#3 C4 A4   bass D2
+  kick    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .   
+  bass    | D2   -    D2   D2   | D2   D2   D2   F#1 
+  lead    | A4   C5   D5   F#5  | A5   C6   D6   F#6 
+  chops   | .    .    A4   .    | .    .    A4   .   
+bar 26   43.88 s   chop chord G3 D4 Bb4   bass G1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | G1   -    G1   G2   | .    .    G1   G1   | .    .    G1   G2   | .    .    G1   G1  
+  lead    | G5   G5   G5   C#5  | C#5  D5   D5   Bb4  | Bb4  D5   D5   D5   | G5   G5   Bb5  Bb5 
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | G5   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    G4   | -    .    .    .    | .    G4   -    .    | .    .    .    .   
+bar 27   45.67 s   chop chord F#3 C4 A4   bass F#1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | F#1  -    F#1  F#2  | .    .    F#1  F#1  | .    .    F#1  F#2  | .    .    F#1  F#1 
+  lead    | F#5  F#5  F#5  C5   | C5   D5   D5   A4   | A4   D5   D5   D5   | F#5  F#5  A5   A5  
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  top     | A5   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | F#4  -    .    F#4  | -    .    .    .    | .    F#4  -    .    | .    .    .    .   
+bar 28   47.46 s   chop chord G3 D4 Bb4   bass F1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | F1   -    F1   F2   | .    .    F1   F1   | .    .    F1   F2   | .    .    F1   F1  
+  lead    | G5   G5   G5   D5   | D5   F5   F5   Bb4  | Bb4  D5   D5   D5   | F5   F5   G5   G5  
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | Bb5  -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    G4   | -    .    .    .    | .    G4   -    .    | .    .    .    .   
+bar 29   49.25 s   chop chord G3 Db4 Bb4   bass E1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    x    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | E1   -    E1   E2   | .    .    E1   E1   | Eb2  -    Eb2  Eb2  | D2   -    D2   F#1 
+  lead    | Bb5  Bb5  Bb5  E5   | E5   G5   G5   C#5  | Eb5  G5   Bb5  G5   | F#5  A5   C6   F#6 
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    A4   .   
+  top     | C#6  -    -    -    | -    -    -    -    | -    -    -    -    | C6   -    -    -   
+  brass   | G4   -    .    G4   | -    .    .    .    | .    .    .    .    | .    .    .    .   
+bar 30   51.04 s   chop chord G3 D4 Bb4   bass G1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | G1   -    G1   G2   | .    .    G1   G1   | .    .    G1   G2   | .    .    G1   Ab1 
+  lead    | G5   -    G5   C#5  | -    D5   -    Bb4  | -    D5   -    -    | G5   -    Bb5  -   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | D6   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | G4   -    Bb4  .   
+  second  | Bb4  -    Bb4  G4   | -    Bb4  -    G4   | -    Bb4  G4   Bb4  | D5   -    G5   -   
+bar 31   52.84 s   chop chord F#3 C4 A4   bass A1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | A1   -    A1   A2   | .    .    A1   A1   | .    .    A1   A2   | .    .    A1   A1  
+  lead    | F#5  -    F#5  C5   | -    D5   -    A4   | -    D5   -    -    | F#5  -    A5   -   
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  top     | F#6  -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | F#4  -    .    .    | .    .    .    .    | .    .    .    .    | F#4  -    A4   .   
+  second  | D5   -    D5   A4   | -    A4   -    F#4  | -    A4   F#4  A4   | D5   -    F#5  -   
+bar 32   54.63 s   chop chord G3 Db4 Bb4   bass Bb1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | Bb1  -    Bb1  Bb2  | .    .    Bb1  Bb1  | .    .    Bb1  Bb2  | .    .    Bb1  B1  
+  lead    | G5   -    G5   C#5  | -    Eb5  -    Bb4  | -    Eb5  -    -    | G5   -    Bb5  .   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | G6   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | G4   -    Bb4  .   
+  second  | Eb5  -    Eb5  Bb4  | -    G4   -    G4   | -    G4   Bb4  C#5  | Eb5  -    G5   -   
+bar 33   56.42 s   chop chord F#3 C4 A4   bass C2
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | C2   -    C2   C3   | .    .    C2   C2   | .    .    C2   C3   | .    .    C2   C#2 
+  lead    | A5   -    A5   Eb5  | -    F#5  -    C5   | -    D5   -    -    | A5   -    C6   .   
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  top     | A6   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | D4   -    .    .    | .    .    .    .    | .    .    .    .    | D4   -    A4   .   
+  second  | F#5  -    F#5  C5   | -    D5   -    A4   | -    A4   C5   D5   | F#5  -    A5   -   
+bar 34   58.21 s   chop chord F#3 C4 A4   bass D2
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    x    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | D2   -    D2   D3   | .    .    D2   D2   | .    .    D2   D3   | .    .    D2   F#1 
+  lead    | C6   -    C6   F#5  | -    A5   -    D5   | -    F#5  -    -    | .    .    .    .   
+  run     | .    .    .    .    | .    .    .    .    | .    .    .    .    | D4+F#4 A4+C5 Eb5+F#5 A5+C6
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  top     | F#6  -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | F#4  -    .    F#4  | -    .    .    .    | .    .    .    .    | .    .    .    .   
+  second  | A5   -    A5   D5   | -    F#5  -    A4   | -    D5   -    -    | .    .    .    .   

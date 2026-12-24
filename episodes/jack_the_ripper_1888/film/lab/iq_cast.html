@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['pp_set','pn_set','iq_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#5a6066';c.fillRect(0,0,W,H);
+ if(t<1){ for(const [x,y,e] of [[540,500,PF.calm],[540,1300,Object.assign({},PF.watchful,{yaw:-0.50,pitch:0.1,open:0.12})]]){ jrHead(c,'iqCor',x,y,1.0,e,LT.grey,t); const q=iqPnzOn('iqCor',[x,y],1.0,e); iqPnz(c,q.a,q.b,q.rx,q.ry,{rk:q.k,cord:[[q.b[0]+q.rx+4,q.b[1]],[q.b[0]+q.rx+40,q.b[1]+120],[q.b[0]+q.rx+10,q.b[1]+300]]}); } }
+ else if(t<2){ IQCAST.map(q=>q[0]).concat([IQW]).forEach((id,i)=>jrHead(c,id,140+266*(i%4),210+380*Math.floor(i/4),0.5,Object.assign({noHat:1},PF.calm,{yaw:0.3*Math.sin(i*2)}),LT.grey,t)); }
+ else if(t<3){ const cam={x:0,y:100,z:900,f:2300,hy:500}; ['iqCor','iqJ1','iqJ4','iqR2',IQW].forEach((id,i)=>jrFig(c,cam,{id,x:-160+80*i,z:0,yaw:i%2?0.5:-0.4,pose:PZ({}),face:PF.calm,Lt:LT.grey,noHat:1},t)); jrFig(c,Object.assign({},cam,{hy:1200}),{id:'iqW1',x:-100,z:0,yaw:Math.PI,pose:PZ({}),face:PF.calm,Lt:LT.grey,noHat:1},t); }
+};
+</script></body></html>

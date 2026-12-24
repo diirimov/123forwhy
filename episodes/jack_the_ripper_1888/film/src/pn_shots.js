@@ -84,5 +84,5 @@ function pn15(ctx, t, u) {
     rainFall(ctx, t, { n: 210, a: 0.13, slant: 0.09, lights: [[520, 860, 760, 0.42 * L]] });
     view(2.1, c => { const w = 26 * (1 - smooth(span(u, 0, 0.67))); c.drawImage(pnRailArt(), -110 - w, 1735 + 20 * smooth(span(u, 0, 0.67))); });
 }
-sh(14.328, 15.000, pn15, { vig: 0.42, grade: 'gas' });
+sh(14.328, 15.224, (ctx, t, u) => pn15(ctx, 14.328 + u * 0.75, u * 0.75), { vig: 0.42, grade: 'gas' });          // the whole film: the same picture, three quarters of the speed, on to the third beat
 function pnInit() { pnWallArt(); pnLeafArt(); pnStreetArt(); pnCoatArt(); pnNewelArt(); pnPlate(0); pnPlate(1); pnSkyArt(); pnBeads(); pnReflect(); pnRailArt(); PN.c.wflat = 1; }

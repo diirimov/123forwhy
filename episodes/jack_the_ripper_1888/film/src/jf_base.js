@@ -4,7 +4,7 @@
 // ============================================================================
 'use strict';
 const JB = 60 / 134, jb = n => n * JB, BAR = 4 * JB;               // beat n in seconds; JACK THE RIPPER is 134 BPM, bar 1 at 0.000
-const st = (bar, s) => (bar - 1) * BAR + (Math.floor(s / 2) * 2 + (Math.floor(s) % 2 ? 1.06 : 0) + (s % 1)) * JB / 4;   // bar 1.., swung 16th 0..15, as in the score
+const st = (bar, s) => (bar - 1) * BAR - (bar > 25 ? 2 * JB : 0) + (Math.floor(s / 2) * 2 + (Math.floor(s) % 2 ? 1.06 : 0) + (s % 1)) * JB / 4;   // bar 1.., swung 16th 0..15, as in the score
 const JF_FONTS = "assets/fonts/";
 async function jfFonts() { await Promise.all([['Cinzel', 'Cinzel-VF.ttf'], ['Inter', 'Inter-VF.ttf'], ['Cormorant Garamond', 'CormorantGaramond-VF.ttf'], ['Abril Fatface', 'AbrilFatface.woff2'], ['Old Standard TT', 'OldStandardTT-Bold.woff2'], ['Playfair SC', 'PlayfairSC-Black.woff2']].map(async ([n, u]) => { const f = new FontFace(n, `url(${JF_FONTS}${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); })); }
 const INK = '#160d10';
