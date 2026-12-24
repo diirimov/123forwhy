@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB = 1; window.MORE = ['sy_beats', 'sy_base', 'sy_head', 'sy_dress', 'sy_cast', 'sy_corr', 'sy_room', 'sy_room2'];</script><script src="lab/_page.js"></script><script>
+window.ready = (async () => { await jfFonts(); initPost(); if (window.vapInit) vapInit(); roInit(); rbInit(); })();
+// 0.. over the shoulder; 10.. close (marble)
+window.renderFrame = t => { const ctx = document.getElementById('c').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); _litN = 0; const G = ['rgba(200,220,230,0.18)', 'rgba(120,140,140,0.08)', 'rgba(10,34,44,0.32)']; if (t >= 10) { rbWashClose(ctx, t, { zoom: 1.04 }); finish(ctx, t, { grade: G, vig: 0.45 }); return; }
+    const cam = { ...RBW_CAM, x: -22 + 6 * Math.sin(t) }, F = { id: 'julian', out: 'home', x: 17, y: 0, z: 62, yaw: Math.PI + 0.1, pose: PZ({ hpit: 0.05, L: { h: [16, 158, 12], pose: 'grip' } }), noTails: true, k: 1.02, Lt: LT.room, face: { sad: 0.3, browPinch: 0.3 } }, on = window.GHOST !== 0; const L0 = { mul: '#7e8e96', warm: [[150, 560, 1050, '#eaf4f6', 0.95], [640, 1080, 900, '#a4b4b8', 0.36]], rims: [[5, 3, '#e6f4f8', 0.34, 0.9]] };
+    const R = rbWash(ctx, cam, t, { drawInGlass: on ? (c, RC) => litLayer(c, x => RC.flip(x, () => syFig(x, RC.cam, RC.fig(F), t)), { ...L0, mul: '#9aaab0' }) : null }); if (on) litLayer(ctx, x => syFig(x, cam, F, t), R.light); rbWashFront(ctx, cam, t, {}); finish(ctx, t, { grade: G, vig: 0.45 }); };
+</script></body></html>

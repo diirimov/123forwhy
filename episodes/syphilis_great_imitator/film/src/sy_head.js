@@ -3,6 +3,7 @@
 // jewellery, a drawn PROFILE and a three-quarter back view (a waltz shows every side of a head), and the mask of the later illness.
 // ============================================================================
 'use strict';
+if (typeof window !== 'undefined') window.SOFTTEETH = 1;        // laughing people, not a dentist's chart
 Object.assign(SKD, { jul: { light: '#fae0c4', base: '#e6b893', dark: '#7a4032', blush: '#c25a48' }, ade: { light: '#fdeada', base: '#f2cdb2', dark: '#8a4a42', blush: '#d6605a' }, g1: { light: '#f6d8bc', base: '#dba985', dark: '#6e3a2a', blush: '#b8543f' }, g2: { light: '#fbe6d2', base: '#eec4a4', dark: '#80463a', blush: '#cc5c50' }, g3: { light: '#f0ccaa', base: '#cf9a74', dark: '#5e3020', blush: '#a84a38' }, ill: { light: '#e4d8c6', base: '#bfae9b', dark: '#40343a', blush: '#7e4a48' } });
 Object.assign(HRD, { jul: ['#120a08', '#38211a', '#8a5a3c'], ade: ['#160c0b', '#40221c', '#96583c'], h1: ['#0e0b0d', '#2a2324', '#6a5a54'], h2: ['#2c170c', '#643a20', '#ac7446'], h3: ['#4c3416', '#9c7434', '#e0bc74'], h4: ['#3a120a', '#84351a', '#cc7444'], h5: ['#4e4a4a', '#928c88', '#dcd6cc'], h6: ['#1a100c', '#4a3022', '#8a6448'] });
 const SP = (o, j) => jfP(Object.assign({ hairFn: 'sy', ear: 0.6, lash: 0.2 }, o), j);
