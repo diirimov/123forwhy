@@ -1,6 +1,6 @@
 # SYPHILIS: THE GREAT IMITATOR
 
-**Status (2026-12-24): all 40 shots are staged; the full episode V1 is being rendered and checked. Not delivered yet.**
+**Status (2026-12-24): the full episode V1 is delivered. Waiting for the user's reaction.**
 
 | File | What it is |
 |---|---|

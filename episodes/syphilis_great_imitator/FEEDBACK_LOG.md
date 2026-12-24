@@ -20,3 +20,5 @@
 - Corrections to the opening: (1) dancing more natural and more musical; (2) "The reflection currently looks too ghostly": an older, visibly ill version of the same man; (3) the lead slightly more masculine (brows, jaw, cheekbones), same identity; (4) caption at 7-10 s: "Syphilis can spread through intimate contact."; (5) the sore "too geometrically circular".
 - Medical references named: Tetanus and Hantavirus. "Do not use cheap anatomical icons, simple glowing lines, generic silhouettes, or flat diagrams."
 - What was done: see `film/FILM_PLAN_FULL.md` (40 shots) and the README.
+- Delivered 2026-12-24: `SYPHILIS_FULL_V1_1080P60.mp4` (62.000 s) with the song's 62 s film version. No reaction yet.
+- Found in our own start-to-end review and fixed before delivery: clasped hands hovering at her face, an ear that faded in, gloves back on after the bare palms, old man and reflection overlapping, a one-frame head snap at 32.1 s.

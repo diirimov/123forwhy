@@ -20,3 +20,6 @@ Rebuild: `python3 tools/make_beats.py; python3 tools/narrate.py; python3 tools/m
 Look at stills: `node tools/look.js film.html out.jpg "36.3,56.5" 720 2`. Model sheets: `lab/*.html`.
 
 Accuracy: a fictional patient. A chancre (firm, painless, on the lip) about three weeks after contact; *T. pallidum* drawn as a thin even spiral of 6-14 turns that bores forward by turning, about as long as a red cell is wide. The ill reflection is an omen, not a claim that every untreated person ends that way.
+
+Measured on the delivered file: 3720 frames at 60/1, 62.000 s, no two neighbouring frames identical, no stop, darkest moment a two-frame dip into "Weeks later..." at 10.5 s, -14.0 LUFS, true peak -2.7 dBTP after AAC; the step from the last frame to the first is as small as an ordinary step there. Between 14 and 16 s the level stays within 1.6 dB: the song runs through.
+Motion was judged from strips of stills (every 0.1 s of the whole film) and frame differences, the sound from measurements: nobody has watched it play or listened to it in this session.
