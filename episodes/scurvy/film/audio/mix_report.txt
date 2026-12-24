@@ -1,7 +1,7 @@
-2880000 samples = 60.000 s, -13.65 LUFS, true peak -2.55 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
-from 15.00 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 1.1e-16; before that the approved opening mix, sample for sample
+2880000 samples = 60.000 s, -13.62 LUFS, true peak -2.15 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
+from 15.00 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 2.2e-16; before that the approved opening mix, sample for sample
 narration 0.03-3.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +9.6 dB, weakest tenth +3.6 dB
-effects -21.4 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
+effects -19.4 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
   0.000  -22 dB  the candle
   0.100  -17 dB  his tongue at the tooth
   0.240  -17 dB  his tongue at the tooth
@@ -69,3 +69,36 @@ effects -21.4 dB under the song; the last half second is +0.00 dB against the so
  14.280  -11 dB  he bites on the crust
  14.500  -15 dB  he takes it away
  15.050  -19 dB  the hearth
+ 27.380  -18 dB  the candle comes up
+ 27.400  -23 dB  the candle
+ 28.570  -14 dB  linen on the gum
+ 29.115  -8 dB  the hammer on the peg
+ 29.335  -9 dB  the hammer on the peg
+ 29.559  -9 dB  something gives
+ 30.000  -10 dB  a peg in his palm
+ 30.221  -10 dB  a peg in his palm
+ 30.441  -8 dB  a tooth
+ 30.900  -21 dB  the hearth
+ 30.950  -13 dB  the shirt goes up
+ 32.240  -12 dB  the blanket
+ 32.600  -20 dB  late winter wind
+ 32.647  -8 dB  a step in the slush
+ 32.650  -21 dB  meltwater
+ 32.800  -15 dB  the other foot drags
+ 32.980  -15 dB  the staff
+ 33.088  -9 dB  and slaps down
+ 33.310  -15 dB  the staff
+ 33.529  -10 dB  on its outer edge
+ 33.750  -9 dB  the staff
+ 33.971  -9 dB  a short stiff step
+ 34.630  -15 dB  hands on the knee
+ 34.850  -16 dB  the other hand
+ 35.270  -13 dB  inside the joint
+ 35.735  -14 dB  again
+ 36.550  -17 dB  people stop
+ 37.020  -13 dB  the street swims
+ 37.390  -12 dB  his hand slips off the ice
+ 38.075  -8 dB  his knees
+ 38.200  -11 dB  his hand
+ 38.345  -9 dB  in the snow
+ 38.382  -8 dB  the staff falls
