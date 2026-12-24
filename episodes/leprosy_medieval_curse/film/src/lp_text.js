@@ -4,7 +4,7 @@
 // and leaves of gold loosen and go with the fog. At the opening of the gate it flies past us with the wind.
 // ============================================================================
 'use strict';
-const TT = { G: [], S: null, t: bt(12), sub: 5.709, out: bt(16), end: 7.60 };
+const TT = { G: [], S: null, t: bt(12), sub: 5.709, out: bt(16), end: 7.50 };
 const TTB = [[0, '#fff6cf'], [0.30, '#f6d684'], [0.50, '#dda545'], [0.56, '#a86a24'], [0.64, '#e2b054'], [0.86, '#c48a34'], [1, '#6e3f16']];
 const TTP = [[0, '#f4eee4'], [0.5, '#d8cdc0'], [1, '#9c8d84']];
 // one letter: a dark body, a gold face with hammer marks and a lit rim; the same letter gone pale; and a map that says where the pale comes first
@@ -24,7 +24,7 @@ function ttLetter(ch, px, sy, seed, w0 = 900) { const P = 80, F = `${w0} ${px}px
 function textInit() { const px = 250, sy = 1.78, sp = -2; let x = 0; [...'LEPROSY'].forEach((ch, i) => { const g = ttLetter(ch, px, sy, i + 1); g.x = x; x += g.w + sp; TT.G.push(g); }); TT.tot = x - sp;
     { const c = mkCanvas(1080, 150), b = c.getContext('2d'); b.font = "800 71px 'Cinzel'"; b.textAlign = 'center'; b.textBaseline = 'middle'; b.lineJoin = 'round'; const s = 'THE MEDIEVAL CURSE', L = [...s], sp2 = 3.5; const W_ = L.map(q => b.measureText(q).width + sp2), tw = W_.reduce((a, q) => a + q, 0); let X = 540 - tw / 2; TT.sl = L.map((q, i) => { const o = { q, x: X + W_[i] / 2 }; X += W_[i]; return o; }); TT.sw = tw; const all = f => TT.sl.forEach(o => f(o.q, o.x)); b.lineWidth = 14; b.strokeStyle = 'rgba(8,6,10,0.95)'; all((q, X) => b.strokeText(q, X, 78)); b.fillStyle = lg(b, 0, 46, 0, 106, [[0, '#ffffff'], [0.5, '#f4ead2'], [1, '#cdb88c']]); all((q, X) => b.fillText(q, X, 75)); TT.S = c; } }
 const ttAl = (ctx, a, f) => { ctx.save(); ctx.globalAlpha *= a; f(); ctx.restore(); };
-POSTFN.push((ctx, t) => { const T = TT.t; if (t < T - 0.004 || t >= TT.end) return; const u = t - T, k = 958 / TT.tot, Y0 = 540, inn = clamp((u + 0.10) / 0.10), go = easeIn(span(t, TT.out + 0.02, TT.end), 1.7), s0 = (1 + 0.022 * u + 0.34 * Math.exp(-Math.max(0, u) / 0.030) + damp(t, T + 0.07, -0.022, 6, 0.09)) * (1 + 1.5 * go), al = (u < 0 ? smooth(inn * 1.4) : 1) * (1 - smooth(span(t, 7.36, TT.end))), sag = u < 0 ? 0 : 8 * Math.exp(-u / 0.09), YY = Y0 - 330 * go;
+POSTFN.push((ctx, t) => { const T = TT.t; if (t < T - 0.004 || t >= TT.end) return; const u = t - T, k = 958 / TT.tot, Y0 = 540, inn = clamp((u + 0.10) / 0.10), go = easeIn(span(t, TT.out + 0.02, TT.end), 1.7), s0 = (1 + 0.022 * u + 0.34 * Math.exp(-Math.max(0, u) / 0.030) + damp(t, T + 0.07, -0.022, 6, 0.09)) * (1 + 1.5 * go), al = (u < 0 ? smooth(inn * 1.4) : 1) * (1 - smooth(span(t, 7.30, 7.47))), sag = u < 0 ? 0 : 8 * Math.exp(-u / 0.09), YY = Y0 - 330 * go;
     // a shade behind the letters so that they read on fog and stone alike
     { const a = (u < 0 ? inn : 1) * (1 - go); ctx.save(); ctx.globalAlpha = 0.62 * a; ctx.fillStyle = rg(ctx, 0, 0, 10, 1, [[0, '#000']]); ctx.translate(540, YY + 50); ctx.scale(1, 0.52); ctx.fillStyle = rg(ctx, 0, 0, 60, 700, [[0, 'rgba(8,12,22,0.95)'], [0.35, 'rgba(8,12,22,0.70)'], [0.7, 'rgba(8,12,22,0.24)'], [1, 'rgba(8,12,22,0)']]); ctx.fillRect(-700, -700, 1400, 1400); ctx.restore(); if (u >= 0) glow(ctx, 540, YY, 820, '#ffd890', 0.55 * Math.exp(-u / 0.13) + 0.07); }
     ctx.save(); ctx.globalAlpha = al; const N = [5.709, 6.045, 6.269, 6.493, 6.716], st_ = N.reduce((a, q) => a + smooth(span(t, q, q + 0.16)), 0);

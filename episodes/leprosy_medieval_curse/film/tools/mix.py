@@ -4,12 +4,12 @@ import os, sys, json, hashlib, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import butter, sosfilt, resample_poly, fftconvolve
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
 F = os.path.dirname(os.path.abspath(__file__)) + "/.."; SR = 48000; P = F + "/../music/LEPROSY_V1_THE_CURSED_DANCE.wav"; assert hashlib.md5(open(P, "rb").read()).hexdigest() == "5490557f08ac105288986bf46480b046", "not the approved song"
-full, sr_ = sf.read(P); LEN = float(sys.argv[1]) if len(sys.argv) > 1 else 15.0; N = int(round(LEN * SR)); mus = full[:N]; GAIN = -1.0; B = 60 / 134; bt = lambda n: n * B
+full, sr_ = sf.read(P); LEN = float(sys.argv[1]) if len(sys.argv) > 1 else 15.0; N = int(round(LEN * SR)); mus = full[:N]; GAIN = 0.0; B = 60 / 134; bt = lambda n: n * B
 M = pyln.Meter(SR); db = lambda x: 10 ** (x / 20); t = np.arange(N) / SR; r = np.random.default_rng(1350); nz = lambda n: r.standard_normal(n); e = lambda n, d: np.exp(-np.arange(n) / (d * SR))
 bp = lambda x, lo=None, hi=None, o=2: sosfilt(butter(o, [lo, hi] if lo and hi else (lo or hi), "band" if lo and hi else "high" if lo else "low", fs=SR, output="sos"), x, axis=0)
 lufs = lambda x: M.integrated_loudness(np.pad(x, ((0, max(0, int(.42 * SR) - len(x))), (0, 0))) if x.ndim == 2 else np.pad(x, (0, max(0, int(.42 * SR) - len(x)))))
 # ---- the narrator, close, with a little of the room behind him
-v, _ = sf.read(F + "/audio/narration_dry.wav"); J = json.load(open(F + "/audio/narration.json")); v = np.pad(v, (0, max(0, N - len(v))))[:N]; v *= db(-11.2 - lufs(v[int(.02 * SR):int(4.4 * SR)]))
+v, _ = sf.read(F + "/audio/narration_dry.wav"); J = json.load(open(F + "/audio/narration.json")); v = np.pad(v, (0, max(0, N - len(v))))[:N]; v *= db(-13.0 - lufs(v[int(.02 * SR):int(4.4 * SR)]))
 for _ in range(2): need = np.minimum(1, .60 / (np.abs(v) + 1e-9)); v = v * uniform_filter1d(minimum_filter1d(need, 481), 241)
 k = np.arange(int(.4 * SR)) / SR; ir = np.stack([bp(nz(len(k)) * np.exp(-k / .06), 200, 3400) for _ in (0, 1)], 1); ir /= np.sqrt((ir ** 2).sum(0)); wet = np.stack([fftconvolve(v, ir[:, c])[:N] for c in (0, 1)], 1) * db(-21); nar = v[:, None] + np.roll(wet, 600, 0)
 duck = np.interp(t, [0, J["end"] - .02, J["end"] + .26, 99], [1, 1, 0, 0]); duck = duck * duck * (3 - 2 * duck); g = db(-5.5 * duck)[:, None]

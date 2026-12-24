@@ -1,6 +1,6 @@
-720000 samples = 15.000 s, -12.14 LUFS, true peak -1.90 dBTP, song gain -1.00 dB, deepest safety limiting -0.31 dB on 0.07 % of the time
-from 4.62 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 2.2e-16; before that only the duck
-narration 0.05-4.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +10.1 dB, weakest tenth +3.9 dB
+720000 samples = 15.000 s, -11.46 LUFS, true peak -1.90 dBTP, song gain +0.00 dB, deepest safety limiting -0.62 dB on 0.79 % of the time
+from 4.62 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 3.3e-16; before that only the duck
+narration 0.05-4.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +9.3 dB, weakest tenth +3.1 dB
 effects -14.0 dB under the song; the last half second is +0.01 dB against the song alone (no fade, no closing sound)
   0.000  -17 dB  the water settles
   0.334  -6 dB  a drop
