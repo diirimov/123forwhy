@@ -29,7 +29,9 @@ function syMouth(ctx, t, M) { const lf = M.lift || 0, sw = M.sw ?? 1, up_ = X =>
     // the hole it leaves: dark, a little pink at the rim
     row(LW, 0, OPLOOSE - 6);
         ctx.fillStyle = '#1a0408'; ellipse(ctx, 112, n0 - 22, 40, 62); ctx.fill();
-    syGum(ctx, LW.map((q, i) => [q[0], q[3] + pl(q[0]) * 0.25 - (i === 6 ? -10 : 30) * sw, q[1]]), -1, sw, t, soft, lite);
+    // the loose one still stands in it: leaning, longer than its neighbours, and it rocks when the linen touches it
+    if (M.loose != null) { ctx.save(); ctx.translate(OPLOOSE + 2, n0 + 6); ctx.rotate(0.17 + 0.20 * M.loose); ctx.translate(-OPLOOSE - 2, -n0 - 6); row([[OPLOOSE + 2, 31, e0 - 26, n0 + 4, 0.3]], 0); ctx.restore(); }
+    syGum(ctx, LW.map((q, i) => [q[0], q[3] + pl(q[0]) * 0.25 - (i === 6 ? (M.loose != null ? 14 : -10) : 30) * sw, q[1]]), -1, sw, t, soft, lite);
     // shade of the upper lip inside the mouth
     ctx.fillStyle = lg(ctx, 0, -260 + 160 * (1 - lf), 0, -120 + 140 * (1 - lf), [[0, 'rgba(20,2,6,0.85)'], [0.5, 'rgba(20,2,6,0.35)'], [1, 'rgba(20,2,6,0)']]); ctx.fillRect(-420, -280, 840, 330); ctx.fillStyle = lg(ctx, 250, 0, 400, 0, [[0, 'rgba(16,2,6,0)'], [1, 'rgba(16,2,6,0.85)']]); ctx.fillRect(240, -120, 200, 460); ctx.fillStyle = lg(ctx, -400, 0, -270, 0, [[0, 'rgba(16,2,6,0.8)'], [1, 'rgba(16,2,6,0)']]); ctx.fillRect(-420, -120, 160, 460); ctx.restore();
     // the lips: dry, split, paler than they should be
