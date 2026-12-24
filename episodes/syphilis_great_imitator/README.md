@@ -9,6 +9,7 @@
 | `music/full/SYPHILIS_FILM_SOUNDTRACK_62S.wav` | the approved song in the film's length, no narration |
 | `music/full/SYPHILIS_FULL_SOUNDTRACK_V1.wav` | the 60 s soundtrack of phase 2 (kept) |
 
+- `DESCRIPTION.md`: the texts for posting.
 - `BRIEF_MUSIC.md`, `BRIEF_ANIMATION.md`, `BRIEF_FULL_EPISODE.md`: the briefs, verbatim. `FEEDBACK_LOG.md`: what the user said.
 - `film/README.md`: shots, files, rebuild. `film/FILM_PLAN_FULL.md`: the 40 shots.
 - `music/`: previews, the full song, its score as code.
