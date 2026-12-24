@@ -1,0 +1,14 @@
+# THE REAL VICE CITY: full production brief (user, 2026-12-24, condensed; exact strings verbatim)
+
+"Version C is approved." Develop the approved demo into a complete soundtrack "and immediately proceed with full animated video production". Same ecosystem, engine and quality as GACY, THE PEOPLE WHO SAW TINY HUMANS and The King's Last Ball (60 s), adapted to this story. No intermediate approval.
+
+- Title: **THE REAL VICE CITY**
+- Exact locked hook: **"Before GTA Vice City, Miami had the Cocaine Cowboys."** Expressive, charismatic American English narrator: "confident, conversational and immediately engaging, rather than frightening or documentary-like". It fits before the main drop; music from the first frame; no further narration.
+- Music: preserve the demo's strongest ideas, melody, groove and identity; free to improve arrangement, transitions, rhythmic pauses, melodic development; "significantly more polished, addictive and musically interesting"; "The music must remain the primary star of the episode."
+- Story: the real Augusto "Willy" Falcon and Salvador "Sal" Magluta: Vice City reference, real 1980s Miami, friends and powerboat racers, major cocaine organisation, extravagance against the harm, federal investigation, arrests 1991, acquittal 1996, discovery of jury corruption, convictions and long sentences, visual callback to the opening. Facts accurate. "Do not present these individuals as confirmed inspirations for GTA characters." No instructional depiction of trafficking, evasion or criminal methods.
+- Suggested final caption: **"NO RESPAWNS IN REAL LIFE."**
+- Art: cinematic 1980s Miami, expressive original 2D: pink and orange sunsets, palms, coast, period sports cars, powerboat racing, Art Deco, neon streets, rich interiors, expressive characters, day against night, layered environments. No generic backgrounds, repeated compositions, simple characters. "stylish and cinematic without glorifying organized crime".
+- Animation: synchronised with melody, bass, percussion, accents, pauses; close-ups and extreme close-ups, facial acting, meaningful interactions, match cuts, environmental movement, beat-synchronised gestures; no excessive camera movement, no slideshow; constant quality and density.
+- Technical: 65-70 s, 1080x1920, 60 fps, English captions, audio and video durations must match. Deliver THE_REAL_VICE_CITY.mp4 / .wav / .jpg and reusable sources.
+- **PERMANENT TIKTOK COVER SAFE ZONE**: JPG 1080x1920, exact visible title THE REAL VICE CITY; titles, faces, dates and key elements entirely inside the central 1080x1440 crop (X 0-1080, Y 240-1680), extra inner margins for the Pinned badge and the view count; the outer 240 px top and bottom carry only background; large, readable at thumbnail size; inspect the 3:4 crop before export.
+- "a polished spiritual successor to BONNIE & CLYDE, with substantially improved music, illustration and animation quality".

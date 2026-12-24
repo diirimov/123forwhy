@@ -1,0 +1,6 @@
+"""python3 tools/make_beats.py [CUES.json] : the song's own score -> src/rv_beats.js (times in seconds). 138 BPM; bars 2, 7, 24 and 31 are half bars. Bars are numbered as in music/full/source/song_full.py, from 0."""
+import json, os, sys
+H = os.path.dirname(os.path.abspath(__file__)); p = sys.argv[1] if len(sys.argv) > 1 else H + "/../../music/full/cues/THE_REAL_VICE_CITY_MUSIC_BEATS.json"; c = json.load(open(p)); N = c["notes"]; r = lambda x: round(x, 3)
+L = sorted([r(z["t"]), z["midi"], z["vel"], r(z["dur"])] for z in N["lead"]); uq = lambda k, m=0: sorted({r(z["t"]) for z in N.get(k, []) if z["vel"] >= m})
+js = dict(bpm=138, bars=c["bars"], len=c["bar_lengths_16ths"], drop=c["drop"], last=c["final_hit"], kicks=[r(k) for k in c["kicks"]], snares=uq("snare"), notes=L, gretsch=uq("gretsch"), answers=uq("answer"), whips=uq("whip"), cuffs=uq("cuffs"), doors=uq("door"), hits=uq("hit"), marks=[[q["t"], q["what"], q["strength"]] for q in c["cues"]])
+open(H + "/../src/rv_beats.js", "w").write("// written by tools/make_beats.py from the score of the song: times in seconds. notes = [t, midi, strength, duration]\nconst GB = " + json.dumps(js, separators=(",", ":")) + ";\n"); print(len(L), "melody notes", len(js["kicks"]), "kicks"); [print("%6.3f %s %s" % (q["t"], "*" * q["strength"], q["what"])) for q in c["cues"]]
