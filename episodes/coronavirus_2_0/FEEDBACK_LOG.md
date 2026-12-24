@@ -11,3 +11,6 @@
 - Hard rules from the brief: ordinary Blue Glow narrator, no other narration; satire label visible at once; real information kept apart from the fiction; no invented infection numbers, lockdowns or deliberate-creation claims; the jokes are about internet panic and 2020 nostalgia, not about Chinese people or patients.
 - New in this brief: characters dance through the whole film, each in their own way, with serious faces; the virus has a signature dance.
 - Checked before writing: WHO's notice DON638 (20 Dec 2026) reports three confirmed MERS-CoV cases, **one of whom died** (read through web search results, the WHO site itself cannot be opened from the build machine). The film therefore plays the factual scene straight.
+- Our decisions: "2.0" is spoken "two point oh" (the model would read "two point zero"); captions of 2-5 words, because most stay for one bar (1.6 s); the label SATIRE never leaves the screen except for the doctor's REAL INFO; no maps, flags, laboratories or animals; the virus never touches or infects anybody.
+- The cover follows the permanent safe-zone rule of this brief (key elements inside y 240-1680, free corners for the Pinned badge and the view count).
+- Status: delivered, waiting for the user's verdict.

@@ -3,7 +3,8 @@ Outside the ducked window and the effects the song is sample-identical to its WA
 import os, json, subprocess, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import butter, sosfilt, resample_poly, fftconvolve
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
-H = os.path.dirname(os.path.abspath(__file__)); F = H + "/.."; SR = 48000; mus, _ = sf.read(F + "/../music/full/CORONAVIRUS_2_0_MUSIC.wav"); N = round(3976 / 60 * SR); assert 0 <= len(mus) - N < 200; mus = mus[:N]
+H = os.path.dirname(os.path.abspath(__file__)); F = H + "/.."; SR = 48000; mus, _ = sf.read(F + "/../music/full/CORONAVIRUS_2_0_MUSIC.wav"); N = round(3976 / 60 * SR); assert 0 <= len(mus) - N < 200; _k = np.linspace(0, 1, 480)[:, None]; _e = mus[-480:].copy(); mus = mus[:N].copy(); mus[-480:] = mus[-480:] * (1 - _k) + _e * _k  # the song is 2 ms longer than the last frame: slide its true end under the last 10 ms, so that the loop has no step
+
 M = pyln.Meter(SR); db = lambda x: 10 ** (x / 20); B = 60 / 134; T0 = .6716; T = lambda bar, s: (lambda g: (lambda e_, q: T0 + (e_ + (q * .53 if q <= 1 else .53 + (q - 1) * .47)) * B / 2)(g // 2, g - 2 * (g // 2)))((bar - 1) * 16 + s); t = np.arange(N) / SR; r = np.random.default_rng(1978); nz = lambda n: r.standard_normal(n); e = lambda n, d: np.exp(-np.arange(n) / (d * SR))
 bp = lambda x, lo=None, hi=None, o=2: sosfilt(butter(o, [lo, hi] if lo and hi else (lo or hi), "band" if lo and hi else "high" if lo else "low", fs=SR, output="sos"), x, axis=0)
 lufs = lambda x: M.integrated_loudness(np.pad(x, ((0, max(0, int(.42 * SR) - len(x))), (0, 0))) if x.ndim == 2 else np.pad(x, (0, max(0, int(.42 * SR) - len(x)))))

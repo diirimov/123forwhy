@@ -21,5 +21,11 @@ node tools/audit.js                    # shots tile the film; caption reading sp
 bash tools/render_segments.sh film.html 3976 /tmp/render 8
 bash tools/deliver.sh /tmp/render      # -> ../CORONAVIRUS_2_0.mp4 and .wav
 python3 tools/qc_film.py ../CORONAVIRUS_2_0.mp4
+node tools/handspeed.js                # how far a hand travels in one frame of the dance (now at most 16 cm; it was 60)
 node tools/still.js cover.html cover.png 0   # then: ffmpeg -i cover.png -q:v 1 -pix_fmt yuvj444p ../CORONAVIRUS_2_0.jpg
 ```
+
+## Lessons
+- A dance built from pose keys needs two checks: keys in order of time (a hold that ended after the next key had begun made a hand cross 60 cm in one frame) and an acceleration phase in every ease (`dSnap`, `dHit`). `tools/handspeed.js` finds both in seconds; still frames never show them.
+- Captions that live for one bar (1.6 s at 134 BPM) carry two to five words.
+- Painters worked in parallel, one file prefix each, from `ENGINE_GUIDE.md` and `PAINTERS.md`; every scene came back drawable in any frame order and without name clashes.
