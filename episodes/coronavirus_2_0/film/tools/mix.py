@@ -64,15 +64,15 @@ put(T(12, 6), add(.4, (0, 1, boom(120, .14, .6)), (.14, .6, boom(130, .12, .6)),
 put(T(13, 0) - .02, add(.4, (0, 1, click(90)), (.04, .5, metal(2.2, .2)), (.0, .4, whoosh(.3, 400, 3000, .1))), -9, 0, "the tape goes in"); put(T(13, 8), blip(440, .2), -15, 0, "somebody stands up"); put(T(13, 14), click(200), -14, .1, "leave the meeting")
 for i, (b, s) in enumerate(((14, 0), (14, 3), (14, 6), (14, 8), (14, 10), (14, 12), (14, 14))): put(T(b, s) + (.0, .03, .012, .04, .02, .035, .01)[i], pan_((1, 1.26, .84, 1.5, 1.12, .94, 1.33)[i]), -14, (-.4, .4, .1, -.2, .5, -.5, 0)[i], "pots and pans")
 for i, s in enumerate((0, 3, 6, 8)): put(T(15, s), snip(1 + .04 * i), -9, .1, "snip")
-put(T(16, 3), cloth(.14, 1200, 6000), -11, .2, "a coat pocket"); put(T(16, 8), add(.2, (0, 1, squeak(900, .06, 5)), (.06, .6, pop())), -14, .1, "the elastic")
+put(27.62, cloth(.22, 500, 3200), -13, -.2, "a coat pocket"); put(28.02, cloth(.10, 1800, 7000), -14, 0, "a sweet"); put(28.18, cloth(.14, 900, 5200), -13, 0, "the mask"); put(28.60, add(.2, (0, 1, squeak(900, .06, 5)), (.06, .6, pop())), -13, .1, "the elastic")
 put(T(17, 0) - .02, add(.35, (0, 1, click(80)), (.0, .6, boom(60, .3, .4))), -8, 0, "the tape stops")
 # the store
-for i, (b, a1, a2) in enumerate(((19, 2, 5), (19, 10, 13), (20, 2, 5))): put(T(b, a1), add(.4, (0, 1, knock(1.1)), (.0, .5, wood(1.5))), -9, -.1, "an offer"); put(T(b, a2), add(.4, (0, 1, glass(.9)), (.06, .5, glass(1.2))), -13, .3, "its price")
+for i, (b, a1, a2) in enumerate(((19, 2, 5), (19, 10, 13), (20, 2, 5))): put(T(b, a1), add(.4, (0, 1, knock(1.1)), (.0, .5, wood(1.5))), -9, -.1, "an offer"); put(T(b, a2), add(.4, (0, 1, click(170)), (.02, .8, glass(.9)), (.08, .5, glass(1.2))), -12, .3, "the price gun")
 put(T(20, 8), add(.8, (0, 1, creak(.3, 300, 420, 71)), (.12, .8, glass(.8)), (.2, .6, glass(1.0))), -8, 0, "all of 2020")
 # the doctor
-put(T(25, 0), click(120), -8, .4, "the light switch"); put(T(25, 8), add(.3, (0, 1, cloth(.2, 900, 5200)), (.08, .5, knock(1.2))), -11, 0, "the actual report"); 
-for s in (0, 3, 6, 8): put(T(26, s), wood(1.9), -14, .2, "her pen")
-put(T(27, 0), knock(1.0), -10, -.4, "one picture"); put(T(27, 3), knock(1.08), -10, .4, "another picture"); put(T(27, 8), wood(.9), -11, 0, "not the same"); put(T(28, 0), add(.3, (0, 1, cloth(.12, 600, 4200)), (.02, .8, boom(90, .2, .5))), -9, 0, "the folder is closed")
+put(T(25, 0), creak(.26, 240, 330, 63), -14, -.3, "the door"); put(T(25, 8), click(120), -7, .4, "the light switch"); put(44.74, add(.3, (0, 1, cloth(.2, 900, 5200)), (.08, .5, knock(1.2))), -11, 0, "the report on the desk")
+for s_, p in ((8, -.1), (13, .4)): put(T(26, s_), wood(1.9), -12, p, "her pen on the board")
+put(47.29, knock(1.0), -10, -.4, "one picture"); put(47.58, knock(1.08), -10, .4, "another picture"); put(48.13, wood(.9), -10, 0, "not the same"); put(49.08, add(.3, (0, 1, cloth(.12, 600, 4200)), (.02, .8, boom(90, .2, .5))), -9, 0, "the folder is closed"); put(50.17, cloth(.10, 300, 2000), -13, .1, "her hand stops her shoulder"); put(50.54, add(.5, (0, .5, roll_(.35, 12)), (.02, .7, wood(1.6)), (.10, .5, wood(1.8)), (.17, .4, wood(1.7))), -13, .5, "the blinds go up")
 # the street
 for b in (29, 30, 31): [put(T(b, s), add(.2, (0, 1, boom(82, .2, .5)), (.012, .5, knock(1.5)), (.02, .4, knock(1.7))), -13, 0, "twelve pairs of shoes") for s in (0, 6)]
 for i, s in enumerate((10, 11, 12, 13)): put(T(32, s), blip(988 * (1, 1.122, 1, 1.26)[i], .12), -15, (-.5, .3, -.1, .5)[i], "telephones")

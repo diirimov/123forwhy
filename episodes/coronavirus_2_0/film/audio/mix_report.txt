@@ -1,5 +1,5 @@
 3180800 samples = 66.267 s, -14.00 LUFS, true peak -2.34 dBTP, song gain -1.66 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
-song untouched where nothing is laid over it (52 % of the film): max deviation 0.00e+00
+song untouched where nothing is laid over it (51 % of the film): max deviation 0.00e+00
 narration 0.28-3.22 s, song ducked 7.0 dB there; voice over song 300-4000 Hz: 6.6 dB
     0.300  the spoon against the bowl  -20.0 LU
     0.800  the ceiling gives way  -11.0 LU
@@ -67,31 +67,34 @@ narration 0.28-3.22 s, song ducked 7.0 dB there; voice over song 300-4000 Hz: 6.
    26.089  snip  -9.0 LU
    26.418  snip  -9.0 LU
    26.642  snip  -9.0 LU
-   27.880  a coat pocket  -11.0 LU
-   28.433  the elastic  -14.0 LU
+   27.620  a coat pocket  -13.0 LU
+   28.020  a sweet  -14.0 LU
+   28.180  the mask  -13.0 LU
+   28.600  the elastic  -13.0 LU
    29.308  the tape stops  -8.0 LU
    33.134  an offer  -9.0 LU
-   33.477  its price  -13.0 LU
+   33.477  the price gun  -12.0 LU
    34.030  an offer  -9.0 LU
-   34.372  its price  -13.0 LU
+   34.372  the price gun  -12.0 LU
    34.925  an offer  -9.0 LU
-   35.268  its price  -13.0 LU
+   35.268  the price gun  -12.0 LU
    35.597  all of 2020  -8.0 LU
    36.492  the living room is a dance floor  -11.0 LU
    40.075  his feet  -11.0 LU
    40.746  his feet  -11.0 LU
    41.916  everybody ducks  -14.0 LU
    43.209  a door  -10.0 LU
-   43.657  the light switch  -8.0 LU
-   44.552  the actual report  -11.0 LU
-   45.448  her pen  -14.0 LU
-   45.790  her pen  -14.0 LU
-   46.119  her pen  -14.0 LU
-   46.343  her pen  -14.0 LU
-   47.239  one picture  -10.0 LU
-   47.581  another picture  -10.0 LU
-   48.134  not the same  -11.0 LU
-   49.030  the folder is closed  -9.0 LU
+   43.657  the door  -14.0 LU
+   44.552  the light switch  -7.0 LU
+   44.740  the report on the desk  -11.0 LU
+   46.343  her pen on the board  -12.0 LU
+   46.910  her pen on the board  -12.0 LU
+   47.290  one picture  -10.0 LU
+   47.580  another picture  -10.0 LU
+   48.130  not the same  -10.0 LU
+   49.080  the folder is closed  -9.0 LU
+   50.170  her hand stops her shoulder  -13.0 LU
+   50.540  the blinds go up  -13.0 LU
    50.821  twelve pairs of shoes  -13.0 LU
    51.492  twelve pairs of shoes  -13.0 LU
    52.612  twelve pairs of shoes  -13.0 LU
