@@ -15,3 +15,7 @@
 - Weak spots known at delivery: motion and sound were judged from frames, strips and measurements, never watched or heard; Aldric is seen only from behind in shot 11; the captions are the user's four, without extra subtitles for the narrator's own words.
 - Prepared, not rendered: `STORYBOARD_FULL.md` (15-60 s). Status: waiting for the user's approval of the preview.
 
+## 2026-12-24, phase 3: the opening is approved, the full 60 seconds
+- **The 15 s opening preview is APPROVED** ("The opening looks very good. Maintain and, wherever possible, exceed its visual quality throughout the remaining 45 seconds."). It is locked: picture, sound, narration, cast, colours. No redesign.
+- Brief: `BRIEF_FULL.md` (verbatim), with the user's own timeline and captions for 15-60 s. Deliverable: `SCURVY_FULL_V1_1080P60.mp4`.
+
