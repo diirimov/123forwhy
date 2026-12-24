@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_micro','sy_brain'];</script><script src="lab/_page.js"></script><script>
+// t is film time; shot 34 runs 48.13-49.93. window.BNO overrides the options
+window.ready=(async()=>{await jfFonts();initPost();const a=performance.now();bnInit();window.INITMS=performance.now()-a;console.error('init '+Math.round(window.INITMS));})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#120a10';x.fillRect(0,0,W,H);if(window.UNDER)x.drawImage(window.UNDER,0,0,W,H);const u=t-48.134;bnBrain(x,t,u,Object.assign({in:span(u,0,0.32),dmg:smooth(span(u,0.75,1.45)),out:span(u,1.44,1.80)},window.BNO||{}));finish(x,t,{grade:'micro',vig:.5});};
+</script></body></html>

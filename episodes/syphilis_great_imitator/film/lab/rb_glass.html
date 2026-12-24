@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB = 1; window.MORE = ['sy_beats', 'sy_base', 'sy_head', 'sy_dress', 'sy_cast', 'sy_corr', 'sy_room', 'sy_room2'];</script><script src="lab/_page.js"></script><script>
+window.ready = (async () => { await jfFonts(); initPost(); if (window.vapInit) vapInit(); roInit(); rbInit(); })();
+// 0..3 = the day; 10 + k = one sweep over the change from day 0 to day 1
+window.renderFrame = t => { const ctx = document.getElementById('c').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); _litN = 0; const sw = t >= 10 ? t - 10 : 0, day = t >= 10 ? smooth((sw - 0.42) / 0.16) : t, g = { day, px: -10, py: 6, zoom: 1.06, side: -1, edge: 84 }; rbGlass(ctx, t, g); const cam = { x: 1.8, y: 166.5, z: 300, f: 300 * 25, hy: 690 }, F = { id: 'julian', out: 'home', x: 0, y: 0, z: 0, yaw: 0, pose: PZ({ pel: [0, 92.6, 0] }), noLegs: true, k: 1.02, Lt: LT.room, face: { smile: 0.1 } }; litLayer(ctx, c => syGlass(c, cam, F, t), rbGlassLight(t, day)); rbGlassOver(ctx, t, g); if (sw) rbSweep(ctx, t, sw); finish(ctx, t, { grade: 'room', vig: 0.5 }); };
+</script></body></html>

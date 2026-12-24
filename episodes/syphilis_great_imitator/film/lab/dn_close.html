@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_head','sy_dress','sy_cast','sy_hall','sy_dance','sy_dine'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();haInit();dnInit();})();
+// 0..1 dnSoft era 0 + cloth; 1..2 era 1 with the glass in a trembling hand; 10 + u + 1: the floor
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const a=performance.now();if(t<1){dnSoft(x,23+t*2,{x:(t-.5)*300});dnCloth(x,23+t*2,{glove:clamp(t*2)});}else if(t<2){const v=t-1;dnSoft(x,45+v,{era:1,x:v*160,zoom:1.05});dnGlass(x,540,1000,46,{t:45+v,ring:1,rot:.05*Math.sin(v*40)});}else{const u=t-11;dnFloor(x,46.79+u,u,{});}x.getImageData(0,0,1,1);console.error(t,Math.round(performance.now()-a));finish(x,t,{grade:'ball',vig:.5});};
+</script></body></html>

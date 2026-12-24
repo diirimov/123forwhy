@@ -103,4 +103,3 @@ sh(S8, S9, (ctx, t, u) => { const D = S9 - S8, k = u / D, e = smooth(k), { chin,
     const g = { px: -30 + 50 * e, py: 10 * e, zoom: 1.04 + 0.06 * e + 0.15 * SHK.z9, side: -1, edge: 84 }; roGlass(ctx, t, g); let R; litLayer(ctx, c => { R = syGlass(c, cam, F, t); }, LIGHT.room(t, { x: 240, y: 620, r: 1150, mul: '#b6bcb0' })); SHK.r9 = R; roGlassOver(ctx, t, g); }, { vig: 0.5, grade: 'room' });
 // ============================================================================ 10 · underneath
 sh(S9, 15.0, (ctx, t, u) => { ctx.translate(668, 0); ctx.scale(1.14, 1); ctx.translate(-668, 0); tpUnder(ctx, t, u, { c: [668, 850], z: 1 }); }, { vig: 0.5, grade: 'room' });
-sh(15.0, DUR, (ctx, t, u) => { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); });

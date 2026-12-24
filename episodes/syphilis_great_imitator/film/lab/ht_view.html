@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
 <script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_micro','sy_heart'];</script><script src="lab/_page.js"></script><script>
 // t is film time; shot 36 is 51.49-53.06. #sheet shows the painted sheets alone; #o=dmg:1 fixes an option
-window.ready=(async()=>{await jfFonts();initPost();vapInit();TP.ok=1;const a=performance.now();htInit();window.INITMS=performance.now()-a;console.log('init',INITMS);})();
+window.ready=(async()=>{await jfFonts();initPost();vapInit();TP.ok=1;const a=performance.now();htInit();window.INITMS=performance.now()-a;if(location.hash.includes('init'))console.error('init',INITMS);})();
 window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;const h=location.hash;
  if(h.startsWith('#sheet')){x.fillStyle='#3a1a3c';x.fillRect(0,0,1080,1920);const S=HT.S;for(const k of (h.slice(7)||'back,front').split(','))x.drawImage(HT[k],HT.X,HT.Y,HT.W,HT.H);return;}
- const u=t-51.492,o={in:smooth((u+0.02)/0.42),dmg:smooth((u-0.35)/0.8),out:smooth((u-1.28)/0.28)};for(const q of h.slice(3).split(',')){const[k,v]=q.split(':');if(v!==undefined)o[k]=+v;}
+ const u=t-51.492,o={in:smooth((u+0.05)/0.38),dmg:smooth((u-0.35)/0.8),out:smooth((u-1.28)/0.28)};for(const q of h.slice(3).split(',')){const[k,v]=q.split(':');if(v!==undefined)o[k]=+v;}
  htHeart(x,t,u,o);finish(x,t,{grade:'micro',vig:.5});};
 </script></body></html>

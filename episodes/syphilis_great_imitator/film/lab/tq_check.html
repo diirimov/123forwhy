@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_micro','sy_micro2'];</script><script src="lab/_page.js"></script><script>
+// are the frames pure functions of t? renders a list forwards and backwards and compares
+window.ready=(async()=>{await jfFonts();initPost();vapInit();tpInit();const a=performance.now();tqInit();window.INITMS=Math.round(performance.now()-a);})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;if(t<20)tpUnder(x,t,t-14.2);else if(t<45)tqHidden(x,t,t-36.05,{push:easeInOut(span(t,36.65,37.42),2.2),wake:clamp((t-37.3)/1.35)});else nvNerve(x,t,t-49.93);finish(x,t,{grade:'micro',vig:.5});};
+window.PURE=()=>{const h=t=>{renderFrame(t);const d=document.getElementById('c').getContext('2d').getImageData(0,0,1080,1920).data;let a=0;for(let i=0;i<d.length;i+=7)a=(a*31+d[i])|0;return a;};const T=[14.3,14.9,36.2,37.05,38.2,50.05,50.9,51.4],A=T.map(h),B=[...T].reverse().map(h).reverse();return {init:INITMS,same:T.map((t,i)=>t+':'+(A[i]===B[i])).join(' ')};};
+</script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_micro','sy_micro2'];</script><script src="lab/_page.js"></script><script>
+// film time 49.93 .. 51.49
+window.ready=(async()=>{await jfFonts();initPost();vapInit();tpInit();const a=performance.now();nvInit();console.error('nv init '+Math.round(performance.now()-a));})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;nvNerve(x,t,t-49.93);finish(x,t,{grade:'micro',vig:.5});};
+</script></body></html>
