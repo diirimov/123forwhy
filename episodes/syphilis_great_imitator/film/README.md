@@ -1,27 +1,22 @@
-# Film: the first 15 seconds
+# Film: SYPHILIS, THE GREAT IMITATOR (62 s)
 
-`../SYPHILIS_OPENING_PREVIEW_15S_1080P60.mp4`, 1080x1920, 60 fps, 900 frames. Canvas 2D in headless Chromium; every frame is a function of t. `film.html` loads the files listed in `scripts.js`.
+`../SYPHILIS_FULL_V1_1080P60.mp4`, 1080x1920, 60 fps, 3720 frames. Canvas 2D in headless Chromium; every frame is a function of t. `film.html` loads the files listed in `scripts.js`.
+The 40 shots with times, music and set functions: `FILM_PLAN_FULL.md`. The opening alone: `FILM_PLAN.md`; its approved 15 s file is `../SYPHILIS_OPENING_PREVIEW_15S_1080P60.mp4` (commit 25e05ed holds that state of the code).
 
-| Shot | Time | Music it is cut to | Picture |
-|---|---|---|---|
-| 1 | 0.00-1.23 | pick-up run, bar 1 | Julian and Adele dance, chandelier light runs over their faces, she smiles |
-| 2 | 1.23-2.46 | bar 1 step 9 | pull-back: the ballroom, 16 couples on the same step, orchestra, guests |
-| 3 | 2.46-3.81 | bar 2, riser | he passes a gilt mirror; the man in the glass is ill, he is not; the glass cracks along corkscrews |
-| 4 | 3.81-6.83 | **the drop, 3.806** | tissue with *Treponema pallidum*; SYPHILIS on the drop, THE GREAT at 4.48, IMITATOR at 4.70 |
-| 5 | 6.83-8.28 | bar 4 step 11, waltz turn | a bacterium becomes a ringlet of her hair; glances |
-| 6 | 8.28-9.18 | bar 5 step 8 | arm in arm off the floor through the curtained doors |
-| 7 | 9.18-10.52 | bar 6 | the red corridor; the door closes behind them |
-| 8 | 10.52-12.20 | bar 6 step 12 | "Weeks later...": morning, the antique mirror |
-| 9 | 12.20-14.22 | bar 7 step 11 | in the glass: he sees it, looks closer, touches it, lets it go |
-| 10 | 14.22-15.00 | bar 8 step 13 | into the lip: beneath the skin they are still moving |
+| File in `src/` | What it holds |
+|---|---|
+| `sy_shots.js`, `sy_shots2.js` | the shots 0-15 s and 15-62 s: cameras, acting, light |
+| `sy_head.js` | faces and hair. `julAge(u, {ill, spots, thin, patch, mous, beard, grey, lock})` makes the same man at any age and state; skull, eye places and chin never change |
+| `sy_dance.js` | the dance: steps on beats, weight, shoulders, the lady's turn under his arm, `DFIG` figures so that no two couples do the same |
+| `sy_dress.js`, `sy_cast.js` | evening clothes, guests, the doctor and patient of today |
+| `sy_hands.js` | hands in close-up: glove coming off, the rash on the palms, the comb, the glass |
+| `sy_hall.js`, `sy_corr.js`, `sy_room.js`, `sy_room2.js`, `sy_dine.js`, `sy_clinic.js` | ballroom, corridor, bedroom (and its twenty years, fever bed, washstand), dinner, the party of 1900 and the old mirror, clinic and penicillin |
+| `sy_micro.js`, `sy_micro2.js`, `sy_brain.js`, `sy_heart.js` | tissue and *Treponema*, the hidden infection, nerves, brain, heart and aorta |
+| `sy_text.js`, `sy_base.js`, `sy_beats.js` | title, captions; light and grade; the song's events (from `tools/make_beats.py`) |
 
-Own files of this episode (`src/sy_*.js`): `head` (faces, hair, profile and back of the head, the later illness), `dress` (evening clothes, a skirt that turns with the body), `cast`, `dance` (closed hold, steps on beats, feet stay where they land), `hall`, `micro`, `corr`, `room` (sets), `shots`, `text`, `base` (light, grade), `beats` (from the song's cues by `tools/make_beats.py`).
-The rest of `src/` is the channel's house engine, copied from THE PEOPLE WHO SAW TINY HUMANS; `jf_base.js` and `jf_body.js` carry changes for this episode (134 BPM, evening dress, heads seen from every side).
-The faces are new: Julian (`julian`, `julianIll`), Adele (`adele`), twelve guests (`gm1-6`, `gw1-6`).
+The rest of `src/` is the channel's house engine, copied from THE PEOPLE WHO SAW TINY HUMANS; `jf_base.js`, `jf_body.js`, `gz_face.js`, `gs_hand3.js` carry changes for this episode.
+
+Rebuild: `python3 tools/make_beats.py; python3 tools/narrate.py; python3 tools/mix_full.py; bash tools/render_segments.sh film.html 3720 /tmp/out 31; bash tools/deliver_full.sh /tmp/out; python3 tools/qc_film.py ../SYPHILIS_FULL_V1_1080P60.mp4`. Do not edit `src/` while a render runs (every segment loads it anew).
+Look at stills: `node tools/look.js film.html out.jpg "36.3,56.5" 720 2`. Model sheets: `lab/*.html`.
 
 Accuracy: a fictional patient. A chancre (firm, painless, on the lip) about three weeks after contact; *T. pallidum* drawn as a thin even spiral of 6-14 turns that bores forward by turning, about as long as a red cell is wide. The ill reflection is an omen, not a claim that every untreated person ends that way.
-
-Rebuild: `python3 tools/make_beats.py; python3 tools/narrate.py; python3 tools/mix.py; bash tools/render_segments.sh film.html 900 /tmp/out 24; bash tools/deliver.sh /tmp/out; python3 tools/qc_film.py ../SYPHILIS_OPENING_PREVIEW_15S_1080P60.mp4`. Model sheets: `lab/cast.html`, `lab/faces.html`, `lab/dance.html` (`node tools/look.js lab/cast.html out.jpg "0.5,1.5" 1500 1`).
-
-Measured on the delivered file: 900 frames, no two neighbouring frames identical, no stop longer than 7 frames, no black stretch (a 0.2 s dip into "Weeks later..."), -14.0 LUFS, true peak -3.2 dBTP after AAC. The narrator is 6.7 dB above the ducked music between 300 and 4000 Hz. The music is cut at 15.000 s while it plays: no fade, no ending (the user's rule for previews).
-Motion was judged from strips of stills and frame differences, the sound from measurements: nobody has watched it play or listened to it in this session.

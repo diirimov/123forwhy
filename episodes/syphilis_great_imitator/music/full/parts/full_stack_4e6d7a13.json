@@ -1,0 +1,33 @@
+{
+"scale": 0.2580116093158722,
+"patch": {
+"a_play_mode": "Mono",
+"a_portamento": 8,
+"a_osc_1_shape": 0,
+"a_osc_1_unison_voices": "7 voices",
+"a_osc_1_unison_detune": 16,
+"a_osc_2_type": "Classic",
+"a_osc_2_shape": 0,
+"a_osc_2_octave": -1.0,
+"a_osc_2_unison_voices": "3 voices",
+"a_osc_2_unison_detune": 9,
+"a_osc_2_mute": false,
+"a_osc_2_volume": -2,
+"a_filter_configuration": "Serial 1",
+"a_filter_1_type": "LP Vintage Ladder",
+"a_filter_1_cutoff": 620,
+"a_filter_1_resonance": 20,
+"a_filter_1_feg_mod_amount": 38,
+"a_filter_eg_decay": 110,
+"a_filter_eg_sustain": 16,
+"a_filter_eg_release": 40,
+"a_waveshaper_type": "Medium",
+"a_waveshaper_drive": 6,
+"a_amp_eg_attack": 1,
+"a_amp_eg_decay": 220,
+"a_amp_eg_sustain": 45,
+"a_amp_eg_release": 30,
+"a_velocity_vca_gain": -8
+},
+"init": "Init Saw"
+}

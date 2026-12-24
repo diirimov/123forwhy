@@ -1,0 +1,28 @@
+2976000 samples = 62.000 s, -14.00 LUFS, true peak -2.70 dBTP, song gain -1.90 dB
+narration 0.10-3.40 s, music ducked 5.0 dB there; voice over music 300-4000 Hz: 6.7 dB; music under the voice -21.2 LUFS, voice -12.9 LUFS, music after the drop -14.1 LUFS
+    1.100  a gown passes  -13 LU to the song there
+    2.320  a gown passes  -13 LU to the song there
+    2.800  a gown passes  -14 LU to the song there
+    3.600  the mirror  -9.5 LU to the song there
+    8.120  a gown passes  -13 LU to the song there
+    9.020  a gown passes  -14 LU to the song there
+   10.330  the door closes  -5.5 LU to the song there
+   11.180  his sleeve  -14 LU to the song there
+   12.800  his sleeve  -14 LU to the song there
+   15.760  a day passes  -15 LU to the song there
+   16.650  a day passes  -15 LU to the song there
+   17.550  a day passes  -15 LU to the song there
+   21.600  he goes out  -11 LU to the song there
+   21.950  a glass at the table  -15 LU to the song there
+   22.420  a glass at the table  -16 LU to the song there
+   23.420  the glove  -12 LU to the song there
+   25.720  his hands go down  -14 LU to the song there
+   26.600  the sheets  -14 LU to the song there
+   30.680  the curtains  -8 LU to the song there
+   33.200  a gown passes  -14 LU to the song there
+   34.550  a gown passes  -14 LU to the song there
+   43.950  a toast  -13 LU to the song there
+   46.791  the wine glass breaks  -5.5 LU to the song there
+   47.300  his hand finds the sideboard  -10 LU to the song there
+   56.400  his fingertips on the old glass  -14 LU to the song there
+   60.050  the vial on the tray  -15 LU to the song there

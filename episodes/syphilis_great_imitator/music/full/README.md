@@ -26,3 +26,11 @@ The numbers come from `source/qa.py`, `source/grit_check.py` and `source/render_
 `NOTATION.txt` every note on the 16th grid; `cues/` beats, notes and events as JSON; `samples/` the recordings the score plays (public domain or CC0/CC-BY, sources in `../previews/README.md`); `samples_extra/`, `parts/` two rendered synth layers (Surge XT) so that a rebuild does not need the plug-in; `source/` the frozen engine: `song_v1.py` (approved preview), `song_full.py` (bars 9-34), `render_full.py`.
 
 Rebuild: `cd source && python3 render_full.py [--stems]` (about 75 s).
+
+## The 62 s film version
+`SYPHILIS_FILM_SOUNDTRACK_62S.wav` (62.000 s, `source/song_62.py` + `source/render_62.py`, cues in `cues/SYPHILIS_FILM_SOUNDTRACK_62S_BEATS.json`) is the same song for the 62 s picture. Two differences:
+- the preview's closing hit at 14.55 s is gone, so the groove runs through second 15 without an ending;
+- one more bar of the G major close (bar 34, 59.33-61.12 s); the last hit is at 61.12 s and rings to 62.0 s, where the first bar follows.
+
+Measured: -12.35 LUFS, limiter 0 dB, grit median -22.9 dB / worst -20.8 dB. The first 14.53 s are identical to the approved preview (residual -141 dBFS). At 18-30 s and 43-52 s the synth pad was rendered again with other oscillator phases (difference -14 to -27 dB under the song, same notes and sound). The 60 s master above is unchanged.
+Rebuild: `cd source && python3 render_62.py [--stems]` (about 65 s).
