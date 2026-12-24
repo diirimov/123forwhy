@@ -1,0 +1,15 @@
+JACK_THE_RIPPER_V1_DEVILS_VIOLIN.wav
+  720000 samples = 15.000 s, 48000 Hz, PCM_24, 2 channels
+  loudness -12.50 LUFS, true peak -2.37 dBTP, peak after AAC 96/128/192k: 0.3 / -1.5 / -1.9 dBTP
+  first sound above -20 dBFS at 0 ms, first second -13.0 LUFS, longest passage 20 dB under the median: 0 ms
+  mono fold-down: -0.3 LU
+JACK_THE_RIPPER_V2_MIDNIGHT_IN_WHITECHAPEL.wav
+  720000 samples = 15.000 s, 48000 Hz, PCM_24, 2 channels
+  loudness -12.50 LUFS, true peak -2.42 dBTP, peak after AAC 96/128/192k: -0.2 / -0.5 / -1.3 dBTP
+  first sound above -20 dBFS at 0 ms, first second -12.5 LUFS, longest passage 20 dB under the median: 0 ms
+  mono fold-down: -0.2 LU
+JACK_THE_RIPPER_V3_THE_RIPPERS_DANCE.wav
+  720000 samples = 15.000 s, 48000 Hz, PCM_24, 2 channels
+  loudness -12.50 LUFS, true peak -2.06 dBTP, peak after AAC 96/128/192k: 0.2 / -0.9 / -0.5 dBTP
+  first sound above -20 dBFS at 0 ms, first second -13.0 LUFS, longest passage 20 dB under the median: 0 ms
+  mono fold-down: -0.2 LU

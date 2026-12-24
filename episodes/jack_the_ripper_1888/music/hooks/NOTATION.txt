@@ -1,0 +1,241 @@
+======================================================================================================================================================
+JACK_THE_RIPPER_V1_DEVILS_VIOLIN   134 BPM, position of the 2nd 16th in its 8th: 0.53
+
+V1 - THE DEVIL'S VIOLIN. 134 BPM, G minor (the key of Tartini's Devil's Trill). Eight bars and a last hit.
+THE TUNE  one bar long and always the same step: a note struck twice, a drop of a TRITONE (the devil's interval), a slide off it, and a leap home.
+          G G C# D Bb D G Bb | F# F# C D A D F# A | G G Db Eb Bb Eb G Bb | A A Eb F# C D ...  In every chord that tritone is native, so it bites and never sounds wrong.
+THE FLOOR gallops: the bass answers every kick with two quick notes (da-DUM da-DUM: a cab at full speed) and climbs G A Bb C under the tune, as if it were gaining on you.
+THE CLOCK ticks eighths, the real speed of a pocket watch, and is the only thing left when everybody stops.
+
+each cell is a 16th; '-' = the note goes on; bar | beat 1 | beat 2 | beat 3 | beat 4
+
+bar 1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | G1   -    G1   G1   | .    .    G1   G1   | .    .    G1   G1   | .    .    G1   Ab1 
+  lead    | G5   -    G5   C#5  | -    D5   -    Bb4  | -    D5   -    -    | G5   -    Bb5  -   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | .    .    .    .   
+bar 2
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | A1   -    A1   A1   | .    .    A1   A1   | .    .    A1   A1   | .    .    A1   A1  
+  lead    | F#5  -    F#5  C5   | -    D5   -    A4   | -    D5   -    -    | F#5  -    A5   -   
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+bar 3
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | Bb1  -    Bb1  Bb1  | .    .    Bb1  Bb1  | .    .    Bb1  Bb1  | .    .    Bb1  B1  
+  lead    | G5   -    G5   C#5  | -    Eb5  -    Bb4  | -    Eb5  -    -    | G5   -    Bb5  .   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+bar 4
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | .    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | .    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   tk   tk   tk  
+  bass    | C2   -    C2   C2   | .    .    C2   C2   | .    .    C2   C2   | .    .    .    .   
+  lead    | A5   -    A5   Eb5  | -    F#5  -    C5   | -    D5   -    .    | .    .    .    .   
+  run     | .    .    .    .    | .    .    .    .    | .    .    .    .    | D4+F#4 A4+C5 Eb5+F#5 A5+C6
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    .    .   
+  brass   | D4   -    .    Eb4  | -    .    .    .    | .    .    .    .    | .    .    .    .   
+bar 5
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | G1   -    G1   G2   | .    .    G1   G1   | .    .    G1   G2   | .    .    G1   Ab1 
+  lead    | G5   -    G5   C#5  | -    D5   -    Bb4  | -    D5   -    -    | G5   -    -    -   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | D6   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | G4   -    Bb4  .   
+bar 6
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | A1   -    A1   A2   | .    .    A1   A1   | .    .    A1   A2   | .    .    A1   A1  
+  lead    | F#5  -    F#5  C5   | -    D5   -    A4   | -    D5   -    -    | F#5  -    A5   -   
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    A4   .   
+  top     | C6   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | F#4  -    .    .    | .    .    .    .    | .    .    .    .    | F#4  -    A4   .   
+bar 7
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | Bb1  -    Bb1  Bb2  | .    .    Bb1  Bb1  | .    .    Bb1  Bb2  | .    .    Bb1  B1  
+  lead    | G5   -    G5   C#5  | -    Eb5  -    Bb4  | -    Eb5  -    -    | G5   -    Bb5  .   
+  chops   | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .    | .    .    Bb4  .   
+  top     | Bb5  -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | G4   -    .    .    | .    .    .    .    | .    .    .    .    | G4   -    Bb4  .   
+bar 8
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    x    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  clock   | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .    | tk   .    tk   .   
+  bass    | C2   -    C2   C3   | .    .    C2   C2   | .    .    C2   C#2  | D2   D2   D2   F#1 
+  lead    | A5   -    A5   Eb5  | -    F#5  -    C5   | -    D5   -    D5   | F#5  A5   C6   F#6 
+  chops   | .    .    A4   .    | .    .    A4   .    | .    .    A4   .    | .    .    .    .   
+  top     | A5   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+  brass   | D4   -    .    Eb4  | -    .    .    .    | .    .    .    .    | D4   .    D4   D4  
+bar 9
+  kick    | x    .    .    .    | .    .    .    .    | .    .    .    .    | .    .    .    .   
+  bass    | G1   -    -    -    | -    .    .    .    | .    .    .    .    | .    .    .    .   
+  lead    | G6   -    -    -    | -    .    .    .    | .    .    .    .    | .    .    .    .   
+  brass   | Bb4  -    -    -    | -    .    .    .    | .    .    .    .    | .    .    .    .   
+======================================================================================================================================================
+JACK_THE_RIPPER_V2_MIDNIGHT_IN_WHITECHAPEL   128 BPM, position of the 2nd 16th in its 8th: 0.6
+
+V2 - MIDNIGHT IN WHITECHAPEL. 128 BPM, A minor, four-on-the-floor with London swing (the 16ths lean, as in UK garage). Exactly eight bars: it loops without a seam.
+THE TUNE  one five-note figure, sung by real women and cut up like a sampler would, E C E F E, that comes back every bar a SEMITONE LOWER while the bass does not move: fog coming down on a street that stays where it is.
+          E C E F E | D# B D# E D# | D Bb D Eb D | C# A C# D C#    Am | B7/A | Bb/A | A7 ... and the last C# is the way back up to the first bar.
+THE ANSWER a harpsichord: three plucks after every figure. In the second half one long voice sinks through all four bars above it (recorded singers, no voice model).
+THE HANDS  a cab horse walks on the cobbles (wood blocks, clip and clop) inside the congas; the bell strikes far away.
+
+each cell is a 16th; '-' = the note goes on; bar | beat 1 | beat 2 | beat 3 | beat 4
+
+bar 1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  hoof    | .    .    hf   .    | .    hf   .    .    | hf   .    .    hf   | .    .    hf   .   
+  bass    | A1   -    .    A1   | .    .    A1   -    | A1   -    A1   -    | .    G1   C2   -   
+  lead    | E5   -    -    C5   | -    -    E5   F5   | -    -    E5   -    | -    .    .    .   
+  harpsi  | .    .    .    .    | .    .    .    .    | .    .    .    A4   | .    C5   A5   -   
+bar 2
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  hoof    | .    .    hf   .    | .    hf   .    hf   | .    .    hf   .    | hf   .    hf   .   
+  bass    | A1   -    .    A1   | .    .    A1   -    | A1   -    A1   -    | .    F#1  B1   -   
+  lead    | Eb5  -    -    B4   | -    -    Eb5  E5   | -    -    Eb5  -    | -    .    .    .   
+  harpsi  | .    .    .    .    | .    .    .    .    | .    .    .    B4   | .    Eb5  A5   -   
+bar 3
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  hoof    | .    .    hf   .    | .    hf   .    .    | hf   .    .    hf   | .    .    hf   .   
+  bass    | A1   -    .    A1   | .    .    A1   -    | A1   -    A1   -    | .    G1   Bb1  -   
+  lead    | D5   -    -    Bb4  | -    -    D5   Eb5  | -    -    D5   -    | -    .    .    .   
+  harpsi  | .    .    .    .    | .    .    .    .    | .    .    .    Bb4  | .    D5   Bb5  -   
+bar 4
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  hoof    | .    .    hf   .    | .    hf   .    hf   | .    .    hf   .    | .    .    .    .   
+  bass    | A1   -    .    A1   | .    .    A1   -    | A1   -    A1   -    | E2   -    -    -   
+  lead    | C#5  -    -    A4   | -    -    C#5  D5   | -    -    C#5  -    | -    .    .    .   
+  harpsi  | .    .    .    .    | .    .    .    .    | .    .    .    .    | C#5  E5   G5   -   
+bar 5
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  hoof    | .    .    hf   .    | .    hf   .    .    | hf   .    .    hf   | .    .    hf   .   
+  bass    | A1   -    A1   A1   | .    .    A1   A2   | -    .    A1   -    | .    G1   C2   -   
+  lead    | E5   -    -    C5   | -    -    E5   F5   | -    -    E5   -    | -    .    .    .   
+  harpsi  | .    .    .    .    | .    .    .    .    | .    .    .    A4   | .    C5   A5   -   
+  long    | A5   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+bar 6
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  hoof    | .    .    hf   .    | .    hf   .    hf   | .    .    hf   .    | hf   .    hf   .   
+  bass    | A1   -    A1   A1   | .    .    A1   A2   | -    .    A1   -    | .    F#1  B1   -   
+  lead    | Eb5  -    -    B4   | -    -    Eb5  E5   | -    -    Eb5  -    | -    .    .    .   
+  harpsi  | .    .    .    .    | .    .    .    .    | .    .    .    B4   | .    Eb5  A5   -   
+  long    | F#5  -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+bar 7
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  hoof    | .    .    hf   .    | .    hf   .    .    | hf   .    .    hf   | .    .    hf   .   
+  bass    | A1   -    A1   A1   | .    .    A1   A2   | -    .    A1   -    | .    G1   Bb1  -   
+  lead    | D5   -    -    Bb4  | -    -    D5   Eb5  | -    -    D5   -    | -    .    .    .   
+  harpsi  | .    .    .    .    | .    .    .    .    | .    .    .    Bb4  | .    D5   Bb5  -   
+  long    | F5   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    -    -   
+bar 8
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  hoof    | .    .    hf   .    | .    hf   .    hf   | .    .    hf   .    | hf   .    .    .   
+  bass    | A1   -    A1   A1   | .    .    A1   A2   | -    .    A1   -    | A1   A1   G1   -   
+  lead    | C#5  -    -    A4   | -    -    C#5  D5   | -    -    C#5  -    | E5   G5   Bb5  -   
+  harpsi  | .    .    .    .    | .    .    .    .    | .    .    .    .    | E5   G5   Bb5  -   
+  long    | E5   -    -    -    | -    -    -    -    | -    -    -    -    | -    -    .    .   
+======================================================================================================================================================
+JACK_THE_RIPPER_V3_THE_RIPPERS_DANCE   138 BPM, position of the 2nd 16th in its 8th: 0.5
+
+V3 - THE RIPPER'S DANCE. 138 BPM, F minor, straight. Eight bars and a last waltz bar.
+THE IDEA  a Victorian waltz with its last beat cut off. Oom-pah-pah, oom-pah-pah, oom-pah - and the blade. 3 + 3 + 2 eighths = one bar of four-on-the-floor, so the ballroom
+          limps and the club does not. Only the very last bar gives the missing beat back.
+THE TUNE  a playground skip that stumbles upstairs by semitones:  C C Ab | B-B C Db | C -    G G E | F#-F# G Ab | (cut)    Eb Eb C | D-D Eb E | Eb -    Db Db Bb | G-G Bb Db | C -
+THE CLUB  a driven kick, a street drummer's snare on the waltz (0, 6, 12) and a snarling bass that plays the OOMs. The blade falls already in bar 2, so the drop comes at 3.5 s;
+          from there the strings run at double speed, and in bar 4 the bass and the trombones talk back.
+
+each cell is a 16th; '-' = the note goes on; bar | beat 1 | beat 2 | beat 3 | beat 4
+
+bar 1
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  march   | D2   .    D2   D2   | .    .    D2   .    | D2   D2   .    .    | D2   .    D2   D2  
+  bass    | F1   -    -    F1   | .    F1   F1   -    | -    F1   -    F1   | F1   -    C#2  -   
+  lead    | C6   -    C6   -    | Ab5  -    B5   B5   | C6   -    C#6  -    | C6   -    -    -   
+  pah     | .    .    F4   .    | F4   .    .    .    | F4   .    F4   .    | .    .    F4   .   
+  brass   | F4   -    .    .    | .    .    F4   .    | .    .    .    .    | .    .    .    .   
+bar 2
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | .    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | .    .    .    .   
+  march   | D2   .    D2   D2   | .    .    D2   .    | D2   D2   .    .    | .    .    .    .   
+  bass    | C2   -    -    C2   | .    C2   C2   -    | G1   -    C2   -    | .    .    .    .   
+  lead    | G5   -    G5   -    | E5   -    F#5  F#5  | G5   -    Ab5  -    | .    .    .    .   
+  pah     | .    .    E4   .    | E4   .    .    .    | E4   .    E4   .    | .    .    .    .   
+  brass   | E4   -    .    .    | .    .    Eb4  .    | E4   -    E4   -    | .    .    .    .   
+bar 3
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  march   | D2   .    D2   .    | .    .    D2   D2   | .    .    D2   .    | D2   .    D2   D2  
+  bass    | F1   -    -    F1   | .    F1   F1   -    | -    F1   -    F1   | F1   -    C#2  -   
+  lead    | C6   -    C6   -    | Ab5  -    B5   B5   | C6   -    C#6  -    | C6   -    -    -   
+  fast    | C6   C5   C6   C5   | Ab5  Ab4  B5   B4   | C6   C5   C#6  C#5  | C6   B4   C6   G4  
+  pah     | .    .    F4   .    | F4   .    .    .    | F4   .    F4   .    | .    .    F4   .   
+  brass   | F4   -    .    .    | .    .    F4   .    | .    .    .    .    | F4   -    -    .   
+bar 4
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  march   | D2   .    D2   .    | .    .    D2   D2   | .    .    D2   .    | D2   .    D2   D2  
+  bass    | C2   -    -    .    | C2   .    C2   C2   | .    C#2  C2   -    | Bb1  Bb1  G1   -   
+  talk    | .    .    .    .    | .    .    C3   C3   | .    C#3  C3   -    | .    .    .    .   
+  lead    | G5   -    G5   -    | E5   -    .    .    | .    .    .    .    | G5   Bb5  C6   D6  
+  fast    | G5   G4   G5   G4   | E5   E4   .    .    | .    .    .    .    | G5   Bb5  C6   D6  
+  pah     | .    .    E4   .    | E4   .    .    .    | .    .    .    .    | .    .    E4   .   
+  brass   | E4   -    .    .    | .    .    .    .    | .    .    .    .    | E4   .    E4   .   
+bar 5
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  march   | D2   .    D2   .    | .    .    D2   D2   | .    .    D2   .    | D2   .    D2   D2  
+  bass    | Ab1  -    -    Ab1  | .    Ab1  Ab1  -    | -    Ab1  -    Ab1  | Ab1  -    A1   -   
+  lead    | Eb6  -    Eb6  -    | C6   -    D6   D6   | Eb6  -    E6   -    | Eb6  -    -    -   
+  fast    | Eb6  Eb5  Eb6  Eb5  | C6   C5   D6   D5   | Eb6  Eb5  E6   E5   | Eb6  D5   Eb6  Bb4 
+  pah     | .    .    Eb4  .    | Eb4  .    .    .    | Eb4  .    Eb4  .    | .    .    Eb4  .   
+  brass   | Eb4  -    .    .    | .    .    F4   .    | .    .    .    .    | Eb4  -    .    .   
+bar 6
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  march   | D2   .    D2   .    | .    .    D2   D2   | .    .    D2   .    | D2   .    D2   D2  
+  bass    | Bb1  -    -    Bb1  | .    Bb1  Bb1  -    | -    Bb1  -    Bb1  | C2   -    G1   -   
+  lead    | C#6  -    C#6  -    | Bb5  -    G5   G5   | Bb5  -    C#6  -    | C6   -    -    -   
+  fast    | C#6  C#5  C#6  C#5  | Bb5  Bb4  G5   G4   | Bb5  Bb4  C#6  C#5  | C6   C5   G5   C5  
+  pah     | .    .    G4   .    | G4   .    .    .    | G4   .    G4   .    | .    .    E4   .   
+  brass   | E4   -    .    .    | .    .    C#4  .    | .    .    .    .    | E4   -    E4   -   
+bar 7
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  march   | D2   .    D2   .    | .    .    D2   D2   | .    .    D2   .    | D2   .    D2   D2  
+  bass    | F1   -    -    F1   | .    F1   F1   -    | -    F1   -    F1   | F1   -    C#2  -   
+  lead    | C6   -    C6   -    | Ab5  -    B5   B5   | C6   -    C#6  -    | C6   -    F6   -   
+  fast    | C6   C5   C6   C5   | Ab5  Ab4  B5   B4   | C6   C5   C#6  C#5  | C6   C5   F6   F5  
+  pah     | .    .    F4   .    | F4   .    .    .    | F4   .    F4   .    | .    .    F4   .   
+  brass   | F4   -    .    .    | .    .    F4   .    | .    .    .    .    | F4   -    F4   -   
+bar 8
+  kick    | x    .    .    .    | x    .    .    .    | x    .    .    .    | x    .    .    .   
+  snare   | .    .    .    .    | x    .    .    .    | .    .    .    .    | x    .    .    .   
+  march   | D2   .    D2   .    | .    .    D2   D2   | .    .    D2   .    | .    .    .    .   
+  bass    | C2   -    -    C2   | .    C2   C2   -    | -    C2   -    C2   | C2   C2   E1   .   
+  lead    | E6   -    E6   -    | C6   -    C#6  C#6  | C6   -    Bb5  -    | C6   E6   G6   .   
+  fast    | E6   E5   E6   E5   | C6   C5   C#6  C#5  | C6   C5   Bb5  Bb4  | .    .    .    .   
+  pah     | .    .    E4   .    | E4   .    .    .    | E4   .    E4   .    | .    .    .    .   
+  brass   | E4   -    .    .    | .    .    C#4  .    | .    .    .    .    | E4   E4   E4   .   
+bar 9
+  bass    | F1   -    .    .    | F1   -    -    -    | -    .    .    .    | .    .    .    .   
+  lead    | F6   -    C6   -    | F6   -    -    -    | -    .    .    .    | .    .    .    .   
+  brass   | F4   -    Ab4  .    | C5   -    -    -    | -    .    .    .    | .    .    .    .   
