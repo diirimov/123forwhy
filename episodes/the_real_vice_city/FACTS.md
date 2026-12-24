@@ -14,3 +14,5 @@
 | 2003: Falcon pleads guilty, 20 years | One count of money laundering conspiracy, 20 years. Released in June 2017, deported to the Dominican Republic in November 2018 (NBC Miami, CBS). |
 
 Sources: boats.com "Willie Falcon and Sal Magluta"; Miami New Times series "Willy & Sal"; dea.gov 2018-02-02; justice.gov/osg "Magluta v. United States"; law.justia.com 418 F.3d 1166; nbcmiami.com 2018; deseret.com 2003; upi.com 2003-01-22; miaminewtimes.com "1981: Miami's Deadliest Summer".
+
+**Final captions.** To give every caption time to be read, the texts were shortened during the edit: "But Miami paid the price", "1981: 621 killings" (all homicides of Dade County, not only drug ones, and not attributed to these two men), "The morgue ran out of room", "The foreman: over $400,000" (the lowest of the published figures). `film/src/rv_text.js` has the texts as shown.

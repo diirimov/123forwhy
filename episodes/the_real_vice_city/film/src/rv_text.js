@@ -25,7 +25,7 @@ POSTFN.push((ctx, t) => { const a = st(5, 2), b = st(6, 0) - 0.12; if (t < a - 0
 // ---------------------------------------------------------------- the two blows
 [[36, 'mag', 'n205'], [37, 'fal', 'n20']].forEach(([b, n, q]) => POSTFN.push((ctx, t) => { const a = st(b, 0), e = st(b + 1, 0) - 0.12; if (t < a - 0.02 || t > e + 0.12) return; const N = mel(b), o = 1 - smooth(span(t, e, e + 0.10)), hit = z => easeOut(clamp((t - z + 0.01) / 0.09), 3), D = GB.doors[b - 36], j = t > D ? 10 * Math.exp(-(t - D) / 0.09) * Math.cos((t - D) * 62) : 0; ctx.translate(0, j); txWord(ctx, TX[n], 424, { a: o, max: 560, inn: () => hit(N[0]) }); txWord(ctx, TX[q], 756, { a: o, max: 860, inn: () => hit(N[1]) }); txWord(ctx, TX.years, 926, { a: o, max: 620, inn: () => hit(N[2]) }); if (b === 36) { const k = o * smooth(span(t, N[2] + 0.12, N[2] + 0.24)); ctx.globalAlpha = k; ctx.font = '700 44px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText('later cut to 195', 540, 990); ctx.fillStyle = '#d4dde4'; ctx.fillText('later cut to 195', 540, 990); } }));
 // ---------------------------------------------------------------- the one spoken line (tools/narrator.py)
-const PK = '#ff6fb0', CY = '#5fe4f0', GD = '#ffd06a', RD = '#ff6a58', BL = '#9cc8ff', CP = (b0, s0, b1, s1, l, h, c = GD, o = {}) => cap(st(b0, s0) + 0.08, st(b1, s1) - 0.12, l, h, Object.assign({ hlCol: c }, o));
+const PK = '#ff6fb0', CY = '#5fe4f0', GD = '#ffd06a', RD = '#ff6a58', BL = '#9cc8ff', CP = (b0, s0, b1, s1, l, h, c = GD, o = {}) => cap(st(b0, s0) + 0.06, st(b1, s1) - 0.07, l, h, Object.assign({ hlCol: c }, o));
 cap(0.16, 2.12, ['Before', 'GTA Vice City,'], ['GTA', 'Vice', 'City'], { hlCol: PK, size: 82, wordTimes: [[0.20], [0.46, 1.08, 1.36]] });
 cap(2.26, 4.30, ['Miami had the', 'Cocaine Cowboys.'], ['Cocaine', 'Cowboys'], { hlCol: GD, size: 82, wordTimes: [[2.30, 2.76, 2.93], [3.08, 3.40]] });
 // ---------------------------------------------------------------- captions
@@ -36,24 +36,24 @@ CP(8, 0, 9, 14, ['They raced', 'offshore powerboats.'], ['raced'], CY);
 CP(10, 0, 11, 0, ['And they were', 'champions.'], ['champions'], GD);
 CP(11, 0, 12, 0, ['That was', 'the daytime.'], ['daytime'], GD);
 CP(12, 0, 13, 0, ['At night', 'it was cocaine.'], ['cocaine'], PK);
-CP(13, 0, 14, 0, ['75 tons of it,', 'prosecutors said.'], ['75', 'tons'], BL);
-CP(14, 0, 15, 0, ['About', 'two billion dollars.'], ['two', 'billion'], GD);
+CP(13, 0, 14, 0, ['75 tons,', 'prosecutors said.'], ['75', 'tons'], BL);
+CP(14, 0, 15, 0, ['Worth about', '$2 billion.'], ['$2', 'billion'], GD);
 CP(15, 0, 16, 0, ['The party', 'looked endless.'], ['endless'], PK);
-CP(16, 0, 17, 0, ['But the cocaine trade', 'had a price.'], ['price'], RD);
-CP(17, 0, 18, 0, ['1981: 621 killings', 'in one county.'], ['621'], GD);
-CP(18, 0, 19, 0, ['The morgue had to rent', 'a refrigerated truck.'], ['refrigerated'], BL);
-CP(19, 0, 20, 0, ['Behind the party,', 'an empty chair.'], ['empty'], GD);
+CP(16, 0, 17, 0, ['But Miami', 'paid the price.'], ['price'], RD);
+CP(17, 0, 18, 0, ['1981:', '621 killings.'], ['621', 'killings'], GD);
+CP(18, 0, 19, 0, ['The morgue', 'ran out of room.'], ['room'], BL);
+CP(19, 0, 20, 0, ['Empty chairs', 'at home.'], ['Empty'], GD);
 CP(20, 0, 22, 0, ['Federal agents', 'followed the money.'], ['money'], GD);
 CP(22, 0, 23, 0, ['For years.'], ['years'], BL, { size: 80 });
 CP(23, 0, 24, 0, ['October 1991.'], ['October', '1991'], BL, { size: 80 });
-CP(25, 0, 26, 0, ['The trial took', 'about four months.'], ['four', 'months'], GD);
+CP(25, 0, 26, 0, ['The trial lasted', 'four months.'], ['four', 'months'], GD);
 CP(26, 0, 27, 0, ['They hired', 'the best.'], ['best'], GD);
 CP(27, 0, 28, 0, ['Twelve jurors', 'would decide.'], ['Twelve'], GD);
 CP(28, 0, 28, 14, ['February 1996.'], ['February', '1996'], BL, { size: 80 });
 CP(29, 0, 30, 13, ['NOT GUILTY.'], ['NOT', 'GUILTY'], GD, { size: 104 });
-CP(32, 0, 33, 0, ['Three jurors', 'had been bribed.'], ['Three', 'bribed'], RD);
-CP(33, 0, 34, 0, ['The foreman took nearly', 'half a million dollars.'], ['half', 'million'], GD, { size: 68 });
-CP(34, 0, 35, 0, ['2002: Magluta', 'is found guilty.'], ['guilty'], RD);
+CP(32, 0, 33, 0, ['Three jurors', 'were bribed.'], ['Three', 'bribed'], RD);
+CP(33, 0, 34, 0, ['The foreman:', 'over $400,000.'], ['$400000'], GD);
+CP(34, 0, 35, 0, ['2002: Magluta', 'found guilty.'], ['guilty'], RD);
 CP(35, 0, 36, 0, ['2003: Falcon', 'pleads guilty.'], ['guilty'], RD);
 CP(38, 0, 39, 0, ['In a game,', 'you start again.'], ['again'], CY);
 cap(st(39, 0) + 0.10, 67.92, ['NO RESPAWNS', 'IN REAL LIFE.'], ['REAL', 'LIFE'], { hlCol: RD, size: 92 });
