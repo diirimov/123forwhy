@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1300"></canvas><script>window.LAB=1;window.MORE=['fa_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#4a567a';x.fillRect(0,0,1920,1300);
+const Y=t<1?[2.75,3.6,2.2,0.5]:[-0.6,-1.2,1.3,3.9];
+Y.forEach((yaw,i)=>{x.save();x.translate(-60+(i%2)*960,-420+Math.floor(i/2)*620);const cam={x:0,y:230,z:900,f:1500,hy:560},pr=camPr(cam);faCar(x,pr,{x:0,z:0,yaw,brake:i%2,head:1,red:i%2,roll:0.4});x.restore();});};
+</script></body></html>

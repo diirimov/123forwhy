@@ -33,12 +33,12 @@ TOWN: thin November sun on 1950s colour film, dusty reds and creams. KITCHEN: th
 | 15 | 18 | 30.909 | 32.727 | ta | THE HARDWARE STORE. Bernice Worden, alive, kind, behind her counter, writes a receipt. He stands on the other side, seen from behind, cap | "November 16, 1957." |
 | 16 | 19 | 32.727 | 34.545 | ta | THE SAME SHOP, EMPTY. The bulb swings, the bell over the door still trembles, a pale square in the dust where the cash register stood; on the three hits the camera is nearer, nearer, on the receipt book | "Bernice Worden / was gone." |
 | 17 | 20 | 34.545 | 36.364 | ta | THE RECEIPT. Her son, a deputy, reads the last thing she wrote. We see it in his hand, then in his face | "Her last receipt / led to him." |
-| 18 | 21 | 36.364 | 38.182 | fa | POLICE AT THE FARM. Night, two cars, headlamps rake over snow, broken machines and the dark house; two men with flashlights go towards the shed | "That night, police / searched his farm." |
+| 18 | 21 | 36.364 | 38.182 | fa | POLICE AT THE FARM. Night, two cars, headlamps rake over snow, broken machines and the dark house; two men with flashlights go towards the shed | "Police searched / his farm." |
 | 19 | 22 | 38.182 | 40.000 | ho | NO ELECTRICITY. Inside, black. Two beams cut through his piles; what they touch is ordinary and wrong: jars, masks of shadow, a row of hooks, a chair whose shadow is not a chair's | "There was / no electricity." |
 | 20 | 23 | 40.000 | 41.818 | eg_mid | THE SHERIFF'S FACE. We only see the man who sees it. On the three hits his light finds something, he understands, the flashlight falls. The music stops | (none) |
 | 21 | 24 | 41.818 | 43.636 | eg_mid | THE EVIDENCE. Flashbulbs of the crime laboratory: white sheets over shapes, numbered cards, long shadows, men with handkerchiefs over their mouths | "He had made things / from the dead." |
 | 22 | 25 | 43.636 | 45.455 | ce | THE GRAVES OPENED. Grey morning, frost; four men stand round a grave. The lid comes up: satin, and nothing | "The graves / were empty." |
-| 23 | 26 | 45.455 | 47.273 | to | THE CAR. He sits in the back of a police car, flashbulbs on the glass; he smiles for them, politely | "He confessed to / killing two women." |
+| 23 | 26 | 45.455 | 47.273 | to | THE CAR. He sits in the back of a police car, flashbulbs on the glass; he smiles for them, politely | "He confessed / to two murders." |
 | 24 | 27 | 47.273 | 49.091 | to | THEY CAME TO STARE. Newspapers, cameras, cars in the mud, families in their Sunday coats in front of the farm; on the three hits: three flashbulbs, three faces | "Thousands came / to stare." |
 | 25 | 28 | 49.091 | 50.909 | fa | FIRE. March 1958: the farmhouse burns, the town stands and watches, nobody runs | "Then his house / burned down." |
 | 26 | 29 | 50.909 | 52.727 | mo | PSYCHO. A writer at his typewriter at night; the keys hit on the music; out of the sheet grows a black house on a hill, one lit window | "It inspired / Psycho." |

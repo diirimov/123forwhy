@@ -49,7 +49,7 @@ Story, shot table and rules: `film/FILM_PLAN.md`. The engine: `film/ENGINE_GUIDE
 | 12.73-14.09 | kick | one hammer blow per beat, one strip of light less |
 | 14.55-16.36 | the song is muffled | we are inside the sealed room |
 | 19.09-19.55 | three hits | gate, lantern, spade |
-| 21.82-23.6 | kick and clap | nine graves, one after the other |
+| 22.05-23.52 | the 8ths, then the 16ths | nine graves, one after the other, faster and faster |
 | 26.36-26.82 | three hits | three men look at the empty place |
 | 29.09 | clap | a hand on the bar: they laugh |
 | 33.64-34.09 | three hits | nearer, nearer: the receipt book |

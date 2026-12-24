@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#59626e';x.fillRect(0,0,1920,1920);_litN=0;
+const ids=['capt','sher','husb','wife','barA','barB','widow','boyP','girlP','press2'];
+ids.forEach((id,i)=>{const cam={x:0,y:95,z:900,f:900*4.2,hy:960},yaw=t<1?Math.PI:t<2?Math.PI-0.5:Math.PI+0.6,F={id,x:0,z:0,yaw,pose:i<2?walkPose(0.2+i*0.3,50):PZ({hyaw:t<2?0:0.4}),face:PF.dread,Lt:LT.fire};if(id==='wife')F.skirt=['#4a7a6a','#88b4a0','#18322a'];if(id==='girlP')F.skirt=['#d87a7a','#ffbcb4','#6e2c34'];x.save();x.translate(190+(i%5)*384-540,480+Math.floor(i/5)*960-960);const a=performance.now();gcFig(x,cam,F,0);console.log(id,performance.now()-a);x.restore();});};
+</script></body></html>

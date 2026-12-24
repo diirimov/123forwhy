@@ -1,5 +1,5 @@
 2880000 samples = 60.000 s, -14.00 LUFS, true peak -1.50 dBTP, song gain -0.40 dB, deepest safety limiting -0.19 dB on 0.01 % of the time
-song untouched where nothing is laid over it (20 % of the film): max deviation 4.16e-17
+song untouched where nothing is laid over it (20 % of the film): max deviation 1.11e-16
 narration 0.50-4.66 s, song ducked 4.5 dB there; voice over song 300-4000 Hz: 7.7 dB
     0.020  night wind on the glass  -15.0 LU
     1.360  the wire of the lamp  -15.0 LU
@@ -44,15 +44,15 @@ narration 0.50-4.66 s, song ducked 4.5 dB there; voice over song 300-4000 Hz: 7.
    20.445  digging  -5.0 LU
    20.899  digging  -5.0 LU
    21.354  digging  -5.0 LU
-   21.818  a jar falls  -9.0 LU
    22.045  a jar falls  -9.0 LU
    22.273  a jar falls  -9.0 LU
    22.500  a jar falls  -9.0 LU
    22.727  a jar falls  -9.0 LU
    22.955  a jar falls  -9.0 LU
    23.182  a jar falls  -9.0 LU
+   23.295  a jar falls  -9.0 LU
    23.409  a jar falls  -9.0 LU
-   23.636  a jar falls  -9.0 LU
+   23.523  a jar falls  -9.0 LU
    23.636  morning  -14.0 LU
    24.318  she pats the stone  -11.0 LU
    24.545  she pats the stone  -11.0 LU
