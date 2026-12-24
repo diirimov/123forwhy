@@ -1,4 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['mi_set']</script><script src="lab/_page.js"></script><script>
-window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();miInit();console.error('init',Math.round(performance.now()-a));})();
-window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const S=miStrikes(),u=t-st(3),cy=lerp(100,172,smooth(u/1.7));miSunset(x,t,{cy,neon:i=>miStrike(t,S[i])});miCar(x,miCam(cy),-220,-1900+1150*u,{t,lamps:1,roll:t*20});miLeaves(x,t);x.getImageData(0,0,1,1);};
-</script></body></html>
