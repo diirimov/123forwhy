@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2400" height="1500"></canvas><script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_head','sy_dress','sy_cast']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1500,[[0,'#5a2a2c'],[1,'#8a5a3c']]);x.fillRect(0,0,2400,1500);const pg=Math.floor(t),H=(id,X,Y,s,e,L=LT.ball)=>dsHead(x,id,X,Y,s,Object.assign({lidU:.92,smile:.1},e),L,t);
+if(pg===0){H('julian0',440,700,1.7,{yaw:.12,sore:1});H('julian',1240,700,1.7,{yaw:.12,sore:1});H(julAge(.85,{ill:.9,thin:.55,patch:.5}),2020,700,1.7,{yaw:.12,smile:-.05,sad:.25,browIn:.3});}
+if(pg===1){[[0,{}],[.25,{mous:.8,lock:0}],[.5,{mous:1,beard:'short',lock:0}],[.75,{mous:1.1,lock:0}],[1,{mous:1.0,lock:0}],[1,{ill:.6,thin:.4,mous:1,lock:0}]].forEach(([u,o],i)=>H(julAge(u,o),220+(i%6)*392,380,.85,{yaw:[.25,-.2,.3,-.3,.1,.2][i]}));[[0,{patch:.5,ill:.35}],[0,{patch:1,ill:.5,thin:.2}]].forEach(([u,o],i)=>{H(julAge(u,o),260+i*420,1100,.85,{yaw:.3-.6*i},LT.room);});[2.9,-2.5,1.5].forEach((y,i)=>syHeadAny(x,julAge(0,{patch:1,ill:.4}),1150+i*430,1100,.85,{},y,LT.room,t));}
+};
+</script></body></html>

@@ -33,8 +33,8 @@ function gzRib(ctx, P, w0, wm, w1) {           // a tapered brush stroke through
 }
 // ---------------------------------------------------------------- skull and jaw outline (front points turned; the far cheek is modelled)
 function gzOutline(P, C, e) {
-    const jx = e.jawX || 0, j = P.jaw, w = P.hw, oy = 30 * e.open + 5 * e.smile * 0, ck = 9 * e.cheek, ch = P.chin + oy, a = C.sa, f = a >= 0 ? 1 : -1, ay = Math.abs(a);
-    const R = [[0, P.crown, 0], [w * 0.52, P.crown + 14, 0], [w * 0.88, P.crown + 74, 0], [w * 1.0, -76, 0], [w * 0.985, -8, 12], [w * 0.975 + ck * 0.8, 50, 24], [w * (0.45 + 0.475 * j) + ck * 0.6 + 4 * e.clench + 7 * e.mass, 100 + oy * 0.25, 42], [w * 0.75 * j + ck * 0.2 + 5 * e.clench + 10 * e.mass, 148 + (P.chin - 190) * 0.7 + oy * 0.62, 64], [w * 0.41 * j, ch - 9, 86], [0, ch, 94]];
+    const sq = (P.j && P.j.sq) || 0, hol = (P.j && P.j.hollow) || 0, jx = e.jawX || 0, j = P.jaw, w = P.hw, oy = 30 * e.open + 5 * e.smile * 0, ck = 9 * e.cheek, ch = P.chin + oy, a = C.sa, f = a >= 0 ? 1 : -1, ay = Math.abs(a);
+    const R = [[0, P.crown, 0], [w * 0.52, P.crown + 14, 0], [w * 0.88, P.crown + 74, 0], [w * 1.0, -76, 0], [w * 0.985, -8, 12], [w * 0.975 + ck * 0.8, 50, 24], [w * (0.45 + 0.475 * j) - 11 * hol + ck * 0.6 + 4 * e.clench + 7 * e.mass, 100 + oy * 0.25, 42], [w * 0.75 * j + 9 * sq + ck * 0.2 + 5 * e.clench + 10 * e.mass, 148 + (P.chin - 190) * 0.7 + oy * 0.62, 64], [w * 0.41 * j + 5 * sq, ch - 9, 86], [0, ch, 94]];
     const pt = ([x, y, z], s) => { const far = s === f; let X = s * x * (1 - (far ? 0.03 : 0.0) * ay) + z * a + jx * clamp((y - 96) / 70); if (far) { X -= s * ay * 9 * Math.exp(-(((y + 14) / 26) ** 2)); X += s * ay * 7 * Math.exp(-(((y - 50) / 34) ** 2)); } return [X, y * (0.5 + 0.5 * C.cp) + z * C.sp * 0.75 - (y < 0 ? 0 : 0)]; };
     const L = R.slice(1, -1).map(q => pt(q, -1)).reverse(); return [pt(R[0], 1), ...R.slice(1, -1).map(q => pt(q, 1)), pt(R[9], 1), ...L];
 }
@@ -92,7 +92,7 @@ function gzBrow(ctx, P, C, e, s) {
     const r = rngFrom(31 + s); ctx.lineCap = 'round'; for (let i = 0; i < 15; i++) { const u = 0.1 + r() * 0.86, k = u * 4, j = Math.min(3, Math.floor(k)), f = k - j, x = lerp(S0[j][0], S0[j + 1][0], f), y = lerp(S0[j][1], S0[j + 1][1], f) + (r() - 0.5) * w * (1 - u * 0.7), l = 5 + 5 * (1 - u); ctx.strokeStyle = r() < 0.5 ? col(P.hair[2], 0.4) : col(P.hair[0], 0.9); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + s * l * 0.4, y - l * 0.6 * (1 - u * 1.4), x + s * l * (1 - 0.7 * far), y - l * 0.4 * (1 - u * 2.2)); ctx.stroke(); }
     // what the brow does to the forehead: fear lifts and knits it
     const S = P.skin; if (e.browPinch > 0.05) { const a = pt(16 - px * 0.6, by - 24), b = pt(13, by + 4), c = pt(18, by + 26); ctx.fillStyle = col(cm(S.dark, '#1a0806', 0.2), 0.62 * e.browPinch); gzRib(ctx, [a, b, c], 0.8, 3, 0.8); }
-    if (bi > (P.age > 20 ? 0.2 : 0.95)) for (let i = 0; i < 2 + (P.age > 20); i++) { const y = by - 40 - i * 17 - 13 * bi; ctx.fillStyle = col(S.dark, (0.5 - i * 0.1) * clamp(bi)); gzRib(ctx, [pt(2, y - 2 - 3 * bi), pt(28, y - 4 - 3 * bi), pt(62 - i * 8, y + 7)], 1.2, 3.2, 0.6); }
+    if (bi > (P.age > 20 ? 0.2 : 0.95)) for (let i = 0; i < (P.j && P.j.young ? 1 : 2 + (P.age > 20)); i++) { const y = by - 40 - i * 17 - 13 * bi; ctx.fillStyle = col(S.dark, (0.5 - i * 0.1) * clamp(bi)); gzRib(ctx, [pt(2, y - 2 - 3 * bi), pt(28, y - 4 - 3 * bi), pt(62 - i * 8, y + 7)], 1.2, 3.2, 0.6); }
 }
 // ---------------------------------------------------------------- nose
 function gzNose(ctx, P, C, e, Lt) {

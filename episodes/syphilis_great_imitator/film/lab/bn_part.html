@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_micro','sy_brain'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();const a=performance.now();bnInit();console.error('init '+Math.round(performance.now()-a)+' '+BN.T.map(q=>q[0]+':'+(q[1]-BN.T[0][1])).join(' ')+' sulci '+BN.main.S.length);})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#1c0c30';x.fillRect(0,0,W,H);
+const cam={cx:540,cy:720,D:2400,x:0,y:0,yaw:0.05*Math.sin(t*3),pitch:-0.02,roll:0};const a=performance.now();
+bn_plane(x,'back',cam);bn_plane(x,'neck',cam);bn_plane(x,'wall',cam);bn_plane(x,'hair',cam);bn_plane(x,'skull',cam);
+for(const [k,o] of [['far',{pal:'far',fog:.25}],['stem',{pal:'stem'}],['cer',{pal:'cer'}],['main',{}]]){const B=BN[k];bn_inkOut(x,B,cam,5);bn_paint(x,B,cam,o);bn_inkSulci(x,B,cam);bn_drawPen(x,B,cam);}
+bn_drawVessels(x,t,cam);
+console.error('all',Math.round(performance.now()-a));};
+</script></body></html>

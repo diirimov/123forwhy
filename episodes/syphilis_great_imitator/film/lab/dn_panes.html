@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_head','sy_dress','sy_cast','sy_hall','sy_dance','sy_dine'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();haInit();})();
+const DNP=[x=>{for(const e of [0,1]){const M=dnWall(e);x.drawImage(M.c,M.w*.12,0,M.w*.76,M.h,0,e*700,1080,1080*M.h/(M.w*.76));}const C=dnChim(0),D=dnChim(1);x.drawImage(C.c,0,1400,530,530*C.h/C.w);x.drawImage(D.c,550,1400,530,530*C.h/C.w);const s=530/176;dnFire(x,265,1400+530*C.h/C.w,s,window.TT||0);dnFire(x,815,1400+530*C.h/C.w,s,1.3);},
+x=>{const M=dnWall(0);x.drawImage(M.c,M.w*.3,0,M.w*.4,M.h,0,0,1080,1080*M.h/(M.w*.4));}];
+window.DNX=[x=>{let X=0,Y=20,H=0;for(const n in DNWR){const M=dnWare(n),k=9;if(X+M.cw*k>1080){X=0;Y+=H+20;H=0;}x.fillStyle='#8a5a44';x.fillRect(X,Y,M.cw*k,M.ch*k);x.drawImage(M.c,X,Y,M.cw*k,M.ch*k);X+=M.cw*k+10;H=Math.max(H,M.ch*k);}},
+x=>{[0,1,2,3].forEach(i=>{const M=dnPlate(i);x.drawImage(M.c,i*265,0,260,260);x.save();x.translate(i*265+130,330);x.scale(1,.3);x.drawImage(M.c,-130,-130,260,260);x.restore();});const T=dnTop(0);x.drawImage(T.c,T.w*.28,0,T.w*.44,T.h,0,400,1080,1080*T.h/(T.w*.44));const D=dnDrop();x.drawImage(D.c,D.w*.28,0,D.w*.44,D.h,0,1160,1080,1080*D.h/(D.w*.44));},
+x=>{const B=dnBoard();x.drawImage(B.c,0,0,1080,1080*B.h/B.w);},x=>{for(const e of [0,1]){const M=dnChairB(e);x.drawImage(M.c,e*540,0,520,520*M.h/M.w);const C=dnCeil(e);x.drawImage(C.c,0,760+e*400,1080,1080*C.h/C.w*1.6);}}];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#222';x.fillRect(0,0,1080,1920);(window.DNX&&t>=10?window.DNX[Math.floor(t)-10]:DNP[Math.floor(t)])(x);};
+</script></body></html>

@@ -3,7 +3,7 @@
 // From THE DEADLY SMILE ds_base.js and THE PEOPLE WHO SAW TINY HUMANS th_base.js (same functions, new worlds). Loaded after sy_beats.js.
 // ============================================================================
 'use strict';
-const DUR = 60.0;
+const DUR = 62.0;
 // ---------------------------------------------------------------- the song (SYB = cues of the full track, compacted by tools/make_beats.py)
 const mv = kind => SYB.moves.filter(m => m[1] === kind).map(m => m[0]);
 const hitEnv = (t, T, d = 0.18, att = 0.02) => { let v = 0; for (const q of T) { const u = t - q; if (u > -att && u < d * 8) v = Math.max(v, u < 0 ? 1 + u / att : Math.exp(-u / d)); } return v; };

@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2000" height="1200"></canvas><script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_head','sy_dress','sy_cast']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#b8ccc8';x.fillRect(0,0,2000,1200);const L=LT.room;
+['doc','pat','okafor','leo','nurse'].forEach((id,i)=>{dsHead(x,id,220+i*390,300,.85,{yaw:.2,lidU:.9,smile:.2},L,t);x.save();x.translate(-320+i*390,0);const cam={x:0,y:105,z:800,f:800*3.4,hy:850};x.scale(1,1);syFig(x,cam,{id,x:0,y:0,z:0,yaw:.4,pose:PZ({pel:[0,93,0]}),Lt:L},t);x.restore();});};
+</script></body></html>

@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['sy_beats','sy_base','sy_head','sy_dress','sy_cast','sy_hall','sy_dance','sy_dine'];</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();haInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1920,[[0,'#3a1c1c'],[.6,'#8a5a3c'],[1,'#c8a888']]);x.fillRect(0,0,1080,1920);const f=t%1;
+if(t<1){dnGlass(x,230,560,34,{t:f*3});dnGlass(x,560,560,34,{t:f*3,rot:.45,ring:1});dnGlass(x,850,560,34,{t:f*3,rot:-.9});dnGlass(x,150,1150,20,{kind:'coupe',wine:'champ',t:f});dnGlass(x,400,1150,20,{kind:'flute',wine:'champ',t:f});dnGlass(x,650,1150,20,{kind:'goblet',wine:'water',t:f,fill:.6});dnGlass(x,900,1150,20,{t:f});[4,6,8].forEach((s,i)=>dnGlass(x,200+i*200,1500,s,{t:f}));}
+else{const cam={x:0,y:150,z:260,f:1400,hy:900};let T={};const go=(id,X,o)=>{const a=performance.now();syFig(x,cam,Object.assign({id,x:X,y:0,z:-80,yaw:0,noLegs:true,noSkirt:1,noTails:1,Lt:LT.ball,pose:PZ({pel:[0,57,0],R:{h:[-14,82,30],pose:'pinch'},L:{h:[16,84,30],pose:'relax'}}),face:{smile:.3}},o),t);x.getImageData(0,0,1,1);T[id]=Math.round(performance.now()-a);};
+for(const [id,X,o] of [['gm6',-126,{yaw:.35,out:'tailB'}],['gw1',-64,{yaw:-.3,silk:'ivor'}],['gw5',64,{yaw:.35,silk:'emer'}],['gm2',126,{yaw:-.3,out:'tailB',pose:PZ({pel:[0,57,0],R:{h:[-14,104,34],pose:'grip',ang:-1.2,roll:1.2,over:(c,I)=>{dnGlass(c,I.Wp[0],I.Wp[1],I.s,{t});}},L:{h:[16,84,30],pose:'relax'}})}]])go(id,X,o);console.error(JSON.stringify(T));}
+};
+</script></body></html>

@@ -18,6 +18,6 @@ POSTFN.push((ctx, t) => { if (t < TTL.a - 0.001 || t > TTL.out + 0.2) return; co
 // ---------------------------------------------------------------- the one spoken line
 const NARR = { t0: 0.10, len: 3.51 }, RD = '#ff5a46', GD = '#f2c063';
 { const w = q => q.map(v => NARR.t0 + v - 0.03); cap(0.06, 1.42, ['In the 1800s,'], ['1800s'], { hlCol: GD, size: 74, wordTimes: [w([0.0, 0.12, 0.26])] }); cap(1.55, 3.62, ['syphilis was spreading', 'across Europe.'], ['syphilis'], { hlCol: RD, size: 70, wordTimes: [w([1.48, 1.98, 2.12]), w([2.62, 2.96])] }); }
-cap(7.50, 10.40, ['Syphilis spreads', 'through sexual contact.'], ['Syphilis'], { hlCol: RD });
+cap(7.42, 10.40, ['Syphilis can spread', 'through intimate contact.'], ['Syphilis'], { hlCol: RD });
 cap(10.70, 12.07, ['Weeks later...'], ['later'], { hlCol: GD });
 cap(12.36, 14.06, ['A painless', 'sore appeared.'], ['painless'], { hlCol: RD, y: 1520 });

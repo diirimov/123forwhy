@@ -14,3 +14,8 @@ function syFig(ctx, cam, F, t) { const G = Object.assign({ lx: (F.Lt || LT.ball)
     if (syIsF(F.id)) { G.noLegs = true; if (!F.noSkirt) G.skirt = (c, I) => sySkirt(c, I, G, F.skirt || {}, t); }
     else G.behind = (c, I) => { if (JO[G.out || G.id].eve === 'tail' && !F.noTails && Math.cos((G.yaw || 0) + G.pose.pyaw) >= 0.35) syTails(c, Object.assign({ O: JO[G.out || G.id], F: G, p: G.pose, lx: G.lx, L2: [G.lx > 0 ? 0.74 : -0.74, -0.67], INKC: '#170c0a', yaw: G.yaw || 0 }, I)); if (b0) b0(c, I); };
     return jfFig(ctx, cam, G, t); }
+// ---------------------------------------------------------------- today: a doctor and a patient
+JF.doc = Object.assign({}, JF.okafor, { iris: ['#1c0e08', '#4a2c18', '#8a5a34'], hair: ['#1a1416', '#3a3234', '#7a7070'], j: Object.assign({}, JF.okafor.j, { old: 0.25 }) });
+JO.doc = Object.assign({}, JO.okafor, { c: '#2c8a8c', hi: '#74c8c2', dk: '#0e3c44', flare: 0.12, slv: { c: '#eef2f2', hi: '#ffffff', dk: '#8a9ca4', kind: 'plain' }, vest: ['#eef2f2', '#ffffff', '#9aacb4'], tr: '#27575e', trh: '#5a949a', trd: '#0e2a30', under: '#2c8a8c', roll: 0 }); DSK.doc = { k: 1.0, bulk: 1.0 };
+JF.pat = Object.assign({}, JF.leo || JF.okafor, { age: 24, skin: { light: '#e8bd94', base: '#c48a60', dark: '#5a2c1a', blush: '#b0503c' }, hair: ['#1c1310', '#4a3424', '#8a6644'], hw: 138, chin: 205, jaw: 0.95, ex: 58, ew: 36, eh: 0.9, j: Object.assign({}, (JF.leo || JF.okafor).j, { cut: 'wave', old: 0, beard: null, mous: 0, stub: 0 }) });
+JO.pat = Object.assign({}, JO.leo, { flare: 0.1, boot: '#e8e4dc', booth: '#ffffff', bootd: '#7a7a80', c: '#d9793c', hi: '#ffb47c', dk: '#6a2c14', kind: 'plain', vest: null, tr: '#3a4a66', trh: '#7488aa', trd: '#161f30', under: '#f4ece0', roll: 1, belt: null }); DSK.pat = { k: 1.0, bulk: 0.96 };
