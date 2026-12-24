@@ -1,4 +1,4 @@
-# ENGINE GUIDE (read `FILM_PLAN.md` first, then this, then `PAINTERS.md`)
+# ENGINE GUIDE (read `FILM_PLAN_FULL.md` first, then this, then `PAINTERS.md`)
 
 HTML5 canvas 2D, 1080x1920, headless Chromium. `window.renderFrame(t)` is a **pure function of t**: no Math.random (use `rngFrom(seed)()`, `hash(n)`, `fbm(x, seed)`), no state between frames, no Date.
 All files are plain scripts sharing one global scope: **prefix every global you create** with your prefix. Never edit shared files (core, stage, k2_base, bd5_hands, gz_*, gs_*, jf_*, ds_*, sc_*, film.html, scripts.js). If a shared function is wrong for you, copy it into your file under your prefix and report it.
@@ -32,3 +32,12 @@ Shared weather and lights (`src/sc_mat.js`): `snowFall(ctx, t, { n, a, wind, fal
 
 ## See your work
 `node tools/look.js lab/yourpage.html OUT.jpg "8.0,8.2,8.4" 420` one labelled sheet (prints ms per frame). For a single full-size frame: `node tools/still.js lab/yourpage.html OUT.png 8.2`. First `export NODE_PATH=$(npm root -g)`. Look at motion strips (6-8 frames 0.08 s apart) for every important action, not only at poses.
+
+## New for 15-60 s (`src/sc_more.js`; pictures of the people in the scratchpad `st_cast3.jpg`)
+- **Fast light:** use `scLit(ctx, box, draw, L)` instead of `litLayer` (same L; box = [x0, y0, x1, y1] on screen: everything outside is not computed) and `scFigIn(ctx, cam, F, t, o)` instead of `scFig`. `scBoxOf(cam, F, { w, h, d })` (cm) finds a person's box, `scJoin(b1, b2)` joins boxes, `scReach(F, pose, i, worldPoint)` puts a hand on a world point (use it instead of `reachTo`). A person costs 60-100 ms this way instead of 300.
+- **More worlds** in LIGHT, LT, GRADE: `ill` (grey late winter), `storm` (blizzard at dusk), `physic` (many candles), `sea` (storm green, one tear of light), `hold` (one lantern below deck), `gold` (first warm sun); GRADE `micro`.
+- **People:** `aldB` = Aldric weeks later (same face, greyer, hollow; use him from 17.6 s on; `out: 'aldBShirt'` or `'aldBRoll'` for the linen shirt; always `gap: 1` in his face: he has lost a lower tooth). `phy` Master Anselm the physician (fur cap, riveted spectacles; `noSpec: 1` takes them off, `glare: 0..1` lights the lenses, `specY` slides them down). `sTom` Tomas (red cap, jerkin), `sOld` boatswain (blue head cloth), `sMat` Mateu (white head cloth), `sBoy` ship's boy. Seen from behind: coif, knitted cap, head cloth and physician's cap are drawn well; for hood, wimple and skullcap add `hb: 1` to the face.
+- Aldric's back view with snow, sitting: `hhCoifBack`, `hhTunicBack` in `src/hh_shots.js` (copy under your prefix if you need them).
+- **Close-ups of the first act** (`src/op_set.js`, load it with `MORE = ['op_set', ...]`): `opTooth(ctx, x, y, pxPerCm, angle)`, `opMouth(ctx, t, M)` (the whole mouth), `opArm` (forearm with the scar), `opHandAt / opHandT / opTipOf` (a hand hung on its fingertip), `opSleeve`, `opCandle(ctx, x, y, s, t, { h, k, lean })`. Hands at any size: `gsHand3(ctx, wristX, wristY, size, { ang, roll, side, pitch, pose, skin, lx, ink: INK, lw })`; roll 0 back of the hand, PI palm; side 1/-1 mirrors; `OP_POINT OP_CUP OP_PALM` poses.
+- The town and its people of the first act: `src/mk_set.js` (street, houses, stalls), `src/rf_set.js` (roofs, sky, snow slabs), `src/hh_set.js` (the room: `hhGet`, walls, hearth, table). Use them by loading them in your page (`MORE`), they are part of the film; never change them.
+- `film.html#a,b` paints only the sets of a stretch; the list of sets per stretch is `FILM_SETS` in `scripts.js` (the director keeps it: tell him if you need another set in your stretch).
