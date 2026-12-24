@@ -4,7 +4,7 @@
 // and leaves of gold loosen and go with the fog. At the opening of the gate it flies past us with the wind.
 // ============================================================================
 'use strict';
-const TT = { G: [], S: null, t: bt(12), sub: bt(13), out: bt(16), end: 7.60 };
+const TT = { G: [], S: null, t: bt(12), sub: 5.709, out: bt(16), end: 7.60 };
 const TTB = [[0, '#fff6cf'], [0.30, '#f6d684'], [0.50, '#dda545'], [0.56, '#a86a24'], [0.64, '#e2b054'], [0.86, '#c48a34'], [1, '#6e3f16']];
 const TTP = [[0, '#f4eee4'], [0.5, '#d8cdc0'], [1, '#9c8d84']];
 // one letter: a dark body, a gold face with hammer marks and a lit rim; the same letter gone pale; and a map that says where the pale comes first
@@ -39,9 +39,9 @@ POSTFN.push((ctx, t) => { const T = TT.t; if (t < T - 0.004 || t >= TT.end) retu
 // ---------------------------------------------------------------- captions. The spoken line word for word, then the two sentences exactly as the owner wrote them
 const RD = '#ff5a46', GLD = '#f2c063';
 cap(0.03, 0.94, ['In medieval Europe,'], ['Europe'], { hlCol: GLD, size: 76 });
-cap(1.06, 2.10, ['one disease', 'could cost you'], ['disease'], { hlCol: RD, size: 76 });
-cap(2.22, 2.84, ['your face,'], ['face'], { hlCol: RD, size: 104 });
-cap(2.96, 3.70, ['your family,'], ['family'], { hlCol: RD, size: 104 });
+cap(1.04, 2.08, ['one disease', 'could cost you'], ['disease'], { hlCol: RD, size: 76 });
+cap(2.20, 2.70, ['your face,'], ['face'], { hlCol: RD, size: 104 });
+cap(2.90, 3.70, ['your family,'], ['family'], { hlCol: RD, size: 104 });
 cap(3.82, 4.86, ['and your home.'], ['home'], { hlCol: RD, size: 104 });
 cap(7.90, 10.92, ['It began with strange', 'patches on the skin.'], ['patches'], { hlCol: GLD, size: 78 });
 cap(11.34, 14.24, ['The bacteria damaged', 'the nerves.'], ['nerves'], { hlCol: RD, size: 78 });

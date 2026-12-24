@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="2600" height="1500"></canvas><script>window.LAB=1;window.MORE=['mk_set','mk_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();const T0=performance.now();window.HS=MKH.map(mkFront);console.log(performance.now()-T0);
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);
+if(t<1){x.fillStyle='#9cc0d0';x.fillRect(0,0,2600,1500);let X=0;HS.forEach((h,i)=>{const k=1.0;x.drawImage(h,X,1450-h.ch*k,h.cw*k,h.ch*k);X+=h.cw*k-60;});}
+else if(t<2){const s=mkSkyPic();x.drawImage(s,0,0,1300,1026);const h=mkChurchPic();x.drawImage(h,1300,0,1100,1100*3100/2300);}
+else {const g=mkGroundPic();x.drawImage(g,0,0,2600,2600*g.height/g.width);const a=mkArchPic();x.drawImage(a,0,800,1000,690);}};})();
+</script></body></html>
