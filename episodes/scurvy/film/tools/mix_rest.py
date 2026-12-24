@@ -3,7 +3,7 @@ def drops(d, rate=9, seed=1, lo=900, hi=2600):                                  
     n = int(d * SR); q = np.random.default_rng(seed); y = np.zeros(n)
     for i, f, a in zip((q.random(int(rate * d)) * (n - 1500)).astype(int), q.uniform(lo, hi, int(rate * d)), q.random(int(rate * d)) ** 2): k = np.arange(1400); y[i:i + 1400] += a * np.sin(2 * np.pi * np.cumsum(f * (1 + k / 3200)) / SR) * np.exp(-k / (.0042 * SR))
     return y
-def slush(seed=0, d=.3): n = int(d * SR); q = np.random.default_rng(seed); return bp(q.standard_normal(n), 300, 3400) * np.sin(np.pi * (np.arange(n) / n) ** .5) ** 2 + .5 * snowstep(seed + 7, d)[:n]
+def slush(seed=0, d=.3): n = int(d * SR); q = np.random.default_rng(seed); return bp(q.standard_normal(n), 300, 3400) * np.sin(np.pi * (np.arange(n) / n) ** .5) ** 2 + .5 * snowstep(seed + 7, max(d, .3))[:n]
 def surf(d, seed=1, pk=.35):                                                       # one wave: rises, breaks, runs out
     n = int(d * SR); u = np.arange(n) / n; q = np.random.default_rng(seed); e_ = np.where(u < pk, (u / pk) ** 1.8, ((1 - u) / (1 - pk)) ** 1.5); return (bp(q.standard_normal(n), 70, 520) + .55 * bp(q.standard_normal(n), 520, 3600) * np.clip((u - pk * .6) / .2, 0, 1)) * e_
 def timber(d=.7, seed=0): return creak(d, 74, 96, seed) + .6 * creak(d, 118, 104, seed + 3)
@@ -16,4 +16,5 @@ def shimmer(d=.3, seed=0): q = np.random.default_rng(seed); return add(d, *[(d *
 _i = int(round(11.75 * SR)); _y15 = n_[:15 * SR - _i]; _w = (mus * g)[_i:_i + max(len(_y15), int(.42 * SR))]; _g = min(db(max(lufs(_w), -21) - 18 - lufs(np.stack([_y15, _y15], 1))), .18 / (np.abs(_y15).max() + 1e-9)); _t = n_[15 * SR - _i:] * np.linspace(1, 0, len(n_) - (15 * SR - _i)); _a = .5 * np.pi / 4      # the crackle that was under the cut runs out
 fx[15 * SR:15 * SR + len(_t), 0] += _t * _g * np.cos(_a) * 1.414; fx[15 * SR:15 * SR + len(_t), 1] += _t * _g * np.sin(_a) * 1.414
 put(15.05, fire(1.0, 13, 51), -19, -.5, "the hearth")
+_put = put; put = lambda t_, y_, l_, *a_: _put(t_, y_, l_ - 2, *a_)      # everything after the opening 2 dB lower: the song leads
 exec(open(F + "/tools/mix_scenes.py").read()) if os.path.exists(F + "/tools/mix_scenes.py") else None

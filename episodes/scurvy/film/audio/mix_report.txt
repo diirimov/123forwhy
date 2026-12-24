@@ -1,7 +1,7 @@
-2880000 samples = 60.000 s, -13.55 LUFS, true peak -2.15 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
+2880000 samples = 60.000 s, -13.55 LUFS, true peak -2.17 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
 from 15.00 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 2.2e-16; before that the approved opening mix, sample for sample
 narration 0.03-3.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +9.6 dB, weakest tenth +3.6 dB
-effects -16.5 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
+effects -16.1 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
   0.000  -22 dB  the candle
   0.100  -17 dB  his tongue at the tooth
   0.240  -17 dB  his tongue at the tooth
@@ -69,127 +69,167 @@ effects -16.5 dB under the song; the last half second is +0.00 dB against the so
  14.280  -11 dB  he bites on the crust
  14.500  -15 dB  he takes it away
  15.050  -19 dB  the hearth
- 21.250  -12 dB  through the skin
- 21.520  -14 dB  deep tissue opens
- 22.059  -13 dB  a light ties the strands
- 22.390  -13 dB  a light ties the strands
- 22.720  -13 dB  a light ties the strands
- 22.941  -12 dB  a dark knot springs open
- 23.162  -12 dB  a dark knot springs open
- 23.382  -12 dB  a dark knot springs open
- 23.603  -12 dB  a dark knot springs open
- 23.824  -8 dB  a rope of collagen snaps
- 24.285  -17 dB  a strand
- 24.395  -16 dB  a strand
- 24.485  -9 dB  a rope of collagen snaps
- 24.506  -17 dB  a strand
- 24.616  -16 dB  a strand
- 24.706  -9 dB  a rope of collagen snaps
- 24.726  -17 dB  a strand
- 24.836  -16 dB  a strand
- 24.926  -9 dB  a rope of collagen snaps
- 24.947  -17 dB  a strand
- 25.057  -16 dB  a strand
- 25.147  -9 dB  a rope of collagen snaps
- 25.260  -18 dB  far off
- 25.370  -18 dB  far off
- 25.480  -18 dB  far off
- 25.550  -18 dB  far off
- 25.588  -14 dB  the sleeve lets go
- 25.698  -14 dB  the sleeve lets go
- 25.809  -14 dB  the sleeve lets go
- 25.919  -14 dB  the sleeve lets go
- 26.029  -14 dB  the sleeve lets go
- 26.140  -14 dB  the sleeve lets go
- 26.250  -14 dB  the sleeve lets go
- 26.250  -11 dB  the wall gives
- 26.360  -14 dB  the sleeve lets go
- 26.470  -14 dB  the sleeve lets go
- 26.470  -10 dB  the wall gives
- 26.800  -10 dB  the wall gives
- 27.380  -18 dB  the candle comes up
- 27.400  -23 dB  the candle
- 28.570  -14 dB  linen on the gum
- 29.115  -8 dB  the hammer on the peg
- 29.335  -9 dB  the hammer on the peg
- 29.559  -9 dB  something gives
- 30.000  -10 dB  a peg in his palm
- 30.221  -10 dB  a peg in his palm
- 30.441  -8 dB  a tooth
- 30.900  -21 dB  the hearth
- 30.950  -13 dB  the shirt goes up
- 32.240  -12 dB  the blanket
- 32.600  -20 dB  late winter wind
- 32.647  -8 dB  a step in the slush
- 32.650  -21 dB  meltwater
- 32.800  -15 dB  the other foot drags
- 32.980  -15 dB  the staff
- 33.088  -9 dB  and slaps down
- 33.310  -15 dB  the staff
- 33.529  -10 dB  on its outer edge
- 33.750  -9 dB  the staff
- 33.971  -9 dB  a short stiff step
- 34.630  -15 dB  hands on the knee
- 34.850  -16 dB  the other hand
- 35.270  -13 dB  inside the joint
- 35.735  -14 dB  again
- 36.550  -17 dB  people stop
- 37.020  -13 dB  the street swims
- 37.390  -12 dB  his hand slips off the ice
- 38.075  -8 dB  his knees
- 38.200  -11 dB  his hand
- 38.345  -9 dB  in the snow
- 38.382  -8 dB  the staff falls
- 38.830  -22 dB  candles
- 38.830  -11 dB  a wick catches
- 39.260  -11 dB  a wick catches
- 39.710  -13 dB  his steps on stone
- 40.150  -13 dB  his steps on stone
- 40.590  -13 dB  his steps on stone
- 41.030  -13 dB  his steps on stone
- 41.050  -15 dB  his gown
- 41.470  -14 dB  the flask
- 41.950  -14 dB  fingers on the wrist
- 42.070  -14 dB  the pulse
- 42.290  -14 dB  the pulse
- 42.800  -13 dB  the wheel is pushed
- 43.100  -13 dB  the wheel is pushed
- 43.460  -19 dB  a finger on parchment
- 43.680  -19 dB  a finger on parchment
- 43.900  -19 dB  a finger on parchment
- 44.150  -20 dB  a sigh
- 44.560  -9 dB  the leaf turns
- 45.000  -13 dB  a pen draws the coast
- 45.220  -13 dB  a pen draws the coast
- 45.330  -13 dB  a pen draws the coast
- 45.440  -13 dB  a pen draws the coast
- 45.660  -13 dB  a pen draws the coast
- 45.770  -13 dB  a pen draws the coast
- 45.900  -9 dB  ink becomes water
- 46.700  -6 dB  the wave breaks
- 47.000  -17 dB  the storm
- 47.210  -8 dB  the bow slams
- 47.310  -19 dB  timbers
- 47.650  -8 dB  the bow slams
- 47.750  -19 dB  timbers
- 48.090  -8 dB  the bow slams
- 48.190  -19 dB  timbers
- 48.400  -9 dB  water over us
- 48.600  -16 dB  it drains
- 49.410  -8 dB  the sail cracks
- 49.960  -8 dB  ship's biscuit in the bowl
- 50.000  -15 dB  the hull works
- 50.180  -13 dB  the lantern jerks
- 50.620  -17 dB  the hull
- 51.050  -15 dB  the flame goes out
- 56.250  -15 dB  a light ties the strands
- 56.471  -15 dB  a light ties the strands
- 56.691  -15 dB  a light ties the strands
- 57.022  -15 dB  a light ties the strands
- 57.243  -15 dB  a light ties the strands
- 57.574  -15 dB  a light ties the strands
- 57.794  -15 dB  a light ties the strands
- 58.015  -15 dB  a light ties the strands
- 58.100  -14 dB  the letter leaves its place
- 58.235  -15 dB  a light ties the strands
- 58.677  -8 dB  the V lands
+ 15.660  -19 dB  bread taken from him
+ 15.900  -22 dB  the hearth, for the last time
+ 16.320  -19 dB  the candle goes out
+ 16.330  -19 dB  the draught
+ 16.765  -13 dB  days cut into the post
+ 16.875  -13 dB  days cut into the post
+ 16.985  -13 dB  days cut into the post
+ 17.096  -13 dB  days cut into the post
+ 17.206  -13 dB  days cut into the post
+ 17.316  -13 dB  days cut into the post
+ 17.426  -13 dB  days cut into the post
+ 17.537  -13 dB  days cut into the post
+ 17.620  -15 dB  the storm
+ 17.700  -19 dB  he strains
+ 18.400  -8 dB  the axe stands in the block
+ 18.500  -13 dB  the gust
+ 19.440  -24 dB  the storm outside
+ 19.860  -15 dB  the bed frame
+ 20.330  -11 dB  he falls back on the bed
+ 20.620  -15 dB  into the skin
+ 21.250  -14 dB  through the skin
+ 21.520  -16 dB  deep tissue opens
+ 22.059  -15 dB  a light ties the strands
+ 22.390  -15 dB  a light ties the strands
+ 22.720  -15 dB  a light ties the strands
+ 22.941  -14 dB  a dark knot springs open
+ 23.162  -14 dB  a dark knot springs open
+ 23.382  -14 dB  a dark knot springs open
+ 23.603  -14 dB  a dark knot springs open
+ 23.824  -10 dB  a rope of collagen snaps
+ 24.285  -19 dB  a strand
+ 24.395  -18 dB  a strand
+ 24.485  -11 dB  a rope of collagen snaps
+ 24.506  -19 dB  a strand
+ 24.616  -18 dB  a strand
+ 24.706  -11 dB  a rope of collagen snaps
+ 24.726  -19 dB  a strand
+ 24.836  -18 dB  a strand
+ 24.926  -11 dB  a rope of collagen snaps
+ 24.947  -19 dB  a strand
+ 25.057  -18 dB  a strand
+ 25.147  -11 dB  a rope of collagen snaps
+ 25.260  -20 dB  far off
+ 25.370  -20 dB  far off
+ 25.480  -20 dB  far off
+ 25.550  -20 dB  far off
+ 25.588  -16 dB  the sleeve lets go
+ 25.698  -16 dB  the sleeve lets go
+ 25.809  -16 dB  the sleeve lets go
+ 25.919  -16 dB  the sleeve lets go
+ 26.029  -16 dB  the sleeve lets go
+ 26.140  -16 dB  the sleeve lets go
+ 26.250  -16 dB  the sleeve lets go
+ 26.250  -13 dB  the wall gives
+ 26.360  -16 dB  the sleeve lets go
+ 26.470  -16 dB  the sleeve lets go
+ 26.470  -12 dB  the wall gives
+ 26.800  -12 dB  the wall gives
+ 27.380  -20 dB  the candle comes up
+ 27.400  -25 dB  the candle
+ 28.570  -16 dB  linen on the gum
+ 29.115  -10 dB  the hammer on the peg
+ 29.335  -11 dB  the hammer on the peg
+ 29.559  -11 dB  something gives
+ 30.000  -12 dB  a peg in his palm
+ 30.221  -12 dB  a peg in his palm
+ 30.441  -10 dB  a tooth
+ 30.900  -23 dB  the hearth
+ 30.950  -15 dB  the shirt goes up
+ 32.240  -14 dB  the blanket
+ 32.600  -22 dB  late winter wind
+ 32.647  -10 dB  a step in the slush
+ 32.650  -23 dB  meltwater
+ 32.800  -17 dB  the other foot drags
+ 32.980  -17 dB  the staff
+ 33.088  -11 dB  and slaps down
+ 33.310  -17 dB  the staff
+ 33.529  -12 dB  on its outer edge
+ 33.750  -11 dB  the staff
+ 33.971  -11 dB  a short stiff step
+ 34.630  -17 dB  hands on the knee
+ 34.850  -18 dB  the other hand
+ 35.270  -15 dB  inside the joint
+ 35.735  -16 dB  again
+ 36.550  -19 dB  people stop
+ 37.020  -15 dB  the street swims
+ 37.390  -14 dB  his hand slips off the ice
+ 38.075  -10 dB  his knees
+ 38.200  -13 dB  his hand
+ 38.345  -11 dB  in the snow
+ 38.382  -10 dB  the staff falls
+ 38.830  -24 dB  candles
+ 38.830  -13 dB  a wick catches
+ 39.260  -13 dB  a wick catches
+ 39.710  -15 dB  his steps on stone
+ 40.150  -15 dB  his steps on stone
+ 40.590  -15 dB  his steps on stone
+ 41.030  -15 dB  his steps on stone
+ 41.050  -17 dB  his gown
+ 41.470  -16 dB  the flask
+ 41.950  -16 dB  fingers on the wrist
+ 42.070  -16 dB  the pulse
+ 42.290  -16 dB  the pulse
+ 42.800  -15 dB  the wheel is pushed
+ 43.100  -15 dB  the wheel is pushed
+ 43.460  -21 dB  a finger on parchment
+ 43.680  -21 dB  a finger on parchment
+ 43.900  -21 dB  a finger on parchment
+ 44.150  -22 dB  a sigh
+ 44.560  -11 dB  the leaf turns
+ 45.000  -15 dB  a pen draws the coast
+ 45.220  -15 dB  a pen draws the coast
+ 45.330  -15 dB  a pen draws the coast
+ 45.440  -15 dB  a pen draws the coast
+ 45.660  -15 dB  a pen draws the coast
+ 45.770  -15 dB  a pen draws the coast
+ 45.900  -11 dB  ink becomes water
+ 46.700  -8 dB  the wave breaks
+ 47.000  -19 dB  the storm
+ 47.210  -10 dB  the bow slams
+ 47.310  -21 dB  timbers
+ 47.650  -10 dB  the bow slams
+ 47.750  -21 dB  timbers
+ 48.090  -10 dB  the bow slams
+ 48.190  -21 dB  timbers
+ 48.400  -11 dB  water over us
+ 48.600  -18 dB  it drains
+ 49.410  -10 dB  the sail cracks
+ 49.960  -10 dB  ship's biscuit in the bowl
+ 50.000  -17 dB  the hull works
+ 50.180  -15 dB  the lantern jerks
+ 50.620  -19 dB  the hull
+ 51.050  -17 dB  the flame goes out
+ 51.206  -8 dB  the crate lands
+ 51.420  -16 dB  hands on the lid
+ 51.460  -19 dB  the tackle
+ 51.728  -10 dB  iron under the lid
+ 51.940  -11 dB  nails give
+ 52.055  -8 dB  the lid flies
+ 52.169  -11 dB  fruit on the planks
+ 52.279  -11 dB  fruit on the planks
+ 52.330  -14 dB  and all the rest
+ 52.390  -12 dB  fruit on the planks
+ 52.500  -12 dB  fruit on the planks
+ 52.610  -12 dB  fruit on the planks
+ 52.721  -12 dB  fruit on the planks
+ 52.831  -12 dB  fruit on the planks
+ 53.167  -13 dB  fruit on the planks
+ 54.265  -14 dB  he bites
+ 54.710  -11 dB  the knife on the board
+ 54.926  -13 dB  two halves
+ 55.250  -15 dB  into the fruit
+ 55.700  -16 dB  into the juice
+ 56.250  -17 dB  a light ties the strands
+ 56.471  -17 dB  a light ties the strands
+ 56.691  -17 dB  a light ties the strands
+ 57.022  -17 dB  a light ties the strands
+ 57.243  -17 dB  a light ties the strands
+ 57.574  -17 dB  a light ties the strands
+ 57.794  -17 dB  a light ties the strands
+ 58.015  -17 dB  a light ties the strands
+ 58.100  -16 dB  the letter leaves its place
+ 58.235  -17 dB  a light ties the strands
+ 58.677  -10 dB  the V lands
