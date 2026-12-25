@@ -1,0 +1,9 @@
+"""python3 bench.py DIR : the finished files against the approved V1B"""
+import sys, numpy as np, soundfile as sf, pyloudnorm as pyln, warnings; warnings.filterwarnings("ignore")
+from scipy.signal import butter, sosfiltfilt, resample_poly
+SR = 48000; d = int(600 / 134 * SR); M = pyln.Meter(SR); q = lambda z: 10 * np.log10(np.mean(z ** 2) + 1e-14); B = lambda x, a, b: sosfiltfilt(butter(4, [a, b], "band", fs=SR, output="sos"), x, axis=0); L = M.integrated_loudness
+V = sf.read("../../previews_v3_choir/SCROFULA_ROYAL_TOUCH_V1B_CROWD_HOOK_CHOIR_NARRATED.wav")[0]; o = lambda x: np.array([q(B(x[d:], f / 2 ** .5, min(f * 2 ** .5, 23000))) for f in (45, 63, 90, 125, 180, 250, 355, 500, 710, 1000, 1400, 2000, 2800, 4000, 5600, 8000, 11300)]) - L(x[d:])
+for n in ("NARRATED", "INSTRUMENTAL", "NO_CHOIR"):
+    y, _ = sf.read(f"{sys.argv[1]}/SCROFULA_V2_REBUILT_{n}.wav"); s = y[d:]; m = np.repeat(s.mean(1)[:, None], 2, 1); print("%-12s %d samples | whole %.1f, drop %.1f LUFS, TP %.2f | voice part %.1f, breath %.1f, first two beats %.1f | crest %.1f | mono %+.2f, phone (350-9000, mono) %+.2f LU" % (n, len(y), L(y), L(s), 20 * np.log10(np.abs(resample_poly(y, 4, 1, axis=0)).max()), L(y[5760:192480]), L(y[d - 21493:d]), L(y[d:d + 42985]), 20 * np.log10(np.abs(s.mean(1)).max()) - q(s.mean(1)), L(m) - L(s), L(B(m, 350, 9000)) - L(s)))
+y, _ = sf.read(f"{sys.argv[1]}/SCROFULA_V2_REBUILT_NARRATED.wav"); print("V1B          whole %.1f, drop %.1f, voice part %.1f, breath %.1f, first two beats %.1f, crest %.1f" % (L(V), L(V[d:]), L(V[5760:192480]), L(V[d - 21493:d]), L(V[d:d + 42985]), 20 * np.log10(np.abs(V[d:].mean(1)).max()) - q(V[d:].mean(1))))
+print("bands (Hz)   45   63   90  125  180  250  355  500  710   1k 1k4   2k  2k8   4k  5k6   8k  11k\nnew - V1B  ", " ".join("%+4.0f" % w for w in o(y) - o(V)))

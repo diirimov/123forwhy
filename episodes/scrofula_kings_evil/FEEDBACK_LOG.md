@@ -37,3 +37,9 @@
 
 - Full text: `BRIEF_V1B_VOWEL_FIX.md`. LOCKED besides that: beat, bass, narrator, drop, melody, arrangement, choir melody and rhythm. V1A was not chosen.
 - Answer: `music/previews_v4_v1b_open_vowel/`. Cause: high medium-loud takes with no overtones above 1.8 kHz, long slides that bend the vowel, the same recording doubled. No verdict yet.
+
+## 2026-12-25, the "Mmmm" is still there: rebuild from scratch
+> The unwanted "Mmmm" sound is STILL present in the latest OPEN VOWEL version. Interestingly, the isolated choir file sounds clean. The problem seems to appear when everything is combined in the final mix. (...) I absolutely love the musical concept of V1B, so preserve its creative direction.
+
+- Full text: `BRIEF_V2_REBUILD.md`. Answer: `music/v2_rebuilt/` (narrated, instrumental, no choir). No verdict yet.
+- Cause: the arrangement, not the choir. Harpsichord and synth held the tune an octave below, in the singers' register, and the violins covered the bright part of the vowel. Lesson: a fault that is gone when a layer is soloed is masking; look at what the OTHER layers do in its register before treating the layer.
