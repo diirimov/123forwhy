@@ -34,3 +34,12 @@
 - **V1 of the full film "has been reviewed and approved for targeted improvements. The overall visual quality is excellent."** Brief: `BRIEF_V2.md` (verbatim). V2 is a refinement in its own folder `film_v2/`; V1 (`film/`, `SCURVY_FULL_V1_1080P60.mp4`) stays as it is.
 - Praised by name: art direction, environments, character designs, lighting, medical animation, the title sequence ("one of the strongest sequences"), the depth-of-field change between tooth and eyes, bleeding gums, bruises, the physician's room, the map transition, storm and ship, the citrus reveal, and the V that falls in the opening and returns in VITAMIN C ("brilliant").
 - Criticised: the hook must return to the channel's documentary formula ("In the 1400s, ..."); the finger on the scar looked as if he opened the wound himself; captions about missing fresh food were repetitive; the wooden pegs in his mouth were confusing and "unintentionally comedic"; the collapse needs weight and momentum; the physician should act; the orange tree in his book gave the answer away.
+- **Delivered 2026-12-25: `SCURVY_FULL_V2_1080P60.mp4`** (3600 frames, 60.000 s, 60 fps, 95 MB, -13.3 LUFS, true peak -1.9 dBTP after AAC). New narration 0.04-5.38 s (Kokoro bm_george 1.19); "reopen" on beat 11. Checked on the encoded file: no black frames, no frozen stretches, no one-frame jumps, no clipping, the whole sentence recognised. Title sequence, sea chart, ship and the vitamin C ending compared frame by frame with V1: identical.
+- Lessons of this round:
+  - an object between the teeth needs no second look when it is food: bread with a tooth in it reads at once, wooden pegs did not;
+  - a hand near a wound looks like its cause: symptoms must happen by themselves, with nobody touching them;
+  - never let the solution appear before the reveal, not even as decoration;
+  - time passes most clearly when one framing loses something on every beat (the bowl, the hooks);
+  - a fall works when it is planned as weight: step, knee, staff, reach, hip, shoulder, head, and somebody who runs;
+  - a voice over a drop: duck only the speech band (250-5000 Hz) and leave kick and bass alone.
+- Known at delivery: motion and sound were judged from frames, strips and measurements, never watched or heard. "Demonic Faces" is on no branch, so it could not be studied. Status: waiting for the user's verdict.
