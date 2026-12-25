@@ -1,8 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hl_set','lj_set','kt_set']</script><script src="lab/_page.js"></script><script>
-window.ready=(async()=>{await jfFonts();initPost();vapInit();KT.pap={f:ktPaperArt(0),b:ktPaperArt(1)};KT.papLines=ktPaperArt(0,26,1);KT.kite={};for(const k of 'pntf')KT.kite[k]=ktKiteArt(k);})();
-window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#d8b078';ctx.fillRect(0,0,W,H);
- if(t<1){ const cam={x:0,y:100,z:400,f:6000,hy:960},pr=camPr(cam),fo=t*Math.PI; const fn=(u,v)=>{let X=(u-0.5)*22,Y=(0.5-v)*33,Z=0; if(X<0){const a=fo;return [X*Math.cos(a)-16,100+Y+28,-X*Math.sin(a)];} return [X-16,100+Y+28,0];}; ktSheet(ctx,pr,fn,KT.pap,{L:[0.74,0.42,0.40]});
-  ktSheet(ctx,pr,(u,v)=>[16+(u-.5)*22,128+(0.5-v)*33*Math.cos(1),-(0.5-v)*33*Math.sin(1)],KT.pap,{L:[0.74,0.42,-0.40]});
-  ['p','n','t','f'].forEach((k,i)=>{const q={x:150+i*260,y:1000,s:8,rot:0.1*i,yaw:0.4,pitch:0.2,ph:t*10};ktKite(ctx,q,KT.kite[k],0);ktKite(ctx,Object.assign({},q,{y:1300,yaw:0}),KT.kite[k],1);ktKite(ctx,Object.assign({},q,{y:1600,yaw:0,back:1}),KT.kite[k],0);}); }
- else { ktKite(ctx,{x:540,y:560,s:24,rot:0.12,yaw:0.3,pitch:0.1,ph:t*8},KT.kite.p,t%1>.5?1:0); ktTail(ctx,[560,1050],1.2,700,24,t,{cloth:3.6}); ktKite(ctx,{x:250,y:1500,s:9,rot:-0.12,yaw:0.3,pitch:0.1,ph:t*8},KT.kite.n); ktTail(ctx,[250,1670],1.2,260,9,t,{}); }
-};</script></body></html>
