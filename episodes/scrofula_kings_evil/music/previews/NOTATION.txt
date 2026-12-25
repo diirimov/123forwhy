@@ -1,0 +1,238 @@
+
+=== SCROFULA_V1_ROYAL_TOUCH  134 BPM  D minor (harmonic, with the Neapolitan E flat)  swing 0.515
+
+bar 1  0.00 s  chords: Dm@0 Gm6@8   the bow (harpsichord) and the answer (violas and cellos); bass, full drums
+   bass      .   .   D2  -   | .   D3  D2  D2  | .   .   G1  -   | .   G2  G1  C#2
+   lead      D5  E5  F5  -   | A5  -   F5  -   | .   Bb5 -   A5  | G5  -   E5  -  
+bar 2  1.79 s  chords: Dm@0 A@8   
+   bass      .   .   D2  -   | .   D3  D2  D2  | .   .   A1  A2  | .   A1  -   A1 
+   lead      D5  E5  F5  -   | A5  -   F5  -   | .   G5  -   E5  | C#5 -   A4  -  
+   choir     .   .   .   .   | .   .   .   .   | .   E5  -   .   | .   .   .   .  
+bar 3  3.58 s  chords: Bb@0 C@8   lift: open hats, tambourine
+   bass      .   .   Bb1 -   | .   Bb2 Bb1 B1  | .   .   C2  -   | .   C3  C2  Bb1
+   lead      Bb4 C5  D5  -   | F5  -   D5  -   | .   G5  -   F5  | E5  -   C5  -  
+bar 4  5.37 s  chords: A@0   the run; the kick holds its breath for one beat
+   bass      .   .   A1  -   | .   A2  A1  A1  | .   A1  A2  G2  | E2  -   C#2 -  
+   lead      A4  Bb4 C#5 -   | E5  -   C#5 -   | .   E5  F5  G5  | Bb5 -   C#6 -  
+   choir     E5  -   .   .   | .   .   .   .   | .   .   .   .   | E5  -   E5  -  
+bar 5  7.16 s  chords: Dm@0 Gm@8   DROP: saws, choir, brass, strings in 16ths
+   bass      .   .   D2  -   | .   D3  D2  D2  | .   .   G1  -   | .   G2  G1  Bb1
+   lead      D5  E5  F5  -   | A5  -   F5  -   | .   D6  -   C6  | Bb5 -   G5  -  
+   choir     F5  -   .   .   | .   .   .   .   | .   D5  -   .   | .   .   .   .  
+bar 6  8.96 s  chords: A@0 F@8   
+   bass      .   .   A1  -   | .   A2  A1  G1  | .   .   F1  F2  | .   F1  -   D2 
+   lead      .   .   E5  -   | G5  -   Bb5 -   | .   C6  -   Bb5 | A5  -   F5  -  
+   choir     .   .   .   .   | .   .   .   .   | .   F5  -   .   | .   .   .   .  
+bar 7  10.75 s  chords: Eb@0 Cm@8   THE EVIL: E flat major, the highest note
+   bass      .   .   Eb2 -   | .   Eb3 Eb2 D2  | .   .   C2  -   | .   C3  C2  Bb1
+   lead      G5  A5  Bb5 -   | Eb6 -   Bb5 -   | .   Eb6 -   D6  | C6  -   Bb5 -  
+   choir     Eb5 -   -   -   | -   -   -   .   | Eb5 -   -   -   | -   -   -   .  
+bar 8  12.54 s  chords: A@0   
+   bass      .   .   A1  -   | .   A2  A1  A1  | .   .   A1  A2  | .   A1  -   A1 
+   lead      E5  F5  G5  -   | Bb5 -   G5  -   | .   A5  -   G5  | E5  -   C#5 -  
+   choir     .   .   .   .   | .   .   .   .   | .   E5  -   .   | .   .   .   .  
+bar 9  14.33 s  chords: Bb@0 Gm6@8   roles change on a chord nobody expects: the strings call, the harpsichord answers and runs
+   bass      .   .   Bb1 -   | .   Bb2 Bb1 A1  | .   .   G1  -   | .   G2  G1  C#2
+   lead      D5  E5  F5  -   | A5  -   F5  -   | .   Bb5 -   A5  | G5  -   E5  -  
+   choir     .   .   .   .   | .   .   .   .   | .   E5  -   .   | .   .   .   .  
+bar 10  16.12 s  chords: Dm@0 A@8   
+   bass      .   .   D2  -   | .   D3  D2  D2  | .   .   A1  A2  | .   A1  -   A1 
+   lead      D5  E5  F5  -   | A5  -   F5  -   | .   G5  -   E5  | C#5 -   A4  -  
+   choir     .   .   .   .   | .   .   .   .   | .   E5  -   .   | .   .   .   .  
+bar 11  17.91 s  chords: Bb@0 C@8   
+   bass      .   .   Bb1 -   | .   Bb2 Bb1 B1  | .   .   C2  -   | .   C3  C2  Bb1
+   lead      Bb4 C5  D5  -   | F5  -   D5  -   | .   G5  -   F5  | E5  -   G5  -  
+   choir     .   .   .   .   | .   .   .   .   | .   E5  -   .   | .   .   .   .  
+bar 12  19.70 s  chords: A@0   the run
+   bass      .   .   A1  -   | .   A2  A1  A1  | .   A1  A2  G2  | E2  -   C#2 -  
+   lead      A4  Bb4 C#5 -   | E5  -   C#5 -   | .   E5  F5  G5  | Bb5 -   C#6 -  
+   choir     E5  -   .   .   | .   .   .   .   | .   .   .   .   | E5  -   E5  -  
+bar 13  21.49 s  chords: F@0 C@8   second theme
+   bass      .   .   F1  -   | .   F2  F1  F1  | .   .   C2  -   | .   C3  C2  C#2
+   lead      A5  -   -   A5  | -   -   C6  -   | Bb5 -   -   A5  | G5  -   E5  -  
+   choir     F5  -   -   -   | -   -   -   .   | .   .   .   .   | .   .   .   .  
+bar 14  23.28 s  chords: Dm@0 A@8   
+   bass      .   .   D2  -   | .   D3  D2  D2  | .   .   A1  A2  | .   A1  -   A1 
+   lead      F5  -   -   F5  | -   -   A5  -   | G5  -   -   F5  | E5  -   C#5 -  
+   choir     F5  -   -   -   | -   -   -   .   | .   .   .   .   | .   .   .   .  
+bar 15  25.07 s  chords: Bb@0 Dm@8   
+   bass      .   .   Bb1 -   | .   Bb2 Bb1 C2  | .   .   D2  -   | .   D3  D2  D2 
+   lead      D5  -   -   F5  | -   -   Bb5 -   | A5  -   -   G5  | F5  -   D5  -  
+   choir     D5  -   -   -   | -   -   -   .   | .   .   .   .   | .   .   .   .  
+bar 16  26.87 s  chords: Eb@0 A@8   
+   bass      .   .   Eb2 -   | .   Eb3 Eb2 Eb2 | .   A1  A2  G2  | E2  -   C#2 -  
+   lead      G5  -   -   Bb5 | -   -   Eb6 -   | D6  -   C#6 A5  | E5  G5  A5  C#6
+   choir     Eb5 -   -   -   | -   -   -   .   | .   .   .   .   | .   .   .   .  
+
+=== SCROFULA_V2_THE_KINGS_EVIL  136 BPM  G minor (harmonic, with the flat second A flat)  swing 0.5
+
+bar 1  0.00 s  chords: Gm@0 D@9   the riff: hands in three, kick in four, the bass on 3 and 6
+   bass      .   .   .   G1  | .   .   G1  -   | .   .   A2  D2  | .   .   F#1 -  
+   lead      G5  -   .   Bb5 | -   .   A5  -   | .   Eb6 -   .   | F#5 -   A5  -  
+   knock     .   .   D5  .   | .   D5  .   .   | D5  .   .   D5  | .   .   .   .  
+   voices    .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   D4  -  
+bar 2  1.76 s  chords: Gm@0 F@9   
+   bass      .   .   .   G1  | .   .   G1  -   | .   .   F2  F1  | .   .   F1  -  
+   lead      G5  -   .   Bb5 | -   .   A5  -   | .   C6  -   .   | A5  -   F5  -  
+   knock     .   .   D5  .   | .   D5  .   .   | D5  .   .   D5  | .   .   .   .  
+   voices    .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   C4  -  
+   high voice .   .   .   .   | D5  -   -   .   | .   .   .   .   | .   .   .   .  
+bar 3  3.53 s  chords: Gm@0 Eb@11 D@14   violas and cellos dig in; the men answer
+   bass      .   .   .   G1  | .   .   G1  -   | .   .   G2  Eb2 | .   .   D2  -  
+   lead      G5  -   .   Bb5 | -   .   A5  -   | .   G5  -   .   | Eb6 -   D6  -  
+   knock     .   .   D5  .   | .   D5  .   .   | D5  .   .   Eb5 | .   .   .   .  
+   voices    .   .   .   .   | .   .   D4  -   | .   .   .   .   | .   .   D4  -  
+bar 4  5.29 s  chords: Gm@0 F@3 Eb@6 Ab@9   BREAK 1: everybody strikes together; A flat: the evil; the voices fall
+   bass      G1  -   -   F1  | -   -   Eb2 -   | -   Ab1 -   -   | -   -   D2  F#1
+   lead      Bb5 -   -   C6  | -   -   Bb5 -   | -   Ab5 -   -   | C6  Bb5 Ab5 F#5
+   voices    Bb4 .   .   A4  | .   .   G4  .   | .   C5  -   -   | -   -   .   .  
+bar 5  7.06 s  chords: Gm@0 F@8 D@11   DROP: a bowed voice over the riff, tambourine, all drums
+   bass      .   .   .   G1  | .   .   G1  -   | .   .   F2  D2  | .   .   F#1 -  
+   lead      G5  -   .   Bb5 | -   .   A5  -   | .   C6  -   .   | F#5 -   A5  -  
+   knock     .   .   D5  .   | .   D5  .   .   | D5  .   .   D5  | .   .   .   .  
+   song      D6  -   -   -   | -   -   Eb6 D6  | C6  -   -   Bb5 | A5  -   -   -  
+   voices    .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   C4  -  
+bar 6  8.82 s  chords: Gm@0 D@8   
+   bass      .   .   .   G1  | .   .   G1  -   | .   .   D3  D2  | .   .   F#1 -  
+   lead      G5  -   .   Bb5 | -   .   A5  -   | .   Eb6 -   .   | F#5 -   A5  -  
+   knock     .   .   D5  .   | .   D5  .   .   | D5  .   .   C5  | .   .   .   .  
+   song      Bb5 -   -   -   | -   -   C6  Bb5 | A5  -   -   G5  | F#5 -   -   -  
+   voices    .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   A3  -  
+   high voice .   .   .   .   | F5  -   -   .   | .   .   .   .   | .   .   .   .  
+bar 7  10.59 s  chords: Eb@0 Ab@8   
+   bass      .   .   .   Eb2 | .   .   Eb2 -   | .   .   Ab2 Ab1 | .   .   Ab1 -  
+   lead      G5  -   .   Bb5 | -   .   Ab5 -   | .   Eb6 -   .   | Ab5 -   C6  -  
+   knock     .   .   Eb5 .   | .   Eb5 .   .   | Eb5 .   .   Eb5 | .   .   .   .  
+   song      G5  -   -   -   | -   -   Ab5 Bb5 | C6  -   -   Bb5 | Ab5 -   -   -  
+   voices    .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   Eb4 -  
+bar 8  12.35 s  chords: Gm@0 Cm@8 D@12   BREAK 2: the saltarello, three to a beat
+   bass      .   .   G1  .   | .   .   G1  .   | .   C2  C2  .   | .   F#1 D2  .  
+   lead      D6  C6  Bb5 .   | A5  Bb5 C6  .   | Bb5 A5  G5  .   | F#5 G5  A5  .  
+   voices    .   .   .   .   | .   .   .   .   | Eb4 -   .   .   | D4  -   .   .  
+bar 9  14.12 s  chords: Eb@0 D@11   the riff goes on over E flat, in three octaves
+   bass      .   .   .   Eb2 | .   .   Eb2 -   | .   .   Eb3 D2  | .   .   F#1 -  
+   lead      G5  -   .   Bb5 | -   .   A5  -   | .   Eb6 -   .   | F#5 -   A5  -  
+   knock     .   .   Eb5 .   | .   Eb5 .   .   | Eb5 .   .   D5  | .   .   .   .  
+   voices    G4  -   -   -   | -   -   -   -   | .   .   .   .   | .   .   D4  -  
+bar 10  15.88 s  chords: Gm@0 F@9   
+   bass      .   .   .   G1  | .   .   G1  -   | .   .   F2  F1  | .   .   F1  -  
+   lead      G5  -   .   Bb5 | -   .   A5  -   | .   C6  -   .   | A5  -   F5  -  
+   knock     .   .   D5  .   | .   D5  .   .   | D5  .   .   D5  | .   .   .   .  
+   voices    .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   C4  -  
+   high voice .   .   .   .   | G5  -   -   .   | .   .   .   .   | .   .   .   .  
+bar 11  17.65 s  chords: Gm@0 Eb@11 D@14   
+   bass      .   .   .   G1  | .   .   G1  -   | .   .   G2  Eb2 | .   .   D2  -  
+   lead      G5  -   .   Bb5 | -   .   A5  -   | .   G5  -   .   | Eb6 -   D6  -  
+   knock     .   .   D5  .   | .   D5  .   .   | D5  .   .   Eb5 | .   .   .   .  
+   voices    .   .   .   .   | .   .   D4  -   | .   .   .   .   | .   .   D4  -  
+bar 12  19.41 s  chords: Gm@0 D@12   BREAK 3: the bass plays the riff
+   bass      G1  -   D2  Bb1 | -   D2  A1  -   | D2  D2  -   D2  | F#1 -   A1  -  
+   lead      .   .   D6  .   | .   D6  .   .   | D6  .   .   D6  | .   C6  .   Bb5
+   low riff  G1  -   D2  Bb1 | -   D2  A1  -   | D2  D2  -   D2  | F#1 -   A1  -  
+bar 13  21.18 s  chords: Eb@0 Ab@8   second theme
+   bass      .   .   .   Eb2 | .   .   Eb2 -   | .   .   Ab2 Ab1 | .   .   Ab1 -  
+   lead      G5  -   .   Bb5 | -   .   Ab5 -   | .   Eb6 -   .   | Ab5 -   C6  -  
+   knock     .   .   Eb5 .   | .   Eb5 .   .   | Eb5 .   .   Eb5 | .   .   .   .  
+   song      G5  -   -   -   | -   -   Bb5 -   | C6  -   -   -   | -   -   Ab5 -  
+   voices    Eb4 -   -   -   | -   -   -   .   | .   .   .   .   | .   .   .   .  
+bar 14  22.94 s  chords: F@0 Gm@8   
+   bass      .   .   .   F1  | .   .   F1  -   | .   .   G2  G1  | .   .   G1  -  
+   lead      A5  -   .   C6  | -   .   D6  -   | .   Bb5 -   .   | A5  -   G5  -  
+   knock     .   .   F5  .   | .   F5  .   .   | D5  .   .   D5  | .   .   .   .  
+   song      A5  -   -   -   | -   -   C6  -   | D6  -   -   -   | -   -   C6  -  
+   voices    A4  -   -   -   | -   -   -   .   | Bb4 -   -   -   | -   -   -   .  
+   high voice .   .   .   .   | F5  -   -   .   | .   .   .   .   | .   .   .   .  
+bar 15  24.71 s  chords: Gm@0 D@9   
+   bass      .   .   .   G1  | .   .   G1  -   | .   .   A2  D2  | .   .   F#1 -  
+   lead      G5  -   .   Bb5 | -   .   A5  -   | .   Eb6 -   .   | F#5 -   A5  -  
+   knock     .   .   D5  .   | .   D5  .   .   | D5  .   .   D5  | .   .   .   .  
+   song      Bb5 -   -   -   | -   -   D6  -   | C6  -   -   -   | A5  -   -   -  
+bar 16  26.47 s  chords: Gm@0 F@3 Eb@6 Ab@9   
+   bass      G1  -   -   F1  | -   -   Eb2 -   | -   Ab1 -   -   | -   -   D2  F#1
+   lead      Bb5 -   -   C6  | -   -   Bb5 -   | -   Ab5 -   -   | C6  Bb5 Ab5 F#5
+   voices    Bb4 .   .   A4  | .   .   G4  .   | .   C5  -   -   | -   -   .   .  
+
+=== SCROFULA_V3_GOLDEN_CURSE  132 BPM  A minor (with D sharp and G sharp)  swing 0.575
+
+bar 1  0.00 s  chords: Am@0   the crooked stair: violin, rolling bass, full drums
+   bass      A1  .   A1  A2  | .   .   G1  A1  | -   -   A1  A2  | .   E1  G1  G#1
+   lead      E5  -   D#5 D5  | -   C5  -   A4  | -   .   F5  .   | E5  -   C5  .  
+   bell      A5  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 2  1.82 s  chords: Am@0   the slide; a coin lands; the harpsichord answers
+   bass      A1  .   A1  A2  | .   .   C2  D2  | -   -   E2  -   | .   .   A1  G1 
+   lead      A4  -   .   C5  | -   .   E5  -   | -   .   .   .   | .   .   .   .  
+   answer    .   .   .   .   | .   .   .   .   | .   A5  C6  -   | E6  D#6 C6  A5 
+   coin      .   .   .   .   | .   .   .   .   | E7  -   .   .   | .   .   .   .  
+bar 3  3.64 s  chords: F@0 E7@12   
+   bass      F1  .   F1  F2  | .   .   C2  F1  | -   -   F1  -   | E1  E2  E1  G#1
+   lead      E5  -   D#5 D5  | -   C5  -   A4  | -   .   F5  .   | E5  -   G#4 .  
+   bell      A5  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 4  5.45 s  chords: Am@0 Dm@6 E7@9   coin, answer over E7; one beat without a kick
+   bass      A1  .   A1  A2  | .   .   D2  -   | .   E1  E1  -   | E2  .   F#1 G#1
+   lead      A4  -   .   C5  | -   .   F5  -   | -   .   .   .   | .   .   .   .  
+   answer    .   .   .   .   | .   .   .   .   | .   G#5 B5  -   | D6  C6  B5  G#5
+   coin      .   .   .   .   | .   .   .   .   | D7  -   .   .   | .   .   .   .  
+bar 5  7.27 s  chords: Am@0   DROP: violins an octave up, disco strings, brass
+   bass      A1  .   A1  A2  | .   .   G1  A1  | -   -   A1  A2  | .   E1  G1  G#1
+   lead      E5  -   D#5 D5  | -   C5  -   A4  | -   .   F5  .   | E5  -   C5  .  
+   strings   A5  -   -   -   | -   -   -   -   | C6  -   -   -   | -   -   -   -  
+   bell      E6  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 6  9.09 s  chords: Am@0   
+   bass      A1  .   A1  A2  | .   .   C2  D2  | -   -   A1  A2  | .   A1  B1  B1 
+   lead      A4  -   B4  C5  | -   .   E5  -   | -   .   .   .   | .   .   .   .  
+   answer    .   .   .   .   | .   .   .   .   | .   A5  C6  -   | D6  D#6 E6  F#6
+   strings   C6  -   -   -   | -   -   -   -   | E6  -   -   -   | .   .   .   .  
+bar 7  10.91 s  chords: C@0 G@12   the stair a third higher
+   bass      C2  .   C2  C3  | .   .   G1  C2  | -   -   C2  -   | G1  G2  F1  G#1
+   lead      G5  -   F#5 F5  | -   E5  -   C5  | -   .   A5  .   | G5  -   B4  .  
+   strings   C6  -   -   -   | -   -   -   -   | -   -   -   .   | D6  -   -   -  
+   bell      E6  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 8  12.73 s  chords: Am@0 E7@6   
+   bass      A1  .   A1  A2  | .   .   E1  -   | E2  E1  E1  -   | E2  D2  B1  E1 
+   lead      C5  -   .   E5  | -   .   G#5 -   | -   .   .   .   | .   .   .   .  
+   answer    .   .   .   .   | .   .   .   .   | .   B5  D6  -   | F6  E6  D6  B5 
+   strings   E6  -   -   -   | -   -   D6  -   | -   -   -   -   | .   .   .   .  
+   coin      .   .   .   .   | .   .   .   .   | D7  -   .   .   | .   .   .   .  
+bar 9  14.55 s  chords: F@0 Am@9   roles change on an F nobody expects: the harpsichord has the tune, the violin answers
+   bass      F1  .   F1  F2  | .   .   C2  F1  | -   G1  A1  -   | .   E1  G1  G#1
+   lead      .   .   .   .   | .   .   .   .   | .   A5  C6  -   | E6  D#6 C6  A5 
+   answer    E5  -   D#5 D5  | -   C5  -   A4  | -   .   .   .   | .   .   .   .  
+   strings   C6  -   -   -   | -   -   -   -   | -   E6  -   -   | -   -   -   -  
+bar 10  16.36 s  chords: Am@0   
+   bass      A1  .   A1  A2  | .   .   C2  D2  | -   -   E2  -   | .   .   A1  G1 
+   lead      .   .   .   .   | .   .   .   .   | G5  E5  A5  -   | -   -   .   .  
+   answer    A4  -   .   C5  | -   .   E5  -   | .   .   .   .   | .   .   .   .  
+   strings   D6  -   -   -   | -   -   -   -   | C6  -   -   -   | -   -   -   -  
+   coin      .   .   .   .   | .   .   .   .   | E7  -   .   .   | .   .   .   .  
+bar 11  18.18 s  chords: F@0 E7@9   
+   bass      F1  .   F1  F2  | .   .   C2  F1  | -   E1  E1  -   | .   E2  D2  B1 
+   lead      .   .   .   .   | .   .   .   .   | .   G#5 B5  -   | D6  C6  B5  G#5
+   answer    E5  -   D#5 D5  | -   C5  -   A4  | -   .   .   .   | .   .   .   .  
+   strings   C6  -   -   -   | -   -   -   -   | -   B5  -   -   | -   -   -   -  
+   bell      A5  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 12  20.00 s  chords: Am@0 Dm@6 E7@12   
+   bass      A1  .   A1  A2  | .   .   D2  -   | .   D2  C2  -   | E1  E2  D2  C#2
+   lead      A4  -   .   C5  | -   .   F5  -   | -   E5  D5  .   | C5  B4  G#4 .  
+   strings   C6  -   -   -   | -   -   D6  -   | -   -   -   -   | E6  -   -   -  
+bar 13  21.82 s  chords: Dm@0 G@8   second theme
+   bass      D2  .   D2  D3  | .   .   C2  D2  | G1  .   G1  G2  | .   F1  G1  G#1
+   lead      A5  -   F5  -   | -   D5  -   -   | G5  -   E5  -   | -   D5  -   .  
+   strings   F6  -   -   -   | -   -   -   -   | D6  -   -   -   | -   -   -   -  
+   bell      D6  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 14  23.64 s  chords: Am@0   
+   bass      A1  .   A1  A2  | .   .   G1  A1  | -   -   A1  A2  | .   A1  B1  C#2
+   lead      E5  -   C5  -   | -   A4  -   -   | .   .   .   .   | .   .   .   .  
+   answer    .   .   .   .   | .   .   .   .   | .   A5  C6  -   | E6  D#6 C6  A5 
+   strings   E6  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
+   coin      .   .   .   .   | .   .   .   .   | E7  -   .   .   | .   .   .   .  
+bar 15  25.45 s  chords: Dm@0 Am@8 E7@14   
+   bass      D2  .   D2  D3  | .   .   C2  D2  | A1  .   A1  A2  | .   G1  F#1 F1 
+   lead      F5  -   D5  -   | -   B4  -   -   | E5  -   C5  -   | -   B4  -   .  
+   strings   F6  -   -   -   | -   -   -   -   | E6  -   -   -   | -   -   -   -  
+   bell      D6  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 16  27.27 s  chords: E7@0   
+   bass      E1  .   E1  E2  | .   .   E1  -   | .   E1  E1  -   | E2  .   F#1 G#1
+   lead      G#4 -   .   B4  | -   .   E5  -   | -   .   .   .   | .   .   .   .  
+   answer    .   .   .   .   | .   .   .   .   | .   G#5 B5  -   | D6  C6  B5  G#5
+   strings   D6  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
+   coin      .   .   .   .   | .   .   .   .   | D7  -   .   .   | .   .   .   .  
