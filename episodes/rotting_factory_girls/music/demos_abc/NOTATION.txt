@@ -1,0 +1,158 @@
+
+=== A_ROTTING_FACTORY_GIRLS  136.0 BPM  E minor (sharp)  swing 0.5
+
+bar -3  -0.88 s  chords: Em@0   a match is struck; one violin, a clock, a kick behind the wall
+   heart     .   .   .   .   | .   .   .   .   | C2  .   .   .   | C2  .   .   .  
+   lead      .   .   .   .   | .   .   .   .   | B4  -   B4  -   | C5  -   -   -  
+bar -2  0.88 s  chords: Em@0   further down, the F natural
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+   lead      A4  -   A4  -   | G4  -   -   -   | A4  -   A4  -   | B4  -   -   -  
+bar -1  2.65 s  chords: Am@0   up
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+   lead      G4  -   F4  E4  | -   -   -   -   | C5  -   C5  -   | E5  -   -   -  
+bar 0  4.41 s  chords: B7@0   four quick steps up; one beat: only a match
+   heart     C2  .   .   .   | C2  .   .   .   | .   .   .   .   | .   .   .   .  
+   lead      D5  -   C5  -   | A4  -   -   -   | B4  C5  D#5 F#5 | .   .   .   .  
+bar 1  6.18 s  chords: Em@0 C@4 Em@8   DROP: the whole street has the tune
+   bass      .   .   E2  -   | .   .   E2  E3  | .   .   E2  -   | .   .   G2  -  
+   lead      B4  -   B4  -   | C5  -   -   -   | A4  -   A4  -   | G4  -   -   -  
+bar 2  7.94 s  chords: Em@0 F@9 Em@11   
+   bass      .   .   E2  -   | .   .   E2  E3  | .   .   F2  E2  | .   .   E2  -  
+   lead      A4  -   A4  -   | B4  -   -   -   | G4  -   F4  E4  | -   -   -   -  
+bar 3  9.71 s  chords: Am@0   the tune climbs
+   bass      .   .   A1  -   | .   .   A1  A2  | .   .   A1  -   | .   B1  C2  -  
+   lead      C5  -   C5  -   | E5  -   -   -   | D5  -   C5  -   | A4  -   -   -  
+bar 4  11.47 s  chords: B7@0   half a beat: only a match
+   bass      .   .   B1  -   | .   .   F#2 -   | .   .   B1  -   | .   .   .   .  
+   lead      B4  -   C5  -   | D#5 -   -   -   | C5  -   D#5 -   | F#5 -   .   .  
+bar 5  13.24 s  chords: Em@0 C@4 Em@8   back in, the cellos answer
+   bass      .   .   E2  -   | .   .   E2  E3  | .   .   E2  -   | .   .   G2  -  
+   lead      B4  -   B4  -   | C5  -   -   -   | A4  -   A4  -   | G4  -   -   -  
+   answer    .   .   .   .   | E4  -   -   -   | G4  -   -   -   | -   -   -   -  
+bar 6  15.00 s  chords: Em@0 F@9 Em@11   
+   bass      .   .   E2  -   | .   .   E2  E3  | .   .   F2  E2  | .   .   E2  -  
+   lead      A4  -   A4  -   | B4  -   -   -   | G4  -   F4  E4  | -   -   -   -  
+   answer    .   .   .   .   | D4  -   -   -   | -   -   -   G4  | -   -   -   -  
+bar 7  16.76 s  chords: Am@0   
+   bass      .   .   A1  -   | .   .   A1  A2  | .   .   A1  -   | .   B1  C2  -  
+   lead      C5  -   C5  -   | E5  -   -   -   | D5  -   C5  -   | A4  -   -   -  
+   answer    .   .   .   .   | A4  -   -   -   | E4  -   -   -   | -   -   -   -  
+bar 8  18.53 s  chords: B7@0 Em@12   
+   bass      .   .   B1  -   | .   .   F#2 -   | .   .   B1  -   | .   D#2 E2  -  
+   lead      B4  -   C5  -   | D#5 -   -   -   | F#5 -   D#5 -   | E5  -   -   -  
+   answer    .   .   .   .   | F#4 -   -   -   | A4  -   -   -   | G4  -   -   -  
+bar 9  20.29 s  chords: Em@0 C@4 Em@8   the tune again
+   bass      .   .   E2  -   | .   .   E2  E3  | .   .   E2  -   | .   .   G2  -  
+   lead      B4  -   B4  -   | C5  -   -   -   | A4  -   A4  -   | G4  -   -   -  
+bar 10  22.06 s  chords: Em@0 F@9 Em@11   
+   bass      .   .   E2  -   | .   .   E2  E3  | .   .   F2  E2  | .   .   E2  -  
+   lead      A4  -   A4  -   | B4  -   -   -   | G4  -   F4  E4  | -   -   -   -  
+
+=== B_ROTTING_FACTORY_GIRLS  130.0 BPM  C minor  swing 0.5
+
+bar -2  0.00 s  chords: Cm@0   the factory behind a door: the frame goes down
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+   lead      C4  -   -   C4  | -   -   G3  -   | C4  -   -   C#4 | -   -   C4  -  
+bar -1  1.85 s  chords: Ab@0   too far down: the F sharp
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+   lead      C4  -   -   C4  | -   -   F#3 -   | G3  -   -   -   | -   -   .   .  
+bar 0  3.69 s  chords: G7@0   climbing out; a blow, steam: one beat
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | .   .   .   .  
+   lead      B3  -   -   D4  | -   -   F4  -   | Ab4 -   -   -   | .   .   .   .  
+bar 1  5.54 s  chords: Cm@0   DROP: all wheels turn
+   bass      .   .   C2  .   | .   C2  .   C3  | .   C2  C2  .   | .   Bb1 .   B1 
+   lead      C4  -   -   C4  | -   -   G3  -   | C4  -   -   C#4 | -   -   C4  -  
+bar 2  7.38 s  chords: Cm@0   three hammers answer; a glass sings
+   bass      .   .   C2  .   | .   C2  .   C3  | .   C2  C2  .   | .   Bb1 .   G1 
+   lead      C4  -   -   C4  | -   -   F#3 -   | G3  -   -   -   | -   -   .   .  
+   glow      .   .   .   .   | .   .   .   .   | Eb5 -   -   -   | D5  -   -   -  
+bar 3  9.23 s  chords: Ab@0   
+   bass      .   .   C2  .   | .   C2  .   C3  | .   C2  C2  .   | .   C3  .   C2 
+   lead      Eb4 -   -   Eb4 | -   -   Ab3 -   | Eb4 -   -   F4  | -   -   Eb4 -  
+bar 4  11.08 s  chords: G7@0   the machine jams: three blows
+   bass      .   .   G1  .   | .   G1  .   G2  | .   G1  G1  -   | .   .   .   .  
+   lead      B3  -   -   D4  | -   -   F4  -   | Ab4 -   -   -   | .   .   .   .  
+bar 5  12.92 s  chords: Cm@0   it runs again, the glass sings above
+   bass      .   .   C2  .   | .   C2  .   C3  | .   C2  C2  .   | .   Bb1 .   B1 
+   lead      C4  -   -   C4  | -   -   G3  -   | C4  -   -   C#4 | -   -   C4  -  
+   glow      .   .   .   .   | G5  -   -   -   | F#5 -   -   -   | -   -   -   -  
+bar 6  14.77 s  chords: Cm@0   
+   bass      .   .   C2  .   | .   C2  .   C3  | .   C2  C2  .   | .   Bb1 .   G1 
+   lead      C4  -   -   C4  | -   -   F#3 -   | G3  -   -   -   | -   -   .   .  
+   glow      G5  -   -   -   | -   -   .   .   | Eb5 -   -   -   | D5  -   -   -  
+bar 7  16.62 s  chords: Ab@0   
+   bass      .   .   C2  .   | .   C2  .   C3  | .   C2  C2  .   | .   C3  .   C2 
+   lead      Eb4 -   -   Eb4 | -   -   Ab3 -   | Eb4 -   -   F4  | -   -   Eb4 -  
+   glow      .   .   .   .   | C5  -   -   -   | Eb5 -   -   -   | -   -   -   -  
+bar 8  18.46 s  chords: G7@0   
+   bass      .   .   G1  .   | .   G1  .   G2  | .   G1  G1  .   | .   G2  .   B1 
+   lead      B3  -   -   D4  | -   -   F4  -   | Ab4 -   -   G4  | -   -   D4  -  
+   glow      D5  -   -   -   | -   -   -   -   | F5  -   -   -   | -   -   -   -  
+bar 9  20.31 s  chords: Cm@0   the riff again
+   bass      .   .   C2  .   | .   C2  .   C3  | .   C2  C2  .   | .   Bb1 .   B1 
+   lead      C4  -   -   C4  | -   -   G3  -   | C4  -   -   C#4 | -   -   C4  -  
+bar 10  22.15 s  chords: Cm@0   
+   bass      .   .   C2  .   | .   C2  .   C3  | .   C2  C2  .   | .   Bb1 .   G1 
+   lead      C4  -   -   C4  | -   -   F#3 -   | G3  -   -   -   | -   -   .   .  
+
+=== C_ROTTING_FACTORY_GIRLS  126.0 BPM  G minor (sharp)  swing 0.54
+
+bar -2  0.00 s  chords: D7@0   an old piano behind the bar; a knock where the last note should be
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+   bass      G2  -   -   .   | .   .   .   G2  | -   -   A#2 -   | -   .   .   .  
+   lead      G4  -   A#4 D5  | -   -   C#5 D5  | -   -   A#4 -   | G4  -   .   .  
+bar -1  1.90 s  chords: Cm@0   
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+   bass      F#2 -   -   .   | .   .   .   D2  | -   -   A2  -   | -   .   .   .  
+   lead      F#4 -   A4  C5  | -   -   B4  C5  | -   -   A4  -   | F#4 -   .   .  
+bar 0  3.81 s  chords: D7@0   the teeth fall out one by one; only the knock
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | .   .   .   .  
+   bass      D2  -   -   .   | .   .   .   D2  | -   -   F#2 -   | .   .   .   .  
+   lead      D5  -   C#5 -   | C5  -   B4  -   | A#4 -   A4  -   | G#4 -   .   .  
+bar 1  5.71 s  chords: Gm@0   DROP: the whole house
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   bass      G1  -   G2  G1  | .   G1  D2  G1  | .   G1  A#1 -   | D2  -   .   G1 
+   lead      G4  -   A#4 D5  | -   -   C#5 D5  | -   -   A#4 -   | G4  -   .   .  
+bar 2  7.62 s  chords: D7@0   
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   bass      F#1 -   F#2 F#1 | .   F#1 C2  D2  | .   D2  A1  -   | D2  -   .   D2 
+   lead      F#4 -   A4  C5  | -   -   B4  C5  | -   -   A4  -   | F#4 -   .   .  
+bar 3  9.52 s  chords: Cm@0   
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   bass      D#2 -   D#3 D#2 | .   D#2 G1  C2  | .   C2  C2  -   | G1  -   .   C#2
+   lead      G4  -   C5  D#5 | -   -   D5  D#5 | -   -   C5  -   | G4  -   .   .  
+bar 4  11.43 s  chords: D7@0   the teeth fall out one by one
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   bass      D2  -   D3  D2  | .   D2  .   D2  | .   D2  D2  -   | D2  -   .   F#1
+   lead      D5  -   C#5 C5  | -   -   B4  A#4 | -   -   A4  -   | G#4 -   .   .  
+bar 5  13.33 s  chords: Gm@0   again, with long strings
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   bass      G1  -   G2  G1  | .   G1  D2  G1  | .   G1  A#1 -   | D2  -   .   G1 
+   lead      G4  -   A#4 D5  | -   -   C#5 D5  | -   -   A#4 -   | G4  -   .   .  
+   song      D5  -   -   -   | -   -   -   A#4 | -   -   -   -   | -   -   -   -  
+bar 6  15.24 s  chords: D7@0   
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   bass      F#1 -   F#2 F#1 | .   F#1 C2  D2  | .   D2  A1  -   | D2  -   .   D2 
+   lead      F#4 -   A4  C5  | -   -   B4  C5  | -   -   A4  -   | F#4 -   .   .  
+   song      C5  -   -   -   | -   -   -   F#4 | -   -   -   -   | -   -   -   -  
+bar 7  17.14 s  chords: Cm@0   
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   bass      D#2 -   D#3 D#2 | .   D#2 G1  C2  | .   C2  C2  -   | G1  -   .   C#2
+   lead      G4  -   C5  D#5 | -   -   D5  D#5 | -   -   C5  -   | G4  -   .   .  
+   song      C5  -   -   -   | -   -   -   D#5 | -   -   -   -   | -   -   -   -  
+bar 8  19.05 s  chords: D7@0   the teeth fall out
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   bass      D2  -   D3  D2  | .   D2  .   D2  | .   D2  D2  -   | D2  -   .   F#1
+   lead      D5  -   C#5 C5  | -   -   B4  A#4 | -   -   A4  -   | G#4 -   .   .  
+   song      A4  -   -   -   | -   -   -   F#4 | -   -   -   -   | -   -   .   .  
+bar 9  20.95 s  chords: Gm@0   again
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   bass      G1  -   G2  G1  | .   G1  D2  G1  | .   G1  A#1 -   | D2  -   .   G1 
+   lead      G4  -   A#4 D5  | -   -   C#5 D5  | -   -   A#4 -   | G4  -   .   .  
+bar 10  22.86 s  chords: D7@0   
+   tok       .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   G4  .  
+   bass      F#1 -   F#2 F#1 | .   F#1 C2  D2  | .   D2  A1  -   | D2  -   .   D2 
+   lead      F#4 -   A4  C5  | -   -   B4  C5  | -   -   A4  -   | F#4 -   .   .  

@@ -1,0 +1,3 @@
+# Recordings used by the three demos
+Only what the scores really play: trimmed, tuned to the measured pitch, 24-bit FLAC with a `.json` index (written by `../source/pack.py`). Taken from the packs of earlier episodes, whose README files list the sources as **CC0 1.0; no credit line is needed**:
+`sgossner/VCSL` (upright piano, chromatic harmonica, harpsichords, organs, claps, wood, tambourines, cymbals, bass drum), `sgossner/VSCO-2-CE` (violins, violas, cellos, solo violin, clarinet, trombone), `sfzinstruments/karoryfer-bigcat.cello`, `sfzinstruments/karoryfer.growlybass`, `sfzinstruments/karoryfer.emilyguitar`, `sfzinstruments/dsmolken.double-bass`, `sfzinstruments/virtuosity_drums`, `sfzinstruments/body_percussion`, `freepats/world-percussion`. No voices.
