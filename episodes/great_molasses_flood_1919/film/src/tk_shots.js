@@ -103,8 +103,8 @@ function tkPoleY(ctx, pr, w, t) { const X = 440, Z = -985, g = Math.max(0, w), r
 // zf(X): how far the wave has come (world z); what lies beyond it is already inside the syrup
 const TKDK = { A: [-1340, -2131], B: [565, 758], O: [-250, 165] }, tkDk = (u, o) => [lerp(TKDK.A[0], TKDK.B[0], u) + TKDK.O[0] * o, lerp(TKDK.A[1], TKDK.B[1], u) + TKDK.O[1] * o];
 const tkDkQ = (pr, bend) => (u, o, y) => { const p = tkDkP(u, o, bend); return pr(p[0], y + p[2], p[1]); };
-// pulled into the wave: backwards, down, to the left; twisting
-function tkDkP(u, o, bend) { const p = tkDk(u, o), k = bend * bend; return [p[0] - 760 * k, p[1] - 1500 * k, -420 * k - 170 * k * o]; }
+// torn off to the left: the far end goes down into the wave first, the near end follows it out of the picture; it never swings across the middle
+function tkDkP(u, o, bend) { const p = tkDk(u, o), k = bend ** 1.7; return [p[0] - 1250 * k, p[1] - 120 * k * (1 - u), -400 * k * (1 - u) - 120 * k * o]; }
 function tkDkCut(zf, bend) { if (!zf) return 0; for (let i = 0; i <= 90; i++) { const p = tkDkP(i / 90, 0, bend); if (p[1] > zf(p[0])) return i / 90; } return 1; }
 function tkDeck(ctx, cam, pr, bend = 0, zf = null) { const q = tkDkQ(pr, bend), u0 = tkDkCut(zf, bend), N = 99; if (u0 >= 1) return; const ok = p => p[3] > 66; ctx.lineJoin = 'round';
     const band = (oa, ob, ya, yb, f, lw = 1.6) => { const P = [], Q = []; for (let i = 0; i <= 60; i++) { const u = lerp(u0, 1, i / 60), a = q(u, oa, ya), b = q(u, ob, yb); if (!ok(a) || !ok(b)) break; P.push(a); Q.push(b); } if (P.length < 2) return null; poly(ctx, P.concat(Q.slice().reverse())); ctx.fillStyle = f; ctx.fill(); if (lw) ink(ctx, lw); return [P, Q]; };
