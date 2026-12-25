@@ -13,6 +13,10 @@ const SETS = [
     [['st_set', 'st_shots', 's15_shots', 'f21_shots'], ['kiInit'], 21.17, 24.27],
     [['st_set', 'st_shots', 's1_shots', 's15_shots', 'tk_set', 'f18_shots', 'f23_shots'], ['f23Init'], 24.25, 28.25],
     [['st_set', 'st_shots', 's1_shots', 's15_shots', 'af_set', 'f26_shots'], ['stInit', 'afInit'], 28.22, 35.30],
+    [['st_set', 'st_shots', 's1_shots', 's15_shots', 'af_set', 'f26_shots', 'f32_shots'], ['stInit', 'afInit'], 35.28, 42.36],
+    [['st_set', 'st_shots', 's1_shots', 's15_shots', 'af_set', 'f32_shots', 'f37_shots'], ['stInit', 'afInit'], 42.34, 44.13],
+    [['st_set', 'st_shots', 's15_shots', 'tk_set', 'f18_shots', 'f23_shots', 'f32_shots', 'f37_shots'], ['f38Init'], 44.10, 47.66],
+    [['st_set', 'st_shots', 's15_shots', 'f26_shots', 'f32_shots', 'f40_shots'], ['f41Init'], 47.63, 52.95],
 ];
 const RANGE = (() => { const m = /#([\d.]+),([\d.]+)/.exec(typeof location === 'undefined' ? '' : location.hash); return m ? [+m[1], +m[2]] : [0, FEND]; })();
 const NEED = SETS.filter(q => { for (let i = 2; i < q.length; i += 2) if (q[i] < RANGE[1] && q[i + 1] > RANGE[0]) return true; return false; });

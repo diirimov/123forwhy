@@ -38,3 +38,11 @@ cap(17.80, 19.36, ['It pushed a firehouse', 'off its foundation.'], ['firehouse'
 cap(19.46, 21.00, ['The elevated railway', 'buckled.'], ['buckled'], { hlCol: GLD, size: 78, y: 1500 });
 cap(23.05, 25.45, ['It came through doors', 'and windows.'], ['doors', 'windows'], { hlCol: GLD, size: 78, y: 1500 });
 cap(28.36, 30.75, ['Then the cold', 'made it thicker.'], ['cold', 'thicker'], { hlCol: GLD, size: 78, y: 1500 });
+cap(35.42, 38.20, ['Sailors, police and firemen', 'waded in.'], ['Sailors', 'police', 'firemen'], { hlCol: GLD, size: 74, y: 1500 });
+cap(39.80, 41.60, ['150 people', 'were hurt.'], ['150'], { hlCol: RD, size: 82, y: 1540 });
+cap(42.45, 44.02, ['80,000 hours', 'of cleaning.'], ['80,000'], { hlCol: GLD, size: 82, y: 1540 });
+cap(44.22, 45.80, ['Salt water', 'cut it loose.'], ['Salt', 'water'], { hlCol: GLD, size: 82, y: 1600 });
+cap(45.94, 47.98, ['The harbor stayed brown', 'until summer.'], ['brown', 'summer'], { hlCol: GLD, size: 76, y: 1540 });
+cap(48.10, 49.36, ['Everything was sticky.'], ['sticky'], { hlCol: GLD, size: 80, y: 1560 });
+cap(49.55, 51.12, ['They had painted it brown', 'to hide the leaks.'], ['brown', 'hide'], { hlCol: GLD, size: 74, y: 1540 });
+cap(51.28, 52.90, ['The steel was', 'far too thin.'], ['far', 'too', 'thin'], { hlCol: RD, size: 82, y: 1540 });
