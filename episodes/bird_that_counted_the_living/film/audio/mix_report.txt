@@ -1,0 +1,169 @@
+67.000 s, -12.18 LUFS, true peak -2.00 dB, limiter at most -2.1 dB
+narrator 0.05-5.73 s; song + narrator against the approved file, first 14.9 s: largest difference -130 dB
+song untouched in 8 % of the film, largest deviation there 2.6e-07
+silent beats: -26 dB, -25 dB, -31 dB, -25 dB
+the bird over the song in the speech band, dB: twelve +8, thirteen +8, twelve +8, eleven +6, four +8, one +7, forty +6, seventy +7, ninety +6, forty +4, fourteen +6, thirteen +5, twelve +9, eleven +9, ten +5, nine +11, eight +8, seven +10, six +8, five +9, four +9, three +8, two +9, one +10, billion +8, twelve +7, eleven +8, ten +7, nine +11, eight +10, seven +13, six +11, five +11, four +10
+
+effects: time, level against the song, what
+  6.872  -13  drop 1: the snow falls off the roofs
+  6.922  -17  powder
+  7.172  -21  crows
+  7.516  -23  crows
+  8.959  -17  its beak parts
+  9.019  -21  its breath
+ 10.308  -14  a notch
+ 10.845  -14  a notch
+ 11.274  -14  a notch
+ 11.596  -14  a notch
+ 11.811  -14  a notch
+ 12.026  -21  the quill
+ 12.455  -21  the quill
+ 12.885  -21  the quill
+ 15.402  -17  its beak parts
+ 15.462  -21  its breath
+ 16.321  -23  they turn
+ 16.965  -23  they turn
+ 17.179  -14  earth on the grave
+ 18.038  -14  earth on the grave
+ 18.837  -17  its beak parts
+ 18.897  -21  its breath
+ 20.186  -17  and again
+ 20.615  -22  their candles
+ 20.915  -23  they bow
+ 24.588  -20  the shutter
+ 25.018  -20  the shutter
+ 25.340  -11  shut
+ 25.554  -13  the bolt
+ 25.769  -19  a day, a night
+ 25.984  -19  a day, a night
+ 26.199  -19  a day, a night
+ 26.413  -19  a day, a night
+ 26.628  -19  a day, a night
+ 26.843  -19  a day, a night
+ 27.427  -17  its beak parts
+ 27.487  -21  its breath
+ 27.487  -20  the storm gets up
+ 27.487  -13  it starts to count down
+ 30.923  -17  a name leaves the page
+ 31.460  -17  a name leaves the page
+ 31.889  -17  a name leaves the page
+ 32.212  -17  a name leaves the page
+ 32.426  -17  a name leaves the page
+ 32.641  -14  her hand: one, two, three
+ 32.856  -14  her hand: one, two, three
+ 33.071  -14  her hand: one, two, three
+ 33.285  -14  her hand: one, two, three
+ 33.500  -14  her hand: one, two, three
+ 33.715  -14  her hand: one, two, three
+ 33.929  -14  her hand: one, two, three
+ 34.144  -14  her hand: one, two, three
+ 34.359  -21  wind in the street
+ 34.379  -20  the priest walks along them
+ 34.594  -20  the priest walks along them
+ 34.808  -20  the priest walks along them
+ 35.023  -20  the priest walks along them
+ 35.238  -20  the priest walks along them
+ 35.453  -20  the priest walks along them
+ 35.667  -20  the priest walks along them
+ 35.882  -20  the priest walks along them
+ 37.975  -16  a notch closes
+ 38.041  -16  a notch closes
+ 38.107  -16  a notch closes
+ 38.173  -16  a notch closes
+ 38.239  -16  a notch closes
+ 38.305  -16  a notch closes
+ 38.371  -16  a notch closes
+ 38.437  -16  a notch closes
+ 38.503  -16  a notch closes
+ 38.569  -16  a notch closes
+ 38.635  -16  a notch closes
+ 38.701  -16  a notch closes
+ 38.767  -16  a notch closes
+ 38.833  -16  a notch closes
+ 38.899  -16  a notch closes
+ 38.965  -16  a notch closes
+ 39.031  -16  a notch closes
+ 39.097  -16  a notch closes
+ 39.163  -16  a notch closes
+ 39.229  -16  a notch closes
+ 39.563  -14  one of them is not in the eye any more
+ 39.778  -14  one of them is not in the eye any more
+ 39.992  -14  one of them is not in the eye any more
+ 40.207  -14  one of them is not in the eye any more
+ 40.422  -14  one of them is not in the eye any more
+ 40.637  -14  one of them is not in the eye any more
+ 40.851  -14  one of them is not in the eye any more
+ 41.066  -14  one of them is not in the eye any more
+ 41.231  -18  the bell frame
+ 41.760  -19  the bell frame
+ 42.090  -19  against the wind
+ 42.090  -13  they run
+ 42.221  -15  they run
+ 42.352  -15  they run
+ 42.424  -15  they run
+ 42.555  -13  they run
+ 42.627  -15  they run
+ 42.758  -15  they run
+ 42.889  -15  they run
+ 42.961  -13  they run
+ 43.092  -15  they run
+ 43.163  -15  they run
+ 43.295  -15  they run
+ 43.426  -13  they run
+ 43.498  -15  they run
+ 43.629  -15  they run
+ 43.700  -15  they run
+ 43.832  -13  they run
+ 43.963  -15  they run
+ 44.034  -15  they run
+ 44.166  -15  they run
+ 44.237  -13  they run
+ 44.369  -15  they run
+ 44.500  -15  they run
+ 44.571  -15  they run
+ 44.667  -20  six of them in the snow
+ 44.667  -17  the ridge
+ 44.881  -20  six of them in the snow
+ 45.096  -20  six of them in the snow
+ 45.311  -20  six of them in the snow
+ 45.526  -20  six of them in the snow
+ 45.740  -20  six of them in the snow
+ 45.955  -20  six of them in the snow
+ 46.170  -20  six of them in the snow
+ 46.385  -19  a hand takes a hand
+ 46.921  -19  a hand takes a hand
+ 47.351  -19  a hand takes a hand
+ 47.673  -19  a hand takes a hand
+ 49.871  -12  out
+ 50.085  -12  out
+ 50.300  -12  out
+ 50.515  -12  out
+ 50.729  -12  out
+ 50.944  -12  out
+ 51.538  -14  drop 2: nothing is there
+ 51.538  -12  the white
+ 51.968  -18  wind over the empty valley
+ 54.974  -13  another age
+ 55.511  -13  another age
+ 55.941  -13  another age
+ 56.263  -13  another age
+ 56.478  -13  another age
+ 56.692  -13  another age
+ 56.907  -13  another age
+ 57.122  -13  another age
+ 57.337  -13  another age
+ 57.551  -13  another age
+ 57.766  -13  another age
+ 57.981  -13  another age
+ 58.196  -13  another age
+ 58.410   -9  2027: a phone takes the picture
+ 58.510  -20  the mountain
+ 60.068  -17  its beak parts
+ 60.128  -21  its breath
+ 62.061   -9  the hiker
+ 62.111  -18  snow settles in the prints
+ 63.135   -9  a light goes off
+ 63.504  -17  its beak parts
+ 63.564  -21  its breath
+ 64.101  -20  feathers
+ 64.101  -17  it turns its head

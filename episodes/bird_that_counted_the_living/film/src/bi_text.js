@@ -13,29 +13,28 @@ BINUM.push([bt(21), bt(25) - 0.05, '312'], [bt(29.2), bt(30), '312', { size: 0, 
 function biTotal(ctx, t, a, k) { ctx.save(); ctx.globalAlpha = a; ctx.translate(520, 1610); ctx.rotate(-0.04); ctx.scale(k, k); ctx.font = `700 190px 'Grenze Gotisch'`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#8e1f18'; ctx.shadowColor = 'rgba(255,236,196,0.9)'; ctx.shadowBlur = 24; ctx.fillText('cccxii', 0, 0); line(ctx, [[-260, 86], [0, 94], [260, 84]], 7, '#8e1f18'); ctx.restore(); }
 const biTick = t => { const n = biLeft(t); let q = t; for (let i = 0; i < 12; i++) { if (biLeft(q - 0.012) !== n) break; q -= 0.012; } return 1 + 0.10 * Math.exp(-(t - q) / 0.05); };
 BINUM.push([bt(64), bt(119), t => String(biLeft(t)), { tick: biTick }]);
-BINUM.push([bt(128), bt(136), t => { const T = BYT(); return String(BYEARS[Math.max(0, stepAt(t, T) - 1)]); }, { tick: t => 1 + 0.06 * hitEnv(t, BYT(), 0.05) }]);
+BINUM.push([bt(128), bt(137.9), t => { if (t >= bt(136)) return '2027'; const T = BYT(); return String(BYEARS[Math.max(0, stepAt(t, T) - 1)]); }, { tick: t => 1 + 0.06 * hitEnv(t, BYT().concat([bt(136)]), 0.05), y: 215 }]);
 // the long number: only its two ends can be read
-function biBillions(ctx, t, a, k, last) { const S = 128, seg = [['8', 1], [',', 1], ['***', 0], [',', 1], ['***', 0], [',', 1], [last, 1]]; ctx.save(); ctx.globalAlpha = a; ctx.translate(540, 330); ctx.scale(k, k); ctx.font = `800 ${S}px Cinzel`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round'; const wd = s => ctx.measureText(s === '***' ? '000' : s).width, tot = seg.reduce((m, q) => m + wd(q[0]) + 6, -6), q0 = Math.min(1, 960 / tot); ctx.scale(q0, q0); let x = -tot / 2; for (const [s, ok] of seg) { const w = wd(s); if (ok) { ctx.shadowColor = 'rgba(6,6,20,0.7)'; ctx.shadowBlur = 30; ctx.lineWidth = 13; ctx.strokeStyle = 'rgba(16,12,20,0.94)'; ctx.strokeText(s, x, 0); ctx.shadowBlur = 0; ctx.fillStyle = lg(ctx, 0, -52, 0, 50, [[0, '#fffaf0'], [0.48, '#eee2cc'], [1, '#a48c70']]); ctx.fillText(s, x, 0); } else { const dw = w / 3; for (let i = 0; i < 3; i++) { const f = t * (17 + 6 * i) + i * 3.7 + x, d = Math.floor(f), v = f - d; ctx.save(); ctx.beginPath(); ctx.rect(x + i * dw, -66, dw, 132); ctx.clip(); ctx.filter = 'blur(5px)'; for (const [e, o] of [[0, 0], [1, 1]]) { const g = String(Math.floor(hash(d + e + i * 31) * 10)); ctx.fillStyle = 'rgba(16,12,20,0.55)'; ctx.fillText(g, x + i * dw + 3, (v - o) * 130 + 4); ctx.fillStyle = 'rgba(238,226,204,0.80)'; ctx.fillText(g, x + i * dw, (v - o) * 130); } ctx.restore(); } } x += w + 6; } ctx.restore(); }
-BINUM.push([bt(136.6), bt(155), '', { tick: t => 1 + 0.07 * hitEnv(t, [bt(136.6), bt(144.5), bt(147), bt(149)], 0.06), draw: (ctx, t, a, k) => biBillions(ctx, t, a, k, t < bt(144.5) ? '312' : t < bt(147) ? '311' : t < bt(149) ? '310' : t < st(39, 0) ? '310' : String(309 - Math.min(5, stepAt(t, R6(39)) - 1))) }]);
+function biBillions(ctx, t, a, k, last) { const S = 128, seg = [['8', 1], [',', 1], ['***', 0], [',', 1], ['***', 0], [',', 1], [last, 1]]; ctx.save(); ctx.globalAlpha = a; ctx.translate(540, 215); ctx.scale(k, k); ctx.font = `800 ${S}px Cinzel`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round'; const wd = s => ctx.measureText(s === '***' ? '000' : s).width, tot = seg.reduce((m, q) => m + wd(q[0]) + 6, -6), q0 = Math.min(1, 960 / tot); ctx.scale(q0, q0); let x = -tot / 2; for (const [s, ok] of seg) { const w = wd(s); if (ok) { ctx.shadowColor = 'rgba(6,6,20,0.7)'; ctx.shadowBlur = 30; ctx.lineWidth = 13; ctx.strokeStyle = 'rgba(16,12,20,0.94)'; ctx.strokeText(s, x, 0); ctx.shadowBlur = 0; ctx.fillStyle = lg(ctx, 0, -52, 0, 50, [[0, '#fffaf0'], [0.48, '#eee2cc'], [1, '#a48c70']]); ctx.fillText(s, x, 0); } else { const dw = w / 3; for (let i = 0; i < 3; i++) { const f = t * (17 + 6 * i) + i * 3.7 + x, d = Math.floor(f), v = f - d; ctx.save(); ctx.beginPath(); ctx.rect(x + i * dw, -66, dw, 132); ctx.clip(); ctx.filter = 'blur(5px)'; for (const [e, o] of [[0, 0], [1, 1]]) { const g = String(Math.floor(hash(d + e + i * 31) * 10)); ctx.fillStyle = 'rgba(16,12,20,0.55)'; ctx.fillText(g, x + i * dw + 3, (v - o) * 130 + 4); ctx.fillStyle = 'rgba(238,226,204,0.80)'; ctx.fillText(g, x + i * dw, (v - o) * 130); } ctx.restore(); } } x += w + 6; } ctx.restore(); }
+BINUM.push([bt(138), bt(155), '', { tick: t => 1 + 0.07 * hitEnv(t, [bt(138), bt(145), bt(148)].concat(R6(39)), 0.06), draw: (ctx, t, a, k) => biBillions(ctx, t, a, k, t < bt(145) ? '312' : t < bt(148) ? '311' : t < st(39, 0) ? '310' : String(309 - Math.min(5, stepAt(t, R6(39)) - 1))) }]);
 // ---------------------------------------------------------------- captions. The first three stand on the narrator's words
 cap(0.05, 1.36, ['IN 1327,'], ['1327'], { hlCol: GLD, size: 104, y: 1392 });
 cap(1.56, 4.05, ['A STRANGE BIRD APPEARED', 'OUTSIDE A VILLAGE'], ['BIRD'], { hlCol: GLD, size: 80, y: 1392, wordTimes: [[1.56, 1.64, 2.10, 2.44], [3.04, 3.42, 3.50]] });
 cap(4.20, 6.30, ['AND STARTED', 'COUNTING PEOPLE'], ['COUNTING'], { hlCol: RD, size: 92, y: 1392, wordTimes: [[4.20, 4.34], [4.90, 5.32]] });
-cap(9.10, 10.66, ['EVERY MORNING,', 'ONE NUMBER'], ['ONE', 'NUMBER'], { hlCol: GLD, size: 92, y: 1392 });
-cap(10.86, 12.62, ['THE VILLAGE', 'COUNTED ITSELF'], ['COUNTED'], { hlCol: GLD, size: 88, y: 1392 });
-cap(12.95, 13.70, ['IT WAS RIGHT'], ['RIGHT'], { hlCol: RD, size: 100, y: 1392 });
+cap(9.06, 10.70, ['EVERY MORNING,', 'ONE NUMBER'], ['ONE', 'NUMBER'], { hlCol: GLD, size: 92, y: 1392 });
+cap(10.82, 12.42, ['THE VILLAGE', 'COUNTED ITSELF'], ['COUNTED'], { hlCol: GLD, size: 88, y: 1392 });
+cap(12.53, 13.71, ['IT WAS RIGHT'], ['RIGHT'], { hlCol: RD, size: 100, y: 1392 });
 cap(13.95, 15.40, ['A CHILD IS BORN'], ['BORN'], { hlCol: GLD, size: 96, y: 1392 });
-cap(17.35, 18.84, ['AN OLD MAN DIES'], ['DIES'], { hlCol: RD, size: 96, y: 1392 });
+cap(17.35, 18.84, ['AN OLD MAN DIES'], ['DIES'], { hlCol: RD, size: 96, y: 1500 });
 cap(20.80, 23.95, ['SOME BEGAN', 'TO WORSHIP IT'], ['WORSHIP'], { hlCol: GLD, size: 90, y: 1392 });
-cap(24.20, 25.72, ['OTHERS LOCKED', 'THEIR DOORS'], ['LOCKED'], { hlCol: '#9ccaff', size: 90, y: 1392 });
+cap(24.12, 25.73, ['OTHERS LOCKED', 'THEIR DOORS'], ['LOCKED'], { hlCol: '#9ccaff', size: 90, y: 1392 });
 cap(25.92, 27.05, ['IT NEVER MOVED'], ['NEVER'], { hlCol: GLD, size: 98, y: 1392 });
-cap(27.62, 29.14, ['THEN IT BEGAN', 'COUNTING DOWN'], ['DOWN'], { hlCol: RD, size: 92, y: 1392 });
+cap(27.62, 29.14, ['THEN IT', 'COUNTED DOWN'], ['DOWN'], { hlCol: RD, size: 92, y: 1392 });
 cap(29.36, 30.88, ['NOBODY HAD DIED'], ['NOBODY'], { hlCol: GLD, size: 94, y: 1392 });
 cap(32.80, 35.95, ['THEY COUNTED AGAIN.', 'EVERYONE WAS ALIVE'], ['ALIVE'], { hlCol: GLD, size: 82, y: 1392 });
-cap(37.95, 39.44, ['THE NUMBER', 'KEPT FALLING'], ['FALLING'], { hlCol: RD, size: 92, y: 1392 });
+cap(37.86, 39.47, ['THE NUMBER', 'KEEPS FALLING'], ['FALLING'], { hlCol: RD, size: 92, y: 1392 });
 cap(42.30, 44.55, ['SOME RAN'], ['RAN'], { hlCol: RD, size: 104, y: 1392 });
-cap(53.45, 56.60, ['NO BODIES. NO RUINS.', 'NO ONE.'], ['NO', 'ONE'], { hlCol: '#ffffff', size: 86, y: 1392, wordTimes: [[53.45, 53.55, 53.99, 54.09], [54.74, 54.84]] });
-cap(58.75, 60.08, ['2027'], ['2027'], { hlCol: GLD, size: 128, y: 1720 });
-cap(60.30, 62.62, ['IT USED TO', 'COUNT VILLAGES'], ['VILLAGES'], { hlCol: GLD, size: 90, y: 1392 });
+cap(52.36, 54.92, ['NO BODIES. NO RUINS.', 'NO ONE.'], ['NO', 'ONE'], { hlCol: '#ffffff', size: 86, y: 1392, wordTimes: [[52.36, 52.42, 52.80, 52.86], [53.24, 53.34]] });
+cap(60.16, 61.82, ['IT USED TO', 'COUNT VILLAGES'], ['VILLAGES'], { hlCol: GLD, size: 90, y: 1392 });
 cap(62.84, 65.20, ['NOW IT COUNTS', 'US ALL'], ['US', 'ALL'], { hlCol: RD, size: 100, y: 1392 });
 POSTFN.push((ctx, t) => { for (const c of CAPS) drawCaption(ctx, t, c); });
