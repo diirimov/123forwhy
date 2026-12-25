@@ -1,0 +1,80 @@
+song -11.2 LUFS, film -11.1 LUFS, effects alone -31.1 LUFS, true peak -1.76 dB
+  0.020   -22 dB  the wick
+  0.300   -20 dB  he turns
+  1.210   -19 dB  cold air over the square
+  2.240   -18 dB  lace and velvet
+  3.250   -21 dB  fingers on the skin
+  4.020   -13 dB  a draught
+  4.430   -12 dB  the flame goes out
+  4.478   -14 dB  feet
+  4.478    -8 dB  the torches catch
+  4.500   -19 dB  fires
+  4.925   -14 dB  feet
+  5.373   -14 dB  feet
+  5.821   -14 dB  feet
+  6.269   -14 dB  feet
+  6.716   -14 dB  feet
+  7.164   -14 dB  feet
+  7.612   -12 dB  three stamps
+  7.836   -12 dB  three stamps
+  7.860   -14 dB  a torch passes the lens
+  7.948   -12 dB  three stamps
+  8.100   -18 dB  the waistcoat
+  9.200   -20 dB  sleeves
+ 10.200   -20 dB  the neck cloth
+ 13.600   -17 dB  tools in the bag
+ 14.050   -21 dB  the door
+ 14.348   -18 dB  a cart horse
+ 14.550   -21 dB  morning air
+ 14.572   -18 dB  a cart horse
+ 14.796   -18 dB  a cart horse
+ 15.244   -18 dB  the plane
+ 15.692   -18 dB  the plane
+ 16.139   -18 dB  the plane
+ 16.587   -18 dB  the plane
+ 17.015   -15 dB  his steps
+ 17.463   -15 dB  his steps
+ 17.900   -17 dB  a season passes
+ 17.910   -15 dB  his steps
+ 18.350   -17 dB  a season passes
+ 18.358   -15 dB  his steps
+ 19.813   -11 dB  the button jumps off
+ 22.236   -12 dB  the cloth over the mirror
+ 22.500   -21 dB  linen unwinds
+ 24.900   -20 dB  water
+ 25.980   -21 dB  a grey morning
+ 27.950   -12 dB  nails
+ 28.700   -15 dB  the sheet tears loose
+ 29.552   -17 dB  many feet
+ 29.560   -20 dB  night wind
+ 30.000   -17 dB  many feet
+ 30.448   -17 dB  many feet
+ 30.896   -17 dB  many feet
+ 31.343   -17 dB  many feet
+ 31.500   -19 dB  coach horses
+ 31.724   -19 dB  coach horses
+ 31.791   -17 dB  many feet
+ 31.948   -19 dB  coach horses
+ 32.172   -19 dB  coach horses
+ 32.239   -17 dB  many feet
+ 32.396   -19 dB  coach horses
+ 32.620   -19 dB  coach horses
+ 32.687   -17 dB  many feet
+ 33.020   -14 dB  the bolts
+ 33.134   -11 dB  THE DOORS
+ 36.700   -21 dB  through the doors
+ 39.403   -14 dB  one knee
+ 39.851   -15 dB  the other
+ 40.420   -18 dB  his hands
+ 42.350   -18 dB  the ribbon
+ 42.700   -14 dB  the coin
+ 43.880   -15 dB  the coin swings
+ 44.780   -17 dB  and turns
+ 45.550   -13 dB  through the skin
+ 47.460   -21 dB  vessels
+ 49.260   -21 dB  deeper
+ 52.700   -16 dB  a clean tide
+ 54.700   -21 dB  above the palace
+ 58.250   -21 dB  the wick again
+ 58.420   -17 dB  the coin in his hand
+ 59.200   -20 dB  fingers to the neck

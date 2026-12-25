@@ -1,1 +1,70 @@
 seconds,bar,event
+0.0,,SECTION intro
+4.478,,SECTION drop
+4.478,0,bar
+4.478,,big hit
+6.269,1,bar
+7.612,,staff knock
+7.836,,staff knock
+7.95,,staff knock
+8.06,2,bar
+9.851,3,bar
+11.194,,staff knock
+11.418,,staff knock
+11.532,,staff knock
+11.642,4,bar
+11.642,,big hit
+13.433,5,bar
+15.224,,SECTION grows
+15.224,6,bar
+15.224,,big hit
+17.015,7,bar
+18.806,8,bar
+20.597,9,bar
+21.94,,staff knock
+22.164,,staff knock
+22.278,,staff knock
+22.388,,SECTION lament
+22.388,10,bar
+24.179,11,bar
+25.97,12,bar
+27.761,13,bar
+28.657,,drum roll to 29.552
+29.552,,SECTION palace
+29.552,14,bar
+29.552,,big hit
+31.343,15,bar
+33.134,16,bar
+33.134,,big hit
+34.925,17,bar
+36.716,18,bar
+37.612,,drum roll to 38.507
+38.507,,SECTION touch
+38.507,19,bar
+38.507,,big hit
+40.299,20,bar
+41.642,,staff knock
+41.866,,staff knock
+41.98,,staff knock
+42.09,21,bar
+42.09,,big hit
+43.881,22,bar
+45.672,,SECTION cause
+45.672,23,bar
+47.463,24,bar
+49.254,25,bar
+51.045,26,bar
+51.94,,drum roll to 52.836
+52.836,,SECTION ending
+52.836,27,bar
+52.836,,big hit
+54.627,28,bar
+56.418,29,bar
+57.313,,drum roll to 58.209
+58.209,,SECTION last chord
+58.209,30,bar
+58.209,,big hit
+59.552,,staff knock
+59.776,,staff knock
+59.89,,staff knock
+60.0,31,bar

@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['sq_set','sq_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();if(window.kcInit)kcInit();
+ const Q=new URLSearchParams(location.search), who=(Q.get('who')||'tom').split(','), ids=(Q.get('ids')||'jeh').split(','), gap=+(Q.get('gap')||110), f0=+(Q.get('f')||4.9), dirs=(Q.get('dir')||'').split(',');
+ const D=who.map((w,i)=>({id:ids[i%ids.length],X:(i-(who.length-1)/2)*gap,Z:0,sc:SQP[w]({dir:dirs[i]==='-'?-1:1})}));
+ window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#4a4450';x.fillRect(0,0,1080,1920);const cam={x:0,y:100,z:340,f:340*f0,hy:960},pr=camPr(cam);x.strokeStyle='#777';x.lineWidth=2;for(let i=-10;i<=10;i++){let a=pr(i*20,0,-200),b=pr(i*20,0,120);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();}for(let i=-10;i<=6;i++){let a=pr(-300,0,i*20),b=pr(300,0,i*20);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();}
+  for(const d of D){const F=sqDancer(d,t);sqLife(d,F,t,cam);F.face=jrAlive(PF.merry,t,2);scFig(x,cam,F,t);}
+  x.fillStyle='#fff';x.font='44px sans-serif';x.fillText('b '+sqBeat(t).toFixed(2),30,1880);};})();
+</script></body></html>
