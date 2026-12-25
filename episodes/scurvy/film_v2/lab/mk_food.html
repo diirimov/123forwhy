@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['rf_set','mk_set','mk_shots','hh_set','fr_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8a7a68';x.fillRect(0,0,1080,1920);x.imageSmoothingQuality='high';
+ const C=[1,2,3].map(i=>mkCabPic(i*7)),T=[1,2,3].map(i=>mkTurnipPic(i*5)),O=mkOnionsPic();C.forEach((p,i)=>x.drawImage(p,20+i*350,20,330,330*21/26));T.forEach((p,i)=>x.drawImage(p,20+i*240,320,220,220*13/14));x.drawImage(O,760,300,260,700);
+ for(let k=0;k<6;k++)for(let j=0;j<4;j++)mkApple(x,90+k*170-(k>3?0:0),1080+j*150,62,frMul(frRot([1,0.2,0.3],j*0.9+k),frRot([0.2,1,0],k*1.3)),k);
+ C.forEach((p,i)=>x.drawImage(p,40+i*180,600,156,126));T.forEach((p,i)=>x.drawImage(p,40+i*110,760,84,78));for(let k=0;k<8;k++)mkApple(x,50+k*60,900,21,frMul(frRot([1,0.2,0.3],k*0.7),frRot([0.2,1,0],k*1.3)),k%6);
+};</script></body></html>
