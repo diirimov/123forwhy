@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['mk_set']</script><script src="lab/_page.js"></script><script>window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();mkInit2();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#a8b6d4';x.fillRect(0,0,1080,1920);
+mkPut(x,MK.barrel,[170,560,5],42,104);mkPut(x,MK.well,[560,560,2],115,262);mkPut(x,MK.sledge,[640,960,5],0,72);
+const cam={x:0,y:120,z:300,f:1300,hy:700},pr=camPr(cam);
+[0,0.7,1.5,2.4,3.0].forEach((th,i)=>{const p2=camPr({x:0,y:120,z:300,f:1500,hy:700});const C=[-88+i*44,40,0];mkBasket(x,p2,C,[0,Math.cos(th),Math.sin(th)],[1,0,0],{eye:[0,120,300]});});
+mkCrate(x,camPr({x:0,y:120,z:260,f:1300,hy:900}),-95,-45,0,30,-20,20,'#7a624a',4,{snow:0.3,rim:1});mkCrate(x,camPr({x:0,y:120,z:260,f:1300,hy:900}),50,98,0,30,-20,20,'#6a5642',14,{snow:0.6});
+mkDog(x,280,1880,5,t,{head:0});mkDog(x,760,1880,5,t,{head:1,paw:1});mkHook(x,500,1500,8,0.1);mkHook(x,560,1500,8,-0.1);
+};</script></body></html>

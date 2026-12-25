@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hh_set','fr_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8a6a48';x.fillRect(0,0,1080,1920);
+ if(t<10){let n=0;for(let j=0;j<6;j++)for(let i=0;i<4;i++){const k=n%22,r=rngFrom(k+5);const M=frMul(frRot([1,0.2,0.1],t*2+k*0.7),frRnd(r));frFruit(x,150+i*260,160+j*310,105,M,k,{warm:t>5?0:1,wet:1});n++;}}
+};</script></body></html>

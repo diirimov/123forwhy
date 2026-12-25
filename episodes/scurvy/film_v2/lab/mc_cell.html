@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['mc_set']</script><script src="lab/_page.js"></script><script>window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();mcInit();})();
+window.renderFrame=t=>{const ctx=document.getElementById('c').getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.drawImage(MC.deepW,-200,-300);
+mcFibro(ctx,500,620,1.15,t,{});mcFibro(ctx,560,1500,0.8,t,{cold:1});
+ctx.save();ctx.globalCompositeOperation='soft-light';ctx.globalAlpha=.5;ctx.drawImage(MC.paper,0,0);ctx.restore();finish(ctx,t,{grade:'micro'});};</script></body></html>

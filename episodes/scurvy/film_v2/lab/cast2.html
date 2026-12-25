@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#2a3048';x.fillRect(0,0,1080,1920);_litN=0;const m=Math.floor(t);
+ if(m===0){[['ald',.95],['aldB',.95],['phy',.95],['phy',.95],['sTom',.95],['sOld',.95],['sMat',.95],['sBoy',.95]].forEach(([id,s],i)=>{scHead(x,id,280+(i%2)*520,250+Math.floor(i/2)*470,s,Object.assign({},jrAlive(PF.hollow,t,i),{yaw:i===3?0.35:i===5?-0.3:0,gap:1,open:i<2?.3:0}),LT.physic,t);});}
+ else if(m===1){const cam={x:0,y:92,z:620,f:3000,hy:960};[['aldB',-78],['phy',-36],['sTom',2],['sOld',42],['sMat',80]].forEach(([id,X],i)=>scFigIn(x,cam,{id,x:X,z:0,yaw:[0.2,-0.2,0.3,-0.4,-0.2][i],pose:PZ({R:{h:[-22,84,10]},L:{h:[22,84,10]}}),face:PF.hollow,Lt:LT.sea},t));}
+ else {const cam={x:0,y:92,z:620,f:3000,hy:960};[['aldB',-78],['phy',-36],['sTom',2],['sOld',42],['vMb',80]].forEach(([id,X],i)=>scFigIn(x,cam,{id,x:X,z:0,yaw:Math.PI+[0.2,-0.2,0.3,-0.4,-0.2][i],pose:PZ({R:{h:[-22,84,10]},L:{h:[22,84,10]}}),face:Object.assign({hb:1},PF.hollow),Lt:LT.sea},t));}
+};</script></body></html>

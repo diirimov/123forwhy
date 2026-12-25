@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
+const FC=['wrong','calm','fear','hollow','wince','horror','watchful','worried'], IDS=['ald','maud','elin','osric','vMa','vWa','vMb','vWb','vOld','vBoy'];
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#2a3048';x.fillRect(0,0,1080,1920);_litN=0;const m=Math.floor(t);
+ if(m===0){IDS.forEach((id,i)=>{const X=180+(i%3)*360,Y=230+Math.floor(i/3)*480;scHead(x,id,X,Y,0.78,jrAlive(PF[i===2?'kid':'hollow'],t,i),LT.snow,t);});}
+ else if(m===1){FC.forEach((f,i)=>{const X=280+(i%2)*520,Y=230+Math.floor(i/2)*470;scHead(x,'ald',X,Y,0.95,Object.assign({},PF[f],{yaw:[-0.45,0,0.45,0.2,-0.2,0.1,0.6,-0.6][i]}),LT.candle,t);});}
+ else if(m===2){litLayer(x,c2=>scHead(c2,'ald',540,800,2.1,jrAlive(PF.wrong,t,1),LT.candle,t),LIGHT.candle(t,{x:250,y:1500,r:1500}));}
+ else {const cam={x:0,y:92,z:620,f:3000,hy:960};const L=[["ald",-78],["maud",-38],["elin",-2],["osric",36],["vMa",78]],M=[["vWa",-78],["vMb",-38],["vWb",0],["vOld",38],["vBoy",76]];(m===3?L:M).forEach(([id,X],i)=>scFig(x,cam,{id,x:X,z:0,yaw:[0.2,-0.2,0.3,-0.4,-0.2][i],pose:PZ({R:{h:[-22,84,10]},L:{h:[22,84,10]}}),face:PF.hollow,Lt:LT.snow},t)); if(m===3)scFig(x,{x:-30,y:92,z:620,f:1500,hy:1900},{id:'ald',out:'aldShirt',x:-60,z:0,yaw:0.3,pose:PZ({}),face:PF.wrong,Lt:LT.candle},t);}
+};</script></body></html>

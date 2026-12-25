@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
+const PT={ c: [[0.10, 0.22], [0.85, 0.95], [1.0, 1.1], [1.1, 1.15]], sp: 0.02, th: [0.50, 0.75, 0.25, 0.35] };
+const PALM={ c: [[0.16, 0.34], [0.12, 0.32], [0.18, 0.38], [0.28, 0.46]], sp: 0.05, th: [0.72, 0.42, 0.14, 0.22] };
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#4a5068';x.fillRect(0,0,1080,1920);const sk=JF.ald.skin,m=Math.floor(t);
+ const G=(X,Y,s,o,l)=>{gsHand3(x,X,Y,s,Object.assign({skin:sk,lx:-0.45,ink:'#3a1c18'},o));x.fillStyle='#fff';x.font='26px Inter';x.fillText(l,X-160,Y+100);};
+ if(m===0){let i=0;for(const sd of [1,-1])for(const ro of [0,Math.PI,-Math.PI+0.5,Math.PI/2])for(const p of [0,0.6]){G(330+(i%4)*0+ (i%2)*500,200+Math.floor(i/2)*230,240,{ang:0,side:sd,roll:ro,pitch:p,pose:PALM},`sd${sd} ro${ro.toFixed(1)} p${p}`);i++;}}
+ else if(m===1){ // finger to the lip from the right
+  G(1000,420,700,{ang:Math.PI+0.25,side:-1,roll:0.2,pose:PT},'side -1');G(1000,1050,700,{ang:Math.PI+0.25,side:1,roll:0.2,pose:PT},'side 1');G(1000,1650,700,{ang:Math.PI+0.25,side:-1,roll:-0.5,pose:PT},'side -1 roll -.5');}
+ else if(m===2){G(140,520,700,{ang:-0.12,side:-1,roll:Math.PI,pitch:0.35,pose:PALM},'side -1 palm');G(140,1100,700,{ang:-0.12,side:1,roll:Math.PI,pitch:0.35,pose:PALM},'side 1 palm');G(140,1650,700,{ang:-0.12,side:-1,roll:Math.PI-0.7,pitch:0.1,pose:PALM},'side -1 roll PI-.7');}
+};</script></body></html>

@@ -1,0 +1,16 @@
+"""python3 tools/make_beats.py : the approved song (music/SCURVY_V1_MEDIEVAL_RAVE.wav, locked) -> src/sc_beats.js + BEATMAP.md
+The score's own event list gives the times; every one is then looked for in the audio (onset inside its band) and the error is reported."""
+import json, os, hashlib, numpy as np, soundfile as sf
+from scipy.signal import butter, sosfiltfilt
+H = os.path.dirname(os.path.abspath(__file__)); M = H + "/../../music/"; N = "SCURVY_V1_MEDIEVAL_RAVE"; x, sr = sf.read(M + N + ".wav"); m = x.mean(1); c = json.load(open(f"{M}cues/{N}_BEATS.json")); L = c["notes"]; J = 60 / 136
+def env(lo, hi): y = np.abs(sosfiltfilt(butter(3, [lo, hi], "band", fs=sr, output="sos"), m)); return np.sqrt(np.convolve(y ** 2, np.ones(144) / 144, "same"))
+E = {"kick": env(38, 110), "clap": env(1800, 9000), "lead": env(700, 3500)}
+def err(k, t): e = E[k]; i = int(t * sr); a, b = max(0, i - int(.045 * sr)), i + int(.045 * sr); d = np.log(e[a:b] + 1e-4); h = 240; g = d[h:] - d[:-h]; return (a + int(np.argmax(g)) + h // 2 - i) / sr * 1000 if len(g) else 0.
+kicks = sorted({round(t, 3) for t in c["kicks"]}); sn = sorted({round(q["t"], 3) for q in L["snare"]}); N3 = lambda k: sorted([[round(q["t"], 3), int(q["midi"]), round(q["dur"], 3)] for q in L.get(k, [])]); lead = N3("lead"); R = {k: [err(k, t) for t in T if t > .06] for k, T in (("kick", kicks), ("clap", sn), ("lead", [q[0] for q in lead]))}
+lv = np.array([np.sqrt(np.mean(m[int(i / 60 * sr):int((i + 1) / 60 * sr)] ** 2)) for i in range(3600)]); lv = np.round(lv / np.percentile(lv, 98), 3).clip(0, 1.2)
+js = dict(bpm=136, beat=round(J, 6), kicks=kicks, claps=sn, lead=lead, pipes=N3("lead2"), stabs=sorted({round(q["t"], 3) for q in L["stab"]}), teeth=N3("tooth"), acid=[q[0] for q in N3("acid")], drop=round(c["drop"], 4), drop2=round(c["drop"] + 24 * 4 * J, 4), bars=[round(2 * J + 4 * J * b, 4) for b in range(33)], level=lv.tolist(), md5=hashlib.md5(open(M + N + ".wav", "rb").read()).hexdigest())
+open(H + "/../src/sc_beats.js", "w").write("// written by tools/make_beats.py from the approved track: times in seconds; lead = [time, midi, length]\nconst GB = " + json.dumps(js, separators=(",", ":")) + ";\n")
+o = ["# Beat map (V1 Medieval Rave, 136 BPM; beat 0.44118 s, bar 1.76471 s)", "", "Bar 1 of the film = the first bar of the hook = 0.8824 s (two beats of pick-up before it). `st(bar, step)`, `bt(n)` = beat n from 0.000.", "", "| Layer | events | median offset in the audio | 90 % within |", "|---|---|---|---|"] + [f"| {k} | {len(v)} | {np.median(v):+.0f} ms | {np.percentile(np.abs(np.array(v) - np.median(v)), 90):.0f} ms |" for k, v in R.items()]
+o += ["", "| Bar | starts | beats | lute / pipes notes (s) | organ stabs |", "|---|---|---|---|---|"]
+for b in range(-1, 33): a = 2 * J + 4 * J * b; z = a + 4 * J; a0 = max(a, 0); w = lambda T: " ".join("%.2f" % q for q in T if a0 - .005 <= q < min(z, 60) - .005); o.append(f"| {b + 1} | {a0:.3f} | {w([i * J for i in range(136)])} | {w([q[0] for q in lead])}{' / ' + w([q[0] for q in js['pipes']]) if w([q[0] for q in js['pipes']]) else ''} | {w(js['stabs'])} |")
+o += ["", "Cues: " + "; ".join(f"{q['t']:.2f} {q['what']}" for q in c["cues"])]; open(H + "/../BEATMAP.md", "w").write("\n".join(o) + "\n"); print("\n".join(o[:20]))

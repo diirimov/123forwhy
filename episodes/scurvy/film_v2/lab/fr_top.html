@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['rf_set','hh_set','fr_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8a6a48';x.fillRect(0,0,1080,1920);x.imageSmoothingQuality='high';
+ if(t<1){const a=performance.now();const T=frTable();console.error('table ms',performance.now()-a);const S=32;x.drawImage(T,540+FRT.x0*S,690+FRT.y0*S,FRT.w*S,FRT.h*S);x.drawImage(frBoardTop(),540-12.94*S,690-12.94*S,25.88*S,25.88*S);x.save();x.translate(540,690);x.scale(S*1.7,S*1.7);frCutFace(x,4.6,0,{seed:5,px:S*1.7});x.restore();}
+};</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['oc_set']</script><script src="lab/_page.js"></script><script>
+window.renderFrame=t=>{ const ctx=document.getElementById('c').getContext('2d'); ctx.fillStyle=lg(ctx,0,0,0,1100,[[0,'#1d2b33'],[0.6,'#5c7478'],[1,'#c4ccb8']]); ctx.fillRect(0,0,W,H);
+ const V=ocView({x:0,y:620,z:9000-1500*t,yaw:0,pit:0.04,rol:0.05,f:1250,cy:1000}); const a0=performance.now(); ocBegin();
+ const Hh=ocStorm(t,{ridge:{nx:0.10,nz:0.995,pos:-1200+900*t,A:3000,s1:4300,s2:3000,lat:-600,lw:9000,bend:-1}});
+ const G={n:150,m:250,d0:160,d1:260000,half:0.52}, NA=ocSea(V,G,{H:Hh,ladA:OC.ladA,ladB:OC.ladB,fog:'#8fa3a0',fogMax:0.9,fogD:52000,fog0:6000,sun:V3L,t0:0.30,kN:0.45,kF:0.40,kL:0.25,glow:(X,Z,o,vw,d)=>clamp(o[4]*0.9*(1-Math.abs(vw-0.35)))});
+ const a1=performance.now(); ocEnd(ctx); ocCrests(ctx,NA,V,G); window.MSX=[a1-a0,performance.now()-a1]; };
+const V3L=V.nrm([0.45,0.42,-0.78]);
+window.ready=(async()=>{vapInit();matInit();const a=performance.now();OC.lace=ocLace();OC.brA=ocBrushA();OC.brB=ocBrushB();OC.ladA=ocLadder([[0,'#07161d'],[0.16,'#0d262f'],[0.32,'#163b44'],[0.48,'#23525a'],[0.62,'#3c7074'],[0.76,'#6b9896'],[0.88,'#a9c3b8']]);OC.ladB=ocLadder([[0,'#1c5a58'],[0.3,'#2c7f72'],[0.55,'#58a88c'],[0.78,'#a4d0a0'],[0.92,'#e8eebc']]);console.error('init '+Math.round(performance.now()-a));})();
+</script></body></html>

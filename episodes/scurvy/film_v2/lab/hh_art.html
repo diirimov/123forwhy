@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hh_set','hh_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();hhInit();})();
+// 0: hands with the crust; 1: things painted once
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#5a4a48';x.fillRect(0,0,1080,1920);
+ if(t<1){const V=[]; const P=[{c:[[0.62,0.62],[0.66,0.66],[0.72,0.72],[0.8,0.8]],sp:0.05,th:[0.5,0.85,0.1,0.2]},{c:[[0.5,0.7],[0.55,0.72],[0.6,0.76],[0.7,0.8]],sp:0.03,th:[0.1,0.9,0.15,0.35]},{c:[[0.55,0.8],[0.6,0.84],[0.68,0.88],[0.78,0.9]],sp:0.02,th:[0.2,1.2,0.3,0.4]},{c:[[0.7,0.5],[0.75,0.5],[0.8,0.55],[0.85,0.6]],sp:0.03,th:[0.0,0.7,0.2,0.2]}];
+  P.forEach((p,i)=>[0.0,0.5,-0.5].forEach((ro,j)=>{const X=60+j*350,Y=330+i*430,s=16,a=-0.6;const I={s,Wp:[X,Y]};x.save();hhHeld(x,I,a,14.6);x.restore();gsHand3(x,X,Y,19.4*s,{ang:a,roll:ro,pitch:0.05,side:1,pose:p,skin:JF.ald.skin,lx:-0.5,lw:3,ink:'#2a1410',tense:0.3});}));}
+ else if(t>=3){x.fillStyle='#8a5a34';x.fillRect(0,0,1080,1920);let n=0;for(const an of [-2.45,-2.8])for(const ro of [-1.2,-0.8,0.8,1.2])for(const pi of [-0.3,-0.75]){const X=280+(n%2)*500,Y=200+Math.floor(n/2)*225;gsHand3(x,X,Y,19.6*9.4,{ang:an,roll:ro,pitch:pi,side:-1,pose:{c:[[0.04,0.16],[0.02,0.18],[0.05,0.22],[0.1,0.28]],sp:0.08,th:[0.6,0.4,0.05,0.1]},skin:JF.ald.skin,lx:-0.5,lw:3,ink:'#2a1410'});x.fillStyle='#fff';x.font='22px Inter';x.fillText(an+' r'+ro+' p'+pi,X-60,Y+60);n++;}}
+ else if(t>=2&&t<3){const A=hhTopArt();x.fillStyle='#000';x.fillRect(0,0,1080,1920);x.save();x.translate(540,740);x.scale(20/21,20/21);x.drawImage(A,HTT.x0*21,HTT.z0*21);x.drawImage(hhJugTop(),6*21,-1*21);x.restore();}
+ else {hhElinNearArt.raw=1;x.fillStyle='#887';x.fillRect(0,0,1080,1920);x.drawImage(hhElinNearArt(),0,0);x.save();x.translate(760,300);x.scale(36,36);hhPutRaw(x,hhGet('heel',hhHeel));hhMark(x,1);x.restore();}
+};</script></body></html>
