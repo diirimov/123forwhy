@@ -1,0 +1,1 @@
+`CREATURE_SKETCH.jpg` is painted by `bird_sketch.js` (creature, doctor, heads) and `bird_sheet.js` (the page) on the LEPROSY film engine, which is not copied here yet: it is on `claude/great-ptolemy-o5p0hu`, `episodes/leprosy_medieval_curse/film`. Put `bird_lab_page.html` into its `lab/`, correct the two paths and run `node tools/still.js lab/bird_lab_page.html OUT.png 0`.
