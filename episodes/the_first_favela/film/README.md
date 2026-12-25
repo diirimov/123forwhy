@@ -23,6 +23,7 @@ export NODE_PATH=$(npm root -g)
 bash tools/render_film.sh OUT            # 900 frames in 15 pieces, each browser loads one location
 bash tools/deliver.sh OUT                # joins them, lays the approved wav under them (AAC only)
 python3 tools/qc_film.py ../THE_FIRST_FAVELA_OPENING_PREVIEW_15S_1080P60.mp4
+python3 tools/flash.py ../THE_FIRST_FAVELA_OPENING_PREVIEW_15S_1080P60.mp4     # frame-wide flashes per second
 node tools/look.js film.html#4.7,8.2 out.jpg "4.85,6.1,7" 420 3     # stills; the range keeps memory low
 ```
 Do not open the whole film in several browsers at once: four of them ran out of 16 GB of memory here.
@@ -36,3 +37,6 @@ https://en.wikipedia.org/wiki/Morro_da_Provid%C3%AAncia · https://artsandcultur
 - **Disputed:** whether they had permission to build, and how much of the story is a founding legend. People already lived on the hill: the film shows five cabins and neighbours before the soldiers come. The hook says "famous", not "first".
 - **From general knowledge, no source found that describes it in detail:** the uniforms (dark blue tunic, red collar and cuffs, red or drill trousers, kepi, leather hats, sandals), the rifle, the ship and the quay.
 - **Invented:** all persons, the ship AURORA, the pay window scene, the paper, the wind, the single first post; the years between 2026 and 1897 show a growing hill, not a survey of it. Lettering is in modern spelling.
+
+## Checked on the delivered file
+900 frames, 60/1, 15.000 s, 1080x1920; the sound is the approved wav (AAC, no delay, same level, -12.2 LUFS, peak -2.6 dBFS); no one-frame pops, no freezes, no black frames; frame-wide brightness changes only at the cuts, at most two in any second. Looked at as stills and strips only: nobody has watched it at playing speed or listened to it here.
