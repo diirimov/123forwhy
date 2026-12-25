@@ -42,7 +42,7 @@ function swStreet(ctx, cam, t, o = {}) { const pr = camPr(cam), vx = W / 2 + (0 
         const s = Math.max(0.52 * cam.f / 1250, (hy + 8) / SW.farH), w = SW.far.width * s; ctx.drawImage(SW.far, vx - w * 0.5 + 40 * s, hy + 16 * s - SW.farH * s, w, SW.far.height * s); if (hy - SW.farH * s > 0) { ctx.fillStyle = '#7f97a6'; ctx.fillRect(0, 0, W, hy - SW.farH * s + 1); }
         planeRows(ctx, SW.gr, 0, SW.XL, SW.XR, SW.z0 + 40, 520, cam); wallCols(ctx, SW.L, SW.z0, SW.z1, SW.h, 0, SW.XL, cam, o.st || 1); wallCols(ctx, SW.R, SW.z0, SW.z1, SW.h, 0, SW.XR, cam, o.st || 1);
         ctx.fillStyle = lg(ctx, 0, hy - 210, 0, hy + 240, [[0, 'rgba(214,208,190,0)'], [0.44, 'rgba(214,208,190,0.36)'], [0.52, 'rgba(214,208,190,0.36)'], [1, 'rgba(214,208,190,0)']]); ctx.fillRect(0, hy - 210, W, 450); ctx.fillStyle = rg(ctx, vx, hy - 30, 10, 520, [[0, 'rgba(228,222,204,0.80)'], [0.4, 'rgba(220,216,202,0.34)'], [1, 'rgba(220,216,202,0)']]); ctx.fillRect(0, 0, W, H); for (const s_ of [-1, 1]) { const X = s_ > 0 ? SW.XR : SW.XL, a = pr(X, 0, SW.z0), b = pr(X, 0, cam.z - 60), c = pr(X - s_ * 60, 0, cam.z - 60); poly(ctx, [a, b, c]); ctx.fillStyle = 'rgba(16,12,22,0.30)'; ctx.fill(); } }
-    swEl(ctx, cam, t, o); }
+    if (!o.noEl) swEl(ctx, cam, t, o); }
 // the elevated railway between two depths
 function swEl(ctx, cam, t, o = {}) { const pr = camPr(cam), za = o.from ?? SW.z0, zb = Math.min(o.to ?? SW.z1, cam.z - 50); if (zb <= za) return; const n0 = Math.ceil((za - 300) / SW.step), n1 = Math.floor((zb - 300) / SW.step);
     // deck from below, then the two long girders
