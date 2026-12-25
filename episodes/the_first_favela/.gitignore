@@ -1,0 +1,4 @@
+# the finished film is larger than GitHub accepts (100 MB); film_full/tools/assemble.py --join-only puts it together again from the two mp4 files here
+/THE_FIRST_FAVELA.mp4
+*.tmp.mp4
+__pycache__/
