@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ff_text','fc_text']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();textInit();})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=lg(ctx,0,0,0,H,[[0,'#d8a860'],[1,'#6a4038']]);ctx.fillRect(0,0,W,H);for(const f of POSTFN){ctx.save();f(ctx,t);ctx.restore();}for(const c of CAPS)drawCaption(ctx,t,c);};
+</script></body></html>

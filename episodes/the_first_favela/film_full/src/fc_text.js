@@ -18,7 +18,7 @@ CP(st(22, 0), st(23, 0), ['By day they worked', 'in the city below.'], ['city'],
 CP(st(23, 0), st(24, 0), ['By night they built', 'their own.'], ['own']);
 CP(st(24, 0), st(25, 0), ['1920: the census', 'counted 839 homes.'], ['839']);
 CP(st(25, 0), st(26, 0), ['Soon one hill’s name', 'became a word.'], ['word']);
-CP(st(26, 0), st(27, 0), ['Today: 12,348 favelas', 'across Brazil.'], ['12,348'], TXC.turq);
+CP(st(26, 0), st(27, 0), ['Today: 12,348 favelas', 'across Brazil.'], ['12,348', '12348', '12'], TXC.turq);
 CP(st(27, 0), st(28, 0), ['Again and again,', 'told to leave.'], ['leave'], TXC.brick);
 CP(st(28, 0), st(29, 0), ['They stayed.'], ['stayed'], TXC.turq);
 CP(st(29, 0), st(31, 0), ['From hand to hand,', 'for 129 years.'], ['129', 'years']);
