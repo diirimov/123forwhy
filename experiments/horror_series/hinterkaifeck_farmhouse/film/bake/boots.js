@@ -1,0 +1,11 @@
+// Insert in shot 4: snow at his feet and a print that is not his. node bake/boots.js [passes] -> plates/boots.jpg
+const L = require('./lib'), PR = require('./prints'); const { clamp, lerp, ss, vn, fbmr, hex, V, O, setc, mixc } = L; const passes = +(process.argv[2] || 2);
+const W = 1140, H = 2060, cam = { x: 0, y: 74, z: 96, f: 1450, cx: 570, cy: 860, pitch: .46 }; const P = new L.Plate(W, H, cam);
+const prints = [{ x: 15, z: 14, a: -1.92, side: 1, d: 7.5 }, { x: -12, z: 33, a: -2.22 + .3, side: -1, d: 7 }].map(p => p); // the stranger's: walking away from us, to the house
+const S2 = [{ x: -15, z: 20, a: -.52, side: 1, d: 7.5 }, { x: 34, z: 34, a: -.40, side: -1, d: 7.2 }];
+const base = (x, z) => 7 * (fbmr(x * .012 + 3, z * .012, 6, 4) - .5) + 2.6 * (fbmr(x * .05, z * .05, 8, 3) - .5) + .8 * (fbmr(x * .22, z * .22, 9, 2) - .5);
+const HH = (x, z) => { let y = base(x, z); for (const p of S2) y += PR.print(x, z, p); return y; };
+const snowC = hex('#cbd4e0'), snowD = hex('#8c9bb3'); const snow = (x, z) => { const n = fbmr(x * .05, z * .05, 5, 4), m = fbmr(x * .5, z * .5, 8, 3); setc(snowC, .93 + .16 * (m - .5)); mixc(snowD, clamp((n - .4) * 1.6) * .25); O.du = (vn(x * 2.6, z * 2.6, 81) - .5) * .26; O.dv = (vn(x * 2.6 + 9, z * 2.6, 82) - .5) * .26; };
+P.relief(-110, -190, 110, 70, HH, -14, 12, snow, { id: 1, n: 1100, m: 1300, steps: 150, eps: .30 }); P.ground = new Set([1]); P.nosil = new Set([2]); P.quad([-3000, -40, -5900], [6000, 0, 0], [0, 3000, 0], () => { setc([1, 1, 1]); }, { id: 2 }); P.quad([-3000, -6, -6000], [6000, 0, 0], [0, 0, 5930], (u, v) => snow((u - 3000) * .4, v * .4), { two: true, id: 1 });
+const SUN = V.norm([-.80, .40, -.36]); const shade = (p, n, id, it, gn) => { if (id === 2) return [[.24, .28, .33]]; const h = p[1] - base(p[0], p[2]), ao = 1 - .55 * ss(-.4, -6.5, h), far = ss(100, 1500, -p[2]), up = Math.max(0, V.dot(n, SUN)), A = .27 * ao * (.5 + .5 * ss(.1, .98, n[1])), D = .66 * up; return [[lerp(A * .78 + D, .24, far * .8), lerp(A * .98 + D * 1.02, .28, far * .8), lerp(A * 1.26 + D * 1.04, .33, far * .8)]]; };
+const G = P.paint(1, shade, { passes }); L.save(__dirname + '/../plates/boots.jpg', L.finish(G[0], W, H, { ink: P.inkmap, inkA: .6, brush: 3, sharpen: .5, gain: 1.9, seed: 7 }), W, H);

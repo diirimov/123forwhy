@@ -1,0 +1,58 @@
+{
+ "voice": {
+  "am_onyx": 0.6,
+  "am_michael": 0.4
+ },
+ "lines": {
+  "n1a": {
+   "text": "He heard footsteps",
+   "speed": 0.8,
+   "dur": 1.564,
+   "f0": [
+    108,
+    86,
+    133
+   ]
+  },
+  "n1b": {
+   "text": "in his attic.",
+   "speed": 0.8,
+   "dur": 1.247,
+   "f0": [
+    103,
+    82,
+    130
+   ]
+  },
+  "n1": {
+   "text": "He heard footsteps in his attic.",
+   "speed": 0.82,
+   "dur": 2.155,
+   "f0": [
+    98,
+    87,
+    133
+   ]
+  },
+  "n2": {
+   "text": "The next morning, he found footprints in the snow.",
+   "speed": 0.86,
+   "dur": 2.863,
+   "f0": [
+    98,
+    85,
+    125
+   ]
+  },
+  "n3": {
+   "text": "But none leading away.",
+   "speed": 0.78,
+   "dur": 1.809,
+   "f0": [
+    95,
+    85,
+    130
+   ]
+  }
+ }
+}
