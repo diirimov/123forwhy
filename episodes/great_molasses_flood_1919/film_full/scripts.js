@@ -12,6 +12,7 @@ const SETS = [
     [['st_set', 'st_shots', 's15_shots', 'tk_set', 'f18_shots'], ['hbInit', 'f20Init'], 17.63, 21.19],
     [['st_set', 'st_shots', 's15_shots', 'f21_shots'], ['kiInit'], 21.17, 24.27],
     [['st_set', 'st_shots', 's1_shots', 's15_shots', 'tk_set', 'f18_shots', 'f23_shots'], ['f23Init'], 24.25, 28.25],
+    [['st_set', 'st_shots', 's1_shots', 's15_shots', 'af_set', 'f26_shots'], ['stInit', 'afInit'], 28.22, 35.30],
 ];
 const RANGE = (() => { const m = /#([\d.]+),([\d.]+)/.exec(typeof location === 'undefined' ? '' : location.hash); return m ? [+m[1], +m[2]] : [0, FEND]; })();
 const NEED = SETS.filter(q => { for (let i = 2; i < q.length; i += 2) if (q[i] < RANGE[1] && q[i + 1] > RANGE[0]) return true; return false; });

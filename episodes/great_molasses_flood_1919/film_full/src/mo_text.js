@@ -37,3 +37,4 @@ cap(13.75, 15.32, ['35 miles per hour'], ['35'], { hlCol: RD, size: 84, y: 1590 
 cap(17.80, 19.36, ['It pushed a firehouse', 'off its foundation.'], ['firehouse'], { hlCol: GLD, size: 78, y: 1500 });
 cap(19.46, 21.00, ['The elevated railway', 'buckled.'], ['buckled'], { hlCol: GLD, size: 78, y: 1500 });
 cap(23.05, 25.45, ['It came through doors', 'and windows.'], ['doors', 'windows'], { hlCol: GLD, size: 78, y: 1500 });
+cap(28.36, 30.75, ['Then the cold', 'made it thicker.'], ['cold', 'thicker'], { hlCol: GLD, size: 78, y: 1500 });
