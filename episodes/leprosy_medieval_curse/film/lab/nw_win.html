@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['nw_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();nwInit();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#200';x.fillRect(0,0,1080,1920);x.save();x.translate(540,740);const R=t<1?430:t<2?700:1500;x.scale(R,R);x.lineJoin='round';
+for(const p of NW.win.G){const P=t%1<0.5?p.Q:p.T;smoothPath(x,P,true,t%1<0.5?0:0.5);x.fillStyle=p.col;x.fill();x.strokeStyle='#120a14';x.lineWidth=0.009;x.stroke();}
+x.drawImage(NW.trac,-630/NW_U,-630/NW_U,1260/NW_U,1260/NW_U);x.drawImage(NW.wall,-950/NW_U,-1320/NW_U,1900/NW_U,2640/NW_U);x.restore();};})();
+</script></body></html>
