@@ -32,5 +32,5 @@ cap(2.40, 3.25, ['hit Boston,'], [], { hlCol: GLD, size: 84, y: 1575, wordTimes:
 cap(3.37, 5.16, ['21 people died.'], ['21'], { hlCol: RD, size: 84, y: CY, wordTimes: [[3.37, 3.92, 4.31]] });
 cap(7.16, 8.74, ['January 15, 1919'], ['January', '15', '1919'], { hlCol: GLD, size: 80, y: CY });
 cap(8.92, 11.30, ['It had leaked', 'for years.'], ['leaked'], { hlCol: GLD, size: 80, y: CY });
-cap(12.40, 13.60, ['2.3 million gallons'], ['23', 'million', 'gallons'], { hlCol: GLD, size: 84, y: 1590 });
-cap(13.75, 15.40, ['35 miles per hour'], ['35'], { hlCol: RD, size: 84, y: 1508 });
+cap(12.40, 13.50, ['2.3 million gallons'], ['23', 'million', 'gallons'], { hlCol: GLD, size: 84, y: 1590 });
+cap(13.75, 15.40, ['35 miles per hour'], ['35'], { hlCol: RD, size: 84, y: 1590 });

@@ -105,7 +105,7 @@ function mcSyrup(ctx, draw, o = {}) { moNoise();
         // light that has gone through: amber on the side away from the light, where the syrup is thin
         const tr = thin * amb * (upO ? ss_(0.05, 0.75, -ny) * 0.9 : ss_(-0.35, 0.65, -(nx * lx + ny * ly) + 0.25)); if (tr > 0.003) { const f = tr * 0.85; R += (222 - R) * f; G += (122 - G) * f; Bb += (30 - Bb) * f; const g = tr * tr * 0.6; R += (255 - R) * g; G += (190 - G) * g; Bb += (92 - Bb) * g; }
         // what it mirrors: a broad pale sky, then the hard white bar of the window of light
-        const rx = 2 * nz * nx, ry = 2 * nz * ny, m1 = -(ry * gwy + rx * (lx < 0 ? gwx : -gwx)), s1 = ss_(0.30, 0.68, m1) * 0.32 * gl, s2 = (ss_(0.68, 0.76, m1) - ss_(0.92, 0.99, m1) * 0.7) * 0.94 * gl; if (s1 > 0) { R += (sky[0] * 0.86 - R) * s1 * 0.8; G += (sky[1] * 0.80 - G) * s1 * 0.8; Bb += (sky[2] * 0.78 - Bb) * s1 * 0.8; } if (s2 > 0) { R += (sky[0] - R) * s2; G += (sky[1] - G) * s2; Bb += (sky[2] - Bb) * s2; }
+        const rx = 2 * nz * nx, ry = 2 * nz * ny, m1 = -(ry * gwy + rx * (lx < 0 ? gwx : -gwx)), s1 = ss_(0.40, 0.74, m1) * 0.15 * gl, s2 = (ss_(0.80, 0.86, m1) - ss_(0.90, 0.95, m1)) * 0.62 * gl; if (s1 > 0) { R += (sky[0] * 0.86 - R) * s1 * 0.8; G += (sky[1] * 0.80 - G) * s1 * 0.8; Bb += (sky[2] * 0.78 - Bb) * s1 * 0.8; } if (s2 > 0) { R += (sky[0] * 0.92 - R) * s2; G += (sky[1] * 0.84 - G) * s2; Bb += (sky[2] * 0.74 - Bb) * s2; }
         const s3 = ss_(0.62, 0.80, ry * 0.85 + rx * 0.2) * 0.22 * gl; if (s3 > 0) { R += (196 - R) * s3; G += (104 - G) * s3; Bb += (40 - Bb) * s3; }
         // the crease between two folds is an ink line
         const cr = ss_(0.16, 0.60, lap) * 0.8; if (cr > 0) { R += (14 - R) * cr; G += (5 - G) * cr; Bb += (4 - Bb) * cr; }
