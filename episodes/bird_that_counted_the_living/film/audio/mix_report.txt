@@ -1,8 +1,8 @@
 67.000 s, -12.18 LUFS, true peak -2.00 dB, limiter at most -2.1 dB
 narrator 0.05-5.73 s; song + narrator against the approved file, first 14.9 s: largest difference -130 dB
-song untouched in 8 % of the film, largest deviation there 2.6e-07
+song untouched in 8 % of the film, largest deviation there 2.3e-07
 silent beats: -26 dB, -25 dB, -31 dB, -25 dB
-the bird over the song in the speech band, dB: twelve +8, thirteen +8, twelve +8, eleven +6, four +8, one +7, forty +6, seventy +7, ninety +6, forty +4, fourteen +6, thirteen +5, twelve +9, eleven +9, ten +5, nine +11, eight +8, seven +10, six +8, five +9, four +9, three +8, two +9, one +10, billion +8, twelve +7, eleven +8, ten +7, nine +11, eight +10, seven +13, six +11, five +11, four +10
+the bird over the song in the speech band, dB: twelve +8, thirteen +7, twelve +7, eleven +6, four +8, one +7, forty +5, seventy +7, ninety +5, forty +4, fourteen +5, thirteen +5, twelve +9, eleven +9, ten +5, nine +10, eight +7, seven +10, six +7, five +9, four +9, three +8, two +9, one +10, billion +8, twelve +8, eleven +8, ten +7, nine +10, eight +10, seven +13, six +11, five +11, four +10
 
 effects: time, level against the song, what
   6.872  -13  drop 1: the snow falls off the roofs

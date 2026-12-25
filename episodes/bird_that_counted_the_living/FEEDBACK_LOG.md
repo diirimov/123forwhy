@@ -18,3 +18,5 @@
 - A counter needs one fixed place. It stands above every face; in the street, where the bird's head is at the top, under it.
 - A hand that lies on something is drawn in a second pass, and only that hand; the hand under it must stay out of that pass.
 - Numbers of three words on one pitch are understood from about 1.1 s; "eight billion" and "thirteen" stay hard to understand and need the figure on screen.
+- Short stretches rendered alone showed a sky without clouds and stopped on a missing set, because the page paints only the sets named in `need()`. Comparing the ends of every stretch with the full render finds this.
+- ffmpeg's overlay with shifted timestamps kept only one frame of every corrected stretch and gave no error. Looking at the finished file, not at the parts, found it; `film/tools/patch.py` now replaces frame by frame and counts them.

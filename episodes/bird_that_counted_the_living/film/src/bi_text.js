@@ -37,4 +37,5 @@ cap(42.30, 44.55, ['SOME RAN'], ['RAN'], { hlCol: RD, size: 104, y: 1392 });
 cap(52.36, 54.92, ['NO BODIES. NO RUINS.', 'NO ONE.'], ['NO', 'ONE'], { hlCol: '#ffffff', size: 86, y: 1392, wordTimes: [[52.36, 52.42, 52.80, 52.86], [53.24, 53.34]] });
 cap(60.16, 61.82, ['IT USED TO', 'COUNT VILLAGES'], ['VILLAGES'], { hlCol: GLD, size: 90, y: 1392 });
 cap(62.84, 65.20, ['NOW IT COUNTS', 'US ALL'], ['US', 'ALL'], { hlCol: RD, size: 100, y: 1392 });
+for (const c of CAPS) { const q = SH.find(s => s.a > c.t1 - 0.001 && s.a < c.t1 + 0.1); if (q) c.t1 = q.a - 0.1; }      // a caption is gone before the picture it belongs to
 POSTFN.push((ctx, t) => { for (const c of CAPS) drawCaption(ctx, t, c); });
