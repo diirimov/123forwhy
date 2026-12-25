@@ -1,7 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=['wr_set'];window.LAB=1</script><script src="lab/_page.js"></script><script>
-window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
-window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);_litN=0;ctx.fillStyle='#8a7c6c';ctx.fillRect(0,0,W,H);
- if(t<1){const F={id:'wrBen',x:0,z:0,yaw:0.1,pose:PZ({}),face:PF.still,Lt:LT.hall,noLegs:1};ffFig(ctx,headCam(F,1.25,600,680),F,0);}
- else if(t<2){const cam={x:0,y:92,z:900,f:3600,hy:1100};[['wrMu',-60],['wrCr',10],['ben',90]].forEach(([id,x],i)=>{fcFig(ctx,cam,{id,x,z:0,yaw:0,pose:PZ({}),face:PF.still,Lt:LT.port,rifle:i==2},0)});}
- else {[['wrMu',300,500,1],['wrCr',760,500,.9],['wrMu',300,1300,1],['wrCr',760,1300,.9]].forEach(([id,x,y,s],i)=>ffHead(ctx,id,x,y,s,Object.assign({},PF.numb,{yaw:i<2?-.4:.1}),LT.port,0));}
-};</script></body></html>
