@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();
+const V=[{hs:2.15,x:470,y:640,yaw:.44},{hs:2.15,x:470,y:640,yaw:.2},{hs:2.15,x:470,y:640,yaw:0},{hs:2.15,x:470,y:640,yaw:-.2},{hs:2.15,x:470,y:640,yaw:-.36},{hs:2.15,x:470,y:640,yaw:-.45},
+{hs:2.7,x:470,y:420,yaw:-.42,hp:-.25,R:1},{hs:2.7,x:470,y:420,yaw:-.42,hp:-.25,L:1},{hs:2.7,x:470,y:420,yaw:-.42,hp:.2,L:1},{hs:1.3,x:520,y:450,yaw:-.3,hp:.15,coin:1}];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#2a2430';x.fillRect(0,0,1080,1920);const v=V[Math.floor(t)%V.length];_litN=0;
+const F={id:'tomS',x:0,z:0,yaw:v.yaw*0.25,pose:PZ({pel:[0,92,0],bend:.06,hyaw:v.yaw*.75,hpit:v.hp||0}),face:jrAlive(Object.assign({},PF.kcCalm,{scrof:1}),t,1,{blink:0}),Lt:LT.candle,coin:v.coin||0};
+const cam=headCam(F,v.hs,v.x,v.y,{d:200});if(v.R)F.pose.arms[0]=Object.assign(F.pose.arms[0],kcReach(F,cam,t,{i:0,on:1}));if(v.L)F.pose.arms[1]=Object.assign(F.pose.arms[1],kcReach(F,cam,t,{i:1,on:1}));
+let R;const h=camPr(cam)(...headW(Object.assign({k:1},F),F.pose));litLayer(x,c=>{R=scFig(c,cam,F,t);},LIGHT.candle(t,{x:860,y:900,r:900}));finish(x,t,{vig:.4,grade:'candle'});x.strokeStyle='#0f0';x.lineWidth=3;x.strokeRect(110,1290,860,200);x.beginPath();x.arc(R.lump.x,R.lump.y,8,0,7);x.stroke();};})();
+</script></body></html>

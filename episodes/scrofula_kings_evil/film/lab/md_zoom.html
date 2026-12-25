@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1080"></canvas><script>window.LAB=1;window.MORE=['md_set','md_shots']</script><script src="lab/_page.js"></script><script>
+// a window of the finished picture at full size, for looking at movement: ?x,y,w,h
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();const [X,Y,w,h]=(location.search.slice(1)||'0,400,1080,1080').split(',').map(Number),B=mkCanvas(1080,1920),c=document.getElementById('c');c.width=w;c.height=h;window.renderFrame=t=>{kgFrame(B,t);c.getContext('2d').drawImage(B,-X,-Y);};})();
+</script></body></html>

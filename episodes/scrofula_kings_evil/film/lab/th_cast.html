@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_set','th_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();thInit();
+const KN=(o={})=>PZ(Object.assign({pel:[0,48,0],fr:[-9,3,-36],fl:[9,3,-36],legs:[{kp:[0,-1,1]},{kp:[0,-1,1]}]},o));
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8a6a50';x.fillRect(0,0,1080,1920);const cam={x:0,y:120,z:420,f:1750,hy:760};
+const S=[[['vRe',-95,Math.PI],['vGi',0,Math.PI],['vWi',95,Math.PI]],[['vAn',-95,Math.PI],['vMo',0,Math.PI],['vBo',95,Math.PI]],[['vOl',-95,Math.PI],['tomC',0,Math.PI],['vFa',95,Math.PI]],[['tomC',-95,Math.PI],['tomC',0,Math.PI-0.5],['tomC',95,Math.PI-0.9]],[['kin',-95,0],['kin',0,0.4],['cha',95,-0.3]],[['vWi',-95,0.4,1],['vMo',0,-0.4,1],['vBo',95,-0.4,1]],[['gua',-95,0.2],['co1',0,-0.3],['co4',95,-0.3]],[['vOl',-95,Math.PI],['vMo',0,Math.PI],['vBo',95,Math.PI]],[['vRe',-95,Math.PI],['vGi',0,Math.PI],['vWi',95,Math.PI]]][Math.floor(t)];
+for(const [id,X,yaw,kn] of S){try{const FF={id,x:X,z:0,yaw,pose:PZ({hyaw:0.1}),face:{},Lt:LT.gold};litLayer(x,c=>scFig(c,cam,Math.abs(yaw)>2?thBehind(FF,t):FF,t),LIGHT.gold(t,{mul:'#b89088'}));}catch(e){console.error(id+' '+e.message);x.setTransform(1,0,0,1,0,0)}}};})();
+</script></body></html>

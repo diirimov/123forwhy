@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['pc_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#4a5a84';x.fillRect(0,0,1080,1920);const ids=['tomC','vAn','vOl','vGi','vBo','vWi','vMo','vRe','vFa','gua','kin','cha'],m=Math.floor(t);ids.forEach((id,i)=>{const col=i%4,row=Math.floor(i/4);const cam={x:0,y:100,z:900,f:900*2.6,hy:320+row*640};const X=(col-1.5)*104;const F={id,x:X,z:0,yaw:[0.3,Math.PI,2.6][m],pose:PZ({pel:[0,93,0]}),face:jrAlive(PF.hollow,t,i),Lt:LT.night};try{scFig(x,cam,F,t);}catch(e){console.error(id,m,e.message.slice(0,60));}});};})();
+</script></body></html>

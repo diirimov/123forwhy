@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1400"></canvas><script>window.LAB=1;</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#7a5a4c';x.fillRect(0,0,1920,1400);
+const S=JF.kin.skin; let i=0; const put=(o,l)=>{const X=240+(i%4)*480,Y=250+Math.floor(i/4)*470;i++;gsHand3(x,X+ (o.dx||0),Y+(o.dy||0),400,Object.assign({skin:S,lx:0.5,ink:'#2a1410'},o));x.fillStyle='#fff';x.font='20px sans-serif';x.fillText(l||JSON.stringify([o.ang,o.roll,o.pitch,o.side,o.pose&&o.pose.c?'':o.pose]),X-200,Y+215);};
+if(t<1){ for(const roll of [0,0.5,1.0,1.4,-0.5,-1.0,-1.4,3.14]) for(const _ of [0]) put({ang:2.9,roll,side:-1,pose:'rest',dx:170}); put({ang:2.9,roll:0.5,side:1,pose:'rest',dx:170});put({ang:2.9,roll:1.0,side:1,pose:'rest',dx:170});put({ang:2.9,roll:-0.5,side:1,pose:'rest',dx:170});put({ang:2.9,roll:-1.0,side:1,pose:'rest',dx:170}); }
+else { for(const side of [-1,1]) for(const roll of [-1.0,-0.5,0.5,1.0]) put({ang:-2.3,roll,side,pose:'rest',dx:120,dy:130}); for(const side of [-1,1]) for(const roll of [-1.4,1.4]) put({ang:-2.0,roll,side,pose:'cup',dx:100,dy:130}); }
+};})();
+</script></body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_set','th_shots']</script><script src="lab/_page.js"></script><script>
+// the empty hall: t = 0..10 camera travels down it; 20 = the throne end; 30.. = thSoft views
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();thInit();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';if(t<20)thHall(x,{x:10,y:186,z:lerp(640,-380,t/10),f:1080,hy:1060},t);else if(t<30)thHall(x,{x:-60,y:150,z:-1090,f:1300,hy:1060,r:0},t);else thSoft(x,t,{view:['side','throne','patients'][Math.floor((t-30)/10)]});finish(x,t,{grade:'gold',vig:0.4,grain:0.05});};})();
+</script></body></html>
