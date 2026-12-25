@@ -207,8 +207,9 @@ effects -15.9 dB under the song; the last half second is -0.00 dB against the so
  43.456  -11 dB  a leaf
  43.580  -21 dB  a finger down the lines
  44.118  -16 dB  the spectacles come off
- 44.300  -21 dB  a sigh
+ 44.360  -21 dB  a sigh
  44.560  -11 dB  the leaf turns
+ 44.570  -21 dB  a finger down the lines
  45.000  -15 dB  a pen draws the coast
  45.220  -15 dB  a pen draws the coast
  45.330  -15 dB  a pen draws the coast
