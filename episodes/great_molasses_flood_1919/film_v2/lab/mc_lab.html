@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['mc_set','mc_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');
+ if(t<1){const p=mcSkin(1080,1920,78,{seed:7});x.drawImage(p,0,0);mcSeat(x,540,860,210,1);mcPut(x,mcShadow(210),540+30,860+40);mcPut(x,mcHead(210,1),540,860);mcSeat(x,300,1500,100,2);mcPut(x,mcShadow(100),315,1518);mcPut(x,mcHead(100,2),300,1500);mcPut(x,mcHead(60,3),700,1500);mcPut(x,mcHead(150,4),800,1700);}
+ if(t>=1&&t<2){x.fillStyle='#3a2a24';x.fillRect(0,0,W,H);Object.keys(MCH).forEach((k,i)=>{const h=mcHat(k,0,i+1),X=140+(i%4)*265,Y=170+Math.floor(i/4)*320,s=6.6;const w=h.c[0].width/h.S*s;x.imageSmoothingQuality='high';x.drawImage(h.c[1],X-w/2,Y-w/2,w,w);if(t>1.4){x.strokeStyle='#0f0';x.lineWidth=2;smoothPath(x,h.out.map(q=>[X+q[0]*s,Y+q[1]*s]),true,0.5);x.stroke();}});}
+ if(t>=2&&t<30){x.fillStyle='#3a2a24';x.fillRect(0,0,W,H);const ks=Object.keys(MCH);for(let j=0;j<2;j++){const i=Math.floor(t-2)*2+j;if(!ks[i])continue;const h=mcHat(ks[i],0,i+1),s=21,w=h.c[0].width/h.S*s;x.drawImage(h.c[0],540-w/2,480+j*960-w/2,w,w);}}
+};</script></body></html>
