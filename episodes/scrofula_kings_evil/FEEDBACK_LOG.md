@@ -9,3 +9,18 @@
 - `scrof.soloist`: one solo violin is recognised as a violin at 83 %; the same line doubled in octaves is heard as an organ or a car horn. Close brass chords with a trumpet on top are heard as a car horn; low open fifths are not.
 - Put the drop at bar 5, not at bar 9: a fill in bar 8 and a crash on bar 9 make the cut at 15 s sound like an ending, even if the file is a plain excerpt.
 - 15.000 s falls exactly on a 16th at 132, 134 and 136 BPM: strokes that start a few ms early leave a sliver before the cut (`scrof.Court` moves them).
+
+## 2026-12-25, the user's answer to the first three previews
+> I like the overall musical direction, but something important is missing — our signature opening structure from our older successful episodes. (...) I want to feel the same excitement that our older successful videos created when the narration ended and the music kicked in.
+
+- Full text: `BRIEF_MUSIC_REVISION.md`. Locked hook, word for word: "In 1660, thousands believed only a king could cure this disease." Three revised 15 s previews WITH narration. No animation yet.
+- The first three previews stay untouched in `music/previews/`; the revision is in `music/previews_v2/`.
+- Delivered the same day: `music/previews_v2/SCROFULA_V1_ROYAL_TOUCH_NARRATED.wav`, `..._V2_THE_KINGS_EVIL_...`, `..._V3_GOLDEN_CURSE_...`. Waiting for the user's choice.
+
+### Lessons from the revision
+- The channel's opening is a CONTRAST: under the narrator one instrument, no bass, almost no kick; one beat of breath after his last word; then kick, bass and tune at once. A full groove from sample 0 leaves nothing to release.
+- In the old hits the tune stands 6 to 10 dB in front of the band (350 to 4500 Hz) and drum and bass simply take turns on eighths, with a tiny gap before every kick.
+- The listener model (MusicCoCa) rates Tetanus and Kuru low, yet they are the user's favourites: calibrate on the old tracks, not on the model.
+- The narrator must sit a few dB UNDER the drop, or the drop does not feel like one. Carving 700 to 4200 Hz out of the music while he speaks keeps him clear at that level.
+- A hook that comes home to a long tonic note and leaves a hole for an answer (staff, HOH, harpsichord) is easier to hum than one that keeps running.
+- Repeated metallic pings sound like a smoke alarm; a reversed chord sounds like an accordion.
