@@ -1,0 +1,15 @@
+"""python3 groove.py buses.npz : kick and bass: do they help or cancel each other, how clean is the bass, does anything wobble or ring?"""
+import sys, numpy as np, score as N
+from scipy.signal import butter, sosfiltfilt, hilbert
+SR = 48000; z = np.load(sys.argv[1]); Z = {k: z[k].astype(float) for k in z.files if k != "gain"}; d = int(N.T(0) * SR); BP = lambda x, a, b: sosfiltfilt(butter(4, [a, b], "band", fs=SR, output="sos"), x, axis=0); P = lambda x: 10 * np.log10((x[d:] ** 2).mean() + 1e-15)
+k, b = Z["kick"], Z["bass"]; print("kick + bass, 30-120 Hz: the sum is %+.2f dB against adding their energies (0 = they stay out of each other's way)" % (P(BP(k + b, 30, 120)) - 10 * np.log10(10 ** (P(BP(k, 30, 120)) / 10) + 10 ** (P(BP(b, 30, 120)) / 10))))
+e = lambda x: np.convolve(np.abs(hilbert(BP(x, 30, 160).mean(1))), np.ones(480) / 480, "same"); ek, eb = e(k), e(b); print("inside a beat (sixteenths), low end: kick", " ".join("%.0f" % v for v in 20 * np.log10([np.mean([ek[int((N.T(q // 4, q % 4 * 4 + s) + .055) * SR)] for q in range(20)]) / ek[d:].max() for s in range(4)])), "| bass", " ".join("%.0f" % v for v in 20 * np.log10([np.mean([eb[int((N.T(q // 4, q % 4 * 4 + s) + .055) * SR)] for q in range(20)]) / eb[d:].max() + 1e-4 for s in range(4)])))
+t, L = N.T(4, 2), .13; x = b[int((t + .03) * SR): int((t + L) * SR)].mean(1); X = np.abs(np.fft.rfft(x * np.hanning(len(x)), 1 << 17)) ** 2; f = np.fft.rfftfreq(1 << 17, 1 / SR); f0 = 440 * 2 ** ((N.nn("Bb1") - 69) / 12); hs = [10 * np.log10(X[abs(f - f0 * h) < 14].sum()) for h in range(1, 9)]; print("bass note Bb1, overtones 1-8 (dB):", " ".join("%.0f" % (h - max(hs)) for h in hs), "| energy between 550 and 5000 Hz: %.0f dB" % (10 * np.log10(X[(f > 550) & (f < 5000)].sum() / X.sum())))
+tot = sum(Z.values()); O = [q for q in Z if not q.startswith("i_")]
+def wob(x, a, c): h = np.abs(hilbert(BP(x, a, c).mean(1)))[d:]; h = sosfiltfilt(butter(2, 20, "low", fs=SR, output="sos"), h)[::480]; X = np.abs(np.fft.rfft((h / h.mean() - 1) * np.hanning(len(h)))) ** 2; f = np.fft.rfftfreq(len(h), .01); return 100 * np.sqrt(2 * 2 * X[(f > 4.8) & (f < 8)].sum() / (len(h) ** 2 * .375))
+print("wobble at 4.8-8 Hz (vibrato speed), 500-900 Hz: choir %.0f %%, everything else %.0f %%" % (wob(Z["choir"], 500, 900), wob(sum(v for q, v in Z.items() if not q.startswith("choir")), 500, 900)))
+s = tot[d:].mean(1); w = 1 << 15; X = np.mean([np.abs(np.fft.rfft(s[i:i + w] * np.hanning(w))) ** 2 for i in range(0, len(s) - w, w // 2)], 0); f = np.fft.rfftfreq(w, 1 / SR); q = (f > 150) & (f < 5000); Ld = 10 * np.log10(X[q]); fs = f[q]; m = np.array([np.median(Ld[abs(fs - v) < max(60, v * .08)]) for v in fs]); o = [j for j in np.argsort(-(Ld - m)) if Ld[j] > Ld.max() - 25][:400]; pick = []
+for j in o:
+    if all(abs(fs[j] - fs[p]) > 20 for p in pick): pick.append(j)
+    if len(pick) == 6: break
+nm = "C C# D Eb E F F# G Ab A Bb B".split(); print("strongest lines over their surroundings:", ", ".join("%.0f Hz (%s) +%.0f" % (fs[j], nm[int(round(69 + 12 * np.log2(fs[j] / 440))) % 12], (Ld - m)[j]) for j in pick), "(all should be notes of the piece)")

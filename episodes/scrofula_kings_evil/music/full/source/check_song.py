@@ -1,0 +1,13 @@
+"""python3 check_song.py DIR : the whole song by sections. hum = held sound at 200-520 Hz that is not the choir, against the choir; ah = the audible remainder of the choir named 'ah'; tune = notes a transcription network finds"""
+import sys, os, numpy as np, soundfile as sf, score as N, hearing as h
+from concurrent.futures import ProcessPoolExecutor
+from scipy.signal import butter, sosfiltfilt
+SEC = (("drop", 0, 6), ("grows", 6, 10), ("lament", 10, 14), ("palace", 14, 19), ("touch", 19, 23), ("cause", 23, 27), ("ending", 27, 30)); SR = 48000; D = sys.argv[1]; Z = np.load(D + "/buses.npz"); K = [k for k in Z.files if k != "gain"]; g = 25. / np.sqrt((sum(Z[k][int(4.5 * SR):15 * SR].astype(float) for k in K) ** 2).mean()) * .1
+def go(s):
+    Z = np.load(D + "/buses.npz"); n, a, b = s; i, j = int((N.T(a) - .3) * SR), int((N.T(b) + .3) * SR); X = {k: Z[k][i:j].astype(float) * g for k in K}; C = sum(v for k, v in X.items() if k.startswith("choir")); R = sum(v for k, v in X.items() if not k.startswith("choir")); ts = np.arange(.35, (j - i) / SR - .35, .05); c, r = h.exc(C, ts=ts), h.exc(R, ts=ts); p = h.partial(c, r); al = h.partial(c, 0 * r); v = h.vowel(p ** 4); on = p.sum(1) > np.percentile(p.sum(1), 95) * .1
+    def held(x, B=(200, 520)): e = (sosfiltfilt(butter(4, B, "band", fs=SR, output="sos"), x, axis=0) ** 2).mean(1); e = np.convolve(e, np.ones(1920) / 1920, "same")[::480]; return 10 * np.log10(np.mean([np.percentile(e[q:q + 45], 25) for q in range(35, len(e) - 80, 45)]) + 1e-15)
+    hc = held(C); L = sorted(((k, held(v) - hc) for k, v in X.items() if not k.startswith("choir") and np.abs(v).max() > 1e-3), key=lambda q: -q[1])[:3]; bad = ts[on & (v < 0)] + N.T(a) - .3; return "%-7s choir audible %2.0f %%, bright part of its vowel %2.0f %%, 'ah' %3.0f %% | held in the humming range against the choir: %s | closed at %s" % (n, 100 * p.sum() / al.sum(), 100 * p[:, h.HI].sum() / al[:, h.HI].sum(), 100 * (v[on] > 0).mean(), ", ".join("%s %+.0f" % q for q in L), " ".join("%.1f" % t for t in bad[np.r_[True, np.diff(bad) > .15]][:7]) if len(bad) else "-")
+if __name__ == "__main__":
+    with ProcessPoolExecutor(4) as p: [print(x) for x in p.map(go, SEC)]
+    import track as t
+    x = sf.read(D + "/SCROFULA_ROYAL_TOUCH_INSTRUMENTAL.wav")[0]; y, (a, b) = t.narrate(x); v = t.narrate(x * 0 + 1e-9)[0]; bp = lambda u: sosfiltfilt(butter(4, [300, 4000], "band", fs=SR, output="sos"), u.mean(1)); F = lambda u: np.sqrt(np.convolve(u ** 2, np.ones(2400) / 2400, "same"))[int(a * SR):int(b * SR)]; ev, em = F(bp(v)), F(bp(y - v)); on = ev > .15 * ev.max(); q = 20 * np.log10(ev[on] / em[on]); print("narrator over the music, 300-4000 Hz: median %+.1f dB, weakest tenth %+.1f" % (np.median(q), np.percentile(q, 10)))

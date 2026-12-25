@@ -1,0 +1,9 @@
+# SCROFULA, ROYAL TOUCH: the complete song (60.000 s, 134 BPM, D minor, 48 kHz / 24 bit)
+- `SCROFULA_ROYAL_TOUCH_FULL.wav` with the narrator (the film's song), `SCROFULA_ROYAL_TOUCH_INSTRUMENTAL.wav` without him, `SCROFULA_ROYAL_TOUCH_NO_CHOIR.wav` for comparison, `stems/`.
+- Bars 0 to 5 are the approved preview (`../v2_rebuilt/`), note for note, with the same levels and master gain. New under the narrator: the bed is 2.5 to 4 dB higher, a far choir from the first moment; the breath before the drop as approved.
+- Form: title 4.48 · first symptoms 8.06 · it grows 15.22 (circle of fifths, running harpsichord) · complications 22.39 (lament bass) · to the palace 29.55 (F major, trumpets), doors 33.13 · the royal touch 38.51 (the tune in D major) · the real cause 45.67 (pizzicato, crawling) · ending 52.84 · last chord 58.21, D major that turns to D minor at 59.10; the staff knocks and the story begins again.
+- `SCORE.txt` every note in letters, `BEATMAP.json` / `.csv` every event with its time.
+- Checked: the choir is recognised as a choir in every section, no layer but the choir holds sound in the humming range (at least 4 dB under it, mostly 13 to 20), the narrator is understood word for word, two renders bit-identical, energy between -11.7 and -10.6 LUFS in every section.
+- Rebuild: `cd source && python3 track.py && python3 beatmap.py` (1 min; recordings in `samples/`, narrator in `../previews_v2/narration/`).
+- An independent reading of the score changed: the arrival of the royal touch (its major third was missing), bars 26 to 28 (copies of earlier bars), a phrase near "Ride of the Valkyries", the lament's rhythm, the last chord.
+- Credit line for the video: *Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513*

@@ -43,3 +43,8 @@
 
 - Full text: `BRIEF_V2_REBUILD.md`. Answer: `music/v2_rebuilt/` (narrated, instrumental, no choir). No verdict yet.
 - Cause: the arrangement, not the choir. Harpsichord and synth held the tune an octave below, in the singers' register, and the violins covered the bright part of the vowel. Lesson: a fault that is gone when a layer is soloed is masking; look at what the OTHER layers do in its register before treating the layer.
+
+## 2026-12-25, the soundtrack is approved; full production ordered
+> The latest corrected soundtrack is officially approved. Proceed with the complete 60-second soundtrack and the full 60-second animated episode. (...) The narrator section currently feels slightly too empty. Increase the background music underneath the narrator.
+
+- Full text: `BRIEF_FULL.md`. No intermediate approval. The song: `music/full/`; the film: `film/`.

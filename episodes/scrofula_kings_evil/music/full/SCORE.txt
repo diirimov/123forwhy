@@ -1,0 +1,218 @@
+SCROFULA, ROYAL TOUCH: 134 BPM, D minor. Bar 0 = drop at 4.478 s, bar 31 = 60.000 s. '-' holds, '.' rests. Sopranos sing the choir melody an octave higher as well.
+
+bar 0  4.48 s  chords: Dm  Gm
+   tune       D5  C#5 D5  -   | A5  -   F5  -   | .   Bb5 -   A5  | G5  -   E5  -  
+   choir mel  A3  -   -   C4  | -   -   D4  -   | -   G4  -   -   | -   -   E4  -  
+   choir mid  F4  -   -   A4  | -   -   A4  -   | -   D5  -   -   | -   -   Bb4 -  
+   choir low  D3  -   -   F3  | -   -   D3  -   | -   G3  -   -   | -   -   -   -  
+   bass       .   .   D2  .   | .   .   D2  .   | .   .   G1  .   | .   .   G1  .  
+
+bar 1  6.27 s  chords: A  Dm
+   tune       F5  -   E5  C#5 | -   -   E5  -   | D5  -   -   -   | .   .   .   .  
+   choir mel  F4  -   E4  C#4 | -   -   E4  -   | D4  -   -   -   | D4  -   E4  E4 
+   choir mid  A4  -   A4  A4  | -   -   G4  -   | F4  -   -   -   | F4  -   G4  G4 
+   choir low  A3  -   -   -   | -   -   -   -   | D3  -   -   -   | Bb2 -   C3  C3 
+   bass       .   .   A1  .   | .   .   A1  .   | .   .   D2  .   | .   .   .   .  
+
+bar 2  8.06 s  chords: Dm  Gm
+   tune       D5  C#5 D5  -   | A5  -   F5  -   | .   D6  -   C6  | Bb5 -   G5  -  
+   choir mel  A3  -   -   C4  | -   -   D4  -   | -   G4  -   -   | -   -   D4  -  
+   choir mid  F4  -   -   A4  | -   -   A4  -   | -   D5  -   -   | -   -   Bb4 -  
+   choir low  D3  -   -   F3  | -   -   D3  -   | -   G3  -   -   | -   -   -   -  
+   bass       .   .   D2  .   | .   D3  D2  .   | .   .   G1  .   | .   G2  G1  .  
+
+bar 3  9.85 s  chords: A  Dm
+   tune       A5  -   G5  E5  | -   -   C#5 -   | D5  -   -   -   | .   .   .   .  
+   choir mel  F4  -   E4  C#4 | -   -   A3  -   | D4  -   -   -   | E4  -   G4  G4 
+   choir mid  A4  -   A4  A4  | -   -   E4  -   | F4  -   -   -   | G4  -   C5  C5 
+   choir low  A3  -   -   -   | -   -   -   -   | D3  -   -   -   | C3  -   C3  C3 
+   bass       .   .   A1  .   | .   .   A1  .   | .   .   D2  .   | .   .   .   .  
+
+bar 4  11.64 s  chords: Bb  F
+   tune       F5  E5  F5  -   | D6  -   Bb5 -   | .   C6  -   Bb5 | A5  -   F5  -  
+   choir mel  D4  -   -   F4  | -   -   F4  -   | -   A4  -   -   | -   -   F4  -  
+   choir mid  Bb4 -   -   D5  | -   -   D5  -   | -   C5  -   -   | -   -   C5  -  
+   choir low  Bb2 -   -   -   | -   -   -   -   | -   F3  -   -   | -   -   -   -  
+   bass       .   .   Bb1 .   | .   Bb2 Bb1 .   | .   .   F1  .   | .   F2  F1  .  
+
+bar 5  13.43 s  chords: A  A
+   tune       E5  D5  E5  -   | G5  -   Bb5 -   | .   C#6 -   Bb5 | A5  -   G5  -  
+   choir mel  C#4 -   -   E4  | -   -   E4  -   | -   G4  -   -   | -   -   E4  -  
+   choir mid  A4  -   -   C#5 | -   -   C#5 -   | -   C#5 -   -   | -   -   C#5 -  
+   choir low  A2  -   -   -   | -   -   -   -   | -   A3  -   -   | -   -   -   -  
+   bass       .   .   A1  .   | .   A2  A1  .   | .   .   A1  .   | .   A2  A1  .  
+
+bar 6  15.22 s  chords: Dm  Gm
+   tune       D5  C#5 D5  -   | F5  -   A5  -   | .   G5  -   F5  | G5  -   Bb5 -  
+   choir mel  F4  -   -   E4  | -   -   D4  -   | -   G4  -   -   | -   -   F4  -  
+   choir mid  A4  -   -   A4  | -   -   F4  -   | -   Bb4 -   -   | -   -   Bb4 -  
+   choir low  D3  -   -   -   | -   -   -   -   | -   G3  -   -   | -   -   -   -  
+   bass       .   .   D2  .   | .   D3  D2  .   | .   .   G1  .   | .   G2  G1  .  
+
+bar 7  17.01 s  chords: C  F
+   tune       E5  D5  E5  -   | G5  -   C6  -   | .   F5  -   E5  | F5  -   A5  -  
+   choir mel  E4  -   -   D4  | -   -   C4  -   | -   F4  -   -   | -   -   C4  -  
+   choir mid  G4  -   -   G4  | -   -   E4  -   | -   A4  -   -   | -   -   A4  -  
+   choir low  C3  -   -   -   | -   -   -   -   | -   F3  -   -   | -   -   -   -  
+   bass       .   .   C2  .   | .   C3  C2  .   | .   .   F1  .   | .   F2  F1  .  
+
+bar 8  18.81 s  chords: Bb  Eb
+   tune       D5  C5  D5  -   | F5  -   Bb5 -   | .   Eb5 -   D5  | Eb5 -   G5  -  
+   choir mel  D4  -   -   C4  | -   -   Bb3 -   | -   Eb4 -   -   | -   -   Bb3 -  
+   choir mid  F4  -   -   F4  | -   -   D4  -   | -   G4  -   -   | -   -   G4  -  
+   choir low  Bb2 -   -   -   | -   -   -   -   | -   Eb3 -   -   | -   -   -   -  
+   bass       .   .   Bb1 .   | .   Bb2 Bb1 .   | .   .   Eb2 .   | .   Eb3 Eb2 .  
+
+bar 9  20.60 s  chords: A  A
+   tune       E5  -   D5  C#5 | -   -   E5  -   | A5  -   -   -   | .   .   .   .  
+   choir mel  E4  -   D4  C#4 | -   -   D4  -   | E4  -   -   -   | A4  -   A4  A4 
+   choir mid  A4  -   A4  A4  | -   -   A4  -   | C#5 -   -   -   | C#5 -   C#5 C#5
+   choir low  A2  -   -   -   | -   -   -   -   | A3  -   -   -   | A3  -   A3  A3 
+   bass       .   .   A1  .   | .   .   A1  .   | .   .   A1  .   | .   .   .   .  
+
+bar 10  22.39 s  chords: Dm  A/C#
+   tune       A5  -   -   F5  | -   -   D5  -   | G5  -   -   E5  | -   -   C#5 -  
+   choir mel  F4  -   -   -   | -   -   -   .   | E4  -   -   -   | -   -   -   -  
+   choir mid  A4  -   -   -   | -   -   -   .   | G4  -   -   -   | -   -   -   -  
+   choir low  D3  -   -   -   | -   -   -   -   | C#3 -   -   -   | -   -   -   -  
+   bass       .   .   D2  .   | .   D2  D2  .   | .   .   C#2 .   | .   C#2 C#2 .  
+
+bar 11  24.18 s  chords: Dm/C  G/B
+   tune       F5  -   -   A5  | -   -   D6  -   | D6  -   -   B5  | -   -   G5  -  
+   choir mel  F4  -   -   -   | -   -   -   .   | D4  -   -   -   | -   -   -   -  
+   choir mid  A4  -   -   -   | -   -   -   .   | G4  -   -   -   | -   -   -   -  
+   choir low  C3  -   -   -   | -   -   -   -   | B2  -   -   -   | -   -   -   -  
+   bass       .   .   C2  .   | .   C2  C2  .   | .   .   B1  .   | .   B1  B1  .  
+
+bar 12  25.97 s  chords: Bb  F/A
+   tune       D5  -   -   F5  | -   -   Bb5 -   | A5  -   -   F5  | -   -   C5  -  
+   choir mel  D4  -   -   -   | -   -   -   .   | C4  -   -   -   | -   -   -   -  
+   choir mid  F4  -   -   -   | -   -   -   .   | F4  -   -   -   | -   -   -   -  
+   choir low  Bb2 -   -   -   | -   -   -   -   | A2  -   -   -   | -   -   -   -  
+   bass       .   .   Bb1 .   | .   Bb1 Bb1 .   | .   .   A1  .   | .   A1  A1  .  
+
+bar 13  27.76 s  chords: Gm  A
+   tune       D5  -   G5  -   | Bb5 -   D6  -   | C#6 -   A5  -   | E5  F5  G5  A5 
+   choir mel  Bb3 -   -   -   | -   -   -   .   | C#4 -   -   -   | E4  -   -   -  
+   choir mid  G4  -   -   -   | -   -   -   .   | A4  -   -   -   | C#5 -   -   -  
+   choir low  G3  -   -   -   | -   -   -   -   | A3  -   -   -   | -   -   -   -  
+   bass       .   .   G1  .   | .   G1  G1  .   | .   .   A1  .   | .   A1  A1  .  
+
+bar 14  29.55 s  chords: Bb  C
+   tune       F5  -   D5  F5  | -   -   Bb5 -   | G5  -   E5  G5  | -   -   C6  -  
+   choir mel  D4  -   -   F4  | -   -   D4  -   | E4  -   -   -   | -   -   G4  -  
+   choir mid  Bb4 -   -   -   | -   -   -   -   | C5  -   -   -   | -   -   -   -  
+   choir low  Bb2 -   -   -   | -   -   -   -   | C3  -   -   -   | -   -   -   -  
+   bass       .   .   Bb1 .   | .   Bb2 Bb1 .   | .   .   C2  .   | .   C3  C2  .  
+
+bar 15  31.34 s  chords: Dm  C
+   tune       A5  -   F5  A5  | -   -   D6  -   | C6  -   -   G5  | E5  F5  G5  Bb5
+   choir mel  F4  -   -   A4  | -   -   F4  -   | G4  -   -   -   | -   -   E4  -  
+   choir mid  A4  -   -   -   | -   -   -   -   | C5  -   -   -   | -   -   -   -  
+   choir low  D3  -   -   -   | -   -   -   -   | C3  -   -   -   | -   -   -   -  
+   bass       .   .   D2  .   | .   D3  D2  .   | .   .   C2  .   | .   C3  C2  .  
+
+bar 16  33.13 s  chords: F  C
+   tune       F5  E5  F5  -   | C6  -   A5  -   | .   D6  -   C6  | Bb5 -   G5  -  
+   choir mel  F4  -   -   G4  | -   -   A4  -   | G4  -   -   -   | -   -   E4  -  
+   choir mid  C5  -   -   -   | -   -   -   -   | E5  -   -   -   | -   -   C5  -  
+   choir low  F3  -   -   -   | -   -   -   -   | C3  -   -   -   | -   -   -   -  
+   bass       .   .   F1  F2  | .   .   F1  F2  | .   .   C2  C3  | .   .   C2  C3 
+
+bar 17  34.93 s  chords: Dm  Bb
+   tune       A5  Ab5 A5  -   | D6  -   A5  -   | .   Bb5 -   A5  | F5  -   D5  -  
+   choir mel  F4  -   -   E4  | -   -   D4  -   | F4  -   -   -   | -   -   D4  -  
+   choir mid  A4  -   -   -   | -   -   -   -   | Bb4 -   -   -   | -   -   -   -  
+   choir low  D3  -   -   -   | -   -   -   -   | Bb2 -   -   -   | -   -   -   -  
+   bass       .   .   D2  D3  | .   .   D2  D3  | .   .   Bb1 Bb2 | .   .   Bb1 Bb2
+
+bar 18  36.72 s  chords: Gm  A
+   tune       G5  -   A5  Bb5 | -   -   D6  -   | C#6 -   -   -   | E5  F#5 G5  A5 
+   choir mel  D4  -   -   G4  | -   -   F4  -   | E4  -   -   -   | -   -   A4  -  
+   choir mid  Bb4 -   -   -   | -   -   -   -   | C#5 -   -   -   | -   -   -   -  
+   choir low  G3  -   -   -   | -   -   -   -   | A3  -   -   -   | -   -   -   -  
+   bass       .   .   G1  G2  | .   .   G1  G2  | .   .   A1  A2  | .   .   A1  A2 
+
+bar 19  38.51 s  chords: D  G
+   tune       D5  C#5 D5  -   | A5  -   F#5 -   | .   B5  -   A5  | G5  -   E5  -  
+   choir mel  F#4 -   -   E4  | -   -   F#4 -   | -   G4  -   -   | -   -   G4  -  
+   choir mid  D5  -   -   A4  | -   -   D5  -   | -   D5  -   -   | -   -   B4  -  
+   choir low  D3  -   -   -   | -   -   -   -   | -   G3  -   -   | -   -   -   -  
+   bass       .   .   D2  D3  | .   .   D2  D3  | .   .   G1  G2  | .   .   G1  G2 
+
+bar 20  40.30 s  chords: A  D
+   tune       F#5 -   E5  C#5 | -   -   E5  -   | D5  -   -   -   | .   .   .   .  
+   choir mel  A4  -   G4  E4  | -   -   G4  -   | F#4 -   -   -   | D4  -   E4  F#4
+   choir mid  C#5 -   C#5 C#5 | -   -   C#5 -   | D5  -   -   -   | F#4 -   A4  A4 
+   choir low  A3  -   -   -   | -   -   -   -   | D3  -   -   -   | D3  -   A3  D3 
+   bass       .   .   A1  .   | .   .   A1  .   | .   .   D2  .   | .   .   .   .  
+
+bar 21  42.09 s  chords: D  G
+   tune       D5  C#5 D5  -   | A5  -   F#5 -   | .   E6  -   D6  | B5  -   G5  -  
+   choir mel  F#4 -   -   G4  | -   -   A4  -   | -   G4  -   -   | -   -   E4  -  
+   choir mid  A4  -   -   A4  | -   -   D5  -   | -   D5  -   -   | -   -   B4  -  
+   choir low  D3  -   -   -   | -   -   -   -   | -   G3  -   -   | -   -   -   -  
+   bass       .   .   D2  D3  | .   .   D2  D3  | .   .   G1  G2  | .   .   G1  G2 
+
+bar 22  43.88 s  chords: Bb  A
+   tune       F5  -   G5  Bb5 | -   -   D6  -   | C#6 -   A5  -   | G5  E5  C#5 E5 
+   choir mel  F4  -   -   -   | -   -   -   -   | E4  -   -   -   | C#4 -   -   -  
+   choir mid  D5  -   -   -   | -   -   -   -   | C#5 -   -   -   | A4  -   -   -  
+   choir low  Bb2 -   -   -   | -   -   -   -   | A2  -   -   -   | -   -   -   -  
+   bass       .   .   Bb1 .   | .   Bb2 Bb1 .   | .   .   A1  .   | .   A2  A1  .  
+
+bar 23  45.67 s  chords: Dm  Dm
+   tune       D5  Eb5 D5  -   | C#5 D5  A4  -   | D5  Eb5 D5  -   | F5  E5  D5  -  
+   choir mel  D4  -   -   -   | -   -   -   .   | F4  -   -   -   | -   -   -   -  
+   choir mid  F4  -   -   -   | -   -   -   .   | A4  -   -   -   | -   -   -   -  
+   choir low  D3  -   -   -   | -   -   -   -   | D3  -   -   -   | -   -   -   -  
+   bass       .   .   D2  .   | .   D3  .   D2  | .   .   D2  .   | .   D3  .   D2 
+
+bar 24  47.46 s  chords: Eb  Bb
+   tune       G5  Ab5 G5  -   | F#5 G5  Eb5 -   | F5  G5  F5  -   | E5  F5  D5  -  
+   choir mel  Eb4 -   -   -   | -   -   -   .   | D4  -   -   -   | -   -   -   -  
+   choir mid  G4  -   -   -   | -   -   -   .   | F4  -   -   -   | -   -   -   -  
+   choir low  Eb3 -   -   -   | -   -   -   -   | Bb2 -   -   -   | -   -   -   -  
+   bass       .   .   Eb2 .   | .   Eb3 .   Eb2 | .   .   Bb1 .   | .   Bb2 .   Bb1
+
+bar 25  49.25 s  chords: Gm  Dm
+   tune       Bb5 C6  Bb5 -   | A5  Bb5 G5  -   | A5  Bb5 A5  Ab5 | G5  F#5 F5  Eb5
+   choir mel  D4  -   -   -   | -   -   -   .   | F4  -   -   -   | -   -   -   -  
+   choir mid  G4  -   -   -   | -   -   -   .   | A4  -   -   -   | -   -   -   -  
+   choir low  G3  -   -   -   | -   -   -   -   | D3  -   -   -   | -   -   -   -  
+   bass       .   .   G1  .   | .   G2  .   G1  | .   .   D2  .   | .   D3  .   D2 
+
+bar 26  51.04 s  chords: A  A
+   tune       E5  F5  E5  -   | G5  -   Bb5 -   | .   C#6 -   Bb5 | A5  -   G5  -  
+   choir mel  C#4 -   -   E4  | -   -   E4  -   | -   G4  -   -   | -   -   E4  -  
+   choir mid  A4  -   -   C#5 | -   -   C#5 -   | -   C#5 -   -   | -   -   C#5 -  
+   choir low  A2  -   -   -   | -   -   -   -   | -   A3  -   -   | -   -   -   -  
+   bass       .   .   A1  .   | .   A2  A1  .   | .   .   A1  .   | .   A2  A1  .  
+
+bar 27  52.84 s  chords: Dm  Gm
+   tune       D5  C#5 D5  -   | A5  -   F5  -   | .   D6  -   C6  | Bb5 -   G5  -  
+   choir mel  F4  -   -   E4  | -   -   F4  -   | -   G4  -   -   | -   -   F4  -  
+   choir mid  A4  -   -   A4  | -   -   D5  -   | -   D5  -   -   | -   -   Bb4 -  
+   choir low  D3  -   -   F3  | -   -   D3  -   | -   G3  -   -   | -   -   -   -  
+   bass       .   .   D2  .   | .   D3  D2  .   | .   .   G1  .   | .   G2  G1  .  
+
+bar 28  54.63 s  chords: Bb  F
+   tune       F5  E5  F5  -   | D6  -   Bb5 -   | .   C6  -   Bb5 | A5  -   F5  -  
+   choir mel  F4  -   -   F4  | -   -   G4  -   | -   A4  -   -   | -   -   A4  -  
+   choir mid  Bb4 -   -   D5  | -   -   D5  -   | -   C5  -   -   | -   -   C5  -  
+   choir low  Bb2 -   -   -   | -   -   -   -   | -   F3  -   -   | -   -   -   -  
+   bass       .   .   Bb1 .   | .   Bb2 Bb1 .   | .   .   F1  .   | .   F2  F1  .  
+
+bar 29  56.42 s  chords: Gm  A
+   tune       G5  -   A5  Bb5 | -   -   D6  -   | C#6 -   -   Bb5 | A5  -   C#6 -  
+   choir mel  G4  -   -   F4  | -   -   D4  -   | E4  -   -   -   | -   -   G4  -  
+   choir mid  Bb4 -   -   -   | -   -   -   -   | A4  -   -   -   | -   -   C#5 -  
+   choir low  G3  -   -   -   | -   -   -   -   | A3  -   -   -   | -   -   -   -  
+   bass       .   .   G1  .   | .   G2  G1  .   | .   .   A1  .   | .   A2  A1  .  
+
+bar 30  58.21 s  chords: D  Dm
+   tune       D6  -   -   -   | -   -   A5  -   | F5  -   -   -   | -   .   .   .  
+   choir mel  F#4 -   -   -   | -   -   -   -   | F4  -   -   -   | -   -   .   .  
+   choir mid  A4  -   -   -   | -   -   -   -   | A4  -   -   -   | -   -   .   .  
+   choir low  D3  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
+   bass       D2  -   -   .   | .   .   .   .   | .   .   .   .   | .   .   .   .  
