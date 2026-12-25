@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#5c6068';x.fillRect(0,0,1080,1920);const n=Math.floor(t+1e-6),L=[LT.fair,LT.room,LT.mist][Math.floor(t*10+1e-6)%10]||LT.fair;
+if(n<20){const ids=window.IDS||['jeh','jehI','jehH','mar','lis','odi'];const id=ids[n%6];const f=n<6?{yaw:0}:n<12?{yaw:0.42}:{yaw:-0.42};const face=Object.assign({},id==='jeh'?PF.merry:id==='jehI'?PF.mirror:PF.recoil,f);scHead(x,id,540,820,1.75,face,L,t);}
+else{const cam={x:0,y:95,z:520,f:4400*0.62,hy:960};const all=['jeh','jehH','mar','lis','odi','jehI'];const ids=all.slice((n-20)*2,(n-20)*2+2);ids.forEach((id,i)=>{scFig(x,cam,{id,x:-46+92*i,z:0,yaw:(i%2?-0.3:0.3),pose:PZ({}),face:PF.calm,Lt:L},t)});}};})();
+</script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['md_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#d8dcc0';x.fillRect(0,0,1080,1920);
+const O=[{ang:0.12,side:1,roll:0.12,pose:MD_REST,skin:SKD.mdA},{ang:Math.PI-0.5,side:1,roll:0.35,pitch:0.1,pose:MD_TOUCH,skin:SKD.mdD},{ang:Math.PI+0.15,side:-1,roll:2.75,pose:MD_HOLD,skin:SKD.mdD}];
+const w=[{hair:0.8,vein:1,patch:1},{vein:0.5},{}];O.forEach((o,i)=>{const X=[220,900,900][i],Y=[420,850,1500][i],S=600;Object.assign(o,{lx:0.45,ink:'#2a1410',lw:5});gsHand3(x,X,Y,S,o);mdSkin(x,X,Y,S,o,o.skin,w[i]);});}})();
+</script></body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['md_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();const a=performance.now();mdInit2();console.error('init',Math.round(performance.now()-a));
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#e8ecd8';x.fillRect(0,0,1080,1920);const D=(p,X,Y,w)=>x.drawImage(p,X,Y,w,w*p.ch/p.cw);
+if(t<1){D(MD.sky,0,0,1080);D(MD.ward,0,800,1080);D(MD.gwall,0,1420,1080);}else if(t<2){D(MD.tree,60,0,1000);D(MD.bike,40,860,500);D(MD.pot[0],600,840,300);D(MD.pot[1],820,900,260);D(MD.fern,40,1250,330);D(MD.bench,420,1300,560);D(MD.yard,0,1500,1080);}};})();
+</script></body></html>

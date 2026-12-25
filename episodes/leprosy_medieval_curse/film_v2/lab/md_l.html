@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1080"></canvas><script>window.LAB=1;window.MORE=['md_set','md_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#d0905c';x.fillRect(0,0,1080,1080);
+ const yaws=[2.15,1.08,2.3,2.5],yw=yaws[Math.floor(t)%4];
+ const cam={x:0,y:130,z:300,f:1500,hy:200};
+ const P=PZ({pel:[0,52,40],lean:[0.08,0],fr:[-10,0,0],fl:[12,0,76]});P.legs[0].pit=1.22;P.legs[0].kp=[-0.15,-0.5,1];P.legs[1].kp=[0.12,0.3,1];P.legs[0].tr=-0.05;P.legs[1].tr=0.12;P.arms[0].h=[-20,68,52];P.arms[1].h=[24,70,50];P.arms.forEach((a,i)=>{a.pose=MD_HANDS.open;a.roll=i?2.4:-2.4;a.el=[i?0.8:-0.8,-0.8,-0.2]});
+ const F=mdF37('mdA',{x:-20,z:20,yaw:yw,pose:P,noLegs:1,face:{}});F.behind=(z,I)=>{mdLegs(z,I,F);};
+ mdFig(x,cam,F,t);};})();
+</script></body></html>

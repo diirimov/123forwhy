@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['st_set','st_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();const a=performance.now();stInit();console.error('init',performance.now()-a);
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);const cam=t<1?{x:-60,y:270,z:200,f:1250,hy:520}:t<2?{x:0,y:165,z:330,f:1250,hy:620}:{x:120,y:540,z:300,f:1100,hy:250};const pr=camPr(cam);stStreet(x,cam,pr,t,{shut:t>=2?()=>1:null});
+stWash(x,pr,-420,430,[[0,0.2],[1,0.42],[3,0.66],[2,0.84]],t,1);stWash(x,pr,-1000,470,[[4,0.25],[0,0.5],[1,0.75]],t,2);stCounter(x,pr,-1,-330,-170,{goods:[['loaves',-300],['jugs',-250],['cheese',-200]]},t,cam.z-46);stCounter(x,pr,1,-420,-250,{goods:[['apples',-390],['cab',-340],['onions',-290]]},t,cam.z-46);stPut(x,STK.cart,pr(-120,0,-1000),110,150);stPut(x,STK.clap,[900,1500,20],10,2);finish(x,t,{grade:STG,vig:0.4});};})();
+</script></body></html>

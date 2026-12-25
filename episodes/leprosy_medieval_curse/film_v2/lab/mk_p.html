@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="2600" height="1500"></canvas><script>window.LAB=1;window.MORE=['mk_set','mk_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();MK.arm=MKSIGN();MK.sign={};for(const k of ['boot','loaf','jug','shears','fish'])MK.sign[k]=MKBOARD(k);MK.dkBody=mkDonkeyBody();MK.dkHead=mkDonkeyHead();const wg=mkWagonPic(),br=mkBarrelPic(),sk=mkSkyPic(),st=[MKSTALL.bread(),MKSTALL.cloth()];
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#c0a888';x.fillRect(0,0,2600,1500);x.drawImage(sk,0,0,1000,790);
+x.drawImage(wg,20,820,330*3,128*3);x.drawImage(br,1050,900,84*3,112*3);const pr=(X,Y,Z)=>[X,1500-Y,3,600];
+mkCage(x,1450,1200,3,t,1,0);mkCage(x,1780,1200,3,t,2,1);mkPigeon(x,2050,1200,4,-1,t,1);mkPigeon(x,2150,1200,4,-1,t+.5,2);mkPigeon(x,2100,1000,4,0.1,t,2);mkPigeon(x,2250,1000,4,0.14,t,1);mkPig(x,1200,1450,3.4,t,t);mkDog(x,1500,1450,3,t,{walk:t});mkDonkey(x,[2300,1470,2.4],t);
+mkAwning(x,pr,[1100,800,0],[1800,800,0],[1060,640,0],[1840,640,0],t,{c:MKDY.cream,c2:'#c84a34',n:11,seed:3,sag:10,patch:[[0.6,0.4,'#d8a832']]});mkBunting(x,pr,[1050,1400,0],[2500,1450,0],22,60,t,1);['boot','loaf','jug','shears','fish'].forEach((k,i)=>mkSign(x,pr,1900+i*130,1180-(i%2)*160,0,k,t));x.drawImage(st[1],1900,500,280*2.2,190*2.2);};})();
+</script></body></html>

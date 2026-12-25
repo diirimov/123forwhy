@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['md_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#b8ccb0';x.fillRect(0,0,1080,1920);const n=Math.floor(t+1e-6),L=LT.md,q=t-n;
+const ids=['mdA','mdW','mdG','mdD','mdN','mdO','mdP','mdQ'];
+if(n<8){scHead(x,ids[n],540,560,1.35,Object.assign({},PF.merry,{yaw:0.35*(q>0.4?1:q>0.2?-1:0)*(1)}),L,t);scHead(x,ids[n],540,1420,1.35,Object.assign({},n%2?PF.kind:PF.calm,{yaw:q>0.2?0:-0.5}),L,t);}
+else{const cam={x:0,y:95,z:520,f:2600,hy:1000};const g=[['mdA','mdW','mdG'],['mdD','mdN','mdO'],['mdP','mdQ','mdG'],['mdA','mdW','mdG']][n-8];g.forEach((id,i)=>mdFig(x,cam,{id,x:-62+62*i,z:0,yaw:n==11?2.6:[0.4,-0.1,-0.5][i],pose:PZ({R:{h:[-26,100,20],el:[-0.8,-0.5,0],pose:'open',roll:0.2}}),face:PF.merry,Lt:L},t));}};})();
+</script></body></html>

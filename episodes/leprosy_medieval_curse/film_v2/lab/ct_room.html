@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ct_set','ct_shots']</script><script src="lab/_page.js"></script><script>
+window.CAM={x:10,y:150,z:230,f:1400,hy:690};
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();if(typeof ctInit==='function')ctInit();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';const m=Math.floor(t/100+1e-6),q=t-m*100;x.save();
+if(m===0){ctRoom(x,CAM,q,{});ctBeamLight(x,CAM,q);ctHangings(x,CAM,q);ctSmoke(x,q,0.2);}
+else if(m===1)ctBack(x,q,{view:'basin'});else if(m===2)ctBack(x,q,{view:'evening'});else if(m===3){ctBack(x,q,{view:'basin'});ctGhosts(x,q,{focus:(q%1)});}
+x.restore();x.setTransform(1,0,0,1,0,0);finish(x,q,{grade:'room'});};})();
+</script></body></html>

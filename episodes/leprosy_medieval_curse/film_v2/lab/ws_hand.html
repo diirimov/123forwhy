@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ws_set','ws_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();wsInit();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#6a6058';x.fillRect(0,0,1080,1920);const m=Math.floor(t+1e-6);
+if(m===0){for(const [Y,l] of [[560,[0,0,0,0,0]],[1440,[0.05,0.1,0.25,0.2,0.05]]]){x.save();x.translate(560,Y);x.scale(46,46);x.lineCap=x.lineJoin='round';wsRaw(x,wsGet('iron',wsIronArt));wsHandIron(x,t,l);x.restore();}}
+else if(m===1&&typeof wsHandBack==='function'){x.save();x.translate(540,1500);x.scale(60,60);wsHandBack(x,t);x.restore();}};})();
+</script></body></html>

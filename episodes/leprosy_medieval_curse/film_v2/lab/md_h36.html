@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['md_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();const a=performance.now();mdnInit();window.INITMS=performance.now()-a;console.error('init',window.INITMS);
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=t<1?'#d8dcc0':'#6a5040';x.fillRect(0,0,1080,1920);x.save();mdhTo(x,{x:500,y:850,s:27});const M=t<1?MDN.man:MDN.jeh,H=t<1?MDN.doc:MDN.bro;
+mdnPut(x,H.under);mdnPut(x,M.hand);mdnPut(x,M.fing[4]);for(const i of [3,2,0,1])mdnPut(x,M.fing[i]);if(M.wrap){mdnPut(x,M.mid);mdnPut(x,M.wrap);}
+x.save();x.translate(0,-0.9);x.rotate(-1.0);x.scale(1,1);mdnPut(x,M.sleeve);x.restore();
+mdnPut(x,H.thumb);mdnPut(x,H.other);x.restore();
+x.strokeStyle='#00f';for(let i=0;i<1920;i+=100){x.globalAlpha=0.15;x.beginPath();x.moveTo(0,i);x.lineTo(1080,i);x.moveTo(i,0);x.lineTo(i,1920);x.stroke();}x.globalAlpha=1;}})();
+</script></body></html>

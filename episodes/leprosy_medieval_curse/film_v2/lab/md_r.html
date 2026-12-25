@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1800" height="1000"></canvas><script>window.LAB=1;window.MORE=['md_set','md_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#d0905c';x.fillRect(0,0,1800,1000);
+ for(let r=0;r<2;r++)for(let i=0;i<8;i++){const d=i/8*MDR.L*(t?0.5:1),yw=r?-0.25:-1.45;const cam={x:0,y:70,z:900,f:900*3.1,hy:r?760:270};x.save();x.translate(112+225*i-540,0);const P=mdRun2(d);
+ const F=mdF37('mdG',{x:0,z:0,yaw:yw,pose:P,face:{smile:.6,lookX:0},skirtO:{hem:t>0?22:26,flare:20,sway:4*P.fl},sway:[8*P.fl,-20*P.st]});
+ x.strokeStyle='#4008';x.beginPath();x.moveTo(400,cam.hy+70*3.1);x.lineTo(680,cam.hy+70*3.1);x.stroke();mdMeena(x,cam,F,t,{L:t?74:80,fl:15,ph:d*0.05});x.restore();}};})();
+</script></body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hn_set','hn_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();hnInit();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#6a5040';x.fillRect(0,0,1080,1920);const pr=(X,Y,Z)=>[540+X*16,960-Y*16,16,300];
+for(let i=0;i<6;i++){const f=i*Math.PI/3+t,ax=[1,0,0],up=[0,Math.cos(f),Math.sin(f)];hnBowV(x,pr,[-26,48-i*19,0],ax,up,{shake:i%2?0.6:0,t:0.1*i});}};})();
+</script></body></html>

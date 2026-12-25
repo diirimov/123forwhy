@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hn_set','hn_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();hnInit();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#4a4a58';x.fillRect(0,0,1080,1920);
+const V=[[1.25,[0.75,0.9,0.35,0.45],0.0],[1.6,[0.75,0.9,0.35,0.45],0.0],[1.9,[0.75,0.9,0.35,0.45],0],[1.6,[0.95,0.6,0.5,0.6],-0.1],[1.6,[0.6,1.2,0.5,0.6],-0.1],[1.9,[0.6,1.3,0.6,0.7],-0.1]];
+V.forEach(([ro,th,an],i)=>{x.save();x.translate((i%2)*540,Math.floor(i/2)*600);x.scale(0.62,0.62);x.translate(-180,-700);
+const po={c:[[0.22,0.35],[0.22,0.35],[0.25,0.4],[0.3,0.4]],sp:0.05,th},w2=[310,1064],o2={side:1,ang:an,roll:ro,pitch:0.1,pose:po,skin:JF.mar.skin,lx:-0.4,lw:4.2},d2={seed:8,hair:0,tense:0};
+const w=[850,985],o={ang:Math.PI-0.12,side:-1,roll:-0.45,pitch:0.1,pose:HNSOAK,skin:HNREDSK,lx:0.35,lw:4.4},d={seed:3,hair:0,tense:0,cold:1,red:0.42};
+hnHand(x,w2[0],w2[1],356,o2,d2);if(t<0.5){hnHand(x,w[0],w[1],400,o,d);hnOver(x,w2,356,o2,d2,[[4,1,6]]);}x.restore();});};})();
+</script></body></html>
