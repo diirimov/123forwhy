@@ -31,6 +31,6 @@
 | `src/mo_text.js` | title, subtitle of the spoken line, captions |
 | `FILM_PLAN.md`, `ENGINE_GUIDE.md`, `PAINTERS.md` | shot plan, engine notes, rules for the painters |
 
-Build: `python3 tools/make_beats.py`, `node tools/audit.js`, `bash tools/render_segments.sh film.html 900 OUT 12`, `bash tools/deliver.sh OUT`, `python3 tools/qc_film.py ../MOLASSES_FLOOD_OPENING_PREVIEW_15S_1080P60.mp4`.
+Build: `python3 tools/make_beats.py`, `node tools/audit.js`, `bash tools/render_segments.sh film.html 900 OUT 12`, `bash tools/deliver.sh OUT`, `python3 tools/qc_film.py ../MOLASSES_FLOOD_OPENING_PREVIEW_15S_V2_1080P60.mp4`.
 Look at single frames: `node tools/look2.js OUT.jpg "1.5,3.6" 480 4`.
 Fonts: Alfa Slab One, Ultra, Bevan, Rye, Abril Fatface, Old Standard TT, Playfair Display SC, Cinzel, Cormorant Garamond, Inter (all SIL Open Font License).
