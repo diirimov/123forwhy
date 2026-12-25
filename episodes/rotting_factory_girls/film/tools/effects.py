@@ -27,3 +27,5 @@ put(60.441, K.hammer(40, dec=.30), -23)
 put(61.985, ping(700, .02, seed=31), -32); put(62.206, slide(.16, 32), -30); put(62.25, K.rattle(1., 3), -31); put(63.97, slide(.40, 33, 500, 2400), -35, .2)
 for q, g in ((65.294, -33), (65.404, -32), (65.515, -31), (65.625, -30)): put(q, slide(.07, int(q * 100), 1300, 4600), g)
 put(65.735, slide(.21, 77, 1300, 4600), -27)
+# the hall: the ledger is shut, the drawer slams on the beat, the pen is laid down
+put(45.882, pup(41) + .5 * lp(crack(41, 3, .02, 420)[: int(.105 * SR)].tolist() + [0.] * (int(.22 * SR) - int(.105 * SR)), 2500, 1), -31, .2); put(45.94, slide(.21, 42, 300, 1500), -35, .2); put(46.324, K.hammer(45, dec=.05), -27, .2); put(47.316, ping(620, .03, seed=43), -33, -.2)
