@@ -24,3 +24,10 @@
 - The narrator must sit a few dB UNDER the drop, or the drop does not feel like one. Carving 700 to 4200 Hz out of the music while he speaks keeps him clear at that level.
 - A hook that comes home to a long tonic note and leaves a hole for an answer (staff, HOH, harpsichord) is easier to hum than one that keeps running.
 - Repeated metallic pings sound like a smoke alarm; a reversed chord sounds like an accordion.
+
+## 2026-12-25, V1 ROYAL TOUCH approved, with one revision: the choir
+> I really like this version. Keep the existing composition, narrator, melody, bassline, drums and drop. (...) The atmospheric "Aaaaaah" choir heard during the opening narration sounds beautiful. I want that same choir to become an important musical element throughout the actual dance track.
+
+- Full text: `BRIEF_CHOIR_REVISION.md`. V2 and V3 were not chosen. No animation yet.
+- The approved file is kept in `music/approved/SCROFULA_V1_ROYAL_TOUCH_APPROVED.wav` (md5 b82c27067b508157f218a3fe30b607d6, identical to `music/previews_v2/SCROFULA_V1_ROYAL_TOUCH_NARRATED.wav`). LOCKED: composition, narrator, melody, bass, drums, drop at 4.478 s.
+- Answer: `music/previews_v3_choir/`, V1A (smooth, majestic) and V1B (hook in threes, answers with the usher's staff). Only the choir after the drop is new. No verdict yet.

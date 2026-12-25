@@ -1,0 +1,114 @@
+SCROFULA, ROYAL TOUCH: the two choirs ('Aaah') under the approved tune. 134 BPM, D minor, 16 steps per bar; '-' holds, '.' rests.
+Bar 1 begins on the drop (4.478 s). The 15 s previews end inside bar 6, at step 14. The rows tune, run, bass and staff are the approved track.
+
+
+V1A - THE MAJESTIC CHOIR. One long breath per bar; one melody that leaps up a sixth, sinks back and comes home together with the tune.
+
+    Aaaa - - - - - aa - - aa - - aa - - -  |  aa - aaaa - - - a - aaaaaah - - - - - - -
+    A              F      D      E            F    E          C#  D
+THE MELODY lies in the tenors, where the chord on 'king' sounded so warm; the sopranos sing it an octave higher, softer. It moves where the tune is off the beat (steps 6 and 9) and sings the landing with the tune.
+THE HARMONY is church harmony over the same bass: a six-four chord that resolves into the dominant, a fourth that resolves into the third while the usher's staff knocks, C major as the way into the B flat of bar 5.
+Lines: 'step length note strength [n = new breath, d = dies away]'.
+
+bar 1   choir chords: Dm - Gm (9) - Gm6 (12)
+   tune      D5  C#5 D5  -   | A5  -   F5  -   | .   Bb5 -   A5  | G5  -   E5  -  
+   bass      .   .   D2  .   | .   .   D2  .   | .   .   G1  .   | .   .   G1  .  
+   soprano   A4  -   -   -   | -   -   F5  -   | -   D5  -   -   | E5  -   -   -  
+   alto      F4  -   -   -   | -   -   A4  -   | -   Bb4 -   -   | -   -   -   -  
+   tenor     A3  -   -   -   | -   -   F4  -   | -   D4  -   -   | E4  -   -   -  
+   bass sing. D3  -   -   -   | -   -   -   -   | -   G3  -   -   | -   -   -   -  
+bar 2   choir chords: Dm/A - A (2) - A7 (6) - D sus 4 (8) - Dm (12)
+   tune      F5  -   E5  C#5 | -   -   E5  -   | D5  -   -   -   | .   .   .   .  
+   bass      .   .   A1  .   | .   .   A1  .   | .   .   D2  .   | .   .   .   .  
+   staff     .   .   .   .   | .   .   .   .   | .   .   .   .   | E2  .   E2  E2 
+   soprano   F5  -   E5  -   | -   -   C#5 -   | D5  -   -   -   | -   -   -   .  
+   alto      A4  -   A4  -   | -   -   G4  -   | G4  -   -   -   | F4  -   -   .  
+   tenor     F4  -   E4  -   | -   -   C#4 -   | D4  -   -   -   | -   -   -   .  
+   bass sing. A3  -   -   -   | -   -   -   -   | D3  -   -   -   | -   -   -   .  
+bar 3   choir chords: Dm - Gm7 (9) - Gm (12)
+   tune      D5  C#5 D5  -   | A5  -   F5  -   | .   D6  -   C6  | Bb5 -   G5  -  
+   bass      .   .   D2  .   | .   D3  D2  .   | .   .   G1  .   | .   G2  G1  .  
+   soprano   A4  -   -   -   | -   -   D5  -   | -   F5  -   -   | G5  -   -   -  
+   alto      F4  -   -   -   | -   -   A4  -   | -   Bb4 -   -   | D5  -   -   -  
+   tenor     A3  -   -   -   | -   -   D4  -   | -   F4  -   -   | G4  -   -   -  
+   bass sing. D3  -   -   -   | -   -   -   -   | -   G3  -   -   | -   -   -   -  
+bar 4   choir chords: A7 - Dm (8) - C (12)
+   tune      A5  -   G5  E5  | -   -   C#5 -   | D5  -   -   -   | .   .   .   .  
+   run       .   .   .   .   | .   .   .   .   | .   .   .   .   | Bb4 C5  D5  E5 
+   bass      .   .   A1  .   | .   .   A1  .   | .   .   D2  .   | .   .   .   .  
+   staff     .   .   .   .   | .   .   .   .   | .   .   .   .   | E2  .   E2  E2 
+   soprano   G5  -   -   E5  | -   -   C#5 -   | D5  -   -   -   | E5  -   -   -  
+   alto      C#5 -   -   C#5 | -   -   A4  -   | A4  -   -   -   | G4  -   -   -  
+   tenor     G4  -   -   E4  | -   -   C#4 -   | D4  -   -   -   | E4  -   -   -  
+   bass sing. A3  -   -   -   | -   -   -   -   | D3  -   -   -   | C3  -   -   -  
+bar 5   choir chords: Bb - F (9)
+   tune      F5  E5  F5  -   | D6  -   Bb5 -   | .   C6  -   Bb5 | A5  -   F5  -  
+   bass      .   .   Bb1 .   | .   Bb2 Bb1 .   | .   .   F1  .   | .   F2  F1  .  
+   soprano   F5  -   -   -   | -   -   D5  -   | -   F5  -   -   | -   -   -   -  
+   alto      Bb4 -   -   -   | -   -   -   -   | -   A4  -   -   | C5  -   -   -  
+   tenor     F4  -   -   -   | -   -   D4  -   | -   F4  -   -   | -   -   -   -  
+   bass sing. Bb2 -   -   -   | -   -   -   -   | -   F3  -   -   | -   -   -   -  
+bar 6   choir chords: A - A7 (6)
+   tune      E5  D5  E5  -   | G5  -   Bb5 -   | .   C#6 -   Bb5 | A5  -   G5  -  
+   bass      .   .   A1  .   | .   A2  A1  .   | .   .   A1  .   | .   A2  A1  .  
+   soprano   E5  -   -   -   | -   -   G5  -   | -   G5  -   -   | E5  -   -   -  
+   alto      C#5 -   -   -   | -   -   C#5 -   | -   E5  -   -   | C#5 -   -   -  
+   tenor     E4  -   -   -   | -   -   G4  -   | -   G4  -   -   | -   -   -   -  
+   bass sing. A2  -   -   -   | -   -   -   -   | -   A3  -   -   | -   -   -   -  
+then: bar 7 = bar 3, bar 8 = bar 4, bar 9 = bar 1, bar 10 = bar 2, bar 11 = bar 5, bar 12 = bar 6
+
+
+V1B - THE CROWD SINGS. The same singers, on their feet: a hook in threes over the drum in four, with a leap everybody can sing, the landing shouted with the tune, and an answer on the usher's staff.
+
+    AAH - - aah - - aah - - AAAAH - - - - aah -  |  aah - a aah - - aah - AAAH - - - [AAH - . a AAH]
+    A       C       D       G             E         F     E C#      E     D          D     E  E
+THE HOOK: three steps up, then the leap of a fourth to a long G. It comes back in bar 3 with the same notes and falls home differently. The third time, over B flat, it climbs to the top.
+THE ANSWER: when the tune has landed, choir and staff knock together, B flat - C - C, and throw the music back to D minor: the oldest cadence of the rock arena, sung in a cathedral.
+Never chopped: every phrase is one breath with a beginning and an end.
+
+bar 1   choir chords: Dm - Dm7 (3) - Dm (6) - Gm (9) - Gm6 (14)
+   tune      D5  C#5 D5  -   | A5  -   F5  -   | .   Bb5 -   A5  | G5  -   E5  -  
+   bass      .   .   D2  .   | .   .   D2  .   | .   .   G1  .   | .   .   G1  .  
+   soprano   A4  -   -   C5  | -   -   D5  -   | -   G5  -   -   | -   -   E5  -  
+   alto      F4  -   -   A4  | -   -   A4  -   | -   D5  -   -   | -   -   Bb4 -  
+   tenor     A3  -   -   C4  | -   -   D4  -   | -   G4  -   -   | -   -   E4  -  
+   bass sing. D3  -   -   F3  | -   -   D3  -   | -   G3  -   -   | -   -   -   -  
+bar 2   choir chords: Dm/A - A - Dm (8) - Bb (12) - C (14, 15)
+   tune      F5  -   E5  C#5 | -   -   E5  -   | D5  -   -   -   | .   .   .   .  
+   bass      .   .   A1  .   | .   .   A1  .   | .   .   D2  .   | .   .   .   .  
+   staff     .   .   .   .   | .   .   .   .   | .   .   .   .   | E2  .   E2  E2 
+   soprano   F5  -   E5  C#5 | -   -   E5  -   | D5  -   -   -   | D5  -   E5  E5 
+   alto      D5  -   C#5 A4  | -   -   C#5 -   | A4  -   -   -   | Bb4 -   C5  C5 
+   tenor     F4  -   E4  C#4 | -   -   E4  -   | F4  -   -   -   | F4  -   G4  G4 
+   bass sing. A3  -   -   -   | -   -   -   -   | D3  -   -   -   | Bb2 -   C3  C3 
+bar 3   choir chords: Dm - Dm7 (3) - Dm (6) - Gm (9)
+   tune      D5  C#5 D5  -   | A5  -   F5  -   | .   D6  -   C6  | Bb5 -   G5  -  
+   bass      .   .   D2  .   | .   D3  D2  .   | .   .   G1  .   | .   G2  G1  .  
+   soprano   A4  -   -   C5  | -   -   D5  -   | -   G5  -   -   | -   -   D5  -  
+   alto      F4  -   -   A4  | -   -   A4  -   | -   D5  -   -   | -   -   Bb4 -  
+   tenor     A3  -   -   C4  | -   -   D4  -   | -   G4  -   -   | -   -   D4  -  
+   bass sing. D3  -   -   F3  | -   -   D3  -   | -   G3  -   -   | -   -   -   -  
+bar 4   choir chords: Dm/A - A7 - Dm (8) - C (12, 14, 15)
+   tune      A5  -   G5  E5  | -   -   C#5 -   | D5  -   -   -   | .   .   .   .  
+   run       .   .   .   .   | .   .   .   .   | .   .   .   .   | Bb4 C5  D5  E5 
+   bass      .   .   A1  .   | .   .   A1  .   | .   .   D2  .   | .   .   .   .  
+   staff     .   .   .   .   | .   .   .   .   | .   .   .   .   | E2  .   E2  E2 
+   soprano   F5  -   E5  C#5 | -   -   A4  -   | D5  -   -   -   | E5  -   G5  G5 
+   alto      D5  -   C#5 A4  | -   -   G4  -   | A4  -   -   -   | G4  -   G4  G4 
+   tenor     F4  -   E4  E4  | -   -   C#4 -   | F4  -   -   -   | E4  -   E4  E4 
+   bass sing. A3  -   -   -   | -   -   -   -   | D3  -   -   -   | C3  -   C3  C3 
+bar 5   choir chords: Bb - F (9)
+   tune      F5  E5  F5  -   | D6  -   Bb5 -   | .   C6  -   Bb5 | A5  -   F5  -  
+   bass      .   .   Bb1 .   | .   Bb2 Bb1 .   | .   .   F1  .   | .   F2  F1  .  
+   soprano   D5  -   -   F5  | -   -   F5  -   | -   A5  -   -   | -   -   F5  -  
+   alto      Bb4 -   -   D5  | -   -   D5  -   | -   C5  -   -   | -   -   C5  -  
+   tenor     F4  -   -   F4  | -   -   F4  -   | -   F4  -   -   | -   -   F4  -  
+   bass sing. Bb2 -   -   -   | -   -   -   -   | -   F3  -   -   | -   -   -   -  
+bar 6   choir chords: A - A7 (9)
+   tune      E5  D5  E5  -   | G5  -   Bb5 -   | .   C#6 -   Bb5 | A5  -   G5  -  
+   bass      .   .   A1  .   | .   A2  A1  .   | .   .   A1  .   | .   A2  A1  .  
+   soprano   C#5 -   -   E5  | -   -   E5  -   | -   G5  -   -   | -   -   E5  -  
+   alto      A4  -   -   C#5 | -   -   C#5 -   | -   E5  -   -   | -   -   C#5 -  
+   tenor     E4  -   -   G4  | -   -   G4  -   | -   G4  -   -   | -   -   G4  -  
+   bass sing. A2  -   -   -   | -   -   -   -   | -   A3  -   -   | -   -   -   -  
+then: bar 7 = bar 3, bar 8 = bar 4, bar 9 = bar 1, bar 10 = bar 2, bar 11 = bar 5, bar 12 = bar 6
