@@ -365,6 +365,22 @@ Visual reference: `archive/reference_sheets/<slug>.jpg`.
   boxes that cover held props; progressive occlusion for hands that change layers; segment reuse after identity
   checks; a whole-film still pass every 0.3 s.
 
+### great_molasses_flood_1919
+- **The Great Molasses Flood** (preview V2 approved 2026-12-25; full film delivered 2026-12-25, verdict open), branch
+  `claude/confident-ramanujan-9zo92z`, folder `episodes/great_molasses_flood_1919/`, 67.07 s. Soundtrack supplied and
+  approved by the user with the spoken line in it: `music/TIN_TIDE_FULL_approved.wav` (136 BPM), laid under the
+  picture unchanged. Line: "In 1919 a wave of molasses hit Boston, 21 people died."
+- Final: `episodes/great_molasses_flood_1919/THE_GREAT_MOLASSES_FLOOD_1080P60.mp4` (`film_full/`, 4024 frames), cover
+  `THE_GREAT_MOLASSES_FLOOD_THUMBNAIL.jpg`.
+- User feedback, in their words: preview V1 "a strong foundation … However, I am NOT approving full production yet":
+  the flood "resembles glossy melted chocolate, inflating organic blobs, metallic foil and animated tentacles"; the
+  rupture "resembles a symmetrical flower opening"; runners need own strides and planted feet; the red hat reveal is
+  "particularly successful. Do not remove or weaken it". Preview V2: "Approve, make full film".
+- New lessons: a mass of liquid is a surface in space with weight and one direction (`src/mo_flood.js`, `fl_pool.js`),
+  never blobs; small drops and big waves are painted differently; little gloss; people and things stand in the
+  liquid through its depth buffer and are coated from below; measure one-frame jumps on the joined film
+  (`tools/qc_film.py`) before delivery, because stills never show them.
+
 <!-- TEMPLATE for new entries (copy above this comment, newest last):
 ### <slug>
 - **<Title>** (<approval date>), branch `claude/<branch>`, <duration> s. Music: <BPM>, <key>, <hook instrument>,

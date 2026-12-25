@@ -34,7 +34,7 @@ cap(7.16, 8.74, ['January 15, 1919'], ['January', '15', '1919'], { hlCol: GLD, s
 cap(8.92, 11.30, ['It had leaked', 'for years.'], ['leaked'], { hlCol: GLD, size: 80, y: CY });
 cap(12.38, 13.56, ['2.3 million gallons'], ['23', 'million', 'gallons'], { hlCol: GLD, size: 84, y: 1590 });
 cap(13.75, 15.32, ['35 miles per hour'], ['35'], { hlCol: RD, size: 84, y: 1590 });
-cap(17.80, 19.32, ['It pushed a firehouse', 'off its foundation.'], ['firehouse'], { hlCol: GLD, size: 78, y: 1610 });
+cap(17.80, 19.32, ['It moved', 'a firehouse.'], ['firehouse'], { hlCol: GLD, size: 82, y: 1610 });
 cap(19.46, 21.00, ['The elevated railway', 'buckled.'], ['buckled'], { hlCol: GLD, size: 78, y: 1500 });
 cap(23.05, 25.45, ['It came through doors', 'and windows.'], ['doors', 'windows'], { hlCol: GLD, size: 78, y: 1500 });
 cap(28.36, 30.75, ['Then the cold', 'made it thicker.'], ['cold', 'thicker'], { hlCol: GLD, size: 78, y: 1590 });
@@ -44,11 +44,11 @@ cap(42.45, 43.99, ['80,000 hours', 'of cleaning.'], ['80000'], { hlCol: GLD, siz
 cap(44.22, 45.76, ['Salt water', 'cut it loose.'], ['Salt', 'water'], { hlCol: GLD, size: 82, y: 1600 });
 cap(45.94, 47.98, ['The harbor stayed brown', 'until summer.'], ['brown', 'summer'], { hlCol: GLD, size: 76, y: 1540 });
 cap(48.10, 49.30, ['Everything was sticky.'], ['sticky'], { hlCol: GLD, size: 80, y: 1560 });
-cap(49.55, 51.05, ['They had painted it brown', 'to hide the leaks.'], ['brown', 'hide'], { hlCol: GLD, size: 74, y: 1540 });
+cap(49.55, 51.05, ['Brown paint', 'hid the leaks.'], ['Brown', 'hid'], { hlCol: GLD, size: 82, y: 1560 });
 cap(51.28, 52.80, ['The steel was', 'far too thin.'], ['far', 'too', 'thin'], { hlCol: RD, size: 82, y: 1540 });
 cap(53.05, 54.58, ['The company', 'blamed a bomb.'], ['bomb'], { hlCol: RD, size: 82, y: 1560 });
 cap(54.80, 56.38, ['3,000 witnesses'], ['3000'], { hlCol: GLD, size: 88, y: 1600 });
-cap(56.95, 58.10, ['The company', 'was to blame.'], ['blame'], { hlCol: RD, size: 82, y: 1560 });
-cap(58.40, 59.87, ['Since then, engineers', 'must sign their plans.'], ['sign'], { hlCol: GLD, size: 76, y: 1650 });
+cap(56.80, 58.10, ['The company', 'was to blame.'], ['blame'], { hlCol: RD, size: 82, y: 1560 });
+cap(58.40, 59.87, ['Now engineers', 'must sign plans.'], ['sign'], { hlCol: GLD, size: 80, y: 1650 });
 cap(60.12, 61.90, ['Today it is', 'a ball field.'], ['ball', 'field'], { hlCol: GLD, size: 82, y: 1600 });
-cap(63.62, 65.90, ['On hot days, people said,', 'you could still smell it.'], ['smell'], { hlCol: GLD, size: 74, y: 1600 });
+cap(63.62, 65.90, ['Some say you can', 'still smell it.'], ['smell'], { hlCol: GLD, size: 80, y: 1600 });

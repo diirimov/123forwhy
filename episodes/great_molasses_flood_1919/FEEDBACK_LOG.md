@@ -11,3 +11,4 @@
   7. QC: review in motion at normal speed, contacts frame by frame; floating objects, gloss, repeated deformations, sliding feet, disconnected hands, mechanical movement.
 - 2026-12-25: preview V2 delivered (`MOLASSES_FLOOD_OPENING_PREVIEW_15S_V2_1080P60.mp4`). Waiting for the user's verdict; no full production before it.
 - 2026-12-25: preview V2 APPROVED ("Approve, make full film"). Full production starts: 15.0-67.06 s, same quality, thumbnail with the title in the central 3:4 safe area.
+- 2026-12-25: full film delivered (`THE_GREAT_MOLASSES_FLOOD_1080P60.mp4`) with the cover (`THE_GREAT_MOLASSES_FLOOD_THUMBNAIL.jpg`). Verdict open.
