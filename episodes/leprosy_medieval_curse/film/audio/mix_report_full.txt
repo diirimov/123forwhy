@@ -1,0 +1,181 @@
+2880000 samples = 60.000 s, -11.82 LUFS, true peak -1.90 dBTP, song gain +0.00 dB, deepest safety limiting -0.94 dB on 0.32 % of the time
+from 4.62 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 3.7e-06; before that only the duck
+narration 0.05-4.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +9.3 dB, weakest tenth +3.1 dB
+effects -16.8 dB under the song; the last half second is +0.01 dB against the song alone (no fade, no closing sound)
+  0.000  -17 dB  the water settles
+  0.334  -6 dB  a drop
+  0.360  -16 dB  rings
+  0.860  -16 dB  his hand comes up
+  1.343  -20 dB  the hearth
+  1.760  -19 dB  fingertips over the skin
+  2.400  -16 dB  he turns
+  2.800  -13 dB  his step
+  3.100  -11 dB  she pulls the child behind her
+  3.578  -8 dB  backs against the table, a cup falls
+  3.830  -9 dB  the leaves swing
+  4.100  -13 dB  air through the gap
+  4.474  -2 dB  the gate shuts
+  4.490  -12 dB  dust and air pushed out
+  4.600  -9 dB  the bar falls
+  4.750  -17 dB  wind along the wall
+  5.369  -8 dB  the title
+  5.400  -14 dB  the crows go up
+  5.620  -18 dB  and past us
+  6.045  -21 dB  gold leaf comes off
+  6.269  -21 dB  gold leaf comes off
+  6.493  -21 dB  gold leaf comes off
+  6.716  -21 dB  gold leaf comes off
+  7.160  -10 dB  the gate flies open
+  7.180  -10 dB  in through the arch
+  7.612  -14 dB  the dancers' feet
+  7.700  -16 dB  pigeons
+  7.930  -19 dB  a crate, a cup, a scale
+  8.060  -14 dB  the dancers' feet
+  8.370  -19 dB  a crate, a cup, a scale
+  8.507  -14 dB  the dancers' feet
+  8.720  -19 dB  a crate, a cup, a scale
+  8.955  -14 dB  the dancers' feet
+  9.403  -14 dB  the dancers' feet
+  9.851  -14 dB  the dancers' feet
+  9.980  -17 dB  the bow comes down
+ 10.520  -13 dB  a finger presses
+ 10.746  -13 dB  a finger presses
+ 10.860  -9 dB  through the skin
+ 11.389  -20 dB  a signal runs up
+ 11.613  -20 dB  a signal runs up
+ 11.866  -12 dB  this one stops
+ 12.061  -21 dB  a signal runs up
+ 12.250  -13 dB  into the nerve
+ 12.873  -14 dB  a sheath gives, a light goes out
+ 13.209  -14 dB  a sheath gives, a light goes out
+ 13.433  -14 dB  a sheath gives, a light goes out
+ 13.657  -14 dB  a sheath gives, a light goes out
+ 13.880  -14 dB  a sheath gives, a light goes out
+ 14.328  -21 dB  the candle
+ 14.657  -9 dB  hot wax on his hand
+ 14.980  -21 dB  the candle
+ 15.660  -12 dB  under the skin
+ 16.100  -20 dB  the heat goes down
+ 16.420  -20 dB  pain runs along the nerve
+ 16.760  -20 dB  pain runs along the nerve
+ 16.990  -21 dB  pain runs along the nerve
+ 17.240  -13 dB  and stops
+ 17.460  -15 dB  and stops
+ 17.910  -20 dB  the brazier
+ 18.120  -17 dB  he leans over
+ 18.578  -12 dB  his hand on the hot iron
+ 19.254  -20 dB  a thread of smoke
+ 19.700  -18 dB  his fingers tap the tune
+ 19.810  -18 dB  his fingers tap the tune
+ 19.930  -18 dB  his fingers tap the tune
+ 20.040  -18 dB  his fingers tap the tune
+ 20.980  -14 dB  he lifts the hand
+ 21.393  -15 dB  another season
+ 21.493  -13 dB  the hands at work
+ 21.729  -15 dB  another season
+ 21.829  -13 dB  the hands at work
+ 22.065  -15 dB  another season
+ 22.165  -13 dB  the hands at work
+ 22.400  -15 dB  another season
+ 22.500  -10 dB  the hands at work
+ 23.284  -20 dB  the hearth
+ 24.620  -15 dB  the bow slips
+ 25.072  -5 dB  it falls
+ 25.160  -14 dB  the bowl
+ 25.600  -15 dB  water
+ 25.920  -15 dB  water
+ 26.050  -16 dB  linen
+ 26.200  -15 dB  water
+ 26.870  -19 dB  air over the pond
+ 28.655  -13 dB  a leaf
+ 29.550  -7 dB  a drop, and his face is another
+ 30.446  -7 dB  a drop, and his face is another
+ 31.341  -7 dB  a drop, and his face is another
+ 31.788  -3 dB  he strikes the water
+ 32.236  -9 dB  his heart
+ 32.700  -16 dB  a tear
+ 33.180  -11 dB  the hood
+ 33.720  -7 dB  the cloak
+ 34.026  -7 dB  the drop
+ 34.030  -12 dB  his steps
+ 34.200  -17 dB  people step back
+ 34.340  -17 dB  people step back
+ 34.478  -12 dB  his steps
+ 34.610  -17 dB  people step back
+ 34.800  -17 dB  people step back
+ 34.926  -12 dB  his steps
+ 35.050  -17 dB  people step back
+ 35.240  -17 dB  people step back
+ 35.373  -12 dB  his steps
+ 35.500  -17 dB  people step back
+ 35.520  -13 dB  the shutter comes down
+ 35.817  -3 dB  shut
+ 36.100  -14 dB  a loaf left outside
+ 36.240  -12 dB  she hides the child
+ 36.840  -14 dB  he turns away
+ 37.160  -6 dB  the bolt
+ 37.550  -15 dB  an empty street
+ 38.020  -18 dB  an apple rolls
+ 39.360  -8 dB  her shutter
+ 39.399  -8 dB  stone
+ 39.550  -19 dB  evening air
+ 40.100  -17 dB  wings under the tower
+ 41.100  -15 dB  a great space
+ 41.190  -23 dB  candles
+ 44.100  -10 dB  a hand on his shoulder
+ 44.700  -16 dB  rain
+ 44.840  -12 dB  a door opens
+ 45.221  -8 dB  hands round his hand
+ 46.570  -15 dB  they walk
+ 46.790  -15 dB  the loom
+ 47.018  -15 dB  they walk
+ 47.240  -15 dB  the loom
+ 47.400  -18 dB  hens
+ 47.466  -15 dB  they walk
+ 47.690  -15 dB  the loom
+ 47.913  -15 dB  they walk
+ 48.130  -15 dB  the loom
+ 48.358  -10 dB  they dance
+ 48.360  -20 dB  the fire
+ 48.580  -15 dB  they dance
+ 48.806  -10 dB  they dance
+ 49.028  -15 dB  they dance
+ 49.254  -10 dB  they dance
+ 49.476  -15 dB  they dance
+ 49.660  -13 dB  up to the window
+ 50.600  -20 dB  glass comes alive
+ 50.655  -19 dB  glass comes alive
+ 50.710  -18 dB  glass comes alive
+ 50.765  -20 dB  glass comes alive
+ 50.820  -19 dB  glass comes alive
+ 50.875  -18 dB  glass comes alive
+ 50.930  -20 dB  glass comes alive
+ 50.985  -19 dB  glass comes alive
+ 51.040  -18 dB  glass comes alive
+ 51.100  -8 dB  through the glass
+ 51.936  -9 dB  it was bacteria
+ 52.700  -18 dB  they drift
+ 53.727  -9 dB  one of them
+ 54.160  -10 dB  light from above
+ 54.620  -20 dB  the coats burst
+ 54.680  -20 dB  the coats burst
+ 54.740  -20 dB  the coats burst
+ 54.800  -20 dB  the coats burst
+ 54.860  -20 dB  the coats burst
+ 54.920  -20 dB  the coats burst
+ 54.980  -20 dB  the coats burst
+ 55.040  -20 dB  the coats burst
+ 55.100  -20 dB  the coats burst
+ 55.522  -21 dB  one candle
+ 55.720  -15 dB  linen round his hand
+ 56.100  -10 dB  a new light
+ 56.930  -16 dB  he feels it
+ 57.310  -21 dB  leaves
+ 57.720  -12 dB  she runs
+ 57.882  -12 dB  she runs
+ 58.044  -12 dB  she runs
+ 58.206  -12 dB  she runs
+ 58.368  -12 dB  she runs
+ 58.530  -12 dB  she runs
+ 58.692  -12 dB  she runs
+ 59.101  -6 dB  the embrace
