@@ -51,7 +51,7 @@ bar 9  19.38 s  chords: F#m@0 Bm@8   THE WAR: the tune walks down
    bass      F#2 -   .   .   | F#2 -   .   .   | B1  -   .   .   | B1  -   C#2 .  
    lead      F#3 -   F#3 E3  | -   -   F#3 -   | E3  -   E3  D3  | -   -   E3  -  
    boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
-bar 10  21.23 s  chords: Dmaj7@0 E@8   
+bar 10  21.23 s  chords: D@0 E@8   
    tcha      .   .   .   .   | .   .   .   .   | .   .   .   .   | Eb2 .   .   .  
    bass      D2  -   .   .   | D2  -   .   .   | E2  -   .   .   | E2  -   C#2 .  
    lead      D3  -   D3  C#3 | -   -   D3  -   | C#3 -   C#3 B2  | -   -   C#3 -  
@@ -63,7 +63,7 @@ bar 11  23.08 s  chords: Bm@0 G@6 C#7@12   the bottom: a long low shout
    boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
 bar 12  24.92 s  chords: F#m@0   
    tcha      .   .   .   .   | Eb2 .   .   .   | .   .   .   .   | Eb2 .   .   .  
-   bass      F#1 -   .   .   | F#2 -   .   .   | F#1 -   .   C#2 | E2  .   F2  -  
+   bass      F#1 -   .   .   | F#2 -   .   .   | F#1 -   .   C#2 | E2  .   Ab1 -  
    lead      F#3 -   -   -   | -   -   .   .   | .   .   .   .   | .   .   .   .  
    boots     C2  .   .   .   | C2  .   .   .   | C2  .   C2  .   | C2  .   C2  .  
    run       .   .   .   .   | .   .   .   .   | .   .   .   .   | F#4 A4  C#5 Eb5
@@ -82,7 +82,7 @@ bar 15  30.46 s  chords: F#m@0
    bass      F#1 .   .   F#1 | -   .   F#2 .   | F#1 .   .   F#1 | -   .   C#2 .  
    lead      C#4 -   -   A3  | -   -   C#4 -   | -   -   -   -   | D4  -   C#4 -  
    cavq      A3  -   A3  A3  | -   .   A3  -   | A3  A3  .   A3  | -   .   A3  -  
-bar 16  32.31 s  chords: Dmaj7@0 E7@8   
+bar 16  32.31 s  chords: D@0 E7@8   
    tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   Eb2 Eb2
    bass      D2  .   .   D2  | -   .   D2  .   | E2  .   .   E2  | -   .   E2  .  
    lead      B3  -   -   C#4 | -   -   D4  -   | -   E4  -   -   | -   -   -   .  
@@ -121,9 +121,9 @@ bar 23  45.23 s  chords: A/E@0 E@8 C#7@14   the long shout
    lead      C#4 -   -   C#4 | -   -   E4  -   | -   -   -   -   | C#4 -   B3  -  
    sixth     E4  -   -   E4  | -   -   Ab4 -   | -   -   -   -   | E4  -   F4  -  
    ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  .   .   | A4  .   A4  .  
-bar 24  47.08 s  chords: F#m7@0   the hill laughs
+bar 24  47.08 s  chords: F#m7@0 D#7@12   the hill laughs
    tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   Eb2 Eb2
-   bass      F#2 .   .   F#2 | -   .   F#2 .   | F#1 .   .   C#2 | F#2 .   F#2 -  
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F#1 .   .   C#2 | Eb2 .   G2  -  
    lead      A3  -   A3  Ab3 | -   -   F#3 -   | -   .   .   .   | .   .   .   .  
    sixth     C#4 -   C#4 B3  | -   -   A3  -   | -   .   .   .   | .   .   .   .  
    ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  E5  .   | A4  .   .   .  
@@ -155,7 +155,8 @@ bar 28  54.46 s  chords: G#m7@0 E7@8
    lead      B3  -   B3  Bb3 | -   -   Ab3 -   | -   .   .   .   | .   .   .   .  
    sixth     Eb4 -   Eb4 C#4 | -   -   B3  -   | -   .   .   .   | .   .   .   .  
    ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  E5  .   | A4  .   .   .  
-   viol      Eb5 -   -   -   | -   -   -   -   | Ab4 -   -   -   | -   -   -   -  
+   viol      Eb5 -   -   -   | -   -   -   -   | Ab4 -   -   -   | .   .   .   .  
+   run       .   .   .   .   | .   .   .   .   | .   .   .   .   | F#4 A4  C#5 Eb5
 bar 29  56.31 s  chords: A@0   HOME: the second tune, whole band
    tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
    bass      A1  .   .   A1  | -   .   A2  .   | A1  .   .   A1  | -   .   E2  .  
@@ -174,7 +175,7 @@ bar 31  60.00 s  chords: F#m@0
    lead      C#4 -   -   A3  | -   -   C#4 -   | -   -   -   -   | D4  -   C#4 -  
    sixth     A3  -   -   F#3 | -   -   A3  -   | -   -   -   -   | B3  -   A3  -  
    cavq      A3  -   A3  A3  | -   .   A3  -   | A3  A3  .   A3  | -   .   A3  -  
-bar 32  61.85 s  chords: Dmaj7@0 E7@8   
+bar 32  61.85 s  chords: D@0 E7@8   
    tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   Eb2 Eb2
    bass      D2  .   .   D2  | -   .   D2  .   | E2  .   .   E2  | -   .   E2  .  
    lead      B3  -   -   C#4 | -   -   D4  -   | -   E4  -   -   | -   -   -   .  

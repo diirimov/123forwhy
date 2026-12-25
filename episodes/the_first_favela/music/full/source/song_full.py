@@ -12,13 +12,13 @@ import song_b as B
 from song_b import *
 from hill import *
 NAME, NB, END = "THE_FIRST_FAVELA_FULL", 34, 33.5; N0 = 8; KEY = "F# minor, A major, G# minor"
-CH.update({"Bm": ("B1", "B3 D4 F#4", "D4 F#4 B4"), "G": ("G2", "B3 D4 G4", "D4 G4 B4"), "A": ("A1", "A3 C#4 E4", "C#4 E4 A4"), "E/G#": ("G#2", "G#3 B3 E4", "B3 E4 G#4"), "D": ("D2", "A3 D4 F#4", "D4 F#4 A4"), "E7": ("E2", "G#3 B3 D4", "D4 E4 G#4"),
+CH.update({"Bm": ("B1", "B3 D4 F#4", "D4 F#4 B4"), "G": ("G2", "B3 D4 G4", "D4 G4 B4"), "A": ("A1", "A3 C#4 E4", "C#4 E4 A4"), "E/G#": ("G#2", "G#3 B3 E4", "B3 E4 G#4"), "D": ("D2", "A3 F#4 A4", "F#4 A4 D5"), "E7": ("E2", "G#3 B3 D4", "D4 E4 G#4"),
            "G#m": ("G#2", "B3 D#4 G#4", "D#4 G#4 B4"), "D#7": ("G2", "A#3 C#4 G4", "C#4 G4 A#4"), "C#/F": ("F2", "C#4 F4 G#4", "F4 G#4 C#5"), "Emaj7": ("E2", "B3 D#4 G#4", "D#4 G#4 D#5"), "B/F#": ("F#2", "B3 D#4 F#4", "D#4 F#4 D#5"), "F#": ("F#2", "A#3 C#4 F#4", "C#4 F#4 A#4"), "G#m7": ("G#2", "D#4 F#4 G#4", "F#4 G#4 D#5")})
-_W = ([(0, "F#m"), (8, "Bm")], [(0, "Dmaj7"), (8, "E")], [(0, "Bm"), (6, "G"), (12, "C#7")], [(0, "F#m")])
-_L = ([(0, "A")], [(0, "E/G#")], [(0, "F#m")], [(0, "Dmaj7"), (8, "E7")])
+_W = ([(0, "F#m"), (8, "Bm")], [(0, "D"), (8, "E")], [(0, "Bm"), (6, "G"), (12, "C#7")], [(0, "F#m")])
+_L = ([(0, "A")], [(0, "E/G#")], [(0, "F#m")], [(0, "D"), (8, "E7")])
 _U = ([(0, "G#m"), (8, "D#7")], [(0, "Emaj7"), (8, "C#/F")], [(0, "B/F#"), (8, "F#"), (14, "D#7")], [(0, "G#m7"), (8, "E7")])
 for i in range(4): PLAN[8 + i] = _W[i]; PLAN[12 + i] = _L[i]; PLAN[20 + i] = B._P[i]; PLAN[24 + i] = _U[i]; PLAN[28 + i] = _L[i]
-PLAN.update({16: [(0, "F#m")], 17: [(0, "G"), (6, "C#7")], 18: [(0, "F#m"), (8, "Dmaj7")], 19: [(0, "E"), (4, "C#7")], 32: [(0, "A"), (3, "E7"), (6, "A")], 33: [(0, "A")], 34: [(0, "A")]})
+PLAN.update({16: [(0, "F#m")], 17: [(0, "G"), (6, "C#7")], 18: [(0, "F#m"), (8, "Dmaj7")], 19: [(0, "E"), (4, "C#7")], 32: [(0, "A"), (3, "E7"), (6, "A")], 33: [(0, "A")], 34: [(0, "A")], 23: [(0, "F#m7"), (12, "D#7")]})
 dn = lambda s, a, c: f"{s} 1.6 {a} .95 | {s + 2} .8 {a} .85 | {s + 3} 2.7 {c} 1. | {s + 6} 1.7 {a} .9"
 WAR = {8: dn(0, "F#3", "E3") + " | " + dn(8, "E3", "D3"), 9: dn(0, "D3", "C#3") + " | " + dn(8, "C#3", "B2"), 10: "0 2.6 B2 1. | 3 2.6 B2 .95 n | 6 5.7 G3 1. S | 12 1.9 F#3 .95 | 14 1.9 F3 .95", 11: "0 5.6 F#3 1. f"}
 LIFE_ = ("0 2.7 E4 1. | 3 2.6 C#4 .92 | 6 5.6 E4 1. | 12 1.8 F#4 .9 | 14 1.8 E4 .9", "0 2.7 D4 1. | 3 2.6 B3 .92 | 6 5.6 D4 1. | 12 1.8 E4 .9 | 14 1.8 D4 .9", "0 2.7 C#4 1. | 3 2.6 A3 .92 | 6 5.6 C#4 1. | 12 1.8 D4 .9 | 14 1.8 C#4 .9", "0 2.7 B3 .95 | 3 2.7 C#4 .95 | 6 2.7 D4 1. | 9 6. E4 1. S")
@@ -38,12 +38,12 @@ def up_(txt, k):
 
 TOP.update({24 + i: up_(MM[i], 2) for i in range(4)}); HOME = {32: "0 1.6 A3 1. | 2 .8 A3 .9 | 3 2.6 G#3 1. | 6 5. A3 1."}
 SX = {20 + i: SIX[4 + i] for i in range(4)}; SX.update({24 + i: up_(SIX[4 + i], 2) for i in range(4)}); SX[32] = "0 1.6 C#4 1. | 2 .8 C#4 .9 | 3 2.6 B3 1. | 6 5. C#4 1."
-_BW = {8: "0 1.6 F#2 1. | 4 1.6 F#2 .9 | 8 1.6 B1 1. | 12 1.6 B1 .9 | 14 1.4 C#2 .8", 9: "0 1.6 D2 1. | 4 1.6 D2 .9 | 8 1.6 E2 1. | 12 1.6 E2 .9 | 14 1.4 C#2 .8", 10: "0 2.2 B1 1. | 4 1.4 B1 .9 | 6 2. G2 1. | 9 1.8 G2 .9 | 12 1.8 C#2 1. | 14 1.6 C#2 .95", 11: "0 2.4 F#1 1. | 4 1.6 F#2 .9 | 8 1.6 F#1 1. | 11 1.2 C#2 .9 | 12 1.3 E2 .95 | 14 1.7 F2 .95 >E2"}
+_BW = {8: "0 1.6 F#2 1. | 4 1.6 F#2 .9 | 8 1.6 B1 1. | 12 1.6 B1 .9 | 14 1.4 C#2 .8", 9: "0 1.6 D2 1. | 4 1.6 D2 .9 | 8 1.6 E2 1. | 12 1.6 E2 .9 | 14 1.4 C#2 .8", 10: "0 2.2 B1 1. | 4 1.4 B1 .9 | 6 2. G2 1. | 9 1.8 G2 .9 | 12 1.8 C#2 1. | 14 1.6 C#2 .95", 11: "0 2.4 F#1 1. | 4 1.6 F#2 .9 | 8 1.6 F#1 1. | 11 1.2 C#2 .9 | 12 1.3 E2 .95 | 14 1.7 G#1 .95 >A1"}
 _BL = {0: hb(0, "A1", "A2") + " | " + hb(8, "A1", "E2"), 1: hb(0, "G#1", "G#2") + " | " + hb(8, "G#1", "E2"), 2: hb(0, "F#1", "F#2") + " | " + hb(8, "F#1", "C#2"), 3: hb(0, "D2", "D2") + " | " + hb(8, "E2", "E2")}
 _BR = {16: "0 2.2 F#1 1. | 3 2.2 F#1 1. | 6 2.4 E2 1.", 17: "0 2.2 G1 1. | 3 2.2 G1 1. | 6 2.4 C#2 1.", 18: " | ".join(f"{s} 1.6 {n} .95" for s, n in zip(range(0, 16, 2), "F#1 F#1 F#1 F#1 D2 D2 D2 D2".split())), 19: "0 1.6 E2 .95 | 2 1.6 E2 .95 | 4 1.6 F2 .95 | 6 1.6 F2 1. | 8 3.6 C#2 1."}
 BASS2 = dict(_BW); BASS2.update(_BR); BASS2.update({b: _BL[b % 4] for b in (12, 13, 14, 15, 28, 29, 30, 31)}); BASS2.update({20 + i: B._B[i] for i in range(4)})
 def bup(txt, k): return " | ".join(" ".join([q.split()[0], q.split()[1], up_("0 1 " + q.split()[2], k).split()[2]] + [(">" + up_("0 1 " + x[1:], k).split()[2]) if x[0] == ">" else x for x in q.split()[3:]]) for q in txt.split("|"))
-BASS2.update({24 + i: bup(B._B[i], 2) for i in range(4)}); BASS2[27] = "0 1.3 G#2 .95 | 3 2.2 G#2 1. | 6 1.2 G#2 .85 | 8 1.3 E2 .95 | 11 1.2 B1 .9 | 12 1.3 E2 .95 | 14 1.7 E2 .9"; BASS2[32] = "0 1.3 A1 1. | 3 2.2 E2 1. | 6 1.6 A1 1. | 8 1.3 A2 .95 | 11 1.2 E2 .9 | 12 1.3 A2 .95 | 14 1.7 E2 .9"; BASS2[33] = "0 6. A1 1."
+BASS2.update({24 + i: bup(B._B[i], 2) for i in range(4)}); BASS2[27] = "0 1.3 G#2 .95 | 3 2.2 G#2 1. | 6 1.2 G#2 .85 | 8 1.3 E2 .95 | 11 1.2 B1 .9 | 12 1.3 E2 .95 | 14 1.7 E2 .9"; BASS2[32] = "0 1.3 A1 1. | 3 2.2 E2 1. | 6 1.6 A1 1. | 8 1.3 A2 .95 | 11 1.2 E2 .9 | 12 1.3 A2 .95 | 14 1.7 E2 .9"; BASS2[23] = "0 1.3 F#2 .95 | 3 2.2 F#2 1. | 6 1.2 F#2 .85 | 8 1.3 F#1 .95 | 11 1.2 C#2 .9 | 12 1.3 D#2 .95 | 14 1.7 G2 .9 >G#2"; BASS2[33] = "0 6. A1 1."
 
 
 class Long(Hill):
@@ -88,7 +88,7 @@ def drums2(D):
     tamborim(D, FULL_, "..7. 77.7 ..7. 77.7", g=1., p=-.45)
     for b in range(20, 28):                                                     # an agogo from the second drop on: two bells, one answers the other
         for i, c in enumerate("H.H..L.L.H..L.L." if b % 2 == 0 else "H.H..L.L.HH.L..."):
-            if c != ".": D.add("ago", S.drum("ago_h" if c == "H" else "ago_l", .9) * 10, D.t(b, i) + D.hum(.0015), .95 if i % 4 == 0 else .75, .35); D.note("ago", b, i, 1, 76 if c == "H" else 69, .8)
+            if c != ".": D.add("ago", S.drum("ago_h" if c == "H" else "ago_l", .9, pitch=(0 if c == "H" else 1) + (2 if b >= 24 else 0)) * 10, D.t(b, i) + D.hum(.0015), .95 if i % 4 == 0 else .75, .35); D.note("ago", b, i, 1, 76 if c == "H" else 69, .8)
     for b, v, w in ((8, .7, 1.), (12, .8, .7), (16, .7, 1.), (20, 1., 1.), (24, 1., 1.), (28, 1., 1.), (32, .6, .7), (33, 1., 1.)): D.add("crash", S.drum("piatti", .99) * 10, D.t(b), v, -.12); D.add("boom", S.drum("gran", .95, idx=5) * 10, D.t(b), w)
     thump(D, 33, (0,), 1., hold=.05, dec=.085, length=.31, click=.42, **TH); smack(D, 33, (0,), .9, .7, .9, crowd=1., synth=.4)
     for i, c in enumerate("...x..x."):                                       # the hands of the beginning are back before the loop
@@ -115,7 +115,7 @@ def tunes2(D):
     sg = part(D, BLOW, "lead"); bones(D, "tbn", sg, idx=5, g=1.1, bite=1.); blow(D, "sax", up8(sg), "sax_vb", "sax_st", p=.12, idx=7); men(D, "coro", sg, idx=4); saws(D, "stack", sg, base=620, env=2800, dec=.12, sub=.35)
     sg = part(D, RUN, "lead"); bones(D, "tbn", sg, idx=2); blow(D, "sax", sg, "sax_vb", "sax_st", p=.12, idx=9); saws(D, "stack", sg, base=620, env=2800, dec=.1, sub=.35); blow(D, "tpt", up8(sg, 12), "tpt_s", "tpt", p=-.25, bite=.9, idx=3)
     for a, z in ((20, 24), (24, 28), (32, 33)):
-        TT = HOME if a == 32 else {b: TOP[b] for b in range(a, z)}; sg = part(D, TT, "lead"); bones(D, "tbn", sg, idx=a); blow(D, "sax", sg, "sax_vb", "sax_st", p=.12, idx=a, glide=.06); men(D, "coro", up8(sg, -12) if a != 20 else [q for q in up8(sg, -12) if D.t(22) - .01 <= q[0] < D.t(22, 11)], idx=a)
+        TT = HOME if a == 32 else {b: TOP[b] for b in range(a, z)}; sg = part(D, TT, "lead"); bones(D, "tbn", sg, idx=a); blow(D, "sax", sg, "sax_vb", "sax_st", p=.12, idx=a, glide=.06); men(D, "coro", up8(sg, -12), idx=a)
         blow(D, "tpt", up8(sg, 12), "tpt_s", "tpt", p=-.25, bite=.9, idx=a, glide=.05); saws(D, "stack", sg, base=520, env=2300, dec=.12, sub=.35); sx = part(D, {b: SX[b] for b in range(a, z)}, "sixth"); blow(D, "sax2", sx, "sax_nv", "sax_st", p=.45, idx=a + 1)
     return D
 
@@ -134,12 +134,12 @@ def band2(D):
     for b, st, l in ((8, 0, 8), (8, 8, 8), (9, 0, 8), (9, 8, 8), (10, 0, 6), (10, 6, 6), (10, 12, 4), (11, 0, 8)):  # violas and violins, low and close, under the war
         for i, m in enumerate(lowv(b, st)): D.add("str", vsec(m, D.d(b, st, l * .96), .9, i, "va_su" if m < 62 else "vn_su", solo=.4), D.t(b, st) - .02, 1., .5 * (i - 1))
     for b in (24, 25, 26, 27):                                                 # violins sing over the top of the hill
-        for st, l, m in {24: ((0, 8, "D#5"), (8, 8, "C#5")), 25: ((0, 8, "B4"), (8, 8, "C#5")), 26: ((0, 12, "D#5"), (12, 4, "C#5")), 27: ((0, 8, "D#5"), (8, 8, "G#4"))}[b]: D.add("str", vsec(nn(m), D.d(b, st, l * .97), .95, b, "vn_su", solo=.5), D.t(b, st) - .02, 1.2, -.2); D.note("viol", b, st, l, nn(m), .9)
-    runup(D, "str", 23, 12, "D#4 F4 F#4 G4 G#4 A#4 C5 D5".split(), v0=.5, g=1.2); runup(D, "str", 11, 12, "E4 F#4 G#4 A4 B4 C#5 D5 D#5".split(), v0=.5, g=1.)
+        for st, l, m in {24: ((0, 8, "D#5"), (8, 8, "C#5")), 25: ((0, 8, "B4"), (8, 8, "C#5")), 26: ((0, 12, "D#5"), (12, 4, "C#5")), 27: ((0, 8, "D#5"), (8, 4, "G#4"))}[b]: D.add("str", vsec(nn(m), D.d(b, st, l * .97), .95, b, "vn_su", solo=.5), D.t(b, st) - .02, 1.2, -.2); D.note("viol", b, st, l, nn(m), .9)
+    runup(D, "str", 23, 12, "D#4 F4 F#4 G4 G#4 A#4 C5 D5".split(), v0=.5, g=1.2); runup(D, "str", 27, 12, "E4 F#4 G#4 A4 B4 C#5 D5 D#5".split(), v0=.5, g=1.2); runup(D, "str", 11, 12, "E4 F#4 G#4 A4 B4 C#5 D5 D#5".split(), v0=.5, g=1.)
     H = ((8, .8, 0, 5, 1.), (10, .8, 6, 11, 1.), (11.9, .7, 1, 6, .9), (13, .7, 7, 12, 1.), (14.2, 1.6, 11, 2, 1.))
-    for b, k in ((23, 0), (32, 3)): D.add("cuica", cuica([(D.d(b, 8, a - 8) if a > 8 else 0., D.d(b, a, l), 57 + k + x, 57 + k + y, v) for a, l, x, y, v in H], 1., b, rub=1.2), D.t(b, 8), 1., -.3); D.mark(b, 8, "the hill laughs", 2)
+    for b, k in ((23, 0), (32, 0)): D.add("cuica", cuica([(D.d(b, 8, a - 8) if a > 8 else 0., D.d(b, a, l), 57 + k + x, 57 + k + y, v) for a, l, x, y, v in H], 1., b, rub=1.2), D.t(b, 8), 1., -.3); D.mark(b, 8, "the hill laughs", 2)
     for b in (16, 17): D.add("cuica", cuica([(0., D.d(b, 10, 1.4), 64, 61, .9), (D.d(b, 10, 2.), D.d(b, 12, 2.4), 63, 57, 1.)], 1., b, rub=1.2), D.t(b, 10), .8, -.3)          # the hill does not laugh
-    for b in (23, 32): [D.add("men", men_hey(D, i), D.t(b, st) - .01, 1., p) for i, (st, p) in enumerate(((8, -.4), (12, .4)))]
+    for b in (23, 32): [D.add("men", men_hey(D, 0 if b == 32 else i), D.t(b, st) - .01, 1., p) for i, (st, p) in enumerate(((8, -.4), (12, .4)))]
     D.add("men", men_hey(D, 1), D.t(33) - .01, 1.2, 0.)
     a = D.t(19, 8); D.add("air", rise(D.t(20) - a, 3) * .8, a, 1.); D.add("air", rise(D.t(12) - D.t(11, 8), 4) * .6, D.t(11, 8), .8); D.add("air", rise(D.t(24) - D.t(23, 8), 5) * .6, D.t(23, 8), .8)
     for m in (45, 52, 57, 61, 64, 69): D.add("pno", key("piano", m, 1.2, 1., 0, rel=.3), D.t(33), .5, (m - 57) / 30)                                                                     # the home chord, let ring
