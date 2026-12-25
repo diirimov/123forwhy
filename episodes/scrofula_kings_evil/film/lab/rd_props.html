@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1400"></canvas><script>window.LAB=1;window.MORE=['rd_set']</script><script src="lab/_page.js"></script><script>
+window.renderFrame=k=>{const ctx=document.getElementById('c').getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#6a7090';ctx.fillRect(0,0,1920,1400);
+ rdCoach(ctx,[400,900,2.8],k*JB,k); rdCart(ctx,[1000,600,3],k,k,'back'); rdCart(ctx,[1000,600,3],k,k);
+ const cam={x:0,y:120,z:400,f:1700,hy:640},Lt=LT.night; 
+ const fa={id:'vFa',x:22,z:0,yaw:0.05,pose:rdGait(k,50),face:PF.kcHope,Lt}; Object.assign(fa.pose.arms[0],RDHOLD.R);Object.assign(fa.pose.arms[1],RDHOLD.L); fa.preHead=(c,I)=>rdGirlLegs(c,I,fa,k); const g=rdGirlF(fa,k*JB,{face:PF.kcJoy,pose:{R:{h:[-24,128,16],el:[-1,-0.4,0],pose:'open',ang:-1.9}}});
+ scFig(ctx,cam,g,k);scFig(ctx,cam,fa,k);
+ const mo={id:'vMo',x:88,z:0,yaw:-0.05,pose:rdGait(k,45),face:PF.kcTears,Lt}; Object.assign(mo.pose.arms[0],{h:[-13,106,25],el:[-0.9,-0.6,0],pose:'cup',ang:-0.15,top:1});Object.assign(mo.pose.arms[1],{h:[-7,127,25],el:[0.8,-0.8,0.2],pose:'rest',ang:3.35,top:1}); mo.preHead=(c,I)=>rdBundle(c,I,mo,k,-1); scFig(ctx,cam,mo,k);
+ const L=ctx; rdLant(ctx,1080,700,8,k,1);};
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();rdInit();})();</script></body></html>

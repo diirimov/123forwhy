@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1200"></canvas><script>window.LAB=1;window.MORE=['rd_set']</script><script src="lab/_page.js"></script><script>
+window.renderFrame=k=>{const ctx=document.getElementById('c').getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#2a3458';ctx.fillRect(0,0,1920,1200);
+ const cam={x:0,y:0,z:200,f:2600,hy:600}; ctx.save();ctx.translate(-260,0);
+ rdSheet(ctx,cam,{p:[-5,0,0],yaw:0.1,pitch:0.05,roll:0.05,bend:5,bph:0,fl:0.6});ctx.translate(560,0);
+ rdSheet(ctx,cam,{p:[0,0,0],yaw:0.7,pitch:0.4,roll:0.3,bend:12,bph:1,ba:0.5});ctx.translate(560,0);
+ rdSheet(ctx,cam,{p:[3,0,0],yaw:2.7,pitch:-0.5,roll:0.5,bend:14,bph:2.4,ba:1.0});ctx.restore();};
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();rdInit();})();</script></body></html>
