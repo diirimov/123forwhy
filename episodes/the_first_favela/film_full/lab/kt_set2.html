@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hl_set','lj_set','kt_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();KT.pap={};const a=performance.now();ktInit2();console.error('init2 '+Math.round(performance.now()-a));})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#8ac';ctx.fillRect(0,0,W,H);const n=Math.floor(t);
+ if(n<3){ctx.drawImage(KT.sky,-110,620-1420);ctx.drawImage(KT.land,540-800,620-340);const M=KT.top[0];ctx.drawImage(M.c,540+M.X0,1180+M.Y0,M.w,M.h);}
+ else{const M=[KT.top[1].c,KT.top[2].c,KT.gr2,KT.land][n-3];const s=Math.min(1080/M.width,1920/M.height);ctx.drawImage(M,0,0,M.width*s,M.height*s);}};</script></body></html>

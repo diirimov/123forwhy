@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hl_set','lj_set','kt_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();ljInit();const a=performance.now();ktInit3();console.error('init3 '+Math.round(performance.now()-a));})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#8ac';ctx.fillRect(0,0,W,H);const n=Math.floor(t);
+ if(n<4){ if(n<3){ctx.drawImage(KT.esky[n],-50,0);ctx.drawImage(KT.ehill[n],LJX,LJY+KTDY);}else{ctx.drawImage(LJ.sky,0,0,1180,2,-50,0,1180,KTDY+2);ctx.drawImage(LJ.sky,-50,KTDY);ctx.drawImage(LJ.hill[0],LJX,LJY+KTDY);ctx.drawImage(LJ.hill[1],LJX,LJY+KTDY);} }
+ else if(n<7){const M=KT.strip[n-4];ctx.drawImage(M.c,0,0,1080,1080*M.h/M.w);}
+ else {const M=KT.pass[n-7];ctx.drawImage(M.c,0,0,M.c.width*1.8,M.c.height*1.8);}};</script></body></html>

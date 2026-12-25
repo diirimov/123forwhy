@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+const PO=['pinch','flat','cup','feel','grip',{ c: [[0.55, 0.55], [0.62, 0.6], [0.72, 0.62], [0.82, 0.66]], sp: 0.02, th: [0.50, 0.95, 0.10, 0.20] }];
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#d8b890';ctx.fillRect(0,0,W,H);const n=Math.floor(t);ctx.font='20px sans-serif';
+ for(let j=0;j<7;j++)for(let i=0;i<4;i++){const roll=[0,.5,1,1.57,2.1,2.6,3.14][j],pitch=[-0.6,0,0.6,1.1][i],x=60+i*265,y=150+j*265;gsHand3(ctx,x,y,170,{ang:0,pitch,roll,side:1,pose:PO[n],skin:SKD.umber,lx:.45,lw:2.2,ink:'#2a1410',openWrist:1});ctx.fillStyle='#000';ctx.fillText(`r${roll} p${pitch}`,x,y+110);}};
+</script></body></html>

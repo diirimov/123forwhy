@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hl_set','pt_set','ct_set','ct_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+// a sheet of single pictures: t = index in window.CTART (set by a query from the tool: ?a=expr)
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#7a7468';ctx.fillRect(0,0,W,H);const e=(window.CTART||[])[Math.floor(t)];if(!e)return;const img=typeof e==='function'?e(ctx,t):e;if(img&&img.width){const k=Math.min(W/img.width,H/img.height);ctx.drawImage(img,0,0,img.width*k,img.height*k);}};
+</script></body></html>
