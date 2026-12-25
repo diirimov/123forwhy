@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['pc_set']</script><script src="lab/_page.js"></script><script>
-window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();
-window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const m=Math.floor(t);const LL=['cold','dusk','gold','sun','sun'][m];x.fillStyle=m===4?'#8c98a8':m===2?'#5a3a30':m===3?'#b0a498':'#38446c';x.fillRect(0,0,1080,1920);
-if(m<4)for(let i=0;i<24;i++){const f=pcFolk(i+(t%1>.4?24:0));pcMan(x,[90+(i%6)*180,430+Math.floor(i/6)*470,2.1],f,{v:['B','F','S','B'][Math.floor(i/6)],a:[Math.PI,0.3,1.4,2.3][Math.floor(i/6)],L:LL,sw:0.02*Math.sin(t+i),arm:i%6===3?[{s:1,h:[34,196]}]:null,hide:i%6===3?2:0,lan:i%6===1?[-34,120]:null,child:i%6===5&&!f.kid?5:0},t);}
-else for(let i=0;i<8;i++){const c=pcHorsePaint(i/8,['bay','grey','blk'][i%3]);x.drawImage(c,(i%2)*540,Math.floor(i/2)*420,540,540*270/340);if(i===7){const k=pcCoachPaint();x.drawImage(k,0,1500,560,560*320/420);const w=pcWheelPaint(62);x.drawImage(w,40,1690,170,170);}}
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();pcNearCast();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const m=Math.floor(t);const LL=['cold','gold','sun'][m];x.fillStyle=['#38446c','#5a3a30','#b0a498'][m];x.fillRect(0,0,1080,1920);
+const A=[['w',0],['w',.5],['w',1.0],['w',1.5],['s',0],['s',0]],B=[['r',.4],['r',1],['b',.6],['b',1],['h',.4],['h',1]],K=[['k',.4],['k',1],['k',1],['h',1],['h',.8],['b',1]];
+for(let i=0;i<30;i++){const f=pcFolk(i+(t%1>.4?30:0));const r=Math.floor(i/6),act=r===0?A[i%6]:r===1?B[i%6]:r===2?K[i%6]:r===3?['w',(i%4)/2]:['s',0];pcMan(x,[90+(i%6)*180,330+r*390,1.52],f,{a:Math.PI+[-.9,0,.9][i%3],L:LL,act:r===3?null:act,wph:r===3?i*.5:undefined,lan:r===3&&i%2?[i%4===1?-30:30,120]:null,child:r===4&&i%3===1&&!f.kid?5:0,g:m===1?['gold',1]:null},t);}
 };})();
 </script></body></html>
