@@ -79,8 +79,8 @@ effects -16.8 dB under the song; the last half second is +0.01 dB against the so
  22.400  -15 dB  another season
  22.500  -10 dB  the hands at work
  23.284  -20 dB  the hearth
- 24.620  -15 dB  the bow slips
- 25.072  -5 dB  it falls
+ 24.280  -15 dB  the bow slips
+ 24.624  -5 dB  it falls
  25.160  -14 dB  the bowl
  25.600  -15 dB  water
  25.920  -15 dB  water

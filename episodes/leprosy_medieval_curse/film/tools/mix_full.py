@@ -13,7 +13,7 @@ for q in (19.70, 19.81, 19.93, 20.04): put(q, add(.1, (0, 1, pat()), (0, .3, tic
 put(20.98, cloth(.34), -14, .2, "he lifts the hand")
 # 18-20 the seasons, the bow, the bowl
 for q, w, l in ((21.493, 1.5, -13), (21.829, 1.9, -13), (22.165, 1.1, -13), (22.500, .8, -10)): put(q - .10, whoosh(.16, 400, 2600, .7), -15, 0, "another season"); put(q, add(.2, (0, 1, wood(w)), (0, .5, pat())), l, .1, "the hands at work")
-put(23.284, fire(1.80, 10, 33), -20, -.4, "the hearth"); put(24.62, cloth(.22, 700, 3600), -15, 0, "the bow slips"); put(25.0746 - .003, add(.5, (0, 1, wood(.9)), (0, .7, knock(1.5)), (.12, .5, wood(1.1)), (.21, .28, wood(1.2))), -5, .1, "it falls")
+put(23.284, fire(1.80, 10, 33), -20, -.4, "the hearth"); put(24.28, cloth(.22, 700, 3600), -15, 0, "the bow slips"); put(24.6269 - .003, add(.5, (0, 1, wood(.9)), (0, .7, knock(1.5)), (.12, .5, wood(1.1)), (.21, .28, wood(1.2))), -5, .1, "it falls")
 put(25.16, slosh(.7, 41), -14, 0, "the bowl"); [put(q, drip(700 + 90 * i, .16), -15, .1, "water") for i, q in enumerate((25.60, 25.92, 26.20))]; put(26.05, cloth(.4), -16, 0, "linen")
 # 21-23 the pond, the face, the eye, the hood
 put(26.87, wind(1.85, 51, .2, .3), -19, 0, "air over the pond"); put(28.6567 - .002, drip2(470, .5), -13, 0, "a leaf")
