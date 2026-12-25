@@ -38,26 +38,29 @@ POSTFN.push((ctx, t) => { const T = TT.t; if (t < T - 0.16 || t >= bt(20)) retur
     const r = rngFrom(77), puff = (x, y, n, t0, w, h, up) => { const q = t - t0; if (q < 0 || q > 0.9) return; for (let i = 0; i < n; i++) { const a = r() * TAU, v = 60 + 260 * r(), px = x + (r() - 0.5) * w + Math.cos(a) * v * q, py = y + (r() - 0.5) * h - up * r() * q + 620 * q * q, R = (2 + 6 * r()) * (1 - q * 0.8); if (R <= 0) continue; ctx.fillStyle = `rgba(244,249,255,${0.95 * (1 - q / 0.9)})`; ellipse(ctx, px, py, R * 1.2, R); ctx.fill(); } }; ctx.save(); puff(540, Y0 - 150, 90, T, 940, 60, 220); { const [X, Y] = pos(4); puff(X, Y - 130, 26, TT.loose, 150, 40, 40); puff(X, Y - 130, 8, 7.941, 150, 20, 20); puff(X, Y - 130, 12, 8.27, 150, 20, 20); } ctx.restore();
     if (u >= 0) snowFall(ctx, t, { n: 46, wind: -170, fall: 300, a: 0.9, seed: 91, k: [0.14, 0.5, 0.36] }); });
 const opNoteT = t => hitEnv(t, LEAD, 0.12, 0.015);
-// ---------------------------------------------------------------- the four captions, exactly as the user wrote them
+// ---------------------------------------------------------------- V2: the captions of the client's second brief, word for word; the first four stand on the narrator's words (audio/narration.json)
 const RD = '#ff5a46', GLD = '#f2c063';
-cap(0.06, 2.56, ['YOUR TEETH', 'FALL OUT'], ['FALL', 'OUT'], { hlCol: RD, size: 92, y: 1392 });
-cap(2.72, 5.62, ['OLD WOUNDS', 'REOPEN'], ['REOPEN'], { hlCol: RD, size: 92, y: 1392 });
-cap(9.00, 11.34, ['MEDIEVAL EUROPE'], ['EUROPE'], { hlCol: GLD, size: 92, y: 1392 });
-cap(12.06, 15.60, ['NO FRESH FOOD'], ['FRESH'], { hlCol: RD, size: 96, y: 1392 });
-// 15-60 s: the user's captions, word for word
-cap(15.95, 18.18, ['WEEKS WITHOUT', 'FRESH PRODUCE'], ['WEEKS'], { hlCol: GLD, size: 88, y: 1392 });
+cap(0.03, 1.20, ['IN THE 1400s'], ['1400s'], { hlCol: GLD, size: 100, y: 1392 });
+cap(1.27, 2.48, ['A MYSTERIOUS', 'DISEASE'], ['DISEASE'], { hlCol: GLD, size: 92, y: 1392 });
+cap(2.60, 3.96, ['TEETH FELL OUT'], ['FELL', 'OUT'], { hlCol: RD, size: 96, y: 1392 });
+cap(4.09, 5.95, ['OLD WOUNDS', 'REOPENED'], ['REOPENED'], { hlCol: RD, size: 92, y: 1392, wordTimes: [[4.09, 4.30], [4.80]] });
+cap(9.00, 10.78, ['MEDIEVAL EUROPE'], ['EUROPE'], { hlCol: GLD, size: 92, y: 1392 });
+cap(11.05, 12.98, ['WINTER SETS IN'], ['WINTER'], { hlCol: '#9ccaff', size: 96, y: 1392 });
+cap(13.32, 15.62, ['FRESH FOOD', 'RUNS OUT'], ['RUNS', 'OUT'], { hlCol: RD, size: 92, y: 1392 });
+cap(15.95, 18.18, ['WEEKS PASS'], ['WEEKS'], { hlCol: GLD, size: 100, y: 1392 });
 cap(18.55, 21.02, ['THE BODY BEGINS', 'TO WEAKEN'], ['WEAKEN'], { hlCol: RD, size: 88, y: 1392 });
-cap(22.35, 24.66, ['COLLAGEN', 'PRODUCTION FAILS'], ['FAILS'], { hlCol: RD, size: 88, y: 1392 });
-cap(24.92, 27.20, ['CONNECTIVE', 'TISSUE WEAKENS'], ['WEAKENS'], { hlCol: RD, size: 88, y: 1392 });
+cap(22.20, 24.66, ['COLLAGEN PRODUCTION', 'IS DISRUPTED'], ['DISRUPTED'], { hlCol: RD, size: 80, y: 1392 });
+cap(24.92, 27.20, ['CONNECTIVE TISSUE', 'WEAKENS'], ['WEAKENS'], { hlCol: RD, size: 86, y: 1392 });
 cap(27.42, 29.01, ['BLEEDING GUMS'], ['BLEEDING'], { hlCol: RD, size: 96, y: 1392 });
 cap(29.18, 30.77, ['TEETH BECOME', 'LOOSE'], ['LOOSE'], { hlCol: RD, size: 92, y: 1392 });
 cap(30.95, 32.54, ['BRUISES APPEAR'], ['BRUISES'], { hlCol: RD, size: 96, y: 1392 });
 cap(32.80, 35.92, ['SEVERE', 'JOINT PAIN'], ['PAIN'], { hlCol: RD, size: 92, y: 1392 });
 cap(36.25, 38.66, ['EXTREME', 'WEAKNESS'], ['WEAKNESS'], { hlCol: RD, size: 92, y: 1392 });
-cap(41.60, 44.80, ['THE CAUSE', 'REMAINED A MYSTERY'], ['MYSTERY'], { hlCol: GLD, size: 86, y: 1392 });
+cap(41.60, 44.80, ['THE CAUSE REMAINED', 'A MYSTERY'], ['MYSTERY'], { hlCol: GLD, size: 86, y: 1392 });
 cap(45.95, 48.34, ['LATER, IT', 'DEVASTATED SAILORS'], ['SAILORS'], { hlCol: RD, size: 86, y: 1392 });
 cap(48.60, 51.02, ['MONTHS WITHOUT', 'FRESH PRODUCE'], ['MONTHS'], { hlCol: GLD, size: 88, y: 1392 });
-cap(51.30, 55.50, ['THE ANSWER', 'WAS SIMPLE'], ['SIMPLE'], { hlCol: '#ffb02e', size: 96, y: 1392, wordTimes: [[51.30, 51.42], [52.02, 52.06]] });
+cap(51.28, 53.30, ['WHAT WERE THEY', 'MISSING?'], ['MISSING'], { hlCol: '#ffb02e', size: 92, y: 1392 });
+cap(53.45, 55.72, ['ONE ESSENTIAL', 'NUTRIENT'], ['NUTRIENT'], { hlCol: '#ffb02e', size: 92, y: 1392 });
 // ---------------------------------------------------------------- the last lockup. VITAMIN C in warm gold; below it the old title, its V still missing since 8.4 s. The V it needs comes out of the word VITAMIN
 const TTG = [[0, '#fffdee'], [0.30, '#fff0b4'], [0.55, '#ffd264'], [0.78, '#f29c34'], [0.92, '#c0662a'], [1, '#8a3c22']], TE = { V: [], S: [], t: bt(127), s: bt(131), fly: bt(132), v: 58.68 };
 function ttEndInit() { let x = 0; [...'VITAMIN C'].forEach((ch, i) => { if (ch === ' ') { x += 74; return; } const g = ttLetter(ch, 262, 1.36, i + 21, { pal: TTG, bare: 1, path: ch === 'N' }); g.x = x; x += g.w + 3; TE.V.push(g); }); TE.vt = x - 3; x = 0; [...'SCURVY'].forEach((ch, i) => { const g = ttLetter(ch, 262, 1.44, i + 1, { bare: 1, pal: ch === 'V' ? TTG : undefined }); g.x = x; x += g.w + 2; TE.S.push(g); }); TE.st = x - 2; }
