@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['rd_set']</script><script src="lab/_page.js"></script><script>
+window.renderFrame=k=>{const ctx=document.getElementById('c').getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ const cam=[{x:0,y:400,z:440,f:1250,hy:480},{x:0,y:160,z:420,f:1250,hy:640},{x:30,y:250,z:430,f:1250,hy:560}][Math.floor(k)]; rdStreet(ctx,cam,k*3,{}); finish(ctx,k,{grade:'night',vig:0.5});};
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();const a=performance.now();rdInit();console.error('init ms',Math.round(performance.now()-a));})();</script></body></html>
