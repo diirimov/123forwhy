@@ -11,7 +11,7 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
   await p.goto('file://' + path.resolve(page) + (/film\.html$/.test(page) ? `#${s / 60},${e / 60}` : ''));          // only the sets of this stretch
   await p.evaluate(async () => { await window.ready; }); guard('load');
   // the shot table must tile the film without gaps: a page that lost a script would silently show the wrong shot
-  const gap = await p.evaluate(() => { if (typeof SH === 'undefined') return ''; for (let i = 1; i < SH.length; i++) if (Math.abs(SH[i].a - SH[i - 1].b) > 0.002) return SH[i - 1].b + ' -> ' + SH[i].a; return ''; });
+  const gap = await p.evaluate(([a, b]) => { if (typeof SH === 'undefined') return ''; const L = SH.filter(q => q.b > a + 0.002 && q.a < b - 0.002); if (!L.length || L[0].a > a + 0.002 || L[L.length - 1].b < b - 0.002) return 'range not covered'; for (let i = 1; i < L.length; i++) if (Math.abs(L[i].a - L[i - 1].b) > 0.002) return L[i - 1].b + ' -> ' + L[i].a; return ''; }, [s / 60, (e - 1) / 60]);
   if (gap) { console.log('ERR', out, 'gap in shot table', gap); process.exit(1); }
   const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', '60', '-c:v', 'png', '-i', '-',
     '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
