@@ -31,3 +31,9 @@
 - Full text: `BRIEF_CHOIR_REVISION.md`. V2 and V3 were not chosen. No animation yet.
 - The approved file is kept in `music/approved/SCROFULA_V1_ROYAL_TOUCH_APPROVED.wav` (md5 b82c27067b508157f218a3fe30b607d6, identical to `music/previews_v2/SCROFULA_V1_ROYAL_TOUCH_NARRATED.wav`). LOCKED: composition, narrator, melody, bass, drums, drop at 4.478 s.
 - Answer: `music/previews_v3_choir/`, V1A (smooth, majestic) and V1B (hook in threes, answers with the usher's staff). Only the choir after the drop is new. No verdict yet.
+
+## 2026-12-25, V1B approved, one audio fix
+> V1B — APPROVED. MINOR AUDIO FIX ONLY. I really like this version. Keep everything exactly as it is, except for one issue. Occasionally, the choir produces a strange nasal "Mmmm" sound instead of a clean, open "Aaaaaah" vowel.
+
+- Full text: `BRIEF_V1B_VOWEL_FIX.md`. LOCKED besides that: beat, bass, narrator, drop, melody, arrangement, choir melody and rhythm. V1A was not chosen.
+- Answer: `music/previews_v4_v1b_open_vowel/`. Cause: high medium-loud takes with no overtones above 1.8 kHz, long slides that bend the vowel, the same recording doubled. No verdict yet.

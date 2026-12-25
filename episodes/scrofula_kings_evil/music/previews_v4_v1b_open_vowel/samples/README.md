@@ -1,0 +1,1 @@
+The choir of V1B (`bank_roy*`): sopranos, altos, tenors and basses singing "ah" at mf, basses also f. Only the notes the score uses. From `thepok/epic-choir`, made from the VocalSet dataset, **CC BY 4.0: needs the credit line** in `../README.md`. Everything else plays from `../../previews_v2/samples`. Written by `../source/pack.py`.
