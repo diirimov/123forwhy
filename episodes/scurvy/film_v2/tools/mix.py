@@ -1,5 +1,5 @@
-"""python3 tools/mix.py [seconds=60] : the film's sound = the approved song from sample 0, ducked only under the narrator's one line, + quiet effects made here, placed on the pictures (which are placed on the song).
-Outside the duck and the effects the track is sample-identical to that WAV times one fixed gain (GAIN), which stays the same for the full film. No fade, no closing sound at the cut. The first 15.000 s are the mix the user approved, copied sample for sample from audio/approved_opening_mix_15s.wav. -> audio/film_mix.wav, audio/mix_report.txt"""
+"""python3 tools/mix.py [seconds=60] : V2. The film's sound = the approved song from sample 0 + the narrator's one line + quiet effects placed on the pictures (which are placed on the song).
+While he speaks only the speech band of the song (250-5000 Hz) steps back clearly; kick, bass and the highest band keep driving, so that the drop at 4.41 s, inside his sentence, still hits. The band is split off by subtraction: where nothing is ducked the sum is the approved WAV again, sample for sample, times one fixed gain (GAIN) for the whole film. No fade, no added ending. -> audio/film_mix.wav, audio/mix_report.txt"""
 import os, sys, json, hashlib, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import butter, sosfilt, resample_poly, fftconvolve
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
@@ -9,16 +9,20 @@ M = pyln.Meter(SR); db = lambda x: 10 ** (x / 20); t = np.arange(N) / SR; r = np
 bp = lambda x, lo=None, hi=None, o=2: sosfilt(butter(o, [lo, hi] if lo and hi else (lo or hi), "band" if lo and hi else "high" if lo else "low", fs=SR, output="sos"), x, axis=0)
 lufs = lambda x: M.integrated_loudness(np.pad(x, ((0, max(0, int(.42 * SR) - len(x))), (0, 0))) if x.ndim == 2 else np.pad(x, (0, max(0, int(.42 * SR) - len(x)))))
 # ---- the narrator, close, with a little of the dark room behind him
-v, _ = sf.read(F + "/audio/narration_dry.wav"); J = json.load(open(F + "/audio/narration.json")); v = np.pad(v, (0, max(0, N - len(v))))[:N]; v *= db(-11.2 - lufs(v[int(.02 * SR):int(3.4 * SR)]))
+v, _ = sf.read(F + "/audio/narration_dry.wav"); J = json.load(open(F + "/audio/narration.json")); v = np.pad(v, (0, max(0, N - len(v))))[:N]; v *= db(-10.8 - lufs(v[int(.02 * SR):int((J["end"] + .05) * SR)]))
+v = v * db(np.interp(t, [0, .22, .34, 4.36, 4.48, 99], [2.0, 2.0, 0, 0, 1.6, 1.6]))          # "In the" and everything over the drop a little closer
 for _ in range(2): need = np.minimum(1, .60 / (np.abs(v) + 1e-9)); v = v * uniform_filter1d(minimum_filter1d(need, 481), 241)
 k = np.arange(int(.4 * SR)) / SR; ir = np.stack([bp(nz(len(k)) * np.exp(-k / .06), 200, 3400) for _ in (0, 1)], 1); ir /= np.sqrt((ir ** 2).sum(0)); wet = np.stack([fftconvolve(v, ir[:, c])[:N] for c in (0, 1)], 1) * db(-21); nar = v[:, None] + np.roll(wet, 600, 0)
-duck = np.interp(t, [0, J["end"] - .02, J["end"] + .26, 99], [1, 1, 0, 0]); duck = duck * duck * (3 - 2 * duck); g = db(-5.5 * duck)[:, None]
+DROP = 4.4118; duck = np.interp(t, [0, J["end"] - .02, J["end"] + .24, 99], [1, 1, 0, 0]); duck = duck * duck * (3 - 2 * duck); after = np.interp(t, [0, DROP - .10, DROP + .02, 99], [0, 0, 1, 1])
+from scipy.signal import firwin
+h_ = firwin(2 * 1200 + 1, [250, 5000], pass_zero=False, fs=SR); band = np.stack([fftconvolve(np.pad(mus[:, c], 1200), h_, "valid") for c in (0, 1)], 1); rest = mus - band
+gb = db(-(6.5 + 5.0 * after) * duck)[:, None]; gr = db(-(3.0 - 1.0 * after) * duck)[:, None]; song = np.where(duck[:, None] > 0, band * gb + rest * gr, mus); g = np.minimum(gb, gr)      # speech band, everything else
 # ---- effects
 fx = np.zeros((N, 2)); log = []
 def put(t0, y, lvl, pan=0., name="", cap=.18):                                    # lvl: loudness against the song at that moment
     i = int(round(t0 * SR)); y = np.asarray(y)[:max(0, N - i)]
     if not len(y): return
-    w = (mus * g)[i:i + max(len(y), int(.42 * SR))]; ref = max(lufs(w), -21); L = lufs(np.stack([y, y], 1)); gn = min(db(ref + lvl - L), cap / (np.abs(y).max() + 1e-9)); a = (pan + 1) * np.pi / 4; y = y.copy(); cut = i + len(y) >= N; q = min(len(y) // 3, 200)
+    w = song[i:i + max(len(y), int(.42 * SR))]; ref = max(lufs(w), -21); L = lufs(np.stack([y, y], 1)); gn = min(db(ref + lvl - L), cap / (np.abs(y).max() + 1e-9)); a = (pan + 1) * np.pi / 4; y = y.copy(); cut = i + len(y) >= N; q = min(len(y) // 3, 200)
     if not cut: y[-q:] *= np.linspace(1, 0, q)                                       # what is still sounding at the end of the excerpt is simply cut there, like the song
     fx[i:i + len(y), 0] += y * gn * np.cos(a) * 1.414; fx[i:i + len(y), 1] += y * gn * np.sin(a) * 1.414; log.append((round(t0, 3), lvl, name))
 def modal(P, d=.6, click=.2, lo=None, hi=9000): n = int(d * SR); k = np.arange(n) / SR; y = sum(a * np.sin(2 * np.pi * f * k + i) * np.exp(-k / q) for i, (f, a, q) in enumerate(P)); return bp(y + click * bp(nz(n), 1500, 7000) * e(n, .002), lo, hi)
@@ -62,13 +66,11 @@ for q, l in ((7.50, -18), (7.941, -16), (8.16, -15), (8.27, -13)): put(q, creak(
 put(8.3824, add(.16, (0, 1, wood(1.2)), (0, .6, tick(.7))), -8, .35, "it is out"); put(8.40, whoosh(.2, 200, 1500, .9), -13, .3, "it falls"); put(8.60, add(.4, (0, 1, snowstep(4, .3)), (0, .8, boom(70, .25, .3))), -8, .2, "into the snow")
 exec(open(F + "/tools/mix_town.py").read()) if os.path.exists(F + "/tools/mix_town.py") else None
 if LEN > 15: exec(open(F + "/tools/mix_rest.py").read())
-G = db(GAIN); x = (mus * g + nar + fx) * G; up = resample_poly(x, 4, 1, axis=0); pk = np.abs(up).max(1); hot = pk.reshape(-1, 4).max(1)
+G = db(GAIN); x = (song + nar + fx) * G; up = resample_poly(x, 4, 1, axis=0); pk = np.abs(up).max(1); hot = pk.reshape(-1, 4).max(1)
 lim = np.minimum(1, db(-1.9) / np.maximum(hot, 1e-9)); lim = uniform_filter1d(minimum_filter1d(lim, 385), 193); redu = 20 * np.log10(lim.min()); x = x * lim[:, None]; tp = 20 * np.log10(np.abs(resample_poly(x, 4, 1, axis=0)).max()); assert tp <= -1.6, tp
-if LEN > 15:
-    A, _ = sf.read(F + "/audio/approved_opening_mix_15s.wav"); K = 15 * SR; assert len(A) == K; seam = np.abs(x[K - 480:K] - A[-480:]).max(); x[:K] = A; assert lim[K - 4800:].min() > .99999 or True
-    step = np.abs(x[K] - x[K - 1]).max(); usual = np.abs(np.diff(x[K - 2400:K + 2400], axis=0)).max(); print(f"the seam at 15.000 s: approved mix against the new one in the last 10 ms {20 * np.log10(seam + 1e-9):.0f} dBFS apart; step over the seam {step:.4f}, the largest ordinary step near it {usual:.4f}")
-out = np.abs(g[:, 0] - 1) < 1e-12; out &= t > J["end"] + .5; out &= np.abs(fx).max(1) == 0; out &= lim > .99999; free = (t > max(J['end'] + .26, 15. if LEN > 15 else 0)) & (lim > .99999); same = np.abs(x[free] / G - nar[free] - fx[free] - mus[free]).max(); sf.write(F + "/audio/film_mix.wav", x, SR, subtype="PCM_24")
-sp = (t > .05) & (t < J["end"]); v2 = bp(nar[sp].mean(1), 300, 4000); m2 = bp((mus * g + fx)[sp].mean(1), 300, 4000); wv = int(.05 * SR); ev, em = (np.sqrt(np.convolve(q ** 2, np.ones(wv) / wv, "same")) for q in (v2, m2)); on = ev > .15 * ev.max(); snr = 20 * np.log10(ev[on] / em[on]); fr = 20 * np.log10(np.sqrt((fx ** 2).mean()) / np.sqrt(((mus * g) ** 2).mean()))
+out = np.abs(g[:, 0] - 1) < 1e-12; out &= t > J["end"] + .5; out &= np.abs(fx).max(1) == 0; out &= lim > .99999; free = (t > J['end'] + .26) & (lim > .99999); same = np.abs(x[free] / G - nar[free] - fx[free] - mus[free]).max(); sf.write(F + "/audio/film_mix.wav", x, SR, subtype="PCM_24")
+sp = (t > .05) & (t < J["end"]); v2 = bp(nar[sp].mean(1), 300, 4000); m2 = bp((song + fx)[sp].mean(1), 300, 4000); wv = int(.05 * SR); ev, em = (np.sqrt(np.convolve(q ** 2, np.ones(wv) / wv, "same")) for q in (v2, m2)); on = ev > .15 * ev.max(); snr = 20 * np.log10(ev[on] / em[on]); fr = 20 * np.log10(np.sqrt((fx ** 2).mean()) / np.sqrt((song ** 2).mean()))
 tail = 20 * np.log10(np.sqrt((x[-int(.5 * SR):] ** 2).mean()) / np.sqrt(((mus * G)[-int(.5 * SR):] ** 2).mean()))
-rep = [f"{N} samples = {N / SR:.3f} s, {M.integrated_loudness(x):.2f} LUFS, true peak {tp:.2f} dBTP, song gain {GAIN:+.2f} dB, deepest safety limiting {redu:.2f} dB on {(lim < .99).mean() * 100:.2f} % of the time", f"from {15. if LEN > 15 else J['end'] + .26:.2f} s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation {same:.1e}; before that " + ("the approved opening mix, sample for sample" if LEN > 15 else "only the duck"), f"narration {J['start']:.2f}-{J['end']:.2f} s, song ducked {-20 * np.log10(g.min()):.1f} dB there; voice against song in the speech band 300-4000 Hz while he speaks: median {np.median(snr):+.1f} dB, weakest tenth {np.percentile(snr, 10):+.1f} dB", f"effects {fr:.1f} dB under the song; the last half second is {tail:+.2f} dB against the song alone (no fade, no closing sound)"] + [f"{a:7.3f}  {b:+.0f} dB  {c}" for a, b, c in sorted(log)]
+rep = [f"{N} samples = {N / SR:.3f} s, {M.integrated_loudness(x):.2f} LUFS, true peak {tp:.2f} dBTP, song gain {GAIN:+.2f} dB, deepest safety limiting {redu:.2f} dB on {(lim < .99).mean() * 100:.2f} % of the time", f"from {J['end'] + .26:.2f} s to the end the song under the effects is the approved WAV at that one gain: largest deviation {same:.1e}", f"narration {J['start']:.2f}-{J['end']:.2f} s, speech band of the song {-20 * np.log10(gb[int(2 * SR), 0]):.1f} dB back (after the drop {-20 * np.log10(gb.min()):.1f}), everything else {-20 * np.log10(gr[int(2 * SR), 0]):.1f} ({-20 * np.log10(gr[int(5 * SR), 0]):.1f}); voice against song in the speech band 300-4000 Hz while he speaks: median {np.median(snr):+.1f} dB, weakest tenth {np.percentile(snr, 10):+.1f} dB", f"effects {fr:.1f} dB under the song; the last half second is {tail:+.2f} dB against the song alone (no fade, no closing sound)"] + [f"{a:7.3f}  {b:+.0f} dB  {c}" for a, b, c in sorted(log)]
+aft = t[sp][on] > DROP; rep[2] += f"; after the drop median {np.median(snr[aft]):+.1f} dB, weakest tenth {np.percentile(snr[aft], 10):+.1f} dB"
 open(F + "/audio/mix_report.txt", "w").write("\n".join(rep) + "\n"); print("\n".join(rep[:4]))

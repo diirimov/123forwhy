@@ -1,7 +1,7 @@
-2880000 samples = 60.000 s, -13.54 LUFS, true peak -2.23 dBTP, song gain -1.50 dB, deepest safety limiting 0.00 dB on 0.00 % of the time
-from 15.00 s to the end the song under the voice's echo and the effects is the approved WAV at that one gain: largest deviation 2.2e-16; before that the approved opening mix, sample for sample
-narration 0.03-3.36 s, song ducked 5.5 dB there; voice against song in the speech band 300-4000 Hz while he speaks: median +9.6 dB, weakest tenth +3.6 dB
-effects -16.0 dB under the song; the last half second is +0.00 dB against the song alone (no fade, no closing sound)
+2880000 samples = 60.000 s, -13.29 LUFS, true peak -1.90 dBTP, song gain -1.50 dB, deepest safety limiting -0.76 dB on 0.06 % of the time
+from 5.64 s to the end the song under the effects is the approved WAV at that one gain: largest deviation 3.3e-16
+narration 0.04-5.38 s, speech band of the song 6.5 dB back (after the drop 11.5), everything else 3.0 (2.0); voice against song in the speech band 300-4000 Hz while he speaks: median +10.1 dB, weakest tenth +3.8 dB; after the drop median +8.5 dB, weakest tenth +1.0 dB
+effects -16.0 dB under the song; the last half second is -0.00 dB against the song alone (no fade, no closing sound)
   0.000  -22 dB  the candle
   0.100  -17 dB  his tongue at the tooth
   0.240  -17 dB  his tongue at the tooth
@@ -130,12 +130,11 @@ effects -16.0 dB under the song; the last half second is +0.00 dB against the so
  27.380  -20 dB  the candle comes up
  27.400  -25 dB  the candle
  28.570  -16 dB  linen on the gum
- 29.115  -10 dB  the hammer on the peg
- 29.335  -11 dB  the hammer on the peg
- 29.559  -11 dB  something gives
- 30.000  -12 dB  a peg in his palm
- 30.221  -12 dB  a peg in his palm
- 30.441  -10 dB  a tooth
+ 29.120  -13 dB  he bites and pulls
+ 29.340  -12 dB  and again
+ 29.556  -9 dB  something gives
+ 30.221  -15 dB  the bread comes to rest
+ 30.235  -17 dB  it stands in the bread
  30.900  -23 dB  the hearth
  30.950  -15 dB  the shirt goes up
  32.240  -14 dB  the blanket
