@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['gw_set','gw_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();gwInit();})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#777';ctx.fillRect(0,0,W,H);const k=Object.keys(GWS),c=GWS[k[Math.floor(t)]];if(!c)return;const s=Math.min(W/c.width,H/c.height);ctx.drawImage(c,0,0,c.width*s,c.height*s);ctx.fillStyle='#fff';ctx.font='30px Inter';ctx.fillText(k[Math.floor(t)]+' '+c.width+'x'+c.height,20,1890);};
+</script></body></html>

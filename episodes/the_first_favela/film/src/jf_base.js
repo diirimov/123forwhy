@@ -7,7 +7,7 @@ const JB = 60 / 130, jb = n => n * JB, BAR = 4 * JB, T0 = 10 * JB;   // THE FIRS
 // st(bar, step 0..15) in seconds. st(1, 0) = 4.6154, st(-1, 8) = 0.000, st(0, 0) = 0.923, st(0, 8) = 1.846 ... half bars: hb(0) = 0, hb(1) = 0.923, hb(5) = the drop
 const st = (bar, s = 0) => T0 + ((bar - 1) * 16 + s) * JB / 4 , hb = n => n * 2 * JB;
 const JF_FONTS = "assets/fonts/";
-async function jfFonts() { await Promise.all([['Cinzel', 'Cinzel-VF.ttf'], ['Inter', 'Inter-VF.ttf'], ['Cormorant Garamond', 'CormorantGaramond-VF.ttf']].map(async ([n, u]) => { const f = new FontFace(n, `url(${JF_FONTS}${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); })); }
+async function jfFonts() { await Promise.all([['Cinzel', 'Cinzel-VF.ttf'], ['Inter', 'Inter-VF.ttf'], ['Cormorant Garamond', 'CormorantGaramond-VF.ttf'], ['Alfa Slab One', 'AlfaSlabOne-Regular.ttf']].map(async ([n, u]) => { const f = new FontFace(n, `url(${JF_FONTS}${u})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); })); }
 const INK = '#160d10';
 function ink(ctx, w = 2.4, c = INK, a = 0.9) { ctx.strokeStyle = col(c, a); ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
 function poly(ctx, P) { ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); }

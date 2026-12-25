@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=['hl_set'];window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#b09a90';ctx.fillRect(0,0,W,H);let i=0;const Z=1.6;
+ const put=(S,n)=>{for(const s of [0,1]){const X=130+(i%8)*135,Y=290+Math.floor(i/8)*270;ctx.drawImage(S.c[s],X-S.w/2*Z,Y-S.h*Z,S.w*Z,(S.h+S.dn)*Z);i++;}};
+ for(const k in HL_TREES){const q=HL_TREES[k];put(hlTwo(q[0],q[1],8,1.6,q[2]));}for(const k in HL_PROPS){const q=HL_PROPS[k];put(hlTwo(q[0],q[1],4,1.6,q[2]));}for(let k=0;k<7;k++)put(hlTwo(40,40,4,3,x=>hlTiny(x,k,k%3)));};
+</script></body></html>

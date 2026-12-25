@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['tp_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();const x=mkCanvas(W,H).getContext('2d');tpStreetBake();tpStreet(x,TPS.C0,0,{tram:[-55,-900,0],sun:0.5});console.error('init '+Math.round(performance.now()-a));let b=0;for(const k in TPP){const M=TPP[k];for(const c of (M.L||[]))b+=c.width*c.height*4;}console.error('MB '+(b/1e6).toFixed(0));})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#888';x.fillRect(0,0,W,H);
+ const u=t, c={...TPS.C0,hy:lerp(830,1260,u)};tpStreet(x,c,t,{tram:[-55,-900,0],sun:u});finish(x,t,{grade:'port',vig:0.45,grain:0.06});};
+</script></body></html>
