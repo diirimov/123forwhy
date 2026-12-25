@@ -1,0 +1,3 @@
+first 14.98 s against the approved demo with narrator: largest difference -132.5 dBFS
+true peak -3.05 dBTP, -11.7 LUFS; effects 87.3 LU under the song
+3176800 samples = 66.1833 s = 3971 frames; unchanged song outside the effects: True
