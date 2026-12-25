@@ -33,8 +33,8 @@ Not kept: melodies, rhythms of the hooks, keys, bass lines, V1's bell pattern, V
 | Tune found in the finished mix by a transcription network, after the drop | 92 % | 100 % | 94 % | |
 | Loss on a phone speaker, LU | 5.8 | 5.7 | 6.8 | 4.5 / 5.1 |
 | Sharpness 3-8 kHz, dB (lower = softer) | -22.2 | -22.6 | -23.4 | -18.9 / -20.8 |
-| Grit, dB, on the version before the last mix change (house limit about -21) | -27.6 | -27.4 | -28.7 | |
-| Narrator understood word for word by a speech recogniser, same version | yes | yes | yes | |
+| Grit, dB (house limit about -21) | -27.1 | -26.9 | -28.8 | |
+| Narrator understood word for word by a speech recogniser | yes | yes | yes | |
 
 **Plainly:** nobody has listened to these files. The machine that made them cannot hear. The model also helped to set the faders. The ear test is the owner's.
 
