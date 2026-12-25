@@ -185,22 +185,29 @@ effects -15.9 dB under the song; the last half second is -0.00 dB against the so
  38.700  -17 dB  her hand on his shoulder
  38.830  -24 dB  candles
  38.830  -13 dB  a wick catches
- 39.260  -13 dB  a wick catches
- 39.710  -15 dB  his steps on stone
- 40.150  -15 dB  his steps on stone
- 40.590  -15 dB  his steps on stone
- 41.030  -15 dB  his steps on stone
- 41.050  -17 dB  his gown
- 41.470  -16 dB  the flask
- 41.950  -16 dB  fingers on the wrist
- 42.070  -16 dB  the pulse
- 42.290  -16 dB  the pulse
- 42.800  -15 dB  the wheel is pushed
- 43.100  -15 dB  the wheel is pushed
- 43.460  -21 dB  a finger on parchment
- 43.680  -21 dB  a finger on parchment
- 43.900  -21 dB  a finger on parchment
- 44.150  -22 dB  a sigh
+ 39.265  -13 dB  a wick catches
+ 39.710  -16 dB  his steps on stone
+ 39.840  -21 dB  the clerk turns leaves
+ 40.150  -16 dB  his steps on stone
+ 40.240  -21 dB  the clerk turns leaves
+ 40.590  -16 dB  his steps on stone
+ 40.860  -18 dB  his gown
+ 41.000  -16 dB  his steps on stone
+ 41.250  -19 dB  the lip is lifted
+ 41.960  -16 dB  he presses beside a bruise
+ 42.240  -16 dB  he presses beside a bruise
+ 42.450  -16 dB  he presses beside a bruise
+ 42.570  -18 dB  his hand closes
+ 42.794  -11 dB  a leaf
+ 42.900  -21 dB  a finger down the lines
+ 43.015  -11 dB  a leaf
+ 43.070  -16 dB  a second book is pulled up
+ 43.235  -10 dB  and lands on the first
+ 43.340  -21 dB  a finger down the lines
+ 43.456  -11 dB  a leaf
+ 43.580  -21 dB  a finger down the lines
+ 44.118  -16 dB  the spectacles come off
+ 44.300  -21 dB  a sigh
  44.560  -11 dB  the leaf turns
  45.000  -15 dB  a pen draws the coast
  45.220  -15 dB  a pen draws the coast

@@ -2,18 +2,7 @@
 window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
 window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#6a5a54';x.fillRect(0,0,1080,1920);const n=Math.floor(t+1e-6);const f=(window.PHART||{})[n];if(f)f(x,t-n,t);};
 </script><script>window.PHART={
-0:x=>{const a=phPageArt(1);x.drawImage(a,0,150,1080,1512);},
-1:x=>{const a=phPageArt(0);x.drawImage(a,0,150,1080,1512);},
-2:x=>{phParch(x);},
-3:x=>{x.save();x.translate(540,700);x.scale(9.4,9.4);x.drawImage(phWheelArt(),-56,-56,112,112);phWheelHub(x);x.restore();},
-4:x=>{const k=9;x.save();x.scale(k,k);let X=4;for(let i=0;i<14;i++){const w=3+4*hash(i*3);phBook(x,X,36,w,22+8*hash(i),PHLE[i%9],i+3,{chain:i%3===0,a:i===13?0.12:0});X+=w+0.3;}
- phLying(x,16,60,26,6,PHLE[0],3);phLying(x,17,54,22,5,PHLE[1],4,{back:1});phSkull(x,16,47,0.8);phRoll(x,48,57,26,3,0.05);phRoll(x,46,51,24,2.6,-0.1,{rib:'#24407c'});for(const [a,b] of [[68,58],[74,58],[71,53]])phRollEnd(x,a,b,2.8);phJar(x,90,60,1.2,'#d8ccb0');phJar(x,104,60,1,'#a86a44',{band:'#4a1c10',cloth:'#8a6a50'});
- phFlask(x,16,92,10,{liq:PHAM[0]});phCarrier(x,42,102,1.2,PHAM[1]);phCarrier(x,62,102,1.2,PHAM[2]);phGlass(x,82,102,1.2,0.4,1);phMortar(x,102,102,1.2);
- phInk(x,14,134,1.1);phStick(x,36,134,1);phCandle(x,36,122,14,1.4,3);phDish(x,56,134,1.1);phCandle(x,56,132.6,9,2,5);phCat(x,86,134,1.1,0.3);
- for(let i=0;i<4;i++){x.save();x.translate(16+i*27,150);phBunch(x,4+i);x.restore();}
- x.restore();},
-5:x=>{const a=phCaseArt();x.drawImage(a,0,0,1080,1080*a.ch/a.cw);},
-6:x=>{const a=phBackArt();x.drawImage(a.c,0,0,1080,1080*380/480);const b=phSideArt(0);x.drawImage(b.c,0,880,1080,1080*214/630);const f=phFloorArt();x.drawImage(f[0],300,1260,520,660);},
-7:x=>{const k=5.4;x.save();x.scale(k,k);for(const [M,X,Y] of [[phDesk(),92,130],[phLect(),60,300],[phStand(),140,300],[phStool(),176,300],[phChair(),50,345+100],[phTrunk(),140,345+90]])x.drawImage(M.c,X-M.ox,Y-M.oy,M.cw,M.ch);x.restore();phArmil(x,860,1300,150,0.7);},
+0:x=>{['organs','organs','zodiac','skel'].forEach((n,i)=>x.drawImage(phPage(n),(i%2)*540,Math.floor(i/2)*756,540,756));},
+1:x=>{['cells','urine','script','squat'].forEach((n,i)=>x.drawImage(phPage(n),(i%2)*540,Math.floor(i/2)*756,540,756));},
 };
 </script></body></html>
