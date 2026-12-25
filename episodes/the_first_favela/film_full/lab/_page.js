@@ -1,0 +1,2 @@
+// lab pages: set window.MORE = ['lj_set', ...] (and window.LAB = 1 for a page with its own renderFrame) before loading this; loads the engine, the beats, the light, the cast and the dance
+document.write('<script src="scripts.js"><\/script>'); document.write('<script>document.write(ENGINE.concat(window.MORE||[]).map(f=>`<script src="src/${f}.js" onerror="console.log(\'missing ${f}\')"><\\/script>`).join(""))<\/script>');

@@ -1,0 +1,190 @@
+
+=== THE_FIRST_FAVELA_FULL  130.0 BPM  F# minor, A major, G# minor  swing 0.5
+
+bar -2  -0.92 s  chords: F#m@0   first step up the hill
+   heart     .   .   .   .   | .   .   .   .   | C2  .   .   .   | C2  .   .   .  
+   lead      .   .   .   .   | .   .   .   .   | F#3 -   F#3 A3  | -   -   F#3 -  
+bar -1  0.92 s  chords: C#7@0 Dmaj7@8   second step; third
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+   lead      Ab3 -   Ab3 B3  | -   -   Ab3 -   | A3  -   A3  C#4 | -   -   A3  -  
+bar 0  2.77 s  chords: B/D#@0 A/E@8   fourth; the top; it slides down
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | .   .   .   .  
+   lead      B3  -   B3  Eb4 | -   -   B3  -   | C#4 -   -   E4  | -   -   -   -  
+bar 1  4.62 s  chords: F#m@0 C#7@8   DROP: from the bottom, everybody
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F2  .   .   F2  | -   .   C#2 .  
+   lead      F#3 -   F#3 A3  | -   -   F#3 -   | Ab3 -   Ab3 B3  | -   -   Ab3 -  
+bar 2  6.46 s  chords: Dmaj7@0 B/D#@8   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      D2  .   .   D2  | -   .   D2  .   | Eb2 .   .   Eb2 | -   .   Eb2 .  
+   lead      A3  -   A3  C#4 | -   -   A3  -   | B3  -   B3  Eb4 | -   -   B3  -  
+bar 3  8.31 s  chords: A/E@0 E@8 C#7@14   the top: a long shout
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      E2  .   .   E2  | -   .   E2  .   | E2  .   .   E2  | -   .   F2  .  
+   lead      C#4 -   -   C#4 | -   -   E4  -   | -   -   -   -   | C#4 -   B3  -  
+bar 4  10.15 s  chords: F#m7@0   the hill laughs
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   Eb2 Eb2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F#1 .   .   C#2 | F#2 .   F#2 -  
+   lead      A3  -   A3  Ab3 | -   -   F#3 -   | -   .   .   .   | .   .   .   .  
+bar 5  12.00 s  chords: F#m@0 C#7@8   up again, with a second voice above
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F2  .   .   F2  | -   .   C#2 .  
+   lead      F#3 -   F#3 A3  | -   -   F#3 -   | Ab3 -   Ab3 B3  | -   -   Ab3 -  
+   sixth     C#4 -   C#4 F#4 | -   -   C#4 -   | F4  -   F4  Ab4 | -   -   F4  -  
+bar 6  13.85 s  chords: Dmaj7@0 B/D#@8   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      D2  .   .   D2  | -   .   D2  .   | Eb2 .   .   Eb2 | -   .   Eb2 .  
+   lead      A3  -   A3  C#4 | -   -   A3  -   | B3  -   B3  Eb4 | -   -   B3  -  
+   sixth     F#4 -   F#4 A4  | -   -   F#4 -   | F#4 -   F#4 B4  | -   -   F#4 -  
+bar 7  15.69 s  chords: A/E@0 E@8 C#7@14   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      E2  .   .   E2  | -   .   E2  .   | E2  .   .   E2  | -   .   F2  .  
+   lead      C#4 -   -   C#4 | -   -   E4  -   | -   -   -   -   | C#4 -   B3  -  
+   sixth     E4  -   -   E4  | -   -   Ab4 -   | -   -   -   -   | E4  -   F4  -  
+bar 8  17.54 s  chords: F#m7@0   the hill laughs
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   Eb2 Eb2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F#1 .   .   C#2 | F#2 .   F#2 -  
+   lead      A3  -   A3  Ab3 | -   -   F#3 -   | -   .   .   .   | .   .   .   .  
+   sixth     C#4 -   C#4 B3  | -   -   A3  -   | -   .   .   .   | .   .   .   .  
+bar 9  19.38 s  chords: F#m@0 Bm@8   THE WAR: the tune walks down
+   tcha      .   .   .   .   | .   .   .   .   | .   .   .   .   | Eb2 .   .   .  
+   bass      F#2 -   .   .   | F#2 -   .   .   | B1  -   .   .   | B1  -   C#2 .  
+   lead      F#3 -   F#3 E3  | -   -   F#3 -   | E3  -   E3  D3  | -   -   E3  -  
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+bar 10  21.23 s  chords: Dmaj7@0 E@8   
+   tcha      .   .   .   .   | .   .   .   .   | .   .   .   .   | Eb2 .   .   .  
+   bass      D2  -   .   .   | D2  -   .   .   | E2  -   .   .   | E2  -   C#2 .  
+   lead      D3  -   D3  C#3 | -   -   D3  -   | C#3 -   C#3 B2  | -   -   C#3 -  
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+bar 11  23.08 s  chords: Bm@0 G@6 C#7@12   the bottom: a long low shout
+   tcha      .   .   .   .   | .   .   .   .   | .   .   .   .   | Eb2 .   .   .  
+   bass      B1  -   .   .   | B1  .   G2  -   | .   G2  -   .   | C#2 -   C#2 -  
+   lead      B2  -   -   B2  | -   -   G3  -   | -   -   -   -   | F#3 -   F3  -  
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+bar 12  24.92 s  chords: F#m@0   
+   tcha      .   .   .   .   | Eb2 .   .   .   | .   .   .   .   | Eb2 .   .   .  
+   bass      F#1 -   .   .   | F#2 -   .   .   | F#1 -   .   C#2 | E2  .   F2  -  
+   lead      F#3 -   -   -   | -   -   .   .   | .   .   .   .   | .   .   .   .  
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   C2  .   | C2  .   C2  .  
+   run       .   .   .   .   | .   .   .   .   | .   .   .   .   | F#4 A4  C#5 Eb5
+bar 13  26.77 s  chords: A@0   LIFE: A major, the second tune
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      A1  .   .   A1  | -   .   A2  .   | A1  .   .   A1  | -   .   E2  .  
+   lead      E4  -   -   C#4 | -   -   E4  -   | -   -   -   -   | F#4 -   E4  -  
+   cavq      A3  -   A3  A3  | -   .   A3  -   | A3  A3  .   A3  | -   .   A3  -  
+bar 14  28.62 s  chords: E/G#@0   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      Ab1 .   .   Ab1 | -   .   Ab2 .   | Ab1 .   .   Ab1 | -   .   E2  .  
+   lead      D4  -   -   B3  | -   -   D4  -   | -   -   -   -   | E4  -   D4  -  
+   cavq      Ab3 -   Ab3 Ab3 | -   .   Ab3 -   | Ab3 Ab3 .   Ab3 | -   .   Ab3 -  
+bar 15  30.46 s  chords: F#m@0   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      F#1 .   .   F#1 | -   .   F#2 .   | F#1 .   .   F#1 | -   .   C#2 .  
+   lead      C#4 -   -   A3  | -   -   C#4 -   | -   -   -   -   | D4  -   C#4 -  
+   cavq      A3  -   A3  A3  | -   .   A3  -   | A3  A3  .   A3  | -   .   A3  -  
+bar 16  32.31 s  chords: Dmaj7@0 E7@8   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   Eb2 Eb2
+   bass      D2  .   .   D2  | -   .   D2  .   | E2  .   .   E2  | -   .   E2  .  
+   lead      B3  -   -   C#4 | -   -   D4  -   | -   E4  -   -   | -   -   -   .  
+   cavq      A3  -   A3  A3  | -   .   A3  -   | Ab3 Ab3 .   Ab3 | -   .   Ab3 -  
+bar 17  34.15 s  chords: F#m@0   THE CITY COMES: three blows
+   bass      F#1 -   .   F#1 | -   .   E2  -   | .   .   .   .   | .   .   .   .  
+   lead      F#3 .   .   F#3 | .   .   E3  -   | .   .   .   .   | .   .   .   .  
+   axe       E2  .   .   E2  | .   .   E2  .   | .   .   .   .   | .   .   .   .  
+bar 18  36.00 s  chords: G@0 C#7@6   three blows more
+   bass      G1  -   .   G1  | -   .   C#2 -   | .   .   .   .   | .   .   .   .  
+   lead      G3  .   .   G3  | .   .   F3  -   | .   .   .   .   | .   .   .   .  
+   axe       E2  .   .   E2  | .   .   E2  .   | .   .   .   .   | .   .   .   .  
+bar 19  37.85 s  chords: F#m@0 Dmaj7@8   the climb in double time
+   tcha      .   .   .   .   | Eb2 .   .   .   | .   .   .   .   | Eb2 .   .   .  
+   bass      F#1 -   F#1 -   | F#1 -   F#1 -   | D2  -   D2  -   | D2  -   D2  -  
+   lead      F#3 F#3 A3  -   | Ab3 Ab3 B3  -   | A3  A3  C#4 -   | B3  B3  D4  -  
+bar 20  39.69 s  chords: E@0 C#7@4   held breath
+   tcha      Eb2 .   Eb2 .   | Eb2 Eb2 Eb2 Eb2 | .   .   .   .   | .   .   .   .  
+   bass      E2  -   E2  -   | F2  -   F2  -   | C#2 -   -   -   | .   .   .   .  
+   lead      B3  B3  E4  -   | C#4 C#4 F4  -   | Ab4 -   -   -   | .   .   .   .  
+bar 21  41.54 s  chords: F#m@0 C#7@8   DROP 2: everybody climbs
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F2  .   .   F2  | -   .   C#2 .  
+   lead      F#3 -   F#3 A3  | -   -   F#3 -   | Ab3 -   Ab3 B3  | -   -   Ab3 -  
+   sixth     C#4 -   C#4 F#4 | -   -   C#4 -   | F4  -   F4  Ab4 | -   -   F4  -  
+   ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  .   .   | A4  .   A4  .  
+bar 22  43.38 s  chords: Dmaj7@0 B/D#@8   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      D2  .   .   D2  | -   .   D2  .   | Eb2 .   .   Eb2 | -   .   Eb2 .  
+   lead      A3  -   A3  C#4 | -   -   A3  -   | B3  -   B3  Eb4 | -   -   B3  -  
+   sixth     F#4 -   F#4 A4  | -   -   F#4 -   | F#4 -   F#4 B4  | -   -   F#4 -  
+   ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  E5  .   | A4  .   .   .  
+bar 23  45.23 s  chords: A/E@0 E@8 C#7@14   the long shout
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      E2  .   .   E2  | -   .   E2  .   | E2  .   .   E2  | -   .   F2  .  
+   lead      C#4 -   -   C#4 | -   -   E4  -   | -   -   -   -   | C#4 -   B3  -  
+   sixth     E4  -   -   E4  | -   -   Ab4 -   | -   -   -   -   | E4  -   F4  -  
+   ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  .   .   | A4  .   A4  .  
+bar 24  47.08 s  chords: F#m7@0   the hill laughs
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   Eb2 Eb2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F#1 .   .   C#2 | F#2 .   F#2 -  
+   lead      A3  -   A3  Ab3 | -   -   F#3 -   | -   .   .   .   | .   .   .   .  
+   sixth     C#4 -   C#4 B3  | -   -   A3  -   | -   .   .   .   | .   .   .   .  
+   ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  E5  .   | A4  .   .   .  
+   run       .   .   .   .   | .   .   .   .   | .   .   .   .   | F4  G4  Bb4 D5 
+bar 25  48.92 s  chords: G#m@0 D#7@8   ONE TONE HIGHER
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      Ab2 .   .   Ab2 | -   .   Ab2 .   | G2  .   .   G2  | -   .   Eb2 .  
+   lead      Ab3 -   Ab3 B3  | -   -   Ab3 -   | Bb3 -   Bb3 C#4 | -   -   Bb3 -  
+   sixth     Eb4 -   Eb4 Ab4 | -   -   Eb4 -   | G4  -   G4  Bb4 | -   -   G4  -  
+   ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  .   .   | A4  .   A4  .  
+   viol      Eb5 -   -   -   | -   -   -   -   | C#5 -   -   -   | -   -   -   -  
+bar 26  50.77 s  chords: Emaj7@0 C#/F@8   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      E2  .   .   E2  | -   .   E2  .   | F2  .   .   F2  | -   .   F2  .  
+   lead      B3  -   B3  Eb4 | -   -   B3  -   | C#4 -   C#4 F4  | -   -   C#4 -  
+   sixth     Ab4 -   Ab4 B4  | -   -   Ab4 -   | Ab4 -   Ab4 C#5 | -   -   Ab4 -  
+   ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  E5  .   | A4  .   .   .  
+   viol      B4  -   -   -   | -   -   -   -   | C#5 -   -   -   | -   -   -   -  
+bar 27  52.62 s  chords: B/F#@0 F#@8 D#7@14   the longest shout
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F#2 .   .   F#2 | -   .   G2  .  
+   lead      Eb4 -   -   Eb4 | -   -   F#4 -   | -   -   -   -   | Eb4 -   C#4 -  
+   sixth     F#4 -   -   F#4 | -   -   Bb4 -   | -   -   -   -   | F#4 -   G4  -  
+   ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  .   .   | A4  .   A4  .  
+   viol      Eb5 -   -   -   | -   -   -   -   | -   -   -   -   | C#5 -   -   -  
+bar 28  54.46 s  chords: G#m7@0 E7@8   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   Eb2 Eb2
+   bass      Ab2 .   .   Ab2 | -   .   Ab2 .   | E2  .   .   B1  | E2  .   E2  -  
+   lead      B3  -   B3  Bb3 | -   -   Ab3 -   | -   .   .   .   | .   .   .   .  
+   sixth     Eb4 -   Eb4 C#4 | -   -   B3  -   | -   .   .   .   | .   .   .   .  
+   ago       E5  .   E5  .   | .   A4  .   A4  | .   E5  E5  .   | A4  .   .   .  
+   viol      Eb5 -   -   -   | -   -   -   -   | Ab4 -   -   -   | -   -   -   -  
+bar 29  56.31 s  chords: A@0   HOME: the second tune, whole band
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      A1  .   .   A1  | -   .   A2  .   | A1  .   .   A1  | -   .   E2  .  
+   lead      E4  -   -   C#4 | -   -   E4  -   | -   -   -   -   | F#4 -   E4  -  
+   sixth     C#4 -   -   A3  | -   -   C#4 -   | -   -   -   -   | D4  -   C#4 -  
+   cavq      A3  -   A3  A3  | -   .   A3  -   | A3  A3  .   A3  | -   .   A3  -  
+bar 30  58.15 s  chords: E/G#@0   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      Ab1 .   .   Ab1 | -   .   Ab2 .   | Ab1 .   .   Ab1 | -   .   E2  .  
+   lead      D4  -   -   B3  | -   -   D4  -   | -   -   -   -   | E4  -   D4  -  
+   sixth     B3  -   -   Ab3 | -   -   B3  -   | -   -   -   -   | C#4 -   B3  -  
+   cavq      Ab3 -   Ab3 Ab3 | -   .   Ab3 -   | Ab3 Ab3 .   Ab3 | -   .   Ab3 -  
+bar 31  60.00 s  chords: F#m@0   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      F#1 .   .   F#1 | -   .   F#2 .   | F#1 .   .   F#1 | -   .   C#2 .  
+   lead      C#4 -   -   A3  | -   -   C#4 -   | -   -   -   -   | D4  -   C#4 -  
+   sixth     A3  -   -   F#3 | -   -   A3  -   | -   -   -   -   | B3  -   A3  -  
+   cavq      A3  -   A3  A3  | -   .   A3  -   | A3  A3  .   A3  | -   .   A3  -  
+bar 32  61.85 s  chords: Dmaj7@0 E7@8   
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   Eb2 Eb2
+   bass      D2  .   .   D2  | -   .   D2  .   | E2  .   .   E2  | -   .   E2  .  
+   lead      B3  -   -   C#4 | -   -   D4  -   | -   E4  -   -   | -   -   -   .  
+   sixth     F#3 -   -   A3  | -   -   A3  -   | -   B3  -   -   | -   -   -   .  
+   cavq      A3  -   A3  A3  | -   .   A3  -   | Ab3 Ab3 .   Ab3 | -   .   Ab3 -  
+bar 33  63.69 s  chords: A@0 E7@3 A@6   the hill laughs; the last phrase ends on the home note
+   tcha      .   .   .   Eb2 | .   .   Eb2 .   | .   .   .   .   | Eb2 .   .   Eb2
+   bass      A1  .   .   E2  | -   .   A1  -   | A2  .   .   E2  | A2  .   E2  -  
+   lead      A3  -   A3  Ab3 | -   -   A3  -   | -   -   -   .   | .   .   .   .  
+   sixth     C#4 -   C#4 B3  | -   -   C#4 -   | -   -   -   .   | .   .   .   .  
+bar 34  65.54 s  chords: A@0   last hit
+   bass      A1  -   -   -   | -   -   .   .   | .   .   .   .   | .   .   .   .  
+   lead      A3  -   -   -   | -   -   .   .   | .   .   .   .   | .   .   .   .  
