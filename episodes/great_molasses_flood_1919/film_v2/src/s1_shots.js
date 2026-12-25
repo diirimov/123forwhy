@@ -24,7 +24,7 @@ sh(0, st(1, 12), (ctx, t, u) => { flReset(); const e = smooth(u / 1.324), cam = 
     if (pail && pail.spill) { const g = pr(pz0[0] + 22, 0, pz0[1] + 6), s = g[2], n = easeOut(clamp((t - 0.68) / 0.6), 1.7); ctx.fillStyle = 'rgba(30,13,8,0.96)'; ellipse(ctx, g[0], g[1], (6 + 17 * n) * s, (1.6 + 4.6 * n) * s); ctx.fill(); ink(ctx, 2); }
     // the flood
     const posts = [[SW.eR - 22, -1000, 30], [SW.eL + 22, -1000, 30], [nx, nz, 15]].concat(R.map(f => [f.x, f.z, 13])); if (pail) posts.push([pail.P[0], pail.P[2], 13]);
-    const S = flWall({ zf: F.zf, H: F.H, flow: F.flow, toe: F.toe, seed: 2.3, amp: 118, lam: 330, posts, slump: [[210, 200, -0.10, 1.0], [-230, 190, 0.36, 1.15], [120, 220, 0.72, 1.1]], nu: 180, ns: 290 }, t); flWallWet(ctx, cam, S, SW.XR, t); flWallWet(ctx, cam, S, SW.XL, t); flood(ctx, cam, t, S, { fog: ["#a9a79c", 1000, 3400, 0.42], gl: 0.75 });
+    const S = flWall({ zf: F.zf, H: F.H, flow: F.flow, toe: F.toe, seed: 2.3, amp: 118, lam: 330, posts, slump: [[210, 200, -0.10, 1.0], [-230, 190, 0.36, 1.15], [120, 220, 0.72, 1.1]], nu: 270, ns: 440 }, t); flWallWet(ctx, cam, S, SW.XR, t); flWallWet(ctx, cam, S, SW.XL, t); flood(ctx, cam, t, S, { fog: ["#a9a79c", 1000, 3400, 0.42], gl: 0.75 });
     flEl(ctx, cam, t, F.zf - 700, { cols, sh: 0.12 + 0.24 * smooth((u - 0.4) / 0.5) });
     // what it carries: held by the material, so it comes down the face with the folds
     { const on = (X, s0, b, z_, fn) => { const p = flOn(S, X, s0 + F.flow), q = pr(p[0], p[1], p[2] + z_), r = b * q[2]; if (p[2] + z_ > cam.z - 70) return; flPut(ctx, [q[0] - r, q[1] - r, q[0] + r, q[1] + r], cam.z - p[2] - z_, c => { fn(c, q); flShadeOn(c, cam, F, p[2] + z_, 0.5); }, { soak: 30 }); };

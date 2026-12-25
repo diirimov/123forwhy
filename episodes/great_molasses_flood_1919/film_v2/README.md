@@ -1,4 +1,19 @@
-# The film, as code
+# The film, as code (preview V2)
+
+`../film/` is preview V1 and is not touched. What changed and why: `PLAN_V2.md`; the user's words: `../FEEDBACK_LOG.md`.
+
+**New in V2**
+
+| File | What |
+|---|---|
+| `src/mo_flood.js` | **the flood**: `flood(ctx, cam, t, S, o)` paints a surface in space (few flat tones, flow lines that run with the current, ink where one sheet lies over another, thin amber only against the sky) and keeps a depth picture; `flPut()` draws a thing that stands or floats in it, cut and coated by the liquid's real surface; surfaces: `flWall` (a front coming at us), `flAlong` (along a street), `flFan` (out of a hole), `flSheet` (pressed out of a slit); `flShadeStreet`, `flShadeOn` the shadow that runs ahead; `flWallWet` what sticks to walls; `flEl` the elevated railway standing in it |
+| `src/s1_shots.js` | shot 1: the sheet takes the pail, closes round her boots |
+| `src/s2_shots.js` | shot 2: the shadow climbs her face |
+| `src/s3_shots.js` | shot 3: wagon, column, shop |
+| `src/s12_shots.js` | shot 12: one side of the seam fails, rivet by rivet |
+| `src/s14_shots.js` | shots 13 and 14: the tear, nine plates with their own hinge, spin and landing, the mass that collapses |
+| `src/s15_shots.js` | shot 15: nine runners; `s15Run` keeps feet planted at any speed |
+| `tools/patch.py`, `tools/gloss.py` | exact edits; how much of the flood is highlight, V1 against V2 |
 
 2D canvas in headless Chromium; every frame is a pure function of time (`window.renderFrame(t)`). Engine from JACK THE RIPPER and LEPROSY V2 (`core`, `stage`, `gz_*`, `gs_*`, `jf_*`, `ds_*`, `jr_*`, `cr_*`); everything else was made for this film.
 
