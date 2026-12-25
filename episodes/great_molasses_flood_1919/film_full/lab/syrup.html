@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.fillStyle=lg(x,0,0,0,H,[[0,'#b8c4c8'],[1,'#7c8890']]);x.fillRect(0,0,W,H);
+ // 1: a wave wall
+ syrup(x,m=>{const P=[[-40,900],[-40,330]];for(let i=0;i<=16;i++){const X=-40+1160*i/16;P.push([X,300+70*Math.sin(i*1.3+t*2)+50*Math.sin(i*2.7-t*1.3)]);}P.push([1120,900]);for(let i=16;i>=0;i--){P.push([-40+1160*i/16,880+45*Math.abs(Math.sin(i*1.9+t))]);}smoothPath(m,P,true,0.4);m.fill();for(let i=0;i<7;i++)moLiga(m,[120+i*140,370],[90+i*150+40*Math.sin(i),130+60*Math.sin(i*2+t*3)],34,16,30,0.2+0.2*Math.sin(t*3+i),i);},{t,box:[-20,60,1100,960],fold:window.FD||{a:22,f:1,w:0.9,m:0.8,n:10,big:70,bs:1.1,p:0.4},uv:(X,Y)=>[X/200,-(Y-t*160)/75],bev:44,goo:9});
+ // 2: title letters
+ syrup(x,m=>{m.font="400 210px 'Alfa Slab One'";m.textAlign='center';m.fillText('FLOOD',540,1230);for(let i=0;i<9;i++)moDrip(m,170+i*92,1222,40+70*hash(i)+50*Math.sin(t*2+i),13,16,0.6);},{t,box:[60,1000,1020,1440],goo:4,bev:15,fold:0});
+ // 3: threads, drops
+ syrup(x,m=>{for(let i=0;i<6;i++)moDrip(m,120+i*60,1480,110+60*i,18,22,0.3+0.12*i,20*Math.sin(t+i));for(let i=0;i<5;i++)moDrop(m,640+i*80,1640+60*Math.sin(i*2),14+7*i,1.4);moLiga(m,[560,1500],[1020,1490],26,26,150,0.7,3);m.fillRect(60,1440,420,50);},{t,box:[20,1400,1060,1900],goo:5,bev:18,fold:0});
+};</script></body></html>

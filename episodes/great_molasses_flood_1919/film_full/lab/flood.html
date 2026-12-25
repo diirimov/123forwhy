@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="scripts.js"></script><script>
+document.write(ENGINE.concat(['st_set','st_shots']).map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+MOQ=1;window.ready=(async()=>{await jfFonts().catch(()=>0);initPost();vapInit();stInit();})();
+window.renderFrame=t=>{const ctx=document.getElementById('c').getContext('2d');ctx.setTransform(1,0,0,1,0,0);flReset();const u=t,cam={x:34,y:130,z:560,f:1400,hy:930},zf=-1700+1100*u,flow=620*u;
+ swStreet(ctx,cam,t,{});
+ const S=flWall({zf,H:700,flow,toe:430,seed:1.7,slump:[[150,190,0.15,1],[-260,170,0.62,1.1]],posts:[[-458,-1000,30],[-222,-1000,30]]},t);
+ flood(ctx,cam,t,S,{fog:['#a9a79c',900,3600,0.55]});finish(ctx,t,{grade:'day',vig:0.5});};
+</script></body></html>
