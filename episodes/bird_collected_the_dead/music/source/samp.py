@@ -138,7 +138,9 @@ def zones(name, midi, zone=0.):
 
 def play(name, midi, dur, vel=.9, idx=0, rel=.05, bend=None, start=0., att=0., zone=0., tilt=True, frm=None, glide=.07):
     """bend: [(s, semitones)]; frm: slide in from this midi note over `glide` s"""
-    c = zones(name, midi, zone); z_ = c[idx % len(c)]; m0, x = z_; USED.setdefault(("bank", name), set()).add(next(i for i, q in enumerate(bank(name)) if q is z_)); n = int((dur + rel) * SR); t = np.arange(n) / SR; p = np.full(n, float(midi) - m0)
+    c = zones(name, midi, zone); z_ = c[idx % len(c)]; m0, x = z_;
+    if not len(x): raise RuntimeError(f"{name} {midi}: this recording is not in the pack (../samples holds only the notes of an earlier score); render with LEP_PACK=/nonexistent and the full libraries, then run pack.py")
+    USED.setdefault(("bank", name), set()).add(next(i for i, q in enumerate(bank(name)) if q is z_)); n = int((dur + rel) * SR); t = np.arange(n) / SR; p = np.full(n, float(midi) - m0)
     if frm is not None: s = np.clip(t / glide, 0, 1); p += (frm - midi) * (1 - s * s * (3 - 2 * s))
     if bend: p += np.interp(t, [b[0] for b in bend], [b[1] for b in bend])
     pos = 1 + start * SR + np.cumsum(2 ** (p / 12)) - 2 ** (p[0] / 12); zi = next(i for i, q in enumerate(bank(name)) if q is z_); NEED[(name, zi)] = max(NEED.get((name, zi), 0), int(pos.max()) + 8); y = interp(x, pos); k = int(dur * SR); y[k:] *= np.cos(np.linspace(0, np.pi / 2, n - k)) ** 2
@@ -200,7 +202,9 @@ def reset(): _rr.clear()
 def drum(name, vel=1., pitch=0., length=None, decay=None, idx=None):
     lay = takes(name); j_ = min(int(np.clip(vel, 0, .999) * len(lay)), len(lay) - 1); L = lay[j_]
     if idx is None: idx = _rr.get(name, 0); _rr[name] = idx + 1
-    k_ = (idx * (3 if len(L) % 3 else 1)) % len(L); x = L[k_]; USED.setdefault(("kit", name), set()).add(sum(len(q) for q in lay[:j_]) + k_)
+    k_ = (idx * (3 if len(L) % 3 else 1)) % len(L); x = L[k_];
+    if not len(x): raise RuntimeError(f"drum {name}: this take is not in the pack")
+    USED.setdefault(("kit", name), set()).add(sum(len(q) for q in lay[:j_]) + k_)
     if pitch: n = int((len(x) - 4) / 2 ** (pitch / 12)); x = interp(x, 1 + np.arange(n) * 2 ** (pitch / 12))
     if length and length * SR < len(x): x = x[: int(length * SR)].copy(); k = int(min(.02, length / 3) * SR); x[-k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
     if decay: x = x * np.exp(-np.arange(len(x)) / (decay * SR))

@@ -1,0 +1,171 @@
+
+=== BIRD_THE_COLLECTOR_67S  136.11940298507463 BPM  F minor with a raised fourth (F G Ab B C D Eb)  swing 0.53
+
+bar 1  0.00 s  chords: Fm@0   kick, octave bass; the call, plucked (the narrator speaks)
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   .   F2  .   | F1  .   F2  F1  | .   .   F2  .  
+   lead      C5  -   .   .   | C5  C5  F5  -   | -   .   Eb5 -   | -   .   C5  -  
+bar 2  1.76 s  chords: G@0 Fm@10   
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      G1  .   G2  G1  | .   .   G2  .   | G1  .   F2  F1  | .   .   F2  .  
+   lead      B4  -   .   .   | B4  B4  D5  -   | -   .   C5  -   | -   .   Ab4 -  
+bar 3  3.53 s  chords: Fm@0   the band stops, the beak speaks alone, faster and faster
+   bill      .   .   .   .   | .   .   .   .   | E5  -   -   -   | -   -   -   .  
+   bass      F1  .   F2  F1  | .   .   F2  .   | F1  -   .   .   | .   .   .   .  
+   lead      C5  -   .   .   | C5  C5  F5  .   | .   .   .   .   | .   .   .   .  
+bar 4  5.29 s  chords: Fm@0   DROP 1: the flute hoots the call; the beak rattles
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   .   F2  .   | F1  .   F2  F1  | .   .   F2  C2 
+   lead      C5  -   .   .   | C5  C5  F5  -   | -   .   Eb5 -   | -   .   C5  -  
+bar 5  7.05 s  chords: G@0 Fm@10   the call a semitone lower; low strings reply
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      G1  .   G2  G1  | .   .   G2  .   | G1  .   F2  F1  | .   C2  Eb2 E2 
+   lead      B4  -   .   .   | B4  B4  D5  -   | -   .   C5  -   | -   .   Ab4 -  
+   answer    .   .   .   .   | .   .   .   .   | .   .   .   .   | F4  G4  Ab4 B4 
+bar 6  8.82 s  chords: Fm@0 Ab@10   the call; the call climbs
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   .   F2  .   | F1  .   Ab2 Ab1 | .   .   Ab2 C2 
+   lead      C5  -   .   .   | C5  C5  Ab5 -   | -   .   F5  -   | -   .   Eb5 -  
+bar 7  10.58 s  chords: Fm@0 G@6 Fm@8   the dance answer; violins fly up
+   bill      .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   E5  -  
+   bass      F1  .   F2  F1  | .   .   G2  .   | F1  .   F2  F1  | .   .   F2  C2 
+   lead      F5  -   -   Eb5 | C5  -   B4  -   | C5  -   Ab4 -   | F4  -   -   .  
+bar 8  12.34 s  chords: Fm@0   a cello hums under the flute, low strings breathe
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   F1  F2  .   | F1  .   F2  F1  | .   F1  F2  C2 
+   lead      C5  -   .   .   | C5  C5  F5  -   | -   .   Eb5 -   | -   .   C5  -  
+bar 9  14.11 s  chords: G@0   the call a semitone lower
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      G1  .   G2  G1  | .   G1  G2  .   | G1  .   G2  G1  | .   G1  G2  C2 
+   lead      B4  -   .   .   | B4  B4  D5  -   | -   .   F5  -   | -   .   D5  -  
+   answer    .   .   .   .   | .   .   .   .   | .   .   .   .   | B4  D5  F5  -  
+bar 10  15.87 s  chords: Ab@0 Cm@10   the call climbs
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      Ab1 .   Ab2 Ab1 | .   Ab1 Ab2 .   | Ab1 .   C3  C2  | .   C2  C3  G1 
+   lead      Eb5 -   .   .   | Eb5 Eb5 Ab5 -   | -   .   G5  -   | -   .   Eb5 -  
+bar 11  17.63 s  chords: Bd@0 Fm@8   violins fly up, drums run
+   bill      .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   E5  -  
+   bass      G1  .   G2  G1  | .   G1  G2  .   | F1  .   F2  F1  | .   F1  F2  C2 
+   lead      F5  -   -   D5  | B4  -   D5  -   | C5  -   Ab4 G4  | F4  -   -   .  
+bar 12  19.39 s  chords: Fm@0   call, beak and bass talk to each other
+   bill      .   .   E5  -   | .   .   .   .   | E5  .   .   .   | E5  -   .   .  
+   bass      F1  .   F2  F1  | .   .   F2  C2  | F1  .   F2  Eb2 | F2  .   C2  C2 
+   lead      C5  -   .   .   | C5  C5  F5  -   | -   .   Eb5 -   | -   .   C5  -  
+bar 13  21.16 s  chords: G@0 Fm@8   again, lower; the call climbs out of it
+   bill      .   .   E5  -   | .   .   .   .   | E5  .   .   .   | E5  -   .   .  
+   bass      G1  .   G2  G1  | .   .   G2  D2  | F1  .   F2  Eb2 | F2  .   C2  C2 
+   lead      B4  -   .   .   | B4  B4  D5  -   | -   .   F5  -   | -   .   Ab5 -  
+bar 14  22.92 s  chords: Fm@0   low strings take the call, the flute answers in the holes
+   bill      .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   E5  -  
+   bass      F1  .   F2  F1  | .   .   F2  .   | F1  .   F2  F1  | .   .   F2  C2 
+   lead      .   .   Ab5 G5  | .   .   .   .   | F5  Eb5 .   .   | F5  -   .   .  
+   low       C4  -   .   .   | C4  C4  F4  -   | -   .   Eb4 -   | -   .   C4  -  
+bar 15  24.68 s  chords: G@0 Fm@10   violins fly up
+   bill      .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   E5  -  
+   bass      G1  .   G2  G1  | .   .   G2  .   | G1  .   F2  F1  | .   .   F2  C2 
+   lead      .   .   G5  F5  | .   .   .   .   | D5  B4  .   .   | C5  -   .   .  
+   low       B3  -   .   .   | B3  B3  D4  -   | -   .   C4  -   | -   .   Ab3 -  
+bar 16  26.45 s  chords: Fm@0 G@12   THE BOOK: old organ, two voices
+   bill      .   .   .   .   | .   .   E5  .   | .   .   .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   .   F2  .   | F1  .   F2  F1  | .   .   G2  C2 
+   answer    .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   B4  D5 
+   book      F4  -   -   -   | -   -   G4  -   | Ab4 -   -   -   | G4  -   -   -  
+bar 17  28.21 s  chords: Fm@0 Cm@8   the call knocks
+   bill      .   .   .   .   | .   .   E5  -   | .   .   .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   .   F2  .   | C2  .   C3  C2  | .   .   C3  G1 
+   lead      .   .   .   .   | .   .   .   .   | .   .   G4  G4  | C5  -   -   .  
+   book      F4  -   -   -   | -   -   Eb4 -   | C4  -   -   -   | -   -   -   .  
+bar 18  29.97 s  chords: Ab@0 G@6 Cm@8 G@12   the organ tune climbs
+   bill      .   .   .   .   | .   .   E5  .   | .   .   .   .   | .   .   .   .  
+   bass      Ab1 .   Ab2 Ab1 | .   .   G2  .   | C2  .   C3  C2  | .   .   G2  C2 
+   book      Ab4 -   -   -   | -   -   B4  -   | C5  -   -   -   | B4  -   -   -  
+bar 19  31.74 s  chords: Ab@0 G@6 Fm@8 G@12   the call knocks, drums run
+   bill      .   .   .   .   | .   .   E5  -   | .   .   .   .   | .   .   .   .  
+   bass      Ab1 .   Ab2 Ab1 | .   .   G2  .   | F1  .   F2  F1  | .   .   G2  C2 
+   lead      .   .   .   .   | .   .   .   .   | .   .   C5  C5  | F5  -   G5  -  
+   book      Ab4 -   -   -   | -   -   G4  -   | F4  -   -   -   | G4  -   -   -  
+bar 20  33.50 s  chords: Fm@0   THE WALK: the flute calls; the low voice copies it
+   bass      F1  .   F2  .   | C2  .   F2  .   | F1  .   F2  .   | C2  .   F2  C2 
+   lead      C5  -   .   .   | C5  C5  F5  -   | .   .   .   .   | .   .   .   .  
+   echo      .   .   .   .   | .   .   .   .   | C4  -   .   .   | C4  C4  F4  -  
+bar 21  35.26 s  chords: G@0   call; copy
+   bass      G1  .   G2  .   | D2  .   G2  .   | G1  .   G2  .   | D2  .   G2  C2 
+   lead      B4  -   .   .   | B4  B4  D5  -   | .   .   .   .   | .   .   .   .  
+   echo      .   .   .   .   | .   .   .   .   | B3  -   .   .   | B3  B3  D4  -  
+bar 22  37.03 s  chords: Ab@0   call, higher; copy, higher
+   bass      Ab1 .   Ab2 .   | Eb2 .   Ab2 .   | Ab1 .   Ab2 .   | Eb2 .   Ab2 C2 
+   lead      Eb5 -   .   .   | Eb5 Eb5 Ab5 -   | .   .   .   .   | .   .   .   .  
+   echo      .   .   .   .   | .   .   .   .   | Eb4 -   .   .   | Eb4 Eb4 Ab4 -  
+bar 23  38.79 s  chords: Bd@0   call, highest; the copy begins; SILENCE, one beat; clack: it has turned round
+   bill      .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   E5  E5 
+   bass      G1  .   G2  .   | G1  .   G2  .   | G1  .   G2  .   | .   .   .   .  
+   lead      F5  -   .   .   | F5  F5  B5  -   | .   .   .   .   | .   .   .   .  
+   echo      .   .   .   .   | .   .   .   .   | F4  -   .   .   | F4  .   .   .  
+bar 24  40.55 s  chords: Fm@0   DROP 2, THE RINGS: everybody, horns
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   F1  F2  .   | F1  .   F2  F1  | .   F1  F2  C2 
+   lead      C5  -   .   .   | C5  C5  F5  -   | -   .   Eb5 -   | -   .   C5  -  
+   count     Ab3 -   -   -   | -   -   -   -   | -   -   C4  -   | -   -   -   -  
+bar 25  42.32 s  chords: G@0 Fm@10   
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      G1  .   G2  G1  | .   G1  G2  .   | G1  .   F2  F1  | .   F1  F2  C2 
+   lead      B4  -   .   .   | B4  B4  D5  -   | -   .   C5  -   | -   .   Ab4 -  
+   answer    .   .   .   .   | .   .   .   .   | .   .   .   .   | F4  G4  Ab4 B4 
+   count     D4  -   -   -   | -   -   -   -   | -   -   C4  -   | -   -   -   -  
+bar 26  44.08 s  chords: Fm@0   THE SHELL: low call, bell, tapping
+   bass      F1  -   -   F1  | .   .   F2  .   | F1  -   -   F1  | .   .   F2  .  
+   taps      .   .   .   F#6 | .   .   F#6 .   | .   F#6 .   .   | F#6 .   F#6 .  
+   shell     C4  -   .   .   | C4  C4  F4  -   | -   .   Eb4 -   | -   .   C4  -  
+bar 27  45.84 s  chords: G@0 Fm@10   the tapping runs
+   bass      G1  -   -   G1  | .   .   G2  .   | G1  -   -   F1  | .   .   F2  .  
+   taps      F#6 .   F#6 F#6 | .   F#6 F#6 F#6 | F#6 F#6 F#6 F#6 | F#6 F#6 F#6 F#6
+   shell     B3  -   .   .   | B3  B3  D4  -   | -   .   C4  -   | -   .   Ab3 -  
+bar 28  47.61 s  chords: Ab@0 Bd@6   the shell cracks; the shadow falls; drums and violins run
+   bass      Ab1 -   -   Ab1 | .   .   G1  .   | G1  G1  G1  G1  | G1  G1  C2  E2 
+   lead      Eb5 -   -   -   | -   .   D5  -   | B4  -   -   -   | D5  -   -   -  
+bar 29  49.37 s  chords: F@0 C@14   THE NEST: the call in F major
+   bill      .   .   .   .   | .   .   .   .   | .   E5  .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   F1  F2  .   | F1  .   F2  F1  | .   F1  C3  G1 
+   lead      C5  -   .   .   | C5  C5  F5  -   | -   .   E5  -   | -   .   C5  -  
+bar 30  51.13 s  chords: G@0   
+   bill      .   .   .   .   | .   .   .   .   | .   E5  .   .   | .   .   .   .  
+   bass      G1  .   G2  G1  | .   G1  G2  .   | G1  .   G2  G1  | .   G1  G2  C2 
+   lead      B4  -   .   .   | B4  B4  D5  -   | -   .   F5  -   | -   .   D5  -  
+   answer    .   .   .   .   | .   .   .   .   | .   .   .   .   | F4  G4  A4  B4 
+bar 31  52.89 s  chords: F@0 C@14   the highest tender note
+   bill      .   .   .   .   | .   .   .   .   | .   E5  .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   F1  F2  .   | F1  .   F2  F1  | .   F1  C3  G1 
+   lead      C5  -   .   .   | C5  C5  F5  -   | -   .   A5  -   | -   .   G5  -  
+bar 32  54.66 s  chords: F@0 G@6 Fm@8   major turns into minor
+   bill      .   .   .   .   | .   .   .   .   | .   E5  .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   .   G2  .   | F1  .   F2  F1  | F1  Eb2 D2  C2 
+   lead      F5  -   -   E5  | C5  -   B4  -   | C5  -   Ab4 -   | F4  -   -   .  
+bar 33  56.42 s  chords: Fm@0 G@4 Ab@8 Bd@12   THE CENTURIES: blow 1; blow 2; blow 3; blow 4
+   bass      F1  .   F2  F1  | G1  .   G2  G1  | Ab1 .   Ab2 Ab1 | G1  .   G2  G1 
+   lead      C5  -   C5  C5  | D5  -   D5  D5  | Eb5 -   Eb5 Eb5 | F5  -   F5  F5 
+bar 34  58.18 s  chords: Cm@0 Bd@4   blow 5; blow 6; the band stops, the beak alone, faster and faster
+   bill      .   .   .   .   | .   .   .   .   | E5  -   -   -   | -   -   -   .  
+   bass      C2  .   C3  C2  | G1  -   G2  G1  | .   .   .   .   | .   .   .   .  
+   lead      G5  -   G5  G5  | B5  -   -   .   | .   .   .   .   | .   .   .   .  
+bar 35  59.95 s  chords: Fm@0   DROP 3, THE PHOTOGRAPH
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      F1  .   F2  F1  | .   F1  F2  .   | F1  .   F2  F1  | .   F1  F2  C2 
+   lead      C5  -   .   .   | C5  C5  F5  -   | -   .   Eb5 -   | -   .   C5  -  
+   count     F3  -   -   -   | -   -   G3  -   | Ab3 -   -   -   | C4  -   -   -  
+bar 36  61.71 s  chords: G@0 Fm@8   only the heartbeat of the drum: the man's voice answers the call; his voice breaks upward into the bird's
+   bill      .   .   .   .   | .   .   .   .   | .   .   E5  E5  | .   .   .   .  
+   bass      G1  .   G2  G1  | .   G1  G2  -   | F1  .   .   .   | F1  .   .   .  
+   lead      B4  -   .   .   | B4  B4  D5  -   | .   .   .   .   | .   .   .   .  
+   man       .   .   .   .   | .   .   .   .   | C4  -   .   .   | C4  C5  F5  -  
+   count     D4  -   -   -   | -   -   -   -   | .   .   .   .   | .   .   .   .  
+bar 37  63.47 s  chords: Ab@0 Cm@10   EVERYBODY: both call together
+   bill      .   .   E5  -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+   bass      Ab1 .   Ab2 Ab1 | .   Ab1 Ab2 .   | Ab1 .   C3  C2  | .   C2  C3  G1 
+   lead      Eb5 -   .   .   | Eb5 Eb5 Ab5 -   | -   .   G5  -   | -   .   Eb5 -  
+   count     C4  -   -   -   | -   -   -   -   | -   -   Eb4 -   | -   -   -   -  
+bar 38  65.24 s  chords: Bd@0 Fm@8   last chord; the beak rattles; bar 1 follows on the beat
+   bill      .   .   .   .   | .   .   .   .   | .   .   .   .   | .   .   E5  -  
+   bass      G1  .   G2  G1  | .   G1  G2  .   | F1  F1  C2  Eb2 | F1  .   F2  C2 
+   lead      F5  -   -   D5  | B4  -   D5  -   | C5  -   D5  Eb5 | F5  -   -   .  
+   count     D4  -   -   -   | -   -   -   -   | C4  -   -   -   | F4  -   -   .  
+bar 39  67.00 s  chords: Fm@0   

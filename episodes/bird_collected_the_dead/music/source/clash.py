@@ -3,7 +3,7 @@ import sys, importlib
 from lep import *
 NM = "C C# D Eb E F F# G Ab A Bb B".split(); nm = lambda m: NM[m % 12] + str(m // 12 - 1)
 for v in sys.argv[1:]:
-    M = importlib.import_module("song_" + v); D = M.song(); six = D.beat / 4; L = [(k, q["t"], q["t"] + q["dur"], q["midi"], q["bar"], q["step"]) for k, z in D.log.items() if k not in ("kick", "snare", "clap", "clapper") for q in z]
+    M = importlib.import_module("song_" + v); D = M.song(); six = D.beat / 4; L = [(k, q["t"], q["t"] + q["dur"], q["midi"], q["bar"], q["step"]) for k, z in D.log.items() if k not in ("kick", "snare", "clap", "clapper", "bill", "taps", "knock") for q in z]
     for b in range(M.NB):
         P = M.PLAN[b]
         for i, (st, c) in enumerate(P):

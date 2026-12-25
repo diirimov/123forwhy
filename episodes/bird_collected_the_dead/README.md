@@ -1,15 +1,15 @@
 # THE BIRD THAT COLLECTED THE DEAD (DARK LEGENDS)
 
-Status 2026-12-25: **stage 1 delivered, waiting for the owner's approval.** No animation has been started.
+Status 2026-12-25: demo A approved. **Stage 2 delivered (full soundtrack, final timeline, final creature design), waiting for the owner's approval.** No animation has been started.
 
 | What | Where |
 |---|---|
-| Brief, verbatim | `BRIEF_STAGE1.md` |
-| Story, 67 s timeline, 2027 revelation, creature, visual direction, methods | `STAGE1_PROPOSAL.md` |
-| Creature sketch | `design/CREATURE_SKETCH.jpg` |
-| Three music demos, 15.000 s, no voice | `music/demos/` |
-| The same with the narrator over them (for listening only) | `music/demos/with_narrator/` |
-| Music notes, checks, credits | `music/README.md` |
+| Briefs, verbatim | `BRIEF_STAGE1.md`, `BRIEF_STAGE2.md` |
+| **Soundtrack, 67.000 s: with narrator, music only, cues, beat map** | `music/full/` |
+| **Final timeline** | `TIMELINE.md` (replaces the one in `STAGE1_PROPOSAL.md`) |
+| **Final creature design and visual direction** | `CREATURE.md`, `design/CREATURE_SKETCH.jpg`, `design/REVEAL_SKETCH.jpg` |
+| Story, stage 1 | `STAGE1_PROPOSAL.md` |
+| The three demos (A approved, B and C not used) | `music/demos/`, `music/README.md` |
 | Narrator take and word times | `audio/` |
 | Decisions | `FEEDBACK_LOG.md` |
 

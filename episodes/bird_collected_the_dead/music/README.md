@@ -1,5 +1,7 @@
 # Three soundtrack demos
 
+**A was approved on 2026-12-25. The complete song is in `full/`.** B and C stay here as they are and are not used.
+
 Each file is the first 15.000 s of a longer render, cut and otherwise untouched (no ending, no fade). 48 kHz, 24 bit, about -12.4 LUFS. The tempo of each is chosen so that whole bars fill exactly 67.000 s.
 
 | | A THE COLLECTOR | B THE EMPTY GRAVE | C THE FEAST OF FEATHERS |

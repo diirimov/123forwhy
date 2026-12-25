@@ -1,0 +1,55 @@
+time_s,frame_60fps,bar,step_16th,strength,cue
+0.0,0,1,0,3,"kick, octave bass; the call, plucked (the narrator speaks)"
+4.4079,264,3,8,3,"the band stops, the beak speaks alone, faster and faster"
+5.2895,317,4,0,3,DROP 1: the flute hoots the call
+5.5099,331,4,2,2,the beak rattles
+7.0526,423,5,0,2,the call a semitone lower
+8.375,502,5,12,2,low strings reply
+8.8158,529,6,0,2,the call
+9.477,569,6,6,2,the call climbs
+10.5789,635,7,0,2,the dance answer
+12.0181,721,7,13,2,violins fly up
+12.3421,741,8,0,3,"a cello hums under the flute, low strings breathe"
+14.1053,846,9,0,2,the call a semitone lower
+15.8684,952,10,0,2,the call climbs
+18.9539,1137,11,12,2,"violins fly up, drums run"
+19.3947,1164,12,0,3,"call, beak and bass talk to each other"
+21.1579,1269,13,0,2,"again, lower"
+22.2599,1336,13,10,2,the call climbs out of it
+22.9211,1375,14,0,2,"low strings take the call, the flute answers in the holes"
+26.1234,1567,15,13,2,violins fly up
+26.4474,1587,16,0,3,"THE BOOK: old organ, two voices"
+29.3125,1759,17,10,2,the call knocks
+29.9737,1798,18,0,2,the organ tune climbs
+32.8388,1970,19,10,2,"the call knocks, drums run"
+33.5,2010,20,0,3,THE WALK: the flute calls
+34.3816,2063,20,8,3,the low voice copies it
+35.2632,2116,21,0,2,call
+36.1447,2169,21,8,2,copy
+37.0263,2222,22,0,2,"call, higher"
+37.9079,2274,22,8,2,"copy, higher"
+38.7895,2327,23,0,2,"call, highest"
+39.6711,2380,23,8,2,the copy begins
+40.1118,2407,23,12,3,"SILENCE, one beat"
+40.3322,2420,23,14,3,clack: it has turned round
+40.5526,2433,24,0,3,"DROP 2, THE RINGS: everybody, horns"
+44.0789,2645,26,0,3,"THE SHELL: low call, bell, tapping"
+46.7237,2803,27,8,2,the tapping runs
+47.6053,2856,28,0,3,the shell cracks; the shadow falls
+48.9276,2936,28,12,2,drums and violins run
+49.3684,2962,29,0,3,THE NEST: the call in F major
+53.5559,3213,31,6,2,the highest tender note
+55.7599,3346,32,10,3,major turns into minor
+56.4211,3385,33,0,3,THE CENTURIES: blow 1
+56.8618,3412,33,4,3,blow 2
+57.3026,3438,33,8,3,blow 3
+57.7434,3465,33,12,3,blow 4
+58.1842,3491,34,0,3,blow 5
+58.625,3518,34,4,3,blow 6
+59.0658,3544,34,8,3,"the band stops, the beak alone, faster and faster"
+59.9474,3597,35,0,3,"DROP 3, THE PHOTOGRAPH"
+62.5921,3756,36,8,3,only the heartbeat of the drum: the man's voice answers the call
+63.1497,3789,36,13,3,his voice breaks upward into the bird's
+63.4737,3808,37,0,3,EVERYBODY: both call together
+66.5592,3994,38,12,3,last chord
+66.7382,4004,38,13.6,2,the beak rattles; bar 1 follows on the beat

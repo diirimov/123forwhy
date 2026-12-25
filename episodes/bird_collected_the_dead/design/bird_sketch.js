@@ -118,7 +118,7 @@ function bdDoc(ctx, X, Y, s) {
 }
 
 // ---------------------------------------------------------------- light painted over a finished layer
-function bdLit(ctx, w, h, draw, L) {
+var bdLit = function (ctx, w, h, draw, L) {
     const c = mkCanvas(w, h), x = c.getContext('2d'); draw(x); const m = mkCanvas(w, h), y = m.getContext('2d'); y.drawImage(c, 0, 0); y.globalCompositeOperation = 'source-atop'; y.globalCompositeOperation = 'multiply'; y.fillStyle = L.mul; y.fillRect(0, 0, w, h); y.globalCompositeOperation = 'destination-in'; y.drawImage(c, 0, 0);
     y.globalCompositeOperation = 'source-atop'; for (const g of L.soft || []) { y.globalCompositeOperation = 'source-atop'; const k = mkCanvas(w, h), z = k.getContext('2d'); z.drawImage(c, 0, 0); z.globalCompositeOperation = 'multiply'; z.fillStyle = g[3]; z.fillRect(0, 0, w, h); z.globalCompositeOperation = 'destination-in'; z.drawImage(c, 0, 0); z.fillStyle = bdRg(z, g[0], g[1], 0, g[0], g[1], g[2], [[0, `rgba(0,0,0,${g[4]})`], [0.5, `rgba(0,0,0,${g[4] * 0.55})`], [1, 'rgba(0,0,0,0)']]); z.fillRect(0, 0, w, h); y.globalCompositeOperation = 'source-atop'; y.drawImage(k, 0, 0); }
     // rim: the edge that faces the moon
