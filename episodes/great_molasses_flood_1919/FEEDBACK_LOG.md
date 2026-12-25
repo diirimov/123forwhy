@@ -9,3 +9,4 @@
   5. Eyes, breathing, anticipation, hesitation, delayed reactions; the flood's shadow progressively over street, architecture and people; the environment reacts.
   6. Keep: character designs, red-hat girl, red hat reveal ("particularly successful. Do not remove or weaken it") and 21 hats, hats -> rivet transition, children tasting molasses, Frank's reaction, historical environment, shot progression, narration, music, timing, editing, artistic identity.
   7. QC: review in motion at normal speed, contacts frame by frame; floating objects, gloss, repeated deformations, sliding feet, disconnected hands, mechanical movement.
+- 2026-12-25: preview V2 delivered (`MOLASSES_FLOOD_OPENING_PREVIEW_15S_V2_1080P60.mp4`). Waiting for the user's verdict; no full production before it.
