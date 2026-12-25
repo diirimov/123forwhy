@@ -1,17 +1,18 @@
 <!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>
-document.write(ENGINE.concat(['op_set','op_shots','rf_text']).map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+document.write(ENGINE.concat(['jr_street','dk_set','op_set','op_shots','rf_text']).map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
 // the cover: 1080 x 1920; title, face, match and glow inside Y 240-1680, corners at the left of that window free for TikTok's badge and view count
 window.ready=(async()=>{await jfFonts();initPost();vapInit();opInit();textInit();})();
 window.COVER={title:[60,300,1020,960],eyes:[330,1150,860,1230],jaw:[380,1300,860,1480]};
 window.renderFrame=()=>{const ctx=document.getElementById('c').getContext('2d'),t=0.31;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';_litN=0;
  const hx=214,hy=1296,hs=1.66;
  ctx.drawImage(OPC.back,0,0,W,H);ctx.globalCompositeOperation='multiply';ctx.fillStyle=rg(ctx,hx+30,hy-60,60,1250,[[0,'rgba(255,206,146,1)'],[0.26,'rgba(196,118,70,1)'],[0.55,'rgba(74,44,62,1)'],[1,'rgba(20,16,40,1)']]);ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
- const F={id:'nell',x:0,z:0,yaw:0.05,Lt:LT.match,sway:[0,0],pose:PZ({lean:[0.05,0.02],hyaw:0.04,hpit:0.02,hrol:-0.02,br:.4,shr:[1,2]}),face:Object.assign({},mixP(PF.worried,PF.alert,0.5),{lookX:-0.04,lookY:0.02,swell:0.95,pale:0.55,scarf:0.02,mess:0.7,wet:0.9,open:0.10,lidU:1.14,pupil:0.62})},cam=headCam(F,hs,590,1186);
- litLayer(ctx,c=>{F._I=rfFig(c,cam,F,t);},LIGHT.match(t,{x:hx+40,y:hy-60,r:760,k:1.75,x2:hx+330,y2:hy+240,r2:520,k2:1.2,mul:'#141226'}));
- glow(ctx,hx+30,hy-90,760,'#ff9a40',0.26);
- opGlow(ctx,F,hs,t,1.0);
+ const F={id:'nell',x:0,z:0,yaw:0.05,Lt:LT.match,sway:[0,0],pose:PZ({lean:[0.05,0.02],hyaw:0.04,hpit:0.02,hrol:-0.02,br:.4,shr:[1,2]}),face:Object.assign({},mixP(PF.worried,PF.alert,0.5),{lookX:-0.04,lookY:0.02,swell:0.95,pale:0.55,scarf:0.02,mess:0.7,wet:0.9,open:0.30,lidU:1.24,pupil:0.62})},cam=headCam(F,hs,590,1186),[gf,hh]=dkEye(F.face);F.face=gf;
+ litLayer(ctx,c=>{F._I=rfFig(c,cam,F,t);},LIGHT.match(t,{x:hx+40,y:hy-60,r:820,k:2.35,x2:hx+330,y2:hy+240,r2:560,k2:1.5,mul:'#10143a'}));
+ glow(ctx,hx+30,hy-90,620,'#ff9a40',0.16);
+ dkGot(hh,F._I);dkLightHead(ctx,hh,1,t,{air:1.0});
  {const P=JF.nell,h=F._I.head;for(const d of [-1,1]){const C=gzCam(Object.assign({},GZE0,{yaw:0.09})),q=gzP(C,d*P.ex-1,2);ttFlame(ctx,h[0]+q[0]*hs-9*hs,h[1]+q[1]*hs+4*hs,13*hs,t,.9,d+4);}}
- {const ang=0.98,sz=330,o={ang:-1.15,side:1,roll:0.55,pitch:0.10,pose:'pinch',skin:SKD.nell,lx:-0.3,ink:INK},tip=[hx+Math.cos(ang)*196,hy+Math.sin(ang)*196];litLayer(ctx,c=>{const T=opHandT(sz,o),q=T(opTipOf('pinch',0)),w=[tip[0]-q[0]+8,tip[1]-q[1]+6];gsHand3(c,w[0],w[1],sz,Object.assign({},o,{only:f=>f!==0&&f!==4}));opMatch(c,hx,hy,ang,0.42,{burn:0.4,len:500});gsHand3(c,w[0],w[1],sz,Object.assign({},o,{only:f=>f===0||f===4}));},LIGHT.match(t,{x:hx+40,y:hy+60,r:560,k:1.35}));ttFlame(ctx,hx,hy+8,300,t,1,1);}
+ {const ang=0.98,sz=330,o={ang:-1.15,side:1,roll:0.55,pitch:0.10,pose:'pinch',skin:SKD.nell,lx:-0.3,ink:INK},tip=[hx+Math.cos(ang)*196,hy+Math.sin(ang)*196];litLayer(ctx,c=>{const T=opHandT(sz,o),q=T(opTipOf('pinch',0)),w=[tip[0]-q[0]+8,tip[1]-q[1]+6];gsHand3(c,w[0],w[1],sz,Object.assign({},o,{only:f=>f!==0&&f!==4}));opMatch(c,hx,hy,ang,0.42,{burn:0.4,len:500});gsHand3(c,w[0],w[1],sz,Object.assign({},o,{only:f=>f===0||f===4}));opSleeve(c,[w[0]-70,w[1]+940],[w[0]-2,w[1]+22],5.8*sz/18.5,3.7*sz/18.5,[-0.3,-0.9],3,{iw:5});},LIGHT.match(t,{x:hx+40,y:hy+60,r:640,k:1.45}));ttFlame(ctx,hx,hy+8,300,t,1,1);}
+ {const Q=pooled('cvQ',W,H),q=Q.getContext('2d');q.filter='contrast(1.24) saturate(1.16) brightness(1.10)';q.drawImage(ctx.canvas,0,0);q.filter='none';ctx.drawImage(Q,0,0);}
  {const g=ctx.createLinearGradient(0,150,0,1080);for(let i=0;i<=10;i++)g.addColorStop(i/10,`rgba(10,6,18,${0.62*Math.sin(Math.PI*i/10)**0.9})`);ctx.fillStyle=g;ctx.fillRect(0,150,W,930);}
  {const g=lg(ctx,0,1500,0,1920,[[0,'rgba(8,5,16,0)'],[1,'rgba(8,5,16,0.75)']]);ctx.fillStyle=g;ctx.fillRect(0,1500,W,420);}
  rfTitle(ctx,1.3,0,372,{still:1,noSub:1}); finish(ctx,t,{grade:'match',vig:0.55,grain:0.05});
