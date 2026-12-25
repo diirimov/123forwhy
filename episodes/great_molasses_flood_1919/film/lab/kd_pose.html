@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['kd_set','kd_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();kdInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.fillStyle='#7c5444';x.fillRect(0,0,W,H);x.fillStyle='#c6cfd0';x.fillRect(860,0,220,H);
+ const cam={x:0,y:112,z:150,f:1875,hy:690},pr=camPr(cam),P=[-5,88,12];
+ const F=kdF('nina',21,0,0,-0.70,null,Object.assign({},PF.happy,{lookY:0.6,lookX:-0.4}));
+ const p=PZ({pel:[0,92,0],lean:[0.02,0.03],bend:0.10,cyaw:-0.05,hyaw:0,hpit:0.22,hrol:0.05,shr:[3,2],fr:[-12,0,4],fl:[11,0,-6]});F.pose=p;
+ reachTo(F,p,0,[P[0]-9,P[1]+1,P[2]-4]);Object.assign(p.arms[0],{el:[-0.8,-0.7,0.1],pose:'kdRim',ang:-0.4,roll:0.4,top:1});
+ reachTo(F,p,1,[P[0]+13,P[1]-17,P[2]+4]);Object.assign(p.arms[1],{el:[0.6,-0.9,-0.3],pose:'kdUnder',ang:Math.PI-0.2,roll:Math.PI*0.8,top:1});
+ F.preTop=(c,I)=>{const q=pr(...P),s=q[2];c.fillStyle='#9aa2a4';c.beginPath();c.moveTo(q[0]-11.5*s,q[1]);c.lineTo(q[0]-9*s,q[1]+21*s);c.lineTo(q[0]+9*s,q[1]+21*s);c.lineTo(q[0]+11.5*s,q[1]);c.fill();ink(c,3);ellipse(c,q[0],q[1],11.5*s,3.4*s);c.fillStyle='#221';c.fill();ink(c,3);};
+ const T=kdF('tonio',-31,6,4,0.62,null,Object.assign({},PF.happy,{lookX:0.6,lookY:0.1}));
+ const q=PZ({pel:[2,90,0],lean:[0.24,0.06],bend:0.22,cyaw:0.05,hyaw:0.05,hpit:-0.10,hrol:0.08,shr:[2,0],fr:[-10,0,2],fl:[12,0,8]});T.pose=q;
+ const tip=Math.floor(t)===0?[P[0]-1,104,8]:[-20,105,14];reachTo(T,q,0,[tip[0]-9,tip[1]-3,tip[2]+3]);Object.assign(q.arms[0],{el:[-0.7,-0.8,0.4],pose:'kdPoint',ang:-0.3,roll:0.5,top:1});
+ reachTo(T,q,1,[-14,82,14]);Object.assign(q.arms[1],{el:[0.7,-0.9,-0.1],pose:'grip',ang:0.1,roll:-1.2});
+ moFig(x,cam,F,t);moFig(x,cam,T,t);
+};</script></body></html>

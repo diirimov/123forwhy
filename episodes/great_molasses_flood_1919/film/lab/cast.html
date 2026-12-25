@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+// t<1: heads; 1..2 bodies front; 2..3 three quarter, 3..4 back
+const HD=['frank','nina','tonio','rosa','clem','stev','crNews'];
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.fillStyle=lg(x,0,0,0,H,[[0,'#aab6ba'],[1,'#6c757c']]);x.fillRect(0,0,W,H);const k=Math.floor(t);
+ if(k===0){HD.forEach((id,i)=>{moHead(x,id,190+(i%3)*350,300+Math.floor(i/3)*600,0.62,Object.assign({},PF[['calm','alert','puzzled','watchful','worried','fear','shock'][i%7]],{yaw:(i%3-1)*0.35}),LT.day,t);});return;}
+ const cam={x:0,y:100,z:900,f:1500,hy:1050},yaw=[0,0.55,2.7,-0.9][k-1]||0;HD.forEach((id,i)=>{const X=-240+80*i;moFig(x,cam,{id,x:X,z:(i%2)*-90,yaw:yaw*(i%2?1:-1),pose:PZ({pel:[0,93,0],lean:[0.02,0],R:{h:[-24,86,8],pose:'relax'},L:{h:[24,86,8],pose:'relax'},fr:[-10,0,4],fl:[11,0,-3]}),face:Object.assign({},PF.calm),Lt:LT.day},t);});
+};</script></body></html>
