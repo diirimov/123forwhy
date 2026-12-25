@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['di_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';_litN=0;c.fillStyle='#39424c';c.fillRect(0,0,W,H);window.T_SET(c,t);};
+window.T_SET=(c,t)=>{const w=t%2<1?'gas':'cold',S=DILIT[w],k='abcd'[Math.floor(t*10)%10]||'a';diPut(c,diGet('back'+w,()=>diBackArt(w)),400,DIC);diPut(c,diGet('slab'+w,()=>diSlabArt(w)),190,DIC);diFire(c,DIC,t,w==='gas'?1:0);diPut(c,diGet('pan'+k+w,()=>diPanArt(k,w)),190,DIC);diPaste(c,DIC,t,k,S,{dent:.2,still:w==='cold'});
+ const L=diLum([-14,100,0],[-.3,.8,.5],S);if(w==='gas'){for(let i=0;i<3;i++)diFrame(c,DIC,diM({c:[-86,91+i*14,-1],ry:.02*i}),{L,seed:i});diFrame(c,DIC,diM({c:[-14,t%1<.5?90:112,0],rx:t%1<.5?0:.12,rz:0.02}),{L,wet:1,paste:DIS.py});}
+ if(t>=2)finish(c,t,{grade:'fume',vig:.5});};
+</script></body></html>

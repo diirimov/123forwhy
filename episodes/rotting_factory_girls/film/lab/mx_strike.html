@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['mx_set']</script><script src="lab/_page.js"></script><script>
+// t = light left (0..1); 2+k = firelight; the finish is the one of shot 38
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';_litN=0;c.fillStyle='#000';c.fillRect(0,0,W,H);if(t<2)mxStrike(c,t,66.18);else mxStrike(c,0,t,{fire:t-2});finish(c,66.18,{grade:'match',vig:.5});};</script></body></html>

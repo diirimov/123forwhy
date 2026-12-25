@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ha_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;_litN=0;c.fillStyle='#39424c';c.fillRect(0,0,W,H);const I=t<1?[...Array(28)].map((_,i)=>haGirl(i)):['haBoyA','haBoyB','crabbe','crabbe','crabbe','haBoyA'];
+ I.forEach((id,i)=>{const cam={x:0,y:0,z:600,f:600*(t<1?2.3:4),hy:0},n=t<1?7:3,F={id,x:0,z:0,yaw:t<1?0.25:[.4,-.6,1.2,2.6,3.6,3.1][i],pose:PZ({}),face:PF.calm,Lt:LT.works};c.save();c.translate((i%n+.5)*W/n-W/2,(Math.floor(i/n)+1)*(t<1?470:900)-20);rfFig(c,cam,F,.3);c.restore();c.fillStyle='#fff';c.font='22px sans-serif';c.fillText(id,(i%n)*W/n+10,Math.floor(i/n)*(t<1?470:900)+30);});};
+</script></body></html>

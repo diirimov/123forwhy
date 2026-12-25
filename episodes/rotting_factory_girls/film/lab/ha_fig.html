@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ha_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+const CAMS=[{x:110,y:128,z:200,yw:-0.05,f:1700,hy:760},{x:300,y:116,z:52,yw:-1.05,f:1000,hy:720}];
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;_litN=0;const n=Math.floor(t/10),ph=(t%10)*2;const cam=CAMS[n%2];const Vw=haHall(c,cam,7+ph*JB/2,{m:0,to:0});
+ const ids=['haG1','polly','nell','haG3','haG5','bess','haG8','haG2'];for(let k=7;k>=0;k--){haPlace(c,Vw,HAR.sx(k),0,k);const F=haWork({id:ids[k],x:HAR.sx(k),z:HAR.seat},ph+0,{});F.face=jrAlive(Object.assign({},PF.calm,{lookY:.5}),t,k);haPut1(c,Vw,F,t,0,{});}
+ finish(c,t,{grade:'works',vig:.5});};
+</script></body></html>

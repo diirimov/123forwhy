@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['dk_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';_litN=0;c.fillStyle=lg(c,0,0,0,H,[[0,'#101a3a'],[1,'#0a1026']]);c.fillRect(0,0,W,H);
+ const H1={x:540,y:800,s:1.9},f0=Object.assign({},PF.calm,{swell:.8,pale:.6,open:t<1?.12:t<2?.0:.42,yaw:-.28,roll:.1,blink:t<2?1:0,mess:.7});const [f,h]=dkEye(f0);
+ const F={id:'nell',x:0,z:0,yaw:0,out:'dkShift',noKerchief:1,apron:null,skirt:null,noLegs:1,pose:PZ({hyaw:-.28}),face:f,Lt:LT.dark};
+ const cam=headCam(F,1.8,560,840);
+ litLayer(c,g=>dkGot(h,rfFig(g,cam,F,t)),LIGHT.dark(t,{mul:'#33427a',c:'#a8bcf0',k:1.5,x:860,y:420,r:900,x2:380,y2:1000,k2:3,r2:420,c2:'#a8e8a8'}));
+ dkLightHead(c,h,t%1>.9?0:1,t);
+ const p=dkOn(h,20,150);dkBreath(c,p[0],p[1],120,.35+.3*(t%1),.9,-.5,t%1>.5?0:.3,3);
+ if(t>3){const o={ang:-1.5,pitch:.1,roll:.2,side:-1,pose:'feel',skin:SKD.nell,lx:.4};litLayer(c,g=>gsHand3(g,560,1500,330,o),LIGHT.dark(t,{mul:'#33427a',c:'#a8bcf0',k:1.5,x:860,y:420,r:900,x2:380,y2:1000,k2:3,r2:420,c2:'#a8e8a8'}));dkLightHand(c,dkTips(560,1500,330,o),1,t);}
+ finish(c,t,{grade:'dark',vig:.5});
+};</script></body></html>
