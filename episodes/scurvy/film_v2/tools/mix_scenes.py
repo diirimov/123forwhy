@@ -1,6 +1,6 @@
+def crust(d=.22, m=26, seed=0): q = np.random.default_rng(seed); return add(d + .06, *[(d * x ** 1.2, (.25 + .75 * q.random()) * (1 - .5 * x), tick(.45 + .9 * q.random())) for x in q.random(m)])   # hard bread between teeth: many tiny cracks
 # 27.35-32.65 the symptoms (sy), 32.65-38.82 the village (vl); the other scenes are added below as their painters report exact times
 put(27.38, cloth(.24, 300, 1800), -18, -.2, "the candle comes up"); put(27.40, fire(1.7, 5, 61), -23, 0, "the candle"); put(28.57, add(.14, (0, 1, cloth(.11, 900, 3600)), (0, .4, pat())), -14, .1, "linen on the gum")
-def crust(d=.22, m=26, seed=0): q = np.random.default_rng(seed); return add(d + .06, *[(d * x ** 1.2, (.25 + .75 * q.random()) * (1 - .5 * x), tick(.45 + .9 * q.random())) for x in q.random(m)])   # hard bread between teeth: many tiny cracks
 put(29.12, add(.34, (0, 1, crust(.26, 30, 5)), (0, .35, cloth(.24, 300, 1500))), -11, 0, "he bites and pulls"); put(29.34, add(.30, (0, 1, crust(.20, 26, 6)), (0, .4, cloth(.20, 300, 1500))), -10, 0, "and again")
 put(29.556, add(.2, (0, 1, tick(.55)), (.002, .7, wood(1.6))), -7, .05, "something gives"); put(30.221, pat(), -13, 0, "the bread comes to rest"); put(30.235, tick(1.2), -15, .1, "it stands in the bread")
 put(30.95, cloth(.42, 400, 3000), -13, 0, "the shirt goes up"); put(32.24, cloth(.40, 220, 1700), -12, 0, "the blanket"); put(30.9, fire(1.75, 11, 62), -21, .5, "the hearth")
@@ -42,7 +42,7 @@ for i, q in enumerate((56.250, 56.471, 56.691, 57.022, 57.243, 57.574, 57.794, 5
 put(58.10, whoosh(.5), -14, -.2, "the letter leaves its place") if 'whoosh' in globals() else put(58.24, cloth(.42, 500, 3600), -15, -.1, "the letter leaves its place")
 put(58.677, add(.4, (0, 1, knock(.7)), (0, .7, boom(50, .35, .25)), (0, .4, glassy(2300))), -8, .1, "the V lands")
 # 15.88-21.18 the long winter (wn)
-put(15.66, pat(), -17, -.2, "bread taken from him"); put(15.90, fire(.42, 11, 64), -20, -.4, "the hearth, for the last time"); put(16.33, wind(1.3, 84, .2, .5), -17, 0, "the draught"); put(16.32, cloth(.22, 300, 1500), -17, .2, "the candle goes out")
+put(15.66, add(.22, (0, 1, crust(.16, 18, 9)), (0, .4, cloth(.12, 300, 1500))), -13, .1, "black bread instead"); put(15.90, fire(.42, 11, 64), -20, -.4, "the hearth, for the last time"); put(16.33, wind(1.3, 84, .2, .5), -17, 0, "the draught"); put(16.32, cloth(.22, 300, 1500), -17, .2, "the candle goes out")
 for q in (16.765, 16.875, 16.985, 17.096, 17.206, 17.316, 17.426, 17.537): put(q, add(.14, (0, 1, tick(.8)), (.045, .8, tick(.86))), -11, -.6, "days cut into the post")
 put(17.62, wind(1.95, 85, .55, .5), -13, 0, "the storm"); put(17.70, cloth(.36, 200, 1400), -17, .1, "he strains"); put(18.40, add(.5, (0, 1, wood(.62)), (0, .8, thump(.9)), (0, .4, knock(.5))), -6, .15, "the axe stands in the block"); put(18.50, wind(.9, 86, .1, .3), -11, .2, "the gust")
 put(19.44, wind(1.6, 87, .2, .5), -22, .3, "the storm outside"); put(19.86, timber(.3, 88), -13, 0, "the bed frame"); put(20.33, add(.5, (0, 1, thump(1.0)), (0, .6, cloth(.26, 300, 2000)), (.02, .4, timber(.3, 89))), -9, 0, "he falls back on the bed"); put(20.62, whoosh(.55, 120, 1100, .85), -13, 0, "into the skin")
