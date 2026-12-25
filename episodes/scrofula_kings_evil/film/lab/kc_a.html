@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="scripts.js"></script><script>document.write(ENGINE.concat(window.MORE||[]).map(f=>`<script src="${f==="kg_cast"&&!/live=1/.test(location.search)?"file:///tmp/claude-0/s/441349672103/scratchpad/st/kc/new":"src/"+f}.js"><\/script>`).join(""))</script><script>
 // Thomas close up. t = index into a list of cases; query ?case=name
 const Q=new URLSearchParams(location.search),CASE=Q.get('c')||'yaw',ID=Q.get('id')||'tomS',LG=Q.get('l')||'day';
 const bg=(x,c)=>{x.setTransform(1,0,0,1,0,0);x.fillStyle=c||'#5a5048';x.fillRect(0,0,1080,1920);};
