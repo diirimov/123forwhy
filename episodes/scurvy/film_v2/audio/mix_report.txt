@@ -1,29 +1,36 @@
-2880000 samples = 60.000 s, -13.29 LUFS, true peak -1.90 dBTP, song gain -1.50 dB, deepest safety limiting -0.76 dB on 0.06 % of the time
-from 5.64 s to the end the song under the effects is the approved WAV at that one gain: largest deviation 3.3e-16
-narration 0.04-5.38 s, speech band of the song 6.5 dB back (after the drop 11.5), everything else 3.0 (2.0); voice against song in the speech band 300-4000 Hz while he speaks: median +10.1 dB, weakest tenth +3.8 dB; after the drop median +8.5 dB, weakest tenth +1.0 dB
+2880000 samples = 60.000 s, -13.29 LUFS, true peak -1.90 dBTP, song gain -1.50 dB, deepest safety limiting -0.93 dB on 0.12 % of the time
+from 5.64 s to the end the song under the effects is the approved WAV at that one gain: largest deviation 2.2e-15
+narration 0.04-5.38 s, speech band of the song 6.5 dB back (after the drop 11.5), everything else 3.0 (2.0); voice against song in the speech band 300-4000 Hz while he speaks: median +10.2 dB, weakest tenth +3.7 dB; after the drop median +8.9 dB, weakest tenth +1.1 dB
 effects -16.0 dB under the song; the last half second is -0.00 dB against the song alone (no fade, no closing sound)
   0.000  -22 dB  the candle
-  0.100  -17 dB  his tongue at the tooth
-  0.240  -17 dB  his tongue at the tooth
-  0.300  -17 dB  his tongue at the tooth
-  0.400  -17 dB  the hand comes up
-  0.882  -14 dB  it moves
-  0.993  -13 dB  it moves
-  1.103  -12 dB  it moves
-  1.213  -11 dB  it moves
-  1.323  -8 dB  it is out
-  1.765  -7 dB  it lands in the palm
-  1.915  -12 dB  bounces
-  2.005  -15 dB  and again
-  2.660  -11 dB  the sleeve
-  3.100  -20 dB  a finger along the seam
-  3.980  -13 dB  it leaps away
-  4.412  -11 dB  a stitch gives
-  4.632  -11 dB  a stitch gives
-  4.743  -11 dB  a stitch gives
-  4.853  -11 dB  a stitch gives
-  5.074  -11 dB  a stitch gives
-  5.184  -11 dB  a stitch gives
+  0.160  -25 dB  uneven breath
+  0.270  -19 dB  his tongue at the tooth
+  0.420  -25 dB  uneven breath
+  0.620  -20 dB  again
+  1.050  -19 dB  the hand comes up
+  1.300  -25 dB  uneven breath
+  1.324  -17 dB  fingers on the lip
+  1.765  -15 dB  it gives under the finger
+  1.985  -14 dB  it leans by itself
+  2.096  -14 dB  it leans by itself
+  2.206  -16 dB  it leans by itself
+  2.316  -16 dB  it leans by itself
+  2.426  -15 dB  it leans by itself
+  2.537  -14 dB  it leans by itself
+  2.647  -8 dB  it lets go
+  3.088  -7 dB  it lands in his palm
+  3.170  -14 dB  bounces
+  3.220  -17 dB  lies still
+  3.420  -21 dB  he breathes in
+  4.020  -19 dB  his pulse
+  4.150  -19 dB  his pulse
+  4.360  -19 dB  his pulse
+  4.412  -13 dB  the fist closes
+  4.500  -20 dB  the skin tightens
+  4.853  -11 dB  the scar gives
+  5.074  -11 dB  the scar gives
+  5.184  -11 dB  the scar gives
+  5.294  -11 dB  the scar gives
   5.600  -13 dB  the shutters rattle
   5.730  -8 dB  the gust
   5.731  -6 dB  they burst open

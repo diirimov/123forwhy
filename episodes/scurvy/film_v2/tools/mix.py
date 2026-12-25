@@ -49,15 +49,18 @@ def scrape(d=.3, seed=0): n = int(d * SR); q = np.random.default_rng(seed); u = 
 def peas(m=9, d=.4, seed=0): q = np.random.default_rng(seed); return add(d + .2, *[(d * x ** 1.3, .3 + .7 * q.random(), wood(2.0 + 1.4 * q.random())) for x in q.random(m)])
 def flutter(d=.6, rate=11, seed=0): n = int(d * SR); u = np.arange(n) / SR; q = np.random.default_rng(seed); return bp(q.standard_normal(n), 260, 1500) * np.maximum(0, np.sin(2 * np.pi * rate * u)) ** 3 * np.sin(np.pi * u / d)
 # 1-3 the tooth
-put(0, fire(5.7, 5, 11), -22, -.5, "the candle")
-for q, s in ((.10, 1.5), (.24, 1.7), (.30, 1.6)): put(q, tick(s) + 0, -17, 0, "his tongue at the tooth")
-put(.40, cloth(.28), -17, .3, "the hand comes up")
-for i, q in enumerate((.882, .993, 1.103, 1.213)): put(q, add(.12, (0, 1, tick(1.0 - .07 * i)), (0, .5, pat())), -14 + i, .1, "it moves")
-put(1.3235, add(.16, (0, 1, wood(1.7)), (.004, .6, tick(.8))), -8, .1, "it is out")
-put(1.7647, add(.16, (0, 1, pat()), (0, .7, tick(.75))), -7, 0, "it lands in the palm"); put(1.915, add(.1, (0, .6, pat()), (0, .6, tick(.9))), -12, 0, "bounces"); put(2.005, tick(1.), -15, 0, "and again")
-# 4-5 the scar
-put(2.66, cloth(.36, 400, 3000), -11, .1, "the sleeve"); put(3.10, cloth(.85, 900, 3600), -20, .1, "a finger along the seam"); put(3.98, cloth(.18, 500, 3800), -13, .3, "it leaps away")
-for i, q in enumerate((4.412, 4.632, 4.743, 4.853, 5.074, 5.184)): put(q, add(.14, (0, 1, cloth(.07, 900, 4200)), (0, .5, tick(.6))), -11, .05, "a stitch gives")
+put(0, fire(5.5, 5, 11), -22, -.5, "the candle")
+def gasp(d=.2, lo=700, hi=3200, pk=.7): n = int(d * SR); u = np.arange(n) / n; return bp(nz(n), lo, hi) * np.where(u < pk, (u / pk) ** 1.6, ((1 - u) / (1 - pk)) ** 1.2)          # breath: only air, no voice
+for q, d in ((.16, .16), (.42, .13), (1.30, .10)): put(q, gasp(d), -25, 0, "uneven breath")
+put(.27, tick(1.4), -19, .1, "his tongue at the tooth"); put(.62, tick(1.6), -20, .1, "again"); put(1.05, cloth(.26), -19, .3, "the hand comes up"); put(1.324, pat(), -17, .1, "fingers on the lip")
+put(1.765, add(.12, (0, 1, pat()), (0, .5, tick(1.1))), -15, .1, "it gives under the finger")
+for q, l in ((1.985, -14), (2.096, -14), (2.206, -16), (2.316, -16), (2.426, -15), (2.537, -14)): put(q, add(.10, (0, 1, tick(1.25 - .25 * (q - 1.98))), (0, .3, wood(2.4))), l, .1, "it leans by itself")
+put(2.647, add(.18, (0, 1, wood(1.7)), (.004, .7, tick(.8))), -8, .1, "it lets go")
+put(3.088, add(.16, (0, 1, pat()), (0, .7, tick(.75))), -7, 0, "it lands in his palm"); put(3.17, tick(.9), -14, 0, "bounces"); put(3.22, tick(1.05), -17, 0, "lies still"); put(3.42, gasp(.20), -21, 0, "he breathes in")
+# 4 the scar
+for q in (4.02, 4.15, 4.36): put(q, boom(46, .22, .1), -19, 0, "his pulse")
+put(4.412, add(.3, (0, 1, cloth(.16, 300, 1800)), (0, .5, pat())), -13, .1, "the fist closes"); put(4.50, cloth(.35, 200, 900), -20, 0, "the skin tightens")
+for i, q in enumerate((4.853, 5.074, 5.184, 5.294)): put(q, add(.16, (0, 1, cloth(.08, 900, 4200)), (0, .6, tick(.62 + .05 * i))), -11, .05, "the scar gives")
 # 6 the shutters
 put(5.60, add(.16, (0, 1, wood(.8)), (.05, .8, wood(.9)), (.10, .9, wood(.8))), -13, .5, "the shutters rattle"); put(5.735 - .004, slam(), -6, .5, "they burst open", .28); put(5.73, wind(1.75, 5, .04, .8), -8, .2, "the gust"); put(6.00, whoosh(.16, 300, 1900, .25), -13, -.5, "the candle is out"); put(5.98, whoosh(.55, 200, 2400, .5), -9, 0, "out of the window")
 # 7 the town and its name
