@@ -1,7 +1,7 @@
 2880000 samples = 60.000 s, -13.29 LUFS, true peak -1.90 dBTP, song gain -1.50 dB, deepest safety limiting -0.93 dB on 0.12 % of the time
 from 5.64 s to the end the song under the effects is the approved WAV at that one gain: largest deviation 2.2e-15
 narration 0.04-5.38 s, speech band of the song 6.5 dB back (after the drop 11.5), everything else 3.0 (2.0); voice against song in the speech band 300-4000 Hz while he speaks: median +10.2 dB, weakest tenth +3.7 dB; after the drop median +8.9 dB, weakest tenth +1.1 dB
-effects -16.0 dB under the song; the last half second is -0.00 dB against the song alone (no fade, no closing sound)
+effects -15.9 dB under the song; the last half second is -0.00 dB against the song alone (no fade, no closing sound)
   0.000  -22 dB  the candle
   0.160  -25 dB  uneven breath
   0.270  -19 dB  his tongue at the tooth
@@ -162,16 +162,27 @@ effects -16.0 dB under the song; the last half second is -0.00 dB against the so
  34.850  -18 dB  the other hand
  35.270  -15 dB  inside the joint
  35.735  -16 dB  again
- 36.420  -17 dB  the staff
- 36.510  -21 dB  people stop
- 36.618  -13 dB  a heavy step
- 36.790  -15 dB  her hand on his shoulder
- 37.020  -15 dB  the street swims
- 37.390  -14 dB  his hand slips off the ice
- 38.075  -10 dB  his knees
- 38.200  -13 dB  his hand
- 38.345  -11 dB  in the snow
- 38.382  -10 dB  the staff falls
+ 36.420  -16 dB  the staff is set down
+ 36.510  -22 dB  people stop
+ 36.618  -11 dB  a heavy step
+ 36.740  -14 dB  the staff skates away on the ice
+ 37.060  -9 dB  it hits the ground
+ 37.210  -14 dB  bounces
+ 37.280  -12 dB  his hand on the rim, snow breaks off
+ 37.290  -18 dB  again
+ 37.520  -12 dB  a knee
+ 37.660  -14 dB  the other
+ 37.800  -17 dB  she sets off
+ 37.985  -14 dB  his fingers slip
+ 38.100  -19 dB  running steps
+ 38.130  -16 dB  a palm
+ 38.150  -10 dB  hip
+ 38.240  -11 dB  shoulder
+ 38.270  -17 dB  running steps
+ 38.300  -16 dB  head
+ 38.440  -15 dB  running steps
+ 38.580  -14 dB  running steps
+ 38.700  -17 dB  her hand on his shoulder
  38.830  -24 dB  candles
  38.830  -13 dB  a wick catches
  39.260  -13 dB  a wick catches
