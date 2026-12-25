@@ -1,0 +1,191 @@
+
+=== THE_FIRST_FAVELA_A  116.0 BPM  D major (sharp)  swing 0.545
+
+bar -2  -1.55 s  chords: A7@0   a nylon guitar starts the tune on an upbeat
+   bass      .   .   .   .   | .   .   .   .   | .   .   .   .   | A2  -   -   -  
+   lead      .   .   .   .   | .   .   .   .   | .   .   .   .   | C#5 -   E5  -  
+bar -1  0.52 s  chords: G@0   
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+   bass      G2  -   -   -   | -   -   D3  -   | -   -   G2  -   | -   -   -   -  
+   lead      F#5 -   -   E5  | -   -   D5  -   | -   -   B4  -   | -   D5  -   -  
+bar 0  2.59 s  chords: Gm@0 C9@8   the same five notes, darker; violins run up, the accordion takes the upbeat
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | .   .   .   .  
+   bass      G2  -   -   -   | -   -   D3  -   | C3  -   -   -   | .   .   .   .  
+   lead      F5  -   -   E5  | -   -   D5  -   | -   -   A#4 -   | C#5 -   E5  -  
+   run       .   .   .   .   | .   .   .   .   | .   .   .   .   | B4  D5  F#5 A5 
+bar 1  4.66 s  chords: G@0   DROP: everybody
+   bass      G1  .   G1  D2  | -   .   B1  G1  | -   .   G1  D2  | -   .   G2  -  
+   lead      F#5 -   -   E5  | -   -   D5  -   | -   -   B4  -   | -   D5  -   -  
+bar 2  6.72 s  chords: Gm@0 C9@8   the light goes out of two notes
+   bass      G1  .   G1  D2  | -   .   A#1 B1  | C2  -   C2  E2  | -   .   G1  -  
+   lead      F5  -   -   E5  | -   -   D5  -   | -   -   A#4 -   | -   D5  -   -  
+bar 3  8.79 s  chords: F#m@0 B7@8   it climbs
+   bass      F#1 .   F#1 C#2 | -   .   A1  A#1 | B1  -   B1  F#1 | -   .   D#2 -  
+   lead      E5  -   -   C#5 | -   -   B4  -   | -   -   D#5 -   | -   F#5 -   -  
+   song      A4  -   -   -   | -   -   -   -   | B4  -   -   -   | -   -   -   .  
+bar 4  10.86 s  chords: Em@0 A7@8   the held note
+   bass      E2  .   E2  B1  | -   .   G1  G#1 | A1  -   A1  E2  | -   .   A1  -  
+   lead      G5  -   -   F#5 | -   -   E5  -   | -   -   -   .   | C#5 -   E5  -  
+   song      B4  -   -   -   | -   -   -   -   | C#5 -   -   -   | -   -   -   .  
+   run       .   .   .   .   | .   .   .   .   | .   .   .   .   | B4  D5  F#5 A5 
+bar 5  12.93 s  chords: G@0   second round: a third below, violins, agogo
+   bass      G1  .   G1  D2  | -   .   B1  G1  | -   .   G1  D2  | -   .   G2  -  
+   lead      F#5 -   -   E5  | -   -   D5  -   | -   -   B4  -   | -   D5  -   -  
+   third     D5  -   -   C#5 | -   -   B4  -   | -   -   G4  -   | -   B4  -   -  
+   song      B4  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
+bar 6  15.00 s  chords: Gm@0 C9@8   
+   bass      G1  .   G1  D2  | -   .   A#1 B1  | C2  -   C2  E2  | -   .   G1  -  
+   lead      F5  -   -   E5  | -   -   D5  -   | -   -   A#4 -   | -   D5  -   -  
+   third     D5  -   -   C5  | -   -   A#4 -   | -   -   G4  -   | -   A#4 -   -  
+   song      A#4 -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
+bar 7  17.07 s  chords: F#m@0 B7@8   
+   bass      F#1 .   F#1 C#2 | -   .   A1  A#1 | B1  -   B1  F#1 | -   .   D#2 -  
+   lead      E5  -   -   C#5 | -   -   B4  -   | -   -   D#5 -   | -   F#5 -   -  
+   third     C#5 -   -   A4  | -   -   F#4 -   | -   -   B4  -   | -   D#5 -   -  
+   song      A4  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
+bar 8  19.14 s  chords: Em@0 A7@8   
+   bass      E2  .   E2  B1  | -   .   G1  G#1 | A1  -   A1  E2  | -   .   A1  -  
+   lead      G5  -   -   F#5 | -   -   E5  -   | -   -   -   .   | C#5 -   E5  -  
+   third     E5  -   -   D5  | -   -   B4  -   | C#5 -   -   .   | A4  -   C#5 -  
+   song      G4  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
+   run       .   .   .   .   | .   .   .   .   | .   .   .   .   | B4  D5  F#5 A5 
+bar 9  21.21 s  chords: G@0   again
+   bass      G1  .   G1  D2  | -   .   B1  G1  | -   .   G1  D2  | -   .   G2  -  
+   lead      F#5 -   -   E5  | -   -   D5  -   | -   -   B4  -   | -   D5  -   -  
+   third     D5  -   -   C#5 | -   -   B4  -   | -   -   G4  -   | -   B4  -   -  
+   song      B4  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
+bar 10  23.28 s  chords: Gm@0 C9@8   
+   bass      G1  .   G1  D2  | -   .   A#1 B1  | C2  -   C2  E2  | -   .   G1  -  
+   lead      F5  -   -   E5  | -   -   D5  -   | -   -   A#4 -   | -   D5  -   -  
+   third     D5  -   -   C5  | -   -   A#4 -   | -   -   G4  -   | -   A#4 -   -  
+   song      A#4 -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
+
+=== THE_FIRST_FAVELA_B  130.0 BPM  F# minor (sharp)  swing 0.5
+
+bar -2  -0.92 s  chords: F#m@0   first step up the hill
+   heart     .   .   .   .   | .   .   .   .   | C2  .   .   .   | C2  .   .   .  
+   lead      .   .   .   .   | .   .   .   .   | F#3 -   F#3 A3  | -   -   F#3 -  
+bar -1  0.92 s  chords: C#7@0 Dmaj7@8   second step; third
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+   lead      G#3 -   G#3 B3  | -   -   G#3 -   | A3  -   A3  C#4 | -   -   A3  -  
+bar 0  2.77 s  chords: B/D#@0 A/E@8   fourth; the top; it slides down
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | .   .   .   .  
+   lead      B3  -   B3  D#4 | -   -   B3  -   | C#4 -   -   E4  | -   -   -   -  
+bar 1  4.62 s  chords: F#m@0 C#7@8   DROP: from the bottom, everybody
+   tcha      .   .   .   D#2 | .   .   D#2 .   | .   .   .   .   | D#2 .   .   D#2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F2  .   .   F2  | -   .   C#2 .  
+   lead      F#3 -   F#3 A3  | -   -   F#3 -   | G#3 -   G#3 B3  | -   -   G#3 -  
+bar 2  6.46 s  chords: Dmaj7@0 B/D#@8   
+   tcha      .   .   .   D#2 | .   .   D#2 .   | .   .   .   .   | D#2 .   .   D#2
+   bass      D2  .   .   D2  | -   .   D2  .   | D#2 .   .   D#2 | -   .   D#2 .  
+   lead      A3  -   A3  C#4 | -   -   A3  -   | B3  -   B3  D#4 | -   -   B3  -  
+bar 3  8.31 s  chords: A/E@0 E@8 C#7@14   the top: a long shout
+   tcha      .   .   .   D#2 | .   .   D#2 .   | .   .   .   .   | D#2 .   .   D#2
+   bass      E2  .   .   E2  | -   .   E2  .   | E2  .   .   E2  | -   .   F2  .  
+   lead      C#4 -   -   C#4 | -   -   E4  -   | -   -   -   -   | C#4 -   B3  -  
+bar 4  10.15 s  chords: F#m7@0   the hill laughs
+   tcha      .   .   .   D#2 | .   .   D#2 .   | .   .   .   .   | D#2 .   D#2 D#2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F#1 .   .   C#2 | F#2 .   F#2 -  
+   lead      A3  -   A3  G#3 | -   -   F#3 -   | -   .   .   .   | .   .   .   .  
+bar 5  12.00 s  chords: F#m@0 C#7@8   up again, with a second voice above
+   tcha      .   .   .   D#2 | .   .   D#2 .   | .   .   .   .   | D#2 .   .   D#2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F2  .   .   F2  | -   .   C#2 .  
+   lead      F#3 -   F#3 A3  | -   -   F#3 -   | G#3 -   G#3 B3  | -   -   G#3 -  
+   sixth     C#4 -   C#4 F#4 | -   -   C#4 -   | F4  -   F4  G#4 | -   -   F4  -  
+bar 6  13.85 s  chords: Dmaj7@0 B/D#@8   
+   tcha      .   .   .   D#2 | .   .   D#2 .   | .   .   .   .   | D#2 .   .   D#2
+   bass      D2  .   .   D2  | -   .   D2  .   | D#2 .   .   D#2 | -   .   D#2 .  
+   lead      A3  -   A3  C#4 | -   -   A3  -   | B3  -   B3  D#4 | -   -   B3  -  
+   sixth     F#4 -   F#4 A4  | -   -   F#4 -   | F#4 -   F#4 B4  | -   -   F#4 -  
+bar 7  15.69 s  chords: A/E@0 E@8 C#7@14   
+   tcha      .   .   .   D#2 | .   .   D#2 .   | .   .   .   .   | D#2 .   .   D#2
+   bass      E2  .   .   E2  | -   .   E2  .   | E2  .   .   E2  | -   .   F2  .  
+   lead      C#4 -   -   C#4 | -   -   E4  -   | -   -   -   -   | C#4 -   B3  -  
+   sixth     E4  -   -   E4  | -   -   G#4 -   | -   -   -   -   | E4  -   F4  -  
+bar 8  17.54 s  chords: F#m7@0   the hill laughs
+   tcha      .   .   .   D#2 | .   .   D#2 .   | .   .   .   .   | D#2 .   D#2 D#2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F#1 .   .   C#2 | F#2 .   F#2 -  
+   lead      A3  -   A3  G#3 | -   -   F#3 -   | -   .   .   .   | .   .   .   .  
+   sixth     C#4 -   C#4 B3  | -   -   A3  -   | -   .   .   .   | .   .   .   .  
+bar 9  19.38 s  chords: F#m@0 C#7@8   again
+   tcha      .   .   .   D#2 | .   .   D#2 .   | .   .   .   .   | D#2 .   .   D#2
+   bass      F#2 .   .   F#2 | -   .   F#2 .   | F2  .   .   F2  | -   .   C#2 .  
+   lead      F#3 -   F#3 A3  | -   -   F#3 -   | G#3 -   G#3 B3  | -   -   G#3 -  
+   sixth     C#4 -   C#4 F#4 | -   -   C#4 -   | F4  -   F4  G#4 | -   -   F4  -  
+bar 10  21.23 s  chords: Dmaj7@0 B/D#@8   
+   tcha      .   .   .   D#2 | .   .   D#2 .   | .   .   .   .   | D#2 .   .   D#2
+   bass      D2  .   .   D2  | -   .   D2  .   | D#2 .   .   D#2 | -   .   D#2 .  
+   lead      A3  -   A3  C#4 | -   -   A3  -   | B3  -   B3  D#4 | -   -   B3  -  
+   sixth     F#4 -   F#4 A4  | -   -   F#4 -   | F#4 -   F#4 B4  | -   -   F#4 -  
+
+=== THE_FIRST_FAVELA_C  122.0 BPM  A minor (sharp)  swing 0.5
+
+bar -2  -1.48 s  chords: Am@0   one man whistles
+   boots     .   .   .   .   | .   .   .   .   | .   .   .   .   | C2  .   C2  .  
+   lead      .   .   .   .   | .   .   .   .   | .   .   .   .   | D6  -   E6  .  
+bar -1  0.49 s  chords: Am@0   the platoon stamps twice
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   .   .  
+   lead      G6  -   E6  .   | D6  -   E6  -   | -   -   -   .   | .   .   .   .  
+bar 0  2.46 s  chords: F@0   drum roll, the whistle calls again
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | .   .   .   .  
+   heart     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | .   .   .   .  
+   lead      C6  -   D6  .   | E6  -   A5  -   | -   -   .   .   | D6  -   E6  .  
+bar 1  4.43 s  chords: Am@0   DROP: everybody whistles, men sing below; stamp stamp
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      A1  -   A1  .   | .   .   E2  .   | A1  -   A2  .   | .   E2  G1  .  
+   lead      G6  -   E6  .   | D6  -   E6  -   | -   -   -   .   | .   .   .   .  
+bar 2  6.39 s  chords: F@0   
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      F1  -   F1  .   | .   .   C2  .   | F1  -   F2  .   | .   C2  E2  .  
+   lead      C6  -   D6  .   | E6  -   A5  -   | -   -   -   .   | D6  -   E6  .  
+bar 3  8.36 s  chords: D9@0   again; F sharp opens the chord
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      D2  -   D2  .   | .   .   A1  .   | D2  -   D2  .   | .   A1  D#2 .  
+   lead      G6  -   E6  .   | D6  -   E6  -   | -   -   -   .   | .   .   .   .  
+bar 4  10.33 s  chords: Es@0 E7@6   it ends on a question; half a bar of boots and field drum alone
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      E2  -   E2  .   | .   .   B1  .   | .   .   .   .   | .   .   .   .  
+   lead      C6  -   D6  .   | E6  -   B5  -   | -   -   -   .   | D6  -   E6  .  
+bar 5  12.30 s  chords: Am@0   second round: fifes, trombones
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      A1  -   A1  .   | .   .   E2  .   | A1  -   A2  .   | .   E2  G1  .  
+   lead      G6  -   E6  .   | D6  -   E6  -   | -   -   -   .   | .   .   .   .  
+   fife      E6  -   C6  .   | B5  -   C6  -   | -   -   -   .   | .   .   .   .  
+   song      C4  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   -  
+bar 6  14.26 s  chords: F@0   
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      F1  -   F1  .   | .   .   C2  .   | F1  -   F2  .   | .   C2  E2  .  
+   lead      C6  -   D6  .   | E6  -   A5  -   | -   -   -   .   | D6  -   E6  .  
+   fife      A5  -   B5  .   | C6  -   F5  -   | -   -   -   .   | .   .   .   .  
+   song      A3  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   -  
+bar 7  16.23 s  chords: D9@0   
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      D2  -   D2  .   | .   .   A1  .   | D2  -   D2  .   | .   A1  D#2 .  
+   lead      G6  -   E6  .   | D6  -   E6  -   | -   -   -   .   | .   .   .   .  
+   fife      D6  -   C6  .   | A5  -   C6  -   | -   -   -   .   | .   .   .   .  
+   song      A3  -   F#3 -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
+bar 8  18.20 s  chords: Es@0 E7@6   
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      E2  -   E2  .   | .   .   B1  .   | E2  -   E2  .   | .   B1  G#1 .  
+   lead      C6  -   D6  .   | E6  -   B5  -   | -   -   -   .   | D6  -   E6  .  
+   fife      A5  -   B5  .   | C6  -   G#5 -   | -   -   -   .   | .   .   .   .  
+   song      A3  -   -   -   | -   -   G#3 -   | -   -   -   -   | -   -   -   .  
+bar 9  20.16 s  chords: Am@0   again
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      A1  -   A1  .   | .   .   E2  .   | A1  -   A2  .   | .   E2  G1  .  
+   lead      G6  -   E6  .   | D6  -   E6  -   | -   -   -   .   | .   .   .   .  
+   fife      E6  -   C6  .   | B5  -   C6  -   | -   -   -   .   | .   .   .   .  
+   song      C4  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   -  
+bar 10  22.13 s  chords: F@0   
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      F1  -   F1  .   | .   .   C2  .   | F1  -   F2  .   | .   C2  E2  .  
+   lead      C6  -   D6  .   | E6  -   A5  -   | -   -   -   .   | D6  -   E6  .  
+   fife      A5  -   B5  .   | C6  -   F5  -   | -   -   -   .   | .   .   .   .  
+   song      A3  -   -   -   | -   -   -   -   | -   -   -   -   | -   -   -   -  
+bar 11  24.10 s  chords: D9@0   
+   boots     C2  .   .   .   | C2  .   .   .   | C2  .   .   .   | C2  .   C2  .  
+   bass      D2  -   D2  .   | .   .   A1  .   | D2  -   D2  .   | .   A1  D#2 .  
+   lead      G6  -   E6  .   | D6  -   E6  -   | -   -   -   .   | .   .   .   .  
+   fife      D6  -   C6  .   | A5  -   C6  -   | -   -   -   .   | .   .   .   .  
+   song      A3  -   F#3 -   | -   -   -   -   | -   -   -   -   | -   -   -   .  
