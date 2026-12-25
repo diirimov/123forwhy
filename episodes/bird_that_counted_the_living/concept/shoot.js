@@ -1,0 +1,2 @@
+// node shoot.js wide|face OUT.jpg [scale]
+const { chromium } = require('playwright'); (async () => { const [p, out, s] = process.argv.slice(2), b = await chromium.launch(), c = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: +(s || 1) }); c.on('pageerror', e => console.log('ERR', e.message)); await c.goto('file://' + __dirname + '/sheet.html?p=' + p); await c.waitForFunction('window.done', { timeout: 60000 }); await c.screenshot({ path: out, type: 'jpeg', quality: 92 }); await b.close(); })();
