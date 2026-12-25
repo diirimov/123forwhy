@@ -43,3 +43,13 @@ Frames 0 to 899 are never rendered from here. `src/tp_shots.js` is the opening's
 **Invented:** every person, the paper, the pay window, the plank, the kite and its string, the meeting at the end, all single scenes. The film marks its documents with small labels (BAHIA, OCTOBER 1897 / POLICE LETTER, 1900 / DOWNTOWN RIO, 1905) and with the census years in the captions; people are never named.
 **Left out on purpose:** that this was the first favela of all, that the hill was empty, that houses were promised or permission was given, numbers of dead, that samba was born here. The hook says "famous", which is what the sources carry.
 **Limits:** the researcher worked from search extracts, because the full pages were blocked here. The sentence that residents worked in the city below is plausible from the sources (workers' quarter, port and quarry next door) but not documented in detail for this hill.
+
+## Checked on the finished file (`THE_FIRST_FAVELA.mp4`, 164.7 MB)
+- 1080x1920, H.264 High, 60/1 constant, 3988 frames, every step exactly 1/60 s, 66.467 s; AAC 320k, 48 kHz. Both tracks start at 0.000.
+- **The opening:** its video stream is copied, not encoded again. 900 of 900 decoded frames are bit for bit those of the approved file. The sound of the first 15 s: no shift, correlation 0.99988, same level (-0.01 dB) as the approved Version B file.
+- The join: the step from frame 899 to 900 is as large as its neighbours (4.9 between 4.8 and 3.5 of 255).
+- The loop: last frame to frame 0 is an ordinary step (3.6; frames 0 to 1: 3.0).
+- No one-frame pops, no freezes, no dark or blank frames (darkest frame 38 of 255). Frame-wide changes of brightness only at cuts and entrances, at most 3 in any second (limit 6).
+- -12.1 LUFS, true peak -2.6 dBFS.
+- Captions: at most two lines, 1.7 s or longer (the held breath "Up." 0.9 s), all inside y 1290-1490.
+- Looked at as stills and motion strips only. Nobody here has watched it at playing speed or listened to it.
