@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="scripts.js"></script><script>document.write(FILM_SCRIPTS.map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+// the cover: the face that bends down over a small man with a lantern. Everything that matters between y 240 and 1680, the corners free
+window.renderFrame=()=>{const ctx=document.getElementById('c').getContext('2d'),t=16.9;ctx.drawImage(cyBlur('cov',{x:40,y:60,z:760,f:1500,hy:1650},{t:12,moon:[860,470,150],light:null},16),-20,-40,W+60,H+80);
+nightLit(ctx,t,x=>{cbBird(x,560,2350,6.6,{t,seed:5,wind:.09,noHead:1,noArms:1});cbHead(x,540,622,10.8,{yaw:0,pitch:.50,roll:.08,t,wind:.1,glint:1.4});},{mul:'#b4c0de',x:540,y:1500,r:820,k:.75,c:'#ffc88a',x2:700,y2:300,r2:900,k2:.95,rims:[[-5,4,'#f8fbff',.7,1.4]]});
+ctx.fillStyle=lg(ctx,0,990,0,1920,[[0,'rgba(6,9,20,0)'],[.28,'rgba(6,9,20,0.72)'],[1,'rgba(6,9,20,0.94)']]);ctx.fillRect(0,990,W,930);
+let lm;nightLit(ctx,t,c=>{lm=cbDocSide(c,520,1674,1.04,{t,lamp:[52,78],hand:[44,120],elbow:1,hRot:.2,curl:[.2,.1,.1,.1,.2],head:{pitch:-.30,look:[.4,-.8]}});},{mul:'#a2acc8',x:580,y:1600,r:260,k:1,x2:700,y2:1500,r2:500,rims:[[3,1,'#ffb45e',1,.8],[-3,-2,'#dbe8ff',1,.8]]});glow(ctx,lm[0],lm[1]+24,300,'#ff9a3c',.6);glow(ctx,lm[0],lm[1]+24,90,'#ffd48c',.75);
+finish(ctx,t,{grade:'yard',vig:.45});const Y=[1046,1180,1346];TB.L.forEach((q,i)=>{const s=930/Math.max(q.w,930);ctx.save();ctx.translate(540,Y[i]);ctx.scale(s,s);ctx.drawImage(q.c,-q.w/2-q.P,-q.h/2-q.P);ctx.restore();});};
+window.ready=(async()=>{await jfFonts();initPost();for(const f of filmInits())if(typeof window[f]==='function')window[f]();})();
+</script></body></html>

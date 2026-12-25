@@ -1,0 +1,136 @@
+3216000 samples, -13.37 LUFS, true peak -1.39 dBTP; song gain 0 dB, no limiting
+effects sit 24.5 dB under the song on average; 43 % of the samples are exactly the approved file
+time    dB to song  effect
+ 0.000   -15  earth trickles into the grave
+ 0.270   -17  feathers draw back
+ 1.190   -17  the feather touches the linen
+ 1.763   -20  the lantern on its ring
+ 2.204   -20  the lantern on its ring
+ 2.600   -13  linen over stone
+ 2.880   -13  linen over stone
+ 3.140   -13  linen over stone
+ 3.320   -13  linen over stone
+ 5.289   -16  his steps in the grass
+ 5.730   -16  his steps in the grass
+ 6.171   -16  his steps in the grass
+ 6.611   -16  his steps in the grass
+ 7.050   -15  his step
+ 7.490   -16  he stops
+ 9.240   -17  the sleeve goes up
+10.620   -19  the glove stops
+11.030   -13  the flame leans away
+11.480   -16  the hand sinks
+12.450   -17  the neck begins to turn
+13.440   -15  and turns too far
+16.310   -14  it bends down, one step
+16.430   -13  it bends down, one step
+16.530   -12  it bends down, one step
+17.050   -21  the lantern trembles
+17.660   -14  he stumbles back
+17.850   -15  the great body turns after him
+18.050   -17  the lantern leaves his hand
+18.500   -12  it hits the earth
+18.660   -18  and rolls
+18.620   -15  feathers
+18.900   -11  a storm of them
+19.150   -14  the flame is out
+19.420   -20  grey morning
+20.720   -20  earth into the pit
+21.400   -20  leather
+21.560   -18  he lifts the feather
+22.950   -20  torches
+23.800   -14  they take hold of him
+24.240   -11  pulled down
+24.910   -14  her dress over the earth
+25.020   -14  her dress over the earth
+25.340   -14  her dress over the earth
+25.600   -17  he holds it up
+26.020   -13  feathers fly up
+26.200   -14  and are pages
+26.470   -17  the old binding
+26.860   -14  the cover comes down
+27.460   -13  one page
+29.310   -16  gold leaf breaks
+29.430   -16  gold leaf breaks
+29.530   -16  gold leaf breaks
+30.020   -21  little knives
+30.167   -21  little knives
+30.314   -21  little knives
+30.461   -21  little knives
+30.608   -21  little knives
+30.755   -21  little knives
+31.190   -19  they bow
+32.220   -18  leather lifted from the table
+32.840   -14  one hole further
+32.960   -14  one hole further
+33.060   -14  one hole further
+33.500   -21  the mountain
+33.500   -15  its foot in the snow
+33.940   -15  its foot in the snow
+34.060   -15  its foot in the snow
+34.160   -15  its foot in the snow
+35.260   -15  its foot in the snow
+35.700   -15  its foot in the snow
+35.820   -15  its foot in the snow
+35.920   -15  its foot in the snow
+37.450   -15  its foot in the snow
+38.790   -15  its foot in the snow
+39.230   -15  its foot in the snow
+39.350   -15  its foot in the snow
+39.450   -15  its foot in the snow
+34.380   -17  his boot
+34.820   -17  his boot
+34.940   -17  his boot
+35.040   -17  his boot
+36.150   -17  his boot
+36.590   -17  his boot
+36.700   -17  his boot
+36.810   -17  his boot
+37.910   -17  his boot
+38.350   -17  his boot
+39.700   -17  his boot
+40.600   -21  over the ice
+43.640   -19  under the ice
+44.100   -13  he brushes the snow away
+44.950   -17  something moves
+45.300   -15  a feather
+45.842   -15  a hand in the ice
+46.180   -15  a hand in the ice
+46.500   -15  a hand in the ice
+46.720   -11  it holds his finger
+49.810   -17  its hand goes up
+49.930   -17  its hand goes up
+50.030   -17  its hand goes up
+51.570   -16  the wing opens
+51.690   -16  the wing opens
+51.790   -16  the wing opens
+52.230   -16  the wing opens
+53.340   -17  the hat
+54.990   -14  the wing closes
+55.100   -14  the wing closes
+55.320   -14  the wing closes
+55.540   -14  the wing closes
+55.760   -14  the wing closes
+55.880   -15  the lantern falls
+55.980   -17  and is out
+56.421   -11  a hundred winters
+56.862   -11  a hundred winters
+57.303   -11  a hundred winters
+57.743   -11  a hundred winters
+58.184   -11  a hundred winters
+58.625   -11  a hundred winters
+59.980   -23  an old recording
+62.570    -9  a gust
+63.150   -15  the lid
+63.910   -15  another one sits up
+64.030   -15  another one sits up
+64.140   -15  another one sits up
+64.580   -15  another one sits up
+65.020   -15  another one sits up
+65.570   -12  the shell cracks
+65.680   -12  the shell cracks
+65.900   -12  the shell cracks
+66.120   -12  the shell cracks
+66.340   -12  the shell cracks
+66.559   -12  the shell cracks
+66.700   -16  one feather
