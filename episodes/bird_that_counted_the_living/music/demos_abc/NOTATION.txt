@@ -1,0 +1,241 @@
+
+=== A_THE_CENSUS  134.32835820895522 BPM  D minor (dorian, B natural against B flat)  swing 0.56
+
+bar 1  0.00 s  chords: Dm@0 G@14   four strokes and a crossing: the tally
+   bass      .   .   D2  -   | .   D3  D2  -   | .   A2  C3  -   | .   D2  G1  -  
+   strokes   A4  A4  A4  A4  | .   .   .   A4  | A4  A4  A4  .   | .   .   A4  A4 
+   lead      .   .   .   .   | D5  -   -   .   | .   .   .   C5  | -   -   .   .  
+   stab      .   .   .   D5  | .   .   D5  .   | .   .   .   D5  | .   .   D5  .  
+bar 2  1.79 s  chords: G@0 F@5 A@12   
+   bass      .   .   G1  -   | .   F2  F2  -   | .   C3  F2  -   | .   A1  A1  -  
+   strokes   A4  A4  .   .   | .   G4  G4  G4  | G4  .   .   .   | .   .   .   .  
+   lead      .   .   B4  -   | -   .   .   .   | .   A4  -   -   | F4  -   E4  -  
+   stab      .   .   .   D5  | .   .   C5  .   | .   .   C5  .   | .   C#5 .   .  
+bar 3  3.57 s  chords: Dm@0 Gm@14   
+   bass      .   .   D2  -   | .   D3  D2  -   | .   A2  C3  -   | .   D2  Bb1 -  
+   strokes   A4  A4  A4  A4  | .   .   .   A4  | A4  A4  A4  .   | .   .   G4  G4 
+   lead      .   .   .   .   | D5  -   -   .   | .   .   .   C5  | -   -   .   .  
+   stab      .   .   .   D5  | .   .   D5  .   | .   .   .   D5  | .   .   D5  .  
+bar 4  5.36 s  chords: Gm@0 A@5 Dm@9   home on D, the band stops; the tally sticks alone: one, two, three, four
+   sticks    .   .   .   .   | .   .   .   .   | .   .   .   .   | C4  C4  C4  C4 
+   bass      .   .   G1  -   | .   A1  A1  -   | .   D2  -   .   | .   .   .   .  
+   strokes   G4  G4  .   .   | .   E4  E4  E4  | E4  .   .   .   | .   .   .   .  
+   lead      .   .   Bb4 -   | -   .   .   .   | .   D4  -   -   | .   .   .   .  
+   stab      .   .   .   D5  | .   .   C#5 .   | .   .   .   .   | .   .   .   .  
+bar 5  7.15 s  chords: Dm@0 G@14   DROP: the crossing stroke; pipes sing the count
+   bass      .   .   D2  -   | .   D3  D2  -   | .   A2  C3  -   | .   D2  G1  -  
+   strokes   A4  A4  A4  A4  | .   .   .   A4  | A4  A4  A4  .   | .   .   A4  A4 
+   lead      .   .   .   .   | D5  -   -   .   | .   .   .   C5  | -   -   .   .  
+   stab      .   .   .   D5  | .   .   D5  .   | .   .   .   D5  | .   .   D5  .  
+bar 6  8.93 s  chords: G@0 F@5 A@12   
+   bass      .   .   G1  -   | .   F2  F2  -   | .   C3  F2  -   | .   A1  A1  C#2
+   strokes   A4  A4  .   .   | .   G4  G4  G4  | G4  .   .   .   | .   .   .   .  
+   lead      .   .   B4  -   | -   .   .   .   | .   A4  -   -   | F4  -   E4  -  
+   stab      .   .   .   D5  | .   .   C5  .   | .   .   C5  .   | .   C#5 .   .  
+bar 7  10.72 s  chords: Dm@0 Gm@14   a second pipe below
+   bass      .   .   D2  -   | .   D3  D2  -   | .   A2  C3  -   | .   D2  Bb1 -  
+   strokes   A4  A4  A4  A4  | .   .   .   A4  | A4  A4  A4  .   | .   .   G4  G4 
+   lead      .   .   .   .   | D5  -   -   .   | .   .   .   C5  | -   -   .   .  
+   stab      .   .   .   D5  | .   .   D5  .   | .   .   .   D5  | .   .   D5  .  
+bar 8  12.51 s  chords: Gm@0 A@5 Dm@9   
+   bass      .   .   G1  -   | .   A1  A1  -   | .   D2  -   .   | D3  C3  A2  C2 
+   strokes   G4  G4  .   .   | .   E4  E4  E4  | E4  .   .   .   | .   .   .   .  
+   lead      .   .   Bb4 -   | -   .   .   .   | .   D4  -   -   | D4  F4  G4  A4 
+   stab      .   .   .   D5  | .   .   C#5 .   | .   .   D5  .   | .   D5  .   .  
+bar 9  14.29 s  chords: Bb@0 C@11 F@14   second tune: the strokes a fourth higher
+   bass      .   .   Bb1 -   | .   Bb2 Bb1 -   | .   F2  Bb1 C2  | -   .   F2  -  
+   strokes   D5  D5  D5  D5  | .   .   .   D5  | D5  D5  D5  .   | .   .   C5  C5 
+   lead      .   .   .   .   | F5  -   -   .   | .   .   .   E5  | -   -   .   .  
+   stab      .   .   .   D5  | .   .   D5  .   | .   .   .   C5  | .   .   C5  .  
+bar 10  16.08 s  chords: F@0 Gm@5 C@12   
+   bass      .   .   F2  -   | .   G1  G1  -   | .   D2  G2  -   | .   C2  C2  -  
+   strokes   C5  C5  .   .   | .   Bb4 Bb4 Bb4 | Bb4 .   .   .   | .   .   .   .  
+   lead      .   .   D5  -   | -   .   .   .   | .   C5  -   -   | Bb4 -   G4  -  
+   stab      .   .   .   C5  | .   .   D5  .   | .   .   D5  .   | .   C5  .   .  
+bar 11  17.87 s  chords: Bb@0 C@11 F@14   
+   bass      .   .   Bb1 -   | .   Bb2 Bb1 -   | .   F2  Bb1 C2  | -   .   F2  -  
+   strokes   D5  D5  D5  D5  | .   .   .   D5  | D5  D5  D5  .   | .   .   C5  C5 
+   lead      .   .   .   .   | F5  -   -   .   | .   .   .   E5  | -   -   .   .  
+   stab      .   .   .   D5  | .   .   D5  .   | .   .   .   C5  | .   .   C5  .  
+bar 12  19.65 s  chords: F@0 A@5   
+   bass      .   .   F2  -   | .   A1  A1  -   | .   E2  A2  -   | .   A1  C#2 -  
+   strokes   C5  C5  .   .   | .   A4  A4  A4  | A4  .   .   .   | .   .   .   .  
+   lead      .   .   D5  -   | -   .   .   .   | .   C#5 -   -   | E5  -   C#5 -  
+   stab      .   .   .   C5  | .   .   C#5 .   | .   .   C#5 .   | .   C#5 .   .  
+bar 13  21.44 s  chords: Dm@0 G@14   first tune again
+   bass      .   .   D2  -   | .   D3  D2  -   | .   A2  C3  -   | .   D2  G1  -  
+   strokes   A4  A4  A4  A4  | .   .   .   A4  | A4  A4  A4  .   | .   .   A4  A4 
+   lead      .   .   .   .   | D5  -   -   .   | .   .   .   C5  | -   -   .   .  
+   stab      .   .   .   D5  | .   .   D5  .   | .   .   .   D5  | .   .   D5  .  
+bar 14  23.23 s  chords: G@0 F@5 A@12   
+   bass      .   .   G1  -   | .   F2  F2  -   | .   C3  F2  -   | .   A1  A1  C#2
+   strokes   A4  A4  .   .   | .   G4  G4  G4  | G4  .   .   .   | .   .   .   .  
+   lead      .   .   B4  -   | -   .   .   .   | .   A4  -   -   | F4  -   E4  -  
+   stab      .   .   .   D5  | .   .   C5  .   | .   .   C5  .   | .   C#5 .   .  
+bar 15  25.01 s  chords: Dm@0 Gm@14   
+   bass      .   .   D2  -   | .   D3  D2  -   | .   A2  C3  -   | .   D2  Bb1 -  
+   strokes   A4  A4  A4  A4  | .   .   .   A4  | A4  A4  A4  .   | .   .   G4  G4 
+   lead      .   .   .   .   | D5  -   -   .   | .   .   .   C5  | -   -   .   .  
+   stab      .   .   .   D5  | .   .   D5  .   | .   .   .   D5  | .   .   D5  .  
+bar 16  26.80 s  chords: Gm@0 A@5 Dm@9   
+   sticks    .   .   .   .   | .   .   .   .   | .   .   .   .   | C4  C4  C4  C4 
+   bass      .   .   G1  -   | .   A1  A1  -   | .   D2  -   .   | .   .   .   .  
+   strokes   G4  G4  .   .   | .   E4  E4  E4  | E4  .   .   .   | .   .   .   .  
+   lead      .   .   Bb4 -   | -   .   .   .   | .   D4  -   -   | .   .   .   .  
+   stab      .   .   .   D5  | .   .   C#5 .   | .   .   .   .   | .   .   .   .  
+
+=== B_COUNTDOWN_TO_ZERO  139.70149253731344 BPM  E minor (phrygian, with G sharp and D sharp when it falls through)  swing 0.5
+
+bar 1  0.00 s  chords: Em@0 F@12 Em@14   5 4 3 2 1 - : the riff counts the bar down
+   bass      .   .   E2  E1  | .   .   E2  E1  | .   .   E2  E1  | .   F1  -   .  
+   lead      B4  -   -   -   | -   A4  -   -   | -   G4  -   -   | F4  -   E4  .  
+   echo      .   .   B4  B4  | .   .   .   A4  | .   .   .   G4  | .   .   .   .  
+   bells     E4  -   -   .   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 2  1.72 s  chords: F@0 G@12 F@14   
+   bass      .   .   F2  F1  | .   .   F2  F1  | .   .   F2  F1  | .   G1  -   .  
+   lead      C5  -   -   -   | -   B4  -   -   | -   A4  -   -   | G4  -   F4  .  
+   echo      .   .   C5  C5  | .   .   .   B4  | .   .   .   A4  | .   .   .   .  
+bar 3  3.44 s  chords: Em@0 F@12 Em@14   
+   bass      .   .   E2  E1  | .   .   E2  E1  | .   .   E2  G1  | .   F1  -   .  
+   lead      B4  -   -   -   | -   A4  -   -   | -   G4  -   -   | F4  -   E4  .  
+   echo      .   .   B4  B4  | .   .   .   A4  | .   .   .   G4  | .   .   .   .  
+bar 4  5.15 s  chords: E@0 F@6 E@8 B@10   six even steps, everybody together; ZERO: a beat of nothing
+   bass      B1  -   A1  -   | G#1 -   F1  -   | E1  -   D#1 -   | .   .   .   .  
+   lead      B4  -   A4  -   | G#4 -   F4  -   | E4  -   D#4 -   | .   .   .   .  
+   bells     .   .   .   .   | .   .   .   .   | .   .   D#4 -   | -   .   .   .  
+bar 5  6.87 s  chords: Em@0 F@12 Em@14   DROP: all three countdowns start together
+   bass      .   .   E2  E1  | .   .   E2  E1  | .   .   E2  E1  | .   F1  -   .  
+   lead      B4  -   -   -   | -   A4  -   -   | -   G4  -   -   | F4  -   E4  .  
+   echo      .   .   B4  B4  | .   .   .   A4  | .   .   .   G4  | .   .   .   .  
+   bells     B4  -   .   .   | .   .   .   .   | .   .   A4  -   | .   .   .   .  
+bar 6  8.59 s  chords: F@0 G@12 F@14   
+   bass      .   .   F2  F1  | .   .   F2  F1  | .   .   F2  F1  | .   G1  -   .  
+   lead      C5  -   -   -   | -   B4  -   -   | -   A4  -   -   | G4  -   F4  .  
+   echo      .   .   C5  C5  | .   .   .   B4  | .   .   .   A4  | .   .   .   .  
+   bells     .   .   G4  -   | .   .   .   .   | F4  -   .   .   | E4  -   .   .  
+bar 7  10.31 s  chords: Em@0 F@12 Em@14   
+   bass      .   .   E2  E1  | .   .   E2  E1  | .   .   E2  G1  | .   F1  -   .  
+   lead      B4  -   -   -   | -   A4  -   -   | -   G4  -   -   | F4  -   E4  .  
+   echo      .   .   B4  B4  | .   .   .   A4  | .   .   .   G4  | .   .   .   .  
+   bells     B4  -   .   .   | .   .   .   .   | .   .   A4  -   | .   .   .   .  
+bar 8  12.03 s  chords: E@0 F@6 E@8 Am@12 B@14   eight even steps
+   bass      B1  -   A1  -   | G#1 -   F1  -   | E1  -   D2  -   | C2  -   B1  -  
+   lead      B4  -   A4  -   | G#4 -   F4  -   | E4  -   D4  -   | C4  -   B3  -  
+   bells     .   .   G4  -   | .   .   .   .   | E4  -   .   .   | B4  -   .   .  
+bar 9  13.74 s  chords: Am@0   the count starts higher
+   bass      .   .   A2  A1  | .   .   A2  A1  | .   .   A2  A1  | .   E1  -   .  
+   lead      E5  -   -   -   | -   D5  -   -   | -   C5  -   -   | B4  -   A4  .  
+   echo      .   .   E5  E5  | .   .   .   D5  | .   .   .   C5  | .   .   .   .  
+   bells     C5  -   .   .   | .   .   .   .   | .   .   B4  -   | .   .   .   .  
+bar 10  15.46 s  chords: F@0 Dm@9 F@12 G@14   
+   bass      .   .   F2  F1  | .   .   F2  F1  | .   .   F2  D2  | .   F1  -   .  
+   lead      F5  -   -   -   | -   E5  -   -   | -   D5  -   -   | C5  -   B4  .  
+   echo      .   .   F5  F5  | .   .   .   E5  | .   .   .   D5  | .   .   .   .  
+   bells     .   .   A4  -   | .   .   .   .   | A4  -   .   .   | F4  -   .   .  
+bar 11  17.18 s  chords: G@0   
+   bass      .   .   G2  G1  | .   .   G2  G1  | .   .   G2  G1  | .   D2  -   .  
+   lead      D5  -   -   -   | -   C5  -   -   | -   B4  -   -   | A4  -   G4  .  
+   echo      .   .   D5  D5  | .   .   .   C5  | .   .   .   B4  | .   .   .   .  
+   bells     D5  -   .   .   | .   .   .   .   | .   .   C5  -   | .   .   .   .  
+bar 12  18.90 s  chords: Am@0 E@10 F@12 B@14   eight even steps from above
+   bass      E2  -   D2  -   | C2  -   B1  -   | A1  -   G#1 -   | F1  -   D#2 -  
+   lead      E5  -   D5  -   | C5  -   B4  -   | A4  -   G#4 -   | F4  -   D#4 -  
+   bells     .   .   B4  -   | .   .   .   .   | A4  -   .   .   | F4  -   .   .  
+bar 13  20.62 s  chords: Em@0 F@12 Em@14   home again
+   bass      .   .   E2  E1  | .   .   E2  E1  | .   .   E2  E1  | .   F1  -   .  
+   lead      B4  -   -   -   | -   A4  -   -   | -   G4  -   -   | F4  -   E4  .  
+   echo      .   .   B4  B4  | .   .   .   A4  | .   .   .   G4  | .   .   .   .  
+   bells     B4  -   .   .   | .   .   .   .   | .   .   A4  -   | .   .   .   .  
+bar 14  22.33 s  chords: F@0 G@12 F@14   
+   bass      .   .   F2  F1  | .   .   F2  F1  | .   .   F2  F1  | .   G1  -   .  
+   lead      C5  -   -   -   | -   B4  -   -   | -   A4  -   -   | G4  -   F4  .  
+   echo      .   .   C5  C5  | .   .   .   B4  | .   .   .   A4  | .   .   .   .  
+   bells     .   .   G4  -   | .   .   .   .   | F4  -   .   .   | E4  -   .   .  
+bar 15  24.05 s  chords: Em@0 F@12 Em@14   
+   bass      .   .   E2  E1  | .   .   E2  E1  | .   .   E2  G1  | .   F1  -   .  
+   lead      B4  -   -   -   | -   A4  -   -   | -   G4  -   -   | F4  -   E4  .  
+   echo      .   .   B4  B4  | .   .   .   A4  | .   .   .   G4  | .   .   .   .  
+   bells     B4  -   .   .   | .   .   .   .   | .   .   A4  -   | .   .   .   .  
+bar 16  25.77 s  chords: E@0 F@6 E@8 B@10   
+   bass      B1  -   A1  -   | G#1 -   F1  -   | E1  -   D#1 -   | .   .   .   .  
+   lead      B4  -   A4  -   | G#4 -   F4  -   | E4  -   D#4 -   | .   .   .   .  
+   bells     .   .   G4  -   | .   .   .   .   | E4  -   .   .   | .   .   .   .  
+
+=== C_SEVEN_HUNDRED_WINTERS  136.11940298507463 BPM  F minor (harmonic)  swing 0.515
+
+bar 1  0.00 s  chords: Fm@0   low winds: the goodbye begins on A flat
+   bass      F1  -   F2  F1  | -   .   F2  -   | F1  C2  C3  C2  | -   .   Eb2 E2 
+   lead      Ab4 -   -   -   | -   G4  F4  -   | G4  -   -   C4  | -   -   -   -  
+   answer    .   .   .   .   | .   .   .   .   | .   .   .   .   | F4  G4  Ab4 Bb4
+   bells     F4  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 2  1.76 s  chords: Eb@0   one winter lower
+   bass      Eb2 -   Eb3 Eb2 | -   .   Eb3 -   | Eb2 Bb1 Bb2 Bb1 | -   .   C#2 D2 
+   lead      G4  -   -   -   | -   F4  Eb4 -   | F4  -   -   Bb3 | -   -   -   -  
+   answer    .   .   .   .   | .   .   .   .   | .   .   .   .   | Eb4 F4  G4  Ab4
+   bells     Eb4 -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 3  3.53 s  chords: Db@0   and lower
+   bass      C#2 -   C#3 C#2 | -   .   C#3 -   | C#2 Ab1 Ab2 Ab1 | -   .   Bb1 B1 
+   lead      F4  -   -   -   | -   Eb4 C#4 -   | Eb4 -   -   Ab3 | -   -   C4  -  
+   bells     C#4 -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 4  5.29 s  chords: C@0   it lifts off instead
+   bass      C2  -   C3  C2  | -   .   C3  -   | C2  G1  G2  G1  | -   .   Bb1 E2 
+   lead      E4  -   -   G4  | -   -   Bb4 -   | C#5 -   -   -   | -   C5  Bb4 -  
+   bells     C4  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 5  7.05 s  chords: Fm@0   DROP: the cello an octave below, saws, low strings, tambourine
+   bass      F1  -   F2  F1  | -   .   F2  -   | F1  C2  C3  C2  | -   .   Eb2 E2 
+   lead      Ab4 -   -   -   | -   G4  F4  -   | G4  -   -   C4  | -   -   -   -  
+   answer    .   .   C5  C#5 | C5  .   .   .   | .   .   .   .   | F4  G4  Ab4 Bb4
+   bells     F4  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 6  8.82 s  chords: Eb@0   
+   bass      Eb2 -   Eb3 Eb2 | -   .   Eb3 -   | Eb2 Bb1 Bb2 Bb1 | -   .   C#2 D2 
+   lead      G4  -   -   -   | -   F4  Eb4 -   | F4  -   -   Bb3 | -   -   -   -  
+   answer    .   .   Bb4 C5  | Bb4 .   .   .   | .   .   .   .   | Eb4 F4  G4  Ab4
+   bells     Eb4 -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 7  10.58 s  chords: Db@0   
+   bass      C#2 -   C#3 C#2 | -   .   C#3 -   | C#2 Ab1 Ab2 Ab1 | -   .   Bb1 B1 
+   lead      F4  -   -   -   | -   Eb4 C#4 -   | Eb4 -   F4  -   | Ab4 -   F4  -  
+   answer    .   .   Ab4 Bb4 | Ab4 .   .   .   | .   .   .   .   | .   .   .   .  
+   bells     C#4 -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 8  12.34 s  chords: C@0   the lift tumbles back
+   bass      C2  -   C3  C2  | -   .   C3  -   | G1  -   G2  C2  | C#2 D2  E2  -  
+   lead      E4  -   -   G4  | -   -   Bb4 -   | C#5 -   -   C5  | Bb4 Ab4 G4  -  
+   bells     C4  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 9  14.11 s  chords: Fm@0   one long line sinks a step a bar, the winds knock
+   bass      F1  -   F2  F1  | -   .   F2  -   | F1  C2  C3  C2  | -   .   Eb2 E2 
+   song      C5  -   -   -   | -   -   -   -   | C#5 -   -   -   | -   -   C5  -  
+   reply     .   .   F4  Ab4 | -   .   C4  -   | .   .   F4  G4  | -   .   F4  .  
+   bells     F4  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 10  15.87 s  chords: Eb@0   
+   bass      Eb2 -   Eb3 Eb2 | -   .   Eb3 -   | Eb2 Bb1 Bb2 Bb1 | -   .   C#2 D2 
+   song      Bb4 -   -   -   | -   -   -   -   | C5  -   -   -   | -   -   Bb4 -  
+   reply     .   .   Eb4 G4  | -   .   Bb3 -   | .   .   Eb4 F4  | -   .   Eb4 .  
+   bells     Eb4 -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 11  17.63 s  chords: Db@0   
+   bass      C#2 -   C#3 C#2 | -   .   C#3 -   | C#2 Ab1 Ab2 Ab1 | -   .   Bb1 B1 
+   song      Ab4 -   -   -   | -   -   -   -   | Bb4 -   -   -   | -   -   Ab4 -  
+   reply     .   .   C#4 F4  | -   .   Ab3 -   | .   .   C#4 Eb4 | -   .   C#4 .  
+   bells     C#4 -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 12  19.39 s  chords: C@0   
+   bass      C2  -   C3  C2  | -   .   C3  -   | C2  G1  G2  G1  | -   .   Bb1 E2 
+   song      G4  -   -   Bb4 | -   -   C#5 -   | E5  -   -   -   | -   -   -   .  
+   reply     E4  -   -   G4  | -   -   Bb4 -   | C#5 -   -   C5  | Bb4 Ab4 G4  -  
+   bells     C4  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 13  21.16 s  chords: Fm@0   the tune again
+   bass      F1  -   F2  F1  | -   .   F2  -   | F1  C2  C3  C2  | -   .   Eb2 E2 
+   lead      Ab4 -   -   -   | -   G4  F4  -   | G4  -   -   C4  | -   -   -   -  
+   answer    .   .   C5  C#5 | C5  .   .   .   | .   .   .   .   | F4  G4  Ab4 Bb4
+   bells     F4  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 14  22.92 s  chords: Eb@0   
+   bass      Eb2 -   Eb3 Eb2 | -   .   Eb3 -   | Eb2 Bb1 Bb2 Bb1 | -   .   C#2 D2 
+   lead      G4  -   -   -   | -   F4  Eb4 -   | F4  -   -   Bb3 | -   -   -   -  
+   answer    .   .   Bb4 C5  | Bb4 .   .   .   | .   .   .   .   | Eb4 F4  G4  Ab4
+   bells     Eb4 -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 15  24.68 s  chords: Db@0   
+   bass      C#2 -   C#3 C#2 | -   .   C#3 -   | C#2 Ab1 Ab2 Ab1 | -   .   Bb1 B1 
+   lead      F4  -   -   -   | -   Eb4 C#4 -   | Eb4 -   -   Ab3 | -   -   C4  -  
+   answer    .   .   Ab4 Bb4 | Ab4 .   .   .   | .   .   .   .   | .   .   .   .  
+   bells     C#4 -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
+bar 16  26.45 s  chords: C@0   
+   bass      C2  -   C3  C2  | -   .   C3  -   | C2  G1  G2  G1  | -   .   Bb1 E2 
+   lead      E4  -   -   G4  | -   -   Bb4 -   | C#5 -   -   -   | -   C5  Bb4 -  
+   bells     C4  -   -   -   | .   .   .   .   | .   .   .   .   | .   .   .   .  
