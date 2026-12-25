@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';_litN=0;c.fillStyle='#39424c';c.fillRect(0,0,W,H);
+ const row=(ids,f,L)=>ids.forEach(([id,ff,y],i)=>{const X=i%2?810:270,Y=260+Math.floor(i/2)*620;rfHead(c,id,X,Y,1.0,Object.assign({},ff,{yaw:y,mess:.6}),L,.3);});
+ if(t<1)row([['nell',PF.calm,0],['nell',PF.worried,.4],['polly',PF.happy,0],['kate',PF.watchful,-.3],['bess',PF.calm,.2],['ada',PF.alert,0]],0,LT.works);
+ else if(t<2)row([['nell',Object.assign({},PF.grief,{swell:.5,pale:.4}),0],['nell',Object.assign({},PF.fear,{swell:1,pale:.8}),-.35],['nell',Object.assign({},PF.worried,{scarf:1,pale:.5,swell:.6}),.1],['meg',Object.assign({},PF.grief,{band:1,pale:1,swell:.4}),0],['meg',PF.tiredJ,.3],['nell',Object.assign({},PF.worried,{scarf:.5}),.3]],0,LT.ward);
+ else if(t<3)row([['crabbe',PF.watchful,0],['crabbe',PF.disgust,.35],['tom',PF.tiredJ,0],['hale',PF.watchful,-.25],['gent',PF.polite,0],['gent',PF.calm,.4]],0,LT.parlour);
+ else if(t<4)row([0,1,2,3,4,5].map(i=>[rfGirl(i),PF.calm,i%2?.2:-.2]),0,LT.works);
+ else if(t<5)row([6,7,8,9,10,11].map(i=>[rfGirl(i),PF.alert,i%2?.2:-.2]),0,LT.works);
+ else if(t<6)rfHead(c,'nell',540,900,2.3,Object.assign({},PF.worried,{mess:.6,yaw:t>5.5?.35:0,swell:t>5.5?.9:0,pale:t>5.5?.6:0}),LT.works,.3);
+ else {const ids=t<7?['nell','polly','kate']:t<8?['bess','ada','meg']:t<9?['crabbe','tom','hale','gent']:[rfGirl(0),rfGirl(3),rfGirl(7),rfGirl(10)];litLayer(c,g=>ids.forEach((id,i)=>rfFig(g,{x:0,y:92,z:620,f:2900,hy:1000},{id,x:(i-(ids.length-1)/2)*(ids.length>3?52:62),z:0,yaw:t%1>.4?.5:0,pose:PZ({}),face:PF.calm,Lt:LT.works},t)),t%1>.7?LIGHT.works(t):{});}
+};</script></body></html>
