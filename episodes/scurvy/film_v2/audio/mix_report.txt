@@ -1,4 +1,4 @@
-2880000 samples = 60.000 s, -13.29 LUFS, true peak -1.90 dBTP, song gain -1.50 dB, deepest safety limiting -0.93 dB on 0.12 % of the time
+2880000 samples = 60.000 s, -13.30 LUFS, true peak -1.90 dBTP, song gain -1.50 dB, deepest safety limiting -0.93 dB on 0.12 % of the time
 from 5.64 s to the end the song under the effects is the approved WAV at that one gain: largest deviation 2.2e-15
 narration 0.04-5.38 s, speech band of the song 6.5 dB back (after the drop 11.5), everything else 3.0 (2.0); voice against song in the speech band 300-4000 Hz while he speaks: median +10.2 dB, weakest tenth +3.7 dB; after the drop median +8.9 dB, weakest tenth +1.1 dB
 effects -16.0 dB under the song; the last half second is -0.00 dB against the song alone (no fade, no closing sound)
@@ -205,15 +205,17 @@ effects -16.0 dB under the song; the last half second is -0.00 dB against the so
  48.190  -21 dB  timbers
  48.400  -11 dB  water over us
  48.600  -18 dB  it drains
- 48.970  -14 dB  the rope runs through his hands
- 49.070  -14 dB  he holds it
- 49.410  -16 dB  spray over the rail
- 49.410  -10 dB  the sail cracks
+ 48.700  -15 dB  they haul
+ 48.880  -13 dB  spray over the rail
+ 49.050  -22 dB  calm: only the hull
+ 49.100  -20 dB  the rag comes down
+ 49.320  -20 dB  fog
  49.960  -10 dB  ship's biscuit in the bowl
  50.000  -17 dB  the hull works
+ 50.180  -20 dB  a sick hand at the edge of a hammock
  50.180  -15 dB  the lantern jerks
  50.620  -19 dB  the hull
- 51.050  -17 dB  the flame goes out
+ 51.070  -17 dB  the flame goes out
  51.206  -8 dB  the crate lands
  51.420  -16 dB  hands on the lid
  51.460  -19 dB  the tackle
