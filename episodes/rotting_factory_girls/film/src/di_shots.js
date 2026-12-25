@@ -2,7 +2,7 @@
 // THE ROTTING FACTORY GIRLS · shots 10, 11, 12 (the dipping room, the lane of racks, dinner) and 33, 34, 35 (nothing has changed; the years; the lid)
 // ============================================================================
 'use strict';
-function diInit() { for (const w of ['gas', 'cold']) { diGet('back' + w, () => diBackArt(w)); diGet('slab' + w, () => diSlabArt(w)); } diGet('panagas', () => diPanArt('a', 'gas')); diGrime(); diVap(DIVC); diGet('dinB', diDinnerBack); diGet('dinF', diDinnerBench); DILT(); diLaneEnd(); }
+function diInit() { for (const w of ['gas', 'cold']) { diGet('back' + w, () => diBackArt(w)); diGet('slab' + w, () => diSlabArt(w)); } diGet('panagas', () => diPanArt('a', 'gas')); diGrime(); diVap(DIVC); diGet('dinB', diDinnerBack); diGet('dinF', diDinnerBench); DILT(); diLaneEnd(); { /* the people behind the window: only where the stretch shows them */ const h = (location.hash || '').slice(1).split(',').map(Number); if (h.length < 2 || !(h[1] > h[0]) || h[0] < 57.36 && h[1] > 55.58) { for (let n = 0; n < DICHN.length; n++) diCheer(n); for (let i = 0; i < 3; i++) diFlying(i); } } }
 // ---------------------------------------------------------------- the room of shots 10, 33, 34
 // o: { world, win, flame, lamp, year.. (diBoard), pan }
 function diRoomBack(ctx, cam, t, o) { const S = DILIT[o.world || 'gas'], pr = camPr(cam); diWindow(ctx, cam, t, o.win || 'morning', { res: o.res, grime: o.win === 'feast' ? 0.62 : undefined }); diPut(ctx, diGet('back' + (o.world || 'gas'), () => diBackArt(o.world || 'gas')), 400, cam); if (o.win === 'feast') { const q = pr(DIW.x, DIW.y, DIW.z); diScr(ctx, q[0], q[1], 330, '#ffdc98', 0.55 * (o.bloom ?? 1)); }
