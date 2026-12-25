@@ -2,7 +2,7 @@
 window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
 window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#6a5a54';x.fillRect(0,0,1080,1920);const n=Math.floor(t+1e-6);const f=(window.PHART||{})[n];if(f)f(x,t-n,t);};
 </script><script>window.PHART={
-0:x=>{['organs','organs','zodiac','skel'].forEach((n,i)=>x.drawImage(phPage(n),(i%2)*540,Math.floor(i/2)*756,540,756));},
-1:x=>{['cells','urine','script','squat'].forEach((n,i)=>x.drawImage(phPage(n),(i%2)*540,Math.floor(i/2)*756,540,756));},
+0:x=>{['ills','veins','zodiac','organs'].forEach((n,i)=>x.drawImage(phPage(n),(i%2)*540,Math.floor(i/2)*756,540,756));},
+1:x=>{['ills','cells','urine','script'].forEach((n,i)=>x.drawImage(phPage(n),(i%2)*540,Math.floor(i/2)*756,540,756));},
 };
 </script></body></html>

@@ -185,14 +185,13 @@ effects -15.7 dB under the song; the last half second is -0.00 dB against the so
  37.660  -14 dB  the other
  37.800  -17 dB  she sets off
  37.985  -14 dB  his fingers slip
- 38.100  -19 dB  running steps
  38.130  -16 dB  a palm
  38.150  -10 dB  hip
+ 38.220  -16 dB  she runs
  38.240  -11 dB  shoulder
- 38.270  -17 dB  running steps
  38.300  -16 dB  head
- 38.440  -15 dB  running steps
- 38.580  -14 dB  running steps
+ 38.450  -14 dB  she runs
+ 38.620  -14 dB  she drops to her knees
  38.700  -17 dB  her hand on his shoulder
  38.830  -24 dB  candles
  38.830  -13 dB  a wick catches
