@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="scripts.js"></script><script>document.write(FILM_SCRIPTS.map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');const cam=t<1?{x:0,y:150,z:900,f:1500,hy:900}:{x:0,y:900,z:900,f:1300,hy:230};cySky(x,t,cam,{moon:t<1?[760,300,90]:[800,-200,90]});cyYard(x,cam,{t,light:[-160,180]});finish(x,t,{grade:'yard',vig:.6});};
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();const a=performance.now();cbYardInit();console.log('init',performance.now()-a);})();
+</script></body></html>

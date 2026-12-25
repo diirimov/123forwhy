@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="scripts.js"></script><script>document.write(FILM_SCRIPTS.map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.fillStyle='#6c7486';x.fillRect(0,0,1080,1920);const Y=[-1.5,-0.9,-0.45,0,0.45,0.9,1.5];Y.forEach((y,i)=>{cbHead(x,150+(i%4)*260,170+Math.floor(i/4)*330,2.7,{yaw:y,pitch:.95,t});cbHead(x,150+(i%4)*260,860+Math.floor(i/4)*330,2.5,{yaw:y,pitch:.45,skin:'mask',hat:1,t});});cbHead(x,900,500,2.6,{yaw:.1,pitch:.95,roll:1.1,t});cbHead(x,250,1620,4,{yaw:1.5,pitch:.12,t,open:.6});cbHead(x,700,1620,4,{yaw:1.5,pitch:.12,skin:'mask',hat:1,t});};
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
+</script></body></html>

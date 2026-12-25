@@ -1,0 +1,4 @@
+// node tools/same.js PAGE "t1,t2" : the same moment drawn cold and again after 40 other frames must be the same picture
+const {chromium}=require('playwright');const path=require('path');(async()=>{const b=await chromium.launch();const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+path.resolve(process.argv[2]));await p.evaluate(()=>window.ready);const T=process.argv[3].split(',').map(Number);
+const h=()=>p.evaluate(T=>T.map(t=>{renderFrame(t);const d=document.getElementById('c').getContext('2d').getImageData(0,0,1080,1920).data;return Array.from(d.filter((_,i)=>i%7===0));}).map(a=>{let q=0;for(const v of a)q=(q*31+v)>>>0;return q;}),T);
+const A=await h();await p.evaluate(T=>{for(let i=0;i<36;i++)renderFrame(T[i%T.length]+(i%5)*.037);},T);const B=await h();console.log(T.map((t,i)=>t+(A[i]===B[i]?' same':' DIFFERENT')).join('  '));await b.close();})();

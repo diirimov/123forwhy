@@ -1,0 +1,24 @@
+720000 samples, -12.90 LUFS, true peak -1.39 dBTP; song gain 0 dB, no limiting
+effects sit 26.0 dB under the song on average; 62 % of the samples are exactly the approved file
+time    dB to song  effect
+ 0.000   -15  earth trickles into the grave
+ 0.270   -17  feathers draw back
+ 1.190   -17  the feather touches the linen
+ 1.763   -20  the lantern on its ring
+ 2.204   -20  the lantern on its ring
+ 2.600   -13  linen over stone
+ 2.880   -13  linen over stone
+ 3.140   -13  linen over stone
+ 3.320   -13  linen over stone
+ 5.289   -16  his steps in the grass
+ 5.730   -16  his steps in the grass
+ 6.171   -16  his steps in the grass
+ 6.611   -16  his steps in the grass
+ 7.050   -15  his step
+ 7.490   -16  he stops
+ 9.240   -17  the sleeve goes up
+10.620   -19  the glove stops
+11.030   -13  the flame leans away
+11.480   -16  the hand sinks
+12.450   -17  the neck begins to turn
+13.440   -15  and turns too far

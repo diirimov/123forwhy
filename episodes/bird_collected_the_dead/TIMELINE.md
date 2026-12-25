@@ -1,12 +1,14 @@
 # Final timeline, locked to BIRD_THE_COLLECTOR_67S
 
+Changed 2026-12-25 after the owner's approval of stage 2: the creature repeats the doctor's greeting in the nest (49.37), the mask under the feathers (62.59) stays a silent picture without a caption, the last captions are "It isn't resting." and "It's hatching."
+
 67.000 s = 38 bars = 152 beats = 4020 frames. One bar 1.763 s, one beat 0.441 s. All times are bar lines, beats or notes of the finished song (`music/full/BIRD_THE_COLLECTOR_67S_CUES.csv` has every accent with its frame).
 Rule for the whole film: **people move on drums, the creature moves on the flute.**
 
 ## Act 1. The mistake (bars 1-11)
 | Time | Bar | Music | Picture and acting | On screen |
 |---|---|---|---|---|
-| 0.00 | 1 | the call, plucked | From above: a white feather sinks into an open grave. It lands on an empty shroud on "Death" (1.20) | the spoken line, word by word |
+| 0.00 | 1 | the call, plucked | From the bottom of a grave: the creature leans over the edge, long fingers on the earth, listens and draws back; a white feather falls (added in stage 3 for a stronger first frame). 0.79 from above: the feather lands on an empty shroud on "Death" (1.20) | the spoken line, word by word |
 | 1.50 | 1-2 | kick, bass | A gravedigger's lantern swings: a second open grave, a third, one per beat | |
 | 2.42 | 2 | | Very long fingers draw a shroud over the churchyard wall, unhurried, like folding linen | |
 | 3.53 | 3 | | Crane up on "graves": the whole churchyard lies open | |
@@ -45,7 +47,7 @@ Rule for the whole film: **people move on drums, the creature moves on the flute
 | 44.08 | 26 | **THE SHELL**: low call, bell, tapping from inside | He brushes the snow from a hand. The skin moves. A small white feather comes through | It was hatching them. |
 | 45.84 | 27 | the tapping runs | Hands along the ring twitch, one after another. The hand closes round his finger | |
 | 47.61 | 28 | crack; drums and violins run | A shadow falls over him. In the ring one place is empty, and it has his size | One nest was still empty. |
-| **49.37** | 29 | **THE NEST: the call in F major** | It lowers its enormous beak and lays it against his (50.03), as a mother bird does | |
+| **49.37** | 29 | **THE NEST: the call in F major** | It raises its long hand exactly as he did at 9.26, on the same hoo-hoo-HOO of the returning flute (50.03); same side view, same framing, so that nobody can miss it. Then it lowers its beak against his, as a mother bird does | |
 | 51.13 | 30 | warm strings, harp | The wing opens. Inside it is warm and gold. His hands sink; for a moment it is a comfort | |
 | 52.90 | 31 | the highest tender note at 53.99 | One long finger lifts the hat from his head. Behind the glass his eye is wet. He does not run | |
 | 54.66 | 32 | **major turns into minor at 55.76** | The wing closes. White covers the last black. The lantern tips into the snow and goes out at 55.98 | |
@@ -59,11 +61,11 @@ Rule for the whole film: **people move on drums, the creature moves on the flute
 | **59.95** | 35 | **DROP 3** | The picture everybody knows: pale mountains, washed colours, a white tear in the signal, the bird seated, staring past us. A dead lantern in the snow beside it | You have seen this photo. |
 | 61.71 | 36 | the call, lower | Slow push in. On hoo-hoo-HOO it turns its head to the camera | |
 | **62.59** | 36 | **everything falls away but the drum. The low voice from the ridge answers alone, and at 63.14 it breaks upward into the bird's voice** | A gust lifts the feathers: black leather, a green brass ring, cracked glass, and the doctor's eye. It looks at us. On the break of the voice a white lid slides across it from the side, as birds blink. No text: the picture says it first | |
-| **63.47** | 37 | **everybody: both birds call together** | Wide: behind it in the fog, on every peak, others are sitting up, hundreds | That is not the Collector. / That is the doctor. (second line at 64.14) |
-| 65.24 | 38 | the last line climbs home, last chord at 66.56, the beak rattles | Back to the photograph: it sits on its mountain and looks into the distance. At the last chord it is completely still. One feather comes loose and falls: frame 0 | (until 66.6) |
+| **63.47** | 37 | **everybody: both birds call together** | Wide: behind it in the fog, on every peak, others are sitting up, hundreds | It isn't resting. |
+| 65.24 | 38 | the last line climbs home, last chord at 66.56, the beak rattles | Back to the photograph: it sits on its mountain and looks into the distance. At the last chord it is completely still. One feather comes loose and falls: frame 0 | It's hatching. |
 
 ## Captions
-12 captions besides the spoken line, the title and the numbers; 2.1 to 3.2 s each, at most two lines, never on a cut, never over a face or a hand. "Everything important in the picture first, then the word."
+13 captions besides the spoken line, the title and the numbers; 2.1 to 3.2 s each (the two short last ones 1.5 s), at most two lines, never on a cut, never over a face or a hand. "Everything important in the picture first, then the word."
 | Text | From | To |
 |---|---|---|
 | A doctor met a colleague at night. | 7.25 | 10.00 |
@@ -77,7 +79,8 @@ Rule for the whole film: **people move on drums, the creature moves on the flute
 | It was hatching them. | 44.90 | 47.30 |
 | One nest was still empty. | 47.85 | 50.30 |
 | You have seen this photo. | 60.10 | 62.40 |
-| That is not the Collector. / That is the doctor. | 63.60 | 66.60 |
+| It isn't resting. | 63.60 | 65.10 |
+| It's hatching. | 65.30 | 66.80 |
 
 ## Shot sizes and rhythm
 About 46 shots. Close-ups and extreme close-ups: 0.00, 2.42, 10.58 (four), 14.11, 28.21, 31.74, 40.11, 45.84, 50.03, 53.99, 59.07, 62.59. Wide: 3.53, 5.29, 33.50, 40.55, 56.42, 59.95, 63.47, 65.24. Over the shoulder: 7.05, 26.45, 47.61. From above: 0.00, 40.55.
