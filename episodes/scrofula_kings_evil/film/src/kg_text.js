@@ -70,4 +70,4 @@ cap(50.90, 52.76, ['Often, tuberculosis.'], ['tuberculosis'], { hlCol: KC_R, siz
 cap(52.92, 54.72, ['Today, antibiotics', 'can treat it.'], ['antibiotics'], { hlCol: KC_N, size: 84 });
 cap(54.86, 56.38, ['But in 1660 alone...'], ['1660'], { hlCol: KC_G, size: 84 });
 cap(57.313, 58.205, ['Received', 'the royal touch.'], ['royal', 'touch'], { hlCol: KC_G, size: 88 });
-cap(58.212, 59.98, ['6,725 people received', 'the royal touch.'], ['6,725', '6725'], { hlCol: KC_G, size: 80 });
+cap(58.30, 59.90, ['6,725 people received', 'the royal touch.'], ['6,725', '6725'], { hlCol: KC_G, size: 80 });
