@@ -57,9 +57,9 @@ for i in range(3): put(kb(5, 8 + 2 * i) + .02, hoof(i), -18, .5, "a cart horse")
 # it grows
 for b in range(4): put(kb(6, 4 * b) + .02, scrape(.24, b), -18, .2, "the plane")
 for i in range(4): put(kb(7, 4 * i), pat(), -15, (-.2, .2)[i % 2], "his steps")
-put(17.9, whoosh(.3, 260, 2200, .6), -17, 0, "a season passes"); put(18.35, whoosh(.3, 260, 2200, .6), -17, 0, "a season passes"); put(kb(8, 9), add(.3, (0, 1, tick(.9)), (.16, .5, tick(1.2)), (.24, .3, tick(1.4))), -11, .2, "the button jumps off"); put(kb(9, 15) - .04, cloth(.22, 400, 3000), -12, 0, "the cloth over the mirror")
+put(17.38, whoosh(.3, 260, 2200, .6), -17, 0, "a season passes"); put(17.96, whoosh(.3, 260, 2200, .6), -17, 0, "a season passes"); put(kb(8, 9), add(.3, (0, 1, tick(.9)), (.16, .5, tick(1.2)), (.24, .3, tick(1.4))), -11, .2, "the button jumps off"); put(kb(9, 15) - .04, cloth(.22, 400, 3000), -12, 0, "the cloth over the mirror")
 # complications
-put(22.5, cloth(1.2, 700, 3200), -21, 0, "linen unwinds"); put(24.9, slosh(.5, 3), -20, .3, "water"); put(25.98, wind(1.7, 11, .2, .3), -21, 0, "a grey morning"); put(27.95, add(.4, (0, 1, knock(1.3)), (.224, .9, knock(1.35))), -12, -.3, "nails"); put(28.7, flutter(.85, 13, 4), -15, 0, "the sheet tears loose")
+put(22.5, cloth(1.2, 700, 3200), -21, 0, "linen unwinds"); put(24.9, slosh(.5, 3), -20, .3, "water"); put(25.98, wind(1.7, 11, .2, .3), -21, 0, "a grey morning"); put(27.985, add(.4, (0, 1, knock(1.3)), (.224, .9, knock(1.35))), -12, -.3, "nails"); put(28.7, flutter(.85, 13, 4), -15, 0, "the sheet tears loose")
 # the journey, the palace
 put(29.56, wind(1.8, 14, .05, .4), -20, 0, "night wind")
 for i in range(8): put(bt(66 + i / 1.0) if i < 4 else bt(66 + i), pat(), -17, (-.4, .4)[i % 2], "many feet")
@@ -70,7 +70,7 @@ put(kb(19, 8), add(.4, (0, 1, pat()), (.02, .6, cloth(.3))), -14, 0, "one knee")
 # under the skin
 put(45.55, whoosh(.5, 120, 900, .5), -13, 0, "through the skin"); put(47.46, slosh(.5, 7), -21, -.2, "vessels"); put(49.26, slosh(.6, 9), -21, .2, "deeper"); put(52.70, whoosh(.6, 300, 2600, .5), -16, 0, "a clean tide")
 # the ending
-put(54.7, wind(1.6, 31, .3, .4), -21, 0, "above the palace"); put(58.25, fire(1.6, 7, 13), -21, .4, "the wick again"); put(58.42, clink(1.05), -17, 0, "the coin in his hand"); put(59.20, cloth(.3), -20, 0, "fingers to the neck")
+put(54.7, wind(1.6, 31, .3, .4), -21, 0, "above the palace"); put(58.25, fire(1.6, 7, 13), -21, .4, "the wick again"); put(58.42, clink(1.05), -17, 0, "the coin in his hand"); put(59.36, cloth(.3), -20, 0, "a hand to the neck"); put(59.62, add(.4, (0, 1, cloth(.35)), (.03, .35, clink(1.05))), -20, 0, "the coin under the shirt")
 ov = lambda x: resample_poly(x, 4, 1, axis=0)
 y = mus + fx; pk = np.abs(ov(y)).max(); CEIL = db(-1.75)
 if pk > CEIL:                                                                        # the few places where an effect meets a peak of the song: the effect gives way, never the song

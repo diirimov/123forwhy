@@ -33,17 +33,17 @@ song -11.2 LUFS, film -11.1 LUFS, effects alone -31.1 LUFS, true peak -1.76 dB
  16.139   -18 dB  the plane
  16.587   -18 dB  the plane
  17.015   -15 dB  his steps
+ 17.380   -17 dB  a season passes
  17.463   -15 dB  his steps
- 17.900   -17 dB  a season passes
  17.910   -15 dB  his steps
- 18.350   -17 dB  a season passes
+ 17.960   -17 dB  a season passes
  18.358   -15 dB  his steps
  19.813   -11 dB  the button jumps off
  22.236   -12 dB  the cloth over the mirror
  22.500   -21 dB  linen unwinds
  24.900   -20 dB  water
  25.980   -21 dB  a grey morning
- 27.950   -12 dB  nails
+ 27.985   -12 dB  nails
  28.700   -15 dB  the sheet tears loose
  29.552   -17 dB  many feet
  29.560   -20 dB  night wind
@@ -77,4 +77,5 @@ song -11.2 LUFS, film -11.1 LUFS, effects alone -31.1 LUFS, true peak -1.76 dB
  54.700   -21 dB  above the palace
  58.250   -21 dB  the wick again
  58.420   -17 dB  the coin in his hand
- 59.200   -20 dB  fingers to the neck
+ 59.360   -20 dB  a hand to the neck
+ 59.620   -20 dB  the coin under the shirt
