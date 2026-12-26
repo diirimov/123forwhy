@@ -51,3 +51,4 @@ Lessons from making V2:
 - A fresh critic with crops at 100 % found 17 real faults in shots that had passed V1: sleeves ending in blocks, arms without a body, necks as tubes, hands that hold nothing. Do this BEFORE delivering, not after.
 - On all fours, hips above the shoulders look comic: keep them level.
 - Ten agents at once ran into the usage limit; two waves with short, precise orders were enough.
+- Delivered 2026-12-26: JIAO_QI_FULL_V2_1080P60.mp4 (3600 frames, 13.2 Mbit/s video, sound identical to V1 bit for bit). No verdict yet.
