@@ -1,6 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=['pc_set','pc_shots']</script><script src="lab/_page.js"></script><script>
-window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();pcInit();
-const T={},N={};const wrap=(n)=>{const f=eval(n);const g=function(...a){const s=performance.now();const r=f.apply(this,a);T[n]=(T[n]||0)+performance.now()-s;N[n]=(N[n]||0)+1;return r;};eval(n+'=g');};
-['scFig','litLayer','pcCourt','pcMan','pcFeet','pcNearDraw','pcVolume','pcFanGround','pcMirror','fogBank','pcHeadB','jrCape','pcGuard','pcCoach','motes'].forEach(n=>{try{wrap(n);}catch(e){console.error(n,e.message);}});
-const R=window.renderFrame;window.renderFrame=t=>{for(const k in T){delete T[k];delete N[k];}const s=performance.now();R(t);document.getElementById('c').getContext('2d').getImageData(0,0,1,1);console.error(t,Math.round(performance.now()-s),Object.entries(T).sort((a,b)=>b[1]-a[1]).map(q=>q[0]+' '+Math.round(q[1])+'/'+N[q[0]]).join(' | '));};})();
-</script></body></html>

@@ -1,4 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['pc_set']</script><script src="lab/_page.js"></script><script>
-window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();pcNearCast();
-window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#6a7494';x.fillRect(0,0,1080,1920);let k=0;for(const hx of [24,27,30])for(const z of [0,6,12,18]){const cam={x:0,y:140,z:900,f:900*4.4,hy:330+(k%4)*470};const F=pcBehind({id:'vBo',x:(Math.floor(k/4)-1)*78,z:0,yaw:Math.PI,pose:PZ({pel:[0,93,0],R:{h:[-hx,85,z],el:[-.5,-1,t<1?.3:-.3],pose:'relax'},L:{h:[hx,85,z],el:[.5,-1,t<1?.3:-.3],pose:'relax'}}),face:{},Lt:LT.night},t);x.save();x.beginPath();x.rect(0,(k%4)*470,1080,470);x.clip();scFig(x,cam,F,t);x.restore();k++;}};})();
-</script></body></html>
