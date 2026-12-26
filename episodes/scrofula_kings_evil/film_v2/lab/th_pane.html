@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_set']</script><script src="lab/_page.js"></script><script>
+// paintings of the hall, flat: t = index, decimals = zoom window
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();const L=[[()=>thWallPane(-1),0,0,0.72],[()=>thWallPane(-1),0,0,1.8],[()=>thWallPane(-1),300,0,1.8],[()=>thUpPane(-1),0,0,1.4],[()=>thGalPane(),0,0,1.8],[()=>thCorPane(),0,0,2],[()=>thSofPane(),0,0,3],[()=>thCeilPane(),0,0,0.9],[()=>thCeilPane(),0,1300,0.9],[()=>thEndPane(),0,0,0.9],[()=>thEndPane(),300,300,1.8],[()=>thFloorPane(),0,0,0.9],[()=>thCarpPane(),0,0,4],[()=>thBackPane(),0,0,2.4],[()=>thArms(),0,0,4],[()=>thChairPane(),0,0,6]];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#4a5a50';x.fillRect(0,0,1080,1920);const [f,X,Y,k]=L[Math.round(t)],M=f();x.imageSmoothingQuality='high';x.drawImage(M.c,-X*k,-Y*k,M.cw*k,M.ch*k);};})();
+</script></body></html>

@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['pc_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();const a=performance.now();const F=pcFrontPaint(0.62);const b=performance.now();const D=pcMood(F,{mul:[[0,'#5a6aa8'],[1,'#2c3462']],over:x=>pcWindowsLit(x,1)});console.error('front',Math.round(b-a),Math.round(performance.now()-b));
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8a94b0';x.fillRect(0,0,1080,1920);const I=t>=10?D:F,q=t%10;if(q<1){const s=1080/PCFW;x.drawImage(I,0,200,1080,PCFH*s);}else{const [X,Y,s]=q<2?[1300,3000,0.62]:q<3?[1300,1800,0.62]:[1300,900,0.62];x.drawImage(I,540-X*s,960-Y*s,PCFW*s,PCFH*s);}};})();
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="scripts.js"></script><script>document.write(ENGINE.concat(window.MORE||[]).map(f=>`<script src="${f==="kg_cast"&&!/live=1/.test(location.search)?"src/kg_cast":"src/"+f}.js"><\/script>`).join(""))</script><script>
+// Thomas close up. t = index into a list of cases; query ?case=name
+const Q=new URLSearchParams(location.search),CASE=Q.get('c')||'yaw',ID=Q.get('id')||'tomS',LG=Q.get('l')||'day';
+const bg=(x,c)=>{x.setTransform(1,0,0,1,0,0);x.fillStyle=c||'#5a5048';x.fillRect(0,0,1080,1920);};
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');bg(x);
+ let F={id:ID,x:0,z:0,yaw:0,Lt:LT[LG]||LT.day,face:Object.assign({},PF.kcCalm),pose:PZ({})},hs=1.7,sy=760;
+ if(CASE==='yaw'){F.pose=PZ({hyaw:t});F.face.scrof=+(Q.get('s')??1);}
+ if(CASE==='scrof'){F.pose=PZ({hyaw:+(Q.get('y')??-0.35)});F.face.scrof=t;}
+ if(CASE==='face'){const k=Object.keys(PF).filter(q=>q.startsWith('kc'));F.face=Object.assign({},PF[k[Math.round(t)%k.length]]);F.pose=PZ({hyaw:+(Q.get('y')??-0.2)});}
+ if(CASE==='body'){F.yaw=t;hs=0.34;sy=520;}
+ F.sway=[0,0];if(Q.get('hs'))hs=+Q.get('hs');const cam=CASE==='body'?{x:0,y:100,z:560,f:4600,hy:1000}:headCam(F,hs,540,sy,{d:180});
+ const draw=c=>scFig(c,cam,F,CASE==='time'?t:1.0);if(LG==='raw')draw(x);else litLayer(x,draw,LIGHT[LG](1,{}));};})();
+</script></body></html>

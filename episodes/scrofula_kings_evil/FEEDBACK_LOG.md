@@ -52,3 +52,8 @@
 ## 2026-12-26, SCROFULA_FULL_V1 delivered
 - `SCROFULA_FULL_V1_1080P60.mp4`, film sources in `film/`, song in `music/full/`. No verdict yet.
 - Changed after the first full render: geese and clouds between the antibiotic scene and the palace (a quarter of a second of empty sky), his walk at 14.9 s, the button's flight at 19.9 s, captions of the royal touch moved onto their actions.
+
+## 2026-12-26, V1 approved overall, final polish V2 ordered
+> The overall animation is approved. I really like the visual direction, historical atmosphere, character design, palace sequence and medical illustrations. (...) The background music during the narrator introduction is still too quiet. I want the music to be clearly audible from the very first frame.
+
+- Full text: `BRIEF_V2_POLISH.md`. Five points: opening music +5 to +7 dB, shorter dark transition before the drop, stronger mirror acting, 6,725 held at least two seconds, checks on the exported file. The music after the drop and the other scenes stay as they are.

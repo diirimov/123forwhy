@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['md_set','md_shots']</script><script src="lab/_page.js"></script><script>
+// a bench for single paintings: still.js passes "VIEW = (x, t) => {...}" as the script to run first; SHEET('key', scale) shows a finished sheet
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();window.SHEET=(S,k=1,bg='#241026')=>{const c=document.getElementById('c');c.width=Math.ceil(S.w*k);c.height=Math.ceil(S.h*k);const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(S.c,0,0,c.width,c.height);};window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);window.VIEW(x,t);};})();
+</script></body></html>

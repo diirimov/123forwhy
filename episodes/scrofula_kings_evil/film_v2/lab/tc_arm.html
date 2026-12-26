@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1400"></canvas><script>window.LAB=1;window.MORE=['tc_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();tcInit();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8a5c44';x.fillRect(0,0,1920,1400);
+const arm=(X,Y,U,h,a)=>{const O=Object.assign({lx:0.5,t,rings:TC_RINGS},h),A=Object.assign({dir:(h.ang||0)+Math.PI,lx:0.5,t},a);tcArm(x,X,Y,U,Object.assign({part:'back'},A));tcHand(x,X,Y,U,O);tcArm(x,X,Y,U,A);};
+arm(620,330,480,{ang:2.75,roll:0.5,side:1,pose:'touch'},{dir:-0.42,bend:0.1});
+arm(1560,900,420,{ang:-2.5,roll:0.6,side:-1,pose:'cheek'},{dir:0.5,bend:0.5});
+arm(520,1000,420,{ang:-1.9,roll:1.2,side:1,pose:'cheek'},{dir:1.0,bend:-0.5});
+};})();
+</script></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_set','th_shots']</script><script src="lab/_page.js"></script><script>
+// t < 10: heads from the side; t >= 38: Thomas and the king of R1 on a plain ground
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();kcInit();thInit();console.log(JSON.stringify((({hw,crown,chin,ny,my,mw,nw,by,neck,lipT})=>({hw,crown,chin,ny,my,mw,nw,by,neck,lipT}))(JF.tomC)));
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#8a5a44';x.fillRect(0,0,1080,1920);
+if(t<10){const P=JF.tomC;litLayer(x,c=>{thProfile(c,P,300,420,1.25,{pitch:0.0,lookY:-0.3,...PF.kcAwe},1,LT.gold,t,{neck:[270,780]});thProfile(c,P,800,420,1.25,{pitch:-0.2,scrof:0.85,...PF.kcAwe},-1,LT.gold,t,{neck:[840,780],ear:1});thProfile(c,P,300,1250,1.0,{pitch:0.6,...PF.kcPlead},1,LT.gold,t,{neck:[230,1500]});thHat(c,900,1650,9,0.2,t);thHeadB(c,P,800,1250,1.0,{kind:'mane',lx:0.35},t);},LIGHT.gold(t,{mul:'#b89088'}));}
+else{const cam=window.thR1cam?thR1cam(t):null;litLayer(x,c=>{const L=[thKing(t),thTom(t)];for(const f of L)thFig(c,cam,f,t);},LIGHT.gold(t,{mul:'#b89088'}));}};})();
+</script></body></html>
