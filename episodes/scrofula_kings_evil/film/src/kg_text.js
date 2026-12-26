@@ -47,8 +47,8 @@ POSTFN.push((ctx, t) => { if (t < NUM.a || t >= NUM.z) return; const u = t - NUM
 // ---------------------------------------------------------------- captions, word for word from the brief, in the channel's approved style
 const KC_R = '#ff5a46', KC_G = '#f2c063', KC_N = '#8fe08a', KC_V = '#d69cff';
 cap(0.12, 1.11, ['In 1660,'], ['1660'], { hlCol: KC_G, size: 104 });
-cap(1.23, 2.03, ['thousands believed'], ['thousands'], { hlCol: KC_G, size: 88 });
-cap(2.07, 2.83, ['only a king'], ['king'], { hlCol: KC_G, size: 104 });
+cap(1.23, 1.96, ['thousands believed'], ['thousands'], { hlCol: KC_G, size: 88 });
+cap(2.08, 2.74, ['only a king'], ['king'], { hlCol: KC_G, size: 104 });
 cap(2.85, 4.34, ['could cure', 'this disease.'], ['disease'], { hlCol: KC_R, size: 92 });
 cap(8.20, 10.55, ['It started with', 'a small lump.'], ['lump'], { hlCol: KC_R, size: 84 });
 cap(10.80, 12.35, ['Painless.'], ['Painless'], { hlCol: KC_G, size: 100 });
@@ -69,5 +69,5 @@ cap(48.45, 50.68, ['The real cause', 'was bacteria.'], ['bacteria'], { hlCol: KC
 cap(50.90, 52.76, ['Often, tuberculosis.'], ['tuberculosis'], { hlCol: KC_R, size: 84 });
 cap(52.92, 54.72, ['Today, antibiotics', 'can treat it.'], ['antibiotics'], { hlCol: KC_N, size: 84 });
 cap(54.86, 56.38, ['But in 1660 alone...'], ['1660'], { hlCol: KC_G, size: 84 });
-cap(57.313, 58.205, ['Received', 'the royal touch.'], ['royal', 'touch'], { hlCol: KC_G, size: 88 });
+cap(57.313, 58.17, ['Received', 'the royal touch.'], ['royal', 'touch'], { hlCol: KC_G, size: 88 });
 cap(58.30, 59.90, ['6,725 people received', 'the royal touch.'], ['6,725', '6725'], { hlCol: KC_G, size: 80 });
