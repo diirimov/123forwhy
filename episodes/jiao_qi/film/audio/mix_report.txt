@@ -1,0 +1,46 @@
+song -11.0 LUFS, film -11.0 LUFS, effects alone -29.9 LUFS, true peak -1.78 dB
+  0.285   -15 dB  the toes clench
+  0.660   -21 dB  he starts
+  1.360   -22 dB  night air
+  1.620   -21 dB  feet of the others
+  1.930   -21 dB  feet of the others
+  2.240   -21 dB  feet of the others
+  2.550   -21 dB  feet of the others
+  2.860   -21 dB  feet of the others
+  3.000   -15 dB  his step
+  3.160   -17 dB  the knee gives way
+  3.170   -21 dB  feet of the others
+  3.360   -18 dB  he catches the post
+  5.550   -13 dB  knees on the stone
+  5.700   -13 dB  his hands
+  5.980   -17 dB  a lantern falls
+  6.120   -20 dB  and rolls
+  6.300   -18 dB  he tries to rise
+  7.200   -18 dB  wet stone under his fingers
+  7.620   -20 dB  the leg drags
+  8.300   -19 dB  the straps
+  8.930   -18 dB  the sandal comes off
+  9.140   -16 dB  it is put down
+  9.520   -21 dB  fingers press
+  9.930   -20 dB  and again
+ 10.360   -18 dB  he rubs the leg
+ 10.584   -17 dB  he rubs the leg
+ 10.808   -17 dB  he rubs the leg
+ 11.032   -16 dB  he rubs the leg
+ 11.256   -16 dB  he rubs the leg
+ 11.780   -14 dB  toward the skin
+ 12.090   -19 dB  through the skin
+ 12.425   -25 dB  small legs
+ 12.649   -25 dB  small legs
+ 12.873   -25 dB  small legs
+ 13.097   -25 dB  small legs
+ 13.321   -25 dB  small legs
+ 13.545   -25 dB  small legs
+ 13.769   -25 dB  small legs
+ 13.930   -17 dB  he scratches
+ 14.079   -17 dB  he scratches
+ 14.228   -17 dB  he scratches
+ 14.377   -17 dB  he scratches
+ 14.526   -17 dB  he scratches
+ 14.675   -17 dB  he scratches
+ 14.824   -17 dB  he scratches

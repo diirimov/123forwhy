@@ -11,3 +11,9 @@
 - A modelled pipa string was heard as a cowbell by a listener network, a gong with a rising pitch as a siren, a cheap erhu as howling. All three were dropped.
 - Women's choir: a soft and a strong take of the same note, left and right, are heard as a choir; one kind alone is not. Forte takes keep the ring of an open "Aaah" at every pitch. Short shouts need at least a fifth of a second and four voices, or they are heard as a sigh.
 - pyloudnorm reads a mono file 3 dB lower than the same signal in stereo: the narrator came out louder than the drop until the finished files were measured.
+
+## 2026-12-26, V1 THE FORBIDDEN DYNASTY approved; opening animation ordered
+> MUSIC VERSION 1 — THE FORBIDDEN DYNASTY IS APPROVED. Use the approved V1 music and narration exactly as they are.
+
+- LOCKED: `music/previews/JIAO_QI_V1_FORBIDDEN_DYNASTY.wav` (md5 f15d81028f3ceaf0674b52deac2ac6c5). V2 and V3 were not chosen.
+- Ordered: the first 15 s as an animated preview, then stop for approval. Brief word for word: `BRIEF_OPENING.md`. Plan: `film/FILM_PLAN.md`.

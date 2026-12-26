@@ -1,0 +1,16 @@
+"""python3 make_beats.py : the approved V1 (music/previews) as numbers for the picture -> ../src/ji_beats.js. Notes from the score, loudness from the approved WAV itself; the drop is checked in the waveform"""
+import os, sys, json
+import numpy as np, soundfile as sf
+H = os.path.dirname(os.path.abspath(__file__)); P = os.path.normpath(H + "/../../music/previews"); sys.path.insert(0, P + "/source")
+import v1_dynasty as V
+from jq import line, grid
+C = V.C; y, sr = sf.read(f"{P}/JIAO_QI_V1_FORBIDDEN_DYNASTY.wav"); mu, _ = sf.read(f"{P}/music_only/JIAO_QI_V1_FORBIDDEN_DYNASTY_MUSIC.wav"); J = json.load(open(f"{P}/cues/JIAO_QI_V1_FORBIDDEN_DYNASTY_BEATS.json")); Z = 15.
+from scipy.signal import butter, sosfilt
+lo = np.abs(sosfilt(butter(4, 110, "low", fs=sr, output="sos"), mu.mean(1))); a = int((C.drop - .15) * sr); w = lo[a:a + int(.3 * sr)]; on = a + int(np.argmax(w > .45 * w.max())); print("drop in the score %.4f s, first deep kick in the waveform %.4f s" % (C.drop, on / sr))
+r3 = lambda v: round(float(v), 3); ok = lambda L: [q for q in L if q[0] < Z + .5]; bars = range(-3, 7); F = V.FORM
+lead = ok([[r3(e["t"]), e["m"], r3(e["d"])] for b in range(0, 7) for e in line(C, b, V.LEAD[F[b]])]); T = {-3: "0 4 F#5 | 4 2 E5 | 6 2 F#5 | 8 4 B5 | 12 2 A5 | 14 2 F#5", -2: "0 4 E5 | 4 2 F#5 | 6 2 E5 | 8 4 D5 | 12 2 B4 | 14 2 D5", -1: "0 3 E5 | 3 3 F#5 | 6 2 A5 | 8 2 B5 | 10 2 E6"}; hint = [[r3(max(e["t"], 0)), e["m"], r3(e["d"])] for b in T for e in line(C, b, T[b])]
+tang = ok([[r3(C.t(b, s)), r3(v)] for b in range(7) for s, v in grid("...4..6....5..7." if b % 4 != 3 else "...4..6...5.6789")]) ; idrum = [[r3(max(C.t(b, s), 0)), r3(v)] for b, g in ((-3, "6.....4.7..4..5."), (-2, "9.....4.7..4..5."), (-1, "9..5..5.7..57.56")) for s, v in grid(g)]
+bass = [[r3(C.t(b, s))] for b in range(7) for s in ((2, 3, 6, 10, 11, 14) if b % 2 == 0 else (2, 5, 6, 9, 10, 13, 14)) if C.t(b, s) < 15.5]; dizi = ok([[r3(e["t"]), e["m"], r3(e["d"])] for b in range(7) for e in line(C, b, V.FLUTE.get(F[b], ""))]); reply = ok([[r3(e["t"]), e["m"], r3(e["d"])] for b in range(7) for e in line(C, b, V.REPLY.get(F[b], ""))]); choir = [[r3(max(C.t(b, s), 0)), 0, r3(C.d(b, s, 8))] for b in range(-3, 7) for s in (0, 8)]
+n = int(Z * 60) + 2; e = np.array([np.sqrt((mu[max(0, int((i / 60 - .02) * sr)):int((i / 60 + .03) * sr)] ** 2).mean()) for i in range(n)]); e = e / np.percentile(e, 92)
+GB = dict(bpm=134, drop=r3(C.drop), kicks=[r3(t) for t in V.KICKS if t < 15.5], claps=[r3(C.t(b, s)) for b in range(7) for s in (4, 12) if C.t(b, s) < 15.5], lead=lead, hint=hint, choir=choir, bass=[q[0] for q in bass], tang=tang, idrum=idrum, dizi=dizi, reply=reply, hits=[0., r3(C.drop), r3(C.t(1, 10)), r3(C.t(3, 10)), r3(C.t(4, 0))], staff=[r3(t) for t, v in tang if v > .6], words=J["words"], voice=J["narrator"], env=[round(float(min(v, 1.3)), 2) for v in e])
+open(H + "/../src/ji_beats.js", "w").write("// written by tools/make_beats.py from the score and the approved WAV (JIAO_QI_V1_FORBIDDEN_DYNASTY): seconds. lead, hint (guzheng under the narrator), dizi, reply (pipa) = [time, midi, length]; tang, idrum (temple drum) = [time, strength]; words = the narrator's words\nconst GB = " + json.dumps(GB, separators=(",", ":")) + ";\n"); print("lead", lead[:12], "words", J["words"])
