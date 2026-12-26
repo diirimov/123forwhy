@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['an_set','an_shots']</script><script src="lab/_page.js"></script><script>
+// looks at the cached paintings: renderFrame(t): windows on the man
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();anInit();
+const V=[[0,-89,10.2],[-20,-14,30],[-13,-42,27],[-11,-78,27],[0,-104,27],[1,-131,46],[14,-40,20],[24,-110,20]];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#0a1620';x.fillRect(0,0,1080,1920);const v=V[Math.floor(t)]||V[0],k=v[2]/ANU;x.setTransform(k,0,0,k,540-v[0]*ANU*k,800-v[1]*ANU*k);const c=(t%1)*1.2;for(const q of [4,3,2])anToe(x,q,c);if(v[1]>-20){anPut(x,anFootS());anPut(x,anSkinF());}else {anPut(x,anMan());if(v[1]<-120&&v[2]>40)anPut(x,anChestS());anPut(x,anRibS());anPut(x,anSkinS());}for(const q of [1,0])anToe(x,q,c);};})();
+</script></body></html>
