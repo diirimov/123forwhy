@@ -1,0 +1,92 @@
+{
+ "bpm": 136.0,
+ "bar_s": 1.7647058823529411,
+ "drop_s": 5.294117647058823,
+ "edit": [
+  {
+   "bar": 0,
+   "start": 0.0,
+   "egypt_bar": 0
+  },
+  {
+   "bar": 1,
+   "start": 1.7647,
+   "egypt_bar": 1
+  },
+  {
+   "bar": 2,
+   "start": 3.5294,
+   "egypt_bar": 28
+  },
+  {
+   "bar": 3,
+   "start": 5.2941,
+   "egypt_bar": 2
+  },
+  {
+   "bar": 4,
+   "start": 7.0588,
+   "egypt_bar": 3
+  },
+  {
+   "bar": 5,
+   "start": 8.8235,
+   "egypt_bar": 4
+  },
+  {
+   "bar": 6,
+   "start": 10.5882,
+   "egypt_bar": 5
+  },
+  {
+   "bar": 7,
+   "start": 12.3529,
+   "egypt_bar": 6
+  },
+  {
+   "bar": 8,
+   "start": 14.1176,
+   "egypt_bar": 7
+  },
+  {
+   "bar": 9,
+   "start": 15.8824,
+   "egypt_bar": 8
+  },
+  {
+   "bar": 10,
+   "start": 17.6471,
+   "egypt_bar": 9
+  }
+ ],
+ "narrator": {
+  "text": "In ancient Egypt, even death couldn't get you out of work.",
+  "voice": "Kokoro bm_george 1.02",
+  "start": 0.135,
+  "end": 3.918
+ },
+ "settings": {
+  "base_low": 1.5,
+  "base_mud": -1.2,
+  "base_high": 3.0,
+  "base_drums": 2.0,
+  "kick": -11.0,
+  "kick_24": -4.0,
+  "sub": -15.0,
+  "clap": -9.0,
+  "riq": -13.0,
+  "darb": -9.0,
+  "sagat": -17.0,
+  "frame": -9.0,
+  "roll": -6.5,
+  "qanun": -21.0,
+  "qanun_top": -24.0,
+  "duck_all": -5.0,
+  "duck_speech": -6.0,
+  "hole": -14.0,
+  "voice_lufs": -14.3,
+  "target": -12.2,
+  "ceiling": -1.5
+ },
+ "master_gain_db": 0.61
+}

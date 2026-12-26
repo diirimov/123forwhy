@@ -1,0 +1,16 @@
+"""python3 check.py [wav]: loudness over time, spectral balance against both supplied files, level of every layer, narrator over music, drop contrast. Numbers, not ears."""
+import os, sys, subprocess, numpy as np, soundfile as sf, pyloudnorm as pyln
+from scipy.signal import butter, sosfilt, resample_poly
+H = os.path.dirname(os.path.abspath(__file__)); A = H + "/.."; SR = 48000; M = pyln.Meter(SR); f = sys.argv[1] if len(sys.argv) > 1 else A + "/../WORKING_AFTER_DEATH_15S_AUDIO_DEMO.wav"
+y, _ = sf.read(f); dec = lambda p: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "2", "-ar", "48000", "-"], stdout=subprocess.PIPE).stdout, np.float32).reshape(-1, 2).astype(float); e = dec(A + "/input/Canary_Egypt_V2.mp3"); o = dec(A + "/input/Canary_Original_No_Hook.wav"); D = 5.294; B = 240 / 136
+rms = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); L = lambda x: M.integrated_loudness(x); band = lambda x, a, b: sosfilt(butter(4, [a, b], "band", fs=SR, output="sos"), x, axis=0)
+aac = f"/tmp/wad_{os.getpid()}.m4a"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-c:a", "aac", "-b:a", "192k", aac]); ya = dec(aac); os.remove(aac); tp = lambda x: 20 * np.log10(np.abs(resample_poly(x, 4, 1, axis=0)).max())
+print("%s: %.4f s, %d frames, %.2f LUFS, true peak %.2f dBTP, after AAC %.2f" % (os.path.basename(f), len(y) / SR, len(y), L(y), tp(y), tp(ya))); print("LUFS intro %.1f | first drop bars %.1f | last 3 s %.1f | mono fold-down %+.1f LU | phone (>300 Hz) %+.1f LU" % (L(y[:int(D * SR)]), L(y[int(D * SR):int((D + 2 * B) * SR)]), L(y[-3 * SR:]), L(np.repeat(y.mean(1)[:, None], 2, 1)) - L(y), L(sosfilt(butter(4, 300, "high", fs=SR, output="sos"), y, axis=0)) - L(y)))
+print("LUFS per 0.88 s:", " ".join("%.1f" % L(y[int(i * B / 2 * SR):int((i * B / 2 + .8824) * SR)]) for i in range(17)))
+S = lambda x: x[int(2 * B * SR):int(7.5 * B * SR)]; d = y[int(3 * B * SR):]; R = [(a, b) for a, b in ((30, 60), (60, 120), (120, 250), (250, 500), (500, 1000), (1000, 2000), (2000, 4000), (4000, 8000), (8000, 14000))]
+for n, x in (("original", S(o)), ("egypt", S(e)), ("demo", d)): x = x * 10 ** ((-14 - L(x)) / 20); print("%-9s" % n, " ".join("%6.1f" % rms(band(x, a, b)) for a, b in R))
+print("bands     " + " ".join("%6d" % a for a, b in R)); V, _ = sf.read(A + "/stems/narrator.flac"); T = {}
+for n in ("egyptian_track", "kick", "sub", "clap", "riq", "darbuka", "sagat", "frame", "qanun"): x, _ = sf.read(f"{A}/stems/{n}.flac"); T[n] = x; print("%-15s drop section %6.1f dB rms, %6.1f LUFS" % (n, rms(x[int(3 * B * SR):15 * SR]), L(x[int(3 * B * SR):15 * SR])))
+m = sum(T.values()); i = int(4.05 * SR); a, b = band(V, 300, 4000)[:i].mean(1), band(m, 300, 4000)[:i].mean(1); w = 2400; a, b = [np.sqrt(np.convolve(z ** 2, np.ones(w) / w, "same")) for z in (a, b)]; on = a > .15 * a.max(); q = 20 * np.log10(a[on] / b[on]); print("narrator over music, speech band: median %+.1f dB, weakest tenth %+.1f" % (np.median(q), np.percentile(q, 10)))
+s = 60 / 136 / 4; lo = band(y, 30, 130).mean(1)
+for k in (3, 4, 5, 6): print("low end per 16th, bar", k, " ".join("%4.0f" % rms(lo[int((k * 16 + i) * s * SR):int((k * 16 + i + 1) * s * SR)]) for i in range(16)))
