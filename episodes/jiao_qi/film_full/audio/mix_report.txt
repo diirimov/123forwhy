@@ -1,0 +1,60 @@
+song -10.4 LUFS, film -10.3 LUFS, effects alone -30.0 LUFS, true peak -1.78 dB
+ 15.300   -20 dB  the scratching stops
+ 15.732   -16 dB  hands on the bed frame
+ 16.119   -20 dB  the wood takes the weight
+ 16.617   -18 dB  the robe falls
+ 17.239   -21 dB  legs shake
+ 17.351   -21 dB  legs shake
+ 17.463   -21 dB  legs shake
+ 17.575   -21 dB  legs shake
+ 17.687   -21 dB  legs shake
+ 17.799   -21 dB  legs shake
+ 17.911   -21 dB  legs shake
+ 18.023   -21 dB  legs shake
+ 18.134    -9 dB  he hits the boards
+ 18.135   -21 dB  legs shake
+ 18.247   -21 dB  legs shake
+ 18.358   -13 dB  shoulder and arm
+ 18.582   -17 dB  the bowl tips
+ 19.030    -9 dB  the bowl breaks
+ 19.060   -17 dB  it spills
+ 19.701   -18 dB  steps in the mud
+ 19.720   -23 dB  morning wind
+ 20.149   -18 dB  steps in the mud
+ 20.597   -18 dB  steps in the mud
+ 21.493   -18 dB  steps in the mud
+ 22.040   -16 dB  the basket goes
+ 22.388   -10 dB  he falls into the mud
+ 23.731   -13 dB  the legs slide away
+ 24.179   -13 dB  and again
+ 24.627   -15 dB  he drags himself
+ 25.075   -15 dB  he drags himself
+ 25.522   -15 dB  he drags himself
+ 25.970   -22 dB  the mortar
+ 26.000   -24 dB  charcoal
+ 26.420   -22 dB  the mortar
+ 26.870   -22 dB  the mortar
+ 27.320   -22 dB  the mortar
+ 27.770   -22 dB  the mortar
+ 27.985   -20 dB  a finger presses
+ 28.220   -22 dB  the mortar
+ 29.104   -18 dB  into the tissue
+ 29.552   -21 dB  fluid
+ 30.000   -21 dB  fluid
+ 31.567   -17 dB  the cup sinks
+ 32.300   -24 dB  night
+ 32.910   -20 dB  he looks down
+ 37.612   -17 dB  hands on his belly
+ 39.180   -15 dB  through the ribs
+ 41.194   -16 dB  hands on his chest
+ 44.776   -18 dB  he holds on to the bed
+ 46.600   -24 dB  the lamp
+ 47.015   -20 dB  a sleeve
+ 51.045   -15 dB  the hand falls
+ 51.403   -18 dB  the flame shivers
+ 51.980   -15 dB  paper unrolls
+ 52.836   -19 dB  paper
+ 53.600   -15 dB  the ink lifts off
+ 57.403   -19 dB  rice
+ 59.050   -17 dB  down through the leg
+ 59.720   -20 dB  wet stone

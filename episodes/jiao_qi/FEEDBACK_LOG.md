@@ -25,3 +25,11 @@
 - "DEMON FACES" (named in the brief as a reference) is on no branch of the repository; Kuru, Tetanus, Leprosy and Scrofula were studied.
 - Corrected before delivery: ball-shaped cuffs, glove-like wrist, marionette pose at the start of the fall, title over his face, knitted-looking skin, glossy insects (now shadows of a sensation), white splash, a caption that stood only a third of a second.
 - Not started: the remaining 45 seconds.
+
+## 2026-12-26 · opening approved, full film ordered
+> The opening 15-second animation preview is officially approved. Proceed directly to completing the FULL 60-second video. No additional previews or approval stages are necessary.
+
+- LOCKED: the first 15 seconds (characters, animation, narration, music, cinematography, light, grading, typography, medical style). Brief word for word: `BRIEF_FULL.md`. Output: JIAO_QI_FULL_V1_1080P60.mp4, exactly 60 s, 3600 frames.
+- Their stated worry: "the common problem where the opening receives significantly more detail than the rest of the video."
+- Music: `music/full/` (first 15 s = the approved file, sample for sample). Film: `film_full/` (plan `FILM_PLAN_FULL.md`); `film/` stays as it was approved.
+- Lessons from the song: the hook in the upper octave (B5-E6) on plucked strings alone was heard as "video game" by the listener model, an octave lower with the choir above it was not. The second reading of the score found one phrase that brushed the Butterfly Lovers and two semitone clashes. A longer clock, same code: bars -3..5 came out identical to the approved file (-128 dB), so there is no joint at 0:15.

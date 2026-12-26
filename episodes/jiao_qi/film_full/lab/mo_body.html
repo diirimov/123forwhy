@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['an_set','an_shots','mo_set']</script><script src="lab/_page.js"></script><script>
+// t = view: integer part picks a camera, fraction the paint
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();
+const V=[[0,0.05,[0,92,0],1500,900,900,0],[-0.55,0.05,[0,92,0],1500,900,900,0],[0.5,-0.1,[0,92,0],1500,900,900,0],[0.35,-0.32,[4,70,0],1000,960,120,0],[0,0,[0,92,0],1500,900,900,1],[0.3,0,[4,14,6],2600,960,150,0],[0,0,[0,130,0],3000,760,160,0]];
+window.renderFrame=t=>{const k=Math.floor(t),q=V[k],x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle=q[6]?'#e8cfa0':'#0a1826';x.fillRect(0,0,1080,1920);const d=q[5]>400?170:q[5]+0,cam=moCam(moOrb(q[2],q[0],q[1],d),q[2],q[3],{cy:q[4],fl:q[6]?0:1});
+if(q[6])moBody(x,cam,t,{K:()=>0,ink:1,lit:0,ves:0,glass:0,skin:0,gl:0,organs:0});else moBody(x,cam,t,{beat:-0.5,flow:0.8,dry:t%1>0.4?60:999});};})();
+</script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['an_set','an_shots','mo_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#0a1826';x.fillRect(0,0,1080,1920);const a=performance.now(),P=moPage(),T=moTable();console.error('paint',performance.now()-a|0);
+if(t<1){x.drawImage(P.c,0,0,P.c.width,P.c.height,0,0,1080,1080*P.c.height/P.c.width);x.drawImage(P.c,2200,100,1080,1200,0,700,1080,1200);return;}
+const cam=t<2?moCam([214,30,62],[206,110,0],1100,{cy:760}):t<3?moCam([-10,-20,185],[4,92,0],1240,{cy:740}):moCam([-120,60,150],[4,92,0],1240,{cy:740,r:0.1});const b=performance.now();moPlane(x,T,cam,-1);moPlane(x,P,cam,0);console.error('planes',performance.now()-b|0);};})();
+</script></body></html>

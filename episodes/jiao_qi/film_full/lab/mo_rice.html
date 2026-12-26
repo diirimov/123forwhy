@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['an_set','an_shots','mo_set','mo_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#2a1810';x.fillRect(0,0,1080,1920);
+if(t<1){x.translate(540,300);anPut(x,moGrainS('coat'));x.translate(0,450);anPut(x,moGrainS('gold'));x.translate(0,450);anPut(x,moGrainS('white'));return;}
+moHero(x,t,540,760,1.15,-0.3);moGoldDust(x,t,540,760,1.15);};})();
+</script></body></html>

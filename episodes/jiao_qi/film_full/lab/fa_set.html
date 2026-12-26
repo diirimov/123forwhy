@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['st_set','st_shots','fa_set','fa_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();stInit();faInit();
+const CAMS=[{x:0,y:150,z:230,f:1500,hy:760},{x:0,y:30,z:200,f:1700,hy:1000},{x:0,y:110,z:200,f:1200,hy:700}];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';const cam=CAMS[Math.floor(t)%3];if(t>=20){x.fillStyle='#456';x.fillRect(0,0,1080,1920);window.faLab&&faLab(x,t);return;}if(window.faField||typeof faField==='function')faField(x,cam,t,{});else faBack(x,cam,t);finish(x,t,{grade:'dawn'});};})();
+</script></body></html>

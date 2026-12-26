@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['an_set','sw_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#4a4038';x.fillRect(0,0,1080,1920);const n=Math.floor(t);
+ if(n===0)litLayer(x,c=>swLeg(c,620,1400,1.35,{k:'fat',lx:-0.5},t),LIGHT.clinic(t,{r:1700}));
+ if(n===1)litLayer(x,c=>swLeg(c,620,1400,1.35,{k:'fat',lx:-0.5,pit:[{x:10,y:-190,r:44,a:1}]},t),LIGHT.clinic(t,{r:1700}));
+ if(n===2)litLayer(x,c=>swLeg(c,620,1400,1.35,{k:'thin',lx:-0.5},t),LIGHT.clinic(t,{r:1700}));
+ if(n===3)litLayer(x,c=>swLeg(c,620,1300,1.35,{k:'thin',lx:-0.5,pf:0.8},t),LIGHT.clinic(t,{r:1700}));
+ if(n===4)litLayer(x,c=>{swLeg(c,430,700,0.5,{k:'thin',lx:-0.5,pf:0.8,flip:1},t);swLeg(c,800,700,0.5,{k:'fat',lx:-0.5},t);},LIGHT.clinic(t,{r:1700}));
+};})();
+</script></body></html>
