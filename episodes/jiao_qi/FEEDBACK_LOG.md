@@ -17,3 +17,11 @@
 
 - LOCKED: `music/previews/JIAO_QI_V1_FORBIDDEN_DYNASTY.wav` (md5 f15d81028f3ceaf0674b52deac2ac6c5). V2 and V3 were not chosen.
 - Ordered: the first 15 s as an animated preview, then stop for approval. Brief word for word: `BRIEF_OPENING.md`. Plan: `film/FILM_PLAN.md`.
+
+## 2026-12-26 · opening animation preview made (waiting for the user's word)
+
+- File: JIAO_QI_OPENING_PREVIEW_15S_1080P60.mp4, 15.000 s, 1080x1920, 60 fps, 900 frames. Sound: approved V1 unchanged + 45 very quiet physical sounds (about 19 dB under the song).
+- The drop of the approved track is at 5.373 s, not at 0:04 as in the brief's rough times, so the scenes follow the music.
+- "DEMON FACES" (named in the brief as a reference) is on no branch of the repository; Kuru, Tetanus, Leprosy and Scrofula were studied.
+- Corrected before delivery: ball-shaped cuffs, glove-like wrist, marionette pose at the start of the fall, title over his face, knitted-looking skin, glossy insects (now shadows of a sensation), white splash, a caption that stood only a third of a second.
+- Not started: the remaining 45 seconds.

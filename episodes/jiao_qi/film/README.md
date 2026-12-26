@@ -18,7 +18,7 @@ Delivered file: ../JIAO_QI_OPENING_PREVIEW_15S_1080P60.mp4. The remaining 45 sec
 | S4 | 7.164-8.060 | he tries to rise | |
 | R1 | 8.060-9.403 | his room: he takes off the sandal | |
 | C3 | 9.403-10.299 | toes twitch, the muscle jumps, fingers leave white marks | sixteenths |
-| R2, R3 | 10.299-12.090 | he rubs the leg, bends over it | |
+| R2, R3 | 10.299-12.090 | he rubs the leg, pinches the numb skin; the camera dives at the calf (one shot) | |
 | A2 | 12.090-13.881 | under the skin: muscle, nerve, what it FELT like (a sensation, not parasites) | |
 | R4 | 13.881-15.000 | terror, he scratches; hard cut in motion | |
 
