@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['data/at_ht_front','data/at_ht_apex','data/at_ht_sec','ht_set']</script><script src="lab/_page.js"></script><script>
+// lab/ht_paint.html : the painted sheets of the heart shots
+const show=(x,S,k,X,Y)=>x.drawImage(S.c,X+S.x0*k,Y+S.y0*k,(S.x1-S.x0)*k,(S.y1-S.y0)*k);
+window.PAGES=[(x)=>{const k=1.0;for(const S of [htFm(0),htFc(1),htFe(0),htFg()])show(x,S,k,-370,-700);},
+(x)=>{for(const S of [htFm(1),htFc(0),htFe(1)])show(x,S,1.0,-370,-700)},
+(x)=>{for(const S of [htBg(),htSac(),htBa(),htAo(),htVe(),htPu(),htLuR(),htLuL(),htDia(),htFold(),htCuff(),htFm(0),htFc(1),htFe(0),htFg()]){const a=performance.now();show(x,S,0.76,-170,-60)}},
+(x)=>{for(const f of [htSin,htScut]){const a=performance.now(),S=f();console.error(f.name,performance.now()-a|0);show(x,S,1.0,-340,-250)}},(x)=>{for(const S of [htSin(),htSbl(),htScut()])show(x,S,1.0,-340,-250)}];
+window.ready=(async()=>{window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#1a0c14';x.fillRect(0,0,1080,1920);PAGES[Math.round(t)](x);};})();
+</script></body></html>

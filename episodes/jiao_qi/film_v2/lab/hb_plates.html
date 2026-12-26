@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+// lab/hb_plates.html : the hb plates, one per number
+const LIST=['low_back','low_org','low_lung','low_front','low_dia','lung','ch_front','ch_back'];
+document.write(LIST.map(n=>`<script src="src/data/at_hb_${n}.js"><\/script>`).join(''));
+window.ready=(async()=>{window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#0c2430';x.fillRect(0,0,1080,1920);const G=[[7,5],[5,6]][Math.round(t)],k=0.7;x.scale(k,k);for(const i of G){const P=atPlate('hb_'+LIST[i]);atPaint(x,P,{sty:AT_STY.night,lw:2});if(P.cut)for(const c of P.cut){x.fillStyle='#f0c8a0';x.fill(atPathC(atDec(c.p)));}}x.fillStyle='#fff';x.font='30px sans-serif';for(let i=0;i<20;i++){x.fillText(i*100,i*100,2040);x.fillText(i*100,1965,i*100);x.fillRect(i*100,0,1,2000);x.fillRect(0,i*100,1960,1);}};})();
+</script></body></html>

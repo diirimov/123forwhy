@@ -1,4 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['rm_set','rm_shots','hr_set','hr_shots']</script><script src="lab/_page.js"></script><script>
-window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();RMS.pores=rmPores();HR.skin=hrSkin();HR.hair=hrHair();HR.inside=hrInside();HR.boards=hrBoards();})();
-window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,1080,1920);hrPutS(x,HR.boards);
-const S=HR_HANDS.filter(H=>t>=H.t0).map(H=>hrFingers(H,t));const T=S.flatMap(q=>q.F.map(F=>({F,C:hrTube(F,0)})));const O=hrOut(0,hrPush(T));x.save();hrBody(x,O);x.clip();hrPutS(x,HR.skin);hrShadows(x,S,{});hrPutS(x,HR.hair);x.restore();x.fillStyle=HRK;gzRib(x,O.L,4,8,8);gzRib(x,O.R,5,11,11);};</script></body></html>

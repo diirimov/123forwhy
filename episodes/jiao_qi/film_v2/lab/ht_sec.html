@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1400" height="1300"></canvas><script>window.LAB=1;window.MORE=['data/at_ht_sec','ht_set']</script><script src="lab/_page.js"></script><script>
+// lab/ht_sec.html : the opened heart, bare plate with a net of its coordinates (0) ; 1 without the leaflets
+window.ready=(async()=>{window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#0c2430';x.fillRect(0,0,1400,1300);const k=1.05;x.setTransform(k,0,0,k,-300*k,-250*k);const P=atPlate('ht_s');atPaint(x,P,{sty:AT_STY.modern,lw:1.4,fib:0.4,only:d=>t<1||!/leaflet/.test(d.n)});
+for(const d of P.cut){const q=atPathC(atDec(d.p));if(d.k==='cav'){x.strokeStyle='#0ff';x.lineWidth=2;x.stroke(q);continue;}x.fillStyle=/leaflet/.test(d.n)?'#ff8':d.k==='a'?'#f54':d.k==='v'?'#5af':/apill/.test(d.n)?'#e8a':'#d9826c';x.globalAlpha=t<1?0.8:0.35;x.fill(q,'evenodd');x.globalAlpha=1;x.stroke(q);}
+x.font='15px sans-serif';for(let i=300;i<1650;i+=100){x.fillStyle='#8ff8';x.fillRect(i,250,1,1300);x.fillStyle='#fff';x.fillText(i,i+2,264);}for(let j=300;j<1500;j+=100){x.fillStyle='#8ff8';x.fillRect(300,j,1400,1);x.fillStyle='#fff';x.fillText(j,302,j-2);}};})();
+</script></body></html>

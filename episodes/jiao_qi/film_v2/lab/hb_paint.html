@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;
+const HBD=['s_trunk_skin','s_trunk_bone','s_trunk_mus','s_legR_skin','s_legR_mus','s_legR_bone','s_legL_skin','s_legL_mus','s_legL_bone','s_armR_skin','s_armR_mus','s_armR_bone','s_armL_skin','s_armL_mus','s_armL_bone','s_org','s_gut','s_lung','s_brain','s_ves','s_nerv','low_front','low_back','low_lungf','low_lung','low_org','low_dia','lung','ch_front','ch_back','ch_gut'].map(n=>'data/at_hb_'+n);
+window.MORE=[...HBD,...['chest_ribs','chest_air','chest_pv','chest_org','chest_nerv'].map(n=>'data/at_'+n),'an_set','an_shots','he_set','he_shots','hb_set','hb_shots'];</script><script src="lab/_page.js"></script><script>
+// lab/hb_paint.html : the paintings one by one. renderFrame(n): VIEWS[n] = [name of the sheet function, x, y, scale]
+window.VIEWS=[['hbBody',-120,120,0.346]];
+window.ready=(async()=>{window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d'),V=VIEWS[Math.round(t)];x.setTransform(1,0,0,1,0,0);x.fillStyle='#0a1826';x.fillRect(0,0,1080,1920);x.scale(V[3],V[3]);x.translate(-V[1],-V[2]);for(const n of V[0].split('+'))anPut(x,(0,eval)(n.endsWith(')')?n:n+'()'));};})();
+</script></body></html>

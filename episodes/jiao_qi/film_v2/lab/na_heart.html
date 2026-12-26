@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['data/at_na_chest','an_set','na_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{const C=AT.na_chest,sub=k=>AT['na_chest_'+k]=Object.assign({},C,{parts:C[k],ok:0});sub('ribs');sub('back');sub('org');
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#0c2430';x.fillRect(0,0,1080,1920);x.scale(1.2,1.2);x.translate(-600,-250);const P=atPlate('na_chest_org');atPaint(x,P,{sty:AT_STY.night,lw:1.4});
+x.font='15px Inter';for(const d of P.parts){if(!/h|v|a/.test(d.k)||/bronch/i.test(d.n))continue;const b=d.box;x.fillStyle='#fff';x.fillText(d.n.slice(0,34),(b[0]+b[2])/2-60,(b[1]+b[3])/2);}
+x.strokeStyle='#ff0';x.lineWidth=1;for(let i=0;i<2300;i+=100){x.beginPath();x.moveTo(i,0);x.lineTo(i,2700);x.moveTo(0,i);x.lineTo(2300,i);x.globalAlpha=.2;x.stroke();x.globalAlpha=1;x.fillStyle='#ff0';x.fillText(i,i,270);x.fillText(i,604,i);}};})();
+</script></body></html>

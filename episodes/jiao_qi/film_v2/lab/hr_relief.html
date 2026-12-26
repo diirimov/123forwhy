@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['rm_set','rm_shots','hr_set','hr_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();HR.leg=hrlSkin();
+window.renderFrame=t=>{const z=document.getElementById('c').getContext('2d');z.setTransform(1,0,0,1,0,0);z.fillStyle='#241812';z.fillRect(0,0,W,H);
+ const cam=t<1?[520,900,0.8,0]:[520,900,1.05,0.05];const src=pooled('hrSrc',W,H),x=src.getContext('2d');const M=new DOMMatrix().translate(540,820).rotate(cam[3]*57.3).scale(cam[2]).translate(-cam[0],-cam[1]);x.setTransform(M);const O=hrlOut(0);x.save();hrlPath(x,O);x.clip();hrlPut(x,HR.leg);x.restore();x.setTransform(1,0,0,1,0,0);
+ const map=(a,b)=>{const p=hrlP(a,b),q=M.transformPoint(new DOMPoint(p[0],p[1]));return[q.x,q.y];},ppc=a=>hrlS(a)*cam[2];
+ const Fs=t<1?[]:[{p:[19,-1.2],th:-0.05,be:[-0.08,-0.10],up:1,arch:0.7,press:0.8},{p:[16.2,1.5],th:0.05,be:[0.02,0.02],up:1,arch:0.3,press:1,l:[5,3.6,2.7]},{p:[17.4,-3.9],th:-0.20,be:[-0.10,-0.16],up:1,arch:1,press:0.4},{p:[10.5,-2.9],th:-0.1,up:0.8,len:0.1,press:1}];
+ const a0=performance.now(),T=Fs.map(f=>({C:hrRidge(f,map,ppc)}));hrRelief(z,src,T,{});window.MS=performance.now()-a0;if(!window.NOINK)hrRidgeInk(z,T,{t});
+ z.setTransform(M);z.fillStyle=HRK;const e=O.L.slice(4),f=O.R.slice(3);gzRib(z,e,2,7,5);gzRib(z,f,2,9,5);z.setTransform(1,0,0,1,0,0);};})();
+</script></body></html>

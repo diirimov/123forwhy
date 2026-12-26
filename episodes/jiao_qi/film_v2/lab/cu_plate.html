@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['data/at_cu_calf']</script><script src="lab/_page.js"></script><script>window.ready=(async()=>{await jfFonts();jiInit();jlInit();
+const x=document.getElementById('c').getContext('2d');window.renderFrame=t=>{const P=atPlate('cu_calf');x.setTransform(1,0,0,1,0,0);x.fillStyle='#33424a';x.fillRect(0,0,1080,1920);
+ if(t<1){x.scale(0.98,0.98);atPaint(x,P,{lw:1.5});x.lineWidth=3;x.strokeStyle='#fff';x.stroke(atPathC(P.skin));x.fillStyle='#fff';x.font='22px sans-serif';for(let i=0;i<1700;i+=100){x.fillText(i,4,i);x.fillRect(0,i,1100,1);}for(let i=0;i<1100;i+=100){x.fillRect(i,0,1,1700);}}
+ else{x.save();x.translate(560,1500);x.scale(1.5,1.5);const k=1/1;x.restore();jlLeg(x,560,1500,1.5,{toes:[0,0,0,0,0],top:980},0);}};})();</script></body></html>

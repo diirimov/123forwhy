@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['rm_set','rm_shots','lo_set','lo_shots']</script><script src="lab/_page.js"></script><script>window.VW=window.VW||{X:-215,Y:40,Z:150,yaw:1.18,f:900,hy:900};window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();rmInit();
+const x=document.getElementById('c').getContext('2d');
+window.renderFrame=t=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#8a8078';x.fillRect(0,0,1080,1920);const V_=loView(window.VW);for(let i=-1;i<11;i++){line(x,[V_.pr(-60,0,i*20),V_.pr(60,0,i*20)],2,'#5a4a40');}
+ for(const [a,b] of [[[30,122],[30,156]],[[30,122],[94,122]]])for(const y of [0,32])line(x,[V_.pr(a[0],y,a[1]),V_.pr(b[0],y,b[1])],3,'#6e2a26');line(x,[V_.pr(30,0,122),V_.pr(30,32,122)],3,'#6e2a26');
+ const Z=loS(t);if(Z.w)loFallArms(V_,Z,t);else [[-46,88,34],[40,84,30]].forEach((h,i)=>{Z.p.arms[i].rel=0;Z.p.arms[i].h=h;});loFallFig(x,V_,Z,t,PF.terror,{yaw:0.42,pitch:0,robe:window.ROBE??1});};})();</script></body></html>
