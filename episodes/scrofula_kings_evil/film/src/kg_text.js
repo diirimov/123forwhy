@@ -61,9 +61,9 @@ cap(24.75, 26.80, ['Leaving open wounds.'], ['wounds'], { hlCol: KC_R, size: 84 
 cap(27.02, 29.32, ['And permanent scars.'], ['scars'], { hlCol: KC_R, size: 84 });
 cap(29.72, 32.55, ['People believed', 'in a miracle.'], ['miracle'], { hlCol: KC_G, size: 88 });
 cap(33.25, 36.10, ['A touch', 'from the king.'], ['king'], { hlCol: KC_G, size: 92 });
-cap(38.62, 40.75, ['Patients knelt', 'before him.'], ['knelt'], { hlCol: KC_G, size: 84 });
-cap(40.98, 43.00, ['He touched', 'their faces.'], ['touched'], { hlCol: KC_G, size: 84 });
-cap(43.20, 45.50, ['And gave them', 'gold coins.'], ['gold', 'coins'], { hlCol: KC_G, size: 84 });
+cap(38.62, 40.24, ['Patients knelt', 'before him.'], ['knelt'], { hlCol: KC_G, size: 84 });
+cap(40.42, 42.26, ['He touched', 'their faces.'], ['touched'], { hlCol: KC_G, size: 84 });
+cap(42.46, 45.34, ['And gave them', 'gold coins.'], ['gold', 'coins'], { hlCol: KC_G, size: 84 });
 cap(45.80, 48.25, ['But the royal touch', 'couldn\u2019t cure it.'], ['couldn\u2019t'], { hlCol: KC_R, size: 84 });
 cap(48.45, 50.68, ['The real cause', 'was bacteria.'], ['bacteria'], { hlCol: KC_R, size: 88 });
 cap(50.90, 52.76, ['Often, tuberculosis.'], ['tuberculosis'], { hlCol: KC_R, size: 84 });
