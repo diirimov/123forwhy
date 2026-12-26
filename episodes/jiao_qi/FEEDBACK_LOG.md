@@ -33,3 +33,10 @@
 - Their stated worry: "the common problem where the opening receives significantly more detail than the rest of the video."
 - Music: `music/full/` (first 15 s = the approved file, sample for sample). Film: `film_full/` (plan `FILM_PLAN_FULL.md`); `film/` stays as it was approved.
 - Lessons from the song: the hook in the upper octave (B5-E6) on plucked strings alone was heard as "video game" by the listener model, an octave lower with the choir above it was not. The second reading of the score found one phrase that brushed the Butterfly Lovers and two semitone clashes. A longer clock, same code: bars -3..5 came out identical to the approved file (-128 dB), so there is no joint at 0:15.
+
+## 2026-12-26 · full film V1 delivered: JIAO_QI_FULL_V1_1080P60.mp4 (no verdict yet)
+
+- 60.000 s, 3600 frames, 46 shots (12 approved + 34 new). Seven painter agents with their own prefixes; the three who made the opening took the fall, the farmer and the inside of the body.
+- Faults found in review and corrected before delivery: head without a neck for six frames in the fall (seen only in a dense strip, not in stills: look at every fall frame by frame); sash ends that hung like tubes in front of the lap (keep them flat, short and at the side); a Japanese screen, V-thong sandals and tatami in a Chinese clinic; hands that came out from behind a robe without arms; a heart on two pipes; finger shadows that read as stripes or as one big creature's hand; an ink figure in white shorts; rice grains like barrels; two shots in which hardly anybody moved.
+- The manuscript shows the real words of the Zhubing yuanhou lun (610) on jiao qi, checked against the quotation in the Ishinpo.
+- Scenes follow the music, so their borders differ from the brief's round numbers by up to about half a second.
