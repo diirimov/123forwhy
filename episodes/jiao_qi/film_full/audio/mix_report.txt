@@ -1,4 +1,4 @@
-song -10.4 LUFS, film -10.3 LUFS, effects alone -30.0 LUFS, true peak -1.78 dB
+song -10.4 LUFS, film -10.3 LUFS, effects alone -29.9 LUFS, true peak -1.78 dB
  15.300   -20 dB  the scratching stops
  15.732   -16 dB  hands on the bed frame
  16.119   -20 dB  the wood takes the weight
@@ -32,16 +32,16 @@ song -10.4 LUFS, film -10.3 LUFS, effects alone -30.0 LUFS, true peak -1.78 dB
  25.522   -15 dB  he drags himself
  25.970   -22 dB  the mortar
  26.000   -24 dB  charcoal
- 26.420   -22 dB  the mortar
- 26.870   -22 dB  the mortar
- 27.320   -22 dB  the mortar
- 27.770   -22 dB  the mortar
+ 26.350   -19 dB  he lifts the heavy leg
+ 26.418   -22 dB  the mortar
+ 26.866   -22 dB  the mortar
+ 26.866   -17 dB  and sets it on his knee
+ 27.313   -22 dB  the mortar
  27.985   -20 dB  a finger presses
- 28.220   -22 dB  the mortar
  29.104   -18 dB  into the tissue
  29.552   -21 dB  fluid
  30.000   -21 dB  fluid
- 31.567   -17 dB  the cup sinks
+ 31.684   -17 dB  the cup slips, the tea spills
  32.300   -24 dB  night
  32.910   -20 dB  he looks down
  37.612   -17 dB  hands on his belly
@@ -55,6 +55,8 @@ song -10.4 LUFS, film -10.3 LUFS, effects alone -30.0 LUFS, true peak -1.78 dB
  51.980   -15 dB  paper unrolls
  52.836   -19 dB  paper
  53.600   -15 dB  the ink lifts off
- 57.403   -19 dB  rice
+ 57.353   -19 dB  rice
+ 57.761   -14 dB  the pestle falls
+ 58.209   -14 dB  the pestle falls
  59.050   -17 dB  down through the leg
  59.720   -20 dB  wet stone
