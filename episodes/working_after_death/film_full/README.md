@@ -1,17 +1,25 @@
-# Film sources of the 15-second demo
-Strictly 2D: every frame is drawn on an HTML5 canvas and is a pure function of the time. Plan and timing: `FILM_PLAN.md`. Delivered file: `../WORKING_AFTER_DEATH_15S_DEMO.mp4`.
+# Film sources of the full episode
+Strictly 2D: every frame is drawn on an HTML5 canvas and is a pure function of the time. Every bar, picture and caption: `FILM_PLAN_FULL.md`. This folder is a copy of `../film/` (the approved opening, untouched) that goes on to 67.067 s.
 
 | File | What is in it |
 |---|---|
-| `src/wd_beats.js` | the song's events, written by `tools/make_beats.py` |
-| `src/wd_base.js` | clock, light of each world, grade, frame driver |
-| `src/wd_body.js`, `wd_cast.js` | the Egyptian body (bare chest, arms, legs, feet, kilt, linen strips) and the cast with hair, wigs, faces |
-| `src/wd_props.js`, `wd_world.js` | hoe and its swing, writing, coffin, lid, shabti; palms, clouds, crops, temple, dust |
-| `src/wd_lf.js` 0-1.985, `wd_tb.js` 1.985-5.294, `wd_fd.js` + `wd_fs.js` 5.294-15 | the shots |
-| `src/wd_text.js` | title and captions |
+| `scripts.js` | which file is needed for which seconds |
+| `src/wd_beats.js` | the song's events, written by `tools/make_beats_full.py` |
+| `src/wd_shab.js` | the living shabti (body that bends, arms, face), overseer, crowds, the stroke of the hoe |
+| `src/wd_fs.js` | last shot of the opening, continued 15.0-15.88 |
+| `src/wd_pb.js` 15.88-24.71 (and 42.35-44.12) | the list, water, sand, the wall of days, the wink |
+| `src/wd_ws.js` 24.71-35.29 | workshop, mould / sun / fire / blue, the spell, procession, box, eyes in the dark |
+| `src/wd_aw.js` 35.29-45.88 | match cuts, "Here I am!", work, doubling, the overseer's face |
+| `src/wd_ar.js` 45.88-56.47 | 365 + 36 = 401: `arP(i)`, `arB(j)` give every figure its place; two graves; the call; the army |
+| `src/wd_en.js` 56.47-67.07 | rest, the overseer gives up, the shabtis have the same idea |
+| `src/wd_text.js` | title, gold numbers, captions |
+| `cover.html` | the TikTok cover |
 
-The other files in `src/` are the channel's engine, copied from JIAO QI; only the tempo in `jf_base.js` was changed.
+Rebuild (Node with Playwright and Chromium, ffmpeg, Python with numpy, scipy, soundfile): `export NODE_PATH=$(npm root -g)`, then
+1. `python3 tools/make_beats_full.py`, `node tools/audit.js` (shots without gaps, reading speed)
+2. `bash tools/render_full.sh /tmp/wad` (frames 900-4023, about half an hour on 4 cores; `bash tools/render_full.sh /tmp/wad "3 7"` only the pieces that start at 15 + 3 and 15 + 7 s)
+3. `python3 tools/assemble.py /tmp/wad` (copies the approved opening, joins, lays the song under it, checks); `--join-only` builds the film from the two picture files in the repository
+4. `python3 tools/check_cuts.py ../WORKING_AFTER_DEATH_FINAL.mp4`; cover: `python3 tools/cover.py /tmp`
 
-Rebuild (Node with Playwright and Chromium, ffmpeg): `export NODE_PATH=$(npm root -g)`, then `python3 tools/make_beats.py`, `node tools/audit.js`, `bash tools/final.sh /tmp/wad` (about 8 minutes on 4 cores; `bash tools/final.sh /tmp/wad "3 7"` renders only those seconds again), `python3 tools/check_delivery.py`, `python3 tools/qc_film.py ../WORKING_AFTER_DEATH_15S_DEMO.mp4`.
-Look at single moments: `node tools/look.js film.html sheet.jpg "5.3,7.9,14.6" 420`.
+Look at single moments: `node tools/look.js "film.html#30,32" sheet.jpg "30.1,30.9" 420` (the numbers after # load only what those seconds need).
 Fonts: Inter, Cinzel, Cormorant Garamond, Noto Sans Egyptian Hieroglyphs (all SIL OFL).
