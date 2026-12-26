@@ -38,5 +38,5 @@
 
 - 60.000 s, 3600 frames, 46 shots (12 approved + 34 new). Seven painter agents with their own prefixes; the three who made the opening took the fall, the farmer and the inside of the body.
 - Faults found in review and corrected before delivery: head without a neck for six frames in the fall (seen only in a dense strip, not in stills: look at every fall frame by frame); sash ends that hung like tubes in front of the lap (keep them flat, short and at the side); a Japanese screen, V-thong sandals and tatami in a Chinese clinic; hands that came out from behind a robe without arms; a heart on two pipes; finger shadows that read as stripes or as one big creature's hand; an ink figure in white shorts; rice grains like barrels; two shots in which hardly anybody moved.
-- The manuscript shows the real words of the Zhubing yuanhou lun (610) on jiao qi, checked against the quotation in the Ishinpo.
+- The manuscript shows the passage of the Zhubing yuanhou lun (610) on jiao qi. Only its key phrases were confirmed by a search; the full wording has not been compared with an edition (sites not reachable). To do before anybody quotes it.
 - Scenes follow the music, so their borders differ from the brief's round numbers by up to about half a second.

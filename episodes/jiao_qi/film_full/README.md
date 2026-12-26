@@ -16,7 +16,7 @@ Strictly 2D: every frame is drawn on an HTML5 canvas and is a pure function of t
 | mo | 51.94-60.00 | the book of 610, the body as we know it, beriberi, rice and vitamin B1, back into the first frame |
 
 History and medicine
-- The manuscript shows the real opening of the chapter on jiao qi in the Zhubing yuanhou lun (610 AD), traditional characters; it describes numbness from the knee to the foot and a feeling "as if insects were crawling". Wording checked against the quotation in the Ishinpo.
+- The manuscript shows the opening of the chapter on jiao qi in the Zhubing yuanhou lun (610 AD), traditional characters; it describes numbness from the knee to the foot and a feeling "as if insects were crawling". NOT fully verified: a web search confirmed the key phrases (caused by "wind poison", often not noticed at first, numbness from knee to foot, a feeling like insects) in the quotation of this chapter in the Ishinpo, juan 8; the text as a whole was written down from memory and could not be compared character by character with an edition (Wikisource and ctext were not reachable).
 - Beriberi is given as a possible explanation ("Some cases may have been"), never as a certainty for every case of jiao qi.
 - Pitting oedema (the pit stays after pressing), foot drop, peripheral nerves failing from the feet upward and an enlarged, fast heart are signs of thiamine deficiency; vitamin B1 sits in the outer layers and the germ of the rice grain and is lost by milling.
 - Fingers, shadows and insects inside the body are pictures of a sensation, not beings or parasites.
