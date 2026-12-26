@@ -40,3 +40,14 @@
 - Faults found in review and corrected before delivery: head without a neck for six frames in the fall (seen only in a dense strip, not in stills: look at every fall frame by frame); sash ends that hung like tubes in front of the lap (keep them flat, short and at the side); a Japanese screen, V-thong sandals and tatami in a Chinese clinic; hands that came out from behind a robe without arms; a heart on two pipes; finger shadows that read as stripes or as one big creature's hand; an ink figure in white shorts; rice grains like barrels; two shots in which hardly anybody moved.
 - The manuscript shows the passage of the Zhubing yuanhou lun (610) on jiao qi. Only its key phrases were confirmed by a search; the full wording has not been compared with an edition (sites not reachable). To do before anybody quotes it.
 - Scenes follow the music, so their borders differ from the brief's round numbers by up to about half a second.
+
+## 2026-12-26 · verdict on the full film V1 and order for V2 (word for word in BRIEF_V2.md)
+
+- "The overall animation is approved." Keep music, narration, identity, environments, characters, story; do not rebuild. Wanted: a major upgrade of the medical anatomy (nerves, edema, whole body, heart, lungs, final figure "around 55-57 seconds" that was distorted), a disturbing event in the first half second, a believable fall, the horror sequence as the most disturbing part (finger-shaped impressions under the skin), general polish. NO 3D, no plastic organs, no simplified diagrams, no distorted proportions, no cheap glowing silhouettes.
+
+Lessons from making V2:
+- Do not draw a body from memory: take the true outlines from a free atlas (BodyParts3D, CC BY 4.0) and ink them flat. One tool gave every plate in seconds; painters then painted instead of guessing.
+- Dark stains and height-map shading read as wounds. A finger under skin is a clear lighter form in the normal skin colour, one calm shadow, a thin line round the tip, normal skin between the fingers.
+- A fresh critic with crops at 100 % found 17 real faults in shots that had passed V1: sleeves ending in blocks, arms without a body, necks as tubes, hands that hold nothing. Do this BEFORE delivering, not after.
+- On all fours, hips above the shoulders look comic: keep them level.
+- Ten agents at once ran into the usage limit; two waves with short, precise orders were enough.
