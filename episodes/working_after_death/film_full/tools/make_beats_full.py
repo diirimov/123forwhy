@@ -1,0 +1,9 @@
+"""python3 make_beats_full.py : ../src/wd_beats.js for the whole song. Everything the approved opening used (all events before 15.0 s) stays as make_beats.py wrote it; the later events come from the bars of
+../../audio/source/build_full.py (bars 19, 28, 36: one hit, then the beat stops; 29 and 37: no beat), the loudness from the finished song."""
+import json, os, re, numpy as np, soundfile as sf
+H = os.path.dirname(os.path.abspath(__file__)); G = json.loads(re.search(r"const GB = (.*);", open(H + "/../../film/src/wd_beats.js").read()).group(1)); B = 60 / 136; S = B / 4; at = lambda b, s=0: round((b * 16 + s) * S, 4)
+LIVE = [b for b in range(8, 38) if b not in (19, 28, 29, 36, 37)]; HIT = [19, 28, 36]
+add = dict(kicks=[at(b, s) for b in LIVE for s in (0, 4, 8, 12)] + [at(b) for b in HIT], claps=[at(b, s) for b in LIVE for s in (4, 12)], doum=[at(b, s) for b in LIVE for s in (0, 8)] + [at(b) for b in HIT], tek=[at(b, s) for b in LIVE for s in (6, 12)], roll=[at(b, s) for b in (19, 29) for s in (8, 10, 11, 12, 12.5, 13, 13.5, 14, 14.25, 14.5, 14.75)])
+for k, v in add.items(): G[k] = sorted(set([x for x in G[k] if x < 15.0] + [x for x in v if x >= 14.99]))
+x, sr = sf.read(H + "/../../WORKING_AFTER_DEATH_FULL_SONG.wav"); m = x.mean(1); h = sr // 60; e = np.array([np.sqrt((m[max(0, i * h - 2 * h):i * h + 3 * h] ** 2).mean()) for i in range(len(m) // h)]); e = e / np.percentile(e[:900], 90); G["env"] = G["env"][:896] + [round(float(v), 4) for v in e[896:]]
+open(H + "/../src/wd_beats.js", "w").write("// written by tools/make_beats_full.py: seconds. Up to 15.0 s as in the approved opening; lead, hint = [time, midi, length]; words = the narrator's words; env = loudness, 60 a second\nconst GB = " + json.dumps(G, separators=(",", ":")) + ";\n"); print({k: len(v) for k, v in G.items() if isinstance(v, list)})

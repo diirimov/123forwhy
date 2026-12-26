@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await wdFonts();initPost();vapInit();matInit();propInit();shSprites();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#c8a878';x.fillRect(0,0,1080,1920);const n=Math.floor(t);_litN=0;
+ if(n===0){[0,0.45,1].forEach((u,i)=>shLive(x,200+340*i,900,620,shHoe(u)));shLive(x,200,1800,620,{L:[-300,120],R:[300,900],face:{mouth:0.9,brow:1,smile:1}});shLive(x,540,1800,620,{lean:0.25,L:[-262,760],R:[262,840],face:{lookX:1,brow:0.6}});shLive(x,880,1800,620,{boss:1,L:[-230,900],R:[300,250],face:{frown:1,smile:-0.5},front:(c,own)=>shWhip(c,own([300,250]),0.6)});}
+ if(n===1){for(let i=0;i<12;i++){x.drawImage(SH_.work[i],(i%4)*270,Math.floor(i/4)*300,270,411);x.drawImage(SH_.walk[i],(i%4)*270,900+Math.floor(i/4)*330,270,411);}}
+};})();
+</script></body></html>

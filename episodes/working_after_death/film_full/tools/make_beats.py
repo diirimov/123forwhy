@@ -1,0 +1,12 @@
+"""python3 make_beats.py: the song's events for the picture -> ../src/wd_beats.js. The grid and the notes come from the score the demo was built with (../../audio/source/build.py: 136 BPM, drop on bar 4),
+the loudness (env, 60 values a second) is measured in the approved WAV itself. The WAV is only read, never written."""
+import json, os, numpy as np, soundfile as sf
+H = os.path.dirname(os.path.abspath(__file__)); W = H + "/../../WORKING_AFTER_DEATH_15S_AUDIO_DEMO.wav"; x, sr = sf.read(W); B = 60 / 136; S = B / 4; D = 12 * B; R = lambda L: [round(float(v), 4) for v in L]
+TUNE = [[(0, 2, 74), (2, 2, 69), (4, 2, 74), (6, 2, 69), (8, 3, 70), (11, 1, 69), (12, 2, 67), (14, 2, 65)], [(0, 4, 69), (4, 2, 67), (6, 2, 63), (8, 6, 62)], [(0, 2, 65), (2, 2, 62), (4, 2, 65), (6, 2, 62), (8, 3, 67), (11, 1, 65), (12, 2, 63), (14, 2, 62)], [(0, 2, 61), (2, 2, 64), (4, 2, 67), (6, 2, 63), (8, 6, 62)]]
+lead = [[round(D + (b * 16 + s) * S, 4), m, round(L * S, 4)] for b in range(6) for s, L, m in TUNE[b % 4]]
+hint = [[round(s * S, 4), m] for s, m in ((0, 74), (2, 69), (4, 74), (6, 69), (8, 70), (11, 69), (12, 67), (14, 63), (20, 62), (32, 69), (35, 70), (38, 73), (39.75, 74))]
+doum = R([0.0] + [D + (b * 4 + k) * B for b in range(6) for k in (0, 2)]); tek = R([D + (b * 16 + s) * S for b in range(6) for s in (6, 12)]); kicks = R([D + k * B for k in range(23)]); claps = R([D + (2 * k + 1) * B for k in range(11)])
+roll = R([(32 + s) * S for s in (8, 10, 11, 12, 12.5, 13, 13.5, 14, 14.25, 14.5, 14.75)]); words = [["In", .125, .255], ["ancient", .255, .805], ["Egypt", .805, 1.445], ["even", 1.655, 1.965], ["death", 1.965, 2.435], ["couldnt", 2.545, 2.785], ["get", 2.785, 3.005], ["you", 3.005, 3.165], ["out", 3.165, 3.315], ["of", 3.315, 3.445], ["work", 3.445, 3.985]]
+m = x.mean(1); h = sr // 60; e = np.array([np.sqrt((m[max(0, i * h - 2 * h):i * h + 3 * h] ** 2).mean()) for i in range(len(m) // h)]); e = e / np.percentile(e, 90)
+open(H + "/../src/wd_beats.js", "w").write("// written by tools/make_beats.py from the score and the approved WAV: seconds. lead, hint = [time, midi, length]; words = the narrator's words; env = loudness, 60 a second\nconst GB = " + json.dumps(dict(bpm=136, drop=round(D, 4), kicks=kicks, claps=claps, doum=doum, tek=tek, roll=roll, lead=lead, hint=hint, words=words, env=R(e)), separators=(",", ":")) + ";\n")
+print("drop %.4f s, %d frames of loudness" % (D, len(e)))
