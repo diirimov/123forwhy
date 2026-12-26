@@ -18,8 +18,8 @@ Strictly 2D: every frame is drawn on an HTML5 canvas and is a pure function of t
 Rebuild (Node with Playwright and Chromium, ffmpeg, Python with numpy, scipy, soundfile): `export NODE_PATH=$(npm root -g)`, then
 1. `python3 tools/make_beats_full.py`, `node tools/audit.js` (shots without gaps, reading speed)
 2. `bash tools/render_full.sh /tmp/wad` (frames 900-4023, about half an hour on 4 cores; `bash tools/render_full.sh /tmp/wad "3 7"` only the pieces that start at 15 + 3 and 15 + 7 s)
-3. `python3 tools/assemble.py /tmp/wad` (copies the approved opening, joins, lays the song under it, checks); `--join-only` builds the film from the two picture files in the repository
-4. `python3 tools/check_cuts.py ../WORKING_AFTER_DEATH_FINAL.mp4`; cover: `python3 tools/cover.py /tmp`
+3. `python3 tools/assemble.py /tmp/wad` (copies the approved opening, joins, lays the song under it, checks); it also writes `../WORKING_AFTER_DEATH_FROM_15S.mp4`, the new picture alone, which is not in git because the finished film holds it
+4. `python3 tools/check_cuts.py ../WORKING_AFTER_DEATH_FINAL.mp4` (it marks 24.706 s: that cut is the dive from the eye into the glaze and is meant to be invisible); cover: `python3 tools/cover.py /tmp`
 
 Look at single moments: `node tools/look.js "film.html#30,32" sheet.jpg "30.1,30.9" 420` (the numbers after # load only what those seconds need).
 Fonts: Inter, Cinzel, Cormorant Garamond, Noto Sans Egyptian Hieroglyphs (all SIL OFL).
