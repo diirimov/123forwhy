@@ -1,0 +1,13 @@
+# JIAO QI: feedback log
+
+## 2026-12-26, stage 1: three 15 s music previews with narration
+- Brief: `BRIEF_MUSIC.md` (word for word). Locked line: "In 610 AD, Chinese doctors described a disease that crawled from your feet to your heart." (610 AD = "six ten A.D.")
+- Delivered: `music/previews/JIAO_QI_V1_FORBIDDEN_DYNASTY.wav`, `..._V2_CRAWLING_CURSE.wav`, `..._V3_EMPERORS_NIGHTMARE.wav`. Waiting for the user's choice.
+- "DEMON FACES", named as a reference, is on no branch of this repository (all branches searched by file name). Kuru, Tetanus and Scrofula were measured.
+
+### Lessons from this build
+- The second-agent score review paid off again: the first V3 hook (5 5 6 1 2) was the opening of "The East Is Red". A second reading of the revision found four more clashes.
+- Real Chinese strings under a free licence: `sparklecatta-lang/XSXB-Band-Samples` has a real guzheng (CC0), VCSL has a dan tranh, its Vietnamese sister, with a real tremolo that serves as pipa roll. Two guzheng takes (G5, D6) are mostly noise and made the whole lead grind: `samp.clean` measures how much of a take lies on its own overtones.
+- A modelled pipa string was heard as a cowbell by a listener network, a gong with a rising pitch as a siren, a cheap erhu as howling. All three were dropped.
+- Women's choir: a soft and a strong take of the same note, left and right, are heard as a choir; one kind alone is not. Forte takes keep the ring of an open "Aaah" at every pitch. Short shouts need at least a fifth of a second and four voices, or they are heard as a sigh.
+- pyloudnorm reads a mono file 3 dB lower than the same signal in stereo: the narrator came out louder than the drop until the finished files were measured.
