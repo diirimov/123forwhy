@@ -57,3 +57,6 @@
 > The overall animation is approved. I really like the visual direction, historical atmosphere, character design, palace sequence and medical illustrations. (...) The background music during the narrator introduction is still too quiet. I want the music to be clearly audible from the very first frame.
 
 - Full text: `BRIEF_V2_POLISH.md`. Five points: opening music +5 to +7 dB, shorter dark transition before the drop, stronger mirror acting, 6,725 held at least two seconds, checks on the exported file. The music after the drop and the other scenes stay as they are.
+- Delivered 2026-12-26: `SCROFULA_FULL_V2_1080P60.mp4` (`film_v2/`, `music/full_v2/`). No verdict yet.
+- Lesson: in V1 the bed under the narrator lay 11 dB under him and had almost nothing above 1 kHz; level alone would have covered him. Louder and still clear: step back per frequency band only while he speaks, open to the sides, light above 5 kHz.
+- Lesson: `mixP` takes a control that only one of two faces names at full strength at once: name every control in every key face.
