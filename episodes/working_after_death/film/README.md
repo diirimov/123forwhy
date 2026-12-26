@@ -12,6 +12,6 @@ Strictly 2D: every frame is drawn on an HTML5 canvas and is a pure function of t
 
 The other files in `src/` are the channel's engine, copied from JIAO QI; only the tempo in `jf_base.js` was changed.
 
-Rebuild (Node with Playwright and Chromium, ffmpeg): `export NODE_PATH=$(npm root -g)`, then `python3 tools/make_beats.py`, `node tools/audit.js`, `bash tools/final.sh /tmp/wad` (about 6 minutes on 4 cores; `bash tools/final.sh /tmp/wad "3 7"` renders only those seconds again), `python3 tools/check_delivery.py`, `python3 tools/qc_film.py ../WORKING_AFTER_DEATH_15S_DEMO.mp4`.
+Rebuild (Node with Playwright and Chromium, ffmpeg): `export NODE_PATH=$(npm root -g)`, then `python3 tools/make_beats.py`, `node tools/audit.js`, `bash tools/final.sh /tmp/wad` (about 8 minutes on 4 cores; `bash tools/final.sh /tmp/wad "3 7"` renders only those seconds again), `python3 tools/check_delivery.py`, `python3 tools/qc_film.py ../WORKING_AFTER_DEATH_15S_DEMO.mp4`.
 Look at single moments: `node tools/look.js film.html sheet.jpg "5.3,7.9,14.6" 420`.
 Fonts: Inter, Cinzel, Cormorant Garamond, Noto Sans Egyptian Hieroglyphs (all SIL OFL).
