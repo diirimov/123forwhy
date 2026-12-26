@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await wdFonts();initPost();vapInit();matInit();propInit();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#c8a878';x.fillRect(0,0,1080,1920);const n=Math.floor(t);_litN=0;
+ if(n===0)x.drawImage(LID,110,30);if(n===1)x.drawImage(CASE,50,-20);if(n===2)wdShabti(x,540,1860,1780,0,{open:t%1>0.5?1:0,glow:t%1>0.7?1:0});
+ if(n===3){const cam={x:0,y:100,z:560,f:2500,hy:900};[0,0.33,0.66,1].forEach((u,i)=>{const q=hoePose(u),F={id:'khu1',x:-70+130*(i%2),z:0,yaw:0.75,pose:q.p,face:PF.toilK,k:1};const c2=Object.assign({},cam,{hy:480+940*Math.floor(i/2)}),pr=camPr(c2);q.p.arms[1].prop=c=>{wdHoe(c,w=>pr(...toWorld(F,w)),q.B,q.T,q.E,{mud:1});};litLayer(x,c=>wdFig(c,c2,F,t),LIGHT.sun(t,{r:2200}));});}
+};})();
+</script></body></html>

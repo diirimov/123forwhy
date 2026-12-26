@@ -1,6 +1,8 @@
 # WORKING AFTER DEATH
 
-Stage 1, audio demo: `WORKING_AFTER_DEATH_15S_AUDIO_DEMO.wav` (15.000 s, 48 kHz / 24 bit stereo, -12.2 LUFS, -1.3 dBTP). **Waiting for approval.** No animation has been started.
+Stage 2, animation demo: `WORKING_AFTER_DEATH_15S_DEMO.mp4` (15 s, 900 frames, 1080x1920, 60 fps), sources and shot list in `film/` (`FILM_PLAN.md`, `README.md`). **Waiting for approval.** The full episode has not been started.
+
+Stage 1, audio demo: `WORKING_AFTER_DEATH_15S_AUDIO_DEMO.wav` (15.000 s, 48 kHz / 24 bit stereo, -12.2 LUFS, -1.3 dBTP). Approved 2026-12-26 and locked.
 
 ## What the two supplied files have in common, and what they do not
 | | Original | Egyptian adaptation |
