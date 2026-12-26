@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['st_set','st_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();
+const cam={x:0,y:62,z:310,f:1500,hy:900};
+const P=[
+ {pel:[0,80,6],lean:[0.25,0.05],bend:0.2,fr:[-12,0,-4],fl:[12,0,-6],R:{h:[-44,92,26],el:[-1,-0.2,-0.4],pose:'open'},L:{h:[46,88,22],el:[1,-0.2,-0.4],pose:'open'},pit:0.1,hem:26},
+ {pel:[0,64,20],lean:[0.45,0.03],bend:0.2,fr:[-12,0,-4],fl:[12,0,-6],R:{h:[-44,62,56],el:[-1,0.2,-0.2],pose:'open'},L:{h:[46,60,56],el:[1,0.2,-0.2],pose:'open'},pit:0.6,hem:14},
+ {pel:[0,53,34],lean:[0.7,0.03],bend:0.1,fr:[-12,-1,-8],fl:[12,-1,-8],R:{h:[-40,30,82],el:[-1,0.2,-0.2],pose:'open'},L:{h:[42,30,82],el:[1,0.2,-0.2],pose:'open'},pit:1.1,hem:3},
+ {pel:[0,47,24],lean:[1.4,0],bend:-0.55,fr:[-12,-3,-10],fl:[12,-3,-10],R:{h:[-30,5,72],el:[-1,0.1,-0.4],pose:'flat',ang:1.9,pitch:0.5},L:{h:[30,5,72],el:[1,0.1,-0.4],pose:'flat',ang:1.2,pitch:0.5},pit:1.3,hem:2}];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#3a4a50';x.fillRect(0,0,1080,1920);const n=Math.floor(t);const o=Object.assign({},P[n%4]),pit=o.pit,hem=o.hem;delete o.pit;delete o.hem;const p=PZ(o);p.legs[0].pit=pit;p.legs[1].pit=pit;p.legs[0].kp=[-0.25,0,1];p.legs[1].kp=[0.25,0,1];line(x,[camPr(cam)(-200,0,0),camPr(cam)(200,0,0)],2,'#000');
+ litLayer(x,c=>jiFig(c,cam,{id:'lin',x:0,z:0,yaw:0,pose:p,face:PF.terror,Lt:LT.lantern,hem,noRobe:t%1>0.5?1:0},t),LIGHT.lantern(t,{r:2000}));};})();
+</script></body></html>
