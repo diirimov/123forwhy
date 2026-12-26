@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+// lab/at_plates.html : renderFrame(n) shows plate n of LIST
+const LIST=['heart','hsec','calf_mus','calf_soleus','calf_deep','front_mus','front_skel','front_org','front_ves','front_nerv','front_brain','obl_mus','obl_deep','obl_org','obl_nerv','seat_skel','seat_mus','seat_ves','seat_org','seat_nerv','chest_ribs','chest_air','chest_pv','chest_org'];
+document.write(LIST.map(n=>`<script src="src/data/at_${n}.js"><\/script>`).join(''));
+window.ready=(async()=>{window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d'),n=LIST[Math.round(t)];x.setTransform(1,0,0,1,0,0);x.fillStyle='#0c2430';x.fillRect(0,0,1080,1920);if(!AT[n])return;const P=atPlate(n),k=Math.min(1080/P.w,1880/P.h);x.scale(k,k);atPaint(x,P,{sty:n.startsWith('front')||n==='heart'?AT_STY.modern:AT_STY.night,lw:1.5/k});
+ if(P.cut)for(const d of P.cut){x.fillStyle=d.k==='cav'?'rgba(90,10,24,0.0)':d.k==='a'?'#e8a090':'#c86a5a';if(d.k==='cav')continue;const q=atPathC(atDec(d.p));x.globalAlpha=0.9;x.fill(q,'evenodd');x.globalAlpha=1;x.lineWidth=2/k;x.strokeStyle='#160d10';x.stroke(q);}
+ if(P.nerves)for(const o of P.nerves){const q=atDec([o.p])[0];x.strokeStyle='#e8cf8c';x.lineWidth=Math.max(1,o.w);x.beginPath();for(let i=0;i<q.length;i+=2)x.lineTo(q[i],q[i+1]);x.stroke();}
+ if(P.sil){atInk(x,P.sil.map(q=>q),2/k,'#8fd0dc');}};})();
+</script></body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['an_set','an_shots']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();anInit();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#2a7a84';x.fillRect(0,0,1080,1920);const k=16/ANU;x.setTransform(k,0,0,k,540,0);
+[[-14,30,0,0],[14,30,0.35,0],[-14,62,0.7,0],[14,62,1.0,0],[-14,96,0.5,0.6],[14,96,1.0,0.6]].forEach(([a,b,g,h],i)=>anHand3(x,{x:a,h:-b,a:-Math.PI/2+0.1*(i%2?1:-1),s:10,fl:i%2?-1:1,grip:g,hook:h,conv:h?0.2:0.6,spr:1,sd:i+1,src:[a+3,-b-22]},t));};})();
+</script></body></html>

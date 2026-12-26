@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#26343c';x.fillRect(0,0,1080,1920);const n=Math.floor(t);
+ if(n===0){litLayer(x,c=>jiHead(c,'lin',540,900,2.0,jrAlive(PF.easy,t,1),LT.lantern,t),LIGHT.lantern(t,{}));}
+ if(n===1){litLayer(x,c=>jiHead(c,'lin',540,900,2.0,Object.assign(jrAlive(PF.shockJ,t,1),{yaw:-0.25,loose:0.5}),LT.lantern,t),LIGHT.lantern(t,{}));}
+ if(n===2){litLayer(x,c=>jiHead(c,'lin',540,900,2.0,Object.assign(jrAlive(PF.terror,t,1),{yaw:0.3,pitch:0.12,loose:1}),LT.lantern,t),LIGHT.lantern(t,{}));}
+ if(n===3){const ids=['doc','wen','gou','mei','zhu','xia','bao','pop','shu'];litLayer(x,c=>ids.forEach((id,i)=>jiHead(c,id,190+350*(i%3),330+600*Math.floor(i/3),0.72,Object.assign(jrAlive(i%2?PF.gawk:PF.easy,t,i),{yaw:[-0.2,0.15,0.3][i%3]}),LT.lantern,t)),LIGHT.lantern(t,{r:2000}));}
+ if(n===4||n===5){const ids=n===4?['lin','doc','wen','gou','mei']:['zhu','xia','bao','pop','shu'],cam={x:0,y:92,z:560,f:1750,hy:960};litLayer(x,c=>ids.forEach((id,i)=>jiFig(c,cam,{id,x:-128+64*i,z:0,yaw:[0,0.5,-0.4,0.3,-0.2][i],pose:PZ({hyaw:0}),face:PF.easy,Lt:LT.lantern},t)),LIGHT.lantern(t,{r:2000}));}
+ if(n===6){const cam={x:0,y:96,z:420,f:3700,hy:960};litLayer(x,c=>jiFig(c,cam,{id:'lin',x:0,z:0,yaw:-0.2,pose:PZ({hyaw:0.1,R:{h:[-20,96,22],el:[-0.7,-0.5,-0.4],pose:'open'},L:{h:[24,112,24],el:[0.7,-0.5,-0.3],pose:'relax'}}),face:PF.notice,Lt:LT.lantern},t),LIGHT.lantern(t,{r:2000}));}
+};})();
+</script></body></html>

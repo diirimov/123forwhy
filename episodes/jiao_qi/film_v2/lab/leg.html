@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#26343c';x.fillRect(0,0,1080,1920);const n=Math.floor(t);
+ if(n===0)litLayer(x,c=>jlLeg(c,640,1420,1.45,{shoe:1},t),LIGHT.lantern(t,{r:1700}));
+ if(n===1)litLayer(x,c=>jlLeg(c,640,1420,1.45,{shoe:1,toes:[1,1,1,1,1],ten:1,calf:0.8,rip:[{u:0.42,v:-0.1,amp:1,len:200,w:40,ph:0.2},{u:0.2,v:0.3,amp:0.8,len:130,w:30,ph:0.7},{u:0.62,v:0.75,amp:1,len:180,w:36}]},t),LIGHT.lantern(t,{r:1700}));
+ if(n===2)litLayer(x,c=>jlLeg(c,640,1420,1.45,{toes:[-0.6,0.5,-0.3,0.8,0.1],spread:1,ten:0.6,pale:0.8,dent:[{u:0.3,v:0,a:1,r:40},{u:0.38,v:0.2,a:1,r:40}]},t),LIGHT.lamp(t,{r:1700}));
+ if(n===3)litLayer(x,c=>jiHead(c,'lin',540,900,2.0,Object.assign(jrAlive(PF.shockJ,t,1),{yaw:-0.25,loose:0.5}),LT.lantern,t),LIGHT.lantern(t,{}));
+};})();
+</script></body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['an_set','an_shots','he_set','he_shots']</script><script src="lab/_page.js"></script><script>
+// looks at single paintings: 0 the glass man, 1 with his nerves
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();jiInit();jlInit();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#0a1220';x.fillRect(0,0,1080,1920);const k=t>=2?18/ANU:9.4/ANU;x.setTransform(k,0,0,k,t>=2?-300:210,t>=2?1500:1200);anPut(x,heGlass());if(t>=1){anPut(x,heNervA());}};})();
+</script></body></html>
