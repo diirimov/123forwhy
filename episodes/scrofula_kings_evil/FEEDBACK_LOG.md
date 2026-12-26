@@ -48,3 +48,7 @@
 > The latest corrected soundtrack is officially approved. Proceed with the complete 60-second soundtrack and the full 60-second animated episode. (...) The narrator section currently feels slightly too empty. Increase the background music underneath the narrator.
 
 - Full text: `BRIEF_FULL.md`. No intermediate approval. The song: `music/full/`; the film: `film/`.
+
+## 2026-12-26, SCROFULA_FULL_V1 delivered
+- `SCROFULA_FULL_V1_1080P60.mp4`, film sources in `film/`, song in `music/full/`. No verdict yet.
+- Changed after the first full render: geese and clouds between the antibiotic scene and the palace (a quarter of a second of empty sky), his walk at 14.9 s, the button's flight at 19.9 s, captions of the royal touch moved onto their actions.
