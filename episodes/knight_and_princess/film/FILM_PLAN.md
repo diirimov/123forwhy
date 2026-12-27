@@ -11,10 +11,10 @@ The untouched rest of the file (15.83 to 249.4 s) is for the full film; it conti
 |---|---|---|---|
 | 1 | 0.00-3.43 | 0-3 | The nave. She walks toward us, one step per half bar; the camera draws back, she gains on it; the rose window stands over her like a halo. Eyes on the flowers, then up to the altar (a small breath), then aside; lips close. |
 | 2 | 3.43-5.73 | 3-5 | Close on the prince, her veil passes before the lens, he sees her and holds out his hand. The camera draws back past the guards; the focus moves to one of them: the knight. |
-| 3 | 5.73-8.02 | 5-7 | The knight. He looks down, his fingers close on the grip (tight at bar 6), the breath grows, he looks up again; the camera comes to the helmet. |
+| 3 | 5.73-8.02 | 5-7 | The knight. He looks down, his loose fingers close on the grip one after the other (tight at bar 6), the breath grows, he looks up again; the camera comes to the helmet. |
 | 4 | 8.02-10.32 | 7-9 | She has a polite smile for the prince, blinks, her eyes go to the knight, the head follows late. Eyes fill, the lip gives way, she swallows, presses her lips together, blinks, looks down. |
 | 5 | 10.32-12.60 | 9-11 | His eyes. Lower lids tremble, he will not blink; a tear gathers, leaves (11.40), slows on the cheekbone, runs on. He shuts his eyes; a golden light that is not from this place finds him. |
-| 6 | 12.60-15.00 | 11- | The same eyes open in the same place on the picture, in a helmet made of a wooden bucket. The camera draws back: the girl, the meadow, the castle. She knocks twice (13.745 and 14.127, beats 1 and 2 of bar 12). He laughs at her. The picture is still moving when it is cut. |
+| 6 | 12.60-15.00 | 11- | The same eyes open in the same place on the picture, in a helmet made of a wooden bucket. The camera draws back: the girl, the meadow, the castle. She knocks twice (13.745 and 14.127, beats 1 and 2 of bar 12). Her hand opens and stays on his helmet; he laughs at her. The picture is still moving when it is cut. |
 
 Echoes: closed eyes / opened eyes · steel helmet / wooden helmet with the same opening · both hands on the sword / both hands on a wooden sword · the gold daisy on her chain / the daisy crown · green-hazel and blue-grey eyes, chestnut hair in both ages.
 
@@ -24,3 +24,5 @@ Canvas 2D in headless Chromium, every frame a pure function of `t`. Unchanged ho
 People are drawn in head units (eye line y = 0, 17.5 units per cm, floor at 2690).
 
 Look: `node tools/look.js film.html out.jpg 1.2,3.4 540` · render: `tools/pieces.sh DIR "0 1 .. 14" 4` · sound: `tools/cut_music.sh` · join: `tools/deliver.sh DIR OUT.mp4` · check: `python3 tools/check_delivery.py OUT.mp4`.
+
+Rules learned here: everything that will be seen is drawn from the first frame of its shot (no "only if the camera is far enough": bodies popped in); the arm that knocks gets its target through the whole transform of both leaning bodies; objects that need the same blur share one sheet; figure layers carry 40 px of margin so that edge light does not stop at the border of the picture.
