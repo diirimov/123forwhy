@@ -31,7 +31,7 @@ cap(13.22, 14.92, ['REMEMBER', 'HIS RINGS.'], ['RINGS'], { hlCol: GD, size: 88 }
 // ---------------------------------------------------------------- the full film: one thought at a time, in after the cut, out before the next thought
 cap(15.42, 18.10, ["THE LION'S", 'BRIDE'], ['BRIDE'], { hlCol: GD, size: 92 });
 cap(21.44, 23.96, ['SOMETHING', 'WENT WRONG'], ['WRONG'], { hlCol: RD, size: 84 });
-cap(24.52, 27.32, ['THE FIRE', 'WAS REAL'], ['REAL'], { hlCol: RD, size: 92 });
+cap(24.52, 27.32, ['THE FIRE', 'WAS REAL'], ['REAL'], { hlCol: RD, size: 92, y: 1500 });
 cap(29.62, 32.20, ['TRAPPED', 'BACKSTAGE'], ['TRAPPED'], { hlCol: RD, size: 88 });
 cap(35.92, 38.30, ['THEY', 'FOUND HIM'], [], { size: 88 });
 cap(38.72, 41.86, ['HIS FRIENDS', 'IDENTIFIED HIM'], ['IDENTIFIED'], { hlCol: GD, size: 78 });
