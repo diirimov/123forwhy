@@ -47,3 +47,4 @@ Full text: `BRIEF_FULL.md`. The user named these faults of the opening: the seco
 - Highest priority: the second body, 49-53 s ("the ringed hand appears too casually. The discovery needs anticipation and progression").
 - Named: lion stands still, white smoke at 33-34 s, rigid arms and hands at the locked door, people in a straight line at the identification, performers mistaken for a mirror image.
 - Work: `film_v2/` (plan `PLAN_V2.md`), V1 stays in `film_full/`.
+- Delivered 2026-12-27: `LAFAYETTE_FULL_V2_1080P60.mp4`. Found and corrected in the checks: a burning scrap hung over a spectator (never a burning person), flames behind a head, creases of the black coat drawn over the white waistcoat (looked like scratches), a cape that changed from front to back in one frame, a caption that still faded over the loop.
