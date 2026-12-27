@@ -94,7 +94,7 @@ def chest():
     """the chest from the front, he is turned a little to the left of the picture (as in the section): 1 unit = 0.2 mm. lungs, windpipe with bronchi, vessels of the lungs, heart and great vessels, ribs and spine behind"""
     v = View(-24, 0, S / 2, (.004, 1.330, 0), 1560, 1900); OUT_ = OUT + "/at_an_"; N = len(PARTS); L = lungparts(); K = dict(geo=geo, fib=0, ao=(16., 24.)); sl = lambda P: slim(P, ("r", "l")); wr = lambda n, P, **k: write(OUT_ + n + ".js", "an_" + n, dict(w=v.w, h=v.h, s=v.s, parts=pack(P), **k))
     wr("lung", slim(plate(L, v, **K), ("r",)))
-    air = [i for i in AIR if i < N]; wr("tree", slim(plate(air, v, **K), ("r",)), sil=enc(outline(air, v)))
+    air = [i for i in AIR if i < N]; lar = list({nm(i): i for i in find("^(Cricoid cartilage|Thyroid cartilage|Hyoid bone|(Left|Right) thyrohyoid membrane|Median (thyrohyoid|cricothyroid) ligament|(Straight|Oblique) part of (left|right) cricothyroid|(Left|Right) thyrohyoid|.*thyroid gland.*)$")}.values()); print([nm(i) for i in lar]); wr("tree", slim(plate(air + lar, v, **K), ("r",)))
     PV = [i for i in range(N) if PARTS[i]["system"] in ("arterial", "venous") and re.search("pulmon|segmental (artery|vein)|lingular|basal|lobar", nm(i), re.I) and not re.search("hepat|renal|portal", nm(i), re.I)]; wr("lves", slim(plate(PV, v, **K), ("r", "l", "h")))
     G = WALL + CORA + CORV + [i for i in GREAT if not re.search("iliac|renal|abdominal", nm(i), re.I)] + find("^Esophagus$"); wr("heart", slim(plate(G, v, **K), ("r",)))
     R = [i for i in BONES if re.search("rib$|thoracic vertebra|costal cart", nm(i), re.I)]; wr("ribs", slim(plate(R, v, clip=lambda C, i: C[:, 2] < .0, **K), ("r", "h")))
