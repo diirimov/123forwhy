@@ -6,3 +6,6 @@ Stage 1, music only (2026-12-27): three 15 s previews with the narrator, and the
 Stage 2 (2026-12-27): the user chose **V2, THE MAGICIAN'S DANCE** (`music/approved/`, locked). Brief word for word: `BRIEF_OPENING.md`.
 - The full song: `LAFAYETTE_V2_FULL_60S.wav`, notes in `music/full/README.md`.
 - The first 15 seconds of the film: `LAFAYETTE_OPENING_PREVIEW_15S_1080P60.mp4`, notes in `film/README.md`. **The rest of the film waits for the user's approval of this preview.**
+
+Stage 3 (2026-12-27): the opening was approved and the whole film ordered (`BRIEF_FULL.md`).
+- **The film: `LAFAYETTE_FULL_V1_1080P60.mp4`** (60 s), made in `film_full/`; notes in `film_full/README.md`.
