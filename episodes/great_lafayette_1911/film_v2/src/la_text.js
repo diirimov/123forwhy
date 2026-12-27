@@ -28,15 +28,15 @@ cap(2.76, 3.50, ['They found', 'his body'], [], { size: 72, wordTimes: [[2.72, 2
 cap(3.60, 3.965, ['TWICE.'], ['TWICE'], { hlCol: RD, size: 124 });
 cap(8.66, 10.30, ['A MASTER', 'OF ILLUSION'], ['ILLUSION'], { hlCol: GD, size: 84 });
 cap(13.22, 14.92, ['REMEMBER', 'HIS RINGS.'], ['RINGS'], { hlCol: GD, size: 88 });
-// ---------------------------------------------------------------- the full film: one thought at a time, in after the cut, out before the next thought
+// ---------------------------------------------------------------- the full film, V2 (PLAN_V2.md): one thought at a time, in after the cut, out before the next thought
 cap(15.42, 18.10, ["THE LION'S", 'BRIDE'], ['BRIDE'], { hlCol: GD, size: 92 });
-cap(21.44, 23.96, ['SOMETHING', 'WENT WRONG'], ['WRONG'], { hlCol: RD, size: 84 });
-cap(24.52, 27.32, ['THE FIRE', 'WAS REAL'], ['REAL'], { hlCol: RD, size: 92, y: 1500 });
-cap(29.62, 32.20, ['TRAPPED', 'BACKSTAGE'], ['TRAPPED'], { hlCol: RD, size: 88 });
-cap(35.92, 38.06, ['THEY', 'FOUND HIM'], [], { size: 88 });
-cap(38.72, 41.86, ['HIS FRIENDS', 'IDENTIFIED HIM'], ['IDENTIFIED'], { hlCol: GD, size: 78 });
-cap(42.68, 45.62, ['BUT SOMETHING', 'WAS MISSING'], ['MISSING'], { hlCol: GD, size: 80 });
-cap(46.62, 48.98, ['NO RINGS.'], ['NO'], { hlCol: RD, size: 118 });
-cap(50.72, 53.04, ['THEY FOUND HIM', 'AGAIN'], ['AGAIN'], { hlCol: RD, size: 86 });
-cap(53.62, 56.60, ['THE FIRST', 'WAS HIS DOUBLE'], ['DOUBLE'], { hlCol: GD, size: 80 });
-cap(57.02, 59.90, ['HIS FINAL', 'ILLUSION'], ['ILLUSION'], { hlCol: GD, size: 96 });
+cap(21.50, 23.95, ['SOMETHING', 'WENT WRONG'], ['WRONG'], { hlCol: RD, size: 84 });
+cap(24.70, 27.30, ['THE FIRE', 'WAS REAL'], ['REAL'], { hlCol: RD, size: 92 });
+cap(29.50, 31.90, ['TRAPPED', 'BACKSTAGE'], ['TRAPPED'], { hlCol: RD, size: 88 });
+cap(36.95, 39.00, ['THEY', 'FOUND HIM'], [], { size: 88 });
+cap(39.25, 42.10, ['HIS FRIENDS', 'IDENTIFIED HIM'], ['IDENTIFIED'], { hlCol: GD, size: 78 });
+cap(42.90, 45.20, ['BUT SOMETHING', 'WAS MISSING'], ['MISSING'], { hlCol: GD, size: 80 });
+cap(46.62, 48.95, ['NO RINGS.'], ['NO'], { hlCol: RD, size: 118 });
+cap(51.08, 53.14, ['THEY FOUND HIM', 'AGAIN'], ['AGAIN'], { hlCol: RD, size: 86 });
+cap(53.75, 56.60, ['THE FIRST', 'WAS HIS DOUBLE'], ['DOUBLE'], { hlCol: GD, size: 80 });
+cap(57.00, 59.95, ['HIS FINAL', 'ILLUSION'], ['ILLUSION'], { hlCol: GD, size: 96 });

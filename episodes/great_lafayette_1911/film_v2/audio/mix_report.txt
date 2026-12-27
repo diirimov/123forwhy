@@ -1,0 +1,129 @@
+0.0      -15  the curtain burns
+0.1      -19  the hat comes down
+1.224    -14  into the fire
+1.364    -13  the theatre burns
+1.918    -14  a piece of the valance falls
+2.333    -17  another
+2.727    -15  the first light
+3.182    -18  a hand slips out
+3.636    -14  the second light
+3.656    -18  the other hand
+4.071    -12  the curtain bursts open
+4.391    -17  applause
+4.545    -16  the cane
+5.0      -19  it spins
+5.455    -16  the cane
+5.859    -19  he bows
+6.818    -17  the hat flies
+7.223    -14  the cape
+7.727    -11  smoke
+7.93     -16  the hat lands
+8.067    -16  the empty cape falls
+8.636    -17  he is behind them
+8.796    -20  they turn round
+9.545    -15  cane
+9.773    -19  heel
+10.0     -13  cane
+10.227   -19  heel
+10.455   -16  cane
+10.555   -14  cards
+10.859   -18  cape
+11.364   -19  applause
+12.727   -19  finger on the brim
+14.091   -15  the curtain behind the stage
+14.725   -14  it swings back
+14.74    -13  the cape over the lens
+15.455   -18  his step
+15.909   -18  his step
+15.95    -17  the lion gets up
+16.364   -18  a paw
+16.591   -18  a paw
+17.1     -13  breath of the lion
+18.182   -17  she steps back
+18.409   -14  a paw on the bar
+18.596   -12  the red silk
+19.645   -18  the house is amazed
+20.568   -20  the lamp flickers
+20.909   -15  the spark
+21.091   -20  again
+21.818   -18  the ember lands
+22.273   -14  the first flame
+22.5     -20  they applaud
+24.031   -12  it takes the drapes
+24.545   -14  the scenery burns
+24.77    -16  a curtain tears off
+25.0     -16  a curtain tears off
+25.23    -16  a curtain tears off
+25.455   -14  wood cracks above
+25.909    -8  the scenery crashes down
+26.63    -17  a seat flaps
+26.75    -17  a seat flaps
+26.87    -17  a seat flaps
+27.02    -17  a seat flaps
+27.273   -14  burning cloth falls
+27.52    -18  running feet
+27.63    -18  running feet
+27.727   -13  a chair tips over
+27.74    -18  running feet
+27.85    -18  running feet
+27.955   -16  a handbag spills
+27.96    -18  running feet
+28.07    -18  running feet
+28.18    -17  fire
+28.636   -18  their hands part
+29.318   -13  the door handle
+29.545   -12  the door handle
+29.773   -13  the door handle
+30.455   -10  his shoulder
+31.136   -10  both together
+31.364   -20  the corridor burns
+31.364   -12  a fist
+31.591   -12  a fist
+31.818   -12  a fist
+32.045   -12  a fist
+33.182    -9  a beam falls behind him
+33.25    -15  the smoke rolls
+34.05    -21  cold wind
+34.545   -18  steps in the ruin
+35.0     -18  steps in the ruin
+35.455   -16  the beam does not move
+35.909   -14  it rises
+36.364   -10  it falls aside
+36.75    -18  the hat rolls
+37.273   -16  against the boot
+38.0     -19  a helmet comes off
+38.5     -20  another
+39.545   -18  she steps back
+40.0     -19  her hand
+40.35    -20  the hat comes off
+41.25    -18  the watch opens
+41.72    -18  it is laid down
+41.98    -20  paper
+42.36    -21  the pen
+43.182   -13  the drop of ink
+43.95    -17  the chair
+44.091   -18  the chair
+45.1     -16  the sheet
+45.909   -17  the first ring
+46.275   -17  the second ring
+46.591   -13  none
+48.7     -18  he turns
+48.98    -16  his step
+49.091   -10  a sheet of iron is thrown aside
+50.0     -16  he stops
+50.455   -15  his knee
+50.92    -18  ash is brushed away
+51.05    -20  the first stone
+51.22    -18  ash is brushed away
+51.364   -18  the second stone
+51.62    -18  ash is brushed away
+53.2     -19  the collar
+54.318   -20  a hand
+55.455   -18  the edge of the curtain
+56.45    -16  he lets it fall
+56.95    -18  applause
+58.596   -12  the last cape
+59.15    -14  the curtains close
+59.62    -15  the fire is there again
+
+song -10.39 LUFS, with effects -10.34 LUFS, effects alone -29.9 LUFS, true peak -1.95 dBFS
