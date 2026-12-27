@@ -82,7 +82,7 @@ function auFig9(P, t) { const q = auBoxAt(P.s, P.g), F = { who: P.who, x: q[0], 
     if (P.big) { const laugh = Math.sin(u * 27) * 0.5 + 0.5; Object.assign(base, { lean: [0.02 + 0.04 * laugh, 0.05], bend: 0.10 + 0.05 * laugh, hpit: -0.14 + 0.05 * laugh, hrol: 0.10, shr: [1 + 1.6 * laugh, 1 + 1.6 * laugh] }); }
     if (P.fan) Object.assign(base, { lean: [0.10, -0.17], cyaw: -0.12, hrol: -0.12, shr: [2.5, 1], R: { h: [-9, 88, 24], el: [-0.55, -0.82, 0], pose: 'grip', ang: -1.9, roll: 0.3, top: 1, prop: auFanP({ ang: -1.95 + 0.10 * Math.sin(t * 21), R: 23, open: 0.86, sx: 0.90, dy: -6, c: ['#5a1a30', '#c8707c', '#20060e'] }) }, L: { h: [12, 66, 24], el: [0.6, -0.8, -0.1], pose: 'rest' } });
     F.pose = P.st ? PZ(Object.assign({ pel: [1.5 * sw, 93, 0] }, base)) : auSit(base); if (P.cl) { const A = auApplause(F, t, P.cl); hit = A.hit; open = A.open; F.pose.hyaw += 0.04 * Math.sin(u * 11 + sd); }
-    if (P.st) { F.noLegs = false; F.pose.pel[1] -= 1.4 * hit; }
+    if (P.glass) auGlasses(F, 1, { ang: -1.10, len: 13.5 }); if (P.st) { F.noLegs = false; F.pose.pel[1] -= 1.4 * hit; }
     F.face = Object.assign({}, P.f, { open: P.f.open * (0.72 + 0.35 * Math.sin(u * 23 + sd) ** 2 + 0.2 * hit), lookX: P.look[0], lookY: P.look[1], blink: 0 }); auLife(F.pose, t, sd, 0.6); F.sway = [6 * sw, 5 * hit]; return F; }
 sh(bt(25), bt(26), (ctx, t) => { const cam = auCam9(t), pr = haPr(cam), B = auBoxBack({ x: 10, y: 83, z: 298, f: 2700, hy: 1324 }), Z = -260, s0 = B.R0.f / (B.R0.z - Z), s = cam.f / (cam.z - Z), k = s / s0, bx = W / 2 - (B.M + W / 2) * k + (B.R0.x - cam.x) * s, by = cam.hy - (B.M + B.R0.hy) * k - (B.R0.y - cam.y) * s; ctx.drawImage(B.c, bx, by, B.c.width * k, B.c.height * k);
     // the light of the stage climbs the wall; the brackets are lit
