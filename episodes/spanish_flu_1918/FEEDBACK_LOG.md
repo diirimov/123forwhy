@@ -35,3 +35,9 @@
 - Full text: `BRIEF_FULL.md`. Corrections to the opening: during the title her pose "feels slightly static" (desperate attempt to inhale, shoulders, lower lip, small movements of the head, eyes); more individuality among soldiers and spectators; less blur behind the coughing man.
 - "Medical visual quality is extremely important": no generic circles, no simplistic diagrams, no cheap glow, no plastic organs, no cartoon viruses.
 - The user named a project DEMONIC FACES again as a reference for the faces: it is on no branch (all 85 checked). The faces follow Clara's portrait instead.
+- Delivered the same day: `SPANISH_FLU_FULL_V1_1080P60.mp4` (60.000 s, 3600 frames, 12.5 Mbit/s, sound = the approved song, offset 0 samples). No verdict yet.
+### Lessons
+- One portrait engine for all close-ups (`cl_set.js` + `pt_set.js`: bones, hair, clothes, skin as parameters) kept five new faces in Clara's style and made the match cut parade / hospital bed exact.
+- Backgrounds with live figures cost 7 s per frame; the same places baked once with figures in 8 phases cost 0.1 s.
+- Lungs: no windows cut into them. Whole lungs with the bronchial tree shining through are recognised at once.
+- Every set must be listed for every stretch in which another set borrows from it (`scripts.js`, FL_SETS); test all joins with short ranges before the long render.
