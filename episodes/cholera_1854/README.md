@@ -1,5 +1,8 @@
 # CHOLERA (1854) - London, the outbreak of 1854
-Phase 1, music only. **Status: three 15-second previews delivered, waiting for approval.** Nothing of the film exists yet.
+**Music version 1, THE POISONED WALTZ, is approved and extended to 60 s: `CHOLERA_FULL_SOUNDTRACK_V1.wav`** (see `music/full/README.md`). Versions 2 and 3 were not chosen and stay here for reference.
+Phase 2 (`BRIEF_OPENING.md`): full soundtrack done; the 15-second animated opening is built in `film/`. The full film waits for approval of that preview.
+
+## Phase 1: the three previews
 
 | file | tempo, key | drop at | the tune |
 |---|---|---|---|
