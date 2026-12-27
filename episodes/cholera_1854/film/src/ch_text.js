@@ -4,8 +4,8 @@
 'use strict';
 const TXG = '#f2c063', TXR = '#ff5a46';
 cap(0.10, 1.52, ['In 1854,'], ['1854'], { hlCol: TXG, size: 84, y: 1404, wordTimes: [[0.08, 0.22]] });
-cap(1.60, 3.06, ['drinking water', 'could kill you'], ['kill'], { hlCol: TXR, size: 80, y: 1404, wordTimes: [[1.60, 2.02], [2.35, 2.56, 2.82]] });
-cap(3.09, 3.90, ['within hours.'], ['hours'], { hlCol: TXR, size: 88, y: 1404, wordTimes: [[3.08, 3.40]] });
+cap(1.60, 3.02, ['drinking water', 'could kill you'], ['kill'], { hlCol: TXR, size: 80, y: 1404, wordTimes: [[1.60, 2.02], [2.35, 2.56, 2.82]] });
+cap(3.134, 3.90, ['within hours.'], ['hours'], { hlCol: TXR, size: 88, y: 1404, wordTimes: [[3.13, 3.40]] });
 cap(6.20, 8.86, ['THE WATER', 'LOOKED CLEAN'], ['CLEAN'], { hlCol: TXG, size: 82, y: 1420, wordTimes: [[6.22, 6.27], [6.69, 6.72]] });
 cap(9.00, 11.62, ['BUT IT WAS', 'CONTAMINATED'], ['CONTAMINATED'], { hlCol: TXR, size: 82, y: 1420, wordTimes: [[9.00, 9.05, 9.10], [9.38]] });
 cap(12.96, 14.72, ['VIBRIO CHOLERAE'], ['VIBRIO', 'CHOLERAE'], { hlCol: TXG, size: 86, y: 1420, wordTimes: [[12.96, 13.42]] });
