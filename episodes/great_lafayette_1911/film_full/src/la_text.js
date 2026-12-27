@@ -33,7 +33,7 @@ cap(15.42, 18.10, ["THE LION'S", 'BRIDE'], ['BRIDE'], { hlCol: GD, size: 92 });
 cap(21.44, 23.96, ['SOMETHING', 'WENT WRONG'], ['WRONG'], { hlCol: RD, size: 84 });
 cap(24.52, 27.32, ['THE FIRE', 'WAS REAL'], ['REAL'], { hlCol: RD, size: 92, y: 1500 });
 cap(29.62, 32.20, ['TRAPPED', 'BACKSTAGE'], ['TRAPPED'], { hlCol: RD, size: 88 });
-cap(35.92, 38.30, ['THEY', 'FOUND HIM'], [], { size: 88 });
+cap(35.92, 38.06, ['THEY', 'FOUND HIM'], [], { size: 88 });
 cap(38.72, 41.86, ['HIS FRIENDS', 'IDENTIFIED HIM'], ['IDENTIFIED'], { hlCol: GD, size: 78 });
 cap(42.68, 45.62, ['BUT SOMETHING', 'WAS MISSING'], ['MISSING'], { hlCol: GD, size: 80 });
 cap(46.62, 48.98, ['NO RINGS.'], ['NO'], { hlCol: RD, size: 118 });
