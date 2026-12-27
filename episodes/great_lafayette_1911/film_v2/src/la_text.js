@@ -37,6 +37,6 @@ cap(36.95, 39.00, ['THEY', 'FOUND HIM'], [], { size: 88 });
 cap(39.25, 42.10, ['HIS FRIENDS', 'IDENTIFIED HIM'], ['IDENTIFIED'], { hlCol: GD, size: 78 });
 cap(42.90, 45.20, ['BUT SOMETHING', 'WAS MISSING'], ['MISSING'], { hlCol: GD, size: 80 });
 cap(46.62, 48.95, ['NO RINGS.'], ['NO'], { hlCol: RD, size: 118 });
-cap(51.08, 53.14, ['THEY FOUND HIM', 'AGAIN'], ['AGAIN'], { hlCol: RD, size: 86 });
+cap(51.08, 53.08, ['THEY FOUND HIM', 'AGAIN'], ['AGAIN'], { hlCol: RD, size: 86 });
 cap(53.75, 56.60, ['THE FIRST', 'WAS HIS DOUBLE'], ['DOUBLE'], { hlCol: GD, size: 80 });
 cap(57.00, 59.95, ['HIS FINAL', 'ILLUSION'], ['ILLUSION'], { hlCol: GD, size: 96 });

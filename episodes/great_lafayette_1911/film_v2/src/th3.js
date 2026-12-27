@@ -113,3 +113,6 @@ const th3Gl = t => 0.85 * hitEnv(t, [TH3L.m], 0.09, 0.09);
 const th3Sink = u => { u = clamp(u); return u < 0.12 ? 0 : 1 - Math.pow(1 - (u - 0.12) / 0.88, 2.6); };
 const laGlintAt = (ctx, A, k, t) => { ctx.save(); ctx.translate(A._sx, 0); laGlint(ctx, A, k, t); ctx.restore(); };
 sh(TH3.a, TH3.b + 1, (ctx, t, u, S) => thK3(ctx, t, S), { vig: 0.5, grade: 'stage', grain: 0.06 });
+// ---------------------------------------------------------------- a correction in S6 (8.8-9.5): when a head turned from the front view into the profile both views lay over one another for 3-4 frames (a double face, auTurn 0.87-1.06 rad).
+// The turn now jumps over that zone in the fastest frame of the movement. Only the people of S6; nothing shared is changed
+{ const skip = a => a < 0.72 || a > 1.21 ? a : a < 0.965 ? lerp(0.72, 0.869, (a - 0.72) / 0.245) : lerp(1.061, 1.21, (a - 0.965) / 0.245); for (const k in AU6P) { const f = AU6P[k]; AU6P[k] = t => { const F = f(t), p = F.pose, a = syWrap((F.yaw || 0) + p.cyaw + p.hyaw + ((F.face && F.face.yaw) || 0)); p.hyaw += Math.sign(a) * (skip(Math.abs(a)) - Math.abs(a)); return F; }; } }
