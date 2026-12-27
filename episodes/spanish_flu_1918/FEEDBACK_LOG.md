@@ -30,3 +30,8 @@
 - Breath on the mirror must never lie on the lips when the lips are the story.
 - Crowd smiles: wide grins on every face look creepy. Five characters of joy (closed smile, squeezed eyes, shout, crooked, open) chosen by the seed.
 - The picture inside a pupil must cover the pupil: scale it by the smaller of 1 and pupil radius / half the frame width.
+## 2026-12-27, opening APPROVED; the whole film ordered
+> The opening preview is APPROVED. I really like the character designs, historical environments, facial expressions, colors and overall artistic direction. Proceed with the complete 60-second animation. (...) Complete the entire animation now. No further preview approval is required.
+- Full text: `BRIEF_FULL.md`. Corrections to the opening: during the title her pose "feels slightly static" (desperate attempt to inhale, shoulders, lower lip, small movements of the head, eyes); more individuality among soldiers and spectators; less blur behind the coughing man.
+- "Medical visual quality is extremely important": no generic circles, no simplistic diagrams, no cheap glow, no plastic organs, no cartoon viruses.
+- The user named a project DEMONIC FACES again as a reference for the faces: it is on no branch (all 85 checked). The faces follow Clara's portrait instead.
