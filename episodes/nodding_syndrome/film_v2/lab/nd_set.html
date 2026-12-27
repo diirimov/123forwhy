@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['nd_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();ndInit();console.log('init',performance.now()-a);})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#805848';ctx.fillRect(0,0,W,H);const k=['home','ysky','ymid','yhut','school','esky','emid'][Math.round(t)];if(k){const A=NDA[k],s=Math.min(W/A.w,H/A.h);ctx.drawImage(A.c,0,0,A.w*s,A.h*s);}
+ if(Math.round(t)===7){ctx.fillStyle='#a87048';ctx.fillRect(0,0,W,H);ndBowl(ctx,540,560,26,.36,0);ndSteam(ctx,540,380,26,1);ndCup(ctx,200,900,26,.36);ndSpoon(ctx,500,1000,30,-.4);ndSpoon(ctx,500,1300,30,-1.2,{sq:.5});ctx.drawImage(NDA.plank,0,1400,1080,500);}};
+</script></body></html>

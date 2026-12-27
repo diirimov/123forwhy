@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['nd_act']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+const LIM=(t)=>LIGHT.home(t,{mul:'#8a727c'});
+const PG=[
+ [['ma',PF.care,{}],['ma',PF.alarm,{yaw:.5}],['ma',{lidU:1.5,open:.62,browIn:1.35,browPinch:1,sad:.5},{yaw:-.45}],['ma',{lidU:1.2,browIn:1.4,browPinch:1,open:.2,sad:1,wet:1,tearL:.8,dropR:.6},{yaw:-1.1}],['okel',PF.look,{}],['okel',{lidU:1.4,browIn:1.2,open:.3,sad:.3},{yaw:.5}],['okel',PF.gone,{yaw:.8,pitch:.3}],['okel',{lidU:.8,blink:.2,open:.35,browIn:.3},{yaw:-1.5,pitch:-.1}],['okel',{lidU:.9,open:.2},{yaw:-1.5,pitch:.7}]],
+ [['akel',PF.look,{}],['akel',PF.gone,{yaw:.6,pitch:.4}],['akel',PF.gone,{yaw:2.4,pitch:.4}],['opio',PF.look,{yaw:.4}],['opio',PF.gone,{yaw:-.6,pitch:.5}],['lamu',PF.look,{}],['lamu',PF.gone,{yaw:.6,pitch:.5}],['papa',PF.care,{yaw:-.5}],['gran',PF.care,{yaw:.5}]],
+ [['okel',PF.look,{yaw:0,pitch:.6}],['okel',PF.look,{yaw:.4,pitch:.9}],['okel',PF.look,{yaw:3,pitch:.2}],['ma',PF.look,{yaw:3.0}],['ma',PF.look,{yaw:2.2}],['ma',PF.look,{yaw:-.8,pitch:.3}],['okel',PF.look,{yaw:0,pitch:-.5}],['okel',PF.look,{yaw:-.3,roll:.4}],['papa',PF.alarm,{yaw:1.5}]]];
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);_litN=0;ctx.fillStyle='#4a3a38';ctx.fillRect(0,0,W,H);
+ if(t>=10){const L=[['ma',{lidU:1.4,open:.5,browIn:1.3,browPinch:1,sad:.5,wet:.5},{yaw:.55}],['okel',PF.look,{yaw:-.5}]];litLayer(ctx,c=>L.forEach(([id,f,o],i)=>ndHead(c,id,540,500+i*900,1.9,Object.assign({},f,o),LT.home,t)),LIM(t));return;}
+ PG[Math.floor(t)].forEach(([id,f,o],i)=>litLayer(ctx,c=>ndHead(c,id,190+(i%3)*350,300+Math.floor(i/3)*640,.8,Object.assign({},f,o),LT.home,t),LIM(t)));};
+</script></body></html>

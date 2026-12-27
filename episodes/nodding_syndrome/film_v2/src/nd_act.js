@@ -1,0 +1,23 @@
+// ============================================================================
+// NODDING SYNDROME V2 · acting. A seizure of this kind is a sudden loss of tone, not sleep: the neck lets go and the head FALLS. ndSim is a small body on
+// springs, solved once per episode and read as a function of t: neck, shoulders, trunk and arms each lose tone on their own delay, the chin meets the chest and
+// rebounds, the trunk takes the jolt, and muscles come back in uneven jerks. Nothing in it listens to the music.
+// ============================================================================
+'use strict';
+// tone: [[t, 0..1], ...] of the neck. Returns q(t) -> { p: head pitch, v, r: roll, tr: trunk pitch, sh: shoulders (cm down), ar: arm looseness 0..1, hx: hand wobble, tone, z: absence }
+function ndSim(tone, o = {}) { const DT = 1 / 240, t0 = tone[0][0] - 0.5, n = Math.ceil((tone[tone.length - 1][0] + 3 - t0) / DT), rest = o.rest ?? 0.06, stop = o.stop ?? 0.86, side = o.side ?? 0.18, r = rngFrom(o.seed || 7), A = []; const T = t => track(t, tone); let p = rest, v = 0, tr = 0, tv = 0, sh = 0, sv = 0, ro = 0, rv = 0, ar = 0, av = 0, hx = 0, hv = 0; const jit = [...Array(6)].map(() => r() * 9);
+    for (let i = 0; i < n; i++) { const t = t0 + i * DT, k = T(t), k1 = T(t - 0.05), k2 = T(t - 0.10), k3 = T(t - 0.16), jerk = k > 0.04 && k < 0.92 ? 0.45 * Math.sin(t * 23 + jit[0]) * Math.sin(t * 9.1 + jit[1]) : 0;   // half-returned tone catches and slips
+        const hold = 260 * k * k, grav = 44 * Math.sin(Math.min(1.4, p + 0.42)) * (1 - 0.98 * k), over = p > stop ? (p - stop) * 1500 : 0; const vv = v; v += (-hold * (p - (o.aim ? o.aim(t) : rest) - jerk * 0.16) + grav - over - v * (2.2 + 22 * k + (over ? 9 : 0))) * DT; p += v * DT; const acc = (v - vv) / DT;
+        rv += (-(30 + 170 * k) * (ro - side * clamp(p / stop) * (1 - k * 0.7)) - rv * 9) * DT; ro += rv * DT;
+        tv += (-120 * (tr - (1 - k2) * 0.17 - 0.02 * jerk) - tv * 11 - clamp(acc, -160, 160) * 0.028) * DT; tr += tv * DT;
+        sv += (-190 * (sh - (1 - k1) * 3.6) - sv * 13 + clamp(v, -9, 9) * 9) * DT; sh += sv * DT; av += (-240 * (ar - (1 - k3)) - av * 19) * DT; ar += av * DT; hv += (-420 * hx - hv * 12 + (k3 < 0.95 && k3 > 0.02 ? 520 * Math.sin(t * 37 + jit[2]) * k3 * (1 - k3) * 4 : 0)) * DT; hx += hv * DT; A.push([p, v, ro, tr, sh, ar, hx, k]); }
+    return t => { const x = clamp((t - t0) / DT, 0, n - 1.001), i = Math.floor(x), f = x - i, a = A[i], b = A[i + 1], g = j => a[j] + (b[j] - a[j]) * f, k = g(7); return { p: g(0), v: g(1), r: g(2), tr: g(3), sh: g(4), ar: clamp(g(5), 0, 1.1), hx: g(6), tone: k, z: smooth(clamp((1 - k) * 1.5)) }; }; }
+// the face while he is gone: brows let go, eyes stay open and see nothing, lids flutter fast and shallow, the gaze drifts and is pulled back, the jaw hangs a little and shifts
+function ndGone(t, base, S, seed = 1, o = {}) { const z = S.z, fl = 0.5 + 0.5 * Math.sin(t * 47 + seed) * Math.sin(t * 13.7 + seed * 2.1), dr = ((t * 2.3 + seed) % 1), ny = lerp(-0.28, -0.52, dr < 0.82 ? dr / 0.82 : (1 - dr) / 0.18), al = gcAlive(base, t, seed, { sacc: 0.07 * (1 - z), blink: z > 0.25 || base.nb ? 0 : 1 }), G = Object.assign({ lidU: 0.72, lidL: 0.02, browIn: 0.12, browOut: 0.10, browPinch: 0, open: 0.17 + 0.05 * Math.sin(t * 3.1 + seed), sad: 0, smile: 0, cheek: -0.15, lookX: 0.10 * Math.sin(t * 1.7 + seed), lookY: ny * 0.7, jawX: 3 * Math.sin(t * 5 + seed), mL: -0.12, mR: 0.05, press: 0, nose: 0 }, o), f = mixP(al, G, z); f.blink = clamp((f.blink || 0) + z * (0.05 + 0.42 * fl ** 3 + 0.05 * Math.sin(t * 61))); f.lidTr = 0.8 * z; f.cheek = (f.cheek || 0) - clamp(Math.abs(S.v) / 9) * 0.25; f.open = (f.open || 0) + clamp(-S.v / 10, 0, 0.12) * z; return f; }
+// ---------------------------------------------------------------- faces for people who love somebody. Kuru / Tetanus range: white above the iris, inner brows up and knit, mouth of its own
+Object.assign(PF, {
+    eat: { lidU: 0.96, open: 0.10, browIn: 0.22, browOut: 0.18, lookY: 0.7 }, warm: { smile: 0.42, cheek: 0.55, lidU: 0.92, lidL: 0.34, browOut: 0.30, browIn: 0.12, mL: 0.10, mR: 0.24 },
+    work: { lidU: 0.86, browPinch: 0.16, press: 0.20, lookY: 0.7 }, startle: { lidU: 1.42, browIn: 0.80, browOut: 0.75, open: 0.26, upper: 0.2, nose: 0.12 },
+    call: { lidU: 1.36, browIn: 1.25, browPinch: 0.85, open: 0.56, upper: 0.55, noLow: 1, sad: 0.28, nose: 0.22, wet: 0.35 }, plead: { lidU: 1.18, lidL: 0.22, browIn: 1.32, browPinch: 0.80, open: 0.20, upper: 0.25, noLow: 1, sad: 0.70, wet: 0.85, cheek: 0.15 },
+    dread: { lidU: 1.42, browIn: 0.95, browPinch: 0.42, browOut: 0.12, open: 0.12, upper: 0.1, noLow: 1, sad: 0.34, nose: 0.10, sweat: 0.6, wet: 0.35, lidL: 0.10 },
+});

@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['nd_act']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);_litN=0;ctx.fillStyle='#6a5450';ctx.fillRect(0,0,W,H);
+ const Q=[['okel',0,.0],['okel',.9,.5],['ma',-.7,.25],['ma',1.5,.2],['okel',Math.PI-.5,.5],['akel',-1.5,.6]];
+ Q.forEach(([id,yaw,p],i)=>{const cam={x:-(i%3-1)*62,y:100,z:560,f:1900,hy:[620,1540][i/3|0]};litLayer(ctx,c=>ndFig(c,cam,{id,x:0,z:0,yaw,k:DSK[id].k,noLegs:0,pose:PZ({hpit:p,lean:[.1+.2*p,.05],hrol:.1*p}),face:id=='ma'?PF.call:PF.look,Lt:LT.home,lx:LT.home.x},t),LIGHT.home(t,{mul:'#8a727c'}));});
+};
+</script></body></html>
