@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['au_set']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();auInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#000';x.fillRect(0,0,1080,1920);const pg=Math.floor(t+1e-6),u=t-pg;
+if(pg===0)auHouse(x,{x:60*(u-.5),y:210,z:420,f:1500,hy:1180},t,{key:'a',mood:0});
+if(pg===1)auHouse(x,{x:20*u,y:125,z:130,f:2400,hy:1060},t,{key:'b',mood:1});
+if(pg===2)auHouse(x,{x:0,y:200,z:520,f:1050,hy:1250},t,{key:'c',mood:2});
+if(pg===3)auHouse(x,{x:120,y:260,z:330,f:1900,hy:900,r:.03},t,{key:'d',mood:1,people:0});
+finish(x,t,{grade:'house',vig:.5});};
+</script></body></html>

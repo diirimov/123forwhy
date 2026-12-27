@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#1a0a0c';x.fillRect(0,0,1080,1920);const R=[];for(let i=0;i<9;i++)fiFamily(R,60+i*120,1700-90*Math.sin(i),420+200*hash(i),150,i*3.1,1,30*Math.sin(i),4);fiGlow(x,R,1);fiSmoke(x,t,{x0:0,x1:1080,y0:1000,y1:1400},14,3);fiTongues(x,R,t);fiSparks(x,t,{x0:0,x1:1080,y0:1300,y1:1700},60,5);};
+</script></body></html>
