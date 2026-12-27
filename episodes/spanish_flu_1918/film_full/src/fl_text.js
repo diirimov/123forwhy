@@ -21,7 +21,7 @@ cap(12.02, 14.05, ['DAYS LATER...'], [], { size: 88 });
 // ---------------------------------------------------------------- 15 to 60 s
 cap(15.35, 18.60, ['HOSPITALS WERE', 'OVERWHELMED'], ['OVERWHELMED'], { hlCol: RD, size: 86 });
 cap(19.30, 22.80, ['EVEN HEALTHY', 'YOUNG ADULTS'], ['HEALTHY'], { hlCol: GD, size: 88 });
-cap(24.30, 26.72, ['SEVERE PNEUMONIA'], ['PNEUMONIA'], { hlCol: RD, size: 86 });
+cap(24.95, 26.78, ['SEVERE PNEUMONIA'], ['PNEUMONIA'], { hlCol: RD, size: 86 });
 cap(28.75, 31.62, ['FLUID FILLED', 'THE AIR SACS'], ['FLUID'], { hlCol: RD, size: 88 });
 cap(32.45, 35.52, ['NOT ENOUGH OXYGEN'], ['OXYGEN'], { hlCol: BL, size: 86 });
 cap(36.00, 39.08, ['THEIR LIPS', 'TURNED BLUE'], ['BLUE'], { hlCol: BL, size: 90 });
