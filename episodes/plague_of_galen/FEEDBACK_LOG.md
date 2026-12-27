@@ -40,3 +40,14 @@
 - Brief: `BRIEF_V2.md` (word for word). First: atmosphere ("sometimes feels too comfortable, bright, clean and emotionally neutral for a devastating epidemic"). Second: bodies ("mechanical, puppet-like or physically impossible"): the collapse at 16-18 s, arms and blanket in the fever, the family's help, the coughing, the recovery ("stretched vertically into a standing position").
 - Approved and to be kept: music, narrator, hook wording, captions' style, medical pictures, Galen (43-46 s), helmets at sunset, marble statue, loop.
 - Measured in V1 with the new `film_full_v2/tools/limbs.js`: in the collapse an arm was asked to reach 1.34 of its length, an elbow jumped 37 cm in one frame, the father's feet slid 11 cm per frame.
+- 2026-12-27 delivered: `GALEN_FULL_V2_1080P60.mp4` (`film_full_v2/`). Not yet approved by the user. V1 is untouched.
+- Faults found and repaired in the review of the rendered V2: the coughing hand hid behind the chin, a bare thigh under the opened tunic in the fall, sweat drops that looked like pearls, the lower third of the fever night too dark for a phone, a patch of light that ran across the shutter stripes on day nine, the brother's hands closed on air beside the arm, a painted bird that looked out behind his head.
+
+### Lessons from this build
+- Measure bodies, do not judge them by stills: `tools/limbs.js` (reach of arms and legs, cm per frame of hands, elbows, knees and hips, sliding of the standing foot, layer flips) found every "puppet" the client had named, with its time.
+- A collapse needs an order of forces: grip, trembling, palm slides, knee, forearm, things fall under gravity, hips, the others arrive late. One body function of t for both camera sides keeps it continuous over the cut.
+- Standing up: trunk forward first, hips late, knees never locked; clothes as one closed panel over both thighs, or bare skin shows.
+- Unease comes from the light and the onlookers: one source, much shade around it, stripes through shutters, a silent figure cut by the frame. Never from a dark overlay.
+- A mirror image must be drawn from the same state function as the man before it.
+- Ageing of the room (smoke stains, plaster falling, withered garlands, used cloths) and of the family (eyes, posture) tells the days without a word.
+- A hand that comes up to the mouth must be drawn over the face (`top: 1`) from the moment it passes the chin.
