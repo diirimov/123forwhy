@@ -63,7 +63,7 @@ c(bt(6), add(.4, (0, 1, tick(.5)), (.002, .5, knock(1.4))), -15, -.2, "the first
 c(bt(9) - .02, velvet(.75, 120, 1700, 3), -12, 0, "the curtain bursts open"); c(bt(9) + .30, hands(2.7, 1.7, 1), -17, 0, "applause")
 c(bt(10), tap(1.), -16, .1, "the cane"); c(bt(11), whoosh(.42, 500, 3600, .6), -19, 0, "it spins"); c(bt(12), tap(1.05), -16, .1, "the cane"); c(bt(13) - .05, cloth(.4, 350, 2400), -19, 0, "he bows")
 # the trick
-c(bt(15), whoosh(.45, 380, 2800, .35), -17, 0, "the hat flies"); c(bt(16) - .05, velvet(.42, 200, 2200, 8), -14, 0, "the cape"); c(bt(17), puff(.9), -11, 0, "smoke"); c(bt(17) + .34, add(.5, (0, 1, cloth(.4, 180, 1300)), (.10, .5, pat())), -16, 0, "the empty cape falls"); c(bt(19), puff(.45), -17, 0, "he is behind them"); c(bt(19) + .16, cloth(.5, 400, 2600), -20, .1, "they turn round")
+c(bt(15), whoosh(.45, 380, 2800, .35), -17, 0, "the hat flies"); c(bt(16) - .05, velvet(.42, 200, 2200, 8), -14, 0, "the cape"); c(bt(17), puff(.9), -11, 0, "smoke"); c(bt(17) + .34, add(.5, (0, 1, cloth(.4, 180, 1300)), (.10, .5, pat())), -16, 0, "the empty cape falls"); c(7.93, add(.3, (0, 1, pat()), (.09, .5, pat())), -16, -.3, "the hat lands"); c(bt(19), puff(.45), -17, 0, "he is behind them"); c(bt(19) + .16, cloth(.5, 400, 2600), -20, .1, "they turn round")
 # the dance: heels and cane on the beat
 for k, (q, y, l, p) in enumerate(((21, tap(.8), -15, -.1), (21.5, wood(1.3), -19, .1), (22, tap(1.05), -13, .1), (22.5, wood(1.15), -19, -.1), (23, tap(.9), -16, 0))): c(bt(q), y, l, p, "heel" if k % 2 else "cane")
 c(bt(23) + .10, cards(22, .55, 4), -14, .1, "cards"); c(bt(24) - .05, whoosh(.45, 300, 2600, .5), -18, 0, "cape"); c(bt(25), hands(.62, .5, 1), -19, 0, "applause")

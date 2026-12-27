@@ -1,0 +1,36 @@
+0.0      -15  the curtain burns
+0.1      -19  the hat comes down
+1.224    -14  into the fire
+1.364    -13  the theatre burns
+1.918    -14  a piece of the valance falls
+2.333    -17  another
+2.727    -15  the first light
+3.182    -18  a hand slips out
+3.636    -14  the second light
+3.656    -18  the other hand
+4.071    -12  the curtain bursts open
+4.391    -17  applause
+4.545    -16  the cane
+5.0      -19  it spins
+5.455    -16  the cane
+5.859    -19  he bows
+6.818    -17  the hat flies
+7.223    -14  the cape
+7.727    -11  smoke
+7.93     -16  the hat lands
+8.067    -16  the empty cape falls
+8.636    -17  he is behind them
+8.796    -20  they turn round
+9.545    -15  cane
+9.773    -19  heel
+10.0     -13  cane
+10.227   -19  heel
+10.455   -16  cane
+10.555   -14  cards
+10.859   -18  cape
+11.364   -19  applause
+12.727   -19  finger on the brim
+14.091   -15  the curtain behind the stage
+14.725   -14  it swings back
+
+song -10.95 LUFS, with effects -10.90 LUFS, effects alone -30.1 LUFS, true peak -1.95 dBFS
