@@ -1,4 +1,12 @@
 <!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['br_set']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
-window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
-window.O={};window.renderFrame=t=>{const ctx=document.getElementById("c").getContext("2d");ctx.setTransform(1,0,0,1,0,0);brRoomGlass(ctx,t,O);brFrame(ctx,t,O);ctx.getImageData(0,0,1,1);};
+// the four set-ups of the scene with a grey oval in the place of Clara's head. t < 1.765 S1a, < 2.868 S1b, < 3.971 S1c, then S2. NOHEAD=1 leaves her out, RAW=1 leaves out the grade
+window.NOHEAD=0;window.RAW=0;
+window.ready=(async()=>{await jfFonts();initPost();vapInit();const a=performance.now();brInit();window.INITMS=performance.now()-a;console.log('brInit ms',INITMS|0);})();
+const head=(ctx,x,y,w,cold)=>{if(NOHEAD)return;const h=w*1.32;ctx.save();const L=cold>.5?['#d8dcdc','#8c98a4']:['#ecd4b8','#8a6a5c'];ctx.fillStyle=lg(ctx,x-w*.9,0,x+w*.9,0,[[0,'#d8cbb8'],[1,'#7c7068']]);smoothPath(ctx,[[x-w*.16,y+h*.4],[x-w*.2,y+h*.62],[x-w*.95,y+h*.82],[x-w*1.05,2100],[x+w*1.05,2100],[x+w*.95,y+h*.82],[x+w*.2,y+h*.62],[x+w*.16,y+h*.4]],true,.5);ctx.fill();ink(ctx,4);ctx.fillStyle='#3a281e';ellipse(ctx,x,y-h*.04,w*.5,h*.52);ctx.fill();ink(ctx,4);ctx.fillStyle=lg(ctx,x-w*.4,0,x+w*.4,0,[[0,L[0]],[1,L[1]]]);ellipse(ctx,x,y+h*.06,w*.375,h*.43);ctx.fill();ink(ctx,4);ctx.restore();};
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;let o,g='room';const s=Math.sin(t*1.1);
+ if(t<1.7647){o={dx:-26+30*t,dy:4*s,zoom:1+.03*t,cold:.0};brRoomGlass(ctx,t,o);head(ctx,540+o.dx*.9,800,560*o.zoom,0);brGlassFx(ctx,t,{...o,fog:[]});brFrame(ctx,t,o);}
+ else if(t<2.868){o={dx:18-20*(t-1.76),dy:-6,zoom:1.25+.03*(t-1.76),cold:.35*(t-1.76)};brRoomGlass(ctx,t,o);head(ctx,540+o.dx,800,560*o.zoom,0);brGlassFx(ctx,t,{...o,fog:[{x:560,y:1120,r:120,a:.55}]});brFrame(ctx,t,o);}
+ else if(t<3.97){g='cold';o={dx:-10+20*(t-2.87),dy:0,zoom:1.6+.05*(t-2.87),cold:.7,blur:1.5};brRoomGlass(ctx,t,o);head(ctx,540+o.dx,800,560*o.zoom,1);brGlassFx(ctx,t,{...o,fog:[{x:560,y:1150,r:250,a:.5+.5*Math.sin((t-2.87)*2.8)},{x:330,y:1290,r:120,a:.7}]});}
+ else{g='cold';o={dx:14*(t-4),dy:0,zoom:1,cold:1,blur:2};brRoomBack(ctx,t,o);head(ctx,540,820,600,1);}
+ if(!RAW)finish(ctx,t,{grade:g,vig:.5});ctx.getImageData(0,0,1,1);};
 </script></body></html>
