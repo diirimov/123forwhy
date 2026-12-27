@@ -21,7 +21,7 @@ sh(bt(10), bt(16), (ctx, t, u) => { const e = drE(u), sl = clamp((u - 0.5) / 2.2
     for (const m of DR.men) { const Z = z0 + m.z + m.off(t), q = pr(m.x, 0, Z); if (q[3] < 60) continue; L_.push([Z, () => arDraw(ctx, DR.S, m, t, q[0], q[1], q[2], { dim: dimm(Z) })]); }
     for (const [r, X] of [[4, -150], [8, 118], [11, -60], [11, 170]]) { const Z = z0 - 160 - r * 128, q = pr(X, 0, Z); if (q[3] > 60) L_.push([Z - 0.1, () => drBanner(ctx, q[0], q[1], q[2] * 1.02, t, X + r)]); }
     for (let r = 12; r >= 2; r -= 2) { const Z = z0 - 120 - r * 128, dq = pr(0, 0, Z); if (dq[3] < 60) continue; L_.push([Z + 46, () => { ctx.save(); ctx.globalAlpha = 0.5 + 0.2 * hz2(Z); fogBank(ctx, t * 1.4 + r, dq[1] + 6, 0.36, { n: 5, w: 460 * dq[2] + 160, h: 60 * dq[2] + 26, speed: 34, seed: r, c: '#f0cc94' }); ctx.restore(); }]); }
-    if (e > 0.5) for (const q of drFates(t, z0)) if (pr(0, 0, q.F.z)[3] > 60) L_.push([q.F.z, () => arLive(ctx, cam, q.F, t, 'road', { dim: dimm(q.F.z), w: 92 })]);
+    if (e > 0.12) for (const q of drFates(t, z0)) if (pr(0, 0, q.F.z)[3] > 60) L_.push([q.F.z, () => arLive(ctx, cam, q.F, t, 'road', { dim: dimm(q.F.z), w: 92 })]);
     L_.sort((a, b) => a[0] - b[0]); for (const q of L_) q[1]();
     for (const [n, X, Z, f] of B) { if (Z <= -500) continue; drPut(ctx, pr, DR[n], X, Z, { flip: f }); }
     // shadows fall to the lower left, long
