@@ -7,7 +7,7 @@
 'use strict';
 const FVS = {}, FV_SUN = [62, -72, 110];
 const fvMkV = (ph, cam) => { const c = Math.cos(ph), s = Math.sin(ph), R = q => [q[0] * c - q[2] * s, q[1], q[0] * s + q[2] * c]; return { ph, cam, R, inv: q => [q[0] * c + q[2] * s, q[1], -q[0] * s + q[2] * c], xz: (x, z) => { const q = R([x, 0, z]); return [q[0], q[2]]; }, e1: [c, s], e2: [-s, c] }; };
-const FVA = fvMkV(0.80, { x: 13, y: 150, z: 280, f: 1960, hy: 188, r: 0 }), FVB = fvMkV(1.30, { x: 18, y: 84, z: 232, f: 1870, hy: 560, r: 0 });
+const FVA = fvMkV(0.80, { x: 13, y: 150, z: 280, f: 1960, hy: 188, r: 0 }), FVB = fvMkV(1.30, { x: 18, y: 100, z: 330, f: 2620, hy: 431, r: 0 });
 const FV_WIN = [-62, 100, 46, 74], FV_TB = { X0: -86, X1: 36, z0: 20, z1: 72, Y: 74 };
 // ---------------------------------------------------------------- painted planes at any angle. A, B: [X, Z] of the left and right edge in camera space, y1 top, y0 bottom; q: device pixels per unit of the context
 function fvWall(ctx, img, A, B, y0, y1, cam, o = {}) { const f = cam.f, dX = B[0] - A[0], dZ = B[1] - A[1], M = mipOf(img), hy = cam.hy, sxOf = P => W / 2 + (P[0] - cam.x) * f / (cam.z - P[1]), a = sxOf(A), b = sxOf(B), st = 1 / (o.q || 1), E = o.ext ?? 160, x0 = Math.max(-E, a), x1 = Math.min(W + E, b); if (x1 <= x0) return; const U = sx => { const k = (sx - W / 2) / f; return (k * (cam.z - A[1]) - (A[0] - cam.x)) / (dX + k * dZ); }; ctx.save(); ctx.beginPath(); ctx.rect(x0 - 0.4, -E, x1 - x0 + 0.8, H + 2 * E); ctx.clip();
