@@ -6,7 +6,7 @@ const TXG = '#ffc24a', TXR = '#ff7a4e';
 function textInit() { }
 const NW_ = k => NARR.words[k][1] - 0.03;
 cap(0.04, 1.70, ['UGANDA, 2009'], ['2009'], { hlCol: TXG, size: 92 });
-cap(1.90, 3.44, ['CHILDREN COULDN’T', 'STOP NODDING'], ['STOP', 'NODDING'], { hlCol: TXR, size: 78, wordTimes: [[NW_(4), NW_(5)], [NW_(6), NW_(7)]] });
+cap(1.90, 3.40, ['CHILDREN COULDN’T', 'STOP NODDING'], ['STOP', 'NODDING'], { hlCol: TXR, size: 78, wordTimes: [[NW_(4), NW_(5)], [NW_(6), NW_(7)]] });
 cap(7.10, 10.98, ['THOUSANDS OF CHILDREN', 'WERE AFFECTED'], ['THOUSANDS'], { hlCol: TXG, size: 71 });
 cap(11.09, 15.4, ['EVEN THE SIGHT OF FOOD', 'COULD TRIGGER A SEIZURE'], ['FOOD', 'SEIZURE'], { hlCol: TXG, size: 71 });
 // the title: two words, two beats; it holds while he comes back and falls again behind it
