@@ -9,3 +9,5 @@
     bash tools/deliver.sh /tmp/new_empty_folder ../CHOLERA_OPENING_PREVIEW_V2_15S_1080P60.mp4 /tmp/mix15.wav
 
 `FILM_PLAN.md` is the shot list. `cr_set.js` is Jack's street turned back to 1854 (no tram rails, brown-teal-amber morning).
+
+After changing a pose, re-render every segment of that shot, not only the seconds that look different: `headCam` frames a shot from the pose at one fixed moment, so an old segment no longer lines up with a new one.
