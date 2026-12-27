@@ -1,0 +1,3 @@
+#!/bin/bash
+# strip.sh OUT.png COLS WIDTH t1 t2 ...   stills of the film side by side
+O=$1; C=$2; WD=$3; shift 3; D=$(mktemp -d); T=$(echo "$@" | tr ' ' ','); H=$(cd "$(dirname "$0")/.." && pwd); node $H/tools/still.js $H/${PAGE:-film.html} $D/s.png $T || exit 1; i=0; for t in "$@"; do f=$D/s_$t.png; [ -f $f ] || f=$D/s.png; ffmpeg -v error -y -i $f -vf "scale=$WD:-1,drawtext=text='$t':x=8:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.5" $D/$(printf %03d $i).png; i=$((i+1)); done; R=$(( (i + C - 1) / C )); ffmpeg -v error -y -i $D/%03d.png -vf "tile=${C}x${R}" -frames:v 1 $O; rm -rf $D

@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['cr_set','ch_lib']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+const PP=(l,b,o={})=>PZ(Object.assign({pel:[0,30,0],lean:[l,0],bend:b,fr:[-10,20,80],fl:[10,20,80]},o));
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';_litN=0;c.fillStyle='#59626a';c.fillRect(0,0,W,H);
+ const Y=[.5,.8,1.1][Math.floor(t)%3];
+ [[-1.25,.1,{hrol:-.7,hyaw:-.5}],[-.8,.35,{hrol:-.4,hyaw:-.4}],[-.35,.3,{hrol:-.1,hyaw:-.3,shr:[6,6]}],[.15,.4,{hrol:.1,hyaw:-.4,cyaw:-.2,shr:[3,7]}],[.55,.4,{hrol:.2,hyaw:-.6,cyaw:-.3,shr:[3,7]}],[-1.1,-.25,{hrol:-1,hyaw:-.4,hpit:-.4}]].forEach(([l,b,o],i)=>jrFig(c,{x:0,y:80,z:420,f:1500,hy:330+Math.floor(i/2)*620},{id:'tomS',x:(i%2-.5)*150,z:0,yaw:Y,pose:PP(l,b,o),face:PF.dread,Lt:LT.moon},t));
+};</script></body></html>
