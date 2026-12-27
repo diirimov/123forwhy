@@ -85,7 +85,7 @@ const arPack = (ctx, I, sw = 0) => { const { s, iw, pr } = I, P = (x, y, z = -13
 const AR_R = {
     pilum: (a, p, T, c, b, l) => { Object.assign(a, { h: [-23.5, 108 + (T.gy || 0) + b, 15 + 2 * c], el: [-0.8, -0.6, -0.35], pose: 'grip', ang: -0.35, roll: -0.4, size: 19 }); a.prop = rmPilum({ ang: (T.pa ?? 0.05) + (0.012 + 0.03 * (T.tr || 0)) * l, down: 92 + (T.gy || 0), up: 118 - (T.gy || 0) }); },
     shoulder: (a, p, T, c, b, l) => { Object.assign(a, { h: [-16, 127 + b, 25 + c], el: [-0.8, -0.75, -0.1], pose: 'grip', ang: -1.25, roll: -0.4, size: 19, propTop: 1 }); a.prop = arPilum({ dir: [-6.5 + (T.pa || 0) * 30, 17 + 1.2 * l, -26], down: 58, gap: 1 }); },
-    stick: (a, p, T, c, b) => { const g = p.legs[1].f; Object.assign(a, { h: [-29, 112 - 0.03 * g[2], 17 + 0.24 * g[2]], el: [-0.85, -0.5, -0.4], pose: 'grip', ang: -0.5, roll: -0.4, size: 19 }); a.prop = arPilum({ foot: [-35, 0.55 * Math.max(0, g[1]), 10 + g[2] * 0.95] }); },
+    stick: (a, p, T, c, b) => { const g = p.legs[1].f; Object.assign(a, { h: [-29, 112 - 0.03 * g[2], 17 + 0.24 * g[2]], el: [-0.85, -0.5, -0.4], pose: 'grip', ang: -0.5, roll: -0.4, size: 19 }); a.prop = arPilum({ foot: [-35, 0.55 * Math.max(0, g[1]), 10 + g[2]] }); },
     swing: (a, p, T, c) => Object.assign(a, { h: [-25, 84 + 3 * Math.abs(c), 4 + 19 * (T.as ?? 1) * c], el: [-0.6, -0.2, -0.9], pose: T.as > 1 ? 'fist' : 'relax' }),
     limp: (a, p, T, c) => Object.assign(a, { h: [-24.5, 80.5, 7 + 6 * c], el: [-0.5, -0.1, -0.9], pose: 'relax' }),
     strap: (a, p, T, c, b) => Object.assign(a, { h: [-8, 127 + b, 18], el: [-0.9, -0.7, -0.05], pose: 'fist', ang: -0.7, roll: -0.4, toward: 1 }),
