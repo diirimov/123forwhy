@@ -32,3 +32,5 @@
 - Brief: `BRIEF_FULL.md` (word for word). Criticism of the opening: lesions "resemble circular stickers", "unnaturally thin neck after helmet removal", helmet removal must be physically convincing, more distressed face, title 10 % smaller, "avoid identical synchronized character clones" in the army. The market was approved as it is.
 - Their worry again: "NO QUALITY DROP AFTER THE OPENING".
 - "DEMONIC FACES" was named again as a reference; it is on no branch of this repository.
+- 2026-12-27 delivered: `GALEN_FULL_V1_1080P60.mp4` (3600 frames, 96 MB). Not yet approved by the user.
+- Faults found and repaired in the review of the rendered film: skin of the throat covered by a strip of shirt when he draws himself up (day ten), rash painted on a sleeve, bare thighs and missing neck when he sits bent over, vessels of the lungs that ended in a straight cut (diaphragm added), a mother without a body in the view from the basin, flat curls of the boy, Galen's eyes too narrow.
