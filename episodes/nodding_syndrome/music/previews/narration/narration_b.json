@@ -1,0 +1,50 @@
+{
+"text": "Uganda, 2009. Children couldn't stop nodding.",
+"spoken": "Uganda, two thousand nine. Children couldn't stop nodding.",
+"voice": "Kokoro bm_george",
+"speed": 1.0,
+"start": 0.013,
+"end": 3.543,
+"words": [
+[
+"uganda",
+0.0,
+0.46
+],
+[
+"two",
+0.46,
+0.92
+],
+[
+"thousand(2)",
+0.92,
+1.37
+],
+[
+"nine",
+1.37,
+1.8
+],
+[
+"children",
+1.98,
+2.42
+],
+[
+"couldn't(2)",
+2.42,
+2.7
+],
+[
+"stop",
+2.7,
+3.06
+],
+[
+"nodding",
+3.06,
+3.55
+]
+]
+}
