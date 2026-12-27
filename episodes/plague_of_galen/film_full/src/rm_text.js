@@ -1,0 +1,38 @@
+// ============================================================================
+// THE PLAGUE OF GALEN · title and captions, drawn after the grade. The title is cut in gold like an inscription on a Roman gate, edged in the crimson of the cloaks; line by line on the beat; dust carries it off to the left, with the wind of the road
+// ============================================================================
+'use strict';
+const TT = { L: [], t: kb(0, 1), out: 6.72, end: 7.03 };
+function ttGold(ch, px, seed) { const P = 70, F = `900 ${px}px 'Cinzel'`, m = mkCanvas(8, 8).getContext('2d'); m.font = F; const w = m.measureText(ch).width, hh = px * 0.71, sy = 1.24, cw = Math.ceil(w + 2 * P), chh = Math.ceil(hh * sy + 2 * P), base = P + hh * sy, T = (x, f, dx = 0, dy = 0) => { x.save(); x.translate(P + dx, base + dy); x.scale(1, sy); x.font = F; x.lineJoin = 'round'; f(x); x.restore(); }, mk = () => { const c = mkCanvas(cw, chh); return [c, c.getContext('2d')]; }, q = rngFrom(seed * 31 + 7); const [mask, k] = mk(); T(k, x => { x.fillStyle = '#000'; x.fillText(ch, 0, 0); });
+    const [body, x] = mk(); for (let i = 13; i > 0; i -= 2) T(x, z => { z.lineWidth = 19; z.strokeStyle = '#140406'; z.strokeText(ch, 0, 0); }, i * -0.35, i); T(x, z => { z.lineWidth = 18; z.strokeStyle = '#1c0508'; z.strokeText(ch, 0, 0); }); T(x, z => { z.lineWidth = 8; z.strokeStyle = '#a81a20'; z.strokeText(ch, 0, 0); }); T(x, z => { z.lineWidth = 3; z.strokeStyle = '#ff7a50'; z.strokeText(ch, 0, 0); }, 0.6, -1.6);
+    const [face, b] = mk(); b.drawImage(mask, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = lg(b, 0, P, 0, base, [[0, '#fffbe4'], [0.30, '#ffe9a0'], [0.50, '#f2c04a'], [0.54, '#cc8a24'], [0.74, '#ecb03c'], [1, '#8e4e16']]); b.fillRect(0, 0, cw, chh); b.globalCompositeOperation = 'source-atop'; for (const [dx, dy, cc] of [[-5, 6, 'rgba(255,255,236,0.75)'], [6, -8, 'rgba(96,30,6,0.70)']]) { const [E, e] = mk(); e.drawImage(mask, 0, 0); e.globalCompositeOperation = 'destination-out'; e.drawImage(mask, dx, dy); e.globalCompositeOperation = 'source-in'; e.fillStyle = cc; e.fillRect(0, 0, cw, chh); b.drawImage(E, 0, 0); } for (let i = 0; i < 26; i++) { b.fillStyle = q() < 0.5 ? 'rgba(110,40,10,0.35)' : 'rgba(255,250,214,0.35)'; const X = P + w * q(), Y = P + hh * sy * q(); gzRib(b, [[X, Y], [X + 10 * (q() - 0.5), Y + 14], [X + 22 * (q() - 0.5), Y + 26 + 30 * q()]], 0.4, 2, 0.4); } return { body, face, w, P, h: hh * sy, cw, chh }; }
+function textInit() { const mk = (str, px, sp, y, t0, w) => { let x = 0; const G = [...str].map((ch, i) => { if (ch === ' ') { x += px * 0.30; return null; } const g = ttGold(ch, px, i + px); g.x = x; x += g.w + sp; return g; }).filter(Boolean); return { G, tot: x - sp, y, t0, w }; }; TT.L = [mk('THE PLAGUE', 190, 1, 306, TT.t, 855), mk('OF GALEN', 200, 2, 484, kb(0, 4), 774), mk('166 AD', 124, 5, 630, kb(0, 8), 387)]; }
+POSTFN.push((ctx, t) => { if (t < TT.t - 0.02 || t >= TT.end) return; const go = clamp((t - TT.out) / (TT.end - TT.out)); { const a = 0.20 * smooth((t - TT.t) / 0.12) * (1 - smooth(go * 1.3)); ctx.fillStyle = lg(ctx, 0, 110, 0, 860, [[0, 'rgba(44,8,16,0)'], [0.25, `rgba(44,8,16,${a})`], [0.72, `rgba(44,8,16,${a})`], [1, 'rgba(44,8,16,0)']]); ctx.fillRect(0, 110, W, 750); }
+    TT.L.forEach((L, li) => { const u = t - L.t0; if (u < -0.02) return; const k = L.w / L.tot, s0 = 1 + 0.010 * u + 0.55 * Math.exp(-Math.max(0, u) / 0.032) - 0.05 * Math.exp(-(((u - 0.09) / 0.04) ** 2)) + 0.010 * kickE(t, 0.09) * smooth(u * 4); if (u < 0.5) glow(ctx, 540, L.y, 700, '#ffb050', 0.45 * Math.exp(-Math.max(0, u) / 0.12)); if (li === 2) { const e = easeOut(clamp(u / 0.35), 3) * (1 - smooth(go * 2)); for (const d of [-1, 1]) { ctx.fillStyle = col('#140406', 0.8 * e); gzRib(ctx, [[540 + d * 221, L.y], [540 + d * (221 + 95 * e), L.y], [540 + d * (221 + 185 * e), L.y]], 11, 9, 4); ctx.fillStyle = col('#f2c04a', e); gzRib(ctx, [[540 + d * 225, L.y], [540 + d * (225 + 90 * e), L.y], [540 + d * (225 + 175 * e), L.y]], 5.5, 4, 0.6); } }
+        L.G.forEach((g, i) => { const f = easeIn(clamp(go * 1.7 - 0.7 * i / L.G.length), 1.6), al = 1 - smooth(f * 1.15); if (al <= 0.01) return; const X = 540 + (g.x + g.w / 2 - L.tot / 2) * k * s0 - 130 * f, Y = L.y - 50 * f + (i % 2 ? 3 : -3) * Math.exp(-Math.max(0, u) / 0.15); ctx.save(); ctx.globalAlpha = al * clamp((u + 0.02) / 0.02); if (f > 0.02) ctx.filter = `blur(${(10 * f).toFixed(1)}px)`; ctx.translate(X, Y); ctx.rotate(-0.16 * f + damp(t, L.t0, (i % 2 ? 1 : -1) * 0.016, 7, 0.1)); ctx.scale(k * s0, k * s0); ctx.drawImage(g.body, -g.cw / 2, -g.chh / 2); ctx.drawImage(g.face, -g.cw / 2, -g.chh / 2);
+            // one gleam runs along the line
+            const gl = (t - L.t0 - 0.62) / 0.42 * (L.G.length + 3) - 1.5 - i; if (gl > -1 && gl < 1) { const c = pooled('ttGl', g.cw, g.chh), b = c.getContext('2d'); b.drawImage(g.face, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = lg(b, g.cw * (0.5 + gl * 0.9) - 60, 0, g.cw * (0.5 + gl * 0.9) + 60, 30, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,255,245,0.9)'], [1, 'rgba(255,255,255,0)']]); b.fillRect(0, 0, g.cw, g.chh); ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(c, 0, 0, g.cw, g.chh, -g.cw / 2, -g.chh / 2, g.cw, g.chh); } ctx.restore(); }); });
+    if (go > 0) { const r = rngFrom(8); for (let i = 0; i < 90; i++) { const x0 = 70 + 940 * r(), y0 = 240 + 480 * r(), d = go * 1.7 - 0.7 * (x0 / 1080) - 0.3 * r(); if (d <= 0) { r(); continue; } const x = x0 - 420 * d + 40 * Math.sin(i + d * 6), y = y0 - 130 * d * r() - 30 * d; ctx.fillStyle = col(i % 3 ? '#ffd07a' : '#fff0c8', clamp(1.4 - d)); ellipse(ctx, x, y, 2 + 4 * hash(i), 2 + 3 * hash(i + 3)); ctx.fill(); } } });
+// ---------------------------------------------------------------- captions: the narrator's words, then one short line for every scene
+const KC_R = '#ff6a4e', KC_G = '#ffd166', CY = 1488;
+cap(0.45, 2.06, ['In 166 AD,'], ['166', 'AD'], { hlCol: KC_G, size: 96, y: CY });
+cap(2.17, 3.17, ['a terrifying plague'], ['plague'], { hlCol: KC_R, size: 92, y: CY });
+cap(3.25, 4.29, ['struck ancient Rome.'], ['Rome'], { hlCol: KC_G, size: 92, y: CY });
+cap(7.20, 10.02, ['ROMAN SOLDIERS', 'RETURNED FROM WAR'], ['WAR'], { hlCol: KC_R, size: 80 });
+cap(10.32, 13.07, ['THE DISEASE SPREAD', 'ACROSS ROME'], ['DISEASE', 'ROME'], { hlCol: KC_R, size: 82 });
+cap(13.40, 15.26, ['INTENSE FEVER'], ['FEVER'], { hlCol: KC_R, size: 100 });
+cap(15.75, 19.26, ['THE FEVER', 'GREW WORSE'], ['FEVER'], { hlCol: KC_R, size: 88 });
+cap(19.56, 22.80, ['VOMITING', 'AND DIARRHEA'], ['VOMITING', 'DIARRHEA'], { hlCol: KC_R, size: 88 });
+cap(23.02, 24.14, ['DAY 9'], ['DAY', '9'], { hlCol: KC_G, size: 132 });
+cap(24.40, 27.22, ['THE RASH', 'COVERED HIS BODY'], ['RASH'], { hlCol: KC_R, size: 84 });
+cap(27.92, 32.50, ['THE LESIONS', 'TURNED BLACK'], ['BLACK'], { hlCol: KC_R, size: 88 });
+cap(33.00, 36.92, ['SORES COULD FORM', 'IN THE AIRWAYS'], ['SORES', 'AIRWAYS'], { hlCol: KC_R, size: 82 });
+cap(37.14, 38.70, ['DAY 10'], ['DAY', '10'], { hlCol: KC_G, size: 132 });
+cap(39.78, 42.22, ['HE COUGHED UP', 'A SCAB'], ['SCAB'], { hlCol: KC_R, size: 88 });
+cap(42.48, 44.42, ['THE PHYSICIAN', 'GALEN'], ['GALEN'], { hlCol: KC_G, size: 88 });
+cap(44.62, 46.62, ['RECORDED', 'HIS SYMPTOMS'], ['SYMPTOMS'], { hlCol: KC_G, size: 88 });
+cap(48.56, 50.06, ['DAY 12'], ['DAY', '12'], { hlCol: KC_G, size: 132 });
+cap(50.34, 51.94, ['HE COULD GET', 'OUT OF BED'], ['OUT', 'OF', 'BED'], { hlCol: KC_G, size: 88 });
+cap(52.36, 55.80, ['COUNTLESS', 'OTHERS DIED'], ['DIED'], { hlCol: KC_R, size: 88 });
+cap(56.08, 57.24, ['WAS IT', 'SMALLPOX?'], ['SMALLPOX'], { hlCol: KC_R, size: 100 });
+cap(57.42, 59.86, ["WE STILL DON'T KNOW", 'FOR SURE.'], ['FOR', 'SURE'], { hlCol: KC_G, size: 78 });

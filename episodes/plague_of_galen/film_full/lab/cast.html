@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await rmFonts();initPost();vapInit();if(typeof matInit==='function')matInit();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#c8a878';x.fillRect(0,0,1080,1920);const n=Math.floor(t);_litN=0;const L=o=>LIGHT.road(t,Object.assign({r:2200},o));
+ const HL=(id,a,b)=>litLayer(x,c=>{rmHead(c,id,540,560,1.5,a,LT.close,t);rmHead(c,id,540,1420,1.5,b,LT.close,t);},LIGHT.close(t,{r:2000}));
+ if(n===0)HL('mar',jrAlive(PF.gasp,t,1),Object.assign(jrAlive(PF.terrorR,t,1),{helm:0,wetH:1,les:0.9,yaw:-0.15}));
+ if(n===1){const ids=['mar','cen','sig','leA','leB','leC','leD','leE','leF'];litLayer(x,c=>ids.forEach((id,i)=>rmHead(c,id,190+350*(i%3),370+600*Math.floor(i/3),0.66,Object.assign(jrAlive(i%2?PF.march:PF.weary,t,i),{yaw:[-0.2,0.15,0.3][i%3]}),LT.road,t)),L());}
+ if(n===2){const ids=['luc','vib','jul','gai','sen','liv','fla','tit','dom','cla','pub','mar'];litLayer(x,c=>ids.forEach((id,i)=>rmHead(c,id,190+350*(i%3),260+460*Math.floor(i/3),0.62,Object.assign(jrAlive([PF.calm,PF.cheerful,PF.noticing,PF.polite2][i%4],t,i),{helm:0,yaw:[-0.2,0.15,0.3][i%3]}),LT.road,t)),L());}
+ if(n===3){const cam={x:0,y:92,z:420,f:3600,hy:960};litLayer(x,c=>rmFig(c,cam,{id:'mar',x:0,z:0,yaw:0.1,pose:PZ({hyaw:-0.1,R:{h:[-24,96,16],el:[-0.7,-0.5,-0.4],pose:'grip',prop:rmPilum({ang:0.05})},L:{h:[24,96,18],el:[0.7,-0.5,-0.3],pose:'grip'}}),face:PF.march},t),L());}
+ if(n===4){const cam={x:0,y:92,z:560,f:1750,hy:960},ids=['leA','leB','leC','leD'];litLayer(x,c=>ids.forEach((id,i)=>rmFig(c,cam,{id,x:-118+78*i,z:0,yaw:[0,0.4,-0.4,Math.PI][i],pose:Object.assign(walkPose(i*0.35+t*2,44),{}),face:PF.march,wind:[6,-10]},t)),L());}
+ if(n===5){const cam={x:0,y:92,z:560,f:1750,hy:960},ids=['luc','jul','sen','cla','vib'];litLayer(x,c=>ids.forEach((id,i)=>rmFig(c,cam,{id,x:-128+64*i,z:0,yaw:[0,0.3,-0.3,Math.PI,0.2][i],pose:PZ({}),face:PF.calm},t)),L());}
+ if(n===6){const cam={x:0,y:92,z:420,f:3000,hy:960};litLayer(x,c=>rmFig(c,cam,{id:'leB',x:0,z:0,yaw:0.2,pose:PZ({R:{h:[-26,110,14],el:[-0.7,-0.5,-0.4],pose:'grip',prop:rmPilum({ang:0.08})},L:{h:[22,104,24],el:[0.7,-0.5,-0.3],pose:'grip',propTop:1,prop:rmScutum({ry:0.1})}}),face:PF.march},t),L());}
+};})();
+</script></body></html>

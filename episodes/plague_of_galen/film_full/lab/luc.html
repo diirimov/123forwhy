@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await rmFonts();initPost();vapInit();matInit();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#b08a68';x.fillRect(0,0,1080,1920);const n=Math.floor(t);_litN=0;
+ const fig=(id,k,o)=>{const F=Object.assign({id,x:0,z:0,yaw:0,Lt:LT.fever,noLegs:1,noBelt:1,pose:PZ({R:{h:[-14,128,26],el:[-0.8,-0.6,0],pose:'open',ang:-1.2,top:1},L:{h:[24,96,14],el:[0.7,-0.5,-0.2]}}),face:jrAlive(PF.worried||PF.chill,t,2)},o||{});lucRash(F,k);const cam=headCam(F,1.05,540,620,{d:260});litLayer(x,c=>rmFig(c,cam,F,t),LIGHT.fever(t,{r:2200}));};
+ if(n<4)fig('yrLuc',[0,0.32,0.62,1][n],{O:LUC_BED});
+ if(n===4)litLayer(x,c=>{['mam','pub','cla','bro'].forEach((id,i)=>rmHead(c,id,290+500*(i%2),520+860*Math.floor(i/2),0.95,jrAlive([PF.worried||PF.calm,PF.calm,PF.noticing,PF.aghast][i],t,i),LT.fever,t));},LIGHT.fever(t,{r:2400}));
+ if(n===5){const cam={x:0,y:88,z:560,f:1750,hy:1000};litLayer(x,c=>['mam','yrLuc','pub','cla','bro'].forEach((id,i)=>rmFig(c,cam,{id,x:-128+64*i,z:0,yaw:[0.2,0,-0.2,-0.3,0.2][i],O:id==='yrLuc'?LUC_BED:undefined,pose:PZ({}),face:PF.calm},t)),LIGHT.fever(t,{r:2400}));}
+ if(n>=6)litLayer(x,c=>rmHead(c,'mar',540,900,2.3,Object.assign(jrAlive(PF.dawning,t,1),{helm:0,wetH:1,les:[0.3,0.6,1][n-6]}),LT.close,t),LIGHT.close(t,{r:2000}));
+};})();
+</script></body></html>

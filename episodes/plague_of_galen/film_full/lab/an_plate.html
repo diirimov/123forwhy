@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['at_lib','data/at_an_sec','data/at_an_brain','data/at_an_back','data/at_an_mus','an_set']</script><script src="lab/_page.js"></script><script>
+// t: 0 whole section, 1 head, 2 mouth and throat, 3 larynx, 4 windpipe, 5 chest; +0.1 only what is cut, +0.2 only what lies behind, +0.3 the muscles
+const VIEW=[[1330,2560,0.385],[1100,1500,0.60],[820,2150,1.15],[1180,2720,2.0],[1330,3450,1.2],[1350,4350,0.72],[640,1950,1.6],[900,2300,1.0]];
+window.ready=(async()=>{await rmFonts();initPost();vapInit();matInit();const a=performance.now();anPlates();console.error('init '+Math.round(performance.now()-a));window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#241114';x.fillRect(0,0,1080,1920);const n=Math.floor(t+1e-6),q=Math.round((t-n)*10),[cx,cy,z]=VIEW[n],D=S=>{x.save();x.imageSmoothingQuality='high';x.translate(540,960);x.scale(z,z);x.translate(-cx,-cy);x.drawImage(S.c,S.x0,S.y0,S.x1-S.x0,S.y1-S.y0);x.restore();};
+ if(q===3){D(anMus());return;}if(q!==1)D(anBack());if(q!==2){D(anFront());for(const k of ['pal','epi'])D(anSprite(k));}};})();
+</script></body></html>
