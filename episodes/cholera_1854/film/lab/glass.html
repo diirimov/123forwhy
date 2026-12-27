@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ch_lib']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';_litN=0;c.fillStyle='#6a746a';c.fillRect(0,0,W,H);for(let i=0;i<12;i++){c.fillStyle=i%2?'#8c7a5c':'#4c5c60';c.fillRect(i*90,0,90,H);}
+ const n=Math.floor(t), fill=[.8,.8,.62,.45][n], th=[0.03,.35,0,0][n]||chTiltFor(fill), cam={x:0,y:10,z:260,f:260*27,hy:900}, pr=camPr(cam); jrHead(c,'tom',540,640,1.75,Object.assign({},PF.calm,{open:n>1?.12:0,pitch:n>1?-.2:0}),LT.grey,t);
+ const G=chGlassGeo({P:[0.5,10,14],th,fill,lean:.05}); chHold(c,G,pr,0,SKD.tom); chGlass(c,G,pr,null,t); chHold(c,G,pr,1,SKD.tom);
+};</script></body></html>
