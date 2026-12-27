@@ -9,6 +9,27 @@ cap(3.134, 3.90, ['within hours.'], ['hours'], { hlCol: TXR, size: 88, y: 1404, 
 cap(6.20, 8.86, ['THE WATER', 'LOOKED CLEAN'], ['CLEAN'], { hlCol: TXG, size: 82, y: 1500, wordTimes: [[6.22, 6.27], [6.69, 6.72]] });
 cap(9.00, 11.62, ['BUT IT WAS', 'CONTAMINATED'], ['CONTAMINATED'], { hlCol: TXR, size: 82, y: 1420, wordTimes: [[9.00, 9.05, 9.10], [9.38]] });
 cap(12.96, 14.72, ['VIBRIO CHOLERAE'], ['VIBRIO', 'CHOLERAE'], { hlCol: TXG, size: 86, y: 1420, wordTimes: [[12.96, 13.42]] });
+cap(15.72, 18.22, ['THE BACTERIA', 'RELEASED A TOXIN'], ['TOXIN'], { hlCol: TXR, size: 80, y: 1410, wordTimes: [[15.72, 15.8], [16.12, 16.34, 16.57]] });
+cap(18.42, 20.92, ['WATER FLOODED', 'THE INTESTINES'], ['FLOODED'], { hlCol: TXR, size: 80, y: 1410, wordTimes: [[18.42, 18.81], [19.25, 19.48]] });
+cap(21.05, 22.74, ['SEVERE WATERY', 'DIARRHEA'], ['DIARRHEA'], { hlCol: TXR, size: 82, y: 1410, wordTimes: [[21.05, 21.27], [21.49]] });
+cap(22.84, 24.52, ['VOMITING'], ['VOMITING'], { hlCol: TXR, size: 92, y: 1430, wordTimes: [[22.84]] });
+cap(24.63, 26.76, ['MUSCLE CRAMPS'], ['CRAMPS'], { hlCol: TXR, size: 86, y: 1430, wordTimes: [[24.63, 24.85]] });
+cap(26.87, 28.96, ['EXTREME', 'DEHYDRATION'], ['DEHYDRATION'], { hlCol: TXR, size: 84, y: 1410, wordTimes: [[26.87], [27.09]] });
+cap(29.55, 31.50, ['BLOOD PRESSURE', 'DROPPED'], ['DROPPED'], { hlCol: TXR, size: 82, y: 1410, wordTimes: [[29.55, 29.77], [30.0]] });
+cap(31.60, 33.12, ['ORGANS', 'COULD FAIL'], ['FAIL'], { hlCol: TXR, size: 84, y: 1410, wordTimes: [[31.6], [31.79, 32.01]] });
+cap(33.22, 34.40, ['WITHOUT', 'TREATMENT'], ['WITHOUT'], { hlCol: TXG, size: 84, y: 1410, wordTimes: [[33.22], [33.4]] });
+cap(34.48, 36.20, ['DEATH COULD COME', 'WITHIN HOURS'], ['DEATH', 'HOURS'], { hlCol: TXR, size: 78, y: 1490, wordTimes: [[34.48, 34.7, 34.93], [35.15, 35.37]] });
+cap(36.32, 38.00, ['LONDON, 1854'], ['1854'], { hlCol: TXG, size: 88, y: 1430, wordTimes: [[36.32, 36.72]] });
+cap(39.85, 41.56, ['616 PEOPLE DIED'], ['616'], { hlCol: TXR, size: 84, y: 1430, wordTimes: [[39.85, 40.07, 40.3]] });
+cap(41.64, 43.34, ['IN SOHO'], ['SOHO'], { hlCol: TXG, size: 90, y: 1430, wordTimes: [[41.64, 41.86]] });
+cap(43.48, 45.14, ['DR. JOHN SNOW', 'INVESTIGATED'], ['SNOW'], { hlCol: TXG, size: 82, y: 1410, wordTimes: [[43.48, 43.6, 43.72], [43.94]] });
+cap(45.26, 47.80, ['THE DEATHS CLUSTERED', 'AROUND ONE PUMP'], ['ONE', 'PUMP'], { hlCol: TXR, size: 70, y: 1420, wordTimes: [[45.26, 45.34, 45.57], [46.12, 46.34, 46.56]] });
+cap(47.95, 49.72, ['THE WELL WAS', 'CONTAMINATED'], ['CONTAMINATED'], { hlCol: TXR, size: 82, y: 1410, wordTimes: [[47.95, 48.04, 48.2], [48.4]] });
+cap(49.80, 51.20, ['WITH SEWAGE'], ['SEWAGE'], { hlCol: TXR, size: 88, y: 1430, wordTimes: [[49.8, 49.98]] });
+cap(51.98, 53.18, ['SHE LOVED', 'THE TASTE'], ['LOVED'], { hlCol: TXG, size: 84, y: 1410, wordTimes: [[51.98, 52.08], [52.25, 52.36]] });
+cap(53.26, 54.78, ['SHE HAD THE', 'WATER DELIVERED'], ['DELIVERED'], { hlCol: TXG, size: 80, y: 1410, wordTimes: [[53.26, 53.34, 53.42], [53.55, 53.78]] });
+cap(54.87, 56.36, ['HER NIECE', 'DRANK IT TOO'], ['NIECE'], { hlCol: TXG, size: 82, y: 1410, wordTimes: [[54.87, 54.97], [55.12, 55.26, 55.4]] });
+cap(56.46, 58.82, ['BOTH WOMEN DIED'], ['DIED'], { hlCol: TXR, size: 84, y: 1430, wordTimes: [[56.46, 56.56, 56.68]] });
 // the title: seven letters of old bone lying on his blanket, lit by the same candle. They are wet when they strike; then they dry and crack, like his lips
 const TT = { a: jb(9), b: jb(13) - 0.018, G: null, tot: 0 };
 function chTextInit() { const px = 236, sp = 4, f = `400 ${px}px 'Abril Fatface'`, m = mkCanvas(8, 8).getContext('2d'); m.font = f; let x = 0; TT.G = [...'CHOLERA'].map((ch, n) => { const w = m.measureText(ch).width, pad = 80, by = pad + px, mk = d => { const k = mkCanvas(Math.ceil(w) + 2 * pad, Math.ceil(px * 1.35) + 2 * pad), g = k.getContext('2d'); g.font = f; g.lineJoin = 'round'; d(g); return k; }, r = rngFrom(n + 21);
