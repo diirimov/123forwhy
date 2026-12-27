@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=['kp_cast','kp_nave']</script><script src="_lab.js"></script><script>
+window.ready=(async()=>{initPost();navInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const n=Math.floor(t);
+if(n===0){const cam={x:0,y:140,z:0,f:1500,hy:900};drawNave(x,cam,t);}
+if(n===1){x.fillStyle='#889';x.fillRect(0,0,1080,1920);NVS.g.forEach((g,i)=>{x.drawImage(g[i%2],(i%4)*270-15,Math.floor(i/4)*640);});}
+if(n===2){x.fillStyle='#334';x.fillRect(0,0,1080,1920);x.drawImage(NVS.west,0,0,700,1920);x.drawImage(NVS.col,720,0,286,1672);}
+};
+</script></body></html>

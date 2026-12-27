@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=['kp_cast']</script><script src="_lab.js"></script><script>
+window.ready=(async()=>{initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1920,[[0,'#3a4058'],[1,'#1a1420']]);x.fillRect(0,0,1080,1920);const n=Math.floor(t),Lt={x:.6,rim:'#ffd9a0',refl:'window'};
+if(n===0){const E={yaw:-.14,sad:.25,wet:.5,red:.3,browIn:.4,lookX:.35,pupil:1.1,lidU:.92};x.save();kpHeadXf(x,540,700,1.9,Object.assign({},KPE,E));princessHead(x,E,Lt,t,{body:(c,C)=>prTorso(c,C,t,Lt,{br:.3})});x.restore();}
+if(n>=2){const k=n===2?.56:.3;x.save();x.translate(540,n===2?420:300);x.scale(k*1.1,k*1.1);ks(x);princessWalk(x,t,Lt,{ph:t-n,e:{sad:.2,lidU:.9,browIn:.3}});x.restore();}
+if(n===1){const F=(P,cx,cy,s,e)=>{x.save();const E=Object.assign({},KPE,e);kpHeadXf(x,cx,cy,s,E);kpFace(x,KPP[P],E,Lt,t);x.restore();};F('knight',300,420,1.2,{browIn:.4,browPinch:.4,wet:.6,red:.6,tearL:.6,dropR:.4});F('boy',800,420,1.2,{smile:.6,yaw:.2,open:.1});F('girl',290,1300,1.2,{smile:.7,yaw:-.3,open:.15});F('princess',800,1300,1.2,{blink:.6,sad:.2,yaw:.35});}
+};
+</script></body></html>

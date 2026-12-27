@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=['kp_cast','kp_nave','kp_s1','kp_knight','kp_people']</script><script src="_lab.js"></script><script>
+window.ready=(async()=>{initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1920,[[0,'#3a4058'],[1,'#1a1420']]);x.fillRect(0,0,1080,1920);const n=Math.floor(t);
+if(n===0){x.save();x.translate(540,470);x.scale(1.05,1.05);ks(x);knightFull(x,t,{br:.5,grip:(t-n)*2,e:{yaw:-.12,pitch:.05,lookX:-.3,browIn:.4,lidU:.9}});x.restore();}
+if(n===1){for(const[X,f]of[[300,()=>knightFull(x,t,{br:.5,e:{yaw:-.15}})],[800,()=>guard(x,t,{yaw:.1})]]){x.save();x.translate(X,420);x.scale(.5,.5);ks(x);f();x.restore();}}
+if(n===3){x.save();x.translate(540,900);x.scale(1.7,1.7);ks(x);prince(x,t,{e:{yaw:-.16,lookX:-.3,smile:.35,lidU:.95},reach:1});x.restore();}
+if(n===4){x.save();x.translate(540,470);x.scale(.62,.62);ks(x);guard(x,t,{yaw:.1});x.restore();}
+if(n===2){x.save();x.translate(540,960);x.scale(2.6,2.6);ks(x);sword(x,0,-152,STEEL.knight,t);gauntlet(x,-48,52,.92,1,.06,STEEL.knight,.5);gauntlet(x,48,-28,.92,-1,.1,STEEL.knight,.5);x.restore();}
+};
+</script></body></html>

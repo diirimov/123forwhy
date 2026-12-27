@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="_lab.js"></script><script>
+window.ready=(async()=>{initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#4a4452';x.fillRect(0,0,1080,1920);const n=Math.floor(t),Lt={x:.6,rim:'#ffd9a0',refl:'window'};
+const F=(P,cx,cy,s,e)=>{x.save();const E=Object.assign({},KPE,e);kpHeadXf(x,cx,cy,s,E);kpFace(x,KPP[P],E,Lt,t);x.restore();};
+if(n===0){F('princess',540,520,2.0,{yaw:-.12,sad:.25,wet:.5,red:.3,browIn:.35,lookX:.2,pupil:1.1});F('princess',290,1400,1.1,{yaw:.3,smile:.4});F('knight',790,1400,1.1,{browIn:.4,browPinch:.4,wet:.6,red:.6,tearL:.6,dropR:.4});}
+if(n===1){F('prince',290,420,1.2,{smile:.2,yaw:-.1});F('boy',800,420,1.2,{smile:.6,yaw:.2,open:.1});F('girl',290,1300,1.2,{smile:.7,yaw:-.3,open:.15});F('princess',800,1300,1.2,{blink:.6,sad:.2});}
+if(n===2){F('knight',540,900,4.05,{browIn:.45,browPinch:.4,wet:.7,red:.6,tearR:.5});}
+};
+</script></body></html>

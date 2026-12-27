@@ -1,0 +1,5 @@
+# the supplied song is a commercial recording and this repository is public: neither it nor a film that contains it is committed
+music/*.mp3
+music/*.wav
+THE_KNIGHT_OPENING_PREVIEW_15S_1080P60.mp4
+render/
