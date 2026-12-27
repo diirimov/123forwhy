@@ -1,29 +1,37 @@
-# THE GREAT LAFAYETTE — opening preview (0.0-15.0 s)
-Deliverable: `../LAFAYETTE_OPENING_PREVIEW_15S_1080P60.mp4` (1080x1920, 60 fps, 900 frames, H.264 High, AAC 320k). It is an excerpt: the last frame is cut while the curtain swings and the song plays on.
+# THE GREAT LAFAYETTE, the full film (60.000 s)
+Deliverable: `../LAFAYETTE_FULL_V1_1080P60.mp4` (1080x1920, 60 fps, 3600 frames, H.264 High, AAC 320k 48 kHz). The approved opening preview stays untouched in `../film/` and `../LAFAYETTE_OPENING_PREVIEW_15S_1080P60.mp4`.
 
-The clock is the song: 132 BPM, beat 0.4545 s, `bt(n)` = beat n from 0.000, the drop is `bt(9)` = 4.091 s.
+The clock is the song: 132 BPM, `bt(n)` = beat n from 0.000. Every shot, its beats and its painter: `FILM_PLAN.md`. The client's brief: `../BRIEF_FULL.md`.
 
-| Time | Music / words | Picture | Text |
+## What changed in the approved opening (client's list)
+| Time | Change |
+|---|---|
+| 2.8-4.0 | The second body is fully lit from its first frame on TWICE., both bodies fill the picture, bare hand and ringed hand larger |
+| 4.0-7.0 | Walk made of planted steps, evening shoes with soles, weight transfer, a bow with anticipation and momentum |
+| 6.8-8.2 | The cape is simulated cloth: follows the arm, whips, collapses |
+| 11.4-11.8 | Clapping rebuilt: elbows at the body, palms that meet, everybody at another moment |
+| 13.2-14.1 | Hand rebuilt: proportions, thumb, a real snap; two separate rings |
+| 14.1-15.0 | The magician performs in front, an identical man without rings watches for half a second from behind the curtain |
+
+## The story after 15 s
+| Time | Music | Picture | Caption |
 |---|---|---|---|
-| 0.00-1.36 | "In nineteen eleven, a magician" | The magician behind his upturned top hat, two diamonds on his hand, a burning curtain behind him, the fire in his eyes | 1911 — SCOTLAND |
-| 1.36-2.27 | "died in a theater" | Out of the flames: the whole theatre burns, he turns to the fire | a magician died in a theater |
-| 2.27-2.73 | "fire." | The house in panic | fire. |
-| 2.73-3.64 | "They found his body" | A covered body in a cone of light, a hand slips out: no rings | They found his body |
-| 3.64-4.09 | "twice." (beat 8) | The second light: a second body; two rings on its hand | TWICE. |
-| 4.09-6.82 | the drop | The curtain bursts open, he walks out of the light, spins the cane, bows | THE GREAT LAFAYETTE |
-| 6.82-8.18 | claps 7.27; 7.73 | The hat flies, the cape closes, smoke: he is gone; the empty cape falls | |
-| 8.18-9.55 | clap 9.09 | The same smoke rises in the audience: he stands behind them | A MASTER OF ILLUSION |
-| 9.55-10.45 | kicks and claps | His feet and the cane | |
-| 10.45-11.36 | horns | Cane and cards | |
-| 11.36-11.82 | | A box applauds; one old lady is uneasy | |
-| 11.82-13.18 | clap 12.73 | The smile stays when the eyes have stopped; his hand sets the hat | |
-| 13.18-14.09 | snap 13.636 | The two rings, a snap of the fingers | REMEMBER HIS RINGS. |
-| 14.09-15.00 | clap 14.55 | Backstage: another man with the same hat and moustache, no rings; the curtain swings | |
+| 15.0-20.5 | hit 18.64 | The Lion's Bride: the set, the lion's eyes, the bride led to the cage, the lion against the bars, the house holds its breath | THE LION'S BRIDE |
+| 20.5-24.1 | | A lantern above the stage sparks, the house laughs, the first flame, his smile goes | SOMETHING WENT WRONG |
+| 24.1-29.1 | hits 24.09, 25.91 | The fire takes the drapes, a border crashes down, faces change, he protects the bride | THE FIRE WAS REAL |
+| 29.1-34.1 | door on the beats; bass climbs from 33.18 | The audience gets out; a locked door; two performers carry each other; he goes into the smoke | TRAPPED BACKSTAGE |
+| 34.1-38.2 | | Cold morning, firemen, a covered man in the famous costume | THEY FOUND HIM |
+| 38.2-42.3 | brass blows from 40.45 | Friends recognise the costume; the lawyer goes through the belongings | HIS FRIENDS IDENTIFIED HIM |
+| 42.3-45.9 | | The lawyer stops, bends down, narrows his eyes; the hand under the sheet | BUT SOMETHING WAS MISSING |
+| 45.9-49.1 | blows 45.91, 46.28, 46.59; chorus 47.73 | The ring close-up of the opening, match cut to the same hand, bare | NO RINGS. |
+| 49.1-53.2 | | Firemen lift a beam; light; a hand with two diamond rings | THEY FOUND HIM AGAIN |
+| 53.2-56.8 | | Before the fire: two identical men; the hidden double seen from his side | THE FIRST WAS HIS DOUBLE |
+| 56.8-60.0 | hit 58.64, snap 59.55 | The last bow, the double beside him, the curtains close; he rises behind his hat into the first frame of the film | HIS FINAL ILLUSION |
 
-History: Sigmund Neuberger, "The Great Lafayette", died in the fire of the Empire Palace Theatre, Edinburgh, on 9 May 1911. The body first taken for his was that of his double; his own was found later and recognised by his rings. The dead are shown covered and with restraint.
+History: Edinburgh, Empire Palace Theatre, 9 May 1911, "The Lion's Bride"; an electric lantern set the scenery on fire. The audience was saved; people of the stage died, among them Sigmund Neuberger, "The Great Lafayette". The first body taken for his was that of his double; his own was found days later and known by the rings. Meetings of the two men, faces and gestures are dramatised; the fire was an accident. The dead are covered, whole and still.
 
-Sound: the first 15 s of `../LAFAYETTE_V2_FULL_60S.wav`, untouched, plus very quiet stage sounds (`tools/mix.py`, list in `audio/mix_report.txt`; alone about 19 dB under the song).
+Sound: the approved song (`../LAFAYETTE_V2_FULL_60S.wav`), untouched, plus quiet stage sounds made in `tools/mix.py` (about 20 dB under it; list in `audio/mix_report.txt`). No voice after the opening line.
 
-Code: engine and people from the SYPHILIS film (`sy_*`, `jf_*`, `gz_*`, `gs_*`, `ds_*`), fire from THE BURNING MEN (`bm_*`); new: `la_*` (the magician, his hat, cape, cane, rings, close-ups, text), `th_*` (the theatre and the stage), `au_*` (the house), `bu_*` (the theatre on fire), `hd_*` (bodies, feet, rings, the double). `FILM_PLAN.md`, `ENGINE_GUIDE.md`, `PAINTERS.md` hold the rules.
+Rebuild: `export NODE_PATH=$(npm root -g)`; `python3 tools/mix.py`; `bash tools/render_segments.sh film.html 3600 render 48`; `bash tools/deliver.sh render`; check with `python3 tools/qc_film.py ../LAFAYETTE_FULL_V1_1080P60.mp4`.
 
-Rebuild: `export NODE_PATH=$(npm root -g)`; `python3 tools/mix.py`; `bash tools/render_segments.sh film.html 900 render 12`; `bash tools/deliver.sh render`; check with `python3 tools/qc_film.py ../LAFAYETTE_OPENING_PREVIEW_15S_1080P60.mp4`.
+New shared code worth keeping: `laWalk` (steps as contacts), `jfShoe` / `jfFeet`, `laCapeGrid` and `thCapeSim` (cloth), men's profile in `sy_head.js`, `hdBig` (close hand), `liLion` (lion), `ruMan` (firemen), the lights dawn / cold / bulbs / murk in `la_base.js`.
