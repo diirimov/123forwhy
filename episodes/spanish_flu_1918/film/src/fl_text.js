@@ -16,5 +16,5 @@ cap(1.38, 2.72, ['a deadly flu', 'started'], ['deadly', 'flu'], { hlCol: RD, siz
 cap(2.79, 3.85, ['turning people', 'BLUE.'], ['BLUE'], { hlCol: BL, size: 84, wordTimes: [[2.79, 3.15], [3.515]] });
 cap(5.86, 7.39, ['PHILADELPHIA', 'SEPTEMBER 28, 1918'], ['PHILADELPHIA'], { hlCol: GD, size: 80 });
 cap(7.62, 9.16, ['200,000 PEOPLE', 'GATHERED HERE'], ['200000'], { hlCol: GD, size: 84 });
-cap(10.45, 11.80, ['THE VIRUS WAS', 'ALREADY HERE'], ['VIRUS'], { hlCol: RD, size: 88 });
+cap(10.28, 11.80, ['THE VIRUS WAS', 'ALREADY HERE'], ['VIRUS'], { hlCol: RD, size: 88 });
 cap(12.02, 14.05, ['DAYS LATER...'], [], { size: 88 });
