@@ -8,7 +8,7 @@ def rec(name, fn, pitch, dur):
 # read the score itself instead of the sound
 big=ver=="b"
 for b in range(12,31):
-    f=m.FORM[b]; end=b==30; cut=12 if end else 16; swap=f in(4,5,6); full=b in m.PAY or b in m.TAG; hot=big and b>=16; into=big and b==15; nx=m.FORM.get(b+1,0)==0
+    f=(m.FORM_B if big else m.FORM)[b]; end=b==30; cut=12 if end else 16; swap=f in(4,5,6); full=b in m.PAY or b in m.TAG; hot=big and b>=16; into=big and b==15; nx=(m.FORM_B if big else m.FORM).get(b+1,0)==0
     L=lambda tx:[e for e in m.line(C,b,tx) if e["s"]<cut]; P=[("Q",e) for e in L(m.Q[f]) if not(into and e["s"]>11)]
     if f in(0,1): parts=[m.SHORT[f]] if b in m.FIRE or (hot and b in m.DROP2) else [m.LONG[f],m.LOW6[f]]
     elif f==3: parts=list(m.TWIN_END if end else m.TWIN) if full else [m.SHORT[3]] if b in m.FIRE or hot else [m.LONG[3]]

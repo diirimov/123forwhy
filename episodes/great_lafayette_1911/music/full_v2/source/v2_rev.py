@@ -2,7 +2,8 @@
 Bars 0-11 (to 25.909 s) are the approved song (../../full/source/v2_full.py); render_rev.py lays its samples over them. From bar 12 on everything grows out of the hook of the first 15 seconds and never leaves it for longer than four bars:
   bars 12-15  25.91  THE FIRE          the hook; the brass answers short and together, the bass gets accents between the kicks
   bars 16-19  33.18  SECOND DROP       the hook in unison of piano, trumpet and saxophone
-  bars 20-23  40.45                    the brass asks (the approved second phrase: the same rhythm, a fourth higher); 45.91 46.28 46.59 the three blows of the approved bar 7
+  bars 20-23  40.45                    A: the brass asks (the approved second phrase: the same rhythm, a fourth higher).  B: the hook again with changed roles, the brass sings the question, the piano answers
+                                       45.91 46.28 46.59 the three blows of the approved bar 7
   bars 24-27  47.73  PAYOFF            the hook with everything; blow at 49.09, cymbal at 51.36, two small lights at 52.27 and 52.50, at 53.18 the saxophone repeats the trumpet's words: his double
   bars 28-30  55.00  the hook once more, its last bar three beats long: the fourth beat is the first beat of the song. It loops
 A = ORIGINAL GROOVE EXTENDED: the approved arrangement, layer by layer.   B = STRONGER SECOND DROP: a fill into 33.18, a bass that jumps in octaves in every hole between the kicks, a second bass under it, more hands, tambourine, open hats."""
@@ -15,6 +16,7 @@ from laf import *
 C = F.C; END = 60.0; BARS = 31
 NAMES = dict(a="LAFAYETTE_V2A_ORIGINAL_GROOVE_EXTENDED", b="LAFAYETTE_V2B_STRONGER_SECOND_DROP")
 FORM = {12: 0, 13: 1, 14: 2, 15: 3, 16: 0, 17: 1, 18: 2, 19: 3, 20: 4, 21: 5, 22: 6, 23: 7, 24: 0, 25: 1, 26: 2, 27: 3, 28: 0, 29: 2, 30: 3}
+FORM_B = {**FORM, 20: 0, 21: 1, 22: 2}                                     # B does not leave the hook at all: the roles change instead
 KICKS = [C.t(b, s) for b in range(BARS) for s in (0, 4, 8, 12) if b < 30 or s < 12]
 FIRE, DROP2, ASK2, PAY, TAG = range(12, 16), range(16, 20), range(20, 24), range(24, 28), range(28, 31)
 Q = {f: A.CALL[f] for f in range(8)}                                      # the question exactly as approved
@@ -35,24 +37,34 @@ STAB = {0: "..........789...", 1: "..........789...", 2: "..........78.78.", 3: 
 APPROVED = {2: "......7...8...8.", 3: "..8...7.......8."}
 
 
+EV = dict(piano={}, horns={}, bass={})
+
+
 def play(ver):
-    F.BARS, F.KICKS = 12, KICKS; B = F.play(); F.BARS = 31; big_ = ver == "b"                            # the approved bars, all the kicks, the booms at bars 16 and 24
+    F.BARS, F.KICKS = 12, KICKS; B = F.play(); F.BARS = 31; big_ = ver == "b"; FORM = FORM_B if big_ else globals()["FORM"]                            # the approved bars, all the kicks, the booms at bars 16 and 24
     for b in range(12, BARS):
-        f = FORM[b]; H = F.HARM[f].split(); end = b == 30; into = big_ and b == 15;  cut = 12 if end else 16; swap = f in (4, 5, 6); full = b in PAY or b in TAG; hot = big_ and b >= 16; nxt0 = FORM.get(b + 1, 0) == 0
+        flip = big_ and b in (20, 21, 22); f = FORM[b]; H = F.HARM[f].split(); note = lambda k, e: EV[k].setdefault(str(b), []).append([e["s"], e["m"], round(e["t"], 4), round(e["d"], 3), e["v"]]); end = b == 30; into = big_ and b == 15;  cut = 12 if end else 16; swap = f in (4, 5, 6); full = b in PAY or b in TAG; hot = big_ and b >= 16; nxt0 = FORM.get(b + 1, 0) == 0
         L = lambda tx: [e for e in line(C, b, tx) if e["s"] < cut]
         # ---- the question
         q = [e for e in L(Q[f]) if not (into and e["s"] > 11)]
-        for i, e in enumerate(q): ask(B, "lead" if not swap else "answer", e, i + b * 2)
+        if flip:                                                                                        # the brass sings the question, the piano has the last word, an octave up
+            for w, p in (("tpt", -.28), ("sax", .28)): B.add("horn", st(horn(q, w, b + 5), p), q[0]["t"] - .008, 1. if w == "tpt" else .95)
+            for e in q: B.add("saw", saws(e["m"], e["d"] * .8, e["v"], None, 480, 2600, .10, .25), e["t"], 1.2); note("horns", e)
+            z = L(LONG[f]) if f != 2 else [dict(e, m=e["m"] + 12) for e in L("5 1 D5 .8 | 6 2 F#5 .9")]
+            for i, e in enumerate(z): ask(B, "answer", e, i + b); B.add("pizz", st(pizz(e["m"], e["v"], i + b).mean(1), .2), e["t"] - .006, 1.2); note("piano", e)
+        else:
+            for i, e in enumerate(q): ask(B, "lead" if not swap else "answer", e, i + b * 2); note("piano", e)
         ask_ = [e for e in q if e["s"] < 9]
-        if not swap and f != 7:
+        if not swap and f != 7 and not flip:
             for e in ask_: B.add("saw", saws(e["m"], e["d"] * .8, e["v"], None, 480, 2400, .08, .25), e["t"], 1.2 if hot or full else 1.)
             if b >= 16 or ver == "b":                                                                    # piano, trumpet and saxophone in unison: a drop everybody can sing
                 for w, p in (("tpt", -.28), ("sax", .28)): B.add("qhorn", st(horn([dict(e, d=e["d"] * .85, fl="") for e in ask_], w, b + 3), p), ask_[0]["t"] - .006, (.7 if b < 16 else 1.) * (1. if w == "sax" else .9))
         # ---- the answer
-        if f in (0, 1): parts = [("tpt", SHORT[f]), ("sax", SHORT[f])] if b in FIRE else [("tpt", LONG[f]), ("sax", LOW6[f])] if not (hot and b in DROP2) else [("tpt", SHORT[f]), ("sax", SHORT[f])]
+        if flip: parts = []
+        elif f in (0, 1): parts = [("tpt", SHORT[f]), ("sax", SHORT[f])] if b in FIRE else [("tpt", LONG[f]), ("sax", LOW6[f])] if not (hot and b in DROP2) else [("tpt", SHORT[f]), ("sax", SHORT[f])]
         elif f == 3: parts = [("tpt", (TWIN_END if end else TWIN)[0]), ("sax", (TWIN_END if end else TWIN)[1])] if full else [("tpt", SHORT[3]), ("sax", SHORT[3])] if b in FIRE or hot else [("tpt", LONG[3]), ("sax", LONG[3])]
         else: parts = [("tpt", A.REPLY[f]), ("sax", A.REPLY[f])]
-        for w, tx in parts: z = L(tx); B.add("horn", st(horn(z, w, b), -.28 if w == "tpt" else .28), z[0]["t"] - .008, 1. if w == "tpt" else .95)
+        for w, tx in parts: z = L(tx); B.add("horn", st(horn(z, w, b), -.28 if w == "tpt" else .28), z[0]["t"] - .008, 1. if w == "tpt" else .95); [note("horns", e) for e in z]
         if swap: [B.add("saw", saws(e["m"], e["d"] * .8, e["v"], e["frm"], 480, 2600, .10, .25), e["t"], 1.15) for e in L(A.REPLY[f])]
         # ---- the row behind: short and low, on the words of the answer
         for s, v in grid(STAB[f] if (b in FIRE or hot or full or swap or f == 7) else APPROVED.get(f, "......7.......8.")):
@@ -66,7 +78,7 @@ def play(ver):
         # ---- bass
         T = BASS_B if hot and f != 7 and not end else BASS_A; tx = T["end"] if end else T[f].replace("{n}", "D2 1. >G1" if nxt0 else "Bb1 1. >C2").replace("{w}", "F#1" if nxt0 else "Bb1"); tx = tx.replace("11 .9 F2 .95", "11 .9 G2 .95").replace("11 .85 F2 1.", "11 .85 G2 1.") if f == 0 and (b in FIRE or hot and b in DROP2) else tx
         for i, e in enumerate(L(tx)):
-            B.add("bass", elastic(e["m"], e["d"] * .92, e["to"], None, e["v"], idx=2.1 if not hot else 2.7, tau=.085, floor=.45, sub=1.15), e["t"]); B.add("wood", st(stand(e["m"], e["d"] * .9, e["v"], i + b)), e["t"] - .004, 1.2 if hot else 1.)
+            note("bass", e); B.add("bass", elastic(e["m"], e["d"] * .92, e["to"], None, e["v"], idx=2.1 if not hot else 2.7, tau=.085, floor=.45, sub=1.15), e["t"]); B.add("wood", st(stand(e["m"], e["d"] * .9, e["v"], i + b)), e["t"] - .004, 1.2 if hot else 1.)
             if hot: B.add("donk", donk(e["m"], min(e["d"] * .85, .16), None, None, e["v"], bark=2.6, sub=.3), e["t"])
         # ---- drums: the approved kit, then more of it
         for s in (4, 12):
