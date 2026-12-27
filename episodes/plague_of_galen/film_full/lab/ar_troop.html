@@ -1,4 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
 window.ready=(async()=>{await rmFonts();initPost();vapInit();matInit();const S=arStore('lab',{s:2.4});window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#c8a878';x.fillRect(0,0,1080,1920);
+ if(t>100){const k=Math.floor(t/100)-1,T=AR_T[k];for(let i=0;i<12;i++){const X=150+(i%4)*260,Y=600+Math.floor(i/4)*630;arDraw(x,S,arMan(T,{sd:i*3.7}),GB.drop+i/12*2*JB,X,Y,2.4);}return;}
  AR_T.forEach((T,i)=>{const X=150+(i%4)*260,Y=440+Math.floor(i/4)*475;arDraw(x,S,arMan(T,{sd:i*3.7}),t,X,Y,2.1);x.fillStyle='#000';x.font='20px sans-serif';x.fillText(i+' '+T.id,X-60,Y+24);});};})();
 </script></body></html>

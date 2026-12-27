@@ -1,1 +1,2 @@
-// fv: not painted yet
+'use strict';
+function fvInit() {}

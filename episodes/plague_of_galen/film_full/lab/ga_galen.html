@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ga_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await rmFonts();initPost();vapInit();matInit();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#b08a68';x.fillRect(0,0,1080,1920);const n=Math.floor(t);_litN=0;const L=o=>LIGHT.fever(t,Object.assign({r:2300,r2:1900},o)),ns=[0,0];
+ if(n===0)litLayer(x,c=>rmHead(c,'gaGal',540,900,2.0,jrAlive(GAF.attentive,t,1),LT.fever,t),L());
+ if(n===1)litLayer(x,c=>{rmHead(c,'gaGal',540,480,1.35,Object.assign(jrAlive(GAF.listening,t,1),{yaw:-0.5}),LT.fever,t);rmHead(c,'gaGal',540,1400,1.35,Object.assign(jrAlive(GAF.concerned,t,1),{yaw:0.5}),LT.fever,t);},L());
+ if(n===2)litLayer(x,c=>['attentive','listening','concerned','thinking'].forEach((k,i)=>rmHead(c,'gaGal',290+500*(i%2),500+900*Math.floor(i/2),0.95,Object.assign(jrAlive(GAF[k],t,i),{yaw:[0.1,-0.25,0.3,-0.1][i],open:k==='concerned'?0.3:GAF[k].open||0}),LT.fever,t)),L());
+ if(n===3){const cam={x:0,y:92,z:420,f:3900,hy:960};litLayer(x,c=>rmFig(c,cam,gaFig({x:0,z:0,yaw:0.12,Lt:LT.fever,pose:PZ({hyaw:-0.1,R:{h:[-26,98,14],el:[-0.7,-0.5,-0.4],pose:'relax'},L:{h:[13,106,24],el:[0.8,-0.5,-0.1],pose:'rest',ang:3.3,roll:0.3}}),face:jrAlive(GAF.attentive,t,1)}),t),L());}
+ if(n===4){const cam={x:0,y:92,z:560,f:1750,hy:960};litLayer(x,c=>[0.5,-0.5,Math.PI].forEach((y,i)=>rmFig(c,cam,gaFig({x:-105+105*i,z:0,yaw:y,Lt:LT.fever,pose:PZ({R:{h:[-24,100,12],el:[-0.7,-0.5,-0.4]},L:{h:[16,106,22],el:[0.8,-0.5,-0.1],pose:'rest',ang:3.3,roll:0.3}}),face:GAF.attentive}),t)),L());}
+ if(n===5){const cam={x:0,y:92,z:560,f:1750,hy:960},ids=['mam','gaGal','pub','yrLuc','gaBoy'];litLayer(x,c=>ids.forEach((id,i)=>{const F={id,x:-128+64*i,z:0,yaw:[0.2,0,-0.2,-0.3,0.2][i],Lt:LT.fever,pose:PZ({}),face:PF.calm};rmFig(c,cam,id==='gaGal'?gaFig(F):F,t);}),L());}
+ };})();
+</script></body></html>

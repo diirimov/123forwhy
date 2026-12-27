@@ -1,7 +1,7 @@
 """python3 tools/check_cuts.py FILM.mp4 : cuts against the beat grid, black or frozen stretches, one-frame flashes and bars at the edges, measured in the finished file"""
 import sys, subprocess, numpy as np, re, os
 F = sys.argv[1]; w, h = 108, 192; raw = subprocess.run(["ffmpeg", "-v", "error", "-i", F, "-vf", f"scale={w}:{h}:flags=area", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout; V = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3).astype(np.float32); n = len(V); L = V.mean((1, 2, 3)); d = np.abs(np.diff(V, axis=0)).mean((1, 2, 3)); B = 60 / 136
-cuts = [q * B for q in (3, 6, 10, 16, 20, 23, 26, 28, 29, 29.5, 30, 32, 33)]; bad = 0   # in beats, see FILM_PLAN.md
+cuts = [q * B for q in (3, 6, 10, 16, 20, 23, 26, 28, 29, 29.5, 30, 32, 33, 35, 38, 40, 44, 48, 50, 52, 55, 58, 62, 66, 69, 72, 74, 77, 81, 84, 88, 90, 93, 96, 99, 102, 104, 106, 110, 112, 114, 118, 120, 122, 125, 127, 130)]; bad = 0   # in beats, see FILM_PLAN.md
 for c in cuts:
     f = int(np.ceil(c * 60 - 1e-6)); lo = max(0, f - 5); k = lo + int(np.argmax(d[lo:f + 5])) + 1; nrm = d[k - 1] / (np.median(d[max(0, f - 12):f + 12]) + .3); good = k == f; bad += not good; print("%7.3f s  beat %6.2f  cut at frame %d, expected %d %s" % (c, c / B, k, f, "" if good else "<<< look (%.1f x the motion around it)" % nrm))
 print("darkest frame %.1f of 255 at %.2f s; brightest %.1f at %.2f s" % (L.min(), L.argmin() / 60, L.max(), L.argmax() / 60)); print("blank frames (hardly any picture in them):", [round(i / 60, 2) for i in range(n) if V[i].std() < 6]); still = d < 0.02; print("frozen for longer than 3 frames:", [round(i / 60, 2) for i in range(n - 4) if still[i:i + 4].all()][:20])
