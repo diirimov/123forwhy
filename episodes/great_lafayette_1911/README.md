@@ -14,4 +14,7 @@ Stage 4 (2026-12-27): the user saw the film and sent the music of the second hal
 - `LAFAYETTE_V2A_ORIGINAL_GROOVE_EXTENDED.wav`
 - `LAFAYETTE_V2B_STRONGER_SECOND_DROP.wav`
 
-**The film waits: nothing is animated or rendered before the user has chosen one of the two.**
+The user chose **V2A** (locked).
+
+Stage 5 (2026-12-27): major revision of the film ordered (`BRIEF_FILM_V2.md`).
+- **The film: `LAFAYETTE_FULL_V2_1080P60.mp4`** (60 s), made in `film_v2/`; notes in `film_v2/README.md`. V1 stays as a backup.
