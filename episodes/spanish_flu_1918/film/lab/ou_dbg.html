@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ou_set','ou_shots']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of ['vapInit','ouInit'])if(typeof window[f]==='function')window[f]();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.fillStyle='#5a6a70';x.fillRect(0,0,1080,1920);const n=Math.floor(t),u=t-n;
+const c0=headCam({ id: 'ouSol', x: 0, z: 0, yaw: 0.16, pose: ouSolPose(0.3).p }, 0.96, 545, 690, { d: 230 });
+if(n===0)ouSoldier(x,c0,u,t,0);if(n===1){ouSoldier(x,c0,u,t,0);ouSoldier(x,c0,u,t,1);}if(n===2)ouSoldier(x,c0,u,t,1);};
+</script></body></html>

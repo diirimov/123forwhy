@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ou_set','ou_shots']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of ['vapInit','ouInit'])if(typeof window[f]==='function')window[f]();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.fillStyle='#4a5a60';x.fillRect(0,0,W,H);_litN=0;
+if(t<1){dsHead(x,'ouSol',290,420,1.0,{yaw:.2,lidU:.7},LT.sick,t);dsHead(x,'ouSol',800,420,1.0,{yaw:-.25,lidU:.55,open:.2,sad:.3,browIn:.6,ouFev:1,ouRun:.6},LT.sick,t);dsHead(x,'ouWom',290,1300,1.0,{yaw:.2,lidU:.8},LT.sick,t);dsHead(x,'ouWom',800,1300,1.0,{yaw:-.2,lidU:1.1,browIn:.8,open:.15,sad:.3,ouCold:1},LT.sick,t);}
+else if(t<2){const p=PZ({pel:[0,60,0],lean:[-.2,0],fr:[-12,50,60],fl:[12,50,60],R:{h:[-8,142,20],el:[-.9,-.4,.3],pose:'rest',ang:-.6,roll:0,top:1},L:{h:[16,72,24],el:[.8,-.5,.1],pose:'relax'}});const F={id:'ouSol',x:0,z:0,yaw:.2,pose:p,face:{lidU:.6,open:.15},Lt:LT.sick,noLegs:1};const c=headCam(F,.85,540,700,{d:220});crFig(x,c,F,t);}
+else {const p=PZ({pel:[0,50,0],lean:[.1,0],bend:.2,fr:[-12,0,40],fl:[12,0,40],R:{h:[-5,98,28],el:[-.8,-.5,.1],pose:'cup',ang:-1.2,roll:-1},L:{h:[5,98,28],el:[.8,-.5,.1],pose:'cup',ang:-1.9,roll:1}});const F={id:'ouWom',x:0,z:0,yaw:-.15,pose:p,face:{lidU:.9,open:.1},Lt:LT.sick,noLegs:1};const c=headCam(F,.85,540,640,{d:220});crFig(x,c,F,t);}
+};
+</script></body></html>

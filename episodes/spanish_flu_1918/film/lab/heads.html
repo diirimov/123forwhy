@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2160" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8a6a58';x.fillRect(0,0,2160,1920);const pg=Math.floor(t);
+if(pg===0){dsHead(x,'adele',560,900,2.6,{yaw:.12,lidU:1.0,sad:.3,open:.12,browIn:.3,sweat:.6},LT.room,t);dsHead(x,'gw3',1640,900,2.6,{yaw:-.12,lidU:1.35,open:.3,browIn:.8,browOut:.5,pupil:.6},LT.room,t);}
+if(pg===1){['frank','clem','stev','gm1','gm4','rosa','gw1','gw2','gw4','gw5'].forEach((k,i)=>dsHead(x,k,220+(i%5)*430,460+Math.floor(i/5)*900,1.0,{yaw:.2,smile:.3},LT.parade,t));}
+};
+</script></body></html>

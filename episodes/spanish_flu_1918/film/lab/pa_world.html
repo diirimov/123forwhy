@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['pa_set','pa_shots','fl_text']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of ['vapInit'])if(typeof window[f]==='function')window[f]();const a=performance.now();paInit();console.log('init',Math.round(performance.now()-a));window.PAMS=performance.now()-a;})();
+// integer part of t picks the camera
+window.renderFrame=t=>{if(t>=2){const x=document.getElementById('c').getContext('2d'),p=Math.floor(t)-2;x.setTransform(1,0,0,1,0,0);paStreet(x,8+t%1,[{side:'left'},{side:'right'},{side:'left',blur:1},{side:'right',blur:2}][p]);return;}const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const p=Math.floor(t),u=6+(t-p);const C=[{x:0,y:640,z:820,f:1000,hy:840},{x:0,y:185,z:0,f:1000,hy:880}][p];paWorld(x,C,u);finish(x,u,{grade:'parade',vig:.4});};
+</script></body></html>
