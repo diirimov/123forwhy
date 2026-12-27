@@ -26,7 +26,7 @@ V3  E G - E C - A - D F - D - B G -         | C E - C A - - - [clarinet: E G# B 
 |---|---|---|---|---|
 | Loudness of the drop / of the opening with the narrator / of the music alone in the opening (LUFS) | -10.8 / -11.6 / -18.1 | -10.6 / -11.6 / -18.2 | -10.6 / -11.7 / -18.2 | JIAO QI V1 (approved) -10.8 / -11.5 / -17.3 |
 | True peak; peak after AAC 128k (dBFS) | -2.4; -1.8 | -2.3; -0.4 | -2.3; -0.9 | below 0 |
-| Written tune found in the finished mix by a transcription network | 43 of 43 | 37 of 37 | 46 of 46 | |
+| Written tune found in the finished mix by a transcription network | 47 of 47 | 37 of 37 | 46 of 46 | |
 | Tune against the band, 350 to 4500 Hz (dB) | +4.8 | +4.9 | +3.5 | |
 | Drop over opening on a phone speaker, music only (dB) | +8.7 | +8.6 | +8.1 | JIAO QI +8.5 to +9.1 |
 | Listener model (MusicCoCa), dance words minus "background / video game / midi" words, 9.5 s after the drop | -0.3 | +3.2 | +0.3 | Kuru -0.7, Tetanus -11.4, Deadly Smile -1.8, Factory Girls A +2.4, JIAO QI V1 +4.7 |
