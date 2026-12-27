@@ -11,3 +11,12 @@
 - What the user wants is LESS: kick, bass in the holes, clap, off-beat hat and one singing synthesizer. Round 1 had fifteen layers.
 - Measure the reference first (tempo, stems, pitch curves, overtones) and keep it on the same ruler as the drafts.
 - Matching a production style pulls the melody along: check note starts and scale steps against the reference before delivering.
+## 2026-12-27, the user returns to round 1: DEADLY SWING V1.1
+> I like the original DEADLY SWING V1. We are returning to this version. Discard the alternative musical directions. This is a refinement task, NOT a recomposition. Preserve approximately 90% of the existing track. (...) The existing introduction is already very good.
+- Full text: `BRIEF_V1_1.md`. Round 2 (`music/previews_v2/`) is discarded and kept as a backup. The original `music/previews/SPANISH_FLU_V1_DEADLY_SWING.wav` (md5 2b72c783309f01ba3d0ef3c121d0c4dc) stays untouched.
+- LOCKED: melody, 136 BPM, narrator and his timing, the whole opening, structure, genre. To improve: first downbeat, kick and bass, brass, light swung percussion.
+- Delivered the same day: `music/previews_v1_1/SPANISH_FLU_V1_1_DEADLY_SWING.wav`. No verdict yet.
+### Lessons
+- What made the brass sound like cheap MIDI was one staccato attack on every note. Slurs between tied notes, softer recordings for softer notes and three players not quite together helped more than any filter.
+- "Keep the opening" is done best by laying the original file over the start, sample for sample, and joining in the last milliseconds before the drop.
+- At matched loudness more low end makes the drop quieter on a phone: check the first beat above 250 Hz too.
