@@ -20,3 +20,7 @@
 - What made the brass sound like cheap MIDI was one staccato attack on every note. Slurs between tied notes, softer recordings for softer notes and three players not quite together helped more than any filter.
 - "Keep the opening" is done best by laying the original file over the start, sample for sample, and joining in the last milliseconds before the drop.
 - At matched loudness more low end makes the drop quieter on a phone: check the first beat above 250 Hz too.
+## 2026-12-27, V1.1 APPROVED; full song and opening animation ordered
+> муызка одобрена давай к анимации (...) The latest approved DEADLY SWING soundtrack is officially approved.
+- LOCKED: `music/previews_v1_1/SPANISH_FLU_V1_1_DEADLY_SWING.wav` (md5 24216ad2a63f34af7a89033b10deb8bb).
+- Ordered (`BRIEF_OPENING.md`): the song extended to 60 s, and only the first 15 s of the film. Stop after the opening preview; the other 45 s wait for approval.
