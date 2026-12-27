@@ -11,3 +11,15 @@
 - A drum roll and a run of the lute in the last beat covered the word "Rome": thin the music there and lift the word by about 2 dB.
 - The spectrogram showed a hole of 60 ms in the narrator's pause that no level meter had reported; `gaps.py` now looks for them.
 - Partial clones: `git checkout` and `git ls-tree -l` fetch files one by one (minutes); a list of blob ids piped into `git fetch --stdin` takes seconds.
+
+## 2026-12-27, phase 2: V2 THE BLACK FEVER approved; the 60 s song and the first 15 s of animation ordered
+- Brief: `BRIEF_OPENING.md` (word for word). "MUSIC VERSION 2 - THE BLACK FEVER - APPROVED". Strictly 2D, Rome in crimson, bronze, marble and dust; no fade, no ending, no musical resolution at 15 s; no sound effects; captions in English in the established system.
+- Delivered: `GALEN_THE_BLACK_FEVER_FULL_60S.wav` and `GALEN_OPENING_PREVIEW_15S_1080P60.mp4`. Waiting for the verdict; the brief says to stop here.
+- "DEMONIC FACES", named in the brief as a style reference, is on no branch of this repository; KURU, TETANUS, SWEATING SICKNESS, SCURVY, JIAO QI and WORKING AFTER DEATH were used instead.
+
+### Lessons from this build
+- A longer song from the same score code does not come out bit-identical (-42 dB: ducking and master see other music later on). The approved samples are therefore laid over the first 20 s with a crossfade of 10 ms.
+- 15.000 s is beat 34 at 136 BPM: the last frame lies just before a downbeat, so the cut cannot sound or look like an ending.
+- Sleeves: ink must not run across the shoulder end, or the sleeve looks like a cushion; the shade on the arm belongs under the sleeve.
+- A tiled road needs smaller copies of its picture for the distance, or it flickers there.
+- Shoulder plates of the lorica curl into claws when the arm goes up: limit how far they wrap with the height of the arm.
