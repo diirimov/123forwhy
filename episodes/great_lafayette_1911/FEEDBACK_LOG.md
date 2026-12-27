@@ -34,3 +34,9 @@ Full text: `BRIEF_FULL.md`. The user named these faults of the opening: the seco
 - Shared repairs that carried the whole film: steps as contacts (`laWalk`; feet in world distances whatever the size of the figure), real shoes and foot shadows, simulated cloth for the cape, the nape and neck of men in profile, the moustache in profile, the lapel of the cape seen edge-on.
 - Eight painters, one place each; every shot seen by the director in strips and at full size; one or two rounds of numbered notes. The most frequent faults: elbows that stick out like a puppet's, hands that hover instead of holding, empty lower thirds, several people in one pose, a smile left on a face in danger, layers drawn in strips that leave light seams.
 - The work stopped once at a usage limit; all files were on disk and the painters went on from there. Order "all shots first, then polish" proved right.
+
+## 2026-12-27, the film seen; the MUSIC of the second half sent back (soundtrack V2, full text: `BRIEF_MUSIC_V2.md`)
+> The opening music is excellent. However, the soundtrack loses its danceability and musical identity in the middle of the video. [...] The first 25 seconds of the current soundtrack are APPROVED. Preserve them exactly.
+- 25-33 s "The main melodic hook disappears", 33-40 s "excessively busy, unfocused and less memorable", 40-47 s "like random instrumental improvisation", 58-60 s "The isolated piano ending sounds awkward and interrupts replayability".
+- Order: two complete songs, A (original groove extended) and B (stronger second drop); no new video before the user has chosen.
+- Lesson: "Repetition is absolutely acceptable when the original groove is already excellent." The first full song had a new idea in every section; the hook was heard in 8 of its 31 bars in the original key. Measured with `music/full_v2/source/diag.py`: hook likeness 0.8-1.0 up to 25 s, 0.1-0.3 after it.
