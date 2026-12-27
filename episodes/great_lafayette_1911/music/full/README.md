@@ -1,5 +1,5 @@
 # LAFAYETTE V2 — THE MAGICIAN'S DANCE, the full song (60.000 s)
-132 BPM, E flat minor -> E minor for the last chorus, 48 kHz / 24 bit, -10.7 LUFS (the approved preview: -10.95), true peak under -1.9 dBFS.
+132 BPM, G minor -> A flat minor for the last chorus, 48 kHz / 24 bit, -10.7 LUFS (the approved preview: -10.95), true peak under -1.9 dBFS.
 
 | File | What it is |
 |---|---|
