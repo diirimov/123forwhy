@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="../scripts.js"></script><script>
+document.write(FILM_SCRIPTS.filter(f => !/^f[abd]_/.test(f)).concat(['fa_meadow','fa_tree','fa_season']).map(f => `<script src="../src/${f}.js"><\/script>`).join(''))</script><script>
+// t = seconds of the film, 25.20 .. 29.78; year runs 0..3 from 25.5 to 29.5. ?nohands ?raw
+const Q = location.search, famLabCam = t => ({ x: 10 * (t - 25.2), y: 0, z: 1, f: 1, t0: 25.2 }), labYear = t => 3 * span(t, 25.6, 29.4);
+function hands(x) { x.save(); x.lineCap = 'round'; x.lineJoin = 'round'; const L = (P, w, c) => { x.beginPath(); P.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.strokeStyle = c; x.lineWidth = w; x.stroke(); }; L([[-60, 1240], [230, 1130], [430, 1010]], 190, '#8a8a90'); L([[1140, 1240], [850, 1130], [650, 1010]], 170, '#a2a2a8'); L([[430, 1000], [520, 930], [560, 980]], 60, '#8a8a90'); L([[650, 1000], [560, 930], [520, 980]], 54, '#a2a2a8'); x.restore(); }
+window.ready = (async () => { initPost(); landInit(); famInit(); fatInit(); const a = performance.now(); fasInit(); window.INIT_MS = performance.now() - a; })();
+window.renderFrame = t => { const ctx = document.getElementById('c').getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none'; const cam = famLabCam(t), y = labYear(t); ctx.save(); fasBack(ctx, cam, t, y); ctx.restore(); if (!Q.includes('nohands')) hands(ctx); ctx.save(); fasFront(ctx, cam, t, y); ctx.restore(); if (!Q.includes('raw')) kpFinish(ctx, t, { grade: 'past' }); };
+</script></body></html>
