@@ -12,7 +12,7 @@ In the film a bar n begins at `KB(n) = 0.013 + n * 1.1449`; film bar n = file ba
 ## Shots (cuts at frames 0 206 344 481 619 756 900)
 | | film | what happens |
 |---|---|---|
-| 1 | 0.00-3.43 | The nave. She walks: a planted foot every half bar, the body rises over the standing leg and comes down on the new one, hips against shoulders, knee and shin in the cloth, a slipper under the hem; veil, hair, sleeves and flowers follow late; her fingers shift on the stems. 21 different guests who watch, whisper, dab an eye. Shafts in haze, coloured glass on floor and dress. |
+| 1 | 0.00-3.43 | The nave. She walks: a planted foot every half bar, the body rises over the standing leg and comes down on the new one, hips against shoulders, knee and shin in the cloth, a slipper under the hem; veil, hair, sleeves and flowers follow late; her fingers shift on the stems. 20 different guests who watch, whisper, dab an eye. Shafts in haze, coloured glass on floor and dress. |
 | 2 | 3.43-5.73 | Close on the prince: finds her, a breath, the smile starts in the eyes, weight and arm go to her, the hand opens finger by finger. Her veil passes the lens. The camera draws back past guards who breathe and look about; the focus goes to the knight; his eyes go to her. |
 | 3 | 5.73-8.02 | He watches; the breath nobody should see (left shoulder first); the fingers close one after the other, one hand before the other; he holds it and trembles; the head goes down; he makes himself look again. |
 | 4 | 8.02-10.32 | Her wedding smile; the eyes leave, the head follows; a breath; for a moment she almost smiles at him; it breaks, the lip trembles, she swallows, presses her lips, blinks, holds on. |

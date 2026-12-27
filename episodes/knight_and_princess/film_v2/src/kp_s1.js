@@ -5,7 +5,7 @@ const KSTEP = KBAR / 2;                                                         
 function s1Petals(ctx, t, n, near, seed) { if (near) { sheet(ctx, 'pt', x => petalsRun(x, t, n, 1, seed), { blur: 7 }); return; } petalsRun(ctx, t, n, 0, seed); }
 function petalsRun(ctx, t, n, near, seed) { const r = rngFrom(seed); for (let i = 0; i < n; i++) { const z = near ? 1 : 0.35 + 0.65 * r(), sp0 = (near ? 210 : 120) * (0.7 + 0.6 * r()) * z, x0 = r() * 1300 - 110, y0 = r() * 2200, ph = r() * 9, y = (y0 + t * sp0) % 2200 - 140, x = x0 + 60 * z * Math.sin(t * 1.1 + ph) + 24 * Math.sin(t * 2.3 + ph * 2) + (t - 1.7) * (near ? 40 : -10), s = (near ? 40 + 26 * r() : 7 + 13 * r()) * z; petal(ctx, x, y, s, ph + t * (1.3 + r()), r() < 0.7 ? '#a81f36' : '#f0ddd0', 0); } }
 function shot1(ctx, t, u) {
-    const v = u / 3.4333, d = lerp(338, 134, smooth(0.08 + 0.84 * v) * 1.0), ph = t / (2 * KSTEP) + 0.06, zc = -648 + 104 * t + 3.2 * Math.sin(2 * ph * TAU - 0.5), cam = { x: 5 * Math.sin(t * 0.8), y: lerp(134, 143, v), z: zc - 3.2 * Math.sin(2 * ph * TAU - 0.5) + d, f: 1500, hy: lerp(930, 905, v) }, blur = lerp(1.0, 5.2, smooth(v));
+    const v = u / 3.4333, d = lerp(338, 134, smooth(0.08 + 0.84 * v) * 1.0), ph = t / (2 * KSTEP) + 0.06, zc = -648 + 104 * t + 3.2 * Math.sin(2 * ph * TAU - 0.5), cam = { x: 5 * Math.sin(t * 0.8), y: lerp(134, 143, v), z: zc - 3.2 * Math.sin(2 * ph * TAU - 0.5) + d, f: 1500, hy: lerp(930, 905, v) }, blur = lerp(0.8, 3.4, smooth(v));
     sheet(ctx, 'nv', x => { drawNave(x, cam, t); }, { blur });
     // the light of the place: dusk under the vault, a bright west end, warm pools of candles
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = rg(ctx, 540, 720, 120, 1250, [[0, '#ffffff'], [0.22, '#d9d2dc'], [0.5, '#7d7a9c'], [1, '#2c2c4e']]); ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, 540, 640, 10, 700, [[0, 'rgba(255,238,206,0.36)'], [0.35, 'rgba(226,214,226,0.16)'], [1, 'rgba(120,140,200,0)']]); ctx.fillRect(0, 0, W, H); for (const [x, y, r, a] of [[150, 960, 430, 0.40], [930, 960, 430, 0.40]]) { ctx.globalAlpha = a * flick0(t, x); ctx.drawImage(glowSprite('#ff9c40', 256, 2), x - r, y - r, 2 * r, 2 * r); } ctx.restore();
@@ -22,7 +22,7 @@ function shot1(ctx, t, u) {
     // the light falls over her too, softly; petals and dust in front
     softShafts(ctx, t, [[-60, 40, 820, 1660, 60, 190, '#eef0ff', 0.10, 0], [120, -60, 1060, 1500, 36, 130, '#ffe9c4', 0.11, 1.7]]);
     { const r = rngFrom(31); ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 46; i++) { const x = (r() * 1200 + 20 * Math.sin(t * 0.6 + i) + t * 14 * (r() - 0.3)) % 1100, y = (r() * 1500 - t * 12 * r() + 40 * Math.sin(t * 0.4 + i * 2)), a = (0.10 + 0.30 * r()) * (0.6 + 0.4 * Math.sin(t * 1.4 + i)); ctx.fillStyle = `rgba(255,240,214,${a})`; ellipse(ctx, x, y, 1 + 1.6 * r(), 1 + 1.6 * r()); ctx.fill(); } ctx.restore(); }
-    s1Petals(ctx, t, 2, 1, 17);
+
 }
 const flick0 = (t, s) => 0.93 + 0.10 * fbm(t * 5, s);
 sh(CUT[0], CUT[1], shot1, { grade: 'wed', vig: 0.50, grain: 0.05 });

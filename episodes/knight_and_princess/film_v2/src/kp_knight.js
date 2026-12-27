@@ -13,7 +13,7 @@ function scratches(ctx, x, y, w, h, n, seed, M) { const r = rngFrom(seed); ctx.b
 function rivet(ctx, x, y, r, c = ['#5a3410', '#c9923a', '#fbe3a0']) { ellipse(ctx, x, y, r, r); ctx.fillStyle = rg(ctx, x - r * 0.3, y - r * 0.4, r * 0.1, r * 1.2, [[0, c[2]], [0.45, c[1]], [1, c[0]]]); ctx.fill(); kink(ctx, r * 0.28, '#0b080c', 0.95); }
 // ---------------------------------------------------------------- the helmet of V2: a closed armet. A high skull with a comb, a keeled visor that turns on two rosettes, one narrow slit for the eyes,
 // breaths below it (more on the right cheek, as on real harness), a bevor under the chin, a burgundy plume. Half outlines in head units, y down
-const VSLIT = k => [[0, lerp(-50, -62, k)], [34, lerp(-52, -66, k)], [84, lerp(-50, -64, k)], [120, lerp(-39, -49, k)], [139, -15], [127, lerp(11, 20, k)], [98, lerp(25, 42, k)], [66, lerp(29, 49, k)], [38, lerp(28, 47, k)], [15, lerp(26, 45, k)], [0, lerp(24, 43, k)]];
+const VSLIT = k => [[0, lerp(-34, -60, k)], [34, lerp(-38, -64, k)], [84, lerp(-37, -62, k)], [120, lerp(-29, -47, k)], [139, -14], [127, lerp(11, 20, k)], [98, lerp(25, 42, k)], [66, lerp(29, 49, k)], [38, lerp(28, 47, k)], [15, lerp(26, 45, k)], [0, lerp(24, 43, k)]];
 const slitZ = (x, y) => 178 - Math.abs(x) * 0.52 - Math.max(0, y) * 0.10;
 function helmHole(ctx, C, g = 0, k = 0.35) { const P = VSLIT(k), all = P.concat(P.slice(1, -1).reverse().map(([x, y]) => [-x, y])).map(([x, y]) => { const cy = -8, l = Math.hypot(x * 0.6, (y - cy) * 1.4) || 1; return gzP(C, x + (x * 0.6 / l) * g, y + ((y - cy) * 1.4 / l) * g, slitZ(x, y)); }); sp(ctx, all, true, 0.44); return all; }
 const GSTL = ['#2a1808', '#6e4818', '#b17e30', '#e8bc62', '#fff0be'];
