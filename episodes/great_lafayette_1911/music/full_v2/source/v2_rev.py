@@ -51,9 +51,9 @@ def play(ver):
             for w, p in (("tpt", -.28), ("sax", .28)): B.add("horn", st(horn(q, w, b + 5), p), q[0]["t"] - .008, 1. if w == "tpt" else .95)
             for e in q: B.add("saw", saws(e["m"], e["d"] * .8, e["v"], None, 480, 2600, .10, .25), e["t"], 1.2); note("horns", e)
             z = L(LONG[f]) if f != 2 else [dict(e, m=e["m"] + 12) for e in L("5 1 D5 .8 | 6 2 F#5 .9")]
-            for i, e in enumerate(z): ask(B, "answer", e, i + b); B.add("pizz", st(pizz(e["m"], e["v"], i + b).mean(1), .2), e["t"] - .006, 1.2); note("piano", e)
+            for i, e in enumerate(z): ask(B, "answer", e, i + b, 1.45); B.add("pizz", st(pizz(e["m"], e["v"], i + b).mean(1), .2), e["t"] - .006, 1.2); note("piano", e)
         else:
-            for i, e in enumerate(q): ask(B, "lead" if not swap else "answer", e, i + b * 2); note("piano", e)
+            for i, e in enumerate(q): ask(B, "lead" if not swap else "answer", e, i + b * 2, 1. if b < 16 else 1.14 if hot else 1.08); note("piano", e)
         ask_ = [e for e in q if e["s"] < 9]
         if not swap and f != 7 and not flip:
             for e in ask_: B.add("saw", saws(e["m"], e["d"] * .8, e["v"], None, 480, 2400, .08, .25), e["t"], 1.2 if hot or full else 1.)
@@ -68,7 +68,7 @@ def play(ver):
         if swap: [B.add("saw", saws(e["m"], e["d"] * .8, e["v"], e["frm"], 480, 2600, .10, .25), e["t"], 1.15) for e in L(A.REPLY[f])]
         # ---- the row behind: short and low, on the words of the answer
         for s, v in grid(STAB[f] if (b in FIRE or hot or full or swap or f == 7) else APPROVED.get(f, "......7.......8.")):
-            if s < cut: B.add("shell", shells(ns(SHELL["D7" if into and s > 11 else H[s // 8]]), .09, v, s + b), C.t(b, s) - .008, 1.15 if hot else 1.)
+            if s < cut: B.add("shell", shells(ns(SHELL["D7" if into and s > 11 else H[s // 8]]), .09, v, s + b), C.t(b, s) - .008, .92 if b >= 16 else 1.)
         for s, v in grid("................" if f == 7 else "..8...7...8...7."):
             if s < cut:
                 for j, x in enumerate(ns(CH["D7" if into and s > 11 else H[s // 8]])): y, o = piano(x, .08, v, s + j, 0., .07); B.add("comp", y, C.t(b, s) + o + .004 * j)
@@ -77,8 +77,8 @@ def play(ver):
             if s < cut: x = L_[(s * 3 // 2 + b) % 4]; B.add("pizz", st(pizz(x, v, s + b).mean(1), (-.6, .6)[s % 2]), C.t(b, s) - .006)
         # ---- bass
         T = BASS_B if hot and f != 7 and not end else BASS_A; tx = T["end"] if end else T[f].replace("{n}", "D2 1. >G1" if nxt0 else "Bb1 1. >C2").replace("{w}", "F#1" if nxt0 else "Bb1"); tx = tx.replace("11 .9 F2 .95", "11 .9 G2 .95").replace("11 .85 F2 1.", "11 .85 G2 1.") if f == 0 and (b in FIRE or hot and b in DROP2) else tx
-        for i, e in enumerate(L(tx)):
-            note("bass", e); B.add("bass", elastic(e["m"], e["d"] * .92, e["to"], None, e["v"], idx=2.1 if not hot else 2.7, tau=.085, floor=.45, sub=1.15), e["t"]); B.add("wood", st(stand(e["m"], e["d"] * .9, e["v"], i + b)), e["t"] - .004, 1.2 if hot else 1.)
+        for i, e in enumerate([e for e in L(tx) if not (into and e["s"] > 11)]):                             # B: the bass leaves the last beat before the drop to the kick and the tune
+            note("bass", e); B.add("bass", elastic(e["m"], e["d"] * .92, e["to"], None, e["v"], idx=2.1 if not hot else 2.7, tau=.085, floor=.45, sub=1.15), e["t"], 1.34 if hot else 1.06 if b >= 16 else 1.); B.add("wood", st(stand(e["m"], e["d"] * .9, e["v"], i + b)), e["t"] - .004, 1.3 if hot else 1.)
             if hot: B.add("donk", donk(e["m"], min(e["d"] * .85, .16), None, None, e["v"], bark=2.6, sub=.3), e["t"])
         # ---- drums: the approved kit, then more of it
         for s in (4, 12):
@@ -104,7 +104,7 @@ def play(ver):
                 if s < cut: B.add("tamb", st(tam(v, s + b), .55), C.t(b, s) - .002)
         if b % 4 == 0 or b == 26: B.add("cym", cym(1., b), C.t(b, 0), 1.15 if b in (16, 24) else 1.)
     # ---- blows the pictures wait for; the beat goes on under them
-    B.add("impact", st(big(1., 0, 0, .8)), C.t(16)); B.add("impact", st(big(1., 0, 0, .8)), C.t(24)); B.add("impact", st(big(1., 1, 0, .6)), C.t(24, 12), .8); B.add("cym", cym(1., 1, 0, .4), C.t(24, 12), .8); B.add("shell", shells(ns(SHELL["Gm"]), .12, 1., 5), C.t(24, 12) - .008, 1.2)
+    B.add("impact", st(big(1., 0, 0, .8)), C.t(16)); B.add("impact", st(big(1., 0, 0, .8)), C.t(24)); B.add("impact", st(big(1., 1, 0, .6)), C.t(24, 12), 1.3); B.add("cym", cym(1., 1, 0, .4), C.t(24, 12), 1.5); B.add("shell", shells(ns(SHELL["Gm"]), .14, 1., 5), C.t(24, 12) - .008, 2.); B.add("horn", brass(ns("G3 D4 Bb4 D5"), .13, .9, 3), C.t(24, 12) - .006, .8); B.add("tom", st(S.drum("tom_l", .97, idx=2, length=.3), 0.), C.t(24, 12), 1.2)
     for b, s, m, v in ((23, 0, 90, 1.), (23, 3, 90, .9), (26, 8, 86, 1.), (26, 10, 90, 1.)): B.add("bell", st(bell(m, v, s), .25 if s % 2 else -.1), C.t(b, s))                # two stones that catch the light: at 45.91 and 46.28, and again at 52.27 and 52.50
     if big_:                                                                                                                                                                             # into the drop: the four notes the whole song begins with, by everybody
         q = line(C, 15, "12 1 D4 .85 | 13 1 F#4 .9 | 14 1 A4 .95 | 15 1 C5 1.")
@@ -114,4 +114,4 @@ def play(ver):
     return B
 
 
-SPEC = {**F.SPEC, "qhorn": dict(l=-17.5, soft=10, hp=200, at=(16, 20), eq=(("peak", 700, .8, -1.5), ("peak", 3000, .8, -2.)), hall=-18, room=-14), "donk": dict(l=-20.5, hp=70, lp=2600, mono=1, at=(16, 20), dip=(.9, .03, .05)), "tamb": dict(l=-33, hp=3500, at=(24, 28), room=-14), "bell": dict(l=-30, hp=800, at=(23, 24), hall=-10)}
+SPEC = {**F.SPEC, "qhorn": dict(l=-16.2, soft=10, hp=200, at=(16, 20), eq=(("peak", 700, .8, -1.5), ("peak", 3000, .8, -2.)), hall=-18, room=-14), "donk": dict(l=-19.0, hp=70, lp=2600, mono=1, at=(16, 20), dip=(.9, .03, .05)), "tamb": dict(l=-33, hp=3500, at=(24, 28), room=-14), "bell": dict(l=-30, hp=800, at=(23, 24), hall=-10)}
