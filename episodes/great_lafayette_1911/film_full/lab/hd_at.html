@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hd_set','hd_set2']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+// hdHandAt with everything it can do: page 0 cover, 1 cover + lift, 2 left-hand turn with rings in the ash
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const g=Math.floor(t),f=t-g;hdBed(x,t,{light:g>=2?'dawn':'cold'});
+if(g===0)hdHandAt(x,t,{still:true,rings:0,light:'cold',soot:1,ash:.8,shadow:1,cover:f});if(g===1)hdHandAt(x,t,{still:true,rings:0,light:'cold',soot:1,ash:.8,shadow:1,cover:.6-f*.4,lift:f});
+if(g===2)hdHandAt(x,t,{still:true,x:620,y:1180,size:760,ang:-2.1,pose:'lie',rings:1,spark:f,light:'dawn',soot:1,ash:1,shadow:1});};
+</script></body></html>

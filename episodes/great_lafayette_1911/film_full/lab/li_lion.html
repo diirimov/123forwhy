@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>window.LAB=1;window.MORE=['th_set','au_set','bu_set','li_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();thInit();liInit();})();
+// t = page*10 + time. page 0: stand, big; 1 walk (two sizes); 2 walk left; 3 head roar
+window.renderFrame=T=>{const ctx=document.getElementById('c').getContext('2d'),i=Math.floor(T/10),t=T%10;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#8a7a86';ctx.fillRect(0,0,W,H);
+ const cam=(s,X,Y,hy)=>({x:X,y:Y,z:900,f:900*s,hy});
+ if(i==0){liLion(ctx,cam(4.6,14,80,560),{x:0,z:0,y:0,pose:liStand(t)},t);liLion(ctx,cam(4.6,14,80,1450),{x:0,z:0,y:0,at:q=>liWalkL(q,{t0:t,x0:0}),face:{}},t);}
+ if(i==1)for(let k=0;k<4;k++){const q=t+k*0.17;ctx.save();ctx.translate(0,0);const at=z=>liWalkL(z,{t0:0,x0:-60});liLion(ctx,cam(3.4,0,60,230+k*470),{x:0,z:0,y:0,at},q);ctx.restore();}
+ if(i==2){const f=[{},{open:0.5},{open:1},{snarl:1,ear:-1}][Math.floor(t)];liLion(ctx,cam(14,96,102,900),{x:0,z:0,y:0,pose:liStand(t),face:f},t);}
+ if(i==3){const yw=[-0.75,-0.35,0,0.4][Math.floor(t)%4]; liHeadFront(ctx,540,760,2.2,{yaw:yw,blink:t>=4?0.6:0,nos:t%1},t,{yawAt:q=>yw});}
+ };
+</script></body></html>

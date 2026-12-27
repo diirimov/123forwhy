@@ -5,6 +5,7 @@ window.renderFrame=t=>{const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x
 const off=(X,Y,fn)=>{x.save();x.translate(X-540,Y);fn();x.restore();};
 if(pg===0){const cam={x:0,y:92,z:400,f:400*10.5,hy:380},ph=[0,.12,.3,.5,.75,.9];['fop','rose'].forEach((w,j)=>ph.forEach((q,i)=>off(210+i*395,j*740,()=>{x.beginPath();x.rect(345,-20,390,755);x.clip();const F={who:w,x:0,y:0,z:0,yaw:[0,.25][j],pose:auSit({hyaw:-.1}),face:{smile:.6,cheek:.5,open:.1}};auApplause(F,q*.3,{T0:0,per:.3,tips:j,gap:j?13:18});auPerson(x,cam,F,t);})));}
 if(pg===1){const cam={x:0,y:92,z:400,f:400*10.5,hy:380};[-.6,-.3,.3,.6].forEach((yw,i)=>[0,.5].forEach((q,j)=>off(300+i*600,j*740,()=>{x.beginPath();x.rect(245,-20,590,755);x.clip();const F={who:i%2?'red':'miss',x:0,y:0,z:0,yaw:yw,pose:auSit({hyaw:-yw*.5}),face:{smile:.6,cheek:.5,open:.1}};auApplause(F,q*.3,{T0:0,per:.3,gap:18,flip:i%2});auPerson(x,cam,F,t);})));}
+if(pg===2||pg===3){const cam={x:0,y:100,z:900,f:900*3.7,hy:760},yw=pg===2?Math.PI-.3:-.5;['blonde','colonel','rose','red','miss','usher'].forEach((w,i)=>off(210+i*395,0,()=>{const S=laStepsOn(0.1,i%2?.27:.36,8,0,0,yw,i%2?95:62,{}),tt=0.75+i*.05,k=laWalk(tt,S,{yaw:yw,st:i%2?.38:.55}),F=auWalker(w,k,{run:i%2,grab:i%3?0:1,t:tt,hem:14});F.x=0;F.z=0;jfFeet(x,cam,auFigK(F));auPerson(x,cam,F,tt);}));}
 if(window.LABX)window.LABX(x,pg,off,t);
 };
 </script></body></html>

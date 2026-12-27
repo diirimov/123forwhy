@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>window.LAB=1;window.MORE=LA_SETS</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of FILM_INITS)if(typeof window[f]==='function'&&f!=='textInit')window[f]();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const cam=[{x:0,y:70,z:640,f:1000,hy:1210},{x:120,y:110,z:470,f:1000,hy:1180},{x:0,y:90,z:260,f:900,hy:1250}][Math.floor(t)];liStage(x,cam,t,{k:1});if(typeof thFront==='function')thFront(x,cam,t,{pit:false,crowd:false});};
+</script></body></html>
