@@ -64,4 +64,7 @@ bdRoom(ctx, cam, t, m, { view: 'win' }); q.shadow(ctx); bdPeople(ctx, cam, t, m,
 ```
 Traps: contact shadows drawn INSIDE bdPeople become lit and get a rim: draw them on ctx before it. A sum of several litLayers costs 100 ms each: put bed and people into one call. The top 60 px of a `door` or `win` picture are ceiling beams: raise the camera's `hy` (lower number) if you do not want them.
 
+## 7. Version 2
+Moods carry `age` (0..1): the painted walls, garlands, table and chair change with it (`bdWallAged`, `BDITEM.table_`, `chair_`, `pile`). New mood `dusk`. `cast` = shadows of the people on the wall (`bdCast`, `o.cast` in bdPeople). `bdRoom` option `sil` = shapes behind the curtain. `bdSmoke`, `bdDoll`, `bdUsed`.
+
 READY

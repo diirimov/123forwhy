@@ -5,13 +5,15 @@ A 60 s vertical, strictly 2D animated film (1080x1920, 60 fps) told by an origin
 | File | What it is |
 |---|---|
 | `GALEN_THE_BLACK_FEVER_FULL_60S.wav` | the whole song, exactly 60.000 s, 48 kHz / 24 bit, 136 BPM, with the opening line |
-| `GALEN_FULL_V1_1080P60.mp4` | **the complete film**, 60.000 s, 3600 frames, source in `film_full/` |
+| `GALEN_FULL_V2_1080P60.mp4` | **the complete film, version 2** (atmosphere and bodies), 60.000 s, 3600 frames, source in `film_full_v2/` |
+| `GALEN_FULL_V1_1080P60.mp4` | version 1, kept as it was, source in `film_full/` |
 | `GALEN_OPENING_PREVIEW_15S_1080P60.mp4` | the first 15.000 s of the film (900 frames); a plain excerpt, the film goes on after the last frame |
-| `BRIEF_MUSIC.md`, `BRIEF_OPENING.md`, `BRIEF_FULL.md` | the briefs, word for word |
+| `BRIEF_MUSIC.md`, `BRIEF_OPENING.md`, `BRIEF_FULL.md`, `BRIEF_V2.md` | the briefs, word for word |
 | `music/previews/` | the three 20 s previews; V2 THE BLACK FEVER was chosen |
 | `music/full/` | the whole song: version without narrator, beat map, source |
 | `film/` | the approved 15 s preview, untouched |
 | `film_full/` | the complete film: shot table `FILM_PLAN_FULL.md`, the bedroom set `BEDROOM.md`, rules `PAINTERS_FULL.md` |
+| `film_full_v2/` | version 2: what changed and why, shot by shot, in `FILM_PLAN_V2.md`; rules for movement in `PAINTERS_V2.md`; `tools/limbs.js` measures the bodies |
 
 ## The song, bar by bar (136 BPM, one bar 1.765 s; the drop is bar 0)
 | Time | Bars | What happens |
@@ -47,6 +49,25 @@ Rebuild: `cd music/full/source && python3 render_full.py` (samples come from `mu
 | 14.56 | 33 | hand to the forehead, sweat; he goes on sinking after the cut | |
 
 15.000 s is beat 34, the last frame before a new bar: the film and the song simply go on.
+
+## Version 2 against version 1
+| Time | Version 2 |
+|---|---|
+| 0.00 | hands lie on the cheek pieces of the helmet, natural shoulders, blotched skin, the shade of the brim; confusion, pain, terror one after the other |
+| 4.41 | one low sun, long shadows, haze, first thin smoke; steps with weight; people who begin to be afraid |
+| 15.00 | the collapse built on forces: grip, trembling, palm, knee, forearm, the things fall under gravity, the legs go, the father catches him |
+| 17.65 | one hand holds the blanket, pushes it down, drags it up; breath and shivering |
+| 19.41 | the father carries his upper body, the sister holds the basin and looks away, the mother gives him to drink |
+| 22.94 | he sees his arm, looks away, looks again; hesitates before he pulls the shirt aside; looks at his sleeping mother |
+| 27.35 | one lesion from flush to crust; blood, fluid and white cells move in the cut; the bronze mirror obeys the man before it |
+| 32.65 | one breath moves everything from the lips to the diaphragm; the windpipe opens and we go in |
+| 37.06 | sunset; four different coughs; the father holds, the mother brings a cloth; eyes; an asymmetric group |
+| 42.35 | the lamp trembles in every draught, smoke, Galen's eyes work |
+| 46.76 | before dawn; fingers, eyes, the clay woman; he sits up over elbow and hand, the feet take weight, he rises over his feet and stays bent |
+| 52.06 | evening in the empty street, the market of the beginning from the same place, deserted; mourners by one lamp |
+
+The clay woman with the half painted mantle runs through the film: he paints her (13 s), she falls (16 s), stands beside his bed (from 19 s), is the first thing he sees (49 s).
+Bodies, measured with `node tools/limbs.js T0 T1`: version 1 asked an arm to reach 1.34 of its length and let an elbow jump 37 cm in one frame in the collapse; version 2 stays at 1.00 or less.
 
 ## The complete film
 | Time | Picture | Text |
