@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=['kp_cast','kp_knight','kp_people']</script><script src="_lab.js"></script><script>
+window.ready=(async()=>{initPost();})();
+const L3={punch:.5,mul:'#4a4864',warm:[[230,760,1000,'#ffd6a0',.9],[900,420,700,'#a9bcf4',.5],[540,1500,700,'#ffb872',.42]],rims:[[6,3,'#ffc27a',.6,2.2],[-6,3,'#9fb8ff',.6,2.2]]};
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1920,[[0,'#232848'],[1,'#120c18']]);x.fillRect(0,0,1080,1920);const n=Math.floor(t),Lt={x:-.6,sh:1.25,refl:'candles',glint:'#ffcf90'};_litN=0;
+const H=(c,X,Y,s,e,o={})=>{c.save();c.translate(X,Y);c.scale(s,s);ks(c);const E=Object.assign({},KPE,e);helmet(c,gzCam(E),t,STEEL.knight,Object.assign({lx:-.6,warm:.4,plume:['#2a0610','#6a1428','#b04050'],inside:x=>helmEyes(x,E,Lt,t,1)},o));c.restore();};
+if(n===0)H(x,540,1000,2.3,{yaw:-.14,lookX:-.4,browIn:.4,browPinch:.4,wet:.6});
+if(n===1)kpLit(x,c=>H(c,540,1000,2.3,{yaw:-.14,lookX:-.4,browIn:.5,browPinch:.5,wet:.7,red:.5}),L3);
+if(n===3)kpLit(x,c=>{c.save();c.translate(540,960);c.scale(1.9,1.9);ks(c);[0,.35,.7,1].forEach((q,i)=>{const X=-150+300*(i%2),Y=-280+520*Math.floor(i/2);c.save();c.translate(X,Y);c.scale(.62,.62);ks(c);sword(c,0,-152,STEEL.knight,t);gauntlet(c,-46,54,.92,1,.06,STEEL.knight,q,{cuff:.4});gauntlet(c,46,-32,.92,-1,.06,STEEL.knight,q,{cuff:.14});c.restore();});c.restore();},L3);
+if(n===2)kpLit(x,c=>{H(c,280,500,.8,{yaw:-.3});H(c,800,500,.8,{yaw:.3});c.save();c.translate(540,1150);c.scale(.62,.62);ks(c);knightFull(c,t,{br:.5,grip:(t-n)*2,plume:['#2a0610','#6a1428','#b04050'],e:{yaw:-.12,lookX:-.4,browIn:.4}});c.restore();},L3);
+};
+</script></body></html>
