@@ -1,0 +1,3 @@
+__pycache__/
+# every bus as FLAC, about 140 MB: python3 source/render.py --stems writes them again, identical
+stems/
