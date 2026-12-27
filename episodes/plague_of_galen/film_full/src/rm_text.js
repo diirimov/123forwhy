@@ -25,7 +25,7 @@ cap(15.75, 19.26, ['THE FEVER', 'GREW WORSE'], ['FEVER'], { hlCol: KC_R, size: 8
 cap(19.56, 22.80, ['VOMITING', 'AND DIARRHEA'], ['VOMITING', 'DIARRHEA'], { hlCol: KC_R, size: 88 });
 cap(23.02, 24.14, ['DAY 9'], ['DAY', '9'], { hlCol: KC_G, size: 132 });
 cap(24.40, 27.22, ['THE RASH', 'COVERED HIS BODY'], ['RASH'], { hlCol: KC_R, size: 84 });
-cap(27.92, 32.50, ['THE LESIONS', 'TURNED BLACK'], ['BLACK'], { hlCol: KC_R, size: 88 });
+cap(27.92, 32.38, ['THE LESIONS', 'TURNED BLACK'], ['BLACK'], { hlCol: KC_R, size: 88 });
 cap(33.00, 36.92, ['SORES COULD FORM', 'IN THE AIRWAYS'], ['SORES', 'AIRWAYS'], { hlCol: KC_R, size: 82 });
 cap(37.14, 38.70, ['DAY 10'], ['DAY', '10'], { hlCol: KC_G, size: 132 });
 cap(39.78, 42.22, ['HE COUGHED UP', 'A SCAB'], ['SCAB'], { hlCol: KC_R, size: 88 });

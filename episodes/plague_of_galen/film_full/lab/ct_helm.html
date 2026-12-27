@@ -1,5 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['rm_text']</script><script src="lab/_page.js"></script><script>
-function H0(ctx,id,x,y,u,yaw,pitch,rot,t,sw){const P=JF[id],C=gzCam(Object.assign({},GZE0,{yaw,pitch})),e=Object.assign({},GZE0,{helmT:[0,-31,0],sway:[sw,0],lod:0.8});ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(u,u);ctx.translate(0,60);rmHelm(ctx,P,C,e,0.5,t,'back');rmHelm(ctx,P,C,e,0.5,t,'front');ctx.restore();}
-window.renderFrame=t=>{const c=document.getElementById('c').getContext('2d');c.fillStyle='#8a7484';c.fillRect(0,0,W,H);let i=0;for(const [id,yw,pt] of [['mar',0,0],['mar',0.4,0.1],['mar',-0.5,-0.2],['cen',0.3,0],['leA',-0.3,0.2],['leB',0.6,0],['sig',0.2,-0.1],['leF',-0.65,0.1],['leC',0.1,0.3]]){H0(c,id,190+350*(i%3),320+560*Math.floor(i/3),0.8,yw,pt,0,t,40);i++;}
- const st=t;};
-window.ready=(async()=>{await rmFonts();initPost();vapInit();matInit();})();</script></body></html>

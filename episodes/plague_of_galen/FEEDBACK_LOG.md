@@ -26,3 +26,9 @@
 - A swinging arm changes place with the chest in one frame unless `arms[i].behind` is set in the pose.
 - Canvas `blur()` is counted in screen pixels, not in the scaled drawing: in an extreme close-up a soft red spot becomes a hard polygon. Use a radial gradient.
 - `scripts.js` loads only the sets of the stretch that is rendered: a shot that borrows helpers from another scene needs that scene's time range widened, or single pieces crash.
+
+## 2026-12-27, phase 3: opening approved, music "fully approved", the complete film ordered
+> OPENING PREVIEW APPROVED. MUSIC V2 FULLY APPROVED. Proceed directly to the complete 60-second animation. Do not create another preview.
+- Brief: `BRIEF_FULL.md` (word for word). Criticism of the opening: lesions "resemble circular stickers", "unnaturally thin neck after helmet removal", helmet removal must be physically convincing, more distressed face, title 10 % smaller, "avoid identical synchronized character clones" in the army. The market was approved as it is.
+- Their worry again: "NO QUALITY DROP AFTER THE OPENING".
+- "DEMONIC FACES" was named again as a reference; it is on no branch of this repository.

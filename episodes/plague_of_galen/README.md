@@ -5,11 +5,13 @@ A 60 s vertical, strictly 2D animated film (1080x1920, 60 fps) told by an origin
 | File | What it is |
 |---|---|
 | `GALEN_THE_BLACK_FEVER_FULL_60S.wav` | the whole song, exactly 60.000 s, 48 kHz / 24 bit, 136 BPM, with the opening line |
+| `GALEN_FULL_V1_1080P60.mp4` | **the complete film**, 60.000 s, 3600 frames, source in `film_full/` |
 | `GALEN_OPENING_PREVIEW_15S_1080P60.mp4` | the first 15.000 s of the film (900 frames); a plain excerpt, the film goes on after the last frame |
-| `BRIEF_MUSIC.md`, `BRIEF_OPENING.md` | the two briefs, word for word |
+| `BRIEF_MUSIC.md`, `BRIEF_OPENING.md`, `BRIEF_FULL.md` | the briefs, word for word |
 | `music/previews/` | the three 20 s previews; V2 THE BLACK FEVER was chosen |
 | `music/full/` | the whole song: version without narrator, beat map, source |
-| `film/` | the animation: `film.html`, `src/`, `tools/`, plan in `FILM_PLAN.md` |
+| `film/` | the approved 15 s preview, untouched |
+| `film_full/` | the complete film: shot table `FILM_PLAN_FULL.md`, the bedroom set `BEDROOM.md`, rules `PAINTERS_FULL.md` |
 
 ## The song, bar by bar (136 BPM, one bar 1.765 s; the drop is bar 0)
 | Time | Bars | What happens |
@@ -46,13 +48,18 @@ Rebuild: `cd music/full/source && python3 render_full.py` (samples come from `mu
 
 15.000 s is beat 34, the last frame before a new bar: the film and the song simply go on.
 
-## Build
+## The complete film
+All shots with times, beats and captions: `film_full/FILM_PLAN_FULL.md`. Every cut lies on a beat of the song.
 ```bash
-cd film && export NODE_PATH=$(npm root -g)
-node tools/look.js film.html sheet.jpg "0.5,4.6,9.2" 480 3                 # stills on one sheet; film.html#7,10 loads only that stretch
-bash tools/render_segments.sh film.html 900 /tmp/render 15                  # 4 workers, 60 frames a piece; "3 4" as a fifth argument renders only those pieces again
-bash tools/deliver.sh /tmp/render && python3 tools/check_delivery.py && python3 tools/qc_film.py ../GALEN_OPENING_PREVIEW_15S_1080P60.mp4
+cd film_full && export NODE_PATH=$(npm root -g)
+node tools/look.js "film.html#20,24" sheet.jpg "20.5,21.4,22.3" 480 3       # stills on one sheet; #from,to loads only that stretch
+bash tools/pieces.sh /tmp/P "0 1 2" 2                                       # renders whole seconds 0, 1, 2 with 2 workers
+bash tools/list.sh /tmp/P > /tmp/P/list.txt && bash tools/deliver.sh /tmp/P/list.txt && python3 tools/check_delivery.py
 ```
+The preview is built the same way from `film/` (`tools/render_segments.sh`, `tools/deliver.sh`).
 
 ## History notes
-The Antonine Plague (named after the family of the emperors Marcus Aurelius and Lucius Verus; "Plague of Galen" after the physician who described it) came to Rome in 166 with the army that returned from the Parthian war. Galen wrote of fever, cough, inflamed throat and a dark, dry rash over the whole body. Most historians think of smallpox; this is not proven. Marcus the soldier and Lucius the painter are invented. The faces show the rash as a drawing, not as a medical picture.
+The Antonine Plague (named after the family of the emperors Marcus Aurelius and Lucius Verus; "Plague of Galen" after the physician who described it) came to Rome in 166 with the army that returned from the Parthian war. Galen wrote of fever, cough, inflamed throat and a dark, dry rash over the whole body. Most historians think of smallpox; this is not proven. The young man of the film follows a patient whom Galen describes: a rash on the ninth day, on the tenth a cough with which he brought up a scab (Galen concluded an ulcer in the windpipe), on the twelfth he could get out of bed. That is one person's course, not everybody's. His name (Lucius), his trade, his family and Marcus the soldier are invented. The faces show the rash as a drawing, not as a medical picture.
+
+The Greek on Galen's papyrus uses only words of the time for what he describes (plague, fever, thirst, vomiting, ninth day, black rash, ulcer in the windpipe, cough, scab, he got up); it is not a quotation.
+Sources for the anatomy: BodyParts3D 4.0, (c) The Database Center for Life Science, licensed CC BY 4.0 (outlines of the section through head, throat and chest; `film_full/tools/anatomy`). This credit line belongs into the video description.
