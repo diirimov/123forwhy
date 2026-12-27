@@ -49,6 +49,21 @@ Rebuild: `cd music/full/source && python3 render_full.py` (samples come from `mu
 15.000 s is beat 34, the last frame before a new bar: the film and the song simply go on.
 
 ## The complete film
+| Time | Picture | Text |
+|---|---|---|
+| 0.00 | the hook, the title, the army and the market: see the table above; new disease that grows out of the skin, helmet taken off with both hands, an army of individuals | as above |
+| 13.23 | Lucius the painter: headache, the hand over his eyes, he sweeps the table empty, falls into his mother's arms | INTENSE FEVER, THE FEVER GREW WORSE |
+| 17.65 | night, from above: he burns and throws the blanket off, he freezes and claws it back | |
+| 19.41 | cramps on the edge of the bed, the face over the basin, emptied and limp | VOMITING AND DIARRHEA |
+| 22.94 | morning: light falls through the shutters on the rash, hand, chest, face | DAY 9, THE RASH COVERED HIS BODY |
+| 27.35 | the skin in close-up: red swellings dry and turn black; a cut through the skin; the bronze mirror; his fingers on the crusts | THE LESIONS TURNED BLACK |
+| 32.65 | he coughs, skin turns to glass; one breath down to the lungs; the sore in the windpipe, its crust tears loose | SORES COULD FORM IN THE AIRWAYS |
+| 37.06 | the fit of coughing, the cloth, what lies in it, the family | DAY 10, HE COUGHED UP A SCAB |
+| 42.35 | Galen with his lamp, at the mouth, at the pulse, at the papyrus | THE PHYSICIAN GALEN RECORDED HIS SYMPTOMS |
+| 46.76 | the watch before dawn; the fingers move; the eyes open; he stands, held by father and brother | DAY 12, HE COULD GET OUT OF BED |
+| 52.06 | the empty street, the empty market, helmets and torches at dusk, a family in mourning | COUNTLESS OTHERS DIED |
+| 56.03 | the last word on the papyrus; the marble bust of a legionary gets the disease, cracks, and is the living face of frame one | WAS IT SMALLPOX?, WE STILL DON'T KNOW FOR SURE. |
+
 All shots with times, beats and captions: `film_full/FILM_PLAN_FULL.md`. Every cut lies on a beat of the song.
 ```bash
 cd film_full && export NODE_PATH=$(npm root -g)
