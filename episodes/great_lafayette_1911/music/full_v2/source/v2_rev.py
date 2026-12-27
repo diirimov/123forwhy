@@ -32,18 +32,24 @@ BASS_B = {0: "2 .9 G1 1. | 3 .85 G2 1. | 6 .9 G1 .95 | 7 .85 G2 .9 | 10 .9 D2 1.
           2: "2 .9 D2 1. | 3 .85 A2 1. | 6 .9 D2 .95 | 7 .85 A2 .9 | 10 .9 C2 1. | 11 .85 A1 1. | 14 .9 F#1 1. | 15 .85 A1 .95", 3: "2 .9 G1 1. | 3 .85 G2 1. | 6 .9 Bb1 .95 | 7 .85 G2 .9 | 10 .9 D2 1. | 11 .85 G2 1. | 14 .9 D2 1. | 15 .85 {w} .95",
           4: "2 .9 C2 1. | 3 .85 G2 1. | 6 .9 C2 .95 | 7 .85 G2 .9 | 10 .9 G1 1. | 11 .85 Eb2 1. | 14 .9 C2 1. | 15 .85 B1 .95", 5: "2 .9 Bb1 1. | 3 .85 Bb2 1. | 6 .9 Bb1 .95 | 7 .85 Bb2 .9 | 10 .9 D2 1. | 11 .85 G1 1. | 14 .9 D2 1. | 15 .85 D2 .95",
           6: "2 .9 Eb2 1. | 3 .85 Bb2 1. | 6 .9 Eb2 .95 | 7 .85 Bb2 .9 | 10 .9 Bb1 1. | 11 .85 Db2 1. | 14 .9 Eb2 1. | 15 .85 C#2 .95", 7: A.BASS[7], "end": BASS_A["end"]}
+BASS_C = {0: "2 .9 G1 1. | 3 1.6 G2 .9 | 5 .9 G1 .85 | 6 1.7 D2 1. | 9 .8 D2 .85 | 10 .9 E2 .95 | 11 1.6 F2 1. | 13 .9 D2 .9 | 14 1.8 E2 1. >Eb2", 1: "2 .9 Eb2 1. | 3 1.6 Bb2 .9 | 5 .9 Eb2 .85 | 6 1.7 Bb1 1. | 9 .8 Bb1 .85 | 10 .9 Bb1 .95 | 11 1.6 Db2 1. | 13 .9 Bb1 .9 | 14 1.8 Eb2 1. >D2",
+          2: "2 .9 D2 1. | 3 1.6 A2 .9 | 5 .9 D2 .85 | 6 1.7 A1 1. | 9 .8 A1 .85 | 10 .9 C2 .95 | 11 1.6 D2 1. | 13 .9 A1 .9 | 14 1.8 F#1 1. >G1", 3: "2 .9 G1 1. | 3 1.6 G2 .9 | 5 .9 G1 .85 | 6 1.7 Bb1 1. | 9 .8 Bb1 .85 | 10 .9 C2 .95 | 11 1.6 D2 1. | 13 .9 G2 .9 | 14 1.8 D2 1. >G1",
+          **{k: BASS_B[k] for k in (4, 5, 6, 7, "end")}}                                                      # the same drive between the kicks, but a line one can hum: it climbs into the third beat
 STAB = {0: "..........789...", 1: "..........789...", 2: "..........78.78.", 3: ".......8...8....", 4: "..7...8..8..8.7.", 5: "..7...8..8..8.7.", 6: "..7...8..8..8.7.", 7: "8..8..8...8..8.."}
 
 APPROVED = {2: "......7...8...8.", 3: "..8...7.......8."}
 
 
 EV = dict(piano={}, horns={}, bass={})
+OPT = dict(sing=1, bass="accent", low="growl", hands=0, flip=1, toms=0)                              # what version B is made of (try.py compares other choices)
+
+BASE = None
 
 
 def play(ver):
-    F.BARS, F.KICKS = 12, KICKS; B = F.play(); F.BARS = 31; big_ = ver == "b"; FORM = FORM_B if big_ else globals()["FORM"]                            # the approved bars, all the kicks, the booms at bars 16 and 24
+    F.BARS, F.KICKS = 12, KICKS; B = BASE() if BASE else F.play(); F.BARS = 31; big_ = ver == "b"; FORM = FORM_B if big_ else globals()["FORM"]                            # the approved bars, all the kicks, the booms at bars 16 and 24
     for b in range(12, BARS):
-        flip = big_ and b in (20, 21, 22); f = FORM[b]; H = F.HARM[f].split(); note = lambda k, e: EV[k].setdefault(str(b), []).append([e["s"], e["m"], round(e["t"], 4), round(e["d"], 3), e["v"]]); end = b == 30; into = big_ and b == 15;  cut = 12 if end else 16; swap = f in (4, 5, 6); full = b in PAY or b in TAG; hot = big_ and b >= 16; nxt0 = FORM.get(b + 1, 0) == 0
+        flip = big_ and OPT["flip"] and b in (20, 21, 22); f = FORM[b]; H = F.HARM[f].split(); note = lambda k, e: EV[k].setdefault(str(b), []).append([e["s"], e["m"], round(e["t"], 4), round(e["d"], 3), e["v"]]); end = b == 30; into = big_ and b == 15;  cut = 12 if end else 16; swap = f in (4, 5, 6); full = b in PAY or b in TAG; hot = big_ and b >= 16; nxt0 = FORM.get(b + 1, 0) == 0
         L = lambda tx: [e for e in line(C, b, tx) if e["s"] < cut]
         # ---- the question
         q = [e for e in L(Q[f]) if not (into and e["s"] > 11)]
@@ -61,8 +67,8 @@ def play(ver):
                 for w, p in (("tpt", -.28), ("sax", .28)): B.add("qhorn", st(horn([dict(e, d=e["d"] * .85, fl="") for e in ask_], w, b + 3), p), ask_[0]["t"] - .006, (.7 if b < 16 else 1.) * (1. if w == "sax" else .9))
         # ---- the answer
         if flip: parts = []
-        elif f in (0, 1): parts = [("tpt", SHORT[f]), ("sax", SHORT[f])] if b in FIRE or b == 24 else [("tpt", LONG[f]), ("sax", LOW6[f])] if not (hot and b in DROP2) else [("tpt", SHORT[f]), ("sax", SHORT[f])]
-        elif f == 3: parts = [("tpt", (TWIN_END if end else TWIN)[0]), ("sax", (TWIN_END if end else TWIN)[1])] if full else [("tpt", SHORT[3]), ("sax", SHORT[3])] if b in FIRE or hot else [("tpt", LONG[3]), ("sax", LONG[3])]
+        elif f in (0, 1): parts = [("tpt", SHORT[f]), ("sax", SHORT[f])] if b in FIRE or b == 24 else [("tpt", LONG[f]), ("sax", LOW6[f])] if OPT["sing"] or not (hot and b in DROP2) else [("tpt", SHORT[f]), ("sax", SHORT[f])]
+        elif f == 3: parts = [("tpt", (TWIN_END if end else TWIN)[0]), ("sax", (TWIN_END if end else TWIN)[1])] if full else [("tpt", SHORT[3]), ("sax", SHORT[3])] if b in FIRE or hot and not OPT["sing"] else [("tpt", LONG[3]), ("sax", LONG[3])]
         else: parts = [("tpt", A.REPLY[f]), ("sax", A.REPLY[f])]
         for w, tx in parts: z = L(tx); B.add("horn", st(horn(z, w, b), -.28 if w == "tpt" else .28), z[0]["t"] - .008, 1. if w == "tpt" else .95); [note("horns", e) for e in z]
         if swap: [B.add("saw", saws(e["m"], e["d"] * .8, e["v"], e["frm"], 480, 2600, .10, .25), e["t"], 1.15) for e in L(A.REPLY[f])]
@@ -76,14 +82,15 @@ def play(ver):
         for s, v in grid("7..5.56...5.7.5." if not (swap or full) else "7.57.57.7.57.576"):
             if s < cut: x = L_[(s * 3 // 2 + b) % 4]; B.add("pizz", st(pizz(x, v, s + b).mean(1), (-.6, .6)[s % 2]), C.t(b, s) - .006)
         # ---- bass
-        T = BASS_B if hot and f != 7 and not end else BASS_A; tx = T["end"] if end else T[f].replace("{n}", "D2 1. >G1" if nxt0 else "Bb1 1. >C2").replace("{w}", "F#1" if nxt0 else "Bb1"); tx = tx.replace("11 .9 F2 .95", "11 .9 G2 .95").replace("11 .85 F2 1.", "11 .85 G2 1.") if f == 0 and (b in FIRE or hot and b in DROP2) else tx
+        T = dict(octave=BASS_B, accent=BASS_C, plain=BASS_A)[OPT["bass"]] if hot and f != 7 and not end else BASS_A; tx = T["end"] if end else T[f].replace("{n}", "D2 1. >G1" if nxt0 else "Bb1 1. >C2").replace("{w}", "F#1" if nxt0 else "Bb1"); tx = tx.replace("11 .9 F2 .95", "11 .9 G2 .95").replace("11 .85 F2 1.", "11 .85 G2 1.") if f == 0 and (b in FIRE or hot and b in DROP2) else tx
         for i, e in enumerate([e for e in L(tx) if not (into and e["s"] > 11)]):                             # B: the bass leaves the last beat before the drop to the kick and the tune
             note("bass", e); B.add("bass", elastic(e["m"], e["d"] * .92, e["to"], None, e["v"], idx=2.1 if not hot else 2.7, tau=.085, floor=.45, sub=1.15), e["t"], 1.15 if hot else 1.06 if b >= 16 else 1.); B.add("wood", st(stand(e["m"], e["d"] * .9, e["v"], i + b)), e["t"] - .004, 1.3 if hot else 1.)
-            if hot: B.add("donk", donk(e["m"], min(e["d"] * .85, .16), None, None, e["v"], bark=2.6, sub=.3), e["t"])
+            if hot and OPT["low"] == "donk": B.add("donk", donk(e["m"], min(e["d"] * .85, .16), None, None, e["v"], bark=2.6, sub=.3), e["t"])
+            if hot and OPT["low"] == "growl": B.add("donk", st(growl(e["m"], min(e["d"] * .9, .30), e["v"], i + b)), e["t"] - .004)
         # ---- drums: the approved kit, then more of it
         for s in (4, 12):
             if s < cut: B.add("clap", clap(b * 2 + s // 12, .95, .9, .6, .5, .9), C.t(b, s), 1.1 if hot else 1.)
-        if hot or full:
+        if full and not big_ or hot and OPT["hands"]:
             for s, v in grid(".......4......35" if big_ else ".......3.......4"):
                 if s < cut: B.add("clap", clap(b * 3 + s, 1., 1., .15, 0., .6), C.t(b, s), v)
         if f == 3 and not end: B.add("snap", clap(9, 1., .0, .0, 0., 1.), C.t(b, 14), .8)
@@ -97,7 +104,7 @@ def play(ver):
         fill = {15: "..3..4.3.4.5678" + "9" if big_ else "..3..4.3..3.5678", 19: "..3..4.3..3.5678", 23: "3..5..3..5..6789", 27: "..3..4.3..3.5678", 30: "..3..4.5.56....."}
         for s, v in grid(fill.get(b, "..3..4.5..3..4.6")):
             if s < cut: B.add("ghost", st(hp(S.drum("sn_g" if v < .62 else "sn", v, idx=s + b), 180) * v, (-.2, .2)[s % 2]), C.t(b, s))
-        for s, v in grid("7..5..7.7..5..79" if not hot else "8..6.68.8..6.68."):
+        for s, v in grid("7..5..7.7..5..79" if not hot or not OPT["toms"] else "8..6.68.8..6.68."):
             if s < cut: B.add("tom", st(S.drum("tom_l" if s % 8 == 0 else "tom_h", .9, pitch=(0, 2, -1)[s % 3], idx=s, length=.24) * v, (-.3, .3)[s % 2]), C.t(b, s), .8 if b in FIRE else 1.)
         if b >= 16:
             for s, v in grid("5.7.8.7.5.7.8.76" if hot or full else "..7...7...7...7."):
