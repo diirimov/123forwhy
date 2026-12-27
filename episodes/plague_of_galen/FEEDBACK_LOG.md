@@ -23,3 +23,6 @@
 - Sleeves: ink must not run across the shoulder end, or the sleeve looks like a cushion; the shade on the arm belongs under the sleeve.
 - A tiled road needs smaller copies of its picture for the distance, or it flickers there.
 - Shoulder plates of the lorica curl into claws when the arm goes up: limit how far they wrap with the height of the arm.
+- A swinging arm changes place with the chest in one frame unless `arms[i].behind` is set in the pose.
+- Canvas `blur()` is counted in screen pixels, not in the scaled drawing: in an extreme close-up a soft red spot becomes a hard polygon. Use a radial gradient.
+- `scripts.js` loads only the sets of the stretch that is rendered: a shot that borrows helpers from another scene needs that scene's time range widened, or single pieces crash.
