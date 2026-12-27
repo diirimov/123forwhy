@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hd_set']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#6a4a3c';x.fillRect(0,0,1080,1920);const pg=Math.floor(t);
+const N=['ready','press','snap','fan','hang'];
+if(pg<5){let i=0;for(let r=0;r<4;r++)for(let c=0;c<3;c++){const roll=[0.3,0.65,1.0][c],pitch=[0.0,0.25,0.5,0.75][r],h={x:200+c*340,y:430+r*460,size:380,ang:-Math.PI/2,roll,pitch,side:1,pose:N[pg]};hdBig(x,h,{rings:1,press:pg==1?1:0,key:'hh'});x.fillStyle='#fff';x.font='26px sans-serif';x.fillText('r'+roll.toFixed(2)+' p'+pitch,h.x-60,h.y+40);i++;}}
+else {const h={x:600,y:1230,size:950,ang:-Math.PI/2-0.2,roll:+(window.RO??0.7),pitch:+(window.PI_??0.4),side:1,pose:N[pg-5]};const S=hdBig(x,h,{rings:1,big:1.04,thumbTop:1,split:1,press:pg==6?1:0});hdSleeve(x,h.x,h.y,h.ang+0.05,h.size,{lx:-0.5});}
+};
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2400" height="1500"></canvas><script>window.LAB=1;window.MORE=['au_set']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+const MEN=['colonel','lord','fop','banker','red','clerk','boy'],WOM=['dow','miss','blonde','raven','matron','rose','diva','old'];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1500,[[0,'#3a1a24'],[1,'#7a4a34']]);x.fillRect(0,0,2400,1500);const pg=Math.floor(t+1e-6);
+const cam={x:0,y:118,z:400,f:400*6,hy:330},off=(X,Y,fn)=>{x.save();x.translate(X-540,Y);fn();x.restore();},ys=[.3,-.35,0,.5,-.6,.15,-.2,.3];
+const P=i=>auSit({R:{h:[-17,62,25],el:[-.7,-.5,-.5],pose:'relax'},L:{h:[17,62,25],el:[.7,-.5,-.5],pose:'relax'}});
+if(pg===0){MEN.forEach((k,i)=>off(170+i*340,0,()=>auPerson(x,cam,{who:k,x:0,y:k==='boy'?12:0,z:0,yaw:ys[i],pose:P(i),face:{smile:.2}},t)));WOM.forEach((k,i)=>off(150+i*300,750,()=>auPerson(x,cam,{who:k,x:0,y:0,z:0,yaw:ys[i],pose:P(i),face:{smile:.2}},t)));}
+if(pg===1){WOM.forEach((k,i)=>off(150+i*300,0,()=>auPerson(x,cam,{who:k,x:0,y:0,z:0,yaw:1.4*(i%2?1:-1),pose:P(i),face:{smile:.2}},t)));WOM.forEach((k,i)=>off(150+i*300,750,()=>auPerson(x,cam,{who:k,x:0,y:0,z:0,yaw:2.5*(i%2?1:-1),pose:P(i),face:{smile:.2}},t)));}
+if(pg===2){const c2={x:0,y:112,z:400,f:400*13,hy:520};['miss','raven','matron'].forEach((k,i)=>off(420+i*780,0,()=>auPerson(x,c2,{who:k,x:0,y:0,z:0,yaw:ys[i],pose:P(i),face:{smile:.3,cheek:.2}},t)));}
+if(pg===3){const c2={x:0,y:112,z:400,f:400*13,hy:520};['boy','old','dow'].forEach((k,i)=>off(420+i*780,0,()=>auPerson(x,c2,{who:k,x:0,y:k==='boy'?12:0,z:0,yaw:ys[i],pose:P(i),face:{smile:.1,open:.2,lidU:1.2}},t)));}
+if(pg===4){const c2={x:0,y:112,z:400,f:400*13,hy:520};['dow','old','blonde'].forEach((k,i)=>off(420+i*780,0,()=>auPerson(x,c2,{who:k,x:0,y:0,z:0,yaw:ys[i],pose:P(i),face:{smile:.1}},t)));}
+if(pg===5||pg===6){const c2={x:0,y:125,z:400,f:400*9,hy:380};const G=[[1,1,1],[1.35,1,1],[1.6,.9,1],[1.9,1,1],[1.35,.6,.6],[1.35,1.2,.6]];G.forEach((g,i)=>off(240+(i%6)*390,0,()=>{const gap=pg===5?1.0:9;auPerson(x,c2,{who:i%2?'rose':'red',x:0,y:0,z:0,yaw:i<4?0:.6,pose:auSit({R:{h:[-gap-1.5,84,27],el:[-.6,-.8,-.05],pose:'flat',ang:-Math.PI/2+.30*g[1],roll:g[0],pitch:.2},L:{h:[gap+1.5,83,28],el:[.6,-.8,-.05],pose:'flat',ang:-Math.PI/2-.36*g[1],roll:-g[0],pitch:.2}}),face:{smile:.8,open:.2,cheek:.6}},t)}));}
+if(pg===9){const c2={x:0,y:125,z:400,f:400*13,hy:520};[0,1,2].forEach(i=>off(420+i*780,0,()=>{const q=P(0);if(i===1){q.arms[0].off=1}if(i===2){q.arms[1].off=1}auPerson(x,c2,{who:'raven',x:0,y:0,z:0,yaw:-.35,pose:q,face:{smile:.3}},t)}));}
+};
+</script></body></html>
