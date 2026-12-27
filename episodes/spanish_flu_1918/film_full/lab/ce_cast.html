@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['ce_set','ce_shots']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of ['vapInit','ceInit'])if(typeof window[f]==='function')window[f]();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.fillStyle='#aab4b8';x.fillRect(0,0,W,H);_litN=0;const n=Math.floor(t/100),T=52.06+(t%100),u=t%100,cam={x:0,y:100,z:300,f:1500,hy:1000};
+if(n===0){const m=CEWHO.mother(T,u,38,0),g=CEWHO.girl(T,u,-30,8),P=[-8,64,12];for(const [F,i] of [[m,0],[g,1]]){const D=DSK[F.id],G=Object.assign({k:D.k},F);reachTo(G,F.pose,i,[P[0]+(i?-7:7),P[1]+8,P[2]]);Object.assign(F.pose.arms[i],{el:[i?.6:-.6,-.6,-.3],pose:'cup',ang:null,roll:i?-1.2:1.2});}cePerson(x,cam,m,T);cePerson(x,cam,g,T);}
+if(n===1){cePerson(x,cam,CEWHO.father(T,u,-55,0),T);cePerson(x,cam,CEWHO.soldier(T,u,48,0),T);}
+if(n===2){cePerson(x,cam,CEWHO.sisB(T,u,-14,-14),T);cePerson(x,cam,CEWHO.sisA(T,u,-50,0),T);cePerson(x,cam,CEWHO.priest(T,u,60,0),T);}
+if(n===3){cePerson(x,cam,CEWHO.widow(T,u,0,0),T);}
+};
+</script></body></html>
