@@ -16,3 +16,10 @@
 
 - LOCKED: `music/approved/LAFAYETTE_V2_MAGICIANS_DANCE.wav` (md5 e6b12e880cf4d92a369519aeb9530f87) and its instrumental. V1 and V3 were not chosen.
 - Ordered: the complete 60 s song (opening exactly preserved) and a 15 s animated opening, then stop for approval. Brief: `BRIEF_OPENING.md`. Plan: `film/FILM_PLAN.md`.
+
+### Opening preview 0-15 s (built 2026-12-27, waiting for the user's approval)
+- Delivered: `LAFAYETTE_OPENING_PREVIEW_15S_1080P60.mp4` (picture and sound notes in `film/README.md`) and the full song.
+- Decisions of our own the user may want to change: the spoken line has its subtitle between the ordered captions ("a magician died in a theater fire." / "They found his body"), for people who watch without sound; the first body has no rings, the second has two (as in the history: the first was the double).
+- The channel's film DEMONIC FACES is on no branch of the repository, so it could not be studied.
+- What worked: the director draws the close-ups of the lead, four painters each own one place (stage, house, fire, props and hands) and borrow each other's sets; one written guide; review at full size with numbered notes; corrections in one or two rounds.
+- Found and fixed on the way: the elbow parameter is a direction, not a point; shoulder seams of tailcoats and gowns left arcs and black crescents on shirt fronts (`film/src/jf_body.js`, worth copying back to the engine); a cane must run through the fist, not the wrist; flashes on diamonds must never hide the diamonds; bent fingers without tube-like joint arcs; stage smoke as one drawn cloud, not see-through balls; blurred light discs next to a head look like earrings; a caption must not cover the rings.
