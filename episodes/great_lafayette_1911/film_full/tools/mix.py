@@ -1,10 +1,10 @@
-"""python3 tools/mix.py : the sound of the opening = the first 15 s of the finished song (which are the approved preview, sample for sample), untouched, + very quiet stage sounds made here and placed on the pictures (tools/cues in this file).
-The song leads: no effect holds a tone, none is louder than about 13 dB under the music at its moment; where a peak would pass the ceiling the EFFECT steps back, never the music. -> audio/opening_mix.wav, audio/mix_report.txt"""
+"""python3 tools/mix.py : the sound of the film = the finished song (60 s), untouched, sample for sample, + very quiet stage sounds made here and placed on the pictures (tools/cues in this file).
+The song leads: no effect holds a tone, none is louder than about 13 dB under the music at its moment; where a peak would pass the ceiling the EFFECT steps back, never the music. -> audio/film_mix.wav, audio/mix_report.txt"""
 import os, sys, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import butter, sosfilt, resample_poly
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
 F = os.path.dirname(os.path.abspath(__file__)) + "/.."; SR = 48000; P = F + "/../LAFAYETTE_V2_FULL_60S.wav"
-full, sr_ = sf.read(P); ap, _ = sf.read(F + "/../music/approved/LAFAYETTE_V2_MAGICIANS_DANCE.wav"); N = 15 * SR; mus = full[:N]; assert np.abs(mus[: N - 1000] - ap[: N - 1000]).max() < 1e-6, "the opening of the song is not the approved one"; B = 60 / 132; bt = lambda n: n * B
+full, sr_ = sf.read(P); ap, _ = sf.read(F + "/../music/approved/LAFAYETTE_V2_MAGICIANS_DANCE.wav"); N = 60 * SR; mus = full[:N]; assert len(full) == N; assert np.abs(mus[: 15 * SR - 1000] - ap[: 15 * SR - 1000]).max() < 1e-6, "the opening of the song is not the approved one"; B = 60 / 132; bt = lambda n: n * B
 M = pyln.Meter(SR); db = lambda x: 10 ** (x / 20); r = np.random.default_rng(6100); nz = lambda n: r.standard_normal(n); e = lambda n, d: np.exp(-np.arange(n) / (d * SR))
 bp = lambda x, lo=None, hi=None, o=2: sosfilt(butter(o, [lo, hi] if lo and hi else (lo or hi), "band" if lo and hi else "high" if lo else "low", fs=SR, output="sos"), x, axis=0)
 lufs = lambda x: M.integrated_loudness(np.pad(x, ((0, max(0, int(.42 * SR) - len(x))), (0, 0))) if x.ndim == 2 else np.pad(x, (0, max(0, int(.42 * SR) - len(x)))))
@@ -69,8 +69,33 @@ for k, (q, y, l, p) in enumerate(((21, tap(.8), -15, -.1), (21.5, wood(1.3), -19
 c(bt(23) + .10, cards(22, .55, 4), -14, .1, "cards"); c(bt(24) - .05, whoosh(.45, 300, 2600, .5), -18, 0, "cape"); c(bt(25), hands(.62, .5, 1), -19, 0, "applause")
 # the clue
 c(bt(28), cloth(.16, 700, 3200), -19, -.2, "finger on the brim"); c(bt(31), velvet(.5, 120, 1300, 12), -15, .2, "the curtain behind the stage"); c(bt(32) + .18, velvet(.32, 120, 1500, 13), -14, .1, "it swings back")
+# ---------------------------------------------------------------- after 15 s
+c(14.74, velvet(.62, 120, 1500, 21), -13, 0, "the cape over the lens")
+# the Lion's Bride
+def bars(s=1.): return modal([(410 * s, 1, .10), (690 * s, .8, .08), (1130 * s, .5, .05), (1870 * s, .25, .03)], .45, .25, 160, 6000)
+def low(d=.9, seed=0): n = int(d * SR); q = np.random.default_rng(seed); u = np.arange(n) / n; return bp(q.standard_normal(n), 45, 190) * np.sin(np.pi * u ** .5) ** 1.4 * (.7 + .3 * np.sin(2 * np.pi * 23 * u * d))     # the weight of a big animal, no voice
+c(15.55, low(.8, 31), -19, 0, "the lion walks"); c(16.40, low(.85, 32), -17, 0, "breath of the lion"); [c(bt(b), tap(.95), -18, .1, "his step") for b in (34, 35, 36)]
+c(bt(39.5), creak(.4, 210, 290, 33), -19, .1, "the cage door"); c(bt(40), bars(1.2), -19, .1, "the latch"); c(bt(41) - .02, add(.6, (0, 1, bars(.8)), (.03, .7, bars(1.05)), (0, .7, low(.5, 34))), -11, 0, "paws on the bars"); c(bt(41) + .15, low(.8, 35), -14, 0, "the cage trembles"); c(bt(43) + .1, hands(.95, .5, 5), -18, 0, "the house breathes out")
+# something goes wrong
+def zap(d=.10, seed=0): n = int(d * SR); q = np.random.default_rng(seed); y = np.zeros(n); [y.__setitem__(slice(i, min(n, i + 260)), y[i:i + 260] + a_ * bp(q.standard_normal(260), 1800, 8000) * e(260, .0012)[:min(n, i + 260) - i]) for i, a_ in zip((q.random(9) * (n - 300)).astype(int), q.random(9))]; return y
+c(bt(45.5), zap(.09, 1), -19, .3, "the cable"); c(bt(46), zap(.14, 2), -16, .3, "a spark"); c(bt(46.5), zap(.07, 3), -20, .3, "again"); c(bt(47) + .05, hands(.8, .3, 6), -19, -.2, "they applaud"); c(bt(49), fire(.95, 16, 40), -17, .2, "the first flame"); c(bt(51), cloth(.35, 700, 3000), -20, .2, "a scrap falls past")
+# the fire
+c(bt(53) - .10, whoosh(.55, 120, 1500, .35), -11, 0, "it takes the drapes"); c(bt(53), fire(2.35, 38, 41), -14, 0, "the scenery burns"); c(bt(55), velvet(.5, 120, 1200, 42), -16, -.3, "cloth comes down"); c(bt(56), creak(.4, 90, 150, 43), -16, .2, "the ropes give"); c(bt(57), add(1.2, (0, 1, slam()), (.05, .7, fire(1., 40, 44)), (.16, .4, knock(.7)), (.30, .25, knock(.9))), -8, .1, "the border hits the boards"); c(bt(58), fire(2.8, 24, 45), -18, .4, "fire"); c(bt(62.5), velvet(.4, 150, 1600, 46), -17, 0, "his cape round her")
+# backstage
+[c(bt(b), snowstep(int(50 + 2 * b), .2), -20, p) for b, p in ((64, -.3), (64.5, .2), (65, 0), (65.5, .3))]
+for k, b in enumerate((66, 66.5, 67, 68, 68.5)): c(bt(b), add(.3, (0, 1, wood(.7)), (.012, .8, bars(1.5)), (.05, .5, knock(1.1))), -13 + (k % 2), .15, "the door handle")
+c(bt(67.5), knock(.7), -12, -.1, "his shoulder"); c(bt(69), fire(4.5, 18, 47), -20, .4, "fire behind the wall"); c(bt(69.5), snowstep(61, .25), -18, -.1, "they stagger"); c(bt(70.5), snowstep(62, .25), -18, .1, "they stagger"); c(bt(73) - .1, whoosh(1.1, 90, 900, .4), -14, 0, "the smoke closes")
+# morning
+c(34.05, wind(4.2, 71, .4, .8), -21, 0, "cold wind"); [c(bt(b), add(.3, (0, 1, snowstep(int(70 + 2 * b), .24)), (.05, .5, wood(.8))), -18, p, "steps in the ruin") for b, p in ((75.5, -.3), (76.5, .3), (77.5, 0), (78.5, -.2))]; c(bt(80), add(.6, (0, 1, creak(.35, 110, 170, 48)), (.32, .8, wood(.6))), -16, .1, "a burnt flat is lifted"); c(bt(82.5), cloth(.3, 300, 1800), -19, 0, "the helmet")
+# the room
+c(bt(85), cloth(.25, 500, 2600), -20, -.1, "a glove to the mouth"); c(bt(90.5), clink(1.1), -18, .1, "the watch chain"); c(bt(91.5), clink(.8), -18, .1, "the watch"); c(bt(92.3), scrape(.22, 81), -21, .1, "the pencil"); c(bt(92.8), scrape(.18, 82), -21, .1, "the pencil"); c(bt(96) + .1, cloth(.4, 300, 2200), -17, 0, "the sheet"); c(bt(100.6), cloth(.45, 400, 2400), -17, 0, "the sheet is drawn away")
+c(45.909, clink(1.5), -17, .1, "the first ring"); c(46.275, clink(1.7), -17, .1, "the second ring"); c(46.591, add(.8, (0, 1, boom(50, .7, .3)), (0, .4, cloth(.3, 200, 1400))), -13, 0, "none")
+# the second discovery
+c(bt(108.5), creak(.6, 80, 130, 83), -15, .1, "the beam"); c(bt(110), creak(.5, 95, 170, 84), -14, .1, "the beam rises"); c(bt(111) - .02, add(1., (0, 1, slam()), (.09, .5, peas(12, .5, 85))), -9, .2, "it falls aside"); c(bt(112), clink(1.6), -19, .1, "something shines"); [c(bt(b), cloth(.3, 600, 4200), -18, 0, "ash is brushed away") for b in (113.2, 114, 114.8)]; c(bt(115.5), clink(1.5), -17, .1, "two rings")
+# the dressing room, the last bow
+c(bt(118.5), cloth(.25, 800, 3600), -20, 0, "a bow tie"); c(bt(120.6), pat(), -19, 0, "a hand on the shoulder"); c(bt(123), velvet(.4, 140, 1500, 86), -18, .2, "the edge of the curtain"); c(56.95, hands(2.2, .9, 7), -18, 0, "applause"); c(58.05, velvet(1.05, 110, 1500, 87), -13, 0, "the curtains close"); c(59.60, fire(.40, 26, 88), -15, .4, "the fire is there again")
 for q in CUES: put(*q)
 up = lambda x: resample_poly(x, 4, 1, axis=0); C = db(-1.95); lim = np.ones(N); m4, f4 = np.abs(up(mus)).max(1).reshape(-1, 4).max(1), np.abs(up(fx)).max(1).reshape(-1, 4).max(1); lim = np.clip((C - m4) / (f4 + 1e-9), 0, 1); lim = uniform_filter1d(minimum_filter1d(lim, 481), 241); fx *= lim[:, None]; y = mus + fx
-os.makedirs(F + "/audio", exist_ok=True); sf.write(F + "/audio/opening_mix.wav", y, SR, subtype="PCM_24"); sf.write(F + "/audio/fx_only.wav", fx, SR, subtype="PCM_24"); L_ = M.integrated_loudness
+os.makedirs(F + "/audio", exist_ok=True); sf.write(F + "/audio/film_mix.wav", y, SR, subtype="PCM_24"); sf.write(F + "/audio/fx_only.wav", fx, SR, subtype="PCM_24"); L_ = M.integrated_loudness
 rep = ["%-7s %4s  %s" % (a, b, n) for a, b, n in sorted(log)] + ["", "song %.2f LUFS, with effects %.2f LUFS, effects alone %.1f LUFS, true peak %.2f dBFS" % (L_(mus), L_(y), L_(fx), 20 * np.log10(np.abs(up(y)).max()))]
 open(F + "/audio/mix_report.txt", "w").write("\n".join(rep) + "\n"); print("\n".join(rep[-1:]))

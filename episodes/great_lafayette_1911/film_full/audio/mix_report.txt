@@ -1,0 +1,105 @@
+0.0      -15  the curtain burns
+0.1      -19  the hat comes down
+1.224    -14  into the fire
+1.364    -13  the theatre burns
+1.918    -14  a piece of the valance falls
+2.333    -17  another
+2.727    -15  the first light
+3.182    -18  a hand slips out
+3.636    -14  the second light
+3.656    -18  the other hand
+4.071    -12  the curtain bursts open
+4.391    -17  applause
+4.545    -16  the cane
+5.0      -19  it spins
+5.455    -16  the cane
+5.859    -19  he bows
+6.818    -17  the hat flies
+7.223    -14  the cape
+7.727    -11  smoke
+7.93     -16  the hat lands
+8.067    -16  the empty cape falls
+8.636    -17  he is behind them
+8.796    -20  they turn round
+9.545    -15  cane
+9.773    -19  heel
+10.0     -13  cane
+10.227   -19  heel
+10.455   -16  cane
+10.555   -14  cards
+10.859   -18  cape
+11.364   -19  applause
+12.727   -19  finger on the brim
+14.091   -15  the curtain behind the stage
+14.725   -14  it swings back
+14.74    -13  the cape over the lens
+15.455   -18  his step
+15.55    -19  the lion walks
+15.909   -18  his step
+16.364   -18  his step
+16.4     -17  breath of the lion
+17.955   -19  the cage door
+18.182   -19  the latch
+18.616   -11  paws on the bars
+18.786   -14  the cage trembles
+19.645   -18  the house breathes out
+20.682   -19  the cable
+20.909   -16  a spark
+21.136   -20  again
+21.414   -19  they applaud
+22.273   -17  the first flame
+23.182   -20  a scrap falls past
+23.991   -11  it takes the drapes
+24.091   -14  the scenery burns
+25.0     -16  cloth comes down
+25.455   -16  the ropes give
+25.909    -8  the border hits the boards
+26.364   -18  fire
+28.409   -17  his cape round her
+29.091   -20  
+29.318   -20  
+29.545   -20  
+29.773   -20  
+30.0     -13  the door handle
+30.227   -12  the door handle
+30.455   -13  the door handle
+30.682   -12  his shoulder
+30.909   -12  the door handle
+31.136   -13  the door handle
+31.364   -20  fire behind the wall
+31.591   -18  they stagger
+32.045   -18  they stagger
+33.082   -14  the smoke closes
+34.05    -21  cold wind
+34.318   -18  steps in the ruin
+34.773   -18  steps in the ruin
+35.227   -18  steps in the ruin
+35.682   -18  steps in the ruin
+36.364   -16  a burnt flat is lifted
+37.5     -19  the helmet
+38.636   -20  a glove to the mouth
+41.136   -18  the watch chain
+41.591   -18  the watch
+41.955   -21  the pencil
+42.182   -21  the pencil
+43.736   -17  the sheet
+45.727   -17  the sheet is drawn away
+45.909   -17  the first ring
+46.275   -17  the second ring
+46.591   -13  none
+49.318   -15  the beam
+50.0     -14  the beam rises
+50.435    -9  it falls aside
+50.909   -19  something shines
+51.455   -18  ash is brushed away
+51.818   -18  ash is brushed away
+52.182   -18  ash is brushed away
+52.5     -17  two rings
+53.864   -20  a bow tie
+54.818   -19  a hand on the shoulder
+55.909   -18  the edge of the curtain
+56.95    -18  applause
+58.05    -13  the curtains close
+59.6     -15  the fire is there again
+
+song -10.71 LUFS, with effects -10.67 LUFS, effects alone -30.2 LUFS, true peak -1.95 dBFS

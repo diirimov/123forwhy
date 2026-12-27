@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="2400" height="1500"></canvas><script>window.LAB=1;window.MORE=['au_set','au_set2']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();auInit();})();
+const cv=document.getElementById('c');
+window.renderFrame=t=>{const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle=lg(x,0,0,0,1500,[[0,'#3a1a24'],[1,'#7a4a34']]);x.fillRect(0,0,2400,1500);const pg=Math.floor(t+1e-6);
+const off=(X,Y,fn)=>{x.save();x.translate(X-540,Y);fn();x.restore();};
+if(pg===0){const cam={x:0,y:92,z:400,f:400*10.5,hy:380},ph=[0,.12,.3,.5,.75,.9];['fop','rose'].forEach((w,j)=>ph.forEach((q,i)=>off(210+i*395,j*740,()=>{x.beginPath();x.rect(345,-20,390,755);x.clip();const F={who:w,x:0,y:0,z:0,yaw:[0,.25][j],pose:auSit({hyaw:-.1}),face:{smile:.6,cheek:.5,open:.1}};auApplause(F,q*.3,{T0:0,per:.3,tips:j,gap:j?13:18});auPerson(x,cam,F,t);})));}
+if(pg===1){const cam={x:0,y:92,z:400,f:400*10.5,hy:380};[-.6,-.3,.3,.6].forEach((yw,i)=>[0,.5].forEach((q,j)=>off(300+i*600,j*740,()=>{x.beginPath();x.rect(245,-20,590,755);x.clip();const F={who:i%2?'red':'miss',x:0,y:0,z:0,yaw:yw,pose:auSit({hyaw:-yw*.5}),face:{smile:.6,cheek:.5,open:.1}};auApplause(F,q*.3,{T0:0,per:.3,gap:18,flip:i%2});auPerson(x,cam,F,t);})));}
+if(window.LABX)window.LABX(x,pg,off,t);
+};
+</script></body></html>
