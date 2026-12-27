@@ -98,6 +98,7 @@ def chest():
     PV = [i for i in range(N) if PARTS[i]["system"] in ("arterial", "venous") and re.search("pulmon|segmental (artery|vein)|lingular|basal|lobar", nm(i), re.I) and not re.search("hepat|renal|portal", nm(i), re.I)]; wr("lves", slim(plate(PV, v, **K), ("r", "l", "h")))
     G = WALL + CORA + CORV + [i for i in GREAT if not re.search("iliac|renal|abdominal", nm(i), re.I)] + find("^Esophagus$"); wr("heart", slim(plate(G, v, **K), ("r",)))
     R = [i for i in BONES if re.search("rib$|thoracic vertebra|costal cart", nm(i), re.I)]; wr("ribs", slim(plate(R, v, clip=lambda C, i: C[:, 2] < .0, **K), ("r", "h")))
+    Rf = [i for i in BONES if re.search("rib$|costal cart", nm(i), re.I)]; wr("ribf", slim(plate(Rf, v, clip=lambda C, i: (np.abs(C[:, 0]) > .108) & (C[:, 2] > -.045), **K), ("r",))); f = OUT_ + 'ribs.js'; t = open(OUT_ + 'ribf.js').read(); open(f, 'a').write(t[t.index('AT.an_ribf'):]); os.remove(OUT_ + 'ribf.js')       # the near flanks of the cage: the lungs slide under them
     A = [verts(i) for i in find("^Trachea$")][0]; ax = [v(A[np.abs(A[:, 1] - y) < .004].mean(0))[:2].round().tolist() for y in np.linspace(1.36, 1.455, 9)]; print("windpipe", ax)
 ALL = dict(sec=sec, deep=deep, mus=mus, chest=chest)
 if __name__ == "__main__":
