@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>window.LAB=1;window.MORE=['th_set','au_set','bu_set','li_set']</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();thInit();liInit();})();
+const CAMS=[{x:0,y:135,z:900,f:1950,hy:1150},{x:-60,y:120,z:420,f:1900,hy:1020},{x:-260,y:60,z:330,f:1900,hy:1300},{x:0,y:200,z:1300,f:2300,hy:1150},{x:0,y:120,z:300,f:4200,hy:900}];
+window.renderFrame=t=>{const ctx=document.getElementById('c').getContext('2d'),i=Math.floor(t/10);ctx.setTransform(1,0,0,1,0,0);const cam=CAMS[i];liStage(ctx,cam,t,{cage:{door:(t%10)/5}});thFront(ctx,cam,t,{pit:i==3,crowd:i==3});finish(ctx,t,{grade:'stage'});};
+</script></body></html>

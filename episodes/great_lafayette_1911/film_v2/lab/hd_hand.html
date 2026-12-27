@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hd_set','hd_set2']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+// t = index of the pose; window.QQ = { roll, pitch, ang, rings, press, x, y, size }
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d'),V_=window.QQ||{};x.setTransform(1,0,0,1,0,0);x.fillStyle='#6a4a3c';x.fillRect(0,0,1080,1920);
+const N=['fan','ready','press','snap','lie','hang','hold','relax'],h={x:V_.x??600,y:V_.y??1240,size:V_.size??960,ang:V_.ang??(-Math.PI/2-0.19),roll:V_.roll??0.31,pitch:V_.pitch??0.25,side:V_.side??1,pose:V_.pose||N[Math.floor(t)]};const S=hdBig(x,h,Object.assign({rings:V_.rings??1,big:1.04,thumbTop:1,split:1,press:V_.press||0,tense:V_.press||0,wrist:-0.16},V_.o||{}));hdArm(x,h.x+10,h.y+6,h.ang+0.13,h.size,{lx:-0.5});};
+</script></body></html>

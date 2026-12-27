@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>
+// lab/v2.html#liInit,li3Init : the whole film with ONLY these init functions run (fast start). No hash: all of them. #...,TEXT also draws the captions. window.LABDRAW = (ctx, t) => {} replaces the film (own test pages: set it in tools/see.sh with JS=)
+const Q = decodeURIComponent(location.hash.slice(1)).split(',').filter(Boolean); document.write(FILM_SCRIPTS.filter(f => !Q.length || Q.includes('TEXT') || f !== 'la_text').map(f => `<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready = (async () => { await jfFonts(); initPost(); for (const f of FILM_INITS) if (typeof window[f] === 'function' && (!Q.length || Q.includes(f) || f === 'vapInit')) { const a = performance.now(); try { window[f](); } catch (e) { console.error(f + ' ' + e.message); } (window.INITMS = window.INITMS || {})[f] = Math.round(performance.now() - a); } })();
+</script></body></html>

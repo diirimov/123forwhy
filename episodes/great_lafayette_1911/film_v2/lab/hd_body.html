@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['hd_set']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#1a2038';x.fillRect(0,0,1080,1920);
+hdFlags(x);hdWall(x);hdFlat(x);hdPost(x,-92,-96);hdPost(x,96,-20);
+for(const [k,o] of [['1',HDB1],['2',HDB2]]){hdBier(x,o);const S=hdSheet(o,HDPL,'t'+k);x.drawImage(S.lit,S.x,S.y,S.w,S.h);}
+};
+</script></body></html>

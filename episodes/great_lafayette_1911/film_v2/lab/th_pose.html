@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2400" height="1200"></canvas><script>window.LAB=1;window.MORE=['th_set','th_shots']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();thInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8a6a70';x.fillRect(0,0,2400,1200);const cam={x:0,y:95,z:760,f:760*4.6,hy:680};const pg=Math.floor(t);
+const VV=pg===0?[[0,.0,.05,0,0,0],[.4,.45,.3,.3,0,.4],[.46,.95,.5,.4,-.3,.7],[.46,.95,.5,.4,.3,.9]]:[[.55,1.05,.6,.5,.5,1],[.55,1.05,.6,.5,0,1],[.3,1.0,.6,.5,.2,1],[.7,1.1,.7,.5,.4,1]];
+VV.forEach((v,i)=>{x.save();x.translate(300+i*590-540,0);const Y=v[0],b=clamp(v[1]),P=PZ({pel:[-2,lerp(93,82,b),-9*b],lean:[v[1],0],bend:v[2],hpit:v[3],hrol:v[4],hyaw:0,fr:[-14,0,-20*b],fl:[11,0,8],R:{h:[-54,90,0],el:[-.5,-.5,-.7],pose:'relax',ang:-3.95,roll:.7},L:{h:[44,92,24],el:[.8,-.55,.1],pose:'grip',top:1,prop:laCaneProp(1.4)}});P.legs[0].pit=.5*b;const F={id:'laf',x:0,z:0,yaw:Y,Lt:LT.stage,capeT:{wrap:1.5,sw:[0,-6],bow:b},crown:v[5],pose:P,face:{smile:.3,blink:.8}};thMan(x,cam,F,1);x.restore();});};
+</script></body></html>

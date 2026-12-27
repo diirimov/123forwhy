@@ -1,0 +1,3 @@
+// while the new shots are being painted: a stretch nobody has claimed yet still shows V1
+'use strict';
+{ const N = SH.filter(s => s.a >= bt(33) - 1e-6), add = []; for (const s of SH_V1) { let P = [[s.a, s.b]]; for (const n of N) P = P.flatMap(([a, b]) => n.b <= a + 1e-4 || n.a >= b - 1e-4 ? [[a, b]] : [[a, n.a], [n.b, b]].filter(q => q[1] - q[0] > 1e-3)); for (const [a, b] of P) add.push({ a, b, fn: (ctx, t) => s.fn(ctx, t, t - s.a, s), o: s.o, v1: 1 }); } SH.push(...add); SH.sort((p, q) => p.a - q.a); if (add.length) console.log('V1 still shown at', add.map(q => q.a.toFixed(2) + '-' + q.b.toFixed(2)).join(' ')); }

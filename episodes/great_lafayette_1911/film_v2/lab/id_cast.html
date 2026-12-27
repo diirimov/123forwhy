@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2400" height="1500"></canvas><script>window.LAB=1;</script><script src="scripts.js"></script><script>window.MORE=LA_SETS;</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+const IDS=['idLaw','idCol','idAct','idMus','idPol'];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1500,[[0,'#5c6878'],[1,'#a4aeb8']]);x.fillRect(0,0,2400,1500);const pg=Math.floor(t+1e-6);
+const cam={x:0,y:95,z:900,f:900*6.9,hy:800},off=(X,Y,fn)=>{x.save();x.translate(X-540,Y);fn();x.restore();};
+if(pg===0)IDS.forEach((k,i)=>off(260+i*470,0,()=>idMan(x,cam,{id:k,x:0,y:0,z:0,yaw:[.35,-.3,.3,-.35,0][i],pose:PZ({R:{h:[-30,92,10]},L:{h:[30,92,10]}}),face:{smile:0}},t)));
+if(pg===1){const c2={x:0,y:150,z:400,f:400*13,hy:640};['idLaw','idCol','idAct'].forEach((k,i)=>off(420+i*780,0,()=>idMan(x,c2,{id:k,x:0,y:0,z:0,yaw:[.35,-.3,.3][i],pose:PZ({R:{h:[-30,92,10]},L:{h:[30,92,10]}}),face:{}},t)));}
+if(pg===2){const c2={x:0,y:150,z:400,f:400*13,hy:640};['idMus','idPol','idLaw'].forEach((k,i)=>off(420+i*780,0,()=>idMan(x,c2,{id:k,x:0,y:0,z:0,yaw:[-.35,.3,1.57][i],pose:PZ({R:{h:[-30,92,10]},L:{h:[30,92,10]}}),face:{}},t)));}
+if(pg===3){IDS.forEach((k,i)=>off(260+i*470,0,()=>idMan(x,cam,{id:k,x:0,y:0,z:0,yaw:[1.57,-2.6,-1.57,2.6,1.57][i],pose:PZ({R:{h:[-30,92,10]},L:{h:[30,92,10]}}),face:{smile:0}},t)));}
+if(pg===4){[['bowler',[0,.6,0]],['bowler',[.5,-.7,.2]],['helmet',[.4,.2,0]],['helmet',[.4,-.6,.3]],['lady',[.3,.15,-.1]],['lady',[.3,-.4,-.1]]].forEach((q,i)=>idHat(x,260+(i%3)*800,500+Math.floor(i/3)*700,1.2,q[0],{yaw:q[1][0],pitch:q[1][1],roll:q[1][2]}));idSpecsAt(x,1900,200,1.2,.3,{glint:.8});}
+};
+</script></body></html>

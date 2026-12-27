@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['th_set']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();thInit();})();
+const CAMS=[[{x:0,y:200,z:1750,f:1560,hy:1050},{open:1}],[{x:0,y:30,z:1430,f:2700,hy:1440},{open:.12,billow:.8,vel:.6,flood:.7}],[{x:0,y:80,z:1050,f:2900,hy:1330},{open:1,spot:[0,90]}],[{x:0,y:100,z:725,f:3000,hy:1260},{open:1,spot:[0,170]}],[{x:240,y:105,z:640,f:2600,hy:1230,cx:1500},{open:1,spot:[0,130]}]];
+window.renderFrame=t=>{const cv=document.getElementById('c'),x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';_litN=0;if(t>=9){thSoft(x,t,{});return finish(x,t,{grade:'stage'});}const i=Math.floor(t),q=CAMS[i%CAMS.length];thHall(x,q[0],t,q[1]);if(typeof thFront==='function'&&!window.NOF)thFront(x,q[0],t,Object.assign({clap:1},q[1]));x.setTransform(1,0,0,1,0,0);finish(x,t,{grade:'stage'});};
+</script></body></html>

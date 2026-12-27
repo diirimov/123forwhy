@@ -41,3 +41,9 @@ Full text: `BRIEF_FULL.md`. The user named these faults of the opening: the seco
 - Order: two complete songs, A (original groove extended) and B (stronger second drop); no new video before the user has chosen.
 - Lesson: "Repetition is absolutely acceptable when the original groove is already excellent." The first full song had a new idea in every section; the hook was heard in 8 of its 31 bars in the original key. Measured with `music/full_v2/source/diag.py`: hook likeness 0.8-1.0 up to 25 s, 0.1-0.3 after it.
 - Lesson from the work on B: "more energy" by octave-jumping bass, clipped brass and extra claps made the drop sound like a video game to the listener model (-10 against -4.5 for the approved drop). Singing answers, the approved bass figure with a real electric bass, a harder kick and brighter hats gave more, not more notes.
+
+## 2026-12-27, song V2A chosen; the film sent back for a major revision (full text: `BRIEF_FILM_V2.md`)
+> The first version has excellent character design, beautiful environments and a strong opening. However, the second half loses visual energy, atmosphere and animation quality. Several sequences feel like illustrated slides with limited character movement.
+- Highest priority: the second body, 49-53 s ("the ringed hand appears too casually. The discovery needs anticipation and progression").
+- Named: lion stands still, white smoke at 33-34 s, rigid arms and hands at the locked door, people in a straight line at the identification, performers mistaken for a mirror image.
+- Work: `film_v2/` (plan `PLAN_V2.md`), V1 stays in `film_full/`.

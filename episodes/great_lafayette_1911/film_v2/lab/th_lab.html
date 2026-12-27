@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1500" height="1100"></canvas><script>window.LAB=1;window.MORE=['th_set']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();if(typeof thInit==='function')thInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#6a5a5a';x.fillRect(0,0,1500,1100);const pg=Math.floor(t);
+const P=(M,X,Y,h)=>{const w=h*M.cw/M.ch;x.drawImage(M.c,X,Y,w,h);return X+w+20;};
+if(pg===0)P(thBackP(),0,40,1020);
+if(pg===1){P(thFloorP(),0,0,1100);}
+if(pg===2){let X=P(thWingP(0),0,0,1100);X=P(thWingP(1),X,0,1100);P(thArchP(),X,0,680);}
+if(pg===3&&window.TH3)TH3(x);if(pg===4&&window.TH4)TH4(x);if(pg===5&&window.TH5)TH5(x,t);if(pg===6&&window.TH6)TH6(x,t);if(pg===7&&window.TH7)TH7(x,t);
+};
+window.TH3=x=>{const P=(M,X,Y,h)=>{const w=h*M.cw/M.ch;x.drawImage(M.c,X,Y,w,h);return X+w+20;};P(thProsP(),0,0,1100);x.drawImage(thValP().c,350,430,560,143);};
+window.TH4=x=>{x.fillStyle='#223';x.fillRect(0,0,1500,1100);[0,.15,.5,1].forEach((e,i)=>{const pr=thPr({x:0,y:380,z:1000,f:420,hy:540,cx:190+i*370});x.save();thCurtain(x,pr,1+i*.3,{open:e,billow:i<2?.7:0,vel:i===2?.5:0});x.restore();});};
+window.TH6=(x,t)=>{x.fillStyle='#5a5a6a';x.fillRect(0,0,1500,1100);let X=10;for(const M of [thCabP(),thSphP(),thCageP(),thTrunkP(),thCandP()]){const h=M.ch*4;x.drawImage(M.c,X,1090-h,M.cw*4,h);X+=M.cw*4-150;}};
+window.TH7=(x,t)=>{x.fillStyle='#5a5a6a';x.fillRect(0,0,1500,1100);[['gw1',0,1.15,'emer'],['gw2',1,1.5,'midn'],['gm2',0,1.5],['gm3',1,1.85],['gw4',2,1.85,'rose'],['gm5',2,1.15]].forEach((q,i)=>x.drawImage(thFolk(q[0],q[1],q[2],{silk:q[3]}).c,(i%3)*400,Math.floor(i/3)*400));x.drawImage(thFroP().c,0,800,520,240);x.drawImage(thFinP().c,560,800);x.drawImage(thBayP().c,1240,0,160,1100);};
+window.TH5=(x,t)=>{x.fillStyle='#223';x.fillRect(0,0,1500,1100);thMask(x,200,250,5,1);thMask(x,500,250,5,-1);thPutto(x,900,300,5,1);const f=t-5;thPutto(x,1300,300,5,-1);};
+</script></body></html>
