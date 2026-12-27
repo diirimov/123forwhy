@@ -34,3 +34,9 @@
 - "DEMONIC FACES" was named again as a reference; it is on no branch of this repository.
 - 2026-12-27 delivered: `GALEN_FULL_V1_1080P60.mp4` (3600 frames, 96 MB). Not yet approved by the user.
 - Faults found and repaired in the review of the rendered film: skin of the throat covered by a strip of shirt when he draws himself up (day ten), rash painted on a sleeve, bare thighs and missing neck when he sits bent over, vessels of the lungs that ended in a straight cut (diaphragm added), a mother without a body in the view from the basin, flat curls of the boy, Galen's eyes too narrow.
+
+## 2026-12-27, phase 4: the complete film V1 judged, V2 ordered
+> The current full video is approximately 7.5/10. The foundation is good, but several sequences need significant improvements before publication.
+- Brief: `BRIEF_V2.md` (word for word). First: atmosphere ("sometimes feels too comfortable, bright, clean and emotionally neutral for a devastating epidemic"). Second: bodies ("mechanical, puppet-like or physically impossible"): the collapse at 16-18 s, arms and blanket in the fever, the family's help, the coughing, the recovery ("stretched vertically into a standing position").
+- Approved and to be kept: music, narrator, hook wording, captions' style, medical pictures, Galen (43-46 s), helmets at sunset, marble statue, loop.
+- Measured in V1 with the new `film_full_v2/tools/limbs.js`: in the collapse an arm was asked to reach 1.34 of its length, an elbow jumped 37 cm in one frame, the father's feet slid 11 cm per frame.

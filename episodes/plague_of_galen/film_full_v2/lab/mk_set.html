@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['mk_set']</script><script src="lab/_page.js"></script><script>
+if(typeof mkCastAdd==='undefined')window.mkCastAdd=()=>{};
+window.ready=(async()=>{await rmFonts();initPost();vapInit();matInit();const a=performance.now();mkInit();console.error('init',Math.round(performance.now()-a));window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,1080,1920);_litN=0;
+ const cam=t<1?{x:0,y:150,z:680,f:2080,hy:800}:{x:10,y:150,z:330,f:2080,hy:740};
+ mkFarWorld(x,cam,t);mkPut(x,cam,MK.fount,-40,-1500,{foot:14});mkWater(x,cam,t,-40,-1500);for(let i=0;i<6;i++)mkStallAt(x,cam,i,t);
+ mkSh(x,cam,0,30,150,60);mkPut(x,cam,MK.table[t<1?0:0],-68,45);mkPut(x,cam,MK.amph,40,-120);
+ mkAwn(x,cam,{X0:-170,X1:40,yb:262,zb:-120,yf:222,zf:58,c:['#c83c2c','#f2dcaa'],n:12,ph:0.5,vh:15,under:1},t);
+ finish(x,t,{grade:'market',vig:0.45});};})();
+</script></body></html>
