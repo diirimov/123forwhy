@@ -25,3 +25,9 @@ Sources of the drawing
 - heart: sheets painted by `ht_set.js` over outlines of a real heart (BodyParts3D 4.0, (c) The Database Center for Life Science, CC BY 4.0), first made for JIAO QI V2 in this repository. **The credit must go with the film.**
 - the map: Snow's own streets, pumps and 578 deaths as digitised by Dodson and Tobler (R package HistData).
 - everything else is drawn by code in `src/`.
+
+Corrections to the opening (all in place)
+- 1.6-2.3 the larynx rises fast, holds, comes down slowly; one thin thread of water to the chin and two drops (`ch2_hook.js`).
+- 3.1-4.0 heavy lids that flutter before they open, eyes that dart, lips that tremble, short breaths (`ch2_sick.js`).
+- 4.76-5.50 the hand closes over the glass, the cramp tears it back and drags the glass along: it hangs on the table edge, turns over it, falls with constant acceleration (`wfPath` in `wf_water.js`).
+- 5.05-6.4 water as one body of thickness that bends the picture behind it and mirrors window and candle (`wf_water.js`, WebGL2).

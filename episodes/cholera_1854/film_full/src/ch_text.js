@@ -21,14 +21,14 @@ cap(33.22, 34.40, ['WITHOUT', 'TREATMENT'], ['WITHOUT'], { hlCol: TXG, size: 84,
 cap(34.48, 36.20, ['DEATH COULD COME', 'WITHIN HOURS'], ['DEATH', 'HOURS'], { hlCol: TXR, size: 78, y: 1490, wordTimes: [[34.48, 34.7, 34.93], [35.15, 35.37]] });
 cap(36.32, 38.00, ['LONDON, 1854'], ['1854'], { hlCol: TXG, size: 88, y: 1430, wordTimes: [[36.32, 36.72]] });
 cap(39.85, 41.56, ['616 PEOPLE DIED'], ['616'], { hlCol: TXR, size: 84, y: 1430, wordTimes: [[39.85, 40.07, 40.3]] });
-cap(41.64, 43.34, ['IN SOHO'], ['SOHO'], { hlCol: TXG, size: 90, y: 1430, wordTimes: [[41.64, 41.86]] });
+cap(41.64, 43.26, ['IN SOHO'], ['SOHO'], { hlCol: TXG, size: 90, y: 1430, wordTimes: [[41.64, 41.86]] });
 cap(43.48, 45.14, ['DR. JOHN SNOW', 'INVESTIGATED'], ['SNOW'], { hlCol: TXG, size: 82, y: 1410, wordTimes: [[43.48, 43.6, 43.72], [43.94]] });
 cap(45.26, 47.80, ['THE DEATHS CLUSTERED', 'AROUND ONE PUMP'], ['ONE', 'PUMP'], { hlCol: TXR, size: 70, y: 1420, wordTimes: [[45.26, 45.34, 45.57], [46.12, 46.34, 46.56]] });
 cap(47.95, 49.72, ['THE WELL WAS', 'CONTAMINATED'], ['CONTAMINATED'], { hlCol: TXR, size: 82, y: 1410, wordTimes: [[47.95, 48.04, 48.2], [48.4]] });
 cap(49.80, 51.20, ['WITH SEWAGE'], ['SEWAGE'], { hlCol: TXR, size: 88, y: 1430, wordTimes: [[49.8, 49.98]] });
 cap(51.98, 53.18, ['SHE LOVED', 'THE TASTE'], ['LOVED'], { hlCol: TXG, size: 84, y: 1410, wordTimes: [[51.98, 52.08], [52.25, 52.36]] });
 cap(53.26, 54.78, ['SHE HAD THE', 'WATER DELIVERED'], ['DELIVERED'], { hlCol: TXG, size: 80, y: 1410, wordTimes: [[53.26, 53.34, 53.42], [53.55, 53.78]] });
-cap(54.87, 56.36, ['HER NIECE', 'DRANK IT TOO'], ['NIECE'], { hlCol: TXG, size: 82, y: 1410, wordTimes: [[54.87, 54.97], [55.12, 55.26, 55.4]] });
+cap(54.87, 56.28, ['HER NIECE', 'DRANK IT TOO'], ['NIECE'], { hlCol: TXG, size: 82, y: 1410, wordTimes: [[54.87, 54.97], [55.12, 55.26, 55.4]] });
 cap(56.46, 58.82, ['BOTH WOMEN DIED'], ['DIED'], { hlCol: TXR, size: 84, y: 1430, wordTimes: [[56.46, 56.56, 56.68]] });
 // the title: seven letters of old bone lying on his blanket, lit by the same candle. They are wet when they strike; then they dry and crack, like his lips
 const TT = { a: jb(9), b: jb(13) - 0.018, G: null, tot: 0 };
