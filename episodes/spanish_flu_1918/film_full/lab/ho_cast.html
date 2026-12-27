@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2160" height="1920"></canvas><script>window.LAB=1;window.MORE=['ho_set']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#8fa2a4';x.fillRect(0,0,2160,1920);
+ const ids=['hoN1','hoN2','hoN3','hoN1','hoD1','hoD2','hoS1','hoS2','hoP1','hoP2','hoP3','hoP7','hoP6','hoP4','hoP5','hoP8'],Y=[0.3,-0.4,0,Math.PI+0.3,0.3,Math.PI,0.4,Math.PI-0.4];
+ ids.forEach((id,i)=>{const w=270,h=960,a=performance.now();const im=hoLitS(w,h,g=>{hoFig(g,{x:(540-135)/4.6,y:120,z:300,f:300*4.6,hy:h-60-120*4.6},{id,x:0,z:0,yaw:Y[i]??0.2*(i%3-1),pose:PZ({R:{h:[-14,100,24],el:[-0.8,-0.5,0],pose:'rest'}}),face:{browIn:0.6,browPinch:0.3,sad:0.3,lidU:0.95}},1);},{mul:'#8ba0a6',warm:[[60,60,900,'#f0fafa',0.8]],rims:[[-3,2,'#ffffff',0.3]]});x.drawImage(im,(i%8)*w,(i>>3)*h);console.log&&0;});
+};
+</script></body></html>

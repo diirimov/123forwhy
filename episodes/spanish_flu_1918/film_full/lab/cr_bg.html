@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=['pa_set','cr_set','fl_text']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of ['vapInit','paInit'])if(typeof window[f]==='function')window[f]();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const n=Math.floor(t);paStreet(x,10+t%1,[{side:'left',blur:0},{side:'left',blur:1,zoom:1.6},{side:'left',blur:2,zoom:2.4},{side:'right',blur:0}][n]);};
+</script></body></html>
