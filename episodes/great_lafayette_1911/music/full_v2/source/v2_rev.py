@@ -61,7 +61,7 @@ def play(ver):
                 for w, p in (("tpt", -.28), ("sax", .28)): B.add("qhorn", st(horn([dict(e, d=e["d"] * .85, fl="") for e in ask_], w, b + 3), p), ask_[0]["t"] - .006, (.7 if b < 16 else 1.) * (1. if w == "sax" else .9))
         # ---- the answer
         if flip: parts = []
-        elif f in (0, 1): parts = [("tpt", SHORT[f]), ("sax", SHORT[f])] if b in FIRE else [("tpt", LONG[f]), ("sax", LOW6[f])] if not (hot and b in DROP2) else [("tpt", SHORT[f]), ("sax", SHORT[f])]
+        elif f in (0, 1): parts = [("tpt", SHORT[f]), ("sax", SHORT[f])] if b in FIRE or b == 24 else [("tpt", LONG[f]), ("sax", LOW6[f])] if not (hot and b in DROP2) else [("tpt", SHORT[f]), ("sax", SHORT[f])]
         elif f == 3: parts = [("tpt", (TWIN_END if end else TWIN)[0]), ("sax", (TWIN_END if end else TWIN)[1])] if full else [("tpt", SHORT[3]), ("sax", SHORT[3])] if b in FIRE or hot else [("tpt", LONG[3]), ("sax", LONG[3])]
         else: parts = [("tpt", A.REPLY[f]), ("sax", A.REPLY[f])]
         for w, tx in parts: z = L(tx); B.add("horn", st(horn(z, w, b), -.28 if w == "tpt" else .28), z[0]["t"] - .008, 1. if w == "tpt" else .95); [note("horns", e) for e in z]
@@ -78,7 +78,7 @@ def play(ver):
         # ---- bass
         T = BASS_B if hot and f != 7 and not end else BASS_A; tx = T["end"] if end else T[f].replace("{n}", "D2 1. >G1" if nxt0 else "Bb1 1. >C2").replace("{w}", "F#1" if nxt0 else "Bb1"); tx = tx.replace("11 .9 F2 .95", "11 .9 G2 .95").replace("11 .85 F2 1.", "11 .85 G2 1.") if f == 0 and (b in FIRE or hot and b in DROP2) else tx
         for i, e in enumerate([e for e in L(tx) if not (into and e["s"] > 11)]):                             # B: the bass leaves the last beat before the drop to the kick and the tune
-            note("bass", e); B.add("bass", elastic(e["m"], e["d"] * .92, e["to"], None, e["v"], idx=2.1 if not hot else 2.7, tau=.085, floor=.45, sub=1.15), e["t"], 1.34 if hot else 1.06 if b >= 16 else 1.); B.add("wood", st(stand(e["m"], e["d"] * .9, e["v"], i + b)), e["t"] - .004, 1.3 if hot else 1.)
+            note("bass", e); B.add("bass", elastic(e["m"], e["d"] * .92, e["to"], None, e["v"], idx=2.1 if not hot else 2.7, tau=.085, floor=.45, sub=1.15), e["t"], 1.15 if hot else 1.06 if b >= 16 else 1.); B.add("wood", st(stand(e["m"], e["d"] * .9, e["v"], i + b)), e["t"] - .004, 1.3 if hot else 1.)
             if hot: B.add("donk", donk(e["m"], min(e["d"] * .85, .16), None, None, e["v"], bark=2.6, sub=.3), e["t"])
         # ---- drums: the approved kit, then more of it
         for s in (4, 12):
@@ -104,7 +104,7 @@ def play(ver):
                 if s < cut: B.add("tamb", st(tam(v, s + b), .55), C.t(b, s) - .002)
         if b % 4 == 0 or b == 26: B.add("cym", cym(1., b), C.t(b, 0), 1.15 if b in (16, 24) else 1.)
     # ---- blows the pictures wait for; the beat goes on under them
-    B.add("impact", st(big(1., 0, 0, .8)), C.t(16)); B.add("impact", st(big(1., 0, 0, .8)), C.t(24)); B.add("impact", st(big(1., 1, 0, .6)), C.t(24, 12), 1.3); B.add("cym", cym(1., 1, 0, .4), C.t(24, 12), 1.5); B.add("shell", shells(ns(SHELL["Gm"]), .14, 1., 5), C.t(24, 12) - .008, 2.); B.add("horn", brass(ns("G3 D4 Bb4 D5"), .13, .9, 3), C.t(24, 12) - .006, .8); B.add("tom", st(S.drum("tom_l", .97, idx=2, length=.3), 0.), C.t(24, 12), 1.2)
+    B.add("impact", st(big(1., 0, 0, .8)), C.t(16)); B.add("impact", st(big(1., 0, 0, .8)), C.t(24)); B.add("impact", st(big(1., 1, 0, .6)), C.t(24, 12), 1.3); B.add("cym", cym(1., 1, 0, .4), C.t(24, 12), 1.5); B.add("shell", shells(ns(SHELL["Gm"]), .14, 1., 5), C.t(24, 12) - .008, 2.); B.add("horn", brass(ns("G3 D4 Bb4 D5"), .15, .9, 3), C.t(24, 12) - .006, 1.3); B.add("tom", st(S.drum("tom_l", .97, idx=2, length=.3), 0.), C.t(24, 12), 1.2)
     for b, s, m, v in ((23, 0, 90, 1.), (23, 3, 90, .9), (26, 8, 86, 1.), (26, 10, 90, 1.)): B.add("bell", st(bell(m, v, s), .25 if s % 2 else -.1), C.t(b, s))                # two stones that catch the light: at 45.91 and 46.28, and again at 52.27 and 52.50
     if big_:                                                                                                                                                                             # into the drop: the four notes the whole song begins with, by everybody
         q = line(C, 15, "12 1 D4 .85 | 13 1 F#4 .9 | 14 1 A4 .95 | 15 1 C5 1.")
