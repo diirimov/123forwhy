@@ -64,6 +64,7 @@
 27.52    -18  running feet
 27.63    -18  running feet
 27.727   -13  a chair tips over
+27.735   -18  a hat is kicked
 27.74    -18  running feet
 27.85    -18  running feet
 27.955   -16  a handbag spills
@@ -85,7 +86,8 @@
 33.25    -15  the smoke rolls
 34.05    -21  cold wind
 34.545   -18  steps in the ruin
-35.0     -18  steps in the ruin
+34.818   -18  steps in the ruin
+35.0     -17  rubble falls into a puddle
 35.455   -16  the beam does not move
 35.909   -14  it rises
 36.364   -10  it falls aside
@@ -109,21 +111,24 @@
 46.591   -13  none
 48.7     -18  he turns
 48.98    -16  his step
-49.091   -10  a sheet of iron is thrown aside
+49.091   -12  a sheet of iron is torn loose
+49.318   -10  it falls
+49.545   -17  a pike
 50.0     -16  he stops
 50.455   -15  his knee
-50.92    -18  ash is brushed away
+50.87    -18  ash is brushed away
 51.05    -20  the first stone
-51.22    -18  ash is brushed away
+51.18    -18  ash is brushed away
 51.364   -18  the second stone
-51.62    -18  ash is brushed away
+51.59    -20  ash breaks off
 53.2     -19  the collar
 54.318   -20  a hand
 55.455   -18  the edge of the curtain
 56.45    -16  he lets it fall
 56.95    -18  applause
-58.596   -12  the last cape
+58.36    -13  the last cape
+58.636   -13  it falls on nothing
 59.15    -14  the curtains close
 59.62    -15  the fire is there again
 
-song -10.39 LUFS, with effects -10.34 LUFS, effects alone -29.9 LUFS, true peak -1.95 dBFS
+song -10.39 LUFS, with effects -10.35 LUFS, effects alone -29.9 LUFS, true peak -1.95 dBFS
