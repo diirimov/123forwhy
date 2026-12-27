@@ -6,7 +6,7 @@ from laf import *
 import soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.normpath(HERE + "/.."); TOP = os.path.normpath(HERE + "/../../.."); OLD = os.path.normpath(HERE + "/../../full")
 def go(ver, tmp=None):
-    C = m.C; S.reset(); [v.clear() for v in m.EV.values()]; B = m.play(ver); busy = slice(int(C.drop * SR), 15 * SR); O = desk(B, C, m.SPEC, m.KICKS, busy); dry, V, a, z, W = R.voice(C, C.n); intro = slice(0, int((C.drop - .02) * SR)); g = 1.
+    C = m.C; S.reset(); [v.clear() for v in m.EV.values()]; B = m.play(ver); busy = slice(int(C.drop * SR), 15 * SR); O = desk(B, C, m.spec(ver), m.KICKS, busy); dry, V, a, z, W = R.voice(C, C.n); intro = slice(0, int((C.drop - .02) * SR)); g = 1.
     for i in range(3):
         G = {k: v * (g if k.startswith("i_") else 1.) for k, v in O.items()}; P = R.make_way(G, dry, C); mus, info = master(sum(P.values()), C, m.F.LUFS, n=2 if i < 2 else 6); g *= db(R.MUSIC - M.integrated_loudness(mus[intro]))
     N = int(m.END * SR); f = np.linspace(0, 1, 32)[:, None]; mus[:32] *= f; full = mus + V; full = full * limiter_gain(full, ceiling_db=-2.3)[:, None]; r = [np.random.default_rng(s).random((N, 2)) for s in (7, 8)]; d = (r[0] - r[1]) / 2 ** 23; out, top = tmp or OUT, tmp or TOP; os.makedirs(out + "/cues", exist_ok=True); nm = m.NAMES[ver]; E = int((C.t(12) - .012) * SR); X = int(.010 * SR); w = np.linspace(0, 1, X)[:, None]; res = {}

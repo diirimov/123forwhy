@@ -11,4 +11,4 @@ def base():
     n,d=pickle.load(open(P,"rb")); B=Bus(n)
     for k in list(d): B[k]=d.pop(k).astype(float)
     return B
-m.BASE=base; S.reset(); C=m.C; B=m.play(ver); print("play",round(time.time()-t0),"s",flush=True); O=desk(B,C,m.SPEC,m.KICKS,slice(int(C.drop*SR),15*SR)); a=int(25*SR); x={k:resample_poly(v[a:60*SR].mean(1),1,3).astype(np.float32) for k,v in O.items() if not k.startswith("i_")}; np.savez(f"{D}/try_{name}.npz",**x); print(name,"done",round(time.time()-t0),"s",flush=True)
+m.BASE=base; S.reset(); C=m.C; B=m.play(ver); print("play",round(time.time()-t0),"s",flush=True); O=desk(B,C,m.spec(ver),m.KICKS,slice(int(C.drop*SR),15*SR)); a=int(25*SR); x={k:resample_poly(v[a:60*SR].mean(1),1,3).astype(np.float32) for k,v in O.items() if not k.startswith("i_")}; np.savez(f"{D}/try_{name}.npz",**x); print(name,"done",round(time.time()-t0),"s",flush=True)

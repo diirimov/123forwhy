@@ -9,3 +9,9 @@ Stage 2 (2026-12-27): the user chose **V2, THE MAGICIAN'S DANCE** (`music/approv
 
 Stage 3 (2026-12-27): the opening was approved and the whole film ordered (`BRIEF_FULL.md`).
 - **The film: `LAFAYETTE_FULL_V1_1080P60.mp4`** (60 s), made in `film_full/`; notes in `film_full/README.md`.
+
+Stage 4 (2026-12-27): the user saw the film and sent the music of the second half back (`BRIEF_MUSIC_V2.md`). Two complete songs, the first 25 s untouched, notes in `music/full_v2/README.md`:
+- `LAFAYETTE_V2A_ORIGINAL_GROOVE_EXTENDED.wav`
+- `LAFAYETTE_V2B_STRONGER_SECOND_DROP.wav`
+
+**The film waits: nothing is animated or rendered before the user has chosen one of the two.**

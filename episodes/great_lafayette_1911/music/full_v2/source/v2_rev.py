@@ -6,7 +6,7 @@ Bars 0-11 (to 25.909 s) are the approved song (../../full/source/v2_full.py); re
                                        45.91 46.28 46.59 the three blows of the approved bar 7
   bars 24-27  47.73  PAYOFF            the hook with everything; blow at 49.09, cymbal at 51.36, two small lights at 52.27 and 52.50, at 53.18 the saxophone repeats the trumpet's words: his double
   bars 28-30  55.00  the hook once more, its last bar three beats long: the fourth beat is the first beat of the song. It loops
-A = ORIGINAL GROOVE EXTENDED: the approved arrangement, layer by layer.   B = STRONGER SECOND DROP: a fill into 33.18, a bass that jumps in octaves in every hole between the kicks, a second bass under it, more hands, tambourine, open hats."""
+A = ORIGINAL GROOVE EXTENDED: the approved arrangement, layer by layer.   B = STRONGER SECOND DROP: a fill into 33.18, then a harder kick, a louder bass with a real electric bass on top of it, brass stabs, tambourine and open hats; bars 20-22 stay on the hook."""
 import os, sys
 sys.path.insert(0, os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + "/../../full/source"))
 import v2_full as F
@@ -40,8 +40,9 @@ STAB = {0: "..........789...", 1: "..........789...", 2: "..........78.78.", 3: 
 APPROVED = {2: "......7...8...8.", 3: "..8...7.......8."}
 
 
+KICK = kick(49., 95, 320, .026, .006, .080, .076, .40, 1.8, .30, .25, "l2")
 EV = dict(piano={}, horns={}, bass={})
-OPT = dict(sing=1, bass="accent", low="growl", hands=0, flip=1, toms=0)                              # what version B is made of (try.py compares other choices)
+OPT = dict(sing=1, bass="plain", low="growl", hands=0, flip=1, toms=0)                              # what version B is made of (try.py compares other choices)
 
 BASE = None
 
@@ -74,7 +75,7 @@ def play(ver):
         if swap: [B.add("saw", saws(e["m"], e["d"] * .8, e["v"], e["frm"], 480, 2600, .10, .25), e["t"], 1.15) for e in L(A.REPLY[f])]
         # ---- the row behind: short and low, on the words of the answer
         for s, v in grid(STAB[f] if (b in FIRE or hot or full or swap or f == 7) else APPROVED.get(f, "......7.......8.")):
-            if s < cut: B.add("shell", shells(ns(SHELL["D7" if into and s > 11 else H[s // 8]]), .09, v, s + b), C.t(b, s) - .008, .92 if b >= 16 else 1.)
+            if s < cut: B.add("shell", shells(ns(SHELL["D7" if into and s > 11 else H[s // 8]]), .09, v, s + b), C.t(b, s) - .008, 1.46 if hot else .92 if b >= 16 else 1.)
         for s, v in grid("................" if f == 7 else "..8...7...8...7."):
             if s < cut:
                 for j, x in enumerate(ns(CH["D7" if into and s > 11 else H[s // 8]])): y, o = piano(x, .08, v, s + j, 0., .07); B.add("comp", y, C.t(b, s) + o + .004 * j)
@@ -84,20 +85,21 @@ def play(ver):
         # ---- bass
         T = dict(octave=BASS_B, accent=BASS_C, plain=BASS_A)[OPT["bass"]] if hot and f != 7 and not end else BASS_A; tx = T["end"] if end else T[f].replace("{n}", "D2 1. >G1" if nxt0 else "Bb1 1. >C2").replace("{w}", "F#1" if nxt0 else "Bb1"); tx = tx.replace("11 .9 F2 .95", "11 .9 G2 .95").replace("11 .85 F2 1.", "11 .85 G2 1.") if f == 0 and (b in FIRE or hot and b in DROP2) else tx
         for i, e in enumerate([e for e in L(tx) if not (into and e["s"] > 11)]):                             # B: the bass leaves the last beat before the drop to the kick and the tune
-            note("bass", e); B.add("bass", elastic(e["m"], e["d"] * .92, e["to"], None, e["v"], idx=2.1 if not hot else 2.7, tau=.085, floor=.45, sub=1.15), e["t"], 1.15 if hot else 1.06 if b >= 16 else 1.); B.add("wood", st(stand(e["m"], e["d"] * .9, e["v"], i + b)), e["t"] - .004, 1.3 if hot else 1.)
+            note("bass", e); B.add("bass", elastic(e["m"], e["d"] * .92, e["to"], None, e["v"], idx=2.1 if not hot else 2.7, tau=.085, floor=.45, sub=1.15), e["t"], 1.29 if hot else 1.06 if b >= 16 else 1.); B.add("wood", st(stand(e["m"], e["d"] * .9, e["v"], i + b)), e["t"] - .004, 1.3 if hot else 1.)
             if hot and OPT["low"] == "donk": B.add("donk", donk(e["m"], min(e["d"] * .85, .16), None, None, e["v"], bark=2.6, sub=.3), e["t"])
             if hot and OPT["low"] == "growl": B.add("donk", st(growl(e["m"], min(e["d"] * .9, .30), e["v"], i + b)), e["t"] - .004)
         # ---- drums: the approved kit, then more of it
+        if hot: [B.add("kick", KICK, C.t(b, s), .19) for s in (0, 4, 8, 12) if s < cut]                    # the same drum, 1.5 dB more
         for s in (4, 12):
-            if s < cut: B.add("clap", clap(b * 2 + s // 12, .95, .9, .6, .5, .9), C.t(b, s), 1.1 if hot else 1.)
+            if s < cut: B.add("clap", clap(b * 2 + s // 12, .95, .9, .6, .5, .9), C.t(b, s), .85 if hot else 1.)
         if full and not big_ or hot and OPT["hands"]:
             for s, v in grid(".......4......35" if big_ else ".......3.......4"):
                 if s < cut: B.add("clap", clap(b * 3 + s, 1., 1., .15, 0., .6), C.t(b, s), v)
         if f == 3 and not end: B.add("snap", clap(9, 1., .0, .0, 0., 1.), C.t(b, 14), .8)
         for s in range(cut):
             v = (.6, .22, 0., .5)[s % 4]
-            if v: B.add("hats", st(hat(v, s + b), -.25), C.t(b, s))
-            if s % 4 == 2: B.add("hats", st(hat(1. if s % 8 == 6 else .8, s + b, s % 8 == 6 or full or hot or b in DROP2), .2), C.t(b, s))
+            if v: B.add("hats", st(hat(v, s + b), -.25), C.t(b, s), 1.26 if hot else 1.)
+            if s % 4 == 2: B.add("hats", st(hat(1. if s % 8 == 6 else .8, s + b, s % 8 == 6 or full or hot or b in DROP2), .2), C.t(b, s), 1.26 if hot else 1.)
             B.add("shaker", st(shaker((.45, .3, .85, .55)[s % 4], s + b), .5), C.t(b, s) - .004)
         for s, v in grid("8...7..58...7..5"):
             if s < cut: B.add("ride", st(rms1(hp(S.drum("ride", .8, idx=s, length=.22), 3000), .04) * v, .45), C.t(b, s), 1.3 if full or hot else 1.)
@@ -122,3 +124,5 @@ def play(ver):
 
 
 SPEC = {**F.SPEC, "qhorn": dict(l=-16.2, soft=10, hp=200, at=(16, 20), eq=(("peak", 700, .8, -1.5), ("peak", 3000, .8, -2.)), hall=-18, room=-14), "donk": dict(l=-19.0, hp=70, lp=2600, mono=1, at=(16, 20), dip=(.9, .03, .05)), "tamb": dict(l=-33, hp=3500, at=(24, 28), room=-14), "bell": dict(l=-30, hp=800, at=(23, 24), hall=-10)}
+LEVELS_B = dict(qhorn=-19.2, tamb=-29.)                                                               # these two are levelled on the second drop itself
+def spec(ver): return SPEC if ver == "a" else {k: {**v, "l": LEVELS_B[k]} if k in LEVELS_B else v for k, v in SPEC.items()}

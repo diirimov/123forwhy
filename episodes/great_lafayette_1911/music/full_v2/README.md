@@ -5,7 +5,7 @@ Order of 2026-12-27: `../../BRIEF_MUSIC_V2.md`. Two complete songs, 60.000 s, 13
 | File (episode folder) | Idea |
 |---|---|
 | `LAFAYETTE_V2A_ORIGINAL_GROOVE_EXTENDED.wav` | the approved arrangement carried through, layer by layer |
-| `LAFAYETTE_V2B_STRONGER_SECOND_DROP.wav` | a fill into 33.18 s, then a jumping bass, more hands, tambourine and open hats; the hook never leaves |
+| `LAFAYETTE_V2B_STRONGER_SECOND_DROP.wav` | a fill into 33.18 s, then a harder kick, a louder bass with a real electric bass on top, brass stabs, tambourine and open hats; the hook never leaves |
 
 Here: the same two without the narrator, and `cues/*_BEATMAP.json` (every note, kick, clap and accent, for the animation).
 
@@ -18,7 +18,7 @@ Here: the same two without the narrator, and `cues/*_BEATMAP.json` (every note, 
 | Bars | Time | A | B |
 |---|---|---|---|
 | 12-15 | 25.91 | the hook; short brass answers, trumpet and saxophone together; more accents in the bass | the same, trumpet and saxophone double the piano; the last beat is a fill with the four notes that open the song |
-| 16-19 | 33.18 | second drop: hook in unison of piano, trumpet and saxophone | the same with octave bass in every gap between the kicks |
+| 16-19 | 33.18 | second drop: hook in unison of piano, trumpet and saxophone | the same, harder: kick +1.5 dB, bass +2 dB, electric bass, brass stabs, open hats |
 | 20-22 | 40.45 | the approved second phrase, brass asks, piano answers | the hook with changed roles: brass asks, piano answers |
 | 23 | 45.91 | three blows of the approved bar 7: 45.91, 46.28, 46.59 | same |
 | 24-27 | 47.73 | payoff: hook with everything; blow at 49.09, cymbal at 51.36, two bells at 52.27 and 52.50, at 53.18 the saxophone repeats the trumpet's words (his double) | same, stronger bass |
@@ -27,4 +27,6 @@ Here: the same two without the narrator, and `cues/*_BEATMAP.json` (every note, 
 One key from the first note to the last, a kick on every beat, no stop, no fade, no piano alone.
 
 ## Rebuild
-`python3 source/render_rev.py a` (or `b`), about 4.5 minutes and 7 GB of memory each: never both at once. It uses the engine in `../full/source` without changing it. Checks: `diag.py` (hook, loudness), `loopcheck.py` (seam, pulse, true peak), `sync.py` (moments of the film), `clash.py a|b` (dissonances), `balance.py DIR a|b` (parts, needs `--tmp DIR`).
+`python3 source/render_rev.py a` (or `b`), about 4.5 minutes and 7 GB of memory each: never both at once. It uses the engine in `../full/source` without changing it. The first sketches of B (`try.py`, `judge.py`, `faders.py`) had a bass jumping in octaves, clipped brass and extra claps; a trained listener (MusicCoCa) heard "video game" and gave them -10 against -4.5 for the approved drop, so the singing answers and the approved bass figure came back.
+
+Checks: `diag.py` (hook, loudness), `loopcheck.py` (seam, pulse, true peak), `sync.py` (moments of the film), `clash.py a|b` (dissonances), `balance.py DIR a|b` (parts, needs `--tmp DIR`), `tone.py` (octave bands against the first 15 s, phone speaker, AAC), `verify.py` (the delivered files).
