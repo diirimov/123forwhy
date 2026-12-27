@@ -25,7 +25,7 @@
 | Pulse (repeat after one beat / half a bar) | .50 / .37 | .48 / .36 |
 | Likeness of the two in the ear of a music network | | .98 of 1 |
 
-The drop itself is 0.4 dB louder than in V1 (-10.4 against -10.8 LUFS); on a phone speaker the drop as a whole is 0.5 dB softer. True peak -1.9 dB, after AAC 128k -1.0 dB. All 45 notes of the tune are found in the mix; the narrator is written down word for word by a speech recogniser, also on a simulated phone and with street noise. All this is measurement: the machine that made this cannot hear.
+The drop itself is 0.4 dB louder than in V1 (-10.4 against -10.8 LUFS); on a phone speaker the drop as a whole is 0.5 dB softer. True peak -1.9 dB, after AAC 128k -1.0 dB. All 47 notes of the tune are found in the mix; the narrator is written down word for word by a speech recogniser, also on a simulated phone and with street noise. All this is measurement: the machine that made this cannot hear.
 
 ## Rebuild
 `cd source && python3 render.py` (about 60 s, bit-identical; needs `../samples`, `../narration` and the original in `../../previews`). `v1_1_swing.py` the score, `brass.py` the horns, `flu.py` the rest of the band.
