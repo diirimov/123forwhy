@@ -43,8 +43,8 @@ for t in (13.752, 13.943): put('dry', t, woodtap(), 0.27 if t < 13.8 else 0.22, 
 for t in (24.056, 24.247): put('dry', t, woodtap(0.98), 0.27 if t < 24.1 else 0.22, -0.1)
 put('dry', 15.10, cloth(0.35), 0.06)
 t = KB(13, 2) + 0.013
-for i in range(7): put('dry', t + i * BT, grassstep(), 0.13, -0.2); put('dry', t + i * BT + 0.03, grassstep(), 0.11, 0.2); put('dry', t + i * BT + 0.12, cloth(0.3), 0.035, 0.2)
-put('dry', 17.55, woodtap(0.8), 0.13, -0.2); put('dry', 17.78, grassstep(), 0.16, -0.2); put('dry', 17.92, grassstep(), 0.12, -0.1); put('dry', 19.33, woodtap(0.75), 0.05, -0.1)
+for i in range(6): put('dry', t + i * BT, grassstep(), 0.13, -0.2); put('dry', t + i * BT + 0.03, grassstep(), 0.11, 0.2); put('dry', t + i * BT + 0.12, cloth(0.3), 0.035, 0.2)
+put('dry', 17.55, woodtap(0.8), 0.13, -0.2); put('dry', 17.70, cloth(0.25), 0.05, -0.2); put('dry', 17.83, grassstep(), 0.20, -0.2); put('dry', 18.08, grassstep(), 0.17, -0.1); put('dry', 18.30, grassstep(), 0.13, -0.1); put('dry', 18.95, woodtap(0.78), 0.05, -0.1); put('dry', 19.52, woodtap(0.75), 0.06, -0.1)
 put('air', 20.4, fade(bed(8.6, 300, 2200, 0.4), 0.8, 0.8), 0.030, 0.2); put('air', 20.4, fade(bed(8.6, 1200, 5200, 0.7), 0.8, 0.8), 0.012, -0.4); put('dry', 22.2, cloth(0.3, (900, 4000)), 0.04); put('dry', 24.62, woodtap(0.72), 0.05, -0.1)
 for t, f in ((16.1, 3900), (21.3, 3500), (23.2, 4100), (30.4, 3600)): put('air', t, bird(f, 3), 0.010, R.uniform(-.7, .7))
 # ---- youth
@@ -55,9 +55,9 @@ put('dry', 33.24, cloth(0.25), 0.035); put('dry', 33.95, cloth(0.35), 0.035)
 put('air', 34.1, fade(bed(7.3, 250, 1800, 0.35), 1.0, 0.5), 0.026, -0.2); lap = fade(bed(7.3, 200, 900, 1.1, 0.95), 1.0, 0.5); put('air', 34.1, lap, 0.020, 0.3); put('dry', 37.2, cloth(0.45), 0.030); put('dry', 39.7, cloth(0.7), 0.035); put('dry', 39.9, plates(0.4, 3, 0.85), 0.028)
 # ---- the hall, the night
 put('hall', KB(36) + 0.10, slipper(), 0.20); put('hall', KB(37, 2) + 0.10, boot(), 0.10, 0.1); put('hall', KB(38, 1) + 0.25, cloth(0.5), 0.05); put('hall', KB(39, 1) + 0.32, plates(0.5, 5), 0.060, -0.1); put('hall', KB(40) + 0.35, plates(0.5, 4, 0.9), 0.055)
-put('air', 46.7, fade(bed(5.0, 180, 900, 0.3), 0.8, 0.8), 0.030); put('hall', KB(41) + 0.02, plates(0.3, 4, 0.9), 0.07, -0.2)
+put('air', 46.7, fade(bed(5.0, 180, 900, 0.3), 0.8, 0.8), 0.030); put('hall', KB(41) + 0.02, plates(0.3, 4, 0.9), 0.07, -0.2); put('hall', KB(41) + 0.55, plates(0.2, 3, 0.8), 0.05, -0.3)
 for i in range(3): put('hall', KB(41) + BT * (i + 1) - 0.0763, slipper(), 0.22, 0.3)
-put('dry', 48.45, cloth(0.5), 0.030); put('dry', 48.95, plates(0.3, 3, 0.9), 0.022); put('dry', 51.0, cloth(0.5), 0.022)
+put('dry', 48.45, cloth(0.5), 0.030); put('dry', 49.02, plates(0.3, 3, 0.9), 0.030); put('dry', 51.0, cloth(0.5), 0.022)
 # ---- the wedding again
 put('nave', KB(46) + 0.04, plates(0.32, 9, 1.1), 0.12)
 n0 = int(np.ceil((KB(46, 2) + 0.0229) / ST))
