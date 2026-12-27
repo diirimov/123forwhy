@@ -27,4 +27,4 @@ POSTFN.push((ctx, t) => { if (t < TT.a - 0.001 || t > TT.b) return; const fit = 
         // water that ran off with the blow, and the last drops
         for (let j = 0; j < 4; j++) { const st = 0.05 + 0.22 * j + 0.2 * hash(i * 5 + j), w = u - st; if (w < 0 || w > 0.62) continue; const dx = (hash(i * 9 + j * 3) - 0.5) * q.w * fit * 0.8, hang = Math.min(1, w / 0.2), y = Y + 4 + 9 * hang + (w > 0.2 ? 900 * (w - 0.2) ** 2 : 0); chDrop(ctx, X + dx, y, (3.5 + 3.5 * hash(i + j * 7)) * hang, 1.4, (1 - w / 0.62) * (1 - out)); } });
     { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(ctx, 1010, 1250, 20, 520, [[0, `rgba(255,150,60,${0.17 * fl * (1 - out)})`], [1, 'rgba(255,120,40,0)']]); ctx.fillRect(400, 900, 680, 800); ctx.restore(); } });
-POSTFN.push((ctx, t) => s2Front(ctx, t));
+POSTFN.push((ctx, t) => wfFront(ctx, t));
