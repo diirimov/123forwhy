@@ -141,7 +141,7 @@ function arFig(T, p, o = {}) { const ph = p.ph || 0, l = p.lg || 0, w = T.wind ?
 // ---------------------------------------------------------------- pictures of a man, each painted when it is first needed
 const AR_N = 24, arWork = (k, w, h) => { const c = pooled('ar_' + k, w, h); return c; };
 // which way the elbows of those who stumble point: chosen by measuring, so that no elbow jumps
-const OPE = { ar5R: [-0.5, -0.5, -0.9], ar5L: [0.5, -0.5, -0.9], leFL: [0.5, -0.5, -0.9], ar7L: [0.5, -0.5, -0.9], ar7R: [-0.5, -0.5, -0.9] };
+const OPE = { ar5R: [-0.4, 0, -0.6], ar5L: [1, -0.3, -0.6], leFL: [0.7, -0.3, 0.1], ar7R: [-0.15, -0.3, -1], ar7L: [0.4, -0.3, 0.1] };
 const AR_ST = [], arWipe = M => { for (const R of M.values()) for (const q of [R, R.pre, R.body, R.over, R.back, R.front]) if (q && q.c) for (const c of [q.c, q.m1, q.m2]) if (c) c.width = c.height = 0; M.clear(); };
 // a shot keeps only its own men in memory: the pictures of all other stores are thrown away (they are painted again if somebody asks)
 function arKeep(S) { for (const q of AR_ST) if (q !== S) for (const z of [q, q.far]) if (z && z.B.size + z.H.size) { arWipe(z.B); arWipe(z.H); } }
