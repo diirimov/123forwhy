@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const cv=document.getElementById('c'),ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);_litN=0;ctx.fillStyle='#b89a78';ctx.fillRect(0,0,W,H);
+ const pg=Math.floor(t+1e-6),fr=t-pg;
+ if(pg===0){const id=['okel','akel','opio','lamu'][Math.round(fr*10)];[0,.15,.35,.55,.75,1.0].forEach((p,i)=>litLayer(ctx,c=>ndHead(c,id,(i%3)*350+190,340+Math.floor(i/3)*640,.76,Object.assign({pitch:p,yaw:i==1?.3:i==4?-.3:0},i<1?PF.look:i<3?PF.dull:PF.gone),LT.yard,t),LIGHT.yard(t)));
+  ctx.fillStyle='#000';}
+ if(pg===3){const id=['okel','ma','akel','lamu','opio','gran','papa'][Math.round(fr*10)];litLayer(ctx,c=>{ndHead(c,id,300,520,1.25,PF[id=='ma'?'care':'look'],LT.home,t);ndHead(c,id,780,1250,1.25,Object.assign({pitch:.62,yaw:.25},PF.dull),LT.home,t);},LIGHT.home(t));}
+ if(pg===1){const ids=['okel','akel','opio','lamu'];ids.forEach((id,i)=>litLayer(ctx,c=>ndFig(c,{x:0,y:100,z:560,f:2300,hy:900},{id,x:(i-1.5)*62,z:0,yaw:(i-1.5)*.12,pose:PZ({}),face:PF.look,Lt:LT.yard},t),LIGHT.yard(t)));}
+ if(pg===2){const ids=['ma','papa','gran'];ids.forEach((id,i)=>{litLayer(ctx,c=>ndFig(c,{x:0,y:100,z:560,f:1700,hy:1250},{id,x:(i-1)*80,z:0,yaw:(1-i)*.2,pose:PZ({}),face:PF.mild,Lt:LT.home},t),LIGHT.home(t));litLayer(ctx,c=>ndHead(c,id,190+350*i,420,.76,i?PF.care:PF.care,LT.home,t),LIGHT.home(t));});}
+};
+</script></body></html>

@@ -1,0 +1,2 @@
+// node tools/ask.js "JS expression"  -> value from the live film page (timings of props, positions)
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage(); await p.goto('file://' + require('path').resolve(__dirname, '../film.html')); await p.evaluate(async () => { await window.ready; }); console.log(JSON.stringify(await p.evaluate(process.argv[2]))); await b.close(); })();
