@@ -24,3 +24,9 @@
 > муызка одобрена давай к анимации (...) The latest approved DEADLY SWING soundtrack is officially approved.
 - LOCKED: `music/previews_v1_1/SPANISH_FLU_V1_1_DEADLY_SWING.wav` (md5 24216ad2a63f34af7a89033b10deb8bb).
 - Ordered (`BRIEF_OPENING.md`): the song extended to 60 s, and only the first 15 s of the film. Stop after the opening preview; the other 45 s wait for approval.
+- Delivered the same day: `music/full/SPANISH_FLU_FULL_SOUNDTRACK.wav` (60.000 s) and `SPANISH_FLU_OPENING_PREVIEW_15S_1080P60.mp4`. No verdict yet; the other 45 s are not started.
+### Lessons
+- A face for the closest shots is worth its own portrait (`film/src/cl_set.js`): the colour of the illness is a map of how early each spot turns, so it spreads instead of fading in. Pure blue looked like a fantasy creature; grey-mauve skin with blue lips and ears reads as illness.
+- Breath on the mirror must never lie on the lips when the lips are the story.
+- Crowd smiles: wide grins on every face look creepy. Five characters of joy (closed smile, squeezed eyes, shout, crooked, open) chosen by the seed.
+- The picture inside a pupil must cover the pupil: scale it by the smaller of 1 and pupil radius / half the frame width.
