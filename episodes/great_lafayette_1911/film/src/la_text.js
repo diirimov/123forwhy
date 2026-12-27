@@ -22,7 +22,7 @@ POSTFN.push((ctx, t) => { if (t < TTL.a - 0.001 || t > TTL.out + 0.2) return; co
     ctx.restore(); });
 // ---------------------------------------------------------------- captions. The place and the last word are the brief's; between them the spoken line, as in every episode
 const RD = '#ff5a46', GD = '#f2c063';
-cap(0.08, 1.24, ['1911 \u2014 SCOTLAND'], ['1911'], { hlCol: GD, size: 78 });
+cap(0.08, 1.24, ['1911 \u2014 SCOTLAND'], ['1911'], { hlCol: GD, size: 78, y: 1512 });
 cap(1.38, 2.66, ['a magician died', 'in a theater fire.'], ['fire'], { hlCol: RD, size: 72, wordTimes: [[1.36, 1.36, 1.46], [1.80, 1.90, 1.95, 2.29]] });
 cap(2.76, 3.50, ['They found', 'his body'], [], { size: 72, wordTimes: [[2.72, 2.83], [3.09, 3.24]] });
 cap(3.60, 3.965, ['TWICE.'], ['TWICE'], { hlCol: RD, size: 124 });
