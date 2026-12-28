@@ -1,0 +1,54 @@
+{
+"text": "In 1913, one word killed seventy-three people.",
+"spoken": "In nineteen thirteen, one word killed seventy-three people.",
+"voice": "Kokoro bm_george",
+"start": 0.014,
+"end": 3.407,
+"words": [
+[
+"in",
+0.0,
+0.12
+],
+[
+"nineteen",
+0.12,
+0.56
+],
+[
+"thirteen",
+0.56,
+1.35
+],
+[
+"one",
+1.35,
+1.51
+],
+[
+"word",
+1.51,
+1.83
+],
+[
+"killed",
+1.83,
+2.18
+],
+[
+"seventy",
+2.18,
+2.63
+],
+[
+"three",
+2.63,
+2.9
+],
+[
+"people",
+2.9,
+3.44
+]
+]
+}
