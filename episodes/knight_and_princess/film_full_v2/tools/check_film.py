@@ -3,7 +3,7 @@
 import subprocess as sp, sys, json, math, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 f, mix, mus = sys.argv[1:4]; KB = lambda n, b=0: 0.013 + n * 1.144915 + b * 1.144915 / 3; fr = lambda a: math.ceil((a - 1e-5) * 60)
-CUTS = [206, 344, 481, 619, 756, 791, 849, 963, 1032, 1215, 1272, 1352, 1421, 1604, 1742, 1810, 1856, 1948, 2085, 2131, 2177, 2222, 2337, 2406, 2474, 2543, 2589, 2657, 2680, 2749, 2841, 2955, 3047, 3115, 3207, 3253, 3322, 3436]; BLACK = 3600; near = lambda i: any(abs(i - c) <= 1 for c in CUTS)
+CUTS = [206, 344, 481, 619, 756, 791, 849, 963, 1032, 1215, 1272, 1352, 1421, 1604, 1742, 1810, 1856, 1948, 2085, 2131, 2177, 2222, 2337, 2406, 2474, 2543, 2589, 2657, 2680, 2749, 2841, 2955, 3047, 3115, 3207, 3253, 3281, 3322, 3436]; BLACK = 3600; near = lambda i: any(abs(i - c) <= 1 for c in CUTS) or 3253 <= i <= 3259 or 3314 <= i <= 3322 or i in (1238, 3230, 3231, 3241, 3242, 3264, 3265, 3276)  # the gold light into and out of the memory; the knocks, which shake helmet and plate for a frame
 p = json.loads(sp.check_output(['ffprobe', '-v', 'error', '-count_packets', '-show_streams', '-show_format', '-of', 'json', f])); v = [s for s in p['streams'] if s['codec_type'] == 'video'][0]; ok = True
 def t(name, good, info=''):
     global ok; ok &= bool(good); print('ok  ' if good else 'BAD ', name, info)

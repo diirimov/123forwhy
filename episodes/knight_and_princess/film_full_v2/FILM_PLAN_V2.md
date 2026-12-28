@@ -29,11 +29,14 @@ Bodies were flat rounds laid on each other, faces were discs that could turn onl
 ## Rules found while making V2
 - The turn of a hand is spread over three joints of the forearm (36 %, 72 %, 100 %) and one side of the half turn is always chosen (`r3_body.js`); before that sleeves pinched and flickered.
 - Long hair keeps to its own shoulder (`part` in `r3Hair`) and ignores arms that are raised: no locks over the mouth, no scarf of hair in the run.
+- The inner side of the elbow is carried round with the bend (`r3_body.js`); taken from the upper arm it turned over at a right angle, and hands jumped 10 to 30 cm in one frame.
+- The elbow turns about the line shoulder - wrist no faster than an arm can (`a.qp`: 0.07 to 0.125 rad per step of 1/120 s); a wrist close to its own shoulder makes it whip. So hands go to a helmet from the front, and a sword is wound up over the far shoulder.
+- A tender gesture needs about half a second on the screen, and the answer (his lids) comes after the touch.
 - A helmet is carried with the hands on its two sides, front toward the one who will wear it; it turns while it is lifted.
 - Contact shade needs many weak samples on a spiral with a small jitter; few strong ones leave ghosts of the silhouette on the skin.
 - The double tap has one hand shape (`TAPF2`), one rhythm (first beat of the bar and the eighth after) and one direction in all three places: 20.621 / 20.812, 53.824 / 54.015, 54.397 / 54.588 s.
 - The boy lifts his flap with the hand beside the temple; the knight's hand goes to the same place at 55.9 and stops short.
 
 ## Checks
-`tools/draft.js` every fifth frame without blur for judging movement · `tools/lk.sh`, `tools/crop.js` stills and details · `tools/onion.sh` frames out of the rendered pieces · `tools/check_film.py FILM MIX MUSIC` format, length, sound in place, cuts, jumps, single frames that pop · `tools/clash.js` names used twice.
+`tools/draft.js` every fifth frame without blur for judging movement · `tools/lk.sh`, `tools/crop.js` stills and details · `tools/onion.sh` frames out of the rendered pieces · `tools/check_film.py FILM MIX MUSIC` format, length, sound in place, cuts, jumps, single frames that pop · `tools/clash.js` names used twice · `tools/jerk.js "S2A,S3F"` single-frame jumps and whips measured on the skeletons, in cm: run it before every render.
 
