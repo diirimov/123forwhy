@@ -3,7 +3,7 @@
 import subprocess as sp, sys, json, math, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 f, mix, mus = sys.argv[1:4]; KB = lambda n, b=0: 0.013 + n * 1.144915 + b * 1.144915 / 3; fr = lambda a: math.ceil((a - 1e-5) * 60)
-CUTS = [206, 344, 481, 619, 756] + [fr(x) for x in (KB(13), KB(13, 2), KB(16), KB(18), KB(20), KB(22), KB(25), KB(26, 1), KB(27, 1), KB(28), KB(29), KB(30), KB(32), KB(34), KB(36), KB(37), KB(37, 2), KB(38, 1), KB(39, 1), KB(40), KB(41), KB(42), KB(44), KB(45), KB(46), KB(46, 2), KB(48), KB(48, 2), KB(49, 1), KB(49, 2), KB(50, 1), KB(51), KB(52))]; BLACK = CUTS[-1]; near = lambda i: any(abs(i - c) <= 1 for c in CUTS)
+CUTS = [206, 344, 481, 619, 756] + [fr(x) for x in (KB(11, 1.5), KB(12, 1), KB(14), KB(15), KB(17, 2), KB(18, 1.5), KB(19, 2), KB(20, 2), KB(23, 1), KB(25, 1), KB(26, 1), KB(27), KB(28, 1), KB(30, 1), KB(31), KB(31, 2), KB(32, 1), KB(34), KB(35), KB(36), KB(37), KB(37, 2), KB(38, 2), KB(39), KB(40), KB(41, 1), KB(43), KB(44, 1), KB(45, 1), KB(46, 2), KB(47, 1), KB(47, 2.25), KB(48, 1), KB(50))]
 p = json.loads(sp.check_output(['ffprobe', '-v', 'error', '-count_packets', '-show_streams', '-show_format', '-of', 'json', f])); v = [s for s in p['streams'] if s['codec_type'] == 'video'][0]; ok = True
 def t(name, good, info=''):
     global ok; ok &= bool(good); print('ok  ' if good else 'BAD ', name, info)

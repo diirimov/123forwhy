@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="_lab.js"></script><script>
+window.ready=(async()=>{initPost();for(const f of FILM_INITS)if(typeof window[f]==='function')window[f]();})();
+window.prof=t=>{const c=document.getElementById('c');window.NOMB=1;kpFrame(c,t);kpFrame(c,t);const X=r3Init(),g=X.g,px=new Uint8Array(4),R={};const fin=()=>{g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);};
+ const wrap=(o,n,l)=>{const f=o[n];o[n]=function(...a){fin();const s=performance.now();const r=f.apply(this,a);fin();R[l]=(R[l]||0)+performance.now()-s;R[l+'#']=(R[l+'#']||0)+1;return r;};return()=>o[n]=f;};
+ const names=['r3Draw','r3Ground','r3FigItems','r3PropItems','r3Face','r3Items'];const orig={};for(const n of names){orig[n]=window[n]||eval(n);}
+ const u=[];for(const n of names)u.push(wrap(window,n,n));const s=performance.now();kpFrame(c,t);c.getContext('2d').getImageData(0,0,1,1);R.total=performance.now()-s;u.forEach(f=>f());for(const k in R)R[k]=Math.round(R[k]);return R;};
+</script></body></html>

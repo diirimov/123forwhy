@@ -37,38 +37,45 @@ def bird(f, n): y = [];  [y.extend([np.sin(2 * np.pi * np.cumsum(f * R.uniform(.
 # ---- the opening
 for i in range(1, 7): t = ST * i - 0.0687; put('nave', t, slipper(), 0.30, 0.0); put('nave', t + 0.05, cloth(0.42), 0.050, 0.1)
 put('nave', 3.95, cloth(0.5, (400, 2400)), 0.05, -0.2); put('nave', 6.05, plates(0.5, 5), 0.070, 0.1); put('nave', 6.20, plates(0.55, 8, 1.15), 0.085, 0.0); put('nave', 6.78, plates(0.3, 3, 0.9), 0.05, 0.05)
-# ---- childhood: grass, wind, running
-w = fade(bed(9.0, 350, 2600, 0.5), 0.9, 1.2); put('air', 12.45, w, 0.030, -0.3); put('air', 12.45, fade(bed(9.0, 500, 4200, 0.6), 0.9, 1.2), 0.022, 0.4)
-for t in (13.752, 13.943): put('dry', t, woodtap(), 0.27 if t < 13.8 else 0.22, -0.1)
-for t in (24.056, 24.247): put('dry', t, woodtap(0.98), 0.27 if t < 24.1 else 0.22, -0.1)
-put('dry', 15.10, cloth(0.35), 0.06)
-t = KB(13, 2) + 0.013
-for i in range(6): put('dry', t + i * BT, grassstep(), 0.13, -0.2); put('dry', t + i * BT + 0.03, grassstep(), 0.11, 0.2); put('dry', t + i * BT + 0.12, cloth(0.3), 0.035, 0.2)
-put('dry', 17.55, woodtap(0.8), 0.13, -0.2); put('dry', 17.70, cloth(0.25), 0.05, -0.2); put('dry', 17.83, grassstep(), 0.20, -0.2); put('dry', 18.08, grassstep(), 0.17, -0.1); put('dry', 18.30, grassstep(), 0.13, -0.1); put('dry', 18.95, woodtap(0.78), 0.05, -0.1); put('dry', 19.52, woodtap(0.75), 0.06, -0.1)
-put('air', 20.4, fade(bed(8.6, 300, 2200, 0.4), 0.8, 0.8), 0.030, 0.2); put('air', 20.4, fade(bed(8.6, 1200, 5200, 0.7), 0.8, 0.8), 0.012, -0.4); put('dry', 22.2, cloth(0.3, (900, 4000)), 0.04); put('dry', 24.62, woodtap(0.72), 0.05, -0.1)
-for t, f in ((16.1, 3900), (21.3, 3500), (23.2, 4100), (30.4, 3600)): put('air', t, bird(f, 3), 0.010, R.uniform(-.7, .7))
+# ---- childhood: grass, wind, running (film V2)
+w = fade(bed(13.8, 350, 2600, 0.5), 0.9, 1.2); put('air', 12.45, w, 0.030, -0.3); put('air', 12.45, fade(bed(13.8, 500, 4200, 0.6), 0.9, 1.2), 0.020, 0.4)
+put('dry', 13.20, woodtap(0.7), 0.030, -0.1); put('dry', 13.30, cloth(0.35), 0.040, -0.1); put('dry', 13.80, cloth(0.35), 0.050, 0.1); put('dry', 13.84, woodtap(0.75), 0.035, 0.1)
+for n in range(37, 42): t = 0.013 + n * BT; put('dry', t, grassstep(), 0.14, -0.2); put('dry', t - 0.03, grassstep(), 0.10, 0.2); put('dry', t + 0.12, cloth(0.3), 0.035, 0.2)
+put('dry', 16.18, grassstep(), 0.22, -0.2); put('dry', 16.30, cloth(0.35), 0.055, -0.1); put('dry', 16.42, grassstep(), 0.17, -0.1); put('dry', 16.60, grassstep(), 0.13, 0.1); put('dry', 16.66, grassstep(), 0.11, -0.1); put('dry', 16.45, woodtap(0.72), 0.045, 0.3)
+put('dry', 17.30, cloth(0.4), 0.035, 0.1); put('dry', 17.95, cloth(0.35), 0.030, 0.0); put('dry', 18.33, woodtap(0.62), 0.12, -0.1); put('dry', 18.71, woodtap(0.70), 0.13, -0.1); put('dry', 18.76, woodtap(0.85), 0.07, -0.1)
+for t in (KB(18), KB(18, 0.5)): put('dry', t, woodtap(0.98), 0.30 if t < 20.7 else 0.25, 0.0)
+put('dry', 21.36, woodtap(0.8), 0.030, -0.1); put('dry', 21.62, woodtap(0.72), 0.060, -0.1); put('dry', 22.55, grassstep(), 0.06, -0.1); put('dry', 22.66, cloth(0.4), 0.035, 0.1); put('dry', 23.0, cloth(0.3), 0.022, 0.0)
+for t, f in ((13.9, 3900), (17.4, 3500), (19.5, 4100), (22.9, 3700), (27.0, 3600), (29.8, 3900)): put('air', t, bird(f, 3), 0.010, R.uniform(-.7, .7))
+put('air', 24.6, fade(bed(1.9, 900, 5200, 0.8), 0.7, 0.8), 0.014, -0.2)
 # ---- youth
-for t in (KB(25, 1), KB(25, 2)): d = T(0.3); put('dry', t, lp(noise(0.3), 500) * np.exp(-d / 0.03) * 1.6 + bp(noise(0.3), 900, 3800) * np.exp(-d / 0.02) * 0.35, 0.16, 0.2); put('dry', t - 0.09, cloth(0.2, (900, 3000)), 0.05)
-put('dry', KB(26) + 0.14, boot(), 0.10, -0.1)
-for i in range(3): put('dry', KB(28) + BT * (i + 1) - 0.0458, gravel(), 0.10, -0.1); put('dry', KB(28) + BT * (i + 1) - 0.03, gravel(), 0.07, 0.15)
-put('dry', 33.24, cloth(0.25), 0.035); put('dry', 33.95, cloth(0.35), 0.035)
-put('air', 34.1, fade(bed(7.3, 250, 1800, 0.35), 1.0, 0.5), 0.026, -0.2); lap = fade(bed(7.3, 200, 900, 1.1, 0.95), 1.0, 0.5); put('air', 34.1, lap, 0.020, 0.3); put('dry', 37.2, cloth(0.45), 0.030); put('dry', 39.7, cloth(0.7), 0.035); put('dry', 39.9, plates(0.4, 3, 0.85), 0.028)
-# ---- the hall, the night
-put('hall', KB(36) + 0.10, slipper(), 0.20); put('hall', KB(37, 2) + 0.10, boot(), 0.10, 0.1); put('hall', KB(38, 1) + 0.25, cloth(0.5), 0.05); put('hall', KB(39, 1) + 0.32, plates(0.5, 5), 0.060, -0.1); put('hall', KB(40) + 0.35, plates(0.5, 4, 0.9), 0.055)
-put('air', 46.7, fade(bed(5.0, 180, 900, 0.3), 0.8, 0.8), 0.030); put('hall', KB(41) + 0.02, plates(0.3, 4, 0.9), 0.07, -0.2); put('hall', KB(41) + 0.55, plates(0.2, 3, 0.8), 0.05, -0.3)
-for i in range(3): put('hall', KB(41) + BT * (i + 1) - 0.0763, slipper(), 0.22, 0.3)
-put('dry', 48.45, cloth(0.5), 0.030); put('dry', 49.02, plates(0.3, 3, 0.9), 0.030); put('dry', 51.0, cloth(0.5), 0.022)
+for t in (KB(24), KB(24, 1.5)): d = T(0.3); put('dry', t, lp(noise(0.3), 500) * np.exp(-d / 0.03) * 1.6 + bp(noise(0.3), 900, 3800) * np.exp(-d / 0.02) * 0.35, 0.16, 0.2); put('dry', t - 0.09, cloth(0.2, (900, 3000)), 0.05)
+put('dry', KB(24) - 0.03, boot(), 0.09, -0.1); put('dry', KB(25, 0.25) - 0.08, cloth(0.25, (900, 3000)), 0.05); put('dry', KB(25, 0.25) + 0.09, boot(), 0.12, 0.0); put('dry', KB(25, 0.25) + 0.52, gravel(), 0.06, -0.1); put('dry', 29.18, cloth(0.35), 0.030, 0.1); put('dry', 30.22, cloth(0.4), 0.032, 0.0)
+# summer rain: a fine hiss outside the crown, single drops from the leaves
+rn = fade(bed(8.6, 1800, 7200, 0.8, 0.35), 0.5, 0.35); rn2 = fade(bed(8.6, 500, 2600, 0.6, 0.4), 0.5, 0.35); k = np.interp(np.arange(len(rn)) / SR, [0, 1.6, 5, 8.6], [1, 1, .55, .35]); put('air', KB(27) - 0.25, rn * k, 0.034, -0.45); put('air', KB(27) - 0.25, rn2 * k, 0.020, 0.35)
+for c in np.sort(R.uniform(KB(27), KB(34) - 0.2, 46)): put('dry', c, bp(noise(0.03), 1200, 5200) * np.exp(-T(0.03) / 0.004), 0.020 * R.uniform(.3, 1), R.uniform(-.8, .8))
+for n in range(81, 84): t = 0.013 + n * BT; put('dry', t, grassstep(), 0.13, -0.3); put('dry', t - 0.02, grassstep(), 0.10, 0.0); put('dry', t + 0.1, cloth(0.3), 0.045, -0.1)
+put('dry', 32.75, cloth(0.4), 0.026, 0.0); put('dry', 35.30, cloth(0.4), 0.022, 0.0); put('dry', 37.4, cloth(0.7), 0.024, 0.0)
+# ---- the hall: parchment, half a step in steel, the fist, the bow
+put('hall', KB(34) + 0.25, cloth(0.7, (2200, 8000)), 0.030, -0.3); put('hall', KB(35) + 0.05, cloth(0.5, (2200, 8000)), 0.024, -0.3); put('hall', KB(34, 2) + 0.05, cloth(0.45), 0.035, 0.0); put('hall', KB(37, 2) + 0.14, plates(0.42, 6, 0.95), 0.070, 0.1); put('hall', KB(37, 2) + 0.46, boot(), 0.16, 0.1); put('hall', KB(37, 2) + 0.80, plates(0.35, 4, 0.9), 0.045, 0.1); put('dry', KB(38, 2) + 0.02, plates(0.30, 7, 1.1), 0.060, 0.0); put('hall', KB(39) + 0.20, plates(0.65, 6, 0.9), 0.062, 0.2); put('hall', KB(39) + 0.25, cloth(0.6, (400, 2400)), 0.035, 0.2)
+# ---- the balcony
+put('air', 45.6, fade(bed(6.5, 180, 900, 0.3), 0.6, 0.7), 0.034); put('air', 45.6, fade(bed(6.5, 700, 3000, 0.4), 0.6, 0.7), 0.012, 0.3)
+put('hall', KB(40) + 0.12, plates(0.35, 5, 0.9), 0.055, -0.2); put('hall', KB(40) + 0.45, plates(0.5, 6, 1.0), 0.060, -0.2); put('hall', KB(40) + 1.18, plates(0.25, 3, 0.8), 0.045, -0.3)
+for t in (45.98, 46.47, 46.80): put('hall', t, slipper(), 0.20, 0.35); put('hall', t + 0.05, cloth(0.35), 0.030, 0.3)
+put('dry', 47.45, cloth(0.45), 0.030, 0.0); put('dry', 48.3, cloth(0.6), 0.022, 0.0); put('dry', 49.32, cloth(0.5), 0.045, 0.0); put('dry', 49.62, plates(0.30, 3, 0.85), 0.035, -0.1); put('dry', 50.35, plates(0.75, 6, 0.85), 0.045, 0.0); put('dry', 51.05, cloth(0.6, (500, 2600)), 0.034, 0.0)
 # ---- the wedding again
-put('nave', KB(46) + 0.04, plates(0.32, 9, 1.1), 0.12)
-n0 = int(np.ceil((KB(46, 2) + 0.0229) / ST))
-for i in range(n0, n0 + 9):
-    t = ST * i - 0.0229
-    if t < 58.4: g = 1.0 if t < 56 else 0.6; put('nave', t, slipper(), 0.24 * g, -0.05); put('nave', t - 0.02, boot(), 0.13 * g, 0.15); put('nave', t + 0.05, cloth(0.42), 0.045 * g)
-if True:                                                                          # the guests: soft gloved hands, far away under the vault, no voices
-    n = 120
-    for c in R.uniform(KB(46, 2), 56.0, n): put('nave', c, bp(noise(0.05), 700, 2400) * np.exp(-T(0.05) / 0.008), 0.012 * R.uniform(.4, 1), R.uniform(-1, 1))
-for t in (KB(49), KB(49, 0.5)): put('dry', t, steeltap(), 0.31 if t < 56.2 else 0.26, 0.05); put('nave', t, steeltap(), 0.10)
-for t in (13.752, 13.943): put('air', KB(49, 1) + 0.085 + t - 13.752, woodtap(), 0.13 if t < 13.8 else 0.11, -0.1)
+for k in range(91, 95):
+    t = (k * 0.5 - 0.30) * 1.144915
+    if t > 51.8: put('nave', t, slipper(), 0.24, 0.1); put('nave', t - 0.02, boot(), 0.13, 0.3); put('nave', t + 0.05, cloth(0.42), 0.045, 0.1)
+for c in R.uniform(KB(45, 1), KB(47), 70): put('nave', c, bp(noise(0.05), 700, 2400) * np.exp(-T(0.05) / 0.008), 0.011 * R.uniform(.4, 1), R.uniform(-1, 1))
+put('dry', 53.30, cloth(0.35), 0.025, 0.1)
+for t in (KB(47), KB(47, 0.5)): put('dry', t, steeltap(), 0.33 if t < 53.9 else 0.28, 0.0); put('nave', t, steeltap(), 0.10)
+for t in (KB(47, 1.5), KB(47, 2)): put('air', t, woodtap(0.98), 0.20 if t < 54.5 else 0.17, 0.0)
+put('air', KB(47, 1), fade(bed(1.2, 350, 2600, 0.5), 0.15, 0.2), 0.026, 0.0); put('air', 54.92, woodtap(0.72), 0.030, 0.0)
+put('dry', KB(48, 1) + 0.06, plates(0.55, 7, 0.95), 0.060, -0.2); put('dry', KB(48, 1) + 1.10, plates(0.6, 5, 0.85), 0.045, -0.2)
+for k in range(5): put('nave', KB(48, 1) + 0.18 + k * 0.5725, slipper(), 0.10 * (1 - 0.13 * k), 0.4); put('nave', KB(48, 1) + 0.16 + k * 0.5725, boot(), 0.07 * (1 - 0.13 * k), 0.5)
+# ---- his breath inside the helmet: held, shaking, let go. Air only, no voice
+def breath(d, lo, hi, shake): t = T(d); e = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.3 * (1 - shake * 0.5 * (1 + np.sin(2 * np.pi * (6.5 * t + 0.8 * np.sin(2 * np.pi * 1.3 * t))))); return (bp(noise(d), lo, hi) + 0.5 * bp(noise(d), lo * 0.55, lo * 1.1)) * e
+put('dry', KB(50) + 0.18, breath(0.62, 700, 2600, 0.55), 0.030, 0.0); put('dry', KB(50) + 1.42, breath(1.05, 450, 1700, 0.60), 0.034, 0.0)
 # ---- rooms
 def room(sec, lo, hi, pre): t = T(sec); h = np.stack([bp(R.standard_normal(len(t)), lo, hi) * 10 ** (-3 * t / sec) for _ in range(2)], 1); h[:int(pre * SR)] = 0; return h / np.sqrt((h ** 2).sum(0))
 def wet(x, h): return np.stack([fftconvolve(x[:, c], h[:, c])[:len(x)] for c in (0, 1)], 1)
