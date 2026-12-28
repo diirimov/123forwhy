@@ -52,7 +52,8 @@ Everything is drawn on a flat canvas as in V1: contour, flat tone with one soft 
 - `tools/check_film.py` on the delivered file: size, length, 60 fps, sound in place and equal to V1's mix, no black, no frozen frame, no jump inside a shot.
 
 ## Rules learned
-- An arm that folds past about 105 degrees cannot be one contour: upper arm first, forearm over it (`hdLimbDraw`).
+- An arm that folds past about 105 degrees cannot be one contour: upper arm first, forearm over it (`hdLimbDraw`). The change between the two drawings is a soft blend, at an angle where no pose rests; a hard switch flickered on the bench.
+- Ornament callbacks (`in`) must draw on the canvas they are given: while two drawings blend it is a layer, not the picture.
 - Hair over a raised arm: the upper arm stays under the hair as painted, only forearm and hand are painted again before it.
 - Fingers that change from behind to before another hand never do so by sorting alone: `hdEmerge` (they grow out of the gap), `hdOver` (they open and sink back).
 - A finger that leaves the back of the hand needs a soft root (`hdRoot`), or it looks like a peg.
