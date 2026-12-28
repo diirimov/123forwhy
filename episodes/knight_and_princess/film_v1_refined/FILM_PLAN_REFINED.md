@@ -24,19 +24,20 @@ Everything is drawn on a flat canvas as in V1: contour, flat tone with one soft 
 | Time | Scene | Change |
 |---|---|---|
 | 0.00 | cathedral, knight, prince, eyes, first tap, meadow | V1's shots kept; hands and the children's sleeves redrawn |
-| 14.90 | hands join | new: her hand arrives, fingertips first, slides into the palm, his fingers wake and close over it |
+| 14.90 | hands join | new: her hand arrives, fingertips first, slides into the palm, his thumb closes over it, his fingers carry it from below |
 | 15.66 | run | more in profile, real push-off, heel up, knee drive, hips sink over the standing foot, body leans, free arm swings from the shoulder |
 | 18.33 | helmet | both her hands hold it (one behind it, one on the wood); he dips under the weight; two fingers lift the visor |
-| 20.62 | oak | tunic over the raised knee, fists on the grip of the sword (not on the blade) |
+| 20.62 | oak | the raised thigh comes out from under a real hem (V1 let it melt into the tunic), fists on the grip of the sword (not on the blade) |
 | 25.20 | promise | two little fingers hook round each other, the rest folded in the palms; they grow up while they hold |
 | 28.64 | yard | wind-up over the shoulder, step in, hips and chest go with the blow |
 | 30.16 | balcony | arm and hand before the mouth |
 | 32.07 | walk | weight goes from foot to foot, planted feet, turned a little to each other |
 | 33.22 | dusk hands | nearly touch, draw back, one finger reaches first, then her fingers slide between his |
 | 34.36 | bench | chests turned to each other, joined hands on her lap, the daisy between two fingers and behind his ear, the second hand closes over; his shoulder gives way under her head, his head comes to hers |
+| 42.38 | king | he holds the deed: fingers behind the sheet, thumbs on its edge |
 | 43.90 | the news | her smile goes slowly, the breath stops, the shoulders sink, the grip tightens until the knuckles show |
 | 45.05 | knight | turns his head to her, holds one breath, lets it go, lowers the eyes |
-| 46.96 | helmet off | shoulders rise with it, one hand carries it, the other opens toward her |
+| 46.96 | helmet off | shoulders rise with it, one hand carries it down and keeps it under the arm, the other opens toward her |
 | 48.10 | foreheads | drawn new, see `fr_close.js` |
 | 50.39 | parting | palms first, fingers slide, two fingertips hold for a moment, nothing |
 | 51.53 | ring | thumb and first finger carry it along the ring finger |
@@ -45,7 +46,16 @@ Everything is drawn on a flat canvas as in V1: contour, flat tone with one soft 
 | 57.26 | eyes | the breath stops when he knows it |
 | 58.79 | tear | he lets the breath go; the film ends on this picture at 60.000, without black |
 
+## Checks
+- Every ordered timestamp side by side with V1; every second as a strip of frames; hand close-ups at full size.
+- One outside review of the first complete draft: 19 faults with time and place (torn sleeve when an arm folds all the way, a finger that changed layer in one frame, eyes that did not close, a visor that rose by itself, a flat tunic over the knee ...). All were traced to their cause and drawn anew, then the film was rendered a second time.
+- `tools/check_film.py` on the delivered file: size, length, 60 fps, sound in place and equal to V1's mix, no black, no frozen frame, no jump inside a shot.
+
 ## Rules learned
+- An arm that folds past about 105 degrees cannot be one contour: upper arm first, forearm over it (`hdLimbDraw`).
+- Hair over a raised arm: the upper arm stays under the hair as painted, only forearm and hand are painted again before it.
+- Fingers that change from behind to before another hand never do so by sorting alone: `hdEmerge` (they grow out of the gap), `hdOver` (they open and sink back).
+- A finger that leaves the back of the hand needs a soft root (`hdRoot`), or it looks like a peg.
 - A hand is placed by the point that touches (`hdPin`, `hdPinF`), never by its wrist.
 - An arm that holds something behind another person is painted before that person (`skip` + `hdRedo`).
 - Foreheads: his head 22° forward, hers nearly level; found by moving the two contours together until the brows touch and the noses keep 18 px.
