@@ -18,6 +18,7 @@ Everything is drawn on a flat canvas as in V1: contour, flat tone with one soft 
 |---|---|
 | `hd_hand.js` | The hand. Six builds (man, lady, teenage boy, boy, girl, old man), palm, four fingers of different length and a thumb with its own joint; knuckles, creases, webs, nails, contact shadow. Poses are sets of finger bends, always reached through in-between poses with each finger a little later than the last. Two hands are sorted finger by finger, so that they can interlock. It replaces every hand of the film, also in the approved opening |
 | `hd_arm.js` | Sleeve and arm: sloping shoulder, pointed elbow, crease inside, folds, tapering forearm; seams and hair locks over the shoulder instead of melting edges |
+| `hd_seat.js` | The two of them seated, from the waist down: cape on the bench, faulds, tassets and knee cops; a gown over two knees that falls over the edge of the bench |
 | `fr_close.js` | The farewell in profile (48.10): bending necks, hair that keeps hanging down when the head tilts, all poses |
 
 ## Scene by scene
@@ -52,6 +53,7 @@ Everything is drawn on a flat canvas as in V1: contour, flat tone with one soft 
 - `tools/check_film.py` on the delivered file: size, length, 60 fps, sound in place and equal to V1's mix, no black, no frozen frame, no jump inside a shot.
 
 ## Rules learned
+- Somebody who sits needs a drawn lap: hips, thighs that come toward us, knees lit from above and a shadow under them. Without the hips the legs belong to nobody. Two people side by side must not have their knees in the same place.
 - An arm that folds past about 105 degrees cannot be one contour: upper arm first, forearm over it (`hdLimbDraw`). The change between the two drawings is a soft blend, at an angle where no pose rests; a hard switch flickered on the bench.
 - Ornament callbacks (`in`) must draw on the canvas they are given: while two drawings blend it is a layer, not the picture.
 - Hair over a raised arm: the upper arm stays under the hair as painted, only forearm and hand are painted again before it.
