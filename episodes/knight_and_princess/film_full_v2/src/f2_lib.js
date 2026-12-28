@@ -26,7 +26,9 @@ const skinP = (G, fig, x, y, d = 0) => { const U = fig.head.U, f = fig.head.f, p
 const wristFor = (G0, k, at, d, n, x = 7, y = 0, z = -1.5) => { const A = G0.A[k], s = G0.Z.hand, fx = V3.n(d), pn = V3.n(V3.a(n, fx, -V3.d(n, fx))), q = Q4.frame(A.X, V3.m(A.N, -1), fx, pn); const l = V3.a(V3.a(V3.m(A.X, x * s), A.Y, y * s), A.N, z * s); return V3.s(at, Q4.r(q, l)); };
 const holdArm = (G0, k, at, d, n, o = {}) => Object.assign({ at: wristFor(G0, k, at, d, n, o.x, o.y, o.z), w: 1, hd: [d, n], hw: 1 }, o.pole ? { pole: o.pole } : {});
 // mixes two arms (free -> placed)
-const armMix = (a, b, k) => { if (k <= 0) return a; const o = Object.assign({ sw: 0.05, ab: 0.12, tw: 0.3, el: 0.3 }, a, b, { w: (b.w ?? 1) * k, hw: (b.hw ?? 1) * k }); return o; };
+// from one shape of the hand to another; k 0..1
+const hMix = (a, b, k) => { const A = handPose(a || {}), B = handPose(b); return { f: A.map((r, i) => r.map((x, j) => lerp(x, B[i][j] ?? 0, clamp(k)))) }; };
+const armMix = (a, b, k) => { if (k <= 0) return a; const o = Object.assign({ sw: 0.04, ab: 0.10, tw: 0.15, el: 0.18 }, a, b, { w: (b.w ?? 1) * k, hw: (b.hw ?? 1) * k }); return o; };
 const ease = (t, a, d) => smoother(clamp((t - a) / d));
 const soft01 = (t, a, b) => smooth(clamp((t - a) / (b - a)));
 const bell = (t, a, w) => Math.exp(-(((t - a) / w) ** 2));
