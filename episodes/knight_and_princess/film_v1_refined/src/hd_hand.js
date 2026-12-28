@@ -95,3 +95,7 @@ const hdPin = (o, q, T) => { const G = hdHand(Object.assign({}, o, { x: 0, y: 0,
 const hdSleeve = (ctx, G, o) => { const A = G.o.arm || {}; sleeveOver(ctx, G.o.x, G.o.y, A.a ?? G.o.a, G.s, Object.assign({ w: G.K.wr / 31 }, o)); };
 const hdW = (t, i, a = 0.02, ph = 0) => a * Math.sin(t * 1.7 + i * 1.3 + ph);
 const hdLive = (p, t, a = 0.02, ph = 0) => { const q = hdPose(p); return { f: q.f.map((r, i) => [r[0], r[1] + hdW(t, i, a, ph), r[2] + hdW(t, i + 2, a, ph), r[3]]), th: q.th.map((v, i) => v + (i > 2 ? hdW(t, i, a * 0.6, ph) : 0)) }; };
+
+// the same with a point that depends on the pose (a knuckle, a finger tip): f(G) -> own coordinates
+const hdPinF = (o, f, T) => { const G = hdHand(Object.assign({}, o, { x: 0, y: 0, z: 0 })), p = G.at(f(G)); return hdHand(Object.assign({}, o, { x: T[0] - p[0], y: T[1] - p[1], z: (T[2] ?? 0) - p[2] })); };
+const hdKmix = (a, b, k) => Object.fromEntries(Object.keys(HDK.m).map(q => [q, lerp(HDK[a][q], HDK[b][q], k)]));
