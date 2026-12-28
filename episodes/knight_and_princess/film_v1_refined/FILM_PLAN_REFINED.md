@@ -1,16 +1,55 @@
-# THE KNIGHT AND THE PRINCESS · V1 2D refined (director's cut), 60.000 s, 1080x1920, 60 fps
+# THE KNIGHT · V1, 2D director's cut: what changed against V1
 
-Order word for word: `../BRIEF_V1_2D_REFINED.md`. Base: a copy of `../film_full/` (V1), which stays untouched, as does V2. Nothing of V2 (`r3_*`, `f2_*`) is used: everything is drawn with the 2D canvas: contour, flat tone, soft shade, pen.
-Sound: V1's own mix, sample for sample. So every action that has a sound keeps its time.
+Order: `../BRIEF_V1_2D_REFINED.md`. Base: a copy of `../film_full/` (V1), not of V2. Nothing of V2 is used. V1 and V2 stay as they were.
+Same characters, faces, costumes, painted sets, colours, light, story and song passage as V1. The sound is V1's own mix, sample for sample.
+Everything is drawn on a flat canvas as in V1: contour, flat tone with one soft shadow, pen. No meshes, no 3D rendering.
 
-## What is weak in V1 (whole film looked at in tenths of a second)
-1. Hands: one capsule per finger, the same thickness from root to tip, bent sideways in the picture. Everywhere: grab 14.9, helmet 18.6, promise 25.2, sword, balcony, dusk 33.2, lake, king and deed, the prince's offer, her clenched hands, cheek 48.5, parting 50.4, ring 51.5, taps 56.1.
-2. Arms: sleeves like pillows (boy) or planks (girl 18.9, 24.1); the upper arm melts into the hair with a smear (30.8, 37.5, 48.8).
-3. Run 15.7: free arm folded on the chest, body upright, little push-off.
-4. Dusk walk 32.1: two paper figures; lake: elbows at right angles, his face neutral, her hand lies on nothing (40.5).
-5. Royal scene: portraits that hardly move.
-6. Night 48.1: his hand covers his own face, heads slide, no necks; helmet lifted without shoulders.
-7. Memory at 56.5 lasts 0.38 s: too short to be recognised. Black at the end 0.45 s.
+## What was weak in V1 (the whole film looked at in tenths of a second)
+1. Hands: one capsule per finger, the same thickness from root to tip, bent sideways in the picture. Everywhere, from the first joining of hands to the taps.
+2. Arms: sleeves like pillows (boy) or planks (girl); the upper arm melted into the hair with a smear (30.8, 37.5, 48.8).
+3. Run: free arm folded on the chest, body upright, little push-off.
+4. Dusk walk: two paper figures; bench: elbows at right angles, his face neutral, her hand lay on nothing (40.5).
+5. Throne room: portraits that hardly moved.
+6. Last night: his hand covered his own face, heads slid, no necks; helmet lifted without shoulders.
+7. Memory at 56.5: 0.38 s, too short to be recognised. Black at the end: 0.45 s.
 
-## What is done
-`src/hd_hand.js` the drawn hand · then scene by scene (table below)
+## New drawing tools (all in `src/`)
+| File | What it draws |
+|---|---|
+| `hd_hand.js` | The hand. Six builds (man, lady, teenage boy, boy, girl, old man), palm, four fingers of different length and a thumb with its own joint; knuckles, creases, webs, nails, contact shadow. Poses are sets of finger bends, always reached through in-between poses with each finger a little later than the last. Two hands are sorted finger by finger, so that they can interlock. It replaces every hand of the film, also in the approved opening |
+| `hd_arm.js` | Sleeve and arm: sloping shoulder, pointed elbow, crease inside, folds, tapering forearm; seams and hair locks over the shoulder instead of melting edges |
+| `fr_close.js` | The farewell in profile (48.10): bending necks, hair that keeps hanging down when the head tilts, all poses |
+
+## Scene by scene
+| Time | Scene | Change |
+|---|---|---|
+| 0.00 | cathedral, knight, prince, eyes, first tap, meadow | V1's shots kept; hands and the children's sleeves redrawn |
+| 14.90 | hands join | new: her hand arrives, fingertips first, slides into the palm, his fingers wake and close over it |
+| 15.66 | run | more in profile, real push-off, heel up, knee drive, hips sink over the standing foot, body leans, free arm swings from the shoulder |
+| 18.33 | helmet | both her hands hold it (one behind it, one on the wood); he dips under the weight; two fingers lift the visor |
+| 20.62 | oak | tunic over the raised knee, fists on the grip of the sword (not on the blade) |
+| 25.20 | promise | two little fingers hook round each other, the rest folded in the palms; they grow up while they hold |
+| 28.64 | yard | wind-up over the shoulder, step in, hips and chest go with the blow |
+| 30.16 | balcony | arm and hand before the mouth |
+| 32.07 | walk | weight goes from foot to foot, planted feet, turned a little to each other |
+| 33.22 | dusk hands | nearly touch, draw back, one finger reaches first, then her fingers slide between his |
+| 34.36 | bench | chests turned to each other, joined hands on her lap, the daisy between two fingers and behind his ear, the second hand closes over; his shoulder gives way under her head, his head comes to hers |
+| 43.90 | the news | her smile goes slowly, the breath stops, the shoulders sink, the grip tightens until the knuckles show |
+| 45.05 | knight | turns his head to her, holds one breath, lets it go, lowers the eyes |
+| 46.96 | helmet off | shoulders rise with it, one hand carries it, the other opens toward her |
+| 48.10 | foreheads | drawn new, see `fr_close.js` |
+| 50.39 | parting | palms first, fingers slide, two fingertips hold for a moment, nothing |
+| 51.53 | ring | thumb and first finger carry it along the ring finger |
+| 55.73 | taps | wrist bends back before each knock, the fingers give when they land; she wears the ring |
+| 56.50 | memory | two beats instead of one (0.76 s); taken from the walk away (0.38 s) and from the black at the end |
+| 57.26 | eyes | the breath stops when he knows it |
+| 58.79 | tear | he lets the breath go; the film ends on this picture at 60.000, without black |
+
+## Rules learned
+- A hand is placed by the point that touches (`hdPin`, `hdPinF`), never by its wrist.
+- An arm that holds something behind another person is painted before that person (`skip` + `hdRedo`).
+- Foreheads: his head 22° forward, hers nearly level; found by moving the two contours together until the brows touch and the noses keep 18 px.
+- Hair does not turn with the head: every lock swings back to the plumb line.
+
+## Rebuild
+`tools/pieces.sh WORKDIR "0 1 ... 59" 4`, then `tools/deliver.sh WORKDIR MIX.wav OUT.mp4 SILENT.mp4`, then `tools/check_film.py OUT.mp4 MIX.wav MUSIC.wav`. Stills: `tools/lk.sh`, `tools/crop.js`. Pose sheets of the hands: `lab/hands.html`.
