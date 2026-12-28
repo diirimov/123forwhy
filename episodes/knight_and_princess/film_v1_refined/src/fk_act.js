@@ -1,6 +1,6 @@
 // THE FULL FILM · the clock of the new scenes, how people are put into a set, hands that hold hands
 'use strict';
-const FT = { grab: KB(13), run: KB(13, 2), aid: KB(16), tree: KB(18), crown: KB(20), oath: KB(22), yard: KB(25), balc: KB(26, 1), lad: KB(27, 1), walk: KB(28), touch: KB(29), lake: KB(30), flower: KB(32), rest: KB(34), hall: KB(36), king: KB(37), offer: KB(37, 2), her: KB(38, 1), post: KB(39, 1), night: KB(41), close: KB(42), part: KB(44), ring: KB(45), steel: KB(46), aisle: KB(46, 2), pass: KB(48), flash: KB(49, 1), eyes: KB(49, 2), last: KB(51), black: KB(52) };
+const FT = { grab: KB(13), run: KB(13, 2), aid: KB(16), tree: KB(18), crown: KB(20), oath: KB(22), yard: KB(25), balc: KB(26, 1), lad: KB(27, 1), walk: KB(28), touch: KB(29), lake: KB(30), flower: KB(32), rest: KB(34), hall: KB(36), king: KB(37), offer: KB(37, 2), her: KB(38, 1), post: KB(39, 1), night: KB(41), close: KB(42), part: KB(44), ring: KB(45), steel: KB(46), aisle: KB(46, 2), pass: KB(48), flash: KB(49, 1), eyes: KB(50), away: KB(50, 2), last: KB(51, 1), black: 61 };
 // person standing in a set: X, Y world position of the point under the hips on the floor, s scale (world px per unit)
 const FFL = who => FSZ[FWHO[who].sz].floor;
 const toW = (who, X, Y, s, p) => [X + p[0] * s, Y + (p[1] - FFL(who)) * s], toF = (who, X, Y, s, q, z = 0) => [(q[0] - X) / s, (q[1] - Y) / s + FFL(who), z];
