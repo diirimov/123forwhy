@@ -19,7 +19,8 @@ Everything is drawn on a flat canvas as in V1: contour, flat tone with one soft 
 | `hd_hand.js` | The hand. Six builds (man, lady, teenage boy, boy, girl, old man), palm, four fingers of different length and a thumb with its own joint; knuckles, creases, webs, nails, contact shadow. Poses are sets of finger bends, always reached through in-between poses with each finger a little later than the last. Two hands are sorted finger by finger, so that they can interlock. It replaces every hand of the film, also in the approved opening |
 | `hd_arm.js` | Sleeve and arm: sloping shoulder, pointed elbow, crease inside, folds, tapering forearm; seams and hair locks over the shoulder instead of melting edges |
 | `hd_seat.js` | The two of them seated, from the waist down: cape on the bench, faulds, tassets and knee cops; a gown over two knees that falls over the edge of the bench |
-| `fr_close.js` | The farewell in profile (48.10): bending necks, hair that keeps hanging down when the head tilts, all poses |
+| `ft_face.js`, `ft_close.js` | The farewell (48.10), second drawing: both heads in three-quarter view, drawn only for this shot (contours, eyes with lids that stay arched while they close, noses, lips, hair whose roots melt into the head), and its staging |
+| `fr_close.js` | The first drawing of the farewell, in strict profile. No longer shown; its helpers (hanging hair, steel arm) are still used |
 
 ## Scene by scene
 | Time | Scene | Change |
@@ -39,7 +40,7 @@ Everything is drawn on a flat canvas as in V1: contour, flat tone with one soft 
 | 43.90 | the news | her smile goes slowly, the breath stops, the shoulders sink, the grip tightens until the knuckles show |
 | 45.05 | knight | turns his head to her, holds one breath, lets it go, lowers the eyes |
 | 46.96 | helmet off | shoulders rise with it, one hand carries it down and keeps it under the arm, the other opens toward her |
-| 48.10 | foreheads | drawn new, see `fr_close.js` |
+| 48.10 | foreheads | three-quarter view, the moon large behind them: her hand comes to his cheek, they look at each other, he sinks into the palm and shuts his eyes, bows, the foreheads meet, her eyes close last, one tear. `ft_close.js` |
 | 50.39 | parting | palms first, fingers slide, two fingertips hold for a moment, nothing |
 | 51.53 | ring | thumb and first finger carry it along the ring finger |
 | 55.73 | taps | wrist bends back before each knock, the fingers give when they land; she wears the ring |
@@ -53,6 +54,8 @@ Everything is drawn on a flat canvas as in V1: contour, flat tone with one soft 
 - `tools/check_film.py` on the delivered file: size, length, 60 fps, sound in place and equal to V1's mix, no black, no frozen frame, no jump inside a shot.
 
 ## Rules learned
+- Two strict profiles that face each other look like mannequins, however well each is drawn. Tender scenes: three-quarter view, both eyes visible, heads tilted.
+- A lid that closes must stay arched on its way; blended straight from open to shut it is flat in the middle and looks bored.
 - Somebody who sits needs a drawn lap: hips, thighs that come toward us, knees lit from above and a shadow under them. Without the hips the legs belong to nobody. Two people side by side must not have their knees in the same place.
 - An arm that folds past about 105 degrees cannot be one contour: upper arm first, forearm over it (`hdLimbDraw`). The change between the two drawings is a soft blend, at an angle where no pose rests; a hard switch flickered on the bench.
 - Ornament callbacks (`in`) must draw on the canvas they are given: while two drawings blend it is a layer, not the picture.

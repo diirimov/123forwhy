@@ -4,7 +4,8 @@ A new format: emotional storytelling to a supplied song, no narration, no captio
 
 **V1, 2D director's cut (60.000 s, 3600 frames, 1080x1920, 60 fps): the current film**
 - `BRIEF_V1_2D_REFINED.md` the order, word for word · `film_v1_refined/` source · `film_v1_refined/FILM_PLAN_REFINED.md` what changed against V1, scene by scene, how it is made, checks
-- `THE_KNIGHT_FULL_V1_2D_REFINED_FINAL_SILENT.mp4` picture master. The film with music, `THE_KNIGHT_FULL_V1_2D_REFINED_FINAL_1080P60.mp4`, is not in the repository (see below)
+- `THE_KNIGHT_FULL_V1_2D_REFINED_FINAL_V2_SILENT.mp4` picture master. The film with music, `THE_KNIGHT_FULL_V1_2D_REFINED_FINAL_V2_1080P60.mp4`, is not in the repository (see below)
+- `BRIEF_FAREWELL_CLOSE.md` the order for the farewell at 48.10 s · `THE_KNIGHT_FULL_V1_2D_REFINED_FINAL_SILENT.mp4` is the version before it
 - `THE_KNIGHT_FULL_V1_2D_REFINED_SILENT.mp4` is the version before the correction of the bench (34.36 to 41.23 s)
 - Built on V1, not on V2. Sound: V1's own mix, sample for sample
 
