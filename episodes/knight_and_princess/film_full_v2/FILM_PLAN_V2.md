@@ -25,3 +25,15 @@ Bodies were flat rounds laid on each other, faces were discs that could turn onl
 | 47.33-48.33 | 54.21-55.35 | the meadow: tap tap, flap up, the smile on the strongest accent of the song (bar 48) |
 | 48.33-50 | 55.35-57.26 | match cut: the knight's hand rises to his visor, stops, sinks; she goes on toward her husband |
 | 50-end | 57.26-60.00 | inside the helmet: the lower lid trembles, one tear |
+
+## Rules found while making V2
+- The turn of a hand is spread over three joints of the forearm (36 %, 72 %, 100 %) and one side of the half turn is always chosen (`r3_body.js`); before that sleeves pinched and flickered.
+- Long hair keeps to its own shoulder (`part` in `r3Hair`) and ignores arms that are raised: no locks over the mouth, no scarf of hair in the run.
+- A helmet is carried with the hands on its two sides, front toward the one who will wear it; it turns while it is lifted.
+- Contact shade needs many weak samples on a spiral with a small jitter; few strong ones leave ghosts of the silhouette on the skin.
+- The double tap has one hand shape (`TAPF2`), one rhythm (first beat of the bar and the eighth after) and one direction in all three places: 20.621 / 20.812, 53.824 / 54.015, 54.397 / 54.588 s.
+- The boy lifts his flap with the hand beside the temple; the knight's hand goes to the same place at 55.9 and stops short.
+
+## Checks
+`tools/draft.js` every fifth frame without blur for judging movement · `tools/lk.sh`, `tools/crop.js` stills and details · `tools/onion.sh` frames out of the rendered pieces · `tools/check_film.py FILM MIX MUSIC` format, length, sound in place, cuts, jumps, single frames that pop · `tools/clash.js` names used twice.
+

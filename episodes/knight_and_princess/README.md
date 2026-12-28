@@ -2,6 +2,11 @@
 
 A new format: emotional storytelling to a supplied song, no narration, no captions, no title. Isolated from every other episode.
 
+**Full film V2 (60.000 s, 3600 frames, 1080x1920, 60 fps): the acting rebuilt**
+- `BRIEF_FULL_V2.md` the order, word for word · `film_full_v2/` source · `film_full_v2/FILM_PLAN_V2.md` what changed against V1, shots, how it is made, checks · `film_full_v2/SETS_V2.md` the new sets
+- `THE_KNIGHT_FULL_V2_SILENT.mp4` picture master. The film with music, `THE_KNIGHT_FULL_V2_1080P60.mp4`, is not in the repository (see below)
+- Same song passage as V1. V1's approved opening shots (3.43 s to 12.6 s) are kept as they were
+
 **Full film V1 (60.000 s, 3600 frames, 1080x1920, 60 fps)**
 - `BRIEF_FULL.md` the order, word for word · `film_full/` source · `film_full/FILM_PLAN.md` sound, shots, how it is made · `film_full/SETS.md` the sets
 - `THE_KNIGHT_FULL_V1_SILENT.mp4` picture master. The film with music, `THE_KNIGHT_FULL_V1_1080P60.mp4`, is not in the repository (see below)
