@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'); const { spawn } = require('child_process'); const path = require('path');
 (async () => {
   const [,, a, b, out, page = 'index.html'] = process.argv; const s = +a, e = +b;
-  const br = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+  const br = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   p.setDefaultTimeout(240000); const bad = []; p.on('pageerror', er => bad.push('pageerror ' + er.message)); p.on('requestfailed', r => bad.push('requestfailed ' + r.url())); p.on('console', m => { if (m.type() === 'error') bad.push('console ' + m.text()); });
   const guard = where => { if (bad.length) { console.log('ERR', out, where, bad.join(' | ')); process.exit(1); } };
