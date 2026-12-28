@@ -35,7 +35,7 @@ def bed(d, lo, hi, rate=0.5, dep=0.6):                                          
 def fade(x, a, b): n = len(x); e = np.minimum(1, np.arange(n) / (a * SR)) * np.minimum(1, np.arange(n)[::-1] / (b * SR)); return x * e
 def bird(f, n): y = [];  [y.extend([np.sin(2 * np.pi * np.cumsum(f * R.uniform(.96, 1.06) * (1 + 0.10 * np.sin(np.pi * T(.07) / .07) * R.choice([-1, 1]))) / SR) * np.sin(np.pi * T(.07) / .07) ** 2, np.zeros(int(SR * R.uniform(.03, .09)))]) for _ in range(n)]; return np.concatenate(y)
 # ---- the opening
-for i in range(1, 7): t = ST * i - 0.0687; put('nave', t, slipper(), 0.30, 0.0); put('nave', t + 0.05, cloth(0.42), 0.050, 0.1)
+for t in (0.504, 1.079, 1.650, 2.221, 2.796, 3.367): put('nave', t, slipper(), 0.30, 0.05); put('nave', t + 0.05, cloth(0.42), 0.050, 0.1)
 put('nave', 3.95, cloth(0.5, (400, 2400)), 0.05, -0.2); put('nave', 6.05, plates(0.5, 5), 0.070, 0.1); put('nave', 6.20, plates(0.55, 8, 1.15), 0.085, 0.0); put('nave', 6.78, plates(0.3, 3, 0.9), 0.05, 0.05)
 # ---- childhood: grass, wind, running (film V2)
 w = fade(bed(13.8, 350, 2600, 0.5), 0.9, 1.2); put('air', 12.45, w, 0.030, -0.3); put('air', 12.45, fade(bed(13.8, 500, 4200, 0.6), 0.9, 1.2), 0.020, 0.4)
@@ -60,19 +60,17 @@ put('hall', KB(34) + 0.25, cloth(0.7, (2200, 8000)), 0.030, -0.3); put('hall', K
 # ---- the balcony
 put('air', 45.6, fade(bed(6.5, 180, 900, 0.3), 0.6, 0.7), 0.034); put('air', 45.6, fade(bed(6.5, 700, 3000, 0.4), 0.6, 0.7), 0.012, 0.3)
 put('hall', KB(40) + 0.12, plates(0.35, 5, 0.9), 0.055, -0.2); put('hall', KB(40) + 0.45, plates(0.5, 6, 1.0), 0.060, -0.2); put('hall', KB(40) + 1.18, plates(0.25, 3, 0.8), 0.045, -0.3)
-for t in (45.98, 46.47, 46.80): put('hall', t, slipper(), 0.20, 0.35); put('hall', t + 0.05, cloth(0.35), 0.030, 0.3)
+for t in (45.883, 46.375, 46.87, 47.14): put('hall', t, slipper(), 0.20, 0.35); put('hall', t + 0.05, cloth(0.35), 0.030, 0.3)
 put('dry', 47.45, cloth(0.45), 0.030, 0.0); put('dry', 48.3, cloth(0.6), 0.022, 0.0); put('dry', 49.32, cloth(0.5), 0.045, 0.0); put('dry', 49.62, plates(0.30, 3, 0.85), 0.035, -0.1); put('dry', 50.35, plates(0.75, 6, 0.85), 0.045, 0.0); put('dry', 51.05, cloth(0.6, (500, 2600)), 0.034, 0.0)
 # ---- the wedding again
-for k in range(91, 95):
-    t = (k * 0.5 - 0.30) * 1.144915
-    if t > 51.8: put('nave', t, slipper(), 0.24, 0.1); put('nave', t - 0.02, boot(), 0.13, 0.3); put('nave', t + 0.05, cloth(0.42), 0.045, 0.1)
+for t in (52.325, 52.896): put('nave', t, slipper(), 0.24, 0.1); put('nave', t + 0.033, boot(), 0.13, 0.3); put('nave', t + 0.05, cloth(0.42), 0.045, 0.1)
 for c in R.uniform(KB(45, 1), KB(47), 70): put('nave', c, bp(noise(0.05), 700, 2400) * np.exp(-T(0.05) / 0.008), 0.011 * R.uniform(.4, 1), R.uniform(-1, 1))
 put('dry', 53.30, cloth(0.35), 0.025, 0.1)
 for t in (KB(47), KB(47, 0.5)): put('dry', t, steeltap(), 0.33 if t < 53.9 else 0.28, 0.0); put('nave', t, steeltap(), 0.10)
 for t in (KB(47, 1.5), KB(47, 2)): put('air', t, woodtap(0.98), 0.20 if t < 54.5 else 0.17, 0.0)
 put('air', KB(47, 1), fade(bed(1.2, 350, 2600, 0.5), 0.15, 0.2), 0.026, 0.0); put('air', 54.92, woodtap(0.72), 0.030, 0.0)
 put('dry', KB(48, 1) + 0.06, plates(0.55, 7, 0.95), 0.060, -0.2); put('dry', KB(48, 1) + 1.10, plates(0.6, 5, 0.85), 0.045, -0.2)
-for k in range(5): put('nave', KB(48, 1) + 0.18 + k * 0.5725, slipper(), 0.10 * (1 - 0.13 * k), 0.4); put('nave', KB(48, 1) + 0.16 + k * 0.5725, boot(), 0.07 * (1 - 0.13 * k), 0.5)
+for k, t in enumerate((55.414, 55.989, 56.560, 57.131)): put('nave', t, slipper(), 0.10 * (1 - 0.13 * k), 0.4); put('nave', t + 0.033, boot(), 0.07 * (1 - 0.13 * k), 0.5)
 # ---- his breath inside the helmet: held, shaking, let go. Air only, no voice
 def breath(d, lo, hi, shake): t = T(d); e = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.3 * (1 - shake * 0.5 * (1 + np.sin(2 * np.pi * (6.5 * t + 0.8 * np.sin(2 * np.pi * 1.3 * t))))); return (bp(noise(d), lo, hi) + 0.5 * bp(noise(d), lo * 0.55, lo * 1.1)) * e
 put('dry', KB(50) + 0.18, breath(0.62, 700, 2600, 0.55), 0.030, 0.0); put('dry', KB(50) + 1.42, breath(1.05, 450, 1700, 0.60), 0.034, 0.0)
