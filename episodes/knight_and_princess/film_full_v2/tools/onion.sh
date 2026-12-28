@@ -1,0 +1,3 @@
+#!/bin/bash
+# onion.sh PIECES_DIR OUT.jpg "t1,t2,.." [cell width] [cols] : frames out of the rendered pieces on one labelled sheet (what was really rendered, motion blur included)
+P=$1; O=$2; W=${4:-300}; D=$(mktemp -d); i=0; for t in $(echo $3 | tr , ' '); do s=${t%.*}; f=$(python3 -c "print(round(($t-$s)*60))"); (ffmpeg -v error -y -i $P/p_$s.mp4 -vf "select=eq(n\,$f),scale=$W:-1,drawtext=text='$t':x=6:y=6:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.5" -frames:v 1 $D/$(printf %03d $i).png) & i=$((i+1)); [ $((i%6)) = 0 ] && wait; done; wait; C=${5:-$i}; ffmpeg -v error -y -i $D/%03d.png -vf "tile=${C}x$(((i+C-1)/C))" -frames:v 1 -q:v 3 $O; rm -rf $D
