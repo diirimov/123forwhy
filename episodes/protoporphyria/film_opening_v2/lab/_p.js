@@ -1,0 +1,3 @@
+// lab pages: window.MORE = [...] sets, window.DRAW = (x,t)=>{} ; loads the engine and inits
+document.write('<canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"><\/script>'); document.write('<script>document.write(ENGINE.concat(window.MORE||[]).map(f=>`<script src="src/${f}.js"><\\/script>`).join(""))<\/script>');
+window.ready=new Promise((r,no)=>addEventListener('load',async()=>{try{await jfFonts();initPost();vapInit();matInit();if(window.INIT)await INIT();window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle=window.BG||'#8a8490';x.fillRect(0,0,1080,1920);DRAW(x,t);};r();}catch(e){console.error(e.stack);no(e);}}));

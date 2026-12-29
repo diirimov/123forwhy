@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><script src="lab/_p.js"></script><script>
+window.BG='#b9b2a8';
+const PO=t=>wlRunPose(t/WR.T,{x:WR.v*t});let CL;
+window.DRAW=(x,t)=>{CL=CL||wlClothes('b1',PO,0,1.2,{});const p=PO(t),cam={x:p.x+5,y:92,z:900,f:900*7.6,hy:960,r:0};x.fillStyle='#8f877c';x.fillRect(0,960+92*7.6,1080,600);
+wlFig(x,cam,t,{pose:p,clothes:CL,face:Object.assign({},PF.wlDread),Lt:LT.fair,hood:0,under:(c,J,pr)=>J.legs.forEach(l=>wlFootShadow(c,l,pr))});};
+</script></body></html>

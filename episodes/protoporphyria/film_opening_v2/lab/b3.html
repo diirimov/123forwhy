@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><script src="lab/_p.js"></script><script>
+window.BG='#b9b2a8';
+const PO=t=>wlRunPose(t/WR.T,{x:WR.v*t});let CL;
+window.DRAW=(x,t)=>{CL=CL||wlClothes('b1',PO,0,1.6,{});const T=t,p=PO(T),k=18,cam={x:p.x,y:85,z:900,f:900*k,hy:960,r:0},pr=camPr(cam),J=wlBones(p),G=wcAt(CL.skirt,T);
+for(const [a,b,r,q] of wlColLegs(J)){line(x,[pr(...a),pr(...b)],r*k*2,'rgba(200,80,60,0.25)');}
+0&&G.forEach((R,i)=>{R.forEach((q,j)=>{const s=pr(...q),n=pr(...R[(j+1)%20]);line(x,[s,n],2,q[2]>0?'#000':'#58c');if(i)line(x,[s,pr(...G[i-1][j])],3,q[2]>0?'#000':'#58c');});});R=G[0];};
+let R;</script></body></html>

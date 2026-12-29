@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><script src="lab/_p.js"></script><script>
+window.BG='#b9b2a8';let CL;
+window.DRAW=(x,t)=>{CL=CL||wlClothes('k1',wlFall,10.5,13.3,{drag:2});const p=wlFall(t),k=9.6,cam={x:6,y:72,z:560,f:560*k,hy:960,r:0};x.fillStyle='#8f877c';const pr=camPr(cam);x.fillRect(0,pr(0,0,0)[1],1080,900);
+wlFig(x,cam,t,{pose:p,clothes:CL,face:Object.assign({},t<10.75?PF.wlFlinch:PF.wlAgony),Lt:LT.fair,hood:0,hoodK:1,under:(c,J,pr)=>J.legs.forEach(l=>wlFootShadow(c,l,pr))});};
+</script></body></html>
