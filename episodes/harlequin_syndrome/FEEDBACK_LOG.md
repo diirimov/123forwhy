@@ -14,3 +14,4 @@
 - Rejected in-house: angular border of the flush; straight split on the neck; the main dance held one pose (now a spin under his arm, an opening out, a release); fingernails showing on gloves too pink.
 - Found by `tools/pops.py` on a draft: embroidery and lace renumbered themselves when the cloth turned (now sewn to fixed places), the partner's arm changed layer at 4.60 s, a lock of hair vanished at 12.78 s.
 - Found in the first full render: the hall went black wherever the shutter was open (a cached background kept in `pooled()`, which wipes its canvas at every call); his own head hid the reflection at 12.0 s; the touching hand rose too fast. All fixed, the whole film rendered again.
+- Delivered: `HARLEQUIN_OPENING_PREVIEW_V1_15S_1080P60.mp4`. Known small flaws: in the mirror a blurred guest's head turns from back to face within one frame (11.83 s) and another's hand jumps (12.92 s).
