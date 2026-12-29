@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1500"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#4a4450';x.fillRect(0,0,1920,1500);
+ [['alert',0,0],['dread',0.3,0],['shock',-0.3,1],['wince',0.1,1]].forEach(([f,y,h],i)=>{scHead(x,'wil',250+i*470,420,1.15,Object.assign({},PF[f],{yaw:y,hood:h}),LT.fair,t);});
+ for(let i=0;i<4;i++){const F={id:'wil',x:-150+i*100,z:0,yaw:[0,0.4,-0.5,3.1][i],Lt:LT.fair,face:Object.assign({},PF.alert,{hood:i%2}),pose:PZ({R:{h:[-24,120,26],pose:'open'},L:{h:[26,90,10],pose:'relax',skin:GLOVE}})};scFig(x,{x:20,y:100,z:700,f:2300,hy:1180,r:0},F,t);} };
+</script></body></html>

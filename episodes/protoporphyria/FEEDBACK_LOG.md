@@ -5,3 +5,4 @@
 - 2026-12-29: opening preview and updated soundtrack delivered. Waiting for approval; nothing beyond 15 s is animated.
 - 2026-12-29: OPENING V1 NOT APPROVED (picture); music and narration approved and locked. Order "Major animation revision V2": signature 2D quality, living faces, connected bodies, cloth with weight, rebuilt drop, run (shots A-E), collapse and medical transition; full quality control. Brief: `film_opening_v2/BRIEF_V2.md`.
 - 2026-12-29: opening V2 delivered as `PROTOPORPHYRIA_OPENING_PREVIEW_V2_15S_1080P60.mp4`. Waiting for approval; the full film is not begun.
+- 2026-12-29: OPENING V2 better, not approved: anatomy and acting below the best earlier films. Order "V3 final animation polish": proportions, arm in 3.3-4.6 s, running, collapse 10.3-12 s rebuilt, pain, hood loss, the woman examines his skin. Keep music, narration, hook, captions, grading, eye, marketplace, hand close-up, bloodstream. Brief: `film_opening_v3/BRIEF_V3.md`.

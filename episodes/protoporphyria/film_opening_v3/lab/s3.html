@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>
+document.write(ENGINE.concat(['wr_set','wd_set','ws_shots','wr_shots','wd_shots','px_text']).map(f=>`<script src="src/${f}.js"><\/script>`).join(""));
+window.ready=new Promise((r,no)=>addEventListener('load',async()=>{try{await jfFonts();initPost();vapInit();matInit();textInit();wxInitTown();wxInitLane();wxInitWall();wrInit();wrInitShots();wdInit();wdInitShots();r();}catch(e){console.error(e.stack);no(e);}}));
+</script></body></html>

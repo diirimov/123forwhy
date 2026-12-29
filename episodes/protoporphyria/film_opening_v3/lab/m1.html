@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><script>window.MORE=['lib/mk_set'];window.INIT=()=>{MKH.push({ w: 520, E: 540, T: 900, seed: 71, pl: '#d8c3a0', tm: 1, bays: 4, pat: ['/', 'X', 'X', '\\'], win: [[0, { shut: 1 }], [1, { shut: 1 }], [2, { shut: 1 }], [3, { shut: 1 }]], sh: '#5a4a5e', low: [['win', 0.08, { shut: 1 }], ['door', 0.40, { c: '#4a3a44' }], ['win', 0.72, { shut: 1 }]], gp: null });mkInit();}</script><script src="lab/_p.js"></script><script>
+window.DRAW=(x,t)=>{
+if(t<1){const cam={x:0,y:300,z:lerp(900,-300,t),f:1500,hy:960,r:0},pr=camPr(cam);mkSetFar(x,cam,pr,t);for(const S of MKST.slice().sort((a,b)=>a.z-b.z))if(S.z<cam.z-80){mkStallBack(x,pr,S,t);mkStallFront(x,pr,S,t);}}
+else{const cam={x:t*400-400,y:110,z:620,f:1500,hy:900,r:0},pr=camPr(cam);x.fillStyle='#8a7';x.fillRect(0,0,1080,1920);let X=0;for(const k of [0,5,2,3,1,4]){const c=MK.front[k],p=pr(X+c.cw/2,0,-190);x.drawImage(c,p[0]-c.cw/2*p[2],p[1]-c.ch*p[2],c.cw*p[2],c.ch*p[2]);X+=c.cw-70;}planeRows(x,MK.ground,0,cam.x-600,cam.x+600,-190,480,cam);}};
+</script></body></html>

@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>
+document.write('<script src="scripts.js"><\/script>'); document.write('<script>document.write(FILM_SCRIPTS.map(f=>`<script src="src/${f}.js"><\\/script>`).join(""))<\/script>');
+window.ready=new Promise((r,no)=>addEventListener('load',async()=>{try{ await jfFonts();initPost(); for(const q of filmInits()) (0,eval)(q)(); r(); }catch(e){console.error(e.stack);no(e);} }));
+</script></body></html>
