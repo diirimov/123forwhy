@@ -1,6 +1,10 @@
 # HARLEQUIN SYNDROME
 
-**Stage 1: music previews only. No animation until one version is selected.** Brief: `BRIEF_MUSIC.md`, log: `FEEDBACK_LOG.md`.
+**Stage 2: opening animation preview (0-15 s), awaiting approval. The full film is not started.** Music V3 is approved and locked. Briefs: `BRIEF_MUSIC.md`, `BRIEF_OPENING.md`; log: `FEEDBACK_LOG.md`.
+
+`film_opening/`: `src/hq_*.js` are this film (base and cuts, face, cast, hall, dance, shots 1-4, shots 5-6, text); the rest is the house engine. Stills: `node tools/look.js film.html out.jpg "3.28,9.5" 560 2`. Film: `tools/render_segments.sh film.html 900 OUT 20`, then mux with the approved WAV. One-frame jumps: `tools/pops.py VIDEO`.
+
+## Stage 1: music previews
 
 | File (`music/previews/`) | BPM | Key | Tune | Bass | Drums |
 |---|---|---|---|---|---|

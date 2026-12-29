@@ -7,3 +7,9 @@
 - V1: rosin noise of the violins lowered, kick and bass up, claps down. V3: bass and organ up.
 - Narrator raised 0.9 dB and the band steps back slightly more under him.
 - Evaluated by measurement and listening models, not by human ears.
+
+## Stage 2, round 1: opening animation, 0-15 s (awaiting approval)
+- **Music V3 THE FORBIDDEN BALL approved.** The approved WAV is locked; the picture is cut to it. Brief: `BRIEF_OPENING.md`.
+- DEMONIC FACES: no source on any branch; the "Demonic Dance" of Sleep Paralysis was used as the nearest.
+- Rejected in-house: angular border of the flush; straight split on the neck; the main dance held one pose (now a spin under his arm, an opening out, a release); fingernails showing on gloves too pink.
+- Found by `tools/pops.py` on a draft: embroidery and lace renumbered themselves when the cloth turned (now sewn to fixed places), the partner's arm changed layer at 4.60 s, a lock of hair vanished at 12.78 s.
