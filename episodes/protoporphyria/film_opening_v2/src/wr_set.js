@@ -12,7 +12,7 @@ function wrPlane(ctx, img, A, B, yb, yt, pr, o = {}) { const a = pr(A[0], yb, A[
 const RRC = { pl: '#a88f74', wd: '#5a3f30' };
 function wrCoil(x, X, Y, R, c) { for (let i = 0; i < 5; i++) { mkE(x, X + (i % 2), Y + i * 0.8, R - i * 0.8, (R - i * 0.8) * 1.25); x.lineWidth = 2.4; x.strokeStyle = INK; x.stroke(); x.lineWidth = 1.5; x.strokeStyle = i % 2 ? c : cm(c, '#fff0c0', 0.3); x.stroke(); } }
 const wrHang = (x, L) => { for (const [X, k] of L) { const I = MK.hang[k], h = 1.15; x.drawImage(I, X - I.cw * h / 2, 10, I.cw * h, I.ch * h); } };
-function wrInit() { if (RR.back) return; if (!MK.sack) mkInit();
+function wrInit() { if (RR.back) return; wrInitShots(); if (!MK.sack) mkInit();
     RR.back = mkPic(470, 268, 4, x => { const Y = y => 268 - y; mkPlaster(x, 0, 0, 470, 268, RRC.pl, 41); const r = rngFrom(4); for (let i = 0; i < 26; i++) mkBlot(x, r() < 0.6 ? '#5a3a30' : '#d8b890', 470 * r(), 268 * r(), 24 + 44 * r(), 0.16); for (let i = 0; i < 9; i++) mkHatch(x, 470 * r(), 200 * r(), 60, 30, 18, i, 'rgba(50,24,24,0.3)', { l: 9, w: 0.7 }); mkStone(x, 0, Y(26), 470, 26, ['#7a6a66', '#8a7a72', '#6a5a5a'], 9, { h: 13, w: 26 });
         for (const [a, b, w] of [[[104, 0], [104, 268], 16], [[262, 0], [262, 268], 15], [[404, 0], [404, 268], 16], [[0, 98], [470, 98], 12], [[104, 98], [180, 8], 11], [[404, 104], [330, 262], 11], [[0, 6], [470, 6], 18]]) mkBeam(x, a, b, w, RRC.wd, a[0] + b[1]);
         // a shelf with what he owns
