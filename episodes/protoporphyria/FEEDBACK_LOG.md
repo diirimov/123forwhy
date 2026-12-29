@@ -8,3 +8,4 @@
 - 2026-12-29: OPENING V2 better, not approved: anatomy and acting below the best earlier films. Order "V3 final animation polish": proportions, arm in 3.3-4.6 s, running, collapse 10.3-12 s rebuilt, pain, hood loss, the woman examines his skin. Keep music, narration, hook, captions, grading, eye, marketplace, hand close-up, bloodstream. Brief: `film_opening_v3/BRIEF_V3.md`.
 - 2026-12-29: opening V3 delivered as `PROTOPORPHYRIA_OPENING_PREVIEW_V3_15S_1080P60.mp4`. Waiting for approval; the full film is not begun.
 - 2026-12-29: OPENING V3 APPROVED. Order: full 60 s production, no further approval stops. Brief: `film_full/BRIEF_FULL.md`; music `music/full/`; film `film_full/`.
+- 2026-12-29: full film V1 delivered as `PROTOPORPHYRIA_FULL_V1_1080P60.mp4` (60 s, 1080x1920, native 60 fps, seamless loop). Opening = V3 plus the improvements ordered (hood loss, wall, kneeling and touch, breath, same left hand in the close-ups). Waiting for the verdict.
