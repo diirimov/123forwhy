@@ -13,3 +13,4 @@
 - DEMONIC FACES: no source on any branch; the "Demonic Dance" of Sleep Paralysis was used as the nearest.
 - Rejected in-house: angular border of the flush; straight split on the neck; the main dance held one pose (now a spin under his arm, an opening out, a release); fingernails showing on gloves too pink.
 - Found by `tools/pops.py` on a draft: embroidery and lace renumbered themselves when the cloth turned (now sewn to fixed places), the partner's arm changed layer at 4.60 s, a lock of hair vanished at 12.78 s.
+- Found in the first full render: the hall went black wherever the shutter was open (a cached background kept in `pooled()`, which wipes its canvas at every call); his own head hid the reflection at 12.0 s; the touching hand rose too fast. All fixed, the whole film rendered again.
