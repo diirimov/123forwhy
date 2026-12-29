@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1500"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();matInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#7a7484';x.fillRect(0,0,1920,1500);
+ for(let i=0;i<5;i++){const ph=t*3+i*0.4,p=pxRunP(ph,{lean:0.34,hyaw:-0.1});const F=pxWil(t,{x:-105+i*92,z:0,yaw:i<3?0.75:-0.6,Lt:LT.sun,hood:i%2,face:PF.dread,pose:p,cloak:{wind:[0,-46],beat:0.9,lift:0.5}});scFig(x,{x:20,y:100,z:700,f:2300,hy:440,r:0},F,t);}
+ for(let i=0;i<4;i++){const F=pxWil(t,{x:-100+i*95,z:0,yaw:[0,0.5,-0.4,3.1][i],Lt:LT.sun,hood:[0,1,0,0][i],face:PF.dread,pose:PZ({R:{h:[-14,128,30],pose:'open'},L:{h:[20,92,18],pose:'relax'}})});scFig(x,{x:20,y:100,z:700,f:2300,hy:1130,r:0},F,t);} ['gre','han','els','pip','jor'].forEach((id,i)=>scFig(x,{x:20,y:100,z:700,f:1700,hy:[640,640,640,1300,1300][i],r:0},{id,x:170+(i%3)*62,z:-i*30,yaw:0,Lt:LT.sun,face:PF.dread,pose:PZ({R:{h:[-14,100,24],pose:'open'}})},t)); };
+</script></body></html>

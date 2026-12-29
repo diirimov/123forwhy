@@ -1,2 +1,12 @@
 # PROTOPORPHYRIA
-60 s medical horror film about erythropoietic protoporphyria; medieval Europe, vampire imagery. Phase 1 (music): `music/previews/`. Animation has not begun.
+60 s medical horror film about erythropoietic protoporphyria; medieval Europe. A man of 27 whom the sun hurts, and nobody can see why.
+
+- `music/previews/`: phase 1, three narrated music previews. Version 2, "Cursed Sunlight" (136 BPM), is approved.
+- `music/opening_v2/`: the approved instrumental with the new hook, "In medieval Europe, some people feared the sun more than the darkness." 15 s and continuous versions, beat map, sources (`source/build.py`).
+- `film_opening/`: the first 15 s of the film, 2D canvas animation, every frame a function of the time.
+- `PROTOPORPHYRIA_OPENING_PREVIEW_15S_1080P60.mp4`: the opening preview. It stops in the middle of the medical scene on purpose; the film goes on from there.
+
+Build the preview (from `film_opening/`): `python3 audio/sfx.py`, `tools/render_segments.sh film.html 900 OUT 15`, `tools/deliver_opening.sh OUT/list.txt`, `python3 tools/check_opening.py`. Playwright must be found by node (`NODE_PATH=$(npm root -g)`).
+Look at single moments: `node tools/look.js "film.html#4,6" out.jpg "4.5,5.2" 460`.
+
+Shots in `film_opening/src/`: `ey` eye, `vl` village, `rm` room and shutters, `hd` pain (hand, eyes, teeth, recoil), `ru` lane, `co` collapse and the outside view, `mi` hand, skin, vessel. `px_*` is the shared part (cast, movement, light, text). `src/lib/` holds unchanged copies of sets from earlier films.
