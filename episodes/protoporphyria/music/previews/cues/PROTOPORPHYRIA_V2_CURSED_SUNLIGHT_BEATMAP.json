@@ -1,0 +1,2674 @@
+{
+"name": "PROTOPORPHYRIA_V2_CURSED_SUNLIGHT",
+"bpm": 136,
+"swing": 0.55,
+"beat_s": 0.4411764705882353,
+"bar_s": 1.7647058823529411,
+"drop_s": 3.5294117647058822,
+"preview_s": 15.0,
+"narrator": [
+0.11,
+3.355
+],
+"bars": [
+{
+"bar": -2,
+"t": 0.0
+},
+{
+"bar": -1,
+"t": 1.7647
+},
+{
+"bar": 0,
+"t": 3.5294
+},
+{
+"bar": 1,
+"t": 5.2941
+},
+{
+"bar": 2,
+"t": 7.0588
+},
+{
+"bar": 3,
+"t": 8.8235
+},
+{
+"bar": 4,
+"t": 10.5882
+},
+{
+"bar": 5,
+"t": 12.3529
+},
+{
+"bar": 6,
+"t": 14.1176
+},
+{
+"bar": 7,
+"t": 15.8824
+},
+{
+"bar": 8,
+"t": 17.6471
+},
+{
+"bar": 9,
+"t": 19.4118
+},
+{
+"bar": 10,
+"t": 21.1765
+},
+{
+"bar": 11,
+"t": 22.9412
+}
+],
+"beats": [
+0.0,
+0.4412,
+0.8824,
+1.3235,
+1.7647,
+2.2059,
+2.6471,
+3.0882,
+3.5294,
+3.9706,
+4.4118,
+4.8529,
+5.2941,
+5.7353,
+6.1765,
+6.6176,
+7.0588,
+7.5,
+7.9412,
+8.3824,
+8.8235,
+9.2647,
+9.7059,
+10.1471,
+10.5882,
+11.0294,
+11.4706,
+11.9118,
+12.3529,
+12.7941,
+13.2353,
+13.6765,
+14.1176,
+14.5588,
+15.0,
+15.4412,
+15.8824,
+16.3235,
+16.7647,
+17.2059,
+17.6471,
+18.0882,
+18.5294,
+18.9706,
+19.4118,
+19.8529,
+20.2941,
+20.7353,
+21.1765,
+21.6176,
+22.0588,
+22.5,
+22.9412,
+23.3824,
+23.8235,
+24.2647
+],
+"kicks": [
+3.5294,
+3.9706,
+4.4118,
+4.8529,
+5.2941,
+5.7353,
+6.1765,
+6.6176,
+7.0588,
+7.5,
+7.9412,
+8.3824,
+8.8235,
+9.2647,
+9.7059,
+10.1471,
+10.5882,
+11.0294,
+11.4706,
+11.9118,
+12.3529,
+12.7941,
+13.2353,
+13.6765,
+14.1176,
+14.5588,
+15.0,
+15.4412,
+15.8824,
+16.3235,
+16.7647,
+17.2059,
+17.6471,
+18.0882,
+18.5294,
+18.9706,
+19.4118,
+19.8529,
+20.2941,
+20.7353,
+21.1765,
+21.6176,
+22.0588,
+22.5,
+22.9412,
+23.3824,
+23.8235,
+24.2647
+],
+"events": [
+{
+"bar": -2,
+"step": 0,
+"t": 0.0,
+"what": "the hook on the lute, under the narrator"
+},
+{
+"bar": -1,
+"step": 11,
+"t": 2.989,
+"what": "low strings and hands pull into the drop"
+},
+{
+"bar": 0,
+"step": 0,
+"t": 3.5294,
+"what": "DROP: everything jumps"
+}
+],
+"notes": [
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 0.0,
+"t": 0.0,
+"dur": 0.2007,
+"midi": 76,
+"note": "E5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 2.0,
+"t": 0.2206,
+"dur": 0.1213,
+"midi": 71,
+"note": "B4",
+"vel": 0.75
+},
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 3.0,
+"t": 0.3419,
+"dur": 0.1963,
+"midi": 76,
+"note": "E5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 5.0,
+"t": 0.5625,
+"dur": 0.0993,
+"midi": 71,
+"note": "B4",
+"vel": 0.75
+},
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 6.0,
+"t": 0.6618,
+"dur": 0.1213,
+"midi": 76,
+"note": "E5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 7.0,
+"t": 0.7831,
+"dur": 0.0993,
+"midi": 77,
+"note": "F5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 8.0,
+"t": 0.8824,
+"dur": 0.2007,
+"midi": 79,
+"note": "G5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 10.0,
+"t": 1.1029,
+"dur": 0.1213,
+"midi": 77,
+"note": "F5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 11.0,
+"t": 1.2243,
+"dur": 0.1963,
+"midi": 76,
+"note": "E5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 13.0,
+"t": 1.4449,
+"dur": 0.0993,
+"midi": 74,
+"note": "D5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": -2,
+"step": 14.0,
+"t": 1.5441,
+"dur": 0.2007,
+"midi": 71,
+"note": "B4",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": -1,
+"step": 0.0,
+"t": 1.7647,
+"dur": 0.2007,
+"midi": 81,
+"note": "A5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": -1,
+"step": 2.0,
+"t": 1.9853,
+"dur": 0.1213,
+"midi": 79,
+"note": "G5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": -1,
+"step": 3.0,
+"t": 2.1066,
+"dur": 0.1963,
+"midi": 77,
+"note": "F5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": -1,
+"step": 5.0,
+"t": 2.3272,
+"dur": 0.0993,
+"midi": 76,
+"note": "E5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": -1,
+"step": 6.0,
+"t": 2.4265,
+"dur": 0.2007,
+"midi": 77,
+"note": "F5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": -1,
+"step": 8.0,
+"t": 2.6471,
+"dur": 0.3176,
+"midi": 76,
+"note": "E5",
+"vel": 1.05
+},
+{
+"part": "answer (low strings)",
+"bar": -1,
+"step": 11.0,
+"t": 2.989,
+"dur": 0.0893,
+"midi": 64,
+"note": "E4",
+"vel": 0.8
+},
+{
+"part": "answer (low strings)",
+"bar": -1,
+"step": 12.0,
+"t": 3.0882,
+"dur": 0.1092,
+"midi": 65,
+"note": "F4",
+"vel": 0.85
+},
+{
+"part": "answer (low strings)",
+"bar": -1,
+"step": 13.0,
+"t": 3.2096,
+"dur": 0.0893,
+"midi": 67,
+"note": "G4",
+"vel": 0.9
+},
+{
+"part": "answer (low strings)",
+"bar": -1,
+"step": 14.0,
+"t": 3.3088,
+"dur": 0.1092,
+"midi": 69,
+"note": "A4",
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 2.0,
+"t": 3.75,
+"dur": 0.1092,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 3.0,
+"t": 3.8713,
+"dur": 0.0794,
+"midi": 40,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 5.0,
+"t": 4.0919,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 6.0,
+"t": 4.1912,
+"dur": 0.1809,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 10.0,
+"t": 4.6324,
+"dur": 0.1092,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 11.0,
+"t": 4.7537,
+"dur": 0.0794,
+"midi": 40,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 13.0,
+"t": 4.9743,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 14.0,
+"t": 5.0735,
+"dur": 0.0971,
+"midi": 50,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 15.0,
+"t": 5.1949,
+"dur": 0.0794,
+"midi": 48,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 2.0,
+"t": 5.5147,
+"dur": 0.1092,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 3.0,
+"t": 5.636,
+"dur": 0.0794,
+"midi": 41,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 6.0,
+"t": 5.9559,
+"dur": 0.1092,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 7.0,
+"t": 6.0772,
+"dur": 0.0794,
+"midi": 41,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 9.0,
+"t": 6.2978,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 10.0,
+"t": 6.3971,
+"dur": 0.1809,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 13.0,
+"t": 6.739,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 14.0,
+"t": 6.8382,
+"dur": 0.0971,
+"midi": 40,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 15.0,
+"t": 6.9596,
+"dur": 0.0794,
+"midi": 31,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 2.0,
+"t": 7.2794,
+"dur": 0.1092,
+"midi": 36,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 3.0,
+"t": 7.4007,
+"dur": 0.0794,
+"midi": 48,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 5.0,
+"t": 7.6213,
+"dur": 0.0794,
+"midi": 36,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 6.0,
+"t": 7.7206,
+"dur": 0.1809,
+"midi": 36,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 10.0,
+"t": 8.1618,
+"dur": 0.1092,
+"midi": 31,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 11.0,
+"t": 8.2831,
+"dur": 0.0794,
+"midi": 43,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 13.0,
+"t": 8.5037,
+"dur": 0.0794,
+"midi": 31,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 14.0,
+"t": 8.6029,
+"dur": 0.0971,
+"midi": 50,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 15.0,
+"t": 8.7243,
+"dur": 0.0794,
+"midi": 48,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 2.0,
+"t": 9.0441,
+"dur": 0.1092,
+"midi": 38,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 3.0,
+"t": 9.1654,
+"dur": 0.0794,
+"midi": 50,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 6.0,
+"t": 9.4853,
+"dur": 0.1092,
+"midi": 38,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 7.0,
+"t": 9.6066,
+"dur": 0.0794,
+"midi": 50,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 9.0,
+"t": 9.8272,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 10.0,
+"t": 9.9265,
+"dur": 0.1809,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 13.0,
+"t": 10.2684,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 14.0,
+"t": 10.3676,
+"dur": 0.0971,
+"midi": 40,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 15.0,
+"t": 10.489,
+"dur": 0.0794,
+"midi": 31,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 2.0,
+"t": 10.8088,
+"dur": 0.1092,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 3.0,
+"t": 10.9301,
+"dur": 0.0794,
+"midi": 40,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 5.0,
+"t": 11.1507,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 6.0,
+"t": 11.25,
+"dur": 0.1809,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 10.0,
+"t": 11.6912,
+"dur": 0.1092,
+"midi": 31,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 11.0,
+"t": 11.8125,
+"dur": 0.0794,
+"midi": 43,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 13.0,
+"t": 12.0331,
+"dur": 0.0794,
+"midi": 31,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 14.0,
+"t": 12.1324,
+"dur": 0.0971,
+"midi": 43,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 15.0,
+"t": 12.2537,
+"dur": 0.0794,
+"midi": 41,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 2.0,
+"t": 12.5735,
+"dur": 0.1092,
+"midi": 33,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 3.0,
+"t": 12.6949,
+"dur": 0.0794,
+"midi": 45,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 6.0,
+"t": 13.0147,
+"dur": 0.1092,
+"midi": 33,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 7.0,
+"t": 13.136,
+"dur": 0.0794,
+"midi": 45,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 9.0,
+"t": 13.3566,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 10.0,
+"t": 13.4559,
+"dur": 0.1809,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 13.0,
+"t": 13.7978,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 14.0,
+"t": 13.8971,
+"dur": 0.0971,
+"midi": 40,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 15.0,
+"t": 14.0184,
+"dur": 0.0794,
+"midi": 31,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 2.0,
+"t": 14.3382,
+"dur": 0.1092,
+"midi": 38,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 3.0,
+"t": 14.4596,
+"dur": 0.0794,
+"midi": 50,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 5.0,
+"t": 14.6801,
+"dur": 0.0794,
+"midi": 38,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 6.0,
+"t": 14.7794,
+"dur": 0.1809,
+"midi": 38,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 10.0,
+"t": 15.2206,
+"dur": 0.1092,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 11.0,
+"t": 15.3419,
+"dur": 0.0794,
+"midi": 41,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 13.0,
+"t": 15.5625,
+"dur": 0.0794,
+"midi": 29,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 14.0,
+"t": 15.6618,
+"dur": 0.0971,
+"midi": 41,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 15.0,
+"t": 15.7831,
+"dur": 0.0794,
+"midi": 39,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 2.0,
+"t": 16.1029,
+"dur": 0.1092,
+"midi": 38,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 3.0,
+"t": 16.2243,
+"dur": 0.0794,
+"midi": 50,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 6.0,
+"t": 16.5441,
+"dur": 0.1092,
+"midi": 38,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 7.0,
+"t": 16.6654,
+"dur": 0.0794,
+"midi": 50,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 9.0,
+"t": 16.886,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 10.0,
+"t": 16.9853,
+"dur": 0.1809,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 13.0,
+"t": 17.3272,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 14.0,
+"t": 17.4265,
+"dur": 0.0971,
+"midi": 40,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 15.0,
+"t": 17.5478,
+"dur": 0.0794,
+"midi": 31,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 2.0,
+"t": 17.8676,
+"dur": 0.1092,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 3.0,
+"t": 17.989,
+"dur": 0.0794,
+"midi": 40,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 5.0,
+"t": 18.2096,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 6.0,
+"t": 18.3088,
+"dur": 0.1809,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 10.0,
+"t": 18.75,
+"dur": 0.1092,
+"midi": 36,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 11.0,
+"t": 18.8713,
+"dur": 0.0794,
+"midi": 48,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 13.0,
+"t": 19.0919,
+"dur": 0.0794,
+"midi": 36,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 14.0,
+"t": 19.1912,
+"dur": 0.0971,
+"midi": 48,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 15.0,
+"t": 19.3125,
+"dur": 0.0794,
+"midi": 46,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 2.0,
+"t": 19.6324,
+"dur": 0.1092,
+"midi": 33,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 3.0,
+"t": 19.7537,
+"dur": 0.0794,
+"midi": 45,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 6.0,
+"t": 20.0735,
+"dur": 0.1092,
+"midi": 33,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 7.0,
+"t": 20.1949,
+"dur": 0.0794,
+"midi": 45,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 9.0,
+"t": 20.4154,
+"dur": 0.0794,
+"midi": 31,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 10.0,
+"t": 20.5147,
+"dur": 0.1809,
+"midi": 31,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 13.0,
+"t": 20.8566,
+"dur": 0.0794,
+"midi": 31,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 14.0,
+"t": 20.9559,
+"dur": 0.0971,
+"midi": 43,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 15.0,
+"t": 21.0772,
+"dur": 0.0794,
+"midi": 35,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 2.0,
+"t": 21.3971,
+"dur": 0.1092,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 3.0,
+"t": 21.5184,
+"dur": 0.0794,
+"midi": 41,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 5.0,
+"t": 21.739,
+"dur": 0.0794,
+"midi": 29,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 6.0,
+"t": 21.8382,
+"dur": 0.1809,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 10.0,
+"t": 22.2794,
+"dur": 0.1092,
+"midi": 38,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 11.0,
+"t": 22.4007,
+"dur": 0.0794,
+"midi": 50,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 13.0,
+"t": 22.6213,
+"dur": 0.0794,
+"midi": 38,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 14.0,
+"t": 22.7206,
+"dur": 0.0971,
+"midi": 50,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 15.0,
+"t": 22.8419,
+"dur": 0.0794,
+"midi": 48,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 2.0,
+"t": 23.1618,
+"dur": 0.1092,
+"midi": 38,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 3.0,
+"t": 23.2831,
+"dur": 0.0794,
+"midi": 50,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 6.0,
+"t": 23.6029,
+"dur": 0.1092,
+"midi": 38,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 7.0,
+"t": 23.7243,
+"dur": 0.0794,
+"midi": 50,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 9.0,
+"t": 23.9449,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 10.0,
+"t": 24.0441,
+"dur": 0.1809,
+"midi": 28,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 13.0,
+"t": 24.386,
+"dur": 0.0794,
+"midi": 28,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 14.0,
+"t": 24.4853,
+"dur": 0.0971,
+"midi": 40,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 15.0,
+"t": 24.6066,
+"dur": 0.0794,
+"midi": 31,
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 0.0,
+"t": 3.5294,
+"dur": 0.2007,
+"midi": 76,
+"note": "E5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 2.0,
+"t": 3.75,
+"dur": 0.1213,
+"midi": 71,
+"note": "B4",
+"vel": 0.75
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 3.0,
+"t": 3.8713,
+"dur": 0.1963,
+"midi": 76,
+"note": "E5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 5.0,
+"t": 4.0919,
+"dur": 0.0993,
+"midi": 71,
+"note": "B4",
+"vel": 0.75
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 6.0,
+"t": 4.1912,
+"dur": 0.1213,
+"midi": 76,
+"note": "E5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 7.0,
+"t": 4.3125,
+"dur": 0.0993,
+"midi": 77,
+"note": "F5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 8.0,
+"t": 4.4118,
+"dur": 0.2007,
+"midi": 79,
+"note": "G5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 10.0,
+"t": 4.6324,
+"dur": 0.1213,
+"midi": 77,
+"note": "F5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 11.0,
+"t": 4.7537,
+"dur": 0.1963,
+"midi": 76,
+"note": "E5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 13.0,
+"t": 4.9743,
+"dur": 0.0993,
+"midi": 74,
+"note": "D5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 0,
+"step": 14.0,
+"t": 5.0735,
+"dur": 0.2007,
+"midi": 71,
+"note": "B4",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 1,
+"step": 0.0,
+"t": 5.2941,
+"dur": 0.2007,
+"midi": 81,
+"note": "A5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 1,
+"step": 2.0,
+"t": 5.5147,
+"dur": 0.1213,
+"midi": 79,
+"note": "G5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 1,
+"step": 3.0,
+"t": 5.636,
+"dur": 0.1963,
+"midi": 77,
+"note": "F5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 1,
+"step": 5.0,
+"t": 5.8566,
+"dur": 0.0993,
+"midi": 76,
+"note": "E5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 1,
+"step": 6.0,
+"t": 5.9559,
+"dur": 0.2007,
+"midi": 77,
+"note": "F5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 1,
+"step": 8.0,
+"t": 6.1765,
+"dur": 0.3176,
+"midi": 76,
+"note": "E5",
+"vel": 1.05
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 1,
+"step": 11.0,
+"t": 6.5184,
+"dur": 0.0893,
+"midi": 59,
+"note": "B3",
+"vel": 0.8
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 1,
+"step": 12.0,
+"t": 6.6176,
+"dur": 0.1092,
+"midi": 64,
+"note": "E4",
+"vel": 0.95
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 1,
+"step": 13.0,
+"t": 6.739,
+"dur": 0.0893,
+"midi": 65,
+"note": "F4",
+"vel": 0.85
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 1,
+"step": 14.0,
+"t": 6.8382,
+"dur": 0.1809,
+"midi": 64,
+"note": "E4",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 0.0,
+"t": 7.0588,
+"dur": 0.2007,
+"midi": 79,
+"note": "G5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 2.0,
+"t": 7.2794,
+"dur": 0.1213,
+"midi": 72,
+"note": "C5",
+"vel": 0.75
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 3.0,
+"t": 7.4007,
+"dur": 0.1963,
+"midi": 79,
+"note": "G5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 5.0,
+"t": 7.6213,
+"dur": 0.0993,
+"midi": 72,
+"note": "C5",
+"vel": 0.75
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 6.0,
+"t": 7.7206,
+"dur": 0.1213,
+"midi": 79,
+"note": "G5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 7.0,
+"t": 7.8419,
+"dur": 0.0993,
+"midi": 81,
+"note": "A5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 8.0,
+"t": 7.9412,
+"dur": 0.2007,
+"midi": 83,
+"note": "B5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 10.0,
+"t": 8.1618,
+"dur": 0.1213,
+"midi": 81,
+"note": "A5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 11.0,
+"t": 8.2831,
+"dur": 0.1963,
+"midi": 79,
+"note": "G5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 13.0,
+"t": 8.5037,
+"dur": 0.0993,
+"midi": 77,
+"note": "F5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 2,
+"step": 14.0,
+"t": 8.6029,
+"dur": 0.2007,
+"midi": 74,
+"note": "D5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 3,
+"step": 0.0,
+"t": 8.8235,
+"dur": 0.2007,
+"midi": 77,
+"note": "F5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 3,
+"step": 2.0,
+"t": 9.0441,
+"dur": 0.1213,
+"midi": 76,
+"note": "E5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 3,
+"step": 3.0,
+"t": 9.1654,
+"dur": 0.1963,
+"midi": 74,
+"note": "D5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 3,
+"step": 5.0,
+"t": 9.386,
+"dur": 0.0993,
+"midi": 72,
+"note": "C5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 3,
+"step": 6.0,
+"t": 9.4853,
+"dur": 0.2007,
+"midi": 74,
+"note": "D5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 3,
+"step": 8.0,
+"t": 9.7059,
+"dur": 0.3176,
+"midi": 76,
+"note": "E5",
+"vel": 1.05
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 3,
+"step": 11.0,
+"t": 10.0478,
+"dur": 0.0893,
+"midi": 64,
+"note": "E4",
+"vel": 0.85
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 3,
+"step": 12.0,
+"t": 10.1471,
+"dur": 0.1092,
+"midi": 65,
+"note": "F4",
+"vel": 0.9
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 3,
+"step": 13.0,
+"t": 10.2684,
+"dur": 0.0893,
+"midi": 67,
+"note": "G4",
+"vel": 0.9
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 3,
+"step": 14.0,
+"t": 10.3676,
+"dur": 0.1092,
+"midi": 65,
+"note": "F4",
+"vel": 0.95
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 3,
+"step": 15.0,
+"t": 10.489,
+"dur": 0.0893,
+"midi": 62,
+"note": "D4",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 0.0,
+"t": 10.5882,
+"dur": 0.1213,
+"midi": 76,
+"note": "E5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 1.0,
+"t": 10.7096,
+"dur": 0.0993,
+"midi": 71,
+"note": "B4",
+"vel": 0.65
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 2.0,
+"t": 10.8088,
+"dur": 0.1213,
+"midi": 76,
+"note": "E5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 3.0,
+"t": 10.9301,
+"dur": 0.1963,
+"midi": 76,
+"note": "E5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 5.0,
+"t": 11.1507,
+"dur": 0.0993,
+"midi": 71,
+"note": "B4",
+"vel": 0.75
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 6.0,
+"t": 11.25,
+"dur": 0.1213,
+"midi": 76,
+"note": "E5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 7.0,
+"t": 11.3713,
+"dur": 0.0993,
+"midi": 77,
+"note": "F5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 8.0,
+"t": 11.4706,
+"dur": 0.2007,
+"midi": 79,
+"note": "G5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 10.0,
+"t": 11.6912,
+"dur": 0.1213,
+"midi": 81,
+"note": "A5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 11.0,
+"t": 11.8125,
+"dur": 0.1963,
+"midi": 83,
+"note": "B5",
+"vel": 0.98
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 13.0,
+"t": 12.0331,
+"dur": 0.0993,
+"midi": 81,
+"note": "A5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 4,
+"step": 14.0,
+"t": 12.1324,
+"dur": 0.2007,
+"midi": 79,
+"note": "G5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 5,
+"step": 0.0,
+"t": 12.3529,
+"dur": 0.2007,
+"midi": 84,
+"note": "C6",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 5,
+"step": 2.0,
+"t": 12.5735,
+"dur": 0.1213,
+"midi": 83,
+"note": "B5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 5,
+"step": 3.0,
+"t": 12.6949,
+"dur": 0.1963,
+"midi": 81,
+"note": "A5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 5,
+"step": 5.0,
+"t": 12.9154,
+"dur": 0.0993,
+"midi": 79,
+"note": "G5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 5,
+"step": 6.0,
+"t": 13.0147,
+"dur": 0.2007,
+"midi": 81,
+"note": "A5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 5,
+"step": 8.0,
+"t": 13.2353,
+"dur": 0.3176,
+"midi": 83,
+"note": "B5",
+"vel": 1.05
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 5,
+"step": 11.0,
+"t": 13.5772,
+"dur": 0.0893,
+"midi": 64,
+"note": "E4",
+"vel": 0.8
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 5,
+"step": 12.0,
+"t": 13.6765,
+"dur": 0.1092,
+"midi": 67,
+"note": "G4",
+"vel": 0.95
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 5,
+"step": 13.0,
+"t": 13.7978,
+"dur": 0.0893,
+"midi": 69,
+"note": "A4",
+"vel": 0.85
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 5,
+"step": 14.0,
+"t": 13.8971,
+"dur": 0.1809,
+"midi": 67,
+"note": "G4",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 0.0,
+"t": 14.1176,
+"dur": 0.2007,
+"midi": 81,
+"note": "A5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 2.0,
+"t": 14.3382,
+"dur": 0.1213,
+"midi": 74,
+"note": "D5",
+"vel": 0.75
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 3.0,
+"t": 14.4596,
+"dur": 0.1963,
+"midi": 81,
+"note": "A5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 5.0,
+"t": 14.6801,
+"dur": 0.0993,
+"midi": 74,
+"note": "D5",
+"vel": 0.75
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 6.0,
+"t": 14.7794,
+"dur": 0.1213,
+"midi": 81,
+"note": "A5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 7.0,
+"t": 14.9007,
+"dur": 0.0993,
+"midi": 83,
+"note": "B5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 8.0,
+"t": 15.0,
+"dur": 0.2007,
+"midi": 84,
+"note": "C6",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 10.0,
+"t": 15.2206,
+"dur": 0.1213,
+"midi": 83,
+"note": "B5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 11.0,
+"t": 15.3419,
+"dur": 0.1963,
+"midi": 81,
+"note": "A5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 13.0,
+"t": 15.5625,
+"dur": 0.0993,
+"midi": 79,
+"note": "G5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 6,
+"step": 14.0,
+"t": 15.6618,
+"dur": 0.2007,
+"midi": 77,
+"note": "F5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 7,
+"step": 0.0,
+"t": 15.8824,
+"dur": 0.1213,
+"midi": 79,
+"note": "G5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 7,
+"step": 1.0,
+"t": 16.0037,
+"dur": 0.0993,
+"midi": 77,
+"note": "F5",
+"vel": 0.7
+},
+{
+"part": "hook (lute)",
+"bar": 7,
+"step": 2.0,
+"t": 16.1029,
+"dur": 0.1213,
+"midi": 76,
+"note": "E5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 7,
+"step": 3.0,
+"t": 16.2243,
+"dur": 0.0993,
+"midi": 77,
+"note": "F5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 7,
+"step": 4.0,
+"t": 16.3235,
+"dur": 0.1213,
+"midi": 76,
+"note": "E5",
+"vel": 0.75
+},
+{
+"part": "hook (lute)",
+"bar": 7,
+"step": 5.0,
+"t": 16.4449,
+"dur": 0.0993,
+"midi": 74,
+"note": "D5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 7,
+"step": 6.0,
+"t": 16.5441,
+"dur": 0.2007,
+"midi": 77,
+"note": "F5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 7,
+"step": 8.0,
+"t": 16.7647,
+"dur": 0.3176,
+"midi": 76,
+"note": "E5",
+"vel": 1.05
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 7,
+"step": 11.0,
+"t": 17.1066,
+"dur": 0.0893,
+"midi": 59,
+"note": "B3",
+"vel": 0.85
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 7,
+"step": 12.0,
+"t": 17.2059,
+"dur": 0.1092,
+"midi": 62,
+"note": "D4",
+"vel": 0.9
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 7,
+"step": 13.0,
+"t": 17.3272,
+"dur": 0.0893,
+"midi": 65,
+"note": "F4",
+"vel": 0.95
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 7,
+"step": 14.0,
+"t": 17.4265,
+"dur": 0.1092,
+"midi": 69,
+"note": "A4",
+"vel": 0.95
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 7,
+"step": 15.0,
+"t": 17.5478,
+"dur": 0.0893,
+"midi": 68,
+"note": "G#4",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 8,
+"step": 0.0,
+"t": 17.6471,
+"dur": 0.1213,
+"midi": 83,
+"note": "B5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 8,
+"step": 2.0,
+"t": 17.8676,
+"dur": 0.1213,
+"midi": 83,
+"note": "B5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 8,
+"step": 3.0,
+"t": 17.989,
+"dur": 0.1963,
+"midi": 84,
+"note": "C6",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 8,
+"step": 5.0,
+"t": 18.2096,
+"dur": 0.0993,
+"midi": 83,
+"note": "B5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 8,
+"step": 6.0,
+"t": 18.3088,
+"dur": 0.2007,
+"midi": 81,
+"note": "A5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 8,
+"step": 8.0,
+"t": 18.5294,
+"dur": 0.1213,
+"midi": 79,
+"note": "G5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 8,
+"step": 10.0,
+"t": 18.75,
+"dur": 0.1213,
+"midi": 79,
+"note": "G5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 8,
+"step": 11.0,
+"t": 18.8713,
+"dur": 0.1963,
+"midi": 81,
+"note": "A5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 8,
+"step": 13.0,
+"t": 19.0919,
+"dur": 0.0993,
+"midi": 79,
+"note": "G5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 8,
+"step": 14.0,
+"t": 19.1912,
+"dur": 0.2007,
+"midi": 77,
+"note": "F5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 9,
+"step": 0.0,
+"t": 19.4118,
+"dur": 0.1213,
+"midi": 76,
+"note": "E5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 9,
+"step": 2.0,
+"t": 19.6324,
+"dur": 0.1213,
+"midi": 76,
+"note": "E5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 9,
+"step": 3.0,
+"t": 19.7537,
+"dur": 0.1963,
+"midi": 77,
+"note": "F5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 9,
+"step": 5.0,
+"t": 19.9743,
+"dur": 0.0993,
+"midi": 79,
+"note": "G5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 9,
+"step": 6.0,
+"t": 20.0735,
+"dur": 0.2007,
+"midi": 81,
+"note": "A5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 9,
+"step": 8.0,
+"t": 20.2941,
+"dur": 0.3176,
+"midi": 83,
+"note": "B5",
+"vel": 1.05
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 9,
+"step": 11.0,
+"t": 20.636,
+"dur": 0.0893,
+"midi": 64,
+"note": "E4",
+"vel": 0.8
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 9,
+"step": 12.0,
+"t": 20.7353,
+"dur": 0.1092,
+"midi": 67,
+"note": "G4",
+"vel": 0.95
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 9,
+"step": 13.0,
+"t": 20.8566,
+"dur": 0.0893,
+"midi": 69,
+"note": "A4",
+"vel": 0.85
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 9,
+"step": 14.0,
+"t": 20.9559,
+"dur": 0.1809,
+"midi": 71,
+"note": "B4",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 10,
+"step": 0.0,
+"t": 21.1765,
+"dur": 0.1213,
+"midi": 81,
+"note": "A5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 10,
+"step": 2.0,
+"t": 21.3971,
+"dur": 0.1213,
+"midi": 81,
+"note": "A5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 10,
+"step": 3.0,
+"t": 21.5184,
+"dur": 0.1963,
+"midi": 83,
+"note": "B5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 10,
+"step": 5.0,
+"t": 21.739,
+"dur": 0.0993,
+"midi": 81,
+"note": "A5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 10,
+"step": 6.0,
+"t": 21.8382,
+"dur": 0.2007,
+"midi": 79,
+"note": "G5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 10,
+"step": 8.0,
+"t": 22.0588,
+"dur": 0.1213,
+"midi": 77,
+"note": "F5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 10,
+"step": 10.0,
+"t": 22.2794,
+"dur": 0.1213,
+"midi": 77,
+"note": "F5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 10,
+"step": 11.0,
+"t": 22.4007,
+"dur": 0.1963,
+"midi": 79,
+"note": "G5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 10,
+"step": 13.0,
+"t": 22.6213,
+"dur": 0.0993,
+"midi": 77,
+"note": "F5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 10,
+"step": 14.0,
+"t": 22.7206,
+"dur": 0.2007,
+"midi": 76,
+"note": "E5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 11,
+"step": 0.0,
+"t": 22.9412,
+"dur": 0.1213,
+"midi": 74,
+"note": "D5",
+"vel": 1.0
+},
+{
+"part": "hook (lute)",
+"bar": 11,
+"step": 2.0,
+"t": 23.1618,
+"dur": 0.1213,
+"midi": 74,
+"note": "D5",
+"vel": 0.85
+},
+{
+"part": "hook (lute)",
+"bar": 11,
+"step": 3.0,
+"t": 23.2831,
+"dur": 0.1963,
+"midi": 76,
+"note": "E5",
+"vel": 0.95
+},
+{
+"part": "hook (lute)",
+"bar": 11,
+"step": 5.0,
+"t": 23.5037,
+"dur": 0.0993,
+"midi": 77,
+"note": "F5",
+"vel": 0.8
+},
+{
+"part": "hook (lute)",
+"bar": 11,
+"step": 6.0,
+"t": 23.6029,
+"dur": 0.2007,
+"midi": 74,
+"note": "D5",
+"vel": 0.9
+},
+{
+"part": "hook (lute)",
+"bar": 11,
+"step": 8.0,
+"t": 23.8235,
+"dur": 0.3176,
+"midi": 76,
+"note": "E5",
+"vel": 1.05
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 11,
+"step": 11.0,
+"t": 24.1654,
+"dur": 0.0893,
+"midi": 59,
+"note": "B3",
+"vel": 0.8
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 11,
+"step": 12.0,
+"t": 24.2647,
+"dur": 0.1092,
+"midi": 64,
+"note": "E4",
+"vel": 0.95
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 11,
+"step": 13.0,
+"t": 24.386,
+"dur": 0.0893,
+"midi": 65,
+"note": "F4",
+"vel": 0.85
+},
+{
+"part": "answer (low strings, far violin)",
+"bar": 11,
+"step": 14.0,
+"t": 24.4853,
+"dur": 0.1809,
+"midi": 64,
+"note": "E4",
+"vel": 1.0
+}
+],
+"stems_note": "stems = mix before the master at -4 dB"
+}

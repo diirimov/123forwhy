@@ -1,0 +1,4 @@
+from bench2 import *
+J = [("fharp", "Lu", ([("fharp", 0, 1, 0)],)), ("fharp+gtrlow.6", "Lu", ([("fharp", 0, 1, 0), ("lute", -12, .6, .2)],)), ("fharp+gtr.35", "Lu", ([("fharp", 0, 1, 0), ("lute", 0, .35, .2)],)), ("fharp+low.35 short", "Lu", ([("fharp", 0, 1, 0), ("lute", -12, .35, .2)], .7)), ("fharp low+hi", "Lu", ([("fharp", 0, 1, 0), ("fharp", -12, .7, .2)],)), ("fharp low+hi+gtr.3", "Lu", ([("fharp", 0, 1, -.2), ("fharp", -12, .7, .2), ("lute", 0, .3, 0)],)), ("all -12: fh+gtr", "Lu", ([("fharp", -12, 1, 0), ("lute", -12, .5, .2)],)), ("fh+fhlow+vsolopz.4", "Lu", ([("fharp", 0, 1, -.2), ("fharp", -12, .6, .2), ("vsolo_pz", 0, .4, 0)],)), ("fh+fhlow+strumlow.25", "Lu", ([("fharp", 0, 1, -.2), ("fharp", -12, .6, .2), ("strum", -12, .25, 0)],)), ("fh+gtrlow+strumlow.25", "Lu", ([("fharp", 0, 1, -.2), ("lute", -12, .6, .2), ("strum", -12, .3, 0)],))]
+if __name__ == "__main__":
+    with ProcessPoolExecutor(4) as e: [print(r) for r in e.map(job2, J)]

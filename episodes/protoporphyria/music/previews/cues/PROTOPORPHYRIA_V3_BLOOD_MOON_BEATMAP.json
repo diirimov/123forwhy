@@ -1,0 +1,2802 @@
+{
+"name": "PROTOPORPHYRIA_V3_BLOOD_MOON",
+"bpm": 130,
+"swing": 0.52,
+"beat_s": 0.46153846153846156,
+"bar_s": 1.8461538461538463,
+"drop_s": 3.6923076923076925,
+"preview_s": 15.0,
+"narrator": [
+0.11,
+3.355
+],
+"bars": [
+{
+"bar": -2,
+"t": 0.0
+},
+{
+"bar": -1,
+"t": 1.8462
+},
+{
+"bar": 0,
+"t": 3.6923
+},
+{
+"bar": 1,
+"t": 5.5385
+},
+{
+"bar": 2,
+"t": 7.3846
+},
+{
+"bar": 3,
+"t": 9.2308
+},
+{
+"bar": 4,
+"t": 11.0769
+},
+{
+"bar": 5,
+"t": 12.9231
+},
+{
+"bar": 6,
+"t": 14.7692
+},
+{
+"bar": 7,
+"t": 16.6154
+},
+{
+"bar": 8,
+"t": 18.4615
+},
+{
+"bar": 9,
+"t": 20.3077
+},
+{
+"bar": 10,
+"t": 22.1538
+},
+{
+"bar": 11,
+"t": 24.0
+}
+],
+"beats": [
+0.0,
+0.4615,
+0.9231,
+1.3846,
+1.8462,
+2.3077,
+2.7692,
+3.2308,
+3.6923,
+4.1538,
+4.6154,
+5.0769,
+5.5385,
+6.0,
+6.4615,
+6.9231,
+7.3846,
+7.8462,
+8.3077,
+8.7692,
+9.2308,
+9.6923,
+10.1538,
+10.6154,
+11.0769,
+11.5385,
+12.0,
+12.4615,
+12.9231,
+13.3846,
+13.8462,
+14.3077,
+14.7692,
+15.2308,
+15.6923,
+16.1538,
+16.6154,
+17.0769,
+17.5385,
+18.0,
+18.4615,
+18.9231,
+19.3846,
+19.8462,
+20.3077,
+20.7692,
+21.2308,
+21.6923,
+22.1538,
+22.6154,
+23.0769,
+23.5385,
+24.0,
+24.4615,
+24.9231,
+25.3846
+],
+"kicks": [
+3.6923,
+4.1538,
+4.6154,
+5.0769,
+5.5385,
+6.0,
+6.4615,
+6.9231,
+7.3846,
+7.8462,
+8.3077,
+8.7692,
+9.2308,
+9.6923,
+10.1538,
+10.6154,
+11.0769,
+11.5385,
+12.0,
+12.4615,
+12.9231,
+13.3846,
+13.8462,
+14.3077,
+14.7692,
+15.2308,
+15.6923,
+16.1538,
+16.6154,
+17.0769,
+17.5385,
+18.0,
+18.4615,
+18.9231,
+19.3846,
+19.8462,
+20.3077,
+20.7692,
+21.2308,
+21.6923,
+22.1538,
+22.6154,
+23.0769,
+23.5385,
+24.0,
+24.4615,
+24.9231,
+25.3846
+],
+"events": [
+{
+"bar": -2,
+"step": 0,
+"t": 0.0,
+"what": "the violin tune, the turning string figure, organ and distant women, under the narrator"
+},
+{
+"bar": 0,
+"step": 0,
+"t": 3.6923,
+"what": "DROP: rolling bass, club kick"
+}
+],
+"notes": [
+{
+"part": "tune (violin)",
+"bar": -2,
+"step": 0.0,
+"t": 0.0,
+"dur": 0.6923,
+"midi": 84,
+"note": "C6",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": -2,
+"step": 6.0,
+"t": 0.6923,
+"dur": 0.2308,
+"midi": 85,
+"note": "Db6",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": -2,
+"step": 8.0,
+"t": 0.9231,
+"dur": 0.3508,
+"midi": 84,
+"note": "C6",
+"vel": 0.95
+},
+{
+"part": "tune (violin)",
+"bar": -2,
+"step": 11.0,
+"t": 1.2738,
+"dur": 0.3415,
+"midi": 80,
+"note": "Ab5",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": -2,
+"step": 14.0,
+"t": 1.6154,
+"dur": 0.2308,
+"midi": 82,
+"note": "Bb5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": -1,
+"step": 0.0,
+"t": 1.8462,
+"dur": 0.3508,
+"midi": 80,
+"note": "Ab5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": -1,
+"step": 3.0,
+"t": 2.1969,
+"dur": 0.3415,
+"midi": 79,
+"note": "G5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": -1,
+"step": 6.0,
+"t": 2.5385,
+"dur": 0.4615,
+"midi": 76,
+"note": "E5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": -1,
+"step": 10.0,
+"t": 3.0,
+"dur": 0.1643,
+"midi": 79,
+"note": "G5",
+"vel": 0.9
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": -2,
+"step": 0.0,
+"t": 0.0,
+"dur": 0.9231,
+"midi": 72,
+"note": "C5",
+"vel": 0.8
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": -2,
+"step": 8.0,
+"t": 0.9231,
+"dur": 0.9231,
+"midi": 73,
+"note": "Db5",
+"vel": 0.9
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": -1,
+"step": 0.0,
+"t": 1.8462,
+"dur": 0.9231,
+"midi": 76,
+"note": "E5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": -1,
+"step": 8.0,
+"t": 2.7692,
+"dur": 0.5815,
+"midi": 72,
+"note": "C5",
+"vel": 0.95
+},
+{
+"part": "choir (altos)",
+"bar": -2,
+"step": 0.0,
+"t": 0.0,
+"dur": 0.9231,
+"midi": 68,
+"note": "Ab4",
+"vel": 0.8
+},
+{
+"part": "choir (altos)",
+"bar": -2,
+"step": 8.0,
+"t": 0.9231,
+"dur": 0.9231,
+"midi": 70,
+"note": "Bb4",
+"vel": 0.9
+},
+{
+"part": "choir (altos)",
+"bar": -1,
+"step": 0.0,
+"t": 1.8462,
+"dur": 0.9231,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": -1,
+"step": 8.0,
+"t": 2.7692,
+"dur": 0.5815,
+"midi": 67,
+"note": "G4",
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 1.0,
+"t": 3.8123,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 2.0,
+"t": 3.9231,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 3.0,
+"t": 4.0431,
+"dur": 0.0886,
+"midi": 41,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 5.0,
+"t": 4.2738,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 6.0,
+"t": 4.3846,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 7.0,
+"t": 4.5046,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 9.0,
+"t": 4.7354,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 10.0,
+"t": 4.8462,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 11.0,
+"t": 4.9662,
+"dur": 0.0886,
+"midi": 41,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 13.0,
+"t": 5.1969,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 14.0,
+"t": 5.3077,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 0,
+"step": 15.0,
+"t": 5.4277,
+"dur": 0.0886,
+"midi": 39,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 1.0,
+"t": 5.6585,
+"dur": 0.0886,
+"midi": 37,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 2.0,
+"t": 5.7692,
+"dur": 0.108,
+"midi": 37,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 3.0,
+"t": 5.8892,
+"dur": 0.0886,
+"midi": 44,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 5.0,
+"t": 6.12,
+"dur": 0.0886,
+"midi": 37,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 6.0,
+"t": 6.2308,
+"dur": 0.108,
+"midi": 49,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 7.0,
+"t": 6.3508,
+"dur": 0.0886,
+"midi": 37,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 9.0,
+"t": 6.5815,
+"dur": 0.0886,
+"midi": 37,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 10.0,
+"t": 6.6923,
+"dur": 0.108,
+"midi": 37,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 11.0,
+"t": 6.8123,
+"dur": 0.0886,
+"midi": 44,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 13.0,
+"t": 7.0431,
+"dur": 0.0886,
+"midi": 49,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 14.0,
+"t": 7.1538,
+"dur": 0.108,
+"midi": 36,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 1,
+"step": 15.0,
+"t": 7.2738,
+"dur": 0.0886,
+"midi": 35,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 1.0,
+"t": 7.5046,
+"dur": 0.0886,
+"midi": 34,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 2.0,
+"t": 7.6154,
+"dur": 0.108,
+"midi": 34,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 3.0,
+"t": 7.7354,
+"dur": 0.0886,
+"midi": 46,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 5.0,
+"t": 7.9662,
+"dur": 0.0886,
+"midi": 34,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 6.0,
+"t": 8.0769,
+"dur": 0.108,
+"midi": 34,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 7.0,
+"t": 8.1969,
+"dur": 0.0886,
+"midi": 41,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 9.0,
+"t": 8.4277,
+"dur": 0.0886,
+"midi": 34,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 10.0,
+"t": 8.5385,
+"dur": 0.108,
+"midi": 34,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 11.0,
+"t": 8.6585,
+"dur": 0.0886,
+"midi": 46,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 13.0,
+"t": 8.8892,
+"dur": 0.0886,
+"midi": 34,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 14.0,
+"t": 9.0,
+"dur": 0.108,
+"midi": 34,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 2,
+"step": 15.0,
+"t": 9.12,
+"dur": 0.0886,
+"midi": 44,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 1.0,
+"t": 9.3508,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 2.0,
+"t": 9.4615,
+"dur": 0.108,
+"midi": 36,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 3.0,
+"t": 9.5815,
+"dur": 0.0886,
+"midi": 43,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 5.0,
+"t": 9.8123,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 6.0,
+"t": 9.9231,
+"dur": 0.108,
+"midi": 48,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 7.0,
+"t": 10.0431,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 9.0,
+"t": 10.2738,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 10.0,
+"t": 10.3846,
+"dur": 0.108,
+"midi": 36,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 11.0,
+"t": 10.5046,
+"dur": 0.0886,
+"midi": 43,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 13.0,
+"t": 10.7354,
+"dur": 0.0886,
+"midi": 48,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 14.0,
+"t": 10.8462,
+"dur": 0.108,
+"midi": 31,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 3,
+"step": 15.0,
+"t": 10.9662,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 1.0,
+"t": 11.1969,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 2.0,
+"t": 11.3077,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 3.0,
+"t": 11.4277,
+"dur": 0.0886,
+"midi": 41,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 5.0,
+"t": 11.6585,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 6.0,
+"t": 11.7692,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 7.0,
+"t": 11.8892,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 9.0,
+"t": 12.12,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 10.0,
+"t": 12.2308,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 11.0,
+"t": 12.3508,
+"dur": 0.0886,
+"midi": 41,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 13.0,
+"t": 12.5815,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 14.0,
+"t": 12.6923,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 4,
+"step": 15.0,
+"t": 12.8123,
+"dur": 0.0886,
+"midi": 39,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 1.0,
+"t": 13.0431,
+"dur": 0.0886,
+"midi": 37,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 2.0,
+"t": 13.1538,
+"dur": 0.108,
+"midi": 37,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 3.0,
+"t": 13.2738,
+"dur": 0.0886,
+"midi": 44,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 5.0,
+"t": 13.5046,
+"dur": 0.0886,
+"midi": 37,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 6.0,
+"t": 13.6154,
+"dur": 0.108,
+"midi": 49,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 7.0,
+"t": 13.7354,
+"dur": 0.0886,
+"midi": 37,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 9.0,
+"t": 13.9662,
+"dur": 0.0886,
+"midi": 37,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 10.0,
+"t": 14.0769,
+"dur": 0.108,
+"midi": 37,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 11.0,
+"t": 14.1969,
+"dur": 0.0886,
+"midi": 44,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 13.0,
+"t": 14.4277,
+"dur": 0.0886,
+"midi": 49,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 14.0,
+"t": 14.5385,
+"dur": 0.108,
+"midi": 32,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 5,
+"step": 15.0,
+"t": 14.6585,
+"dur": 0.0886,
+"midi": 31,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 1.0,
+"t": 14.8892,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 2.0,
+"t": 15.0,
+"dur": 0.108,
+"midi": 30,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 3.0,
+"t": 15.12,
+"dur": 0.0886,
+"midi": 42,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 5.0,
+"t": 15.3508,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 6.0,
+"t": 15.4615,
+"dur": 0.108,
+"midi": 30,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 7.0,
+"t": 15.5815,
+"dur": 0.0886,
+"midi": 37,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 9.0,
+"t": 15.8123,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 10.0,
+"t": 15.9231,
+"dur": 0.108,
+"midi": 30,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 11.0,
+"t": 16.0431,
+"dur": 0.0886,
+"midi": 42,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 13.0,
+"t": 16.2738,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 14.0,
+"t": 16.3846,
+"dur": 0.108,
+"midi": 30,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 6,
+"step": 15.0,
+"t": 16.5046,
+"dur": 0.0886,
+"midi": 40,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 1.0,
+"t": 16.7354,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 2.0,
+"t": 16.8462,
+"dur": 0.108,
+"midi": 36,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 3.0,
+"t": 16.9662,
+"dur": 0.0886,
+"midi": 43,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 5.0,
+"t": 17.1969,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 6.0,
+"t": 17.3077,
+"dur": 0.108,
+"midi": 48,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 7.0,
+"t": 17.4277,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 9.0,
+"t": 17.6585,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 10.0,
+"t": 17.7692,
+"dur": 0.108,
+"midi": 36,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 11.0,
+"t": 17.8892,
+"dur": 0.0886,
+"midi": 43,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 13.0,
+"t": 18.12,
+"dur": 0.0886,
+"midi": 48,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 14.0,
+"t": 18.2308,
+"dur": 0.108,
+"midi": 31,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 7,
+"step": 15.0,
+"t": 18.3508,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 1.0,
+"t": 18.5815,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 2.0,
+"t": 18.6923,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 3.0,
+"t": 18.8123,
+"dur": 0.0886,
+"midi": 41,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 5.0,
+"t": 19.0431,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 6.0,
+"t": 19.1538,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 7.0,
+"t": 19.2738,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 9.0,
+"t": 19.5046,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 10.0,
+"t": 19.6154,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 11.0,
+"t": 19.7354,
+"dur": 0.0886,
+"midi": 41,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 13.0,
+"t": 19.9662,
+"dur": 0.0886,
+"midi": 29,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 14.0,
+"t": 20.0769,
+"dur": 0.108,
+"midi": 29,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 8,
+"step": 15.0,
+"t": 20.1969,
+"dur": 0.0886,
+"midi": 39,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 1.0,
+"t": 20.4277,
+"dur": 0.0886,
+"midi": 32,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 2.0,
+"t": 20.5385,
+"dur": 0.108,
+"midi": 32,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 3.0,
+"t": 20.6585,
+"dur": 0.0886,
+"midi": 39,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 5.0,
+"t": 20.8892,
+"dur": 0.0886,
+"midi": 32,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 6.0,
+"t": 21.0,
+"dur": 0.108,
+"midi": 44,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 7.0,
+"t": 21.12,
+"dur": 0.0886,
+"midi": 32,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 9.0,
+"t": 21.3508,
+"dur": 0.0886,
+"midi": 32,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 10.0,
+"t": 21.4615,
+"dur": 0.108,
+"midi": 32,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 11.0,
+"t": 21.5815,
+"dur": 0.0886,
+"midi": 39,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 13.0,
+"t": 21.8123,
+"dur": 0.0886,
+"midi": 44,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 14.0,
+"t": 21.9231,
+"dur": 0.108,
+"midi": 32,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 9,
+"step": 15.0,
+"t": 22.0431,
+"dur": 0.0886,
+"midi": 31,
+"vel": 0.9
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 1.0,
+"t": 22.2738,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 2.0,
+"t": 22.3846,
+"dur": 0.108,
+"midi": 30,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 3.0,
+"t": 22.5046,
+"dur": 0.0886,
+"midi": 42,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 5.0,
+"t": 22.7354,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 6.0,
+"t": 22.8462,
+"dur": 0.108,
+"midi": 30,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 7.0,
+"t": 22.9662,
+"dur": 0.0886,
+"midi": 37,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 9.0,
+"t": 23.1969,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 10.0,
+"t": 23.3077,
+"dur": 0.108,
+"midi": 30,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 11.0,
+"t": 23.4277,
+"dur": 0.0886,
+"midi": 42,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 13.0,
+"t": 23.6585,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 14.0,
+"t": 23.7692,
+"dur": 0.108,
+"midi": 30,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 10,
+"step": 15.0,
+"t": 23.8892,
+"dur": 0.0886,
+"midi": 40,
+"vel": 0.85
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 1.0,
+"t": 24.12,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 2.0,
+"t": 24.2308,
+"dur": 0.108,
+"midi": 36,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 3.0,
+"t": 24.3508,
+"dur": 0.0886,
+"midi": 43,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 5.0,
+"t": 24.5815,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 6.0,
+"t": 24.6923,
+"dur": 0.108,
+"midi": 48,
+"vel": 0.95
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 7.0,
+"t": 24.8123,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 9.0,
+"t": 25.0431,
+"dur": 0.0886,
+"midi": 36,
+"vel": 0.7
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 10.0,
+"t": 25.1538,
+"dur": 0.108,
+"midi": 36,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 11.0,
+"t": 25.2738,
+"dur": 0.0886,
+"midi": 43,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 13.0,
+"t": 25.5046,
+"dur": 0.0886,
+"midi": 48,
+"vel": 0.8
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 14.0,
+"t": 25.6154,
+"dur": 0.108,
+"midi": 31,
+"vel": 1.0
+},
+{
+"part": "bass",
+"bar": 11,
+"step": 15.0,
+"t": 25.7354,
+"dur": 0.0886,
+"midi": 30,
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 0,
+"step": 0.0,
+"t": 3.6923,
+"dur": 0.6923,
+"midi": 84,
+"note": "C6",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 0,
+"step": 6.0,
+"t": 4.3846,
+"dur": 0.2308,
+"midi": 85,
+"note": "Db6",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 0,
+"step": 8.0,
+"t": 4.6154,
+"dur": 0.3508,
+"midi": 84,
+"note": "C6",
+"vel": 0.95
+},
+{
+"part": "tune (violin)",
+"bar": 0,
+"step": 11.0,
+"t": 4.9662,
+"dur": 0.3415,
+"midi": 80,
+"note": "Ab5",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 0,
+"step": 14.0,
+"t": 5.3077,
+"dur": 0.2308,
+"midi": 82,
+"note": "Bb5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 1,
+"step": 0.0,
+"t": 5.5385,
+"dur": 0.3508,
+"midi": 80,
+"note": "Ab5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 1,
+"step": 3.0,
+"t": 5.8892,
+"dur": 0.3415,
+"midi": 79,
+"note": "G5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 1,
+"step": 6.0,
+"t": 6.2308,
+"dur": 0.6369,
+"midi": 77,
+"note": "F5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 1,
+"step": 12.0,
+"t": 6.9231,
+"dur": 0.2308,
+"midi": 79,
+"note": "G5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 1,
+"step": 14.0,
+"t": 7.1538,
+"dur": 0.2308,
+"midi": 80,
+"note": "Ab5",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 2,
+"step": 0.0,
+"t": 7.3846,
+"dur": 0.6923,
+"midi": 82,
+"note": "Bb5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 2,
+"step": 6.0,
+"t": 8.0769,
+"dur": 0.2308,
+"midi": 84,
+"note": "C6",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 2,
+"step": 8.0,
+"t": 8.3077,
+"dur": 0.3508,
+"midi": 85,
+"note": "Db6",
+"vel": 0.98
+},
+{
+"part": "tune (violin)",
+"bar": 2,
+"step": 11.0,
+"t": 8.6585,
+"dur": 0.3415,
+"midi": 88,
+"note": "E6",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 2,
+"step": 14.0,
+"t": 9.0,
+"dur": 0.2308,
+"midi": 85,
+"note": "Db6",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 3,
+"step": 0.0,
+"t": 9.2308,
+"dur": 0.7523,
+"midi": 84,
+"note": "C6",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 3,
+"step": 8.0,
+"t": 10.1538,
+"dur": 0.2308,
+"midi": 83,
+"note": "B5",
+"vel": 0.8
+},
+{
+"part": "tune (violin)",
+"bar": 3,
+"step": 10.0,
+"t": 10.3846,
+"dur": 0.2308,
+"midi": 84,
+"note": "C6",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 3,
+"step": 12.0,
+"t": 10.6154,
+"dur": 0.2308,
+"midi": 79,
+"note": "G5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 3,
+"step": 14.0,
+"t": 10.8462,
+"dur": 0.2308,
+"midi": 76,
+"note": "E5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 4,
+"step": 0.0,
+"t": 11.0769,
+"dur": 0.6923,
+"midi": 89,
+"note": "F6",
+"vel": 1.02
+},
+{
+"part": "tune (violin)",
+"bar": 4,
+"step": 6.0,
+"t": 11.7692,
+"dur": 0.2308,
+"midi": 88,
+"note": "E6",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 4,
+"step": 8.0,
+"t": 12.0,
+"dur": 0.3508,
+"midi": 89,
+"note": "F6",
+"vel": 0.95
+},
+{
+"part": "tune (violin)",
+"bar": 4,
+"step": 11.0,
+"t": 12.3508,
+"dur": 0.3415,
+"midi": 85,
+"note": "Db6",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 4,
+"step": 14.0,
+"t": 12.6923,
+"dur": 0.2308,
+"midi": 84,
+"note": "C6",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 5,
+"step": 0.0,
+"t": 12.9231,
+"dur": 0.3508,
+"midi": 82,
+"note": "Bb5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 5,
+"step": 3.0,
+"t": 13.2738,
+"dur": 0.3415,
+"midi": 80,
+"note": "Ab5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 5,
+"step": 6.0,
+"t": 13.6154,
+"dur": 0.6369,
+"midi": 77,
+"note": "F5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 5,
+"step": 12.0,
+"t": 14.3077,
+"dur": 0.2308,
+"midi": 80,
+"note": "Ab5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 5,
+"step": 14.0,
+"t": 14.5385,
+"dur": 0.2308,
+"midi": 84,
+"note": "C6",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 6,
+"step": 0.0,
+"t": 14.7692,
+"dur": 0.6923,
+"midi": 82,
+"note": "Bb5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 6,
+"step": 6.0,
+"t": 15.4615,
+"dur": 0.2308,
+"midi": 85,
+"note": "Db6",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 6,
+"step": 8.0,
+"t": 15.6923,
+"dur": 0.3508,
+"midi": 89,
+"note": "F6",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 6,
+"step": 11.0,
+"t": 16.0431,
+"dur": 0.3415,
+"midi": 90,
+"note": "Gb6",
+"vel": 1.02
+},
+{
+"part": "tune (violin)",
+"bar": 6,
+"step": 14.0,
+"t": 16.3846,
+"dur": 0.2308,
+"midi": 89,
+"note": "F6",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 7,
+"step": 0.0,
+"t": 16.6154,
+"dur": 0.7523,
+"midi": 88,
+"note": "E6",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 7,
+"step": 8.0,
+"t": 17.5385,
+"dur": 0.2308,
+"midi": 85,
+"note": "Db6",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 7,
+"step": 10.0,
+"t": 17.7692,
+"dur": 0.2308,
+"midi": 84,
+"note": "C6",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 7,
+"step": 12.0,
+"t": 18.0,
+"dur": 0.2308,
+"midi": 82,
+"note": "Bb5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 7,
+"step": 14.0,
+"t": 18.2308,
+"dur": 0.2308,
+"midi": 79,
+"note": "G5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 8,
+"step": 0.0,
+"t": 18.4615,
+"dur": 0.3508,
+"midi": 80,
+"note": "Ab5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 8,
+"step": 3.0,
+"t": 18.8123,
+"dur": 0.3415,
+"midi": 84,
+"note": "C6",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 8,
+"step": 6.0,
+"t": 19.1538,
+"dur": 0.5815,
+"midi": 89,
+"note": "F6",
+"vel": 1.02
+},
+{
+"part": "tune (violin)",
+"bar": 8,
+"step": 11.0,
+"t": 19.7354,
+"dur": 0.3415,
+"midi": 87,
+"note": "Eb6",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 8,
+"step": 14.0,
+"t": 20.0769,
+"dur": 0.2308,
+"midi": 85,
+"note": "Db6",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 9,
+"step": 0.0,
+"t": 20.3077,
+"dur": 0.3508,
+"midi": 84,
+"note": "C6",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 9,
+"step": 3.0,
+"t": 20.6585,
+"dur": 0.3415,
+"midi": 85,
+"note": "Db6",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 9,
+"step": 6.0,
+"t": 21.0,
+"dur": 0.5815,
+"midi": 80,
+"note": "Ab5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 9,
+"step": 11.0,
+"t": 21.5815,
+"dur": 0.3415,
+"midi": 82,
+"note": "Bb5",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 9,
+"step": 14.0,
+"t": 21.9231,
+"dur": 0.2308,
+"midi": 84,
+"note": "C6",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 10,
+"step": 0.0,
+"t": 22.1538,
+"dur": 0.3508,
+"midi": 85,
+"note": "Db6",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 10,
+"step": 3.0,
+"t": 22.5046,
+"dur": 0.3415,
+"midi": 84,
+"note": "C6",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 10,
+"step": 6.0,
+"t": 22.8462,
+"dur": 0.5815,
+"midi": 82,
+"note": "Bb5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 10,
+"step": 11.0,
+"t": 23.4277,
+"dur": 0.3415,
+"midi": 78,
+"note": "Gb5",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 10,
+"step": 14.0,
+"t": 23.7692,
+"dur": 0.2308,
+"midi": 82,
+"note": "Bb5",
+"vel": 0.85
+},
+{
+"part": "tune (violin)",
+"bar": 11,
+"step": 0.0,
+"t": 24.0,
+"dur": 0.3508,
+"midi": 79,
+"note": "G5",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 11,
+"step": 3.0,
+"t": 24.3508,
+"dur": 0.3415,
+"midi": 82,
+"note": "Bb5",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 11,
+"step": 6.0,
+"t": 24.6923,
+"dur": 0.5815,
+"midi": 85,
+"note": "Db6",
+"vel": 1.0
+},
+{
+"part": "tune (violin)",
+"bar": 11,
+"step": 11.0,
+"t": 25.2738,
+"dur": 0.3415,
+"midi": 84,
+"note": "C6",
+"vel": 0.9
+},
+{
+"part": "tune (violin)",
+"bar": 11,
+"step": 14.0,
+"t": 25.6154,
+"dur": 0.2308,
+"midi": 88,
+"note": "E6",
+"vel": 0.9
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 0,
+"step": 0.0,
+"t": 3.6923,
+"dur": 0.9231,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 0,
+"step": 8.0,
+"t": 4.6154,
+"dur": 0.4615,
+"midi": 73,
+"note": "Db5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 0,
+"step": 12.0,
+"t": 5.0769,
+"dur": 0.4615,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 1,
+"step": 0.0,
+"t": 5.5385,
+"dur": 1.1538,
+"midi": 73,
+"note": "Db5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 1,
+"step": 10.0,
+"t": 6.6923,
+"dur": 0.6923,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 2,
+"step": 0.0,
+"t": 7.3846,
+"dur": 0.9231,
+"midi": 73,
+"note": "Db5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 2,
+"step": 8.0,
+"t": 8.3077,
+"dur": 0.9231,
+"midi": 77,
+"note": "F5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 3,
+"step": 0.0,
+"t": 9.2308,
+"dur": 1.1538,
+"midi": 76,
+"note": "E5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 3,
+"step": 10.0,
+"t": 10.3846,
+"dur": 0.6923,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 4,
+"step": 0.0,
+"t": 11.0769,
+"dur": 0.9231,
+"midi": 77,
+"note": "F5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 4,
+"step": 8.0,
+"t": 12.0,
+"dur": 0.4615,
+"midi": 79,
+"note": "G5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 4,
+"step": 12.0,
+"t": 12.4615,
+"dur": 0.4615,
+"midi": 77,
+"note": "F5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 5,
+"step": 0.0,
+"t": 12.9231,
+"dur": 1.1538,
+"midi": 77,
+"note": "F5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 5,
+"step": 10.0,
+"t": 14.0769,
+"dur": 0.6923,
+"midi": 75,
+"note": "Eb5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 6,
+"step": 0.0,
+"t": 14.7692,
+"dur": 0.9231,
+"midi": 73,
+"note": "Db5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 6,
+"step": 8.0,
+"t": 15.6923,
+"dur": 0.9231,
+"midi": 78,
+"note": "Gb5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 7,
+"step": 0.0,
+"t": 16.6154,
+"dur": 1.1538,
+"midi": 79,
+"note": "G5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 7,
+"step": 10.0,
+"t": 17.7692,
+"dur": 0.6923,
+"midi": 76,
+"note": "E5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 8,
+"step": 0.0,
+"t": 18.4615,
+"dur": 0.9231,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 8,
+"step": 8.0,
+"t": 19.3846,
+"dur": 0.4615,
+"midi": 73,
+"note": "Db5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 8,
+"step": 12.0,
+"t": 19.8462,
+"dur": 0.4615,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 9,
+"step": 0.0,
+"t": 20.3077,
+"dur": 1.1538,
+"midi": 75,
+"note": "Eb5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 9,
+"step": 10.0,
+"t": 21.4615,
+"dur": 0.6923,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 10,
+"step": 0.0,
+"t": 22.1538,
+"dur": 0.9231,
+"midi": 73,
+"note": "Db5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 10,
+"step": 8.0,
+"t": 23.0769,
+"dur": 0.9231,
+"midi": 70,
+"note": "Bb4",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 11,
+"step": 0.0,
+"t": 24.0,
+"dur": 1.1538,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (sopranos and altos)",
+"bar": 11,
+"step": 10.0,
+"t": 25.1538,
+"dur": 0.6923,
+"midi": 76,
+"note": "E5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 0,
+"step": 0.0,
+"t": 3.6923,
+"dur": 0.9231,
+"midi": 68,
+"note": "Ab4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 0,
+"step": 8.0,
+"t": 4.6154,
+"dur": 0.4615,
+"midi": 70,
+"note": "Bb4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 0,
+"step": 12.0,
+"t": 5.0769,
+"dur": 0.4615,
+"midi": 68,
+"note": "Ab4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 1,
+"step": 0.0,
+"t": 5.5385,
+"dur": 1.1538,
+"midi": 68,
+"note": "Ab4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 1,
+"step": 10.0,
+"t": 6.6923,
+"dur": 0.6923,
+"midi": 68,
+"note": "Ab4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 2,
+"step": 0.0,
+"t": 7.3846,
+"dur": 0.9231,
+"midi": 70,
+"note": "Bb4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 2,
+"step": 8.0,
+"t": 8.3077,
+"dur": 0.9231,
+"midi": 73,
+"note": "Db5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 3,
+"step": 0.0,
+"t": 9.2308,
+"dur": 1.1538,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 3,
+"step": 10.0,
+"t": 10.3846,
+"dur": 0.6923,
+"midi": 70,
+"note": "Bb4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 4,
+"step": 0.0,
+"t": 11.0769,
+"dur": 0.9231,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 4,
+"step": 8.0,
+"t": 12.0,
+"dur": 0.4615,
+"midi": 73,
+"note": "Db5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 4,
+"step": 12.0,
+"t": 12.4615,
+"dur": 0.4615,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 5,
+"step": 0.0,
+"t": 12.9231,
+"dur": 1.1538,
+"midi": 73,
+"note": "Db5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 5,
+"step": 10.0,
+"t": 14.0769,
+"dur": 0.6923,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 6,
+"step": 0.0,
+"t": 14.7692,
+"dur": 0.9231,
+"midi": 70,
+"note": "Bb4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 6,
+"step": 8.0,
+"t": 15.6923,
+"dur": 0.9231,
+"midi": 73,
+"note": "Db5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 7,
+"step": 0.0,
+"t": 16.6154,
+"dur": 1.1538,
+"midi": 76,
+"note": "E5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 7,
+"step": 10.0,
+"t": 17.7692,
+"dur": 0.6923,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 8,
+"step": 0.0,
+"t": 18.4615,
+"dur": 0.9231,
+"midi": 68,
+"note": "Ab4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 8,
+"step": 8.0,
+"t": 19.3846,
+"dur": 0.4615,
+"midi": 70,
+"note": "Bb4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 8,
+"step": 12.0,
+"t": 19.8462,
+"dur": 0.4615,
+"midi": 68,
+"note": "Ab4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 9,
+"step": 0.0,
+"t": 20.3077,
+"dur": 1.1538,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 9,
+"step": 10.0,
+"t": 21.4615,
+"dur": 0.6923,
+"midi": 68,
+"note": "Ab4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 10,
+"step": 0.0,
+"t": 22.1538,
+"dur": 0.9231,
+"midi": 70,
+"note": "Bb4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 10,
+"step": 8.0,
+"t": 23.0769,
+"dur": 0.9231,
+"midi": 66,
+"note": "Gb4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 11,
+"step": 0.0,
+"t": 24.0,
+"dur": 1.1538,
+"midi": 67,
+"note": "G4",
+"vel": 1.0
+},
+{
+"part": "choir (altos)",
+"bar": 11,
+"step": 10.0,
+"t": 25.1538,
+"dur": 0.6923,
+"midi": 72,
+"note": "C5",
+"vel": 1.0
+}
+],
+"stems_note": "stems = mix before the master at -4 dB"
+}
