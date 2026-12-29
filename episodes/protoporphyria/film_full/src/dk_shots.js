@@ -45,7 +45,7 @@ sh(DKT.b, DKT.c, (ctx, t, u) => { const k = u / (DKT.c - DKT.b), z = lerp(1.0, 1
     // wet skin above the line
     ctx.restore(); glow(ctx, 980, 380, 760, '#ff9a40', 0.24 * fl); { ctx.save(); ctx.filter = 'blur(5px)'; const X = 1000, Y = 420; mkE(ctx, X, Y + 40, 150, 54); mkF(ctx, '#3a2c34'); ctx.fillStyle = lg(ctx, X - 50, 0, X + 60, 0, [[0, '#a89070'], [1, '#ffe6b4']]); ctx.beginPath(); ctx.roundRect(X - 48, Y - 190, 100, 230, 20); ctx.fill(); ctx.restore(); candleFlame(ctx, X + 2, Y - 206, 40, t, {}); } pxDust(ctx, t, 26, 0.35, 72); }, { grade: 'inner', vig: 0.50 });
 // the line of the water runs up between the fingers and round every one of them; on the back of the hand it is one curve
-const dkLn = (t, i, x) => { const f = 1 - smooth(span(dkLine(t, i), 1085, 1190)); return lerp(16 * Math.cos(x / 78), 20 - 34 * Math.abs(Math.sin((x + 20) / 78 * Math.PI)), f) + 2.5 * Math.sin(x * 0.07 + t * 9 + i); };
+const dkLn = (t, i, x) => { const f = 1 - smooth(span(dkLine(t, i), 1085, 1190)); return lerp(16 * Math.cos(x / 78), 12 - 20 * Math.abs(Math.sin((x + 20) / 78 * Math.PI)), f) + 2.5 * Math.sin(x * 0.07 + t * 9 + i); };
 const agTr2 = (t, i) => 0.045 * Math.sin(t * (54 + 5 * i) + i * 1.9) + 0.03 * Math.sin(t * (31 + 3 * i) + i);
 const mkSil = (c, k) => { const s = pooled('mkSil' + k, c.width, c.height), x = s.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = k; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'source-over'; return s; };
 // 10c. The hours: he cannot find a place for his hands
