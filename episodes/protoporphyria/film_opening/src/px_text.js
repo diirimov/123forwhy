@@ -21,10 +21,10 @@ POSTFN.push((ctx, t) => { const T = TT.t; if (t < T - 0.003 || t >= TT.end) retu
     TT.G.forEach((g, i) => { const X = 540 + (g.x + g.w / 2 - TT.tot / 2) * k * s0, Y = Y0 + 7 * Math.exp(-u / 0.10) * Math.sin(u * 70) - 40 * go * go, a = damp(t, T, (i % 2 ? 1 : -1) * 0.016, 7, 0.1); ctx.save(); ctx.globalAlpha = al; ctx.translate(X, Y); ctx.rotate(a); ctx.scale(k * s0, k * s0); ctx.drawImage(g.body, -g.w / 2 - g.P, -g.hh / 2 - g.P); ctx.drawImage(g.gold, -g.w / 2 - g.P, -g.hh / 2 - g.P); for (const b of [0.05, 2 * JB, 4 * JB - 0.2]) { const w = (u - b - 0.028 * i) / 0.30; if (w > 0 && w < 1) ttSheen(ctx, g, lerp(-60, g.w + 260, w), 0.9); } ctx.restore(); }); });
 // ---- the narration, as it is spoken
 const KC_R = '#ff5a46', KC_G = '#f2c063';
-cap(0.06, 1.44, ['IN MEDIEVAL EUROPE,'], ['MEDIEVAL'], { hlCol: KC_G, size: 84 });
-cap(1.48, 2.46, ['SOME PEOPLE FEARED'], ['FEARED'], { hlCol: KC_R, size: 84 });
-cap(2.48, 3.17, ['THE SUN'], ['SUN'], { hlCol: KC_G, size: 112 });
+cap(0.06, 1.36, ['IN MEDIEVAL EUROPE,'], ['MEDIEVAL'], { hlCol: KC_G, size: 84 });
+cap(1.48, 2.36, ['SOME PEOPLE FEARED'], ['FEARED'], { hlCol: KC_R, size: 84 });
+cap(2.48, 3.07, ['THE SUN'], ['SUN'], { hlCol: KC_G, size: 112 });
 cap(3.19, 4.38, ['MORE THAN', 'THE DARKNESS.'], ['DARKNESS'], { hlCol: KC_R, size: 92 });
 // ---- what the picture alone cannot say
-cap(8.86, 10.57, ['SUNLIGHT CAUSED', 'INTENSE PAIN'], ['INTENSE', 'PAIN'], { hlCol: KC_R, size: 92 });
+cap(8.86, 10.47, ['SUNLIGHT CAUSED', 'INTENSE PAIN'], ['INTENSE', 'PAIN'], { hlCol: KC_R, size: 92 });
 cap(11.93, 13.80, ['BUT LEFT ALMOST', 'NO VISIBLE SIGNS'], ['NO', 'VISIBLE', 'SIGNS'], { hlCol: KC_G, size: 92 });

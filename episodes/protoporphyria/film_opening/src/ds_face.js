@@ -126,7 +126,7 @@ GZ_HAIR.ds = {
                 if (cut === 'bangs') for (let i = 0; i < 8; i++) { const v = i / 7, a = gzH(C, s * w * 1.0, lerp(-90, -10, v), 30), b = gzH(C, s * w * 1.08, lerp(30, 140, v), 24); jfLock(ctx, a, [b[0] + sw[0] * 0.5, b[1] + sw[1] * 0.3], 18, hc, { seed: i + 90, belly: s * 0.1, strands: 2, lit: s * lx > 0 ? 0.7 : 0.35 }); } }
         }
         if (cut === 'bun' && !j.nocap) { const K = [[-84, -196], [-98, -256], [-58, -286], [0, -294], [58, -286], [98, -256], [84, -196], [44, -210], [0, -214], [-44, -210]].map(([x, y]) => gzH(C, x, y, 20)); gzPath(ctx, K, true, 0.3); ctx.fillStyle = lg(ctx, lx * 90, -290, -lx * 90, -200, [[0, '#ffffff'], [1, '#b8c6d0']]); ctx.fill(); ink(ctx, 2.6, '#3a4450'); line(ctx, [[-90, -222], [-46, -236], [0, -240], [46, -236], [90, -222]].map(([x, y]) => gzH(C, x, y, 22)), 5, '#3f6c8c'); }
-        { const k = smooth((Math.abs(C.sa) - 0.025) / 0.05); if (k > 0.01 && cut !== 'feather' && cut !== 'bangs') { ctx.save(); ctx.globalAlpha = k; jfEar(ctx, P, C, C.sa > 0 ? -1 : 1); ctx.restore(); } }
+        { const k = smooth((Math.abs(C.sa) - 0.025) / 0.05); if (k > 0.01 && cut !== 'feather' && cut !== 'bangs') { ctx.save(); ctx.globalAlpha = k; jfEar(ctx, P, C, C.sa > 0 ? -1 : 1, (C.sa > 0 ? -1 : 1) * lx < 0 ? 0.42 : 0); ctx.restore(); } }
     } };
 // ---------------------------------------------------------------- one call for every head
 function dsHead(ctx, who, x, y, s, ex, Lt, t, o = {}) { const P = typeof who === 'string' ? JF[who] : who, e = Object.assign({}, GZE0, ex); gzHead(ctx, P, x, y, s, ex, Lt, t, Object.assign({}, o, { over: (c, C, e2, H) => { jfOver(P, Lt, t)(c, C, e2, H); dsStrain(c, P, C, e2, Lt, t, H); if (P.glassesD) dsGlasses(c, P, C, e2, Lt); if (o.over) o.over(c, C, e2, H); } })); }
