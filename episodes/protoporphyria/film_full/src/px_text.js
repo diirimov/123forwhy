@@ -41,8 +41,8 @@ cap(11.93, 13.80, ['BUT LEFT ALMOST', 'NO VISIBLE SIGNS'], ['NO', 'VISIBLE', 'SI
 // ---- the rest of the story; every line comes in on a beat of its scene
 cap(bt(34.4), bt(40.4), ['A SUBSTANCE BUILT UP', 'IN HIS BLOOD'], ['BLOOD'], { hlCol: KC_R, size: 84 });
 cap(bt(42.2), bt(47.7), ['SUNLIGHT TRIGGERED', 'A PAINFUL REACTION'], ['PAINFUL', 'REACTION'], { hlCol: KC_R, size: 84 });
-cap(bt(48.4), bt(55), ['IT FELT', 'LIKE BURNING'], ['BURNING'], { hlCol: KC_R, size: 96 });
-cap(bt(58.2), bt(63.7), ['YET HIS SKIN', 'LOOKED NORMAL'], ['NORMAL'], { hlCol: KC_G, size: 92 });
+cap(bt(52.2), bt(56), ['IT FELT', 'LIKE BURNING'], ['BURNING'], { hlCol: KC_R, size: 96 });
+cap(bt(56.6), bt(62), ['YET HIS SKIN', 'LOOKED NORMAL'], ['NORMAL'], { hlCol: KC_G, size: 92, y: 1470 });
 cap(bt(64.4), bt(71.4), ['EVEN', 'IN DARKNESS...'], ['DARKNESS'], { hlCol: KC_G, size: 96, y: 300 });
 cap(bt(72.4), bt(79.6), ['THE PAIN COULD', 'LAST FOR DAYS'], ['DAYS', 'PAIN'], { hlCol: KC_R, size: 92 });
 cap(bt(81), bt(87.6), ['FOR MANY, IT BEGINS', 'IN CHILDHOOD'], ['CHILDHOOD'], { hlCol: KC_G, size: 84 });
