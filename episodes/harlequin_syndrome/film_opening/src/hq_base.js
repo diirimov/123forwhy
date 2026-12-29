@@ -16,3 +16,6 @@ const hqLate = (f, t, d) => f(t - d);
 // painted once, at the resolution it is needed in
 const HQP = {};
 const hqPic = (key, w, h, k, draw) => { const id = key + '@' + k; if (HQP[id]) return HQP[id]; const c = mkCanvas(Math.ceil(w * k), Math.ceil(h * k)), x = c.getContext('2d'); x.scale(k, k); ks(x); draw(x, w, h); return HQP[id] = c; };
+
+// a stroke along a line that is not there (an edge that has turned away) draws nothing
+{ const _hs = hs; hs = function (ctx, P, a, b, c) { if (!P || P.length < 2 || !P[0]) return; return _hs(ctx, P, a, b, c); }; const _g = gLine; gLine = function (ctx, P, w, o) { if (!P || P.length < 2) return; return _g(ctx, P, w, o); }; }

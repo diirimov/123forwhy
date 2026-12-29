@@ -7,3 +7,6 @@ window.renderFrame = t => { const x = document.getElementById('c').getContext('2
   if(pg===2) ['m1','m2','m3','m4','m5','m6','w1','w2','w3','w4','w5','w6'].forEach((w,i)=>one(w,{yaw:[-.3,.3,-.5,.5,.2,-.2][i%6]},100+(i%6)*176,140+(i>5?900:0),.27,{}));
   if(pg===3) one('harl',{yaw:-.25,head:{yaw:-.12}},540,700,1.6,{mask:1,dis:.8,sw:.8,near:1}); };
 window.ready=(async()=>{initPost();})();
+{ const r0 = window.renderFrame; window.renderFrame = t => { if (t < 4) return r0(t); const x = document.getElementById('c').getContext('2d'); x.setTransform(1,0,0,1,0,0); x.globalAlpha=1; _litN=0; x.fillStyle='#6a5058'; x.fillRect(0,0,1080,1920); const one=(who,P,X,Y,s,o)=>{ x.save(); x.translate(X,Y); x.scale(s,s); ks(x); hqFig(x,t,fig(who,Object.assign({D:14000,y:20},P)),L0,o); x.restore(); };
+ one('harl',{yaw:-.3,lean:.06,head:{yaw:-.15,pitch:-.05},arms:{L:{at:[-420,560,260],over:true},R:{at:[330,120,260],pole:[1,.4,.2],over:true,hand:{cu:.7}}},legs:{L:{at:[-160,2600,140]},R:{at:[180,2660,-120]}},y:60},330,200,.56,{near:1});
+ one('belle',{yaw:.5,lean:-.05,head:{yaw:.2},arms:{L:{at:[-420,480,120]},R:{at:[330,700,200]}},sk:u=>[90*u*u,-20*u*u,0]},800,240,.52,{near:1}); }; }
