@@ -76,3 +76,5 @@ const stWalk = (o = {}) => { const T = o.step || JB, L = o.len || 48, w = o.w ||
     s.pel = [1.8 * Math.sin(Math.PI * n), 91.5 + 1.6 * Math.cos(TAU * n), 0]; skTurn(s, 'y', 0.07 * Math.sin(Math.PI * n), { hips: -0.6, arms: 0.4 }); skTurn(s, 'x', o.lean ?? 0.05, { hips: 0.2 }); void br; if (o.over) o.over(s, t); return s; }; };
 // how far somebody has gone at time t: for the place of the figure. z along yaw
 const stWalkAt = (o, x, z, yaw, t) => { const d = (t / (o.step || JB)) * (o.len || 48) * (o.k || 1); return { x: x + Math.sin(yaw) * d, z: z + Math.cos(yaw) * d, yaw }; };
+// the light on somebody close to us at hour h
+const closeLit = h => { const L = dayLit(h); return { mul: cm('#b88e98', '#ac8088', h), warm: [L.warm[0].map((v, i) => i === 3 ? cm('#fff4d8', '#ffe2b8', h) : v), L.warm[1].map((v, i) => i === 3 ? cm('#f2c296', '#e8b094', h) : v)], rims: [[-6, 3, cm('#ffe0a0', '#ffb860', h), 0.70, 1.3], [5, 1, '#8f8fd0', 0.18, 1.6]] }; };
