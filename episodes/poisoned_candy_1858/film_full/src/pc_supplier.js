@@ -49,7 +49,7 @@ function suFore(ctx, A, t, things = []) {
 }
 function suMan(ctx, t, St) {
     const { B, F, head, face, arms } = St, s = MRHS * (head.s || 1); ctx.save(); dsHead(ctx, 'sup', head.x, head.y, s, face, MRLT, t, { only: 'back' }); mrNeck(ctx, B, F, head.x, head.y, face.roll || 0);
-    const put = seTrunk(ctx, B, F, t, arms, x => suCoat(x, B, F)); for (const A of arms) if (A) suSleeve(ctx, A); seOver(ctx, B, F, put); suTie(ctx, B, F); dsHead(ctx, 'sup', head.x, head.y, s, face, MRLT, t, { back: false }); ctx.restore();
+    const put = seTrunk(ctx, B, F, t, arms, x => suCoat(x, B, F)); for (const A of arms) if (A) suSleeve(ctx, A); seOver(ctx, B, F, put, St.arms); suTie(ctx, B, F); dsHead(ctx, 'sup', head.x, head.y, s, face, MRLT, t, { back: false }); ctx.restore();
 }
 // ---------------------------------------------------------------- C2a (529 – 582)
 let SUQ = null;
@@ -62,7 +62,7 @@ function suQ() {
         eyes: mrTab(['lx', 'ly'], [[520, 0.36, 0.28], [533, 0.36, 0.30], [537, 0.44, -0.02], [586, 0.42, 0.0]]),
         face: mrFaces([[529, { smile: 0.0, lidU: 1.04, browIn: 0.50, browOut: 0.42, browPinch: 0.22, open: 0.14 }], [536, { smile: 0.06, lidU: 1.08, browIn: 0.56, browOut: 0.5, browPinch: 0.18, open: 0.04 }], [542, { smile: 0.06, lidU: 1.08, browIn: 0.54, browOut: 0.5, browPinch: 0.16, open: 0.16 }], [550, { smile: 0.04, lidU: 1.05, browIn: 0.42, browOut: 0.38, browPinch: 0.16, press: 0.2 }], [564, { smile: 0.30, cheek: 0.24, lidU: 1.0, lidL: 0.16, browIn: 0.2, browOut: 0.34, press: 0.2 }], [576, { smile: 0.46, cheek: 0.4, lidL: 0.24, browOut: 0.3 }], [586, { smile: 0.46, cheek: 0.4, lidL: 0.24, browOut: 0.3 }]]), blinks: [557],
         // the sweet between them, shown
-        L: seHand([P(520, 218, -300, 215, -1.02, -1.30, 0.12, 'under'), P(529, 226, -306, 215, -0.98, -1.30, 0.12, 'under'), P(541, 262, -330, 225, -0.90, -1.44, 0.12, 'under'), P(556, 258, -324, 225, -0.92, -1.36, 0.12, 'under'), P(574, 236, -290, 220, -1.00, -1.30, 0.12, 'under'), P(586, 234, -286, 220, -1.00, -1.30, 0.12, 'under')], -1, { what: 'pinch', live: 0.012, pole: [0.30, 1, -0.10] }),
+        L: seHand([P(520, 212, -318, 215, -1.42, -1.30, 0.12, 'under'), P(529, 218, -324, 215, -1.40, -1.30, 0.12, 'under'), P(541, 252, -350, 225, -1.30, -1.44, 0.12, 'under'), P(556, 248, -344, 225, -1.32, -1.36, 0.12, 'under'), P(574, 226, -308, 220, -1.42, -1.30, 0.12, 'under'), P(586, 224, -304, 220, -1.42, -1.30, 0.12, 'under')], -1, { what: 'pinch', live: 0.012, pole: [0.30, 1, -0.10] }),
         R: seHand([P(520, -236, -40, 150, 0.22, 0.10, 0.42, 'rest'), P(560, -232, -42, 150, 0.20, 0.08, 0.42, 'rest'), P(586, -236, -40, 150, 0.22, 0.10, 0.42, 'rest')], 1) };
     const sup = {
         body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[520, 0, 0, 0.006, -0.26, 0, 0], [529, 0, 0, 0.004, -0.26, 0, 0], [540, -8, 6, -0.012, -0.32, 0, 0], [552, 0, -3, 0.006, -0.24, 13, 14], [561, 0, 2, 0.004, -0.24, 4, 4], [586, 0, 3, 0.0, -0.26, 0, 0]]),

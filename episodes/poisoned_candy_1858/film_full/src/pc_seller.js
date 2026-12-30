@@ -106,15 +106,19 @@ function seTrunk(ctx, B, F, t, arms, paint) {
     x.globalCompositeOperation = 'source-atop'; x.filter = `blur(${(11 * m.a).toFixed(1)}px)`; x.fillStyle = 'rgba(10,10,24,0.42)'; for (const A of arms) if (A) { const L = seLine(A, 0.8, seR(A.side)); x.beginPath(); for (const p of L.P) { const X = p[0] - 20, Y = p[1] + 20, r = p[2] * 0.94; x.moveTo(X + r, Y); x.arc(X, Y, r, 0, TAU); } x.fill(); } x.filter = 'none'; x.globalCompositeOperation = 'source-over';
     const put = () => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(cv, 0, 0); ctx.restore(); }; put(); return put;
 }
-function seOver(ctx, B, F, put) {
-    for (const s of [-1, 1]) { const l = s < 0 ? B.shL : B.shR, Q = seHole(F, s, l), path = () => { ctx.moveTo(...Q[0]); ctx.bezierCurveTo(...F(s * 166, -546 - l * 0.85), ...Q[1], ...Q[2]); ctx.quadraticCurveTo(...Q[3], ...Q[4]); };
-        ctx.save(); ctx.beginPath(); path(); ctx.lineTo(...F(s * 44, -404)); ctx.lineTo(...F(s * 44, -640)); ctx.lineTo(...F(s * 150, -640)); ctx.closePath(); ctx.clip(); put(); ctx.restore();
-        ctx.save(); ctx.filter = 'blur(5px)'; ctx.beginPath(); path(); ctx.strokeStyle = 'rgba(40,30,50,0.28)'; ctx.lineWidth = 12; ctx.translate(s * 8, 5); ctx.stroke(); ctx.restore(); ctx.beginPath(); path(); ink(ctx, 3.3); }
+// the armhole seam runs from the top of the shoulder across the sleeve to the sleeve's own inner edge, wherever the upper arm points: so nothing of the trunk is ever cut off square over an arm
+function seOver(ctx, B, F, put, arms = [], k = 1) {
+    for (const s of [-1, 1]) { const l = s < 0 ? B.shL : B.shR, Q = seHole(F, s, l), A = arms[s < 0 ? 0 : 1]; let path, e;
+        if (A) { const d = [A.E[0] - A.S[0], A.E[1] - A.S[1]], L = Math.hypot(...d) || 1, a = [d[0] / L, d[1] / L], n = [-s * a[1], s * a[0]], g = Math.min(96, L * 0.42), J = [A.S[0] + a[0] * g + n[0] * 73 * k, A.S[1] + a[1] * g + n[1] * 73 * k]; e = J;
+            path = () => { ctx.moveTo(...Q[0]); ctx.bezierCurveTo(...F(s * 166, -546 - l * 0.85), J[0] - a[0] * 66 - n[0] * 12, J[1] - a[1] * 66 - n[1] * 12, ...J); }; }
+        else { e = Q[4]; path = () => { ctx.moveTo(...Q[0]); ctx.bezierCurveTo(...F(s * 166, -546 - l * 0.85), ...Q[1], ...Q[2]); ctx.quadraticCurveTo(...Q[3], ...Q[4]); }; }
+        const inn = F(s * 44, -640); ctx.save(); ctx.beginPath(); path(); ctx.lineTo(inn[0], e[1] + 2); ctx.lineTo(...inn); ctx.lineTo(...F(s * 150, -640)); ctx.closePath(); ctx.clip(); put(); ctx.restore();
+        ctx.save(); ctx.filter = 'blur(5px)'; ctx.beginPath(); path(); ctx.strokeStyle = 'rgba(40,30,50,0.28)'; ctx.lineWidth = 12; ctx.translate(s * 8, 5); ctx.stroke(); ctx.restore(); ctx.beginPath(); path(); ctx.lineCap = 'round'; ink(ctx, 3.3); }
 }
 function seMan(ctx, t, St) {
     const { B, F, head, face, arms } = St, s = MRHS * (head.s || 1); ctx.save(); pcBillyHead(ctx, head.x, head.y, s, face, MRLT, t, { only: 'back' }); seShirt(ctx, B, F); mrNeck(ctx, B, F, head.x, head.y, face.roll || 0);
     const put = seTrunk(ctx, B, F, t, arms, x => { mrVest(x, B, F, t); mrApron(x, B, F, t); });
-    for (const A of arms) if (A) seSleeve(ctx, A); seOver(ctx, B, F, put); mrCravat(ctx, B, F, head.x); pcBillyHead(ctx, head.x, head.y, s, face, MRLT, t, { back: false }); ctx.restore();
+    for (const A of arms) if (A) seSleeve(ctx, A); seOver(ctx, B, F, put, arms); mrCravat(ctx, B, F, head.x); pcBillyHead(ctx, head.x, head.y, s, face, MRLT, t, { back: false }); ctx.restore();
 }
 // ---------------------------------------------------------------- state from key tables. The trunk leads, the head answers a few frames later, cloth last
 function seState(Q, t, f, K = 'm') {

@@ -105,7 +105,7 @@ function rpMove(t) {
 const rpCandyO = (T, M, turn) => { const ln = hkLean(T); return { rot: hkRot(T), tx: ln[0], ty: ln[1], lit: lerp(0.6, -0.6, turn), refl: -0.80 + 1.95 * smoother(span(T, -0.12, 0.95)) + 0.5 * Math.sin(T * 1.4), cold: 0, glint: 1 }; };
 function rpShot2(ctx, t) {
     const M = rpMove(t), { T, St, A, Z, p, c0, r } = M;
-    const turn = smoother(span(T, -0.44, -0.16));                                                       // the reverse angle: from his side of the sweet to hers
+    const turn = smooth(span(T, -0.50, -0.12));                                                       // the reverse angle: from his side of the sweet to hers
     // ---- behind the sweet: him, softer the nearer we are
     if (turn < 1) {
         const zb = Z < 1.25 ? Z : 1.25 * Math.pow(Z / 1.25, 0.46), blur = clamp((Z - 1.15) * 5.2, 0, 22), D = blur > 0.4 ? 3 : 1, him = x => { x.save(); x.translate(p[0], p[1]); x.scale(zb, zb); x.translate(-c0[0], -c0[1]); mrBackground(x, t, 20, 40, 1.24, 0.04); x.save(); x.translate(520, 1470); x.scale(1.30, 1.30); pcStallBack(x, t, { lx: 270, ly: 0, ls: 0.86 }); x.restore(); mrCam(x, RPE); bkMan(x, t, St); pcStallCounter(x, t, { board: false, scale: false, jars: false, bags: false }); bkFore(x, St.arms[0], t, [], RPC); x.restore(); };
