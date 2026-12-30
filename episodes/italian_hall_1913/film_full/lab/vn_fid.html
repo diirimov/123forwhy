@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=['vn_shots']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+// time t: page 0 (0..100 real film time) eight yaws; page 1 (100+) one large, yaw = window.YAW; page 2 (200+) the violin alone from many sides
+window.ready=(async()=>{await jfFonts();initPost();vapInit();vnInit();
+sh(-9,600,(x,tt)=>{const p=Math.floor(tt/100),t=tt-p*100;x.fillStyle='#7a5a44';x.fillRect(0,0,1080,1920);const st=t>=FIRE?{stop:t-FIRE}:{};
+if(p===0){[-0.7,-0.4,-0.1,0.15,0.35,0.55,0.8,1.1].forEach((yw,i)=>{const c={x:0,y:120,z:900,f:900*4.0,hy:480};x.save();x.translate(-405+(i%4)*270,(i>>2)*960);x.beginPath();x.rect(405,0,270,960);x.clip();vnFiddler(x,c,{yaw:yw},t,st);x.restore();});}
+if(p===1){const F=vnFid(t,{yaw:window.YAW??0.3},st),R=vnFid(13.1,{yaw:window.YAW??0.3},{});vnFiddler(x,headCam(R,window.HS??1.15,window.HX??400,window.HY??520,{d:window.HD??230}),{yaw:window.YAW??0.3},t,st);}
+if(p===2){for(let i=0;i<8;i++){const a=-1.2+i*0.42,cx=270+(i%2)*540,cy=240+(i>>1)*480,d=[Math.sin(a+0.9),-0.05,Math.cos(a+0.9)],n=[-0.4,0.8,0.42],fr=vnFrame([0,0,0],d,n),m=fr.P(28,0,0),pr=q=>{const z=1-(q[2]-m[2])/170;return[cx+(q[0]-m[0])*8/z,cy-(q[1]-m[1])*8/z,8/z];};vnViolin(x,pr,fr,{s:8,t});}}
+},{grade:'party'});})();</script></body></html>
