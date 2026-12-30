@@ -9,12 +9,12 @@ const AA_PARTS = [
     { n: 's3', at: [[8.0, 13.05]], f: ['aa_s3'] },
     { n: 's4', at: [[12.9, 19.3]], f: ['at_lib', 'data/at_an_leg', 'data/at_ht_front', 'data/at_ht_sec', 'data/at_chest_ribs', 'data/at_an_ribs', 'data/at_an_lung', 'data/at_an_lves', 'data/at_an_heart', 'data/at_an_tree', 'an_pen', 'an_leg', 'ht_set', 'an_chest', 'an_heart', 'an_lungs', 'an_deep', 'an_s4', 'aa_s5'] },
     { n: 's5', at: [[19.2, 25.1]], f: ['f5_fall', 'f5_fig', 'aa_s5'] },
-    { n: 's6', at: [[25.0, 30.05]], f: ['f5_fall', 'f5_fig', 'aa_s5', 'aa_s6'] },
+    { n: 's6', at: [[25.0, 30.05]], f: ['f5_fall', 'f5_fig', 'f5_cloth', 'aa_s5', 'aa_s6'] },
     { n: 'in', at: [[26.1, 27.4]], f: ['at_lib', 'data/at_ab_belly', 'an_chest', 'an_pen', 'an_belly', 'aa_s5', 'aa_s6'] },
     { n: 's7', at: [[29.9, 38.1]], f: ['sb_sea', 'sb_red', 'sb_foam', 'sb_lies', 'sb_act', 'sb_wet', 'sb_s7', 'sb_eye'] },
     { n: 's8', at: [[38.0, 43.9]], f: ['ch_set', 'ch_cast', 'ch_shots'] },
     { n: 's9', at: [[43.8, 50.2]], f: ['mp_map', 'mp_col', 'mp_crowd', 'mp_shots'] },
-    { n: 's10', at: [[50.1, 52.45]], f: ['sb_sea', 'sb_red', 'sb_foam', 'fl_s10'] },
+    { n: 's10', at: [[50.1, 52.45]], f: ['sb_sea', 'sb_red', 'sb_foam', 'sb_wet', 'fl_s10'] },
     { n: 'br', at: [[52.3, 56.0]], f: ['at_lib', 'data/at_bn_brain', 'an_chest', 'an_pen', 'an_brain'] },
     { n: 's11', at: [[55.9, 59.6]], f: ['aa_s11'] }];
 const _hash = typeof location === 'undefined' ? '' : location.hash.slice(1), _r = /^([\d.]+),([\d.]+)$/.exec(_hash);

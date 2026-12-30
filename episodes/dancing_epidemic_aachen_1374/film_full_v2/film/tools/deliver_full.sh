@@ -1,6 +1,6 @@
 #!/bin/bash
 # deliver_full.sh LIST.txt : joins the rendered pieces (3600 frames), lays the full arrangement under them, checks the file
-set -euo pipefail; H=$(cd "$(dirname "$0")/../../.." && pwd); L=$(realpath "$1"); F="${2:-$H/AACHEN_FULL_V1_1080P60.mp4}"
+set -euo pipefail; H=$(cd "$(dirname "$0")/../../.." && pwd); L=$(realpath "$1"); F="${2:-$H/AACHEN_FULL_V2_1080P60.mp4}"
 ffmpeg -loglevel error -y -f concat -safe 0 -i "$L" -i "$H/music/full/AACHEN_FULL_SOUNDTRACK_V2.wav" -map 0:v -map 1:a -c:v libx264 -preset slow -b:v 12.0M -pass 1 -passlogfile /tmp/aapass -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -x264-params "keyint=60:ref=4" -an -f null /dev/null
 ffmpeg -loglevel error -y -f concat -safe 0 -i "$L" -i "$H/music/full/AACHEN_FULL_SOUNDTRACK_V2.wav" -map 0:v -map 1:a -c:v libx264 -preset slow -b:v 12.0M -maxrate 30M -bufsize 40M -pass 2 -passlogfile /tmp/aapass -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 -x264-params "keyint=60:ref=4" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 320k -ar 48000 -t 60 -movflags +faststart "$F"
-ffprobe -v error -count_packets -show_entries stream=codec_name,profile,width,height,r_frame_rate,avg_frame_rate,nb_read_packets,duration,sample_rate,channels -show_entries format=duration,size -of default=nw=1 "$F"; python3 -B "$H/film_full/film/tools/qc_film.py" "$F"
+ffprobe -v error -count_packets -show_entries stream=codec_name,profile,width,height,r_frame_rate,avg_frame_rate,nb_read_packets,duration,sample_rate,channels -show_entries format=duration,size -of default=nw=1 "$F"; python3 -B "$H/film_full_v2/film/tools/qc_film.py" "$F"

@@ -11,9 +11,9 @@ RX = [("sartorius", 6), ("gracilis", 7), ("semimembranosus", 6), ("adductor magn
       ("Medial head of left gastrocnemius", 5.5), ("soleus", 5.5), ("calcaneal tendon", 5), ("Lateral head of left gastrocnemius", 5.5), ("semitendinosus", 6), ("Short head of left biceps femoris", 6), ("extensor hallucis longus", 6), ("Long head of left biceps femoris", 5.5),
       ("vastus intermedius", 7), ("rectus femoris", 5.5), ("vastus lateralis", 5.5), ("tibialis anterior", 5.5), ("extensor digitorum longus", 5.5), ("fibularis tertius", 6), ("fibularis brevis", 6), ("fibularis longus", 5.5), ("patella$", 0), ("gluteus medius", 6), ("gluteus maximus", 6), ("tensor fasciae", 5), ("iliotibial tract", 5),
       ("abductor hallucis$", 7), ("flexor hallucis brevis$", 7), ("calcaneus|talus|navicular|cuboid|cuneiform bone|metatarsal bone$", 0), ("phalanx of left .*toe", 0), ("plantar interosseous of left foot", 7), ("flexor digitorum brevis$", 6), ("small saphenous vein", 0)]
-L_ = np.array((.52, .55, .65)); L_ /= np.linalg.norm(L_)
+L_ = np.array((-.50, .58, .64)); L_ /= np.linalg.norm(L_)
 def one(ix, fib):
-    D = plate(ix, VW, P, fib=fib or 7, ao=(8., 1e9), light=tuple(L_), rim=(-.92, .15, -.05)); idm, zb, n = buffers(ix, VW, P); n = np.stack([cv2.GaussianBlur(n[..., a].astype(np.float32), (0, 0), 5) for a in range(3)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-9; s = n @ L_
+    D = plate(ix, VW, P, fib=fib or 7, ao=(8., 1e9), light=tuple(L_), rim=(.92, .15, -.05)); idm, zb, n = buffers(ix, VW, P); n = np.stack([cv2.GaussianBlur(n[..., a].astype(np.float32), (0, 0), 5) for a in range(3)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-9; s = n @ L_
     fg = (idm > 0).astype(np.float32); dist = cv2.distanceTransform((fg > 0).astype(np.uint8), cv2.DIST_L2, 5)
     for d in D:
         if not d.get("f"): continue
