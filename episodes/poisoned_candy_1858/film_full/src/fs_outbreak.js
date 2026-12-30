@@ -15,7 +15,7 @@ function obCold(ctx, a = 0.30) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
 Object.assign(SKD, {
     obwv: { light: '#ecc8ae', base: '#c8977c', dark: '#562a28', blush: '#a04c46' }, obwom: { light: '#f1d3bf', base: '#d3a58d', dark: '#6a3834', blush: '#ae5a54' }, obold: { light: '#e6c3aa', base: '#bd8d72', dark: '#562c26', blush: '#9c4c42' },
     obwife: { light: '#eecab0', base: '#c99a7e', dark: '#60302a', blush: '#a8524a' }, obdr: { light: '#eec6a8', base: '#cb9674', dark: '#5c2e22', blush: '#ac4c3a' }, obpc: { light: '#f0c2a2', base: '#d2926e', dark: '#662f20', blush: '#bc4a36' },
-    obbilly: { light: '#e2cab6', base: '#bd9b86', dark: '#553a3a', blush: '#9a625c' } });
+    obbilly: { light: '#d9c4b2', base: '#b59a88', dark: '#4c3834', blush: '#96605a' } });
 Object.assign(HRD, { obwom: ['#3a2a1c', '#7a603e', '#bca474'], obwife: ['#4c4642', '#8c847a', '#ccc4b8'] });
 JF.obwv = jfP({ age: 27, skin: SKD.obwv, hair: HRJ.brown, iris: ['#141c22', '#45606c', '#8cb0b8'], hw: 138, crown: -224, chin: 216, jaw: 0.90, ex: 60, ew: 33, eh: 0.92, ir: 15.6, by: -47, bw: 12, ny: 86, nw: 1.02, my: 139, mw: 46, neck: 66 }, { cut: 'messy', stub: 0.55, tired: 0.4 });
 JF.obold = jfP({ age: 67, skin: SKD.obold, hair: HRJ.grey, iris: ['#1a1c20', '#5a6470', '#a4aeb6'], hw: 152, crown: -212, chin: 206, jaw: 1.04, ex: 58, ew: 30, eh: 0.80, ir: 14.6, by: -44, bw: 13, ny: 92, nw: 1.26, my: 142, mw: 50, lip: ['#a26058', '#704038'], neck: 80 }, { cut: 'bald', stub: 0.6, old: 0.95, mous: 0.9, white: 1 });
@@ -300,7 +300,7 @@ function obDresserPaint() {
     for (const [y, k] of [[470, 0], [770, 1]]) { for (let i = 0; i < 3; i++) obPlate(x, 110 + i * 170, y - 98 - (k ? 6 : 0), k ? 82 : 96, 3 + i + k * 5); pcPlank(x, 0, y, 560, 34, ['#5a3a22', '#8c6440', '#241208'], 11 + k); x.fillStyle = 'rgba(8,6,12,0.45)'; x.fillRect(0, y + 34, 560, 22); }
     // cups on their hooks, a jug, a brown teapot
     for (let i = 0; i < 4; i++) { const X = 76 + i * 128, Y = 852; line(x, [[X, 806], [X, 828], [X + 12, 838]], 5, '#141016'); x.save(); x.translate(X, Y); x.rotate(0.06 * Math.sin(i * 3)); x.fillStyle = '#d8dcde'; x.beginPath(); x.moveTo(-34, -14); x.lineTo(34, -14); x.bezierCurveTo(32, 30, 18, 46, 0, 46); x.bezierCurveTo(-18, 46, -32, 30, -34, -14); x.fill(); ink(x, 3); x.fillStyle = '#3c5c94'; x.fillRect(-32, -6, 64, 9); for (let k = 0; k < 5; k++) { ellipse(x, -20 + k * 10, 18, 4, 7, 0.5); x.fill(); } x.restore(); }
-    x.fillStyle = lg(x, 380, 0, 500, 0, [[0, '#8a5a3a'], [0.4, '#5a321e'], [1, '#22100a']]); ellipse(x, 440, 1010, 66, 52); x.fill(); ink(x, 3); x.fillStyle = '#4a2a18'; ellipse(x, 440, 962, 30, 10); x.fill(); ink(x, 2.6); line(x, [[500, 1000], [536, 966], [546, 958]], 14, '#4a2614'); x.strokeStyle = '#2a140c'; x.lineWidth = 11; x.beginPath(); x.arc(372, 1008, 30, 1.4, 4.9); x.stroke();
+    x.fillStyle = lg(x, 192, 0, 312, 0, [[0, '#8a5a3a'], [0.4, '#5a321e'], [1, '#22100a']]); ellipse(x, 252, 1010, 66, 52); x.fill(); ink(x, 3); x.fillStyle = '#4a2a18'; ellipse(x, 252, 962, 30, 10); x.fill(); ink(x, 2.6); line(x, [[312, 1000], [348, 966], [358, 958]], 14, '#4a2614'); x.strokeStyle = '#2a140c'; x.lineWidth = 11; x.beginPath(); x.arc(184, 1008, 30, 1.4, 4.9); x.stroke();
     pcPlank(x, 0, 1064, 560, 26, ['#5a3a22', '#8c6440', '#241208'], 19);
     x.fillStyle = 'rgba(30,34,60,0.20)'; x.fillRect(0, 0, 1080, 1920); return c;
 }
@@ -342,16 +342,19 @@ const OBCUP0 = [172, 1112], OBSLIP = 12, OBHIT = (bt(56) - bt(55)) * 60;
 let OBQ2 = null;
 function obQ2() {
     if (OBQ2) return OBQ2;
-    const body = obT(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[-4, 0, 0, 0, -0.10, 0, 0], [6, 2, 0, 0.004, -0.12, 0, 0], [13, -4, -6, -0.010, -0.14, 10, 14], [22, 6, 12, 0.014, -0.06, 14, 8], [30, 8, 22, 0.022, -0.04, 18, 10], [38, 8, 26, 0.022, -0.02, 24, 14], [44, 16, 62, 0.052, 0.02, 40, 26], [53, 14, 66, 0.048, 0.02, 44, 28], [58, 14, 66, 0.048, 0.02, 44, 28]]);
-    const head = obT(['x', 'y', 's'], [[-4, 0, 0, 1], [8, -2, 0, 1], [14, -6, -10, 1], [24, 0, 4, 1], [38, 2, 12, 1.0], [45, 16, 54, 1.03], [53, 16, 62, 1.035], [58, 16, 62, 1.035]]);
+    const body = obT(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[-4, 0, 0, 0, -0.10, 0, 0], [6, 2, 0, 0.004, -0.12, 0, 0], [13, -4, -6, -0.010, -0.14, 10, 14], [22, 6, 12, 0.014, -0.06, 14, 8], [30, 8, 22, 0.022, -0.04, 18, 10], [38, 2, 30, 0.012, -0.04, 22, 16], [44, -8, 58, -0.012, -0.06, 26, 30], [53, -16, 66, -0.030, -0.08, 26, 36], [58, -16, 66, -0.030, -0.08, 26, 36]]);
+    const head = obT(['x', 'y', 's'], [[-4, 0, 0, 1], [8, -2, 0, 1], [14, -6, -10, 1], [24, 0, 4, 1], [38, 2, 12, 1.0], [45, 2, 52, 1.03], [53, -8, 60, 1.035], [58, -8, 60, 1.035]]);
     const look = obT(['yaw', 'pitch', 'roll'], [[-4, -0.30, 0.10, 0.02], [6, -0.28, 0.10, 0.02], [13, -0.10, -0.06, -0.04], [24, -0.02, 0.02, -0.07], [36, 0.0, 0.06, -0.08], [45, 0.06, 0.30, 0.12], [53, 0.06, 0.32, 0.13], [58, 0.06, 0.32, 0.13]]);
     const eyes = obT(['lx', 'ly'], [[0, -0.55, 0.40], [7, -0.50, 0.38], [11, -0.10, 0.05], [16, 0.10, -0.04], [26, 0.14, 0.10], [28.5, -0.08, 0.14], [32, 0.14, 0.12], [40, 0.10, 0.30], [53, 0.05, 0.45]]);
     const face = mrFaces([[-4, { smile: 0.10, lidU: 1.0, browOut: 0.1 }], [6, { smile: 0.08, lidU: 1.0 }], [11, { open: 0.10, lidU: 1.20, browIn: 0.45, browPinch: 0.3, pupil: 0.8 }], [20, { open: 0.20, lidU: 1.22, browIn: 0.85, browPinch: 0.55, sad: 0.35, pupil: 0.62, sweat: 0.25 }],
         [27, { open: 0.10, lidU: 1.25, browIn: 1.0, browPinch: 0.6, sad: 0.4, pupil: 0.55, sweat: 0.35 }], [36, { press: 0.45, lidU: 1.05, lidL: 0.2, browIn: 0.9, browPinch: 0.75, sad: 0.5, pupil: 0.6, sweat: 0.45 }], [43, { press: 0.9, nose: 0.55, lidU: 0.30, lidL: 0.7, browIn: 0.6, browPinch: 1.1, sad: 0.5, sweat: 0.6 }], [53, { press: 0.55, open: 0.08, upper: 0.3, lidU: 0.45, lidL: 0.55, browIn: 0.8, browPinch: 0.9, sad: 0.65, sweat: 0.65 }], [58, { press: 0.55, lidU: 0.45, lidL: 0.55, browIn: 0.8, browPinch: 0.9, sad: 0.65, sweat: 0.65 }]]);
     // her right hand (picture left) has the cup by its handle; when it goes, the fingers stay as they were, then begin to shake
-    const h0 = ob2(OBCUP0[0] + 90, OBCUP0[1] - 4), R = seHand([[-4, h0[0], h0[1], 150, 3.92, -1.25, 0.2, 'hold'], [8, h0[0], h0[1], 150, 3.92, -1.25, 0.2, 'hold'], [13, h0[0] - 2, h0[1] + 8, 150, 4.04, -1.25, 0.2, 'reach'], [20, h0[0] + 2, h0[1] + 4, 150, 3.96, -1.15, 0.2, 'soft'], [34, h0[0] + 10, h0[1] + 16, 150, 4.02, -1.05, 0.2, 'soft'], [44, h0[0] + 46, h0[1] + 46, 170, 4.08, -0.8, 0.3, 'grip'], [53, h0[0] + 54, h0[1] + 52, 170, 4.10, -0.7, 0.3, 'grip'], [58, h0[0] + 54, h0[1] + 52, 170, 4.10, -0.7, 0.3, 'grip']], 1, { what: 'pinch', live: 0.03, pole: [-0.5, 1, -0.3] });
+    const h0 = ob2(OBCUP0[0] + 90, OBCUP0[1] - 4), held = seHand([[-4, h0[0], h0[1], 150, 3.92, -1.25, 0.2, 'hold'], [8, h0[0], h0[1], 150, 3.92, -1.25, 0.2, 'hold'], [13, h0[0] - 2, h0[1] + 8, 150, 4.04, -1.25, 0.2, 'reach'], [20, h0[0] + 2, h0[1] + 4, 150, 3.96, -1.15, 0.2, 'soft'], [34, h0[0] + 14, h0[1] + 20, 150, 3.90, -0.9, 0.2, 'soft'], [58, h0[0] + 14, h0[1] + 20, 150, 3.90, -0.9, 0.2, 'soft']], 1, { what: 'pinch', live: 0.03, pole: [-0.5, 1, -0.3] });
+    const e0 = ob2(480, 1090), e1 = ob2(538, 1150), edge = seHand([[-4, e0[0], e0[1], 80, 3.95, -0.9, 0.15, 'open'], [34, e0[0], e0[1], 80, 3.95, -0.9, 0.15, 'open'], [43, e1[0] - 8, e1[1] - 14, 70, 4.02, -0.9, 0.15, 'open'], [48, e1[0], e1[1], 60, 4.05, -0.9, 0.2, 'hold'], [53, e1[0] + 2, e1[1] + 6, 60, 4.08, -0.95, 0.24, 'grip'], [58, e1[0] + 2, e1[1] + 7, 60, 4.08, -0.95, 0.24, 'grip']], 1, { what: 'wrist', live: 0.012, pole: [-1, 0.5, 0.2] });
+    const R = (f, t) => { const A = held(f, t), B = edge(f, t), u = smoother(span(f, 31, 45)), H = Object.assign({}, A, { x: lerp(A.x, B.x, u), y: lerp(A.y, B.y, u) - 36 * Math.sin(Math.PI * u), z: lerp(A.z, B.z, u), a: mrAng(A.a, B.a, u), roll: lerp(A.roll, B.roll, u), pitch: lerp(A.pitch, B.pitch, u), p: KH.mix(A.p, B.p, u) });
+        const sh = smooth(span(f, 15, 19)) * (1 - smooth(span(f, 36, 45))); H.x += sh * (6.5 * Math.sin(t * 47) + 3 * Math.sin(t * 73)); H.y += sh * (5 * Math.sin(t * 55 + 1) + 2.5 * Math.sin(t * 89)); H.a += sh * 0.07 * Math.sin(t * 61); H.p = KH.mix(H.p, MRP.open, sh * 0.4 * (0.5 + 0.5 * Math.sin(t * 39))); return H; };
     // her left hand (picture right) goes to her stomach and takes a fistful of the cloth
-    const s0 = ob2(990, 1228), s1 = ob2(858, 1236), s2 = ob2(804, 1262), L = seHand([[-4, s0[0], s0[1], 40, 1.9, 0.6, 0.2, 'rest'], [6, s0[0], s0[1], 40, 1.9, 0.6, 0.2, 'rest'], [13, s1[0], s1[1], 190, 3.05, 0.35, 0.2, 'open'], [20, s2[0], s2[1], 175, 3.28, 0.15, 0.1, 'open'], [27, s2[0] - 4, s2[1] + 4, 170, 3.30, 0.10, 0.1, 'grip'], [40, s2[0] - 6, s2[1] + 2, 170, 3.34, 0.05, 0.1, 'grip'], [44, s2[0] - 14, s2[1] - 6, 165, 3.42, 0.0, 0.1, 'grip2'], [58, s2[0] - 14, s2[1] - 4, 165, 3.42, 0.0, 0.1, 'grip2']], -1, { what: 'palm', live: 0.008, pole: [0.45, 1, -0.45] });
+    const s0 = ob2(990, 1228), s1 = ob2(858, 1236), s2 = ob2(804, 1262), L = seHand([[-4, s0[0], s0[1], 40, 1.9, 0.6, 0.2, 'rest'], [6, s0[0], s0[1], 40, 1.9, 0.6, 0.2, 'rest'], [13, s1[0], s1[1], 190, 3.05, 0.35, 0.2, 'open'], [20, s2[0], s2[1], 175, 3.28, 0.20, 0.1, 'open'], [28, s2[0] - 2, s2[1] + 2, 170, 3.32, 0.35, 0.18, 'soft'], [36, s2[0] - 6, s2[1], 170, 3.40, 0.55, 0.28, 'grip'], [44, s2[0] - 14, s2[1] - 8, 165, 3.52, 0.75, 0.36, 'obfist'], [58, s2[0] - 18, s2[1] - 10, 165, 3.58, 0.80, 0.38, 'obfist']], -1, { what: 'palm', live: 0.008, pole: [0.45, 1, -0.45] });
     return OBQ2 = { body, head, look, eyes, face, blinks: [30], R, L, seed: 5, breath: 2.0, sacc: 0.02 };
 }
 // an arm that hangs straight leaves the round top of its sleeve above the kit's shoulder: carry the bodice over it, from the collar down the outside
@@ -382,20 +385,31 @@ function obShotO2(ctx, t) {
     const [Ra, La] = St.arms; for (const A of St.arms) if (A) obCap(ctx, A, St.F, OBWOM); ctx.restore();
     obLedge(ctx);
     const inHand = f < OBSLIP, fall = (f - OBSLIP) / (OBHIT - OBSLIP);
+    obSmash(ctx, OBCUP0[0] + 44 + 4, OBLEDGE - 6, (f - OBHIT) / 60, t);
+    if (f > 38) obShadow(ctx, 438, 1096, 90, 15, 0.75 * smooth(span(f, 41, 47)));      // her hand on the dresser shelf
     ctx.save(); ctx.translate(OB2.x, OB2.y); ctx.scale(OB2.k, OB2.k);
-    // the cloth she has hold of: creases that run into her fist, and its shadow on her
-    { const g = smooth(span(f, 22, 30)), p = La.G.palm(96, 0, 0); ctx.save(); ctx.translate(p[0], p[1]); ctx.fillStyle = rg(ctx, 10, 30, 6, 120, [[0, `rgba(14,8,22,${0.55 * smooth(span(f, 14, 22))})`], [1, 'rgba(14,8,22,0)']]); ctx.fillRect(-130, -100, 260, 240); for (const [a, l, w] of [[0.15, 74, 9], [0.75, 60, 7], [1.5, 78, 10], [2.35, 62, 8], [3.6, 40, 6], [-0.55, 46, 6]]) { const c = Math.cos(a), sn = Math.sin(a) * 0.85; ctx.beginPath(); ctx.moveTo(c * 34 - sn * w, sn * 34 + c * w); ctx.quadraticCurveTo(c * (34 + l * 0.6) + sn * 6, sn * (34 + l * 0.6) - c * 6, c * (34 + l), sn * (34 + l)); ctx.quadraticCurveTo(c * (34 + l * 0.5) + sn * 14, sn * (34 + l * 0.5) - c * 14, c * 34 + sn * w, sn * 34 - c * w); ctx.closePath(); ctx.fillStyle = `rgba(24,14,34,${0.62 * g})`; ctx.fill(); ctx.strokeStyle = `rgba(150,134,172,${0.5 * g})`; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(c * 40 - sn * (w + 5), sn * 40 + c * (w + 5)); ctx.quadraticCurveTo(c * (34 + l * 0.55) - sn * 6, sn * (34 + l * 0.55) + c * 6, c * (30 + l), sn * (30 + l)); ctx.stroke(); } ctx.restore(); }
+    // the cloth she has hold of: it is drawn up into her fist, fold by fold
+    const shut = smooth(span(f, 22, 46));
+    { const G = La.G, p = G.palm(96, 0, 0), t1 = G.tip(1), t2 = G.tip(2), cx = (p[0] * 2 + t1[0] + t2[0]) / 4, cy = (p[1] * 2 + t1[1] + t2[1]) / 4; ctx.save(); ctx.translate(cx, cy);
+        ctx.fillStyle = rg(ctx, 6, 16, 10, 118, [[0, `rgba(12,6,20,${0.66 * shut})`], [1, 'rgba(12,6,20,0)']]); ctx.fillRect(-130, -110, 260, 250);
+        [[-0.12, 126, 13, 16], [0.38, 100, 10, -12], [1.05, 130, 13, 14], [1.62, 116, 11, -10], [2.3, 100, 11, 12], [2.95, 90, 9, -14], [-0.82, 82, 8, -9]].forEach(([an, len, w, bow], i) => { const l = 30 + (len - 30) * shut * (0.92 + 0.08 * Math.sin(t * 17 + i)), c = Math.cos(an), sn = Math.sin(an), nx = -sn, ny = c, p = (d, o) => [c * d + nx * o, sn * d + ny * o];
+            // soft creases: deep where the fingers have the cloth, dying away into the bodice; a lit ridge beside each
+            ctx.lineCap = 'round'; const fade = (rgb, al) => lg(ctx, ...p(30, 0), ...p(34 + l, bow * 0.3), [[0, `rgba(${rgb},${al * shut})`], [0.55, `rgba(${rgb},${al * 0.6 * shut})`], [1, `rgba(${rgb},0)`]]);
+            for (const [lw, al, off] of [[w * 1.5, 0.34, 0], [w * 0.7, 0.55, 0]]) { ctx.strokeStyle = fade('16,8,26', al); ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(...p(30, off)); ctx.quadraticCurveTo(...p(34 + l * 0.52, bow * 0.8), ...p(34 + l, bow * 0.3)); ctx.stroke(); }
+            ctx.strokeStyle = fade('186,170,214', 0.55); ctx.lineWidth = w * 0.5; ctx.beginPath(); ctx.moveTo(...p(36, w * 0.9)); ctx.quadraticCurveTo(...p(34 + l * 0.5, bow * 0.8 + w), ...p(30 + l * 0.86, bow * 0.45 + w * 0.3)); ctx.stroke(); });
+        ctx.restore(); }
     bkFore(ctx, La, t, [], OBWOM);
     // knuckles white with the grip
-    { const w = smooth(span(f, 26, 36)) * (0.75 + 0.25 * Math.sin(t * 23)); for (let i = 0; i < 4; i++) { const p = La.G.jt(i, 1), q = La.G.jt(i, 0), m = [lerp(q[0], p[0], 0.9), lerp(q[1], p[1], 0.9)]; ctx.fillStyle = rg(ctx, m[0], m[1], 0.5, 9 * La.G.s / 0.86, [[0, `rgba(255,246,238,${0.9 * w})`], [1, 'rgba(255,246,238,0)']]); ctx.fillRect(m[0] - 12, m[1] - 12, 24, 24); } }
+    const knuckles = (G, w) => { if (w <= 0) return; for (let i = 0; i < 4; i++) for (const [j, k] of [[0, 1], [1, 0.8]]) { const m = G.jt(i, j), rr = 15 * G.s / 0.86; ctx.fillStyle = rg(ctx, m[0], m[1], 0.5, rr, [[0, `rgba(255,246,236,${0.66 * w * k})`], [0.5, `rgba(248,232,220,${0.34 * w * k})`], [1, 'rgba(248,232,220,0)']]); ctx.fillRect(m[0] - rr, m[1] - rr, rr * 2, rr * 2); } };
+    knuckles(La.G, smooth(span(f, 32, 45)) * (0.82 + 0.18 * Math.sin(t * 23)));
     const a = Ra.G.tip(0), b = Ra.G.tip(4), grip = [(a[0] + b[0]) / 2 * OB2.k + OB2.x, (a[1] + b[1]) / 2 * OB2.k + OB2.y];
     const cupAt = [grip[0] - 76, grip[1] + 2];
     bkFore(ctx, Ra, t, inHand ? [{ z: (a[2] + b[2]) / 2 - 4, draw: g => { g.save(); g.scale(1 / OB2.k, 1 / OB2.k); g.translate(-OB2.x, -OB2.y); obCup(g, cupAt[0], cupAt[1], 1.12, -0.42 * smooth(span(f, 6, OBSLIP))); g.restore(); } }] : [], OBWOM);
+    knuckles(Ra.G, 0.8 * smooth(span(f, 46, 52)));
     ctx.restore();
     if (!inHand && f < OBHIT) { const q = clamp(fall), x = lerp(cupAt[0], cupAt[0] + 44, q), y = lerp(cupAt[1], OBLEDGE - 56, q * q), rot = -0.42 - 2.3 * q; // tea leaves the cup behind
         for (let i = 0; i < 14; i++) { const d = i / 14; ctx.fillStyle = 'rgba(130,82,40,0.92)'; ellipse(ctx, x - 46 + 60 * d * q + 12 * Math.sin(i * 2.3), y - 26 - 150 * d * q * (0.4 + 0.6 * hash(i)), 4 + 8 * (1 - d) * q, 6 + 10 * (1 - d) * q, -0.6); ctx.fill(); }
         obShadow(ctx, x + 10, OBLEDGE + 4, 80 * (0.5 + 0.5 * q), 14, 0.5 * q); obCup(ctx, x, y, 1.12, rot, 1 - q); }
-    obSmash(ctx, cupAt[0] + 44, OBLEDGE - 6, (f - OBHIT) / 60, t);
     obMotes(ctx, t, 30, 560, 200, 520, 800, 0.22, 7); ctx.restore();
     obCold(ctx, 0.26);
 }
@@ -688,27 +702,53 @@ function obKitchenPaint() {
     pcPlank(x, 556, 420, 300, 26, ['#38241a', '#60422c', '#160c08'], 63); pcJar(x, 610, 422, 72, 134, { seed: 4, kind: 1, fill: 0.5 }); pcJar(x, 696, 422, 84, 150, { seed: 9, kind: 2, fill: 0.7 }); pcJar(x, 790, 422, 66, 118, { seed: 2, kind: 3, fill: 0.4 });
     // flags
     x.fillStyle = lg(x, 0, 1330, 0, 1920, [[0, '#33303a'], [1, '#5a5660']]); x.fillRect(0, 1330, 1080, 590); x.strokeStyle = 'rgba(10,8,14,0.7)'; x.lineWidth = 4; for (let i = -7; i <= 7; i++) { x.beginPath(); x.moveTo(470 + i * 80, 1330); x.lineTo(470 + i * 270, 1920); x.stroke(); } for (const y of [1400, 1520, 1700]) { x.beginPath(); x.moveTo(0, y); x.lineTo(1080, y); x.stroke(); }
+    for (const [a, b] of [[[622, 1490], [596, 1842]], [[990, 1490], [1016, 1842]], [[690, 1470], [682, 1760]], [[926, 1470], [936, 1760]]]) { obShadow(x, b[0], b[1] + 4, 44, 12, 0.6); obLimb(x, [[a[0], a[1], 20], [b[0], b[1], 14]], ['#38231a', '#5e3f2c', '#140a05'], { n: 6 }); }
+    line(x, [[610, 1680], [1004, 1680]], 15, '#1a0e08'); line(x, [[610, 1677], [1004, 1677]], 7, '#4a3020');
+    obSpiltJug(x);
     x.save(); x.globalCompositeOperation = 'screen'; poly(x, [[92, 260], [512, 260], [1080, 1420], [300, 1560]]); x.fillStyle = lg(x, 250, 300, 800, 1400, [[0, 'rgba(190,210,244,0.22)'], [1, 'rgba(190,210,244,0)']]); x.fill(); x.restore();
     return c;
 }
 function obChairBack(ctx) { const wood = ['#3a241a', '#64442e', '#160b06']; for (const [a, b] of [[[598, 1500], [636, 862]], [[1014, 1500], [978, 846]]]) obLimb(ctx, [[a[0], a[1], 24], [b[0], b[1], 19]], wood, { n: 8 }); for (const X of [716, 806, 896]) obLimb(ctx, [[X, 1300, 11], [X - 2, 872, 9]], wood, { n: 8 }); obLimb(ctx, [[626, 868, 26], [710, 836, 34], [806, 828, 36], [900, 834, 34], [990, 856, 26]], wood, { n: 6 }); }
-function obTableSweets(ctx, t, glint) {
-    // the table
-    poly(ctx, [[-20, OBTABLE], [560, OBTABLE + 14], [668, OBTABLE + 190], [-20, OBTABLE + 214]]); ctx.fillStyle = lg(ctx, 0, OBTABLE, 0, OBTABLE + 200, [[0, '#4a3226'], [1, '#8a6448']]); ctx.fill(); ink(ctx, 4);
-    ctx.save(); ctx.clip(); const r = rngFrom(8); for (let i = 0; i < 70; i++) { const X = r() * 660, Y = OBTABLE + r() * 200; line(ctx, [[X, Y], [X + 40 + r() * 90, Y + (r() - 0.5) * 5]], 1 + r() * 2, r() < 0.6 ? 'rgba(30,16,10,0.45)' : 'rgba(255,224,196,0.2)'); } ctx.restore();
+let OBTBL = null;
+function obTablePaint() {
+    const cv = mkCanvas(1080, 1920), ctx = cv.getContext('2d');
+    poly(ctx, [[-20, OBTABLE - 30], [590, OBTABLE - 14], [668, OBTABLE + 190], [-20, OBTABLE + 214]]); ctx.fillStyle = lg(ctx, 0, OBTABLE - 30, 0, OBTABLE + 200, [[0, '#3c281e'], [1, '#7c5840']]); ctx.fill(); ink(ctx, 4);
+    ctx.save(); ctx.clip(); const r = rngFrom(8); for (let i = 0; i < 70; i++) { const X = r() * 660, Y = OBTABLE - 30 + r() * 230; line(ctx, [[X, Y], [X + 40 + r() * 90, Y + (r() - 0.5) * 5]], 1 + r() * 2, r() < 0.6 ? 'rgba(30,16,10,0.45)' : 'rgba(255,224,196,0.2)'); } ctx.restore();
     pcPlank(ctx, -20, OBTABLE + 196, 690, 48, ['#4a2e1e', '#7a5438', '#1c0e08'], 65); pcPlank(ctx, 36, OBTABLE + 244, 62, 600, ['#3a2418', '#62442c', '#140a04'], 66, true); pcPlank(ctx, 560, OBTABLE + 240, 56, 600, ['#2c1a10', '#4c3220', '#100804'], 67, true);
-    // two trays of the same striped sweets, and a paper cone he filled
-    const tray = (x0, y0, w, h, n, seed, sk) => { obShadow(ctx, x0 + w / 2 + 14, y0 + h + 12, w * 0.6, 20, 0.6); poly(ctx, [[x0 + 16, y0], [x0 + w - 16, y0 + 4], [x0 + w + sk, y0 + h], [x0 + sk - 14, y0 + h]]); ctx.fillStyle = '#3a2414'; ctx.fill(); ink(ctx, 3.4);
-        const q = rngFrom(seed); for (let row = 0; row < 3; row++) for (let i = 0; i < n; i++) { const x = x0 + 34 + (w - 68) * (i + 0.15 * q()) / (n - 1) + row * sk * 0.3 - 6 * row, y = y0 + 16 + row * (h - 30) / 2.3 + (q() - 0.5) * 8, rr = 22 + 2.6 * row; ctx.fillStyle = 'rgba(12,6,4,0.5)'; ellipse(ctx, x + 5, y + rr * 0.55, rr, rr * 0.6); ctx.fill(); pcCandySprite(ctx, x, y, rr, Math.floor(q() * 12), PCBATCH, q() * 6); if (glint > 0 && hash(i * 5 + row * 17 + seed) < 0.25) { ctx.fillStyle = rg(ctx, x - rr * 0.3, y - rr * 0.4, 0.5, rr * 0.7, [[0, `rgba(255,240,200,${0.95 * glint})`], [1, 'rgba(255,240,200,0)']]); ctx.fillRect(x - rr, y - rr, rr * 2, rr * 2); } }
-        poly(ctx, [[x0 + sk - 14, y0 + h], [x0 + w + sk, y0 + h], [x0 + w + sk - 4, y0 + h + 24], [x0 + sk - 10, y0 + h + 24]]); ctx.fillStyle = lg(ctx, 0, y0 + h, 0, y0 + h + 24, [[0, '#a4764a'], [1, '#3a2010']]); ctx.fill(); ink(ctx, 3); };
-    tray(30, OBTABLE - 6, 270, 86, 6, 3, 14); tray(246, OBTABLE + 82, 310, 100, 7, 9, 26);
-    pcBag(ctx, 110, OBTABLE + 176, 0.62, { open: 0.7, fill: 0.9, a: -0.2, seed: 6 });
+    // two shallow trays lined with brown paper; the sweets in rows, every one the same black and cream swirl
+    const tray = (x0, y0, w, h, cols, rows, rr, seed, sk) => { obShadow(ctx, x0 + w / 2 + 16, y0 + h + 16, w * 0.62, 20, 0.6); const top = [[x0 + 12, y0], [x0 + w - 12, y0 + 4], [x0 + w + sk, y0 + h], [x0 + sk - 12, y0 + h]]; poly(ctx, top); ctx.fillStyle = '#2a190e'; ctx.fill(); ink(ctx, 3.6);
+        poly(ctx, [[x0 + 24, y0 + 8], [x0 + w - 24, y0 + 11], [x0 + w + sk - 14, y0 + h - 7], [x0 + sk + 2, y0 + h - 7]]); ctx.fillStyle = lg(ctx, 0, y0, 0, y0 + h, [[0, '#6e5436'], [1, '#98764c']]); ctx.fill(); ink(ctx, 2);
+        const q = rngFrom(seed); for (let row = 0; row < rows; row++) for (let i = 0; i < cols; i++) { const u = (i + 0.5) / cols, v = (row + 0.5) / rows, x = x0 + 14 + (w - 28) * u + sk * v + (q() - 0.5) * 5, y = y0 + 6 + (h - 20) * v + (q() - 0.5) * 4; ctx.fillStyle = 'rgba(10,4,2,0.62)'; ellipse(ctx, x + 5, y + rr * 0.42, rr * 1.02, rr * 0.82); ctx.fill(); pcCandySprite(ctx, x, y, rr, (i * 5 + row * 3 + seed) % 12, PCBATCH, q() * 6); }
+        poly(ctx, [[x0 + sk - 12, y0 + h], [x0 + w + sk, y0 + h], [x0 + w + sk - 4, y0 + h + 22], [x0 + sk - 8, y0 + h + 22]]); ctx.fillStyle = lg(ctx, 0, y0 + h, 0, y0 + h + 22, [[0, '#9a6e44'], [1, '#341c0c']]); ctx.fill(); ink(ctx, 3); };
+    tray(28, OBTABLE - 34, 292, 108, 5, 2, 27, 3, 10); tray(236, OBTABLE + 84, 336, 120, 5, 2, 32, 9, 24);
+    pcBag(ctx, 108, OBTABLE + 178, 0.62, { open: 0.7, fill: 0.9, a: -0.2, seed: 6 });
+    return cv;
+}
+function obTableSweets(ctx, t, glint) {
+    if (!OBTBL) OBTBL = obTablePaint(); ctx.drawImage(OBTBL, 0, 0);
+    // the lantern finds the sugar: a small hard spark on one sweet after another
+    if (glint > 0) for (let i = 0; i < 7; i++) { const x = [86, 205, 262, 330, 395, 462, 528][i], y = OBTABLE + [-18, 30, -12, 104, 160, 110, 162][i], a = glint * Math.pow(Math.max(0, Math.sin(t * 5.2 + i * 2.4)), 6); if (a < 0.02) continue; ctx.fillStyle = `rgba(255,246,214,${a})`; const q = 11 * a + 3; ctx.beginPath(); ctx.moveTo(x, y - q); ctx.quadraticCurveTo(x + 1, y - 1, x + q, y); ctx.quadraticCurveTo(x + 1, y + 1, x, y + q); ctx.quadraticCurveTo(x - 1, y + 1, x - q, y); ctx.quadraticCurveTo(x - 1, y - 1, x, y - q); ctx.fill(); }
+}
+// on the flags: the jug he knocked over reaching for water, and what ran out of it
+function obSpiltJug(x) {
+    const q = rngFrom(29), pud = [[196, 1806], [250, 1772], [330, 1786], [420, 1766], [500, 1800], [556, 1838], [498, 1866], [420, 1850], [352, 1888], [262, 1868], [206, 1846]];
+    smoothPath(x, pud, true, 0.4); x.fillStyle = lg(x, 200, 1770, 520, 1880, [[0, 'rgba(150,170,206,0.55)'], [0.5, 'rgba(34,40,62,0.7)'], [1, 'rgba(120,140,180,0.45)']]); x.fill(); x.strokeStyle = 'rgba(214,226,250,0.55)'; x.lineWidth = 2.6; x.stroke();
+    for (const [a, b, c, d] of [[250, 1800, 330, 1812], [372, 1852, 452, 1838], [430, 1788, 472, 1800]]) line(x, [[a, b], [(a + c) / 2, (b + d) / 2 - 5], [c, d]], 3, 'rgba(236,244,255,0.6)');
+    for (let i = 0; i < 9; i++) { x.fillStyle = 'rgba(176,196,232,0.65)'; ellipse(x, 430 + q() * 190, 1760 + q() * 130, 3 + 6 * q(), 2 + 3 * q()); x.fill(); }
+    obShadow(x, 172, 1832, 130, 30, 0.7);
+    x.save(); x.translate(170, 1780); x.rotate(1.82);
+    x.strokeStyle = INK; x.lineWidth = 26; x.beginPath(); x.arc(-44, -18, 42, 2.2, 5.4); x.stroke(); x.strokeStyle = '#8a6a48'; x.lineWidth = 17; x.stroke();
+    const body = () => { x.beginPath(); x.moveTo(-30, -92); x.lineTo(30, -92); x.quadraticCurveTo(24, -62, 30, -52); x.bezierCurveTo(78, -20, 74, 58, 44, 88); x.lineTo(-44, 88); x.bezierCurveTo(-74, 58, -78, -20, -30, -52); x.quadraticCurveTo(-24, -62, -30, -92); x.closePath(); };
+    body(); x.fillStyle = lg(x, -70, 0, 70, 0, [[0, '#d2b88e'], [0.45, '#a88a62'], [1, '#4a3420']]); x.fill(); x.save(); body(); x.clip(); x.fillStyle = 'rgba(80,44,20,0.85)'; x.fillRect(-90, -100, 180, 72); line(x, [[-34, -10], [-38, 48]], 8, 'rgba(255,244,214,0.5)'); x.restore(); body(); ink(x, 4);
+    ellipse(x, 0, -92, 30, 11); x.fillStyle = '#1a100a'; x.fill(); ink(x, 3.4); x.restore();
 }
 const OBPC = { head: 'obpc', torso: 'coat', sleeve: 'long', K: 'm', skin: SKD.obpc, w: 0.98, col: { coat: ['#232e50', '#47588a', '#0b1022'], vest: ['#232e50', '#47588a', '#0b1022'], tie: ['#14141c', '#32323e', '#060608'], cuff: ['#232e50', '#47588a', '#0b1022'] } };
 const OBSICK = { head: 'obbilly', torso: 'vest', sleeve: 'roll', tie: false, K: 'm', skin: SKD.obbilly, col: { shirt: ['#c6c3bc', '#e4e1da', '#64626e'], vest: ['#2f4634', '#567256', '#121e16'], apron: ['#8c887c', '#b0ac9e', '#4a463c'] } };
 const OB5P = { x: 318, y: 1190, k: 0.86 }, OB5S = { x: 768, y: 1508, k: 1.0 };
 const ob5p = (x, y) => [(x - OB5P.x) / OB5P.k, (y - OB5P.y) / OB5P.k], ob5s = (x, y) => [(x - OB5S.x) / OB5S.k, (y - OB5S.y) / OB5S.k];
 let OBQ5 = null;
+// a fist shut on a handful of cloth
+MRP.obfist = { f: [[-0.03, 1.10, 1.40, 0.80], [0, 1.18, 1.48, 0.82], [0.03, 1.26, 1.48, 0.82], [0.07, 1.34, 1.42, 0.78]], th: [0.42, 0.76, 0.52, 0.45, 0.50] };
 // fingers hooked through the lantern's ring, the thumb shut on them
 MRP.obhook = { f: [[-0.04, 0.95, 1.20, 0.65], [0, 1.05, 1.30, 0.70], [0.04, 1.15, 1.32, 0.70], [0.09, 1.22, 1.28, 0.68]], th: [0.36, 0.78, 0.45, 0.42, 0.50] };
 function obQ5() {
@@ -734,8 +774,8 @@ function obQ5() {
         head: obT(['x', 'y', 's'], [[-4, 30, 18, 1], [14, 30, 20, 1], [22, 10, 14, 1], [28, -12, -4, 1], [31, -16, 12, 1], [35, -14, -2, 1], [39, 6, 32, 1.01], [47, -8, 4, 1], [58, -12, 6, 1], [64, -14, 22, 1.01], [72, -10, -4, 1.02], [86, -10, -4, 1.02]]),
         look: obT(['yaw', 'pitch', 'roll'], [[-4, 0.10, -0.14, 0.20], [13, 0.10, -0.12, 0.20], [20, -0.14, -0.04, 0.12], [27, -0.36, -0.06, 0.02], [31, -0.34, 0.14, 0.03], [35, -0.36, -0.04, 0.02], [39, -0.14, 0.24, 0.12], [47, -0.34, -0.02, 0.04], [59, -0.36, 0.0, 0.04], [65, -0.40, 0.26, -0.02], [69, -0.40, 0.24, -0.02], [74, -0.34, -0.06, -0.05], [86, -0.34, -0.06, -0.05]]),
         eyes: obT(['lx', 'ly'], [[0, 0.0, 0.4], [14, 0.0, 0.3], [17, -0.6, -0.05], [28, -0.6, -0.12], [39, -0.3, 0.45], [44, -0.6, -0.1], [55, -0.62, -0.05], [61, -0.55, 0.65], [69, -0.58, 0.68], [72.5, -0.62, -0.12], [86, -0.62, -0.12]]),
-        face: mrFaces([[-4, { open: 0.22, lidU: 0.10, lidL: 0.4, browIn: 0.6, browPinch: 0.5, sad: 0.5, sweat: 0.8 }], [13, { open: 0.14, lidU: 0.12, lidL: 0.4, browIn: 0.55, browPinch: 0.6, sad: 0.4, sweat: 0.8 }], [19, { open: 0.10, lidU: 0.95, browIn: 0.7, browOut: 0.3, sweat: 0.8 }], [27, { smile: 0.42, open: 0.16, lidU: 0.92, lidL: 0.3, browIn: 0.75, browOut: 0.5, sweat: 0.8 }], [33, { smile: 0.36, open: 0.05, lidU: 0.85, lidL: 0.3, browIn: 0.7, browOut: 0.4, sweat: 0.8 }],
-            [39, { press: 0.9, nose: 0.5, lidU: 0.2, lidL: 0.7, browIn: 0.5, browPinch: 1.1, sad: 0.4, sweat: 0.9 }], [47, { smile: 0.24, open: 0.12, lidU: 0.8, lidL: 0.3, browIn: 0.8, browOut: 0.3, browPinch: 0.4, sweat: 0.9 }], [58, { smile: 0.08, open: 0.06, lidU: 0.95, browIn: 0.7, browPinch: 0.3, sweat: 0.9 }], [65, { open: 0.05, lidU: 1.05, browIn: 0.5, browPinch: 0.55, sweat: 0.9 }], [73, { open: 0.26, lidU: 1.28, browIn: 1.1, browPinch: 0.45, sad: 0.5, pupil: 0.55, sweat: 1 }], [86, { open: 0.24, lidU: 1.28, browIn: 1.1, browPinch: 0.45, sad: 0.55, pupil: 0.55, sweat: 1 }]]),
+        face: mrFaces([[-4, { open: 0.22, lidU: 0.10, lidL: 0.4, browIn: 0.6, browPinch: 0.5, sad: 0.5, sweat: 0.26 }], [13, { open: 0.14, lidU: 0.12, lidL: 0.4, browIn: 0.55, browPinch: 0.6, sad: 0.4, sweat: 0.26 }], [19, { open: 0.10, lidU: 0.95, browIn: 0.7, browOut: 0.3, sweat: 0.26 }], [27, { smile: 0.42, open: 0.16, lidU: 0.92, lidL: 0.3, browIn: 0.75, browOut: 0.5, sweat: 0.26 }], [33, { smile: 0.36, open: 0.05, lidU: 0.85, lidL: 0.3, browIn: 0.7, browOut: 0.4, sweat: 0.26 }],
+            [39, { press: 0.9, nose: 0.5, lidU: 0.2, lidL: 0.7, browIn: 0.5, browPinch: 1.1, sad: 0.4, sweat: 0.29 }], [47, { smile: 0.24, open: 0.12, lidU: 0.8, lidL: 0.3, browIn: 0.8, browOut: 0.3, browPinch: 0.4, sweat: 0.29 }], [58, { smile: 0.08, open: 0.06, lidU: 0.95, browIn: 0.7, browPinch: 0.3, sweat: 0.29 }], [65, { open: 0.05, lidU: 1.05, browIn: 0.5, browPinch: 0.55, sweat: 0.29 }], [73, { open: 0.26, lidU: 1.28, browIn: 1.1, browPinch: 0.45, sad: 0.5, pupil: 0.55, sweat: 0.32 }], [86, { open: 0.24, lidU: 1.28, browIn: 1.1, browPinch: 0.45, sad: 0.55, pupil: 0.55, sweat: 0.32 }]]),
         blinks: [16], seed: 9, breath: 4.6, sacc: 0.02 };
     const b0 = ob5s(830, 1288), r0 = ob5s(972, 1128), r1 = ob5s(918, 1086);
     S.R = seHand([[-4, b0[0], b0[1], 190, 0.20, 0.1, 0.25, 'soft'], [36, b0[0], b0[1], 190, 0.20, 0.1, 0.25, 'soft'], [39, b0[0] - 6, b0[1] - 8, 190, 0.16, 0.05, 0.2, 'grip'], [47, b0[0], b0[1], 190, 0.20, 0.1, 0.25, 'soft'], [66, b0[0], b0[1], 190, 0.20, 0.1, 0.25, 'soft'], [73, b0[0] + 4, b0[1] - 6, 190, 0.18, 0.05, 0.2, 'grip'], [86, b0[0] + 4, b0[1] - 6, 190, 0.18, 0.05, 0.2, 'grip']], 1, { what: 'palm', live: 0.02, pole: [-0.8, 1, -0.3] });
@@ -759,6 +799,17 @@ function obPCCoat(ctx, St) {
     ctx.beginPath(); ctx.moveTo(...F(-214, -212)); ctx.quadraticCurveTo(...F(0, -188), ...F(214, -212)); ctx.lineTo(...F(218, -164)); ctx.quadraticCurveTo(...F(0, -140), ...F(-218, -164)); ctx.closePath(); ctx.fillStyle = '#1a1418'; ctx.fill(); ink(ctx, 3); const bk = F(3, -176); ctx.fillStyle = '#a8aebc'; ctx.fillRect(bk[0] - 26, bk[1] - 22, 52, 40); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.strokeRect(bk[0] - 26, bk[1] - 22, 52, 40);
 }
 // the seller's shirt is torn open at the throat, his waistcoat unbuttoned
+// his hair stuck to his wet forehead, and drops that gather and run; in the head's own units
+function obFever(ctx, St, t) {
+    const { head, face } = St, k = head.hs, pv = 170 * k, c = Math.cos(face.roll || 0), sn = Math.sin(face.roll || 0), yaw = face.yaw || 0;
+    const H = (x, y) => { const xx = x * Math.cos(yaw) + 92 * Math.sin(yaw) * Math.max(0, 1 - (x / 150) ** 2), X = xx * k / 0.66, Y = y * k / 0.66 - pv; return [head.x + X * c - Y * sn, head.y + pv + X * sn + Y * c]; };
+    ctx.save(); ctx.lineCap = 'round';
+    for (const [x0, y0, x1, y1, x2, y2, w] of [[-54, -120, -30, -94, -46, -64, 7], [-36, -124, -12, -100, -20, -76, 4.5], [-10, -124, 14, -104, 6, -82, 5.5], [-72, -112, -64, -86, -76, -62, 4.5]]) { ctx.strokeStyle = 'rgba(58,32,16,0.95)'; ctx.lineWidth = w * k; ctx.beginPath(); ctx.moveTo(...H(x0, y0)); ctx.quadraticCurveTo(...H(x1, y1), ...H(x2, y2)); ctx.stroke(); ctx.strokeStyle = 'rgba(176,128,86,0.7)'; ctx.lineWidth = 1.6 * k; ctx.beginPath(); ctx.moveTo(...H(x0 + 3, y0 + 4)); ctx.quadraticCurveTo(...H(x1 + 3, y1), ...H(x2 + 2, y2 - 6)); ctx.stroke(); }
+    [[-72, -100, 0.00, 140], [58, -108, 0.37, 150], [-54, -58, 0.62, 96], [30, -96, 0.81, 40], [-78, -30, 0.22, 100]].forEach(([x, y, ph, len], i) => { const u = (t * 0.62 + ph) % 1, d = len * Math.pow(u, 1.7), a = Math.min(1, u * 6) * (1 - smooth(span(u, 0.86, 1))), p = H(x + 3 * Math.sin(u * 9 + i), y + d), q = H(x, y + d * 0.72);
+        ctx.strokeStyle = `rgba(232,240,252,${0.28 * a})`; ctx.lineWidth = 2.4 * k; ctx.beginPath(); ctx.moveTo(...q); ctx.lineTo(...p); ctx.stroke();
+        ctx.fillStyle = `rgba(226,236,252,${0.92 * a})`; ellipse(ctx, p[0], p[1], 5.2 * k, 7.4 * k); ctx.fill(); ctx.strokeStyle = `rgba(52,44,66,${0.65 * a})`; ctx.lineWidth = 1.6 * k; ctx.stroke(); ctx.fillStyle = `rgba(255,255,255,${a})`; ellipse(ctx, p[0] - 1.8 * k, p[1] - 2.4 * k, 1.8 * k, 2.2 * k); ctx.fill(); });
+    ctx.restore();
+}
 function obSickOver(ctx, St) {
     const { B, F } = St, S = SKD.obbilly, c = OBSICK.col.shirt;
     ctx.beginPath(); ctx.moveTo(...F(-66, -606)); ctx.quadraticCurveTo(...F(-28, -520), ...F(4, -446)); ctx.quadraticCurveTo(...F(30, -524), ...F(66, -606)); ctx.quadraticCurveTo(...F(0, -580), ...F(-66, -606)); ctx.closePath(); ctx.fillStyle = lg(ctx, 0, F(0, -600)[1], 0, F(0, -450)[1], [[0, cm(S.base, S.dark, 0.5)], [1, S.base]]); ctx.fill(); ink(ctx, 2.6);
@@ -789,12 +840,17 @@ function obShotO5(ctx, t) {
     obChairBack(ctx);
     // the sweet seller, in shirt sleeves, one arm across himself
     const Ss = bkState(Q.S, t, f, OBSICK); Ss.Lt = { x: -0.6, rim: '#cfe0ff', rimK: 1.2, amb: '#1c2038', sh: 1.25, glint: '#e8f0ff' }; Ss.over = c => obSickOver(c, Ss);
-    const held = f > 68, pant = 1 - smooth(span(f, 66, 74)); Ss.B.shL += 8 * pant * Math.sin(t * 14); Ss.B.shR += 8 * pant * Math.sin(t * 14 + 0.3); void held;
+    const pant = 1 - smooth(span(f, 66, 74)), gasp = Math.sin(t * 21); Ss.B.shL += pant * (12 + 10 * gasp); Ss.B.shR += pant * (12 + 10 * Math.sin(t * 21 + 0.25)); Ss.head.y -= pant * (3 + 3.5 * gasp);
+    Ss.face.lidU = lerp(Ss.face.lidU, Math.min(Ss.face.lidU, 0.46 + 0.05 * gasp), pant); Ss.face.open = Math.max(Ss.face.open || 0, pant * (0.12 + 0.09 * Math.max(0, gasp)));
     ctx.save(); ctx.translate(OB5S.x, OB5S.y); ctx.scale(OB5S.k, OB5S.k); // he sits: thighs coming toward us, knees apart, shins down to the flags
-    for (const s of [-1, 1]) { obLimb(ctx, [[s * 120, 0, 104], [s * 170, 96, 90], [s * 196, 160, 70]], ['#453228', '#6e5644', '#18100a'], { n: 8, folds: g => { g.strokeStyle = col(INK, 0.42); g.lineWidth = 4; g.beginPath(); g.moveTo(s * 70, 70); g.quadraticCurveTo(s * 140, 40, s * 230, 96); g.moveTo(s * 90, 100); g.quadraticCurveTo(s * 140, 80, s * 180, 110); g.stroke(); } }); obLimb(ctx, [[s * 196, 172, 62], [s * 200, 300, 48], [s * 192, 440, 34]], ['#3a2a22', '#60493a', '#140c08'], { n: 8 }); }
+    for (const s of [-1, 1]) { obLimb(ctx, [[s * 120, 0, 104], [s * 170, 96, 90], [s * 196, 160, 70]], ['#453228', '#6e5644', '#18100a'], { n: 8, folds: g => { g.strokeStyle = col(INK, 0.42); g.lineWidth = 4; g.beginPath(); g.moveTo(s * 70, 70); g.quadraticCurveTo(s * 140, 40, s * 230, 96); g.moveTo(s * 90, 100); g.quadraticCurveTo(s * 140, 80, s * 180, 110); g.stroke(); } }); obLimb(ctx, [[s * 196, 172, 62], [s * 200, 250, 46], [s * 194, 306, 34]], ['#3a2a22', '#60493a', '#140c08'], { n: 8 });
+        // one boot laced, the other loosened and gaping
+        obShadow(ctx, s * 214, 368, 92, 18, 0.7); ctx.beginPath(); ctx.moveTo(s * 160, 286); ctx.quadraticCurveTo(s * 194, 274, s * 230, 288); ctx.bezierCurveTo(s * 228, 318, s * 244, 326, s * 268, 338); ctx.quadraticCurveTo(s * 290, 352, s * 280, 366); ctx.quadraticCurveTo(s * 214, 378, s * 156, 364); ctx.quadraticCurveTo(s * 152, 330, s * 160, 286); ctx.closePath(); ctx.fillStyle = lg(ctx, 0, 280, 0, 372, [[0, '#4a342a'], [1, '#140c08']]); ctx.fill(); ink(ctx, 3.6); line(ctx, [[s * 176, 352], [s * 230, 360], [s * 272, 354]], 3.4, 'rgba(200,206,230,0.45)');
+        if (s < 0) for (let i = 0; i < 3; i++) line(ctx, [[s * 186, 296 + i * 11], [s * 214, 303 + i * 11]], 3.2, '#b8a888'); else { poly(ctx, [[176, 286], [196, 318], [222, 288]]); ctx.fillStyle = '#c8c2b4'; ctx.fill(); ink(ctx, 2.6); line(ctx, [[180, 296], [150, 330], [158, 360]], 3.2, '#b8a888'); line(ctx, [[218, 296], [250, 316], [246, 340]], 3.2, '#b8a888'); } }
     bkMan(ctx, t, Ss);
     const tr = 1.6; for (const A of Ss.arms) if (A) { ctx.save(); ctx.translate(tr * Math.sin(t * 43 + A.side), tr * Math.sin(t * 37)); bkFore(ctx, A, t, [], OBSICK); ctx.restore(); }
     obSweat(ctx, { x: Ss.head.x, y: Ss.head.y, hsz: Ss.head.hs, face: Ss.face }, t, 0.85, 4);
+    obFever(ctx, Ss, t);
     ctx.restore();
     const lit = smooth(span(f, 36, 50));
     obTableSweets(ctx, t, lit);

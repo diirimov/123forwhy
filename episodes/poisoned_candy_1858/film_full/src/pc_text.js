@@ -20,8 +20,8 @@ function textInit() {
     c(17.50, 19.76, ['CHILDREN', 'SHARED THEM'], ['SHARED'], GOLD);
     c(21.34, 23.40, ['THE NEXT', 'MORNING...'], ['MORNING'], GOLD);
     c(23.66, 26.36, ['TWO CHILDREN', 'WERE DEAD'], ['DEAD'], RED);
-    c(26.60, 29.14, ['HUNDREDS', 'FELL SICK'], ['SICK'], RED);
-    c(29.68, 31.66, ['EVEN THE', 'CANDY SELLER'], ['CANDY', 'SELLER'], GOLD);
+    c(26.60, 30.04, ['HUNDREDS', 'FELL SICK'], ['SICK'], RED);
+    c(30.18, 31.74, ['EVEN THE', 'CANDY SELLER'], ['CANDY', 'SELLER'], GOLD);
     c(31.92, 33.34, ['DAYS', 'EARLIER...'], ['EARLIER'], GOLD);
     c(33.50, 35.10, ['A PHARMACY', 'ASSISTANT'], ['ASSISTANT'], GOLD);
     c(35.24, 36.98, ['HAD CHOSEN', 'THE WRONG BARREL'], ['WRONG'], RED, { size: 68 });
