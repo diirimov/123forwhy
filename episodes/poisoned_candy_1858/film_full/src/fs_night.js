@@ -668,17 +668,8 @@ function niQ3() {
         face: seFaces([[a - 4, { press: 0.3, browPinch: 0.3 }], [hit, { press: 0.3, browPinch: 0.45, lidU: 0.9 }], [hit + 18, { press: 0.55, browIn: 0.5, browPinch: 0.4, sad: 0.25 }], [z + 6, { press: 0.55, browIn: 0.55, browPinch: 0.4, sad: 0.3 }]]),
         blinks: [a + 20],
         R: seHand([P(a - 4, M2(876, 772), 130, -1.62, 1.5, 0.15, 'grip'), P(a + 14, M2(870, 758), 135, -1.66, 1.5, 0.15, 'grip'), P(hit, M2(862, 784), 130, -1.70, 1.5, 0.15, 'grip'), P(hit + 6, M2(860, 764), 130, -1.70, 1.5, 0.15, 'grip'), P(z + 6, M2(878, 768), 130, -1.60, 1.5, 0.15, 'grip')], 1) };
-    const man = niFolkQ(a, z, { seed: 21, hx: 214, hy: 90, in: 0.05, tilt: 0.014, tw: 0.24, dx: 16, yaw: 0.36, pitch: -0.30, roll: 0.03, blinks: [a + 26], face: [[a - 4, { press: 0.2 }], [a + 18, { lidU: 1.12, browIn: 0.4, browOut: 0.35, pupil: 0.8 }], [hit + 8, { lidU: 1.2, browIn: 0.7, browPinch: 0.35, open: 0.14, pupil: 0.65 }], [z + 6, { lidU: 1.2, browIn: 0.75, browPinch: 0.4, open: 0.18, pupil: 0.6 }]] });
-    const wife = niFolkQ(a, z, { seed: 8, hx: 62, hy: 46, in: -1.0, tilt: -0.018, tw: -0.28, dx: -20, yaw: -0.50, pitch: -0.26, roll: -0.05, blinks: [a + 13], face: [[a - 4, { press: 0.25, browPinch: 0.2 }], [a + 16, { browIn: 0.55, browPinch: 0.4, lidU: 1.05, sad: 0.2 }], [hit + 4, { browIn: 0.9, browPinch: 0.55, lidU: 1.18, sad: 0.35, open: 0.10, pupil: 0.7 }], [z + 6, { browIn: 1.0, browPinch: 0.55, lidU: 1.16, sad: 0.45, press: 0.5, pupil: 0.65, wet: 0.6 }]] });
     { const h = paste.L; paste.L = (f, t) => Object.assign(h(f, t), { fix: 1, pole: [-0.30, 0.30, 1] }); }
-    // they read it, faces lifted to it; then turn to each other
-    man.look = mrTab(['yaw', 'pitch', 'roll'], [[a - 4, 0.58, -0.22, 0.02], [hit, 0.66, -0.36, 0.05], [hit + 9, 0.62, -0.38, 0.05], [hit + 15, 0.96, 0.02, -0.02], [z + 6, 1.0, 0.05, -0.04]]);
-    man.eyes = mrTab(['lx', 'ly'], [[a - 4, 0.6, -0.6], [hit + 9, 0.7, -0.7], [hit + 13, 0.9, 0.0], [z + 6, 0.9, 0.05]]);
-    man.face = seFaces([[a - 4, { press: 0.2 }], [hit, { lidU: 1.08, browPinch: 0.35, open: 0.10 }], [hit + 9, { lidU: 1.15, browIn: 0.5, browPinch: 0.45, open: 0.14 }], [hit + 17, { lidU: 1.36, browIn: 0.9, browOut: 0.4, browPinch: 0.4, open: 0.38, pupil: 0.6 }], [z + 6, { lidU: 1.36, browIn: 0.95, browPinch: 0.45, open: 0.42, pupil: 0.6 }]]); man.blinks = [a + 8];
-    wife.look = mrTab(['yaw', 'pitch', 'roll'], [[a - 4, -0.62, -0.20, -0.02], [hit + 2, -0.72, -0.36, -0.05], [hit + 12, -0.70, -0.36, -0.05], [hit + 19, -0.96, 0.06, 0.03], [z + 6, -1.0, 0.10, 0.05]]);
-    wife.eyes = mrTab(['lx', 'ly'], [[a - 4, -0.6, -0.6], [hit + 12, -0.7, -0.7], [hit + 16, -0.9, 0.05], [z + 6, -0.9, 0.1]]);
-    wife.face = seFaces([[a - 4, { press: 0.25 }], [hit + 4, { lidU: 1.1, browIn: 0.6, browPinch: 0.4, open: 0.08 }], [hit + 20, { lidU: 1.38, browIn: 1.0, browPinch: 0.6, sad: 0.35, open: 0.34, pupil: 0.6 }], [z + 6, { lidU: 1.36, browIn: 1.05, browPinch: 0.6, sad: 0.45, open: 0.30, pupil: 0.6, wet: 0.6 }]]); wife.blinks = [a + 13];
-    return NIQ3 = { paste, hold, man, wife, K, K2, a, hit, z };
+    return NIQ3 = { paste, hold, K, K2, a, hit, z };
 }
 // a paste brush held upright in a fist: ferrule, stiff bristles, paste on them
 function niBrush(ctx, x, y, a) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath(); ctx.roundRect(-70, -16, 190, 32, 15); ctx.fillStyle = lg(ctx, 0, -16, 0, 16, [[0, '#a8744a'], [0.45, '#6a4022'], [1, '#2a160a']]); ctx.fill(); ink(ctx, 3.4); ctx.beginPath(); ctx.roundRect(116, -34, 30, 68, 6); ctx.fillStyle = lg(ctx, 0, -34, 0, 34, [[0, '#c8c0b0'], [1, '#4a4650']]); ctx.fill(); ink(ctx, 3); for (let i = 0; i < 26; i++) { const yy = -31 + i * 2.4, l = 74 + 16 * hash(i * 3); line(ctx, [[146, yy], [146 + l * 0.6, yy + (hash(i) - 0.5) * 5], [146 + l, yy + (hash(i + 9) - 0.5) * 12]], 3.2, i % 3 ? '#8a7450' : '#c8b488'); } ctx.fillStyle = 'rgba(242,238,222,0.9)'; smoothPath(ctx, [[196, -30], [232, -22], [238, 4], [224, 28], [198, 30], [208, 0]], true, 0.5); ctx.fill(); ink(ctx, 2, '#6a6450', 0.7); ellipse(ctx, 240, 14, 7, 11, 0.4); ctx.fill(); ctx.restore(); }
@@ -699,72 +690,74 @@ function niMan(ctx, t, Q, C, K) {
 // neighbours woken from bed, on the body kit: a woman in her night cap, a clerk who pulled on coat and bowler
 const NIWIFE = { head: 'wife', hs: 0.95, w: 0.84, r: 0.88, torso: 'bodice', sleeve: 'long', skin: SKD.wife, K: 'f', col: { dress: ['#5a3844', '#946474', '#221018'], collar: ['#ddd4c4', '#f8f0e2', '#8e8474'] } };
 const NICLERK = { head: 'clerk', hs: 1.0, w: 0.94, r: 0.92, torso: 'coat', sleeve: 'long', skin: SKD.clerk, K: 'm', col: { coat: ['#4a4636', '#807a5e', '#1c1a12'], shirt: ['#c8c0b0', '#eee6d6', '#706a5c'], tie: ['#2c3a30', '#5c7060', '#101612'], cuff: ['#3a362a', '#66604a', '#141208'] } };
-function niFolkQ(a, z, o) {
-    return { seed: o.seed, body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[a - 4, 0, 10, o.tilt, o.tw * 0.5, 8, 8], [a + 22, o.dx, -6, o.tilt * 0.5, o.tw, 0, 2], [z + 6, o.dx * 1.2, -4, o.tilt * 0.4, o.tw, 2, 2]]), head: mrTab(['x', 'y', 's'], [[a - 4, 0, 6, 1], [a + 22, o.dx * 0.4, -4, 1], [z + 6, o.dx * 0.5, -2, 1]]),
-        look: mrTab(['yaw', 'pitch', 'roll'], [[a - 4, o.yaw * 0.4, 0.06, 0], [a + 16, o.yaw, o.pitch, o.roll], [z + 6, o.yaw * 1.06, o.pitch * 1.1, o.roll * 1.2]]), eyes: mrTab(['lx', 'ly'], [[a - 4, 0, 0.1], [a + 9, o.yaw * 1.1, -0.6], [a + 30, o.yaw * 0.9, -0.66], [z + 6, o.yaw, -0.6]]), face: seFaces(o.face), blinks: o.blinks,
-        R: seHand([[a - 4, -o.hx, o.hy, 90, 1.57 - o.in, 0.2, 0.3, 'rest'], [z + 6, -o.hx + 4, o.hy - 6, 90, 1.55 - o.in, 0.2, 0.3, 'rest']], 1), L: seHand([[a - 4, o.hx, o.hy, 90, 1.57 + o.in, 0.2, 0.3, 'rest'], [z + 6, o.hx - 4, o.hy - 6, 90, 1.59 + o.in, 0.2, 0.3, 'rest']], -1) };
-}
-// a head seen from behind, a little to one side: hair, hat, the edge of a cheek; as it turns the whole profile comes out. dir +1 looks to the right
-function niBackHead(ctx, id, x, y, hs, dir, turn, up, shock, t) {
-    const Sk = JF[id].skin, hair = JF[id].hair, woman = id === 'wife';
-    ctx.save(); ctx.translate(x, y); ctx.scale(hs * dir, hs); ctx.translate(-20, 90); ctx.rotate(-up * 0.82); ctx.translate(20, -90);
-    const fx = v => lerp(72 + (v - 72) * 0.42, v, turn);                                   // the face is foreshortened away until he turns
-    const jaw = 7 * shock;
-    const face = [[60, -186], [116, -150], [fx(146), -66], [fx(134), -34], [fx(176), 40], [fx(142), 60], [fx(154), 84], [fx(136 - 22 * shock), 98 + jaw * 0.3], [fx(150), 116 + jaw], [fx(132), 130 + jaw], [fx(142), 166 + jaw], [fx(104), 198 + jaw], [20, 172 + jaw * 0.6], [-40, 90], [-60, -60]];
-    smoothPath(ctx, face, true, 0.22); ctx.fillStyle = lg(ctx, -60, 0, 190, 0, [[0, cm(Sk.base, Sk.dark, 0.6)], [0.55, Sk.base], [1, Sk.light]]); ctx.fill(); ink(ctx, 6, cm(Sk.dark, '#140705', 0.6));
-    line(ctx, face.slice(1, 12), 4, 'rgba(255,196,128,0.75)');
-    ctx.fillStyle = 'rgba(176,66,50,0.20)'; ellipse(ctx, fx(96), 44, 34, 24); ctx.fill();
-    if (turn > 0.3) { ctx.save(); ctx.globalAlpha = clamp((turn - 0.3) * 3);
-        const open = 20 + 9 * shock; smoothPath(ctx, [[fx(82), -18], [fx(104), -18 - open * 0.62], [fx(130), -20], [fx(108), -18 + open * 0.42]], true, 0.5); ctx.fillStyle = '#f4ece4'; ctx.fill(); ink(ctx, 4.5, '#1a0c0a'); ellipse(ctx, fx(116), -19, 8, 9.5); ctx.fillStyle = woman ? '#3a2a20' : '#24323c'; ctx.fill();
-        line(ctx, [[fx(74), -52 - 8 * shock], [fx(108), -60 - 20 * shock], [fx(138), -50 - 8 * shock]], woman ? 7 : 11, cm(hair[0], hair[1], 0.5));
-        if (shock > 0.1) { smoothPath(ctx, [[fx(148 - 16 * shock), 98], [fx(148), 108 + jaw], [fx(120), 106 + jaw * 0.6]], true, 0.4); ctx.fillStyle = '#3a1210'; ctx.fill(); ink(ctx, 3.5); }
-        else line(ctx, [[fx(150), 100], [fx(122), 106]], 5, cm(Sk.dark, '#140705', 0.4));
-        ellipse(ctx, fx(150), 56, 5, 4); ctx.fillStyle = cm(Sk.dark, '#140705', 0.4); ctx.fill();
-        if (!woman) { smoothPath(ctx, [[fx(146), 66], [fx(162), 84], [fx(138), 92], [fx(108), 98], [fx(122), 74]], true, 0.4); ctx.fillStyle = cm(hair[0], hair[1], 0.35); ctx.fill(); ink(ctx, 3); }
-        ctx.restore(); }
-    // the back of the head, reaching as far forward as the turn allows
-    const e = lerp(116, 26, turn), hp = [[e - 8, -196], [20, -226], [-92, -206], [-158, -120], [-166, -10], [-132, 80], [-80, 150], [-26, 128], [e - 62, 96], [e - 30, 40], [e - 6, -40], [e + 20, -130]];
-    smoothPath(ctx, hp, true, 0.3); ctx.fillStyle = lg(ctx, -166, 0, e + 20, 0, [[0, hair[0]], [0.6, hair[1]], [1, cm(hair[1], hair[2], 0.55)]]); ctx.fill(); ink(ctx, 6);
-    for (let i = 0; i < 9; i++) { const u = i / 8; line(ctx, [[lerp(-110, e - 30, u), -196 + 20 * Math.abs(u - 0.5)], [lerp(-156, e - 44, u), -60 + 30 * u], [lerp(-104, -30, u), 108]], 3.4, i % 3 ? col(hair[0], 0.8) : col(hair[2], 0.55)); }
-    // the ear
-    { const ex = lerp(62, -6, turn); ctx.save(); ctx.translate(ex, 14); ellipse(ctx, 0, 0, 24, 38, -0.12); ctx.fillStyle = cm(Sk.base, Sk.dark, 0.16); ctx.fill(); ink(ctx, 4.5); line(ctx, [[8, -22], [-9, -6], [-3, 14], [9, 16]], 4, col(Sk.dark, 0.8)); ctx.restore(); }
-    if (woman) { // her night cap: the full crown of it from behind, the frill, the string
-        const cap = [[e + 30, -150], [70, -232], [-40, -268], [-148, -222], [-196, -110], [-178, -6], [-120, 46], [-92, -30], [-40, -96], [e - 40, -122]];
-        smoothPath(ctx, cap, true, 0.32); ctx.fillStyle = lg(ctx, -196, 0, e + 30, 0, [[0, '#9a94a0'], [0.55, '#e4dccc'], [1, '#fff6e2']]); ctx.fill(); ink(ctx, 6);
-        for (const [a, b, c_, d] of [[-150, -190, -96, -60], [-90, -240, -60, -110], [-10, -254, -4, -122], [60, -216, 40, -128]]) line(ctx, [[a, b], [(a + c_) / 2 - 12, (b + d) / 2], [c_, d]], 4, 'rgba(90,82,100,0.55)');
-        for (let i = 0; i < 11; i++) { const u = i / 10, px = lerp(e + 30, -172, u), py = lerp(-148, -8, Math.pow(u, 1.5)) + 26 * Math.sin(u * Math.PI) * -1 + 20; ellipse(ctx, px, py, 19, 15, u); ctx.fillStyle = '#f0e8da'; ctx.fill(); ink(ctx, 3.6); }
-        line(ctx, [[-118, 44], [-86, 108], [-104, 190 + 6 * Math.sin(t * 3)]], 12, '#e4dccc');
-    } else { // his bowler from behind
-        ctx.beginPath(); ctx.moveTo(-160, -128); ctx.bezierCurveTo(-176, -310, -40, -350, 30, -332); ctx.bezierCurveTo(110, -312, e + 40, -250, e + 26, -146); ctx.quadraticCurveTo(-30, -112, -160, -128); ctx.closePath(); ctx.fillStyle = lg(ctx, -170, 0, e + 40, 0, [[0, '#0a0910'], [0.6, '#1c1a26'], [1, '#4a4258']]); ctx.fill(); ink(ctx, 6);
-        ctx.beginPath(); ctx.moveTo(-190, -116); ctx.quadraticCurveTo(-24, -76, e + 64, -138); ctx.quadraticCurveTo(e + 56, -172, e + 26, -156); ctx.quadraticCurveTo(-30, -122, -162, -140); ctx.quadraticCurveTo(-194, -142, -190, -116); ctx.closePath(); ctx.fillStyle = '#121018'; ctx.fill(); ink(ctx, 6);
-        line(ctx, [[-156, -152], [-30, -134], [e + 24, -168]], 16, '#060509'); line(ctx, [[-120, -270], [-20, -316], [70, -288]], 6, 'rgba(180,170,210,0.35)');
+// ---- the two readers, seen from behind from first frame to last: they face the bill, we see the backs of their heads
+// the head from behind: ears, hair laid lock by lock from the crown, then his bowler or her cap. yaw: -1..1 as the eyes run along a line; up: tipped back to read
+function niNapeHead(ctx, t, woman, cx, cy, yaw, up) {
+    const Sk = woman ? SKD.wife : SKD.clerk, hc = woman ? HRD.wife : HRD.clerk, r = rngFrom(woman ? 71 : 29), ox = cx + yaw * 16;
+    mkTube(ctx, [[cx * 0.7, -590], [ox, cy + 84]], [woman ? 96 : 112, woman ? 88 : 104], lg(ctx, cx - 60, 0, cx + 60, 0, [[0, cm(Sk.base, Sk.dark, 0.62)], [0.5, cm(Sk.base, Sk.dark, 0.34)], [1, cm(Sk.base, Sk.dark, 0.55)]]), 3.2);
+    for (const d of [-1, 1]) { const ex = ox + d * 100 + yaw * 30, ey = cy + 16 - up * 8, rx = 21 * (1 - d * yaw * 0.55); ctx.save(); ctx.translate(ex, ey); ctx.rotate(d * 0.10); ellipse(ctx, 0, 0, rx, 34); ctx.fillStyle = cm(Sk.base, Sk.dark, 0.14); ctx.fill(); ink(ctx, 3.4);
+        line(ctx, [[-d * rx * 0.1, -22], [d * rx * 0.55, -10], [d * rx * 0.42, 12], [-d * rx * 0.05, 20]], 3, col(Sk.dark, 0.75)); ctx.restore(); }
+    // the hair
+    const hw = woman ? 94 : 102, skull = [[-hw, -64], [-hw - 6, -6], [-hw + 12, 46], [-hw * 0.62, 82], [-24, 96], [24, 96], [hw * 0.62, 82], [hw - 12, 46], [hw + 6, -6], [hw, -64], [hw * 0.55, -128], [0, -142], [-hw * 0.55, -128]].map(([x, y]) => [ox + x, cy + y - up * 6]);
+    smoothPath(ctx, skull, true, 0.3); ctx.fillStyle = lg(ctx, ox - hw, 0, ox + hw, 0, [[0, hc[0]], [0.34, hc[1]], [0.55, cm(hc[1], hc[2], 0.28)], [0.72, hc[1]], [1, hc[0]]]); ctx.fill(); ink(ctx, 3.6);
+    const wx = ox + yaw * 34, wy = cy - 112;
+    for (let i = 0; i < 34; i++) { const u = (i + 0.5) / 34, k = u * 2 - 1, endx = ox + k * hw * (0.95 + 0.08 * r()), endy = cy + 88 - 92 * Math.pow(Math.abs(k), 2.2) + 14 * r() - up * 8;
+        jfLock(ctx, [wx + k * 30 + 8 * (r() - 0.5), wy + 26 * Math.abs(k) + 10 * r()], [endx, endy], 15 + 9 * r(), hc, { seed: i + (woman ? 300 : 100), belly: 0.16 * Math.sign(k || 1) * (0.4 + r() * 0.6), lit: 0.20 + 0.62 * r() * (1 - Math.abs(k) * 0.6), ink: 0.28, tip: 0.9 }); }
+    if (!woman) for (const d of [-1, 1]) for (let i = 0; i < 4; i++) jfLock(ctx, [ox + d * (hw - 8), cy - 40 + i * 12], [ox + d * (hw - 2 - i * 3) + yaw * 14, cy + 30 + i * 10], 12, hc, { seed: i + 40, belly: -0.2 * d, lit: 0.3, ink: 0.3, tip: 0.8 });
+    if (woman) {
+        // the grey knot at the nape
+        const bx = ox + yaw * 8, by = cy + 62 - up * 10; ellipse(ctx, bx, by, 50, 36); ctx.fillStyle = hc[1]; ctx.fill(); ink(ctx, 3.4); for (let i = 0; i < 11; i++) { const a = i / 11 * TAU; jfLock(ctx, [bx + Math.cos(a) * 42, by + Math.sin(a) * 30], [bx + Math.cos(a + 2.0) * 16, by + Math.sin(a + 2.0) * 11], 13, hc, { seed: i + 700, belly: 0.35, lit: 0.3 + 0.5 * r(), ink: 0.3, tip: 0.7 }); }
+        // her night cap: a full linen crown drawn up on a tape, the frill, the ribbons
+        const top = cy - 180 + up * 14, low = cy + 2 + up * 16, P = [[ox - 112, low], [ox - 126, cy - 66], [ox - 98, cy - 138 + up * 8], [ox - 40 + yaw * 14, top], [ox + 40 + yaw * 14, top], [ox + 98, cy - 138 + up * 8], [ox + 126, cy - 66], [ox + 112, low], [ox + 56, low + 14], [ox, low + 6], [ox - 56, low + 14]];
+        smoothPath(ctx, P, true, 0.3); ctx.fillStyle = lg(ctx, ox - 126, top, ox + 70, low, [[0, '#f8f2e4'], [0.45, '#dcd4c6'], [1, '#9c96a8']]); ctx.fill(); ink(ctx, 3.8);
+        const tape = k => [ox + k * 112, low - 34 + 16 * (1 - k * k)];
+        for (let i = -4; i <= 4; i++) { const k = i / 4.6, q = tape(k); line(ctx, [q, [ox + k * 96 + yaw * 12, lerp(q[1], top, 0.42)], [ox + k * 56 + yaw * 14, lerp(q[1], top, 0.78) + 6 * Math.abs(k)]], 2.8, 'rgba(110,100,126,0.55)'); line(ctx, [[q[0], q[1] + 6], [q[0] + k * 6, q[1] + 24]], 2.6, 'rgba(110,100,126,0.6)'); }
+        line(ctx, Array.from({ length: 9 }, (_, i) => tape(i / 4 - 1)), 7, '#b8b0c0'); line(ctx, Array.from({ length: 9 }, (_, i) => tape(i / 4 - 1)), 2, INK);
+        for (let i = 0; i <= 12; i++) { const k = i / 6 - 1, x = ox + k * 108, y = low + 12 + 8 * (1 - k * k) - 12 * k * k; smoothPath(ctx, [[x - 14, y - 16], [x + 14, y - 16], [x + 15, y + 6], [x + 6, y + 16], [x - 6, y + 14], [x - 15, y + 5]], true, 0.4); ctx.fillStyle = i % 2 ? '#e8e2d6' : '#d4cdc4'; ctx.fill(); ink(ctx, 2.6); line(ctx, [[x, y - 12], [x + 1, y + 6]], 2, 'rgba(120,108,132,0.55)'); }
+        const sw = 8 * Math.sin(t * 2.6) - yaw * 14, rb = (pts, c_) => { smoothPath(ctx, pts, true, 0.35); ctx.fillStyle = c_; ctx.fill(); ink(ctx, 3); }, ky = low - 14;
+        for (const d of [-1, 1]) rb([[ox - 4 * d, ky + 6], [ox + 6 * d, ky + 30], [ox + d * (26 + sw * d * 0.5), ky + 104], [ox + d * (34 + sw * d), ky + 176], [ox + d * (16 + sw * d), ky + 160], [ox + d * (2 + sw * d), ky + 180], [ox + d * (4 + sw * d * 0.5), ky + 100], [ox - 12 * d, ky + 24]], d < 0 ? '#b8b0c4' : '#d8d2dc');
+        for (const d of [-1, 1]) { rb([[ox, ky + 4], [ox + d * 34, ky - 16], [ox + d * 56, ky - 2], [ox + d * 44, ky + 24], [ox + d * 14, ky + 20]], '#e4dee8'); line(ctx, [[ox + d * 8, ky + 8], [ox + d * 36, ky + 2]], 2.4, 'rgba(110,100,126,0.6)'); }
+        ellipse(ctx, ox, ky + 9, 13, 15); ctx.fillStyle = '#c8c0d0'; ctx.fill(); ink(ctx, 3);
+    } else {
+        // his bowler: tipped back as he looks up, the brim's back edge dropping over the hair
+        const by = cy - 66 + up * 30, top = cy - 226 + up * 24, hx = ox + yaw * 12;
+        const brim = () => { ctx.beginPath(); ctx.moveTo(hx - 146, by - 16); ctx.bezierCurveTo(hx - 130, by + 14 + up * 16, hx - 56, by + 28 + up * 22, hx, by + 28 + up * 22); ctx.bezierCurveTo(hx + 56, by + 28 + up * 22, hx + 130, by + 14 + up * 16, hx + 146, by - 16); ctx.bezierCurveTo(hx + 136, by - 26, hx + 126, by - 16, hx + 112, by - 10); ctx.quadraticCurveTo(hx, by + 4, hx - 112, by - 10); ctx.bezierCurveTo(hx - 126, by - 16, hx - 136, by - 26, hx - 146, by - 16); ctx.closePath(); };
+        const crown = () => { ctx.beginPath(); ctx.moveTo(hx - 114, by - 6); ctx.bezierCurveTo(hx - 124, top + 62, hx - 76, top, hx + yaw * 8, top); ctx.bezierCurveTo(hx + 76, top, hx + 124, top + 62, hx + 114, by - 6); ctx.quadraticCurveTo(hx, by + 12 + up * 8, hx - 114, by - 6); ctx.closePath(); };
+        crown(); ctx.fillStyle = lg(ctx, hx - 120, top, hx + 90, by, [[0, '#3c3850'], [0.34, '#242132'], [1, '#0c0b12']]); ctx.fill(); ink(ctx, 4.2);
+        ctx.save(); crown(); ctx.clip(); ctx.beginPath(); ctx.moveTo(hx - 130, by - 34); ctx.quadraticCurveTo(hx, by - 14 + up * 10, hx + 130, by - 34); ctx.lineTo(hx + 130, by + 40); ctx.lineTo(hx - 130, by + 40); ctx.closePath(); ctx.fillStyle = '#08070c'; ctx.fill(); line(ctx, [[hx - 118, by - 34], [hx, by - 20 + up * 10], [hx + 118, by - 34]], 3, 'rgba(150,142,190,0.5)'); line(ctx, [[hx - 70, top + 44], [hx - 88, top + 80], [hx - 92, by - 48]], 8, 'rgba(176,166,214,0.24)'); ctx.restore();
+        brim(); ctx.fillStyle = lg(ctx, hx - 146, 0, hx + 146, 0, [[0, '#2c293a'], [0.4, '#181622'], [1, '#0a0910']]); ctx.fill(); ink(ctx, 4.2);
+        line(ctx, [[hx - 130, by - 2], [hx - 70, by + 16 + up * 18], [hx, by + 22 + up * 21], [hx + 70, by + 16 + up * 18], [hx + 130, by - 2]], 2.6, 'rgba(150,142,190,0.45)');
     }
-    ctx.restore();
 }
-// seen from behind: the back of a coat or a shawl between us and the bill
-function niFolk(ctx, t, C, Q, K, rise) {
-    const f = t * 60, St = bkState(Q, t, f, C); St.Lt = { x: 0.7, rim: '#ffbe70', rimK: 1.2, amb: '#10142e', sh: 1.6, glint: '#ffe0a8' };
-    ctx.save(); ctx.translate(K.x, K.y + rise); ctx.scale(K.k, K.k);
-    const c = C.col.coat || C.col.dress, br = 4 * Math.sin(t * 2.2 + Q.seed), w = C.w || 1, woman = C.K === 'f', h = St.head, G = (x, y) => St.F(x * w, y - br * clamp((-y - 200) / 400));
-    for (const sd of [-1, 1]) { const P = [G(sd * 150, -540), G(sd * 204, -480), G(sd * 232, -340), G(sd * 240, -190), G(sd * 232, -20), G(sd * 212, 140)];
-        mkTube(ctx, P, [84, 100, 92, 82, 74, 68].map(v => v * (C.r || 1)), lg(ctx, P[3][0] - 50, 0, P[3][0] + 50, 0, sd < 0 ? [[0, c[2]], [0.55, c[0]], [1, c[2]]] : [[0, c[2]], [0.45, c[0]], [1, c[1]]]), 3.4); }
-    // the back itself
-    const back = () => smoothPath(ctx, [[-62, -606], [-150, -576], [-206, -528], [-214, -440], [-194, -300], [-170, -150], [-196, 40], [-212, 170], [212, 170], [196, 40], [170, -150], [194, -300], [214, -440], [206, -528], [150, -576], [62, -606]].map(q => G(q[0], q[1])), true, 0.3);
-    back(); ctx.fillStyle = lg(ctx, G(-214, 0)[0], 0, G(214, 0)[0], 0, [[0, c[2]], [0.34, cm(c[0], c[2], 0.45)], [0.62, c[0]], [1, c[1]]]); ctx.fill(); ink(ctx, 3.8);
+// the whole reader from behind, in man units about (0, 0) = where K puts him
+function niReader(ctx, t, woman, Q) {
+    const f = t * 60, c = woman ? NIWIFE.col.dress : NICLERK.col.coat, w = woman ? 0.84 : 0.95;
+    // reading: the eyes run along a line, snap back, and the next line is a little lower
+    const tt = t - Q.a / 60 + (woman ? 0.15 : 0.02), T = woman ? 0.30 : 0.26, n = Math.floor(tt / T), q = tt / T - n, run = q < 0.76 ? smooth(q / 0.76) : 1 - smooth((q - 0.76) / 0.24);
+    const react = smoother(span(f, Q.hit - 3 + (woman ? 0 : 5), Q.hit + 13 + (woman ? 0 : 7))), raise = woman ? react : 0, lean = woman ? 0 : react;
+    const yaw = (-0.42 + 0.84 * run) * (1 - 0.55 * react) + (woman ? -0.06 : 0.14 * lean), line_ = n + smooth(clamp((q - 0.76) / 0.24)), up = Math.max(0.3, 1.0 - 0.13 * line_) - 0.22 * raise + 0.12 * lean;
+    const br = 4 * Math.sin(t * 2.2 + (woman ? 8 : 21)), G = (x, y) => [x * w, y - br * clamp((-y - 200) / 400) - 42 * raise * clamp((x - 40) / 130) * clamp((-y - 300) / 200)];
+    ctx.save(); ctx.translate(20 * lean, -34 * lean);
+    const arm = (P, sd) => { mkTube(ctx, P, [84, 100, 90, 80, 72, 66].slice(0, P.length).map(v => v * (woman ? 0.88 : 0.95)), lg(ctx, sd * 170, 0, sd * 290, 0, [[0, c[0]], [0.6, c[sd < 0 ? 1 : 0]], [1, c[2]]]), 3.6); };
+    for (const sd of [-1, 1]) if (!(sd > 0 && raise > 0.02)) arm([G(sd * 150, -540), G(sd * 204, -480), G(sd * 232, -340), G(sd * 240, -190), G(sd * 232, -20), G(sd * 212, 140)], sd);
+    if (raise > 0.02) { // her hand goes to her mouth: from here only the shoulder and the elbow come up
+        const E = [lerp(240, 318, raise) * w, lerp(-250, -452, raise)], Wq = [lerp(232, 70, raise) * w, lerp(-20, -640, raise)];
+        arm([G(150, -540), v2(G(150, -540), E, 0.55), E], 1); mkTube(ctx, [E, v2(E, Wq, 0.55), Wq], [80, 66, 52], lg(ctx, E[0], E[1], Wq[0], Wq[1], [[0, c[0]], [1, c[2]]]), 3.6);
+        line(ctx, [[E[0] - 44, E[1] - 6], [E[0] - 14, E[1] + 8], [E[0] + 8, E[1] - 16]], 3.2, col(c[2], 0.9)); }
+    const back = () => smoothPath(ctx, [[-62, -606], [-150, -576], [-206, -528], [-214, -440], [-194, -300], [-170, -150], [-196, 40], [-212, 170], [212, 170], [196, 40], [170, -150], [194, -300], [214, -440], [206, -528], [150, -576], [62, -606]].map(p => G(p[0], p[1])), true, 0.3);
+    back(); ctx.fillStyle = lg(ctx, -214 * w, 0, 214 * w, 0, [[0, c[2]], [0.34, cm(c[0], c[2], 0.45)], [0.62, c[0]], [1, c[1]]]); ctx.fill(); ink(ctx, 4);
     line(ctx, [G(0, -590), G(4, -380), G(-2, -160)], 3.4, col(c[2], 0.95));
-    for (const sd of [-1, 1]) { line(ctx, [G(sd * 140, -560), G(sd * 126, -460), G(sd * 162, -352)], 3, col(c[2], 0.9)); line(ctx, [G(sd * 44, -450), G(sd * 92, -404), G(sd * 98, -318)], 2.6, col(c[2], 0.7)); }
-    if (woman) { const sh = ['#6e5a40', '#a48a60', '#2e2418'], tri = [[-66, -604], [-150, -578], [-214, -520], [-226, -440], [-126, -330], [0, -196], [126, -330], [226, -440], [214, -520], [150, -578], [66, -604]].map(q => G(q[0], q[1]));
-        smoothPath(ctx, tri, true, 0.16); ctx.fillStyle = lg(ctx, G(-226, 0)[0], 0, G(226, 0)[0], 0, [[0, sh[2]], [0.5, sh[0]], [1, sh[1]]]); ctx.fill(); ink(ctx, 3.6);
-        ctx.save(); smoothPath(ctx, tri, true, 0.16); ctx.clip(); for (let i = -5; i <= 5; i++) { line(ctx, [G(i * 52 - 140, -640), G(i * 52 + 140, -180)], 5, col(sh[2], 0.45)); line(ctx, [G(i * 52 + 140, -640), G(i * 52 - 140, -180)], 2.4, 'rgba(240,214,160,0.28)'); } ctx.restore();
-        for (let i = -9; i <= 9; i++) { const u = i / 9, x = u * 218, y = -200 - 236 * Math.pow(Math.abs(u), 1.05); line(ctx, [G(x, y), G(x + 4 * Math.sin(t * 2 + i), y + 34)], 3, i % 2 ? sh[1] : sh[2]); }
+    for (const sd of [-1, 1]) { line(ctx, [G(sd * 140, -560), G(sd * 126, -460), G(sd * 162, -352)], 3.2, col(c[2], 0.9)); line(ctx, [G(sd * 44, -450), G(sd * 92, -404), G(sd * 98, -318)], 2.8, col(c[2], 0.7)); }
+    if (woman) { const sh = ['#6e5a40', '#a48a60', '#2e2418'], tri = () => smoothPath(ctx, [[-66, -604], [-150, -578], [-214, -520], [-226, -440], [-126, -330], [0, -196], [126, -330], [226, -440], [214, -520], [150, -578], [66, -604]].map(p => G(p[0], p[1])), true, 0.16);
+        tri(); ctx.fillStyle = lg(ctx, -226 * w, 0, 226 * w, 0, [[0, sh[2]], [0.5, sh[0]], [1, sh[1]]]); ctx.fill(); ink(ctx, 3.8);
+        ctx.save(); tri(); ctx.clip(); for (let i = -5; i <= 5; i++) { line(ctx, [G(i * 52 - 140, -640), G(i * 52 + 140, -180)], 6, col(sh[2], 0.45)); line(ctx, [G(i * 52 + 140, -640), G(i * 52 - 140, -180)], 2.6, 'rgba(240,214,160,0.30)'); } ctx.restore();
+        for (let i = -10; i <= 10; i++) { const u = i / 10, x = u * 218, y = -200 - 236 * Math.pow(Math.abs(u), 1.05); line(ctx, [G(x, y), G(x + 5 * Math.sin(t * 2 + i), y + 36)], 3, i % 2 ? sh[1] : sh[2]); }
         line(ctx, [G(-4, -590), G(0, -420), G(-3, -250)], 3, col(sh[2], 0.8));
-    } else { line(ctx, [G(-168, -160), G(0, -146), G(168, -160)], 4, col(c[2], 0.95)); line(ctx, [G(0, -146), G(6, 20), G(2, 170)], 3.4, col(c[2], 0.95)); for (const sd of [-1, 1]) { const q = G(sd * 56, -150); ellipse(ctx, q[0], q[1], 13, 13); ctx.fillStyle = cm(c[0], c[1], 0.4); ctx.fill(); ink(ctx, 3); } }
-    // nape, head in profile lifted to the bill, the collar over it
-    { const Sk = C.skin || SKD.billy; mkTube(ctx, [G(0, -572), [lerp(G(0, -590)[0], h.x, 0.6), h.y + 130 * h.hs]], [96 * h.hs, 88 * h.hs], cm(Sk.base, Sk.dark, 0.40), 3); }
-    { const lag = woman ? 4 : 0, fr = f - lag, hit = NIQ3.hit, turn = track(fr, [[hit - 26, 0.14], [hit, 0.22], [hit + 9, 0.20], [hit + 18, 1.0, smoother]]), up = track(fr, [[hit - 26, 0.38], [hit - 4, 0.70], [hit + 9, 0.74], [hit + 18, 0.06, smoother]]), shock = smooth(span(fr, hit + 12, hit + 20));
-      niBackHead(ctx, woman ? 'wife' : 'clerk', h.x, h.y, h.hs, woman ? -1 : 1, turn, up, shock, t); }
-    { const dx = (h.x - G(0, -600)[0]) * 0.35, col_ = woman ? ['#ddd4c4', '#f8f0e2', '#8e8474'] : c, P = [[-92, -596], [-70, -634], [0, -614], [70, -634], [92, -596], [50, -566], [0, -556], [-50, -566]].map(q => { const g = G(q[0], q[1]); return [g[0] + dx, g[1]]; });
-      smoothPath(ctx, P, true, 0.24); ctx.fillStyle = lg(ctx, P[0][0], 0, P[4][0], 0, [[0, col_[2]], [0.55, col_[0]], [1, col_[1]]]); ctx.fill(); ink(ctx, 3.4); }
+    } else { line(ctx, [G(-168, -160), G(0, -146), G(168, -160)], 4, col(c[2], 0.95)); line(ctx, [G(0, -146), G(6, 20), G(2, 170)], 3.4, col(c[2], 0.95)); for (const sd of [-1, 1]) { const p = G(sd * 56, -150); ellipse(ctx, p[0], p[1], 13, 13); ctx.fillStyle = cm(c[0], c[1], 0.4); ctx.fill(); ink(ctx, 3); } }
+    niNapeHead(ctx, t, woman, yaw * 14 + 6 * lean, -760 - br * 0.6 + 4 * raise - 16 * lean, yaw, up);
+    // the collar stands round the nape, over the hair's end
+    { const cc = woman ? ['#ddd4c4', '#f8f0e2', '#8e8474'] : c, dx = yaw * 6, P = (woman ? [[-84, -594], [-60, -628], [0, -614], [60, -628], [84, -594], [44, -572], [0, -564], [-44, -572]] : [[-108, -588], [-88, -648], [-30, -632], [0, -626], [30, -632], [88, -648], [108, -588], [56, -564], [0, -556], [-56, -564]]).map(p => { const g = G(p[0], p[1]); return [g[0] + dx, g[1]]; });
+      smoothPath(ctx, P, true, 0.22); ctx.fillStyle = lg(ctx, P[0][0], 0, P[woman ? 4 : 6][0], 0, [[0, cc[2]], [0.55, cc[0]], [1, cc[1]]]); ctx.fill(); ink(ctx, 3.6); line(ctx, woman ? [P[1], P[2], P[3]] : [v2(P[1], P[9], 0.2), v2(P[3], P[8], 0.25), v2(P[5], P[7], 0.2)], 2.6, col(cc[2], 0.85)); }
     ctx.restore();
 }
 function niShotN3(ctx, t, u) {
@@ -796,10 +789,11 @@ function niShotN3(ctx, t, u) {
         const L = m.St.arms[1], pm = L.G.palm(92, 0, -20), press = f >= Q.hit ? 1 : 1 - clamp((Q.hit - f) / 6); ctx.fillStyle = rg(ctx, pm[0] - 16, pm[1] + 24, 10, 104 - 18 * press, [[0, `rgba(36,22,14,${0.14 + 0.18 * press})`], [0.55, `rgba(36,22,14,${0.07 + 0.09 * press})`], [1, 'rgba(36,22,14,0)']]); ellipse(ctx, pm[0] - 16, pm[1] + 24, 110, 92, -0.6); ctx.fill();
         bkFore(ctx, L, t, [], NIPASTE); m.end(); }
     { const s = 1.0; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const fl = 0.93 + 0.07 * fbm(t * 9, 5); glow(ctx, lx - 22, ly + 110, 72 * s, '#fff0c0', 0.5 * fl); glow(ctx, lx - 22, ly + 110, 220 * s, '#ffb254', 0.26 * fl); ctx.restore(); }
-    // the neighbours come up out of the fog to read, one after the other
+    // the neighbours come up out of the fog to read, one after the other; the bill's light catches the edges of hat, cap and shoulders
     { const k1 = smooth(span(f, Q.a - 8, Q.a + 16)), k2 = smooth(span(f, Q.a - 3, Q.a + 22));
-      niFolk(ctx, t, NICLERK, NIQ3.man, { x: 368, y: 1954, k: 0.90 }, 130 * (1 - k2));
-      niFolk(ctx, t, NIWIFE, NIQ3.wife, { x: 738, y: 1962, k: 0.90 }, 130 * (1 - k1)); }
+      litLayer(ctx, c => { c.translate(640, 760); c.scale(z, z); c.translate(-640, -760);
+          for (const [woman, x, k_] of [[false, 352, k2], [true, 728, k1]]) { c.save(); c.translate(x, 2012 + 130 * (1 - k_)); c.scale(0.9, 0.9); niReader(c, t, woman, Q); c.restore(); }
+      }, { mul: '#c2bcd0', rims: [[0, 7, '#ffca84', 0.85, 1.4], [5, 2, '#ffb466', 0.5, 1.4], [-5, 2, '#ffb466', 0.55, 1.4]] }); }
     fogBank(ctx, t, 1470, 0.22, { c: '#8f9bd4', n: 6, h: 260, speed: 70, seed: 44, er: 0.3 });
     fogBank(ctx, t, 1640, 0.34, { c: '#8f9bd4', n: 7, h: 420, speed: 60, seed: 41, er: 0.3 });
     ctx.restore();

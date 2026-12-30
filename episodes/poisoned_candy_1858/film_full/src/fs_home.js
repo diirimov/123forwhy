@@ -736,7 +736,7 @@ function hm3Shawl(l, St, t) {
 // a dented tin mug, its handle away from the hand, steaming in the cold
 function hm3Mug(g, t, x, y, k) {
     g.save(); g.translate(x, y); g.scale(k, k);
-    g.beginPath(); g.moveTo(-30, -18); g.bezierCurveTo(-62, -20, -62, 22, -30, 22); ink(g, 15, '#140d0c'); g.beginPath(); g.moveTo(-30, -18); g.bezierCurveTo(-62, -20, -62, 22, -30, 22); ink(g, 8, '#8d9092');
+    g.beginPath(); g.moveTo(30, -18); g.bezierCurveTo(64, -20, 64, 22, 30, 22); ink(g, 15, '#140d0c'); g.beginPath(); g.moveTo(30, -18); g.bezierCurveTo(64, -20, 64, 22, 30, 22); ink(g, 8, '#8d9092');
     g.beginPath(); g.moveTo(-32, -38); g.lineTo(32, -38); g.lineTo(29, 34); g.quadraticCurveTo(0, 46, -29, 34); g.closePath(); g.fillStyle = lg(g, -32, 0, 32, 0, [[0, '#c9cfd0'], [0.3, '#9aa0a2'], [0.75, '#565a60'], [1, '#8a6a4a']]); g.fill(); ink(g, 4);
     g.strokeStyle = 'rgba(40,36,40,0.55)'; g.lineWidth = 2.4; for (const yy of [-24, 24]) { g.beginPath(); g.moveTo(-31, yy); g.quadraticCurveTo(0, yy + 9, 31, yy); g.stroke(); }
     hmE(g, 0, -38, 32, 10); g.fillStyle = '#b9bfc0'; g.fill(); ink(g, 3.4); hmE(g, 0, -37, 26, 7); g.fillStyle = '#3a2012'; g.fill();
@@ -767,10 +767,10 @@ function hm3Figs(t) {
     // ---- the lad: holds it out, lets go, and then something she says undoes him
     const laugh = smooth(span(f, 1160, 1170)), shake = laugh * Math.sin((f - 1163) * 0.62);
     const give = smooth(span(f, f35 + 1, f35 + 12)), jg = bAt(30, 46);
-    const jR = hmTrack([[1112, jg[0], jg[1], 130, 3.45, 0.5, 0.1, HMP.hold, 'palm'], [f35, jg[0], jg[1], 130, 3.45, 0.5, 0.1, HMP.hold, 'palm'], [f35 + 8, 884, 1120, 150, 3.0, 0.5, 0.2, HMP.open, 'palm'], [1161, 900, 1216, 150, 1.7, 0.4, 0.2, HMP.relax, 'palm'], [1171, 916, 1150, 140, 0.22, 0.35, 0.10, HMP.soft, 'palm'], [1180, 918, 1164, 140, 0.18, 0.35, 0.10, HMP.relax, 'palm'], [1191, 916, 1150, 140, 0.22, 0.35, 0.10, HMP.soft, 'palm']])(f);
+    const jR = hmTrack([[1112, jg[0], jg[1], 130, 3.45, 0.5, 0.1, HMP.hold, 'palm'], [f35, jg[0], jg[1], 130, 3.45, 0.5, 0.1, HMP.hold, 'palm'], [f35 + 8, 952, 1112, 150, 2.3, 0.5, 0.2, HMP.open, 'palm'], [1161, 918, 1214, 150, 1.7, 0.4, 0.2, HMP.relax, 'palm'], [1171, 916, 1150, 140, 0.22, 0.35, 0.10, HMP.soft, 'palm'], [1180, 918, 1164, 140, 0.18, 0.35, 0.10, HMP.relax, 'palm'], [1191, 916, 1150, 140, 0.22, 0.35, 0.10, HMP.soft, 'palm']])(f);
     if (f < f35) { jR.x = jg[0]; jR.y = jg[1]; }
     const jL = { x: 1006, y: 1262 - 10 * Math.abs(shake), z: 130, a: 2.2 + 0.05 * shake, roll: 0.3, pitch: 0.2, pose: HMP.rest, how: 'palm', pole: [0.9, 0.7, -0.2] };
-    const jE = [[1112, 836, 1070], [f35, 842, 1076], [f35 + 8, 872, 1066], [1161, 868, 1102], [1171, 850, 1112], [1191, 850, 1112]];
+    const jE = [[1112, 836, 1070], [f35, 842, 1076], [f35 + 8, 930, 1006], [1161, 868, 1102], [1171, 850, 1112], [1191, 850, 1112]];
     J.Q = { seed: 41, breath: 2.6,
         body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[1112, 0, 0, -0.02, -0.16, 0, 0], [1124, -8, 6, -0.022, -0.20, 0, 6], [f35, -12, 8, -0.028, -0.20, 0, 8], [1150, -6, 2, -0.02, -0.16, 0, 0], [1160, -14, 8, -0.04, -0.16, 0, 0], [1170, 18, -10, 0.062, -0.10, 30, 34], [1180, 8, 4, 0.02, -0.12, 12, 14], [1191, 16, -6, 0.050, -0.10, 26, 28]]),
         head: mrTab(['x', 'y', 's'], [[1112, 0, 0, 1], [f35, -10, 8, 1], [1160, -4, 4, 1], [1170, 14, -22, 1], [1180, 4, 0, 1], [1191, 10, -14, 1]]),
@@ -798,9 +798,9 @@ function hm3Figs(t) {
         R: () => hmHand(nR, N.x, N.y, N.s, N.C.K, 1, t, 0.008), L: (ff, tt, St) => hmElbow(hmHand(nL, N.x, N.y, N.s, N.C.K, -1, t, 0.008), St, N, 1, 806, 1300, 100) };
     // ---- the old man: the sweet is already in his cheek; he warms his hands and works his jaw, then turns to them
     const turn = smooth(span(f, 1162, 1180)), chew = Math.sin((f - 1112) * TAU / 17), rub = Math.sin((f - 1112) * TAU / 40);
-    const up = smoother(span(f, 1164, 1182)), mug = [342 + 2 * Math.sin(t * 2.2) - 6 * up, 1322 + 2 * rub - 34 * up];
-    const oR = { x: 138 + 5 * rub, y: 1312 + 6 * rub, z: 120, a: 1.22 + 0.09 * rub, roll: 0.25, pitch: 0.35, pose: KH.mix(HMP.open, HMP.soft, 0.55 + 0.30 * rub), how: 'wrist' };
-    const oL = { x: mug[0] + 56, y: mug[1] + 14, z: 140, a: 3.30 + 0.05 * up, roll: 1.25, pitch: 0.15, pose: HMP.hold, how: 'wrist' };
+    const up = smoother(span(f, 1164, 1182)), mug = [306 + 2 * Math.sin(t * 2.2) - 4 * up, 1322 + 2 * rub - 34 * up];
+    const oR = { x: 108 + 5 * rub, y: 1312 + 6 * rub, z: 120, a: 1.22 + 0.09 * rub, roll: 0.25, pitch: 0.35, pose: KH.mix(HMP.open, HMP.soft, 0.55 + 0.30 * rub), how: 'wrist' };
+    const oL = { x: mug[0] + 60, y: mug[1], z: 140, a: 3.30 + 0.05 * up, roll: 1.55, pitch: 0.15, pose: HMP.grip2, how: 'wrist' };
     O.mug = mug;
     O.things = (St, i) => i === 1 ? [{ z: St.arms[1].G.at([92, 0, -36])[2], draw: g => hm3Mug(g, t, (mug[0] - O.x) / O.s, (mug[1] - O.y) / O.s, 1 / O.s) }] : [];
     O.Q = { seed: 47, breath: 1.5,
@@ -810,7 +810,7 @@ function hm3Figs(t) {
         eyes: mrTab(['lx', 'ly'], [[1112, -0.2, 0.45], [1160, -0.1, 0.45], [1167, 0.6, 0.0], [1191, 0.6, -0.05]]),
         face: seFaces([[1112, { smile: 0.16, lidU: 0.72, lidL: 0.2 }], [1140, { smile: 0.2, lidU: 0.62, lidL: 0.3 }], [1164, { smile: 0.3, lidU: 0.78, lidL: 0.25, browOut: 0.2 }], [1182, { smile: 0.72, cheek: 0.62, lidU: 0.7, lidL: 0.45, browOut: 0.35 }], [1191, { smile: 0.76, cheek: 0.66, lidU: 0.68, lidL: 0.46, browOut: 0.35 }]]),
         blinks: [1127, 1173],
-        R: (ff, tt, St) => hmElbow(hmHand(oR, O.x, O.y, O.s, O.C.K, 1, t, 0.02), St, O, -1, 76, 1246, 90), L: (ff, tt, St) => hmElbow(hmHand(oL, O.x, O.y, O.s, O.C.K, -1, t, 0.006), St, O, 1, 462, 1306 - 26 * up, 100) };
+        R: (ff, tt, St) => hmElbow(hmHand(oR, O.x, O.y, O.s, O.C.K, 1, t, 0.02), St, O, -1, 56, 1240, 90), L: (ff, tt, St) => hmElbow(hmHand(oL, O.x, O.y, O.s, O.C.K, -1, t, 0.006), St, O, 1, 462, 1306 - 26 * up, 100) };
     const side = ff => 1 - 2 * smoother(span(ff, 1130, 1141)) + 2 * smoother(span(ff, 1168, 1179));
     { const F = O.Q.face, N_ = [...Array(36)].map((_, i) => 1108 + i * 2.5); F.jawX = N_.map(ff => [ff, 4.6 * side(ff) + 1.4 * Math.sin((ff - 1112) * TAU / 17)]); F.press = N_.map(ff => [ff, 0.16 + 0.30 * (1 - Math.abs(side(ff))) + 0.10 * Math.cos((ff - 1112) * TAU / 17)]); }
     O.overFace = (g, C) => { hmSoot(g, C, 5); const S = SKD.hmold, sd = side(f), k = sd < 0 ? -1 : 1, m = Math.pow(Math.abs(sd), 0.5), dy = 5 * chew + 26 * (1 - m), X = v => sd * v;
