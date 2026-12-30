@@ -29,7 +29,7 @@ function pcRinglet(ctx, top, len, w, hc, o = {}) {
     const ink2 = col(cm(hc[0], '#000000', 0.6), 0.9);
     const T = (u, fx, dy = 0) => { const c = P(u); return [c[0] + fx * R(u) * dir, c[1] + dy]; };
     // the back of the coil
-    for (let k = 0; k < n; k++) { const u = k * pu, p = len * pu, a = T(u + pu * 0.55, 0.92, 0), b = T(u + pu, -0.92, 0);
+    for (let k = 0; k < n - 1; k++) { const u = k * pu, p = len * pu, a = T(u + pu * 0.55, 0.92, 0), b = T(u + pu, -0.92, 0);
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(P(u + pu * 0.7)[0], a[1] - p * 0.06, b[0], b[1]); ctx.lineTo(b[0], b[1] + p * 0.42); ctx.quadraticCurveTo(P(u + pu * 0.8)[0], a[1] + p * 0.40, a[0], a[1] + p * 0.42); ctx.closePath();
         ctx.fillStyle = cm(hc[0], '#000000', 0.22); ctx.fill(); ctx.strokeStyle = ink2; ctx.lineWidth = w * 0.022; ctx.stroke(); }
     // the front bands

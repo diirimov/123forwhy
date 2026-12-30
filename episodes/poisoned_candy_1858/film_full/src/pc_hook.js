@@ -48,8 +48,8 @@ function hkFace(t) {
         [1.10, hkF({ smile: 0.32, cheek: 0.28, lidL: 0.12, lidU: 1.08, browOut: 0.32, browIn: 0.16, open: 0.02, mR: 0.16 }), smoother],      // one corner of the mouth first
         [1.44, hkF({ smile: 0.74, cheek: 0.70, lidL: 0.36, lidU: 1.04, browOut: 0.55, browIn: 0.28, pupil: 1.2, open: 0.04, mR: 0.05 }), smoother],
         [1.86, hkF({ smile: 0.62, cheek: 0.56, lidL: 0.32, lidU: 0.82, browOut: 0.42, browIn: 0.26, pupil: 1.2, open: 0.13 }), smoother],
-        [2.30, hkF({ smile: 0.40, cheek: 0.30, lidL: 0.14, lidU: 0.98, browOut: 0.30, browIn: 0.24, pupil: 1.42, open: 0.24 }), smoother],           // she never learns what we see: the smile only goes out
-        [2.70, hkF({ smile: 0.16, cheek: 0.08, lidU: 1.12, browOut: 0.18, browIn: 0.26, pupil: 1.78, open: 0.24 }), smoother]]);
+        [2.30, hkF({ smile: 0.40, cheek: 0.30, lidL: 0.14, lidU: 0.88, browOut: 0.30, browIn: 0.24, pupil: 1.42, open: 0.24 }), smoother],           // she never learns what we see: the smile only goes out
+        [2.70, hkF({ smile: 0.16, cheek: 0.08, lidU: 0.96, browOut: 0.18, browIn: 0.26, pupil: 1.78, open: 0.24 }), smoother]]);
     const c = hkCandyPos(t + 0.07), h = hkHead(t), ex = HK.x + h.x, ey = HK.y + h.y;
     const [lx, ly] = hkGaze(c, ex, ey, HK.s, h), sc = gzSacc(t, 31, t < 2.3 ? 0.045 : 0.012), low = smooth((ly - 0.35) / 0.6);
     return Object.assign({}, f, h, { lookX: lx + sc[0], lookY: ly + sc[1], conv: 0.16, lidU: f.lidU - 0.13 * low, blink: Math.max(hkBlinkAt(t, 1.17, 0.18), hkBlinkAt(t, 2.02, 0.16)), x: undefined, y: undefined });

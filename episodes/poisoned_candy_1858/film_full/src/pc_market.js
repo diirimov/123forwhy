@@ -1100,7 +1100,20 @@ function mkPair(ctx, cam, t) {
     const sR = [32.6 + lean, hTop - 2.6], LX = -8;
     let aR = Math.PI, wrR = [palm[0] + 8, palm[1] - 1.5], JR;
     { JR = elbow(sR, wrR, 27, 25, -1); wrR = JR[1]; const fore = angle(JR[0], wrR); aR = lerp(Math.PI + 0.10, fore < 0 ? fore + TAU : fore, 0.35); }
-    { const p0 = L(sR[0], sR[1]), p1 = L(JR[0][0], JR[0][1]); arm(sR, JR[0], wrR, SC, 1, lg(ctx, p0[0], p0[1], p1[0], p1[1], [[0, cm(SC[2], SC[0], 0.52)], [0.45, cm(SC[2], SC[0], 0.85)], [1, cm(SC[0], SC[1], 0.35)]]), 1.22, true); }
+    // his near sleeve: one cloth from the shoulder over a round elbow to the cuff, in the coat's own tones and ink
+    { const S = L(sR[0], sR[1]), E = L(JR[0][0], JR[0][1]), Wq = L(wrR[0], wrR[1]), d = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, trim = Math.min(10 * s, 0.55 * d(S, E), 0.55 * d(E, Wq)), A = v2(E, S, trim / d(E, S)), B = v2(E, Wq, trim / d(E, Wq)), P = [];
+      for (let i = 0; i < 16; i++) P.push(v2(S, A, i / 16)); for (let i = 0; i <= 16; i++) { const u = i / 16; P.push([(1 - u) ** 2 * A[0] + 2 * u * (1 - u) * E[0] + u * u * B[0], (1 - u) ** 2 * A[1] + 2 * u * (1 - u) * E[1] + u * u * B[1]]); } for (let i = 1; i <= 16; i++) P.push(v2(B, Wq, i / 16));
+      const acc = [0]; for (let i = 1; i < P.length; i++) acc.push(acc[i - 1] + d(P[i - 1], P[i])); const R = acc.map(v => { const u = v / acc[acc.length - 1]; return s * (u < 0.55 ? lerp(6.6, 5.0, u / 0.55) : lerp(5.0, 3.3, (u - 0.55) / 0.45)); });
+      const tube = (from, k, add, dx, dy) => { ctx.beginPath(); for (let i = from; i < P.length; i++) { const r = R[i] * k + add, X = P[i][0] + dx * R[i], Y = P[i][1] + dy * R[i]; ctx.moveTo(X + r, Y); ctx.arc(X, Y, r, 0, TAU); } };
+      tube(5, 1, lw * 1.15, 0, 0); ctx.fillStyle = INK; ctx.fill();                                                  // no line over the top: there it is the coat
+      tube(0, 1, 0, 0, 0); ctx.fillStyle = SC[0]; ctx.fill(); ctx.save(); ctx.clip();
+      tube(8, 1.05, 0, 0, 0); ctx.fillStyle = cm(SC[0], SC[2], 0.78); ctx.fill(); tube(0, 0.90, 0, 0.16, -0.22); ctx.fillStyle = SC[0]; ctx.fill(); tube(12, 0.30, 0, 0.40, -0.50); ctx.fillStyle = col(SC[1], 0.8); ctx.fill();
+      line(ctx, P.slice(32).map((q, i) => [q[0], q[1] + R[32 + i] * 0.80]), 0.9 * s, 'rgba(255,150,62,0.40)'); ctx.restore();
+      // the forearm's own edge where it folds across the upper arm, the creases inside the elbow, the armhole seam
+      { const n0 = [-(Wq[1] - B[1]), Wq[0] - B[0]], l = Math.hypot(...n0) || 1, sg = n0[0] * (S[0] - B[0]) + n0[1] * (S[1] - B[1]) > 0 ? 1 : -1, n = [n0[0] / l * sg, n0[1] / l * sg];
+        line(ctx, P.slice(28).map((q, i) => [q[0] + n[0] * R[28 + i] * 0.98, q[1] + n[1] * R[28 + i] * 0.98]), lw * 1.1, INK); }
+      { const M = v2(A, B, 0.5), l = d(E, M), ins = [(M[0] - E[0]) / l, (M[1] - E[1]) / l], tn = [-ins[1], ins[0]]; for (const [j, a, b] of [[20, 0.92, 0.18], [24, 0.96, -0.05], [28, 0.90, 0.30]]) { const q = P[j], r = R[j]; line(ctx, [[q[0] + ins[0] * r * a, q[1] + ins[1] * r * a], [q[0] + ins[0] * r * (a + b) / 2 + tn[0] * r * 0.18, q[1] + ins[1] * r * (a + b) / 2 + tn[1] * r * 0.18], [q[0] + ins[0] * r * b, q[1] + ins[1] * r * b]], lw * 0.9, col(SC[2], 0.85)); } }
+      ctx.beginPath(); ctx.moveTo(S[0] - R[0] * 0.15, S[1] - R[0] * 0.98); ctx.quadraticCurveTo(S[0] + R[0] * 1.10, S[1] - R[0] * 0.35, S[0] + R[0] * 0.70, S[1] + R[0] * 1.15); ctx.strokeStyle = col(SC[2], 0.75); ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke(); }
     const wR = L(wrR[0], wrR[1]), poseR = KH.mix(KH.mix(KH.P.relax, KH.P.open, offerR), KH.P.cup, curl * 0.85 + 0.15);
     ctx.save(); ctx.translate(wR[0], wR[1]); ctx.scale(1, lerp(0.86, 0.66, offerR) + 0.16 * take); ctx.translate(-wR[0], -wR[1]);
     const GR = KH.hand({ x: wR[0], y: wR[1], s: hs * 1.04, a: -aR + TAU, roll: Math.PI * 0.96 - 0.5 * take, h: -1, K: 'o', p: poseR, arm: { len: 30, a: -aR + TAU } });
