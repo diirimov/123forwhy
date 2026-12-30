@@ -1,0 +1,60 @@
+{
+"text": "In America, a mysterious disease killed a hundred thousand people.",
+"spoken": "In America, a mysterious disease killed a hundred thousand people.",
+"voice": "Kokoro bm_george",
+"speed": 1.22,
+"start": 0.012,
+"end": 3.54,
+"words": [
+[
+"in",
+0.0,
+0.09
+],
+[
+"america",
+0.09,
+0.71
+],
+[
+"a",
+0.71,
+0.75
+],
+[
+"mysterious",
+0.75,
+1.4
+],
+[
+"disease",
+1.4,
+1.96
+],
+[
+"killed",
+1.96,
+2.2
+],
+[
+"a",
+2.2,
+2.23
+],
+[
+"hundred",
+2.23,
+2.68
+],
+[
+"thousand",
+2.68,
+3.14
+],
+[
+"people",
+3.14,
+3.55
+]
+]
+}
