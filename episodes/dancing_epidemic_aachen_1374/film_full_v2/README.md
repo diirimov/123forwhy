@@ -14,13 +14,11 @@ Not touched: soundtrack (`../music/full/AACHEN_FULL_SOUNDTRACK_V2.wav`), narrati
 | 13.0-19.3 | inside the body | torn edge of the leg, glowing vessels | cloth, skin, fascia and muscle fade over each other up the limb; the calf shortens and bulges before every landing; atria, apex, wall and base of the heart move one after the other round the drum; the diaphragm flattens, ribs swing out; one light from upper left in dark burgundy | `an_*.js` |
 | 19.3-25.1 | collapse | mechanical fall | toe catches, stumbling step, knees, hands, one hand slips, the chest strikes on beat 55, one breath. Solved as a body with weight (MuJoCo, offline, `tools/f5_fall/`); LIESBETH reaches for him and cannot stop dancing | `aa_s5.js`, `f5_*.js` |
 | 25.1-30.0 | pain, cloth | stiff arms, hands beside the cloth | one forearm across the belly, the fist twists the shirt; the strip is held at both ends, goes round behind him from hand to hand and is pulled tight on beats 62, 63 and 65 | `aa_s6.js`, `an_belly.js`, `f5_*.js` |
-| 30.0-38.1 | sea of blood, back to the stones | | see below | `sb_*.js` |
+| 30.0-38.1 | sea of blood, back to the stones | dress held up like an apron, looking down at the shoes, jump with a raised skirt | the foot breaks the surface: crown, rings, streams, a soaked hem; she flees to one side, one hand in the cloth, the great wave behind her; on beat 81 the same body lands on dry stones, nine beats after the sea the same foot comes down in the same place and nothing splashes | `sb_*.js` |
 | 38.1-43.9 | priests, church | | nearer; every flame flickers on its own and leans when somebody passes, the glass light wanders, the shadows grow horns out of the human shapes and lose them again | `ch_*.js` |
 | 43.9-50.2 | map, Cologne | bright paper, cut-off names, a carpet of heads | dark, folded, stained parchment on oak, names on ribbons; a small picture at Cologne grows into the square itself; 24 companies with lanes between them in five depths, onlookers, one kneeling, a mother with her child | `mp_*.js` |
-| 50.2-56.0 | flood, brain | | see below | `fl_s10.js`, `an_brain.js` |
+| 50.2-56.0 | flood, brain | bright glowing nerves | rain on water, roofs and people, rain veils between the houses; thin amber fibres that never hide the folds; the profile is LIESBETH's; the end turns to the blue of the night | `fl_s10.js`, `an_brain.js` |
 | 56.0-60.0 | night, loop | cut from night to noon | the camera goes to her eyes, the lids fall and a shadow passes over her face on the last stroke; in that dark the film begins again: eyes, head and light come back from the same place in the picture and run into frame 0 | `aa_s11.js`, `aa_s1.js`, `aa_full.js` (s11Pass) |
-
-(details of the scenes marked "see below" are written when they are finished)
 
 ## Make it again
 ```bash
