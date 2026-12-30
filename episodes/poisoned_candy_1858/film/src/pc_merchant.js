@@ -40,7 +40,9 @@ const MRP = {
     open: { f: [[-0.15, 0.02, 0.08, 0.05], [-0.02, 0.08, 0.12, 0.08], [0.10, 0.16, 0.18, 0.12], [0.26, 0.22, 0.24, 0.16]], th: [0.95, 0.20, 0.95, 0.02, 0.02] },
     hold: { f: [[-0.04, 0.30, 0.55, 0.38], [0.00, 0.80, 1.05, 0.55], [0.06, 1.00, 1.15, 0.60], [0.14, 1.10, 1.10, 0.55]], th: [0.62, 0.62, 0.42, 0.16, 0.30] },
     reach: { f: [[-0.08, 0.10, 0.25, 0.18], [0.00, 0.55, 0.75, 0.40], [0.08, 0.80, 0.90, 0.45], [0.16, 0.90, 0.90, 0.45]], th: [0.92, 0.44, 0.70, 0.06, 0.08] },
-    twirl: { f: [[0.02, 0.86, 1.04, 0.48], [0.00, 1.00, 1.30, 0.65], [0.05, 1.15, 1.35, 0.70], [0.12, 1.25, 1.30, 0.65]], th: [0.36, 0.70, 0.24, 0.08, 0.14] },
+    twirl: { f: [[-0.04, 1.00, 1.00, 0.55], [0, 1.45, 1.70, 0.90], [0.04, 1.50, 1.70, 0.90], [0.10, 1.50, 1.65, 0.85]], th: [0.49, 0.42, 1.00, 0.50, 0.25] },
+    under: { f: [[-0.05, 0.35, 0.55, 0.40], [0.00, 0.55, 0.85, 0.50], [0.05, 0.90, 1.10, 0.55], [0.12, 1.05, 1.10, 0.55]], th: [0.80, 0.45, 0.75, 0.10, 0.20] },
+    grip2: { f: [[-0.04, 0.45, 0.70, 0.40], [0, 0.55, 0.80, 0.45], [0.04, 0.65, 0.85, 0.45], [0.08, 0.75, 0.80, 0.45]], th: [0.85, 0.75, 0.45, 0.10, 0.12] },
     knock: { f: [[-0.03, 0.12, 0.12, 0.08], [0, 1.05, 1.30, 0.70], [0.03, 1.15, 1.35, 0.70], [0.08, 1.20, 1.30, 0.70]], th: [0.40, 0.72, 0.55, 0.40, 0.45] },
     grip: { f: [[-0.04, 0.55, 0.85, 0.50], [0, 0.62, 0.92, 0.52], [0.04, 0.70, 0.95, 0.52], [0.08, 0.78, 0.92, 0.50]], th: [0.80, 0.52, 0.50, 0.18, 0.24] },
     chalk: { f: [[0.00, 0.76, 0.92, 0.42], [0.02, 0.95, 1.20, 0.60], [0.06, 1.12, 1.30, 0.65], [0.12, 1.20, 1.25, 0.60]], th: [0.40, 0.70, 0.30, 0.12, 0.16] },
@@ -48,38 +50,39 @@ const MRP = {
 };
 const mrPose = (f, K) => { let i = 0; while (i < K.length - 1 && f >= K[i + 1][0]) i++; if (i >= K.length - 1) return MRP[K[i][1]]; const u = clamp((f - K[i][0]) / (K[i + 1][0] - K[i][0])); return KH.mix(MRP[K[i][1]], MRP[K[i + 1][1]], smoother(u)); };
 const mrWrap = a => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
+const mrAng = (a, b, u) => a + mrWrap(b - a) * u;
 // where a point of the hand lies, seen from its wrist
-function mrOff(o, how) { const G = KH.hand(Object.assign({}, o, { x: 0, y: 0 })); if (how === 'pinch') { const a = G.tip(0), b = G.tip(4); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } if (how === 'index') { const a = G.tip(0); return [a[0], a[1]]; } if (how === 'palm') { const a = G.palm(95, 0, 0); return [a[0], a[1]]; } return [0, 0]; }
-// the elbow: two bones from the shoulder to the wrist, the elbow hanging down and a little out
-const mrElbow = (S, W, side, pole) => ik3([S[0], S[1], 0], [W[0], W[1], W[2]], MRL1, MRL2, pole || [side * 0.55, 1.0, 0.12])[0];
-const mrPole = (P, f) => !P || typeof P[0] === 'number' ? P : [0, 1, 2].map(i => mrV(P.map(k => [k[0], k[1][i]]), f));
-const mrBend = b => Math.abs(b) <= 0.75 ? b : Math.sign(b) * (0.75 + 0.3 * Math.tanh((Math.abs(b) - 0.75) / 0.5));
-// a hand's track: rows [f, x, y, z, a, roll, pitch, how] ('w' wrist | 'pinch' | 'index' | 'palm' names what x,y is). Once, each key is turned into
-// wrist position + wrist bend (against the forearm of that moment), so the hand can never fold back or flip between keys.
-function mrHandTrack(rows, poses, h, body, side, pole) {
-    let prev = null;
-    const W = rows.map(r => {
-        const [f, x, y, z0, a, roll, pitch, how] = r, z = z0 * 0.4, b = mrAll(body, f), B = { x: b.x, y: b.y, tilt: b.tilt, tw: b.tw, shL: b.shL, shR: b.shR, br: 0 }, S = mrShoulder(B, mrFrameOf(B), side), p = mrPose(f, poses);
-        let aa = a, wx = x, wy = y, bend = 0;
-        for (let it = 0; it < 14; it++) {
-            const off = mrOff({ s: MRKS * (1 + z / 2200), a: aa, roll, pitch, h, K: 'm', p }, how || 'w'); wx = x - off[0]; wy = y - off[1];
-            const E = mrElbow(S, [wx, wy, z], side, mrPole(pole, f)), armA = Math.atan2(wy - E[1], wx - E[0]), len = Math.hypot(wx - E[0], wy - E[1]), k = smooth((len - 50) / 90);
-            bend = mrBend(mrWrap(a - armA)); const to = a + mrWrap(armA + bend - a) * k; aa += mrWrap(to - aa) * 0.5;
-        }
-        if (prev !== null) aa = prev + mrWrap(aa - prev); prev = aa;
-        return [f, wx, wy, z, bend, aa, roll, pitch];
+function mrOff(o, how) { const G = KH.hand(Object.assign({}, o, { x: 0, y: 0 })); if (how === 'pinch') { const a = G.tip(0), b = G.tip(4); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } if (how === 'thumb') { const a = G.tip(4); return [a[0], a[1]]; } if (how === 'pads') { const a = G.tip(0), b = G.tip(1); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } return [0, 0]; }
+// the wrist that puts the named point of this hand on (px, py)
+function mrAt(how, px, py, a, roll, pitch, pose, h, z = 60) { const off = mrOff({ s: MRKS * (1 + z / 2200), a, roll, pitch, h, K: 'm', p: MRP[pose] }, how); return [px - off[0], py - off[1]]; }
+// the elbow of a two-bone arm lying in the picture, bent outward (away from the body)
+function mrIK2(S, W, l1, l2, side) {
+    const dx = W[0] - S[0], dy = W[1] - S[1], D = Math.hypot(dx, dy) || 1, d = clamp(D, Math.abs(l1 - l2) + 2, l1 + l2 - 1), n = [dx / D, dy / D], a = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)), s = side * -n[1] >= 0 ? 1 : -1;
+    return [S[0] + n[0] * a - n[1] * h * s, S[1] + n[1] * a + n[0] * h * s];
+}
+const mrShAt = (body, f, side) => { const b = mrAll(body, f), br = Math.sin(f / 60 * 2.15 + 0.4), B = { x: b.x, y: b.y, tilt: b.tilt, tw: b.tw, shL: b.shL + 3 * br, shR: b.shR + 3 * br, br }; return mrShoulder(B, mrFrameOf(B), side); };
+// an arm posed by its joints: rows [f, elbowX, elbowY, wristX, wristY, a, roll, pitch, z] in man units. Each key is kept as the angle and length of
+// the upper arm from the shoulder, the angle and length of the forearm and the bend of the wrist: the arm keeps its length, the elbow stays an
+// elbow, the hand can not flip
+function mrJoint(rows, poses, h, body, side) {
+    let p = null;
+    const W = rows.map(([f, ex, ey, wx, wy, a, roll, pitch, z = 60]) => {
+        const S = mrShAt(body, f, side); let t1 = Math.atan2(ey - S[1], ex - S[0]), t2 = Math.atan2(wy - ey, wx - ex), bend = mrWrap(a - t2);
+        if (p) { t1 = p[0] + mrWrap(t1 - p[0]); t2 = p[1] + mrWrap(t2 - p[1]); bend = p[2] + mrWrap(bend - p[2]); }
+        p = [t1, t2, bend];
+        return [f, t1, Math.hypot(ex - S[0], ey - S[1]), t2, Math.hypot(wx - ex, wy - ey), bend, roll, pitch, z];
     });
-    const T = mrTab(['x', 'y', 'z', 'bend', 'a', 'roll', 'pitch'], W); T.poses = poses; T.h = h; T.rows = W; return T;
+    const T = mrTab(['t1', 'l1', 't2', 'l2', 'bend', 'roll', 'pitch', 'z'], W);
+    return (f, t, S) => { const t1 = mrV(T.t1, f), l1 = mrV(T.l1, f), t2 = mrV(T.t2, f), l2 = mrV(T.l2, f), E = [S[0] + Math.cos(t1) * l1, S[1] + Math.sin(t1) * l1];
+        return { E, H: { x: E[0] + Math.cos(t2) * l2, y: E[1] + Math.sin(t2) * l2, z: mrV(T.z, f), a: t2 + mrV(T.bend, f), roll: mrV(T.roll, f), pitch: mrV(T.pitch, f), h, p: KH.live(mrPose(f, poses), t, 0.022) } }; };
 }
-function mrHandAt(T, f, t) { return { x: mrV(T.x, f), y: mrV(T.y, f), z: mrV(T.z, f), bend: mrV(T.bend, f), a: mrV(T.a, f), roll: mrV(T.roll, f), pitch: mrV(T.pitch, f), h: T.h, p: KH.live(mrPose(f, T.poses), t, 0.025) }; }
+// a hand that stays where it is put (on the counter): the shoulder moves, the elbow gives
+const mrPlant = (W, E2, H, side, l2 = 250) => ({ E: E2 || mrIK2(H.S, W, MRL1, l2, side), H: Object.assign({}, H, { x: W[0], y: W[1] }) });
+// two eyes turn in on a near thing (face.conv). The shared rig has one gaze for both, so this adds the convergence for heads that ask for it
+const mrEye0 = gzEye;
+gzEye = function (ctx, P, C, e, s, Lt, t) { return mrEye0(ctx, P, C, e.conv ? Object.assign({}, e, { lookX: e.lookX - s * e.conv }) : e, s, Lt, t); };
 
-// ---------------------------------------------------------------- the arm: shoulder -> elbow (3D, toward us is +z) -> wrist
-function mrArmGeo(S, H, side, pole) {
-    const E = mrElbow(S, [H.x, H.y, H.z], side, pole), armA = Math.atan2(H.y - E[1], H.x - E[0]), len = Math.hypot(H.x - E[0], H.y - E[1]);
-    const a = H.bend === undefined ? H.a : H.a + mrWrap(armA + H.bend - H.a) * smooth((len - 50) / 90);
-    return mrArmE(S, [E[0], E[1]], Object.assign({}, H, { a }), side, E[2]);
-}
-// the same arm with the elbow placed by hand (he leans on the counter): the hand keeps its own angle
+// ---------------------------------------------------------------- the arm drawn: shoulder, elbow, and a KH hand whose forearm runs back to the elbow
 function mrArmE(S, E, H, side, ez = 0) {
     const sz = 1 + H.z / 2200, armA = Math.atan2(H.y - E[1], H.x - E[0]), len = Math.hypot(H.x - E[0], H.y - E[1]), s = MRKS * sz;
     const G = KH.hand({ x: H.x, y: H.y, s, a: H.a, roll: H.roll, pitch: H.pitch, h: H.h, K: 'm', p: H.p, arm: { a: armA, len: Math.max(30, len / s + 6), w: 1.24 } });
@@ -305,14 +308,6 @@ function mrAir(ctx, t, lx, ly, k = 1) {
 }
 function mrShadow(ctx, x, y, rx, ry, a) { if (a <= 0.01) return; ctx.fillStyle = rg(ctx, 0, 0, 1, 1, [[0, `rgba(20,6,10,${a})`], [1, 'rgba(20,6,10,0)']]); ctx.save(); ctx.translate(x, y); ctx.scale(rx, ry); ctx.beginPath(); ctx.arc(0, 0, 1, 0, TAU); ctx.fillStyle = rg(ctx, 0, 0, 0.1, 1, [[0, `rgba(20,6,10,${a})`], [0.6, `rgba(20,6,10,${a * 0.6})`], [1, 'rgba(20,6,10,0)']]); ctx.fill(); ctx.restore(); }
 
-// the brass scale of the counter (as pc_stall draws it), its beam tipping by tl when a finger taps a pan
-function mrScale(ctx, x, y, tl) {
-    ctx.save(); ctx.translate(x, y); line(ctx, [[0, 20], [0, -96]], 12, '#3a240c'); line(ctx, [[0, 20], [0, -96]], 5, '#d8a84c'); ctx.fillStyle = '#6a4816'; ellipse(ctx, 0, 24, 44, 11); ctx.fill(); ink(ctx, 3);
-    line(ctx, [[-72, -96 + 72 * tl], [72, -96 - 72 * tl]], 10, '#3a240c'); line(ctx, [[-72, -96 + 72 * tl], [72, -96 - 72 * tl]], 4, '#f0c870');
-    for (const sd of [-1, 1]) { const px = sd * 72, py = -96 - sd * 72 * tl; line(ctx, [[px - 28, py + 52], [px, py], [px + 28, py + 52]], 2.4, '#4a3010'); ctx.beginPath(); ctx.ellipse(px, py + 54, 34, 9, 0, 0, Math.PI); ctx.fillStyle = lg(ctx, px - 34, 0, px + 34, 0, [[0, '#f6d890'], [0.5, '#b8862c'], [1, '#54360c']]); ctx.fill(); ink(ctx, 2.6); }
-    ctx.fillStyle = '#d8a84c'; ellipse(ctx, 0, -102, 9, 9); ctx.fill(); ink(ctx, 2.4); ctx.restore();
-}
-
 // ---------------------------------------------------------------- the price board, chalked stroke by stroke
 const MRCH = {
     old: [[[-50, -13], [-39, -24], [-39, 22]], [[-50, 22], [-28, 22]], [[-16, -20], [-10, -25], [-10, -6]], [[13, -26], [-17, 23]], [[-1, 6], [4, 1], [11, 3], [11, 9], [-1, 21], [14, 20]], [[40, -1], [31, -6], [23, 2], [23, 15], [30, 22], [40, 16]], [[41, -28], [40, 22]]],
@@ -345,8 +340,8 @@ function mrBoard(ctx, x, y, s, o = {}) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(o.tilt || 0); ctx.scale(s, s);
     ctx.drawImage(MRBOARD, -110, -190, 220, 200);
     const wipe = o.wipe || 0, write = o.write || 0;
-    if (wipe < 1) { const P = pooled('mrPrice', 400, 220), p = P.getContext('2d'); p.save(); p.scale(2, 2); p.translate(100, 55); mrStrokes(p, MRCH.old, 1, '#f2eedc', 6.4);
-        if (wipe > 0) { p.globalCompositeOperation = 'destination-out'; p.lineCap = 'round'; p.lineJoin = 'round'; p.lineWidth = 34; p.strokeStyle = 'rgba(0,0,0,0.95)'; const W0 = MRWIPE, n = 40; p.beginPath(); for (let i = 0; i <= Math.round(n * wipe); i++) { const q = mrWipeAt(i / n); i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); } p.stroke(); }
+    if (wipe < 0.97) { const P = pooled('mrPrice', 400, 220), p = P.getContext('2d'); p.save(); p.scale(2, 2); p.translate(100, 55); mrStrokes(p, MRCH.old, 1, '#f2eedc', 6.4);
+        if (wipe > 0) { p.globalCompositeOperation = 'destination-out'; p.lineCap = 'round'; p.lineJoin = 'round'; p.lineWidth = 46; p.strokeStyle = '#000'; const W0 = MRWIPE, n = 40; p.beginPath(); for (let i = 0; i <= Math.round(n * wipe); i++) { const q = mrWipeAt(i / n); i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); } p.stroke(); }
         p.restore(); ctx.drawImage(P, -100, -64 - 55, 200, 110); }
     if (wipe > 0.02) { ctx.save(); ctx.translate(0, -64); ctx.lineCap = 'round'; const r = rngFrom(77); for (let i = 0; i < 70; i++) { const q = mrWipeAt(wipe * r()), dy = (r() - 0.5) * 26, l = 10 + r() * 22; ctx.strokeStyle = `rgba(214,222,210,${0.025 + 0.05 * r()})`; ctx.lineWidth = 1.5 + r() * 4; ctx.beginPath(); ctx.moveTo(q[0] - l, q[1] + dy + 3); ctx.quadraticCurveTo(q[0], q[1] + dy - 5, q[0] + l, q[1] + dy + (r() - 0.5) * 6); ctx.stroke(); } ctx.restore(); }
     if (write > 0) { ctx.save(); ctx.translate(0, -64); mrStrokes(ctx, MRCH.neu, write, '#f8d67c', 8.2); ctx.restore(); }
@@ -363,77 +358,86 @@ function mrTray(ctx, x, y, k, skip = [], hop = 0) {
     poly(ctx, [[-w / 2, h], [w / 2, h], [w / 2 - 4, h + 17], [-w / 2 + 4, h + 17]]); ctx.fillStyle = lg(ctx, 0, h, 0, h + 17, [[0, '#b07c4a'], [1, '#3a2012']]); ctx.fill(); ink(ctx, 2.4);
     ctx.restore();
 }
-function mrDust(ctx, x, y, u, s, seed) { if (u <= 0 || u >= 1) return; const r = rngFrom(seed); ctx.save(); for (let i = 0; i < 16; i++) { const a = -Math.PI * (0.02 + 0.96 * r()), d = s * (0.35 + r()) * (1 - (1 - u) ** 2.4), rr = s * (0.05 + 0.10 * r()) * (0.6 + u); ctx.fillStyle = `rgba(236,224,200,${(1 - u) * (0.30 + 0.3 * r())})`; ellipse(ctx, x + Math.cos(a) * d * 1.5, y + Math.sin(a) * d * 0.55, rr, rr * 0.8); ctx.fill(); } ctx.restore(); }
+function mrDust(ctx, x, y, u, s, seed) { if (u <= 0 || u >= 1) return; const r = rngFrom(seed); ctx.save(); for (let i = 0; i < 44; i++) { const a = -Math.PI * r(), d = s * (0.2 + r()) * (1 - (1 - u) ** 2.4), g = s * 0.3 * u * u * r(); ctx.fillStyle = `rgba(244,236,214,${(1 - u) * (0.3 + 0.4 * r())})`; ellipse(ctx, x + Math.cos(a) * d * 1.3, y + Math.sin(a) * d * 0.42 + g, 1.0 + 1.6 * r(), 1.0 + 1.4 * r()); ctx.fill(); } ctx.restore(); }
 
 // ---------------------------------------------------------------- the common acting state from the tracks of a shot
-// Q: { body: {x,y,tilt,tw,shL,shR}, head: {x,y,s}, look: {yaw,pitch,roll}, eyes: {lx,ly}, face: tracks, blinks: [], R: hand track, L: hand track }
+// Q: { body: {x,y,tilt,tw,shL,shR}, head: {x,y,s}, look: {yaw,pitch,roll}, eyes: {lx,ly}, face: tracks, blinks: [], quick: [] (short blinks),
+//      R, L: arm functions (f, t, shoulder) -> { E: elbow, H: hand } }
 function mrState(Q, t, f) {
     const b = mrAll(Q.body, f), br = Math.sin(t * 2.15 + 0.4);
     const late = (tr, d) => mrV(tr, f - d) - mrV(tr, f);
     const B = { x: b.x, y: b.y, tilt: b.tilt, tw: b.tw, shL: b.shL + 3 * br, shR: b.shR + 3 * br, br, sway: clamp(late(Q.body.x, 7) * 1.5 + late(Q.body.tilt, 7) * 260, -30, 30) + 2.2 * Math.sin(t * 3.4), apr: clamp(late(Q.body.x, 9) * 0.8, -16, 16) + 1.5 * Math.sin(t * 2.6 + 1) };
     const h = mrAll(Q.head, f), lk = mrAll(Q.look, f), ey = mrAll(Q.eyes, f), face = mrAll(Q.face, f);
-    const sac = gzSacc(t, 7, 0.07, 0.37);
+    const sac = gzSacc(t, 7, 0.06, 0.37);
     const ly = Math.min(0.5, ey.ly + sac[1]);
     Object.assign(face, { yaw: lk.yaw + 0.012 * Math.sin(t * 1.9), pitch: lk.pitch * 0.85 + 0.012 * br, roll: lk.roll + 0.008 * Math.sin(t * 2.7 + 2), lookX: ey.lx + sac[0], lookY: ly, lidU: (face.lidU ?? 1) + 0.22 * Math.max(0, ly) });
-    face.blink = Math.max(mrBlinkAt(f, Q.blinks || []), 0);
+    face.blink = mrBlinkAt(f, Q.blinks || []);
+    for (const q of Q.quick || []) { const d = f - q; if (d > 0 && d < 5) face.blink = Math.max(face.blink, d < 2 ? d / 2 : 1 - (d - 2) / 3); }
     face.tw = (face.tw || 0) + clamp((mrV(Q.look.yaw, f - 6) - lk.yaw) * 2.0 + (mrV(Q.head.y, f - 6) - h.y) * 0.02, -0.5, 0.5);
     face.breath = br;
     const head = { x: B.x * 1.05 + B.tw * 30 + h.x + B.tilt * 560, y: -760 + B.y + h.y - 5 * br, s: h.s };
-    const F = mrFrameOf(B), arms = [];
-    for (const [side, T, pole] of [[-1, Q.R, Q.poleR], [1, Q.L, Q.poleL]]) { if (!T) { arms.push(null); continue; } const H = mrHandAt(T, f, t); const A = mrArmGeo(mrShoulder(B, F, side), H, side, mrPole(pole, f)); A.front = A.E[0] * side < 130; A.H = H; arms.push(A); }
-    return { B, head, face, arms, F };
+    const F = mrFrameOf(B), St = { B, head, face, F, arms: [null, null] };
+    mrPut(St, -1, Q.R && Q.R(f, t, mrShoulder(B, F, -1)));
+    mrPut(St, 1, Q.L && Q.L(f, t, mrShoulder(B, F, 1)));
+    return St;
 }
+// hang an arm { E, H } on the man
+function mrPut(St, side, q) { if (!q) return; const S = mrShoulder(St.B, St.F, side), A = mrArmE(S, q.E, q.H, side); A.front = q.E[0] * side < 130; A.H = q.H; St.arms[side < 0 ? 0 : 1] = A; return A; }
 // the stall around him: Cam = { x, y, k } places stall space on the picture
 const mrCam = (ctx, C) => { ctx.translate(C.x, C.y); ctx.scale(C.k, C.k); };
 
-// ================================================================ M2 · the reveal (frames 344 - 450): a flourish on 371, a twirl, a tap, "take your pick" on 424
+// ================================================================ M2 · the reveal (frames 344 - 450). One gesture at a time, the other hand rests on the counter:
+// the flourish of welcome on 371, a touch at the tip of the moustache, an open palm over the sweets on 424
 let MRQ2 = null;
 function mrQ2() {
     if (MRQ2) return MRQ2;
     const body = mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [
-        [338, -16, 2, -0.016, -0.20, 0, 4], [344, -22, 6, -0.026, -0.30, 2, 6], [355, -32, 20, -0.050, -0.46, -8, 2], [368, 20, -12, 0.036, 0.32, 22, 4], [374, 30, -15, 0.046, 0.40, 26, 6], [382, 18, -4, 0.022, 0.22, 10, 2],
-        [392, 24, 0, 0.030, 0.16, 14, -2], [399, -14, 6, -0.040, -0.34, 2, 10], [408, -22, 8, -0.048, -0.40, -2, 14], [416, -2, -6, -0.006, -0.06, -6, -4], [425, 14, 20, 0.020, 0.14, 6, 10], [431, 9, 12, 0.012, 0.08, -2, 2], [440, 6, 12, 0.026, 0.10, 4, -4], [450, 12, 8, 0.014, 0.12, 0, 0], [458, 12, 8, 0.014, 0.12, 0, 0]]);
-    const head = mrTab(['x', 'y', 's'], [[338, -6, 2, 1], [344, -10, 8, 1], [353, -22, 20, 0.99], [366, 14, -14, 1.02], [372, 22, -10, 1.03], [380, 8, -2, 1.01], [390, 2, 4, 1.0], [400, -26, 12, 1.0], [410, -28, 16, 1.0], [418, 0, -8, 1.01], [426, 12, 22, 1.05], [433, 8, 12, 1.035], [440, 6, 16, 1.04], [450, 8, 10, 1.035]]);
-    const look = mrTab(['yaw', 'pitch', 'roll'], [[338, -0.12, 0.06, -0.06], [344, -0.18, 0.09, -0.075], [354, -0.24, 0.16, -0.10], [366, 0.22, -0.10, 0.09], [372, 0.27, -0.07, 0.115], [381, 0.12, 0.01, 0.06], [388, -0.04, 0.03, -0.055], [395, -0.09, 0.05, -0.085], [402, -0.34, 0.13, -0.06], [410, -0.37, 0.16, -0.045], [418, 0.02, -0.05, 0.02], [425, 0.08, 0.11, 0.10], [432, 0.05, 0.03, 0.065], [439, 0.0, 0.08, 0.13], [450, 0.04, 0.03, 0.08]]);
-    const eyes = mrTab(['lx', 'ly'], [[340, -0.05, 0.1], [348, -0.2, 0.25], [353, 0.1, 0.05], [358, 0.45, -0.1], [365, 0.12, 0.0], [371, -0.10, 0.02], [382, -0.05, 0.0], [386, -0.36, 0.02], [394, -0.22, 0.0], [397, -0.66, 0.38], [408, -0.60, 0.46], [413, -0.05, 0.0], [424, -0.06, 0.02], [436, 0.0, 0.05], [450, -0.02, 0.04]]);
+        [338, -16, 2, -0.016, -0.20, 0, 4], [344, -22, 6, -0.026, -0.30, 2, 6], [355, -28, 16, -0.040, -0.38, -6, 2], [368, 12, -10, 0.028, 0.24, 6, 20], [374, 18, -13, 0.034, 0.30, 8, 24], [383, 12, -4, 0.022, 0.20, 4, 10],
+        [392, 16, 4, 0.024, 0.14, 2, 8], [404, 12, 2, 0.016, 0.10, 4, 6], [413, 2, 6, 0.006, 0.05, 2, 2], [424, 16, 18, 0.026, 0.17, 6, -2], [431, 11, 13, 0.018, 0.12, 2, 0], [450, 10, 10, 0.014, 0.12, 0, 0], [458, 10, 10, 0.014, 0.12, 0, 0]]);
+    const head = mrTab(['x', 'y', 's'], [[338, -6, 2, 1], [344, -10, 8, 1], [353, -18, 16, 0.99], [366, 10, -12, 1.02], [372, 16, -10, 1.03], [381, 8, -2, 1.01], [390, 24, 12, 1.02], [401, 24, 12, 1.02], [408, 10, -4, 1.01], [415, 4, 8, 1.0], [426, 12, 22, 1.05], [433, 9, 13, 1.035], [450, 9, 11, 1.035]]);
+    const look = mrTab(['yaw', 'pitch', 'roll'], [[338, -0.12, 0.06, -0.06], [344, -0.18, 0.09, -0.075], [354, -0.20, 0.12, -0.08], [366, 0.16, -0.09, 0.07], [372, 0.22, -0.07, 0.10], [381, 0.12, 0.0, 0.06], [390, 0.06, 0.06, -0.085], [401, 0.04, 0.05, -0.095], [408, 0.08, -0.02, 0.02], [415, 0.22, 0.17, 0.05], [420, 0.20, 0.16, 0.06], [426, 0.06, 0.05, 0.085], [433, 0.04, 0.03, 0.065], [439, 0.0, 0.08, 0.12], [450, 0.04, 0.03, 0.08]]);
+    const eyes = mrTab(['lx', 'ly'], [[340, -0.05, 0.1], [350, 0.1, 0.05], [358, 0.35, -0.1], [366, 0.15, 0.0], [373, -0.06, 0.02], [383, 0.12, 0.0], [389, -0.12, 0.02], [401, -0.08, 0.0], [407, 0.2, 0.05], [412, 0.42, 0.45], [418, 0.40, 0.45], [423, -0.04, 0.02], [436, 0.0, 0.05], [450, -0.02, 0.04]]);
     const F = PCB_.friendly;
     const face = mrFaces([
-        [338, F], [344, F], [354, { smile: 0.42, cheek: 0.35, lidU: 0.86, lidL: 0.2, browIn: -0.05, browOut: 0.05, press: 0.3 }], [363, { smile: 0.92, cheek: 0.85, open: 0.26, upper: 0.4, lidU: 1.0, lidL: 0.35, browIn: 0.55, browOut: 0.95, tw: 0.3 }], [372, { ...PCB_.welcome, open: 0.62, browOut: 1.0, browIn: 0.7, tw: 0.9 }], [380, { ...PCB_.broad, tw: 0.45 }],
-        [388, { ...PCB_.sly, browOutL: 0.2, browInL: 0.1, browOutR: 0.95, browInR: 0.5, tw: 0.7 }], [396, { ...PCB_.sly, browOutR: 0.7, browInR: 0.35, smile: 0.62, tw: 1.0 }], [402, { ...PCB_.pleased, tw: 0.2 }], [410, { ...PCB_.pleased, press: 0.3 }],
-        [418, { smile: 0.8, cheek: 0.65, open: 0.14, upper: 0.3, lidU: 1.05, lidL: 0.25, browIn: 0.5, browOut: 0.85 }], [425, { ...PCB_.welcome, open: 0.5, tw: 0.75 }], [433, { ...PCB_.broad, tw: 0.35 }],
+        [338, F], [344, F], [354, { smile: 0.42, cheek: 0.35, lidU: 0.9, lidL: 0.2, browIn: -0.05, browOut: 0.05, press: 0.3 }], [363, { smile: 0.92, cheek: 0.85, open: 0.26, upper: 0.4, lidU: 1.0, lidL: 0.35, browIn: 0.55, browOut: 0.95, tw: 0.3 }], [372, { ...PCB_.welcome, open: 0.62, browOut: 1.0, browIn: 0.7, tw: 0.9 }], [382, { ...PCB_.broad, tw: 0.45 }],
+        [389, { ...PCB_.sly, lidU: 0.92, browOutL: 0.2, browInL: 0.1, browOutR: 0.95, browInR: 0.5, tw: 0.5 }], [394, { ...PCB_.sly, lidU: 0.92, browOutR: 0.8, browInR: 0.4, smile: 0.62, tw: 1.0 }], [399, { ...PCB_.sly, lidU: 0.92, smile: 0.6, browOutR: 0.7, tw: 0.4 }], [405, { ...PCB_.pleased, tw: 1.0 }],
+        [413, { ...PCB_.pleased, lidU: 1.0, browOut: 0.3 }], [424, { ...PCB_.welcome, open: 0.5, lidL: 0.3, tw: 0.75 }], [433, { ...PCB_.broad, tw: 0.35 }],
         [439, { ...PCB_.broad, smile: 1.0, mR: 0.25, browOutL: -0.35, browOutR: 0.5, tw: 0.5 }], [446, { ...PCB_.pleased, smile: 0.82, browOut: 0.5 }], [450, { ...PCB_.pleased, smile: 0.8 }]]);
     face.blinkR = [[434, 0], [438.5, 1], [442, 1], [446, 0]];                                                                    // a wink, on the screen-right eye
-    // his right hand (screen left): off the jar lid, to his lapel, out to tap the big jar, then "these here"
-    const R = mrHandTrack([
-        [338, -336, -236, 40, -0.25, 0.15, 0.1, 'palm'], [345, -334, -250, 50, -0.45, 0.2, 0.1, 'palm'], [356, -236, -232, 90, -0.75, 0.5, 0.2, 'w'], [368, -176, -352, 100, -0.52, 0.35, 0.15, 'w'], [374, -168, -374, 100, -0.44, 0.3, 0.15, 'w'], [383, -172, -362, 100, -0.50, 0.3, 0.15, 'w'],
-        [391, -110, -236, 80, 0.1, 0.25, 0.1, 'index'], [397, -24, -100, 60, 0.42, 0.2, 0.2, 'index'], [400.5, -34, -142, 60, 0.2, 0.2, 0.2, 'index'], [404, -24, -100, 60, 0.42, 0.2, 0.2, 'index'], [408, -46, -150, 60, 0.15, 0.2, 0.2, 'index'],
-        [415, -376, -344, 90, -2.5, 1.8, 0.2, 'w'], [424, -354, -266, 100, 2.97, 2.7, 0.35, 'w'], [428, -370, -254, 100, 2.9, 2.75, 0.35, 'w'], [436, -356, -266, 90, 2.97, 2.6, 0.3, 'w'], [450, -362, -268, 90, 2.95, 2.62, 0.3, 'w']],
-        [[338, 'rest'], [345, 'soft'], [356, 'rest'], [368, 'soft'], [386, 'rest'], [393, 'knock'], [409, 'knock'], [417, 'open'], [426, 'open'], [440, 'soft']], 1, body, -1);
-    // his left hand (screen right): to the heart, the sweep, the moustache, the tray
-    const poleL = [[338, [0.55, 1, 0.12]], [377, [0.55, 1, 0.12]], [387, [1.0, 0.7, 0.75]], [397, [1.0, 0.7, 0.75]], [408, [0.55, 1.0, 0.12]], [450, [0.9, 0.8, 0.12]]];
-    const tx = 74, ty = -696;                                                                                                  // the tip of the moustache on the screen right
-    const L = mrHandTrack([
-        [338, 214, -206, 80, -2.25, 0.5, 0.2, 'w'], [344, 190, -240, 90, -2.45, 0.45, 0.2, 'w'], [355, 112, -332, 120, -2.78, 0.35, 0.2, 'w'], [362, 290, -340, 150, -1.0, 1.8, 0.3, 'w'], [368, 362, -448, 100, -0.78, 2.75, 0.2, 'w'], [373, 380, -470, 90, -0.68, 2.85, 0.2, 'w'], [380, 354, -440, 90, -0.78, 2.7, 0.2, 'w'],
-        [388, tx + 30, ty + 10, 90, -2.95, -1.3, 0.0, 'pinch'], [391, tx + 42, ty - 2, 90, -2.85, -1.0, 0.0, 'pinch'], [394, tx + 32, ty - 12, 90, -2.75, -1.55, 0.0, 'pinch'], [397, tx + 74, ty - 34, 90, -2.0, -1.0, 0.0, 'pinch'],
-        [404, 396, -418, 80, -0.9, 1.6, 0.2, 'w'], [416, 370, -330, 110, -2.7, 2.2, 0.25, 'w'], [424, 320, -204, 110, 2.78, 2.75, 0.4, 'w'], [428, 304, -190, 110, 2.68, 2.8, 0.42, 'w'], [435, 316, -204, 110, 2.78, 2.7, 0.4, 'w'], [450, 312, -200, 110, 2.76, 2.72, 0.4, 'w']],
-        [[338, 'rest'], [356, 'soft'], [366, 'open'], [379, 'open'], [387, 'twirl'], [395, 'twirl'], [399, 'open'], [407, 'soft'], [418, 'open'], [450, 'soft']], -1, body, 1, poleL);
-    return MRQ2 = { body, head, look, eyes, face, blinks: [359, 414], R, L, poleL };
+    // his right hand (screen left): comes down off the jar behind the passer-by and rests on the counter for the rest of the shot
+    const R = (f, t, S) => {
+        const w = smoother(span(f, 345, 358)), tap = Math.max(0, Math.sin(Math.PI * clamp((f - 394) / 8))) + Math.max(0, Math.sin(Math.PI * clamp((f - 422) / 8)));
+        const rest = [-300, -72], Er = mrIK2(S, rest, MRL1, 250, -1), E0 = [-308.74, -305.94], W0 = [-398.06, -193.98];
+        const E = v2(E0, Er, w), W = v2(W0, rest, w); W[1] -= 46 * Math.sin(Math.PI * w);
+        return { E, H: { x: W[0], y: W[1], z: lerp(19, 40, w), a: mrAng(-0.291, 0.10, w), roll: lerp(0.1846, -0.05, w), pitch: lerp(0.1, 0.45, w), h: 1, p: KH.live(KH.mix(mrPose(f, [[338, 'rest'], [345, 'soft'], [358, 'rest']]), MRP.soft, 0.7 * tap), t, 0.02) } };
+    };
+    // his left hand (screen right) makes every gesture
+    const L = mrJoint([
+        [338, 449.85, -345.31, 190, -240, -2.604, 0.45, 0.2, 36], [344, 449.85, -345.31, 190, -240, -2.604, 0.45, 0.2, 36], [354, 425, -285, 160, -335, 3.75, 0.35, 0.2, 60], [363, 428, -262, 318, -452, 4.55, 1.9, 0.25, 70],
+        [371, 392, -256, 345, -505, -1.15, 2.8, 0.25, 70], [375, 400, -262, 360, -522, -0.98, 2.85, 0.25, 70], [383, 390, -252, 346, -500, -1.17, 2.75, 0.25, 70], [389, 388, -298, 262, -545, -2.5, 0.6, 0.1, 80], [401, 388, -298, 268, -550, -2.45, 0.6, 0.1, 80],
+        [408, 405, -292, 335, -505, -1.5, 2.0, 0.2, 80], [416, 420, -292, 270, -320, 3.1, 3.4, 0.4, 90], [424, 424, -292, 180, -210, 2.85, 4.2, 0.45, 100], [428, 428, -287, 166, -196, 2.74, 4.3, 0.47, 100], [437, 422, -290, 182, -212, 2.88, 4.15, 0.43, 100], [450, 420, -292, 178, -208, 2.88, 4.18, 0.43, 100], [458, 420, -292, 178, -208, 2.88, 4.18, 0.43, 100]],
+        [[338, 'rest'], [356, 'soft'], [366, 'open'], [380, 'open'], [388, 'twirl'], [401, 'twirl'], [407, 'open'], [414, 'soft'], [422, 'open'], [458, 'open']], -1, body, 1);
+    return MRQ2 = { body, head, look, eyes, face, blinks: [359, 405], R, L };
 }
 // the waxed tip on the screen right, in man units
-function mrTip(head, face) { const C = gzCam(face), P = JF.billy, x = P.mw * 2.0, y = P.my - 46, q = gzP(C, x, y, gzZ(x, y) * 0.86 + 34), c = Math.cos(face.roll || 0), sn = Math.sin(face.roll || 0), s = MRHS * (head.s || 1); return [head.x + (q[0] * c - (q[1] - 170) * sn) * s, head.y + (170 + q[0] * sn + (q[1] - 170) * c) * s]; }
+function mrTip(head, face) { const C = gzCam(face), P = JF.billy, x = P.mw * 2.2, y = P.my - 34, q = gzP(C, x, y, gzZ(x, y) * 0.86 + 34), c = Math.cos(face.roll || 0), sn = Math.sin(face.roll || 0), s = MRHS * (head.s || 1); return [head.x + (q[0] * c - (q[1] - 170) * sn) * s, head.y + (170 + q[0] * sn + (q[1] - 170) * c) * s]; }
 function mrShotM2(ctx, t) {
     const f = t * 60, Q = mrQ2(), St = mrState(Q, t, f), push = smooth(span(f, 344, 450));
-    const tw = smoother(span(f, 381, 388)) * (1 - smoother(span(f, 395.5, 400)));
-    if (tw > 0) { const tip = mrTip(St.head, St.face), A0 = St.arms[1], H = A0.H, ring = Math.sin((f - 388) * 0.8), o = { s: MRKS * (1 + H.z / 2200), a: H.a, roll: H.roll, pitch: H.pitch, h: -1, K: 'm', p: H.p }, off = mrOff(o, 'pinch');
-        const W = [lerp(H.x, tip[0] - off[0] + 5 * ring, tw), lerp(H.y, tip[1] - off[1] - 6 * Math.cos((f - 388) * 0.8) + 6, tw)]; const A = mrArmGeo(mrShoulder(St.B, St.F, 1), Object.assign({}, H, { x: W[0], y: W[1], bend: undefined }), 1, mrPole(Q.poleL, f)); A.front = true; A.H = H; St.arms[1] = A; }
+    // the touch: finger and thumb meet the tip of the moustache itself, roll it once and let it spring
+    const tw = smoother(span(f, 383, 389.5)) * (1 - smoother(span(f, 401, 406.5)));
+    if (tw > 0) {
+        const A0 = St.arms[1], H = A0.H, tip = mrTip(St.head, St.face), turn = Math.sin((f - 389) * 0.52) * smooth(span(f, 389, 392)), roll = -1.57 + 0.45 * turn, a = -2.72, p = KH.mix(H.p, MRP.twirl, tw);
+        const off = mrOff({ s: MRKS * (1 + H.z / 2200), a, roll, pitch: 0, h: -1, K: 'm', p: MRP.twirl }, 'pinch'), W = [lerp(H.x, tip[0] - off[0] + 4 * turn, tw), lerp(H.y, tip[1] - off[1] - 5 * Math.abs(turn), tw)];
+        St.face.tw += 0.35 * turn * tw;
+        mrPut(St, 1, { E: v2(A0.E, [392, -300], tw), H: { x: W[0], y: W[1], z: H.z, a: mrAng(H.a, a, tw), roll: lerp(H.roll, roll, tw), pitch: lerp(H.pitch, 0, tw), h: -1, p } });
+    }
     const C = { x: 540, y: 1334 + 6 * push, k: 0.945 + 0.035 * push };
     mrBackground(ctx, t, -10 + 18 * push, 0, 1.07 + 0.015 * push);
     ctx.save(); mrCam(ctx, C); pcStallBack(ctx, t, {});
     mrMan(ctx, t, St);
-    pcStallCounter(ctx, t, { board: false, scale: false });
+    pcStallCounter(ctx, t, { board: false });
     mrBoard(ctx, 404, -34, 0.86, { tilt: 0.04 });
-    { let q = 0; for (const h of [397, 404]) { const d = f - h; if (d > 0) q += Math.sin(d * 0.55) * Math.exp(-d / 9); } mrScale(ctx, -92, -48, 0.05 * Math.sin(t * 2.2) - 0.2 * q); }
-    for (const A of St.arms) if (A) mrFore(ctx, A, t);
+    { const [Ra, La] = St.arms; mrShadow(ctx, -238, -42, 96, 17, 0.6 * smooth(span(f, 350, 358))); mrFore(ctx, Ra, t); mrFore(ctx, La, t); }
     ctx.restore();
     mrAir(ctx, t, 960, 420, 1);
     // a passer-by near the lens uncovers him
@@ -442,119 +446,102 @@ function mrShotM2(ctx, t) {
     const w = smoother(span(f, 372, 415)); mrPerson(ctx, 3, lerp(1330, 1010, w), 1790 - 9 * Math.abs(Math.sin(f * 0.13)) * (1 - w) + 3 * Math.sin(t * 2.3), 1.0, -0.06);
 }
 
-// ================================================================ C1 · the odd one (frames 450 - 556): pinch by 465, to his eye on 476, turned, one brow up on 529
+// ================================================================ C1 · the odd one (frames 450 - 556): pinch by 465, in front of his eyes on 476, turned in the light,
+// a glance at the bright jar of good ones and back, one brow up on 529
 const MRC1 = { x: 472, y: 1668, k: 1.45 };                                                                    // the man
 const mrC1 = (sx, sy) => [(sx - MRC1.x) / MRC1.k, (sy - MRC1.y) / MRC1.k];
-const MRTR = { x: 626, y: 1236, k: 1.9, i: 6 };                                                               // the tray in the picture and the sweet he takes
+const MRTR = { x: 682, y: 1274, k: 1.9, i: 6 };                                                               // the tray in the picture and the sweet he takes
 function mrTraySpot() { const r = rngFrom(23); let p = null; for (let i = 0; i <= MRTR.i; i++) { const row = Math.floor(i / 9), u = (i % 9) / 8, px = -150 + 32 + u * 236 + (r() - 0.5) * 7 + (row - 1) * 6, py = 8 + row * 19 + (r() - 0.5) * 5; r(); p = [px, py]; } return [MRTR.x + p[0] * MRTR.k, MRTR.y + p[1] * MRTR.k]; }
 let MRQ1 = null;
 function mrQ1() {
     if (MRQ1) return MRQ1;
-    const spot = mrTraySpot(), at = mrC1(spot[0], spot[1] - 4), P = (sx, sy) => mrC1(sx, sy);
+    const spot = mrTraySpot(), P = mrC1;
     const body = mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [
-        [444, 0, 0, 0.0, 0.05, 0, 0], [450, 4, -2, 0.004, 0.08, 0, 0], [455, 0, -8, -0.004, 0.02, 14, 0], [465, 34, 46, 0.050, 0.34, -6, 8], [469, 36, 50, 0.054, 0.36, -8, 8], [478, 6, -4, 0.010, 0.16, 26, -2], [486, 8, 4, 0.016, 0.16, 14, 0], [500, 28, 18, 0.036, 0.26, 16, 4],
-        [514, 24, 14, 0.030, 0.22, 10, 2], [524, 28, 20, 0.036, 0.26, 8, 0], [531, -10, -6, -0.022, 0.02, 20, -4], [538, -6, -2, -0.016, 0.05, 14, 0], [556, 2, 4, -0.004, 0.10, 10, 0], [562, 2, 4, 0, 0.1, 10, 0]]);
-    const head = mrTab(['x', 'y', 's'], [[444, -4, 0, 1], [450, -2, 0, 1], [456, 0, -4, 1], [466, 26, 40, 1.02], [470, 28, 42, 1.02], [479, 6, -4, 1.0], [486, 8, 0, 1.0], [502, 30, 14, 1.07], [516, 24, 12, 1.055], [524, 32, 18, 1.075], [531, -4, -8, 1.02], [540, 0, -2, 1.025], [556, 8, 6, 1.035], [562, 8, 6, 1.035]]);
-    const look = mrTab(['yaw', 'pitch', 'roll'], [[444, 0.0, 0.02, 0.03], [450, 0.02, 0.02, 0.05], [455, 0.14, 0.05, 0.06], [462, 0.33, 0.26, 0.085], [469, 0.35, 0.30, 0.09], [478, 0.28, -0.04, 0.02], [486, 0.31, 0.02, 0.03], [502, 0.38, 0.07, 0.085], [516, 0.30, 0.0, -0.01], [524, 0.36, 0.09, 0.05], [531, 0.17, -0.02, -0.135], [538, 0.19, 0.01, -0.115], [548, 0.27, 0.05, -0.09], [556, 0.24, 0.07, -0.10], [562, 0.24, 0.07, -0.1]]);
-    const eyes = mrTab(['lx', 'ly'], [[448, 0.0, 0.0], [451, 0.05, 0.1], [455, 0.52, 0.72], [465, 0.45, 0.78], [468, 0.42, 0.70], [472, 0.60, 0.20], [476, 0.66, -0.02], [486, 0.62, 0.02], [490, 0.52, -0.06], [495, 0.66, 0.08], [501, 0.54, 0.02], [507, 0.68, -0.05], [513, 0.56, 0.10], [520, 0.66, 0.02], [528, 0.62, 0.02], [533, 0.52, 0.0], [543, 0.56, 0.04], [547, 0.08, 0.05], [552, 0.10, 0.05], [556, 0.55, 0.2], [562, 0.55, 0.2]]);
+        [444, 0, 0, 0.0, 0.05, 0, 0], [450, 4, -2, 0.004, 0.08, 0, 0], [455, 0, -8, -0.004, 0.02, 0, 14], [465, 30, 44, 0.046, 0.32, 8, -6], [469, 32, 48, 0.050, 0.34, 8, -8], [478, 4, -4, 0.010, 0.16, -2, 24], [486, 8, 4, 0.016, 0.16, 0, 14], [496, 14, 8, 0.022, 0.20, 2, 14],
+        [501, -12, 10, -0.010, -0.06, 4, 8], [507, -14, 12, -0.012, -0.08, 4, 8], [514, 16, 12, 0.024, 0.20, 2, 10], [524, 24, 18, 0.032, 0.24, 0, 8], [531, -10, -6, -0.022, 0.02, -4, 22], [538, -6, -2, -0.016, 0.05, 0, 14], [556, 2, 4, -0.004, 0.10, 0, 10], [562, 2, 4, 0, 0.1, 0, 10]]);
+    const head = mrTab(['x', 'y', 's'], [[444, -4, 0, 1], [450, -2, 0, 1], [456, 0, -4, 1], [466, 22, 38, 1.02], [470, 24, 40, 1.02], [479, 4, -2, 1.0], [486, 8, 2, 1.0], [495, 10, 6, 1.02], [501, -12, 6, 1.02], [507, -14, 8, 1.02], [515, 4, 8, 1.045], [524, 6, 14, 1.055], [531, -6, -8, 1.02], [540, -2, -2, 1.025], [556, 6, 6, 1.035], [562, 6, 6, 1.035]]);
+    const look = mrTab(['yaw', 'pitch', 'roll'], [[444, 0.0, 0.02, 0.03], [450, 0.02, 0.02, 0.05], [455, 0.14, 0.05, 0.06], [462, 0.30, 0.22, 0.08], [469, 0.32, 0.25, 0.085], [478, 0.30, 0.0, 0.02], [486, 0.33, 0.03, 0.04], [496, 0.32, 0.03, 0.06], [501, -0.14, 0.08, -0.02], [507, -0.17, 0.09, -0.03], [513, 0.30, 0.04, 0.05], [524, 0.30, 0.06, 0.07], [531, 0.20, -0.02, -0.12], [538, 0.22, 0.0, -0.10], [548, 0.30, 0.03, -0.08], [556, 0.27, 0.04, -0.09], [562, 0.27, 0.04, -0.09]]);
+    const eyes = mrTab(['lx', 'ly'], [[448, 0.0, 0.0], [451, 0.1, 0.15], [455, 0.52, 0.55], [465, 0.45, 0.60], [470, 0.55, 0.34], [476, 0.60, 0.20], [484, 0.56, 0.22], [488, 0.63, 0.17], [492, 0.55, 0.21], [496, 0.60, 0.20], [499.5, -0.66, 0.40], [506, -0.64, 0.42], [510, 0.60, 0.20], [516, 0.55, 0.18], [521, 0.63, 0.22], [527, 0.58, 0.18], [533, 0.56, 0.14], [545, 0.59, 0.18], [556, 0.55, 0.2], [562, 0.55, 0.2]]);
+    const open = { lidUL: 0, lidLR: 0.16, lidLL: 0.08, lidL: 0.06 };
     const face = mrFaces([
-        [444, PCB_.pleased], [450, PCB_.pleased], [457, { smile: 0.34, cheek: 0.25, lidU: 0.86, lidL: 0.16, browIn: 0.05, browOut: 0.2 }], [465, { smile: 0.12, lidU: 0.88, lidL: 0.14, browPinch: 0.15, press: 0.25 }],
-        [477, { smile: 0.05, lidU: 1.10, open: 0.06, browIn: 0.3, browOut: 0.45, pupil: 0.95 }], [488, { smile: -0.02, lidU: 0.92, lidL: 0.25, browPinch: 0.35, press: 0.3, pupil: 0.85 }],
-        [504, { smile: -0.08, lidU: 0.82, lidL: 0.42, browIn: -0.15, browPinch: 0.75, press: 0.45, nose: 0.5, pupil: 0.8 }], [515, { smile: -0.02, lidU: 0.96, lidL: 0.2, browPinch: 0.3, press: 0.2, skew: -0.2, pupil: 0.85 }],
-        [525, { smile: -0.14, lidU: 0.78, lidL: 0.40, browIn: -0.35, browPinch: 0.7, press: 0.6, pupil: 0.8 }],
-        [531.5, { ...PCB_.suspect, browOutL: 1.35, browInL: 1.15, browOutR: -0.6, browInR: -0.45, lidUL: 0.20, lidLR: 0.55, skew: 0.62, mR: -0.42, mL: 0.12, tw: 0.95, jawX: 7 }],
-        [539, { ...PCB_.suspect, browOutL: 1.08, browInL: 0.92, lidUL: 0.12, lidLR: 0.48, skew: 0.46, mR: -0.30, tw: 0.35, jawX: 4 }],
-        [549, { ...PCB_.suspect, browOutL: 1.1, browInL: 0.9, lidLR: 0.5, skew: 0.35, mR: -0.2, mL: -0.1, tw: -0.35, jawX: -3 }], [556, { ...PCB_.suspect, browOutL: 0.95, browInL: 0.8, skew: 0.4, tw: 0.1 }], [562, PCB_.suspect]]);
-    // his left hand (screen right) does the work
-    const poleL = [[444, [1.0, 0.55, -0.2]], [468, [1.0, 0.55, -0.2]], [473, [0.9, 0.6, -0.3]], [480, [0.6, 1.0, 0.7]], [562, [0.6, 1.0, 0.7]]];
-    const a = P(790, 1000), b = P(778, 690), L = mrHandTrack([
-        [444, ...P(830, 1180), 190, 0.2, 2.6, 0.4, 'w'], [450, ...P(905, 1120), 190, -2.2, 0.6, 0.3, 'pinch'], [455, ...P(872, 1020), 180, 2.9, -0.9, 0.2, 'pinch'], [461, at[0] + 14, at[1] - 46, 150, 2.42, -1.25, 0.25, 'pinch'], [465, at[0], at[1], 140, 2.34, -1.3, 0.25, 'pinch'], [468.5, at[0] - 1, at[1] + 4, 140, 2.34, -1.32, 0.25, 'pinch'],
-        [472, ...P(866, 960), 170, -2.95, -1.4, 0.15, 'pinch'], [477, ...P(806, 590), 190, -2.30, -1.25, 0.05, 'pinch'], [482, ...P(822, 626), 190, -2.34, -1.3, 0.05, 'pinch'], [490, ...P(816, 636), 200, -2.34, -1.2, 0.05, 'pinch'], [500, ...P(826, 646), 215, -2.42, -0.92, 0.1, 'pinch'],
-        [510, ...P(814, 626), 205, -2.42, -1.55, -0.04, 'pinch'], [516, ...P(816, 632), 205, -2.50, -1.85, -0.08, 'pinch'], [526, ...P(806, 636), 210, -2.26, -1.15, 0.08, 'pinch'], [531, ...P(848, 610), 190, -2.36, -1.25, 0.05, 'pinch'], [538, ...P(836, 624), 190, -2.34, -1.2, 0.05, 'pinch'], [548, ...P(830, 646), 190, -2.18, -0.75, 0.1, 'pinch'], [556, ...P(832, 660), 190, -2.24, -0.95, 0.08, 'pinch'], [562, ...P(832, 660), 190, -2.24, -0.95, 0.08, 'pinch']],
-        [[444, 'soft'], [452, 'soft'], [458, 'reach'], [462, 'reach'], [465.5, 'hold'], [562, 'hold']], -1, body, 1, poleL);
-    // his right hand (screen left) rests on the counter's edge and speaks a little
-    const R = mrHandTrack([
-        [444, ...P(150, 1300), 120, -0.3, 0.3, 0.3, 'w'], [456, ...P(152, 1286), 100, -0.2, 0.15, 0.35, 'w'], [467, ...P(196, 1282), 100, -0.12, 0.12, 0.35, 'w'], [478, ...P(158, 1292), 100, -0.26, 0.12, 0.35, 'w'], [500, ...P(180, 1286), 100, -0.16, 0.1, 0.35, 'w'], [526, ...P(178, 1290), 100, -0.18, 0.1, 0.35, 'w'], [532, ...P(150, 1262), 110, -0.42, 0.45, 0.3, 'w'], [545, ...P(160, 1280), 105, -0.3, 0.25, 0.32, 'w'], [556, ...P(162, 1284), 100, -0.26, 0.2, 0.32, 'w'], [562, ...P(162, 1284), 100, -0.26, 0.2, 0.32, 'w']],
-        [[444, 'soft'], [458, 'rest'], [478, 'soft'], [492, 'rest'], [528, 'rest'], [534, 'soft'], [548, 'rest']], 1, body, -1, [-1.0, 0.45, -0.3]);
-    return MRQ1 = { body, head, look, eyes, face, blinks: [469, 545], R, L, poleL, poleR: [-1.0, 0.45, -0.3] };
+        [444, PCB_.pleased], [450, PCB_.pleased], [457, { smile: 0.34, cheek: 0.25, lidU: 0.98, lidL: 0.14, browIn: 0.05, browOut: 0.2 }], [465, { smile: 0.12, lidU: 0.98, lidL: 0.12, browPinch: 0.15, press: 0.25 }],
+        [477, { smile: 0.05, lidU: 1.14, open: 0.06, browIn: 0.3, browOut: 0.45, pupil: 0.95, conv: 0.15 }], [488, { smile: -0.02, lidU: 1.04, lidL: 0.16, browPinch: 0.35, press: 0.3, pupil: 0.85, conv: 0.16 }], [496, { smile: -0.06, lidU: 1.0, lidL: 0.18, browPinch: 0.45, press: 0.35, pupil: 0.85, conv: 0.16 }],
+        [501, { smile: 0.12, lidU: 1.14, browIn: 0.35, browOut: 0.4, open: 0.05, pupil: 1.0, conv: 0.03 }], [507, { smile: 0.10, lidU: 1.12, browIn: 0.3, browOut: 0.35, open: 0.04, pupil: 1.0, conv: 0.03 }],
+        [514, { smile: -0.08, lidU: 1.02, lidL: 0.18, browPinch: 0.55, browIn: -0.1, press: 0.4, pupil: 0.85, conv: 0.15 }], [525, { smile: -0.14, lidU: 0.98, lidL: 0.20, browIn: -0.35, browPinch: 0.7, press: 0.6, pupil: 0.8, conv: 0.15 }],
+        [531.5, { ...PCB_.suspect, ...open, lidU: 1.05, lidUR: -0.12, browOutL: 1.4, browInL: 1.2, browOutR: -0.6, browInR: -0.45, skew: 0.62, mR: -0.42, mL: 0.12, tw: 0.95, jawX: 7, conv: 0.14 }],
+        [539, { ...PCB_.suspect, ...open, lidU: 1.04, lidUR: -0.10, browOutL: 1.12, browInL: 0.95, skew: 0.46, mR: -0.30, tw: 0.35, jawX: 4, conv: 0.14 }],
+        [549, { ...PCB_.suspect, ...open, lidU: 1.02, browOutL: 1.15, browInL: 0.95, skew: 0.35, mR: -0.2, mL: -0.1, tw: -0.35, jawX: -3, conv: 0.14 }], [556, { ...PCB_.suspect, ...open, lidU: 1.0, browOutL: 1.0, browInL: 0.85, skew: 0.4, tw: 0.1, conv: 0.14 }], [562, { ...PCB_.suspect, ...open, lidU: 1.0, conv: 0.14 }]]);
+    // his left hand (screen right) takes the sweet and holds it from below, out in front of him, a little under the eyes
+    const at = (f, e, px, py, a, roll, pitch, z, pose = 'under') => { const c = P(px, py), w = mrAt('pinch', c[0], c[1], a, roll, pitch, pose, -1, z), E = P(...e); return [f, E[0], E[1], w[0], w[1], a, roll, pitch, z]; };
+    const jr = (f, e, w, a, roll, pitch, z) => [f, ...P(...e), ...P(...w), a, roll, pitch, z];
+    const L = mrJoint([
+        jr(444, [1062, 1150], [905, 1120], 2.75, -0.9, 0.3, 120), jr(450, [1062, 1140], [905, 1112], 2.75, -0.9, 0.3, 120), jr(455, [1072, 1085], [884, 1045], 2.9, -1.1, 0.2, 110),
+        at(461, [1084, 1140], spot[0] + 14, spot[1] - 70, 2.45, -1.25, 0.25, 90, 'reach'), at(465, [1082, 1172], spot[0], spot[1] - 2, 2.34, -1.3, 0.25, 85, 'hold'), at(468.5, [1082, 1178], spot[0], spot[1] + 5, 2.34, -1.32, 0.25, 85, 'hold'),
+        jr(472, [1056, 1205], [922, 990], -2.5, -1.4, 0.15, 100), at(476.5, [1015, 1222], 800, 694, -1.98, -1.5, 0.12, 110), at(482, [1024, 1216], 814, 724, -2.02, -1.55, 0.15, 110),
+        at(491, [1038, 1214], 832, 716, -2.0, -0.95, 0.15, 110), at(500, [1020, 1218], 808, 718, -2.15, -2.45, 0.15, 110), at(509, [1022, 1220], 812, 722, -2.1, -2.1, 0.15, 110), at(518, [1044, 1212], 840, 712, -1.95, -1.25, 0.12, 120),
+        at(526, [1038, 1218], 836, 718, -2.05, -1.7, 0.15, 115), at(531, [1036, 1206], 838, 700, -2.05, -1.5, 0.15, 100), at(539, [1030, 1212], 828, 708, -2.05, -1.55, 0.15, 100), at(548, [1028, 1214], 822, 718, -2.15, -2.25, 0.15, 105), at(556, [1030, 1214], 826, 722, -2.05, -1.6, 0.15, 105), at(562, [1030, 1214], 826, 722, -2.05, -1.6, 0.15, 105)],
+        [[444, 'soft'], [452, 'soft'], [458, 'reach'], [462, 'reach'], [465.5, 'hold'], [468.5, 'hold'], [475, 'under'], [562, 'under']], -1, body, 1);
+    // his right hand (screen left) rests on the counter by the jar of good ones; a finger lifts when the brow does
+    const R = (f, t, S) => { const rest = P(236, 1384), tap = Math.max(0, Math.sin(Math.PI * clamp((f - 527) / 10))), E = mrIK2(S, rest, MRL1, 244, -1);
+        return { E, H: { x: rest[0], y: rest[1] - 5 * tap, z: 60, a: 0.06 - 0.05 * tap, roll: 0.05, pitch: 0.4, h: 1, p: KH.live(KH.mix(MRP.rest, MRP.soft, tap), t, 0.02) } }; };
+    return MRQ1 = { body, head, look, eyes, face, blinks: [], quick: [511], R, L };
 }
 function mrShotC1(ctx, t) {
     const f = t * 60, Q = mrQ1(), St = mrState(Q, t, f), push = smooth(span(f, 450, 556)), z = 1 + 0.028 * push;
     ctx.save(); ctx.translate(560, 700); ctx.scale(z, z); ctx.translate(-560, -700);
     mrBackground(ctx, t, -30 - 12 * push, -20, 1.2 + 0.02 * push, 0.10);
-    ctx.save(); ctx.translate(505, 1600); ctx.scale(1.36, 1.36); pcStallBack(ctx, t, { lx: 300, ly: 0, ls: 0.86 }); ctx.restore();
+    ctx.save(); ctx.translate(505, 1620); ctx.scale(1.36, 1.36); pcStallBack(ctx, t, { lx: 300, ly: 0, ls: 0.86 }); ctx.restore();
     ctx.save(); mrCam(ctx, MRC1); mrMan(ctx, t, St); ctx.restore();
     // the counter is nearer the lens than he is
-    ctx.save(); ctx.translate(505, 1428); ctx.scale(1.45, 1.45); pcStallCounter(ctx, t, { board: false, tray: false, scale: false, jars: false }); ctx.restore();
-    ctx.save(); ctx.translate(150, 1330); pcJar(ctx, -92, 24, 210, 340, { seed: 3, kind: 0, fill: 0.8 }); ctx.restore();
+    ctx.save(); ctx.translate(505, 1463); ctx.scale(1.45, 1.45); pcStallCounter(ctx, t, { board: false, tray: false, scale: false, jars: false }); ctx.restore();
+    const [Ra, La] = St.arms;
+    // the good ones: bright cream and black in clean glass, the lantern full on them
+    glow(ctx, 140, 1190, 300, '#ffd890', 0.34);
+    pcJar(ctx, 128, 1388, 222, 362, { seed: 3, kind: 0, fill: 0.86 });
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, 154, 1206, 10, 170, [[0, 'rgba(255,226,170,0.42)'], [1, 'rgba(255,226,170,0)']]); ctx.fillRect(0, 1036, 290, 340); ctx.restore();
+    { const g = Math.sin(Math.PI * span(f, 498, 510)); if (g > 0) { ctx.save(); ctx.translate(182, 1136); ctx.rotate(0.3 * g); ctx.fillStyle = `rgba(255,252,232,${0.95 * g})`; for (const [a, l] of [[0, 34], [Math.PI / 2, 46], [Math.PI, 34], [-Math.PI / 2, 46]]) { ctx.beginPath(); ctx.moveTo(Math.cos(a) * l * g, Math.sin(a) * l * g); ctx.lineTo(Math.cos(a + 1.57) * 5, Math.sin(a + 1.57) * 5); ctx.lineTo(Math.cos(a - 1.57) * 5, Math.sin(a - 1.57) * 5); ctx.closePath(); ctx.fill(); } ctx.restore(); } }
     const taken = f >= 465.5;
     mrTray(ctx, MRTR.x, MRTR.y, MRTR.k, [MRTR.i]);
-    const spot = mrTraySpot(); if (!taken) { ctx.fillStyle = 'rgba(10,4,4,0.5)'; ellipse(ctx, spot[0] + 5, spot[1] + 14, 32, 20); ctx.fill(); pcCandy(ctx, spot[0], spot[1] - 2, 34, { rot: 1.1, tx: 0.15, ty: -0.45, bad: 0.75, lit: 0.6 }); }
+    ctx.save(); mrCam(ctx, MRC1); { const w = Ra.G.palm(110, 0, 0); mrShadow(ctx, w[0], w[1] + 30, 120, 22, 0.55); } mrFore(ctx, Ra, t); ctx.restore();
+    const spot = mrTraySpot(); if (!taken) { ctx.fillStyle = 'rgba(10,4,4,0.5)'; ellipse(ctx, spot[0] + 5, spot[1] + 14, 32, 20); ctx.fill(); pcCandy(ctx, spot[0], spot[1] - 2, 34, { rot: 1.1, tx: 0.15, ty: -0.45, bad: 0.85, lit: 0.6 }); }
     ctx.save(); mrCam(ctx, MRC1);
-    const [Ra, La] = St.arms; { const w = Ra.G.palm(110, 0, 0); mrShadow(ctx, w[0], w[1] + 34, 120, 24, 0.55); } mrFore(ctx, Ra, t);
     { const sh = clamp((f - 456) / 8) * (1 - clamp((f - 468) / 7)); const p = La.G.tip(0); mrShadow(ctx, p[0], mrC1(0, spot[1] + 20)[1], 54, 16, 0.55 * sh); }
-    // the sweet sits between finger and thumb; the wrist turns it to the light
-    const a = La.G.tip(0), b = La.G.tip(4), cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, near = smooth(span(f, 468, 500)), r = lerp(33, 41, near);
-    const turn = mrV([[468, 0], [478, 0.15], [490, -0.35], [500, -0.8], [510, 0.55], [517, 0.75], [527, -0.1], [534, 0.1], [548, -0.6], [556, -0.35]], f);
-    const things = taken ? [{ z: (a[2] + b[2]) / 2 - 4, draw: c => pcCandy(c, cx, cy, r, { rot: 1.1 + turn * 1.5, tx: turn * 0.62 + 0.05, ty: -0.2 + 0.28 * Math.sin(turn * 2.4), bad: 0.75, lit: 0.6 }) }] : [];
+    // the sweet sits on his finger tips under the thumb; the wrist turns it to the light
+    const a = La.G.tip(0), b = La.G.tip(4), near = smooth(span(f, 468, 480)), r = lerp(33, 45, near), cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2 - 7 * near;
+    const turn = mrV([[468, 0], [478, 0.12], [491, -0.75], [500, 0.8], [509, 0.55], [518, -0.85], [526, -0.05], [531, 0.1], [539, 0.05], [548, 0.7], [556, 0.1]], f);
+    const things = taken ? [{ z: (a[2] + b[2]) / 2 - 6, draw: c => pcCandy(c, cx, cy, r, { rot: 1.1 + turn * 1.7, tx: turn * 0.55 + 0.05, ty: -0.16 + 0.22 * Math.sin(turn * 2.4), bad: 0.85, lit: 0.6 }) }] : [];
     mrFore(ctx, La, t, things);
     ctx.restore(); ctx.restore();
     mrAir(ctx, t, 990, 380, 1);
-    // a shoulder of a passer-by, far out of focus, at the near left edge
-    mrPerson(ctx, 1, -170 + 40 * push, 1850, 1.05, 0.04);
 }
 
-// ================================================================ C2 · he shrugs it off (556 - 598), chalks it cheaper (598 - 629), bangs the board down on 635 and calls them in
-const MRC2 = { x: 528, y: 1352, k: 1.03 };
+// ================================================================ C2 · the sweet goes back, he shrugs it off (556 - 598), chalks it cheaper (598 - 629), bangs the board down on 635 and calls them in
+const MRC2 = { x: 540, y: 1434, k: 0.95 };
 let MRQA = null;
 function mrQA() {
     if (MRQA) return MRQA;
     const body = mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [
-        [550, 0, 6, 0.01, 0.12, 6, 0], [556, 2, 8, 0.012, 0.14, 4, 0], [564, 30, 30, 0.042, 0.34, -12, -8], [570, 14, 30, 0.020, 0.20, -18, -12], [581, -18, -6, -0.046, -0.10, 74, 40], [585, -22, -9, -0.052, -0.12, 66, 34], [592, 12, 18, 0.026, 0.28, -6, 2], [595, 22, 22, 0.040, 0.34, -2, -2], [604, 34, 16, 0.040, 0.45, 8, 0]]);
-    const head = mrTab(['x', 'y', 's'], [[550, 0, 2, 1], [556, 2, 4, 1], [564, 30, 30, 1.02], [571, 22, 34, 1.02], [581, -30, 12, 1.0], [586, -32, 8, 1.0], [593, 18, 22, 1.01], [604, 34, 16, 1.01]]);
-    const look = mrTab(['yaw', 'pitch', 'roll'], [[550, 0.16, 0.04, -0.06], [556, 0.14, 0.05, -0.06], [564, 0.30, 0.32, 0.03], [570, 0.28, 0.33, 0.02], [580, -0.10, -0.04, -0.20], [586, -0.13, -0.02, -0.21], [593, 0.24, 0.22, 0.0], [598, 0.32, 0.16, 0.06], [604, 0.34, 0.18, 0.06]]);
-    const eyes = mrTab(['lx', 'ly'], [[554, 0.4, 0.2], [556, 0.3, 0.35], [560, 0.40, 0.90], [571, 0.42, 0.88], [577, -0.15, -0.25], [586, -0.20, -0.22], [589, 0.35, 0.70], [594, 0.66, 0.60], [604, 0.6, 0.5]]);
+        [550, 0, 6, 0.01, 0.12, 0, 6], [556, 2, 8, 0.012, 0.14, 0, 4], [563, 28, 28, 0.040, 0.32, -6, -4], [568, 26, 30, 0.032, 0.28, -10, -8], [573.5, 6, 34, 0.0, 0.10, -20, -18], [579, -8, -4, -0.018, 0.0, 78, 54], [583, -10, -10, -0.022, -0.02, 86, 60], [590, -8, -5, -0.018, 0.0, 76, 52], [600, -8, -5, -0.018, 0.0, 76, 52]]);
+    const head = mrTab(['x', 'y', 's'], [[550, 0, 2, 1], [556, 2, 4, 1], [563, 26, 28, 1.02], [568, 24, 28, 1.02], [573.5, 8, 28, 1.01], [579, -12, 14, 1.01], [583, -16, 10, 1.01], [590, -16, 14, 1.015], [600, -16, 14, 1.015]]);
+    const look = mrTab(['yaw', 'pitch', 'roll'], [[550, 0.16, 0.04, -0.06], [556, 0.14, 0.05, -0.06], [563, 0.30, 0.26, 0.03], [568, 0.28, 0.28, 0.02], [573.5, 0.06, 0.10, -0.04], [579, -0.06, 0.0, -0.18], [584, -0.08, -0.01, -0.21], [592, -0.08, 0.0, -0.20], [600, -0.08, 0.01, -0.21]]);
+    const eyes = mrTab(['lx', 'ly'], [[554, 0.4, 0.2], [557, 0.44, 0.5], [568, 0.44, 0.55], [573, -0.08, 0.02], [580, -0.06, -0.06], [600, -0.06, -0.04]]);
+    const sh = { smile: -0.2, press: 0.85, browIn: 0.95, browOut: 1.15, lidU: 1.04, lidL: 0.06, sad: 0.5, skew: -0.55, tw: -0.7, browOutL: 0.2 };
     const face = mrFaces([
-        [550, PCB_.suspect], [556, PCB_.suspect], [565, { smile: -0.12, press: 0.6, lidU: 0.86, lidL: 0.2, browIn: 0.1, browPinch: 0.4, skew: 0.3 }], [572, { smile: -0.14, press: 0.75, lidU: 0.80, lidL: 0.25, browPinch: 0.35, skew: -0.2 }],
-        [581, { ...PCB_.shrug, browIn: 0.95, browOut: 1.1, lidU: 0.66, lidL: 0.1, smile: -0.20, sad: 0.6, press: 0.8, skew: -0.6, tw: -0.7 }], [586, { ...PCB_.shrug, browIn: 0.8, browOut: 0.95, lidU: 0.70, sad: 0.5, skew: -0.5, tw: -0.4 }],
-        [593, { smile: 0.30, press: 0.3, lidU: 0.84, lidL: 0.2, browOut: 0.2, skew: 0.2, tw: 0.3 }], [604, { ...PCB_.sly }]]);
-    const poleR = [[550, [-0.55, 0.4, -0.75]], [568, [-0.55, 0.4, -0.75]], [578, [-0.25, 1.0, -0.2]], [590, [-0.25, 1.0, -0.2]], [600, [-0.55, 0.7, -0.5]]];
-    const poleL = [[550, [0.6, 0.6, -0.5]], [576, [0.55, 1.0, 0.0]], [590, [0.6, 0.8, -0.3]], [604, [0.6, 0.6, -0.5]]];
-    // left hand (screen right): the sweet comes down, lifts in the shrug, then goes back to its fellows
-    const L = mrHandTrack([
-        [550, 262, -336, 150, -2.35, -0.95, 0.1, 'pinch'], [556, 258, -326, 150, -2.38, -0.95, 0.1, 'pinch'], [565, 210, -252, 170, -2.75, -1.1, 0.2, 'pinch'], [571, 206, -244, 170, -2.78, -1.15, 0.2, 'pinch'], [581, 452, -420, 70, -1.05, -1.9, 0.1, 'pinch'], [585, 466, -428, 70, -1.0, -1.95, 0.1, 'pinch'],
-        [590, 228, -250, 180, 2.6, -1.3, 0.3, 'pinch'], [593.5, 168, -104, 190, 2.25, -1.3, 0.35, 'pinch'], [597, 190, -150, 190, 2.2, -1.2, 0.3, 'pinch'], [604, 330, -190, 150, 0.6, -0.6, 0.3, 'pinch']],
-        [[550, 'hold'], [593, 'hold'], [596, 'reach'], [604, 'soft']], -1, body, 1, poleL);
-    // right hand (screen left): turns up in the shrug
-    const R = mrHandTrack([
-        [550, -274, -110, 100, -0.26, 0.2, 0.3, 'w'], [556, -274, -112, 100, -0.26, 0.2, 0.3, 'w'], [568, -270, -118, 110, -0.4, 0.3, 0.3, 'w'], [581, -334, -306, 560, -2.5, 2.95, 0.35, 'w'], [586, -346, -312, 560, -2.55, 3.0, 0.35, 'w'], [594, -272, -188, 40, -2.0, 1.6, 0.25, 'w'], [604, -260, -160, 110, -0.6, 0.4, 0.3, 'w']],
-        [[550, 'rest'], [569, 'rest'], [578, 'soft'], [588, 'soft'], [598, 'soft']], 1, body, -1, poleR);
-    return MRQA = { body, head, look, eyes, face, blinks: [561, 587], R, L, poleL, poleR };
-}
-let MRQB = null;
-const mrBoardXY = f => { const kn = f - 635; let y = mrV([[622, -150], [628, -150], [632, -214], [635, -90], [646, -90]], f), tilt = mrV([[628, -0.04], [632, -0.08], [635, 0.015], [646, 0.015]], f), x = mrV([[628, 8], [632, 4], [635, 0], [646, 0]], f); if (kn > 0) { y -= 16 * Math.abs(Math.sin(kn * 0.62)) * Math.exp(-kn / 4.5); tilt += 0.07 * Math.sin(kn * 0.9) * Math.exp(-kn / 5); } return { x, y, tilt }; };
-function mrQB() {
-    if (MRQB) return MRQB;
-    const body = mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [
-        [622, 30, 8, 0.034, 0.34, 10, 4], [628, 30, 6, 0.034, 0.34, 10, 4], [631.5, 22, -16, 0.020, 0.24, 30, 22], [635, 42, 40, 0.056, 0.40, -10, -6], [638, 34, 34, 0.046, 0.32, -6, -4], [646, -12, -26, -0.030, -0.14, 34, 22], [650, -16, -30, -0.036, -0.18, 38, 26], [656, -6, -20, -0.014, -0.06, 20, 12], [662, 2, -22, 0.004, 0.0, 26, 14], [668, 4, -22, 0.006, 0, 26, 14]]);
-    const head = mrTab(['x', 'y', 's'], [[622, 26, 6, 1], [628, 26, 4, 1], [632, 12, -20, 1.0], [636, 34, 36, 1.02], [639, 28, 26, 1.02], [647, -10, -24, 1.05], [652, -12, -20, 1.05], [657, -2, -10, 1.04], [662, 2, -16, 1.055], [668, 2, -16, 1.055]]);
-    const look = mrTab(['yaw', 'pitch', 'roll'], [[622, 0.22, 0.14, 0.05], [628, 0.18, 0.10, 0.02], [632, 0.02, -0.08, -0.05], [636, 0.20, 0.16, 0.06], [640, 0.10, 0.08, 0.04], [647, -0.16, -0.14, -0.09], [652, -0.18, -0.12, -0.10], [657, 0.08, -0.04, 0.0], [662, 0.16, -0.07, 0.08], [668, 0.16, -0.07, 0.08]]);
-    const eyes = mrTab(['lx', 'ly'], [[622, 0.45, 0.4], [627, -0.1, 0.0], [634, 0.0, 0.05], [642, -0.5, 0.02], [650, -0.46, 0.02], [654, 0.35, 0.0], [662, 0.1, 0.02], [668, 0.1, 0.02]]);
-    const face = mrFaces([
-        [622, PCB_.sly], [628, PCB_.pleased], [632, { smile: 0.55, cheek: 0.5, open: 0.34, lidU: 1.08, browIn: 0.5, browOut: 0.6, tw: 0.2 }], [636, { smile: 0.8, cheek: 0.75, press: 0.2, lidU: 0.8, lidL: 0.4, browOut: 0.3, tw: 0.7 }],
-        [644, { ...PCB_.welcome, lidL: 0.22, lidU: 1.08, cheek: 0.7, open: 0.8, browOut: 1.0, browIn: 0.75, tw: 0.9 }], [650, { ...PCB_.welcome, lidL: 0.25, lidU: 1.05, cheek: 0.75, open: 0.45, tw: 0.3 }], [655, { ...PCB_.welcome, lidL: 0.22, lidU: 1.08, cheek: 0.7, open: 0.72, tw: 0.7 }], [662, { ...PCB_.broad, lidL: 0.3, lidU: 1.0, cheek: 0.7, open: 0.45, tw: 0.4 }], [668, { ...PCB_.broad, lidL: 0.3, lidU: 1.0 }]]);
-    // both hands on the top corners of the board (placed exactly each frame, see mrShotC2c), then wide open
-    const hold = (f, sg) => { const q = mrBoardXY(f); return [q.x + sg * 296, q.y - 112]; };
-    const poleL = [[622, [0.6, 0.35, -0.8]], [637, [0.6, 0.35, -0.8]], [647, [0.3, 1.0, -0.3]]], poleR = poleL.map(([f, p]) => [f, [-p[0], p[1], p[2]]]);
-    const L = mrHandTrack([
-        [622, ...hold(622, 1), 0, 3.14, 0.1, 0.1, 'w'], [632, ...hold(632, 1), 0, 3.14, 0.1, 0.1, 'w'], [635, ...hold(635, 1), 0, 3.14, 0.1, 0.1, 'w'], [637, ...hold(637, 1), 0, 3.14, 0.1, 0.1, 'w'],
-        [642, 364, -292, 140, -1.1, 1.9, 0.2, 'w'], [648, 372, -340, 100, -0.42, 2.8, 0.35, 'w'], [652, 392, -330, 100, -0.30, 2.9, 0.35, 'w'], [658, 366, -318, 95, -0.45, 2.75, 0.35, 'w'], [662, 374, -330, 95, -0.42, 2.75, 0.35, 'w'], [668, 374, -330, 95, -0.42, 2.75, 0.35, 'w']],
-        [[622, 'grip'], [636, 'grip'], [642, 'open'], [668, 'open']], -1, body, 1, poleL);
-    const R = mrHandTrack([
-        [622, ...hold(622, -1), 0, 0.0, 0.1, 0.1, 'w'], [632, ...hold(632, -1), 0, 0.0, 0.1, 0.1, 'w'], [635, ...hold(635, -1), 0, 0.0, 0.1, 0.1, 'w'], [637, ...hold(637, -1), 0, 0.0, 0.1, 0.1, 'w'],
-        [642, -270, -350, 110, -2.0, 1.6, 0.2, 'w'], [649, -292, -462, 100, -2.2, 2.8, 0.3, 'w'], [653, -306, -474, 100, -2.32, 2.95, 0.3, 'w'], [659, -288, -446, 100, -2.15, 2.75, 0.3, 'w'], [662, -294, -456, 100, -2.2, 2.8, 0.3, 'w'], [668, -294, -456, 100, -2.2, 2.8, 0.3, 'w']],
-        [[622, 'grip'], [636, 'grip'], [643, 'open'], [668, 'open']], 1, body, -1, poleR);
-    return MRQB = { body, head, look, eyes, face, blinks: [625], R, L, poleL, poleR };
+        [550, { ...PCB_.suspect, lidU: 1.0, lidLR: 0.16 }], [556, { ...PCB_.suspect, lidU: 1.0, lidLR: 0.16 }], [564, { smile: -0.12, press: 0.55, lidU: 1.0, lidL: 0.14, browIn: 0.1, browPinch: 0.4, skew: 0.3 }], [573, { smile: -0.14, press: 0.7, lidU: 1.0, lidL: 0.14, browIn: -0.2, browPinch: 0.35, skew: -0.2 }],
+        [579, sh], [585, { ...sh, browOut: 1.05, tw: -0.45 }], [592, { ...sh, press: 0.75, tw: -0.55 }], [600, sh]]);
+    const at = (f, E, px, py, a, roll, pitch, z, pose) => { const w = mrAt('pinch', px, py, a, roll, pitch, pose, -1, z); return [f, E[0], E[1], w[0], w[1], a, roll, pitch, z]; };
+    // left hand (screen right): the sweet goes back to its fellows, then palm up and out
+    const L = mrJoint([
+        at(550, [392, -300], 286, -392, -2.05, -1.6, 0.15, 105, 'under'), at(556, [388, -292], 268, -356, -2.15, -1.5, 0.2, 110, 'under'), at(562, [372, -272], 208, -214, -3.0, -1.3, 0.25, 130, 'hold'),
+        at(567, [334, -238], 168, -102, 2.3, -1.3, 0.35, 140, 'hold'), at(570, [340, -244], 186, -136, 2.45, -1.2, 0.35, 140, 'reach'),
+        [574, 372, -250, 262, -180, 2.85, 0.6, 0.3, 120], [579, 300, -262, 382, -408, -0.82, 3.0, 0.3, 200], [583, 306, -270, 398, -424, -0.74, 3.05, 0.3, 200], [590, 294, -254, 380, -402, -0.84, 3.0, 0.3, 200], [600, 296, -256, 383, -406, -0.82, 3.0, 0.3, 200]],
+        [[550, 'under'], [560, 'hold'], [567, 'hold'], [570, 'reach'], [574, 'soft'], [579, 'open'], [600, 'open']], -1, body, 1);
+    // right hand (screen left): rests on the counter, then palm up and out, higher than the other
+    const R = mrJoint([
+        [550, -444, -264, -300, -72, 0.10, -0.05, 0.45, 40], [568, -444, -264, -300, -72, 0.10, -0.05, 0.45, 40], [573.5, -420, -262, -318, -116, -0.2, 0.3, 0.35, 70],
+        [578, -292, -282, -372, -446, -2.3, 3.0, 0.3, 200], [582, -298, -292, -388, -464, -2.38, 3.05, 0.3, 200], [589, -288, -274, -368, -440, -2.26, 3.0, 0.3, 200], [600, -290, -276, -371, -444, -2.28, 3.0, 0.3, 200]],
+        [[550, 'rest'], [570, 'rest'], [577, 'open'], [600, 'open']], 1, body, -1);
+    return MRQA = { body, head, look, eyes, face, blinks: [], quick: [558], R, L };
 }
 function mrShotC2a(ctx, t) {
     const f = t * 60, Q = mrQA(), St = mrState(Q, t, f);
@@ -563,74 +550,102 @@ function mrShotC2a(ctx, t) {
     ctx.save(); mrCam(ctx, C); pcStallBack(ctx, t, {});
     mrMan(ctx, t, St);
     pcStallCounter(ctx, t, { board: false, tray: false });
-    const land = f - 594.5, hop = land > 0 ? Math.abs(Math.sin(land * 0.75)) * Math.exp(-land / 2.4) : 0;
+    const land = f - 569, hop = land > 0 ? Math.abs(Math.sin(land * 0.75)) * Math.exp(-land / 2.4) : 0;
     mrTray(ctx, 150, -88, 1.0, [], 0);
     mrBoard(ctx, 338, -36, 1.08, { tilt: 0.035 });
-    const [Ra, La] = St.arms; mrFore(ctx, Ra, t);
-    const a = La.G.tip(0), b = La.G.tip(4), held = { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 };
+    const [Ra, La] = St.arms; { const w = Ra.G.palm(110, 0, 0); mrShadow(ctx, -238, -42, 96, 17, 0.6 * (1 - smooth(span(f, 570, 576)))); } mrFore(ctx, Ra, t);
+    const a = La.G.tip(0), b = La.G.tip(4), held = { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 - 5 };
     let things = [];
-    if (f < 594.5) things = [{ z: (a[2] + b[2]) / 2 - 4, draw: c => pcCandy(c, held.x, held.y, 33, { rot: 0.4 + (f - 556) * 0.012, tx: -0.45, ty: -0.2, bad: 0.75, lit: 0.6 }) }];
-    else { const y = -96 - 20 * hop; mrShadow(ctx, 172, -84, 30, 11, 0.6); pcCandy(ctx, 168 + Math.min(9, land * 2), y, lerp(31, 24, clamp(land / 4)), { rot: 0.9 + Math.min(land, 6) * 0.16, tx: -0.2, ty: -0.45, bad: 0.75, lit: 0.6 }); }
+    if (f < 567.5) things = [{ z: (a[2] + b[2]) / 2 - 6, draw: c => pcCandy(c, held.x, held.y, lerp(36, 30, smooth(span(f, 556, 567))), { rot: 0.4 + (f - 556) * 0.012, tx: -0.45, ty: -0.2, bad: 0.85, lit: 0.6 }) }];
+    else { const q = mrQA.drop || (mrQA.drop = (() => { const S = mrShAt(Q.body, 567, 1), p = Q.L(567, 567 / 60, S), G = mrArmE(S, p.E, p.H, 1).G, u = G.tip(0), v = G.tip(4); return [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2 - 5]; })()), fall = clamp(land / 2); const x = q[0] + Math.min(10, Math.max(0, land) * 1.6), y = lerp(q[1], -80, clamp((f - 567.5) / 2) ** 2) - 24 * hop; mrShadow(ctx, q[0] + 6, -70, 32, 11, 0.6); pcCandy(ctx, x, y, lerp(30, 24, clamp((f - 567.5) / 6)), { rot: 0.9 + clamp(land, 0, 6) * 0.16, tx: -0.2, ty: -0.45, bad: 0.85, lit: 0.6 }); }
     mrFore(ctx, La, t, things);
     ctx.restore();
     mrAir(ctx, t, 940, 380, 1);
-    mrPerson(ctx, 2, 1200 - 70 * smooth(span(f, 556, 598)), 1760, 1.0, -0.05);
 }
-// the insert: the board fills the hand's world; he bends over it, rubs out, chalks, admires
+// his grip on the board: the fingers are behind it, the heel of the hand beside it, the thumb lies over the frame. edge: the board's side the hand is on
+function mrGripFront(ctx, A, edge, t) {
+    const G = A.G, side = A.side, Q = [G.at([14, -14, -6]), G.jt(4, 0), G.jt(4, 1), G.jt(4, 2)], R = [28, 22, 18, 14];
+    ctx.save(); ctx.beginPath(); ctx.rect(side < 0 ? edge - 700 : edge, G.wrist[1] - 600, 700, 1200);
+    Q.forEach((q, k) => { ctx.moveTo(q[0] + R[k] * G.s, q[1]); ctx.arc(q[0], q[1], R[k] * G.s, 0, TAU); if (!k) return; const a = Q[k - 1], dx = q[0] - a[0], dy = q[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, r0 = R[k - 1] * G.s, r1 = R[k] * G.s;
+        ctx.moveTo(a[0] - nx * r0, a[1] - ny * r0); ctx.lineTo(q[0] - nx * r1, q[1] - ny * r1); ctx.lineTo(q[0] + nx * r1, q[1] + ny * r1); ctx.lineTo(a[0] + nx * r0, a[1] + ny * r0); ctx.closePath(); });
+    ctx.clip(); mrFore(ctx, A, t); ctx.restore();
+}
+const MRGRIP = { a: [0.02, Math.PI - 0.02], roll: 0, pitch: 0.1 };                                         // [screen-left hand, screen-right hand]
+// the insert: the board fills the hand's world; he wipes the old price, lifts his hand off the clean slate, chalks the new one from below, admires
 function mrShotC2b(ctx, t) {
-    const f = t * 60, u = span(f, 598, 629), bx = 534, by = 1250, bs = 3.0, ox = bx, oy = by - 64 * bs;            // oy: the price line in the picture
-    const wipe = smooth(span(f, 599, 607.5)), write = span(f, 610.5, 624);
+    const f = t * 60, u = span(f, 598, 629), bx = 534, by = 1296, bs = 3.0, ox = bx, oy = by - 64 * bs;            // oy: the price line in the picture
+    const wipe = smooth(span(f, 599, 605.5)), write = span(f, 610, 623.5);
     mrBackground(ctx, t, -44 + 10 * u, -40, 1.3, 0.22);
-    ctx.save(); ctx.translate(540, 1780); ctx.scale(1.5, 1.5); pcStallBack(ctx, t, { lx: 310, ly: 40, ls: 0.9 }); ctx.restore();
+    ctx.save(); ctx.translate(540, 1830); ctx.scale(1.5, 1.5); pcStallBack(ctx, t, { lx: 310, ly: 40, ls: 0.9 }); ctx.restore();
     // his face over the board
-    const Hd = { x: mrV([[596, 470], [604, 500], [612, 556], [620, 590], [624, 588], [629, 548]], f), y: mrV([[596, 392], [603, 420], [610, 408], [618, 428], [624, 424], [629, 386]], f) };
-    const eyeT = write > 0 ? mrPen(MRCH.neu, write) : { x: mrV([[598, -30], [607, 30], [610, -28]], f), y: 0 };
-    const F0 = mrFaces([[598, { smile: 0.30, press: 0.45, lidU: 1.08, lidL: 0.2, skew: 0.35, browOut: 0.3 }], [606, { smile: 0.22, press: 0.6, lidU: 1.04, lidL: 0.25, browPinch: 0.25, skew: 0.45 }], [613, { smile: 0.10, open: 0.20, press: 0.0, lidU: 1.12, browIn: 0.45, browOut: 0.35, mL: -0.25, mR: -0.25 }], [620, { smile: 0.16, open: 0.14, lidU: 1.1, browIn: 0.35, browOut: 0.3, mL: -0.2, mR: -0.2 }], [625, { ...PCB_.sly, smile: 0.6 }], [629, { ...PCB_.sly, smile: 0.8, cheek: 0.65, browOutR: 0.9, browInR: 0.5, tw: 0.6 }]]);
+    const Hd = { x: mrV([[596, 500], [604, 520], [612, 530], [620, 566], [624, 570], [629, 548]], f), y: mrV([[596, 430], [603, 452], [608, 440], [618, 458], [624, 452], [629, 420]], f) };
+    const eyeT = write > 0 && write < 1 ? mrPen(MRCH.neu, write) : { x: mrV([[598, -30], [605, 30], [608, 0], [626, 20], [629, 0]], f), y: 0 };
+    const F0 = mrFaces([[598, { smile: 0.30, press: 0.45, lidU: 1.1, lidL: 0.12, skew: 0.35, browOut: 0.3 }], [606, { smile: 0.22, press: 0.6, lidU: 1.08, lidL: 0.16, browPinch: 0.25, skew: 0.45 }], [613, { smile: 0.10, open: 0.20, press: 0.0, lidU: 1.14, browIn: 0.45, browOut: 0.35, mL: -0.25, mR: -0.25 }], [620, { smile: 0.16, open: 0.14, lidU: 1.12, browIn: 0.35, browOut: 0.3, mL: -0.2, mR: -0.2 }], [625, { ...PCB_.sly, lidU: 1.0, smile: 0.6 }], [629, { ...PCB_.sly, lidU: 1.0, smile: 0.8, cheek: 0.65, browOutR: 0.9, browInR: 0.5, tw: 0.6 }]]);
     const face = mrAll(F0, f);
-    Object.assign(face, { yaw: mrV([[598, -0.06], [608, 0.08], [613, -0.04], [622, 0.12], [629, 0.02]], f), pitch: mrV([[598, 0.14], [604, 0.22], [612, 0.19], [622, 0.21], [629, 0.06]], f), roll: mrV([[598, 0.06], [606, 0.12], [614, -0.06], [622, -0.10], [629, -0.04]], f), lookX: clamp(eyeT.x / 90, -0.4, 0.4), lookY: mrV([[598, 0.45], [622, 0.50], [627, 0.20], [629, 0.02]], f), blink: mrBlinkAt(f, [599]) });
+    Object.assign(face, { yaw: mrV([[598, -0.06], [608, 0.04], [613, -0.04], [622, 0.12], [629, 0.02]], f), pitch: mrV([[598, 0.12], [604, 0.18], [612, 0.16], [622, 0.18], [629, 0.05]], f), roll: mrV([[598, 0.05], [606, 0.10], [614, -0.06], [622, -0.09], [629, -0.04]], f), lookX: clamp(eyeT.x / 90, -0.4, 0.4), lookY: mrV([[598, 0.42], [622, 0.46], [627, 0.18], [629, 0.02]], f), conv: 0.06 });
     // shoulders and chest behind the board
-    const B = { x: (Hd.x - 540) / 1.62 * 1.0, y: mrV([[598, 0], [605, 14], [615, 6], [624, 12], [629, -4]], f), tilt: (Hd.x - 540) * 0.00022, tw: 0.12, shL: 8, shR: 16 + 8 * Math.sin(f * 0.5) * (f < 608 ? 1 : 0), br: Math.sin(t * 2.15), sway: 4 * Math.sin(t * 6), apr: 0 };
-    const M = { x: 540, y: oy + 0, k: 1.75 }; M.y = Hd.y + 760 * M.k;                                              // the man, placed by his eyes
-    ctx.save(); mrCam(ctx, M);
-    const head = { x: (Hd.x - M.x) / M.k, y: -760, s: 1.0 };
-    B.x = head.x * 0.8;
-    mrMan(ctx, t, { B, head, face, arms: [] });
-    ctx.restore();
-    // the upper arms belong behind the board: elbows come to rest on the counter
-    const Fm = mrFrameOf(B), toMan = (x, y) => [(x - M.x) / M.k, (y - M.y) / M.k], elbR = toMan(1010 + 6 * Math.sin(f * 0.13), 1215);
-    const elbL = wx => toMan(62 + ((wx ?? -200) * M.k + M.x - 300) * 0.16, 1222);
-    ctx.save(); mrCam(ctx, M); for (const [sd, E] of [[-1, elbL()], [1, elbR]]) { const S = mrShoulder(B, Fm, sd); mrUpper(ctx, { S, E, ez: 0, side: sd }); } ctx.restore();
-    // the counter edge the board stands on
-    ctx.save(); ctx.translate(540, 1384); ctx.scale(1.9, 1.9); pcStallCounter(ctx, t, { board: false, tray: false, scale: false, jars: false }); ctx.restore();
-    mrTray(ctx, 80, 1236, 1.55);
-    mrShadow(ctx, bx + 20, by + 4, 360, 36, 0.65);
+    const B = { x: 0, y: mrV([[598, 0], [605, 14], [615, 6], [624, 12], [629, -4]], f), tilt: (Hd.x - 540) * 0.00022, tw: 0.12, shL: 16 + 8 * Math.sin(f * 0.5) * (f < 606 ? 1 : 0), shR: 8, br: Math.sin(t * 2.15), sway: 4 * Math.sin(t * 6), apr: 0 };
+    const M = { x: 540, y: 0, k: 1.75 }; M.y = Hd.y + 760 * M.k;                                              // the man, placed by his eyes
+    const head = { x: (Hd.x - M.x) / M.k, y: -760, s: 1.0 }; B.x = head.x * 0.8;
+    ctx.save(); mrCam(ctx, M); mrMan(ctx, t, { B, head, face, arms: [] }); ctx.restore();
+    // the upper arms belong behind the board: both elbows come to rest on the counter
+    const Fm = mrFrameOf(B), toMan = (x, y) => [(x - M.x) / M.k, (y - M.y) / M.k], elbR = toMan(52, 1340), elbL = toMan(1040 + 8 * Math.sin(f * 0.21) * (f < 624 ? 1 : 0), 1340);
+    ctx.save(); mrCam(ctx, M); for (const [sd, E] of [[-1, elbR], [1, elbL]]) mrUpper(ctx, { S: mrShoulder(B, Fm, sd), E, ez: 0, side: sd }); ctx.restore();
+    // the counter the board stands on
+    ctx.save(); ctx.translate(540, 1350); ctx.scale(1.9, 1.9); pcStallCounter(ctx, t, { board: false, tray: false, scale: false, jars: false }); ctx.restore();
+    mrShadow(ctx, bx + 20, by + 4, 372, 38, 0.7);
+    // screen-left hand steadies the board: behind it, thumb over the frame
+    const edge = bx - 102 * bs, tip = toMan(edge + 36, by - 96 * bs + 3 * Math.sin(f * 0.23));
+    const gA = MRGRIP.a[0] - 0.12, go = { s: MRKS, a: gA, roll: MRGRIP.roll, pitch: MRGRIP.pitch, h: 1, K: 'm', p: KH.live(MRP.grip2, t, 0.012) }, goff = mrOff(go, 'thumb');
+    const AH = mrArmE(mrShoulder(B, Fm, -1), elbR, Object.assign({ x: tip[0] - goff[0], y: tip[1] - goff[1], z: 0 }, go), -1);
+    ctx.save(); mrCam(ctx, M); mrFore(ctx, AH, t); ctx.restore();
     mrBoard(ctx, bx, by, bs, { wipe, write });
-    // hands: he leans on the counter, his elbows on it, both arms from his own shoulders
-    ctx.save(); mrCam(ctx, M);
-    // screen-right hand holds the board steady by its side (thumb behind, fingers over the edge)
-    { const g = toMan(bx + 92 * bs, by - mrV([[598, 104], [606, 108], [629, 104]], f) * bs), o = { s: MRKS, a: 3.22 + 0.025 * Math.sin(f * 0.2), roll: 0.2, pitch: 0.05, h: -1, K: 'm', p: KH.live(MRP.grip, t, 0.02) }, off = mrOff(o, 'index');
-        const A = mrArmE(mrShoulder(B, Fm, 1), elbR, Object.assign({ x: g[0] - off[0], y: g[1] - off[1], z: 80 }, o), 1);
-        KH.ks(ctx); KH.draw(ctx, [{ G: A.G, S: SKD.billy, ink: 2.6 }], { lt: MRLDIR }); mrForeEnd(ctx, A); }
-    // screen-left hand rubs out with the pads of the fingers, then writes with the chalk
-    { const wq = mrWipeAt(wipe), rub = [ox + wq[0] * bs, oy + wq[1] * bs], pen = mrPen(MRCH.neu, write), tip = [ox + pen.x * bs, oy + pen.y * bs - 16 * pen.up];
-        const k1 = smoother(span(f, 607.5, 610.5)), k2 = smoother(span(f, 624.5, 629)), enter = 1 - smoother(span(f, 596, 600));
-        const roll = lerp(lerp(0.12, 0.55, k1), 0.4, k2), a = lerp(lerp(-0.62 + 0.14 * Math.sin(wipe * 14), -0.88 + 0.07 * Math.sin(write * 11), k1), -0.9, k2), p = KH.mix(MRP.wipe, MRP.chalk, k1), o = { s: MRKS * 0.98, a, roll, pitch: lerp(0.05, 0.3, k1), h: 1, K: 'm', p: KH.live(p, t, 0.012) };
-        const G0 = KH.hand(Object.assign({}, o, { x: 0, y: 0 })), t0 = G0.tip(0), t4 = G0.tip(4), grip = [(t0[0] + t4[0]) / 2, (t0[1] + t4[1]) / 2], pads = [(G0.tip(0)[0] + G0.tip(1)[0]) / 2, (G0.tip(0)[1] + G0.tip(1)[1]) / 2];
-        const cdir = [Math.cos(-1.05), Math.sin(-1.05)], clen = 40;
-        const wW = [toMan(...rub)[0] - pads[0], toMan(...rub)[1] - pads[1]], tp = toMan(...tip), wC = [tp[0] - cdir[0] * clen - grip[0], tp[1] - cdir[1] * clen - grip[1]];
-        const lift = toMan(tip[0] - 60, tip[1] + 90), wL = [lift[0] - grip[0], lift[1] - grip[1]];
-        let wx = lerp(wW[0], wC[0], k1), wy = lerp(wW[1], wC[1], k1); wx = lerp(wx, wL[0], k2) - enter * 90; wy = lerp(wy, wL[1], k2) + enter * 50 - 20 * Math.sin(Math.PI * k1);
-        const A = mrArmE(mrShoulder(B, Fm, -1), elbL(wx), Object.assign({ x: wx, y: wy, z: 110 }, o), -1);
-        const a0 = A.G.tip(0), a4 = A.G.tip(4), gx = (a0[0] + a4[0]) / 2, gy = (a0[1] + a4[1]) / 2;
-        const chalk = k1 > 0.25 ? [{ z: (a0[2] + a4[2]) / 2 + 2, draw: c => { c.save(); c.translate(gx, gy); c.rotate(-1.05); c.beginPath(); c.roundRect(-30, -7, 30 + clen, 14, 5); c.fillStyle = lg(c, 0, -7, 0, 7, [[0, '#fff4c8'], [0.55, '#f2d27c'], [1, '#a8823c']]); c.fill(); ink(c, 2.2); c.restore(); } }] : [];
+    ctx.save(); mrCam(ctx, M); mrGripFront(ctx, AH, toMan(edge, 0)[0], t);
+    // screen-right hand: wipes with the flat of the fingers, leaves the clean slate, then chalks from below and to the right of each figure
+    { const wq = mrWipeAt(wipe), rub = [ox + wq[0] * bs, oy + wq[1] * bs], pen = mrPen(MRCH.neu, write), tipP = [ox + pen.x * bs, oy + pen.y * bs - 14 * pen.up];
+        const away = [948, 1058], k0 = smoother(span(f, 605.5, 607.8)), k1 = smoother(span(f, 607.8, 610)), k2 = smoother(span(f, 623.5, 627.5)), enter = 1 - smoother(span(f, 596.5, 599.5));
+        const cdir = [-0.64, -0.77], clen = 74, wo = { s: MRKS, a: -2.5, roll: -0.25, pitch: 0.05, h: -1, K: 'm', p: MRP.wipe }, co = { s: MRKS, a: -2.35, roll: -1.25, pitch: 0.2, h: -1, K: 'm', p: MRP.chalk };
+        const w1 = mrOff(wo, 'pads'), w2 = mrOff(co, 'pinch'), rm = toMan(...rub), am = toMan(...away), g = toMan(tipP[0] - cdir[0] * clen, tipP[1] - cdir[1] * clen);
+        const Wr = [rm[0] - w1[0] + enter * 80, rm[1] - w1[1] + enter * 40], Wa = [am[0] - w2[0], am[1] - w2[1]], Wc = [g[0] - w2[0], g[1] - w2[1]];
+        let W = v2(Wr, Wa, k0); W = v2(W, Wc, k1); W = v2(W, Wa, k2);
+        const inChalk = Math.min(k0, 1), o = { z: 0, a: mrAng(wo.a, co.a, inChalk) + 0.05 * Math.sin(write * 16) * k1 * (1 - k2), roll: lerp(wo.roll, co.roll, inChalk), pitch: lerp(wo.pitch, co.pitch, inChalk), h: -1, p: KH.live(KH.mix(MRP.wipe, MRP.chalk, inChalk), t, 0.008) };
+        const A = mrArmE(mrShoulder(B, Fm, 1), elbL, Object.assign({ x: W[0], y: W[1] }, o), 1);
+        const a0 = A.G.tip(0), a4 = A.G.tip(4), gx = (a0[0] + a4[0]) / 2, gy = (a0[1] + a4[1]) / 2, ang = Math.atan2(cdir[1], cdir[0]);
+        const chalk = f > 606.5 ? [{ z: (a0[2] + a4[2]) / 2 + 2, draw: c => { c.save(); c.translate(gx, gy); c.rotate(ang); c.beginPath(); c.roundRect(-24, -6.5, 24 + clen / M.k, 13, 5); c.fillStyle = lg(c, 0, -7, 0, 7, [[0, '#fff4c8'], [0.55, '#f2d27c'], [1, '#a8823c']]); c.fill(); ink(c, 2.2); c.restore(); } }] : [];
         mrFore(ctx, A, t, chalk);
     }
     ctx.restore();
-    // chalk dust: a cloud where he rubs, crumbs falling from the point
-    if (wipe > 0 && wipe < 1) { const q = mrWipeAt(wipe); for (let i = 0; i < 3; i++) mrDust(ctx, ox + q[0] * bs, oy + q[1] * bs + 20, clamp(wipe * 1.3 - i * 0.18), 90, 30 + i); }
-    mrDust(ctx, ox, oy + 40, span(f, 607.5, 622), 150, 41);
-    if (write > 0) for (let i = 0; i < 16; i++) { const born = 610.5 + i * 0.84, age = f - born; if (age < 0 || age > 14) continue; const q = mrPen(MRCH.neu, span(born, 610.5, 624)); ctx.fillStyle = `rgba(248,214,124,${0.9 * (1 - age / 14)})`; ellipse(ctx, ox + q.x * bs + (hash(i) - 0.5) * age * 4, oy + q.y * bs + 10 + 0.9 * age * age, 3.4 + 2 * hash(i + 2), 3.4); ctx.fill(); }
+    // chalk dust: grains off the wiping fingers, crumbs falling from the point
+    if (wipe > 0 && wipe < 1) { const q = mrWipeAt(wipe); for (let i = 0; i < 3; i++) mrDust(ctx, ox + q[0] * bs, oy + q[1] * bs + 20, clamp(wipe * 1.3 - i * 0.18), 80, 30 + i); }
+    mrDust(ctx, ox, by - 8, span(f, 605.5, 620), 120, 41);
+    if (write > 0) for (let i = 0; i < 16; i++) { const born = 610 + i * 0.84, age = f - born; if (age < 0 || age > 12) continue; const q = mrPen(MRCH.neu, span(born, 610, 623.5)); ctx.fillStyle = `rgba(248,214,124,${0.85 * (1 - age / 12)})`; ellipse(ctx, ox + q.x * bs + (hash(i) - 0.5) * age * 4, oy + q.y * bs + 10 + 0.9 * age * age, 2.2 + 1.4 * hash(i + 2), 2.2); ctx.fill(); }
     mrAir(ctx, t, 1000, 300, 0.9);
+}
+// the board in his hands and on the counter: its bottom edge stands at y = -18, near the front of the counter top
+const mrBoardXY = f => { const kn = f - 635; let y = mrV([[622, -78], [628, -78], [632, -150], [635, -18], [646, -18]], f), tilt = mrV([[628, -0.04], [632, -0.08], [635, 0.012], [638, -0.006], [641, 0]], f), x = mrV([[628, 8], [632, 4], [635, 0], [646, 0]], f); if (kn > 0 && kn < 8) y -= 9 * Math.abs(Math.sin(kn * 0.62)) * Math.exp(-kn / 3); return { x, y, tilt }; };
+let MRQB = null;
+function mrQB() {
+    if (MRQB) return MRQB;
+    const body = mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [
+        [622, 30, 8, 0.034, 0.34, 4, 10], [628, 30, 6, 0.034, 0.34, 4, 10], [631.5, 16, -16, 0.016, 0.20, 22, 30], [635, 22, 38, 0.040, 0.30, -6, -10], [638, 18, 32, 0.034, 0.26, -4, -6], [646, -12, -26, -0.030, -0.14, 34, 20], [650, -16, -30, -0.036, -0.18, 38, 24], [656, -6, -20, -0.014, -0.06, 20, 10], [662, 2, -22, 0.004, 0.0, 26, 14], [668, 4, -22, 0.006, 0, 26, 14]]);
+    const head = mrTab(['x', 'y', 's'], [[622, 26, 6, 1], [628, 26, 4, 1], [632, 8, -20, 1.0], [636, 18, 32, 1.02], [639, 14, 24, 1.02], [647, -10, -24, 1.05], [652, -12, -20, 1.05], [657, -2, -10, 1.04], [662, 2, -16, 1.055], [668, 2, -16, 1.055]]);
+    const look = mrTab(['yaw', 'pitch', 'roll'], [[622, 0.22, 0.14, 0.05], [628, 0.16, 0.10, 0.02], [632, 0.0, -0.08, -0.04], [636, 0.08, 0.18, 0.05], [640, 0.06, 0.08, 0.03], [647, -0.16, -0.12, -0.09], [652, -0.18, -0.11, -0.10], [657, 0.08, -0.04, 0.0], [662, 0.16, -0.06, 0.08], [668, 0.16, -0.06, 0.08]]);
+    const eyes = mrTab(['lx', 'ly'], [[622, 0.3, 0.35], [627, -0.05, 0.05], [634, 0.0, 0.3], [639, -0.3, 0.05], [642, -0.5, 0.02], [650, -0.46, 0.02], [654, 0.35, 0.0], [662, 0.1, 0.02], [668, 0.1, 0.02]]);
+    const face = mrFaces([
+        [622, { ...PCB_.sly, lidU: 1.0 }], [628, PCB_.pleased], [632, { smile: 0.55, cheek: 0.5, open: 0.34, lidU: 1.1, browIn: 0.5, browOut: 0.6, tw: 0.2 }], [636, { smile: 0.8, cheek: 0.7, press: 0.2, lidU: 1.0, lidL: 0.25, browOut: 0.3, tw: 0.7 }],
+        [644, { ...PCB_.welcome, lidL: 0.22, lidU: 1.08, cheek: 0.7, open: 0.8, browOut: 1.0, browIn: 0.75, tw: 0.9 }], [650, { ...PCB_.welcome, lidL: 0.25, lidU: 1.05, cheek: 0.75, open: 0.45, tw: 0.3 }], [655, { ...PCB_.welcome, lidL: 0.22, lidU: 1.08, cheek: 0.7, open: 0.72, tw: 0.7 }], [662, { ...PCB_.broad, lidL: 0.3, lidU: 1.0, cheek: 0.7, open: 0.45, tw: 0.4 }], [668, { ...PCB_.broad, lidL: 0.3, lidU: 1.0 }]]);
+    // after the knock the hands let go and open wide
+    const openR = mrJoint([[636, -440, -290, -300, -150, 0.0, 0.6, 0.2, 90], [642, -414, -292, -352, -330, -1.9, 1.9, 0.25, 130], [649, -322, -240, -352, -470, -2.12, 2.85, 0.3, 140], [653, -328, -246, -366, -486, -2.24, 2.95, 0.3, 140], [659, -318, -236, -346, -462, -2.08, 2.8, 0.3, 140], [662, -320, -238, -350, -468, -2.12, 2.82, 0.3, 140], [668, -320, -238, -350, -468, -2.12, 2.82, 0.3, 140]], [[636, 'grip2'], [644, 'open'], [668, 'open']], 1, body, -1);
+    const openL = mrJoint([[636, 440, -290, 300, -150, 3.14, 0.6, 0.2, 90], [642, 418, -286, 362, -290, 4.9, 1.9, 0.25, 130], [649, 332, -232, 356, -384, 5.5, 2.85, 0.35, 140], [653, 338, -236, 372, -394, 5.62, 2.95, 0.35, 140], [659, 326, -228, 350, -374, 5.46, 2.8, 0.35, 140], [662, 330, -230, 355, -380, 5.5, 2.82, 0.35, 140], [668, 330, -230, 355, -380, 5.5, 2.82, 0.35, 140]], [[636, 'grip2'], [644, 'open'], [668, 'open']], -1, body, 1);
+    // while he has it: hands at its sides, behind it, thumbs over the frame
+    const arm = (side, open) => (f, t, S) => {
+        const q = mrBoardXY(f), a = side < 0 ? MRGRIP.a[0] - 0.1 : MRGRIP.a[1] + 0.1, o = { s: MRKS, a, roll: MRGRIP.roll, pitch: MRGRIP.pitch, h: -side, K: 'm', p: MRP.grip2 }, off = mrOff(o, 'thumb');
+        const W = [q.x + side * 108 - off[0], q.y - 128 - off[1]], E = mrIK2(S, W, MRL1, 236, side), H = { x: W[0], y: W[1], z: 0, a, roll: o.roll, pitch: o.pitch, h: o.h, p: KH.live(MRP.grip2, t, 0.012) };
+        const w = smoother(span(f, 637, 645)); if (w <= 0) return { E, H };
+        const j = open(f, t, S);
+        return { E: v2(E, j.E, w), H: { x: lerp(H.x, j.H.x, w), y: lerp(H.y, j.H.y, w), z: lerp(0, j.H.z, w), a: mrAng(H.a, j.H.a, w), roll: lerp(H.roll, j.H.roll, w), pitch: lerp(H.pitch, j.H.pitch, w), h: H.h, p: KH.mix(MRP.grip2, j.H.p, w) } };
+    };
+    return MRQB = { body, head, look, eyes, face, blinks: [], quick: [628], R: arm(-1, openR), L: arm(1, openL) };
 }
 function mrShotC2c(ctx, t) {
     const f = t * 60, Q = mrQB(), St = mrState(Q, t, f);
@@ -639,27 +654,24 @@ function mrShotC2c(ctx, t) {
     mrBackground(ctx, t, 6, 0, 1.08);
     ctx.save(); mrCam(ctx, C); pcStallBack(ctx, t, {});
     const hop = f > 635 ? Math.abs(Math.sin((f - 635) * 0.62)) * Math.exp(-(f - 635) / 5) : 0;
-    const q = mrBoardXY(f);
-    const board = c => mrBoard(c, q.x, q.y, 1.34, { wipe: 1, write: 1, tilt: q.tilt });
-    // while he holds it, the fingers sit exactly over the top corners; then the hands let go and fly open
-    const hw = 1 - smoother(span(f, 636.5, 642));
-    let [Ra, La] = St.arms;
-    if (hw > 0) { const grab = (A0, side, pole) => { const H = A0.H, a = side < 0 ? 0.04 : 3.1, o = { s: MRKS, a, roll: 0.1, pitch: 0.1, h: -side, K: 'm', p: H.p }, off = mrOff(o, 'index'), c = Math.cos(q.tilt), sn = Math.sin(q.tilt), cx = side * 94, cy = -108, tx = q.x + cx * c - cy * sn - off[0], ty = q.y + cx * sn + cy * c - off[1];
-            const W = { x: lerp(H.x, tx, hw), y: lerp(H.y, ty, hw), z: H.z, a: H.a + mrWrap(a - H.a) * hw, roll: lerp(H.roll, 0.1, hw), pitch: lerp(H.pitch, 0.1, hw), h: H.h, p: H.p }; const A = mrArmGeo(mrShoulder(St.B, St.F, side), W, side, mrPole(pole, f)); A.H = H; return A; };
-        Ra = grab(Ra, -1, Q.poleR); La = grab(La, 1, Q.poleL); St.arms = [Ra, La]; }
+    const q = mrBoardXY(f), bs = 1.34, down = 1 - clamp((-18 - q.y) / 90);
     mrMan(ctx, t, St);
     pcStallCounter(ctx, t, { board: false, tray: false, scale: false });
-    mrTray(ctx, 292, -88 - 3 * jolt, 1.0, [], hop);
-    mrShadow(ctx, q.x + 8, -84, 150 * (1.2 - clamp((-90 - q.y) / 260)), 18, 0.7 * (1 - clamp((-90 - q.y) / 240)));
-    if (f < 639) mrHoldBoth(ctx, Ra, La, t, board); else { board(ctx); mrFore(ctx, Ra, t); mrFore(ctx, La, t); }
-    mrDust(ctx, q.x - 128, -88, span(f, 635, 652), 130, 7); mrDust(ctx, q.x + 128, -88, span(f, 635.5, 654), 130, 9);
+    mrTray(ctx, 300, -88 - 3 * jolt, 1.0, [], hop);
+    // it stands on the counter: a wide soft shadow and a hard dark line under the frame
+    mrShadow(ctx, q.x + 14, -12, 176 - 30 * (1 - down), 22, 0.35 + 0.45 * down);
+    ctx.fillStyle = `rgba(16,6,8,${0.62 * down})`; ellipse(ctx, q.x + 4, -16, 138, 6); ctx.fill();
+    const [Ra, La] = St.arms, board = () => mrBoard(ctx, q.x, q.y, bs, { wipe: 1, write: 1, tilt: q.tilt });
+    if (f < 644) { mrFore(ctx, Ra, t); mrFore(ctx, La, t); board(); mrGripFront(ctx, Ra, q.x - 102 * bs, t); mrGripFront(ctx, La, q.x + 102 * bs, t); }
+    else { board(); mrFore(ctx, Ra, t); mrFore(ctx, La, t); }
+    mrDust(ctx, q.x - 128, -20, span(f, 635, 650), 110, 7); mrDust(ctx, q.x + 128, -20, span(f, 635.5, 652), 110, 9);
     ctx.restore();
     mrAir(ctx, t, 940, 380, 1.05);
     // customers come up to the counter, their backs to us
     const c1 = easeOut(span(f, 638, 668), 2), c2 = easeOut(span(f, 644, 674), 2), bob = (p, k) => 14 * Math.abs(Math.sin(f * 0.21 + p)) * (1 - k);
-    mrPerson(ctx, 1, lerp(-360, 110, c1), 1612 - bob(0, c1), 1.06, 0.05);
-    mrPerson(ctx, 2, lerp(1440, 968, c2), 1658 - bob(1.6, c2), 1.02, -0.05);
-    mrPerson(ctx, 3, lerp(1500, 660, easeOut(span(f, 648, 678), 2)), 1936 - bob(2.4, 0.3), 0.9, -0.03);
+    mrPerson(ctx, 1, lerp(-360, 110, c1), 1700 - bob(0, c1), 1.06, 0.05);
+    mrPerson(ctx, 2, lerp(1440, 968, c2), 1740 - bob(1.6, c2), 1.02, -0.05);
+    mrPerson(ctx, 3, lerp(1500, 660, easeOut(span(f, 648, 678), 2)), 1980 - bob(2.4, 0.3), 0.9, -0.03);
 }
 
 function merchantInit() {

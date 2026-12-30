@@ -13,6 +13,6 @@ function textInit() {
     // the story
     cap(4.80, 7.10, ['BRADFORD, ENGLAND', 'OCTOBER 30, 1858'], ['OCTOBER', '30', '1858'], { y: 1400, size: 66, hlCol: GOLD });
     cap(7.62, 9.18, ['THE CANDIES', 'LOOKED DIFFERENT.'], ['DIFFERENT'], { y: 1505, size: 70 });
-    cap(9.36, 10.96, ['SO HE SOLD THEM', 'CHEAPER.'], ['CHEAPER'], { y: 1505, size: 70 });
+    cap(9.36, 10.92, ['SO HE SOLD THEM', 'CHEAPER.'], ['CHEAPER'], { y: 1505, size: 70 });
     cap(11.12, 13.95, ['NEARLY 1,000 CANDIES', 'WERE SOLD.'], ['1000'], { y: 1510, size: 66 });
 }

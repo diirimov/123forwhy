@@ -13,7 +13,30 @@ const mtBlur = (src, r, pad = 0) => { const c = mkCanvas(src.width, src.height),
 const mtSoft = (key, w, h, r, paint, pad) => MT.c[key] || (MT.c[key] = (() => { const c = mkCanvas(w, h); paint(c.getContext('2d')); return mtBlur(c, r, pad); })());
 const mtDir = a => [Math.cos(a), Math.sin(a)];
 const mtD = Math.PI / 180;
-const mtCandy = (ctx, x, y, r, i, rot = 0, sq = 1, ang = 0) => { ctx.save(); ctx.translate(x, y); if (sq !== 1) { ctx.rotate(ang); ctx.scale(1, sq); ctx.rotate(-ang); } pcCandySprite(ctx, 0, 0, r, i, 0, rot); ctx.restore(); };
+// a rounded boiled sweet in three layers: the sugar side (fixed), the swirl on the domed top (turns), the dome's shade and gloss (fixed to the lantern)
+function mtSweetParts() {
+    if (MT.sw) return MT.sw;
+    const E = (x, cx, cy, rx, ry) => { x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, TAU); };
+    const base = mkCanvas(160, 160), b = base.getContext('2d');
+    const side = () => { b.beginPath(); b.ellipse(80, 74, 62, 52, 0, Math.PI, TAU); b.lineTo(142, 90); b.ellipse(80, 90, 62, 50, 0, 0, Math.PI); b.closePath(); };
+    side(); b.fillStyle = lg(b, 18, 0, 142, 0, [[0, '#7a5c4a'], [0.28, '#d8c4a0'], [0.55, '#f0e0bc'], [0.82, '#b89a74'], [1, '#5c4036']]); b.fill();
+    b.save(); side(); b.clip(); b.fillStyle = '#2a1618'; for (let i = 0; i < 6; i++) { const x0 = 26 + i * 22; b.beginPath(); b.moveTo(x0, 70); b.quadraticCurveTo(x0 + 10, 110, x0 + 2, 146); b.lineTo(x0 + 9, 146); b.quadraticCurveTo(x0 + 20, 108, x0 + 9, 70); b.closePath(); b.fill(); }
+    b.fillStyle = lg(b, 0, 86, 0, 142, [[0, 'rgba(36,10,22,0)'], [1, 'rgba(36,10,22,0.72)']]); b.fillRect(0, 60, 160, 100); b.fillStyle = 'rgba(255,168,90,0.40)'; E(b, 112, 128, 30, 9); b.fill(); b.restore(); side(); ink(b, 4.6);
+    const swirl = mkCanvas(128, 128), w = swirl.getContext('2d'); w.translate(64, 64); pcSwirl(w, 60, 0, ['#f6ead0', '#1c1014'], 6);
+    const gloss = mkCanvas(160, 160), g = gloss.getContext('2d');
+    g.save(); E(g, 80, 73, 61.5, 50.5); g.clip(); g.fillStyle = rg(g, 58, 50, 4, 92, [[0, 'rgba(255,244,214,0.42)'], [0.34, 'rgba(255,232,190,0.04)'], [0.68, 'rgba(60,18,30,0.26)'], [1, 'rgba(22,6,20,0.74)']]); g.fillRect(0, 0, 160, 160);
+    g.fillStyle = 'rgba(255,170,90,0.30)'; E(g, 104, 104, 40, 15); g.fill(); g.restore();
+    E(g, 80, 73, 61.5, 50.5); ink(g, 3.2);
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(255,253,244,0.92)'; g.lineWidth = 8; g.beginPath(); g.ellipse(80, 73, 46, 36, 0, Math.PI * 1.10, Math.PI * 1.42); g.stroke(); g.lineWidth = 5; g.beginPath(); g.ellipse(80, 73, 46, 36, 0, Math.PI * 1.50, Math.PI * 1.57); g.stroke(); g.fillStyle = 'rgba(255,255,250,0.95)'; E(g, 62, 52, 6, 4.4); g.fill();
+    return (MT.sw = { base, swirl, gloss });
+}
+// (x, y) the middle of the sweet, r its half width; rot turns the swirl (and rocks the sweet a little); sq squashes it while it tumbles
+const mtCandy = (ctx, x, y, r, i, rot = 0, sq = 1, ang = 0) => {
+    const S = mtSweetParts(), k = r / 62, lean = 0.22 * Math.sin(rot * 1.3 + i);
+    ctx.save(); ctx.translate(x, y); if (sq !== 1) { ctx.rotate(ang); ctx.scale(1, sq); ctx.rotate(-ang); } ctx.rotate(lean); ctx.scale(k, k);
+    ctx.drawImage(S.base, -80, -82); ctx.save(); ctx.translate(0, -9); ctx.scale(1, 0.82); ctx.rotate(rot + i * 0.52); ctx.drawImage(S.swirl, -61, -61, 122, 122); ctx.restore(); ctx.drawImage(S.gloss, -80, -82);
+    ctx.restore();
+};
 const mtShade = (ctx, x, y, rx, ry, a) => { ctx.fillStyle = rg(ctx, x, y, 0, rx, [[0, `rgba(16,6,8,${a})`], [0.6, `rgba(16,6,8,${a * 0.6})`], [1, 'rgba(16,6,8,0)']]); ctx.save(); ctx.translate(x, y); ctx.scale(1, ry / rx); ctx.translate(-x, -y); ctx.fillRect(x - rx, y - rx, rx * 2, rx * 2); ctx.restore(); };
 
 // the face rig blurs its soft shadows: on a canvas only as large as the head that costs a fifth of what it costs on the frame
@@ -26,6 +49,9 @@ const mtKidHead = (ctx, id, x, y, s, face, Lt, t, o) => mtLocal(ctx, 'mtH' + id 
 
 // a near soft layer that drifts: painted with a margin of 120 px all round so that no edge ever shows
 const mtNear = (ctx, key, r, dx, dy, paint) => ctx.drawImage(mtSoft(key, W + 240, H + 240, r, x => { x.translate(120, 120); paint(x); }), dx - 120, dy - 120);
+
+// litLayer composites at identity: carry the shot's own camera into it
+const mtLit = (ctx, draw, L) => { const m = ctx.getTransform(); litLayer(ctx, a => { a.setTransform(m); draw(a); }, L); };
 
 // ---------------------------------------------------------------- the world behind: painter A's market, blurred, with soft walkers
 function mtFallbackPlate() {
@@ -142,7 +168,7 @@ function mtHandle(c) {
 function mtArmScoop(ctx, grip, th, k, bend, squeeze = 0) {
     const o = mtHandOpt(th, k, bend); o.p = squeeze ? KH.mix(MT_GRIP, KH.P.fist, squeeze * 0.25) : MT_GRIP;
     const G = KH.pin(o, MT_GQ, grip);
-    litLayer(ctx, a => { KH.ks(a); KH.draw(a, [{ G, S: SKD.billy, ink: 2.6 }, { z: G.at([96, 0, -46])[2], draw: c => mtFrame(c, grip, th, k, () => mtHandle(c)) }], { lt: [0.62, -0.7] });
+    mtLit(ctx, a => { KH.ks(a); KH.draw(a, [{ G, S: SKD.billy, ink: 2.6 }, { z: G.at([96, 0, -46])[2], draw: c => mtFrame(c, grip, th, k, () => mtHandle(c)) }], { lt: [0.62, -0.7] });
         KH.sleeve(a, G, PCBC.shirt, { at: 228, cw: 84, w: 1.06, cuff: ['#ccc0a6', '#efe6ce', '#786c5a'], lt: [0.62, -0.7] });
         // the turns of the rolled cuff
         const A = o.arm.a, u = [-Math.cos(A), -Math.sin(A)], n = [-u[1], u[0]], P = (d, q) => [G.o.x + (u[0] * d + n[0] * q) * G.s, G.o.y + (u[1] * d + n[1] * q) * G.s];
@@ -151,14 +177,15 @@ function mtArmScoop(ctx, grip, th, k, bend, squeeze = 0) {
     return G;
 }
 // load heaped in the bowl (scoop space)
-const MTSLOT = [[-500, -26], [-446, -16], [-388, -14], [-330, -16], [-272, -24], [-228, -40], [-488, -62], [-432, -58], [-376, -62], [-318, -58], [-262, -66], [-458, -96], [-402, -102], [-346, -98], [-292, -100], [-428, -132], [-372, -138], [-320, -130], [-390, -168], [-524, -44]];
+const MTSLOT = [[-506, -30], [-444, -12], [-384, -24], [-322, -8], [-266, -30], [-222, -52], [-470, -56], [-410, -50], [-344, -64], [-296, -44], [-244, -88], [-438, -84], [-380, -96], [-312, -104], [-270, -128], [-356, -130], [-304, -156], [-246, -138], [-222, -104], [-528, -48]];
+const MTSIZE = [31, 36, 33, 37, 34, 30, 35, 31, 37, 33, 34, 36, 30, 35, 32, 34, 36, 31, 29, 28];
 
 // ================================================================ S1 · the heap on its wooden tray; the scoop bites and lifts
 const MT1 = { t0: 11.0294, t1: 11.9118, bite: 11.058, lift: 11.4606 };
 const mt1yb = d => lerp(806, 1256, d), mt1r = d => lerp(29, 38, d);
 const mt1H = (x, d) => 8 + 196 * Math.exp(-(((x - 420) / 320) ** 2)) * Math.exp(-(((d - 0.28) / 0.52) ** 2)) * (d >= 0.5 ? 0.56 : 1) + 46 * Math.exp(-(((x - 840) / 170) ** 2)) * (1 - d * 0.5);
 const mt1surf = (x, d) => mt1yb(d) - mt1H(x, d) - mt1r(d) * 0.3;
-const mt1Pose = t => { const K = [[11.0294, [712, 548, 127]], [11.067, [588, 706, 133], t => t], [11.125, [486, 862, 143], easeOut], [11.23, [436, 902, 157]], [11.36, [408, 904, 168]], [11.44, [412, 924, 171]], [11.4606, [420, 914, 171], easeIn], [11.536, [456, 788, 177], t => t], [11.64, [492, 686, 182], easeOut], [11.76, [508, 640, 184]], [11.9118, [522, 624, 182]]]; const v = track(t, K); return { b: [v[0], v[1]], th: v[2] * mtD }; };
+const mt1Pose = t => { const K = [[11.0294, [712, 548, 127]], [11.067, [588, 706, 133], t => t], [11.125, [486, 884, 140], easeOut], [11.23, [436, 934, 154]], [11.36, [406, 938, 168]], [11.44, [412, 952, 171]], [11.4606, [420, 940, 171], easeIn], [11.536, [456, 788, 177], t => t], [11.64, [492, 686, 182], easeOut], [11.76, [508, 640, 184]], [11.9118, [522, 624, 182]]]; const v = track(t, K); return { b: [v[0], v[1]], th: v[2] * mtD }; };
 const mt1Grip = t => { const P = mt1Pose(t), d = mtDir(P.th); return { grip: [P.b[0] - MT_BOWL * d[0], P.b[1] - MT_BOWL * d[1]], th: P.th }; };
 const mt1Slot = (t, j) => { const g = mt1Grip(t); return mtLoc(g.grip, g.th, 1, MTSLOT[j]); };
 function mt1Build() {
@@ -174,20 +201,59 @@ function mt1Build() {
     thrown.forEach((c, n) => { const h = k => hash(c.id * 2.9 + k), side = c.x < 452 ? -1 : 1, t0 = 11.052 + h(1) * 0.045; c.sim = mtFall({ t0, x: c.x, y: c.y, vx: side * (240 + 720 * h(2)) * (n % 4 === 0 ? 1.25 : 1), vy: -(1150 + 1500 * h(3)), rot: c.rot, w: side * (8 + 16 * h(4)), r: c.r }, x => Math.min(mt1surf(clamp(x, 60, 1030), c.d), 1300), 1.0); c.t0 = t0; });
     const burst = all.filter(c => !c.gather && c.top && !c.sim && c.d >= 0.25 && c.d <= 0.65 && c.x > 250 && c.x < 600).sort((a, b) => hash(a.id * 1.7) - hash(b.id * 1.7)).slice(0, 8);
     burst.forEach((c, n) => { const h = k => hash(c.id * 4.3 + k), side = c.x < 420 ? -1 : 1, t0 = 11.461 + h(1) * 0.02; c.sim = mtFall({ t0, x: c.x, y: c.y, vx: side * (120 + 380 * h(2)), vy: -(900 + 1100 * h(3)), rot: c.rot, w: side * (6 + 14 * h(4)), r: c.r }, x => Math.min(mt1surf(clamp(x, 60, 1030), c.d), 1300), 0.6); c.t0 = t0; thrown.push(c); });
+    // a few are shouldered up over the lip as the nose goes under them, ride there, and tumble when the scoop breaks out
+    const LIP = [[-556, -34, 11.135], [-512, -12, 11.15], [-468, 8, 11.17], [-540, -70, 11.19], [-418, 22, 11.20], [-486, -44, 11.23]];
+    const ride = [], pool = all.filter(c => !c.gather && !c.sim && c.top && c.d >= 0.4 && c.d <= 0.65 && c.x > 150 && c.x < 470).sort((a, b) => a.x - b.x);
+    LIP.forEach(([lx, ly, t0], n) => { const c = pool[n * 2 % pool.length]; if (!c || c.ride) return; const R = { c, t: t0, lx, ly, n }; c.ride = R; ride.push(R); });
+    // two of them drop back into the hollow on the lift, the others slide down into the bowl
+    for (const R of ride) if (R.n % 3 !== 2) { const tf = 11.50 + R.n * 0.034, p = mtLoc(mt1Grip(tf).grip, mt1Grip(tf).th, 1, [R.lx, R.ly]), d = 0.55 + 0.02 * R.n; R.tf = tf; R.sim = mtFall({ t0: tf, x: p[0], y: p[1], vx: -240 + 90 * R.n, vy: -160 - 40 * R.n, rot: R.c.rot, w: -8 + 4 * R.n, r: R.c.r }, x => mt1surf(clamp(x, 60, 1030), d) + 40, 0.7); }
     // the ones that spill off during the lift
     const drops = [[19, 11.515, -330, -120], [0, 11.575, -420, -40], [5, 11.625, 300, -360], [18, 11.685, -260, -260], [11, 11.79, -200, -80]].map(([j, t0, vx, vy], n) => { const p = mt1Slot(t0, j), d = [0.55, 0.64, 0.45, 0.6, 0.7][n]; return { j, t0, d, i: (j * 5 + 3) % 12, r: 34, sim: mtFall({ t0, x: p[0], y: p[1], vx, vy, rot: j, w: vx / 30, r: 34 }, x => mt1surf(clamp(x, 60, 1030), d), 0.9) }; });
-    return (MT.s1 = { all, gather, thrown, drops, dyn: new Set([...gather, ...thrown].map(c => c.id)) });
+    return (MT.s1 = { all, gather, thrown, drops, ride });
 }
-function mt1Heap(ctx, list, deep = 0) { for (const c of list) { ctx.fillStyle = 'rgba(18,6,10,0.6)'; ellipse(ctx, c.x - 6, c.y + c.r * 0.46, c.r * 1.10, c.r * 0.96); ctx.fill(); mtCandy(ctx, c.x, c.y, c.r, c.i, c.rot);
-    const v = 0.5 + 0.5 * noise1(c.x / 64 + c.y / 41, 7), h = hash((c.id || 0) * 9.1 + 3), sh2 = clamp((v - 0.45) * 0.9 + (h < 0.3 ? 0.16 : 0)); if (deep && sh2 > 0.02) { ctx.fillStyle = `rgba(40,12,22,${0.55 * sh2})`; ellipse(ctx, c.x, c.y, c.r * 1.03, c.r * 1.03); ctx.fill(); }
-    if (deep && h > 0.86) { ctx.fillStyle = 'rgba(255,226,170,0.30)'; ellipse(ctx, c.x - c.r * 0.2, c.y - c.r * 0.25, c.r * 0.55, c.r * 0.42); ctx.fill(); } if (deep && c.sh > 0.02) { ctx.fillStyle = `rgba(48,14,14,${0.36 * c.sh})`; ellipse(ctx, c.x, c.y, c.r * 1.03, c.r * 1.03); ctx.fill(); } } }
+// one sweet of the heap: its contact shadow, itself, and how deep in the pile it lies
+function mt1One(ctx, c, x, y, sh, rot, sq = 1, ang = 0, shadow = 1) {
+    if (shadow) { ctx.fillStyle = 'rgba(18,6,10,0.55)'; ellipse(ctx, x - 6, y + c.r * 0.50, c.r * 1.08, c.r * 0.84); ctx.fill(); }
+    mtCandy(ctx, x, y, c.r, c.i, rot, sq, ang);
+    if (sh > 0.03) { ctx.fillStyle = `rgba(42,12,22,${Math.min(0.66, sh)})`; ellipse(ctx, x, y + c.r * 0.03, c.r * 1.02, c.r * 0.99); ctx.fill(); }
+}
 // the light over the whole mound: warm on the crest that faces the lantern, cool and dark down the flanks
 function mt1Light(x) {
     x.save(); x.globalCompositeOperation = 'source-atop';
     x.fillStyle = rg(x, 560, 780, 60, 700, [[0, 'rgba(255,196,110,0.13)'], [0.4, 'rgba(255,170,90,0.04)'], [0.72, 'rgba(56,18,22,0.16)'], [1, 'rgba(22,12,44,0.40)']]); x.fillRect(0, 0, W, H);
     x.fillStyle = lg(x, 0, 1100, 0, 1290, [[0, 'rgba(30,10,18,0)'], [1, 'rgba(30,10,18,0.28)']]); x.fillRect(0, 0, W, H); x.restore();
 }
-const mt1Layer = list => { const c = mkCanvas(W, H), x = c.getContext('2d'); mt1Heap(x, list, 1); mt1Light(x); return c; };
+// the hollow the scoop leaves: the sweets inside it sink and fall into shadow, those just ahead of the nose are shoved up
+const MTCR = { x: 398, y: 878, rx: 206, ry: 104 };
+function mt1Dent(c, dig) {
+    const ex = (c.x - MTCR.x) / MTCR.rx, ey = (c.y - MTCR.y) / MTCR.ry, q = ex * ex + ey * ey, v = 0.5 + 0.5 * noise1(c.x / 64 + c.y / 41, 7), h = hash(c.id * 9.1 + 3);
+    let x = c.x, y = c.y, sh = c.sh * 0.34 + clamp((v - 0.45) * 0.7 + (h < 0.3 ? 0.12 : 0)) * 0.5, sink = 0;
+    if (q < 1) { const k = Math.pow(1 - q, 0.6); y += (104 * k + 10 * (h - 0.5)) * dig; x -= ex * 26 * k * dig; sh += 0.3 * k * dig; sink = k * dig; }
+    else if (q < 2.1) { const k = 1 - (q - 1) / 1.1, fr = c.x < MTCR.x ? 1 : 0.5; y -= 36 * k * fr * dig * (0.6 + h); x -= (c.x < MTCR.x ? 20 : -8) * k * dig; sh -= 0.12 * k * dig; }
+    return { x, y, sh, sink };
+}
+// one half of the heap (near or far of the scoop), drawn onto its own sheet and lit as a mound
+function mt1Half(ctx, key, t, lo, hi) {
+    const S = mt1Build(), c2 = pooled(key, W, H), x = c2.getContext('2d'), dig = smooth((t - 11.07) / 0.27);
+    for (const c of S.all) {
+        if (c.d < lo || c.d >= hi) continue;
+        if (c.gather && t >= c.gather.t) continue;
+        if (c.ride && t >= c.ride.t) continue;
+        if (c.sim && t >= c.t0) { const p = c.sim(t); if (!p.air) mtShade(x, p.x - 4, p.y + c.r * 0.6, c.r * 1.3, c.r * 0.7, 0.55); mt1One(x, c, p.x, p.y, 0, p.a, p.air ? 0.74 + 0.26 * Math.abs(Math.cos(p.a * 0.9)) : 1, p.a * 0.5, 0); continue; }
+        const p = mt1Dent(c, dig);
+        // the middle of the hollow is really emptied: those sweets go under the steel and out of sight, the wood shows
+        const qi = ((c.x - MTCR.x) / MTCR.rx) ** 2 + ((c.y - MTCR.y) / MTCR.ry) ** 2, gone = qi < 0.62 ? smooth(clamp((dig - 0.30 - 0.3 * hash(c.id * 5.3)) / 0.4)) : 0;
+        if (gone > 0.97) continue;
+        mt1One(x, p.sink > 0.4 || gone > 0 ? Object.assign({}, c, { r: c.r * (1 - 0.16 * p.sink) * (1 - gone) }) : c, p.x, p.y, p.sh, c.rot);
+        { const ex = (c.x - MTCR.x) / MTCR.rx, ey = (c.y - MTCR.y) / MTCR.ry, q = ex * ex + ey * ey; if (dig > 0 && q >= 1 && q < 1.9 && ey > 0.25 && c.top) { x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = `rgba(150,96,40,${0.42 * dig * (1.9 - q)})`; ellipse(x, p.x, p.y - c.r * 0.14, c.r * 0.9, c.r * 0.66); x.fill(); x.restore(); } }
+    }
+    mt1Light(x);
+    if (dig > 0) { x.save(); x.globalCompositeOperation = 'source-atop';
+        // the floor of the hollow in shadow, its near lip catching the lantern
+        x.translate(MTCR.x - 4, MTCR.y + 30); x.scale(1, 0.5); x.fillStyle = rg(x, 0, -26, 10, 196, [[0, `rgba(30,8,14,${0.42 * dig})`], [0.55, `rgba(34,10,16,${0.28 * dig})`], [1, 'rgba(34,10,16,0)']]); x.fillRect(-220, -260, 440, 520);
+        x.restore(); }
+    ctx.drawImage(c2, 0, 0);
+}
 function mt1Tray(ctx, part) {
     const back = [[104, 778], [976, 778]], front = [[2, 1270], [1086, 1270]];
     if (part === 'back') { mtShade(ctx, 540, 1300, 640, 190, 0.62);
@@ -199,12 +265,8 @@ function mt1Tray(ctx, part) {
         for (const X of [34, 1046]) { ctx.fillStyle = rg(ctx, X - 4, 1322, 1, 14, [[0, '#e8d8b0'], [1, '#4a3418']]); ellipse(ctx, X, 1326, 12, 12); ctx.fill(); ink(ctx, 3); }
     }
 }
-function mt1Under() {
-    return mtCache('s1under', W, H, x => {
-        mtCounterTop(x, 668, 5); mt1Tray(x, 'back'); const S = mt1Build(); x.drawImage(mt1Layer(S.all.filter(c => c.d < 0.5 && !S.dyn.has(c.id))), 0, 0);
-    });
-}
-function mt1Over() { return mtCache('s1over', W, H, x => { const S = mt1Build(); x.drawImage(mt1Layer(S.all.filter(c => c.d >= 0.5 && !S.dyn.has(c.id))), 0, 0); mt1Tray(x, 'front'); }); }
+function mt1Under() { return mtCache('s1under', W, H, x => { mtCounterTop(x, 668, 5); mt1Tray(x, 'back'); }); }
+function mt1Over() { return mtCache('s1over', W, H, x => { mt1Tray(x, 'front'); }); }
 function mt1Stall() {
     return mtSoft('s1stall', W, H, 4, x => {
         mtPost(x, 34, 70, -40, 700); mtShelf(x, 90, 452, 300, [[72, 118, 210, 0, 4], [204, 108, 180, 1, 7]]);
@@ -218,23 +280,32 @@ function mtS1(ctx, t) {
     mtBg(ctx, t, { k: 1.35, px: 520, py: 960, sx: 540, sy: 430, t0: MT1.t0, drift: -14, blur: 8, fy: 1120 });
     ctx.drawImage(mt1Stall(), 0, 0); mtFlicker(ctx, t, 420, 214, 260, 0.34);
     ctx.drawImage(mt1Under(), 0, 0);
-    // the gathered sweets still in the heap, and on their way into the bowl
+    mt1Half(ctx, 'mt1A', t, 0, 0.45);
     const inBowl = [];
-    for (const c of S.gather) { const q = (t - c.gather.t) / 0.085; if (q <= 0) mt1Heap(ctx, [c]); else inBowl.push({ j: c.gather.j, q: clamp(q), c, i: c.i, r: c.r, rot: c.rot }); }
-    const thrownAt = (lo, hi) => { for (const c of S.thrown) { if (c.d < lo || c.d >= hi) continue; if (t < c.t0) { mt1Heap(ctx, [c]); continue; } const p = c.sim(t); if (!p.air) mtShade(ctx, p.x - 4, p.y + c.r * 0.6, c.r * 1.3, c.r * 0.7, 0.55); else mtShade(ctx, p.x, mt1surf(clamp(p.x, 60, 1030), c.d) + c.r * 0.5, c.r * 1.1, c.r * 0.5, 0.3); mtCandy(ctx, p.x, p.y, c.r, c.i, p.a, p.air ? 0.72 + 0.28 * Math.abs(Math.cos(p.a * 0.9)) : 1, p.a * 0.5); } };
-    thrownAt(0, 0.5);
+    for (const c of S.gather) { const q = (t - c.gather.t) / 0.085; if (q > 0) inBowl.push({ j: c.gather.j, q: clamp(q), c, i: c.i, rot: c.rot }); }
     // the shadow of the scoop on the sweets
-    { const P = mt1Pose(t), h = clamp((900 - P.b[1]) / 320); mtShade(ctx, P.b[0] - 30, 940 + h * 40, 210 - 40 * h, 76 - 20 * h, 0.56 - 0.3 * h); }
+    { const P = mt1Pose(t), h = clamp((920 - P.b[1]) / 320); mtShade(ctx, P.b[0] - 30, 960 + h * 30, 220 - 40 * h, 82 - 20 * h, 0.62 - 0.3 * h); }
     mtFrame(ctx, g.grip, g.th, 1, () => mtBowlBack(ctx));
-    // the load
+    // the load: sweets that came in over the lip, each with the shadow it throws on the ones beneath
     const dropped = new Set(S.drops.filter(d => t >= d.t0).map(d => d.j));
-    const shake = t > MT1.lift ? Math.exp(-(t - MT1.lift) / 0.14) : 0;
-    for (const e of inBowl.sort((a, b) => MTSLOT[a.j][1] - MTSLOT[b.j][1])) { if (dropped.has(e.j)) continue; const s = mt1Slot(t, e.j); let p = s; if (e.q < 1) { const k = smooth(e.q); p = [lerp(e.c.x, s[0], k), lerp(e.c.y, s[1], k) - 34 * Math.sin(Math.PI * k)]; } else { const h = hash(e.j * 9.1); p = [s[0] + 3 * shake * Math.sin(t * 46 + h * 9), s[1] - 20 * shake * h * Math.abs(Math.sin((t - MT1.lift) * 30 + h * 3))]; } mtCandy(ctx, p[0], p[1], lerp(e.r, 35, e.q), e.i, e.rot + e.q * 2 + 0.25 * shake * Math.sin(t * 38 + e.j)); }
+    const shake = t > MT1.lift ? Math.exp(-(t - MT1.lift) / 0.14) : 0, settle = smooth((t - 11.62) / 0.28);
+    for (const e of inBowl.sort((a, b) => MTSLOT[a.j][1] - MTSLOT[b.j][1])) {
+        if (dropped.has(e.j)) continue; const h = hash(e.j * 9.1), R = MTSIZE[e.j] + 1, sl = [MTSLOT[e.j][0], MTSLOT[e.j][1]];
+        if (h > 0.62 && sl[1] < -80) { sl[0] -= 46 * settle * h; sl[1] += 30 * settle * h; }          // the top ones slide as the scoop comes level
+        const s0 = mtLoc(g.grip, g.th, 1, sl); let p = s0; if (e.q < 1) { const k = smooth(e.q); p = [lerp(e.c.x, s0[0], k), lerp(e.c.y, s0[1], k) - 34 * Math.sin(Math.PI * k)]; } else p = [s0[0] + 3 * shake * Math.sin(t * 46 + h * 9), s0[1] - 22 * shake * h * Math.abs(Math.sin((t - MT1.lift) * 30 + h * 3))];
+        mtShade(ctx, p[0] - 5, p[1] + R * 0.5, R * 1.25, R * 0.8, 0.6 * e.q);
+        mtCandy(ctx, p[0], p[1], lerp(e.c.r, R, e.q), e.i, e.rot + e.q * 2 + 0.25 * shake * Math.sin(t * 38 + e.j) + 2.6 * settle * (h > 0.62 && sl[1] < -60 ? 1 : 0));
+    }
     mtFrame(ctx, g.grip, g.th, 1, () => mtBowlFront(ctx));
+    mt1Half(ctx, 'mt1B', t, 0.45, 9);
     ctx.drawImage(mt1Over(), 0, 0);
-    thrownAt(0.5, 9);
+    // the sweets riding on the lip: the nose is under them
+    for (const R of S.ride) { if (t < R.t) continue; const c = R.c;
+        if (R.sim && t >= R.tf) { const p = R.sim(t); if (!p.air) mtShade(ctx, p.x - 4, p.y + c.r * 0.6, c.r * 1.3, c.r * 0.7, 0.55); mtCandy(ctx, p.x, p.y, c.r, c.i, p.a, p.air ? 0.74 + 0.26 * Math.abs(Math.cos(p.a)) : 1, p.a * 0.5); continue; }
+        const q = smooth((t - R.t) / 0.09), slide = R.sim ? 0 : smooth((t - 11.49) / 0.16), L = mtLoc(g.grip, g.th, 1, [lerp(R.lx, -360 + 40 * R.n, slide), lerp(R.ly, -84, slide)]), x = lerp(c.x, L[0], q), y = lerp(c.y, L[1], q) - 30 * Math.sin(Math.PI * q);
+        mtShade(ctx, x - 5, y + c.r * 0.55, c.r * 1.2, c.r * 0.75, 0.55); mtCandy(ctx, x, y, c.r, c.i, c.rot + q * 2.4 + slide * 3); }
     // sweets that slip off the rim
-    for (const d of S.drops) { if (t < d.t0) continue; const p = d.sim(t); if (!p.air) mtShade(ctx, p.x - 4, p.y + 20, 44, 24, 0.55); mtCandy(ctx, p.x, p.y, d.r, d.i, p.a, p.air ? 0.72 + 0.28 * Math.abs(Math.cos(p.a)) : 1, p.a * 0.5); }
+    for (const d of S.drops) { if (t < d.t0) continue; const p = d.sim(t); if (!p.air) mtShade(ctx, p.x - 4, p.y + 20, 44, 24, 0.55); mtCandy(ctx, p.x, p.y, d.r, d.i, p.a, p.air ? 0.74 + 0.26 * Math.abs(Math.cos(p.a)) : 1, p.a * 0.5); }
     // sugar dust where the metal bites
     for (const [q, x0, y0, n] of [[MT1.bite, 440, 836, 30], [MT1.lift, 340, 880, 22]]) { const v = t - q; if (v <= 0 || v > 0.3) continue; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < n; i++) { const h = k => hash(i * 4.1 + k + q), a = -Math.PI * (0.1 + 0.8 * h(1)), sp = 500 + 900 * h(2), x = x0 + (h(3) - 0.5) * 120 + Math.cos(a) * sp * v, y = y0 + Math.sin(a) * sp * v + 0.5 * MTG * 0.4 * v * v; ctx.fillStyle = `rgba(255,240,214,${0.8 * (1 - v / 0.3)})`; ellipse(ctx, x, y, 2 + 2.6 * h(4), 2 + 2 * h(5)); ctx.fill(); } ctx.restore(); }
     mtArmScoop(ctx, g.grip, g.th, 1, 0.42, clamp((t - MT1.bite) / 0.06) * (1 - 0.4 * smooth((t - 11.62) / 0.2)));
@@ -243,6 +314,10 @@ function mtS1(ctx, t) {
     ctx.restore();
     mt1Fg(ctx, (t - MT1.t0) * -16);
 }
+
+// ================================================================ a hand round a paper cone
+const MTWRAP = { f: [[-0.05, 0.30, 0.85, 0.75], [0, 0.32, 0.92, 0.80], [0.04, 0.36, 0.96, 0.80], [0.10, 0.44, 0.92, 0.74]], th: [0.45, 0.8, 0.4, 0.3, 0.3] };
+const MTLOOSE = { f: [[-0.09, 0.16, 0.34, 0.24], [0, 0.20, 0.40, 0.28], [0.07, 0.26, 0.46, 0.32], [0.16, 0.34, 0.50, 0.34]], th: [0.75, 0.4, 0.8, 0.14, 0.16] };
 
 // ================================================================ the paper cone (ours: open mouth seen from a little above, its own back and front)
 // (0,0) = the middle of the mouth, rx/ry the mouth ellipse, len down to the point; tip = sideways shift of the point
@@ -274,7 +349,7 @@ function mtCone(ctx, x, y, rot, o, contents) {
 
 // ================================================================ S2 · the scoop tips; sweets tumble one by one into the cone his other hand holds
 const MT2 = { t0: 11.9118, t1: 12.7941, mx: 440, my: 922, rx: 208, ry: 58, clack: 741 / 60, k: 1.0 };
-const mt2Pose = t => { const v = track(t, [[11.9118, [636, 512, 178]], [12.03, [622, 530, 160]], [12.16, [620, 538, 150], easeOut], [12.3529, [622, 540, 145]], [12.56, [616, 546, 139]], [12.7941, [612, 548, 135]]]); const d = mtDir(v[2] * mtD); return { grip: [v[0] - MT_BOWL * d[0], v[1] - MT_BOWL * d[1]], th: v[2] * mtD }; };
+const mt2Pose = t => { const v = track(t, [[11.9118, [566, 540, 178]], [12.03, [552, 556, 160]], [12.16, [550, 562, 150], easeOut], [12.3529, [552, 564, 145]], [12.56, [546, 570, 139]], [12.7941, [542, 572, 135]]]); const d = mtDir(v[2] * mtD); return { grip: [v[0] - MT_BOWL * d[0], v[1] - MT_BOWL * d[1]], th: v[2] * mtD }; };
 // the sweets: [landing time, x in the mouth, height in the mouth (+ lower)]
 const MTDROP = [[11.990, -96, 52], [12.070, 40, 60], [12.1324, -20, 34], [12.208, 104, 36], [12.268, -120, 16], [741 / 60, 6, 2], [12.425, 112, 8], [12.4742, -66, -10], [12.540, 62, -20], [12.5735, -136, -4], [12.648, 4, -34], [12.6948, 130, -18], [12.752, -80, -40]];
 const MTBED = [[-138, 66], [-78, 90], [-12, 102], [52, 94], [118, 70], [-112, 32], [-50, 62], [20, 68], [84, 54], [148, 30], [-160, 20], [-30, 108], [-100, 104], [98, 106]];
@@ -298,21 +373,21 @@ function mt2Counter() {
 }
 function mtS2(ctx, t) {
     const S = mt2Build(), u = t - MT2.t0, g = mt2Pose(t);
-    ctx.save(); const z = 1.13 + 0.06 * smooth(u / 0.88); ctx.translate(520, 860); ctx.scale(z, z); ctx.translate(-520, -860);
+    ctx.save(); const z = 1.09 + 0.05 * smooth(u / 0.88); ctx.translate(500, 880); ctx.scale(z, z); ctx.translate(-500, -880);
     mtBg(ctx, t, { k: 1.42, px: 330, py: 900, sx: 420, sy: 520, t0: MT2.t0, drift: 12, blur: 9, fy: 1120, seed: 11 });
     ctx.drawImage(mt2Stall(), 0, 0); ctx.fillStyle = 'rgba(16,10,30,0.26)'; ctx.fillRect(0, 0, W, 1190); mtFlicker(ctx, t, 900, 300, 420, 0.3);
     ctx.drawImage(mt2Counter(), 0, 0);
     // the cone: it sinks a hair with every sweet, and most with the clack
     let w = 0, rock = 0; for (const s of S.list) { const v = t - s.L; if (v > 0) { w += (s.n === 5 ? 13 : 5) * Math.exp(-v / 0.07) * Math.sin(v * 46); rock += (s.E[0] - MT2.mx) / 130 * 0.012 * Math.exp(-v / 0.1) * Math.sin(v * 34); } }
     const settle = 14 * smooth(u / 0.88), mx = MT2.mx + 2 * Math.sin(t * 2.3), my = MT2.my + w + settle, rot = -0.045 + rock, shift = [mx - MT2.mx, my - MT2.my];
-    const hopt = { s: 1.72, a: 0.06 + rot, roll: Math.PI - 0.12, h: 1, K: 'm', p: KH.live({ f: [[-0.04, 0.46, 1.06, 0.74], [0, 0.54, 1.14, 0.76], [0.05, 0.62, 1.16, 0.76], [0.12, 0.72, 1.08, 0.68]], th: [0.56, 0.6, 0.55, 0.36, 0.36] }, t, 0.025), arm: { len: 540, a: -0.12 + rot } };
-    const G = KH.pin(hopt, [108, 0, 0], [MT2.mx - 120 + shift[0], 1096 + shift[1]]);
+    const hopt = { s: 1.72, a: -0.08 + rot, roll: 0.26, h: 1, K: 'm', p: KH.live(MTWRAP, t, 0.02), arm: { len: 540, a: -0.26 + rot } };
+    const G = KH.pin(hopt, [112, 0, 0], [MT2.mx - 34 + shift[0], 1100 + shift[1]]);
     const inside = c => {
         for (const [i, [dx, dy]] of MTBED.entries()) { const hitted = Math.exp(-Math.abs(t - MT2.clack) / 0.04) * (t > MT2.clack ? 1 : 0); mtCandy(c, mx + dx, my + dy - 6 * hitted * hash(i + 3), 39, (i * 7) % 12, (hash(i) - 0.5) * 6); }
         for (const s of S.list) { if (t < s.L) continue; const v = t - s.L, hop = (s.n === 5 ? 30 : 17) * Math.exp(-v / 0.075) * Math.abs(Math.sin(v * Math.PI / 0.085)), side = Math.sign(s.vx || 1) * 9 * (1 - Math.exp(-v / 0.05)); mtShade(c, s.E[0] + shift[0] + side - 4, s.E[1] + shift[1] + 16, 46, 30, 0.55); mtCandy(c, s.E[0] + shift[0] + side, s.E[1] + shift[1] - hop, 40, s.i, s.spin * s.T - 3 + s.n + s.spin * 0.04 * (1 - Math.exp(-v / 0.05))); }
     };
     mtShade(ctx, mx + 30, 1400, 250, 60, 0.45);
-    litLayer(ctx, a => { KH.ks(a); KH.draw(a, [{ G, S: SKD.billy, ink: 2.6 }, { z: G.at([84, 0, -4])[2], draw: c => mtCone(c, mx, my, rot, { rx: MT2.rx, ry: MT2.ry, len: 480, tip: 36, crush: 0.6, pinch: [[-96, 186, 0.1]] }, inside) }], { lt: [0.62, -0.7] });
+    mtLit(ctx, a => { KH.ks(a); KH.draw(a, [{ G, S: SKD.billy, ink: 2.6, zb: { th: -600 } }, { z: G.at([100, 0, -44])[2], draw: c => mtCone(c, mx, my, rot, { rx: MT2.rx, ry: MT2.ry, len: 480, tip: 36, crush: 0.6, pinch: [[96, 196, 3.0]] }, inside) }], { lt: [0.62, -0.7] });
         KH.sleeve(a, G, PCBC.shirt, { at: 250, cw: 84, cuff: ['#ccc0a6', '#efe6ce', '#786c5a'], lt: [0.62, -0.7] });
     }, { rims: [[-5, 3, '#ffb266', 0.22], [5, 1, '#6c86e0', 0.20]] });
     // the scoop: what is still in it slides to the lip and goes over, one by one
@@ -356,7 +431,7 @@ function mtCoinFace(c, n) {
     c.fillStyle = 'rgba(255,240,214,0.55)'; ellipse(c, 44, -52, 30, 11, 0.7); c.fill();
 }
 // how coin k lies between the fingers whose meeting point is m
-const mtHeld = (k, m) => { const i = k - 1; return { C: [m[0] - 540 - 4 + i * 6, (MT3.y0 - (m[1] + i * 13 - 4)) / MT3.ca, 0], th: 0.34, ps: 1.9, sp: 0.3 * k }; };
+const mtHeld = (k, m) => { const i = Math.max(0, k - 1); return { C: [m[0] - 540 - MT3.r * 0.80 - i * 16, (MT3.y0 - (m[1] + MT3.r * 0.30 - i * 26)) / MT3.ca, 0], th: 0.30, ps: 1.9, sp: 0.3 * k }; };
 // C centre [X, Y, Z], th tilt from flat, ps azimuth of the normal, spin of the face's picture
 function mtCoin(ctx, C, th, ps, spin, n) {
     const R = MT3.r, T = MT3.th, N = [Math.sin(th) * Math.cos(ps), Math.cos(th), Math.sin(th) * Math.sin(ps)];
@@ -370,12 +445,12 @@ function mtCoin(ctx, C, th, ps, spin, n) {
     ctx.strokeStyle = 'rgba(50,20,4,0.55)'; ctx.lineWidth = 2; for (let i = 0; i < 40; i++) { const q = i / 40 * TAU + spin * 0, p = [c[0] + u[0] * Math.cos(q) + w[0] * Math.sin(q), c[1] + u[1] * Math.cos(q) + w[1] * Math.sin(q)]; if ((p[1] - c[1]) * off[1] < 0) continue; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + off[0], p[1] + off[1]); ctx.stroke(); }
     ctx.save(); ctx.transform(u[0] / 100, u[1] / 100, -w[0] / 100, -w[1] / 100, c[0], c[1]); mtCoinFace(ctx, n); ctx.restore(); path(rim([0, 0])); ink(ctx, 4);
 }
-const MTC3 = [{ L: 12.8, X: -128, Z: 46, ps: 0.4, sp: 0.35, n: 0 }, { L: 775 / 60, X: 84, Z: 100, ps: 2.6, sp: -0.5, n: 1 }, { L: 781 / 60, X: 10, Z: -66, ps: 1.4, sp: 0.15, n: 2 }];
+const MTC3 = [{ L: 12.8, rel: 12.665, X: -128, Z: 46, ps: 0.4, sp: 0.35, n: 0 }, { L: 775 / 60, rel: 12.822, X: 84, Z: 100, ps: 2.6, sp: -0.5, n: 1 }, { L: 781 / 60, rel: 12.916, X: 10, Z: -66, ps: 1.4, sp: 0.15, n: 2 }];
 function mt3Coin(k, t, pinch) {
-    const c = MTC3[k], R = MT3.r, T = MT3.th, fall = 0.135, rel = c.L - fall, th0 = 0.62;
+    const c = MTC3[k], R = MT3.r, T = MT3.th, rel = c.rel, fall = c.L - rel, th0 = 0.62;
     const ctr = (th, h) => R * Math.sin(th) + T * 0.5 * Math.cos(th) + h;
     if (t < rel) return null;
-    if (t < c.L) { const v = (t - rel) / fall, H = mtHeld(k, pinch(rel)), Y0 = H.C[1] * MT3.ca, Y1 = ctr(th0, 0) * MT3.ca - c.Z * MT3.sa, sy = lerp(Y0, Y1, v * v), Z = c.Z * v, Y = (sy + Z * MT3.sa) / MT3.ca; return { C: [lerp(H.C[0], c.X - 14, v), Y, Z], th: lerp(H.th, th0, v), ps: lerp(H.ps, c.ps, v), sp: lerp(H.sp, c.sp, v), air: 1, h: Math.max(0, Y - ctr(th0, 0)) }; }
+    if (t < c.L) { const v = (t - rel) / fall, H = mtHeld(k, pinch(rel)), Y0 = H.C[1] * MT3.ca, Y1 = ctr(th0, 0) * MT3.ca - c.Z * MT3.sa, sy = lerp(Y0, Y1, v * v), Z = c.Z * v, Y = (sy + Z * MT3.sa) / MT3.ca; return { C: [lerp(H.C[0], c.X - 14, v), Y, Z], th: lerp(H.th, th0, v), ps: lerp(H.ps, c.ps, v), sp: lerp(H.sp, c.sp, v), air: 1, fresh: v < 0.34, h: Math.max(0, Y - ctr(th0, 0)) }; }
     const v = t - c.L, B1 = 0.08, B2 = 0.04, SET = Math.min(0.22, 13.215 - c.L - B1 - B2);   // all three lie flat before the cut
     if (v < B1) { const q = v / B1, h = 4 * 40 * q * (1 - q), th = lerp(th0, 0.38, q); return { C: [c.X - 14 + 18 * q, ctr(th, h), c.Z], th, ps: c.ps + 2.4 * q, sp: c.sp + 0.45 * q, h, air: h > 8 }; }
     if (v < B1 + B2) { const q = (v - B1) / B2, h = 4 * 11 * q * (1 - q), th = lerp(0.38, 0.30, q); return { C: [c.X + 4 + 5 * q, ctr(th, h), c.Z], th, ps: c.ps + 2.4 + 1.6 * q, sp: c.sp + 0.45 + 0.14 * q, h, air: 0 }; }
@@ -395,28 +470,27 @@ function mt3Top() {
 function mtS3(ctx, t) {
     const u = t - MT3.t0;
     ctx.save(); const z = 1.3 + 0.06 * smooth(u / 0.44); ctx.translate(590, 930); ctx.scale(z, z); ctx.translate(-590, -930);
-    mtBg(ctx, t, { k: 1.4, px: 600, py: 940, sx: 560, sy: 330, t0: MT3.t0, drift: -10, blur: 11, fy: 1120, seed: 3 });
+    mtBg(ctx, t, { k: 1.4, px: 600, py: 940, sx: 560, sy: 330, t0: MT3.t0, drift: -10, blur: 11, folk: false });   // no walkers: behind the jars they would seem to stand on the lids
     ctx.drawImage(mt3Back(), 0, 0); ctx.drawImage(mt3Top(), 0, 0); mtFlicker(ctx, t, 800, 640, 420, 0.22);
-    // the customer's fingers: they let the coppers slip one at a time, then lift away
-    const handAt = q => { const lift = smooth((q - 12.925) / 0.24); return [672 + 130 * lift - 8 * Math.sin(clamp((q - 12.7) / 0.3) * Math.PI), 690 - 190 * lift + 12 * Math.sin(clamp((q - 12.82) / 0.12) * Math.PI)]; };
-    const pinchPose = { f: [[-0.02, 0.55, 0.65, 0.30], [0.03, 0.62, 0.72, 0.34], [0.08, 1.0, 1.2, 0.6], [0.14, 1.1, 1.2, 0.6]], th: [0.42, 0.82, 0.42, 0.16, 0.16] };
-    const open = track(t, [[12.79, 0.06], [12.84, 0.18], [12.87, 0.10], [12.90, 0.34], [13.0, 0.55], [13.2, 0.7]]);
-    const pose = KH.mix(pinchPose, KH.P.relax, open), P = handAt(t);
-    const mid = G => { const a = G.TH.J[2], b = G.F[0].J[3]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]; };
-    const lift = smooth((t - 12.925) / 0.24), hopt = { s: 2.3, a: 1.92 - 0.16 * lift, roll: -1.0 + 0.18 * lift, h: -1, K: 'm', p: pose, arm: { len: 540, a: 2.18 - 0.08 * lift } };
-    const G = KH.pinF(hopt, mid, P);
-    // contact shadows first, then the coins that are down, then the hand, then the ones still falling
+    // the customer's fingers: a pinch - thumb on the face of the coins, first finger behind - that lets them go one at a time, then lifts away
+    const handAt = q => { const lift = smooth((q - 12.94) / 0.24), back = 1 - smooth((q - 12.66) / 0.13); return [694 - 130 * back + 120 * lift, 792 - 14 * back - 200 * lift + 9 * Math.sin(clamp((q - 12.822) / 0.07) * Math.PI) + 9 * Math.sin(clamp((q - 12.916) / 0.07) * Math.PI)]; };
+    const pinchPose = { f: [[-0.02, 0.87, 0.87, 0.70], [0.05, 0.95, 1.05, 0.55], [0.10, 1.10, 1.2, 0.6], [0.16, 1.2, 1.2, 0.6]], th: [0.30, 0.67, 0.10, 0.05, 0.12] };
+    const openPose = { f: [[-0.06, 0.50, 0.55, 0.30], [0.05, 0.62, 0.72, 0.34], [0.10, 0.9, 1.05, 0.52], [0.16, 1.0, 1.05, 0.52]], th: [0.82, 0.45, 0.60, 0.04, 0.04] };
+    const open = track(t, [[12.79, 0], [12.815, 0], [12.838, 0.42], [12.865, 0.02], [12.91, 0], [12.945, 0.75], [13.08, 1]]);
+    const P = handAt(t), lift = smooth((t - 12.94) / 0.24), ha = { s: 2.3, a: 1.92 - 0.16 * lift, roll: -1.0 + 0.18 * lift, h: -1, K: 'm' };
+    const G0 = KH.hand(Object.assign({}, ha, { x: 0, y: 0, p: pinchPose })), t4 = G0.tip(4), t0 = G0.tip(0), pads = [(t4[0] + t0[0]) / 2, (t4[1] + t0[1]) / 2], zPads = (t4[2] + t0[2]) / 2;
+    const G = KH.hand(Object.assign({}, ha, { x: P[0] - pads[0], y: P[1] - pads[1], p: KH.mix(pinchPose, openPose, open), arm: { len: 540, a: 2.18 - 0.08 * lift } }));
+    // contact shadows first, then the coins that are down, then the hand with what it still holds, then the ones clear of it
     const coins = [0, 1, 2].map(k => ({ k, s: mt3Coin(k, t, q => handAt(q)) })).filter(c => c.s).sort((a, b) => a.s.C[2] - b.s.C[2]);
-    for (const { s } of coins) { const p = mt3P(s.C[0], 0, s.C[2]), h = clamp(s.h / 260); mtShade(ctx, p[0] - 8 - 40 * h, p[1] + 3, MT3.r * (1.3 - 0.4 * h), MT3.r * MT3.sa * (1.14 - 0.4 * h), 0.85 - 0.6 * h); }
+    for (const { s } of coins) { if (s.fresh) continue; const p = mt3P(s.C[0], 0, s.C[2]), h = clamp(s.h / 260); mtShade(ctx, p[0] - 8 - 40 * h, p[1] + 3, MT3.r * (1.3 - 0.4 * h), MT3.r * MT3.sa * (1.14 - 0.4 * h), 0.85 - 0.6 * h); }
     mtShade(ctx, P[0] - 130, 1000, 190, 70, 0.32 * (1 - lift));
     for (const { k, s } of coins) if (!s.air) mtCoin(ctx, s.C, s.th, s.ps, s.sp, k);
-    // the coins still between the fingers
-    litLayer(ctx, a => {
-        const held = c => { const m = G.at(mid(G)); for (let k = 2; k >= 0; k--) { if (t >= MTC3[k].L - 0.135) continue; const H = mtHeld(k, m); mtCoin(c, H.C, H.th, H.ps, H.sp, k); } };
-        KH.ks(a); KH.draw(a, [{ G, S: { light: '#eabf9a', base: '#c8906a', dark: '#602e20', blush: '#a84434' }, ink: 2.6 }, { z: G.at(mid(G))[2], draw: held }], { lt: [0.62, -0.7] });
+    mtLit(ctx, a => {
+        const held = c => { for (let k = 2; k >= 1; k--) if (t < MTC3[k].rel) { const H = mtHeld(k, P); mtCoin(c, H.C, H.th, H.ps, H.sp, k); } for (const { k, s } of coins) if (s.fresh) mtCoin(c, s.C, s.th, s.ps, s.sp, k); };
+        KH.ks(a); KH.draw(a, [{ G, S: { light: '#eabf9a', base: '#c8906a', dark: '#602e20', blush: '#a84434' }, ink: 2.6 }, { z: zPads, draw: held }], { lt: [0.62, -0.7] });
         KH.sleeve(a, G, ['#4a3628', '#7c6046', '#1c120c'], { at: 52, w: 1.14, cw: 70, cuff: ['#3a2a20', '#66503a', '#160e0a'], lt: [0.62, -0.7] });
     }, { rims: [[-5, 3, '#ffb266', 0.26], [5, 1, '#6c86e0', 0.20]] });
-    for (const { k, s } of coins) if (s.air) mtCoin(ctx, s.C, s.th, s.ps, s.sp, k);
+    for (const { k, s } of coins) if (s.air && !s.fresh) mtCoin(ctx, s.C, s.th, s.ps, s.sp, k);
     // the ring of each landing: a glint runs on the rim and the wood under it catches the light
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     for (const c of MTC3) { const v = t - c.L; if (v < 0 || v > 0.16) continue; const p = mt3P(c.X - 6, 20, c.Z), a = 1 - v / 0.16; glow(ctx, p[0] + MT3.r * 0.5, p[1] - MT3.r * 0.3, 46, '#ffe8b8', 0.8 * a * a); glow(ctx, p[0], p[1] + 10, MT3.r * 1.7, '#ffb060', 0.2 * a); ctx.strokeStyle = `rgba(255,248,228,${0.9 * a})`; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(p[0], p[1], MT3.r * 0.96, MT3.r * MT3.sa * 0.96, 0, -1.35 + 5 * v, -0.35 + 5 * v); ctx.stroke(); }
@@ -433,10 +507,8 @@ const mt4Seller = () => ({ light: '#f4c6a2', base: '#d99a74', dark: '#6e2e22', b
 // the cone's mouth centre and tilt over time (it follows the hand that carries it)
 function mt4Cone(t) {
     const v = t - MT4.t0;
-    const give = 1 - smooth((t - 13.29) / 0.09), sag = t > 13.315 ? 30 * Math.exp(-(t - 13.315) / 0.11) * Math.sin((t - 13.315) * 17) : 0;
-    const carry = easeInOut(clamp((t - 13.40) / 0.32), 2.2);
-    const x = 512 + 22 * smooth(v / 0.14) + 150 * carry, y = 742 - 10 * smooth(v / 0.07) + sag - 34 * carry, rot = -0.07 + 0.05 * smooth(v / 0.1) - 0.02 * give + 0.14 * carry - 0.05 * Math.sin(clamp((t - 13.42) / 0.3) * Math.PI) + (sag / 30) * 0.035;
-    return { x, y, rot };
+    const sag = t > 13.33 ? 26 * Math.exp(-(t - 13.33) / 0.11) * Math.sin((t - 13.33) * 17) : 0, carry = easeInOut(clamp((t - 13.41) / 0.32), 2.2);
+    return { x: 734 + 8 * smooth(v / 0.14) + 36 * carry, y: 806 - 8 * smooth(v / 0.07) + sag - 34 * carry, rot: -0.06 + 0.05 * smooth(v / 0.1) + 0.11 * carry - 0.04 * Math.sin(clamp((t - 13.42) / 0.3) * Math.PI) + (sag / 26) * 0.03, carry };
 }
 const mt4At = (c, q) => { const cs = Math.cos(c.rot), sn = Math.sin(c.rot); return [c.x + q[0] * cs - q[1] * sn, c.y + q[0] * sn + q[1] * cs]; };
 function mt4Back() {
@@ -479,38 +551,55 @@ function mtS4(ctx, t) {
     mtBg(ctx, t, { k: 1.4, px: 640, py: 920, sx: 560, sy: 600, t0: MT4.t0, drift: 16, blur: 9, fy: 1120, seed: 21 });
     ctx.drawImage(mt4Back(), 0, 0); mtFlicker(ctx, t, 700, 220, 380, 0.32); ctx.drawImage(mt4People(), 0, 0);
     // the two faces: he beams at her; she looks down at what she has bought and smiles
-    { const q = smooth((t - 13.3) / 0.2), FL = { x: 0.55, rim: '#ffc27a', rimK: 1.05, amb: '#2a1830', sh: 1.15, glint: '#ffe2b0' };
-      const soft = window.SOFTTEETH; window.SOFTTEETH = true;
-      const hy = 338 - 8 * Math.sin(clamp((t - 13.3) / 0.25) * Math.PI), ry = 432 + 6 * smooth((t - 13.28) / 0.2);
-      // the same man as in his own scenes: shirt, striped waistcoat, chain, apron and red cravat (the merchant painter's torso)
-      { const K = 0.86 / MRHS, br = Math.sin(t * 2.15 + 0.4), Bm = { x: 0, y: 0, tilt: 0.012 * q, tw: 0.12, shL: 4 + 3 * br, shR: 8 + 3 * br, br, sway: 5 * Math.sin((t - 13.3) * 9) * q, apr: 2 * br };
-        ctx.save(); ctx.translate(96 - 30 * Bm.tw * K, 338 + 760 * K); ctx.scale(K, K); const F = mrFrameOf(Bm), P = (sx, sy) => [(sx - 96) / K + 30 * Bm.tw, (sy - 338) / K - 760];
-        mrShirt(ctx, Bm, F); mrNeck(ctx, Bm, F, 30 * Bm.tw, -760 + (hy - 338) / K, 0.04);
-        mrUpper(ctx, { S: mrShoulder(Bm, F, -1), E: P(-70, 1060), ez: 0, side: -1 });
-        mrVest(ctx, Bm, F, t); mrApron(ctx, Bm, F, t); mrCravat(ctx, Bm, F, 30 * Bm.tw); ctx.restore(); }
+    const q = smooth((t - 13.3) / 0.2), FL = { x: 0.55, rim: '#ffc27a', rimK: 1.05, amb: '#2a1830', sh: 1.15, glint: '#ffe2b0' };
+    const soft = window.SOFTTEETH; window.SOFTTEETH = true;
+    const hy = 338 - 8 * Math.sin(clamp((t - 13.3) / 0.25) * Math.PI), ry = 432 + 6 * smooth((t - 13.28) / 0.2);
+    // the same man as in his own scenes (the merchant painter's torso), in his own units: one frame for body, both arms and the hand
+    const K = 0.86 / MRHS, br = Math.sin(t * 2.15 + 0.4), Bm = { x: 0, y: 0, tilt: 0.012 * q, tw: 0.12, shL: 4 + 3 * br, shR: 8 + 3 * br, br, sway: 5 * Math.sin((t - 13.3) * 9) * q, apr: 2 * br };
+    const Mx = 96 - 30 * Bm.tw * K, My = 338 + 760 * K, F = mrFrameOf(Bm), P = (sx, sy) => [(sx - Mx) / K, (sy - My) / K], man = k => { k.translate(Mx, My); k.scale(K, K); };
+    ctx.save(); man(ctx);
+    mrShirt(ctx, Bm, F); mrNeck(ctx, Bm, F, 30 * Bm.tw, -760 + (hy - 338) / K, 0.04);
+    mrUpper(ctx, { S: mrShoulder(Bm, F, -1), E: P(-90, 1070), ez: 0, side: -1 });
+    mrVest(ctx, Bm, F, t); mrApron(ctx, Bm, F, t); mrCravat(ctx, Bm, F, 30 * Bm.tw); ctx.restore();
       mtLocal(ctx, 'mtHbilly', -190, 20, 580, 580, a => pcBillyHead(a, 96, hy, 0.86, Object.assign({}, mixP(PCB_.pleased, PCB_.broad, q), { yaw: 0.34 - 0.04 * q, pitch: 0.05 + 0.05 * Math.sin(clamp((t - 13.35) / 0.25) * Math.PI), roll: 0.04, lookX: 0.55, lookY: 0.2 + 0.2 * (1 - q), blink: gzBlink(t + 0.4, 2, 3.1) }), FL, t));
-      mtLocal(ctx, 'mtHrose', 700, 60, 580, 800, a => mtBon(() => dsHead(a, 'mtcust', 986, ry, 0.84, Object.assign({}, { smile: 0.3, cheek: 0.3, lidU: 0.86, lidL: 0.2, browOut: 0.2, browIn: 0.1 }, { smile: lerp(0.3, 0.72, q), cheek: lerp(0.3, 0.7, q), yaw: -0.42, pitch: 0.16 - 0.06 * q, roll: -0.05 - 0.03 * q, lookX: -0.55, lookY: 0.62, blink: gzBlink(t, 9, 2.7) }), Object.assign({}, FL, { x: -0.5 }), t))); window.SOFTTEETH = soft; } ctx.drawImage(mt4Counter(), 0, 0);
-    // her fingers close on the beat; then the weight is hers and he lets go
-    const close = track(t, [[13.2333, 0.92], [13.257, 1, easeOut], [13.4, 1], [13.7, 1.04]]);
-    const let_ = smooth((t - 13.288) / 0.085), away = easeInOut(clamp((t - 13.312) / 0.24), 2);
-    const open = { f: [[-0.1, 0.16, 0.26, 0.16], [0, 0.2, 0.3, 0.18], [0.08, 0.26, 0.34, 0.2], [0.18, 0.34, 0.38, 0.22]], th: [0.9, 0.2, 0.9, 0.08, 0.08] };
-    const wrapA = { f: [[-0.04, 0.44, 0.76, 0.5], [0, 0.52, 0.84, 0.52], [0.05, 0.58, 0.86, 0.52], [0.14, 0.68, 0.82, 0.44]], th: [0.58, 0.55, 0.5, 0.3, 0.28] };
-    // his right hand: from below the middle of the cone
-    const c0 = mt4Cone(Math.min(t, 13.31)), sg = mt4At(c0, [-72, 292]), sp = [sg[0] - 640 * away, sg[1] + 190 * away];
-    const holdS = { f: [[-0.04, 0.50, 1.15, 0.80], [0, 0.58, 1.22, 0.82], [0.05, 0.66, 1.24, 0.82], [0.12, 0.76, 1.16, 0.74]], th: [0.52, 0.62, 0.6, 0.42, 0.42] };
-    const Gs = KH.pin({ s: 1.56, a: -0.20 + 0.14 * away, roll: Math.PI - 0.12, h: 1, K: 'm', p: KH.mix(holdS, { f: [[-0.08, 0.34, 0.66, 0.44], [0, 0.42, 0.74, 0.48], [0.07, 0.5, 0.8, 0.5], [0.16, 0.6, 0.76, 0.46]], th: [0.72, 0.42, 0.7, 0.24, 0.24] }, let_), arm: { len: 540, a: 0.02 + 0.14 * away } }, [108, 0, 0], sp);
-    // her left hand: from the right, a little higher
-    const come = 1 - smooth((t - 13.2333) / 0.03), wg = mt4At(c, [106, 166]), wp = [wg[0] + 3 * come, wg[1]];
-    const Gw = KH.pin({ s: 1.34, a: Math.PI + 0.18 + c.rot * 0.6, roll: Math.PI, h: -1, K: 'f', p: KH.mix(open, wrapA, close), arm: { len: 540, a: Math.PI + 0.36 + c.rot * 0.4 } }, [108, 0, 0], wp);
-    const sweets = cx => { const r = rngFrom(9); [[-92, 14], [-38, 26], [22, 30], [80, 18], [-64, -12], [-4, -4], [52, -16], [-30, -36]].forEach(([dx, dy], i) => { const jig = t > 13.315 ? 8 * Math.exp(-(t - 13.315) / 0.1) * Math.sin((t - 13.315) * 40 + i * 2) : 0, p = mt4At(c, [dx, dy + jig]); mtCandy(cx, p[0], p[1], 36, (i * 5) % 12, r() * 6); }); };
-    mtShade(ctx, c.x + 20, 1360, 210, 46, 0.4);
-    litLayer(ctx, a => { KH.ks(a);
-        // cone first (back and sweets), then the two hands wrap round it from behind with their fingers on the front
-        const zS = Gs.at([84, 0, -4])[2];
-        KH.draw(a, [{ G: Gs, S: mt4Seller(), ink: 2.6 }, { G: Gw, S: { light: '#f2cbac', base: '#d8a07e', dark: '#743a2c', blush: '#b85040' }, ink: 2.4, over: mtMitt }, { z: zS, draw: cx => mtCone(cx, c.x, c.y, c.rot, { rx: 150, ry: 46, len: 455, tip: 26, crush: 0.45 + 0.55 * clamp((t - 13.225) / 0.035), pinch: [[118, 176, Math.PI], ...(t < 13.33 ? [[-118, 296, 0]] : [])] }, sweets) }], { lt: [0.62, -0.7] });
-        KH.sleeve(a, Gs, PCBC.shirt, { at: 250, cw: 84, cuff: ['#ccc0a6', '#efe6ce', '#786c5a'], lt: [0.62, -0.7] });
-        KH.sleeve(a, Gw, ['#2e3a52', '#54688c', '#10141f'], { at: 8, w: 1.2, cw: 56, cuff: ['#3e5440', '#6e8a68', '#141e16'], lt: [0.62, -0.7] });
-    }, { rims: [[-5, 3, '#ffb266', 0.24], [5, 1, '#6c86e0', 0.20]] });
+      mtLocal(ctx, 'mtHrose', 700, 60, 580, 800, a => mtBon(() => dsHead(a, 'mtcust', 986, ry, 0.84, Object.assign({}, { smile: 0.3, cheek: 0.3, lidU: 0.86, lidL: 0.2, browOut: 0.2, browIn: 0.1 }, { smile: lerp(0.3, 0.72, q), cheek: lerp(0.3, 0.7, q), yaw: -0.42, pitch: 0.16 - 0.06 * q, roll: -0.05 - 0.03 * q, lookX: -0.55, lookY: 0.62, blink: gzBlink(t, 9, 2.7) }), Object.assign({}, FL, { x: -0.5 }), t)));
+    window.SOFTTEETH = soft;
+    ctx.drawImage(mt4Counter(), 0, 0);
+    // ---- the pass. Her fingers close on the paper (794 ...), the weight goes over, he opens his and lays his hand back on the counter
+    const close = track(t, [[13.2333, 0.55], [13.262, 0.82], [13.30, 1, easeOut], [13.7, 1.05]]);
+    const let_ = smooth((t - 13.305) / 0.075), away = easeInOut(clamp((t - 13.335) / 0.26), 2);
+    // his arm nearest her: shoulder -> elbow -> wrist, the BACK of the hand to us, fingers across the front of the cone, thumb behind
+    const c0 = mt4Cone(Math.min(t, 13.32)), gripS = mt4At(c0, [-62, 176]);
+    const hs = { s: MRKS, a: -0.10 + c0.rot * 0.5, roll: 0.26, h: 1, K: 'm', p: MTWRAP }, G0 = KH.pin(hs, [112, 0, 0], P(gripS[0] - 26 * let_, gripS[1] + 6 * let_));
+    const W0 = [Mx + G0.wrist[0] * K, My + G0.wrist[1] * K], Wm = [506, 1150], Wr1 = [452, 1286], bz = (k, i) => (1 - k) * (1 - k) * W0[i] + 2 * k * (1 - k) * Wm[i] + k * k * Wr1[i];
+    const Wh = [bz(away, 0), bz(away, 1)], Eh = [lerp(372, 344, away), lerp(1084, 1128, away)];
+    const Wu = P(...Wh), H = { x: Wu[0], y: Wu[1], z: 0, a: lerp(hs.a, 0.24, away), roll: lerp(0.26, 0.08, away), pitch: 0, h: 1, p: KH.live(KH.mix(MTWRAP, MTLOOSE, let_), t, 0.02) };
+    const A = mrArmE(mrShoulder(Bm, F, 1), P(...Eh), H, 1);
+    // her arm: from her own shoulder under the shawl, elbow out, the sleeve the colour of her dress
+    const come = 1 - smooth((t - 13.2333) / 0.03), wg = mt4At(c, [68, 92]), herPin = [wg[0] + 4 * come, wg[1]];
+    const Sher = [940, 712], Eher = [986 + 14 * c.carry, 1096 - 26 * c.carry];
+    const hh = { s: 1.04 / K, a: Math.PI + 0.50 + c.rot * 0.5, roll: -0.26, h: -1, K: 'f', p: KH.mix(MTLOOSE, MTWRAP, close) };
+    const Gh0 = KH.pin(hh, [112, 0, 0], P(...herPin)), Wg = [Mx + Gh0.wrist[0] * K, My + Gh0.wrist[1] * K], da = Math.atan2(Wg[1] - Eher[1], Wg[0] - Eher[0]);
+    const Gw = KH.pin(Object.assign({}, hh, { arm: { len: 16, a: da } }), [112, 0, 0], P(...herPin));
+    const sweets = cx => { const r = rngFrom(9); [[-64, 6], [-24, 16], [20, 18], [62, 8], [-44, -12], [0, -6], [40, -14], [-16, -30]].forEach(([dx, dy], i) => { const jig = t > 13.33 ? 7 * Math.exp(-(t - 13.33) / 0.1) * Math.sin((t - 13.33) * 40 + i * 2) : 0, p = mt4At(c, [dx, dy + jig]); mtCandy(cx, p[0], p[1], 27, (i * 5) % 12, r() * 6); }); };
+    const green = ['#3e5440', '#6a8468', '#172016'];
+    mtShade(ctx, c.x + 10, 1352, 190, 38, 0.34);
+    if (away > 0.3) mtShade(ctx, 610, 1384, 170, 34, 0.66 * smooth((away - 0.3) / 0.6));
+    ctx.save(); man(ctx); mrUpper(ctx, A); ctx.restore();
+    mtLit(ctx, a => {
+        const m0 = a.getTransform();
+        a.save(); man(a); KH.ks(a);
+        KH.draw(a, [{ G: A.G, S: SKD.billy, ink: 2.6, zb: { th: -600 } }, { G: Gw, S: { light: '#eec2a0', base: '#cf9674', dark: '#653126', blush: '#b44c3c' }, ink: 2.4, over: mtMitt, zb: { th: -600 } },
+            { z: -36, draw: cx => { cx.save(); cx.setTransform(m0); mtCone(cx, c.x, c.y, c.rot, { rx: 112, ry: 34, len: 350, tip: 18, crush: 0.45 + 0.55 * clamp((t - 13.235) / 0.04), pinch: [[72, 96, Math.PI], ...(t < 13.34 ? [[-64, 186, 0]] : [])] }, sweets); cx.restore(); } }], { lt: [0.62, -0.7] });
+        mrForeEnd(a, A, { noHair: true });
+        a.restore();
+        // her sleeve, one piece from the shoulder, and the fold of the shawl over its head
+        const we = [Wg[0] - Math.cos(da) * 20, Wg[1] - Math.sin(da) * 20];
+        const hg = ['#4c6a4e', '#86a67e', '#1e2e22'];
+        mtUpperArm(a, Sher, Eher, 58, 48, hg, [Sher[0] - 20, Sher[1]]); mtForeArm(a, Eher, we, 48, 33, hg, '#5a7854');
+        a.beginPath(); a.moveTo(Sher[0] - 92, Sher[1] - 6); a.bezierCurveTo(Sher[0] - 60, Sher[1] - 70, Sher[0] + 40, Sher[1] - 84, Sher[0] + 130, Sher[1] - 40); a.bezierCurveTo(Sher[0] + 100, Sher[1] + 26, Sher[0] + 60, Sher[1] + 70, Sher[0] + 34, Sher[1] + 118); a.bezierCurveTo(Sher[0] - 6, Sher[1] + 58, Sher[0] - 52, Sher[1] + 30, Sher[0] - 92, Sher[1] - 6); a.closePath(); a.fillStyle = lg(a, Sher[0] + 100, Sher[1] - 70, Sher[0] - 60, Sher[1] + 80, [[0, green[1]], [0.45, green[0]], [1, green[2]]]); a.fill(); ink(a, 4.5);
+        a.strokeStyle = col(green[2], 0.75); a.lineWidth = 6; a.lineCap = 'round'; for (const [dx0, dy0, dx1, dy1] of [[-60, -16, 20, 70], [-4, -52, 46, 40]]) { a.beginPath(); a.moveTo(Sher[0] + dx0, Sher[1] + dy0); a.quadraticCurveTo(Sher[0] + (dx0 + dx1) / 2 + 12, Sher[1] + (dy0 + dy1) / 2 - 8, Sher[0] + dx1, Sher[1] + dy1); a.stroke(); }
+    }, { rims: [[-5, 3, '#ffb266', 0.22], [5, 1, '#6c86e0', 0.18]] });
     mtPool(ctx, 620, 800, 1100, 0.55);
     mtMotes(ctx, t, 31, 100, 200, 900, 800, 30, 0.42);
     ctx.restore();
@@ -565,32 +654,41 @@ GZ_HAIR.mtposy = {
         // two plaits from behind the ears down over her shawl, swinging late
         for (const s of [-1, 1]) { const a = gzP(C, s * w * 0.92, -10, 40), sx = sw[0] * (s < 0 ? 1.0 : 0.7), sy = sw[1]; mtPlait(ctx, [a, [a[0] + s * 34 + sx * 0.2, a[1] + 92 + sy * 0.2], [a[0] + s * 30 + sx * 0.6, a[1] + 204 + sy * 0.5], [a[0] + s * 46 + sx, a[1] + 316 + sy * 0.8]], 58, hc, { n: 8, sw: sx * 0.3 }); }
     } };
-// a child's sleeve as ONE shape: shoulder -> elbow -> wrist. The shoulder cap melts into the jacket (no line across it). c = [cloth, light, dark]
-function mtArm(ctx, S, E, Wr, w0, w1, w2, c, cuff, lit = 1, body = null) {
-    const d0 = mtV2n(S, E), d1 = mtV2n(E, Wr), n0 = [-d0[1], d0[0]], n1 = [-d1[1], d1[0]], nm = (() => { const v = [n0[0] + n1[0], n0[1] + n1[1]], l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; })();
-    const bend = Math.min(1.1, 1 / Math.max(0.55, nm[0] * n0[0] + nm[1] * n0[1]));
-    const P = (p, n, w) => [p[0] + n[0] * w / 2, p[1] + n[1] * w / 2], m0 = [lerp(S[0], E[0], 0.5), lerp(S[1], E[1], 0.5)], m1 = [lerp(E[0], Wr[0], 0.45), lerp(E[1], Wr[1], 0.45)];
-    const side = s => { ctx.quadraticCurveTo(...P(m0, n0, s * (w0 + w1) * 0.53), ...P(E, nm, s * w1 * bend)); ctx.quadraticCurveTo(...P(m1, n1, s * (w1 + w2) * 0.55), ...P(Wr, n1, s * w2)); };
-    const back = s => { ctx.quadraticCurveTo(...P(m1, n1, s * (w1 + w2) * 0.55), ...P(E, nm, s * w1 * bend)); ctx.quadraticCurveTo(...P(m0, n0, s * (w0 + w1) * 0.53), ...P(S, n0, s * w0)); };
-    const path = () => { ctx.beginPath(); ctx.moveTo(...P(S, n0, w0)); side(1); ctx.lineTo(...P(Wr, n1, -w2)); back(-1); ctx.quadraticCurveTo(S[0] - d0[0] * w0 * 0.3, S[1] - d0[1] * w0 * 0.3, ...P(S, n0, w0)); ctx.closePath(); };
-    path(); ctx.fillStyle = body ? lg(ctx, body[0] + 180, body[1], body[0] - 180, body[1] + 300, [[0, c[1]], [0.42, c[0]], [1, c[2]]]) : lg(ctx, E[0] + lit * w1 * 0.8, E[1] - w1 * 0.3, E[0] - lit * w1 * 0.8, E[1] + w1 * 0.3, [[0, cm(c[0], c[1], 0.7)], [0.5, c[0]], [1, cm(c[0], c[2], 0.8)]]); ctx.fill();
-    ctx.save(); path(); ctx.clip(); ctx.lineCap = 'round';
-    for (const [u, s, al] of [[-0.62, 1, 0.5], [-0.06, -1, 0.85], [0.08, 1, 0.75], [0.6, -1, 0.5]]) { const p = u < 0 ? [lerp(E[0], S[0], -u), lerp(E[1], S[1], -u)] : [lerp(E[0], Wr[0], u), lerp(E[1], Wr[1], u)], n = u < 0 ? n0 : n1; ctx.strokeStyle = col(c[2], al); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(p[0] + n[0] * w1 * 0.52 * s, p[1] + n[1] * w1 * 0.52 * s); ctx.quadraticCurveTo(p[0] + n[0] * 6, p[1] + n[1] * 6 + 10, p[0] - n[0] * w1 * 0.1 * s, p[1] - n[1] * w1 * 0.1 * s + 16); ctx.stroke(); ctx.strokeStyle = col(c[1], al * 0.7); ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(p[0] + n[0] * w1 * 0.52 * s, p[1] + n[1] * w1 * 0.52 * s - 12); ctx.quadraticCurveTo(p[0] + n[0] * 6, p[1] + n[1] * 6 - 2, p[0] - n[0] * w1 * 0.1 * s, p[1] - n[1] * w1 * 0.1 * s + 4); ctx.stroke(); }
-    ctx.restore();
-    // the side that lies on the body gets its line only from the armpit down
-    const out = body ? Math.sign((E[0] - body[0]) * n0[0]) || 1 : 0;
-    for (const sd of [1, -1]) { const A0 = P(S, n0, sd * w0), C0 = P(m0, n0, sd * (w0 + w1) * 0.53), B0 = P(E, nm, sd * w1 * bend), inner = body && sd !== out; ctx.beginPath();
-        if (inner) { const q = 0.45, p0 = [lerp(lerp(A0[0], C0[0], q), lerp(C0[0], B0[0], q), q), lerp(lerp(A0[1], C0[1], q), lerp(C0[1], B0[1], q), q)]; ctx.moveTo(...p0); ctx.quadraticCurveTo(lerp(C0[0], B0[0], q), lerp(C0[1], B0[1], q), ...B0); }
-        else { ctx.moveTo(...A0); ctx.quadraticCurveTo(...C0, ...B0); }
-        ctx.quadraticCurveTo(...P(m1, n1, sd * (w1 + w2) * 0.55), ...P(Wr, n1, sd * w2)); ink(ctx, 4); }
-    if (cuff) { const q = [Wr[0] - d1[0] * 24, Wr[1] - d1[1] * 24], z = [Wr[0] + d1[0] * 6, Wr[1] + d1[1] * 6]; ctx.beginPath(); ctx.moveTo(...P(q, n1, w2 * 1.12)); ctx.quadraticCurveTo(q[0] - d1[0] * 8, q[1] - d1[1] * 8, ...P(q, n1, -w2 * 1.12)); ctx.lineTo(...P(z, n1, -w2 * 1.08)); ctx.quadraticCurveTo(z[0] + d1[0] * 8, z[1] + d1[1] * 8, ...P(z, n1, w2 * 1.08)); ctx.closePath(); ctx.fillStyle = cuff; ctx.fill(); ink(ctx, 3.4); }
+// a child's sleeve in the jacket's own cloth. The UPPER arm grows out of the shoulder (no line across its head), drawn before the hand;
+// the FOREARM is drawn after it, lies over the upper arm at the bent elbow and ends in a cuff. c = [cloth, light, dark]
+function mtUpperArm(ctx, S, E, r0, r1, c, body) {
+    const dx = E[0] - S[0], dy = E[1] - S[1], l = Math.hypot(dx, dy) || 1, n = [-dy / l, dx / l], a = Math.atan2(dy, dx), path = () => { ctx.beginPath(); ctx.moveTo(S[0] + n[0] * r0, S[1] + n[1] * r0); ctx.lineTo(E[0] + n[0] * r1, E[1] + n[1] * r1); ctx.arc(E[0], E[1], r1, a + Math.PI / 2, a - Math.PI / 2, true); ctx.lineTo(S[0] - n[0] * r0, S[1] - n[1] * r0); ctx.closePath(); };
+    const out = Math.sign((E[0] - body[0]) * n[0]) || 1;
+    ctx.save(); ctx.translate(-out * 11, 10); ctx.fillStyle = 'rgba(12,8,14,0.30)'; path(); ctx.fill(); ctx.restore();
+    path(); ctx.fillStyle = lg(ctx, body[0] + 180, body[1], body[0] - 180, body[1] + 300, [[0, c[1]], [0.42, c[0]], [1, c[2]]]); ctx.fill();
+    ctx.strokeStyle = col(INK, 0.9); ctx.lineWidth = 4.6; ctx.lineCap = 'round';
+    // the outer line runs from the shoulder; the one that lies on the body only from the armpit down
+    for (const sd of [out, -out]) { const q = sd === out ? 0.02 : 0.30; ctx.beginPath(); ctx.moveTo(S[0] + n[0] * sd * r0 + dx * q, S[1] + n[1] * sd * r0 + dy * q); ctx.lineTo(E[0] + n[0] * sd * r1, E[1] + n[1] * sd * r1); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(E[0], E[1], r1, a - Math.PI / 2, a + Math.PI / 2); ctx.stroke();
+    ctx.strokeStyle = col(c[2], 0.75); ctx.lineWidth = 5; for (const [u, k] of [[0.72, 0.8], [0.86, -0.6]]) { const p = [S[0] + dx * u, S[1] + dy * u]; ctx.beginPath(); ctx.moveTo(p[0] + n[0] * r1 * k, p[1] + n[1] * r1 * k); ctx.quadraticCurveTo(p[0] + dx * 0.06, p[1] + dy * 0.06, p[0] - n[0] * r1 * k * 0.1 + dx * 0.09, p[1] - n[1] * r1 * k * 0.1 + dy * 0.09); ctx.stroke(); }
 }
-const mtV2n = (a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
-// a hand on its sleeve: the sleeve ends exactly behind the hand's wrist, and the hand's forearm points where the sleeve comes from
+function mtForeArm(ctx, E, Wr, r1, r2, c, cuff) {
+    const dx = Wr[0] - E[0], dy = Wr[1] - E[1], l = Math.hypot(dx, dy) || 1, u = [dx / l, dy / l], n = [-u[1], u[0]], L = n[0] * 0.62 - n[1] * 0.72 < 0 ? -1 : 1, path = () => { ctx.beginPath(); capsule(ctx, [E[0], E[1], r1], [Wr[0], Wr[1], r2], 0); };
+    ctx.save(); ctx.translate(-12, 12); ctx.fillStyle = 'rgba(12,8,14,0.32)'; path(); ctx.fill(); ctx.restore();
+    path(); ctx.strokeStyle = col(INK, 0.92); ctx.lineWidth = 9; ctx.lineJoin = 'round'; ctx.stroke();
+    const m = [(E[0] + Wr[0]) / 2, (E[1] + Wr[1]) / 2]; path(); ctx.fillStyle = lg(ctx, m[0] + n[0] * L * r1, m[1] + n[1] * L * r1, m[0] - n[0] * L * r1, m[1] - n[1] * L * r1, [[0, c[1]], [0.45, cm(c[0], c[1], 0.2)], [1, cm(c[0], c[2], 0.7)]]); ctx.fill();
+    ctx.lineCap = 'round'; ctx.strokeStyle = col(c[2], 0.85); for (const [q, k, lw] of [[0.10, 0.9, 6], [0.22, -0.8, 5], [0.34, 0.6, 4]]) { const p = [E[0] + dx * q, E[1] + dy * q]; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(p[0] + n[0] * r1 * k, p[1] + n[1] * r1 * k); ctx.quadraticCurveTo(p[0] + u[0] * 16, p[1] + u[1] * 16, p[0] - n[0] * r1 * k * 0.05 + u[0] * 22, p[1] - n[1] * r1 * k * 0.05 + u[1] * 22); ctx.stroke(); }
+    if (cuff) { const q = [Wr[0] - u[0] * 24, Wr[1] - u[1] * 24], w0 = r2 + 7, w1 = r2 + 5, z = [Wr[0] + u[0] * 8, Wr[1] + u[1] * 8]; ctx.beginPath(); ctx.moveTo(q[0] + n[0] * w0, q[1] + n[1] * w0); ctx.quadraticCurveTo(q[0] - u[0] * 9, q[1] - u[1] * 9, q[0] - n[0] * w0, q[1] - n[1] * w0); ctx.lineTo(z[0] - n[0] * w1, z[1] - n[1] * w1); ctx.quadraticCurveTo(z[0] + u[0] * 10, z[1] + u[1] * 10, z[0] + n[0] * w1, z[1] + n[1] * w1); ctx.closePath(); ctx.fillStyle = cuff; ctx.fill(); ink(ctx, 3.6); }
+}
+// the seller's own shirt sleeve coming up from our side of the counter: the turned-back roll at E, the cloth running on down to Far
+function mtShirtSleeve(ctx, E, Far, r0, r1) {
+    const dx = Far[0] - E[0], dy = Far[1] - E[1], l = Math.hypot(dx, dy) || 1, u = [dx / l, dy / l], n = [-u[1], u[0]], P = (d, k) => [E[0] + u[0] * d + n[0] * k, E[1] + u[1] * d + n[1] * k], c = ['#d8cdb6', '#f6eeda', '#7e7468'];
+    ctx.beginPath(); ctx.moveTo(...P(20, r0 + 4)); ctx.quadraticCurveTo(...P(l * 0.4, r1 * 0.96), ...P(l, r1)); ctx.lineTo(...P(l, -r1)); ctx.quadraticCurveTo(...P(l * 0.4, -r1 * 0.96), ...P(20, -r0 - 4)); ctx.closePath(); ctx.fillStyle = lg(ctx, ...P(120, r1), ...P(120, -r1), [[0, c[2]], [0.4, c[0]], [0.75, c[1]], [1, c[0]]]); ctx.fill(); ink(ctx, 4.6);
+    ctx.strokeStyle = col(c[2], 0.8); ctx.lineCap = 'round'; for (const [d, k, lw] of [[84, 0.8, 7], [140, -0.7, 6], [236, 0.5, 6]]) { ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(...P(d, r0 * k * 1.3)); ctx.quadraticCurveTo(...P(d + 34, r0 * k * 0.4), ...P(d + 46, -r0 * k * 0.3)); ctx.stroke(); }
+    // the roll: a soft band of turned cloth with two folds
+    ctx.beginPath(); ctx.moveTo(...P(-6, r0 + 10)); ctx.quadraticCurveTo(...P(-20, 0), ...P(-4, -r0 - 10)); ctx.quadraticCurveTo(...P(22, -r0 - 20), ...P(50, -r0 - 9)); ctx.quadraticCurveTo(...P(38, 0), ...P(48, r0 + 9)); ctx.quadraticCurveTo(...P(22, r0 + 20), ...P(-6, r0 + 10)); ctx.closePath(); ctx.fillStyle = lg(ctx, ...P(20, r0 + 14), ...P(20, -r0 - 14), [[0, c[2]], [0.45, c[0]], [1, c[1]]]); ctx.fill(); ink(ctx, 4.6);
+    ctx.strokeStyle = col(c[2], 0.85); ctx.lineWidth = 4.5; for (const d of [10, 30]) { ctx.beginPath(); ctx.moveTo(...P(d, r0 + 4)); ctx.quadraticCurveTo(...P(d - 14, 0), ...P(d + 2, -r0 - 2)); ctx.stroke(); }
+}
+// a hand placed by what it touches, its short forearm pointing where the sleeve comes from: returns the hand and where the sleeve must end
 function mtKid(opt, pinFn, at, elbow) {
     const G0 = pinFn(Object.assign({}, opt, { arm: { len: 14, a: 0 } }), at), A = Math.atan2(G0.wrist[1] - elbow[1], G0.wrist[0] - elbow[0]);
     const G = pinFn(Object.assign({}, opt, { arm: { len: 14, a: A } }), at);
-    return { G, wr: [G.wrist[0] - Math.cos(A) * 25, G.wrist[1] - Math.sin(A) * 25] };
+    return { G, wr: [G.wrist[0] - Math.cos(A) * 22, G.wrist[1] - Math.sin(A) * 22] };
 }
 // a child's trunk from the neck down behind the counter. (cx, ny) the pit of the neck
 function mtTorso(ctx, cx, ny, br, c) {
@@ -603,86 +701,93 @@ function mtNeck(ctx, cx, top, bot, S) { ctx.beginPath(); ctx.moveTo(cx - 48, top
 const MT5 = { t0: 13.6765, t1: 14.1176, press: 834 / 60 };
 function mtS5(ctx, t) {
     const u = t - MT5.t0, T = MT5.press;
-    ctx.save(); const z = 1.02 + 0.045 * smooth(u / 0.44); ctx.translate(560, 900); ctx.scale(z, z); ctx.translate(-560, -900);
-    mtBg(ctx, t, { k: 1.25, px: 540, py: 950, sx: 540, sy: 660, t0: MT5.t0, drift: -12, blur: 7, fy: 1110, fs: 1.05, seed: 9 });
-    ctx.drawImage(mtSoft('s5stall', W, H, 4, x => { mtPost(x, -34, 66, -40, 1340); mtPost(x, 1044, 70, -40, 1340); mtAwning(x, 168, 92, 14); pcLantern(x, 958, 196, 0.95, 0, { swing: 0.04 }); }), 0, 0);
+    ctx.save(); const z = 1.02 + 0.045 * smooth(u / 0.44); ctx.translate(560, 920); ctx.scale(z, z); ctx.translate(-560, -920);
+    mtBg(ctx, t, { k: 1.25, px: 540, py: 950, sx: 540, sy: 700, t0: MT5.t0, drift: -12, blur: 7, fy: 1110, fs: 1.05, seed: 9 });
+    ctx.drawImage(mtSoft('s5stall', W, H, 4, x => { mtPost(x, -34, 66, -40, 1420); mtPost(x, 1044, 70, -40, 1420); mtAwning(x, 168, 92, 14); pcLantern(x, 958, 196, 0.95, 0, { swing: 0.04 }); }), 0, 0);
     mtFlicker(ctx, t, 958, 316, 340, 0.34);
-    mtShade(ctx, 540, 1000, 560, 420, 0.34);
+    mtShade(ctx, 540, 1020, 580, 430, 0.34);
     const Lt = { x: 0.55, rim: '#ffc27a', rimK: 1.05, amb: '#2a1830', sh: 1.05, glint: '#ffe2b0' };
-    // ---- the girl: waits with her palm up, then lights up
-    const got = smooth((t - T) / 0.09), dip = t > T ? 18 * Math.exp(-(t - T) / 0.07) * Math.sin((t - T) * 36) : 0, hopG = -18 * Math.sin(clamp((t - T - 0.05) / 0.2) * Math.PI) - 7 * Math.sin(clamp((t - 13.70) / 0.12) * Math.PI);
-    const gx = 730 - 16 * got, gy = 706 + hopG, gs = 0.9;
-    // ---- the boy: already has his, lifts it up, delighted
-    const up = pcSettle(t, 13.69, 0.17, 0.12), hopB = -20 * Math.sin(clamp((t - 13.70) / 0.19) * Math.PI) - 9 * Math.sin(clamp((t - 13.95) / 0.16) * Math.PI);
-    const bx = 292, by = 648 + hopB, bs = 0.9;
-    const boyF = mixP({ smile: 0.45, cheek: 0.4, open: 0.08, upper: 0, lidU: 1.12, lidL: 0.1, browIn: 0.2, browOut: 0.45, pupil: 1.25 }, { smile: 0.9, cheek: 0.85, open: 0.34, upper: 0.2, lidU: 0.92, lidL: 0.4, browIn: 0.3, browOut: 0.6, pupil: 1.3 }, smooth((t - 13.74) / 0.14));
-    const girlW = { smile: 0.2, cheek: 0.2, open: 0.2, upper: 0, lidU: 1.18, lidL: 0.04, browIn: 0.45, browOut: 0.25, pupil: 1.35 };
-    const girlF = mixP(mixP(girlW, { smile: 0.4, open: 0.32, lidU: 1.3, browIn: 0.55, browOut: 0.5 }, smooth((t - 13.76) / 0.1)), { smile: 0.92, cheek: 0.92, open: 0.28, upper: 0.2, lidU: 0.88, lidL: 0.52, browIn: 0.3, browOut: 0.55, pupil: 1.3 }, smooth((t - T - 0.015) / 0.12));
-    const boy = Object.assign({}, boyF, { yaw: 0.18 + 0.03 * Math.sin(t * 3), pitch: lerp(0.14, 0.05, up), roll: lerp(0.02, -0.07, smooth((t - 13.82) / 0.2)), lookX: lerp(0.42, 0.55, up), lookY: lerp(0.75, 0.55, up), sway: [0, hopB * -0.5] });
-    const girl = Object.assign({}, girlF, { yaw: -0.2 + 0.02 * Math.sin(t * 2.6 + 1), pitch: 0.16 - 0.04 * got, roll: 0.02 + 0.07 * smooth((t - T - 0.04) / 0.16), lookX: -0.46 + 0.1 * smooth((t - T - 0.16) / 0.05), lookY: t < 13.76 ? 0.72 : 0.82, blink: gzBlink(t - 0.7, 3, 1.9) * (t > T + 0.1 ? 1 : 0), sway: [10 * Math.sin((t - T) * 17) * (t > T ? Math.exp(-(t - T) / 0.2) : 0), -hopG * 0.8], wet: 0.1 });
+    // ---- the girl (left): waits, then up on her toes with her forearm coming up to meet it; it lands; eyes screwed shut with joy, she draws it in
+    const reach = smoother(span(t, 13.66, 13.862)), got = smooth((t - T) / 0.09), bliss = smooth((t - T - 0.035) / 0.11), pull = smoother(span(t, 13.955, 14.12));
+    const toes = -34 * smooth((t - 13.70) / 0.14) + 20 * smooth((t - 13.93) / 0.14), dip = t > T ? 22 * Math.exp(-(t - T) / 0.07) * Math.sin((t - T) * 34) : 0, shrug = 16 * bliss * (1 - 0.4 * smooth((t - 14.05) / 0.07));
+    const gx = 296 + 26 * reach - 12 * pull, gy = 712 + toes, gs = 0.9, gny = gy + 180 * gs + 60;
+    // ---- the boy (right): has his; lifts it to look, turns it, one brow up - then grins across at her and bounces
+    const lift = pcSettle(t, 13.685, 0.17, 0.09), grin = smooth((t - 13.955) / 0.09), hopB = -28 * Math.sin(clamp((t - 13.975) / 0.135) * Math.PI) - 8 * Math.sin(clamp((t - 13.70) / 0.14) * Math.PI);
+    const bx = 796, by = 650 + hopB, bs = 0.9, bny = by + 188 * bs + 62;
+    const gFace = mixP({ smile: 0.22, cheek: 0.2, open: 0.24 + 0.22 * reach, upper: 0, lidU: 1.12 + 0.14 * reach, lidL: 0.02, browIn: 0.45, browOut: 0.4, pupil: 1.35 }, { smile: 0.98, cheek: 1.0, open: 0.22, upper: 0.2, lidU: 0.42, lidL: 0.95, browIn: 0.35, browOut: 0.6, pupil: 1.2 }, bliss);
+    const bFace = mixP({ smile: 0.08, cheek: 0.15, open: 0, press: 0.5, upper: 0, lidU: 0.78, lidL: 0.3, browOutL: 0.8, browInL: 0.25, browInR: -0.3, browPinch: 0.3, pupil: 1.1 }, { smile: 0.96, cheek: 0.9, open: 0.38, press: 0, upper: 0.25, lidU: 0.96, lidL: 0.34, browOut: 0.6, browIn: 0.25, pupil: 1.3 }, grin);
+    const boy = Object.assign({}, bFace, { yaw: lerp(-0.10, -0.34, grin), pitch: lerp(0.17, 0.02, grin), roll: lerp(0.11 * smooth((t - 13.76) / 0.15), -0.05, grin), lookX: lerp(-0.45 - 0.1 * Math.sin((t - 13.8) * 9), -0.92, grin), lookY: lerp(0.85, 0.12, grin), sway: [0, hopB * -0.6] });
+    const girl = Object.assign({}, gFace, { yaw: lerp(0.30, 0.14, bliss), pitch: lerp(0.14 - 0.10 * reach, 0.08, bliss), roll: lerp(0.07 * reach, -0.15, bliss), lookX: 0.68, lookY: lerp(0.66, 0.55, reach), blink: 0, sway: [13 * Math.sin((t - T) * 17) * (t > T ? Math.exp(-(t - T) / 0.2) : 0) + 8 * reach, -toes * 0.6], wet: 0.1 });
+    // ---- the arms that act: shoulder, a bent elbow out in the open, forearm, hand
+    const pinch = { f: [[-0.02, 0.87, 0.87, 0.70], [0.05, 0.95, 1.05, 0.55], [0.10, 1.10, 1.2, 0.6], [0.16, 1.2, 1.2, 0.6]], th: [0.30, 0.67, 0.10, 0.05, 0.12] };
+    const pads = G => { const p = G.TH.J[2], q = G.F[0].J[3]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2]; };
+    // the boy's left hand (on our right) brings his sweet up under his chin, the elbow out to the side
+    const bSweet = [lerp(870, 806, lift) - 4 * grin, lerp(1150, 896, lift) + hopB * 0.7 + 30 * grin];
+    const bShoulder = [bx + 116, bny + 92 - 8 * lift], bElbow = [lerp(962, 996, lift), lerp(1268, 1184, lift) + hopB * 0.5];
+    const boyArm = mtKid({ s: 0.95, a: lerp(-2.55, -2.28, lift), roll: -1.0 + 0.25 * Math.sin(clamp((t - 13.84) / 0.16) * Math.PI), h: -1, K: 'k', p: pinch }, (o, at) => KH.pinF(o, pads, at), bSweet, bElbow);
+    // the girl's left hand (on our right of her): her forearm comes up to meet it, palm up; the fingers close over the gift and she draws it to her
+    const palmAt = [lerp(lerp(528, 560, reach), 500, pull), lerp(lerp(1196, 1012, reach), 1058, pull) + dip + toes * 0.35];
+    const cupO = { f: [[-0.06, 0.16, 0.24, 0.14], [0.0, 0.20, 0.28, 0.18], [0.06, 0.26, 0.32, 0.20], [0.14, 0.32, 0.36, 0.22]], th: [0.86, 0.18, 0.95, 0.04, 0.04] };
+    const curl = { f: [[-0.04, 0.58, 0.82, 0.50], [0, 0.70, 0.92, 0.54], [0.05, 0.78, 0.96, 0.56], [0.12, 0.86, 0.96, 0.56]], th: [0.62, 0.42, 0.7, 0.26, 0.26] };
+    const gShoulder = [gx + 112, gny + 92 - shrug], gElbow = [lerp(lerp(420, 428, reach), 404, pull), lerp(lerp(1296, 1228, reach), 1260, pull) + toes * 0.3 + dip * 0.4];
+    const girlArm = mtKid({ s: 1.0, a: lerp(-0.34, -0.62, reach) - 0.18 * pull, roll: Math.PI + 0.5, pitch: 0.15, h: -1, K: 'k', p: KH.keys(t, [[13.7, KH.mix(cupO, curl, 0.25)], [13.83, cupO], [T + 0.03, cupO], [T + 0.17, curl]], 0.012) }, (o, at) => KH.pin(o, [72, 0, -18], at), palmAt, gElbow);
     const soft = window.SOFTTEETH; window.SOFTTEETH = true;
     mtKidHead(ctx, 'mtbert', bx, by, bs, boy, Lt, t, { only: 'back' }); mtKidHead(ctx, 'mtposy', gx, gy, gs, girl, Lt, t, { only: 'back' });
-    const bny = by + 188 * bs + 62, gny = gy + 180 * gs + 60;
     const green = ['#3e5440', '#74906a', '#1a2a1c'], slate = ['#413a5c', '#6c648c', '#1c182c'];
-    litLayer(ctx, a => {
-        // ---- the boy: neck, jacket, collar, neckcloth; his idle arm hangs behind the counter
+    mtLit(ctx, a => {
+        // ---- the boy: neck, jacket, collar, neckcloth, the arm that hangs
         mtNeck(a, bx + 4, by + 90, bny - 14, SKD.mtbert);
-        mtTorso(a, bx, bny, 3 * Math.sin(t * 5) + up * 6, green);
+        a.save(); a.translate(bx, bny + 420); a.rotate(0.028 * lift - 0.03 * grin); a.translate(-bx, -bny - 420);
+        mtTorso(a, bx, bny, 3 * Math.sin(t * 5) + lift * 8, green);
         for (const s of [-1, 1]) { poly(a, [[bx + s * 6, bny - 4], [bx + s * 72, bny - 30], [bx + s * 92, bny + 14], [bx + s * 24, bny + 44]]); a.fillStyle = s > 0 ? '#f4ecd8' : '#c8bea8'; a.fill(); ink(a, 3.5); poly(a, [[bx + s * 92, bny - 8], [bx + s * 118, bny + 40], [bx + s * 80, bny + 62], [bx + s * 100, bny + 80], [bx + s * 8, bny + 240], [bx + s * 24, bny + 50]]); a.fillStyle = s > 0 ? '#547055' : '#2e4030'; a.fill(); ink(a, 3.5); }
         poly(a, [[bx - 20, bny + 8], [bx + 20, bny + 8], [bx + 14, bny + 40], [bx + 34, bny + 104], [bx + 2, bny + 82], [bx - 30, bny + 112], [bx - 14, bny + 40]]); a.fillStyle = '#8a2a38'; a.fill(); ink(a, 3.5);
         for (let i = 0; i < 3; i++) { a.fillStyle = rg(a, bx - 3, bny + 270 + i * 72, 1, 14, [[0, '#e8c890'], [0.6, '#8a6434'], [1, '#34200c']]); ellipse(a, bx, bny + 274 + i * 72, 12, 12); a.fill(); ink(a, 2.6); }
-        mtArm(a, [bx - 124, bny + 80], [bx - 172, bny + 300], [bx - 158, bny + 520], 88, 80, 62, green, null, -1, [bx, bny]);
-        // ---- the girl: neck, slate dress, the mustard shawl crossed over it; her idle arm hangs
+        a.restore();
+        mtUpperArm(a, [bx - 116, bny + 92], [bx - 168 - 8 * grin, 1640], 50, 40, green, [bx, bny]); mtUpperArm(a, bShoulder, bElbow, 52, 43, green, [bx, bny]);
+        // ---- the girl: neck, slate dress, the mustard shawl crossed over it, the arm that hangs
         mtNeck(a, gx - 6, gy + 86, gny - 16, SKD.mtposy);
-        mtTorso(a, gx, gny, 3 * Math.sin(t * 5.4 + 2) + got * 12, slate);
-        mtArm(a, [gx + 124, gny + 80], [gx + 172 + 6 * got, gny + 290], [gx + 156, gny + 510], 86, 78, 60, slate, null, 1, [gx, gny]);
+        a.save(); a.translate(gx, gny + 420); a.rotate(-0.04 * reach + 0.035 * bliss); a.translate(-gx, -gny - 420);
+        mtTorso(a, gx, gny, 3 * Math.sin(t * 5.4 + 2) + shrug, slate);
+        mtUpperArm(a, [gx - 112, gny + 92 - shrug], [gx - 160 + 10 * bliss, 1640], 46, 38, slate, [gx, gny]); mtUpperArm(a, gShoulder, gElbow, 49, 41, slate, [gx, gny]);
         poly(a, [[gx - 46, gny - 14], [gx, gny + 34], [gx + 46, gny - 14], [gx + 20, gny - 20], [gx - 20, gny - 20]]); a.fillStyle = '#f2ead8'; a.fill(); ink(a, 3);
-        const shawl = () => { a.beginPath(); a.moveTo(gx - 58, gny - 20); a.bezierCurveTo(gx - 134, gny + 2, gx - 178, gny + 56, gx - 190, gny + 162); a.bezierCurveTo(gx - 120, gny + 182, gx - 56, gny + 226, gx + 4, gny + 296); a.bezierCurveTo(gx + 66, gny + 222, gx + 122, gny + 190, gx + 190, gny + 164); a.bezierCurveTo(gx + 178, gny + 56, gx + 134, gny + 2, gx + 58, gny - 20); a.bezierCurveTo(gx + 40, gny + 30, gx + 18, gny + 50, gx, gny + 62); a.bezierCurveTo(gx - 18, gny + 50, gx - 40, gny + 30, gx - 58, gny - 20); a.closePath(); };
+        const shawl = () => { a.beginPath(); a.moveTo(gx - 58, gny - 20); a.bezierCurveTo(gx - 134, gny + 2, gx - 172, gny + 50, gx - 182, gny + 148); a.bezierCurveTo(gx - 116, gny + 172, gx - 56, gny + 214, gx + 4, gny + 280); a.bezierCurveTo(gx + 66, gny + 210, gx + 118, gny + 178, gx + 182, gny + 150); a.bezierCurveTo(gx + 172, gny + 50, gx + 134, gny + 2, gx + 58, gny - 20); a.bezierCurveTo(gx + 40, gny + 30, gx + 18, gny + 50, gx, gny + 62); a.bezierCurveTo(gx - 18, gny + 50, gx - 40, gny + 30, gx - 58, gny - 20); a.closePath(); };
         shawl(); a.fillStyle = lg(a, gx + 180, gny, gx - 180, gny + 240, [[0, '#f0c862'], [0.42, '#c8922e'], [1, '#5e3a10']]); a.fill(); ink(a, 4.5);
         a.save(); shawl(); a.clip(); a.strokeStyle = 'rgba(94,54,14,0.45)'; a.lineWidth = 3; for (let i = -9; i <= 9; i++) { a.beginPath(); a.moveTo(gx + i * 34 - 80, gny - 30); a.lineTo(gx + i * 34 + 80, gny + 300); a.stroke(); a.beginPath(); a.moveTo(gx + i * 34 + 80, gny - 30); a.lineTo(gx + i * 34 - 80, gny + 300); a.stroke(); }
-        a.strokeStyle = 'rgba(80,42,8,0.8)'; a.lineWidth = 9; for (const [x0, y0, x1, y1] of [[-70, 20, -10, 250], [-130, 40, -104, 164], [80, 20, 30, 250], [140, 50, 112, 164]]) { a.beginPath(); a.moveTo(gx + x0, gny + y0); a.quadraticCurveTo(gx + (x0 + x1) / 2 - 14, gny + (y0 + y1) / 2, gx + x1, gny + y1); a.stroke(); } a.restore();
-        a.strokeStyle = '#a8741e'; a.lineWidth = 6; a.lineCap = 'round'; for (let i = 0; i <= 24; i++) { const q = i / 24, px = lerp(gx - 186, gx + 186, q), py = gny + 164 + 130 * Math.pow(1 - Math.abs(q - 0.5) * 2, 1.25); a.beginPath(); a.moveTo(px, py); a.quadraticCurveTo(px + 5 * Math.sin(t * 9 + i), py + 20, px + 9 * Math.sin(t * 9 + i - 0.8) - hopG * 0.2, py + 36); a.stroke(); }
+        a.strokeStyle = 'rgba(80,42,8,0.8)'; a.lineWidth = 9; for (const [x0, y0, x1, y1] of [[-70, 20, -10, 236], [-128, 40, -100, 156], [80, 20, 30, 236], [136, 50, 108, 156]]) { a.beginPath(); a.moveTo(gx + x0, gny + y0); a.quadraticCurveTo(gx + (x0 + x1) / 2 - 14, gny + (y0 + y1) / 2, gx + x1, gny + y1); a.stroke(); } a.restore();
+        a.strokeStyle = '#a8741e'; a.lineWidth = 6; a.lineCap = 'round'; for (let i = 0; i <= 24; i++) { const q = i / 24, px = lerp(gx - 178, gx + 178, q), py = gny + 150 + 128 * Math.pow(1 - Math.abs(q - 0.5) * 2, 1.25); a.beginPath(); a.moveTo(px, py); a.quadraticCurveTo(px + 5 * Math.sin(t * 9 + i), py + 20, px + 9 * Math.sin(t * 9 + i - 0.8) - toes * 0.3, py + 36); a.stroke(); }
+        a.restore();
     }, { rims: [[-6, 3, '#ffb266', 0.28], [6, 2, '#6c86e0', 0.24]] });
     mtKidHead(ctx, 'mtbert', bx, by, bs, boy, Lt, t, { back: false });
     mtKidHead(ctx, 'mtposy', gx, gy, gs, girl, Lt, t, { back: false });
     window.SOFTTEETH = soft;
-    // ---- the arms that act
-    const pinch = { f: [[-0.02, 0.60, 0.74, 0.34], [0.03, 0.74, 0.90, 0.42], [0.08, 0.92, 1.0, 0.5], [0.14, 1.02, 1.05, 0.52]], th: [0.42, 0.82, 0.42, 0.18, 0.18] };
-    const mid = G => { const p = G.TH.J[2], q = G.F[0].J[3]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2]; };
-    // the boy's left hand (on our right) lifts his sweet, elbow close to his side
-    const bSweet = [lerp(418, 404, up), lerp(1100, 1004, up) + hopB * 0.6], bElbow = [bx + 160 - 6 * up, bny + 300 - 22 * up];
-    const boyArm = mtKid({ s: 0.94, a: -2.12 + 0.06 * up, roll: -0.7, h: -1, K: 'k', p: pinch }, (o, at) => KH.pinF(o, mid, at), bSweet, bElbow);
-    // the girl's right hand (on our left): the palm held out, then the fingers close over the gift
-    const palmAt = [636 - 6 * got, 1112 + dip + hopG * 0.5 - 14 * smooth((t - 13.74) / 0.1) * (1 - got) - 44 * smooth((t - 13.975) / 0.13)];
-    const cupO = { f: [[-0.06, 0.20, 0.28, 0.18], [0.0, 0.24, 0.32, 0.2], [0.06, 0.30, 0.36, 0.22], [0.14, 0.36, 0.40, 0.24]], th: [0.82, 0.18, 0.95, 0.06, 0.06] };
-    const curl = { f: [[-0.04, 0.55, 0.75, 0.45], [0, 0.66, 0.85, 0.5], [0.05, 0.74, 0.9, 0.52], [0.12, 0.82, 0.9, 0.52]], th: [0.62, 0.42, 0.7, 0.24, 0.24] };
-    const gElbow = [gx - 196, gny + 318 + dip * 0.4];
-    const girlArm = mtKid({ s: 1.04, a: -0.74 + 0.03 * Math.sin(t * 4), roll: Math.PI - 0.55, pitch: 0.2, h: 1, K: 'k', p: KH.keys(t, [[13.7, cupO], [T + 0.035, cupO], [T + 0.19, curl]], 0.012) }, (o, at) => KH.pin(o, [72, 0, -18], at), palmAt, gElbow);
     const Gg = girlArm.G;
-    litLayer(ctx, a => { KH.ks(a);
-        mtArm(a, [bx + 120, bny + 80], bElbow, boyArm.wr, 88, 78, 56, green, null, 1, [bx, bny]);
-        KH.draw(a, [{ G: boyArm.G, S: SKD.mtbert, ink: 2.4 }, { z: boyArm.G.at(mid(boyArm.G))[2], draw: c => mtCandy(c, bSweet[0], bSweet[1], 34, 3, -0.4 + up * 0.6) }], { lt: [0.62, -0.7] });
-        mtArm(a, [lerp(boyArm.wr[0], bElbow[0], 0.86), lerp(boyArm.wr[1], bElbow[1], 0.86)], boyArm.wr, [boyArm.wr[0] + (boyArm.wr[0] - bElbow[0]) * 0.04, boyArm.wr[1] + (boyArm.wr[1] - bElbow[1]) * 0.04], 74, 64, 58, green, '#d8ccb0', 1);
-        KH.draw(a, [{ G: Gg, S: SKD.mtposy, ink: 2.4 }], { lt: [0.62, -0.7] });
-        mtArm(a, [gx - 122, gny + 80], gElbow, girlArm.wr, 86, 76, 56, slate, '#f2ead8', -1, [gx, gny]);
+    mtLit(ctx, a => { KH.ks(a);
+        KH.draw(a, [{ G: boyArm.G, S: SKD.mtbert, ink: 2.4 }, { z: boyArm.G.at(pads(boyArm.G))[2], draw: c => mtCandy(c, bSweet[0], bSweet[1], 36, 3, -0.4 + lift * 0.6 + 3.2 * smooth((t - 13.83) / 0.16)) }], { lt: [0.62, -0.7], layer: 0 });
+        mtForeArm(a, bElbow, boyArm.wr, 43, 31, green, '#d8ccb0');
+        KH.draw(a, [{ G: Gg, S: SKD.mtposy, ink: 2.4 }], { lt: [0.62, -0.7], layer: 0 });
+        mtForeArm(a, gElbow, girlArm.wr, 41, 30, slate, '#f2ead8');
     }, { rims: [[-4, 3, '#ffb266', 0.18], [4, 2, '#6c86e0', 0.18]] });
-    // ---- his hand with the sweet: in from below right, presses, opens, draws back
-    const press = [palmAt[0] + 4, 1096], come = track(t, [[13.6765, [746, 1000]], [13.78, [668, 1046], smooth], [T, [640, 1096], easeIn], [T + 0.035, [638, 1110], easeOut], [T + 0.09, [666, 1074]], [14.13, [820, 1140], smooth]]);
-    const inPalm = smooth((t - T - 0.02) / 0.05), sweetAt = [lerp(come[0], palmAt[0] + 2, inPalm), lerp(come[1], palmAt[1] - 10 - 2 * got, inPalm)], held5 = t < T + 0.09;
+    // ---- the counter between us and them
+    ctx.drawImage(mtSoft('s5counter', W, H, 2.5, x => { mtCounterTop(x, 1404, 17); pcBag(x, 920, 1786, 1.5, { open: 0.6, a: 0.16, fill: 0.9, seed: 2 }); pcJar(x, 250, 1790, 200, 320, { seed: 10, kind: 1, fill: 0.75 }); pcJar(x, 470, 1820, 170, 250, { seed: 13, kind: 2, fill: 0.7 }); }), 0, 0);
+    // ---- his hand with the sweet: up from our side of the counter, over hers, presses, opens, draws back
+    const press = [palmAt[0] + 2, palmAt[1] - 16];
+    const come = track(t, [[13.6765, [612, 1256]], [13.79, [584, 1000], smooth], [T, press, easeIn], [T + 0.035, [press[0] + 1, press[1] + 13], easeOut], [T + 0.09, [600, 1034]], [14.14, [668, 1350], smooth]]);
+    const inPalm = smooth((t - T - 0.02) / 0.05), sweetAt = [lerp(come[0], palmAt[0] + 4, inPalm), lerp(come[1], palmAt[1] - 12, inPalm)], held5 = t < T + 0.09;
     const letgo = smooth((t - T - 0.02) / 0.07);
-    const Gv = KH.pinF({ s: 1.36, a: -2.62 + 0.1 * letgo, roll: -1.0, h: 1, K: 'm', p: KH.mix(pinch, KH.P.relax, letgo), arm: { len: 520, a: -2.34 } }, mid, come);
-    if (inPalm > 0) mtShade(ctx, sweetAt[0] - 4, sweetAt[1] + 14, 42 * inPalm, 26 * inPalm, 0.5 * inPalm);
-    if (!held5) { mtCandy(ctx, sweetAt[0], sweetAt[1], 35, 7, 0.5 + 0.2 * got); KH.ks(ctx); KH.draw(ctx, [{ G: Gg, S: SKD.mtposy, ink: 2.4, only: (id, j) => id !== 'p' && id !== 'w' && id !== 'th' && j >= 2 }], { lt: [0.62, -0.7], layer: 0 }); }
-    KH.ks(ctx); KH.draw(ctx, [{ G: Gv, S: SKD.billy, ink: 2.6 }, { z: held5 ? Gv.at(mid(Gv))[2] : -1e4, draw: c => { if (held5) mtCandy(c, sweetAt[0], sweetAt[1], 35, 7, 0.5 + (T - Math.min(t, T)) * 2 + 0.2 * got); } }], { lt: [0.62, -0.7] });
-    KH.sleeve(ctx, Gv, PCBC.shirt, { at: 230, cw: 84, cuff: ['#ccc0a6', '#efe6ce', '#786c5a'], lt: [0.62, -0.7] });
+    const Gv = KH.pinF({ s: 1.2, a: -1.66 + 0.14 * letgo, roll: -1.0, h: 1, K: 'm', p: KH.mix(pinch, KH.P.relax, letgo), arm: { len: 520, a: -1.50 } }, pads, come);
+    if (inPalm > 0) mtShade(ctx, sweetAt[0] - 4, sweetAt[1] + 14, 44 * inPalm, 27 * inPalm, 0.5 * inPalm);
+    if (!held5) { mtCandy(ctx, sweetAt[0], sweetAt[1], 36, 7, 0.5 + 0.2 * got); KH.ks(ctx); KH.draw(ctx, [{ G: Gg, S: SKD.mtposy, ink: 2.4, only: (id, j) => id !== 'p' && id !== 'w' && id !== 'th' && j >= 2 }], { lt: [0.62, -0.7], layer: 0 }); }
+    mtLit(ctx, a => { KH.ks(a);
+        KH.draw(a, [{ G: Gv, S: SKD.billy, ink: 2.6 }, { z: held5 ? Gv.at(pads(Gv))[2] : -1e4, draw: c => { if (held5) mtCandy(c, sweetAt[0], sweetAt[1], 36, 7, 0.5 + (T - Math.min(t, T)) * 2 + 0.2 * got); } }], { lt: [0.62, -0.7] });
+        const A = Gv.o.arm.a, ux = -Math.cos(A), uy = -Math.sin(A), w = Gv.wrist, E = [w[0] + ux * 300, w[1] + uy * 300], Far = [w[0] + ux * 900, w[1] + uy * 900];
+        mtShirtSleeve(a, E, Far, 58, 104);
+    }, { rims: [[-4, 3, '#ffb266', 0.2]] });
     // a soft bloom as it lands in her hand
-    { const v = t - T; if (v >= 0 && v < 0.16) glow(ctx, press[0], press[1], 110, '#ffd080', 0.2 * (1 - v / 0.16)); }
-    // the counter in front, its sweets and jar
-    ctx.drawImage(mtSoft('s5counter', W, H, 2.5, x => { mtCounterTop(x, 1318, 17); pcBag(x, 870, 1700, 1.5, { open: 0.6, a: 0.16, fill: 0.9, seed: 2 }); pcJar(x, 370, 1700, 200, 320, { seed: 10, kind: 1, fill: 0.75 }); pcJar(x, 596, 1730, 170, 250, { seed: 13, kind: 2, fill: 0.7 }); }), 0, 0);
-    mtPool(ctx, 640, 700, 1100, 0.5);
+    { const v = t - T; if (v >= 0 && v < 0.16) glow(ctx, press[0], press[1], 100, '#ffd080', 0.18 * (1 - v / 0.16)); }
+    mtPool(ctx, 640, 720, 1100, 0.5);
     mtMotes(ctx, t, 44, 60, 240, 960, 800, 40, 0.45);
     ctx.restore();
-    mtNear(ctx, 's5fg', 12, u * -26, 0, x => { pcJar(x, 30, 1830, 300, 440, { seed: 9, kind: 0, fill: 0.8 }); });
+    mtNear(ctx, 's5fg', 12, u * -26, 0, x => { pcJar(x, 24, 1880, 300, 440, { seed: 9, kind: 0, fill: 0.8 }); });
 }
 
 // ================================================================ shots
