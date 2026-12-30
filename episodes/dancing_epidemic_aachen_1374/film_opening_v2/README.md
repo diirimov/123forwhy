@@ -14,7 +14,7 @@ Strictly 2D: everything is drawn on an HTML canvas from code; every frame depend
 | feet were placed by formula | a foot that carries weight is fixed to the stones, heel and toe roll, the hips give way when a leg is asked for more than it has |
 | faces switched between poses | breath, jaw, lips, brows and eyes each have their own clock (`fcAct`); eyes jump and hold |
 
-Authored on top of the recordings: Liesbeth holds her own wrist, presses her knees down, leans to the fallen man; Agnes' reaching hand; the smith and Ilse meet hand in hand; Bruno's breath, his arm for Liesbeth, his cheek on the stones; every bystander's own reaction.
+Authored on top of the recordings: Liesbeth holds her own wrist, presses her knees down, leans to the fallen man; Agnes' reaching hand; the smith and Ilse meet hand in hand; Bruno's breath, his arm for Liesbeth, his cheek on the stones; every bystander's own reaction. Whoever the camera brushes past in shot 3 clutches both hands to the breast (`hugOv`), so no arm without a body crosses the picture.
 
 ## Shots
 | Seconds | Music | Picture |
