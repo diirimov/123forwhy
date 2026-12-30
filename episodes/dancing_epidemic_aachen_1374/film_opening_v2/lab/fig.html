@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();if(window.matInit)matInit();
+const all=['bruno','griet','kram','jost','heyn','lamb','wolf','peter','olric','till','gerd','brother','conrad','metta','adel','bela','cath','dora','elsa','fia','gela','ida','jutta'];
+sh(-9,8,(x,t)=>{x.fillStyle='#c9a878';x.fillRect(0,0,1080,1920);const c={x:0,y:100,z:900,f:900*2.35,hy:300};const pg=Math.floor(t);const ids=all.slice(pg*12,pg*12+12);ids.forEach((id,i)=>{const F={id,x:0,z:0,yaw:[0,.6,-.9,3.1,1.6,-2.2][i%6]+(t%1)*6.28,pose:walkPose(i*.3+t*3,40),face:{},Lt:LT.sun,skirt:{lag:.3,spin:0}};x.save();x.translate(-400+(i%4)*268,20+Math.floor(i/4)*600);aaFig(x,Object.assign({},c),F,t);x.restore();});},{grade:'sun'});
+// one person big, turning
+sh(8,60,(x,t)=>{x.fillStyle='#c9a878';x.fillRect(0,0,1080,1920);const id=all[Math.floor(t-8)%all.length];const c={x:0,y:95,z:900,f:900*4.4,hy:1000};const F={id,x:-55,z:0,yaw:(t%1)*6.28,pose:walkPose(t*3,40),face:{browIn:.7,lidU:1.2,open:.2,sad:.4,wet:.6},Lt:LT.sun,skirt:{lag:.5,spin:4}};aaFig(x,c,F,t);aaFig(x,c,Object.assign({},F,{x:65,yaw:.3,skirt:{}}),t);},{grade:'sun'});
+})();</script></body></html>

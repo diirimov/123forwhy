@@ -1,0 +1,49 @@
+{
+ "text": "In 1374, people couldn't stop dancing.",
+ "file": "AACHEN_OPENING_V2_15S.wav",
+ "start": 0.096,
+ "end": 3.054,
+ "drop": 3.1343,
+ "words": [
+  {
+   "word": "in",
+   "start": 0.096,
+   "end": 0.17
+  },
+  {
+   "word": "thirteen",
+   "start": 0.17,
+   "end": 0.655
+  },
+  {
+   "word": "seventy",
+   "start": 0.66,
+   "end": 1.09
+  },
+  {
+   "word": "four",
+   "start": 1.095,
+   "end": 1.45
+  },
+  {
+   "word": "people",
+   "start": 1.555,
+   "end": 1.895
+  },
+  {
+   "word": "couldn't",
+   "start": 1.9,
+   "end": 2.145
+  },
+  {
+   "word": "stop",
+   "start": 2.145,
+   "end": 2.515
+  },
+  {
+   "word": "dancing",
+   "start": 2.515,
+   "end": 3.01
+  }
+ ]
+}
