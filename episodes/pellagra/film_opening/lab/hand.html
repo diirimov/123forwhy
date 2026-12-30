@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#c8904c';x.fillRect(0,0,1080,1920);
+const k=[0,.2,.4,.6,.8,1][Math.floor(t)%6];
+const G=KH.hand({x:380,y:900,s:2.5,a:-1.25,roll:.12,pitch:.1,h:1,K:'m',p:KH.P.relax,arm:{len:420,a:-1.2,w:1}});peHand(x,G,JF.cal.skin,{les:k,lt:[-.6,-.72]});
+const G2=KH.hand({x:760,y:1750,s:2.3,a:-1.8,roll:.1,pitch:.1,h:-1,K:'f',p:KH.P.open,arm:{len:420,a:-1.9,w:.9}});peHand(x,G2,JF.ada.skin,{les:k,lt:[-.6,-.72]});};
+</script></body></html>

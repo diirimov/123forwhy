@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();landInit();})();
+// the dance alone, big: ?id
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#d8a058';x.fillRect(0,0,1080,1920);const cam={x:0,y:100,z:600,f:4800,hy:900};const ids=[['cal','swing',.15],['roy','braces',-.3],['ada','skirt',.3]];
+ids.slice(0,1).forEach(([id,arms,yaw],i)=>{const D=peDance(t,{x0:0,z0:0,arms,yaw,seed:i+1,adv:0});const pr=camPr(cam);x.strokeStyle='#0004';for(let g=-3;g<4;g++){const p=pr(g*30,0,0);x.beginPath();x.moveTo(p[0],p[1]-30);x.lineTo(p[0],p[1]+60);x.stroke();}peFig(x,cam,{id,x:D.x,z:D.z,yaw:D.yaw,pose:D.pose,sway:D.sway,face:{},Lt:LT.sun},t);});};
+</script></body></html>
