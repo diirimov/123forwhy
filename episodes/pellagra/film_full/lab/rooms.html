@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();landInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#b88a58';x.fillRect(0,0,1080,1920);const pg=Math.floor(t);
+if(pg===0){[0,.5,-.6,1.3].forEach((y,i)=>{const F={id:'cal',yaw:.1,pose:PZ({}),noHat:1,face:{},Lt:LT.sun};x.save();x.translate(270+(i%2)*540,480+Math.floor(i/2)*900);moHead(x,Object.assign({},JF.cal,{j:Object.assign({},JF.cal.j,{hat:null})}),0,0,1.3,Object.assign({yaw:y},IHF.calm),LT.sun,t);x.restore();});}
+if(pg===1){x.save();x.translate(270,300);x.scale(16,16);pfBowl(x,8.5,1,1);x.translate(24,0);pfPlate(x);pfEgg(x,-3,-2,4.2);pfEgg(x,3.6,2.6,4,1);x.translate(-24,26);pfPlate(x);pfBeans(x,-3.5,1,5,4.4);pfGreens(x,4.6,-3,4);pfMeat(x,3,4.6,4.4,.3);x.translate(24,0);pfPlate(x);pfBread(x,-3,-2,4.6,.2);pfMilk(x,3.4,1);x.translate(-24,26);x.restore();
+piLampOil(x,[200,1500],14,t);piLampOil(x,[420,1500],12,t,{hang:20});piJar(x,[560,1500],14);piGlass(x,[660,1500],16,.8);piGlass(x,[780,1500],16,0);piJug(x,[900,1300],14,0,-1);piJug(x,[900,1650],10,1.2,-1);phSpoon(x,[100,1750],[420,1700],1.6,{full:1});}
+if(pg===2){const cam={x:0,y:128,z:230,f:1800,hy:700};piRoom(x,cam,{x0:-280,x1:280,z0:-260,z1:360,h:262,back:piFarmBack(),left:piFarmSide(0),right:piFarmSide(1),floor:piFloorP('piFarmF',560,['#6a4c36','#9c7850','#2a1812']),ceil:piCeilP()});}
+};
+</script></body></html>
