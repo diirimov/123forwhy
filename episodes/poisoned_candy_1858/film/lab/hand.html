@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1600" height="1100"></canvas><script>window.LAB=1</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#7a4a30';x.fillRect(0,0,1600,1100);
+  const P1={ f: [[-0.04, 0.30, 0.55, 0.38], [0.00, 0.80, 1.05, 0.55], [0.06, 1.00, 1.15, 0.60], [0.14, 1.10, 1.10, 0.55]], th: [0.62, 0.62, 0.42, 0.16, 0.30] };
+  const V=[[-0.65,-1.2,1,P1],[-0.65,-1.9,1,P1],[-0.65,-2.3,1,P1],[-0.65,1.2,1,P1],[-0.95,-1.6,1,P1],[-0.35,-1.6,1,P1],[-2.5,2.0,-1,P1],[-2.5,-1.2,-1,P1]];
+  V.forEach(([a,roll,h,p],i)=>{ const cx=200+(i%4)*390, cy=280+Math.floor(i/4)*520;
+    const o={a,roll,h,K:'k',p,arm:{len:260,a:a}};
+    const G1=KH.hand(Object.assign({x:0,y:0,s:1},o)); const g1=Math.hypot(G1.tip(0)[0]-G1.tip(4)[0],G1.tip(0)[1]-G1.tip(4)[1]);
+    const s=1.0, r=g1*s/2*1.02;
+    const G2=KH.hand(Object.assign({x:0,y:0,s},o)); const mx=(G2.tip(0)[0]+G2.tip(4)[0])/2, my=(G2.tip(0)[1]+G2.tip(4)[1])/2, mz=(G2.tip(0)[2]+G2.tip(4)[2])/2;
+    const G=KH.hand(Object.assign({x:cx-mx,y:cy-my,s},o));
+    KH.ks(x);
+    KH.draw(x,[{G,S:SKD.eliza,ink:2.3},{z:mz,draw:c=>pcCandy(c,cx,cy,r,{rot:0.4})}]);
+    KH.sleeve(x,G,['#6e1c2a','#a8404c','#26070f'],{cuff:['#e8dcc8','#fbf4e4','#a89a8a']});
+    x.fillStyle='#fff';x.font='22px Inter';x.fillText(i+': a'+a+' r'+roll+' h'+h+' gap'+g1.toFixed(0),cx-150,cy-200);
+  });
+};
+</script></body></html>
