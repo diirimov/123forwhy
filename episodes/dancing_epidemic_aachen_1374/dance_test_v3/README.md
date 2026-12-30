@@ -12,6 +12,7 @@
 |---|---|
 | `motion/dance.py` | THE DANCE. Authored: where each foot stands on which count, 17 full-body key poses and breakdowns, places the free foot goes through. Computed: the way between them, for a body of 34 weights that must obey what a real one obeys: free fall and no turning out of nothing in the air, pressure inside the standing foot on the ground, little force in arms, neck and back, so that they swing, lag and settle |
 | `motion/cast.py` | the same dance solved for five bodies: LIESBETH full, BRUNO heavy, low, bent, TILL thrown about by it, AGNES a little small, ILSE smooth. Same counts, same landings |
+| `motion/halts.py` | finds a hand or foot that stops in the middle of its way and starts again (that read as a mechanical jerk in the first render) |
 | `motion/export.py`, `view.py` | to `film/src/dt_moves.js`; sheets of stick figures to look at |
 | `film/src/dt_body.js` | the body drawn anew: trunk and both shoulders are one outline, melted together for every picture and traced, so a lifted arm pulls the bodice with it; arms and legs swell and taper and bend round; flat shade shapes with a brush edge; new shoes; shade on skirts as clean shapes |
 | `film/src/dt_move.js` | the dance at any count, cloth, hair with a delay from root to tip, hands |

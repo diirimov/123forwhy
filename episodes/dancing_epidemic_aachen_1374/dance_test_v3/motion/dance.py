@@ -97,8 +97,8 @@ def keys(p):
 D2R = np.pi / 180
 def feet(p):
     s = p["step"]; w = 8.2; a = p["amp"]
-    return dict(A=[(5.75, .10, -w - s * .42, 5.0, 3, .45), (7.62, .12, -w - 5, 13.5 * a, 4, .70), (8.38, .14, -w + 9, 8.0 * a, 13, .62), (8.74, .09, -w - s * .42, 5.0, 10, .40)],
-                B=[(1.75, .10, w - s * .58, 5.0, 3, .45), (3.62, .12, w - s + 5, 13.5 * a, 4, .70), (4.38, .14, w - s - 9, 8.0 * a, 13, .62), (4.74, .09, w - s * .55, 5.0, 10, .40)])
+    return dict(A=[(7.62, .12, -w - 5, 13.5 * a, 4, .70), (8.26, .13, -w + 4, 8.5 * a, 12, .62)],
+                B=[(3.62, .12, w - s + 5, 13.5 * a, 4, .70), (4.26, .13, w - s - 4, 8.5 * a, 12, .62)])
 def make(p):
     A, B = plan(p); st = {}
     for a, L in (("A", A), ("B", B)):
@@ -159,7 +159,7 @@ def cost(c, p, st, W, parts=False):
             F_ = o[F]; yw = jnp.arctan2(F_[:, 0, 2], F_[:, 2, 2]); rl = jnp.arctan2(-F_[:, 0, 1], F_[:, 1, 1]); pt = jnp.arctan2(-F_[:, 1, 2], jnp.sqrt(F_[:, 0, 2] ** 2 + F_[:, 2, 2] ** 2)); e = p["amp"]; q = [v * D2R for v in k[n_]]; bias = p["stoop"] * D2R if n_ != "P" else 0.; J["pose"] = J.get("pose", 0) + s(((yw - q[0] * e) / .06) ** 2 + ((rl - q[1] * e) / .045) ** 2 + ((pt - q[2] * e - bias) / .06) ** 2) * W["pose"]
         if k["y"] is not None: J["dip"] = J.get("dip", 0) + s(((o["pel"][:, 1] - (93.0 + k["y"] * p["dip"])) / 1.6) ** 2) * W["dip"]
     # nothing jumps
-    j = (B3 @ c); sc = jnp.concatenate([jnp.full(n, v) for n, v in zip(NAMES.values(), (5e3, 60, 45, 45, 60, 400, 400, 170, 230, 300, 170, 230, 300, 2.4e4, 2.4e4, 700, 700))]); J["jerk"] = ((j / sc) ** 2).sum(1).mean() * W["jerk"]
+    j = (B3 @ c); sc = jnp.concatenate([jnp.full(n, v) for n, v in zip(NAMES.values(), (5e3, 60, 45, 45, 60, 400, 400, 170, 230, 300, 170, 230, 300, 1.5e4, 1.5e4, 600, 600))]); J["jerk"] = ((j / sc) ** 2).sum(1).mean() * W["jerk"]
     J["tidy"] = sum(((jnp.sqrt((g(k) ** 2).sum(1)) - 1) ** 2).mean() for k in ("uaA", "faA", "haA", "uaB", "faB", "haB")) * 2; J["hairline"] = ((g("hrot")[:, 1] / .12) ** 2).mean() * .3
     return J if parts else sum(J.values())
 WT = dict(scuff=.9, foot=.35, el=2.2, hit=1.6, tS=.55, tE=.5, tW=.35, rS=.30, rE=.32, rW=.30, back=.5, hand=.42, pose=.20, dip=.55, jerk=.018)
