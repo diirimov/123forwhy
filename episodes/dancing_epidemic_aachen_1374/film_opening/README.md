@@ -9,7 +9,7 @@ Strictly 2D: everything is drawn on an HTML canvas from code; every frame depend
 | 0.000 | first note | 1 THE IMPOSSIBLE SMILE: close-up of Liesbeth; hair crosses her face, tears run from the first frame |
 | 1.791 | beat 4 | 2 SHE CANNOT STOP: fingers close round the post at 2.239, slip at 3.134, she is thrown back into the dance |
 | 3.582 | beat 8 | 3 THE REVEAL: she spins into the merchant, the apples go at 4.030; a man tries to hold a dancer; on "until they collapsed" the camera sinks to the stones |
-| 5.373 | **DROP** | 4 THE SQUARE: the camera is flung back and up; about 60 people; AACHEN / 1374 |
+| 5.373 | **DROP** | 4 THE SQUARE: the camera is flung back and up; 66 to 79 people in the picture; AACHEN / 1374 |
 | 7.164 | beat 16 | 5 THE CURSED DANCE: tracking with the spinning couple; a dancer crosses the lens at 8.06; Liesbeth behind them |
 | 8.955 | beat 20 | 6 feet (strikes 8.955, 9.179, 9.403, 9.627), hand 9.627, Bruno's sweat 10.075, Liesbeth cries 10.746, locked hands 11.418, the flower 11.866 |
 | 12.537 | beat 28 | 7 EXHAUSTION: the knees give at 12.985, he catches himself, knee on the stones 13.433, he lies at 13.881; Liesbeth: confusion, terror at 14.328; cut in full motion |
