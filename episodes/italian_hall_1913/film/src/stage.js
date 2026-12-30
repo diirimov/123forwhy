@@ -57,16 +57,17 @@ function drawCaption(ctx, t, c) {
     ctx.fillStyle = g; ctx.fillRect(0, by, W, bh);
     c.lines.forEach((ln, li) => {
         const words = ln.split(' '), sp = ctx.measureText(' ').width, ws = words.map(w => ctx.measureText(w).width), tot = ws.reduce((x, y) => x + y, 0) + sp * (words.length - 1);
-        let x = W / 2 - tot / 2; const y = y0 + li * lh;
+        const ea = words.map((w, wi) => c.wordTimes ? smooth(span(t, c.wordTimes[li][wi] - 0.11, c.wordTimes[li][wi] + 0.01)) : 1), vis = ws.reduce((v, w, i) => v + (w + (i ? sp : 0)) * ea[i], 0); void tot;   // spoken words: the line stays centred on what has been said
+        let x = W / 2 - vis / 2; const y = y0 + li * lh;
         words.forEach((w, wi) => {
-            const cx = x + ws[wi] / 2, hl = c.allHl || c.hl.includes(w.replace(/[.,…!?:'"]/g, ''));
+            const cx = x + ws[wi] * ea[wi] / 2, hl = c.allHl || c.hl.includes(w.replace(/[.,…!?:'"]/g, ''));
             const wa = c.wordTimes ? easeOut(span(t, c.wordTimes[li][wi], c.wordTimes[li][wi] + 0.12), 2) : 1;
             ctx.globalAlpha = a * wa;
             ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(0,0,0,0.92)'; ctx.strokeText(w, cx, y);
             ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
             ctx.fillStyle = hl ? (c.hlCol || '#f2c063') : '#ffffff'; ctx.fillText(w, cx, y);
             ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-            x += ws[wi] + sp;
+            x += ws[wi] * ea[wi] + sp * (ea[wi + 1] ?? 1);
         });
     });
     ctx.restore();
