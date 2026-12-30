@@ -23,6 +23,8 @@ function dnMake(who, id, pl, t, o = {}) {
     const p1 = get(c - 0.18).pel, dv = V.ry(V.sub(p1, sk.pel), yw); F.beltSway = clamp(dv[0] * 0.35, -9, 9);
     const K = o.k ?? A.k ?? 1, W3 = q => { const r = V.ry(q, yw); return [pl.x + r[0] * K, r[1] * K + (pl.y || 0), pl.z + r[2] * K]; }; F.R = { up: 0, f: [0, 1].map(i => { const l = skFootL(sk, i), q = W3(jfFootT(l, i)(0, 0, 3)); return { x: q[0], z: q[2], y: sk.fh[i] + yw, h: Math.max(0, sk.bl[i][1]) + 6 * clamp(sk.pt[i]) }; }) }; F.W3 = W3; F.yb = sk.bl;
     [0, 1].forEach(i => { if (!sk.h[i]) sk.h[i] = { pose: dtFingers(i, c) }; }); return F; }
+// hoods hide half a face when the head turns: coifs and caps instead. Sleeves of another cloth come out of a short sleeve with a hem
+for (const id in AF) { const A = AF[id]; if (A.hat === 'hood') { A.hat = id.length % 2 ? 'cap' : 'coif'; if (A.hat === 'coif') A.hatC = LIN_; } if (A.slv && !A.capS) { A.capS = 0.36; A.capE = (A.trim && A.trim[0] && A.trim[0][0]) || '#c9b27a'; } }
 // ---------------------------------------------------------------- crowds: everybody does the same step
 const DNW = ['lies', 'agnes', 'ilse'], DNM = ['bruno', 'till'], MOODS = ['worn', 'panic', 'pain', 'plead', 'fright', 'weep', 'trance'];
 const dnWho = id => AF[id].fem ? DNW[Math.floor(hash(id.length * 7.3 + id.charCodeAt(0) + id.charCodeAt(1) * 1.7) * 3)] : DNM[Math.floor(hash(id.charCodeAt(0) * 1.3 + id.charCodeAt(1)) * 2)];
@@ -44,6 +46,8 @@ function dayLight(ctx, h, k = 1) { if (h * k <= 0.004) return; const a = h * k; 
 // the evening in the sky and on the far roofs: call it after tnBack, before the people
 function dayBack(ctx, h, y1 = 620) { if (h <= 0.01) return; ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.fillStyle = lg(ctx, 0, 0, 0, y1, [[0, `rgba(238,132,96,${0.62 * h})`], [0.55, `rgba(250,160,96,${0.40 * h})`], [1, 'rgba(250,170,100,0)']]); ctx.fillRect(0, 0, W, y1); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = lg(ctx, 0, 0, 0, y1, [[0, `rgba(120,40,90,${0.45 * h})`], [0.7, `rgba(255,190,110,${0.40 * h})`], [1, 'rgba(255,190,110,0)']]); ctx.fillRect(0, 0, W, y1); ctx.restore(); }
 GS_HP.point = { c: [[0.04, 0.08], [1.15, 1.45], [1.25, 1.5], [1.3, 1.5]], sp: 0.03, th: [0.55, 0.5, 0.35, 0.5] };
+// stalls that are packed up when the evening comes (for the skip list of aaScene)
+const EVE_GONE = ['pots', 'cheese', 'cloth', 'bread'];
 const dayLit = h => ({ mul: cm('#b88e98', '#a4707c', h), warm: [[960, 560, 1800, cm('#fff4d8', '#ffd8a0', h), 1.0], [350, 1300, 1400, cm('#f2c296', '#ec9c78', h), 0.66]], rims: [[-3.0 - h, 1.8, cm('#ffe6ac', '#ffc070', h), 0.66 + 0.12 * h, 0.7]] });
 function moonLight(ctx, k = 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, col('#46568e', k)], [0.55, col('#5a669c', k)], [1, col('#343e72', k)]]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
 // the crowd of the square behind the five

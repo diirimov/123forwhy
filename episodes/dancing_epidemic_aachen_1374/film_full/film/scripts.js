@@ -7,7 +7,7 @@ const AA_PARTS = [
     { n: 's1', at: [[0, 3.2], [59.5, 60.1]], f: ['aa_s1'] },
     { n: 's2', at: [[3.1, 8.1]], f: ['aa_s2'] },
     { n: 's3', at: [[8.0, 13.05]], f: ['aa_s3'] },
-    { n: 's4', at: [[12.9, 19.3]], f: ['at_lib', 'data/at_an_leg', 'data/at_ht_front', 'data/at_ht_sec', 'data/at_chest_ribs', 'an_leg', 'ht_set', 'an_heart', 'an_s4'] },
+    { n: 's4', at: [[12.9, 19.3]], f: ['at_lib', 'data/at_an_leg', 'data/at_ht_front', 'data/at_ht_sec', 'data/at_chest_ribs', 'data/at_an_ribs', 'data/at_an_lung', 'data/at_an_lves', 'data/at_an_heart', 'data/at_an_tree', 'an_leg', 'ht_set', 'an_chest', 'an_heart', 'an_lungs', 'an_s4', 'aa_s5'] },
     { n: 's5', at: [[19.2, 25.1]], f: ['aa_s5'] },
     { n: 's6', at: [[25.0, 30.05]], f: ['aa_s5', 'aa_s6'] },
     { n: 'in', at: [[26.1, 27.4]], f: [] },
