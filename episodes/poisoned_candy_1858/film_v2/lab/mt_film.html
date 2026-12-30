@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=['pc_market','pc_merchant','pc_montage']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+// my shots only (painter C): the caption band of the film is marked by a faint dashed frame when the url has #band
+window.ready=(async()=>{await jfFonts();await document.fonts.load('700 40px "Cormorant Garamond"');initPost();vapInit();if(typeof marketInit==='function')marketInit();if(typeof merchantInit==='function')merchantInit();montageInit();
+if(location.hash==='#band')POSTFN.push(ctx=>{ctx.setTransform(1,0,0,1,0,0);ctx.setLineDash([14,10]);ctx.strokeStyle='rgba(255,255,255,0.5)';ctx.lineWidth=2;ctx.strokeRect(20,1430,1040,160);});})();
+</script></body></html>

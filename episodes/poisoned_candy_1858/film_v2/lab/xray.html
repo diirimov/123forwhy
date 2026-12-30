@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#0c1230';x.fillRect(0,0,1080,1920);
+ const px=t*1080, mask=c=>{c.fillStyle=lg(c,px-140,0,px+60,0,[[0,'rgba(0,0,0,1)'],[1,'rgba(0,0,0,0)']]);c.fillRect(0,0,W,H);};
+ const f={smile:.1,open:.22,lidU:1.1,pupil:1.6,browIn:.2};
+ pcGirlPortrait(x,540,705,2.35,f,mixP(PCLT.warm,PCLT.cold,.9),1,{yaw:0,br:.4,neck:g=>xrNeck(g,mask,.95),over:(g,C,e,Hh)=>xrFace(g,C,e,Hh,mask,.95)});
+};
+</script></body></html>

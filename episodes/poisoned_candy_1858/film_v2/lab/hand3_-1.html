@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="2100" height="1500"></canvas><script>window.LAB=1</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#5a4a4a';x.fillRect(0,0,2100,1500);
+ const R=[-2.8,-2.2,-1.6,-1.0,-0.4,0.2,0.8], Pt=[-0.7,-0.2,0.3,0.8,1.2]; const pose='pinch', a=0.85, h=-1;
+ Pt.forEach((p,j)=>R.forEach((r,i)=>{const cx=60+i*300+100,cy=j*300+200;x.save();KH.ks(x);const G=KH.pinF({s:0.95,a,roll:r,pitch:p,h,K:'f',p:KH.P[pose],arm:{len:120,a}},[46,0,0].constructor===Array?(g=>[46,0,0]):0,[cx,cy]);KH.draw(x,[{G,S:SKD.eliza,ink:2.4}]);x.restore();x.fillStyle='#fff';x.font='22px Inter';x.fillText('r'+r+' p'+p,cx-90,cy-110);}));
+};
+</script></body></html>
