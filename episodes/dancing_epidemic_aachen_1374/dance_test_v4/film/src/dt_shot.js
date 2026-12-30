@@ -1,6 +1,6 @@
 // AACHEN 1374 · DANCE TEST V4: one take, one frame that does not move, five people, one dance
 'use strict';
-const DTC = { x: 0, y: 240, z: 700, f: 3290, hy: 300 };
+const DTC = { x: 0, y: 240, z: 700, f: 3290, hy: 236 };
 // a wedge: LIESBETH in front, the two men behind her shoulders, the two women behind theirs
 const DT5 = [
     { who: 'lies', id: 'lies', x: 0, z: 58, mood: 'panic', eyes: [[-1, 0.5, 0.05], [0.43, 0.05, 0.1], [0.86, -0.6, 0.1], [1.30, 0.0, -0.25], [1.76, -0.5, 0.05], [2.22, 0.0, 0.1], [2.66, 0.6, 0.1], [3.10, 0.0, -0.2], [3.55, -0.55, 0.1], [4.02, 0.65, 0.05], [4.46, -0.55, 0.1], [4.90, 0.0, -0.25], [5.34, -0.5, 0.05], [5.80, 0.0, 0.1]], blinks: [[0.72, 0.13], [2.04, 0.13], [3.50, 0.14], [5.14, 0.13]] },
