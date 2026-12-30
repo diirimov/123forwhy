@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1920"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();landInit();townInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const p=Math.floor(t);
+if(p===0){const cam={x:0,y:165,z:520,f:1250,hy:820};peField(x,cam,t,{path:[-260,260],barn:[620,-2300],house:[-560,-2700],oak:[[-1150,-2600,1],[1500,-2900,1.1]],pump:[-60,-3300]});peFence(x,cam,-300,-2000,200);peDustAir(x,cam,t);}
+if(p===1){const cam={x:0,y:150,z:420,f:1500,hy:760};peField(x,cam,t,{path:[-90,90]});peNear(x,[[60,2250,6,3,0],[1040,2300,7,5,5]],t);peDustAir(x,cam,t);}
+if(p===2){x.fillStyle='#e8b050';x.fillRect(0,0,1080,1920);x.save();x.translate(540,1500);x.scale(6,6);peCorn(x,2,0,{fine:1});x.restore();}
+if(p===3){const cam={x:0,y:165,z:560,f:1150,hy:800};peStreet(x,cam,t,{items:[{z:-300,draw:c=>{const pr=camPr(cam);peCart(c,pr,-150,-300,1,t*100,t);stHorse(c,pr,190,-300,1,t*100,'bay',t);}}]});}
+if(p===4){const cam={x:0,y:165,z:620,f:1300,hy:900};pePorch(x,cam,t);}
+finish(x,t,{grade:'sun'});};
+</script></body></html>

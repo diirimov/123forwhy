@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="2600" height="1500"></canvas><script>window.LAB=1;window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1500,[[0,'#c8904c'],[1,'#8a5a3c']]);x.fillRect(0,0,2600,1500);const pg=Math.floor(t);
+const cam={x:0,y:95,z:900,f:900*5.4,hy:820},off=(X,fn)=>{x.save();x.translate(X-540,0);fn();x.restore();};
+const A=[['cal','cal','cal','roy','hob','wes','jem','lou'],['ada','ada','ada','bess','nell','ruth','doc','amos']][pg%2],Y=[[.3,-.5,3.1,-.35,.35,-.35,.35,-.35],[.35,-1.35,3.1,-.35,.35,-.35,.35,-.35]][pg%2];
+if(pg<2)A.forEach((id,i)=>off(200+i*310,()=>peFig(x,cam,{id,x:0,y:0,z:0,yaw:Y[i],pose:PZ({R:{h:[-24,92,10]},L:{h:[24,92,10]}}),face:{smile:.1},Lt:LT.sun},t)));
+if(pg===2){const E=['calm','huh','alarm','fear','press'];E.forEach((k,i)=>moHead(x,'cal',260+i*520,430,1.35,Object.assign({yaw:.2},IHF[k]),LT.sun,t));E.forEach((k,i)=>ihHead(x,'ada',260+i*520,1180,1.35,Object.assign({yaw:-.2},IHF[k]),LT.sun,t));}
+if(pg===3){['roy','hob','wes','jem','lou','doc','amos'].forEach((k,i)=>moHead(x,k,200+(i%5)*540,430+720*Math.floor(i/5),1.3,Object.assign({yaw:.2},IHF.calm),LT.sun,t));}
+};
+</script></body></html>
