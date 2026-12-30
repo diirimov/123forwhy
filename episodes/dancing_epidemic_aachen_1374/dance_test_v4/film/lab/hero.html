@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();
+const FS=['smile','plead','cry','confused','terror','smile'];
+const chain=hrChain(t=>[70*Math.sin(t*7),12*Math.sin(t*14)],0,20,{});
+sh(-9,40,(x,t)=>{x.fillStyle=lg(x,0,0,0,1920,[[0,'#e8c88a'],[1,'#8a6a5a']]);x.fillRect(0,0,1080,1920);const i=Math.floor(t)%6,u=t%1;const full=t>=6;const f=Object.assign({},HRF[FS[i]],{dropL:u*1.2,dropR:u*.8-.1,quiv:.4,yaw:0,lookX:.3});
+const p=PZ({cyaw:.15,hyaw:[.1,-.35,.3,.5,-.15,-.55][i],hrol:[-.08,.06,.1,-.05,.03,.08][i],hpit:.02});
+if(!full){const F={id:'lies',x:0,z:0,yaw:0,pose:p,face:f,Lt:LT.sun,close:1,hair:(q,k)=>{const d=chain(t+k*.04,q);return[d[0]*(1+.2*k),d[1]]},cross:i===0?[[70,-190,-20,-60,-80,40,-150,120,40]]:null};const cam={x:0,y:158,z:160,f:4200,hy:860};litLayer(x,q=>aaFig(q,cam,F,t),LIGHT.sun(t));}
+else{const c={x:0,y:95,z:900,f:900*6,hy:1000};const F={id:'lies',x:-40,z:0,yaw:u*6.28,pose:walkPose(t*3,40),face:f,Lt:LT.sun,skirt:{lag:.5,spin:4},sway:[-30,0]};aaFig(x,c,F,t);aaFig(x,c,Object.assign({},F,{x:45,yaw:.45,close:1,skirt:{}}),t);}
+},{grade:'sun'});})();</script></body></html>
