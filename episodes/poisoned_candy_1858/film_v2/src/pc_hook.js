@@ -23,7 +23,7 @@ const hkLean = t => { const u = Math.min(t, HKT.still); return [0.20 * Math.sin(
 // ---------------------------------------------------------------- the camera
 function hkCam(t) {
     const e = easeInOut(span(t, HKT.pull0, HKT.pull1), 2.6), u = span(t, HKT.dive, PCD - 0.015), d = hkIn(u, 2.1), c = hkCandyPos(t);
-    const Z0 = Math.log(5.55 - 0.42 * smooth(t / 0.75)), creep = 0.055 * smoother(span(t, 1.75, HKT.dive)), Z = Math.exp(Z0 * (1 - e) + creep + 2.75 * d);
+    const Z0 = Math.log(5.55 - 0.42 * smooth(t / 0.75)), creep = 0.055 * smoother(span(t, 1.75, HKT.dive)), Z = Math.exp(Z0 * (1 - e) + creep + 3.12 * d);
     let F = [lerp(536, c[0], e), lerp(905, c[1], e)]; F = [lerp(F[0], 540, smooth(u * 1.25)), lerp(F[1], 960, smooth(u * 1.25))];
     return { Z, F, P: c, u, e };
 }
@@ -157,10 +157,10 @@ function hkEyeShade(ctx, C, k) {
     for (const s of [-1, 1]) { const p = gzP(C, s * JF.eliza.ex, 6); ctx.fillStyle = rg(ctx, p[0], p[1], 16, 86, [[0, `rgba(30,10,44,${0.05 * k})`], [0.45, `rgba(30,10,44,${0.55 * k})`], [1, 'rgba(30,10,44,0)']]); ctx.fillRect(p[0] - 100, p[1] - 100, 200, 200); }
 }
 // ---------------------------------------------------------------- the spiral opens on the market: the cream arms become windows just before the drop, on the drop the dark ones let go
-const HKI = { a: PCD - 0.15, b: PCD + 0.17 };
+const HKI = { a: PCD - 0.075, b: PCD + 0.17 };                        // at a the sweet already covers the whole picture (r > 1180)
 function hkIris(ctx, t) {
     if (t < HKI.a || t >= HKI.b) return; const cam = hkCam(Math.min(t, PCD - 0.015)), n = 6, v = t - PCD, R = HK.r * cam.Z * (1 + 2.2 * Math.max(0, v)), u0 = 1, rot = hkRot(t) + 4.6 * u0 * (t < PCD - 0.015 ? hkIn(cam.u, 2.0) : 1) + (v > -0.015 ? 7.5 * (v + 0.015) : 0);
-    const c = pooled('hkiris', W, H), x = c.getContext('2d'); x.save(); x.translate(cam.F[0], cam.F[1]); pcSwirl(x, R, rot, pcCandyCols(PCBATCH), n, 0.10);
+    const c = pooled('hkiris', W, H), x = c.getContext('2d'); x.save(); x.translate(cam.F[0], cam.F[1]); pcSwirl(x, R, rot, pcCandyCols(PCBATCH), n, 0.10); { const k = 1 - smooth(span(t, PCD - 0.03, PCD + 0.06)); if (k > 0.01) pcCandyMacro(x, R, rot, pcCandyCols(PCBATCH), k, { refl: 1.2, cold: k }); }
     x.fillStyle = rg(x, -R * 0.2, -R * 0.2, 80, R, [[0, 'rgba(255,230,190,0.12)'], [0.6, 'rgba(40,10,26,0.12)'], [1, 'rgba(20,4,20,0.5)']]); ellipse(x, 0, 0, R, R); x.fill();
     x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000';
     const w1 = smooth(span(t, HKI.a + 0.01, PCD + 0.02)) * 0.62, w2 = smooth(span(t, PCD - 0.03, HKI.b)) * 0.70;
@@ -170,5 +170,7 @@ function hkIris(ctx, t) {
 }
 function hookInit() {
     sh(0, HKI.a, (ctx, t) => hkScene(ctx, t), { grade: t => { const k = smoother(span(t, HKT.cold0, HKT.cold1)) * (1 - 0.6 * smooth(span(t, HKT.dive + 0.2, PCD))), m = (a, b) => { const p = a.match(/[\d.]+/g).map(Number), q = b.match(/[\d.]+/g).map(Number), v = p.map((z, i) => lerp(z, q[i], k)); return `rgba(${v[0] | 0},${v[1] | 0},${v[2] | 0},${v[3].toFixed(3)})`; }; return PCGRADE.warm.map((g, i) => m(g, PCGRADE.cold[i])); }, vig: 0.55 });
+    // from there on the market is behind it, a few frames before the drop, seen through the opening arms
+    if (typeof mkShot === 'function') sh(HKI.a, PCD, mkShot, { grade: ['rgba(255,188,96,0.18)', 'rgba(150,90,90,0.07)', 'rgba(18,22,70,0.32)'], vig: 0.55 });
     POSTFN.push((ctx, t) => hkIris(ctx, t));
 }
