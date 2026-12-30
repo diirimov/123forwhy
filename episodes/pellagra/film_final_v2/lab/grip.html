@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1080" height="1080"></canvas><script>window.LAB=1;window.MORE=['pe_open','pe_dance','pe_outbreak']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.X=null;
+const SOL=[{x:[-0.109,0.484,1.685,0.362,-0.02,0.834,1.531,0.871,-0.102,0.205,1.726,0.138,0.26],d:[0.686,0.267,-0.677],W:[64,-46,2],k:90},{x:[0.106,0.63,1.426,0.024,-0.118,0.968,1.18,0.561,0.394,0.716,-0.039,0.187,-0.021],d:[0.343,0.167,-0.924],W:[84,-46,6],k:99}];
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#b89468';x.fillRect(0,0,1080,1080);const S=JF.cal.skin;
+ const L=window.VIEWS||[[1,0,-.3,.6],[1,0,-.5,.6],[1,.15,-.72,.5],[1,-.1,-.3,.85],[1,.1,-.5,.9],[1,.2,-.9,.7],[1,0,-.1,.5],[1,.2,-.3,.4],[1,.3,-.6,.3]];
+ L.forEach(([n,a,roll,pitch],i)=>{const q=SOL[n],V0=q.x,d=q.d,pose=q.p||{f:[[V0[0],V0[1],V0[2],V0[3]],[V0[4],V0[5],V0[6],V0[7]],[V0[4]+.05,V0[5]+.16,V0[6]+.08,V0[7]+.05],[V0[4]+.11,V0[5]+.24,V0[6]+.04,V0[7]+.05]],th:V0.slice(8,13)};
+ const X=(i%3)*360+90,Y=Math.floor(i/3)*360+210,G=KH.hand({K:PE_KM,x:X,y:Y,s:1.12,a,roll,pitch,h:1,p:pose,arm:{len:80,a:-.45}}),W0=q.W,at=k=>G.at([W0[0]+d[0]*k,W0[1]+d[1]*k,W0[2]+d[2]*k]),A=at(-42),B=at(180),M=at(q.k);
+ peHand(x,G,S,{les:0,key:0,obj:[{z:M[2],draw:c=>phSpoon(c,A,B,0.8*1.12,{full:1})}]});x.fillStyle='#000';x.font='16px sans-serif';x.fillText([n,a,roll,pitch].join(' '),X-70,Y+130);});};
+</script></body></html>

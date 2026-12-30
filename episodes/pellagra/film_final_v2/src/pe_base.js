@@ -22,7 +22,7 @@ const fireK = (t, s = 0) => 0.88 + 0.13 * fbm(t * 2.3, s + 11) + 0.07 * fbm(t * 
 // SUN: low, golden, from the upper left; shadows brown-violet. PORCH: shade under a roof, the bright yard behind. TOWN: the same sun, a little dustier
 const peL = (mul, a, b, rims) => (t, o = {}) => { const k = o.k ?? 1; return { mul: o.mul || mul, warm: [[o.x ?? a[0], o.y ?? a[1], o.r ?? a[2], o.c || a[3], a[4] * k], [o.x2 ?? b[0], o.y2 ?? b[1], o.r2 ?? b[2], o.c2 || b[3], b[4] * k], ...(o.more || [])], rims: o.rims || rims.map(r => [r[0] * (o.rk ?? 1), r[1], r[2], r[3] * k, r[4]]), blur: o.blur, a: o.a, fog: o.fog, ground: o.ground }; };
 const LIGHT = {
-    sun: peL('#a8705c', [300, 500, 1300, '#ffe9b8', 0.92], [860, 1500, 1000, '#e88a40', 0.34], [[5, 4, '#ffe2a0', 0.72, 0.8], [-4, 2, '#a85a3c', 0.28, 1.2]]),
+    sun: peL('#a46e60', [300, 500, 1300, '#ffe6c2', 0.90], [860, 1500, 1000, '#e88a40', 0.34], [[5, 4, '#ffe2b0', 0.66, 0.8], [-4, 2, '#a85a3c', 0.28, 1.2]]),
     porch: peL('#6c5664', [860, 700, 900, '#ffd896', 0.50], [300, 1300, 900, '#b0603c', 0.30], [[-5, 3, '#ffd890', 0.70, 0.9], [4, 2, '#5a4a6c', 0.25, 1.2]]),
     town: peL('#a07060', [320, 480, 1300, '#ffe6b4', 0.90], [860, 1500, 1000, '#d8843c', 0.32], [[5, 4, '#ffe0a0', 0.62, 0.8], [-4, 2, '#9c583c', 0.26, 1.2]]),
 };
@@ -35,8 +35,11 @@ function eyeGlints(ctx, who, x, y, s, e, a = 1, c = '#ffe8dc') { const P = JF[wh
 const SH = []; const sh = (a, b, fn, o = {}) => { SH.push({ a, b, fn, o }); SH.sort((p, q) => p.a - q.a); };
 const POSTFN = [];                                                       // drawn after the grade: title, small labels
 const flashA = (t, T, k = 1) => { let a = 0; for (const q of T) { const u = t - q; if (u >= -0.017 && u < 0.6) a = Math.max(a, u < 0.034 ? k : k * 0.72 * Math.exp(-(u - 0.034) / 0.085)); } return a; };
-const GRADE = { sun: ['rgba(255,196,84,0.22)', 'rgba(214,116,44,0.12)', 'rgba(70,16,20,0.40)'], sick: ['rgba(236,150,60,0.26)', 'rgba(176,60,40,0.18)', 'rgba(60,8,16,0.46)'], porch: ['rgba(255,190,96,0.18)', 'rgba(150,80,60,0.10)', 'rgba(40,14,40,0.38)'] }; GRADE.town = GRADE.ball = GRADE.party = GRADE.sun;
+// FINAL V2: less yellow in the top of the outdoor grades, and the brightest tones roll off softly toward cream (SOFT) instead of burning out; the interiors keep their V1 light
+const SOFT = { sun: ['#fce6bc', 0.50], sick: ['#f8dcb0', 0.45], porch: ['#fce6bc', 0.45] };
+const GRADE = { sun: ['rgba(253,194,98,0.20)', 'rgba(204,116,60,0.11)', 'rgba(62,18,26,0.40)'], sick: ['rgba(232,150,76,0.23)', 'rgba(176,60,40,0.18)', 'rgba(60,8,16,0.46)'], porch: ['rgba(255,190,96,0.18)', 'rgba(150,80,60,0.10)', 'rgba(40,14,40,0.38)'] }; GRADE.town = GRADE.ball = GRADE.party = GRADE.sun;
 function finish(ctx, t, o = {}) { ctx.save(); const G = Array.isArray(o.grade) ? o.grade : GRADE[o.grade || 'ball']; ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = lg(ctx, W, 0, 0, H, [[0, G[0]], [0.55, G[1]], [1, G[2]]]); ctx.fillRect(0, 0, W, H); 
+    { const q = SOFT[o.grade]; if (q) { ctx.globalCompositeOperation = 'darken'; ctx.globalAlpha = q[1]; ctx.fillStyle = q[0]; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = q[1] * 0.30; ctx.fillStyle = '#f0c88a'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; } }
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = o.vig ?? 0.5; ctx.drawImage(VIGNETTE, 0, 0); const n = Math.floor(t * FPS + 1e-4), g = GRAIN[n % GRAIN.length]; ctx.globalAlpha = o.grain ?? 0.065; ctx.globalCompositeOperation = 'overlay'; const ox = Math.floor(hash(n) * 540), oy = Math.floor(hash(n + 3) * 540); for (let y = -oy; y < H; y += 540) for (let x = -ox; x < W; x += 540) ctx.drawImage(g, x, y); ctx.restore(); }
 function peFrame(cv, t) { const ctx = cv.getContext('2d'); const rs = () => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none'; }; rs(); _litN = 0; const e = t + 1e-5, S = SH.find(s => e >= s.a && e < s.b) || SH[SH.length - 1]; ctx.fillStyle = '#060304'; ctx.fillRect(0, 0, W, H);
     ctx.save(); try { S.fn(ctx, t, t - S.a, S); } finally { ctx.restore(); } rs(); finish(ctx, t, S.o); for (const f of POSTFN) { ctx.save(); f(ctx, t); ctx.restore(); rs(); } for (const c of CAPS) drawCaption(ctx, t, c); }
