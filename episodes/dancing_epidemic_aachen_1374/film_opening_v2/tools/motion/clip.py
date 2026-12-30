@@ -24,12 +24,16 @@ class Clip:
                 Q[k2] = w
             L = Q
         if reverse: L = {k: v[::-1] for k, v in L.items()}
-        s.L, s.n = L, len(L["pel"]); s.feet()
+        s.L, s.n = L, len(L["pel"]); s.toes = 0 if name.startswith("140") else 1; s.feet()
     def feet(s):
         L = s.L; s.con = {}
         g = np.percentile(np.r_[L["blL"][:, 1], L["blR"][:, 1]], 4)
         for a in "LR":
-            b, k = L["bl" + a], L["ak" + a]; b[:, 1] -= g; k[:, 1] -= g; v = np.linalg.norm(np.gradient(b[:, [0, 2]], axis=0), axis=1) / s.dt; m = (b[:, 1] < 5.0) & (uf(v, 5) < 62); m = binary_opening(binary_closing(m, np.ones(9)), np.ones(7)); s.con[a] = m; d = k - b; h = np.hypot(d[:, 0], d[:, 2]); sl = np.arctan2(d[:, 1], h); flat = np.median(sl[m]) if m.any() else .6; L["pt" + a] = (sl - flat)[:, None]; f = -d.copy(); f[:, 1] = 0; hd = np.unwrap(np.arctan2(f[:, 0], f[:, 2])); L["fh" + a] = gs(hd, 2)[:, None]
+            b, k = L["bl" + a], L["ak" + a]; b[:, 1] -= g; k[:, 1] -= g; v = np.linalg.norm(np.gradient(b[:, [0, 2]], axis=0), axis=1) / s.dt; m = (b[:, 1] < 5.0) & (uf(v, 5) < 62); m = binary_opening(binary_closing(m, np.ones(9)), np.ones(7)); s.con[a] = m; d = k - b; h = np.hypot(d[:, 0], d[:, 2]); sl = np.arctan2(d[:, 1], h); flat = np.median(sl[m]) if m.any() else .6; L["pt" + a] = (sl - flat)[:, None]; f = -d.copy(); f[:, 1] = 0; hd = np.arctan2(f[:, 0], f[:, 2])
+            if getattr(s, "toes", 1): # a foot that hangs straight down has no heading of its own: past the vertical it still belongs to the same leg and does not turn round
+                r = np.unwrap(np.arctan2(-L["Px"][:, 2], L["Px"][:, 0])); q = (hd - r + np.pi) % (2 * np.pi) - np.pi; fl = np.abs(q) > 1.9; q = np.where(fl, (q + 2 * np.pi) % (2 * np.pi) - np.pi, q); L["pt" + a] = gs(np.clip(np.where(fl, np.pi - sl, sl) - flat, -.6, 1.15), 3)[:, None]; w = (h / np.maximum(1e-6, np.linalg.norm(d, axis=1))) ** 2 + .02; hd = r + np.clip(gs(w * q, 5) / gs(w, 5), -1.5, 1.5)
+            else: hd = np.unwrap(hd)
+            L["fh" + a] = gs(hd, 2)[:, None]
             # planted: the ball of the foot does not move while it carries; the way through the air takes up the difference
             off = np.zeros((s.n, 3)); R = runs(m); off_ = []
             for i, j in R: off_.append((i, j, np.array([np.mean(b[i:j, 0]), 0, np.mean(b[i:j, 2])]) - b[i:j]))

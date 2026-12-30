@@ -49,7 +49,7 @@ def track(sp, log):
     c = object.__new__(Clip); c.L = {k: v.copy() for k, v in out.items()}; c.n, c.dt = N, 1 / FPS
     for a in "LR":  # the ground again after the joins
         pass
-    c.feet() if sp.get("feet", 1) else None; L = c.L
+    c.toes = 0 if any(q[0].startswith("140") for q in sp["p"]) else 1; c.feet() if sp.get("feet", 1) else None; L = c.L
     if sp.get("small"): # the way through the square made smaller: only while a foot is in the air may it be shortened, so the feet stay planted
         pass
     return tb, c
@@ -66,7 +66,7 @@ def bake(specs, out):
         g = lambda v: v[j] * (1 - u) + v[j + 1] * u
         for k in ("pel", "blL", "blR"): col.append(g(L[k]) * 40)
         for k in ("knL", "knR"):
-            a = k[-1]; hip = L["pel"] + L["Px"] * (8.6 if a == "L" else -8.6) - 4 * L["Py"]; d = L["an" + a] - hip; e = L[k] - hip; e = e - nz(d) * np.sum(e * nz(d), 1, keepdims=True); fr = np.stack([np.sin(L["fh" + a][:, 0]), 0 * L["fh" + a][:, 0], np.cos(L["fh" + a][:, 0])], 1) * 2.0; col.append(nz(g(gs(e + fr, 3, axis=0))) * 20000)
+            a = k[-1]; hip = L["pel"] + L["Px"] * (8.6 if a == "L" else -8.6) - 4 * L["Py"]; d = L["an" + a] - hip; e = L[k] - hip; e = e - nz(d) * np.sum(e * nz(d), 1, keepdims=True); ff = np.stack([np.sin(L["fh" + a][:, 0]), 0 * L["fh" + a][:, 0], np.cos(L["fh" + a][:, 0])], 1); fr = nz(ff + np.cross(L["Px"], L["Py"])); q_ = np.sum(e * fr, 1, keepdims=True); e = e + fr * (4 + 1.4 * np.maximum(0, 3 - q_)); col.append(nz(g(gs(e, 6, axis=0))) * 20000)
         for k in ("nk", "md", "clL", "clR"): col.append(g(L[k]) * (10000 if k in ("nk", "md") else 400))
         for k in ("Px", "Py", "Cx", "Cy", "Hx", "Hy", "uaL", "faL", "uaR", "faR", "hxL", "hnL", "hxR", "hnR"): col.append(nz(g(L[k])) * 20000)
         for k in ("ptL", "ptR"): col.append(g(L[k]) * 5000)

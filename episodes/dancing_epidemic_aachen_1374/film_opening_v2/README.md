@@ -1,40 +1,52 @@
-# AACHEN 1374 · THE DANCING EPIDEMIC · opening preview (15 s)
+# AACHEN 1374 · THE DANCING EPIDEMIC · opening preview V2 (15 s)
 
-`../AACHEN_OPENING_PREVIEW_15S_1080P60.mp4`: 1080 x 1920, 60 fps, 900 frames, 15.000 s, H.264 High + AAC 320k. Sound: the approved `AACHEN_V2_DANCE_OF_POSSESSION.wav`, untouched, nothing added. Order: `../BRIEF_OPENING.md`. Plan, people, history: `FILM_PLAN.md`. Notes of the music: `BEATS.md`. **Status: waits for the client's approval; the 60 s film is not started.**
+`../AACHEN_OPENING_PREVIEW_V2_15S_1080P60.mp4`: 1080 x 1920, 60 fps, 900 frames, 15.000 s, H.264 High + AAC 320k. Sound: `../music/opening_v2/AACHEN_OPENING_V2_15S.wav` (the approved V2 track with a shorter opening and a new narration; from the drop on it is the approved arrangement). Order: `../BRIEF_OPENING_V2.md`. V1 stays as it was in `../film_opening/` and `../AACHEN_OPENING_PREVIEW_15S_1080P60.mp4`; people and history: `../film_opening/FILM_PLAN.md`. **Status: waits for the client's approval; the 60 s film is not started.**
 
 Strictly 2D: everything is drawn on an HTML canvas from code; every frame depends only on its time.
 
+## Why V1 moved like wood, and what replaced it
+| V1 | V2 |
+|---|---|
+| poses came from sine waves: every joint swung at the same even speed | bodies move as real dancers did: directions of the bones, hips and footfalls from motion capture, laid on the beats of this song (as an animator traces filmed movement); the drawing stays ours and 2D |
+| one stiff trunk that leaned as a whole | pelvis, ribs, neck and head turn separately; the trunk is drawn between them, bends, twists and folds at the waist |
+| arms hung on fixed points | shoulders ride on the ribs, wrists follow the forearm late, fingers open when an arm is thrown and close when it returns |
+| skirts were cones drawn over the legs | skirts are nets of threads, solved once: they hang, swing on, are pushed by thigh, knee and shin and lie on the ground |
+| feet were placed by formula | a foot that carries weight is fixed to the stones, heel and toe roll, the hips give way when a leg is asked for more than it has |
+| faces switched between poses | breath, jaw, lips, brows and eyes each have their own clock (`fcAct`); eyes jump and hold |
+
+Authored on top of the recordings: Liesbeth holds her own wrist, presses her knees down, leans to the fallen man; Agnes' reaching hand; the smith and Ilse meet hand in hand; Bruno's breath, his arm for Liesbeth, his cheek on the stones; every bystander's own reaction.
+
+## Shots
 | Seconds | Music | Picture |
 |---|---|---|
-| 0.000 | first note | 1 THE IMPOSSIBLE SMILE: close-up of Liesbeth; hair crosses her face, tears run from the first frame |
-| 1.791 | beat 4 | 2 SHE CANNOT STOP: fingers close round the post at 2.239, slip at 3.134, she is thrown back into the dance |
-| 3.582 | beat 8 | 3 THE REVEAL: she spins into the merchant, the apples go at 4.030; a man tries to hold a dancer; on "until they collapsed" the camera sinks to the stones |
-| 5.373 | **DROP** | 4 THE SQUARE: the camera is flung back and up; 66 to 79 people in the picture; AACHEN / 1374 |
-| 7.164 | beat 16 | 5 THE CURSED DANCE: tracking with the spinning couple; a dancer crosses the lens at 8.06; Liesbeth behind them |
-| 8.955 | beat 20 | 6 feet (strikes 8.955, 9.179, 9.403, 9.627), hand 9.627, Bruno's sweat 10.075, Liesbeth cries 10.746, locked hands 11.418, the flower 11.866 |
-| 12.537 | beat 28 | 7 EXHAUSTION: the knees give at 12.985, he catches himself, knee on the stones 13.433, he lies at 13.881; Liesbeth: confusion, terror at 14.328; cut in full motion |
+| 0.000 | first note, narrator | 1 AGAINST HER WILL: Liesbeth close, weeping; at 0.7 s she catches her own arm, it tears itself up again at 0.95 and 1.22 |
+| 1.343 | beat 3 | 2 SHE FIGHTS HER LEGS: bent over, both hands on her thighs; the knees come up all the same, throw her hands off, she loses her balance and is forced into the next step |
+| 3.134 | **DROP** (beat 7) | 3 INSIDE: one take. Between two who spin, past Till whose knees fly up, to Agnes who holds out her hand; the camera is lifted away and the whole square dances. AACHEN |
+| 8.060 | beat 18 | 4 FOR HOURS: low sun; the smith and Ilse, hand in hand, cannot let go |
+| 9.627 | beat 21.5 | 5 Bruno at the end of his breath |
+| 11.194 | beat 25 | 6 THE FALL: he reaches for Liesbeth, his hand finds nothing (12.8), a leg gives (13.1), hands and knee on the stones (13.6 to 13.9), he lies (14.3); Liesbeth leans to him with both arms and her legs carry her back |
 
 ## Files (`src/`)
 | File | What |
 |---|---|
-| `aa_fig.js`, `aa_head.js` | figures and heads that turn all the way round: one drawing from any side, cloth pushed by the legs, skirts that stand out in a turn, sleeves, hands |
-| `aa_people.js` | 24 townspeople and two more sets of them in other cloth, hats, hair and builds |
-| `aa_hero.js` | LIESBETH: fine face, hair lock by lock, wreath, laced overdress, tears; `HRF` her faces |
-| `aa_bruno.js` | BRUNO from close by: beard, coif, sweat |
-| `aa_dance.js` | choreography from footfalls: jig, hop, skip, jump, stamp, stagger, sway, whirl, couple, ring, flight, onlookers; a standing foot is fixed to the ground; `aaScene` draws a crowd |
-| `aa_town.js` | the market square: St Mary's, houses, stalls, fountain, banners, pigeons, light |
-| `aa_close.js` | feet, the reaching hand, locked hands, apples and basket |
-| `aa_s1.js`, `aa_s3.js`, `aa_s5.js` | the shots; `aa_text.js` captions and title; `aa_beats.js` the beat map (made by `tools/make_beats.py`) |
-| the others | the house engine, copied from earlier films (THE KNIGHT AND THE PRINCESS: face; LEPROSY, SCURVY, ITALIAN HALL: bodies, hands, market brushes). The earlier projects themselves are unchanged |
+| `aa_moves.js` | written by `tools/motion/bake.py`: the movements, 24 samples a beat |
+| `aa_move.js` | skeleton at any beat, turning, looking, reaching (`skTurn skLook skHand`), a dancer in one call (`mvMake`), shadows from the body itself |
+| `aa_cloth.js` | skirts and hair that lag |
+| `aa_cast2.js` | acting (`fcAct`), Agnes, Ilse, Till, Kuno the smith, the couple (`aaPair`) |
+| `aa_s1.js` `aa_s2.js` `aa_s3.js` | the shots; `aa_text.js` captions and title; `aa_beats.js` from `tools/make_beats.py` |
+| the others | V1's figures, heads, town and light; `aa_fig.js` has the new trunk |
 
 ## Build
 ```bash
 export NODE_PATH=$(npm root -g)
-bash tools/see.sh ALL /tmp/sheet.jpg "0,1.2,2.3" 480 3      # stills on one sheet
-node tools/measure.js 0 15                                   # reach of limbs, sliding feet, jumps
-bash tools/render_segments.sh film.html 900 /tmp/aa 20        # 4 workers, about 6 minutes
-bash tools/deliver.sh /tmp/aa/list.txt && python3 tools/check_opening.py && python3 tools/qc_film.py ../AACHEN_OPENING_PREVIEW_15S_1080P60.mp4
+python3 -B tools/motion/bake.py        # only to change movements; needs the recordings (see below)
+bash tools/see.sh ALL /tmp/sheet.jpg "0,1.2,2.3" 480 3
+node tools/measure.js 0 15             # reach of limbs, sliding feet, jumps
+bash tools/render_segments.sh film.html 900 /tmp/aa 30
+bash tools/deliver.sh /tmp/aa/list.txt && python3 tools/check_opening.py && python3 tools/qc_film.py ../AACHEN_OPENING_PREVIEW_V2_15S_1080P60.mp4
 ```
-Test pages: `lab/hero.html`, `lab/turn.html` (heads all round), `lab/fig.html`, `lab/dance.html`, `lab/town.html`, `lab/close.html`.
+Test pages: `lab/move.html` (every movement on a figure), `lab/pair.html`, `lab/hero.html`, `lab/turn.html`, `lab/fig.html`, `lab/town.html`.
 
-Credit for the music's choir: VocalSet (CC BY 4.0), https://doi.org/10.5281/zenodo.1442513
+## Credits
+- Movement: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." (Carnegie Mellon Graphics Lab Motion Capture Database, free to use, also commercially; BVH conversion by B. Hahne, cgspeed; read from the public mirror `una-dinosauria/cmu-mocap`). Which take dances when: `tools/motion/tracks.py`. The recordings themselves are not in this repository.
+- Choir in the music: VocalSet (CC BY 4.0), https://doi.org/10.5281/zenodo.1442513

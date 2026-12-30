@@ -22,9 +22,9 @@ function agOver(cam0) { return (s, b) => { const w = smooth(bl01(b, 8.6, 9.6)), 
     { const at = skAt(s), m = V.add(at(36, 1.5, 15.5), [0, 1.2 * Math.sin(b * 8), 0]), k = w * (1 - 0.75 * smooth(bl01(b, 13.4, 14.4))); skHand(s, 1, m, k, [0.85, -0.6, 0.1], { bd: 0.86, hx: vN(V.add(vS(s.C[0], -0.85), s.C[1], 0.5)), hn: vS(s.C[2], -1) }); s.h[1] = { pose: gsPoseMix('relax', gsPoseMix('rest', 'claw', 0.4), k), tense: 0.5, top: k > 0.5 ? 1 : 0 }; }
     const yw = Math.atan2(d[0], d[2]), pt = -Math.asin(d[1]); skLook(s, yw * 0.9, clamp(pt, -0.55, 0.3) * 0.95, 0.5 * Math.atan2(s.C[1][0], s.C[1][1]) + 0.05 * Math.sin(b * 5), 0.4 + 0.5 * w); return s; }; }
 const agO = agOver(cam3);
-function s3Shot(ctx, t, u) { const b = tb(t), cam = cam3(t); tnBack(ctx, cam, t, { cath: { x: 0, k: 0.94 }, cloud: 60 }); const L = sqMake(SQ, t, cam);
+function s3Shot(ctx, t, u) { const b = tb(t), cam = cam3(t); tnBack(ctx, cam, t, { cath: { x: 0, k: 0.94 }, cloud: 60 }); const L = sqMake(b > 11.7 ? SQ.filter(q => q[3] < 190) : SQ, t, cam); // once she is reached, those behind the camera stay behind it
     const put = (id, tr, pl, mood, sd, o = {}) => { const w = camPr(cam)(pl.x, 90, pl.z); if (w[3] < 42) return null; const F = mvMake(id, tr, b, pl, t, o); F.face = fcAct(mood, t, sd, o.act || {}); mvSee(F, cam); L.push(F); return F; };
-    if (b < 9.4) { put('metta', 'spinA', { x: -66, z: 716, yaw: 0 }, 'weep', 21); put('fia', 'spinB', { x: 76, z: 668, yaw: 0.6 }, 'panic', 22); }
+    if (b < 9.4) { put('metta', 'spinA', { x: -66, z: 650, yaw: 0 }, 'weep', 21); put('fia', 'spinB', { x: 136, z: 738, yaw: 0 }, 'panic', 22); }
     put('till', 'high', { x: -46, z: 548, yaw: -0.06 }, 'panic', 23, { act: { eyes: [[3, 0.1, 0.8], [3.75, 0, -0.1], [4.05, 0.1, 0.9], [4.35, -0.4, 0], [4.6, 0, 0.6]] } });
     const A = put('agnes', 'reach', AGP, b < 11 ? 'plead' : ['plead', 'weep', smooth(bl01(b, 11, 12.5))], 24, { over: agO, key: 'ag', act: { eyes: [[3, 0.2, 0], [4.7, 0, -0.05], [5.9, 0, -0.5]] } }); if (A) A.faceOver = hrTears(t, [[-1, 4.0, 5.2, 0.1, 2.3], [1, 4.4, 5.7, 0.15, 2.3], [-1, 5.0, 6.4, 0.4, 2.1]]);
     const li = put('lies', 'lies2', { x: 92, z: -70, yaw: -0.15 }, ['panic', 'weep', 0.5], 25); if (li) li.faceOver = hrTears(t, [[-1, 3.5, 5, 0.1, 2.6], [1, 4, 5.6, 0.1, 2.6]]);
