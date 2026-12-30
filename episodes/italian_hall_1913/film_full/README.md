@@ -1,36 +1,38 @@
-# THE FIRE THAT NEVER EXISTED (1913) · opening preview, film sources
+# THE FIRE THAT NEVER EXISTED (1913) · the full film, sources
 
-Delivery: `../ITALIAN_HALL_OPENING_PREVIEW_V1_25S_1080P60.mp4` (25.000 s, 1500 frames, 1080x1920, 60 fps, H.264 High, AAC 320k 48 kHz). Sound: the approved V2 song `../music/previews/ITALIAN_HALL_V2_LAST_CHRISTMAS_DANCE.wav`, untouched. Strictly 2D canvas, every frame a pure function of time.
+Delivery: `../ITALIAN_HALL_FULL_V1_1080P60.mp4` (60.883 s, 3653 frames, 1080x1920, native 60 fps, H.264 High, AAC 320k 48 kHz). Sound: `../music/full/ITALIAN_HALL_V2_LAST_CHRISTMAS_DANCE_FULL.wav`, untouched, nothing mixed over it. Its first 25 seconds are the approved V2, sample for sample; the rest continues the same melody, band and tempo, see `../music/full/README.md`. Strictly 2D canvas; every frame is a pure function of time. The approved preview stays frozen in `../film/`.
 
-## What the 25 seconds hold
-| Time | Music | Picture |
+## What the 61 seconds hold
+| Time | Picture | Caption |
 |---|---|---|
-| 0.000 | voice "In 1913", low dance | the boy, terror, searching eyes; reaches past the lens |
-| 1.374 | "one word" | his hand slips out of his mother's |
-| 2.256 | "killed seventy-three people" | the present falls towards wooden stairs |
-| 3.359 | last violin note | match cut: the same present settles in his hands, earlier that evening; a gust of snow |
-| 3.800 | DROP | Calumet, the Italian Hall in the snow; through the middle window |
-| 6.447 | violin theme | the party; the travel ends on boy and mother |
-| 9.094 | bar 4 | she kneels and gives the present; his smile; the hug |
-| 12.844 | A5 A5 F5 D5 | bow, shoes, spinning couple, ring round the tree, glass ball, the laughing boy |
-| 16.153 | the shout | FIRE! the bow leaves the strings, everybody stops; her smile dies |
-| 17.035 | dark drop | the wave of panic, the warmth drains; falling chair; she seizes his hand |
-| 19.682 | | through the doors; the staircase from above; the crush |
-| 23.212 | | forced apart; the hands slip; the present falls; cut in motion |
+| 0.0 | the boy's terror; hands slip apart; the present falls towards the stairs | IN 1913 / ONE WORD / KILLED 73 PEOPLE |
+| 3.4 | match cut: the present settles in his hands; the snowy street, in through the window | |
+| 6.4 | the ballroom in full swing, mother and boy | HUNDREDS GATHERED FOR CHRISTMAS |
+| 9.1 | the present is given; the hug (new) | |
+| 12.8 | the violinist, the last dance, mother and boy at their happiest | |
+| 16.15 | the bow leaves the strings, everybody stops, smiles die, she seizes his hand, a man crashes between them | FIRE! |
+| 18.1 | the wave of panic, doors, the staircase from above, the crush | EVERYONE RUSHED FOR THE EXIT |
+| 23.2 | forced apart; finger by finger; she fights the stream; he is carried away | THEY LOST EACH OTHER |
+| 31.2 | the scale of the crowd; hands on the rail; a child's shoe falls | THE CROWD COULDN'T STOP |
+| 36.4 | the collision; the present falls exactly as in the hook, tumbles down the stairs; she searches | |
+| 43.5 | the same beautiful street afterwards | 73 PEOPLE DIED |
+| 48.8 | the belongings in the snow; she finds the present | 59 WERE CHILDREN |
+| 54.1 | the deserted, untouched ballroom; the violin on the floor; the whole building in the snow | THERE WAS NEVER A FIRE. |
+| 59.2 | the present and the red ribbon in the snow, back to the first frame | |
 
 ## Files
-`FILM_PLAN.md` shots, beats, continuity · `PAINTERS.md` working rules · `ENGINE_GUIDE.md` the engine · `BEATS.md` the song as a beat table (`tools/make_beats.py`) · `scripts.js` load order.
-`src/ih_base.js` clock, light, grades · `ih_cast.js` 20 people indoors (boy, mother, violinist and 17 others) · `ih_crowd.js` cycles, couples, sprites · `ih_hand.js` drawn close-up hands · `ih_props.js` the present, chair, glass ball, snow · `ih_hall.js` the hall · `ih_text.js` captions · one file per group of shots: `op st hl gf mt sc _shots.js`. The rest is the channel's 2D engine (copied from the Lafayette and Spanish Flu films).
-Reusable for the full 61 s: hall, street, staircase, cast, crowd, hands, present.
+`FILM_PLAN.md` 54 shots with beats and seconds, continuity, the violin · `PAINTERS.md` working rules · `ENGINE_GUIDE.md` the engine · `BEATS.md` the song as a beat table (`tools/make_beats.py`) · `scripts.js` load order and dependencies.
+`src/ih_*.js` clock, light, cast, crowd, hands, present, hall, captions · one file per group of shots: `op st hl gf vn dn mt sc cr sr kd rv _shots.js`. `vn` holds the violinist and the violin, `dn` eight dance figures for couples (`dnPair`), `st` the street without people (`stStreet`), `sc` the staircase and people seen from above.
+Engine change against the preview: sleeves melt into the garment in every view (`src/jf_body.js`), so no round shoulder or elbow joints are visible.
 
 ## Rebuild
 ```bash
 python3 tools/make_beats.py                                   # only if the song changes
 bash tools/see.sh hl out.jpg "6.7,7.5"                        # look at single times (part names see scripts.js)
-bash tools/render_segments.sh film.html 1500 SEGDIR 20        # 4 at a time
-bash tools/deliver.sh SEGDIR ../ITALIAN_HALL_OPENING_PREVIEW_V1_25S_1080P60.mp4
-python3 tools/qc_film.py ../ITALIAN_HALL_OPENING_PREVIEW_V1_25S_1080P60.mp4
+bash tools/render_segments.sh film.html 3653 SEGDIR 50        # 4 at a time
+bash tools/deliver.sh SEGDIR ../ITALIAN_HALL_FULL_V1_1080P60.mp4
+python3 tools/qc_film.py ../ITALIAN_HALL_FULL_V1_1080P60.mp4
 ```
 
 ## History used
-Built 1908, two storeys of brick, row of arched windows upstairs, two shops below, sandstone entrance arch at the side with the stairs behind it; Christmas party of the Women's Auxiliary for the children of striking copper miners on 24 December 1913; somebody shouted "fire", there was none; 73 people died on the stairs, most of them children. Nobody was ever identified as the one who shouted, so the film never shows who it was. The boy, the mother and all others are invented; shop names too. The preview does not reveal that there was no fire.
+Christmas party of the Women's Auxiliary for the children of striking copper miners, Italian Hall, Calumet, Michigan, 24 December 1913. Somebody shouted "fire"; there was none. 73 people died on the stairs, 59 of them children. The person who shouted was never identified, so the film does not show or suggest who it was; disputed explanations (such as doors that could not be opened) are left out. The building was not damaged. The boy, the mother and all others are invented; shop names too.
