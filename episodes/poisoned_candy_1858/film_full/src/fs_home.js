@@ -357,7 +357,7 @@ function hm1Figs(t) {
             const S = seSh(St.B, St.F, -1, [H.x, H.y, H.z]), E = seElbow(S, [H.x, H.y, H.z], -1, H).E; return hmElbow(H, St, T, -1, lerp(T.x + E[0] * T.s, tR.x + 30, k), lerp(T.y + E[1] * T.s, tR.y + 44, k), lerp(E[2], 60, k)); },
         L: () => hmHand(tL, T.x, T.y, T.s, T.C.K, -1, t) };
     D.grip = { x: tR.x - 40, y: tR.y + 6, k: smooth(span(f, 908, 914)) };
-    T.slot = 'tom'; T.box = [-440, -1100, 440, 320]; T.cw = 410; T.ch = 660; T.meet = f >= 968; T.skip = [false, T.meet]; T.light = { at: [700, 1000], r: 620, key: 0.30, dark: 0.20, rim: 0.6 };
+    T.slot = 'tom'; T.box = [-580, -1100, 440, 320]; T.cw = 480; T.ch = 660; T.meet = f >= 968; T.skip = [false, T.meet]; T.light = { at: [700, 1000], r: 620, key: 0.30, dark: 0.20, rim: 0.6 };
     function tomHead() { const St = bkState(T.Q, t, f, T.C); return [T.x + St.head.x * T.s, T.y + (St.head.y - 150 * T.C.hs) * T.s]; }
     // ------------------------------------------------ Will: two steps in, a crouch, one real jump, a landing, then the cone
     const u = clamp((f - (f7 + 1)) / (f8 - f7 - 1)), air = (f > f7 + 1 && f < f8) ? 4 * u * (1 - u) : 0;
