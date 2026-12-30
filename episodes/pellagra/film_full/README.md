@@ -2,6 +2,8 @@
 
 `../PELLAGRA_FULL_V1_1080P60.mp4` · 1080x1920 · 60 fps · 3720 frames · audio = `../music/full/PELLAGRA_MISSISSIPPI_FEVER_FULL.wav`, untouched (its first 15 s are the approved preview V3). The approved opening V2 (`../film_opening_v2/`) and its MP4 are kept as they were. Brief: `../BRIEF_FULL.md`.
 
+Measured on the delivered file: H.264 High, 60/1 fps, 3720 frames, 62.000 s, 81.1 MB, AAC 333 kb/s, -10.9 LUFS, peak -1.5 dBFS after AAC; audio against the approved WAV: correlation 0.9999 and no lag at 0, 15, 30, 45 and 57 s; no black frames; every sudden change outside the 47 cuts was looked at frame by frame and is a drawn action (the flinch, the sign turning over, the jug, the organs going dark).
+
 ## Picture, music, captions
 
 | time | music | picture | caption |
