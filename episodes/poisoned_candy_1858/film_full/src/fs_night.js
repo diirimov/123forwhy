@@ -462,10 +462,12 @@ const niShout = (t, seed, k = 1) => ({ open: k * (0.08 + 0.42 * Math.pow(Math.ma
 const niBellRun = (t, c, w) => ({ a1: -0.20 + 0.98 * w, a2: -0.20 + 0.98 * w + 0.62 + 0.22 * Math.max(0, w), ab: 0.58 + 0.20 * Math.max(0, w), cr: -0.14 });
 const niBellTail = G => t => { const c = (G.s0 + G.v * (t - G.t0)) / G.L, b = niBellSwing(t); return Math.PI / 2 - 0.95 * Math.sin(TAU * (c - 0.11)) + 0.40 * (b.ph < 0.3 ? Math.exp(-b.ph * 9) * Math.cos(b.ph * 17) : 0); };
 const niPump = (t, c, w) => ({ a1: -0.10 + 1.05 * w, a2: -0.10 + 1.05 * w + 1.30, ab: 0.36, cr: -0.06 });
+// where the lens of a lantern will be, from the bones of the arm that carries it (for light that has to be laid before he is drawn)
+function niLensEst(pr, P, i) { const E = pr(...P.arms[i].E), Wq = pr(...P.arms[i].W), a = Math.atan2(Wq[1] - E[1], Wq[0] - E[0]), k = Wq[2]; return [Wq[0] + Math.cos(a) * 5 * k, Wq[1] + Math.sin(a) * 5 * k + 13 * k, k]; }
 function niRunners(t) {
     const T = bt(96), gy = niGy;
     return {
-        a: { x0: 10, z0: -560, t0: T, psi: -0.36, v: 268, L: 238, s0: 40, gy, lean: 0.25, arms: [niLampArm, null] },
+        a: { x0: 10, z0: -560, t0: T, psi: -0.36, v: 268, L: 238, s0: 40, gy, lean: 0.25, arms: [null, niLampArm] },
         b: { x0: 202, z0: -722, t0: T, psi: -0.46, v: 300, L: 265, s0: 74, k: 1.04, beta: 0.35, gy, lean: 0.36, kick: 1.0, arms: [niBellRun, null] },
         c: { x0: -185, z0: -1240, t0: T, psi: 0.40, v: 345, L: 268, s0: 87, k: 0.97, gy, lean: 0.29, kick: 1.1, arms: [niPump, niPump] },
     };
@@ -490,24 +492,27 @@ function niShotN1(ctx, t, u) {
     const prG = (X, Y, Z) => pr(X, Y + niGy(Z), Z), lamps = [];
     for (let i = NIS.lamps.length - 1; i >= 0; i--) { const [X, Z] = NIS.lamps[i]; lampPool(ctx, prG, X, Z, 170, 0.42); gasLamp(ctx, prG, X, Z, t, { h: 325, seed: i * 3 + 2, haze: 0.55 }); lamps.push([X, niGy(Z) + 279, Z, 0.75]); }
     // where the runners are, their lantern, and the light it throws
-    const Pa = niPose(R.a, t), Pb = niPose(R.b, t), Pc = niPose(R.c, t), lw = Pa.arms[0].W, lamp = [lw[0] + 4, lw[1] - 14, lw[2] + 6];
+    const Pa = niPose(R.a, t), Pb = niPose(R.b, t), Pc = niPose(R.c, t), lw = Pa.arms[1].W, lamp = [lw[0] - 4, lw[1] - 14, lw[2] + 6], ahead = [lamp[0] + Pa.F[0] * 120, lamp[2] + Pa.F[2] * 120];
     niReflect(ctx, cam, G, sl, lamps.concat(lit, [[lamp[0], lamp[1], lamp[2], 0.95]]), niGy, t);
-    const ls = pr(...lamp);
-    { const g = pr(lamp[0], niGy(lamp[2]), lamp[2]); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(g[0], g[1]); ctx.scale(1, 0.26); ctx.fillStyle = rg(ctx, 0, 0, 4, 230 * g[2], [[0, 'rgba(255,178,84,0.52)'], [0.45, 'rgba(255,150,60,0.20)'], [1, 'rgba(255,140,50,0)']]); ctx.fillRect(-240 * g[2], -240 * g[2], 480 * g[2], 480 * g[2]); ctx.restore(); }
+    const ls = niLensEst(pr, Pa, 1);
+    { const g = pr(ahead[0], niGy(ahead[1]), ahead[1]); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(g[0], g[1]); ctx.scale(1, 0.26); ctx.fillStyle = rg(ctx, 0, 0, 4, 230 * g[2], [[0, 'rgba(255,178,84,0.52)'], [0.45, 'rgba(255,150,60,0.20)'], [1, 'rgba(255,140,50,0)']]); ctx.fillRect(-240 * g[2], -240 * g[2], 480 * g[2], 480 * g[2]); ctx.restore(); }
     niShadows(ctx, cam, [Pc, Pb, Pa], lamp, niGy, 0.5);
     // the light sweeping the stone on both sides
     for (const side of [-1, 1]) { const d = Math.abs(side * NIS.X - lamp[0]), p = pr(side * NIS.X, lamp[1] + 40, lamp[2] - 120); glow(ctx, p[0], p[1], 300 * p[2], '#ffac50', 0.19 * clamp(1 - d / 560)); }
     fogBank(ctx, t, pr(0, niGy(-1900) + 80, -1900)[1], 0.17, { c: '#8a9ad0', n: 7, h: 260, speed: 42, seed: 5 });
     // the third constable, far up the hill
     const figs = (c, list) => list.forEach(fn => fn(c));
-    const lightL = { mul: '#9a9cc8', warm: [[ls[0], ls[1], 520 * ls[2] / 2.4, '#ffcf8e', 1.0], [lamps[lamps.length - 1] ? pr(...lamps[lamps.length - 1].slice(0, 3))[0] : 100, 760, 500, '#ffc478', 0.45]], rims: [[5, 3, '#98b4ff', 0.62, 1.2], [-5, 2, '#ffb262', 0.55, 1.4]] };
+    const lightL = { mul: '#9a9cc8', warm: [[ls[0] - 30, ls[1] + 40, 430 * ls[2] / 2.4, '#ffcf8e', 0.78], [lamps[lamps.length - 1] ? pr(...lamps[lamps.length - 1].slice(0, 3))[0] : 100, 760, 500, '#ffc478', 0.45]], rims: [[5, 3, '#98b4ff', 0.62, 1.2], [-5, 2, '#ffb262', 0.55, 1.4]] };
     litLayer(ctx, c => niConstable(c, pr, t, R.c, { id: 'niPc2', face: niShout(t, 2.4, 0.8), headYaw: -0.35, seed: 6, lantern: -1 }), Object.assign({}, lightL, { mul: '#848ac0' }));
     fogBank(ctx, t, pr(0, niGy(-1050) + 50, -1050)[1], 0.11, { c: '#7c8cc4', n: 6, h: 220, speed: 60, seed: 9 });
+    let Ra = null;
     litLayer(ctx, c => { const order = [[Pb, () => niBellman(c, pr, t, R.b, { ring: 0, stream: 2.3, bellA: niBellTail(R.b), clap: q => niBellSwing(q).clap, glint: q => niBellSwing(q).glint, face: niShout(t, 0.4, 0.7), headYaw: -0.05 })],
-            [Pa, () => niConstable(c, pr, t, R.a, { lantern: 0, face: niShout(t, 4.1), headYaw: track(t, [[bt(96), 0.05], [bt(96.9), 0.0], [bt(97.4), 0.60], [bt(98.1), 0.50], [bt(98.6), 0.05]]), beamDir: -0.5 })]];
+            [Pa, () => Ra = niConstable(c, pr, t, R.a, { lantern: 1, face: niShout(t, 4.1), headYaw: track(t, [[bt(96), 0.05], [bt(96.9), 0.0], [bt(97.4), 0.60], [bt(98.1), 0.50], [bt(98.6), 0.05]]), beamDir: -0.5 })]];
         order.sort((p, q) => pr(...q[0].C(30))[3] - pr(...p[0].C(30))[3]); for (const [, fn] of order) fn(c); }, lightL);
-    // the lantern's own glare
-    { const fl = 0.92 + 0.08 * fbm(t * 9, 3); glow(ctx, ls[0], ls[1], 26 * ls[2], '#fff2c8', 0.55 * fl); glow(ctx, ls[0], ls[1], 90 * ls[2], '#ffb24e', 0.34 * fl); glow(ctx, ls[0], ls[1], 240 * ls[2], '#d8863a', 0.17 * fl); }
+    // the lantern's own glare, on its glass; its beam thrown ahead of him onto the setts
+    { const fl = 0.92 + 0.08 * fbm(t * 9, 3), l = Ra.lamp, k = Ra.ls, g = pr(ahead[0], niGy(ahead[1]), ahead[1]), d = Math.hypot(g[0] - l[0], g[1] - l[1]);
+      beam(ctx, l[0], l[1], Math.atan2(g[1] - l[1], g[0] - l[0]), d, d * 0.24, 0.26 * fl);
+      glow(ctx, l[0], l[1], 7 * k, '#fff2c8', 0.75 * fl); glow(ctx, l[0], l[1], 24 * k, '#ffb24e', 0.34 * fl); glow(ctx, l[0], l[1], 80 * k, '#d8863a', 0.11 * fl); }
     // thin veils near us and the iron post
     fogBank(ctx, t, 1500, 0.11, { c: '#96a4d8', n: 5, h: 380, speed: 130, seed: 14, er: 0.4 });
     ctx.drawImage(NIA.rail, -40 - cam.x * 3.0 - cam.z * 2.0, 1120 + cam.z * 2.2);
@@ -589,12 +594,12 @@ function niShotN2(ctx, t, u) {
         ctx.restore(); path(); ctx.strokeStyle = 'rgba(170,188,240,0.45)'; ctx.lineWidth = 2; ctx.stroke(); }
     niShadows(ctx, cam, figs, [-150, 150, -20], () => 0, 0.42);
     // the runners, farthest first; lit low and warm from the lantern, cold from the moon
-    const lp = pr(...lamp), lightL = { mul: '#6c6e98', warm: [[lp[0], lp[1], 620, '#ffc888', 0.62], [120, 1300, 600, '#ffb468', 0.3]], rims: [[6, 3, '#8fb0ff', 0.45, 1.4], [-6, 2, '#ffac58', 0.55, 1.6]] };
+    const lp = niLensEst(pr, Pa, 1); let Ra = null; const lightL = { mul: '#6c6e98', warm: [[lp[0], lp[1], 620, '#ffc888', 0.62], [120, 1300, 600, '#ffb468', 0.3]], rims: [[6, 3, '#8fb0ff', 0.45, 1.4], [-6, 2, '#ffac58', 0.55, 1.6]] };
     litLayer(ctx, c => niBellman(c, pr, t, R.b, { ring: 0, bellA: niBellAngle, clap: q => niBellSwing(q).clap, glint: q => niBellSwing(q).glint }), Object.assign({}, lightL, { mul: '#585c8a' }));
     for (const h of R.hit) if (h.Z < -215) niSplash(ctx, pr, t, h, lamp);
-    litLayer(ctx, c => { niConstable(c, pr, t, R.a, { lantern: 1, seed: 4 }); niConstable(c, pr, t, R.c, { id: 'niPc2', seed: 6 }); }, lightL);
+    litLayer(ctx, c => { Ra = niConstable(c, pr, t, R.a, { lantern: 1, seed: 4 }); niConstable(c, pr, t, R.c, { id: 'niPc2', seed: 6 }); }, lightL);
     for (const h of R.hit) if (h.Z >= -215) niSplash(ctx, pr, t, h, lamp);
-    { const fl = 0.92 + 0.08 * fbm(t * 9, 3); glow(ctx, lp[0], lp[1], 14 * lp[2], '#fff2c8', 0.55 * fl); glow(ctx, lp[0], lp[1], 60 * lp[2], '#ffb24e', 0.30 * fl); }
+    { const fl = 0.92 + 0.08 * fbm(t * 9, 3), l = Ra.lamp; glow(ctx, l[0], l[1], 9 * lp[2], '#fff2c8', 0.7 * fl); glow(ctx, l[0], l[1], 54 * lp[2], '#ffb24e', 0.28 * fl); }
     fogBank(ctx, t, pr(0, 10, -380)[1], 0.16, { c: '#8a98d0', n: 7, h: 180, speed: 70, seed: 21 });
     { const Q = (x, z) => pr(x, 0.4, z); poly(ctx, [Q(-52, -74), Q(-16, -73), Q(-18, -55), Q(-58, -56)]); ctx.fillStyle = '#05050c'; ctx.fill(); ink(ctx, 7, '#1a1a2e'); for (let i = 0; i < 6; i++) { const k = i / 6; line(ctx, [Q(-50 + k * 33, -73), Q(-56 + k * 37, -56)], 13, '#20222f'); line(ctx, [Q(-49.4 + k * 33, -73), Q(-55.4 + k * 37, -56)], 3, 'rgba(150,170,230,0.45)'); }
       const r = rngFrom(12); for (let i = 0; i < 9; i++) { const q = Q(-60 + r() * 130, -52 - r() * 70), k = (2.2 + r() * 2.6) * q[2]; ctx.save(); ctx.translate(q[0], q[1]); ctx.scale(1, 0.34); ctx.rotate(r() * TAU); ctx.beginPath(); ctx.moveTo(-k, 0); ctx.quadraticCurveTo(-k * 0.3, -k * 0.75, k, 0); ctx.quadraticCurveTo(-k * 0.3, k * 0.75, -k, 0); ctx.fillStyle = ['#4a2c14', '#6a4416', '#35200e'][i % 3]; ctx.fill(); ink(ctx, 3, '#0c0806'); line(ctx, [[-k, 0], [k * 0.8, 0]], 2.4, 'rgba(230,190,120,0.35)'); ctx.restore(); } }
@@ -640,7 +645,7 @@ function niBrickPaint() {
 let NIQ3 = null;
 function niQ3() {
     if (NIQ3) return NIQ3; const F = n => Math.round(bt(n) * 60), a = F(102), hit = F(103), z = F(104);
-    const K = { x: 100, y: 1872, k: 1.14 }, M = (sx, sy) => [(sx - K.x) / K.k, (sy - K.y) / K.k];
+    const K = { x: 130, y: 1872, k: 1.14 }, M = (sx, sy) => [(sx - K.x) / K.k, (sy - K.y) / K.k];
     const P = (f, p, zz, ang, roll, pitch, pose) => [f, p[0], p[1], zz, ang, roll, pitch, pose];
     const paste = {
         seed: 4,
@@ -652,12 +657,12 @@ function niQ3() {
         blinks: [a + 9, hit + 12],
         L: seHand([P(a - 4, M(640, 742), 70, -0.95, 0.15, 0.10, 'open'), P(a + 5, M(592, 640), 190, -1.30, 0.25, 0.30, 'soft'), P(a + 13, M(684, 850), 60, -0.80, 0.12, 0.08, 'open'), P(a + 19, M(490, 812), 260, -0.80, 0.35, 0.36, 'soft'), P(hit, M(484, 1052), 26, -0.22, 0.05, 0.02, 'open'), P(hit + 3, M(492, 1064), 18, -0.20, 0.05, 0.02, 'open'),
             P(hit + 9, M(596, 1062), 24, -0.28, 0.10, 0.04, 'wipe'), P(hit + 16, M(672, 1046), 24, -0.40, 0.14, 0.04, 'wipe'), P(hit + 22, M(624, 1036), 28, -0.40, 0.14, 0.04, 'wipe'), P(z + 6, M(596, 1032), 28, -0.42, 0.14, 0.04, 'wipe')], -1, { what: 'palm' }),
-        R: seHand([P(a - 4, M(104, 1372), 190, -1.22, 1.4, 0.2, 'grip'), P(a + 13, M(114, 1362), 195, -1.30, 1.4, 0.2, 'grip'), P(hit, M(84, 1392), 190, -1.08, 1.4, 0.2, 'grip'), P(hit + 16, M(80, 1368), 200, -1.34, 1.35, 0.2, 'grip'), P(z + 6, M(82, 1360), 200, -1.40, 1.35, 0.2, 'grip')], 1) };
+        R: seHand([P(a - 4, M(122, 1470), 190, -1.22, 1.4, 0.2, 'grip'), P(a + 13, M(132, 1464), 195, -1.30, 1.4, 0.2, 'grip'), P(hit, M(106, 1486), 190, -1.08, 1.4, 0.2, 'grip'), P(hit + 16, M(104, 1468), 200, -1.34, 1.35, 0.2, 'grip'), P(z + 6, M(106, 1462), 200, -1.40, 1.35, 0.2, 'grip')], 1) };
     const K2 = { x: 912, y: 1968, k: 1.0 }, M2 = (sx, sy) => [(sx - K2.x) / K2.k, (sy - K2.y) / K2.k];
     const hold = {
         seed: 11,
-        body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[a - 4, 0, 0, -0.01, -0.36, 26, 0], [hit, -4, -2, -0.016, -0.40, 30, 0], [hit + 5, -6, 4, -0.018, -0.42, 34, 2], [z + 6, 2, 0, -0.006, -0.20, 24, 0]]),
-        head: mrTab(['x', 'y', 's'], [[a - 4, 0, 0, 1], [hit, -8, 4, 1], [z + 6, 6, 0, 1]]),
+        body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[a - 4, 0, 0, -0.01, -0.36, 50, 0], [hit, -4, -2, -0.016, -0.40, 54, 0], [hit + 5, -6, 4, -0.018, -0.42, 58, 2], [z + 6, 2, 0, -0.006, -0.20, 48, 0]]),
+        head: mrTab(['x', 'y', 's'], [[a - 4, 4, 34, 1], [hit, -4, 38, 1], [z + 6, 10, 34, 1]]),
         look: mrTab(['yaw', 'pitch', 'roll'], [[a - 4, -0.48, -0.06, -0.04], [hit, -0.52, -0.02, -0.06], [hit + 12, -0.46, 0.06, -0.03], [hit + 20, -0.12, 0.14, 0.03], [z + 6, -0.05, 0.15, 0.04]]),
         eyes: mrTab(['lx', 'ly'], [[a - 4, -0.6, -0.2], [hit + 8, -0.62, -0.1], [hit + 13, -0.2, 0.45], [z + 6, -0.3, 0.5]]),
         face: seFaces([[a - 4, { press: 0.3, browPinch: 0.3 }], [hit, { press: 0.3, browPinch: 0.45, lidU: 0.9 }], [hit + 18, { press: 0.55, browIn: 0.5, browPinch: 0.4, sad: 0.25 }], [z + 6, { press: 0.55, browIn: 0.55, browPinch: 0.4, sad: 0.3 }]]),
@@ -666,6 +671,13 @@ function niQ3() {
     const man = niFolkQ(a, z, { seed: 21, hx: 214, hy: 90, in: 0.05, tilt: 0.014, tw: 0.24, dx: 16, yaw: 0.36, pitch: -0.30, roll: 0.03, blinks: [a + 26], face: [[a - 4, { press: 0.2 }], [a + 18, { lidU: 1.12, browIn: 0.4, browOut: 0.35, pupil: 0.8 }], [hit + 8, { lidU: 1.2, browIn: 0.7, browPinch: 0.35, open: 0.14, pupil: 0.65 }], [z + 6, { lidU: 1.2, browIn: 0.75, browPinch: 0.4, open: 0.18, pupil: 0.6 }]] });
     const wife = niFolkQ(a, z, { seed: 8, hx: 62, hy: 46, in: -1.0, tilt: -0.018, tw: -0.28, dx: -20, yaw: -0.50, pitch: -0.26, roll: -0.05, blinks: [a + 13], face: [[a - 4, { press: 0.25, browPinch: 0.2 }], [a + 16, { browIn: 0.55, browPinch: 0.4, lidU: 1.05, sad: 0.2 }], [hit + 4, { browIn: 0.9, browPinch: 0.55, lidU: 1.18, sad: 0.35, open: 0.10, pupil: 0.7 }], [z + 6, { browIn: 1.0, browPinch: 0.55, lidU: 1.16, sad: 0.45, press: 0.5, pupil: 0.65, wet: 0.6 }]] });
     { const h = paste.L; paste.L = (f, t) => Object.assign(h(f, t), { fix: 1, pole: [-0.30, 0.30, 1] }); }
+    // they read it, faces lifted to it; then turn to each other
+    man.look = mrTab(['yaw', 'pitch', 'roll'], [[a - 4, 0.58, -0.22, 0.02], [hit, 0.66, -0.36, 0.05], [hit + 9, 0.62, -0.38, 0.05], [hit + 15, 0.96, 0.02, -0.02], [z + 6, 1.0, 0.05, -0.04]]);
+    man.eyes = mrTab(['lx', 'ly'], [[a - 4, 0.6, -0.6], [hit + 9, 0.7, -0.7], [hit + 13, 0.9, 0.0], [z + 6, 0.9, 0.05]]);
+    man.face = seFaces([[a - 4, { press: 0.2 }], [hit, { lidU: 1.08, browPinch: 0.35, open: 0.10 }], [hit + 9, { lidU: 1.15, browIn: 0.5, browPinch: 0.45, open: 0.14 }], [hit + 17, { lidU: 1.36, browIn: 0.9, browOut: 0.4, browPinch: 0.4, open: 0.38, pupil: 0.6 }], [z + 6, { lidU: 1.36, browIn: 0.95, browPinch: 0.45, open: 0.42, pupil: 0.6 }]]); man.blinks = [a + 8];
+    wife.look = mrTab(['yaw', 'pitch', 'roll'], [[a - 4, -0.62, -0.20, -0.02], [hit + 2, -0.72, -0.36, -0.05], [hit + 12, -0.70, -0.36, -0.05], [hit + 19, -0.96, 0.06, 0.03], [z + 6, -1.0, 0.10, 0.05]]);
+    wife.eyes = mrTab(['lx', 'ly'], [[a - 4, -0.6, -0.6], [hit + 12, -0.7, -0.7], [hit + 16, -0.9, 0.05], [z + 6, -0.9, 0.1]]);
+    wife.face = seFaces([[a - 4, { press: 0.25 }], [hit + 4, { lidU: 1.1, browIn: 0.6, browPinch: 0.4, open: 0.08 }], [hit + 20, { lidU: 1.38, browIn: 1.0, browPinch: 0.6, sad: 0.35, open: 0.34, pupil: 0.6 }], [z + 6, { lidU: 1.36, browIn: 1.05, browPinch: 0.6, sad: 0.45, open: 0.30, pupil: 0.6, wet: 0.6 }]]); wife.blinks = [a + 13];
     return NIQ3 = { paste, hold, man, wife, K, K2, a, hit, z };
 }
 // a paste brush held upright in a fist: ferrule, stiff bristles, paste on them
@@ -692,14 +704,68 @@ function niFolkQ(a, z, o) {
         look: mrTab(['yaw', 'pitch', 'roll'], [[a - 4, o.yaw * 0.4, 0.06, 0], [a + 16, o.yaw, o.pitch, o.roll], [z + 6, o.yaw * 1.06, o.pitch * 1.1, o.roll * 1.2]]), eyes: mrTab(['lx', 'ly'], [[a - 4, 0, 0.1], [a + 9, o.yaw * 1.1, -0.6], [a + 30, o.yaw * 0.9, -0.66], [z + 6, o.yaw, -0.6]]), face: seFaces(o.face), blinks: o.blinks,
         R: seHand([[a - 4, -o.hx, o.hy, 90, 1.57 - o.in, 0.2, 0.3, 'rest'], [z + 6, -o.hx + 4, o.hy - 6, 90, 1.55 - o.in, 0.2, 0.3, 'rest']], 1), L: seHand([[a - 4, o.hx, o.hy, 90, 1.57 + o.in, 0.2, 0.3, 'rest'], [z + 6, o.hx - 4, o.hy - 6, 90, 1.59 + o.in, 0.2, 0.3, 'rest']], -1) };
 }
+// a head seen from behind, a little to one side: hair, hat, the edge of a cheek; as it turns the whole profile comes out. dir +1 looks to the right
+function niBackHead(ctx, id, x, y, hs, dir, turn, up, shock, t) {
+    const Sk = JF[id].skin, hair = JF[id].hair, woman = id === 'wife';
+    ctx.save(); ctx.translate(x, y); ctx.scale(hs * dir, hs); ctx.translate(-20, 90); ctx.rotate(-up * 0.82); ctx.translate(20, -90);
+    const fx = v => lerp(72 + (v - 72) * 0.42, v, turn);                                   // the face is foreshortened away until he turns
+    const jaw = 7 * shock;
+    const face = [[60, -186], [116, -150], [fx(146), -66], [fx(134), -34], [fx(176), 40], [fx(142), 60], [fx(154), 84], [fx(136 - 22 * shock), 98 + jaw * 0.3], [fx(150), 116 + jaw], [fx(132), 130 + jaw], [fx(142), 166 + jaw], [fx(104), 198 + jaw], [20, 172 + jaw * 0.6], [-40, 90], [-60, -60]];
+    smoothPath(ctx, face, true, 0.22); ctx.fillStyle = lg(ctx, -60, 0, 190, 0, [[0, cm(Sk.base, Sk.dark, 0.6)], [0.55, Sk.base], [1, Sk.light]]); ctx.fill(); ink(ctx, 6, cm(Sk.dark, '#140705', 0.6));
+    line(ctx, face.slice(1, 12), 4, 'rgba(255,196,128,0.75)');
+    ctx.fillStyle = 'rgba(176,66,50,0.20)'; ellipse(ctx, fx(96), 44, 34, 24); ctx.fill();
+    if (turn > 0.3) { ctx.save(); ctx.globalAlpha = clamp((turn - 0.3) * 3);
+        const open = 20 + 9 * shock; smoothPath(ctx, [[fx(82), -18], [fx(104), -18 - open * 0.62], [fx(130), -20], [fx(108), -18 + open * 0.42]], true, 0.5); ctx.fillStyle = '#f4ece4'; ctx.fill(); ink(ctx, 4.5, '#1a0c0a'); ellipse(ctx, fx(116), -19, 8, 9.5); ctx.fillStyle = woman ? '#3a2a20' : '#24323c'; ctx.fill();
+        line(ctx, [[fx(74), -52 - 8 * shock], [fx(108), -60 - 20 * shock], [fx(138), -50 - 8 * shock]], woman ? 7 : 11, cm(hair[0], hair[1], 0.5));
+        if (shock > 0.1) { smoothPath(ctx, [[fx(148 - 16 * shock), 98], [fx(148), 108 + jaw], [fx(120), 106 + jaw * 0.6]], true, 0.4); ctx.fillStyle = '#3a1210'; ctx.fill(); ink(ctx, 3.5); }
+        else line(ctx, [[fx(150), 100], [fx(122), 106]], 5, cm(Sk.dark, '#140705', 0.4));
+        ellipse(ctx, fx(150), 56, 5, 4); ctx.fillStyle = cm(Sk.dark, '#140705', 0.4); ctx.fill();
+        if (!woman) { smoothPath(ctx, [[fx(146), 66], [fx(162), 84], [fx(138), 92], [fx(108), 98], [fx(122), 74]], true, 0.4); ctx.fillStyle = cm(hair[0], hair[1], 0.35); ctx.fill(); ink(ctx, 3); }
+        ctx.restore(); }
+    // the back of the head, reaching as far forward as the turn allows
+    const e = lerp(116, 26, turn), hp = [[e - 8, -196], [20, -226], [-92, -206], [-158, -120], [-166, -10], [-132, 80], [-80, 150], [-26, 128], [e - 62, 96], [e - 30, 40], [e - 6, -40], [e + 20, -130]];
+    smoothPath(ctx, hp, true, 0.3); ctx.fillStyle = lg(ctx, -166, 0, e + 20, 0, [[0, hair[0]], [0.6, hair[1]], [1, cm(hair[1], hair[2], 0.55)]]); ctx.fill(); ink(ctx, 6);
+    for (let i = 0; i < 9; i++) { const u = i / 8; line(ctx, [[lerp(-110, e - 30, u), -196 + 20 * Math.abs(u - 0.5)], [lerp(-156, e - 44, u), -60 + 30 * u], [lerp(-104, -30, u), 108]], 3.4, i % 3 ? col(hair[0], 0.8) : col(hair[2], 0.55)); }
+    // the ear
+    { const ex = lerp(62, -6, turn); ctx.save(); ctx.translate(ex, 14); ellipse(ctx, 0, 0, 24, 38, -0.12); ctx.fillStyle = cm(Sk.base, Sk.dark, 0.16); ctx.fill(); ink(ctx, 4.5); line(ctx, [[8, -22], [-9, -6], [-3, 14], [9, 16]], 4, col(Sk.dark, 0.8)); ctx.restore(); }
+    if (woman) { // her night cap: the full crown of it from behind, the frill, the string
+        const cap = [[e + 30, -150], [70, -232], [-40, -268], [-148, -222], [-196, -110], [-178, -6], [-120, 46], [-92, -30], [-40, -96], [e - 40, -122]];
+        smoothPath(ctx, cap, true, 0.32); ctx.fillStyle = lg(ctx, -196, 0, e + 30, 0, [[0, '#9a94a0'], [0.55, '#e4dccc'], [1, '#fff6e2']]); ctx.fill(); ink(ctx, 6);
+        for (const [a, b, c_, d] of [[-150, -190, -96, -60], [-90, -240, -60, -110], [-10, -254, -4, -122], [60, -216, 40, -128]]) line(ctx, [[a, b], [(a + c_) / 2 - 12, (b + d) / 2], [c_, d]], 4, 'rgba(90,82,100,0.55)');
+        for (let i = 0; i < 11; i++) { const u = i / 10, px = lerp(e + 30, -172, u), py = lerp(-148, -8, Math.pow(u, 1.5)) + 26 * Math.sin(u * Math.PI) * -1 + 20; ellipse(ctx, px, py, 19, 15, u); ctx.fillStyle = '#f0e8da'; ctx.fill(); ink(ctx, 3.6); }
+        line(ctx, [[-118, 44], [-86, 108], [-104, 190 + 6 * Math.sin(t * 3)]], 12, '#e4dccc');
+    } else { // his bowler from behind
+        ctx.beginPath(); ctx.moveTo(-160, -128); ctx.bezierCurveTo(-176, -310, -40, -350, 30, -332); ctx.bezierCurveTo(110, -312, e + 40, -250, e + 26, -146); ctx.quadraticCurveTo(-30, -112, -160, -128); ctx.closePath(); ctx.fillStyle = lg(ctx, -170, 0, e + 40, 0, [[0, '#0a0910'], [0.6, '#1c1a26'], [1, '#4a4258']]); ctx.fill(); ink(ctx, 6);
+        ctx.beginPath(); ctx.moveTo(-190, -116); ctx.quadraticCurveTo(-24, -76, e + 64, -138); ctx.quadraticCurveTo(e + 56, -172, e + 26, -156); ctx.quadraticCurveTo(-30, -122, -162, -140); ctx.quadraticCurveTo(-194, -142, -190, -116); ctx.closePath(); ctx.fillStyle = '#121018'; ctx.fill(); ink(ctx, 6);
+        line(ctx, [[-156, -152], [-30, -134], [e + 24, -168]], 16, '#060509'); line(ctx, [[-120, -270], [-20, -316], [70, -288]], 6, 'rgba(180,170,210,0.35)');
+    }
+    ctx.restore();
+}
+// seen from behind: the back of a coat or a shawl between us and the bill
 function niFolk(ctx, t, C, Q, K, rise) {
     const f = t * 60, St = bkState(Q, t, f, C); St.Lt = { x: 0.7, rim: '#ffbe70', rimK: 1.2, amb: '#10142e', sh: 1.6, glint: '#ffe0a8' };
     ctx.save(); ctx.translate(K.x, K.y + rise); ctx.scale(K.k, K.k);
-    const c = C.col.coat || C.col.dress, br = 4 * Math.sin(t * 2.2 + Q.seed), w = C.w || 1;
-    for (const sd of [-1, 1]) { const P = [St.F(sd * 138 * w, -556 - br), St.F(sd * 196 * w, -486), St.F(sd * 226 * w, -340), St.F(sd * 238 * w, -190), St.F(sd * 234 * w, -20), St.F(sd * 214 * w, 140)];
-        mkTube(ctx, P, [70, 98, 92, 82, 74, 68].map(v => v * (C.r || 1)), lg(ctx, P[3][0] - 50, 0, P[3][0] + 50, 0, sd < 0 ? [[0, c[2]], [0.55, c[0]], [1, c[2]]] : [[0, c[2]], [0.45, c[0]], [1, c[1]]]), 3.4);
-        line(ctx, [St.F(sd * 214 * w, -220), St.F(sd * 244 * w, -180), St.F(sd * 222 * w, -150)], 3, col(c[2], 0.85)); }
-    St.arms = [null, null]; bkMan(ctx, t, St); ctx.restore();
+    const c = C.col.coat || C.col.dress, br = 4 * Math.sin(t * 2.2 + Q.seed), w = C.w || 1, woman = C.K === 'f', h = St.head, G = (x, y) => St.F(x * w, y - br * clamp((-y - 200) / 400));
+    for (const sd of [-1, 1]) { const P = [G(sd * 150, -540), G(sd * 204, -480), G(sd * 232, -340), G(sd * 240, -190), G(sd * 232, -20), G(sd * 212, 140)];
+        mkTube(ctx, P, [84, 100, 92, 82, 74, 68].map(v => v * (C.r || 1)), lg(ctx, P[3][0] - 50, 0, P[3][0] + 50, 0, sd < 0 ? [[0, c[2]], [0.55, c[0]], [1, c[2]]] : [[0, c[2]], [0.45, c[0]], [1, c[1]]]), 3.4); }
+    // the back itself
+    const back = () => smoothPath(ctx, [[-62, -606], [-150, -576], [-206, -528], [-214, -440], [-194, -300], [-170, -150], [-196, 40], [-212, 170], [212, 170], [196, 40], [170, -150], [194, -300], [214, -440], [206, -528], [150, -576], [62, -606]].map(q => G(q[0], q[1])), true, 0.3);
+    back(); ctx.fillStyle = lg(ctx, G(-214, 0)[0], 0, G(214, 0)[0], 0, [[0, c[2]], [0.34, cm(c[0], c[2], 0.45)], [0.62, c[0]], [1, c[1]]]); ctx.fill(); ink(ctx, 3.8);
+    line(ctx, [G(0, -590), G(4, -380), G(-2, -160)], 3.4, col(c[2], 0.95));
+    for (const sd of [-1, 1]) { line(ctx, [G(sd * 140, -560), G(sd * 126, -460), G(sd * 162, -352)], 3, col(c[2], 0.9)); line(ctx, [G(sd * 44, -450), G(sd * 92, -404), G(sd * 98, -318)], 2.6, col(c[2], 0.7)); }
+    if (woman) { const sh = ['#6e5a40', '#a48a60', '#2e2418'], tri = [[-66, -604], [-150, -578], [-214, -520], [-226, -440], [-126, -330], [0, -196], [126, -330], [226, -440], [214, -520], [150, -578], [66, -604]].map(q => G(q[0], q[1]));
+        smoothPath(ctx, tri, true, 0.16); ctx.fillStyle = lg(ctx, G(-226, 0)[0], 0, G(226, 0)[0], 0, [[0, sh[2]], [0.5, sh[0]], [1, sh[1]]]); ctx.fill(); ink(ctx, 3.6);
+        ctx.save(); smoothPath(ctx, tri, true, 0.16); ctx.clip(); for (let i = -5; i <= 5; i++) { line(ctx, [G(i * 52 - 140, -640), G(i * 52 + 140, -180)], 5, col(sh[2], 0.45)); line(ctx, [G(i * 52 + 140, -640), G(i * 52 - 140, -180)], 2.4, 'rgba(240,214,160,0.28)'); } ctx.restore();
+        for (let i = -9; i <= 9; i++) { const u = i / 9, x = u * 218, y = -200 - 236 * Math.pow(Math.abs(u), 1.05); line(ctx, [G(x, y), G(x + 4 * Math.sin(t * 2 + i), y + 34)], 3, i % 2 ? sh[1] : sh[2]); }
+        line(ctx, [G(-4, -590), G(0, -420), G(-3, -250)], 3, col(sh[2], 0.8));
+    } else { line(ctx, [G(-168, -160), G(0, -146), G(168, -160)], 4, col(c[2], 0.95)); line(ctx, [G(0, -146), G(6, 20), G(2, 170)], 3.4, col(c[2], 0.95)); for (const sd of [-1, 1]) { const q = G(sd * 56, -150); ellipse(ctx, q[0], q[1], 13, 13); ctx.fillStyle = cm(c[0], c[1], 0.4); ctx.fill(); ink(ctx, 3); } }
+    // nape, head in profile lifted to the bill, the collar over it
+    { const Sk = C.skin || SKD.billy; mkTube(ctx, [G(0, -572), [lerp(G(0, -590)[0], h.x, 0.6), h.y + 130 * h.hs]], [96 * h.hs, 88 * h.hs], cm(Sk.base, Sk.dark, 0.40), 3); }
+    { const lag = woman ? 4 : 0, fr = f - lag, hit = NIQ3.hit, turn = track(fr, [[hit - 26, 0.14], [hit, 0.22], [hit + 9, 0.20], [hit + 18, 1.0, smoother]]), up = track(fr, [[hit - 26, 0.38], [hit - 4, 0.70], [hit + 9, 0.74], [hit + 18, 0.06, smoother]]), shock = smooth(span(fr, hit + 12, hit + 20));
+      niBackHead(ctx, woman ? 'wife' : 'clerk', h.x, h.y, h.hs, woman ? -1 : 1, turn, up, shock, t); }
+    { const dx = (h.x - G(0, -600)[0]) * 0.35, col_ = woman ? ['#ddd4c4', '#f8f0e2', '#8e8474'] : c, P = [[-92, -596], [-70, -634], [0, -614], [70, -634], [92, -596], [50, -566], [0, -556], [-50, -566]].map(q => { const g = G(q[0], q[1]); return [g[0] + dx, g[1]]; });
+      smoothPath(ctx, P, true, 0.24); ctx.fillStyle = lg(ctx, P[0][0], 0, P[4][0], 0, [[0, col_[2]], [0.55, col_[0]], [1, col_[1]]]); ctx.fill(); ink(ctx, 3.4); }
+    ctx.restore();
 }
 function niShotN3(ctx, t, u) {
     const Q = niQ3(), f = t * 60, push = smooth(span(f, Q.a, Q.z)), z = 1.0 + 0.035 * push, lampS = { x: 0, y: 0 };
@@ -715,25 +781,25 @@ function niShotN3(ctx, t, u) {
         for (let i = 0; i < 4; i++) { const a = 70 + i * 140 + 30 * r(), l = Math.min(1, d / 26) * (30 + 80 * r()); line(ctx, [[a, B.h - 2], [a + 2, B.h + l]], 6, 'rgba(232,228,208,0.8)'); ellipse(ctx, a + 2, B.h + l, 5, 7); ctx.fill(); } }
     ctx.restore();
     // the man with the lantern: the light comes from his raised fist
-    const hm = niMan(ctx, t, Q.hold, NIHOLD, Q.K2), hA = hm.St.arms[0], g = hA.G.palm(80, 0, -24), gq = hA.G.at([98, -4, -30]), lx = Q.K2.x + (gq[0] + 6) * Q.K2.k, ly = Q.K2.y + (gq[1] + 140) * Q.K2.k - 110;
+    const hm = niMan(ctx, t, Q.hold, NIHOLD, Q.K2), hA = hm.St.arms[0], g = hA.G.palm(80, 0, -24), gq = hA.G.at([98, -4, -30]), lx = Q.K2.x + (gq[0] + 6) * Q.K2.k, ly = Q.K2.y + (gq[1] + 117) * Q.K2.k - 110;
     hm.end();
     { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const fl = 0.93 + 0.07 * fbm(t * 9, 5); ctx.fillStyle = rg(ctx, lx - 60, ly + 60, 20, 780, [[0, `rgba(255,182,92,${0.40 * fl})`], [0.4, `rgba(255,150,70,${0.17 * fl})`], [1, 'rgba(255,130,50,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
     fogBank(ctx, t, 1330, 0.20, { c: '#8c98d0', n: 6, h: 320, speed: 46, seed: 31 });
     { const m = niMan(ctx, t, Q.hold, NIHOLD, Q.K2); m.St.over = c => niTunicOver(c, m.St.F, m.St.head, true); bkMan(ctx, t, m.St); niStovepipe(ctx, m.St.head.x, m.St.head.y, m.St.head.hs, m.St.face.roll, m.St.face.yaw);
         const hG = m.St.arms[0].G, hq = hG.at([98, -4, -30]);      // the bail lies in his closed fingers
-        bkFore(ctx, m.St.arms[0], t, [{ z: hq[2], draw: c => bullsEye(c, hq[0], hq[1] + 3, 9.4, { rot: 0.10 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13), dir: -0.75, k: 1, glow: 0 }) }], NIHOLD);
-        ctx.save(); ctx.beginPath(); ctx.rect(hq[0] - 200, hq[1] + 30, 400, 400); ctx.rect(hq[0] + 22, hq[1] - 20, 200, 60); ctx.clip(); bullsEye(ctx, hq[0], hq[1] + 3, 9.4, { rot: 0.10 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13), dir: -0.75, k: 1, glow: 0 }); ctx.restore(); m.end(); }
+        bkFore(ctx, m.St.arms[0], t, [{ z: hq[2], draw: c => bullsEye(c, hq[0], hq[1] + 3, 7.6, { rot: 0.10 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13), dir: -0.75, k: 1, glow: 0 }) }], NIHOLD);
+        ctx.save(); ctx.beginPath(); ctx.rect(hq[0] - 200, hq[1] + 30, 400, 400); ctx.rect(hq[0] + 22, hq[1] - 20, 200, 60); ctx.clip(); bullsEye(ctx, hq[0], hq[1] + 3, 7.6, { rot: 0.10 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13), dir: -0.75, k: 1, glow: 0 }); ctx.restore(); m.end(); }
     // the man with the brush and the open palm
     { const m = niMan(ctx, t, Q.paste, NIPASTE, Q.K); m.St.over = c => niTunicOver(c, m.St.F, m.St.head, false); bkMan(ctx, t, m.St); niStovepipe(ctx, m.St.head.x, m.St.head.y, m.St.head.hs, m.St.face.roll, m.St.face.yaw);
-        const R = m.St.arms[0], rg_ = R.G.palm(84, 0, -26); bkFore(ctx, R, t, [{ z: -2600, draw: c => { c.save(); c.translate(rg_[0], rg_[1]); c.scale(0.62, 0.62); niBrush(c, 0, 0, -2.04 + 0.07 * Math.sin(t * 5)); c.restore(); } }], NIPASTE);
+        const R = m.St.arms[0], rg_ = R.G.palm(84, 0, -26); bkFore(ctx, R, t, [{ z: -2600, draw: c => { c.save(); c.translate(rg_[0], rg_[1]); c.scale(0.62, 0.62); niBrush(c, 0, 0, -2.30 + 0.05 * Math.sin(t * 5)); c.restore(); } }], NIPASTE);
         // the contact shadow of his palm on the wet paper
         const L = m.St.arms[1], pm = L.G.palm(92, 0, -20), press = f >= Q.hit ? 1 : 1 - clamp((Q.hit - f) / 6); ctx.fillStyle = rg(ctx, pm[0] - 16, pm[1] + 24, 10, 104 - 18 * press, [[0, `rgba(36,22,14,${0.14 + 0.18 * press})`], [0.55, `rgba(36,22,14,${0.07 + 0.09 * press})`], [1, 'rgba(36,22,14,0)']]); ellipse(ctx, pm[0] - 16, pm[1] + 24, 110, 92, -0.6); ctx.fill();
         bkFore(ctx, L, t, [], NIPASTE); m.end(); }
     { const s = 1.0; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const fl = 0.93 + 0.07 * fbm(t * 9, 5); glow(ctx, lx - 22, ly + 110, 72 * s, '#fff0c0', 0.5 * fl); glow(ctx, lx - 22, ly + 110, 220 * s, '#ffb254', 0.26 * fl); ctx.restore(); }
     // the neighbours come up out of the fog to read, one after the other
     { const k1 = smooth(span(f, Q.a - 8, Q.a + 16)), k2 = smooth(span(f, Q.a - 3, Q.a + 22));
-      niFolk(ctx, t, NICLERK, NIQ3.man, { x: 408, y: 1954, k: 0.90 }, 130 * (1 - k2));
-      niFolk(ctx, t, NIWIFE, NIQ3.wife, { x: 706, y: 1962, k: 0.90 }, 130 * (1 - k1)); }
+      niFolk(ctx, t, NICLERK, NIQ3.man, { x: 368, y: 1954, k: 0.90 }, 130 * (1 - k2));
+      niFolk(ctx, t, NIWIFE, NIQ3.wife, { x: 738, y: 1962, k: 0.90 }, 130 * (1 - k1)); }
     fogBank(ctx, t, 1470, 0.22, { c: '#8f9bd4', n: 6, h: 260, speed: 70, seed: 44, er: 0.3 });
     fogBank(ctx, t, 1640, 0.34, { c: '#8f9bd4', n: 7, h: 420, speed: 60, seed: 41, er: 0.3 });
     ctx.restore();
@@ -820,7 +886,7 @@ function niSmallWindow(ctx, t, f, i, [x, y, w, h], f0) {
 let NIQ4 = null;
 function niQ4() {
     if (NIQ4) return NIQ4; const F = n => Math.round(bt(n) * 60), a = F(104), b = F(104.5), c = F(105), z = F(106);
-    const Kd = { x: 322, y: 1384, k: 0.66 }, Km = { x: 776, y: 1400, k: 0.63 }, Kk = { x: 556, y: 1452, k: 0.52 };
+    const Kd = { x: 306, y: 1384, k: 0.66 }, Km = { x: 796, y: 1392, k: 0.63 }, Kk = { x: 618, y: 1430, k: 0.52 };
     const M = (K, x, y) => [(x - K.x) / K.k, (y - K.y) / K.k], H = (K, f, x, y, zz, ang, roll, pitch, pose) => [f, ...M(K, x, y), zz, ang, roll, pitch, pose];
     const dad = { seed: 5,
         body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[a - 4, -26, 20, -0.010, -0.12, 0, 0], [a + 8, -12, -4, 0.004, -0.04, 0, 6], [b + 2, -10, -2, 0.004, -0.02, 0, 4], [b + 12, 16, 6, 0.030, 0.20, -6, 16], [c + 6, 22, 8, 0.034, 0.22, 0, 14], [z + 4, -8, 6, -0.014, -0.10, 4, 8]]),
@@ -829,23 +895,25 @@ function niQ4() {
         eyes: mrTab(['lx', 'ly'], [[a - 4, -0.5, 0.3], [a + 8, -0.75, 0.55], [b + 3, -0.6, 0.5], [b + 8, 0.7, 0.4], [c + 8, 0.65, 0.4], [z - 2, -0.5, 0.6]]),
         face: seFaces([[a - 4, { lidU: 0.7, press: 0.2 }], [a + 8, { lidU: 1.1, browPinch: 0.5, open: 0.10 }], [b + 10, { lidU: 1.25, browIn: 0.6, browPinch: 0.6, open: 0.42, upper: 0.2, sad: 0.1 }], [c + 8, { lidU: 1.2, browIn: 0.7, browPinch: 0.55, open: 0.20, sad: 0.2 }], [z + 4, { lidU: 1.1, browIn: 0.5, browPinch: 0.6, press: 0.45, sad: 0.25 }]]), blinks: [a + 4],
         R: seHand([H(Kd, a - 4, 232, 1220, 150, -1.60, 1.35, 0.2, 'grip'), H(Kd, a + 9, 206, 1066, 110, -1.68, 1.4, 0.2, 'grip'), H(Kd, b + 2, 204, 1060, 110, -1.68, 1.4, 0.2, 'grip'), H(Kd, b + 14, 194, 1046, 120, -1.78, 1.4, 0.2, 'grip'), H(Kd, c + 8, 196, 1052, 120, -1.76, 1.4, 0.2, 'grip'), H(Kd, z + 4, 200, 1030, 120, -1.70, 1.4, 0.2, 'grip')], 1),
-        L: seHand([H(Kd, a - 4, 470, 1330, 90, 2.7, 0.3, 0.2, 'rest'), H(Kd, b, 516, 1262, 180, 3.0, 0.5, 0.3, 'open'), H(Kd, b + 11, 520, 1150, 240, 3.30, 0.9, 0.3, 'reach'), H(Kd, c + 2, 494, 1150, 230, 3.22, 1.1, 0.3, 'grip2'), H(Kd, z + 4, 420, 1132, 230, 3.34, 1.1, 0.3, 'grip2')], -1) };
+        L: seHand([H(Kd, a - 4, 446, 1330, 90, 3.3, 0.5, 0.2, 'rest'), H(Kd, b, 412, 1250, 160, 3.66, 0.7, 0.3, 'open'), H(Kd, b + 11, 368, 1186, 200, 3.72, 1.0, 0.3, 'reach'), H(Kd, c + 2, 358, 1180, 200, 3.70, 1.1, 0.3, 'grip2'), H(Kd, z + 4, 318, 1178, 200, 3.78, 1.1, 0.3, 'grip2')], -1) };
     const mum = { seed: 9,
         body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[a - 4, 40, 18, 0.0, -0.10, 0, 0], [a + 9, -58, 10, -0.050, -0.30, 4, 0], [b + 2, -78, 14, -0.066, -0.34, 10, 0], [b + 13, 6, -4, 0.006, -0.18, 24, 10], [c + 6, 16, -2, 0.014, -0.16, 18, 8], [z + 4, 8, 0, 0.004, -0.20, 16, 8]]),
         head: mrTab(['x', 'y', 's'], [[a - 4, 10, 10, 1], [b + 2, -36, 8, 1], [b + 15, 2, -6, 1], [c + 6, 10, 0, 1], [z + 4, -6, 8, 1]]),
         look: mrTab(['yaw', 'pitch', 'roll'], [[a - 4, -0.30, 0.08, -0.02], [a + 9, -0.54, 0.24, -0.08], [b + 3, -0.54, 0.24, -0.08], [b + 13, -0.36, 0.20, -0.14], [c + 8, -0.16, 0.12, -0.16], [z + 4, -0.34, 0.22, -0.12]]),
         eyes: mrTab(['lx', 'ly'], [[a - 4, -0.3, 0.2], [a + 8, -0.75, 0.6], [b + 6, -0.7, 0.55], [b + 16, -0.4, 0.35], [c + 10, 0.0, 0.2], [z + 4, -0.5, 0.45]]),
         face: seFaces([[a - 4, { lidU: 0.8 }], [a + 9, { lidU: 1.3, browIn: 0.9, browPinch: 0.4, open: 0.36, pupil: 0.65, sad: 0.2 }], [b + 4, { lidU: 1.35, browIn: 1.0, browPinch: 0.5, open: 0.46, upper: 0.2, sad: 0.3, pupil: 0.6 }], [b + 16, { lidU: 1.1, browIn: 0.9, browPinch: 0.55, open: 0.14, sad: 0.4, press: 0.2, wet: 0.5 }], [z + 4, { lidU: 1.08, browIn: 1.0, browPinch: 0.55, press: 0.55, sad: 0.5, wet: 0.7, tremble: 0.2 }]]), blinks: [a + 2],
-        R: seHand([H(Km, a - 4, 700, 1270, 100, 2.7, 0.3, 0.2, 'rest'), H(Km, a + 9, 566, 1196, 190, 2.86, 0.25, 0.20, 'open'), H(Km, b + 1, 530, 1182, 200, 2.92, 0.20, 0.15, 'rest'), H(Km, b + 13, 608, 1196, 210, 2.98, 0.20, 0.15, 'rest'), H(Km, c + 6, 618, 1200, 210, 2.98, 0.20, 0.15, 'rest'), H(Km, z + 4, 612, 1196, 210, 2.98, 0.20, 0.15, 'rest')], -1),
-        L: seHand([H(Km, a - 4, 884, 1230, 60, 2.4, 0.3, 0.2, 'rest'), H(Km, a + 9, 700, 1140, 40, 2.9, 0.3, 0.2, 'open'), H(Km, b + 1, 660, 1128, 40, 2.96, 0.25, 0.2, 'rest'), H(Km, b + 13, 720, 1140, 50, 3.02, 0.25, 0.2, 'rest'), H(Km, z + 4, 718, 1142, 50, 3.02, 0.25, 0.2, 'rest')], -1) };
+        R: seHand([H(Km, a - 4, 700, 1390, 40, 1.55, 0.3, 0.2, 'rest'), H(Km, z + 4, 700, 1390, 40, 1.55, 0.3, 0.2, 'rest')], 1),
+        L: seHand([H(Km, a - 4, 884, 1330, 80, 2.6, 0.3, 0.2, 'rest'), H(Km, a + 9, 806, 1190, 170, 3.05, 0.35, 0.2, 'open'), H(Km, b + 1, 740, 1150, 190, 2.86, 0.35, 0.15, 'rest'), H(Km, b + 13, 806, 1148, 190, 2.90, 0.35, 0.15, 'rest'), H(Km, c + 6, 816, 1150, 190, 2.90, 0.35, 0.15, 'rest'), H(Km, z + 4, 812, 1148, 190, 2.90, 0.35, 0.15, 'rest')], -1) };
+    { const h = mum.L; mum.L = (f, t) => Object.assign(h(f, t), { fix: 1 }); }
+    { const h = dad.L; dad.L = (f, t) => Object.assign(h(f, t), { fix: 1 }); }        // the cone is on his side of her: the arm has room, the elbow hangs low
     const kid = { seed: 13,
         body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[a - 4, -44, 10, -0.050, -0.22, 8, 0], [a + 9, -66, 16, -0.080, -0.28, 14, 0], [b + 2, -68, 16, -0.082, -0.28, 14, 0], [b + 13, 70, -6, 0.050, 0.02, 10, 10], [c + 6, 90, 0, 0.060, 0.08, 6, 8], [z + 4, 88, 4, 0.056, 0.06, 6, 8]]),
         head: mrTab(['x', 'y', 's'], [[a - 4, -10, 4, 1], [b + 2, -20, 12, 1], [b + 7, -28, 4, 1], [b + 17, 16, -4, 1], [z + 4, 12, 4, 1]]),
         look: mrTab(['yaw', 'pitch', 'roll'], [[a - 4, -0.34, 0.20, -0.08], [b + 2, -0.38, 0.26, -0.10], [b + 8, -0.20, 0.10, -0.14], [b + 18, 0.44, -0.24, 0.10], [c + 8, 0.46, -0.26, 0.12], [z + 4, 0.10, 0.02, 0.06]]),
         eyes: mrTab(['lx', 'ly'], [[a - 4, -0.6, 0.6], [b + 4, -0.6, 0.6], [b + 12, 0.6, -0.55], [c + 10, 0.55, -0.6], [z - 2, -0.2, 0.3]]),
         face: seFaces([[a - 4, { smile: 0.25, lidU: 0.95 }], [b + 1, { smile: 0.2, lidU: 1.0 }], [b + 9, { lidU: 1.35, browIn: 0.8, browOut: 0.4, open: 0.32, pupil: 0.8 }], [c + 8, { lidU: 1.2, browIn: 1.0, browPinch: 0.3, open: 0.12, sad: 0.4, wet: 0.5 }], [z + 4, { lidU: 1.1, browIn: 0.9, press: 0.3, sad: 0.45, wet: 0.7 }]]), blinks: [z + 40],
-        R: seHand([H(Kk, a - 4, 496, 1186, 190, -2.55, 0.5, 0.3, 'soft'), H(Kk, a + 9, 458, 1160, 230, -2.70, 0.5, 0.3, 'reach'), H(Kk, b + 3, 456, 1160, 230, -2.70, 0.5, 0.3, 'reach'), H(Kk, b + 14, 572, 1204, 200, -2.2, 0.6, 0.3, 'grip2'), H(Kk, z + 4, 600, 1222, 200, -2.0, 0.6, 0.3, 'grip2')], 1),
-        L: seHand([H(Kk, a - 4, 640, 1300, 90, 1.5, 0.3, 0.2, 'rest'), H(Kk, z + 4, 690, 1300, 90, 1.5, 0.3, 0.2, 'rest')], -1) };
+        R: seHand([H(Kk, a - 4, 540, 1372, 90, 1.6, 0.3, 0.2, 'rest'), H(Kk, z + 4, 590, 1372, 90, 1.6, 0.3, 0.2, 'rest')], 1),
+        L: seHand([H(Kk, a - 4, 660, 1372, 90, 1.5, 0.3, 0.2, 'rest'), H(Kk, z + 4, 720, 1372, 90, 1.5, 0.3, 0.2, 'rest')], -1) };
     return NIQ4 = { dad, mum, kid, Kd, Km, Kk, a, b, c, z };
 }
 function niShotN4(ctx, t, u) {
@@ -865,18 +933,17 @@ function niShotN4(ctx, t, u) {
       const on = (K, fn) => { ctx.save(); ctx.translate(K.x, K.y); ctx.scale(K.k, K.k); fn(); ctx.restore(); };
       const D = St(NIDADN, Q.dad, Q.Kd, -0.75), Mm = St(NIMUMN, Q.mum, Q.Km, -0.8), Kd = St(NIKID, Q.kid, Q.Kk, -0.7);
       niCurtain(ctx, mx + 10, my + 10, 132, mh - 40, 1, t, { tie: 0.74 }); niCurtain(ctx, mx + mw - 10, my + 10, 120, mh - 40, -1, t + 1.3, { tie: 0.70 });
-      on(Q.Kd, () => bkMan(ctx, t, D));
       on(Q.Km, () => bkMan(ctx, t, Mm));
-      Kd.arms = [Kd.arms[0], null];                               // her other arm is behind the sill
       on(Q.Kk, () => bkMan(ctx, t, Kd));
-      on(Q.Km, () => { bkFore(ctx, Mm.arms[1], t, [], NIMUMN); bkFore(ctx, Mm.arms[0], t, [], NIMUMN); });
+      on(Q.Kd, () => bkMan(ctx, t, D));
+      // her arm comes round in front of the child: the sleeve again, then the hand on the little shoulder
+      on(Q.Km, () => { const A = Mm.arms[1]; bkCols(NIMUMN, () => { bkSleeve(ctx, A, NIMUMN); bkCap(ctx, A, Mm.B, Mm.F, NIMUMN); }); bkFore(ctx, A, t, [], NIMUMN); });
       on(Q.Kd, () => { const A = D.arms[0], g = A.G.palm(82, 0, -30); bkFore(ctx, A, t, [{ z: -3000, draw: c => niCandle(c, g[0] + 4, g[1] + 14, t, 1.12) }], NIDADN); });
       // the paper cone on the sill, the lozenges that fell out of it; her father's fingers close on its lip and take it away
       { const w1 = smooth(span(f, Q.c + 2, Q.z + 4)), jolt = -0.10 * Math.exp(-Math.max(0, f - Q.b - 9) / 6) * Math.sin(Math.max(0, f - Q.b - 9) * 0.9);
-        for (const [px, py, rr, i] of [[492, -12, 17, 3], [526, -8, 15, 7], [388, -6, 14, 1]]) pcCandySprite(ctx, px, my + mh + py, rr, i, PCBATCH, i);
-        pcBag(ctx, 426 - 74 * w1, my + mh - 4 - 16 * w1, 0.62, { open: 1 - 0.35 * w1, fill: 1, a: -0.06 + jolt - 0.20 * w1 }); }
+        for (const [px, py, rr, i] of [[362, -12, 17, 3], [398, -8, 15, 7], [250, -6, 14, 1]]) pcCandySprite(ctx, px, my + mh + py, rr, i, PCBATCH, i);
+        pcBag(ctx, 304 - 42 * w1, my + mh - 4 - 16 * w1, 0.62, { open: 1 - 0.35 * w1, fill: 1, a: -0.06 + jolt - 0.20 * w1 }); }
       on(Q.Kd, () => bkFore(ctx, D.arms[1], t, [], NIDADN));
-      on(Q.Kk, () => bkFore(ctx, Kd.arms[0], t, [], NIKID));
     }
     // the dark before the match, and the flare
     if (L < 1) { ctx.fillStyle = `rgba(7,9,34,${0.90 * (1 - L)})`; ctx.fillRect(mx, my, mw, mh); }
@@ -953,7 +1020,9 @@ function niShotR1(ctx, t, u) {
     NIR1 = NIR1 || niMarketPaint(); const v = clamp(u / (3 * JB)), cam = NIMC, z = 1.0 + 0.04 * smooth(v), f0 = MK.f; MK.f = 1540;
     ctx.save(); ctx.translate(600, 1150); ctx.scale(z, z); ctx.translate(-600, -1150);
     ctx.drawImage(NIR1, 0, 0);
-    const pc = { x: cam.x, y: cam.y, z: -cam.z, f: 1540, hy: cam.hy }, pr = camPr(pc), DAY = { mul: '#9aa6bc', rims: [[4, 4, '#dce8ff', 0.5, 1.4], [-4, 2, '#8a9cc4', 0.4, 1.6]] }, Lt = { x: -0.6, rim: '#cfe0ff', rimK: 0.8, amb: '#202a40', sh: 1.3, glint: '#e8f0ff' };
+    const pc = { x: cam.x, y: cam.y, z: -cam.z, f: 1540, hy: cam.hy }, pr = camPr(pc);
+    rainRings(ctx, pr, t, { n: 90, area: [-200, 260, -1500, -700], c: '212,226,252', a: 0.55 });                 // on the street, before anything stands on it
+    const DAY = { mul: '#9aa6bc', rims: [[4, 4, '#dce8ff', 0.5, 1.4], [-4, 2, '#8a9cc4', 0.4, 1.6]] }, Lt = { x: -0.6, rim: '#cfe0ff', rimK: 0.8, amb: '#202a40', sh: 1.3, glint: '#e8f0ff' };
     rainFall(ctx, t * 0.8, { n: 260, slant: 0.09, a: 0.11, c: '214,226,246' });
     // one constable left at the corner: weight on one leg, looks up the street, then back at the jars
     { const GC = { gait: 'stand', t0: bt(112), x0: -62, z0: -1330, psi: 0.62, v: 0, L: 100, s0: 0, k: 0.98, lean: 0.03 };
@@ -968,25 +1037,30 @@ function niShotR1(ctx, t, u) {
     pcStallBack(ctx, t, { lantern: false });
     ctx.fillStyle = rg(ctx, 0, -520, 60, 520, [[0, 'rgba(8,10,26,0.72)'], [0.6, 'rgba(8,10,26,0.55)'], [1, 'rgba(8,10,26,0)']]); ctx.fillRect(-520, -1000, 1040, 1000);
     pcStallCounter(ctx, t, { tray: false, bags: false, board: false });
+    // the rain that reaches the counter top
+    for (let i = 0; i < 9; i++) { const T = 0.4 + 0.2 * hash(i + 5), k_ = Math.floor(t / T + hash(i * 7)), q = (t / T + hash(i * 7)) % 1, x = 120 + 450 * hash(k_ * 3.3 + i), y = -76 + 58 * hash(k_ * 7.1 + i * 2); ctx.strokeStyle = `rgba(220,234,255,${0.7 * (1 - q)})`; ctx.lineWidth = 2.6; ellipse(ctx, x, y, 5 + 26 * q, 2 + 7 * q); ctx.stroke(); }
     ctx.restore();
     // wash the stall into the same day, then put back the one warm thing: the lamp nobody took in
     ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.globalAlpha = 0.58; ctx.fillStyle = '#808080'; ctx.fillRect(ox - 700 * k, oy - 1420 * k, 1400 * k, 2100 * k); ctx.restore();
     ctx.save(); ctx.translate(ox, oy); ctx.scale(k, k);
-    // the sag: a belly of wet canvas with water standing in it, and the cords it hangs by
-    { const br = 6 * Math.sin(t * 1.4), P = [[-600, -1190], [-300, -1120], [-60, -1040 + br], [120, -1020 + br], [330, -1095], [600, -1186], [600, -1150], [340, -1040], [130, -962 + br], [-70, -980 + br], [-310, -1064], [-600, -1150]]; smoothPath(ctx, P, true, 0.3); ctx.fillStyle = lg(ctx, 0, -1180, 0, -960, [[0, '#2c2632'], [0.55, '#584250'], [1, '#2a1c28']]); ctx.fill(); ink(ctx, 6);
-      for (let i = -5; i <= 5; i++) { const x = i * 106, y = -1120 + 150 * Math.exp(-((i * 106 - 30) ** 2) / 90000); line(ctx, [[x, y - 42], [x + 6, y + 8]], 16, i % 2 ? 'rgba(214,204,190,0.22)' : 'rgba(20,10,20,0.25)'); }
-      line(ctx, [[-590, -1156], [-310, -1068], [-70, -986 + br], [130, -968 + br], [340, -1046], [590, -1156]], 7, 'rgba(206,220,246,0.55)'); }
+    // the valance has taken the water: its middle hangs in a heavy belly, the same striped cloth, scalloped, running wet
+    { const br = 6 * Math.sin(t * 1.4), x0 = -400, x1 = 500, top = x => -1098 + 26 * (1 - (x / 700) ** 2), hem = x => top(x) + 46 + (96 + br) * Math.pow(Math.sin(Math.PI * clamp((x - x0) / (x1 - x0))), 1.5);
+      for (let i = 3; i < 12; i++) { const a = -700 + 100 * i, b = a + 100, c0 = i % 2 ? ['#cdbd9c', '#e6d8ba', '#8a785e'] : ['#66202c', '#8c3a44', '#300a14'], m = (a + b) / 2;
+          const path = () => { ctx.beginPath(); ctx.moveTo(a, top(a)); ctx.lineTo(b, top(b)); ctx.lineTo(b, hem(b)); ctx.quadraticCurveTo(m, hem(m) + 46, a, hem(a)); ctx.closePath(); };
+          path(); ctx.fillStyle = lg(ctx, 0, top(m), 0, hem(m) + 24, [[0, c0[0]], [0.62, c0[1]], [1, c0[2]]]); ctx.fill(); ink(ctx, 5);
+          line(ctx, [[m - 14, top(m) + 10], [m - 6, (top(m) + hem(m)) / 2], [m - 12, hem(m) - 4]], 6, col(c0[2], 0.7));
+          ctx.beginPath(); ctx.moveTo(a + 5, hem(a) - 8); ctx.quadraticCurveTo(m, hem(m) + 34, b - 5, hem(b) - 8); ctx.strokeStyle = col('#c09448', 0.75); ctx.lineWidth = 4; ctx.stroke(); }
+      line(ctx, Array.from({ length: 19 }, (_, i) => { const x = x0 + i * 50; return [x, hem(x) + 6]; }), 4, 'rgba(206,224,255,0.45)'); }
     { const sw = 0.13 * Math.sin(t * 2.5 + 0.6) + 0.04 * Math.sin(t * 4.1); pcLantern(ctx, 432, -1062, 1.05, t, { k: 0.34, swing: sw }); }
     // drops gathering along the hem and letting go
-    for (let i = 0; i < 17; i++) { const x = -560 + i * 70 + 30 * hash(i), y = -1140 + 172 * Math.exp(-((x - 30) ** 2) / 90000), T = 0.34 + 0.3 * hash(i + 3), q = (t / T + hash(i * 5)) % 1, grow = Math.min(1, q / 0.45); ctx.fillStyle = 'rgba(214,230,255,0.85)';
-        if (q < 0.45) { ellipse(ctx, x, y + 6 * grow, 4.5 * grow, 8 * grow); ctx.fill(); } else { const fall = (q - 0.45) / 0.55, yy = y + 8 + (y * -1 - 60) * fall * fall; line(ctx, [[x, yy - 26 * fall - 8], [x, yy]], 5, 'rgba(206,224,255,0.7)'); ellipse(ctx, x, yy, 4, 7); ctx.fill(); if (fall > 0.86) { const h = (fall - 0.86) / 0.14; ctx.strokeStyle = `rgba(220,234,255,${0.9 * (1 - h)})`; ctx.lineWidth = 3; ellipse(ctx, x, -62, 8 + 30 * h, 3 + 8 * h); ctx.stroke(); } } }
+    for (let i = 0; i < 17; i++) { const x = -560 + i * 70 + 30 * hash(i), y = -1098 + 26 * (1 - (x / 700) ** 2) + 62 + 96 * Math.pow(Math.sin(Math.PI * clamp((x + 400) / 900)), 1.5), T = 0.34 + 0.3 * hash(i + 3), q = (t / T + hash(i * 5)) % 1, grow = Math.min(1, q / 0.45); ctx.fillStyle = 'rgba(214,230,255,0.85)';
+        if (q < 0.45) { ellipse(ctx, x, y + 6 * grow, 4.5 * grow, 8 * grow); ctx.fill(); } else { const fall = (q - 0.45) / 0.55, yy = y + 8 + (y * -1 - 60) * fall * fall; line(ctx, [[x, yy - 26 * fall - 8], [x, yy]], 5, 'rgba(206,224,255,0.7)'); ellipse(ctx, x, yy, 4, 7); ctx.fill(); if (fall > 0.86 && x > -150) { const h = (fall - 0.86) / 0.14; ctx.strokeStyle = `rgba(220,234,255,${0.9 * (1 - h)})`; ctx.lineWidth = 3; ellipse(ctx, x, -62, 8 + 30 * h, 3 + 8 * h); ctx.stroke(); } } }
     ctx.restore();
     // she comes out from behind the stall and goes off up the side street, bent, not looking at it
     const GW = { gait: 'walk', t0: bt(112), x0: 50, z0: -1010, psi: -1.45, v: 58, L: 74, s0: 16, k: 0.93, beta: 0.64, lean: 0.46, arms: [niClasp, niClasp] };
     { const p = pr(GW.x0 - 58 * v * 1.2, 0, GW.z0); ctx.save(); ctx.translate(p[0], p[1] + 6); ctx.scale(1.1, 0.14); ctx.fillStyle = rg(ctx, 0, 0, 8, 110, [[0, 'rgba(10,14,30,0.62)'], [1, 'rgba(10,14,30,0)']]); ellipse(ctx, 0, 0, 110, 110); ctx.fill(); ctx.restore(); }
     litLayer(ctx, c => niWoman(c, pr, t, GW, { face: 'wife', Lt, down: 0.34, seed: 3, expr: Object.assign({}, PF.neutral, { pitch: 0.30, lidU: 0.7, browIn: 0.6, sad: 0.5 }) }), DAY);
     // water jumping off the ground; rain in two nearer depths; the edge of a dripping awning close to us
-    rainRings(ctx, pr, t, { n: 90, area: [-200, 260, -1500, -700], c: '212,226,252', a: 0.55 });
     rainFall(ctx, t, { n: 150, slant: 0.10, a: 0.20, c: '220,232,250' });
     { ctx.save(); ctx.filter = 'blur(7px)'; const sw = 5 * Math.sin(t * 1.3); ctx.beginPath(); ctx.moveTo(-60, -40); ctx.lineTo(700, -40); ctx.lineTo(668, 90); for (let i = 6; i >= 0; i--) { ctx.quadraticCurveTo(i * 100 + 40, 250 - 18 * i + sw, i * 100 - 20, 186 - 17 * i); } ctx.lineTo(-60, 300); ctx.closePath(); ctx.fillStyle = '#0c0e18'; ctx.fill(); ctx.clip(); for (let i = -1; i < 8; i++) { poly(ctx, [[i * 110 + 40, -60], [i * 110 + 96, -60], [i * 118 - 6, 320], [i * 118 - 66, 320]]); ctx.fillStyle = 'rgba(96,88,110,0.30)'; ctx.fill(); } line(ctx, [[-40, 172], [260, 130], [660, 62]], 5, 'rgba(150,170,214,0.45)'); ctx.restore();
       for (let i = 0; i < 6; i++) { const x = 24 + i * 100, y = 208 - 17 * i, q = (t * 0.9 + hash(i * 3)) % 1, fall = Math.max(0, (q - 0.4) / 0.6); ctx.fillStyle = 'rgba(206,222,252,0.42)'; ellipse(ctx, x, y + 900 * fall * fall, 3.6, 7 + 20 * fall); ctx.fill(); } }
@@ -1015,7 +1089,8 @@ function niPudStallPaint() {
     return c;
 }
 // the drops that fall into this puddle: [time, x, y, size]
-function niDrops() { const D = [], r = rngFrom(61); for (let k = 0; k < 16; k++) D.push([bt(115) - 0.3 + k * 0.115 + 0.05 * r(), 150 + 790 * r(), 560 + 760 * r(), 0.6 + 0.7 * r()]); return D; }
+const NISW = [[590, 1036, 92, 0.5, 0.10, 0.44], [776, 832, 66, 2.1, -0.30, 0.50], [330, 1186, 76, 4.0, 0.22, 0.38]];          // [x, y, r, rot, tx, ty]
+function niDrops() { const D = [], r = rngFrom(61); let k = 0; while (D.length < 16 && k < 200) { const x = 150 + 790 * r(), y = 560 + 760 * r(), z = 0.6 + 0.7 * r(), jit = 0.05 * r(); k++; if (NISW.some(([sx, sy, sr]) => Math.hypot((x - sx), (y - sy) * 1.6) < sr * 2.3)) continue; D.push([bt(115) - 0.3 + D.length * 0.115 + jit, x, y, z]); } return D; }
 function niRing(ctx, t, [t0, x, y, k]) {
     const u = t - t0; if (u < -0.16 || u > 0.8) return; ctx.save(); ctx.lineCap = 'round';
     if (u < 0) { const q = -u / 0.16, yy = y - q * q * 760; line(ctx, [[x + 9 * q, yy - 90 * q - 20], [x + 9 * q * q, yy]], 5 * k, 'rgba(216,230,255,0.75)'); ellipse(ctx, x + 9 * q * q, yy, 5 * k, 9 * k); ctx.fillStyle = 'rgba(232,240,255,0.9)'; ctx.fill(); }
@@ -1023,15 +1098,18 @@ function niRing(ctx, t, [t0, x, y, k]) {
         if (u < 0.16) { const q = u / 0.16; for (let i = 0; i < 7; i++) { const an = i / 7 * TAU + x, px = x + Math.cos(an) * 34 * q * k, py = y + Math.sin(an) * 14 * q * k - 52 * Math.sin(Math.PI * q) * k * (0.6 + 0.6 * hash(i + x)); line(ctx, [[px - Math.cos(an) * 8, py + 10 * (1 - q)], [px, py]], 3.6 * k, `rgba(226,238,255,${1 - q * 0.5})`); } } }
     ctx.restore();
 }
-// a sweet lying in the water: the part under the surface is cooled and bent, a bright line where it breaks the skin
-function niWetSweet(ctx, t, x, y, r, o) {
-    const bob = 2.5 * Math.sin(t * 3.1 + x), wl = y + r * 0.30 + bob * 0.4;
-    ctx.save(); ctx.globalAlpha = 0.34; ctx.translate(x, 2 * wl - y + 6); ctx.scale(1, -0.8); pcCandy(ctx, 3 * Math.sin(t * 6 + x), 0, r, { rot: o.rot, tx: o.tx, ty: o.ty, lit: -0.6, cold: 0.5 }); ctx.restore();
-    ctx.save(); ctx.fillStyle = 'rgba(4,6,18,0.5)'; ellipse(ctx, x + r * 0.10, wl + r * 0.34, r * 1.1, r * 0.42); ctx.fill(); ctx.restore();
-    pcCandy(ctx, x, y + bob * 0.3, r, { rot: o.rot, tx: o.tx, ty: o.ty, lit: -0.6, cold: 0.3 });
-    ctx.save(); ctx.beginPath(); ctx.moveTo(x - r * 1.3, wl); ctx.bezierCurveTo(x - r * 0.4, wl + 9 * Math.sin(t * 5 + x), x + r * 0.4, wl - 9 * Math.sin(t * 5 + x), x + r * 1.3, wl); ctx.lineTo(x + r * 1.3, y + r * 1.5); ctx.lineTo(x - r * 1.3, y + r * 1.5); ctx.closePath(); ctx.clip();
-    ellipse(ctx, x, y + bob * 0.3, r * 1.06, r * 1.06); ctx.fillStyle = 'rgba(46,62,104,0.60)'; ctx.fill(); ctx.restore();
-    ctx.save(); ctx.strokeStyle = 'rgba(226,236,255,0.78)'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.ellipse(x, wl, r * 0.99, r * 0.24, 0, 0.05, Math.PI - 0.05); ctx.stroke(); ctx.strokeStyle = 'rgba(226,236,255,0.30)'; ctx.lineWidth = 2; ellipse(ctx, x, wl + 3, r * (1.34 + 0.04 * Math.sin(t * 4 + x)), r * 0.36); ctx.stroke(); ctx.restore();
+// a sweet lying on the stones in a finger of water: dry on top, wet and darker below the line, resting on its own shadow
+function niWetSweet(ctx, t, i) {
+    const [x, y, r, rot, tx, ty] = NISW[i], wl = y + r * 0.16, w = a => wl + 1.6 * Math.sin(a * 0.07 + t * 3.4 + i * 2);
+    // here the water is a finger deep: the setts it lies on show through, with no edge of their own, and the shadow where it touches them
+    { const C = pooled('niShoal', 440, 260), g = C.getContext('2d'), cx = 220, cy = 130, rx = r * 2.15, ry = r * 1.12; g.drawImage(NIR2.setts, x - cx, y + r * 0.66 - cy, 440, 260, 0, 0, 440, 260);
+      g.globalCompositeOperation = 'destination-in'; g.save(); g.translate(cx, cy); g.scale(rx, ry); g.fillStyle = rg(g, 0, 0, 0.1, 1, [[0, 'rgba(0,0,0,0.95)'], [0.55, 'rgba(0,0,0,0.82)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(-2, -2, 4, 4); g.restore(); g.globalCompositeOperation = 'source-over';
+      ctx.drawImage(C, x - cx, y + r * 0.66 - cy); }
+    ctx.fillStyle = 'rgba(4,5,14,0.34)'; ellipse(ctx, x + r * 0.10, y + r * 0.86, r * 1.10, r * 0.34); ctx.fill(); ctx.fillStyle = 'rgba(2,3,10,0.80)'; ellipse(ctx, x + r * 0.03, y + r * 0.93, r * 0.62, r * 0.14); ctx.fill();
+    pcCandy(ctx, x, y, r, { rot, tx, ty, lit: -0.6, cold: 0.35 });
+    const under = () => { ctx.beginPath(); ctx.moveTo(x - r * 1.2, w(x - r)); for (let k = -5; k <= 6; k++) ctx.lineTo(x + k * r * 0.2, w(x + k * r * 0.2) + r * 0.10 * (1 - (k / 6) ** 2)); ctx.lineTo(x + r * 1.2, y + r * 1.3); ctx.lineTo(x - r * 1.2, y + r * 1.3); ctx.closePath(); };
+    ctx.save(); ellipse(ctx, x, y, r * 1.02, r * 1.02); ctx.clip(); under(); ctx.fillStyle = 'rgba(20,28,56,0.56)'; ctx.fill(); ctx.restore();
+    { const P = []; for (let k = -10; k <= 10; k++) { const u = k / 10, px = x + u * r * 0.99; P.push([px, w(px) + r * 0.10 * (1 - u * u)]); } line(ctx, P, 6, 'rgba(6,8,20,0.85)'); line(ctx, P.map(q => [q[0], q[1] + 5.5]), 2, 'rgba(206,220,255,0.40)'); }
 }
 function niConePaint() {
     const c = mkCanvas(640, 520), x = c.getContext('2d'); x.translate(320, 300); pcBag(x, 0, 130, 1.55, { open: 0.55, fill: 0 });
@@ -1056,8 +1134,9 @@ function niShotR2(ctx, t, u) {
     const C = pooled('niPud', W, H), x = C.getContext('2d'); x.drawImage(NIR2.refl, 0, 0);
     { const f0 = MK.f, pc = { x: 0, y: 150, z: 0, f: 1500, hy: 900 }, pr = camPr(pc), GW = { gait: 'walk', t0: bt(115), x0: 118, z0: -520, psi: -1.5, v: 62, L: 74, s0: 40, k: 0.93, beta: 0.64, lean: 0.40, arms: [niClasp, niClasp] };
         x.save(); x.translate(0, 1688); x.scale(1, -1); x.globalAlpha = 0.94; niWoman(x, pr, t, GW, { face: 'wife', down: 0.34, seed: 3, coat: ['#10101a', '#2a2a3c', '#05050a'], Lt: { x: -0.5, rim: '#aebcf0', rimK: 0.5, amb: '#10142a', sh: 1.5 } }); x.restore(); MK.f = f0; }
-    ctx.save(); pud(); ctx.clip();
-    for (let y = 340; y < 1500; y += 7) { let dx = 4.5 * Math.sin(y / 31 + t * 4.3) + 2.2 * Math.sin(y / 11 - t * 7); for (const d of NIR2.drops) { const q = t - d[0]; if (q <= 0 || q > 0.8) continue; const R = (14 + 260 * q) * d[3], e = Math.abs(y - d[2]) / Math.max(20, R * 0.40); if (e < 1.25) dx += 20 * (1 - q / 0.8) * Math.sin((e - 1) * 9) * Math.exp(-((e - 1) ** 2) * 5); } ctx.drawImage(C, 0, y, W, 7, dx, y, W, 7.6); }
+    const C2 = pooled('niPudSoft', W, H), x2 = C2.getContext('2d'); x2.filter = 'blur(1.6px)'; x2.drawImage(C, 0, 0); x2.filter = 'none';
+    ctx.save(); pud(); ctx.clip(); ctx.drawImage(C2, 0, 0);
+    for (let y = 340; y < 1500; y += 3) { let dx = 3.4 * Math.sin(y / 27 + t * 4.3) + 1.3 * Math.sin(y / 15 - t * 6.1); for (const d of NIR2.drops) { const q = t - d[0]; if (q <= 0 || q > 0.8) continue; const R = (14 + 260 * q) * d[3], e = (y - d[2]) / Math.max(36, R * 0.55); dx += 5 * (1 - q / 0.8) * smooth(q / 0.1) * Math.sin(e * 4.2) * Math.exp(-e * e * 1.4); } ctx.drawImage(C2, 0, y, W, 3, dx, y, W, 3.7); }
     ctx.fillStyle = 'rgba(14,20,46,0.30)'; ctx.fillRect(0, 300, W, 1250);
     // the one warm thing left: the lantern over the stall, trembling far down in the water
     { ctx.globalCompositeOperation = 'lighter'; const lx = 738, ly = 1096; for (let i = -9; i <= 9; i++) { const yy = ly + i * 9, wob = 9 * Math.sin(i * 1.3 + t * 8), wd = (34 - Math.abs(i) * 2.6) * (0.8 + 0.4 * hash(i)); ctx.fillStyle = `rgba(255,${190 - Math.abs(i) * 7},90,${0.55 - Math.abs(i) * 0.04})`; ellipse(ctx, lx + wob, yy, wd, 4.4); ctx.fill(); } glow(ctx, lx, ly, 130, '#ffa844', 0.34); ctx.globalCompositeOperation = 'source-over'; }
@@ -1069,11 +1148,8 @@ function niShotR2(ctx, t, u) {
     // the dye comes off one of them: a dark thread unwinding into the water
     { const g = smooth(clamp(0.15 + 0.95 * v)), base = [604, 1052], P = []; for (let i = 0; i <= 26; i++) { const q = i / 26 * g; P.push([base[0] + 270 * q + 36 * Math.sin(q * 9 + t * 1.7) * q, base[1] + 40 + 170 * q * q + 26 * Math.sin(q * 13 - t * 2.1) * q]); }
         ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [w, a] of [[30, 0.14], [15, 0.28], [6, 0.55]]) for (let i = 1; i < P.length; i++) line(ctx, [P[i - 1], P[i]], w * (1 - 0.72 * i / P.length) * (0.55 + 0.45 * g), `rgba(34,10,12,${a * (1 - 0.6 * i / P.length)})`); ctx.restore(); }
-    for (const d of NIR2.drops) if (d[2] < 900) niRing(ctx, t, d);
-    niWetSweet(ctx, t, 590, 1036, 92, { rot: 0.5, tx: 0.10, ty: 0.44 });
-    niWetSweet(ctx, t, 776, 832, 66, { rot: 2.1, tx: -0.30, ty: 0.50 });
-    niWetSweet(ctx, t, 330, 1186, 76, { rot: 4.0, tx: 0.22, ty: 0.38 });
-    for (const d of NIR2.drops) if (d[2] >= 900) niRing(ctx, t, d);
+    ctx.save(); pud(); ctx.clip(); for (const d of NIR2.drops) niRing(ctx, t, d); ctx.restore();       // rings lie on the water, under whatever rests in it
+    niWetSweet(ctx, t, 0); niWetSweet(ctx, t, 1); niWetSweet(ctx, t, 2);
     ctx.restore();
     // rain past the lens, and the dark edge of the kerb close to us
     rainFall(ctx, t, { n: 90, slant: 0.09, a: 0.20, c: '214,228,252' });
@@ -1089,7 +1165,7 @@ function niStepsPaint() {
     { const C = mkCanvas(W, 1100), k = C.getContext('2d'); let px = -40; while (px < W) { const w = 170 + 150 * r(), top = 150 + 220 * r(); k.fillStyle = `rgb(${Math.round(62 + 14 * r())},${Math.round(70 + 14 * r())},${Math.round(96 + 16 * r())})`; k.fillRect(px, top, w, 760 - top); if (r() < 0.6) { poly(k, [[px, top], [px + w / 2, top - 74], [px + w, top]]); k.fill(); } for (let i = 0; i < 2; i++) { const cx = px + 24 + r() * (w - 60); k.fillRect(cx, top - 90, 26, 96); } for (let wy = top + 34; wy < 690; wy += 108) for (let wx = px + 22; wx < px + w - 50; wx += 68) { k.fillStyle = 'rgba(20,24,46,0.55)'; k.fillRect(wx, wy, 36, 62); k.fillStyle = 'rgba(190,200,226,0.25)'; k.fillRect(wx - 3, wy + 62, 42, 7); } k.fillStyle = 'rgba(10,12,28,0.6)'; k.fillRect(px + w - 6, top, 6, 760 - top); px += w; }
       x.filter = 'blur(5px)'; x.drawImage(C, 0, 0); x.filter = 'none'; }
     glow(x, 842, 512, 90, '#ffb256', 0.75); x.fillStyle = '#ffd48a'; x.fillRect(826, 486, 32, 52); x.fillStyle = '#5a3a2a'; x.fillRect(840, 486, 4, 52); x.fillRect(826, 510, 32, 4);
-    x.fillStyle = lg(x, 0, 420, 0, 800, [[0, 'rgba(140,150,174,0.10)'], [1, 'rgba(150,160,182,0.66)']]); x.fillRect(0, 420, W, 390);
+    x.fillStyle = lg(x, 0, 260, 0, 800, [[0, 'rgba(140,150,174,0)'], [0.30, 'rgba(142,152,176,0.10)'], [1, 'rgba(150,160,182,0.66)']]); x.fillRect(0, 260, W, 550);
     // the street: setts going away, shining
     { const T = mtSetts(2000, 900, 3.4, 29); let ty = 0; for (let y = 770; y < 1090; y += 3) { const s = lerp(0.34, 0.9, (y - 770) / 320), h = 3 / s / 0.7; x.drawImage(T.c, 0, ty, 2000, Math.max(1, h), 540 - 1600 * s, y, 3200 * s, 4); ty += h; } }
     x.fillStyle = lg(x, 0, 762, 0, 1090, [[0, 'rgba(150,160,184,0.97)'], [0.35, 'rgba(96,108,140,0.55)'], [1, 'rgba(40,48,78,0.30)']]); x.fillRect(0, 762, W, 330);
