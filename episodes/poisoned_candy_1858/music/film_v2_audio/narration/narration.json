@@ -1,0 +1,54 @@
+{
+"text": "In 1858, poisoned candy killed 20 people.",
+"spoken": "In eighteen fifty-eight, poisoned candy killed twenty people.",
+"voice": "Kokoro bm_george",
+"start": 0.01,
+"end": 3.06,
+"words": [
+[
+"in",
+0.0,
+0.08
+],
+[
+"eighteen",
+0.08,
+0.41
+],
+[
+"fifty",
+0.41,
+0.76
+],
+[
+"eight",
+0.76,
+1.13
+],
+[
+"poisoned",
+1.13,
+1.55
+],
+[
+"candy",
+1.55,
+1.98
+],
+[
+"killed",
+1.98,
+2.32
+],
+[
+"twenty",
+2.32,
+2.63
+],
+[
+"people",
+2.63,
+3.09
+]
+]
+}
