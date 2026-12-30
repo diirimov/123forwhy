@@ -1,0 +1,30 @@
+# BRIEF · ITALIAN HALL DISASTER, FULL ANIMATION V1 (client, 2026-12-30, condensed, every demand kept)
+"The opening preview is approved with revisions. Proceed directly to the complete animation using the approved second soundtrack. Do not generate another preview. Deliver the full finished video." File: `ITALIAN_HALL_FULL_V1_1080P60.mp4`, 1080x1920, native 60 fps, full soundtrack length, high-quality H.264 and audio. "No additional approval stage required." "Do not sacrifice quality to finish faster."
+
+## 1 Keep
+V1 visual direction, characters, palette, music, narrator, opening hook; premium 2D style of KURU, TETANUS, DEMONIC FACES: detailed hand-drawn characters, expressive faces, cinematic light, depth, rich places with independently animated background people, follow-through, secondary motion, strong silhouettes. Absolutely nothing 3D-looking, no cheap puppet animation, no visible circular joints, no stills with camera zoom. Burgundy dress, red scarf, green present through the whole story.
+
+## 2 Improve the first 25 s
+- **0-4** keep hook and falling present ("one of the strongest moments"). Hands parting: correct fingers, natural articulation, visible tension before contact is lost, subtle wrist rotation and slipping; stronger fear in the boy's eyes.
+- **4-10** keep the exterior and the warm interior. Ballroom: more dancing couples with DIFFERENT choreography, children moving between adults, natural dress and hair movement, musicians in rhythm, more interaction with the surroundings, nobody standing still facing the camera. Mother and boy constantly interact: eye contact, gestures, movement.
+- **10-13** rework the HUG carefully ("arm positioning looks mechanical"): correct shoulders and elbows; he holds the present securely with ONE arm, the other wraps naturally around her; she bends to him and embraces him; her fingers gently touch the back of his head; breathing, blinking, emotion; no disconnected limbs, rigid arms, unnatural overlaps. "This must feel like a genuine moment of affection."
+- **13-16** fix the VIOLIN: proportions and playing technique. Dancing: weight transfer, foot contact, body rotation, flowing dresses, different cycles for each couple, beautiful coordinated movement on the music. "Make this the happiest moment of the entire video."
+- **16-19** FIRE ("the most important transition"): keep shout and timing. Within about 1.5-2 s: violinist suddenly stops; mother's smile disappears; her eyes widen; the boy looks up at her confused; she immediately reaches for his hand; a rushing adult violently interrupts the composition; the crowd begins moving to the staircase. Gold to cold desaturated blue. Rapid cinematic cuts on the beat. Do not interrupt the dance rhythm.
+- **19-25** keep the overhead staircase shot. More physical crowd: different speeds, people losing balance, bodies colliding, adults protecting children, displaced furniture, clothing reacting, foreground people obstructing the camera. During the separation keep crowd density; the boy never stands comfortably in empty space; show other people physically forcing them apart.
+
+## 3 The rest of the story (timings are suggestions, adapt to the real music)
+- **25-31 SEPARATION**: mother desperately reaches; fingers finally slip apart; he is carried backward by the crowd; scarf moves violently; she pushes against the flow; alternate faces, hands, crowd. Caption THEY LOST EACH OTHER
+- **31-37 STAIRCASE**: terrifying scale: high angle; people arriving from the ballroom; the front unable to move; those behind keep pushing; a hand gripping the wooden railing; a child's shoe falling down the stairs. Compression, helplessness. Caption THE CROWD COULDN'T STOP
+- **37-43 PRESENT**: back to the boy, he holds on to the present; someone collides with him; it slips; use the EXACT falling-present composition of the hook; it tumbles down the wooden stairs; the ribbon comes loose; into the mother desperately searching. No graphic injuries, no explicit depiction of children dying.
+- **43-49 AFTERMATH**: outside, snow keeps falling; families gather in the street; people rush to help; the mother searches the crowd, looks at every child she passes; exhausted faces, trembling hands, abandoned decorations; the street stays beautiful and peaceful. Caption 73 PEOPLE DIED
+- **49-54 CHILDREN**: scattered belongings: small shoes, a wooden toy, a Christmas ribbon, the familiar green present; the mother discovers it, slowly picks it up; desperation turns into silent disbelief. Caption 59 WERE CHILDREN
+- **54-61 REVEAL**: the deserted ballroom; tree standing, decorations untouched, candles still glowing, the abandoned violin on the floor, snow falling peacefully outside the windows; slowly reveal the completely intact building. Caption THERE WAS NEVER A FIRE. long enough to be fully understood. End on a close-up of the green present and the red ribbon, back to the opening; emotionally powerful, potentially seamless loop.
+
+## 4 History
+24 December 1913, Calumet, Michigan. 73 died, 59 of them children. Party for striking miners and their families. No actual fire: no flames, smoke or burning building anywhere. Do not identify who shouted. No disputed theories about locked doors as facts. Mother and boy are fictional representatives.
+
+## 5 Music and editing
+The approved V2 soundtrack exactly as selected: original melody, narrator, drop, dance energy throughout, no unnecessary breakdowns, no additional narration, no excessive screaming; effects never over the music. Analyse the beat map before animating; adapt the scene timings to the real structure; actions, transitions and camera on accents. Captions short, readable, consistent with earlier films.
+
+## 6 Quality
+Inspect every scene: fingers, hands, shoulders, elbows, facial proportions, eye direction, contact, crowd intersections, consistency, cloth, background movement, captions, smoothness. "Every scene must receive the same level of attention as the opening hook. Do not reduce animation quality during the second half." No repeated compositions, recycled poses, camera-only movement. Extra time for acting and emotion.
