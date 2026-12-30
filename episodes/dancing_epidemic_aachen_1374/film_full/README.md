@@ -39,6 +39,10 @@ Staging of our own: that all do the same step in time, all named people, the nig
 - Anatomical drawings: traced from BodyParts3D 4.0, (c) The Database Center for Life Science, CC BY 4.0
 - Movement of the fall only: data obtained from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217
 
+## Checked on the delivered file (`check_full.py`)
+H.264 High, 1080 x 1920, 60/1, 3600 frames, none equal to the one before; 60.000 s; 93 MB; AAC 48 kHz stereo, -10.8 LUFS, peak -2.2 dBFS, no offset against the master. Every cut falls on a beat (the one at 57.10 s on a half beat) within one frame. Pulse of the silent picture in the dance scenes 132 to 134 BPM (music 134). Last frame to first: an ordinary step of the movement.
+Not checked: by ear, at playback speed, or by a physician.
+
 ## Build
 ```bash
 export NODE_PATH=$(npm root -g)
