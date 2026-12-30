@@ -1,0 +1,427 @@
+time_s,frame_60fps,type,value
+0.0000,0,beat,
+0.0000,0,section,opening: narrator over the signature tune
+0.0000,0,melody,midi 79 len 0.1187 vel 0.95
+0.1187,7,melody,midi 83 len 0.1052 vel 0.95
+0.2239,13,melody,midi 86 len 0.1187 vel 1.0
+0.2740,16,word,in
+0.3425,21,melody,midi 89 len 0.1052 vel 1.0
+0.3640,22,word,eighteen
+0.4478,27,beat,
+0.4478,27,downbeat,
+0.4478,27,melody,midi 79 len 0.2239 vel 1.0
+0.6716,40,melody,midi 79 len 0.1187 vel 0.85
+0.7740,46,word,fifty
+0.7903,47,melody,midi 76 len 0.3291 vel 1.0
+0.8955,54,beat,
+1.1194,67,melody,midi 84 len 0.2239 vel 1.0
+1.2040,72,word,eight
+1.3433,81,beat,
+1.3433,81,melody,midi 83 len 0.1187 vel 0.85
+1.4619,88,melody,midi 84 len 0.1052 vel 0.9
+1.5672,94,melody,midi 86 len 0.2239 vel 1.0
+1.6240,97,word,eating
+1.7910,107,beat,
+1.7910,107,melody,midi 79 len 0.2239 vel 1.0
+1.9740,118,word,just
+2.0149,121,melody,midi 81 len 0.2239 vel 0.9
+2.2388,134,beat,
+2.2388,134,downbeat,
+2.2388,134,melody,midi 77 len 0.2239 vel 1.0
+2.2640,136,word,one
+2.4140,145,word,of
+2.4627,148,melody,midi 77 len 0.1187 vel 0.85
+2.5040,150,word,these
+2.5813,155,melody,midi 74 len 0.3291 vel 1.0
+2.6866,161,beat,
+2.7140,163,word,candies
+2.9104,175,melody,midi 83 len 0.2239 vel 1.0
+3.1343,188,beat,
+3.1343,188,melody,midi 81 len 0.1187 vel 0.85
+3.2340,194,word,could
+3.2530,195,melody,midi 79 len 0.1052 vel 0.85
+3.3582,201,melody,midi 77 len 0.2239 vel 1.0
+3.4340,206,word,kill
+3.5821,215,beat,
+3.5821,215,melody,midi 75 len 0.2239 vel 1.0
+3.7540,225,word,you
+3.8060,228,melody,midi 74 len 0.2239 vel 1.0
+4.0299,242,beat,
+4.0299,242,downbeat,
+4.0299,242,section,drop
+4.0299,242,kick,
+4.0313,242,melody,midi 79 len 0.2239 vel 1.03
+4.2472,255,melody,midi 79 len 0.1187 vel 0.8
+4.2537,255,bass,midi 36 len 0.1923 vel 1.0
+4.3778,263,melody,midi 75 len 0.3291 vel 0.96
+4.4776,269,beat,
+4.4776,269,kick,
+4.4776,269,clap,
+4.5963,276,bass,midi 48 len 0.0842 vel 0.72
+4.7033,282,melody,midi 84 len 0.2239 vel 0.98
+4.8201,289,bass,midi 48 len 0.0947 vel 0.8
+4.9166,295,melody,midi 83 len 0.1187 vel 0.72
+4.9254,296,beat,
+4.9254,296,kick,
+5.0432,303,melody,midi 84 len 0.1052 vel 0.87
+5.1434,309,melody,midi 86 len 0.2239 vel 1.01
+5.1493,309,bass,midi 38 len 0.1923 vel 0.9
+5.3707,322,melody,midi 79 len 0.2239 vel 0.93
+5.3731,322,beat,
+5.3731,322,kick,
+5.3731,322,clap,
+5.4918,330,bass,midi 32 len 0.0842 vel 0.7
+5.5970,336,bass,midi 44 len 0.1187 vel 0.95
+5.5981,336,melody,midi 80 len 0.2239 vel 0.85
+5.7157,343,bass,midi 32 len 0.0894 vel 0.7
+5.8167,349,melody,midi 77 len 0.2239 vel 1.01
+5.8209,349,beat,
+5.8209,349,downbeat,
+5.8209,349,kick,
+6.0396,362,melody,midi 77 len 0.1187 vel 0.83
+6.0448,363,bass,midi 31 len 0.1923 vel 1.0
+6.1634,370,bass,midi 43 len 0.0842 vel 0.7
+6.1662,370,melody,midi 74 len 0.3291 vel 0.9
+6.2687,376,beat,
+6.2687,376,kick,
+6.2687,376,clap,
+6.4904,389,melody,midi 83 len 0.2239 vel 0.99
+6.4925,390,bass,midi 31 len 0.1923 vel 0.95
+6.7164,403,beat,
+6.7164,403,kick,
+6.7175,403,melody,midi 80 len 0.1187 vel 0.9
+6.8390,410,melody,midi 79 len 0.1052 vel 0.8
+6.9403,416,bass,midi 31 len 0.1923 vel 0.9
+6.9475,417,melody,midi 77 len 0.2239 vel 0.93
+7.0590,424,bass,midi 43 len 0.0842 vel 0.75
+7.1600,430,melody,midi 75 len 0.2239 vel 0.94
+7.1642,430,beat,
+7.1642,430,kick,
+7.1642,430,clap,
+7.3881,443,bass,midi 38 len 0.2028 vel 0.9
+7.3919,444,melody,midi 74 len 0.2239 vel 0.9
+7.6119,457,beat,
+7.6119,457,downbeat,
+7.6119,457,section,bars 2-3 (AD)
+7.6119,457,kick,
+7.6162,457,melody,midi 79 len 0.2239 vel 0.93
+7.8358,470,bass,midi 36 len 0.1923 vel 1.0
+7.8358,470,melody,midi 79 len 0.1187 vel 0.84
+7.9547,477,melody,midi 75 len 0.3291 vel 0.98
+8.0597,484,beat,
+8.0597,484,kick,
+8.0597,484,clap,
+8.1784,491,bass,midi 48 len 0.0842 vel 0.72
+8.2911,497,melody,midi 84 len 0.2239 vel 0.98
+8.4022,504,bass,midi 48 len 0.0947 vel 0.8
+8.5059,510,melody,midi 83 len 0.1187 vel 0.85
+8.5075,510,beat,
+8.5075,510,kick,
+8.6282,518,melody,midi 84 len 0.1052 vel 0.79
+8.7298,524,melody,midi 86 len 0.2239 vel 0.93
+8.7313,524,bass,midi 38 len 0.1923 vel 0.9
+8.9552,537,beat,
+8.9552,537,kick,
+8.9552,537,clap,
+8.9628,538,melody,midi 79 len 0.2239 vel 0.83
+9.0739,544,bass,midi 32 len 0.0842 vel 0.7
+9.1758,551,melody,midi 80 len 0.2239 vel 0.91
+9.1791,551,bass,midi 44 len 0.1187 vel 0.95
+9.2978,558,bass,midi 35 len 0.0894 vel 0.7
+9.4030,564,beat,
+9.4030,564,downbeat,
+9.4030,564,kick,
+9.4072,564,melody,midi 79 len 0.2239 vel 0.91
+9.6258,578,melody,midi 79 len 0.1187 vel 0.79
+9.6269,578,bass,midi 36 len 0.1923 vel 1.0
+9.7432,585,melody,midi 75 len 0.3291 vel 0.99
+9.7455,585,bass,midi 48 len 0.0842 vel 0.7
+9.8507,591,beat,
+9.8507,591,kick,
+9.8507,591,clap,
+10.0746,604,bass,midi 37 len 0.1923 vel 0.95
+10.0777,605,melody,midi 85 len 0.2239 vel 0.98
+10.2985,618,beat,
+10.2985,618,kick,
+10.3014,618,melody,midi 84 len 0.1187 vel 0.88
+10.4136,625,melody,midi 85 len 0.1052 vel 0.82
+10.5171,631,melody,midi 84 len 0.2239 vel 0.99
+10.5224,631,bass,midi 37 len 0.1923 vel 0.9
+10.6410,638,bass,midi 49 len 0.0842 vel 0.75
+10.7440,645,melody,midi 83 len 0.2239 vel 0.98
+10.7463,645,beat,
+10.7463,645,kick,
+10.7463,645,clap,
+10.9701,658,bass,midi 38 len 0.2028 vel 0.9
+10.9770,659,melody,midi 79 len 0.2239 vel 0.9
+11.1940,672,beat,
+11.1940,672,downbeat,
+11.1940,672,section,bars 4-5 (EF)
+11.1940,672,kick,
+11.1955,672,melody,midi 84 len 0.2239 vel 0.94
+11.4179,685,bass,midi 36 len 0.1923 vel 1.0
+11.4211,685,melody,midi 87 len 0.2239 vel 0.92
+11.6418,699,beat,
+11.6418,699,kick,
+11.6418,699,clap,
+11.6507,699,melody,midi 84 len 0.2239 vel 0.84
+11.7604,706,bass,midi 44 len 0.0842 vel 0.72
+11.8682,712,melody,midi 80 len 0.3425 vel 1.05
+11.9843,719,bass,midi 44 len 0.0947 vel 0.8
+12.0896,725,beat,
+12.0896,725,kick,
+12.2129,733,melody,midi 83 len 0.1052 vel 0.72
+12.3134,739,bass,midi 43 len 0.1923 vel 0.9
+12.3149,739,melody,midi 84 len 0.2239 vel 1.0
+12.5373,752,beat,
+12.5373,752,kick,
+12.5373,752,clap,
+12.5407,752,melody,midi 89 len 0.2239 vel 0.88
+12.6560,759,bass,midi 41 len 0.0842 vel 0.7
+12.7579,765,melody,midi 87 len 0.2239 vel 0.92
+12.7612,766,bass,midi 53 len 0.1187 vel 0.95
+12.8799,773,bass,midi 32 len 0.0894 vel 0.7
+12.9838,779,melody,midi 86 len 0.2239 vel 1.0
+12.9851,779,beat,
+12.9851,779,downbeat,
+12.9851,779,kick,
+13.2090,793,bass,midi 31 len 0.1923 vel 1.0
+13.2167,793,melody,midi 89 len 0.2239 vel 0.91
+13.3276,800,bass,midi 43 len 0.0842 vel 0.7
+13.4328,806,beat,
+13.4328,806,kick,
+13.4328,806,clap,
+13.4329,806,melody,midi 86 len 0.2239 vel 0.9
+13.6567,819,bass,midi 31 len 0.1923 vel 0.95
+13.6594,820,melody,midi 83 len 0.3425 vel 0.96
+13.8806,833,beat,
+13.8806,833,kick,
+14.0017,840,melody,midi 84 len 0.1052 vel 0.85
+14.1045,846,bass,midi 31 len 0.1923 vel 0.9
+14.1073,846,melody,midi 80 len 0.2239 vel 1.06
+14.2231,853,bass,midi 43 len 0.0842 vel 0.75
+14.3284,860,beat,
+14.3284,860,kick,
+14.3284,860,clap,
+14.3294,860,melody,midi 89 len 0.1187 vel 0.89
+14.4460,867,melody,midi 86 len 0.1052 vel 0.84
+14.5496,873,melody,midi 87 len 0.1187 vel 0.86
+14.5522,873,bass,midi 38 len 0.2028 vel 0.9
+14.6798,881,melody,midi 83 len 0.1052 vel 0.92
+14.7761,887,beat,
+14.7761,887,downbeat,
+14.7761,887,section,bars 6-7 (AB)
+14.7761,887,kick,
+14.7806,887,melody,midi 79 len 0.2239 vel 1.01
+14.9915,899,melody,midi 79 len 0.1187 vel 0.73
+15.0000,900,bass,midi 36 len 0.1923 vel 1.0
+15.1191,907,melody,midi 75 len 0.3291 vel 1.0
+15.2239,913,beat,
+15.2239,913,kick,
+15.2239,913,clap,
+15.3425,921,bass,midi 48 len 0.0842 vel 0.72
+15.4488,927,melody,midi 84 len 0.2239 vel 1.03
+15.5664,934,bass,midi 48 len 0.0947 vel 0.8
+15.6716,940,beat,
+15.6716,940,kick,
+15.6775,941,melody,midi 83 len 0.1187 vel 0.8
+15.7877,947,melody,midi 84 len 0.1052 vel 0.86
+15.8955,954,bass,midi 38 len 0.1923 vel 0.9
+15.8972,954,melody,midi 86 len 0.2239 vel 1.01
+16.1124,967,melody,midi 79 len 0.2239 vel 0.87
+16.1194,967,beat,
+16.1194,967,kick,
+16.1194,967,clap,
+16.2381,974,bass,midi 32 len 0.0842 vel 0.7
+16.3433,981,bass,midi 44 len 0.1187 vel 0.95
+16.3435,981,melody,midi 80 len 0.2239 vel 0.95
+16.4619,988,bass,midi 32 len 0.0894 vel 0.7
+16.5591,994,melody,midi 77 len 0.2239 vel 0.96
+16.5672,994,beat,
+16.5672,994,downbeat,
+16.5672,994,kick,
+16.7859,1007,melody,midi 77 len 0.1187 vel 0.76
+16.7910,1007,bass,midi 31 len 0.1923 vel 1.0
+16.9097,1015,bass,midi 43 len 0.0842 vel 0.7
+16.9139,1015,melody,midi 74 len 0.3291 vel 1.02
+17.0149,1021,beat,
+17.0149,1021,kick,
+17.0149,1021,clap,
+17.2388,1034,bass,midi 31 len 0.1923 vel 0.95
+17.2390,1034,melody,midi 83 len 0.2239 vel 1.03
+17.4596,1048,melody,midi 80 len 0.1187 vel 0.83
+17.4627,1048,beat,
+17.4627,1048,kick,
+17.5849,1055,melody,midi 79 len 0.1052 vel 0.79
+17.6866,1061,bass,midi 31 len 0.1923 vel 0.9
+17.6901,1061,melody,midi 77 len 0.2239 vel 1.05
+17.8052,1068,bass,midi 43 len 0.0842 vel 0.75
+17.9102,1075,melody,midi 75 len 0.2239 vel 0.86
+17.9104,1075,beat,
+17.9104,1075,kick,
+17.9104,1075,clap,
+18.1289,1088,melody,midi 74 len 0.2239 vel 0.92
+18.1343,1088,bass,midi 38 len 0.2028 vel 0.9
+18.3550,1101,melody,midi 79 len 0.2239 vel 0.94
+18.3582,1101,beat,
+18.3582,1101,downbeat,
+18.3582,1101,section,bars 8-9 (AD)
+18.3582,1101,kick,
+18.5789,1115,melody,midi 79 len 0.1187 vel 0.75
+18.5821,1115,bass,midi 36 len 0.1923 vel 1.0
+18.7043,1122,melody,midi 75 len 0.3291 vel 1.01
+18.8060,1128,beat,
+18.8060,1128,kick,
+18.8060,1128,clap,
+18.9246,1135,bass,midi 48 len 0.0842 vel 0.72
+19.0264,1142,melody,midi 84 len 0.2239 vel 0.98
+19.1485,1149,bass,midi 48 len 0.0947 vel 0.8
+19.2426,1155,melody,midi 83 len 0.1187 vel 0.73
+19.2537,1155,beat,
+19.2537,1155,kick,
+19.3701,1162,melody,midi 84 len 0.1052 vel 0.84
+19.4726,1168,melody,midi 86 len 0.2239 vel 0.93
+19.4776,1169,bass,midi 38 len 0.1923 vel 0.9
+19.6970,1182,melody,midi 79 len 0.2239 vel 0.91
+19.7015,1182,beat,
+19.7015,1182,kick,
+19.7015,1182,clap,
+19.8201,1189,bass,midi 32 len 0.0842 vel 0.7
+19.9254,1196,bass,midi 44 len 0.1187 vel 0.95
+19.9280,1196,melody,midi 80 len 0.2239 vel 0.95
+20.0440,1203,bass,midi 35 len 0.0894 vel 0.7
+20.1493,1209,beat,
+20.1493,1209,downbeat,
+20.1493,1209,kick,
+20.1499,1209,melody,midi 79 len 0.2239 vel 0.96
+20.3728,1222,melody,midi 79 len 0.1187 vel 0.85
+20.3731,1222,bass,midi 36 len 0.1923 vel 1.0
+20.4918,1230,bass,midi 48 len 0.0842 vel 0.7
+20.5021,1230,melody,midi 75 len 0.3291 vel 1.01
+20.5970,1236,beat,
+20.5970,1236,kick,
+20.5970,1236,clap,
+20.8209,1249,bass,midi 37 len 0.1923 vel 0.95
+20.8266,1250,melody,midi 85 len 0.2239 vel 0.94
+21.0448,1263,beat,
+21.0448,1263,kick,
+21.0491,1263,melody,midi 84 len 0.1187 vel 0.85
+21.1669,1270,melody,midi 85 len 0.1052 vel 0.81
+21.2687,1276,bass,midi 37 len 0.1923 vel 0.9
+21.2735,1276,melody,midi 84 len 0.2239 vel 1.01
+21.3873,1283,bass,midi 49 len 0.0842 vel 0.75
+21.4865,1289,melody,midi 83 len 0.2239 vel 1.02
+21.4925,1290,beat,
+21.4925,1290,kick,
+21.4925,1290,clap,
+21.7164,1303,bass,midi 38 len 0.2028 vel 0.9
+21.7223,1303,melody,midi 79 len 0.2239 vel 0.86
+21.9403,1316,beat,
+21.9403,1316,downbeat,
+21.9403,1316,section,bars 10-11 (EF)
+21.9403,1316,kick,
+21.9407,1316,melody,midi 84 len 0.2239 vel 1.02
+22.1642,1330,bass,midi 36 len 0.1923 vel 1.0
+22.1643,1330,melody,midi 87 len 0.2239 vel 0.81
+22.3881,1343,beat,
+22.3881,1343,kick,
+22.3881,1343,clap,
+22.3903,1343,melody,midi 84 len 0.2239 vel 0.81
+22.5067,1350,bass,midi 44 len 0.0842 vel 0.72
+22.6170,1357,melody,midi 80 len 0.3425 vel 0.96
+22.7306,1364,bass,midi 44 len 0.0947 vel 0.8
+22.8358,1370,beat,
+22.8358,1370,kick,
+22.9589,1378,melody,midi 83 len 0.1052 vel 0.8
+23.0597,1384,bass,midi 43 len 0.1923 vel 0.9
+23.0630,1384,melody,midi 84 len 0.2239 vel 0.99
+23.2836,1397,beat,
+23.2836,1397,kick,
+23.2836,1397,clap,
+23.2839,1397,melody,midi 89 len 0.2239 vel 0.89
+23.4022,1404,bass,midi 41 len 0.0842 vel 0.7
+23.5075,1410,bass,midi 53 len 0.1187 vel 0.95
+23.5075,1410,melody,midi 87 len 0.2239 vel 0.93
+23.6261,1418,bass,midi 32 len 0.0894 vel 0.7
+23.7313,1424,beat,
+23.7313,1424,downbeat,
+23.7313,1424,kick,
+23.7363,1424,melody,midi 86 len 0.2239 vel 1.06
+23.9518,1437,melody,midi 89 len 0.2239 vel 0.86
+23.9552,1437,bass,midi 31 len 0.1923 vel 1.0
+24.0739,1444,bass,midi 43 len 0.0842 vel 0.7
+24.1783,1451,melody,midi 86 len 0.2239 vel 0.78
+24.1791,1451,beat,
+24.1791,1451,kick,
+24.1791,1451,clap,
+24.4014,1464,melody,midi 83 len 0.3425 vel 1.03
+24.4030,1464,bass,midi 31 len 0.1923 vel 0.95
+24.6269,1478,beat,
+24.6269,1478,kick,
+24.7524,1485,melody,midi 84 len 0.1052 vel 0.83
+24.8480,1491,melody,midi 80 len 0.2239 vel 0.91
+24.8507,1491,bass,midi 31 len 0.1923 vel 0.9
+24.9694,1498,bass,midi 43 len 0.0842 vel 0.75
+25.0746,1504,beat,
+25.0746,1504,kick,
+25.0746,1504,clap,
+25.0815,1505,melody,midi 89 len 0.1187 vel 0.83
+25.1929,1512,melody,midi 86 len 0.1052 vel 0.75
+25.2985,1518,bass,midi 38 len 0.2028 vel 0.9
+25.3049,1518,melody,midi 87 len 0.1187 vel 0.79
+25.4126,1525,melody,midi 83 len 0.1052 vel 0.94
+25.5224,1531,beat,
+25.5224,1531,downbeat,
+25.5224,1531,section,bars 12-13 (AB)
+25.5224,1531,kick,
+25.5264,1532,melody,midi 79 len 0.2239 vel 1.05
+25.7463,1545,bass,midi 36 len 0.1923 vel 1.0
+25.7542,1545,melody,midi 79 len 0.1187 vel 0.84
+25.8639,1552,melody,midi 75 len 0.3291 vel 0.95
+25.9701,1558,beat,
+25.9701,1558,kick,
+25.9701,1558,clap,
+26.0888,1565,bass,midi 48 len 0.0842 vel 0.72
+26.1948,1572,melody,midi 84 len 0.2239 vel 0.98
+26.3127,1579,bass,midi 48 len 0.0947 vel 0.8
+26.4179,1585,beat,
+26.4179,1585,kick,
+26.4203,1585,melody,midi 83 len 0.1187 vel 0.72
+26.5398,1592,melody,midi 84 len 0.1052 vel 0.9
+26.6400,1598,melody,midi 86 len 0.2239 vel 0.98
+26.6418,1599,bass,midi 38 len 0.1923 vel 0.9
+26.8657,1612,beat,
+26.8657,1612,kick,
+26.8657,1612,clap,
+26.8718,1612,melody,midi 79 len 0.2239 vel 0.92
+26.9843,1619,bass,midi 32 len 0.0842 vel 0.7
+27.0896,1625,bass,midi 44 len 0.1187 vel 0.95
+27.0947,1626,melody,midi 80 len 0.2239 vel 0.91
+27.2082,1632,bass,midi 32 len 0.0894 vel 0.7
+27.3134,1639,beat,
+27.3134,1639,downbeat,
+27.3134,1639,kick,
+27.3182,1639,melody,midi 77 len 0.2239 vel 1.04
+27.5359,1652,melody,midi 77 len 0.1187 vel 0.75
+27.5373,1652,bass,midi 31 len 0.1923 vel 1.0
+27.6512,1659,melody,midi 74 len 0.3291 vel 1.01
+27.6560,1659,bass,midi 43 len 0.0842 vel 0.7
+27.7612,1666,beat,
+27.7612,1666,kick,
+27.7612,1666,clap,
+27.9824,1679,melody,midi 83 len 0.2239 vel 0.96
+27.9851,1679,bass,midi 31 len 0.1923 vel 0.95
+28.2067,1692,melody,midi 80 len 0.1187 vel 0.8
+28.2090,1693,beat,
+28.2090,1693,kick,
+28.3251,1700,melody,midi 79 len 0.1052 vel 0.76
+28.4297,1706,melody,midi 77 len 0.2239 vel 0.96
+28.4328,1706,bass,midi 31 len 0.1923 vel 0.9
+28.5515,1713,bass,midi 43 len 0.0842 vel 0.75
+28.6550,1719,melody,midi 75 len 0.2239 vel 0.82
+28.6567,1719,beat,
+28.6567,1719,kick,
+28.6567,1719,clap,
+28.8806,1733,bass,midi 38 len 0.2028 vel 0.9
+28.8849,1733,melody,midi 74 len 0.2239 vel 0.84
+29.1045,1746,beat,
