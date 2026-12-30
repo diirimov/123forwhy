@@ -1,0 +1,74 @@
+{
+"text": "In 1858, eating just one of these candies could kill you.",
+"spoken": "In eighteen fifty-eight, eating just one of these candies could kill you.",
+"voice": "Kokoro bm_george",
+"start": 0.009,
+"end": 3.716,
+"words": [
+[
+"in",
+0.0,
+0.09
+],
+[
+"eighteen",
+0.09,
+0.5
+],
+[
+"fifty",
+0.5,
+0.93
+],
+[
+"eight",
+0.93,
+1.35
+],
+[
+"eating",
+1.35,
+1.7
+],
+[
+"just",
+1.7,
+1.99
+],
+[
+"one",
+1.99,
+2.14
+],
+[
+"of",
+2.14,
+2.23
+],
+[
+"these",
+2.23,
+2.44
+],
+[
+"candies",
+2.44,
+2.96
+],
+[
+"could",
+2.96,
+3.16
+],
+[
+"kill",
+3.16,
+3.48
+],
+[
+"you",
+3.48,
+3.74
+]
+]
+}
