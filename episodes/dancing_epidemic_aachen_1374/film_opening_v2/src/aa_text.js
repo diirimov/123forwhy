@@ -3,8 +3,8 @@
 function textInit() {}
 const ARED = '#ff5a46', AGOLD = '#f2c063';
 const CY2 = 1452; // under the feet, above the phone's own texts
-cap(0.06, 1.48, ['IN 1374,'], ['1374'], { size: 92, y: CY2 });
-cap(1.54, 3.06, ["PEOPLE COULDN'T", 'STOP DANCING.'], ["COULDN'T", 'STOP'], { size: 74, y: CY2, hlCol: ARED });
+cap(0.06, 1.42, ['IN 1374,'], ['1374'], { size: 92, y: CY2 });
+cap(1.53, 3.02, ["PEOPLE COULDN'T", 'STOP DANCING.'], ["COULDN'T", 'STOP'], { size: 74, y: CY2, hlCol: ARED });
 cap(5.16, 7.92, ['MEN AND WOMEN', 'FILLED THE STREETS'], ['STREETS'], { size: 70, y: 286, band: 0.42 });
 cap(8.16, 11.04, ['THEY DANCED FOR HOURS'], ['HOURS'], { size: 66, y: 1490 });
 cap(11.32, 15.3, ['UNTIL THEY COLLAPSED'], ['COLLAPSED'], { size: 68, y: 1540, hlCol: ARED });
