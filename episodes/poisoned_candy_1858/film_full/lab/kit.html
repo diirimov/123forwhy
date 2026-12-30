@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>window.LAB=1;window.MORE=PCPARTS_ALL.concat(['fs_cast'])</script><script src="lab/_page.js"></script><script>
+// the body kit with the recurring people (example for the painters)
+const Q=k=>({seed:k*3+1,body:mrTab(['x','y','tilt','tw','shL','shR'],[[0,0,0,.02,.2,0,0]]),head:mrTab(['x','y','s'],[[0,0,0,1]]),look:mrTab(['yaw','pitch','roll'],[[0,.2,.05,.03]]),eyes:mrTab(['lx','ly'],[[0,.2,.2]]),face:seFaces([[0,{smile:.3,cheek:.3}]]),blinks:[],
+ R:seHand([[0,-240,-60,160,.3,.1,.4,'rest']],1),L:seHand([[0,190,-250,210,2.9,-1.9,.25,'soft']],-1)});
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#6a5a50';x.fillRect(0,0,1080,1920);let i=0;for(const [k,y] of [['dad',930],['mam',930],['tom',930],['mamN',1890],['mum',1890],['will',1890]]){const C=FC[k],St=bkState(Q(i),t,t*60,C),s=.62*(C.k||1);x.save();x.translate(200+(i%3)*340,y-(i<3?260:260));x.scale(s,s);bkMan(x,t,St);for(const A of St.arms)bkFore(x,A,t,[],C);x.restore();i++;}};
+</script></body></html>

@@ -1,0 +1,37 @@
+// ============================================================================
+// THE POISONED CANDY · full film · THE PEOPLE WHO COME BACK in more than one new scene (heads + clothes + body-kit entries).
+//   The family of the two boys: fcDad (mill hand, 38), fcMam (34), fcTom (elder, 9), fcWill (younger, 6): F1, F2 (evening), M1 to M3 (next morning).
+//   fcMum = the girl's mother at home: the face of JF.mtcust (the woman in green who bought the sweets) without the bonnet: G3 to G5.
+// Body-kit entries (pc_body.js): FC.dad, FC.mam (evening dress), FC.mamN (nightgown, morning), FC.tom, FC.will (FC.tomN, FC.willN: nightshirts), FC.mum.
+// A child is drawn with the kit inside ctx.scale(k, k): FC.tom.k = 0.74, FC.will.k = 0.64 (then the children's heads and hands come out right beside an adult at scale 1).
+// ============================================================================
+'use strict';
+Object.assign(SKD, { fcdad: { light: '#edc09c', base: '#cf956f', dark: '#5e2e20', blush: '#b44e38' }, fcmam: { light: '#f6d4b8', base: '#e3ac8a', dark: '#7e4434', blush: '#c86452' }, fcboy: { light: '#fadcc4', base: '#ecb797', dark: '#8a4a3a', blush: '#d8685a' }, fcwill: { light: '#fde2cc', base: '#f0bfa0', dark: '#8e5040', blush: '#de7264' } });
+Object.assign(HRD, { fcdad: ['#1c120c', '#463020', '#84603e'], fcmam: ['#3a1e10', '#7c4a24', '#c08a4c'], fcboy: ['#3a2412', '#7e5428', '#c49450'], fcwill: ['#4a3016', '#9a6c34', '#dcb068'] });
+JF.fcDad = jfP({ hairFn: 'lj', age: 38, skin: SKD.fcdad, hair: HRD.fcdad, iris: ['#1a120a', '#5c4224', '#a07c44'], hw: 150, crown: -222, chin: 212, jaw: 1.06, ex: 61, ew: 32.5, eh: 0.86, ir: 15.2, by: -44, bw: 14.5, bl: 1.0, ny: 86, nw: 1.24, my: 140, mw: 51, lipT: 0.8, ear: 1, neck: 90 }, { cut: 'short', stub: 0.8, old: 0.35, hat: 'cap', hatC: ['#4a4238', '#7c705c', '#1e1a16'] });
+JF.fcDadBare = jfP(Object.assign({}, JF.fcDad), { cut: 'short', stub: 0.8, old: 0.35 }); JF.fcDadBare.j = Object.assign({}, JF.fcDad.j, { hat: null });
+JF.fcMam = jfP({ hairFn: 'jr', age: 34, skin: SKD.fcmam, hair: HRD.fcmam, iris: ['#16242a', '#4a7078', '#9cc0c0'], hw: 146, crown: -222, chin: 202, jaw: 0.92, ex: 60, ew: 34.5, eh: 0.98, ir: 16.6, by: -50, bw: 8.5, bl: 0.96, ny: 78, nw: 1.0, my: 130, mw: 45, lip: ['#b8685c', '#80403a'], lipT: 0.9, freckles: 6, lash: 0.42, ear: 0.6, neck: 60 }, { cut: 'plain', hat: null, old: 0.25, tired: 0.5 });
+JF.fcTom = jfP({ hairFn: 'fcboy', age: 9, hs: 0.94, skin: SKD.fcboy, hair: HRD.fcboy, iris: ['#141c22', '#46667c', '#9abccc'], hw: 146, crown: -236, chin: 188, jaw: 0.84, ex: 64, ew: 37.5, eh: 1.10, ir: 19, by: -54, bw: 8, bl: 0.94, ny: 70, nw: 0.86, my: 120, mw: 42, lip: ['#c4746a', '#96484a'], lipT: 0.94, freckles: 22, lash: 0.25, ear: 1, neck: 50 }, { cut: 'messy', vol: 1.05 });
+JF.fcWill = jfP({ hairFn: 'fcboy', age: 6, hs: 0.92, skin: SKD.fcwill, hair: HRD.fcwill, iris: ['#18140c', '#6a4c26', '#b48c48'], hw: 150, crown: -240, chin: 176, jaw: 0.82, ex: 66, ew: 40, eh: 1.16, ir: 21, by: -57, bw: 6.5, bl: 0.9, ny: 64, nw: 0.78, my: 110, mw: 38, lip: ['#cc7c72', '#9e4e50'], lipT: 0.96, freckles: 8, lash: 0.32, ear: 1, neck: 46 }, { cut: 'curly', vol: 1.0 });
+JF.fcTom.young = 1; JF.fcWill.young = 1;
+JF.fcMum = jfP(Object.assign({}, JF.mtcust), {}); JF.fcMum.j = Object.assign({}, JF.mtcust.j, { hat: null });
+// a boy's hair: the house hair with a soft uneven fringe falling on the forehead and tufts at the ears
+GZ_HAIR.fcboy = {
+    back(ctx, P, C, e, Lt, t) { GZ_HAIR.lj.back(ctx, P, C, e, Lt, t); },
+    front(ctx, P, C, e, Lt, t, Hh) {
+        GZ_HAIR.lj.front(ctx, P, C, e, Lt, t, Hh); const hc = P.hair, w = P.hw, r = rngFrom(Math.round(P.hw * 3 + P.age)), sw = e.sway || [0, 0], part = P.age > 7 ? -0.34 : 0.10, wv = i => 1.6 * Math.sin(t * 1.7 + i);
+        { const Q = [[-0.90, -96, 60], [-0.80, -150, 80], [-0.5, -196, 96], [0, -214, 100], [0.5, -196, 96], [0.80, -150, 80], [0.90, -96, 60], [0.70, -112, 104], [0.40, -118, 122], [part, -134, 126], [-0.40, -116, 122], [-0.70, -110, 104]].map(([k, y, z]) => gzP(C, k * w, y, z)); gzPath(ctx, Q, true, 0.5); { const a = gzP(C, 0, -206, 100), b = gzP(C, 0, -120, 122); ctx.fillStyle = lg(ctx, a[0], a[1], b[0], b[1], [[0, col(cm(hc[1], hc[2], 0.2), 0)], [0.55, col(hc[1], 0.9)], [1, cm(hc[0], hc[1], 0.5)]]); ctx.fill(); } }
+        for (let i = 0; i < 44; i++) { const u = (i + r()) / 44, k = lerp(-0.92, 0.92, u), d = Math.sign(k - part) || 1, a = gzP(C, lerp(part * 0.6, k, 0.30) * w, lerp(P.crown + 14, P.crown + 46, Math.abs(k)), 40), b = gzP(C, lerp(part, k, 0.86) * w, lerp(-168, -120, k * k), 100 - 50 * Math.abs(k)); jfLock(ctx, a, b, 19 + 10 * r(), hc, { seed: i + 200, belly: 0.10 * d, sw: [sw[0] * 0.2, 0], lit: 0.25 + 0.6 * r() * (Lt.x < 0 ? 1 - u : u), ink: 0.3, tip: 0.9 }); }
+        for (let pass = 0; pass < 2; pass++) for (let i = 0; i < 26; i++) { const u = (i + 0.5 + (r() - 0.5) * 0.7) / 26, k = lerp(-0.86, 0.86, u), d = Math.sign(k - part) || 1, a = gzP(C, lerp(part, k, 0.55) * w, lerp(-212, -176, Math.abs(k)) + 8 * r(), 104), len = 0.8 + 0.4 * r(), b = gzP(C, (k + d * 0.10 * r()) * w * 0.98, lerp(-104, -66, Math.abs(k - part) ** 1.4) - 20 * (1 - len) - (pass ? 26 * r() : 0), 118 - 46 * Math.abs(k)); jfLock(ctx, a, b, 15 + 9 * r(), hc, { seed: i + pass * 40, belly: 0.16 * d, sw: [sw[0] * 0.5 + wv(i), sw[1] * 0.4], lit: 0.35 + 0.5 * r() * (Lt.x < 0 ? 1 - u : u), ink: 0.4, tip: 0.8 }); }
+        for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { const v = i / 6, a = gzH(C, s * w * 0.97, lerp(-100, -30, v), 34), b = gzH(C, s * w * (1.05 + 0.05 * r()), lerp(-30, 44, v), 30); jfLock(ctx, a, [b[0] + sw[0] * 0.4, b[1]], 13, hc, { seed: i + 90, belly: -0.2 * s, lit: 0.4, ink: 0.4, tip: 0.8 }); }
+    } };
+const FC = {
+    dad: { head: 'fcDad', torso: 'coat', sleeve: 'long', K: 'm', skin: SKD.fcdad, col: { coat: ['#4a4640', '#777064', '#1c1a18'], vest: ['#5a4430', '#836648', '#241810'], tie: ['#7a3a2c', '#a85c48', '#32120e'], shirt: ['#cfc4ac', '#eee4cc', '#6a6070'] } },
+    mam: { head: 'fcMam', hs: 0.95, w: 0.84, r: 0.84, torso: 'bodice', extra: 'apron', sleeve: 'long', K: 'f', skin: SKD.fcmam, col: { dress: ['#5e4a5c', '#8a7088', '#281c28'], apron: ['#d6c9ae', '#f0e6cc', '#8a7e68'], collar: ['#e6dcc6', '#f8f0dc', '#a0927e'] } },
+    mamN: { head: 'fcMam', hs: 0.95, w: 0.84, r: 0.90, torso: 'night', sleeve: 'long', K: 'f', skin: SKD.fcmam, col: { shirt: ['#ccd0d6', '#edf0f4', '#6c7288'] } },
+    tom: { k: 0.74, nk: 44, head: 'fcTom', hs: 1.30, w: 0.84, r: 0.80, torso: 'smock', sleeve: 'roll', K: 'k', skin: SKD.fcboy, col: { shirt: ['#cdbf9e', '#eee2c4', '#70634e'], brace: ['#5a3a28', '#8c6244', '#22140c'], trousers: ['#4a4436', '#726a56', '#1c1a14'], scarf: ['#3e5a5a', '#648686', '#162626'] } },
+    will: { k: 0.64, nk: 56, head: 'fcWill', hs: 1.46, w: 0.86, r: 0.84, torso: 'night', sleeve: 'long', K: 'k', skin: SKD.fcwill, col: { shirt: ['#b8a888', '#dccdaa', '#5e5244'] } },
+    tomN: { k: 0.74, nk: 44, head: 'fcTom', hs: 1.30, w: 0.86, r: 0.84, torso: 'night', sleeve: 'long', K: 'k', skin: SKD.fcboy, col: { shirt: ['#d2d4d8', '#f0f2f4', '#767c90'] } },
+    willN: { k: 0.64, nk: 56, head: 'fcWill', hs: 1.46, w: 0.86, r: 0.84, torso: 'night', sleeve: 'long', K: 'k', skin: SKD.fcwill, col: { shirt: ['#c8ccd4', '#e8ecf0', '#6e7488'] } },
+    mum: { head: 'fcMum', hs: 0.97, w: 0.86, r: 0.86, torso: 'bodice', sleeve: 'long', K: 'f', skin: SKD.mtcust, col: { dress: ['#4c6a4e', '#86a67e', '#1e2e22'], collar: ['#e8dfc8', '#faf3e0', '#a09680'] } },
+};

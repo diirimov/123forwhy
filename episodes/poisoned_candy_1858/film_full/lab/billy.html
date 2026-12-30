@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1600" height="1100"></canvas><script>window.LAB=1</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=lg(x,0,0,0,1100,[[0,'#2a2438'],[1,'#8a5a3a']]);x.fillRect(0,0,1600,1100);
+  const E=['friendly','broad','suspect','shrug','welcome','think','sly','pleased'];
+  E.forEach((k,i)=>{const cx=200+(i%4)*400, cy=250+Math.floor(i/4)*540; pcBillyHead(x,cx,cy,0.95,Object.assign({yaw:(i%3-1)*0.25},PCB_[k]),PCLT.shop,1+i*0.1); x.fillStyle='#fff';x.font='26px Inter';x.fillText(k,cx-60,cy+290);});
+};
+</script></body></html>

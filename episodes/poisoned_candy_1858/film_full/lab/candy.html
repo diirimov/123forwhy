@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1600" height="1100"></canvas><script>window.LAB=1</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#5a3626';x.fillRect(0,0,1600,1100);
+ pcCandy(x,480,540,430,{rot:0.4+t,refl:t*2});pcCandy(x,1100,260,100,{rot:0.4,refl:0.5});pcCandy(x,1340,260,100,{rot:0.4,cold:1,refl:1});pcCandy(x,1100,520,100,{rot:0.4,bad:0});pcCandy(x,1340,520,60,{rot:1,tx:.5});for(let i=0;i<12;i++)pcCandySprite(x,1040+(i%6)*86,720+Math.floor(i/6)*90,38,i);};
+</script></body></html>
