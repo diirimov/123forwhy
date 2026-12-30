@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body><canvas id="c" width="1080" height="1920"></canvas><script>location.hash='#';window.LAB=0</script><script src="scripts.js"></script><script>
+document.write(IH_CORE.map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit&&vapInit();})();
+window.renderFrame=t=>{const c=document.getElementById('c'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#6a7488';x.fillRect(0,0,1080,1920);KH.ks(x);
+ if(t<1){ [[0,0],[0.5,0],[1,0],[1,0.75]].forEach(([d,l],i)=>{ihGift(x,290+500*(i%2),300+520*(i>>1),24,ihRot(0.5,0.42,0.05),{dent:d,loose:l,snow:i===3?1:0,lx:-0.6});}); ihGift(x,540,1500,30,ihRot(-0.7,0.6,-0.1),{dent:1,loose:0.75,lx:0.6}); return;}
+ // hands over a bar
+ let k=0; for(const pitch of [0.5,0.9,1.25]) for(const [m,p,d] of [[0.5,0.7,0.4],[0.9,0.9,0.5],[1.25,1.0,0.6]]){ const X=190+350*(k%3),Y=330+600*Math.floor(k/3); x.fillStyle='#6a3a1e'; x.fillRect(X-170,Y-50,340,100); const G=KH.pinF({s:0.95,a:Math.PI/2,roll:t<2?0:0.25,pitch,h:1,K:'m',p:{f:[0,1,2,3].map(i=>[(i-1.4)*0.05,m+0.04*i,p,d]),th:[0.5,0.6,0.5,0.3,0.3]},arm:{len:260,a:Math.PI/2+0.2}},G=>G.F[1].J[1],[X,Y]); KH.draw(x,[{G,S:JF.olaf.skin,ink:2.2}],{lt:[-0.6,-0.72]}); x.fillStyle='#fff';x.font='22px Inter';x.fillText('pitch '+pitch+' mcp '+m,X-150,Y-290); k++; } };
+</script></body></html>
