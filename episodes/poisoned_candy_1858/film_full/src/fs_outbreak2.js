@@ -201,7 +201,7 @@ const owConeP = () => owCache('cone', 330, 240, x => { x.filter = 'blur(3px)'; x
 const owSweetP = () => owCache('sweets', 260, 160, x => { x.filter = 'blur(2.4px)'; for (const [X, Y, r, i, a] of [[74, 84, 40, 3, 0.4], [172, 98, 40, 7, 2.0]]) { mrShadow(x, X - 6, Y + 26, 52, 16, 0.7); pcCandy(x, X, Y, r, { rot: a, tx: i === 3 ? 0.2 : -0.25, ty: -0.5, lit: 0.6, cold: 0.6, glint: 0.7 }); } });
 function owTable3(ctx, t, q) {
     const j = q > 0 ? 9 * Math.exp(-q / 4.5) : 0, hop = (ph, a) => q > 0 && q < 26 ? -a * Math.abs(Math.sin(q * 0.42 + ph)) * Math.exp(-q / 6) : 0, dy = j * Math.sin(q * 1.9); ctx.save(); ctx.translate(0, dy); ctx.drawImage(owTableP(), -80, OW3T - 62);
-    mrShadow(ctx, 118, OW3T + 66, 96, 16, 0.8); ctx.save(); ctx.translate(120, OW3T + 66 + hop(0, 22)); ctx.rotate(q > 0 ? 0.07 * Math.sin(q * 0.8) * Math.exp(-q / 7) : 0); ctx.drawImage(owMugP(), -110, -200); ctx.restore(); mrShadow(ctx, 912, OW3T + 74, 150, 18, 0.75); ctx.drawImage(owConeP(), 752, OW3T - 124 + hop(0.6, 7)); ctx.drawImage(owSweetP(), 640, OW3T - 34 + hop(1.1, 16)); ctx.restore();
+    mrShadow(ctx, 118, OW3T + 66, 96, 16, 0.8); ctx.save(); ctx.translate(120, OW3T + 66 + hop(0, 22)); ctx.rotate(q > 0 ? 0.07 * Math.sin(q * 0.8) * Math.exp(-q / 7) : 0); ctx.drawImage(owMugP(), -110, -200); ctx.restore(); mrShadow(ctx, 912, OW3T + 74, 150, 18, 0.75); ctx.drawImage(owConeP(), 752, OW3T - 124 + hop(0.6, 7)); ctx.drawImage(owSweetP(), 704, OW3T - 26 + hop(1.1, 16)); ctx.restore();
 }
 
 const OWGR = { grade: ['rgba(120,150,204,0.24)', 'rgba(90,100,134,0.12)', 'rgba(10,14,40,0.36)'], vig: 0.58 };
