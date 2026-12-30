@@ -1,0 +1,15 @@
+"""python3 check_full.py FILM.mp4 : the delivered file. Frames that repeat, pulse of the silent picture in the dance scenes against the kicks, sound of the file against the master, loop"""
+import sys, os, json, subprocess, numpy as np, soundfile as sf
+H = os.path.dirname(os.path.abspath(__file__)); F = sys.argv[1]; w, h = 180, 320; J = json.load(open(H + "/../music/full/cues/AACHEN_FULL_BEATMAP.json")); K = np.array(J["kicks"])
+x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", F, "-an", "-vf", "scale=%d:%d:flags=area" % (w, h), "-pix_fmt", "gray", "-f", "rawvideo", "-"], capture_output=True).stdout, np.uint8).reshape(-1, h, w).astype(np.float32); n = len(x)
+d = np.abs(x[1:] - x[:-1]).mean((1, 2)); print("frames %d; equal to the one before: %d; smallest change %.3f at %.2f s" % (n, int((d < .02).sum()), d.min(), (d.argmin() + 1) / 60)); e = [d[0::2].mean(), d[1::2].mean()]; print("change of even and odd frames %.2f %.2f (a doubled 30 fps film would have one of them near 0)" % tuple(e))
+cuts = [i + 1 for i in range(1, n - 2) if d[i] > 14 and d[i] > 3 * max(d[i - 1], d[i + 1])]; g = 60 / 134; print("cuts and their distance to the nearest beat (ms):", " ".join("%.2f:%+.0f" % (c / 60, 1000 * (c / 60 - round(c / 60 / g) * g)) for c in cuts))
+def pulse(a, b):
+    y = x[int(a * 60):int(b * 60), int(h * .22):int(h * .64)]; bg = np.median(y, 0); v = []
+    for i in range(1, len(y)):
+        p, q = y[i - 1], y[i]; m = np.abs(p - bg)[7:-7] > 12; c = [float((((q[7 + s:len(q) - 7 + s] - p[7:-7]) ** 2) * m).sum()) for s in range(-7, 8)]; j = int(np.clip(np.argmin(c), 1, 13)); r = c[j - 1:j + 2]; v.append(j - 7 + .5 * (r[0] - r[2]) / (r[0] - 2 * r[1] + r[2] + 1e-9))
+    v = np.array(v); f = np.fft.rfftfreq(4096, 1 / 60); S = np.abs(np.fft.rfft((v - v.mean()) * np.hanning(len(v)), 4096)); k = (f > .8) & (f < 6); return 60 * f[k][S[k].argmax()], S[k].max() / np.median(S[k])
+for nm, a, b in (("the five", 3.2, 5.3), ("the square", 6.3, 8.0), ("evening", 8.1, 9.8), ("weak BRUNO", 20.2, 22.3), ("Cologne", 47.9, 50.1)): print("pulse without sound, %-11s %.0f BPM (%.0f times the rest); music 134" % ((nm,) + pulse(a, b)))
+g_ = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-vn", "-f", "f32le", "-ac", "2", "-ar", "48000", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2).astype(float)
+a, (b, _) = g_(F), sf.read(H + "/../music/full/AACHEN_FULL_SOUNDTRACK_V2.wav"); m = min(len(a), len(b)); c = [float((a[96000 + s:480000 + s, 0] * b[96000:480000, 0]).sum()) for s in range(-80, 81)]; print("sound: %.3f s in the file, offset %d samples, difference to the master %.1f dB, peak %.2f dBFS" % (len(a) / 48000, int(np.argmax(c)) - 80, 10 * np.log10(((a[4000:m - 4000] - b[4000:m - 4000]) ** 2).mean() / (b ** 2).mean()), 20 * np.log10(np.abs(a).max())))
+print("loop: last frame to first %.2f, ordinary steps there %.2f %.2f; darkest frame %.1f at %.2f s" % (np.abs(x[-1] - x[0]).mean(), d[-1], d[0], x.mean((1, 2)).min(), x.mean((1, 2)).argmin() / 60))
