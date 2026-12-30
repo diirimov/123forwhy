@@ -103,7 +103,7 @@ function ihFig(ctx, cam, F0, t) { const id = F0.id, D = ihDef(id), L = F0.Lt || 
     G.behind = (c, I) => { if (scarf) ihScarf(c, I, F, t, Object.assign({}, scarf, { part: 'behind' })); if (b0) b0(c, I); };
     G.preTop = (c, I) => { const J = Object.assign({}, I), v = syView(I.he.full), co = IHCOL[id]; if (co && v !== 'back') ihCollar(c, J, F, co, id === 'mum' ? '#e8eef0' : id === 'lena' ? '#2c6a58' : id === 'nora' ? '#1a1a20' : null); if (P.j.cut === 'ihGirl') ihPlaits(c, J, P, P.hair, F.sway || [0, 0], L.x, v, t); if (scarf) ihScarf(c, J, F, t, scarf); if (p0) p0(c, I); };
     if (scarf) { const g0 = G.front; G.front = (c, I) => { if (g0) g0(c, I); }; }
-    const q = camPr(cam)(F.x || 0, F.y || 0, F.z || 0), k_ = q[2] * D.k, R = (F.box ?? 100) * k_; ctx.save(); ctx.beginPath(); ctx.rect(q[0] - R, q[1] - (F.top ?? 235) * k_, 2 * R, ((F.top ?? 235) + 25) * k_); ctx.clip(); const r = jrFig0(ctx, cam, G, t); ctx.restore(); return r; }
+    const q = camPr(cam)(F.x || 0, F.y || 0, F.z || 0), k_ = q[2] * D.k, R = (F.box ?? 100) * k_; ctx.save(); ctx.beginPath(); ctx.rect(q[0] - R, q[1] - (F.top ?? 235) * k_, 2 * R, ((F.top ?? 235) + 60) * k_); ctx.clip(); const r = jrFig0(ctx, cam, G, t); ctx.restore(); return r; }
 const ihHead = (ctx, who, x, y, s, face, Lt, t, o) => dsHead(ctx, who, x, y, s, face, Lt || LT.party, t, o);
 // a face that is alive: blinks, small eye movements. seed per person
 const ihAlive = (f, t, seed = 1, o = {}) => jrAlive(f, t, seed, o);
