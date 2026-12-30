@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="1000" height="1500"></canvas><script>window.LAB=1;window.MORE=['pe_open','pe_dance','pe_outbreak']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();})();
+const cell=(x,i,fn)=>{x.save();const X=(i%2)*500,Y=Math.floor(i/2)*500;x.beginPath();x.rect(X,Y,498,498);x.clip();fn(X+250,Y+270);x.restore();};
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#b89468';x.fillRect(0,0,1000,1500);const S=JF.cal.skin,pg=Math.floor(t);window.HOLD(x,pg,S);};
+</script><script src="lab/hold_try.js"></script></body></html>
