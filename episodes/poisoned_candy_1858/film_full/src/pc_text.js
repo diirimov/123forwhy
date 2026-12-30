@@ -26,10 +26,10 @@ function textInit() {
     c(33.50, 35.10, ['A PHARMACY', 'ASSISTANT'], ['ASSISTANT'], GOLD);
     c(35.24, 36.98, ['HAD CHOSEN', 'THE WRONG BARREL'], ['WRONG'], RED, { size: 68 });
     c(37.06, 38.76, ['IT WAS', 'ARSENIC'], ['ARSENIC'], DEEP, { sizes: [1, 1.62], y: 1470 });
-    c(39.00, 40.44, ['ARSENIC', 'DISRUPTED'], ['DISRUPTED'], RED);
-    c(40.58, 42.34, ['THE BODY\'S', 'ENERGY PRODUCTION'], ['ENERGY'], GOLD, { size: 66 });
-    c(42.48, 44.00, ['SEVERE POISONING', 'COULD'], ['SEVERE', 'POISONING'], RED, { size: 68 });
-    c(44.08, 45.80, ['LEAD TO', 'ORGAN FAILURE'], ['ORGAN', 'FAILURE'], RED);
+    c(39.00, 40.62, ['ARSENIC', 'DISRUPTED'], ['DISRUPTED'], RED);
+    c(40.76, 43.10, ['THE BODY\'S', 'ENERGY PRODUCTION'], ['ENERGY'], GOLD, { size: 66 });
+    c(43.24, 44.50, ['SEVERE POISONING', 'COULD'], ['SEVERE', 'POISONING'], RED, { size: 68 });
+    c(44.64, 45.86, ['LEAD TO', 'ORGAN FAILURE'], ['ORGAN', 'FAILURE'], RED);
     c(46.00, 47.26, ['THAT NIGHT...'], ['NIGHT'], GOLD);
     c(47.36, 49.44, ['POLICE RUSHED', 'THROUGH THE STREETS'], ['POLICE'], GOLD, { size: 64 });
     c(49.54, 52.00, ['DO NOT EAT', 'THE SWEETS!'], ['DO', 'NOT', 'EAT'], RED, { size: 78 });
