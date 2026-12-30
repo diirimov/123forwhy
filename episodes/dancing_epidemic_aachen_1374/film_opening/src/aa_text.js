@@ -5,7 +5,7 @@ const ARED = '#ff5a46', AGOLD = '#f2c063';
 cap(0.80, 1.98, ['IN 1374,'], ['1374'], { size: 80 });
 cap(2.12, 2.98, ['A MYSTERIOUS', 'PLAGUE'], ['PLAGUE'], { size: 74, hlCol: ARED });
 cap(3.12, 4.23, ['FORCED PEOPLE', 'TO DANCE'], ['DANCE'], { size: 74 });
-cap(4.37, 5.30, ['UNTIL THEY', 'COLLAPSED'], ['COLLAPSED'], { size: 74, hlCol: ARED });
+cap(4.37, 5.23, ['UNTIL THEY', 'COLLAPSED'], ['COLLAPSED'], { size: 74, hlCol: ARED });
 cap(7.30, 8.80, ["THEY COULDN'T", 'STOP'], ['STOP'], { size: 78, hlCol: ARED });
 cap(9.02, 10.66, ['FOR HOURS'], ['HOURS'], { size: 84 });
 cap(13.44, 15.2, ['UNTIL THEY', 'COLLAPSED'], ['COLLAPSED'], { size: 78, hlCol: ARED });
