@@ -413,7 +413,7 @@ function mkBackdrop(ctx, cam, t) {
     { const p = mkPr(cam, MKEND.X0, MKEND.H, MK.z1), k = p[2] / MKEND.S; ctx.drawImage(MK.end, p[0], p[1], MK.end.width * k, MK.end.height * k); }
     mkGround(ctx, cam, MK.ground);
     mkWall(ctx, cam, MK.wallL, -1); mkWall(ctx, cam, MK.wallR, 1);
-    { const list = []; MK.pots.forEach(([side, Z, Y], i) => { if (i % 2 || Z - cam.z < 500) return; const q = mkPr(cam, side < 0 ? MK.wl : MK.wr, Y, Z); if (q[0] > -200 && q[0] < 1280 && q[1] > -200) list.push([q[0], q[1], 30 * q[2], i * 5 + 1, { T: 3.4 + (i % 3) * 0.5, n: 6, a: 0.9, rise: 4.4 }]); });
+    { const list = []; MK.pots.forEach(([side, Z, Y], i) => { if (i % 2 || Z - cam.z < 500) return; const q = mkPr(cam, side < 0 ? MK.wl : MK.wr, Y, Z); if (q[0] > -600 && q[0] < 1300 && q[1] > -300) list.push([q[0], q[1], 30 * q[2], i * 5 + 1, { T: 3.4 + (i % 3) * 0.5, n: 6, a: 0.9, rise: 4.4 }]); });
         if (list.length) mkSmokeTint(ctx, list, t, '#8a7c9c', 0.5); }
 }
 // the far part of the market: stalls, lamps and little people between Z 1500 and 2500
@@ -434,7 +434,7 @@ function pcMarketPlate() {
     mkBuild();
     const f0 = MK.f; MK.f = 1300;
     const c = mkCanvas(W, H), x = c.getContext('2d'), cam = { x: 0, y: 190, z: 640, hy: 900 };
-    mkBackdrop(x, cam, 2.0); mkFarMarket(x, cam, 2.0);
+    mkBackdrop(x, cam, 2.0); mkWet(x, cam, 2.0); mkFarMarket(x, cam, 2.0);
     mkStall(x, cam, 'meat', -330, 1420); mkStall(x, cam, 'toys', 330, 1500); mkStallLamp(x, cam, -250, 190, 1400, 2.0, 8); mkStallLamp(x, cam, 250, 190, 1480, 2.0, 9);
     // points of warm light that survive a blur: strings of little flames above the stalls
     const r = rngFrom(88); for (let i = 0; i < 26; i++) { const side = i % 2 ? 1 : -1, Z = 1300 + r() * 1100, p = mkPr(cam, side * (130 + r() * 250), 190 + r() * 90, Z); glow(x, p[0], p[1], 50 * p[2] + 12, '#ffb454', 0.45); glow(x, p[0], p[1], 9 * p[2] + 3, '#fff0c0', 0.95); }
@@ -465,9 +465,9 @@ function mkShadow(ctx, cam, X, Z, halfW, len, a = 0.5) {
 function mkRooks(ctx, cam, t) {
     for (let i = 0; i < 13; i++) {
         const u = t - (MKT.horse - 0.08 + 0.035 * i + 0.12 * hash(i)), side = i < 9 ? -1 : 1, X0 = side * (250 + 120 * hash(i + 3)), Y0 = 780 + 190 * hash(i + 5), Z = 2100 + 300 * hash(i + 7);
-        const v = Math.max(0, u), p = mkPr(cam, X0 - side * (90 + 120 * hash(i + 1)) * v - 25 * v * v, Y0 + (230 + 190 * hash(i + 2)) * v - 30 * v * v, Z), s = p[2] * (22 + 10 * hash(i + 4)), f = u > 0 ? Math.sin(u * (19 + 5 * hash(i)) + i * 2) : -0.8;
+        const v = Math.max(0, u), p = mkPr(cam, X0 - side * (90 + 120 * hash(i + 1)) * v - 25 * v * v, Y0 + (230 + 190 * hash(i + 2)) * v - 30 * v * v, Z), s = p[2] * (22 + 10 * hash(i + 4)) * smooth(clamp(u / 0.2)), f = u > 0 ? Math.sin(u * (19 + 5 * hash(i)) + i * 2) : -0.8;
         if (u <= 0) continue;
-        ctx.fillStyle = 'rgba(22,16,40,0.9)';
+        ctx.fillStyle = `rgba(22,16,40,${0.9 * smooth(clamp(u / 0.14))})`;
         for (const w of [-1, 1]) { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.quadraticCurveTo(p[0] + w * s * 0.8, p[1] - s * (0.35 + 0.7 * f), p[0] + w * s * 1.55, p[1] - s * 0.85 * f); ctx.quadraticCurveTo(p[0] + w * s * 0.8, p[1] - s * 0.45 * f + s * 0.12, p[0], p[1] + s * 0.28); ctx.closePath(); ctx.fill(); }
         ellipse(ctx, p[0], p[1] + s * 0.06, s * 0.42, s * 0.24); ctx.fill();
     }
@@ -529,8 +529,8 @@ function mkCab(ctx, cam, t) {
         line(ctx, [P(8, 204), P(70, 212), P(140, 206)], 3 * s, '#8a6a54'); const l = P(8, 150); glow(ctx, l[0], l[1], 52 * s, '#ffb454', 0.55); poly(ctx, [P(2, 160), P(14, 160), P(12, 138), P(4, 138)]); ctx.fillStyle = '#ffe4a0'; ctx.fill(); ink(ctx, lw * 1.2); }
     // the driver, high behind, leaning with the reins, on his seat above the roof
     { poly(ctx, [P(112, 204), P(116, 232), P(168, 232), P(156, 196)]); ctx.fillStyle = '#1a0e13'; ctx.fill(); ink(ctx, lw * 1.2); line(ctx, [P(114, 232), P(170, 232)], 3 * s, '#4a2a20'); line(ctx, [P(166, 232), P(172, 252), P(158, 256)], 1.6 * s, '#0e080a'); }
-    { const Pd = (x, y) => P(x, y + 20), h = Pd(146, 262 + 1.6 * Math.sin(t * 13)), bodyP = [P(142, 206), Pd(128, 236), Pd(136, 250), Pd(158, 248), Pd(170, 222), P(166, 200)]; smoothPath(ctx, bodyP, true, 0.3); ctx.fillStyle = '#1e141a'; ctx.fill(); ink(ctx, lw * 1.2); line(ctx, [Pd(132, 240), Pd(146, 236), Pd(166, 226)], 2 * s, 'rgba(255,190,120,0.35)');
-        mkTube(ctx, [Pd(146, 240), Pd(126, 220), Pd(104, 228)], [13 * s, 9 * s, 7 * s], '#2a2026', lw); const hd = Pd(101, 229); ellipse(ctx, hd[0], hd[1], 5 * s, 4 * s); ctx.fillStyle = '#c8906c'; ctx.fill(); ink(ctx, lw); line(ctx, [hd, P(20, 204), P(-80, 176), P(-198, 148)], 0.75 * s, 'rgba(60,32,16,0.85)');
+    { const Pd = (x, y) => P(x, y - 5), h = Pd(146, 262 + 1.6 * Math.sin(t * 13)), bodyP = [P(142, 206), Pd(128, 236), Pd(136, 250), Pd(158, 248), Pd(170, 222), P(166, 200)]; smoothPath(ctx, bodyP, true, 0.3); ctx.fillStyle = '#1e141a'; ctx.fill(); ink(ctx, lw * 1.2); line(ctx, [Pd(132, 240), Pd(146, 236), Pd(166, 226)], 2 * s, 'rgba(255,190,120,0.35)');
+        mkTube(ctx, [Pd(146, 240), Pd(138, 217), Pd(128, 224)], [13 * s, 9 * s, 7 * s], '#2a2026', lw); const hd = Pd(125, 225); ellipse(ctx, hd[0], hd[1], 5 * s, 4 * s); ctx.fillStyle = '#c8906c'; ctx.fill(); ink(ctx, lw); line(ctx, [hd, P(20, 204), P(-80, 176), P(-198, 148)], 0.75 * s, 'rgba(60,32,16,0.85)');
         ellipse(ctx, h[0], h[1], 11 * s, 12 * s); ctx.fillStyle = '#d9a482'; ctx.fill(); ink(ctx, lw); ctx.fillStyle = '#4a2a16'; smoothPath(ctx, [[h[0] - 8 * s, h[1] + 1 * s], [h[0] - 10 * s, h[1] + 11 * s], [h[0], h[1] + 15 * s], [h[0] + 6 * s, h[1] + 8 * s]], true, 0.5); ctx.fill(); ctx.fillStyle = '#140a08'; ellipse(ctx, h[0] - 6 * s, h[1] - 1 * s, 1.4 * s, 1.6 * s); ctx.fill();
         poly(ctx, [Pd(134, 270), Pd(137, 294), Pd(158, 294), Pd(160, 270)]); ctx.fillStyle = '#1c1418'; ctx.fill(); ink(ctx, lw); line(ctx, [Pd(128, 271), Pd(166, 271)], 3.4 * s, '#1c1418'); line(ctx, [Pd(135, 276), Pd(159, 276)], 3 * s, '#6e1c2a'); }
     wheel(78, 72, 72, false);
@@ -552,7 +552,7 @@ function mkDrapes(ctx, cam, t, X, Z) {
 // ---------------------------------------------------------------- two traders in talk beside the greengrocer's
 const MKM = [mkPerson(5, 'm'), mkPerson(12, 'w'), mkPerson(21, 'm')];
 function mkMerchants(ctx, cam, t) {
-    const one = (X, Z, P, dir, o) => { const g = mkPr(cam, X, 0, Z); if (g[0] < -200 || g[0] > 1280) return null; mkShadow(ctx, cam, X, Z, 22, 190, 0.42); return mkWalker(ctx, g[0], g[1], P, Object.assign({ stand: true, dir, H: 170 * P.hm * g[2], key: -dir }, o)); };
+    const one = (X, Z, P, dir, o) => { const g = mkPr(cam, X, 0, Z); if (g[0] < -360 || g[0] > 1400) return null; mkShadow(ctx, cam, X, Z, 22, 190, 0.42); return mkWalker(ctx, g[0], g[1], P, Object.assign({ stand: true, dir, H: 170 * P.hm * g[2], key: -dir }, o)); };
     const q = t - MKT.t0, up = smooth(clamp((q - 0.1) / 0.3)) - 0.6 * smooth(clamp((q - 0.95) / 0.35));
     // the greengrocer holds up a cabbage and praises it; the buyer shakes her head, then nods
     const a = one(-222, 1105, MKM[0], 1, { arm0: [0.5 + 0.85 * up, 1.2 + 1.05 * up], arm1: [-0.15 + 0.1 * Math.sin(t * 4), 0.6 + 0.35 * Math.sin(t * 4.6)], lean: 0.03 * Math.sin(t * 3.1), mouth: Math.max(0, Math.sin(t * 13)) * (q < 1 ? 1 : 0.2), sway: 0.008 * Math.sin(t * 2.6) });
@@ -567,6 +567,172 @@ function mkCrossers(ctx, cam, t, list) {
         const P = mkPerson(seed, kind); mkShadow(ctx, cam, X, Z, 20, 200, 0.4); mkWalker(ctx, g[0], g[1], P, { dir, H: (hk || 170) * P.hm * g[2], D: v * q * g[2], key: dir > 0 ? -1 : 1 });
     }
 }
+// ============================================================================
+// THE SELLER AT THE CUT: the same man as painter B's reveal (M2). His torso, sleeves and forearms are copied from pc_merchant.js
+// (B's drawing, renamed mkB*), at B's proportions, so that costume and size do not change across the cut.
+// ============================================================================
+const MKBHS = 0.66, MKBKS = 0.86;
+const MKBSH = ['#d8cdb6', '#f6eeda', '#6e6478'];                                                        // shirt: base, lit, cool shade
+const MKBLDIR = [0.62, -0.72];
+const MKBLT = { x: 0.6, rim: '#ffbe70', rimK: 1.05, amb: '#241422', sh: 1.12, glint: '#ffdca0' };    // the warm lantern, upper right
+function mkBFrameOf(B) {
+    const c = Math.cos(B.tilt), s = Math.sin(B.tilt);
+    return (x, y) => { const h = clamp((-170 - y) / 420, -0.4, 1.15), X = x * (1 + 0.018 * B.br * h) + B.tw * 36 * h, dy = y + 170 - 7 * B.br * h; return [B.x + X * c - dy * s, -170 + B.y * clamp(0.35 + h, 0, 1) + X * s + dy * c]; };
+}
+const mkBShoulder = (B, F, side) => F(side * 204, -482 - (side < 0 ? B.shL : B.shR));
+function mkBShirt(ctx, B, F) {
+    const L = B.shL, R = B.shR;
+    const P = [F(-70, -596), F(-138, -572 - L * 0.55), F(-214, -550 - L), F(-254, -504 - L), F(-240, -430 - L * 0.6), F(-212, -372 - L * 0.2), F(-196, -290), F(-180, -180), F(-186, -30), F(186, -30), F(180, -180), F(196, -290), F(212, -372 - R * 0.2), F(240, -430 - R * 0.6), F(254, -504 - R), F(214, -550 - R), F(138, -572 - R * 0.55), F(70, -596), F(0, -606)];
+    const path = () => smoothPath(ctx, P, true, 0.42);
+    path(); ctx.fillStyle = lg(ctx, B.x - 260, -480, B.x + 260, -520, [[0, cm(MKBSH[0], MKBSH[2], 0.9)], [0.3, cm(MKBSH[0], MKBSH[2], 0.45)], [0.62, MKBSH[0]], [1, MKBSH[1]]]); ctx.fill();
+    ctx.save(); path(); ctx.clip(); ctx.lineCap = 'round'; ctx.strokeStyle = col(MKBSH[2], 0.55); ctx.lineWidth = 5;
+    for (const s of [-1, 1]) for (const [a, b, c] of [[[s * 150, -560], [s * 190, -505], [s * 232, -488]], [[s * 214, -420], [s * 188, -396], [s * 168, -360]]]) { const p = F(...a), q = F(...b), r = F(...c); ctx.beginPath(); ctx.moveTo(...p); ctx.quadraticCurveTo(...q, ...r); ctx.stroke(); }
+    ctx.restore(); path(); ink(ctx, 3.4);
+}
+function mkBNeck(ctx, B, F, hx, hy, roll) {
+    const S = SKD.billy, c = Math.cos(roll), s = Math.sin(roll), pv = 170 * MKBHS, Hp = (x, y) => [hx + x * c - (y - pv) * s, hy + pv + x * s + (y - pv) * c];
+    const a = Hp(-62, 66), b = Hp(62, 66), br = F(68, -574), bl = F(-68, -574);
+    ctx.beginPath(); ctx.moveTo(...a); ctx.bezierCurveTo(a[0] - 2, a[1] + 56, bl[0] + 4, bl[1] - 40, ...bl); ctx.lineTo(...br); ctx.bezierCurveTo(br[0] - 4, br[1] - 40, b[0] + 2, b[1] + 56, ...b); ctx.closePath();
+    ctx.fillStyle = lg(ctx, hx - 70, 0, hx + 70, 0, [[0, cm(S.base, S.dark, 0.55)], [0.45, cm(S.base, S.dark, 0.16)], [1, cm(S.base, S.light, 0.35)]]); ctx.fill(); ink(ctx, 3, cm(S.dark, '#140705', 0.7));
+    const ch = Hp(0, 143); ctx.fillStyle = rg(ctx, ch[0], ch[1], 10, 84, [[0, col(S.dark, 0.7)], [1, col(S.dark, 0)]]); ctx.fillRect(ch[0] - 84, ch[1] - 40, 168, 110);
+}
+function mkBVest(ctx, B, F, t) {
+    const c = PCBC.vest, L = B.shL, R = B.shR, V = F(0, -408);
+    const outline = [F(-66, -590), F(-122, -572 - L * 0.55), F(-164, -556 - L * 0.9), F(-172, -500 - L * 0.7), F(-182, -436 - L * 0.4), F(-214, -386 - L * 0.2), F(-198, -300), F(-184, -212), F(-186, -150), F(-90, -118), F(0, -150), F(90, -118), F(186, -150), F(184, -212), F(198, -300), F(214, -386 - R * 0.2), F(182, -436 - R * 0.4), F(172, -500 - R * 0.7), F(164, -556 - R * 0.9), F(122, -572 - R * 0.55), F(66, -590), F(44, -516), V, F(-44, -516)];
+    const path = () => smoothPath(ctx, outline, true, 0.22);
+    path(); ctx.fillStyle = lg(ctx, B.x - 215, -300, B.x + 215, -470, [[0, c[2]], [0.3, cm(c[0], c[2], 0.45)], [0.6, c[0]], [0.86, c[1]], [1, cm(c[0], c[1], 0.5)]]); ctx.fill();
+    ctx.save(); path(); ctx.clip(); ctx.lineCap = 'round';
+    // woven stripe of the cloth
+    for (let i = -7; i <= 7; i++) { const x = i * 29 + 12; ctx.strokeStyle = col('#c8a860', 0.20); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(...F(x * 0.96, -600)); ctx.quadraticCurveTo(...F(x * 1.05, -380), ...F(x, -100)); ctx.stroke(); ctx.strokeStyle = col(c[2], 0.35); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(...F(x * 0.96 + 9, -600)); ctx.quadraticCurveTo(...F(x * 1.05 + 9, -380), ...F(x + 9, -100)); ctx.stroke(); }
+    // the round of the belly and the folds that pull from the buttons
+    const bp = F(34, -300); ctx.fillStyle = rg(ctx, bp[0] + 30, bp[1] - 40, 10, 220, [[0, 'rgba(255,214,150,0.20)'], [1, 'rgba(255,214,150,0)']]); ctx.fillRect(bp[0] - 200, bp[1] - 260, 460, 460);
+    ctx.strokeStyle = col(c[2], 0.75); for (const [y, d, w] of [[-352, -1, 6], [-305, 1, 5], [-262, -1, 6], [-300, -1, 4], [-258, 1, 5]]) { ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(...F(d * 10, y)); ctx.quadraticCurveTo(...F(d * 70, y - 4), ...F(d * 138, y - 30)); ctx.stroke(); }
+    ctx.restore(); path(); ink(ctx, 3.4);
+    // the shawl collar of the waistcoat
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(...F(s * 64, -592)); ctx.bezierCurveTo(...F(s * 108, -560), ...F(s * 98, -498), ...F(s * 70, -478)); ctx.lineTo(...F(s * 82, -464)); ctx.bezierCurveTo(...F(s * 52, -444), ...F(s * 18, -424), ...F(0, -408)); ctx.bezierCurveTo(...F(s * 30, -450), ...F(s * 44, -510), ...F(s * 50, -588)); ctx.closePath(); ctx.fillStyle = s > 0 ? cm(c[0], c[1], 0.55) : cm(c[0], c[2], 0.3); ctx.fill(); ink(ctx, 2.8); ctx.beginPath(); ctx.moveTo(...F(s * 66, -578)); ctx.bezierCurveTo(...F(s * 94, -550), ...F(s * 80, -470), ...F(s * 14, -424)); ink(ctx, 1.4, '#d8c080', 0.5); }
+    // placket, four brass buttons, pocket welts
+    ctx.beginPath(); ctx.moveTo(...V); ctx.quadraticCurveTo(...F(14, -300), ...F(8, -200)); ink(ctx, 3);
+    for (let i = 0; i < 4; i++) { const y = -386 + i * 44, p = F(6 + i, y); ctx.fillStyle = 'rgba(0,0,0,0.45)'; ellipse(ctx, p[0] - 3, p[1] + 4, 12, 12); ctx.fill(); ctx.fillStyle = rg(ctx, p[0] + 4, p[1] - 4, 1, 14, [[0, '#fff0b8'], [0.55, '#c8953a'], [1, '#54340c']]); ellipse(ctx, p[0], p[1], 11.5, 11.5); ctx.fill(); ink(ctx, 2.2); ctx.beginPath(); ctx.moveTo(p[0] - 14, p[1] - 1); ctx.lineTo(p[0] - 25, p[1] - 3); ink(ctx, 2.4, c[2], 0.9); }
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(...F(s * 76, -300)); ctx.lineTo(...F(s * 158, -316)); ink(ctx, 7, c[2], 0.95); ctx.beginPath(); ctx.moveTo(...F(s * 76, -306)); ctx.lineTo(...F(s * 158, -322)); ink(ctx, 2.4, cm(c[1], '#d8c080', 0.4), 0.9); }
+    // the watch chain: from a button to the pocket, swinging a little late
+    { const a = F(9, -342), b = F(116, -311), sw = B.sway || 0, m = [(a[0] + b[0]) / 2 + sw, (a[1] + b[1]) / 2 + 66 - Math.abs(sw) * 0.25];
+        for (let i = 0; i <= 17; i++) { const q = i / 17, x = (1 - q) * (1 - q) * a[0] + 2 * q * (1 - q) * m[0] + q * q * b[0], y = (1 - q) * (1 - q) * a[1] + 2 * q * (1 - q) * m[1] + q * q * b[1], an = Math.atan2(2 * (1 - q) * (m[1] - a[1]) + 2 * q * (b[1] - m[1]), 2 * (1 - q) * (m[0] - a[0]) + 2 * q * (b[0] - m[0])); ctx.save(); ctx.translate(x, y); ctx.rotate(an); ctx.beginPath(); ctx.ellipse(0, 0, 6.4, i % 2 ? 2.2 : 4.2, 0, 0, TAU); ctx.strokeStyle = '#2a1804'; ctx.lineWidth = 4.2; ctx.stroke(); ctx.strokeStyle = i % 2 ? '#c89438' : '#ffd878'; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore(); }
+        const fx = m[0] * 0.5 + (a[0] + b[0]) * 0.25 + sw * 0.6, fy = m[1] * 0.5 + (a[1] + b[1]) * 0.25 + 20; ctx.fillStyle = rg(ctx, fx + 3, fy - 3, 1, 13, [[0, '#fff2b0'], [0.6, '#c08a30'], [1, '#4a2c08']]); ellipse(ctx, fx, fy, 9, 12); ctx.fill(); ink(ctx, 2); }
+}
+function mkBApron(ctx, B, F, t) {
+    const c = PCBC.apron, sw = B.apr || 0;
+    const skirt = () => { ctx.beginPath(); ctx.moveTo(...F(-188, -224)); ctx.quadraticCurveTo(...F(0, -206), ...F(188, -224)); ctx.bezierCurveTo(...F(202, -150), ...F(212 + sw, -70), ...F(214 + sw, 10)); ctx.lineTo(...F(-214 + sw, 10)); ctx.bezierCurveTo(...F(-212 + sw, -70), ...F(-202, -150), ...F(-188, -224)); ctx.closePath(); };
+    skirt(); ctx.fillStyle = lg(ctx, B.x - 210, -150, B.x + 210, -190, [[0, cm(c[0], MKBSH[2], 0.85)], [0.3, cm(c[0], c[2], 0.45)], [0.65, c[0]], [1, c[1]]]); ctx.fill();
+    ctx.save(); skirt(); ctx.clip(); ctx.lineCap = 'round';
+    for (const x of [-132, -68, 14, 84, 146]) { ctx.strokeStyle = col(c[2], 0.6); ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(...F(x * 0.82, -214)); ctx.quadraticCurveTo(...F(x + sw * 0.4, -130), ...F(x * 1.1 + sw, 0)); ctx.stroke(); ctx.strokeStyle = col('#fff8e4', 0.55); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(...F(x * 0.82 + 11, -214)); ctx.quadraticCurveTo(...F(x + sw * 0.4 + 12, -130), ...F(x * 1.1 + sw + 14, 0)); ctx.stroke(); }
+    const r = rngFrom(33); for (let i = 0; i < 60; i++) { const p = F(-170 + r() * 340, -200 + r() * 150); ctx.fillStyle = r() < 0.5 ? 'rgba(255,255,248,0.5)' : 'rgba(150,100,60,0.22)'; ellipse(ctx, p[0], p[1], 1 + r() * 4, 1 + r() * 3); ctx.fill(); }
+    // the pocket, with the neck of a paper cone in it
+    ctx.beginPath(); ctx.moveTo(...F(54, -176)); ctx.quadraticCurveTo(...F(100, -168), ...F(150, -180)); ctx.lineTo(...F(146, -100)); ctx.quadraticCurveTo(...F(100, -86), ...F(58, -98)); ctx.closePath(); ctx.fillStyle = col(c[2], 0.20); ctx.fill(); ink(ctx, 2, '#6a5a40', 0.8);
+    ctx.restore(); skirt(); ink(ctx, 3.2);
+    // waistband, knot and the two ends of the strings
+    ctx.beginPath(); ctx.moveTo(...F(-190, -240)); ctx.quadraticCurveTo(...F(0, -222), ...F(190, -240)); ctx.lineTo(...F(189, -214)); ctx.quadraticCurveTo(...F(0, -196), ...F(-189, -214)); ctx.closePath(); ctx.fillStyle = lg(ctx, B.x - 190, 0, B.x + 190, 0, [[0, cm(c[2], MKBSH[2], 0.6)], [0.6, c[0]], [1, c[1]]]); ctx.fill(); ink(ctx, 3);
+    const k = F(-104, -218), ks = sw * 1.6;
+    for (const [dx, len, w] of [[-20, 84, 15], [16, 106, 14]]) { ctx.beginPath(); ctx.moveTo(k[0] - w / 2, k[1]); ctx.quadraticCurveTo(k[0] + dx * 0.5 - w, k[1] + len * 0.55, k[0] + dx + ks - w * 0.7, k[1] + len); ctx.lineTo(k[0] + dx + ks + w * 0.7, k[1] + len - 6); ctx.quadraticCurveTo(k[0] + dx * 0.5 + w * 0.4, k[1] + len * 0.5, k[0] + w / 2, k[1]); ctx.closePath(); ctx.fillStyle = c[0]; ctx.fill(); ink(ctx, 2.6); }
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(k[0], k[1]); ctx.bezierCurveTo(k[0] + s * 22, k[1] - 24, k[0] + s * 42 + ks * 0.3, k[1] - 6, k[0] + s * 34 + ks * 0.3, k[1] + 9); ctx.quadraticCurveTo(k[0] + s * 18, k[1] + 12, k[0], k[1]); ctx.fillStyle = s > 0 ? c[1] : c[0]; ctx.fill(); ink(ctx, 2.6); }
+    ctx.fillStyle = c[0]; ellipse(ctx, k[0], k[1], 13, 12); ctx.fill(); ink(ctx, 2.6);
+}
+function mkBCravat(ctx, B, F, hx) {
+    const c = PCBC.tie, sw = B.sway || 0, lit = ['#fbf6e8', '#d9cfc0'];
+    // the white points of the collar under the jaw
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(...F(s * 4, -568)); ctx.lineTo(...F(s * 66, -582)); ctx.quadraticCurveTo(...F(s * 90, -596), ...F(s * 84 + B.tw * 6, -628)); ctx.quadraticCurveTo(...F(s * 52, -606), ...F(s * 8, -582)); ctx.closePath(); ctx.fillStyle = s > 0 ? lit[0] : lit[1]; ctx.fill(); ink(ctx, 2.8); }
+    // the band of silk round the neck
+    ctx.beginPath(); ctx.moveTo(...F(-70, -588)); ctx.quadraticCurveTo(...F(0, -558), ...F(70, -588)); ctx.lineTo(...F(68, -558)); ctx.quadraticCurveTo(...F(0, -522), ...F(-68, -558)); ctx.closePath(); ctx.fillStyle = lg(ctx, B.x - 70, 0, B.x + 70, 0, [[0, c[2]], [0.55, c[0]], [1, c[1]]]); ctx.fill(); ink(ctx, 3);
+    const k = F(0, -542);
+    // tails, then the two soft wings of the bow and the knot
+    for (const [dx, len] of [[-28, 74], [22, 88]]) { ctx.beginPath(); ctx.moveTo(k[0] - 11, k[1]); ctx.quadraticCurveTo(k[0] + dx * 0.4 - 16, k[1] + len * 0.5, k[0] + dx + sw * 0.7 - 17, k[1] + len - 8); ctx.lineTo(k[0] + dx + sw * 0.7 + 3, k[1] + len + 6); ctx.lineTo(k[0] + dx + sw * 0.7 + 16, k[1] + len - 12); ctx.quadraticCurveTo(k[0] + dx * 0.4 + 14, k[1] + len * 0.45, k[0] + 11, k[1]); ctx.closePath(); ctx.fillStyle = dx > 0 ? c[0] : cm(c[0], c[2], 0.5); ctx.fill(); ink(ctx, 2.8); }
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(k[0], k[1] - 6); ctx.bezierCurveTo(k[0] + s * 26, k[1] - 26, k[0] + s * 62, k[1] - 32 + sw * 0.12 * s, k[0] + s * 66, k[1] - 6 + sw * 0.18 * s); ctx.bezierCurveTo(k[0] + s * 70, k[1] + 22, k[0] + s * 30, k[1] + 24, k[0], k[1] + 7); ctx.closePath(); ctx.fillStyle = lg(ctx, k[0] + s * 66, k[1] - 26, k[0] + s * 20, k[1] + 22, s > 0 ? [[0, c[1]], [0.55, c[0]], [1, c[2]]] : [[0, c[0]], [1, c[2]]]); ctx.fill(); ink(ctx, 2.8); ctx.beginPath(); ctx.moveTo(k[0] + s * 12, k[1]); ctx.quadraticCurveTo(k[0] + s * 34, k[1] - 6, k[0] + s * 50, k[1] - 14); ink(ctx, 3, c[2], 0.8); }
+    ctx.beginPath(); ctx.roundRect(k[0] - 16, k[1] - 14, 32, 28, 10); ctx.fillStyle = lg(ctx, k[0] - 16, k[1] - 14, k[0] + 16, k[1] + 14, [[0, c[1]], [0.5, c[0]], [1, c[2]]]); ctx.fill(); ink(ctx, 2.8);
+    ctx.fillStyle = rg(ctx, k[0] + 3, k[1] - 3, 1, 8, [[0, '#fff6d0'], [1, '#a87828']]); ellipse(ctx, k[0], k[1], 5.5, 5.5); ctx.fill(); ink(ctx, 1.6);
+}
+function mkBArmE(S, E, H, side, ez = 0) {
+    const sz = 1 + H.z / 2200, armA = Math.atan2(H.y - E[1], H.x - E[0]), len = Math.hypot(H.x - E[0], H.y - E[1]), s = MKBKS * sz;
+    const G = KH.hand({ x: H.x, y: H.y, s, a: H.a, roll: H.roll, pitch: H.pitch, h: H.h, K: 'm', p: H.p, arm: { a: armA, len: Math.max(30, len / s + 6), w: 1.24 } });
+    return { S, E, ez, W: [H.x, H.y], G, s, side, len, armA };
+}
+function mkBUpper(ctx, A, f) {
+    const { S, E, side } = A, ez = 1 + A.ez / 2600, dx = E[0] - S[0], dy = E[1] - S[1], L = Math.hypot(dx, dy) || 1, u = [dx / L, dy / L], n = [-u[1], u[0]];
+    const bow = side * (n[0] * side > 0 ? 10 : -10), r = [[0.0, 57], [0.22, 58], [0.55, 51], [0.82, 49 * ez], [1.0, 53 * ez]];
+    const P = (q, k) => { const b = Math.sin(Math.PI * q) * bow; return [S[0] + dx * q + n[0] * (k + b), S[1] + dy * q + n[1] * (k + b)]; };
+    const L1 = r.map(([q, w]) => P(q, w)), R1 = r.map(([q, w]) => P(q, -w)), a0 = Math.atan2(n[1], n[0]), at = a => [S[0] + Math.cos(a) * 57, S[1] + Math.sin(a) * 57], cap = [];
+    for (let i = 7; i >= 1; i--) cap.push(at(a0 + Math.PI * i / 8));
+    const elb = []; for (let i = 1; i <= 7; i++) { const th = Math.PI * i / 8, w = 50 * ez; elb.push([E[0] + n[0] * Math.cos(th) * w + u[0] * Math.sin(th) * w * 0.86, E[1] + n[1] * Math.cos(th) * w + u[1] * Math.sin(th) * w * 0.86]); }
+    const path = () => { smoothPath(ctx, R1.slice().reverse().concat(cap, L1, elb), true, 0.42); };
+    // lit side
+    const lit = n[0] * MKBLDIR[0] + n[1] * MKBLDIR[1] > 0 ? 1 : -1, c0 = P(0.5, 64 * lit), c1 = P(0.5, -64 * lit);
+    path(); ctx.fillStyle = lg(ctx, c0[0], c0[1], c1[0], c1[1], [[0, MKBSH[1]], [0.34, MKBSH[0]], [0.62, cm(MKBSH[0], MKBSH[2], 0.30)], [0.70, cm(MKBSH[0], MKBSH[2], 0.66)], [1, cm(MKBSH[0], MKBSH[2], 0.9)]]); ctx.fill();
+    ctx.save(); path(); ctx.clip(); ctx.lineCap = 'round';
+    // gathers at the inner elbow and pulls from the armhole
+    for (const [q, k, q2, k2, w] of [[0.60, 52, 0.76, 6, 7], [0.70, -54, 0.84, -2, 6], [0.86, 50, 0.93, -12, 8], [0.93, -48, 0.99, 6, 6], [0.16, -60, 0.40, -20, 6], [0.10, 30, 0.34, -16, 5]]) {
+        const a = P(q, k * lit), b = P(q2, k2 * lit), m = P((q + q2) / 2 + 0.05, (k + k2) / 2 * lit);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(m[0], m[1], b[0], b[1]); ctx.strokeStyle = col(MKBSH[2], 0.62); ctx.lineWidth = w; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(a[0] + u[0] * 9, a[1] + u[1] * 9); ctx.quadraticCurveTo(m[0] + u[0] * 9, m[1] + u[1] * 9, b[0] + u[0] * 8, b[1] + u[1] * 8); ctx.strokeStyle = col('#fffaea', 0.5); ctx.lineWidth = w * 0.45; ctx.stroke();
+    }
+    ctx.restore();
+    // ink: both sides and the outer round of the shoulder (the inner side grows out of the shirt without a line)
+    ctx.strokeStyle = col(INK, 0.88); ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+    smoothPath(ctx, L1, false, 0.42); ctx.stroke(); smoothPath(ctx, R1, false, 0.42); ctx.stroke();
+    smoothPath(ctx, [L1[L1.length - 1], ...elb, R1[R1.length - 1]], false, 0.42); ctx.stroke();
+    const plus = side * n[0] >= 0, a = plus ? a0 : a0 + Math.PI, b = a0 + Math.PI * (plus ? 0.56 : 0.44);
+    ctx.beginPath(); ctx.arc(S[0], S[1], 57, a, b, b < a); ctx.stroke();
+}
+function mkBForeEnd(ctx, A, opts = {}) {
+    const { E, W, side } = A, dx = W[0] - E[0], dy = W[1] - E[1], L = Math.hypot(dx, dy) || 1, u = [dx / L, dy / L], n = [-u[1], u[0]];
+    // dark hairs on a working man's forearm
+    if (L > 150 && !opts.noHair) { const r = rngFrom(side > 0 ? 91 : 93); ctx.lineCap = 'round'; ctx.strokeStyle = col('#3a1c0c', 0.30); ctx.lineWidth = 1.4;
+        for (let i = 0; i < 40; i++) { const q = 84 + r() * (L - 140), k = (r() - 0.5) * 56, x = E[0] + u[0] * q + n[0] * k, y = E[1] + u[1] * q + n[1] * k, l = 6 + r() * 8; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + u[0] * l * 0.6 + n[0] * 3, y + u[1] * l * 0.6 + n[1] * 3, x + u[0] * l + n[0] * (k > 0 ? 5 : -5), y + u[1] * l + n[1] * (k > 0 ? 5 : -5)); ctx.stroke(); } }
+    mkBCuff(ctx, E, u, n, Math.min(L * 0.24, 46), side, A.S);
+}
+function mkBCuff(ctx, E, u, n, len, side, S) {
+    const v0 = S ? [S[0] - E[0], S[1] - E[1]] : [-u[0], -u[1]], vl = Math.hypot(v0[0], v0[1]) || 1, v = [v0[0] / vl, v0[1] / vl], vn = [-v[1], v[0]];
+    const A = (d, k) => [E[0] + v[0] * d + vn[0] * k, E[1] + v[1] * d + vn[1] * k], F = (d, k) => [E[0] + u[0] * d + n[0] * k, E[1] + u[1] * d + n[1] * k], q1 = 18 + len, RU = 52, RF = 49;
+    const ball = () => { ctx.beginPath(); ctx.arc(E[0], E[1], RU, 0, TAU); };
+    const up = () => { ctx.beginPath(); ctx.moveTo(...A(0, RU)); ctx.lineTo(...A(52, RU + 1)); ctx.lineTo(...A(52, -RU - 1)); ctx.lineTo(...A(0, -RU)); ctx.closePath(); };
+    const fore = () => { ctx.beginPath(); ctx.moveTo(...F(0, RF)); ctx.quadraticCurveTo(...F(q1 * 0.5, RF + 4), ...F(q1, RF - 4)); ctx.quadraticCurveTo(...F(q1 + 12, 0), ...F(q1 - 2, -RF + 5)); ctx.quadraticCurveTo(...F(q1 * 0.5, -RF - 4), ...F(0, -RF)); ctx.closePath(); };
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = col(INK, 0.92); ctx.lineWidth = 6.6;
+    ball(); ctx.stroke(); fore(); ctx.stroke();
+    for (const k of [RU, -RU]) { ctx.beginPath(); ctx.moveTo(...A(0, k)); ctx.lineTo(...A(52, k * 1.02)); ctx.stroke(); }
+    const lit = (n[0] * MKBLDIR[0] + n[1] * MKBLDIR[1]) > 0 ? 1 : -1, P = (q, k) => [E[0] + u[0] * q + n[0] * k * lit, E[1] + u[1] * q + n[1] * k * lit];
+    const g = lg(ctx, ...P(len * 0.4, 56), ...P(len * 0.4, -56), [[0, MKBSH[1]], [0.36, MKBSH[0]], [0.66, cm(MKBSH[0], MKBSH[2], 0.36)], [1, cm(MKBSH[0], MKBSH[2], 0.70)]]);
+    ctx.fillStyle = g; up(); ctx.fill(); ball(); ctx.fill(); fore(); ctx.fill();
+    ctx.save(); fore(); ctx.clip();
+    const q = q1 - len * 0.44; ctx.beginPath(); ctx.moveTo(...P(q - 4, 62)); ctx.bezierCurveTo(...P(q + 10, 24), ...P(q - 6, -18), ...P(q + 4, -62)); ctx.strokeStyle = col(MKBSH[2], 0.85); ctx.lineWidth = 5; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(...P(q + 6, 62)); ctx.bezierCurveTo(...P(q + 20, 24), ...P(q + 4, -18), ...P(q + 13, -62)); ctx.strokeStyle = col('#fffaea', 0.55); ctx.lineWidth = 3.4; ctx.stroke();
+    ctx.restore();
+    // the cloth gathers where the arm folds
+    const c = [v[0] + u[0], v[1] + u[1]], cl = Math.hypot(c[0], c[1]);
+    if (cl > 0.3) { const cx = c[0] / cl, cy = c[1] / cl, k = smooth((cl - 0.3) / 0.8); ctx.strokeStyle = col(MKBSH[2], 0.6 * k);
+        for (const [r0, r1, o, w] of [[40, 6, -10, 4.4], [34, 8, 14, 3.4]]) { ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(E[0] + cx * r0, E[1] + cy * r0); ctx.quadraticCurveTo(E[0] + cx * 18 - cy * o, E[1] + cy * 18 + cx * o, E[0] + cx * r1 - cy * o * 2, E[1] + cy * r1 + cx * o * 2); ctx.stroke(); } }
+}
+// the seller in M1 (stall space): B's body and arms, posed here; it draws the counter itself, between his torso and his forearms
+function mkSeller(ctx, t) {
+    const up = smoother(span(t, MKT.coin - 0.14, MKT.coin + 0.30)), br = Math.sin(t * 2.15 + 0.4), late = smoother(span(t, MKT.coin - 0.02, MKT.coin + 0.40));
+    const B = { x: lerp(-6, -22, up), y: lerp(22, 6, up), tilt: lerp(0.022, -0.026, up), tw: lerp(0.12, -0.30, up), shL: 2 + 3 * br, shR: lerp(0, 6, up) + 3 * br, br, sway: 12 * Math.sin(Math.PI * late) + 13 * up + 2.2 * Math.sin(t * 3.4), apr: 4.5 * up + 1.5 * Math.sin(t * 2.6 + 1) };
+    const F = mkBFrameOf(B), head = { x: lerp(-30, -57, up), y: lerp(-690, -747, smoother(span(t, MKT.coin - 0.24, MKT.coin + 0.24))) - 3 * br, s: 1 };
+    const look = smoother(span(t, MKT.coin - 0.30, MKT.coin - 0.04)), grin = smoother(span(t, MKT.coin - 0.02, MKT.coin + 0.34));
+    const face = Object.assign({}, PCB_.friendly, { yaw: lerp(0.08, -0.19, look), pitch: lerp(0.34, 0.078, look), roll: lerp(0.05, -0.083, up), lookX: -0.12 * look, lookY: lerp(0.55, 0.18, look), lidU: lerp(0.62, 1.0, look), smile: lerp(0.22, 0.55, grin), open: 0.02 + 0.14 * Math.sin(Math.PI * grin) + 0.04 * grin, cheek: lerp(0.2, 0.5, grin), browOut: lerp(0, 0.3, grin), breath: br, blink: gzBlink(t, 11, 2.4), lod: 0.6 });
+    const polar = (p, a, l) => [p[0] + Math.cos(a) * l, p[1] + Math.sin(a) * l];
+    // screen right: from the tray to his waistcoat, elbow out (B's pose at the cut)
+    const SL = mkBShoulder(B, F, 1), EL = [lerp(318, 450, late), lerp(-286, -345, late)], WL = polar(EL, lerp(2.42, 2.758, late), lerp(228, 281, late));
+    const L = mkBArmE(SL, EL, { x: WL[0], y: WL[1], z: 30, a: lerp(2.75, 3.673, late), roll: lerp(0.3, 0.45, late), pitch: lerp(0.35, 0.2, late), h: -1, p: KH.live(KH.P.relax, t, 0.03) }, 1);
+    // screen left: the welcome; the hand lifts off the counter and rises past his chest, never below the counter's top
+    const rise = smoother(span(t, MKT.coin + 0.03, MKT.coin + 0.40)), wave = 0.14 * Math.sin(Math.PI * 2 * clamp((t - MKT.coin - 0.27) / 0.40));
+    const SR = mkBShoulder(B, F, -1), ER = [lerp(-384, -388, rise), lerp(-238, -356, rise)], aR = lerp(0.34, -1.64, rise) + wave * rise, WR = polar(ER, aR, lerp(214, 244, rise) * (1 - 0.28 * Math.sin(Math.PI * rise)));
+    const R = mkBArmE(SR, ER, { x: WR[0], y: WR[1], z: 30, a: aR + lerp(0.06, -0.10, rise) + wave * 0.6, roll: lerp(0.35, 2.9, rise), pitch: 0.2 + 0.5 * Math.sin(Math.PI * rise), h: 1, p: KH.live(KH.mix(KH.P.relax, KH.P.open, 0.65 * rise), t, 0.03) }, -1);
+    const m = ctx.getTransform(), hp = m.transformPoint(new DOMPoint(head.x, head.y)), hs = MKBHS * m.a;
+    const headPart = only => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); mkHead(ctx, 'billy', hp.x, hp.y, hs, (c, X, Y) => pcBillyHead(c, X, Y, hs, face, MKBLT, t, only ? { only: 'back' } : { back: false })); ctx.restore(); };
+    headPart(true);
+    mkBShirt(ctx, B, F); mkBNeck(ctx, B, F, head.x, head.y, face.roll);
+    mkBUpper(ctx, L); mkBVest(ctx, B, F, t); mkBApron(ctx, B, F, t); mkBCravat(ctx, B, F, head.x); mkBUpper(ctx, R);
+    headPart(false);
+    pcStallCounter(ctx, t, { board: false });
+    pcPriceBoard(ctx, 404, -34, 0.86, { price: '1½d', tilt: 0.04 });
+    for (const A of [L, R]) { KH.ks(ctx); KH.draw(ctx, [{ G: A.G, S: SKD.billy, ink: 3.2 }], { lt: MKBLDIR }); mkBForeEnd(ctx, A); }
+}
 // ---------------------------------------------------------------- the sweet stall: where the camera is heading
 const MKSW = { X: 104, Z: 962 };
 function mkSweetStall(ctx, cam, t) {
@@ -576,40 +742,8 @@ function mkSweetStall(ctx, cam, t) {
     ctx.save(); ctx.translate(g[0], g[1] - 684 * k); ctx.scale(k, k);
     pcStallBack(ctx, t, {});
     ctx.fillStyle = rg(ctx, 0, -520, 60, 430, [[0, 'rgba(24,10,14,0.66)'], [0.6, 'rgba(24,10,14,0.45)'], [1, 'rgba(24,10,14,0)']]); ctx.fillRect(-295, -960, 590, 870);
-    // the seller behind it: bent over his tray, he straightens and greets as we come near
-    const up = smooth(clamp((t - (MKT.coin - 0.22)) / 0.45)), bob = 4 * Math.sin(t * 3.3);
-    const hx = -34 + 14 * up, hy = -588 - 62 * up + bob, sh = hy + 124;
-    const body = [[hx - 92, sh], [hx - 172, sh + 56], [-196, -240], [-170, 0], [110, 0], [134, -240], [hx + 172, sh + 56], [hx + 92, sh], [hx, sh - 22]];
-    smoothPath(ctx, body, true, 0.25); ctx.fillStyle = lg(ctx, hx - 180, 0, hx + 180, 0, [[0, PCBC.shirt[2]], [0.4, PCBC.shirt[0]], [1, PCBC.shirt[1]]]); ctx.fill(); ink(ctx, 7);
-    for (const d of [-1, 1]) { smoothPath(ctx, [[hx + d * 34, sh + 6], [hx + d * 112, sh + 22], [hx + d * 140, -220], [hx + d * 30, -200], [hx + d * 16, sh + 150]], true, 0.2); ctx.fillStyle = d > 0 ? PCBC.vest[0] : PCBC.vest[2]; ctx.fill(); ink(ctx, 6); }
-    smoothPath(ctx, [[hx - 66, sh + 150], [hx + 66, sh + 150], [104, -90], [-160, -90]], true, 0.15); ctx.fillStyle = lg(ctx, -160, 0, 104, 0, [[0, PCBC.apron[2]], [0.5, PCBC.apron[0]], [1, PCBC.apron[1]]]); ctx.fill(); ink(ctx, 6);
-    for (const d of [-1, 1]) line(ctx, [[hx + d * 60, sh + 152], [hx + d * 40, sh + 6]], 12, PCBC.apron[0]);
-    for (const d of [-1, 1]) { poly(ctx, [[hx + d * 4, sh + 8], [hx + d * 52, sh - 22], [hx + d * 66, sh + 6], [hx + d * 28, sh + 34]]); ctx.fillStyle = PCBC.shirt[1]; ctx.fill(); ink(ctx, 4.5); }
-    poly(ctx, [[hx - 30, sh - 8], [hx + 30, sh - 8], [hx + 10, sh + 30], [hx + 22, sh + 72], [hx, sh + 40], [hx - 20, sh + 70], [hx - 8, sh + 30]]); ctx.fillStyle = PCBC.tie[0]; ctx.fill(); ink(ctx, 5);
-    { poly(ctx, [[hx - 42, hy + 40], [hx + 44, hy + 40], [hx + 50, sh + 14], [hx - 48, sh + 14]]); ctx.fillStyle = lg(ctx, hx - 50, 0, hx + 50, 0, [[0, cm(SKD.billy.base, SKD.billy.dark, 0.55)], [1, cm(SKD.billy.base, SKD.billy.dark, 0.2)]]); ctx.fill(); ink(ctx, 6); }
-    { const m = ctx.getTransform(), hp = m.transformPoint(new DOMPoint(hx, hy)), hs = 0.47 * m.a; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); mkHead(ctx, 'billy', hp.x, hp.y, hs, (c, X, Y) => pcBillyHead(c, X, Y, hs, Object.assign({}, PCB_.friendly, { yaw: -0.16 - 0.1 * up, pitch: 0.30 * (1 - up), lidU: lerp(0.55, 0.95, up), smile: 0.3 + 0.5 * up, open: 0.02 + 0.18 * up, lookY: 0.5 * (1 - up), blink: gzBlink(t, 11, 2.4), lod: 0.5 }), PCLT.warm, t, {})); ctx.restore(); }
-    pcStallCounter(ctx, t, {});
-    // his arms: the left hand rests on the counter's edge, the right one rises to welcome
-    const sleeveG = x0 => lg(ctx, x0 - 70, 0, x0 + 70, 0, [[0, PCBC.shirt[2]], [0.5, PCBC.shirt[0]], [1, PCBC.shirt[1]]]);
-    // one sleeve: over the shoulder, down the upper arm, round the elbow, to the wrist, and back up into the armpit
-    const arm = (d, a, b, c) => {
-        const Q = [a, v2(a, b, 0.5), b, v2(b, c, 0.5), c], Wd = [118, 92, 76, 62, 46], O = [], I = [];
-        for (let i = 0; i < 5; i++) { const p0 = Q[Math.max(0, i - 1)], p1 = Q[Math.min(4, i + 1)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.hypot(dx, dy) || 1, w = Wd[i] / 2, n = [dy / l * w * d, -dx / l * w * d]; O.push([Q[i][0] + n[0], Q[i][1] + n[1]]); I.push([Q[i][0] - n[0], Q[i][1] - n[1]]); }
-        const top = [hx + d * 56, sh + 2], cap = [hx + d * 140, sh + 30], pit = [hx + d * 112, sh + 188], P = [top, cap, O[1], O[2], O[3], O[4], I[4], I[3], I[2], pit];
-        smoothPath(ctx, P, true, 0.22); ctx.fillStyle = sleeveG(a[0]); ctx.fill();
-        smoothPath(ctx, [top, cap, O[1], O[2], O[3], O[4]], false, 0.22); ink(ctx, 6);
-        smoothPath(ctx, [I[4], I[3], I[2], pit], false, 0.22); ink(ctx, 6);
-        line(ctx, [[hx + d * 74, sh + 14], [hx + d * 112, sh + 80], pit], 4, col(PCBC.shirt[2], 0.55));
-        line(ctx, [v2(O[2], I[2], 0.12), v2(b, a, 0.18), v2(O[1], I[1], 0.7)], 4, col(PCBC.shirt[2], 0.7)); line(ctx, [v2(O[2], I[2], 0.2), v2(b, c, 0.2), v2(O[3], I[3], 0.75)], 3.5, col(PCBC.shirt[2], 0.6));
-    };
-    const hand = (wr, a, o) => { KH.ks(ctx); const G = KH.hand(Object.assign({ x: wr[0], y: wr[1], s: 0.50, a, K: 'm', arm: { len: 30, a } }, o)); KH.draw(ctx, [{ G, S: SKD.billy, ink: 4.6 }], { lt: [-0.6, -0.7] }); };
-    const cuff = (e, w) => { const d = Math.hypot(w[0] - e[0], w[1] - e[1]) || 1, u = [(w[0] - e[0]) / d, (w[1] - e[1]) / d], n = [-u[1], u[0]], q = (k, m) => [w[0] + u[0] * k + n[0] * m, w[1] + u[1] * k + n[1] * m]; poly(ctx, [q(-24, 27), q(3, 26), q(3, -26), q(-24, -27)]); ctx.fillStyle = PCBC.shirt[1]; ctx.fill(); ink(ctx, 5); const c = q(-11, 12); ellipse(ctx, c[0], c[1], 5, 5); ctx.fillStyle = '#b88a44'; ctx.fill(); ink(ctx, 2.5); };
-    const lS = [hx - 112, sh + 82], lE = [hx - 196, -258], lW = [hx - 150, -128];
-    arm(-1, lS, lE, lW); hand(lW, 0.55, { roll: 0.25, h: -1, p: KH.P.relax }); cuff(lE, lW);
-    const wave = up * Math.sin(Math.PI * 2 * clamp((t - MKT.coin) / 0.5)) * 0.18;
-    // the welcome: the elbow stays low and the forearm sweeps out past the counter and up (angles, so it never folds back)
-    const rS = [hx + 112, sh + 82], a1 = lerp(1.13, 0.90, up), rE = [rS[0] + Math.cos(a1) * 200, rS[1] + Math.sin(a1) * 200], a2 = lerp(2.00, -1.47, up) + wave * up, rW = [rE[0] + Math.cos(a2) * 152, rE[1] + Math.sin(a2) * 152], aR = a2 + lerp(0.42, -0.14, up) + wave * 0.8;
-    arm(1, rS, rE, rW); hand(rW, aR, { roll: lerp(0.2, Math.PI * 0.94, up), h: 1, p: KH.mix(KH.P.relax, KH.P.open, up * 0.6) }); cuff(rE, rW);
+    // the seller behind it: bent over his tray, he straightens and greets as we come near; at the cut he stands as B's reveal finds him
+    mkSeller(ctx, t);
     ctx.restore();
     // warmth spilling from it
     const c = mkPr(cam, MKSW.X + 20, 130, MKSW.Z - 20); glow(ctx, c[0], c[1], 150 * s, '#ffb860', 0.14);
@@ -637,7 +771,7 @@ function mkKids(ctx, cam, t) {
     const hx = X + 62, R = 31, gh = mkPr(cam, hx, R, Z - 6), s = gh[2];
     mkShadow(ctx, cam, hx, Z - 6, 6, 90, 0.35);
     const k = run(X, Z, MKK[0], 130, 0, { mouth: 0.6, arm0: [0.75, 1.15], noHand: true });
-    const a = X * 0 + (v * q) / R;
+    const a = (v * q) / R;
     ctx.strokeStyle = '#1a0c06'; ctx.lineWidth = 4.6 * s; ellipse(ctx, gh[0], gh[1], R * s, R * s); ctx.stroke(); ctx.strokeStyle = '#b8823c'; ctx.lineWidth = 2.6 * s; ellipse(ctx, gh[0], gh[1], R * s, R * s); ctx.stroke(); ctx.strokeStyle = '#ffdc96'; ctx.lineWidth = 1.2 * s; ctx.beginPath(); ctx.arc(gh[0], gh[1], R * s, a, a + 0.9); ctx.stroke(); ctx.strokeStyle = '#5a3414'; ctx.lineWidth = 3.4 * s; ctx.beginPath(); ctx.arc(gh[0], gh[1], R * s, a + 3.1, a + 3.35); ctx.stroke();
     if (k) { const g = mkPr(cam, X, 0, Z), H = 130 * g[2], sh = [k.chest[0] + H * 0.01, k.chest[1] + H * 0.012], el = [sh[0] + Math.sin(0.75) * H * 0.165, sh[1] + Math.cos(0.75) * H * 0.165], wr = [el[0] + Math.sin(1.15) * H * 0.15, el[1] + Math.cos(1.15) * H * 0.15], sk = MKK[0].skin[0], lw = Math.max(1, H * 0.005);
         // the fist closed round the stick: palm, four curled fingers, the thumb over them
@@ -682,13 +816,13 @@ function mkNearMan(ctx, cam, t) {
 function mkOverhead(ctx, cam, t) {
     for (const [X, Y, Z, side, ph] of [[-128, 292, 420, -1, 0.7], [150, 318, 560, 1, 2.6]]) { const d = Z - cam.z; if (d < 60) continue; const p = mkPr(cam, X, Y, Z), s = p[2]; if (p[0] < -300 || p[0] > 1380) continue; const a = mkPr(cam, X + side * 150, Y + 8, Z), b = mkPr(cam, X + side * 150, Y - 40, Z), m = mkPr(cam, X + side * 62, Y - 12, Z); line(ctx, [a, [p[0], p[1] - 2 * s]], 5 * s, '#0e0a12'); line(ctx, [b, m, [p[0] + side * 16 * s, p[1]]], 2.6 * s, '#0e0a12'); pcLantern(ctx, p[0], p[1], 0.175 * s, t, { k: 0.8, swing: 0.06 * Math.sin(t * 2.2 + ph) }); }
     { const Z = 690, d = Z - cam.z; if (d > 60) { const A = [-250, 372], B = [265, 350], rope = u => mkPr(cam, lerp(A[0], B[0], u), lerp(A[1], B[1], u) - 46 * Math.sin(Math.PI * u) + 2.5 * Math.sin(t * 2.6 + u * 6), Z);
-        const P = [...Array(25)].map((_, i) => rope(i / 24)); if (P[0][1] > -200) { line(ctx, P, 1.4 * P[0][2], '#140a10');
+        const P = [...Array(25)].map((_, i) => rope(i / 24)); { line(ctx, P, 1.4 * P[0][2], '#140a10');
             for (let i = 0; i < 19; i++) { const u = (i + 0.3) / 20, a = rope(u), b = rope(u + 0.032), s = a[2], w = Math.sin(t * 6.2 + i * 1.7) * 6 + 5, cc = [['#8a2632', '#4a0e18'], ['#d8c8a0', '#8a7a5c'], ['#47604a', '#1c2c20'], ['#c89a3c', '#6a4a10']][i % 4], tip = [(a[0] + b[0]) / 2 + w * s, (a[1] + b[1]) / 2 + (25 - 0.6 * Math.abs(w)) * s];
-                ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.quadraticCurveTo(b[0] + w * s * 0.3, (b[1] + tip[1]) / 2, tip[0], tip[1]); ctx.quadraticCurveTo(a[0] + w * s * 0.6, (a[1] + tip[1]) / 2, a[0], a[1]); ctx.fillStyle = lg(ctx, a[0], 0, b[0], 0, [[0, cc[1]], [1, cc[0]]]); ctx.fill(); ink(ctx, Math.max(1, 0.45 * s)); } } } }
+                ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.quadraticCurveTo(b[0] + w * s * 0.3, (b[1] + tip[1]) / 2, tip[0], tip[1]); ctx.quadraticCurveTo(a[0] + w * s * 0.6, (a[1] + tip[1]) / 2, a[0], a[1]); ctx.fillStyle = lg(ctx, a[0], 0, b[0], 0, [[0, cc[1]], [1, cc[0]]]); ctx.fill(); ink(ctx, Math.max(1, 0.45 * s)); const nk = clamp((s - 2.6) / 5); if (nk > 0) { ctx.fillStyle = `rgba(14,8,28,${0.55 * nk})`; ctx.fill(); line(ctx, [[b[0] + w * s * 0.3, (b[1] + tip[1]) / 2], tip], Math.max(1, 0.7 * s), `rgba(255,190,120,${0.5 * nk})`); } } } } }
 }
 // embers, dust and a few leaves on the wind, in three depths
-function mkMotes(ctx, cam, t) {
-    for (let i = 0; i < 34; i++) { const Z = 360 + 1300 * hash(i * 3.1), d = Z - cam.z; if (d < 60) continue; const X = -300 + (((hash(i) * 600 + t * (40 + 60 * hash(i + 2))) % 600) + 600) % 600, Y = 30 + (i < 9 ? 110 : 300) * hash(i + 4) + 24 * Math.sin(t * 2 + i), p = mkPr(cam, X, Y, Z), s = Math.min(5.5, p[2]);
+function mkMotes(ctx, cam, t, z0, z1) {
+    for (let i = 0; i < 34; i++) { const Z = 360 + 1300 * hash(i * 3.1), d = Z - cam.z; if (d < 60 || Z < z0 || Z >= z1) continue; const X = -300 + (((hash(i) * 600 + t * (40 + 60 * hash(i + 2))) % 600) + 600) % 600, Y = 30 + (i < 9 ? 110 : 300) * hash(i + 4) + 24 * Math.sin(t * 2 + i), p = mkPr(cam, X, Y, Z), s = Math.min(5.5, p[2]);
         if (i < 9) { ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(t * (2 + 3 * hash(i)) + i); ctx.scale(1, 0.35 + 0.6 * Math.abs(Math.sin(t * 5 + i))); ctx.fillStyle = ['#a8541e', '#c8822c', '#7a3a18'][i % 3]; const k = 4.2 * s; ctx.beginPath(); ctx.moveTo(-k * 1.3, 0); ctx.quadraticCurveTo(-k * 0.6, -k * 0.9, 0, -k * 0.55); ctx.lineTo(k * 0.35, -k * 0.95); ctx.quadraticCurveTo(k * 0.6, -k * 0.4, k * 1.25, 0); ctx.quadraticCurveTo(k * 0.5, k * 0.35, k * 0.4, k * 0.9); ctx.quadraticCurveTo(-k * 0.5, k * 0.8, -k * 1.3, 0); ctx.closePath(); ctx.fill(); ink(ctx, Math.max(0.8, 0.35 * s)); line(ctx, [[-k * 1.7, k * 0.12], [k * 0.8, 0]], Math.max(0.7, 0.3 * s), '#3a1808'); ctx.restore(); }
         else { ctx.fillStyle = `rgba(255,214,150,${0.25 + 0.3 * Math.abs(Math.sin(t * 3 + i * 2))})`; ellipse(ctx, p[0], p[1], clamp(0.8 * s, 1, 2.6), clamp(0.8 * s, 1, 2.6)); ctx.fill(); } }
 }
@@ -727,13 +861,14 @@ function mkShot(ctx, t, u) {
     mkMerchants(ctx, cam, t);
     // as we come up to the pair the street behind them sinks into dusk; the sweet stall stays lit
     ctx.fillStyle = `rgba(16,10,34,${0.02 + 0.12 * smooth(clamp((q - 0.55) / 0.5))})`; ctx.fillRect(0, 0, W, H);
+    mkMotes(ctx, cam, t, MKSW.Z - 40, 1e9);
     mkSweetStall(ctx, cam, t);
     mkDrapes(ctx, cam, t, -272, 935);
     mkPair(ctx, cam, t);
     mkProp(ctx, cam, MK.crate, 196, 702, 2.7, true);
     mkKids(ctx, cam, t);
     mkProp(ctx, cam, MK.crate, -196, 590, 2.7, false);
-    mkMotes(ctx, cam, t);
+    mkMotes(ctx, cam, t, 0, MKSW.Z - 40);
     mkNearMan(ctx, cam, t);
     mkNearWoman(ctx, t);
     mkOverhead(ctx, cam, t);
@@ -767,11 +902,11 @@ function mkPair(ctx, cam, t) {
     // a sleeved arm: one tapered shape from the shoulder, with creases at the elbow and a turned cuff
     const arm = (S, E, Wr, c, lit, tone) => {
         const P = [L(S[0], S[1]), L((S[0] + E[0]) / 2, (S[1] + E[1]) / 2 + 0.4), L(E[0], E[1]), L((E[0] + Wr[0]) / 2, (E[1] + Wr[1]) / 2), L(Wr[0], Wr[1])], Wd = [10.5 * s, 9.2 * s, 7.8 * s, 6.6 * s, 5.0 * s];
-        mkArm(ctx, P, Wd, tone || lg(ctx, P[0][0], P[0][1] - 6 * s, P[2][0], P[2][1] + 6 * s, [[0, c[1]], [0.4, c[0]], [1, c[2]]]), lw * 1.2);
+        mkArm(ctx, P, Wd, tone || lg(ctx, P[0][0], P[0][1] - 6 * s, P[2][0], P[2][1] + 6 * s, [[0, c[1]], [0.4, c[0]], [1, c[2]]]), lw * 1.2, tone ? 0.92 : 0.55);
         ctx.save(); mkTubePath(ctx, P, Wd); ctx.clip();
         const u = [P[3][0] - P[2][0], P[3][1] - P[2][1]], l = Math.hypot(...u) || 1, n = [-u[1] / l, u[0] / l];
         for (const [k, a] of [[-0.16, 0.6], [0.10, 0.45], [0.34, 0.35]]) line(ctx, [[P[2][0] + u[0] * k - n[0] * 4.4 * s, P[2][1] + u[1] * k - n[1] * 4.4 * s], [P[2][0] + u[0] * (k + 0.12), P[2][1] + u[1] * (k + 0.12)], [P[2][0] + u[0] * (k + 0.04) + n[0] * 3 * s, P[2][1] + u[1] * (k + 0.04) + n[1] * 3 * s]], lw, col(c[2], a));
-        line(ctx, [[P[0][0], P[0][1] + lit * 4 * s], [P[2][0], P[2][1] + lit * 3.4 * s], [P[4][0], P[4][1] + lit * 2.2 * s]], 1.1 * s, 'rgba(255,160,80,0.45)'); ctx.restore();
+        line(ctx, [[P[1][0], P[1][1] + lit * 4 * s], [P[2][0], P[2][1] + lit * 3.4 * s], [P[4][0], P[4][1] + lit * 2.2 * s]], 1.1 * s, 'rgba(255,160,80,0.30)'); ctx.restore();
     };
     const cuff = (E, Wr, c) => { const d = [Wr[0] - E[0], Wr[1] - E[1]], l = Math.hypot(...d) || 1, u = [d[0] / l, d[1] / l]; const a = L(Wr[0] - u[0] * 4, Wr[1] - u[1] * 4), b = L(Wr[0] + u[0] * 0.6, Wr[1] + u[1] * 0.6), n = [u[1], u[0]]; poly(ctx, [[a[0] + n[0] * 3.3 * s, a[1] + n[1] * 3.3 * s], [b[0] + n[0] * 3.0 * s, b[1] + n[1] * 3.0 * s], [b[0] - n[0] * 3.0 * s, b[1] - n[1] * 3.0 * s], [a[0] - n[0] * 3.3 * s, a[1] - n[1] * 3.3 * s]]); ctx.fillStyle = c; ctx.fill(); ink(ctx, lw); };
     const elbow = (S, W2, l1, l2, dir) => { const J = mkIK([S[0], -S[1]], [W2[0], -W2[1]], l1, l2, dir); return [[J[0][0], -J[0][1]], [J[1][0], -J[1][1]]]; };
@@ -817,7 +952,7 @@ function mkPair(ctx, cam, t) {
         const py = panDy * 0.8;
         shape([[-23, 88 + py], [28, 88 + py], [25, 83 + py], [-20, 83 + py]], '#2a2630', 0.1, 1.2); line(ctx, [L(26, 87 + py), L(44, 93 + panDy), L(64, 100 + panDy)], 3 * s, '#1a141c'); line(ctx, [L(52, 96 + panDy), L(68, 101.6 + panDy)], 5 * s, '#6a4022');
         // his far fist round the wooden grip: knuckles and thumb
-        { const h = [fa[1][0] - 1, fa[1][1] - 1.5 - 0.5], c = L(h[0], h[1]); ctx.fillStyle = SKD.pcs.base; ellipse(ctx, c[0], c[1], 4.6 * s, 4.0 * s, -0.3); ctx.fill(); ink(ctx, lw); for (let k = 0; k < 4; k++) { mkTube(ctx, [L(h[0] - 3.6 + k * 2.2, h[1] + 2.6 + k * 0.5), L(h[0] - 4.4 + k * 2.2, h[1] - 1.6 + k * 0.6)], [2.5 * s, 2.1 * s], SKD.pcs.base, lw * 0.8); } mkTube(ctx, [L(h[0] + 3, h[1] + 1), L(h[0] - 0.5, h[1] + 3.8), L(h[0] - 4, h[1] + 3)], [3.2 * s, 2.7 * s, 2.0 * s], SKD.pcs.base, lw * 0.8); }
+        { const h = [fa[1][0] - 1, fa[1][1] - 1.5 - 0.5], c = L(h[0], h[1]); ctx.fillStyle = SKD.carman.base; ellipse(ctx, c[0], c[1], 4.6 * s, 4.0 * s, -0.3); ctx.fill(); ink(ctx, lw); for (let k = 0; k < 4; k++) { mkTube(ctx, [L(h[0] - 3.6 + k * 2.2, h[1] + 2.6 + k * 0.5), L(h[0] - 4.4 + k * 2.2, h[1] - 1.6 + k * 0.6)], [2.5 * s, 2.1 * s], SKD.carman.base, lw * 0.8); } mkTube(ctx, [L(h[0] + 3, h[1] + 1), L(h[0] - 0.5, h[1] + 3.8), L(h[0] - 4, h[1] + 3)], [3.2 * s, 2.7 * s, 2.0 * s], SKD.carman.base, lw * 0.8); }
         for (let i = 0; i < 22; i++) { const x = -19 + (i % 8) * 6 + (i > 7 ? 3 : 0) + (i > 15 ? 3 : 0), row = Math.floor(i / 8), air = toss * (6 + 16 * hash(i + 2)) * (row > 0 ? 1 : 0.6) * (hash(i + 9) < 0.7 ? 1 : 0.15), c = L(x + toss * (hash(i) - 0.5) * 5, 90 + row * 3.6 + py + air), a = (hash(i) - 0.5) * 1.4 + air * 0.16; ellipse(ctx, c[0], c[1], 3.4 * s, 2.7 * s, a); ctx.fillStyle = rg(ctx, c[0] - s, c[1] - s, 0.2 * s, 4.4 * s, [[0, '#d8904c'], [0.45, '#7a3a18'], [1, '#2a1008']]); ctx.fill(); ink(ctx, lw * 0.8); if (i % 3 === 0) line(ctx, [[c[0] - 1.6 * s, c[1]], [c[0], c[1] + 0.6 * s], [c[0] + 1.6 * s, c[1] - 0.2 * s]], lw * 0.9, '#f0d090'); }
         line(ctx, [L(-23, 88 + py), L(28, 88 + py)], 1.4 * s, '#c89a6a');
         // the flue pipe
@@ -850,12 +985,12 @@ function mkPair(ctx, cam, t) {
     for (let k = 0; k < 16; k++) { const u = k / 15, a = u < 0.5 ? v2([-24, 132], [-40, 114], u * 2) : v2([-40, 114], [-51, 108], u * 2 - 1); line(ctx, [L(a[0] + leanL * 0.7, a[1]), L(a[0] + leanL * 0.7 + 0.6 * Math.sin(t * 5 + k) - backL, a[1] - 4.5)], lw * 0.9, k % 2 ? '#c07a3e' : '#5a2a12'); }
     ctx.restore(); };
     // ---------------------------------------- the two hands and the penny
-    const skinM = SKD.pcs, skinF = SKD.rose, hs = 20.5 * s / 256;
+    const skinM = SKD.carman, skinF = SKD.rose, hs = 20.5 * s / 256;
     // his open palm (tilted up, so it is seen foreshortened)
     const sR = [30 + lean, hTop - 1], LX = -8;
     let aR = Math.PI, wrR = [palm[0] + 8, palm[1] - 1.5], JR;
     { JR = elbow(sR, wrR, 27, 25, -1); wrR = JR[1]; const fore = angle(JR[0], wrR); aR = lerp(Math.PI + 0.10, fore < 0 ? fore + TAU : fore, 0.35); }
-    arm(sR, JR[0], wrR, SC, 1, lg(ctx, L(4, 0)[0], 0, L(58, 0)[0], 0, [[0, SC[0]], [0.75, SC[0]], [1, SC[1]]]));
+    arm(sR, JR[0], wrR, SC, 1, lg(ctx, L(-10, 0)[0], 0, L(58, 0)[0], 0, [[0, SC[0]], [0.40, SC[0]], [0.47, SC[2]], [0.63, SC[0]], [0.91, SC[0]], [1, SC[1]]]));
     const wR = L(wrR[0], wrR[1]), poseR = KH.mix(KH.mix(KH.P.relax, KH.P.open, offerR), KH.P.cup, curl * 0.85 + 0.15);
     ctx.save(); ctx.translate(wR[0], wR[1]); ctx.scale(1, lerp(0.86, 0.66, offerR) + 0.16 * take); ctx.translate(-wR[0], -wR[1]);
     const GR = KH.hand({ x: wR[0], y: wR[1], s: hs * 1.04, a: -aR + TAU, roll: Math.PI * 0.96 - 0.5 * take, h: -1, K: 'o', p: poseR, arm: { len: 30, a: -aR + TAU } });
@@ -877,10 +1012,10 @@ function mkPair(ctx, cam, t) {
     shawl();
     const GL = KH.hand({ x: wx, y: wy, s: hs * 0.94, a, roll: 0.95, h: 1, K: 'f', p: pose, arm: { len: 26, a } });
     const tip0 = GL.tip(0), tip4 = GL.tip(4);
-    KH.ks(ctx); KH.draw(ctx, [{ G: GL, S: skinF, ink: 1.9 }, t < T ? { z: (tip0[2] + tip4[2]) / 2 - 2, draw: c => penny((tip0[0] + tip4[0]) / 2, (tip0[1] + tip4[1]) / 2, 0.1) } : null], { lt: [0.7, -0.5] });
+    KH.ks(ctx); KH.draw(ctx, [{ G: GL, S: skinF, ink: 1.9 }, t < T ? { z: (tip0[2] + tip4[2]) / 2 - 2, draw: c => penny((tip0[0] + tip4[0]) / 2, (tip0[1] + tip4[1]) / 2, lerp(0.1, 0.75, smooth(span(t, T - 0.12, T)))) } : null], { lt: [0.7, -0.5] });
     cuff(JL[0], [(wx - g[0]) / s, (g[1] - wy) / s], '#3a1a0c');
     // ---------------------------------------- the fire: glow, sparks on the clap, smoke
-    { const fu = (t - MKT.clap1) / 0.46; if (fu > -0.04 && fu < 1) { const k = Math.sin(Math.PI * clamp(fu * 0.85 + 0.12)) * (1 - 0.4 * fu); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    { const fu = (t - MKT.clap1) / 0.46; if (fu > -0.04 && fu < 1) { const k = Math.sin(Math.PI * clamp(fu * 0.85 + 0.12)) * (1 - 0.4 * fu) * smooth(clamp((fu + 0.04) / 0.14)); ctx.save(); ctx.globalCompositeOperation = 'lighter';
         for (let i = 0; i < 11; i++) { const h1 = hash(i * 7.3 + 1), x = -21 + 46 * hash(i * 3.1), mid = 1 - Math.abs(x - 2) / 34, hh = (8 + 40 * h1 * h1) * mid * k * (0.7 + 0.5 * Math.abs(Math.sin(t * (19 + 13 * h1) + i * 2.1))), wv = 6 * Math.sin(t * (17 + 9 * h1) + i * 1.7) * (0.4 + h1), wd = 3 + 5 * hash(i + 11), b = L(x, 86 + 2 * h1), m1 = L(x - wd, 87 + hh * 0.36), tip = L(x + wv, 87 + hh), m2 = L(x + wd * 0.85 + wv * 0.5, 87 + hh * 0.28);
             ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.quadraticCurveTo(m1[0], m1[1], tip[0], tip[1]); ctx.quadraticCurveTo(m2[0], m2[1], b[0], b[1]); ctx.fillStyle = lg(ctx, b[0], b[1], tip[0], tip[1], [[0, `rgba(255,214,130,${0.6 * k})`], [0.5, `rgba(255,122,34,${0.55 * k})`], [1, 'rgba(180,40,10,0)']]); ctx.fill(); }
         ctx.restore(); const c = L(0, 104); glow(ctx, c[0], c[1], 90 * s, '#ff9a38', 0.42 * k); } }

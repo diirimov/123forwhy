@@ -1,7 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="640"></canvas><script>window.LAB=1;window.MORE=['pc_market']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
-window.ready=(async()=>{await jfFonts();initPost();vapInit();
-window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.fillStyle='#556';x.fillRect(0,0,1080,640);
- const R=[-1.57,-0.8,0,0.8,1.57,2.3,3.14];
- R.forEach((r,i)=>{for(const [row,o] of [[0,{a:0.15,h:1,p:KH.P.pinch,K:'f'}],[1,{a:Math.PI-0.15,h:-1,p:KH.P.relax,K:'o'}]]){const G=KH.hand(Object.assign({x:80+i*150+(row?70:0),y:150+row*300,s:0.45,roll:r,arm:{len:60,a:o.a}},o));KH.ks(x);KH.draw(x,[{G,S:SKD.rose,ink:2}]);x.fillStyle='#fff';x.font='20px sans-serif';x.fillText(r.toFixed(2),40+i*150,row*300+270);
- for(const k of [0,4]){const p=G.tip(k);x.fillStyle=k?'#0f0':'#f00';x.fillRect(p[0]-3,p[1]-3,6,6);} const q=G.palm(80,0,-20);x.fillStyle='#ff0';x.fillRect(q[0]-3,q[1]-3,6,6);}});
-};})();</script></body></html>

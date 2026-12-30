@@ -190,14 +190,14 @@ function hkDive(ctx, t) {
 }
 // the spiral opens on the market: the cream arms become windows first, then the dark ones let go
 function hkIris(ctx, t) {
-    const a = PCD + HKZ.d - 0.02, b = PCD + 0.56; if (t < a || t >= b) return;
-    const u = (t - a) / (b - a), c = pooled('hkiris', W, H), x = c.getContext('2d'), rot = hkSpinRot(t), n = 6, R = 1180 * (1 + 0.9 * u * u);
+    const a = PCD + HKZ.d - 0.02, b = PCD + 0.49; if (t < a || t >= b) return;
+    const u = (t - a) / (b - a), c = pooled('hkiris', W, H), x = c.getContext('2d'), rot = hkSpinRot(t), n = 6, R = HK.r * hkPush(HKT.hush) * Math.exp(2.55 * Math.min(1.08, clamp((t - PCD) / HKZ.d) ** 2 * 1.0 + 0.5 * u * u));
     x.save(); x.translate(540, 960); pcSwirl(x, R, rot, pcCandyCols(0), n);
     x.fillStyle = rg(x, -R * 0.2, -R * 0.2, 80, R, [[0, 'rgba(255,230,190,0.16)'], [0.6, 'rgba(40,10,26,0.10)'], [1, 'rgba(20,4,20,0.5)']]); ellipse(x, 0, 0, R, R); x.fill();
     x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000';
-    const w1 = smooth(span(u, 0.02, 0.62)) * 0.60, w2 = smooth(span(u, 0.36, 0.98)) * 0.66;
+    const w1 = smooth(span(u, 0.0, 0.55)) * 0.60, w2 = smooth(span(u, 0.30, 0.96)) * 0.66;
     for (let i = 0; i < n; i++) { if (w1 > 0.01) { pcSwirlPath(x, R, rot + TAU / n * 0.5, i, n, w1); x.fill(); } if (w2 > 0.01) { pcSwirlPath(x, R, rot, i, n, w2); x.fill(); } }
-    const hole = easeIn(span(u, 0.10, 1.0), 2) * 1300; if (hole > 1) { ellipse(x, 0, 0, hole, hole); x.fill(); }
+    const hole = easeIn(span(u, 0.30, 1.0), 2) * 1350; if (hole > 1) { ellipse(x, 0, 0, hole, hole); x.fill(); }
     x.restore();
     ctx.save(); ctx.globalAlpha = 1 - smooth(span(u, 0.86, 1.0)); ctx.drawImage(c, 0, 0, W, H, 0, 0, W, H); ctx.restore();
 }
