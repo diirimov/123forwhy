@@ -1,9 +1,9 @@
 // ============================================================================
-// THE POISONED CANDY · painter C · the selling montage (S1..S5, 11.0294 .. 14.1176). Every global starts with mt / MT.
-//   S1 scoop bites the heap (lifts heaped on the clap, frame 688)   S2 sweets tumble into a paper cone (clack on 741)
-//   S3 three coppers ring down on the counter (768, 775, 781)       S4 the cone passes from his hand to hers (794)
-//   S5 two children get their sweets (one is pressed into a palm, frame 834)
-// All motion is a pure function of t: paths are keys, falling things are tiny deterministic simulations made once.
+// THE POISONED CANDY · painter C · the selling montage, V2. Every global starts with mt / MT. Times in this file are V1's (shV1 adds PCOFF).
+//   S1 the scoop bites the heap and lifts it heaped      S2 the sweets slide to the lip and tumble into a paper cone (clack on 741)
+//   S4 the cone passes over the girl's head from his hand to hers (her fingers close 13.0147, the weight goes over 13.2353)
+// One batch of sweets (pcCandy), one size (pcCandyR of the hand in the shot). All motion is a pure function of t: keys, and tiny
+// deterministic simulations made once (the loose load in the scoop, the sweets that fall).
 // ============================================================================
 'use strict';
 const MTG = 16000;                                                   // gravity, px/s² (close-up scale)
@@ -13,30 +13,30 @@ const mtBlur = (src, r, pad = 0) => { const c = mkCanvas(src.width, src.height),
 const mtSoft = (key, w, h, r, paint, pad) => MT.c[key] || (MT.c[key] = (() => { const c = mkCanvas(w, h); paint(c.getContext('2d')); return mtBlur(c, r, pad); })());
 const mtDir = a => [Math.cos(a), Math.sin(a)];
 const mtD = Math.PI / 180;
-// a rounded boiled sweet in three layers: the sugar side (fixed), the swirl on the domed top (turns), the dome's shade and gloss (fixed to the lantern)
-function mtSweetParts() {
-    if (MT.sw) return MT.sw;
-    const E = (x, cx, cy, rx, ry) => { x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, TAU); };
-    const base = mkCanvas(160, 160), b = base.getContext('2d');
-    const side = () => { b.beginPath(); b.ellipse(80, 74, 62, 52, 0, Math.PI, TAU); b.lineTo(142, 90); b.ellipse(80, 90, 62, 50, 0, 0, Math.PI); b.closePath(); };
-    side(); b.fillStyle = lg(b, 18, 0, 142, 0, [[0, '#7a5c4a'], [0.28, '#d8c4a0'], [0.55, '#f0e0bc'], [0.82, '#b89a74'], [1, '#5c4036']]); b.fill();
-    b.save(); side(); b.clip(); b.fillStyle = '#2a1618'; for (let i = 0; i < 6; i++) { const x0 = 26 + i * 22; b.beginPath(); b.moveTo(x0, 70); b.quadraticCurveTo(x0 + 10, 110, x0 + 2, 146); b.lineTo(x0 + 9, 146); b.quadraticCurveTo(x0 + 20, 108, x0 + 9, 70); b.closePath(); b.fill(); }
-    b.fillStyle = lg(b, 0, 86, 0, 142, [[0, 'rgba(36,10,22,0)'], [1, 'rgba(36,10,22,0.72)']]); b.fillRect(0, 60, 160, 100); b.fillStyle = 'rgba(255,168,90,0.40)'; E(b, 112, 128, 30, 9); b.fill(); b.restore(); side(); ink(b, 4.6);
-    const swirl = mkCanvas(128, 128), w = swirl.getContext('2d'); w.translate(64, 64); pcSwirl(w, 60, 0, ['#f6ead0', '#1c1014'], 6);
-    const gloss = mkCanvas(160, 160), g = gloss.getContext('2d');
-    g.save(); E(g, 80, 73, 61.5, 50.5); g.clip(); g.fillStyle = rg(g, 58, 50, 4, 92, [[0, 'rgba(255,244,214,0.42)'], [0.34, 'rgba(255,232,190,0.04)'], [0.68, 'rgba(60,18,30,0.26)'], [1, 'rgba(22,6,20,0.74)']]); g.fillRect(0, 0, 160, 160);
-    g.fillStyle = 'rgba(255,170,90,0.30)'; E(g, 104, 104, 40, 15); g.fill(); g.restore();
-    E(g, 80, 73, 61.5, 50.5); ink(g, 3.2);
-    g.lineCap = 'round'; g.strokeStyle = 'rgba(255,253,244,0.92)'; g.lineWidth = 8; g.beginPath(); g.ellipse(80, 73, 46, 36, 0, Math.PI * 1.10, Math.PI * 1.42); g.stroke(); g.lineWidth = 5; g.beginPath(); g.ellipse(80, 73, 46, 36, 0, Math.PI * 1.50, Math.PI * 1.57); g.stroke(); g.fillStyle = 'rgba(255,255,250,0.95)'; E(g, 62, 52, 6, 4.4); g.fill();
-    return (MT.sw = { base, swirl, gloss });
+// ---------------------------------------------------------------- the film's ONE sweet (pcCandy of pc_candy.js) seen from a little above, so that its
+// rounded sugar edge shows below. Sprites are made on first use, one per turn step and tilt step: the swirl turns, the gloss stays with the lantern.
+const MTSPR = {}, MTSR = 62, MTTX = [-0.7, -0.35, 0, 0.35, 0.7], MTTY = [-0.95, -0.7, -0.45, -0.2, 0.15, 0.5];
+function mtSprite(kr, kx, ky) {
+    const key = (kr * 10 + kx) * 10 + ky; if (MTSPR[key]) return MTSPR[key];
+    const c = mkCanvas(176, 176), x = c.getContext('2d'); pcCandy(x, 88, 84, MTSR, { rot: kr / 36 * TAU, tx: MTTX[kx], ty: MTTY[ky], lit: -0.6, refl: 0.35 });
+    return (MTSPR[key] = c);
 }
-// (x, y) the middle of the sweet, r its half width; rot turns the swirl (and rocks the sweet a little); sq squashes it while it tumbles
-const mtCandy = (ctx, x, y, r, i, rot = 0, sq = 1, ang = 0) => {
-    const S = mtSweetParts(), k = r / 62, lean = 0.22 * Math.sin(rot * 1.3 + i);
-    ctx.save(); ctx.translate(x, y); if (sq !== 1) { ctx.rotate(ang); ctx.scale(1, sq); ctx.rotate(-ang); } ctx.rotate(lean); ctx.scale(k, k);
-    ctx.drawImage(S.base, -80, -82); ctx.save(); ctx.translate(0, -9); ctx.scale(1, 0.82); ctx.rotate(rot + i * 0.52); ctx.drawImage(S.swirl, -61, -61, 122, 122); ctx.restore(); ctx.drawImage(S.gloss, -80, -82);
-    ctx.restore();
+const mtNearest = (L, v) => { let b = 0; for (let i = 1; i < L.length; i++) if (Math.abs(L[i] - v) < Math.abs(L[b] - v)) b = i; return b; };
+// (x, y) the middle of its top face, r its radius; rot turns the swirl; tum != null: it is in the air and tumbles (tum = its phase)
+const mtCandy = (ctx, x, y, r, i, rot = 0, tum = null) => {
+    const kr = ((Math.round((rot + i * 0.53) / TAU * 36) % 36) + 36) % 36, air = tum != null;
+    const c = mtSprite(kr, mtNearest(MTTX, air ? 0.38 * Math.sin(tum * 0.9 + i) : 0), mtNearest(MTTY, air ? -0.45 + 0.35 * Math.sin(tum * 0.7 + i * 2.1) : -0.45)), k = r / MTSR;
+    ctx.drawImage(c, x - 88 * k, y - 84 * k, 176 * k, 176 * k);
 };
+// fine sugar dust: a little puff of powder for every knock [t0, x, y, strength]
+function mtDust(ctx, t, list) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let e = 0; e < list.length; e++) { const [q, x, y, k] = list[e], v = t - q; if (v <= 0 || v > 0.34) continue; const fade = (1 - v / 0.34) ** 1.6;
+        for (let i = 0, n = Math.round(5 + 9 * k); i < n; i++) { const h = j => hash(e * 7.7 + i * 3.1 + j), a = -Math.PI * (-0.1 + 1.2 * h(1)), sp = (90 + 420 * h(2)) * (0.6 + k), d = sp * (1 - Math.exp(-v * 11)) / 11;
+            ctx.fillStyle = `rgba(255,240,214,${(0.35 + 0.45 * h(3)) * fade})`; ellipse(ctx, x + Math.cos(a) * d + (h(4) - 0.5) * 30, y + Math.sin(a) * d + 520 * v * v, 1.1 + 2.2 * h(5) * fade, 1 + 1.8 * h(6) * fade); ctx.fill(); }
+        glow(ctx, x, y - 6, 46 + 110 * v, '#ffe6c0', 0.16 * k * fade); }
+    ctx.restore();
+}
 const mtShade = (ctx, x, y, rx, ry, a) => { ctx.fillStyle = rg(ctx, x, y, 0, rx, [[0, `rgba(16,6,8,${a})`], [0.6, `rgba(16,6,8,${a * 0.6})`], [1, 'rgba(16,6,8,0)']]); ctx.save(); ctx.translate(x, y); ctx.scale(1, ry / rx); ctx.translate(-x, -y); ctx.fillRect(x - rx, y - rx, rx * 2, rx * 2); ctx.restore(); };
 
 // the face rig blurs its soft shadows: on a canvas only as large as the head that costs a fifth of what it costs on the frame
@@ -51,7 +51,15 @@ const mtKidHead = (ctx, id, x, y, s, face, Lt, t, o) => mtLocal(ctx, 'mtH' + id 
 const mtNear = (ctx, key, r, dx, dy, paint) => ctx.drawImage(mtSoft(key, W + 240, H + 240, r, x => { x.translate(120, 120); paint(x); }), dx - 120, dy - 120);
 
 // litLayer composites at identity: carry the shot's own camera into it
-const mtLit = (ctx, draw, L) => { const m = ctx.getTransform(); litLayer(ctx, a => { a.setTransform(m); draw(a); }, L); };
+// box [x, y, w, h] (shot units): the same edge lights worked on a canvas no larger than what they light (litLayer takes the whole frame each time)
+function mtLit(ctx, draw, L, box) {
+    const m = ctx.getTransform(); if (!box) { litLayer(ctx, a => { a.setTransform(m); draw(a); }, L); return; }
+    const X = Math.max(0, Math.floor(m.a * box[0] + m.e)), Y = Math.max(0, Math.floor(m.d * box[1] + m.f)), Wd = Math.min(W, Math.ceil(m.a * (box[0] + box[2]) + m.e)) - X, Hd = Math.min(H, Math.ceil(m.d * (box[1] + box[3]) + m.f)) - Y; if (Wd <= 0 || Hd <= 0) return;
+    const A = pooled('mtLitA', Wd, Hd), a = A.getContext('2d'); a.save(); a.setTransform(m.a, m.b, m.c, m.d, m.e - X, m.f - Y); draw(a); a.restore();
+    const rims = (L.rims || []).map(([dx, dy, c, al, bl], i) => { const B = pooled('mtLitB' + i, Wd, Hd), b = B.getContext('2d'); b.drawImage(A, 0, 0); b.globalCompositeOperation = 'destination-out'; if (bl) b.filter = `blur(${bl}px)`; b.drawImage(A, dx, dy); b.filter = 'none'; b.globalCompositeOperation = 'source-in'; b.fillStyle = c; b.fillRect(0, 0, Wd, Hd); return [B, al]; });
+    a.setTransform(1, 0, 0, 1, 0, 0); a.globalCompositeOperation = 'lighter'; for (const [B, al] of rims) { a.globalAlpha = al; a.drawImage(B, 0, 0); } a.globalAlpha = 1; a.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(A, X, Y); ctx.restore();
+}
 
 // ---------------------------------------------------------------- the world behind: painter A's market, blurred, with soft walkers
 function mtFallbackPlate() {
@@ -176,46 +184,99 @@ function mtArmScoop(ctx, grip, th, k, bend, squeeze = 0) {
     }, { rims: [[-5, 3, '#ffb266', 0.24], [5, 1, '#6c86e0', 0.20]] });
     return G;
 }
-// load heaped in the bowl (scoop space)
-const MTSLOT = [[-506, -30], [-444, -12], [-384, -24], [-322, -8], [-266, -30], [-222, -52], [-470, -56], [-410, -50], [-344, -64], [-296, -44], [-244, -88], [-438, -84], [-380, -96], [-312, -104], [-270, -128], [-356, -130], [-304, -156], [-246, -138], [-222, -104], [-528, -48]];
-const MTSIZE = [31, 36, 33, 37, 34, 30, 35, 31, 37, 33, 34, 36, 30, 35, 32, 34, 36, 31, 29, 28];
+// ---------------------------------------------------------------- the sweets loose in the bowl: a small deterministic simulation, run once into a table.
+// It works in scoop space; gravity and the scoop's own acceleration turn with the steel, so the load shifts and knocks when it bites and lifts and
+// slides to the lip as the scoop tips. Two layers (far, near) so that the pile has depth.
+const MTF = [[-620, -80], [-556, -58], [-500, -36], [-440, -18], [-370, -10], [-310, -12], [-262, -22], [-226, -36], [-190, -76]];
+const mtFloor = x => { let i = 0; while (i < MTF.length - 2 && x > MTF[i + 1][0]) i++; const a = MTF[i], b = MTF[i + 1]; return lerp(a[1], b[1], clamp((x - a[0]) / (b[0] - a[0]))); };
+const MTXB = -212, MTGS = 10500;                                      // the back wall of the bowl; gravity inside it
+const mtInv = (grip, th, p) => { const a = th - Math.PI, c = Math.cos(a), s = Math.sin(a), X = p[0] - grip[0], Y = p[1] - grip[1]; return [X * c + Y * s, -X * s + Y * c]; };
+// cfg: t0, t1, pre (settling time before t0), pose(t), items [{r, layer, add, at: screen point | loc: scoop point, v}], gate(t): x of the closed lip or
+// null, out [{t}]: releases over the lip (the foremost sweet goes), kicks [t]: the foremost is jolted loose
+function mtSim(cfg) {
+    const DT = 1 / 600, HZ = 240, n0 = cfg.t0 - cfg.pre, N = Math.ceil((cfg.t1 + 0.02 - n0) / DT);
+    const P = cfg.items.map((q, i) => ({ q, i, r: q.r, layer: q.layer, x: 0, y: 0, vx: 0, vy: 0, a: q.a || 0, st: 0, free: false, taken: false }));
+    const frames = [], knocks = [], spills = [], kicks = (cfg.kicks || []).map(t => ({ t }));
+    const C = t => { const g = cfg.pose(clamp(t, cfg.t0, cfg.t1)); return mtLoc(g.grip, g.th, 1, [-380, -30]); };
+    const front = () => { let b = null; for (const p of P) if (p.st === 1 && !p.taken && (!b || p.x - p.layer * 8 < b.x - b.layer * 8)) b = p; return b; };
+    let next = n0, lastKnock = -1;
+    for (let step = 0; step <= N; step++) {
+        const t = n0 + step * DT, g = cfg.pose(Math.max(t, cfg.t0)), a = g.th - Math.PI, co = Math.cos(a), si = Math.sin(a), h = 1 / 50;
+        let Ax = 0, Ay = 0; if (t > cfg.t0) { const c0 = C(t - h), c1 = C(t), c2 = C(t + h); Ax = (c2[0] - 2 * c1[0] + c0[0]) / (h * h); Ay = (c2[1] - 2 * c1[1] + c0[1]) / (h * h); const m = Math.hypot(Ax, Ay), top = 0.85 * MTGS; if (m > top) { Ax *= top / m; Ay *= top / m; } }
+        const gx = -Ax, gy = MTGS - Ay, lx = gx * co + gy * si, ly = -gx * si + gy * co;
+        for (const p of P) if (p.st === 0 && t >= p.q.add) { p.st = 1; const loc = p.q.at ? mtInv(g.grip, g.th, p.q.at) : p.q.loc; p.x = clamp(loc[0], -505, -250); p.y = p.q.at ? Math.min(mtFloor(p.x) - p.r * 0.4, Math.max(loc[1], -210)) : loc[1]; p.vx = (p.q.v || [0, 0])[0]; p.vy = (p.q.v || [0, 0])[1]; }
+        for (const k of kicks) if (!k.done && t >= k.t) { k.done = true; const p = front(); if (p) { p.free = true; p.taken = true; p.vx = -1500; p.vy = -520; p.y -= 8; } }
+        for (const o of cfg.out || []) {
+            if (!o.p && t >= o.t - 0.08) { o.p = front(); if (o.p) { o.p.taken = true; o.p.free = true; o.p.vx = -560; o.p.vy = -90; } }
+            if (o.p && !o.S && t >= o.t) { o.S = mtLoc(g.grip, g.th, 1, [Math.min(o.p.x, -500), o.p.y]); o.a = o.p.a; o.i = o.p.i; o.p.st = 2; }
+        }
+        for (const p of P) { if (p.st !== 1) continue; p.px = p.x; p.py = p.y; const damp = 1 - 3.2 * DT; p.vx = (p.vx + lx * DT) * damp; p.vy = (p.vy + ly * DT) * damp; p.x += p.vx * DT; p.y += p.vy * DT; p.touch = false; }
+        const gate = cfg.gate ? cfg.gate(t) : null;
+        for (let it = 0; it < 3; it++) {
+            for (let i = 0; i < P.length; i++) { const p = P[i]; if (p.st !== 1) continue;
+                for (let j = i + 1; j < P.length; j++) { const q = P[j]; if (q.st !== 1 || q.layer !== p.layer) continue; const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 0.01, min = (p.r + q.r) * 0.82; if (d >= min) continue;
+                    const nx = dx / d, ny = dy / d, push = (min - d) * 0.5; if (it === 0) { const rel = (p.vx - q.vx) * nx + (p.vy - q.vy) * ny; if (rel > 330 && t > lastKnock + 0.018 && t > cfg.t0) { lastKnock = t; knocks.push({ t, x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, k: clamp((rel - 250) / 900) }); } }
+                    p.x -= nx * push; p.y -= ny * push; q.x += nx * push; q.y += ny * push; p.touch = q.touch = true; } }
+            for (const p of P) { if (p.st !== 1) continue; const f = mtFloor(p.x) - p.r * 0.30, back = MTXB - p.r * 0.75;
+                if (p.y > f && !(p.free && p.x < -530)) { p.y = f; p.touch = true; } if (p.x > back) { p.x = back; p.touch = true; }
+                if (gate != null && !p.free && p.x < gate) p.x = gate; }
+        }
+        for (const p of P) { if (p.st !== 1) continue; p.vx = (p.x - p.px) / DT; p.vy = (p.y - p.py) / DT; const sp = Math.hypot(p.vx, p.vy); if (sp > 2600) { p.vx *= 2600 / sp; p.vy *= 2600 / sp; }
+            if (p.touch) { p.vx *= 1 - 7 * DT; if (Math.abs(p.vx) < 90 && Math.abs(lx) < 0.34 * Math.abs(ly)) p.vx *= 0.82; p.a += (p.x - p.px) / p.r; }
+            if (p.x < -578 || p.y < -520) { p.st = 2; const S = mtLoc(g.grip, g.th, 1, [p.x, p.y]), c0 = C(t - h), c2 = C(t + h); spills.push({ t, i: p.i, r: p.r, a: p.a, x: S[0], y: S[1], vx: p.vx * co - p.vy * si + (c2[0] - c0[0]) / (2 * h), vy: p.vx * si + p.vy * co + (c2[1] - c0[1]) / (2 * h) }); } }
+        if (t >= next - 1e-6) { next += 1 / HZ; const F = new Float32Array(P.length * 4); P.forEach((p, i) => { F[i * 4] = p.x; F[i * 4 + 1] = p.y; F[i * 4 + 2] = p.a; F[i * 4 + 3] = p.st; }); frames.push(F); }
+    }
+    const get = t => { const f = clamp((t - n0) * HZ, 0, frames.length - 1.001), i = Math.floor(f), k = f - i, A = frames[i], B = frames[i + 1], out = [];
+        for (let j = 0; j < P.length; j++) { if (A[j * 4 + 3] !== 1) continue; const b = B[j * 4 + 3] === 1; out.push({ j, x: b ? lerp(A[j * 4], B[j * 4], k) : A[j * 4], y: b ? lerp(A[j * 4 + 1], B[j * 4 + 1], k) : A[j * 4 + 1], a: b ? lerp(A[j * 4 + 2], B[j * 4 + 2], k) : A[j * 4 + 2], layer: P[j].layer, r: P[j].r, p: P[j] }); }
+        return out; };
+    return { get, knocks, spills, out: cfg.out };
+}
+// the load in the bowl, far layer first; each sweet throws its shadow on those beneath. lift(e): a blend from the heap into the bowl
+function mtLoad(ctx, list, g, lift) {
+    for (const e of list.sort((a, b) => a.layer - b.layer || a.y - b.y)) {
+        let p = mtLoc(g.grip, g.th, 1, [e.x + (e.layer ? 0 : 14), e.y - (e.layer ? 0 : 20)]); const q = lift ? lift(e, p) : null; if (q) p = q;
+        mtShade(ctx, p[0] - 5, p[1] + e.r * 0.55, e.r * 1.22, e.r * 0.78, 0.55);
+        mtCandy(ctx, p[0], p[1], e.r, e.j, e.a + (e.p.q.a0 || 0));
+        if (!e.layer) { ctx.fillStyle = 'rgba(46,14,26,0.24)'; ellipse(ctx, p[0], p[1] + e.r * 0.08, e.r * 1.0, e.r * 1.02); ctx.fill(); }
+    }
+}
 
 // ================================================================ S1 · the heap on its wooden tray; the scoop bites and lifts
 const MT1 = { t0: 11.0294, t1: 11.9118, bite: 11.058, lift: 11.4606 };
-const mt1yb = d => lerp(806, 1256, d), mt1r = d => lerp(29, 38, d);
+const mt1yb = d => lerp(806, 1256, d), mt1r = d => lerp(46.4, 50.0, d);                  // pcCandyR of the scooping hand (48), a touch of depth
 const mt1H = (x, d) => 8 + 196 * Math.exp(-(((x - 420) / 320) ** 2)) * Math.exp(-(((d - 0.28) / 0.52) ** 2)) * (d >= 0.5 ? 0.56 : 1) + 46 * Math.exp(-(((x - 840) / 170) ** 2)) * (1 - d * 0.5);
 const mt1surf = (x, d) => mt1yb(d) - mt1H(x, d) - mt1r(d) * 0.3;
 const mt1Pose = t => { const K = [[11.0294, [712, 548, 127]], [11.067, [588, 706, 133], t => t], [11.125, [486, 884, 140], easeOut], [11.23, [436, 934, 154]], [11.36, [406, 938, 168]], [11.44, [412, 952, 171]], [11.4606, [420, 940, 171], easeIn], [11.536, [456, 788, 177], t => t], [11.64, [492, 686, 182], easeOut], [11.76, [508, 640, 184]], [11.9118, [522, 624, 182]]]; const v = track(t, K); return { b: [v[0], v[1]], th: v[2] * mtD }; };
 const mt1Grip = t => { const P = mt1Pose(t), d = mtDir(P.th); return { grip: [P.b[0] - MT_BOWL * d[0], P.b[1] - MT_BOWL * d[1]], th: P.th }; };
-const mt1Slot = (t, j) => { const g = mt1Grip(t); return mtLoc(g.grip, g.th, 1, MTSLOT[j]); };
 function mt1Build() {
     if (MT.s1) return MT.s1;
-    const R = 9, all = []; let id = 0;
-    for (let k = 0; k < R; k++) { const d = k / (R - 1), r = mt1r(d), yb = mt1yb(d), xl = lerp(130, 34, d), xr = lerp(950, 1052, d); for (let x = xl + r * (0.4 + (k % 2) * 0.8); x < xr - r * 0.5; x += r * (1.62 + 0.3 * hash(k * 31 + x * 0.013))) { const H = mt1H(x, d), n = Math.max(1, Math.round(H / (r * 0.98))); for (let l = 0; l < n; l++) { const h = hash(id * 7.3 + 1), h2 = hash(id * 3.1 + 2); all.push({ d, k, r: r * (0.84 + 0.30 * hash(id * 11.3 + 4)), sh: n > 1 ? 1 - l / (n - 1) : 0, x: x + (h - 0.5) * r * 0.55 + (l % 2) * r * 0.42, y: yb - r * 0.3 - l * (H / n) + (h2 - 0.5) * r * 0.3, i: id % 12, rot: (hash(id * 5.7) - 0.5) * 6, top: l === n - 1, id: id++ }); } } }
+    const R = 8, all = []; let id = 0;
+    for (let k = 0; k < R; k++) { const d = k / (R - 1), r = mt1r(d), yb = mt1yb(d), xl = lerp(130, 34, d), xr = lerp(950, 1052, d); for (let x = xl + r * (0.3 + (k % 2) * 0.82); x < xr - r * 0.3; x += r * (1.64 + 0.2 * hash(k * 31 + x * 0.013))) { const H = mt1H(x, d), n = Math.max(1, Math.round(H / (r * 0.98))); for (let l = 0; l < n; l++) { const h = hash(id * 7.3 + 1), h2 = hash(id * 3.1 + 2); all.push({ d, k, r: r * (0.97 + 0.06 * hash(id * 11.3 + 4)), sh: n > 1 ? 1 - l / (n - 1) : 0, x: x + (h - 0.5) * r * 0.34 + (l % 2) * r * 0.42, y: yb - r * 0.3 - l * (H / n) + (h2 - 0.5) * r * 0.26, i: id % 12, rot: (hash(id * 5.7) - 0.5) * 6, top: l === n - 1, id: id++ }); } } }
     // the ones the scoop gathers (along the nose's path) and the ones it throws aside
-    const tops = all.filter(c => c.top || c.d >= 0.25);
-    const gather = tops.filter(c => (c.top || c.sh < 0.35) && c.d >= 0.1 && c.d <= 0.45 && c.x > 245 && c.x < 560).sort((a, b) => b.x - a.x).filter((c, n) => n % 3 !== 2).slice(0, 20);
-    const slotOrder = [4, 5, 3, 9, 10, 2, 8, 14, 13, 1, 7, 12, 17, 16, 0, 6, 11, 15, 18, 19];
-    gather.forEach((c, n) => { c.gather = { t: 11.075 + (560 - c.x) / 315 * 0.21, j: slotOrder[n] }; });
-    const thrown = all.filter(c => !c.gather && c.top && c.d >= 0.1 && c.d <= 0.65 && c.x > 320 && c.x < 620).sort((a, b) => Math.abs(a.x - 460) - Math.abs(b.x - 460)).slice(0, 15);
-    thrown.forEach((c, n) => { const h = k => hash(c.id * 2.9 + k), side = c.x < 452 ? -1 : 1, t0 = 11.052 + h(1) * 0.045; c.sim = mtFall({ t0, x: c.x, y: c.y, vx: side * (240 + 720 * h(2)) * (n % 4 === 0 ? 1.25 : 1), vy: -(1150 + 1500 * h(3)), rot: c.rot, w: side * (8 + 16 * h(4)), r: c.r }, x => Math.min(mt1surf(clamp(x, 60, 1030), c.d), 1300), 1.0); c.t0 = t0; });
-    const burst = all.filter(c => !c.gather && c.top && !c.sim && c.d >= 0.25 && c.d <= 0.65 && c.x > 250 && c.x < 600).sort((a, b) => hash(a.id * 1.7) - hash(b.id * 1.7)).slice(0, 8);
-    burst.forEach((c, n) => { const h = k => hash(c.id * 4.3 + k), side = c.x < 420 ? -1 : 1, t0 = 11.461 + h(1) * 0.02; c.sim = mtFall({ t0, x: c.x, y: c.y, vx: side * (120 + 380 * h(2)), vy: -(900 + 1100 * h(3)), rot: c.rot, w: side * (6 + 14 * h(4)), r: c.r }, x => Math.min(mt1surf(clamp(x, 60, 1030), c.d), 1300), 0.6); c.t0 = t0; thrown.push(c); });
+    const gather = all.filter(c => (c.top || c.sh < 0.55) && c.d >= 0.1 && c.d <= 0.6 && c.x > 230 && c.x < 600).sort((a, b) => (b.top - a.top) || (b.x - a.x)).slice(0, 13).sort((a, b) => b.x - a.x);
+    gather.forEach((c, n) => { c.gather = { t: 11.072 + clamp((590 - c.x) / 350) * 0.22 + n * 0.0035, n }; });
+    const thrown = all.filter(c => !c.gather && c.top && c.d >= 0.1 && c.d <= 0.7 && c.x > 300 && c.x < 660).sort((a, b) => Math.abs(a.x - 460) - Math.abs(b.x - 460)).slice(0, 9);
+    thrown.forEach((c, n) => { const h = k => hash(c.id * 2.9 + k), side = c.x < 452 ? -1 : 1, t0 = 11.052 + h(1) * 0.045; c.sim = mtFall({ t0, x: c.x, y: c.y, vx: side * (230 + 640 * h(2)) * (n % 4 === 0 ? 1.25 : 1), vy: -(1100 + 1300 * h(3)), rot: c.rot, w: side * (7 + 13 * h(4)), r: c.r }, x => Math.min(mt1surf(clamp(x, 60, 1030), c.d), 1290), 1.0); c.t0 = t0; });
+    const burst = all.filter(c => !c.gather && c.top && !c.sim && c.d >= 0.25 && c.d <= 0.7 && c.x > 240 && c.x < 620).sort((a, b) => hash(a.id * 1.7) - hash(b.id * 1.7)).slice(0, 4);
+    burst.forEach((c, n) => { const h = k => hash(c.id * 4.3 + k), side = c.x < 420 ? -1 : 1, t0 = 11.461 + h(1) * 0.02; c.sim = mtFall({ t0, x: c.x, y: c.y, vx: side * (120 + 340 * h(2)), vy: -(800 + 900 * h(3)), rot: c.rot, w: side * (6 + 12 * h(4)), r: c.r }, x => Math.min(mt1surf(clamp(x, 60, 1030), c.d), 1290), 0.6); c.t0 = t0; thrown.push(c); });
     // a few are shouldered up over the lip as the nose goes under them, ride there, and tumble when the scoop breaks out
-    const LIP = [[-556, -34, 11.135], [-512, -12, 11.15], [-468, 8, 11.17], [-540, -70, 11.19], [-418, 22, 11.20], [-486, -44, 11.23]];
-    const ride = [], pool = all.filter(c => !c.gather && !c.sim && c.top && c.d >= 0.4 && c.d <= 0.65 && c.x > 150 && c.x < 470).sort((a, b) => a.x - b.x);
-    LIP.forEach(([lx, ly, t0], n) => { const c = pool[n * 2 % pool.length]; if (!c || c.ride) return; const R = { c, t: t0, lx, ly, n }; c.ride = R; ride.push(R); });
-    // two of them drop back into the hollow on the lift, the others slide down into the bowl
-    for (const R of ride) if (R.n % 3 !== 2) { const tf = 11.50 + R.n * 0.034, p = mtLoc(mt1Grip(tf).grip, mt1Grip(tf).th, 1, [R.lx, R.ly]), d = 0.55 + 0.02 * R.n; R.tf = tf; R.sim = mtFall({ t0: tf, x: p[0], y: p[1], vx: -240 + 90 * R.n, vy: -160 - 40 * R.n, rot: R.c.rot, w: -8 + 4 * R.n, r: R.c.r }, x => mt1surf(clamp(x, 60, 1030), d) + 40, 0.7); }
-    // the ones that spill off during the lift
-    const drops = [[19, 11.515, -330, -120], [0, 11.575, -420, -40], [5, 11.625, 300, -360], [18, 11.685, -260, -260], [11, 11.79, -200, -80]].map(([j, t0, vx, vy], n) => { const p = mt1Slot(t0, j), d = [0.55, 0.64, 0.45, 0.6, 0.7][n]; return { j, t0, d, i: (j * 5 + 3) % 12, r: 34, sim: mtFall({ t0, x: p[0], y: p[1], vx, vy, rot: j, w: vx / 30, r: 34 }, x => mt1surf(clamp(x, 60, 1030), d), 0.9) }; });
-    return (MT.s1 = { all, gather, thrown, drops, ride });
+    const LIP = [[-560, -30, 11.135], [-496, 14, 11.17], [-560, -84, 11.20], [-470, -44, 11.23]];
+    const ride = [], pool = all.filter(c => !c.gather && !c.sim && c.top && c.d >= 0.4 && c.d <= 0.7 && c.x > 140 && c.x < 480).sort((a, b) => a.x - b.x);
+    LIP.forEach(([lx, ly, t0], n) => { const c = pool[n * 2 % pool.length]; if (!c || c.ride) return; const Q = { c, t: t0, lx, ly, n }; c.ride = Q; ride.push(Q); });
+    for (const Q of ride) if (Q.n % 3 !== 2) { const tf = 11.50 + Q.n * 0.034, g = mt1Grip(tf), p = mtLoc(g.grip, g.th, 1, [Q.lx, Q.ly]), d = 0.55 + 0.03 * Q.n; Q.tf = tf; Q.sim = mtFall({ t0: tf, x: p[0], y: p[1], vx: -250 + 90 * Q.n, vy: -160 - 40 * Q.n, rot: Q.c.rot, w: -7 + 3 * Q.n, r: Q.c.r }, x => mt1surf(clamp(x, 60, 1030), d) + 30, 0.7); }
+    // the loose load: what comes in over the lip knocks about in the bowl (nose buried: the heap closes the lip until the lift)
+    const sim = mtSim({ t0: MT1.t0, t1: MT1.t1, pre: 0, pose: mt1Grip, gate: t => t < MT1.lift - 0.02 ? -500 : -544 + 30 * smooth((t - MT1.lift) / 0.2),
+        items: gather.map((c, n) => ({ r: c.r, layer: n % 3 === 1 ? 0 : 1, add: c.gather.t, at: [c.x, c.y], v: [520, -260 - 40 * (n % 3)], a0: c.rot, c })), kicks: [11.505, 11.628] });
+    const spills = sim.spills.map((s, n) => { const d = 0.55 + 0.1 * (n % 3); return { t: s.t, r: s.r, i: s.i, sim: mtFall({ t0: s.t, x: s.x, y: s.y, vx: s.vx, vy: s.vy, rot: s.a, w: s.vx / 60, r: s.r }, x => mt1surf(clamp(x, 60, 1030), d), 0.9) }; });
+    const dust = sim.knocks.map(k => { const g = mt1Grip(k.t), p = mtLoc(g.grip, g.th, 1, [k.x, k.y]); return [k.t, p[0], p[1], k.k * 0.8]; });
+    for (const s of spills) { const q = s.sim.land; if (q != null) { const p = s.sim(q); dust.push([q, p.x, p.y + s.r * 0.4, 0.7]); } }
+    return (MT.s1 = { all, gather, thrown, ride, sim, spills, dust });
 }
 // one sweet of the heap: its contact shadow, itself, and how deep in the pile it lies
-function mt1One(ctx, c, x, y, sh, rot, sq = 1, ang = 0, shadow = 1) {
-    if (shadow) { ctx.fillStyle = 'rgba(18,6,10,0.55)'; ellipse(ctx, x - 6, y + c.r * 0.50, c.r * 1.08, c.r * 0.84); ctx.fill(); }
-    mtCandy(ctx, x, y, c.r, c.i, rot, sq, ang);
-    if (sh > 0.03) { ctx.fillStyle = `rgba(42,12,22,${Math.min(0.66, sh)})`; ellipse(ctx, x, y + c.r * 0.03, c.r * 1.02, c.r * 0.99); ctx.fill(); }
+function mt1One(ctx, c, x, y, sh, rot, tum = null, shadow = 1) {
+    if (shadow) { ctx.fillStyle = 'rgba(18,6,10,0.55)'; ellipse(ctx, x - 6, y + c.r * 0.52, c.r * 1.06, c.r * 0.82); ctx.fill(); }
+    mtCandy(ctx, x, y, c.r, c.i, rot, tum);
+    if (sh > 0.03) { ctx.fillStyle = `rgba(42,12,22,${Math.min(0.66, sh)})`; ellipse(ctx, x, y + c.r * 0.09, c.r * 1.02, c.r * 1.05); ctx.fill(); }
 }
 // the light over the whole mound: warm on the crest that faces the lantern, cool and dark down the flanks
 function mt1Light(x) {
@@ -228,7 +289,7 @@ const MTCR = { x: 398, y: 878, rx: 206, ry: 104 };
 function mt1Dent(c, dig) {
     const ex = (c.x - MTCR.x) / MTCR.rx, ey = (c.y - MTCR.y) / MTCR.ry, q = ex * ex + ey * ey, v = 0.5 + 0.5 * noise1(c.x / 64 + c.y / 41, 7), h = hash(c.id * 9.1 + 3);
     let x = c.x, y = c.y, sh = c.sh * 0.34 + clamp((v - 0.45) * 0.7 + (h < 0.3 ? 0.12 : 0)) * 0.5, sink = 0;
-    if (q < 1) { const k = Math.pow(1 - q, 0.6); y += (104 * k + 10 * (h - 0.5)) * dig; x -= ex * 26 * k * dig; sh += 0.3 * k * dig; sink = k * dig; }
+    if (q < 1) { const k = Math.pow(1 - q, 0.6); y += (62 * k + 10 * (h - 0.5)) * dig; x -= ex * 26 * k * dig; sh += 0.3 * k * dig; sink = k * dig; }
     else if (q < 2.1) { const k = 1 - (q - 1) / 1.1, fr = c.x < MTCR.x ? 1 : 0.5; y -= 36 * k * fr * dig * (0.6 + h); x -= (c.x < MTCR.x ? 20 : -8) * k * dig; sh -= 0.12 * k * dig; }
     return { x, y, sh, sink };
 }
@@ -239,10 +300,10 @@ function mt1Half(ctx, key, t, lo, hi) {
         if (c.d < lo || c.d >= hi) continue;
         if (c.gather && t >= c.gather.t) continue;
         if (c.ride && t >= c.ride.t) continue;
-        if (c.sim && t >= c.t0) { const p = c.sim(t); if (!p.air) mtShade(x, p.x - 4, p.y + c.r * 0.6, c.r * 1.3, c.r * 0.7, 0.55); mt1One(x, c, p.x, p.y, 0, p.a, p.air ? 0.74 + 0.26 * Math.abs(Math.cos(p.a * 0.9)) : 1, p.a * 0.5, 0); continue; }
+        if (c.sim && t >= c.t0) { const p = c.sim(t); if (!p.air) mtShade(x, p.x - 4, p.y + c.r * 0.6, c.r * 1.3, c.r * 0.7, 0.55); mt1One(x, c, p.x, p.y, 0, p.a, p.air ? p.a : null, 0); continue; }
         const p = mt1Dent(c, dig);
         // the middle of the hollow is really emptied: those sweets go under the steel and out of sight, the wood shows
-        const qi = ((c.x - MTCR.x) / MTCR.rx) ** 2 + ((c.y - MTCR.y) / MTCR.ry) ** 2, gone = qi < 0.62 ? smooth(clamp((dig - 0.30 - 0.3 * hash(c.id * 5.3)) / 0.4)) : 0;
+        const qi = ((c.x - MTCR.x) / MTCR.rx) ** 2 + ((c.y - MTCR.y) / MTCR.ry) ** 2, gone = qi < 0.62 && c.sh < 0.3 && hash(c.id * 2.3) < 0.8 ? smooth(clamp((dig - 0.30 - 0.3 * hash(c.id * 5.3)) / 0.4)) : 0;
         if (gone > 0.97) continue;
         mt1One(x, p.sink > 0.4 || gone > 0 ? Object.assign({}, c, { r: c.r * (1 - 0.16 * p.sink) * (1 - gone) }) : c, p.x, p.y, p.sh, c.rot);
         { const ex = (c.x - MTCR.x) / MTCR.rx, ey = (c.y - MTCR.y) / MTCR.ry, q = ex * ex + ey * ey; if (dig > 0 && q >= 1 && q < 1.9 && ey > 0.25 && c.top) { x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = `rgba(150,96,40,${0.42 * dig * (1.9 - q)})`; ellipse(x, p.x, p.y - c.r * 0.14, c.r * 0.9, c.r * 0.66); x.fill(); x.restore(); } }
@@ -281,33 +342,24 @@ function mtS1(ctx, t) {
     ctx.drawImage(mt1Stall(), 0, 0); mtFlicker(ctx, t, 420, 214, 260, 0.34);
     ctx.drawImage(mt1Under(), 0, 0);
     mt1Half(ctx, 'mt1A', t, 0, 0.45);
-    const inBowl = [];
-    for (const c of S.gather) { const q = (t - c.gather.t) / 0.085; if (q > 0) inBowl.push({ j: c.gather.j, q: clamp(q), c, i: c.i, rot: c.rot }); }
     // the shadow of the scoop on the sweets
     { const P = mt1Pose(t), h = clamp((920 - P.b[1]) / 320); mtShade(ctx, P.b[0] - 30, 960 + h * 30, 220 - 40 * h, 82 - 20 * h, 0.62 - 0.3 * h); }
     mtFrame(ctx, g.grip, g.th, 1, () => mtBowlBack(ctx));
-    // the load: sweets that came in over the lip, each with the shadow it throws on the ones beneath
-    const dropped = new Set(S.drops.filter(d => t >= d.t0).map(d => d.j));
-    const shake = t > MT1.lift ? Math.exp(-(t - MT1.lift) / 0.14) : 0, settle = smooth((t - 11.62) / 0.28);
-    for (const e of inBowl.sort((a, b) => MTSLOT[a.j][1] - MTSLOT[b.j][1])) {
-        if (dropped.has(e.j)) continue; const h = hash(e.j * 9.1), R = MTSIZE[e.j] + 1, sl = [MTSLOT[e.j][0], MTSLOT[e.j][1]];
-        if (h > 0.62 && sl[1] < -80) { sl[0] -= 46 * settle * h; sl[1] += 30 * settle * h; }          // the top ones slide as the scoop comes level
-        const s0 = mtLoc(g.grip, g.th, 1, sl); let p = s0; if (e.q < 1) { const k = smooth(e.q); p = [lerp(e.c.x, s0[0], k), lerp(e.c.y, s0[1], k) - 34 * Math.sin(Math.PI * k)]; } else p = [s0[0] + 3 * shake * Math.sin(t * 46 + h * 9), s0[1] - 22 * shake * h * Math.abs(Math.sin((t - MT1.lift) * 30 + h * 3))];
-        mtShade(ctx, p[0] - 5, p[1] + R * 0.5, R * 1.25, R * 0.8, 0.6 * e.q);
-        mtCandy(ctx, p[0], p[1], lerp(e.c.r, R, e.q), e.i, e.rot + e.q * 2 + 0.25 * shake * Math.sin(t * 38 + e.j) + 2.6 * settle * (h > 0.62 && sl[1] < -60 ? 1 : 0));
-    }
+    // the load: each one is scooped up off the heap into its place among the others, and then is the simulation's
+    mtLoad(ctx, S.sim.get(t), g, (e, p) => { const c = e.p.q.c, q = (t - c.gather.t) / 0.085; if (q >= 1) return null; const k = smooth(clamp(q)); return [lerp(c.x, p[0], k), lerp(c.y, p[1], k) - 34 * Math.sin(Math.PI * k)]; });
     mtFrame(ctx, g.grip, g.th, 1, () => mtBowlFront(ctx));
     mt1Half(ctx, 'mt1B', t, 0.45, 9);
     ctx.drawImage(mt1Over(), 0, 0);
     // the sweets riding on the lip: the nose is under them
     for (const R of S.ride) { if (t < R.t) continue; const c = R.c;
-        if (R.sim && t >= R.tf) { const p = R.sim(t); if (!p.air) mtShade(ctx, p.x - 4, p.y + c.r * 0.6, c.r * 1.3, c.r * 0.7, 0.55); mtCandy(ctx, p.x, p.y, c.r, c.i, p.a, p.air ? 0.74 + 0.26 * Math.abs(Math.cos(p.a)) : 1, p.a * 0.5); continue; }
-        const q = smooth((t - R.t) / 0.09), slide = R.sim ? 0 : smooth((t - 11.49) / 0.16), L = mtLoc(g.grip, g.th, 1, [lerp(R.lx, -360 + 40 * R.n, slide), lerp(R.ly, -84, slide)]), x = lerp(c.x, L[0], q), y = lerp(c.y, L[1], q) - 30 * Math.sin(Math.PI * q);
+        if (R.sim && t >= R.tf) { const p = R.sim(t); if (!p.air) mtShade(ctx, p.x - 4, p.y + c.r * 0.6, c.r * 1.3, c.r * 0.7, 0.55); mtCandy(ctx, p.x, p.y, c.r, c.i, p.a, p.air ? p.a : null); continue; }
+        const q = smooth((t - R.t) / 0.09), slide = R.sim ? 0 : smooth((t - 11.49) / 0.16), L = mtLoc(g.grip, g.th, 1, [lerp(R.lx, -380 + 40 * R.n, slide), lerp(R.ly, -92, slide)]), x = lerp(c.x, L[0], q), y = lerp(c.y, L[1], q) - 30 * Math.sin(Math.PI * q);
         mtShade(ctx, x - 5, y + c.r * 0.55, c.r * 1.2, c.r * 0.75, 0.55); mtCandy(ctx, x, y, c.r, c.i, c.rot + q * 2.4 + slide * 3); }
-    // sweets that slip off the rim
-    for (const d of S.drops) { if (t < d.t0) continue; const p = d.sim(t); if (!p.air) mtShade(ctx, p.x - 4, p.y + 20, 44, 24, 0.55); mtCandy(ctx, p.x, p.y, d.r, d.i, p.a, p.air ? 0.74 + 0.26 * Math.abs(Math.cos(p.a)) : 1, p.a * 0.5); }
-    // sugar dust where the metal bites
-    for (const [q, x0, y0, n] of [[MT1.bite, 440, 836, 30], [MT1.lift, 340, 880, 22]]) { const v = t - q; if (v <= 0 || v > 0.3) continue; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < n; i++) { const h = k => hash(i * 4.1 + k + q), a = -Math.PI * (0.1 + 0.8 * h(1)), sp = 500 + 900 * h(2), x = x0 + (h(3) - 0.5) * 120 + Math.cos(a) * sp * v, y = y0 + Math.sin(a) * sp * v + 0.5 * MTG * 0.4 * v * v; ctx.fillStyle = `rgba(255,240,214,${0.8 * (1 - v / 0.3)})`; ellipse(ctx, x, y, 2 + 2.6 * h(4), 2 + 2 * h(5)); ctx.fill(); } ctx.restore(); }
+    // sweets that go over the rim
+    for (const s of S.spills) { if (t < s.t) continue; const p = s.sim(t); if (!p.air) mtShade(ctx, p.x - 4, p.y + 24, 56, 30, 0.55); mtCandy(ctx, p.x, p.y, s.r, s.i, p.a, p.air ? p.a : null); }
+    // sugar dust where the metal bites, and where sugar knocks on sugar
+    for (const [q, x0, y0, n] of [[MT1.bite, 440, 836, 34], [MT1.lift, 340, 880, 26]]) { const v = t - q; if (v <= 0 || v > 0.3) continue; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < n; i++) { const h = k => hash(i * 4.1 + k + q), a = -Math.PI * (0.1 + 0.8 * h(1)), sp = 500 + 900 * h(2), x = x0 + (h(3) - 0.5) * 120 + Math.cos(a) * sp * v, y = y0 + Math.sin(a) * sp * v + 0.5 * MTG * 0.4 * v * v; ctx.fillStyle = `rgba(255,240,214,${0.8 * (1 - v / 0.3)})`; ellipse(ctx, x, y, 1.6 + 2.6 * h(4), 1.6 + 2 * h(5)); ctx.fill(); } glow(ctx, x0, y0 - 30, 130 + 300 * v, '#ffe6c0', 0.2 * (1 - v / 0.3)); ctx.restore(); }
+    mtDust(ctx, t, S.dust);
     mtArmScoop(ctx, g.grip, g.th, 1, 0.42, clamp((t - MT1.bite) / 0.06) * (1 - 0.4 * smooth((t - 11.62) / 0.2)));
     mtPool(ctx, 620, 780, 1100, 0.55);
     mtMotes(ctx, t, 3, 0, 120, 900, 700, 34, 0.42);
@@ -320,29 +372,55 @@ const MTWRAP = { f: [[-0.05, 0.30, 0.85, 0.75], [0, 0.32, 0.92, 0.80], [0.04, 0.
 const MTLOOSE = { f: [[-0.09, 0.16, 0.34, 0.24], [0, 0.20, 0.40, 0.28], [0.07, 0.26, 0.46, 0.32], [0.16, 0.34, 0.50, 0.34]], th: [0.75, 0.4, 0.8, 0.14, 0.16] };
 
 // ================================================================ the paper cone (ours: open mouth seen from a little above, its own back and front)
-// (0,0) = the middle of the mouth, rx/ry the mouth ellipse, len down to the point; tip = sideways shift of the point
+// (0,0) = the middle of the mouth, rx/ry the mouth ellipse, len down to the point; tip = sideways shift of the point. The paper gives:
+// o.press [[x, y, depth]] fingers bending it in; o.fill 0..1 the load bellying the wall; o.hits [{v: age, side, u: height 0..1, k}] each sweet that
+// lands; o.sag / o.swing the point under the weight. Every outline point, seam and crease goes through the same warp.
+function mtConeWarp(o) {
+    const rx = o.rx || 200, len = o.len || 470, hits = o.hits || [], press = o.press || [], fill = o.fill || 0, sag = o.sag || 0, swing = o.swing || 0, k = rx / 200;
+    return (x, y) => {
+        const u = clamp(y / len), half = rx * (1 - 0.86 * u) + 10, s = clamp(x / half, -1.3, 1.3);
+        let out = fill * 17 * k * Math.sin(Math.PI * clamp(u * 1.2 + 0.04)), dy = sag * u * u;
+        for (const h of hits) { const w = Math.exp(-(((u - h.u) / 0.17) ** 2)), m = 0.35 + 0.65 * clamp(0.5 + 0.7 * s * h.side); out += h.k * k * w * m; if (u < 0.06) dy += h.k * 0.45 * k * Math.exp(-(((x - h.side * rx * 0.6) / (rx * 0.3)) ** 2)); }
+        let dx = Math.sign(x) * out * clamp(Math.abs(s) * 1.5) + swing * u * u;
+        for (const [px, py, d] of press) { const w = Math.exp(-(((x - px) ** 2 + (y - py) ** 2) / (2 * (46 * k + 14) ** 2))); dx -= clamp(px / (rx * 0.25), -1, 1) * d * w; dy += Math.abs(d) * 0.42 * w; }
+        return [x + dx, y + dy];
+    };
+}
+const mtBez = (a, b, c, d, n) => [...Array(n + 1)].map((_, i) => { const u = i / n, v = 1 - u; return [v * v * v * a[0] + 3 * v * v * u * b[0] + 3 * v * u * u * c[0] + u * u * u * d[0], v * v * v * a[1] + 3 * v * v * u * b[1] + 3 * v * u * u * c[1] + u * u * u * d[1]]; });
 function mtCone(ctx, x, y, rot, o, contents) {
-    const rx = o.rx || 200, ry = o.ry || 52, len = o.len || 470, tip = o.tip ?? 30, cr = o.crush || 0, c = ['#c69a66', '#e8c592', '#7a5432'];
+    const rx = o.rx || 200, ry = o.ry || 52, len = o.len || 470, tip = o.tip ?? 30, cr = o.crush || 0, c = ['#c69a66', '#e8c592', '#7a5432'], W = mtConeWarp(o), k = rx / 200;
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-    const zig = (a0, a1, n, lift, seed) => [...Array(n + 1)].map((_, i) => { const a = lerp(a0, a1, i / n), j = (i % 2 ? lift : -lift * 0.35) * (i && i < n ? 1 : 0) + (hash(seed + i) - 0.5) * 6; return [Math.cos(a) * rx * (1 + 0.012 * Math.sin(i * 5)), Math.sin(a) * ry - j]; });
-    const back = zig(Math.PI, TAU, 14, 15, 3), front = zig(0, Math.PI, 16, 11, 40);
-    if (o.pass !== 'front') { ctx.beginPath(); back.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); front.forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = lg(ctx, 0, -ry, 0, ry, [[0, '#a87c4c'], [0.55, '#5e3c22'], [1, '#2c180c']]); ctx.fill(); ink(ctx, 4.5);
-        ctx.strokeStyle = 'rgba(56,32,14,0.6)'; ctx.lineWidth = 3; for (let i = 1; i < 7; i++) { const a = Math.PI + i * Math.PI / 7; ctx.beginPath(); ctx.moveTo(Math.cos(a) * rx * 0.96, Math.sin(a) * ry * 0.9); ctx.lineTo(Math.cos(a) * rx * 0.55, 26); ctx.stroke(); } }
+    const zig = (a0, a1, n, lift, seed) => [...Array(n + 1)].map((_, i) => { const a = lerp(a0, a1, i / n), j = (i % 2 ? lift : -lift * 0.35) * (i && i < n ? 1 : 0) + (hash(seed + i) - 0.5) * 6 * k; return W(Math.cos(a) * rx * (1 + 0.012 * Math.sin(i * 5)), Math.sin(a) * ry - j); });
+    const back = zig(Math.PI, TAU, 14, 15 * k, 3), front = zig(0, Math.PI, 16, 11 * k, 40);
+    const poly_ = P => P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    const wl = (pts, w, style) => { ctx.strokeStyle = style; ctx.lineWidth = w; ctx.beginPath(); poly_(pts.map(p => W(p[0], p[1]))); ctx.stroke(); };
+    if (o.pass !== 'front') { ctx.beginPath(); poly_(back); front.forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = lg(ctx, 0, -ry, 0, ry, [[0, '#a87c4c'], [0.55, '#5e3c22'], [1, '#2c180c']]); ctx.fill(); ink(ctx, 4.5 * Math.sqrt(k) + 0.4);
+        for (let i = 1; i < 7; i++) { const a = Math.PI + i * Math.PI / 7; wl([[Math.cos(a) * rx * 0.96, Math.sin(a) * ry * 0.9], [Math.cos(a) * rx * 0.55, 26 * k]], 3, 'rgba(56,32,14,0.6)'); } }
     if (contents) { ctx.save(); ctx.rotate(-rot); ctx.translate(-x, -y); contents(ctx); ctx.restore(); }
     if (o.pass !== 'back') {
-        const F = () => { ctx.beginPath(); front.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.bezierCurveTo(-rx * (0.82 - 0.1 * cr), len * 0.24, -rx * 0.42 + tip, len * 0.72, tip - 8, len); ctx.quadraticCurveTo(tip + 2, len + 12, tip + 14, len - 4); ctx.bezierCurveTo(rx * 0.44 + tip, len * 0.7, rx * (0.83 - 0.1 * cr), len * 0.22, front[0][0], front[0][1]); ctx.closePath(); };
-        F(); ctx.fillStyle = lg(ctx, -rx, 0, rx, len * 0.2, [[0, '#8e6a46'], [0.22, c[0]], [0.6, c[1]], [0.82, c[0]], [1, c[2]]]); ctx.fill(); ink(ctx, 5);
-        ctx.save(); F(); ctx.clip();
-        // the overlap seam of the twisted cone and its creases
-        ctx.fillStyle = 'rgba(80,48,22,0.34)'; ctx.beginPath(); ctx.moveTo(rx * 0.36, ry); ctx.bezierCurveTo(rx * 0.2, len * 0.3, tip + 20, len * 0.7, tip + 6, len); ctx.lineTo(rx + 40, len * 0.3); ctx.lineTo(rx, 0); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,232,190,0.6)'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(rx * 0.44, ry * 0.9); ctx.bezierCurveTo(rx * 0.2, len * 0.3, tip + 20, len * 0.7, tip + 6, len); ctx.stroke();
-        const r = rngFrom(61); for (let i = 0; i < 20; i++) { const u = r(), yy = ry + r() * len * 0.62, X = (u - 0.5) * rx * 1.7 * (1 - yy / len), l = 22 + r() * 80; ctx.strokeStyle = r() < 0.55 ? 'rgba(96,60,30,0.45)' : 'rgba(255,236,200,0.45)'; ctx.lineWidth = 1.5 + r() * 2; ctx.beginPath(); ctx.moveTo(X, yy); ctx.lineTo(X + (r() - 0.5) * 40, yy + l * 0.5); ctx.lineTo(X + (r() - 0.5) * 46, yy + l); ctx.stroke(); }
-        for (let i = 0; i < 240; i++) { ctx.fillStyle = r() < 0.5 ? 'rgba(90,56,28,0.3)' : 'rgba(255,238,206,0.3)'; ellipse(ctx, (r() - 0.5) * rx * 2, r() * len, 1 + r() * 1.8, 1 + r()); ctx.fill(); }
-        if (cr > 0) for (const [X, Y, a] of (o.pinch || [])) { ctx.fillStyle = rg(ctx, X, Y, 2, 80, [[0, `rgba(70,40,18,${0.5 * cr})`], [1, 'rgba(70,40,18,0)']]); ctx.fillRect(X - 90, Y - 90, 180, 180); ctx.strokeStyle = `rgba(80,48,22,${0.75 * cr})`; ctx.lineWidth = 3; for (let k = 0; k < 5; k++) { const q = a + (k - 2) * 0.42; ctx.beginPath(); ctx.moveTo(X + Math.cos(q) * 20, Y + Math.sin(q) * 20); ctx.lineTo(X + Math.cos(q) * (50 + 36 * cr + 10 * (k % 2)), Y + Math.sin(q) * (50 + 36 * cr)); ctx.stroke(); } }
+        const L = mtBez([-rx, 0], [-rx * (0.82 - 0.1 * cr), len * 0.24], [-rx * 0.42 + tip, len * 0.72], [tip - 8 * k, len], 22), R = mtBez([tip + 14 * k, len - 4], [rx * 0.44 + tip, len * 0.7], [rx * (0.83 - 0.1 * cr), len * 0.22], [rx, 0], 22);
+        const side = L.slice(1).concat([[tip + 2, len + 12 * k]], R.slice(0, -1)).map(p => W(p[0], p[1]));
+        const F = () => { ctx.beginPath(); poly_(front); side.forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); };
+        F(); ctx.fillStyle = lg(ctx, -rx, 0, rx, len * 0.2, [[0, '#8e6a46'], [0.22, c[0]], [0.6, c[1]], [0.82, c[0]], [1, c[2]]]); ctx.fill(); ink(ctx, 5 * Math.sqrt(k) + 0.3);
+        ctx.save(); F(); ctx.clip(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        // the overlap seam of the twisted cone
+        const seam = mtBez([rx * 0.44, ry * 0.9], [rx * 0.2, len * 0.3], [tip + 20 * k, len * 0.7], [tip + 6, len], 14);
+        ctx.fillStyle = 'rgba(80,48,22,0.34)'; ctx.beginPath(); poly_(seam.map(p => W(p[0] - 8 * k, p[1]))); ctx.lineTo(rx + 60, len * 0.3); ctx.lineTo(rx + 20, 0); ctx.closePath(); ctx.fill();
+        wl(seam, 3.5 * Math.sqrt(k) + 0.3, 'rgba(255,232,190,0.6)');
+        const r = rngFrom(61); for (let i = 0; i < 20; i++) { const u = r(), yy = ry + r() * len * 0.62, X = (u - 0.5) * rx * 1.7 * (1 - yy / len), l = (22 + r() * 80) * k; wl([[X, yy], [X + (r() - 0.5) * 40 * k, yy + l * 0.5], [X + (r() - 0.5) * 46 * k, yy + l]], 1.5 + r() * 2 * k, r() < 0.55 ? 'rgba(96,60,30,0.45)' : 'rgba(255,236,200,0.45)'); }
+        for (let i = 0; i < 240; i++) { ctx.fillStyle = r() < 0.5 ? 'rgba(90,56,28,0.3)' : 'rgba(255,238,206,0.3)'; ellipse(ctx, (r() - 0.5) * rx * 2, r() * len, 1 + r() * 1.8 * k, 1 + r()); ctx.fill(); }
+        // the weight draws tension lines down to the point
+        const fill = o.fill || 0; if (fill > 0.05) for (let i = 0; i < 4; i++) { const sd = i % 2 ? 1 : -1, y0 = len * (0.2 + 0.11 * i); wl([[sd * rx * (0.74 - 0.14 * i), y0], [sd * rx * (0.3 - 0.05 * i) + tip * 0.5, y0 + len * 0.16], [tip * 0.8, y0 + len * 0.34]], 2 + 1.6 * k, `rgba(92,56,26,${0.42 * fill})`); wl([[sd * rx * (0.74 - 0.14 * i) + 7 * k, y0 + 7 * k], [sd * rx * (0.3 - 0.05 * i) + tip * 0.5 + 8 * k, y0 + len * 0.16 + 8 * k]], 1.5 + k, `rgba(255,236,200,${0.45 * fill})`); }
+        // wrinkles where a sweet has just struck the wall from inside
+        for (const h of o.hits || []) { if (h.v == null) continue; const al = 0.6 * Math.exp(-h.v / 0.12) + 0.16 * Math.exp(-h.v / 0.6); if (al < 0.06) continue; const u = h.u, px = h.side * (rx * (1 - 0.86 * u)) * 0.6, py = u * len + 40 * k * clamp(h.v * 3);
+            for (let j = 0; j < 3; j++) { const a = Math.PI / 2 + h.side * (0.75 - 0.35 * j), l = (34 + 14 * j) * (0.4 + k); wl([[px + (j - 1) * 12 * k, py + j * 9 * k], [px + Math.cos(a) * l * 0.5 + (j - 1) * 12 * k + 5, py + Math.sin(a) * l * 0.5], [px + Math.cos(a) * l + (j - 1) * 14 * k, py + Math.sin(a) * l]], 3.2 * k + 1, `rgba(82,48,22,${al})`); wl([[px + (j - 1) * 12 * k + 6 * k, py + j * 9 * k + 2], [px + Math.cos(a) * l * 0.9 + (j - 1) * 14 * k + 6 * k, py + Math.sin(a) * l * 0.9]], 2 * k + 0.8, `rgba(255,238,206,${al * 0.7})`); } }
+        // where fingers bend it: a hollow in shadow, creases fanning out of it
+        for (const [X, Y, a] of (cr > 0 ? o.pinch || [] : [])) { const p = W(X, Y), R_ = 80 * k + 14; ctx.fillStyle = rg(ctx, p[0], p[1], 2, R_, [[0, `rgba(70,40,18,${0.5 * cr})`], [1, 'rgba(70,40,18,0)']]); ctx.fillRect(p[0] - R_, p[1] - R_, R_ * 2, R_ * 2); ctx.strokeStyle = `rgba(80,48,22,${0.75 * cr})`; ctx.lineWidth = 3 * k + 0.8; for (let j = 0; j < 5; j++) { const q = a + (j - 2) * 0.42, l = (50 + 36 * cr + 10 * (j % 2)) * (0.45 + 0.55 * k); ctx.beginPath(); ctx.moveTo(p[0] + Math.cos(q) * 20 * k, p[1] + Math.sin(q) * 20 * k); ctx.quadraticCurveTo(p[0] + Math.cos(q + 0.18) * l * 0.6, p[1] + Math.sin(q + 0.18) * l * 0.6, p[0] + Math.cos(q) * l, p[1] + Math.sin(q) * l); ctx.stroke(); } }
         // the shop's printed mark: a sweet in a ring between two rules (no lettering: fingers would cut a word in half)
-        ctx.save(); ctx.translate(tip * 0.45, len * 0.54); ctx.globalAlpha = 0.72; ctx.save(); pcSwirl(ctx, 27, 0.3, ['#e0bc88', '#6e1c2a']); ctx.restore(); ctx.strokeStyle = '#6e1c2a'; ctx.lineWidth = 4; ellipse(ctx, 0, 0, 34, 34); ctx.stroke(); ctx.lineWidth = 6; for (const dy of [-52, 52]) { ctx.beginPath(); ctx.moveTo(-rx * 0.6, dy - 4); ctx.quadraticCurveTo(0, dy + 8, rx * 0.6, dy - 4); ctx.stroke(); } ctx.restore();
+        { const p = W(tip * 0.45, len * 0.54); ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(k, k); ctx.globalAlpha = 0.72; ctx.save(); pcSwirl(ctx, 27, 0.3, ['#e0bc88', '#6e1c2a']); ctx.restore(); ctx.strokeStyle = '#6e1c2a'; ctx.lineWidth = 4; ellipse(ctx, 0, 0, 34, 34); ctx.stroke(); ctx.restore(); }
+        for (const dy of [-52, 52]) { const y0 = len * 0.54 + dy * k; wl(mtBez([-rx * 0.62, y0 - 4], [-rx * 0.2, y0 + 6], [rx * 0.2, y0 + 6], [rx * 0.62, y0 - 4], 10), 6 * k + 0.6, 'rgba(110,28,42,0.72)'); }
         ctx.restore();
-        ctx.strokeStyle = 'rgba(255,240,208,0.8)'; ctx.lineWidth = 3.5; ctx.beginPath(); front.forEach((p, i) => i ? ctx.lineTo(p[0], p[1] + 5) : ctx.moveTo(p[0], p[1] + 5)); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,240,208,0.8)'; ctx.lineWidth = 3.5 * Math.sqrt(k); ctx.beginPath(); front.forEach((p, i) => i ? ctx.lineTo(p[0], p[1] + 5 * k) : ctx.moveTo(p[0], p[1] + 5 * k)); ctx.stroke();
     }
     ctx.restore();
 }
@@ -352,12 +430,23 @@ const MT2 = { t0: 11.9118, t1: 12.7941, mx: 440, my: 922, rx: 208, ry: 58, clack
 const mt2Pose = t => { const v = track(t, [[11.9118, [566, 540, 178]], [12.03, [552, 556, 160]], [12.16, [550, 562, 150], easeOut], [12.3529, [552, 564, 145]], [12.56, [546, 570, 139]], [12.7941, [542, 572, 135]]]); const d = mtDir(v[2] * mtD); return { grip: [v[0] - MT_BOWL * d[0], v[1] - MT_BOWL * d[1]], th: v[2] * mtD }; };
 // the sweets: [landing time, x in the mouth, height in the mouth (+ lower)]
 const MTDROP = [[11.990, -96, 52], [12.070, 40, 60], [12.1324, -20, 34], [12.208, 104, 36], [12.268, -120, 16], [741 / 60, 6, 2], [12.425, 112, 8], [12.4742, -66, -10], [12.540, 62, -20], [12.5735, -136, -4], [12.648, 4, -34], [12.6948, 130, -18], [12.752, -80, -40]];
-const MTBED = [[-138, 66], [-78, 90], [-12, 102], [52, 94], [118, 70], [-112, 32], [-50, 62], [20, 68], [84, 54], [148, 30], [-160, 20], [-30, 108], [-100, 104], [98, 106]];
+// the sweets already in the cone, below the rim: [x, y] in the mouth
+const MTBED = [[-132, 62], [-58, 96], [22, 104], [100, 82], [-100, 100], [146, 40], [-160, 24], [-20, 56], [62, 50], [-86, 40]];
 function mt2Build() {
     if (MT.s2) return MT.s2;
-    const nose = t => { const g = mt2Pose(t); return { p: mtLoc(g.grip, g.th, 1, [-548, -66]), th: g.th }; };
-    const list = MTDROP.map(([L, dx, dy], n) => { const E = [MT2.mx + dx, MT2.my + dy]; let T = 0.2, S, v; for (let i = 0; i < 4; i++) { const q = nose(L - T); S = q.p; const d = mtDir(q.th); v = [d[0] * 380, d[1] * 380]; T = (-v[1] + Math.sqrt(v[1] * v[1] + 2 * MTG * Math.max(20, E[1] - S[1]))) / MTG; } const vx = (E[0] - S[0]) / T; return { n, L, R: L - T, T, S, E, vx, vy: v[1], i: (n * 5 + 2) % 12, spin: (hash(n * 3.3) - 0.5) * 26 }; });
-    return (MT.s2 = { list });
+    const nose = t => { const g = mt2Pose(t); return { p: mtLoc(g.grip, g.th, 1, [-548, -84]), th: g.th }; };
+    const list = MTDROP.map(([L, dx, dy], n) => { const E = [MT2.mx + dx, MT2.my + dy]; let T = 0.2; for (let i = 0; i < 4; i++) { const q = nose(L - T); T = (-240 + Math.sqrt(240 * 240 + 2 * MTG * Math.max(20, E[1] - q.p[1]))) / MTG; } return { n, L, R: L - T, T, E, dx, i: (n * 5 + 2) % 12, spin: (hash(n * 3.3) - 0.5) * 22 }; });
+    // those that left the lip before the cut come straight off the nose; the others lie in the bowl until their turn
+    for (const s of list) if (s.R < MT2.t0 + 0.03) { const q = nose(s.R), d = mtDir(q.th); s.S = q.p; s.a0 = s.n; }
+    const inSim = list.filter(s => !s.S).sort((a, b) => a.R - b.R);
+    const at = [[-500, -52], [-430, -46], [-360, -44], [-292, -50], [-470, -50], [-396, -44], [-324, -46], [-262, -56], [-462, -124], [-390, -118], [-318, -120], [-256, -126], [-428, -118], [-354, -112], [-386, -186], [-308, -182], [-346, -180], [-276, -184]];
+    const sim = mtSim({ t0: MT2.t0, t1: MT2.t1, pre: 0.4, pose: mt2Pose, gate: () => -504, out: inSim.map(s => ({ t: s.R, s })),
+        items: at.slice(0, Math.min(at.length, inSim.length + 4)).map((p, n) => ({ r: 48 * (0.97 + 0.06 * hash(n * 3.7)), layer: (n >> 2) % 2 ? 0 : 1, add: MT2.t0 - 0.4, loc: p, a0: (hash(n * 9.1) - 0.5) * 6 })) });
+    for (const o of sim.out) { const s = o.s; if (o.S) { s.S = o.S; s.a0 = o.a; s.i = o.i; } else { s.S = nose(s.R).p; s.a0 = s.n; } }
+    for (const s of list) { s.vx = (s.E[0] - s.S[0]) / s.T; s.vy = (s.E[1] - s.S[1] - 0.5 * MTG * s.T * s.T) / s.T; }
+    const dust = sim.knocks.map(k => { const g = mt2Pose(k.t), p = mtLoc(g.grip, g.th, 1, [k.x, k.y]); return [k.t, p[0], p[1], k.k * 0.6]; });
+    for (const s of list) dust.push([s.L, s.E[0], s.E[1] - 14, s.n === 5 ? 1.5 : 0.7]);
+    return (MT.s2 = { list, sim, dust });
 }
 function mt2Stall() {
     return mtSoft('s2stall', W, H, 5, x => {
@@ -371,41 +460,43 @@ function mt2Counter() {
         pcBag(x, 150, 1680, 1.35, { open: 0.5, a: -0.12, fill: 0.9, seed: 3 }); pcJar(x, 820, 1660, 210, 330, { seed: 15, kind: 2, fill: 0.75 });
     });
 }
+const MTWRAPT = { f: [[-0.05, 0.42, 1.25, 1.05], [0, 0.46, 1.34, 1.10], [0.04, 0.50, 1.36, 1.10], [0.10, 0.58, 1.28, 1.02]], th: [0.45, 0.86, 0.4, 0.36, 0.36] };
 function mtS2(ctx, t) {
-    const S = mt2Build(), u = t - MT2.t0, g = mt2Pose(t);
+    const S = mt2Build(), u = t - MT2.t0, g = mt2Pose(t), Rs = pcCandyR(1.7);
     ctx.save(); const z = 1.09 + 0.05 * smooth(u / 0.88); ctx.translate(500, 880); ctx.scale(z, z); ctx.translate(-500, -880);
     mtBg(ctx, t, { k: 1.42, px: 330, py: 900, sx: 420, sy: 520, t0: MT2.t0, drift: 12, blur: 9, fy: 1120, seed: 11 });
     ctx.drawImage(mt2Stall(), 0, 0); ctx.fillStyle = 'rgba(16,10,30,0.26)'; ctx.fillRect(0, 0, W, 1190); mtFlicker(ctx, t, 900, 300, 420, 0.3);
     ctx.drawImage(mt2Counter(), 0, 0);
-    // the cone: it sinks a hair with every sweet, and most with the clack
-    let w = 0, rock = 0; for (const s of S.list) { const v = t - s.L; if (v > 0) { w += (s.n === 5 ? 13 : 5) * Math.exp(-v / 0.07) * Math.sin(v * 46); rock += (s.E[0] - MT2.mx) / 130 * 0.012 * Math.exp(-v / 0.1) * Math.sin(v * 34); } }
-    const settle = 14 * smooth(u / 0.88), mx = MT2.mx + 2 * Math.sin(t * 2.3), my = MT2.my + w + settle, rot = -0.045 + rock, shift = [mx - MT2.mx, my - MT2.my];
-    const hopt = { s: 1.72, a: -0.08 + rot, roll: 0.26, h: 1, K: 'm', p: KH.live(MTWRAP, t, 0.02), arm: { len: 540, a: -0.26 + rot } };
-    const G = KH.pin(hopt, [112, 0, 0], [MT2.mx - 34 + shift[0], 1100 + shift[1]]);
+    // what every landing does: the cone and the hand under it give, the wall bellies where the sweet strikes, the point swings
+    let w = 0, rock = 0, sag = 0, swing = 0, hit = 0, n = 0; const hits = [];
+    for (const s of S.list) { const v = t - s.L; if (v <= 0) continue; const big = s.n === 5 ? 1.5 : 1, side = clamp(s.dx / 110, -1, 1); n++;
+        w += 7 * big * Math.exp(-v / 0.075) * Math.sin(v * 44); rock += side * 0.014 * big * Math.exp(-v / 0.1) * Math.sin(v * 34); sag += 11 * big * Math.exp(-v / 0.09) * Math.sin(v * 40); swing += side * 9 * Math.exp(-v / 0.16) * Math.sin(v * 27); hit += big * Math.exp(-v / 0.06) * clamp(v / 0.012);
+        hits.push({ v, side: side < 0 ? -1 : 1, u: lerp(0.5, 0.16, n / S.list.length), k: 30 * big * Math.exp(-v / 0.085) * Math.cos(v * 38) }); }
+    const fill = clamp(n / S.list.length * 0.9 + 0.1), settle = 9 * smooth(u / 0.88) + 13 * fill, mx = MT2.mx + 2 * Math.sin(t * 2.3), my = MT2.my + w + settle, rot = -0.045 + rock, shift = [mx - MT2.mx, my - MT2.my];
+    const hopt = { s: 1.72, a: -0.08 + rot * 1.6 - 0.012 * hit, roll: 0.26, h: 1, K: 'm', p: KH.live(KH.mix(MTWRAP, MTWRAPT, 0.62 + 0.38 * clamp(hit)), t, 0.02), arm: { len: 540, a: -0.26 + rot } };
+    const G = KH.pin(hopt, [112, 0, 0], [MT2.mx + 24 + shift[0], 1100 + shift[1] + 3 * clamp(hit)]);
+    // the paper bends in under the pads of the fingers
+    const cs = Math.cos(rot), sn = Math.sin(rot), inCone = p => [(p[0] - mx) * cs + (p[1] - my) * sn, -(p[0] - mx) * sn + (p[1] - my) * cs];
+    const press = [1, 2].map(i => { const p = inCone(G.jt(i, 2)); return [clamp(p[0], -150, 150), p[1], 17 + 6 * clamp(hit)]; }); press.push([...inCone(G.jt(0, 1)).map((v, i) => i ? v : clamp(v, -150, 150)), 12]);
     const inside = c => {
-        for (const [i, [dx, dy]] of MTBED.entries()) { const hitted = Math.exp(-Math.abs(t - MT2.clack) / 0.04) * (t > MT2.clack ? 1 : 0); mtCandy(c, mx + dx, my + dy - 6 * hitted * hash(i + 3), 39, (i * 7) % 12, (hash(i) - 0.5) * 6); }
-        for (const s of S.list) { if (t < s.L) continue; const v = t - s.L, hop = (s.n === 5 ? 30 : 17) * Math.exp(-v / 0.075) * Math.abs(Math.sin(v * Math.PI / 0.085)), side = Math.sign(s.vx || 1) * 9 * (1 - Math.exp(-v / 0.05)); mtShade(c, s.E[0] + shift[0] + side - 4, s.E[1] + shift[1] + 16, 46, 30, 0.55); mtCandy(c, s.E[0] + shift[0] + side, s.E[1] + shift[1] - hop, 40, s.i, s.spin * s.T - 3 + s.n + s.spin * 0.04 * (1 - Math.exp(-v / 0.05))); }
+        for (const [i, [dx, dy]] of MTBED.entries()) { let j = 0; for (const s of S.list) { const v = t - s.L; if (v > 0 && v < 0.3) j += Math.exp(-v / 0.06) * Math.sin(v * 60 + i * 1.7) * (s.n === 5 ? 2 : 1); } mtCandy(c, mx + dx + 3 * j * (hash(i + 1) - 0.5), my + dy - 7 * j * hash(i + 3), Rs * (0.97 + 0.06 * hash(i * 2.3)), i * 7, (hash(i) - 0.5) * 6 + 0.12 * j); }
+        for (const s of S.list) { if (t < s.L) continue; const v = t - s.L, hop = (s.n === 5 ? 34 : 19) * Math.exp(-v / 0.08) * Math.abs(Math.sin(v * Math.PI / 0.085)), side = Math.sign(s.vx || 1) * 12 * (1 - Math.exp(-v / 0.05)); mtShade(c, s.E[0] + shift[0] + side - 4, s.E[1] + shift[1] + 18, 56, 36, 0.55); mtCandy(c, s.E[0] + shift[0] + side, s.E[1] + shift[1] - hop, Rs, s.i, s.a0 + s.spin * s.T + s.spin * 0.045 * (1 - Math.exp(-v / 0.05))); }
     };
     mtShade(ctx, mx + 30, 1400, 250, 60, 0.45);
-    mtLit(ctx, a => { KH.ks(a); KH.draw(a, [{ G, S: SKD.billy, ink: 2.6, zb: { th: -600 } }, { z: G.at([100, 0, -44])[2], draw: c => mtCone(c, mx, my, rot, { rx: MT2.rx, ry: MT2.ry, len: 480, tip: 36, crush: 0.6, pinch: [[96, 196, 3.0]] }, inside) }], { lt: [0.62, -0.7] });
+    mtLit(ctx, a => { KH.ks(a); KH.draw(a, [{ G, S: SKD.billy, ink: 2.6, zb: { th: -600 } }, { z: G.at([100, 0, -44])[2], draw: c => mtCone(c, mx, my, rot, { rx: MT2.rx, ry: MT2.ry, len: 480, tip: 36, crush: 0.6 + 0.3 * clamp(hit), pinch: [[press[0][0], press[0][1], 3.0]], press, fill, hits, sag: 6 + 18 * fill + sag, swing }, inside) }], { lt: [0.62, -0.7] });
         KH.sleeve(a, G, PCBC.shirt, { at: 250, cw: 84, cuff: ['#ccc0a6', '#efe6ce', '#786c5a'], lt: [0.62, -0.7] });
     }, { rims: [[-5, 3, '#ffb266', 0.22], [5, 1, '#6c86e0', 0.20]] });
     // the scoop: what is still in it slides to the lip and goes over, one by one
     mtFrame(ctx, g.grip, g.th, 1, () => mtBowlBack(ctx));
-    const wait = S.list.filter(s => t < s.R), used = new Set();
-    for (const s of S.list) {
-        if (t >= s.R) continue; const slot = [9, 0, 6, 1, 11, 7, 12, 2, 13, 8, 3, 14, 4][s.n], P = MTSLOT[slot], q = smooth((t - (s.R - 0.17)) / 0.17), slide = easeIn(clamp((t - (s.R - 0.17)) / 0.17), 2);
-        const creep = 34 * smooth(u / 0.8), loc = [lerp(P[0] - creep, -548, slide), lerp(P[1], -66, q)]; const p = mtLoc(g.grip, g.th, 1, loc); used.add(slot); mtCandy(ctx, p[0], p[1], 39, s.i, s.spin * s.T * 0 - slide * 3 + s.n);
-    }
-    for (const j of [5, 10, 15, 16]) { const p = mtLoc(g.grip, g.th, 1, [MTSLOT[j][0] - 34 * smooth(u / 0.8), MTSLOT[j][1]]); mtCandy(ctx, p[0], p[1], 39, j % 12, j - smooth(u) * 1.4); }
+    mtLoad(ctx, S.sim.get(t), g);
     mtFrame(ctx, g.grip, g.th, 1, () => mtBowlFront(ctx));
     // in the air
-    for (const s of S.list) { if (t < s.R || t >= s.L) continue; const v = t - s.R, x = s.S[0] + s.vx * v + shift[0] * (v / s.T), y = s.S[1] + s.vy * v + 0.5 * MTG * v * v + shift[1] * (v / s.T) ** 2, a = s.spin * v - 3 + s.n, land = smooth((v / s.T - 0.7) / 0.3); mtCandy(ctx, x, y, 40, s.i, a, lerp(0.68 + 0.32 * Math.abs(Math.cos(v * 21 + s.n)), 1, land), s.spin * v * 0.6 * (1 - land)); }
+    for (const s of S.list) { if (t < s.R || t >= s.L) continue; const v = t - s.R, q = v / s.T, x = s.S[0] + s.vx * v + shift[0] * q, y = s.S[1] + s.vy * v + 0.5 * MTG * v * v + shift[1] * q * q, a = s.a0 + s.spin * v; mtCandy(ctx, x, y, Rs, s.i, a, q < 0.82 ? a : null); }
     mtArmScoop(ctx, g.grip, g.th, 1, 0.46, 0.2);
-    // the front lip of the cone catches the light again over the sweets that have gone in
-    // clacks: sugar sparks
+    mtDust(ctx, t, S.dust);
+    // the clack: sugar sparks
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (const s of S.list) { const v = t - s.L, big = s.n === 5; if (v < -1e-3 || v > 0.16) continue; const x = s.E[0] + shift[0], y = s.E[1] + shift[1]; for (let i = 0; i < (big ? 14 : 5); i++) { const h = k => hash(i * 5.3 + s.n * 2.1 + k), an = -Math.PI * (0.05 + 0.9 * h(1)), sp = (big ? 700 : 380) * (0.5 + h(2)); ctx.fillStyle = `rgba(255,236,206,${0.85 * (1 - v / 0.16)})`; ellipse(ctx, x + Math.cos(an) * (30 + sp * v), y + Math.sin(an) * (24 + sp * v) + 2600 * v * v, 2 + 2.4 * h(3), 2 + 2 * h(4)); ctx.fill(); } if (big) glow(ctx, x, y - 14, 90, '#ffe2a8', 0.34 * (1 - v / 0.16)); }
+    for (const s of S.list) { const v = t - s.L, big = s.n === 5; if (v < -1e-3 || v > 0.16 || !big) continue; const x = s.E[0] + shift[0], y = s.E[1] + shift[1]; for (let i = 0; i < 16; i++) { const h = k => hash(i * 5.3 + s.n * 2.1 + k), an = -Math.PI * (0.05 + 0.9 * h(1)), sp = 760 * (0.5 + h(2)); ctx.fillStyle = `rgba(255,236,206,${0.85 * (1 - v / 0.16)})`; ellipse(ctx, x + Math.cos(an) * (40 + sp * v), y + Math.sin(an) * (30 + sp * v) + 2600 * v * v, 2 + 2.4 * h(3), 2 + 2 * h(4)); ctx.fill(); } glow(ctx, x, y - 14, 100, '#ffe2a8', 0.34 * (1 - v / 0.16)); }
     ctx.restore();
     mtPool(ctx, 640, 760, 1100, 0.55);
     mtMotes(ctx, t, 8, 100, 100, 960, 900, 34, 0.42);
@@ -413,102 +504,16 @@ function mtS2(ctx, t) {
     mtNear(ctx, 's2fg', 12, u * -18, 0, x => { pcJar(x, 1062, 1830, 300, 520, { seed: 6, kind: 1, fill: 0.75 }); });
 }
 
-// ================================================================ S3 · three coppers on the counter
-// a coin in space: counter plane Y = 0, screen = (540 + X, MT3.y0 + Z sin(al) - Y cos(al))
-const MT3 = { t0: 12.7941, t1: 794 / 60, y0: 1000, sa: Math.sin(44 * mtD), ca: Math.cos(44 * mtD), r: 66, th: 12 };
-const mt3P = (X, Y, Z) => [540 + X, MT3.y0 + Z * MT3.sa - Y * MT3.ca];
-function mtCoinFace(c, n) {
-    // unit disc of radius 100: the Queen's head, the legend round it, a beaded rim
-    c.fillStyle = lg(c, 70, -90, -60, 90, [[0, '#ffc890'], [0.32, '#d0824a'], [0.66, '#a4592a'], [1, '#64300f']]); ellipse(c, 0, 0, 100, 100); c.fill();
-    c.strokeStyle = 'rgba(70,30,8,0.85)'; c.lineWidth = 4; ellipse(c, 0, 0, 88, 88); c.stroke(); c.strokeStyle = 'rgba(255,214,166,0.75)'; c.lineWidth = 2.5; ellipse(c, -1, 2, 88, 88); c.stroke();
-    c.fillStyle = 'rgba(255,218,170,0.8)'; for (let i = 0; i < 56; i++) { const a = i / 56 * TAU; ellipse(c, Math.cos(a) * 93.5, Math.sin(a) * 93.5, 2.6, 2.6); c.fill(); }
-    // the young head, facing left, hair drawn up into a knot
-    const head = () => { c.beginPath(); c.moveTo(-8, -48); c.bezierCurveTo(-28, -44, -30, -28, -30, -16); c.lineTo(-40, -2); c.lineTo(-30, 2); c.lineTo(-33, 9); c.lineTo(-28, 13); c.lineTo(-31, 20); c.bezierCurveTo(-28, 30, -16, 28, -10, 28); c.lineTo(-10, 44); c.quadraticCurveTo(-24, 52, -30, 62); c.quadraticCurveTo(0, 74, 36, 58); c.quadraticCurveTo(24, 46, 18, 36); c.bezierCurveTo(22, 26, 30, 20, 30, 12); c.bezierCurveTo(52, 16, 56, -12, 36, -14); c.bezierCurveTo(36, -36, 16, -52, -8, -48); c.closePath(); };
-    c.save(); c.translate(3, -4); head(); c.fillStyle = 'rgba(255,206,150,0.75)'; c.fill(); c.restore(); head(); c.fillStyle = '#b4662e'; c.fill(); c.strokeStyle = 'rgba(66,28,8,0.9)'; c.lineWidth = 3; c.stroke();
-    c.lineWidth = 2.4; for (const [a, b, d, e, f, g] of [[-24, -34, -4, -54, 24, -34], [-18, -28, 4, -40, 30, -20], [-6, -22, 12, -24, 22, -4], [-4, -14, 6, -8, 8, 6], [30, -8, 48, -2, 36, 10]]) { c.beginPath(); c.moveTo(a, b); c.quadraticCurveTo(d, e, f, g); c.stroke(); } ellipse(c, -21, -12, 3.4, 2); c.fillStyle = 'rgba(60,24,6,0.9)'; c.fill(); c.beginPath(); c.moveTo(-36, -18); c.quadraticCurveTo(-24, -24, -14, -19); c.stroke();
-    c.fillStyle = 'rgba(74,30,6,0.9)'; c.font = '700 16px "Cormorant Garamond"'; c.textAlign = 'center'; c.textBaseline = 'middle'; const L = n === 1 ? 'VICTORIA D:G:  1854' : 'VICTORIA D:G:  1857';
-    for (let i = 0; i < L.length; i++) { const a = Math.PI * 0.72 + i / (L.length - 1) * Math.PI * 1.56; c.save(); c.translate(Math.cos(a) * 75, Math.sin(a) * 75); c.rotate(a + Math.PI / 2); c.fillText(L[i], 0, 0); c.restore(); }
-    c.fillStyle = 'rgba(255,240,214,0.55)'; ellipse(c, 44, -52, 30, 11, 0.7); c.fill();
-}
-// how coin k lies between the fingers whose meeting point is m
-const mtHeld = (k, m) => { const i = Math.max(0, k - 1); return { C: [m[0] - 540 - MT3.r * 0.80 - i * 16, (MT3.y0 - (m[1] + MT3.r * 0.30 - i * 26)) / MT3.ca, 0], th: 0.30, ps: 1.9, sp: 0.3 * k }; };
-// C centre [X, Y, Z], th tilt from flat, ps azimuth of the normal, spin of the face's picture
-function mtCoin(ctx, C, th, ps, spin, n) {
-    const R = MT3.r, T = MT3.th, N = [Math.sin(th) * Math.cos(ps), Math.cos(th), Math.sin(th) * Math.sin(ps)];
-    const a1 = V.nrm(V.add([1, 0, 0], N, -N[0])), a2 = V.cross(a1, N), e1 = V.add(V.add([0, 0, 0], a1, Math.cos(spin)), a2, Math.sin(spin)), e2 = V.add(V.add([0, 0, 0], a1, -Math.sin(spin)), a2, Math.cos(spin));
-    const sv = v => [v[0] * R, (v[2] * MT3.sa - v[1] * MT3.ca) * R], u = sv(e1), w = sv(e2), c = mt3P(...C), off = [-N[0] * T, (-N[2] * MT3.sa + N[1] * MT3.ca) * T];
-    const rim = d => [...Array(48)].map((_, i) => { const q = i / 48 * TAU; return [c[0] + u[0] * Math.cos(q) + w[0] * Math.sin(q) + d[0], c[1] + u[1] * Math.cos(q) + w[1] * Math.sin(q) + d[1]]; });
-    const path = P => { ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); };
-    path(rim(off)); ctx.fillStyle = '#4e2008'; ctx.fill(); ink(ctx, 6);
-    for (let k = 6; k >= 1; k--) { path(rim([off[0] * k / 6, off[1] * k / 6])); ctx.fillStyle = lg(ctx, c[0] - R, c[1], c[0] + R, c[1], [[0, '#5a280c'], [0.62, '#a8602e'], [0.82, '#e0a068'], [1, '#7a3c16']]); ctx.fill(); }
-    // milling on the edge
-    ctx.strokeStyle = 'rgba(50,20,4,0.55)'; ctx.lineWidth = 2; for (let i = 0; i < 40; i++) { const q = i / 40 * TAU + spin * 0, p = [c[0] + u[0] * Math.cos(q) + w[0] * Math.sin(q), c[1] + u[1] * Math.cos(q) + w[1] * Math.sin(q)]; if ((p[1] - c[1]) * off[1] < 0) continue; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + off[0], p[1] + off[1]); ctx.stroke(); }
-    ctx.save(); ctx.transform(u[0] / 100, u[1] / 100, -w[0] / 100, -w[1] / 100, c[0], c[1]); mtCoinFace(ctx, n); ctx.restore(); path(rim([0, 0])); ink(ctx, 4);
-}
-const MTC3 = [{ L: 12.8, rel: 12.665, X: -128, Z: 46, ps: 0.4, sp: 0.35, n: 0 }, { L: 775 / 60, rel: 12.822, X: 84, Z: 100, ps: 2.6, sp: -0.5, n: 1 }, { L: 781 / 60, rel: 12.916, X: 10, Z: -66, ps: 1.4, sp: 0.15, n: 2 }];
-function mt3Coin(k, t, pinch) {
-    const c = MTC3[k], R = MT3.r, T = MT3.th, rel = c.rel, fall = c.L - rel, th0 = 0.62;
-    const ctr = (th, h) => R * Math.sin(th) + T * 0.5 * Math.cos(th) + h;
-    if (t < rel) return null;
-    if (t < c.L) { const v = (t - rel) / fall, H = mtHeld(k, pinch(rel)), Y0 = H.C[1] * MT3.ca, Y1 = ctr(th0, 0) * MT3.ca - c.Z * MT3.sa, sy = lerp(Y0, Y1, v * v), Z = c.Z * v, Y = (sy + Z * MT3.sa) / MT3.ca; return { C: [lerp(H.C[0], c.X - 14, v), Y, Z], th: lerp(H.th, th0, v), ps: lerp(H.ps, c.ps, v), sp: lerp(H.sp, c.sp, v), air: 1, fresh: v < 0.34, h: Math.max(0, Y - ctr(th0, 0)) }; }
-    const v = t - c.L, B1 = 0.08, B2 = 0.04, SET = Math.min(0.22, 13.215 - c.L - B1 - B2);   // all three lie flat before the cut
-    if (v < B1) { const q = v / B1, h = 4 * 40 * q * (1 - q), th = lerp(th0, 0.38, q); return { C: [c.X - 14 + 18 * q, ctr(th, h), c.Z], th, ps: c.ps + 2.4 * q, sp: c.sp + 0.45 * q, h, air: h > 8 }; }
-    if (v < B1 + B2) { const q = (v - B1) / B2, h = 4 * 11 * q * (1 - q), th = lerp(0.38, 0.30, q); return { C: [c.X + 4 + 5 * q, ctr(th, h), c.Z], th, ps: c.ps + 2.4 + 1.6 * q, sp: c.sp + 0.45 + 0.14 * q, h, air: 0 }; }
-    // the last spin: the tilt dies, the wobble runs faster and faster, then it lies still
-    const q = clamp((v - B1 - B2) / SET), th = 0.30 * Math.pow(1 - q, 0.75), ps = c.ps + 4.0 + 21 * (SET / 0.22) * (1 - Math.sqrt(1 - q * 0.985)), sp = c.sp + 0.59 + 0.3 * easeOut(q);
-    return { C: [c.X + 9 + 4 * easeOut(q), ctr(th, 0), c.Z], th, ps, sp, h: 0, air: 0 };
-}
-function mt3Back() {
-    return mtSoft('s3back', W, H, 9, x => { mtPost(x, 40, 86, -40, 620); pcJar(x, 250, 642, 190, 320, { seed: 3, kind: 0, fill: 0.84 }); pcJar(x, 420, 620, 140, 232, { seed: 5, kind: 1, fill: 0.7 }); pcJar(x, 930, 636, 172, 280, { seed: 8, kind: 2, fill: 0.62 }); mtAwning(x, 70, 70, 0); }, false);
-}
-function mt3Top() {
-    return mtCache('s3top', W, H, x => { mtCounterTop(x, 590, 3); x.save(); x.globalCompositeOperation = 'multiply'; x.fillStyle = lg(x, 0, 590, 0, 900, [[0, '#8a7088'], [1, '#ffffff']]); x.fillRect(0, 590, W, 320); x.restore();
-        const b = mkCanvas(W, H), y = b.getContext('2d'); mtShade(y, 262, 812, 150, 40, 0.65); y.save(); y.translate(262, 812); y.rotate(1.9); mtCone(y, 0, -190 * 0.55, 0, { rx: 70, ry: 24, len: 210, tip: 8 }); y.restore();
-        for (const [px, py, pr, i] of [[398, 790, 27, 2], [432, 846, 29, 5], [352, 868, 28, 8], [806, 760, 24, 4], [850, 792, 25, 9]]) { mtShade(y, px - 8, py + pr * 0.7, pr * 1.5, pr * 0.7, 0.7); mtCandy(y, px, py, pr, i, i); }
-        x.drawImage(mtBlur(b, 1.6), 0, 0); });
-}
-function mtS3(ctx, t) {
-    const u = t - MT3.t0;
-    ctx.save(); const z = 1.3 + 0.06 * smooth(u / 0.44); ctx.translate(590, 930); ctx.scale(z, z); ctx.translate(-590, -930);
-    mtBg(ctx, t, { k: 1.4, px: 600, py: 940, sx: 560, sy: 330, t0: MT3.t0, drift: -10, blur: 11, folk: false });   // no walkers: behind the jars they would seem to stand on the lids
-    ctx.drawImage(mt3Back(), 0, 0); ctx.drawImage(mt3Top(), 0, 0); mtFlicker(ctx, t, 800, 640, 420, 0.22);
-    // the customer's fingers: a pinch - thumb on the face of the coins, first finger behind - that lets them go one at a time, then lifts away
-    const handAt = q => { const lift = smooth((q - 12.94) / 0.24), back = 1 - smooth((q - 12.66) / 0.13); return [694 - 130 * back + 120 * lift, 792 - 14 * back - 200 * lift + 9 * Math.sin(clamp((q - 12.822) / 0.07) * Math.PI) + 9 * Math.sin(clamp((q - 12.916) / 0.07) * Math.PI)]; };
-    const pinchPose = { f: [[-0.02, 0.87, 0.87, 0.70], [0.05, 0.95, 1.05, 0.55], [0.10, 1.10, 1.2, 0.6], [0.16, 1.2, 1.2, 0.6]], th: [0.30, 0.67, 0.10, 0.05, 0.12] };
-    const openPose = { f: [[-0.06, 0.50, 0.55, 0.30], [0.05, 0.62, 0.72, 0.34], [0.10, 0.9, 1.05, 0.52], [0.16, 1.0, 1.05, 0.52]], th: [0.82, 0.45, 0.60, 0.04, 0.04] };
-    const open = track(t, [[12.79, 0], [12.815, 0], [12.838, 0.42], [12.865, 0.02], [12.91, 0], [12.945, 0.75], [13.08, 1]]);
-    const P = handAt(t), lift = smooth((t - 12.94) / 0.24), ha = { s: 2.3, a: 1.92 - 0.16 * lift, roll: -1.0 + 0.18 * lift, h: -1, K: 'm' };
-    const G0 = KH.hand(Object.assign({}, ha, { x: 0, y: 0, p: pinchPose })), t4 = G0.tip(4), t0 = G0.tip(0), pads = [(t4[0] + t0[0]) / 2, (t4[1] + t0[1]) / 2], zPads = (t4[2] + t0[2]) / 2;
-    const G = KH.hand(Object.assign({}, ha, { x: P[0] - pads[0], y: P[1] - pads[1], p: KH.mix(pinchPose, openPose, open), arm: { len: 540, a: 2.18 - 0.08 * lift } }));
-    // contact shadows first, then the coins that are down, then the hand with what it still holds, then the ones clear of it
-    const coins = [0, 1, 2].map(k => ({ k, s: mt3Coin(k, t, q => handAt(q)) })).filter(c => c.s).sort((a, b) => a.s.C[2] - b.s.C[2]);
-    for (const { s } of coins) { if (s.fresh) continue; const p = mt3P(s.C[0], 0, s.C[2]), h = clamp(s.h / 260); mtShade(ctx, p[0] - 8 - 40 * h, p[1] + 3, MT3.r * (1.3 - 0.4 * h), MT3.r * MT3.sa * (1.14 - 0.4 * h), 0.85 - 0.6 * h); }
-    mtShade(ctx, P[0] - 130, 1000, 190, 70, 0.32 * (1 - lift));
-    for (const { k, s } of coins) if (!s.air) mtCoin(ctx, s.C, s.th, s.ps, s.sp, k);
-    mtLit(ctx, a => {
-        const held = c => { for (let k = 2; k >= 1; k--) if (t < MTC3[k].rel) { const H = mtHeld(k, P); mtCoin(c, H.C, H.th, H.ps, H.sp, k); } for (const { k, s } of coins) if (s.fresh) mtCoin(c, s.C, s.th, s.ps, s.sp, k); };
-        KH.ks(a); KH.draw(a, [{ G, S: { light: '#eabf9a', base: '#c8906a', dark: '#602e20', blush: '#a84434' }, ink: 2.6 }, { z: zPads, draw: held }], { lt: [0.62, -0.7] });
-        KH.sleeve(a, G, ['#4a3628', '#7c6046', '#1c120c'], { at: 52, w: 1.14, cw: 70, cuff: ['#3a2a20', '#66503a', '#160e0a'], lt: [0.62, -0.7] });
-    }, { rims: [[-5, 3, '#ffb266', 0.26], [5, 1, '#6c86e0', 0.20]] });
-    for (const { k, s } of coins) if (s.air && !s.fresh) mtCoin(ctx, s.C, s.th, s.ps, s.sp, k);
-    // the ring of each landing: a glint runs on the rim and the wood under it catches the light
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (const c of MTC3) { const v = t - c.L; if (v < 0 || v > 0.16) continue; const p = mt3P(c.X - 6, 20, c.Z), a = 1 - v / 0.16; glow(ctx, p[0] + MT3.r * 0.5, p[1] - MT3.r * 0.3, 46, '#ffe8b8', 0.8 * a * a); glow(ctx, p[0], p[1] + 10, MT3.r * 1.7, '#ffb060', 0.2 * a); ctx.strokeStyle = `rgba(255,248,228,${0.9 * a})`; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(p[0], p[1], MT3.r * 0.96, MT3.r * MT3.sa * 0.96, 0, -1.35 + 5 * v, -0.35 + 5 * v); ctx.stroke(); }
-    ctx.restore();
-    mtPool(ctx, 650, 880, 1000, 0.6);
-    mtMotes(ctx, t, 12, 100, 100, 900, 800, 26, 0.4);
-    ctx.restore();
-    mtNear(ctx, 's3fg', 14, -u * 20, u * 8, x => { pcBag(x, 70, 1890, 3.0, { open: 0.8, a: 0.24, fill: 0.9, seed: 4 }); pcJar(x, 1080, 1900, 330, 520, { seed: 6, kind: 0, fill: 0.8 }); });
-}
-
-// ================================================================ S4 · the cone passes: his right hand gives, her left hand takes
-const MT4 = { t0: 12.7941, t1: 13.6765 };
+// ================================================================ S4 · the bag is handed over: his right hand gives, her left hand takes, and the girl watches it pass
+// Two beats: the cone comes across (12.79), her fingers close on it (13.01), the weight goes over (13.24, the choir), she draws it to her.
+const MT4 = { t0: 12.7941, t1: 13.6765, touch: 13.0147, pass: 13.2353, cy: 1330, rx: 100, ry: 31, len: 286 };
+const mtBlink = (t, c, w) => Math.abs(t - c) < w ? Math.cos((t - c) / w * Math.PI / 2) ** 2 : 0;
 const mt4Seller = () => ({ light: '#f4c6a2', base: '#d99a74', dark: '#6e2e22', blush: '#c24a38' });
-// the cone's mouth centre and tilt over time (it follows the hand that carries it)
+// the cone's mouth centre and tilt
 function mt4Cone(t) {
-    const v = t - MT4.t0;
-    const sag = t > 13.33 ? 26 * Math.exp(-(t - 13.33) / 0.11) * Math.sin((t - 13.33) * 17) : 0, carry = easeInOut(clamp((t - 13.41) / 0.32), 2.2);
-    return { x: 734 + 8 * smooth(v / 0.14) + 36 * carry, y: 806 - 8 * smooth(v / 0.07) + sag - 34 * carry, rot: -0.06 + 0.05 * smooth(v / 0.1) + 0.11 * carry - 0.04 * Math.sin(clamp((t - 13.42) / 0.3) * Math.PI) + (sag / 26) * 0.03, carry };
+    const v = track(t, [[12.7941, [444, 612, -0.13]], [12.90, [532, 584, -0.08], q => q], [13.0147, [600, 570, -0.03], easeOut], [13.13, [606, 570, -0.02]], [MT4.pass, [612, 573, -0.01]], [13.33, [632, 578, 0.02]], [13.47, [712, 562, 0.12]], [13.58, [746, 566, 0.155]], [13.70, [752, 571, 0.145]]]);
+    const d = t - MT4.pass, sag = d > 0 ? Math.exp(-d / 0.11) * Math.sin(d * 22) : 0, e = t - MT4.touch, tap = e > 0 ? Math.exp(-e / 0.06) * Math.sin(e * 46) : 0;
+    return { x: v[0] - 3 * tap, y: v[1] + 17 * sag + 4 * tap, rot: v[2] + 0.035 * sag - 0.012 * tap, sag, tap };
 }
 const mt4At = (c, q) => { const cs = Math.cos(c.rot), sn = Math.sin(c.rot); return [c.x + q[0] * cs - q[1] * sn, c.y + q[0] * sn + q[1] * cs]; };
 function mt4Back() {
@@ -519,17 +524,16 @@ function mt4Back() {
 }
 function mt4People() {
     return mtSoft('s4people', W, H, 1.4, x => {
-        // he stands on the left of the frame, his customer on the right
+        // he stands on the left of the frame, his customer on the right: her shawl over the shoulders
         x.save(); x.translate(1090, 300);
-        // her shawl over the shoulders
-        x.beginPath(); x.moveTo(-60, 270); x.bezierCurveTo(-200, 300, -280, 420, -290, 640); x.bezierCurveTo(-240, 760, -150, 860, -90, 960); x.lineTo(80, 960); x.lineTo(80, 270); x.closePath(); x.fillStyle = lg(x, -280, 320, 40, 800, [[0, '#6a8468'], [0.35, '#3e5440'], [1, '#141e16']]); x.fill(); ink(x, 6);
+        x.beginPath(); x.moveTo(-60, 270); x.bezierCurveTo(-200, 300, -280, 420, -290, 640); x.bezierCurveTo(-240, 760, -200, 900, -190, 1100); x.lineTo(80, 1100); x.lineTo(80, 270); x.closePath(); x.fillStyle = lg(x, -280, 320, 40, 800, [[0, '#6a8468'], [0.35, '#3e5440'], [1, '#141e16']]); x.fill(); ink(x, 6);
         x.strokeStyle = 'rgba(14,22,14,0.7)'; x.lineWidth = 9; for (const [a, b, c, d] of [[-90, 320, -220, 620], [-30, 340, -130, 800], [20, 360, -50, 900]]) { x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo((a + c) / 2 - 30, (b + d) / 2, c, d); x.stroke(); }
-        x.strokeStyle = '#2a3a2c'; x.lineWidth = 5; for (let i = 0; i < 16; i++) { const px = -285 + i * 13, py = 650 + i * 20; x.beginPath(); x.moveTo(px, py); x.lineTo(px - 14, py + 46); x.stroke(); }
+        x.strokeStyle = '#2a3a2c'; x.lineWidth = 5; for (let i = 0; i < 16; i++) { const px = -285 + i * 8, py = 650 + i * 26; x.beginPath(); x.moveTo(px, py); x.lineTo(px - 14, py + 46); x.stroke(); }
         x.restore();
     });
 }
 function mt4Counter() {
-    return mtSoft('s4counter', W, H, 4, x => { mtCounterTop(x, 1330, 13); pcBag(x, 230, 1620, 1.2, { open: 0.5, a: -0.2, fill: 0.9, seed: 7 }); pcBag(x, 880, 1540, 1.1, { open: 0.25, a: 0.1, seed: 5 }); });
+    return mtSoft('s4counter', W, H, 4, x => { mtCounterTop(x, MT4.cy, 13); pcBag(x, 180, 1640, 1.2, { open: 0.5, a: -0.2, fill: 0.9, seed: 7 }); pcBag(x, 930, 1560, 1.1, { open: 0.25, a: 0.1, seed: 5 }); });
 }
 // a knitted fingerless mitten: over her palm and wrist, the fingers come out of it
 function mtMitt(ctx, G) {
@@ -545,250 +549,143 @@ function mtMitt(ctx, G) {
     const e = [P(100, -44 * w, 4), P(108, -24 * w, 8), P(112, -4 * w, 9), P(106, 16 * w, 7), P(94, 40 * w, 1)];
     ctx.strokeStyle = '#a8545e'; ctx.lineWidth = 9 * G.s * 0.6; ctx.lineCap = 'round'; ctx.beginPath(); smoothPath(ctx, e, false, 0.5); ctx.stroke(); ctx.strokeStyle = 'rgba(30,4,12,0.8)'; ctx.lineWidth = 2; ctx.beginPath(); smoothPath(ctx, e, false, 0.5); ctx.stroke();
 }
-function mtS4(ctx, t) {
-    const u = t - MT4.t0, c = mt4Cone(t);
-    ctx.save(); const z = 1.015 + 0.035 * smooth(u / 0.44); ctx.translate(560, 900); ctx.scale(z, z); ctx.translate(-560, -900);
-    mtBg(ctx, t, { k: 1.4, px: 640, py: 920, sx: 560, sy: 600, t0: MT4.t0, drift: 16, blur: 9, fy: 1120, seed: 21 });
-    ctx.drawImage(mt4Back(), 0, 0); mtFlicker(ctx, t, 700, 220, 380, 0.32); ctx.drawImage(mt4People(), 0, 0);
-    // the two faces: he beams at her; she looks down at what she has bought and smiles
-    const q = smooth((t - 13.3) / 0.2), FL = { x: 0.55, rim: '#ffc27a', rimK: 1.05, amb: '#2a1830', sh: 1.15, glint: '#ffe2b0' };
+// a sleeve in ONE piece from the shoulder to the wrist: full at the top, round at the elbow, close at the wrist, with a lace frill. Both lengths are
+// inked first and filled after, so there is one outline and no seam at the bend
+function mtSleeve(ctx, S, E, Wr, rs, re, rw, c) {
+    const u = (a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; }, a = u(S, E), b = u(E, Wr), nb = [-b[1], b[0]];
+    const cap = (p, q, rp, rq) => { const d = u(p, q), g = Math.atan2(d[1], d[0]); ctx.arc(p[0], p[1], rp, g + Math.PI / 2, g + Math.PI * 1.5); ctx.arc(q[0], q[1], rq, g - Math.PI / 2, g + Math.PI / 2); ctx.closePath(); };
+    const up = () => { ctx.beginPath(); cap(S, E, rs, re); }, fore = () => { ctx.beginPath(); cap(E, Wr, re * 0.94, rw); };
+    ctx.lineJoin = 'round'; ctx.strokeStyle = col(INK, 0.92); ctx.lineWidth = 9; up(); ctx.stroke(); fore(); ctx.stroke();
+    const mx = (S[0] + Wr[0]) / 2, my = (S[1] + Wr[1]) / 2, nx = E[0] - mx, ny = E[1] - my, nl = Math.hypot(nx, ny) || 1, o = [nx / nl, ny / nl];   // towards the elbow's point
+    const fill = lg(ctx, mx - o[0] * 60, my - o[1] * 60, E[0] + o[0] * re, E[1] + o[1] * re, [[0, c[1]], [0.35, c[0]], [0.72, c[0]], [1, c[2]]]);
+    ctx.fillStyle = fill; up(); ctx.fill(); fore(); ctx.fill();
+    ctx.save(); ctx.beginPath(); cap(S, E, rs - 1, re - 1); cap(E, Wr, re * 0.94 - 1, rw - 1); ctx.clip(); ctx.lineCap = 'round';
+    // the roundness of each length: light along the side that faces the lantern, shade along the other
+    for (const [p0, p1, r0, r1] of [[S, E, rs, re], [E, Wr, re * 0.94, rw]]) { const d = u(p0, p1); let n = [-d[1], d[0]]; if (n[0] * -0.5 + n[1] * -0.85 < 0) n = [-n[0], -n[1]];
+        for (const [k, w, c_] of [[0.52, 0.34, col(c[1], 0.55)], [-0.62, 0.55, col(c[2], 0.45)]]) { ctx.strokeStyle = c_; ctx.lineWidth = r0 * w; ctx.beginPath(); ctx.moveTo(p0[0] + n[0] * r0 * k, p0[1] + n[1] * r0 * k); ctx.lineTo(p1[0] + n[0] * r1 * k, p1[1] + n[1] * r1 * k); ctx.stroke(); } }
+    // the cloth gathers inside the bend and pulls from the shoulder
+    const at = (p, d, k) => [p[0] + d[0] * k, p[1] + d[1] * k];
+    for (const [k, l, w] of [[-0.34, 0.95, 6], [0.10, 0.7, 4.5]]) { const p = at(E, o, -re * 0.95), q = at(at(E, a, -re * (0.5 - k)), o, re * (l - 0.55)); ctx.strokeStyle = col(c[2], 0.62); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.quadraticCurveTo((p[0] + q[0]) / 2 - a[0] * 14, (p[1] + q[1]) / 2 - a[1] * 14, q[0], q[1]); ctx.stroke(); ctx.strokeStyle = col(c[1], 0.5); ctx.lineWidth = w * 0.45; ctx.beginPath(); ctx.moveTo(p[0] - a[0] * 9, p[1] - a[1] * 9); ctx.quadraticCurveTo((p[0] + q[0]) / 2 - a[0] * 23, (p[1] + q[1]) / 2 - a[1] * 23, q[0] - a[0] * 8, q[1] - a[1] * 8); ctx.stroke(); }
+    ctx.strokeStyle = col(c[2], 0.45); ctx.lineWidth = 6; const na = [-a[1], a[0]]; for (const sd of [0.45, -0.3]) { const p = at(S, na, sd * rs), q = at(at(S, a, Math.hypot(E[0] - S[0], E[1] - S[1]) * 0.6), na, sd * re * 0.5); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.quadraticCurveTo((p[0] + q[0]) / 2 + na[0] * 12, (p[1] + q[1]) / 2 + na[1] * 12, q[0], q[1]); ctx.stroke(); }
+    ctx.restore();
+    // the lace frill at the wrist
+    const f = k => [Wr[0] + nb[0] * k, Wr[1] + nb[1] * k]; ctx.beginPath(); const N = 6; ctx.moveTo(...at(f(rw + 2), b, -16));
+    ctx.lineTo(...at(f(rw + 7), b, 6)); for (let i = 1; i <= N; i++) { const k0 = lerp(rw + 7, -rw - 7, (i - 0.5) / N), k1 = lerp(rw + 7, -rw - 7, i / N); ctx.quadraticCurveTo(...at(f(k0), b, 20), ...at(f(k1), b, 6)); } ctx.lineTo(...at(f(-rw - 2), b, -16)); ctx.quadraticCurveTo(...at(Wr, b, -8), ...at(f(rw + 2), b, -16)); ctx.closePath();
+    ctx.fillStyle = lg(ctx, f(rw)[0], f(rw)[1], f(-rw)[0], f(-rw)[1], [[0, '#fbf3e2'], [1, '#c4b49c']]); ctx.fill(); ink(ctx, 2.6);
+    ctx.fillStyle = 'rgba(120,92,84,0.6)'; for (let i = 0; i < 8; i++) { const p = at(f(lerp(rw, -rw, i / 7)), b, 2); ellipse(ctx, p[0], p[1], 2, 2); ctx.fill(); }
+}
+// ---- his wrist: where his arm has to arrive. The hand grips the cone from the left, lets go after the choir and drops back to the counter
+const MT4HS = MRKS * (0.86 / MRHS);                                    // his hand's scale on screen
+function mt4Wrist(t) {
+    const let_ = smooth((t - MT4.pass - 0.005) / 0.085), away = easeInOut(clamp((t - MT4.pass - 0.05) / 0.34), 2.0), c = mt4Cone(Math.min(t, MT4.pass + 0.015));
+    const a0 = -0.46 + c.rot * 0.6, grip = mt4At(c, [-24, 184]), G = KH.pin({ x: 0, y: 0, s: MT4HS, a: a0, roll: 0.26, h: 1, K: 'm', p: MTWRAP }, [112, 0, 0], [grip[0] - 22 * let_, grip[1] + 8 * let_]);
+    const W0 = G.wrist, Wm = [352, 930], W1 = [392, 1236], bz = i => (1 - away) * (1 - away) * W0[i] + 2 * away * (1 - away) * Wm[i] + away * away * W1[i];
+    return { x: bz(0), y: bz(1), a: lerp(a0, 0.3, away), roll: lerp(0.26, 0.08, away), p: KH.live(KH.mix(KH.mix(MTWRAP, MTWRAPT, 0.5), MTLOOSE, let_), t, 0.02), ex: lerp(268, 190, away), ey: lerp(1092, 1116, away) };
+}
+// ---- THE SELLER in this shot: his head, torso and both arms. items: what must be drawn together with his right hand (screen coordinates, for
+// KH.draw: the cone, and her hand), so that the fingers interleave. Returns the point of his right wrist on the screen.
+function mt4Billy(ctx, t, items = []) {
+    const q = smooth((t - 13.02) / 0.22), FL = { x: 0.55, rim: '#ffc27a', rimK: 1.05, amb: '#2a1830', sh: 1.15, glint: '#ffe2b0' };
     const soft = window.SOFTTEETH; window.SOFTTEETH = true;
-    const hy = 338 - 8 * Math.sin(clamp((t - 13.3) / 0.25) * Math.PI), ry = 432 + 6 * smooth((t - 13.28) / 0.2);
-    // the same man as in his own scenes (the merchant painter's torso), in his own units: one frame for body, both arms and the hand
-    const K = 0.86 / MRHS, br = Math.sin(t * 2.15 + 0.4), Bm = { x: 0, y: 0, tilt: 0.012 * q, tw: 0.12, shL: 4 + 3 * br, shR: 8 + 3 * br, br, sway: 5 * Math.sin((t - 13.3) * 9) * q, apr: 2 * br };
+    const hy = 338 - 8 * Math.sin(clamp((t - 13.05) / 0.3) * Math.PI);
+    const K = 0.86 / MRHS, br = Math.sin(t * 2.15 + 0.4), Bm = { x: 0, y: 0, tilt: 0.012 * q, tw: 0.12, shL: 4 + 3 * br, shR: 8 + 3 * br, br, sway: 4 * Math.sin((t - 13.0) * 9) * q, apr: 2 * br };
     const Mx = 96 - 30 * Bm.tw * K, My = 338 + 760 * K, F = mrFrameOf(Bm), P = (sx, sy) => [(sx - Mx) / K, (sy - My) / K], man = k => { k.translate(Mx, My); k.scale(K, K); };
+    const Wq = mt4Wrist(t), Hm = P(Wq.x, Wq.y), H = { x: Hm[0], y: Hm[1], z: 0, a: Wq.a, roll: Wq.roll, pitch: 0, h: 1, p: Wq.p };
+    const A = mrArmE(mrShoulder(Bm, F, 1), P(Wq.ex, Wq.ey), H, 1);
+    // torso and head stand behind the counter
+    ctx.save(); ctx.beginPath(); ctx.rect(-300, -300, W + 600, MT4.cy + 300); ctx.clip();
     ctx.save(); man(ctx);
     mrShirt(ctx, Bm, F); mrNeck(ctx, Bm, F, 30 * Bm.tw, -760 + (hy - 338) / K, 0.04);
     mrUpper(ctx, { S: mrShoulder(Bm, F, -1), E: P(-90, 1070), ez: 0, side: -1 });
     mrVest(ctx, Bm, F, t); mrApron(ctx, Bm, F, t); mrCravat(ctx, Bm, F, 30 * Bm.tw); ctx.restore();
-      mtLocal(ctx, 'mtHbilly', -190, 20, 580, 580, a => pcBillyHead(a, 96, hy, 0.86, Object.assign({}, mixP(PCB_.pleased, PCB_.broad, q), { yaw: 0.34 - 0.04 * q, pitch: 0.05 + 0.05 * Math.sin(clamp((t - 13.35) / 0.25) * Math.PI), roll: 0.04, lookX: 0.55, lookY: 0.2 + 0.2 * (1 - q), blink: gzBlink(t + 0.4, 2, 3.1) }), FL, t));
-      mtLocal(ctx, 'mtHrose', 700, 60, 580, 800, a => mtBon(() => dsHead(a, 'mtcust', 986, ry, 0.84, Object.assign({}, { smile: 0.3, cheek: 0.3, lidU: 0.86, lidL: 0.2, browOut: 0.2, browIn: 0.1 }, { smile: lerp(0.3, 0.72, q), cheek: lerp(0.3, 0.7, q), yaw: -0.42, pitch: 0.16 - 0.06 * q, roll: -0.05 - 0.03 * q, lookX: -0.55, lookY: 0.62, blink: gzBlink(t, 9, 2.7) }), Object.assign({}, FL, { x: -0.5 }), t)));
+    const down = smooth((t - 13.32) / 0.2);
+    mtLocal(ctx, 'mtHbilly', -190, 20, 580, 580, a => pcBillyHead(a, 96, hy, 0.86, Object.assign({}, mixP(PCB_.pleased, PCB_.broad, q), { yaw: 0.34 - 0.04 * down, pitch: 0.05 + 0.08 * down, roll: 0.02 + 0.05 * down, lookX: 0.55, lookY: 0.22 + 0.5 * down, blink: gzBlink(t + 0.4, 2, 3.1) }), FL, t));
+    ctx.restore();
+    window.SOFTTEETH = soft;
+    // the right arm over the counter, the hand, and whatever it holds
+    ctx.save(); man(ctx); mrUpper(ctx, A); ctx.restore();
+    const G = KH.hand({ x: Wq.x, y: Wq.y, s: A.s * K, a: H.a, roll: H.roll, pitch: 0, h: 1, K: 'm', p: H.p, arm: { a: A.armA, len: Math.max(30, A.len / A.s + 6), w: 1.24 } });
+    mtLit(ctx, a => { KH.ks(a); KH.draw(a, [{ G, S: SKD.billy, ink: 2.6, zb: { th: -600 } }, ...items], { lt: [0.62, -0.7] }); a.save(); man(a); mrForeEnd(a, A, { noHair: true }); a.restore(); }, { rims: [[-5, 3, '#ffb266', 0.22], [5, 1, '#6c86e0', 0.18]] }, [40, 420, 1040, 900]);
+    return [Wq.x, Wq.y];
+}
+// ---- the girl between them: she watches it come over her head, eyes first and then the head, and her hands come up
+function mt4GirlHead(t) {
+    const cx = mt4Cone(t).x, q = smooth((t - 12.88) / 0.22), hop = (T, a) => { const v = t - T; return v > 0 ? a * Math.exp(-v / 0.09) * Math.sin(v * 30) : 0; };
+    const yaw = clamp((cx - 585) / 400, -0.36, 0.38);
+    return { yaw, pitch: -0.24 - 0.05 * q, roll: clamp((cx - 585) / 1300, -0.1, 0.12) + 0.03, x: yaw * 18, y: -8 * q - hop(MT4.touch, 11) - hop(MT4.pass + 0.03, 7), br: 0.2 + 0.7 * q };
+}
+function mtGirl(ctx, t) {
+    const s = 0.70, head = mt4GirlHead(t - 0.09), x = 585 + head.x, y = 1084 + head.y, q = smooth((t - 12.90) / 0.2);
+    // the skirt goes on down behind the caption
+    ctx.beginPath(); ctx.moveTo(362, 1556); ctx.quadraticCurveTo(352, 1760, 326, 1940); ctx.lineTo(846, 1940); ctx.quadraticCurveTo(818, 1760, 808, 1556); ctx.closePath(); ctx.fillStyle = lg(ctx, 360, 0, 820, 0, [[0, '#8a2c3a'], [0.45, '#6e1c2a'], [1, '#26070f']]); ctx.fill(); ink(ctx, 3.4);
+    ctx.strokeStyle = 'rgba(38,7,15,0.7)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; for (const k of [-3, -1, 1, 3]) { ctx.beginPath(); ctx.moveTo(585 + k * 46, 1560); ctx.quadraticCurveTo(585 + k * 56, 1720, 585 + k * 70, 1930); ctx.stroke(); }
+    // the eyes lead, the head follows, the ringlets come last
+    const a = mt4GirlHead(t - 0.22), c = mt4GirlHead(t - 0.39), sway = [(a.x - head.x) * 3.4 + (a.roll - head.roll) * 430 + (a.yaw - head.yaw) * 160 - (c.yaw - head.yaw) * 60 + 6 * Math.sin(t * 2.3), (a.y - head.y) * 3.2];
+    const f = mixP(PCG.curious, PCG.delight, q), face = Object.assign({}, f, { smile: lerp(0.22, 0.74, q), open: lerp(0.06, 0.17, q), lidU: lerp(1.1, 1.14, q), browOut: lerp(0.28, 0.5, q), browIn: lerp(0.18, 0.3, q), pupil: lerp(1.1, 1.26, q), yaw: head.yaw, pitch: head.pitch, roll: head.roll,
+        lookX: clamp((mt4Cone(t + 0.03).x - 585) / 180 - head.yaw * 0.7, -0.72, 0.72), lookY: -1.6, blink: 0, sway, wind: 0.5 });
+    mtLocal(ctx, 'mtGirl', 250, 720, 670, 900, k => pcGirlPortrait(k, x, y, s, face, PCLT.warm, t, { bx: 585 + head.x * 0.45, by: 1084 + head.y * 0.35 + 6, yaw: head.yaw * 0.6, br: head.br, lean: head.roll * 34 }));
+    // the sash where the bodice meets the skirt
+    ctx.beginPath(); ctx.moveTo(372, 1540); ctx.quadraticCurveTo(585, 1566, 798, 1540); ctx.lineTo(806, 1596); ctx.quadraticCurveTo(585, 1626, 364, 1596); ctx.closePath(); ctx.fillStyle = lg(ctx, 364, 0, 806, 0, [[0, '#5a1622'], [0.4, '#481018'], [1, '#1c050b']]); ctx.fill(); ink(ctx, 3.2);
+    mtGirlArms(ctx, t);
+}
+// her hands come up to it: together under her chin, eager, a little apart, fingers lifting
+function mtGirlArms(ctx, t) {
+    for (const d of [-1, 1]) {
+        const k = pcSettle(t, 12.84 + (d > 0 ? 0.05 : 0), 0.24, 0.09), v = t - MT4.pass - 0.02, lift = 16 * smooth((t - 13.36) / 0.2) + (v > 0 ? 15 * Math.exp(-v / 0.1) * Math.sin(v * 26) : 0), live = Math.sin(t * 17 + d * 2.1) * clamp((t - 13.0) / 0.2), dx = 74, ang = 0.36, roll = 0.36;
+        const Wr = [585 + d * (dx + 34 * (1 - k)) + d * 3 * live, 1394 + 150 * (1 - k) + 4 * live - lift], Sh = [585 + d * 166, 1330], El = [585 + d * 222, 1566 + 30 * (1 - k) - lift * 0.4];
+        const da = Math.atan2(Wr[1] - El[1], Wr[0] - El[0]), cloth = ['#6e1c2a', '#a8404c', '#26070f'];
+        const G = KH.hand({ x: Wr[0], y: Wr[1], s: 0.74, a: -Math.PI / 2 - d * (ang - 0.07 * live), roll: roll * Math.PI, pitch: 0, h: d < 0 ? 1 : -1, K: 'k', p: KH.live(KH.mix(KH.P.relax, KH.P.cup, 0.6), t + d, 0.06), arm: { a: da, len: 40, w: 0.95 } });
+        mtLit(ctx, x2 => { KH.ks(x2); KH.draw(x2, [{ G, S: SKD.eliza, ink: 2.4 }], { lt: [-0.62, -0.7] });
+            // the upper arm runs down out of her puffed sleeve: inked on its outer side only, so that it belongs to the bodice
+            const dx_ = El[0] - Sh[0], dy_ = El[1] - Sh[1], l = Math.hypot(dx_, dy_), n = [d * dy_ / l, -d * dx_ / l], P = (q, k_) => [Sh[0] + dx_ * q + n[0] * k_, Sh[1] + dy_ * q + n[1] * k_];
+            x2.beginPath(); x2.moveTo(...P(0, 26)); x2.quadraticCurveTo(...P(0.5, 46), ...P(1, 36)); x2.lineTo(...P(1.08, -30)); x2.lineTo(...P(0, -30)); x2.closePath(); x2.fillStyle = lg(x2, ...P(0.3, 46), ...P(0.3, -30), [[0, d < 0 ? cloth[1] : cloth[2]], [0.45, cloth[0]], [1, cloth[0]]]); x2.fill();
+            x2.lineCap = 'round'; x2.strokeStyle = col(INK, 0.85); x2.lineWidth = 3.6; x2.beginPath(); x2.moveTo(...P(0.04, 26)); x2.quadraticCurveTo(...P(0.5, 46), ...P(1, 36)); x2.stroke();
+            x2.strokeStyle = col(cloth[2], 0.6); x2.lineWidth = 5; x2.beginPath(); x2.moveTo(...P(0.18, -16)); x2.quadraticCurveTo(...P(0.55, -30), ...P(0.95, -14)); x2.stroke();
+            mtSleeve(x2, [El[0] - Math.cos(da) * 3, El[1] - Math.sin(da) * 3], El, [Wr[0] - Math.cos(da) * 14, Wr[1] - Math.sin(da) * 14], 36, 36, 23, cloth); }, { rims: [[5, 3, '#ffb266', 0.3], [-5, 1, '#6c86e0', 0.2]] }, [585 + d * 150 - 190, 1120, 380, 700]);
+    }
+}
+function mtS4(ctx, t) {
+    const u = t - MT4.t0, c = mt4Cone(t);
+    ctx.save(); const z = 1.012 + 0.04 * smooth(u / 0.88); ctx.translate(575, 900); ctx.scale(z, z); ctx.translate(-575, -900);
+    mtBg(ctx, t, { k: 1.4, px: 640, py: 920, sx: 560, sy: 600, t0: MT4.t0, drift: 16, blur: 9, fy: 1120, seed: 21 });
+    ctx.drawImage(mt4Back(), 0, 0); mtFlicker(ctx, t, 700, 220, 380, 0.32); ctx.drawImage(mt4People(), 0, 0);
+    // her head: her eyes on the cone as she takes it, then down to the child with a smile
+    const q = smooth((t - 13.02) / 0.2), dn = smooth((t - 13.38) / 0.2), FL = { x: -0.5, rim: '#ffc27a', rimK: 1.05, amb: '#2a1830', sh: 1.15, glint: '#ffe2b0' };
+    const soft = window.SOFTTEETH; window.SOFTTEETH = true;
+    mtLocal(ctx, 'mtHrose', 700, 60, 580, 800, a => mtBon(() => dsHead(a, 'mtcust', 988, 430 + 10 * dn, 0.84, { smile: lerp(0.28, 0.72, q), cheek: lerp(0.3, 0.68, q), lidU: 0.88, lidL: 0.2 + 0.1 * dn, browOut: 0.24, browIn: 0.12, yaw: -0.42 - 0.04 * dn, pitch: 0.10 + 0.14 * dn, roll: -0.04 - 0.06 * dn, lookX: -0.6, lookY: 0.4 + 0.45 * dn, blink: mtBlink(t, 13.36, 0.09) }, FL, t)));
     window.SOFTTEETH = soft;
     ctx.drawImage(mt4Counter(), 0, 0);
-    // ---- the pass. Her fingers close on the paper (794 ...), the weight goes over, he opens his and lays his hand back on the counter
-    const close = track(t, [[13.2333, 0.55], [13.262, 0.82], [13.30, 1, easeOut], [13.7, 1.05]]);
-    const let_ = smooth((t - 13.305) / 0.075), away = easeInOut(clamp((t - 13.335) / 0.26), 2);
-    // his arm nearest her: shoulder -> elbow -> wrist, the BACK of the hand to us, fingers across the front of the cone, thumb behind
-    const c0 = mt4Cone(Math.min(t, 13.32)), gripS = mt4At(c0, [-62, 176]);
-    const hs = { s: MRKS, a: -0.10 + c0.rot * 0.5, roll: 0.26, h: 1, K: 'm', p: MTWRAP }, G0 = KH.pin(hs, [112, 0, 0], P(gripS[0] - 26 * let_, gripS[1] + 6 * let_));
-    const W0 = [Mx + G0.wrist[0] * K, My + G0.wrist[1] * K], Wm = [506, 1150], Wr1 = [452, 1286], bz = (k, i) => (1 - k) * (1 - k) * W0[i] + 2 * k * (1 - k) * Wm[i] + k * k * Wr1[i];
-    const Wh = [bz(away, 0), bz(away, 1)], Eh = [lerp(372, 344, away), lerp(1084, 1128, away)];
-    const Wu = P(...Wh), H = { x: Wu[0], y: Wu[1], z: 0, a: lerp(hs.a, 0.24, away), roll: lerp(0.26, 0.08, away), pitch: 0, h: 1, p: KH.live(KH.mix(MTWRAP, MTLOOSE, let_), t, 0.02) };
-    const A = mrArmE(mrShoulder(Bm, F, 1), P(...Eh), H, 1);
-    // her arm: from her own shoulder under the shawl, elbow out, the sleeve the colour of her dress
-    const come = 1 - smooth((t - 13.2333) / 0.03), wg = mt4At(c, [68, 92]), herPin = [wg[0] + 4 * come, wg[1]];
-    const Sher = [940, 712], Eher = [986 + 14 * c.carry, 1096 - 26 * c.carry];
-    const hh = { s: 1.04 / K, a: Math.PI + 0.50 + c.rot * 0.5, roll: -0.26, h: -1, K: 'f', p: KH.mix(MTLOOSE, MTWRAP, close) };
-    const Gh0 = KH.pin(hh, [112, 0, 0], P(...herPin)), Wg = [Mx + Gh0.wrist[0] * K, My + Gh0.wrist[1] * K], da = Math.atan2(Wg[1] - Eher[1], Wg[0] - Eher[0]);
-    const Gw = KH.pin(Object.assign({}, hh, { arm: { len: 16, a: da } }), [112, 0, 0], P(...herPin));
-    const sweets = cx => { const r = rngFrom(9); [[-64, 6], [-24, 16], [20, 18], [62, 8], [-44, -12], [0, -6], [40, -14], [-16, -30]].forEach(([dx, dy], i) => { const jig = t > 13.33 ? 7 * Math.exp(-(t - 13.33) / 0.1) * Math.sin((t - 13.33) * 40 + i * 2) : 0, p = mt4At(c, [dx, dy + jig]); mtCandy(cx, p[0], p[1], 27, (i * 5) % 12, r() * 6); }); };
+    mtShade(ctx, c.x + 10, 1372, 190, 38, 0.3);
+    // ---- the pass. Her fingers close on the paper, the weight goes over (the paper settles into her hand), his open and leave
+    const d = t - MT4.pass, close = track(t, [[12.93, 0.12], [MT4.touch, 0.9, q2 => q2 * q2], [13.07, 1.0], [13.7, 1.04]]), come = 1 - easeOut(clamp(u / (MT4.touch - MT4.t0)));
+    const pin = mt4At(c, [-2, 72]), herS = 1.04, hh = { s: herS, a: Math.PI + 0.12 + c.rot * 0.6 - 0.16 * come, roll: -0.26, h: -1, K: 'f', p: KH.live(KH.mix(MTLOOSE, KH.mix(MTWRAP, MTWRAPT, 0.55 + 0.45 * clamp(d / 0.05)), close), t + 3, 0.015) };
+    const at = [pin[0] + 96 * come, pin[1] + 40 * come], G0 = KH.pin(hh, [112, 0, 0], at), Wg = G0.wrist;
+    const Sher = [992, 716], Eher = [936 + 0.22 * (Wg[0] - 750), 938 - 0.10 * (Wg[0] - 750)], da = Math.atan2(Wg[1] - Eher[1], Wg[0] - Eher[0]);
+    const Gw = KH.pin(Object.assign({}, hh, { arm: { len: 30, a: da, w: 0.9 } }), [112, 0, 0], at);
+    const rs = pcCandyR(1.08), weight = d > 0 ? 1 : 0, sweets = cx => { [[-62, 11], [-22, 20], [20, 21], [63, 9], [-42, -10], [0, -5], [42, -12], [-20, -32], [22, -29]].forEach(([dx, dy], i) => { const jig = (c.sag * 6 + c.tap * 4) * Math.sin(i * 2.3 + 1), p = mt4At(c, [dx + jig * 0.5, dy + jig]); mtCandy(cx, p[0], p[1], rs, i * 5 + 3, (hash(i * 4.1) - 0.5) * 6 + jig * 0.05); }); };
+    const press = [[2, 82, 7 * clamp(close) + 4 * weight * Math.exp(-Math.max(0, d) / 0.3)], [-34, 92, 5 * clamp(close)], [-20, 180, t < MT4.pass + 0.05 ? 7 : 0]];
+    const cone = { z: -36, draw: cx => { mtCone(cx, c.x, c.y, c.rot, { rx: MT4.rx, ry: MT4.ry, len: MT4.len, tip: 14, crush: 0.4 + 0.45 * clamp(close) * clamp((t - MT4.touch + 0.05) / 0.08), pinch: [[-70, 76, 0], ...(t < MT4.pass + 0.06 ? [[62, 186, Math.PI]] : [])], press, fill: 0.8, sag: 9 + 13 * c.sag, swing: 7 * c.sag - 4 * c.tap }, sweets); } };
+    mt4Billy(ctx, t, [{ G: Gw, S: { light: '#eec2a0', base: '#cf9674', dark: '#653126', blush: '#b44c3c' }, ink: 2.4, over: mtMitt, zb: { th: -600 } }, cone]);
+    // her sleeve, one piece from the shoulder, and the fold of the shawl over its head
     const green = ['#3e5440', '#6a8468', '#172016'];
-    mtShade(ctx, c.x + 10, 1352, 190, 38, 0.34);
-    if (away > 0.3) mtShade(ctx, 610, 1384, 170, 34, 0.66 * smooth((away - 0.3) / 0.6));
-    ctx.save(); man(ctx); mrUpper(ctx, A); ctx.restore();
     mtLit(ctx, a => {
-        const m0 = a.getTransform();
-        a.save(); man(a); KH.ks(a);
-        KH.draw(a, [{ G: A.G, S: SKD.billy, ink: 2.6, zb: { th: -600 } }, { G: Gw, S: { light: '#eec2a0', base: '#cf9674', dark: '#653126', blush: '#b44c3c' }, ink: 2.4, over: mtMitt, zb: { th: -600 } },
-            { z: -36, draw: cx => { cx.save(); cx.setTransform(m0); mtCone(cx, c.x, c.y, c.rot, { rx: 112, ry: 34, len: 350, tip: 18, crush: 0.45 + 0.55 * clamp((t - 13.235) / 0.04), pinch: [[72, 96, Math.PI], ...(t < 13.34 ? [[-64, 186, 0]] : [])] }, sweets); cx.restore(); } }], { lt: [0.62, -0.7] });
-        mrForeEnd(a, A, { noHair: true });
-        a.restore();
-        // her sleeve, one piece from the shoulder, and the fold of the shawl over its head
-        const we = [Wg[0] - Math.cos(da) * 20, Wg[1] - Math.sin(da) * 20];
-        const hg = ['#4c6a4e', '#86a67e', '#1e2e22'];
-        mtUpperArm(a, Sher, Eher, 58, 48, hg, [Sher[0] - 20, Sher[1]]); mtForeArm(a, Eher, we, 48, 33, hg, '#5a7854');
-        a.beginPath(); a.moveTo(Sher[0] - 92, Sher[1] - 6); a.bezierCurveTo(Sher[0] - 60, Sher[1] - 70, Sher[0] + 40, Sher[1] - 84, Sher[0] + 130, Sher[1] - 40); a.bezierCurveTo(Sher[0] + 100, Sher[1] + 26, Sher[0] + 60, Sher[1] + 70, Sher[0] + 34, Sher[1] + 118); a.bezierCurveTo(Sher[0] - 6, Sher[1] + 58, Sher[0] - 52, Sher[1] + 30, Sher[0] - 92, Sher[1] - 6); a.closePath(); a.fillStyle = lg(a, Sher[0] + 100, Sher[1] - 70, Sher[0] - 60, Sher[1] + 80, [[0, green[1]], [0.45, green[0]], [1, green[2]]]); a.fill(); ink(a, 4.5);
-        a.strokeStyle = col(green[2], 0.75); a.lineWidth = 6; a.lineCap = 'round'; for (const [dx0, dy0, dx1, dy1] of [[-60, -16, 20, 70], [-4, -52, 46, 40]]) { a.beginPath(); a.moveTo(Sher[0] + dx0, Sher[1] + dy0); a.quadraticCurveTo(Sher[0] + (dx0 + dx1) / 2 + 12, Sher[1] + (dy0 + dy1) / 2 - 8, Sher[0] + dx1, Sher[1] + dy1); a.stroke(); }
-    }, { rims: [[-5, 3, '#ffb266', 0.22], [5, 1, '#6c86e0', 0.18]] });
+        mtSleeve(a, Sher, Eher, [Wg[0] - Math.cos(da) * 26, Wg[1] - Math.sin(da) * 26], 64, 45, 30, ['#4c6a4e', '#86a67e', '#1e2e22']);
+        a.beginPath(); a.moveTo(Sher[0] - 96, Sher[1] - 6); a.bezierCurveTo(Sher[0] - 62, Sher[1] - 74, Sher[0] + 40, Sher[1] - 90, Sher[0] + 130, Sher[1] - 40); a.bezierCurveTo(Sher[0] + 100, Sher[1] + 30, Sher[0] + 64, Sher[1] + 76, Sher[0] + 40, Sher[1] + 124); a.bezierCurveTo(Sher[0] - 4, Sher[1] + 62, Sher[0] - 54, Sher[1] + 32, Sher[0] - 96, Sher[1] - 6); a.closePath(); a.fillStyle = lg(a, Sher[0] + 100, Sher[1] - 70, Sher[0] - 60, Sher[1] + 80, [[0, green[1]], [0.45, green[0]], [1, green[2]]]); a.fill(); ink(a, 4.5);
+        a.strokeStyle = col(green[2], 0.75); a.lineWidth = 6; a.lineCap = 'round'; for (const [dx0, dy0, dx1, dy1] of [[-62, -16, 20, 74], [-4, -54, 48, 40]]) { a.beginPath(); a.moveTo(Sher[0] + dx0, Sher[1] + dy0); a.quadraticCurveTo(Sher[0] + (dx0 + dx1) / 2 + 12, Sher[1] + (dy0 + dy1) / 2 - 8, Sher[0] + dx1, Sher[1] + dy1); a.stroke(); }
+    }, { rims: [[-5, 3, '#ffb266', 0.22], [5, 1, '#6c86e0', 0.18]] }, [620, 500, 500, 700]);
+    mtShade(ctx, 585, 1500, 330, 150, 0.34);
+    mtGirl(ctx, t);
     mtPool(ctx, 620, 800, 1100, 0.55);
     mtMotes(ctx, t, 31, 100, 200, 900, 800, 30, 0.42);
     ctx.restore();
-    mtNear(ctx, 's4fg', 13, u * 22, 0, x => { pcJar(x, -10, 1840, 330, 540, { seed: 2, kind: 3, fill: 0.7 }); pcJar(x, 1090, 1900, 300, 420, { seed: 12, kind: 1, fill: 0.8 }); });
+    mtNear(ctx, 's4fg', 13, u * 22, 0, x => { pcJar(x, -40, 1880, 330, 540, { seed: 2, kind: 3, fill: 0.7 }); pcJar(x, 1110, 1920, 300, 420, { seed: 12, kind: 1, fill: 0.8 }); });
 }
 
-// ================================================================ S5 · two children
-Object.assign(SKD, { mtbert: { light: '#f8d8c0', base: '#e8b494', dark: '#86443a', blush: '#d4584c' }, mtposy: { light: '#fbe0ca', base: '#efc0a2', dark: '#8c4a3e', blush: '#dc6058' } });
-Object.assign(HRD, { mtbert: ['#1e1008', '#48280f', '#8a5a2a'], mtposy: ['#5e3a14', '#a8742e', '#e8bc66'] });
+// ---------------------------------------------------------------- the customer
 Object.assign(SKD, { mtcust: { light: '#eec2a0', base: '#cf9674', dark: '#653126', blush: '#b44c3c' } });
 Object.assign(HRD, { mtcust: ['#140d0c', '#32221c', '#6e5040'] });
 JF.mtcust = jfP({ hairFn: 'jr', age: 44, hs: 1.0, skin: SKD.mtcust, hair: HRD.mtcust, iris: ['#160e08', '#4c321e', '#8e6640'], hw: 152, crown: -216, chin: 202, jaw: 1.02, ex: 59, ew: 31.5, eh: 0.86, ir: 15, by: -45, bw: 10.5, bl: 0.96, ny: 82, nw: 1.16, my: 135, mw: 49, lip: ['#a45a4c', '#70342e'], lipT: 0.82, freckles: 0, lash: 0.34, neck: 70, ear: 0.4 }, { cut: 'plain', hat: 'bonnet' });
 const mtBon = fn => { const a = BON.c, b = BON.rib; BON.c = ['#4a3222', '#86644a', '#1a0e06']; BON.rib = ['#3a5a46', '#6a9074', '#122018']; fn(); BON.c = a; BON.rib = b; };
-JF.mtbert = jfP({ hairFn: 'mtbert', age: 8, hs: 0.92, skin: SKD.mtbert, hair: HRD.mtbert, iris: ['#140b06', '#4a2e1a', '#96683c'], hw: 150, crown: -232, chin: 188, jaw: 0.86, ex: 63, ew: 37.5, eh: 1.06, ir: 18.5, by: -52, bw: 9, bl: 0.92, ny: 71, nw: 0.86, my: 118, mw: 44, lip: ['#c6766a', '#944a44'], lipT: 0.92, freckles: 28, lash: 0.3, ear: 1, neck: 50 }, { cut: 'bert' });
-JF.mtposy = jfP({ hairFn: 'mtposy', age: 7, hs: 0.9, skin: SKD.mtposy, hair: HRD.mtposy, iris: ['#0e1a2c', '#3c6490', '#9ac0dc'], hw: 150, crown: -236, chin: 180, jaw: 0.78, ex: 66, ew: 39, eh: 1.14, ir: 20, by: -55, bw: 6, bl: 0.9, ny: 66, nw: 0.76, my: 111, mw: 40, lip: ['#d0787a', '#a44a52'], lipT: 1.0, freckles: 8, lash: 0.6, ear: 0, neck: 46 }, { cut: 'posy' });
-GZ_HAIR.mtbert = {
-    back(ctx, P, C, e, Lt, t) { const hc = P.hair, w = P.hw, off = -C.sa * 36, B = [[0, P.crown + 6], [96, P.crown + 24], [w + 2, -130], [w + 16, -40], [w + 4, 40], [w - 46, 74]], L = [...B, ...B.slice(1).reverse().map(([x, y]) => [-x, y])].map(([x, y]) => [x + off, y]); gzPath(ctx, L, true, 0.5); hairFillJ(ctx, [cm(hc[0], '#000000', 0.1), hc[0], cm(hc[1], hc[2], 0.2)], 140, -220, -140, 40); ink(ctx, 3); },
-    front(ctx, P, C, e, Lt, t, H) {
-        const hc = P.hair, w = P.hw, lx = Lt.x ?? 0.5, r = rngFrom(21), sw = e.sway || [0, 0];
-        // tousled locks out from under the cap: a fringe swept to one side and short side locks
-        for (let i = 0; i < 13; i++) { const u = i / 12, x = lerp(-w * 0.82, w * 0.8, u), a = gzP(C, x, -178 + 26 * Math.abs(u - 0.5), 126 - 56 * (2 * u - 1) ** 2), b = gzP(C, x + 26 + 22 * r(), -124 - 30 * r() + 26 * (2 * u - 1) ** 2, 130 - 56 * (2 * u - 1) ** 2); jfLock(ctx, a, [b[0] + sw[0] * 0.12, b[1] + sw[1] * 0.1], 30, hc, { seed: i + 300, belly: -0.22, strands: 3, lit: (u - 0.5) * lx > 0 ? 0.7 : 0.3 }); }
-        for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const a = gzP(C, s * w * (0.9 + 0.03 * i), -140 + i * 26, 60), b = gzP(C, s * w * (1.02 + 0.03 * r()), -80 + i * 34, 52); jfLock(ctx, a, [b[0] + sw[0] * 0.2, b[1]], 26, hc, { seed: i + 340 + s, belly: s * 0.24, strands: 3, lit: s * lx > 0 ? 0.65 : 0.28 }); }
-        // the flat cloth cap, pushed back a little
-        const M = (x, y, z) => { const q = hatMap(C, P, Object.assign({}, e, { hatTilt: 0.16 }))(x * 1.02, y + 22, z); return q; };
-        jrDome(ctx, M, HATS.cap(lx, ['#5a4636', '#96805e', '#221810']));
-        { const b = M(0, 150, 24); ctx.fillStyle = '#4a3828'; ellipse(ctx, b[0], b[1], 13, 9); ctx.fill(); ink(ctx, 2.5); for (const s of [-0.7, 0.05, 0.75]) line(ctx, [M(0, 148, 24), M(s * 120, 116, 130), M(s * 176, 58, 110)], 2.6, 'rgba(30,20,12,0.6)'); }
-    } };
-// a plait: overlapping chevrons along a curve, a ribbon, a brush of hair
-function mtPlait(ctx, P, w0, hc, o = {}) {
-    const n = o.n || 8, at = u => mtCrAt(P, u), tie = [at(1)];
-    for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1.55) / n, a = at(u0), b = at(Math.min(1, u1)), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, w = w0 * (1 - 0.34 * u0), s = i % 2 ? 1 : -1;
-        const leaf = () => { ctx.beginPath(); ctx.moveTo(a[0] - nx * w * 0.2 * s, a[1] - ny * w * 0.2 * s); ctx.bezierCurveTo(a[0] + nx * w * 0.72 * s, a[1] + ny * w * 0.72 * s, b[0] + nx * w * 0.6 * s, b[1] + ny * w * 0.6 * s, b[0] - nx * w * 0.14 * s, b[1] - ny * w * 0.14 * s); ctx.bezierCurveTo(b[0] - nx * w * 0.4 * s, b[1] - ny * w * 0.4 * s - w * 0.12, a[0] - nx * w * 0.5 * s + dx * 0.3, a[1] - ny * w * 0.5 * s + dy * 0.3, a[0] - nx * w * 0.2 * s, a[1] - ny * w * 0.2 * s); ctx.closePath(); };
-        leaf(); ctx.fillStyle = lg(ctx, a[0] + nx * w * s, a[1] + ny * w * s, b[0] - nx * w * 0.4 * s, b[1], [[0, cm(hc[1], hc[2], 0.55)], [0.5, hc[1]], [1, cm(hc[0], hc[1], 0.3)]]); ctx.fill(); ink(ctx, 2.8);
-        ctx.save(); leaf(); ctx.clip(); ctx.strokeStyle = col(hc[0], 0.7); ctx.lineWidth = 2; for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(a[0] + nx * w * 0.14 * k, a[1] + ny * w * 0.14 * k); ctx.quadraticCurveTo((a[0] + b[0]) / 2 + nx * w * (0.4 * s + 0.12 * k), (a[1] + b[1]) / 2 + ny * w * (0.4 * s + 0.12 * k), b[0] + nx * w * 0.08 * k, b[1] + ny * w * 0.08 * k); ctx.stroke(); } ctx.restore(); }
-    const e = tie[0], q = at(0.92), an = Math.atan2(e[1] - q[1], e[0] - q[0]) - Math.PI / 2, sw = o.sw || 0;
-    for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(e[0] - w0 * 0.2, e[1]); ctx.quadraticCurveTo(e[0] + (i - 1.5) * w0 * 0.3 + sw, e[1] + w0 * 0.7, e[0] + (i - 1.5) * w0 * 0.26 + sw * 1.4, e[1] + w0 * (1.0 + 0.1 * (i % 2))); ctx.quadraticCurveTo(e[0] + (i - 1.5) * w0 * 0.1, e[1] + w0 * 0.5, e[0] + w0 * 0.2, e[1]); ctx.closePath(); ctx.fillStyle = i % 2 ? hc[1] : cm(hc[0], hc[1], 0.5); ctx.fill(); ink(ctx, 2); }
-    if (o.ribbon !== false) { ctx.save(); ctx.translate(e[0], e[1]); ctx.rotate(an); const c = ['#3e5440', '#7e9c74', '#16221a']; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(s * w0 * 0.3, -w0 * 0.55, s * w0 * 1.1, -w0 * 0.5, s * w0 * 0.95, 0); ctx.bezierCurveTo(s * w0 * 1.1, w0 * 0.42, s * w0 * 0.4, w0 * 0.3, 0, 0); ctx.fillStyle = lg(ctx, 0, -w0 * 0.4, 0, w0 * 0.3, [[0, c[1]], [0.5, c[0]], [1, c[2]]]); ctx.fill(); ink(ctx, 2.8); ctx.beginPath(); ctx.moveTo(0, 4); ctx.quadraticCurveTo(s * w0 * 0.3 + sw, w0 * 0.5, s * w0 * 0.55 + sw * 1.3, w0 * 1.0); ctx.lineTo(s * w0 * 0.2 + sw, w0 * 0.86); ctx.closePath(); ctx.fillStyle = c[0]; ctx.fill(); ink(ctx, 2.4); } ellipse(ctx, 0, 1, w0 * 0.22, w0 * 0.24); ctx.fillStyle = c[0]; ctx.fill(); ink(ctx, 2.6); ctx.restore(); }
-}
-const mtCrAt = (P, u) => { const n = P.length - 1, f = clamp(u, 0, 0.99999) * n, i = Math.floor(f), k = f - i, a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(n, i + 2)], h = j => { const m0 = (c[j] - a[j]) * 0.5, m1 = (d[j] - b[j]) * 0.5, k2 = k * k, k3 = k2 * k; return (2 * k3 - 3 * k2 + 1) * b[j] + (k3 - 2 * k2 + k) * m0 + (-2 * k3 + 3 * k2) * c[j] + (k3 - k2) * m1; }; return [h(0), h(1)]; };
-GZ_HAIR.mtposy = {
-    back(ctx, P, C, e, Lt, t) { const hc = P.hair, w = P.hw, off = -C.sa * 40, B = [[0, P.crown - 30], [100, P.crown - 14], [w + 14, -140], [w + 24, -34], [w + 8, 56], [w - 50, 112], [0, 130]], L = [...B, ...B.slice(1, -1).reverse().map(([x, y]) => [-x, y])].map(([x, y]) => [x + off, y]); gzPath(ctx, L, true, 0.5); hairFillJ(ctx, [cm(hc[0], '#000000', 0.1), cm(hc[0], hc[1], 0.6), cm(hc[1], hc[2], 0.3)], 150, -240, -150, 100); ink(ctx, 3); },
-    front(ctx, P, C, e, Lt, t, H) {
-        const hc = P.hair, w = P.hw, cr = P.crown, lx = Lt.x ?? 0.5, S = P.skin, r = rngFrom(52), sw = e.sway || [0, 0];
-        const top = [[-(w + 2), 20, 30], [-(w + 10), -56, 8], [-(w + 7), -134, 0], [-w * 0.88, -198, 0], [-w * 0.52, cr - 16, 6], [-16, cr - 30, 10], [0, cr - 22, 10], [16, cr - 30, 10], [w * 0.52, cr - 16, 6], [w * 0.88, -198, 0], [w + 7, -134, 0], [w + 10, -56, 8], [w + 2, 20, 30]];
-        const hl = [[w * 0.93, 16, 62], [w * 0.94, -46, 66], [w * 0.78, -112, 102], [w * 0.44, -148, 126], [w * 0.14, -160, 136], [-2, -182, 138], [-w * 0.2, -158, 136], [-w * 0.5, -146, 124], [-w * 0.8, -110, 100], [-w * 0.94, -46, 66], [-w * 0.93, 16, 62]];
-        const O = top.map(([x, y, z]) => gzH(C, x, y, z)), I = hl.map(([x, y, z]) => gzP(C, x, y, z)), cap = () => gzPath(ctx, O.concat(I), true, 0.5);
-        ctx.save(); ctx.filter = 'blur(8px)'; line(ctx, I.slice(1, -1).map(p => [p[0], p[1] + 12]), 18, col(S.dark, 0.3)); ctx.restore();
-        cap(); ctx.fillStyle = lg(ctx, lx * 170, cr - 40, -lx * 150, 0, [[0, cm(hc[1], hc[2], 0.65)], [0.45, hc[1]], [1, hc[0]]]); ctx.fill(); ink(ctx, 2.8);
-        ctx.save(); cap(); ctx.clip(); const root = gzP(C, 0, cr - 14, 92); for (const s of [-1, 1]) for (let i = 0; i < 34; i++) { const u = i / 33, a = [root[0] + s * 3, root[1] + u * 60 + r() * 6], b = gzP(C, s * lerp(w * 0.34, w * 1.02, Math.sqrt(u)), lerp(-186, 16, u ** 1.3), lerp(128, 46, u)), m = gzP(C, s * lerp(w * 0.34, w * 1.04, u), lerp(-196, -98, u ** 1.2), lerp(132, 56, u)); ctx.strokeStyle = i % 4 === 0 ? col(hc[2], s * lx > 0 ? 0.75 : 0.4) : i % 4 === 2 ? col(cm(hc[0], '#000000', 0.3), 0.55) : col(hc[1], 0.7); ctx.lineWidth = 1.6 + r() * 3; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(m[0], m[1], b[0], b[1]); ctx.stroke(); } ctx.restore();
-        line(ctx, [gzP(C, 0, cr - 12, 92), gzP(C, 1, cr + 26, 130), gzP(C, -2, -180, 140)], 3.4, col(cm(S.base, S.dark, 0.35), 0.9));
-        for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1, u = r(), a = gzP(C, s * lerp(6, w * 0.9, u), lerp(-176, -84, u * u), 128 - 60 * u), l = 20 + 30 * r(); ctx.strokeStyle = col(hc[2], 0.8); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(a[0] + s * l * 0.5, a[1] + l * 0.1, a[0] + s * l * 0.5 + sw[0] * 0.2, a[1] + l * 0.8); ctx.stroke(); }
-        // two plaits from behind the ears down over her shawl, swinging late
-        for (const s of [-1, 1]) { const a = gzP(C, s * w * 0.92, -10, 40), sx = sw[0] * (s < 0 ? 1.0 : 0.7), sy = sw[1]; mtPlait(ctx, [a, [a[0] + s * 34 + sx * 0.2, a[1] + 92 + sy * 0.2], [a[0] + s * 30 + sx * 0.6, a[1] + 204 + sy * 0.5], [a[0] + s * 46 + sx, a[1] + 316 + sy * 0.8]], 58, hc, { n: 8, sw: sx * 0.3 }); }
-    } };
-// a child's sleeve in the jacket's own cloth. The UPPER arm grows out of the shoulder (no line across its head), drawn before the hand;
-// the FOREARM is drawn after it, lies over the upper arm at the bent elbow and ends in a cuff. c = [cloth, light, dark]
-function mtUpperArm(ctx, S, E, r0, r1, c, body) {
-    const dx = E[0] - S[0], dy = E[1] - S[1], l = Math.hypot(dx, dy) || 1, n = [-dy / l, dx / l], a = Math.atan2(dy, dx), path = () => { ctx.beginPath(); ctx.moveTo(S[0] + n[0] * r0, S[1] + n[1] * r0); ctx.lineTo(E[0] + n[0] * r1, E[1] + n[1] * r1); ctx.arc(E[0], E[1], r1, a + Math.PI / 2, a - Math.PI / 2, true); ctx.lineTo(S[0] - n[0] * r0, S[1] - n[1] * r0); ctx.closePath(); };
-    const out = Math.sign((E[0] - body[0]) * n[0]) || 1;
-    ctx.save(); ctx.translate(-out * 11, 10); ctx.fillStyle = 'rgba(12,8,14,0.30)'; path(); ctx.fill(); ctx.restore();
-    path(); ctx.fillStyle = lg(ctx, body[0] + 180, body[1], body[0] - 180, body[1] + 300, [[0, c[1]], [0.42, c[0]], [1, c[2]]]); ctx.fill();
-    ctx.strokeStyle = col(INK, 0.9); ctx.lineWidth = 4.6; ctx.lineCap = 'round';
-    // the outer line runs from the shoulder; the one that lies on the body only from the armpit down
-    for (const sd of [out, -out]) { const q = sd === out ? 0.02 : 0.30; ctx.beginPath(); ctx.moveTo(S[0] + n[0] * sd * r0 + dx * q, S[1] + n[1] * sd * r0 + dy * q); ctx.lineTo(E[0] + n[0] * sd * r1, E[1] + n[1] * sd * r1); ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(E[0], E[1], r1, a - Math.PI / 2, a + Math.PI / 2); ctx.stroke();
-    ctx.strokeStyle = col(c[2], 0.75); ctx.lineWidth = 5; for (const [u, k] of [[0.72, 0.8], [0.86, -0.6]]) { const p = [S[0] + dx * u, S[1] + dy * u]; ctx.beginPath(); ctx.moveTo(p[0] + n[0] * r1 * k, p[1] + n[1] * r1 * k); ctx.quadraticCurveTo(p[0] + dx * 0.06, p[1] + dy * 0.06, p[0] - n[0] * r1 * k * 0.1 + dx * 0.09, p[1] - n[1] * r1 * k * 0.1 + dy * 0.09); ctx.stroke(); }
-}
-function mtForeArm(ctx, E, Wr, r1, r2, c, cuff) {
-    const dx = Wr[0] - E[0], dy = Wr[1] - E[1], l = Math.hypot(dx, dy) || 1, u = [dx / l, dy / l], n = [-u[1], u[0]], L = n[0] * 0.62 - n[1] * 0.72 < 0 ? -1 : 1, path = () => { ctx.beginPath(); capsule(ctx, [E[0], E[1], r1], [Wr[0], Wr[1], r2], 0); };
-    ctx.save(); ctx.translate(-12, 12); ctx.fillStyle = 'rgba(12,8,14,0.32)'; path(); ctx.fill(); ctx.restore();
-    path(); ctx.strokeStyle = col(INK, 0.92); ctx.lineWidth = 9; ctx.lineJoin = 'round'; ctx.stroke();
-    const m = [(E[0] + Wr[0]) / 2, (E[1] + Wr[1]) / 2]; path(); ctx.fillStyle = lg(ctx, m[0] + n[0] * L * r1, m[1] + n[1] * L * r1, m[0] - n[0] * L * r1, m[1] - n[1] * L * r1, [[0, c[1]], [0.45, cm(c[0], c[1], 0.2)], [1, cm(c[0], c[2], 0.7)]]); ctx.fill();
-    ctx.lineCap = 'round'; ctx.strokeStyle = col(c[2], 0.85); for (const [q, k, lw] of [[0.10, 0.9, 6], [0.22, -0.8, 5], [0.34, 0.6, 4]]) { const p = [E[0] + dx * q, E[1] + dy * q]; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(p[0] + n[0] * r1 * k, p[1] + n[1] * r1 * k); ctx.quadraticCurveTo(p[0] + u[0] * 16, p[1] + u[1] * 16, p[0] - n[0] * r1 * k * 0.05 + u[0] * 22, p[1] - n[1] * r1 * k * 0.05 + u[1] * 22); ctx.stroke(); }
-    if (cuff) { const q = [Wr[0] - u[0] * 24, Wr[1] - u[1] * 24], w0 = r2 + 7, w1 = r2 + 5, z = [Wr[0] + u[0] * 8, Wr[1] + u[1] * 8]; ctx.beginPath(); ctx.moveTo(q[0] + n[0] * w0, q[1] + n[1] * w0); ctx.quadraticCurveTo(q[0] - u[0] * 9, q[1] - u[1] * 9, q[0] - n[0] * w0, q[1] - n[1] * w0); ctx.lineTo(z[0] - n[0] * w1, z[1] - n[1] * w1); ctx.quadraticCurveTo(z[0] + u[0] * 10, z[1] + u[1] * 10, z[0] + n[0] * w1, z[1] + n[1] * w1); ctx.closePath(); ctx.fillStyle = cuff; ctx.fill(); ink(ctx, 3.6); }
-}
-// the seller's own shirt sleeve coming up from our side of the counter: the turned-back roll at E, the cloth running on down to Far
-function mtShirtSleeve(ctx, E, Far, r0, r1) {
-    const dx = Far[0] - E[0], dy = Far[1] - E[1], l = Math.hypot(dx, dy) || 1, u = [dx / l, dy / l], n = [-u[1], u[0]], P = (d, k) => [E[0] + u[0] * d + n[0] * k, E[1] + u[1] * d + n[1] * k], c = ['#d8cdb6', '#f6eeda', '#7e7468'];
-    ctx.beginPath(); ctx.moveTo(...P(20, r0 + 4)); ctx.quadraticCurveTo(...P(l * 0.4, r1 * 0.96), ...P(l, r1)); ctx.lineTo(...P(l, -r1)); ctx.quadraticCurveTo(...P(l * 0.4, -r1 * 0.96), ...P(20, -r0 - 4)); ctx.closePath(); ctx.fillStyle = lg(ctx, ...P(120, r1), ...P(120, -r1), [[0, c[2]], [0.4, c[0]], [0.75, c[1]], [1, c[0]]]); ctx.fill(); ink(ctx, 4.6);
-    ctx.strokeStyle = col(c[2], 0.8); ctx.lineCap = 'round'; for (const [d, k, lw] of [[84, 0.8, 7], [140, -0.7, 6], [236, 0.5, 6]]) { ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(...P(d, r0 * k * 1.3)); ctx.quadraticCurveTo(...P(d + 34, r0 * k * 0.4), ...P(d + 46, -r0 * k * 0.3)); ctx.stroke(); }
-    // the roll: a soft band of turned cloth with two folds
-    ctx.beginPath(); ctx.moveTo(...P(-6, r0 + 10)); ctx.quadraticCurveTo(...P(-20, 0), ...P(-4, -r0 - 10)); ctx.quadraticCurveTo(...P(22, -r0 - 20), ...P(50, -r0 - 9)); ctx.quadraticCurveTo(...P(38, 0), ...P(48, r0 + 9)); ctx.quadraticCurveTo(...P(22, r0 + 20), ...P(-6, r0 + 10)); ctx.closePath(); ctx.fillStyle = lg(ctx, ...P(20, r0 + 14), ...P(20, -r0 - 14), [[0, c[2]], [0.45, c[0]], [1, c[1]]]); ctx.fill(); ink(ctx, 4.6);
-    ctx.strokeStyle = col(c[2], 0.85); ctx.lineWidth = 4.5; for (const d of [10, 30]) { ctx.beginPath(); ctx.moveTo(...P(d, r0 + 4)); ctx.quadraticCurveTo(...P(d - 14, 0), ...P(d + 2, -r0 - 2)); ctx.stroke(); }
-}
-// a hand placed by what it touches, its short forearm pointing where the sleeve comes from: returns the hand and where the sleeve must end
-function mtKid(opt, pinFn, at, elbow) {
-    const G0 = pinFn(Object.assign({}, opt, { arm: { len: 14, a: 0 } }), at), A = Math.atan2(G0.wrist[1] - elbow[1], G0.wrist[0] - elbow[0]);
-    const G = pinFn(Object.assign({}, opt, { arm: { len: 14, a: A } }), at);
-    return { G, wr: [G.wrist[0] - Math.cos(A) * 22, G.wrist[1] - Math.sin(A) * 22] };
-}
-// a child's trunk from the neck down behind the counter. (cx, ny) the pit of the neck
-function mtTorso(ctx, cx, ny, br, c) {
-    const x = cx, y = ny - br;
-    const path = () => { ctx.beginPath(); ctx.moveTo(x - 56, y - 18); ctx.bezierCurveTo(x - 100, y + 4, x - 152, y + 10, x - 172, y + 62); ctx.bezierCurveTo(x - 188, y + 150, x - 150, y + 300, x - 158, y + 640); ctx.lineTo(x + 158, y + 640); ctx.bezierCurveTo(x + 150, y + 300, x + 188, y + 150, x + 172, y + 62); ctx.bezierCurveTo(x + 152, y + 10, x + 100, y + 4, x + 56, y - 18); ctx.quadraticCurveTo(x, y + 8, x - 56, y - 18); ctx.closePath(); };
-    path(); ctx.fillStyle = lg(ctx, x + 180, y, x - 180, y + 300, [[0, c[1]], [0.42, c[0]], [1, c[2]]]); ctx.fill(); ink(ctx, 4.5);
-    ctx.save(); path(); ctx.clip(); ctx.strokeStyle = col(c[2], 0.7); ctx.lineWidth = 8; ctx.lineCap = 'round'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + s * 112, y + 130); ctx.quadraticCurveTo(x + s * 92, y + 260, x + s * 108, y + 400); ctx.stroke(); } ctx.restore();
-}
-function mtNeck(ctx, cx, top, bot, S) { ctx.beginPath(); ctx.moveTo(cx - 48, top); ctx.bezierCurveTo(cx - 44, bot - 40, cx - 46, bot - 20, cx - 62, bot + 10); ctx.lineTo(cx + 62, bot + 10); ctx.bezierCurveTo(cx + 46, bot - 20, cx + 44, bot - 40, cx + 48, top); ctx.closePath(); ctx.fillStyle = lg(ctx, cx, top, cx, bot, [[0, cm(S.base, S.dark, 0.66)], [0.6, cm(S.base, S.dark, 0.3)], [1, S.base]]); ctx.fill(); ink(ctx, 3); }
-const MT5 = { t0: 13.6765, t1: 14.1176, press: 834 / 60 };
-function mtS5(ctx, t) {
-    const u = t - MT5.t0, T = MT5.press;
-    ctx.save(); const z = 1.02 + 0.045 * smooth(u / 0.44); ctx.translate(560, 920); ctx.scale(z, z); ctx.translate(-560, -920);
-    mtBg(ctx, t, { k: 1.25, px: 540, py: 950, sx: 540, sy: 700, t0: MT5.t0, drift: -12, blur: 7, fy: 1110, fs: 1.05, seed: 9 });
-    ctx.drawImage(mtSoft('s5stall', W, H, 4, x => { mtPost(x, -34, 66, -40, 1420); mtPost(x, 1044, 70, -40, 1420); mtAwning(x, 168, 92, 14); pcLantern(x, 958, 196, 0.95, 0, { swing: 0.04 }); }), 0, 0);
-    mtFlicker(ctx, t, 958, 316, 340, 0.34);
-    mtShade(ctx, 540, 1020, 580, 430, 0.34);
-    const Lt = { x: 0.55, rim: '#ffc27a', rimK: 1.05, amb: '#2a1830', sh: 1.05, glint: '#ffe2b0' };
-    // ---- the girl (left): waits, then up on her toes with her forearm coming up to meet it; it lands; eyes screwed shut with joy, she draws it in
-    const reach = smoother(span(t, 13.66, 13.862)), got = smooth((t - T) / 0.09), bliss = smooth((t - T - 0.035) / 0.11), pull = smoother(span(t, 13.955, 14.12));
-    const toes = -34 * smooth((t - 13.70) / 0.14) + 20 * smooth((t - 13.93) / 0.14), dip = t > T ? 22 * Math.exp(-(t - T) / 0.07) * Math.sin((t - T) * 34) : 0, shrug = 16 * bliss * (1 - 0.4 * smooth((t - 14.05) / 0.07));
-    const gx = 296 + 26 * reach - 12 * pull, gy = 712 + toes, gs = 0.9, gny = gy + 180 * gs + 60;
-    // ---- the boy (right): has his; lifts it to look, turns it, one brow up - then grins across at her and bounces
-    const lift = pcSettle(t, 13.685, 0.17, 0.09), grin = smooth((t - 13.955) / 0.09), hopB = -28 * Math.sin(clamp((t - 13.975) / 0.135) * Math.PI) - 8 * Math.sin(clamp((t - 13.70) / 0.14) * Math.PI);
-    const bx = 796, by = 650 + hopB, bs = 0.9, bny = by + 188 * bs + 62;
-    const gFace = mixP({ smile: 0.22, cheek: 0.2, open: 0.24 + 0.22 * reach, upper: 0, lidU: 1.12 + 0.14 * reach, lidL: 0.02, browIn: 0.45, browOut: 0.4, pupil: 1.35 }, { smile: 0.98, cheek: 1.0, open: 0.22, upper: 0.2, lidU: 0.42, lidL: 0.95, browIn: 0.35, browOut: 0.6, pupil: 1.2 }, bliss);
-    const bFace = mixP({ smile: 0.08, cheek: 0.15, open: 0, press: 0.5, upper: 0, lidU: 0.78, lidL: 0.3, browOutL: 0.8, browInL: 0.25, browInR: -0.3, browPinch: 0.3, pupil: 1.1 }, { smile: 0.96, cheek: 0.9, open: 0.38, press: 0, upper: 0.25, lidU: 0.96, lidL: 0.34, browOut: 0.6, browIn: 0.25, pupil: 1.3 }, grin);
-    const boy = Object.assign({}, bFace, { yaw: lerp(-0.10, -0.34, grin), pitch: lerp(0.17, 0.02, grin), roll: lerp(0.11 * smooth((t - 13.76) / 0.15), -0.05, grin), lookX: lerp(-0.45 - 0.1 * Math.sin((t - 13.8) * 9), -0.92, grin), lookY: lerp(0.85, 0.12, grin), sway: [0, hopB * -0.6] });
-    const girl = Object.assign({}, gFace, { yaw: lerp(0.30, 0.14, bliss), pitch: lerp(0.14 - 0.10 * reach, 0.08, bliss), roll: lerp(0.07 * reach, -0.15, bliss), lookX: 0.68, lookY: lerp(0.66, 0.55, reach), blink: 0, sway: [13 * Math.sin((t - T) * 17) * (t > T ? Math.exp(-(t - T) / 0.2) : 0) + 8 * reach, -toes * 0.6], wet: 0.1 });
-    // ---- the arms that act: shoulder, a bent elbow out in the open, forearm, hand
-    const pinch = { f: [[-0.02, 0.87, 0.87, 0.70], [0.05, 0.95, 1.05, 0.55], [0.10, 1.10, 1.2, 0.6], [0.16, 1.2, 1.2, 0.6]], th: [0.30, 0.67, 0.10, 0.05, 0.12] };
-    const pads = G => { const p = G.TH.J[2], q = G.F[0].J[3]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2]; };
-    // the boy's left hand (on our right) brings his sweet up under his chin, the elbow out to the side
-    const bSweet = [lerp(870, 806, lift) - 4 * grin, lerp(1150, 896, lift) + hopB * 0.7 + 30 * grin];
-    const bShoulder = [bx + 116, bny + 92 - 8 * lift], bElbow = [lerp(962, 996, lift), lerp(1268, 1184, lift) + hopB * 0.5];
-    const boyArm = mtKid({ s: 0.95, a: lerp(-2.55, -2.28, lift), roll: -1.0 + 0.25 * Math.sin(clamp((t - 13.84) / 0.16) * Math.PI), h: -1, K: 'k', p: pinch }, (o, at) => KH.pinF(o, pads, at), bSweet, bElbow);
-    // the girl's left hand (on our right of her): her forearm comes up to meet it, palm up; the fingers close over the gift and she draws it to her
-    const palmAt = [lerp(lerp(528, 560, reach), 500, pull), lerp(lerp(1196, 1012, reach), 1058, pull) + dip + toes * 0.35];
-    const cupO = { f: [[-0.06, 0.16, 0.24, 0.14], [0.0, 0.20, 0.28, 0.18], [0.06, 0.26, 0.32, 0.20], [0.14, 0.32, 0.36, 0.22]], th: [0.86, 0.18, 0.95, 0.04, 0.04] };
-    const curl = { f: [[-0.04, 0.58, 0.82, 0.50], [0, 0.70, 0.92, 0.54], [0.05, 0.78, 0.96, 0.56], [0.12, 0.86, 0.96, 0.56]], th: [0.62, 0.42, 0.7, 0.26, 0.26] };
-    const gShoulder = [gx + 112, gny + 92 - shrug], gElbow = [lerp(lerp(420, 428, reach), 404, pull), lerp(lerp(1296, 1228, reach), 1260, pull) + toes * 0.3 + dip * 0.4];
-    const girlArm = mtKid({ s: 1.0, a: lerp(-0.34, -0.62, reach) - 0.18 * pull, roll: Math.PI + 0.5, pitch: 0.15, h: -1, K: 'k', p: KH.keys(t, [[13.7, KH.mix(cupO, curl, 0.25)], [13.83, cupO], [T + 0.03, cupO], [T + 0.17, curl]], 0.012) }, (o, at) => KH.pin(o, [72, 0, -18], at), palmAt, gElbow);
-    const soft = window.SOFTTEETH; window.SOFTTEETH = true;
-    mtKidHead(ctx, 'mtbert', bx, by, bs, boy, Lt, t, { only: 'back' }); mtKidHead(ctx, 'mtposy', gx, gy, gs, girl, Lt, t, { only: 'back' });
-    const green = ['#3e5440', '#74906a', '#1a2a1c'], slate = ['#413a5c', '#6c648c', '#1c182c'];
-    mtLit(ctx, a => {
-        // ---- the boy: neck, jacket, collar, neckcloth, the arm that hangs
-        mtNeck(a, bx + 4, by + 90, bny - 14, SKD.mtbert);
-        a.save(); a.translate(bx, bny + 420); a.rotate(0.028 * lift - 0.03 * grin); a.translate(-bx, -bny - 420);
-        mtTorso(a, bx, bny, 3 * Math.sin(t * 5) + lift * 8, green);
-        for (const s of [-1, 1]) { poly(a, [[bx + s * 6, bny - 4], [bx + s * 72, bny - 30], [bx + s * 92, bny + 14], [bx + s * 24, bny + 44]]); a.fillStyle = s > 0 ? '#f4ecd8' : '#c8bea8'; a.fill(); ink(a, 3.5); poly(a, [[bx + s * 92, bny - 8], [bx + s * 118, bny + 40], [bx + s * 80, bny + 62], [bx + s * 100, bny + 80], [bx + s * 8, bny + 240], [bx + s * 24, bny + 50]]); a.fillStyle = s > 0 ? '#547055' : '#2e4030'; a.fill(); ink(a, 3.5); }
-        poly(a, [[bx - 20, bny + 8], [bx + 20, bny + 8], [bx + 14, bny + 40], [bx + 34, bny + 104], [bx + 2, bny + 82], [bx - 30, bny + 112], [bx - 14, bny + 40]]); a.fillStyle = '#8a2a38'; a.fill(); ink(a, 3.5);
-        for (let i = 0; i < 3; i++) { a.fillStyle = rg(a, bx - 3, bny + 270 + i * 72, 1, 14, [[0, '#e8c890'], [0.6, '#8a6434'], [1, '#34200c']]); ellipse(a, bx, bny + 274 + i * 72, 12, 12); a.fill(); ink(a, 2.6); }
-        a.restore();
-        mtUpperArm(a, [bx - 116, bny + 92], [bx - 168 - 8 * grin, 1640], 50, 40, green, [bx, bny]); mtUpperArm(a, bShoulder, bElbow, 52, 43, green, [bx, bny]);
-        // ---- the girl: neck, slate dress, the mustard shawl crossed over it, the arm that hangs
-        mtNeck(a, gx - 6, gy + 86, gny - 16, SKD.mtposy);
-        a.save(); a.translate(gx, gny + 420); a.rotate(-0.04 * reach + 0.035 * bliss); a.translate(-gx, -gny - 420);
-        mtTorso(a, gx, gny, 3 * Math.sin(t * 5.4 + 2) + shrug, slate);
-        mtUpperArm(a, [gx - 112, gny + 92 - shrug], [gx - 160 + 10 * bliss, 1640], 46, 38, slate, [gx, gny]); mtUpperArm(a, gShoulder, gElbow, 49, 41, slate, [gx, gny]);
-        poly(a, [[gx - 46, gny - 14], [gx, gny + 34], [gx + 46, gny - 14], [gx + 20, gny - 20], [gx - 20, gny - 20]]); a.fillStyle = '#f2ead8'; a.fill(); ink(a, 3);
-        const shawl = () => { a.beginPath(); a.moveTo(gx - 58, gny - 20); a.bezierCurveTo(gx - 134, gny + 2, gx - 172, gny + 50, gx - 182, gny + 148); a.bezierCurveTo(gx - 116, gny + 172, gx - 56, gny + 214, gx + 4, gny + 280); a.bezierCurveTo(gx + 66, gny + 210, gx + 118, gny + 178, gx + 182, gny + 150); a.bezierCurveTo(gx + 172, gny + 50, gx + 134, gny + 2, gx + 58, gny - 20); a.bezierCurveTo(gx + 40, gny + 30, gx + 18, gny + 50, gx, gny + 62); a.bezierCurveTo(gx - 18, gny + 50, gx - 40, gny + 30, gx - 58, gny - 20); a.closePath(); };
-        shawl(); a.fillStyle = lg(a, gx + 180, gny, gx - 180, gny + 240, [[0, '#f0c862'], [0.42, '#c8922e'], [1, '#5e3a10']]); a.fill(); ink(a, 4.5);
-        a.save(); shawl(); a.clip(); a.strokeStyle = 'rgba(94,54,14,0.45)'; a.lineWidth = 3; for (let i = -9; i <= 9; i++) { a.beginPath(); a.moveTo(gx + i * 34 - 80, gny - 30); a.lineTo(gx + i * 34 + 80, gny + 300); a.stroke(); a.beginPath(); a.moveTo(gx + i * 34 + 80, gny - 30); a.lineTo(gx + i * 34 - 80, gny + 300); a.stroke(); }
-        a.strokeStyle = 'rgba(80,42,8,0.8)'; a.lineWidth = 9; for (const [x0, y0, x1, y1] of [[-70, 20, -10, 236], [-128, 40, -100, 156], [80, 20, 30, 236], [136, 50, 108, 156]]) { a.beginPath(); a.moveTo(gx + x0, gny + y0); a.quadraticCurveTo(gx + (x0 + x1) / 2 - 14, gny + (y0 + y1) / 2, gx + x1, gny + y1); a.stroke(); } a.restore();
-        a.strokeStyle = '#a8741e'; a.lineWidth = 6; a.lineCap = 'round'; for (let i = 0; i <= 24; i++) { const q = i / 24, px = lerp(gx - 178, gx + 178, q), py = gny + 150 + 128 * Math.pow(1 - Math.abs(q - 0.5) * 2, 1.25); a.beginPath(); a.moveTo(px, py); a.quadraticCurveTo(px + 5 * Math.sin(t * 9 + i), py + 20, px + 9 * Math.sin(t * 9 + i - 0.8) - toes * 0.3, py + 36); a.stroke(); }
-        a.restore();
-    }, { rims: [[-6, 3, '#ffb266', 0.28], [6, 2, '#6c86e0', 0.24]] });
-    mtKidHead(ctx, 'mtbert', bx, by, bs, boy, Lt, t, { back: false });
-    mtKidHead(ctx, 'mtposy', gx, gy, gs, girl, Lt, t, { back: false });
-    window.SOFTTEETH = soft;
-    const Gg = girlArm.G;
-    mtLit(ctx, a => { KH.ks(a);
-        KH.draw(a, [{ G: boyArm.G, S: SKD.mtbert, ink: 2.4 }, { z: boyArm.G.at(pads(boyArm.G))[2], draw: c => mtCandy(c, bSweet[0], bSweet[1], 36, 3, -0.4 + lift * 0.6 + 3.2 * smooth((t - 13.83) / 0.16)) }], { lt: [0.62, -0.7], layer: 0 });
-        mtForeArm(a, bElbow, boyArm.wr, 43, 31, green, '#d8ccb0');
-        KH.draw(a, [{ G: Gg, S: SKD.mtposy, ink: 2.4 }], { lt: [0.62, -0.7], layer: 0 });
-        mtForeArm(a, gElbow, girlArm.wr, 41, 30, slate, '#f2ead8');
-    }, { rims: [[-4, 3, '#ffb266', 0.18], [4, 2, '#6c86e0', 0.18]] });
-    // ---- the counter between us and them
-    ctx.drawImage(mtSoft('s5counter', W, H, 2.5, x => { mtCounterTop(x, 1404, 17); pcBag(x, 920, 1786, 1.5, { open: 0.6, a: 0.16, fill: 0.9, seed: 2 }); pcJar(x, 250, 1790, 200, 320, { seed: 10, kind: 1, fill: 0.75 }); pcJar(x, 470, 1820, 170, 250, { seed: 13, kind: 2, fill: 0.7 }); }), 0, 0);
-    // ---- his hand with the sweet: up from our side of the counter, over hers, presses, opens, draws back
-    const press = [palmAt[0] + 2, palmAt[1] - 16];
-    const come = track(t, [[13.6765, [612, 1256]], [13.79, [584, 1000], smooth], [T, press, easeIn], [T + 0.035, [press[0] + 1, press[1] + 13], easeOut], [T + 0.09, [600, 1034]], [14.14, [668, 1350], smooth]]);
-    const inPalm = smooth((t - T - 0.02) / 0.05), sweetAt = [lerp(come[0], palmAt[0] + 4, inPalm), lerp(come[1], palmAt[1] - 12, inPalm)], held5 = t < T + 0.09;
-    const letgo = smooth((t - T - 0.02) / 0.07);
-    const Gv = KH.pinF({ s: 1.2, a: -1.66 + 0.14 * letgo, roll: -1.0, h: 1, K: 'm', p: KH.mix(pinch, KH.P.relax, letgo), arm: { len: 520, a: -1.50 } }, pads, come);
-    if (inPalm > 0) mtShade(ctx, sweetAt[0] - 4, sweetAt[1] + 14, 44 * inPalm, 27 * inPalm, 0.5 * inPalm);
-    if (!held5) { mtCandy(ctx, sweetAt[0], sweetAt[1], 36, 7, 0.5 + 0.2 * got); KH.ks(ctx); KH.draw(ctx, [{ G: Gg, S: SKD.mtposy, ink: 2.4, only: (id, j) => id !== 'p' && id !== 'w' && id !== 'th' && j >= 2 }], { lt: [0.62, -0.7], layer: 0 }); }
-    mtLit(ctx, a => { KH.ks(a);
-        KH.draw(a, [{ G: Gv, S: SKD.billy, ink: 2.6 }, { z: held5 ? Gv.at(pads(Gv))[2] : -1e4, draw: c => { if (held5) mtCandy(c, sweetAt[0], sweetAt[1], 36, 7, 0.5 + (T - Math.min(t, T)) * 2 + 0.2 * got); } }], { lt: [0.62, -0.7] });
-        const A = Gv.o.arm.a, ux = -Math.cos(A), uy = -Math.sin(A), w = Gv.wrist, E = [w[0] + ux * 300, w[1] + uy * 300], Far = [w[0] + ux * 900, w[1] + uy * 900];
-        mtShirtSleeve(a, E, Far, 58, 104);
-    }, { rims: [[-4, 3, '#ffb266', 0.2]] });
-    // a soft bloom as it lands in her hand
-    { const v = t - T; if (v >= 0 && v < 0.16) glow(ctx, press[0], press[1], 100, '#ffd080', 0.18 * (1 - v / 0.16)); }
-    mtPool(ctx, 640, 720, 1100, 0.5);
-    mtMotes(ctx, t, 44, 60, 240, 960, 800, 40, 0.45);
-    ctx.restore();
-    mtNear(ctx, 's5fg', 12, u * -26, 0, x => { pcJar(x, 24, 1880, 300, 440, { seed: 9, kind: 0, fill: 0.8 }); });
-}
 
 // ================================================================ shots (V2: this file keeps V1's absolute clock; shV1 hands it t + PCOFF)
 shV1(MT1.t0, MT1.t1, (ctx, t) => mtS1(ctx, t), { grade: 'warm', vig: 0.62 });
