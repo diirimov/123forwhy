@@ -323,9 +323,9 @@ function obCup(ctx, x, y, k, a, tea = 1) {
 function obSmash(ctx, x0, y0, u, t) {
     if (u < 0) return; const g = 4800, r = rngFrom(77);
     ctx.save(); ctx.translate(x0, y0); ctx.scale(1.55, 1.3); ctx.translate(-x0, -y0);
-    // puddle
-    const pr = 1 - Math.exp(-u * 6); ctx.fillStyle = 'rgba(96,56,26,0.86)'; ctx.beginPath(); for (let i = 0; i <= 22; i++) { const a = i / 22 * TAU, k = 0.7 + 0.55 * hash(i * 3.1), X = x0 + 26 + Math.cos(a) * 190 * pr * k, Y = y0 + 8 + Math.sin(a) * 36 * pr * k; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(40,18,8,0.7)'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.fillStyle = 'rgba(236,214,180,0.35)'; ellipse(ctx, x0 - 20, y0 + 2, 54 * pr, 8 * pr); ctx.fill();
-    for (let i = 0; i < 3; i++) { const q = u - 0.16 - i * 0.07; if (q <= 0) continue; const X = x0 - 70 + i * 92, len = Math.min(80, 260 * q); line(ctx, [[X, y0 + 38], [X + 2, y0 + 40 + len]], 6, 'rgba(96,56,26,0.85)'); const d = ((q * 2.3 + i * 0.3) % 0.5); ctx.fillStyle = 'rgba(110,66,30,0.9)'; ellipse(ctx, X + 2, y0 + 44 + len + 0.5 * g * 0.35 * d * d, 5, 8); ctx.fill(); }
+    // where the china struck: a contact shadow under it all, then the puddle
+    const pr = 1 - Math.exp(-u * 6); ctx.fillStyle = rg(ctx, x0 + 14, y0 + 12, 8, 150, [[0, 'rgba(10,4,4,0.55)'], [1, 'rgba(10,4,4,0)']]); ctx.save(); ctx.translate(x0 + 14, y0 + 12); ctx.scale(1, 0.26); ctx.translate(-x0 - 14, -y0 - 12); ellipse(ctx, x0 + 14, y0 + 12, 150, 150); ctx.fill(); ctx.restore(); ctx.fillStyle = 'rgba(96,56,26,0.86)'; ctx.beginPath(); for (let i = 0; i <= 22; i++) { const a = i / 22 * TAU, k = 0.7 + 0.55 * hash(i * 3.1), X = x0 + 18 + Math.cos(a) * 112 * pr * k, Y = y0 + 8 + Math.sin(a) * 28 * pr * k; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(40,18,8,0.7)'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.fillStyle = 'rgba(236,214,180,0.35)'; ellipse(ctx, x0 - 20, y0 + 2, 54 * pr, 8 * pr); ctx.fill();
+    for (let i = 0; i < 3; i++) { const q = u - 0.16 - i * 0.07; if (q <= 0) continue; const X = x0 - 46 + i * 58, len = Math.min(64, 200 * q); line(ctx, [[X, y0 + 38], [X + 2, y0 + 40 + len]], 6, 'rgba(96,56,26,0.85)'); const d = ((q * 2.3 + i * 0.3) % 0.5); ctx.fillStyle = 'rgba(110,66,30,0.9)'; ellipse(ctx, X + 2, y0 + 44 + len + 0.5 * g * 0.35 * d * d, 5, 8); ctx.fill(); }
     // droplets
     for (let i = 0; i < 26; i++) { const vx = (r() - 0.5) * 900, vy = -(300 + r() * 1100), T = -2 * vy / g, q = Math.min(u, T), X = x0 + vx * q, Y = y0 + vy * q + 0.5 * g * q * q; if (u > T + 0.05 * r()) { ctx.fillStyle = 'rgba(96,56,26,0.75)'; ellipse(ctx, x0 + vx * T, y0 + (r() - 0.5) * 30, 4 + 6 * r(), 2); ctx.fill(); } else { ctx.fillStyle = 'rgba(130,82,40,0.95)'; ellipse(ctx, X, Y, 3 + 4 * r(), 4 + 5 * r(), vx * 0.001); ctx.fill(); } }
     // china
@@ -333,7 +333,6 @@ function obSmash(ctx, x0, y0, u, t) {
     SH.forEach((P, i) => { const vx = [-560, -250, 120, 420, 700, -80, 270][i], vy = -[420, 760, 560, 680, 380, 940, 260][i], T1 = -2 * vy / g, T2 = T1 * 0.32; let X = x0, Y = y0, a = i * 1.3; if (u < T1) { X = x0 + vx * u; Y = y0 + vy * u + 0.5 * g * u * u; a += u * vx * 0.022; } else { const q = Math.min(u - T1, T2); X = x0 + vx * T1 + vx * 0.3 * q; Y = y0 + vy * 0.32 * q + 0.5 * g * q * q; a += T1 * vx * 0.022 + q * vx * 0.006; }
         const lie = u > T1 + T2 ? 0.55 : 1, rest = [-4, 10, -16, 18, 2, -24, 22][i]; if (u > T1 + T2) Y = y0 + rest;
         ctx.fillStyle = 'rgba(12,6,8,0.45)'; ellipse(ctx, X + 6, y0 + rest + 10, 26, 6); ctx.fill(); ctx.save(); ctx.translate(X, Y); ctx.scale(1, lie); ctx.rotate(a); poly(ctx, P); ctx.fillStyle = i % 3 === 1 ? '#c2c8d0' : '#eceee8'; ctx.fill(); ink(ctx, 2.8); ctx.save(); poly(ctx, P); ctx.clip(); ctx.fillStyle = '#33528a'; ctx.fillRect(-44, -8 + 3 * i, 88, 9); ellipse(ctx, 4, 8, 6, 9); ctx.fill(); ctx.restore(); ctx.restore(); });
-    if (u < 0.12) { ctx.strokeStyle = `rgba(255,255,255,${0.8 * (1 - u / 0.12)})`; ctx.lineWidth = 4; for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.05 + 0.9 * i / 8), d = 60 + u * 1400; ctx.beginPath(); ctx.moveTo(x0 + Math.cos(a) * d * 0.7, y0 + Math.sin(a) * d * 0.45); ctx.lineTo(x0 + Math.cos(a) * d, y0 + Math.sin(a) * d * 0.62); ctx.stroke(); } }
     ctx.restore();
 }
 const OBWOM = { head: 'obwom', hs: 0.96, w: 0.86, r: 0.86, torso: 'bodice', sleeve: 'long', K: 'f', skin: SKD.obwom, col: { dress: ['#4a3e52', '#76647e', '#1c1622'], collar: ['#d8d4cc', '#f4f2ea', '#8a8690'] } };
@@ -504,40 +503,68 @@ function obShotO3(ctx, t) {
     obCold(ctx, 0.26);
 }
 
-// ================================================================ O4 · the doctors in the street (bt59-61): a camera at an upper window
-const OBCAM = { f: 1450, cy: 318, hy: 46 };
+// ================================================================ O4 · the doctors in the street (bt59-61): a narrow court seen from a low upper window
+const OBCAM = { f: 1900, cy: 260, hy: 250 }, OBWALL = 105, OBHT = 640;
 const obPr = (X, Y, Z) => { const k = OBCAM.f / Math.max(60, Z); return [540 + X * k, OBCAM.hy + (OBCAM.cy - Y) * k, k]; };
-let OBSTREET = null;
+let OBSTREET = null, OBNEAR4 = null;
 function obStreetPaint() {
-    const c = mkCanvas(1080, 1920), x = c.getContext('2d'), P = (X, Y, Z) => obPr(X, Y, Z), quad = (q, fill, lw = 0) => { poly(x, q.map(p => P(...p))); x.fillStyle = fill; x.fill(); if (lw) ink(x, lw); };
-    x.fillStyle = lg(x, 0, 0, 0, 700, [[0, '#aab6c6'], [0.3, '#cfd6de'], [1, '#8c94a4']]); x.fillRect(0, 0, 1080, 1920);
-    // beyond the end of the street: mills and chimneys in the murk
-    x.fillStyle = 'rgba(94,104,130,0.75)'; for (const [X, w, h] of [[330, 26, 150], [420, 130, 70], [590, 20, 190], [660, 110, 92], [520, 40, 66]]) x.fillRect(X, 200 - h, w, h + 40);
-    const WL = -206, WR = 206, HT = 640;
-    // the ground: setts from far to near
-    quad([[WL, 0, 3200], [WR, 0, 3200], [WR, 0, 140], [WL, 0, 140]], '#4a4a56');
-    const r = rngFrom(61); for (let Z = 3000; Z > 165; Z -= Math.max(14, Z * 0.035)) { const d = Math.max(13, Z * 0.033), off = r() * 30; for (let X = WL + off - 30; X < WR; X += 24 + r() * 10) { const w = 20 + r() * 7, tone = r(); quad([[Math.max(WL, X), 0, Z], [Math.min(WR, X + w), 0, Z], [Math.min(WR, X + w - 2), 0, Z - d * 0.82], [Math.max(WL, X - 2), 0, Z - d * 0.82]], tone < 0.3 ? '#5c5e6c' : tone < 0.62 ? '#6a6c7a' : tone < 0.9 ? '#52525e' : '#828698'); if (Z < 1100 && tone > 0.72) { const a = P(X + 5, 0, Z - d * 0.2), m = P(X + w * 0.5, 0, Z - d * 0.12), b = P(X + w - 8, 0, Z - d * 0.3); line(x, [a, m, b], Math.max(1, 1.2 * a[2]), 'rgba(214,224,244,0.22)'); } } }
-    // gutter down the middle
-    quad([[-7, 0, 3000], [7, 0, 3000], [7, 0, 150], [-7, 0, 150]], 'rgba(22,22,34,0.28)');
-    // the two walls of houses: soot-black millstone grit
-    for (const sd of [-1, 1]) { const X = sd < 0 ? WL : WR;
-        quad([[X, 0, 3000], [X, HT, 3000], [X, HT, 300], [X, 0, 300]], sd < 0 ? '#3c363a' : '#5a5458');
-        for (let Y = 0; Y < HT; Y += 26) { const off = ((Y / 26) % 2) * 40; for (let Z = 380 + off; Z < 2600; Z += 84) { const tone = hash(Y * 3.1 + Z * 1.7 + sd); quad([[X, Y + 2, Z], [X, Y + 24, Z], [X, Y + 24, Z + 80], [X, Y + 2, Z + 80]], col(tone < 0.5 ? (sd < 0 ? '#2a262c' : '#48424a') : (sd < 0 ? '#4a4246' : '#706866'), 0.75)); } }
-        for (let i = 0; i < 9; i++) { const Z = 2500 - i * 250, Z2 = Z - 225; if (Z < 500) continue;
-            // window upstairs and down, a door with a step, a drainpipe
-            for (const [Y0, Y1, a, b] of [[300, 420, 40, 120], [90, 215, 140, 205]]) { quad([[X, Y0 - 8, Z2 + a - 8], [X, Y1 + 12, Z2 + a - 8], [X, Y1 + 12, Z2 + b + 8], [X, Y0 - 8, Z2 + b + 8]], '#b4aca0', 2); quad([[X, Y0, Z2 + a], [X, Y1, Z2 + a], [X, Y1, Z2 + b], [X, Y0, Z2 + b]], hash(i * 7 + Y0 + sd) < 0.2 ? '#c8a262' : '#161a26', 2); for (const l of [[[X, (Y0 + Y1) / 2, Z2 + a], [X, (Y0 + Y1) / 2, Z2 + b]], [[X, Y0, Z2 + (a + b) / 2], [X, Y1, Z2 + (a + b) / 2]]]) line(x, [P(...l[0]), P(...l[1])], Math.max(1.2, 3 * obPr(X, 0, Z2)[2]), '#8a8478'); }
-            const open = (sd < 0 && i === 6) || (sd > 0 && i === 5); quad([[X, 0, Z2 + 30], [X, 228, Z2 + 30], [X, 228, Z2 + 122], [X, 0, Z2 + 122]], '#c0b6a8', 2.6); quad([[X, 14, Z2 + 40], [X, 214, Z2 + 40], [X, 214, Z2 + 112], [X, 14, Z2 + 112]], open ? '#120e14' : ['#2c3c34', '#4a2a28', '#2a3048'][(i + (sd > 0 ? 1 : 0)) % 3], 2.6); quad([[X, 0, Z2 + 22], [X - sd * 26, 0, Z2 + 22], [X - sd * 26, 0, Z2 + 130], [X, 0, Z2 + 130]], '#8a8890', 2);
-            line(x, [P(X - sd * 4, 0, Z2 + 222), P(X - sd * 4, HT, Z2 + 222)], Math.max(2, 9 * obPr(X, 0, Z2)[2]), '#1a1a22'); }
-    }
-    // a lamp bracket, and washing slung across the street
-    { const a = P(WL, 300, 1000), b = P(WL + 70, 300, 1000); line(x, [a, b], 9, '#121218'); x.fillStyle = '#8a92a4'; x.fillRect(b[0] - 16, b[1], 32, 44); ink(x, 3); }
-    for (const [Z, Y] of [[1180, 430], [1650, 470]]) { const a = P(WL, Y, Z), b = P(WR, Y + 20, Z); line(x, [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 26], b], 3, '#26222a'); for (let i = 1; i < 7; i++) { const u = i / 7, X = lerp(a[0], b[0], u), Yy = lerp(a[1], b[1], u) + 26 * Math.sin(Math.PI * u), k = a[2]; x.fillStyle = ['#d8d8d4', '#8ea0b8', '#c2b8a6', '#9a6a64'][i % 4]; poly(x, [[X - 20 * k, Yy], [X + 22 * k, Yy + 2], [X + 16 * k, Yy + (50 + 30 * hash(i + Z)) * k], [X - 18 * k, Yy + (48 + 30 * hash(i)) * k]]); x.fill(); ink(x, 2); } }
-    // fog lies thick at the far end
-    x.fillStyle = lg(x, 0, 60, 0, 560, [[0, 'rgba(206,214,226,0.92)'], [0.5, 'rgba(190,200,216,0.55)'], [1, 'rgba(180,192,210,0)']]); x.fillRect(0, 0, 1080, 560);
-    // a mill closes the street: saw-tooth roof, rows of windows, its chimney
-    { x.fillStyle = 'rgba(92,102,128,0.82)'; x.fillRect(430, 122, 222, 74); for (let i = 0; i < 6; i++) { poly(x, [[430 + i * 37, 124], [430 + i * 37 + 8, 100], [430 + i * 37 + 37, 124]]); x.fill(); }
-        x.fillRect(588, 14, 20, 112); x.fillRect(584, 12, 28, 9); x.fillStyle = 'rgba(208,216,230,0.66)'; for (let r = 0; r < 3; r++) for (let i = 0; i < 13; i++) x.fillRect(440 + i * 16, 134 + r * 19, 6, 10);
-        x.fillStyle = 'rgba(70,78,102,0.7)'; x.fillRect(524, 160, 34, 36); for (let i = 0; i < 5; i++) { x.fillStyle = `rgba(150,160,182,${0.5 - i * 0.08})`; ellipse(x, 616 + i * 26, 8 + 4 * Math.sin(i * 2), 16 + i * 5, 9 + i * 2); x.fill(); } }
+    const c = mkCanvas(1080, 1920), x = c.getContext('2d'), P = obPr, W = OBWALL, HT = OBHT;
+    const vis = pts => { let a = 1e9, b = -1e9, d = 1e9, e = -1e9; for (const p of pts) { a = Math.min(a, p[0]); b = Math.max(b, p[0]); d = Math.min(d, p[1]); e = Math.max(e, p[1]); } return b > -20 && a < 1100 && e > -20 && d < 1940; };
+    const quad = (q, fill, lw = 0, st) => { const p = q.map(v => P(...v)); if (!vis(p)) return; poly(x, p); x.fillStyle = fill; x.fill(); if (lw) ink(x, lw, st); };
+    const seg = (a, b, w, st) => { const p = [P(...a), P(...b)]; if (vis(p)) line(x, p, w, st); };
+    x.fillStyle = lg(x, 0, 0, 0, 460, [[0, '#8e9cb2'], [0.6, '#d6dde5'], [1, '#a8b0be']]); x.fillRect(0, 0, 1080, 1920);
+    // the mill that closes the street, small, its chimney smoking
+    { const gy = P(0, 0, 3400)[1]; x.fillStyle = '#687490'; x.fillRect(456, gy - 150, 170, 154); for (let i = 0; i < 5; i++) { poly(x, [[456 + i * 34, gy - 148], [456 + i * 34 + 8, gy - 176], [456 + i * 34 + 34, gy - 148]]); x.fill(); } x.fillRect(576, gy - 318, 18, 172); x.fillRect(572, gy - 322, 26, 10);
+        x.fillStyle = 'rgba(214,222,236,0.7)'; for (let r = 0; r < 4; r++) for (let i = 0; i < 10; i++) x.fillRect(466 + i * 16, gy - 134 + r * 30, 6, 14); x.fillStyle = 'rgba(178,188,206,0.45)'; x.fillRect(440, gy - 340, 200, 344); }
+    // the setts, wet, far to near
+    quad([[-W, 0, 3400], [W, 0, 3400], [W, 0, 140], [-W, 0, 140]], '#363642');
+    const r = rngFrom(61); for (let Z = 3200; Z > 150; Z -= Math.max(11, Z * 0.034)) { const d = Math.max(11, Z * 0.034), off = r() * 22; for (let X = -W + off - 22; X < W; ) { const w = 15 + r() * 9, tone = r(), a = Math.max(-W, X + 1.2), b = Math.min(W, X + w - 1.2); X += w; if (b - a < 4) continue;
+                quad([[a + 1, 0, Z], [b - 1, 0, Z], [b, 0, Z - d * 0.82], [a, 0, Z - d * 0.82]], tone < 0.3 ? '#54566a' : tone < 0.62 ? '#62647a' : tone < 0.9 ? '#484a5a' : '#767b92', Z < 700 ? 1.6 : 0, 'rgba(10,10,18,0.55)');
+                if (Z < 1500 && tone > 0.58) seg([a + 3, 0, Z - d * 0.18], [b - 4, 0, Z - d * 0.3], Math.max(1, 0.45 * OBCAM.f / Z), 'rgba(208,220,244,0.26)'); } }
+    // the gutter down the middle, running with water
+    quad([[-12, 0, 3400], [12, 0, 3400], [12, 0, 150], [-12, 0, 150]], 'rgba(10,12,24,0.66)');
+    for (const s of [-1, 1]) seg([s * 12.5, 0, 3000], [s * 12.5, 0, 160], 3, 'rgba(150,164,196,0.35)');
+    for (let i = 0; i < 110; i++) { const Z = 175 + Math.pow(r(), 1.5) * 1500, X = -9 + r() * 18, l = Z * (0.02 + 0.06 * r()); seg([X, 0, Z], [X + (r() - 0.5) * 1.5, 0, Z + l], Math.max(1.2, (0.5 + 1.3 * r()) * OBCAM.f / Z), `rgba(196,212,244,${0.12 + 0.3 * r()})`); }
+    for (const [X, Z, R, sd] of [[-56, 560, 22, 3], [50, 392, 16, 5], [-68, 318, 15, 8], [66, 760, 24, 11], [-28, 980, 26, 13]]) { const q = rngFrom(sd), pts = []; for (let i = 0; i < 14; i++) { const an = i / 14 * TAU, k = 0.9 + 0.22 * q(); pts.push(P(X + Math.cos(an) * R * k, 0, Z + Math.sin(an) * R * k * 1.5)); } smoothPath(x, pts, true, 0.4); const g0 = P(X, 0, Z + R * 1.6)[1], g1 = P(X, 0, Z - R * 1.6)[1]; x.fillStyle = lg(x, 0, g0, 0, g1, [[0, 'rgba(150,170,210,0.26)'], [0.45, 'rgba(24,30,54,0.30)'], [1, 'rgba(12,14,30,0.40)']]); x.fill(); x.strokeStyle = 'rgba(214,226,252,0.22)'; x.lineWidth = 1.6; x.stroke(); seg([X - R * 0.5, 0, Z + R * 0.3], [X + R * 0.3, 0, Z + R * 0.45], 2.2, 'rgba(226,236,255,0.4)'); }
+    // the houses, far to near: soot-black brick, doors with steps, sash windows, downpipes
+    const house = (sd, Z0, seed) => { const X = sd * W, Z1 = Z0 + 300, k0 = OBCAM.f / Math.max(200, Z0), q = rngFrom(seed), base = ['#443a40', '#54424230', '#3c3a46', '#4e3c3a', '#46424a'][Math.floor(q() * 5)].slice(0, 7);
+        const wall = [[X, 0, Z1], [X, HT, Z1], [X, HT, Z0], [X, 0, Z0]]; quad(wall, base);
+        for (let i = 0; i < 90; i++) { const Y = Math.floor(q() * HT / 13) * 13, Z = Z0 + q() * 270; quad([[X, Y + 1, Z], [X, Y + 12, Z], [X, Y + 12, Z + 28], [X, Y + 1, Z + 28]], ['rgba(150,110,96,0.34)', 'rgba(12,8,14,0.4)', 'rgba(176,160,160,0.18)', 'rgba(70,44,40,0.5)'][i % 4]); }
+        for (let Y = 13, n = 0; Y < HT; Y += 13, n++) { seg([X, Y, Z0], [X, Y, Z1], Math.max(1, 0.55 * k0), 'rgba(14,10,18,0.5)'); if (Z0 < 1400) for (let Z = Z0 + (n % 2) * 15 + 4; Z < Z1; Z += 30) seg([X, Y - 13, Z], [X, Y, Z], Math.max(1, 0.4 * k0), 'rgba(14,10,18,0.45)'); }
+        { const a = P(X, 330, Z0), b = P(X, 0, Z0); poly(x, wall.map(v => P(...v))); x.fillStyle = lg(x, 0, a[1], 0, b[1], [[0, 'rgba(6,6,16,0)'], [1, 'rgba(6,6,16,0.5)']]); x.fill(); }
+        const stone = sd < 0 ? '#8a8278' : '#aaa296', stoneD = sd < 0 ? '#5a5450' : '#746c64', box = (z0, z1, y0, y1, out, top, face, side) => { const o = X - sd * out; quad([[X, y0, z0], [o, y0, z0], [o, y1, z0], [X, y1, z0]], side, 1.8); quad([[o, y0, z0], [o, y1, z0], [o, y1, z1], [o, y0, z1]], face, 1.8); quad([[X, y1, z0], [o, y1, z0], [o, y1, z1], [X, y1, z1]], top, 1.8); };
+        const win = (z0, z1, y0, y1, lit) => { quad([[X, y0 - 6, z0 - 8], [X, y1 + 16, z0 - 8], [X, y1 + 16, z1 + 8], [X, y0 - 6, z1 + 8]], stoneD, 2); quad([[X, y0, z0], [X, y1, z0], [X, y1, z1], [X, y0, z1]], '#b9b5aa', 2.2); quad([[X, y0 + 5, z0 + 6], [X, y1 - 5, z0 + 6], [X, y1 - 5, z1 - 6], [X, y0 + 5, z1 - 6]], lit ? '#c89a58' : '#141a2a', 1.6);
+            if (!lit) quad([[X, (y0 + y1) / 2, z0 + 8], [X, y1 - 8, z0 + 8], [X, y1 - 8, z0 + 42], [X, (y0 + y1) / 2, z0 + 62]], 'rgba(170,190,226,0.34)');
+            { const ym = (y0 + y1) / 2; quad([[X, ym - 2.6, z0 + 6], [X, ym + 2.6, z0 + 6], [X, ym + 2.6, z1 - 6], [X, ym - 2.6, z1 - 6]], '#a8a49a'); for (const u of [0.34, 0.66]) { const zz = lerp(z0, z1, u); quad([[X, y0 + 5, zz - 2], [X, y1 - 5, zz - 2], [X, y1 - 5, zz + 2], [X, y0 + 5, zz + 2]], '#a8a49a'); } } box(z0 - 8, z1 + 8, y0 - 14, y0 - 4, 10, stone, stoneD, stone); };
+        // the door, its surround and its whitened step
+        const dz = Z0 + 48, open = (sd < 0 && seed === 12) || (sd > 0 && seed === 23);
+        quad([[X, 0, dz - 16], [X, 238, dz - 16], [X, 238, dz + 110], [X, 0, dz + 110]], stone, 2.4); quad([[X, 16, dz], [X, 214, dz], [X, 214, dz + 94], [X, 16, dz + 94]], open ? '#100c12' : ['#283a34', '#4a2826', '#252c46', '#3a2c20'][Math.floor(q() * 4)], 2.4);
+        if (!open) for (const [y0, y1] of [[34, 100], [116, 196]]) for (const [a, b] of [[10, 42], [52, 84]]) quad([[X, y0, dz + a], [X, y1, dz + a], [X, y1, dz + b], [X, y0, dz + b]], 'rgba(8,6,12,0.34)', 1.6);
+        else quad([[X, 16, dz + 6], [X, 208, dz + 6], [X, 208, dz + 60], [X, 16, dz + 60]], 'rgba(224,164,86,0.5)');
+        { const kn = P(X - sd * 2, 108, dz + 14); ellipse(x, kn[0], kn[1], 3.4 * kn[2], 3.4 * kn[2]); x.fillStyle = '#b89a54'; x.fill(); ink(x, 1.6); }
+        quad([[X, 219, dz], [X, 234, dz], [X, 234, dz + 94], [X, 219, dz + 94]], q() < 0.4 ? '#c89a58' : '#18202e', 1.8);
+        box(dz - 6, dz + 100, 0, 15, 17, '#8e8a84', '#5c5852', '#6c6860');
+        win(Z0 + 182, Z0 + 278, 98, 212, seed % 7 === 3); win(Z0 + 50, Z0 + 128, 322, 448, seed % 5 === 1); win(Z0 + 178, Z0 + 272, 322, 448, false); win(Z0 + 100, Z0 + 180, 512, 610, false);
+        seg([X - sd * 6, 0, Z0 + 8], [X - sd * 6, HT, Z0 + 8], Math.max(2.4, 11 * k0), '#16161e'); seg([X - sd * 9, 0, Z0 + 8], [X - sd * 9, HT, Z0 + 8], Math.max(1, 2.6 * k0), 'rgba(150,164,196,0.45)');
+        for (const Y of [46, 190, 330]) quad([[X, Y - 4, Z0 + 2], [X - sd * 11, Y - 4, Z0 + 2], [X - sd * 11, Y + 4, Z0 + 2], [X, Y + 4, Z0 + 2]], '#20202a', 1.4); };
+    const fog = (Z, a) => { const gy = P(0, 0, Z)[1]; x.fillStyle = lg(x, 0, gy - 620, 0, gy + 46, [[0, `rgba(198,206,220,${a})`], [0.86, `rgba(198,206,220,${a * 0.75})`], [1, 'rgba(198,206,220,0)']]); x.fillRect(0, 0, 1080, gy + 46); };
+    for (let i = 9; i >= 0; i--) { for (const sd of [-1, 1]) house(sd, 190 + i * 300 + (sd > 0 ? 150 : 0), i * 10 + (sd > 0 ? 3 : 2)); if (i === 6) fog(2100, 0.55); if (i === 4) fog(1500, 0.36); if (i === 2) fog(940, 0.22); }
+    // a sheet and a shirt on a line across the street
+    { const Z = 1250, a = P(-W, 420, Z), b = P(W, 432, Z); line(x, [a, [540, (a[1] + b[1]) / 2 + 22], b], 2.6, '#22202a'); for (const [X0, X1, h, cc] of [[-78, -36, 100, '#c8ccd2'], [-26, -6, 62, '#8a98b4'], [18, 70, 84, '#bcb6a8']]) { const p = P(X0, 414, Z), q2 = P(X1, 414, Z); poly(x, [p, q2, [q2[0] - 3, q2[1] + h * q2[2]], [(p[0] + q2[0]) / 2, p[1] + (h + 10) * p[2]], [p[0] + 3, p[1] + h * p[2] - 4]]); x.fillStyle = cc; x.fill(); ink(x, 2); line(x, [[(p[0] + q2[0]) / 2 - 4, p[1] + 8], [(p[0] + q2[0]) / 2, p[1] + h * p[2]]], 2, 'rgba(40,40,60,0.35)'); } }
+    // the gas lamp on its bracket, still burning in the fog
+    { const Z = 660, a = P(-W, 286, Z), b = P(-64, 286, Z), k = a[2]; line(x, [a, b], 5.5 * k, '#14141c'); line(x, [P(-W, 250, Z), P(-78, 284, Z)], 3 * k, '#14141c'); const cx = b[0], cy = b[1] + 4 * k;
+        poly(x, [[cx - 17 * k, cy], [cx + 17 * k, cy], [cx + 11 * k, cy + 36 * k], [cx - 11 * k, cy + 36 * k]]); x.fillStyle = lg(x, 0, cy, 0, cy + 36 * k, [[0, '#ffe6b0'], [1, '#e89a3c']]); x.fill(); ink(x, 2.6 * k, '#14141c'); for (const u of [-0.33, 0.33]) line(x, [[cx + u * 34 * k, cy], [cx + u * 22 * k, cy + 36 * k]], 1.6 * k, '#14141c');
+        poly(x, [[cx - 21 * k, cy + 1], [cx, cy - 14 * k], [cx + 21 * k, cy + 1]]); x.fillStyle = '#1a1a24'; x.fill(); ink(x, 3); ellipse(x, cx, cy - 14 * k, 3.4 * k, 3.4 * k); x.fill(); x.fillRect(cx - 12 * k, cy + 36 * k, 24 * k, 4 * k); }
+    return c;
+}
+// what stands closest to the lens: the jamb and step of our own doorway, a downpipe on the other side
+function obStreetNear() {
+    const c = mkCanvas(1080, 1920), x = c.getContext('2d'), r = rngFrom(83);
+    poly(x, [[-10, 0], [58, 0], [86, 1920], [-10, 1920]]); x.fillStyle = lg(x, 0, 0, 90, 0, [[0, '#14121a'], [1, '#2a2832']]); x.fill(); ink(x, 5);
+    for (let Y = 60; Y < 1920; Y += 92) { const w = 58 + Y * 0.0146; line(x, [[0, Y], [w, Y + 12]], 6, '#0a0810'); line(x, [[0, Y + 7], [w, Y + 19]], 2.4, 'rgba(120,128,160,0.35)'); }
+    for (let i = 0; i < 160; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '0,0,0' : '140,146,176'},0.2)`; ellipse(x, r() * 70, r() * 1920, 1 + 5 * r(), 1 + 3 * r()); x.fill(); }
+    line(x, [[58, 0], [86, 1920]], 4, 'rgba(150,164,206,0.45)');
+    obLimb(x, [[1062, -40, 26], [1056, 700, 29], [1048, 1960, 34]], ['#1c1c26', '#4a4c5c', '#08080e'], { n: 14, ink: 4 }); for (const y of [380, 1110, 1700]) obLimb(x, [[1018, y, 10], [1092, y + 5, 10]], ['#24242e', '#545668', '#0a0a10']);
     return c;
 }
 // one running person, built in three dimensions and drawn flat. R: path { x0, z0, x1, z1 }, h height cm, phase offset, look
@@ -547,23 +574,29 @@ function obRunner(ctx, t, u, R) {
     const P0_ = at(base), pel = [P0_[0], 84 * hgt + bob, P0_[1]], lean = R.lean ?? 0.22, up = [hx * Math.sin(lean), Math.cos(lean), hz * Math.sin(lean)];
     const add = (a, b, k) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], H3 = [hx, 0, hz], R3 = [rx, 0, rz], twist = 0.09 * Math.sin(TAU * ph);
     const chest = add(pel, up, 34 * hgt), neck = add(pel, up, 54 * hgt), headC = add(add(neck, up, 13 * hgt), H3, 4 * hgt);
-    const feet = [0, 1].map(k => { const c = ph + k * 0.5, i = Math.floor(c), q = c - i, d = (i - k * 0.5) * L + beta * L / 2 - (R.off || 0); let along = d, lift = 0, v = -1; if (q >= beta) { v = (q - beta) / (1 - beta); along = d + L * smoother(clamp((v - 0.04) / 0.94)); lift = hgt * 34 * Math.sin(Math.PI * Math.pow(v, 0.66)); } const p = at(along), sg = k ? -1 : 1; return { p: [p[0] + rx * 8 * sg * hgt, 8 * hgt + lift, p[1] + rz * 8 * sg * hgt], v }; });
+    const feet = [0, 1].map(k => { const c = ph + k * 0.5, i = Math.floor(c), q = c - i, d = (i - k * 0.5) * L + beta * L / 2 - (R.off || 0); let along = d, lift = 0, v = -1; if (q >= beta) { v = (q - beta) / (1 - beta); along = d + L * smoother(clamp((v - 0.04) / 0.94)); lift = hgt * 34 * Math.sin(Math.PI * Math.pow(v, 0.66)); } const p = at(along), sg = k ? -1 : 1; return { p: [p[0] + rx * 8 * sg * hgt, 8 * hgt + lift, p[1] + rz * 8 * sg * hgt], v, q }; });
     const ik3d = (A, B, l1, l2, pole) => { let d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], l = Math.hypot(...d) || 1; const m = (l1 + l2) * 0.998; if (l > m) { d = d.map(q => q * m / l); l = m; } const n = d.map(q => q / l), a = (l1 * l1 - l2 * l2 + l * l) / (2 * l), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)), k = pole[0] * n[0] + pole[1] * n[1] + pole[2] * n[2], p = [pole[0] - k * n[0], pole[1] - k * n[1], pole[2] - k * n[2]], pl = Math.hypot(...p) || 1; return { E: [A[0] + n[0] * a + p[0] / pl * h, A[1] + n[1] * a + p[1] / pl * h, A[2] + n[2] * a + p[2] / pl * h], B: [A[0] + d[0], A[1] + d[1], A[2] + d[2]] }; };
     const legs = [0, 1].map(k => { const sg = k ? -1 : 1, hip = add(pel, R3, 9 * sg * hgt); const q = ik3d(hip, feet[k].p, 43 * hgt, 41 * hgt, H3); return { hip, knee: q.E, ankle: q.B, v: feet[k].v }; });
     const arms = [0, 1].map(k => { const sg = k ? -1 : 1, sh = add(add(neck, R3, 19 * sg * hgt), up, -6 * hgt), swing = -sg * Math.sin(TAU * (ph + 0.12)); let hand = add(add(sh, H3, (8 + 26 * swing) * hgt), [0, 1, 0], -(38 - 16 * Math.abs(swing)) * hgt); hand = add(hand, R3, 3 * sg * hgt); if (R.arm && R.arm[k]) hand = R.arm[k](sh, swing); const q = ik3d(sh, hand, 29 * hgt, 27 * hgt, [-hx + rx * sg * 0.5, -0.45, -hz + rz * sg * 0.5]); return { sh, el: q.E, wr: q.B }; });
     const J = p => obPr(p[0], p[1], p[2]), near = J(add(neck, R3, 20))[2] > J(add(neck, R3, -20))[2] ? 0 : 1, far = 1 - near, c = R.c, s = J(pel)[2];
     const gp = J([pel[0], 0, pel[2]]); obShadow(ctx, gp[0] + 8 * s, gp[1], 44 * s * hgt, 12 * s * hgt, 0.55);
+    // wet stones: a smeared reflection under a planted foot, and the splash as it lands
+    for (const k of [0, 1]) if (feet[k].v < 0) { const g0 = J([feet[k].p[0], 0, feet[k].p[2]]), a0 = feet[k].q / beta; ctx.fillStyle = lg(ctx, 0, g0[1], 0, g0[1] + 34 * s, [[0, 'rgba(8,10,20,0.45)'], [1, 'rgba(8,10,20,0)']]); ctx.fillRect(g0[0] - 7 * s * hgt, g0[1], 14 * s * hgt, 34 * s);
+        if (a0 < 0.55) { const rr = rngFrom(11 + k); for (let i = 0; i < 12; i++) { const an = -Math.PI * (0.06 + 0.88 * rr()), d = (6 + 22 * rr()) * s * a0 * 1.8, X = g0[0] + Math.cos(an) * d * 1.5, Y = g0[1] + Math.sin(an) * d * 0.9 + 26 * s * a0 * a0; ctx.fillStyle = `rgba(206,220,248,${0.8 * (1 - a0 / 0.55)})`; ellipse(ctx, X, Y, 0.8 * s, 1.1 * s); ctx.fill(); } } }
     for (const k of [0, 1]) if (feet[k].v < 0) { const q = J([feet[k].p[0], 0, feet[k].p[2]]); obShadow(ctx, q[0], q[1] + 2, 16 * s * hgt, 5 * s * hgt, 0.7); }
     const dim = (cl) => [cm(cl[0], cl[2], 0.4), cm(cl[1], cl[2], 0.4), cl[2]];
     const leg = (k, cl) => { const g = legs[k], a = J(g.hip), b = J(g.knee), e = J(g.ankle), toe = J(add(g.ankle, H3, 16 * hgt)); const dir = toe[0] >= e[0] ? 1 : -1; obBoot(ctx, e[0], e[1] - 1.5 * s, dir, s * hgt * 1.04, c.boot, g.v < 0 ? 0 : 0.9 * Math.sin(Math.PI * g.v));
-        obLimb(ctx, [[a[0], a[1], 8.2 * a[2] * hgt], [b[0], b[1], 5.6 * b[2] * hgt], [lerp(b[0], e[0], 0.35), lerp(b[1], e[1], 0.35), 5.0 * b[2] * hgt], [e[0], e[1] - 3 * s, 3.6 * e[2] * hgt]], cl, { ink: 2.6 }); };
-    const arm = (k, cl, sk) => { const g = arms[k], a = J(g.sh), b = J(g.el), w = J(g.wr); obLimb(ctx, [[a[0], a[1], 6.6 * a[2] * hgt], [b[0], b[1], 4.6 * b[2] * hgt], [lerp(b[0], w[0], 0.86), lerp(b[1], w[1], 0.86), 3.5 * w[2] * hgt]], cl, { ink: 2.6 });
+        obLimb(ctx, [[a[0], a[1], 8.2 * a[2] * hgt], [b[0], b[1], 5.6 * b[2] * hgt], [lerp(b[0], e[0], 0.35), lerp(b[1], e[1], 0.35), 5.0 * b[2] * hgt], [e[0], e[1] - 3 * s, 3.6 * e[2] * hgt]], cl, { ink: 2.6 });
+        const rr = 5.2 * b[2] * hgt, ux = e[0] - a[0], uy = e[1] - a[1], l = Math.hypot(ux, uy) || 1, px = -uy / l, py = ux / l; for (const [d, w] of [[-rr * 0.9, 0.9], [rr * 0.5, 0.7]]) line(ctx, [[b[0] - px * rr * w + ux / l * d, b[1] - py * rr * w + uy / l * d], [b[0] + ux / l * (d + rr * 0.45), b[1] + uy / l * (d + rr * 0.45)], [b[0] + px * rr * 0.4 * w + ux / l * d, b[1] + py * rr * 0.4 * w + uy / l * d]], 2.4, col(cl[2], 0.85)); line(ctx, [[lerp(a[0], b[0], 0.2), lerp(a[1], b[1], 0.2)], [b[0], b[1]], [lerp(b[0], e[0], 0.8), lerp(b[1], e[1], 0.8)]], 1.8, col(cl[1], 0.7)); };
+    const arm = (k, cl, sk) => { const g = arms[k], a = J(g.sh), b = J(g.el), w = J(g.wr); obLimb(ctx, [[a[0], a[1], 6.6 * a[2] * hgt], [b[0], b[1], 4.6 * b[2] * hgt], [lerp(b[0], w[0], 0.86), lerp(b[1], w[1], 0.86), 3.5 * w[2] * hgt]], cl, { ink: 2.6, root: 1, cap: false });
+        { const rr = 4.4 * b[2] * hgt, ux = w[0] - b[0], uy = w[1] - b[1], l = Math.hypot(ux, uy) || 1, nx = -uy / l, ny = ux / l; for (const d of [-0.5, 0.35]) line(ctx, [[b[0] + ux / l * rr * d + nx * rr * 0.9, b[1] + uy / l * rr * d + ny * rr * 0.9], [b[0] + ux / l * rr * (d + 0.5), b[1] + uy / l * rr * (d + 0.5)], [b[0] + ux / l * rr * (d + 0.2) - nx * rr * 0.3, b[1] + uy / l * rr * (d + 0.2) - ny * rr * 0.3]], 2.2, col(cl[2], 0.85));
+          const e = [lerp(b[0], w[0], 0.87), lerp(b[1], w[1], 0.87)], rc = 3.2 * w[2] * hgt, band = (d0, d1, f, lw) => { poly(ctx, [[e[0] + nx * rc + ux / l * d0, e[1] + ny * rc + uy / l * d0], [e[0] + nx * rc + ux / l * d1, e[1] + ny * rc + uy / l * d1], [e[0] - nx * rc + ux / l * d1, e[1] - ny * rc + uy / l * d1], [e[0] - nx * rc + ux / l * d0, e[1] - ny * rc + uy / l * d0]]); ctx.fillStyle = f; ctx.fill(); ink(ctx, lw); }; band(-0.6 * w[2], 1.4 * w[2], '#cfcdc4', 1.5); band(-3.6 * w[2], -0.6 * w[2], cl[0], 2); }
         const fa = Math.atan2(w[1] - b[1], w[0] - b[0]), kh = 19 * w[2] * hgt / 256; KH.ks(ctx); const G = KH.hand({ x: w[0] - Math.cos(fa) * 1.4 * s, y: w[1] - Math.sin(fa) * 1.4 * s, s: kh, a: fa + (R.wrist ? R.wrist[k] || 0 : 0), roll: k ? -0.3 : 0.3, h: k ? 1 : -1, K: R.h < 150 ? 'k' : 'm', p: R.pose && R.pose[k] ? MRP[R.pose[k]] : MRP.grip }); KH.draw(ctx, [{ G, S: sk, ink: 2 }], { lt: OBLD }); return { w, G }; };
-    const gripBag = () => { if (R.bag === undefined) return; const g = arms[R.bag], w = J(g.wr), sw = 0.20 * Math.sin(TAU * ph - 0.9); ctx.save(); ctx.translate(w[0], w[1] + 7 * s * hgt); ctx.rotate(sw); ctx.scale(s * hgt, s * hgt); ctx.strokeStyle = INK; ctx.lineWidth = 3.6; ctx.beginPath(); ctx.moveTo(-6, 6); ctx.quadraticCurveTo(0, -7, 6, 6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-17, 6); ctx.quadraticCurveTo(0, 1, 17, 6); ctx.lineTo(21, 28); ctx.quadraticCurveTo(0, 33, -21, 28); ctx.closePath(); ctx.fillStyle = lg(ctx, -20, 0, 20, 30, [[0, '#6a4a34'], [0.5, '#3a2416'], [1, '#160c08']]); ctx.fill(); ctx.lineWidth = 3 / (s * hgt); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = '#c8a860'; ctx.fillRect(-4, 5, 8, 5); line(ctx, [[-16, 12], [16, 12]], 1.2, 'rgba(255,220,180,0.4)'); ctx.restore(); };
+    const gripBag = () => { if (R.bag === undefined) return; const g = arms[R.bag], w = J(g.wr), sw = 0.36 * Math.sin(TAU * ph - 1.7) + 0.08 * Math.sin(TAU * ph * 2 - 2.4); ctx.save(); ctx.translate(w[0], w[1] + 7 * s * hgt); ctx.rotate(sw); ctx.scale(s * hgt * 0.96, s * hgt * 0.96); ctx.strokeStyle = INK; ctx.lineWidth = 3.6; ctx.beginPath(); ctx.moveTo(-6, 6); ctx.quadraticCurveTo(0, -7, 6, 6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-17, 6); ctx.quadraticCurveTo(0, 1, 17, 6); ctx.lineTo(21, 28); ctx.quadraticCurveTo(0, 33, -21, 28); ctx.closePath(); ctx.fillStyle = lg(ctx, -20, 0, 20, 30, [[0, '#6a4a34'], [0.5, '#3a2416'], [1, '#160c08']]); ctx.fill(); ctx.lineWidth = 3 / (s * hgt); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = '#c8a860'; ctx.fillRect(-4, 5, 8, 5); line(ctx, [[-16, 12], [16, 12]], 1.2, 'rgba(255,220,180,0.4)'); ctx.restore(); };
     // far side first
     const coatFar = dim(c.coat), o = {}; o.far = arm(far, coatFar, R.skin); if (R.bag === far) gripBag(); leg(far, dim(c.trou));
     // the coat tail streams out behind
-    const flare = 1 + 0.25 * Math.sin(TAU * ph * 2 - 1.2), wp = add(pel, up, 6 * hgt), T = [add(wp, R3, 15 * hgt), add(add(add(pel, H3, -36 * flare * hgt), R3, 27 * hgt), [0, 1, 0], -(22 - 16 * flare) * hgt), add(add(add(pel, H3, -44 * flare * hgt), R3, 4 * hgt), [0, 1, 0], -(34 - 18 * flare) * hgt), add(add(add(pel, H3, -52 * flare * hgt), R3, -20 * hgt), [0, 1, 0], -(14 - 16 * flare) * hgt), add(wp, R3, -15 * hgt)].map(J);
+    const flare = 1 + 0.32 * Math.sin(TAU * ph * 2 - 2.3), sway = 9 * hgt * Math.sin(TAU * ph - 2.0), wp = add(pel, up, 6 * hgt), T = [add(wp, R3, 15 * hgt), add(add(add(pel, H3, -36 * flare * hgt), R3, 27 * hgt + sway * 0.6), [0, 1, 0], -(22 - 16 * flare) * hgt), add(add(add(pel, H3, -46 * flare * hgt), R3, 4 * hgt + sway), [0, 1, 0], -(34 - 18 * flare) * hgt), add(add(add(pel, H3, -54 * flare * hgt), R3, -20 * hgt + sway), [0, 1, 0], -(14 - 16 * flare) * hgt), add(wp, R3, -15 * hgt)].map(J);
     if (c.tails !== false) { smoothPath(ctx, T, true, 0.3); ctx.fillStyle = cm(c.coat[0], c.coat[2], 0.45); ctx.fill(); ink(ctx, 3); for (const i of [1, 3]) line(ctx, [[lerp(T[0][0], T[4][0], 0.5), lerp(T[0][1], T[4][1], 0.5)], T[i]], 2.4, col(c.coat[2], 0.8)); }
     leg(near, c.trou);
     // body of the coat
@@ -572,8 +605,13 @@ function obRunner(ctx, t, u, R) {
     const shade = J(add(chest, H3, 0)); ctx.fillStyle = col(c.coat[2], 0.6); ellipse(ctx, shade[0] + 17 * s * hgt, shade[1] + 8 * s, 14 * s * hgt, 42 * s * hgt, 0.3); ctx.fill(); ctx.fillStyle = col(c.coat[1], 0.4); ellipse(ctx, shade[0] - 17 * s * hgt, shade[1] - 10 * s, 8 * s * hgt, 30 * s * hgt, 0.3); ctx.fill(); ctx.restore(); smoothPath(ctx, body, true, 0.3); ink(ctx, 3.4);
     // shirt front, cravat, buttons
     const fr = H3, q = (up_, side, out) => J(add(add(add(pel, up, up_ * hgt), R3, side * hgt), fr, out * hgt));
+    // the lamp behind them catches one edge; the coat is open over a waistcoat
+    ctx.save(); smoothPath(ctx, body, true, 0.3); ctx.clip(); { const lx = Math.min(...body.map(p => p[0])), w = 13 * s * hgt; ctx.fillStyle = lg(ctx, lx, 0, lx + w, 0, [[0, 'rgba(255,196,130,0.40)'], [1, 'rgba(255,196,130,0)']]); ctx.fillRect(lx - 4, 0, w + 8, 1920); for (const sg of [1, -1]) line(ctx, [q(34, sg * 14, 5), q(24, sg * 10, 8), q(16, sg * 9, 9)], 2.6, col(c.coat[2], 0.9)); } ctx.restore();
+    poly(ctx, [q(38, 7, 12), q(22, 7.5, 12), q(5, 5.5, 11), q(1, 0, 12.6), q(5, -5.5, 11), q(22, -7.5, 12), q(38, -7, 12), q(34, 0, 13.6)]); ctx.fillStyle = c.vest || cm(c.coat[0], '#8a6a4a', 0.35); ctx.fill(); ink(ctx, 2);
     poly(ctx, [q(52, 5, 8), q(34, 0, 13), q(52, -5, 8)]); ctx.fillStyle = '#d8d6d0'; ctx.fill(); ink(ctx, 2.2); if (c.tie) { poly(ctx, [q(51, 3, 9), q(47, 0, 11), q(51, -3, 9)]); ctx.fillStyle = c.tie; ctx.fill(); ink(ctx, 2); line(ctx, [q(48, 0, 11), q(37, -1.5, 13)], 3.4 * s * hgt, c.tie); }
-    line(ctx, [q(34, 0, 13.4), q(12, 0, 12), q(-10, 0, 10)], 2.4, col(c.coat[2], 1)); for (const h of [28, 19, 10]) { const b = q(h, 2.6, 13); ctx.fillStyle = '#17131a'; ellipse(ctx, b[0], b[1], 1.4 * s * hgt, 1.4 * s * hgt); ctx.fill(); }
+    line(ctx, [q(34, 0, 13.4), q(12, 0, 12), q(-10, 0, 10)], 2.4, col(c.coat[2], 1)); for (const h of [28, 19, 10]) { const b = q(h, 2.6, 13); ctx.fillStyle = '#c8b48a'; ellipse(ctx, b[0], b[1], 1.2 * s * hgt, 1.2 * s * hgt); ctx.fill(); ink(ctx, 1.4); }
+    for (const sg of [1, -1]) { poly(ctx, [q(53, sg * 6, 9.5), q(47, sg * 11, 10), q(43.5, sg * 7.5, 11.5), q(41.5, sg * 10.5, 11), q(20, sg * 3.6, 14), q(40, sg * 3.4, 13)]); ctx.fillStyle = cm(c.coat[0], c.coat[1], 0.55); ctx.fill(); ink(ctx, 2.2); line(ctx, [q(2, sg * 5.5, 11), q(1, sg * 13, 8)], 3.6, col(c.coat[2], 0.95)); }
+    if (c.tails !== false) line(ctx, [q(17, 0, 14), q(12, 3, 13.6), q(14.5, 7, 12.6)], 1.1 * s * hgt, '#d0ac64');
     // neck and head
     const nb = J(add(neck, up, -2)), hd = J(headC), hsz = 23 * hd[2] * hgt / 440 * (R.hk || 1.06), yaw = clamp(Math.atan2(hx, -hz), -0.7, 0.7) + (R.look || 0), roll = -hx * 0.10 + 0.05 * Math.sin(TAU * ph * 2) + (R.roll || 0);
     obLimb(ctx, [[nb[0], nb[1], 5 * s * hgt], [hd[0], hd[1] + 7 * s * hgt, 4.6 * s * hgt]], [cm(R.skin.base, R.skin.dark, 0.2), R.skin.light, R.skin.dark], { ink: 2.2 });
@@ -595,10 +633,15 @@ function obTopHat(ctx, h, lag = 0, o = {}) {
 }
 function obShotO4(ctx, t) {
     const f = (t - bt(59)) * 60, u = f / 60 / (bt(61) - bt(59));
-    if (!OBSTREET) OBSTREET = obStreetPaint();
+    if (!OBSTREET) { OBSTREET = obStreetPaint(); OBNEAR4 = obStreetNear(); }
+    const push = smooth(span(f, 0, 53)), z = 1.0 + 0.04 * push;
+    ctx.save(); ctx.translate(540, 700); ctx.scale(z, z); ctx.translate(-540, -700);
     ctx.drawImage(OBSTREET, 0, 0);
-    // chimney smoke
-    for (const [X, Y, sd] of [[343, 40, 1], [600, 6, 2], [970, 130, 3], [70, 190, 4]]) for (let i = 0; i < 5; i++) { const a = ((t * 0.35 + i / 5 + sd * 0.17) % 1); vapour(ctx, X + a * 120 + 10 * Math.sin(a * 6 + sd), Y - a * 80, 60 + a * 170, 46 + a * 110, a, i + sd, 0.2 + 0.7 * a, 0.45 * (1 - a)); }
+    // the mill's smoke, and the lamp that nobody has turned down
+    for (let i = 0; i < 6; i++) { const a = (t * 0.35 + i / 6) % 1; vapour(ctx, 586 + a * 110 + 8 * Math.sin(a * 6), 72 - a * 56, 40 + a * 110, 30 + a * 70, a, i + 2, 0.2 + 0.7 * a, 0.5 * (1 - a)); }
+    { const fl = 1 + 0.06 * Math.sin(t * 23) + 0.04 * Math.sin(t * 37); glow(ctx, 356, 228, 190 * fl, '#ffb860', 0.30); }
+    // fog lying between the house fronts, on the move
+    for (let i = 0; i < 9; i++) { const a = (t * 0.07 + i * 0.113) % 1, sd = i % 2 ? 1 : -1, Y = 300 + 46 * (i % 4) + 20 * Math.sin(t * 0.7 + i); vapour(ctx, 540 + sd * (50 + 130 * hash(i * 3)) - sd * a * 90, Y, 110 + 60 * hash(i), 42 + 24 * a, a, i + 9, 0.3 + 0.5 * a, 0.34 * Math.sin(Math.PI * a)); }
     // the people who call from their doors
     const caller = (X, Z, dir, o) => { const g = obPr(X, 0, Z), s = g[2], call = 0.5 + 0.5 * Math.sin(t * 9 + o.ph), wave = Math.sin(t * 11 + o.ph * 2);
         obShadow(ctx, g[0], g[1], 30 * s, 8 * s, 0.6);
@@ -607,23 +650,22 @@ function obShotO4(ctx, t) {
             head: { id: o.id, k: 1.12, face: { open: 0.18 + 0.4 * call, browIn: 0.9, browPinch: 0.3, lidU: 1.15, lookX: dir * 0.4 }, yaw: 0.45, neck: -0.04 } };
         if (o.w) S.skirt = { y: g[1], w: 46 }; else { S.feet = [{ x: g[0] + dir * 8 * s, y: g[1] - 8 * s }, { x: g[0] - dir * 10 * s, y: g[1] - 9 * s }]; }
         obSide(ctx, t, S); };
-    caller(-172, 860, 1, { w: 1, id: 'obwife', ph: 0, skin: SKD.obwife, cl: { shirt: ['#6e4a50', '#98707a', '#2c1c22'], apron: ['#c9c5ba', '#e4e0d6', '#706c64'] } });
-    caller(176, 1080, -1, { id: 'obold', ph: 2.1, skin: SKD.obold, cl: { shirt: ['#cac6bc', '#e8e4da', '#64626a'], vest: ['#44382c', '#6c5a46', '#1a120c'], trou: ['#3a3a44', '#5c5c6a', '#141418'], boot: ['#241a16', '#503a2e', '#0c0806'] } });
+    caller(84, 1150, -1, { id: 'obold', ph: 2.1, skin: SKD.obold, cl: { shirt: ['#cac6bc', '#e8e4da', '#64626a'], vest: ['#44382c', '#6c5a46', '#1a120c'], trou: ['#3a3a44', '#5c5c6a', '#141418'], boot: ['#241a16', '#503a2e', '#0c0806'] } });
+    caller(-88, 650, 1, { w: 1, id: 'obwife', ph: 0, skin: SKD.obwife, cl: { shirt: ['#6e4a50', '#98707a', '#2c1c22'], apron: ['#c9c5ba', '#e4e0d6', '#706c64'] } });
     // second doctor, behind; then the first with the boy hauling him on
-    obRunner(ctx, t, u, { x0: -20, z0: 650, x1: -112, z1: 486, h: 171, off: 70, head: 'obdr2', skin: SKD.obdr, c: { coat: ['#3a3436', '#625a5e', '#141012'], trou: ['#4a4a52', '#6c6c76', '#18181c'], boot: ['#1c1412', '#4a362c', '#080504'] }, bag: 1,
+    obRunner(ctx, t, u, { x0: -18, z0: 700, x1: -40, z1: 505, h: 171, off: 70, head: 'obdr2', skin: SKD.obdr, c: { coat: ['#3a3436', '#625a5e', '#141012'], vest: '#4a3a34', trou: ['#4a4a52', '#6c6c76', '#18181c'], boot: ['#1c1412', '#4a362c', '#080504'] }, bag: 1,
         face: { open: 0.22, press: 0.1, browPinch: 0.55, browIn: 0.3, lidU: 1.02, lookX: -0.25, lookY: 0.25 }, hat: (c, h, l) => obTopHat(c, h, l, { tall: 250 }) });
-    const D = { x0: 108, z0: 490, x1: 6, z1: 334, h: 176 }, dx = D.x1 - D.x0, dz = D.z1 - D.z0, ln = Math.hypot(dx, dz), hxx = dx / ln, hzz = dz / ln;
-    const bx = D.x0 + dx * u + hxx * 66 - 36, bz = D.z0 + dz * u + hzz * 66 + 10;
+    const D = { x0: 52, z0: 474, x1: 2, z1: 346, h: 176 }, dx = D.x1 - D.x0, dz = D.z1 - D.z0, ln = Math.hypot(dx, dz), hxx = dx / ln, hzz = dz / ln;
+    const bx = D.x0 + dx * u - 42, bz = D.z0 + dz * u - 20;
     // where the boy's hand has him: the doctor's right cuff, between the two of them
-    const held = [(bx + D.x0 + dx * u) / 2 - 20, 94, (bz + D.z0 + dz * u) / 2 - 6];
-    obRunner(ctx, t, u, Object.assign({}, D, { head: 'obdr1', skin: SKD.obdr, c: { coat: ['#262430', '#4c495c', '#0c0b10'], trou: ['#53505a', '#787582', '#1e1c22'], boot: ['#1c1412', '#4a362c', '#080504'], tie: '#6a2430' }, bag: 0, arm: [null, (sh) => held], pose: [null, 'soft'],
+    const held = [(bx + D.x0 + dx * u) / 2 - 2, 97, (bz + D.z0 + dz * u) / 2 - 4];
+    obRunner(ctx, t, u, Object.assign({}, D, { head: 'obdr1', skin: SKD.obdr, c: { coat: ['#2a2836', '#57546a', '#0c0b12'], vest: '#5a4632', trou: ['#53505a', '#787582', '#1e1c22'], boot: ['#1c1412', '#4a362c', '#080504'], tie: '#7a2a34' }, bag: 0, arm: [null, (sh) => held], pose: [null, 'soft'],
         face: { open: 0.14, press: 0.25, browPinch: 0.75, browIn: 0.15, lidU: 0.98, lidL: 0.2, lookX: -0.45, lookY: 0.3 }, hat: (c, h, l) => obTopHat(c, h, l, { tall: 258 }) }));
-    obRunner(ctx, t, u, { x0: bx - dx * u, z0: bz - dz * u, x1: bx + dx * (1 - u), z1: bz + dz * (1 - u), h: 128, off: 31, lean: 0.30, head: 'boy', skin: SKD.olive, hk: 1.34, c: { coat: ['#7a5c3a', '#a4825c', '#32230f'], trou: ['#4c5058', '#70747e', '#1c1e24'], boot: ['#2a1c14', '#5a4030', '#0e0806'], tails: false }, arm: [(sh) => { const d = [held[0] - sh[0], held[1] - sh[1], held[2] - sh[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; return [held[0] - d[0] / l * 8, held[1] - d[1] / l * 8 + 1, held[2] - d[2] / l * 8]; }, null], wrist: [0, 0],
+    obRunner(ctx, t, u, { x0: bx - dx * u, z0: bz - dz * u, x1: bx + dx * (1 - u), z1: bz + dz * (1 - u), h: 128, off: 31, lean: 0.30, head: 'boy', skin: SKD.olive, hk: 1.34, c: { coat: ['#7a5c3a', '#a4825c', '#32230f'], vest: '#4a3626', trou: ['#4c5058', '#70747e', '#1c1e24'], boot: ['#2a1c14', '#5a4030', '#0e0806'], tails: false }, arm: [(sh) => { const d = [held[0] - sh[0], held[1] - sh[1], held[2] - sh[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; return [held[0] - d[0] / l * 7.5, held[1] - d[1] / l * 7.5 + 1, held[2] - d[2] / l * 7.5]; }, null], wrist: [0, 0],
         look: 0.75, roll: -0.08, pitch: -0.05, face: { open: 0.35, browIn: 0.95, browPinch: 0.3, lidU: 1.2, lookX: 0.6, lookY: -0.2, sad: 0.3 }, pose: ['grip', 'soft'] });
-    obMotes(ctx, t, 26, 0, 200, 1080, 1100, 0.2, 13);
-    // near the lens: a drainpipe and the sill of our own window
-    ctx.save(); obLimb(ctx, [[1052, -40, 26], [1046, 700, 28], [1040, 1960, 32]], ['#22222c', '#4a4c5c', '#0a0a10'], { n: 12, ink: 4 }); for (const y of [420, 1180]) obLimb(ctx, [[1014, y, 9], [1086, y + 4, 9]], ['#2a2a34', '#545668', '#0c0c12']); pcPlank(ctx, -20, 1800, 1120, 140, ['#2a1e1a', '#4a362c', '#100a08'], 71); ctx.restore();
-    obCold(ctx, 0.24);
+    obMotes(ctx, t, 26, 0, 200, 1080, 1100, 0.2, 13); ctx.restore();
+    ctx.drawImage(OBNEAR4, -10 * push, 0);
+    obCold(ctx, 0.22);
 }
 
 // ================================================================ O5 · the constable finds him (bt61-64)
