@@ -1,0 +1,28 @@
+// ============================================================================
+// AACHEN 1374 · scene 2, THE DANCING EPIDEMIC (beats 7-18): the five of the dance test and those behind them (7-12); the feet, all at once on the stones (12-14); the whole square (14-18)
+// ============================================================================
+'use strict';
+function s2Init() {}
+const S2EY = { lies: { eyes: [[-1, 0.5, 0.05], [3.6, 0.05, 0.1], [4.0, -0.6, 0.1], [4.45, 0.0, -0.25], [4.9, -0.5, 0.05], [5.35, 0.0, 0.1], [7.0, 0.3, 0]], blinks: [[3.86, 0.13], [5.18, 0.13]] }, till: { eyes: [[-1, 0.2, 0.6], [3.8, -0.6, 0.1], [4.4, 0.7, 0.3], [5.0, 0, 0.8]] } };
+const S2CAST = [['lies', 0, 58, { who: 'lies', mood: 'panic', act: S2EY.lies }], ['bruno', -34, -42, { who: 'bruno', mood: 'worn' }], ['till', 36, -42, { who: 'till', mood: ['fright', 'pain', 0.35], act: S2EY.till }], ['agnes', -73, -140, { who: 'agnes', mood: 'plead' }], ['ilse', 72, -140, { who: 'ilse', mood: 'trance' }]];
+const S2T = [[-1, 2.0, 4.6, 0.05, 2.9], [1, 2.6, 5.2, 0.1, 2.8], [-1, 4.2, 6.4, 0.1, 2.8], [1, 4.9, 7.4, 0.1, 2.9]];
+const BIRDS2 = [...Array(18)].map((_, i) => ({ x: -420 + 840 * hash(i * 3.3 + 5), z: -1500 + 700 * hash(i * 5.1 + 7), t0: bt(14) + 0.1 + 0.5 * hash(i * 7.7), seed: i + 20, dir: i % 2 ? 1 : -1 }));
+const s2Lies = (L, t) => { const F = L.find(q => q.id === 'lies'); if (F) F.faceOver = hrTears(t, S2T); return L; };
+// row by row, on every beat, the dance takes the people who stood behind them and looked
+const S2JOIN = [-99, 8, 9, 10, 10.5, 11], S2AROWS = S2ROWS.map(q => { const r = clamp(Math.round((-250 - q[2]) / 110), 0, 5), j = S2JOIN[r]; return [q[0], q[1], q[2], { join: j, j }]; });
+const s2Row = t => S2AROWS.map(q => [q[0], q[1], q[2], { join: q[3].j, mood: t / JB < q[3].j ? 'fright' : ['fright', 'panic', 'pain', 'plead'][Math.floor(hash(q[1]) * 4)] }]);
+// 7-12: the camera of the test, going back a little on every beat
+function s2aShot(ctx, t, u) { const b = t / JB, e = i => smooth(clamp((b - i) / 0.55)), k = (e(8) + e(9) + e(10) + e(11)) / 4, cam = { x: 0, y: lerp(238, 262, k), z: lerp(690, 760, k), f: lerp(3290, 2960, k), hy: lerp(236, 262, k) }; tnBack(ctx, cam, t, { cloud: 60, cath: { x: 0, k: 0.95 } }); const L = s2Lies(dnCrowd(S2CAST.concat(s2Row(t)), t, cam), t); aaScene(ctx, cam, t, L, { near: false, skip: ['nearL', 'nearR'], haze: -900, hazeA: 0.18, shade: 0.44, air: 0.5, lit: dayLit(0) }); const f = Math.exp(-u / 0.10); if (f > 0.02) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,226,160,${0.30 * f})`; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
+// 12-14: from the ground. Count 6 (crossing) and count 7 (wide step), a hundred shoes come down together, dust jumps between the stones
+const S2FEET = [['till', -44, 34, { who: 'till' }], ['lies', 26, 8, { who: 'lies' }], ['bruno', 98, -34, { who: 'bruno' }], ['agnes', -112, -70, { who: 'agnes' }], ['ilse', -28, -112, { who: 'ilse' }], ['jost', 62, -150, {}], ['metta', 160, -190, {}], ['wolf', -170, -200, {}], ['fia', -90, -250, {}], ['gerd', 16, -280, {}], ['ida', 120, -320, {}], ['conrad', -220, -350, {}], ['gela', 220, -380, {}], ['peter', -30, -420, {}], ['cath', -130, -470, {}], ['heyn', 90, -500, {}], ['elsa', 200, -560, {}], ['lamb', -250, -560, {}]];
+function s2bShot(ctx, t, u) { const b = t / JB, k = u / (2 * JB), cam = { x: lerp(-10, 14, k), y: 23, z: lerp(262, 240, k), f: 2500, hy: 1090 }; tnBack(ctx, cam, t, { cloud: -80, cath: { x: 0, k: 0.95 } }); const L = dnCrowd(S2FEET, t, cam); aaScene(ctx, cam, t, L, { near: false, skip: ['nearL', 'nearR'], haze: -420, hazeA: 0.26, shade: 0.5, air: 0.8, lit: dayLit(0.12) }); stepDust(ctx, cam, t, L); void b; }
+// the dust of a step: a low ring of it that spreads from under the sole at the moment it lands
+function stepDust(ctx, cam, t, L, o = {}) { const pr = camPr(cam); ctx.save(); const g = glowSprite(o.c || '#ecc894', 96, 1.2); for (const F of L) { const s0 = cam.f / Math.max(1, cam.z - F.z); if (s0 < 1.5 || cam.z - F.z < 60) continue; const c = dcA(t), n = Math.floor(c + 0.02), v = (c - n) * JB; if (v > 0.42) continue; const G = sdFoot(F, n, t); for (const q of G) for (let i = 0; i < 7; i++) { const h0 = hash(i * 3.1 + n * 7 + F.x), a = h0 * TAU, d = (6 + 20 * hash(i * 5.3 + F.z)) * easeOut(clamp(v / 0.42), 2.6), p = pr(q[0] + Math.cos(a) * d, 1.5 + 5 * h0 * v / 0.42, q[1] + Math.sin(a) * d * 0.8 + 4), r = (4 + 6 * h0) * (0.6 + v * 2.2) * p[2]; ctx.globalAlpha = (o.a ?? 0.30) * (1 - v / 0.42) ** 1.5; ctx.drawImage(g, p[0] - r, p[1] - r * 0.55, 2 * r, r); } } ctx.restore(); }
+// which feet have just landed on count n
+function sdFoot(F, n, t) { return F.R.f.map((q, i) => [q.x, q.z, q.h, i]).filter(q => q[2] < 2.2); }
+// 14-18: up over them; the whole square does it. Doves leave
+function s2cShot(ctx, t, u) { const k = easeOut(clamp(u / (4 * JB)), 2.2), cam = { x: lerp(30, 0, k), y: lerp(300, 430, k), z: lerp(560, 760, k), f: lerp(1960, 1820, k), hy: lerp(560, 540, k) }; tnBack(ctx, cam, t, { cloud: 60, cath: { x: 0, k: 0.95 } }); tnPigeons(ctx, cam, t, BIRDS2); const L = s2Lies(dnCrowd(S2CAST.concat(S2ROWS, S2FAR), t, cam), t); window.NFIG = L.length; aaScene(ctx, cam, t, L, { near: false, skip: ['nearL', 'nearR'], haze: -900, hazeA: 0.2, shade: 0.44, air: 0.6, lit: dayLit(0) }); }
+const S2FAR = [-1, 1].flatMap(sd => dnRows(CROWD_IDS.slice(sd > 0 ? 7 : 19).concat(CROWD_IDS), { rows: 5, z0: -60, dz: 150, w0: 90, dw: 20, gap: 92, x0: sd * 330, seed: 40 + sd }));
+sh(bt(7), bt(12), s2aShot, { grade: 'sun', vig: 0.40, grain: 0.05 });
+sh(bt(12), bt(14), s2bShot, { grade: 'sun', vig: 0.44, grain: 0.05 });
+sh(bt(14), bt(18), s2cShot, { grade: 'sun', vig: 0.40, grain: 0.05 });
