@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();
+const bg=(x)=>{x.fillStyle='#cdaa7c';x.fillRect(0,0,1080,1920);};
+const K=[['jig','jost'],['hop','peter'],['skip','metta'],['jump','till'],['stagger','bruno'],['sway','adel'],['whirl','elsa'],['stamp','wolf'],['flee','fia'],['aghast','dora'],['pray','brother'],['watch','lamb']];
+// page 0..9: a sheet of all kinds; 10..19 couple and ring; 20..: one kind in a strip
+sh(-9,10,(x,t)=>{bg(x);const c={x:0,y:150,z:1400,f:1400*1.95,hy:190};K.forEach(([k,id],i)=>{x.save();x.translate(-400+(i%4)*268,Math.floor(i/4)*600);const F=aaDance({id,kind:k,x:0,z:0,yaw:[.3,-.4,.5,0][i%4],seed:i+1,face:DNF[['grin','worn','cry','terror','worn','trance','plead','pain','terror','shock','worry','shock'][i]],speed:0.001},t);aaShade(x,c,F);aaFig(x,c,F,t);x.restore();});},{grade:'sun'});
+sh(10,20,(x,t)=>{bg(x);const c={x:0,y:170,z:900,f:1500,hy:700};const L=dnRing({ids:['jost','elsa','heyn','bela','peter','cath','gerd','ida','wolf'],x:0,z:-150,r:150,seed:2,dir:1,tired:[0,0,.8,0,0,.5]},t).concat(dnCouple({a:'bruno',b:'griet',x:-60,z:330,faceA:DNF.worn,faceB:DNF.trance,tiredA:.8,rate:.24},t),[aaDance({id:'lies',kind:'whirl',x:110,z:260,seed:4},t)]);L.sort((a,b)=>a.z-b.z);for(const F of L)aaShade(x,c,F);for(const F of L)aaFig(x,c,F,t);},{grade:'sun'});
+sh(20,60,(x,t)=>{bg(x);const i=Math.floor(t-20)%12,u=t%1,c={x:0,y:110,z:900,f:900*5.4,hy:1000};const F=aaDance({id:K[i][1],kind:K[i][0],x:0,z:0,yaw:.35,seed:i+1,roam:0,face:DNF.worn,speed:0.001},8+u);aaShade(x,c,F);aaFig(x,c,F,t);},{grade:'sun'});
+})();</script></body></html>

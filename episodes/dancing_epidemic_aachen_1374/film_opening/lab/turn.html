@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>window.MORE=[]</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();vapInit();
+const bg=(x)=>{x.fillStyle='#cdaa7c';x.fillRect(0,0,1080,1920);};
+const T=(x,t,cl)=>{for(let i=0;i<12;i++){const c={x:0,y:150,z:300,f:300*6.4,hy:260},yw=cl?-1.2+i*0.2:i*TAU/12;x.save();x.translate(-400+(i%4)*268,Math.floor(i/4)*600);aaFig(x,c,{id:'lies',x:0,z:0,yaw:yw,pose:PZ({hyaw:0}),face:Object.assign({},HRF[['smile','plead','cry','terror'][i%4]]),skirt:{},close:cl},t);x.restore();}};
+sh(0,1,(x,t)=>{bg(x);T(x,t,0);},{grade:'sun'});const PP=['elsa','fia','ida','metta','griet','bela','jost','bruno','lamb','peter','wolf','gerd'];sh(2,3,(x,t)=>{bg(x);PP.forEach((id,i)=>{const c={x:0,y:150,z:300,f:300*6.4,hy:260};x.save();x.translate(-400+(i%4)*268,Math.floor(i/4)*600);aaFig(x,c,{id,x:0,z:0,yaw:(t-2)*TAU+i*1.1,pose:PZ({}),face:DNF[['worn','cry','trance','terror'][i%4]],skirt:{}},t);x.restore();});},{grade:'sun'});sh(1,2,(x,t)=>{bg(x);T(x,t,1);},{grade:'sun'});
+})();</script></body></html>
