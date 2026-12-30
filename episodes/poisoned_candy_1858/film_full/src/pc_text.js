@@ -33,10 +33,10 @@ function textInit() {
     c(46.00, 47.26, ['THAT NIGHT...'], ['NIGHT'], GOLD);
     c(47.36, 49.44, ['POLICE RUSHED', 'THROUGH THE STREETS'], ['POLICE'], GOLD, { size: 64 });
     c(49.54, 52.00, ['DO NOT EAT', 'THE SWEETS!'], ['DO', 'NOT', 'EAT'], RED, { size: 78 });
-    c(52.98, 54.18, ['OVER 200', 'FELL ILL'], ['200'], GOLD);
-    c(54.26, 55.40, ['20 PEOPLE', 'DIED'], ['20', 'DIED'], RED);
-    c(55.48, 56.66, ['13 WERE', 'CHILDREN'], ['13', 'CHILDREN'], RED);
-    c(56.74, 57.98, ['THE SELLER', 'SURVIVED'], ['SURVIVED'], GOLD);
+    c(52.98, 54.10, ['OVER 200', 'FELL ILL'], ['200'], GOLD);
+    c(54.23, 55.26, ['20 PEOPLE', 'DIED'], ['20', 'DIED'], RED);
+    c(55.39, 56.36, ['13 WERE', 'CHILDREN'], ['13', 'CHILDREN'], RED);
+    c(56.60, 57.90, ['THE SELLER', 'SURVIVED'], ['SURVIVED'], GOLD);
     c(58.06, 59.84, ['AND WENT BACK', 'TO SELLING CANDY'], ['SELLING', 'CANDY'], GOLD, { size: 66 });
     // a caption is gone before the next one comes (its fade takes 0.1 s)
     CAPS.sort((a, b) => a.t0 - b.t0); for (let i = 0; i < CAPS.length - 1; i++) if (CAPS[i].t0 > 4) CAPS[i].t1 = Math.min(CAPS[i].t1, CAPS[i + 1].t0 - 0.13);

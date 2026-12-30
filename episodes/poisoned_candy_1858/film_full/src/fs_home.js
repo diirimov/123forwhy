@@ -62,6 +62,11 @@ function hmHead(orig, slot, key) {
 // ---------------------------------------------------------------- one person of the body kit on a canvas of its own size (the kit's full-frame scratch
 // canvases are swapped for small ones while he is drawn), lit by the room, then laid into the picture.  F: { slot, C, Q, x, y (lap), s, box (man units),
 // cw, ch (that canvas), things(St, i), under/mid/post(l, St), skip [bool, bool], light {dir, key, dark, rim} }
+function hmForearm(l, A, C) {
+    const E = A.E, Wr = A.W, a = Math.atan2(Wr[1] - E[1], Wr[0] - E[0]), r = 62 * (C.r || 1);
+    l.save(); l.beginPath(); l.arc(E[0], E[1], r, a + Math.PI / 2, a + Math.PI * 1.5); l.arc(Wr[0], Wr[1], r, a - Math.PI / 2, a + Math.PI / 2); l.closePath(); l.clip(); bkCols(C, () => bkSleeve(l, A, C)); l.restore();
+}
+const hmOverTrunk = (A, C) => [0, 0.35, 0.7, 1].some(u => { const x = lerp(A.E[0], A.W[0], u), y = lerp(A.E[1], A.W[1], u); return Math.abs(x) < 215 * (C.w || 1) && y > -600 && y < 80; }) && A.W[2] > A.E[2] - 120;
 function hmFig(ctx, t, F) {
     const m = ctx.getTransform(), sc = F.s, [bx0, by0, bx1, by1] = F.box;
     const X0 = Math.floor(m.a * (F.x + bx0 * sc) + m.e), Y0 = Math.floor(m.d * (F.y + by0 * sc) + m.f), Wd = Math.min(F.cw, Math.ceil(m.a * (bx1 - bx0) * sc) + 1), Hd = Math.min(F.ch, Math.ceil(m.d * (by1 - by0) * sc) + 1);
@@ -76,6 +81,7 @@ function hmFig(ctx, t, F) {
         if (F.under) F.under(l, St);
         bkMan(l, t, St);
         if (F.mid) F.mid(l, St);
+        for (const i of [0, 1]) { const A = St.arms[i]; if (A && !(F.under0 && F.under0[i]) && hmOverTrunk(A, F.C)) hmForearm(l, A, F.C); }
         for (const i of [0, 1]) { const A = St.arms[i]; if (A && !(F.skip && F.skip[i])) bkFore(l, A, t, F.things ? F.things(St, i) : [], F.C); }
         if (F.post) F.post(l, St);
     } finally { window.pooled = orig; window.SOFTTEETH = soft; window.dsHead = head; l.restore(); }
@@ -109,7 +115,7 @@ function hmMeet(ctx, t, parts, items, box, light, opt = {}) {
         if (sleeve === 'fore') { const E = A.E, Wr = A.W, a = Math.atan2(Wr[1] - E[1], Wr[0] - E[0]), r = 62 * (F.C.r || 1); l.beginPath(); l.arc(E[0], E[1], r, a + Math.PI / 2, a + Math.PI * 1.5); l.arc(Wr[0], Wr[1], r, a - Math.PI / 2, a + Math.PI / 2); l.closePath(); l.clip(); }
         bkCols(F.C, () => bkSleeve(l, A, F.C)); if (sleeve === true && !opt.sleeves && F.C.torso !== 'vest') bkCap(l, A, St.B, St.F, F.C); l.restore(); } }
     if (!opt.sleeves) {
-    for (const { F, St, i } of parts) { const A = St.arms[i]; if (!A) continue; const o = opt.trim && A.L ? Object.assign({}, A.G.o, { arm: Object.assign({}, A.G.o.arm, { len: Math.hypot(A.W[0] - A.L.end[0], A.W[1] - A.L.end[1]) / A.s + 8 }) }) : A.G.o; const pz = F.pinZ && F.pinZ[i] ? (A.G.tip(0)[2] + A.G.tip(4)[2]) / 2 : 0; list.push({ G: KH.hand(Object.assign({}, o, { x: F.x + o.x * F.s, y: F.y + o.y * F.s, z: -pz * F.s, s: o.s * F.s })), S: F.C.skin, ink: 2.4 }); }
+    for (const { F, St, i } of parts) { const A = St.arms[i]; if (!A) continue; const o = opt.trim && A.L ? Object.assign({}, A.G.o, { arm: Object.assign({}, A.G.o.arm, { len: Math.max(12, Math.hypot(A.W[0] - A.L.end[0], A.W[1] - A.L.end[1]) / A.s - 62) }) }) : A.G.o; /* the bare arm's round end stays inside the cuff */ const pz = F.pinZ && F.pinZ[i] ? (A.G.tip(0)[2] + A.G.tip(4)[2]) / 2 : 0; list.push({ G: KH.hand(Object.assign({}, o, { x: F.x + o.x * F.s, y: F.y + o.y * F.s, z: -pz * F.s, s: o.s * F.s })), S: F.C.skin, ink: 2.4 }); }
     KH.ks(l); KH.draw(l, list.concat(items), { lt: MRLDIR });
     // the cuffs; fs 1 keeps the turned-back roll its full thickness however the forearm is turned
     for (const { F, St, i } of parts) { const A = St.arms[i]; if (!A) continue; const far = Object.assign({}, A, { fs: 1, G: KH.hand(Object.assign({}, A.G.o, { x: A.G.o.x + 1e5 })) }); l.save(); l.translate(F.x, F.y); l.scale(F.s, F.s); bkFore(l, far, t, [], F.C); l.restore(); }
@@ -199,9 +205,9 @@ function hmRoomPaint(x) {
         { const kx = 1004, ky = 900; x.fillStyle = lg(x, kx - 60, 0, kx + 60, 0, [[0, '#6a5440'], [0.22, '#2a221e'], [1, '#0e0a08']]); x.beginPath(); x.moveTo(kx - 56, ky); x.bezierCurveTo(kx - 70, ky - 72, kx + 70, ky - 72, kx + 56, ky); x.closePath(); x.fill(); ink(x, 3.4); x.beginPath(); x.moveTo(kx - 48, ky - 30); x.quadraticCurveTo(kx - 86, ky - 40, kx - 96, ky - 78); x.lineTo(kx - 82, ky - 80); x.quadraticCurveTo(kx - 74, ky - 52, kx - 40, ky - 46); x.closePath(); x.fillStyle = '#241c18'; x.fill(); ink(x, 3); x.beginPath(); x.arc(kx, ky - 62, 40, Math.PI * 1.06, Math.PI * 1.94); ink(x, 8, '#14100c'); x.strokeStyle = 'rgba(255,180,100,0.55)'; x.lineWidth = 4; x.beginPath(); x.moveTo(kx - 44, ky - 24); x.quadraticCurveTo(kx - 34, ky - 48, kx - 8, ky - 54); x.stroke(); }
         // the mantel and what a poor house is proud of
         pcPlank(x, 736, 588, 370, 38, ['#5a3620', '#96683e', '#1e1008'], 23); x.fillStyle = 'rgba(8,3,2,0.55)'; x.fillRect(752, 626, 340, 20);
-        x.fillStyle = lg(x, 886, 0, 958, 0, [[0, '#8a5a30'], [0.4, '#5e3a1e'], [1, '#22120a']]); x.beginPath(); x.moveTo(884, 588); x.lineTo(884, 514); x.quadraticCurveTo(922, 478, 960, 514); x.lineTo(960, 588); x.closePath(); x.fill(); ink(x, 3.2); hmE(x, 922, 528, 26, 26); x.fillStyle = '#eee4c8'; x.fill(); ink(x, 2.6); x.beginPath(); x.moveTo(922, 528); x.lineTo(922, 510); x.moveTo(922, 528); x.lineTo(936, 534); ink(x, 2.6, '#2a1a10');
-        x.fillStyle = lg(x, 800, 0, 856, 0, [[0, '#3e6a5a'], [0.4, '#2a4c42'], [1, '#122420']]); x.beginPath(); x.roundRect(800, 530, 56, 58, 6); x.fill(); ink(x, 3); x.strokeStyle = '#d0a850'; x.lineWidth = 3; x.strokeRect(808, 542, 40, 30);
-        for (const [dx, f] of [[764, 1], [1040, -1]]) { x.save(); x.translate(dx, 588); x.scale(f, 1); x.fillStyle = lg(x, -20, 0, 24, 0, [[0, '#f8eeda'], [1, '#a89880']]); x.beginPath(); x.moveTo(-18, 0); x.bezierCurveTo(-24, -34, -8, -40, -6, -52); x.bezierCurveTo(-14, -74, 16, -80, 16, -62); x.bezierCurveTo(28, -58, 24, -48, 14, -48); x.bezierCurveTo(22, -30, 22, -14, 20, 0); x.closePath(); x.fill(); ink(x, 2.8); x.fillStyle = '#9a4a2a'; hmE(x, -5, -64, 7, 12, 0.4); x.fill(); x.fillStyle = '#1a0e08'; hmE(x, 8, -65, 2.6, 2.6); x.fill(); x.restore(); }
+        x.save(); x.translate(766, 588); x.scale(0.8, 0.8); x.translate(-922, -588); x.fillStyle = lg(x, 886, 0, 958, 0, [[0, '#8a5a30'], [0.4, '#5e3a1e'], [1, '#22120a']]); x.beginPath(); x.moveTo(884, 588); x.lineTo(884, 514); x.quadraticCurveTo(922, 478, 960, 514); x.lineTo(960, 588); x.closePath(); x.fill(); ink(x, 3.2); hmE(x, 922, 528, 26, 26); x.fillStyle = '#eee4c8'; x.fill(); ink(x, 2.6); x.beginPath(); x.moveTo(922, 528); x.lineTo(922, 510); x.moveTo(922, 528); x.lineTo(936, 534); ink(x, 2.6, '#2a1a10'); x.restore();
+        x.fillStyle = lg(x, 956, 0, 1012, 0, [[0, '#3e6a5a'], [0.4, '#2a4c42'], [1, '#122420']]); x.beginPath(); x.roundRect(956, 530, 56, 58, 6); x.fill(); ink(x, 3); x.strokeStyle = '#d0a850'; x.lineWidth = 3; x.strokeRect(964, 542, 40, 30);
+        for (const [dx, f] of [[1052, -1]]) { x.save(); x.translate(dx, 588); x.scale(f, 1); x.fillStyle = lg(x, -20, 0, 24, 0, [[0, '#f8eeda'], [1, '#a89880']]); x.beginPath(); x.moveTo(-18, 0); x.bezierCurveTo(-24, -34, -8, -40, -6, -52); x.bezierCurveTo(-14, -74, 16, -80, 16, -62); x.bezierCurveTo(28, -58, 24, -48, 14, -48); x.bezierCurveTo(22, -30, 22, -14, 20, 0); x.closePath(); x.fill(); ink(x, 2.8); x.fillStyle = '#9a4a2a'; hmE(x, -5, -64, 7, 12, 0.4); x.fill(); x.fillStyle = '#1a0e08'; hmE(x, 8, -65, 2.6, 2.6); x.fill(); x.restore(); }
         // the fender
         x.beginPath(); x.moveTo(762, 1188); x.lineTo(1090, 1188); x.lineTo(1100, 1226); x.lineTo(748, 1226); x.closePath(); x.fillStyle = lg(x, 0, 1188, 0, 1226, [[0, '#d8a858'], [0.4, '#8a6028'], [1, '#2a1808']]); x.fill(); ink(x, 3.2); }
     // ---- the clothes maid on its cords, stockings and a small shirt drying in the warmth
@@ -300,7 +306,7 @@ function hm1Dad(t) {
 // the paper cone: where its mouth is in the shot. Up out of reach, teased higher, then given
 function hm1Cone(t) {
     const f = t * 60, q = K => mrV(K, f);
-    const x = q([[900, 414], [912, 438], [928, 472], [940, 486], [953, 500], [961, 496], [968, 492], [973, 472], [HM1.f29, 394], [985, 392], [1006, 391]]);
+    const x = q([[900, 414], [912, 438], [928, 472], [940, 486], [953, 500], [961, 496], [968, 492], [973, 488], [HM1.f29, 430], [985, 428], [1006, 427]]);
     const y = q([[900, 486], [912, 372], [928, 250], [940, 226], [953, 198], [961, 232], [967, 330], [973, 590], [HM1.f29, 806], [983, 822], [990, 812], [1006, 814]]);
     const rot = q([[900, 0.18], [916, 0.05], [928, -0.10], [938, 0.06], [953, -0.20], [961, 0.12], [970, 0.26], [HM1.f29, 0.10], [986, 0.04], [1006, 0.06]]);
     return { x, y, rot };
@@ -321,7 +327,7 @@ function hm1Figs(t) {
     const dL = { x: grip[0], y: grip[1], z: 120, a: aL, roll: rL, pitch: 0.1, pose: HMP.hold, how: 'palm', pole: [lerp(0.9, -0.2, give), lerp(-0.55, 0.9, give), lerp(0.55, 0.4, give)] };
     dR.pole = f < 915 ? [-1, 0.55, -0.4] : undefined;
     const headK = smoother(span(f, 975, 994));
-    const eK = [[900, -0.5, 1.0, -0.5], [906, 0.1, 1.0, -0.4], [912, 0.8, 0.7, -0.2], [920, 1.0, 0.2, 0.1], [932, 1.0, -0.1, 0.1], [953, 1.0, -0.15, 0.1], [961, 0.8, -0.3, 0.5], [968, 0.8, 0.1, 0.5], [975, 0.9, 0.6, 0.1], [983, 0.6, 0.9, -0.2], [990, 0.1, 1.0, -0.35], [999, -0.45, 1.0, -0.35], [1006, -0.45, 1.0, -0.35]];
+    const eK = [[900, -0.5, 1.0, -0.5], [906, 0.1, 1.0, -0.4], [912, 0.8, 0.7, -0.2], [920, 1.0, 0.2, 0.1], [932, 1.0, -0.1, 0.1], [953, 1.0, -0.15, 0.1], [961, 0.8, 0.2, 0.3], [967, 0.3, 0.9, -0.2], [973, -0.2, 1.0, -0.35], [981, -0.45, 1.0, -0.35], [1006, -0.45, 1.0, -0.35]];
     const elbow = H => { H.pole = [1, 2, 3].map(j => mrV(eK.map(k => [k[0], k[j]]), f)); H.fix = 1; return H; };
     D.Q = Object.assign(hm1Dad(t), { R: () => hmHand(dR, D.x, D.y, D.s, D.C.K, 1, t), L: (ff, tt, St) => {
         if (headK <= 0) return elbow(hmHand(dL, D.x, D.y, D.s, D.C.K, -1, t));
@@ -333,13 +339,13 @@ function hm1Figs(t) {
     D.meet = f >= 968; D.skip = [false, D.meet];
     D.things = (St, i) => i === 1 ? [{ z: St.arms[1].G.at([92, 0, -36])[2], draw: g => hmConeDraw(g, t, c, D.x, D.y, D.s) }] : [];
     D.slot = 'dad'; D.box = [-480, -1320, 660, 420]; D.cw = 720; D.ch = 1070; D.light = { at: [620, 820], r: 800, key: 0.30, dark: 0.22, rim: 0.55 };
-    D.mid = (l, St) => hm1CoatSkirt(l, t, D, St);
+    D.mid = (l, St) => { hm1CoatSkirt(l, t, D, St); hm1VestHem(l, D, St); };
     // ------------------------------------------------ Tom, on his toes, at his father's coat
     const toe = smooth(span(f, 910, 922)) * (1 - smooth(span(f, 966, 980))), tug = hmHump(f, f7 - 4, f7 + 12) + hmHump(f, f8 - 4, f8 + 12);
     const T = { x: 482 - 8 * tug + mrV([[900, 20], [916, 0], [960, 0], [HM1.f29, 26], [1006, 26]], f), y: 986 - 22 * toe - 3 * tug, s: 0.385, C: FC.tom };
-    const tR = hmTrack([[900, 420, 990, 60, 2.6, 0.5, 0.2, HMP.reach, 'pinch'], [912, 356, 872, 80, 2.90, 1.35, 0.1, HMP.hold, 'palm'], [f7 + 2, 367, 880, 80, 2.82, 1.35, 0.1, HMP.hold, 'palm'], [f7 + 14, 353, 866, 80, 2.96, 1.35, 0.1, HMP.hold, 'palm'], [f8 + 3, 368, 882, 80, 2.80, 1.35, 0.1, HMP.hold, 'palm'], [962, 360, 874, 80, 2.88, 1.35, 0.1, HMP.hold, 'palm'], [f9 + 1, 374, 892, 150, 5.533, 0.4, 0.2, HMP.hold, 'palm'], [1006, 372, 892, 150, 5.533, 0.4, 0.2, HMP.hold, 'palm']])(f);
-    const tL = hmTrack([[900, 552, 872, 80, -0.9, 0.5, 0.1, HMP.relax, 'wrist'], [916, 556, 812, 130, -1.45, 2.4, 0.2, HMP.open, 'palm'], [930, 552, 772, 150, -1.55, 2.6, 0.2, HMP.open, 'palm'], [950, 550, 764, 150, -1.60, 2.6, 0.2, HMP.reach, 'palm'], [966, 540, 800, 140, -1.8, 2.4, 0.2, HMP.open, 'palm'], [f9 + 2, 416, 900, 140, -2.533, 0.6, 0.2, HMP.hold, 'palm'], [1006, 416, 902, 140, -2.533, 0.6, 0.2, HMP.hold, 'palm']])(f);
-    if (f > 962) { tR.pole = [-0.12, 1, -0.15]; tL.pole = [0.12, 1, -0.15]; }
+    const tR = hmTrack([[900, 420, 990, 60, 2.6, 0.5, 0.2, HMP.reach, 'pinch'], [912, 356, 872, 80, 2.90, 1.35, 0.1, HMP.hold, 'palm'], [f7 + 2, 367, 880, 80, 2.82, 1.35, 0.1, HMP.hold, 'palm'], [f7 + 14, 353, 866, 80, 2.96, 1.35, 0.1, HMP.hold, 'palm'], [f8 + 3, 368, 882, 80, 2.80, 1.35, 0.1, HMP.hold, 'palm'], [962, 360, 874, 80, 2.88, 1.35, 0.1, HMP.hold, 'palm'], [f9 + 4, 356, 876, 80, 2.92, 1.35, 0.1, HMP.hold, 'palm'], [1006, 364, 870, 80, 2.86, 1.35, 0.1, HMP.hold, 'palm']])(f);
+    const tL = hmTrack([[900, 552, 872, 80, -0.9, 0.5, 0.1, HMP.relax, 'wrist'], [916, 556, 812, 130, -1.45, 2.4, 0.2, HMP.open, 'palm'], [930, 552, 772, 150, -1.55, 2.6, 0.2, HMP.open, 'palm'], [950, 550, 764, 150, -1.60, 2.6, 0.2, HMP.reach, 'palm'], [966, 540, 800, 140, -1.8, 2.4, 0.2, HMP.open, 'palm'], [f9 + 2, 452, 900, 140, -2.533, 0.6, 0.2, HMP.hold, 'palm'], [1006, 452, 902, 140, -2.533, 0.6, 0.2, HMP.hold, 'palm']])(f);
+    if (f > 962) tL.pole = [0.12, 1, -0.15];
     T.Q = { seed: 11, breath: 3.1,
         body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[900, -10, 0, -0.02, -0.1, 0, 0], [916, -26, -8, -0.075, -0.18, 24, 0], [f7 + 4, -12, -4, -0.050, -0.16, 30, 4], [f8 + 3, -28, -8, -0.078, -0.18, 26, 0], [962, -18, -6, -0.055, -0.14, 20, 0], [f9 + 4, -4, 12, -0.015, -0.10, 4, 4], [992, -2, 4, -0.020, -0.10, 6, 6], [1006, -4, 2, -0.028, -0.12, 6, 6]]),
         head: mrTab(['x', 'y', 's'], [[900, 0, 0, 1], [920, -8, -14, 1], [950, -6, -18, 1], [f9 + 4, 0, 14, 1], [994, -6, -8, 1], [1006, -8, -12, 1]]),
@@ -347,11 +353,11 @@ function hm1Figs(t) {
         eyes: mrTab(['lx', 'ly'], [[900, -0.45, -0.40], [920, -0.40, -0.62], [956, -0.30, -0.66], [f9 - 8, -0.20, 0.30], [986, -0.20, 0.36], [993, -0.50, -0.55], [1006, -0.50, -0.56]]),
         face: seFaces([[900, { smile: 0.5, cheek: 0.4, open: 0.18, upper: 0.3, lidU: 1.05, browOut: 0.3 }], [924, { smile: 0.66, cheek: 0.55, open: 0.40, upper: 0.4, lidU: 1.08, browOut: 0.55, browIn: 0.35, pupil: 1.1 }], [960, { smile: 0.58, cheek: 0.45, open: 0.30, lidU: 1.10, browIn: 0.45, browOut: 0.45, pupil: 1.15 }], [f9 + 4, { smile: 0.55, cheek: 0.5, open: 0.14, lidU: 1.04, browOut: 0.35, pupil: 1.15 }], [1006, { smile: 0.95, cheek: 0.85, lidL: 0.35, open: 0.26, upper: 0.5, browOut: 0.45 }]]),
         blinks: [912, 975],
-        R: (ff, tt, St) => { const H = hmHand(tR, T.x, T.y, T.s, T.C.K, 1, t), k = smooth(span(f, 904, 913)) * (1 - smoother(span(f, 960, 976))); if (k <= 0) return H;
+        R: (ff, tt, St) => { const H = hmHand(tR, T.x, T.y, T.s, T.C.K, 1, t), k = smooth(span(f, 904, 913)); if (k <= 0) return H;
             const S = seSh(St.B, St.F, -1, [H.x, H.y, H.z]), E = seElbow(S, [H.x, H.y, H.z], -1, H).E; return hmElbow(H, St, T, -1, lerp(T.x + E[0] * T.s, tR.x + 30, k), lerp(T.y + E[1] * T.s, tR.y + 44, k), lerp(E[2], 60, k)); },
         L: () => hmHand(tL, T.x, T.y, T.s, T.C.K, -1, t) };
-    D.grip = { x: tR.x - 40, y: tR.y + 6, k: smooth(span(f, 908, 914)) * (1 - smooth(span(f, 960, 968))) };
-    T.slot = 'tom'; T.box = [-440, -1100, 440, 320]; T.cw = 410; T.ch = 660; T.meet = f >= 968; T.skip = [T.meet, T.meet]; T.light = { at: [700, 1000], r: 620, key: 0.30, dark: 0.20, rim: 0.6 };
+    D.grip = { x: tR.x - 40, y: tR.y + 6, k: smooth(span(f, 908, 914)) };
+    T.slot = 'tom'; T.box = [-440, -1100, 440, 320]; T.cw = 410; T.ch = 660; T.meet = f >= 968; T.skip = [false, T.meet]; T.light = { at: [700, 1000], r: 620, key: 0.30, dark: 0.20, rim: 0.6 };
     function tomHead() { const St = bkState(T.Q, t, f, T.C); return [T.x + St.head.x * T.s, T.y + (St.head.y - 150 * T.C.hs) * T.s]; }
     // ------------------------------------------------ Will: two steps in, a crouch, one real jump, a landing, then the cone
     const u = clamp((f - (f7 + 1)) / (f8 - f7 - 1)), air = (f > f7 + 1 && f < f8) ? 4 * u * (1 - u) : 0;
@@ -408,10 +414,16 @@ function hm1CoatSkirt(l, t, D, St) {
     const c = FC.dad.col.coat, O = [[x - 229, y + 4], [x + 229, y + 4], [x + 238 + pull * 0.55, y + 190], [x + 250 + pull, y + 500 - pull * 0.35], [x + 130 + pull * 0.4, y + 548], [x + 26, y + 500], [x - 6, y + 290], [x - 34, y + 510], [x - 244 + sw, y + 538], [x - 240, y + 180]];
     l.beginPath(); smoothPath(l, O, true, 0.14); l.fillStyle = lg(l, B.x - 220, -300, B.x + 220, -460, [[0, c[2]], [0.34, cm(c[0], c[2], 0.36)], [0.66, c[0]], [1, c[1]]]); l.fill();
     l.lineCap = 'round'; l.lineJoin = 'round'; l.strokeStyle = col(INK, 0.9); l.lineWidth = 6.4; l.beginPath(); smoothPath(l, O.slice(1).concat([O[0]]), false, 0.14); l.stroke();
-    for (const d of [-1, 1]) { l.beginPath(); l.roundRect(x + d * 118 - 58, y + 110 + d * 4, 112, 34, 8); l.fillStyle = cm(c[0], c[2], 0.3); l.fill(); ink(l, 5.4); }
+    
     l.save(); l.beginPath(); smoothPath(l, O, true, 0.14); l.clip();
     if (D.grip && D.grip.k > 0) { const gx = (D.grip.x - D.x) / D.s, gy = (D.grip.y - D.y) / D.s; l.save(); l.globalAlpha = D.grip.k; for (const [a, r, w] of [[2.35, 130, 9], [3.15, 100, 7], [4.25, 90, 6]]) { l.beginPath(); l.moveTo(gx + Math.cos(a) * r, gy + Math.sin(a) * r); l.quadraticCurveTo(gx + Math.cos(a - 0.3) * r * 0.55, gy + Math.sin(a - 0.3) * r * 0.55, gx + Math.cos(a) * 14, gy + Math.sin(a) * 14); ink(l, w, c[2], 0.6); } l.restore(); }
-    l.beginPath(); l.moveTo(x - 6, y + 290); l.lineTo(x + 2, y + 4); ink(l, 6, c[2], 0.9); for (const [a, b] of [[[x - 120, y - 20], [x - 150 + sw, y + 540]], [[x + 110, y], [x + 140 + pull, y + 530]], [[x + 172, y + 12], [x + 246 + pull, y + 440]]]) { l.beginPath(); l.moveTo(...a); l.quadraticCurveTo((a[0] + b[0]) / 2 - 16, (a[1] + b[1]) / 2, ...b); ink(l, 11, c[2], 0.55); } l.restore();
+    l.beginPath(); l.moveTo(x - 6, y + 290); l.lineTo(x + 4, y + 70); ink(l, 6, c[2], 0.9); for (const [a, b] of [[[x - 120, y - 20], [x - 150 + sw, y + 540]], [[x + 110, y], [x + 140 + pull, y + 530]], [[x + 172, y + 12], [x + 246 + pull, y + 440]]]) { l.beginPath(); l.moveTo(...a); l.quadraticCurveTo((a[0] + b[0]) / 2 - 16, (a[1] + b[1]) / 2, ...b); ink(l, 11, c[2], 0.55); } l.restore();
+}
+function hm1VestHem(l, D, St) {
+    const F = St.F, B = St.B, v = FC.dad.col.vest, P = () => { l.beginPath(); l.moveTo(...F(-58, -60)); l.lineTo(...F(66, -60)); l.lineTo(...F(66, 24)); l.quadraticCurveTo(...F(56, 62), ...F(34, 92)); l.lineTo(...F(4, 56)); l.lineTo(...F(-26, 90)); l.quadraticCurveTo(...F(-50, 60), ...F(-58, 24)); l.closePath(); };
+    P(); l.fillStyle = lg(l, B.x - 70, 0, B.x + 80, 0, [[0, v[2]], [0.6, v[0]], [1, v[1]]]); l.fill(); l.lineCap = 'round';
+    l.beginPath(); l.moveTo(...F(66, -60)); l.lineTo(...F(66, 24)); l.quadraticCurveTo(...F(56, 62), ...F(34, 92)); l.lineTo(...F(4, 56)); l.lineTo(...F(-26, 90)); l.quadraticCurveTo(...F(-50, 60), ...F(-58, 24)); l.lineTo(...F(-58, -60)); ink(l, 4.2);
+    for (const yy of [-64, -2]) { const p = F(2, yy); l.fillStyle = 'rgba(0,0,0,0.5)'; hmE(l, p[0] - 2, p[1] + 3, 9, 9); l.fill(); l.fillStyle = rg(l, p[0] + 3, p[1] - 3, 1, 10, [[0, '#c8b890'], [1, '#4a3c28']]); hmE(l, p[0], p[1], 8.4, 8.4); l.fill(); ink(l, 1.8); }
 }
 function hm1Shirt(l, t, G, St) {
     const f = t * 60, B = St.B, x = B.x, y = B.y * 0.35, c = FC.will.col.shirt, sw = 30 * hmHump(f, HM1.f27, HM1.f28) - 42 * hmHump(f, HM1.f28, HM1.f28 + 14);
@@ -425,8 +437,9 @@ function hmLeg(ctx, H, floor, o) {
     const { dir, heel = 0, bend = 0, k, r0, r1, r2, c, sock, boot, lx = 1 } = o, b = boot || r2 / 24 * 0.8, cs = Math.cos(heel), sn = Math.sin(heel * dir);
     const toe = [floor[0] + dir * 60 * b, floor[1] + 10 * b], F = [toe[0] + (-dir * 60 * b * cs + 10 * b * sn), toe[1] - 60 * b * Math.sin(heel) - 10 * b * cs];
     const K = [(H[0] + F[0]) / 2 + bend * k, (H[1] + F[1]) / 2 + Math.abs(bend) * k * 0.2];
-    hmLimb(ctx, [[H[0], H[1], r0], [K[0], K[1], r1], [F[0], F[1], r2]], c, { lx });
-    if (sock) hmLimb(ctx, [[lerp(K[0], F[0], 0.2), lerp(K[1], F[1], 0.2), r1 * 0.9], [F[0], F[1], r2]], sock, { lx, ink: 5 });
+    const up = boot ? r2 - 9 * b : r2 * 0.45, Fa = [F[0], F[1] - up];
+    hmLimb(ctx, [[H[0], H[1], r0], [K[0], K[1], r1], [Fa[0], Fa[1], r2]], c, { lx });
+    if (sock) hmLimb(ctx, [[lerp(K[0], Fa[0], 0.2), lerp(K[1], Fa[1], 0.2), r1 * 0.9], [Fa[0], Fa[1], r2]], sock, { lx, ink: 5 });
     ctx.save(); ctx.translate(F[0], F[1]); ctx.rotate(heel * dir);
     if (boot) hmBoot(ctx, 0, 0, boot, dir); else { const q = r2 / 24; ctx.scale(q * dir, q); ctx.beginPath(); ctx.moveTo(-22, -16); ctx.bezierCurveTo(8, -20, 52, -6, 56, 8); ctx.bezierCurveTo(58, 20, 30, 22, -16, 20); ctx.bezierCurveTo(-30, 16, -30, -8, -22, -16); ctx.closePath(); ctx.fillStyle = (sock || c)[0]; ctx.fill(); ink(ctx, 4.5); }
     ctx.restore();
@@ -494,7 +507,7 @@ function hmShot1(ctx, t) {
     // the father and his boys
     hm1DadLow(ctx, t, S.D); const sd = hmFig(ctx, t, S.D);
     hm1BoyLow(ctx, t, S.T, 'tom'); const st = hmFig(ctx, t, S.T);
-    if (S.D.meet) { const c = S.c, Gd = sd.arms[1].G; hmMeet(ctx, t, [{ F: S.D, St: sd, i: 1 }, { F: S.T, St: st, i: 0 }, { F: S.T, St: st, i: 1 }], [{ z: lerp(Gd.at([92, 0, -36])[2] * S.D.s, -11, smooth(span(f, 973, 980))), draw: g => hmConeDraw(g, t, c, 0, 0, 1) }], [c.x - 80, c.y - 40, 160, 200], { at: [720, 1010], r: 700, key: 0.2, dark: 0.2, rim: 0.4 }, { trim: true }); }
+    if (S.D.meet) { const c = S.c, Gd = sd.arms[1].G; hmMeet(ctx, t, [{ F: S.D, St: sd, i: 1, sleeve: f >= 973 ? 'fore' : false }, { F: S.T, St: st, i: 1, sleeve: 'fore' }], [{ z: lerp(Gd.at([92, 0, -36])[2] * S.D.s, -70, smooth(span(f, 973, 978))), draw: g => hmConeDraw(g, t, c, 0, 0, 1) }], [c.x - 80, c.y - 40, 160, 200], S.D.light, { trim: true }); }
     hm1BoyLow(ctx, t, S.G, 'will', S.G.air); hmFig(ctx, t, S.G);
     // warm air: motes in the candlelight
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const q = k => hash(i * 7.3 + k), px = 500 + 520 * q(1) + 24 * Math.sin(t * 0.8 + i), py = 1150 - ((q(2) * 700 + t * (14 + 24 * q(3))) % 700); ctx.fillStyle = `rgba(255,204,130,${0.34 * Math.abs(Math.sin(t * (1 + q(4)) + i))})`; hmE(ctx, px, py, 1.4 + 2.6 * q(5) * q(5), 1.4 + 2.6 * q(5) * q(5)); ctx.fill(); } ctx.restore();

@@ -23,7 +23,7 @@ JF.obwom = jfP({ hairFn: 'ds', age: 39, skin: SKD.obwom, hair: HRD.obwom, iris: 
 JF.obwom.j.nocap = 1;
 JF.obwife = jfP({ hairFn: 'jr', age: 62, skin: SKD.obwife, hair: HRD.obwife, iris: ['#181410', '#5a4a34', '#9c8a66'], hw: 148, crown: -214, chin: 200, jaw: 0.96, ex: 59, ew: 31, eh: 0.82, ir: 14.8, by: -47, bw: 8, ny: 84, nw: 1.12, my: 137, mw: 45, lip: ['#a4625a', '#74403c'], lipT: 0.8, neck: 66, ear: 0.4 }, { cut: 'plain', hat: 'mob', old: 0.8 });
 JF.obdr1 = jfP({ age: 52, skin: SKD.obdr, hair: HRJ.salt, hw: 146, crown: -218, chin: 214, jaw: 1.02, ex: 60, ew: 31, eh: 0.82, ir: 14.8, by: -45, bw: 14, ny: 90, nw: 1.14, my: 140, mw: 48, neck: 74 }, { cut: 'short', mous: 1.3, old: 0.4 });
-JF.obdr2 = jfP({ age: 34, skin: SKD.obdr, hair: HRJ.black, hw: 134, crown: -228, chin: 216, jaw: 0.86, ex: 58, ew: 33, eh: 0.92, ir: 15.4, by: -48, bw: 11, ny: 88, nw: 0.98, my: 140, mw: 44, neck: 62, glassesD: 1 }, { cut: 'short', stub: 0.3 });
+JF.obdr2 = jfP({ age: 34, skin: SKD.obdr, hair: HRJ.black, hw: 134, crown: -228, chin: 216, jaw: 0.86, ex: 58, ew: 33, eh: 0.92, ir: 15.4, by: -48, bw: 11, ny: 88, nw: 0.98, my: 140, mw: 44, neck: 62 }, { cut: 'short', stub: 0.3 });
 JF.obpc = jfP({ age: 36, skin: SKD.obpc, hair: HRJ.dark, iris: ['#101c24', '#44667c', '#90b4c4'], hw: 152, crown: -218, chin: 212, jaw: 1.08, ex: 61, ew: 32, eh: 0.86, ir: 15.2, by: -45, bw: 15, ny: 86, nw: 1.16, my: 141, mw: 50, neck: 88 }, { cut: 'short', mous: 1.2, stub: 0.45 });
 JF.obbilly = jfP(Object.assign({}, JF.billy, { skin: SKD.obbilly }), {}); JF.obbilly.j = JF.billy.j;
 
@@ -316,8 +316,25 @@ function obCup(ctx, x, y, k, a, tea = 1) {
     ctx.strokeStyle = INK; ctx.lineWidth = 19; ctx.beginPath(); ctx.arc(62, -2, 27, -1.5, 1.75); ctx.stroke(); ctx.strokeStyle = '#d4d8da'; ctx.lineWidth = 12; ctx.stroke();
     const body = () => { ctx.beginPath(); ctx.moveTo(-70, -44); ctx.bezierCurveTo(-68, 18, -44, 52, -26, 56); ctx.lineTo(26, 56); ctx.bezierCurveTo(44, 52, 68, 18, 70, -44); ctx.closePath(); };
     body(); ctx.fillStyle = lg(ctx, -70, 0, 70, 0, [[0, '#8c94a4'], [0.35, '#dde1e2'], [0.7, '#f6f6f0'], [1, '#aab2be']]); ctx.fill(); ctx.save(); body(); ctx.clip(); ctx.fillStyle = '#33528a'; ctx.fillRect(-74, -34, 148, 13); ctx.fillRect(-74, 36, 148, 5); for (let i = -3; i <= 3; i++) { ellipse(ctx, i * 21, 2, 7, 13, i * 0.3); ctx.fill(); ellipse(ctx, i * 21 + 10, 14, 4, 4); ctx.fill(); } ctx.restore(); body(); ink(ctx, 3.4);
-    ctx.beginPath(); ctx.ellipse(0, -44, 70, 17, 0, 0, TAU); ctx.fillStyle = '#e8eae6'; ctx.fill(); ink(ctx, 3); ctx.beginPath(); ctx.ellipse(0, -43, 61, 12.5, 0, 0, TAU); ctx.fillStyle = tea > 0 ? '#7a4a24' : '#9aa0aa'; ctx.fill(); if (tea > 0) { ctx.fillStyle = 'rgba(255,230,190,0.45)'; ellipse(ctx, -20, -46, 18, 3.4); ctx.fill(); }
+    ctx.beginPath(); ctx.ellipse(0, -44, 70, 17, 0, 0, TAU); ctx.fillStyle = '#e8eae6'; ctx.fill(); ink(ctx, 3);
+    const hole = () => { ctx.beginPath(); ctx.ellipse(0, -43, 61, 12.5, 0, 0, TAU); }; hole(); ctx.fillStyle = '#b4bac4'; ctx.fill();
+    // what is left in it lies level with the floor, not with the cup: it runs to the lowest point of the rim
+    if (tea > 0) { const sn = Math.sin(a), cs = Math.cos(a), tilt = -a, left = 0.14 + 0.50 * smooth(span(tilt, 0.25, 1.1)) + 0.40 * smooth(span(tilt, 1.2, 2.3)), R = Math.hypot(61 * sn, 12.5 * cs), sy = -43 * cs - R + 2 * R * left, P = (u, v) => [sn * v + cs * u, cs * v - sn * u];
+        ctx.save(); hole(); ctx.clip(); ctx.beginPath(); ctx.moveTo(...P(-260, sy)); ctx.lineTo(...P(260, sy)); ctx.lineTo(...P(260, sy + 260)); ctx.lineTo(...P(-260, sy + 260)); ctx.closePath(); ctx.fillStyle = '#7a4a24'; ctx.fill(); ctx.beginPath(); ctx.moveTo(...P(-200, sy + 2)); ctx.lineTo(...P(200, sy + 2)); ctx.strokeStyle = 'rgba(255,226,180,0.75)'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); }
+    hole(); ink(ctx, 2);
     ctx.fillStyle = 'rgba(46,28,16,0.0)'; ctx.fillRect(-1, -1, 2, 2); line(ctx, [[-56, -26], [-46, 24]], 7, 'rgba(255,255,255,0.55)'); ctx.restore();
+}
+// tea leaving the cup: each bit of it left the lip a moment ago, where the lip was then, and has fallen on its own since
+function obPour(ctx, cupAt, f) {
+    const fallAt = ff => clamp((ff - OBSLIP) / (OBHIT - OBSLIP)), cup = ff => { const q = fallAt(ff); return { x: lerp(cupAt[0], cupAt[0] + 44, q), y: lerp(cupAt[1], OBLEDGE - 56, q * q), a: -0.42 - 2.3 * q, q }; };
+    // a jet from the lip as it is now: out the way the mouth faces, bending down; it lengthens as long as the cup goes on tipping
+    let f0 = OBSLIP; while (f0 < OBHIT && cup(f0).a > -0.78) f0 += 0.5; if (f < f0) return;
+    const c = cup(f), sn = Math.sin(c.a), cs = Math.cos(c.a), k = 1.12, lip = [c.x + k * (cs * -64 - sn * -43), c.y + k * (sn * -64 + cs * -43)], out = [sn, -cs], Tm = Math.min(0.2, 0.035 + (f - f0) / 60 * 1.7);
+    const pts = []; for (let i = 0; i <= 15; i++) { const T = Tm * i / 15, p = [lip[0] + out[0] * 330 * T + (i ? 1.4 * Math.sin(i * 1.3 - f * 1.1) : 0), lip[1] + out[1] * 260 * T + 90 * T + 2600 * T * T]; if (p[1] > OBLEDGE + 6) { pts.push([p[0], OBLEDGE + 6]); break; } pts.push(p); }
+    if (pts.length < 2) return; const n = pts.length, main = Math.max(2, Math.ceil(n * 0.66)), wid = i => 16 - 11 * (i / main) + 1.1 * Math.sin(i * 2.1 - f * 0.9), side = [[], []];
+    for (let i = 0; i < main; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, w = Math.max(2.4, wid(i)); side[0].push([pts[i][0] + nx * w, pts[i][1] + ny * w]); side[1].push([pts[i][0] - nx * w, pts[i][1] - ny * w]); }
+    smoothPath(ctx, side[0].concat(side[1].reverse()), true, 0.3); ctx.fillStyle = '#8a5428'; ctx.fill(); ink(ctx, 2, '#2a140a', 0.85); line(ctx, pts.slice(0, main), 3, 'rgba(255,220,170,0.7)');
+    for (let i = main; i < n; i++) { const a = pts[i - 1], b = pts[i], an = Math.atan2(b[1] - a[1], b[0] - a[0]), r = 8 - 4 * ((i - main) / Math.max(1, n - main)) + 2 * hash(i); ctx.fillStyle = '#8a5428'; ellipse(ctx, b[0] + 5 * Math.sin(i * 5), b[1], r * 1.35, r * 0.8, an); ctx.fill(); ink(ctx, 1.6, '#2a140a', 0.8); ctx.fillStyle = 'rgba(255,226,184,0.75)'; ellipse(ctx, b[0] + 5 * Math.sin(i * 5) - r * 0.25, b[1] - r * 0.25, r * 0.28, r * 0.22); ctx.fill(); }
 }
 // the break: pieces fly, bounce once or twice and lie; the tea runs to the edge and drips
 function obSmash(ctx, x0, y0, u, t) {
@@ -408,7 +425,7 @@ function obShotO2(ctx, t) {
     knuckles(Ra.G, 0.8 * smooth(span(f, 46, 52)));
     ctx.restore();
     if (!inHand && f < OBHIT) { const q = clamp(fall), x = lerp(cupAt[0], cupAt[0] + 44, q), y = lerp(cupAt[1], OBLEDGE - 56, q * q), rot = -0.42 - 2.3 * q; // tea leaves the cup behind
-        for (let i = 0; i < 14; i++) { const d = i / 14; ctx.fillStyle = 'rgba(130,82,40,0.92)'; ellipse(ctx, x - 46 + 60 * d * q + 12 * Math.sin(i * 2.3), y - 26 - 150 * d * q * (0.4 + 0.6 * hash(i)), 4 + 8 * (1 - d) * q, 6 + 10 * (1 - d) * q, -0.6); ctx.fill(); }
+        obPour(ctx, cupAt, f);
         obShadow(ctx, x + 10, OBLEDGE + 4, 80 * (0.5 + 0.5 * q), 14, 0.5 * q); obCup(ctx, x, y, 1.12, rot, 1 - q); }
     obMotes(ctx, t, 30, 560, 200, 520, 800, 0.22, 7); ctx.restore();
     obCold(ctx, 0.26);
@@ -581,6 +598,30 @@ function obStreetNear() {
     obLimb(x, [[1062, -40, 26], [1056, 700, 29], [1048, 1960, 34]], ['#1c1c26', '#4a4c5c', '#08080e'], { n: 14, ink: 4 }); for (const y of [380, 1110, 1700]) obLimb(x, [[1018, y, 10], [1092, y + 5, 10]], ['#24242e', '#545668', '#0a0a10']);
     return c;
 }
+// a laced boot seen from in front: the ankle, then the vamp foreshortened toward its toe cap; sole up when the foot kicks back
+function obBootF(ctx, a, t, k, c, sole) {
+    let dx = t[0] - a[0], dy = t[1] - a[1]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; if (l < 7 * k) { t = [a[0] + dx * 7 * k, a[1] + dy * 7 * k]; } const nx = -dy, ny = dx, P = (o, u, v) => [o[0] + nx * u * k + dx * v * k, o[1] + ny * u * k + dy * v * k];
+    const path = () => { ctx.beginPath(); ctx.moveTo(...P(a, -4.4, -3)); ctx.bezierCurveTo(...P(a, -5.4, 2), ...P(t, -6.4, -4), ...P(t, -6.0, 1)); ctx.bezierCurveTo(...P(t, -5.0, 7.4), ...P(t, 5.0, 7.4), ...P(t, 6.0, 1)); ctx.bezierCurveTo(...P(t, 6.4, -4), ...P(a, 5.4, 2), ...P(a, 4.4, -3)); ctx.closePath(); };
+    path(); ctx.fillStyle = sole ? '#33261c' : lg(ctx, ...P(a, -5, 0), ...P(a, 5, 0), [[0, c[1]], [0.45, c[0]], [1, c[2]]]); ctx.fill(); ink(ctx, 2.6);
+    if (sole) { ctx.beginPath(); ctx.moveTo(...P(t, -4.4, -2)); ctx.quadraticCurveTo(...P(t, 0, -5.4), ...P(t, 4.4, -2)); ink(ctx, 2, '#8a7058', 0.8); for (let i = -2; i <= 2; i++) { const q = P(t, i * 1.8, 3.4 - Math.abs(i) * 0.5); ctx.fillStyle = '#9a8a70'; ellipse(ctx, q[0], q[1], 0.6 * k, 0.6 * k); ctx.fill(); } return; }
+    ctx.beginPath(); ctx.moveTo(...P(t, -5.4, -1.4)); ctx.quadraticCurveTo(...P(t, 0, -4.6), ...P(t, 5.4, -1.4)); ink(ctx, 2, c[2], 0.9);
+    ctx.beginPath(); ctx.moveTo(...P(t, -3.6, 1.8)); ctx.quadraticCurveTo(...P(t, -1.6, 4.6), ...P(t, 1.4, 4.4)); ink(ctx, 2.4, '#b8c0d8', 0.55);
+    ctx.beginPath(); ctx.moveTo(...P(t, -5.8, 2.6)); ctx.bezierCurveTo(...P(t, -4, 8.2), ...P(t, 4, 8.2), ...P(t, 5.8, 2.6)); ink(ctx, 3.4, '#0a0604', 0.95);
+    for (const v of [-1.5, 0.8]) { ctx.beginPath(); ctx.moveTo(...P(a, -1.8, v)); ctx.lineTo(...P(a, 1.8, v + 1.4)); ink(ctx, 1.6, '#8a7a68', 0.9); }
+}
+// spectacles of 1858: a thread of steel round two small ovals, a saddle bridge, straight arms to the ears
+function obSpecs(ctx, h) {
+    const k = h.hsz, P = (x, y, z) => obHP(h, x, y, z), cs = Math.cos(h.face.yaw || 0), ring = sg => { const c = P(sg * 58, 2, 100); return { c, rx: 30 * k * cs, ry: 22 * k }; }, L = ring(-1), R = ring(1), w = Math.max(1.3, 6 * k), roll = h.face.roll || 0;
+    for (const [G, sg] of [[L, -1], [R, 1]]) { ctx.fillStyle = 'rgba(210,228,255,0.10)'; ellipse(ctx, G.c[0], G.c[1], G.rx, G.ry, roll); ctx.fill(); ctx.strokeStyle = 'rgba(40,40,52,0.9)'; ctx.lineWidth = w + 1; ctx.stroke(); ctx.strokeStyle = '#b8c0ce'; ctx.lineWidth = w * 0.6; ctx.stroke(); line(ctx, [[G.c[0] - G.rx * 0.5, G.c[1] - G.ry * 0.25], [G.c[0] - G.rx * 0.1, G.c[1] - G.ry * 0.6]], 1.2, 'rgba(255,255,255,0.8)'); line(ctx, [[G.c[0] + sg * G.rx, G.c[1]], P(sg * 128, -2, 20)], w * 0.7, '#8a92a2'); }
+    ctx.beginPath(); ctx.moveTo(L.c[0] + L.rx, L.c[1] - 2 * k); ctx.quadraticCurveTo(...P(0, -14, 112), R.c[0] - R.rx, R.c[1] - 2 * k); ctx.strokeStyle = '#8a92a2'; ctx.lineWidth = w * 0.8; ctx.stroke();
+}
+// a boy's cloth cap: a soft crown pulled to one side, a short peak
+function obBoyCap(ctx, h) {
+    const k = h.hsz, P = (x, y, z) => obHP(h, x, y, z), c = P(8, -186, 10), roll = h.face.roll || 0;
+    ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(roll - 0.08); ctx.scale(k, k); ctx.beginPath(); ctx.moveTo(-152, 34); ctx.bezierCurveTo(-190, -40, -96, -104, 14, -102); ctx.bezierCurveTo(138, -100, 184, -34, 154, 36); ctx.quadraticCurveTo(0, 4, -152, 34); ctx.closePath(); ctx.fillStyle = lg(ctx, -170, 0, 170, 0, [[0, '#8a7a62'], [0.5, '#66583f'], [1, '#2e2618']]); ctx.fill(); ink(ctx, 9);
+    for (const x of [-64, 26, 100]) { ctx.beginPath(); ctx.moveTo(x * 0.3, -94); ctx.quadraticCurveTo(x, -50, x * 1.2, 16); ink(ctx, 5, '#1c160c', 0.55); } ctx.fillStyle = '#4a3e2a'; ellipse(ctx, 10, -100, 18, 8); ctx.fill(); ink(ctx, 5); ctx.restore();
+    const q = P(0, -146, 92); ctx.save(); ctx.translate(q[0], q[1]); ctx.rotate(roll - 0.05 + (h.face.yaw || 0) * 0.08); ctx.scale(k, k); ctx.beginPath(); ctx.moveTo(-118, -18); ctx.quadraticCurveTo(0, -44, 122, -16); ctx.quadraticCurveTo(74, 34, 2, 36); ctx.quadraticCurveTo(-72, 34, -118, -18); ctx.closePath(); ctx.fillStyle = '#41362a'; ctx.fill(); ink(ctx, 9); ctx.restore();
+}
 // one running person, built in three dimensions and drawn flat. R: path { x0, z0, x1, z1 }, h height cm, phase offset, look
 function obRunner(ctx, t, u, R) {
     const hgt = R.h / 175, dx = R.x1 - R.x0, dz = R.z1 - R.z0, len = Math.hypot(dx, dz), hx = dx / len, hz = dz / len, rx = -hz, rz = hx;      // r: the runner's left
@@ -599,40 +640,52 @@ function obRunner(ctx, t, u, R) {
         if (a0 < 0.55) { const rr = rngFrom(11 + k); for (let i = 0; i < 12; i++) { const an = -Math.PI * (0.06 + 0.88 * rr()), d = (6 + 22 * rr()) * s * a0 * 1.8, X = g0[0] + Math.cos(an) * d * 1.5, Y = g0[1] + Math.sin(an) * d * 0.9 + 26 * s * a0 * a0; ctx.fillStyle = `rgba(206,220,248,${0.8 * (1 - a0 / 0.55)})`; ellipse(ctx, X, Y, 0.8 * s, 1.1 * s); ctx.fill(); } } }
     for (const k of [0, 1]) if (feet[k].v < 0) { const q = J([feet[k].p[0], 0, feet[k].p[2]]); obShadow(ctx, q[0], q[1] + 2, 16 * s * hgt, 5 * s * hgt, 0.7); }
     const dim = (cl) => [cm(cl[0], cl[2], 0.4), cm(cl[1], cl[2], 0.4), cl[2]];
-    const leg = (k, cl) => { const g = legs[k], a = J(g.hip), b = J(g.knee), e = J(g.ankle), toe = J(add(g.ankle, H3, 16 * hgt)); const dir = toe[0] >= e[0] ? 1 : -1; obBoot(ctx, e[0], e[1] - 1.5 * s, dir, s * hgt * 1.04, c.boot, g.v < 0 ? 0 : 0.9 * Math.sin(Math.PI * g.v));
+    const leg = (k, cl) => { const g = legs[k], a = J(g.hip), b = J(g.knee), e = J(g.ankle), toe = J(add(add(g.ankle, H3, 11.5 * hgt), [0, 1, 0], g.v < 0 ? -5.5 * hgt : -10 * hgt * Math.sin(Math.PI * g.v))); obBootF(ctx, e, toe, e[2] * hgt, c.boot, g.v >= 0 && g.v < 0.55);
         obLimb(ctx, [[a[0], a[1], 8.2 * a[2] * hgt], [b[0], b[1], 5.6 * b[2] * hgt], [lerp(b[0], e[0], 0.35), lerp(b[1], e[1], 0.35), 5.0 * b[2] * hgt], [e[0], e[1] - 3 * s, 3.6 * e[2] * hgt]], cl, { ink: 2.6 });
         const rr = 5.2 * b[2] * hgt, ux = e[0] - a[0], uy = e[1] - a[1], l = Math.hypot(ux, uy) || 1, px = -uy / l, py = ux / l; for (const [d, w] of [[-rr * 0.9, 0.9], [rr * 0.5, 0.7]]) line(ctx, [[b[0] - px * rr * w + ux / l * d, b[1] - py * rr * w + uy / l * d], [b[0] + ux / l * (d + rr * 0.45), b[1] + uy / l * (d + rr * 0.45)], [b[0] + px * rr * 0.4 * w + ux / l * d, b[1] + py * rr * 0.4 * w + uy / l * d]], 2.4, col(cl[2], 0.85)); line(ctx, [[lerp(a[0], b[0], 0.2), lerp(a[1], b[1], 0.2)], [b[0], b[1]], [lerp(b[0], e[0], 0.8), lerp(b[1], e[1], 0.8)]], 1.8, col(cl[1], 0.7)); };
     const arm = (k, cl, sk) => { const g = arms[k], a = J(g.sh), b = J(g.el), w = J(g.wr); obLimb(ctx, [[a[0], a[1], 6.6 * a[2] * hgt], [b[0], b[1], 4.6 * b[2] * hgt], [lerp(b[0], w[0], 0.86), lerp(b[1], w[1], 0.86), 3.5 * w[2] * hgt]], cl, { ink: 2.6, root: 1, cap: false });
         { const rr = 4.4 * b[2] * hgt, ux = w[0] - b[0], uy = w[1] - b[1], l = Math.hypot(ux, uy) || 1, nx = -uy / l, ny = ux / l; for (const d of [-0.5, 0.35]) line(ctx, [[b[0] + ux / l * rr * d + nx * rr * 0.9, b[1] + uy / l * rr * d + ny * rr * 0.9], [b[0] + ux / l * rr * (d + 0.5), b[1] + uy / l * rr * (d + 0.5)], [b[0] + ux / l * rr * (d + 0.2) - nx * rr * 0.3, b[1] + uy / l * rr * (d + 0.2) - ny * rr * 0.3]], 2.2, col(cl[2], 0.85));
           const e = [lerp(b[0], w[0], 0.87), lerp(b[1], w[1], 0.87)], rc = 3.2 * w[2] * hgt, band = (d0, d1, f, lw) => { poly(ctx, [[e[0] + nx * rc + ux / l * d0, e[1] + ny * rc + uy / l * d0], [e[0] + nx * rc + ux / l * d1, e[1] + ny * rc + uy / l * d1], [e[0] - nx * rc + ux / l * d1, e[1] - ny * rc + uy / l * d1], [e[0] - nx * rc + ux / l * d0, e[1] - ny * rc + uy / l * d0]]); ctx.fillStyle = f; ctx.fill(); ink(ctx, lw); }; band(-0.6 * w[2], 1.4 * w[2], '#cfcdc4', 1.5); band(-3.6 * w[2], -0.6 * w[2], cl[0], 2); }
-        const fa = Math.atan2(w[1] - b[1], w[0] - b[0]), kh = 19 * w[2] * hgt / 256; KH.ks(ctx); const G = KH.hand({ x: w[0] - Math.cos(fa) * 1.4 * s, y: w[1] - Math.sin(fa) * 1.4 * s, s: kh, a: fa + (R.wrist ? R.wrist[k] || 0 : 0), roll: k ? -0.3 : 0.3, h: k ? 1 : -1, K: R.h < 150 ? 'k' : 'm', p: R.pose && R.pose[k] ? MRP[R.pose[k]] : MRP.grip }); KH.draw(ctx, [{ G, S: sk, ink: 2 }], { lt: OBLD }); return { w, G }; };
-    const gripBag = () => { if (R.bag === undefined) return; const g = arms[R.bag], w = J(g.wr), sw = 0.36 * Math.sin(TAU * ph - 1.7) + 0.08 * Math.sin(TAU * ph * 2 - 2.4); ctx.save(); ctx.translate(w[0], w[1] + 7 * s * hgt); ctx.rotate(sw); ctx.scale(s * hgt * 0.96, s * hgt * 0.96); ctx.strokeStyle = INK; ctx.lineWidth = 3.6; ctx.beginPath(); ctx.moveTo(-6, 6); ctx.quadraticCurveTo(0, -7, 6, 6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-17, 6); ctx.quadraticCurveTo(0, 1, 17, 6); ctx.lineTo(21, 28); ctx.quadraticCurveTo(0, 33, -21, 28); ctx.closePath(); ctx.fillStyle = lg(ctx, -20, 0, 20, 30, [[0, '#6a4a34'], [0.5, '#3a2416'], [1, '#160c08']]); ctx.fill(); ctx.lineWidth = 3 / (s * hgt); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = '#c8a860'; ctx.fillRect(-4, 5, 8, 5); line(ctx, [[-16, 12], [16, 12]], 1.2, 'rgba(255,220,180,0.4)'); ctx.restore(); };
+        const fa = Math.atan2(w[1] - b[1], w[0] - b[0]), kh = 19 * w[2] * hgt / 256; KH.ks(ctx); const G = KH.hand({ x: w[0] - Math.cos(fa) * 1.4 * s, y: w[1] - Math.sin(fa) * 1.4 * s, s: kh, a: fa + (R.wrist ? R.wrist[k] || 0 : 0), roll: k ? -0.3 : 0.3, h: k ? 1 : -1, K: R.h < 150 ? 'k' : 'm', p: R.pose && R.pose[k] ? MRP[R.pose[k]] : MRP.grip }); if (c.jacket) { const rr = 4.2 * b[2] * hgt; poly(ctx, [[b[0] - rr * 0.7, b[1] - rr * 0.5], [b[0] + rr * 0.6, b[1] - rr * 0.75], [b[0] + rr * 0.75, b[1] + rr * 0.6], [b[0] - rr * 0.55, b[1] + rr * 0.7]]); ctx.fillStyle = '#4a3a2a'; ctx.fill(); ink(ctx, 1.6); } if (R.bag === k) gripBag(G); KH.draw(ctx, [{ G, S: sk, ink: 2 }], { lt: OBLD }); return { w, G }; };
+    const gripBag = G => { const m = [G.jt(1, 0), G.jt(2, 0), G.jt(1, 1), G.jt(2, 1)], w = [(m[0][0] + m[1][0]) * 0.34 + (m[2][0] + m[3][0]) * 0.16, (m[0][1] + m[1][1]) * 0.34 + (m[2][1] + m[3][1]) * 0.16], sw = 0.36 * Math.sin(TAU * ph - 1.7) + 0.08 * Math.sin(TAU * ph * 2 - 2.4); ctx.save(); ctx.translate(w[0], w[1]); ctx.rotate(sw); ctx.scale(s * hgt * 0.96, s * hgt * 0.96); ctx.strokeStyle = INK; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(-6, 6.5); ctx.bezierCurveTo(-5, -5, 5, -5, 6, 6.5); ctx.stroke(); ctx.translate(0, 0.5); ctx.beginPath(); ctx.moveTo(-17, 6); ctx.quadraticCurveTo(0, 1, 17, 6); ctx.lineTo(21, 28); ctx.quadraticCurveTo(0, 33, -21, 28); ctx.closePath(); ctx.fillStyle = lg(ctx, -20, 0, 20, 30, [[0, '#6a4a34'], [0.5, '#3a2416'], [1, '#160c08']]); ctx.fill(); ctx.lineWidth = 3 / (s * hgt); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = '#c8a860'; ctx.fillRect(-4, 5, 8, 5); line(ctx, [[-16, 12], [16, 12]], 1.2, 'rgba(255,220,180,0.4)'); ctx.restore(); };
     // far side first
-    const coatFar = dim(c.coat), o = {}; o.far = arm(far, coatFar, R.skin); if (R.bag === far) gripBag(); leg(far, dim(c.trou));
+    const coatFar = dim(c.coat), o = {}; o.far = arm(far, coatFar, R.skin); leg(far, dim(c.trou));
     // the coat tail streams out behind
     const flare = 1 + 0.32 * Math.sin(TAU * ph * 2 - 2.3), sway = 9 * hgt * Math.sin(TAU * ph - 2.0), wp = add(pel, up, 6 * hgt), T = [add(wp, R3, 15 * hgt), add(add(add(pel, H3, -36 * flare * hgt), R3, 27 * hgt + sway * 0.6), [0, 1, 0], -(22 - 16 * flare) * hgt), add(add(add(pel, H3, -46 * flare * hgt), R3, 4 * hgt + sway), [0, 1, 0], -(34 - 18 * flare) * hgt), add(add(add(pel, H3, -54 * flare * hgt), R3, -20 * hgt + sway), [0, 1, 0], -(14 - 16 * flare) * hgt), add(wp, R3, -15 * hgt)].map(J);
     if (c.tails !== false) { smoothPath(ctx, T, true, 0.3); ctx.fillStyle = cm(c.coat[0], c.coat[2], 0.45); ctx.fill(); ink(ctx, 3); for (const i of [1, 3]) line(ctx, [[lerp(T[0][0], T[4][0], 0.5), lerp(T[0][1], T[4][1], 0.5)], T[i]], 2.4, col(c.coat[2], 0.8)); }
     leg(near, c.trou);
     // body of the coat
-    const body = [add(add(neck, R3, 8 * hgt), up, 2), add(add(neck, R3, 21 * hgt), up, -7 * hgt), add(add(chest, R3, 17 * hgt), H3, 3 * hgt), add(add(pel, up, 14 * hgt), R3, 13 * hgt), add(add(pel, R3, 15 * hgt), up, -12 * hgt), add(add(pel, H3, 5 * hgt), up, -16 * hgt), add(add(pel, R3, -15 * hgt), up, -12 * hgt), add(add(pel, up, 14 * hgt), R3, -13 * hgt), add(add(chest, R3, -17 * hgt), H3, 3 * hgt), add(add(neck, R3, -21 * hgt), up, -7 * hgt), add(add(neck, R3, -8 * hgt), up, 2)].map(J);
+    const body = [add(add(neck, R3, 8 * hgt), up, 2), add(add(neck, R3, 21 * hgt), up, -7 * hgt), add(add(chest, R3, 17 * hgt), H3, 3 * hgt), add(add(pel, up, 14 * hgt), R3, 13 * hgt), add(add(pel, R3, 15 * hgt), up, (c.jacket ? 3 : -12) * hgt), add(add(pel, H3, 5 * hgt), up, (c.jacket ? 0 : -16) * hgt), add(add(pel, R3, -15 * hgt), up, (c.jacket ? 3 : -12) * hgt), add(add(pel, up, 14 * hgt), R3, -13 * hgt), add(add(chest, R3, -17 * hgt), H3, 3 * hgt), add(add(neck, R3, -21 * hgt), up, -7 * hgt), add(add(neck, R3, -8 * hgt), up, 2)].map(J);
     smoothPath(ctx, body, true, 0.3); ctx.fillStyle = lg(ctx, J(add(neck, R3, 22))[0], 0, J(add(neck, R3, -22))[0], 0, [[0, c.coat[0]], [1, c.coat[0]]]); ctx.fill(); ctx.save(); smoothPath(ctx, body, true, 0.3); ctx.clip();
     const shade = J(add(chest, H3, 0)); ctx.fillStyle = col(c.coat[2], 0.6); ellipse(ctx, shade[0] + 17 * s * hgt, shade[1] + 8 * s, 14 * s * hgt, 42 * s * hgt, 0.3); ctx.fill(); ctx.fillStyle = col(c.coat[1], 0.4); ellipse(ctx, shade[0] - 17 * s * hgt, shade[1] - 10 * s, 8 * s * hgt, 30 * s * hgt, 0.3); ctx.fill(); ctx.restore(); smoothPath(ctx, body, true, 0.3); ink(ctx, 3.4);
     // shirt front, cravat, buttons
     const fr = H3, q = (up_, side, out) => J(add(add(add(pel, up, up_ * hgt), R3, side * hgt), fr, out * hgt));
     // the lamp behind them catches one edge; the coat is open over a waistcoat
     ctx.save(); smoothPath(ctx, body, true, 0.3); ctx.clip(); { const lx = Math.min(...body.map(p => p[0])), w = 13 * s * hgt; ctx.fillStyle = lg(ctx, lx, 0, lx + w, 0, [[0, 'rgba(255,196,130,0.40)'], [1, 'rgba(255,196,130,0)']]); ctx.fillRect(lx - 4, 0, w + 8, 1920); for (const sg of [1, -1]) line(ctx, [q(34, sg * 14, 5), q(24, sg * 10, 8), q(16, sg * 9, 9)], 2.6, col(c.coat[2], 0.9)); } ctx.restore();
+    if (c.jacket) {      // a working boy: an outgrown jacket done up with what buttons it has, a patch, a frayed edge
+        line(ctx, [q(52, 4, 9), q(30, 1, 13), q(3, 0, 10)], 2.6, col(c.coat[2], 1)); for (const h of [28, 15]) { const b = q(h, 2.4, 12.6); ctx.fillStyle = '#2a2018'; ellipse(ctx, b[0], b[1], 1.3 * s * hgt, 1.3 * s * hgt); ctx.fill(); }
+        poly(ctx, [q(16, -12, 8), q(17, -4, 12), q(7, -4.5, 11.5), q(6, -12.5, 7)]); ctx.fillStyle = '#4a3a28'; ctx.fill(); ink(ctx, 1.6);
+        for (let i = -6; i <= 6; i += 2) line(ctx, [q(2, i * 2.2, 10), q(-2.5 - (i % 4 ? 0 : 1.5), i * 2.2 + 1, 10)], 1.8, col(c.coat[2], 0.9));
+    } else {
     poly(ctx, [q(38, 7, 12), q(22, 7.5, 12), q(5, 5.5, 11), q(1, 0, 12.6), q(5, -5.5, 11), q(22, -7.5, 12), q(38, -7, 12), q(34, 0, 13.6)]); ctx.fillStyle = c.vest || cm(c.coat[0], '#8a6a4a', 0.35); ctx.fill(); ink(ctx, 2);
-    poly(ctx, [q(52, 5, 8), q(34, 0, 13), q(52, -5, 8)]); ctx.fillStyle = '#d8d6d0'; ctx.fill(); ink(ctx, 2.2); if (c.tie) { poly(ctx, [q(51, 3, 9), q(47, 0, 11), q(51, -3, 9)]); ctx.fillStyle = c.tie; ctx.fill(); ink(ctx, 2); line(ctx, [q(48, 0, 11), q(37, -1.5, 13)], 3.4 * s * hgt, c.tie); }
+    poly(ctx, [q(52, 5, 8), q(34, 0, 13), q(52, -5, 8)]); ctx.fillStyle = '#d8d6d0'; ctx.fill(); ink(ctx, 2.2);
     line(ctx, [q(34, 0, 13.4), q(12, 0, 12), q(-10, 0, 10)], 2.4, col(c.coat[2], 1)); for (const h of [28, 19, 10]) { const b = q(h, 2.6, 13); ctx.fillStyle = '#c8b48a'; ellipse(ctx, b[0], b[1], 1.2 * s * hgt, 1.2 * s * hgt); ctx.fill(); ink(ctx, 1.4); }
     for (const sg of [1, -1]) { poly(ctx, [q(53, sg * 6, 9.5), q(47, sg * 11, 10), q(43.5, sg * 7.5, 11.5), q(41.5, sg * 10.5, 11), q(20, sg * 3.6, 14), q(40, sg * 3.4, 13)]); ctx.fillStyle = cm(c.coat[0], c.coat[1], 0.55); ctx.fill(); ink(ctx, 2.2); line(ctx, [q(2, sg * 5.5, 11), q(1, sg * 13, 8)], 3.6, col(c.coat[2], 0.95)); }
     if (c.tails !== false) line(ctx, [q(17, 0, 14), q(12, 3, 13.6), q(14.5, 7, 12.6)], 1.1 * s * hgt, '#d0ac64');
+    }
     // neck and head
     const nb = J(add(neck, up, -2)), hd = J(headC), hsz = 23 * hd[2] * hgt / 440 * (R.hk || 1.06), yaw = clamp(Math.atan2(hx, -hz), -0.7, 0.7) + (R.look || 0), roll = -hx * 0.10 + 0.05 * Math.sin(TAU * ph * 2) + (R.roll || 0);
     obLimb(ctx, [[nb[0], nb[1], 5 * s * hgt], [hd[0], hd[1] + 7 * s * hgt, 4.6 * s * hgt]], [cm(R.skin.base, R.skin.dark, 0.2), R.skin.light, R.skin.dark], { ink: 2.2 });
     const face = Object.assign({ yaw, pitch: R.pitch ?? 0.16, roll, breath: Math.sin(t * 16) }, R.face), hg = { x: hd[0], y: hd[1] - 2 * s * hgt, hsz, face };
     dsHead(ctx, R.head, hg.x, hg.y, hsz, face, OBLT, t);
+    if (R.specs) obSpecs(ctx, hg);
+    if (c.jacket) { poly(ctx, [q(56, -8, 8), q(55, 8, 8), q(45, 4, 12), q(36, 1, 13.5), q(46, -5, 11)]); ctx.fillStyle = '#8a3428'; ctx.fill(); ink(ctx, 2); const kn = q(52, 1.5, 12.5); ellipse(ctx, kn[0], kn[1], 2.6 * s * hgt, 2.1 * s * hgt); ctx.fillStyle = '#a8483a'; ctx.fill(); ink(ctx, 1.8); line(ctx, [q(50, 1, 13), q(41, 4.5, 13)], 2.2 * s * hgt, '#7a2c22'); }
+    else {      // a high collar with its points up, and a black cravat wound twice round it
+        for (const sg of [1, -1]) { poly(ctx, [q(60, sg * 6.6, 6.5), q(53.5, sg * 8, 8.5), q(52, sg * 1.2, 11.5)]); ctx.fillStyle = '#e8e6de'; ctx.fill(); ink(ctx, 1.8); }
+        poly(ctx, [q(55, -7.6, 8), q(53.6, 0, 11.6), q(55, 7.6, 8), q(49, 7.2, 9), q(47.4, 0, 12), q(49, -7.2, 9)]); ctx.fillStyle = '#1c1a24'; ctx.fill(); ink(ctx, 2); line(ctx, [q(52.4, -6.6, 9), q(50.6, 0, 12), q(52.4, 6.6, 9)], 1.6, 'rgba(150,150,180,0.55)');
+        for (const sg of [1, -1]) { poly(ctx, [q(48.6, sg * 0.6, 12.4), q(49.6, sg * 4.6, 12), q(44.4, sg * 3.6, 12.6)]); ctx.fillStyle = '#242230'; ctx.fill(); ink(ctx, 1.6); } const kn = q(48.8, 0, 12.8); ellipse(ctx, kn[0], kn[1], 1.9 * s * hgt, 1.7 * s * hgt); ctx.fillStyle = '#2c2a38'; ctx.fill(); ink(ctx, 1.6); }
     if (R.hat) R.hat(ctx, hg, Math.sin(TAU * ph * 2 - 0.8));
-    o.near = arm(near, c.coat, R.skin); if (R.bag === near) gripBag();
+    o.near = arm(near, c.coat, R.skin);
     return { o, J, arms, near };
 }
 // a tall silk hat (or the constable's stovepipe): it sits on the head and lags a little behind it
@@ -667,15 +720,15 @@ function obShotO4(ctx, t) {
     caller(84, 1150, -1, { id: 'obold', ph: 2.1, skin: SKD.obold, cl: { shirt: ['#cac6bc', '#e8e4da', '#64626a'], vest: ['#44382c', '#6c5a46', '#1a120c'], trou: ['#3a3a44', '#5c5c6a', '#141418'], boot: ['#241a16', '#503a2e', '#0c0806'] } });
     caller(-88, 650, 1, { w: 1, id: 'obwife', ph: 0, skin: SKD.obwife, cl: { shirt: ['#6e4a50', '#98707a', '#2c1c22'], apron: ['#c9c5ba', '#e4e0d6', '#706c64'] } });
     // second doctor, behind; then the first with the boy hauling him on
-    obRunner(ctx, t, u, { x0: -18, z0: 700, x1: -40, z1: 505, h: 171, off: 70, head: 'obdr2', skin: SKD.obdr, c: { coat: ['#3a3436', '#625a5e', '#141012'], vest: '#4a3a34', trou: ['#4a4a52', '#6c6c76', '#18181c'], boot: ['#1c1412', '#4a362c', '#080504'] }, bag: 1,
+    obRunner(ctx, t, u, { x0: -18, z0: 700, x1: -40, z1: 505, h: 171, off: 70, head: 'obdr2', specs: 1, skin: SKD.obdr, c: { coat: ['#3a3436', '#625a5e', '#141012'], vest: '#4a3a34', trou: ['#4a4a52', '#6c6c76', '#18181c'], boot: ['#1c1412', '#4a362c', '#080504'] }, bag: 1,
         face: { open: 0.22, press: 0.1, browPinch: 0.55, browIn: 0.3, lidU: 1.02, lookX: -0.25, lookY: 0.25 }, hat: (c, h, l) => obTopHat(c, h, l, { tall: 250 }) });
     const D = { x0: 52, z0: 474, x1: 2, z1: 346, h: 176 }, dx = D.x1 - D.x0, dz = D.z1 - D.z0, ln = Math.hypot(dx, dz), hxx = dx / ln, hzz = dz / ln;
     const bx = D.x0 + dx * u - 42, bz = D.z0 + dz * u - 20;
     // where the boy's hand has him: the doctor's right cuff, between the two of them
     const held = [(bx + D.x0 + dx * u) / 2 - 2, 97, (bz + D.z0 + dz * u) / 2 - 4];
-    obRunner(ctx, t, u, Object.assign({}, D, { head: 'obdr1', skin: SKD.obdr, c: { coat: ['#2a2836', '#57546a', '#0c0b12'], vest: '#5a4632', trou: ['#53505a', '#787582', '#1e1c22'], boot: ['#1c1412', '#4a362c', '#080504'], tie: '#7a2a34' }, bag: 0, arm: [null, (sh) => held], pose: [null, 'soft'],
+    obRunner(ctx, t, u, Object.assign({}, D, { head: 'obdr1', skin: SKD.obdr, c: { coat: ['#2a2836', '#57546a', '#0c0b12'], vest: '#5a4632', trou: ['#53505a', '#787582', '#1e1c22'], boot: ['#1c1412', '#4a362c', '#080504'] }, bag: 0, arm: [null, (sh) => held], pose: [null, 'soft'],
         face: { open: 0.14, press: 0.25, browPinch: 0.75, browIn: 0.15, lidU: 0.98, lidL: 0.2, lookX: -0.45, lookY: 0.3 }, hat: (c, h, l) => obTopHat(c, h, l, { tall: 258 }) }));
-    obRunner(ctx, t, u, { x0: bx - dx * u, z0: bz - dz * u, x1: bx + dx * (1 - u), z1: bz + dz * (1 - u), h: 128, off: 31, lean: 0.30, head: 'boy', skin: SKD.olive, hk: 1.34, c: { coat: ['#7a5c3a', '#a4825c', '#32230f'], vest: '#4a3626', trou: ['#4c5058', '#70747e', '#1c1e24'], boot: ['#2a1c14', '#5a4030', '#0e0806'], tails: false }, arm: [(sh) => { const d = [held[0] - sh[0], held[1] - sh[1], held[2] - sh[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; return [held[0] - d[0] / l * 7.5, held[1] - d[1] / l * 7.5 + 1, held[2] - d[2] / l * 7.5]; }, null], wrist: [0, 0],
+    obRunner(ctx, t, u, { x0: bx - dx * u, z0: bz - dz * u, x1: bx + dx * (1 - u), z1: bz + dz * (1 - u), h: 128, off: 31, lean: 0.30, head: 'boy', skin: SKD.olive, hk: 1.34, c: { coat: ['#7a5c3a', '#a4825c', '#32230f'], vest: '#4a3626', trou: ['#4c5058', '#70747e', '#1c1e24'], boot: ['#2a1c14', '#5a4030', '#0e0806'], tails: false, jacket: true }, hat: (c2, h) => obBoyCap(c2, h), arm: [(sh) => { const d = [held[0] - sh[0], held[1] - sh[1], held[2] - sh[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; return [held[0] - d[0] / l * 7.5, held[1] - d[1] / l * 7.5 + 1, held[2] - d[2] / l * 7.5]; }, null], wrist: [0, 0],
         look: 0.75, roll: -0.08, pitch: -0.05, face: { open: 0.35, browIn: 0.95, browPinch: 0.3, lidU: 1.2, lookX: 0.6, lookY: -0.2, sad: 0.3 }, pose: ['grip', 'soft'] });
     obMotes(ctx, t, 26, 0, 200, 1080, 1100, 0.2, 13); ctx.restore();
     ctx.drawImage(OBNEAR4, -10 * push, 0);
@@ -785,10 +838,11 @@ function obQ5() {
 // a figure of the body kit drawn with light sleeves (the kit's soft cloth costs half a second a person)
 function obManLite(ctx, t, St) {
     const { B, F, head, face, arms, C } = St; bkCols(C, () => { ctx.save(); dsHead(ctx, C.head, head.x, head.y, head.hs, face, St.Lt || MRLT, t, { only: 'back' }); bkNeck(ctx, St); suCoat(ctx, B, F); const c = C.col.coat;
+        if (St.over) St.over(ctx);          // the buttoned coat and belt first: the sleeves lie over them
         for (const A of arms) if (A) { const [sx, sy] = A.S, [ex, ey] = A.E, [wx, wy] = A.W, l = Math.hypot(wx - ex, wy - ey) || 1; A.L = { end: [lerp(ex, wx, 0.9), lerp(ey, wy, 0.9)], uf: [(wx - ex) / l, (wy - ey) / l] }; A.q = 0.9; obLimb(ctx, [[sx - (ex - sx) * 0.10, sy + 36, 50], [lerp(sx, ex, 0.3), lerp(sy, ey, 0.3), 60], [lerp(sx, ex, 0.75), lerp(sy, ey, 0.75), 53], [ex, ey, 51], [lerp(ex, wx, 0.5), lerp(ey, wy, 0.5), 45], [lerp(ex, wx, 0.86), lerp(ey, wy, 0.86), 37]], c, { root: 1, cap: false, ink: 3.4, folds: g => { g.strokeStyle = col(c[2], 0.85); g.lineWidth = 5; g.lineCap = 'round'; const ux = (ex - sx) / (Math.hypot(ex - sx, ey - sy) || 1), uy = (ey - sy) / (Math.hypot(ex - sx, ey - sy) || 1), vx = (wx - ex) / l, vy = (wy - ey) / l, bx = vx - ux, by = vy - uy, bl = Math.hypot(bx, by) || 1, ix = ex + bx / bl * 34, iy = ey + by / bl * 34;
             for (const [d, len] of [[-14, 46], [12, 34]]) { g.beginPath(); g.moveTo(ix + ux * d, iy + uy * d); g.quadraticCurveTo(ex + d * ux * 1.4, ey + d * uy * 1.4, ex - bx / bl * len * 0.5 + d * ux * 2, ey - by / bl * len * 0.5 + d * uy * 2); g.stroke(); } } }); }
         for (const A of arms) if (A) obCap(ctx, A, St.F, C);
-        if (St.over) St.over(ctx); dsHead(ctx, C.head, head.x, head.y, head.hs, face, St.Lt || MRLT, t, { back: false }); ctx.restore(); });
+        dsHead(ctx, C.head, head.x, head.y, head.hs, face, St.Lt || MRLT, t, { back: false }); ctx.restore(); });
 }
 // the constable's coat is buttoned to the throat under a high collar, with a belt
 function obPCCoat(ctx, St) {
@@ -816,6 +870,13 @@ function obSickOver(ctx, St) {
     line(ctx, [F(-30, -548), F(-6, -516), F(2, -470)], 2.4, col(S.dark, 0.4)); line(ctx, [F(30, -546), F(10, -516)], 2.4, col(S.dark, 0.4));
     for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(...F(s * 62, -612)); ctx.quadraticCurveTo(...F(s * 116, -590), ...F(s * (s > 0 ? 122 : 108), s > 0 ? -528 : -546)); ctx.lineTo(...F(s * 66, -534)); ctx.lineTo(...F(s * 4, -446)); ctx.quadraticCurveTo(...F(s * 34, -524), ...F(s * 62, -612)); ctx.closePath(); ctx.fillStyle = s > 0 ? c[1] : cm(c[0], c[2], 0.2); ctx.fill(); ink(ctx, 2.8); }
 }
+// his lantern arm, placed by hand: the elbow out beside his ribs and in view, the hand carrying on the line of the forearm
+function obLanternArm(St, f) {
+    const A = St.arms[1]; if (!A) return;
+    const K = obT(['ex', 'ey', 'wx', 'wy'], [[-4, 564, 862, 462, 808], [12, 564, 864, 462, 812], [26, 562, 892, 458, 838], [33, 560, 898, 458, 846], [46, 522, 1026, 340, 968], [53, 516, 1032, 330, 980], [64, 562, 950, 424, 924], [86, 564, 946, 430, 918]]), v = mrAll(K, f), E = ob5p(v.ex, v.ey), W = ob5p(v.wx, v.wy);
+    const fa = Math.atan2(W[1] - E[1], W[0] - E[0]), len = Math.hypot(W[0] - E[0], W[1] - E[1]), a = fa - 0.16, H = Object.assign({}, A.H, { x: W[0], y: W[1], a });
+    A.E = [E[0], E[1], A.E[2]]; A.W = [W[0], W[1], A.W[2]]; A.H = H; A.len = len; A.u = [Math.cos(fa), Math.sin(fa)]; A.G = KH.hand({ x: W[0], y: W[1], s: A.s, a, roll: H.roll, pitch: H.pitch || 0, h: H.h, K: 'm', p: H.p, arm: { a: fa, len: Math.max(24, len / A.s * 0.30), w: SEARM } });
+}
 function obShotO5(ctx, t) {
     const f = (t - bt(61)) * 60, Q = obQ5(); if (!OBKIT) OBKIT = obKitchenPaint();
     const push = smooth(span(f, 0, 80)), z = 1.0 + 0.045 * push;
@@ -823,6 +884,7 @@ function obShotO5(ctx, t) {
     ctx.drawImage(OBKIT, 0, 0);
     // the constable in the doorway
     const Sp = bkState(Q.P, t, f, OBPC); Sp.Lt = { x: 0.55, rim: '#e4ecff', rimK: 1.3, amb: '#141a34', sh: 1.45, glint: '#f0f6ff' }; Sp.over = c => obPCCoat(c, Sp);
+    obLanternArm(Sp, f);
     ctx.save(); ctx.translate(OB5P.x, OB5P.y); ctx.scale(OB5P.k, OB5P.k);
     // legs, boots and the coat tails below him
     for (const s of [-1, 1]) { obLimb(ctx, [[s * 88 + 4, 0, 84], [s * 92, 210, 62], [s * 88, 300, 52], [s * 92, 400, 44]], ['#22263a', '#40486a', '#0a0c16'], { n: 8, folds: g => { g.strokeStyle = col(INK, 0.4); g.lineWidth = 3; g.beginPath(); g.moveTo(s * 40, 236); g.quadraticCurveTo(s * 90, 262, s * 132, 232); g.stroke(); } });
