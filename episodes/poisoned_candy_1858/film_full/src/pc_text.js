@@ -29,7 +29,7 @@ function textInit() {
     c(39.00, 40.62, ['ARSENIC', 'DISRUPTED'], ['DISRUPTED'], RED);
     c(40.76, 43.10, ['THE BODY\'S', 'ENERGY PRODUCTION'], ['ENERGY'], GOLD, { size: 66 });
     c(43.24, 44.50, ['SEVERE POISONING', 'COULD'], ['SEVERE', 'POISONING'], RED, { size: 68 });
-    c(44.64, 45.86, ['LEAD TO', 'ORGAN FAILURE'], ['ORGAN', 'FAILURE'], RED);
+    c(44.64, 45.78, ['LEAD TO', 'ORGAN FAILURE'], ['ORGAN', 'FAILURE'], RED);
     c(46.00, 47.26, ['THAT NIGHT...'], ['NIGHT'], GOLD);
     c(47.36, 49.44, ['POLICE RUSHED', 'THROUGH THE STREETS'], ['POLICE'], GOLD, { size: 64 });
     c(49.54, 52.00, ['DO NOT EAT', 'THE SWEETS!'], ['DO', 'NOT', 'EAT'], RED, { size: 78 });

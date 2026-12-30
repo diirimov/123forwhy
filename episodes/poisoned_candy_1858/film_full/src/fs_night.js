@@ -602,7 +602,7 @@ function niShotN2(ctx, t, u) {
 // ============================================================================
 // N3 · bt(102)-bt(104): the bill goes up. The palm lands on the clap bt(103); the forearm smooths it; faces come out of the fog to read
 // ============================================================================
-const NIBILL = { x: 296, y: 292, w: 560, h: 772 };
+const NIBILL = { x: 238, y: 292, w: 560, h: 772 };
 const NIPASTE = { head: 'niPc1', hs: 1.0, w: 1.0, r: 1.0, torso: 'coat', sleeve: 'long', K: 'm', col: { coat: ['#151c38', '#2c3b6a', '#070a18'], shirt: ['#192140', '#324272', '#090c1c'], tie: ['#0f1324', '#202a48', '#05060e'], cuff: ['#101630', '#243158', '#050712'] } };
 const NIHOLD = { head: 'niPc2', hs: 0.98, w: 0.96, r: 0.96, torso: 'coat', sleeve: 'long', K: 'm', col: { coat: ['#121831', '#27345c', '#060814'], shirt: ['#161d38', '#2c3960', '#080a18'], tie: ['#0f1324', '#202a48', '#05060e'], cuff: ['#0e132a', '#1f2a4c', '#040610'] } };
 // the printed bill, painted once: borough heading, wood-letter caution, paste and damp
@@ -715,12 +715,14 @@ function niShotN3(ctx, t, u) {
         for (let i = 0; i < 4; i++) { const a = 70 + i * 140 + 30 * r(), l = Math.min(1, d / 26) * (30 + 80 * r()); line(ctx, [[a, B.h - 2], [a + 2, B.h + l]], 6, 'rgba(232,228,208,0.8)'); ellipse(ctx, a + 2, B.h + l, 5, 7); ctx.fill(); } }
     ctx.restore();
     // the man with the lantern: the light comes from his raised fist
-    const hm = niMan(ctx, t, Q.hold, NIHOLD, Q.K2), hA = hm.St.arms[0], g = hA.G.palm(80, 0, -24), lx = Q.K2.x + g[0] * Q.K2.k, ly = Q.K2.y + g[1] * Q.K2.k;
+    const hm = niMan(ctx, t, Q.hold, NIHOLD, Q.K2), hA = hm.St.arms[0], g = hA.G.palm(80, 0, -24), gq = hA.G.at([98, -4, -30]), lx = Q.K2.x + (gq[0] + 6) * Q.K2.k, ly = Q.K2.y + (gq[1] + 140) * Q.K2.k - 110;
     hm.end();
     { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const fl = 0.93 + 0.07 * fbm(t * 9, 5); ctx.fillStyle = rg(ctx, lx - 60, ly + 60, 20, 780, [[0, `rgba(255,182,92,${0.40 * fl})`], [0.4, `rgba(255,150,70,${0.17 * fl})`], [1, 'rgba(255,130,50,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
     fogBank(ctx, t, 1330, 0.20, { c: '#8c98d0', n: 6, h: 320, speed: 46, seed: 31 });
     { const m = niMan(ctx, t, Q.hold, NIHOLD, Q.K2); m.St.over = c => niTunicOver(c, m.St.F, m.St.head, true); bkMan(ctx, t, m.St); niStovepipe(ctx, m.St.head.x, m.St.head.y, m.St.head.hs, m.St.face.roll, m.St.face.yaw);
-        bkFore(ctx, m.St.arms[0], t, [], NIHOLD); bullsEye(ctx, g[0] - 14, g[1] + 16, 9.4, { rot: 0.10 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13), dir: -0.75, k: 1, glow: 0 }); m.end(); }
+        const hG = m.St.arms[0].G, hq = hG.at([98, -4, -30]);      // the bail lies in his closed fingers
+        bkFore(ctx, m.St.arms[0], t, [{ z: hq[2], draw: c => bullsEye(c, hq[0], hq[1] + 3, 9.4, { rot: 0.10 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13), dir: -0.75, k: 1, glow: 0 }) }], NIHOLD);
+        ctx.save(); ctx.beginPath(); ctx.rect(hq[0] - 200, hq[1] + 30, 400, 400); ctx.rect(hq[0] + 22, hq[1] - 20, 200, 60); ctx.clip(); bullsEye(ctx, hq[0], hq[1] + 3, 9.4, { rot: 0.10 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13), dir: -0.75, k: 1, glow: 0 }); ctx.restore(); m.end(); }
     // the man with the brush and the open palm
     { const m = niMan(ctx, t, Q.paste, NIPASTE, Q.K); m.St.over = c => niTunicOver(c, m.St.F, m.St.head, false); bkMan(ctx, t, m.St); niStovepipe(ctx, m.St.head.x, m.St.head.y, m.St.head.hs, m.St.face.roll, m.St.face.yaw);
         const R = m.St.arms[0], rg_ = R.G.palm(84, 0, -26); bkFore(ctx, R, t, [{ z: -2600, draw: c => { c.save(); c.translate(rg_[0], rg_[1]); c.scale(0.62, 0.62); niBrush(c, 0, 0, -2.04 + 0.07 * Math.sin(t * 5)); c.restore(); } }], NIPASTE);
