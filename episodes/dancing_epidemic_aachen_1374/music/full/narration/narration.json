@@ -1,0 +1,49 @@
+{
+"text": "In 1374, people couldn't stop dancing.",
+"spoken": "In thirteen seventy-four, people couldn't stop dancing.",
+"voice": "Kokoro bm_george",
+"start": 0.016,
+"end": 2.974,
+"words": [
+[
+"in",
+0.016,
+0.09
+],
+[
+"thirteen",
+0.09,
+0.575
+],
+[
+"seventy",
+0.58,
+1.01
+],
+[
+"four",
+1.015,
+1.37
+],
+[
+"people",
+1.475,
+1.815
+],
+[
+"couldn't",
+1.82,
+2.065
+],
+[
+"stop",
+2.065,
+2.435
+],
+[
+"dancing",
+2.435,
+2.93
+]
+]
+}

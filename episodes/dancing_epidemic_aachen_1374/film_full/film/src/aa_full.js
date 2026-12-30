@@ -29,6 +29,7 @@ function dnMake(who, id, pl, t, o = {}) {
     [0, 1].forEach(i => { if (!sk.h[i]) sk.h[i] = { pose: dtFingers(i, c) }; }); return F; }
 // hoods hide half a face when the head turns: coifs and caps instead. Sleeves of another cloth come out of a short sleeve with a hem
 for (const id in AF) { const A = AF[id]; if (A.hat === 'hood') { A.hat = id.length % 2 ? 'cap' : 'coif'; if (A.hat === 'coif') A.hatC = LIN_; } if (A.slv && !A.capS) { A.capS = 0.36; A.capE = (A.trim && A.trim[0] && A.trim[0][0]) || '#c9b27a'; } }
+AF.till.skin = SKA.warm;                                                // neck and hands like the painted face
 // ---------------------------------------------------------------- crowds: everybody does the same step
 const DNW = ['lies', 'agnes', 'ilse'], DNM = ['bruno', 'till'], MOODS = ['worn', 'panic', 'pain', 'plead', 'fright', 'weep', 'trance'];
 const dnWho = id => AF[id].fem ? DNW[Math.floor(hash(id.length * 7.3 + id.charCodeAt(0) + id.charCodeAt(1) * 1.7) * 3)] : DNM[Math.floor(hash(id.charCodeAt(0) * 1.3 + id.charCodeAt(1)) * 2)];
