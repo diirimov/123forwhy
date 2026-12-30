@@ -38,4 +38,6 @@ function textInit() {
     c(55.48, 56.66, ['13 WERE', 'CHILDREN'], ['13', 'CHILDREN'], RED);
     c(56.74, 57.98, ['THE SELLER', 'SURVIVED'], ['SURVIVED'], GOLD);
     c(58.06, 59.84, ['AND WENT BACK', 'TO SELLING CANDY'], ['SELLING', 'CANDY'], GOLD, { size: 66 });
+    // a caption is gone before the next one comes (its fade takes 0.1 s)
+    CAPS.sort((a, b) => a.t0 - b.t0); for (let i = 0; i < CAPS.length - 1; i++) if (CAPS[i].t0 > 4) CAPS[i].t1 = Math.min(CAPS[i].t1, CAPS[i + 1].t0 - 0.13);
 }
