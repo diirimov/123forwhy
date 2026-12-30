@@ -49,13 +49,10 @@ function stMake(id, pl, t, o = {}, sd = 0.3) { const A = AF[id], G = MVG(A), get
 // ---------------------------------------------------------------- the hour of the day: 0 noon gold of the test, 1 evening. sunAt(h) for shadows, dayLight over the picture, dayLit for the people
 const withSun = (S, f) => { const o = SUNK; SUNK = S; try { f(); } finally { SUNK = o; } };
 const sunAt = h => [lerp(-0.42, -1.25, h), lerp(0.40, 0.46, h)];
-function dayLight(ctx, h, k = 1) { if (h * k <= 0.004) return; const a = h * k; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = lg(ctx, W, 0, 0, H, [[0, `rgba(255,176,80,${0.62 * a})`], [0.5, `rgba(248,120,56,${0.42 * a})`], [1, `rgba(84,28,92,${0.52 * a})`]]); ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, col('#ffd0a0', 0.34 * a)], [1, col('#b06a80', 0.42 * a)]]); ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(ctx, W * 1.02, H * 0.20, 10, 1250, [[0, `rgba(255,170,90,${0.38 * a})`], [0.4, `rgba(255,130,70,${0.15 * a})`], [1, 'rgba(255,120,70,0)']]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
 // the evening in the sky and on the far roofs: call it after tnBack, before the people
-function dayBack(ctx, h, y1 = 620) { if (h <= 0.01) return; ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.fillStyle = lg(ctx, 0, 0, 0, y1, [[0, `rgba(238,132,96,${0.62 * h})`], [0.55, `rgba(250,160,96,${0.40 * h})`], [1, 'rgba(250,170,100,0)']]); ctx.fillRect(0, 0, W, y1); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = lg(ctx, 0, 0, 0, y1, [[0, `rgba(120,40,90,${0.45 * h})`], [0.7, `rgba(255,190,110,${0.40 * h})`], [1, 'rgba(255,190,110,0)']]); ctx.fillRect(0, 0, W, y1); ctx.restore(); }
-GS_HP.point = { c: [[0.04, 0.08], [1.15, 1.45], [1.25, 1.5], [1.3, 1.5]], sp: 0.03, th: [0.55, 0.5, 0.35, 0.5] };
 // stalls that are packed up when the evening comes (for the skip list of aaScene)
+GS_HP.point = { c: [[0.04, 0.08], [1.15, 1.45], [1.25, 1.5], [1.3, 1.5]], sp: 0.03, th: [0.55, 0.5, 0.35, 0.5] };
 const EVE_GONE = ['pots', 'cheese', 'cloth', 'bread'];
-const dayLit = h => ({ mul: cm('#b88e98', '#a4707c', h), warm: [[960, 560, 1800, cm('#fff4d8', '#ffd8a0', h), 1.0], [350, 1300, 1400, cm('#f2c296', '#ec9c78', h), 0.66]], rims: [[-3.0 - h, 1.8, cm('#ffe6ac', '#ffc070', h), 0.66 + 0.12 * h, 0.7]] });
 function moonLight(ctx, k = 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, col('#46568e', k)], [0.55, col('#5a669c', k)], [1, col('#343e72', k)]]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
 // the crowd of the square behind the five
 const CROWD_IDS = ['heyn', 'metta', 'jost', 'fia', 'gela', 'wolf', 'ida', 'cath', 'gerd', 'bela', 'peter', 'elsa', 'conrad', 'adel', 'dora', 'lamb', 'jutta', 'jost1', 'metta1', 'heyn1', 'fia1', 'wolf1', 'ida1', 'peter1', 'gela1', 'gerd1', 'cath1', 'conrad1', 'elsa1', 'bela1', 'till1', 'adel1', 'jost2', 'metta2', 'wolf2', 'fia2', 'peter2', 'ida2', 'gerd2', 'cath2'];
@@ -77,4 +74,3 @@ const stWalk = (o = {}) => { const T = o.step || JB, L = o.len || 48, w = o.w ||
 // how far somebody has gone at time t: for the place of the figure. z along yaw
 const stWalkAt = (o, x, z, yaw, t) => { const d = (t / (o.step || JB)) * (o.len || 48) * (o.k || 1); return { x: x + Math.sin(yaw) * d, z: z + Math.cos(yaw) * d, yaw }; };
 // the light on somebody close to us at hour h
-const closeLit = h => { const L = dayLit(h); return { mul: cm('#b88e98', '#ac8088', h), warm: [L.warm[0].map((v, i) => i === 3 ? cm('#fff4d8', '#ffe2b8', h) : v), L.warm[1].map((v, i) => i === 3 ? cm('#f2c296', '#e8b094', h) : v)], rims: [[-6, 3, cm('#ffe0a0', '#ffb860', h), 0.70, 1.3], [5, 1, '#8f8fd0', 0.18, 1.6]] }; };
