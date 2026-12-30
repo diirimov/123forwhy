@@ -27,7 +27,7 @@ sh(bt(85), bt(89), (ctx, t, u) => {
         add('chFr', { x: 134, z: -92, yaw: -0.55 }, chaFriar, 0.6, fcAct('stare', t, 17, { eyes: [[30, -0.4, 0]], set: { browIn: 0.15, browPinch: 0.8, open: say(2), sad: 0.25, lidU: 1.0 } }), { after: (c, I) => { const p = I.F.sk.pel; chBook(c, I, [p[0] - 1, 117, p[2] + 18.5], vN([1, 0.18, 0.06]), vN([-0.18, 1, 0.1]), 15, 21); chFingers(c, I, 1, 'rest', f => f >= 0); } });
         const cen = q => { const s = chaClerk(stBase(0.8, q), q), at = [s.pel[0] - 13, 118, s.pel[2] + 35], a = chSwing(q), w = V.ry(V.add(at, [58 * Math.sin(a), -58 * Math.cos(a), 6 * Math.sin(a)]), -0.45); return pr(18 + w[0] * 0.95, w[1] * 0.95, -205 + w[2] * 0.95); };
         add('chAc', { x: 18, z: -205, yaw: -0.45 }, chaClerk, 0.8, fcAct('fright', t, 23, { eyes: [[30, -0.5, 0]], set: { open: 0.12, lidU: 1.2, browIn: 0.9 } }), { after: (c, I) => { const s = I.F.sk, a = I.SB.arms[0], hd = I.pr(V.add(a.wr, s.hx[0], 8)), q = cen(t); chSmokeT(c, cen, t, I.s, { a: 0.62, c: '#fff2e6' }); chCenser(c, hd, q, I.s, I.iw); chFingers(c, I, 0); } });
-        aaScene(ctx, cam, t, L, { near: false, skip: ['nearL', 'nearR'], haze: -1100, hazeA: 0.20, shade: 0.50, air: 0.6, lit: dayLit(h), extra: X }); });
+        aaScene(ctx, cam, t, L, { near: false, skip: ['nearL', 'nearR'].concat(EVE_GONE), haze: -1100, hazeA: 0.20, shade: 0.50, air: 0.6, lit: dayLit(h), extra: X }); });
     dayLight(ctx, h, 0.9);
 }, { grade: 'sun', vig: 0.44, grain: 0.055 });
 // ---------------------------------------------------------------- 89-91 · the doors
