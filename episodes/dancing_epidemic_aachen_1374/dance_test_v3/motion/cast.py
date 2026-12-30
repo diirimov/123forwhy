@@ -8,4 +8,4 @@ CAST = dict(
     ilse=dict(sh=.86, k=.93, amp=.92, arms=.93, dip=.96, stoop=-2.0))                 # ILSE: far away, smooth
 if __name__ == "__main__":
     for n in sys.argv[1:] or CAST:
-        p = dict(D.BASE, **CAST[n]); c, p, st = D.solve(p, it=1700); np.savez(os.path.join(os.environ.get("OUT", "/tmp"), "d_%s.npz" % n), c=c, x=np.array(D.B0 @ c), p=json.dumps(p)); print(n, flush=True)
+        p = dict(D.BASE, **CAST[n]); f = os.path.join(os.environ.get("OUT", "/tmp"), "d_%s.npz" % n); c0 = np.load(f)["c"] if os.path.exists(f) and not os.environ.get("COLD") else None; c, p, st = D.solve(p, it=int(os.environ.get("IT", 1700)), c0=c0); np.savez(os.path.join(os.environ.get("OUT", "/tmp"), "d_%s.npz" % n), c=c, x=np.array(D.B0 @ c), p=json.dumps(p)); print(n, flush=True)

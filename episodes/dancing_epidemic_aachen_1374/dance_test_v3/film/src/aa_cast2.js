@@ -12,7 +12,7 @@ const FCM = { // base face; g: how deep the breath gasps, r: breaths per second,
     weep: [{ sad: 0.86, open: 0.56, smile: 0.0, lidU: 0.96, lidL: 0.55, browIn: 1.36, browPinch: 1.0, wet: 1, red: 1.0, pupil: 0.8, flush: 0.9, cheek: 0.45, nose: 0.4, grief: 0.5 }, { g: 0.34, r: 1.7, tr: 1.0, bl: 1.2 }],
     plead: [{ sad: 0.5, open: 0.42, lidU: 1.24, lidL: 0.2, browIn: 1.36, browPinch: 0.9, wet: 1, red: 0.8, pupil: 0.72, flush: 0.7, cheek: 0.15, nose: 0.2 }, { g: 0.36, r: 1.5, tr: 0.8, bl: 1.9 }],
     worn: [{ sad: 0.4, open: 0.46, lidU: 0.70, lidL: 0.30, browIn: 0.8, browPinch: 0.4, wet: 0.6, red: 0.8, pupil: 0.95, flush: 0.95, sweat: 0.9, cheek: 0.05 }, { g: 0.44, r: 1.35, tr: 0.35, bl: 1.1 }],
-    trance: [{ sad: 0.05, open: 0.20, smile: 0.10, lidU: 0.76, lidL: 0.0, browIn: 0.1, browPinch: 0.0, wet: 0.4, red: 0.4, pupil: 1.28, flush: 0.35 }, { g: 0.10, r: 0.6, tr: 0.15, bl: 3.4, still: 1 }],
+    trance: [{ sad: 0.20, open: 0.22, smile: 0.04, lidU: 0.98, lidL: 0.0, browIn: 0.62, browOut: 0.30, browPinch: 0.0, wet: 0.4, red: 0.4, pupil: 1.28, flush: 0.35 }, { g: 0.10, r: 0.6, tr: 0.15, bl: 3.4, still: 1 }],
     pain: [{ sad: 0.55, open: 0.40, wide: 0.5, lidU: 0.72, lidL: 0.7, browIn: 1.0, browPinch: 1.0, wet: 0.7, red: 0.6, pupil: 0.85, flush: 0.8, sweat: 0.7, cheek: 0.6, nose: 0.5 }, { g: 0.36, r: 1.8, tr: 0.7, bl: 1.0 }],
     fright: [{ sad: 0.30, open: 0.62, lidU: 1.42, lidL: 0, browIn: 1.1, browPinch: 0.6, browOut: 0.5, wet: 0.7, red: 0.4, pupil: 0.52, flush: 0.2, nose: 0.2 }, { g: 0.2, r: 1.2, tr: 0.6, bl: 2.6 }],
     stare: [{ sad: 0.2, open: 0.18, lidU: 1.18, browIn: 0.7, browPinch: 0.5, browOut: 0.2, wet: 0.3, pupil: 0.8, flush: 0.2 }, { g: 0.08, r: 0.5, tr: 0.2, bl: 2.8 }] };

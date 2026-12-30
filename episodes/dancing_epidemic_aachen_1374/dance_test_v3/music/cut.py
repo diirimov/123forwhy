@@ -1,0 +1,4 @@
+"""python3 cut.py : six seconds of the approved music without the narrator, from its drop (count 1 of the dance), sample for sample; 3 ms at either end so that the cut does not click"""
+import os, json, numpy as np, soundfile as sf
+H = os.path.dirname(os.path.abspath(__file__)); P = H + "/../../music/previews/"; N = "AACHEN_V2_DANCE_OF_POSSESSION"; d = json.load(open(P + "cues/" + N + "_BEATMAP.json"))["drop_s"]; y, sr = sf.read(P + N + "_MUSIC_ONLY.wav", dtype="float64"); a = round(d * sr); x = y[a:a + 6 * sr].copy(); n = int(.003 * sr); w = np.linspace(0, 1, n)[:, None]; x[:n] *= w; x[-n:] *= w[::-1]; sf.write(H + "/AACHEN_V2_DROP_6S.wav", x, sr, subtype="PCM_24")
+e = np.abs(x).mean(1); k = [i for i in range(1, len(e) // 480) if e[i * 480:(i + 1) * 480].mean() > 1.9 * e[(i - 1) * 480:i * 480].mean()]; print(len(x) / sr, "s from", a / sr, "peak %.2f dB" % (20 * np.log10(np.abs(x).max())), "rises at", [round(i * .01, 2) for i in k][:16])

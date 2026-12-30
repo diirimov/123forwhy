@@ -2,7 +2,7 @@
 
 What is authored: the choreography (which foot stands where on which count, when both leave the ground), and full-body key poses with breakdowns
 (KEYS: where the hands are, how deep the knees go, how pelvis, ribs and head turn against each other).
-What is computed: everything between the poses. The whole body (28 weights) is moved so that it obeys what a real one obeys: in the air the centre of mass
+What is computed: everything between the poses. The whole body (34 weights) is moved so that it obeys what a real one obeys: in the air the centre of mass
 falls freely and the body cannot start to turn; on the ground the pressure stays inside the standing feet; arms, neck and back use little force, so they
 swing, lag and settle by themselves. The feet are nailed to the stones while they carry weight.
 Space: cm, y up, z to the viewer, the dancer looks to the viewer, x to the viewer's right. phase f runs 1..9, count k falls on f = k; one count = 60/134 s."""
@@ -76,23 +76,23 @@ def keys(p):
     a = p["amp"]; o = p["arms"]; k = []
     def K(c, w, A=None, B=None, P=None, C=None, H=None, y=None, ww=1.0): k.append(dict(c=c, w=w, A=A, B=B, P=P, C=C, H=H, y=y, ww=ww))
     #                 hand A              hand B              pelvis          ribs (in the world)   head (in the world)
-    K(1.08, .15, A=(20, -58, 13), B=(33, -53, 9), P=(-13, -4, 4), C=(-3, -6, 5), H=(3, -2, 3), y=-1.5)     # the step falls: hips go first and turn into the way, ribs and hands are still behind
-    K(1.58, .14, A=(34, -54, 11), B=(19, -56, 18), P=(-12, 2, 3), C=(-15, 0, 3), H=(-8, 1, 1), y=3.2)       # up over the foot
-    K(2.10, .15, A=(47, -45, 7), B=(3, -49, 25), P=(-4, 4, 4), C=(-20, 5, 6), H=(-10, 4, 5), y=-1.5)        # the other foot comes in, the arms arrive with it
-    K(2.76, .14, A=(20, -53, 24), B=(13, -52, 26), P=(0, 0, 10), C=(-4, 0, 17), H=(-3, 0, 10), y=-9.0)      # breakdown: everything gathers and sinks
+    K(1.08, .15, A=(20, -58, 13), B=(33, -53, 9), P=(-13, -4, 4), C=(-3, -6, 5), H=(-8, -2, 3), y=-1.5)     # the step falls: hips go first and turn into the way, ribs and hands are still behind
+    K(1.58, .14, A=(34, -54, 11), B=(19, -56, 18), P=(-12, 2, 3), C=(-15, 0, 3), H=(-19, 1, 0), y=3.2)       # up over the foot
+    K(2.10, .15, A=(47, -45, 7), B=(3, -49, 25), P=(-4, 4, 4), C=(-20, 5, 6), H=(-21, 5, 5), y=-1.5)        # the other foot comes in, the arms arrive with it
+    K(2.76, .14, A=(20, -53, 24), B=(13, -52, 26), P=(0, 0, 10), C=(-4, 0, 17), H=(-6, 0, 9), y=-9.0)      # breakdown: everything gathers and sinks
     K(3.18, .10, A=(33, -44, 22), B=(32, -43, 24), C=(2, 0, 4), H=(1, 0, -2))                                  # breakdown: the push goes through the back into the elbows
     K(3.64, .14, A=(55, -29, 13), B=(52, -21, 16), P=(-5, -3, -1), C=(-8, -5, -6), H=(-6, -3, -8), ww=1.2)      # in the air: the arms open low and wide, the breast opens
     K(4.06, .10, A=(56, -31, 13), B=(54, -23, 16), P=(-6, -4, 2), C=(-9, -4, 4), H=(-6, -2, 2))                # down on one foot, the hands still float
     K(4.40, .12, A=(45, -45, 14), B=(42, -43, 17), P=(-6, -4, 7), C=(-8, 0, 10), H=(-4, 1, 7), y=-7.5)       # deepest point of the landing
-    K(5.08, .15, A=(33, -53, 9), B=(20, -58, 13), P=(13, 4, 4), C=(3, 6, 5), H=(-3, 2, 3), y=-1.5)
-    K(5.58, .14, A=(19, -56, 18), B=(34, -54, 11), P=(12, -2, 3), C=(17, 0, 3), H=(9, -1, 1), y=3.2)
-    K(6.10, .15, A=(0, -47, 26), B=(49, -42, 5), P=(3, -4, 4), C=(26, -5, 6), H=(13, -4, 5), y=-1.5)        # the upper body turns on over the closing foot
-    K(6.76, .14, A=(17, -53, 25), B=(26, -52, 21), P=(0, 0, 10), C=(8, -1, 17), H=(5, 0, 10), y=-9.0)
-    K(7.16, .10, A=(33, -46, 20), B=(41, -28, 23), C=(2, 2, 3), H=(1, 1, -1))
-    K(7.66, .14, A=(53, -33, 12), B=(29, 27, 12), P=(5, 3, -1), C=(7, 8, -6), H=(5, 6, -8), ww=1.2)            # in the air: one arm goes up in a round bow, the other lies on the air
-    K(8.06, .11, A=(54, -35, 12), B=(31, 25, 12), P=(6, 4, 2), C=(8, 8, 3), H=(5, 6, 0))
-    K(8.42, .12, A=(43, -47, 14), B=(49, -4, 15), P=(6, 4, 7), C=(7, 2, 10), H=(4, 2, 7), y=-7.5)
-    K(8.76, .10, A=(28, -56, 14), B=(46, -37, 14), P=(1, 1, 5), C=(3, -2, 6), H=(5, 0, 4), y=-1.5)            # the way back into the opening pose
+    K(5.08, .15, A=(33, -53, 9), B=(20, -58, 13), P=(13, 4, 4), C=(3, 6, 5), H=(8, 2, 3), y=-1.5)
+    K(5.58, .14, A=(19, -56, 18), B=(34, -54, 11), P=(12, -2, 3), C=(17, 0, 3), H=(20, -1, 0), y=3.2)
+    K(6.10, .15, A=(0, -47, 26), B=(49, -42, 5), P=(3, -4, 4), C=(26, -5, 6), H=(23, -5, 5), y=-1.5)        # the upper body turns on over the closing foot
+    K(6.76, .14, A=(17, -53, 25), B=(31, -50, 20), P=(0, 0, 10), C=(8, -1, 17), H=(8, 0, 9), y=-9.0)
+    K(7.16, .10, A=(33, -46, 20), B=(44, -27, 21), C=(2, 2, 3), H=(1, 1, -1))
+    K(7.66, .14, A=(53, -33, 12), B=(23, 32, 15), P=(5, 3, -1), C=(7, 8, -6), H=(5, 6, -8), ww=1.2)            # in the air: one arm goes up in a round bow, the other lies on the air
+    K(8.06, .11, A=(54, -35, 12), B=(26, 31, 15), P=(6, 4, 2), C=(8, 8, 3), H=(5, 6, 0))
+    K(8.42, .12, A=(43, -47, 14), B=(50, 0, 15), P=(6, 4, 7), C=(7, 2, 10), H=(4, 2, 7), y=-7.5)
+    K(8.76, .10, A=(28, -56, 14), B=(47, -34, 14), P=(1, 1, 5), C=(3, -2, 6), H=(5, 0, 4), y=-1.5)            # the way back into the opening pose
     return k
 D2R = np.pi / 180
 def feet(p):
@@ -145,6 +145,7 @@ def cost(c, p, st, W, parts=False):
         # feet
         con, pos = jnp.array(st["c" + a]), jnp.array(st["x" + a]); q = g("f" + a); J["plant"] = J.get("plant", 0) + (con[:, None] * (q - pos) ** 2).sum(1).mean() * 60; J["floor"] = J.get("floor", 0) + (hinge(-q[:, 1]) + hinge(-o["heel" + a][:, 1] + .2)).mean() * 30; J["pit"] = J.get("pit", 0) + (jnp.array(st["pw" + a]) * (g("p" + a)[:, 0] - jnp.array(st["pt" + a])) ** 2).mean() * 6
         sw = (1 - con) * gnd; J["clear"] = J.get("clear", 0) + (sw * hinge((3.4 * jnp.sin(jnp.pi * jnp.array(st["sw" + a])) - q[:, 1]) / 2)).mean() * 4; J["neat"] = J.get("neat", 0) + sum((b_ * (((q - v_) / jnp.array([4., 2.5, 5.])) ** 2).sum(1)).sum() / b_.sum() for b_, v_ in st["F"][a]) * W["foot"]
+    for a in "AB": q = g("f" + a); v_ = d1(q); J["scuff"] = J.get("scuff", 0) + (jnp.exp(-jnp.maximum(0., q[:, 1]) / .9) * ((v_[:, 0] ** 2 + v_[:, 2] ** 2) / 12. ** 2)).mean() * W["scuff"]   # a foot near the stones does not travel: first it lifts
     J["kiss"] = hinge((13.5 - jnp.sqrt(((g("fA") - g("fB")) ** 2).sum(1) + 1e-6)) / 2).mean() * 4
     # the poses
     for k in st["K"]:
@@ -161,7 +162,7 @@ def cost(c, p, st, W, parts=False):
     j = (B3 @ c); sc = jnp.concatenate([jnp.full(n, v) for n, v in zip(NAMES.values(), (5e3, 60, 45, 45, 60, 400, 400, 170, 230, 300, 170, 230, 300, 2.4e4, 2.4e4, 700, 700))]); J["jerk"] = ((j / sc) ** 2).sum(1).mean() * W["jerk"]
     J["tidy"] = sum(((jnp.sqrt((g(k) ** 2).sum(1)) - 1) ** 2).mean() for k in ("uaA", "faA", "haA", "uaB", "faB", "haB")) * 2; J["hairline"] = ((g("hrot")[:, 1] / .12) ** 2).mean() * .3
     return J if parts else sum(J.values())
-WT = dict(foot=.35, el=2.2, hit=1.6, tS=.55, tE=.5, tW=.35, rS=.30, rE=.32, rW=.30, back=.5, hand=.42, pose=.20, dip=.55, jerk=.018)
+WT = dict(scuff=.9, foot=.35, el=2.2, hit=1.6, tS=.55, tE=.5, tW=.35, rS=.30, rE=.32, rW=.30, back=.5, hand=.42, pose=.20, dip=.55, jerk=.018)
 def start(p, st):
     x = np.zeros((N, NV)); s = lambda k, v: x.__setitem__((slice(None), slice(*OFF[k])), v); per = lambda F, V: np.stack([np.interp(f, np.r_[np.array(F) - 8, F, np.array(F) + 8], np.tile(np.array(V, float)[:, i], 3)) for i in range(np.array(V).shape[1])], 1)
     q = p["step"]; s("pel", per([1.0, 1.7, 3.6, 4.4, 5.0, 5.7, 7.6, 8.4], [(-.55 * q, 90, 1), (-q, 90, 3), (-q, 99, 3), (-q - 6, 85, 4), (-.45 * q, 90, 2), (0, 90, 0), (0, 99, 0), (6, 85, 4)]))
