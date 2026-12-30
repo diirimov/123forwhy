@@ -8,7 +8,7 @@
 const HK = { s: 2.35, x: 540, y: 705, r: 108 };
 const HKT = { could: 3.175, kill: 3.375, you: 3.695, hush: 3.93 };
 // ---------------------------------------------------------------- the candy's road (screen px). She plays with it, lifts it, and stops it a finger from her lips
-const HKPATH = [[0.00, [724, 1118]], [0.44, [702, 1078]], [0.90, [764, 990]], [1.34, [826, 906]], [1.64, [818, 916]], [2.08, [704, 1076]], [2.44, [680, 1142]], [3.09, [614, 1150]], [3.20, [610, 1152]]];
+const HKPATH = [[0.00, [724, 1118]], [0.44, [702, 1078]], [0.90, [762, 1052]], [1.34, [812, 1004]], [1.64, [806, 1012]], [2.08, [704, 1076]], [2.44, [680, 1142]], [3.09, [614, 1150]], [3.20, [610, 1152]]];
 function hkCandyPos(t) {
     const p = pcKeys(t, HKPATH.map(([a, v]) => [a, v, smoother]));
     const live = t < HKT.could ? 1 : 0;                                  // the fingers never hold anything perfectly still, until she is frozen
@@ -24,8 +24,8 @@ function hkHead(t) {
         [2.70, { yaw: 0.04, pitch: 0.09, roll: -0.05, x: -4, y: -2, br: 0.6 }, smoother],
         [3.10, { yaw: 0.03, pitch: 0.12, roll: -0.025, x: 0, y: 6, br: 0.4 }, smoother],
         [3.40, { yaw: 0.0, pitch: 0.02, roll: 0.0, x: 0, y: -8, br: 0.9 }, easeOut]]);
-    const tr = t > HKT.could && t < HKT.hush ? span(t, HKT.could, HKT.kill) : 0;
-    return Object.assign({}, q, { x: q.x + tr * 1.6 * fbm(t * 23, 11), y: q.y + tr * 1.2 * fbm(t * 27, 5) });
+    const tr = t > HKT.could && t < HKT.hush ? span(t, HKT.could, HKT.kill) : 0, live = 1 - smooth(span(t, HKT.could, HKT.kill));      // breathing and the little bob of a pleased child, until she freezes
+    return Object.assign({}, q, { x: q.x * 1.5 + live * 4 * Math.sin(t * 3.1 + 0.5) + tr * 1.6 * fbm(t * 23, 11), y: q.y * 1.3 + live * 7 * Math.sin(t * 6.4) * (0.5 + 0.5 * smooth(span(t, 0.44, 0.8))) + tr * 1.2 * fbm(t * 27, 5), roll: q.roll * 1.55 + live * 0.018 * Math.sin(t * 2.7), yaw: q.yaw * 1.15, br: q.br + live * 0.35 * Math.sin(t * 3.4) });
 }
 const hkBlinkAt = (t, t0, d = 0.17) => { const u = t - t0; return u < 0 || u > d ? 0 : u < d * 0.3 ? smooth(u / (d * 0.3)) : u < d * 0.45 ? 1 : 1 - smooth((u - d * 0.45) / (d * 0.55)); };
 // ---------------------------------------------------------------- her face
@@ -115,14 +115,15 @@ function hkSkullDraw(x, C, e) {
     for (const s of [-1, 1]) { x.fillStyle = 'rgba(20,20,46,0.8)'; const p = P(s * 38, 162 + d); ellipse(x, p[0], p[1], 3.6, 3); x.fill(); }
     x.strokeStyle = 'rgba(60,60,90,0.5)'; x.lineWidth = 2; x.beginPath(); x.moveTo(...P(0, 148 + d)); x.quadraticCurveTo(...P(3, 166 + d), ...P(0, 180 + d)); x.stroke();
     // the mouth's dark and the two rows of teeth, each tooth its own
-    path([[-52, 108], [0, 104], [52, 108], [48, 138 + d], [0, 144 + d], [-48, 138 + d]], 0.4); x.fillStyle = '#080816'; x.fill();
-    for (const [y0, h, dir, n] of [[105, 19, 1, 6], [141 + d, 15, -1, 6]]) for (const s of [-1, 1]) { let px = 0; const W_ = dir > 0 ? [11.5, 9.5, 9, 8.6, 8, 7.4] : [8, 8.4, 8.6, 8.4, 8, 7.2]; for (let i = 0; i < n; i++) { const w = W_[i], x0 = s * (px + 0.8), x1 = s * (px + w - 0.6), yy = y0 + dir * (0.0026 * (px + w / 2) ** 2) * (dir > 0 ? 1 : -1.4), hh = h * (1 - i * 0.055) * dir; px += w;
+    path([[-44, 112], [0, 108], [44, 112], [40, 134 + d * 0.5], [0, 139 + d * 0.5], [-40, 134 + d * 0.5]], 0.4); x.fillStyle = 'rgba(8,8,22,0.82)'; x.fill();
+    for (const [y0, h, dir, n] of [[108, 13, 1, 6], [137 + d * 0.5, 10, -1, 6]]) for (const s of [-1, 1]) { let px = 0; const W_ = dir > 0 ? [11.5, 9.5, 9, 8.6, 8, 7.4] : [8, 8.4, 8.6, 8.4, 8, 7.2]; for (let i = 0; i < n; i++) { const w = W_[i], x0 = s * (px + 0.8), x1 = s * (px + w - 0.6), yy = y0 + dir * (0.0026 * (px + w / 2) ** 2) * (dir > 0 ? 1 : -1.4), hh = h * (1 - i * 0.055) * dir; px += w;
         path([[x0, yy], [x1, yy], [x1 - s * 0.6, yy + hh * 0.85], [(x0 + x1) / 2, yy + hh], [x0 + s * 0.6, yy + hh * 0.85]], 0.25); x.fillStyle = i % 2 ? '#d9d6c6' : '#e8e5d4'; x.fill(); x.strokeStyle = 'rgba(30,26,46,0.85)'; x.lineWidth = 1.4; x.stroke(); } }
-    x.fillStyle = 'rgba(30,30,60,0.35)'; for (let i = -5; i <= 5; i++) gzRib(x, L([[i * 8.8, 104], [i * 9.4, 88]]), 3, 2, 0.6);
+    x.fillStyle = 'rgba(30,30,60,0.35)'; for (let i = -5; i <= 5; i++) gzRib(x, L([[i * 8.8, 107], [i * 9.4, 93]]), 3, 2, 0.6);
 }
 function hkSkull(ctx, C, e, Hh, a, t) {
     if (a <= 0.004) return;
     const c = pooled('hkskull', W, H), x = c.getContext('2d'), m = ctx.getTransform(); x.setTransform(m); hkSkullDraw(x, C, e);
+    x.globalCompositeOperation = 'destination-in'; x.save(); x.translate(0, -6); x.scale(0.82, 1.12); x.fillStyle = rg(x, 0, 0, 70, 196, [[0, 'rgba(0,0,0,1)'], [0.55, 'rgba(0,0,0,0.94)'], [0.82, 'rgba(0,0,0,0.55)'], [1, 'rgba(0,0,0,0.08)']]); x.fillRect(-600, -600, 1200, 1200); x.restore(); x.globalCompositeOperation = 'source-over';
     ctx.save(); gzPath(ctx, Hh, true, 0.5); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.drawImage(c, 0, 0); ctx.restore();
     // her own pupils stay alight deep in the sockets
     for (const s of [-1, 1]) { const p = gzP(C, s * JF.eliza.ex, 0); glow(ctx, p[0], p[1], 30, '#bcd4ff', 0.55 * a); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#e8f0ff'; ellipse(ctx, p[0] - 3, p[1] - 2, 4.2, 4.2); ctx.fill(); ctx.restore(); }
@@ -156,7 +157,7 @@ function hkBackdrop(ctx, t, k, dx, dy) {
 // ---------------------------------------------------------------- the whole portrait with her hand and the sweet
 function hkScene(ctx, t, o = {}) {
     const head = hkHead(t), face = hkFace(t), c = hkCandyPos(t), k = smoother(span(t, HKT.could + 0.02, HKT.kill + 0.10));
-    const skull = t < HKT.kill ? 0 : t < 3.52 ? 0.86 * smoother(span(t, HKT.kill, 3.52)) : lerp(0.86, 0.30, smoother(span(t, 3.80, 3.93)));
+    const skull = t < HKT.kill ? 0 : 0.84 * smoother(span(t, HKT.kill, 3.53)) * (1 - smoother(span(t, 3.76, 3.90)));
     const Lt = mixP(PCLT.warm, PCLT.cold, k), s = HK.s, hx = HK.x + head.x, hy = HK.y + head.y;
     const z = 1 + 0.055 * smoother(span(t, HKT.could, HKT.hush));      // the smallest lean in, only as the warmth leaves her
     const push = x => { x.translate(540, 780); x.scale(z, z); x.translate(-540, -780); };
@@ -190,7 +191,7 @@ function hkDive(ctx, t) {
 }
 // the spiral opens on the market: the cream arms become windows first, then the dark ones let go
 function hkIris(ctx, t) {
-    const a = PCD + HKZ.d - 0.02, b = PCD + 0.49; if (t < a || t >= b) return;
+    const a = PCD + HKZ.d - 0.02, b = PCD + 0.43; if (t < a || t >= b) return;
     const u = (t - a) / (b - a), c = pooled('hkiris', W, H), x = c.getContext('2d'), rot = hkSpinRot(t), n = 6, R = HK.r * hkPush(HKT.hush) * Math.exp(2.55 * Math.min(1.08, clamp((t - PCD) / HKZ.d) ** 2 * 1.0 + 0.5 * u * u));
     x.save(); x.translate(540, 960); pcSwirl(x, R, rot, pcCandyCols(0), n);
     x.fillStyle = rg(x, -R * 0.2, -R * 0.2, 80, R, [[0, 'rgba(255,230,190,0.16)'], [0.6, 'rgba(40,10,26,0.10)'], [1, 'rgba(20,4,20,0.5)']]); ellipse(x, 0, 0, R, R); x.fill();

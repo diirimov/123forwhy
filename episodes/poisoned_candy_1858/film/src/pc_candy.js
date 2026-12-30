@@ -7,11 +7,11 @@
 //   pcSwirl(ctx, r, rot, cols)            the flat swirl alone (for the transition)
 // ============================================================================
 'use strict';
-const PCK = { good: ['#f3e7cc', '#1c1216'], bad: ['#c9c39a', '#3a3024'] };
+const PCK = { good: ['#f3e7cc', '#1c1216'], bad: ['#b7bc72', '#4a3f1e'] };
 function pcCandyCols(bad) { return bad <= 0 ? PCK.good : [cm(PCK.good[0], PCK.bad[0], bad), cm(PCK.good[1], PCK.bad[1], bad)]; }
 // the swirl: n arms that wind from the centre to the rim
 function pcSwirlPath(ctx, r, rot, i, n, width = 0.5, turns = 0.62) {
-    const N = 26, a0 = rot + i * TAU / n, P = [], Q = [];
+    const N = r > 500 ? 110 : 26, a0 = rot + i * TAU / n, P = [], Q = [];
     for (let k = 0; k <= N; k++) { const u = k / N, rr = r * 1.02 * u, th = a0 + turns * TAU * Math.pow(u, 0.82), half = (TAU / n) * width * 0.5;
         P.push([Math.cos(th - half) * rr, Math.sin(th - half) * rr]); Q.push([Math.cos(th + half) * rr, Math.sin(th + half) * rr]); }
     ctx.beginPath(); ctx.moveTo(0, 0); for (const p of P) ctx.lineTo(p[0], p[1]);
@@ -38,8 +38,8 @@ function pcCandy(ctx, x, y, r, o = {}) {
     ctx.save(); ellipse(ctx, 0, 0, r, r); ctx.clip();
     ctx.fillStyle = rg(ctx, lit * r * 0.45, -r * 0.45, r * 0.1, r * 1.55, [[0, 'rgba(255,240,205,0.22)'], [0.42, 'rgba(255,230,190,0)'], [0.72, 'rgba(40,12,30,0.28)'], [1, 'rgba(20,6,24,0.66)']]); ctx.fillRect(-r, -r, r * 2, r * 2);
     ctx.fillStyle = lg(ctx, -lit * r, r, lit * r * 0.2, 0, [[0, 'rgba(255,170,90,0.28)'], [0.4, 'rgba(255,170,90,0)']]); ctx.fillRect(-r, -r, r * 2, r * 2);
-    if (bad > 0) { const rr = rngFrom(17); ctx.fillStyle = col('#4e5a30', 0.55 * bad); for (let i = 0; i < 46; i++) { const a = rr() * TAU, d = Math.sqrt(rr()) * r * 0.95; ellipse(ctx, Math.cos(a + (o.rot || 0)) * d, Math.sin(a + (o.rot || 0)) * d, r * (0.012 + rr() * 0.04), r * (0.01 + rr() * 0.03), rr() * 3); ctx.fill(); }
-        const b = (o.rot || 0) + 0.9; ctx.fillStyle = rg(ctx, Math.cos(b) * r * 0.45, Math.sin(b) * r * 0.45, 1, r * 0.5, [[0, col('#6a7a3c', 0.55 * bad)], [1, col('#6a7a3c', 0)]]); ctx.fillRect(-r, -r, r * 2, r * 2); }
+    if (bad > 0) { const rr = rngFrom(17); ctx.fillStyle = col('#3c4a1c', 0.72 * bad); for (let i = 0; i < 40; i++) { const a = rr() * TAU, d = Math.sqrt(rr()) * r * 0.92; ellipse(ctx, Math.cos(a + (o.rot || 0)) * d, Math.sin(a + (o.rot || 0)) * d, r * (0.018 + rr() * 0.065), r * (0.014 + rr() * 0.045), rr() * 3); ctx.fill(); }
+        for (const [da, dd, rad, c] of [[0.9, 0.45, 0.55, '#6e7a1e'], [3.6, 0.52, 0.42, '#8a6a12'], [5.2, 0.35, 0.30, '#2e3a14']]) { const b = (o.rot || 0) + da; ctx.fillStyle = rg(ctx, Math.cos(b) * r * dd, Math.sin(b) * r * dd, 1, r * rad, [[0, col(c, 0.82 * bad)], [0.6, col(c, 0.45 * bad)], [1, col(c, 0)]]); ctx.fillRect(-r, -r, r * 2, r * 2); } }
     // sugar crystals that catch the light
     const rs = rngFrom(31); ctx.fillStyle = 'rgba(255,250,230,0.55)'; for (let i = 0; i < 40; i++) { const a = rs() * TAU, d = Math.sqrt(rs()) * r * 0.93; ellipse(ctx, Math.cos(a) * d, Math.sin(a) * d, r * 0.008 * (0.5 + rs()), r * 0.008); ctx.fill(); }
     ctx.restore();

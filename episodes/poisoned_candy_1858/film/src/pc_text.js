@@ -12,7 +12,7 @@ function textInit() {
     cap(3.17, 3.98, ['could kill you.'], ['could', 'kill', 'you'], { y: 1475, size: 88, hlCol: RED, wordTimes: [[W_('could'), W_('kill'), W_('you')]] });
     // the story
     cap(4.80, 7.10, ['BRADFORD, ENGLAND', 'OCTOBER 30, 1858'], ['OCTOBER', '30', '1858'], { y: 1400, size: 66, hlCol: GOLD });
-    cap(7.62, 9.18, ['THE CANDIES', 'LOOKED DIFFERENT.'], ['DIFFERENT'], { y: 1400, size: 72 });
-    cap(9.36, 10.96, ['SO HE SOLD THEM', 'CHEAPER.'], ['CHEAPER'], { y: 1400, size: 72 });
-    cap(11.12, 13.95, ['NEARLY 1,000 CANDIES', 'WERE SOLD.'], ['1000'], { y: 1420, size: 68 });
+    cap(7.62, 9.18, ['THE CANDIES', 'LOOKED DIFFERENT.'], ['DIFFERENT'], { y: 1505, size: 70 });
+    cap(9.36, 10.96, ['SO HE SOLD THEM', 'CHEAPER.'], ['CHEAPER'], { y: 1505, size: 70 });
+    cap(11.12, 13.95, ['NEARLY 1,000 CANDIES', 'WERE SOLD.'], ['1000'], { y: 1510, size: 66 });
 }

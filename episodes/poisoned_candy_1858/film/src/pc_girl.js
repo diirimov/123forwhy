@@ -10,6 +10,7 @@ Object.assign(SKD, { eliza: { light: '#f9dcc6', base: '#eebc9e', dark: '#8a4a3c'
 Object.assign(HRD, { eliza: ['#2e1208', '#6e2e14', '#c4743a'] });
 JF.eliza = jfP({ hairFn: 'pcgirl', age: 9, hs: 0.92, skin: SKD.eliza, hair: HRD.eliza, iris: ['#14201a', '#4f6b3e', '#b09a4e'], hw: 148, crown: -238, chin: 186, jaw: 0.80,
     ex: 66, ew: 39.5, eh: 1.16, ir: 20.5, by: -55, bw: 6, bl: 0.92, ny: 68, nw: 0.78, my: 116, mw: 40, lip: ['#c9756e', '#9c4a4c'], lipT: 0.98, freckles: 14, lash: 0.62, ear: 0, neck: 48 }, { cut: 'girl' });
+JF.eliza.young = 1;
 // ---------------------------------------------------------------- faces
 const PCG = {
     calm:    { smile: 0.12, lidU: 1.0, lidL: 0.05, browIn: 0.05, browOut: 0.05, pupil: 1.0 },
@@ -52,7 +53,7 @@ function pcRinglet(ctx, top, len, w, hc, o = {}) {
     }
     // the end of the curl: a few fine strands that curl under and taper away
     const e = T(n * pu, 0.05, -len * pu * 0.18); ctx.lineCap = 'round';
-    for (let i = 0; i < 9; i++) { const a0 = [e[0] + (r() - 0.62) * w * 0.5 * dir, e[1] - r() * w * 0.12], l = w * (0.34 + 0.30 * r()), k = 0.5 + r() * 0.6;
+    for (let i = 0; i < 5; i++) { const a0 = [e[0] + (r() - 0.62) * w * 0.3 * dir, e[1] - r() * w * 0.10], l = w * (0.26 + 0.18 * r()), k = 0.45 + r() * 0.35;
         ctx.strokeStyle = i % 3 === 0 ? col(hc[2], 0.85) : col(i % 3 === 1 ? hc[1] : cm(hc[0], '#000000', 0.2), 0.95); ctx.lineWidth = w * (0.016 + 0.022 * r()); ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.bezierCurveTo(a0[0] + dir * w * 0.14 * k, a0[1] + l * 0.75, a0[0] + dir * w * 0.46 * k, a0[1] + l * 0.95, a0[0] + dir * w * 0.36 * k, a0[1] + l * 0.42); ctx.stroke(); }
 }
 function pcBow(ctx, x, y, s, a, o = {}) {
