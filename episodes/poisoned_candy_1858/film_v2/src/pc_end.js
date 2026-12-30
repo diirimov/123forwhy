@@ -6,7 +6,7 @@
 'use strict';
 const ED = { g1: bt(22), put: bt(23), g2: bt(24), end: 15.0 };
 const edF = o => hkF(o);
-const EDSL = [['#2c4a40', '#4f7a68', '#0c1c18'], { cuff: ['#e8dcc4', '#fff6e4', '#a08e78'], w: 0.90 }];
+const EDSL = [['#4f6e47', '#7d9a68', '#223820'], { cuff: ['#e8dcc4', '#fff6e4', '#a08e78'], w: 0.90 }];
 let EDB = {};
 function edBack(key, sx, sy, k, tone) {
     if (EDB[key]) return EDB[key]; const src = pcMarketPlate(), c = mkCanvas(1320, 2160), x = c.getContext('2d'); x.fillStyle = '#1c1220'; x.fillRect(0, 0, 1320, 2160);
@@ -17,6 +17,21 @@ const edBokeh = (ctx, x, y, r, a, c = '#ffb45a') => { if (a <= 0.01) return; ctx
 function edPinch(cx, cy, r, s, base, open, t, armLen) {
     const k = hkGrip(base, 2 * r * 0.985 / s) - open, p = KH.mix(HKPOSE.wide, HKPOSE.shut, k), B = Object.assign({}, base, { p: KH.live(p, t, 0.02) }), g = KH.hand(Object.assign({ x: 0, y: 0, s }, B)), m = [(g.tip(0)[0] + g.tip(4)[0]) / 2, (g.tip(0)[1] + g.tip(4)[1]) / 2, (g.tip(0)[2] + g.tip(4)[2]) / 2];
     return { G: KH.hand(Object.assign({ x: cx - m[0], y: cy - m[1], s, arm: { len: armLen || 300, a: base.armA ?? base.a } }, B)), z: m[2] };
+}
+// the customer's red knitted mitten in any view of the hand: the hand painted once more in wool, kept from the wrist to the knuckles, thumb and fingers bare
+function edMitt(ctx, G) {
+    const c = pooled('edmitt', W, H), x = c.getContext('2d'), m = ctx.getTransform(), k = G.at([92, 0, 0]), a = G.o.a, s = G.s, P = (d, n) => [k[0] + Math.cos(a) * d * s - Math.sin(a) * n * s, k[1] + Math.sin(a) * d * s + Math.cos(a) * n * s];
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.setTransform(m); KH.ks(x); KH.draw(x, [{ G, S: { light: '#a34a56', base: '#7c2836', dark: '#34091a', blush: '#7c2836' }, ink: 2.7, cast: 0 }]);
+    x.globalCompositeOperation = 'source-atop'; x.lineCap = 'round'; for (let i = -9; i <= 9; i++) for (let j = 0; j < 26; j++) { const d = -4 - j * 7.4, n = i * 9.5, p = P(d, n - 3.6), q = P(d + 5, n), r = P(d, n + 3.6); x.strokeStyle = 'rgba(226,130,138,0.34)'; x.lineWidth = 1.5 * s; x.beginPath(); x.moveTo(...p); x.lineTo(...q); x.lineTo(...r); x.stroke(); }
+    const edge = (o, g) => { g.beginPath(); g.moveTo(...P(o - 12, -150)); g.bezierCurveTo(...P(o + 9, -40), ...P(o + 9, 40), ...P(o - 12, 150)); }; edge(-4, x); x.strokeStyle = '#a8545e'; x.lineWidth = 9 * s; x.stroke(); edge(0, x); x.strokeStyle = 'rgba(30,4,12,0.9)'; x.lineWidth = 2.6; x.stroke();
+    x.globalCompositeOperation = 'destination-in'; edge(1, x); x.lineTo(...P(-700, 150)); x.lineTo(...P(-700, -150)); x.closePath(); x.fillStyle = '#000'; x.fill(); x.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c, 0, 0); ctx.restore();
+}
+function edLaceSleeve(ctx, q, a, s) {
+    const c = EDSL[0], C = []; for (let i = 0; i <= 46; i++) { const d = lerp(24 * s, 960, i / 46); C.push([...q(d), lerp(33 * s, 122, smooth(i / 30)) + 3 * Math.sin(i * 1.3) * smooth(i / 8)]); }
+    seTube(ctx, C, c, { key: 'edSl', lt: [-0.6, -0.72], folds: x => { x.lineCap = 'round'; const n = [-Math.sin(a), Math.cos(a)], P = (d, k) => { const p = q(d); return [p[0] + n[0] * k, p[1] + n[1] * k]; }; for (const [d0, k0, d1, k1, w] of [[120, -62, 210, 26, 7], [180, 70, 300, -10, 6], [300, -88, 420, 30, 8], [420, 96, 560, -6, 7], [90, 50, 150, 6, 5]]) { x.strokeStyle = col(c[2], 0.40); x.lineWidth = w; x.beginPath(); x.moveTo(...P(d0, k0)); x.quadraticCurveTo(...P((d0 + d1) / 2 - 18, (k0 + k1) / 2), ...P(d1, k1)); x.stroke(); } } });
+    const u = [Math.cos(a), Math.sin(a)], n = [-u[1], u[0]], b = q(0), rw = 31 * s, at = (k, d) => [b[0] + n[0] * k + u[0] * d, b[1] + n[1] * k + u[1] * d], N = 7; ctx.beginPath(); ctx.moveTo(...at(rw, -34 * s)); ctx.lineTo(...at(rw + 4 * s, -4 * s)); for (let i = 1; i <= N; i++) { const k0 = lerp(rw + 4 * s, -rw - 4 * s, (i - 0.5) / N), k1 = lerp(rw + 4 * s, -rw - 4 * s, i / N); ctx.quadraticCurveTo(...at(k0, 9 * s), ...at(k1, -4 * s)); } ctx.lineTo(...at(-rw, -34 * s)); ctx.quadraticCurveTo(...at(0, -24 * s), ...at(rw, -34 * s)); ctx.closePath(); ctx.fillStyle = lg(ctx, ...at(rw, 0), ...at(-rw, 0), [[0, '#fbf3e2'], [1, '#c4b49c']]); ctx.fill(); ink(ctx, 3);
+    ctx.fillStyle = 'rgba(120,92,84,0.55)'; for (let i = 0; i < 9; i++) { const p = at(lerp(rw, -rw, i / 8), -9 * s); ellipse(ctx, p[0], p[1], 1.9 * s, 1.9 * s); ctx.fill(); }
 }
 // ---------------------------------------------------------------- G1
 function edHead1(t) {
@@ -46,7 +61,7 @@ function edG1(ctx, t) {
     if (v >= 0) { ctx.fillStyle = 'rgba(0,0,0,0)'; } else { const near = smooth(1 - (palm[1] - at[1]) / 220); ctx.save(); ctx.globalAlpha = 0.34 * near; ctx.filter = 'blur(9px)'; ctx.fillStyle = '#3a1018'; ellipse(ctx, palm[0] + 6, palm[1] + 8, r * 0.86, r * 0.5, -0.4); ctx.fill(); ctx.restore(); }
     // the woman's hand from above
     const go = easeInOut(span(t, ED.put + 0.03, ED.g2 + 0.10), 2.0), wx = v < 0 ? at : [palm[0] - 210 * go, palm[1] - 420 * go - 10 * smooth(v / 0.05)], open = 0.55 * smooth(span(v, -0.015, 0.10)), base = { a: 1.16 - 0.08 * dn + 0.06 * go, roll: -1.36, pitch: -0.10, h: -1, K: 'f' }, sA = r / pcCandyR(1, true);
-    const W1 = edPinch(wx[0], wx[1], r, sA, base, open, t, 620); KH.draw(ctx, [{ G: W1.G, S: SKD.mtcust || SKD.eliza, ink: 2.7 }, ...(v < 0 ? [{ z: W1.z, draw: sweet.draw }] : [])]); KH.sleeve(ctx, W1.G, ...EDSL);
+    const W1 = edPinch(wx[0], wx[1], r, sA, base, open, t, 620); KH.draw(ctx, [{ G: W1.G, S: SKD.mtcust || SKD.eliza, ink: 2.7}, ...(v < 0 ? [{ z: W1.z, draw: sweet.draw }] : [])]); { const w = W1.G.wrist, a = W1.G.o.arm.a, q = d => [w[0] - Math.cos(a) * d, w[1] - Math.sin(a) * d]; void w; edMitt(ctx, W1.G); edLaceSleeve(ctx, q, a, sA); }
     ctx.restore(); void R;
 }
 // ---------------------------------------------------------------- G2

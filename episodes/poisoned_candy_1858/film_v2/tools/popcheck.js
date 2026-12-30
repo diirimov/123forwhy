@@ -8,7 +8,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   const D = await p.evaluate(async ([a, b]) => { await window.ready; const c = document.getElementById('c'), s = document.createElement('canvas'); s.width = 270; s.height = 480; const x = s.getContext('2d', { willReadFrequently: true }); let prev = null; const D = [];
     for (let f = a; f < b; f++) { window.renderFrame(f / 60); x.drawImage(c, 0, 0, 270, 480); const d = x.getImageData(0, 0, 270, 480).data; if (prev) { let sum = 0, big = 0; for (let i = 0; i < d.length; i += 4) { const v = Math.abs(d[i] - prev[i]) + Math.abs(d[i + 1] - prev[i + 1]) + Math.abs(d[i + 2] - prev[i + 2]); sum += v; if (v > 90) big++; } D.push([f, +(sum / (270 * 480 * 3)).toFixed(3), big]); } prev = d; } return D; }, [+a, +b]);
   await br.close(); if (out) fs.writeFileSync(out, JSON.stringify(D));
-  const CUTS = [238, 344, 450, 556, 598, 630, 662, 715, 768, 794, 821, 847];
+  const CUTS = [212, 318, 424, 529, 582, 635, 688, 741, 794, 847];
   const med = i => { const w = D.slice(Math.max(0, i - 6), i + 7).map(q => q[2]).sort((x, y) => x - y); return w[w.length >> 1]; };
   const spikes = D.map((q, i) => [q[0], q[1], q[2], med(i)]).filter(([f, m, big, md]) => big > 900 && big > md * 2.2 + 500 && !CUTS.some(k => Math.abs(k - f) <= 1));
   console.log('spikes (frame, mean diff, changed pixels, local median):'); for (const s of spikes) console.log(' ', s.join(' '));

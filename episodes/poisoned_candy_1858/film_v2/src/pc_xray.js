@@ -65,10 +65,10 @@ function xrDraw(x, C, e, Hh) {
     x.restore(); x.globalCompositeOperation = 'source-over';
 }
 // put the drawing on the face through a mask
-function xrFace(ctx, C, e, Hh, mask, k) {
+function xrFace(ctx, C, e, Hh, mask, k, flare = 0) {
     if (k <= 0.004) return; const c = pooled('xr', W, H), x = c.getContext('2d'), m = ctx.getTransform(); x.setTransform(m); xrDraw(x, C, e, Hh); x.setTransform(1, 0, 0, 1, 0, 0); x.filter = 'none'; x.globalAlpha = 1;
     x.globalCompositeOperation = 'destination-in'; mask(x); x.globalCompositeOperation = 'source-over';
-    ctx.save(); gzPath(ctx, Hh, true, 0.5); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.drawImage(c, 0, 0); ctx.restore();
+    ctx.save(); gzPath(ctx, Hh, true, 0.5); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.drawImage(c, 0, 0); if (flare > 0.01) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(1, flare); ctx.drawImage(c, 0, 0); } ctx.restore();
 }
 // the neck: C3 to C6 between jaw and collar, in head units round (0, 0) = the eye line, drawn with the bust
 function xrNeck(ctx, mask, k, d = 0) {

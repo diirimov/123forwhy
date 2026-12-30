@@ -125,16 +125,15 @@ function hkBlade(ctx, t) {
 function hkScene(ctx, t) {
     const cam = hkCam(t), { Z, F, P } = cam, tt = Math.min(t, HKT.dive + 0.12), head = hkHead(tt), face = hkFace(tt), k = smoother(span(t, HKT.cold0, HKT.cold1)), Lt = mixP(PCLT.warm, PCLT.cold, k * 0.92), sway = hkSway(tt);
     const hx = HK.x + head.x, hy = HK.y + head.y, mask = hkMask(t), xk = 0.96 * smooth(span(t, HKT.sweep0, HKT.sweep0 + 0.12)), rS = HK.r * Z, hidden = rS > 1180;
+    // the plate itself glows: a surge on "twenty", a stronger one on "people"; only on her skin, under the hair and the bow
+    const fl = 0.42 * smooth(span(t, HKT.sweep0, HKT.sweep1)) + 0.34 * Math.exp(-Math.max(0, t - HKT.twenty) / 0.16) * (t >= HKT.twenty) + 0.50 * Math.exp(-Math.max(0, t - HKT.people) / 0.40) * (t >= HKT.people);
     const blur = clamp((Z - 1.16) * 6.4, 0, 21), D = blur > 0.4 ? 3 : 1;                 // depth of field: the nearer we are to the sweet, the softer she is
     if (!hidden) {
         const girl = x => { x.translate(F[0], F[1]); x.scale(Z, Z); x.translate(-P[0], -P[1]);
             pcGirlPortrait(x, hx, hy, HK.s, Object.assign({}, face, { sway, wind: 0.4 }), Lt, tt, { bx: HK.x + head.x * 0.45, by: HK.y + head.y * 0.35 + 6, yaw: head.yaw * 0.7, br: head.br, lean: head.roll * 40,
-                neck: g => xrNeck(g, mask, xk), over: (g, C, e2, Hh) => { hkEyeShade(g, C, 0.55 * k * (1 - 0.0 * xk)); xrFace(g, C, e2, Hh, mask, xk); } }); };
+                neck: g => xrNeck(g, mask, xk), over: (g, C, e2, Hh) => { hkEyeShade(g, C, 0.55 * k * (1 - 0.0 * xk)); xrFace(g, C, e2, Hh, mask, xk, 0.10 * fl); } }); };
         const world = x => { x.save(); x.translate(540, 900); const zb = 1 + 0.16 * Math.log(Z); x.scale(zb, zb); x.translate(-540, -900); hkBackdrop(x, t, k, -head.x * 0.5 - (P[0] - F[0]) * 0.10, -head.y * 0.4 - (P[1] - F[1]) * 0.06); x.restore(); };
-        if (D === 1) { world(ctx); hkLit(ctx, girl, k, hx, hy);
-            // the plate itself glows: a surge on "twenty", a stronger one on "people"
-            const fl = 0.16 * smooth(span(t, HKT.sweep0, HKT.sweep1)) + 0.30 * Math.exp(-Math.max(0, t - HKT.twenty) / 0.16) * (t >= HKT.twenty) + 0.42 * Math.exp(-Math.max(0, t - HKT.people) / 0.24) * (t >= HKT.people);
-            if (xk > 0.01 && fl > 0.01) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = Math.min(0.7, fl); ctx.drawImage(pooled('xr', W, H), 0, 0); ctx.restore(); } }
+        if (D === 1) { world(ctx); hkLit(ctx, girl, k, hx, hy, fl * Math.max(0, 1 - cam.u * 1.4)); }
         else { // softly: painted at a third of the size, blurred there
             const c = pooled('hkdof', W, H), x = c.getContext('2d'), w3 = W / D, h3 = H / D; x.save(); x.scale(1 / D, 1 / D); world(x); x.save(); girl(x); x.restore(); if (k > 0.004) { x.globalCompositeOperation = 'multiply'; x.fillStyle = cm('#ffffff', '#6674a8', k); x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; } x.restore();
             ctx.save(); ctx.filter = `blur(${blur.toFixed(1)}px)`; ctx.drawImage(c, 0, 0, w3, h3, -24, -24, W + 48, H + 48); ctx.restore(); }
@@ -149,9 +148,9 @@ function hkScene(ctx, t) {
     if (k > 0.004 && !hidden && Z < 9) hkLit(ctx, hand, k * (1 - 0.8 * smooth(cam.u * 1.5)), F[0], F[1]); else hand(ctx);
     const mk = 1 - smooth(span(t, 0.75, 1.35)); if (mk > 0.01) { const f = 0.9 + 0.1 * fbm(t * 6, 2); ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = rg(ctx, 180 + 260 * smooth(t / 0.9), 420, 60, 1500, [[0, `rgba(255,206,130,${0.62 * mk * f})`], [0.45, `rgba(255,170,90,${0.12 * mk})`], [1, `rgba(30,6,30,${0.60 * mk})`]]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
 }
-function hkLit(ctx, draw, k, hx, hy) {
+function hkLit(ctx, draw, k, hx, hy, surge = 0) {
     if (k <= 0.004) { ctx.save(); draw(ctx); ctx.restore(); return; }
-    litLayer(ctx, x => { x.save(); draw(x); x.restore(); }, { mul: cm('#ffffff', '#6a79b0', k), warm: [[hx - 40, hy - 80, 640, '#dce6ff', 0.62 * k], [hx + 80, hy + 520, 520, '#8aa0e0', 0.30 * k]], rims: [[6, 3, '#a8c4ff', 0.45 * k, 1.0], [-6, 3, '#6a78c0', 0.28 * k, 1.2]] });
+    litLayer(ctx, x => { x.save(); draw(x); x.restore(); }, { mul: cm('#ffffff', '#6a79b0', k), warm: [...(surge > 0.01 ? [[hx, hy + 40, 430, '#e8efff', Math.min(1, 0.95 * surge)]] : []), [hx - 40, hy - 80, 640, '#dce6ff', 0.62 * k], [hx + 80, hy + 520, 520, '#8aa0e0', 0.30 * k]], rims: [[6, 3, '#a8c4ff', 0.45 * k, 1.0], [-6, 3, '#6a78c0', 0.28 * k, 1.2]] });
 }
 function hkEyeShade(ctx, C, k) {
     if (k <= 0.004) return;

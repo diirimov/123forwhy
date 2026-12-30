@@ -2,9 +2,9 @@
 # deliver.sh [WORKDIR] [ONLY_SEGMENTS]   render the 900 frames in parallel and mux the APPROVED audio untouched (only AAC encoding).
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); FILM=$(dirname "$HERE"); EP=$(dirname "$FILM")
-OUT=${1:-/tmp/pc_render}; N=900
-WAV=$EP/music/previews_v2/POISONED_CANDY_V3_SWEET_LITTLE_DEATH_SET2.wav
-FINAL=$EP/POISONED_CANDY_OPENING_PREVIEW_15S_1080P60.mp4
+OUT=${1:-/tmp/pc_render_v2}; N=900
+WAV=$EP/music/film_v2_audio/POISONED_CANDY_V3_FILM_V2.wav
+FINAL=$EP/POISONED_CANDY_OPENING_PREVIEW_V2_15S_1080P60.mp4
 export NODE_PATH=${NODE_PATH:-$(npm root -g)}
 bash "$HERE/render_segments.sh" "$FILM/film.html" $N "$OUT" 8 "$2"
 ffmpeg -v error -y -f concat -safe 0 -i "$OUT/list.txt" -i "$WAV" -map 0:v -map 1:a -c:v libx264 -preset slower -crf 17 -maxrate 16M -bufsize 32M \

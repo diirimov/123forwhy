@@ -42,7 +42,7 @@ const mtShade = (ctx, x, y, rx, ry, a) => { ctx.fillStyle = rg(ctx, x, y, 0, rx,
 // the face rig blurs its soft shadows: on a canvas only as large as the head that costs a fifth of what it costs on the frame
 function mtLocal(ctx, key, x, y, w, h, fn) {
     const m = ctx.getTransform(), X = Math.floor(m.a * x + m.e), Y = Math.floor(m.d * y + m.f), Wd = Math.ceil(m.a * w) + 2, Hd = Math.ceil(m.d * h) + 2, c = pooled(key, Wd, Hd), k = c.getContext('2d');
-    k.save(); k.setTransform(m.a, 0, 0, m.d, m.e - X, m.f - Y); fn(k); k.restore();
+    k.save(); k.beginPath(); k.rect(0, 0, Wd, Hd); k.clip(); k.setTransform(m.a, 0, 0, m.d, m.e - X, m.f - Y); fn(k); k.restore();   // clipped: pooled canvases only grow
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c, X, Y); ctx.restore();
 }
 const mtKidHead = (ctx, id, x, y, s, face, Lt, t, o) => mtLocal(ctx, 'mtH' + id + (o.only || 'f'), x - 320 * s, y - 440 * s, 640 * s, 960 * s, k => dsHead(k, id, x, y, s, face, Lt, t, o));
@@ -55,7 +55,7 @@ const mtNear = (ctx, key, r, dx, dy, paint) => ctx.drawImage(mtSoft(key, W + 240
 function mtLit(ctx, draw, L, box) {
     const m = ctx.getTransform(); if (!box) { litLayer(ctx, a => { a.setTransform(m); draw(a); }, L); return; }
     const X = Math.max(0, Math.floor(m.a * box[0] + m.e)), Y = Math.max(0, Math.floor(m.d * box[1] + m.f)), Wd = Math.min(W, Math.ceil(m.a * (box[0] + box[2]) + m.e)) - X, Hd = Math.min(H, Math.ceil(m.d * (box[1] + box[3]) + m.f)) - Y; if (Wd <= 0 || Hd <= 0) return;
-    const A = pooled('mtLitA', Wd, Hd), a = A.getContext('2d'); a.save(); a.setTransform(m.a, m.b, m.c, m.d, m.e - X, m.f - Y); draw(a); a.restore();
+    const A = pooled('mtLitA', Wd, Hd), a = A.getContext('2d'); a.save(); a.beginPath(); a.rect(0, 0, Wd, Hd); a.clip(); a.setTransform(m.a, m.b, m.c, m.d, m.e - X, m.f - Y); draw(a); a.restore();
     const rims = (L.rims || []).map(([dx, dy, c, al, bl], i) => { const B = pooled('mtLitB' + i, Wd, Hd), b = B.getContext('2d'); b.drawImage(A, 0, 0); b.globalCompositeOperation = 'destination-out'; if (bl) b.filter = `blur(${bl}px)`; b.drawImage(A, dx, dy); b.filter = 'none'; b.globalCompositeOperation = 'source-in'; b.fillStyle = c; b.fillRect(0, 0, Wd, Hd); return [B, al]; });
     a.setTransform(1, 0, 0, 1, 0, 0); a.globalCompositeOperation = 'lighter'; for (const [B, al] of rims) { a.globalAlpha = al; a.drawImage(B, 0, 0); } a.globalAlpha = 1; a.globalCompositeOperation = 'source-over';
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(A, X, Y); ctx.restore();
@@ -562,7 +562,7 @@ function mtSleeve(ctx, S, E, Wr, rs, re, rw, c) {
     ctx.save(); ctx.beginPath(); cap(S, E, rs - 1, re - 1); cap(E, Wr, re * 0.94 - 1, rw - 1); ctx.clip(); ctx.lineCap = 'round';
     // the roundness of each length: light along the side that faces the lantern, shade along the other
     for (const [p0, p1, r0, r1] of [[S, E, rs, re], [E, Wr, re * 0.94, rw]]) { const d = u(p0, p1); let n = [-d[1], d[0]]; if (n[0] * -0.5 + n[1] * -0.85 < 0) n = [-n[0], -n[1]];
-        for (const [k, w, c_] of [[0.52, 0.34, col(c[1], 0.55)], [-0.62, 0.55, col(c[2], 0.45)]]) { ctx.strokeStyle = c_; ctx.lineWidth = r0 * w; ctx.beginPath(); ctx.moveTo(p0[0] + n[0] * r0 * k, p0[1] + n[1] * r0 * k); ctx.lineTo(p1[0] + n[0] * r1 * k, p1[1] + n[1] * r1 * k); ctx.stroke(); } }
+        for (const [k, w, c_] of [[0.56, 0.24, col(c[1], 0.34)], [-0.64, 0.50, col(c[2], 0.34)]]) { ctx.strokeStyle = c_; ctx.lineWidth = r0 * w; ctx.beginPath(); ctx.moveTo(p0[0] + n[0] * r0 * k, p0[1] + n[1] * r0 * k); ctx.lineTo(p1[0] + n[0] * r1 * k, p1[1] + n[1] * r1 * k); ctx.stroke(); } }
     // the cloth gathers inside the bend and pulls from the shoulder
     const at = (p, d, k) => [p[0] + d[0] * k, p[1] + d[1] * k];
     for (const [k, l, w] of [[-0.34, 0.95, 6], [0.10, 0.7, 4.5]]) { const p = at(E, o, -re * 0.95), q = at(at(E, a, -re * (0.5 - k)), o, re * (l - 0.55)); ctx.strokeStyle = col(c[2], 0.62); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.quadraticCurveTo((p[0] + q[0]) / 2 - a[0] * 14, (p[1] + q[1]) / 2 - a[1] * 14, q[0], q[1]); ctx.stroke(); ctx.strokeStyle = col(c[1], 0.5); ctx.lineWidth = w * 0.45; ctx.beginPath(); ctx.moveTo(p[0] - a[0] * 9, p[1] - a[1] * 9); ctx.quadraticCurveTo((p[0] + q[0]) / 2 - a[0] * 23, (p[1] + q[1]) / 2 - a[1] * 23, q[0] - a[0] * 8, q[1] - a[1] * 8); ctx.stroke(); }
@@ -578,9 +578,9 @@ function mtSleeve(ctx, S, E, Wr, rs, re, rw, c) {
 const MT4HS = MRKS * (0.86 / MRHS);                                    // his hand's scale on screen
 function mt4Wrist(t) {
     const let_ = smooth((t - MT4.pass - 0.005) / 0.085), away = easeInOut(clamp((t - MT4.pass - 0.05) / 0.34), 2.0), c = mt4Cone(Math.min(t, MT4.pass + 0.015));
-    const a0 = -0.46 + c.rot * 0.6, grip = mt4At(c, [-24, 184]), G = KH.pin({ x: 0, y: 0, s: MT4HS, a: a0, roll: 0.26, h: 1, K: 'm', p: MTWRAP }, [112, 0, 0], [grip[0] - 22 * let_, grip[1] + 8 * let_]);
-    const W0 = G.wrist, Wm = [352, 930], W1 = [392, 1236], bz = i => (1 - away) * (1 - away) * W0[i] + 2 * away * (1 - away) * Wm[i] + away * away * W1[i];
-    return { x: bz(0), y: bz(1), a: lerp(a0, 0.3, away), roll: lerp(0.26, 0.08, away), p: KH.live(KH.mix(KH.mix(MTWRAP, MTWRAPT, 0.5), MTLOOSE, let_), t, 0.02), ex: lerp(268, 190, away), ey: lerp(1092, 1116, away) };
+    const a0 = -0.58 + c.rot * 0.6, grip = mt4At(c, [-24, 184]), G = KH.pin({ x: 0, y: 0, s: MT4HS, a: a0, roll: 0.26, h: 1, K: 'm', p: MTWRAP }, [112, 0, 0], [grip[0] - 22 * let_, grip[1] + 8 * let_]);
+    const W0 = G.wrist, Wm = [288, 860], W1 = [206, 1096], bz = i => (1 - away) * (1 - away) * W0[i] + 2 * away * (1 - away) * Wm[i] + away * away * W1[i];
+    return { x: bz(0), y: bz(1), a: lerp(a0, 0.82, away), roll: lerp(0.26, 0.08, away), p: KH.live(KH.mix(KH.mix(MTWRAP, MTWRAPT, 0.5), MTLOOSE, let_), t, 0.02), ex: lerp(268, 190, away), ey: lerp(1092, 1116, away) };
 }
 // ---- THE SELLER in this shot: his head, torso and both arms. items: what must be drawn together with his right hand (screen coordinates, for
 // KH.draw: the cone, and her hand), so that the fingers interleave. Returns the point of his right wrist on the screen.
@@ -652,7 +652,7 @@ function mtS4(ctx, t) {
     // her head: her eyes on the cone as she takes it, then down to the child with a smile
     const q = smooth((t - 13.02) / 0.2), dn = smooth((t - 13.38) / 0.2), FL = { x: -0.5, rim: '#ffc27a', rimK: 1.05, amb: '#2a1830', sh: 1.15, glint: '#ffe2b0' };
     const soft = window.SOFTTEETH; window.SOFTTEETH = true;
-    mtLocal(ctx, 'mtHrose', 700, 60, 580, 800, a => mtBon(() => dsHead(a, 'mtcust', 988, 430 + 10 * dn, 0.84, { smile: lerp(0.28, 0.72, q), cheek: lerp(0.3, 0.68, q), lidU: 0.88, lidL: 0.2 + 0.1 * dn, browOut: 0.24, browIn: 0.12, yaw: -0.42 - 0.04 * dn, pitch: 0.10 + 0.14 * dn, roll: -0.04 - 0.06 * dn, lookX: -0.6, lookY: 0.4 + 0.45 * dn, blink: mtBlink(t, 13.36, 0.09) }, FL, t)));
+    mtLocal(ctx, 'mtHrose', 700, 60, 580, 800, a => mtBon(() => dsHead(a, 'mtcust', 988, 430 + 10 * dn, 0.84, { smile: lerp(0.28, 0.72, q), cheek: lerp(0.3, 0.68, q), lidU: 0.88, lidL: 0.2 + 0.1 * dn, browOut: 0.24, browIn: 0.12, yaw: -0.42 - 0.04 * dn, pitch: 0.10 + 0.14 * dn, roll: -0.04 - 0.06 * dn, lookX: -0.6, lookY: 0.4 + 0.45 * dn, blink: mtBlink(t, 13.33, 0.055) }, FL, t)));
     window.SOFTTEETH = soft;
     ctx.drawImage(mt4Counter(), 0, 0);
     mtShade(ctx, c.x + 10, 1372, 190, 38, 0.3);

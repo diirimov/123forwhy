@@ -427,10 +427,18 @@ const mkStallSprite = k => MKST.kinds[k] || (MKST.kinds[k] = mkStallPaint(k));
 function mkStall(ctx, cam, kind, X, Z, o = {}) {
     const [sx, sy, s] = mkPr(cam, X, 0, Z); if (sx < -400 || sx > 1480) return;
     const k = s / MKST.S * (o.k || 1), tex = mkStallSprite(kind);
-    ctx.fillStyle = 'rgba(8,4,14,0.45)'; ellipse(ctx, sx, sy + 2 * s, 140 * s * (o.k || 1), 17 * s); ctx.fill();
+    mkUnder(ctx, sx, sy, 150 * s * (o.k || 1), s);
     ctx.drawImage(tex, sx - tex.width / 2 * k, sy - (tex.height - 8 * MKST.S) * k, tex.width * k, tex.height * k);
 }
-function mkStallLamp(ctx, cam, X, Y, Z, t, seed) { const [sx, sy, s] = mkPr(cam, X, Y, Z); const k = 0.9 + 0.1 * fbm(t * 8, seed) ; glow(ctx, sx, sy, 90 * s, '#ffb454', 0.34 * k); glow(ctx, sx, sy, 24 * s, '#ffe4a8', 0.9 * k); ctx.fillStyle = '#fff6d0'; ellipse(ctx, sx, sy, 4.4 * s, 6.4 * s); ctx.fill(); ink(ctx, Math.max(1, 1.2 * s), '#3a1c08'); line(ctx, [[sx, sy - 6 * s], [sx, sy - 22 * s]], Math.max(1, 1.2 * s), '#140a06'); }
+// the dark under a stall: a wide soft pool, deepest between the trestles, leaning away from the lamps
+function mkUnder(ctx, x, y, rw, s) { ctx.save(); ctx.translate(x, y + 3 * s); ctx.scale(rw * 1.22, 30 * s); ctx.fillStyle = rg(ctx, 0.05, 0, 0, 1, [[0, 'rgba(6,3,14,0.78)'], [0.5, 'rgba(8,4,18,0.52)'], [0.8, 'rgba(10,6,26,0.18)'], [1, 'rgba(10,6,26,0)']]); ctx.fillRect(-1, -1, 2, 2); ctx.restore(); }
+// a lamp flame is never still: a slow breath, a quick shiver, now and then a draught bends it down
+const mkFlame = (t, sd) => 0.90 + 0.10 * Math.sin(t * 2.3 + sd * 1.7) * Math.sin(t * 3.9 + sd) + 0.13 * fbm(t * 9, sd) - 0.30 * smooth(1 - Math.abs(((t * 0.9 + sd * 0.37) % 1.7) - 0.5) / 0.09);
+// evening mist: long flat veils that drift, warmer where a lamp stands in them. y: the ground line on the picture; a: strength
+function mkMist(ctx, t, y, a, o = {}) {
+    a *= 1.45; const c = o.c || '206,190,206', n = o.n || 7, h = o.h || 74, sp = o.v || 18; ctx.save(); for (let i = 0; i < n; i++) { const r = k => hash(i * 7.3 + k + (o.seed || 0)), w = 300 + 380 * r(1), x = ((((r(2) * 1700 + t * sp * (0.6 + r(3)) * (i % 3 ? 1 : -0.7)) % 1700) + 1700) % 1700) - 310, yy = y + (r(4) - 0.55) * h * 1.3 + 7 * Math.sin(t * 0.8 + i * 2), k = a * (0.55 + 0.45 * Math.sin(t * 0.7 + i * 1.9)); ctx.save(); ctx.translate(x, yy); ctx.rotate(0.03 * Math.sin(i * 2.7)); ctx.scale(w, h * (0.35 + 0.4 * r(5))); ctx.fillStyle = rg(ctx, 0, 0, 0, 1, [[0, `rgba(${c},${0.42 * k})`], [0.5, `rgba(${c},${0.22 * k})`], [1, `rgba(${c},0)`]]); ctx.fillRect(-1, -1, 2, 2); ctx.restore(); } ctx.restore();
+}
+function mkStallLamp(ctx, cam, X, Y, Z, t, seed) { const [sx, sy, s] = mkPr(cam, X, Y, Z); const k = mkFlame(t, seed); glow(ctx, sx, sy + 40 * s, 210 * s, '#ff9c48', 0.13 * k); glow(ctx, sx, sy, 90 * s, '#ffb454', 0.34 * k); glow(ctx, sx, sy, 24 * s, '#ffe4a8', 0.9 * k); ctx.fillStyle = '#fff6d0'; ellipse(ctx, sx, sy, 4.4 * s, 6.4 * s); ctx.fill(); ink(ctx, Math.max(1, 1.2 * s), '#3a1c08'); line(ctx, [[sx, sy - 6 * s], [sx, sy - 22 * s]], Math.max(1, 1.2 * s), '#140a06'); }
 
 // ---------------------------------------------------------------- smoke: puffs that rise, widen and thin, carried to the right
 function mkSmoke(ctx, t, x, y, s, seed, o = {}) {
@@ -473,9 +481,9 @@ function mkBackdrop(ctx, cam, t) {
 // the far part of the market: stalls, lamps and little people between Z 1500 and 2500
 function mkFarMarket(ctx, cam, t, m1) {
     const folk = (Z, seed, n) => { const g = mkPr(cam, 0, 0, Z), s = g[2]; for (let i = 0; i < n; i++) { const h = k => hash(seed * 9.7 + i * 3.3 + k), dir = h(1) < 0.5 ? -1 : 1, v = 60 + 50 * h(2), X = -370 + (((h(3) * 740 + dir * v * t) % 740) + 740) % 740; const q = mkPr(cam, X, 0, Z + (h(4) - 0.5) * 90); if (q[0] < -80 || q[0] > 1160) continue; ctx.fillStyle = 'rgba(8,4,16,0.4)'; ellipse(ctx, q[0], q[1], 24 * q[2], 5 * q[2]); ctx.fill(); mkWalker(ctx, q[0], q[1], mkPerson(seed * 100 + i), { H: (158 + 24 * h(5)) * q[2], dir, D: v * t * q[2], key: 1 }); } };
-    folk(2500, 3, 9);
+    folk(2700, 9, 9); folk(2500, 3, 11); mkMist(ctx, t, mkPr(cam, 0, 40, 2450)[1], 0.75, { h: 60, c: '226,176,150', seed: 3 });
     mkStall(ctx, cam, 'pots', -250, 2360); mkStall(ctx, cam, 'cloth', 200, 2300); mkStallLamp(ctx, cam, -170, 185, 2340, t, 4); mkStallLamp(ctx, cam, 130, 185, 2280, t, 5);
-    folk(2150, 4, 8);
+    folk(2150, 4, 11);
     if (m1) { mkStall(ctx, cam, 'veg', -340, 2190); mkStall(ctx, cam, 'fish', 330, 2140); mkStallLamp(ctx, cam, -250, 185, 2170, t, 6); mkStallLamp(ctx, cam, 252, 185, 2120, t, 7); folk(2060, 5, 5); mkCab(ctx, cam, t); }
     else { mkStall(ctx, cam, 'veg', -300, 1900); mkStall(ctx, cam, 'fish', 310, 1820); mkStallLamp(ctx, cam, -210, 185, 1880, t, 6); mkStallLamp(ctx, cam, 232, 185, 1800, t, 7); folk(1700, 5, 6); }
     const pr = (X, Y, Z) => mkPr(cam, X, Y, Z);
@@ -841,7 +849,7 @@ function mkSweetStall(ctx, cam, t) {
     pcStallBack(ctx, t, {});
     ctx.fillStyle = rg(ctx, 0, -520, 60, 430, [[0, 'rgba(24,10,14,0.66)'], [0.6, 'rgba(24,10,14,0.45)'], [1, 'rgba(24,10,14,0)']]); ctx.fillRect(-295, -960, 590, 870);
     // the seller behind it: bent over his tray, he straightens and greets as we come near; at the cut he stands as B's reveal finds him
-    mkSeller(ctx, t);
+    if (typeof seMarket === 'function') seMarket(ctx, t); else mkSeller(ctx, t);
     ctx.restore();
     // warmth spilling from it
     const c = mkPr(cam, MKSW.X + 20, 130, MKSW.Z - 20); glow(ctx, c[0], c[1], 150 * s, '#ffb860', 0.14);
@@ -935,7 +943,10 @@ function mkWet(ctx, cam, t) {
     if (!MKWET) MKWET = mkWetPaint();
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     const L = [[-226, 1165, 0.55], [236, 1225, 0.5], [-30, 1450, 0.45], [134, 950, 0.75], [60, 940, 0.4], [-18, 838, 0.7], [-345, 1560, 0.5], [365, 1350, 0.55], [-170, 2340, 0.35], [180, 640, 0.3]];
-    let i = 0; for (const [X, Z, a] of L) { i++; if (Z - cam.z < 150) continue; const p = mkPr(cam, X, 0, Z), q = mkPr(cam, X, 0, Math.max(cam.z + 130, Z - 420)), h = Math.min(760, q[1] - p[1]), w = 92 * p[2] * 0.75; ctx.globalAlpha = a * (0.86 + 0.14 * Math.sin(t * 7 + i * 2.3)); ctx.drawImage(MKWET, p[0] - w / 2 + 2 * Math.sin(t * 3 + i), p[1] + 4, w, h); }
+    let i = 0; for (const [X, Z, a] of L) { i++; if (Z - cam.z < 150) continue; const p = mkPr(cam, X, 0, Z), q = mkPr(cam, X, 0, Math.max(cam.z + 130, Z - 420)), h = Math.min(760, q[1] - p[1]), w = 92 * p[2] * 0.75; ctx.globalAlpha = a * clamp(mkFlame(t, i + 3), 0.3, 1.2) * 0.92; ctx.drawImage(MKWET, p[0] - w / 2 + 2 * Math.sin(t * 3 + i), p[1] + 4, w, h); }
+    // single setts catch a lamp as we pass: small wet sparks, each at its own angle, and three shallow puddles that hold the light
+    const r = rngFrom(63); for (let k = 0; k < 150; k++) { const X = -300 + 600 * r(), Z = 300 + 1250 * r() ** 0.8, q = r(), sd = r(); if (Z - cam.z < 130) continue; const p = mkPr(cam, X, 0, Z), v = Math.max(0, Math.sin((cam.z * 0.021 + cam.x * 0.05) * (0.7 + sd) + q * 40 + t * 0.6)) ** 6; if (v < 0.05 || p[0] < -20 || p[0] > 1100) continue; ctx.globalAlpha = 0.62 * v; ctx.fillStyle = q < 0.74 ? '#ffc278' : '#a8bcff'; ellipse(ctx, p[0], p[1], 5.4 * p[2] * (0.5 + sd), 0.9 * p[2] + 0.5); ctx.fill(); }
+    ctx.globalAlpha = 1; for (const [X, Z, w2, c2] of [[-96, 700, 62, '#ffb060'], [70, 560, 48, '#ff9c50'], [150, 760, 40, '#ffc070'], [-40, 470, 40, '#8fa6f0']]) { if (Z - cam.z < 120) continue; const p = mkPr(cam, X, 0, Z), rx = w2 * p[2], ry = 9 * p[2], f2 = clamp(mkFlame(t, X), 0.4, 1.2); ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(rx, ry); ctx.fillStyle = rg(ctx, 0, 0, 0, 1, [[0, col(c2, 0.30 * f2)], [0.55, col(c2, 0.17 * f2)], [0.85, col(c2, 0.10 * f2)], [1, col(c2, 0)]]); ctx.fillRect(-1, -1, 2, 2); ctx.restore(); }
     ctx.restore();
 }
 // a woman passing close under the lens, low in the frame, out of focus: the crowd goes on around us
@@ -951,10 +962,11 @@ function mkShot(ctx, t, u) {
     mkFarMarket(ctx, cam, t, true);
     mkCrossers(ctx, cam, t, [[150, 1480, -1, 30, 62, 'w'], [250, 1440, -1, 44, 68, 'c', 120]]);
     fogBank(ctx, t, mkPr(cam, 0, 60, 1500)[1], 0.16, { c: '#c89a90', n: 6, h: 220, speed: 34 });
+    mkMist(ctx, t, mkPr(cam, 0, 20, 1500)[1], 0.62, { h: 90, seed: 11, c: '214,178,176' });
     mkStall(ctx, cam, 'toys', 340, 1540); mkKeeper(ctx, cam, t, 312, 1538, 83, 'w'); mkStallLamp(ctx, cam, 268, 188, 1525, t, 11);
     mkStall(ctx, cam, 'veg', -520, 1500); mkKeeper(ctx, cam, t, -548, 1498, 29, 'w'); mkStallLamp(ctx, cam, -448, 188, 1485, t, 10);
     mkCrossers(ctx, cam, t, [[-345, 1210, 1, 66, 71, 'w']]);
-    mkMerchants(ctx, cam, t); mkBarrow(ctx, cam, -196, 1072);
+    mkCrossers(ctx, cam, t, [[330, 1330, -1, 52, 77, 'm'], [-250, 1390, 1, 38, 55, 'w']]); mkMerchants(ctx, cam, t); mkBarrow(ctx, cam, -196, 1072); mkMist(ctx, t, mkPr(cam, 0, 14, 1090)[1], 0.50, { h: 84, seed: 21, c: '186,178,214' });
     // as we come up to the pair the street behind them sinks into dusk; the sweet stall stays lit
     ctx.fillStyle = `rgba(16,10,34,${0.015 + 0.07 * smooth(clamp((q - 0.55) / 0.5))})`; ctx.fillRect(0, 0, W, H);
     mkMotes(ctx, cam, t, MKSW.Z - 40, 1e9);
@@ -967,7 +979,7 @@ function mkShot(ctx, t, u) {
     mkProp(ctx, cam, MK.crate, -196, 590, 2.7, false);
     mkNearMan(ctx, cam, t);
     mkNearWoman(ctx, t);
-    mkOverhead(ctx, cam, t);
+    mkMist(ctx, t, 1700, 0.34, { h: 150, seed: 31, c: '150,152,206', v: 34 }); mkOverhead(ctx, cam, t);
 }
 function marketInit() {
     mkBuild(); MK.crate = mkCratePaint();

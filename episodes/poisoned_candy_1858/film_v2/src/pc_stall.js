@@ -171,7 +171,7 @@ function pcStallCounter(ctx, t, o = {}) {
     if (o.jars !== false) { pcJar(ctx, -488, -34, 150, 270, { seed: 3, kind: 0, fill: 0.82 }); pcJar(ctx, -336, -26, 118, 208, { seed: 5, kind: 1, fill: 0.7 }); pcJar(ctx, -230, -56, 92, 160, { seed: 8, kind: 2, fill: 0.62 }); }
     if (o.scale !== false) { // the brass scale
         ctx.save(); ctx.translate(-92, -48); line(ctx, [[0, 20], [0, -96]], 12, '#3a240c'); line(ctx, [[0, 20], [0, -96]], 5, '#d8a84c'); ctx.fillStyle = '#6a4816'; ellipse(ctx, 0, 24, 44, 11); ctx.fill(); ink(ctx, 3); const tl = 0.05 * Math.sin(t * 2.2); line(ctx, [[-72, -96 + 72 * tl], [72, -96 - 72 * tl]], 10, '#3a240c'); line(ctx, [[-72, -96 + 72 * tl], [72, -96 - 72 * tl]], 4, '#f0c870'); for (const sd of [-1, 1]) { const px = sd * 72, py = -96 - sd * 72 * tl; line(ctx, [[px - 28, py + 52], [px, py], [px + 28, py + 52]], 2.4, '#4a3010'); ctx.beginPath(); ctx.ellipse(px, py + 54, 34, 9, 0, 0, Math.PI); ctx.fillStyle = lg(ctx, px - 34, 0, px + 34, 0, [[0, '#f6d890'], [0.5, '#b8862c'], [1, '#54360c']]); ctx.fill(); ink(ctx, 2.6); } ctx.fillStyle = '#d8a84c'; ellipse(ctx, 0, -102, 9, 9); ctx.fill(); ink(ctx, 2.4); ctx.restore(); }
-    for (let i = 0; i < 3; i++) pcBag(ctx, 14 + i * 9, -34 - i * 3, 0.56, { open: 0.25, a: -0.14 + i * 0.13, seed: i + 3 });
+    if (o.bags !== false) for (let i = 0; i < 3; i++) pcBag(ctx, 14 + i * 9, -34 - i * 3, 0.56, { open: 0.25, a: -0.14 + i * 0.13, seed: i + 3 });
     if (o.tray !== false) pcTray(ctx, o);
     if (o.board !== false) pcPriceBoard(ctx, PCS.board.x + 60, PCS.board.y, o.bs ?? 0.92, { price: o.price || '1½d', tilt: 0.045 });
 }

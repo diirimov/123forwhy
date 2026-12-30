@@ -80,7 +80,7 @@ function seRoll(ctx, A) {
 }
 function seSkinHair(ctx, A) { const { E, u, len } = A; if (len < 150) return; const n = [-u[1], u[0]], r = rngFrom(A.side > 0 ? 91 : 93); ctx.lineCap = 'round'; ctx.strokeStyle = col('#4a2410', 0.20); ctx.lineWidth = 1.2; for (let i = 0; i < 30; i++) { const q = len * (0.40 + 0.42 * r()), k = (r() - 0.5) * 60, x = E[0] + u[0] * q + n[0] * k, y = E[1] + u[1] * q + n[1] * k, l = 5 + r() * 7; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + u[0] * l * 0.6 + n[0] * 2, y + u[1] * l * 0.6 + n[1] * 2, x + u[0] * l + n[0] * (k > 0 ? 4 : -4), y + u[1] * l + n[1] * (k > 0 ? 4 : -4)); ctx.stroke(); } }
 // the forearm comes OUT of the roll: nothing of it may show behind
-function seFromRoll(ctx, A, back, fn) { ctx.save(); if (A.fs > 0.45) { const { end: e, uf: u } = A.L, n = [-u[1], u[0]], p = [e[0] - u[0] * back, e[1] - u[1] * back], q = (d, k) => [p[0] + u[0] * d + n[0] * k, p[1] + u[1] * d + n[1] * k]; ctx.beginPath(); ctx.moveTo(...q(0, 1400)); ctx.lineTo(...q(1600, 1400)); ctx.lineTo(...q(1600, -1400)); ctx.lineTo(...q(0, -1400)); ctx.closePath(); ctx.clip(); } fn(); ctx.restore(); }
+function seFromRoll(ctx, A, back, fn) { ctx.save(); if (A.fs > 0.14) { const { end: e, uf: u } = A.L, n = [-u[1], u[0]], p = [e[0] - u[0] * back, e[1] - u[1] * back], q = (d, k) => [p[0] + u[0] * d + n[0] * k, p[1] + u[1] * d + n[1] * k]; ctx.beginPath(); ctx.moveTo(...q(0, 1400)); ctx.lineTo(...q(1600, 1400)); ctx.lineTo(...q(1600, -1400)); ctx.lineTo(...q(0, -1400)); ctx.closePath(); ctx.clip(); } fn(); ctx.restore(); }
 function seFore(ctx, A, t, things = [], o = {}) { KH.ks(ctx); seFromRoll(ctx, A, 12, () => { KH.draw(ctx, [{ G: A.G, S: SKD.billy, ink: 2.6, zb: o.zb }].concat(things), { lt: MRLDIR }); seSkinHair(ctx, A); }); seRoll(ctx, A); }
 // ---------------------------------------------------------------- the trunk
 function seShirt(ctx, B, F) {
@@ -162,15 +162,25 @@ function seQ2() {
     const L = seHand([[310, 322, -44, 140, 2.98, 0.10, 0.45, 'rest'], [326, 322, -46, 140, 2.98, 0.08, 0.45, 'rest'], [334, 318, -96, 175, 3.02, -0.75, 0.25, 'soft'], [344, 296, -156, 215, 2.92, -1.88, 0.25, 'soft'], [354, 286, -148, 225, 2.80, -2.02, 0.28, 'open'], [364, 292, -156, 222, 2.90, -1.90, 0.28, 'soft'], [376, 310, -128, 190, 2.98, -1.10, 0.28, 'soft'], [388, 322, -48, 145, 3.0, 0.05, 0.42, 'soft'], [396, 322, -43, 140, 2.98, 0.12, 0.45, 'rest'], [430, 322, -44, 140, 2.98, 0.10, 0.45, 'rest']], -1);
     return SEQ2 = { body, head, look, eyes, face, blinks: [331, 366, 407], R, L };
 }
+// the same man seen from the street in M1 (212 – 318): he sorts sweets on the tray, hears someone, straightens, smiles. Ends in the first pose of M2
+let SEQM = null;
+function seMarket(ctx, t) {
+    const Q2 = seQ2(); if (!SEQM) SEQM = { body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[205, 10, 24, 0.024, 0.16, 0, 0], [236, 12, 27, 0.028, 0.18, 0, 3], [262, 10, 24, 0.024, 0.15, 0, 0], [284, -2, 6, -0.014, -0.08, 0, 0], [300, -4, 4, -0.018, -0.13, 0, 0], [318, -5, 5, -0.018, -0.13, 0, 0], [326, -6, 6, -0.020, -0.14, 0, 0]]),
+        head: mrTab(['x', 'y', 's'], [[205, 4, 16, 1], [240, 6, 20, 1], [262, 4, 16, 1], [280, -2, -2, 1], [294, -2, 7, 1], [306, -2, 3, 1], [318, -2, 4, 1], [326, -3, 6, 1]]),
+        look: mrTab(['yaw', 'pitch', 'roll'], [[205, 0.16, 0.26, 0.03], [240, 0.18, 0.28, 0.05], [262, 0.12, 0.24, 0.03], [278, -0.16, 0.04, 0.0], [294, -0.21, 0.10, 0.05], [318, -0.21, 0.08, 0.06], [326, -0.22, 0.09, 0.07]]), eyes: mrTab(['lx', 'ly'], [[205, 0.2, 0.5], [264, 0.2, 0.5], [269, -0.30, 0.1], [326, -0.28, 0.16]]),
+        face: seFaces([[205, { smile: 0.25, cheek: 0.2, lidU: 0.8, lidL: 0.1 }], [264, { smile: 0.28, cheek: 0.2, lidU: 0.84, lidL: 0.1 }], [276, { ...PCB_.friendly, browOut: 0.6, browIn: 0.35 }], [292, { ...PCB_.pleased, smile: 0.9, cheek: 0.9 }], [318, { ...PCB_.friendly, smile: 0.80, cheek: 0.78, lidL: 0.40, lidU: 0.88 }], [326, { ...PCB_.friendly, smile: 0.80, cheek: 0.78, lidL: 0.40, lidU: 0.88 }]]), blinks: [267, 301],
+        R: seHand([[205, -258, -42, 150, 0.20, 0.08, 0.42, 'rest'], [262, -256, -42, 150, 0.18, 0.06, 0.42, 'rest'], [290, -262, -40, 150, 0.22, 0.10, 0.42, 'rest'], [326, -262, -40, 150, 0.22, 0.10, 0.42, 'rest']], 1),
+        L: seHand([[205, 300, -96, 170, 2.82, -0.40, 0.35, 'reach'], [220, 268, -88, 175, 2.86, -0.50, 0.38, 'hold'], [234, 296, -112, 175, 2.80, -0.60, 0.32, 'reach'], [248, 262, -90, 175, 2.88, -0.45, 0.38, 'hold'], [262, 292, -100, 170, 2.86, -0.30, 0.36, 'soft'], [282, 322, -48, 142, 2.98, 0.08, 0.45, 'soft'], [318, 322, -45, 140, 2.98, 0.09, 0.45, 'rest'], [326, 322, -46, 140, 2.98, 0.08, 0.45, 'rest']], -1) };
+    const St = seState(SEQM, t, t * 60); St.face.lod = 0.7; seMan(ctx, t, St); pcStallCounter(ctx, t, { board: false }); mrBoard(ctx, 424, -30, 0.80, { tilt: 0.04 }); for (const A of St.arms) { const w = A.G.palm(100, 0, 0); mrShadow(ctx, w[0], -26, 104, 17, 0.5); seFore(ctx, A, t); } void Q2;
+}
 function seShotM2(ctx, t) {
     const f = t * 60, St = seState(seQ2(), t, f), push = smooth(span(f, 318, 424)), C = { x: 540, y: 1334 + 8 * push, k: 0.955 + 0.035 * push };
     mrBackground(ctx, t, -10 + 18 * push, 0, 1.07 + 0.015 * push); mkMistSoft(ctx, t, 1020, 0.30);
     ctx.save(); mrCam(ctx, C); pcStallBack(ctx, t, {}); seMan(ctx, t, St); pcStallCounter(ctx, t, { board: false }); mrBoard(ctx, 424, -30, 0.80, { tilt: 0.04 });
     const [Ra, La] = St.arms; for (const A of [Ra, La]) { const w = A.G.palm(100, 0, 0), up = clamp((-58 - w[1]) / 120); mrShadow(ctx, w[0], -26, 104, 17, 0.55 * (1 - 0.85 * up)); } seFore(ctx, Ra, t); seFore(ctx, La, t); ctx.restore();
     mrAir(ctx, t, 960, 420, 1);
-    // the woman he is serving, near the lens on the left: she nods too; a child's cap by the counter
+    // the woman he is serving, near the lens on the left: she nods too
     seLady(ctx, lerp(96, 130, smooth(span(f, 318, 350))) + 5 * Math.sin(t * 1.7), 1610 + 8 * Math.sin(Math.PI * span(f, 372, 386)) + 3 * Math.sin(t * 2.3), 1, 0.02 + 0.035 * Math.sin(Math.PI * span(f, 372, 392)));
-    mrPerson(ctx, 3, 1016 + 5 * Math.sin(t * 1.9), 1800 + 3 * Math.sin(t * 2.6), 1.0, -0.06);
 }
 
 // ================================================================ C1 (424 – 529): the smile, the crate, one sweet held to the light, the question
@@ -201,7 +211,7 @@ function seShotC1(ctx, t) {
     const f = t * 60, St = seState(seQ1(), t, f), push = smooth(span(f, 424, 529)), z = 1 + 0.030 * push; ctx.save(); ctx.translate(600, 760); ctx.scale(z, z); ctx.translate(-600, -760);
     mrBackground(ctx, t, -30 - 12 * push, -20, 1.2 + 0.02 * push, 0.10); ctx.save(); ctx.translate(505, 1620); ctx.scale(1.36, 1.36); pcStallBack(ctx, t, { lx: 300, ly: 0, ls: 0.86 }); ctx.restore();
     ctx.save(); mrCam(ctx, SEC1); seMan(ctx, t, St); ctx.restore();
-    ctx.save(); ctx.translate(505, 1463); ctx.scale(1.45, 1.45); pcStallCounter(ctx, t, { board: false, tray: false, scale: false, jars: false }); ctx.restore();
+    ctx.save(); ctx.translate(505, 1463); ctx.scale(1.45, 1.45); pcStallCounter(ctx, t, { board: false, tray: false, scale: false, jars: false, bags: false }); ctx.restore();
     const [Ra, La] = St.arms, taken = f >= SETAKE, spot = seCrateSpot(SECR.x, SECR.y, SECR.k, SECR.i);
     ctx.save(); mrCam(ctx, SEC1); { const w = Ra.G.palm(110, 0, 0); mrShadow(ctx, w[0], w[1] + 30, 120, 22, 0.55); } seFore(ctx, Ra, t); ctx.restore();
     seCrate(ctx, SECR.x, SECR.y, SECR.k, { skip: SECR.i }); const r0 = pcCandyR(MRKS * SEC1.k, true) * 0.93; if (!taken) pcCandy(ctx, spot[0], spot[1] - 4, r0, { rot: 1.1, tx: 0.15, ty: -0.35, lit: 0.6 });
@@ -213,14 +223,27 @@ function seShotC1(ctx, t) {
 let SELADY = null;
 function seLady(ctx, x, y, s, a) {
     if (!SELADY) { const c = mkCanvas(620, 760), g = c.getContext('2d'); g.filter = 'blur(7px)'; g.translate(310, 250); const E = (px, py, rx, ry, f, ro = 0) => { g.fillStyle = f; ellipse(g, px, py, rx, ry, ro); g.fill(); };
-        g.fillStyle = lg(g, -260, 0, 260, 0, [[0, '#12241e'], [0.6, '#2c4a40'], [1, '#6a7a5a']]); g.beginPath(); g.moveTo(-270, 520); g.bezierCurveTo(-270, 250, -170, 176, -60, 160); g.lineTo(60, 160); g.bezierCurveTo(180, 176, 262, 260, 268, 520); g.closePath(); g.fill();
-        g.fillStyle = lg(g, -200, 160, 200, 160, [[0, '#2a1216'], [0.7, '#6a2630'], [1, '#c07048']]); g.beginPath(); g.moveTo(-190, 300); g.quadraticCurveTo(-150, 150, 0, 140); g.quadraticCurveTo(150, 150, 192, 300); g.quadraticCurveTo(60, 270, 6, 520); g.quadraticCurveTo(-60, 280, -190, 300); g.fill();
-        E(0, 100, 62, 80, '#5a3424'); E(0, 96, 92, 60, '#24140e'); E(0, -20, 142, 158, lg(g, -140, 0, 140, 0, [[0, '#1c1620'], [0.65, '#3a3038'], [1, '#8a6a4a']])); for (let i = 0; i < 6; i++) { g.strokeStyle = 'rgba(0,0,0,0.30)'; g.lineWidth = 5; g.beginPath(); g.ellipse(0, -20, 142 - i * 22, 158 - i * 25, 0, 0, TAU); g.stroke(); }
-        g.strokeStyle = '#7e2430'; g.lineWidth = 24; g.beginPath(); g.moveTo(-138, 24); g.quadraticCurveTo(0, 104, 138, 24); g.stroke(); E(-34, 92, 40, 22, '#8e2c38', -0.4); E(34, 92, 40, 22, '#a83c44', 0.4); g.fillStyle = '#7e2430'; g.fillRect(-20, 96, 16, 120); g.fillRect(6, 96, 16, 140);
+        g.fillStyle = lg(g, -260, 0, 260, 0, [[0, '#1c3420'], [0.6, '#3c5a3c'], [1, '#8a9a62']]); g.beginPath(); g.moveTo(-270, 520); g.bezierCurveTo(-270, 250, -170, 176, -60, 160); g.lineTo(60, 160); g.bezierCurveTo(180, 176, 262, 260, 268, 520); g.closePath(); g.fill();
+        g.fillStyle = lg(g, -200, 160, 200, 160, [[0, '#24402a'], [0.7, '#4f6e47'], [1, '#a8a866']]); g.beginPath(); g.moveTo(-190, 300); g.quadraticCurveTo(-150, 150, 0, 140); g.quadraticCurveTo(150, 150, 192, 300); g.quadraticCurveTo(60, 270, 6, 520); g.quadraticCurveTo(-60, 280, -190, 300); g.fill();
+        E(0, 100, 62, 80, '#5a3424'); E(0, 96, 92, 60, '#24140e'); E(0, -20, 142, 158, lg(g, -140, 0, 140, 0, [[0, '#2e2418'], [0.65, '#5c4a34'], [1, '#b08a58']])); for (let i = 0; i < 6; i++) { g.strokeStyle = 'rgba(0,0,0,0.30)'; g.lineWidth = 5; g.beginPath(); g.ellipse(0, -20, 142 - i * 22, 158 - i * 25, 0, 0, TAU); g.stroke(); }
+        g.strokeStyle = '#3a6a4c'; g.lineWidth = 24; g.beginPath(); g.moveTo(-138, 24); g.quadraticCurveTo(0, 104, 138, 24); g.stroke(); E(-34, 92, 40, 22, '#3f7252', -0.4); E(34, 92, 40, 22, '#5a8c64', 0.4); g.fillStyle = '#3a6a4c'; g.fillRect(-20, 96, 16, 120); g.fillRect(6, 96, 16, 140);
         SELADY = c; }
     ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(s, s); ctx.drawImage(SELADY, -310, -250); ctx.restore();
 }
+// the hand-over in the montage (painter C's S4, his clock and his wrist): the same new body, turned three-quarter to the customer. items stand in picture space
+function seS4Billy(ctx, t, items = []) {
+    const q = smooth((t - 13.02) / 0.22), down = smooth((t - 13.32) / 0.2), K = 0.86 / MRHS, br = Math.sin(t * 2.15 + 0.4), Mx = 106, My = 338 + 760 * K, man = k => { k.translate(Mx, My); k.scale(K, K); }, P = (x, y) => [(x - Mx) / K, (y - My) / K], W0 = mt4Wrist(Math.min(t, MT4.pass + 0.05)), Wq = Object.assign({}, W0, { p: mt4Wrist(t).p }), free = t > MT4.pass + 0.09, away = easeInOut(clamp((t - MT4.pass - 0.05) / 0.34), 2.0); Wq.x = lerp(W0.x, 424, away); Wq.y = lerp(W0.y, 918, away) - 10 * Math.sin(Math.PI * away); Wq.a = lerp(W0.a, -0.06, away); Wq.roll = lerp(W0.roll, 0.45, away); const w = P(Wq.x, Wq.y);
+    const B = { x: 6 * q, y: 2 + 3 * down, tilt: 0.020 * q, tw: 0.30 + 0.03 * q, shL: 2 + 3 * br, shR: 4 * q + 3 * br, br, puff: 0, sway: 4 * Math.sin((t - 13.0) * 9) * q, apr: 2 * br }, F = seF(B), nk = F(0, -590, 0.3), roll = 0.02 + 0.05 * down, yaw = 0.34 - 0.04 * down;
+    const face = Object.assign({}, mixP(PCB_.pleased, Object.assign({}, PCB_.broad, { open: 0.16 }), q), { yaw, pitch: 0.05 + 0.08 * down, roll, lookX: 0.5, lookY: 0.22 + 0.45 * down, blink: gzBlink(t + 0.4, 2, 3.1), breath: br });
+    const A = seArm(B, F, 1, { x: w[0], y: w[1], z: 40, a: Wq.a, roll: Wq.roll, pitch: Wq.pitch || 0, h: 1, p: Wq.p, pole: [0.34, 1, -0.35] });
+    const St = { B, F, head: { x: nk[0] + yaw * 20 + 6, y: nk[1] - 170 + 3 * down, s: 1 }, face, arms: [null, A] };
+    ctx.save(); ctx.beginPath(); ctx.rect(-300, -300, W + 600, (typeof MT4 !== 'undefined' && MT4.cy ? MT4.cy : 1180) + 300); ctx.clip(); man(ctx); seMan(ctx, t, St); ctx.restore();
+    const e = A.W, G = KH.hand({ x: Mx + e[0] * K, y: My + e[1] * K, s: A.s * K, a: Wq.a, roll: Wq.roll, pitch: Wq.pitch || 0, h: 1, K: 'm', p: Wq.p, arm: { a: Math.atan2(e[1] - A.E[1], e[0] - A.E[0]), len: Math.max(24, A.len / A.s * 0.62), w: SEARM } });
+    mtLit(ctx, a => { const m = a.getTransform(); a.save(); man(a); seFromRoll(a, A, 12, () => { a.setTransform(m); KH.ks(a); KH.draw(a, [{ G, S: SKD.billy, ink: 2.6, zb: { th: -600 } }, ...(free ? [] : items)], { lt: [0.62, -0.7] }); }); a.restore(); a.save(); man(a); seRoll(a, A); a.restore(); if (free) { KH.ks(a); KH.draw(a, items, { lt: [0.62, -0.7] }); } }, { rims: [[-5, 3, '#ffb266', 0.22], [5, 1, '#6c86e0', 0.18]] }, [40, 420, 1040, 900]);
+    return [Wq.x, Wq.y];
+}
 function sellerInit() {
+    if (typeof mt4Billy === 'function') mt4Billy = seS4Billy;
     SE0 = SE0 || mkCanvas(8, 8);
     sh(bt(4), bt(8), (ctx, t) => seShotM2(ctx, t), { grade: 'warm', vig: 0.6 }); sh(bt(8), bt(12), (ctx, t) => seShotC1(ctx, t), { grade: 'warm', vig: 0.64 });
     sh(bt(12), bt(14), (ctx, t) => suShotA(ctx, t), { grade: 'warm', vig: 0.6 }); sh(bt(14), bt(16), (ctx, t) => suShotB(ctx, t), { grade: 'warm', vig: 0.64 });
