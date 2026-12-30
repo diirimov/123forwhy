@@ -2,7 +2,16 @@
 
 `../PELLAGRA_FINAL_V2_1080P60.mp4` · 1080x1920 · 60 fps · 3720 frames · audio = `../music/full/PELLAGRA_MISSISSIPPI_FEVER_FULL.wav`, untouched. A polish pass on `../film_full/` (V1, kept as it was). Brief: `../BRIEF_FINAL_V2.md`.
 
-(Measurements of the delivered file are added after the final render.)
+Delivered file `../PELLAGRA_FINAL_V2_1080P60.mp4`, measured after encoding:
+
+| Check | Result |
+|---|---|
+| Picture | 1080x1920, H.264 High, 60/1 fps, 3720 frames, 62.000 s, 10.1 Mbit/s, 81.2 MB |
+| Frames | every frame rendered from its own time; no identical neighbouring frames, no uneven time steps |
+| Audio | AAC 320k 48 kHz; decoded audio is identical to V1 (MD5 `018cc77a585a375426b8be08f4bf8c5b`); -10.9 LUFS, peak -1.5 dBFS |
+| Continuity | no one-frame pops, no freezes, no black frames (darkest mean 13/255 at 15.23 s, as in V1) |
+| Loop | last frame to first differs by 2.9/255 (V1: 4.1); ordinary steps there are 2.2 and 3.4 |
+| Cuts and captions | shot table and caption table identical to V1 (`tools/audit.js`) |
 
 ## What changed against V1, and what did not
 
