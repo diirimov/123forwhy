@@ -24,7 +24,7 @@ GZ_HAIR.pcsup = {
     }
 };
 function suCoat(ctx, B, F) {
-    const c = SUC.coat, L = B.shL, R = B.shR, O = [F(-66, -604), F(-128, -584 - L * 0.5), F(-168, -564 - L * 0.9), F(-196, -512 - L * 0.8), F(-206, -400), F(-214, -250), F(-224, -110), F(-230, 30), F(230, 30), F(224, -110), F(214, -250), F(206, -400), F(196, -512 - R * 0.8), F(168, -564 - R * 0.9), F(128, -584 - R * 0.5), F(66, -604)], path = () => smoothPath(ctx, O, true, 0.3), v = SUC.vest;
+    const c = SUC.coat, L = B.shL, R = B.shR, O = [F(-66, -604), F(-128, -584 - L * 0.5), F(-150, -568 - L * 0.9), F(-178, -512 - L * 0.8), F(-206, -400), F(-214, -250), F(-224, -110), F(-230, 30), F(230, 30), F(224, -110), F(214, -250), F(206, -400), F(178, -512 - R * 0.8), F(150, -568 - R * 0.9), F(128, -584 - R * 0.5), F(66, -604)], path = () => smoothPath(ctx, O, true, 0.3), v = SUC.vest;
     path(); ctx.fillStyle = lg(ctx, B.x - 220, -300, B.x + 220, -460, [[0, c[2]], [0.34, cm(c[0], c[2], 0.36)], [0.66, c[0]], [1, c[1]]]); ctx.fill(); ctx.save(); path(); ctx.clip(); ctx.lineCap = 'round';
     ctx.strokeStyle = col(c[2], 0.55); for (const [a, b, d, w] of [[[-150, -420], [-120, -330], [-150, -200], 7], [[150, -420], [122, -330], [156, -210], 7], [[-180, -230], [-110, -210], [-70, -190], 6], [[182, -230], [110, -212], [74, -190], 6]]) { ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(...F(...a)); ctx.quadraticCurveTo(...F(...b), ...F(...d)); ctx.stroke(); }
     ctx.restore(); path(); ink(ctx, 3.4);
@@ -49,7 +49,7 @@ function suFore(ctx, A, t, things = []) {
 }
 function suMan(ctx, t, St) {
     const { B, F, head, face, arms } = St, s = MRHS * (head.s || 1); ctx.save(); dsHead(ctx, 'sup', head.x, head.y, s, face, MRLT, t, { only: 'back' }); mrNeck(ctx, B, F, head.x, head.y, face.roll || 0);
-    const put = seTrunk(ctx, B, F, t, arms, x => suCoat(x, B, F)); for (const A of arms) if (A) suSleeve(ctx, A); seOver(ctx, B, F, put, St.arms); suTie(ctx, B, F); dsHead(ctx, 'sup', head.x, head.y, s, face, MRLT, t, { back: false }); ctx.restore();
+    const put = seTrunk(ctx, B, F, t, arms, x => suCoat(x, B, F)); for (const A of arms) if (A) suSleeve(ctx, A); seOver(ctx, B, F, put, St.arms); if (typeof bkCap === 'function') for (const A of St.arms) if (A) bkCap(ctx, A, B, F, { torso: 'coat', col: { coat: SUC.coat } }); suTie(ctx, B, F); dsHead(ctx, 'sup', head.x, head.y, s, face, MRLT, t, { back: false }); ctx.restore();
 }
 // ---------------------------------------------------------------- C2a (529 – 582)
 let SUQ = null;
