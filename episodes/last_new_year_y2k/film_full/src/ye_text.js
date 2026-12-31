@@ -9,3 +9,18 @@ cap(bt(0) + 0.25, bt(7) - 0.20, ['IT WAS CALLED Y2K'], ['Y2K'], { hlCol: YGOLD, 
 cap(bt(9) + 0.28, bt(15) + 0.05, ['THE MILLENNIUM BUG'], ['BUG'], { hlCol: YRED, size: 100, y: YY });
 cap(bt(16) + 0.14, bt(20) - 0.22, ['TO SAVE MEMORY...'], ['MEMORY'], { hlCol: YGOLD, size: 100, y: YY });
 cap(bt(20) + 0.10, 15.2, ['MANY COMPUTERS STORED', 'YEARS AS TWO DIGITS'], ['TWO', 'DIGITS'], { hlCol: YRED, size: 72, y: YY });
+// ---------------------------------------------------------------- 16-54 s: feared things are said to be feared ("could", "feared"); what happened is in the past tense
+{ const C = (a, b, L, h, size, c) => cap(a, b, L, h, { hlCol: c || YGOLD, size, y: YY });
+    C(16.2, 19.35, ['SOME COMPUTERS COULD', 'MISTAKE 2000 FOR 1900.'], ['2000', '1900'], 74);
+    C(19.95, 22.75, ['PEOPLE FEARED', 'MASSIVE BLACKOUTS.'], ['FEARED', 'BLACKOUTS'], 84, YRED);
+    C(23.2, 25.25, ['BANKS COULD', 'STOP WORKING.'], ['BANKS'], 92, YRED);
+    C(25.5, 28.25, ['TRANSPORTATION COULD', 'GRIND TO A HALT.'], ['HALT'], 74, YRED);
+    C(28.6, 30.6, ['SOME PEOPLE STOCKPILED', 'FOOD AND WATER.'], ['FOOD', 'WATER'], 72);
+    C(30.8, 32.3, ['OTHERS WITHDREW', 'THEIR SAVINGS.'], ['SAVINGS'], 84);
+    C(32.6, 34.95, ['ENGINEERS SPENT YEARS', 'FIXING THE PROBLEM.'], ['YEARS', 'FIXING'], 76);
+    C(35.15, 37.2, ['BILLIONS OF DOLLARS', 'WERE SPENT.'], ['BILLIONS'], 82);
+    C(44.75, 46.12, ['THE LIGHTS', 'STAYED ON.'], ['LIGHTS'], 100);
+    C(46.35, 47.88, ['THE WORLD', 'KEPT TURNING.'], ['WORLD'], 96);
+    C(48.1, 49.68, ['YEARS OF PREPARATION', 'HAD PAID OFF.'], ['PAID', 'OFF'], 76);
+    C(49.88, 51.55, ['ONE VIDEO STORE CHARGED', 'A MAN $91,250...'], ['$91,250'], 70, YRED);
+    C(51.68, 53.28, ['FOR RETURNING A TAPE', '100 YEARS LATE.'], ['100', 'YEARS'], 78, YRED); }
