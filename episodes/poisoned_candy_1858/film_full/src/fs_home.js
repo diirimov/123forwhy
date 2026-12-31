@@ -81,7 +81,7 @@ function hmFig(ctx, t, F) {
         if (F.under) F.under(l, St);
         bkMan(l, t, St);
         if (F.mid) F.mid(l, St);
-        for (const i of [0, 1]) { const A = St.arms[i]; if (!A) continue; if (F.whole && F.whole[i]) { bkCols(F.C, () => { bkSleeve(l, A, F.C); bkCap(l, A, St.B, St.F, F.C); }); } else if (hmOverTrunk(A, F.C)) hmForearm(l, A, F.C); }
+        for (const i of [0, 1]) { const A = St.arms[i]; if (!A) continue; if (F.whole && F.whole[i]) { bkCols(F.C, () => { bkSleeve(l, A, F.C); bkCap(l, A, St.B, St.F, F.C); }); } else if (!(F.noFore && F.noFore[i]) && hmOverTrunk(A, F.C)) hmForearm(l, A, F.C); }
         for (const i of [0, 1]) { const A = St.arms[i]; if (A && !(F.skip && F.skip[i])) bkFore(l, A, t, F.things ? F.things(St, i) : [], F.C); }
         if (F.post) F.post(l, St);
     } finally { window.pooled = orig; window.SOFTTEETH = soft; window.dsHead = head; l.restore(); }
@@ -307,7 +307,7 @@ function hm1Dad(t) {
 function hm1Cone(t) {
     const f = t * 60, q = K => mrV(K, f);
     // down between his father's chest and Tom's head, then in under the boy's chin
-    const x = q([[900, 414], [912, 438], [928, 472], [940, 486], [953, 500], [961, 468], [966, 412], [970, 368], [974, 350], [978, 362], [982, 398], [986, 426], [1006, 427]]);
+    const x = q([[900, 414], [912, 438], [928, 472], [940, 486], [953, 500], [961, 484], [966, 432], [970, 368], [974, 350], [978, 362], [982, 398], [986, 426], [1006, 427]]);
     const y = q([[900, 486], [912, 372], [928, 250], [940, 226], [953, 198], [961, 250], [966, 350], [970, 460], [974, 580], [978, 700], [982, 784], [986, 818], [1006, 814]]);
     const rot = q([[900, 0.18], [916, 0.05], [928, -0.10], [938, 0.06], [953, -0.16], [964, 0.06], [974, -0.08], [986, 0.04], [1006, 0.06]]);
     return { x, y, rot };
@@ -338,7 +338,7 @@ function hm1Figs(t) {
         return elbow(H);
     } });
     D.meet = true; D.skip = [false, true];                 // his cone hand is always laid in the joined drawing, so nothing changes layer on the way down
-    D.zb = [null, f < 986 ? { f0: -600, f1: -600, f2: -600, f3: -600, palm: -600, th: 600 } : null]; D.whole = [false, f >= 955];
+    D.zb = [null, f < 994 ? { f0: -600, f1: -600, f2: -600, f3: -600, palm: -600, th: 600 } : null]; D.whole = [false, f >= 955];
     D.slot = 'dad'; D.box = [-480, -1320, 660, 420]; D.cw = 720; D.ch = 1070; D.light = { at: [620, 820], r: 800, key: 0.30, dark: 0.22, rim: 0.55 };
     D.mid = (l, St) => { hm1CoatSkirt(l, t, D, St); hm1VestHem(l, D, St); };
     // ------------------------------------------------ Tom, on his toes, at his father's coat
@@ -562,12 +562,15 @@ function hm2TablePaint(x) {
     { x.save(); x.translate(360, 1610); x.rotate(1.42); hmShade(x, 4, 20, 40, 120, 0.4); x.fillStyle = '#7c2a24'; x.beginPath(); x.roundRect(-22, -46, 44, 66, 9); x.fill(); ink(x, 3); x.fillStyle = '#2a3252'; for (const d of [-18, 2]) { x.beginPath(); x.roundRect(d, 20, 16, 54, 5); x.fill(); ink(x, 3); } hmE(x, 0, -62, 17, 17); x.fillStyle = '#d8a878'; x.fill(); ink(x, 3); x.beginPath(); x.roundRect(-16, -102, 32, 28, 5); x.fillStyle = '#1c1612'; x.fill(); ink(x, 3); x.beginPath(); x.moveTo(-18, -30); x.lineTo(20, 14); ink(x, 5, '#e8dcc0'); x.restore(); }
 }
 const hm2Table = () => hmCache('t2', W, H, hm2TablePaint);
+// thumb and two fingers together, the other two shut away: how one holds a paper cone by its point
+const HMTIP = { f: [KH.P.pinch.f[0], [0.02, 0.66, 0.82, 0.38], [0.06, 1.45, 1.65, 0.90], [0.14, 1.45, 1.60, 0.85]], th: KH.P.pinch.th };
 // the elder's pinch: thumb and forefinger out, the other three shut into the palm so that no one can take them for the little one's
 const HMT = (() => { const rest = [[0.00, 1.40, 1.65, 0.90], [0.04, 1.50, 1.70, 0.90], [0.10, 1.50, 1.65, 0.85]]; return { wide: { f: [HKPOSE.wide.f[0]].concat(rest), th: HKPOSE.wide.th }, shut: { f: [HKPOSE.shut.f[0]].concat(rest), th: HKPOSE.shut.th } }; })();
 const HMGAP = {};
-function hmGrip(base, gap) {                                               // the mix of the two at which finger and thumb are exactly `gap` apart (hand units)
+function hmGrip(base, gap) {                                               // (mix of HMT wide and shut)
+    const Q = HMT;                                      // the mix of the two at which finger and thumb are exactly `gap` apart (hand units)
     const key = [base.a, base.roll, base.h, base.pitch || 0, gap].map(v => (+v).toFixed(2)).join(); if (HMGAP[key] !== undefined) return HMGAP[key];
-    const g = k => { const G = KH.hand(Object.assign({ x: 0, y: 0, s: 1 }, base, { p: KH.mix(HMT.wide, HMT.shut, k) })), a = G.tip(0), b = G.tip(4); return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+    const g = k => { const G = KH.hand(Object.assign({ x: 0, y: 0, s: 1 }, base, { p: KH.mix(Q.wide, Q.shut, k) })), a = G.tip(0), b = G.tip(4); return Math.hypot(a[0] - b[0], a[1] - b[1]); };
     let lo = -0.2, hi = 1.2; for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; g(m) > gap ? lo = m : hi = m; } return HMGAP[key] = (lo + hi) / 2;
 }
 const hm2Candle = () => hmCache('c2', 320, 420, x => { x.translate(0, -1110);
@@ -766,17 +769,18 @@ function hm3Figs(t) {
     const O = { slot: 'old', C: HMW.old, x: 214, y: 1478, s: 0.80, box: [-440, -1080, 440, 60], cw: 830, ch: 1070 };
     const N = { slot: 'nan', C: HMW.nan, x: 592, y: 1420, s: 0.75, box: [-440, -1080, 440, 60], cw: 780, ch: 1000 };
     const J = { slot: 'jack', C: HMW.jack, x: 940, y: 1282, s: 0.78, box: [-430, -1100, 430, 440], cw: 790, ch: 1410 };
-    // ---- the paper bag: in the lad's hand, given over on bt35, then in hers
-    const P = K => mrV(K, f), bag = f < f35 ? { x: P([[1112, 790], [1122, 774], [1130, 748], [f35, 734]]), y: P([[1112, 1128], [1124, 1150], [f35, 1176]]), rot: P([[1112, -0.20], [1126, -0.30], [f35, -0.10]]) }
-        : { x: P([[f35, 734], [1150, 704], [1164, 694], [1191, 692]]), y: P([[f35, 1176], [1150, 1154], [1164, 1148], [1191, 1150]]), rot: P([[f35, -0.10], [1150, 0.16], [1164, 0.10], [1191, 0.08]]) };
+    // ---- the paper cone: the lad holds it out by its point, she takes it round the body from the other side, he lets go and she draws it in
+    const P = K => mrV(K, f);
+    const bag = { x: P([[1112, 772], [1124, 742], [f35, 740], [1150, 710], [1164, 700], [1191, 698]]), y: P([[1112, 1008], [1124, 990], [f35, 990], [1150, 1002], [1164, 1010], [1191, 1012]]), rot: P([[1112, -0.22], [1124, -0.14], [f35, -0.12], [1150, 0.02], [1164, 0.06], [1191, 0.05]]) };
     const cs = Math.cos(bag.rot), sn = Math.sin(bag.rot), bAt = (dx, dy) => [bag.x + dx * cs - dy * sn, bag.y + dx * sn + dy * cs];
-    // ---- the lad: holds it out, lets go, and then something she says undoes him
+    // ---- the lad: thumb and two fingers under the point; he lets go, his elbow comes back and down, the hand goes to his hip
     const laugh = smooth(span(f, 1160, 1170)), shake = laugh * Math.sin((f - 1163) * 0.62);
-    const give = smooth(span(f, f35 + 1, f35 + 12)), jg = bAt(30, 46);
-    const jR = hmTrack([[1112, jg[0], jg[1], 130, 3.45, 0.5, 0.1, HMP.hold, 'palm'], [f35, jg[0], jg[1], 130, 3.45, 0.5, 0.1, HMP.hold, 'palm'], [f35 + 8, 930, 1076, 150, 1.55, 0.5, 0.2, HMP.open, 'palm'], [f35 + 22, 884, 1172, 150, 0.60, 0.45, 0.15, HMP.relax, 'palm'], [1171, 916, 1150, 140, 0.22, 0.35, 0.10, HMP.soft, 'palm'], [1180, 918, 1164, 140, 0.18, 0.35, 0.10, HMP.relax, 'palm'], [1191, 916, 1150, 140, 0.22, 0.35, 0.10, HMP.soft, 'palm']])(f);
-    if (f < f35) { jR.x = jg[0]; jR.y = jg[1]; }
+    const tip = bAt(1, 108), away = smoother(span(f, f35, f35 + 13));
+    const jHold = { x: tip[0], y: tip[1], z: 120, a: 3.42, roll: 2.3, pitch: 0.1, pose: HMTIP, how: 'pinch' };
+    const jRest = { x: 852, y: 1268 - 4 * Math.abs(shake), z: 120, a: 2.02 + 0.04 * shake, roll: 0.35, pitch: 0.15, pose: HMP.relax, how: 'wrist' };
     const jL = { x: 1006, y: 1262 - 10 * Math.abs(shake), z: 130, a: 2.2 + 0.05 * shake, roll: 0.3, pitch: 0.2, pose: HMP.rest, how: 'palm', pole: [0.9, 0.7, -0.2] };
-    const jE = [[1112, 60, 200, 120], [f35, 60, 200, 120], [f35 + 8, 230, 110, 0], [f35 + 24, -170, 200, -110], [1191, -170, 200, -110]];
+    const jHand = St => { const H = hmMixH(hmHand(jHold, J.x, J.y, J.s, J.C.K, 1, t, 0.004), hmHand(jRest, J.x, J.y, J.s, J.C.K, 1, t, 0.012), away); H.x += 66 * Math.sin(Math.PI * away) / J.s; H.a = lerp(jHold.a, jRest.a + 0.04 * shake, smooth(span(f, f35, f35 + 7)));      // out to the side and down, clear of her arm
+        return hmElbow(H, St, J, -1, P([[1112, 968], [f35, 960], [f35 + 13, 922], [1191, 920]]), P([[1112, 1108], [f35, 1112], [f35 + 13, 1130], [1191, 1128]]), lerp(20, -60, away)); };
     J.Q = { seed: 41, breath: 2.6,
         body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[1112, 0, 0, -0.02, -0.16, 0, 0], [1124, -8, 6, -0.022, -0.20, 0, 6], [f35, -12, 8, -0.028, -0.20, 0, 8], [1150, -6, 2, -0.02, -0.16, 0, 0], [1160, -14, 8, -0.04, -0.16, 0, 0], [1170, 18, -10, 0.062, -0.10, 30, 34], [1180, 8, 4, 0.02, -0.12, 12, 14], [1191, 16, -6, 0.050, -0.10, 26, 28]]),
         head: mrTab(['x', 'y', 's'], [[1112, 0, 0, 1], [f35, -10, 8, 1], [1160, -4, 4, 1], [1170, 14, -22, 1], [1180, 4, 0, 1], [1191, 10, -14, 1]]),
@@ -784,15 +788,14 @@ function hm3Figs(t) {
         eyes: mrTab(['lx', 'ly'], [[1112, -0.6, 0.1], [1124, -0.5, 0.5], [f35, -0.55, 0.4], [1146, -0.62, -0.10], [1168, -0.6, -0.05], [1175, -0.5, 0.2], [1191, -0.4, 0.1]]),
         face: seFaces([[1112, { smile: 0.38, cheek: 0.3, browOut: 0.2 }], [f35, { smile: 0.45, cheek: 0.36, browOut: 0.25 }], [1158, { smile: 0.42, cheek: 0.3, lidU: 1.08, browOut: 0.35, browIn: 0.2 }], [1169, { smile: 1.0, cheek: 0.95, open: 0.82, upper: 0.55, lidL: 0.6, lidU: 0.55, browOut: 0.45, browIn: 0.25 }], [1180, { smile: 0.96, cheek: 0.9, open: 0.45, upper: 0.5, lidL: 0.6, lidU: 0.5 }], [1191, { smile: 1.0, cheek: 0.95, open: 0.66, upper: 0.55, lidL: 0.62, lidU: 0.5 }]]),
         blinks: [1134],
-        R: () => { const H = hmHand(jR, J.x, J.y, J.s, J.C.K, 1, t, 0.012); H.pole = [1, 2, 3].map(j => mrV(jE.map(k => [k[0], k[j]]), f)); H.fix = 1; return H; }, L: () => hmHand(jL, J.x, J.y, J.s, J.C.K, -1, t, 0.02) };
-    // ---- the woman: takes the bag, says her piece, takes one out and brings it to her mouth
-    const take = smooth(span(f, f35 - 12, f35)), ng = bAt(36, 88);
-    const nL = hmTrack([[1112, 760, 1286, 140, -1.3, 0.5, 0.2, HMP.open, 'wrist'], [1126, 784, 1270, 140, -2.1, 0.5, 0.2, HMP.open, 'wrist'], [f35, ng[0], ng[1], 130, -2.68, 0.55, 0.1, HMP.hold, 'wrist'], [1191, ng[0], ng[1], 130, -2.68, 0.55, 0.1, HMP.hold, 'wrist']])(f);
-    if (f >= f35) { nL.x = ng[0]; nL.y = ng[1]; }
-    const nSw = { x: P([[1146, 682], [1153, 687], [1158, 678], [1168, 592], [1180, 592], [1191, 598]]), y: P([[1146, 1128], [1153, 1132], [1158, 1100], [1168, 1046], [1180, 1016], [1191, 1000]]) };
-    const nR = hmTrack([[1112, 530, 1196, 140, -1.25, 0.45, 0.2, HMP.grip2, 'palm'], [1138, 536, 1188, 140, -1.2, 0.45, 0.2, HMP.grip2, 'palm'], [1151, 682, 1132, 180, -0.5, 2.3, 0.1, HMP.shut, 'pinch'], [1156, 680, 1104, 180, -0.8, 2.4, 0.1, HMP.shut, 'pinch'], [1170, nSw.x, nSw.y, 190, -1.15, 2.5, 0.1, HMP.shut, 'pinch'], [1191, nSw.x, nSw.y, 190, -1.15, 2.5, 0.1, HMP.shut, 'pinch']])(f);
-    if (f >= 1156) { nR.x = nSw.x; nR.y = nSw.y; }
-    nR.pole = [0.05, 0.7, -1];
+        R: (ff, tt, St) => jHand(St), L: () => hmHand(jL, J.x, J.y, J.s, J.C.K, -1, t, 0.02) };
+    // ---- the woman: takes the cone round its body, says her piece, takes one out and brings it to her mouth
+    const come = 1 - smoother(span(f, 1108, 1125)), grip = bAt(-90, 16);
+    const nHold = { x: grip[0] - 34 * come, y: grip[1] + 14 * come, z: 120, a: -0.20 + bag.rot, roll: 1.05, pitch: 0.2, pose: HMP.grip2, how: 'wrist' };
+    const reach = smoother(span(f, 1145, 1157)), lift = smoother(span(f, 1159, 1173)), mouth_ = bAt(10, -10);
+    const nLow = { x: 556, y: 1352, z: 100, a: 3.05, roll: 0.45, pitch: 0.2, pose: HMP.grip2, how: 'wrist' };
+    const nPick = { x: lerp(mouth_[0], 650 + 3 * Math.sin(t * 2.4), lift), y: lerp(mouth_[1], 978 - 8 * smooth(span(f, 1176, 1190)), lift) - 34 * Math.sin(Math.PI * lift), z: 190, a: 3.92, roll: 2.5, pitch: 0.1, pose: HMP.shut, how: 'pinch' };
+    const nPickE = [lerp(742, 752, lift), lerp(1196, 1156, lift)];
     const talk = smooth(span(f, 1143, 1147)) * (1 - smooth(span(f, 1161, 1165))), mouth = talk * (0.16 + 0.14 * Math.sin(f * 0.86) + 0.08 * Math.sin(f * 1.7));
     N.Q = { seed: 43, breath: 1.9,
         body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[1112, 0, 0, 0.012, 0.10, 0, 0], [f35 - 4, 22, 4, 0.045, 0.16, 6, 0], [1152, 4, 0, 0.004, 0.02, 0, 4], [1163, -10, -4, -0.035, -0.06, 0, 6], [1178, 0, 4, -0.006, 0.0, 0, 8], [1191, -4, 0, -0.020, -0.04, 0, 8]]),
@@ -801,7 +804,9 @@ function hm3Figs(t) {
         eyes: mrTab(['lx', 'ly'], [[1112, 0.55, -0.1], [1128, 0.5, 0.3], [1140, 0.4, 0.5], [1148, 0.65, -0.20], [1172, 0.65, -0.20], [1178, 0.35, 0.35], [1185, 0.6, -0.15], [1191, 0.6, -0.15]]),
         face: (() => { const F = seFaces([[1112, { smile: 0.34, cheek: 0.25 }], [f35, { smile: 0.46, cheek: 0.36 }], [1150, { smile: 0.40, cheek: 0.3, browOut: 0.55, browInL: 0.25, lidL: 0.2, skew: 0.2 }], [1164, { smile: 0.70, cheek: 0.6, browOut: 0.4, lidL: 0.35, skew: 0.22 }], [1178, { smile: 0.66, cheek: 0.58, open: 0.16, lidL: 0.3 }], [1191, { smile: 0.52, cheek: 0.48, open: 0.34, upper: 0.2, lidL: 0.3 }]]); F.open = [[1112, 0.02]].concat([...Array(19)].map((_, i) => { const ff = 1140 + i * 3; return [ff, mrV(F.open || [[0, 0]], ff) + smooth(span(ff, 1143, 1147)) * (1 - smooth(span(ff, 1161, 1165))) * (0.17 + 0.15 * Math.sin(ff * 0.86))]; })).concat([[1197, 0.36]]); return F; })(),
         blinks: [1122, 1181],
-        R: () => hmHand(nR, N.x, N.y, N.s, N.C.K, 1, t, 0.008), L: (ff, tt, St) => hmElbow(hmHand(nL, N.x, N.y, N.s, N.C.K, -1, t, 0.008), St, N, 1, 806, 1300, 100) };
+        R: (ff, tt, St) => hmElbow(hmHand(nHold, N.x, N.y, N.s, N.C.K, 1, t, 0.006), St, N, -1, 512, 1190, 80),
+        L: (ff, tt, St) => hmElbow(hmMixH(hmHand(nLow, N.x, N.y, N.s, N.C.K, -1, t, 0.008), hmHand(nPick, N.x, N.y, N.s, N.C.K, -1, t, 0.005), reach), St, N, 1, lerp(648, nPickE[0], reach), lerp(1292, nPickE[1], reach), 90) };
+    N.zb = [{ th: -600 }, null]; N.noFore = [true, true]; O.noFore = [true, true]; J.noFore = [false, true];       // those sleeves are already in view
     // ---- the old man: the sweet is already in his cheek; he warms his hands and works his jaw, then turns to them
     const turn = smooth(span(f, 1162, 1180)), chew = Math.sin((f - 1112) * TAU / 17), rub = Math.sin((f - 1112) * TAU / 40);
     const up = smoother(span(f, 1164, 1182)), mug = [306 + 2 * Math.sin(t * 2.2) - 4 * up, 1322 + 2 * rub - 34 * up];
@@ -830,17 +835,18 @@ function hm3Figs(t) {
     N.overFace = (g, C) => hmSoot(g, C, 8, 0.6); J.overFace = (g, C) => hmSoot(g, C, 11, 0.85);
     N.over = l => hm3Shawl(l, N.St, t);
     J.mid = (l, St) => { const x = St.B.x, c = HMW.jack.col.trousers; l.beginPath(); smoothPath(l, [[x - 188, -40], [x + 188, -40], [x + 170, 170], [x + 122, 440], [x + 14, 440], [x + 4, 236], [x - 12, 440], [x - 118, 440], [x - 166, 170]], true, 0.1); l.fillStyle = lg(l, x - 190, 0, x + 190, 0, [[0, c[2]], [0.5, c[0]], [1, c[1]]]); l.fill(); ink(l, 4.6); l.beginPath(); l.moveTo(x + 4, 0); l.lineTo(x + 6, 222); ink(l, 4, c[2], 0.9); };
-    O.skip = [false, false]; N.skip = [true, true]; J.skip = [f < f35 + 9, false]; J.whole = [true, false];
+    O.skip = [false, false]; N.skip = [true, true]; J.skip = [true, false]; J.whole = [true, false];                  // his giving hand stays in the joined drawing: it never goes behind her
+    J.zb = [f < f35 + 4 ? { f0: -600, f1: -600, f2: -600, f3: -600, palm: -600, th: 600 } : null, null];
     const light = { at: [110, 1500], r: 1350, key: 0.34, dark: 0.24, rim: 0.65, mid: '56,26,14', far: '30,14,10' }; O.light = N.light = J.light = light;
     const Lt = { x: -0.7, rim: '#ffa050', rimK: 1.2, amb: '#34161c', sh: 1.12, glint: '#ffd8a0' }; O.Lt = N.Lt = J.Lt = Lt;
-    return { O, N, J, bag, nSw, light };
+    return { O, N, J, bag, light };
 }
 function hmBagDraw(ctx, t, bag, r = 19) {
     const cs = Math.cos(bag.rot), sn = Math.sin(bag.rot), at = (dx, dy) => [bag.x + dx * cs - dy * sn, bag.y + dx * sn + dy * cs];
     mtCone(ctx, bag.x, bag.y, bag.rot, { rx: 50, ry: 16, len: 138, tip: 6, crush: 0.45, fill: 0.55 }, g => { for (const [dx, dy, i] of [[-26, 3, 1], [-7, 8, 4], [14, 7, 7], [29, 2, 2], [-16, -7, 9], [4, -4, 3], [20, -8, 5]]) { const p = at(dx, dy); pcCandySprite(g, p[0], p[1], r, i, PCBATCH, bag.rot + i); } });
 }
 function hmShot3(ctx, t) {
-    const f = t * 60, cam = HM3CAM(t), Q = hm3Figs(t), { O, N, J, bag, nSw, light } = Q;
+    const f = t * 60, cam = HM3CAM(t), Q = hm3Figs(t), { O, N, J, bag, light } = Q;
     ctx.save(); ctx.translate(540, 1000); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y);
     ctx.drawImage(hm3Back(), 0, 0); hm3Lamp(ctx, t);
     // the lad stands a step back; the other two sit on the bench in front of him
@@ -853,9 +859,11 @@ function hmShot3(ctx, t) {
     { const orig = N.over; N.over = null; N.St = bkState(N.Q, t, t * 60, N.C); N.over = orig; }
     const sN = hmFig(ctx, t, N); hm3Fluff(ctx, 502, 1052, 46, 74, 34, 5); hm3Fluff(ctx, 684, 1052, 34, 60, 30, 6);
     // the bag, both her hands and what they take from it, and his hand while he still has hold of the paper: one drawing
-    const holds = f >= 1152, sweet = { z: (sN.arms[0].G.tip(0)[2] + sN.arms[0].G.tip(4)[2]) / 2 * N.s, draw: g => { const G = sN.arms[0].G, a = G.tip(0), b = G.tip(4); pcCandy(g, N.x + (a[0] + b[0]) / 2 * N.s, N.y + (a[1] + b[1]) / 2 * N.s, 20, { rot: 0.4 + f * 0.01, ty: -0.2, lit: -0.7 }); } };
-    const paper = { z: sN.arms[1].G.at([92, 0, -36])[2] * N.s, draw: g => hmBagDraw(g, t, bag) };
-    hmMeet(ctx, t, (f < HM3.f35 + 9 ? [{ F: J, St: sJ, i: 0, sleeve: 'fore' }] : []).concat([{ F: N, St: sN, i: 1, sleeve: 'fore' }, { F: N, St: sN, i: 0, sleeve: 'fore' }]), holds ? [paper, sweet] : [paper], [bag.x - 90, bag.y - 60, 180, 240], light, { trim: true });
+    const holds = f >= 1158, sweet = { z: (sN.arms[1].G.tip(0)[2] + sN.arms[1].G.tip(4)[2]) / 2 * N.s, draw: g => { const G = sN.arms[1].G, a = G.tip(0), b = G.tip(4); pcCandy(g, N.x + (a[0] + b[0]) / 2 * N.s, N.y + (a[1] + b[1]) / 2 * N.s, 20, { rot: 0.4 + f * 0.01, ty: -0.2, lit: -0.7 }); } };
+    const paper = { z: -100, draw: g => hmBagDraw(g, t, bag) };
+    hmMeet(ctx, t, [{ F: J, St: sJ, i: 0, sleeve: 'fore' }, { F: N, St: sN, i: 0, sleeve: 'fore' }, { F: N, St: sN, i: 1, sleeve: 'fore' }], holds ? [paper, sweet] : [paper], [bag.x - 90, bag.y - 60, 180, 240], light, { trim: true });
+    // while her other arm still rests across her waist it is in front of him: laid again over his passing hand (the two are apart again before it lifts)
+    if (f >= HM3.f35 && f < 1150) hmMeet(ctx, t, [{ F: N, St: sN, i: 1, sleeve: 'fore' }], [], [N.x, N.y - 100, 40, 40], light, { trim: true });
     ctx.drawImage(hm3Stove(), -30, 1330); hm3Glow(ctx, t);
     // fluff in the lamp's light, and their breath in the cold
     ctx.save(); for (let i = 0; i < 34; i++) { const q = k => hash(i * 6.7 + k), px = (q(1) * W + t * (10 + 20 * q(2)) + 16 * Math.sin(t * 1.3 + i)) % W, py = (q(3) * 1300 + t * (14 + 26 * q(4))) % 1300; hm3Fluff(ctx, px, py, 1, 1, 1, 100 + i); } ctx.restore();
