@@ -738,22 +738,19 @@ function niReader(ctx, t, woman, Q) {
     const tt = t - Q.a / 60 + (woman ? 0.15 : 0.02), T = woman ? 0.30 : 0.26, n = Math.floor(tt / T), q = tt / T - n, run = q < 0.76 ? smooth(q / 0.76) : 1 - smooth((q - 0.76) / 0.24);
     const react = smoother(span(f, Q.hit - 3 + (woman ? 0 : 5), Q.hit + 13 + (woman ? 0 : 7))), raise = woman ? react : 0, lean = woman ? 0 : react;
     const yaw = (-0.42 + 0.84 * run) * (1 - 0.55 * react) + (woman ? -0.06 : 0.14 * lean), line_ = n + smooth(clamp((q - 0.76) / 0.24)), up = Math.max(0.3, 1.0 - 0.13 * line_) - 0.22 * raise + 0.12 * lean;
-    const br = 4 * Math.sin(t * 2.2 + (woman ? 8 : 21)), G = (x, y) => [x * w, y - br * clamp((-y - 200) / 400) - raise * (26 + 34 * clamp((x - 40) / 130)) * clamp((Math.abs(x) - 50) / 90) * clamp((-y - 300) / 200)];
+    const br = 4 * Math.sin(t * 2.2 + (woman ? 8 : 21)), G = (x, y) => [x * w, y - br * clamp((-y - 200) / 400) - raise * 24 * clamp((x - 40) / 130) * clamp((-y - 300) / 200)];
     ctx.save(); ctx.translate(20 * lean, -34 * lean);
     const arm = (P, sd) => { mkTube(ctx, P, [84, 100, 90, 80, 72, 66].slice(0, P.length).map(v => v * (woman ? 0.88 : 0.95)), lg(ctx, sd * 170, 0, sd * 290, 0, [[0, c[0]], [0.6, c[sd < 0 ? 1 : 0]], [1, c[2]]]), 3.6); };
-    for (const sd of [-1, 1]) if (!(sd > 0 && raise > 0.02)) arm([G(sd * 150, -540), G(sd * 204, -480), G(sd * 232, -340), G(sd * 240, -190), G(sd * 232, -20), G(sd * 212, 140)], sd);
-    if (raise > 0.02) { // her hand goes to her mouth: from here only the shoulder and the elbow come up
-        const E = [lerp(240, 318, raise) * w, lerp(-250, -392, raise)], Wq = [lerp(232, 96, raise) * w, lerp(-20, -668, raise)];
-        arm([G(150, -540), v2(G(150, -540), E, 0.55), E], 1); mkTube(ctx, [E, v2(E, Wq, 0.55), Wq], [80, 66, 52], lg(ctx, E[0], E[1], Wq[0], Wq[1], [[0, c[0]], [1, c[2]]]), 3.6);
-        line(ctx, [[E[0] - 44, E[1] - 6], [E[0] - 14, E[1] + 8], [E[0] + 8, E[1] - 16]], 3.2, col(c[2], 0.9)); }
+    if (!woman) for (const sd of [-1, 1]) arm([G(sd * 150, -540), G(sd * 204, -480), G(sd * 232, -340), G(sd * 240, -190), G(sd * 232, -20), G(sd * 212, 140)], sd);
     const back = () => smoothPath(ctx, [[-62, -606], [-150, -576], [-206, -528], [-214, -440], [-194, -300], [-170, -150], [-196, 40], [-212, 170], [212, 170], [196, 40], [170, -150], [194, -300], [214, -440], [206, -528], [150, -576], [62, -606]].map(p => G(p[0], p[1])), true, 0.3);
     back(); ctx.fillStyle = lg(ctx, -214 * w, 0, 214 * w, 0, [[0, c[2]], [0.34, cm(c[0], c[2], 0.45)], [0.62, c[0]], [1, c[1]]]); ctx.fill(); ink(ctx, 4);
     line(ctx, [G(0, -590), G(4, -380), G(-2, -160)], 3.4, col(c[2], 0.95));
     for (const sd of [-1, 1]) { line(ctx, [G(sd * 140, -560), G(sd * 126, -460), G(sd * 162, -352)], 3.2, col(c[2], 0.9)); line(ctx, [G(sd * 44, -450), G(sd * 92, -404), G(sd * 98, -318)], 2.8, col(c[2], 0.7)); }
-    if (woman) { const sh = ['#6e5a40', '#a48a60', '#2e2418'], tri = () => smoothPath(ctx, [[-66, -604], [-150, -578], [-214, -520], [-226, -440], [-126, -330], [0, -196], [126, -330], [226, -440], [214, -520], [150, -578], [66, -604]].map(p => G(p[0], p[1])), true, 0.16);
+    if (woman) { const sh = ['#6e5a40', '#a48a60', '#2e2418'], tri = () => smoothPath(ctx, [[-66, -604], [-150, -578], [-222, -522], [-258, -420], [-266, -280], [-250, -150], [-130, -110], [0, -40], [130, -110], [250, -150], [266, -280], [258, -420], [222, -522], [150, -578], [66, -604]].map(p => G(p[0], p[1])), true, 0.18);
         tri(); ctx.fillStyle = lg(ctx, -226 * w, 0, 226 * w, 0, [[0, sh[2]], [0.5, sh[0]], [1, sh[1]]]); ctx.fill(); ink(ctx, 3.8);
-        ctx.save(); tri(); ctx.clip(); for (let i = -5; i <= 5; i++) { line(ctx, [G(i * 52 - 140, -640), G(i * 52 + 140, -180)], 6, col(sh[2], 0.45)); line(ctx, [G(i * 52 + 140, -640), G(i * 52 - 140, -180)], 2.6, 'rgba(240,214,160,0.30)'); } ctx.restore();
-        for (let i = -10; i <= 10; i++) { const u = i / 10, x = u * 218, y = -200 - 236 * Math.pow(Math.abs(u), 1.05); line(ctx, [G(x, y), G(x + 5 * Math.sin(t * 2 + i), y + 36)], 3, i % 2 ? sh[1] : sh[2]); }
+        ctx.save(); tri(); ctx.clip(); for (let i = -7; i <= 7; i++) { line(ctx, [G(i * 52 - 190, -640), G(i * 52 + 190, -20)], 6, col(sh[2], 0.45)); line(ctx, [G(i * 52 + 190, -640), G(i * 52 - 190, -20)], 2.6, 'rgba(240,214,160,0.30)'); } ctx.restore();
+        for (let i = -12; i <= 12; i++) { const u = i / 12, x = u * 252, y = -44 - 112 * Math.pow(Math.abs(u), 1.25); line(ctx, [G(x, y), G(x + 5 * Math.sin(t * 2 + i), y + 38)], 3, i % 2 ? sh[1] : sh[2]); }
+        for (const sd of [-1, 1]) line(ctx, [G(sd * 170, -520), G(sd * 206, -380), G(sd * 196, -200), G(sd * 208, -130)], 3.4, col(sh[2], 0.7));                  // the folds where it lies over her arms
         line(ctx, [G(-4, -590), G(0, -420), G(-3, -250)], 3, col(sh[2], 0.8));
     } else { line(ctx, [G(-168, -160), G(0, -146), G(168, -160)], 4, col(c[2], 0.95)); line(ctx, [G(0, -146), G(6, 20), G(2, 170)], 3.4, col(c[2], 0.95)); for (const sd of [-1, 1]) { const p = G(sd * 56, -150); ellipse(ctx, p[0], p[1], 13, 13); ctx.fillStyle = cm(c[0], c[1], 0.4); ctx.fill(); ink(ctx, 3); } }
     niNapeHead(ctx, t, woman, yaw * 30 + 8 * lean, -760 - br * 0.6 + 10 * raise - 18 * lean + 12 * up, yaw, up);
@@ -890,7 +887,7 @@ function niQ4() {
         look: mrTab(['yaw', 'pitch', 'roll'], [[a - 4, -0.20, 0.10, -0.02], [a + 8, -0.44, 0.20, -0.06], [b + 1, -0.40, 0.18, -0.05], [b + 11, 0.50, 0.24, 0.08], [c + 6, 0.52, 0.22, 0.09], [z + 4, -0.30, 0.28, -0.05]]),
         eyes: mrTab(['lx', 'ly'], [[a - 4, -0.5, 0.3], [a + 8, -0.75, 0.55], [b + 3, -0.6, 0.5], [b + 8, 0.7, 0.4], [c + 8, 0.65, 0.4], [z - 2, -0.5, 0.6]]),
         face: seFaces([[a - 4, { lidU: 0.7, press: 0.2 }], [a + 8, { lidU: 1.1, browPinch: 0.5, open: 0.10 }], [b + 10, { lidU: 1.25, browIn: 0.6, browPinch: 0.6, open: 0.42, upper: 0.2, sad: 0.1 }], [c + 8, { lidU: 1.2, browIn: 0.7, browPinch: 0.55, open: 0.20, sad: 0.2 }], [z + 4, { lidU: 1.1, browIn: 0.5, browPinch: 0.6, press: 0.45, sad: 0.25 }]]), blinks: [a + 4],
-        R: seHand([H(Kd, a - 4, 232, 1220, 150, -1.60, 1.35, 0.2, 'grip'), H(Kd, a + 9, 206, 1066, 110, -1.68, 1.4, 0.2, 'grip'), H(Kd, b + 2, 204, 1060, 110, -1.68, 1.4, 0.2, 'grip'), H(Kd, b + 14, 194, 1046, 120, -1.78, 1.4, 0.2, 'grip'), H(Kd, c + 8, 196, 1052, 120, -1.76, 1.4, 0.2, 'grip'), H(Kd, z + 4, 200, 1030, 120, -1.70, 1.4, 0.2, 'grip')], 1),
+        R: seHand([H(Kd, a - 4, 216, 1290, 150, -1.62, 1.35, 0.2, 'grip'), H(Kd, a + 9, 182, 1184, 110, -1.72, 1.4, 0.2, 'grip'), H(Kd, b + 2, 180, 1180, 110, -1.72, 1.4, 0.2, 'grip'), H(Kd, b + 14, 176, 1172, 120, -1.80, 1.4, 0.2, 'grip'), H(Kd, c + 8, 178, 1176, 120, -1.78, 1.4, 0.2, 'grip'), H(Kd, z + 4, 178, 1170, 120, -1.76, 1.4, 0.2, 'grip')], 1),
         L: seHand([H(Kd, a - 4, 446, 1330, 90, 3.3, 0.5, 0.2, 'rest'), H(Kd, b, 412, 1250, 160, 3.66, 0.7, 0.3, 'open'), H(Kd, b + 11, 368, 1186, 200, 3.72, 1.0, 0.3, 'reach'), H(Kd, c + 2, 358, 1180, 200, 3.70, 1.1, 0.3, 'grip2'), H(Kd, z + 4, 318, 1178, 200, 3.78, 1.1, 0.3, 'grip2')], -1) };
     const mum = { seed: 9,
         body: mrTab(['x', 'y', 'tilt', 'tw', 'shL', 'shR'], [[a - 4, 40, 18, 0.0, -0.10, 0, 0], [a + 9, -58, 10, -0.050, -0.30, 4, 0], [b + 2, -78, 14, -0.066, -0.34, 10, 0], [b + 13, 6, -4, 0.006, -0.18, 24, 10], [c + 6, 16, -2, 0.014, -0.16, 18, 8], [z + 4, 8, 0, 0.004, -0.20, 16, 8]]),
