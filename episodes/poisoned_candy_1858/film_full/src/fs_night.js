@@ -808,7 +808,7 @@ function niFamilyCast() {
     if (JF.niDad) return;
     JF.niDad = jfP(Object.assign({}, JF.fcDad, { age: 43, hair: ['#2a140c', '#64351c', '#b06c38'], iris: ['#141c22', '#40607a', '#90b4c8'], hw: 146, chin: 220, nw: 1.08, mw: 47 }), JF.fcDad.j); JF.niDad.j = Object.assign({}, JF.fcDad.j, { hat: null, cut: 'short', stub: 0.45, old: 0.45 });
     JF.niMum = jfP(Object.assign({}, JF.fcMam, { age: 30, hair: ['#120a08', '#2e1c16', '#6a4430'], freckles: 0, chin: 208 }), JF.fcMam.j); JF.niMum.j = Object.assign({}, JF.fcMam.j, { old: 0.1, tired: 0.3 });
-    JF.niKid = jfP(Object.assign({}, JF.fcWill, { age: 6, hair: ['#5a3410', '#a8702c', '#e8b464'], iris: ['#141c2a', '#3c6490', '#94bce0'], lash: 0.55, chin: 172 }), JF.fcWill.j); JF.niKid.j = Object.assign({}, JF.fcWill.j, { cut: 'curly', vol: 1.14 }); JF.niKid.young = 1;
+    JF.niKid = jfP(Object.assign({}, JF.fcWill, { age: 6, hair: ['#30150a', '#7a3c1a', '#c47a40'], freckles: 20, iris: ['#16201a', '#4c6e50', '#9cbc92'], lash: 0.55, chin: 172 }), JF.fcWill.j); JF.niKid.j = Object.assign({}, JF.fcWill.j, { cut: 'messy', vol: 1.14 }); JF.niKid.young = 1;
 }
 // the house front, painted once: sky and chimneys, slates, gutter, coursed stone, window holes are painted by the shot
 function niFacadePaint() {

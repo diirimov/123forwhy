@@ -115,7 +115,7 @@ function hmMeet(ctx, t, parts, items, box, light, opt = {}) {
         if (sleeve === 'fore') { const E = A.E, Wr = A.W, a = Math.atan2(Wr[1] - E[1], Wr[0] - E[0]), r = 62 * (F.C.r || 1); l.beginPath(); l.arc(E[0], E[1], r, a + Math.PI / 2, a + Math.PI * 1.5); l.arc(Wr[0], Wr[1], r, a - Math.PI / 2, a + Math.PI / 2); l.closePath(); l.clip(); }
         bkCols(F.C, () => bkSleeve(l, A, F.C)); if (sleeve === true && !opt.sleeves && F.C.torso !== 'vest') bkCap(l, A, St.B, St.F, F.C); l.restore(); } }
     if (!opt.sleeves) {
-    for (const { F, St, i } of parts) { const A = St.arms[i]; if (!A) continue; const o = opt.trim && A.L ? Object.assign({}, A.G.o, { arm: Object.assign({}, A.G.o.arm, { len: Math.max(12, Math.hypot(A.W[0] - A.L.end[0], A.W[1] - A.L.end[1]) / A.s - 62) }) }) : A.G.o; /* the bare arm's round end stays inside the cuff */ const pz = F.pinZ && F.pinZ[i] ? (A.G.tip(0)[2] + A.G.tip(4)[2]) / 2 : 0; list.push({ G: KH.hand(Object.assign({}, o, { x: F.x + o.x * F.s, y: F.y + o.y * F.s, z: -pz * F.s + (F.zo ? F.zo[i] : 0), s: o.s * F.s })), S: (F.handSkin && F.handSkin[i]) || F.C.skin, ink: 2.4 }); }
+    for (const { F, St, i } of parts) { const A = St.arms[i]; if (!A) continue; const o = opt.trim && A.L ? Object.assign({}, A.G.o, { arm: Object.assign({}, A.G.o.arm, { len: Math.max(12, Math.hypot(A.W[0] - A.L.end[0], A.W[1] - A.L.end[1]) / A.s - 62) }) }) : A.G.o; /* the bare arm's round end stays inside the cuff */ const pz = F.pinZ && F.pinZ[i] ? (A.G.tip(0)[2] + A.G.tip(4)[2]) / 2 : 0; list.push({ G: KH.hand(Object.assign({}, o, { x: F.x + o.x * F.s, y: F.y + o.y * F.s, z: -pz * F.s + (F.zo ? F.zo[i] : 0), s: o.s * F.s })), S: (F.handSkin && F.handSkin[i]) || F.C.skin, ink: 2.4, zb: (F.zb && F.zb[i]) || undefined }); }
     KH.ks(l); KH.draw(l, list.concat(items), { lt: MRLDIR });
     // the cuffs; fs 1 keeps the turned-back roll its full thickness however the forearm is turned
     for (const { F, St, i } of parts) { const A = St.arms[i]; if (!A) continue; const far = Object.assign({}, A, { fs: 1, G: KH.hand(Object.assign({}, A.G.o, { x: A.G.o.x + 1e5 })) }); l.save(); l.translate(F.x, F.y); l.scale(F.s, F.s); bkFore(l, far, t, [], F.C); l.restore(); }
@@ -306,9 +306,10 @@ function hm1Dad(t) {
 // the paper cone: where its mouth is in the shot. Up out of reach, teased higher, then given
 function hm1Cone(t) {
     const f = t * 60, q = K => mrV(K, f);
-    const x = q([[900, 414], [912, 438], [928, 472], [940, 486], [953, 500], [961, 496], [968, 492], [973, 488], [HM1.f29, 430], [985, 428], [1006, 427]]);
-    const y = q([[900, 486], [912, 372], [928, 250], [940, 226], [953, 198], [961, 232], [967, 330], [973, 590], [HM1.f29, 806], [983, 822], [990, 812], [1006, 814]]);
-    const rot = q([[900, 0.18], [916, 0.05], [928, -0.10], [938, 0.06], [953, -0.20], [961, 0.12], [970, 0.26], [HM1.f29, 0.10], [986, 0.04], [1006, 0.06]]);
+    // down between his father's chest and Tom's head, then in under the boy's chin
+    const x = q([[900, 414], [912, 438], [928, 472], [940, 486], [953, 500], [961, 468], [966, 412], [970, 368], [974, 350], [978, 362], [982, 398], [986, 426], [1006, 427]]);
+    const y = q([[900, 486], [912, 372], [928, 250], [940, 226], [953, 198], [961, 250], [966, 350], [970, 460], [974, 580], [978, 700], [982, 784], [986, 818], [1006, 814]]);
+    const rot = q([[900, 0.18], [916, 0.05], [928, -0.10], [938, 0.06], [953, -0.16], [964, 0.06], [974, -0.08], [986, 0.04], [1006, 0.06]]);
     return { x, y, rot };
 }
 const HMCONE = { rx: 48, ry: 15, len: 136 };
@@ -323,21 +324,21 @@ function hm1Figs(t) {
     const D = { x: 272, y: 748, s: 0.52, C: FC.dad };
     const c = hm1Cone(t), cs = Math.cos(c.rot), sn = Math.sin(c.rot), cAt = (dx, dy) => [c.x + dx * cs - dy * sn, c.y + dx * sn + dy * cs];
     const dR = hmTrack([[900, 112, 742, 20, 3.433, 0.3, 0.3, HMP.grip2, 'wrist'], [911, 116, 748, 20, 3.433, 0.3, 0.3, HMP.grip2, 'wrist'], [926, 196, 834, 60, 1.75, 0.5, 0.2, HMP.relax, 'wrist'], [950, 218, 866, 80, 1.62, 0.5, 0.2, HMP.relax, 'wrist'], [972, 212, 878, 60, 1.72, 0.5, 0.2, HMP.soft, 'wrist'], [992, 220, 882, 60, 1.68, 0.5, 0.2, HMP.relax, 'wrist'], [1006, 220, 884, 60, 1.68, 0.5, 0.2, HMP.relax, 'wrist']])(f);
-    const give = smooth(span(f, 962, f9 - 2)), grip = cAt(lerp(-10, -30, give), lerp(68, 22, give)), aL = mrV([[900, -0.75], [916, -1.05], [930, -1.22], [953, -1.30], [962, -1.0], [970, 0.60], [f9, 1.40], [1006, 1.36]], f), rL = mrV([[900, 0.5], [930, 0.7], [962, 0.6], [f9, 0.3], [1006, 0.3]], f);
-    const dL = { x: grip[0], y: grip[1], z: 120, a: aL, roll: rL, pitch: 0.1, pose: HMP.hold, how: 'palm', pole: [lerp(0.9, -0.2, give), lerp(-0.55, 0.9, give), lerp(0.55, 0.4, give)] };
+    const grip = cAt(-30, 62), aL = mrV([[900, -0.75], [916, -1.05], [930, -1.22], [953, -1.30], [962, -1.05], [970, -0.45], [978, 0.25], [986, 0.70], [1006, 0.70]], f);
+    const dL = { x: grip[0], y: grip[1], z: 120, a: aL, roll: 0.55, pitch: 0.1, pose: HMP.hold, how: 'palm' };
     dR.pole = f < 915 ? [-1, 0.55, -0.4] : undefined;
-    const headK = smoother(span(f, 975, 994));
-    const eK = [[900, -0.5, 1.0, -0.5], [906, 0.1, 1.0, -0.4], [912, 0.8, 0.7, -0.2], [920, 1.0, 0.2, 0.1], [932, 1.0, -0.1, 0.1], [953, 1.0, -0.15, 0.1], [961, 0.8, 0.2, 0.3], [967, 0.3, 0.9, -0.2], [973, -0.2, 1.0, -0.35], [981, -0.45, 1.0, -0.35], [1006, -0.45, 1.0, -0.35]];
+    const headK = smoother(span(f, 984, 1001));
+    const eK = [[900, -0.5, 1.0, -0.5], [906, 0.1, 1.0, -0.4], [912, 0.8, 0.7, -0.2], [920, 1.0, 0.2, 0.1], [932, 1.0, -0.1, 0.1], [953, 1.0, -0.15, 0.1], [961, 0.5, 0.6, 0.0], [968, -0.3, 0.95, -0.2], [975, -0.6, 0.8, -0.3], [984, -0.55, 1.0, -0.35], [1006, -0.45, 1.0, -0.35]];
     const elbow = H => { H.pole = [1, 2, 3].map(j => mrV(eK.map(k => [k[0], k[j]]), f)); H.fix = 1; return H; };
     D.Q = Object.assign(hm1Dad(t), { R: () => hmHand(dR, D.x, D.y, D.s, D.C.K, 1, t), L: (ff, tt, St) => {
         if (headK <= 0) return elbow(hmHand(dL, D.x, D.y, D.s, D.C.K, -1, t));
-        const A = hmHand(dL, D.x, D.y, D.s, D.C.K, -1, t), ruf = smooth(span(f, 992, 998)), th = tomHead(), B = hmHand({ x: th[0] - 62 + 7 * ruf * Math.sin((f - 992) * 0.55), y: th[1] - 30 + 2 * ruf * Math.cos((f - 992) * 0.55), z: 190, a: 0.46, roll: 0.45, pitch: 0.3, pose: HMP.soft, how: 'wrist' }, D.x, D.y, D.s, D.C.K, -1, t);
+        const A = hmHand(dL, D.x, D.y, D.s, D.C.K, -1, t), ruf = smooth(span(f, 997, 1002)), th = tomHead(), B = hmHand({ x: th[0] - 62 + 7 * ruf * Math.sin((f - 997) * 0.55), y: th[1] - 30 + 2 * ruf * Math.cos((f - 997) * 0.55), z: 190, a: 0.46, roll: 0.45, pitch: 0.3, pose: HMP.soft, how: 'wrist' }, D.x, D.y, D.s, D.C.K, -1, t);
         // up first, then over: the hand comes down on his hair from above and never crosses the boy's face
         const ku = 1 - Math.pow(1 - headK, 2.6), ko = Math.pow(headK, 1.9), H = { h: A.h, x: lerp(A.x, B.x, ko), y: lerp(A.y, B.y, ku) - 58 * Math.sin(Math.PI * headK), z: lerp(A.z, B.z, ku), a: lerp(A.a, B.a, ko), roll: lerp(A.roll, B.roll, headK), pitch: lerp(A.pitch, B.pitch, headK), p: KH.mix(A.p, B.p, headK) };
         return elbow(H);
     } });
-    D.meet = f >= 968; D.skip = [false, D.meet];
-    D.things = (St, i) => i === 1 ? [{ z: St.arms[1].G.at([92, 0, -36])[2], draw: g => hmConeDraw(g, t, c, D.x, D.y, D.s) }] : [];
+    D.meet = true; D.skip = [false, true];                 // his cone hand is always laid in the joined drawing, so nothing changes layer on the way down
+    D.zb = [null, f < 986 ? { f0: -600, f1: -600, f2: -600, f3: -600, palm: -600, th: 600 } : null]; D.whole = [false, f >= 955];
     D.slot = 'dad'; D.box = [-480, -1320, 660, 420]; D.cw = 720; D.ch = 1070; D.light = { at: [620, 820], r: 800, key: 0.30, dark: 0.22, rim: 0.55 };
     D.mid = (l, St) => { hm1CoatSkirt(l, t, D, St); hm1VestHem(l, D, St); };
     // ------------------------------------------------ Tom, on his toes, at his father's coat
@@ -361,7 +362,7 @@ function hm1Figs(t) {
             return hmElbow(H, St, T, -1, lerp(T.x + E[0] * T.s, ex, k), lerp(T.y + E[1] * T.s, ey, k), lerp(E[2], 60 + 40 * kc, k)); },
         L: () => hmHand(tL, T.x, T.y, T.s, T.C.K, -1, t) };
     D.grip = { x: tR.x - 40, y: tR.y + 6, k: smooth(span(f, 908, 914)) * (1 - smooth(span(f, 962, 968))) };
-    T.slot = 'tom'; T.box = [-580, -1100, 440, 320]; T.cw = 480; T.ch = 660; T.meet = f >= 968; T.skip = [T.meet, T.meet]; T.light = { at: [700, 1000], r: 620, key: 0.30, dark: 0.20, rim: 0.6 };
+    T.slot = 'tom'; T.box = [-580, -1100, 440, 320]; T.cw = 480; T.ch = 660; T.meet = f >= 968; T.skip = [T.meet, T.meet]; T.zo = [240, 240]; T.light = { at: [700, 1000], r: 620, key: 0.30, dark: 0.20, rim: 0.6 };
     function tomHead() { const St = bkState(T.Q, t, f, T.C); return [T.x + St.head.x * T.s, T.y + (St.head.y - 150 * T.C.hs) * T.s]; }
     // ------------------------------------------------ Will: two steps in, a crouch, one real jump, a landing, then the cone
     const u = clamp((f - (f7 + 1)) / (f8 - f7 - 1)), air = (f > f7 + 1 && f < f8) ? 4 * u * (1 - u) : 0;
@@ -511,7 +512,8 @@ function hmShot1(ctx, t) {
     // the father and his boys
     hm1DadLow(ctx, t, S.D); const sd = hmFig(ctx, t, S.D);
     hm1BoyLow(ctx, t, S.T, 'tom'); const st = hmFig(ctx, t, S.T);
-    if (S.D.meet) { const c = S.c, Gd = sd.arms[1].G; hmMeet(ctx, t, [{ F: S.D, St: sd, i: 1, sleeve: f >= 973 ? 'fore' : false }, { F: S.T, St: st, i: 0, sleeve: 'fore' }, { F: S.T, St: st, i: 1, sleeve: 'fore' }], [{ z: lerp(Gd.at([92, 0, -36])[2] * S.D.s, -70, smooth(span(f, 973, 978))), draw: g => hmConeDraw(g, t, c, 0, 0, 1) }], [c.x - 80, c.y - 40, 160, 200], S.D.light, { trim: true }); }
+    { const c = S.c, boys = S.T.meet ? [{ F: S.T, St: st, i: 0, sleeve: 'fore' }, { F: S.T, St: st, i: 1, sleeve: 'fore' }] : [];
+        hmMeet(ctx, t, [{ F: S.D, St: sd, i: 1, sleeve: f >= 973 ? 'fore' : false }].concat(boys), [{ z: 0, draw: g => hmConeDraw(g, t, c, 0, 0, 1) }], [c.x - 80, c.y - 40, 160, 200], S.D.light, { trim: true }); }
     hm1BoyLow(ctx, t, S.G, 'will', S.G.air); hmFig(ctx, t, S.G);
     // warm air: motes in the candlelight
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const q = k => hash(i * 7.3 + k), px = 500 + 520 * q(1) + 24 * Math.sin(t * 0.8 + i), py = 1150 - ((q(2) * 700 + t * (14 + 24 * q(3))) % 700); ctx.fillStyle = `rgba(255,204,130,${0.34 * Math.abs(Math.sin(t * (1 + q(4)) + i))})`; hmE(ctx, px, py, 1.4 + 2.6 * q(5) * q(5), 1.4 + 2.6 * q(5) * q(5)); ctx.fill(); } ctx.restore();
