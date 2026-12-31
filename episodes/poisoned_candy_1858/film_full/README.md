@@ -30,3 +30,7 @@ unlabelled cask. More than 200 people were ill and about 20 died; the split of 1
 - Dramatised by the client's brief: bell ringers and printed bills that night, the girl and her mother, the faces of all people except in name the stallholder ("Humbug Billy", William Hardaker) and the wholesaler.
 - The stallholder ate one of his own sweets and fell ill; he survived. That he sold sweets again is told by a single weaker source.
 - Constables wear stovepipe hats: the helmet came to English forces a few years later.
+
+## Checks on the delivered file (31 December 2026)
+3600 frames, 60.000 s, 60/1, H.264 High, yuv420p, 92.2 MB; AAC 48 kHz, −10.4 LUFS, peak −1.8 dBFS. Sound equals the master (correlation 0.9998, shift 0). All 39 planned cuts are on the frame of their beat. No one-frame pops,
+frozen stretches or black frames. Last frame to frame 0: 5.1, an ordinary step there 4.9 (`tools/qc_film.py`, `tools/av_check.py`).
