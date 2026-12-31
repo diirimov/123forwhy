@@ -8,7 +8,7 @@ New Year special. **Status: the complete 60 s film is made (phase 3); waiting fo
 - `music/`: phase 1, three previews; V2 "Dance Before the End" (135 BPM) is approved and locked.
 - `film_opening/`, `Y2K_OPENING_PREVIEW_V1_15S_1080P60.mp4`: phase 2, the approved opening, untouched.
 
-Rebuild: `cd film_full && cp ../Y2K_FULL_SOUNDTRACK_V2.wav audio/FILM_MIX.wav && bash tools/render_segments.sh film.html 3600 OUT 40 && RATE=12M bash tools/deliver.sh OUT ../NAME.mp4`
+Rebuild: `cd film_full && cp ../Y2K_FULL_SOUNDTRACK_V2.wav audio/FILM_MIX.wav && bash tools/render_segments.sh film.html 3600 OUT 40 && GAIN=-0.7 RATE=12M CRF=17 bash tools/deliver.sh OUT ../NAME.mp4`
 
 The feared scenes (blackout, cash machine, airport, radar) are framed as fears: "could", "feared", dark blue, and the
 girl who imagines them. The $91,250 late fee was reported in January 2000 (a video store in New York State; the
