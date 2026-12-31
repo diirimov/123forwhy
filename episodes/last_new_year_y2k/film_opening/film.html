@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE LAST NEW YEAR ON EARTH</title></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>
+document.write(FILM_SCRIPTS.map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of FILM_INITS)if(typeof window[f]==='function')window[f]();
+const rf=window.renderFrame;window.renderFrame=t=>rf(t+1/120);})(); // a frame shows the middle of its 1/60 s: every cut lands on the nearest frame, the drop on frame 213
+</script></body></html>
