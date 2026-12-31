@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"></head><body style="margin:0;background:#111"><canvas id="c" width="3200" height="1100"></canvas><script>window.LAB=1;window.MORE=['ye_step']</script><script src="scripts.js"></script><script src="lab/_page.js"></script><script>
+window.ready=(async()=>{await jfFonts();initPost();})();
+window.renderFrame=t=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#5a4a5c';x.fillRect(0,0,3200,1100);
+const cam={x:0,y:100,z:900,f:900*4.1,hy:600};for(let i=0;i<8;i++){const T=DROP+(8+t+i)*JB,S=peStep(T,{id:'d3',x0:0,z0:0,yaw:0,seed:7,ind:{}});x.save();x.translate(200+i*400-540,0);const p=camPr(cam)(0,0,0);x.fillStyle='#fff3';x.fillRect(p[0]-1,p[1]-40,2,80);yeFig(x,cam,{id:'d3',x:S.x,z:S.z,yaw:S.yaw,pose:S.pose,sway:S.sway,face:IHF.joy,Lt:LT.street},T);x.fillStyle='#fff';x.font='30px sans-serif';x.fillText((t+i).toFixed(2),500,60);x.restore();}};
+</script></body></html>
