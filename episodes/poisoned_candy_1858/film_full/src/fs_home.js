@@ -343,7 +343,7 @@ function hm1Figs(t) {
     // ------------------------------------------------ Tom, on his toes, at his father's coat
     const toe = smooth(span(f, 910, 922)) * (1 - smooth(span(f, 966, 980))), tug = hmHump(f, f7 - 4, f7 + 12) + hmHump(f, f8 - 4, f8 + 12);
     const T = { x: 482 - 8 * tug + mrV([[900, 20], [916, 0], [960, 0], [HM1.f29, 26], [1006, 26]], f), y: 986 - 22 * toe - 3 * tug, s: 0.385, C: FC.tom };
-    const tR = hmTrack([[900, 420, 990, 60, 2.6, 0.5, 0.2, HMP.reach, 'pinch'], [912, 356, 872, 80, 2.90, 1.35, 0.1, HMP.hold, 'palm'], [f7 + 2, 367, 880, 80, 2.82, 1.35, 0.1, HMP.hold, 'palm'], [f7 + 14, 353, 866, 80, 2.96, 1.35, 0.1, HMP.hold, 'palm'], [f8 + 3, 368, 882, 80, 2.80, 1.35, 0.1, HMP.hold, 'palm'], [962, 360, 874, 80, 2.88, 1.35, 0.1, HMP.hold, 'palm'], [f9 + 4, 356, 876, 80, 2.92, 1.35, 0.1, HMP.hold, 'palm'], [1006, 364, 870, 80, 2.86, 1.35, 0.1, HMP.hold, 'palm']])(f);
+    const tR = hmTrack([[900, 420, 990, 60, 2.6, 0.5, 0.2, HMP.reach, 'pinch'], [912, 356, 872, 80, 2.90, 1.35, 0.1, HMP.hold, 'palm'], [f7 + 2, 367, 880, 80, 2.82, 1.35, 0.1, HMP.hold, 'palm'], [f7 + 14, 353, 866, 80, 2.96, 1.35, 0.1, HMP.hold, 'palm'], [f8 + 3, 368, 882, 80, 2.80, 1.35, 0.1, HMP.hold, 'palm'], [962, 360, 874, 80, 2.88, 1.35, 0.1, HMP.hold, 'palm'], [f9 + 3, 372, 884, 150, 0.12, 0.9, 0.2, HMP.hold, 'wrist'], [1006, 370, 886, 150, 0.12, 0.9, 0.2, HMP.hold, 'wrist']])(f);
     const tL = hmTrack([[900, 552, 872, 80, -0.9, 0.5, 0.1, HMP.relax, 'wrist'], [916, 556, 812, 130, -1.45, 2.4, 0.2, HMP.open, 'palm'], [930, 552, 772, 150, -1.55, 2.6, 0.2, HMP.open, 'palm'], [950, 550, 764, 150, -1.60, 2.6, 0.2, HMP.reach, 'palm'], [966, 540, 800, 140, -1.8, 2.4, 0.2, HMP.open, 'palm'], [f9 + 2, 452, 900, 140, -2.533, 0.6, 0.2, HMP.hold, 'palm'], [1006, 452, 902, 140, -2.533, 0.6, 0.2, HMP.hold, 'palm']])(f);
     if (f > 962) tL.pole = [0.12, 1, -0.15];
     T.Q = { seed: 11, breath: 3.1,
@@ -353,11 +353,15 @@ function hm1Figs(t) {
         eyes: mrTab(['lx', 'ly'], [[900, -0.45, -0.40], [920, -0.40, -0.62], [956, -0.30, -0.66], [f9 - 8, -0.20, 0.30], [986, -0.20, 0.36], [993, -0.50, -0.55], [1006, -0.50, -0.56]]),
         face: seFaces([[900, { smile: 0.5, cheek: 0.4, open: 0.18, upper: 0.3, lidU: 1.05, browOut: 0.3 }], [924, { smile: 0.66, cheek: 0.55, open: 0.40, upper: 0.4, lidU: 1.08, browOut: 0.55, browIn: 0.35, pupil: 1.1 }], [960, { smile: 0.58, cheek: 0.45, open: 0.30, lidU: 1.10, browIn: 0.45, browOut: 0.45, pupil: 1.15 }], [f9 + 4, { smile: 0.55, cheek: 0.5, open: 0.14, lidU: 1.04, browOut: 0.35, pupil: 1.15 }], [1006, { smile: 0.95, cheek: 0.85, lidL: 0.35, open: 0.26, upper: 0.5, browOut: 0.45 }]]),
         blinks: [912, 975],
-        R: (ff, tt, St) => { const H = hmHand(tR, T.x, T.y, T.s, T.C.K, 1, t), k = smooth(span(f, 904, 913)); if (k <= 0) return H;
-            const S = seSh(St.B, St.F, -1, [H.x, H.y, H.z]), E = seElbow(S, [H.x, H.y, H.z], -1, H).E; return hmElbow(H, St, T, -1, lerp(T.x + E[0] * T.s, tR.x + 30, k), lerp(T.y + E[1] * T.s, tR.y + 44, k), lerp(E[2], 60, k)); },
+        R: (ff, tt, St) => { const H = hmHand(tR, T.x, T.y, T.s, T.C.K, 1, t), k = smooth(span(f, 904, 913)), kc = smoother(span(f, 962, f9 + 3)); if (k <= 0) return H;
+            const S = seSh(St.B, St.F, -1, [H.x, H.y, H.z]), E = seElbow(S, [H.x, H.y, H.z], -1, H).E;
+            // from the coat to the cone the forearm swings round like a clock hand, up and over, and the hand stays with it
+            const phi = lerp(-2.17, -0.30, kc), R_ = lerp(53, 48, kc), wx = T.x + H.x * T.s, wy = T.y + H.y * T.s; let ex = tR.x + 30, ey = tR.y + 44;
+            if (f >= 958) { const q = smooth(span(f, 958, 964)); ex = lerp(ex, wx - R_ * Math.cos(phi), q); ey = lerp(ey, wy - R_ * Math.sin(phi), q); H.a = phi + lerp(-1.23, 0.42, kc); }
+            return hmElbow(H, St, T, -1, lerp(T.x + E[0] * T.s, ex, k), lerp(T.y + E[1] * T.s, ey, k), lerp(E[2], 60 + 40 * kc, k)); },
         L: () => hmHand(tL, T.x, T.y, T.s, T.C.K, -1, t) };
-    D.grip = { x: tR.x - 40, y: tR.y + 6, k: smooth(span(f, 908, 914)) };
-    T.slot = 'tom'; T.box = [-580, -1100, 440, 320]; T.cw = 480; T.ch = 660; T.meet = f >= 968; T.skip = [false, T.meet]; T.light = { at: [700, 1000], r: 620, key: 0.30, dark: 0.20, rim: 0.6 };
+    D.grip = { x: tR.x - 40, y: tR.y + 6, k: smooth(span(f, 908, 914)) * (1 - smooth(span(f, 962, 968))) };
+    T.slot = 'tom'; T.box = [-580, -1100, 440, 320]; T.cw = 480; T.ch = 660; T.meet = f >= 968; T.skip = [T.meet, T.meet]; T.light = { at: [700, 1000], r: 620, key: 0.30, dark: 0.20, rim: 0.6 };
     function tomHead() { const St = bkState(T.Q, t, f, T.C); return [T.x + St.head.x * T.s, T.y + (St.head.y - 150 * T.C.hs) * T.s]; }
     // ------------------------------------------------ Will: two steps in, a crouch, one real jump, a landing, then the cone
     const u = clamp((f - (f7 + 1)) / (f8 - f7 - 1)), air = (f > f7 + 1 && f < f8) ? 4 * u * (1 - u) : 0;
@@ -507,7 +511,7 @@ function hmShot1(ctx, t) {
     // the father and his boys
     hm1DadLow(ctx, t, S.D); const sd = hmFig(ctx, t, S.D);
     hm1BoyLow(ctx, t, S.T, 'tom'); const st = hmFig(ctx, t, S.T);
-    if (S.D.meet) { const c = S.c, Gd = sd.arms[1].G; hmMeet(ctx, t, [{ F: S.D, St: sd, i: 1, sleeve: f >= 973 ? 'fore' : false }, { F: S.T, St: st, i: 1, sleeve: 'fore' }], [{ z: lerp(Gd.at([92, 0, -36])[2] * S.D.s, -70, smooth(span(f, 973, 978))), draw: g => hmConeDraw(g, t, c, 0, 0, 1) }], [c.x - 80, c.y - 40, 160, 200], S.D.light, { trim: true }); }
+    if (S.D.meet) { const c = S.c, Gd = sd.arms[1].G; hmMeet(ctx, t, [{ F: S.D, St: sd, i: 1, sleeve: f >= 973 ? 'fore' : false }, { F: S.T, St: st, i: 0, sleeve: 'fore' }, { F: S.T, St: st, i: 1, sleeve: 'fore' }], [{ z: lerp(Gd.at([92, 0, -36])[2] * S.D.s, -70, smooth(span(f, 973, 978))), draw: g => hmConeDraw(g, t, c, 0, 0, 1) }], [c.x - 80, c.y - 40, 160, 200], S.D.light, { trim: true }); }
     hm1BoyLow(ctx, t, S.G, 'will', S.G.air); hmFig(ctx, t, S.G);
     // warm air: motes in the candlelight
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const q = k => hash(i * 7.3 + k), px = 500 + 520 * q(1) + 24 * Math.sin(t * 0.8 + i), py = 1150 - ((q(2) * 700 + t * (14 + 24 * q(3))) % 700); ctx.fillStyle = `rgba(255,204,130,${0.34 * Math.abs(Math.sin(t * (1 + q(4)) + i))})`; hmE(ctx, px, py, 1.4 + 2.6 * q(5) * q(5), 1.4 + 2.6 * q(5) * q(5)); ctx.fill(); } ctx.restore();
