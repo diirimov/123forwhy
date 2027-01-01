@@ -24,6 +24,7 @@ def go(v):
     for k, x in m.b.items():
         x = x * mod.GAINS[k]
         if k in ("drums", "wood", "clap"): x = E.hp(x, 110)
+        if k in ("organic", "low"): x = E.hp(x, 70 if k == "low" else 120)
         if k == "shaker": x = E.lp(E.hp(x, 2500), 11000)
         if k in ("lead", "answer"): x = E.hp(x, 260)
         if k in mod.DUCK: x = x * E.duck_env(n, kicks, mod.DUCK[k])[:, None]
@@ -75,6 +76,7 @@ def go(v):
     sf.write(f"{OUT}/{name}.wav", full[:PREVIEW], SR, subtype="PCM_24")
     sf.write(f"{OUT}/music_only/{name}_MUSIC_ONLY.wav", mus_l[:PREVIEW], SR, subtype="PCM_24")
     sf.write(f"{OUT}/continuous/{name}_CONTINUOUS.wav", full, SR, subtype="PCM_24")
+    if name.endswith("FULL_60S"): sf.write(f"{OUT}/continuous/{name}_INSTRUMENTAL.wav", mus_l, SR, subtype="PCM_24")
     # stems: every bus with the master automation (not the compressor or limiter); narrator apart
     shutil.rmtree(f"{OUT}/stems/{name}"); os.makedirs(f"{OUT}/stems/{name}")
     shelf = lambda x: x + (db(mod.SHELF) - 1) * E.hp(x, 3000, 1)
