@@ -1,0 +1,9 @@
+<!doctype html><html><head><base href="../"></head><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="scripts.js"></script><script>window.LAB=1;document.write(FILM_SCRIPTS.map(f=>`<script src="src/${f}.js"><\/script>`).join(''))</script><script>
+window.ready=(async()=>{await jfFonts();initPost();for(const f of ['vapInit','eyeInit'])if(window[f])window[f]();})();
+window.renderFrame=t=>{const ctx=document.getElementById('c').getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#7a4428';ctx.fillRect(0,0,1080,1920);
+ for(let i=0;i<10;i++)mdRBC(ctx,110+(i%5)*215,120+Math.floor(i/5)*220,96,i/9*1.57,i*0.7+t,i+1);
+ mdRBC(ctx,260,690,230,0.5+t*0.2,1.2,3);mdRBC(ctx,760,690,210,1.1+t*0.2,0.4,7);
+ for(let i=0;i<5;i++){const r=mdRBC(ctx,110+i*215,1080,100,0.2,0.4,i+20);mdStage(ctx,110+i*215,1080,100,r.cos,r.ph,[0.08,0.3,0.5,0.72,1][i],t,i+2);}
+ for(let i=0;i<5;i++)mdBurst(ctx,110+i*215,1380,90,[-0.5,-0.05,0.04,0.15,0.4][i]+t*0.0,t,i+3);
+ for(let i=0;i<6;i++)mdMero(ctx,100+i*80,1700,70,i,{sd:i});mdSporo(ctx,700,1700,260,0.2,t,1);mdSporo(ctx,900,1800,200,-0.6,t,2);};
+</script></body></html>
