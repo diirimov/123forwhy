@@ -20,7 +20,7 @@
     c(bt(69.5), bt(74), ['FIRST CAME', 'VIOLENT CHILLS.'], ['CHILLS'], { hlCol: '#9cc4cc' });
     c(bt(75.5), bt(80), ['THEN A', 'BURNING FEVER.'], ['BURNING', 'FEVER'], R);
     c(bt(81.5), bt(86), ['THEN THE SWEATING.'], ['SWEATING']);
-    c(bt(88.5), bt(94), ['HE THOUGHT', 'IT WAS OVER.'], ['OVER']);
+    c(bt(88.5), bt(93.4), ['HE THOUGHT', 'IT WAS OVER.'], ['OVER']);
     c(bt(100.4), bt(103.6), ['UNTIL THE FEVER', 'RETURNED.'], ['RETURNED'], R);
     c(bt(104.5), bt(108), ['IN 1897...'], ['1897']);
     c(bt(108.5), bt(113.5), ['RONALD ROSS', 'FOUND THE PARASITE'], ['PARASITE']);

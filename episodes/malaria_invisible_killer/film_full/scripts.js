@@ -1,4 +1,4 @@
 // load order, one shared scope: the house engine (PELLAGRA final V2, paint of CHOLERA and PROTOPORPHYRIA), then MALARIA (ma_*)
 const LA_CORE = ['core', 'stage', 'k2_base', 'bd5_hands', 'gz_face', 'gs_hand3', 'gz_lock', 'jf_base', 'jf_flesh', 'jf_head', 'ds_face', 'jf_body', 'ds_cast', 'jf_act', 'pe_beats', 'pe_base', 'jr_cast', 'cr_cast', 'mo_cast', 'jr_mat', 'sy_head', 'sy_dress', 'sy_cast', 'sy_hands', 'la_cast', 'au_hair', 'ih_cast', 'ih_hand', 'pe_cast', 'pe_cast2', 'pe_skin', 'pe_neck', 'pe_hold', 'pe_arm', 'pe_move', 'ch_face', 'ma_base', 'ma_cast'];
-const MA_PARTS = ['ey_set', 'ma_med', 'ma_mos', 'ma_ward', 'ma_scope', 'ma_eye', 'ma_blood', 'ma_swamp', 'ma_room', 'ma_bite', 'ma_liver', 'ma_burst', 'ma_text'];
-const FILM_SCRIPTS = LA_CORE.concat(MA_PARTS), FILM_INITS = ['vapInit', 'wardInit', 'scopeInit', 'eyeInit', 'bloodInit', 'swampInit', 'roomInit', 'biteInit', 'liverInit'];
+const MA_PARTS = ['ey_set', 'ma_med', 'ma_mos', 'ma_ward', 'ma_scope', 'ma_eye', 'ma_blood', 'ma_swamp', 'ma_room', 'ma_bite', 'ma_liver', 'ma_burst', 'ma_fever', 'ma_morning', 'ma_lab', 'ma_final', 'ma_text'];
+const FILM_SCRIPTS = LA_CORE.concat(MA_PARTS), FILM_INITS = ['vapInit', 'wardInit', 'scopeInit', 'eyeInit', 'bloodInit', 'swampInit', 'roomInit', 'biteInit', 'liverInit', 'feverInit', 'morningInit', 'labInit'];
