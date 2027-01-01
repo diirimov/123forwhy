@@ -79,4 +79,7 @@ sh(DROP, bt(8), (ctx, t, u) => { const far = smooth(clamp((t - bt(5.4)) / (bt(8)
     if (u < 0.12) { ctx.save(); ctx.strokeStyle = '#060606'; ctx.lineWidth = 160; ctx.globalAlpha = 1 - u / 0.12; ellipse(ctx, 540, 830, 1180 + 3000 * u, 1180 + 3000 * u); ctx.stroke(); ctx.restore(); }
     maFogIn(ctx, t, clamp((t - BLT.mist) / (bt(8) - BLT.mist))); }, { grade: 'blood', vig: 0.55, grain: 0.06 });
 // plasma clouds thicken into mist: the same clouds open again over the swamp
-function maFogIn(ctx, t, k) { if (k <= 0) return; const r = rngFrom(51), L = []; for (let i = 0; i < 20; i++) { const d = clamp(k * 1.7 - 0.7 * r()); L.push([540 + (r() - 0.5) * 1300, 1920 * r(), 900, 460, 0, i, 0.4 * (1 - d), smooth(d)]); } maMist(ctx, L, '#8f9266', 0.9); ctx.fillStyle = `rgba(112,116,80,${0.92 * k ** 2.2})`; ctx.fillRect(0, 0, W, H); }
+// one mist for both sides of the cut at bt(8): k 1 = nothing else to be seen. The colour is corrected here for the other grade of the blood
+// one mist for both sides of the cut at bt(8): k 1 = nothing else to be seen. The colour is corrected here for the other grade of the blood
+function maFogIn(ctx, t, k) { maFogAll(ctx, t, k, '#677554'); }
+function maFogAll(ctx, t, k, c) { if (k <= 0) return; const r = rngFrom(51), L = [], s = t - bt(8); for (let i = 0; i < 24; i++) { const q = r(), d = clamp(k * 1.8 - 0.8 * q); L.push([540 + (r() - 0.5) * 1300 + 240 * s * (i % 2 ? 1 : -1), 1920 * r(), 900, 460, 0, i, 0.45 * (1 - d) + 0.12, smooth(d)]); } ctx.save(); ctx.globalAlpha = smooth(clamp(k * 1.15 - 0.15)); ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); ctx.restore(); maMist(ctx, L, cm(c, '#d2d2a0', 0.16), 0.8); }
